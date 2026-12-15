@@ -54,7 +54,8 @@ arguments, being properties of the two abelian categories rather than hypotheses
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -86,16 +87,16 @@ variable [EnoughInjectives (Sheaf S.totalTopology AddCommGrpCat.{u})]
 cohomological descent `K ≅ Ra_*a⁻¹K` on `D⁺(D)` and that every cartesian abelian sheaf on the
 total site is `a⁻¹` of an abelian sheaf on `D`. -/
 def derivedPlusInverseImageEquivalence
-    (hunit : ∀ X, IsIso ((abelianTotalAdjunction S D K a).rightDerivedFunctorPlus.unit.app X))
+    (hunit : ∀ X, IsIso ((Adjunction.rightDerivedFunctorPlus (abelianTotalAdjunction S D K a)).unit.app X))
     (hsurj : ∀ G : Sheaf S.totalTopology AddCommGrpCat.{u}, IsCartesianAbSheaf S G →
       (totalInverseImageAb S D K a).essImage G) :
     DerivedCategory.Plus (Sheaf K AddCommGrpCat.{u}) ≌ (cartesianDerivedPlus S).FullSubcategory :=
-  (abelianTotalAdjunction S D K a).rightDerivedFunctorPlusEquivalence (IsCartesianAbSheaf S)
-    (isCartesianAbSheaf_totalInverseImageAb S D K a) hunit hsurj
+  (Adjunction.rightDerivedFunctorPlusEquivalence (abelianTotalAdjunction S D K a) (IsCartesianAbSheaf S)
+    (isCartesianAbSheaf_totalInverseImageAb S D K a) hunit hsurj)
 
 /-- **The forward functor of the equivalence is `a⁻¹`.** -/
 theorem derivedPlusInverseImageEquivalence_functor
-    (hunit : ∀ X, IsIso ((abelianTotalAdjunction S D K a).rightDerivedFunctorPlus.unit.app X))
+    (hunit : ∀ X, IsIso ((Adjunction.rightDerivedFunctorPlus (abelianTotalAdjunction S D K a)).unit.app X))
     (hsurj : ∀ G : Sheaf S.totalTopology AddCommGrpCat.{u}, IsCartesianAbSheaf S G →
       (totalInverseImageAb S D K a).essImage G) :
     (derivedPlusInverseImageEquivalence S D K a hunit hsurj).functor =
@@ -105,7 +106,7 @@ theorem derivedPlusInverseImageEquivalence_functor
 
 /-- **The quasi-inverse of the equivalence is `Ra_*`.** -/
 theorem derivedPlusInverseImageEquivalence_inverse
-    (hunit : ∀ X, IsIso ((abelianTotalAdjunction S D K a).rightDerivedFunctorPlus.unit.app X))
+    (hunit : ∀ X, IsIso ((Adjunction.rightDerivedFunctorPlus (abelianTotalAdjunction S D K a)).unit.app X))
     (hsurj : ∀ G : Sheaf S.totalTopology AddCommGrpCat.{u}, IsCartesianAbSheaf S G →
       (totalInverseImageAb S D K a).essImage G) :
     (derivedPlusInverseImageEquivalence S D K a hunit hsurj).inverse =
@@ -113,3 +114,4 @@ theorem derivedPlusInverseImageEquivalence_inverse
   rfl
 
 end CategoryTheory.SimplicialSiteSituation.Augmentation
+end Stacks

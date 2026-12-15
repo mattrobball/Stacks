@@ -109,9 +109,10 @@ to `HasDerivedCategory.standard` with a `local instance`, whereas the statements
 * [Stacks Project, Lemma 17.3.1 (Tag 01AG)](https://stacks.math.columbia.edu/tag/01AG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe w w' u
 
@@ -153,7 +154,7 @@ public theorem hasTorAmplitudeIn_iff_hasTorAmplitude
     (T : DerivedCategory A ⥤ DerivedCategory A ⥤ DerivedCategory A)
     (E : DerivedCategory A) (a b : ℤ) :
     HasTorAmplitudeIn T E a b ↔
-      TorAmplitude.HasTorAmplitude
+      Root.TorAmplitude.HasTorAmplitude
         (fun F => T.flip.obj ((DerivedCategory.singleFunctor A 0).obj F)) E a b := by
   constructor
   · intro h F i hi
@@ -165,6 +166,7 @@ public theorem hasTorAmplitudeIn_iff_hasTorAmplitude
 end CategoryTheory.DerivedCategory
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
   (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u})
@@ -247,12 +249,12 @@ public theorem hasTorAmplitudeIn_iff_forall_stalk
         (stalkFunctor O x).mapDerivedCategory.obj
           ((T.obj E).obj ((DerivedCategory.singleFunctor _ 0).obj F)))
     (E : DerivedCategory (_root_.SheafOfModules.{u} O)) (a b : ℤ) :
-    DerivedCategory.HasTorAmplitudeIn T E a b ↔
-      ∀ x : X, DerivedCategory.HasTorAmplitudeIn (T' x)
+    CategoryTheory.DerivedCategory.HasTorAmplitudeIn T E a b ↔
+      ∀ x : X, CategoryTheory.DerivedCategory.HasTorAmplitudeIn (T' x)
         ((stalkFunctor O x).mapDerivedCategory.obj E) a b := by
   have key := fun (x : X) F (i : ℤ) =>
     ((DerivedCategory.homologyFunctor _ i).mapIso (hstalk x E F) ≪≫
-      ((stalkFunctor O x).mapDerivedCategoryHomologyIso i).app _).isZero_iff
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (stalkFunctor O x) i)).app _).isZero_iff
   constructor
   · intro h x N i hi
     -- Realise `N` as the stalk of its skyscraper, and transport along that isomorphism.
@@ -300,3 +302,4 @@ end Stalkwise
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

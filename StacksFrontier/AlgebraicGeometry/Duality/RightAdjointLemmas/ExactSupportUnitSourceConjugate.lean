@@ -98,7 +98,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 /-- **The hom-equivalence of `Adjunction.id.comp adj` is that of `adj`.**  Composing an
 adjunction with the identity adjunction on its left changes the hom-equivalence by the identity
 in front, which `CategoryTheory.Adjunction.comp_homEquiv_apply` exhibits. -/
-theorem Adjunction.id_comp_homEquiv_apply {L : D ⥤ C} {R : C ⥤ D} (adj : L ⊣ R) (d : D) (X : C)
+theorem _root_.Stacks.CategoryTheory.Adjunction.id_comp_homEquiv_apply {L : D ⥤ C} {R : C ⥤ D} (adj : L ⊣ R) (d : D) (X : C)
     (f : L.obj d ⟶ X) :
     (Adjunction.id.comp adj).homEquiv d X f = adj.homEquiv d X f := by
   simp [Adjunction.homEquiv_unit]
@@ -114,19 +114,19 @@ The point of the detour is that the identity adjunction in the middle is what a 
 composite degenerates to when its middle factor is trivialised, and that is how the trace of
 [Stacks, Tag 0A75] reaches the threefold adjunction
 `…ClosedQuotientMorphismOfRingedSpaces.pushforwardTensorPullbackAdjunction`. -/
-theorem conjugateEquiv_comp_id_comp {P : C ⥤ D} {Q : D ⥤ C} {E : C ⥤ D} (adjP : P ⊣ Q)
+theorem _root_.Stacks.CategoryTheory.conjugateEquiv_comp_id_comp {P : C ⥤ D} {Q : D ⥤ C} {E : C ⥤ D} (adjP : P ⊣ Q)
     (adjE : Q ⊣ E) :
     conjugateEquiv (adjP.comp (Adjunction.id.comp adjE)) Adjunction.id adjP.unit =
       adjE.counit := by
-  refine conjugateEquiv_eq_of_homEquiv _ _ _ _ (fun c X f ↦ ?_)
+  refine Stacks.Root.CategoryTheory.conjugateEquiv_eq_of_homEquiv _ _ _ _ (fun c X f ↦ ?_)
   have h : (adjP.comp (Adjunction.id.comp adjE)).homEquiv c X f =
       (adjP.comp adjE).homEquiv c X f := by
-    refine Eq.trans (Adjunction.comp_homEquiv_apply adjP (Adjunction.id.comp adjE) c X f) ?_
-    refine Eq.trans ?_ (Adjunction.comp_homEquiv_apply adjP adjE c X f).symm
+    refine Eq.trans (Stacks.CategoryTheory.Adjunction.comp_homEquiv_apply adjP (Adjunction.id.comp adjE) c X f) ?_
+    refine Eq.trans ?_ (Stacks.CategoryTheory.Adjunction.comp_homEquiv_apply adjP adjE c X f).symm
     exact congrArg (fun g ↦ adjP.homEquiv c (E.obj X) g)
-      (Adjunction.id_comp_homEquiv_apply adjE (P.obj c) X f)
-  rw [h, counit_eq_conjugateEquiv_unit adjP adjE]
-  exact homEquiv_comp_conjugateEquiv (adjP.comp adjE) Adjunction.id adjP.unit c X f
+      (Stacks.CategoryTheory.Adjunction.id_comp_homEquiv_apply adjE (P.obj c) X f)
+  rw [h, Stacks.CategoryTheory.counit_eq_conjugateEquiv_unit adjP adjE]
+  exact Stacks.CategoryTheory.homEquiv_comp_conjugateEquiv (adjP.comp adjE) Adjunction.id adjP.unit c X f
 
 /-- **The trace of a composite adjunction with a trivialised middle factor, as a conjugate for
 the threefold composite.**  Let `adjP : P ⊣ Q`, `adjE : Q ⊣ E` and `adjT : T ⊣ H` be adjunctions
@@ -148,7 +148,7 @@ The proof strips the two outer factors of the composite adjunction with
 `Adjunction.id` where `adjT` was, and then puts the counit in by
 `CategoryTheory.conjugateEquiv_comp_id_comp`; the two conjugates compose by
 `CategoryTheory.conjugateEquiv_comp`. -/
-theorem whiskerRight_conjugateEquiv_comp_counit {P : C ⥤ D} {Q : D ⥤ C} {E : C ⥤ D}
+theorem _root_.Stacks.CategoryTheory.whiskerRight_conjugateEquiv_comp_counit {P : C ⥤ D} {Q : D ⥤ C} {E : C ⥤ D}
     {T H : D ⥤ D} (adjP : P ⊣ Q) (adjE : Q ⊣ E) (adjT : T ⊣ H) (ζ : 𝟭 D ⟶ T) :
     Functor.whiskerRight (Functor.whiskerLeft E (conjugateEquiv adjT Adjunction.id ζ)) Q ≫
         adjE.counit =
@@ -157,19 +157,19 @@ theorem whiskerRight_conjugateEquiv_comp_counit {P : C ⥤ D} {Q : D ⥤ C} {E :
   have h1 : conjugateEquiv (adjT.comp adjE) (Adjunction.id.comp adjE)
         (Functor.whiskerRight ζ Q) =
       Functor.whiskerLeft E (conjugateEquiv adjT Adjunction.id ζ) :=
-    conjugateEquiv_comp_right adjT Adjunction.id adjE ζ
+    Stacks.CategoryTheory.conjugateEquiv_comp_right adjT Adjunction.id adjE ζ
   have h2 : conjugateEquiv (adjP.comp (adjT.comp adjE))
         (adjP.comp (Adjunction.id.comp adjE))
         (Functor.whiskerLeft P (Functor.whiskerRight ζ Q)) =
       Functor.whiskerRight (Functor.whiskerLeft E (conjugateEquiv adjT Adjunction.id ζ)) Q :=
     Eq.trans
-      (conjugateEquiv_comp_left adjP (adjT.comp adjE) (Adjunction.id.comp adjE)
+      (Stacks.CategoryTheory.conjugateEquiv_comp_left adjP (adjT.comp adjE) (Adjunction.id.comp adjE)
         (Functor.whiskerRight ζ Q))
       (congrArg (fun γ ↦ Functor.whiskerRight γ Q) h1)
   refine Eq.trans ?_
     (conjugateEquiv_comp (adjP.comp (adjT.comp adjE)) (adjP.comp (Adjunction.id.comp adjE))
       Adjunction.id (Functor.whiskerLeft P (Functor.whiskerRight ζ Q)) adjP.unit)
-  rw [h2, conjugateEquiv_comp_id_comp adjP adjE]
+  rw [h2, Stacks.CategoryTheory.conjugateEquiv_comp_id_comp adjP adjE]
 
 end Threefold
 
@@ -183,8 +183,8 @@ variable {D : Type u} [Category.{u} D] (K : GrothendieckTopology D)
   (O : Sheaf K CommRingCat.{u})
   [HasWeakSheafify K AddCommGrpCat.{u}] [K.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.monoidalClosed
+attribute [local instance] Root.SheafOfModules.monoidalCategory
+  monoidalClosed
 
 /-- **Evaluation at the unit section, read on `ℰom_O(M, -)`, is a conjugate.** For
 `u : O ⟶ M`, restriction along `u` followed by the trivialisation
@@ -203,8 +203,8 @@ theorem internalHomPrecompNatTrans_comp_unitIso
     internalHomPrecompNatTrans K O u ≫ (internalHomSecondFunctorUnitIso O).hom =
       conjugateEquiv (sheafTensorHomAdjunction O M) Adjunction.id
         ((((leftUnitorNatIso _).inv ≫
-              (tensoringLeft _).map (_root_.SheafOfModules.unitIso O).hom) ≫
-            (_root_.SheafOfModules.sheafTensorIsoApp O
+              (tensoringLeft _).map (unitIso O).hom) ≫
+            (sheafTensorIsoApp O
               (_root_.SheafOfModules.unit
                 ((Stacks.SheafOfModules.Tensor.ringSheaf (J := K)) O))).hom) ≫
           (Stacks.SheafOfModules.Tensor.sheafTensor O).map u) := by
@@ -243,15 +243,15 @@ theorem whiskerRight_internalHomSecondFunctorUnitIso_comp_counit {A : Type (u + 
           Functor.whiskerLeft P
             (Functor.whiskerRight
               (((leftUnitorNatIso _).inv ≫
-                    (tensoringLeft _).map (_root_.SheafOfModules.unitIso O).hom) ≫
-                  (_root_.SheafOfModules.sheafTensorIsoApp O
+                    (tensoringLeft _).map (unitIso O).hom) ≫
+                  (sheafTensorIsoApp O
                     (_root_.SheafOfModules.unit
                       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := K)) O))).hom)
               Q)) :=
   Eq.trans
     (congrArg (fun τ ↦ Functor.whiskerRight (Functor.whiskerLeft E τ) Q ≫ adjE.counit)
       (internalHomSecondFunctorUnitIso_hom_eq_sheafTensor O))
-    (whiskerRight_conjugateEquiv_comp_counit adjP adjE
+    (CategoryTheory.whiskerRight_conjugateEquiv_comp_counit adjP adjE
       (sheafTensorHomAdjunction O
         (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := K)) O))) _)
 
@@ -291,7 +291,7 @@ theorem whiskerRight_internalHomSecondFunctorUnitIso_comp_counit_symm {A : Type 
           (sheafTensorHomAdjunction O
             (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := K)) O)))
           Adjunction.id) _).symm)
-    (whiskerRight_conjugateEquiv_comp_counit adjP adjE
+    (CategoryTheory.whiskerRight_conjugateEquiv_comp_counit adjP adjE
       (sheafTensorHomAdjunction O
         (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := K)) O))) _)
 
@@ -303,12 +303,12 @@ open Stacks.SheafOfModules.InternalHom
 
 universe u
 
-variable (S : ClosedQuotientMorphismOfRingedSpaces.{u})
+variable (S : Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.{u})
 
 /-- The structure sheaf of `Z` as a module over itself, in the spelling of the ringed site
 `siteZ` — the spelling the trivialisation
 `Stacks.SheafOfModules.InternalHom.internalHomSecondFunctorUnitIso` is stated in. -/
-abbrev structureSheafModuleZ : SheafOfModules.{u} (structureSheafRing S.Z) :=
+abbrev _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.structureSheafModuleZ : SheafOfModules.{u} (Stacks.structureSheafRing S.Z) :=
   _root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := S.siteZ)) S.Z.sheaf)
 
 /-- **The threefold adjunction of the underived form of [Stacks, Tag 0E2I], unfolded.**  Two
@@ -318,9 +318,9 @@ tensor--internal-Hom adjunction of [Stacks, Tag 03EO] on `Z` composed with the e
 adjunction of [Stacks, Tag 0A75].  Spelling the composite out is what lets a generic statement
 about `adj₁.comp (adj₂.comp adj₃)` be applied without the unifier being asked to discover the
 unfolding underneath a `CategoryTheory.conjugateEquiv`. -/
-theorem pushforwardTensorPullbackAdjunction_eq (N : SheafOfModules.{u} (structureSheafRing S.Z)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardTensorPullbackAdjunction_eq (N : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) :
     S.pushforwardTensorPullbackAdjunction N =
-      (modulePullbackPushforwardAdjunction S.i).comp
+      (Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction S.i).comp
         ((sheafTensorHomAdjunction S.Z.sheaf N).comp
           S.modulePushforwardSheafHomExactSupportAdjunction) :=
   rfl
@@ -333,25 +333,25 @@ of [Stacks, Tag 0096], the exact-support adjunction of [Stacks, Tag 0A75] and th
 tensor--internal-Hom adjunction of [Stacks, Tag 03EO] at `𝒪_Z`; the threefold composite is
 `pushforwardTensorPullbackAdjunction` at `𝒪_Z` by
 `pushforwardTensorPullbackAdjunction_eq`. -/
-theorem whiskerRight_conjugateEquiv_comp_counit_exactSupport
-    (ζ : 𝟭 (_root_.SheafOfModules.{u} (structureSheafRing S.Z)) ⟶
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.whiskerRight_conjugateEquiv_comp_counit_exactSupport
+    (ζ : 𝟭 (_root_.SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ⟶
       (Stacks.SheafOfModules.Tensor.sheafTensor ⟨(S.Z).presheaf, (S.Z).IsSheaf⟩).obj
         S.structureSheafModuleZ) :
     Functor.whiskerRight
           (Functor.whiskerLeft S.sheafHomExactSupport
             (conjugateEquiv (sheafTensorHomAdjunction S.Z.sheaf S.structureSheafModuleZ)
               Adjunction.id ζ))
-          (modulePushforward S.i) ≫
+          (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i) ≫
         S.modulePushforwardSheafHomExactSupportAdjunction.counit =
       conjugateEquiv
-        ((modulePullbackPushforwardAdjunction S.i).comp
+        ((Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction S.i).comp
           ((sheafTensorHomAdjunction S.Z.sheaf S.structureSheafModuleZ).comp
             S.modulePushforwardSheafHomExactSupportAdjunction))
         Adjunction.id
-        ((modulePullbackPushforwardAdjunction S.i).unit ≫
-          Functor.whiskerLeft (modulePullback S.i)
-            (Functor.whiskerRight ζ (modulePushforward S.i))) :=
-  whiskerRight_conjugateEquiv_comp_counit (modulePullbackPushforwardAdjunction S.i)
+        ((Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction S.i).unit ≫
+          Functor.whiskerLeft (Stacks.RingedSpaceModuleAdjunction.modulePullback S.i)
+            (Functor.whiskerRight ζ (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i))) :=
+  Stacks.CategoryTheory.whiskerRight_conjugateEquiv_comp_counit (Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction S.i)
     S.modulePushforwardSheafHomExactSupportAdjunction
     (sheafTensorHomAdjunction S.Z.sheaf S.structureSheafModuleZ) ζ
 
@@ -372,21 +372,21 @@ it is by
 `Stacks.SheafOfModules.InternalHom.internalHomSecondFunctorUnitIso_hom_eq_sheafTensor`; writing
 it as the unitor here is not possible, for the reasons recorded on
 `Stacks.SheafOfModules.InternalHom.whiskerRight_internalHomSecondFunctorUnitIso_comp_counit`. -/
-theorem internalHomSecondFunctorUnitIso_whiskered_comp_counit :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.internalHomSecondFunctorUnitIso_whiskered_comp_counit :
     Functor.whiskerRight
           (Functor.whiskerLeft S.sheafHomExactSupport
-            (internalHomSecondFunctorUnitIso S.Z.sheaf).hom) (modulePushforward S.i) ≫
+            (internalHomSecondFunctorUnitIso S.Z.sheaf).hom) (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i) ≫
         S.modulePushforwardSheafHomExactSupportAdjunction.counit =
       conjugateEquiv (S.pushforwardTensorPullbackAdjunction S.structureSheafModuleZ)
         Adjunction.id
-        ((modulePullbackPushforwardAdjunction S.i).unit ≫
-          Functor.whiskerLeft (modulePullback S.i)
+        ((Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction S.i).unit ≫
+          Functor.whiskerLeft (Stacks.RingedSpaceModuleAdjunction.modulePullback S.i)
             (Functor.whiskerRight
               ((conjugateEquiv (sheafTensorHomAdjunction S.Z.sheaf S.structureSheafModuleZ)
                   Adjunction.id).symm (internalHomSecondFunctorUnitIso S.Z.sheaf).hom)
-              (modulePushforward S.i))) :=
+              (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i))) :=
   whiskerRight_internalHomSecondFunctorUnitIso_comp_counit_symm S.siteZ S.Z.sheaf
-    (modulePullbackPushforwardAdjunction S.i) S.modulePushforwardSheafHomExactSupportAdjunction
+    (Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction S.i) S.modulePushforwardSheafHomExactSupportAdjunction
 
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 

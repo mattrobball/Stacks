@@ -35,18 +35,20 @@ its morphism types are small, hence it is essentially small there, and
 * [Stacks Project, Tag 09VL](https://stacks.math.columbia.edu/tag/09VL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
 /-- Every slice of the total Zariski site of a simplicial scheme is essentially small in the
 universe of the schemes: an object of `Over U` is an object of the site together with an arrow
 into `U`, so the type of objects lies in that universe and all morphism types are small. -/
-public instance essentiallySmall_over_zariskiOpen (X : SimplicialObject Scheme.{u})
+public instance essentiallySmall_over_zariskiOpen (X : SimplicialObject AlgebraicGeometry.Scheme.{u})
     (U : ZariskiOpen X) : EssentiallySmall.{u} (Over U) :=
   essentiallySmall_of_small_of_locallySmall (Over U)
 
@@ -57,7 +59,7 @@ Not an instance: instance search finds this through Mathlib's plus construction
 (`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
 the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
 elaborated form; use it by name only where a term is wanted. -/
-public theorem zariskiOver_hasSheafify (X : SimplicialObject Scheme.{u}) (U : ZariskiOpen X) :
+public theorem zariskiOver_hasSheafify (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) (U : ZariskiOpen X) :
     HasSheafify ((zariskiTopology X).over U) AddCommGrpCat.{u} := by
   let : CategoryTheory.Limits.PreservesLimits (forget AddCommGrpCat.{u}) :=
     AddCommGrpCat.forget_preservesLimits
@@ -70,7 +72,7 @@ Not an instance: instance search finds this through Mathlib's plus construction
 (`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
 the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
 elaborated form; use it by name only where a term is wanted. -/
-public theorem zariskiOver_wEqualsLocallyBijective (X : SimplicialObject Scheme.{u})
+public theorem zariskiOver_wEqualsLocallyBijective (X : SimplicialObject AlgebraicGeometry.Scheme.{u})
     (U : ZariskiOpen X) :
     ((zariskiTopology X).over U).WEqualsLocallyBijective AddCommGrpCat.{u} := by
   let : CategoryTheory.Limits.PreservesLimits (forget AddCommGrpCat.{u}) :=
@@ -81,3 +83,4 @@ public theorem zariskiOver_wEqualsLocallyBijective (X : SimplicialObject Scheme.
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

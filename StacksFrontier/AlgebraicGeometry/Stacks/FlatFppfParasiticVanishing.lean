@@ -95,12 +95,14 @@ Everything else is proved, with no hypothesis on `𝒳`.
 * [Stacks Project, Tag 0H14](https://stacks.math.columbia.edu/tag/0H14)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedLowerShriek
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe t v₁ u₁ u w
 
@@ -124,7 +126,7 @@ private theorem isZero_sheafAb_iff {C : Type u₁} [Category.{v₁} C]
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **Stacks 07AR (2), read on abelian sheaves.** The restriction `g⁻¹F` of an abelian sheaf `F`
@@ -167,10 +169,11 @@ theorem isZero_derivedAbelianRestriction_iff
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]
   refine forall_congr' fun n => ?_
   rw [← isZero_abelianRestriction_iff]
-  exact (((Stacks.Cohomology.DerivedLowerShriek.abelianRestriction.{u + 1}
+  exact (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.Cohomology.DerivedLowerShriek.abelianRestriction.{u + 1}
     (inclusionTopology B S hS 𝒳) (fppfTopology B S hS 𝒳)
-    (objectProperty B S hS 𝒳).ι).mapDerivedCategoryHomologyIso n).app K).isZero_iff
+    (objectProperty B S hS 𝒳).ι) n)).app K).isZero_iff
 
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

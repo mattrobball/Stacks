@@ -251,7 +251,7 @@ private noncomputable def extensionClass [HasExt.{u} FreydRep.{u}] (α : Ordinal
 private lemma extensionClass_injective [hExt : HasExt.{u} FreydRep.{u}] :
     Function.Injective extensionClass := by
   intro α β hclass
-  obtain ⟨φ, hinc, -⟩ := ((Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum FreydRep
+  obtain ⟨φ, hinc, -⟩ := ((CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum FreydRep
       (trivialRep (AddCommGrpCat.of Zbig)) (trivialRep (AddCommGrpCat.of Zbig))).2.1 _ _
       (includeNat α) (projectNat α) (extensionShortComplex α).zero
       (includeNat β) (projectNat β) (extensionShortComplex β).zero

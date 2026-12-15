@@ -3,6 +3,7 @@ module
 public import StacksFrontier.RingTheory.Flat.AdicFiltration
 import StacksCore.Tactic.EgaSgaAttribute
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -46,6 +47,7 @@ those of 0AS8 verbatim, and `hN` is the extra hypothesis that makes the conclusi
 -/
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Flatness over `R ⧸ ⊥` is flatness over `R`.**  For `J = ⊥` the two quotient maps
 `R → R ⧸ J` and `M → M ⧸ (J • ⊤)` are bijective, and the second is semilinear over the first, so
@@ -89,3 +91,4 @@ public theorem flat_of_pow_eq_bot_of_exact {R : Type u} [CommRing R] (I : Ideal 
 end Module
 
 end
+end Stacks

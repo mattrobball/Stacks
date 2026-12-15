@@ -61,57 +61,59 @@ So the source's composition of the étale atlas with the smooth structure morphi
 * [Stacks Project, Tag 07W4](https://stacks.math.columbia.edu/tag/07W4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The identity of a representable presheaf on the big fppf site is an étale chart. -/
-theorem etale_presheaf_id_yoneda (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem etale_presheaf_id_yoneda (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS) :
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj T)) :=
   AlgebraicGeometry.presheaf_id_of_iso B S hS _
     (fun {_ _} g hg ↦ by
       have := hg
       have : IsIso ((BigFppfOver.toScheme B S hS).map g) := inferInstance
-      exact inferInstanceAs (Etale ((BigFppfOver.toScheme B S hS).map g))) T
+      exact inferInstanceAs (AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g))) T
 
 /-- The scheme morphism underlying the Yoneda preimage of an étale chart followed by a smooth
 morphism to a representable is smooth. -/
-private theorem smooth_map_preimage_of_isSmooth (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem smooth_map_preimage_of_isSmooth (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {T U : BigFppfOver B S hS} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : yoneda.obj U ⟶ F) (f : F ⟶ yoneda.obj T) (hf : IsSmooth B S hS f)
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
-    Smooth ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ f))) :=
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ f))) :=
   hf U T a (𝟙 (yoneda.obj T)) _ ha (etale_presheaf_id_yoneda B S hS T)
     (by rw [yoneda.map_preimage]; simp)
 
 /-- **Stacks 06M1.** An algebraic space over `S` which is smooth over the spectrum of a field
 is regular. -/
 @[stacks 06M1]
-theorem isRegular_of_isSmooth_over_field (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isRegular_of_isSmooth_over_field (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (k : Type u) [Field k] (T : BigFppfOver B S hS)
-    (hT : (BigFppfOver.toScheme B S hS).obj T = Spec (.of k))
+    (hT : (BigFppfOver.toScheme B S hS).obj T = AlgebraicGeometry.Spec (.of k))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (f : F ⟶ yoneda.obj T) (hf : IsSmooth B S hS f) :
-    HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} ↦ IsRegular X) := by
+    HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} ↦ IsRegular X) := by
   obtain ⟨U, a, hsurj, hetale⟩ := hF.exists_atlas
   refine ⟨U, a, hsurj, hetale, ?_⟩
   have hsmooth := smooth_map_preimage_of_isSmooth B S hS a f hf hetale
-  have : Smooth (eqToHom hT) := inferInstance
+  have : AlgebraicGeometry.Smooth (eqToHom hT) := inferInstance
   exact AlgebraicGeometry.isRegular_of_smooth_over_field (k := k)
     ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ f)) ≫ eqToHom hT)
 
 /-- The structure morphism of the canonical field-valued representative above a point `z` of
 the scheme representing `U`, read on underlying schemes: it is the canonical morphism from the
 spectrum of the residue field at `z`, followed by the structure morphism of `U`. -/
-private theorem toBase_schemePointRepresentative (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem toBase_schemePointRepresentative (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (U : BigFppfOver B S hS)
     (z : (BigFppfOver.toScheme B S hS).obj U) :
     (schemePointRepresentative B S hS U z).toBase =
@@ -121,7 +123,7 @@ private theorem toBase_schemePointRepresentative (B : BigFppfSite.{u}) (S : Sche
 
 section BaseField
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 attribute [local instance] pointTopology
 
@@ -130,51 +132,51 @@ smooth over `Spec k`. The points of `|X|` represented by a morphism `Spec k' ⟶
 with `k'` a finite separable extension of `k` are dense in `|X|`. -/
 @[stacks 07W4]
 theorem dense_setOf_class_finiteSeparable_of_isSmooth
-    {X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
     (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))))
-    (hf : IsSmooth B (Spec (.of k)) hk f) :
-    Dense {x : points B (Spec (.of k)) hk X |
-      ∃ p : FieldValuedPoint B (Spec (.of k)) hk X,
-        p.class B (Spec (.of k)) hk X = x ∧
+    (hf : IsSmooth B (AlgebraicGeometry.Spec (.of k)) hk f) :
+    Dense {x : points B (AlgebraicGeometry.Spec (.of k)) hk X |
+      ∃ p : FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hk X,
+        p.class B (AlgebraicGeometry.Spec (.of k)) hk X = x ∧
           ∃ alg : Algebra k p.carrier,
             letI := alg
             Module.Finite k p.carrier ∧ Algebra.IsSeparable k p.carrier ∧
-              p.toBase = Spec.map (CommRingCat.ofHom (algebraMap k p.carrier))} := by
+              p.toBase = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k p.carrier))} := by
   obtain ⟨U, a, haSurj, haEtale⟩ := hX.exists_atlas
-  let h : U ⟶ (Over.mk (𝟙 (B.obj hk)) : BigFppfOver B (Spec (.of k)) hk) :=
+  let h : U ⟶ (Over.mk (𝟙 (B.obj hk)) : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) :=
     yoneda.preimage (a ≫ f)
-  let Z := (BigFppfOver.toScheme B (Spec (.of k)) hk).obj U
-  let g : Z ⟶ Spec (.of k) := (BigFppfOver.toScheme B (Spec (.of k)) hk).map h
-  have hgSmooth : Smooth g := smooth_map_preimage_of_isSmooth B (Spec (.of k)) hk a f hf haEtale
+  let Z := (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj U
+  let g : Z ⟶ AlgebraicGeometry.Spec (.of k) := (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map h
+  have hgSmooth : AlgebraicGeometry.Smooth g := smooth_map_preimage_of_isSmooth B (AlgebraicGeometry.Spec (.of k)) hk a f hf haEtale
   have hgBase : g = B.inclusion.map U.hom :=
     congrArg B.inclusion.map (show h.left = U.hom by simpa using Over.w h)
   rw [dense_iff_inter_open]
   intro O hO hOne
   obtain ⟨y, hyO⟩ := hOne
   obtain ⟨q, hq⟩ :=
-    (surjective_iff_surjective_pointsMap B (Spec (.of k)) hk X hX U a).1 haSurj y
-  have hWne : (pointsMap B (Spec (.of k)) hk (yoneda.obj U) a ⁻¹' O).Nonempty :=
+    (surjective_iff_surjective_pointsMap B (AlgebraicGeometry.Spec (.of k)) hk X hX U a).1 haSurj y
+  have hWne : (pointsMap B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U) a ⁻¹' O).Nonempty :=
     ⟨q, by rw [Set.mem_preimage, hq]; exact hyO⟩
   obtain ⟨V, hVopen, hVmem⟩ :=
-    (isOpen_yoneda_iff_isSchemeOpen B (Spec (.of k)) hk U _).1
-      ((continuous_pointsMap B (Spec (.of k)) hk a).isOpen_preimage O hO)
+    (isOpen_yoneda_iff_isSchemeOpen B (AlgebraicGeometry.Spec (.of k)) hk U _).1
+      ((continuous_pointsMap B (AlgebraicGeometry.Spec (.of k)) hk a).isOpen_preimage O hO)
   have hVne : V.Nonempty := by
     obtain ⟨q₀, hq₀⟩ := hWne
     refine Quot.inductionOn (motive := fun w ↦
-      w ∈ pointsMap B (Spec (.of k)) hk (yoneda.obj U) a ⁻¹' O → V.Nonempty) q₀ ?_ hq₀
+      w ∈ pointsMap B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U) a ⁻¹' O → V.Nonempty) q₀ ?_ hq₀
     intro p hp
-    exact ⟨schemePoint B (Spec (.of k)) hk U p, (hVmem p).1 hp⟩
+    exact ⟨schemePoint B (AlgebraicGeometry.Spec (.of k)) hk U p, (hVmem p).1 hp⟩
   obtain ⟨z, hzV, hz⟩ := dense_iff_inter_open.1
     (dense_closedPoints_with_finite_separable_residueField_of_smooth g) V hVopen hVne
-  have hpO : pointsMap B (Spec (.of k)) hk (yoneda.obj U) a
-      ((schemePointRepresentative B (Spec (.of k)) hk U z).class B (Spec (.of k)) hk
+  have hpO : pointsMap B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U) a
+      ((schemePointRepresentative B (AlgebraicGeometry.Spec (.of k)) hk U z).class B (AlgebraicGeometry.Spec (.of k)) hk
         (yoneda.obj U)) ∈ O :=
     (hVmem _).2 (by rw [schemePointRepresentative_point]; exact hzV)
-  refine ⟨_, hpO, FieldValuedPoint.map B (Spec (.of k)) hk (yoneda.obj U) a
-    (schemePointRepresentative B (Spec (.of k)) hk U z), rfl,
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Z.Γevaluation z).hom.toAlgebra, hz.2.1, hz.2.2, ?_⟩
-  change (schemePointRepresentative B (Spec (.of k)) hk U z).toBase = _
+  refine ⟨_, hpO, FieldValuedPoint.map B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U) a
+    (schemePointRepresentative B (AlgebraicGeometry.Spec (.of k)) hk U z), rfl,
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Z.Γevaluation z).hom.toAlgebra, hz.2.1, hz.2.2, ?_⟩
+  change (schemePointRepresentative B (AlgebraicGeometry.Spec (.of k)) hk U z).toBase = _
   rw [toBase_schemePointRepresentative, ← hgBase]
   exact (SpecMap_algebraMap_residueField g z).symm
 
@@ -183,3 +185,4 @@ end BaseField
 end AlgebraicGeometry.Space
 
 end
+end Stacks

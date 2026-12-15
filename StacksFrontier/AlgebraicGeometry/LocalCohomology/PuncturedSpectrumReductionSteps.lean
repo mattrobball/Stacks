@@ -154,7 +154,7 @@ theorem isCoherent_pushforward_structureSheaf_of_forall_affineOpen {Z W : Scheme
     [IsLocallyNoetherian Z] (j : W ⟶ Z) [IsOpenImmersion j]
     (h : ∀ V : Z.affineOpens, Module.Finite (ToType Γ(Z, V.val))
       Γ(Spec Γ(Z, V.val), V.property.fromSpec ⁻¹ᵁ j.opensRange)) :
-    ((Scheme.Modules.pushforward j).obj (SheafOfModules.unit.{u} W.ringCatSheaf)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj (SheafOfModules.unit.{u} W.ringCatSheaf))) := by
   have := Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit W
   have : ((Scheme.Modules.pushforward j).obj
       (SheafOfModules.unit.{u} W.ringCatSheaf)).IsQuasicoherent :=
@@ -220,12 +220,12 @@ isomorphism being flat by `RingHom.Flat.of_bijective`), and the punctured spectr
 the punctured spectrum by `puncturedSpectrum_eq_preimage_of_ringEquiv`. -/
 theorem isCoherent_pushforward_structureSheaf_puncturedSpectrum_of_ringEquiv {A B : Type u}
     [CommRing A] [CommRing B] [IsNoetherianRing A] [IsLocalRing A] [IsLocalRing B] (e : A ≃+* B)
-    (h : ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum A).ι).obj
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum A).ι).obj
       (SheafOfModules.unit.{u}
-        (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf)).IsCoherent) :
-    ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum B).ι).obj
+        (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum B).ι).obj
       (SheafOfModules.unit.{u}
-        (Stacks.Divisors.puncturedSpectrum B).toScheme.ringCatSheaf)).IsCoherent := by
+        (Stacks.Divisors.puncturedSpectrum B).toScheme.ringCatSheaf))) := by
   have hB : IsNoetherianRing B := isNoetherianRing_of_ringEquiv A e
   have hBc : IsNoetherianRing (CommRingCat.of B) := hB
   have hfin := module_finite_sections_preimage_of_flat_of_isNoetherianRing
@@ -249,15 +249,15 @@ up to the isomorphism `IsLocalization.algEquiv`; the induction of [Stacks, Tag 0
 `isCoherent_pushforward_structureSheaf_puncturedSpectrum_of_ringEquiv` supplies. -/
 theorem isCoherent_pushforward_structureSheaf_puncturedSpectrum_localization {Z : Scheme.{u}}
     [IsLocallyNoetherian Z] {V : Z.Opens} (hV : IsAffineOpen V) (z : Z) (hz : z ∈ V)
-    (h : ((Scheme.Modules.pushforward
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward
         (Stacks.Divisors.puncturedSpectrum (Z.presheaf.stalk z)).ι).obj
       (SheafOfModules.unit.{u} (Stacks.Divisors.puncturedSpectrum
-        (Z.presheaf.stalk z)).toScheme.ringCatSheaf)).IsCoherent) :
-    ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum
+        (Z.presheaf.stalk z)).toScheme.ringCatSheaf)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum
         (Localization.AtPrime (hV.primeIdealOf ⟨z, hz⟩).asIdeal)).ι).obj
       (SheafOfModules.unit.{u} (Stacks.Divisors.puncturedSpectrum
         (Localization.AtPrime
-          (hV.primeIdealOf ⟨z, hz⟩).asIdeal)).toScheme.ringCatSheaf)).IsCoherent := by
+          (hV.primeIdealOf ⟨z, hz⟩).asIdeal)).toScheme.ringCatSheaf))) := by
   have : IsNoetherianRing Γ(Z, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
   let : Algebra (ToType Γ(Z, V)) (ToType (Z.presheaf.stalk z)) :=
     Z.presheaf.algebra_section_stalk (U := V) ⟨z, hz⟩
@@ -312,8 +312,8 @@ coherent**, over a Noetherian affine base. This is the conclusion the induction 
 [Stacks, Tag 0BK1] reaches at a prime whose punctured open is already everything, by
 `eq_top_of_closedPoint_mem`. -/
 theorem isCoherent_pushforward_structureSheaf_top (R : CommRingCat.{u}) [IsNoetherianRing R] :
-    ((Scheme.Modules.pushforward (⊤ : (Spec R).Opens).ι).obj
-      (SheafOfModules.unit.{u} (⊤ : (Spec R).Opens).toScheme.ringCatSheaf)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (⊤ : (Spec R).Opens).ι).obj
+      (SheafOfModules.unit.{u} (⊤ : (Spec R).Opens).toScheme.ringCatSheaf))) :=
   isCoherent_pushforward_structureSheaf_of_module_finite_sections R ⊤
     (module_finite_sections_top R)
 

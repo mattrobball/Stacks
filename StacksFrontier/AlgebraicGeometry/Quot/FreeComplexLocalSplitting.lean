@@ -36,15 +36,17 @@ of `G` there is the kernel functor of a matrix (Stacks 08JX, the last paragraph 
 * [Stacks Project, Tag 08JX](https://stacks.math.columbia.edu/tag/08JX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Matrix
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Matrix
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Morphisms of free modules are matrices -/
 
@@ -54,25 +56,25 @@ variable (T : BigFppfOver B S hS)
 
 /-- **The matrix of functions of a morphism of free modules**: its entries are the values of its
 components. -/
-def matOf {n m : ℕ} (φ : freeObj (unitT T) n ⟶ freeObj (unitT T) m) :
+def matOf {n m : ℕ} (φ : CategoryTheory.freeObj (unitT T) n ⟶ CategoryTheory.freeObj (unitT T) m) :
     Matrix (Fin n) (Fin m) (Gam T) :=
   fun j k => unitEndValueHom T (biproduct.ι (fun _ : Fin n => unitT T) j ≫ φ ≫
     biproduct.π (fun _ : Fin m => unitT T) k)
 
 /-- **Every morphism of free modules is the morphism of its matrix.** -/
-theorem matMap_matOf {n m : ℕ} (φ : freeObj (unitT T) n ⟶ freeObj (unitT T) m) :
+theorem matMap_matOf {n m : ℕ} (φ : CategoryTheory.freeObj (unitT T) n ⟶ CategoryTheory.freeObj (unitT T) m) :
     matMap T (matOf T φ) = φ := by
   refine biproduct.hom_ext' _ _ fun j => biproduct.hom_ext _ _ fun k => ?_
-  rw [Category.assoc, Category.assoc, ι_freeMat_π]
+  rw [Category.assoc, Category.assoc, CategoryTheory.ι_freeMat_π]
   exact funEnd_unitEndValueHom T _
 
 /-- The matrix of the morphism of a matrix is the matrix. -/
 theorem matOf_matMap {n m : ℕ} (M : Matrix (Fin n) (Fin m) (Gam T)) :
     matOf T (matMap T M) = M := by
   funext j k
-  change unitEndValueHom T (biproduct.ι (fun _ : Fin n => unitT T) j ≫ freeMat _ _ ≫
+  change unitEndValueHom T (biproduct.ι (fun _ : Fin n => unitT T) j ≫ CategoryTheory.freeMat _ _ ≫
     biproduct.π (fun _ : Fin m => unitT T) k) = M j k
-  rw [ι_freeMat_π, unitEndValueHom_funEnd]
+  rw [CategoryTheory.ι_freeMat_π, unitEndValueHom_funEnd]
 
 /-- A matrix is determined by its morphism of free modules. -/
 theorem matMap_injective {n m : ℕ} :
@@ -86,15 +88,15 @@ end Matrices
 /-! ### Principal opens as objects of the site -/
 
 /-- The kernel of evaluation of global functions at a point is a prime ideal. -/
-instance _root_.AlgebraicGeometry.Scheme.isPrime_ker_evaluation (X : Scheme.{u}) (x : X) :
+instance _root_.Stacks.AlgebraicGeometry.Scheme.isPrime_ker_evaluation (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     (RingHom.ker (X.evaluation ⊤ x trivial).hom).IsPrime :=
   RingHom.ker_isPrime _
 
 /-- A point outside the kernel of evaluation of `a` lies in the image of a map onto `D(a)`. -/
-private theorem mem_range_of_range_eq_basicOpen {X Y : Scheme.{u}} {g : Y ⟶ X} {a : Γ(X, ⊤)}
+private theorem mem_range_of_range_eq_basicOpen {X Y : AlgebraicGeometry.Scheme.{u}} {g : Y ⟶ X} {a : Γ(X, ⊤)}
     (x : X) (hrange : Set.range g.base = (X.basicOpen a : Set _))
     (ha : a ∉ RingHom.ker (X.evaluation ⊤ x trivial).hom) : x ∈ Set.range g.base := by
-  rw [hrange, SetLike.mem_coe, ← Scheme.evaluation_ne_zero_iff_mem_basicOpen (U := ⊤) _ x trivial]
+  rw [hrange, SetLike.mem_coe, ← AlgebraicGeometry.Scheme.evaluation_ne_zero_iff_mem_basicOpen (U := ⊤) _ x trivial]
   exact fun h => ha (RingHom.mem_ker.mpr h)
 
 /-- **A principal open of a scheme of the site, as an object of the site**: an open immersion
@@ -107,7 +109,7 @@ theorem exists_basicOpen_test (c : BigFppfOver B S hS) (a : Gam c) :
         IsUnit (((BigFppfOver.toScheme B S hS).map t).appTop.hom a) := by
   let X := (BigFppfOver.toScheme B S hS).obj c
   let V := X.basicOpen a
-  have hV : B.Contains (V : Scheme.{u}) := B.contains_coe_opens c.left.property V
+  have hV : B.Contains (V : AlgebraicGeometry.Scheme.{u}) := B.contains_coe_opens c.left.property V
   obtain ⟨d, t, e, ht⟩ := exists_siteObject_toScheme_map_eq B S hS hV V.ι
   refine ⟨d, t, ?_, ?_, ?_⟩
   · rw [ht]; infer_instance
@@ -116,13 +118,13 @@ theorem exists_basicOpen_test (c : BigFppfOver B S hS) (a : Gam c) :
         change (e.inv ≫ e.hom).base y = y
         rw [e.inv_hom_id]
         rfl⟩
-    rw [ht, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hsurj, Set.image_univ,
-      Scheme.Opens.range_ι]
-  · rw [ht, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply]
+    rw [ht, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hsurj, Set.image_univ,
+      AlgebraicGeometry.Scheme.Opens.range_ι]
+  · rw [ht, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply]
     refine IsUnit.map _ ?_
-    rw [Scheme.Opens.ι_appTop]
+    rw [AlgebraicGeometry.Scheme.Opens.ι_appTop]
     have hle : V.ι ''ᵁ ⊤ ≤ X.basicOpen a := by
-      rw [Scheme.Hom.image_top_eq_opensRange, Scheme.Opens.opensRange_ι]
+      rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     have h := (X.toRingedSpace.isUnit_res_basicOpen a).map (X.presheaf.map (homOfLE hle).op).hom
     have h2 : (X.presheaf.map (homOfLE (le_top : V.ι ''ᵁ ⊤ ≤ ⊤)).op).hom a =
         (X.presheaf.map (homOfLE hle).op).hom
@@ -151,13 +153,13 @@ structure FreeTruncation {T : BigFppfOver B S hS}
   /-- The rank in degree `1`. -/
   m : ℕ
   /-- The term in degree `-2` is free. -/
-  e₂ : G.X (-2) ≅ freeObj (unitT T) n₂
+  e₂ : G.X (-2) ≅ CategoryTheory.freeObj (unitT T) n₂
   /-- The term in degree `-1` is free. -/
-  e₁ : G.X (-1) ≅ freeObj (unitT T) n₁
+  e₁ : G.X (-1) ≅ CategoryTheory.freeObj (unitT T) n₁
   /-- The term in degree `0` is free. -/
-  e₀ : G.X 0 ≅ freeObj (unitT T) n₀
+  e₀ : G.X 0 ≅ CategoryTheory.freeObj (unitT T) n₀
   /-- The term in degree `1` is free. -/
-  e₁' : G.X 1 ≅ freeObj (unitT T) m
+  e₁' : G.X 1 ≅ CategoryTheory.freeObj (unitT T) m
   /-- The matrix of the differential out of degree `-2`. -/
   D₂ : Matrix (Fin n₂) (Fin n₁) (Gam T)
   /-- The matrix of the differential out of degree `-1`. -/
@@ -175,9 +177,9 @@ variable {T : BigFppfOver B S hS}
 
 /-- Free terms in degrees `-2, …, 1` give a `FreeTruncation`, the matrices being those of the
 differentials. -/
-def ofIsos {n₂ n₁ n₀ m : ℕ} (e₂ : G.X (-2) ≅ freeObj (unitT T) n₂)
-    (e₁ : G.X (-1) ≅ freeObj (unitT T) n₁) (e₀ : G.X 0 ≅ freeObj (unitT T) n₀)
-    (e₁' : G.X 1 ≅ freeObj (unitT T) m) : FreeTruncation G where
+def ofIsos {n₂ n₁ n₀ m : ℕ} (e₂ : G.X (-2) ≅ CategoryTheory.freeObj (unitT T) n₂)
+    (e₁ : G.X (-1) ≅ CategoryTheory.freeObj (unitT T) n₁) (e₀ : G.X 0 ≅ CategoryTheory.freeObj (unitT T) n₀)
+    (e₁' : G.X 1 ≅ CategoryTheory.freeObj (unitT T) m) : FreeTruncation G where
   n₂ := n₂
   n₁ := n₁
   n₀ := n₀
@@ -212,7 +214,7 @@ variable {T' : BigFppfOver B S hS}
 /-- Inverse image along a morphism of schemes, read through `f^*𝒪^n ≅ 𝒪^n`, carries a morphism
 of free modules with a given matrix to the morphism of the pulled back matrix. -/
 theorem pull_map_eq (t : T' ⟶ T) {X₀ X₁ : toposModules B S hS ((schemeSpaceFunctor B S hS).obj T)}
-    {n m : ℕ} (a : X₀ ≅ freeObj (unitT T) n) (b : X₁ ≅ freeObj (unitT T) m)
+    {n m : ℕ} (a : X₀ ≅ CategoryTheory.freeObj (unitT T) n) (b : X₁ ≅ CategoryTheory.freeObj (unitT T) m)
     (M : Matrix (Fin n) (Fin m) (Gam T)) (g : X₀ ⟶ X₁) (hg : g = a.hom ≫ matMap T M ≫ b.inv) :
     ((toposModulePullbackData B S hS).pull ((schemeSpaceFunctor B S hS).map t)).map g =
       (((toposModulePullbackData B S hS).pull ((schemeSpaceFunctor B S hS).map t)).mapIso a ≪≫
@@ -262,7 +264,7 @@ theorem fibre_exact (Φ : FreeTruncation G) (x : (BigFppfOver.toScheme B S hS).o
         (((BigFppfOver.toScheme B S hS).obj T).evaluation ⊤ x trivial).hom).ResidueField,
       v ᵥ* Φ.D₁.map (algebraMap _ _) = 0 → ∃ y, y ᵥ* Φ.D₂.map (algebraMap _ _) = v := by
   let φ := (((BigFppfOver.toScheme B S hS).obj T).evaluation ⊤ x trivial).hom
-  refine fibre_exact_of_forall_dotProduct_eq_zero φ Φ.D₂ Φ.D₁ fun v l hv hl => ?_
+  refine Stacks.Matrix.fibre_exact_of_forall_dotProduct_eq_zero φ Φ.D₂ Φ.D₁ fun v l hv hl => ?_
   obtain ⟨T', f, ι, hι⟩ := exists_residueField_test T x
   let ψ := ((BigFppfOver.toScheme B S hS).map f).appTop.hom
   let ρ : ((BigFppfOver.toScheme B S hS).obj T).residueField x →+* Gam T' := ι.symm.toRingHom
@@ -311,7 +313,7 @@ theorem exists_basicOpen_matKerIso (Φ : FreeTruncation G)
             ((((toposModulePullbackData B S hS).pull
               ((schemeSpaceFunctor B S hS).map t)).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj G) ≅ matKerFunctor d N) := by
-  obtain ⟨f, hf, r, hB⟩ := exists_away_split_of_fibre_exact _ Φ.D₂ Φ.D₁ Φ.D₂_mul_D₁
+  obtain ⟨f, hf, r, hB⟩ := Stacks.Matrix.exists_away_split_of_fibre_exact _ Φ.D₂ Φ.D₁ Φ.D₂_mul_D₁
     (Φ.fibre_exact x hvan)
   obtain ⟨d, t, hoi, hrange, hunit⟩ := exists_basicOpen_test T f
   let : Algebra (Gam T) (Gam d) := ((BigFppfOver.toScheme B S hS).map t).appTop.hom.toAlgebra
@@ -346,7 +348,7 @@ def isoOfRetractOfFactor {C : Type*} [Category* C] {X Y Z : C} (i : X ⟶ Y) (r 
 
 /-- The idempotent matrix of a retraction of a free module. -/
 theorem matOf_retract_mul_self {M : toposModules B S hS ((schemeSpaceFunctor B S hS).obj c)} {n : ℕ}
-    (i : M ⟶ freeObj (unitT c) n) (r : freeObj (unitT c) n ⟶ M) (hir : i ≫ r = 𝟙 M) :
+    (i : M ⟶ CategoryTheory.freeObj (unitT c) n) (r : CategoryTheory.freeObj (unitT c) n ⟶ M) (hir : i ≫ r = 𝟙 M) :
     matOf c (r ≫ i) * matOf c (r ≫ i) = matOf c (r ≫ i) := by
   refine matMap_injective c ?_
   change matMap c (matOf c (r ≫ i) * matOf c (r ≫ i)) = matMap c (matOf c (r ≫ i))
@@ -356,14 +358,14 @@ theorem matOf_retract_mul_self {M : toposModules B S hS ((schemeSpaceFunctor B S
 uniformly: there are `f` not vanishing at `x` and a rank `ρ` such that the summand becomes free of
 rank `ρ` after inverse image to any scheme over `c` on which `f` is a unit. -/
 theorem exists_away_free_of_retract {M : toposModules B S hS ((schemeSpaceFunctor B S hS).obj c)}
-    {n : ℕ} (i : M ⟶ freeObj (unitT c) n) (r : freeObj (unitT c) n ⟶ M) (hir : i ≫ r = 𝟙 M)
+    {n : ℕ} (i : M ⟶ CategoryTheory.freeObj (unitT c) n) (r : CategoryTheory.freeObj (unitT c) n ⟶ M) (hir : i ≫ r = 𝟙 M)
     (x : (BigFppfOver.toScheme B S hS).obj c) :
     ∃ f ∉ RingHom.ker (((BigFppfOver.toScheme B S hS).obj c).evaluation ⊤ x trivial).hom,
       ∃ ρ : ℕ, ∀ (d : BigFppfOver B S hS) (t : d ⟶ c),
         IsUnit (((BigFppfOver.toScheme B S hS).map t).appTop.hom f) →
           Nonempty (((toposModulePullbackData B S hS).pull
-            ((schemeSpaceFunctor B S hS).map t)).obj M ≅ freeObj (unitT d) ρ) := by
-  obtain ⟨f, hf, ρ, hB⟩ := exists_away_retract_of_idempotent
+            ((schemeSpaceFunctor B S hS).map t)).obj M ≅ CategoryTheory.freeObj (unitT d) ρ) := by
+  obtain ⟨f, hf, ρ, hB⟩ := Stacks.Matrix.exists_away_retract_of_idempotent
     (RingHom.ker (((BigFppfOver.toScheme B S hS).obj c).evaluation ⊤ x trivial).hom)
     (matOf c (r ≫ i)) (matOf_retract_mul_self i r hir)
   refine ⟨f, hf, ρ, fun d t hu => ?_⟩
@@ -393,7 +395,7 @@ section Assembly
 
 /-- The degree-zero sections functors of isomorphic complexes are isomorphic. -/
 def degreeZeroSectionsIsoOfIso {X : AlgebraicSpaces B S hS} {I : Type*} [Category* I]
-    {π : I ⥤ AlgebraicSpaces B S hS} (κ : PullbackData.ConeTo π X)
+    {π : I ⥤ AlgebraicSpaces B S hS} (κ : CategoryTheory.PullbackData.ConeTo π X)
     {K K' : CochainComplex (toposModules B S hS X) ℤ} (e : K ≅ K') :
     degreeZeroSectionsFunctor κ K ≅ degreeZeroSectionsFunctor κ K' :=
   @asIso _ _ _ _ (degreeZeroSectionsMap κ e.hom) (isIso_degreeZeroSectionsMap κ e.hom fun i => by
@@ -425,7 +427,7 @@ variable {c : BigFppfOver B S hS}
 degrees `-2, …, 1`: a common principal open neighbourhood on which the four summands are free. -/
 theorem exists_basicOpen_freeTruncation
     (F : CochainComplex (toposModules B S hS ((schemeSpaceFunctor B S hS).obj c)) ℤ)
-    (hF : ∀ j : ℤ, ∃ (n : ℕ) (i : F.X j ⟶ freeObj (unitT c) n) (r : freeObj (unitT c) n ⟶ F.X j),
+    (hF : ∀ j : ℤ, ∃ (n : ℕ) (i : F.X j ⟶ CategoryTheory.freeObj (unitT c) n) (r : CategoryTheory.freeObj (unitT c) n ⟶ F.X j),
       i ≫ r = 𝟙 _) (x : (BigFppfOver.toScheme B S hS).obj c) :
     ∃ (d : BigFppfOver B S hS) (t : d ⟶ c),
       _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map t) ∧
@@ -437,7 +439,7 @@ theorem exists_basicOpen_freeTruncation
   have key : ∀ j : ℤ, ∃ f ∉ p, ∃ ρ : ℕ, ∀ (d : BigFppfOver B S hS) (t : d ⟶ c),
       IsUnit (((BigFppfOver.toScheme B S hS).map t).appTop.hom f) →
         Nonempty (((toposModulePullbackData B S hS).pull ((schemeSpaceFunctor B S hS).map t)).obj
-          (F.X j) ≅ freeObj (unitT d) ρ) := fun j => by
+          (F.X j) ≅ CategoryTheory.freeObj (unitT d) ρ) := fun j => by
     obtain ⟨n, i, r, hir⟩ := hF j
     exact exists_away_free_of_retract i r hir x
   obtain ⟨f₂, hf₂, ρ₂, h₂⟩ := key (-2)
@@ -476,7 +478,7 @@ neighbourhood on which the degree-zero sections functor of `F` is the kernel fun
 of functions. -/
 theorem exists_open_matKerIso
     (F : CochainComplex (toposModules B S hS ((schemeSpaceFunctor B S hS).obj c)) ℤ)
-    (hF : ∀ j : ℤ, ∃ (n : ℕ) (i : F.X j ⟶ freeObj (unitT c) n) (r : freeObj (unitT c) n ⟶ F.X j),
+    (hF : ∀ j : ℤ, ∃ (n : ℕ) (i : F.X j ⟶ CategoryTheory.freeObj (unitT c) n) (r : CategoryTheory.freeObj (unitT c) n ⟶ F.X j),
       i ≫ r = 𝟙 _)
     (hvan : ∀ (T' : BigFppfOver B S hS) (t : T' ⟶ c),
       IsZero (((((toposModulePullbackData B S hS).pull
@@ -504,10 +506,11 @@ theorem exists_open_matKerIso
   refine ⟨d, t₂ ≫ t₁, ?_, ⟨z, ?_⟩, r, m, N,
     ⟨degreeZeroSectionsIsoOfIso _ (pullCompComplexIso t₂ t₁ F) ≪≫ e⟩⟩
   · rw [Functor.map_comp]; infer_instance
-  · rw [Functor.map_comp, Scheme.Hom.comp_base, TopCat.comp_app, hz, hy]
+  · rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app, hz, hy]
 
 end Assembly
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

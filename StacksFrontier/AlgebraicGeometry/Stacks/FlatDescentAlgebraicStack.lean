@@ -95,15 +95,17 @@ comparison 1-morphism is built.
 * [Stacks Project, Tag 06Q0](https://stacks.math.columbia.edu/tag/06Q0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 05VY at the structure sheaf**, as a proposition about the big fppf site of `S`:
 whenever `p : X ⟶ Y` is a surjective flat morphism of algebraic spaces over `S` and `p ≫ q` is
@@ -117,8 +119,9 @@ abbrev FlatDescendsAlongSurjectiveFlat : Prop :=
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Flatness passes from a chart by an algebraic space to a morphism of algebraic spaces it
 lies over.** Let `h : V ⟶ W` be a morphism of algebraic spaces over `S` and let `u`, `v` be
@@ -172,7 +175,7 @@ theorem isFlat_of_representedChart
     representingMap_comp_eq_of_twoIso B S hS
       (𝒰 := (algebraicSpaceStack.{u, w} B S hS T hT).val) (T := T) (V := V) (W := W)
       (StacksRepresentableCFG.EquivalenceOver.refl _) u.hom v.hom h
-      (Bicategory.InducedBicategory.isoHom
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom
         (f := u ≫ Bicategory.InducedBicategory.mkHom (associatedMap B S hS h).val) (g := v) hcomm)
   have hpq : Space.IsFlat B S hS (p ≫ h) := by rw [hmap]; exact hqFlatSp
   exact hdescent hT hV p h hpSurjSp hpFlatSp hpq
@@ -241,26 +244,26 @@ theorem isFlat_of_comp_of_isSurjective_of_isFlat
   let bSt : Stack.algebraicSpaceStack.{u, w} B S hS W hW ⟶ 𝒵 :=
     Bicategory.InducedBicategory.mkHom b
   let D := Stack.twoFibreProductSquareAlgebraicStacks B S hS bSt g
-  have hD : Bicategory.IsTwoFibreProduct D :=
+  have hD : CategoryTheory.Bicategory.IsTwoFibreProduct D :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS bSt g
   let E := Stack.twoFibreProductSquareAlgebraicStacks B S hS D.snd f
-  have hE : Bicategory.IsTwoFibreProduct E :=
+  have hE : CategoryTheory.Bicategory.IsTwoFibreProduct E :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS D.snd f
   -- the pasted rectangle exhibits `E.pt` over the cospan `(bSt, f ≫ g)`
   have hDEfst : IsFlat B S hS (D.paste E).fst :=
     isFlat_baseChange B S hS (f ≫ g) bSt (D.paste E)
-      (Bicategory.isTwoFibreProduct_paste hD hE) hfg
+      (CategoryTheory.Bicategory.isTwoFibreProduct_paste hD hE) hfg
   -- `E.fst`, a base change of `f`, inherits surjectivity and flatness
   have hEsurj : Stack.IsSurjective B S hS E.fst :=
     Stack.isSurjective_of_isTwoFibreProduct B S hS E.swap
-      (Bicategory.isTwoFibreProduct_swap hE) hfsurj
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hE) hfsurj
   have hEflat : IsFlat B S hS E.fst := isFlat_baseChange B S hS f D.snd E hE hfflat
   -- the comparison 1-morphism of the given diagram into `𝒲 ×_𝒵 𝒴`, smooth by the diagram's
   -- own clause
-  let Q := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b g.hom
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b g.hom
-  let k₀ : Bicategory.TwoCommSq.PreHom (Stack.diagramCone B S hS g.hom a b h η) Q :=
+  let Q := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b g.hom
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b g.hom
+  let k₀ : CategoryTheory.Bicategory.TwoCommSq.PreHom (Stack.diagramCone B S hS g.hom a b h η) Q :=
     Quotient.out (hQ.from (Stack.diagramCone B S hS g.hom a b h η))
   let kSt : Stack.algebraicSpaceStack.{u, w} B S hS V hV ⟶ D.pt :=
     Bicategory.InducedBicategory.mkHom k₀.hom
@@ -270,7 +273,7 @@ theorem isFlat_of_comp_of_isSurjective_of_isFlat
       (Space.isSmooth_id B S hS hV)
   -- `R` is `𝒱 ×_{𝒲 ×_𝒵 𝒴} ((𝒲 ×_𝒵 𝒴) ×_𝒴 𝒳)`
   let R := Stack.twoFibreProductSquareAlgebraicStacks B S hS kSt E.fst
-  have hR : Bicategory.IsTwoFibreProduct R :=
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS kSt E.fst
   let hSt : Stack.algebraicSpaceStack.{u, w} B S hS V hV ⟶
       Stack.algebraicSpaceStack.{u, w} B S hS W hW :=
@@ -280,12 +283,12 @@ theorem isFlat_of_comp_of_isSurjective_of_isFlat
   refine Stack.isFlat_of_chart B S hS hdescent hV hW h R.fst
     (R.snd ≫ (D.paste E).fst) ?_
     (Stack.isSurjective_of_isTwoFibreProduct B S hS R.swap
-      (Bicategory.isTwoFibreProduct_swap hR) hEsurj)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hR) hEsurj)
     (isFlat_baseChange B S hS E.fst kSt R hR hEflat)
     (isFlat_comp B S hS R.snd (D.paste E).fst
       (isFlat_of_isSmooth B S hS R.snd
         (isSmooth_baseChange B S hS kSt E.fst R.swap
-          (Bicategory.isTwoFibreProduct_swap hR) hkSt)) hDEfst)
+          (CategoryTheory.Bicategory.isTwoFibreProduct_swap hR) hkSt)) hDEfst)
   exact Bicategory.whiskerLeftIso R.fst hKst ≪≫ (α_ R.fst kSt D.fst).symm ≪≫
     Bicategory.whiskerRightIso R.iso D.fst ≪≫ α_ R.snd E.fst D.fst
 
@@ -300,7 +303,7 @@ than the tag. The tag sits on `isFlat_twoFibreProduct_fst_descent` below, which 
 theorem isFlat_of_isFlat_twoFibreProduct_fst
     (hdescent : Space.FlatDescendsAlongSurjectiveFlat B S hS)
     {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hgsurj : Stack.IsSurjective B S hS g)
     (hgflat : IsFlat B S hS g)
     (hfst : IsFlat B S hS P.fst) :
@@ -308,11 +311,11 @@ theorem isFlat_of_isFlat_twoFibreProduct_fst
   have hsndsurj : Stack.IsSurjective B S hS P.snd :=
     Stack.isSurjective_of_isTwoFibreProduct B S hS P hP hgsurj
   have hsndflat : IsFlat B S hS P.snd :=
-    isFlat_baseChange B S hS g f P.swap (Bicategory.isTwoFibreProduct_swap hP) hgflat
+    isFlat_baseChange B S hS g f P.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hgflat
   have htotal : IsFlat B S hS (P.snd ≫ f) :=
     (isFlat_iff_hasPropertyOnSomeSmoothDiagram B S hS (P.snd ≫ f)).2
       (Stack.hasPropertyOnSomeSmoothDiagram_of_twoIso B S hS _
-        (Bicategory.InducedBicategory.isoHom P.iso)
+        (CategoryTheory.Bicategory.InducedBicategory.isoHom P.iso)
         ((isFlat_iff_hasPropertyOnSomeSmoothDiagram B S hS (P.fst ≫ g)).1
           (isFlat_comp B S hS P.fst g hfst hgflat)))
   exact isFlat_of_comp_of_isSurjective_of_isFlat B S hS hdescent P.snd f htotal hsndsurj hsndflat
@@ -345,7 +348,7 @@ hypothesis discharged by [Stacks Project, Tag 05VY]. -/
 @[stacks 06PZ]
 theorem isFlat_twoFibreProduct_fst_descent
     {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hgsurj : Stack.IsSurjective B S hS g)
     (hgflat : IsFlat B S hS g)
     (hfst : IsFlat B S hS P.fst) :
@@ -360,3 +363,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

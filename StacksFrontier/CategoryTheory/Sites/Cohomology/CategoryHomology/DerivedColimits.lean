@@ -122,7 +122,7 @@ lemma replacementHomologyDeltaFunctor_functor (n : ℕ) :
 /-- The left derived functors of `colim_{Cᵒᵖ}`, as a homological δ-functor. -/
 abbrev derivedColimitDeltaFunctor :
     HomologicalDeltaFunctor (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) AddCommGrpCat.{max u v} :=
-  (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _).leftDerivedHomologicalDeltaFunctor
+  (CategoryTheory.Functor.leftDerivedHomologicalDeltaFunctor (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _))
 
 /-! ### The degree-zero comparison -/
 

@@ -66,9 +66,10 @@ the universe of objects of the site, or from
 * [Stacks Project, Tag 05NB](https://stacks.math.columbia.edu/tag/05NB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 noncomputable section
 
@@ -296,3 +297,4 @@ end Deformation.ComplexLift
 end
 
 end
+end Stacks

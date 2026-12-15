@@ -37,17 +37,19 @@ soon as `φ` is an isomorphism of schemes. This is the hypothesis of
 * [Stacks Project, Tag 0ERW](https://stacks.math.columbia.edu/tag/0ERW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (E : Modules.{u, u} B S hS X.obj X.property) {r : ℕ}
     (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) E r)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
@@ -60,7 +62,7 @@ abbrev projectiveCompletionAffinePartToVectorBundle' :
   projectiveCompletionAffinePartToVectorBundle E hr
     (isIso_modulePullback_projectiveCompletionAffinePartHom_projectiveCompletionSectionHom E hr)
 
-variable {V : SmallEtale B S hS X.obj} (m : V ⟶ bundleBaseChart X) [IsAffine (chartScheme V)]
+variable {V : SmallEtale B S hS X.obj} (m : V ⟶ bundleBaseChart X) [AlgebraicGeometry.IsAffine (chartScheme V)]
 
 /-- The object `A = U ×_P P_V = U ×_X V` of the site, over a chart `V` with a morphism `m` to the
 presenting chart. -/
@@ -92,7 +94,7 @@ abbrev projectiveCompletionAffinePartOverChartToChart :
     (@projectiveBundleChartFamily B S hS X (addUnit X.property E) (isQuasicoherentOnSite_addUnit hr)
       (isFiniteLocallyFreeOnSite_addUnit hr)).siteToChart V
 
-omit [IsAffine (chartScheme V)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The composite `A ⟶ U ⟶ E ⟶ X` equals the composite `A ⟶ V ⟶ X`. -/
 theorem projectiveCompletionAffinePartOverChart_w :
     (projectiveCompletionAffinePartOverChartToAffinePart E hr m ≫
@@ -156,12 +158,12 @@ theorem isPullback_projectiveCompletionAffinePartToVectorBundle_chart_of_isIso
   · rw [yoneda_map_projectiveCompletionAffinePartChartToVectorBundleChart_toTotal]
   · rw [← Functor.map_comp, projectiveCompletionAffinePartChartToVectorBundleChart_comp_hom]
 
-omit [IsAffine (chartScheme V)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- **`ψ` is an isomorphism as soon as `φ` is one over every affine chart on which `ℰ` is
 free**: the family of such charts over the presenting chart covers `X`
 (`AlgebraicGeometry.Space.exists_affine_free_chart_family`). -/
 theorem isIso_projectiveCompletionAffinePartToVectorBundle_of_forall_chart
-    (H : ∀ (V : SmallEtale B S hS X.obj) (m : V ⟶ bundleBaseChart X) [IsAffine (chartScheme V)]
+    (H : ∀ (V : SmallEtale B S hS X.obj) (m : V ⟶ bundleBaseChart X) [AlgebraicGeometry.IsAffine (chartScheme V)]
       (n : Type u) [Finite n]
       (_ : (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E).over V ≅
         SheafOfModules.free (R := (structureRingSheaf B S hS X).over V) n),
@@ -180,3 +182,4 @@ theorem isIso_projectiveCompletionAffinePartToVectorBundle_of_forall_chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

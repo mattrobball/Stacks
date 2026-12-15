@@ -33,26 +33,28 @@ have hom types one universe above the schemes.
 * [Stacks Project, Tag 04YL](https://stacks.math.columbia.edu/tag/04YL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The restriction of a functor fibred in groupoids to the full subcategory on a property of the
 objects inherited along morphisms is fibred in groupoids: a lift of a morphism of the base to an
 object with the property has the property, and the unique fill-ins of the ambient category are
 morphisms of the full subcategory. -/
 theorem IsFiberedInGroupoids.restrict_of_prop_of_hom {𝒳 𝒞 : Type*} [Category* 𝒳]
-    [Category* 𝒞] {p : 𝒳 ⥤ 𝒞} (hp : p.IsFiberedInGroupoids) (P : ObjectProperty 𝒳)
-    (hP : ∀ {a b : 𝒳}, (a ⟶ b) → P b → P a) : (P.ι ⋙ p).IsFiberedInGroupoids where
+    [Category* 𝒞] {p : 𝒳 ⥤ 𝒞} (hp : (IsFiberedInGroupoids p)) (P : ObjectProperty 𝒳)
+    (hP : ∀ {a b : 𝒳}, (a ⟶ b) → P b → P a) : (IsFiberedInGroupoids (P.ι ⋙ p)) where
   exists_lift f x hx := by
     obtain ⟨y, φ, hφ⟩ := hp.exists_lift f x.obj hx
     refine ⟨⟨y, hP φ x.property⟩, ObjectProperty.homMk φ, ?_⟩
     cases hφ
-    exact IsHomLift.map _
+    exact Functor.IsHomLift.map _
   unique_lift φ ψ f h := by
     obtain ⟨χ, hχ, huniq⟩ := hp.unique_lift φ.hom ψ.hom f h
     refine ⟨ObjectProperty.homMk χ, ⟨hχ.1, ?_⟩, fun χ' hχ' => ?_⟩
@@ -64,16 +66,17 @@ theorem IsFiberedInGroupoids.restrict_of_prop_of_hom {𝒳 𝒞 : Type*} [Catego
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒟 : CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒟 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS))
   (P : ObjectProperty 𝒟.val.obj)
 
 /-- The full subcategory of a category fibred in groupoids on a property inherited along
 morphisms is fibred in groupoids. -/
 theorem objectPropertySubcategory_isFiberedInGroupoids
     (hP : ∀ {a b : 𝒟.val.obj}, (a ⟶ b) → P b → P a) :
-    (objectPropertySubcategory B S hS 𝒟.val P).p.IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (objectPropertySubcategory B S hS 𝒟.val P).p) :=
   𝒟.isFiberedInGroupoids.restrict_of_prop_of_hom P hP
 
 /-- **An open locus of an algebraic stack is an algebraic stack.** Let `P` be a property of the
@@ -88,7 +91,7 @@ theorem isAlgebraicStack_objectPropertySubcategory
     (h𝒟 : IsAlgebraicStack.{u, w} B S hS 𝒟.val) :
     IsAlgebraicStack.{u, w} B S hS (objectPropertySubcategory B S hS 𝒟.val P) :=
   isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces_homUniverse B S hS
-    (𝒳 := CatFiberedInGroupoids.mk (objectPropertySubcategory B S hS 𝒟.val P)
+    (𝒳 := CategoryTheory.CatFiberedInGroupoids.mk (objectPropertySubcategory B S hS 𝒟.val P)
       (objectPropertySubcategory_isFiberedInGroupoids B S hS 𝒟 P hP))
     (Bicategory.InducedBicategory.mkHom (objectPropertyInclusion B S hS 𝒟.val P))
     (isRepresentableByAlgebraicSpaces_objectPropertyInclusion B S hS 𝒟.val P
@@ -98,3 +101,4 @@ theorem isAlgebraicStack_objectPropertySubcategory
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -93,7 +93,7 @@ column `s(M)`. This is
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
-open StacksDraft.TotalComplexQuasiIso
+open _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 universe u
 
@@ -238,7 +238,7 @@ instance preservesHomology_mooreSheafCochain_comp_eval (q : ℤ) :
             (op (SimplexCategory.mk n)) :=
       Functor.associator _ _ _ ≪≫
         Functor.isoWhiskerLeft (simplicialCurry AddCommGrpCat.{u})
-          (alternatingFaceMapCochainComplexCompEvalIso (Cᵒᵖ ⥤ AddCommGrpCat.{u}) n)
+          (AlgebraicTopology.alternatingFaceMapCochainComplexCompEvalIso (Cᵒᵖ ⥤ AddCommGrpCat.{u}) n)
     have e : mooreSheafCochain J O ⋙ HomologicalComplex.eval (Sheaf J AddCommGrpCat.{u})
           (ComplexShape.up ℤ) ((ComplexShape.embeddingUpIntLE (0 : ℤ)).f n) ≅
         PresheafOfModules.toPresheaf (ringPresheaf O) ⋙

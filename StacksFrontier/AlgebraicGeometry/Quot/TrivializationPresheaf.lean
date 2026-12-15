@@ -34,13 +34,15 @@ geometric content of Stacks 0D2A: it is `Isom(𝒪_T, σ_T^*L)` of the proof of 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Pullback
 
@@ -77,7 +79,7 @@ theorem trivializationPullback_id {a : V ⟶ Z} (h : 𝟙 V ≫ a = a)
     (modulePushforwardCoherence B S hS).structureModulePullbackIso_id,
     modulePullbackTriangle_id_app_symm]
   ext1
-  exact Functor.iso_id_conj _ α.hom
+  exact CategoryTheory.Functor.iso_id_conj _ α.hom
 
 /-- The comparison of Stacks 03LU for a triple composite, at a module. -/
 theorem modulePullbackTriangle_app_symm_comp {a : V ⟶ Z} {b : W ⟶ Z} {c : X ⟶ Z} (q : W ⟶ V)
@@ -119,7 +121,7 @@ theorem trivializationPullback_comp {a : V ⟶ Z} {b : W ⟶ Z} {c : X ⟶ Z} (q
       trivializationPullback N r h2 (trivializationPullback N q h1 α) := by
   ext1
   rw [trivializationPullback_hom, trivializationPullback_hom, trivializationPullback_hom]
-  exact Functor.transport_comp_iso _ _ _ _
+  exact CategoryTheory.Functor.transport_comp_iso _ _ _ _
     (ModulePushforwardCoherence.structureModulePullbackIso_symm_of_comp r q rfl) _ _ _
     (modulePullbackTriangle_app_symm_comp N q r h1 h2 h3) α.hom
 
@@ -171,3 +173,4 @@ theorem trivializationsPresheaf_map_apply {V₁ V₂ : (Over U)ᵒᵖ} (g : V₁
 end Presheaf
 
 end AlgebraicGeometry.Space
+end Stacks

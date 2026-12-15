@@ -44,13 +44,15 @@ imported modules.
 * [Stacks Project, Tag 0DDD](https://stacks.math.columbia.edu/tag/0DDD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -97,14 +99,15 @@ public theorem isZero_rightDerived_smallEtaleDirectImageAb_obj_of_isIntegralHom 
     Stacks.EtaleCohomology.smallEtalePushforwardAb_preservesInjectiveObjects i
   have hA : ∀ q : ℕ, 0 < q →
       IsZero (((Stacks.EtaleCohomology.smallEtaleDirectImageAb.{u + 1} i).rightDerived q).obj H) :=
-    fun q hq => Functor.isZero_rightDerived_of_exactFunctor _ hexi H q hq
-  refine (Functor.isZero_rightDerived_of_exactFunctor _ hexig H p hp).of_iso ?_
+    fun q hq => CategoryTheory.Functor.isZero_rightDerived_of_exactFunctor _ hexi H q hq
+  refine (CategoryTheory.Functor.isZero_rightDerived_of_exactFunctor _ hexig H p hp).of_iso ?_
   exact (Stacks.RightDerivedComp.objIso (Stacks.EtaleCohomology.smallEtaleDirectImageAb.{u + 1} i)
       (injectiveResolution H) hA (Stacks.EtaleCohomology.smallEtaleDirectImageAb.{u + 1} g)
         p).symm ≪≫
-    (Functor.rightDerivedIsoOfNatIso (Stacks.EtaleCohomology.smallEtalePushforwardAbCompIso i g)
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso (Stacks.EtaleCohomology.smallEtalePushforwardAbCompIso i g)
       p).app H
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

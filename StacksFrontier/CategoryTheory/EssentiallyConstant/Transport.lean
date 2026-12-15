@@ -28,7 +28,8 @@ The consequences for the predicates `IsEssentiallyConstantInd` / `IsEssentiallyC
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.EssentiallyConstantInd
 
@@ -339,3 +340,4 @@ theorem exists_isEssentiallyConstantWith_of_isColimit_yoneda [IsCofiltered J] {M
   exact ⟨k.unop, g.unop, f.unop, by simpa using hfg⟩
 
 end CategoryTheory.EssentiallyConstantPro
+end Stacks

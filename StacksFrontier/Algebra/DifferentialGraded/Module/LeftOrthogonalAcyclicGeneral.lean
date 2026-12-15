@@ -46,10 +46,11 @@ whose cone is acyclic.
 * [Stacks Project, Tag 09KP](https://stacks.math.columbia.edu/tag/09KP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped DirectSum
+open _root_.CategoryTheory
+open scoped _root_.DirectSum
 
 namespace DifferentialGradedModule
 
@@ -441,3 +442,4 @@ theorem exists_trW_leftOrthogonal_acyclic (A : DifferentialGradedAlgebra.{u, v} 
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -59,6 +59,7 @@ the open, and the closed subsets.
 
 @[expose] public section
 
+namespace Stacks
 open Set Topology
 
 section helper_lemmas
@@ -272,8 +273,9 @@ theorem jacobsonSpace_locallyClosed_bijection
     intro E
     refine ⟨fun h => h.preimage continuous_subtypeVal, fun h => ?_⟩
   · obtain ⟨E', hE', hpre⟩ := exists_isLocallyClosed_preimage_eq _ h
-    exact (E.property.eq_iff_preimage_eq hE'.isFiniteUnionLocallyClosed).mpr hpre.symm ▸ hE'
+    exact (E.property.eq_iff_preimage_eq (Stacks.IsLocallyClosed.isFiniteUnionLocallyClosed hE')).mpr hpre.symm ▸ hE'
   · obtain ⟨U, hU, hpre⟩ := exists_isOpen_preimage_eq _ h
-    exact (E.property.eq_iff_preimage_eq hU.isFiniteUnionLocallyClosed).mpr hpre.symm ▸ hU
+    exact (E.property.eq_iff_preimage_eq (Stacks.IsOpen.isFiniteUnionLocallyClosed hU)).mpr hpre.symm ▸ hU
   · obtain ⟨F, hF, hpre⟩ := exists_isClosed_preimage_eq _ h
-    exact (E.property.eq_iff_preimage_eq hF.isFiniteUnionLocallyClosed).mpr hpre.symm ▸ hF
+    exact (E.property.eq_iff_preimage_eq (Stacks.IsClosed.isFiniteUnionLocallyClosed hF)).mpr hpre.symm ▸ hF
+end Stacks

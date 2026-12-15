@@ -14,19 +14,21 @@ points of the representing scheme.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of the site carries the point of the represented presheaf determined by a point
 of its source to the one determined by the image point. -/
 theorem pointsMap_presheafPoint (T Q : BigFppfOver B S hS) (f : T ⟶ Q) (p : T.left.obj)
-    (hp : B.Contains (Spec (.of (T.left.obj.residueField p))))
-    (hq : B.Contains (Spec (.of (Q.left.obj.residueField (f.left.hom p))))) :
+    (hp : B.Contains (AlgebraicGeometry.Spec (.of (T.left.obj.residueField p))))
+    (hq : B.Contains (AlgebraicGeometry.Spec (.of (Q.left.obj.residueField (f.left.hom p))))) :
     pointsMap B S hS (yoneda.obj T) (yoneda.map f) (presheafPoint B S hS T p hp) =
       presheafPoint B S hS Q (f.left.hom p) hq := by
   refine injective_pointsToScheme B S hS Q ?_
@@ -35,3 +37,4 @@ theorem pointsMap_presheafPoint (T Q : BigFppfOver B S hS) (f : T ⟶ Q) (p : T.
   rfl
 
 end AlgebraicGeometry.Space
+end Stacks

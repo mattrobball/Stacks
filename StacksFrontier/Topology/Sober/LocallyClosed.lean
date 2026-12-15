@@ -28,6 +28,7 @@ quasi-sober set with a closed set is quasi-sober
 
 @[expose] public section
 
+namespace Stacks
 variable {X : Type*} [TopologicalSpace X]
 
 /-- **Stacks 0B31 (2).** A locally closed subspace of a quasi-sober space is quasi-sober. -/
@@ -43,4 +44,5 @@ theorem IsLocallyClosed.quasiSober [QuasiSober X] {Y : Set X} (hY : IsLocallyClo
 @[stacks 0B31 "(3)"]
 theorem IsLocallyClosed.quasiSober_and_t0Space [QuasiSober X] [T0Space X] {Y : Set X}
     (hY : IsLocallyClosed Y) : QuasiSober Y ∧ T0Space Y :=
-  ⟨hY.quasiSober, Subtype.t0Space⟩
+  ⟨(quasiSober hY), Subtype.t0Space⟩
+end Stacks

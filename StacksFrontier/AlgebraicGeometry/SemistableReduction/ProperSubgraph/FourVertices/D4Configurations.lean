@@ -24,9 +24,11 @@ Four minus-two indices, one of which meets the other three, give a `D₄` config
 
 @[expose] public section
 
-open Matrix
+namespace Stacks
+open _root_.Matrix
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-! ### `D₄` configurations -/
 
@@ -417,7 +419,7 @@ public lemma exists_d4_configuration_of_four_isMinusTwoIndex
     rw [hquadRaw, htermJ, htermK, htermL]
     ring
   have hxle : x ⬝ᵥ (A *ᵥ x) ≤ 0 :=
-    dotProduct_mulVec_nonpos_of_positive_kernel hAsymm hAoff hmpos hAm x
+    Stacks.Matrix.dotProduct_mulVec_nonpos_of_positive_kernel hAsymm hAoff hmpos hAm x
   let v4 : Fin 4 → Fin T.componentCount := fun t =>
     if t = 0 then i else if t = 1 then j else if t = 2 then k else l
   have hv4 : Function.Injective v4 := by
@@ -441,7 +443,7 @@ public lemma exists_d4_configuration_of_four_isMinusTwoIndex
   have hxne : x ⬝ᵥ (A *ᵥ x) ≠ 0 := by
     intro hzero
     obtain ⟨c, hscale⟩ :=
-      (dotProduct_mulVec_eq_zero_iff_of_positive_kernel hAsymm hAoff hmpos hAm hconn
+      (Stacks.Matrix.dotProduct_mulVec_eq_zero_iff_of_positive_kernel hAsymm hAoff hmpos hAm hconn
         (x := x)).mp hzero
     have hcz := congrFun hscale z
     change x z = c * m z at hcz
@@ -508,3 +510,4 @@ public lemma exists_d4_configuration_of_four_isMinusTwoIndex
     hmultK', hmultL', ?_, ?_, ?_⟩ <;> omega
 
 end AlgebraicGeometry.NumericalType
+end Stacks

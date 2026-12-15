@@ -40,14 +40,16 @@ soon as it is essentially surjective.
 * [Stacks Project, Tag 0EL1](https://stacks.math.columbia.edu/tag/0EL1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.FormalFunctions (baseIdealSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Algebraization
 open Stacks.Descent (pushUnit pullbackCompHom)
@@ -56,7 +58,7 @@ open Stacks.Descent (pushUnit pullbackCompHom)
 
 section Generic
 
-variable {Z Z' Z'' : Scheme.{u}}
+variable {Z Z' Z'' : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A family of morphisms compatible downstairs is compatible with the pushed-forward
 transitions.** Let `c ≫ h = k` be a factorisation, let `F` and `G` be modules on the base, and
@@ -72,40 +74,40 @@ suppose given
 Then `TF ≫ k_* m₀ = h_* m₁ ≫ TG`. -/
 public theorem comp_map_eq_map_comp_of_unit_comp (h : Z' ⟶ Z) (c : Z'' ⟶ Z')
     {k : Z'' ⟶ Z} (hk : c ≫ h = k) (F G : Z.Modules)
-    (hepiF : Epi ((Scheme.Modules.pullbackPushforwardAdjunction h).unit.app F))
-    (hepiG : Epi ((Scheme.Modules.pullbackPushforwardAdjunction h).unit.app G))
-    {TF : (Scheme.Modules.pushforward h).obj ((Scheme.Modules.pullback h).obj F) ⟶
-      (Scheme.Modules.pushforward k).obj ((Scheme.Modules.pullback k).obj F)}
-    {TG : (Scheme.Modules.pushforward h).obj ((Scheme.Modules.pullback h).obj G) ⟶
-      (Scheme.Modules.pushforward k).obj ((Scheme.Modules.pullback k).obj G)}
-    (hTF : (Scheme.Modules.pullbackPushforwardAdjunction h).unit.app F ≫ TF =
-      (Scheme.Modules.pullbackPushforwardAdjunction k).unit.app F)
-    (hTG : (Scheme.Modules.pullbackPushforwardAdjunction h).unit.app G ≫ TG =
-      (Scheme.Modules.pullbackPushforwardAdjunction k).unit.app G)
-    {m₁ : (Scheme.Modules.pullback h).obj F ⟶ (Scheme.Modules.pullback h).obj G}
-    {m₀ : (Scheme.Modules.pullback k).obj F ⟶ (Scheme.Modules.pullback k).obj G}
-    {ΘF : (Scheme.Modules.pullback c).obj ((Scheme.Modules.pullback h).obj F) ⟶
-      (Scheme.Modules.pullback k).obj F}
-    {ΘG : (Scheme.Modules.pullback c).obj ((Scheme.Modules.pullback h).obj G) ⟶
-      (Scheme.Modules.pullback k).obj G}
+    (hepiF : Epi ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h).unit.app F))
+    (hepiG : Epi ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h).unit.app G))
+    {TF : (AlgebraicGeometry.Scheme.Modules.pushforward h).obj ((AlgebraicGeometry.Scheme.Modules.pullback h).obj F) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pushforward k).obj ((AlgebraicGeometry.Scheme.Modules.pullback k).obj F)}
+    {TG : (AlgebraicGeometry.Scheme.Modules.pushforward h).obj ((AlgebraicGeometry.Scheme.Modules.pullback h).obj G) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pushforward k).obj ((AlgebraicGeometry.Scheme.Modules.pullback k).obj G)}
+    (hTF : (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h).unit.app F ≫ TF =
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k).unit.app F)
+    (hTG : (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h).unit.app G ≫ TG =
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k).unit.app G)
+    {m₁ : (AlgebraicGeometry.Scheme.Modules.pullback h).obj F ⟶ (AlgebraicGeometry.Scheme.Modules.pullback h).obj G}
+    {m₀ : (AlgebraicGeometry.Scheme.Modules.pullback k).obj F ⟶ (AlgebraicGeometry.Scheme.Modules.pullback k).obj G}
+    {ΘF : (AlgebraicGeometry.Scheme.Modules.pullback c).obj ((AlgebraicGeometry.Scheme.Modules.pullback h).obj F) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback k).obj F}
+    {ΘG : (AlgebraicGeometry.Scheme.Modules.pullback c).obj ((AlgebraicGeometry.Scheme.Modules.pullback h).obj G) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback k).obj G}
     (hΘF : ΘF = pullbackCompHom c h k hk F)
     (hΘG : ΘG = pullbackCompHom c h k hk G)
-    (hm : (Scheme.Modules.pullback c).map m₁ ≫ ΘG = ΘF ≫ m₀) :
-    TF ≫ (Scheme.Modules.pushforward k).map m₀ =
-      (Scheme.Modules.pushforward h).map m₁ ≫ TG := by
-  have hTG' : TG = (pushUnit h c k hk).app ((Scheme.Modules.pullback h).obj G) ≫
-      (Scheme.Modules.pushforward k).map ΘG := by
+    (hm : (AlgebraicGeometry.Scheme.Modules.pullback c).map m₁ ≫ ΘG = ΘF ≫ m₀) :
+    TF ≫ (AlgebraicGeometry.Scheme.Modules.pushforward k).map m₀ =
+      (AlgebraicGeometry.Scheme.Modules.pushforward h).map m₁ ≫ TG := by
+  have hTG' : TG = (pushUnit h c k hk).app ((AlgebraicGeometry.Scheme.Modules.pullback h).obj G) ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward k).map ΘG := by
     refine (@cancel_epi _ _ _ _ _ _ hepiG _ _).mp ?_
     rw [hTG, hΘG, unit_comp_pushUnit_comp_map_pullbackCompHom h c hk G]
   refine (@cancel_epi _ _ _ _ _ _ hepiF _ _).mp ?_
   rw [← Category.assoc, hTF, hTG',
-    ← Category.assoc ((Scheme.Modules.pushforward h).map m₁),
+    ← Category.assoc ((AlgebraicGeometry.Scheme.Modules.pushforward h).map m₁),
     (pushUnit h c k hk).naturality m₁]
   simp only [Functor.comp_map, Category.assoc, ← Functor.map_comp]
   rw [hm, Functor.map_comp, hΘF,
-    ← Category.assoc ((pushUnit h c k hk).app ((Scheme.Modules.pullback h).obj F))
-      ((Scheme.Modules.pushforward k).map (pullbackCompHom c h k hk F))
-      ((Scheme.Modules.pushforward k).map m₀),
+    ← Category.assoc ((pushUnit h c k hk).app ((AlgebraicGeometry.Scheme.Modules.pullback h).obj F))
+      ((AlgebraicGeometry.Scheme.Modules.pushforward k).map (pullbackCompHom c h k hk F))
+      ((AlgebraicGeometry.Scheme.Modules.pushforward k).map m₀),
     ← Category.assoc, unit_comp_pushUnit_comp_map_pullbackCompHom h c hk F]
 
 /-- **A square conjugated by two pairs of isomorphisms still commutes.** If
@@ -130,8 +132,8 @@ end Generic
 
 section Adic
 
-variable (A : Type u) [CommRing A] (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-  [IsLocallyNoetherian X]
+variable (A : Type u) [CommRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+  [AlgebraicGeometry.IsLocallyNoetherian X]
   (P Q : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
 
 /-- The inverse of `AlgebraicGeometry.adicThickeningCompletionHomEquiv` written out: the direct
@@ -140,7 +142,7 @@ public theorem adicThickeningCompletionHomEquiv_symm_apply (n : ℕ)
     (w : adicThickeningCompletion A I f P.obj n ⟶ adicThickeningCompletion A I f Q.obj n) :
     (adicThickeningCompletionHomEquiv A I f n P Q).symm w =
       (adicThickeningCompletionPushforwardIso A I f P n).hom ≫
-        (Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).map w ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).map w ≫
           (adicThickeningCompletionPushforwardIso A I f Q n).inv :=
   rfl
 
@@ -150,13 +152,13 @@ of `AlgebraicGeometry.AdicCoherentModuleSystem.Hom`, read at the two completions
 public theorem adicThickeningPushforwardTransition_comp_map
     (m : ∀ n : ℕ,
       adicThickeningCompletion A I f P.obj n ⟶ adicThickeningCompletion A I f Q.obj n)
-    (hm : ∀ n : ℕ, (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map (m (n + 1)) ≫
+    (hm : ∀ n : ℕ, (AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map (m (n + 1)) ≫
         (adicThickeningCompletionTransition A I f Q.obj n).hom =
       (adicThickeningCompletionTransition A I f P.obj n).hom ≫ m n)
     (n : ℕ) :
     adicThickeningPushforwardTransition A I f P n ≫
-        (Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).map (m n) =
-      (Scheme.Modules.pushforward
+        (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).map (m n) =
+      (AlgebraicGeometry.Scheme.Modules.pushforward
             (pullback.fst f (adicThickeningι A I (n + 1)))).map (m (n + 1)) ≫
         adicThickeningPushforwardTransition A I f Q n :=
   have key (R : X.Modules) : (adicThickeningCompletionTransition A I f R n).hom =
@@ -181,7 +183,7 @@ transformation of the inverse systems. -/
 public theorem adicThickeningCompletionHomEquiv_symm_naturality
     (m : ∀ n : ℕ,
       adicThickeningCompletion A I f P.obj n ⟶ adicThickeningCompletion A I f Q.obj n)
-    (hm : ∀ n : ℕ, (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map (m (n + 1)) ≫
+    (hm : ∀ n : ℕ, (AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map (m (n + 1)) ≫
         (adicThickeningCompletionTransition A I f Q.obj n).hom =
       (adicThickeningCompletionTransition A I f P.obj n).hom ≫ m n)
     (n : ℕ) :
@@ -213,10 +215,10 @@ separated, locally of finite type and quasi-compact, two maps of coherent `𝒪_
 support proper over `A` that restrict to the same map on every adic thickening `Xₙ` are equal. -/
 public theorem faithful_adicThickeningCompletionFunctor
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     (adicThickeningCompletionFunctor A I f).Faithful := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have := isEquivalence_completionFunctorProperOver_holds A I f
   refine ⟨fun {P Q} φ ψ h => ?_⟩
   refine Functor.map_injective (completionFunctorProperOver A I f) ?_
@@ -237,10 +239,10 @@ restrictions to the adic thickenings comes from a map of coherent `𝒪_X`-modul
 proper over `A`. -/
 public theorem full_adicThickeningCompletionFunctor
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     (adicThickeningCompletionFunctor A I f).Full := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have := isEquivalence_completionFunctorProperOver_holds A I f
   refine ⟨fun {P Q} m => ?_⟩
   obtain ⟨φ, hφ⟩ := Functor.map_surjective (completionFunctorProperOver A I f)
@@ -259,8 +261,8 @@ public theorem full_adicThickeningCompletionFunctor
 /-- **The completion functor is an equivalence if it is essentially surjective.** -/
 public theorem isEquivalence_adicThickeningCompletionFunctor_of_essSurj
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (hessSurj : (adicThickeningCompletionFunctor A I f).EssSurj) :
     (adicThickeningCompletionFunctor A I f).IsEquivalence where
   faithful := faithful_adicThickeningCompletionFunctor A I f
@@ -274,8 +276,8 @@ is an equivalence and
 `AlgebraicGeometry.adicThickeningCompletionFunctor A I f` is an equivalence. -/
 public theorem isEquivalence_adicThickeningCompletionFunctor_of_comparisonFunctor
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (Φ : CoherentAdicSystemsProperOver f (baseIdealSheaf A I f) ⥤
       AdicCoherentModuleSystem A I f)
     (hΦ : Φ.IsEquivalence)
@@ -288,3 +290,4 @@ public theorem isEquivalence_adicThickeningCompletionFunctor_of_comparisonFuncto
 end AlgebraicGeometry
 
 end
+end Stacks

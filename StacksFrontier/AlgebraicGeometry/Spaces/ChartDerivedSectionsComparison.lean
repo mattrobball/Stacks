@@ -26,6 +26,7 @@ universal property of the right derived functor `RΓ(U, -)`, by the sections ove
   isomorphism.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.additive_selfChartEvaluation
 attribute [local instance] AlgebraicGeometry.Space.hasRightDerivedFunctor_representedAffineSections
@@ -35,23 +36,24 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasRightDerivedFunctor_chartSections
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
   (U : SmallEtale B S hS X.obj)
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U))]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U))]
 
 /-- The chart morphism `u : h_U ⟶ X`, with its source spelled as the represented algebraic space
 `h_U = ⟨yoneda.obj U, _⟩` of the chart, the source of the sections functor
@@ -62,12 +64,12 @@ abbrev representedChartToSpace :
         AlgebraicSpaces B S hS) ⟶ X :=
   chartToSpace B S hS X U
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U))] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U))] in
 /-- The chart morphism `representedChartToSpace X U : h_U ⟶ X` is étale. -/
 theorem isEtale_representedChartToSpace : IsEtale B S hS (representedChartToSpace X U).hom :=
   isEtale_chartToSpace B S hS X U
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U))] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U))] in
 /-- Pullback of étale modules along `representedChartToSpace X U` is additive. -/
 theorem additive_etaleModulePullback_representedChartToSpace :
     (etaleModulePullback.{u, u} B S hS (representedChartToSpace X U)
@@ -77,7 +79,7 @@ theorem additive_etaleModulePullback_representedChartToSpace :
 attribute [local instance]
   AlgebraicGeometry.Space.additive_etaleModulePullback_representedChartToSpace
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U))] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U))] in
 /-- Pullback of étale modules along `representedChartToSpace X U` preserves finite limits. -/
 theorem preservesFiniteLimits_etaleModulePullback_representedChartToSpace :
     PreservesFiniteLimits
@@ -88,7 +90,7 @@ theorem preservesFiniteLimits_etaleModulePullback_representedChartToSpace :
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteLimits_etaleModulePullback_representedChartToSpace
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U))] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U))] in
 /-- Pullback of étale modules along `representedChartToSpace X U` preserves finite colimits. -/
 theorem preservesFiniteColimits_etaleModulePullback_representedChartToSpace :
     PreservesFiniteColimits
@@ -110,7 +112,7 @@ def chartSectionsHomotopySelfChartIso :=
 
 /-- `selfChartSectionsIso` on homotopy categories. -/
 def selfChartSectionsHomotopyIso (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] :
     (selfChartEvaluation B S hS T).mapHomotopyCategory (ComplexShape.up ℤ) ≅
       (representedAffineSections B S hS T).mapHomotopyCategory (ComplexShape.up ℤ) where
   hom := NatTrans.mapHomotopyCategory (selfChartSectionsIso B S hS T).hom (ComplexShape.up ℤ)
@@ -222,3 +224,4 @@ instance isIso_chartDerivedSectionsComparison : IsIso (chartDerivedSectionsCompa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

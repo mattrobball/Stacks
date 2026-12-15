@@ -55,20 +55,22 @@ never mentions the genus, so a statement of it alone needs no genus hypothesis.
 * [Stacks Project, Tag 03RP](https://stacks.math.columbia.edu/tag/03RP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory Opposite
 open scoped CategoryTheory.MonObj
 
 universe t u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
 
 section ProjectiveCurve
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
   [IsCurve k f] [IsProjectiveVariety k f] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
   [HasExt.{t} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})]
 
@@ -86,7 +88,7 @@ below; and `hgenus`, clause (7) of Tag 03RP.
 
 This is a partial form of [Stacks, Tag 03RQ](https://stacks.math.columbia.edu/tag/03RQ); the full
 statement is `AlgebraicGeometry.etaleCohomology_rootsOfUnity_smoothProjectiveCurve_of_genus`. -/
-theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_allDegrees_of_gm [Smooth f]
+theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_allDegrees_of_gm [AlgebraicGeometry.Smooth f]
     (hn : IsUnit (n : k))
     (hdvd : ∀ x ∈ curvePicardDegreeZero k X f, ∃ y, n • y = x)
     (hgenus : Nonempty (↥(curvePicardDegreeZeroTorsion k X f n) ≃+
@@ -118,13 +120,13 @@ Only `hgenus` and the geometric input of the Jacobian remain.
 This is a partial form of [Stacks, Tag 03RQ](https://stacks.math.columbia.edu/tag/03RQ); the full
 statement is `AlgebraicGeometry.etaleCohomology_rootsOfUnity_smoothProjectiveCurve_of_genus`. -/
 theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_allDegrees_of_jacobian_of_gm
-    [Smooth f] (hn : IsUnit (n : k))
+    [AlgebraicGeometry.Smooth f] (hn : IsUnit (n : k))
     (hgenus : Nonempty (↥(curvePicardDegreeZeroTorsion k X f n) ≃+
       (Fin (2 * genus f) → ZMod n)))
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G)
-    (hproper : IsProper H.carrier.X.hom) (hsmooth : Smooth H.carrier.X.hom)
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G)
+    (hproper : AlgebraicGeometry.IsProper H.carrier.X.hom) (hsmooth : AlgebraicGeometry.Smooth H.carrier.X.hom)
     (hconn : ConnectedSpace H.carrier.X.left)
-    (φ : (𝟙_ (Over (Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k X f))
+    (φ : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k X f))
     (hmul : ∀ a b, φ (a * b) = φ a + φ b) (hsurj : Function.Surjective φ) :
     Function.Bijective (baseRootsToEtaleH0 B k X hX f n) ∧
       Function.Bijective
@@ -182,7 +184,7 @@ below.
 This is a partial form of [Stacks, Tag 03RQ](https://stacks.math.columbia.edu/tag/03RQ); the full
 statement is `AlgebraicGeometry.etaleCohomology_rootsOfUnity_smoothProjectiveCurve_of_genus`. -/
 @[sga "4 IX 4.6" "special case", sga "4½ Arcata 3.3.5", sga "4½ Arcata 4.4" "special case"]
-theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_canonical_of_gm [Smooth f]
+theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_canonical_of_gm [AlgebraicGeometry.Smooth f]
     (hn : IsUnit (n : k))
     (hdvd : ∀ x ∈ curvePicardDegreeZero k X f, ∃ y, n • y = x) :
     Function.Bijective (baseRootsToEtaleH0 B k X hX f n) ∧
@@ -225,11 +227,11 @@ statement is `AlgebraicGeometry.etaleCohomology_rootsOfUnity_smoothProjectiveCur
   sga "4½ Arcata 4.4" "special case",
   sga "4½ Dualite 2.5" "partial"]
 theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_canonical_of_jacobian_of_gm
-    [Smooth f] (hn : IsUnit (n : k))
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G)
-    (hproper : IsProper H.carrier.X.hom) (hsmooth : Smooth H.carrier.X.hom)
+    [AlgebraicGeometry.Smooth f] (hn : IsUnit (n : k))
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G)
+    (hproper : AlgebraicGeometry.IsProper H.carrier.X.hom) (hsmooth : AlgebraicGeometry.Smooth H.carrier.X.hom)
     (hconn : ConnectedSpace H.carrier.X.left)
-    (φ : (𝟙_ (Over (Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k X f))
+    (φ : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k X f))
     (hmul : ∀ a b, φ (a * b) = φ a + φ b) (hsurj : Function.Surjective φ) :
     Function.Bijective (baseRootsToEtaleH0 B k X hX f n) ∧
       Function.Bijective
@@ -247,3 +249,4 @@ end ProjectiveCurve
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,7 +35,7 @@ attribute [local instance] isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 /-- **`H⁰(Y, 𝐆_m)` is divisible** on a smooth proper curve over an algebraically closed field:
 the global units are the nonzero constants. -/
 theorem exists_nsmul_eq_sheafH_zero_multiplicativeSheaf_of_isProper {K : Type u} [Field K]
-    [IsAlgClosed K] {Y : Scheme.{u}} (q : Y ⟶ Spec (.of K)) [IsCurve K q] [Smooth q] [IsProper q]
+    [IsAlgClosed K] {Y : Scheme.{u}} (q : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q]
     {ℓ : ℕ} (hℓ : ℓ ≠ 0) (a : Sheaf.H.{u + 1} (multiplicativeSheaf.{u, u + 1} Y) 0) :
     ∃ d, ℓ • d = a := by
   let e := Sheaf.H.equiv₀ (multiplicativeSheaf.{u, u + 1} Y) (isTerminalEtaleMkId Y)
@@ -66,7 +66,7 @@ theorem exists_nsmul_eq_sheafH_zero_multiplicativeSheaf_of_isProper {K : Type u}
 section ClassGroup
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g] (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
+  [AlgebraicGeometry.IsCurve k g] [Smooth g] (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
 
 /-- The class group map is restriction on `H¹(𝐆_m)` read through `H¹(𝐆_m) ≅ Cl`. -/
 theorem curveClassGroupScalarExtensionMap_apply (c : curveClassGroup g) :
@@ -114,7 +114,7 @@ theorem curveClassGroupDegree_curveClassGroupScalarExtensionMap (c : curveClassG
 /-- On a smooth proper curve every class is congruent modulo `ℓ` to its degree times the class of
 a given closed point. -/
 theorem exists_sub_degree_nsmul_curveClassGroup {K : Type u} [Field K] [IsAlgClosed K]
-    {Y : Scheme.{u}} (q : Y ⟶ Spec (.of K)) [IsCurve K q] [Smooth q] [IsProper q] {ℓ : ℕ}
+    {Y : Scheme.{u}} (q : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] {ℓ : ℕ}
     (hℓ : IsUnit (ℓ : K)) (y₀ : closedPoints Y) (c : curveClassGroup q) :
     ∃ d, c - curveClassGroupDegree q c •
       (QuotientAddGroup.mk (Finsupp.single y₀ (1 : ℤ)) : curveClassGroup q) = ℓ • d := by
@@ -134,7 +134,7 @@ end ClassGroup
 section Proper
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g] (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
+  [AlgebraicGeometry.IsCurve k g] [Smooth g] (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
 
 omit [IsAlgClosed k] [Smooth g] in
 include g in

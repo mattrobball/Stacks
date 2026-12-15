@@ -53,12 +53,12 @@ namespace Deformation
 /-- An arrow of a groupoid in functors whose source is the target of a given arrow, whose target
 is the source of that arrow, and which composes with it to the identity at its source, is the
 inverse arrow of that arrow. -/
-private theorem inverseArrow_eq_of_compose_eq_identity {J : Type u} [Category.{v} J]
-    (G : GroupoidInFunctors J) (T : J) (a b : G.arrows.obj T)
+private theorem _root_.Stacks.Deformation.inverseArrow_eq_of_compose_eq_identity {J : Type u} [Category.{v} J]
+    (G : Stacks.Deformation.GroupoidInFunctors J) (T : J) (a b : G.arrows.obj T)
     (hs : G.source.app T b = G.target.app T a)
     (ht : G.target.app T b = G.source.app T a)
     (hc : G.compose T b a hs = G.identity T (G.source.app T a)) :
-    inverseArrow G T a = b := by
+    Stacks.Deformation.inverseArrow G T a = b := by
   let := G.evaluationGroupoid T
   let x : G.Evaluation T := G.source.app T a
   let y : G.Evaluation T := G.target.app T a
@@ -103,13 +103,13 @@ private theorem compose_inverse_self {T : Over S} (b f : T ⟶ G.arrows)
   subst hb
   exact G.left_inverse T f w
 
-variable (C : BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
-  (hR : C.Contains G.arrows.left) (hP : C.Contains (pullback G.source G.target).left)
+variable (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
+  (hR : C.Contains G.arrows.left) (hP : C.Contains (Limits.pullback G.source G.target).left)
 
 open AlgebraicGeometry.Space in
 /-- A section of the arrow space of the realization of a groupoid scheme whose generalized point
 is the inverse of that of a given section is the inverse arrow of that section. -/
-private theorem realization_inverse_aux (T : (BigFppfOver C S hS)ᵒᵖ)
+private theorem realization_inverse_aux (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a b : (realization G C hS hU hR hP).arrows.obj.obj T)
     (hab : yonedaSchemePointEquiv C hS hR T b =
       yonedaSchemePointEquiv C hS hR T a ≫ G.inverse) :
@@ -150,7 +150,7 @@ private theorem realization_inverse_aux (T : (BigFppfOver C S hS)ᵒᵖ)
 open AlgebraicGeometry.Space in
 /-- The inverse arrow of the realization of a groupoid scheme at a generalized arrow is the
 Yoneda image of the inverse of the groupoid scheme, evaluated at that arrow. -/
-theorem realization_inverse (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem realization_inverse (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a : (realization G C hS hU hR hP).arrows.obj.obj T) :
     Deformation.inverseArrow (realization G C hS hU hR hP).toGroupoidInFunctors T a =
       (yoneda.map (schemeSiteMap C hS hR hR G.inverse)).app T a :=

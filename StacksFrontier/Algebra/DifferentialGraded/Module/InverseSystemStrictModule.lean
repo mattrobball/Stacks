@@ -50,9 +50,10 @@ the names its consumer already has.
 * [Stacks Project, Tag 0GZI](https://stacks.math.columbia.edu/tag/0GZI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -229,3 +230,4 @@ end StrictModuleSystem
 end DifferentialGraded
 
 end
+end Stacks

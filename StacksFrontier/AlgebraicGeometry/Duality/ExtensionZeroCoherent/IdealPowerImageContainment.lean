@@ -107,10 +107,10 @@ the sectionwise image of the inclusion of `N` is `N`. -/
 public theorem le_imageSubmodule_of_submoduleι_comp_cokernelπ_eq_zero {E L : X.Modules}
     (ψ : E ⟶ L) (N : L.Submodule)
     (h : submoduleι N ≫ cokernel.π (C := X.Modules) ψ = 0) :
-    N ≤ _root_.AlgebraicGeometry.imageSubmodule ψ :=
-  (le_of_eq (_root_.AlgebraicGeometry.imageSubmodule_subι N).symm).trans
-    (_root_.AlgebraicGeometry.imageSubmodule_le_kernelSubmodule
-      (_root_.AlgebraicGeometry.subι N) _ h)
+    N ≤ imageSubmodule ψ :=
+  (le_of_eq (imageSubmodule_subι N).symm).trans
+    (imageSubmodule_le_kernelSubmodule
+      (subι N) _ h)
 
 /-- **A morphism into a coherent module whose restriction to `U` is an epimorphism contains a
 member of the ideal-power filtration of its target in its image.** Let `X` be a Noetherian
@@ -124,12 +124,12 @@ be surjective onto. The module documentation describes the proof and its relatio
 [Stacks, Tag 01Y9]. -/
 public theorem exists_idealPowerMultiple_le_imageSubmodule
     [_root_.AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) (U : X.Opens)
-    (hU : U = I.support.compl) {E F : X.Modules} [E.IsQuasicoherent] [F.IsCoherent] (ψ : E ⟶ F)
+    (hU : U = I.support.compl) {E F : X.Modules} [E.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)] (ψ : E ⟶ F)
     (hψ : Epi ((Scheme.Modules.restrictFunctor U.ι).map ψ)) :
     ∃ m : ℕ, Stacks.Algebraization.idealPowerMultiple I m F ≤
-      _root_.AlgebraicGeometry.imageSubmodule ψ := by
+      imageSubmodule ψ := by
   have := hψ
-  have : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
+  have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have : (cokernel (C := X.Modules) ψ).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel ψ
   set π : F ⟶ cokernel (C := X.Modules) ψ := cokernel.π (C := X.Modules) ψ with hπdef

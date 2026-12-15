@@ -43,15 +43,15 @@ namespace absoluteIntegralClosure
 variable (A : Type u) [CommRing A] [IsDomain A]
 
 /-- The structure map `A → A⁺` is injective. -/
-instance faithfulSMul : FaithfulSMul A (absoluteIntegralClosure A) :=
-  (faithfulSMul_iff_algebraMap_injective _ _).mpr (algebraMap_injective A)
+instance _root_.Stacks.absoluteIntegralClosure.faithfulSMul : FaithfulSMul A (Stacks.absoluteIntegralClosure A) :=
+  (faithfulSMul_iff_algebraMap_injective _ _).mpr (Stacks.absoluteIntegralClosure.algebraMap_injective A)
 
 /-- Every domain which is an integral extension of `A` embeds into `A⁺` over `A`: its fraction
 field is algebraic over that of `A`, hence embeds into the algebraic closure, and the image of an
 integral element is integral. -/
-theorem exists_injective_algHom (Γ₀ : Type w) [CommRing Γ₀] [IsDomain Γ₀] [Algebra A Γ₀]
+theorem _root_.Stacks.absoluteIntegralClosure.exists_injective_algHom (Γ₀ : Type w) [CommRing Γ₀] [IsDomain Γ₀] [Algebra A Γ₀]
     [FaithfulSMul A Γ₀] [Algebra.IsIntegral A Γ₀] :
-    ∃ f : Γ₀ →ₐ[A] absoluteIntegralClosure A, Function.Injective f := by
+    ∃ f : Γ₀ →ₐ[A] Stacks.absoluteIntegralClosure A, Function.Injective f := by
   have : FaithfulSMul A (AlgebraicClosure (FractionRing A)) :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr <| by
       rw [IsScalarTower.algebraMap_eq A (FractionRing A) (AlgebraicClosure (FractionRing A))]
@@ -64,7 +64,7 @@ theorem exists_injective_algHom (Γ₀ : Type w) [CommRing Γ₀] [IsDomain Γ�
           algebraMap A (AlgebraicClosure (FractionRing A)) from RingHom.ext g.commutes]
       exact (RingHom.injective_iff_ker_eq_bot _).mp
         (FaithfulSMul.algebraMap_injective A (AlgebraicClosure (FractionRing A)))
-  exact ⟨g.codRestrict (absoluteIntegralClosure A) fun x =>
+  exact ⟨g.codRestrict (Stacks.absoluteIntegralClosure A) fun x =>
     (Algebra.IsIntegral.isIntegral (R := A) x).map g,
     fun x y hxy => hg (congrArg Subtype.val hxy)⟩
 

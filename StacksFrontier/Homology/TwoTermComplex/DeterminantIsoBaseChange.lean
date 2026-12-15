@@ -63,10 +63,11 @@ Base change is taken along a ring homomorphism `φ : R →+* A` with the algebra
 * [Stacks Project, Lemma 36.39.1 (Tag 0FJX)](https://stacks.math.columbia.edu/tag/0FJX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open _root_.CategoryTheory CochainComplex.DerivedExtensionScalars
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -439,3 +440,4 @@ end
 end TwoTermDeterminant
 
 end
+end Stacks

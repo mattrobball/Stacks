@@ -52,6 +52,7 @@ pseudo-coherence ([Stacks, Tag 066E],
 * [Stacks Project, Tag 07MV](https://stacks.math.columbia.edu/tag/07MV)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -64,14 +65,15 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u wA wA' wB
 
 noncomputable section
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 section Abstract
 
@@ -200,8 +202,8 @@ theorem isNilpotent_ker_baseChangeRingHom_trivialBaseToLevel [IsNoetherianRing �
       ⟨⊤, isAffineOpen_top _⟩).trans (Scheme.Hom.ker_apply _ _)).symm
   have hkerκ : RingHom.ker κ = S.baseIdeal.map π := by
     rw [← hker, ← RingHom.comap_ker, Ideal.map_comap_of_surjective π hπ]
-  obtain ⟨M, hM⟩ := S.baseDividedPowers.exists_pow_le_span_pow_of_noetherian
-    (p := S.p) (Nat.Prime.pos (Fact.out : S.p.Prime)) e
+  obtain ⟨M, hM⟩ := (DividedPowers.exists_pow_le_span_pow_of_noetherian S.baseDividedPowers
+    (p := S.p) (Nat.Prime.pos (Fact.out : S.p.Prime)) e)
   refine ⟨M, ?_⟩
   rw [hkerκ, ← Ideal.map_pow, Ideal.zero_eq_bot, eq_bot_iff]
   refine (Ideal.map_mono hM).trans ?_
@@ -445,3 +447,6 @@ theorem isPseudoCoherentIn_levelCohomology {S : GlobalCrystallineSituation.{u}}
   exact isPseudoCoherentIn_levelCohomology_of_finite S he hN hfin.1 hfin.2
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

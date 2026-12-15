@@ -91,17 +91,19 @@ at a component: the component form exhausts the elaborator's recursion depth.
 * [Stacks Project, Tag 03D8](https://stacks.math.columbia.edu/tag/03D8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### Pullback along base change of étale scheme charts -/
@@ -144,7 +146,7 @@ noncomputable def modulePullbackChartIso (f : X ⟶ Y)
 
 /-- The inverse of a four-factor composite of natural isomorphisms, read at an object, splits
 off its last factor. -/
-theorem _root_.CategoryTheory.Iso.trans_trans_trans_inv_app {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Iso.trans_trans_trans_inv_app {C D : Type*} [Category C]
     [Category D] {F₀ F₁ F₂ F₃ F₄ : C ⥤ D} (a : F₀ ≅ F₁) (b : F₁ ≅ F₂) (c : F₂ ≅ F₃)
     (w : F₃ ≅ F₄) (X : C) :
     (a ≪≫ b ≪≫ c ≪≫ w).inv.app X = w.inv.app X ≫ (a ≪≫ b ≪≫ c).inv.app X := by
@@ -160,11 +162,11 @@ schemes underlying `g`, with the two sites spelled as they are in the identifica
 étale site of a representable algebraic space with the small étale site of the underlying
 scheme. -/
 noncomputable abbrev representedSchemeBaseChange :
-    _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⥤
-      _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+      AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T') T'.left.property :=
-  _root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B) g.left
+  smallEtaleBaseChange (associatedBigEtaleSite B) g.left
 
 /-- Base change of schemes along the morphism underlying `g` is continuous, with the two small
 étale sites of schemes spelled as they are in the identification of the small étale site of a
@@ -173,7 +175,7 @@ instance isContinuous_representedSchemeBaseChange :
     (representedSchemeBaseChange B S hS g).IsContinuous
       (representedSchemeSmallEtaleTopology B S hS T)
       (representedSchemeSmallEtaleTopology B S hS T') :=
-  _root_.AlgebraicGeometry.smallEtaleBaseChange_isContinuous (associatedBigEtaleSite B) g.left
+  smallEtaleBaseChange_isContinuous (associatedBigEtaleSite B) g.left
 
 /-- Base change of étale scheme charts along the represented morphism is continuous, with the
 small étale sites of the two representable algebraic spaces spelled by the presheaves they are
@@ -204,7 +206,7 @@ noncomputable abbrev representedSchemeStructureMapRing :
         (representedSchemeSmallEtaleTopology B S hS T)
         (representedSchemeSmallEtaleTopology B S hS T')).obj
         (representedSchemeStructureSheaf B S hS T') :=
-  _root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B) g.left
+  SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B) g.left
 
 /-- The identification of the small étale site of a representable algebraic space followed by
 base change of schemes is a continuous functor. -/
@@ -255,13 +257,13 @@ theorem representedStructureMapRing_square :
         B.inclusion.map (pullback.fst (yonedaEquiv V.unop.obj.hom).left g.left) =
       (BigFppfOver.toScheme B S hS).map (hg.snd V.unop.obj.hom) :=
     (B.inclusion.map_comp _ _).symm.trans (congrArg B.inclusion.map key)
-  have hΓ : Scheme.Γ.map
+  have hΓ : AlgebraicGeometry.Scheme.Γ.map
           (B.inclusion.map (pullback.fst (yonedaEquiv V.unop.obj.hom).left g.left)).op ≫
-        Scheme.Γ.map (B.inclusion.map
+        AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map
           (representedSmallEtaleBaseChangeComponent B S hS g hg V.unop).hom.hom.left).op =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hg.snd V.unop.obj.hom)).op :=
-    (Scheme.Γ.map_comp _ _).symm.trans
-      (congrArg Scheme.Γ.map (op_comp.symm.trans (congrArg Quiver.Hom.op hcomp)))
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hg.snd V.unop.obj.hom)).op :=
+    (AlgebraicGeometry.Scheme.Γ.map_comp _ _).symm.trans
+      (congrArg AlgebraicGeometry.Scheme.Γ.map (op_comp.symm.trans (congrArg Quiver.Hom.op hcomp)))
   exact (((forget₂ CommRingCat.{u} RingCat.{u}).map_comp _ _).symm.trans
     (congrArg (forget₂ CommRingCat.{u} RingCat.{u}).map hΓ))
 
@@ -271,7 +273,7 @@ theorem representedStructureMapRing_square :
 morphism of schemes has a left adjoint. -/
 instance isRightAdjoint_pushforward_representedSchemeStructureMapRing :
     (SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS g)).IsRightAdjoint :=
-  _root_.AlgebraicGeometry.SmallEtale.pushforward_smallEtaleStructureMapRing_isRightAdjoint
+  SmallEtale.pushforward_smallEtaleStructureMapRing_isRightAdjoint
     (associatedBigEtaleSite B) g.left
 
 /-- Taking the direct image of modules along base change of schemes and then reading the result
@@ -345,7 +347,7 @@ theorem representedModulePushforwardSquareIso_inv_app
       (modulePushforwardChartIso B S hS (representedSpaceMap B S hS g) hg).hom.app
           ((representedSmallEtaleModuleEquivalence B S hS T').functor.obj M) ≫
         (representedModulePushforwardSquareRestrictIso B S hS g hg).inv.app M :=
-  Iso.trans_trans_trans_inv_app _ _ _ _ M
+  CategoryTheory.Iso.trans_trans_trans_inv_app _ _ _ _ M
 
 /-- Read through the identifications of the small étale site of `yoneda.obj U` with the small
 étale site of the scheme underlying `U`, the inverse image of modules `φ^*` along the morphism `φ`
@@ -411,17 +413,17 @@ noncomputable def representedAssociatedModulePullbackIso
     (𝓕 : ((BigFppfOver.toScheme B S hS).obj T).Modules) :
     (modulePullback B S hS (representedSpaceMap B S hS g)).obj
         ((representedSmallEtaleModuleEquivalence B S hS T).functor.obj
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj 𝓕)) ≅
       (representedSmallEtaleModuleEquivalence B S hS T').functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).obj
-          ((Scheme.Modules.pullback (B.inclusion.map g.left)).obj 𝓕)) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map g.left)).obj 𝓕)) :=
   representedModuleObjPullbackIso B S hS g hg
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj 𝓕) ≪≫
     (representedSmallEtaleModuleEquivalence B S hS T').functor.mapIso
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModuleObjBaseChangeIso
+      (SmallEtale.associatedModuleObjBaseChangeIso
         (associatedBigEtaleSite B) g.left 𝓕).symm
 
 end Represented
@@ -429,3 +431,4 @@ end Represented
 end AlgebraicGeometry.Space
 
 end
+end Stacks

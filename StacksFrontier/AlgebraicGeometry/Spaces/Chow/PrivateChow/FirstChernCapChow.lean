@@ -57,13 +57,15 @@ the two Chow groups.
 file only transfers that statement, and the homomorphism it induces, to `chowGroup`, along the
 comparison of the two readings of rational equivalence set up in `ProperPushforwardChow.lean`. -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -172,3 +174,4 @@ end PrivateChern
 end AlgebraicGeometry.Space
 
 end
+end Stacks

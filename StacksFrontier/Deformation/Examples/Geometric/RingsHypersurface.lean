@@ -48,9 +48,10 @@ inequivalent `k`-structures.
 * [Stacks Project, Tag 0DY5](https://stacks.math.columbia.edu/tag/0DY5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation.Examples
 
@@ -118,3 +119,4 @@ public theorem hypersurface_finiteDimensional_infinitesimalAutomorphisms_iff
 end Deformation.Examples
 
 end
+end Stacks

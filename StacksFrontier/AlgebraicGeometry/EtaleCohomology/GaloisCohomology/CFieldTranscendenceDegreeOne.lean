@@ -63,6 +63,7 @@ transfers back along `MvPolynomial.coeff_map` because `algebraMap L K` is inject
   transcendence degree in a tower.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
@@ -167,3 +168,4 @@ theorem brauerGroup_eq_one_of_module_finite_of_trdeg_eq_one (k : Type u) [Field 
     (trdeg_eq_one_of_module_finite_of_trdeg_eq_one k K h K') y
 
 end
+end Stacks

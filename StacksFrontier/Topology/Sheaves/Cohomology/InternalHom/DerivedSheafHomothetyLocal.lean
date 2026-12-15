@@ -57,7 +57,7 @@ isomorphic to the structure sheaf in degree zero. Then the restriction to `V` of
 `𝒪_T ⟶ R𝓗om(K, K)` is an isomorphism. -/
 theorem isIso_restrictD_map_derivedSheafHomothety_of_iso_unit
     (K : DerivedCategory (StructureSheafModules Rc)) (V : Opens T)
-    (ψ : ((RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over V)).obj
+    (ψ : ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over V)).obj
           (op ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite Rc) V).obj K))).obj
         ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite Rc) V).obj K) ≅
       (DerivedCategory.singleFunctor (Stacks.DerivedTensor.RingedSite.Modules
@@ -65,11 +65,11 @@ theorem isIso_restrictD_map_derivedSheafHomothety_of_iso_unit
         (_root_.SheafOfModules.unit (Tensor.ringSheaf.{u, u, u} ((ringedSite Rc).O.over V)))) :
     IsIso ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite Rc) V).map
       (derivedSheafHomothety Rc K)) := by
-  have ha' := Eq.mp (congrArg IsIso (RingedSite.derivedCurryHomEquiv_apply (ringedSite Rc) _ K K
+  have ha' := Eq.mp (congrArg IsIso (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply (ringedSite Rc) _ K K
     (derivedSheafHomothety Rc K))) (isIso_derivedCurryHomEquiv_derivedSheafHomothety Rc K)
   exact Stacks.Cohomology.SliceDerivedSheafHom.isIso_restrictD_map_of_isIso_evaluation
     (ringedSite Rc) V K _ ha'
-    (fun a b => @MonoidalCategory.comp_comm_tensorUnit _ _ (RingedSite.derivedTensorMonoidal
+    (fun a b => @CategoryTheory.MonoidalCategory.comp_comm_tensorUnit _ _ (AlgebraicGeometry.RingedSite.derivedTensorMonoidal
       ((ringedSite Rc).over V)) a b)
     (Stacks.Cohomology.SliceInvertible.derivedRestrictionUnitIso (ringedSite Rc) V) ψ
 
@@ -79,7 +79,7 @@ Then the homothety `𝒪_T ⟶ R𝓗om(K, K)` is an isomorphism. -/
 theorem isIso_derivedSheafHomothety_of_iso_unit
     (K : DerivedCategory (StructureSheafModules Rc))
     {ι : Type*} {Y : ι → Opens T} (hY : (Opens.grothendieckTopology T).CoversTop Y)
-    (ψ : ∀ i, Nonempty (((RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over (Y i))).obj
+    (ψ : ∀ i, Nonempty (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over (Y i))).obj
           (op ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite Rc) (Y i)).obj K))).obj
         ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite Rc) (Y i)).obj K) ≅
       (DerivedCategory.singleFunctor (Stacks.DerivedTensor.RingedSite.Modules

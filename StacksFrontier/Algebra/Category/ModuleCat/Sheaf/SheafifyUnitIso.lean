@@ -39,6 +39,7 @@ walked into exactly that goal and failed. The sheaf hypothesis has to be supplie
 is what these two lemmas are for.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
@@ -46,6 +47,7 @@ open CategoryTheory Limits
 universe v u t
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {R₀ : Cᵒᵖ ⥤ RingCat.{t}} {R : Sheaf J RingCat.{t}} (α : R₀ ⟶ R.obj)
@@ -58,7 +60,7 @@ isomorphism**, after forgetting the module structure. This is
 `CategoryTheory.isIso_toSheafify`, read through
 `PresheafOfModules.toPresheaf_map_sheafificationAdjunction_unit_app`. -/
 theorem isIso_toPresheaf_map_unit_app (hM : Presheaf.IsSheaf J M.presheaf) :
-    IsIso ((toPresheaf R₀).map ((sheafificationAdjunction α).unit.app M)) := by
+    IsIso ((PresheafOfModules.toPresheaf R₀).map ((PresheafOfModules.sheafificationAdjunction α).unit.app M)) := by
   have : IsIso (CategoryTheory.toSheafify J M.presheaf) :=
     CategoryTheory.isIso_toSheafify J hM
   change IsIso (CategoryTheory.toSheafify J M.presheaf)
@@ -67,26 +69,27 @@ theorem isIso_toPresheaf_map_unit_app (hM : Presheaf.IsSheaf J M.presheaf) :
 /-- **The sheafification unit of a presheaf of modules that is already a sheaf is bijective on
 sections over every object.** -/
 theorem bijective_unit_app_app_of_isSheaf (hM : Presheaf.IsSheaf J M.presheaf) (U : Cᵒᵖ) :
-    Function.Bijective (((sheafificationAdjunction α).unit.app M).app U).hom := by
+    Function.Bijective (((PresheafOfModules.sheafificationAdjunction α).unit.app M).app U).hom := by
   have := isIso_toPresheaf_map_unit_app α M hM
   exact ConcreteCategory.bijective_of_isIso
-    (((toPresheaf R₀).map ((sheafificationAdjunction α).unit.app M)).app U)
+    (((PresheafOfModules.toPresheaf R₀).map ((PresheafOfModules.sheafificationAdjunction α).unit.app M)).app U)
 
 /-- The sections of a presheaf of modules that is already a sheaf, identified with the sections of
 its sheafification. -/
 noncomputable def unitAppEquiv (hM : Presheaf.IsSheaf J M.presheaf) (U : Cᵒᵖ) :
     M.obj U ≃ₗ[R₀.obj U]
-      ((SheafOfModules.forget R ⋙ restrictScalars α).obj
-        ((sheafification α).obj M)).obj U :=
-  LinearEquiv.ofBijective (((sheafificationAdjunction α).unit.app M).app U).hom
+      ((SheafOfModules.forget R ⋙ PresheafOfModules.restrictScalars α).obj
+        ((PresheafOfModules.sheafification α).obj M)).obj U :=
+  LinearEquiv.ofBijective (((PresheafOfModules.sheafificationAdjunction α).unit.app M).app U).hom
     (bijective_unit_app_app_of_isSheaf α M hM U)
 
 /-- `unitAppEquiv` sends a section to its image under the sheafification unit. -/
 @[simp]
 theorem unitAppEquiv_apply (hM : Presheaf.IsSheaf J M.presheaf) (U : Cᵒᵖ) (x : M.obj U) :
-    unitAppEquiv α M hM U x = Hom.app ((sheafificationAdjunction α).unit.app M) U x :=
+    unitAppEquiv α M hM U x = PresheafOfModules.Hom.app ((PresheafOfModules.sheafificationAdjunction α).unit.app M) U x :=
   rfl
 
 end PresheafOfModules
 
 end
+end Stacks

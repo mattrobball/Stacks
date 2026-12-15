@@ -140,15 +140,17 @@ and as surjectivity of the second arrow.  Neither is stated, because neither is 
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Additivity of the pullback of Picard classes -/
 
@@ -159,7 +161,7 @@ inverse images.
 
 It is what makes pullback of Picard classes additive, and it is proved by
 `AlgebraicGeometry.Space.modulePullbackPicardTensorIso`. -/
-def ModulePullbackTensorIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+def ModulePullbackTensorIso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ {V W : AlgebraicSpaces B S hS} (q : W ⟶ V) (L N : Modules.{u, u} B S hS V.obj V.property),
     Nonempty ((modulePullback B S hS q).obj (picardTensorModule B S hS V.property L N) ≅
       picardTensorModule B S hS W.property ((modulePullback B S hS q).obj L)
@@ -319,3 +321,4 @@ end PicardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

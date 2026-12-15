@@ -115,17 +115,17 @@ hypothesis both of them carry. -/
   sga "4 I 7.13" "special case",
   sga "4 V 2.5.2" "special case",
   sga "4½ Arcata 1.6.3"]
-theorem enoughInjectives_addCommGrpCat_max {C : Type u} [Category.{v} C]
+theorem _root_.Stacks.CategoryTheory.Sheaf.enoughInjectives_addCommGrpCat_max {C : Type u} [Category.{v} C]
     (J : GrothendieckTopology C) [HasSheafify J AddCommGrpCat.{max u v w}] :
     EnoughInjectives (Sheaf J AddCommGrpCat.{max u v w}) :=
-  enoughInjectives_of_small J AddCommGrpCat.{max u v w}
+  Stacks.CategoryTheory.Sheaf.enoughInjectives_of_small J AddCommGrpCat.{max u v w}
 
 /-- **On a small site, abelian sheaves are locally `v`-small**: a morphism of sheaves is a family
 of components indexed by the objects of the site, and both the objects and the groups of sections
 are `v`-small. -/
-theorem locallySmall_of_smallSite {C : Type v} [SmallCategory C] (J : GrothendieckTopology C) :
+theorem _root_.Stacks.CategoryTheory.Sheaf.locallySmall_of_smallSite {C : Type v} [SmallCategory C] (J : GrothendieckTopology C) :
     LocallySmall.{v} (Sheaf J AddCommGrpCat.{v}) :=
-  locallySmall_of_small J AddCommGrpCat.{v}
+  Stacks.CategoryTheory.Sheaf.locallySmall_of_small J AddCommGrpCat.{v}
 
 /-- **On a small site, abelian sheaves satisfy `HasExt.{v}`**, so the sheaf cohomology of
 [Stacks, Tag 01GY] -- Mathlib's `CategoryTheory.Sheaf.cohomologyPresheafFunctor`, which is an
@@ -136,9 +136,9 @@ small site supplies: local `v`-smallness of `Sheaf J AddCommGrpCat.{v}`
 (`locallySmall_of_smallSite`) and enough injectives in it
 (`CategoryTheory.Sheaf.instIsGrothendieckAbelian`). Not an instance, following Mathlib's policy for
 `HasExt`. -/
-theorem hasExt_of_smallSite {C : Type v} [SmallCategory C] (J : GrothendieckTopology C) :
+theorem _root_.Stacks.CategoryTheory.Sheaf.hasExt_of_smallSite {C : Type v} [SmallCategory C] (J : GrothendieckTopology C) :
     HasExt.{v} (Sheaf J AddCommGrpCat.{v}) :=
-  have := locallySmall_of_smallSite J
+  have := Stacks.CategoryTheory.Sheaf.locallySmall_of_smallSite J
   hasExt_of_enoughInjectives.{v} (Sheaf J AddCommGrpCat.{v})
 
 end CategoryTheory.Sheaf

@@ -254,8 +254,8 @@ variable {X : Scheme.{u}}
 
 /-- At a point whose local ring has dimension `i`, the negative local ring dimension is `-i`. -/
 theorem negativeLocalRingDimension_eq_neg {x : X} {i : ℕ}
-    (hx : ringKrullDim (X.presheaf.stalk x) = i) : negativeLocalRingDimension X x = -i := by
-  simp [negativeLocalRingDimension, hx]
+    (hx : ringKrullDim (X.presheaf.stalk x) = i) : AlgebraicGeometry.negativeLocalRingDimension X x = -i := by
+  simp [AlgebraicGeometry.negativeLocalRingDimension, hx]
 
 end Codimension
 
@@ -269,19 +269,19 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 relative dimension `δ_{X/S}` and `x ↦ -dim 𝒪_{X,x}` are both dimension functions (the latter by
 Stacks 0F91), so their difference is locally constant by Stacks 02IB. -/
 theorem isLocallyConstant_relativeDimension_sub_negativeLocalRingDimension
-    (hX : IsCohenMacaulay X) :
+    (hX : AlgebraicGeometry.IsCohenMacaulay X) :
     IsLocallyConstant fun x ↦
-      relativeDimension C.dimensionFunction sX x - negativeLocalRingDimension X x := by
+      relativeDimension C.dimensionFunction sX x - AlgebraicGeometry.negativeLocalRingDimension X x := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   obtain ⟨d, hd⟩ :=
     relativeDimension_isDimensionFunction C.isUniversallyCatenary C.dimensionFunction sX
-  obtain ⟨d', hd'⟩ := IsCohenMacaulay.negativeLocalRingDimension_isDimensionFunction hX
-  have h := DimensionFunction.isLocallyConstant_sub
-    (isLocallyNoetherianSpace_of_isLocallyNoetherian X) d d'
+  obtain ⟨d', hd'⟩ := AlgebraicGeometry.IsCohenMacaulay.negativeLocalRingDimension_isDimensionFunction hX
+  have h := TopologicalSpace.DimensionFunction.isLocallyConstant_sub
+    (AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian X) d d'
   convert h using 2 with x
   rw [hd, hd']
 
-variable [IsNoetherian X]
+variable [AlgebraicGeometry.IsNoetherian X]
 
 /-- **The codimension `i` part `CH^i(X) ⊗ 𝐐` of `CH_*(X) ⊗ 𝐐`**: the `𝐐`-span of the classes
 `1 ⊗ [Z]` of the integral closed subschemes `Z ⊆ X` of codimension `i`. The codimension of `Z`,
@@ -322,7 +322,7 @@ theorem isProper_fibreOpens_ι {φ : X → ℤ} (hφ : IsLocallyConstant φ) (n 
 variable {sX} in
 /-- **The projection of `CH_*(X) ⊗ 𝐐` onto `CH^i(X) ⊗ 𝐐`** for `X` Cohen–Macaulay. On the degree
 `k` part it is the projection onto the open and closed subscheme where `δ + codim = k + i`. -/
-def codimensionProjection (hX : IsCohenMacaulay X) (i : ℕ) :
+def codimensionProjection (hX : AlgebraicGeometry.IsCohenMacaulay X) (i : ℕ) :
     (DirectSum ℤ fun j ↦ TensorProduct ℤ ℚ (chowGroup C sX j)) →ₗ[ℚ]
       DirectSum ℤ fun j ↦ TensorProduct ℤ ℚ (chowGroup C sX j) :=
   DirectSum.lmap fun k ↦
@@ -335,7 +335,7 @@ def codimensionProjection (hX : IsCohenMacaulay X) (i : ℕ) :
 open Classical in
 /-- The projection onto `CH^i(X) ⊗ 𝐐` fixes the class of an integral closed subscheme of
 codimension `i` and kills the class of one of any other codimension. -/
-theorem codimensionProjection_integralComponentRationalClass (hX : IsCohenMacaulay X) (i : ℕ)
+theorem codimensionProjection_integralComponentRationalClass (hX : AlgebraicGeometry.IsCohenMacaulay X) (i : ℕ)
     (x : X) :
     codimensionProjection C hX i (integralComponentRationalClass C sX x) =
       if ringKrullDim (X.presheaf.stalk x) = i then integralComponentRationalClass C sX x
@@ -345,7 +345,7 @@ theorem codimensionProjection_integralComponentRationalClass (hX : IsCohenMacaul
   have hmem : x ∈ fibreOpens (isLocallyConstant_relativeDimension_sub_negativeLocalRingDimension
       C sX hX) (relativeDimension C.dimensionFunction sX x + i) ↔
       ringKrullDim (X.presheaf.stalk x) = i := by
-    change relativeDimension C.dimensionFunction sX x - negativeLocalRingDimension X x =
+    change relativeDimension C.dimensionFunction sX x - AlgebraicGeometry.negativeLocalRingDimension X x =
       relativeDimension C.dimensionFunction sX x + i ↔ _
     rw [negativeLocalRingDimension_eq_neg hj, hj]
     refine ⟨fun h ↦ congrArg _ (by omega : j = i), fun h ↦ ?_⟩
@@ -359,7 +359,7 @@ theorem codimensionProjection_integralComponentRationalClass (hX : IsCohenMacaul
   · rw [ite_eq_right (fun h ↦ hx (hmem.1 h)), ite_eq_right hx, TensorProduct.tmul_zero, map_zero]
 
 /-- The projection onto `CH^i(X) ⊗ 𝐐` is the identity on `CH^i(X) ⊗ 𝐐`. -/
-theorem codimensionProjection_apply_of_mem (hX : IsCohenMacaulay X) {i : ℕ}
+theorem codimensionProjection_apply_of_mem (hX : AlgebraicGeometry.IsCohenMacaulay X) {i : ℕ}
     {v : DirectSum ℤ fun j ↦ TensorProduct ℤ ℚ (chowGroup C sX j)}
     (hv : v ∈ codimensionChowSubmodule C sX i) : codimensionProjection C hX i v = v := by
   refine (Submodule.span_le (p := LinearMap.eqLocus (codimensionProjection C hX i)
@@ -370,7 +370,7 @@ theorem codimensionProjection_apply_of_mem (hX : IsCohenMacaulay X) {i : ℕ}
   rfl
 
 /-- The projection onto `CH^i(X) ⊗ 𝐐` kills `CH^j(X) ⊗ 𝐐` for `j ≠ i`. -/
-theorem codimensionProjection_apply_of_mem_of_ne (hX : IsCohenMacaulay X) {i j : ℕ}
+theorem codimensionProjection_apply_of_mem_of_ne (hX : AlgebraicGeometry.IsCohenMacaulay X) {i j : ℕ}
     (hji : j ≠ i) {v : DirectSum ℤ fun j ↦ TensorProduct ℤ ℚ (chowGroup C sX j)}
     (hv : v ∈ codimensionChowSubmodule C sX j) : codimensionProjection C hX i v = 0 := by
   refine (Submodule.span_le (p := LinearMap.ker (codimensionProjection C hX i))).2 ?_ hv
@@ -384,7 +384,7 @@ theorem codimensionProjection_apply_of_mem_of_ne (hX : IsCohenMacaulay X) {i j :
 Cohen–Macaulay and Noetherian. The codimension submodules span by
 `Stacks.Chow.iSup_codimensionChowSubmodule`, and they are independent because the projection
 onto `CH^i(X) ⊗ 𝐐` is the identity on it and kills the others. -/
-theorem isInternal_codimensionChowSubmodule (hX : IsCohenMacaulay X) :
+theorem isInternal_codimensionChowSubmodule (hX : AlgebraicGeometry.IsCohenMacaulay X) :
     DirectSum.IsInternal (codimensionChowSubmodule C sX) := by
   refine DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top ?_
     (iSup_codimensionChowSubmodule C sX)
@@ -399,9 +399,9 @@ theorem isInternal_codimensionChowSubmodule (hX : IsCohenMacaulay X) :
 
 /-- `CH_*(X) ⊗ 𝐐 = ⨁_i CH^i(X) ⊗ 𝐐` for `X` regular and Noetherian, a regular scheme being
 Cohen–Macaulay. -/
-theorem isInternal_codimensionChowSubmodule_of_isRegular (hX : IsRegular X) :
+theorem isInternal_codimensionChowSubmodule_of_isRegular (hX : AlgebraicGeometry.IsRegular X) :
     DirectSum.IsInternal (codimensionChowSubmodule C sX) :=
-  isInternal_codimensionChowSubmodule C sX (isCohenMacaulay_of_isRegular hX)
+  isInternal_codimensionChowSubmodule C sX (AlgebraicGeometry.isCohenMacaulay_of_isRegular hX)
 
 end Grading
 
@@ -410,7 +410,7 @@ end Grading
 section FundamentalClass
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-  [IsNoetherian X]
+  [AlgebraicGeometry.IsNoetherian X]
 
 /-- **The fundamental class lies in codimension zero (Stacks 0FE4).** The class `1 ⊗ [X]` of the
 fundamental class `[X] = ∑_n [X]_n` lies in `CH^0(X) ⊗ 𝐐`: the cycle `[X]_n` is supported on
@@ -485,7 +485,7 @@ theorem chowCohomologyCap_mk_integralComponentAt_mem_closure [CompactSpace X] (p
           {y | y ∈ closure {x} ∧ relativeDimension C.dimensionFunction sX y = k - p}) := by
   set i := (integralComponentAt x).subschemeι
   -- the cartesian square over the inclusion `i`
-  let h' : pullback (𝟙 X) (i ≫ 𝟙 X) ⟶ pullback (𝟙 X) (𝟙 X) :=
+  let h' : Limits.pullback (𝟙 X) (i ≫ 𝟙 X) ⟶ Limits.pullback (𝟙 X) (𝟙 X) :=
     pullback.lift (pullback.fst (𝟙 X) (i ≫ 𝟙 X)) (pullback.snd (𝟙 X) (i ≫ 𝟙 X) ≫ i)
       (by rw [Category.assoc, ← pullback.condition])
   have hfst : h' ≫ pullback.fst (𝟙 X) (𝟙 X) = pullback.fst (𝟙 X) (i ≫ 𝟙 X) :=
@@ -535,7 +535,7 @@ specializes `x` with `δ(y) = δ(x) - p`, then `codim(y) = codim(x) + p`: the fu
 `δ + codim` is locally constant, hence constant on the irreducible, so connected, closure of
 `x`. -/
 @[sga "6 X 1.5" "special case"]
-theorem ringKrullDim_stalk_eq_add_of_mem_closure (hX : IsCohenMacaulay X) {x y : X}
+theorem ringKrullDim_stalk_eq_add_of_mem_closure (hX : AlgebraicGeometry.IsCohenMacaulay X) {x y : X}
     (hy : y ∈ closure {x}) {i p : ℕ} (hx : ringKrullDim (X.presheaf.stalk x) = i)
     (hδ : relativeDimension C.dimensionFunction sX y =
       relativeDimension C.dimensionFunction sX x - p) :
@@ -555,8 +555,8 @@ theorem ringKrullDim_stalk_eq_add_of_mem_closure (hX : IsCohenMacaulay X) {x y :
 codimension `i + p`.** For `X` Cohen–Macaulay and Noetherian, `c ∈ A^p(X)` and `Z_x` of
 codimension `i` and delta-dimension `k`, the class `r ⊗ (c ∩ [Z_x])` in degree `k - p` lies in
 `CH^{i+p}(X) ⊗ 𝐐`. -/
-theorem of_tmul_chowCohomologyCap_mem_codimensionChowSubmodule [IsNoetherian X]
-    (hX : IsCohenMacaulay X) (p : ℕ) (c : chowCohomologyComponent C G sX p) (r : ℚ) {x : X}
+theorem of_tmul_chowCohomologyCap_mem_codimensionChowSubmodule [AlgebraicGeometry.IsNoetherian X]
+    (hX : AlgebraicGeometry.IsCohenMacaulay X) (p : ℕ) (c : chowCohomologyComponent C G sX p) (r : ℚ) {x : X}
     {i : ℕ} (hx : ringKrullDim (X.presheaf.stalk x) = i) {k : ℤ}
     (hk : relativeDimension C.dimensionFunction sX x = k) :
     DirectSum.of (fun j ↦ TensorProduct ℤ ℚ (chowGroup C sX j)) (k - p)
@@ -580,8 +580,8 @@ theorem of_tmul_chowCohomologyCap_mem_codimensionChowSubmodule [IsNoetherian X]
 (Stacks 0FE2 (4)).** For `X` Cohen–Macaulay and Noetherian and `c ∈ A^p(X)`, if
 `v ∈ CH^i(X) ⊗ 𝐐` then the image of its degree `k` part under
 `id ⊗ (c ∩ -) : CH_k(X) ⊗ 𝐐 ⟶ CH_{k-p}(X) ⊗ 𝐐` lies in `CH^{i+p}(X) ⊗ 𝐐`. -/
-theorem of_baseChange_chowCohomologyCap_mem_codimensionChowSubmodule [IsNoetherian X]
-    (hX : IsCohenMacaulay X) (p : ℕ) (c : chowCohomologyComponent C G sX p) {i : ℕ}
+theorem of_baseChange_chowCohomologyCap_mem_codimensionChowSubmodule [AlgebraicGeometry.IsNoetherian X]
+    (hX : AlgebraicGeometry.IsCohenMacaulay X) (p : ℕ) (c : chowCohomologyComponent C G sX p) {i : ℕ}
     {v : DirectSum ℤ fun j ↦ TensorProduct ℤ ℚ (chowGroup C sX j)}
     (hv : v ∈ codimensionChowSubmodule C sX i) (k : ℤ) :
     DirectSum.of (fun j ↦ TensorProduct ℤ ℚ (chowGroup C sX j)) (k - p)
@@ -613,7 +613,7 @@ theorem of_baseChange_chowCohomologyCap_mem_codimensionChowSubmodule [IsNoetheri
 `X` be Cohen–Macaulay and Noetherian and `c ∈ A^p(X)`. Any `𝐐`-linear endomorphism `L` of
 `CH_*(X) ⊗ 𝐐` acting on each degree as `r ⊗ (c ∩ -) : CH_k(X) ⊗ 𝐐 ⟶ CH_{k-p}(X) ⊗ 𝐐` maps
 `CH^i(X) ⊗ 𝐐` into `CH^{i+p}(X) ⊗ 𝐐`. -/
-theorem apply_mem_codimensionChowSubmodule_add [IsNoetherian X] (hX : IsCohenMacaulay X)
+theorem apply_mem_codimensionChowSubmodule_add [AlgebraicGeometry.IsNoetherian X] (hX : AlgebraicGeometry.IsCohenMacaulay X)
     (p : ℕ) (c : chowCohomologyComponent C G sX p) (r : ℚ)
     (L : (DirectSum ℤ fun j ↦ TensorProduct ℤ ℚ (chowGroup C sX j)) →ₗ[ℚ]
       DirectSum ℤ fun j ↦ TensorProduct ℤ ℚ (chowGroup C sX j))

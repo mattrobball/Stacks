@@ -66,7 +66,7 @@ theorem cycleAssociatedToClosedSubscheme_integralComponentAt_eq_zero_of_ne
 `r`.** Affine space over an integral scheme is integral, and the projection is flat of relative
 dimension `r`, so this is `Stacks.Chow.schemeDeltaDimension_eq_add_of_flat`. -/
 theorem schemeDeltaDimension_affineSpaceOver (C : ChowSituation.{u}) {Y : Scheme.{u}}
-    [IsIntegral Y] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (r : ℕ) {n : ℤ}
+    [AlgebraicGeometry.IsIntegral Y] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (r : ℕ) {n : ℤ}
     (hn : schemeDeltaDimension C sY = (n : EInt)) :
     schemeDeltaDimension C ((𝔸(ULift.{u} (Fin r); Y) ↘ Y) ≫ sY) = ((n + (r : ℤ) : ℤ) : EInt) :=
   schemeDeltaDimension_eq_add_of_flat C ((𝔸(ULift.{u} (Fin r); Y) ↘ Y) ≫ sY) sY
@@ -78,7 +78,7 @@ pullback of the fundamental class of the base: on an integral scheme the prime c
 generic point is the fundamental cycle, and flat pullback carries the fundamental cycle to the
 fundamental cycle. -/
 theorem mem_range_flatPullbackChow_primeCycle_genericPoint_affineSpaceOver
-    (C : ChowSituation.{u}) {Y : Scheme.{u}} [IsIntegral Y] (sY : Y ⟶ C.S)
+    (C : ChowSituation.{u}) {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (sY : Y ⟶ C.S)
     [LocallyOfFiniteType sY] (r : ℕ) {n : ℤ} (hn : schemeDeltaDimension C sY = (n : EInt)) :
     (QuotientAddGroup.mk' (rationalEquivalences C
         ((𝔸(ULift.{u} (Fin r); Y) ↘ Y) ≫ sY) (n + (r : ℤ)))

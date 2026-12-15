@@ -86,7 +86,7 @@ theorem nonempty_iso_pullback_of_restrict_free {X T : Scheme.{u}} (E : X.Modules
   have hj' : Set.range j ⊆ Set.range U.ι := by rwa [U.range_ι]
   let j' : T ⟶ U.toScheme := IsOpenImmersion.lift U.ι j hj'
   have hfac : j' ≫ U.ι = j := IsOpenImmersion.lift_fac _ _ _
-  exact ⟨(Scheme.Modules.pullbackFreeIso j' I).symm ≪≫ (Scheme.Modules.pullback j').mapIso e.symm ≪≫
+  exact ⟨(AlgebraicGeometry.Scheme.Modules.pullbackFreeIso j' I).symm ≪≫ (Scheme.Modules.pullback j').mapIso e.symm ≪≫
     (Scheme.Modules.pullback j').mapIso ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app E) ≪≫
     pullbackPullbackIsoOfComp j' U.ι hfac E⟩
 

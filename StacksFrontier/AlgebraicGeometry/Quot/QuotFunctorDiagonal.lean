@@ -59,6 +59,7 @@ quasi-compact and separated).
 * [Stacks Project, Tag 082T](https://stacks.math.columbia.edu/tag/082T)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -67,13 +68,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Closed subspaces of a scheme of the site -/
 
@@ -138,9 +140,9 @@ abbrev closedImmersionFinitePresentation : MorphismProperty (BigFppfOver B S hS)
 instance : (closedImmersionFinitePresentation (B := B) (S := S) (hS := hS)).RespectsIso :=
   have : (@AlgebraicGeometry.IsClosedImmersion.{u} ⊓
       @AlgebraicGeometry.LocallyOfFinitePresentation.{u} :
-        MorphismProperty Scheme.{u}).RespectsIso :=
+        MorphismProperty AlgebraicGeometry.Scheme.{u}).RespectsIso :=
     have : MorphismProperty.RespectsIso
-        (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.respectsIso_of_isStableUnderComposition fun _ _ f hf => by
         have : IsIso f := hf
         infer_instance
@@ -208,7 +210,7 @@ theorem quotientPullback_le_quotientPullback_iff {T' T : SchemesOver D.Y} (h : T
     (K K' : Subobject (D.baseChangeModule T)) :
     D.quotientPullback h K ≤ D.quotientPullback h K' ↔
       (modulePullback B S hS (D.relativeMap h)).map (K.arrow ≫ D.quotientProjection T K') = 0 :=
-  Functor.conjSubobject_le_conjSubobject_iff
+  CategoryTheory.Functor.conjSubobject_le_conjSubobject_iff
     (preservesFiniteColimits_spaceModulePullback (D.relativeMap h)) (D.baseChangeComparison h) K K'
 
 /-- The short exact sequence `0 ⟶ K ⟶ F_T ⟶ F_T/K ⟶ 0` of a submodule of `F_T`. -/
@@ -228,9 +230,9 @@ theorem isQuasicoherentOnSite_of_mem {T : SchemesOver D.Y} {K : Subobject (D.bas
     (hK : K ∈ D.properlySupportedQuotients T) :
     SheafOfModules.IsQuasicoherentOnSite
       (K : Modules.{u, u} B S hS (D.space T).obj (D.space T).property) := by
-  have : (D.kernelShortComplex T K).X₂.IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite (D.kernelShortComplex T K).X₂) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ D.F D.quasicoherent
-  have : (D.kernelShortComplex T K).X₃.IsQuasicoherentOnSite := hK.1.1.1
+  have : (SheafOfModules.IsQuasicoherentOnSite (D.kernelShortComplex T K).X₃) := hK.1.1.1
   exact isQuasicoherent_left_of_shortExact' _ (D.shortExact_kernelShortComplex T K)
 
 /-- The kernel of a member of `Quot_{F/X/B}(T)` is of finite type when `F` is: it is the kernel of
@@ -245,7 +247,7 @@ theorem isFiniteTypeOnSite_of_mem (hF : SheafOfModules.IsFiniteTypeOnSite D.F)
       (N : _root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS (D.space T).obj (D.space T).property).O).over U)),
       Small.{u, u + 1} N.sections :=
-    fun _ N => _root_.SheafOfModules.small_sections_of_isTerminal Over.mkIdTerminal N
+    fun _ N => SheafOfModules.small_sections_of_isTerminal Over.mkIdTerminal N
   exact Stacks.SheafOfModules.isFiniteTypeOnSite_X₁_of_shortExact_of_small
     (S := D.kernelShortComplex T K) (D.shortExact_kernelShortComplex T K)
     (isFiniteTypeOnSite_modulePullback B S hS _ D.F hF) hK.1.2
@@ -254,7 +256,7 @@ theorem isFiniteTypeOnSite_of_mem (hF : SheafOfModules.IsFiniteTypeOnSite D.F)
 `Quot_{F/X/B}(T)`, as the standing datum of Stacks 083F over the test scheme `T`. -/
 def testSituation {T : SchemesOver D.Y} {K : Subobject (D.baseChangeModule T)}
     (hK : K ∈ D.properlySupportedQuotients T)
-    {N : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hN : N.IsQuasicoherentOnSite)
+    {N : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (v : N ⟶ D.quotientModule T K) : ModuleMapSituation.{u, u} B S hS where
   X := D.space T
   Y := (schemeSpaceFunctor B S hS).obj T.left
@@ -270,7 +272,7 @@ def testSituation {T : SchemesOver D.Y} {K : Subobject (D.baseChangeModule T)}
 `AlgebraicGeometry.Space.QuotSituation.testSituation` along the underlying morphism of schemes. -/
 def testSchemeSpaceIso {T : SchemesOver D.Y}
     {K : Subobject (D.baseChangeModule T)} (hK : K ∈ D.properlySupportedQuotients T)
-    {N : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hN : N.IsQuasicoherentOnSite)
+    {N : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (v : N ⟶ D.quotientModule T K) {T' : SchemesOver D.Y} (t : T' ⟶ T) :
     D.space T' ≅ (D.testSituation hK hN v).baseChangeSpace
         (CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map t.left)) :=
@@ -282,7 +284,7 @@ def testSchemeSpaceIso {T : SchemesOver D.Y}
 of base changes `X_{T'} ⟶ X_T`. -/
 theorem testSchemeSpaceIso_hom_comp {T : SchemesOver D.Y}
     {K : Subobject (D.baseChangeModule T)} (hK : K ∈ D.properlySupportedQuotients T)
-    {N : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hN : N.IsQuasicoherentOnSite)
+    {N : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (v : N ⟶ D.quotientModule T K) {T' : SchemesOver D.Y} (t : T' ⟶ T) :
     (D.testSchemeSpaceIso hK hN v t).hom ≫ (D.testSituation hK hN v).baseChangeProjection
         (CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map t.left)) = D.relativeMap t :=
@@ -293,7 +295,7 @@ morphism `t : T' ⟶ T` of test schemes, the pullback of `v : N ⟶ F_T/K` along
 changes `X_{T'} ⟶ X_T` vanishes exactly when `v` vanishes at the test scheme `t`. -/
 theorem modulePullback_relativeMap_eq_zero_iff_isZeroAt {T : SchemesOver D.Y}
     {K : Subobject (D.baseChangeModule T)} (hK : K ∈ D.properlySupportedQuotients T)
-    {N : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hN : N.IsQuasicoherentOnSite)
+    {N : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (v : N ⟶ D.quotientModule T K) {T' : SchemesOver D.Y} (t : T' ⟶ T) :
     (modulePullback B S hS (D.relativeMap t)).map v = 0 ↔
       (D.testSituation hK hN v).IsZeroAt (modulePullbackSystem B S hS)
@@ -308,7 +310,7 @@ schemes factors through a closed subspace of `T`, of finite presentation when `N
 type. -/
 theorem exists_isClosedSubspace_modulePullback_eq_zero_iff {T : SchemesOver D.Y}
     {K : Subobject (D.baseChangeModule T)} (hK : K ∈ D.properlySupportedQuotients T)
-    {N : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hN : N.IsQuasicoherentOnSite)
+    {N : Modules.{u, u} B S hS (D.space T).obj (D.space T).property} (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (v : N ⟶ D.quotientModule T K) :
     ∃ Z : Subfunctor (yoneda.obj T.left), IsClosedSubspace B S hS Z ∧
       (SheafOfModules.IsFiniteTypeOnSite N → IsFinitePresentation B S hS Z.ι) ∧
@@ -413,7 +415,7 @@ theorem relative_diagonal_quotSitePresheafToBase_of (Q : MorphismProperty (BigFp
     (hQ : ∀ (T : BigFppfOver B S hS) (Z : Subfunctor (yoneda.obj T)), IsClosedSubspace B S hS Z →
       (SheafOfModules.IsFiniteTypeOnSite D.F → IsFinitePresentation B S hS Z.ι) → Q.presheaf Z.ι) :
     Q.relative uliftYoneda.{u + 1} (pullback.diagonal D.quotSitePresheafToBase) :=
-  MorphismProperty.relative_pullbackDiagonal_of_equalizerLoci Q _
+  CategoryTheory.MorphismProperty.relative_pullbackDiagonal_of_equalizerLoci Q _
     (D.exists_equalizerLocus_quotSitePresheaf Q hQmono hQ)
 
 /-- The diagonal of `Quot_{F/X/B} ⟶ B` is a closed immersion. If `F` is of finite type, then the
@@ -451,3 +453,4 @@ add_to_stacks 0DM3 "the separation clause: the diagonal of Quot over B is a clos
 end AlgebraicGeometry.Space
 
 end
+end Stacks

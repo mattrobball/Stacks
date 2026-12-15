@@ -8,6 +8,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 namespace DifferentialGradedModule.AdmissibleSquare
 
 /-
@@ -345,3 +346,4 @@ theorem statement2 {K L M N : DGModule 𝒜}
   abel
 
 end DifferentialGradedModule.AdmissibleSquare
+end Stacks

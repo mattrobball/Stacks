@@ -32,11 +32,12 @@ of `F U'/F`, so the colimit over `F U'` is attained there and the unit is an iso
 * [Stacks Project, Lemma 24.34.1 (Tag 0GZE)](https://stacks.math.columbia.edu/tag/0GZE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf CategoryTheory.Limits
-open DifferentialGradedModule (restrictScalarsFunctor restrictScalarsIdHom restrictScalarsIdInv)
-open DifferentialGraded.Bimodule (tensorCompFunctor regular tensorPure plainTranspose
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Limits
+open _root_.Stacks.DifferentialGradedModule (restrictScalarsFunctor restrictScalarsIdHom restrictScalarsIdInv)
+open _root_.Stacks.DifferentialGraded.Bimodule (tensorCompFunctor regular tensorPure plainTranspose
   tensorSquareMap unitHom restrictScalarsCongr)
 
 universe u
@@ -44,6 +45,7 @@ universe u
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -57,10 +59,10 @@ variable {C : Type u} [Category.{u} C] {C' : Type u} [Category.{u} C'] {F : C' �
 
 /-- A homomorphism of differential graded modules is determined by its values on homogeneous
 elements. -/
-theorem hom_ext_homogeneous {B : _root_.DifferentialGradedAlgebra.{u, u} (ULift.{u} ℤ)}
-    {M N : _root_.DifferentialGradedModule.{u, u, u} B} {f g : M ⟶ N}
+theorem hom_ext_homogeneous {B : Stacks.DifferentialGradedAlgebra.{u, u} (ULift.{u} ℤ)}
+    {M N : Stacks.DifferentialGradedModule.{u, u, u} B} {f g : M ⟶ N}
     (h : ∀ (p : ℤ) (x : M.grading p), f.toFun x = g.toFun x) : f = g := by
-  refine _root_.DifferentialGradedModule.Hom.ext (DFunLike.ext _ _ fun x => ?_)
+  refine Stacks.DifferentialGradedModule.Hom.ext (DFunLike.ext _ _ fun x => ?_)
   induction x using DirectSum.Decomposition.inductionOn M.grading with
   | zero => exact (map_zero f.toFun).trans (map_zero g.toFun).symm
   | add x x' hx hx' =>
@@ -79,7 +81,7 @@ omit [∀ U : C, IsCofiltered (StructuredArrow U F)] in
 /-- The restriction map of `A` along the identity arrow of `F U'` is the identity. -/
 theorem arrowHom_idArrow (U' : C'ᵒᵖ) (y : (A.sectionAlgebra (F.op.obj U')).A) :
     (arrowHom F A (idArrow F U')).toAlgebraHom y =
-      (_root_.DifferentialGradedAlgebra.Hom.id _).toAlgebraHom y :=
+      (Stacks.DifferentialGradedAlgebra.Hom.id _).toAlgebraHom y :=
   sectionRestriction_id_apply A _ _
 
 variable (X : AlongSystem F A)
@@ -88,7 +90,7 @@ variable (X : AlongSystem F A)
 def unitApp (U' : C'ᵒᵖ) : X.obj U' ⟶ (restrictSystem F (extSystem X)).obj U' :=
   unitHom (arrowHom F A (idArrow F U')) (X.obj U') ≫
     (restrictScalarsFunctor (arrowHom F A (idArrow F U'))).map
-      (_root_.DifferentialGradedModule.FilteredColimit.ι (diagram X (F.op.obj U'))
+      (DifferentialGradedModule.FilteredColimit.ι (diagram X (F.op.obj U'))
         (Opposite.op (idArrow F U'))) ≫
     restrictScalarsCongr (arrowHom_idArrow U') _ ≫ restrictScalarsIdHom _
 
@@ -184,13 +186,13 @@ def counitCocone (U : Cᵒᵖ) : Cocone (diagram (restrictSystem F Y) U) where
 
 /-- **The counit over `U`**: `colim_{U → F U'} Y(F U') ⊗_{A(F U')} A(U) ⟶ Y(U)`. -/
 def counitApp (U : Cᵒᵖ) : (extSystem (restrictSystem F Y)).obj U ⟶ Y.obj U :=
-  _root_.DifferentialGradedModule.FilteredColimit.desc _ (counitCocone F Y U)
+  DifferentialGradedModule.FilteredColimit.desc _ (counitCocone F Y U)
 
 /-- The counit over `U` agrees on the germ at `b : U → F U'` with the leg of the counit at `b`. -/
 theorem counitApp_germ {U : Cᵒᵖ} (b : StructuredArrow U.unop F)
     (z : (term (restrictSystem F Y) b).M) :
     (counitApp F Y U).toFun (germ (restrictSystem F Y) b z) = (counitLeg F Y b).toFun z :=
-  _root_.DifferentialGradedModule.FilteredColimit.desc_germ (diagram _ U) (counitCocone F Y U)
+  DifferentialGradedModule.FilteredColimit.desc_germ (diagram _ U) (counitCocone F Y U)
     (Opposite.op b) z
 
 omit [∀ U : C, IsCofiltered (StructuredArrow U F)] in
@@ -208,7 +210,7 @@ theorem counitLeg_restrict {U V : Cᵒᵖ} (a : V ⟶ U) (b : StructuredArrow V.
 def counit : extSystem (restrictSystem F Y) ⟶ Y where
   app U := counitApp F Y U
   naturality {U V} a z := by
-    obtain ⟨j, w, rfl⟩ := _root_.DifferentialGradedModule.FilteredColimit.exists_germ _ z
+    obtain ⟨j, w, rfl⟩ := DifferentialGradedModule.FilteredColimit.exists_germ _ z
     change Y.restrFun a ((counitApp F Y V).toFun (germ (restrictSystem F Y) j.unop w)) =
       (counitApp F Y U).toFun ((extSystem (restrictSystem F Y)).restrFun a
         (germ (restrictSystem F Y) j.unop w))
@@ -225,7 +227,7 @@ variable {F}
 /-- The unit over `U'` is natural in the presheaf of section modules `X`. -/
 theorem unitApp_naturality {X X' : AlongSystem F A} (f : X ⟶ X') (U' : C'ᵒᵖ) :
     f.app U' ≫ unitApp X' U' = unitApp X U' ≫ ((restrictFunctor F A).map (extMap f)).app U' :=
-  _root_.DifferentialGradedModule.Hom.ext (DFunLike.ext _ _ fun x => by
+  Stacks.DifferentialGradedModule.Hom.ext (DFunLike.ext _ _ fun x => by
     change (unitApp X' U').toFun ((f.app U').toFun x) =
       ((extMap f).app (F.op.obj U')).toFun ((unitApp X U').toFun x)
     refine (unitApp_apply X' U' _).trans ?_
@@ -247,7 +249,7 @@ theorem counitLeg_naturality {Y Y' : SectionSystem A} (g : Y ⟶ Y') {U : Cᵒ�
   refine (DifferentialGraded.Bimodule.plainTranspose_naturality_left _ _ _).symm.trans ?_
   refine Eq.trans ?_ (DifferentialGraded.Bimodule.plainTranspose_naturality_right _ _ _)
   congr 1
-  exact _root_.DifferentialGradedModule.Hom.ext (DFunLike.ext _ _ fun x =>
+  exact Stacks.DifferentialGradedModule.Hom.ext (DFunLike.ext _ _ fun x =>
     g.naturality b.hom.op x)
 
 variable (F A) in
@@ -255,7 +257,7 @@ variable (F A) in
 def counitNat : restrictFunctor F A ⋙ extFunctor F A ⟶ 𝟭 (SectionSystem A) where
   app Y := counit F Y
   naturality {Y Y'} g := SectionSystem.hom_ext fun U =>
-    _root_.DifferentialGradedModule.FilteredColimit.hom_ext _
+    DifferentialGradedModule.FilteredColimit.hom_ext _
       fun j (w : (term (restrictSystem F Y) j.unop).M) => by
       change (counitApp F Y' U).toFun (((extMap (restrictMap F g)).app U).toFun
           (germ (restrictSystem F Y) j.unop w)) =
@@ -277,7 +279,7 @@ theorem unitApp_counitInner (X : AlongSystem F A) {U : Cᵒᵖ} (b : StructuredA
     unitApp X (Opposite.op b.right) ≫ counitInner F (extSystem X) b =
       unitHom (arrowHom F A b) (X.obj (Opposite.op b.right)) ≫
         (restrictScalarsFunctor (arrowHom F A b)).map
-          (_root_.DifferentialGradedModule.FilteredColimit.ι (diagram X U) (Opposite.op b)) :=
+          (DifferentialGradedModule.FilteredColimit.ι (diagram X U) (Opposite.op b)) :=
   hom_ext_homogeneous fun p x => by
     change (extSystem X).restrFun b.hom.op ((unitApp X (Opposite.op b.right)).toFun x) =
       germ X b ((unitHom (arrowHom F A b) (X.obj (Opposite.op b.right))).toFun x)
@@ -299,7 +301,7 @@ theorem unitApp_counitInner (X : AlongSystem F A) {U : Cᵒᵖ} (b : StructuredA
 of `E(X)` at `b`, is the colimit inclusion at `b`. -/
 theorem left_triangle_app (X : AlongSystem F A) {U : Cᵒᵖ} (b : StructuredArrow U.unop F) :
     termMap (unit X) b ≫ counitLeg F (extSystem X) b =
-      _root_.DifferentialGradedModule.FilteredColimit.ι (diagram X U) (Opposite.op b) := by
+      DifferentialGradedModule.FilteredColimit.ι (diagram X U) (Opposite.op b) := by
   refine (DifferentialGraded.Bimodule.plainTranspose_naturality_left _ _ _).symm.trans ?_
   refine (congrArg (plainTranspose (arrowHom F A b)) (unitApp_counitInner X b)).trans ?_
   exact DifferentialGraded.Bimodule.plainTranspose_unitHom_comp _ _
@@ -309,7 +311,7 @@ def adjunction : extFunctor F A ⊣ restrictFunctor F A where
   unit := unitNat F A
   counit := counitNat F A
   left_triangle_components X := SectionSystem.hom_ext fun U =>
-    _root_.DifferentialGradedModule.FilteredColimit.hom_ext _
+    DifferentialGradedModule.FilteredColimit.hom_ext _
       fun j (w : (term X j.unop).M) => by
       change (counitApp F (extSystem X) U).toFun (((extMap (unit X)).app U).toFun
           (germ X j.unop w)) = germ X j.unop w
@@ -345,7 +347,7 @@ is an isomorphism. -/
 theorem AlongSystem.isIso_of_bijective {X Y : AlongSystem F A} (f : X ⟶ Y)
     (hf : ∀ U', Function.Bijective (f.app U').toFun) : IsIso f := by
   let e : ∀ U', X.obj U' ≅ Y.obj U' := fun U' =>
-    _root_.DifferentialGradedModule.Hom.isoOfBijective (f.app U') (hf U')
+    DifferentialGradedModule.Hom.isoOfBijective (f.app U') (hf U')
   refine ⟨⟨⟨fun U' => (e U').inv, fun {U' V'} a y => ?_⟩, ?_, ?_⟩⟩
   · apply (hf U').injective
     have h : ∀ (W : C'ᵒᵖ) z, (f.app W).toFun ((e W).inv.toFun z) = z := fun W z =>
@@ -360,12 +362,12 @@ theorem AlongSystem.isIso_of_bijective {X Y : AlongSystem F A} (f : X ⟶ Y)
 theorem bijective_unitApp [F.Full] [F.Faithful] (X : AlongSystem F A) (U' : C'ᵒᵖ) :
     Function.Bijective (unitApp X U').toFun := by
   have h1 := DifferentialGraded.Bimodule.bijective_unitHom (arrowHom F A (idArrow F U'))
-    (_root_.DifferentialGradedAlgebra.Hom.id _) (fun y => sectionRestriction_id_apply A _ y)
+    (Stacks.DifferentialGradedAlgebra.Hom.id _) (fun y => sectionRestriction_id_apply A _ y)
     (fun y => sectionRestriction_id_apply A _ y) (X.obj U')
-  have h2 := _root_.DifferentialGradedModule.FilteredColimit.bijective_ι_of_isTerminal
+  have h2 := DifferentialGradedModule.FilteredColimit.bijective_ι_of_isTerminal
     (T := diagram X (F.op.obj U')) (StructuredArrow.mkIdInitial (T := F) (Y := U'.unop)).op
   have e : ⇑(unitApp X U').toFun =
-      ⇑(_root_.DifferentialGradedModule.FilteredColimit.ι (diagram X (F.op.obj U'))
+      ⇑(DifferentialGradedModule.FilteredColimit.ι (diagram X (F.op.obj U'))
         (Opposite.op (idArrow F U'))).toFun ∘
         ⇑(unitHom (arrowHom F A (idArrow F U')) (X.obj U')).toFun := rfl
   rw [e]
@@ -384,3 +386,4 @@ end DifferentialGradedModule.ChaoticExtension
 end SheafOfModules
 
 end
+end Stacks

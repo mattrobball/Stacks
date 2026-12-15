@@ -54,9 +54,10 @@ consequence of ind-étaleness.
   step towards
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v w
 
@@ -128,3 +129,4 @@ theorem injective_atPrime (h : IsAbsoluteIntegralClosure A B)
 end IsAbsoluteIntegralClosure
 
 end
+end Stacks

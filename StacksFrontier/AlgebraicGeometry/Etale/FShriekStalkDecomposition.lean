@@ -58,19 +58,21 @@ decomposition.
 * [Stacks Project, Tag 03PU](https://stacks.math.columbia.edu/tag/03PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped DirectSum
 
 universe u v w
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Decomposition
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **Stacks 0F5F, part (1).** The stalk of the direct image with compact support `f_!F` of a
 locally quasi-finite morphism at a geometric point `ȳ` of `Y` is the direct sum of the stalks of
@@ -155,12 +157,12 @@ end Decomposition
 section Exactness
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The stalk at a geometric point of a monomorphism of abelian étale sheaves is a
 monomorphism: the stalk functor is the fibre functor of a point of the site, which is left
 exact. -/
-private theorem mono_etaleStalk_map (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+private theorem mono_etaleStalk_map (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
     {F G : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{max (u + 1) v}} (φ : F ⟶ G)
     [Mono φ] :
     Mono (colim.map (Functor.whiskerLeft
@@ -173,7 +175,7 @@ private theorem mono_etaleStalk_map (S : Scheme.{u}) (hS : B.Contains S) (s : Ge
     (A := AddCommGrpCat.{max (u + 1) v})).map φ) := Functor.map_mono _ _
   exact hm
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- A monomorphism of abelian sheaves on `X` induces an injective map on the direct sums of
 stalks over the geometric fibre. -/
 private theorem fiberStalksMap_injective (s : GeometricPoint Y.obj)
@@ -283,7 +285,7 @@ private def fiberStalksCatFunctor (s : GeometricPoint Y.obj) :
     (geometricPointSitePoint B X.obj X.property (x.toGeometricPoint B f s)).sheafFiber
       (A := AddCommGrpCat.{max (u + 1) v})) ⋙ Sigma.functor _
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The direct sum over the geometric fibre of the stalk functors preserves all colimits: each
 stalk functor does, and a coproduct of colimits is a colimit. -/
 private theorem fiberStalksCatFunctor_preservesColimitsOfShape (s : GeometricPoint Y.obj)
@@ -422,3 +424,4 @@ end Exactness
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

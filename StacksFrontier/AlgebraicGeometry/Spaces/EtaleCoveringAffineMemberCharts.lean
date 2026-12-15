@@ -29,15 +29,17 @@ members do.
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
   {I : Type v} (Yi : I → AlgebraicSpaces B S hS) (f : ∀ i, Yi i ⟶ X)
 
 /-- **An affine étale chart of `X` is covered by finitely many affine charts of the members of a
@@ -51,10 +53,10 @@ theorem exists_finite_affine_member_charts_covering (hf : ∀ i, IsEtale B S hS 
     (hsurj : ∀ x : points B S hS X.obj, ∃ i, ∃ y : points B S hS (Yi i).obj,
       pointsMap B S hS (Yi i).obj (f i).hom y = x)
     (T : SmallEtale B S hS X.obj)
-    (hT : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj T)) :
     ∃ (κ : Type) (_ : Finite κ) (b : κ → I) (E : ∀ k, SmallEtale B S hS (Yi (b k)).obj)
       (g : ∀ k, (smallEtalePostcomp B S hS (f (b k)) (hf (b k))).obj (E k) ⟶ T),
-      (∀ k, IsAffine ((SmallEtale.toOver B S hS (Yi (b k)).obj ⋙
+      (∀ k, AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (Yi (b k)).obj ⋙
         BigFppfOver.toScheme B S hS).obj (E k))) ∧
       Sieve.ofArrows (fun k => (smallEtalePostcomp B S hS (f (b k)) (hf (b k))).obj (E k)) g ∈
         SmallEtale.topology B S hS X.obj T := by
@@ -113,3 +115,4 @@ theorem mem_of_forall_mem_etaleSubmoduleRestrict (hf : ∀ i, IsEtale B S hS (f 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

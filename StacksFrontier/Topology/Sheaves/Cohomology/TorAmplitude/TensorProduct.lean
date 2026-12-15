@@ -38,7 +38,7 @@ in `[a, b]` says that *every* cohomology sheaf of every derived tensor product v
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
+open _root_.Stacks.StrictlyPerfect _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 
 namespace Stacks.Cohomology.TorAmplitude.Tensor
 

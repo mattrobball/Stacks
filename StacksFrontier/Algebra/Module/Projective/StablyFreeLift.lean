@@ -44,6 +44,7 @@ modules on a basis index of `E`.
 * [Stacks Project, Tag 0BC5](https://stacks.math.columbia.edu/tag/0BC5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -346,3 +347,4 @@ theorem exists_isStablyFree_lift
   exact ⟨M, hfinP, hstableP, hquot⟩
 
 end
+end Stacks

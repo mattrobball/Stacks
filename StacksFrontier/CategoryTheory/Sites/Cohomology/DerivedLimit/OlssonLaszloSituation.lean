@@ -112,7 +112,7 @@ structure OlssonLaszloSituation where
   /-- The weak Serre subcategory, represented by its object property. -/
   A : ObjectProperty (SheafOfModules.{wModule} O)
   /-- The chosen object property is a weak Serre class. -/
-  [weakSerre : A.IsWeakSerreClass]
+  [weakSerre : (CategoryTheory.ObjectProperty.IsWeakSerreClass A)]
   /-- Sheaves of `O`-modules have enough injectives, so their cohomology is defined. -/
   [enoughInjectives : EnoughInjectives (SheafOfModules.{wModule} O)]
   /-- The collection of objects with controlled cohomology. -/
@@ -210,7 +210,7 @@ public structure OlssonLaszloPrimeSituation where
   object property. -/
   A : ObjectProperty (SheafOfModules.{wModule} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
   /-- The chosen object property is a weak Serre class. -/
-  [weakSerre : A.IsWeakSerreClass]
+  [weakSerre : (CategoryTheory.ObjectProperty.IsWeakSerreClass A)]
   /-- The collection of objects of the target site with controlled cohomology. -/
   B : Set Y.C
   /-- Every object of the target site has a covering whose members belong to `B`. -/

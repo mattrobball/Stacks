@@ -65,10 +65,10 @@ public theorem nonempty_fullyFaithful_finiteEtaleBaseChange_of_smooth {X S : Sch
     (hfib : ∀ s : S, Module.depth (S.presheaf.stalk s) (maximalIdeal (S.presheaf.stalk s))
       (S.presheaf.stalk s) ≤ 1 → f.base ⁻¹' {s} ⊆ (U : Set X))
     (hdense : ∀ s : S, f.base ⁻¹' {s} ⊆ closure ((U : Set X) ∩ f.base ⁻¹' {s})) :
-    Nonempty (finiteEtaleBaseChange U.ι).FullyFaithful := by
+    Nonempty (AlgebraicGeometry.finiteEtaleBaseChange U.ι).FullyFaithful := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have hdepth := two_le_depth_stalk_of_notMem_of_fibre_subset f U hfib
-  exact fullyFaithful_finiteEtaleBaseChange_of_dense_of_isLocallyNoetherian X U
+  exact AlgebraicGeometry.fullyFaithful_finiteEtaleBaseChange_of_dense_of_isLocallyNoetherian X U
     (dense_of_fibrewise_dense f U hdense)
     fun x hx => isConnectedPuncturedStrictHenselization_of_two_le_depth _ (hdepth x hx)
 
@@ -95,11 +95,11 @@ the density of `U_s` in `X_s`, spelled as every point of `f⁻¹(s)` lying in th
 `U ∩ f⁻¹(s)`; the conclusion is that the restriction `finiteEtaleBaseChange U.ι` is an \
 equivalence `FÉt_X ⟶ FÉt_U`."]
 public theorem isEquivalence_finiteEtaleBaseChange_of_smooth_of_fibrewise_dense
-    {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] [IsNoetherian S] (U : X.Opens)
+    {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] [AlgebraicGeometry.IsNoetherian S] (U : X.Opens)
     (hfib : ∀ s : S, Module.depth (S.presheaf.stalk s) (maximalIdeal (S.presheaf.stalk s))
       (S.presheaf.stalk s) ≤ 1 → f.base ⁻¹' {s} ⊆ (U : Set X))
     (hdense : ∀ s : S, f.base ⁻¹' {s} ⊆ closure ((U : Set X) ∩ f.base ⁻¹' {s})) :
-    (finiteEtaleBaseChange U.ι).IsEquivalence := by
+    (AlgebraicGeometry.finiteEtaleBaseChange U.ι).IsEquivalence := by
   obtain ⟨hff⟩ := nonempty_fullyFaithful_finiteEtaleBaseChange_of_smooth f U hfib hdense
   exact { faithful := hff.faithful, full := hff.full,
           essSurj := essSurj_finiteEtaleBaseChange_of_smooth f U hfib hdense }

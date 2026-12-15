@@ -56,13 +56,15 @@ its fibres have dimension at most one, so `H²(X, 𝒪_X) = 0` ([Stacks, Tag 02V
 * [Stacks Project, Tag 02V7](https://stacks.math.columbia.edu/tag/02V7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Restriction maps of a presheaf on a preorder between equal pairs of objects are surjective
 together. -/
@@ -73,7 +75,7 @@ theorem surjective_map_homOfLE_congr {T : Type*} [Preorder T] (F : Tᵒᵖ ⥤ A
   rfl
 
 /-- The category of abelian sheaves on the opens of a scheme has `Ext` groups. -/
-private theorem hasExt_sheaf_opens_ab (Z : Scheme.{u}) :
+private theorem hasExt_sheaf_opens_ab (Z : AlgebraicGeometry.Scheme.{u}) :
     HasExt.{u} (Sheaf (Opens.grothendieckTopology Z) Ab.{u}) :=
   have : EnoughInjectives (Sheaf (Opens.grothendieckTopology Z) Ab.{u}) :=
     IsGrothendieckAbelian.enoughInjectives
@@ -81,7 +83,7 @@ private theorem hasExt_sheaf_opens_ab (Z : Scheme.{u}) :
 
 section MayerVietoris
 
-variable {X X' : Scheme.{u}}
+variable {X X' : AlgebraicGeometry.Scheme.{u}}
   [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) Ab.{u})]
   [HasExt.{u} (Sheaf (Opens.grothendieckTopology X') Ab.{u})]
 
@@ -93,12 +95,12 @@ theorem image_inv_morphismRestrict_ι (g : X' ⟶ X) (U : X.Opens) [IsIso (g ∣
     (W : U.toScheme.Opens) :
     (inv (g ∣_ U) ≫ (g ⁻¹ᵁ U).ι) ''ᵁ W = g ⁻¹ᵁ (U.ι ''ᵁ W) := by
   have hcomp : (inv (g ∣_ U) ≫ (g ⁻¹ᵁ U).ι) ≫ g = U.ι := by
-    rw [Category.assoc, ← morphismRestrict_ι, IsIso.inv_hom_id_assoc]
+    rw [Category.assoc, ← AlgebraicGeometry.morphismRestrict_ι, IsIso.inv_hom_id_assoc]
   apply le_antisymm
   · rintro _ ⟨w, hw, rfl⟩
     refine ⟨w, hw, ?_⟩
     change U.ι w = g ((inv (g ∣_ U) ≫ (g ⁻¹ᵁ U).ι) w)
-    rw [← Scheme.Hom.comp_apply, hcomp]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomp]
   · rintro y ⟨w, hw, hwy⟩
     have hyU : y ∈ g ⁻¹ᵁ U := by
       change g y ∈ U
@@ -106,10 +108,10 @@ theorem image_inv_morphismRestrict_ι (g : X' ⟶ X) (U : X.Opens) [IsIso (g ∣
       exact w.property
     obtain ⟨w', hw'⟩ : ∃ w', (inv (g ∣_ U) ≫ (g ⁻¹ᵁ U).ι) w' = y := by
       have hr : (inv (g ∣_ U) ≫ (g ⁻¹ᵁ U).ι).opensRange = g ⁻¹ᵁ U := by
-        rw [Scheme.Hom.opensRange_comp_of_isIso, Scheme.Opens.opensRange_ι]
+        rw [AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
       rwa [← hr] at hyU
     refine ⟨w', ?_, hw'⟩
-    have e1 : U.ι w' = g y := by rw [← hw', ← Scheme.Hom.comp_apply, hcomp]
+    have e1 : U.ι w' = g y := by rw [← hw', ← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomp]
     rwa [U.ι.isOpenEmbedding.injective (e1.trans hwy.symm)]
 
 /-- **The Mayer–Vietoris step.** Let `g : X' ⟶ X` be an isomorphism over an open `U`, and `V` an
@@ -148,15 +150,15 @@ theorem subsingleton_cohomologyPresheaf_one_preimage_of_isIso_morphismRestrict (
     rw [← hy', map_neg]
   let h : U.toScheme ⟶ X' := inv (g ∣_ U) ≫ (g ⁻¹ᵁ U).ι
   have := hasExt_sheaf_opens_ab U.toScheme
-  let α := (U.ι.structureSheafCohomologyPresheafIso.{u} 1) ≪≫
-    (h.structureSheafCohomologyPresheafIso.{u} 1).symm
+  let α := ((AlgebraicGeometry.Scheme.Hom.structureSheafCohomologyPresheafIso.{u} U.ι 1)) ≪≫
+    ((AlgebraicGeometry.Scheme.Hom.structureSheafCohomologyPresheafIso.{u} h 1)).symm
   have hle : U.ι ⁻¹ᵁ V ≤ ⊤ := le_top
   have hsurjU : Function.Surjective
       (P.map (U.ι.opensFunctor.map (homOfLE hle)).op) := by
     have e₁ : U.ι ''ᵁ (U.ι ⁻¹ᵁ V) = V ⊓ U := by
-      rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, inf_comm]
+      rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι, inf_comm]
     have e₂ : U.ι ''ᵁ ⊤ = U := by
-      rw [Scheme.Hom.image_top_eq_opensRange, Scheme.Opens.opensRange_ι]
+      rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     exact (surjective_map_homOfLE_congr P e₁ e₂ (U.ι.image_mono hle) inf_le_right).2 hsurjX
   have hsurjU' : Function.Surjective
       (P'.map (h.opensFunctor.map (homOfLE hle)).op) := by
@@ -171,11 +173,11 @@ theorem subsingleton_cohomologyPresheaf_one_preimage_of_isIso_morphismRestrict (
   have hsurjX' : Function.Surjective
       (P'.map (homOfLE (inf_le_right : g ⁻¹ᵁ V ⊓ g ⁻¹ᵁ U ≤ g ⁻¹ᵁ U)).op) := by
     have e₁ : h ''ᵁ (U.ι ⁻¹ᵁ V) = g ⁻¹ᵁ V ⊓ g ⁻¹ᵁ U := by
-      rw [image_inv_morphismRestrict_ι, Scheme.Hom.image_preimage_eq_opensRange_inf,
-        Scheme.Opens.opensRange_ι, Scheme.Hom.preimage_inf, inf_comm]
+      rw [image_inv_morphismRestrict_ι, AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf,
+        AlgebraicGeometry.Scheme.Opens.opensRange_ι, AlgebraicGeometry.Scheme.Hom.preimage_inf, inf_comm]
     have e₂ : h ''ᵁ ⊤ = g ⁻¹ᵁ U := by
-      rw [image_inv_morphismRestrict_ι, Scheme.Hom.image_top_eq_opensRange,
-        Scheme.Opens.opensRange_ι]
+      rw [image_inv_morphismRestrict_ι, AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange,
+        AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     exact (surjective_map_homOfLE_congr P' e₁ e₂ (h.image_mono hle) inf_le_right).1 hsurjU'
   let S' := Opens.mayerVietorisSquare (g ⁻¹ᵁ V) (g ⁻¹ᵁ U)
   have hseq' := S'.sequence_exact (structureAbelianSheaf X') 0 1 rfl
@@ -183,7 +185,7 @@ theorem subsingleton_cohomologyPresheaf_one_preimage_of_isIso_morphismRestrict (
       (op S'.X₄)) := by
     change Subsingleton (((structureAbelianSheaf X').cohomologyPresheaf.{u} 1).obj
       (op (g ⁻¹ᵁ V ⊔ g ⁻¹ᵁ U)))
-    rw [← Scheme.Hom.preimage_sup, hUV, Scheme.Hom.preimage_top]
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_sup, hUV, AlgebraicGeometry.Scheme.Hom.preimage_top]
     exact hX'
   refine ⟨fun a a' => ?_⟩
   suffices hzero : ∀ a : P'.obj (op (g ⁻¹ᵁ V)), a = 0 by rw [hzero a, hzero a']
@@ -214,14 +216,14 @@ normal. The fibres of `f` have dimension at most one, so the cohomology of quasi
 on `X` vanishes above degree one ([Stacks, Tag 02V7] over the affine Noetherian base). -/
 theorem subsingleton_cohomologyPresheaf_two_top_of_isModification (A : Type u) [CommRing A]
     [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] (hdim : ringKrullDim A = 2)
-    {X : Scheme.{u}} [IsNormal X] (f : X ⟶ Spec (.of A)) (hf : IsModification f)
+    {X : AlgebraicGeometry.Scheme.{u}} [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsModification f)
     [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) Ab.{u})] :
     Subsingleton (((structureAbelianSheaf X).cohomologyPresheaf.{u} 2).obj
       (op (⊤ : X.Opens))) := by
   let := hf.isProper
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  let : IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  let : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  let : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
   let : NoetherianSpace (f.fiber (IsLocalRing.closedPoint A)) :=
     (f.fiberHomeo _).isEmbedding.noetherianSpace
   let : Fintype {Z : Set (f.fiber (IsLocalRing.closedPoint A)) //
@@ -245,13 +247,13 @@ theorem subsingleton_cohomologyPresheaf_two_top_of_isModification (A : Type u) [
         rw [Category.id_comp]
         exact hf
       normal := ‹IsNormal X› }
-  have hfib : ∀ s : Spec (.of A), topologicalKrullDim (f.fiber s) ≤ ((1 : ℕ) : WithBot ℕ∞) := by
+  have hfib : ∀ s : AlgebraicGeometry.Spec (.of A), topologicalKrullDim (f.fiber s) ≤ ((1 : ℕ) : WithBot ℕ∞) := by
     intro s
     have h : topologicalKrullDim ((𝟙 X ≫ f).fiber s) ≤ 1 := T.topologicalKrullDim_fiber_f'_le_one s
     rw [Category.id_comp] at h
     simpa using h
-  have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have h := open Stacks.AlgebraicGeometry.FibreDimension in
     isZero_rightDerivedPlus_moduleGlobalSections_of_affine_base_of_isQuasicoherent f hfib
       (SheafOfModules.unit X.ringCatSheaf) (p := 2) (by norm_num)
@@ -274,10 +276,10 @@ This replaces, for the morphisms the proof of [Stacks, Tag 0BG0] meets, the firs
 [Stacks, Tag 0AXF] together with flat base change ([Stacks, Tag 02KH]). -/
 theorem isZeroFirstStructureSheafCohomology_of_isPullback_fromSpecStalk (A : Type u)
     [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A]
-    (hdim : ringKrullDim A = 2) {X : Scheme.{u}} [IsNormal X] (f : X ⟶ Spec (.of A))
-    (hf : IsModification f) (x : X) (hx : IsClosed ({x} : Set X)) {X' Y : Scheme.{u}}
-    (g : X' ⟶ X) (p : Y ⟶ Spec (X.presheaf.stalk x)) (q : Y ⟶ X')
-    (hsq : IsPullback q p g (X.fromSpecStalk x)) (hg : IsProper g)
+    (hdim : ringKrullDim A = 2) {X : AlgebraicGeometry.Scheme.{u}} [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    (hf : IsModification f) (x : X) (hx : IsClosed ({x} : Set X)) {X' Y : AlgebraicGeometry.Scheme.{u}}
+    (g : X' ⟶ X) (p : Y ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x)) (q : Y ⟶ X')
+    (hsq : IsPullback q p g (X.fromSpecStalk x)) (hg : AlgebraicGeometry.IsProper g)
     (hiso : IsIso ((Over.pullback (puncturedOpen hx).ι).obj (Over.mk g)).hom)
     (hX' : IsZeroFirstStructureSheafCohomology X') :
     IsZeroFirstStructureSheafCohomology Y := by
@@ -286,9 +288,9 @@ theorem isZeroFirstStructureSheafCohomology_of_isPullback_fromSpecStalk (A : Typ
   set U := puncturedOpen hx
   have : IsIso (g ∣_ U) := by
     have : IsIso (pullback.snd g U.ι) := hiso
-    unfold morphismRestrict
+    unfold AlgebraicGeometry.morphismRestrict
     infer_instance
-  obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (Opens.mem_top x)
+  obtain ⟨V, hV, hxV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (Opens.mem_top x)
   have hUV : V ⊔ U = ⊤ := by
     refine top_le_iff.mp fun y _ => ?_
     by_cases hy : y = x
@@ -310,33 +312,34 @@ theorem isZeroFirstStructureSheafCohomology_of_isPullback_fromSpecStalk (A : Typ
       (Stacks.Cohomology.TerminalCohomology.subsingleton_H_iff_subsingleton_H'_top.{_, u} _ 1).2 ?_
     have hs : Subsingleton (((structureAbelianSheaf X').cohomologyPresheaf.{u} 1).obj
         (op ((g ⁻¹ᵁ V).ι ''ᵁ ⊤))) := by
-      rwa [Scheme.Hom.image_top_eq_opensRange, Scheme.Opens.opensRange_ι]
-    exact ((((g ⁻¹ᵁ V).ι.structureSheafCohomologyPresheafIso.{u} 1).app
+      rwa [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
+    exact ((((AlgebraicGeometry.Scheme.Hom.structureSheafCohomologyPresheafIso.{u} (g ⁻¹ᵁ V).ι 1)).app
       (op ⊤)).addCommGroupIsoToAddEquiv.symm.toEquiv.subsingleton)
-  have hright := (isPullback_morphismRestrict g V).flip
+  have hright := (AlgebraicGeometry.isPullback_morphismRestrict g V).flip
   have hw : q ≫ g = (p ≫ V.fromSpecStalkOfMem x hxV) ≫ V.ι := by
-    rw [Category.assoc, Scheme.Opens.fromSpecStalkOfMem_ι]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
     exact hsq.w
   let q' : Y ⟶ (g ⁻¹ᵁ V).toScheme := hright.lift q (p ≫ V.fromSpecStalkOfMem x hxV) hw
   have hbig : IsPullback (q' ≫ (g ⁻¹ᵁ V).ι) p g (V.fromSpecStalkOfMem x hxV ≫ V.ι) := by
-    rwa [hright.lift_fst, Scheme.Opens.fromSpecStalkOfMem_ι]
+    rwa [hright.lift_fst, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
   have hpb : IsPullback q' p (g ∣_ V) (V.fromSpecStalkOfMem x hxV) :=
     IsPullback.of_right hbig (hright.lift_snd _ _ _) hright
-  have : IsAffine V.toScheme := hV
-  have : Flat (V.fromSpecStalkOfMem x hxV) := by
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.Flat (V.fromSpecStalkOfMem x hxV) := by
     have hsq' : IsPullback (𝟙 _) (V.fromSpecStalkOfMem x hxV)
         (V.fromSpecStalkOfMem x hxV ≫ V.ι) V.ι :=
       IsPullback.of_isLimit' ⟨by rw [Category.id_comp]⟩
         (PullbackCone.IsLimit.mk _ (fun s => s.fst) (fun s => Category.comp_id _)
           (fun s => by rw [← cancel_mono V.ι, Category.assoc]; exact s.condition)
           (fun s m h₁ _ => by rw [← h₁, Category.comp_id]))
-    have hflat : Flat (V.fromSpecStalkOfMem x hxV ≫ V.ι) := by
-      rw [Scheme.Opens.fromSpecStalkOfMem_ι]
+    have hflat : AlgebraicGeometry.Flat (V.fromSpecStalkOfMem x hxV ≫ V.ι) := by
+      rw [AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
       exact flat_fromSpecStalk X x
-    exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Flat) hsq' hflat
-  have : IsProper g := hg
+    exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Flat) hsq' hflat
+  have : AlgebraicGeometry.IsProper g := hg
   exact isZeroFirstStructureSheafCohomology_of_isPullback hpb hW
 
 end AlgebraicGeometry
 
 end
+end Stacks

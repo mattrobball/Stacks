@@ -73,6 +73,7 @@ its target beyond being an object of `LTRS`.
 * [Stacks Project, Tag 0AI2](https://stacks.math.columbia.edu/tag/0AI2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
@@ -80,6 +81,7 @@ open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -93,7 +95,7 @@ For a weakly admissible `A` the weak ideals of definition are a fundamental syst
 neighbourhoods of zero, which is what makes this the right analogue of `AlgebraicGeometry.Spf`;
 the construction itself is `AlgebraicGeometry.SpfOn` taken along that family. -/
 @[reducible] noncomputable def Spfw (A : Type u) [CommRing A] [TopologicalSpace A]
-    [IsTopologicalRing A] : PresheafedSpace TopCommRingCat.{u} :=
+    [IsTopologicalRing A] : AlgebraicGeometry.PresheafedSpace TopCommRingCat.{u} :=
   SpfOn A IsWeakIdealOfDefinition
 
 /-- A discrete topological ring is weakly admissible: the zero ideal is a weak ideal of
@@ -129,22 +131,22 @@ abbrev McQuillanFormalScheme := IsMcQuillanFormalScheme.FullSubcategory
 in an affine open `Spec R`; the discrete topological ring `R` is weakly admissible, and `0` is
 an initial object of its ordered family of weak ideals of definition, so the limit defining the
 structure sheaf of the formal spectrum is canonically its component at `0`. -/
-theorem isMcQuillanFormalScheme_schemeToLTRSObj (X : Scheme.{u}) :
+theorem isMcQuillanFormalScheme_schemeToLTRSObj (X : AlgebraicGeometry.Scheme.{u}) :
     IsMcQuillanFormalScheme (schemeToLTRSObj X) := by
   intro point
   obtain ⟨U, R, ⟨affineIso⟩⟩ := X.local_affine point
   let _ : TopologicalSpace R := ⊥
   let _ : DiscreteTopology R := discreteTopology_bot R
   refine ⟨U.val, U.property, TopCommRingCat.of R, inferInstance, isWeaklyAdmissible_discrete R, ?_⟩
-  refine ⟨?_ ≪≫ pseudoDiscreteSpaceIso ((LocallyRingedSpace.forgetToSheafedSpace ⋙
-    SheafedSpace.forgetToPresheafedSpace).mapIso affineIso)
+  refine ⟨?_ ≪≫ pseudoDiscreteSpaceIso ((AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace ⋙
+    AlgebraicGeometry.SheafedSpace.forgetToPresheafedSpace).mapIso affineIso)
     ≪≫ discreteSpecSpfIsoOn R (isWeakIdealOfDefinition_bot_discrete R)⟩
-  exact PresheafedSpace.isoOfComponents (Iso.refl _)
+  exact AlgebraicGeometry.PresheafedSpace.isoOfComponents (Iso.refl _)
     (pseudoDiscreteWhiskerIso U.val.inclusion' U.val.isOpenEmbedding' X.presheaf).symm
 
 /-- The functor `Schemes ⟶ McQuillan Formal Schemes`: pseudo-discretisation, a scheme being a
 McQuillan formal scheme by `AlgebraicGeometry.isMcQuillanFormalScheme_schemeToLTRSObj`. -/
-noncomputable def schemeToMcQuillanFormalScheme : Scheme.{u} ⥤ McQuillanFormalScheme.{u} :=
+noncomputable def schemeToMcQuillanFormalScheme : AlgebraicGeometry.Scheme.{u} ⥤ McQuillanFormalScheme.{u} :=
   IsMcQuillanFormalScheme.lift schemeToLTRS isMcQuillanFormalScheme_schemeToLTRSObj
 
 /-! ### The functor of points -/
@@ -173,12 +175,12 @@ theorem mcQuillanFormalSchemeFunctorOfPoints_map_app (κ : Cardinal.{u})
 
 /-- The functor of points of a McQuillan formal scheme on the category of all schemes. -/
 noncomputable def mcQuillanFormalSchemePoints (X : McQuillanFormalScheme.{u}) :
-    (Scheme.{u})ᵒᵖ ⥤ Type u :=
+    (AlgebraicGeometry.Scheme.{u})ᵒᵖ ⥤ Type u :=
   schemeToMcQuillanFormalScheme.op ⋙ yoneda.obj X
 
 /-- The functor of points on all schemes, as a functor of the McQuillan formal scheme. -/
 noncomputable def mcQuillanFormalSchemePointsFunctor :
-    McQuillanFormalScheme.{u} ⥤ (Scheme.{u})ᵒᵖ ⥤ Type u :=
+    McQuillanFormalScheme.{u} ⥤ (AlgebraicGeometry.Scheme.{u})ᵒᵖ ⥤ Type u :=
   yoneda ⋙ (Functor.whiskeringLeft _ _ _).obj schemeToMcQuillanFormalScheme.op
 
 /-- The value of that functor is the functor of points. -/
@@ -188,7 +190,7 @@ theorem mcQuillanFormalSchemePointsFunctor_obj (X : McQuillanFormalScheme.{u}) :
 
 /-- The points of `𝔛` on a scheme `T` are the morphisms from `T` to `𝔛`. -/
 @[simp]
-theorem mcQuillanFormalSchemePoints_obj (X : McQuillanFormalScheme.{u}) (T : Scheme.{u}) :
+theorem mcQuillanFormalSchemePoints_obj (X : McQuillanFormalScheme.{u}) (T : AlgebraicGeometry.Scheme.{u}) :
     (mcQuillanFormalSchemePoints X).obj (op T) =
       (schemeToMcQuillanFormalScheme.obj T ⟶ X) := rfl
 
@@ -203,7 +205,7 @@ def IsSizeBoundedMcQuillanFormalScheme (κ : Cardinal.{u}) (X : LTRS.{u}) : Prop
     ∃ hlinear : IsLinearTopology A.α A.α,
       letI := hlinear
       TopologicalRing.IsWeaklyAdmissible A.α ∧
-      (∀ I : WeakIdealsOfDefinition A.α, (Spec (spfQuotientOn A.α I)).size < κ) ∧
+      (∀ I : WeakIdealsOfDefinition A.α, (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (spfQuotientOn A.α I))) < κ) ∧
       Nonempty (X.toPresheafedSpace.restrict (f := U.inclusion') U.isOpenEmbedding' ≅ Spfw A.α)
 
 /-- A McQuillan formal scheme bounded by the cutoff is a McQuillan formal scheme. -/
@@ -231,10 +233,10 @@ theorem exists_isSizeBoundedMcQuillanFormalScheme {X : LTRS.{u}}
   choose U hmem A hlin hwadm hiso using hX
   classical
   refine ⟨Order.succ (⨆ p : Σ x : X, WeakIdealsOfDefinition (A x).α,
-    (Spec (spfQuotientOn (A p.1).α p.2)).size), fun x => ?_⟩
+    (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (spfQuotientOn (A p.1).α p.2)))), fun x => ?_⟩
   refine ⟨U x, hmem x, A x, hlin x, hwadm x, fun I => ?_, hiso x⟩
   exact lt_of_le_of_lt (le_ciSup_of_le (f := fun p : Σ x : X, WeakIdealsOfDefinition (A x).α =>
-      (Spec (spfQuotientOn (A p.1).α p.2)).size) Cardinal.bddAbove_of_small ⟨x, I⟩ le_rfl)
+      (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (spfQuotientOn (A p.1).α p.2)))) Cardinal.bddAbove_of_small ⟨x, I⟩ le_rfl)
     (Order.lt_succ _)
 
 /-! ### The counterpart of Lemma 87.2.1 -/
@@ -291,7 +293,7 @@ ringed space is determined by its restrictions along such a family. -/
 @[stacks 0AI3 "the counterpart of Lemma 87.2.2: the functor of points of a McQuillan \
 formal scheme on all schemes is separated for the fpqc topology"]
 theorem isSeparated_fpqcTopology_mcQuillanFormalSchemePoints (X : McQuillanFormalScheme.{u}) :
-    Presieve.IsSeparated Scheme.fpqcTopology.{u} (mcQuillanFormalSchemePoints X) := by
+    Presieve.IsSeparated AlgebraicGeometry.Scheme.fpqcTopology.{u} (mcQuillanFormalSchemePoints X) := by
   intro T S hS x t₁ t₂ h₁ h₂
   refine InducedCategory.hom_ext (ltrs_hom_ext_of_mem_fpqcTopology hS fun Z π hπ => ?_)
   exact congrArg (·.hom)
@@ -305,14 +307,14 @@ of `T`. -/
 formal scheme on the schemes of size below the cutoff is separated for the fpqc topology"]
 theorem isSeparatedFor_mcQuillanFormalSchemeFunctorOfPoints {κ : Cardinal.{u}}
     (X : McQuillanFormalScheme.{u}) {T : (schemeCutoff κ).FullSubcategory} {R : Presieve T}
-    (hR : R ∈ Scheme.fpqcPrecoverage.{u}.comap (schemeCutoff κ).ι T) :
+    (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u}.comap (schemeCutoff κ).ι T) :
     Presieve.IsSeparatedFor ((mcQuillanFormalSchemeFunctorOfPoints κ).obj X) R := by
   obtain ⟨J, S, u, rfl⟩ := R.exists_eq_ofArrows
   rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hR
   simp only [ObjectProperty.ι_obj, ObjectProperty.ι_map] at hR
-  have hdata := (Scheme.presieve₀_mem_precoverage_iff (P := @Flat)
+  have hdata := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Flat)
       (⟨J, fun j => (S j).obj, fun j => (u j).hom⟩ : PreZeroHypercover T.obj)).mp
-    (Scheme.propQCPrecoverage_le_precoverage (P := @Flat) T.obj hR)
+    (AlgebraicGeometry.Scheme.propQCPrecoverage_le_precoverage (P := @AlgebraicGeometry.Flat) T.obj hR)
   intro y t₁ t₂ h₁ h₂
   refine InducedCategory.hom_ext
     (ltrs_hom_ext_of_flat_of_jointlySurjective (fun j => (u j).hom) (fun j => hdata.2 j)
@@ -326,7 +328,7 @@ theorem isSeparatedFor_mcQuillanFormalSchemeFunctorOfPoints {κ : Cardinal.{u}}
 morphisms of McQuillan formal schemes out of a scheme are the morphisms of `LTRS` out of its
 pseudo-discretisation, and the gluing is
 `AlgebraicGeometry.existsUnique_ltrsHom_of_openCover_scheme`. -/
-theorem existsUnique_mcQuillanHom_of_openCover_scheme {T : Scheme.{u}}
+theorem existsUnique_mcQuillanHom_of_openCover_scheme {T : AlgebraicGeometry.Scheme.{u}}
     {X : McQuillanFormalScheme.{u}} {ι : Type*} (V : ι → T.Opens) (hV : iSup V = ⊤)
     (g : ∀ i, schemeToMcQuillanFormalScheme.obj (V i).toScheme ⟶ X)
     (hg : ∀ i j,
@@ -345,21 +347,21 @@ theorem existsUnique_mcQuillanHom_of_openCover_scheme {T : Scheme.{u}}
 presieve generated by a covering of a scheme by open subschemes: matching for this presieve is
 compatibility on every common refinement, and the pairwise overlap `V i ⊓ V j` is the fibre
 product `V i ×_T V j`. -/
-theorem isSheafFor_opensCover_mcQuillanFormalSchemePoints {T : Scheme.{u}}
+theorem isSheafFor_opensCover_mcQuillanFormalSchemePoints {T : AlgebraicGeometry.Scheme.{u}}
     (X : McQuillanFormalScheme.{u}) {ι : Type*} (V : ι → T.Opens) (hV : iSup V = ⊤) :
     Presieve.IsSheafFor (mcQuillanFormalSchemePoints X)
       (Presieve.ofArrows (fun i => (V i).toScheme) (fun i => (V i).ι)) :=
   (Presieve.isSheafFor_arrows_iff _ _).mpr fun x hx =>
     existsUnique_mcQuillanHom_of_openCover_scheme V hV x fun i j =>
       hx i j (V i ⊓ V j).toScheme (T.homOfLE inf_le_left) (T.homOfLE inf_le_right)
-        (isPullback_opens_inf (V i) (V j)).w
+        (AlgebraicGeometry.isPullback_opens_inf (V i) (V j)).w
 
 /-- The functor of points of a McQuillan formal scheme satisfies the sheaf condition for a
 jointly surjective family of arbitrary open immersions into a scheme: such a family generates
 the same sieve as the family of open subschemes cut out by its ranges. -/
-theorem isSheafFor_ofArrows_mcQuillanFormalSchemePoints {T : Scheme.{u}}
-    (X : McQuillanFormalScheme.{u}) {ι : Type*} (U : ι → Scheme.{u}) (π : ∀ i, U i ⟶ T)
-    [∀ i, IsOpenImmersion (π i)] (hsurj : ∀ x : T, ∃ i, x ∈ Set.range ⇑(π i)) :
+theorem isSheafFor_ofArrows_mcQuillanFormalSchemePoints {T : AlgebraicGeometry.Scheme.{u}}
+    (X : McQuillanFormalScheme.{u}) {ι : Type*} (U : ι → AlgebraicGeometry.Scheme.{u}) (π : ∀ i, U i ⟶ T)
+    [∀ i, AlgebraicGeometry.IsOpenImmersion (π i)] (hsurj : ∀ x : T, ∃ i, x ∈ Set.range ⇑(π i)) :
     Presieve.IsSheafFor (mcQuillanFormalSchemePoints X) (Presieve.ofArrows U π) := by
   have hV : (iSup fun i => ((π i).opensRange)) = ⊤ :=
     iSup_eq_top_of_forall_exists_mem _ fun x => hsurj x
@@ -379,17 +381,18 @@ members of an open covering glues uniquely. -/
 @[stacks 0AI3 "the counterpart of Lemma 87.2.2: the functor of points of a McQuillan \
 formal scheme on all schemes is a sheaf for the big Zariski topology"]
 theorem isSheaf_zariskiTopology_mcQuillanFormalSchemePoints (X : McQuillanFormalScheme.{u}) :
-    Presieve.IsSheaf Scheme.zariskiTopology.{u} (mcQuillanFormalSchemePoints X) := by
-  rw [show Scheme.zariskiTopology.{u}
-      = (Scheme.precoverage @IsOpenImmersion).toGrothendieck from rfl,
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.zariskiTopology.{u} (mcQuillanFormalSchemePoints X) := by
+  rw [show AlgebraicGeometry.Scheme.zariskiTopology.{u}
+      = (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.IsOpenImmersion).toGrothendieck from rfl,
     Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange]
   intro Y R hR
   obtain ⟨ι, U, π, rfl⟩ := R.exists_eq_ofArrows
-  have hdata := (Scheme.presieve₀_mem_precoverage_iff (P := @IsOpenImmersion)
+  have hdata := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.IsOpenImmersion)
     (⟨ι, U, π⟩ : PreZeroHypercover Y)).mp hR
-  have : ∀ i, IsOpenImmersion (π i) := fun i => hdata.2 i
+  have : ∀ i, AlgebraicGeometry.IsOpenImmersion (π i) := fun i => hdata.2 i
   exact isSheafFor_ofArrows_mcQuillanFormalSchemePoints X U π fun x => hdata.1 x
 
 end AlgebraicGeometry
 
 end
+end Stacks

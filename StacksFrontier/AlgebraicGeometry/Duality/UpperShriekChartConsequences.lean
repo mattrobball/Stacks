@@ -33,7 +33,7 @@ terms of `f^!𝒪_Y`, through its affine chart description
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -52,15 +52,15 @@ neighbourhood of `x`. In particular the set of points where `f` is Gorenstein is
 Here `f^!` is computed at any compactification `j`. -/
 @[stacks 0C08]
 theorem isGorensteinAt_iff_exists_isInvertible_upperShriek [Flat f.left] :
-    (∀ x : X.left, f.left.IsGorensteinAt (isLocallyNoetherian_fiber_left f) x ↔
+    (∀ x : X.left, (AlgebraicGeometry.Scheme.Hom.IsGorensteinAt f.left (isLocallyNoetherian_fiber_left f) x) ↔
       ∃ W : X.left.Opens, x ∈ W ∧
-        letI := Scheme.Modules.derivedMonoidal W.toScheme
-        MonoidalCategory.IsInvertible
+        letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal W.toScheme
+        CategoryTheory.MonoidalCategory.IsInvertible
           ((Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj
             (relativeDualizingComplexObj f j))) ∧
-      IsOpen {x : X.left | f.left.IsGorensteinAt (isLocallyNoetherian_fiber_left f) x} :=
+      IsOpen {x : X.left | (AlgebraicGeometry.Scheme.Hom.IsGorensteinAt f.left (isLocallyNoetherian_fiber_left f) x)} :=
   ⟨isGorensteinAt_iff_exists_isInvertible_of_charts (upperShriekStructureSheafCharts f j),
-    Scheme.Hom.isOpen_setOf_isGorensteinAt f.left⟩
+    AlgebraicGeometry.Scheme.Hom.isOpen_setOf_isGorensteinAt f.left⟩
 
 /-- Let `S` be Noetherian and `f : X ⟶ Y` a Cohen–Macaulay morphism of `FTS S`. Then
 `f^!𝒪_Y = ω_{X/Y}[d]` for a coherent `𝒪_X`-module `ω_{X/Y}` flat over `Y`, where `d` is the
@@ -68,15 +68,15 @@ locally constant relative dimension of `X` over `Y`: on the open where the relat
 `d`, `f^!𝒪_Y` is `ω_{X/Y}` placed in degree `-d`. -/
 @[stacks 0BV8]
 theorem exists_isCoherent_isFlatOver_iso_shift_upperShriek
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) :
-    letI h := (isCohenMacaulay_iff_flat_and_fibers f.left (isLocallyNoetherian_fiber_left f)).mp hCM
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) :
+    letI h := (AlgebraicGeometry.isCohenMacaulay_iff_flat_and_fibers f.left (isLocallyNoetherian_fiber_left f)).mp hCM
     letI : Flat f.left := h.1
     letI := locallyOfFinitePresentation_left f
-    ∃ ω : X.left.Modules, ω.IsCoherent ∧ IsFlatOver f.left.toLRSHom.toShHom ω ∧
-      ∀ d : ℕ, Nonempty ((Scheme.Modules.restrictFunctor (relativeDimensionOpen f.left h.2 d).ι
+    ∃ ω : X.left.Modules, (Root.SheafOfModules.IsCoherent ω) ∧ AlgebraicGeometry.IsFlatOver f.left.toLRSHom.toShHom ω ∧
+      ∀ d : ℕ, Nonempty ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.relativeDimensionOpen f.left h.2 d).ι
           ).mapDerivedCategory.obj (relativeDualizingComplexObj f j) ≅
         ((DerivedCategory.singleFunctor _ 0).obj
-          ((Scheme.Modules.restrictFunctor (relativeDimensionOpen f.left h.2 d).ι).obj ω))⟦
+          ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.relativeDimensionOpen f.left h.2 d).ι).obj ω))⟦
             (d : ℤ)⟧) :=
   exists_isCoherent_isFlatOver_iso_shift_of_charts (upperShriekStructureSheafCharts f j) hCM
 
@@ -86,7 +86,7 @@ neighbourhood of `x`. -/
 @[stacks 0C0Z]
 theorem isCohenMacaulayAt_iff_exists_unique_nonzero_homology_upperShriek [Flat f.left]
     (x : X.left) :
-    f.left.IsCohenMacaulayAt (isLocallyNoetherian_fiber_left f) x ↔
+    (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f.left (isLocallyNoetherian_fiber_left f) x) ↔
       ∃ W : X.left.Opens, x ∈ W ∧ ∃ n : ℤ,
         ¬ IsZero ((Scheme.Modules.restrictFunctor W.ι).obj
           ((DerivedCategory.homologyFunctor X.left.Modules n).obj

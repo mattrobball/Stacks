@@ -48,13 +48,15 @@ finite over a neighbourhood of `y` ([Stacks, Tag 02UP]), hence an isomorphism th
 * [Stacks Project, Tag 0AB1](https://stacks.math.columbia.edu/tag/0AB1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace VanishingSituation
 
@@ -69,7 +71,7 @@ theorem ringKrullDim_stalk_base_le_one_of_ne_closedPoint (y : V.base) (hy : y �
   have hadd : Order.coheight y + 1 ≤ Order.coheight (V.closedPoint : V.base) :=
     Order.coheight_add_one_le hlt
   have h2 := V.ringKrullDim_stalk_base_le_two V.closedPoint
-  rw [ringKrullDim_stalk_eq_coheight] at h2 ⊢
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at h2 ⊢
   have h2' : Order.coheight (V.closedPoint : V.base) ≤ 2 :=
     WithBot.coe_le_coe.mp (by simpa using h2)
   have h3 : Order.coheight y + 1 ≤ 1 + 1 := by
@@ -101,7 +103,7 @@ theorem natTrdegFiber_eq_zero_of_ne_closedPoint (x : V.X) (hx : V.f x ≠ V.clos
         rw [hg]
         exact IsBirational.genericPoint_eq V.f V.modification.isBirational
       have h0 : ringKrullDim (V.base.presheaf.stalk (V.f x)) = 0 := by
-        rw [hfx, ringKrullDim_stalk_eq_coheight,
+        rw [hfx, AlgebraicGeometry.ringKrullDim_stalk_eq_coheight,
           Order.coheight_eq_zero.2 (isMax_genericPoint V.base)]
         rfl
       have := hb 0 Order.krullDim_nonneg
@@ -123,9 +125,9 @@ theorem natTrdegFiber_eq_zero_of_ne_closedPoint (x : V.X) (hx : V.f x ≠ V.clos
 theorem isClosed_singleton_asFiber_of_ne_closedPoint (x : V.X) (hx : V.f x ≠ V.closedPoint) :
     IsClosed ({V.f.asFiber x} : Set (V.f.fiber (V.f x))) := by
   let k := V.base.residueField (V.f x)
-  let g : V.f.fiber (V.f x) ⟶ Spec (.of k) := V.f.fiberToSpecResidueField (V.f x)
-  have : LocallyOfFiniteType g := by
-    change LocallyOfFiniteType (pullback.snd V.f (V.base.fromSpecResidueField (V.f x)))
+  let g : V.f.fiber (V.f x) ⟶ AlgebraicGeometry.Spec (.of k) := V.f.fiberToSpecResidueField (V.f x)
+  have : AlgebraicGeometry.LocallyOfFiniteType g := by
+    change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd V.f (V.base.fromSpecResidueField (V.f x)))
     infer_instance
   exact isClosed_singleton_of_natTrdegResidueField_eq_zero k _ g (V.f.asFiber x)
     (V.natTrdegFiber_eq_zero_of_ne_closedPoint x hx)
@@ -152,8 +154,8 @@ theorem finite_preimage_singleton_of_ne_closedPoint (y : V.base) (hy : y ≠ V.c
       simp
     rw [this]
     exact h.preimage e.continuous
-  have : CompactSpace V.X := QuasiCompact.compactSpace_of_compactSpace V.f
-  have : IsNoetherian V.X := {}
+  have : CompactSpace V.X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace V.f
+  have : AlgebraicGeometry.IsNoetherian V.X := {}
   have : NoetherianSpace (V.f.fiber y) :=
     (noetherianSpace_iff_of_homeomorph e).mpr inferInstance
   have hfin : Finite (V.f.fiber y) := by
@@ -174,7 +176,7 @@ is finite over a neighbourhood because the fibre is finite ([Stacks, Tag 02UP]),
 birational morphism onto a normal integral scheme is an isomorphism ([Stacks, Tag 0AB1]). -/
 theorem exists_isIso_morphismRestrict_of_ne_closedPoint (y : V.base) (hy : y ≠ V.closedPoint) :
     ∃ W : V.base.Opens, y ∈ W ∧ IsIso (V.f ∣_ W) := by
-  obtain ⟨W, hyW, hW⟩ := exists_isFinite_morphismRestrict_of_finite_preimage_singleton V.f y
+  obtain ⟨W, hyW, hW⟩ := AlgebraicGeometry.exists_isFinite_morphismRestrict_of_finite_preimage_singleton V.f y
     (V.finite_preimage_singleton_of_ne_closedPoint y hy)
   refine ⟨W, hyW, ?_⟩
   have hgW : genericPoint V.base ∈ W :=
@@ -199,3 +201,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -30,9 +30,10 @@ on it. Stacks 0BWQ asserts a canonical bijection
   together; this and the bijection carry the tag 0BWQ.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 universe u
 
@@ -143,3 +144,4 @@ theorem prodHomEquivSheafHom_natural :
 end CategoryTheory.SheafHomAdj
 
 end
+end Stacks

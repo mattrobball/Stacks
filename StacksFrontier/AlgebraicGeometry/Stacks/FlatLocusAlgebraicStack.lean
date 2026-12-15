@@ -123,15 +123,17 @@ there.
 * [Stacks Project, Tag 0CID](https://stacks.math.columbia.edu/tag/0CID)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopology Stack.pointTopology
 
@@ -148,8 +150,8 @@ def pointedFlatDiagramOfSmoothDiagram {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} 
     (b : Stack.fibredCategory B S hS V ⟶ 𝒴.val) (h : U ⟶ V)
     (η : (Stack.associatedMap B S hS h).val ≫ b ≅ a ≫ f.hom)
     (hbsm : Stack.IsRelativelySmooth B S hS b)
-    (hk : ∀ (Q : Bicategory.TwoCommSq b f.hom) (_hQ : Bicategory.IsTwoFibreProduct Q)
-      (k : Bicategory.TwoCommSq.PreHom (Stack.diagramCone B S hS f.hom a b h η) Q),
+    (hk : ∀ (Q : CategoryTheory.Bicategory.TwoCommSq b f.hom) (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+      (k : CategoryTheory.Bicategory.TwoCommSq.PreHom (Stack.diagramCone B S hS f.hom a b h η) Q),
         Stack.IsRelativelySmooth B S hS k.hom)
     (u : Space.points B S hS U) :
     PointedFlatDiagram B S hS f (Stack.spacePointMap B S hS U 𝒳.val a.hom u) where
@@ -187,8 +189,8 @@ theorem isFlatAt_spacePointMap_iff_of_smoothDiagram
     (b : Stack.fibredCategory B S hS V ⟶ 𝒴.val) (h : U ⟶ V)
     (η : (Stack.associatedMap B S hS h).val ≫ b ≅ a ≫ f.hom)
     (hbsm : Stack.IsRelativelySmooth B S hS b)
-    (hk : ∀ (Q : Bicategory.TwoCommSq b f.hom) (_hQ : Bicategory.IsTwoFibreProduct Q)
-      (k : Bicategory.TwoCommSq.PreHom (Stack.diagramCone B S hS f.hom a b h η) Q),
+    (hk : ∀ (Q : CategoryTheory.Bicategory.TwoCommSq b f.hom) (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+      (k : CategoryTheory.Bicategory.TwoCommSq.PreHom (Stack.diagramCone B S hS f.hom a b h η) Q),
         Stack.IsRelativelySmooth B S hS k.hom)
     (u : Space.points B S hS U) :
     IsFlatAt B S hS f (Stack.spacePointMap B S hS U 𝒳.val a.hom u) ↔
@@ -312,3 +314,4 @@ theorem isOpen_setOf_isFlatAt {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

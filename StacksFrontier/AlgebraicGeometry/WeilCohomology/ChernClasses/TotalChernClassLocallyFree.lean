@@ -50,11 +50,11 @@ total Chern class, the `n`-th lying in `A^n(X)`; it is multiplicative on sums, c
 pullback on the classes of modules, and takes the value `1 + c₁^A(ℒ)` on an invertible
 module. -/
 structure IsTotalChernClassOnLocallyFree (𝔄 : ChernSetup.{u, v, v₁, w} C S)
-    (c : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X) : Prop where
+    (c : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X) : Prop where
   /-- The `n`-th component lies in `A^n(X)`, so that `c` lands in `∏_{i ≥ 0} A^i(X)`. -/
-  mem_grade : ∀ (X : C) (α : VectorBundleKZero (S.obj X)) (n : ℕ), c X α n ∈ 𝔄.grade X n
+  mem_grade : ∀ (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ), c X α n ∈ 𝔄.grade X n
   /-- Property (1): `c^A(α + β) = c^A(α) c^A(β)`, componentwise. -/
-  map_add : ∀ (X : C) (α β : VectorBundleKZero (S.obj X)) (n : ℕ),
+  map_add : ∀ (X : C) (α β : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ),
     c X (α + β) n = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, c X α p.1 * c X β p.2
   /-- Property (1): `c^A(0) = 1`. -/
   map_zero : ∀ (X : C) (n : ℕ), c X 0 n = if n = 0 then 1 else 0
@@ -63,37 +63,37 @@ structure IsTotalChernClassOnLocallyFree (𝔄 : ChernSetup.{u, v, v₁, w} C S)
   map_pull : ∀ {X Y : C} (f : X ⟶ Y) (E : (S.obj Y).Modules),
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := (S.obj Y).ringCatSheaf) E → ∀ n : ℕ,
-    𝔄.pull f (c Y (VectorBundleKZero.classOf (S.obj Y) E) n) =
-      c X (VectorBundleKZero.classOf (S.obj X)
+    𝔄.pull f (c Y (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj Y) E) n) =
+      c X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X)
         ((Scheme.Modules.pullback (S.map f)).obj E)) n
   /-- Property (2) on all of `K₀(Vect(X))`: `f^* ∘ c^A = c^A ∘ f^*` for every additive map
   `κ : K₀(Vect(Y)) →+ K₀(Vect(X))` carrying `[ℰ]` to `[f^*ℰ]` for every finite locally free
   module `ℰ`. -/
   map_pull_kZero : ∀ {X Y : C} (f : X ⟶ Y)
-    (κ : VectorBundleKZero (S.obj Y) →+ VectorBundleKZero (S.obj X)),
+    (κ : AlgebraicGeometry.VectorBundleKZero (S.obj Y) →+ AlgebraicGeometry.VectorBundleKZero (S.obj X)),
     (∀ E : (S.obj Y).Modules,
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (R := (S.obj Y).ringCatSheaf) E →
-      κ (VectorBundleKZero.classOf (S.obj Y) E) =
-        VectorBundleKZero.classOf (S.obj X) ((Scheme.Modules.pullback (S.map f)).obj E)) →
-    ∀ (α : VectorBundleKZero (S.obj Y)) (n : ℕ), 𝔄.pull f (c Y α n) = c X (κ α) n
+      κ (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj Y) E) =
+        AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) ((Scheme.Modules.pullback (S.map f)).obj E)) →
+    ∀ (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)) (n : ℕ), 𝔄.pull f (c Y α n) = c X (κ α) n
   /-- Property (3): `c^A([ℒ]) = 1 + c₁^A(ℒ)` for an invertible module `ℒ`. -/
   invertible : ∀ (X : C) (L : (S.obj X).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
       (S.obj X).ringCatSheaf.property L) (n : ℕ),
-    c X (VectorBundleKZero.classOf (S.obj X) L) n =
+    c X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) n =
       if n = 0 then 1 else if n = 1 then 𝔄.c₁ X (picardClassOf (S.obj X) L hL) else 0
 
 /-- Two rules with the three properties agree on a sum of classes of invertible modules. -/
 private theorem eq_on_sum_classOf_invertible_onLocallyFree {𝔄 : ChernSetup.{u, v, v₁, w} C S}
-    {c c' : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
+    {c c' : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
     (hc : IsTotalChernClassOnLocallyFree 𝔄 c)
     (hc' : IsTotalChernClassOnLocallyFree 𝔄 c') (P : C) (k : ℕ) :
     ∀ (L : Fin k → (S.obj P).Modules)
       (_ : ∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj P).presheaf
         (S.obj P).ringCatSheaf.property (L j)) (n : ℕ),
-      c P (∑ j, VectorBundleKZero.classOf (S.obj P) (L j)) n =
-        c' P (∑ j, VectorBundleKZero.classOf (S.obj P) (L j)) n := by
+      c P (∑ j, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (L j)) n =
+        c' P (∑ j, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (L j)) n := by
   induction k with
   | zero =>
       intro L _ n
@@ -109,12 +109,12 @@ private theorem eq_on_sum_classOf_invertible_onLocallyFree {𝔄 : ChernSetup.{u
 /-- Two rules satisfying `IsTotalChernClassOnLocallyFree` agree on the class of a finite locally
 free module of constant rank. -/
 theorem eq_of_isTotalChernClassOnLocallyFree {𝔄 : ChernSetup.{u, v, v₁, w} C S}
-    {c c' : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
+    {c c' : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
     (hc : IsTotalChernClassOnLocallyFree 𝔄 c) (hc' : IsTotalChernClassOnLocallyFree 𝔄 c') (X : C)
     (E : (S.obj X).Modules) (r : ℕ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r) (n : ℕ) :
-    c X (VectorBundleKZero.classOf (S.obj X) E) n =
-      c' X (VectorBundleKZero.classOf (S.obj X) E) n := by
+    c X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) n =
+      c' X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) n := by
   obtain ⟨P, p, -, hinj, hfil⟩ :=
     𝔄.exists_injective_hasInvertibleFiltration X Unit (fun _ => E) (fun _ => r) fun _ => hE
   obtain ⟨-, L, hL, hsum⟩ := (hfil ()).exists_classOf_eq_sum

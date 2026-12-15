@@ -144,14 +144,14 @@ cokernel of [Stacks, Tag 0G7Q], which is nowhere mentioned in this file.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry.SheafOfModules (supportedSectionsSheafι)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (supportedSectionsSheafι)
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Cohomology.UnderlyingAbelianSheaf
 open Stacks.SheafOfModules.SupportedSections
@@ -178,8 +178,8 @@ one, both subsheaves being cut out of the ambient sections and the map being the
 them. -/
 public theorem abelianSupportedSectionsSheafι_naturality
     {F G : Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}} (f : F ⟶ G) :
-    (abelianSupportedSections Z).map f ≫ supportedSectionsSheafι Z G =
-      supportedSectionsSheafι Z F ≫ f := by
+    (abelianSupportedSections Z).map f ≫ AlgebraicGeometry.SheafOfModules.supportedSectionsSheafι Z G =
+      AlgebraicGeometry.SheafOfModules.supportedSectionsSheafι Z F ≫ f := by
   apply CategoryTheory.Sheaf.hom_ext
   apply NatTrans.ext
   funext U
@@ -198,7 +198,7 @@ as a `private` lemma, so the transformation itself was never assembled. -/
 public def abelianSupportedSectionsToId :
     abelianSupportedSections Z ⟶
       Functor.id (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}) where
-  app F := supportedSectionsSheafι Z F
+  app F := AlgebraicGeometry.SheafOfModules.supportedSectionsSheafι Z F
   naturality _ _ f := abelianSupportedSectionsSheafι_naturality X Z f
 
 /-! ### The identity functor as a right derived functor -/

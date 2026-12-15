@@ -64,7 +64,7 @@ theorem coordT_restrict_openW {V : X.Opens} (hV : IsAffineOpen V) :
     (twist 𝒞).presheaf.map (homOfLE (le_top : openW 𝒞 hV ≤ ⊤)).op (coordT 𝒞) =
       (twist 𝒞).presheaf.map (homOfLE (openW_le 𝒞 hV)).op
         (((twistData 𝒞).ψ 1).val.app (op V)
-          ((Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
             ((module 𝒞).presheaf.map (homOfLE le_top).op (sectionT 𝒞)))) := by
   have h := SectionZeroScheme.bundleSectionOf_restrict (module 𝒞) (bundlePieces (module 𝒞))
     (sectionT 𝒞) V

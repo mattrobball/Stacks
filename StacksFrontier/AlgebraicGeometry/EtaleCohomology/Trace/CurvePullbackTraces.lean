@@ -37,7 +37,7 @@ attribute [local instance]
   Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {C : Scheme.{u}} (g : C ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g] [IsProper g] (ℓ m : ℕ) [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsCurve k g] [Smooth g] [IsProper g] (ℓ m : ℕ) [Fact ℓ.Prime]
 
 /-- **The trace of `φ^*` on `Hⁱ(C, μ_{ℓ^m})`**: `1`, `Tr(φ^* | Pic(C)[ℓ^m])`, `deg φ`, then `0`. -/
 def curvePullbackTraceValue (φ : C ⟶ C) (w : φ ≫ g = g) (hnc : ¬ ∃ y : C, ∀ x : C, φ.base x = y) :
@@ -46,8 +46,8 @@ def curvePullbackTraceValue (φ : C ⟶ C) (w : φ ≫ g = g) (hnc : ¬ ∃ y : 
   | 1 =>
     haveI : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
     picardTorsionTrace C (Stacks.Picard.schemePullbackClassHom φ) ℓ m
-  | 2 => ((@degreeOver C C φ _ _ (locallyOfFiniteType_of_isCurve_comp k g g φ w)
-      (isDominant_of_not_constant k g g φ hnc) : ℕ) : ZMod (ℓ ^ m))
+  | 2 => ((@AlgebraicGeometry.degreeOver C C φ _ _ (AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp k g g φ w)
+      (AlgebraicGeometry.isDominant_of_not_constant k g g φ hnc) : ℕ) : ZMod (ℓ ^ m))
   | _ + 3 => 0
 
 /-- The model trace of a scalar multiplication on `ℤ/N`, read on `Fin 1 → ℤ/N`. -/

@@ -54,6 +54,7 @@ equivalent to flatness of `f` by Stacks 073C,
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.isClosedUnderKernels_quasicoherentSheaves_algebraicSpace
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
@@ -65,13 +66,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The inclusion of the quasi-coherent modules -/
 
@@ -359,13 +361,13 @@ The inputs taken here are proved in the library (Stacks 03M9, 03GA and 077V (1),
 `AlgebraicGeometry.Space.derivedModulePushforwardCompDerivedCoheratorIso`. -/
 noncomputable def flatPushforwardDerivedCoheratorIsoOfForallAffine
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (haffine : ∀ F : Modules.{u, u} B S hS X.obj X.property, F.IsQuasicoherentOnSite →
+    (haffine : ∀ F : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite F) →
       ∀ V : SmallEtale B S hS Y.obj,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)) →
         IsQuasiCompact B S hS (chartBaseChangeProjection B S hS f V).hom →
         IsQuasiSeparated B S hS (chartBaseChangeProjection B S hS f V).hom →
-        ((chartLocalizedModulePushforward B S hS f V).obj
-          ((moduleChartBaseChangeRestriction B S hS f V).obj F)).IsQuasicoherentOnSite)
+        (SheafOfModules.IsQuasicoherentOnSite ((chartLocalizedModulePushforward B S hS f V).obj
+          ((moduleChartBaseChangeRestriction B S hS f V).obj F))))
     (Φ : DerivedCategory (QuasicoherentSheaves.{u, u} B S hS X.obj X.property) ⥤
       DerivedCategory (QuasicoherentSheaves.{u, u} B S hS Y.obj Y.property))
     (ΦUnit : (quasicoherentPushforward B S hS f
@@ -382,3 +384,4 @@ end
 end AlgebraicGeometry.Space
 
 end
+end Stacks

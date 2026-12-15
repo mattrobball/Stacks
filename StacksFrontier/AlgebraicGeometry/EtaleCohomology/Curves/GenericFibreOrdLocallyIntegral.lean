@@ -57,7 +57,7 @@ namespace Stacks.EtaleCohomology
 /-- **Every point of a scheme étale over an integral normal scheme has an integral open
 neighbourhood.** -/
 theorem exists_isIntegral_opens_of_etale {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
-    [IsNormal X] (g : Y ⟶ X) [Etale g] (y : Y) :
+    [AlgebraicGeometry.IsNormal X] (g : Y ⟶ X) [Etale g] (y : Y) :
     ∃ W : Y.Opens, y ∈ W ∧ AlgebraicGeometry.IsIntegral W.toScheme := by
   obtain ⟨Z, p, hp, hZ, hy⟩ := exists_isIntegral_open_of_etale g y
   have : IsOpenImmersion p := hp
@@ -89,7 +89,7 @@ variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (g : Y ⟶ X)
 /-- **The generic fibre of an open subscheme of `Y`, over the generic fibre of `Y`.** This is
 `Stacks.EtaleCohomology.genericFibreMap` at the inclusion of the open. -/
 def genericFibreOpensMap (W : Y.Opens) :
-    pullback (W.ι ≫ g) (genericPointInclusion X) ⟶ pullback g (genericPointInclusion X) :=
+    Limits.pullback (W.ι ≫ g) (genericPointInclusion X) ⟶ Limits.pullback g (genericPointInclusion X) :=
   genericFibreMap W.ι rfl
 
 /-- The generic fibre of a nested open maps to the generic fibre of the larger one over the
@@ -123,7 +123,7 @@ private theorem units_map_appTop_comp {A B C : Scheme.{u}} (f : A ⟶ B) (g : B 
 an open is the same as restricting it to the generic fibre of a larger open first. -/
 private theorem units_map_appTop_genericFibreOpensMap {W W' : Y.Opens} (hle : W ≤ W')
     (hcomm : Y.homOfLE hle ≫ (W'.ι ≫ g) = W.ι ≫ g)
-    (u : (Γ(pullback g (genericPointInclusion X), ⊤))ˣ) :
+    (u : (Γ(Limits.pullback g (genericPointInclusion X), ⊤))ˣ) :
     Units.map (genericFibreMap (Y.homOfLE hle) hcomm).appTop.hom.toMonoidHom
         (Units.map (genericFibreOpensMap g W').appTop.hom.toMonoidHom u) =
       Units.map (genericFibreOpensMap g W).appTop.hom.toMonoidHom u := by
@@ -135,14 +135,14 @@ variable [Etale g] [IsLocallyNoetherian Y]
 global function on the generic fibre of `Y`: the function is restricted to the generic fibre of
 the open and its order of vanishing taken there. -/
 def genericFibreOrdOfOpen (W : Y.Opens) [AlgebraicGeometry.IsIntegral W.toScheme] (y : W) :
-    Additive ((Γ(pullback g (genericPointInclusion X), ⊤))ˣ) →+ ℤ :=
+    Additive ((Γ(Limits.pullback g (genericPointInclusion X), ⊤))ˣ) →+ ℤ :=
   (genericFibreOrd (W.ι ≫ g) y).comp
     (MonoidHom.toAdditive (Units.map (genericFibreOpensMap g W).appTop.hom.toMonoidHom))
 
 /-- The value of `Stacks.EtaleCohomology.genericFibreOrdOfOpen` on `a` is the order of vanishing
 at `y` of the restriction of `a` to the generic fibre of `W`. -/
 theorem genericFibreOrdOfOpen_apply (W : Y.Opens) [AlgebraicGeometry.IsIntegral W.toScheme]
-    (y : W) (a : Additive ((Γ(pullback g (genericPointInclusion X), ⊤))ˣ)) :
+    (y : W) (a : Additive ((Γ(Limits.pullback g (genericPointInclusion X), ⊤))ˣ)) :
     genericFibreOrdOfOpen g W y a =
       genericFibreOrd (W.ι ≫ g) y (Additive.ofMul
         (Units.map (genericFibreOpensMap g W).appTop.hom.toMonoidHom (Additive.toMul a))) :=
@@ -152,7 +152,7 @@ theorem genericFibreOrdOfOpen_apply (W : Y.Opens) [AlgebraicGeometry.IsIntegral 
 order of vanishing at `y` of the restriction of `u` to the generic fibre of `W`. -/
 theorem genericFibreOrdOfOpen_apply_ofMul (W : Y.Opens)
     [AlgebraicGeometry.IsIntegral W.toScheme] (y : W)
-    (u : (Γ(pullback g (genericPointInclusion X), ⊤))ˣ) :
+    (u : (Γ(Limits.pullback g (genericPointInclusion X), ⊤))ˣ) :
     genericFibreOrdOfOpen g W y (Additive.ofMul u) =
       genericFibreOrd (W.ι ≫ g) y (Additive.ofMul
         (Units.map (genericFibreOpensMap g W).appTop.hom.toMonoidHom u)) :=
@@ -163,7 +163,7 @@ integral open.** -/
 theorem genericFibreOrdOfOpen_homOfLE {W W' : Y.Opens}
     [AlgebraicGeometry.IsIntegral W.toScheme] [AlgebraicGeometry.IsIntegral W'.toScheme]
     (hle : W ≤ W') (y : W)
-    (a : Additive ((Γ(pullback g (genericPointInclusion X), ⊤))ˣ)) :
+    (a : Additive ((Γ(Limits.pullback g (genericPointInclusion X), ⊤))ˣ)) :
     genericFibreOrdOfOpen g W y a = genericFibreOrdOfOpen g W' ⟨y.val, hle y.property⟩ a := by
   have hcomm : Y.homOfLE hle ≫ (W'.ι ≫ g) = W.ι ≫ g := by
     rw [← Category.assoc, Scheme.homOfLE_ι]
@@ -182,14 +182,14 @@ end Opens
 
 section Point
 
-variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X] (g : Y ⟶ X) [Etale g]
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] (g : Y ⟶ X) [Etale g]
   [IsLocallyNoetherian Y]
 
 /-- **The order of vanishing at an arbitrary point of `Y` of an invertible global function on the
 generic fibre of `Y`**, for `Y` étale over an integral normal scheme, computed in an integral open
 neighbourhood of the point. -/
 def genericFibreOrdOfPoint (y : Y) :
-    Additive ((Γ(pullback g (genericPointInclusion X), ⊤))ˣ) →+ ℤ :=
+    Additive ((Γ(Limits.pullback g (genericPointInclusion X), ⊤))ˣ) →+ ℤ :=
   have h := exists_isIntegral_opens_of_etale g y
   have : AlgebraicGeometry.IsIntegral h.choose.toScheme := h.choose_spec.2
   genericFibreOrdOfOpen g h.choose ⟨y, h.choose_spec.1⟩
@@ -198,7 +198,7 @@ def genericFibreOrdOfPoint (y : Y) :
 the point.** -/
 theorem genericFibreOrdOfPoint_eq_genericFibreOrdOfOpen {W : Y.Opens}
     [AlgebraicGeometry.IsIntegral W.toScheme] (y : W)
-    (a : Additive ((Γ(pullback g (genericPointInclusion X), ⊤))ˣ)) :
+    (a : Additive ((Γ(Limits.pullback g (genericPointInclusion X), ⊤))ˣ)) :
     genericFibreOrdOfPoint g y.val a = genericFibreOrdOfOpen g W y a := by
   have h := exists_isIntegral_opens_of_etale g y.val
   have : AlgebraicGeometry.IsIntegral h.choose.toScheme := h.choose_spec.2
@@ -228,7 +228,7 @@ theorem genericFibreOrdOfPoint_restrict_eq_zero (y : Y) (a : (Γ(Y, ⊤))ˣ) :
 subscheme. -/
 private theorem finite_support_genericFibreOrdOfPoint_opens [NoetherianSpace Y] (W : Y.Opens)
     [AlgebraicGeometry.IsIntegral W.toScheme]
-    (a : Additive ((Γ(pullback g (genericPointInclusion X), ⊤))ˣ)) :
+    (a : Additive ((Γ(Limits.pullback g (genericPointInclusion X), ⊤))ˣ)) :
     {y : Y | y ∈ W ∧ genericFibreOrdOfPoint g y a ≠ 0}.Finite := by
   have : NoetherianSpace W.toScheme := inferInstanceAs (NoetherianSpace ↥(W : Set Y))
   refine ((finite_support_genericFibreOrd (W.ι ≫ g) (Additive.ofMul
@@ -240,7 +240,7 @@ private theorem finite_support_genericFibreOrdOfPoint_opens [NoetherianSpace Y] 
 /-- **The order of vanishing of an invertible global function on the generic fibre is nonzero at
 only finitely many points of `Y`.** -/
 theorem finite_support_genericFibreOrdOfPoint [NoetherianSpace Y]
-    (a : Additive ((Γ(pullback g (genericPointInclusion X), ⊤))ˣ)) :
+    (a : Additive ((Γ(Limits.pullback g (genericPointInclusion X), ⊤))ˣ)) :
     {y : Y | genericFibreOrdOfPoint g y a ≠ 0}.Finite := by
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover
     (fun y : Y => ((exists_isIntegral_opens_of_etale g y).choose : Set Y))
@@ -262,7 +262,7 @@ end Point
 
 section Restriction
 
-variable {X Y Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X]
+variable {X Y Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
 
 /-- **The order of vanishing at a point is compatible with restriction along a morphism of
 `X`-schemes**: restricting a section of `j_* 𝐆_{m,K}` over `Z` to an étale `Z`-scheme `Y` and
@@ -270,11 +270,11 @@ taking its order of vanishing at a point `y` of `Y` gives the order of vanishing
 the image of `y` in `Z`. -/
 theorem genericFibreOrdOfPoint_appTop (gY : Y ⟶ X) (gZ : Z ⟶ X) [Etale gY] [Etale gZ]
     [IsLocallyNoetherian Y] [IsLocallyNoetherian Z] (h : Y ⟶ Z) (hcomm : h ≫ gZ = gY) (y : Y)
-    (a : (Γ(pullback gZ (genericPointInclusion X), ⊤))ˣ) :
+    (a : (Γ(Limits.pullback gZ (genericPointInclusion X), ⊤))ˣ) :
     genericFibreOrdOfPoint gY y
         (Additive.ofMul (Units.map (genericFibreMap h hcomm).appTop.hom.toMonoidHom a)) =
       genericFibreOrdOfPoint gZ (h.base y) (Additive.ofMul a) := by
-  have : Etale h := etale_of_etale_over h hcomm
+  have : Etale h := AlgebraicGeometry.etale_of_etale_over h hcomm
   obtain ⟨WZ, hWZ, hWZi⟩ := exists_isIntegral_opens_of_etale gZ (h.base y)
   have : AlgebraicGeometry.IsIntegral WZ.toScheme := hWZi
   obtain ⟨WY, hyWY, hWYle, hWYi⟩ :

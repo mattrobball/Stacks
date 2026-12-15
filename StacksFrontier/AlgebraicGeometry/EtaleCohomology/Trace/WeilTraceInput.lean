@@ -73,15 +73,15 @@ that `Ψ ≫ φ` is the `f`-fold absolute Frobenius of `C` (`f ≥ 1`), every pr
 def WeilTraceInput : Prop :=
   ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (p : ℕ) [Fact p.Prime] [CharP Ω p]
     (_halg : letI := ZMod.algebra Ω p; Algebra.IsAlgebraic (ZMod p) Ω)
-    (C : Scheme.{u}) (g : C ⟶ Spec (.of Ω)) [IsProper g] [Smooth g] [IsCurve Ω g]
+    (C : Scheme.{u}) (g : C ⟶ Spec (.of Ω)) [IsProper g] [Smooth g] [AlgebraicGeometry.IsCurve Ω g]
     (φ : C ⟶ C) (w : φ ≫ g = g) (hnc : ¬ ∃ y : C, ∀ x : C, φ.base x = y)
     (f : ℕ) (_hf : 0 < f) (hC : Stacks.Frobenius.IsInCharacteristic C p) (Ψ : C ≅ C)
-    (_hΨ : Ψ.hom ≫ φ = absoluteFrobeniusPow C p hC f)
+    (_hΨ : Ψ.hom ≫ φ = AlgebraicGeometry.absoluteFrobeniusPow C p hC f)
     (ℓ n : ℕ) [Fact ℓ.Prime] (_hℓ : (ℓ : Ω) ≠ 0) (_hn : 1 ≤ n),
     haveI : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
     ((Nat.card (fixedSections g φ) : ℤ) : ZMod (ℓ ^ n)) =
       1 - picardTorsionTrace C (Stacks.Picard.schemePullbackClassHom φ) ℓ n +
-        ((@degreeOver C C φ _ _ (locallyOfFiniteType_of_isCurve_comp Ω g g φ w)
-          (isDominant_of_not_constant Ω g g φ hnc) : ℕ) : ZMod (ℓ ^ n))
+        ((@AlgebraicGeometry.degreeOver C C φ _ _ (AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp Ω g g φ w)
+          (AlgebraicGeometry.isDominant_of_not_constant Ω g g φ hnc) : ℕ) : ZMod (ℓ ^ n))
 
 end Stacks.EtaleCohomology

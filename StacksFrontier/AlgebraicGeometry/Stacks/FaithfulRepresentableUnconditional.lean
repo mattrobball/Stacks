@@ -48,15 +48,17 @@ into representability of `f` by algebraic spaces.
 * [Stacks Project, Tag 05UI](https://stacks.math.columbia.edu/tag/05UI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -70,7 +72,7 @@ For a scheme `V` over `S` and a 1-morphism `y : (Sch/V)_{fppf} ⟶ 𝒴`, the 2-
 because `f` is faithful and the fibres of `(Sch/V)_{fppf}` are discrete; it is therefore
 representable by an algebraic space by Stacks 04SZ, the implication (1) ⟹ (3). -/
 theorem isRepresentableByAlgebraicSpaces_of_faithful (f : 𝒳 ⟶ 𝒴)
-    (hf : (CatFiberedInGroupoids.homFunctor f.hom).Faithful) :
+    (hf : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful) :
     IsRepresentableByAlgebraicSpaces B S hS f.hom.hom := by
   obtain ⟨_, h𝒴stack, h𝒴diag, _⟩ := 𝒴.property
   refine isRepresentableByAlgebraicSpaces_of_forall_twoFibreProduct B S hS 𝒴.val 𝒳.val
@@ -82,8 +84,8 @@ theorem isRepresentableByAlgebraicSpaces_of_faithful (f : 𝒳 ⟶ 𝒴)
       𝒴.val.val f.hom.hom y h𝒴stack h𝒴diag 𝒳.property
       (isAlgebraicStack_schemeFibredCategory B S hS V)
   have : f.hom.hom.toFunctor.Faithful := hf
-  have hset : W.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) :=
-    Functor.isStackInSetoids_structureFunctor (BigFppfOver.topology B S hS)
+  have hset : (CategoryTheory.Functor.IsStackInSetoids W.val.p (BigFppfOver.topology B S hS)) :=
+    CategoryTheory.Functor.isStackInSetoids_structureFunctor (BigFppfOver.topology B S hS)
       𝒳.val.isFiberedInGroupoids
       (isStackInSetoids_of_isRepresentableByAlgebraicSpace B S hS _
         (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS V))
@@ -118,15 +120,15 @@ and the implication (2) ⟹ (3) is
 @[stacks 04Y5]
 theorem faithful_homFunctor_tfae {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) :
     List.TFAE
-      [∀ U : BigFppfOver B S hS, (Functor.Fiber.mapOfComp 𝒳.val.val.p 𝒴.val.val.p
-          (CatFiberedInGroupoids.homFunctor f.hom)
-          (CatFiberedInGroupoids.homFunctor_comp_p f.hom) U).Faithful,
-        (CatFiberedInGroupoids.homFunctor f.hom).Faithful,
+      [∀ U : BigFppfOver B S hS, (CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.val.p 𝒴.val.val.p
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) U).Faithful,
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful,
         IsRepresentableByAlgebraicSpaces B S hS f.hom.hom] := by
   have : 𝒴.val.val.p.IsFibered := 𝒴.val.isFiberedInGroupoids.isFibered
-  tfae_have 1 ↔ 2 := (Functor.IsFiberedInGroupoids.faithful_iff_forall_fiber 𝒳.val.val.p
+  tfae_have 1 ↔ 2 := (CategoryTheory.Functor.IsFiberedInGroupoids.faithful_iff_forall_fiber 𝒳.val.val.p
     𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)).symm
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)).symm
   tfae_have 2 → 3 := isRepresentableByAlgebraicSpaces_of_faithful B S hS f
   tfae_have 3 → 2 := faithful_homFunctor_of_isRepresentableByAlgebraicSpaces B S hS f
   tfae_finish
@@ -136,3 +138,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

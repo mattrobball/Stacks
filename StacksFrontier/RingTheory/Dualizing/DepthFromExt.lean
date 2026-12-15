@@ -46,8 +46,9 @@ that the indicated degree is the smallest one is expressed by `IsLeast`.
 
 @[expose] public section
 
-open CategoryTheory
-open CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -295,7 +296,7 @@ public theorem depth_eq_least_nonzero_negative_ext
       IsLeast
           {i : ℕ |
             Nontrivial
-              (DerivedCategory.Ext
+              (CategoryTheory.DerivedCategory.Ext
                 ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
                   (ModuleCat.of A M))
                 omega (-(i : ℤ)))}
@@ -306,3 +307,4 @@ public theorem depth_eq_least_nonzero_negative_ext
   exact ⟨delta, ⟨hnt, fun i hi => not_lt.mp fun h => hvanish (-(i : ℤ)) (by omega) hi⟩, hdepth⟩
 
 end Dualizing
+end Stacks

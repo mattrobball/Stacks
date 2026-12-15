@@ -24,15 +24,17 @@ fibre of `A` at the base point, then the local Frobenius element acts trivially 
   from the base point to `x̄`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.FrobeniusData
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [ConnectedSpace X] {base : GeometricPoint X} {x : closedPoints X}
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] {base : GeometricPoint X} {x : closedPoints X}
 
 /-- The arithmetic Frobenius `a ↦ a ^ #κ(x)` of the algebraic closure `Ω` of `κ(x)`, the element
 of `Gal(Ω/κ(x))` whose image is the local Frobenius element. -/
@@ -51,14 +53,14 @@ spectrum of the arithmetic Frobenius.** -/
 theorem localElement_app_apply (c : FrobeniusData base x) (A : FiniteEtaleOver X)
     (q : finiteEtaleFiber c.geometricPoint A) :
     ((c.localElement.asIso.app A).hom q).val =
-      Spec.map (CommRingCat.ofHom (c.frobenius : c.closure →+* c.closure)) ≫ q.val := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (c.frobenius : c.closure →+* c.closure)) ≫ q.val := by
   have : Finite (X.residueField x.val) := c.finite_residueField
   let _ : Fintype (X.residueField x.val) := Fintype.ofFinite _
   set j := X.fromSpecResidueField x.val
   set x₀ := algebraicClosureGeometricPoint (X.residueField x.val) c.closure
   set p := (finiteEtaleFiberProjectionEquiv j x₀ A).symm q
-  have hp : p.val = Spec.map (CommRingCat.ofHom (algebraMap c.closure c.closure)) ≫ p.val := by
-    rw [Algebra.algebraMap_self, CommRingCat.ofHom_id, Spec.map_id]
+  have hp : p.val = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap c.closure c.closure)) ≫ p.val := by
+    rw [Algebra.algebraMap_self, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
     exact (Category.id_comp p.val).symm
   have h := galoisEquivEtaleFundamentalGroup_apply (X.residueField x.val) c.closure c.closure
     ((finiteEtaleBaseChange j).obj A)
@@ -68,7 +70,7 @@ theorem localElement_app_apply (c : FrobeniusData base x) (A : FiniteEtaleOver X
     (FiniteField.frobeniusAlgEquivOfAlgebraic (X.residueField x.val) c.closure)).asIso.app
       ((finiteEtaleBaseChange j).obj A)).hom p)).val = _
   simp only [finiteEtaleFiberProjection]
-  rw [h, Algebra.algebraMap_self, CommRingCat.ofHom_id, Spec.map_id]
+  rw [h, Algebra.algebraMap_self, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
   change (𝟙 _ ≫ _ ≫ p.val) ≫ pullback.fst A.hom j = _
   rw [Category.id_comp]
   exact (Category.assoc _ _ _).trans (congrArg _ (pullback.lift_fst _ _ _))
@@ -89,9 +91,10 @@ theorem localElement_app_eq_of_element_app_eq (c : FrobeniusData base x) (A : Fi
 theorem specMap_frobenius_comp_eq (c : FrobeniusData base x) (A : FiniteEtaleOver X)
     (h : ∀ z : (finiteEtaleFiberFunctor base).obj A, ((c.element.asIso.app A).hom z) = z)
     (q : finiteEtaleFiber c.geometricPoint A) :
-    Spec.map (CommRingCat.ofHom (c.frobenius : c.closure →+* c.closure)) ≫ q.val = q.val := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (c.frobenius : c.closure →+* c.closure)) ≫ q.val = q.val := by
   rw [← localElement_app_apply c A q, localElement_app_eq_of_element_app_eq c A h q]
 
 end AlgebraicGeometry.FrobeniusData
 
 end
+end Stacks

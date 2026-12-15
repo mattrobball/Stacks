@@ -74,9 +74,9 @@ variable (A : Type u) [CommRing A] (I : Ideal A)
 
 /-- The canonical morphism `S₀ ⟶ Sₙ` of adic thickenings, the `n`-fold composite of
 `AlgebraicGeometry.adicThickeningSucc`. -/
-def thickeningIncl : (n : ℕ) → (adicThickening A I 0 ⟶ adicThickening A I n)
+def thickeningIncl : (n : ℕ) → (AlgebraicGeometry.adicThickening A I 0 ⟶ AlgebraicGeometry.adicThickening A I n)
   | 0 => 𝟙 _
-  | n + 1 => thickeningIncl n ≫ adicThickeningSucc A I n
+  | n + 1 => thickeningIncl n ≫ AlgebraicGeometry.adicThickeningSucc A I n
 
 /-- The morphism `S₀ ⟶ S₀` of the tower is the identity. -/
 @[simp]
@@ -86,7 +86,7 @@ lemma thickeningIncl_zero : thickeningIncl A I 0 = 𝟙 _ := rfl
 `Sₙ ⟶ S_{n+1}`. -/
 @[simp]
 lemma thickeningIncl_succ (n : ℕ) :
-    thickeningIncl A I (n + 1) = thickeningIncl A I n ≫ adicThickeningSucc A I n := rfl
+    thickeningIncl A I (n + 1) = thickeningIncl A I n ≫ AlgebraicGeometry.adicThickeningSucc A I n := rfl
 
 /-- `S₀ ⟶ Sₙ` is the spectrum of the canonical surjection `A / I ^ (n + 1) → A / I`. -/
 lemma thickeningIncl_eq (n : ℕ) :
@@ -101,7 +101,7 @@ lemma thickeningIncl_eq (n : ℕ) :
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     rfl
   | succ n ih =>
-    rw [thickeningIncl_succ, ih, adicThickeningSucc, ← Spec.map_comp]
+    rw [thickeningIncl_succ, ih, AlgebraicGeometry.adicThickeningSucc, ← Spec.map_comp]
     congr 1
     refine CommRingCat.hom_ext (RingHom.ext fun x => ?_)
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
@@ -118,11 +118,11 @@ instance isClosedImmersion_thickeningIncl (n : ℕ) :
 `Spec (A / I)` and a function vanishing on `Spec (A / I ^ (n + 1))` have vanishing product,
 because their product lies in the image of `I · I ^ (n + 1) = I ^ (n + 2)`. -/
 lemma mul_eq_zero_of_appTop_eq_zero (n : ℕ)
-    (a b : Γ(adicThickening A I (n + 1), ⊤))
+    (a b : Γ(AlgebraicGeometry.adicThickening A I (n + 1), ⊤))
     (ha : (thickeningIncl A I (n + 1)).appTop.hom a = 0)
-    (hb : (adicThickeningSucc A I n).appTop.hom b = 0) : a * b = 0 := by
+    (hb : (AlgebraicGeometry.adicThickeningSucc A I n).appTop.hom b = 0) : a * b = 0 := by
   rw [thickeningIncl_eq] at ha
-  rw [adicThickeningSucc] at hb
+  rw [AlgebraicGeometry.adicThickeningSucc] at hb
   set R : CommRingCat.{u} := .of (A ⧸ I ^ (n + 1 + 1))
   set e := Scheme.ΓSpecIso R with he
   -- Transporting a vanishing of global sections across `Γ(Spec R, ⊤) ≅ R`.
@@ -187,16 +187,16 @@ lemma pow_ker_appTop_thickeningIncl (n : ℕ) :
 /-! ### The tower of schemes -/
 
 variable {A I}
-variable {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ adicThickening A I n)
+variable {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n)
   (t : ∀ n, Xn n ⟶ Xn (n + 1))
-  (hcart : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+  (hcart : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
 
 include hcart in
 /-- **The transitions of the tower are closed immersions**, being base changes of the closed
 immersions `Sₙ ⟶ S_{n+1}`. -/
 lemma isClosedImmersion_transition (n : ℕ) : IsClosedImmersion (t n) :=
   MorphismProperty.of_isPullback (hcart n).flip
-    (isClosedImmersion_adicThickeningSucc A I n)
+    (AlgebraicGeometry.isClosedImmersion_adicThickeningSucc A I n)
 
 /-- The composite transition `X₀ ⟶ Xₙ` of the tower. -/
 def incl : (n : ℕ) → (Xn 0 ⟶ Xn n)
@@ -240,7 +240,7 @@ include hcart in
 /-- The ideal sheaf of `Xₙ` in `X_{n+1}` is the inverse image of the ideal sheaf of `Sₙ` in
 `S_{n+1}`. -/
 lemma ker_transition (n : ℕ) :
-    (t n).ker = (adicThickeningSucc A I n).ker.comap (q (n + 1)) :=
+    (t n).ker = (AlgebraicGeometry.adicThickeningSucc A I n).ker.comap (q (n + 1)) :=
   ker_of_isPullback (hcart n)
 
 include hcart in
@@ -254,8 +254,8 @@ lemma ker_incl (n : ℕ) :
 open of `X_{n+1}`, along which the two ideal sheaves of `X_{n+1}` are extended from
 `A / I ^ (n + 2)`. -/
 abbrev baseAppLE (n : ℕ) (U : (Xn (n + 1)).affineOpens) :
-    Γ(adicThickening A I (n + 1), ⊤) ⟶ Γ(Xn (n + 1), (U : (Xn (n + 1)).Opens)) :=
-  (q (n + 1)).appLE (⊤ : (adicThickening A I (n + 1)).Opens) (U : (Xn (n + 1)).Opens) le_top
+    Γ(AlgebraicGeometry.adicThickening A I (n + 1), ⊤) ⟶ Γ(Xn (n + 1), (U : (Xn (n + 1)).Opens)) :=
+  (q (n + 1)).appLE (⊤ : (AlgebraicGeometry.adicThickening A I (n + 1)).Opens) (U : (Xn (n + 1)).Opens) le_top
 
 include hcart in
 /-- **The ideal of `X₀` on an affine open of `X_{n+1}`** is extended from the ideal of `S₀` in
@@ -273,7 +273,7 @@ include hcart in
 the ring `A / I ^ (n + 2)` of the affine base. -/
 lemma ideal_ker_transition (n : ℕ) (U : (Xn (n + 1)).affineOpens) :
     (t n).ker.ideal U =
-      (RingHom.ker (adicThickeningSucc A I n).appTop.hom).map (baseAppLE q n U).hom := by
+      (RingHom.ker (AlgebraicGeometry.adicThickeningSucc A I n).appTop.hom).map (baseAppLE q n U).hom := by
   rw [ker_transition q t hcart n]
   refine (Stacks.IdealSheaf.ideal_comap_appLE _ _ ⟨⊤, isAffineOpen_top _⟩ U le_top).trans ?_
   rw [Scheme.Hom.ker_apply]

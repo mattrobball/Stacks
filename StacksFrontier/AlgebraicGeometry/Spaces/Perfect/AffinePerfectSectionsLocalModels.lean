@@ -17,6 +17,7 @@ of scalars of the class of a complex is the class of its termwise extension of s
 * `AlgebraicGeometry.Space.totalDerivedExtensionScalarsQIsoOfFlat`
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -26,11 +27,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- global `HasDerivedCategory` instances in scope here (`Homology/DerivedCategory/LocallySmall` and
 -- others) compete with the standard model in which the derived functors used here are stated
@@ -38,8 +40,8 @@ attribute [-instance] Stacks.ModulesOnACategory.QuasiCoherentEquivalence.derived
   Stacks.DerivedQCoh.hasDerivedCategoryQuasicoherent
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- **A perfect object on an affine represented algebraic space has strictly perfect models on a
 finite étale covering by affine charts.** -/
@@ -50,10 +52,10 @@ theorem exists_finite_affine_hasStrictlyPerfectModel_of_isPerfect
       (isAlgebraicSpace_yoneda B S hS U)).IsPerfect E) :
     ∃ (n : ℕ) (V : Fin n → SmallEtale B S hS (yoneda.obj U))
       (φ : ∀ i, V i ⟶ representedAffineFinalChart B S hS U),
-      (∀ i, IsAffine (chartScheme (V i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine (chartScheme (V i))) ∧
       Presieve.ofArrows (fun i ↦ chartScheme (V i))
           (fun i ↦ (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS _).map (φ i))) ∈
-        Scheme.etalePrecoverage (chartScheme (representedAffineFinalChart B S hS U)) ∧
+        AlgebraicGeometry.Scheme.etalePrecoverage (chartScheme (representedAffineFinalChart B S hS U)) ∧
       ∀ i, HasStrictlyPerfectModel B S hS
         ((smallEtaleDerivedModulePullback B S hS
           (chartToSpace B S hS (schemeSpace U) (V i))).obj E) := by
@@ -89,3 +91,4 @@ def totalDerivedExtensionScalarsQIsoOfFlat {R A : Type u} [CommRing R] [CommRing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

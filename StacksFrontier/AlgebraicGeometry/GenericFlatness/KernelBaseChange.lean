@@ -64,7 +64,7 @@ tensoring with an arbitrary module preserves its kernel: the kernel of `P ⊗ φ
 The proof factors `φ` through its range. Flatness of the range follows from the short exact
 sequence defining the cokernel (Stacks 00HM), and both resulting short exact sequences stay
 exact after tensoring (Stacks 00HL). -/
-theorem ker_lTensor_eq_range_lTensor_ker_subtype
+theorem _root_.Stacks.Module.Flat.ker_lTensor_eq_range_lTensor_ker_subtype
     {R M N P : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     [AddCommGroup P] [Module R P]
@@ -72,11 +72,11 @@ theorem ker_lTensor_eq_range_lTensor_ker_subtype
     (LinearMap.lTensor P φ).ker =
       LinearMap.range (LinearMap.lTensor P φ.ker.subtype) := by
   let g : M →ₗ[R] φ.range := φ.codRestrict φ.range fun x ↦ ⟨x, rfl⟩
-  have hN := flat_tor_zero (R := R) (M'' := φ.range) (M' := N)
+  have hN := Stacks.flat_tor_zero (R := R) (M'' := φ.range) (M' := N)
     (M := N ⧸ φ.range) (N := P) φ.range.subtype φ.range.mkQ
     (Submodule.injective_subtype _) (LinearMap.exact_subtype_mkQ _) (Submodule.mkQ_surjective _)
   have hflatRange : Module.Flat R φ.range :=
-    flat_of_flat_of_flat_quotient (R := R) (M' := φ.range) (M := N)
+    Stacks.flat_of_flat_of_flat_quotient (R := R) (M' := φ.range) (M := N)
       (M'' := N ⧸ φ.range) φ.range.subtype φ.range.mkQ
       (Submodule.injective_subtype _) (LinearMap.exact_subtype_mkQ _)
       (Submodule.mkQ_surjective _)
@@ -90,7 +90,7 @@ theorem ker_lTensor_eq_range_lTensor_ker_subtype
   have hφg : Function.Exact φ.ker.subtype g := by
     rw [LinearMap.exact_iff, Submodule.range_subtype]
     exact hker
-  have hM := flat_tor_zero (R := R) (M'' := φ.ker) (M' := M)
+  have hM := Stacks.flat_tor_zero (R := R) (M'' := φ.ker) (M' := M)
     (M := φ.range) (N := P) φ.ker.subtype g
     (Submodule.injective_subtype _) hφg hg
   have hcomp : φ = φ.range.subtype.comp g := by ext x; rfl

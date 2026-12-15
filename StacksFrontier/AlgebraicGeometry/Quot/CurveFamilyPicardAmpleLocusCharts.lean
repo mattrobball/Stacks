@@ -50,13 +50,15 @@ shape used here.
 * [Stacks Project, Tag 0D3D](https://stacks.math.columbia.edu/tag/0D3D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -79,14 +81,14 @@ and openness of the ample locus.** The two inputs:
 The surjectivity input is
 `AlgebraicGeometry.CurveFamily.exists_picardObject_isInAmpleLocus_of_point`. -/
 theorem isSmoothLocallyPolarized_of_picardCharts (X : CurveFamily B hZ)
-    (hchart : ∀ (K : Type u) (_ : Field K) (hK : B.Contains (Spec (.of K)))
+    (hchart : ∀ (K : Type u) (_ : Field K) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
       (x : (schemeOverIntegers B).obj (B.obj hK) ⟶ X.base)
       (A₀ : Space.PicardObject X.picardSituation), A₀.T = X.picardTestScheme x →
         A₀.IsInAmpleLocus →
         ∃ (T' : BigFppfOver B integerBase hZ) (π : T' ⟶ X.base),
-          Smooth ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
+          AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
           ∃ (A : Space.PicardObject X.picardSituation) (hA : A.T = X.picardTestScheme π)
-            (K' : Type u) (_ : Field K') (hK' : B.Contains (Spec (.of K')))
+            (K' : Type u) (_ : Field K') (hK' : B.Contains (AlgebraicGeometry.Spec (.of K')))
             (y : (schemeOverIntegers B).obj (B.obj hK') ⟶ T')
             (e : (schemeOverIntegers B).obj (B.obj hK') ⟶ (schemeOverIntegers B).obj (B.obj hK)),
             y ≫ π = e ≫ x ∧
@@ -94,12 +96,12 @@ theorem isSmoothLocallyPolarized_of_picardCharts (X : CurveFamily B hZ)
               (X.picardTestSchemeMap y π ≫ eqToHom hA.symm)).IsInAmpleLocus)
     (hopen : ∀ (T' : BigFppfOver B integerBase hZ) (π : T' ⟶ X.base)
       (A : Space.PicardObject X.picardSituation) (hA : A.T = X.picardTestScheme π)
-      (K' : Type u) (_ : Field K') (hK' : B.Contains (Spec (.of K')))
+      (K' : Type u) (_ : Field K') (hK' : B.Contains (AlgebraicGeometry.Spec (.of K')))
       (y : (schemeOverIntegers B).obj (B.obj hK') ⟶ T'),
       (Space.PicardSituation.pullbackObject A
           (X.picardTestSchemeMap y π ≫ eqToHom hA.symm)).IsInAmpleLocus →
         ∃ (V : BigFppfOver B integerBase hZ) (ι : V ⟶ T'),
-          IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map ι) ∧
+          AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map ι) ∧
           Set.range ((BigFppfOver.toScheme B integerBase hZ).map y) ⊆
             Set.range ((BigFppfOver.toScheme B integerBase hZ).map ι) ∧
           (Space.PicardSituation.pullbackObject A
@@ -115,8 +117,8 @@ theorem isSmoothLocallyPolarized_of_picardCharts (X : CurveFamily B hZ)
   refine ⟨V, ι ≫ π, ?_, ?_, _, rfl, hampV⟩
   · rw [Functor.map_comp]
     infer_instance
-  · have : Subsingleton (Spec (.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
-    obtain ⟨q⟩ : Nonempty (Spec (.of K')) := inferInstanceAs (Nonempty (PrimeSpectrum K'))
+  · have : Subsingleton (AlgebraicGeometry.Spec (.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
+    obtain ⟨q⟩ : Nonempty (AlgebraicGeometry.Spec (.of K')) := inferInstanceAs (Nonempty (PrimeSpectrum K'))
     obtain ⟨v, hv⟩ := hrange ⟨q, rfl⟩
     refine ⟨v, ?_⟩
     let F := BigFppfOver.toScheme B integerBase hZ
@@ -127,8 +129,9 @@ theorem isSmoothLocallyPolarized_of_picardCharts (X : CurveFamily B hZ)
       exact h
     change F.map π (F.map ι v) = t
     rw [hv, h1, ← hp]
-    exact congrArg _ (@Subsingleton.elim (Spec (.of K)) inferInstance _ _)
+    exact congrArg _ (@Subsingleton.elim (AlgebraicGeometry.Spec (.of K)) inferInstance _ _)
 
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

@@ -26,9 +26,10 @@ derived categories — for instance restriction to an open, as in
 `Stacks.Duality.HasDualizingModelOn` — from one model to another.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 universe u v u' v' w z w'
 
@@ -94,3 +95,4 @@ def mapDerivedCategoryCompModelEquivIso (h : HasDerivedCategory.{w} C)
 end StacksDraft.DerivedModel
 
 end
+end Stacks

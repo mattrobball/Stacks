@@ -96,7 +96,7 @@ This is `AlgebraicGeometry.Scheme.exists_comp_eq_of_isLimitPreserving` for
 `AlgebraicGeometry.Scheme.IsLimitPreservingOnAffineTransitions` in place of
 `AlgebraicGeometry.Scheme.IsLimitPreserving`. -/
 theorem exists_comp_eq_of_isLimitPreservingOnAffineTransitions {S : Scheme.{u}} {X : Over S}
-    (H : _root_.AlgebraicGeometry.Scheme.IsLimitPreservingOnAffineTransitions S (yoneda.obj X))
+    (H : AlgebraicGeometry.Scheme.IsLimitPreservingOnAffineTransitions S (yoneda.obj X))
     {J : Type u} [Category.{u} J] [IsCofiltered J] (D : J ⥤ Over S)
     (haff : ∀ (i j : J) (g : i ⟶ j), IsAffineHom (D.map g).left)
     (hqc : ∀ i, CompactSpace (D.obj i).left)
@@ -113,7 +113,7 @@ equalized by a transition morphism, as soon as the functor of points of the targ
 limits: this is the injectivity half of the same comparison, through
 `CategoryTheory.Limits.Types.FilteredColimit.isColimit_eq_iff'`. -/
 theorem exists_map_comp_eq_of_isLimitPreservingOnAffineTransitions {S : Scheme.{u}} {X : Over S}
-    (H : _root_.AlgebraicGeometry.Scheme.IsLimitPreservingOnAffineTransitions S (yoneda.obj X))
+    (H : AlgebraicGeometry.Scheme.IsLimitPreservingOnAffineTransitions S (yoneda.obj X))
     {J : Type u} [Category.{u} J] [IsCofiltered J] (D : J ⥤ Over S)
     (haff : ∀ (i j : J) (g : i ⟶ j), IsAffineHom (D.map g).left)
     (hqc : ∀ i, CompactSpace (D.obj i).left)
@@ -206,7 +206,7 @@ theorem presentableAlong_of_isFinitePresentation {A : AlgebraSheaf S} (hAqc : A.
     (affineDiagram F hFqc) L (affineDiagramIso F hFqc) t' ht'
     (fun Q j => bijective_map_pushforwardAlgebraFunctor Q ((affineDiagram F hFqc).obj j).unop)
     (fun Q => bijective_map_pushforwardAlgebraFunctor Q L)
-  have H : _root_.AlgebraicGeometry.Scheme.IsLimitPreservingOnAffineTransitions S
+  have H : AlgebraicGeometry.Scheme.IsLimitPreservingOnAffineTransitions S
       (yoneda.obj W) :=
     (Scheme.locallyOfFinitePresentation_iff_isLimitPreservingOnAffineTransitions W.hom).mp
       inferInstance

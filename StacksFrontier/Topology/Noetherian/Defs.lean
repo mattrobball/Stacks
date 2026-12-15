@@ -52,7 +52,8 @@ the strict order, and every Noetherian space is locally Noetherian.
 
 @[expose] public section
 
-open TopologicalSpace
+namespace Stacks
+open _root_.TopologicalSpace
 
 /-- A topological space is Noetherian if and only if its lattice of closed subsets is
 well-founded for the strict order. -/
@@ -67,7 +68,7 @@ theorem noetherianSpace_iff_wellFoundedLT_closeds
 /-- A Noetherian topological space is locally Noetherian. -/
 theorem isLocallyNoetherianSpace_of_noetherianSpace
     (X : Type*) [TopologicalSpace X] [NoetherianSpace X] :
-    IsLocallyNoetherianSpace X :=
+    Stacks.TopologicalSpace.IsLocallyNoetherianSpace X :=
   fun x ↦ ⟨Set.univ, isOpen_univ, Set.mem_univ x, inferInstance⟩
 
 /-- A topological space is locally Noetherian, i.e. every point has a Noetherian open
@@ -77,7 +78,7 @@ containing the point) which is Noetherian in the induced topology. -/
   neighbourhoods (any subset containing an open set containing the point)."]
 theorem isLocallyNoetherianSpace_iff_forall_exists_mem_nhds
     (X : Type*) [TopologicalSpace X] :
-    IsLocallyNoetherianSpace X ↔ ∀ x : X, ∃ N ∈ nhds x, NoetherianSpace N := by
+    Stacks.TopologicalSpace.IsLocallyNoetherianSpace X ↔ ∀ x : X, ∃ N ∈ nhds x, NoetherianSpace N := by
   refine ⟨fun h x ↦ ?_, fun h x ↦ ?_⟩
   · obtain ⟨U, hU, hxU, hN⟩ := h x
     exact ⟨U, hU.mem_nhds hxU, hN⟩
@@ -85,3 +86,4 @@ theorem isLocallyNoetherianSpace_iff_forall_exists_mem_nhds
     obtain ⟨U, hUN, hU, hxU⟩ := mem_nhds_iff.mp hN
     refine ⟨U, hU, hxU, (noetherianSpace_set_iff U).mpr fun t ht ↦ ?_⟩
     exact (noetherianSpace_set_iff N).mp hNN t (ht.trans hUN)
+end Stacks

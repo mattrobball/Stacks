@@ -92,9 +92,10 @@ form.
 * [Stacks Project, Tag 000J](https://stacks.math.columbia.edu/tag/000J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry MorphismProperty CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.AlgebraicGeometry MorphismProperty CategoryTheory.Limits _root_.Cardinal
 
 universe w v' v u' u
 
@@ -141,6 +142,7 @@ end CategoryTheory
 namespace AlgebraicGeometry
 
 namespace Scheme.Etale
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Etale
 
 variable {S : Scheme.{u}}
 
@@ -156,10 +158,10 @@ public theorem isAffineObj_iff {T : S.Etale} : isAffineObj S T ↔ IsAffine T.le
 /-- An affine object of the small étale site of `S` is isomorphic, over `S`, to the spectrum of
 its ring of global functions, viewed as an object of Mathlib's small affine étale site. -/
 public theorem exists_affineEtale_iso (T : S.Etale) (hT : isAffineObj S T) :
-    ∃ A : S.AffineEtale, Nonempty ((AffineEtale.Spec S).obj A ≅ T) :=
+    ∃ A : S.AffineEtale, Nonempty ((AlgebraicGeometry.Scheme.AffineEtale.Spec S).obj A ≅ T) :=
   have : IsAffine T.left := hT
   have : Etale T.hom := T.prop
-  ⟨AffineEtale.mk (T.left.isoSpec.inv ≫ T.hom),
+  ⟨AlgebraicGeometry.Scheme.AffineEtale.mk (T.left.isoSpec.inv ≫ T.hom),
     ⟨MorphismProperty.Over.isoMk T.left.isoSpec.symm rfl⟩⟩
 
 /-- The affine objects of the small étale site of `S` form an essentially small property: by
@@ -169,10 +171,10 @@ public instance essentiallySmall_isAffineObj :
     ObjectProperty.EssentiallySmall.{u} (isAffineObj S) where
   exists_small_le' := by
     refine ⟨ObjectProperty.ofObj fun x : Skeleton S.AffineEtale ↦
-      (AffineEtale.Spec S).obj ((fromSkeleton _).obj x), inferInstance, fun T hT ↦ ?_⟩
+      (AlgebraicGeometry.Scheme.AffineEtale.Spec S).obj ((fromSkeleton _).obj x), inferInstance, fun T hT ↦ ?_⟩
     obtain ⟨A, ⟨e⟩⟩ := exists_affineEtale_iso T hT
     exact ⟨_, ObjectProperty.ofObj_apply _ (toSkeleton A),
-      ⟨e.symm.trans ((AffineEtale.Spec S).mapIso (fromSkeletonToSkeletonIso A)).symm⟩⟩
+      ⟨e.symm.trans ((AlgebraicGeometry.Scheme.AffineEtale.Spec S).mapIso (fromSkeletonToSkeletonIso A)).symm⟩⟩
 
 /-- Mathlib's diagram of the spectra of the rings of sections of the affine opens of a scheme,
 indexed by `AlgebraicGeometry.Scheme.AffineZariskiSite`. -/
@@ -238,14 +240,14 @@ public noncomputable def isColimitAffineCocone (T : S.Etale) : IsColimit (affine
 
 /-- The poset of affine opens of a scheme of size `< κ` has fewer than `κ` arrows. -/
 public theorem hasCardinalLT_arrow_affineZariskiSite {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ)
-    {X : Scheme.{u}} (hX : X.size < κ) : HasCardinalLT (Arrow X.AffineZariskiSite) κ :=
-  hasCardinalLT_arrow_of_isThin hκ (lt_of_le_of_lt X.mk_affineOpens_le_size hX)
+    {X : Scheme.{u}} (hX : (size X) < κ) : HasCardinalLT (Arrow X.AffineZariskiSite) κ :=
+  CategoryTheory.hasCardinalLT_arrow_of_isThin hκ (lt_of_le_of_lt (mk_affineOpens_le_size X) hX)
 
 /-- An object of the small étale site of `S` whose underlying scheme has size `< κ` lies in the
 closure of the affine objects under colimits of shapes of cardinality `< κ`. -/
 public theorem sizeLT_le_colimitsCardinalClosure (S : Scheme.{u}) {κ : Cardinal.{u}}
     (hκ : ℵ₀ ≤ κ) :
-    (fun T : S.Etale ↦ T.left.size < κ) ≤ (isAffineObj S).colimitsCardinalClosure κ := by
+    (fun T : S.Etale ↦ (size T.left) < κ) ≤ (isAffineObj S).colimitsCardinalClosure κ := by
   intro T hT
   have := (isAffineObj S).isClosedUnderColimitsOfShape_colimitsCardinalClosure κ
     T.left.AffineZariskiSite (hasCardinalLT_arrow_affineZariskiSite hκ hT)
@@ -256,7 +258,7 @@ public theorem sizeLT_le_colimitsCardinalClosure (S : Scheme.{u}) {κ : Cardinal
 /-- The objects of the small étale site of `S` whose underlying scheme has size `< κ` form an
 essentially small property, for every infinite cardinal `κ`. -/
 public theorem essentiallySmall_sizeLT (S : Scheme.{u}) {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) :
-    ObjectProperty.EssentiallySmall.{u} (fun T : S.Etale ↦ T.left.size < κ) :=
+    ObjectProperty.EssentiallySmall.{u} (fun T : S.Etale ↦ (size T.left) < κ) :=
   ObjectProperty.EssentiallySmall.of_le (sizeLT_le_colimitsCardinalClosure S hκ)
 
 end Scheme.Etale
@@ -294,7 +296,7 @@ public instance : (toEtaleSite B S hS).Full where
 /-- The underlying scheme of an object of the small étale category of `S` has size below the
 cutoff of the ambient big étale site. -/
 public theorem size_lt_cutoff (X : SmallEtale B S hS) :
-    ((toEtaleSite B S hS).obj X).left.size < B.cutoff :=
+    (AlgebraicGeometry.Scheme.size ((toEtaleSite B S hS).obj X).left) < B.cutoff :=
   X.obj.left.property
 
 /-- **The small étale category of a scheme is essentially small.**  Its objects are schemes
@@ -304,8 +306,8 @@ colimit of fewer than `cutoff` many affine schemes étale over `S`, of which the
 public instance essentiallySmall : EssentiallySmall.{u} (SmallEtale B S hS) :=
   have := Scheme.Etale.essentiallySmall_sizeLT S B.aleph0_lt_cutoff.le
   (essentiallySmall_iff _).2
-    ⟨small_skeleton_of_fullyFaithful (toEtaleSite B S hS)
-        (fun T : S.Etale ↦ T.left.size < B.cutoff) (size_lt_cutoff B S hS),
+    ⟨CategoryTheory.small_skeleton_of_fullyFaithful (toEtaleSite B S hS)
+        (fun T : S.Etale ↦ (AlgebraicGeometry.Scheme.size T.left) < B.cutoff) (size_lt_cutoff B S hS),
       inferInstance⟩
 
 end SmallEtale
@@ -326,10 +328,11 @@ category of schemes is, being a slice of it.  Unlike the small étale category, 
 to be essentially small outright: its objects carry no étale or finiteness condition. -/
 public theorem essentiallySmall [EssentiallySmall.{u} (SchemeBelow B.cutoff)] :
     EssentiallySmall.{u} (BigEtaleOver B S hS) :=
-  essentiallySmall_over _
+  CategoryTheory.essentiallySmall_over _
 
 end BigEtaleOver
 
 end AlgebraicGeometry
 
 end
+end Stacks

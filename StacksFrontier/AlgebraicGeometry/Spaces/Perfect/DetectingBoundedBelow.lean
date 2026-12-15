@@ -32,6 +32,7 @@ Let `X` be a quasi-compact and quasi-separated algebraic space and `E` an object
 * [Stacks Project, Tag 09SR](https://stacks.math.columbia.edu/tag/09SR)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isStableUnderShift
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
@@ -48,7 +49,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Pretriangulated
 
 namespace CategoryTheory.Pretriangulated
 
@@ -67,7 +68,7 @@ instance : (lowHomVanishing M).IsStableUnderRetracts where
     rintro ⟨N, hN⟩
     refine ⟨N, fun i hi => ⟨fun f g => ?_⟩⟩
     have key : ∀ f : X⟦-i⟧ ⟶ M, f = (r.i⟦-i⟧') ≫ (r.r⟦-i⟧' ≫ f) := fun f => by
-      rw [← Category.assoc, ← Functor.map_comp, r.retract, Functor.map_id, Category.id_comp]
+      rw [← Category.assoc, ← Functor.map_comp, r.retract, CategoryTheory.Functor.map_id, Category.id_comp]
     rw [key f, key g, (hN i hi).elim (r.r⟦-i⟧' ≫ f) (r.r⟦-i⟧' ≫ g)]
 
 /-- `lowHomVanishing M` is closed under isomorphisms. -/
@@ -111,6 +112,7 @@ end CategoryTheory.Pretriangulated
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -121,7 +123,7 @@ attribute [local instance] smallEtaleRingedSite_hasSheafify_addCommGrpCat
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Homology of `M` vanishes if that of its pullback along a faithful étale `w` does. -/
 private theorem isZero_homology_of_isZero_homology_pullback {X Y : AlgebraicSpaces B S hS}
@@ -144,7 +146,7 @@ theorem exists_isGE_isLE_of_isPerfect {X : AlgebraicSpaces B S hS}
     ∃ a b : ℤ, E.IsGE a ∧ E.IsLE b := by
   obtain ⟨U, φ, hUa, hsurj, het⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.obj X.property).1 hX
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUa
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUa
   let w : schemeSpace U ⟶ X := ObjectProperty.homMk φ
   have hw : IsEtale B S hS w.hom := het
   have := faithful_modulePullback B S hS U w hw hsurj
@@ -190,8 +192,8 @@ theorem subsingleton_hom_shift_neg_iff {X : AlgebraicSpaces B S hS}
 compact, that is perfect, object `P` of `D_QCoh(𝒪_X)`. -/
 def LowHomVanishingOnCompact (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (E : DerivedCategory (Modules.{u, u} B S hS X hX)) : Prop :=
-  ∀ P : QuasicoherentDerivedCategory.{u, u} B S hS X hX, IsCompactObject.{u} P →
-    lowHomVanishing E P.obj
+  ∀ P : QuasicoherentDerivedCategory.{u, u} B S hS X hX, CategoryTheory.IsCompactObject.{u} P →
+    CategoryTheory.Pretriangulated.lowHomVanishing E P.obj
 
 /-- **The affine case.** On an affine algebraic space an object `E` of `D_QCoh(𝒪_X)` with
 `Hom(𝒪_X[-i], E) = 0` for `i ≪ 0` is bounded below. -/
@@ -218,7 +220,7 @@ variable {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
 `W` quasi-separated, `U` quasi-compact and `V` affine, and assume that on `U` every object of
 `D_QCoh` with `Hom(P[-i], -) = 0` for `i ≪ 0` and all perfect `P` is bounded below. Then the same
 holds on `W`. -/
-theorem exists_isGE_of_lowHomVanishing_of_eds (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isGE_of_lowHomVanishing_of_eds (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV) (hVa : IsAffineSpace B S hS V)
     (hUqc : IsQuasiCompactSpace B S hS Uo.toFunctor)
     (hWqs : IsAbsolutelyQuasiSeparated B S hS hZ W.obj)
@@ -246,7 +248,7 @@ theorem exists_isGE_of_lowHomVanishing_of_eds (hZ : B.Contains (⊤_ Scheme.{u})
       (asIso (derivedShriekToPushforwardEtale B S hS hsq Kd hKP)).symm
       (qcohDerived_derivedModulePushforward_obj B S hS _ hVq hVs Kd (qcohDerived_koszul l))
   let K' : QuasicoherentDerivedCategory.{u, u} B S hS W.obj W.property := ⟨_, hK'qc⟩
-  have hK' : IsCompactObject.{u} K' :=
+  have hK' : CategoryTheory.IsCompactObject.{u} K' :=
     isCompactObject_of_isQcohCompact B S hS W K' (isQcohCompact_lowerShriek _ _
       (isQcohCompact_of_isCompactObject B S hS (edsEtale B S hS hsq)
         (koszulQuasicoherent (edsEtale B S hS hsq).property l)
@@ -262,7 +264,7 @@ theorem exists_isGE_of_lowHomVanishing_of_eds (hZ : B.Contains (⊤_ Scheme.{u})
   have := isIso_etaleDerivedModuleAdjunction_counit_of_mono B S hS j hj
   have hLC : IsZero (L.obj C) :=
     Triangle.isZero₃_of_isIso₁ _ (L.map_distinguished _ hTr)
-      (ObjectProperty.isIso_map_unit_of_isIso_counit adjD E.obj inferInstance)
+      (CategoryTheory.ObjectProperty.isIso_map_unit_of_isIso_counit adjD E.obj inferInstance)
   have hsubR : ∀ n : ℤ, Subsingleton (K'.obj⟦-n⟧ ⟶ RjE) := fun n => by
     have hz : IsZero (L.obj (K'.obj⟦-n⟧)) :=
       ((shiftFunctor _ (-n)).map_isZero
@@ -288,8 +290,8 @@ theorem exists_isGE_of_lowHomVanishing_of_eds (hZ : B.Contains (⊤_ Scheme.{u})
     (((etaleModulePullback.{u, u} B S hS (edsFst B S hS hsq)
       (isEtale_edsFst B S hS hsq)).mapDerivedCategory.map_isZero hLC).of_iso
       ((edsDerivedRestrictInterIso B S hS hsq).app C))
-  let adjS := (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-    (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory
+  let adjS := (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+    (isEtale_edsEtaleHom B S hS hsq)))
   have horth : ∀ n : ℤ, n ≤ N₀ - 1 → ∀ x : Kd ⟶ M⟦n⟧, x = 0 := fun n hn x => by
     let φ := (LV.commShiftIso n).app C
     let y : Kd ⟶ LV.obj (C⟦n⟧) := x ≫ φ.inv
@@ -314,10 +316,10 @@ theorem exists_isGE_of_lowHomVanishing_of_eds (hZ : B.Contains (⊤_ Scheme.{u})
     intro q hq
     refine isZero_of_isZero_restrict_eds B S hS hsq _ ?_ ?_
     · exact ((DerivedCategory.homologyFunctor _ q).map_isZero hLC).of_iso
-        (((etaleModulePullback.{u, u} B S hS j hj).mapDerivedCategoryHomologyIso q).app C).symm
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS j hj) q)).app C).symm
     · exact (hMH q (show q ≤ N₀ - 1 by omega)).of_iso
-        (((etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq)
-          (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategoryHomologyIso q).app C).symm
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq)
+          (isEtale_edsEtaleHom B S hS hsq)) q)).app C).symm
   let aU := quasicoherentDerivedEtalePullback B S hS j hj
   have hEU : LowHomVanishingOnCompact _ _ (aU.obj E).obj := by
     intro P' hP'
@@ -326,7 +328,7 @@ theorem exists_isGE_of_lowHomVanishing_of_eds (hZ : B.Contains (⊤_ Scheme.{u})
     obtain ⟨b, hb⟩ :=
       exists_isLE_of_isPerfect hWqc Q.obj (isPerfect_of_isCompactObject W hWqs Q hQc)
     obtain ⟨NQ, hNQ⟩ := hE Q hQc
-    have hLQ : lowHomVanishing Eu (L.obj Q.obj) := by
+    have hLQ : CategoryTheory.Pretriangulated.lowHomVanishing Eu (L.obj Q.obj) := by
       refine ⟨min NQ (N₀ - b - 1), fun k hk => ⟨fun f₁ f₂ => ?_⟩⟩
       have hR : ∀ f' : Q.obj⟦-k⟧ ⟶ RjE, f' = 0 := fun f' => by
         have hb' : (Q.obj⟦-k⟧).IsLE (b + k) :=
@@ -344,7 +346,7 @@ theorem exists_isGE_of_lowHomVanishing_of_eds (hZ : B.Contains (⊤_ Scheme.{u})
       ((quasicoherentDerivedEtalePullbackCompιIso B S hS j hj).app Q).symm ≪≫ ιU.mapIso eQ
     have r : Retract P'.obj (ιU.obj (P' ⊞ P'⟦(1 : ℤ)⟧)) :=
       (Retract.mk (biprod.inl : P' ⟶ P' ⊞ P'⟦(1 : ℤ)⟧) biprod.fst biprod.inl_fst).map ιU
-    exact (lowHomVanishing Eu).prop_of_retract r ((lowHomVanishing Eu).prop_of_iso eL hLQ)
+    exact (CategoryTheory.Pretriangulated.lowHomVanishing Eu).prop_of_retract r ((CategoryTheory.Pretriangulated.lowHomVanishing Eu).prop_of_iso eL hLQ)
   obtain ⟨m, hm⟩ := hIH (aU.obj E) hEU
   have hRm : RjE.IsGE m := by
     change DerivedCategory.TStructure.t.IsGE RjE m
@@ -355,7 +357,7 @@ theorem exists_isGE_of_lowHomVanishing_of_eds (hZ : B.Contains (⊤_ Scheme.{u})
       rw [DerivedCategory.isLE_iff] at hA' ⊢
       intro q hq
       exact ((etaleModulePullback.{u, u} B S hS j hj).map_isZero (hA' q hq)).of_iso
-        (((etaleModulePullback.{u, u} B S hS j hj).mapDerivedCategoryHomologyIso q).app A)
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS j hj) q)).app A)
     have : DerivedCategory.TStructure.t.IsGE Eu m := hm
     have hsub : Subsingleton (L.obj A ⟶ Eu) := ⟨fun x y => by
       rw [DerivedCategory.TStructure.t.zero x (m - 1) m (by omega),
@@ -401,14 +403,14 @@ theorem isCompactObject_and_isWeakTriangulatedGenerator_of_isPerfect (X : Algebr
     (hG : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect G)
     (hgen : ∀ E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property,
       (∀ n : ℤ, Subsingleton (G⟦n⟧ ⟶ E.obj)) → IsZero E.obj) :
-    IsCompactObject.{u} (⟨G, qcohDerived_of_isPerfect_derivedCategoryB X G hG⟩ :
+    CategoryTheory.IsCompactObject.{u} (⟨G, qcohDerived_of_isPerfect_derivedCategoryB X G hG⟩ :
         QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property) ∧
-      (ObjectProperty.singleton (⟨G, qcohDerived_of_isPerfect_derivedCategoryB X G hG⟩ :
+      (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (⟨G, qcohDerived_of_isPerfect_derivedCategoryB X G hG⟩ :
         QuasicoherentDerivedCategory.{u, u} B S hS X.obj
-            X.property)).IsWeakTriangulatedGenerator := by
+            X.property))) := by
   refine ⟨isCompactObject_of_isPerfect X hqc hqs _ hG, fun K hK => ?_⟩
   let ι := (QcohDerived B S hS X).ι
-  refine ObjectProperty.isZero_fullSubcategory_of_isZero_obj (hgen K fun n => ⟨fun a b => ?_⟩)
+  refine CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj (hgen K fun n => ⟨fun a b => ?_⟩)
   have key : ∀ x : G⟦n⟧ ⟶ K.obj, x = 0 := fun x => by
     let G' : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property :=
       ⟨G, qcohDerived_of_isPerfect_derivedCategoryB X G hG⟩
@@ -424,13 +426,13 @@ theorem isCompactObject_and_isWeakTriangulatedGenerator_of_isPerfect (X : Algebr
 `D_QCoh(𝒪_X)` and `E` an object of `D(𝒪_X)` with `Hom(G[-i], E) = 0` for `i ≪ 0`. Then
 `Hom(P[-i], E) = 0` for `i ≪ 0` for every compact object `P` of `D_QCoh(𝒪_X)`. -/
 theorem lowHomVanishingOnCompact_of_generator {X : AlgebraicSpaces B S hS}
-    (G : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property) (hGc : IsCompactObject.{u} G)
-    (hG : (ObjectProperty.singleton G).IsWeakTriangulatedGenerator)
-    (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) (hE : lowHomVanishing E G.obj) :
+    (G : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property) (hGc : CategoryTheory.IsCompactObject.{u} G)
+    (hG : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G)))
+    (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) (hE : CategoryTheory.Pretriangulated.lowHomVanishing E G.obj) :
     LowHomVanishingOnCompact X.obj X.property E := fun P hP => by
-  have := isStableUnderRetracts_inverseImage (lowHomVanishing E) (QcohDerived B S hS X).ι
+  have := CategoryTheory.Pretriangulated.isStableUnderRetracts_inverseImage (CategoryTheory.Pretriangulated.lowHomVanishing E) (QcohDerived B S hS X).ι
   exact prop_of_isCompactObject_of_isWeakTriangulatedGenerator G hGc hG
-    ((lowHomVanishing E).inverseImage (QcohDerived B S hS X).ι) hE P hP
+    ((CategoryTheory.Pretriangulated.lowHomVanishing E).inverseImage (QcohDerived B S hS X).ι) hE P hP
 
 /-- **`Hom(𝒪_X[0], R𝓗om(P, E)[i]) = Hom(P, E[i])`**, as an equivalence of types: the shift
 adjunction, Stacks 08J8, the compatibility of `- ⊗^L P` with the shift and `𝒪_X[0] ⊗^L P ≅ P`. -/
@@ -470,7 +472,7 @@ theorem exists_isGE_smallEtaleDerivedTensor_of_isPerfect {X : AlgebraicSpaces B 
       (((smallEtaleDerivedTensor B S hS X).obj P).obj E).IsGE (a + c) := by
   obtain ⟨U, φ, hUa, hsurj, het⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.obj X.property).1 hX
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUa
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUa
   let w : schemeSpace U ⟶ X := ObjectProperty.homMk φ
   have hw : IsEtale B S hS w.hom := het
   have := faithful_modulePullback B S hS U w hw hsurj
@@ -529,3 +531,4 @@ theorem exists_isLE_smallEtaleDerivedTensor_of_isPerfect_of_isLE {X : AlgebraicS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

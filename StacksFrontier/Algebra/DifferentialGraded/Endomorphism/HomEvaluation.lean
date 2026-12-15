@@ -92,7 +92,8 @@ left-handed statement, and the Koszul signs of the two transports cancel.
 
 @[expose] public section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+namespace Stacks
+open CategoryTheory _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 universe u v
 
@@ -200,7 +201,7 @@ private theorem gradedElement_heq {X : Type*} [AddCommGroup X] [Module R X]
 /-- Evaluating a cochain of a Hom complex at a homogeneous element respects heterogeneous
 equality of the cochain and of the degrees involved. -/
 private theorem homComplex_apply_heq {H K N : CochainComplex (ModuleCat.{u} R) ℤ}
-    (i : H ⟶ HomComplexR R K N) {p p' q t t' : ℤ} (hp : p = p') (ht : t = t')
+    (i : H ⟶ Stacks.CochainComplex.HomComplexR R K N) {p p' q t t' : ℤ} (hp : p = p') (ht : t = t')
     (x : H.X p) (x' : H.X p') (hx : HEq x x') (y : K.X q) (h : q + p = t) (h' : q + p' = t') :
     HEq ((((i.f p).hom x).v q t h).hom y) ((((i.f p').hom x').v q t' h').hom y) := by
   subst hp; subst ht; cases hx; rfl
@@ -265,7 +266,7 @@ theorem exists_homLeftModule (A : DifferentialGradedAlgebra.{u, v} R)
     (M : DifferentialGradedModule A) (N : CochainComplex (ModuleCat.{u} R) ℤ) :
     ∃ (H : DifferentialGraded.LeftModule A)
       (i : DifferentialGraded.LeftModule.toCochainComplex A H ≅
-        HomComplexR R M.toCochainComplex N),
+        Stacks.CochainComplex.HomComplexR R M.toCochainComplex N),
       ∀ (p q n : ℤ) (a : A.grading p) (f : H.grading q) (x : M.grading n),
         HEq
           ((((i.hom.f (p + q))
@@ -285,7 +286,7 @@ theorem exists_homLeftModule (A : DifferentialGradedAlgebra.{u, v} R)
           M.smul_mem k m (y : M.M) (b : A.A) y.property b.property⟩ : M.grading (k + m)) := ht0
   obtain ⟨H, i, hi⟩ :=
     DifferentialGradedAlgebra.LeftAction.exists_leftModule A
-      (HomComplexR R M.toCochainComplex N) (t.homLeftAction N)
+      (Stacks.CochainComplex.HomComplexR R M.toCochainComplex N) (t.homLeftAction N)
   refine ⟨H, i, ?_⟩
   intro p q n a f x
   have key : HEq
@@ -330,7 +331,7 @@ precomposition with the left action of `L`, with no intervening sign. -/
 theorem exists_homRightModule (A : DifferentialGradedAlgebra.{u, v} R)
     (L : DifferentialGraded.LeftModule A) (N : CochainComplex (ModuleCat.{u} R) ℤ) :
     ∃ (P : DifferentialGradedModule A)
-      (i : P.toCochainComplex ≅ HomComplexR R (toCochainComplex A L) N),
+      (i : P.toCochainComplex ≅ Stacks.CochainComplex.HomComplexR R (toCochainComplex A L) N),
       ∀ (p q : ℤ) (a : A.grading p) (g : P.grading q),
         (i.hom.f (q + p))
             (⟨MulOpposite.op (a : A.A) • (g : P.M),
@@ -343,30 +344,30 @@ theorem exists_homRightModule (A : DifferentialGradedAlgebra.{u, v} R)
   let tB := (DifferentialGradedAlgebra.Opposite.involution A O).rightAction act
   let sB := tB.homLeftAction N
   let fB := (O.toDifferentialGradedAlgebra.leftActionEquivHom
-    (HomComplexR R (toCochainComplex A L) N)).val sB
+    (Stacks.CochainComplex.HomComplexR R (toCochainComplex A L) N)).val sB
   let τ : A.Hom (DifferentialGradedModule.oppEndAlgebra
-      (HomComplexR R (toCochainComplex A L) N)) :=
+      (Stacks.CochainComplex.HomComplexR R (toCochainComplex A L) N)) :=
     DifferentialGradedAlgebra.oppositeHom
       (DifferentialGradedAlgebra.Opposite.involution A O)
-      (DifferentialGradedModule.oppEndOpposite (HomComplexR R (toCochainComplex A L) N)) fB
+      (DifferentialGradedModule.oppEndOpposite (Stacks.CochainComplex.HomComplexR R (toCochainComplex A L) N)) fB
   obtain ⟨P, i, hτ⟩ := DifferentialGradedModule.exists_rightModule_isSignedAction A
-    (HomComplexR R (toCochainComplex A L) N) τ
+    (Stacks.CochainComplex.HomComplexR R (toCochainComplex A L) N) τ
   refine ⟨P, i, ?_⟩
   intro p q a g
   let b : O.toDifferentialGradedAlgebra.grading p := (O.gradingEquiv p).symm a
   have hcochain : (CochainComplex.endomorphismDGA
-        (HomComplexR R (toCochainComplex A L) N)).cochainEquiv p
+        (Stacks.CochainComplex.HomComplexR R (toCochainComplex A L) N)).cochainEquiv p
       ⟨(DifferentialGradedModule.oppEndOpposite
-          (HomComplexR R (toCochainComplex A L) N)).equiv (τ.toAlgebraHom (a : A.A)),
+          (Stacks.CochainComplex.HomComplexR R (toCochainComplex A L) N)).equiv (τ.toAlgebraHom (a : A.A)),
         ((DifferentialGradedModule.oppEndOpposite
-          (HomComplexR R (toCochainComplex A L) N)).mem_grading_iff p _).mp
+          (Stacks.CochainComplex.HomComplexR R (toCochainComplex A L) N)).mem_grading_iff p _).mp
           (τ.map_grading p (a : A.A) a.property)⟩ = sB.action p b := by
     refine Eq.trans (congrArg _ (Subtype.ext ?_))
       ((O.toDifferentialGradedAlgebra.leftActionEquivHom _).property sB p b)
     change (DifferentialGradedModule.oppEndOpposite
-        (HomComplexR R (toCochainComplex A L) N)).equiv
+        (Stacks.CochainComplex.HomComplexR R (toCochainComplex A L) N)).equiv
       ((DifferentialGradedModule.oppEndOpposite
-        (HomComplexR R (toCochainComplex A L) N)).equiv.symm
+        (Stacks.CochainComplex.HomComplexR R (toCochainComplex A L) N)).equiv.symm
         (fB.toAlgebraHom (O.equiv.symm (a : A.A)))) = _
     rw [LinearEquiv.apply_symm_apply]
     rfl
@@ -427,9 +428,9 @@ private theorem precomp_v_apply {K K' N : CochainComplex (ModuleCat.{u} R) ℤ} 
 /-- The value, at a homogeneous element, of the evaluation into the double Hom complex, read
 through a map `g` into the inner Hom complex. -/
 private theorem evaluation_precomp_v_apply {K K' N : CochainComplex (ModuleCat.{u} R) ℤ}
-    (g : K' ⟶ HomComplexR R K N) (n q r : ℤ) (h : q + n = r) (x : K.X n) (f : K'.X q) :
+    (g : K' ⟶ Stacks.CochainComplex.HomComplexR R K N) (n q r : ℤ) (h : q + n = r) (x : K.X n) (f : K'.X q) :
     (((((CochainComplex.HomComplex.evaluationToDoubleHom K N ≫
-        Stacks.HomComplex.TensorHomMap.precomp R K' (HomComplexR R K N) N g).f n).hom x).v
+        Stacks.HomComplex.TensorHomMap.precomp R K' (Stacks.CochainComplex.HomComplexR R K N) N g).f n).hom x).v
       q r h).hom f) = (n * q).negOnePow • (((g.f q).hom f).v n r (by omega)).hom x := by
   refine Eq.trans (precomp_v_apply g n q r h
     (((CochainComplex.HomComplex.evaluationToDoubleHom K N).f n) x) f) ?_
@@ -496,12 +497,12 @@ structure HomEvaluationData (A : DifferentialGradedAlgebra.{u, v} R)
   leftHom : DifferentialGraded.LeftModule A
   /-- Its underlying complex is the Hom complex `Hom^•(M, N)`. -/
   leftHomIso : DifferentialGraded.LeftModule.toCochainComplex A leftHom ≅
-    HomComplexR R M.toCochainComplex N
+    Stacks.CochainComplex.HomComplexR R M.toCochainComplex N
   /-- The right differential graded module `Hom(Hom(M, N), N)`. -/
   doubleHom : DifferentialGradedModule A
   /-- Its underlying complex is the Hom complex `Hom^•(Hom^•(M, N), N)`. -/
   doubleHomIso : doubleHom.toCochainComplex ≅
-    HomComplexR R (DifferentialGraded.LeftModule.toCochainComplex A leftHom) N
+    Stacks.CochainComplex.HomComplexR R (DifferentialGraded.LeftModule.toCochainComplex A leftHom) N
   /-- The evaluation homomorphism. -/
   evaluation : DifferentialGradedModule.Hom M doubleHom
   /-- The action on `Hom(M, N)` is signed precomposition with the right action of `M`. -/
@@ -549,9 +550,9 @@ theorem nonempty_homEvaluationData (A : DifferentialGradedAlgebra.{u, v} R)
   obtain ⟨P, i, hi⟩ := DifferentialGraded.LeftModule.exists_homRightModule A Hm N
   let H := DifferentialGraded.LeftModule.toCochainComplex A Hm
   let act := DifferentialGraded.LeftModule.leftAction A Hm H (Iso.refl _)
-  let e : M.toCochainComplex ⟶ HomComplexR R H N :=
+  let e : M.toCochainComplex ⟶ Stacks.CochainComplex.HomComplexR R H N :=
     CochainComplex.HomComplex.evaluationToDoubleHom M.toCochainComplex N ≫
-      Stacks.HomComplex.TensorHomMap.precomp R H (HomComplexR R M.toCochainComplex N) N hIso.hom
+      Stacks.HomComplex.TensorHomMap.precomp R H (Stacks.CochainComplex.HomComplexR R M.toCochainComplex N) N hIso.hom
   have he : ∀ (n q r : ℤ) (h : q + n = r) (x : M.grading n) (f : Hm.grading q),
       (((e.f n) x).v q r h).hom f =
         (n * q).negOnePow • (((hIso.hom.f q) f).v n r (by omega)).hom x :=
@@ -562,7 +563,7 @@ theorem nonempty_homEvaluationData (A : DifferentialGradedAlgebra.{u, v} R)
     rw [Category.assoc, i.inv_hom_id, Category.comp_id]
   have hec : ∀ (n : ℤ) (x : M.grading n),
       ((i.hom.f n) ((c.f n) x) : Cochain H N n) = (e.f n) x :=
-    fun n x => congrArg (fun k : M.toCochainComplex ⟶ HomComplexR R H N => (k.f n) x) hci
+    fun n x => congrArg (fun k : M.toCochainComplex ⟶ Stacks.CochainComplex.HomComplexR R H N => (k.f n) x) hci
   have hecApply : ∀ (n q r : ℤ) (h : q + n = r) (x : M.grading n) (f : Hm.grading q),
       ((((i.hom.f n) ((c.f n) x)).v q r h).hom f) =
         (n * q).negOnePow • (((hIso.hom.f q) f).v n r (by omega)).hom x := by
@@ -730,11 +731,11 @@ structure HomEvaluationData (A : DifferentialGradedAlgebra.{u, v} R)
   /-- The right differential graded module `Hom(L, N)`. -/
   rightHom : DifferentialGradedModule A
   /-- Its underlying complex is the Hom complex `Hom^•(L, N)`. -/
-  rightHomIso : rightHom.toCochainComplex ≅ HomComplexR R (toCochainComplex A L) N
+  rightHomIso : rightHom.toCochainComplex ≅ Stacks.CochainComplex.HomComplexR R (toCochainComplex A L) N
   /-- The left differential graded module `Hom(Hom(L, N), N)`. -/
   doubleHom : DifferentialGraded.LeftModule A
   /-- Its underlying complex is the Hom complex `Hom^•(Hom^•(L, N), N)`. -/
-  doubleHomIso : toCochainComplex A doubleHom ≅ HomComplexR R rightHom.toCochainComplex N
+  doubleHomIso : toCochainComplex A doubleHom ≅ Stacks.CochainComplex.HomComplexR R rightHom.toCochainComplex N
   /-- The evaluation homomorphism. -/
   evaluation : DifferentialGraded.LeftModule.Hom L doubleHom
   /-- The action on `Hom(L, N)` is precomposition with the left action of `L`. -/
@@ -790,9 +791,9 @@ the formula for its action; the last conjunct identifies `ev` on underlying comp
 theorem exists_homEvaluation (A : DifferentialGradedAlgebra.{u, v} R)
     (L : DifferentialGraded.LeftModule A) (N : CochainComplex (ModuleCat.{u} R) ℤ) :
     ∃ (rightHom : DifferentialGradedModule A)
-      (rightHomIso : rightHom.toCochainComplex ≅ HomComplexR R (toCochainComplex A L) N)
+      (rightHomIso : rightHom.toCochainComplex ≅ Stacks.CochainComplex.HomComplexR R (toCochainComplex A L) N)
       (doubleHom : DifferentialGraded.LeftModule A)
-      (doubleHomIso : toCochainComplex A doubleHom ≅ HomComplexR R rightHom.toCochainComplex N)
+      (doubleHomIso : toCochainComplex A doubleHom ≅ Stacks.CochainComplex.HomComplexR R rightHom.toCochainComplex N)
       (ev : DifferentialGraded.LeftModule.Hom L doubleHom),
       (∀ (p q : ℤ) (a : A.grading p) (f : rightHom.grading q),
         (rightHomIso.hom.f (q + p))
@@ -818,15 +819,15 @@ theorem exists_homEvaluation (A : DifferentialGradedAlgebra.{u, v} R)
             (⟨ev.toFun x, ev.map_grading n x x.property⟩ : doubleHom.grading n) =
           ((CochainComplex.HomComplex.evaluationToDoubleHom (toCochainComplex A L) N ≫
               Stacks.HomComplex.TensorHomMap.precomp R rightHom.toCochainComplex
-                (HomComplexR R (toCochainComplex A L) N) N rightHomIso.hom).f n) x) := by
+                (Stacks.CochainComplex.HomComplexR R (toCochainComplex A L) N) N rightHomIso.hom).f n) x) := by
   classical
   obtain ⟨RH, hR, hRact⟩ := exists_homRightModule A L N
   obtain ⟨DH, hD, hDact⟩ := DifferentialGradedModule.exists_homLeftModule A RH N
   let X := toCochainComplex A L
   let act := leftAction A L X (Iso.refl _)
-  let e : X ⟶ HomComplexR R RH.toCochainComplex N :=
+  let e : X ⟶ Stacks.CochainComplex.HomComplexR R RH.toCochainComplex N :=
     CochainComplex.HomComplex.evaluationToDoubleHom X N ≫
-      Stacks.HomComplex.TensorHomMap.precomp R RH.toCochainComplex (HomComplexR R X N) N hR.hom
+      Stacks.HomComplex.TensorHomMap.precomp R RH.toCochainComplex (Stacks.CochainComplex.HomComplexR R X N) N hR.hom
   have he : ∀ (n q r : ℤ) (h : q + n = r) (x : L.grading n) (f : RH.grading q),
       (((e.f n) x).v q r h).hom f =
         (n * q).negOnePow • (((hR.hom.f q) f).v n r (by omega)).hom x :=
@@ -837,7 +838,7 @@ theorem exists_homEvaluation (A : DifferentialGradedAlgebra.{u, v} R)
     rw [Category.assoc, hD.inv_hom_id, Category.comp_id]
   have hec : ∀ (n : ℤ) (x : L.grading n),
       ((hD.hom.f n) ((c.f n) x) : Cochain RH.toCochainComplex N n) = (e.f n) x :=
-    fun n x => congrArg (fun k : X ⟶ HomComplexR R RH.toCochainComplex N => (k.f n) x) hci
+    fun n x => congrArg (fun k : X ⟶ Stacks.CochainComplex.HomComplexR R RH.toCochainComplex N => (k.f n) x) hci
   have hecApply : ∀ (n q r : ℤ) (h : q + n = r) (x : L.grading n) (f : RH.grading q),
       ((((hD.hom.f n) ((c.f n) x)).v q r h).hom f) =
         (n * q).negOnePow • (((hR.hom.f q) f).v n r (by omega)).hom x := by
@@ -957,3 +958,4 @@ theorem nonempty_homEvaluationData (A : DifferentialGradedAlgebra.{u, v} R)
   exact evaluation_precomp_v_apply hR.hom n q (q + n) (by omega) x f
 
 end DifferentialGraded.LeftModule
+end Stacks

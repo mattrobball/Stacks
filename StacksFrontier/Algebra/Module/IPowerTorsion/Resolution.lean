@@ -32,6 +32,7 @@ can be fed back in; a `ULift` puts the given module and the successive kernels i
 * [The Stacks Project, Tag 05E8](https://stacks.math.columbia.edu/tag/05E8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -196,3 +197,4 @@ public theorem exists_directSum_quotient_resolution
 end
 
 end
+end Stacks

@@ -140,31 +140,31 @@ Tag 0BLD]. At an arbitrary ideal the same sequence, together with the properness
 identity of [Stacks, Tag 0BLX] and part (3) of [Stacks, Tag 0A0K] instead, and carries the tag. -/
 public theorem exists_shortExact_adicCompletion_cohomology_principal
     (A : Type u) [CommRing A] [IsNoetherianRing A] (a : A)
-    {X : Scheme.{u}} [IsNoetherian X] (f : X ⟶ Spec (.of A))
-    (F : X.Modules) [F.IsCoherent]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : X ⟶ Spec (.of A))
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hfinite : ∀ p : ℤ, Module.Finite A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj
-        ((derivedGlobalSectionsOver f).obj
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj F))))
     (p : ℤ) :
     let T : ℕᵒᵖ ⥤ DerivedCategory (ModuleCat.{u} A) :=
       adicQuotientSystem
           (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A (Ideal.span {a}) f) F ⋙
-        DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f
+        DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f
     let H : ℤ → DerivedCategory (ModuleCat.{u} A) ⥤ ModuleCat.{u} A := fun q ↦
       DerivedCategory.homologyFunctor (ModuleCat.{u} A) q
     ∃ (i : CompletionSequences.firstDerivedLimit A (T ⋙ H (p - 1)) ⟶
         ModuleCat.of A (AdicCompletion (Ideal.span {a})
-          ((H p).obj ((derivedGlobalSectionsOver f).obj
+          ((H p).obj ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
             ((DerivedCategory.singleFunctor X.Modules 0).obj F)))))
       (q : ModuleCat.of A (AdicCompletion (Ideal.span {a})
-          ((H p).obj ((derivedGlobalSectionsOver f).obj
+          ((H p).obj ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
             ((DerivedCategory.singleFunctor X.Modules 0).obj F)))) ⟶
         limit (T ⋙ H p))
       (w : i ≫ q = 0),
       (ShortComplex.mk i q w).ShortExact := by
   intro T H
-  have hcoh : F.IsCoherent := inferInstance
+  have hcoh : (Root.SheafOfModules.IsCoherent F) := inferInstance
   set ρ : A →+* Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom with hρ
   -- The comparison of the two towers at the principal ideal `(a)`.
   have hIdeal : Stacks.Cohomology.FormalFunctions.baseIdealSheaf A (Ideal.span {a}) f =
@@ -184,9 +184,9 @@ public theorem exists_shortExact_adicCompletion_cohomology_principal
       (_ : C ⊣ (show ObjectProperty (DerivedCategory (ModuleCat.{u} A)) from
         fun L ↦ IsDerivedComplete (Ideal.span {a}) L).ι),
       Nonempty
-        ((C.obj ((derivedGlobalSectionsOver f).obj
+        ((C.obj ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
             ((DerivedCategory.singleFunctor X.Modules 0).obj F))).obj ≅
-          (derivedGlobalSectionsOver f).obj
+          (AlgebraicGeometry.derivedGlobalSectionsOver f).obj
             ((DerivedCategory.singleFunctor X.Modules 0).obj
               (limit (adicQuotientSystem
                 (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A (Ideal.span {a}) f) F)))) := by
@@ -198,7 +198,7 @@ public theorem exists_shortExact_adicCompletion_cohomology_principal
       @nonempty_iso_derivedSections_limit_quotientTower_derivedCompletion
         X A _ ρ a F (isQuasicoherent_of_isCoherent F)
         (stabilizes_mulF_of_isCoherent ρ a F hcoh) _ _ _ _ C adj
-    exact ⟨e.symm ≪≫ (derivedGlobalSectionsOver f).mapIso
+    exact ⟨e.symm ≪≫ (AlgebraicGeometry.derivedGlobalSectionsOver f).mapIso
       ((DerivedCategory.singleFunctor X.Modules 0).mapIso elim)⟩
   exact exists_shortExact_adicCompletion_cohomology_of_forall_reflector A (Ideal.span {a}) f F
     hfinite hBLX p

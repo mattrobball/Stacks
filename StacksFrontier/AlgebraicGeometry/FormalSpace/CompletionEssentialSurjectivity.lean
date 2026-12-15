@@ -41,15 +41,17 @@ This file proves the inputs of that gluing which concern `W` alone.
 * [Stacks Project, Tag 0AN3](https://stacks.math.columbia.edu/tag/0AN3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.pointTopology
 
@@ -73,10 +75,10 @@ theorem isNoetherian_pullback_of_isSeparated {W Wi Wj : FppfSheaf B S hS}
     (wj : Wj ⟶ W) (hi : IsAffineFormalAlgebraicSpace B S hS Wi)
     (hj : IsAffineFormalAlgebraicSpace B S hS Wj) (hwi : IsRepresentableEtale B S hS wi)
     (hwj : IsRepresentableEtale B S hS wj) :
-    IsAffineFormalAlgebraicSpace B S hS (pullback wi wj) ∧
-      IsNoetherian B S hS (pullback wi wj) ∧
+    IsAffineFormalAlgebraicSpace B S hS (Limits.pullback wi wj) ∧
+      IsNoetherian B S hS (Limits.pullback wi wj) ∧
       IsRepresentableEtale B S hS (pullback.fst wi wj ≫ wi) := by
-  have haff : IsAffineFormalAlgebraicSpace B S hS (pullback wi wj) :=
+  have haff : IsAffineFormalAlgebraicSpace B S hS (Limits.pullback wi wj) :=
     isAffineFormalAlgebraicSpace_pullback B S hS wi wj
       (hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hW.1) hWsep hi hj
   have hrep : IsRepresentableEtale B S hS (pullback.fst wi wj ≫ wi) :=
@@ -92,8 +94,8 @@ completion of a finite-type modification of `X` away from `T`: Step 1
 (`exists_finiteTypeModification_completion_iso_of_isNoetherian`) applies to it by
 `isNoetherian_pullback_of_isSeparated` and `isRigEtale_comp_of_isRepresentableEtale`. -/
 theorem exists_finiteTypeModification_completion_iso_pullback
-    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (Spec (.of R)))
-    (s : Spec (.of R) ⟶ S)
+    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (s : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (T : Set (Space.points B S hS (yoneda.obj (affineOver B S hS hR s)))) (hT : IsClosed T)
     {W Wi Wj : FppfSheaf B S hS} (hW : IsLocallyNoetherian B S hS W)
     (hWsep : IsSeparated B S hS W)
@@ -113,3 +115,4 @@ theorem exists_finiteTypeModification_completion_iso_pullback
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

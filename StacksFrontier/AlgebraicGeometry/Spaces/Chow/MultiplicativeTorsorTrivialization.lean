@@ -42,13 +42,15 @@ file constructs the isomorphism `α : q^*ℒ ≅ 𝒪_T` of clause (2) of Stacks
 * [Stacks Project, Tag 08AI](https://stacks.math.columbia.edu/tag/08AI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
@@ -253,7 +255,7 @@ section Trivial
 variable (d : ChartDiagram D.site D.base D.base_mem (torsorOfInvertibleSpace D p hp L hL).obj X
       (torsorOfInvertibleProjection D p hp L hL).hom)
     (eL : L.over d.V ≅ SheafOfModules.unit ((tensorStructureSheaf D p hp).over d.V))
-    (hV : (SmallEtale.topology D.site D.base D.base_mem X).IsQuasiCompactObject d.V)
+    (hV : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (SmallEtale.topology D.site D.base D.base_mem X) d.V))
 
 /-- The generating family of `ℒ^{⊗ 1}` over the charts over `d.V` given by a trivialization of
 `ℒ` over `d.V`. -/
@@ -431,3 +433,4 @@ theorem torsorOfInvertible_clause_two :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -22,13 +22,15 @@ invertible objects are closed under tensor products, and preserved by monoidal f
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal Functor.Monoidal
+open _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.Functor.LaxMonoidal _root_.CategoryTheory.Functor.OplaxMonoidal _root_.CategoryTheory.Functor.Monoidal
 
 namespace MonoidalCategory
 
-variable {C : Type*} [Category C] [MonoidalCategory C]
+variable {C : Type*} [CategoryTheory.Category C] [CategoryTheory.MonoidalCategory C]
 
 /-- The two-sided tensor inverse `Y⁻¹ ⊗ X⁻¹` of `X ⊗ Y`. -/
 def HasInverse.tensor {X Y : C} (hX : HasInverse X) (hY : HasInverse Y) : HasInverse (X ⊗ Y) where
@@ -45,7 +47,7 @@ theorem IsInvertible.tensor {X Y : C} (hX : IsInvertible X) (hY : IsInvertible Y
   let ⟨hY⟩ := hY
   ⟨hX.tensor hY⟩
 
-variable {D : Type*} [Category D] [MonoidalCategory D]
+variable {D : Type*} [CategoryTheory.Category D] [CategoryTheory.MonoidalCategory D]
 
 /-- For a monoidal functor `Ψ`, if `Ψ.obj X` and `Ψ.obj Y` are invertible, then so is
 `Ψ.obj (X ⊗ Y)`. -/
@@ -61,7 +63,7 @@ end MonoidalCategory
 
 namespace InvertingObject
 
-variable {C : Type*} [Category C] [MonoidalCategory C]
+variable {C : Type*} [CategoryTheory.Category C] [CategoryTheory.MonoidalCategory C]
 
 /-- `f ↦ f ▷ Z` is bijective on all hom-sets. -/
 def RightCancel (Z : C) : Prop :=
@@ -105,38 +107,38 @@ theorem RightCancel.of_iso {Z Z' : C} (hZ : RightCancel Z) (e : Z ≅ Z') : Righ
   fun A B =>
   bijective_of_eq_equiv_apply ((whiskerLeftIso A e).homCongr (whiskerLeftIso B e))
     (hZ (A := A) (B := B)) fun f => by
-    simp only [Iso.homCongr_apply, whiskerLeftIso_inv, whiskerLeftIso_hom]
+    simp only [CategoryTheory.Iso.homCongr_apply, whiskerLeftIso_inv, whiskerLeftIso_hom]
     rw [whisker_exchange_assoc, ← whiskerLeft_comp, e.inv_hom_id, whiskerLeft_id,
-      Category.comp_id]
+      CategoryTheory.Category.comp_id]
 
 /-- An object isomorphic to a left cancellable object is left cancellable. -/
 theorem LeftCancel.of_iso {Z Z' : C} (hZ : LeftCancel Z) (e : Z ≅ Z') : LeftCancel Z' :=
   fun A B =>
   bijective_of_eq_equiv_apply ((whiskerRightIso e A).homCongr (whiskerRightIso e B))
     (hZ (A := A) (B := B)) fun f => by
-    simp only [Iso.homCongr_apply, whiskerRightIso_inv, whiskerRightIso_hom]
+    simp only [CategoryTheory.Iso.homCongr_apply, whiskerRightIso_inv, whiskerRightIso_hom]
     rw [← whisker_exchange_assoc, ← comp_whiskerRight, e.inv_hom_id, id_whiskerRight,
-      Category.comp_id]
+      CategoryTheory.Category.comp_id]
 
 /-- An object with a tensor inverse is right cancellable. -/
-theorem rightCancel_of_hasInverse {Z : C} (h : HasInverse Z) : RightCancel Z := fun A B =>
+theorem rightCancel_of_hasInverse {Z : C} (h : MonoidalCategory.HasInverse Z) : RightCancel Z := fun A B =>
   h.tensorRightEquivalence.fullyFaithfulFunctor.map_bijective A B
 
 /-- An object with a tensor inverse is left cancellable. -/
-theorem leftCancel_of_hasInverse {Z : C} (h : HasInverse Z) : LeftCancel Z := fun A B =>
+theorem leftCancel_of_hasInverse {Z : C} (h : MonoidalCategory.HasInverse Z) : LeftCancel Z := fun A B =>
   h.tensorLeftEquivalence.fullyFaithfulFunctor.map_bijective A B
 
 /-- An invertible object is right cancellable. -/
-theorem IsInvertible.rightCancel {Z : C} (h : IsInvertible Z) : RightCancel Z :=
+theorem IsInvertible.rightCancel {Z : C} (h : MonoidalCategory.IsInvertible Z) : RightCancel Z :=
   let ⟨h⟩ := h
   rightCancel_of_hasInverse h
 
 /-- An invertible object is left cancellable. -/
-theorem IsInvertible.leftCancel {Z : C} (h : IsInvertible Z) : LeftCancel Z :=
+theorem IsInvertible.leftCancel {Z : C} (h : MonoidalCategory.IsInvertible Z) : LeftCancel Z :=
   let ⟨h⟩ := h
   leftCancel_of_hasInverse h
 
-variable {D : Type*} [Category D] [MonoidalCategory D]
+variable {D : Type*} [CategoryTheory.Category D] [CategoryTheory.MonoidalCategory D]
 
 /-- A fully faithful monoidal functor reflects left cancellability. -/
 theorem LeftCancel.of_map (K : C ⥤ D) [K.Monoidal] (hK : K.FullyFaithful) {P : C}
@@ -144,9 +146,10 @@ theorem LeftCancel.of_map (K : C ⥤ D) [K.Monoidal] (hK : K.FullyFaithful) {P :
   refine (Function.Bijective.of_comp_iff' (hK.map_bijective _ _) _).1
     (bijective_of_eq_equiv_apply ((μIso K P A).homCongr (μIso K P B))
       (h.comp (hK.map_bijective A B)) fun f => ?_)
-  simp only [Function.comp_apply, Iso.homCongr_apply, μIso_inv, μIso_hom]
+  simp only [Function.comp_apply, CategoryTheory.Iso.homCongr_apply, μIso_inv, μIso_hom]
   exact map_whiskerLeft K P f
 
 end InvertingObject
 
 end CategoryTheory
+end Stacks

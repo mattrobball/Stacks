@@ -89,21 +89,23 @@ a site, which this library does not have for `SheafOfModules.IsCoherentOnSite`.
 * [Stacks Project, Tag 01BY](https://stacks.math.columbia.edu/tag/01BY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_containsZero
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### `Coh(𝒪_F)` is abelian and its inclusion into `Mod(𝒪_F)` is exact -/
@@ -232,7 +234,7 @@ theorem coherentDerivedComparison_mem (K : DerivedCategory (CoherentModules.{u, 
       ((isCoherent.{u, u} B S hS F hF).ι.mapDerivedCategory.obj K) := by
   set P := isCoherent.{u, u} B S hS F hF
   intro n
-  exact P.prop_of_iso ((P.ι.mapDerivedCategoryHomologyIso n).app K).symm
+  exact P.prop_of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso P.ι n)).app K).symm
     (P.prop_ι_obj ((DerivedCategory.homologyFunctor _ n).obj K))
 
 /-- **Stacks 08GJ.**  The canonical functor from the derived category of the coherent
@@ -263,3 +265,4 @@ noncomputable def coherentDerivedComparisonCompιIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -258,7 +258,7 @@ theorem exists_map_of_pullback_canonical_of_isAffine_of_isQuasicoherent (i : I)
         = canHom (c.π.app j) (D.map e) (c.π.app i) (c.w e) F ≫ φ := by
   classical
   have : IsAffine c.pt := Scheme.isAffine_of_isLimit c hc
-  have hqF : F.IsQuasicoherent := _root_.isQuasicoherent_of_isFinitePresentation F
+  have hqF : F.IsQuasicoherent := isQuasicoherent_of_isFinitePresentation F
   -- the global sections of the stages over `i` form a filtered colimit with apex `Γ(c.pt, ⊤)`
   set E : (Over i)ᵒᵖ ⥤ CommRingCat.{u} := (Over.forget i ⋙ D).op ⋙ Scheme.Γ with hE
   set d : Cocone E := Scheme.Γ.mapCocone (c.whisker (Over.forget i)).op with hddef

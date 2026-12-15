@@ -45,7 +45,7 @@ module of the direct image (Stacks 03DX).
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] Stacks.AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
@@ -55,147 +55,147 @@ universe u
 
 namespace AlgebraicGeometry.ProjectiveHilbertModelReading
 
-open Space
+open _root_.Stacks.AlgebraicGeometry.Space
 
 section Reading
 
-open C1590Private ProjectiveQuot ProjectiveQuotOverSpace
+open _root_.Stacks.AlgebraicGeometry.C1590Private _root_.Stacks.AlgebraicGeometry.ProjectiveQuot _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace
 
-variable {B : BigFppfSite.{u}} {n : ℕ} {D : QuotSituation B integerBase B.contains_integerBase}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {n : ℕ} {D : QuotSituation B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase}
   (E : ProjectiveFrame B n D) (T : SchemesOver D.Y)
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase B.contains_integerBase
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
 
 /-- The represented algebraic space of `ℙⁿ_T`, in the spelling of
 `AlgebraicGeometry.C1590Private.yReading`. -/
-abbrev projectiveSpaceSpace : AlgebraicSpaces B integerBase B.contains_integerBase :=
-  ⟨yoneda.obj (projectiveSite B n T.left), isAlgebraicSpace_yoneda B integerBase
+abbrev _root_.Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.projectiveSpaceSpace : Stacks.AlgebraicGeometry.AlgebraicSpaces B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase :=
+  ⟨yoneda.obj (projectiveSite B n T.left), Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase
     B.contains_integerBase (projectiveSite B n T.left)⟩
 
 /-- `spaceIso E T` in the spelling of `AlgebraicGeometry.C1590Private.yReading`. -/
-abbrev spaceIso' : projectiveSpaceSpace (n := n) T ≅ D.space T :=
+abbrev _root_.Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' : Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.projectiveSpaceSpace (n := n) T ≅ D.space T :=
   spaceIso E T
 
 /-- The inverse image along `h_{ℙⁿ_T} ≅ X_T` of a direct image along `X_T`'s isomorphism is the
 module. -/
-def modulePullbackPushforwardSpaceIso
-    (N : Space.Modules.{u, u} B integerBase B.contains_integerBase
-      (projectiveSpaceSpace (n := n) T).obj (projectiveSpaceSpace (n := n) T).property) :
-    (modulePullback B integerBase B.contains_integerBase (spaceIso' E T).hom).obj
-        ((modulePushforward B integerBase B.contains_integerBase (spaceIso' E T).hom).obj N) ≅ N :=
-  ((modulePushforwardInvIsoModulePullback B integerBase B.contains_integerBase
-      (spaceIso' E T)).app _).symm ≪≫
-    (modulePushforwardCompIso B integerBase B.contains_integerBase (spaceIso' E T).hom
-      (spaceIso' E T).inv).app N ≪≫
-    (modulePushforwardIdIsoOfEq B integerBase B.contains_integerBase _
-      (spaceIso' E T).hom_inv_id).app N
+def _root_.Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.modulePullbackPushforwardSpaceIso
+    (N : Modules.{u, u} B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+      (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.projectiveSpaceSpace (n := n) T).obj (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.projectiveSpaceSpace (n := n) T).property) :
+    (modulePullback B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' E T).hom).obj
+        ((modulePushforward B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' E T).hom).obj N) ≅ N :=
+  ((modulePushforwardInvIsoModulePullback B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+      (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' E T)).app _).symm ≪≫
+    (modulePushforwardCompIso B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' E T).hom
+      (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' E T).inv).app N ≪≫
+    (modulePushforwardIdIsoOfEq B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase _
+      (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' E T).hom_inv_id).app N
 
 /-- **The reading of the direct image of the structure sheaf along a represented affine morphism
 is the direct image of the structure sheaf of the scheme**: the direct image along `h_R ⟶ h_W` of
 `𝒪_{h_R}` is the associated module of `j_*𝒪_R` (Stacks 03DX), and the reading of an associated
 quasi-coherent module is the module. -/
-def readingPushforwardUnitIso {W R : BigFppfOver B integerBase B.contains_integerBase} (j : R ⟶ W)
-    [IsAffineHom (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) j.left)]
-    [QuasiCompact (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) j.left)]
+def _root_.Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.readingPushforwardUnitIso {W R : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase} (j : R ⟶ W)
+    [IsAffineHom (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) j.left)]
+    [QuasiCompact (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) j.left)]
     [QuasiSeparated
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) j.left)] :
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) j.left)] :
+    (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
         ((𝒯).obj W) W.left.property).obj
-      ((representedSmallEtaleModuleEquivalence B integerBase B.contains_integerBase W).inverse.obj
-        ((modulePushforward B integerBase B.contains_integerBase
-          (representedSpaceMap B integerBase B.contains_integerBase j)).obj
-          (SheafOfModules.unit (structureRingSheaf B integerBase B.contains_integerBase
-            ⟨yoneda.obj R, isAlgebraicSpace_yoneda B integerBase B.contains_integerBase R⟩)))) ≅
+      ((representedSmallEtaleModuleEquivalence B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase W).inverse.obj
+        ((modulePushforward B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+          (representedSpaceMap B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase j)).obj
+          (SheafOfModules.unit (structureRingSheaf B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+            ⟨yoneda.obj R, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase R⟩)))) ≅
       (Scheme.Modules.pushforward
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) j.left)).obj
+          (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) j.left)).obj
         (SheafOfModules.unit ((𝒯).obj R).ringCatSheaf) :=
-  (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
         ((𝒯).obj W) W.left.property).mapIso
-      ((representedSmallEtaleModuleEquivalence B integerBase
+      ((representedSmallEtaleModuleEquivalence B Stacks.AlgebraicGeometry.integerBase
           B.contains_integerBase W).inverse.mapIso
         (@asIso _ _ _ _ _ (isIso_representedAssociatedModule_structureProjection_target B
-          integerBase B.contains_integerBase j)).symm) ≪≫
-    representedZariskiModuleQuasicoherentSchemeIso B integerBase B.contains_integerBase W
-      ⟨_, ProperCoherentFiniteType.isQuasicoherent_pushforward _ _
+          Stacks.AlgebraicGeometry.integerBase B.contains_integerBase j)).symm) ≪≫
+    representedZariskiModuleQuasicoherentSchemeIso B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase W
+      ⟨_, Stacks.AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_pushforward _ _
         (Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit _)⟩
 
 /-- **The reading on `ℙⁿ_T` of `i_*𝒪_Z`, for `Z ⊆ X_T` the image of a closed immersion
 `j : R ⟶ ℙⁿ_T`, is `j_*𝒪_R`.** -/
-def yReadingPushforwardStructureSheafIso {R : BigFppfOver B integerBase B.contains_integerBase}
+def _root_.Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.yReadingPushforwardStructureSheafIso {R : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase}
     (j : R ⟶ projectiveSite B n T.left) [IsClosedImmersion ((𝒯).map j)]
-    (hZc : IsClosedSubspace B integerBase B.contains_integerBase
-      (Subfunctor.range (yoneda.map j ≫ (spaceIso' E T).hom.hom))) :
-    (yReading E T).obj (pushforwardStructureSheaf B integerBase B.contains_integerBase (D.space T)
-        ⟨Subfunctor.range (yoneda.map j ≫ (spaceIso' E T).hom.hom), hZc⟩) ≅
+    (hZc : IsClosedSubspace B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+      (Subfunctor.range (yoneda.map j ≫ (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' E T).hom.hom))) :
+    (yReading E T).obj (pushforwardStructureSheaf B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (D.space T)
+        ⟨Subfunctor.range (yoneda.map j ≫ (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' E T).hom.hom), hZc⟩) ≅
       (Scheme.Modules.pushforward ((𝒯).map j)).obj (Stacks.Ample.unitModule ((𝒯).obj R)) := by
   haveI : IsAffineHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) j.left) :=
+      (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) j.left) :=
     (inferInstance : IsAffineHom ((𝒯).map j))
   haveI : QuasiCompact
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) j.left) :=
+      (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) j.left) :=
     (inferInstance : QuasiCompact ((𝒯).map j))
   haveI : QuasiSeparated
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) j.left) :=
+      (Stacks.AlgebraicGeometry.SmallEtale.schemeHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) j.left) :=
     (inferInstance : QuasiSeparated ((𝒯).map j))
-  set m := yoneda.map j ≫ (spaceIso' E T).hom.hom with hm
+  set m := yoneda.map j ≫ (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' E T).hom.hom with hm
   haveI : Mono (yoneda.map j) := by
     have : Mono j := (𝒯).mono_of_mono_map inferInstance
     infer_instance
-  haveI : IsIso (spaceIso' E T).hom.hom :=
-    Iso.isIso_hom ((ObjectProperty.ι _).mapIso (spaceIso' E T))
-  haveI : Mono m := mono_comp' inferInstance (IsIso.mono_of_iso (spaceIso' E T).hom.hom)
+  haveI : IsIso (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' E T).hom.hom :=
+    Iso.isIso_hom ((ObjectProperty.ι _).mapIso (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' E T))
+  haveI : Mono m := mono_comp' inferInstance (IsIso.mono_of_iso (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' E T).hom.hom)
   haveI : IsIso (Subfunctor.toRange m) := inferInstance
-  let φ := spaceIso' E T
-  let RA : AlgebraicSpaces B integerBase B.contains_integerBase :=
-    ⟨yoneda.obj R, isAlgebraicSpace_yoneda B integerBase B.contains_integerBase R⟩
-  let ZA : AlgebraicSpaces B integerBase B.contains_integerBase :=
+  let φ := Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' E T
+  let RA : Stacks.AlgebraicGeometry.AlgebraicSpaces B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase :=
+    ⟨yoneda.obj R, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase R⟩
+  let ZA : Stacks.AlgebraicGeometry.AlgebraicSpaces B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase :=
     ⟨(Subfunctor.range m).toFunctor, hZc.1⟩
   let ef : RA ≅ ZA :=
     { hom := ObjectProperty.homMk (Subfunctor.toRange m)
       inv := ObjectProperty.homMk (inv (Subfunctor.toRange m))
       hom_inv_id := ObjectProperty.hom_ext _ (IsIso.hom_inv_id (Subfunctor.toRange m))
       inv_hom_id := ObjectProperty.hom_ext _ (IsIso.inv_hom_id (Subfunctor.toRange m)) }
-  have h1 : ef.hom ≫ subspaceInclusion B integerBase B.contains_integerBase (D.space T)
+  have h1 : ef.hom ≫ subspaceInclusion B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (D.space T)
       ⟨Subfunctor.range m, hZc⟩ =
-        representedSpaceMap B integerBase B.contains_integerBase j ≫ φ.hom :=
+        representedSpaceMap B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase j ≫ φ.hom :=
     ObjectProperty.hom_ext _ (Subfunctor.toRange_ι m)
-  let P1 : pushforwardStructureSheaf B integerBase B.contains_integerBase (D.space T)
+  let P1 : pushforwardStructureSheaf B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (D.space T)
         ⟨Subfunctor.range m, hZc⟩ ≅
-      (modulePushforward B integerBase B.contains_integerBase φ.hom).obj
-        ((modulePushforward B integerBase B.contains_integerBase
-          (representedSpaceMap B integerBase B.contains_integerBase j)).obj
-          (SheafOfModules.unit (structureRingSheaf B integerBase B.contains_integerBase RA))) :=
-    (modulePushforward B integerBase B.contains_integerBase
-        (subspaceInclusion B integerBase B.contains_integerBase (D.space T)
+      (modulePushforward B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase φ.hom).obj
+        ((modulePushforward B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+          (representedSpaceMap B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase j)).obj
+          (SheafOfModules.unit (structureRingSheaf B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase RA))) :=
+    (modulePushforward B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+        (subspaceInclusion B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (D.space T)
           ⟨Subfunctor.range m, hZc⟩)).mapIso
-        (@asIso _ _ _ _ _ (isIso_structureProjectionOfHom B integerBase B.contains_integerBase
+        (@asIso _ _ _ _ _ (isIso_structureProjectionOfHom B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
           ef)) ≪≫
-      (modulePushforwardCompIso B integerBase B.contains_integerBase ef.hom _).app _ ≪≫
-      eqToIso (congrArg (fun k => (modulePushforward B integerBase B.contains_integerBase k).obj
-        (SheafOfModules.unit (structureRingSheaf B integerBase B.contains_integerBase RA))) h1) ≪≫
-      ((modulePushforwardCompIso B integerBase B.contains_integerBase
-        (representedSpaceMap B integerBase B.contains_integerBase j) φ.hom).app _).symm
-  exact (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (modulePushforwardCompIso B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase ef.hom _).app _ ≪≫
+      eqToIso (congrArg (fun k => (modulePushforward B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase k).obj
+        (SheafOfModules.unit (structureRingSheaf B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase RA))) h1) ≪≫
+      ((modulePushforwardCompIso B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+        (representedSpaceMap B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase j) φ.hom).app _).symm
+  exact (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
         ((𝒯).obj (projectiveSite B n T.left)) (projectiveSite B n T.left).left.property).mapIso
-      ((representedSmallEtaleModuleEquivalence B integerBase B.contains_integerBase
+      ((representedSmallEtaleModuleEquivalence B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
         (projectiveSite B n T.left)).inverse.mapIso
-        ((modulePullback B integerBase B.contains_integerBase φ.hom).mapIso P1 ≪≫
-          modulePullbackPushforwardSpaceIso E T _)) ≪≫
-    readingPushforwardUnitIso j
+        ((modulePullback B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase φ.hom).mapIso P1 ≪≫
+          Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.modulePullbackPushforwardSpaceIso E T _)) ≪≫
+    Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.readingPushforwardUnitIso j
 
 end Reading
 
 section Model
 
-open C1590Private ProjectiveQuot ProjectiveQuotOverSpace
+open _root_.Stacks.AlgebraicGeometry.C1590Private _root_.Stacks.AlgebraicGeometry.ProjectiveQuot _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace
 
-variable {B : BigFppfSite.{u}} {n : ℕ} (U : BigFppfOver B integerBase B.contains_integerBase)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {n : ℕ} (U : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase)
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase B.contains_integerBase
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
 
 /-- The model of the Quot presheaf of `𝒪_{ℙⁿ_U}/ℙⁿ_U/U` reads its sections as the quotients that
 Stacks 0D00 attaches to the families of the Hilbert model. -/
-theorem projectiveSpaceQuotModel_iso_hom_app {T : BigFppfOver B integerBase B.contains_integerBase}
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.projectiveSpaceQuotModel_iso_hom_app {T : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase}
     (s : (projectiveSpaceQuotModel n U).presheaf.obj (Opposite.op T)) :
     (projectiveSpaceQuotModel n U).iso.hom.app (Opposite.op T) ⟨s⟩ =
       quotFamilyOfHilbertFamilyOver (projectiveSpaceMap n U)
@@ -207,11 +207,11 @@ theorem projectiveSpaceQuotModel_iso_hom_app {T : BigFppfOver B integerBase B.co
 
 /-- **The quotient read off a family of the Hilbert functor of `ℙⁿ_U ⟶ U` which is the image of a
 closed immersion `j : R ⟶ ℙⁿ_T` is `j_*𝒪_R`.** -/
-theorem nonempty_quotient_quotKernel_iso {T : BigFppfOver B integerBase B.contains_integerBase}
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.nonempty_quotient_quotKernel_iso {T : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase}
     (y : HilbertFamilyOver (projectiveSpaceMap n U) T)
-    {R : BigFppfOver B integerBase B.contains_integerBase} (j : R ⟶ projectiveSite B n T)
+    {R : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase} (j : R ⟶ projectiveSite B n T)
     [IsClosedImmersion ((𝒯).map j)]
-    (hZ : y.family.Z = Subfunctor.range (yoneda.map j ≫ (spaceIso' (projectiveSpaceFrame n U)
+    (hZ : y.family.Z = Subfunctor.range (yoneda.map j ≫ (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' (projectiveSpaceFrame n U)
         (CostructuredArrow.mk (ObjectProperty.homMk y.toBase))).hom.hom)) :
     Nonempty (quotient (quotKernel (hasUnitReading_projectiveSpaceFrame n U)
         (structureSheafTestScheme (CostructuredArrow.mk y.toBase))
@@ -219,7 +219,7 @@ theorem nonempty_quotient_quotKernel_iso {T : BigFppfOver B integerBase B.contai
           (isFinitePresentation_projectiveSpaceMap n U) (CostructuredArrow.mk y.toBase)
           y.family)) ≅
       (Scheme.Modules.pushforward ((𝒯).map j)).obj (Stacks.Ample.unitModule ((𝒯).obj R))) := by
-  obtain ⟨e1⟩ := C1590Private.nonempty_quotient_quotKernel_iso
+  obtain ⟨e1⟩ := Stacks.AlgebraicGeometry.C1590Private.nonempty_quotient_quotKernel_iso
     (hasUnitReading_projectiveSpaceFrame n U)
     (structureSheafTestScheme (CostructuredArrow.mk y.toBase))
     (hilbertFamilySubobject (projectiveSpaceMap n U)
@@ -230,35 +230,35 @@ theorem nonempty_quotient_quotKernel_iso {T : BigFppfOver B integerBase B.contai
     (structureSheafTestScheme (CostructuredArrow.mk y.toBase))
     (hilbertFamilySubobject (projectiveSpaceMap n U)
       (isFinitePresentation_projectiveSpaceMap n U) (CostructuredArrow.mk y.toBase) y.family) hK
-  have hZc : IsClosedSubspace B integerBase B.contains_integerBase
-      (Subfunctor.range (yoneda.map j ≫ (spaceIso' (projectiveSpaceFrame n U)
+  have hZc : IsClosedSubspace B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+      (Subfunctor.range (yoneda.map j ≫ (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' (projectiveSpaceFrame n U)
         (CostructuredArrow.mk (ObjectProperty.homMk y.toBase))).hom.hom)) :=
     hZ ▸ y.family.closed
   have hZd : (⟨y.family.Z, y.family.closed⟩ :
-      ClosedSubspaces B integerBase B.contains_integerBase
+      ClosedSubspaces B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
         (schemeBaseChangeSpace (projectiveSpaceMap n U) (CostructuredArrow.mk y.toBase)).obj) =
       ⟨_, hZc⟩ := Subtype.ext hZ
-  exact ⟨e1 ≪≫ @Abelian.cokernelKernelSubobjectIso _ _ _ _ _ _ hepi ≪≫
+  exact ⟨e1 ≪≫ @Stacks.CategoryTheory.Abelian.cokernelKernelSubobjectIso _ _ _ _ _ _ hepi ≪≫
     (yReading (projectiveSpaceFrame n U)
       (structureSheafTestScheme (CostructuredArrow.mk y.toBase))).mapIso
       (hilbertFamilyQuotientIso (projectiveSpaceMap n U)
         (isFinitePresentation_projectiveSpaceMap n U) (CostructuredArrow.mk y.toBase) y.family) ≪≫
     eqToIso (congrArg (fun Zd => (yReading (projectiveSpaceFrame n U)
       (structureSheafTestScheme (CostructuredArrow.mk y.toBase))).obj
-      (pushforwardStructureSheaf B integerBase B.contains_integerBase
+      (pushforwardStructureSheaf B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
         (schemeBaseChangeSpace (projectiveSpaceMap n U) (CostructuredArrow.mk y.toBase))
           Zd)) hZd) ≪≫
-    yReadingPushforwardStructureSheafIso (projectiveSpaceFrame n U)
+    Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.yReadingPushforwardStructureSheafIso (projectiveSpaceFrame n U)
       (structureSheafTestScheme (CostructuredArrow.mk y.toBase)) j hZc⟩
 
 /-- **The quotient a section of the model of `Hilb_{ℙⁿ_U/U}` reads as, when its family is the
 image of a closed immersion `j : R ⟶ ℙⁿ_T`, is `j_*𝒪_R`.** -/
-theorem nonempty_quotient_modelQuotient_iso {T : BigFppfOver B integerBase B.contains_integerBase}
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.nonempty_quotient_modelQuotient_iso {T : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase}
     (s : (projectiveSpaceQuotModel n U).presheaf.obj (Opposite.op T))
-    {R : BigFppfOver B integerBase B.contains_integerBase} (j : R ⟶ projectiveSite B n T)
+    {R : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase} (j : R ⟶ projectiveSite B n T)
     [IsClosedImmersion ((𝒯).map j)]
     (hZ : ((projectiveSpaceHilbertModel n U).familyEquiv T s).family.Z =
-      Subfunctor.range (yoneda.map j ≫ (spaceIso' (projectiveSpaceFrame n U)
+      Subfunctor.range (yoneda.map j ≫ (Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.spaceIso' (projectiveSpaceFrame n U)
         (CostructuredArrow.mk (ObjectProperty.homMk
           ((projectiveSpaceHilbertModel n U).familyEquiv T s).toBase))).hom.hom)) :
     Nonempty (quotient (modelQuotient n U s).val ≅
@@ -273,10 +273,10 @@ theorem nonempty_quotient_modelQuotient_iso {T : BigFppfOver B integerBase B.con
     have h := quotPairsIso_hom_app_snd (n := n) (U := U) (Opposite.op T)
       ((projectiveSpaceQuotModel n U).iso.hom.app (Opposite.op T) ⟨s⟩)
     refine h.trans ?_
-    rw [projectiveSpaceQuotModel_iso_hom_app]
+    rw [Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.projectiveSpaceQuotModel_iso_hom_app]
     rfl
   rw [hmq]
-  exact nonempty_quotient_quotKernel_iso U _ j hZ
+  exact Stacks.AlgebraicGeometry.ProjectiveHilbertModelReading.nonempty_quotient_quotKernel_iso U _ j hZ
 
 end Model
 

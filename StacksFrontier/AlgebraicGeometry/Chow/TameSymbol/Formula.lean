@@ -117,12 +117,12 @@ open Stacks.Chow
 section Basic
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] {B : Type v} [CommRing B] [Algebra A B]
-  {r : ℕ} {a : Fin r → A} (P : TameSymbolPreparation a B)
+  {r : ℕ} {a : Fin r → A} (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B)
 
 /-- **The preparation of a family of units on `A` itself**: the parameter is `1`, the exponents
 are `0` and the unit parts are the members of the family. -/
-noncomputable def ofIsUnit (a : Fin r → A) (ha : ∀ i, IsUnit (a i)) :
-    TameSymbolPreparation a A where
+noncomputable def _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.ofIsUnit (a : Fin r → A) (ha : ∀ i, IsUnit (a i)) :
+    Stacks.AlgebraicGeometry.TameSymbolPreparation a A where
   finite := Module.Finite.self A
   algebraMap_injective := fun _ _ h ↦ h
   quotient_annihilated_by_maximalIdeal_power := ⟨0, fun z _ ↦ ⟨z, rfl⟩⟩
@@ -134,7 +134,7 @@ noncomputable def ofIsUnit (a : Fin r → A) (ha : ∀ i, IsUnit (a i)) :
 
 /-- The right-hand side of the formula Stacks 0EAQ for a preparation, with the finiteness of the
 maximal spectrum and the locality of `A → B_𝔮` supplied by the preparation itself. -/
-noncomputable def value (i j : Fin r) : (ResidueField A)ˣ :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.value (i j : Fin r) : (ResidueField A)ˣ :=
   haveI := P.finite_maximalSpectrum
   letI := Fintype.ofFinite (MaximalSpectrum B)
   haveI := fun q ↦ P.isLocalHom q
@@ -144,14 +144,14 @@ variable [Fintype (MaximalSpectrum B)]
   [∀ q : MaximalSpectrum B, IsLocalHom (algebraMap A (Localization.AtPrime q.asIdeal))]
 
 /-- `TameSymbolPreparation.value` computed with any instances. -/
-theorem value_eq_symbolValue (i j : Fin r) : P.value i j = P.symbolValue i j := by
-  unfold value
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.value_eq_symbolValue (i j : Fin r) : P.value i j = P.symbolValue i j := by
+  unfold Stacks.AlgebraicGeometry.TameSymbolPreparation.value
   congr 1
   exact Subsingleton.elim _ _
 
 /-- **The formula Stacks 0EAQ on two units is `1`**: at each maximal ideal either the parameter is
 a unit, and the exponent `length(B_j / π_j B_j)` vanishes, or both exponents `e_{i, j}` vanish. -/
-theorem symbolValue_eq_one (i j : Fin r) (hi : IsUnit (a i)) (hj : IsUnit (a j)) :
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_one (i j : Fin r) (hi : IsUnit (a i)) (hj : IsUnit (a j)) :
     P.symbolValue i j = 1 := by
   refine Finset.prod_eq_one fun q _ ↦ ?_
   have h1 : factorizationValue (P.parameter q.asIdeal) (P.factorUnit q.asIdeal i)
@@ -180,7 +180,7 @@ pushforward to `A`, evaluated on two members of a family prepared over `B`, is t
 formula Stacks 0EAQ for that preparation. By transitivity of norms the pushforward from `C`
 factors through the norm pushforwards to the local rings `B_j`, and a tame symbol on `B_j` takes
 on the factorizations at `𝔪_j` the value of the factor of the formula there. -/
-theorem normPushforward_eq_symbolValue (P : TameSymbolPreparation a B)
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.normPushforward_eq_symbolValue (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B)
     {C : Type w} [CommRing C] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
     [Module.Finite B C] [Module.Finite A C]
     [Fintype (MaximalSpectrum B)]
@@ -243,8 +243,8 @@ Following the source, both are compared with the common refinement
 `C = (B ⊗_A B') / (𝔪`-power torsion`)`: for a family of tame symbols on the local rings of `C`
 (which exist by Stacks 0EAH), each of the two values is the norm pushforward of that family to
 `A`. If both members are units, both values are `1`. -/
-theorem symbolValue_eq_symbolValue (P : TameSymbolPreparation a B)
-    (P' : TameSymbolPreparation a B')
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_symbolValue (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B)
+    (P' : Stacks.AlgebraicGeometry.TameSymbolPreparation a B')
     [Fintype (MaximalSpectrum B)]
     [∀ q : MaximalSpectrum B, IsLocalHom (algebraMap A (Localization.AtPrime q.asIdeal))]
     [Fintype (MaximalSpectrum B')]
@@ -305,11 +305,11 @@ local factorizations as in Stacks 0EAG: by Stacks 0EAG itself unless both are un
 itself with parameter `1` if both are. -/
 theorem nonempty_preparedTameSymbolExtension (hdim : ringKrullDim A = 1) {a₁ a₂ : A}
     (ha₁ : IsRegular a₁) (ha₂ : IsRegular a₂) :
-    Nonempty (PreparedTameSymbolExtension ![a₁, a₂]) := by
+    Nonempty (AlgebraicGeometry.PreparedTameSymbolExtension ![a₁, a₂]) := by
   by_cases hu : ∀ i, IsUnit ((![a₁, a₂] : Fin 2 → A) i)
   · exact ⟨{ extension := CommAlgCat.of A A
-             preparation := TameSymbolPreparation.ofIsUnit ![a₁, a₂] hu }⟩
-  · obtain ⟨B, _, _, ⟨P⟩⟩ := exists_tameSymbolPreparation_of_ringKrullDim_eq_one
+             preparation := AlgebraicGeometry.TameSymbolPreparation.ofIsUnit ![a₁, a₂] hu }⟩
+  · obtain ⟨B, _, _, ⟨P⟩⟩ := AlgebraicGeometry.exists_tameSymbolPreparation_of_ringKrullDim_eq_one
       (le_refl 2) ![a₁, a₂] (fun i ↦ by fin_cases i <;> simpa) hu hdim
     exact ⟨{ extension := CommAlgCat.of A B, preparation := P }⟩
 
@@ -345,7 +345,7 @@ to the displayed product for every admissible extension A ⊆ B and every choice
 factorizations"]
 theorem tameSymbolFormula_eq (hdim : ringKrullDim A = 1) {a₁ a₂ : A}
     (ha₁ : IsRegular a₁) (ha₂ : IsRegular a₂) {B : Type v} [CommRing B] [Algebra A B]
-    (P : TameSymbolPreparation ![a₁, a₂] B) :
+    (P : AlgebraicGeometry.TameSymbolPreparation ![a₁, a₂] B) :
     tameSymbolFormula hdim a₁ a₂ ha₁ ha₂ =
       ∏ᶠ q : MaximalSpectrum B,
         haveI := P.isLocalHom q
@@ -368,8 +368,8 @@ theorem tameSymbolFormula_eq (hdim : ringKrullDim A = 1) {a₁ a₂ : A}
   let := E.preparation.finite_maximalSpectrum
   let := Fintype.ofFinite (MaximalSpectrum E.extension)
   have := fun q ↦ E.preparation.isLocalHom q
-  rw [TameSymbolPreparation.value_eq_symbolValue]
-  refine ((TameSymbolPreparation.symbolValue_eq_symbolValue _ P 0 1).trans ?_)
+  rw [AlgebraicGeometry.TameSymbolPreparation.value_eq_symbolValue]
+  refine ((AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_symbolValue _ P 0 1).trans ?_)
   refine Finset.prod_congr rfl fun q _ ↦ ?_
   rw [factorizationValue, map_pow]
   rfl

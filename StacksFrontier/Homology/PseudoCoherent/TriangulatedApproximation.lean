@@ -60,6 +60,7 @@ functor.
 * [Stacks Project, Tag 0CSH](https://stacks.math.columbia.edu/tag/0CSH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -87,7 +88,7 @@ theorem isPseudoCoherentFrom_obj₂_of_distTriang (m : ℤ)
     (h₃ : ∀ i : ℤ, m - 1 ≤ i →
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) i).obj T.obj₃)) :
     IsPseudoCoherentFrom T.obj₂ m :=
-  _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT
+  PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT
     ((pseudoCoherent_iff_all T.obj₁).1 h₁ m)
     ((isPseudoCoherentFrom_of_homology_isZero T.obj₃ (m - 1) h₃).mono (n := m) (by omega))
 
@@ -117,3 +118,4 @@ theorem isPseudoCoherent_of_forall_approximation
 end StacksDraft.PseudoCoherence
 
 end
+end Stacks

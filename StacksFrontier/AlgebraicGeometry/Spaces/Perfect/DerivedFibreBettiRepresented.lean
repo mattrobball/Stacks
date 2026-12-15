@@ -72,6 +72,7 @@ Stacks 071Q it is `ε^*ω` on the field spectrum.
 * [Stacks Project, Tag 0D1Y](https://stacks.math.columbia.edu/tag/0D1Y)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -93,12 +94,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Modules on the spectrum of a field -/
 
@@ -106,18 +108,18 @@ variable {R : CommRingCat.{u}}
 
 /-- The `R`-module structure of the global sections of an `𝒪_{Spec R}`-module is the action of
 `Γ(Spec R, 𝒪)` through `Γ(Spec R, 𝒪) ≅ R`. -/
-theorem moduleSpecΓFunctor_obj_smul (M : (Spec R).Modules) (c : R)
-    (y : (moduleSpecΓFunctor (R := R)).obj M) :
-    c • y = (show (Spec R).ringCatSheaf.obj.obj (Opposite.op ⊤) from (Scheme.ΓSpecIso R).inv c) •
-      (show (SheafOfModules.evaluation (Spec R).ringCatSheaf (Opposite.op ⊤)).obj M from y) :=
+theorem moduleSpecΓFunctor_obj_smul (M : (AlgebraicGeometry.Spec R).Modules) (c : R)
+    (y : (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj M) :
+    c • y = (show (AlgebraicGeometry.Spec R).ringCatSheaf.obj.obj (Opposite.op ⊤) from (AlgebraicGeometry.Scheme.ΓSpecIso R).inv c) •
+      (show (_root_.SheafOfModules.evaluation (AlgebraicGeometry.Spec R).ringCatSheaf (Opposite.op ⊤)).obj M from y) :=
   rfl
 
 /-- **Every module on the spectrum of a field is quasi-coherent**: it is the sheaf associated to
 its module of global sections (`AlgebraicGeometry.SpecField.isIso_fromTildeΓ`). -/
-theorem SpecField.isQuasicoherent (hR : IsField R) (M : (Spec R).Modules) : M.IsQuasicoherent :=
-  (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).prop_of_iso
+theorem SpecField.isQuasicoherent (hR : IsField R) (M : (AlgebraicGeometry.Spec R).Modules) : M.IsQuasicoherent :=
+  (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf).prop_of_iso
     (@asIso _ _ _ _ M.fromTildeΓ (SpecField.isIso_fromTildeΓ hR M))
-    (inferInstance : (tilde ((modulesSpecToSheaf.obj M).presheaf.obj (.op ⊤))).IsQuasicoherent)
+    (inferInstance : (AlgebraicGeometry.tilde ((AlgebraicGeometry.modulesSpecToSheaf.obj M).presheaf.obj (.op ⊤))).IsQuasicoherent)
 
 namespace DerivedFibreBetti
 
@@ -129,36 +131,36 @@ attribute [local instance 10000] HasDerivedCategory.standard
 `r : Spec(K) ⟶ X` from the spectrum of a field, with image `x` of the closed point, the
 dimension over `K` of `H^i(Lr^*E)` is the dimension over `κ(x)` of `H^i(E ⊗^𝐋 κ(x))`: `r` factors
 through `Spec κ(x)` and extension of the field does not change dimensions. -/
-theorem finrank_derivedPullback_specField {X : Scheme.{u}} {K : Type u} [Field K]
-    (r : Spec (.of K) ⟶ X) (E : DerivedCategory X.Modules) (i : ℤ) :
-    Module.finrank K ((moduleSpecΓFunctor (R := .of K)).obj
-        ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules i).obj
+theorem finrank_derivedPullback_specField {X : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K]
+    (r : AlgebraicGeometry.Spec (.of K) ⟶ X) (E : DerivedCategory X.Modules) (i : ℤ) :
+    Module.finrank K ((AlgebraicGeometry.moduleSpecΓFunctor (R := .of K)).obj
+        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of K)).Modules i).obj
           ((derivedPullback r.toLRSHom.toShHom).obj E))) =
       Module.finrank (X.residueField (r (IsLocalRing.closedPoint K)))
-        ((moduleSpecΓFunctor (R := X.residueField (r (IsLocalRing.closedPoint K)))).obj
+        ((AlgebraicGeometry.moduleSpecΓFunctor (R := X.residueField (r (IsLocalRing.closedPoint K)))).obj
           ((DerivedCategory.homologyFunctor
-              (Spec (X.residueField (r (IsLocalRing.closedPoint K)))).Modules i).obj
+              (AlgebraicGeometry.Spec (X.residueField (r (IsLocalRing.closedPoint K)))).Modules i).obj
             ((derivedPullback
               (X.fromSpecResidueField (r (IsLocalRing.closedPoint K))).toLRSHom.toShHom).obj
                 E))) := by
   set x := r (IsLocalRing.closedPoint K)
-  let φ : X.residueField x ⟶ CommRingCat.of K := X.descResidueField (Scheme.stalkClosedPointTo r)
-  have hfac : Spec.map φ ≫ X.fromSpecResidueField x = r :=
-    Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K X r
-  have hsh : (Spec.map φ).toLRSHom.toShHom ≫ (X.fromSpecResidueField x).toLRSHom.toShHom =
+  let φ : X.residueField x ⟶ CommRingCat.of K := X.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo r)
+  have hfac : AlgebraicGeometry.Spec.map φ ≫ X.fromSpecResidueField x = r :=
+    AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K X r
+  have hsh : (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom ≫ (X.fromSpecResidueField x).toLRSHom.toShHom =
       r.toLRSHom.toShHom := by
-    simpa only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom] using
-      congrArg (fun k : Spec (.of K) ⟶ X => k.toLRSHom.toShHom) hfac
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom] using
+      congrArg (fun k : AlgebraicGeometry.Spec (.of K) ⟶ X => k.toLRSHom.toShHom) hfac
   have := SpecField.hasLeftDerivedFunctor_pullbackOnHomotopy_SpecMap
     (Field.toIsField (X.residueField x)) (Field.toIsField K) φ
   let e : (derivedPullback r.toLRSHom.toShHom).obj E ≅
-      (derivedPullback (Spec.map φ).toLRSHom.toShHom).obj
+      (derivedPullback (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom).obj
         ((derivedPullback (X.fromSpecResidueField x).toLRSHom.toShHom).obj E) :=
     (eqToIso (congrArg (fun k => (derivedPullback.{u, u + 1, u + 1} k).obj E) hsh)).symm ≪≫
       ((Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
-        (Spec.map φ).toLRSHom.toShHom (X.fromSpecResidueField x).toLRSHom.toShHom).app E).symm
-  refine (((moduleSpecΓFunctor (R := .of K)).mapIso
-    ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules i).mapIso
+        (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom (X.fromSpecResidueField x).toLRSHom.toShHom).app E).symm
+  refine (((AlgebraicGeometry.moduleSpecΓFunctor (R := .of K)).mapIso
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of K)).Modules i).mapIso
       e)).toLinearEquiv.finrank_eq).trans ?_
   exact SpecField.finrank_derivedPullback (Field.toIsField _) (Field.toIsField K) φ _ i
 
@@ -166,7 +168,7 @@ end DerivedFibreBetti
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- The standard model of the derived category is forced by
 `AlgebraicGeometry.Space.smallEtaleDerivedModulePullback`. -/
@@ -184,27 +186,27 @@ quasi-coherent `𝒪_T`-module `G`: the identity chart of `h_T` corresponds to t
 in the small étale site of `T`, over which the sections of the associated module are
 `Γ(T, id^*G)` (Stacks 03FH (1), `AlgebraicGeometry.SmallEtale.associatedModuleIsoOfSections`). -/
 def representedAssociatedModuleIdChartAddEquiv :
-    ((SheafOfModules.evaluation (ringedToposStructureRingSheaf B S hS (schemeSpace T))
+    ((_root_.SheafOfModules.evaluation (ringedToposStructureRingSheaf B S hS (schemeSpace T))
       (Opposite.op (idChart B S hS T))).obj
       ((representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)).obj G)) ≃+
-      ((SheafOfModules.evaluation _ (Opposite.op ⊤)).obj G) :=
+      ((_root_.SheafOfModules.evaluation _ (Opposite.op ⊤)).obj G) :=
   let X := (BigFppfOver.toScheme B S hS).obj T
   let W := (representedSmallEtaleEquivalence B S hS T).functor.obj (idChart B S hS T)
-  let e₁ := ((SheafOfModules.evaluation _ (Opposite.op W)).mapIso
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleIsoOfSections (associatedBigEtaleSite B)
+  let e₁ := ((_root_.SheafOfModules.evaluation _ (Opposite.op W)).mapIso
+    (SmallEtale.associatedModuleIsoOfSections (associatedBigEtaleSite B)
       X T.left.property G)).toLinearEquiv
-  let TX := Opposite.op ((_root_.AlgebraicGeometry.SmallEtale.toOver (associatedBigEtaleSite B)
+  let TX := Opposite.op ((AlgebraicGeometry.SmallEtale.toOver (associatedBigEtaleSite B)
         X T.left.property).obj W)
   let e₂ := ((quasiCoherentPresheaf _ G).objIso TX).addCommGroupIsoToAddEquiv
-  let e₃ := ((SheafOfModules.evaluation _ (Opposite.op (⊤ : X.Opens))).mapIso
-    ((Scheme.Modules.pullbackId X).app G)).toLinearEquiv
+  let e₃ := ((_root_.SheafOfModules.evaluation _ (Opposite.op (⊤ : X.Opens))).mapIso
+    ((AlgebraicGeometry.Scheme.Modules.pullbackId X).app G)).toLinearEquiv
   e₁.toAddEquiv.trans (e₂.trans e₃.toAddEquiv)
 
 /-- The identification `AlgebraicGeometry.Space.representedAssociatedModuleIdChartAddEquiv` is
 `Γ(T, 𝒪_T)`-linear. -/
 theorem representedAssociatedModuleIdChartAddEquiv_smul
     (r : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
-    (a : (SheafOfModules.evaluation (ringedToposStructureRingSheaf B S hS (schemeSpace T))
+    (a : (_root_.SheafOfModules.evaluation (ringedToposStructureRingSheaf B S hS (schemeSpace T))
       (Opposite.op (idChart B S hS T))).obj
       ((representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)).obj G)) :
     representedAssociatedModuleIdChartAddEquiv B S hS T G
@@ -214,14 +216,14 @@ theorem representedAssociatedModuleIdChartAddEquiv_smul
         representedAssociatedModuleIdChartAddEquiv B S hS T G a := by
   let X := (BigFppfOver.toScheme B S hS).obj T
   let W := (representedSmallEtaleEquivalence B S hS T).functor.obj (idChart B S hS T)
-  let e₁ := ((SheafOfModules.evaluation _ (Opposite.op W)).mapIso
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleIsoOfSections (associatedBigEtaleSite B)
+  let e₁ := ((_root_.SheafOfModules.evaluation _ (Opposite.op W)).mapIso
+    (SmallEtale.associatedModuleIsoOfSections (associatedBigEtaleSite B)
       X T.left.property G)).toLinearEquiv
-  let TX := Opposite.op ((_root_.AlgebraicGeometry.SmallEtale.toOver (associatedBigEtaleSite B)
+  let TX := Opposite.op ((AlgebraicGeometry.SmallEtale.toOver (associatedBigEtaleSite B)
         X T.left.property).obj W)
   let e₂ := ((quasiCoherentPresheaf _ G).objIso TX).addCommGroupIsoToAddEquiv
-  let e₃ := ((SheafOfModules.evaluation _ (Opposite.op (⊤ : X.Opens))).mapIso
-    ((Scheme.Modules.pullbackId X).app G)).toLinearEquiv
+  let e₃ := ((_root_.SheafOfModules.evaluation _ (Opposite.op (⊤ : X.Opens))).mapIso
+    ((AlgebraicGeometry.Scheme.Modules.pullbackId X).app G)).toLinearEquiv
   exact (congrArg (fun x => e₃ (e₂ x)) (e₁.map_smul r a)).trans
     ((congrArg e₃ ((e₂.linearEquiv Γ(TX.unop.left, ⊤)).map_smul r (e₁ a))).trans
       (e₃.map_smul r (e₂ (e₁ a))))
@@ -277,7 +279,7 @@ theorem nonempty_derivedPullback_representedDerivedAssociatedModule_iso
       (fun C => Nonempty (DerivedCategory.Q.obj C ≅ DerivedCategory.Q.obj
       (((modulePullback B S hS (representedSpaceMap B S hS g)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj M)))).2 ⟨Iso.refl _⟩
-  let G := ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).mapHomologicalComplex
+  let G := ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj K
   let e₃ := representedAssociatedModulePullbackComplexIso B S hS g K
   let e₄ : G ≅ (((RingedSpaceModuleAdjunction.modulePullback
@@ -308,12 +310,12 @@ theorem derivedFibreBettiAt_representedDerivedAssociatedModule_eq_finrank (T : B
     (ω : DerivedCategory ((BigFppfOver.toScheme B S hS).obj T).Modules) (n : ℤ)
     (p : FieldValuedPoint B S hS (schemeSpace T).obj) :
     derivedFibreBettiAt (schemeSpace T) ((representedDerivedAssociatedModule B S hS T).obj ω) n p =
-      Module.finrank p.carrier ((moduleSpecΓFunctor (R := .of p.carrier)).obj
-        ((DerivedCategory.homologyFunctor (Spec (.of p.carrier)).Modules n).obj
+      Module.finrank p.carrier ((AlgebraicGeometry.moduleSpecΓFunctor (R := .of p.carrier)).obj
+        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of p.carrier)).Modules n).obj
           ((derivedPullback
             ((BigFppfOver.toScheme B S hS).map p.value).toLRSHom.toShHom).obj ω))) := by
   let T' := p.siteObject
-  let G := (DerivedCategory.homologyFunctor (Spec (.of p.carrier)).Modules n).obj
+  let G := (DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of p.carrier)).Modules n).obj
     ((derivedPullback ((BigFppfOver.toScheme B S hS).map p.value).toLRSHom.toShHom).obj ω)
   have : G.IsQuasicoherent := SpecField.isQuasicoherent (Field.toIsField p.carrier) G
   obtain ⟨I1⟩ := nonempty_derivedPullback_representedDerivedAssociatedModule_iso B S hS p.value ω
@@ -321,22 +323,22 @@ theorem derivedFibreBettiAt_representedDerivedAssociatedModule_eq_finrank (T : B
     (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
       (representedAssociatedModule B S hS T' (isAlgebraicSpace_yoneda B S hS T')) n).app
         ((derivedPullback ((BigFppfOver.toScheme B S hS).map p.value).toLRSHom.toShHom).obj ω)
-  let e₁' := ((SheafOfModules.evaluation (ringedToposStructureRingSheaf B S hS (schemeSpace T'))
+  let e₁' := ((_root_.SheafOfModules.evaluation (ringedToposStructureRingSheaf B S hS (schemeSpace T'))
     (Opposite.op (idChart B S hS T'))).mapIso I2).toLinearEquiv
   let e₂' := representedAssociatedModuleIdChartAddEquiv B S hS T' G
   let E : (ModuleCat.restrictScalars p.fieldToSections.hom).obj
-      ((SheafOfModules.evaluation (ringedToposStructureRingSheaf B S hS (schemeSpace T'))
+      ((_root_.SheafOfModules.evaluation (ringedToposStructureRingSheaf B S hS (schemeSpace T'))
         (Opposite.op (idChart B S hS T'))).obj
         ((DerivedCategory.homologyFunctor
           (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS (schemeSpace T'))) n).obj
           ((smallEtaleDerivedModulePullback B S hS p.toSpace).obj
             ((representedDerivedAssociatedModule B S hS T).obj ω)))) ≃ₗ[p.carrier]
-      (moduleSpecΓFunctor (R := .of p.carrier)).obj G :=
+      (AlgebraicGeometry.moduleSpecΓFunctor (R := .of p.carrier)).obj G :=
     { toAddEquiv := e₁'.toAddEquiv.trans e₂'
       map_smul' := fun c a =>
-        ((congrArg e₂' (e₁'.map_smul ((Scheme.ΓSpecIso (.of p.carrier)).inv c) a)).trans
+        ((congrArg e₂' (e₁'.map_smul ((AlgebraicGeometry.Scheme.ΓSpecIso (.of p.carrier)).inv c) a)).trans
           (representedAssociatedModuleIdChartAddEquiv_smul B S hS T' G
-            ((Scheme.ΓSpecIso (.of p.carrier)).inv c) (e₁' a))).trans
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (.of p.carrier)).inv c) (e₁' a))).trans
           (moduleSpecΓFunctor_obj_smul G c (e₂' (e₁' a))).symm }
   exact E.finrank_eq
 
@@ -350,10 +352,10 @@ theorem derivedFibreBettiAt_representedDerivedAssociatedModule (T : BigFppfOver 
     (p : FieldValuedPoint B S hS (schemeSpace T).obj) :
     derivedFibreBettiAt (schemeSpace T) ((representedDerivedAssociatedModule B S hS T).obj ω) n p =
       Module.finrank (((BigFppfOver.toScheme B S hS).obj T).residueField (schemePoint B S hS T p))
-        ((moduleSpecΓFunctor
+        ((AlgebraicGeometry.moduleSpecΓFunctor
           (R := ((BigFppfOver.toScheme B S hS).obj T).residueField (schemePoint B S hS T p))).obj
           ((DerivedCategory.homologyFunctor
-              (Spec (((BigFppfOver.toScheme B S hS).obj T).residueField
+              (AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj T).residueField
                 (schemePoint B S hS T p))).Modules n).obj
             ((derivedPullback (((BigFppfOver.toScheme B S hS).obj T).fromSpecResidueField
               (schemePoint B S hS T p)).toLRSHom.toShHom).obj ω))) :=
@@ -435,7 +437,7 @@ theorem derivedFibreBettiAt_eq_of_dominates
   have hL := derivedQuasicoherent_smallEtaleDerivedModulePullback B S hS p.toSpace K hK
   obtain ⟨ω, -, ⟨e⟩⟩ := exists_representedDerivedAssociatedModule_iso B S hS V _ hL
   have hV : Subsingleton ((BigFppfOver.toScheme B S hS).obj V) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   have key : ∀ (q' : FieldValuedPoint B S hS Y.obj) (f : q'.siteObject ⟶ V)
       (hf : Y.obj.map f.op p.value = q'.value), derivedFibreBettiAt Y K n q' =
         derivedFibreBettiAt (schemeSpace V)
@@ -509,3 +511,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

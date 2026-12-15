@@ -17,11 +17,13 @@ ring `k[t] ≅ k[t]`, and `K` is an algebraic closure of `k[t]`, so the automorp
 * `IsAlgClosed.exists_algEquiv_apply_eq_add_one`: the automorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open MvPolynomial
 
 namespace IsAlgClosed
+open scoped _root_.IsAlgClosed
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
@@ -64,3 +66,4 @@ theorem exists_algEquiv_apply_eq_add_one [IsAlgClosed K] {μ : K} (hμ : Transce
 end IsAlgClosed
 
 end
+end Stacks

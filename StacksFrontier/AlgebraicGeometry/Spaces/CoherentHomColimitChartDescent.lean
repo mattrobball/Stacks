@@ -106,8 +106,8 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-! ### A surjective chart covers the final object, indexed by `Unit` -/
 
@@ -118,27 +118,27 @@ one-element family indexed by `Unit`.
 family indexed by `PUnit.{u + 2}`, and the sieve a constant family with nonempty index generates
 does not depend on that index; the one-chart gluing
 `AlgebraicGeometry.Space.existsUnique_hom_of_single_chart_prod` asks for `Unit`. -/
-theorem coversTop_singleton_of_isSurjective (W : SmallEtale B S hS X.obj)
-    (hW : IsSurjective B S hS W.obj.hom) :
-    (SmallEtale.topology B S hS X.obj).CoversTop (fun _ : Unit => W) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.coversTop_singleton_of_isSurjective (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (hW : Stacks.AlgebraicGeometry.Space.IsSurjective B S hS W.obj.hom) :
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).CoversTop (fun _ : Unit => W) := by
   intro Z
-  refine (SmallEtale.topology B S hS X.obj).superset_covering ?_
-    (SmallEtale.coversTop_of_isSurjective B S hS X.obj X.property W hW Z)
+  refine (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).superset_covering ?_
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.coversTop_of_isSurjective B S hS X.obj X.property W hW Z)
   intro Y f hf
   obtain ⟨i, hi⟩ := hf
   exact ⟨(), hi⟩
 
 /-! ### The charts of the open complement lying over a chart of `X` -/
 
-variable (I : IdealSheaves B S hS X.obj X.property)
+variable (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property)
 
 /-- **The sieve on a chart of `U = X ∖ V(ℐ)` of the arrows whose source lies over a given chart
 `W` of `X`.**  Membership does not depend on the arrow, only on its source; it is downward closed
 because a morphism of charts of `U` postcomposes to one of charts of `X`. -/
-def overChartSieve (W : SmallEtale B S hS X.obj)
-    (P : SmallEtale B S hS (idealComplement B S hS X I).obj) : Sieve P where
-  arrows Q _ := Nonempty (pc B S hS X I Q ⟶ W)
-  downward_closed := fun hf g => hf.elim fun t => ⟨pcMap B S hS X I g ≫ t⟩
+def _root_.Stacks.AlgebraicGeometry.Space.overChartSieve (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (P : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS X I).obj) : Sieve P where
+  arrows Q _ := Nonempty (Stacks.AlgebraicGeometry.Space.pc B S hS X I Q ⟶ W)
+  downward_closed := fun hf g => hf.elim fun t => ⟨Stacks.AlgebraicGeometry.Space.pcMap B S hS X I g ≫ t⟩
 
 /-- **The charts of `U = X ∖ V(ℐ)` lying over a surjective chart `W` of `X` cover every chart of
 `U`.**
@@ -150,32 +150,32 @@ morphism to `W`; that chart lies over `U` because the chart it maps to does
 (`AlgebraicGeometry.Space.exists_pc_eq_of_over`), and the morphism of charts of `X` is the
 postcomposition of a morphism of charts of `U` (`AlgebraicGeometry.Space.exists_pcMap_eq`), whose
 underlying scheme morphism is the same. -/
-theorem overChartSieve_mem_topology (W : SmallEtale B S hS X.obj)
-    (hW : IsSurjective B S hS W.obj.hom)
-    (P : SmallEtale B S hS (idealComplement B S hS X I).obj) :
-    overChartSieve B S hS X I W P ∈
-      SmallEtale.topology B S hS (idealComplement B S hS X I).obj P := by
-  rw [SmallEtale.mem_topology_iff_exists_mem_range]
+theorem _root_.Stacks.AlgebraicGeometry.Space.overChartSieve_mem_topology (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (hW : Stacks.AlgebraicGeometry.Space.IsSurjective B S hS W.obj.hom)
+    (P : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS X I).obj) :
+    Stacks.AlgebraicGeometry.Space.overChartSieve B S hS X I W P ∈
+      Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS X I).obj P := by
+  rw [Stacks.AlgebraicGeometry.Space.SmallEtale.mem_topology_iff_exists_mem_range]
   intro x
-  obtain ⟨T, g, hg, hx⟩ := (SmallEtale.mem_topology_iff_exists_mem_range B S hS X.obj
-      (Sieve.ofObjects (fun _ : PUnit.{u + 2} => W) (pc B S hS X I P))).1
-    (SmallEtale.coversTop_of_isSurjective B S hS X.obj X.property W hW (pc B S hS X I P)) x
-  obtain ⟨Q, rfl⟩ := exists_pc_eq_of_over B S hS X I g
-  obtain ⟨l, hl⟩ := exists_pcMap_eq B S hS X I g
+  obtain ⟨T, g, hg, hx⟩ := (Stacks.AlgebraicGeometry.Space.SmallEtale.mem_topology_iff_exists_mem_range B S hS X.obj
+      (Sieve.ofObjects (fun _ : PUnit.{u + 2} => W) (Stacks.AlgebraicGeometry.Space.pc B S hS X I P))).1
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.coversTop_of_isSurjective B S hS X.obj X.property W hW (Stacks.AlgebraicGeometry.Space.pc B S hS X I P)) x
+  obtain ⟨Q, rfl⟩ := Stacks.AlgebraicGeometry.Space.exists_pc_eq_of_over B S hS X I g
+  obtain ⟨l, hl⟩ := Stacks.AlgebraicGeometry.Space.exists_pcMap_eq B S hS X I g
   refine ⟨Q, l, hg.elim fun _ ht => ht, ?_⟩
-  exact (congrArg (fun m : pc B S hS X I Q ⟶ pc B S hS X I P =>
-    Set.range ((BigFppfOver.toScheme B S hS).map
-      ((SmallEtale.toOver B S hS X.obj).map m))) hl).ge hx
+  exact (congrArg (fun m : Stacks.AlgebraicGeometry.Space.pc B S hS X I Q ⟶ Stacks.AlgebraicGeometry.Space.pc B S hS X I P =>
+    Set.range ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).map m))) hl).ge hx
 
 /-! ### The extension is the transport of `θ` over the charts lying over `W` -/
 
-variable (hIc : IsCartesianOnAffineCharts I.toSheafOfModules)
-    (G F : Modules.{u, u} B S hS X.obj X.property)
-    (θ : (restrictToIdealComplement B S hS X I).obj G ⟶
-      (restrictToIdealComplement B S hS X I).obj F)
-    (hZt : B.Contains (⊤_ Scheme.{u})) (hNo : IsNoetherian B S hS hZt X.obj)
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite) (hFq : F.IsQuasicoherentOnSite)
-    (hG : IsCoherent B S hS X.obj X.property G)
+variable (hIc : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts I.toSheafOfModules)
+    (G F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (θ : (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj G ⟶
+      (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj F)
+    (hZt : B.Contains (⊤_ Scheme.{u})) (hNo : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZt X.obj)
+    (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (hFq : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
+    (hG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property G)
 
 include hIc hZt hNo hIq hFq hG
 
@@ -188,29 +188,29 @@ morphism over the source of `h`; the hypothesis replaces it by the component of 
 transport there, and the component determination
 `AlgebraicGeometry.Space.chartAlphaSheaf_val_app_eq_homOnChart_of_homRestrict` evaluates that to
 the transport of `θ`. -/
-theorem val_app_eq_homOnChart_of_restrFun_map_eq (W : SmallEtale B S hS X.obj) (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.val_app_eq_homOnChart_of_restrFun_map_eq (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (n : ℕ)
     (φ : Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
-        (idealSheafDataOfChart B S hS X I hIc W) n (chartPush B S hS X G W) ⟶
-      chartPush B S hS X F W)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc W) n (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G W) ⟶
+      Stacks.AlgebraicGeometry.Space.chartPush B S hS X F W)
     (hφ : Stacks.AlgebraicGeometry.IdealPowerColimit.homRestrict
-        (idealSheafDataOfChart B S hS X I hIc W)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc W)
         (Stacks.AlgebraicGeometry.IdealPowerColimit.disjoint_supportCompl_support
-          (idealSheafDataOfChart B S hS X I hIc W)) φ =
-      chartThetaOver B S hS X I hIc G F θ W)
-    (Ψ : idealPowModule I n G ⟶ F)
-    (hΨ : (restrFun (smallEtaleStructurePresheaf B S hS X.obj X.property) W).map Ψ.val =
-      (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG W n φ).val)
-    {P : SmallEtale B S hS (idealComplement B S hS X I).obj} (h : pc B S hS X I P ⟶ W)
-    (z : (idealPowModule I n G).val.obj (op (pc B S hS X I P))) :
-    (Ψ.val.app (op (pc B S hS X I P))).hom z =
-      (homOnChart B S hS X I G F θ (rfl : pc B S hS X I P = pc B S hS X I P)).hom
-        (((idealPowModuleι I n G).val.app (op (pc B S hS X I P))).hom z) :=
+          (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc W)) φ =
+      Stacks.AlgebraicGeometry.Space.chartThetaOver B S hS X I hIc G F θ W)
+    (Ψ : Stacks.AlgebraicGeometry.Space.idealPowModule I n G ⟶ F)
+    (hΨ : (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property) W).map Ψ.val =
+      (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG W n φ).val)
+    {P : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS X I).obj} (h : Stacks.AlgebraicGeometry.Space.pc B S hS X I P ⟶ W)
+    (z : (Stacks.AlgebraicGeometry.Space.idealPowModule I n G).val.obj (op (Stacks.AlgebraicGeometry.Space.pc B S hS X I P))) :
+    (Ψ.val.app (op (Stacks.AlgebraicGeometry.Space.pc B S hS X I P))).hom z =
+      (Stacks.AlgebraicGeometry.Space.homOnChart B S hS X I G F θ (rfl : Stacks.AlgebraicGeometry.Space.pc B S hS X I P = Stacks.AlgebraicGeometry.Space.pc B S hS X I P)).hom
+        (((Stacks.AlgebraicGeometry.Space.idealPowModuleι I n G).val.app (op (Stacks.AlgebraicGeometry.Space.pc B S hS X I P))).hom z) :=
   (congrArg
-        (fun m : (restrFun (smallEtaleStructurePresheaf B S hS X.obj X.property) W).obj
-              (idealPowModule I n G).val ⟶
-            (restrFun (smallEtaleStructurePresheaf B S hS X.obj X.property) W).obj F.val =>
+        (fun m : (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property) W).obj
+              (Stacks.AlgebraicGeometry.Space.idealPowModule I n G).val ⟶
+            (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property) W).obj F.val =>
           (m.app (op (Over.mk h))).hom z) hΨ).trans
-    (chartAlphaSheaf_val_app_eq_homOnChart_of_homRestrict B S hS X I hIc G F θ hZt hNo hIq hFq
+    (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf_val_app_eq_homOnChart_of_homRestrict B S hS X I hIc G F θ hZt hNo hIq hFq
       hG W n φ hφ rfl h z)
 
 /-- **The restriction to `U = X ∖ V(ℐ)` of a morphism `ℐⁿ𝒢 ⟶ ℱ` whose restriction to the slice at
@@ -220,35 +220,35 @@ agrees with the forward map of `(ℐⁿ𝒢)|_U ≅ 𝒢|_U` followed by `θ`.
 Over a chart of `U` admitting a morphism to `W` this is
 `AlgebraicGeometry.Space.val_app_eq_homOnChart_of_restrFun_map_eq`, and such charts cover every
 chart of `U` because `W` is surjective; `ℱ|_U` is separated. -/
-theorem map_eq_idealPowRestrictIso_hom_comp (W : SmallEtale B S hS X.obj)
-    (hW : IsSurjective B S hS W.obj.hom) (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.map_eq_idealPowRestrictIso_hom_comp (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (hW : Stacks.AlgebraicGeometry.Space.IsSurjective B S hS W.obj.hom) (n : ℕ)
     (φ : Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
-        (idealSheafDataOfChart B S hS X I hIc W) n (chartPush B S hS X G W) ⟶
-      chartPush B S hS X F W)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc W) n (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G W) ⟶
+      Stacks.AlgebraicGeometry.Space.chartPush B S hS X F W)
     (hφ : Stacks.AlgebraicGeometry.IdealPowerColimit.homRestrict
-        (idealSheafDataOfChart B S hS X I hIc W)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc W)
         (Stacks.AlgebraicGeometry.IdealPowerColimit.disjoint_supportCompl_support
-          (idealSheafDataOfChart B S hS X I hIc W)) φ =
-      chartThetaOver B S hS X I hIc G F θ W)
-    (Ψ : idealPowModule I n G ⟶ F)
-    (hΨ : (restrFun (smallEtaleStructurePresheaf B S hS X.obj X.property) W).map Ψ.val =
-      (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG W n φ).val) :
-    (restrictToIdealComplement B S hS X I).map Ψ =
-      (idealPowRestrictIso B S hS X I n G).hom ≫ θ := by
+          (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc W)) φ =
+      Stacks.AlgebraicGeometry.Space.chartThetaOver B S hS X I hIc G F θ W)
+    (Ψ : Stacks.AlgebraicGeometry.Space.idealPowModule I n G ⟶ F)
+    (hΨ : (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property) W).map Ψ.val =
+      (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG W n φ).val) :
+    (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).map Ψ =
+      (Stacks.AlgebraicGeometry.Space.idealPowRestrictIso B S hS X I n G).hom ≫ θ := by
   refine Stacks.SheafOfModules.hom_ext_val_app_apply fun Z z => ?_
   refine Stacks.SheafOfModules.val_app_eq_of_isSeparated _ _ z
-    (overChartSieve_mem_topology B S hS X I W hW Z.unop) fun Y f hf => ?_
+    (Stacks.AlgebraicGeometry.Space.overChartSieve_mem_topology B S hS X I W hW Z.unop) fun Y f hf => ?_
   obtain ⟨t⟩ := hf
-  refine Eq.trans (val_app_eq_homOnChart_of_restrFun_map_eq B S hS X I hIc G F θ hZt hNo hIq hFq
+  refine Eq.trans (Stacks.AlgebraicGeometry.Space.val_app_eq_homOnChart_of_restrFun_map_eq B S hS X I hIc G F θ hZt hNo hIq hFq
     hG W n φ hφ Ψ hΨ t _) ?_
   refine Eq.trans (congrArg
-    (fun m : G.val.obj (op (pc B S hS X I Y)) ⟶ F.val.obj (op (pc B S hS X I Y)) =>
-      m.hom (((idealPowModuleι I n G).val.app (op (pc B S hS X I Y))).hom
-        (((restrictToIdealComplement B S hS X I).obj
-          (idealPowModule I n G)).val.map f.op z)))
-    (homOnChart_rfl B S hS X I G F θ Y)) ?_
+    (fun m : G.val.obj (op (Stacks.AlgebraicGeometry.Space.pc B S hS X I Y)) ⟶ F.val.obj (op (Stacks.AlgebraicGeometry.Space.pc B S hS X I Y)) =>
+      m.hom (((Stacks.AlgebraicGeometry.Space.idealPowModuleι I n G).val.app (op (Stacks.AlgebraicGeometry.Space.pc B S hS X I Y))).hom
+        (((Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj
+          (Stacks.AlgebraicGeometry.Space.idealPowModule I n G)).val.map f.op z)))
+    (Stacks.AlgebraicGeometry.Space.homOnChart_rfl B S hS X I G F θ Y)) ?_
   exact (Stacks.SheafOfModules.comp_val_app_hom_apply
-    (idealPowRestrictIso B S hS X I n G).hom θ (op Y) _).symm
+    (Stacks.AlgebraicGeometry.Space.idealPowRestrictIso B S hS X I n G).hom θ (op Y) _).symm
 
 /-! ### Surjectivity -/
 
@@ -259,32 +259,32 @@ The chart carries the first display of [Stacks, Tag 01YB], the exponent is raise
 relocalizations of the chart transport to the kernel pair agree, the one-chart gluing extends the
 chart transport to a morphism `ℐⁿ𝒢 ⟶ ℱ`, and that morphism restricts to `θ` by
 `AlgebraicGeometry.Space.map_eq_idealPowRestrictIso_hom_comp`. -/
-theorem exists_homRestrict_eq_of_chart (W : SmallEtale B S hS X.obj)
-    (hW : IsSurjective B S hS W.obj.hom)
-    (hWno : _root_.AlgebraicGeometry.IsNoetherian (chartScheme W))
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_homRestrict_eq_of_chart (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (hW : Stacks.AlgebraicGeometry.Space.IsSurjective B S hS W.obj.hom)
+    (hWno : _root_.AlgebraicGeometry.IsNoetherian (Stacks.AlgebraicGeometry.Space.chartScheme W))
     (hWPno : _root_.AlgebraicGeometry.IsNoetherian
-      (chartScheme (W ⨯ W : SmallEtale B S hS X.obj))) :
-    ∃ (n : ℕ) (Ψ : idealPowModule I n G ⟶ F), homRestrict B S hS X I Ψ = θ := by
-  obtain ⟨k, φ, hφ⟩ := exists_homRestrict_eq_chartThetaOver B S hS X I hIc G F θ hFq hG W hWno
-  obtain ⟨n, φ', hφ', hpq⟩ := exists_homRestr_prod_eq B S hS X I hIc G F hZt hNo hIq hFq hG W θ
+      (Stacks.AlgebraicGeometry.Space.chartScheme (W ⨯ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj))) :
+    ∃ (n : ℕ) (Ψ : Stacks.AlgebraicGeometry.Space.idealPowModule I n G ⟶ F), Stacks.AlgebraicGeometry.Space.homRestrict B S hS X I Ψ = θ := by
+  obtain ⟨k, φ, hφ⟩ := Stacks.AlgebraicGeometry.Space.exists_homRestrict_eq_chartThetaOver B S hS X I hIc G F θ hFq hG W hWno
+  obtain ⟨n, φ', hφ', hpq⟩ := Stacks.AlgebraicGeometry.Space.exists_homRestr_prod_eq B S hS X I hIc G F hZt hNo hIq hFq hG W θ
     hWPno k φ hφ
-  obtain ⟨Φ, hΦ, -⟩ := existsUnique_hom_of_single_chart_prod B S hS X.obj X.property
-    (idealPowModule I n G).val F.val F.isSheaf W
-    (coversTop_singleton_of_isSurjective B S hS X W hW)
-    (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG W n φ').val hpq
-  obtain ⟨Ψ, hΨval⟩ : ∃ Ψ : idealPowModule I n G ⟶ F, Ψ.val = Φ := ⟨⟨Φ⟩, rfl⟩
-  have hΨ : (restrFun (smallEtaleStructurePresheaf B S hS X.obj X.property) W).map Ψ.val =
-      (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG W n φ').val :=
-    (congrArg (fun m : (idealPowModule I n G).val ⟶ F.val =>
-      (restrFun (smallEtaleStructurePresheaf B S hS X.obj X.property) W).map m) hΨval).trans hΦ
+  obtain ⟨Φ, hΦ, -⟩ := Stacks.AlgebraicGeometry.Space.existsUnique_hom_of_single_chart_prod B S hS X.obj X.property
+    (Stacks.AlgebraicGeometry.Space.idealPowModule I n G).val F.val F.isSheaf W
+    (Stacks.AlgebraicGeometry.Space.coversTop_singleton_of_isSurjective B S hS X W hW)
+    (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG W n φ').val hpq
+  obtain ⟨Ψ, hΨval⟩ : ∃ Ψ : Stacks.AlgebraicGeometry.Space.idealPowModule I n G ⟶ F, Ψ.val = Φ := ⟨⟨Φ⟩, rfl⟩
+  have hΨ : (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property) W).map Ψ.val =
+      (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG W n φ').val :=
+    (congrArg (fun m : (Stacks.AlgebraicGeometry.Space.idealPowModule I n G).val ⟶ F.val =>
+      (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property) W).map m) hΨval).trans hΦ
   refine ⟨n, Ψ, ?_⟩
   refine Eq.trans (congrArg
-    (fun m : (restrictToIdealComplement B S hS X I).obj (idealPowModule I n G) ⟶
-        (restrictToIdealComplement B S hS X I).obj F =>
-      (idealPowRestrictIso B S hS X I n G).inv ≫ m)
-    (map_eq_idealPowRestrictIso_hom_comp B S hS X I hIc G F θ hZt hNo hIq hFq hG W hW n φ' hφ'
+    (fun m : (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj (Stacks.AlgebraicGeometry.Space.idealPowModule I n G) ⟶
+        (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj F =>
+      (Stacks.AlgebraicGeometry.Space.idealPowRestrictIso B S hS X I n G).inv ≫ m)
+    (Stacks.AlgebraicGeometry.Space.map_eq_idealPowRestrictIso_hom_comp B S hS X I hIc G F θ hZt hNo hIq hFq hG W hW n φ' hφ'
       Ψ hΨ)) ?_
-  exact Iso.inv_hom_id_assoc (idealPowRestrictIso B S hS X I n G) θ
+  exact Iso.inv_hom_id_assoc (Stacks.AlgebraicGeometry.Space.idealPowRestrictIso B S hS X I n G) θ
 
 /-- **Surjectivity of the canonical map of [Stacks, Tag 07UM], in existence form.**  Every
 morphism `𝒢|_U ⟶ ℱ|_U` is the restriction to `U = X ∖ V(ℐ)` of a morphism `ℐⁿ𝒢 ⟶ ℱ` for some `n`.
@@ -292,13 +292,13 @@ morphism `𝒢|_U ⟶ ℱ|_U` is the restriction to `U = X ∖ V(ℐ)` of a morp
 The chart is the surjective Noetherian affine chart whose kernel pair has Noetherian scheme,
 produced by the chart existence statement of
 `StacksFrontier/AlgebraicGeometry/Spaces/CoherentChartSchemeNonAffine.lean`. -/
-theorem exists_homRestrict_eq :
-    ∃ (n : ℕ) (Ψ : idealPowModule I n G ⟶ F), homRestrict B S hS X I Ψ = θ := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_homRestrict_eq :
+    ∃ (n : ℕ) (Ψ : Stacks.AlgebraicGeometry.Space.idealPowModule I n G ⟶ F), Stacks.AlgebraicGeometry.Space.homRestrict B S hS X I Ψ = θ := by
   obtain ⟨W, hWaff, hWsurj, -, hWPno, -⟩ :=
-    exists_surjective_isNoetherianAffineChart_isNoetherian_prod_isCoherent_chartSchemeModule
+    Stacks.AlgebraicGeometry.Space.exists_surjective_isNoetherianAffineChart_isNoetherian_prod_isCoherent_chartSchemeModule
       B S hS X G hZt hNo hG
-  exact exists_homRestrict_eq_of_chart B S hS X I hIc G F θ hZt hNo hIq hFq hG W hWsurj
-    (isNoetherian_chartScheme_of_isNoetherianAffineChart B S hS X W hWaff) hWPno
+  exact Stacks.AlgebraicGeometry.Space.exists_homRestrict_eq_of_chart B S hS X I hIc G F θ hZt hNo hIq hFq hG W hWsurj
+    (Stacks.AlgebraicGeometry.Space.isNoetherian_chartScheme_of_isNoetherianAffineChart B S hS X W hWaff) hWPno
 
 /-- **The surjectivity clause of [Stacks, Tag 07UM], and only that clause.**  For a Noetherian
 algebraic space `X`, a quasi-coherent sheaf of ideals `ℐ` with complement `U = X ∖ V(ℐ)`, a
@@ -307,11 +307,11 @@ coherent `𝒪_X`-module `𝒢` and a quasi-coherent `𝒪_X`-module `ℱ`, the 
 `colim_n Hom_{𝒪_X}(ℐⁿ 𝒢, ℱ) ⟶ Hom_{𝒪_U}(𝒢|_U, ℱ|_U)`
 
 is surjective. -/
-theorem canonicalMapToHomRestrict_surjective :
-    Function.Surjective (canonicalMapToHomRestrict B S hS X I G F) := fun θ' => by
-  obtain ⟨n, Ψ, hΨ⟩ := exists_homRestrict_eq B S hS X I hIc G F θ' hZt hNo hIq hFq hG
-  exact ⟨Limits.colimit.ι (homSystem B S hS X I G F) n Ψ,
-    (canonicalMapToHomRestrict_ι B S hS X I G F n Ψ).trans hΨ⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.canonicalMapToHomRestrict_surjective :
+    Function.Surjective (Stacks.AlgebraicGeometry.Space.canonicalMapToHomRestrict B S hS X I G F) := fun θ' => by
+  obtain ⟨n, Ψ, hΨ⟩ := Stacks.AlgebraicGeometry.Space.exists_homRestrict_eq B S hS X I hIc G F θ' hZt hNo hIq hFq hG
+  exact ⟨Limits.colimit.ι (Stacks.AlgebraicGeometry.Space.homSystem B S hS X I G F) n Ψ,
+    (Stacks.AlgebraicGeometry.Space.canonicalMapToHomRestrict_ι B S hS X I G F n Ψ).trans hΨ⟩
 
 end AlgebraicGeometry.Space
 

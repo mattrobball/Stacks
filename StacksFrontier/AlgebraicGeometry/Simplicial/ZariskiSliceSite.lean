@@ -58,16 +58,18 @@ while generically it is immediate.
 * [Stacks Project, Tag 00XZ](https://stacks.math.columbia.edu/tag/00XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.Topology.Simplicial
 
 universe u v w
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable (X : SimplicialObject Scheme.{u}) (W : ZariskiOpen X)
+variable (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) (W : ZariskiOpen X)
 
 /-- **The over-simplicial-space at an object of the total Zariski site.** At a simplex map
 `φ : m ⟶ n` of the slice category it is the open subspace `(X φ)⁻¹W` of the space of `X_m`. -/
@@ -104,3 +106,4 @@ public def zariskiSheafSliceEquivalence (B : Type w) [Category.{v} B] :
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

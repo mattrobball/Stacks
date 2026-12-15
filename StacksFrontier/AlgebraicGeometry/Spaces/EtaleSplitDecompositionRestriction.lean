@@ -110,13 +110,15 @@ and nothing here is the tag.
 * [Stacks Project, Tag 082H](https://stacks.math.columbia.edu/tag/082H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The comparison morphism of a further base change -/
 
@@ -124,9 +126,9 @@ namespace AlgebraicGeometry
 `g : U ⟶ Z` be morphisms of schemes and let `κ : V ⟶ U` satisfy `κ ≫ g = w`. Then there is a
 morphism `X ×_Z V ⟶ X ×_Z U` whose composite with the first projection is the first projection
 and whose composite with the second projection is the second projection followed by `κ`. -/
-theorem exists_comparison_of_comp_eq {X Z Us Vs : Scheme.{u}} (f : X ⟶ Z) (g : Us ⟶ Z)
+theorem exists_comparison_of_comp_eq {X Z Us Vs : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Us ⟶ Z)
     (κ : Vs ⟶ Us) {w : Vs ⟶ Z} (hw : κ ≫ g = w) :
-    ∃ ρ : pullback f w ⟶ pullback f g,
+    ∃ ρ : Limits.pullback f w ⟶ Limits.pullback f g,
       ρ ≫ pullback.fst f g = pullback.fst f w ∧
       ρ ≫ pullback.snd f g = pullback.snd f w ≫ κ := by
   subst hw
@@ -143,8 +145,8 @@ Mathlib's `CategoryTheory.Limits.pullbackLeftPullbackSndIso` is the same fact in
 isomorphism `(X ×_Z U) ×_U V ≅ X ×_Z V`; the cartesian square is obtained here directly from
 `CategoryTheory.IsPullback.of_right`, pasting the square of `X ×_Z U` onto the right of the square
 of `X ×_Z V`. -/
-theorem isPullback_pullback_snd_of_comparison {X Z Us Vs : Scheme.{u}} (f : X ⟶ Z) (g : Us ⟶ Z)
-    (κ : Vs ⟶ Us) {w : Vs ⟶ Z} (hw : κ ≫ g = w) (ρ : pullback f w ⟶ pullback f g)
+theorem isPullback_pullback_snd_of_comparison {X Z Us Vs : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Us ⟶ Z)
+    (κ : Vs ⟶ Us) {w : Vs ⟶ Z} (hw : κ ≫ g = w) (ρ : Limits.pullback f w ⟶ Limits.pullback f g)
     (h₁ : ρ ≫ pullback.fst f g = pullback.fst f w)
     (h₂ : ρ ≫ pullback.snd f g = pullback.snd f w ≫ κ) :
     IsPullback ρ (pullback.snd f w) (pullback.snd f g) κ := by
@@ -172,21 +174,21 @@ base-change instances, the cartesian clause is
 pullback, and the isomorphism clause is
 `CategoryTheory.FinitaryPreExtensive.isIso_sigmaDesc_fst`, which applies because
 `AlgebraicGeometry.Scheme` is finitary extensive. -/
-theorem exists_restricted_decomposition_of_isIso_sigmaDesc {X Z Us Vs : Scheme.{u}} (f : X ⟶ Z)
+theorem exists_restricted_decomposition_of_isIso_sigmaDesc {X Z Us Vs : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z)
     (g : Us ⟶ Z) (κ : Vs ⟶ Us) {w : Vs ⟶ Z} (hw : κ ≫ g = w)
-    {α : Type} [Finite α] {Q : α → Scheme.{u}} (ι : ∀ a, Q a ⟶ pullback f g)
-    (hιo : ∀ a, IsOpenImmersion (ι a)) (hιc : ∀ a, IsClosedImmersion (ι a))
-    (hιiso : IsIso (Sigma.desc ι)) :
-    ∃ (Q' : α → Scheme.{u}) (ι' : ∀ a, Q' a ⟶ pullback f w) (j : ∀ a, Q' a ⟶ Q a),
-      (∀ a, IsOpenImmersion (ι' a)) ∧
-      (∀ a, IsClosedImmersion (ι' a)) ∧
-      IsIso (Sigma.desc ι') ∧
+    {α : Type} [Finite α] {Q : α → AlgebraicGeometry.Scheme.{u}} (ι : ∀ a, Q a ⟶ Limits.pullback f g)
+    (hιo : ∀ a, AlgebraicGeometry.IsOpenImmersion (ι a)) (hιc : ∀ a, AlgebraicGeometry.IsClosedImmersion (ι a))
+    (hιiso : IsIso (Limits.Sigma.desc ι)) :
+    ∃ (Q' : α → AlgebraicGeometry.Scheme.{u}) (ι' : ∀ a, Q' a ⟶ Limits.pullback f w) (j : ∀ a, Q' a ⟶ Q a),
+      (∀ a, AlgebraicGeometry.IsOpenImmersion (ι' a)) ∧
+      (∀ a, AlgebraicGeometry.IsClosedImmersion (ι' a)) ∧
+      IsIso (Limits.Sigma.desc ι') ∧
       (∀ a, IsPullback (j a) (ι' a ≫ pullback.snd f w) (ι a ≫ pullback.snd f g) κ) ∧
       (∀ a, ι' a ≫ pullback.fst f w = j a ≫ ι a ≫ pullback.fst f g) := by
   obtain ⟨ρ, h₁, h₂⟩ := exists_comparison_of_comp_eq f g κ hw
   have hιo' := hιo
   have hιc' := hιc
-  refine ⟨fun a ↦ pullback ρ (ι a), fun a ↦ pullback.fst ρ (ι a), fun a ↦ pullback.snd ρ (ι a),
+  refine ⟨fun a ↦ Limits.pullback ρ (ι a), fun a ↦ pullback.fst ρ (ι a), fun a ↦ pullback.snd ρ (ι a),
     fun a ↦ inferInstance, fun a ↦ inferInstance,
     FinitaryPreExtensive.isIso_sigmaDesc_fst ι ρ hιiso,
     fun a ↦ ((IsPullback.of_hasPullback ρ (ι a)).flip).paste_vert
@@ -205,16 +207,16 @@ subcoproduct is an open immersion by `AlgebraicGeometry.isOpenImmersion_sigmaDes
 distinct coproduct inclusions of schemes are disjoint
 (`AlgebraicGeometry.disjoint_opensRange_sigmaι`), and `some` is injective. No disjointness
 hypothesis on the `ι a` themselves is used. -/
-theorem isOpenImmersion_sigmaDesc_some_of_isIso_sigmaDesc {α : Type} [Finite α] {T : Scheme.{u}}
-    {Q : Option α → Scheme.{u}} (ι : ∀ a, Q a ⟶ T) (hiso : IsIso (Sigma.desc ι)) :
-    IsOpenImmersion (Sigma.desc fun i : α ↦ ι (some i)) := by
-  have hsub : IsOpenImmersion (Sigma.desc fun i : α ↦ Sigma.ι Q (some i)) :=
-    isOpenImmersion_sigmaDesc (fun i : α ↦ Q (some i))
+theorem isOpenImmersion_sigmaDesc_some_of_isIso_sigmaDesc {α : Type} [Finite α] {T : AlgebraicGeometry.Scheme.{u}}
+    {Q : Option α → AlgebraicGeometry.Scheme.{u}} (ι : ∀ a, Q a ⟶ T) (hiso : IsIso (Limits.Sigma.desc ι)) :
+    AlgebraicGeometry.IsOpenImmersion (Limits.Sigma.desc fun i : α ↦ ι (some i)) := by
+  have hsub : AlgebraicGeometry.IsOpenImmersion (Limits.Sigma.desc fun i : α ↦ Sigma.ι Q (some i)) :=
+    AlgebraicGeometry.isOpenImmersion_sigmaDesc (fun i : α ↦ Q (some i))
       (fun i : α ↦ Sigma.ι Q (some i)) fun i j hij ↦ by
         simpa [Function.onFun_apply, disjoint_iff, TopologicalSpace.Opens.ext_iff] using
-          disjoint_opensRange_sigmaι Q (some i) (some j) (by simpa using hij)
-  have hfac : ((Sigma.desc fun i : α ↦ Sigma.ι Q (some i)) ≫ Sigma.desc ι) =
-      Sigma.desc fun i : α ↦ ι (some i) :=
+          AlgebraicGeometry.disjoint_opensRange_sigmaι Q (some i) (some j) (by simpa using hij)
+  have hfac : ((Limits.Sigma.desc fun i : α ↦ Sigma.ι Q (some i)) ≫ Limits.Sigma.desc ι) =
+      Limits.Sigma.desc fun i : α ↦ ι (some i) :=
     Sigma.hom_ext _ _ fun i ↦ by rw [Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc, Sigma.ι_comp_desc]
   rw [← hfac]
   infer_instance
@@ -228,13 +230,13 @@ the distinguished point of `U` lies in exactly one piece, and which piece it lie
 two fibre clauses of Tag 02LN discriminate. The point of the coproduct is produced by
 `AlgebraicGeometry.sigmaOpenCover`, whose members are the coproduct inclusions, and transported
 through the inverse of the induced morphism. -/
-theorem exists_apply_eq_of_isIso_sigmaDesc {α : Type} [Small.{u} α] {T : Scheme.{u}}
-    {Q : α → Scheme.{u}} (ι : ∀ a, Q a ⟶ T) (hiso : IsIso (Sigma.desc ι)) (x : T) :
+theorem exists_apply_eq_of_isIso_sigmaDesc {α : Type} [Small.{u} α] {T : AlgebraicGeometry.Scheme.{u}}
+    {Q : α → AlgebraicGeometry.Scheme.{u}} (ι : ∀ a, Q a ⟶ T) (hiso : IsIso (Limits.Sigma.desc ι)) (x : T) :
     ∃ (a : α) (q : Q a), ι a q = x := by
   obtain ⟨a, q, hq⟩ : ∃ (a : α) (q : Q a),
-      Sigma.ι Q a q = (asIso (Sigma.desc ι)).inv x := (sigmaOpenCover Q).exists_eq _
+      Sigma.ι Q a q = (asIso (Limits.Sigma.desc ι)).inv x := (AlgebraicGeometry.sigmaOpenCover Q).exists_eq _
   refine ⟨a, q, ?_⟩
-  rw [← Scheme.inv_hom_apply (asIso (Sigma.desc ι)) x, ← hq, ← Scheme.Hom.comp_apply,
+  rw [← AlgebraicGeometry.Scheme.inv_hom_apply (asIso (Limits.Sigma.desc ι)) x, ← hq, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
     asIso_hom, Sigma.ι_comp_desc]
 
 /-- **A point of the restricted `some`-part over `u'` lies over one of the prescribed points.**
@@ -242,60 +244,60 @@ Let `ρ : X ×_Z V ⟶ X ×_Z U` be the comparison morphism of
 `AlgebraicGeometry.exists_comparison_of_comp_eq`, let `κ u' = pt`, and suppose every point of
 `Q a` lying over `pt` lies over `z a`. Then every point of the coproduct of the restricted pieces
 whose image lies over `u'` has image lying over one of the `z a`. -/
-theorem exists_fst_eq_of_snd_eq_of_comparison {X Z Us Vs : Scheme.{u}} {f : X ⟶ Z}
-    {g : Us ⟶ Z} {κ : Vs ⟶ Us} {w : Vs ⟶ Z} {ρ : pullback f w ⟶ pullback f g}
+theorem exists_fst_eq_of_snd_eq_of_comparison {X Z Us Vs : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Z}
+    {g : Us ⟶ Z} {κ : Vs ⟶ Us} {w : Vs ⟶ Z} {ρ : Limits.pullback f w ⟶ Limits.pullback f g}
     (h₁ : ρ ≫ pullback.fst f g = pullback.fst f w)
     (h₂ : ρ ≫ pullback.snd f g = pullback.snd f w ≫ κ)
-    {α : Type} [Finite α] {Q : α → Scheme.{u}} (ι : ∀ a, Q a ⟶ pullback f g) {pt : Us}
+    {α : Type} [Finite α] {Q : α → AlgebraicGeometry.Scheme.{u}} (ι : ∀ a, Q a ⟶ Limits.pullback f g) {pt : Us}
     {u' : Vs} (hu' : κ u' = pt) {z : α → X}
     (hz : ∀ a q, (ι a ≫ pullback.snd f g) q = pt → (ι a ≫ pullback.fst f g) q = z a)
-    (y : (∐ fun a ↦ pullback ρ (ι a) : Scheme.{u}))
-    (hy : pullback.snd f w ((Sigma.desc fun a ↦ pullback.fst ρ (ι a)) y) = u') :
-    ∃ a, pullback.fst f w ((Sigma.desc fun a ↦ pullback.fst ρ (ι a)) y) = z a := by
-  obtain ⟨a, q, rfl⟩ : ∃ (a : α) (q : ↥(pullback ρ (ι a))),
-    Sigma.ι (fun a ↦ pullback ρ (ι a)) a q = y := (sigmaOpenCover _).exists_eq y
-  have hω : (Sigma.desc fun a ↦ pullback.fst ρ (ι a)) (Sigma.ι (fun a ↦ pullback ρ (ι a)) a q) =
+    (y : (∐ fun a ↦ Limits.pullback ρ (ι a) : AlgebraicGeometry.Scheme.{u}))
+    (hy : pullback.snd f w ((Limits.Sigma.desc fun a ↦ pullback.fst ρ (ι a)) y) = u') :
+    ∃ a, pullback.fst f w ((Limits.Sigma.desc fun a ↦ pullback.fst ρ (ι a)) y) = z a := by
+  obtain ⟨a, q, rfl⟩ : ∃ (a : α) (q : ↥(Limits.pullback ρ (ι a))),
+    Sigma.ι (fun a ↦ Limits.pullback ρ (ι a)) a q = y := (AlgebraicGeometry.sigmaOpenCover _).exists_eq y
+  have hω : (Limits.Sigma.desc fun a ↦ pullback.fst ρ (ι a)) (Sigma.ι (fun a ↦ Limits.pullback ρ (ι a)) a q) =
       pullback.fst ρ (ι a) q := by
-    rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
   rw [hω] at hy ⊢
   have hρq : ρ (pullback.fst ρ (ι a) q) = ι a (pullback.snd ρ (ι a) q) := by
-    rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
   refine ⟨a, ?_⟩
-  rw [← h₁, Scheme.Hom.comp_apply, hρq, ← Scheme.Hom.comp_apply]
+  rw [← h₁, AlgebraicGeometry.Scheme.Hom.comp_apply, hρq, ← AlgebraicGeometry.Scheme.Hom.comp_apply]
   refine hz a _ ?_
-  rw [Scheme.Hom.comp_apply, ← hρq, ← Scheme.Hom.comp_apply, h₂, Scheme.Hom.comp_apply, hy, hu']
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply, ← hρq, ← AlgebraicGeometry.Scheme.Hom.comp_apply, h₂, AlgebraicGeometry.Scheme.Hom.comp_apply, hy, hu']
 
 /-- **A point over `u'` and a prescribed point lies in the restricted `some`-part.** In the
 situation of `AlgebraicGeometry.exists_fst_eq_of_snd_eq_of_comparison`, let `ι` be indexed by
 `Option α` and induce an isomorphism out of the coproduct, and suppose no point of `Q none` over
 `pt` lies over `z`. Then every point of `X ×_Z V` over `u'` and over `z` is in the image of the
 restricted pieces attached to `some`. -/
-theorem mem_range_sigmaDesc_of_fst_eq_of_comparison {X Z Us Vs : Scheme.{u}} {f : X ⟶ Z}
-    {g : Us ⟶ Z} {κ : Vs ⟶ Us} {w : Vs ⟶ Z} {ρ : pullback f w ⟶ pullback f g}
+theorem mem_range_sigmaDesc_of_fst_eq_of_comparison {X Z Us Vs : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Z}
+    {g : Us ⟶ Z} {κ : Vs ⟶ Us} {w : Vs ⟶ Z} {ρ : Limits.pullback f w ⟶ Limits.pullback f g}
     (h₁ : ρ ≫ pullback.fst f g = pullback.fst f w)
     (h₂ : ρ ≫ pullback.snd f g = pullback.snd f w ≫ κ)
-    {α : Type} [Finite α] {Q : Option α → Scheme.{u}} (ι : ∀ a, Q a ⟶ pullback f g)
-    (hιiso : IsIso (Sigma.desc ι)) {pt : Us} {u' : Vs} (hu' : κ u' = pt) {z : X}
+    {α : Type} [Finite α] {Q : Option α → AlgebraicGeometry.Scheme.{u}} (ι : ∀ a, Q a ⟶ Limits.pullback f g)
+    (hιiso : IsIso (Limits.Sigma.desc ι)) {pt : Us} {u' : Vs} (hu' : κ u' = pt) {z : X}
     (hnone : ∀ q : Q none,
       (ι none ≫ pullback.snd f g) q = pt → (ι none ≫ pullback.fst f g) q ≠ z)
-    (ω : ↥(pullback f w)) (hsnd : pullback.snd f w ω = u') (hfst : pullback.fst f w ω = z) :
-    ω ∈ Set.range (Sigma.desc fun i : α ↦ pullback.fst ρ (ι (some i))) := by
+    (ω : ↥(Limits.pullback f w)) (hsnd : pullback.snd f w ω = u') (hfst : pullback.fst f w ω = z) :
+    ω ∈ Set.range (Limits.Sigma.desc fun i : α ↦ pullback.fst ρ (ι (some i))) := by
   have hptω : pullback.snd f g (ρ ω) = pt := by
-    rw [← Scheme.Hom.comp_apply, h₂, Scheme.Hom.comp_apply, hsnd, hu']
-  have hfstω : pullback.fst f g (ρ ω) = z := by rwa [← Scheme.Hom.comp_apply, h₁]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h₂, AlgebraicGeometry.Scheme.Hom.comp_apply, hsnd, hu']
+  have hfstω : pullback.fst f g (ρ ω) = z := by rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, h₁]
   obtain ⟨a, q, hq⟩ := exists_apply_eq_of_isIso_sigmaDesc ι hιiso (ρ ω)
   cases a with
   | none =>
-    exact (hnone q (by rwa [Scheme.Hom.comp_apply, hq]) (by rwa [Scheme.Hom.comp_apply, hq])).elim
+    exact (hnone q (by rwa [AlgebraicGeometry.Scheme.Hom.comp_apply, hq]) (by rwa [AlgebraicGeometry.Scheme.Hom.comp_apply, hq])).elim
   | some i =>
-    obtain ⟨q', hq', -⟩ := Scheme.Pullback.exists_preimage_pullback (f := ρ) (g := ι (some i))
+    obtain ⟨q', hq', -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := ρ) (g := ι (some i))
       ω q hq.symm
-    exact ⟨Sigma.ι (fun i : α ↦ pullback ρ (ι (some i))) i q',
-      by rwa [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]⟩
+    exact ⟨Sigma.ι (fun i : α ↦ Limits.pullback ρ (ι (some i))) i q',
+      by rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]⟩
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Merging the finite pieces into a single object of the site -/
 
@@ -347,17 +349,17 @@ family, and the passage into the site is
 finite type and quasi-compact, so the size bound of Stacks 000R (5) applies with no further
 hypothesis. -/
 theorem exists_siteObject_isFinite_of_pullback_decomposition {Y₀ Zu Z : BigFppfOver B S hS}
-    {Us : Scheme.{u}} {g : Us ⟶ (BigFppfOver.toScheme B S hS).obj Y₀} (τ : Z ⟶ Y₀) (ν : Zu ⟶ Y₀)
+    {Us : AlgebraicGeometry.Scheme.{u}} {g : Us ⟶ (BigFppfOver.toScheme B S hS).obj Y₀} (τ : Z ⟶ Y₀) (ν : Zu ⟶ Y₀)
     (κ : (BigFppfOver.toScheme B S hS).obj Zu ⟶ Us)
     (hκ : κ ≫ g = (BigFppfOver.toScheme B S hS).map ν)
-    {m : ℕ} {Q : Option (Fin m) → Scheme.{u}}
-    (ι : ∀ a, Q a ⟶ pullback ((BigFppfOver.toScheme B S hS).map τ) g)
-    (hιiso : IsIso (Sigma.desc ι))
+    {m : ℕ} {Q : Option (Fin m) → AlgebraicGeometry.Scheme.{u}}
+    (ι : ∀ a, Q a ⟶ Limits.pullback ((BigFppfOver.toScheme B S hS).map τ) g)
+    (hιiso : IsIso (Limits.Sigma.desc ι))
     (hιfin : ∀ i, _root_.AlgebraicGeometry.IsFinite
       (ι (some i) ≫ pullback.snd ((BigFppfOver.toScheme B S hS).map τ) g)) :
     ∃ (Z₁ : BigFppfOver B S hS) (ζ : Z₁ ⟶ Zu)
       (θ : (BigFppfOver.toScheme B S hS).obj Z₁ ⟶
-        pullback ((BigFppfOver.toScheme B S hS).map τ) ((BigFppfOver.toScheme B S hS).map ν)),
+        Limits.pullback ((BigFppfOver.toScheme B S hS).map τ) ((BigFppfOver.toScheme B S hS).map ν)),
       _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map ζ) ∧
       _root_.AlgebraicGeometry.IsOpenImmersion θ ∧
       θ ≫ pullback.snd ((BigFppfOver.toScheme B S hS).map τ)
@@ -375,7 +377,7 @@ theorem exists_siteObject_isFinite_of_pullback_decomposition {Y₀ Zu Z : BigFpp
             (BigFppfOver.toScheme B S hS).map ζ t = u' →
               ∃ j, (θ ≫ pullback.fst ((BigFppfOver.toScheme B S hS).map τ)
                 ((BigFppfOver.toScheme B S hS).map ν)) t = zz j) ∧
-          (∀ ω : ↥(pullback ((BigFppfOver.toScheme B S hS).map τ)
+          (∀ ω : ↥(Limits.pullback ((BigFppfOver.toScheme B S hS).map τ)
                 ((BigFppfOver.toScheme B S hS).map ν)),
             pullback.snd ((BigFppfOver.toScheme B S hS).map τ)
                 ((BigFppfOver.toScheme B S hS).map ν) ω = u' →
@@ -392,41 +394,41 @@ theorem exists_siteObject_isFinite_of_pullback_decomposition {Y₀ Zu Z : BigFpp
         (isPullback_pullback_snd_of_comparison ((BigFppfOver.toScheme B S hS).map τ) g κ hκ ρ
           h₁ h₂)) (hιfin i)
   have hmerge : _root_.AlgebraicGeometry.IsFinite
-      (Sigma.desc fun i : Fin m ↦ pullback.fst ρ (ι (some i)) ≫
+      (Limits.Sigma.desc fun i : Fin m ↦ pullback.fst ρ (ι (some i)) ≫
         pullback.snd ((BigFppfOver.toScheme B S hS).map τ)
           ((BigFppfOver.toScheme B S hS).map ν)) := by
     have := hfin
     infer_instance
   have hoi : _root_.AlgebraicGeometry.IsOpenImmersion
-      (Sigma.desc fun i : Fin m ↦ pullback.fst ρ (ι (some i))) :=
+      (Limits.Sigma.desc fun i : Fin m ↦ pullback.fst ρ (ι (some i))) :=
     isOpenImmersion_sigmaDesc_some_of_isIso_sigmaDesc (fun a ↦ pullback.fst ρ (ι a))
       (FinitaryPreExtensive.isIso_sigmaDesc_fst ι ρ hιiso)
   obtain ⟨Z₁, ζ, e, hζ⟩ := exists_siteObject_toScheme_map_eq B S hS
     (contains_of_locallyOfFiniteType_of_quasiCompact B S hS
-      (Sigma.desc fun i : Fin m ↦ pullback.fst ρ (ι (some i)) ≫
+      (Limits.Sigma.desc fun i : Fin m ↦ pullback.fst ρ (ι (some i)) ≫
         pullback.snd ((BigFppfOver.toScheme B S hS).map τ)
           ((BigFppfOver.toScheme B S hS).map ν)))
-    (Sigma.desc fun i : Fin m ↦ pullback.fst ρ (ι (some i)) ≫
+    (Limits.Sigma.desc fun i : Fin m ↦ pullback.fst ρ (ι (some i)) ≫
       pullback.snd ((BigFppfOver.toScheme B S hS).map τ)
         ((BigFppfOver.toScheme B S hS).map ν))
-  have hθfac : (e.hom ≫ Sigma.desc fun i : Fin m ↦ pullback.fst ρ (ι (some i))) ≫
+  have hθfac : (e.hom ≫ Limits.Sigma.desc fun i : Fin m ↦ pullback.fst ρ (ι (some i))) ≫
       pullback.snd ((BigFppfOver.toScheme B S hS).map τ)
         ((BigFppfOver.toScheme B S hS).map ν) =
       (BigFppfOver.toScheme B S hS).map ζ := by
     rw [hζ, Category.assoc]
     congr 1
     exact Sigma.hom_ext _ _ fun i ↦ by rw [Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc]
-  refine ⟨Z₁, ζ, e.hom ≫ Sigma.desc fun i : Fin m ↦ pullback.fst ρ (ι (some i)),
+  refine ⟨Z₁, ζ, e.hom ≫ Limits.Sigma.desc fun i : Fin m ↦ pullback.fst ρ (ι (some i)),
     by rw [hζ]; infer_instance, inferInstance, hθfac, ?_⟩
   intro pt u' hu' zz hsome hnone
   refine ⟨fun t ht ↦ ?_, ?_⟩
-  · simpa only [Scheme.Hom.comp_apply] using exists_fst_eq_of_snd_eq_of_comparison h₁ h₂
+  · simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using exists_fst_eq_of_snd_eq_of_comparison h₁ h₂
       (fun i : Fin m ↦ ι (some i)) hu' hsome (e.hom t)
-      (by rwa [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← Category.assoc, hθfac])
+      (by rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Category.assoc, hθfac])
   · rintro ω hsnd ⟨j, hfst⟩
     obtain ⟨y, rfl⟩ := mem_range_sigmaDesc_of_fst_eq_of_comparison h₁ h₂ ι hιiso hu'
       (fun q hq ↦ hnone q hq j) ω hsnd hfst
-    exact ⟨e.inv y, by rw [Scheme.Hom.comp_apply, Scheme.inv_hom_apply]⟩
+    exact ⟨e.inv y, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.inv_hom_apply]⟩
 
 /-! ### The first three paragraphs of Stacks 082H, delivered inside the site -/
 
@@ -480,7 +482,7 @@ conditions on the fibre over the distinguished point are the two point clauses h
 presheaves. -/
 theorem exists_siteObject_isFinite_part_of_isQuasiFiniteAt
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace B S hS P)
-    {Y₀ : BigFppfOver B S hS} (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
+    {Y₀ : BigFppfOver B S hS} (hY₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
     (k₁ : P ⟶ yoneda.obj Y₀) (hsep : IsSeparated B S hS k₁)
     (hft : IsLocallyOfFiniteType B S hS k₁)
     (u : points B S hS (yoneda.obj Y₀))
@@ -490,11 +492,11 @@ theorem exists_siteObject_isFinite_part_of_isQuasiFiniteAt
     ∃ (Zu Z₁ Z : BigFppfOver B S hS) (ν : Zu ⟶ Y₀) (ζ : Z₁ ⟶ Zu) (τ : Z ⟶ Y₀)
       (b : yoneda.obj Z ⟶ P)
       (θ : (BigFppfOver.toScheme B S hS).obj Z₁ ⟶
-        pullback ((BigFppfOver.toScheme B S hS).map τ) ((BigFppfOver.toScheme B S hS).map ν))
+        Limits.pullback ((BigFppfOver.toScheme B S hS).map τ) ((BigFppfOver.toScheme B S hS).map ν))
       (u' : (BigFppfOver.toScheme B S hS).obj Zu) (m : ℕ)
       (zz : Fin m → (BigFppfOver.toScheme B S hS).obj Z),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Zu) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Zu) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧
       _root_.AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ν) ∧
       IsEtale B S hS b ∧
       yoneda.map τ = b ≫ k₁ ∧
@@ -508,7 +510,7 @@ theorem exists_siteObject_isFinite_part_of_isQuasiFiniteAt
         (BigFppfOver.toScheme B S hS).map ζ t = u' →
           ∃ j, (θ ≫ pullback.fst ((BigFppfOver.toScheme B S hS).map τ)
             ((BigFppfOver.toScheme B S hS).map ν)) t = zz j) ∧
-      (∀ ω : ↥(pullback ((BigFppfOver.toScheme B S hS).map τ)
+      (∀ ω : ↥(Limits.pullback ((BigFppfOver.toScheme B S hS).map τ)
             ((BigFppfOver.toScheme B S hS).map ν)),
         pullback.snd ((BigFppfOver.toScheme B S hS).map τ)
             ((BigFppfOver.toScheme B S hS).map ν) ω = u' →
@@ -542,3 +544,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

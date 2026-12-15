@@ -168,15 +168,17 @@ proved in this development.
 * [Stacks Project, Tag 0EQ4](https://stacks.math.columbia.edu/tag/0EQ4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Reading a cocartesian square of `CommRingCat` as a base change of algebras -/
 
@@ -272,12 +274,12 @@ bottom edge is `Spec` of a ring map and whose right edge is read through `Scheme
 `AlgebraicGeometry.isPushout_appTop_of_isPullback_specMap` of
 `StacksFrontier.AlgebraicGeometry.Scheme.AffinePullbackGlobalSections`. -/
 @[sga "3 V 4.1" "more general"]
-theorem isPushout_appTop_of_isPullback_spec_right {Z X P : Scheme.{u}} {T : CommRingCat.{u}}
-    [IsAffine X] [IsAffine Z] {fst : P ⟶ X} {snd : P ⟶ Spec T} {f : X ⟶ Z} {t : Spec T ⟶ Z}
+theorem isPushout_appTop_of_isPullback_spec_right {Z X P : AlgebraicGeometry.Scheme.{u}} {T : CommRingCat.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z] {fst : P ⟶ X} {snd : P ⟶ AlgebraicGeometry.Spec T} {f : X ⟶ Z} {t : AlgebraicGeometry.Spec T ⟶ Z}
     (h : IsPullback fst snd f t) :
-    IsPushout f.appTop (t.appTop ≫ (Scheme.ΓSpecIso T).hom) fst.appTop
-      ((Scheme.ΓSpecIso T).inv ≫ snd.appTop) :=
-  (isPushout_appTop_of_isPullback h).of_iso (Iso.refl _) (Iso.refl _) (Scheme.ΓSpecIso T)
+    IsPushout f.appTop (t.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso T).hom) fst.appTop
+      ((AlgebraicGeometry.Scheme.ΓSpecIso T).inv ≫ snd.appTop) :=
+  (AlgebraicGeometry.isPushout_appTop_of_isPullback h).of_iso (Iso.refl _) (Iso.refl _) (AlgebraicGeometry.Scheme.ΓSpecIso T)
     (Iso.refl _) (by simp) (by simp) (by simp) (by simp)
 
 /-- **The global sections of a cartesian square of spectra of rings.** For a cartesian square
@@ -296,16 +298,16 @@ All three corners of the square other than `P` are replaced by their rings at on
 form the fibre of Stacks 0EQ4 needs: there `K`, `F` and `L` are the function fields `R(Y)`,
 `R(V)` and `R(X)`, and the conclusion has to be a statement about the fields and not about the
 global sections of their spectra. -/
-theorem isPushout_of_isPullback_specMap {P : Scheme.{u}}
-    {fst : P ⟶ Spec (CommRingCat.of L)} {snd : P ⟶ Spec (CommRingCat.of F)} (φ : K →+* F)
+theorem isPushout_of_isPullback_specMap {P : AlgebraicGeometry.Scheme.{u}}
+    {fst : P ⟶ AlgebraicGeometry.Spec (CommRingCat.of L)} {snd : P ⟶ AlgebraicGeometry.Spec (CommRingCat.of F)} (φ : K →+* F)
     (ψ : K →+* L)
-    (h : IsPullback fst snd (Spec.map (CommRingCat.ofHom ψ)) (Spec.map (CommRingCat.ofHom φ))) :
+    (h : IsPullback fst snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))) :
     IsPushout (CommRingCat.ofHom φ) (CommRingCat.ofHom ψ)
-      ((Scheme.ΓSpecIso (CommRingCat.of F)).inv ≫ snd.appTop)
-      ((Scheme.ΓSpecIso (CommRingCat.of L)).inv ≫ fst.appTop) :=
-  ((isPushout_appTop_of_isPullback h).of_iso (Scheme.ΓSpecIso (CommRingCat.of K))
-    (Scheme.ΓSpecIso (CommRingCat.of L)) (Scheme.ΓSpecIso (CommRingCat.of F)) (Iso.refl _)
-    (Scheme.ΓSpecIso_naturality _) (Scheme.ΓSpecIso_naturality _) (by simp) (by simp)).flip
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of F)).inv ≫ snd.appTop)
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of L)).inv ≫ fst.appTop) :=
+  ((AlgebraicGeometry.isPushout_appTop_of_isPullback h).of_iso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K))
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of L)) (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of F)) (Iso.refl _)
+    (AlgebraicGeometry.Scheme.ΓSpecIso_naturality _) (AlgebraicGeometry.Scheme.ΓSpecIso_naturality _) (by simp) (by simp)).flip
 
 end SpecCorners
 
@@ -315,7 +317,7 @@ namespace Space
 
 section SiteHom
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Every morphism of the site between the spectra of two field-valued points is the spectrum
@@ -331,8 +333,8 @@ arbitrary morphism, so no producer has to change. -/
 theorem exists_eq_specMap_of_hom_siteObject {p : FieldValuedPoint B S hS X}
     {q : FieldValuedPoint B S hS Y} (g : p.siteObject B S hS X ⟶ q.siteObject B S hS Y) :
     ∃ φ : q.carrier →+* p.carrier,
-      B.inclusion.map g.left = Spec.map (CommRingCat.ofHom φ) :=
-  ⟨((Spec.fullyFaithful.preimage (B.inclusion.map g.left)).unop).hom, by simp⟩
+      B.inclusion.map g.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) :=
+  ⟨((AlgebraicGeometry.Spec.fullyFaithful.preimage (B.inclusion.map g.left)).unop).hom, by simp⟩
 
 /-- **The homomorphism is the canonical one.** If a morphism `g` of the site sits in the square
 over `Y` formed by the chosen monomorphic representatives of `x` and of its image, then the
@@ -354,7 +356,7 @@ theorem eq_specMap_residueFieldHom (hY : IsAlgebraicSpace B S hS Y)
     (hg : yoneda.map g ≫ residueFieldMorphism B S hS Y hdecY (pointsMap B S hS X f x) =
       residueFieldMorphism B S hS X hdecX x ≫ f) :
     B.inclusion.map g.left =
-      Spec.map (CommRingCat.ofHom (residueFieldHom B S hS X Y hY hdecX hdecY f x)) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueFieldHom B S hS X Y hY hdecX hdecY f x)) := by
   obtain ⟨φ, hφ⟩ := exists_eq_specMap_of_hom_siteObject B S hS g
   rw [hφ, (existsUnique_isInducedResidueFieldHom B S hS X Y hY hdecX hdecY f x).unique
     (show IsInducedResidueFieldHom B S hS X Y hdecX hdecY f x φ from ⟨g, hφ, hg⟩)
@@ -369,7 +371,7 @@ section Fibre
 attribute [local instance] AlgebraicGeometry.hasPullbacks_bigFppfOver
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The global sections of the fibre of a morphism of the site over a field-valued point.**
 For a cartesian square
@@ -393,14 +395,14 @@ theorem isPushout_appTop_of_isPullback_yoneda_fieldValuedPoint
     {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {pw : FieldValuedPoint B S hS W}
     {U V G : BigFppfOver B S hS} {u : G ⟶ U} {q : G ⟶ pw.siteObject B S hS W}
     {pr : U ⟶ V} {iV : pw.siteObject B S hS W ⟶ V}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (h : IsPullback (yoneda.map u) (yoneda.map q) (yoneda.map pr) (yoneda.map iV)) :
     IsPushout ((BigFppfOver.toScheme B S hS).map pr).appTop
       (((BigFppfOver.toScheme B S hS).map iV).appTop ≫
-        (Scheme.ΓSpecIso (CommRingCat.of pw.carrier)).hom)
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of pw.carrier)).hom)
       ((BigFppfOver.toScheme B S hS).map u).appTop
-      ((Scheme.ΓSpecIso (CommRingCat.of pw.carrier)).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of pw.carrier)).inv ≫
         ((BigFppfOver.toScheme B S hS).map q).appTop) :=
   isPushout_appTop_of_isPullback_spec_right
     ((IsPullback.of_map_of_faithful yoneda h).map (BigFppfOver.toScheme B S hS))
@@ -461,18 +463,18 @@ theorem exists_isPushout_appTop_fibre_baseChange
           (isDecentSpace_yoneda B S hS V) w ∧
         IsPullback (yoneda.map u) (yoneda.map q) (yoneda.map (hrep.snd b)) (yoneda.map iV) ∧
         IsPushout (CommRingCat.ofHom φ) (CommRingCat.ofHom ψ)
-          ((Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS (yoneda.obj V)
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS (yoneda.obj V)
               (isDecentSpace_yoneda B S hS V) w))).inv ≫
             ((BigFppfOver.toScheme B S hS).map q).appTop)
-          ((Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS X hdecX x))).inv ≫
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS X hdecX x))).inv ≫
             ((BigFppfOver.toScheme B S hS).map r).appTop) := by
   obtain ⟨G, iV, u, q, r, e, φ, hiV, hφ, hsq, hcart⟩ :=
     exists_isPullback_toScheme_fibre_baseChange B S hS hrep hY hdecX hdecY x hfib V b w hw
   obtain ⟨ψ, hψ⟩ := exists_eq_specMap_of_hom_siteObject B S hS g
   refine ⟨G, iV, u, q, r, ψ, φ, hiV, hsq, isPushout_of_isPullback_specMap φ ψ ?_⟩
   have h0 := (IsPullback.of_map_of_faithful yoneda hcart).map (BigFppfOver.toScheme B S hS)
-  rwa [show (BigFppfOver.toScheme B S hS).map g = Spec.map (CommRingCat.ofHom ψ) from hψ,
-    show (BigFppfOver.toScheme B S hS).map e = Spec.map (CommRingCat.ofHom φ) from hφ] at h0
+  rwa [show (BigFppfOver.toScheme B S hS).map g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) from hψ,
+    show (BigFppfOver.toScheme B S hS).map e = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) from hφ] at h0
 
 end Fibre
 
@@ -483,7 +485,7 @@ section Norm
 attribute [local instance] AlgebraicGeometry.hasPullbacks_bigFppfOver
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : X ⟶ Y}
 
 /-- **The norm identity of Stacks 0EQ4, read on a chart.** Let `p : X ⟶ Y` be a relatively
@@ -519,22 +521,22 @@ theorem norm_eq_finprod_norm_quotient_of_isPushout_fibre
     {ψ : residueField B S hS Y hdecY (pointsMap B S hS X p x) →+* residueField B S hS X hdecX x}
     {φ : residueField B S hS Y hdecY (pointsMap B S hS X p x) →+*
       residueField B S hS (yoneda.obj V) (isDecentSpace_yoneda B S hS V) w}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj (hrep.pullback b))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hrep.pullback b))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [IsDomain Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
     [_root_.IsReduced ↥Γ((BigFppfOver.toScheme B S hS).obj G, ⊤)]
     (hsq : IsPullback (yoneda.map u) (yoneda.map q) (yoneda.map (hrep.snd b)) (yoneda.map iV))
     (hpush : IsPushout (CommRingCat.ofHom φ) (CommRingCat.ofHom ψ)
-      ((Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS (yoneda.obj V)
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS (yoneda.obj V)
           (isDecentSpace_yoneda B S hS V) w))).inv ≫
         ((BigFppfOver.toScheme B S hS).map q).appTop)
-      ((Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS X hdecX x))).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS X hdecX x))).inv ≫
         ((BigFppfOver.toScheme B S hS).map r).appTop))
     (hfrac :
       letI : Algebra Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
           (residueField B S hS (yoneda.obj V) (isDecentSpace_yoneda B S hS V) w) :=
         (((BigFppfOver.toScheme B S hS).map iV).appTop ≫
-          (Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS (yoneda.obj V)
+          (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS (yoneda.obj V)
             (isDecentSpace_yoneda B S hS V) w))).hom).hom.toAlgebra
       IsFractionRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
         (residueField B S hS (yoneda.obj V) (isDecentSpace_yoneda B S hS V) w))
@@ -547,7 +549,7 @@ theorem norm_eq_finprod_norm_quotient_of_isPushout_fibre
         (residueField B S hS X hdecX x) := ψ.toAlgebra
     letI : Algebra (residueField B S hS (yoneda.obj V) (isDecentSpace_yoneda B S hS V) w)
         Γ((BigFppfOver.toScheme B S hS).obj G, ⊤) :=
-      ((Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS (yoneda.obj V)
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS (yoneda.obj V)
           (isDecentSpace_yoneda B S hS V) w))).inv ≫
         ((BigFppfOver.toScheme B S hS).map q).appTop).hom.toAlgebra
     ∀ t : residueField B S hS X hdecX x,
@@ -558,7 +560,7 @@ theorem norm_eq_finprod_norm_quotient_of_isPushout_fibre
           Algebra.norm (residueField B S hS (yoneda.obj V) (isDecentSpace_yoneda B S hS V) w)
             (Ideal.Quotient.mk
                 (P.asIdeal.map ((BigFppfOver.toScheme B S hS).map u).appTop.hom)
-              (((Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS X hdecX x))).inv ≫
+              (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS X hdecX x))).inv ≫
                 ((BigFppfOver.toScheme B S hS).map r).appTop).hom t)) := by
   let : Algebra (residueField B S hS Y hdecY (pointsMap B S hS X p x))
       (residueField B S hS (yoneda.obj V) (isDecentSpace_yoneda B S hS V) w) := φ.toAlgebra
@@ -566,16 +568,16 @@ theorem norm_eq_finprod_norm_quotient_of_isPushout_fibre
       (residueField B S hS X hdecX x) := ψ.toAlgebra
   let : Algebra (residueField B S hS (yoneda.obj V) (isDecentSpace_yoneda B S hS V) w)
       Γ((BigFppfOver.toScheme B S hS).obj G, ⊤) :=
-    ((Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS (yoneda.obj V)
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS (yoneda.obj V)
         (isDecentSpace_yoneda B S hS V) w))).inv ≫
       ((BigFppfOver.toScheme B S hS).map q).appTop).hom.toAlgebra
   let : Algebra (residueField B S hS X hdecX x)
       Γ((BigFppfOver.toScheme B S hS).obj G, ⊤) :=
-    ((Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS X hdecX x))).inv ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS X hdecX x))).inv ≫
       ((BigFppfOver.toScheme B S hS).map r).appTop).hom.toAlgebra
   let : Algebra (residueField B S hS Y hdecY (pointsMap B S hS X p x))
       Γ((BigFppfOver.toScheme B S hS).obj G, ⊤) :=
-    (((Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS (yoneda.obj V)
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS (yoneda.obj V)
         (isDecentSpace_yoneda B S hS V) w))).inv ≫
       ((BigFppfOver.toScheme B S hS).map q).appTop).hom.comp φ).toAlgebra
   let : Algebra Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
@@ -584,7 +586,7 @@ theorem norm_eq_finprod_norm_quotient_of_isPushout_fibre
   let : Algebra Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
       (residueField B S hS (yoneda.obj V) (isDecentSpace_yoneda B S hS V) w) :=
     (((BigFppfOver.toScheme B S hS).map iV).appTop ≫
-      (Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS (yoneda.obj V)
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (residueField B S hS (yoneda.obj V)
         (isDecentSpace_yoneda B S hS V) w))).hom).hom.toAlgebra
   let : Algebra Γ((BigFppfOver.toScheme B S hS).obj (hrep.pullback b), ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj G, ⊤) :=
@@ -630,3 +632,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

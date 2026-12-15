@@ -17,7 +17,9 @@ comparison `s J₁ F ≅ J₀ F` as `φ`, it carries the unit of `J₁ ⊣ K₁`
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
 variable {C D₀ D₁ : Type*} [Category* C] [Category* D₀] [Category* D₁]
   {J₀ : C ⥤ D₀} {K₀ : D₀ ⥤ C} {J₁ : C ⥤ D₁} {K₁ : D₁ ⥤ C}
@@ -38,8 +40,8 @@ theorem pushTransition_eq (P : D₁) {Q : D₀} (φ : s.obj P ⟶ Q) :
 theorem comp_pushTransition {G : C} {P : D₁} {Q : D₀} (φ : s.obj P ⟶ Q) (f : G ⟶ K₁.obj P) :
     f ≫ pushTransition adj₀ adj₁ tri P φ =
       adj₀.homEquiv G Q (J₀.map f ≫ tri.hom.app (K₁.obj P) ≫ s.map (adj₁.counit.app P) ≫ φ) := by
-  rw [pushTransition, Adjunction.homEquiv_unit, ← Category.assoc, ← adj₀.unit_naturality,
-    Category.assoc, ← K₀.map_comp]
+  rw [pushTransition, CategoryTheory.Adjunction.homEquiv_unit, ← CategoryTheory.Category.assoc, ← adj₀.unit_naturality,
+    CategoryTheory.Category.assoc, ← K₀.map_comp]
 
 /-- **The transition acts on transposes by `α ↦ s α ≫ φ`.** -/
 theorem homEquiv_comp_pushTransition {G : C} {P : D₁} {Q : D₀} (φ : s.obj P ⟶ Q)
@@ -49,10 +51,10 @@ theorem homEquiv_comp_pushTransition {G : C} {P : D₁} {Q : D₀} (φ : s.obj P
   rw [comp_pushTransition]
   congr 1
   have h₁ := tri.hom.naturality (adj₁.homEquiv G P α)
-  simp only [Functor.comp_map] at h₁
+  simp only [CategoryTheory.Functor.comp_map] at h₁
   rw [reassoc_of% h₁, ← s.map_comp_assoc]
   congr 2
-  simp [Adjunction.homEquiv_unit]
+  simp [CategoryTheory.Adjunction.homEquiv_unit]
 
 /-- **The transition carries the unit of `J₁ ⊣ K₁` to the unit of `J₀ ⊣ K₀`.** -/
 @[reassoc]
@@ -60,15 +62,16 @@ theorem unit_comp_pushTransition (F : C) :
     adj₁.unit.app F ≫ pushTransition adj₀ adj₁ tri (J₁.obj F) (tri.inv.app F) =
       adj₀.unit.app F := by
   have h := homEquiv_comp_pushTransition adj₀ adj₁ tri (tri.inv.app F) (𝟙 (J₁.obj F))
-  rw [Adjunction.homEquiv_id, CategoryTheory.Functor.map_id] at h
-  simpa [Adjunction.homEquiv_unit] using h
+  rw [CategoryTheory.Adjunction.homEquiv_id, CategoryTheory.Functor.map_id] at h
+  simpa [CategoryTheory.Adjunction.homEquiv_unit] using h
 
 /-- When the counit at `P` and `φ` are invertible, the transition is the unit followed by the
 direct image of an isomorphism `J₀ K₁ P ⟶ Q`. -/
 theorem exists_isIso_pushTransition (P : D₁) {Q : D₀} (φ : s.obj P ⟶ Q)
-    [IsIso (adj₁.counit.app P)] [IsIso φ] :
-    ∃ l : J₀.obj (K₁.obj P) ⟶ Q, IsIso l ∧
+    [CategoryTheory.IsIso (adj₁.counit.app P)] [CategoryTheory.IsIso φ] :
+    ∃ l : J₀.obj (K₁.obj P) ⟶ Q, CategoryTheory.IsIso l ∧
       pushTransition adj₀ adj₁ tri P φ = adj₀.unit.app (K₁.obj P) ≫ K₀.map l :=
   ⟨_, inferInstance, rfl⟩
 
 end CategoryTheory.Adjunction
+end Stacks

@@ -59,7 +59,7 @@ it is exact, so that it commutes with the cohomology functors of the derived cat
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.SheafOfModules.SupportedSections
 

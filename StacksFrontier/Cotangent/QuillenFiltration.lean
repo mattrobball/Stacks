@@ -235,7 +235,7 @@ namespace CommAlgCat
 open Stacks.ChaoticSite Stacks.ChaoticSite.GeneralValued
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (κ : Cardinal.{u})
-  (U : CosimplicialObject (smallBoundedPolynomialSite A B κ))
+  (U : CosimplicialObject (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ))
 
 /-- **The complex `C` of [Stacks, Tag 08RF]**: the extended Moore cochain complex of
 `Ō = 𝒪 ⊗_A B̲` evaluated on the cosimplicial object `U_•` of the small model of the polynomial
@@ -244,45 +244,45 @@ site.  It is concentrated in cohomological degrees `≤ 0`, with `H^{-n}(C) = H_
 This is an `abbrev` so that the degreewise exactness of the extended Moore cochain complex, and
 with it the monomorphisms and isomorphisms the filtration below is assembled from, are visible to
 instance search. -/
-abbrev quillenComplex : CochainComplex (ModuleCat.{u} B) ℤ :=
-  (mooreCochainComplex U (ModuleCat.{u} B)).obj (smallPolynomialQuotientModule A B κ)
+abbrev _root_.Stacks.CommAlgCat.quillenComplex : CochainComplex (ModuleCat.{u} B) ℤ :=
+  (mooreCochainComplex U (ModuleCat.{u} B)).obj (Stacks.CommAlgCat.smallPolynomialQuotientModule A B κ)
 
 /-- **The extended Moore cochain complex of `𝒦ⁿ(U_•)`**, the `n`-th step of the naive filtration
 of `CommAlgCat.quillenComplex`. -/
-abbrev quillenAugmentationComplex (n : ℕ) : CochainComplex (ModuleCat.{u} B) ℤ :=
-  (mooreCochainComplex U (ModuleCat.{u} B)).obj (smallPolynomialAugmentationIdealPow A B κ n)
+abbrev _root_.Stacks.CommAlgCat.quillenAugmentationComplex (n : ℕ) : CochainComplex (ModuleCat.{u} B) ℤ :=
+  (mooreCochainComplex U (ModuleCat.{u} B)).obj (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n)
 
 /-- The inclusions `𝒦ᵐ ⊆ 𝒦ⁿ` are compatible with the inclusions into `Ō`. -/
-lemma smallPolynomialAugmentationIdealPowMap_comp_ι {n m : ℕ} (h : n ≤ m) :
-    smallPolynomialAugmentationIdealPowMap A B κ h ≫
-        smallPolynomialAugmentationIdealPowι A B κ n =
-      smallPolynomialAugmentationIdealPowι A B κ m :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap_comp_ι {n m : ℕ} (h : n ≤ m) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap A B κ h ≫
+        Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B κ n =
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B κ m :=
   NatTrans.ext (funext fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => rfl))
 
 /-- **The inclusion `𝒦ⁿ ⊆ Ō` is a monomorphism of presheaves**: over every object of the site it
 is the inclusion of a submodule. -/
-instance mono_smallPolynomialAugmentationIdealPowι (n : ℕ) :
-    Mono (smallPolynomialAugmentationIdealPowι A B κ n) := by
-  have : ∀ X, Mono ((smallPolynomialAugmentationIdealPowι A B κ n).app X) := fun X =>
+instance _root_.Stacks.CommAlgCat.mono_smallPolynomialAugmentationIdealPowι (n : ℕ) :
+    Mono (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B κ n) := by
+  have : ∀ X, Mono ((Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B κ n).app X) := fun X =>
     (ModuleCat.mono_iff_injective _).2 Subtype.coe_injective
   exact NatTrans.mono_of_mono_app _
 
 /-- **The inclusion `𝒦ᵐ ⊆ 𝒦ⁿ` is a monomorphism of presheaves**, because the composite
 `𝒦ᵐ ⊆ 𝒦ⁿ ⊆ Ō` is. -/
-instance mono_smallPolynomialAugmentationIdealPowMap {n m : ℕ} (h : n ≤ m) :
-    Mono (smallPolynomialAugmentationIdealPowMap A B κ h) :=
-  mono_of_mono_fac (smallPolynomialAugmentationIdealPowMap_comp_ι A B κ h)
+instance _root_.Stacks.CommAlgCat.mono_smallPolynomialAugmentationIdealPowMap {n m : ℕ} (h : n ≤ m) :
+    Mono (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap A B κ h) :=
+  mono_of_mono_fac (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap_comp_ι A B κ h)
 
 /-- **The zeroth step of the augmentation filtration is the whole of `Ō`**: the submodule
 `𝒦(U)⁰` is `⊤`, so its inclusion is bijective. -/
-instance isIso_smallPolynomialAugmentationIdealPowι_zero :
-    IsIso (smallPolynomialAugmentationIdealPowι A B κ 0) := by
-  have : ∀ X, IsIso ((smallPolynomialAugmentationIdealPowι A B κ 0).app X) := fun X => by
-    have : Mono ((smallPolynomialAugmentationIdealPowι A B κ 0).app X) :=
+instance _root_.Stacks.CommAlgCat.isIso_smallPolynomialAugmentationIdealPowι_zero :
+    IsIso (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B κ 0) := by
+  have : ∀ X, IsIso ((Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B κ 0).app X) := fun X => by
+    have : Mono ((Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B κ 0).app X) :=
       (ModuleCat.mono_iff_injective _).2 Subtype.coe_injective
-    have : Epi ((smallPolynomialAugmentationIdealPowι A B κ 0).app X) :=
+    have : Epi ((Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B κ 0).app X) :=
       (ModuleCat.epi_iff_surjective _).2 fun y =>
-        ⟨⟨y, by rw [smallPolynomialAugmentationIdealPowSubmodule_zero]; exact Submodule.mem_top⟩,
+        ⟨⟨y, by rw [Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule_zero]; exact Submodule.mem_top⟩,
           rfl⟩
     exact isIso_of_mono_of_epi _
   exact NatIso.isIso_of_isIso_app _
@@ -292,113 +292,113 @@ instance isIso_smallPolynomialAugmentationIdealPowι_zero :
 `p ≤ 0` this is the whole complex `C` up to canonical isomorphism, and for `p ≥ 1` it is the
 truncation of the `p`-th step of the naive filtration, which is what makes the filtration
 degreewise finite. -/
-abbrev quillenFiltrationObj (p : ℤ) : CochainComplex (ModuleCat.{u} B) ℤ :=
-  (quillenAugmentationComplex A B κ U p.toNat).truncLE (-(p.toNat : ℤ))
+abbrev _root_.Stacks.CommAlgCat.quillenFiltrationObj (p : ℤ) : CochainComplex (ModuleCat.{u} B) ℤ :=
+  (Stacks.CommAlgCat.quillenAugmentationComplex A B κ U p.toNat).truncLE (-(p.toNat : ℤ))
 
 /-- **The inclusion `τ^{≤ -p⁺}(𝒦^{p⁺}(U_•)) ⟶ 𝒦^{p⁺}(U_•)`** of the step `F^p` into the
 corresponding step of the naive filtration. -/
-abbrev quillenFiltrationTruncι (p : ℤ) :
-    quillenFiltrationObj A B κ U p ⟶ quillenAugmentationComplex A B κ U p.toNat :=
-  (quillenAugmentationComplex A B κ U p.toNat).ιTruncLE (-(p.toNat : ℤ))
+abbrev _root_.Stacks.CommAlgCat.quillenFiltrationTruncι (p : ℤ) :
+    Stacks.CommAlgCat.quillenFiltrationObj A B κ U p ⟶ Stacks.CommAlgCat.quillenAugmentationComplex A B κ U p.toNat :=
+  (Stacks.CommAlgCat.quillenAugmentationComplex A B κ U p.toNat).ιTruncLE (-(p.toNat : ℤ))
 
 /-- **The inclusion `F^p ⟶ C`** of a step of the filtration into the complex: the inclusion into
 the naive step followed by the extended Moore cochain complex of `𝒦^{p⁺} ⊆ Ō`. -/
-abbrev quillenFiltrationι (p : ℤ) :
-    quillenFiltrationObj A B κ U p ⟶ quillenComplex A B κ U :=
-  quillenFiltrationTruncι A B κ U p ≫
+abbrev _root_.Stacks.CommAlgCat.quillenFiltrationι (p : ℤ) :
+    Stacks.CommAlgCat.quillenFiltrationObj A B κ U p ⟶ Stacks.CommAlgCat.quillenComplex A B κ U :=
+  Stacks.CommAlgCat.quillenFiltrationTruncι A B κ U p ≫
     (mooreCochainComplex U (ModuleCat.{u} B)).map
-      (smallPolynomialAugmentationIdealPowι A B κ p.toNat)
+      (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B κ p.toNat)
 
 /-- **The filtration is the whole complex in filtration degree `0`**: there the step `F^0` is
 `τ^{≤ 0}(𝒦^0(U_•))`, and both the truncation, the complex being concentrated in degrees `≤ 0`,
 and the inclusion `𝒦^0 ⊆ Ō` are isomorphisms. -/
-instance isIso_quillenFiltrationι_zero : IsIso (quillenFiltrationι A B κ U 0) := by
-  have h : IsIso ((quillenAugmentationComplex A B κ U 0).ιTruncLE 0 ≫
+instance _root_.Stacks.CommAlgCat.isIso_quillenFiltrationι_zero : IsIso (Stacks.CommAlgCat.quillenFiltrationι A B κ U 0) := by
+  have h : IsIso ((Stacks.CommAlgCat.quillenAugmentationComplex A B κ U 0).ιTruncLE 0 ≫
       (mooreCochainComplex U (ModuleCat.{u} B)).map
-        (smallPolynomialAugmentationIdealPowι A B κ 0)) := inferInstance
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B κ 0)) := inferInstance
   exact h
 
 /-- **The inclusion `F^q ⊆ F^p` for `p ≤ q`**, obtained by factoring the composite
 `F^q ⟶ 𝒦^{q⁺}(U_•) ⟶ 𝒦^{p⁺}(U_•)` through the canonical truncation `τ^{≤ -p⁺}`, which it does
 because `F^q` is concentrated in degrees `≤ -q⁺ ≤ -p⁺`. -/
-def quillenFiltrationMap {p q : ℤ} (h : p ≤ q) :
-    quillenFiltrationObj A B κ U q ⟶ quillenFiltrationObj A B κ U p :=
-  let : (quillenFiltrationObj A B κ U q).IsStrictlyLE (-(p.toNat : ℤ)) :=
-    (quillenFiltrationObj A B κ U q).isStrictlyLE_of_le (-(q.toNat : ℤ)) (-(p.toNat : ℤ))
+def _root_.Stacks.CommAlgCat.quillenFiltrationMap {p q : ℤ} (h : p ≤ q) :
+    Stacks.CommAlgCat.quillenFiltrationObj A B κ U q ⟶ Stacks.CommAlgCat.quillenFiltrationObj A B κ U p :=
+  let : (Stacks.CommAlgCat.quillenFiltrationObj A B κ U q).IsStrictlyLE (-(p.toNat : ℤ)) :=
+    (Stacks.CommAlgCat.quillenFiltrationObj A B κ U q).isStrictlyLE_of_le (-(q.toNat : ℤ)) (-(p.toNat : ℤ))
       (by omega)
-  CochainComplex.liftTruncLE
-    (quillenFiltrationTruncι A B κ U q ≫
+  Stacks.CochainComplex.liftTruncLE
+    (Stacks.CommAlgCat.quillenFiltrationTruncι A B κ U q ≫
       (mooreCochainComplex U (ModuleCat.{u} B)).map
-        (smallPolynomialAugmentationIdealPowMap A B κ (show p.toNat ≤ q.toNat by omega)))
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap A B κ (show p.toNat ≤ q.toNat by omega)))
     (-(p.toNat : ℤ))
 
 /-- **The characterising property of the step maps**: `F^q ⟶ F^p ⟶ 𝒦^{p⁺}(U_•)` is
 `F^q ⟶ 𝒦^{q⁺}(U_•) ⟶ 𝒦^{p⁺}(U_•)`.  This is the defining equation of
 `CochainComplex.liftTruncLE`. -/
-lemma quillenFiltrationMap_comp_truncι {p q : ℤ} (h : p ≤ q) :
-    quillenFiltrationMap A B κ U h ≫ quillenFiltrationTruncι A B κ U p =
-      quillenFiltrationTruncι A B κ U q ≫
+lemma _root_.Stacks.CommAlgCat.quillenFiltrationMap_comp_truncι {p q : ℤ} (h : p ≤ q) :
+    Stacks.CommAlgCat.quillenFiltrationMap A B κ U h ≫ Stacks.CommAlgCat.quillenFiltrationTruncι A B κ U p =
+      Stacks.CommAlgCat.quillenFiltrationTruncι A B κ U q ≫
         (mooreCochainComplex U (ModuleCat.{u} B)).map
-          (smallPolynomialAugmentationIdealPowMap A B κ (show p.toNat ≤ q.toNat by omega)) :=
-  let : (quillenFiltrationObj A B κ U q).IsStrictlyLE (-(p.toNat : ℤ)) :=
-    (quillenFiltrationObj A B κ U q).isStrictlyLE_of_le (-(q.toNat : ℤ)) (-(p.toNat : ℤ))
+          (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap A B κ (show p.toNat ≤ q.toNat by omega)) :=
+  let : (Stacks.CommAlgCat.quillenFiltrationObj A B κ U q).IsStrictlyLE (-(p.toNat : ℤ)) :=
+    (Stacks.CommAlgCat.quillenFiltrationObj A B κ U q).isStrictlyLE_of_le (-(q.toNat : ℤ)) (-(p.toNat : ℤ))
       (by omega)
-  CochainComplex.liftTruncLE_ιTruncLE _ _
+  Stacks.CochainComplex.liftTruncLE_ιTruncLE _ _
 
 /-- **The step maps are compatible with the inclusions into `C`**: `F^q ⟶ F^p ⟶ C` is
 `F^q ⟶ C`.  Together with the fact that those inclusions are monomorphisms this is the whole
 functoriality of the filtration. -/
-lemma quillenFiltrationMap_comp_ι {p q : ℤ} (h : p ≤ q) :
-    quillenFiltrationMap A B κ U h ≫ quillenFiltrationι A B κ U p =
-      quillenFiltrationι A B κ U q := by
-  have hassoc : quillenFiltrationMap A B κ U h ≫ quillenFiltrationι A B κ U p =
-      (quillenFiltrationMap A B κ U h ≫ quillenFiltrationTruncι A B κ U p) ≫
+lemma _root_.Stacks.CommAlgCat.quillenFiltrationMap_comp_ι {p q : ℤ} (h : p ≤ q) :
+    Stacks.CommAlgCat.quillenFiltrationMap A B κ U h ≫ Stacks.CommAlgCat.quillenFiltrationι A B κ U p =
+      Stacks.CommAlgCat.quillenFiltrationι A B κ U q := by
+  have hassoc : Stacks.CommAlgCat.quillenFiltrationMap A B κ U h ≫ Stacks.CommAlgCat.quillenFiltrationι A B κ U p =
+      (Stacks.CommAlgCat.quillenFiltrationMap A B κ U h ≫ Stacks.CommAlgCat.quillenFiltrationTruncι A B κ U p) ≫
         (mooreCochainComplex U (ModuleCat.{u} B)).map
-          (smallPolynomialAugmentationIdealPowι A B κ p.toNat) :=
+          (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B κ p.toNat) :=
     (Category.assoc _ _ _).symm
-  rw [hassoc, quillenFiltrationMap_comp_truncι, Category.assoc, ← Functor.map_comp,
-    smallPolynomialAugmentationIdealPowMap_comp_ι]
+  rw [hassoc, Stacks.CommAlgCat.quillenFiltrationMap_comp_truncι, Category.assoc, ← Functor.map_comp,
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap_comp_ι]
 
 /-- **Each step of the filtration is a subcomplex of `C`**, and the step maps are inclusions. -/
-instance mono_quillenFiltrationMap {p q : ℤ} (h : p ≤ q) :
-    Mono (quillenFiltrationMap A B κ U h) :=
-  mono_of_mono_fac (quillenFiltrationMap_comp_ι A B κ U h)
+instance _root_.Stacks.CommAlgCat.mono_quillenFiltrationMap {p q : ℤ} (h : p ≤ q) :
+    Mono (Stacks.CommAlgCat.quillenFiltrationMap A B κ U h) :=
+  mono_of_mono_fac (Stacks.CommAlgCat.quillenFiltrationMap_comp_ι A B κ U h)
 
 /-- **The filtration as a diagram over `ℤᵒᵖ`.**  Its functoriality is `cancel_mono` applied to
 `CommAlgCat.quillenFiltrationMap_comp_ι`: two step maps with the same source and target agree
 because they agree after the monomorphism `F^p ⟶ C`. -/
-def quillenDiagram : ℤᵒᵖ ⥤ CochainComplex (ModuleCat.{u} B) ℤ where
-  obj p := quillenFiltrationObj A B κ U p.unop
-  map f := quillenFiltrationMap A B κ U (leOfHom f.unop)
+def _root_.Stacks.CommAlgCat.quillenDiagram : ℤᵒᵖ ⥤ CochainComplex (ModuleCat.{u} B) ℤ where
+  obj p := Stacks.CommAlgCat.quillenFiltrationObj A B κ U p.unop
+  map f := Stacks.CommAlgCat.quillenFiltrationMap A B κ U (leOfHom f.unop)
   map_id p := by
-    rw [← cancel_mono (quillenFiltrationι A B κ U p.unop), quillenFiltrationMap_comp_ι,
+    rw [← cancel_mono (Stacks.CommAlgCat.quillenFiltrationι A B κ U p.unop), Stacks.CommAlgCat.quillenFiltrationMap_comp_ι,
       Category.id_comp]
   map_comp {p q r} f g := by
-    rw [← cancel_mono (quillenFiltrationι A B κ U r.unop), quillenFiltrationMap_comp_ι,
-      Category.assoc, quillenFiltrationMap_comp_ι, quillenFiltrationMap_comp_ι]
+    rw [← cancel_mono (Stacks.CommAlgCat.quillenFiltrationι A B κ U r.unop), Stacks.CommAlgCat.quillenFiltrationMap_comp_ι,
+      Category.assoc, Stacks.CommAlgCat.quillenFiltrationMap_comp_ι, Stacks.CommAlgCat.quillenFiltrationMap_comp_ι]
 
 /-- **The inclusions of the filtration into `C`, as a natural transformation** from
 `CommAlgCat.quillenDiagram` to the constant diagram on `CommAlgCat.quillenComplex`. -/
-def quillenFiltrationNatTrans :
-    quillenDiagram A B κ U ⟶ (Functor.const ℤᵒᵖ).obj (quillenComplex A B κ U) where
-  app p := quillenFiltrationι A B κ U p.unop
+def _root_.Stacks.CommAlgCat.quillenFiltrationNatTrans :
+    Stacks.CommAlgCat.quillenDiagram A B κ U ⟶ (Functor.const ℤᵒᵖ).obj (Stacks.CommAlgCat.quillenComplex A B κ U) where
+  app p := Stacks.CommAlgCat.quillenFiltrationι A B κ U p.unop
   naturality p _ f :=
-    (quillenFiltrationMap_comp_ι A B κ U (leOfHom f.unop)).trans
-      (Category.comp_id (quillenFiltrationι A B κ U p.unop)).symm
+    (Stacks.CommAlgCat.quillenFiltrationMap_comp_ι A B κ U (leOfHom f.unop)).trans
+      (Category.comp_id (Stacks.CommAlgCat.quillenFiltrationι A B κ U p.unop)).symm
 
 /-- **The filtered complex of [Stacks, Tag 08RF]**: the complex `C = Ō(U_•)` filtered by the
 subcomplexes `F^p = τ^{≤ -p⁺}(𝒦^{p⁺}(U_•))`. -/
-def quillenFiltered : CochainComplex.Filtered (ModuleCat.{u} B) where
-  X := quillenComplex A B κ U
+def _root_.Stacks.CommAlgCat.quillenFiltered : Stacks.CochainComplex.Filtered (ModuleCat.{u} B) where
+  X := Stacks.CommAlgCat.quillenComplex A B κ U
   filtration :=
-    let : ∀ p : ℤᵒᵖ, Mono ((quillenFiltrationNatTrans A B κ U).app p) := fun p =>
-      inferInstanceAs (Mono (quillenFiltrationι A B κ U p.unop))
-    Filtration.ofDiagram (quillenDiagram A B κ U) (quillenFiltrationNatTrans A B κ U)
+    let : ∀ p : ℤᵒᵖ, Mono ((Stacks.CommAlgCat.quillenFiltrationNatTrans A B κ U).app p) := fun p =>
+      inferInstanceAs (Mono (Stacks.CommAlgCat.quillenFiltrationι A B κ U p.unop))
+    Stacks.CategoryTheory.Filtration.ofDiagram (Stacks.CommAlgCat.quillenDiagram A B κ U) (Stacks.CommAlgCat.quillenFiltrationNatTrans A B κ U)
 
 /-- The step `F^0` of the filtration is the whole complex in every cohomological degree. -/
-private lemma isIso_eval_map_quillenFiltrationι_zero (n : ℤ) :
+private lemma _root_.Stacks.CommAlgCat.isIso_eval_map_quillenFiltrationι_zero (n : ℤ) :
     IsIso ((HomologicalComplex.eval (ModuleCat.{u} B) (ComplexShape.up ℤ) n).map
-      (quillenFiltrationι A B κ U 0)) :=
+      (Stacks.CommAlgCat.quillenFiltrationι A B κ U 0)) :=
   inferInstance
 
 /-- **The filtration is finite in every degree** ([Stacks, Tag 012W]), which is what makes the
@@ -406,27 +406,27 @@ spectral sequence of the filtered complex converge.  It is the whole complex at 
 degree `n` it vanishes at every `p` with `-p < n`, because `F^p` is concentrated in degrees
 `≤ -p⁺`: this is the one thing the canonical truncation is there for, the naive filtration being
 degreewise the `𝒦`-adic filtration of a polynomial ring, where no power vanishes. -/
-theorem isDegreewiseFinite_quillenFiltration :
-    (quillenFiltered A B κ U).filtration.IsDegreewiseFinite := by
+theorem _root_.Stacks.CommAlgCat.isDegreewiseFinite_quillenFiltration :
+    (Stacks.CategoryTheory.Filtration.IsDegreewiseFinite (Stacks.CommAlgCat.quillenFiltered A B κ U).filtration) := by
   intro n
   refine ⟨0, 1 + (n.natAbs : ℤ), ?_, ?_⟩
-  · exact isIso_eval_map_quillenFiltrationι_zero A B κ U n
+  · exact Stacks.CommAlgCat.isIso_eval_map_quillenFiltrationι_zero A B κ U n
   · exact CochainComplex.isZero_of_isStrictlyLE
-      (quillenFiltrationObj A B κ U (1 + (n.natAbs : ℤ)))
+      (Stacks.CommAlgCat.quillenFiltrationObj A B κ U (1 + (n.natAbs : ℤ)))
       (-(((1 + (n.natAbs : ℤ))).toNat : ℤ)) n (by omega)
 
 /-- **The filtration is the whole complex in nonpositive filtration degrees**, which is what makes
 the spectral sequence concentrated in `p ≥ 0`.  It is everything already at `p = 0`, and the
 filtration is decreasing. -/
-theorem filtrationSubobject_quillenFiltered_eq_top (p n : ℤ) (hp : p ≤ 0) :
-    CochainComplex.filtrationSubobject (quillenFiltered A B κ U) p n = ⊤ := by
-  have h0 : CochainComplex.filtrationSubobject (quillenFiltered A B κ U) 0 n = ⊤ := by
-    have : IsIso (((quillenFiltered A B κ U).filtration.ι.app (op 0)).f n) :=
-      isIso_eval_map_quillenFiltrationι_zero A B κ U n
+theorem _root_.Stacks.CommAlgCat.filtrationSubobject_quillenFiltered_eq_top (p n : ℤ) (hp : p ≤ 0) :
+    Stacks.CochainComplex.filtrationSubobject (Stacks.CommAlgCat.quillenFiltered A B κ U) p n = ⊤ := by
+  have h0 : Stacks.CochainComplex.filtrationSubobject (Stacks.CommAlgCat.quillenFiltered A B κ U) 0 n = ⊤ := by
+    have : IsIso (((Stacks.CommAlgCat.quillenFiltered A B κ U).filtration.ι.app (op 0)).f n) :=
+      Stacks.CommAlgCat.isIso_eval_map_quillenFiltrationι_zero A B κ U n
     exact Subobject.mk_eq_top_of_isIso _
   refine eq_top_iff.2 ?_
   rw [← h0]
-  exact CochainComplex.filtrationSubobject_antitone (quillenFiltered A B κ U) p 0 n hp
+  exact Stacks.CochainComplex.filtrationSubobject_antitone (Stacks.CommAlgCat.quillenFiltered A B κ U) p 0 n hp
 
 /-! ### The graded pieces -/
 
@@ -435,13 +435,13 @@ theorem filtrationSubobject_quillenFiltered_eq_top (p n : ℤ) (hp : p ≤ 0) :
 cohomology above degree `-p⁺`, so its canonical truncation there does not change its cohomology.
 This is the second use of the footnote vanishing, the one that gets the filtration into a
 degreewise finite shape. -/
-lemma quasiIso_quillenFiltrationTruncι (hU : IsPointResolution U)
+lemma _root_.Stacks.CommAlgCat.quasiIso_quillenFiltrationTruncι (hU : IsPointResolution U)
     (hvan : ∀ i n : ℕ, i < n →
-      IsZero ((((colim : ((smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} B) ⥤
-          ModuleCat.{u} B)).leftDerived i).obj (smallPolynomialAugmentationIdealPow A B κ n)))
-    (p : ℤ) : QuasiIso (quillenFiltrationTruncι A B κ U p) :=
+      IsZero ((((colim : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} B) ⥤
+          ModuleCat.{u} B)).leftDerived i).obj (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n)))
+    (p : ℤ) : QuasiIso (Stacks.CommAlgCat.quillenFiltrationTruncι A B κ U p) :=
   have := isLE_mooreCochainComplex U hU
-    (smallPolynomialAugmentationIdealPow A B κ p.toNat) p.toNat fun i hi => hvan i p.toNat hi
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ p.toNat) p.toNat fun i hi => hvan i p.toNat hi
   inferInstance
 
 /-- **The comparison of the `p`-th graded piece of the filtration with that of the naive
@@ -449,66 +449,66 @@ filtration.**  Both are cokernels of an inclusion -- the graded piece `gr^p` of 
 by definition the cokernel of `F^{p+1} ⟶ F^p` -- and the map is the one induced on cokernels by
 the square whose vertical maps are the inclusions `F^{p+1} ⟶ 𝒦^{p+1}(U_•)` and
 `F^p ⟶ 𝒦^p(U_•)`. -/
-def quillenGradedCompare (p : ℕ) :
-    (FilteredObject.gr (p : ℤ)).obj (quillenFiltered A B κ U) ⟶
+def _root_.Stacks.CommAlgCat.quillenGradedCompare (p : ℕ) :
+    (Stacks.CategoryTheory.FilteredObject.gr (p : ℤ)).obj (Stacks.CommAlgCat.quillenFiltered A B κ U) ⟶
       cokernel ((mooreCochainComplex U (ModuleCat.{u} B)).map
-        (smallPolynomialAugmentationIdealPowMap A B κ (Nat.le_succ p))) :=
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap A B κ (Nat.le_succ p))) :=
   cokernel.map
-    (quillenFiltrationMap A B κ U (show (p : ℤ) ≤ (p : ℤ) + 1 by omega))
+    (Stacks.CommAlgCat.quillenFiltrationMap A B κ U (show (p : ℤ) ≤ (p : ℤ) + 1 by omega))
     ((mooreCochainComplex U (ModuleCat.{u} B)).map
-      (smallPolynomialAugmentationIdealPowMap A B κ (Nat.le_succ p)))
-    (quillenFiltrationTruncι A B κ U ((p : ℤ) + 1))
-    (quillenFiltrationTruncι A B κ U (p : ℤ))
-    (quillenFiltrationMap_comp_truncι A B κ U (show (p : ℤ) ≤ (p : ℤ) + 1 by omega)).symm
+      (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap A B κ (Nat.le_succ p)))
+    (Stacks.CommAlgCat.quillenFiltrationTruncι A B κ U ((p : ℤ) + 1))
+    (Stacks.CommAlgCat.quillenFiltrationTruncι A B κ U (p : ℤ))
+    (Stacks.CommAlgCat.quillenFiltrationMap_comp_truncι A B κ U (show (p : ℤ) ≤ (p : ℤ) + 1 by omega)).symm
 
 /-- **The comparison of the graded pieces is a quasi-isomorphism**, by
 `CochainComplex.quasiIso_cokernelMap` and the two quasi-isomorphisms
 `CommAlgCat.quasiIso_quillenFiltrationTruncι`. -/
-lemma quasiIso_quillenGradedCompare (hU : IsPointResolution U)
+lemma _root_.Stacks.CommAlgCat.quasiIso_quillenGradedCompare (hU : IsPointResolution U)
     (hvan : ∀ i n : ℕ, i < n →
-      IsZero ((((colim : ((smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} B) ⥤
-          ModuleCat.{u} B)).leftDerived i).obj (smallPolynomialAugmentationIdealPow A B κ n)))
-    (p : ℕ) : QuasiIso (quillenGradedCompare A B κ U p) := by
-  have := quasiIso_quillenFiltrationTruncι A B κ U hU hvan ((p : ℤ) + 1)
-  have := quasiIso_quillenFiltrationTruncι A B κ U hU hvan (p : ℤ)
-  exact CochainComplex.quasiIso_cokernelMap _ _ (quillenFiltrationTruncι A B κ U ((p : ℤ) + 1))
-    (quillenFiltrationTruncι A B κ U p) (quillenFiltrationMap_comp_truncι A B κ U (by omega))
+      IsZero ((((colim : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} B) ⥤
+          ModuleCat.{u} B)).leftDerived i).obj (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n)))
+    (p : ℕ) : QuasiIso (Stacks.CommAlgCat.quillenGradedCompare A B κ U p) := by
+  have := Stacks.CommAlgCat.quasiIso_quillenFiltrationTruncι A B κ U hU hvan ((p : ℤ) + 1)
+  have := Stacks.CommAlgCat.quasiIso_quillenFiltrationTruncι A B κ U hU hvan (p : ℤ)
+  exact Stacks.CochainComplex.quasiIso_cokernelMap _ _ (Stacks.CommAlgCat.quillenFiltrationTruncι A B κ U ((p : ℤ) + 1))
+    (Stacks.CommAlgCat.quillenFiltrationTruncι A B κ U p) (Stacks.CommAlgCat.quillenFiltrationMap_comp_truncι A B κ U (by omega))
 
 /-- **The `p`-th graded piece of the naive filtration is the extended Moore cochain complex of
 `𝒦^p/𝒦^{p+1}`**: the sequence `0 → 𝒦^{p+1} → 𝒦^p → 𝒦^p/𝒦^{p+1} → 0` is short exact and the
 extended Moore cochain complex functor is exact. -/
-def quillenNaiveGradedIso (p : ℕ) :
+def _root_.Stacks.CommAlgCat.quillenNaiveGradedIso (p : ℕ) :
     cokernel ((mooreCochainComplex U (ModuleCat.{u} B)).map
-        (smallPolynomialAugmentationIdealPowMap A B κ (Nat.le_succ p))) ≅
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap A B κ (Nat.le_succ p))) ≅
       (mooreCochainComplex U (ModuleCat.{u} B)).obj
-        (smallPolynomialAugmentationGraded A B κ p) :=
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ p) :=
   Stacks.cokernelIsoShortExactX₃ (mooreCochainComplex_map_shortExact U
-    (shortExact_smallPolynomialAugmentationGradedShortComplex A B κ p))
+    (Stacks.CommAlgCat.shortExact_smallPolynomialAugmentationGradedShortComplex A B κ p))
 
 /-- **The `p`-th graded piece of the filtration, in cohomological degree `p + q`, is the
 cohomology of the extended Moore cochain complex of `Sym^p_{B̲}(Ω)`** — given the identification
 `hsym` of the graded pieces of the augmentation filtration with the symmetric powers and the
 footnote vanishing `hvan`.  The three steps are the comparison with the naive filtration, the
 exactness of the extended Moore cochain complex, and `hsym`. -/
-def quillenGradedHomologyIso (hU : IsPointResolution U)
-    (hsym : ∀ n : ℕ, smallPolynomialAugmentationGraded A B κ n ≅
-      symmetricPowerDiagram (smallBoundedPolynomialSite A B κ) (B : Type u)
-        (smallPolynomialCotangentModulePresheaf A B κ) n)
+def _root_.Stacks.CommAlgCat.quillenGradedHomologyIso (hU : IsPointResolution U)
+    (hsym : ∀ n : ℕ, Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ n ≅
+      symmetricPowerDiagram (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ) (B : Type u)
+        (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B κ) n)
     (hvan : ∀ i n : ℕ, i < n →
-      IsZero ((((colim : ((smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} B) ⥤
-          ModuleCat.{u} B)).leftDerived i).obj (smallPolynomialAugmentationIdealPow A B κ n)))
+      IsZero ((((colim : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} B) ⥤
+          ModuleCat.{u} B)).leftDerived i).obj (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n)))
     (p : ℕ) (q : ℤ) :
-    ((FilteredObject.gr (p : ℤ)).obj (quillenFiltered A B κ U)).homology ((p : ℤ) + q) ≅
+    ((Stacks.CategoryTheory.FilteredObject.gr (p : ℤ)).obj (Stacks.CommAlgCat.quillenFiltered A B κ U)).homology ((p : ℤ) + q) ≅
       ((mooreCochainComplex U (ModuleCat.{u} B)).obj
-        (symmetricPowerDiagram (smallBoundedPolynomialSite A B κ) (B : Type u)
-          (smallPolynomialCotangentModulePresheaf A B κ) p)).homology ((p : ℤ) + q) := by
-  have := quasiIso_quillenGradedCompare A B κ U hU hvan p
-  have : IsIso (HomologicalComplex.homologyMap (quillenGradedCompare A B κ U p)
+        (symmetricPowerDiagram (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ) (B : Type u)
+          (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B κ) p)).homology ((p : ℤ) + q) := by
+  have := Stacks.CommAlgCat.quasiIso_quillenGradedCompare A B κ U hU hvan p
+  have : IsIso (HomologicalComplex.homologyMap (Stacks.CommAlgCat.quillenGradedCompare A B κ U p)
       ((p : ℤ) + q)) := (quasiIsoAt_iff_isIso_homologyMap _ _).1 inferInstance
-  exact asIso (HomologicalComplex.homologyMap (quillenGradedCompare A B κ U p)
+  exact asIso (HomologicalComplex.homologyMap (Stacks.CommAlgCat.quillenGradedCompare A B κ U p)
       ((p : ℤ) + q)) ≪≫
     (HomologicalComplex.homologyFunctor (ModuleCat.{u} B) (ComplexShape.up ℤ)
-      ((p : ℤ) + q)).mapIso (quillenNaiveGradedIso A B κ U p ≪≫
+      ((p : ℤ) + q)).mapIso (Stacks.CommAlgCat.quillenNaiveGradedIso A B κ U p ≪≫
         (mooreCochainComplex U (ModuleCat.{u} B)).mapIso (hsym p))
 
 end CommAlgCat
@@ -525,59 +525,59 @@ variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 `htor` of `H_k(C_{B/A}, Ō)` with `Tor^A_k(B, B)`: the left hand side is `H_k(C_{B/A}, Ō)` by
 [Stacks, Tag 08Q9].  The degree is taken as a parameter so that
 `CommAlgCat.quillenCohomologyIso` can supply it in unreduced form. -/
-def quillenCohomologyIsoOfNeg
+def _root_.Stacks.CommAlgCat.quillenCohomologyIsoOfNeg
     (htor : ∀ k : ℕ,
-      (((colim : ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+      (((colim : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
             ModuleCat.{u} B) ⥤ ModuleCat.{u} B)).leftDerived k).obj
-          (smallPolynomialQuotientModule A B (standardResolutionVarCardinal A B)) ≅
-        (RingTheory.TorProducts.torBaseChange.{u, u, u} A (B : Type u) k).obj
+          (Stacks.CommAlgCat.smallPolynomialQuotientModule A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) ≅
+        (Stacks.RingTheory.TorProducts.torBaseChange.{u, u, u} A (B : Type u) k).obj
           (ModuleCat.of A (B : Type u)))
     (k : ℕ) (n : ℤ) (hn : n = -(k : ℤ)) :
-    (quillenComplex A B (standardResolutionVarCardinal A B)
-        (standardResolutionSmallCosimplicialObject A B)).homology n ≅ torAbutment A B n :=
-  mooreCochainHomologyLeftDerivedColimIso (standardResolutionSmallCosimplicialObject A B)
-      (isPointResolution_standardResolutionSmallCosimplicialObject A B) _ k n hn ≪≫
-    htor k ≪≫ eqToIso (by rw [hn, torAbutment_neg_natCast])
+    (Stacks.CommAlgCat.quillenComplex A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)
+        (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)).homology n ≅ Stacks.CommAlgCat.torAbutment A B n :=
+  mooreCochainHomologyLeftDerivedColimIso (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
+      (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B) _ k n hn ≪≫
+    htor k ≪≫ eqToIso (by rw [hn, Stacks.CommAlgCat.torAbutment_neg_natCast])
 
 /-- **The cohomology of `C` is `Tor^A_{-n}(B, B)`**, given the identification `htor` of
 `H_k(C_{B/A}, Ō)` with `Tor^A_k(B, B)`.  In positive cohomological degree both sides vanish --
 the complex because it is concentrated in degrees `≤ 0`, the abutment by definition -- and in
 nonpositive degree this is `CommAlgCat.quillenCohomologyIsoOfNeg`. -/
-def quillenCohomologyIso
+def _root_.Stacks.CommAlgCat.quillenCohomologyIso
     (htor : ∀ k : ℕ,
-      (((colim : ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+      (((colim : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
             ModuleCat.{u} B) ⥤ ModuleCat.{u} B)).leftDerived k).obj
-          (smallPolynomialQuotientModule A B (standardResolutionVarCardinal A B)) ≅
-        (RingTheory.TorProducts.torBaseChange.{u, u, u} A (B : Type u) k).obj
+          (Stacks.CommAlgCat.smallPolynomialQuotientModule A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) ≅
+        (Stacks.RingTheory.TorProducts.torBaseChange.{u, u, u} A (B : Type u) k).obj
           (ModuleCat.of A (B : Type u)))
     (n : ℤ) :
-    (quillenComplex A B (standardResolutionVarCardinal A B)
-        (standardResolutionSmallCosimplicialObject A B)).homology n ≅ torAbutment A B n :=
-  if hn : n ≤ 0 then quillenCohomologyIsoOfNeg A B htor (-n).toNat n (by omega)
+    (Stacks.CommAlgCat.quillenComplex A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)
+        (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)).homology n ≅ Stacks.CommAlgCat.torAbutment A B n :=
+  if hn : n ≤ 0 then Stacks.CommAlgCat.quillenCohomologyIsoOfNeg A B htor (-n).toNat n (by omega)
   else
     IsZero.iso
-      (isZero_mooreCochainComplex_homology_pos (standardResolutionSmallCosimplicialObject A B)
-        (smallPolynomialQuotientModule A B (standardResolutionVarCardinal A B)) n (by omega))
-      (isZero_torAbutment_of_pos A B (by omega))
+      (isZero_mooreCochainComplex_homology_pos (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
+        (Stacks.CommAlgCat.smallPolynomialQuotientModule A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) n (by omega))
+      (Stacks.CommAlgCat.isZero_torAbutment_of_pos A B (by omega))
 
 /-- **For `p + q = -k ≤ 0` the cohomology of the extended Moore cochain complex of `Sym^p_{B̲}(Ω)`
 in degree `p + q` is `H_k(C_{B/A}, Sym^p_{B̲}(Ω))`**, by [Stacks, Tag 08Q9], and that is the
 entry `H_{-p-q}(C_{B/A}, Sym^p_{B̲}(Ω))` of the first page.  The homological degree `k` is taken
 as a parameter so that `CommAlgCat.quillenSymmetricPowerHomologyIso` can supply it in unreduced
 form. -/
-def quillenSymmetricPowerHomologyIsoOfNeg (p : ℕ) (q : ℤ) (k : ℕ)
+def _root_.Stacks.CommAlgCat.quillenSymmetricPowerHomologyIsoOfNeg (p : ℕ) (q : ℤ) (k : ℕ)
     (hk : (p : ℤ) + q = -(k : ℤ)) :
-    ((mooreCochainComplex (standardResolutionSmallCosimplicialObject A B)
+    ((mooreCochainComplex (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
         (ModuleCat.{u} B)).obj
       (symmetricPowerDiagram
-        (smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B)) (B : Type u)
-        (smallPolynomialCotangentModulePresheaf A B
-          (standardResolutionVarCardinal A B)) p)).homology ((p : ℤ) + q) ≅
-      symmetricPowerSiteHomology A B p (-(p : ℤ) - q) :=
-  mooreCochainHomologyLeftDerivedColimIso (standardResolutionSmallCosimplicialObject A B)
-      (isPointResolution_standardResolutionSmallCosimplicialObject A B) _ k ((p : ℤ) + q) hk ≪≫
+        (Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) (B : Type u)
+        (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B
+          (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) p)).homology ((p : ℤ) + q) ≅
+      Stacks.CommAlgCat.symmetricPowerSiteHomology A B p (-(p : ℤ) - q) :=
+  mooreCochainHomologyLeftDerivedColimIso (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
+      (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B) _ k ((p : ℤ) + q) hk ≪≫
     eqToIso (by
-      rw [show -(p : ℤ) - q = ((k : ℕ) : ℤ) by omega, symmetricPowerSiteHomology_natCast])
+      rw [show -(p : ℤ) - q = ((k : ℕ) : ℤ) by omega, Stacks.CommAlgCat.symmetricPowerSiteHomology_natCast])
 
 /-- **The cohomology of the extended Moore cochain complex of `Sym^p_{B̲}(Ω)` in degree `p + q` is
 `H_{-p-q}(C_{B/A}, Sym^p_{B̲}(Ω))`**, the entry of the first page of Quillen's spectral sequence
@@ -585,21 +585,21 @@ at the bidegree `(p, q)`.  For `p + q ≤ 0` this is
 `CommAlgCat.quillenSymmetricPowerHomologyIsoOfNeg`; for `p + q > 0` both sides vanish, the left
 because the complex does and the right because the symmetric powers are indexed by the natural
 numbers. -/
-def quillenSymmetricPowerHomologyIso (p : ℕ) (q : ℤ) :
-    ((mooreCochainComplex (standardResolutionSmallCosimplicialObject A B)
+def _root_.Stacks.CommAlgCat.quillenSymmetricPowerHomologyIso (p : ℕ) (q : ℤ) :
+    ((mooreCochainComplex (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
         (ModuleCat.{u} B)).obj
       (symmetricPowerDiagram
-        (smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B)) (B : Type u)
-        (smallPolynomialCotangentModulePresheaf A B
-          (standardResolutionVarCardinal A B)) p)).homology ((p : ℤ) + q) ≅
-      symmetricPowerSiteHomology A B p (-(p : ℤ) - q) :=
+        (Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) (B : Type u)
+        (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B
+          (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) p)).homology ((p : ℤ) + q) ≅
+      Stacks.CommAlgCat.symmetricPowerSiteHomology A B p (-(p : ℤ) - q) :=
   if hpq : (p : ℤ) + q ≤ 0 then
-    quillenSymmetricPowerHomologyIsoOfNeg A B p q (-((p : ℤ) + q)).toNat (by omega)
+    Stacks.CommAlgCat.quillenSymmetricPowerHomologyIsoOfNeg A B p q (-((p : ℤ) + q)).toNat (by omega)
   else
     IsZero.iso
-      (isZero_mooreCochainComplex_homology_pos (standardResolutionSmallCosimplicialObject A B) _
+      (isZero_mooreCochainComplex_homology_pos (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B) _
         ((p : ℤ) + q) (by omega))
-      (isZero_symmetricPowerSiteHomology_of_neg A B p (by omega))
+      (Stacks.CommAlgCat.isZero_symmetricPowerSiteHomology_of_neg A B p (by omega))
 
 /-- **The first page of the spectral sequence of the filtered complex is
 `H_{-p-q}(C_{B/A}, Sym^p_{B̲}(Ω))`**, the identification [Stacks, Tag 08RF] asserts.  The first
@@ -607,29 +607,29 @@ page of the spectral sequence of a filtered complex is the cohomology of its ass
 (`AdicFilteredCompletion.nonempty_firstPage_iso_gradedPiece_homology`), the graded pieces here are
 those of the naive filtration up to quasi-isomorphism, and those are the extended Moore cochain
 complexes of the symmetric powers. -/
-def quillenPageOneIso
+def _root_.Stacks.CommAlgCat.quillenPageOneIso
     (hsym : ∀ n : ℕ,
-      smallPolynomialAugmentationGraded A B (standardResolutionVarCardinal A B) n ≅
+      Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) n ≅
         symmetricPowerDiagram
-          (smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B)) (B : Type u)
-          (smallPolynomialCotangentModulePresheaf A B (standardResolutionVarCardinal A B)) n)
+          (Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) (B : Type u)
+          (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) n)
     (hvan : ∀ i n : ℕ, i < n →
       IsZero ((((colim :
-            ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+            ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
               ModuleCat.{u} B) ⥤ ModuleCat.{u} B)).leftDerived i).obj
-        (smallPolynomialAugmentationIdealPow A B (standardResolutionVarCardinal A B) n)))
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) n)))
     (p : ℕ) (q : ℤ) :
-    ((CochainComplex.Filtered.spectralSequenceFunctor.obj
-        (quillenFiltered A B (standardResolutionVarCardinal A B)
-          (standardResolutionSmallCosimplicialObject A B))).page 1).X ((p : ℤ), q) ≅
-      symmetricPowerSiteHomology A B p (-(p : ℤ) - q) :=
-  (AdicFilteredCompletion.nonempty_firstPage_iso_gradedPiece_homology
-      (quillenFiltered A B (standardResolutionVarCardinal A B)
-        (standardResolutionSmallCosimplicialObject A B)) (p : ℤ) q).some ≪≫
-    quillenGradedHomologyIso A B (standardResolutionVarCardinal A B)
-      (standardResolutionSmallCosimplicialObject A B)
-      (isPointResolution_standardResolutionSmallCosimplicialObject A B) hsym hvan p q ≪≫
-    quillenSymmetricPowerHomologyIso A B p q
+    ((Stacks.CochainComplex.Filtered.spectralSequenceFunctor.obj
+        (Stacks.CommAlgCat.quillenFiltered A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)
+          (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B))).page 1).X ((p : ℤ), q) ≅
+      Stacks.CommAlgCat.symmetricPowerSiteHomology A B p (-(p : ℤ) - q) :=
+  (Stacks.AdicFilteredCompletion.nonempty_firstPage_iso_gradedPiece_homology
+      (Stacks.CommAlgCat.quillenFiltered A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)
+        (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)) (p : ℤ) q).some ≪≫
+    Stacks.CommAlgCat.quillenGradedHomologyIso A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)
+      (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
+      (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B) hsym hvan p q ≪≫
+    Stacks.CommAlgCat.quillenSymmetricPowerHomologyIso A B p q
 
 /-- **The filtered complex of Quillen's spectral sequence exists**, hence by
 `CommAlgCat.nonempty_quillenSpectralSequenceData_of_nonempty_quillenFiltrationData` so does the
@@ -641,29 +641,29 @@ filtration degrees are proved here with no hypothesis at all; the two identifica
 of the cohomology with `Tor^A_*(B, B)` is discharged by
 `CommAlgCat.leftDerivedColimQuotientTorIso`; the two that this library does not yet have are
 carried here as the hypotheses `hsym` and `hvan`. -/
-theorem nonempty_quillenFiltrationData
+theorem _root_.Stacks.CommAlgCat.nonempty_quillenFiltrationData
     (hsym : ∀ n : ℕ,
-      smallPolynomialAugmentationGraded A B (standardResolutionVarCardinal A B) n ≅
+      Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) n ≅
         symmetricPowerDiagram
-          (smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B)) (B : Type u)
-          (smallPolynomialCotangentModulePresheaf A B (standardResolutionVarCardinal A B)) n)
+          (Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) (B : Type u)
+          (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) n)
     (hvan : ∀ i n : ℕ, i < n →
       IsZero ((((colim :
-            ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+            ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
               ModuleCat.{u} B) ⥤ ModuleCat.{u} B)).leftDerived i).obj
-        (smallPolynomialAugmentationIdealPow A B (standardResolutionVarCardinal A B) n))) :
-    Nonempty (QuillenFiltrationData A B) :=
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) n))) :
+    Nonempty (Stacks.CommAlgCat.QuillenFiltrationData A B) :=
   ⟨{ complex :=
-       quillenFiltered A B (standardResolutionVarCardinal A B)
-         (standardResolutionSmallCosimplicialObject A B)
+       Stacks.CommAlgCat.quillenFiltered A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)
+         (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
      isDegreewiseFinite :=
-       isDegreewiseFinite_quillenFiltration A B (standardResolutionVarCardinal A B)
-         (standardResolutionSmallCosimplicialObject A B)
+       Stacks.CommAlgCat.isDegreewiseFinite_quillenFiltration A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)
+         (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
      filtrationSubobject_eq_top :=
-       filtrationSubobject_quillenFiltered_eq_top A B (standardResolutionVarCardinal A B)
-         (standardResolutionSmallCosimplicialObject A B)
-     cohomologyIso := quillenCohomologyIso A B (leftDerivedColimQuotientTorIso A B)
-     pageOneIso := quillenPageOneIso A B hsym hvan }⟩
+       Stacks.CommAlgCat.filtrationSubobject_quillenFiltered_eq_top A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)
+         (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
+     cohomologyIso := Stacks.CommAlgCat.quillenCohomologyIso A B (Stacks.CommAlgCat.leftDerivedColimQuotientTorIso A B)
+     pageOneIso := Stacks.CommAlgCat.quillenPageOneIso A B hsym hvan }⟩
 
 /-- **The filtered complex of Quillen's spectral sequence exists for a surjective ring map**, with
 the footnote vanishing `H_i(C_{B/A}, 𝒦ⁿ) = 0` for `i < n` replaced by the pro-nilpotence statement
@@ -673,28 +673,28 @@ dévissage half of that deduction needs the graded pieces of the augmentation fi
 symmetric powers, which is `hsym`, together with the final vanishing clause of
 [Stacks, Tag 08RF], which holds for a surjective `A → B` and is proved in this library
 (`CommAlgCat.isZero_leftDerivedColim_symmetricPower_polynomialCotangent_of_surjective`). -/
-theorem nonempty_quillenFiltrationData_of_surjective
+theorem _root_.Stacks.CommAlgCat.nonempty_quillenFiltrationData_of_surjective
     (h : Function.Surjective (algebraMap A (B : Type u)))
     (hsym : ∀ n : ℕ,
-      smallPolynomialAugmentationGraded A B (standardResolutionVarCardinal A B) n ≅
+      Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) n ≅
         symmetricPowerDiagram
-          (smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B)) (B : Type u)
-          (smallPolynomialCotangentModulePresheaf A B (standardResolutionVarCardinal A B)) n)
-    (hpro : SmallPolynomialAugmentationProNilpotent A B (standardResolutionVarCardinal A B)) :
-    Nonempty (QuillenFiltrationData A B) := by
+          (Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) (B : Type u)
+          (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) n)
+    (hpro : Stacks.CommAlgCat.SmallPolynomialAugmentationProNilpotent A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) :
+    Nonempty (Stacks.CommAlgCat.QuillenFiltrationData A B) := by
   have hgr : ∀ k i : ℕ, i < k →
       IsZero ((((colim :
-            ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+            ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
               ModuleCat.{u} B) ⥤ ModuleCat.{u} B)).leftDerived i).obj
-        (smallPolynomialAugmentationGraded A B (standardResolutionVarCardinal A B) k)) :=
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) k)) :=
     fun k i hik =>
-      (isZero_leftDerivedColim_symmetricPower_polynomialCotangent_of_surjective A B h k i
+      (Stacks.CommAlgCat.isZero_leftDerivedColim_symmetricPower_polynomialCotangent_of_surjective A B h k i
         hik).of_iso ((((colim :
-          ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+          ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
             ModuleCat.{u} B) ⥤ ModuleCat.{u} B)).leftDerived i).mapIso (hsym k))
-  exact nonempty_quillenFiltrationData A B hsym fun i n hin =>
-    isZero_leftDerivedColim_smallPolynomialAugmentationIdealPow A B
-      (standardResolutionVarCardinal A B) hgr hpro i n hin
+  exact Stacks.CommAlgCat.nonempty_quillenFiltrationData A B hsym fun i n hin =>
+    Stacks.CommAlgCat.isZero_leftDerivedColim_smallPolynomialAugmentationIdealPow A B
+      (Stacks.CommAlgCat.standardResolutionVarCardinal A B) hgr hpro i n hin
 
 end CommAlgCat
 

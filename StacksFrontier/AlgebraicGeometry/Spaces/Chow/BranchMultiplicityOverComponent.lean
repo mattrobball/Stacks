@@ -48,13 +48,15 @@ of a branch is the multiplicity of the irreducible component that the branch lie
 * [Stacks Project, Tag 0ENK](https://stacks.math.columbia.edu/tag/0ENK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **The length at a branch is the length at the point below it.** Let `U` be a scheme, `u` a
 point of it, `B` a henselization or a strict henselization of `𝒪_{U, u}`, and `q` a minimal prime
@@ -64,7 +66,7 @@ of `B` lying over the prime `p` of `𝒪_{U, u}`. Then
 
 for `v` the point of `U` cut out by `p`, that is the image of `p` under `Spec 𝒪_{U, u} ⟶ U`. -/
 theorem length_localizationAtPrime_eq_length_stalk_fromSpecStalk_of_isHenselization
-    {U : Scheme.{u}} (u : U) {B : Type w} [CommRing B] [IsLocalRing B]
+    {U : AlgebraicGeometry.Scheme.{u}} (u : U) {B : Type w} [CommRing B] [IsLocalRing B]
     [Algebra ↥(U.presheaf.stalk u) B] (L : Type v) [Field L]
     [Algebra (IsLocalRing.ResidueField ↥(U.presheaf.stalk u)) L]
     [IsLocalRing.IsHenselization ↥(U.presheaf.stalk u) L B]
@@ -78,7 +80,7 @@ theorem length_localizationAtPrime_eq_length_stalk_fromSpecStalk_of_isHenselizat
     Module.length_eq_of_ringEquiv
       (asIso ((U.fromSpecStalk u).stalkMap p)).commRingCatIsoToRingEquiv]
   exact Module.length_eq_of_ringEquiv
-    (StructureSheaf.stalkIso (U.presheaf.stalk u) p).toRingEquiv
+    (AlgebraicGeometry.StructureSheaf.stalkIso (U.presheaf.stalk u) p).toRingEquiv
 
 /-- **The multiplicity of a branch is the multiplicity of the component it lies on.** Let `U` be a
 scheme, `u` a point of it, `B` a henselization or a strict henselization of `𝒪_{U, u}`, and `q` a
@@ -88,7 +90,7 @@ minimal prime of `B` — a branch of `U` at `u`. Then `q` contracts to a minimal
 
   `m_{W, U} = length_{B_q}(B_q)`. -/
 theorem exists_irreducibleComponents_componentMultiplicity_eq_of_isHenselization
-    (U : Scheme.{u}) (u : U) {B : Type w} [CommRing B] [IsLocalRing B]
+    (U : AlgebraicGeometry.Scheme.{u}) (u : U) {B : Type w} [CommRing B] [IsLocalRing B]
     [Algebra ↥(U.presheaf.stalk u) B] (L : Type v) [Field L]
     [Algebra (IsLocalRing.ResidueField ↥(U.presheaf.stalk u)) L]
     [IsLocalRing.IsHenselization ↥(U.presheaf.stalk u) L B]
@@ -115,6 +117,7 @@ theorem exists_irreducibleComponents_componentMultiplicity_eq_of_isHenselization
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The length at a branch of an algebraic space is a length of its structure sheaf at a
 geometric point.** Let `X` be an algebraic space, `V` an étale scheme chart of it, `u` a point of
@@ -126,7 +129,7 @@ the image in `|X|` of the point of the chart cut out by `p`. Then
 
 the right-hand side being the length of Stacks 0EE1 of the structure sheaf at `x̄`. -/
 theorem length_localizationAtPrime_eq_geometricLength_of_isHenselization
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (V : SmallEtale B S hS X) (u : chartScheme V)
     {Bh : Type w} [CommRing Bh] [IsLocalRing Bh]
@@ -153,7 +156,7 @@ component of `|X|`, by `AlgebraicGeometry.Space.isGenericPoint_componentOfBranch
 
   `length_{(Bh)_q}((Bh)_q) = length_{(Bh)_{q'}}((Bh)_{q'})`. -/
 theorem length_localizationAtPrime_eq_of_chartSchemeToPoints_fromSpecStalk_eq
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (V : SmallEtale B S hS X) (u : chartScheme V)
     {Bh : Type w} [CommRing Bh] [IsLocalRing Bh]
@@ -179,3 +182,4 @@ theorem length_localizationAtPrime_eq_of_chartSchemeToPoints_fromSpecStalk_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

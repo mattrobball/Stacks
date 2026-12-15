@@ -34,21 +34,23 @@ affine open itself is supplied by the basis of affine opens, and local Noetheria
 makes `Mathlib`'s `isRegularRing_iff` applicable to its ring of sections.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A regular scheme has empty singular locus. -/
-public theorem singularLocus_eq_empty_of_isRegular {X : Scheme.{u}} (hX : IsRegular X) :
+public theorem singularLocus_eq_empty_of_isRegular {X : AlgebraicGeometry.Scheme.{u}} (hX : IsRegular X) :
     singularLocus X = ∅ :=
   Set.eq_empty_of_forall_notMem fun x hx ↦ hx (IsRegular.isRegularLocalRing_stalk hX x)
 
 /-- A locally Noetherian scheme whose local rings are all regular is regular. -/
-public theorem isRegular_of_singularLocus_eq_empty (X : Scheme.{u}) [IsLocallyNoetherian X]
+public theorem isRegular_of_singularLocus_eq_empty (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (h : singularLocus X = ∅) : IsRegular X := by
   have hreg : ∀ y : X, IsRegularLocalRing (X.presheaf.stalk y) := by
     intro y
@@ -60,7 +62,7 @@ public theorem isRegular_of_singularLocus_eq_empty (X : Scheme.{u}) [IsLocallyNo
   obtain ⟨-, ⟨V, hV, rfl⟩, hxV, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   refine ⟨⟨V, hV⟩, hxV, ?_⟩
-  have _ : IsNoetherianRing Γ(X, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
+  have _ : IsNoetherianRing Γ(X, V) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
   rw [isRegularRing_iff]
   intro p hp
   have hmemV : hV.fromSpec (⟨p, hp⟩ : PrimeSpectrum Γ(X, V)) ∈ V := by
@@ -79,10 +81,11 @@ public theorem isRegular_of_singularLocus_eq_empty (X : Scheme.{u}) [IsLocallyNo
       (Localization.AtPrime p)).toRingEquiv
 
 /-- A locally Noetherian scheme is regular exactly when its singular locus is empty. -/
-public theorem isRegular_iff_singularLocus_eq_empty (X : Scheme.{u}) [IsLocallyNoetherian X] :
+public theorem isRegular_iff_singularLocus_eq_empty (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] :
     IsRegular X ↔ singularLocus X = ∅ :=
   ⟨singularLocus_eq_empty_of_isRegular, isRegular_of_singularLocus_eq_empty X⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

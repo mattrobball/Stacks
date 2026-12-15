@@ -192,9 +192,9 @@ end UnitOnBase
 
 namespace RelativeProjPoints
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : P ⟶ X}
-  (d : RelativeProjPoints B S hS π) (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X P : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : P ⟶ X}
+  (d : Stacks.AlgebraicGeometry.Space.RelativeProjPoints B S hS π) (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (f : yoneda.obj T ⟶ X)
 
 /-! ### Stacks 01NR at a scheme point of the base -/
 
@@ -204,7 +204,7 @@ the `ℤ`-graded algebra `⨁_{n ∈ ℤ} 𝒪(n)`, the identifications of its p
 twists on the projective-spectrum charts, and the homogeneous-section map `ψ`.
 
 It is produced with no hypothesis beyond the algebra: `twistDataOfGradedAlgebra` is total. -/
-noncomputable def pointTwistData : TwistData (d.algebra T f) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.pointTwistData : TwistData (d.algebra T f) :=
   twistDataOfGradedAlgebra (d.algebra T f)
 
 /-- **Stacks 084D, clause (1), after base change to a scheme point of the base.**  The
@@ -218,33 +218,33 @@ d.fibreIso identifies with the scheme of T x_X Proj_X(A). It is Tag 01NR's grade
 which is what the tag asks the base change to agree with. Quasi-coherence of the pieces is NOT \
 part of this type; it is isQuasicoherent_pointTwist below. The sheaf on Proj_X(A) itself is NOT \
 produced here"]
-noncomputable def pointTwistAlgebra :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.pointTwistAlgebra :
     SchemeGradedAlgebra (relativeProj (d.algebra T f)).scheme :=
   (d.pointTwistData T f).algebra
 
 /-- The `n`-th homogeneous piece of `pointTwistAlgebra` is the twist
 `AlgebraicGeometry.Space.RelativeProjPoints.pointTwist` at the scheme point. -/
-theorem pointTwistAlgebra_piece (n : ℤ) : (d.pointTwistAlgebra T f).piece n = d.pointTwist T f n :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.pointTwistAlgebra_piece (n : ℤ) : (d.pointTwistAlgebra T f).piece n = d.pointTwist T f n :=
   rfl
 
 /-- **Stacks 084D, quasi-coherence of the twists after base change to a scheme point.** -/
 @[stacks 084D "the base-change clause, quasi-coherence half: every homogeneous twist O(n) on the \
 base change Proj_T(f^*A) of the relative Proj along a scheme point f : T -> X of the base is a \
 quasi-coherent module"]
-theorem isQuasicoherent_pointTwist (n : ℤ) : (d.pointTwist T f n).IsQuasicoherent :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.isQuasicoherent_pointTwist (n : ℤ) : (d.pointTwist T f n).IsQuasicoherent :=
   (d.pointTwistData T f).isQuasicoherent n
 
 /-- The multiplication `𝒪(i) × 𝒪(j) ⟶ 𝒪(i + j)` of the twists at a scheme point of the base. -/
-noncomputable def pointTwistMul (i j : ℤ) :
-    (d.pointTwist T f i).BilinearMap (d.pointTwist T f j) (d.pointTwist T f (i + j)) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.pointTwistMul (i j : ℤ) :
+    (Stacks.SheafOfModules.BilinearMap (d.pointTwist T f i) (d.pointTwist T f j) (d.pointTwist T f (i + j))) :=
   (d.pointTwistAlgebra T f).mul i j
 
 /-- The unit of the twists at a scheme point of the base, a global section of `𝒪(0)`. -/
-noncomputable def pointTwistOne : (d.pointTwist T f 0).sections :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.pointTwistOne : (d.pointTwist T f 0).sections :=
   (d.pointTwistAlgebra T f).one
 
 /-- The multiplication of the twists is commutative. -/
-theorem pointTwistMul_comm (i j : ℤ) (V : (relativeProj (d.algebra T f)).scheme.Opensᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.pointTwistMul_comm (i j : ℤ) (V : (relativeProj (d.algebra T f)).scheme.Opensᵒᵖ)
     (a : (d.pointTwist T f i).val.obj V) (b : (d.pointTwist T f j).val.obj V) :
     HEq ((d.pointTwistMul T f i j).app V a b) ((d.pointTwistMul T f j i).app V b a) :=
   (d.pointTwistData T f).mul_comm i j V a b
@@ -266,7 +266,7 @@ that Tag 01NR produces psi in. This declaration is the family of maps and nothin
 preserves the unit, is multiplicative, and is Tag 01MP's homogeneous-section map on the charts \
 are the three companion theorems pointPsi_one, pointPsi_mul and pointPsi_chart below. psi on \
 Proj_X(A) itself is NOT produced here"]
-noncomputable def pointPsi (n : ℕ) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.pointPsi (n : ℕ) :
     (d.algebra T f).piece (n : ℤ) ⟶
       (Scheme.Modules.pushforward (relativeProj (d.algebra T f)).toBase).obj
         (d.pointTwist T f (n : ℤ)) :=
@@ -276,20 +276,20 @@ noncomputable def pointPsi (n : ℕ) :
 image of `U`, read as a section over `U` of the direct image of `𝒪(0)`
 (`Stacks.AlgebraicGeometry.RelativeProjTwists.TwistData.unitOnBase`), so that both sides are
 sections of one module. -/
-theorem pointPsi_one (U : ((BigFppfOver.toScheme B S hS).obj T).Opens) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.pointPsi_one (U : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).Opens) :
     ((d.pointTwistData T f).ψ 0).val.app (op U) ((d.algebra T f).one U) =
       (d.pointTwistData T f).unitOnBase U :=
   (d.pointTwistData T f).ψ_zero_one_eq_unitOnBase U
 
 /-- The degree-`n + m` product of two homogeneous local sections of `f^*𝒜`, read in the degree
 `((n + m : ℕ) : ℤ)` that indexes the degree-`n + m` component of `ψ`. -/
-noncomputable def algebraMulNat (U : ((BigFppfOver.toScheme B S hS).obj T).Opens) (n m : ℕ)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.algebraMulNat (U : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).Opens) (n m : ℕ)
     (a : (d.algebra T f).sectionPieces U n) (b : (d.algebra T f).sectionPieces U m) :
     Γ((d.algebra T f).piece ((n + m : ℕ) : ℤ), U) :=
   (Int.natCast_add n m).symm ▸ ((d.algebra T f).mul (n : ℤ) (m : ℤ)).app U a b
 
 /-- **`ψ` is multiplicative.** -/
-theorem pointPsi_mul (U : ((BigFppfOver.toScheme B S hS).obj T).Opens) (n m : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.pointPsi_mul (U : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).Opens) (n m : ℕ)
     (a : (d.algebra T f).sectionPieces U n) (b : (d.algebra T f).sectionPieces U m) :
     HEq
       (((d.pointTwistData T f).ψ (n + m)).val.app (op U) (d.algebraMulNat T f U n m a b))
@@ -303,11 +303,11 @@ theorem pointPsi_mul (U : ((BigFppfOver.toScheme B S hS).obj T).Opens) (n m : �
 identification of Stacks 01NR over an affine open `U` of the scheme of `T`, the degree-`n`
 component of `ψ` is the map `Stacks.AlgebraicGeometry.RelativeProjTwists.degreeSection` of the
 graded ring of sections. -/
-theorem pointPsi_chart (U : ((BigFppfOver.toScheme B S hS).obj T).Opens)
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.pointPsi_chart (U : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).Opens)
     (hU : IsAffineOpen U) (n : ℕ) (a : (d.algebra T f).sectionPieces U n) :
     letI := (d.pointTwistData T f).chartData.chart_isOpenImmersion U hU
     (d.pointTwistData T f).chartData.mapSection U hU (n : ℤ) ⊤
-      (degreeSection ((d.algebra T f).grading U) n
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ((d.algebra T f).grading U) n
         ⟨DirectSum.of ((d.algebra T f).sectionPieces U) n a,
           (d.algebra T f).of_mem_grading U a⟩) =
       ((d.pointTwistData T f).chartData.chart_range U hU).symm ▸
@@ -331,7 +331,7 @@ change Proj_T(f^*A) of the relative Proj along a scheme point f : T -> X of the 
 canonical homomorphism psi : pi_T^*(f^*A) -> (+)_n O(n) of sheaves of Z-graded algebras \
 (multiplicative by construction), whose degree-n components for n >= 0 are the adjoint transposes \
 of pointPsi. psi on Proj_X(A) itself is NOT produced here"]
-noncomputable def pointPsiHom :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.pointPsiHom :
     Stacks.PullbackGradedAlgebra.pullbackGradedAlgebra
         (Stacks.AlgebraicGeometry.RelativeProjQcohSheaf.ringedSpaceHom
           (relativeProj (d.algebra T f)).toBase)
@@ -342,7 +342,7 @@ noncomputable def pointPsiHom :
 
 /-- In a degree `n ≥ 0` the component of `ψ` is the transpose of `pointPsi` across the
 adjunction `π_T^* ⊣ (π_T)_*`. -/
-theorem pointPsiHom_app_natCast (n : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.pointPsiHom_app_natCast (n : ℕ) :
     (d.pointPsiHom T f).app (n : ℤ) =
       ((Scheme.Modules.pullbackPushforwardAdjunction
         (relativeProj (d.algebra T f)).toBase).homEquiv _ _).symm (d.pointPsi T f n) :=
@@ -361,8 +361,8 @@ statement at one point at a time, and it is the scheme-point case of the `θ` of
 inverse image of (+)_d O_{Proj_T(f^*A)}(d) along the base-change morphism is \
 (+)_d O_{Proj_Z(g^*f^*A)}(d) as Z-graded algebras. This is Tag 01O3's theta, and it is the \
 scheme-point case of the theta of Tag 085C"]
-noncomputable def pointTwistTheta {Z : Scheme.{u}}
-    (g : Z ⟶ (BigFppfOver.toScheme B S hS).obj T) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.pointTwistTheta {Z : Scheme.{u}}
+    (g : Z ⟶ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) :
     pbAlgS (baseChangeHom (d.algebra T f) g) (d.pointTwistAlgebra T f) ≅
       Stacks.AlgebraicGeometry.Tag07ZGTwist.twistAlgebra ((d.algebra T f).pullback g) :=
   pulledTwistIso (d.algebra T f) g
@@ -383,7 +383,7 @@ on `Proj_Z(g^*f^*𝒜)`.  The proof is the gluing statement
 @[stacks 084D "the base-change clause for psi, compatible with further base change: for \
 g : Z -> T the base change along g of psi at the scheme point f, followed by Tag 01O3's theta \
 (pointTwistTheta), is Tag 01NR's psi for Proj_Z(g^*f^*A), degree by degree"]
-theorem basePsi_pointTwistTheta {Z : Scheme.{u}} (g : Z ⟶ (BigFppfOver.toScheme B S hS).obj T)
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.basePsi_pointTwistTheta {Z : Scheme.{u}} (g : Z ⟶ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)
     (k : ℕ) :
     basePsi (relativeProj (d.algebra T f)).toBase
         (relativeProj ((d.algebra T f).pullback g)).toBase g
@@ -403,14 +403,14 @@ theorem basePsi_pointTwistTheta {Z : Scheme.{u}} (g : Z ⟶ (BigFppfOver.toSchem
 is `T ×_X Proj_X(𝒜)` by the cartesian square `d.isPullback T f`, and `d.fibreIso T f` identifies
 its scheme with `Proj_T(f^*𝒜)`; this is the graded algebra of twists transported along that
 identification. -/
-noncomputable def fibreTwistAlgebra :
-    SchemeGradedAlgebra ((BigFppfOver.toScheme B S hS).obj (d.fibre T f)) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.fibreTwistAlgebra :
+    SchemeGradedAlgebra ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (d.fibre T f)) :=
   pbAlgS (d.fibreIso T f).hom (d.pointTwistAlgebra T f)
 
 /-- The homogeneous pieces of the twists read on `T ×_X P` are the twists
 `AlgebraicGeometry.Space.RelativeProjPoints.fibreTwist` there, the inverse images of the twists on
 `Proj_T(f^*𝒜)` along the identification `d.fibreIso T f` of Stacks 084B. -/
-theorem fibreTwistAlgebra_piece (n : ℤ) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.fibreTwistAlgebra_piece (n : ℤ) :
     (d.fibreTwistAlgebra T f).piece n = d.fibreTwist T f n :=
   rfl
 

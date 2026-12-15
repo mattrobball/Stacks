@@ -48,15 +48,17 @@ cover of `|V|`; the points of `𝒳'` over `V` are dense (Stacks 0CML), so it is
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- If `c ≫ b ≅ a`, the points in the image of `a` are in the image of `b`. -/
 private theorem range_pointsMap_subset_of_comp_iso {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS}
@@ -111,23 +113,23 @@ theorem hasChowCover_of_isNoetherian_of_isReducedStack
   -- `𝒢 = Y' ×_Y 𝒳`
   let pm := algebraicSpaceStackMap.{u, w} B S hS hY' hY p
   let G := twoFibreProductSquareAlgebraicStacks B S hS pm f
-  have hG : IsTwoFibreProduct G :=
+  have hG : CategoryTheory.Bicategory.IsTwoFibreProduct G :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS pm f
   have hpm : IsProper B S hS pm := (isProper_algebraicSpaceStackMap_iff.{u, w} B S hS hY' hY p).2 hp
   have hf₀ : IsSeparated B S hS G.fst :=
-    isSeparated_baseChange_of_isTwoFibreProduct B S hS f pm G.swap (isTwoFibreProduct_swap hG) hsep
+    isSeparated_baseChange_of_isTwoFibreProduct B S hS f pm G.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hG) hsep
   have hf₀ft : IsFiniteType B S hS G.fst := isFiniteType_baseChange B S hS f pm G hG hft
   have hπrep : IsRepresentableByAlgebraicSpaces B S hS G.snd.hom.hom :=
     isRepresentableByAlgebraicSpaces_snd_of_isTwoFibreProduct B S hS G hG
       (isRepresentableByAlgebraicSpaces_algebraicSpaceStackMap.{u, w} B S hS hY' hY p)
   have hπp : IsProper B S hS G.snd :=
-    isProper_baseChange B S hS pm f G.swap (isTwoFibreProduct_swap hG) hpm
+    isProper_baseChange B S hS pm f G.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hG) hpm
   -- `Γ : 𝒲 ⟶ 𝒢`
   have hjk : algebraicSpaceStackMap.{u, w} B S hS hV₁ hY (j ≫ q) =
       algebraicSpaceStackMap.{u, w} B S hS hV₁ hY' k ≫ pm := by
     rw [← hki, Category.assoc]
     exact algebraicSpaceStackMap_comp B S hS hV₁ hY' hY k p
-  let T₀ : TwoCommSq pm f :=
+  let T₀ : CategoryTheory.Bicategory.TwoCommSq pm f :=
     ⟨𝒲, g₁ ≫ algebraicSpaceStackMap.{u, w} B S hS hV₁ hY' k, ι,
       α_ _ _ _ ≪≫ eqToIso (congrArg (g₁ ≫ ·) hjk.symm) ≪≫ e⟩
   let Γ : 𝒲 ⟶ G.pt := (canonicalPreHomAlgebraicStacks B S hS pm f T₀).hom
@@ -138,14 +140,14 @@ theorem hasChowCover_of_isNoetherian_of_isReducedStack
   let eΓ : gV ≫ algebraicSpaceStackMap.{u, w} B S hS hV.1 hY' V.ι ≅ Γ ≫ G.fst :=
     α_ _ _ _ ≪≫ eqToIso (congrArg (g₁ ≫ ·) htk)
   -- `Γ` is quasi-compact: `𝒳` is locally Noetherian, so `ι` is, and `G.snd` is quasi-separated
-  let : ObjectProperty.IsLocal (fun T : Scheme.{u} => IsLocallyNoetherian T)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  let : ObjectProperty.IsLocal (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
   have hYat : Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) (algebraicSpaceStack.{u, w} B S hS Y hY) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) (algebraicSpaceStack.{u, w} B S hS Y hY) :=
     (Stack.scheme_atlas_iff_etaleLocalProperty B S hS _ Y hY).2 hYN.2.2
   have hXat : Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒳 :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒳 :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS f hft.1 hYat
   have hιim : IsImmersion B S hS ι := isImmersion_of_isOpenImmersion B S hS ι hι
   have hιqc : Stack.IsQuasiCompactMorphism B S hS ι :=
@@ -174,7 +176,7 @@ theorem hasChowCover_of_isNoetherian_of_isReducedStack
   have hΓ'dense := dense_range_pointsMap_substackFactorizationHom B S hS Γ hΓqc hP'
   let M := twoFibreProductSquareAlgebraicStacks B S hS
     (algebraicSpaceStackMap.{u, w} B S hS hV.1 hY' V.ι) f'
-  let T₁ : TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hV.1 hY' V.ι) f' :=
+  let T₁ : CategoryTheory.Bicategory.TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hV.1 hY' V.ι) f' :=
     ⟨𝒲, gV, Γ', eΓ ≪≫ whiskerRightIso
       (factorsThroughSubstackIso Γ hP'.isAlgebraicStack hP'.2.1).symm G.fst ≪≫ α_ _ _ _⟩
   let u₁ := (canonicalPreHomAlgebraicStacks B S hS _ f' T₁).hom
@@ -223,3 +225,4 @@ theorem hasChowCover_of_isNoetherian
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

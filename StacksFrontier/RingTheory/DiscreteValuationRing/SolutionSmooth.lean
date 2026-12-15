@@ -34,11 +34,13 @@ instances and so are only available after they have been introduced.
 * [Stacks Project, Tag 07VH](https://stacks.math.columbia.edu/tag/07VH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe uA uB uK uL uK₁ uL₁ uA₁ uB₁
 
 namespace IsDiscreteValuationRing.IntegralClosureBaseChange
+open scoped _root_.IsDiscreteValuationRing
 
 /-- **A solution is a base change smooth at every maximal ideal.** For `D.A₁` Noetherian and
 `D.B₁` of finite type over `D.A₁`, the base change `D` is a solution (Stacks 09EN(2)) exactly when
@@ -81,3 +83,4 @@ theorem isSolution_iff_forall_smoothAt
 end IsDiscreteValuationRing.IntegralClosureBaseChange
 
 end
+end Stacks

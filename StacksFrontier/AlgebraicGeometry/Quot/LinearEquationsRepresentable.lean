@@ -66,11 +66,13 @@ handled by `AlgebraicGeometry.Space.IsAffineFinitePresentationAlgebraicSpaceOver
 * [Stacks Project, Tag 03XR](https://stacks.math.columbia.edu/tag/03XR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.FunctorToTypes
+open scoped _root_.CategoryTheory.FunctorToTypes
 
 universe v w t
 
@@ -86,7 +88,7 @@ def pow (R : C ⥤ Type v) (n : ℕ) : C ⥤ Type v where
 
 /-- The `(n + 1)`-st pointwise power of a functor to types is its pointwise product with the
 `n`-th: a tuple is its first entry together with its tail. -/
-def powSuccIso (R : C ⥤ Type v) (n : ℕ) : pow R (n + 1) ≅ prod R (pow R n) :=
+def powSuccIso (R : C ⥤ Type v) (n : ℕ) : pow R (n + 1) ≅ FunctorToTypes.prod R (pow R n) :=
   NatIso.ofComponents (fun X => (Fin.consEquiv fun _ => R.obj X).symm.toIso) (fun _ => rfl)
 
 /-- The zeroth pointwise power of a functor to types is terminal. -/
@@ -132,10 +134,11 @@ theorem isPullback_fibre {P Q : C ⥤ Type v} (c : P ⟶ Q)
 end CategoryTheory.FunctorToTypes
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section ProdPoints
 
@@ -227,7 +230,7 @@ the value universe of the relative Hom functors.  It is the functor of points ov
 affine line `𝔸¹_Y`. -/
 def structureFunctionsFunctor : (SchemesOver Y)ᵒᵖ ⥤ Type (u + 1) :=
   (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).op ⋙
-    ((BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ ⋙ forget CommRingCat) ⋙
+    ((BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat) ⋙
       uliftFunctor.{u + 1, u}
 
 /-- **The affine line `𝔸¹_Y` is an algebraic space affine and of finite presentation over
@@ -236,11 +239,11 @@ restriction of the affine line over `S` to `Y`. -/
 theorem isAffineFinitePresentationAlgebraicSpaceOver_structureFunctionsFunctor :
     IsAffineFinitePresentationAlgebraicSpaceOver Y (structureFunctionsFunctor Y) := by
   have hA : (BigFppfOver.toScheme B S hS).map
-      (Over.mkIdTerminal.from (affineLineBigFppfOver B S hS)) = AffineSpace PUnit.{u + 1} S ↘ S :=
+      (Over.mkIdTerminal.from (affineLineBigFppfOver B S hS)) = AlgebraicGeometry.AffineSpace PUnit.{u + 1} S ↘ S :=
     (toScheme_map_mkIdTerminal_from B S hS _).trans rfl
-  have h₁ : _root_.AlgebraicGeometry.IsAffineHom (AffineSpace PUnit.{u + 1} S ↘ S) :=
+  have h₁ : _root_.AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.AffineSpace PUnit.{u + 1} S ↘ S) :=
     inferInstance
-  have h₂ : FinitePresentation (AffineSpace PUnit.{u + 1} S ↘ S) :=
+  have h₂ : FinitePresentation (AlgebraicGeometry.AffineSpace PUnit.{u + 1} S ↘ S) :=
     ⟨inferInstance, inferInstance, inferInstance⟩
   exact IsAffineFinitePresentationAlgebraicSpaceOver.of_iso
     (Functor.isoWhiskerRight (Functor.isoWhiskerLeft
@@ -266,10 +269,10 @@ def isTerminalConstPUnitOnSchemesOver :
 again such**: `Rⁿ` is the `n`-fold fibre product of `R` over `Y`. -/
 theorem IsAffineFinitePresentationAlgebraicSpaceOver.pow
     {R : (SchemesOver Y)ᵒᵖ ⥤ Type (u + 1)} (hR : IsAffineFinitePresentationAlgebraicSpaceOver Y R) :
-    ∀ n : ℕ, IsAffineFinitePresentationAlgebraicSpaceOver Y (FunctorToTypes.pow R n)
-  | 0 => .of_isTerminal (FunctorToTypes.isTerminalPowZero R)
+    ∀ n : ℕ, IsAffineFinitePresentationAlgebraicSpaceOver Y (CategoryTheory.FunctorToTypes.pow R n)
+  | 0 => .of_isTerminal (CategoryTheory.FunctorToTypes.isTerminalPowZero R)
   | n + 1 => (hR.prod (IsAffineFinitePresentationAlgebraicSpaceOver.pow hR n)).of_iso
-      (FunctorToTypes.powSuccIso R n).symm
+      (CategoryTheory.FunctorToTypes.powSuccIso R n).symm
 
 /-- **The fibre over a section of a morphism between algebraic spaces affine and of finite
 presentation over `Y` is again one.** -/
@@ -278,8 +281,8 @@ theorem IsAffineFinitePresentationAlgebraicSpaceOver.fibre
     (σ : (Functor.const (SchemesOver Y)ᵒᵖ).obj PUnit.{u + 2} ⟶ Q)
     (hP : IsAffineFinitePresentationAlgebraicSpaceOver Y P)
     (hQ : IsAffineFinitePresentationAlgebraicSpaceOver Y Q) :
-    IsAffineFinitePresentationAlgebraicSpaceOver Y (FunctorToTypes.fibre c σ) :=
-  .of_isPullback (FunctorToTypes.isPullback_fibre c σ) hP hQ
+    IsAffineFinitePresentationAlgebraicSpaceOver Y (CategoryTheory.FunctorToTypes.fibre c σ) :=
+  .of_isPullback (CategoryTheory.FunctorToTypes.isPullback_fibre c σ) hP hQ
     (.of_isTerminal isTerminalConstPUnitOnSchemesOver)
 
 end Powers
@@ -291,7 +294,7 @@ variable (Y : AlgebraicSpaces B S hS)
 /-- **The coordinate functor `T ↦ Γ(T, 𝒪_T)ⁿ`** on the test schemes over `Y`: the functor of
 points over `Y` of affine `n`-space `𝔸ⁿ_Y`. -/
 abbrev coordinateFunctor (n : ℕ) : (SchemesOver Y)ᵒᵖ ⥤ Type (u + 1) :=
-  FunctorToTypes.pow (structureFunctionsFunctor Y) n
+  CategoryTheory.FunctorToTypes.pow (structureFunctionsFunctor Y) n
 
 /-- **Affine `n`-space `𝔸ⁿ_Y` is an algebraic space affine and of finite presentation over
 `Y`.** -/
@@ -306,12 +309,12 @@ def coordinateZero (n : ℕ) :
   app T := ↾fun _ _ => ULift.up (0 : Γ((BigFppfOver.toScheme B S hS).obj T.unop.left, ⊤))
   naturality _ _ g := congrArg TypeCat.ofHom (funext fun _ => funext fun _ =>
     congrArg ULift.up
-      (map_zero (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g.unop.left).op).hom).symm)
+      (map_zero (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g.unop.left).op).hom).symm)
 
 /-- **The kernel of a morphism of coordinate functors**, `T ↦ {v ∈ Γ(T, 𝒪_T)ᵐ | c(v) = 0}`. -/
 abbrev coordinateKernel {m m' : ℕ} (c : coordinateFunctor Y m ⟶ coordinateFunctor Y m') :
     (SchemesOver Y)ᵒᵖ ⥤ Type (u + 1) :=
-  FunctorToTypes.fibre c (coordinateZero Y m')
+  CategoryTheory.FunctorToTypes.fibre c (coordinateZero Y m')
 
 /-- **The solutions of a system of equations in `m` functions with values in `m'` functions,
 natural in the test scheme, form an algebraic space affine and of finite presentation over
@@ -330,3 +333,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

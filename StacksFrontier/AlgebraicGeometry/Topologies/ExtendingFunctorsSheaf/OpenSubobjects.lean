@@ -91,46 +91,48 @@ an open subobject (`eq_of_comp_overOpenι`, `eq_of_comp_openSub_eq`, `lfp_eq_of_
 * [Stacks Project, Tag 01ZC](https://stacks.math.columbia.edu/tag/01ZC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe v w u
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Open subobjects and isomorphisms -/
 
 /-- An open immersion with a two-sided inverse carries an open to its preimage under the
 inverse. -/
-lemma image_eq_preimage_of_isIso {X Y : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ X)
-    [IsOpenImmersion f] (hfg : f ≫ g = 𝟙 X) (hgf : g ≫ f = 𝟙 Y) (U : X.Opens) :
+lemma image_eq_preimage_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion f] (hfg : f ≫ g = 𝟙 X) (hgf : g ≫ f = 𝟙 Y) (U : X.Opens) :
     f ''ᵁ U = g ⁻¹ᵁ U := by
   apply TopologicalSpace.Opens.ext
   refine Set.eq_of_subset_of_subset ?_ ?_
   · rintro _ ⟨x, hx, rfl⟩
     change g.base (f.base x) ∈ U
-    rwa [← Scheme.Hom.comp_apply, hfg]
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, hfg]
   · intro y hy
     refine ⟨g.base y, hy, ?_⟩
     change f.base (g.base y) = y
-    rw [← Scheme.Hom.comp_apply, hgf]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hgf]
     rfl
 
 /-- Two equal open immersions have the same range. -/
-lemma opensRange_congr {X Y : Scheme.{u}} {f g : X ⟶ Y} [IsOpenImmersion f] [IsOpenImmersion g]
+lemma opensRange_congr {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y} [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g]
     (h : f = g) : f.opensRange = g.opensRange := by
   subst h; rfl
 
 /-- The inclusion of an open subobject is an open immersion on underlying schemes. -/
-instance {X : Over S} (V : X.left.Opens) : IsOpenImmersion (overOpenι X V).left := by
+instance {X : Over S} (V : X.left.Opens) : AlgebraicGeometry.IsOpenImmersion (overOpenι X V).left := by
   rw [overOpenι_left]; infer_instance
 
 /-- The inclusion of open subobjects attached to `V ≤ W` is an open immersion on underlying
 schemes. -/
-instance {X : Over S} {V W : X.left.Opens} (h : V ≤ W) : IsOpenImmersion (overOpenLE X h).left := by
+instance {X : Over S} {V W : X.left.Opens} (h : V ≤ W) : AlgebraicGeometry.IsOpenImmersion (overOpenLE X h).left := by
   rw [overOpenLE_left]; infer_instance
 
 /-- An isomorphism of objects of `Sch/S` is an isomorphism on underlying schemes. -/
@@ -159,7 +161,7 @@ noncomputable def overOpenResLE {X Y : Over S} (f : Y ⟶ X) {V : X.left.Opens} 
     (h : W ≤ f.left ⁻¹ᵁ V) : overOpen Y W ⟶ overOpen X V :=
   Over.homMk (f.left.resLE V W h) (by
     change f.left.resLE V W h ≫ V.ι ≫ X.hom = W.ι ≫ Y.hom
-    rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, Over.w f])
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc, Over.w f])
 
 /-- The underlying morphism of schemes of `overOpenResLE f h` is `f.left.resLE V W h`. -/
 @[simp]
@@ -173,7 +175,7 @@ lemma overOpenResLE_comp_overOpenι {X Y : Over S} (f : Y ⟶ X) {V : X.left.Ope
     overOpenResLE f h ≫ overOpenι X V = overOpenι Y W ≫ f := by
   refine Over.OverMorphism.ext ?_
   rw [Over.comp_left, Over.comp_left, overOpenResLE_left, overOpenι_left, overOpenι_left]
-  exact Scheme.Hom.resLE_comp_ι _ _
+  exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
 
 /-- Two morphisms into an open subobject agree as soon as they do after composition with the
 inclusion of that open subobject. -/
@@ -188,9 +190,9 @@ lemma eq_of_comp_overOpenι {Y X : Over S} {V : X.left.Opens} {a b : Y ⟶ overO
 /-- A morphism of `Sch/S` whose image lies in an open subobject factors through it. -/
 noncomputable def liftOverOpen {Z X : Over S} (g : Z ⟶ X) (V : X.left.Opens)
     (h : Set.range (⇑g.left) ⊆ (V : Set X.left)) : Z ⟶ overOpen X V :=
-  Over.homMk (IsOpenImmersion.lift V.ι g.left (by rwa [Scheme.Opens.range_ι])) (by
-    change IsOpenImmersion.lift V.ι g.left _ ≫ V.ι ≫ X.hom = Z.hom
-    rw [← Category.assoc, IsOpenImmersion.lift_fac, Over.w g])
+  Over.homMk (AlgebraicGeometry.IsOpenImmersion.lift V.ι g.left (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι])) (by
+    change AlgebraicGeometry.IsOpenImmersion.lift V.ι g.left _ ≫ V.ι ≫ X.hom = Z.hom
+    rw [← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac, Over.w g])
 
 /-- The factorisation `liftOverOpen g V h` followed by the inclusion of `V` is `g`. -/
 @[simp]
@@ -199,23 +201,23 @@ lemma liftOverOpen_comp_overOpenι {Z X : Over S} (g : Z ⟶ X) (V : X.left.Open
     liftOverOpen g V h ≫ overOpenι X V = g := by
   refine Over.OverMorphism.ext ?_
   rw [Over.comp_left, overOpenι_left]
-  exact IsOpenImmersion.lift_fac _ _ _
+  exact AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- An affine open of an affine object of `Sch/S` lying over an affine open of `S` is again such
 an object. -/
 lemma isAffineOverAffineOpen_overOpen {W : Over S} (hW : IsAffineOverAffineOpen W)
-    {W' : W.left.Opens} (hW' : IsAffineOpen W') :
+    {W' : W.left.Opens} (hW' : AlgebraicGeometry.IsAffineOpen W') :
     IsAffineOverAffineOpen (overOpen W W') := by
   obtain ⟨-, U, g, hg⟩ := hW
   exact ⟨hW', U, W'.ι ≫ g, by rw [Category.assoc, hg]; rfl⟩
 
 /-- **A finite affine refinement of an open covering of a quasi-compact scheme.** -/
-lemma exists_finite_affine_refinement {Y : Scheme.{u}} [CompactSpace Y] {ι : Type u}
+lemma exists_finite_affine_refinement {Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace Y] {ι : Type u}
     (V : ι → Y.Opens) (hV : ⨆ i, V i = ⊤) :
     ∃ (κ : Type u) (_ : Finite κ) (U : κ → Y.Opens) (c : κ → ι),
-      (∀ a, IsAffineOpen (U a)) ∧ (∀ a, U a ≤ V (c a)) ∧ ⨆ a, U a = ⊤ := by
+      (∀ a, AlgebraicGeometry.IsAffineOpen (U a)) ∧ (∀ a, U a ≤ V (c a)) ∧ ⨆ a, U a = ⊤ := by
   classical
-  have hbas : ∀ y : Y, ∃ (i : ι) (O : Y.Opens), IsAffineOpen O ∧ y ∈ O ∧ O ≤ V i := by
+  have hbas : ∀ y : Y, ∃ (i : ι) (O : Y.Opens), AlgebraicGeometry.IsAffineOpen O ∧ y ∈ O ∧ O ≤ V i := by
     intro y
     have hy : y ∈ (⨆ i, V i) := by rw [hV]; trivial
     obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp hy
@@ -288,13 +290,13 @@ lemma openLEHom_comp_openSubHom {Z : Over S} (hZ : P Z) {V V' : Z.left.Opens} (h
 /-- The underlying morphism of schemes of `openSubHom hZ e` is an open immersion. -/
 instance isOpenImmersion_left_openSubHom {Z : Over S} (hZ : P Z) {V : Z.left.Opens}
     {A : P.FullSubcategory} (e : overOpen Z V ≅ A.obj) :
-    IsOpenImmersion (P.ι.map (openSubHom hZ e)).left := by
+    AlgebraicGeometry.IsOpenImmersion (P.ι.map (openSubHom hZ e)).left := by
   rw [left_openSubHom]; infer_instance
 
 /-- The underlying morphism of schemes of `openLEHom h e e'` is an open immersion. -/
 instance isOpenImmersion_left_openLEHom {Z : Over S} {V V' : Z.left.Opens} (h : V' ≤ V)
     {A A' : P.FullSubcategory} (e : overOpen Z V ≅ A.obj) (e' : overOpen Z V' ≅ A'.obj) :
-    IsOpenImmersion (P.ι.map (openLEHom h e e')).left := by
+    AlgebraicGeometry.IsOpenImmersion (P.ι.map (openLEHom h e e')).left := by
   rw [left_openLEHom]; infer_instance
 
 /-- The range of the underlying morphism of schemes of `openSubHom hZ e` is `V`. -/
@@ -302,16 +304,16 @@ instance isOpenImmersion_left_openLEHom {Z : Over S} {V V' : Z.left.Opens} (h : 
 lemma opensRange_left_openSubHom {Z : Over S} (hZ : P Z) {V : Z.left.Opens}
     {A : P.FullSubcategory} (e : overOpen Z V ≅ A.obj) :
     (P.ι.map (openSubHom hZ e)).left.opensRange = V := by
-  rw [opensRange_congr (left_openSubHom hZ e), Scheme.Hom.opensRange_comp_of_isIso,
-    Scheme.Opens.opensRange_ι]
+  rw [opensRange_congr (left_openSubHom hZ e), AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso,
+    AlgebraicGeometry.Scheme.Opens.opensRange_ι]
 
 /-- The range of the underlying morphism of schemes of `openLEHom h e e'` is the inverse image
 of `V'` under `e.inv.left ≫ V.ι`. -/
 lemma opensRange_left_openLEHom {Z : Over S} {V V' : Z.left.Opens} (h : V' ≤ V)
     {A A' : P.FullSubcategory} (e : overOpen Z V ≅ A.obj) (e' : overOpen Z V' ≅ A'.obj) :
     (P.ι.map (openLEHom h e e')).left.opensRange = e.inv.left ⁻¹ᵁ (V.ι ⁻¹ᵁ V') := by
-  rw [opensRange_congr (left_openLEHom h e e'), Scheme.Hom.opensRange_comp_of_isIso,
-    Scheme.Hom.opensRange_comp, Scheme.opensRange_homOfLE, image_left_eq_preimage_inv_left]
+  rw [opensRange_congr (left_openLEHom h e e'), AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso,
+    AlgebraicGeometry.Scheme.Hom.opensRange_comp, AlgebraicGeometry.Scheme.opensRange_homOfLE, image_left_eq_preimage_inv_left]
 
 /-- **Condition (a) of Stacks 0EUW, for a covering of an object of the full subcategory by its
 affine opens.** The subcategory contains, up to isomorphism, every affine open of one of its
@@ -341,10 +343,11 @@ theorem existsUnique_glue_of_isZariskiSheafOnSubcategory {F : P.FullSubcategory�
     rw [openLEHom_comp_openSubHom, openLEHom_comp_openSubHom]
   · intro i j
     simp only [iSup_const, opensRange_left_openLEHom, opensRange_left_openSubHom,
-      left_openSubHom hZ (e i), Scheme.Hom.comp_preimage, h₃]
+      left_openSubHom hZ (e i), AlgebraicGeometry.Scheme.Hom.comp_preimage, h₃]
   · intro i j _
     exact hs i j
 
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

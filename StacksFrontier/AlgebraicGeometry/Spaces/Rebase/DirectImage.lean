@@ -34,6 +34,7 @@ the two restrictions of modules are isomorphic.
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePushforward_rebaseHom
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.relocalizeModulesEquivalenceSE_functor_additive
@@ -42,13 +43,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- The two equivalences of small étale sites of `F` and of `Λ_h F` have isomorphic functors: both
@@ -60,15 +62,15 @@ def SmallEtale.relocalizeFunctorIso (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u)
   NatIso.ofComponents (fun V => ObjectProperty.isoMk _ (CostructuredArrow.isoMk (Iso.refl _) (by
       refine (congrArg (· ≫ _) (yoneda.map_id _)).trans ((Category.id_comp _).trans ?_)
       change relocalizeChart B W S hW hS h V.obj.hom =
-        yonedaEquiv.symm (OverShriek.relocalizeChartSection h F V.obj)
-      rw [relocalizeChart_eq, OverShriek.relocalizeChart_hom]
+        yonedaEquiv.symm (CategoryTheory.OverShriek.relocalizeChartSection h F V.obj)
+      rw [relocalizeChart_eq, CategoryTheory.OverShriek.relocalizeChart_hom]
       congr 1
-      have : Mono ((OverShriek.relocalizeYonedaIso h).hom.app V.obj.left) :=
+      have : Mono ((CategoryTheory.OverShriek.relocalizeYonedaIso h).hom.app V.obj.left) :=
         IsIso.mono_of_iso _
-      rw [← cancel_mono ((OverShriek.relocalizeYonedaIso h).hom.app V.obj.left), Iso.inv_hom_id_app,
-        OverShriek.relocalizeYonedaIso_hom]
+      rw [← cancel_mono ((CategoryTheory.OverShriek.relocalizeYonedaIso h).hom.app V.obj.left), Iso.inv_hom_id_app,
+        CategoryTheory.OverShriek.relocalizeYonedaIso_hom]
       refine Eq.trans ?_
-        (OverShriek.relocalizeYonedaFactorHom_comp h (W := (Over.map h).obj V.obj.left) rfl).symm
+        (CategoryTheory.OverShriek.relocalizeYonedaFactorHom_comp h (W := (Over.map h).obj V.obj.left) rfl).symm
       exact (yoneda.map_id _).symm.trans (congrArg _ (Over.OverMorphism.ext rfl)))))
     (fun k => ObjectProperty.hom_ext (IsEtaleChart B S hS _) (CostructuredArrow.hom_ext _ _
       (Over.OverMorphism.ext ((Category.comp_id _).trans (Category.id_comp _).symm))))
@@ -90,12 +92,12 @@ def rebaseRestrictionIsoRelocalize (X : AlgebraicSpaces B W hW) :
             ((SmallEtale.relocalizeFunctorIso B W S hW hS h X.obj X.property).hom.app
               U.unop) = 𝟙 _ :=
           rfl
-        change (forget₂ CommRingCat RingCat).map (Scheme.Γ.map
+        change (forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Γ.map
           ((SmallEtale.toOver B S hS _ ⋙ BigFppfOver.toScheme B S hS).map
             ((SmallEtale.relocalizeFunctorIso B W S hW hS h X.obj X.property).hom.app
               U.unop)).op) = 𝟙 _
         rw [e0]
-        exact (congrArg (forget₂ CommRingCat RingCat).map (Scheme.Γ.map_id _)).trans
+        exact (congrArg (forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Γ.map_id _)).trans
           (CategoryTheory.Functor.map_id _ _)
       exact congrArg (fun φ => (RingCat.Hom.hom φ) x) e)
 
@@ -142,7 +144,7 @@ def rebaseDerivedDirectImageIso :
   haveI : (modulePushforward B S hS (relocalizeHomSE B W S hW hS h φ)).Additive :=
     ⟨fun {_ _ _ _} => Functor.map_add _⟩
   haveI : (modulePushforward B W hW φ).Additive := ⟨fun {_ _ _ _} => Functor.map_add _⟩
-  Functor.totalRightDerivedMapHomotopyCompIsoOfEquivalence
+  CategoryTheory.Functor.totalRightDerivedMapHomotopyCompIsoOfEquivalence
     (hP₁ := modulePushforward_additive B S hS (relocalizeHomSE B W S hW hS h φ))
     (hP₂ := modulePushforward_additive B W hW φ)
     (hG := relocalizeModulesEquivalenceSE_inverse_additive B W S hW hS h X.property
@@ -159,3 +161,4 @@ end Derived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

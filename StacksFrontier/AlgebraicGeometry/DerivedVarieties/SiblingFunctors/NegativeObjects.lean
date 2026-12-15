@@ -31,9 +31,10 @@ of the target is used; no cohomological bound on the source is needed.
 * [Stacks Project, Tag 0GWG](https://stacks.math.columbia.edu/tag/0GWG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -178,3 +179,4 @@ public theorem exists_negative_epimorphic_lift_comp_eq_zero
 end AlgebraicGeometry
 
 end
+end Stacks

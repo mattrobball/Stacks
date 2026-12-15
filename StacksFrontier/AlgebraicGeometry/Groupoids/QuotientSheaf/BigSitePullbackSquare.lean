@@ -85,23 +85,23 @@ open Stacks.Groupoids
 
 /-- The functor presenting a localized big site as a site of `S`-schemes is faithful: it is
 `Over.post` of the inclusion of a full subcategory of schemes. -/
-instance faithful_overToSlice (τ : CoveringTopology) (B : BigSite.{u} τ) (S : Scheme.{u})
-    (hS : S.size < cutoff τ B) : (overToSlice τ B S hS).Faithful :=
+instance _root_.Stacks.AlgebraicGeometry.faithful_overToSlice (τ : Stacks.AlgebraicGeometry.CoveringTopology) (B : Stacks.AlgebraicGeometry.BigSite.{u} τ) (S : Scheme.{u})
+    (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < Stacks.AlgebraicGeometry.cutoff τ B) : (Stacks.AlgebraicGeometry.overToSlice τ B S hS).Faithful :=
   inferInstanceAs (CategoryTheory.Over.post
-    (X := base B S hS) (schemeBelowInclusion (cutoff τ B))).Faithful
+    (X := Stacks.AlgebraicGeometry.base B S hS) (Stacks.AlgebraicGeometry.schemeBelowInclusion (Stacks.AlgebraicGeometry.cutoff τ B))).Faithful
 
 /-- The functor presenting a localized big site as a site of `S`-schemes is full: it is
 `Over.post` of the inclusion of a full subcategory of schemes. -/
-instance full_overToSlice (τ : CoveringTopology) (B : BigSite.{u} τ) (S : Scheme.{u})
-    (hS : S.size < cutoff τ B) : (overToSlice τ B S hS).Full :=
+instance _root_.Stacks.AlgebraicGeometry.full_overToSlice (τ : Stacks.AlgebraicGeometry.CoveringTopology) (B : Stacks.AlgebraicGeometry.BigSite.{u} τ) (S : Scheme.{u})
+    (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < Stacks.AlgebraicGeometry.cutoff τ B) : (Stacks.AlgebraicGeometry.overToSlice τ B S hS).Full :=
   inferInstanceAs (CategoryTheory.Over.post
-    (X := base B S hS) (schemeBelowInclusion (cutoff τ B))).Full
+    (X := Stacks.AlgebraicGeometry.base B S hS) (Stacks.AlgebraicGeometry.schemeBelowInclusion (Stacks.AlgebraicGeometry.cutoff τ B))).Full
 
 /-- Set-valued presheaves on the localization at `S` of a big site can be sheafified: the
 underlying category of a big site is essentially small, and so is its slice. -/
-instance hasSheafify_overTopology_type (τ : CoveringTopology) (B : BigSite.{u} τ)
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B) :
-    HasSheafify (overTopology τ B S hS) (Type u) :=
+instance _root_.Stacks.AlgebraicGeometry.hasSheafify_overTopology_type (τ : Stacks.AlgebraicGeometry.CoveringTopology) (B : Stacks.AlgebraicGeometry.BigSite.{u} τ)
+    (S : Scheme.{u}) (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < Stacks.AlgebraicGeometry.cutoff τ B) :
+    HasSheafify (Stacks.AlgebraicGeometry.overTopology τ B S hS) (Type u) :=
   hasSheafifyEssentiallySmallSite.{u, u, u + 1, u + 1, u} _ _
 
 /-- **Stacks 07S3.** Let `S` be a scheme and let `(r, f)` be a morphism of equivalence
@@ -114,21 +114,21 @@ The topology is quantified over `AlgebraicGeometry.CoveringTopology`, so the sin
 is the five of the source. The two schemes of objects `U` and `U'` are the schemes presented
 by objects of the site; the two schemes of relations are arbitrary schemes over `S`. -/
 @[stacks 07S3]
-theorem isPullback_toQuotientSheaf_overTopology (τ : CoveringTopology) (B : BigSite.{u} τ)
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B)
-    {R R' : CategoryTheory.Over S} {U U' : CategoryTheory.Over (base B S hS)}
-    (j : PreRelation R ((overToSlice τ B S hS).obj U))
-    (j' : PreRelation R' ((overToSlice τ B S hS).obj U'))
+theorem _root_.Stacks.AlgebraicGeometry.isPullback_toQuotientSheaf_overTopology (τ : Stacks.AlgebraicGeometry.CoveringTopology) (B : Stacks.AlgebraicGeometry.BigSite.{u} τ)
+    (S : Scheme.{u}) (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < Stacks.AlgebraicGeometry.cutoff τ B)
+    {R R' : CategoryTheory.Over S} {U U' : CategoryTheory.Over (Stacks.AlgebraicGeometry.base B S hS)}
+    (j : PreRelation R ((Stacks.AlgebraicGeometry.overToSlice τ B S hS).obj U))
+    (j' : PreRelation R' ((Stacks.AlgebraicGeometry.overToSlice τ B S hS).obj U'))
     [IsEquivalenceRelation j.target j.source] [IsEquivalenceRelation j'.target j'.source]
     (r : R ⟶ R')
-    (f : (overToSlice τ B S hS).obj U ⟶ (overToSlice τ B S hS).obj U')
+    (f : (Stacks.AlgebraicGeometry.overToSlice τ B S hS).obj U ⟶ (Stacks.AlgebraicGeometry.overToSlice τ B S hS).obj U')
     (hs : r ≫ j'.source = j.source ≫ f) (ht : r ≫ j'.target = j.target ≫ f)
     (hcart : IsPullback r j.source j'.source f) :
-    IsPullback (toQuotientSheaf (overTopology τ B S hS) (overToSlice τ B S hS) j)
-      ((overToSlice τ B S hS).op.whiskerLeft (yoneda.map f))
-      (quotientSheafMap (overTopology τ B S hS) (overToSlice τ B S hS) j j' r f hs ht).hom
-      (toQuotientSheaf (overTopology τ B S hS) (overToSlice τ B S hS) j') :=
-  isPullback_toQuotientSheaf_of_subcanonical (overTopology τ B S hS) (overToSlice τ B S hS)
+    IsPullback (toQuotientSheaf (Stacks.AlgebraicGeometry.overTopology τ B S hS) (Stacks.AlgebraicGeometry.overToSlice τ B S hS) j)
+      ((Stacks.AlgebraicGeometry.overToSlice τ B S hS).op.whiskerLeft (yoneda.map f))
+      (quotientSheafMap (Stacks.AlgebraicGeometry.overTopology τ B S hS) (Stacks.AlgebraicGeometry.overToSlice τ B S hS) j j' r f hs ht).hom
+      (toQuotientSheaf (Stacks.AlgebraicGeometry.overTopology τ B S hS) (Stacks.AlgebraicGeometry.overToSlice τ B S hS) j') :=
+  isPullback_toQuotientSheaf_of_subcanonical (Stacks.AlgebraicGeometry.overTopology τ B S hS) (Stacks.AlgebraicGeometry.overToSlice τ B S hS)
     j j' r f hs ht hcart
 
 end AlgebraicGeometry

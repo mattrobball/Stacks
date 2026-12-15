@@ -33,19 +33,21 @@ quasi-compactness of `V`.
 * [Stacks Project, Lemma 56.6.5 (Tag 0GPI)](https://stacks.math.columbia.edu/tag/0GPI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Step 7 of [Stacks, Tag 0GPJ] -/
 
 section Reconstruction
 
-variable {X Y : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
   [QuasiSeparatedSpace Y]
   (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
@@ -64,9 +66,9 @@ affine.  Indeed `QCoh(𝒪_U)` is the category of `Γ(U, ⊤)`-modules
 category of modules over a commutative ring, and `V` is quasi-compact and quasi-separated, so
 [Stacks, Tag 0GPI] applies. -/
 theorem isAffine_of_supportedCorrespondence (U : X.Opens) (hUZ : (U : Set X) = Zᶜ)
-    (hU : IsCompact (U : Set X)) (hUaff : IsAffineOpen U) (V : Y.Opens)
-    (hVT : (V : Set Y) = Tᶜ) (hV : IsCompact (V : Set Y)) : IsAffine V.toScheme := by
-  have : IsAffine U.toScheme := hUaff
+    (hU : IsCompact (U : Set X)) (hUaff : AlgebraicGeometry.IsAffineOpen U) (V : Y.Opens)
+    (hVT : (V : Set Y) = Tᶜ) (hV : IsCompact (V : Set Y)) : AlgebraicGeometry.IsAffine V.toScheme := by
+  have : AlgebraicGeometry.IsAffine U.toScheme := hUaff
   have : CompactSpace V.toScheme := isCompact_iff_compactSpace.mp hV
   have : QuasiSeparatedSpace V.toScheme :=
     QuasiSeparatedSpace.of_isOpenEmbedding V.ι.isOpenEmbedding
@@ -84,3 +86,4 @@ end Reconstruction
 end AlgebraicGeometry
 
 end
+end Stacks

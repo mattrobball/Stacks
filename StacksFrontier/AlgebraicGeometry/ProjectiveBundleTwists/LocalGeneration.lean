@@ -95,12 +95,12 @@ public theorem exists_local_bundleSection
   have hVW : c ''ᵁ V₀ ≤ (schemeProjectiveBundle E hqc).toBase ⁻¹ᵁ W :=
     (Scheme.Hom.image_mono c (le_top (a := V₀))).trans (D.chartData.chart_range W hWaff).le
   set e := (symmetricAlgebraGenIso E).inv.val.app (op W) b with hedef
-  have he : (Scheme.Modules.symmetricAlgebraGen X E).val.app (op W) e = b :=
+  have he : (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op W) e = b :=
     Stacks.AlgebraicGeometry.TwistRigidity.iso_inv_app_hom_app (symmetricAlgebraGenIso E).symm
       (op W) b
   obtain ⟨r, hr⟩ := (Stacks.AlgebraicGeometry.ProjDegreeOneTriv.bijective_smul_degreeOneSection
       ((schemeSheafGradedAlgebra E hqc).grading W) g.property hV₀basic).surjective
-    ((twistingSheaf ((schemeSheafGradedAlgebra E hqc).grading W) 1).val.map
+    ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ((schemeSheafGradedAlgebra E hqc).grading W) 1).val.map
       (homOfLE hV₀U).op (chartPull D.chartData W hWaff 1 U t))
   refine ⟨c ''ᵁ V₀, hVU, ⟨z, ⟨hg, show c.base z ∈ U from hz ▸ hy⟩, hz⟩, W, hVW, e,
     chartScalar D.chartData W hWaff V₀ r, ?_⟩
@@ -112,7 +112,7 @@ public theorem exists_local_bundleSection
   -- never meets the degree `1`.
   have hres : (projectiveBundleTwist E hqc 1).val.map (homOfLE hVU).op t =
       D.chartData.mapSection W hWaff 1 V₀
-        ((twistingSheaf ((schemeSheafGradedAlgebra E hqc).grading W) 1).val.map (homOfLE hV₀U).op
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ((schemeSheafGradedAlgebra E hqc).grading W) 1).val.map (homOfLE hV₀U).op
           (chartPull D.chartData W hWaff 1 U t)) :=
     (mapSection_res_chartPull D.chartData W hWaff 1 U t V₀ hV₀U hVU).symm
   have hsec : D.chartData.mapSection W hWaff 1 V₀
@@ -120,7 +120,7 @@ public theorem exists_local_bundleSection
           ((schemeSheafGradedAlgebra E hqc).grading W) g.property hV₀basic) =
       (projectiveBundleTwist E hqc 1).val.map (homOfLE hVW).op (bundleSection E hqc W e) :=
     mapSection_degreeOneSection D W hWaff
-      ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op W) e) g.property (he ▸ hb) hV₀basic hVW
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op W) e) g.property (he ▸ hb) hV₀basic hVW
   exact hres.trans ((congrArg (D.chartData.mapSection W hWaff 1 V₀) hr.symm).trans
     ((mapSection_smul D.chartData W hWaff 1 V₀ r _).trans
       (congrArg (chartScalar D.chartData W hWaff V₀ r • ·) hsec)))

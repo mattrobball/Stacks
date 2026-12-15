@@ -57,9 +57,10 @@ acting once, which for the twist is
 * [Stacks Project, Tag 023V](https://stacks.math.columbia.edu/tag/023V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids
 
 noncomputable section
@@ -67,14 +68,15 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The chart `U ×_S U` of the descent of the arrow scheme, as a scheme. -/
-abbrev pairChart (G : GroupoidScheme S) : Scheme.{u} := (G.objects ⨯ G.objects : Over S).left
+abbrev pairChart (G : GroupoidScheme S) : AlgebraicGeometry.Scheme.{u} := (G.objects ⨯ G.objects : Over S).left
 
 /-- The base `Ū ×_S Ū` of the descent of the arrow scheme, as a scheme. -/
-abbrev pairBase (Ub : Over S) : Scheme.{u} := (Ub ⨯ Ub : Over S).left
+abbrev pairBase (Ub : Over S) : AlgebraicGeometry.Scheme.{u} := (Ub ⨯ Ub : Over S).left
 
 /-- The covering morphism `U ×_S U ⟶ Ū ×_S Ū` of the descent of the arrow scheme. -/
 abbrev pairCover {G : GroupoidScheme S} {Ub : Over S} (q : G.objects ⟶ Ub) :
@@ -400,3 +402,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

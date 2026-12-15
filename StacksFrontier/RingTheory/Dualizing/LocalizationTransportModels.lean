@@ -14,10 +14,11 @@ categories.
 * `Dualizing.totalDerivedExtensionScalarsIsoExtendScalarsOfModels`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
 
 universe u w w'
 
@@ -51,3 +52,4 @@ categories. -/
 end Dualizing
 
 end
+end Stacks

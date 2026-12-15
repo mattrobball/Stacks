@@ -34,13 +34,15 @@ hypothesis for `AddCommGrpCat`, which is the shape [Stacks, Tag 07MV] needs.
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u v w
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 /-- An additive functor intertwines the difference map of a tower with that of its image tower,
 via the product comparison map. -/
@@ -69,7 +71,7 @@ private theorem isDerivedLimit_of_shortExact_product_difference
     (hs : (ShortComplex.mk p _ h).ShortExact) :
     letI : HasProduct fun n : ℕ ↦ (F ⋙ DerivedCategory.Q).obj ⟨n⟩ :=
       inferInstanceAs (HasProduct fun n : ℕ ↦ DerivedCategory.Q.obj (F.obj ⟨n⟩))
-    IsDerivedLimit (F ⋙ DerivedCategory.Q) (DerivedCategory.Q.obj K) := by
+    CategoryTheory.Pretriangulated.IsDerivedLimit (F ⋙ DerivedCategory.Q) (DerivedCategory.Q.obj K) := by
   let Q : CochainComplex B ℤ ⥤ DerivedCategory B := DerivedCategory.Q
   let X := fun n : ℕ ↦ F.obj ⟨n⟩
   let d' := Pi.lift fun n : ℕ ↦ Pi.π (fun n ↦ Q.obj (X n)) n -
@@ -182,7 +184,7 @@ public theorem isDerivedLimit_of_limit_cone_of_epi_of_epi_pi_sub_shift
     (s : Cone F) (hs : IsLimit s) :
     letI : HasProductsOfShape ℕ (DerivedCategory B) :=
       Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
-    IsDerivedLimit (F ⋙ DerivedCategory.Q) (DerivedCategory.Q.obj s.pt) := by
+    CategoryTheory.Pretriangulated.IsDerivedLimit (F ⋙ DerivedCategory.Q) (DerivedCategory.Q.obj s.pt) := by
   have : HasProductsOfShape ℕ (DerivedCategory B) :=
     Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
   have : PreservesLimitsOfShape (Discrete ℕ)
@@ -206,8 +208,9 @@ public theorem isDerivedLimit_of_limit_cone_of_epi
     (s : Cone F) (hs : IsLimit s) :
     letI : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{v} A)) :=
       Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
-    IsDerivedLimit (F ⋙ DerivedCategory.Q) (DerivedCategory.Q.obj s.pt) :=
+    CategoryTheory.Pretriangulated.IsDerivedLimit (F ⋙ DerivedCategory.Q) (DerivedCategory.Q.obj s.pt) :=
   isDerivedLimit_of_limit_cone_of_epi_of_epi_pi_sub_shift (B := ModuleCat.{v} A)
     (fun Y c _ ↦ epi_pi_sub_shift_of_epi Y c) F s hs
 
 end DerivedCategory
+end Stacks

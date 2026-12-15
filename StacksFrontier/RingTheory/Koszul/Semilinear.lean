@@ -45,9 +45,10 @@ enters only through its two defining equations, `ExteriorAlgebra.mapₛₗ_algeb
 * [Stacks Project, Tag 062K](https://stacks.math.columbia.edu/tag/062K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 namespace Koszul
 
@@ -97,3 +98,4 @@ theorem contraction_eq_zero_of_mem_zero (φ : Module.Dual R M) {x : ExteriorAlge
 end Koszul
 
 end
+end Stacks

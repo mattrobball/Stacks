@@ -51,20 +51,22 @@ property.
 * [Stacks Project, Tag 0F53](https://stacks.math.columbia.edu/tag/0F53)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The induced map on proper-support direct images, characterized by its
 inclusion into ordinary direct image. -/
 @[stacks 0F53 "open_inclusion_compatibility: induced maps"]
 public noncomputable def fShriekMap
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (F H : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
     (φ : F ⟶ H) :
     let G := (SmallEtale.fShriekSubsheaf B f F).val
@@ -104,7 +106,7 @@ public noncomputable def fShriekMap
             (SmallEtale.zeroOpen B X.obj X.property H U
               (φ.hom.app (op U) s) : Set _)
           rw [hW]
-          let : IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map g) := hgOpen
+          let : AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map g) := hgOpen
           exact (SmallEtale.map_eq_zero_iff_le_zeroOpen
             B X.obj X.property H U (φ.hom.app (op U) s) T g).mp (by
               calc
@@ -137,11 +139,11 @@ public noncomputable def fShriekMap
             SmallEtale.supportSection B X.obj X.property F
               U s
           exact hsupport
-        change IsProper ((Scheme.IdealSheafData.vanishingIdeal Z').subschemeι ≫
+        change AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z').subschemeι ≫
           B.inclusion.map (pullback.fst V.unop.obj.hom f))
-        rw [← Scheme.IdealSheafData.inclusion_subschemeι
-          (Scheme.IdealSheafData.vanishingIdeal_antimono hle), Category.assoc]
-        let : IsProper ((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫
+        rw [← AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_antimono hle), Category.assoc]
+        let : AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫
             B.inclusion.map (pullback.fst V.unop.obj.hom f)) := hproper
         infer_instance
       have hrange := (SmallEtale.fShriekSubsheaf B f H).property V.unop
@@ -218,7 +220,7 @@ public noncomputable def fShriekMap
 @[stacks 0F53 "open_inclusion_compatibility: identity"]
 public theorem fShriekMap_id
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v}) :
     (fShriekMap B f F F (𝟙 F)).val = 𝟙 _ := by
   classical
@@ -235,7 +237,7 @@ public theorem fShriekMap_id
 @[stacks 0F53 "open_inclusion_compatibility: composition"]
 public theorem fShriekMap_comp
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (F H K : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
     (φ : F ⟶ H) (ψ : H ⟶ K) :
     (fShriekMap B f F K (φ ≫ ψ)).val =
@@ -262,7 +264,7 @@ public theorem fShriekMap_comp
     _ = (mφ.val ≫ mψ.val) ≫ N.arrow := (Category.assoc _ _ _).symm
 
 private lemma supportSection_map_mono
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F G : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (φ : F ⟶ G) (U : SmallEtale B S hS) (s : F.obj.obj (op U)) :
     SmallEtale.supportSection B S hS G U (φ.hom.app (op U) s) ⊆
@@ -275,7 +277,7 @@ private lemma supportSection_map_mono
     change (W : Set ((SmallEtale.toScheme B S hS).obj U)) ⊆
       (SmallEtale.zeroOpen B S hS G U (φ.hom.app (op U) s) : Set _)
     rw [hW]
-    let : IsOpenImmersion ((SmallEtale.toScheme B S hS).map g) := hgOpen
+    let : AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B S hS).map g) := hgOpen
     exact (SmallEtale.map_eq_zero_iff_le_zeroOpen
       B S hS G U (φ.hom.app (op U) s) T g).mp (by
         calc
@@ -292,7 +294,7 @@ private lemma supportSection_map_mono
   exact hz (hzero hf)
 
 private lemma zeroOpen_neg_eq
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (U : SmallEtale B S hS) (s : F.obj.obj (op U)) :
     SmallEtale.zeroOpen B S hS F U (-s) =
@@ -308,10 +310,10 @@ private lemma zeroOpen_neg_eq
   exact le_antisymm (key s) (by simpa using key (-s))
 
 private lemma section_eq_of_support_subset_open
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (U U' : SmallEtale B S hS) (φ : U' ⟶ U)
-    [IsOpenImmersion ((SmallEtale.toScheme B S hS).map φ)]
+    [AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B S hS).map φ)]
     (a b : F.obj.obj (op U))
     (ha : SmallEtale.supportSection B S hS F U a ⊆
       Set.range ((SmallEtale.toScheme B S hS).map φ).base)
@@ -337,7 +339,7 @@ private lemma section_eq_of_support_subset_open
     intro x _
     by_cases hx : x ∈ Set.range ((SmallEtale.toScheme B S hS).map φ).base
     · have hx' : x ∈ ((SmallEtale.toScheme B S hS).map φ).opensRange := by
-        simpa [Scheme.Hom.opensRange] using hx
+        simpa [AlgebraicGeometry.Scheme.Hom.opensRange] using hx
       exact hopen hx'
     · have hxnot : x ∉ SmallEtale.supportSection B S hS F U d :=
         fun hs => hx (hds.trans (Set.union_subset ha hb) hs)
@@ -348,12 +350,12 @@ private lemma section_eq_of_support_subset_open
   exact sub_eq_zero.mp (by simpa using hzero')
 
 private lemma sections_eq_of_support_eq_under_closed_restriction
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (U U' : SmallEtale B S hS) (φ : U' ⟶ U)
-    (Z' : Scheme.{u}) (i : Z' ⟶ (SmallEtale.toScheme B S hS).obj U')
-    [IsClosedImmersion i]
-    [IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)]
+    (Z' : AlgebraicGeometry.Scheme.{u}) (i : Z' ⟶ (SmallEtale.toScheme B S hS).obj U')
+    [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)]
     (hpre : Set.preimage ((SmallEtale.toScheme B S hS).map φ).base
         (Set.range (i ≫ (SmallEtale.toScheme B S hS).map φ).base) =
       Set.preimage ((SmallEtale.toScheme B S hS).map (𝟙 U')).base
@@ -384,7 +386,7 @@ private lemma sections_eq_of_support_eq_under_closed_restriction
 /-- The sectionwise form of the characterising equation of `fShriekMap`. -/
 public theorem fShriekMap_val_app
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (F H : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
     (φ : F ⟶ H) (V : (SmallEtale B Y.obj Y.property)ᵒᵖ)
     (x : (SmallEtale.fShriekSubsheaf B f F).val.obj.left.obj.obj V) :
@@ -412,7 +414,7 @@ public theorem fShriekMap_val_app
 the projection of the fibre product. -/
 private theorem postcomposeCounit_eq_iso_comp_fst
     (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map j)] (W : SmallEtale B X.obj X.property) :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] (W : SmallEtale B X.obj X.property) :
     ∃ e : (SmallEtale.toScheme B X.obj X.property).obj
         ((smallEtalePostcompose B X.obj X.property (openSiteObject B j)).obj
           ((smallEtaleBaseChange B j).obj W)) ≅ _,
@@ -455,24 +457,24 @@ private theorem postcomposeCounit_eq_iso_comp_fst
 /-- The counit of post-composition with an open immersion is an open immersion of schemes. -/
 public theorem isOpenImmersion_toScheme_map_postcomposeCounit
     (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map j)] (W : SmallEtale B X.obj X.property) :
-    IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] (W : SmallEtale B X.obj X.property) :
+    AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map
       ((smallEtalePostcomposeAdjunction B j).counit.app W)) := by
   obtain ⟨e, he⟩ := postcomposeCounit_eq_iso_comp_fst B j W
   rw [he]
-  have : IsOpenImmersion (B.inclusion.map (pullback.fst W.obj.hom j)) := by
+  have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (pullback.fst W.obj.hom j)) := by
     let := hasPullbacks_bigEtaleSite B
     let := preservesPullbacks_bigEtaleSiteInclusion B
     exact MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback W.obj.hom j).flip.map B.inclusion)
-      (inferInstance : IsOpenImmersion (B.inclusion.map j))
+      (inferInstance : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j))
   infer_instance
 
 /-- The image of the projection of the fibre product with an open subscheme lies in the image
 of the counit of post-composition. -/
 public theorem range_pullback_fst_subset_range_postcomposeCounit
     (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map j)] (W : SmallEtale B X.obj X.property) :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] (W : SmallEtale B X.obj X.property) :
     Set.range (B.inclusion.map (pullback.fst W.obj.hom j)).base ⊆
       Set.range ((SmallEtale.toScheme B X.obj X.property).map
         ((smallEtalePostcomposeAdjunction B j).counit.app W)).base := by
@@ -488,7 +490,7 @@ public theorem range_pullback_fst_subset_range_postcomposeCounit
 same restriction along the counit of post-composition. -/
 public theorem map_postcomposeCounit_eq_of_unit_eq
     (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map j)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
     (H : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
     (W : SmallEtale B X.obj X.property) (t t' : H.obj.obj (op W))
     (h : (((smallEtaleBaseChange B j).sheafAdjunctionContinuous AddCommGrpCat.{v}
@@ -558,13 +560,13 @@ applying the unit of restriction along the open immersion. -/
 public theorem openInclusionShriekMap_unit_naturality
     (B : BigEtaleSite.{u}) {X' X Y : B.Scheme}
     (j : X' ⟶ X) (f : X ⟶ Y)
-    [IsOpenImmersion (B.inclusion.map j)]
-    [IsSeparated (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (F H : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
     (φ : F ⟶ H) (V : (SmallEtale B Y.obj Y.property)ᵒᵖ) :
-    letI : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
       infer_instance
     let pull := (smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
       (SmallEtale.topology B X.obj X.property)
@@ -580,8 +582,8 @@ public theorem openInclusionShriekMap_unit_naturality
         η.hom.app (op W) (QH.arrow.hom.app V ((fShriekMap B f F H φ).val.hom.app V
           ((openInclusionShriekMap B j f F).val.hom.app V x))) := by
   classical
-  let : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-    change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+  let : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
     infer_instance
   intro pull η W QH x
   let PF := (SmallEtale.fShriekSubsheaf B (j ≫ f) (pull.obj F)).val
@@ -648,13 +650,13 @@ public theorem openInclusionShriekMap_unit_naturality
 public theorem openInclusionShriekMap_naturality
     (B : BigEtaleSite.{u}) {X' X Y : B.Scheme}
     (j : X' ⟶ X) (f : X ⟶ Y)
-    [IsOpenImmersion (B.inclusion.map j)]
-    [IsSeparated (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (F H : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
     (φ : F ⟶ H) :
-    letI : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
       infer_instance
     let pull := (smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
       (SmallEtale.topology B X.obj X.property)
@@ -664,8 +666,8 @@ public theorem openInclusionShriekMap_naturality
         (openInclusionShriekMap B j f F).val ≫
         (fShriekMap B f F H φ).val := by
   classical
-  let : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-    change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+  let : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
     infer_instance
   dsimp only
   let pull := (smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
@@ -696,7 +698,7 @@ public theorem openInclusionShriekMap_naturality
           (SmallEtale.topology B X'.obj X'.property)).unit.app H).hom.app (op W) tR :=
     openInclusionShriekMap_unit_naturality B j f F H φ V x
   let q := (smallEtalePostcomposeAdjunction B j).counit.app W
-  have : IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map q) :=
+  have : AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map q) :=
     isOpenImmersion_toScheme_map_postcomposeCounit B j W
   have hcRange := range_pullback_fst_subset_range_postcomposeCounit B j W
   have htF : SmallEtale.supportSection B X.obj X.property F W tF ⊆
@@ -715,3 +717,4 @@ public theorem openInclusionShriekMap_naturality
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -116,7 +116,7 @@ Nothing here carries a `@[stacks]` attribute: this is one step of the proof of [
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite
-open RingedSpaceModuleAdjunction (modulePullbackPushforwardAdjunction modulePushforward)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePullbackPushforwardAdjunction modulePushforward)
 open Stacks.PullbackSheafTensor (pullbackPowerSystem sheafTensorComparisonIso)
 open Stacks.RingedSpace (pullbackFunctor)
 

@@ -386,7 +386,7 @@ end Pushforward
 
 section Main
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) (G : GysinSystem C)
   {X Y N : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sN : N ⟶ C.S)
   [LocallyOfFiniteType sN] (i : Y ⟶ X) [IsClosedImmersion i]

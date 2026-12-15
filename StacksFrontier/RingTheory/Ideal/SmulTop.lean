@@ -13,6 +13,7 @@ ideal, so `J • ⊤ = ⊤` says exactly `J ⊔ I = ⊤`.
 
 @[expose] public section
 
+namespace Stacks
 /-- An ideal acting on the top submodule of its own ring is itself: `I • ⊤ = I`. -/
 alias ideal_smul_top := Ideal.smul_top_eq_self
 
@@ -38,3 +39,4 @@ theorem smul_top_quotient_eq_top_iff {R : Type*} [CommRing R] (I J : Ideal R) :
   · rw [sup_comm, ← Submodule.comap_map_mkQ I J, h, Submodule.comap_top]
   · rw [← sup_bot_eq (Submodule.map I.mkQ J), ← Submodule.mkQ_map_self I, ← Submodule.map_sup, h,
       Submodule.map_top, Submodule.range_mkQ]
+end Stacks

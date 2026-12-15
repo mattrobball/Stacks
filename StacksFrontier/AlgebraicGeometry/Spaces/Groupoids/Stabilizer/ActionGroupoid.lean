@@ -67,15 +67,17 @@ two fields.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
   {hS : C.Contains S} (B : AlgebraicSpaces C S hS)
   (G X : Over B.obj) [GrpObj G] [ModObj G X]
   (hG : IsAlgebraicSpace C S hS G.left)
@@ -1417,3 +1419,4 @@ noncomputable def groupoidOfAction_evaluationArrowEquiv (T : (BigFppfOver C S hS
 
 
 end AlgebraicGeometry.Space
+end Stacks

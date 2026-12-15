@@ -236,61 +236,61 @@ namespace AlgebraicGeometry
 open Stacks.SheafOfModules.Invertible
 
 variable {X : Scheme.{u}} {r : ℕ} (L : Fin r → X.Modules)
-  [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
+  [∀ i, Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
 
 /-- Twisting by a fixed exponent vector, as an endofunctor of `X.Modules`. -/
-noncomputable def twistedSheafFunctor (n : Fin r → ℤ) : X.Modules ⥤ X.Modules :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.twistedSheafFunctor (n : Fin r → ℤ) : X.Modules ⥤ X.Modules :=
   twistListFunctor X.presheaf X.ringCatSheaf.property L n (List.finRange r)
 
 /-- The twisting endofunctor computes the twisted sheaf. -/
-theorem twistedSheafFunctor_obj (n : Fin r → ℤ) (M : X.Modules) :
-    (twistedSheafFunctor L n).obj M = twistedSheaf M L n :=
+theorem _root_.Stacks.AlgebraicGeometry.twistedSheafFunctor_obj (n : Fin r → ℤ) (M : X.Modules) :
+    (Stacks.AlgebraicGeometry.twistedSheafFunctor L n).obj M = Stacks.AlgebraicGeometry.twistedSheaf M L n :=
   twistListFunctor_obj X.presheaf X.ringCatSheaf.property L n (List.finRange r) M
 
 /-- Twisting is an equivalence of categories. -/
-noncomputable instance twistedSheafFunctor_isEquivalence (n : Fin r → ℤ) :
-    (twistedSheafFunctor L n).IsEquivalence :=
+noncomputable instance _root_.Stacks.AlgebraicGeometry.twistedSheafFunctor_isEquivalence (n : Fin r → ℤ) :
+    (Stacks.AlgebraicGeometry.twistedSheafFunctor L n).IsEquivalence :=
   twistListFunctor_isEquivalence X.presheaf X.ringCatSheaf.property L n (List.finRange r)
 
 /-- The twisting endofunctor's value, as an isomorphism rather than an equality: this is the
 form the Euler-characteristic statements travel along. -/
-noncomputable def twistedSheafFunctorObjIso (n : Fin r → ℤ) (M : X.Modules) :
-    (twistedSheafFunctor L n).obj M ≅ twistedSheaf M L n :=
-  eqToIso (twistedSheafFunctor_obj L n M)
+noncomputable def _root_.Stacks.AlgebraicGeometry.twistedSheafFunctorObjIso (n : Fin r → ℤ) (M : X.Modules) :
+    (Stacks.AlgebraicGeometry.twistedSheafFunctor L n).obj M ≅ Stacks.AlgebraicGeometry.twistedSheaf M L n :=
+  eqToIso (Stacks.AlgebraicGeometry.twistedSheafFunctor_obj L n M)
 
 /-- **Twisting is exact.** Twisting by integer powers of invertible sheaves of modules carries a
 short exact sequence to a short exact sequence, being an equivalence of categories. -/
-theorem shortExact_map_twistedSheafFunctor {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    (n : Fin r → ℤ) : (S.map (twistedSheafFunctor L n)).ShortExact :=
-  hS.map_of_exact (twistedSheafFunctor L n)
+theorem _root_.Stacks.AlgebraicGeometry.shortExact_map_twistedSheafFunctor {S : ShortComplex X.Modules} (hS : S.ShortExact)
+    (n : Fin r → ℤ) : (S.map (Stacks.AlgebraicGeometry.twistedSheafFunctor L n)).ShortExact :=
+  hS.map_of_exact (Stacks.AlgebraicGeometry.twistedSheafFunctor L n)
 
 /-- Coherence of `ℱ ⊗ 𝓛_i`, from coherence of `ℱ`, with the coherence taken as an explicit
 argument rather than an instance. -/
-theorem isCoherent_tensorSheaf_invertible (G : X.Modules) (hG : SheafOfModules.IsCoherent G)
+theorem _root_.Stacks.AlgebraicGeometry.isCoherent_tensorSheaf_invertible (G : X.Modules) (hG : Stacks.Root.SheafOfModules.IsCoherent G)
     (i : Fin r) :
-    ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
+    (Stacks.Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
         (X.presheaf) (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj (G)).obj
             ((L i))) :
-        X.Modules).IsCoherent :=
+        X.Modules)) :=
   have := hG
-  SheafOfModules.isCoherent_tensorSheaf_of_isInvertible X G (L i)
+  Stacks.AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible X G (L i)
 
 /-- Twisting a sheaf already tensored by `𝓛_i` is the twist tensored by `𝓛_i`: the index `i`
 is not twisted by the fold, so it passes through it. -/
-noncomputable def twistedSheafTensorIso (G : X.Modules) (n : Fin r → ℤ) (i : Fin r) :
-    twistedSheaf ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
+noncomputable def _root_.Stacks.AlgebraicGeometry.twistedSheafTensorIso (G : X.Modules) (n : Fin r → ℤ) (i : Fin r) :
+    Stacks.AlgebraicGeometry.twistedSheaf ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
         (X.ringCatSheaf.property)⟩).obj (G)).obj ((L i)))) L n ≅
       (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
           (X.presheaf) (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj
-          ((twistedSheaf G L n))).obj ((L i))) :=
-  twistListTensorIso L n (List.finRange r) G (L i)
+          ((Stacks.AlgebraicGeometry.twistedSheaf G L n))).obj ((L i))) :=
+  Stacks.AlgebraicGeometry.twistListTensorIso L n (List.finRange r) G (L i)
 
 section EulerCharacteristic
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {r : ℕ}
   (L : Fin r → X.Modules)
-  [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
+  [∀ i, Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
 
 /-- **Additivity of the Euler characteristic on twists.** Given Tag 02O6 — finite-dimensionality
 of the cohomology of a coherent sheaf — the Euler characteristic of the twists of a short exact
@@ -301,72 +301,72 @@ is what `AlgebraicGeometry.eulerCharacteristic_add_of_shortExact_of_finiteDimens
 the hypothesis is stated for every coherent sheaf because the twists are produced inside the
 proof. -/
 @[ega "III 2.5.2" "special case", ega "III 7.9.6" "special case"]
-theorem eulerCharacteristic_twistedSheaf_add_of_shortExact [IsProper f]
-    (hfin : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∀ m : ℕ, FiniteDimensional k (cohomologyOverField k f G m))
+theorem _root_.Stacks.AlgebraicGeometry.eulerCharacteristic_twistedSheaf_add_of_shortExact [IsProper f]
+    (hfin : ∀ G : X.Modules, Stacks.Root.SheafOfModules.IsCoherent G →
+      ∀ m : ℕ, FiniteDimensional k (Stacks.AlgebraicGeometry.cohomologyOverField k f G m))
     {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    (h1 : SheafOfModules.IsCoherent S.X₁) (h2 : SheafOfModules.IsCoherent S.X₂)
-    (h3 : SheafOfModules.IsCoherent S.X₃) (n : Fin r → ℤ) :
-    @eulerCharacteristic k _ X f _ (twistedSheaf S.X₂ L n)
-        (@twistedSheaf_isCoherent X r S.X₂ L _ h2 n)
-      = @eulerCharacteristic k _ X f _ (twistedSheaf S.X₁ L n)
-          (@twistedSheaf_isCoherent X r S.X₁ L _ h1 n)
-        + @eulerCharacteristic k _ X f _ (twistedSheaf S.X₃ L n)
-          (@twistedSheaf_isCoherent X r S.X₃ L _ h3 n) := by
-  set T := S.map (twistedSheafFunctor L n)
-  have c : ∀ {M : X.Modules}, SheafOfModules.IsCoherent M →
-      SheafOfModules.IsCoherent ((twistedSheafFunctor L n).obj M) := fun {M} h => by
-    rw [twistedSheafFunctor_obj]
-    exact @twistedSheaf_isCoherent X r M L _ h n
-  have c1 : SheafOfModules.IsCoherent T.X₁ := c h1
-  have c2 : SheafOfModules.IsCoherent T.X₂ := c h2
-  have c3 : SheafOfModules.IsCoherent T.X₃ := c h3
-  have hadd := eulerCharacteristic_add_of_shortExact_of_finiteDimensional k f
-    (shortExact_map_twistedSheafFunctor L hS n)
+    (h1 : Stacks.Root.SheafOfModules.IsCoherent S.X₁) (h2 : Stacks.Root.SheafOfModules.IsCoherent S.X₂)
+    (h3 : Stacks.Root.SheafOfModules.IsCoherent S.X₃) (n : Fin r → ℤ) :
+    @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf S.X₂ L n)
+        (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r S.X₂ L _ h2 n)
+      = @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf S.X₁ L n)
+          (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r S.X₁ L _ h1 n)
+        + @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf S.X₃ L n)
+          (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r S.X₃ L _ h3 n) := by
+  set T := S.map (Stacks.AlgebraicGeometry.twistedSheafFunctor L n)
+  have c : ∀ {M : X.Modules}, Stacks.Root.SheafOfModules.IsCoherent M →
+      Stacks.Root.SheafOfModules.IsCoherent ((Stacks.AlgebraicGeometry.twistedSheafFunctor L n).obj M) := fun {M} h => by
+    rw [Stacks.AlgebraicGeometry.twistedSheafFunctor_obj]
+    exact @Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r M L _ h n
+  have c1 : Stacks.Root.SheafOfModules.IsCoherent T.X₁ := c h1
+  have c2 : Stacks.Root.SheafOfModules.IsCoherent T.X₂ := c h2
+  have c3 : Stacks.Root.SheafOfModules.IsCoherent T.X₃ := c h3
+  have hadd := Stacks.AlgebraicGeometry.eulerCharacteristic_add_of_shortExact_of_finiteDimensional k f
+    (Stacks.AlgebraicGeometry.shortExact_map_twistedSheafFunctor L hS n)
     (fun m => hfin T.X₁ c1 m) (fun m => hfin T.X₃ c3 m)
-  rwa [@eulerCharacteristic_eq_of_iso k _ X f _ _ _ c2
-      (@twistedSheaf_isCoherent X r S.X₂ L _ h2 n) (twistedSheafFunctorObjIso L n S.X₂),
-    @eulerCharacteristic_eq_of_iso k _ X f _ _ _ c1
-      (@twistedSheaf_isCoherent X r S.X₁ L _ h1 n) (twistedSheafFunctorObjIso L n S.X₁),
-    @eulerCharacteristic_eq_of_iso k _ X f _ _ _ c3
-      (@twistedSheaf_isCoherent X r S.X₃ L _ h3 n) (twistedSheafFunctorObjIso L n S.X₃)] at hadd
+  rwa [@Stacks.AlgebraicGeometry.eulerCharacteristic_eq_of_iso k _ X f _ _ _ c2
+      (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r S.X₂ L _ h2 n) (Stacks.AlgebraicGeometry.twistedSheafFunctorObjIso L n S.X₂),
+    @Stacks.AlgebraicGeometry.eulerCharacteristic_eq_of_iso k _ X f _ _ _ c1
+      (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r S.X₁ L _ h1 n) (Stacks.AlgebraicGeometry.twistedSheafFunctorObjIso L n S.X₁),
+    @Stacks.AlgebraicGeometry.eulerCharacteristic_eq_of_iso k _ X f _ _ _ c3
+      (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r S.X₃ L _ h3 n) (Stacks.AlgebraicGeometry.twistedSheafFunctorObjIso L n S.X₃)] at hadd
 
 /-- The Euler characteristic of a twist is an invariant of the isomorphism class of the sheaf
 being twisted. -/
-theorem eulerCharacteristic_twistedSheaf_eq_of_iso [IsProper f] {M N : X.Modules}
-    (hM : SheafOfModules.IsCoherent M) (hN : SheafOfModules.IsCoherent N) (e : M ≅ N)
+theorem _root_.Stacks.AlgebraicGeometry.eulerCharacteristic_twistedSheaf_eq_of_iso [IsProper f] {M N : X.Modules}
+    (hM : Stacks.Root.SheafOfModules.IsCoherent M) (hN : Stacks.Root.SheafOfModules.IsCoherent N) (e : M ≅ N)
     (n : Fin r → ℤ) :
-    @eulerCharacteristic k _ X f _ (twistedSheaf M L n)
-        (@twistedSheaf_isCoherent X r M L _ hM n)
-      = @eulerCharacteristic k _ X f _ (twistedSheaf N L n)
-          (@twistedSheaf_isCoherent X r N L _ hN n) :=
-  @eulerCharacteristic_eq_of_iso k _ X f _ _ _
-    (@twistedSheaf_isCoherent X r M L _ hM n) (@twistedSheaf_isCoherent X r N L _ hN n)
-    (twistedSheafIsoOfIso L e n)
+    @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf M L n)
+        (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r M L _ hM n)
+      = @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf N L n)
+          (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r N L _ hN n) :=
+  @Stacks.AlgebraicGeometry.eulerCharacteristic_eq_of_iso k _ X f _ _ _
+    (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r M L _ hM n) (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r N L _ hN n)
+    (Stacks.AlgebraicGeometry.twistedSheafIsoOfIso L e n)
 
 /-- **Raising one exponent by one computes the Euler characteristic of the twist of `ℱ ⊗ 𝓛_i`.**
 This is the identification that turns the source's two short exact sequences into a first
 difference: the second sequence has `ℱ ⊗ 𝓛_i` in the middle, while the difference being computed
 is in the `i`-th twisting direction. -/
-theorem eulerCharacteristic_twistedSheaf_update_eq [IsProper f] (G : X.Modules)
-    (hG : SheafOfModules.IsCoherent G) (n : Fin r → ℤ) (i : Fin r) :
-    @eulerCharacteristic k _ X f _ (twistedSheaf G L (Function.update n i (n i + 1)))
-        (@twistedSheaf_isCoherent X r G L _ hG _)
-      = @eulerCharacteristic k _ X f _
-          (twistedSheaf ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
+theorem _root_.Stacks.AlgebraicGeometry.eulerCharacteristic_twistedSheaf_update_eq [IsProper f] (G : X.Modules)
+    (hG : Stacks.Root.SheafOfModules.IsCoherent G) (n : Fin r → ℤ) (i : Fin r) :
+    @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf G L (Function.update n i (n i + 1)))
+        (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r G L _ hG _)
+      = @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _
+          (Stacks.AlgebraicGeometry.twistedSheaf ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
               Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
               (X.ringCatSheaf.property)⟩).obj (G)).obj ((L i)))) L n)
-          (@twistedSheaf_isCoherent X r _ L _ (isCoherent_tensorSheaf_invertible L G hG i) n) := by
-  have h2 : (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
+          (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r _ L _ (Stacks.AlgebraicGeometry.isCoherent_tensorSheaf_invertible L G hG i) n) := by
+  have h2 : (Stacks.Root.SheafOfModules.IsCoherent (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
       Presheaf.isSheaf_of_isSheaf_comp _ X.presheaf (forget₂ CommRingCat RingCat)
-        X.ringCatSheaf.property⟩).obj (twistedSheaf G L n)).obj (L i) : X.Modules).IsCoherent :=
-    isCoherent_tensorSheaf_invertible L (twistedSheaf G L n)
-      (@twistedSheaf_isCoherent X r G L _ hG n) i
-  rw [@eulerCharacteristic_twistedSheaf_update k _ X f r G L _ _ n i
-    (@twistedSheaf_isCoherent X r G L _ hG _) h2]
-  exact (@eulerCharacteristic_eq_of_iso k _ X f _ _ _
-    (@twistedSheaf_isCoherent X r _ L _ (isCoherent_tensorSheaf_invertible L G hG i) n) h2
-    (twistedSheafTensorIso L G n i)).symm
+        X.ringCatSheaf.property⟩).obj (Stacks.AlgebraicGeometry.twistedSheaf G L n)).obj (L i) : X.Modules)) :=
+    Stacks.AlgebraicGeometry.isCoherent_tensorSheaf_invertible L (Stacks.AlgebraicGeometry.twistedSheaf G L n)
+      (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r G L _ hG n) i
+  rw [@Stacks.AlgebraicGeometry.eulerCharacteristic_twistedSheaf_update k _ X f r G L _ _ n i
+    (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r G L _ hG _) h2]
+  exact (@Stacks.AlgebraicGeometry.eulerCharacteristic_eq_of_iso k _ X f _ _ _
+    (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r _ L _ (Stacks.AlgebraicGeometry.isCoherent_tensorSheaf_invertible L G hG i) n) h2
+    (Stacks.AlgebraicGeometry.twistedSheafTensorIso L G n i)).symm
 
 /-- **The first difference of the Euler characteristic, from one pair of difference sequences.**
 Given the two short exact sequences of [Stacks, Tag 02P2] for a single coherent `𝒢` and a single
@@ -384,34 +384,34 @@ This is the Euler-characteristic bookkeeping of
 `AlgebraicGeometry.exists_eulerPolynomial_twistedSheaf_of_differenceSequences` on its own, so
 that a supplier holding *one* pair of sequences — rather than the universally quantified `hseq` —
 can reach the identity. The quantified form below is this lemma under its quantifiers. -/
-theorem eulerCharacteristic_twistedSheaf_update_sub_eq_of_differenceSequences [IsProper f]
-    (hfin : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∀ m : ℕ, FiniteDimensional k (cohomologyOverField k f G m))
-    (G : X.Modules) (hG : SheafOfModules.IsCoherent G) (i : Fin r)
+theorem _root_.Stacks.AlgebraicGeometry.eulerCharacteristic_twistedSheaf_update_sub_eq_of_differenceSequences [IsProper f]
+    (hfin : ∀ G : X.Modules, Stacks.Root.SheafOfModules.IsCoherent G →
+      ∀ m : ℕ, FiniteDimensional k (Stacks.AlgebraicGeometry.cohomologyOverField k f G m))
+    (G : X.Modules) (hG : Stacks.Root.SheafOfModules.IsCoherent G) (i : Fin r)
     {S T : ShortComplex X.Modules} (hS : S.ShortExact) (hT : T.ShortExact)
-    (cS1 : SheafOfModules.IsCoherent S.X₁) (cS2 : SheafOfModules.IsCoherent S.X₂)
-    (cS3 : SheafOfModules.IsCoherent S.X₃) (cT1 : SheafOfModules.IsCoherent T.X₁)
-    (cT2 : SheafOfModules.IsCoherent T.X₂) (cT3 : SheafOfModules.IsCoherent T.X₃)
+    (cS1 : Stacks.Root.SheafOfModules.IsCoherent S.X₁) (cS2 : Stacks.Root.SheafOfModules.IsCoherent S.X₂)
+    (cS3 : Stacks.Root.SheafOfModules.IsCoherent S.X₃) (cT1 : Stacks.Root.SheafOfModules.IsCoherent T.X₁)
+    (cT2 : Stacks.Root.SheafOfModules.IsCoherent T.X₂) (cT3 : Stacks.Root.SheafOfModules.IsCoherent T.X₃)
     (eS : S.X₂ ≅ G)
     (eT : T.X₂ ≅ ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
         (X.ringCatSheaf.property)⟩).obj (G)).obj ((L i))) : X.Modules))
     (e01 : S.X₁ ≅ T.X₁) (n : Fin r → ℤ) :
-    (@eulerCharacteristic k _ X f _ (twistedSheaf G L (Function.update n i (n i + 1)))
-        (@twistedSheaf_isCoherent X r G L _ hG _) : ℚ)
-      - (@eulerCharacteristic k _ X f _ (twistedSheaf G L n)
-          (@twistedSheaf_isCoherent X r G L _ hG n) : ℚ)
-      = (@eulerCharacteristic k _ X f _ (twistedSheaf T.X₃ L n)
-          (@twistedSheaf_isCoherent X r T.X₃ L _ cT3 n) : ℚ)
-        - (@eulerCharacteristic k _ X f _ (twistedSheaf S.X₃ L n)
-            (@twistedSheaf_isCoherent X r S.X₃ L _ cS3 n) : ℚ) := by
-  rw [eulerCharacteristic_twistedSheaf_update_eq k f L G hG n i,
-    ← eulerCharacteristic_twistedSheaf_eq_of_iso k f L cT2
-      (isCoherent_tensorSheaf_invertible L G hG i) eT n,
-    eulerCharacteristic_twistedSheaf_add_of_shortExact k f L hfin hT cT1 cT2 cT3 n,
-    ← eulerCharacteristic_twistedSheaf_eq_of_iso k f L cS2 hG eS n,
-    eulerCharacteristic_twistedSheaf_add_of_shortExact k f L hfin hS cS1 cS2 cS3 n,
-    eulerCharacteristic_twistedSheaf_eq_of_iso k f L cS1 cT1 e01 n]
+    (@Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf G L (Function.update n i (n i + 1)))
+        (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r G L _ hG _) : ℚ)
+      - (@Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf G L n)
+          (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r G L _ hG n) : ℚ)
+      = (@Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf T.X₃ L n)
+          (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r T.X₃ L _ cT3 n) : ℚ)
+        - (@Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf S.X₃ L n)
+            (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r S.X₃ L _ cS3 n) : ℚ) := by
+  rw [Stacks.AlgebraicGeometry.eulerCharacteristic_twistedSheaf_update_eq k f L G hG n i,
+    ← Stacks.AlgebraicGeometry.eulerCharacteristic_twistedSheaf_eq_of_iso k f L cT2
+      (Stacks.AlgebraicGeometry.isCoherent_tensorSheaf_invertible L G hG i) eT n,
+    Stacks.AlgebraicGeometry.eulerCharacteristic_twistedSheaf_add_of_shortExact k f L hfin hT cT1 cT2 cT3 n,
+    ← Stacks.AlgebraicGeometry.eulerCharacteristic_twistedSheaf_eq_of_iso k f L cS2 hG eS n,
+    Stacks.AlgebraicGeometry.eulerCharacteristic_twistedSheaf_add_of_shortExact k f L hfin hS cS1 cS2 cS3 n,
+    Stacks.AlgebraicGeometry.eulerCharacteristic_twistedSheaf_eq_of_iso k f L cS1 cT1 e01 n]
   push_cast
   ring
 
@@ -434,35 +434,35 @@ computed. No Euler-characteristic bookkeeping remains in Tag 0BEM's debt.
 
 The middle terms are asked for only up to isomorphism, and the two first terms only up to
 isomorphism with each other, so that a supplier need not produce them on the nose. -/
-theorem exists_eulerPolynomial_twistedSheaf_of_differenceSequences [IsProper f]
-    (hfin : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∀ m : ℕ, FiniteDimensional k (cohomologyOverField k f G m))
-    (hseq : ∀ G : X.Modules, SheafOfModules.IsCoherent G → natDimSupp G ≠ 0 → ∀ i : Fin r,
+theorem _root_.Stacks.AlgebraicGeometry.exists_eulerPolynomial_twistedSheaf_of_differenceSequences [IsProper f]
+    (hfin : ∀ G : X.Modules, Stacks.Root.SheafOfModules.IsCoherent G →
+      ∀ m : ℕ, FiniteDimensional k (Stacks.AlgebraicGeometry.cohomologyOverField k f G m))
+    (hseq : ∀ G : X.Modules, Stacks.Root.SheafOfModules.IsCoherent G → Stacks.AlgebraicGeometry.natDimSupp G ≠ 0 → ∀ i : Fin r,
       ∃ S T : ShortComplex X.Modules,
         S.ShortExact ∧ T.ShortExact ∧
-        SheafOfModules.IsCoherent S.X₁ ∧ SheafOfModules.IsCoherent S.X₂ ∧
-          SheafOfModules.IsCoherent S.X₃ ∧
-        SheafOfModules.IsCoherent T.X₁ ∧ SheafOfModules.IsCoherent T.X₂ ∧
-          SheafOfModules.IsCoherent T.X₃ ∧
+        Stacks.Root.SheafOfModules.IsCoherent S.X₁ ∧ Stacks.Root.SheafOfModules.IsCoherent S.X₂ ∧
+          Stacks.Root.SheafOfModules.IsCoherent S.X₃ ∧
+        Stacks.Root.SheafOfModules.IsCoherent T.X₁ ∧ Stacks.Root.SheafOfModules.IsCoherent T.X₂ ∧
+          Stacks.Root.SheafOfModules.IsCoherent T.X₃ ∧
         Nonempty (S.X₂ ≅ G) ∧
         Nonempty (T.X₂ ≅ ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
             Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
             (X.ringCatSheaf.property)⟩).obj (G)).obj ((L i))) : X.Modules)) ∧
         Nonempty (S.X₁ ≅ T.X₁) ∧
-        natDimSupp S.X₃ < natDimSupp G ∧ natDimSupp T.X₃ < natDimSupp G)
-    (F : X.Modules) (hF : SheafOfModules.IsCoherent F) :
+        Stacks.AlgebraicGeometry.natDimSupp S.X₃ < Stacks.AlgebraicGeometry.natDimSupp G ∧ Stacks.AlgebraicGeometry.natDimSupp T.X₃ < Stacks.AlgebraicGeometry.natDimSupp G)
+    (F : X.Modules) (hF : Stacks.Root.SheafOfModules.IsCoherent F) :
     ∃ P : MvPolynomial (Fin r) ℚ,
       (P = 0 ∨ (P.totalDegree : WithBot ℕ∞) ≤
-        topologicalKrullDim (SheafOfModules.supp F)) ∧
+        topologicalKrullDim (Stacks.SheafOfModules.supp F)) ∧
       ∀ n : Fin r → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P
-        = (@eulerCharacteristic k _ X f _ (twistedSheaf F L n)
-            (@twistedSheaf_isCoherent X r F L _ hF n) : ℚ) := by
-  refine exists_eulerPolynomial_twistedSheaf_of_hstep k f L ?_ F hF
+        = (@Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf F L n)
+            (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r F L _ hF n) : ℚ) := by
+  refine Stacks.AlgebraicGeometry.exists_eulerPolynomial_twistedSheaf_of_hstep k f L ?_ F hF
   intro G hG hG0 i
   obtain ⟨S, T, hS, hT, cS1, cS2, cS3, cT1, cT2, cT3, ⟨eS⟩, ⟨eT⟩, ⟨e01⟩, dS, dT⟩ :=
     hseq G hG hG0 i
   exact ⟨T.X₃, S.X₃, cT3, cS3, dT, dS, fun n =>
-    eulerCharacteristic_twistedSheaf_update_sub_eq_of_differenceSequences k f L hfin G hG i
+    Stacks.AlgebraicGeometry.eulerCharacteristic_twistedSheaf_update_sub_eq_of_differenceSequences k f L hfin G hG i
       hS hT cS1 cS2 cS3 cT1 cT2 cT3 eS eT e01 n⟩
 
 end EulerCharacteristic

@@ -24,9 +24,10 @@ structure exists on the cartesian modules.
   Stacks 0D7K, the counterexample.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped Simplicial
 
 universe u
@@ -197,10 +198,10 @@ theorem componentModuleMap_eq (k : ℕ)
 
 omit hX g in
 /-- In `R₁`, if `x₀ᵏ a = x₁ᵏ b` then `b = w₀₁ᵏ a`. -/
-theorem ring_step (k : ℕ) (a b : Ring.{u} 1)
+theorem ring_step (k : ℕ) (a b : RatioCosimplicialRing.Ring.{u} 1)
     (e : mk (gx 0) ^ k * a = mk (gx 1) ^ k * b) : b = mk (gw 0 1 (by decide)) ^ k * a := by
-  have hx : (mk (gx 0) : Ring.{u} 1) = mk (gw 0 1 (by decide)) * mk (gx 1) := mk_x_eq 1 0 1 _
-  have h0 : (mk (gx 1) : Ring.{u} 1) ^ k * (b - mk (gw 0 1 (by decide)) ^ k * a) = 0 := by
+  have hx : (mk (gx 0) : RatioCosimplicialRing.Ring.{u} 1) = mk (gw 0 1 (by decide)) * mk (gx 1) := mk_x_eq 1 0 1 _
+  have h0 : (mk (gx 1) : RatioCosimplicialRing.Ring.{u} 1) ^ k * (b - mk (gw 0 1 (by decide)) ^ k * a) = 0 := by
     rw [hx, mul_pow] at e
     linear_combination -e
   exact sub_eq_zero.1 (x₁_pow_mul_eq_zero h0)
@@ -288,7 +289,7 @@ theorem map_ww (i : Fin 3) : (A.{u}.map (SimplexCategory.δ i)).hom ww =
 omit hX g in
 /-- If `k ≠ 0` and the image `b'` in `R₂` of `b ∈ R₀` satisfies `w₀₂ᵏ b' = w₁₂ᵏ w₀₁ᵏ b'`, then `b`
 vanishes at `x₀ = 0`. -/
-theorem ring_step2 (k : ℕ) (hk : k ≠ 0) (f : Fin 1 →o Fin 3) (b : Ring.{u} 0)
+theorem ring_step2 (k : ℕ) (hk : k ≠ 0) (f : Fin 1 →o Fin 3) (b : RatioCosimplicialRing.Ring.{u} 0)
     (h : mk (gw 0 2 (by decide)) ^ k * ringMap f b =
       mk (gw 1 2 (by decide)) ^ k * (mk (gw 0 1 (by decide)) ^ k * ringMap f b)) :
     evalZero b = 0 :=
@@ -337,7 +338,7 @@ theorem exists_div (q : situation.{u}.componentModule (ringSheaf A) X ⦋0⦌ �
       ∀ y, q.val.app (op pt) y = toSec (xz ⦋0⦌) • q'.val.app (op pt) y := by
   choose c hc using hq
   have cancel : ∀ {a b : A.{u}.obj ⦋0⦌}, oo (xz ⦋0⦌ * a) = oo (xz ⦋0⦌ * b) → a = b :=
-    fun h => mul_left_cancel₀ (M₀ := Ring.{u} 0) t_ne_zero (oo_injective h)
+    fun h => mul_left_cancel₀ (M₀ := RatioCosimplicialRing.Ring.{u} 0) t_ne_zero (oo_injective h)
   refine ⟨compHomMk
     { toFun := fun y => oo (c y)
       map_add' := fun y y' => by
@@ -456,14 +457,14 @@ theorem not_isIso_πc : ¬ IsIso πc.{u} := by
   exact t_ne_zero.{u} (oo_injective e.symm)
 
 /-- An abelian structure makes a category balanced, whatever other structure it carries. -/
-theorem balanced_of_abelian {C : Type*} [Category C] (h : Abelian C) : Balanced C := by
+theorem balanced_of_abelian {C : Type*} [Category C] (h : Abelian C) : CategoryTheory.Balanced C := by
   let := h
   infer_instance
 
 /-- **The cartesian modules of the counterexample carry no abelian structure.** -/
 theorem isEmpty_abelian_cart : IsEmpty (Abelian Cart.{u}) :=
   ⟨fun inst => by
-    have : Balanced Cart.{u} := balanced_of_abelian inst
+    have : CategoryTheory.Balanced Cart.{u} := balanced_of_abelian inst
     have := mono_πc.{u}
     have := epi_πc.{u}
     exact not_isIso_πc (isIso_of_mono_of_epi πc)⟩
@@ -496,3 +497,4 @@ end
 end CategoryTheory.PointSimplicialSite.RatioCounterexample
 
 end
+end Stacks

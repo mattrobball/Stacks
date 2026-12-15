@@ -35,15 +35,17 @@ For an affine object `T` of the site with `A = Γ(T₀, ⊤)` and a finitely gen
   `π♯ ∘ baseScalar`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `Γ(h_U, 𝒪) ≃+* Γ(U₀, ⊤)`: evaluation at the terminal identity chart. -/
 def schemeSpaceGlobalSectionsEquiv (U : BigFppfOver B S hS) :
@@ -75,7 +77,7 @@ theorem schemeSpaceGlobalSectionsEquiv_globalSectionsRingHomSite {U W : BigFppfO
     ⟨idEtaleChart B S hS U, idEtaleChart B S hS W, g,
       (Category.id_comp _).trans (Category.comp_id _).symm⟩).trans rfl
 
-variable (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
 
 /-- `Γ(h_{Spec R}, 𝒪) ≃+* R`. -/
 def algebraSpectrumGlobalSectionsEquiv (R : Type u) [CommRing R]
@@ -86,25 +88,25 @@ def algebraSpectrumGlobalSectionsEquiv (R : Type u) [CommRing R]
         (schemeSpace (algebraSpectrumOver B S hS T R)).obj
         (schemeSpace (algebraSpectrumOver B S hS T R)).property).O).obj ≃+* R :=
   (schemeSpaceGlobalSectionsEquiv B S hS (algebraSpectrumOver B S hS T R)).trans
-    (Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv
 
 /-- `Γ(Spec R ⟶ T₀)` read through `Γ(Spec R, ⊤) ≅ R` is the structure map `A ⟶ R`. -/
 theorem algebraSpectrumMap_appTop_apply (R : Type u) [CommRing R]
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R]
     (a : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) :
-    (Scheme.ΓSpecIso (.of R)).hom.hom ((algebraSpectrumMap B S hS T R).appTop.hom a) =
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).hom.hom ((algebraSpectrumMap B S hS T R).appTop.hom a) =
       algebraMap _ R a := by
-  have h : (algebraSpectrumMap B S hS T R).appTop ≫ (Scheme.ΓSpecIso (.of R)).hom =
+  have h : (algebraSpectrumMap B S hS T R).appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).hom =
       CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R) := by
-    rw [algebraSpectrumMap, Scheme.Hom.comp_appTop, Category.assoc, Scheme.ΓSpecIso_naturality,
+    rw [algebraSpectrumMap, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_naturality,
       ← Category.assoc]
     have e : ((BigFppfOver.toScheme B S hS).obj T).isoSpec.inv.appTop ≫
-        (Scheme.ΓSpecIso (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))).hom =
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))).hom =
           𝟙 _ := by
-      have h1 : (Scheme.ΓSpecIso (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))).hom =
+      have h1 : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))).hom =
           ((BigFppfOver.toScheme B S hS).obj T).toSpecΓ.appTop :=
-        (Scheme.toSpecΓ_appTop _).symm
-      rw [h1, ← Scheme.Hom.comp_appTop, Scheme.toSpecΓ_isoSpec_inv]
+        (AlgebraicGeometry.Scheme.toSpecΓ_appTop _).symm
+      rw [h1, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.toSpecΓ_isoSpec_inv]
       rfl
     rw [e, Category.id_comp]
   exact congrArg (fun m => m.hom a) h
@@ -119,7 +121,7 @@ theorem algebraSpectrumGlobalSectionsEquiv_siteHom (R : Type u) [CommRing R]
     algebraSpectrumGlobalSectionsEquiv B S hS T R
         (globalSectionsRingHomSite B S hS (schemeSpaceMap (algebraSpectrumSiteHom B S hS T R)) a) =
       algebraMap _ R (schemeSpaceGlobalSectionsEquiv B S hS T a) := by
-  change (Scheme.ΓSpecIso (.of R)).hom.hom (schemeSpaceGlobalSectionsEquiv B S hS _
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).hom.hom (schemeSpaceGlobalSectionsEquiv B S hS _
     (globalSectionsRingHomSite B S hS (schemeSpaceMap (algebraSpectrumSiteHom B S hS T R)) a)) = _
   rw [schemeSpaceGlobalSectionsEquiv_globalSectionsRingHomSite]
   exact algebraSpectrumMap_appTop_apply B S hS T R _
@@ -140,12 +142,12 @@ theorem algebraSpectrumGlobalSectionsEquiv_siteMap (R : Type u) [CommRing R]
         (globalSectionsRingHomSite B S hS
           (schemeSpaceMap (algebraSpectrumSiteMap B S hS T R R' φ)) a) =
       φ (algebraSpectrumGlobalSectionsEquiv B S hS T R a) := by
-  change (Scheme.ΓSpecIso (.of R')).hom.hom (schemeSpaceGlobalSectionsEquiv B S hS _
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (.of R')).hom.hom (schemeSpaceGlobalSectionsEquiv B S hS _
     (globalSectionsRingHomSite B S hS
       (schemeSpaceMap (algebraSpectrumSiteMap B S hS T R R' φ)) a)) = _
   rw [schemeSpaceGlobalSectionsEquiv_globalSectionsRingHomSite]
   exact congrArg (fun m => m.hom (schemeSpaceGlobalSectionsEquiv B S hS _ a))
-    (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom φ.toRingHom))
+    (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom φ.toRingHom))
 
 variable {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T)
   (R : Type u) [CommRing R] [Algebra Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R]
@@ -167,7 +169,7 @@ theorem algebraBaseChangeScalar_apply (r : R) :
         ((algebraSpectrumGlobalSectionsEquiv B S hS T R).symm r) :=
   rfl
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- `AlgebraicGeometry.Space.baseScalar f` is `Γ(f)` applied to the inverse of
 `AlgebraicGeometry.Space.schemeSpaceGlobalSectionsEquiv`. -/
 theorem baseScalar_eq_globalSectionsRingHomSite (a : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) :
@@ -223,3 +225,4 @@ theorem algebraBaseChangeScalar_algebraMap (a : Γ((BigFppfOver.toScheme B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -160,7 +160,7 @@ instance isLocallyInjective_presheafRestrict_map
 instance isLocallySurjective_sheafifyUnit
     (P : _root_.PresheafOfModules.{u} X.ringCatSheaf.obj) :
     _root_.PresheafOfModules.IsLocallySurjective (Opens.grothendieckTopology X)
-      (_root_.PresheafOfModules.sheafifyUnit (𝟙 X.ringCatSheaf.obj) P) :=
+      (PresheafOfModules.sheafifyUnit (𝟙 X.ringCatSheaf.obj) P) :=
   inferInstanceAs (Presheaf.IsLocallySurjective (Opens.grothendieckTopology X)
     (CategoryTheory.toSheafify (Opens.grothendieckTopology X) P.presheaf))
 
@@ -168,7 +168,7 @@ instance isLocallySurjective_sheafifyUnit
 instance isLocallyInjective_sheafifyUnit
     (P : _root_.PresheafOfModules.{u} X.ringCatSheaf.obj) :
     _root_.PresheafOfModules.IsLocallyInjective (Opens.grothendieckTopology X)
-      (_root_.PresheafOfModules.sheafifyUnit (𝟙 X.ringCatSheaf.obj) P) :=
+      (PresheafOfModules.sheafifyUnit (𝟙 X.ringCatSheaf.obj) P) :=
   inferInstanceAs (Presheaf.IsLocallyInjective (Opens.grothendieckTopology X)
     (CategoryTheory.toSheafify (Opens.grothendieckTopology X) P.presheaf))
 
@@ -187,11 +187,11 @@ def restrictSheafificationIso (P : _root_.PresheafOfModules.{u} X.ringCatSheaf.o
     ((Scheme.Modules.restrictFunctor U.ι).obj
       ((_root_.PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).obj P))
     ((presheafRestrict U).map
-      (_root_.PresheafOfModules.sheafifyUnit (𝟙 X.ringCatSheaf.obj) P))
+      (PresheafOfModules.sheafifyUnit (𝟙 X.ringCatSheaf.obj) P))
     (isLocallyInjective_presheafRestrict_map U
-      (_root_.PresheafOfModules.sheafifyUnit (𝟙 X.ringCatSheaf.obj) P))
+      (PresheafOfModules.sheafifyUnit (𝟙 X.ringCatSheaf.obj) P))
     (isLocallySurjective_presheafRestrict_map U
-      (_root_.PresheafOfModules.sheafifyUnit (𝟙 X.ringCatSheaf.obj) P))
+      (PresheafOfModules.sheafifyUnit (𝟙 X.ringCatSheaf.obj) P))
 
 /-! ### The homogeneous pieces of the sheafified sectionwise symmetric algebra -/
 

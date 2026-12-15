@@ -25,6 +25,7 @@ import StacksFrontier.CategoryTheory.Limits.FunctorCategory.ShortExactColimit
 public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -80,11 +81,12 @@ only required to be essentially small relative to the module universe; exactness
 * [The Stacks Project, Tag 06Y3](https://stacks.math.columbia.edu/tag/06Y3)
 -/
 
-open CategoryTheory MonoidalCategory Limits
+open _root_.CategoryTheory MonoidalCategory Limits
 
 universe u v w x
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 /-! ### Flatness and acyclicity, degreewise -/
 
@@ -175,33 +177,33 @@ private lemma total_acyclic_of_columns
     [K.HasTotal (ComplexShape.up ℤ)] (h : ∀ p, (K.X p).Acyclic) :
     (K.total (ComplexShape.up ℤ)).Acyclic := by
   classical
-  let Fil : ∀ (_p n : ℤ), Subobject (K.totalFiltration₁.X.X n) := fun p n =>
-    Subobject.mk ((K.totalFiltration₁.filtration.ι.app (Opposite.op p)).f n)
-  let Zc : ∀ (_r _p n : ℤ), Subobject (K.totalFiltration₁.X.X n) := fun r p n =>
-    Fil p n ⊓ (Subobject.pullback (K.totalFiltration₁.X.d n (n + 1))).obj (Fil (p + r) (n + 1))
-  let Dc : ∀ (_r _p n : ℤ), Subobject (K.totalFiltration₁.X.X n) := fun r p n =>
+  let Fil : ∀ (_p n : ℤ), Subobject ((Stacks.HomologicalComplex₂.totalFiltration₁ K).X.X n) := fun p n =>
+    Subobject.mk (((Stacks.HomologicalComplex₂.totalFiltration₁ K).filtration.ι.app (Opposite.op p)).f n)
+  let Zc : ∀ (_r _p n : ℤ), Subobject ((Stacks.HomologicalComplex₂.totalFiltration₁ K).X.X n) := fun r p n =>
+    Fil p n ⊓ (Subobject.pullback ((Stacks.HomologicalComplex₂.totalFiltration₁ K).X.d n (n + 1))).obj (Fil (p + r) (n + 1))
+  let Dc : ∀ (_r _p n : ℤ), Subobject ((Stacks.HomologicalComplex₂.totalFiltration₁ K).X.X n) := fun r p n =>
     Zc (r - 1) (p + 1) n ⊔
-      (Subobject.«exists» (K.totalFiltration₁.X.d (n - 1) n)).obj (Zc (r - 1) (p - r + 1) (n - 1))
-  let FH : ∀ (n _p : ℤ), Subobject (K.totalFiltration₁.X.homology n) := fun n p =>
+      (Subobject.«exists» ((Stacks.HomologicalComplex₂.totalFiltration₁ K).X.d (n - 1) n)).obj (Zc (r - 1) (p - r + 1) (n - 1))
+  let FH : ∀ (n _p : ℤ), Subobject ((Stacks.HomologicalComplex₂.totalFiltration₁ K).X.homology n) := fun n p =>
     imageSubobject
-      (HomologicalComplex.homologyMap (K.totalFiltration₁.filtration.ι.app (Opposite.op p)) n)
+      (HomologicalComplex.homologyMap ((Stacks.HomologicalComplex₂.totalFiltration₁ K).filtration.ι.app (Opposite.op p)) n)
   have hFil : ∀ p n : ℤ, Fil p n =
-      Subobject.mk ((K.totalFiltration₁.filtration.ι.app (Opposite.op p)).f n) := fun _ _ => rfl
+      Subobject.mk (((Stacks.HomologicalComplex₂.totalFiltration₁ K).filtration.ι.app (Opposite.op p)).f n) := fun _ _ => rfl
   have hZc : ∀ r p n : ℤ, Zc r p n = Fil p n ⊓
-      (Subobject.pullback (K.totalFiltration₁.X.d n (n + 1))).obj (Fil (p + r) (n + 1)) :=
+      (Subobject.pullback ((Stacks.HomologicalComplex₂.totalFiltration₁ K).X.d n (n + 1))).obj (Fil (p + r) (n + 1)) :=
     fun _ _ _ => rfl
   have hDc : ∀ r p n : ℤ, Dc r p n = Zc (r - 1) (p + 1) n ⊔
-      (Subobject.«exists» (K.totalFiltration₁.X.d (n - 1) n)).obj
+      (Subobject.«exists» ((Stacks.HomologicalComplex₂.totalFiltration₁ K).X.d (n - 1) n)).obj
         (Zc (r - 1) (p - r + 1) (n - 1)) := fun _ _ _ => rfl
   have hFH : ∀ n p : ℤ, FH n p = imageSubobject
       (HomologicalComplex.homologyMap
-        (K.totalFiltration₁.filtration.ι.app (Opposite.op p)) n) := fun _ _ => rfl
+        ((Stacks.HomologicalComplex₂.totalFiltration₁ K).filtration.ι.app (Opposite.op p)) n) := fun _ _ => rfl
   obtain ⟨E, e, -, hδ, -, -, -⟩ :=
-    CochainComplex.exists_cohomologicalSpectralSequence K.totalFiltration₁ Fil hFil Zc hZc Dc hDc
+    CochainComplex.exists_cohomologicalSpectralSequence (Stacks.HomologicalComplex₂.totalFiltration₁ K) Fil hFil Zc hZc Dc hDc
   obtain ⟨-, ⟨β, -⟩, -⟩ :=
-    K.exists_iso_pages_totalFiltration₁ Fil hFil Zc hZc Dc hDc E e hδ
+    (Stacks.HomologicalComplex₂.exists_iso_pages_totalFiltration₁ K Fil hFil Zc hZc Dc hDc E e hδ)
   obtain ⟨-, -, -, -, hweak⟩ :=
-    K.isBounded_and_converges_totalFiltration₁ hK Fil hFil Zc hZc Dc hDc FH hFH E e
+    (Stacks.HomologicalComplex₂.isBounded_and_converges_totalFiltration₁ K hK Fil hFil Zc hZc Dc hDc FH hFH E e)
   intro n
   rw [HomologicalComplex.exactAt_iff_isZero_homology]
   exact hweak (IsZero (C := A)) 1 zero_le_one
@@ -222,7 +224,7 @@ lemma acyclic_colimit {C : Type*} [Category* C] [Abelian C]
   let E := D ⋙ HomologicalComplex.shortComplexFunctor C c i
   let S := (ShortComplex.functorEquivalence J C).inverse.obj E
   have hS : S.Exact := by
-    refine (jointlyReflectIsomorphisms_evaluation.exact_iff S).2 fun j ↦ ?_
+    refine (CategoryTheory.jointlyReflectIsomorphisms_evaluation.exact_iff S).2 fun j ↦ ?_
     exact ShortComplex.exact_of_iso
       (((ShortComplex.functorEquivalence J C).counitIso.app E).app j).symm
       (hD j i)
@@ -458,7 +460,7 @@ public noncomputable def truncLECocone_isColimit {C : Type*} [Category* C] [Abel
   have hi : i < (n : ℤ) := by
     have h := Int.self_le_toNat (i + 1)
     omega
-  exact _root_.CochainComplex.isIso_ιTruncLE_f_of_lt L (n : ℤ) i hi
+  exact isIso_ιTruncLE_f_of_lt L (n : ℤ) i hi
 
 private noncomputable def tensorRightIsoTensorLeft {R : Type u} [CommRing R]
     (M : ModuleCat.{max u v} R) : tensorRight M ≅ tensorLeft M :=
@@ -511,7 +513,7 @@ private lemma preservesColimit_mapBifunctor_comp_totalFunctor {R : Type u} [Comm
 public theorem kFlat_of_flat {R : Type u} [CommRing R]
     (P : CochainComplex (ModuleCat.{max u v} R) ℤ) (d : ℤ) [P.IsStrictlyLE d]
     [∀ n : ℤ, Module.Flat R (P.X n)] :
-    P.KFlat := by
+    (Stacks.CochainComplex.KFlat P) := by
   intro L hL
   have : HasExactColimitsOfShape ℕ (ModuleCat.{max u v} R) :=
     hasExactColimitsOfShape_moduleCat.{u, 0, 0, v} ℕ
@@ -543,7 +545,7 @@ public theorem kFlat_of_flat {R : Type u} [CommRing R]
 public theorem kFlat_colimit {R : Type u} [CommRing R]
     {J : Type v} [Category.{w} J] [Small.{max u x} J] [LocallySmall.{max u x} J] [IsFiltered J]
     (K : J ⥤ CochainComplex (ModuleCat.{max u x} R) ℤ)
-    (hK : ∀ j, (K.obj j).KFlat) : (colimit K).KFlat := by
+    (hK : ∀ j, (Stacks.CochainComplex.KFlat (K.obj j))) : (Stacks.CochainComplex.KFlat (colimit K)) := by
   intro M hM
   let : HasColimitsOfShape J (ModuleCat.{max u x} R) :=
     HasColimitsOfShape.of_essentiallySmall.{max u x, max u x} (C := ModuleCat.{max u x} R) J
@@ -565,3 +567,4 @@ public theorem kFlat_colimit {R : Type u} [CommRing R]
 end CochainComplex.KFlat
 
 end
+end Stacks

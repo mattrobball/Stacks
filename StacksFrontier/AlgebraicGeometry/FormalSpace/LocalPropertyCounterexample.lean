@@ -76,15 +76,17 @@ statements restrict the charts to those presented by Noetherian adic rings.
 * [Stacks Project, Tag 0AQM](https://stacks.math.columbia.edu/tag/0AQM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Represented étale morphisms -/
 
@@ -92,12 +94,12 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 morphism of schemes is étale is representable étale: its base change along a scheme-valued
 point is represented by the base change of the morphism of the site. -/
 theorem isRepresentableEtale_sheafifiedYoneda_map {W V : BigFppfOver B S hS} (φ : W ⟶ V)
-    (hφ : Etale ((BigFppfOver.toScheme B S hS).map φ)) :
+    (hφ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map φ)) :
     IsRepresentableEtale B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map φ) := by
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map φ) := by
   let G := sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))
-  let Y := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
-  have hrel := Space.relative_uliftYoneda_map.{u + 1} B S hS (@Etale.{u}) φ hφ
+  let Y := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  have hrel := Space.relative_uliftYoneda_map.{u + 1} B S hS (@AlgebraicGeometry.Etale.{u}) φ hφ
   have hiso : IsPullback (sheafifiedYonedaObjIso B S hS W).hom ((uliftYoneda.{u + 1}).map φ)
       (G.map (Y.map φ)) (sheafifiedYonedaObjIso B S hS V).hom :=
     IsPullback.of_horiz_isIso ⟨(sheafifiedYonedaObjIso_naturality B S hS φ).symm⟩
@@ -105,7 +107,7 @@ theorem isRepresentableEtale_sheafifiedYoneda_map {W V : BigFppfOver B S hS} (φ
       ∃ (b : BigFppfOver B S hS) (snd : b ⟶ U)
         (fst : (uliftYoneda.{u + 1}).obj b ⟶ G.obj (Y.obj W)),
         IsPullback fst ((uliftYoneda.{u + 1}).map snd) (G.map (Y.map φ)) ξ ∧
-          Etale ((BigFppfOver.toScheme B S hS).map snd) := by
+          AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map snd) := by
     intro U ξ
     obtain ⟨b, snd, fst, hpb⟩ := hrel.1 (ξ ≫ (sheafifiedYonedaObjIso B S hS V).inv)
     refine ⟨b, snd, fst ≫ (sheafifiedYonedaObjIso B S hS W).hom, ?_, hrel.2 _ _ _ hpb⟩
@@ -133,15 +135,15 @@ variable {B S hS}
 systems of `A` and of `C`, the structure morphism of `Spec C` being the composite through
 `Spec A`. -/
 def continuousHomOfSpec {A C : Type u} [CommRing A] [TopologicalSpace A] [CommRing C]
-    [TopologicalSpace C] (φ : A →+* C) (hφ : Continuous φ) (f : Spec (.of A) ⟶ S)
-    (hA : B.Contains (Spec (.of A))) (hC : B.Contains (Spec (.of C))) :
+    [TopologicalSpace C] (φ : A →+* C) (hφ : Continuous φ) (f : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (hC : B.Contains (AlgebraicGeometry.Spec (.of C))) :
     ContinuousHom (quotientSystemOfSpec (hS := hS) hA f)
-      (quotientSystemOfSpec (hS := hS) hC (Spec.map (CommRingCat.ofHom φ) ≫ f)) where
+      (quotientSystemOfSpec (hS := hS) hC (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ f)) where
   toRingHom := φ
   continuous := hφ
   overS J K h := by
-    change Spec.map _ ≫ Spec.map _ ≫ f = Spec.map _ ≫ Spec.map _ ≫ f
-    rw [← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp,
+    change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ ≫ f = AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ ≫ f
+    rw [← Category.assoc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp,
       ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp, Ideal.quotientMap_comp_mk]
 
 variable {A : Type u} [CommRing A] [TopologicalSpace A]
@@ -247,7 +249,7 @@ theorem isRepresentableEtale_formalSpectrumMap_of_bot [IsTopologicalRing A]
   have hle : (botIndex hbotA).val ≤ Ideal.comap g.toRingHom (botIndex hbotC).val := bot_le
   have heq : formalSpectrumMap hA g =
       (formalSpectrumIsoOfBot E hbotC).inv ≫
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map
             (g.stageMap (botIndex hbotA) (botIndex hbotC) hle)) ≫
         (formalSpectrumIsoOfBot D hbotA).hom := by
@@ -257,8 +259,8 @@ theorem isRepresentableEtale_formalSpectrumMap_of_bot [IsTopologicalRing A]
   refine IsRepresentableEtale.comp B S hS (isRepresentableEtale_of_isIso B S hS _)
     (IsRepresentableEtale.comp B S hS (isRepresentableEtale_sheafifiedYoneda_map B S hS _ ?_)
       (@isRepresentableEtale_of_isIso B S hS _ _ _ (Iso.isIso_hom _)))
-  change Etale (Spec.map (CommRingCat.ofHom (Ideal.quotientMap ⊥ g.toRingHom hle)))
-  exact HasRingHomProperty.Spec_iff.mpr (etale_quotientMap_bot g.toRingHom het hle)
+  change AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap ⊥ g.toRingHom hle)))
+  exact AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (etale_quotientMap_bot g.toRingHom het hle)
 
 end Discrete
 
@@ -330,9 +332,9 @@ variable {k}
 étale `r : V' ⟶ V` and `t' : U ⟶ V'`, such that the chart condition for Noetherian adic rings
 and rig-étaleness holds for `t' ≫ r` (vacuously, `V` having no Noetherian adic presentation)
 and fails for `t'`. -/
-theorem exists_vacuous_rigEtaleArrow_chart (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (f : Spec (.of (Polynomial k × ManyVariable.sqz k)) ⟶ S)
-    (hR : B.Contains (Spec (.of (Polynomial k × ManyVariable.sqz k)))) :
+theorem exists_vacuous_rigEtaleArrow_chart (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (f : AlgebraicGeometry.Spec (.of (Polynomial k × ManyVariable.sqz k)) ⟶ S)
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of (Polynomial k × ManyVariable.sqz k)))) :
     ∃ (U V V' : FppfSheaf B S hS) (t' : U ⟶ V') (r : V' ⟶ V),
       IsAffineFormalAlgebraicSpace B S hS U ∧ IsAffineFormalAlgebraicSpace B S hS V ∧
         IsAffineFormalAlgebraicSpace B S hS V' ∧ IsRepresentableEtale B S hS r ∧
@@ -349,20 +351,20 @@ theorem exists_vacuous_rigEtaleArrow_chart (B : BigFppfSite.{u}) (S : Scheme.{u}
   classical
   let fst := RingHom.fst (Polynomial k) (ManyVariable.sqz k)
   let ι := algebraMap (Polynomial k) (FractionRing (Polynomial k))
-  have hP : B.Contains (Spec (.of (Polynomial k))) := by
-    have : AlgebraicGeometry.IsClosedImmersion (Spec.map (CommRingCat.ofHom fst)) :=
+  have hP : B.Contains (AlgebraicGeometry.Spec (.of (Polynomial k))) := by
+    have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom fst)) :=
       AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Prod.fst_surjective
-    exact Scheme.size_lt_of_isClosedImmersion (Spec.map (CommRingCat.ofHom fst)) hR
-  have hK : B.Contains (Spec (.of (FractionRing (Polynomial k)))) := by
+    exact Scheme.size_lt_of_isClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom fst)) hR
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of (FractionRing (Polynomial k)))) := by
     have : Epi (CommRingCat.ofHom ι) := IsLocalization.epi (nonZeroDivisors _) _
-    have : Mono (Spec.map (CommRingCat.ofHom ι)) := by
-      change Mono (Scheme.Spec.map (CommRingCat.ofHom ι).op)
-      exact Functor.map_mono Scheme.Spec _
-    exact Scheme.size_lt_of_mono_quasiCompact (Spec.map (CommRingCat.ofHom ι)) hP
-  let fP := Spec.map (CommRingCat.ofHom fst) ≫ f
+    have : Mono (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι)) := by
+      change Mono (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom ι).op)
+      exact Functor.map_mono AlgebraicGeometry.Scheme.Spec _
+    exact Scheme.size_lt_of_mono_quasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι)) hP
+  let fP := AlgebraicGeometry.Spec.map (CommRingCat.ofHom fst) ≫ f
   let DR := quotientSystemOfSpec (hS := hS) hR f
   let DP := quotientSystemOfSpec (hS := hS) hP fP
-  let DK := quotientSystemOfSpec (hS := hS) hK (Spec.map (CommRingCat.ofHom ι) ≫ fP)
+  let DK := quotientSystemOfSpec (hS := hS) hK (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι) ≫ fP)
   let gr : ContinuousHom DR DP :=
     continuousHomOfSpec fst continuous_of_discreteTopology f hR hP
   let gK : ContinuousHom DP DK :=
@@ -406,8 +408,8 @@ over which `Spec (k[x] × (k ⊕ k^(ℤ)))` is a scheme of the site, `k` a field
 condition holds vacuously on a chart without Noetherian adic presentation, and does not ascend
 to a representable étale chart which has one. -/
 theorem not_chartPropertyAscendsAlongAffineEtale_isRigEtaleArrow (k : Type u) [Field k]
-    (f : Spec (.of (Polynomial k × ManyVariable.sqz k)) ⟶ S)
-    (hR : B.Contains (Spec (.of (Polynomial k × ManyVariable.sqz k)))) :
+    (f : AlgebraicGeometry.Spec (.of (Polynomial k × ManyVariable.sqz k)) ⟶ S)
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of (Polynomial k × ManyVariable.sqz k)))) :
     ¬ ChartPropertyAscendsAlongAffineEtale B S hS
       (fun R ↦ TopologicalRing.IsAdic R ∧ IsNoetherianRing R)
       (fun {R₁ R₂ : Type u} [CommRing R₁] [TopologicalSpace R₁] [IsTopologicalRing R₁]
@@ -428,8 +430,8 @@ condition on an affine étale covering of its source (vacuously, through a targe
 Noetherian adic presentation) but not on every affine étale diagram. So the hypothesis `h31`
 of the base change results for rig-étaleness can never be supplied. -/
 theorem not_sourceCoverImpliesEveryAffineEtaleDiagram_isRigEtaleArrow (k : Type u) [Field k]
-    (f : Spec (.of (Polynomial k × ManyVariable.sqz k)) ⟶ S)
-    (hR : B.Contains (Spec (.of (Polynomial k × ManyVariable.sqz k)))) :
+    (f : AlgebraicGeometry.Spec (.of (Polynomial k × ManyVariable.sqz k)) ⟶ S)
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of (Polynomial k × ManyVariable.sqz k)))) :
     ¬ SourceCoverImpliesEveryAffineEtaleDiagram B S hS
       (fun R ↦ TopologicalRing.IsAdic R ∧ IsNoetherianRing R)
       (fun {R₁ R₂ : Type u} [CommRing R₁] [TopologicalSpace R₁] [IsTopologicalRing R₁]
@@ -439,7 +441,7 @@ theorem not_sourceCoverImpliesEveryAffineEtaleDiagram_isRigEtaleArrow (k : Type 
   obtain ⟨U, V, V', t', r, hU, hV, hV', hr, hvac, hfail⟩ :=
     exists_vacuous_rigEtaleArrow_chart B S hS f hR
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-  have hsurj : Sheaf.IsLocallySurjective (Sigma.desc (fun _ : PUnit.{u + 2} ↦ 𝟙 U)) :=
+  have hsurj : Sheaf.IsLocallySurjective (Limits.Sigma.desc (fun _ : PUnit.{u + 2} ↦ 𝟙 U)) :=
     (Sheaf.isLocallySurjective_iff_epi _).mpr
       (epi_of_epi_fac (Sigma.ι_comp_desc (fun _ : PUnit.{u + 2} ↦ 𝟙 U) PUnit.unit))
   have hcov : HasPropertyAfterSourceCover B S hS
@@ -456,3 +458,4 @@ theorem not_sourceCoverImpliesEveryAffineEtaleDiagram_isRigEtaleArrow (k : Type 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

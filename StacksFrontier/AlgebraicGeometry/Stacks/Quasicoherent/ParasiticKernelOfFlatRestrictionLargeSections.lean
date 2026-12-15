@@ -40,13 +40,15 @@ derived categories exactly when all its cohomology modules are parasitic. This i
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **A module is parasitic exactly when its restriction to the flat-fppf site vanishes**, at
@@ -78,7 +80,7 @@ theorem isZero_moduleInverseImage_mapDerivedCategory_iff_forall_isParasitic
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]
   refine forall_congr' fun n => ?_
   rw [isParasitic_iff_isZero_moduleInverseImage]
-  exact (((moduleInverseImage B S hS 𝒳).mapDerivedCategoryHomologyIso n).app K).isZero_iff
+  exact (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (moduleInverseImage B S hS 𝒳) n)).app K).isZero_iff
 
 /-- **Stacks 07B9** (2)(b) at module universe `u + 1`, for any class `L` of modules: for `K` in
 `D_L(𝒪_𝒳)`, `g^*K = 0` exactly when `K` lies in `D_{Parasitic ∩ L}(𝒪_𝒳)`. -/
@@ -94,3 +96,4 @@ theorem isZero_moduleInverseImage_mapDerivedCategory_iff_of_class
     ⟨fun hp n => ⟨hp n, hK n⟩, fun hp n => (hp n).1⟩
 
 end AlgebraicGeometry.Stack.FlatFppf
+end Stacks

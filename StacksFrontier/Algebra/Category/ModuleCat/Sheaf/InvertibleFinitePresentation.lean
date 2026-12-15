@@ -310,7 +310,7 @@ end Invertible
 
 section RingedSpaceStalk
 
-open AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace TopologicalSpace
+open _root_.AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace TopologicalSpace
 
 variable (X : RingedSpace.{u, u})
 
@@ -378,7 +378,7 @@ end RingedSpaceStalk
 
 section Converse
 
-open AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace TopologicalSpace
+open _root_.AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace TopologicalSpace
 
 variable (X : RingedSpace.{u, u}) (L : SheafOfModules.{u} (structureSheafRing X))
 

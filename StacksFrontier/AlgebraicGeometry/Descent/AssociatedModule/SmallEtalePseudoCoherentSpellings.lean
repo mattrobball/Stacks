@@ -31,17 +31,19 @@ the pseudo-coherence predicate `AlgebraicGeometry.RingedSite.IsPseudoCoherentFro
 * [Stacks Project, Tag 08H8](https://stacks.math.columbia.edu/tag/08H8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
 
 /-- The sheaf of rings of the small étale ringed site of `X` is
 `AlgebraicGeometry.SmallEtale.structureSheaf`. -/
@@ -66,3 +68,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -67,13 +67,13 @@ variable {X : Scheme.{u}}
 /-- **A multiple of a closed point with a discrete valuation ring at it is an effective Cartier
 divisor.**  Items (4) and (5) of [Stacks, Tag 0B8Y] followed by the remark after
 [Stacks, Tag 01WT], as an instance, for every `n` — at `n = 0` the divisor is empty. -/
-instance isEffectiveCartierDivisor_vanishingIdeal_pow [IsLocallyNoetherian X] [IsIntegral X]
+instance _root_.Stacks.AlgebraicGeometry.isEffectiveCartierDivisor_vanishingIdeal_pow [IsLocallyNoetherian X] [IsIntegral X]
     {x : X} (hx : IsClosed ({x} : Set X))
     [IsDiscreteValuationRing (X.presheaf.stalk x)] (n : ℕ) :
     Stacks.Divisors.IsEffectiveCartierDivisor
       (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n) :=
   Stacks.Divisors.isEffectiveCartierDivisor_pow
-    (isEffectiveCartierDivisor_vanishingIdeal_of_isDiscreteValuationRing hx) n
+    (Stacks.AlgebraicGeometry.isEffectiveCartierDivisor_vanishingIdeal_of_isDiscreteValuationRing hx) n
 
 end AlgebraicGeometry
 
@@ -90,8 +90,8 @@ whose nonvanishing loci cover `X`, one of which is the canonical section `1_{n·
 This is `isAffineOpen_compl_singleton_of_canonicalSections` with its instance binder discharged
 by `AlgebraicGeometry.isEffectiveCartierDivisor_vanishingIdeal_pow`. -/
 theorem isAffineOpen_compl_singleton_of_canonicalSections_of_isDiscreteValuationRing
-    [IsLocallyNoetherian X] [IsIntegral X]
-    (hf : IsProper f) (hc : IsCurve k f) {x : X} (hx : IsClosed ({x} : Set X))
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X]
+    (hf : IsProper f) (hc : AlgebraicGeometry.IsCurve k f) {x : X} (hx : IsClosed ({x} : Set X))
     {n : ℕ} (hn : 0 < n) [IsDiscreteValuationRing (X.presheaf.stalk x)] {m : ℕ}
     (s : Fin (m + 1) →
       (invertibleSheaf

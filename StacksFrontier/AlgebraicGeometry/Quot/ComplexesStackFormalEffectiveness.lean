@@ -89,6 +89,7 @@ through the names `AlgebraicGeometry.Space.ComplexesSituation.levelOf` and
 * [Stacks Project, Tag 07X7](https://stacks.math.columbia.edu/tag/07X7)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -99,13 +100,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
   AlgebraicGeometry.Space.inverseImageRingedSite_wEqualsLocallyBijective_over
@@ -152,7 +154,7 @@ structure SpecLimitTower (level : ℕ → SchemesOver D.Y)
   surjective (n : ℕ) : Function.Surjective (R.map (homOfLE (Nat.le_succ n)).op).hom
   /-- The kernels of the transition maps are locally nilpotent. -/
   locallyNilpotent (n : ℕ) :
-    (RingHom.ker (R.map (homOfLE (Nat.le_succ n)).op).hom).LocallyNilpotent
+    (Ideal.LocallyNilpotent (RingHom.ker (R.map (homOfLE (Nat.le_succ n)).op).hom))
   /-- The test scheme over the limit. -/
   T : SchemesOver D.Y
   /-- The maps from the levels to it. -/
@@ -160,17 +162,17 @@ structure SpecLimitTower (level : ℕ → SchemesOver D.Y)
   /-- They are compatible with the transitions. -/
   transition_toLimit (n : ℕ) : transition n ≫ toLimit (n + 1) = toLimit n
   /-- The identification `T_n ≅ Spec R_n`. -/
-  e (n : ℕ) : (BigFppfOver.toScheme B S hS).obj (level n).left ≅ Spec (R.obj (op n))
+  e (n : ℕ) : (BigFppfOver.toScheme B S hS).obj (level n).left ≅ AlgebraicGeometry.Spec (R.obj (op n))
   /-- The identification `T ≅ Spec R`. -/
-  eLimit : (BigFppfOver.toScheme B S hS).obj T.left ≅ Spec cR.pt
+  eLimit : (BigFppfOver.toScheme B S hS).obj T.left ≅ AlgebraicGeometry.Spec cR.pt
   /-- The transitions are the maps induced by the rings. -/
   transition_e (n : ℕ) :
     (BigFppfOver.toScheme B S hS).map (transition n).left ≫ (e (n + 1)).hom =
-      (e n).hom ≫ Spec.map (R.map (homOfLE (Nat.le_succ n)).op)
+      (e n).hom ≫ AlgebraicGeometry.Spec.map (R.map (homOfLE (Nat.le_succ n)).op)
   /-- The maps to the limit are the maps induced by the limit projections. -/
   toLimit_e (n : ℕ) :
     (BigFppfOver.toScheme B S hS).map (toLimit n).left ≫ eLimit.hom =
-      (e n).hom ≫ Spec.map (cR.π.app (op n))
+      (e n).hom ≫ AlgebraicGeometry.Spec.map (cR.π.app (op n))
 
 /-! ### The results the source's proof uses, at the base changes of the situation -/
 
@@ -216,13 +218,13 @@ an object of the site over `S`, through `Spec κ(w) ⟶ U`. -/
 def fieldPointOver (U : BigFppfOver B S hS) (w : (BigFppfOver.toScheme B S hS).obj U) :
     BigFppfOver B S hS :=
   Over.mk (ObjectProperty.homMk (X := B.obj (B.residueField_spec_contains U.left.property w))
-    (Y := U.left) (Scheme.fromSpecResidueField _ w) ≫ U.hom)
+    (Y := U.left) (AlgebraicGeometry.Scheme.fromSpecResidueField _ w) ≫ U.hom)
 
 /-- The morphism `Spec κ(w) ⟶ U`. -/
 def fieldPointOverHom (U : BigFppfOver B S hS) (w : (BigFppfOver.toScheme B S hS).obj U) :
     fieldPointOver U w ⟶ U :=
   Over.homMk (ObjectProperty.homMk (X := B.obj (B.residueField_spec_contains U.left.property w))
-    (Y := U.left) (Scheme.fromSpecResidueField _ w)) rfl
+    (Y := U.left) (AlgebraicGeometry.Scheme.fromSpecResidueField _ w)) rfl
 
 /-- The test scheme `Spec κ(w)` over `Y` at a point `w` of a test scheme `T`. -/
 def fieldPointTestScheme (T : SchemesOver D.Y) (w : (BigFppfOver.toScheme B S hS).obj T.left) :
@@ -245,8 +247,8 @@ theorem mem_range_fieldPointTestSchemeHom (T : SchemesOver D.Y)
     (w : (BigFppfOver.toScheme B S hS).obj T.left) :
     w ∈ Set.range ((BigFppfOver.toScheme B S hS).map
       (D.fieldPointTestSchemeHom T w).left).base := by
-  change w ∈ Set.range (Scheme.fromSpecResidueField _ w).base
-  rw [Scheme.range_fromSpecResidueField]
+  change w ∈ Set.range (AlgebraicGeometry.Scheme.fromSpecResidueField _ w).base
+  rw [AlgebraicGeometry.Scheme.range_fromSpecResidueField]
   rfl
 
 namespace SpecLimitTower
@@ -257,7 +259,7 @@ variable {D} {level : ℕ → SchemesOver D.Y} {transition : ∀ n, level n ⟶ 
 /-- The map `T_0 ⟶ T` is `T_0 ≅ Spec R_0 ⟶ Spec (lim R_n) ≅ T`, read in schemes. -/
 private theorem map_toLimit_zero_left :
     (BigFppfOver.toScheme B S hS).map (L.toLimit 0).left =
-      (L.e 0).hom ≫ Spec.map (L.cR.π.app (op 0)) ≫ L.eLimit.inv := by
+      (L.e 0).hom ≫ AlgebraicGeometry.Spec.map (L.cR.π.app (op 0)) ≫ L.eLimit.inv := by
   rw [← reassoc_of% (L.toLimit_e 0)]
   simp
 
@@ -274,15 +276,15 @@ theorem mem_of_range_toLimit_zero_subset
   have hne : Z.Nonempty := ⟨L.eLimit.hom.base z, by
     change L.eLimit.inv.base (L.eLimit.hom.base z) ∉ W
     rwa [show L.eLimit.inv.base (L.eLimit.hom.base z) = z from
-      (Scheme.homeoOfIso L.eLimit).symm_apply_apply z]⟩
+      (AlgebraicGeometry.Scheme.homeoOfIso L.eLimit).symm_apply_apply z]⟩
   obtain ⟨p, hpZ, hpI⟩ := exists_mem_inter_zeroLocus_of_isClosed hZ hne (L.ker_π_le_jacobson 0)
   rw [← range_comap_of_surjective _ _ L.surjective_π_zero] at hpI
   obtain ⟨q, rfl⟩ := hpI
   apply hpZ
-  let q' : Spec (L.R.obj (op 0)) := q
-  have hq : (L.e 0).hom ((L.e 0).inv q') = q' := (Scheme.homeoOfIso (L.e 0)).apply_symm_apply q'
+  let q' : AlgebraicGeometry.Spec (L.R.obj (op 0)) := q
+  have hq : (L.e 0).hom ((L.e 0).inv q') = q' := (AlgebraicGeometry.Scheme.homeoOfIso (L.e 0)).apply_symm_apply q'
   have := hW ⟨(L.e 0).inv q', rfl⟩
-  rwa [L.map_toLimit_zero_left, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hq] at this
+  rwa [L.map_toLimit_zero_left, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hq] at this
 
 end SpecLimitTower
 
@@ -344,16 +346,16 @@ variable {D} {level : ℕ → SchemesOver D.Y} {transition : ∀ n, level n ⟶ 
   (L : D.SpecLimitTower level transition)
 
 /-- `Spec (lim R_n)` belongs to the site, being isomorphic to `T`. -/
-theorem contains_spec_limit : B.Contains (Spec L.cR.pt) :=
+theorem contains_spec_limit : B.Contains (AlgebraicGeometry.Spec L.cR.pt) :=
   lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact L.eLimit.inv) L.T.left.left.property
 
 /-- `Spec (lim R_n / I)` belongs to the site, `I` being the kernel of `lim R_n ⟶ R_0`. -/
 theorem contains_spec_quotient :
-    B.Contains (Spec (CommRingCat.of (L.cR.pt ⧸ RingHom.ker (L.cR.π.app (op 0)).hom))) := by
-  have : AlgebraicGeometry.IsClosedImmersion (Spec.map (CommRingCat.ofHom
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (L.cR.pt ⧸ RingHom.ker (L.cR.π.app (op 0)).hom))) := by
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.Quotient.mk (RingHom.ker (L.cR.π.app (op 0)).hom)))) :=
     AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
-  exact lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact (Spec.map (CommRingCat.ofHom
+  exact lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (Ideal.Quotient.mk (RingHom.ker (L.cR.π.app (op 0)).hom))))) L.contains_spec_limit
 
 /-- The structure morphism `Spec (lim R_n) ≅ T ⟶ S`. -/
@@ -421,24 +423,24 @@ theorem π_zero_comp_quotientOfLevelZero :
 /-- The map `Spec (lim R_n / I) ≅ Spec R_0 ≅ T_0 ⟶ T` is
 `Spec (lim R_n / I) ⟶ Spec (lim R_n) ≅ T`. -/
 theorem specMap_quotientOfLevelZero_comp :
-    Spec.map L.quotientOfLevelZero ≫ (L.e 0).inv ≫
+    AlgebraicGeometry.Spec.map L.quotientOfLevelZero ≫ (L.e 0).inv ≫
         (BigFppfOver.toScheme B S hS).map (L.toLimit 0).left =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker (L.cR.π.app (op 0)).hom))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker (L.cR.π.app (op 0)).hom))) ≫
         L.eLimit.inv := by
-  rw [map_toLimit_zero_left, Iso.inv_hom_id_assoc, ← Spec.map_comp_assoc,
+  rw [map_toLimit_zero_left, Iso.inv_hom_id_assoc, ← AlgebraicGeometry.Spec.map_comp_assoc,
     π_zero_comp_quotientOfLevelZero]
 
 /-- The map `Spec (lim R_n / I) ⟶ T_0` in the site over `S`. -/
 def closedFibreToLevelZeroLeft :
     (L.closedFibreSpec).left ⟶ (level 0).left :=
-  Over.homMk (ObjectProperty.homMk (Spec.map L.quotientOfLevelZero ≫ (L.e 0).inv)) (by
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map L.quotientOfLevelZero ≫ (L.e 0).inv)) (by
     apply ObjectProperty.hom_ext
     have hw := congrArg (fun g => g.hom) (Over.w (L.toLimit 0).left)
-    change (Spec.map L.quotientOfLevelZero ≫ (L.e 0).inv) ≫ (level 0).left.hom.hom =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker (L.cR.π.app (op 0)).hom))) ≫
+    change (AlgebraicGeometry.Spec.map L.quotientOfLevelZero ≫ (L.e 0).inv) ≫ (level 0).left.hom.hom =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker (L.cR.π.app (op 0)).hom))) ≫
         L.eLimit.inv ≫ L.T.left.hom.hom
     rw [← hw]
-    change (Spec.map L.quotientOfLevelZero ≫ (L.e 0).inv) ≫
+    change (AlgebraicGeometry.Spec.map L.quotientOfLevelZero ≫ (L.e 0).inv) ≫
       (BigFppfOver.toScheme B S hS).map (L.toLimit 0).left ≫ L.T.left.hom.hom = _
     simpa only [Category.assoc] using
       congrArg (fun g => g ≫ (Over.hom L.T.left).hom) L.specMap_quotientOfLevelZero_comp)
@@ -563,7 +565,7 @@ theorem hasNoNegativeFibreExt_of_specLimitTower (h0DLC : D.NegativeExtLocusOpen)
         apply hz
         obtain ⟨s, hs⟩ := D.mem_range_fieldPointTestSchemeHom (level 0) w
         have := hsub ⟨s, rfl⟩
-        rwa [CostructuredArrow.comp_left, Functor.map_comp, Scheme.Hom.comp_apply, hs] at this)
+        rwa [CostructuredArrow.comp_left, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hs] at this)
     apply hy
     intro i hi
     have := h₀ _ (D.isFieldObject_fieldPointTestScheme (level 0) w)
@@ -608,13 +610,13 @@ theorem comp_towerHom_eq {A : ℕ → ComplexesObject D} (m : ∀ n, A n ⟶ A (
     (h₁ : D.IsRelativelyPerfect L.T E) (h₂ : D.HasNoNegativeFibreExt L.T E)
     (ψ : ∀ n, ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap (L.toLimit n))).obj E ⟶
       complexAt A n) (hψ : ∀ n, IsIso (ψ n))
-    (hc : ∀ n, Functor.fibreComp (D.compComparison (transitionOf m n) (L.toLimit (n + 1)))
+    (hc : ∀ n, CategoryTheory.Functor.fibreComp (D.compComparison (transitionOf m n) (L.toLimit (n + 1)))
         (comparisonOf m n) (ψ (n + 1)) =
       (D.relativeMapComparison (L.transition_toLimit n)).hom.app E ≫ ψ n) (n : ℕ) :
     ComplexesHom.comp (A'' := (⟨L.T, E, h₁, h₂⟩ : ComplexesObject D)) (m n)
       ⟨L.toLimit (n + 1), ψ (n + 1), hψ (n + 1)⟩ = ⟨L.toLimit n, ψ n, hψ n⟩ := by
   refine complexesHom_eq_of_heq (L.transition_toLimit n) ?_
-  refine heq_of_eq_eqToHom_comp (congrArg (fun k : (A n).T ⟶ L.T =>
+  refine CategoryTheory.heq_of_eq_eqToHom_comp (congrArg (fun k : (A n).T ⟶ L.T =>
     ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap k)).obj E)
       (L.transition_toLimit n)) (ψ n) ?_
   rw [ComplexesHom.comp_fibre]
@@ -649,7 +651,7 @@ theorem exists_realization_of_specLimitTower
         (smallEtaleRingedSite B S hS (D.space L.T).obj (D.space L.T).property).IsPseudoCoherent E ∧
         ∃ ψ : ∀ n, ((smallEtaleDerivedPullbackData B S hS).pull
           (D.relativeMap (L.toLimit n))).obj E ⟶ K n, (∀ n, IsIso (ψ n)) ∧
-          ∀ n, Functor.fibreComp (D.compComparison (transition n) (L.toLimit (n + 1))) (φ n)
+          ∀ n, CategoryTheory.Functor.fibreComp (D.compComparison (transition n) (L.toLimit (n + 1))) (φ n)
               (ψ (n + 1)) =
             (D.relativeMapComparison (L.transition_toLimit n)).hom.app E ≫ ψ n)
     (h0DLC : ExistsNegativeExtLocus B S hS)
@@ -675,7 +677,7 @@ theorem exists_realization_of_specLimitTower
 
 section FormalObjects
 
-open Deformation.Artin IsLocalRing AlgebraicGeometry.PolarizedFormal
+open Deformation.Artin _root_.IsLocalRing AlgebraicGeometry.PolarizedFormal
 
 variable {D} (hY : IsTerminal D.Y) (ξ : FormalObject B S hS (complexesFunctor D))
 
@@ -755,7 +757,7 @@ theorem isEffective_formalObject_of
         (smallEtaleRingedSite B S hS (D.space L.T).obj (D.space L.T).property).IsPseudoCoherent E ∧
         ∃ ψ : ∀ n, ((smallEtaleDerivedPullbackData B S hS).pull
           (D.relativeMap (L.toLimit n))).obj E ⟶ K n, (∀ n, IsIso (ψ n)) ∧
-          ∀ n, Functor.fibreComp (D.compComparison (transition n) (L.toLimit (n + 1))) (φ n)
+          ∀ n, CategoryTheory.Functor.fibreComp (D.compComparison (transition n) (L.toLimit (n + 1))) (φ n)
               (ψ (n + 1)) =
             (D.relativeMapComparison (L.transition_toLimit n)).hom.app E ≫ ψ n)
     (h0DLC : ExistsNegativeExtLocus B S hS)
@@ -855,11 +857,11 @@ theorem isStronglyFormallyEffective_complexes_of
         (smallEtaleRingedSite B S hS (D.space L.T).obj (D.space L.T).property).IsPseudoCoherent E ∧
         ∃ ψ : ∀ n, ((smallEtaleDerivedPullbackData B S hS).pull
           (D.relativeMap (L.toLimit n))).obj E ⟶ K n, (∀ n, IsIso (ψ n)) ∧
-          ∀ n, Functor.fibreComp (D.compComparison (transition n) (L.toLimit (n + 1))) (φ n)
+          ∀ n, CategoryTheory.Functor.fibreComp (D.compComparison (transition n) (L.toLimit (n + 1))) (φ n)
               (ψ (n + 1)) =
             (D.relativeMapComparison (L.transition_toLimit n)).hom.app E ≫ ψ n)
     (h0DLC : ExistsNegativeExtLocus B S hS)
-    [IsLocallyNoetherian S] (hY : IsTerminal D.Y) :
+    [AlgebraicGeometry.IsLocallyNoetherian S] (hY : IsTerminal D.Y) :
     IsStronglyFormallyEffective B S hS (complexesFunctor D)
       (complexesFunctor_isFiberedInGroupoids D) := by
   intro Λ _ _ _ R cR hcR hsurj hnil ξ c e eLimit he heLimit _
@@ -888,3 +890,4 @@ end Strong
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

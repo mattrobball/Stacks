@@ -93,7 +93,7 @@ theorem epi_map_g_of_isZero_continuousGroupCohomology_one
     Epi ((continuousGModuleInvariants.{u, max u v} G).map S.g) := by
   have : PreservesFiniteLimits (continuousGModuleInvariants.{u, max u v} G) :=
     preservesFiniteLimits_invariants G
-  have : Epi (((continuousGModuleInvariants.{u, max u v} G).rightDerivedPlus 0).map S.g) :=
+  have : Epi (((CategoryTheory.Functor.rightDerivedPlus (continuousGModuleInvariants.{u, max u v} G) 0)).map S.g) :=
     ((cohomologyDelta.{u, v} (G := G)).exact_δ₁ hS 0).epi_f (h.eq_of_tgt _ _)
   rw [← NatIso.naturality_2
     (rightDerivedPlusZeroIso (continuousGModuleInvariants.{u, max u v} G)) S.g]

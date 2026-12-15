@@ -94,15 +94,17 @@ elementary lemmas doing that are kept private.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transport of the four conditions across isomorphisms -/
 
@@ -140,7 +142,7 @@ attribute [local instance 10000] smallEtaleModulesAbelian
 
 section Support
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 universe m
 
@@ -209,7 +211,7 @@ by the support containment is emptiness of the support itself. -/
 
 section FlatReflection
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z' Z : AlgebraicSpaces B S hS}
 
 /-- A set contained in the range of a map is empty exactly when its inverse image is. -/
@@ -394,7 +396,7 @@ the family is empty. -/
 
 section FlatCovering
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z : AlgebraicSpaces B S hS} {I : Type*} {Z' : I → AlgebraicSpaces B S hS}
     {M N : Modules.{u, u} B S hS Z.obj Z.property}
 
@@ -461,13 +463,13 @@ theorem isIso_of_forall_isIso_modulePullback_map_of_isFlat (φ : ∀ i, Z' i ⟶
 
 end FlatCovering
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ModuleMapSituation
 
 variable (D : ModuleMapSituation.{u, u} B S hS) {X' : AlgebraicSpaces B S hS} (g : X' ⟶ D.X)
-    (hF : ((modulePullback B S hS g).obj D.F).IsQuasicoherentOnSite)
-    (hG : ((modulePullback B S hS g).obj D.G).IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.F)))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.G)))
 
 /-! ### The two base-changed maps are conjugate
 
@@ -811,3 +813,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

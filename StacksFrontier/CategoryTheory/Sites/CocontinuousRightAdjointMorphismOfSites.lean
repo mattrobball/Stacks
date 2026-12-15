@@ -64,7 +64,8 @@ holds for arbitrary coefficients.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
@@ -85,7 +86,8 @@ public noncomputable def morphismOfTopoiPushforwardIso
     {C : Type u} [SmallCategory C] {D : Type u} [SmallCategory D]
     {J : GrothendieckTopology C} {K : GrothendieckTopology D}
     {u : C ⥤ D} {v : D ⥤ C} (adj : u ⊣ v) [u.IsCocontinuous J K]
-    (h : v.IsMorphismOfSites K J) :
+    (h : (CategoryTheory.Functor.IsMorphismOfSites v K J)) :
     h.morphismOfTopoi.pushforward ≅ u.sheafPushforwardCocontinuous (Type u) J K :=
   haveI := h.isContinuous
-  (adj.sheafPushforwardCocontinuousIso (Type u)).symm
+  ((CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := adj) (Type u))).symm
+end Stacks

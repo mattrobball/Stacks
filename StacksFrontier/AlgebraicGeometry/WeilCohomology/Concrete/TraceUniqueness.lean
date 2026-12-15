@@ -45,13 +45,13 @@ namespace SmoothProjectiveScheme
 smooth of relative dimension `0`, that is étale, hence unramified. -/
 theorem isOpenImmersion_diag_of_relativeDimension_zero
     (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (h : RelativeDimension X.obj.hom 0) : IsOpenImmersion (diag X).hom.left := by
+    (h : AlgebraicGeometry.RelativeDimension X.obj.hom 0) : IsOpenImmersion (diag X).hom.left := by
   have : Smooth X.obj.hom := SmoothProjectiveScheme.smooth X
   have : SmoothOfRelativeDimension 0 X.obj.hom :=
     Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq X.obj.hom 0
-      ((relativeDimension_iff_forall_topologicalKrullDimAt X.obj.hom 0).mp h)
+      ((AlgebraicGeometry.relativeDimension_iff_forall_topologicalKrullDimAt X.obj.hom 0).mp h)
   have : Etale X.obj.hom := (Etale.iff_smoothOfRelativeDimension_zero X.obj.hom).mpr inferInstance
-  exact Unramified.isOpenImmersion_diagonal X.obj.hom
+  exact AlgebraicGeometry.Unramified.isOpenImmersion_diagonal X.obj.hom
 
 end SmoothProjectiveScheme
 
@@ -78,30 +78,30 @@ theorem mul_comm_of_mem_grade_two_mul (X : (SmoothProjectiveScheme k).FullSubcat
 
 /-- A class in the image of `H^{2d}(X × X)(d)` has untwisted class of degree `2d`. -/
 theorem untwistClass_mem_of_mem_range (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ)
-    {g : tateTwist F 𝔇.tate (𝔇.H (prod X X)) d}
+    {g : tateTwist F 𝔇.tate (𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X X)) d}
     (hg : g ∈ LinearMap.range (tateTwistMap (L := 𝔇.tate)
-      (𝔇.grade (prod X X) (2 * (d : ℤ))).subtype d)) :
-    𝔇.untwistClass X d g ∈ 𝔇.grade (prod X X) (2 * (d : ℤ)) := by
+      (𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X X) (2 * (d : ℤ))).subtype d)) :
+    𝔇.untwistClass X d g ∈ 𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X X) (2 * (d : ℤ)) := by
   obtain ⟨y, rfl⟩ := hg
   rw [untwistClass, κ, tateTwistCoordinates_map]
   exact Submodule.coe_mem _
 
 /-- `p₁^*a` and `p₂^*a` agree on the diagonal. -/
 theorem pull_diag_sub_eq_zero (X : (SmoothProjectiveScheme k).FullSubcategory) (a : 𝔇.H X) :
-    𝔇.pull (diag X) (𝔇.pull (fst X X) a - 𝔇.pull (snd X X) a) = 0 := by
+    𝔇.pull (WeilCohomology.SmoothProjectiveScheme.diag X) (𝔇.pull (fst X X) a - 𝔇.pull (snd X X) a) = 0 := by
   rw [map_sub, ← AlgHom.comp_apply, ← AlgHom.comp_apply, ← 𝔇.pull_comp, ← 𝔇.pull_comp, diag_fst,
     diag_snd, sub_self]
 
 /-- **From `γ([Δ]) ∪ (p₁^*a - p₂^*a) = 0` to the identity of Lemma 0FIJ**, in the form
 `η ∪ p₁^*a = η ∪ p₂^*a` for the untwisted class `η = κ(g)` of `g ∈ H^{2d}(X × X)(d)`. -/
 theorem key_of_cup_eq_zero (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ)
-    (g : tateTwist F 𝔇.tate (𝔇.H (prod X X)) d)
-    (hg : 𝔇.untwistClass X d g ∈ 𝔇.grade (prod X X) (2 * (d : ℤ)))
+    (g : tateTwist F 𝔇.tate (𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X X)) d)
+    (hg : 𝔇.untwistClass X d g ∈ 𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X X) (2 * (d : ℤ)))
     (hvan : ∀ a : 𝔇.H X,
-      tateCupLeft (𝔇.cup (prod X X)) d (𝔇.pull (fst X X) a - 𝔇.pull (snd X X) a) g = 0)
+      tateCupLeft (𝔇.cup (WeilCohomology.SmoothProjectiveScheme.prod X X)) d (𝔇.pull (fst X X) a - 𝔇.pull (snd X X) a) g = 0)
     (a : 𝔇.H X) :
     𝔇.untwistClass X d g * 𝔇.pull (fst X X) a = 𝔇.untwistClass X d g * 𝔇.pull (snd X X) a := by
-  have h := congrArg (𝔇.κ (prod X X) d) (hvan a)
+  have h := congrArg (𝔇.κ (WeilCohomology.SmoothProjectiveScheme.prod X X) d) (hvan a)
   rw [κ, tateTwistCoordinates_tateCupLeft, map_zero, LinearMap.mul_apply', sub_mul,
     sub_eq_zero] at h
   rw [𝔇.mul_comm_of_mem_grade_two_mul _ d hg, 𝔇.mul_comm_of_mem_grade_two_mul _ d hg]
@@ -111,30 +111,30 @@ namespace IsCohomologicalChernCharacter
 
 variable {𝔇} [CharZero F]
   {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
+    AlgebraicGeometry.VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
       ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch)
 
 /-- The untwisted class of `γ([Δ])` has degree `2d`. -/
 private theorem untwistClass_diagonalClass_mem (hA1 : 𝔇.CoproductAxiom)
     (hA3 : 𝔇.ProjectiveBundleAxiom) (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ) :
-    𝔇.untwistClass X d (h.codimensionCycleClass (prod X X) d (diagonalClass X d)) ∈
-      𝔇.grade (prod X X) (2 * (d : ℤ)) :=
+    𝔇.untwistClass X d (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) ∈
+      𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X X) (2 * (d : ℤ)) :=
   𝔇.untwistClass_mem_of_mem_range X _ (h.codimensionCycleClass_mem hA1 hA3 _ _ _)
 
 /-- **The identity `γ([Δ]) ∪ p₁^*a = γ([Δ]) ∪ p₂^*a` in dimension `0`**, where the diagonal is
 open and closed, from (A1). -/
 theorem key_of_relativeDimension_zero (hA1 : 𝔇.CoproductAxiom) (hA3 : 𝔇.ProjectiveBundleAxiom)
     (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (hX : RelativeDimension X.obj.hom 0) (a : 𝔇.H X) :
-    𝔇.untwistClass X 0 (h.codimensionCycleClass (prod X X) 0 (diagonalClass X 0)) *
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom 0) (a : 𝔇.H X) :
+    𝔇.untwistClass X 0 (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) 0 (diagonalClass X 0)) *
         𝔇.pull (fst X X) a =
-      𝔇.untwistClass X 0 (h.codimensionCycleClass (prod X X) 0 (diagonalClass X 0)) *
+      𝔇.untwistClass X 0 (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) 0 (diagonalClass X 0)) *
         𝔇.pull (snd X X) a := by
   have := isOpenImmersion_diag_of_relativeDimension_zero X hX
   refine 𝔇.key_of_cup_eq_zero X 0 _ ?_ (fun b ↦ ?_) a
   · exact h.untwistClass_diagonalClass_mem hA1 hA3 X 0
-  · exact h.cup_codimensionCycleClass_eq_zero_of_isOpenImmersion hA1 (diag X) _
+  · exact h.cup_codimensionCycleClass_eq_zero_of_isOpenImmersion hA1 (WeilCohomology.SmoothProjectiveScheme.diag X) _
       (𝔇.pull_diag_sub_eq_zero X b)
 
 /-- **The identity `γ([Δ]) ∪ p₁^*a = γ([Δ]) ∪ p₂^*a` in dimension `d = 1 + s`**, granted the
@@ -143,22 +143,22 @@ Lemma 0FII for `Z = Δ`, the diagonal being nowhere dense. -/
 theorem key_of_blowup_relation (hA1 : 𝔇.CoproductAxiom) (hA3 : 𝔇.ProjectiveBundleAxiom)
     (hA4 : 𝔇.DivisorAxiom) (hA7 : 𝔇.BlowupAxiom) (X : (SmoothProjectiveScheme k).FullSubcategory)
         (d s : ℕ)
-    (hd : d = 1 + s) (hX : RelativeDimension X.obj.hom d)
-    (θ : codimensionChowGroup k (blowupObj (diag X)).obj.hom s)
-    (hrel : codimensionGysin (blowupObj (diag X)).obj.hom (prod X X).obj.hom
-        (SmoothProjectiveScheme.w (blowupHom (diag X))) (d : ℤ)
-        (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left (d : ℤ)) ≍
-      codimensionIntersectionProduct k (blowupObj (diag X)).obj.hom 1 s
-        (closedSubschemeClass (blowupObj (diag X)).obj.hom (exceptionalHom (diag X)).hom.left 1) θ)
+    (hd : d = 1 + s) (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (θ : codimensionChowGroup k (blowupObj (WeilCohomology.SmoothProjectiveScheme.diag X)).obj.hom s)
+    (hrel : codimensionGysin (blowupObj (WeilCohomology.SmoothProjectiveScheme.diag X)).obj.hom (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom
+        (SmoothProjectiveScheme.w (blowupHom (WeilCohomology.SmoothProjectiveScheme.diag X))) (d : ℤ)
+        (closedSubschemeClass (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (WeilCohomology.SmoothProjectiveScheme.diag X).hom.left (d : ℤ)) ≍
+      codimensionIntersectionProduct k (blowupObj (WeilCohomology.SmoothProjectiveScheme.diag X)).obj.hom 1 s
+        (closedSubschemeClass (blowupObj (WeilCohomology.SmoothProjectiveScheme.diag X)).obj.hom (exceptionalHom (WeilCohomology.SmoothProjectiveScheme.diag X)).hom.left 1) θ)
     (a : 𝔇.H X) :
-    𝔇.untwistClass X d (h.codimensionCycleClass (prod X X) d (diagonalClass X d)) *
+    𝔇.untwistClass X d (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) *
         𝔇.pull (fst X X) a =
-      𝔇.untwistClass X d (h.codimensionCycleClass (prod X X) d (diagonalClass X d)) *
+      𝔇.untwistClass X d (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) *
         𝔇.pull (snd X X) a := by
   refine 𝔇.key_of_cup_eq_zero X d _
     (h.untwistClass_diagonalClass_mem hA1 hA3 X _)
     (fun b ↦ ?_) a
-  exact h.cup_codimensionCycleClass_eq_zero_of_blowup hA1 hA3 hA4 hA7 (diag X)
+  exact h.cup_codimensionCycleClass_eq_zero_of_blowup hA1 hA3 hA4 hA7 (WeilCohomology.SmoothProjectiveScheme.diag X)
     (isNowhereDense_range_diag X hX (by omega)) d s hd θ hrel _ (𝔇.pull_diag_sub_eq_zero X b)
 
 /-- **The identity `γ([Δ]) ∪ p₁^*a = γ([Δ]) ∪ p₂^*a`** of the proof of Lemma 0FIJ, for `X`
@@ -172,17 +172,17 @@ theorem key_diagonalClass (hA1 : 𝔇.CoproductAxiom) (hA3 : 𝔇.ProjectiveBund
     (hA4 : 𝔇.DivisorAxiom) (hA7 : 𝔇.BlowupAxiom) (X : (SmoothProjectiveScheme k).FullSubcategory)
         (d : ℕ)
     (hX : IsNonemptyEquidimensional X d) (a : 𝔇.H X) :
-    𝔇.untwistClass X d (h.codimensionCycleClass (prod X X) d (diagonalClass X d)) *
+    𝔇.untwistClass X d (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) *
         𝔇.pull (fst X X) a =
-      𝔇.untwistClass X d (h.codimensionCycleClass (prod X X) d (diagonalClass X d)) *
+      𝔇.untwistClass X d (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) *
         𝔇.pull (snd X X) a := by
   rcases Nat.eq_zero_or_pos d with rfl | hd
   · exact h.key_of_relativeDimension_zero hA1 hA3 X hX.relativeDimension a
   obtain ⟨α, hα⟩ := exists_pullback_diag_eq_classOf_centreConormal X
-  have hrel := codimensionGysin_closedSubschemeClass_heq_blowupTheta (diag X)
+  have hrel := codimensionGysin_closedSubschemeClass_heq_blowupTheta (WeilCohomology.SmoothProjectiveScheme.diag X)
     (isNonemptyEquidimensional_prod hX hX).relativeDimension hX.relativeDimension rfl hd α hα
   exact h.key_of_blowup_relation hA1 hA3 hA4 hA7 X d (d - 1) (by omega) hX.relativeDimension
-    (blowupTheta (diag X) α d) hrel a
+    (blowupTheta (WeilCohomology.SmoothProjectiveScheme.diag X) α d) hrel a
 
 /-- **Uniqueness of the trace map**, the second assertion of Remark 0FIK
 (`perfectDuality_diagonalClass_and_existsUnique_trace`). Let (D0), (D1), (D2') satisfy
@@ -197,9 +197,9 @@ theorem trace_unique (hA1 : 𝔇.CoproductAxiom) (hA3 : 𝔇.ProjectiveBundleAxi
     (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ) (hX : IsNonemptyEquidimensional X d)
     (lam lam' : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) d →ₗ[F] F)
     (hlam : 𝔇.traceContract hA5 X d lam
-      (h.codimensionCycleClass (prod X X) d (diagonalClass X d)) = 1)
+      (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) = 1)
     (hlam' : 𝔇.traceContract hA5 X d lam'
-      (h.codimensionCycleClass (prod X X) d (diagonalClass X d)) = 1) :
+      (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) = 1) :
     lam = lam' :=
   𝔇.trace_unique_of_key hA5 X d _
     (h.untwistClass_diagonalClass_mem hA1 hA3 X _)
@@ -217,7 +217,7 @@ theorem bijective_diagonalContract (hA1 : 𝔇.CoproductAxiom) (hA3 : 𝔇.Proje
         (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ)
     (hX : IsNonemptyEquidimensional X d) {i j : ℤ} (hij : i + j = 2 * (d : ℤ)) :
     Function.Bijective (𝔇.diagonalContract hA5 X d
-      (h.codimensionCycleClass (prod X X) d (diagonalClass X d)) i j) := by
+      (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) i j) := by
   obtain ⟨lam, hlam⟩ := hA6 X d hX
   exact 𝔇.bijective_diagonalContract_of_key hA5 X d _
     (h.untwistClass_diagonalClass_mem hA1 hA3 X _)
@@ -250,10 +250,10 @@ theorem perfectDuality_diagonalClass_and_existsUnique_trace (hA1 : 𝔇.Coproduc
       FiniteDimensional F (𝔇.grade X i) ∧
         FiniteDimensional F (tateTwist F 𝔇.tate (𝔇.grade X j) d) ∧
         Function.Bijective (𝔇.diagonalContract hA5 X d
-          (h.codimensionCycleClass (prod X X) d (diagonalClass X d)) i j)) ∧
+          (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) i j)) ∧
       ∃! lam : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) d →ₗ[F] F,
         𝔇.traceContract hA5 X d lam
-          (h.codimensionCycleClass (prod X X) d (diagonalClass X d)) = 1 := by
+          (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) = 1 := by
   obtain ⟨lam, hlam⟩ := hA6 X d hX
   obtain ⟨l, hD⟩ := 𝔇.exists_diagonalData hA5 X d _
     (h.untwistClass_diagonalClass_mem hA1 hA3 X _) lam hlam

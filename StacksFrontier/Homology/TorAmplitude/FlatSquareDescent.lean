@@ -57,9 +57,10 @@ avoids it.
 * [Stacks Project, Tag 0654](https://stacks.math.columbia.edu/tag/0654)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -114,3 +115,4 @@ theorem hasTorAmplitudeCanonical_restrictScalars_of_flatSquare
 end StacksDraft.TorAmplitude
 
 end
+end Stacks

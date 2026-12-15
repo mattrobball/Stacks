@@ -41,7 +41,7 @@ universe r v₁ v₂ u₁ u₂
 
 namespace Stacks.PullbackColimitUnivLE
 
-open PresheafOfModules
+open _root_.PresheafOfModules
 
 /-- **Base change along a composite with flat composite preserves injectivity.**  For ring maps
 `f : A ⟶ B` and `g : B ⟶ C` with `g ∘ f` flat, the base change along `g` of the base change along

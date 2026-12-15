@@ -81,20 +81,22 @@ consumes.
 * [Stacks Project, Tag 0DN9](https://stacks.math.columbia.edu/tag/0DN9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotPushforwardSituation
 
@@ -170,7 +172,7 @@ theorem exists_pushforwardQuotient_eq (h : SchemeTargetAffinePushforwardQuasicoh
     (hK' : K' ∈ (D.targetSituation h).properlySupportedQuotients T) :
     ∃ K ∈ D.sourceSituation.properlySupportedQuotients T,
       D.pushforwardQuotient h I.comparison T K = K' := by
-  obtain ⟨K, hconj, ⟨ι⟩⟩ := Functor.exists_conjSubobject_eq (I.comparison.iso T)
+  obtain ⟨K, hconj, ⟨ι⟩⟩ := CategoryTheory.Functor.exists_conjSubobject_eq (I.comparison.iso T)
     (D.fullyFaithfulPushforwardBaseChangeOfMap hπ T) K' (J.essImage_quotientModule T K')
   refine ⟨K, ?_, hconj⟩
   exact (D.sourceSituation.mem_properlySupportedQuotients_iff T K).mpr
@@ -203,3 +205,4 @@ end QuotPushforwardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

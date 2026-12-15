@@ -48,13 +48,15 @@ over which `f` is the projection of affine `r`-space: `f^{-1}(V) ≅ 𝐀^r_V` o
 * [Stacks Project, Tag 01YX](https://stacks.math.columbia.edu/tag/01YX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -62,7 +64,7 @@ attribute [local instance] pointTopology
 
 section Neighbourhoods
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
     (t : (BigFppfOver.toScheme B S hS).obj T)
 
 /-- The morphism of schemes underlying the inclusion of two opens of an object of the site is
@@ -98,23 +100,23 @@ def affineNhdsSystem : AffineOpenNhds ((BigFppfOver.toScheme B S hS).obj T) t �
   obj W := opensObject B S hS T W.obj.val
   map f := GradedAlgebraRestriction.opensObjectHomOfLE T (leOfHom ((affineOpenNhds _ t).ι.map f))
   map_id W := BigFppfOver.map_toScheme_injective B S hS (by
-    simp only [CategoryTheory.Functor.map_id, toScheme_map_opensObjectHomOfLE, Scheme.homOfLE_rfl]
+    simp only [CategoryTheory.Functor.map_id, toScheme_map_opensObjectHomOfLE, AlgebraicGeometry.Scheme.homOfLE_rfl]
     rfl)
   map_comp f g := BigFppfOver.map_toScheme_injective B S hS (by
     simp only [Functor.map_comp, toScheme_map_opensObjectHomOfLE]
-    exact (Scheme.homOfLE_homOfLE _ _ _).symm)
+    exact (AlgebraicGeometry.Scheme.homOfLE_homOfLE _ _ _).symm)
 
 /-- The morphism of schemes `Spec κ(t) ⟶ W` through which `Spec κ(t) ⟶ T` factors, for an open
 neighbourhood `W` of `t`. -/
 def residueFieldToOpen (W : AffineOpenNhds ((BigFppfOver.toScheme B S hS).obj T) t) :
-    Spec (((BigFppfOver.toScheme B S hS).obj T).residueField t) ⟶
-      Scheme.Opens.toScheme (X := (BigFppfOver.toScheme B S hS).obj T) W.obj.val :=
+    AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj T).residueField t) ⟶
+      AlgebraicGeometry.Scheme.Opens.toScheme (X := (BigFppfOver.toScheme B S hS).obj T) W.obj.val :=
   AlgebraicGeometry.IsOpenImmersion.lift
-    (Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj T) W.obj.val)
+    (AlgebraicGeometry.Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj T) W.obj.val)
     (((BigFppfOver.toScheme B S hS).obj T).fromSpecResidueField t) (by
       intro z hz
       have hz' : z ∈ ({t} : Set ((BigFppfOver.toScheme B S hS).obj T)) :=
-        (Scheme.range_fromSpecResidueField (X := (BigFppfOver.toScheme B S hS).obj T) t) ▸ hz
+        (AlgebraicGeometry.Scheme.range_fromSpecResidueField (X := (BigFppfOver.toScheme B S hS).obj T) t) ▸ hz
       rw [Set.mem_singleton_iff.1 hz']
       exact ⟨⟨t, W.obj.property⟩, rfl⟩)
 
@@ -122,7 +124,7 @@ def residueFieldToOpen (W : AffineOpenNhds ((BigFppfOver.toScheme B S hS).obj T)
 `W` is `Spec κ(t) ⟶ T`. -/
 theorem residueFieldToOpen_ι (W : AffineOpenNhds ((BigFppfOver.toScheme B S hS).obj T) t) :
     residueFieldToOpen B S hS T t W ≫
-        Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj T) W.obj.val =
+        AlgebraicGeometry.Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj T) W.obj.val =
       ((BigFppfOver.toScheme B S hS).obj T).fromSpecResidueField t :=
   AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
@@ -170,8 +172,8 @@ theorem residueToAffineNhds_comp_map
       residueToAffineNhds B S hS T t W' := by
   refine BigFppfOver.map_toScheme_injective B S hS ?_
   refine ((BigFppfOver.toScheme B S hS).map_comp _ _).trans ?_
-  refine (cancel_mono (Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj T) W'.obj.val)).1 ?_
-  exact (Category.assoc _ _ _).trans ((congrArg _ (Scheme.homOfLE_ι _
+  refine (cancel_mono (AlgebraicGeometry.Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj T) W'.obj.val)).1 ?_
+  exact (Category.assoc _ _ _).trans ((congrArg _ (AlgebraicGeometry.Scheme.homOfLE_ι _
     (leOfHom ((affineOpenNhds _ t).ι.map e)))).trans
     ((residueFieldToOpen_ι B S hS T t W).trans (residueFieldToOpen_ι B S hS T t W').symm))
 
@@ -186,8 +188,8 @@ def residueCone : Cone (affineNhdsSystem B S hS T t) where
 
 /-- At a point whose local ring is a field, the canonical morphism `Spec κ(t) ⟶ Spec 𝒪_{T,t}` is
 an isomorphism. -/
-theorem isIso_spec_map_residue_of_isField {X : Scheme.{u}} (x : X)
-    (hx : IsField (X.presheaf.stalk x)) : IsIso (Spec.map (X.residue x)) := by
+theorem isIso_spec_map_residue_of_isField {X : AlgebraicGeometry.Scheme.{u}} (x : X)
+    (hx : IsField (X.presheaf.stalk x)) : IsIso (AlgebraicGeometry.Spec.map (X.residue x)) := by
   have hmax : IsLocalRing.maximalIdeal (X.presheaf.stalk x) = ⊥ :=
     IsLocalRing.isField_iff_maximalIdeal_eq.1 hx
   have hbij : Function.Bijective (IsLocalRing.residue (X.presheaf.stalk x)) := by
@@ -203,20 +205,20 @@ def isLimitToSchemeResidueCone
     IsLimit ((BigFppfOver.toScheme B S hS).mapCone (residueCone B S hS T t)) := by
   haveI := isIso_spec_map_residue_of_isField t ht
   refine (isLimitSpecStalkCone ((BigFppfOver.toScheme B S hS).obj T) t).ofIsoLimit
-    (Cone.ext (asIso (Spec.map (((BigFppfOver.toScheme B S hS).obj T).residue t))).symm
+    (Cone.ext (asIso (AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).obj T).residue t))).symm
       fun W => ?_)
-  exact (Iso.eq_inv_comp (asIso (Spec.map (((BigFppfOver.toScheme B S hS).obj T).residue t)))).2
-    ((cancel_mono (Scheme.Opens.ι
+  exact (Iso.eq_inv_comp (asIso (AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).obj T).residue t)))).2
+    ((cancel_mono (AlgebraicGeometry.Scheme.Opens.ι
     (X := (BigFppfOver.toScheme B S hS).obj T) W.obj.val)).1 (((Category.assoc _ _ _).trans
-      (congrArg (Spec.map (((BigFppfOver.toScheme B S hS).obj T).residue t) ≫ ·)
-        (Scheme.Opens.fromSpecStalkOfMem_ι _ _ _))).trans
+      (congrArg (AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).obj T).residue t) ≫ ·)
+        (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι _ _ _))).trans
       (residueFieldToOpen_ι B S hS T t W).symm))
 
 /-- When the local ring at `t` is a field, `Spec κ(t)` is the limit, in the site, of the affine
 open neighbourhoods of `t`. -/
 def isLimitResidueCone (ht : IsField (((BigFppfOver.toScheme B S hS).obj T).presheaf.stalk t)) :
     IsLimit (residueCone B S hS T t) := by
-  have : IsConnected (AffineOpenNhds ((BigFppfOver.toScheme B S hS).obj T) t) :=
+  have : CategoryTheory.IsConnected (AffineOpenNhds ((BigFppfOver.toScheme B S hS).obj T) t) :=
     IsCofiltered.isConnected _
   exact isLimitOfReflects (BigFppfOver.toScheme B S hS) (isLimitToSchemeResidueCone B S hS T t ht)
 
@@ -245,7 +247,7 @@ theorem isFinitePresentationColimit_residueCone
         ((BigFppfOver.toScheme B S hS).obj T) t =>
       (⟨W.obj.val, W.property⟩ : ((BigFppfOver.toScheme B S hS).obj T).affineOpens))
       fun W W' h => ?_).trans_lt
-      (((BigFppfOver.toScheme B S hS).obj T).mk_affineOpens_le_size.trans_lt T.left.property)
+      ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size ((BigFppfOver.toScheme B S hS).obj T)).trans_lt T.left.property)
     obtain ⟨⟨V, hV⟩, hA⟩ := W
     obtain ⟨⟨V', hV'⟩, hA'⟩ := W'
     obtain rfl : V = V' := congrArg Subtype.val h
@@ -256,7 +258,7 @@ theorem isFinitePresentationColimit_residueCone
     have : Mono ((affineNhdsSystem B S hS T t).map e) := by
       have hoi : AlgebraicGeometry.IsOpenImmersion
           ((BigFppfOver.toScheme B S hS).map ((affineNhdsSystem B S hS T t).map e)) := by
-        change AlgebraicGeometry.IsOpenImmersion (Scheme.homOfLE _
+        change AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.homOfLE _
           (leOfHom ((affineOpenNhds _ t).ι.map e)))
         infer_instance
       have hm : Mono ((BigFppfOver.toScheme B S hS).map ((affineNhdsSystem B S hS T t).map e)) :=
@@ -279,8 +281,8 @@ theorem exists_isOpenImmersion_isAffine_isIntegral (sY : Y ⟶ D.space) (hY : D.
     (hint : IsIntegralSpace D.site D.base D.base_mem Y) :
     ∃ (T : BigFppfOver D.site D.base D.base_mem) (j : yoneda.obj T ⟶ Y),
       IsOpenImmersion D.site D.base D.base_mem j ∧
-        IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj T) ∧
-          IsIntegral ((BigFppfOver.toScheme D.site D.base D.base_mem).obj T) := by
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj T) ∧
+          AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme D.site D.base D.base_mem).obj T) := by
   obtain ⟨G, hG, hrep, hdense⟩ :=
     D.exists_denseRange_isRepresentable_isOpenSubspace_of_isGood sY hY
   have := hint.2.2
@@ -302,9 +304,9 @@ theorem exists_isOpenImmersion_isAffine_isIntegral (sY : Y ⟶ D.space) (hY : D.
     isOpenImmersion_yoneda_map_opensObjectι_comp D.site D.base D.base_mem U₀ W₀ hj₀
   refine ⟨T, j, hj, hW₀, ?_⟩
   have hTsp := isAlgebraicSpace_yoneda D.site D.base D.base_mem T
-  have hred : IsReduced ((BigFppfOver.toScheme D.site D.base D.base_mem).obj T) :=
+  have hred : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme D.site D.base D.base_mem).obj T) :=
     (exists_atlas_iff_of_representable D.site D.base D.base_mem (yoneda.obj T)
-      (fun Z : Scheme.{u} => IsReduced Z) T (Iso.refl _)).1
+      (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z) T (Iso.refl _)).1
       (hasEtaleLocalProperty_of_isEtale D.site D.base D.base_mem hTsp hY.1
         (isEtale_of_isOpenImmersion D.site D.base D.base_mem hj) hint.1)
   have hemb := isOpenEmbedding_pointsMap_of_isOpenImmersion D hY.1 hj
@@ -317,7 +319,7 @@ theorem exists_isOpenImmersion_isAffine_isIntegral (sY : Y ⟶ D.space) (hY : D.
     (irreducibleSpace_def _).2 hirr
   have : IrreducibleSpace ((BigFppfOver.toScheme D.site D.base D.base_mem).obj T) :=
     (schemePointsHomeomorph D.site D.base D.base_mem T).irreducibleSpace_iff.1 inferInstance
-  exact isIntegral_of_irreducibleSpace_of_isReduced _
+  exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
 
 end Chart
 
@@ -347,13 +349,13 @@ theorem isFinitePresentation_yoneda_map_affineSpaceProj (r : ℕ)
       (yoneda.map (BigFppfOver.affineSpaceProj D.site D.base D.base_mem r V)) :=
   ⟨(holdsOnEveryEtaleChart_yoneda_map_iff D.site D.base D.base_mem
       LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget _).2
-      (inferInstanceAs (LocallyOfFinitePresentation (𝔸(ULift.{u} (Fin r);
+      (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (𝔸(ULift.{u} (Fin r);
         (BigFppfOver.toScheme D.site D.base D.base_mem).obj V) ↘ _))),
     isQuasiCompact_yoneda_map_of_isAffineHom D.site D.base D.base_mem _
       (inferInstanceAs (_root_.AlgebraicGeometry.IsAffineHom (𝔸(ULift.{u} (Fin r);
         (BigFppfOver.toScheme D.site D.base D.base_mem).obj V) ↘ _))),
     (isQuasiSeparated_yoneda_map_iff D.site D.base D.base_mem _).2
-      (inferInstanceAs (QuasiSeparated (𝔸(ULift.{u} (Fin r);
+      (inferInstanceAs (AlgebraicGeometry.QuasiSeparated (𝔸(ULift.{u} (Fin r);
         (BigFppfOver.toScheme D.site D.base D.base_mem).obj V) ↘ _)))⟩
 
 end FinitePresentation
@@ -362,7 +364,7 @@ end FinitePresentation
 
 section AffineSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of the site whose underlying morphism of schemes is an isomorphism is an
 isomorphism. -/
@@ -386,13 +388,13 @@ private theorem isPullback_yoneda_map_comp_inv {X Y : (BigFppfOver B S hS)ᵒᵖ
 `𝐀^r_V ⟶ 𝐀^r_W` over `φ : V ⟶ W`, as a morphism of the site. -/
 def affineSpaceMap (r : ℕ) {V W : BigFppfOver B S hS} (φ : V ⟶ W) :
     BigFppfOver.affineSpace B S hS r V ⟶ BigFppfOver.affineSpace B S hS r W :=
-  BigFppfOver.homMk B S hS _ _ (AffineSpace.map (ULift.{u} (Fin r))
+  BigFppfOver.homMk B S hS _ _ (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin r))
     ((BigFppfOver.toScheme B S hS).map φ)) (by
       have h1 : (BigFppfOver.toScheme B S hS).map φ ≫ B.inclusion.map W.hom =
           B.inclusion.map V.hom :=
         (B.inclusion.map_comp _ _).symm.trans (congrArg B.inclusion.map (Over.w φ))
       exact (Category.assoc _ _ _).symm.trans
-        ((congrArg (· ≫ B.inclusion.map W.hom) (AffineSpace.map_over (n := ULift.{u} (Fin r))
+        ((congrArg (· ≫ B.inclusion.map W.hom) (AlgebraicGeometry.AffineSpace.map_over (n := ULift.{u} (Fin r))
           ((BigFppfOver.toScheme B S hS).map φ))).trans
           ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) h1))))
 
@@ -400,7 +402,7 @@ def affineSpaceMap (r : ℕ) {V W : BigFppfOver B S hS} (φ : V ⟶ W) :
 morphism of affine spaces. -/
 theorem toScheme_map_affineSpaceMap (r : ℕ) {V W : BigFppfOver B S hS} (φ : V ⟶ W) :
     (BigFppfOver.toScheme B S hS).map (affineSpaceMap B S hS r φ) =
-      AffineSpace.map (ULift.{u} (Fin r)) ((BigFppfOver.toScheme B S hS).map φ) :=
+      AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin r)) ((BigFppfOver.toScheme B S hS).map φ) :=
   rfl
 
 /-- Affine space over a morphism of affine objects of the site is cartesian over that morphism. -/
@@ -411,10 +413,10 @@ theorem isPullback_affineSpaceMap (r : ℕ) {V W : BigFppfOver B S hS} (φ : V �
     (BigFppfOver.map_toScheme_injective B S hS
       (((BigFppfOver.toScheme B S hS).map_comp (affineSpaceMap B S hS r φ)
           (BigFppfOver.affineSpaceProj B S hS r W)).trans
-        ((AffineSpace.map_over (n := ULift.{u} (Fin r)) ((BigFppfOver.toScheme B S hS).map φ)).trans
+        ((AlgebraicGeometry.AffineSpace.map_over (n := ULift.{u} (Fin r)) ((BigFppfOver.toScheme B S hS).map φ)).trans
           ((BigFppfOver.toScheme B S hS).map_comp (BigFppfOver.affineSpaceProj B S hS r V)
             φ).symm)))
-    (AffineSpace.isPullback_map (n := ULift.{u} (Fin r)) ((BigFppfOver.toScheme B S hS).map φ))
+    (AlgebraicGeometry.AffineSpace.isPullback_map (n := ULift.{u} (Fin r)) ((BigFppfOver.toScheme B S hS).map φ))
 
 /-- An object `Tf` of the site whose scheme is affine `r`-space over `Q`, by an isomorphism over
 `b : Tf ⟶ Q`, is the pullback of affine `r`-space over an affine `V` along any `φ : P ⟶ V`, for
@@ -431,17 +433,17 @@ private theorem exists_isPullback_affineSpaceProj_of_iso (r : ℕ)
       IsPullback ψ (b ≫ inv g) (BigFppfOver.affineSpaceProj B S hS r V) φ := by
   obtain ⟨ψs, hψsdef⟩ : ∃ ψs : (BigFppfOver.toScheme B S hS).obj Tf ⟶
       𝔸(ULift.{u} (Fin r); (BigFppfOver.toScheme B S hS).obj V),
-      ψs = e.hom ≫ AffineSpace.map (ULift.{u} (Fin r))
+      ψs = e.hom ≫ AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin r))
         ((BigFppfOver.toScheme B S hS).map (inv g ≫ φ)) :=
     ⟨_, rfl⟩
   have hψs₁ : ψs ≫ 𝔸(ULift.{u} (Fin r); (BigFppfOver.toScheme B S hS).obj V) ↘ _ =
       (BigFppfOver.toScheme B S hS).map (b ≫ inv g ≫ φ) := by
-    rw [hψsdef, Category.assoc, AffineSpace.map_over, ← Category.assoc, he,
+    rw [hψsdef, Category.assoc, AlgebraicGeometry.AffineSpace.map_over, ← Category.assoc, he,
       ← Functor.map_comp]
   have hψsq : IsPullback ψs ((BigFppfOver.toScheme B S hS).map (b ≫ inv g))
       (𝔸(ULift.{u} (Fin r); (BigFppfOver.toScheme B S hS).obj V) ↘ _)
       ((BigFppfOver.toScheme B S hS).map φ) := by
-    refine (AffineSpace.isPullback_map (n := ULift.{u} (Fin r))
+    refine (AlgebraicGeometry.AffineSpace.isPullback_map (n := ULift.{u} (Fin r))
       ((BigFppfOver.toScheme B S hS).map (inv g ≫ φ))).of_iso e.symm (Iso.refl _)
       ((BigFppfOver.toScheme B S hS).mapIso (asIso g)).symm (Iso.refl _)
       ?_ ?_ ?_ ?_
@@ -549,7 +551,7 @@ private theorem exists_isPullback_affineSpaceProj_of_baseChange_iso (sX : X ⟶ 
   have hAsq := (isPullback_affineSpaceMap D.site D.base D.base_mem r e').map yoneda
   obtain ⟨isoL, hisoL⟩ : ∃ isoL :
       yoneda.obj (BigFppfOver.affineSpace D.site D.base D.base_mem r W) ≅
-        pullback (pullback.snd f j₀) (yoneda.map e'),
+        Limits.pullback (pullback.snd f j₀) (yoneda.map e'),
       isoL.hom ≫ pullback.snd _ _ =
         yoneda.map (BigFppfOver.affineSpaceProj D.site D.base D.base_mem r W) :=
     ⟨hAsq.isoIsPullback _ _ (IsPullback.of_hasPullback _ _) ≪≫
@@ -585,8 +587,8 @@ private theorem exists_isPullback_isAffineSpaceBundle_of_baseChange_iso
       IsOpenImmersion D.site D.base D.base_mem jY ∧
         (Set.range (pointsMap D.site D.base D.base_mem _ jY)).Nonempty ∧
         IsPullback jX (yoneda.map g) f jY ∧
-        ∃ (_ : LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map g)),
-        Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map g) ∧
+        ∃ (_ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map g)),
+        AlgebraicGeometry.Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map g) ∧
         AlgebraicGeometry.RelativeDimension
           ((BigFppfOver.toScheme D.site D.base D.base_mem).map g) r ∧
         Stacks.Chow.IsAffineSpaceBundle
@@ -597,7 +599,7 @@ private theorem exists_isPullback_isAffineSpaceBundle_of_baseChange_iso
       (yoneda.map ((affineNhdsSystem D.site D.base D.base_mem T t).map e')) :=
     isOpenImmersion_yoneda_map_of_isOpenImmersion_map D.site D.base D.base_mem
       (inferInstanceAs (AlgebraicGeometry.IsOpenImmersion
-        (Scheme.homOfLE ((BigFppfOver.toScheme D.site D.base D.base_mem).obj T)
+        (AlgebraicGeometry.Scheme.homOfLE ((BigFppfOver.toScheme D.site D.base D.base_mem).obj T)
           (leOfHom ((affineOpenNhds _ t).ι.map e')))))
   exact ⟨(affineNhdsSystem D.site D.base D.base_mem T t).obj jj,
     BigFppfOver.affineSpace D.site D.base D.base_mem r _,
@@ -606,7 +608,7 @@ private theorem exists_isPullback_isAffineSpaceBundle_of_baseChange_iso
     isOpenImmersion_comp D.site D.base D.base_mem _ _ hιe hj₀,
     ⟨_, Set.mem_range_self ((schemePointsHomeomorph D.site D.base D.base_mem
       ((affineNhdsSystem D.site D.base D.base_mem T t).obj jj)).symm ⟨t, jj.obj.property⟩)⟩,
-    hjX, inferInstanceAs (LocallyOfFiniteType (𝔸(ULift.{u} (Fin r);
+    hjX, inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (𝔸(ULift.{u} (Fin r);
       (BigFppfOver.toScheme D.site D.base D.base_mem).obj
         ((affineNhdsSystem D.site D.base D.base_mem T t).obj jj)) ↘ _)),
     Stacks.Chow.flat_affineSpaceOver _ r, Stacks.Chow.relativeDimension_affineSpaceOver _ r,
@@ -627,8 +629,8 @@ theorem exists_isPullback_isAffineSpaceBundle_of_isIntegralSpace
       IsOpenImmersion D.site D.base D.base_mem jY ∧
         (Set.range (pointsMap D.site D.base D.base_mem _ jY)).Nonempty ∧
         IsPullback jX (yoneda.map g) f jY ∧
-        ∃ (_ : LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map g)),
-        Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map g) ∧
+        ∃ (_ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map g)),
+        AlgebraicGeometry.Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map g) ∧
         AlgebraicGeometry.RelativeDimension
           ((BigFppfOver.toScheme D.site D.base D.base_mem).map g) r ∧
         Stacks.Chow.IsAffineSpaceBundle
@@ -642,7 +644,7 @@ theorem exists_isPullback_isAffineSpaceBundle_of_isIntegralSpace
     ⟨_, Field.toIsField ((BigFppfOver.toScheme D.site D.base D.base_mem).obj T).functionField⟩
   have hcol := isFinitePresentationColimit_residueCone D.site D.base D.base_mem T t ht
   let i₀ : AffineOpenNhds ((BigFppfOver.toScheme D.site D.base D.base_mem).obj T) t :=
-    ⟨⟨⊤, Set.mem_univ t⟩, isAffineOpen_top _⟩
+    ⟨⟨⊤, Set.mem_univ t⟩, AlgebraicGeometry.isAffineOpen_top _⟩
   obtain ⟨j₀, hj₀def⟩ :
       ∃ j₀ : yoneda.obj ((affineNhdsSystem D.site D.base D.base_mem T t).obj i₀) ⟶ Y,
       j₀ = yoneda.map (opensObjectι D.site D.base D.base_mem T i₀.obj.val) ≫ j := ⟨_, rfl⟩
@@ -660,7 +662,7 @@ theorem exists_isPullback_isAffineSpaceBundle_of_isIntegralSpace
     rw [hgspec]
     have : IsIso (CommRingCat.ofHom φ.toRingHom) :=
       (ConcreteCategory.isIso_iff_bijective _).2 φ.bijective
-    exact (Scheme.Spec.mapIso (asIso (CommRingCat.ofHom φ.toRingHom)).op).isIso_hom)
+    exact (AlgebraicGeometry.Scheme.Spec.mapIso (asIso (CommRingCat.ofHom φ.toRingHom)).op).isIso_hom)
   obtain ⟨Tf, a, b, hpb, e, he⟩ := hfib η
   have hpbT : IsPullback a (yoneda.map (b ≫ inv g)) f
       (yoneda.map (residueToAffineNhds D.site D.base D.base_mem T t i₀) ≫ j₀) :=
@@ -685,3 +687,4 @@ end SpreadOut
 end AlgebraicGeometry.Space
 
 end
+end Stacks

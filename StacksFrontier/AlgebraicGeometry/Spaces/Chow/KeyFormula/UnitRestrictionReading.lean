@@ -39,17 +39,19 @@ of `P` over `x̄` evaluates the comparison of the two readings
 * [Stacks Project, Section 0EQU](https://stacks.math.columbia.edu/tag/0EQU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
 
@@ -137,7 +139,7 @@ attribute [local instance] chartMeromorphicAlgebra chartMeromorphicFunctionAlgeb
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
 variable (hInt : IsIntegralSpace B S hS X)
-  (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+  (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
   (L : Modules.{u, u} B S hS X hX) (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
 
 include hInt hN in
@@ -148,13 +150,13 @@ Here `(V, x̄ → V)` is a small étale neighbourhood of `x̄` with affine schem
 free on `e`, and the lift of `x̄` to `V` is `Spec ψ` followed by `Spec κ(π q') → V`. -/
 theorem PrimeDivisor.baseChangeChartSectionReading_mul_geometricEval
     {xbar : GeometricPoint B S hS X} (hxbar : xbar.LiesOver (Z.genericPoint B S hS X))
-    (N : SmallEtaleNeighborhood xbar) (hV : IsAffine (chartScheme N.chart))
+    (N : SmallEtaleNeighborhood xbar) (hV : AlgebraicGeometry.IsAffine (chartScheme N.chart))
     (e : (W : SmallEtale B S hS X) → (W ⟶ N.chart) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale B S hS X) (k : W ⟶ N.chart) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
     (hebij : ∀ (W : SmallEtale B S hS X) (k : W ⟶ N.chart),
       Function.Bijective fun r : chartRing B S hS X hX W ↦ r • e W k)
-    (hW : IsAffine (chartScheme (Z.baseChangeChart B S hS hX N.chart)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme (Z.baseChangeChart B S hS hX N.chart)))
     (hK : @IsFractionRing ((structurePresheaf B S hS (Z.space B S hS).obj).obj
         (op (Z.baseChangeChart B S hS hX N.chart))) _
       ((meromorphicFunctionSheaf B S hS (Z.space B S hS).obj (Z.space B S hS).property).obj.obj
@@ -166,7 +168,7 @@ theorem PrimeDivisor.baseChangeChartSectionReading_mul_geometricEval
     (ψ : (chartScheme N.chart).residueField (Z.baseChangeChartProj B S hS hX N.chart q') ⟶
       .of xbar.val.carrier)
     (hψ : (BigFppfOver.toScheme B S hS).map N.point =
-      Spec.map ψ ≫ (chartScheme N.chart).fromSpecResidueField
+      AlgebraicGeometry.Spec.map ψ ≫ (chartScheme N.chart).fromSpecResidueField
         (Z.baseChangeChartProj B S hS hX N.chart q'))
     (μ : (etaleLocalRing B S hS X xbar : Type (u + 1)))
     (hμ : ∀ t : MeromorphicSection.{u, u} B S hS X hX L,
@@ -232,7 +234,7 @@ theorem PrimeDivisor.baseChangeChartSectionReading_mul_geometricEval
     ((Z.genericChart B S hS hX hdec).liftResidueField _ hxbar) q hcond with ht
   have hφ : (BigFppfOver.toScheme B S hS).map (t ≫ (SmallEtale.toOver B S hS _).map
       (chartToIdEtaleChart B S hS (Z.genericFieldStalkBaseChangeChart B S hS hX hdec Q))) =
-      Spec.map (CommRingCat.ofHom (Z.genericResidueFieldToGeometric B S hS hX hdec hxbar)) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Z.genericResidueFieldToGeometric B S hS hX hdec hxbar)) := by
     refine (congrArg (BigFppfOver.toScheme B S hS).map
       (Z.genericFieldStalkBaseChangeLift_toId B S hS hX hdec Q _ q hcond)).trans ?_
     exact (spec_fieldValuedPointHom B S hS X _ _ _).symm
@@ -241,7 +243,7 @@ theorem PrimeDivisor.baseChangeChartSectionReading_mul_geometricEval
     (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) hqι).trans hpPg)
   have hψ' : (BigFppfOver.toScheme B S hS).map
       (t ≫ Z.genericFieldStalkBaseChangeToChart B S hS hX hdec N.chart Q ι) =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Z.baseChangeChartResidueFieldEquiv B S hS hX N.chart q').symm.toRingHom ≫ ψ) ≫
         (chartScheme (Z.baseChangeChart B S hS hX N.chart)).fromSpecResidueField q' := by
     have := Z.isClosedImmersion_baseChangeChartProj B S hS hX N.chart
@@ -279,8 +281,8 @@ theorem PrimeDivisor.baseChangeChartSectionReading_mul_geometricEval
   have hw := Z.genericFieldChartRatio_stalkBaseChange_eq B S hS hX hdec L hL N.chart e hecompat Q ι
     (Z.genericStalkBaseChangeChart_comm B S hS hX hdec N.chart Q ι) hb hc _ hv
   -- the value of the pullback of `v` at `t`
-  have hevt : (Scheme.ΓSpecIso (CommRingCat.of ybar.val.carrier)).hom.hom
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op).hom
+  have hevt : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ybar.val.carrier)).hom.hom
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op).hom
         (chartDiagramPullback B S hS (Z.genericFieldToStalk B S hS hX hdec)
           ⟨Z.genericFieldStalkBaseChangeChart B S hS hX hdec Q, Q,
             (Z.representable_genericFieldToStalk B S hS hX hdec).snd Q.obj.hom, hc⟩
@@ -295,12 +297,12 @@ theorem PrimeDivisor.baseChangeChartSectionReading_mul_geometricEval
         (BigFppfOver.toScheme B S hS).map q :=
       ((BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans (congrArg _
         (Z.genericFieldStalkBaseChangeLift_snd B S hS hX hdec Q _ q hcond))
-    have h2 : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map q).op =
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    have h2 : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map q).op =
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((Z.representable_genericFieldToStalk B S hS hX hdec).snd Q.obj.hom)).op ≫
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op :=
-      (congrArg (fun f ↦ Scheme.Γ.map (Opposite.op f)) h1.symm).trans (Scheme.Γ.map_comp _ _)
-    exact congrArg (fun φ ↦ (Scheme.ΓSpecIso (CommRingCat.of ybar.val.carrier)).hom.hom
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op :=
+      (congrArg (fun f ↦ AlgebraicGeometry.Scheme.Γ.map (Opposite.op f)) h1.symm).trans (AlgebraicGeometry.Scheme.Γ.map_comp _ _)
+    exact congrArg (fun φ ↦ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ybar.val.carrier)).hom.hom
       (φ.hom (v : chartRing B S hS (Z.genericStalkSpace B S hS hX hdec).obj
         (Z.genericStalkSpace B S hS hX hdec).property Q))) h2.symm
   rw [hw] at hA
@@ -314,8 +316,8 @@ end Core
 section UnitReading
 
 variable (hInt : IsIntegralSpace B S hS X)
-  (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
-  (V : SmallEtale B S hS X) (hV : IsAffine (chartScheme V))
+  (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
+  (V : SmallEtale B S hS X) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
   (L : Modules.{u, u} B S hS X hX) (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
   (e : (W : SmallEtale B S hS X) → (W ⟶ V) → L.val.obj (op W))
   (hecompat : ∀ (W W' : SmallEtale B S hS X) (k : W ⟶ V) (g : W' ⟶ W),
@@ -323,8 +325,8 @@ variable (hInt : IsIntegralSpace B S hS X)
   (hebij : ∀ (W : SmallEtale B S hS X) (k : W ⟶ V),
     Function.Bijective fun r : chartRing B S hS X hX W ↦ r • e W k)
   (hNZ : HasEtaleLocalProperty B S hS Z.subspace.toFunctor
-    (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
-  (hV' : IsAffine (chartScheme (Z.baseChangeChart B S hS hX V)))
+    (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
+  (hV' : AlgebraicGeometry.IsAffine (chartScheme (Z.baseChangeChart B S hS hX V)))
 
 /-- **(G2) for the key formula, Stacks 0EQV.** At every point `q'` of `W' = V ×_X Z` over the
 generic point of `Z`, the value at `q'` of the coefficient of `(v s_ξ)|_Z` against the restricted
@@ -385,3 +387,4 @@ end UnitReading
 end AlgebraicGeometry.Space
 
 end
+end Stacks

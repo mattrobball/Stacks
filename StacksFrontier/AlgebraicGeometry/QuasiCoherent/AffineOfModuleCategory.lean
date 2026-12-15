@@ -70,16 +70,18 @@ and Serre's criterion applies.
 
 @[expose] public section
 
-open CategoryTheory
-open Module LinearMap
-open CategoryTheory.Limits MonoidalCategory
-open TensorProduct
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.Module _root_.LinearMap
+open _root_.CategoryTheory.Limits MonoidalCategory
+open _root_.TensorProduct
 
 universe u v
 
 namespace AlgebraicGeometry.AffineOfModuleCategory
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry TopologicalSpace
+open AlgebraicGeometry _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 /- The elaborator must see through the following abbreviations for the proofs below to
 typecheck: the structure sheaf of a scheme, its category of modules, the sheafified tensor
@@ -145,7 +147,7 @@ private alias isFiniteLocallyFreeOfRank_of_closed_stalks :=
 private theorem endomorphism_map_surjective_of_projective_of_epi_unit
     {C D : Type*} [Category* C] [Category* D]
     {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
-    (P : C) [Projective P] [Epi (adj.unit.app P)] :
+    (P : C) [CategoryTheory.Projective P] [Epi (adj.unit.app P)] :
     Function.Surjective (F.map : (P ⟶ P) → (F.obj P ⟶ F.obj P)) := by
   intro f
   let g := Projective.factorThru (adj.homEquiv P (F.obj P) f) (adj.unit.app P)
@@ -159,7 +161,7 @@ private theorem endomorphism_map_surjective_of_projective_of_epi_unit
 private theorem endomorphisms_commute_of_projective_of_epi_unit
     {C D : Type*} [Category* C] [Category* D]
     {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
-    (P : C) [Projective P] [Epi (adj.unit.app P)]
+    (P : C) [CategoryTheory.Projective P] [Epi (adj.unit.app P)]
     (hP : ∀ f g : P ⟶ P, f ≫ g = g ≫ f)
     (f g : F.obj P ⟶ F.obj P) : f ≫ g = g ≫ f := by
   obtain ⟨f, rfl⟩ := endomorphism_map_surjective_of_projective_of_epi_unit adj P f
@@ -291,7 +293,7 @@ private theorem nontrivial_of_moduleCat_isSeparator (K : Type u) [Field K]
 private theorem finrank_eq_one_of_projective_separator_of_epi_unit
     {C : Type*} [Category* C] (K : Type u) [Field K]
     {F : C ⥤ ModuleCat.{u} K} {G : ModuleCat.{u} K ⥤ C} [G.Faithful]
-    (adj : F ⊣ G) (P : C) [Projective P] [Epi (adj.unit.app P)]
+    (adj : F ⊣ G) (P : C) [CategoryTheory.Projective P] [Epi (adj.unit.app P)]
     [Module.Finite K (F.obj P)] (hsep : IsSeparator P)
     (hcomm : ∀ f g : P ⟶ P, f ≫ g = g ≫ f) :
     Module.finrank K (F.obj P) = 1 := by
@@ -541,7 +543,7 @@ private theorem equivalence_freeImage_projective (X : Scheme.{u}) (R : Type u)
     [CommRing R]
     (e : ModuleCat.{u} R ≌
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
-    Projective (e.functor.obj (ModuleCat.of R R)) :=
+    CategoryTheory.Projective (e.functor.obj (ModuleCat.of R R)) :=
   (e.map_projective_iff (ModuleCat.of R R)).2
     (ModuleCat.projective_of_free (Module.Basis.singleton Unit R))
 
@@ -570,7 +572,7 @@ private theorem exists_finitelyPresented_projective_separator_of_equivalence
     (e : ModuleCat.{u} R ≌
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
     ∃ P : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory,
-      P.obj.IsFinitePresentation ∧ Projective P ∧ IsSeparator P ∧
+      P.obj.IsFinitePresentation ∧ CategoryTheory.Projective P ∧ IsSeparator P ∧
         ∀ f g : P ⟶ P, f ≫ g = g ≫ f := by
   let C := (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory
   let _ : IsGrothendieckAbelian C :=
@@ -585,7 +587,7 @@ private theorem exists_finitelyPresented_projective_separator_of_equivalence
   let P := e''.functor.obj (ModuleCat.of T T)
   have hPFinitePresentation : P.obj.IsFinitePresentation :=
     equivalence_freeImage_isFinitePresentation X T e''
-  have hPProjective : Projective P := equivalence_freeImage_projective X T e''
+  have hPProjective : CategoryTheory.Projective P := equivalence_freeImage_projective X T e''
   have hPSeparator : IsSeparator P := equivalence_freeImage_separator X T e''
   have hPEndCommute : ∀ f g : P ⟶ P, f ≫ g = g ≫ f :=
     equivalence_freeImage_end_commute X T e''
@@ -593,7 +595,7 @@ private theorem exists_finitelyPresented_projective_separator_of_equivalence
 
 section
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 private lemma isQuasicoherent_of_affine_restrict (X : Scheme.{u}) (M : X.Modules)
     (h : ∀ U : X.Opens, IsAffineOpen U → (M.restrict U.ι).IsQuasicoherent) :
@@ -645,8 +647,8 @@ private theorem projective_of_fullyFaithful_on_fullSubcategory
     [F.Full] [F.Faithful] [F.PreservesEpimorphisms]
     (hF : ∀ M : Q.FullSubcategory, Q (F.obj M.obj))
     (hEpi : ∀ {M N : Q.FullSubcategory} (f : M ⟶ N), Epi f → Epi f.hom)
-    (P U : Q.FullSubcategory) [Projective P] (e : F.obj U.obj ≅ P.obj) :
-    Projective U := by
+    (P U : Q.FullSubcategory) [CategoryTheory.Projective P] (e : F.obj U.obj ≅ P.obj) :
+    CategoryTheory.Projective U := by
   constructor
   intro A B f g hg
   let A' : Q.FullSubcategory := ⟨F.obj A.obj, hF A⟩
@@ -667,10 +669,10 @@ private theorem projective_of_fullyFaithful_on_fullSubcategory
 
 private theorem projective_unit_of_projective_rank_one (X : Scheme.{u})
     (P : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
-    [projectiveP : Projective P]
+    [projectiveP : CategoryTheory.Projective P]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (C := Opens X)
       (J := Opens.grothendieckTopology X) P.obj 1] :
-    Projective (⟨SheafOfModules.unit X.ringCatSheaf, inferInstance⟩ :
+    CategoryTheory.Projective (⟨SheafOfModules.unit X.ringCatSheaf, inferInstance⟩ :
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) := by
   let F := (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj P.obj
   have : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property P.obj :=
@@ -694,7 +696,7 @@ private theorem ext_one_eq_zero_of_projective_fullSubcategory
     {C : Type*} [Category* C] [Abelian C] [HasExt C]
     (Q : ObjectProperty C)
     (hQ : ∀ (S : ShortComplex C), S.ShortExact → Q S.X₁ → Q S.X₃ → Q S.X₂)
-    (P : Q.FullSubcategory) [Projective P] (N : C) (hN : Q N)
+    (P : Q.FullSubcategory) [CategoryTheory.Projective P] (N : C) (hN : Q N)
     (ξ : CategoryTheory.Abelian.Ext P.obj N 1) : ξ = 0 := by
   obtain ⟨E, i, p, w, hS, rfl⟩ :=
     (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
@@ -716,13 +718,13 @@ section
 attribute [local instance] CategoryTheory.HasExt.standard
 
 private theorem isZero_H1_of_projective_unit (X : Scheme.{u})
-    (hP : Projective (⟨SheafOfModules.unit X.ringCatSheaf, inferInstance⟩ :
+    (hP : CategoryTheory.Projective (⟨SheafOfModules.unit X.ringCatSheaf, inferInstance⟩ :
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory))
     (N : X.Modules) [N.IsQuasicoherent] :
-    IsZero (((SheafOfModules.evaluation X.ringCatSheaf (Opposite.op ⊤)).rightDerived 1).obj N) := by
+    IsZero (((_root_.SheafOfModules.evaluation X.ringCatSheaf (Opposite.op ⊤)).rightDerived 1).obj N) := by
   let Q := SheafOfModules.isQuasicoherent X.ringCatSheaf
   let P : Q.FullSubcategory := ⟨SheafOfModules.unit X.ringCatSheaf, inferInstance⟩
-  have : Projective P := hP
+  have : CategoryTheory.Projective P := hP
   have hQ (S : ShortComplex X.Modules) (hS : S.ShortExact)
       (h₁ : Q S.X₁) (h₃ : Q S.X₃) : Q S.X₂ := by
     have : S.X₁.IsQuasicoherent := h₁
@@ -738,13 +740,13 @@ private theorem isZero_H1_of_projective_unit (X : Scheme.{u})
   have hforget := hH.of_iso
     ((Stacks.Cohomology.ModuleComparison.rightDerivedEvaluationForgetIso
       X.ringCatSheaf ⊤ 1).app N)
-  have : Subsingleton ↑(((SheafOfModules.evaluation X.ringCatSheaf
+  have : Subsingleton ↑(((_root_.SheafOfModules.evaluation X.ringCatSheaf
       (Opposite.op ⊤)).rightDerived 1).obj N) :=
     AddCommGrpCat.subsingleton_of_isZero hforget
   exact ModuleCat.isZero_of_subsingleton _
 
 private theorem isAffine_of_projective_unit (X : Scheme.{u}) [CompactSpace X]
-    (hP : Projective (⟨SheafOfModules.unit X.ringCatSheaf, inferInstance⟩ :
+    (hP : CategoryTheory.Projective (⟨SheafOfModules.unit X.ringCatSheaf, inferInstance⟩ :
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)) : IsAffine X := by
   apply Stacks.SerreCriterion.isAffine_of_forall_isZero_H1_ideal X
   intro I hI
@@ -1018,7 +1020,7 @@ private theorem quasicoherentResidueAdjunction_unit_epi (X : Scheme.{u}) (x : X)
 
 private theorem residueField_dual_lifts_of_projective (X : Scheme.{u}) (x : X)
     (hx : IsClosed ({x} : Set X))
-    (P : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) [Projective P] :
+    (P : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) [CategoryTheory.Projective P] :
     ∀ f : ↑(TopCat.Presheaf.stalk P.obj.val.presheaf x) →ₗ[↑(X.presheaf.stalk x)]
       IsLocalRing.ResidueField (X.presheaf.stalk x),
       ∃ g : ↑(TopCat.Presheaf.stalk P.obj.val.presheaf x) →ₗ[↑(X.presheaf.stalk x)]
@@ -1060,7 +1062,7 @@ private theorem residueField_dual_lifts_of_projective (X : Scheme.{u}) (x : X)
 private theorem residueFiber_finrank_eq_one (X : Scheme.{u}) (x : X)
     (hx : IsClosed ({x} : Set X))
     (P : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
-    [P.obj.IsFinitePresentation] [Projective P] (hP : IsSeparator P)
+    [P.obj.IsFinitePresentation] [CategoryTheory.Projective P] (hP : IsSeparator P)
     (hcomm : ∀ f g : P ⟶ P, f ≫ g = g ≫ f) :
     Module.finrank (X.residueField x) ((residueFiber X x).obj P.obj) = 1 := by
   have : Module.Finite ↑(X.presheaf.stalk x)
@@ -1109,7 +1111,7 @@ private def stalkLinearEquivRingCat {X : Scheme.{u}} (M : X.Modules) (x : X)
 private theorem isFiniteLocallyFreeOfRank_one_of_projective_separator
     (X : Scheme.{u}) [CompactSpace X]
     (P : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
-    [P.obj.IsFinitePresentation] [Projective P] (hP : IsSeparator P)
+    [P.obj.IsFinitePresentation] [CategoryTheory.Projective P] (hP : IsSeparator P)
     (hcomm : ∀ f g : P ⟶ P, f ≫ g = g ≫ f) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (C := Opens X)
       (J := Opens.grothendieckTopology X) P.obj 1 := by
@@ -1144,7 +1146,7 @@ public theorem isAffine_of_quasicoherentModules_equivalent_moduleCat
   obtain ⟨P, hPFinitePresentation, hPProjective, hPSeparator, hPEndCommute⟩ :=
     exists_finitelyPresented_projective_separator_of_equivalence X R e
   have : P.obj.IsFinitePresentation := hPFinitePresentation
-  have : Projective P := hPProjective
+  have : CategoryTheory.Projective P := hPProjective
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (C := Opens X)
       (J := Opens.grothendieckTopology X) P.obj 1 :=
     isFiniteLocallyFreeOfRank_one_of_projective_separator X P hPSeparator hPEndCommute
@@ -1169,3 +1171,4 @@ public theorem isAffine_of_quasicoherentModules_equivalence_moduleCat
 
 end AlgebraicGeometry.AffineOfModuleCategory
 
+end Stacks

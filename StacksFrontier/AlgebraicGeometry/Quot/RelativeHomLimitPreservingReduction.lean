@@ -51,13 +51,15 @@ left is the affine case, Algebra, Lemma 05LI.
 * [Stacks Project, Tag 03H6](https://stacks.math.columbia.edu/tag/03H6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w w' z y
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transport of a colimit presentation to the stages over a chosen stage -/
 
@@ -133,7 +135,7 @@ end Transport
 
 namespace Space.HomSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The change of base to a stage -/
 
@@ -175,7 +177,7 @@ def overStageSectionIso (T₀ : s.SchemesOver) :
 relative Hom functor is limit preserving as soon as the relative Hom functor of its base change
 to every affine test scheme is. -/
 theorem limitPreserving_homFunctor_of_stages
-    (h : ∀ T₀ : s.SchemesOver, IsAffine ((BigFppfOver.toScheme B S hS).obj T₀.left) →
+    (h : ∀ T₀ : s.SchemesOver, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀.left) →
       LimitPreserving.{u, u + 1, u, u} (s.baseChangedSituation T₀.hom).testSchemeFunctor
         ((s.baseChangedSituation T₀.hom).homFunctor (modulePushforwardCoherence B S hS))) :
     LimitPreserving.{u, u + 1, u, u} s.testSchemeFunctor
@@ -219,7 +221,7 @@ section AffineBase
 private theorem exists_affine_etale_surjective_chart (X : AlgebraicSpaces B S hS)
     (h : IsQuasiCompactSpace B S hS X.obj) :
     ∃ (U : BigFppfOver B S hS) (a : (schemeSpaceFunctor B S hS).obj U ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧ IsEtale B S hS a.hom ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧ IsEtale B S hS a.hom ∧
         IsSurjective B S hS a.hom := by
   obtain ⟨U, p, hU, hpsurj, hpet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.obj X.property).1 h
@@ -232,17 +234,17 @@ and quasi-separated morphism to the algebraic space of an affine scheme `T₀` o
 relative Hom functor of every situation whose source is an affine scheme over `T₀` and whose
 source module is of finite presentation is. -/
 theorem limitPreserving_homFunctor_of_affineBase {T₀ : BigFppfOver B S hS}
-    (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+    (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
     (X : AlgebraicSpaces B S hS) (f : X ⟶ (schemeSpaceFunctor B S hS).obj T₀)
-    (F G : Modules.{u, u} B S hS X.obj X.property) (hFq : F.IsQuasicoherentOnSite)
-    (hGq : G.IsQuasicoherentOnSite) (hF : F.IsFinitePresentationOnSite)
+    (F G : Modules.{u, u} B S hS X.obj X.property) (hFq : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hGq : (SheafOfModules.IsQuasicoherentOnSite G)) (hF : (SheafOfModules.IsFinitePresentationOnSite F))
     (hqc : IsQuasiCompact B S hS f.hom) (hqs : IsQuasiSeparated B S hS f.hom)
-    (haff : ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    (haff : ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ (fU : (schemeSpaceFunctor B S hS).obj U ⟶ (schemeSpaceFunctor B S hS).obj T₀)
         (F' G' : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj U).obj
           ((schemeSpaceFunctor B S hS).obj U).property)
-        (hF'q : F'.IsQuasicoherentOnSite) (hG'q : G'.IsQuasicoherentOnSite),
-        F'.IsFinitePresentationOnSite →
+        (hF'q : (SheafOfModules.IsQuasicoherentOnSite F')) (hG'q : (SheafOfModules.IsQuasicoherentOnSite G')),
+        (SheafOfModules.IsFinitePresentationOnSite F') →
           LimitPreserving.{u, u + 1, u, u}
             (HomSituation.mk _ _ fU F' G' hF'q hG'q).testSchemeFunctor
             ((HomSituation.mk _ _ fU F' G' hF'q hG'q).homFunctor
@@ -279,15 +281,15 @@ of finite presentation and `f` is quasi-compact and quasi-separated, the relativ
 limit preserving as soon as the relative Hom functor of every situation whose source and base are
 affine schemes of the site and whose source module is of finite presentation is. -/
 theorem limitPreserving_homFunctor_of_affineCase (s : HomSituation B S hS)
-    (hF : s.F.IsFinitePresentationOnSite) (hqc : IsQuasiCompact B S hS s.f.hom)
+    (hF : (SheafOfModules.IsFinitePresentationOnSite s.F)) (hqc : IsQuasiCompact B S hS s.f.hom)
     (hqs : IsQuasiSeparated B S hS s.f.hom)
-    (haff : ∀ (U T₀ : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) →
+    (haff : ∀ (U T₀ : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) →
       ∀ (fU : (schemeSpaceFunctor B S hS).obj U ⟶ (schemeSpaceFunctor B S hS).obj T₀)
         (F' G' : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj U).obj
           ((schemeSpaceFunctor B S hS).obj U).property)
-        (hF'q : F'.IsQuasicoherentOnSite) (hG'q : G'.IsQuasicoherentOnSite),
-        F'.IsFinitePresentationOnSite →
+        (hF'q : (SheafOfModules.IsQuasicoherentOnSite F')) (hG'q : (SheafOfModules.IsQuasicoherentOnSite G')),
+        (SheafOfModules.IsFinitePresentationOnSite F') →
           LimitPreserving.{u, u + 1, u, u}
             (HomSituation.mk _ _ fU F' G' hF'q hG'q).testSchemeFunctor
             ((HomSituation.mk _ _ fU F' G' hF'q hG'q).homFunctor
@@ -307,3 +309,4 @@ end Space.HomSituation
 end AlgebraicGeometry
 
 end
+end Stacks

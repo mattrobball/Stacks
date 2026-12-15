@@ -35,14 +35,16 @@ place the hypothesis that `F` is an equivalence is used; the covering condition 
 dense subsite inclusion.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  (J : GrothendieckTopology C) (K : GrothendieckTopology D) (F : C ⥤ D)
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D) (F : C ⥤ D)
 
 /-- **An equivalence of sites induces a dense subsite inclusion of the slices.** For `F : C ⥤ D`
 an equivalence of categories which exhibits `(C, J)` as a dense subsite of `(D, K)`, and `X : C`,
@@ -53,12 +55,13 @@ The covering condition is that of `F`, transported by
 `CategoryTheory.Sieve.overEquiv_functorPushforward_post`; cover density, local fullness and local
 faithfulness hold because `Over.post F` is again an equivalence of categories. -/
 theorem isDenseSubsite_overPost [F.IsEquivalence] [F.IsDenseSubsite J K] (X : C) :
-    (Over.post (X := X) F).IsDenseSubsite (J.over X) (K.over (F.obj X)) := by
+    (CategoryTheory.Over.post (X := X) F).IsDenseSubsite (J.over X) (K.over (F.obj X)) := by
   refine { functorPushforward_mem_iff := fun {Y S} => ?_ }
-  rw [GrothendieckTopology.mem_over_iff, GrothendieckTopology.mem_over_iff,
-    Sieve.overEquiv_functorPushforward_post]
-  exact Functor.IsDenseSubsite.functorPushforward_mem_iff (G := F) (J := J) (K := K)
+  rw [CategoryTheory.GrothendieckTopology.mem_over_iff, CategoryTheory.GrothendieckTopology.mem_over_iff,
+    CategoryTheory.Sieve.overEquiv_functorPushforward_post]
+  exact CategoryTheory.Functor.IsDenseSubsite.functorPushforward_mem_iff (G := F) (J := J) (K := K)
 
 end CategoryTheory.Functor
 
 end
+end Stacks

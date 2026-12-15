@@ -57,9 +57,10 @@ termwise past extension by zero, and `Stacks.DerivedIndexing.extendHomologyNatIs
 * [Stacks Project, Tag 00M1](https://stacks.math.columbia.edu/tag/00M1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 open scoped TensorProduct
 
@@ -249,3 +250,4 @@ end Resolved
 end StacksDraft.PolynomialLocalComplex
 
 end
+end Stacks

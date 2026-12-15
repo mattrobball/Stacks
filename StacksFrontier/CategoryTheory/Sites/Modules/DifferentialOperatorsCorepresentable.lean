@@ -113,9 +113,10 @@ available as `AlgebraicGeometry.SheafOfModules.principalPartsProjection` and
   differentials.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite TensorProduct
 
 universe v u w m t
 
@@ -459,3 +460,4 @@ end PrincipalPartsSymbol
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

@@ -183,7 +183,7 @@ theorem mapExtAddHom_one_bijective (A B : Sheaf J AddCommGrpCat.{t}) :
     Function.Bijective ((uliftSheafFunctor.{s, t} J).mapExtAddHom B A 1) := by
   have := (fullyFaithfulUliftSheafFunctor.{s, t} J).full
   have := (fullyFaithfulUliftSheafFunctor.{s, t} J).faithful
-  refine (uliftSheafFunctor.{s, t} J).mapExtAddHom_one_bijective A B
+  refine (CategoryTheory.Functor.mapExtAddHom_one_bijective (uliftSheafFunctor.{s, t} J) A B)
     fun E i p w h => ?_
   have := small_sections_of_shortExact.{s, t, v, u} J i p w h
   exact ⟨shrinkSheaf E, ⟨uliftShrinkSheafIso E⟩⟩

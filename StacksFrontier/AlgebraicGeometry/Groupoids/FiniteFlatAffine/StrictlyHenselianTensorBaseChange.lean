@@ -62,10 +62,11 @@ needs the tensor product presentation and not merely a compatible pair.
 * [Stacks Project, Tag 0DT9](https://stacks.math.columbia.edu/tag/0DT9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -224,3 +225,4 @@ end AlgebraicGeometry.GroupoidScheme
 end
 
 end
+end Stacks

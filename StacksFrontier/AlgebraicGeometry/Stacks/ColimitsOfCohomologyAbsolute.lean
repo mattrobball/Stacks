@@ -70,9 +70,10 @@ statements, unchanged.
 * [Stacks Project, Tag 0GQV](https://stacks.math.columbia.edu/tag/0GQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.ColimitsOfCohomology
 
 attribute [local instance] essentiallySmall_join hasSheafify_ab_join enoughInjectives_sheaf_join
@@ -94,10 +95,11 @@ local instance {C : Type u₀} [Category.{v₀} C]
   inferInstance
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section AffineQuadruple
 
@@ -113,7 +115,7 @@ asks of the relative diagonal of the structure morphism of the target is the sec
 quasi-separatedness of `𝒳` over `S`, which **Stacks 050N** part (4) reads off absolute
 quasi-separatedness of `𝒳`. Nothing is asked of `S`. -/
 theorem isQuasiSeparated_objectMorphismAlgebraicStacks_of_isAffineObject
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳)
     {y : 𝒳.val.val.obj} (hy : IsAffineObject B S hS 𝒳.val.val.p y) :
     AlgebraicStacks.IsQuasiSeparated.{u, w} B S hS (objectMorphismAlgebraicStacks B S hS 𝒳 y) :=
@@ -149,7 +151,7 @@ part (1) asks for quasi-separatedness of the target. It is used in that way by
 is why the conclusion has to be the absolute reading: the over-the-base one is not an input to
 Stacks 075S part (1) in the form that asks nothing of `S`. -/
 theorem isQuasiCompactStack_and_isAbsolutelyQuasiSeparated_twoFibreProductAlgebraicStack_objMor
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳)
     {y y' : 𝒳.val.val.obj} (hy : IsAffineObject B S hS 𝒳.val.val.p y)
     (hy' : IsAffineObject B S hS 𝒳.val.val.p y') :
@@ -187,7 +189,7 @@ conjunct of
 `AlgebraicGeometry.Stack`
 `.isQuasiCompactStack_and_isAbsolutelyQuasiSeparated_twoFibreProductAlgebraicStack_objMor`. -/
 theorem isQuasiCompactStack_twoFibreProductAlgebraicStack_objectMorphism_absolute
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳)
     {y y' : 𝒳.val.val.obj} (hy : IsAffineObject B S hS 𝒳.val.val.p y)
     (hy' : IsAffineObject B S hS 𝒳.val.val.p y') :
@@ -207,7 +209,7 @@ conjunct of
 is the input condition (4) of Stacks 0GN4 needs in order to apply Stacks 075S part (1) to a
 1-morphism whose target is that 2-fibre product. -/
 theorem isAbsolutelyQuasiSeparated_twoFibreProductAlgebraicStack_objectMorphism
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳)
     {y y' : 𝒳.val.val.obj} (hy : IsAffineObject B S hS 𝒳.val.val.p y)
     (hy' : IsAffineObject B S hS 𝒳.val.val.p y') :
@@ -238,15 +240,15 @@ cases are formalized in `StacksFrontier.CategoryTheory.Sites.QuasiCompact.Coveri
 and `…CoveringSetFromCoversTop`) and is not a statement of it, so it carries no
 `@[stacks 0GMS]` attribute. -/
 theorem exists_fin_affineObjects_isLocallySurjective_prodLift_absolute
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳) :
     ∀ U ∈ affineObjects B S hS 𝒳.val, ∀ U' ∈ affineObjects B S hS 𝒳.val,
       ∃ (m : ℕ) (V : Fin m → 𝒳.val.val.obj),
         (∀ i, V i ∈ affineObjects B S hS 𝒳.val) ∧
           ∃ (p : ∀ i, V i ⟶ U) (q : ∀ i, V i ⟶ U'),
             Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
-              prod.lift ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (p i))
-                ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (q i))) := by
+              prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (p i))
+                ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (q i))) := by
   intro U hU U' hU'
   obtain ⟨Q, hQaff, hQ⟩ := exists_quadruple_dominating B S hS 𝒳
     (isQuasiCompactStack_twoFibreProductAlgebraicStack_objectMorphism_absolute B S hS 𝒳 hZ h𝒳
@@ -274,7 +276,7 @@ below, and discharging it turns this result into the full fppf assertion of Stac
 `AlgebraicGeometry.Stack`
 `.isIso_colimit_post_rightDerived_globalSections_fppf_of_isQuasiCompact_absolute`. -/
 theorem isIso_colimit_post_rightDerived_globalSections_fppf_of_isAbsolutelyQuasiSeparated
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqc : IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property)
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳)
     (h_equalizer : ∀ {U U' : 𝒳.val.val.obj} (a b : U ⟶ U'),
@@ -284,11 +286,11 @@ theorem isIso_colimit_post_rightDerived_globalSections_fppf_of_isAbsolutelyQuasi
           ∃ (p : ∀ i, V i ⟶ U) (hp : ∀ i, p i ≫ a = p i ≫ b),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map a)
-              (g := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map b)
-              ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (p i)) (by
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map a)
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map b)
+              ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (hp i))))
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (hp i))))
     (p : ℕ) {I : Type (u + 1)} [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Sheaf (fppfTopology B S hS 𝒳.val) Ab.{u + 1}) :
     IsIso (colimit.post F
@@ -316,7 +318,7 @@ Quasi-compactness of the 2-fibre product, which is what produces the quadruple, 
 `.isQuasiCompactStack_twoFibreProductAlgebraicStack_objectMorphism_absolute`, and is
 where quasi-separatedness enters, through **Stacks 075S** part (1) in its absolute form. -/
 theorem exists_fin_affineObjects_isLocallySurjective_prodLift_associatedTopology_absolute
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳)
     (h_lift : ∀ (𝒵 𝒲 : AlgebraicStacks.{u, w} B S hS) (f : 𝒵 ⟶ 𝒲),
       IsSurjective B S hS f → AlgebraicStacks.IsSmooth B S hS f →
@@ -324,7 +326,7 @@ theorem exists_fin_affineObjects_isLocallySurjective_prodLift_associatedTopology
         ∃ R ∈ τ.over (B.obj hS) U,
           ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
             ∃ (a : 𝒵.val.val.obj)
-              (α : (CatFiberedInGroupoids.homFunctor f.hom).obj a ⟶ z.val),
+              (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj a ⟶ z.val),
               𝒲.val.val.p.IsHomLift k α) :
     ∀ U ∈ affineObjects B S hS 𝒳.val, ∀ U' ∈ affineObjects B S hS 𝒳.val,
       ∃ (m : ℕ) (V : Fin m → 𝒳.val.val.obj),
@@ -332,9 +334,9 @@ theorem exists_fin_affineObjects_isLocallySurjective_prodLift_associatedTopology
           ∃ (p : ∀ i, V i ⟶ U) (q : ∀ i, V i ⟶ U'),
             Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
               prod.lift
-                ((Sheaf.sheafifiedYoneda
+                ((CategoryTheory.Sheaf.sheafifiedYoneda
                   (associatedTopology B S hS 𝒳.val.val.p τ)).map (p i))
-                ((Sheaf.sheafifiedYoneda
+                ((CategoryTheory.Sheaf.sheafifiedYoneda
                   (associatedTopology B S hS 𝒳.val.val.p τ)).map (q i))) := by
   intro U hU U' hU'
   obtain ⟨Q, hQaff, hQ⟩ := exists_quadruple_dominating_associatedTopology B S hS 𝒳 τ
@@ -370,7 +372,7 @@ cases are formalized in `StacksFrontier.CategoryTheory.Sites.QuasiCompact.Coveri
 and `…CoveringSetFromCoversTop`) and is not a statement of it, so it carries no
 `@[stacks 0GMS]` attribute. -/
 theorem exists_fin_affineObjects_isLocallySurjective_prodLift_etale_absolute
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳) :
     ∀ U ∈ affineObjects B S hS 𝒳.val, ∀ U' ∈ affineObjects B S hS 𝒳.val,
       ∃ (m : ℕ) (V : Fin m → 𝒳.val.val.obj),
@@ -378,9 +380,9 @@ theorem exists_fin_affineObjects_isLocallySurjective_prodLift_etale_absolute
           ∃ (p : ∀ i, V i ⟶ U) (q : ∀ i, V i ⟶ U'),
             Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
               prod.lift
-                ((Sheaf.sheafifiedYoneda
+                ((CategoryTheory.Sheaf.sheafifiedYoneda
                   (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map (p i))
-                ((Sheaf.sheafifiedYoneda
+                ((CategoryTheory.Sheaf.sheafifiedYoneda
                   (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map (q i))) :=
   exists_fin_affineObjects_isLocallySurjective_prodLift_associatedTopology_absolute B S hS 𝒳
     (etaleTopology B) hZ h𝒳
@@ -400,7 +402,7 @@ the 2-fibre product the source covers by an affine scheme in that case is the on
 discharge it, in this topology any more than in the fppf one. So this is not yet the full
 second assertion of Stacks 0GQV. -/
 theorem isIso_colimit_post_rightDerived_globalSections_etale_of_isAbsolutelyQuasiSeparated
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqc : IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property)
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳)
     (h_equalizer : ∀ {U U' : 𝒳.val.val.obj} (a b : U ⟶ U'),
@@ -410,14 +412,14 @@ theorem isIso_colimit_post_rightDerived_globalSections_etale_of_isAbsolutelyQuas
           ∃ (p : ∀ i, V i ⟶ U) (hp : ∀ i, p i ≫ a = p i ≫ b),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map a)
-              (g := (Sheaf.sheafifiedYoneda
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map b)
-              ((Sheaf.sheafifiedYoneda
+              ((CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda
                     (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map (hp i))))
     (p : ℕ) {I : Type (u + 1)} [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Sheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) Ab.{u + 1}) :
@@ -453,7 +455,7 @@ result with it discharged is
 `.isIso_colimit_post_rightDerived_globalSections_fppf_of_isQuasiCompact_absolute`;
 see the module documentation for what it asks. -/
 theorem isIso_colimit_post_rightDerived_globalSections_fppf_absolute_of_exists_affine_dominating
-    (𝒴 : AlgebraicStacks.{u, w} B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (𝒴 : AlgebraicStacks.{u, w} B S hS) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqc : IsQuasiCompactStack.{u, w} B S hS 𝒴.val 𝒴.property)
     (h𝒴 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒴)
     (h_affine_dominating : ∀ {x x' : 𝒴.val.val.obj} (a b : x ⟶ x'),
@@ -501,7 +503,7 @@ source is the same quasi-compact slice — is exactly the 2-fibre product wanted
 That last input is the one condition (4) needs and condition (3) does not, and it is where
 quasi-separatedness of `𝒳` enters the proof of condition (4) — a step the source does not
 record. -/
-theorem isQuasiCompactStack_equalizerTwoFibreProduct_absolute (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isQuasiCompactStack_equalizerTwoFibreProduct_absolute (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳)
     (hx : IsAffineObject B S hS 𝒳.val.val.p x)
     (hx' : IsAffineObject B S hS 𝒳.val.val.p x') :
@@ -551,7 +553,7 @@ datum gives `ψ : P' ⟶ P` and `χ : P' ⟶ Q`, whence `g` is the morphism `ψ`
 `e⁻¹` — lying over `k` because the morphism `ψ` induces does, by
 `AlgebraicGeometry.Stack.isHomLift_equalizerMap`, and `e⁻¹` is vertical — and `r` the morphism
 `χ` induces. -/
-theorem exists_affine_dominating_absolute (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_affine_dominating_absolute (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳)
     (τ : GrothendieckTopology B.Schemes)
     (h_lift : ∀ (𝒵 𝒲 : AlgebraicStacks.{u, w} B S hS) (f : 𝒵 ⟶ 𝒲),
@@ -560,7 +562,7 @@ theorem exists_affine_dominating_absolute (hZ : B.Contains (⊤_ Scheme.{u}))
         ∃ R ∈ τ.over (B.obj hS) U,
           ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
             ∃ (c : 𝒵.val.val.obj)
-              (α : (CatFiberedInGroupoids.homFunctor f.hom).obj c ⟶ z.val),
+              (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj c ⟶ z.val),
               𝒲.val.val.p.IsHomLift k α) :
     ∀ {x x' : 𝒳.val.val.obj} (a b : x ⟶ x'),
       x ∈ affineObjects B S hS 𝒳.val → x' ∈ affineObjects B S hS 𝒳.val →
@@ -578,7 +580,7 @@ theorem exists_affine_dominating_absolute (hZ : B.Contains (⊤_ Scheme.{u}))
     equalizerHom_comp_eq B S hS 𝒳 a b Q, ?_⟩
   intro y α hα
   obtain ⟨P, e, hbase, hvert, hfac⟩ :=
-    TwoFibreProductOver.TwoYonedaGraph.exists_objOf_of_equalizing_hom
+    CategoryTheory.TwoFibreProductOver.TwoYonedaGraph.exists_objOf_of_equalizing_hom
       𝒳.val.isFiberedInGroupoids (fibreObj B S hS 𝒳.val x) (fibreObj B S hS 𝒳.val x')
       (𝒳.val.val.p.map a) a (𝒳.val.val.p.map b) b α hα
   rw [← hbase] at hvert ⊢
@@ -620,7 +622,7 @@ The fppf statement
 `.exists_fin_affineObjects_isLocallySurjective_equalizerLift_etale_absolute` its value
 at `AlgebraicGeometry.etaleTopology`. -/
 theorem exists_fin_affineObjects_isLocallySurjective_equalizerLift_associatedTopology_absolute
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳)
     (τ : GrothendieckTopology B.Schemes)
     (h_lift : ∀ (𝒵 𝒲 : AlgebraicStacks.{u, w} B S hS) (f : 𝒵 ⟶ 𝒲),
@@ -629,7 +631,7 @@ theorem exists_fin_affineObjects_isLocallySurjective_equalizerLift_associatedTop
         ∃ R ∈ τ.over (B.obj hS) U,
           ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
             ∃ (c : 𝒵.val.val.obj)
-              (α : (CatFiberedInGroupoids.homFunctor f.hom).obj c ⟶ z.val),
+              (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj c ⟶ z.val),
               𝒲.val.val.p.IsHomLift k α) :
     ∀ {x x' : 𝒳.val.val.obj} (a b : x ⟶ x'),
       x ∈ affineObjects B S hS 𝒳.val → x' ∈ affineObjects B S hS 𝒳.val →
@@ -638,14 +640,14 @@ theorem exists_fin_affineObjects_isLocallySurjective_equalizerLift_associatedTop
           ∃ (p : ∀ i, V i ⟶ x) (hp : ∀ i, p i ≫ a = p i ≫ b),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p τ)).map a)
-              (g := (Sheaf.sheafifiedYoneda
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p τ)).map b)
-              ((Sheaf.sheafifiedYoneda
+              ((CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p τ)).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda
                     (associatedTopology B S hS 𝒳.val.val.p τ)).map (hp i))) :=
   exists_fin_affineObjects_isLocallySurjective_equalizerLift_of_dominating_of_topology.{u, w}
     B S hS 𝒳 τ (exists_affine_dominating_absolute.{u, w} B S hS 𝒳 hZ h𝒳 τ h_lift)
@@ -667,7 +669,7 @@ at the big fppf
 topology of `B`, its fibre-lifting hypothesis discharged by **Stacks 06QA**,
 `AlgebraicGeometry.Stack.exists_fppfCovering_fibre_lift`. -/
 theorem exists_fin_affineObjects_isLocallySurjective_equalizerLift_absolute
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳) :
     ∀ {x x' : 𝒳.val.val.obj} (a b : x ⟶ x'),
       x ∈ affineObjects B S hS 𝒳.val → x' ∈ affineObjects B S hS 𝒳.val →
@@ -676,11 +678,11 @@ theorem exists_fin_affineObjects_isLocallySurjective_equalizerLift_absolute
           ∃ (p : ∀ i, V i ⟶ x) (hp : ∀ i, p i ≫ a = p i ≫ b),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map a)
-              (g := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map b)
-              ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (p i)) (by
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map a)
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map b)
+              ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (hp i))) :=
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (hp i))) :=
   exists_fin_affineObjects_isLocallySurjective_equalizerLift_associatedTopology_absolute.{u, w}
     B S hS 𝒳 hZ h𝒳 B.topology
     fun _ _ f hsurj hsm => exists_fppfCovering_fibre_lift B S hS f hsurj
@@ -776,7 +778,7 @@ The fppf statement is the same result at
 `AlgebraicGeometry.Stack.exists_fin_affineObjects_isLocallySurjective_equalizerLift_absolute`,
 where **Stacks 06QA** discharges the hypothesis instead. -/
 theorem exists_fin_affineObjects_isLocallySurjective_equalizerLift_etale_absolute
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳) :
     ∀ {U U' : 𝒳.val.val.obj} (u v : U ⟶ U'),
       U ∈ affineObjects B S hS 𝒳.val → U' ∈ affineObjects B S hS 𝒳.val →
@@ -785,14 +787,14 @@ theorem exists_fin_affineObjects_isLocallySurjective_equalizerLift_etale_absolut
           ∃ (p : ∀ i, V i ⟶ U) (hp : ∀ i, p i ≫ u = p i ≫ v),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map u)
-              (g := (Sheaf.sheafifiedYoneda
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map v)
-              ((Sheaf.sheafifiedYoneda
+              ((CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda
                     (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).map (hp i))) :=
   exists_fin_affineObjects_isLocallySurjective_equalizerLift_associatedTopology_absolute.{u, w}
     B S hS 𝒳 hZ h𝒳 (etaleTopology B)
@@ -852,3 +854,4 @@ end EtaleCondition
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

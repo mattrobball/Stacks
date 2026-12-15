@@ -65,9 +65,10 @@ estimate against `U` below.
 * [Stacks Project, Tag 025Y](https://stacks.math.columbia.edu/tag/025Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 universe u₁ v₁
@@ -78,8 +79,8 @@ private local instance schemeCutoff_isClosedUnderIsomorphisms
     (B : AlgebraicGeometry.BigFppfSite.{u}) :
     ObjectProperty.IsClosedUnderIsomorphisms (AlgebraicGeometry.schemeSizeBelow B.cutoff) where
   of_iso {X Y} e h := by
-    change X.size < B.cutoff at h
-    change Y.size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size X) < B.cutoff at h
+    change (AlgebraicGeometry.Scheme.size Y) < B.cutoff
     rwa [← Scheme.size_congr e]
 
 private local instance schemeCutoff_isClosedUnderLimitsOfShape_walkingCospan
@@ -88,7 +89,7 @@ private local instance schemeCutoff_isClosedUnderLimitsOfShape_walkingCospan
       (AlgebraicGeometry.schemeSizeBelow B.cutoff) WalkingCospan :=
   .mk' (by
     rintro _ ⟨F, hF⟩
-    change (limit F).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (limit F)) < B.cutoff
     rw [Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan F))]
     exact Scheme.size_pullback_lt _ _ (hF .left) (hF .right))
 
@@ -109,7 +110,7 @@ private theorem isSheaf_points
       (F := B.inclusion) (J := Q) (K := Scheme.fppfPrecoverage) le_rfl
   have : (Over.post B.inclusion).IsContinuous (Q.toGrothendieck.over (B.obj hS))
       (Scheme.fppfTopology.over S) :=
-    Functor.isContinuous_overPost_of_preservesPullbacks _ _ B.inclusion (B.obj hS)
+    CategoryTheory.Functor.isContinuous_overPost_of_preservesPullbacks _ _ B.inclusion (B.obj hS)
   apply Presheaf.IsSheaf.of_le (J := B.topology.over (B.obj hS))
     (K := Q.toGrothendieck.over (B.obj hS)) (fun T R hR => htop _ hR)
   exact (Over.post (X := B.obj hS) B.inclusion).op_comp_isSheaf_of_isSheaf _
@@ -157,7 +158,7 @@ private theorem restrictedSchemeSheaf_map_mono
   exact fun x y h => ULift.ext ((cancel_mono f).mp (congrArg ULift.down h))
 
 private theorem mk_globalSections_le (V : Scheme.{u}) :
-    Cardinal.mk Γ(V, ⊤) ≤ 2 ^ V.size := by
+    Cardinal.mk Γ(V, ⊤) ≤ 2 ^ (AlgebraicGeometry.Scheme.size V) := by
   let r : Γ(V, ⊤) → ∀ U : V.affineOpens, Γ(V, U.val) :=
     fun x U => V.presheaf.map (Opposite.op (homOfLE le_top)) x
   have hr : Function.Injective r := by
@@ -168,13 +169,13 @@ private theorem mk_globalSections_le (V : Scheme.{u}) :
     exact ⟨U, le_top, hpU, congrFun h ⟨U, hU⟩⟩
   apply (Cardinal.mk_le_of_injective hr).trans
   rw [Cardinal.mk_pi]
-  apply (Cardinal.prod_le_prod _ (fun _ => V.size) V.mk_sections_le_size).trans
+  apply (Cardinal.prod_le_prod _ (fun _ => (AlgebraicGeometry.Scheme.size V)) (AlgebraicGeometry.Scheme.mk_sections_le_size V)).trans
   rw [Cardinal.prod_const']
   calc
-    V.size ^ Cardinal.mk V.affineOpens ≤ V.size ^ V.size :=
-      Cardinal.power_le_power_left (Cardinal.aleph0_pos.trans_le V.aleph0_le_size).ne'
-        V.mk_affineOpens_le_size
-    _ = 2 ^ V.size := Cardinal.power_self_eq V.aleph0_le_size
+    (AlgebraicGeometry.Scheme.size V) ^ Cardinal.mk V.affineOpens ≤ (AlgebraicGeometry.Scheme.size V) ^ (AlgebraicGeometry.Scheme.size V) :=
+      Cardinal.power_le_power_left (Cardinal.aleph0_pos.trans_le (AlgebraicGeometry.Scheme.aleph0_le_size V)).ne'
+        (AlgebraicGeometry.Scheme.mk_affineOpens_le_size V)
+    _ = 2 ^ (AlgebraicGeometry.Scheme.size V) := Cardinal.power_self_eq (AlgebraicGeometry.Scheme.aleph0_le_size V)
 
 private theorem exists_affine_factor_of_size_lt
     (B : AlgebraicGeometry.BigFppfSite.{u}) {V T : Scheme.{u}} [IsAffine T]
@@ -193,7 +194,7 @@ private theorem exists_affine_factor_of_size_lt
     dsimp [j]
     infer_instance
   refine ⟨W, a, j, inferInstance, ?_, hj, ?_⟩
-  · change W.size < B.cutoff
+  · change (AlgebraicGeometry.Scheme.size W) < B.cutoff
     rw [Scheme.size_Spec]
     exact max_lt B.aleph0_lt_cutoff ((Cardinal.mk_subtype_le _).trans_lt
       ((mk_globalSections_le V).trans_lt (B.cutoff_isStrongPrelimit hV)))
@@ -270,7 +271,7 @@ private theorem relative_of_representable_source_pullback_test
     {F G : D} (f : F ⟶ G) {U : C} (e : Y.obj U ≅ F)
     (hrep : Y.relativelyRepresentable (e.hom ≫ f))
     (hlocal : ∀ (T : C) (q : Y.obj T ⟶ G) (V : C)
-      (φ : Y.obj V ⟶ pullback q f),
+      (φ : Y.obj V ⟶ Limits.pullback q f),
       P.relative Y φ → P.relative Y (φ ≫ pullback.fst q f)) :
     P.relative Y (e.hom ≫ f) := by
   refine ⟨hrep, fun T V q a p hp => ?_⟩
@@ -358,7 +359,7 @@ private theorem affineChart_size_le
     (f : Z ⟶ X)
     (hf : (MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} f.hom) :
-    V.left.obj.size ≤ U.left.obj.size := by
+    (AlgebraicGeometry.Scheme.size V.left.obj) ≤ (AlgebraicGeometry.Scheme.size U.left.obj) := by
   let Y := uliftYoneda.{u + 1} (C := AlgebraicGeometry.BigFppfOver B S hS)
   let W := hf.rep.pullback t
   let p : W ⟶ U := hf.rep.snd t
@@ -385,7 +386,7 @@ public lemma family_imageSieve_mem
     [HasColimitsOfSize.{max u₁ v₁, max u₁ v₁} (Sheaf J (Type (max u₁ v₁)))]
     {I : Type (max u₁ v₁)} (Xi : I → Sheaf J (Type (max u₁ v₁)))
     (X : Sheaf J (Type (max u₁ v₁))) (f : ∀ i, Xi i ⟶ X)
-    (hf : Sheaf.IsLocallySurjective (Sigma.desc f))
+    (hf : Sheaf.IsLocallySurjective (Limits.Sigma.desc f))
     (U : C) (x : X.obj.obj (Opposite.op U)) :
     (⨆ i, Presheaf.imageSieve (f i).hom x) ∈ J U := by
   let Q : Cᵒᵖ ⥤ Type (max u₁ v₁) := {
@@ -401,7 +402,7 @@ public lemma family_imageSieve_mem
   let A : Sheaf J (Type (max u₁ v₁)) := (presheafToSheaf J _).obj Q
   let a (i : I) : Xi i ⟶ A := ⟨incl i ≫ toSheafify J Q⟩
   let d : A ⟶ X := ⟨sheafifyLift J q X.property⟩
-  have had : Sigma.desc a ≫ d = Sigma.desc f := by
+  have had : Limits.Sigma.desc a ≫ d = Limits.Sigma.desc f := by
     refine Sigma.hom_ext _ _ fun i => ?_
     simp only [Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc]
     apply Sheaf.hom_ext
@@ -418,7 +419,7 @@ public lemma family_imageSieve_mem
   exact (le_iSup (fun i => Presheaf.imageSieve (f i).hom x) i) _ ⟨s, hs⟩
 
 private lemma mk_points_le (T : Scheme.{u}) :
-    Cardinal.mk T ≤ 2 ^ T.size := by
+    Cardinal.mk T ≤ 2 ^ (AlgebraicGeometry.Scheme.size T) := by
   let m : T → Set T.affineOpens := fun x => {A | x ∈ A.val}
   have hm : Function.Injective m := by
     intro x y h
@@ -427,7 +428,7 @@ private lemma mk_points_le (T : Scheme.{u}) :
     exact Set.ext_iff.mp h ⟨A, hA⟩
   exact (Cardinal.mk_le_of_injective hm).trans
     (Cardinal.mk_set.le.trans
-      (Cardinal.power_le_power_left (by simp) T.mk_affineOpens_le_size))
+      (Cardinal.power_le_power_left (by simp) (AlgebraicGeometry.Scheme.mk_affineOpens_le_size T)))
 
 /-- In the big fppf site over `S`, a family `fᵢ : Vᵢ ⟶ U` whose underlying morphisms of
 schemes are flat and locally of finite presentation, and whose images jointly cover the points
@@ -450,7 +451,7 @@ public lemma fppf_ofArrows_mem
   obtain ⟨⟨T, F⟩, hF, heq, hequiv⟩ := B.fppf_has_representative ⟨U.left, E⟩ hE
   cases heq
   have hmem : Sieve.generate E.presieve₀ ∈ B.topology U.left := by
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hequiv]
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hequiv]
     exact Precoverage.generate_mem_toGrothendieck ⟨F, rfl, hF⟩
   rw [GrothendieckTopology.mem_over_iff]
   apply B.topology.superset_covering _ hmem
@@ -497,7 +498,7 @@ public lemma etale_of_openCover
     MorphismProperty.of_isPullback (pb i) (hk i)
   let E : Z.left.obj.OpenCover := {
     I₀ := I
-    X i := (pullback (k i) l).left.obj
+    X i := (Limits.pullback (k i) l).left.obj
     f i := (pullback.snd (k i) l).left.hom
     mem₀ := by
       rw [Scheme.presieve₀_mem_precoverage_iff]
@@ -508,7 +509,7 @@ public lemma etale_of_openCover
       have he : (e i).inv ≫ (pullback.snd (k i) l).left.hom =
           pullback.snd (k i).left.hom l.left.hom := (pb i).isoPullback_inv_snd
       change (pullback.snd (k i) l).left.hom ((e i).inv y) = z
-      exact (congrArg (fun a : pullback (k i).left.hom l.left.hom ⟶ Z.left.obj => a y)
+      exact (congrArg (fun a : Limits.pullback (k i).left.hom l.left.hom ⟶ Z.left.obj => a y)
         he).trans hy }
   have : IsZariskiLocalAtSource (@Etale.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale.{u})
@@ -640,11 +641,11 @@ public theorem isLocallySurjective_of_comp_eq_of_fppf_cover
   let Y := uliftYoneda.{u + 1} (C := AlgebraicGeometry.BigFppfOver B S hS)
   have hmem : Sieve.ofArrows V p ∈ J U := fppf_ofArrows_mem B S hS V p
     (fun i => by have := hp i; infer_instance) (fun i => by have := hp i; infer_instance) hpcov
-  have hsmall : Presheaf.IsLocallySurjective J (Sigma.desc (fun i => Y.map (p i))) :=
+  have hsmall : Presheaf.IsLocallySurjective J (Limits.Sigma.desc (fun i => Y.map (p i))) :=
     (GrothendieckTopology.ofArrows_mem_iff_isLocallySurjective_sigmaDesc_uliftYoneda_map
       J p).mp hmem
-  let a : ∐ (fun i => Y.obj (V i)) ⟶ Y.obj W := Sigma.desc (fun i => Y.map (r i))
-  have hafac : a ≫ q = Sigma.desc (fun i => Y.map (p i)) ≫ t' := by
+  let a : ∐ (fun i => Y.obj (V i)) ⟶ Y.obj W := Limits.Sigma.desc (fun i => Y.map (r i))
+  have hafac : a ≫ q = Limits.Sigma.desc (fun i => Y.map (p i)) ≫ t' := by
     refine Sigma.hom_ext _ _ fun i => ?_
     simpa only [a, Sigma.ι_comp_desc_assoc] using hr i
   have : Presheaf.IsLocallySurjective J (a ≫ q) := by
@@ -686,7 +687,7 @@ public theorem isAlgebraicSpaceULift_of_affineEtaleFamily
   let P : MorphismProperty C :=
     MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)
-  have hsize (i : I) : (Ui i).left.obj.size ≤ U.left.obj.size := by
+  have hsize (i : I) : (AlgebraicGeometry.Scheme.size (Ui i).left.obj) ≤ (AlgebraicGeometry.Scheme.size U.left.obj) := by
     have : IsAffine (Ui i).left.obj := hUi i
     let Z : Sheaf J (Type (u + 1)) :=
       ⟨Y.obj (Ui i), (AlgebraicGeometry.Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1}
@@ -754,7 +755,7 @@ public theorem isAlgebraicSpace_of_affineSchemeAtlas
           AlgebraicGeometry.Space.HasPropertyULift.{u + 1} B S hS
             (fun _ _ g ↦ AlgebraicGeometry.Space.IsEtaleULift.{u + 1} B S hS g.hom)
             (f i).hom hfi) ∧
-        Sheaf.IsLocallySurjective (Sigma.desc f)) :
+        Sheaf.IsLocallySurjective (Limits.Sigma.desc f)) :
     AlgebraicGeometry.Space.IsAlgebraicSpaceULift.{u + 1} B S hS X.obj := by
   classical
   let J := AlgebraicGeometry.BigFppfOver.topology B S hS
@@ -803,3 +804,4 @@ public theorem isAlgebraicSpace_of_affineSchemeAtlas
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

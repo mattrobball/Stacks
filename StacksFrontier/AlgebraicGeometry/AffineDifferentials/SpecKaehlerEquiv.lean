@@ -71,13 +71,13 @@ variable {A B A' B' : CommRingCat.{u}} {f : A ⟶ B} {f' : A' ⟶ B'} {g : A ⟶
 
 /-- The inverse of a commutative square of commutative rings whose two horizontal arrows are
 invertible. -/
-theorem invFac [IsIso g] [IsIso g'] (fac : g ≫ f' = f ≫ g') : inv g ≫ f = f' ≫ inv g' := by
+theorem _root_.Stacks.CommRingCat.KaehlerDifferential.invFac [IsIso g] [IsIso g'] (fac : g ≫ f' = f ≫ g') : inv g ≫ f = f' ≫ inv g' := by
   rw [IsIso.eq_comp_inv, Category.assoc, ← fac, ← Category.assoc, IsIso.inv_hom_id,
     Category.id_comp]
 
 /-- The identity map of a module, read as a semilinear map into the module obtained from it by
 restricting its scalars twice along two ring maps whose composite is the identity. -/
-def restrictScalarsRoundTrip {B B' : CommRingCat.{u}} (M : ModuleCat.{u} B) (u : B ⟶ B')
+def _root_.Stacks.CommRingCat.KaehlerDifferential.restrictScalarsRoundTrip {B B' : CommRingCat.{u}} (M : ModuleCat.{u} B) (u : B ⟶ B')
     (v : B' ⟶ B) (huv : u ≫ v = 𝟙 B) :
     M ⟶ (ModuleCat.restrictScalars u.hom).obj ((ModuleCat.restrictScalars v.hom).obj M) :=
   ModuleCat.ofHom (Y := (ModuleCat.restrictScalars u.hom).obj
@@ -89,13 +89,13 @@ def restrictScalarsRoundTrip {B B' : CommRingCat.{u}} (M : ModuleCat.{u} B) (u :
 
 /-- Transporting Kähler differentials along two squares in opposite directions is the identity
 when the composite of the two horizontal arrows on the target is the identity. -/
-private theorem map_map_eq_self {h : A' ⟶ A} {h' : B' ⟶ B} (fac : g ≫ f' = f ≫ g')
+private theorem _root_.Stacks.CommRingCat.KaehlerDifferential.map_map_eq_self {h : A' ⟶ A} {h' : B' ⟶ B} (fac : g ≫ f' = f ≫ g')
     (fac' : h ≫ f = f' ≫ h') (hh : g' ≫ h' = 𝟙 B) (x : CommRingCat.KaehlerDifferential f) :
     (CommRingCat.KaehlerDifferential.map fac').hom
         ((CommRingCat.KaehlerDifferential.map fac).hom x) = x := by
   have key : CommRingCat.KaehlerDifferential.map fac ≫
       (ModuleCat.restrictScalars g'.hom).map (CommRingCat.KaehlerDifferential.map fac') =
-      restrictScalarsRoundTrip (CommRingCat.KaehlerDifferential f) g' h' hh := by
+      Stacks.CommRingCat.KaehlerDifferential.restrictScalarsRoundTrip (CommRingCat.KaehlerDifferential f) g' h' hh := by
     refine CommRingCat.KaehlerDifferential.ext fun b => ?_
     have h1 := CommRingCat.KaehlerDifferential.map_d fac b
     have h2 := CommRingCat.KaehlerDifferential.map_d fac' (g'.hom b)
@@ -106,29 +106,29 @@ private theorem map_map_eq_self {h : A' ⟶ A} {h' : B' ⟶ B} (fac : g ≫ f' =
 
 /-- The transport of Kähler differentials along the inverse square is a left inverse of the
 transport along the square. -/
-theorem map_invFac_map [IsIso g] [IsIso g'] (fac : g ≫ f' = f ≫ g')
+theorem _root_.Stacks.CommRingCat.KaehlerDifferential.map_invFac_map [IsIso g] [IsIso g'] (fac : g ≫ f' = f ≫ g')
     (x : CommRingCat.KaehlerDifferential f) :
-    (CommRingCat.KaehlerDifferential.map (invFac fac)).hom
+    (CommRingCat.KaehlerDifferential.map (Stacks.CommRingCat.KaehlerDifferential.invFac fac)).hom
         ((CommRingCat.KaehlerDifferential.map fac).hom x) = x :=
-  map_map_eq_self fac (invFac fac) (IsIso.hom_inv_id g') x
+  Stacks.CommRingCat.KaehlerDifferential.map_map_eq_self fac (Stacks.CommRingCat.KaehlerDifferential.invFac fac) (IsIso.hom_inv_id g') x
 
 /-- The transport of Kähler differentials along the inverse square is a right inverse of the
 transport along the square. -/
-theorem map_map_invFac [IsIso g] [IsIso g'] (fac : g ≫ f' = f ≫ g')
+theorem _root_.Stacks.CommRingCat.KaehlerDifferential.map_map_invFac [IsIso g] [IsIso g'] (fac : g ≫ f' = f ≫ g')
     (y : CommRingCat.KaehlerDifferential f') :
     (CommRingCat.KaehlerDifferential.map fac).hom
-        ((CommRingCat.KaehlerDifferential.map (invFac fac)).hom y) = y :=
-  map_map_eq_self (invFac fac) fac (IsIso.inv_hom_id g') y
+        ((CommRingCat.KaehlerDifferential.map (Stacks.CommRingCat.KaehlerDifferential.invFac fac)).hom y) = y :=
+  Stacks.CommRingCat.KaehlerDifferential.map_map_eq_self (Stacks.CommRingCat.KaehlerDifferential.invFac fac) fac (IsIso.inv_hom_id g') y
 
 /-- **The Kähler differentials of two morphisms of commutative rings related by a commutative
 square whose horizontal arrows are invertible are in bijection.** The bijection is the
 transport `CommRingCat.KaehlerDifferential.map` along the square, and its inverse is the
 transport along the inverse square. -/
-theorem bijective_map [IsIso g] [IsIso g'] (fac : g ≫ f' = f ≫ g') :
+theorem _root_.Stacks.CommRingCat.KaehlerDifferential.bijective_map [IsIso g] [IsIso g'] (fac : g ≫ f' = f ≫ g') :
     Function.Bijective (CommRingCat.KaehlerDifferential.map fac).hom :=
   ⟨fun x y hxy => by
-      rw [← map_invFac_map fac x, ← map_invFac_map fac y, hxy],
-    fun y => ⟨_, map_map_invFac fac y⟩⟩
+      rw [← Stacks.CommRingCat.KaehlerDifferential.map_invFac_map fac x, ← Stacks.CommRingCat.KaehlerDifferential.map_invFac_map fac y, hxy],
+    fun y => ⟨_, Stacks.CommRingCat.KaehlerDifferential.map_map_invFac fac y⟩⟩
 
 end CommRingCat.KaehlerDifferential
 

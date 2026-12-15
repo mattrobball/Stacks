@@ -48,7 +48,7 @@ same conditions, so the comparison with it is reflexivity.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (twistSheafOfModules twistedGlobalSections associatedModuleSheaf)
 open scoped Stacks.GradedLocalization
 

@@ -87,15 +87,17 @@ of Stacks 01UZ; it is not an assertion of either tag.  Stacks 04CS itself is reg
   of the Zariski sheaf of relative differentials.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
@@ -124,31 +126,32 @@ theorem transportedAssociatedDerivation_d_opensToSmallEtale (α : U ⟶ V)
     (a : Γ((BigFppfOver.toScheme B S hS).obj U, W)) :
     (transportedAssociatedDerivation B S hS α).d
         (X := op ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-          ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+          ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W)))
-        (((_root_.AlgebraicGeometry.SmallEtale.commRingStructureMap (associatedBigEtaleSite B)
+        (((SmallEtale.commRingStructureMap (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).hom.app (op W)).hom a) =
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleIsoSectionsSheaf
+      ((SmallEtale.associatedModuleIsoSectionsSheaf
             (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property
             (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map α))).inv.val.app
-          (op ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+          (op ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W))).hom
-        (_root_.AlgebraicGeometry.pullbackSectionHom W.ι
+        (pullbackSectionHom W.ι
           (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map α)) W ⊤
           (Scheme.Opens.top_le_ι_preimage le_rfl)
           ((Scheme.Hom.universalRelativeDerivation
             ((BigFppfOver.toScheme B S hS).map α)).d a)) :=
   congrArg
-    (fun y => ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleIsoSectionsSheaf
+    (fun y => ((SmallEtale.associatedModuleIsoSectionsSheaf
             (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property
             (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map α))).inv.val.app
-          (op ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+          (op ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W))).hom y)
     (PresheafOfModulesOfCommRing.Derivation.congr_d
-      (_root_.AlgebraicGeometry.SmallEtale.universalRelativeDerivation_postcomp_sectionsUnit
+      (SmallEtale.universalRelativeDerivation_postcomp_sectionsUnit
         (associatedBigEtaleSite B) U.left.property
         ((BigFppfOver.toScheme B S hS).map α)) a).symm
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

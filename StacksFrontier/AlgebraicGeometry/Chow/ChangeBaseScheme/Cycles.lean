@@ -76,7 +76,7 @@ scheme: the coefficient of the cycle at the image of `x'` in `X`, times the mult
 in the inverse image of the reduced closure of that image. -/
 def baseChangeCycleCoeff (B : FlatBaseChangeSituation.{u}) {X : Scheme.{u}} (f : X ⟶ B.base.S)
     [LocallyOfFiniteType f] (k : ℤ) (z : CycleGroup B.base f k)
-    (x : (pullback f B.g : Scheme.{u})) : ℤ :=
+    (x : (Limits.pullback f B.g : Scheme.{u})) : ℤ :=
   z.val ((pullback.fst f B.g).base x) *
     flatPullbackWeight B.baseChange (pullback.snd f B.g) (pullback.fst f B.g) (k + B.c) x
 
@@ -94,7 +94,7 @@ theorem baseChangeCycleCoeff_mem_cyclesOfDimension (B : FlatBaseChangeSituation.
     (z : CycleGroup B.base f k) :
     (⟨baseChangeCycleCoeff B f k z, fun _ _ ↦ trivial, fun x _ ↦
       baseChangeCycleCoeff_locallyFiniteSupport B f k z x⟩ :
-        AlgebraicCycle (pullback f B.g : Scheme.{u}) ℤ) ∈
+        AlgebraicCycle (Limits.pullback f B.g : Scheme.{u}) ℤ) ∈
       cyclesOfDimension B.baseChange (pullback.snd f B.g) (k + B.c) := by
   rw [mem_cyclesOfDimension]
   intro Z hZ
@@ -131,7 +131,7 @@ def baseChangeCyclePullback (B : FlatBaseChangeSituation.{u}) {X : Scheme.{u}}
 @[simp]
 theorem baseChangeCyclePullback_apply (B : FlatBaseChangeSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ B.base.S) [LocallyOfFiniteType f] (k : ℤ) (z : CycleGroup B.base f k)
-    (x : (pullback f B.g : Scheme.{u})) :
+    (x : (Limits.pullback f B.g : Scheme.{u})) :
     (baseChangeCyclePullback B f k z).val x =
       z.val ((pullback.fst f B.g).base x) *
         flatPullbackWeight B.baseChange (pullback.snd f B.g) (pullback.fst f B.g) (k + B.c) x :=

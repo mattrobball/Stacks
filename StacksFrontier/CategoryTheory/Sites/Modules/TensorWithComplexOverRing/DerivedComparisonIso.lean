@@ -34,14 +34,16 @@ derived Hom with ordinary Hom at the K-injective complex `E[k] ⊗_A K ≅ K[k]`
 * [Stacks Project, Tag 09SU](https://stacks.math.columbia.edu/tag/09SU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits DifferentialGradedModule CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits DifferentialGradedModule CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -68,7 +70,7 @@ theorem tensorWithComplexHomotopy_adj_homEquiv_quotient
   rw [Adjunction.homEquiv_unit, Functor.map_comp]
   refine congrArg₂ (· ≫ ·) ?_ rfl
   simp only [tensorWithComplexHomotopy_adj_homWithComplexHomotopyOver,
-    Quotient.adjunctionOfSquares, Quotient.adjunctionLift, Adjunction.ofNatIsoLeft,
+    CategoryTheory.Quotient.adjunctionOfSquares, CategoryTheory.Quotient.adjunctionLift, Adjunction.ofNatIsoLeft,
     Adjunction.ofNatIsoRight, NatTrans.comp_app, Quotient.natIsoLift]
   rw [Category.assoc]
   refine (congrArg _ ?_).trans (Category.comp_id _)
@@ -109,7 +111,7 @@ theorem isIso_tensorWithComplexDerived_adj_counit_app
       exact IsIso.id _
     exact IsIso.of_isIso_comp_left ((tensorWithComplexDerived.{u, u, u, u, u, u} X R L).map
       (adj.unit.app _)) _
-  exact NatTrans.isIso_app_of_iso_of_isIso adj.counit e.symm
+  exact CategoryTheory.NatTrans.isIso_app_of_iso_of_isIso adj.counit e.symm
 
 /-- **`E[k] ⊗_A K` is K-injective** when `K` is: it is `(E ⊗_A K)[k] ≅ K[k]`. -/
 theorem isKInjective_tensorWithComplexDG_repSelfShift
@@ -153,7 +155,7 @@ theorem tensorWithComplexDerived_adj_unit_app_comp_map_counit
         derivedHomWithComplexUnitOver.{u, u, u, u, u, u} X R L)
       (HomotopyCategory.quasiIso (TensorModO.{u, u, u, u, u} X) (ComplexShape.up ℤ)) :=
     derivedHomWithComplex_isRightDerivedFunctorOver.{u, u, u, u, u, u} X R L
-  have hleft := Functor.isLeftDerivedFunctor_comp_of_resolutions
+  have hleft := CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_resolutions
     (L := (quasiIsomorphisms.{u, u, u} (Rep.{u, u, u, u, u, u} X R L).algebra).Q)
     (W := quasiIsomorphisms.{u, u, u} (Rep.{u, u, u, u, u, u} X R L).algebra)
     (show (quasiIsomorphisms.{u, u, u} (Rep.{u, u, u, u, u, u} X R L).algebra).Q ⋙
@@ -463,7 +465,7 @@ theorem isIso_tensorHomComparisonDerived
           (DGCategory.representableSelfIsoRegular (A := CompDG.{u, u, u, u, u, u} X R)
             (x := liftComplex.{u, u, u, u, u} X K))).symm
     have hθZ : IsIso ((tensorHomComparisonDerived X R K L).app Z) :=
-      @NatTrans.isIso_app_of_iso_of_isIso _ _ _ _ _ _ (tensorHomComparisonDerived X R K L) _ _ eZ
+      @CategoryTheory.NatTrans.isIso_app_of_iso_of_isIso _ _ _ _ _ _ (tensorHomComparisonDerived X R K L) _ _ eZ
         (isIso_tensorHomComparisonDerived_app_repSelfShift X R K L P hPK hPL n)
     have hfun : (fun f : Z ⟶ (derivedHomWithComplexOver.{u, u, u, u, u, u} X R K).obj Y =>
         f ≫ (conjugateEquiv adjK adjLT (tensorHomComparisonDerived X R K L)).app Y) =
@@ -482,3 +484,4 @@ end Detection
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

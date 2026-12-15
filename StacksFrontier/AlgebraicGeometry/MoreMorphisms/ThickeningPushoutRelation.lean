@@ -57,7 +57,7 @@ variable {C : Type*} [Category C]
 
 /-- The two legs of a pullback cone of `s', t'` composed with `α` form a commutative square over
 `s, t`, when `α` is compatible with `s, t` and `s', t'` over a common morphism `a`. -/
-private theorem comp_condition_of_cone {R R' P U' : C} {s t : R ⟶ P} {s' t' : R' ⟶ U'}
+private theorem _root_.Stacks.CategoryTheory.Limits.comp_condition_of_cone {R R' P U' : C} {s t : R ⟶ P} {s' t' : R' ⟶ U'}
     {α : R' ⟶ R} {a : U' ⟶ P} (hs : α ≫ s = s' ≫ a) (ht : α ≫ t = t' ≫ a)
     (c' : PullbackCone s' t') : (c'.fst ≫ α) ≫ s = (c'.snd ≫ α) ≫ t := by
   rw [Category.assoc, Category.assoc, hs, ht, ← Category.assoc, ← Category.assoc, c'.condition]
@@ -65,7 +65,7 @@ private theorem comp_condition_of_cone {R R' P U' : C} {s t : R ⟶ P} {s' t' : 
 /-- Two cartesian squares `R' = R ×_{s, P} U'` and `R' = R ×_{t, P} U'` over the two legs of a
 pair `s, t : R ⇉ P`, sharing the morphism `aR : R' ⟶ R`, induce a cartesian square exhibiting the
 fibre product `R' ×_{s', U', t'} R'` as the base change of `R ×_{s, P, t} R` along `a : U' ⟶ P`. -/
-theorem isPullback_pullbackCone_map {R R' P U' : C} {s t : R ⟶ P} {s' t' : R' ⟶ U'}
+theorem _root_.Stacks.CategoryTheory.Limits.isPullback_pullbackCone_map {R R' P U' : C} {s t : R ⟶ P} {s' t' : R' ⟶ U'}
     {aR : R' ⟶ R} {a : U' ⟶ P} (hs : IsPullback aR s' s a) (ht : IsPullback aR t' t a)
     {c : PullbackCone s t} (hc : IsLimit c) {c' : PullbackCone s' t'} (hc' : IsLimit c') :
     IsPullback (PullbackCone.IsLimit.lift hc (c'.fst ≫ aR) (c'.snd ≫ aR)
@@ -73,7 +73,7 @@ theorem isPullback_pullbackCone_map {R R' P U' : C} {s t : R ⟶ P} {s' t' : R' 
           ← Category.assoc, c'.condition]))
       (c'.fst ≫ s') (c.fst ≫ s) a := by
   set L := PullbackCone.IsLimit.lift hc (c'.fst ≫ aR) (c'.snd ≫ aR)
-    (comp_condition_of_cone hs.w ht.w c') with hLdef
+    (Stacks.CategoryTheory.Limits.comp_condition_of_cone hs.w ht.w c') with hLdef
   have hL1 : L ≫ c.fst = c'.fst ≫ aR := PullbackCone.IsLimit.lift_fst _ _ _ _
   have hL2 : L ≫ c.snd = c'.snd ≫ aR := PullbackCone.IsLimit.lift_snd _ _ _ _
   have hw : L ≫ c.fst ≫ s = (c'.fst ≫ s') ≫ a := by
@@ -110,7 +110,7 @@ it because it does so on the image of `ι`. -/
 theorem eq_of_comp_etale_of_eq_on_surjective {R P Z Z₀ : Scheme.{u}} (s : R ⟶ P)
     [FormallyUnramified s] [LocallyOfFiniteType s] {x y : Z ⟶ R} (hxy : x ≫ s = y ≫ s)
     (ι : Z₀ ⟶ Z) [Surjective ι] (h : ι ≫ x = ι ≫ y) : x = y := by
-  let φ : Z ⟶ pullback s s := pullback.lift x y hxy
+  let φ : Z ⟶ Limits.pullback s s := pullback.lift x y hxy
   have hrange : Set.range φ ⊆ Set.range (pullback.diagonal s) := by
     have hιφ : ι ≫ φ = (ι ≫ x) ≫ pullback.diagonal s := by
       apply pullback.hom_ext
@@ -185,9 +185,9 @@ theorem nonempty_equivalenceRelation_of_isPushout [Etale s'] [Etale t'] [Etale s
       have : Surjective b := ⟨(isThickening_of_isPushout_of_isThickening hP hk).2⟩
       infer_instance
     refine eq_of_comp_etale_of_eq_on_surjective s h₂ (pullback.fst (x ≫ s) b) ?_
-    let x₀ : pullback (x ≫ s) b ⟶ T := hsbY.lift (pullback.fst _ _ ≫ x) (pullback.snd _ _)
+    let x₀ : Limits.pullback (x ≫ s) b ⟶ T := hsbY.lift (pullback.fst _ _ ≫ x) (pullback.snd _ _)
       (by rw [Category.assoc, pullback.condition])
-    let y₀ : pullback (x ≫ s) b ⟶ T := hsbY.lift (pullback.fst _ _ ≫ y) (pullback.snd _ _)
+    let y₀ : Limits.pullback (x ≫ s) b ⟶ T := hsbY.lift (pullback.fst _ _ ≫ y) (pullback.snd _ _)
       (by rw [Category.assoc, ← h₂, pullback.condition])
     have hx₀ : x₀ ≫ bR = pullback.fst _ _ ≫ x := hsbY.lift_fst _ _ _
     have hy₀ : y₀ ≫ bR = pullback.fst _ _ ≫ y := hsbY.lift_fst _ _ _
@@ -258,17 +258,17 @@ theorem nonempty_equivalenceRelation_of_isPushout [Etale s'] [Etale t'] [Etale s
   let c₀ : PullbackCone s₀ t₀ := PullbackCone.mk (pullback.fst s₀ t₀) (pullback.snd s₀ t₀)
     pullback.condition
   have hc₀ : IsLimit c₀ := pullbackIsPullback s₀ t₀
-  have hV := isPullback_pullbackCone_map hsbY htbY hc eY.isLimit
-  have hU' := isPullback_pullbackCone_map hsaX htaX hc e'.isLimit
-  have hjV := isPullback_pullbackCone_map hsf htf eY.isLimit hc₀
+  have hV := CategoryTheory.Limits.isPullback_pullbackCone_map hsbY htbY hc eY.isLimit
+  have hU' := CategoryTheory.Limits.isPullback_pullbackCone_map hsaX htaX hc e'.isLimit
+  have hjV := CategoryTheory.Limits.isPullback_pullbackCone_map hsf htf eY.isLimit hc₀
   let cV := PullbackCone.IsLimit.lift hc (eY.c.fst ≫ bR) (eY.c.snd ≫ bR)
-    (comp_condition_of_cone hsbY.w htbY.w eY.c)
+    (CategoryTheory.Limits.comp_condition_of_cone hsbY.w htbY.w eY.c)
   let cU' := PullbackCone.IsLimit.lift hc (e'.c.fst ≫ aR) (e'.c.snd ≫ aR)
-    (comp_condition_of_cone hsaX.w htaX.w e'.c)
+    (CategoryTheory.Limits.comp_condition_of_cone hsaX.w htaX.w e'.c)
   let jV := PullbackCone.IsLimit.lift eY.isLimit (c₀.fst ≫ gR) (c₀.snd ≫ gR)
-    (comp_condition_of_cone hsf.w htf.w c₀)
+    (CategoryTheory.Limits.comp_condition_of_cone hsf.w htf.w c₀)
   let jU' := PullbackCone.IsLimit.lift e'.isLimit (c₀.fst ≫ kR) (c₀.snd ≫ kR)
-    (comp_condition_of_cone hsi.w hti.w c₀)
+    (CategoryTheory.Limits.comp_condition_of_cone hsi.w hti.w c₀)
   have hjU' : jU' ≫ e'.c.fst ≫ s' = (c₀.fst ≫ s₀) ≫ k := by
     rw [← Category.assoc, PullbackCone.IsLimit.lift_fst, Category.assoc, hsi.w,
       Category.assoc]

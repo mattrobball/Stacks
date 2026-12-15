@@ -112,9 +112,11 @@ of the residue fields.
 
 @[expose] public section
 
+namespace Stacks
 open scoped Pointwise
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section InertiaCharacter
 
@@ -321,3 +323,4 @@ theorem inertiaCharacter_conj
     _ = E (θ σ) := congrArg E happ
 
 end IsDiscreteValuationRing
+end Stacks

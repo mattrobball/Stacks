@@ -29,7 +29,7 @@ Both results live in the namespace `Stacks.Cohomology.DerivedSectionsLeray`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (derivedPushforward derivedPushforwardUnit exists_quasiIso_isKInjective
     isIso_derivedPushforwardUnit_app_of_isKInjective)
@@ -52,7 +52,7 @@ theorem isIso_derivedPreimageSectionsUnit_app_pushforward
   have h₁ : IsIso ((derivedPreimageSectionsUnit (i ≫ p) V).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing Z))
         (ComplexShape.up ℤ)).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (homotopyPreimageSections (i ≫ p) V) (exists_quasiIso_isKInjective Z)).2
       DerivedCategory.Qh (derivedPreimageSections (i ≫ p) V)
       (derivedPreimageSectionsUnit (i ≫ p) V) I hI
@@ -90,7 +90,7 @@ theorem quasiIso_preimageSections_map_pushforward_of_isKInjective
   have h₂ : IsIso ((derivedPreimageSectionsUnit p V).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing X))
         (ComplexShape.up ℤ)).obj J)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (homotopyPreimageSections p V) (exists_quasiIso_isKInjective X)).2
       DerivedCategory.Qh (derivedPreimageSections p V) (derivedPreimageSectionsUnit p V) J hJ
   have : IsIso (DerivedCategory.Qh.map s) :=

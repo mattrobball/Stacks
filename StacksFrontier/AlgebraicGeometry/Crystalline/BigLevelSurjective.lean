@@ -29,6 +29,7 @@ site: the restriction `Γ(CRIS(X/S), N) ⟶ Γ(CRIS(X/S_e), N_e)`, and hence eve
   transitions `Γ(CRIS(X/S_e), N_e) ⟶ Γ(CRIS(X/S_m), N_m)` are surjective for `N` injective.**
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -41,7 +42,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -225,3 +226,5 @@ theorem surjective_levelSectionsTransition {m e : ℕ} (hm : S.IsLevel m) (he : 
     (NatTrans.congr_app (S.levelSectionsTrans_comp_levelSectionsTransition hm he hme) N)
 
 end Crystalline.GlobalCrystallineSituation
+end
+end Stacks

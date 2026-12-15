@@ -18,12 +18,13 @@ out along `𝒢₀ ⊗ f`. In particular the class is invariant under isomorphis
   the source pushed out along `𝒢₀ ⊗ f`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation Deformation.Artin
 
 universe w' u
 
@@ -34,10 +35,11 @@ local instance {k : Type u} [Field k] (V : FGModuleCat.{u} k) : IsCentralScalar 
   Module.isCentralScalar_oppositeOfCommSemiring k V
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 attribute [local instance] cohCategory predefCategory
@@ -96,9 +98,9 @@ end Charts
 
 section Morphism
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
   (x₀ : CoherentObject D)
-  (hx₀ : D.cohQ.obj x₀ = Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+  (hx₀ : D.cohQ.obj x₀ = Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
   {M N : FGModuleCat.{u} k} (f : M ⟶ N)
 
 /-- The underlying morphism of schemes of the base of a reversed arrow over `k[f]`. -/
@@ -110,11 +112,11 @@ theorem toScheme_map_morphism_squareZero (a b : DeformationObject iΛ D.cohQ x�
       eqToHom hb.symm) :
     (BigFppfOver.toScheme B S hS).map (D.homOf m.arrow).base.left =
       eqToHom ((D.toScheme_deformationPoint iΛ x₀ hx₀ b).trans
-        (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k ↦ Spec (CommRingCat.of A)) hb)) ≫
-        Spec.map (CommRingCat.ofHom
+        (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k ↦ AlgebraicGeometry.Spec (CommRingCat.of A)) hb)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           ((squareZeroExtensionArtinian.{u, u, u} Λ k).map f).hom.toRingHom) ≫
           eqToHom ((D.toScheme_deformationPoint iΛ x₀ hx₀ a).trans
-            (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k ↦ Spec (CommRingCat.of A))
+            (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k ↦ AlgebraicGeometry.Spec (CommRingCat.of A))
               ha)).symm := by
   obtain ⟨ala, pta, ara, basa, aba⟩ := a
   obtain ⟨alb, ptb, arb, basb, abb⟩ := b
@@ -152,7 +154,7 @@ theorem trivialBase_unique {d : DeformationObject iΛ D.cohQ x₀ hx₀}
       D.fiberRingEquiv iΛ x₀ hx₀ M d hd (algebraMap k (TrivSqZeroExt k M) c)) : π = π' := by
   have := D.isAffine_basePoint iΛ x₀ hx₀
   refine CostructuredArrow.hom_ext _ _ ((BigFppfOver.toScheme B S hS).map_injective
-    (ext_of_isAffine ?_))
+    (AlgebraicGeometry.ext_of_isAffine ?_))
   change siteΓ π.left = siteΓ π'.left
   ext t
   obtain ⟨c, rfl⟩ := (D.residueRingEquiv iΛ x₀ hx₀).surjective t
@@ -162,7 +164,7 @@ end Morphism
 
 /-- Equal morphisms of `Coh_{X/Y}` have equal module comparisons, up to the identification of
 the inverse images. -/
-theorem _root_.AlgebraicGeometry.Space.CoherentHom.fibre_eq_of_eq {A A' : CoherentObject D}
+theorem _root_.Stacks.AlgebraicGeometry.Space.CoherentHom.fibre_eq_of_eq {A A' : CoherentObject D}
     {m n : CoherentHom A A'} (h : m = n) :
     eqToHom (by rw [h]) ≫ m.fibre = n.fibre := by
   subst h
@@ -170,15 +172,15 @@ theorem _root_.AlgebraicGeometry.Space.CoherentHom.fibre_eq_of_eq {A A' : Cohere
 
 /-- The module comparison of a composite of `Coh_{X/Y}`, read through the comparison of
 Stacks 03LU for any presentation of the composite base map. -/
-theorem _root_.AlgebraicGeometry.Space.CoherentHom.fibre_eq_of_eq_comp
+theorem _root_.Stacks.AlgebraicGeometry.Space.CoherentHom.fibre_eq_of_eq_comp
     {A A' A'' : CoherentObject D} (m : CoherentHom A A') (n : CoherentHom A' A'')
     (p : CoherentHom A A'') (h : p = m.comp n)
     (hih : D.relativeMap m.base ≫ D.relativeMap n.base = D.relativeMap p.base) :
     p.fibre = (modulePullbackTriangle B S hS hih).hom.app A''.F ≫
       (modulePullback B S hS (D.relativeMap m.base)).map n.fibre ≫ m.fibre := by
   subst h
-  change Functor.fibreComp (D.compComparison m.base n.base) m.fibre n.fibre = _
-  unfold Functor.fibreComp
+  change CategoryTheory.Functor.fibreComp (D.compComparison m.base n.base) m.fibre n.fibre = _
+  unfold CategoryTheory.Functor.fibreComp
   have e : D.compComparison m.base n.base = modulePullbackTriangle B S hS hih := rfl
   rw [e]
   rfl
@@ -186,8 +188,8 @@ theorem _root_.AlgebraicGeometry.Space.CoherentHom.fibre_eq_of_eq_comp
 /-- The module comparison of the arrow of the source of a reversed arrow of deformations,
 through that reversed arrow. -/
 theorem homOf_arrow_fibre_eq {Λ' k' : Type u} [CommRing Λ'] [Field k'] [Algebra Λ' k']
-    {iΛ' : Spec (.of Λ') ⟶ S} {x₀' : CoherentObject D}
-    {hx₀' : D.cohQ.obj x₀' = Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ' k')) ≫ iΛ')}
+    {iΛ' : AlgebraicGeometry.Spec (.of Λ') ⟶ S} {x₀' : CoherentObject D}
+    {hx₀' : D.cohQ.obj x₀' = Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ' k')) ≫ iΛ')}
     {a b : DeformationObject iΛ' D.cohQ x₀' hx₀'} (m : DeformationMorphism iΛ' D.cohQ x₀' hx₀' a b)
     (hih : D.relativeMap (D.homOf b.arrow).base ≫ D.relativeMap (D.homOf m.arrow).base =
       D.relativeMap (D.homOf a.arrow).base) :
@@ -200,8 +202,8 @@ theorem homOf_arrow_fibre_eq {Λ' k' : Type u} [CommRing Λ'] [Field k'] [Algebr
 /-- The section of the target of a reversed arrow of deformations followed by its base is the
 section of the source. -/
 theorem homOf_arrow_base_comp {Λ' k' : Type u} [CommRing Λ'] [Field k'] [Algebra Λ' k']
-    {iΛ' : Spec (.of Λ') ⟶ S} {x₀' : CoherentObject D}
-    {hx₀' : D.cohQ.obj x₀' = Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ' k')) ≫ iΛ')}
+    {iΛ' : AlgebraicGeometry.Spec (.of Λ') ⟶ S} {x₀' : CoherentObject D}
+    {hx₀' : D.cohQ.obj x₀' = Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ' k')) ≫ iΛ')}
     {a b : DeformationObject iΛ' D.cohQ x₀' hx₀'}
     (m : DeformationMorphism iΛ' D.cohQ x₀' hx₀' a b) :
     (D.homOf b.arrow).base ≫ (D.homOf m.arrow).base = (D.homOf a.arrow).base := by
@@ -211,9 +213,9 @@ theorem homOf_arrow_base_comp {Λ' k' : Type u} [CommRing Λ'] [Field k'] [Algeb
 
 section Naturality
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {x₀ : CoherentObject D}
-  {hx₀ : D.cohQ.obj x₀ = Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+  {hx₀ : D.cohQ.obj x₀ = Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
   {M N : FGModuleCat.{u} k} {f : M ⟶ N} {a b : DeformationObject iΛ D.cohQ x₀ hx₀}
   (ha : a.algebra = (squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)
   (hb : b.algebra = (squareZeroExtensionArtinian.{u, u, u} Λ k).obj N)
@@ -227,12 +229,12 @@ base of its target. -/
 theorem morphismBase_comp_trivialBase (πa : a.point.T ⟶ x₀.T)
     (hπa : (BigFppfOver.toScheme B S hS).map πa.left =
       eqToHom (D.toScheme_defPoint iΛ x₀ hx₀ M a ha) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
           eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀).symm)
     (πb : b.point.T ⟶ x₀.T)
     (hπb : (BigFppfOver.toScheme B S hS).map πb.left =
       eqToHom (D.toScheme_defPoint iΛ x₀ hx₀ N b hb) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k N))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k N))) ≫
           eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀).symm) :
     (D.homOf m.arrow).base ≫ πa = πb := by
   refine D.trivialBase_unique hb _ _ (fun c ↦ ?_)
@@ -282,11 +284,11 @@ the source. -/
 theorem extensionClass_kernelExtension_comp_aux (πa : a.point.T ⟶ x₀.T)
     (hπa : (BigFppfOver.toScheme B S hS).map πa.left =
       eqToHom (D.toScheme_defPoint iΛ x₀ hx₀ M a ha) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
           eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀).symm)
     (hπb : (BigFppfOver.toScheme B S hS).map ((D.homOf m.arrow).base ≫ πa).left =
       eqToHom (D.toScheme_defPoint iΛ x₀ hx₀ N b hb) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k N))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k N))) ≫
           eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀).symm) :
     letI := D.residueLinear iΛ x₀ hx₀
     (D.kernelExtension iΛ x₀ hx₀ M a ha πa hπa).extensionClass.comp
@@ -313,12 +315,12 @@ of the extension of the target is the class of that of the source pushed out alo
 theorem extensionClass_kernelExtension_comp (πa : a.point.T ⟶ x₀.T)
     (hπa : (BigFppfOver.toScheme B S hS).map πa.left =
       eqToHom (D.toScheme_defPoint iΛ x₀ hx₀ M a ha) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
           eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀).symm)
     (πb : b.point.T ⟶ x₀.T)
     (hπb : (BigFppfOver.toScheme B S hS).map πb.left =
       eqToHom (D.toScheme_defPoint iΛ x₀ hx₀ N b hb) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k N))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k N))) ≫
           eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀).symm) :
     letI := D.residueLinear iΛ x₀ hx₀
     (D.kernelExtension iΛ x₀ hx₀ M a ha πa hπa).extensionClass.comp
@@ -334,3 +336,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -90,6 +90,7 @@ A short exact sequence is encoded by linear maps `α`, `β` with `α` injective,
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 00LF "an `M`-regular sequence" RingTheory.Sequence.IsRegular
 add_to_sga "1 II 4.14" RingTheory.Sequence.IsRegular
 add_to_ega "0 15.1.7" "nonzero quotient added" RingTheory.Sequence.IsRegular
@@ -487,7 +488,7 @@ lemma L_choose_g
     {R : Type*} [CommRing R] [IsNoetherianRing R]
     {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M]
     (p : Ideal R) [p.IsPrime] (xs : List R)
-    (hreg : IsRegular (LocalizedModule p.primeCompl M)
+    (hreg : RingTheory.Sequence.IsRegular (LocalizedModule p.primeCompl M)
       (xs.map (algebraMap R (Localization.AtPrime p)))) :
     ∃ g ∈ p.primeCompl,
       (∀ i (hi : i < xs.length),
@@ -581,10 +582,10 @@ theorem regular_sequence_localize_away_of_atPrime
     {R : Type*} [CommRing R] [IsNoetherianRing R]
     {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M]
     (p : Ideal R) [p.IsPrime] (xs : List R)
-    (hp : IsRegular (LocalizedModule p.primeCompl M)
+    (hp : RingTheory.Sequence.IsRegular (LocalizedModule p.primeCompl M)
       (xs.map (algebraMap R (Localization.AtPrime p)))) :
     ∃ g ∈ p.primeCompl,
-      IsRegular (LocalizedModule (Submonoid.powers g) M)
+      RingTheory.Sequence.IsRegular (LocalizedModule (Submonoid.powers g) M)
         (xs.map (algebraMap R (Localization.Away g))) := by
   obtain ⟨g, hg, hker, htop⟩ := L_choose_g p xs hp
   exact ⟨g, hg, (isWeaklyRegular_map_algebraMap_iff (Localization.Away g) _ xs).mpr
@@ -618,7 +619,7 @@ theorem QuotSMulTop.map_injective {R M N P : Type*} [CommRing R]
   intro xq hxq
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ xq
   rw [LinearMap.mem_ker, QuotSMulTop.map_apply_mk] at hxq
-  rw [Submodule.Quotient.mk_eq_zero, _root_.mem_smul_top_iff] at hxq
+  rw [Submodule.Quotient.mk_eq_zero, Stacks.mem_smul_top_iff] at hxq
   obtain ⟨n, hn⟩ := hxq
   have hβαx : β (α x) = 0 := by
     have : α x ∈ LinearMap.range α := ⟨x, rfl⟩
@@ -631,7 +632,7 @@ theorem QuotSMulTop.map_injective {R M N P : Type*} [CommRing R]
   obtain ⟨m, hm⟩ := hβn
   have : α x = α (r • m) := by rw [map_smul, hm, hn]
   have hxrm : x = r • m := hα this
-  rw [Submodule.Quotient.mk_eq_zero, _root_.mem_smul_top_iff]
+  rw [Submodule.Quotient.mk_eq_zero, Stacks.mem_smul_top_iff]
   exact ⟨m, hxrm.symm⟩
 
 /-- Regularity in the middle of a short exact sequence `0 → M₁ →[α] M₂ →[β] M₃ → 0`:
@@ -674,8 +675,8 @@ theorem isRegular_of_shortExact {R : Type*} [CommRing R]
     (hα : Function.Injective α) (hβ : Function.Surjective β)
     (hexact : LinearMap.range α = LinearMap.ker β)
     (rs : List R)
-    (h1 : IsRegular M₁ rs) (h3 : IsRegular M₃ rs) :
-    IsRegular M₂ rs := by
+    (h1 : RingTheory.Sequence.IsRegular M₁ rs) (h3 : RingTheory.Sequence.IsRegular M₃ rs) :
+    RingTheory.Sequence.IsRegular M₂ rs := by
   match rs with
   | [] =>
     refine ⟨IsWeaklyRegular.nil R M₂, ?_⟩
@@ -770,3 +771,7 @@ theorem RingTheory.Sequence.IsRegular.map_mul_unit {A : Type*} [CommRing A] {rs 
     exact (RingTheory.Sequence.isWeaklyRegular_iff_forall_mul_mem _).1 h.toIsWeaklyRegular i hi y hy
   · rw [Ideal.ofList_map_mul_unit hu]
     exact h.top_ne_smul
+end
+end
+end
+end Stacks

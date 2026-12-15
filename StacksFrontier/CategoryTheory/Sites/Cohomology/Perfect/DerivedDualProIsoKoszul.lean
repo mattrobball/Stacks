@@ -77,14 +77,14 @@ theorem mate_exactPairingSheafTensor (F G F' G' : Complexes R)
     (p : @ExactPairing (Complexes R) _ (Strict.monoidalCategoryCochainComplex R) F G)
     (p' : @ExactPairing (Complexes R) _ (Strict.monoidalCategoryCochainComplex R) F' G')
     (ψ : F ⟶ F') :
-    ExactPairing.mate (exactPairingSheafTensor R F G p) (exactPairingSheafTensor R F' G' p') ψ =
-      @ExactPairing.mate (Complexes R) _ (Strict.monoidalCategoryCochainComplex R)
+    CategoryTheory.ExactPairing.mate (exactPairingSheafTensor R F G p) (exactPairingSheafTensor R F' G' p') ψ =
+      @CategoryTheory.ExactPairing.mate (Complexes R) _ (Strict.monoidalCategoryCochainComplex R)
         F F' G G' p p' ψ := by
-  have key := ExactPairing.mate_exactPairingCongr
-    (@ExactPairing.map (Complexes R) (Complexes R) _ _
+  have key := CategoryTheory.ExactPairing.mate_exactPairingCongr
+    (@CategoryTheory.ExactPairing.map (Complexes R) (Complexes R) _ _
       (Strict.monoidalCategoryCochainComplex R) _
       ((𝟭 (Mod R)).mapHomologicalComplex (ComplexShape.up ℤ)) (idComplexMonoidal R) F G p)
-    (@ExactPairing.map (Complexes R) (Complexes R) _ _
+    (@CategoryTheory.ExactPairing.map (Complexes R) (Complexes R) _ _
       (Strict.monoidalCategoryCochainComplex R) _
       ((𝟭 (Mod R)).mapHomologicalComplex (ComplexShape.up ℤ)) (idComplexMonoidal R) F' G' p')
     ((Functor.mapHomologicalComplexIdIso (Mod R) (ComplexShape.up ℤ)).app F).symm
@@ -96,7 +96,7 @@ theorem mate_exactPairingSheafTensor (F G F' G' : Complexes R)
         ((Functor.mapHomologicalComplexIdIso (Mod R) (ComplexShape.up ℤ)).app Y).inv =
       ((𝟭 (Mod R)).mapHomologicalComplex (ComplexShape.up ℤ)).map f := fun f => by
     ext i; simp
-  have hmap := @ExactPairing.map_mate (Complexes R) (Complexes R) _ _
+  have hmap := @CategoryTheory.ExactPairing.map_mate (Complexes R) (Complexes R) _ _
     (Strict.monoidalCategoryCochainComplex R) _
     ((𝟭 (Mod R)).mapHomologicalComplex (ComplexShape.up ℤ)) (idComplexMonoidal R)
     F G F' G' p p' ψ
@@ -122,17 +122,17 @@ theorem mate_exactPairingQ (F G F' G' : Complexes R)
     (p : @ExactPairing (Complexes R) _ (Strict.monoidalCategoryCochainComplex R) F G)
     (p' : @ExactPairing (Complexes R) _ (Strict.monoidalCategoryCochainComplex R) F' G')
     (ψ : F ⟶ F') :
-    ExactPairing.mate (exactPairingQ R F G hF hG p) (exactPairingQ R F' G' hF' hG' p')
+    CategoryTheory.ExactPairing.mate (exactPairingQ R F G hF hG p) (exactPairingQ R F' G' hF' hG' p')
         (DerivedCategory.Q.map ψ) =
-      DerivedCategory.Q.map (@ExactPairing.mate (Complexes R) _
+      DerivedCategory.Q.map (@CategoryTheory.ExactPairing.mate (Complexes R) _
         (Strict.monoidalCategoryCochainComplex R) F F' G G' p p' ψ) := by
   let : ExactPairing ((KFlatComplexes R).ι.obj ⟨F, hF⟩) ((KFlatComplexes R).ι.obj ⟨G, hG⟩) :=
     exactPairingSheafTensor R F G p
   let : ExactPairing ((KFlatComplexes R).ι.obj ⟨F', hF'⟩) ((KFlatComplexes R).ι.obj ⟨G', hG'⟩) :=
     exactPairingSheafTensor R F' G' p'
-  have h2 := ExactPairing.map_mate_ofFullyFaithful (KFlatComplexes R).ι
+  have h2 := CategoryTheory.ExactPairing.map_mate_ofFullyFaithful (KFlatComplexes R).ι
     ⟨F, hF⟩ ⟨G, hG⟩ ⟨F', hF'⟩ ⟨G', hG'⟩ (ObjectProperty.homMk ψ)
-  have h3 := ExactPairing.map_mate (kFlatComplexQ R)
+  have h3 := CategoryTheory.ExactPairing.map_mate (kFlatComplexQ R)
     (ExactPairing.ofFullyFaithful (KFlatComplexes R).ι (⟨F, hF⟩ : _) ⟨G, hG⟩)
     (ExactPairing.ofFullyFaithful (KFlatComplexes R).ι (⟨F', hF'⟩ : _) ⟨G', hG'⟩)
     (ObjectProperty.homMk ψ)

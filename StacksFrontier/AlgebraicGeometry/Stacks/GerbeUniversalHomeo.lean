@@ -77,15 +77,17 @@ the two forms, and the canonical form follows by instantiating it.
 * [Stacks Project, Tag 0CI7](https://stacks.math.columbia.edu/tag/0CI7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v t w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The base of a field-valued point of a category over the big fppf site of `S` is an object of
 the site whose underlying scheme is the spectrum of a field. -/
@@ -128,7 +130,7 @@ theorem injective_pointsMap_of_isGerbeOver {𝒳 𝒴 : AlgebraicStacks.{u, w} B
     (Classical.choose 𝒴.property)
     (fieldValuedPointMap B S hS 𝒳.val.val f.hom.hom p)
     (fieldValuedPointMap B S hS 𝒳.val.val f.hom.hom q)).1 hzz'
-  set F := CatFiberedInGroupoids.homFunctor f.hom
+  set F := CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom
   set qX := 𝒳.val.val.p
   set qY := 𝒴.val.val.p
   set u := qY.obj r.obj
@@ -193,7 +195,7 @@ theorem universalHomeomorphism_of_isGerbeOver {𝒳 𝒴 : AlgebraicStacks.{u, w
     UniversalHomeomorphism B S hS f := fun _ _ P hP =>
   isHomeomorph_pointsMap_of_isGerbeOver B S hS P.fst
     (AlgebraicStacks.isGerbeOver_of_isTwoFibreProduct B S hS P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hf)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hf)
 
 /-- **Stacks 06R9** in the form of
 `AlgebraicGeometry.Stack.AlgebraicStacks.UniversalHomeomorphism`, which tests only the canonical
@@ -210,3 +212,4 @@ theorem AlgebraicStacks.universalHomeomorphism_of_isGerbeOver
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

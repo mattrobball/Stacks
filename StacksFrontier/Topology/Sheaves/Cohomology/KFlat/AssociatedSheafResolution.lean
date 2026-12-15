@@ -64,7 +64,7 @@ since sequential colimits of `A`-modules are exact.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules KFlat)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules KFlat)
 open Stacks.Cohomology.GlobalKunneth (baseRing)
 
 universe u v w
@@ -198,7 +198,7 @@ terms, of `𝒪_X`-modules. -/
 theorem exists_kFlat_resolution_assocFlat
     (G : CochainComplex (ModuleCat.{u} (baseRing X)) ℤ) :
     ∃ (T : CochainComplex (ModuleCat.{u} (baseRing X)) ℤ) (t : T ⟶ G),
-      T.KFlat ∧ (∀ i : ℤ, Module.Flat (baseRing X) (T.X i)) ∧ QuasiIso t ∧
+      (Stacks.CochainComplex.KFlat T) ∧ (∀ i : ℤ, Module.Flat (baseRing X) (T.X i)) ∧ QuasiIso t ∧
         Stacks.SheafOfModules.IsKFlat X.sheaf ((assocSheafComplex X).obj T) ∧
         (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf)
           (((assocSheafComplex X).obj T).X i)) := by
@@ -233,7 +233,7 @@ theorem exists_kFlat_resolution_assocFlat
       HasExactColimitsOfShape.domain_of_functor ℕ
         (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u})
     StacksDraft.UnboundedLeftDerivedFunctor.quasiIso_of_isColimit_of_quasiIso_truncLE q hq hc α hα
-  have hkQ : ∀ n, (Q n).KFlat := fun n =>
+  have hkQ : ∀ n, (Stacks.CochainComplex.KFlat (Q n)) := fun n =>
     have := hle n
     have := hQflat n
     CochainComplex.KFlat.kFlat_of_flat (Q n) n

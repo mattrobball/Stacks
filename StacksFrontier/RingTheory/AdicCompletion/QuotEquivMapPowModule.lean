@@ -39,6 +39,7 @@ along `(p)` of whichever ring is in its spelling.
 
 @[expose] public section
 
+namespace Stacks
 /-- The level identifications of the two adic towers of `M` commute with the transition maps:
 both sides send the class of `y` to the class of `y`. -/
 theorem transitionMap_quotEquivMapPowModule {R : Type*} [CommRing R] (I : Ideal R) (S : Type*)
@@ -86,3 +87,4 @@ theorem adicCompletionLinearEquivMapModule_of {R : Type*} [CommRing R] (I : Idea
     adicCompletionLinearEquivMapModule I S M hJ (AdicCompletion.of I M y) =
       AdicCompletion.of J M y :=
   AdicCompletion.ext fun _ ↦ rfl
+end Stacks

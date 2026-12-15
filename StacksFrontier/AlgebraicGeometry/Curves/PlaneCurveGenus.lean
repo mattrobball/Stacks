@@ -142,7 +142,7 @@ namespace MvPolynomial
 /-- **The monomials of degree `N` in `σ` variables are `(#σ + N - 1).choose N` in number.** The
 exponent vectors of degree `N` are the members of `Finset.finsuppAntidiag Finset.univ N`, whose
 cardinality is that binomial coefficient. -/
-theorem nat_card_degree_eq (σ : Type*) [Fintype σ] (N : ℕ) :
+theorem _root_.Stacks.MvPolynomial.nat_card_degree_eq (σ : Type*) [Fintype σ] (N : ℕ) :
     Nat.card {m : σ →₀ ℕ | m.degree = N} = (Fintype.card σ + N - 1).choose N := by
   classical
   have h : {m : σ →₀ ℕ | m.degree = N} = ↑((Finset.univ : Finset σ).finsuppAntidiag N) := by
@@ -154,22 +154,22 @@ theorem nat_card_degree_eq (σ : Type*) [Fintype σ] (N : ℕ) :
 /-- **The dimension of the degree-`N` homogeneous part of a polynomial ring in finitely many
 variables.** It is free on the degree-`N` monomials, of which there are
 `(#σ + N - 1).choose N`. -/
-theorem finrank_homogeneousSubmodule (σ : Type*) [Fintype σ]
+theorem _root_.Stacks.MvPolynomial.finrank_homogeneousSubmodule (σ : Type*) [Fintype σ]
     (R : Type u) [CommRing R] [StrongRankCondition R] (N : ℕ) :
     Module.finrank R (homogeneousSubmodule σ R N) = (Fintype.card σ + N - 1).choose N := by
-  rw [Module.finrank_eq_nat_card_basis (basisHomogeneousSubmodule σ R N), nat_card_degree_eq]
+  rw [Module.finrank_eq_nat_card_basis (Stacks.MvPolynomial.basisHomogeneousSubmodule σ R N), Stacks.MvPolynomial.nat_card_degree_eq]
 
 /-- There is at most one exponent vector of degree zero. -/
-instance subsingletonDegreeZero (σ : Type*) : Subsingleton {m : σ →₀ ℕ | m.degree = 0} :=
+instance _root_.Stacks.MvPolynomial.subsingletonDegreeZero (σ : Type*) : Subsingleton {m : σ →₀ ℕ | m.degree = 0} :=
   ⟨fun a b => Subtype.ext (((Finsupp.degree_eq_zero_iff _).1 a.property).trans
     ((Finsupp.degree_eq_zero_iff _).1 b.property).symm)⟩
 
 /-- **The degree-zero homogeneous polynomials are the constants.** The only exponent vector of
 degree zero is the zero vector, so the monomial basis of the degree-zero part has one
 element. -/
-def homogeneousSubmoduleZeroEquiv (σ : Type*) (R : Type u) [CommRing R] :
+def _root_.Stacks.MvPolynomial.homogeneousSubmoduleZeroEquiv (σ : Type*) (R : Type u) [CommRing R] :
     homogeneousSubmodule σ R 0 ≃ₗ[R] R :=
-  (basisHomogeneousSubmodule σ R 0).repr.trans
+  (Stacks.MvPolynomial.basisHomogeneousSubmodule σ R 0).repr.trans
     (Finsupp.uniqueLinearEquiv R R (⟨0, by simp⟩ : {m : σ →₀ ℕ | m.degree = 0}))
 
 end MvPolynomial
@@ -297,7 +297,7 @@ The last two fields are supplied from the first four by
 `projectivePlane_exists_homogeneous_eq_idealOfClosedSubscheme`; they are recorded as fields
 because "let `I(Z) = (F)` for `F` of degree `d`" is a hypothesis of [Stacks, Tag 0BYD] rather
 than something its statement quantifies over. -/
-structure PlaneCurveData (k : Type u) [Field k] where
+structure _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData (k : Type u) [Field k] where
   /-- The closed subscheme. -/
   Z : Scheme.{u}
   /-- Its closed immersion into the projective plane over `k`. -/
@@ -311,7 +311,7 @@ structure PlaneCurveData (k : Type u) [Field k] where
   `topologicalKrullDim_eq_one_of_forall_mem_irreducibleComponents`. -/
   [nonempty : Nonempty Z]
   /-- `Z` has no embedded points; equivalently, `Z` is Cohen--Macaulay. -/
-  hasNoEmbeddedPoints : HasNoEmbeddedPoints Z
+  hasNoEmbeddedPoints : Stacks.AlgebraicGeometry.HasNoEmbeddedPoints Z
   /-- `Z` is equidimensional of dimension one. -/
   equidimensional : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = 1
   /-- The degree of the equation of `Z`. -/
@@ -321,39 +321,39 @@ structure PlaneCurveData (k : Type u) [Field k] where
   /-- The equation is homogeneous of degree `deg`. -/
   isHomogeneous : F ∈ MvPolynomial.homogeneousSubmodule (Fin 3) k deg
   /-- The equation generates the homogeneous ideal of `Z`. -/
-  span_eq : idealOfClosedSubscheme (polyGrading k 2) i = Ideal.span {F}
+  span_eq : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme (polyGrading k 2) i = Ideal.span {F}
 
 /-- **The data of [Stacks, Tag 0BYB] is available for every closed subscheme of the projective
 plane satisfying its hypotheses.** -/
-def planeCurveData (k : Type u) [Field k] {Z : Scheme.{u}} [Nonempty Z]
+def _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.planeCurveData (k : Type u) [Field k] {Z : Scheme.{u}} [Nonempty Z]
     (i : Z ⟶ AlgebraicGeometry.Proj (polyGrading k 2)) [IsClosedImmersion i]
-    (hno : HasNoEmbeddedPoints Z)
+    (hno : Stacks.AlgebraicGeometry.HasNoEmbeddedPoints Z)
     (hdim : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = 1) :
-    PlaneCurveData k :=
-  have h := projectivePlane_exists_homogeneous_eq_idealOfClosedSubscheme k i hno hdim
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData k :=
+  have h := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projectivePlane_exists_homogeneous_eq_idealOfClosedSubscheme k i hno hdim
   { Z := Z, i := i, hasNoEmbeddedPoints := hno, equidimensional := hdim
     deg := h.choose, F := h.choose_spec.choose
     isHomogeneous := h.choose_spec.choose_spec.1
     span_eq := h.choose_spec.choose_spec.2 }
 
 /-- The structure morphism of the closed subscheme of the projective plane over `k`. -/
-def PlaneCurveData.toSpec {k : Type u} [Field k] (C : PlaneCurveData k) :
+def _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData.toSpec {k : Type u} [Field k] (C : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData k) :
     C.Z ⟶ Spec (CommRingCat.of k) :=
   C.i ≫ projToSpecCoeff k 2
 
 /-- **The dimension of a plane curve is one.** Its irreducible components all have dimension
 one and it is nonempty, which are the two halves of the hypothesis "equidimensional of
 dimension one" of [Stacks, Tag 0BYB]. -/
-theorem PlaneCurveData.topologicalKrullDim_eq_one {k : Type u} [Field k] (C : PlaneCurveData k) :
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData.topologicalKrullDim_eq_one {k : Type u} [Field k] (C : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData k) :
     topologicalKrullDim C.Z = 1 :=
   have := C.nonempty
-  topologicalKrullDim_eq_one_of_forall_mem_irreducibleComponents C.equidimensional
+  Stacks.topologicalKrullDim_eq_one_of_forall_mem_irreducibleComponents C.equidimensional
 
 /-- **The equation of a plane curve is nonzero.** Were `F` zero, the homogeneous ideal of `Z`
 would be zero, so `Z` would be the whole plane, which has dimension two rather than one. -/
-theorem PlaneCurveData.F_ne_zero {k : Type u} [Field k] (C : PlaneCurveData k) : C.F ≠ 0 :=
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData.F_ne_zero {k : Type u} [Field k] (C : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData k) : C.F ≠ 0 :=
   have := C.isClosedImmersion
-  projectivePlane_ne_zero_of_topologicalKrullDim_eq_one k C.i
+  Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projectivePlane_ne_zero_of_topologicalKrullDim_eq_one k C.i
     C.topologicalKrullDim_eq_one C.span_eq
 
 /-- **The degree recorded by the data of a plane curve is the degree of its equation.** The
@@ -361,7 +361,7 @@ equation is homogeneous of degree `deg` and nonzero (`PlaneCurveData.F_ne_zero`)
 degree is `deg`. This is what makes the `deg` field of the structure the `d = deg(F)` of
 [Stacks, Tag 0BYD]: the field is constrained only by the homogeneity of `F`, and this says that
 constraint pins it down. -/
-theorem PlaneCurveData.deg_eq_totalDegree {k : Type u} [Field k] (C : PlaneCurveData k) :
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData.deg_eq_totalDegree {k : Type u} [Field k] (C : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData k) :
     C.deg = C.F.totalDegree :=
   (((MvPolynomial.mem_homogeneousSubmodule _ _).1 C.isHomogeneous).totalDegree C.F_ne_zero).symm
 
@@ -370,11 +370,11 @@ degree zero is a constant, and the equation is nonzero, so it would be a unit an
 the whole of `k[T₀, T₁, T₂]`; but the homogeneous ideal of a nonempty closed subscheme is proper
 (`projectiveSpace_idealOfClosedSubscheme_ne_top`). This is why the two outer terms of the
 degree-zero window of the long exact sequence vanish, and so is what makes `H⁰(Z, 𝒪_Z) = k`. -/
-theorem PlaneCurveData.deg_pos {k : Type u} [Field k] (C : PlaneCurveData k) : 0 < C.deg := by
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData.deg_pos {k : Type u} [Field k] (C : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData k) : 0 < C.deg := by
   have := C.isClosedImmersion
   have := C.nonempty
   rcases Nat.eq_zero_or_pos C.deg with h0 | h
-  · refine absurd ?_ (projectiveSpace_idealOfClosedSubscheme_ne_top k 3 C.i)
+  · refine absurd ?_ (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projectiveSpace_idealOfClosedSubscheme_ne_top k 3 C.i)
     have hC := MvPolynomial.totalDegree_eq_zero_iff_eq_C.1 (C.deg_eq_totalDegree.symm.trans h0)
     rw [C.span_eq, Ideal.span_singleton_eq_top, hC]
     refine IsUnit.map MvPolynomial.C.toMonoidHom (isUnit_iff_ne_zero.2 fun hc => ?_)
@@ -393,12 +393,12 @@ sequence. Since `d > 0` by `PlaneCurveData.deg_pos`, the two terms `H⁰(𝐏²_
 `Stacks.ProjectiveSpace.Cohomology.nonempty_structureSheafCohomologyIsoTwistCohomologyZero`. Its
 source is `k` because the degree-zero homogeneous polynomials are the constants. -/
 @[stacks 0BYD "global functions", sga "7 XXII 6.2" "(6.2.5), special case"]
-def planeCurveGlobalSectionsEquiv {k : Type u} [Field k] (C : PlaneCurveData k) :
-    structureSheafCohomology C.toSpec 0 ≃ₗ[k] k :=
+def _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.planeCurveGlobalSectionsEquiv {k : Type u} [Field k] (C : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData k) :
+    Stacks.AlgebraicGeometry.structureSheafCohomology C.toSpec 0 ≃ₗ[k] k :=
   have := C.isClosedImmersion
   (nonempty_structureSheafCohomologyIsoTwistCohomologyZero k 2 0 C.deg C.i
         ⟨C.F, C.isHomogeneous⟩ C.F_ne_zero
-        (projectiveSpace_ker_eq_zeroScheme_of_idealOfClosedSubscheme_eq_span k 3 C.i
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projectiveSpace_ker_eq_zeroScheme_of_idealOfClosedSubscheme_eq_span k 3 C.i
           ⟨C.F, C.isHomogeneous⟩ C.span_eq)
         (isZero_twistCohomology_plane_zero k C.deg_pos)
         (isZero_twistCohomology_plane_one k (-(C.deg : ℤ)))).some.toLinearEquiv.trans
@@ -418,24 +418,24 @@ to `F`; `F` is nonzero because `Z` is equidimensional of dimension one. What rem
 dimension of the right-hand side, which by [Stacks, Tag 01XT] is free on the degree-`-d` Laurent
 monomials with every exponent negative, and those number `(d - 1)(d - 2)/2`. -/
 @[stacks 0BYD "the genus formula"]
-theorem genus_planeCurve {k : Type u} [Field k] (C : PlaneCurveData k) :
-    genus C.toSpec = (C.deg - 1) * (C.deg - 2) / 2 := by
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.genus_planeCurve {k : Type u} [Field k] (C : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData k) :
+    Stacks.AlgebraicGeometry.genus C.toSpec = (C.deg - 1) * (C.deg - 2) / 2 := by
   have := C.isClosedImmersion
   have key := finrank_structureSheafCohomology_eq_finrank_twistCohomology_neg k 2 1 C.deg C.i
       ⟨C.F, C.isHomogeneous⟩ C.F_ne_zero
-      (projectiveSpace_ker_eq_zeroScheme_of_idealOfClosedSubscheme_eq_span k 3 C.i
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projectiveSpace_ker_eq_zeroScheme_of_idealOfClosedSubscheme_eq_span k 3 C.i
         ⟨C.F, C.isHomogeneous⟩ C.span_eq)
       (isZero_twistCohomology_plane_one k 0) (isZero_twistCohomology k 2 0 2 (by norm_num))
-  rw [genus_eq_finrank_structureSheafCohomology,
+  rw [Stacks.AlgebraicGeometry.genus_eq_finrank_structureSheafCohomology,
     show C.toSpec = C.i ≫ projToSpecCoeff k 2 from rfl, key]
   exact finrank_twistCohomology_plane_top k C.deg
 
 /-- **The genus formula at the degree of the equation.** The genus of a plane curve `Z ⊆ 𝐏²_k`
 cut out by `F` is `(deg(F) - 1)(deg(F) - 2)/2`, where `deg(F)` is `MvPolynomial.totalDegree F`. -/
 @[stacks 0BYD "the genus formula, stated at the total degree of the equation"]
-theorem genus_planeCurve_totalDegree {k : Type u} [Field k] (C : PlaneCurveData k) :
-    genus C.toSpec = (C.F.totalDegree - 1) * (C.F.totalDegree - 2) / 2 := by
-  rw [genus_planeCurve, C.deg_eq_totalDegree]
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.genus_planeCurve_totalDegree {k : Type u} [Field k] (C : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData k) :
+    Stacks.AlgebraicGeometry.genus C.toSpec = (C.F.totalDegree - 1) * (C.F.totalDegree - 2) / 2 := by
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.genus_planeCurve, C.deg_eq_totalDegree]
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 

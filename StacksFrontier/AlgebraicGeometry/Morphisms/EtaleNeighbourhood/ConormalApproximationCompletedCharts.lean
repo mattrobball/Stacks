@@ -128,8 +128,8 @@ end SpecStalkChart
 
 section CompletedComparison
 
-variable {S T Y : Scheme.{u}} (p : Y ⟶ T) [LocallyOfFiniteType p] [IsNoetherian T]
-  [IsNoetherian S] (s : S) (t : T) {T₀ : T.Opens} (hT₀ : IsAffineOpen T₀) (ht : t ∈ T₀)
+variable {S T Y : Scheme.{u}} (p : Y ⟶ T) [LocallyOfFiniteType p] [AlgebraicGeometry.IsNoetherian T]
+  [AlgebraicGeometry.IsNoetherian S] (s : S) (t : T) {T₀ : T.Opens} (hT₀ : IsAffineOpen T₀) (ht : t ∈ T₀)
   (σ σ' : T.presheaf.stalk t →+* completedStalk S s)
 
 include hT₀ ht in
@@ -193,8 +193,8 @@ end CompletedComparison
 
 section Bound
 
-variable {S T Y : Scheme.{u}} (p : Y ⟶ T) [LocallyOfFiniteType p] [IsNoetherian T]
-  [IsNoetherian S] (s : S) (t : T) {T₀ : T.Opens} (hT₀ : IsAffineOpen T₀) (ht : t ∈ T₀)
+variable {S T Y : Scheme.{u}} (p : Y ⟶ T) [LocallyOfFiniteType p] [AlgebraicGeometry.IsNoetherian T]
+  [AlgebraicGeometry.IsNoetherian S] (s : S) (t : T) {T₀ : T.Opens} (hT₀ : IsAffineOpen T₀) (ht : t ∈ T₀)
   (sigma : T.presheaf.stalk t →+* completedStalk S s)
 
 /-- **The congruence of `Stacks.ConormalApproximation.HasConormalBoundAlongExtension` implies
@@ -224,7 +224,7 @@ is a statement about rings and one chart, and it is what the affine core
 there, however, with a finite type extension and an Artin-Rees bound depending on the chart,
 whereas here one extension and one bound must serve them all. -/
 theorem hasConormalBoundAlongExtension_of_chartGradedAlgEquiv
-    {T₁ : Scheme.{u}} (g : T₁ ⟶ T) (t₁ : T₁) (hgt : g t₁ = t) [IsNoetherian T₁]
+    {T₁ : Scheme.{u}} (g : T₁ ⟶ T) (t₁ : T₁) (hgt : g t₁ = t) [AlgebraicGeometry.IsNoetherian T₁]
     [LocallyOfFiniteType g] [QuasiCompact g]
     (tau : T₁.presheaf.stalk t₁ →+* completedStalk S s) (htau : IsLocalHom tau)
     (hfact : sigma = tau.comp (pointedStalkMap g hgt))

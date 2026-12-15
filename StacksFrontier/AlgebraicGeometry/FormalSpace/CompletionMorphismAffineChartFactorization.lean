@@ -37,17 +37,19 @@ into an affine open `O` of `S`, on which the restriction of `ŵ` to `P_{/T}` fac
 * [Stacks Project, Tag 0GI3](https://stacks.math.columbia.edu/tag/0GI3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -88,11 +90,11 @@ theorem exists_completionSubfunctor_lift_of_isClosedImmersion
     {X W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {P W₀ : BigFppfOver B S hS}
     (π : yoneda.obj W₀ ⟶ W)
     (hπ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf π)
     (q : yoneda.obj P ⟶ X) (T : Set (points B S hS X))
     (ŵ : (completionSubfunctor B S hS X T).toFunctor ⟶ W ⋙ uliftFunctor.{u + 1})
-    {E : Scheme.{u}} (k : E ⟶ (BigFppfOver.toScheme B S hS).obj P)
+    {E : AlgebraicGeometry.Scheme.{u}} (k : E ⟶ (BigFppfOver.toScheme B S hS).obj P)
     [AlgebraicGeometry.IsClosedImmersion k]
     (l : E ⟶ (BigFppfOver.toScheme B S hS).obj W₀)
     (hlS : l ≫ B.inclusion.map W₀.hom = k ≫ B.inclusion.map P.hom)
@@ -125,7 +127,7 @@ theorem exists_completionSubfunctor_lift_of_isClosedImmersion
     let j := pullback.fst (Tf.map y) k
     have hsurj : Function.Surjective j.base := fun x => by
       change x ∈ Set.range (pullback.fst (Tf.map y) k)
-      rw [Scheme.Pullback.range_fst]
+      rw [AlgebraicGeometry.Scheme.Pullback.range_fst]
       exact hk Zo y s.property ⟨x, rfl⟩
     let Zo₀ : BigFppfOver B S hS := BigFppfOver.mk B S hS (B.contains_of_mono j Zo.left.property)
       (j ≫ B.inclusion.map Zo.hom)
@@ -204,15 +206,15 @@ theorem exists_affine_chart_completion_factorization
     {X W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS W)
     {T : Set (points B S hS X)} (hT : IsClosed T)
     (ŵ : (completionSubfunctor B S hS X T).toFunctor ⟶ W ⋙ uliftFunctor.{u + 1})
-    {Va : BigFppfOver B S hS} [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Va)]
+    {Va : BigFppfOver B S hS} [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Va)]
     (p : yoneda.obj Va ⟶ X) (v : points B S hS (yoneda.obj Va))
     (hv : pointsMap B S hS _ p v ∈ T) :
-    ∃ (P : BigFppfOver B S hS) (r : P ⟶ Va), Etale ((BigFppfOver.toScheme B S hS).map r) ∧
+    ∃ (P : BigFppfOver B S hS) (r : P ⟶ Va), AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map r) ∧
       pointsToScheme B S hS Va v ∈ Set.range ((BigFppfOver.toScheme B S hS).map r).base ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj P) ∧
-      IsNoetherian ((BigFppfOver.toScheme B S hS).obj P) ∧
-      ∃ (W₀ : BigFppfOver B S hS) (O : S.Opens), IsAffineOpen O ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj W₀) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P) ∧
+      AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj P) ∧
+      ∃ (W₀ : BigFppfOver B S hS) (O : S.Opens), AlgebraicGeometry.IsAffineOpen O ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W₀) ∧
         Set.range (B.inclusion.map P.hom).base ⊆ (O : Set S) ∧
         Set.range (B.inclusion.map W₀.hom).base ⊆ (O : Set S) ∧
         ∃ (π : yoneda.obj W₀ ⟶ W)
@@ -230,29 +232,29 @@ theorem exists_affine_chart_completion_factorization
   let x₀ : Tf.obj Va := pointsToScheme B S hS Va v
   have hx₀ : x₀ ∈ TV := ⟨v, hv, rfl⟩
   let sV : Tf.obj Va ⟶ S := B.inclusion.map Va.hom
-  obtain ⟨O, hO, hsO, -⟩ := exists_isAffineOpen_mem_and_subset (x := sV.base x₀)
+  obtain ⟨O, hO, hsO, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := sV.base x₀)
     (U := ⊤) trivial
-  obtain ⟨V₀, hV₀, hx₀V₀, hV₀O⟩ := exists_isAffineOpen_mem_and_subset (x := x₀)
+  obtain ⟨V₀, hV₀, hx₀V₀, hV₀O⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := x₀)
     (U := sV ⁻¹ᵁ O) hsO
-  have : IsAffine V₀ := hV₀
+  have : AlgebraicGeometry.IsAffine V₀ := hV₀
   have hV₀C : B.Contains V₀ := B.contains_of_mono V₀.ι Va.left.property
   let Ws : Set V₀ := V₀.ι.base ⁻¹' TV
   have hWs : IsClosed Ws := hTV.preimage V₀.ι.continuous
-  let i : (Scheme.IdealSheafData.vanishingIdeal
+  let i : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨Ws, hWs⟩ : TopologicalSpace.Closeds V₀)).subscheme ⟶ V₀ :=
-    (Scheme.IdealSheafData.vanishingIdeal (⟨Ws, hWs⟩ : TopologicalSpace.Closeds V₀)).subschemeι
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨Ws, hWs⟩ : TopologicalSpace.Closeds V₀)).subschemeι
   have hirange : Set.range i.base = Ws := by
-    change Set.range (Scheme.IdealSheafData.vanishingIdeal
+    change Set.range (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨Ws, hWs⟩ : TopologicalSpace.Closeds V₀)).subschemeι.base = Ws
-    rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   have : AlgebraicGeometry.IsClosedImmersion i := by
-    change AlgebraicGeometry.IsClosedImmersion (Scheme.IdealSheafData.vanishingIdeal
+    change AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨Ws, hWs⟩ : TopologicalSpace.Closeds V₀)).subschemeι
     infer_instance
-  have : IsAffine (Scheme.IdealSheafData.vanishingIdeal
-      (⟨Ws, hWs⟩ : TopologicalSpace.Closeds V₀)).subscheme := isAffine_of_isAffineHom i
-  have hZC : B.Contains (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+      (⟨Ws, hWs⟩ : TopologicalSpace.Closeds V₀)).subscheme := AlgebraicGeometry.isAffine_of_isAffineHom i
+  have hZC : B.Contains (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨Ws, hWs⟩ : TopologicalSpace.Closeds V₀)).subscheme :=
     B.contains_of_mono (i ≫ V₀.ι) Va.left.property
   let Zs : BigFppfOver B S hS := BigFppfOver.mk B S hS hZC ((i ≫ V₀.ι) ≫ sV)
@@ -273,8 +275,8 @@ theorem exists_affine_chart_completion_factorization
   let snd : Pa ⟶ Zs := hrep.snd a
   obtain ⟨fst, hfst⟩ := yoneda.map_surjective (hrep.fst a)
   have hw : yoneda.map fst ≫ σ = yoneda.map snd ≫ a := by rw [hfst]; exact hrep.w a
-  have hsndet : Etale (Tf.map snd) := hσe.property_snd a
-  have hsndsurj : Surjective (Tf.map snd) := hσs.property_snd a
+  have hsndet : AlgebraicGeometry.Etale (Tf.map snd) := hσe.property_snd a
+  have hsndsurj : AlgebraicGeometry.Surjective (Tf.map snd) := hσs.property_snd a
   have hx₀' : (⟨x₀, hx₀V₀⟩ : V₀) ∈ Ws := hx₀
   obtain ⟨z₀, hz₀⟩ : (⟨x₀, hx₀V₀⟩ : V₀) ∈ Set.range i.base := hirange.superset hx₀'
   obtain ⟨pa, hpa⟩ := hsndsurj.surj z₀
@@ -285,29 +287,29 @@ theorem exists_affine_chart_completion_factorization
     change sV.base (V₀.ι.base (i.base ((Tf.map snd).base pa))) ∈ O
     rw [hpa, hz₀]
     exact hsO
-  obtain ⟨W₀', hW₀', hw₀W₀, hW₀O⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨W₀', hW₀', hw₀W₀, hW₀O⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (x := (Tf.map fst).base pa) (U := sW ⁻¹ᵁ O) hw₀O
-  have : IsAffine W₀' := hW₀'
+  have : AlgebraicGeometry.IsAffine W₀' := hW₀'
   have hW₀C : B.Contains W₀' := B.contains_of_mono W₀'.ι Wa.left.property
   let W₀ : BigFppfOver B S hS := BigFppfOver.mk B S hS hW₀C (W₀'.ι ≫ sW)
   let ιW : W₀ ⟶ Wa := Over.homMk (ObjectProperty.homMk W₀'.ι)
     (by apply ObjectProperty.hom_ext; rfl)
   let π : yoneda.obj W₀ ⟶ W := yoneda.map ιW ≫ σ
   have hπ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf π := by
     have h1 := presheaf_yoneda_map B S hS (@AlgebraicGeometry.Etale.{u}) ιW
-      (by change Etale W₀'.ι; infer_instance)
+      (by change AlgebraicGeometry.Etale W₀'.ι; infer_instance)
     exact MorphismProperty.comp_mem _ _ _ h1 hσe
-  obtain ⟨P₁, hP₁, hpaP₁, hP₁W⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨P₁, hP₁, hpaP₁, hP₁W⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (x := pa) (U := Tf.map fst ⁻¹ᵁ W₀') hw₀W₀
-  have : IsAffine P₁ := hP₁
-  let sndZ : Tf.obj Pa ⟶ (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.IsAffine P₁ := hP₁
+  let sndZ : Tf.obj Pa ⟶ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨Ws, hWs⟩ : TopologicalSpace.Closeds V₀)).subscheme := Tf.map snd
-  have : Etale sndZ := hsndet
-  let ρ : (P₁ : Scheme.{u}) ⟶ (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.Etale sndZ := hsndet
+  let ρ : (P₁ : AlgebraicGeometry.Scheme.{u}) ⟶ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨Ws, hWs⟩ : TopologicalSpace.Closeds V₀)).subscheme := P₁.ι ≫ sndZ
-  have : Etale ρ := by change Etale (P₁.ι ≫ sndZ); infer_instance
+  have : AlgebraicGeometry.Etale ρ := by change AlgebraicGeometry.Etale (P₁.ι ≫ sndZ); infer_instance
   obtain ⟨X₁, g, hX₁aff, hget, e, he⟩ := Stacks.Etale.exists_etale_lift_of_isClosedImmersion i ρ
   have hρ : e.inv ≫ P₁.ι ≫ sndZ = pullback.fst i g := e.inv_comp_eq.2 he.symm
   have hX₁C : B.Contains X₁ := size_lt_cutoff_of_isAffine_of_locallyOfFiniteType .fppf B g hV₀C
@@ -320,8 +322,8 @@ theorem exists_affine_chart_completion_factorization
   have hsndS : sndZ ≫ (i ≫ V₀.ι) ≫ sV = B.inclusion.map Pa.hom := hover snd
   have hfstS : Tf.map fst ≫ sW = B.inclusion.map Pa.hom := hover fst
   have hres : (Tf.map fst).resLE W₀' P₁ hP₁W ≫ W₀'.ι = P₁.ι ≫ Tf.map fst :=
-    Scheme.Hom.resLE_comp_ι _ _
-  let l : pullback i g ⟶ (W₀' : Scheme.{u}) := e.inv ≫ (Tf.map fst).resLE W₀' P₁ hP₁W
+    AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
+  let l : pullback i g ⟶ (W₀' : AlgebraicGeometry.Scheme.{u}) := e.inv ≫ (Tf.map fst).resLE W₀' P₁ hP₁W
   have hlS' : l ≫ W₀'.ι ≫ sW = pullback.snd i g ≫ (g ≫ V₀.ι) ≫ sV := by
     rw [Category.assoc, reassoc_of% hres, hfstS, ← hsndS, reassoc_of% hρ, hstruct]
   have himg : ∀ (Zo : BigFppfOver B S hS) (y : Zo ⟶ P),
@@ -339,7 +341,7 @@ theorem exists_affine_chart_completion_factorization
     have hy' := (hasImageIn_yoneda_iff_range_subset B S hS p T (y ≫ r)).1 (himg Zo y hy)
     rintro _ ⟨x, rfl⟩
     change (Tf.map y).base x ∈ Set.range (pullback.snd i g)
-    rw [Scheme.Pullback.range_snd]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_snd]
     change g.base ((Tf.map y).base x) ∈ Set.range i.base
     rw [hirange]
     exact hy' ⟨x, rfl⟩
@@ -397,7 +399,7 @@ theorem exists_affine_chart_completion_factorization
     (inferInstance : AlgebraicGeometry.IsClosedImmersion (pullback.snd i g))
   obtain ⟨ŵ₀, hŵ₀⟩ := exists_completionSubfunctor_lift_of_isClosedImmersion B S hS π hπ
     (yoneda.map r ≫ p) T ŵ k l hlS' hk hl
-  refine ⟨P, r, (inferInstance : Etale (g ≫ V₀.ι)),
+  refine ⟨P, r, (inferInstance : AlgebraicGeometry.Etale (g ≫ V₀.ι)),
     ⟨(pullback.snd i g).base (e.hom.base ⟨pa, hpaP₁⟩), ?_⟩, hX₁aff, ?_, W₀, O, hO, hW₀', ?_, ?_,
     π, ŵ₀, hŵ₀⟩
   · have hkey : e.hom ≫ pullback.snd i g ≫ (g ≫ V₀.ι) = (P₁.ι ≫ sndZ) ≫ i ≫ V₀.ι := by
@@ -410,8 +412,8 @@ theorem exists_affine_chart_completion_factorization
         have hpa' : sndZ.base pa = z₀ := hpa
         rw [hpa', hz₀]
         rfl
-  · have : IsLocallyNoetherian X₁ := LocallyOfFiniteType.isLocallyNoetherian g
-    change IsNoetherian X₁
+  · have : AlgebraicGeometry.IsLocallyNoetherian X₁ := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+    change AlgebraicGeometry.IsNoetherian X₁
     exact { }
   · rintro _ ⟨x, rfl⟩
     exact hV₀O (g.base x).property
@@ -423,3 +425,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -108,6 +108,7 @@ statements below are hypothetical in a second, separate way; see the module docu
 * [Stacks Project, Tag 07JE](https://stacks.math.columbia.edu/tag/07JE)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -117,8 +118,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite
+open scoped _root_.TensorProduct
 
 universe u uI
 
@@ -137,7 +138,7 @@ end Crystalline
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
-open Crystalline AlgebraicGeometry
+open Crystalline _root_.AlgebraicGeometry
 
 variable {S : GlobalCrystallineSituation.{u}}
 
@@ -295,3 +296,4 @@ theorem equivalence07JH_iff (R : Reduction07JG S A D g Omega d p dx hp)
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

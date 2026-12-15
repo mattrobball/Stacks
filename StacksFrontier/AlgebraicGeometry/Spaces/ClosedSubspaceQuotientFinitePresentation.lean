@@ -123,22 +123,22 @@ locally is exactness of `𝓘 ⟶ 𝒪 ⟶ 𝒪/𝓘` on sections, available bec
 followed by the generation hypothesis. -/
 theorem hasFiniteGlobalPresentation_over_cokernel_of_mono_unit
     {M : _root_.SheafOfModules.{w} R} (φ : M ⟶ _root_.SheafOfModules.unit R) [Mono φ] (V : C)
-    (h : (M.over V).HasFiniteGlobalGenerators) :
-    ((cokernel φ).over V).HasFiniteGlobalPresentation := by
+    (h : (SheafOfModules.HasFiniteGlobalGenerators (M.over V))) :
+    (HasFiniteGlobalPresentation ((cokernel φ).over V)) := by
   obtain ⟨n, g, hgen⟩ := exists_generates_of_hasFiniteGlobalGenerators_over M V h
   have hsurj (U : Cᵒᵖ) : Function.Surjective ((Abelian.factorThruImage φ).val.app U) :=
     surjective_factorThruImage_val_app_of_mono φ U
   have hexact (U : Cᵒᵖ) :
       Function.Exact (φ.val.app U) ((cokernel.π φ).val.app U) :=
-    _root_.SheafOfModules.exact_val_app_cokernel_π φ U (hsurj U)
+    exact_val_app_cokernel_π φ U (hsurj U)
   have hzero : φ ≫ cokernel.π φ = 0 := cokernel.condition φ
   -- acting on `1` by a ring element `a` gives the section `a`
   have smul_unitOf_one {U : Cᵒᵖ} (a : R.obj.obj U) :
       (a • unitOf (1 : R.obj.obj U) : (_root_.SheafOfModules.unit R).val.obj U) = unitOf a := by
-    rw [_root_.SheafOfModules.unit_smul]
+    rw [Root.SheafOfModules.unit_smul]
     exact congrArg unitOf (mul_one _)
   -- the generator of the quotient over `V` and the relations coming from the generators of `𝓘`
-  refine _root_.SheafOfModules.hasFiniteGlobalPresentation_over_of_generates (cokernel φ) V
+  refine hasFiniteGlobalPresentation_over_of_generates (cokernel φ) V
     (n := 1) (p := n)
     (fun _ ↦ (cokernel.π φ).val.app (op V) (unitOf (1 : R.obj.obj (op V))))
     (fun k _ ↦ unitVal (φ.val.app (op V) (g k))) ?_ ?_ ?_
@@ -187,7 +187,7 @@ global presentation of
 `Stacks.SheafOfModules.hasFiniteGlobalPresentation_over_cokernel_of_mono_unit`. -/
 theorem isFinitePresentationOnSite_cokernel_of_mono_unit
     {M : _root_.SheafOfModules.{w} R} (φ : M ⟶ _root_.SheafOfModules.unit R) [Mono φ]
-    (h : M.IsFiniteTypeOnSite) : (cokernel φ).IsFinitePresentationOnSite where
+    (h : (IsFiniteTypeOnSite M)) : (IsFinitePresentationOnSite (cokernel φ)) where
   locally_hasFiniteGlobalPresentation U := by
     obtain ⟨I, V, f, hcover, hgg⟩ := h.locally_finitelyGenerated U
     exact ⟨I, V, f, hcover,
@@ -197,8 +197,8 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
 
 /-- **The quotient of `𝒪_X` by the defining ideal sheaf of a closed subspace is of finite
 presentation as soon as that ideal sheaf is of finite type.**
@@ -206,14 +206,14 @@ presentation as soon as that ideal sheaf is of finite type.**
 The inclusion of the defining ideal sheaf is a monomorphism, by the short exact sequence it sits
 in, so this is
 `Stacks.SheafOfModules.isFinitePresentationOnSite_cokernel_of_mono_unit`. -/
-theorem isFinitePresentationOnSite_cokernel_definingIdealSheaf
-    (hft : SheafOfModules.IsFiniteTypeOnSite
-      (definingIdealSheaf B S hS X Z).toSheafOfModules) :
-    (cokernel (definingIdealSheaf B S hS X Z).ι).IsFinitePresentationOnSite := by
-  have hmono : Mono (definingIdealSheaf B S hS X Z).ι :=
-    (definingIdealShortComplex_shortExact B S hS X Z).mono_f
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFinitePresentationOnSite_cokernel_definingIdealSheaf
+    (hft : Stacks.SheafOfModules.IsFiniteTypeOnSite
+      (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules) :
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite (cokernel (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).ι)) := by
+  have hmono : Mono (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).ι :=
+    (Stacks.AlgebraicGeometry.Space.definingIdealShortComplex_shortExact B S hS X Z).mono_f
   exact Stacks.SheafOfModules.isFinitePresentationOnSite_cokernel_of_mono_unit
-    (definingIdealSheaf B S hS X Z).ι hft
+    (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).ι hft
 
 /-- **The direct image of the structure sheaf of a closed subspace is an `𝒪_X`-module of finite
 presentation as soon as the defining ideal sheaf is of finite type.**  For a closed subspace
@@ -227,13 +227,13 @@ Together with Stacks 084Q — finite presentation of the closed immersion `i` is
 finite-presentation entry of the dictionary of Stacks 0D00 between a family classified by the
 Hilbert functor and the quotient of the structure sheaf it determines. -/
 @[ega "IV 8.6.1" "partial"]
-theorem isFinitePresentationOnSite_pushforwardStructureSheaf
-    (hft : SheafOfModules.IsFiniteTypeOnSite
-      (definingIdealSheaf B S hS X Z).toSheafOfModules) :
-    (pushforwardStructureSheaf B S hS X Z).IsFinitePresentationOnSite :=
-  SheafOfModules.IsFinitePresentationOnSite.of_iso
-    (conormalAlgebraDegreeZeroIso B S hS X Z)
-    (isFinitePresentationOnSite_cokernel_definingIdealSheaf B S hS X Z hft)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFinitePresentationOnSite_pushforwardStructureSheaf
+    (hft : Stacks.SheafOfModules.IsFiniteTypeOnSite
+      (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules) :
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite (Stacks.AlgebraicGeometry.Space.pushforwardStructureSheaf B S hS X Z)) :=
+  Stacks.SheafOfModules.IsFinitePresentationOnSite.of_iso
+    (Stacks.AlgebraicGeometry.Space.conormalAlgebraDegreeZeroIso B S hS X Z)
+    (Stacks.AlgebraicGeometry.Space.isFinitePresentationOnSite_cokernel_definingIdealSheaf B S hS X Z hft)
 
 /-- **The finite-presentation entry of the dictionary of Stacks 0D00, forward direction.**  Let
 `p : X ⟶ T` be a morphism of algebraic spaces over `S` of finite presentation and let
@@ -259,29 +259,29 @@ of finite type, which is Modules on Sites, Lemma 18.24.2 — that is, Stacks 082
 `Stacks.SheafOfModules.SliceFinite.isFiniteType_kernel_of_epi`.  Applied to the short exact
 sequence of Stacks 09RP in degree zero it is
 `AlgebraicGeometry.Space.isFiniteTypeOnSite_definingIdealSheaf_of_isFinitePresentationOnSite`. -/
-theorem isFinitePresentationOnSite_pushforwardStructureSheaf_of_isFinitePresentation
-    {T : AlgebraicSpaces B S hS} (p : X ⟶ T) (hp : IsFinitePresentation B S hS p.hom)
-    (hchart : ∀ (V : BigFppfOver B S hS) (b : yoneda.obj V ⟶ X.obj),
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFinitePresentationOnSite_pushforwardStructureSheaf_of_isFinitePresentation
+    {T : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (p : X ⟶ T) (hp : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B S hS p.hom)
+    (hchart : ∀ (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (b : yoneda.obj V ⟶ X.obj),
       (MorphismProperty.inverseImage
         (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)).presheaf b →
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf b →
       (MorphismProperty.inverseImage
         (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)).presheaf b →
-      (SheafOfModules.IsFiniteTypeOnSite
-          (kernelIdealSheaf B S hS (subspaceInclusion B S hS X Z)).toSheafOfModules ↔
-        ∀ A : ((BigFppfOver.toScheme B S hS).obj V).affineOpens,
-          (((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd b)).ker.ideal A).FG))
-    (hZT : IsFinitePresentation B S hS ((subspaceInclusion B S hS X Z).hom ≫ p.hom)) :
-    (pushforwardStructureSheaf B S hS X Z).IsFinitePresentationOnSite := by
-  have hi : IsFinitePresentation B S hS (subspaceInclusion B S hS X Z).hom :=
-    isFinitePresentation_of_comp_of_isClosedImmersion B S hS Z.property.1 X.property T.property
-      (subspaceInclusion B S hS X Z).hom p.hom Z.property.2
-      (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hp.1) hZT
-  refine isFinitePresentationOnSite_pushforwardStructureSheaf B S hS X Z ?_
-  rw [← kernelIdealSheaf_eq_definingIdealSheaf B S hS X Z]
-  exact (isFinitePresentation_iff_isFiniteTypeOnSite_kernelIdealSheaf_of_chart B S hS
-    (subspaceInclusion B S hS X Z) Z.property.2 hchart).mp hi
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf b →
+      (Stacks.SheafOfModules.IsFiniteTypeOnSite
+          (Stacks.AlgebraicGeometry.Space.kernelIdealSheaf B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).toSheafOfModules ↔
+        ∀ A : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V).affineOpens,
+          (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd b)).ker.ideal A).FG))
+    (hZT : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B S hS ((Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z).hom ≫ p.hom)) :
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite (Stacks.AlgebraicGeometry.Space.pushforwardStructureSheaf B S hS X Z)) := by
+  have hi : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z).hom :=
+    Stacks.AlgebraicGeometry.Space.isFinitePresentation_of_comp_of_isClosedImmersion B S hS Z.property.1 X.property T.property
+      (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z).hom p.hom Z.property.2
+      (Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hp.1) hZT
+  refine Stacks.AlgebraicGeometry.Space.isFinitePresentationOnSite_pushforwardStructureSheaf B S hS X Z ?_
+  rw [← Stacks.AlgebraicGeometry.Space.kernelIdealSheaf_eq_definingIdealSheaf B S hS X Z]
+  exact (Stacks.AlgebraicGeometry.Space.isFinitePresentation_iff_isFiniteTypeOnSite_kernelIdealSheaf_of_chart B S hS
+    (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) Z.property.2 hchart).mp hi
 
 end AlgebraicGeometry.Space
 

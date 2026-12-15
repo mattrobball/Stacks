@@ -161,9 +161,9 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.RingedSite
 
-attribute [local instance] additiveOverMap
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.additiveOverMap
 
-variable {X : RingedSite.{u, u, u}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   {K M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
 
 /-- **The terms of a restricted complex, in two steps.** The degree-`p` term of `K|_W` is the
@@ -173,19 +173,19 @@ This is `Stacks.SheafOfModules.overFunctor_eq_comp_overMap` read at one object, 
 only form in which this file uses the identification of the two restrictions on objects: every
 later step transports along the `CategoryTheory.eqToHom` of *this* proof instead of asking the
 unifier to redo the identification. -/
-theorem restrictComplex_X_overMap {V W : X.C} (g : W ⟶ V) (p : ℤ) :
-    (restrictComplex X K W).X p =
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.restrictComplex_X_overMap {V W : X.C} (g : W ⟶ V) (p : ℤ) :
+    (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X K W).X p =
       (SheafOfModules.overMap.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g).obj
-        ((restrictComplex X K V).X p) :=
+        ((Stacks.AlgebraicGeometry.RingedSite.restrictComplex X K V).X p) :=
   Functor.congr_obj (Stacks.SheafOfModules.overFunctor_eq_comp_overMap
     (R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) g) (K.X p)
 
 /-- **The differential of a restricted complex, in two steps.** The differential of `K|_W` is the
 restriction along `g : W ⟶ V` of the differential of `K|_V`. -/
-theorem restrictComplex_d_overMap {V W : X.C} (g : W ⟶ V) (i j : ℤ) :
-    (restrictComplex X K W).d i j =
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.restrictComplex_d_overMap {V W : X.C} (g : W ⟶ V) (i j : ℤ) :
+    (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X K W).d i j =
       (SheafOfModules.overMap.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g).map
-        ((restrictComplex X K V).d i j) :=
+        ((Stacks.AlgebraicGeometry.RingedSite.restrictComplex X K V).d i j) :=
   Stacks.SheafOfModules.overFunctor_map_overMap g (K.d i j)
 
 /-- **The differential of a restricted complex, with the identification of the two restrictions
@@ -195,12 +195,12 @@ spellings of the terms of the complex written out as a `CategoryTheory.eqToHom`,
 sides of the equation are composites of morphisms whose sources and targets are spelled
 *identically*.  That is what makes it usable in a proof that also has to compare the additive
 structures of the two spellings; see the implementation notes. -/
-theorem restrictComplex_d_eqToHom {V W : X.C} (g : W ⟶ V) (i j : ℤ) :
-    (restrictComplex X K W).d i j =
-      eqToHom (restrictComplex_X_overMap g i) ≫
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.restrictComplex_d_eqToHom {V W : X.C} (g : W ⟶ V) (i j : ℤ) :
+    (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X K W).d i j =
+      eqToHom (Stacks.AlgebraicGeometry.RingedSite.restrictComplex_X_overMap g i) ≫
         (SheafOfModules.overMap.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g).map
-          ((restrictComplex X K V).d i j) ≫
-          eqToHom (restrictComplex_X_overMap g j).symm :=
+          ((Stacks.AlgebraicGeometry.RingedSite.restrictComplex X K V).d i j) ≫
+          eqToHom (Stacks.AlgebraicGeometry.RingedSite.restrictComplex_X_overMap g j).symm :=
   Functor.congr_hom (Stacks.SheafOfModules.overFunctor_eq_comp_overMap
     (R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) g) (K.d i j)
 
@@ -213,17 +213,17 @@ components along `g : W ⟶ V`.
 This is the restriction map of the rule `V ↦ Hom^•(K|_V, M|_V)` of [Stacks, Tag 0A8Y].  It is
 spelled componentwise rather than as `CochainComplex.HomComplex.Cochain.map` along
 `SheafOfModules.overMap`; see the implementation notes for why. -/
-def cochainRestrict {V W : X.C} (g : W ⟶ V) {n : ℤ}
-    (z : Cochain (restrictComplex X K V) (restrictComplex X M V) n) :
-    Cochain (restrictComplex X K W) (restrictComplex X M W) n :=
+def _root_.Stacks.AlgebraicGeometry.RingedSite.cochainRestrict {V W : X.C} (g : W ⟶ V) {n : ℤ}
+    (z : Cochain (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X K V) (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X M V) n) :
+    Cochain (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X K W) (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X M W) n :=
   Cochain.mk fun p q hpq =>
     (SheafOfModules.overMap.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g).map (z.v p q hpq)
 
 /-- The components of a restricted cochain are the restrictions of its components. -/
 @[simp]
-theorem cochainRestrict_v {V W : X.C} (g : W ⟶ V) {n : ℤ}
-    (z : Cochain (restrictComplex X K V) (restrictComplex X M V) n) (p q : ℤ) (hpq : p + n = q) :
-    (cochainRestrict g z).v p q hpq =
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.cochainRestrict_v {V W : X.C} (g : W ⟶ V) {n : ℤ}
+    (z : Cochain (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X K V) (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X M V) n) (p q : ℤ) (hpq : p + n = q) :
+    (Stacks.AlgebraicGeometry.RingedSite.cochainRestrict g z).v p q hpq =
       (SheafOfModules.overMap.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g).map
         (z.v p q hpq) :=
   rfl
@@ -241,33 +241,33 @@ identify the two additive structures, which it does not do within the heartbeat 
 both sides are composites whose sources and targets are spelled identically, and the whole
 identification has been paid for once, in
 `AlgebraicGeometry.RingedSite.restrictComplex_X_overMap`. -/
-theorem cochainRestrict_v_eqToHom {V W : X.C} (g : W ⟶ V) {n : ℤ}
-    (z : Cochain (restrictComplex X K V) (restrictComplex X M V) n) (p q : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.cochainRestrict_v_eqToHom {V W : X.C} (g : W ⟶ V) {n : ℤ}
+    (z : Cochain (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X K V) (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X M V) n) (p q : ℤ)
     (hpq : p + n = q) :
-    (cochainRestrict g z).v p q hpq =
-      eqToHom (restrictComplex_X_overMap g p) ≫
+    (Stacks.AlgebraicGeometry.RingedSite.cochainRestrict g z).v p q hpq =
+      eqToHom (Stacks.AlgebraicGeometry.RingedSite.restrictComplex_X_overMap g p) ≫
         (SheafOfModules.overMap.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g).map
           (z.v p q hpq) ≫
-          eqToHom (restrictComplex_X_overMap (K := M) g q).symm :=
-  (conj_eqToHom_iff_heq _ _ (restrictComplex_X_overMap g p)
-    (restrictComplex_X_overMap (K := M) g q)).mpr HEq.rfl
+          eqToHom (Stacks.AlgebraicGeometry.RingedSite.restrictComplex_X_overMap (K := M) g q).symm :=
+  (conj_eqToHom_iff_heq _ _ (Stacks.AlgebraicGeometry.RingedSite.restrictComplex_X_overMap g p)
+    (Stacks.AlgebraicGeometry.RingedSite.restrictComplex_X_overMap (K := M) g q)).mpr HEq.rfl
 
 /-- Restriction carries the zero cochain to the zero cochain. -/
 @[simp]
-theorem cochainRestrict_zero {V W : X.C} (g : W ⟶ V) (n : ℤ) :
-    cochainRestrict (K := K) (M := M) g (0 : Cochain _ _ n) = 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.cochainRestrict_zero {V W : X.C} (g : W ⟶ V) (n : ℤ) :
+    Stacks.AlgebraicGeometry.RingedSite.cochainRestrict (K := K) (M := M) g (0 : Cochain _ _ n) = 0 := by
   apply Cochain.ext
   intro p q hpq
-  rw [cochainRestrict_v, Cochain.zero_v, Cochain.zero_v, Functor.map_zero]
+  rw [Stacks.AlgebraicGeometry.RingedSite.cochainRestrict_v, Cochain.zero_v, Cochain.zero_v, Functor.map_zero]
   rfl
 
 /-- **Restriction of cochains is additive.** -/
-theorem cochainRestrict_add {V W : X.C} (g : W ⟶ V) {n : ℤ}
-    (z z' : Cochain (restrictComplex X K V) (restrictComplex X M V) n) :
-    cochainRestrict g (z + z') = cochainRestrict g z + cochainRestrict g z' := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.cochainRestrict_add {V W : X.C} (g : W ⟶ V) {n : ℤ}
+    (z z' : Cochain (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X K V) (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X M V) n) :
+    Stacks.AlgebraicGeometry.RingedSite.cochainRestrict g (z + z') = Stacks.AlgebraicGeometry.RingedSite.cochainRestrict g z + Stacks.AlgebraicGeometry.RingedSite.cochainRestrict g z' := by
   apply Cochain.ext
   intro p q hpq
-  simp only [cochainRestrict_v_eqToHom, Cochain.add_v, Functor.map_add, Preadditive.add_comp,
+  simp only [Stacks.AlgebraicGeometry.RingedSite.cochainRestrict_v_eqToHom, Cochain.add_v, Functor.map_add, Preadditive.add_comp,
     Preadditive.comp_add]
 
 /-- **Restriction of cochains commutes with the differential of the Hom complex.** Together with
@@ -277,19 +277,19 @@ morphism of cochain complexes of abelian groups `Hom^•(K|_V, M|_V) ⟶ Hom^•
 is what turns the equality of cochains of
 `AlgebraicGeometry.RingedSite.SheafHomComplex.sectionsEquiv_restrictSection` into a square that
 can be read on `homologyMap`. -/
-theorem delta_cochainRestrict {V W : X.C} (g : W ⟶ V) (n m : ℤ)
-    (z : Cochain (restrictComplex X K V) (restrictComplex X M V) n) :
-    δ n m (cochainRestrict g z) = cochainRestrict g (δ n m z) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.delta_cochainRestrict {V W : X.C} (g : W ⟶ V) (n m : ℤ)
+    (z : Cochain (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X K V) (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X M V) n) :
+    δ n m (Stacks.AlgebraicGeometry.RingedSite.cochainRestrict g z) = Stacks.AlgebraicGeometry.RingedSite.cochainRestrict g (δ n m z) := by
   by_cases h : n + 1 = m
   · apply Cochain.ext
     intro p q hpq
-    have hL := δ_v n m h (cochainRestrict g z) p q hpq _ _ rfl rfl
+    have hL := δ_v n m h (Stacks.AlgebraicGeometry.RingedSite.cochainRestrict g z) p q hpq _ _ rfl rfl
     have hR := δ_v n m h z p q hpq _ _ rfl rfl
-    simp only [hL, hR, cochainRestrict_v_eqToHom, restrictComplex_d_eqToHom g, Functor.map_add,
+    simp only [hL, hR, Stacks.AlgebraicGeometry.RingedSite.cochainRestrict_v_eqToHom, Stacks.AlgebraicGeometry.RingedSite.restrictComplex_d_eqToHom g, Functor.map_add,
       Functor.map_comp, Functor.map_units_smul, Preadditive.add_comp, Preadditive.comp_add,
       Linear.units_smul_comp, Linear.comp_units_smul, Category.assoc, eqToHom_trans_assoc,
       eqToHom_refl, Category.id_comp]
-  · simp only [δ_shape _ _ h, cochainRestrict_zero]
+  · simp only [δ_shape _ _ h, Stacks.AlgebraicGeometry.RingedSite.cochainRestrict_zero]
 
 /-- **Restriction of cochains, as a morphism of Hom complexes.** Over an arrow `g : W ⟶ V` of
 the site, restriction of cochains is a morphism of cochain complexes of abelian groups
@@ -299,19 +299,19 @@ the site, restriction of cochains is a morphism of cochain complexes of abelian 
 
 This is the form in which the naturality in the object of the site of [Stacks, Tag 0A94] can be
 read on `HomologicalComplex.homologyMap`. -/
-def homComplexRestrict {V W : X.C} (g : W ⟶ V) :
-    CochainComplex.HomComplex (restrictComplex X K V) (restrictComplex X M V) ⟶
-      CochainComplex.HomComplex (restrictComplex X K W) (restrictComplex X M W) where
-  f n := AddCommGrpCat.ofHom (AddMonoidHom.mk' (cochainRestrict g) (cochainRestrict_add g))
+def _root_.Stacks.AlgebraicGeometry.RingedSite.homComplexRestrict {V W : X.C} (g : W ⟶ V) :
+    CochainComplex.HomComplex (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X K V) (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X M V) ⟶
+      CochainComplex.HomComplex (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X K W) (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X M W) where
+  f n := AddCommGrpCat.ofHom (AddMonoidHom.mk' (Stacks.AlgebraicGeometry.RingedSite.cochainRestrict g) (Stacks.AlgebraicGeometry.RingedSite.cochainRestrict_add g))
   comm' i j _ := by
     ext z
-    exact delta_cochainRestrict g i j z
+    exact Stacks.AlgebraicGeometry.RingedSite.delta_cochainRestrict g i j z
 
 /-- The degreewise description of `AlgebraicGeometry.RingedSite.homComplexRestrict`. -/
 @[simp]
-theorem homComplexRestrict_f_apply {V W : X.C} (g : W ⟶ V) (n : ℤ)
-    (z : Cochain (restrictComplex X K V) (restrictComplex X M V) n) :
-    (homComplexRestrict (K := K) (M := M) g).f n z = cochainRestrict g z :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homComplexRestrict_f_apply {V W : X.C} (g : W ⟶ V) (n : ℤ)
+    (z : Cochain (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X K V) (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X M V) n) :
+    (Stacks.AlgebraicGeometry.RingedSite.homComplexRestrict (K := K) (M := M) g).f n z = Stacks.AlgebraicGeometry.RingedSite.cochainRestrict g z :=
   rfl
 
 /-! ### The local description is compatible with restriction -/
@@ -325,12 +325,12 @@ section over `V`.
 
 This is the field `AlgebraicGeometry.RingedSite.SheafHomComplex.restrict_natural`, read as an
 equality of cochains instead of pointwise on local sections of `K`. -/
-theorem sectionsEquiv_restrictSection (H : SheafHomComplex X K M) {V W : X.C} (g : W ⟶ V)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.SheafHomComplex.sectionsEquiv_restrictSection (H : Stacks.AlgebraicGeometry.RingedSite.SheafHomComplex X K M) {V W : X.C} (g : W ⟶ V)
     (n : ℤ) (s : (H.obj.X n).val.obj (op V)) :
-    H.sectionsEquiv W n (restrictSection X g s) = cochainRestrict g (H.sectionsEquiv V n s) := by
+    H.sectionsEquiv W n (Stacks.AlgebraicGeometry.RingedSite.restrictSection X g s) = Stacks.AlgebraicGeometry.RingedSite.cochainRestrict g (H.sectionsEquiv V n s) := by
   apply Cochain.ext
   intro p q hpq
-  rw [cochainRestrict_v]
+  rw [Stacks.AlgebraicGeometry.RingedSite.cochainRestrict_v]
   ext ⟨T⟩ x
   exact H.sectionsEquiv_restrict g n p q hpq s T.hom x
 

@@ -96,71 +96,71 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- A presentation element of degree `n` is *below `k`* when every word in its support has all
 its letters of level strictly below `k`. -/
-def IsPresBelow (k : I) {n : ℤ} {U : Cᵒᵖ} (a : algSections Osharp 𝒮 n U) : Prop :=
+def _root_.Stacks.SheafOfModules.IsPresBelow (k : I) {n : ℤ} {U : Cᵒᵖ} (a : SheafOfModules.algSections Osharp 𝒮 n U) : Prop :=
   ∀ w ∈ a.support, WordBelow k w.val
 
 variable {𝒮}
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- A presentation element is below `k` if and only if it is supported on the words below `k`. -/
-theorem isPresBelow_iff_mem_supported (k : I) {n : ℤ} {U : Cᵒᵖ} (a : algSections Osharp 𝒮 n U) :
-    IsPresBelow 𝒮 k a ↔
-      a ∈ Finsupp.supported (secRing Osharp U) (secRing Osharp U)
+theorem _root_.Stacks.SheafOfModules.isPresBelow_iff_mem_supported (k : I) {n : ℤ} {U : Cᵒᵖ} (a : SheafOfModules.algSections Osharp 𝒮 n U) :
+    SheafOfModules.IsPresBelow 𝒮 k a ↔
+      a ∈ Finsupp.supported (SheafOfModules.secRing Osharp U) (SheafOfModules.secRing Osharp U)
         {w : WordIdx 𝒮 n U | WordBelow k w.val} := by
   rw [Finsupp.mem_supported]
   exact ⟨fun h w hw => h w hw, fun h w hw => h hw⟩
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- The zero presentation element is below every level. -/
-theorem IsPresBelow.zero (k : I) {n : ℤ} {U : Cᵒᵖ} :
-    IsPresBelow 𝒮 k (0 : algSections Osharp 𝒮 n U) := by
+theorem _root_.Stacks.SheafOfModules.IsPresBelow.zero (k : I) {n : ℤ} {U : Cᵒᵖ} :
+    SheafOfModules.IsPresBelow 𝒮 k (0 : SheafOfModules.algSections Osharp 𝒮 n U) := by
   intro w hw
   simp at hw
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- A sum of presentation elements below `k` is below `k`. -/
-theorem IsPresBelow.add {k : I} {n : ℤ} {U : Cᵒᵖ} {a b : algSections Osharp 𝒮 n U}
-    (ha : IsPresBelow 𝒮 k a) (hb : IsPresBelow 𝒮 k b) : IsPresBelow 𝒮 k (a + b) := by
-  rw [isPresBelow_iff_mem_supported] at ha hb ⊢
+theorem _root_.Stacks.SheafOfModules.IsPresBelow.add {k : I} {n : ℤ} {U : Cᵒᵖ} {a b : SheafOfModules.algSections Osharp 𝒮 n U}
+    (ha : SheafOfModules.IsPresBelow 𝒮 k a) (hb : SheafOfModules.IsPresBelow 𝒮 k b) : SheafOfModules.IsPresBelow 𝒮 k (a + b) := by
+  rw [SheafOfModules.isPresBelow_iff_mem_supported] at ha hb ⊢
   exact Submodule.add_mem _ ha hb
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- A scalar multiple of a presentation element below `k` is below `k`. -/
-theorem IsPresBelow.smul {k : I} {n : ℤ} {U : Cᵒᵖ} (r : secRing Osharp U)
-    {a : algSections Osharp 𝒮 n U} (ha : IsPresBelow 𝒮 k a) : IsPresBelow 𝒮 k (r • a) := by
-  rw [isPresBelow_iff_mem_supported] at ha ⊢
+theorem _root_.Stacks.SheafOfModules.IsPresBelow.smul {k : I} {n : ℤ} {U : Cᵒᵖ} (r : SheafOfModules.secRing Osharp U)
+    {a : SheafOfModules.algSections Osharp 𝒮 n U} (ha : SheafOfModules.IsPresBelow 𝒮 k a) : SheafOfModules.IsPresBelow 𝒮 k (r • a) := by
+  rw [SheafOfModules.isPresBelow_iff_mem_supported] at ha ⊢
   exact Submodule.smul_mem _ r ha
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- The presentation element `r • w` on a single word `w` below `k` is below `k`. -/
-theorem isPresBelow_algOf {k : I} {n : ℤ} {U : Cᵒᵖ} (w : WordIdx 𝒮 n U)
-    (hw : WordBelow k w.val) (r : secRing Osharp U) :
-    IsPresBelow 𝒮 k (algOf (Osharp := Osharp) 𝒮 n w r) := by
+theorem _root_.Stacks.SheafOfModules.isPresBelow_algOf {k : I} {n : ℤ} {U : Cᵒᵖ} (w : WordIdx 𝒮 n U)
+    (hw : WordBelow k w.val) (r : SheafOfModules.secRing Osharp U) :
+    SheafOfModules.IsPresBelow 𝒮 k (SheafOfModules.algOf (Osharp := Osharp) 𝒮 n w r) := by
   classical
   intro w' hw'
-  rw [algOf, Finsupp.mem_support_iff, Finsupp.single_apply] at hw'
+  rw [SheafOfModules.algOf, Finsupp.mem_support_iff, Finsupp.single_apply] at hw'
   by_cases h : w = w'
   · exact h ▸ hw
   · exact absurd (ite_eq_right h) hw'
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- The restriction along `f` of a presentation element below `k` is below `k`. -/
-theorem IsPresBelow.algRestrict {k : I} {n : ℤ} {U V : Cᵒᵖ} (f : U ⟶ V)
-    {a : algSections Osharp 𝒮 n U} (ha : IsPresBelow 𝒮 k a) :
-    IsPresBelow 𝒮 k (SheafOfModules.algRestrict 𝒮 n f a) := by
+theorem _root_.Stacks.SheafOfModules.IsPresBelow.algRestrict {k : I} {n : ℤ} {U V : Cᵒᵖ} (f : U ⟶ V)
+    {a : SheafOfModules.algSections Osharp 𝒮 n U} (ha : SheafOfModules.IsPresBelow 𝒮 k a) :
+    SheafOfModules.IsPresBelow 𝒮 k (SheafOfModules.algRestrict 𝒮 n f a) := by
   classical
-  have key : ∀ b : algSections Osharp 𝒮 n U, IsPresBelow 𝒮 k b →
-      IsPresBelow 𝒮 k (SheafOfModules.algRestrict 𝒮 n f b) := by
+  have key : ∀ b : SheafOfModules.algSections Osharp 𝒮 n U, SheafOfModules.IsPresBelow 𝒮 k b →
+      SheafOfModules.IsPresBelow 𝒮 k (SheafOfModules.algRestrict 𝒮 n f b) := by
     intro b
     induction b using Finsupp.induction with
-    | zero => intro _; rw [map_zero]; exact IsPresBelow.zero k
+    | zero => intro _; rw [map_zero]; exact SheafOfModules.IsPresBelow.zero k
     | single_add w r b hw hr ih =>
       intro hb
       have hw' : WordBelow k w.val := hb w (by
         rw [Finsupp.mem_support_iff, Finsupp.add_apply, Finsupp.single_eq_same,
           Finsupp.notMem_support_iff.mp hw, add_zero]
         exact hr)
-      have hb' : IsPresBelow 𝒮 k b := by
+      have hb' : SheafOfModules.IsPresBelow 𝒮 k b := by
         intro w' hw''
         refine hb w' ?_
         rw [Finsupp.mem_support_iff, Finsupp.add_apply, Finsupp.single_apply]
@@ -168,86 +168,86 @@ theorem IsPresBelow.algRestrict {k : I} {n : ℤ} {U V : Cᵒᵖ} (f : U ⟶ V)
         rw [ite_eq_right hne, zero_add]
         exact Finsupp.mem_support_iff.mp hw''
       rw [map_add]
-      refine IsPresBelow.add ?_ (ih hb')
-      change IsPresBelow 𝒮 k (SheafOfModules.algRestrict 𝒮 n f (algOf 𝒮 n w r))
-      rw [algRestrict_algOf]
-      exact isPresBelow_algOf _ ((wordBelow_wordMap k f w.val).2 hw') _
+      refine SheafOfModules.IsPresBelow.add ?_ (ih hb')
+      change SheafOfModules.IsPresBelow 𝒮 k (SheafOfModules.algRestrict 𝒮 n f (SheafOfModules.algOf 𝒮 n w r))
+      rw [SheafOfModules.algRestrict_algOf]
+      exact SheafOfModules.isPresBelow_algOf _ ((wordBelow_wordMap k f w.val).2 hw') _
   exact key a ha
 
 variable (𝒮) in
 /-- A local section `z` of the degree-`n` piece of `O⟨S⟩` is *locally below `k`* when, locally
 on the site, it is the image of a presentation element all of whose words have their letters of
 level strictly below `k`: `z` is a local section of `O⟨⨿_{j < k} S_j⟩` inside `O⟨⨿ⱼ Sⱼ⟩`. -/
-def IsLocallyBelow (k : I) {n : ℤ} {U : Cᵒᵖ}
-    (z : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U) : Prop :=
+def _root_.Stacks.SheafOfModules.IsLocallyBelow (k : I) {n : ℤ} {U : Cᵒᵖ}
+    (z : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U) : Prop :=
   ∃ S : Sieve U.unop, S ∈ J U.unop ∧ ∀ ⦃V : C⦄ (f : V ⟶ U.unop), S f →
-    ∃ a : algSections Osharp 𝒮 n (op V), IsPresBelow 𝒮 k a ∧
-      (algToSheaf 𝒮 n).app (op V) a = Stacks.sectionRestrict (algPiece 𝒮 n).val f.op z
+    ∃ a : SheafOfModules.algSections Osharp 𝒮 n (op V), SheafOfModules.IsPresBelow 𝒮 k a ∧
+      (SheafOfModules.algToSheaf 𝒮 n).app (op V) a = Stacks.sectionRestrict (SheafOfModules.algPiece 𝒮 n).val f.op z
 
 /-- **The image of a presentation element below `k` is locally below `k`.** -/
-theorem isLocallyBelow_algToSheaf {k : I} {n : ℤ} {U : Cᵒᵖ} {a : algSections Osharp 𝒮 n U}
-    (ha : IsPresBelow 𝒮 k a) : IsLocallyBelow 𝒮 k ((algToSheaf 𝒮 n).app U a) := by
+theorem _root_.Stacks.SheafOfModules.isLocallyBelow_algToSheaf {k : I} {n : ℤ} {U : Cᵒᵖ} {a : SheafOfModules.algSections Osharp 𝒮 n U}
+    (ha : SheafOfModules.IsPresBelow 𝒮 k a) : SheafOfModules.IsLocallyBelow 𝒮 k ((SheafOfModules.algToSheaf 𝒮 n).app U a) := by
   refine ⟨⊤, J.top_mem _, fun V f _ => ⟨SheafOfModules.algRestrict 𝒮 n f.op a,
     ha.algRestrict f.op, ?_⟩⟩
-  exact (algToSheaf_naturality 𝒮 n f.op a).symm
+  exact (SheafOfModules.algToSheaf_naturality 𝒮 n f.op a).symm
 
 /-- A local section which is the image of a presentation element below `k` is locally below
 `k`. -/
-theorem isLocallyBelow_of_eq_algToSheaf {k : I} {n : ℤ} {U : Cᵒᵖ}
-    {z : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U} {a : algSections Osharp 𝒮 n U}
-    (ha : IsPresBelow 𝒮 k a) (hz : (algToSheaf 𝒮 n).app U a = z) : IsLocallyBelow 𝒮 k z :=
-  hz ▸ isLocallyBelow_algToSheaf ha
+theorem _root_.Stacks.SheafOfModules.isLocallyBelow_of_eq_algToSheaf {k : I} {n : ℤ} {U : Cᵒᵖ}
+    {z : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U} {a : SheafOfModules.algSections Osharp 𝒮 n U}
+    (ha : SheafOfModules.IsPresBelow 𝒮 k a) (hz : (SheafOfModules.algToSheaf 𝒮 n).app U a = z) : SheafOfModules.IsLocallyBelow 𝒮 k z :=
+  hz ▸ SheafOfModules.isLocallyBelow_algToSheaf ha
 
 namespace IsLocallyBelow
 
 /-- The zero section is locally below every level. -/
-theorem zero (k : I) {n : ℤ} {U : Cᵒᵖ} :
-    IsLocallyBelow 𝒮 k (0 : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U) :=
-  isLocallyBelow_of_eq_algToSheaf (IsPresBelow.zero k) (map_zero _)
+theorem _root_.Stacks.SheafOfModules.IsLocallyBelow.zero (k : I) {n : ℤ} {U : Cᵒᵖ} :
+    SheafOfModules.IsLocallyBelow 𝒮 k (0 : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U) :=
+  SheafOfModules.isLocallyBelow_of_eq_algToSheaf (SheafOfModules.IsPresBelow.zero k) (map_zero _)
 
 /-- A sum of sections locally below `k` is locally below `k`. -/
-theorem add {k : I} {n : ℤ} {U : Cᵒᵖ} {z z' : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U}
-    (hz : IsLocallyBelow 𝒮 k z) (hz' : IsLocallyBelow 𝒮 k z') :
-    IsLocallyBelow 𝒮 k (z + z') := by
+theorem _root_.Stacks.SheafOfModules.IsLocallyBelow.add {k : I} {n : ℤ} {U : Cᵒᵖ} {z z' : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U}
+    (hz : SheafOfModules.IsLocallyBelow 𝒮 k z) (hz' : SheafOfModules.IsLocallyBelow 𝒮 k z') :
+    SheafOfModules.IsLocallyBelow 𝒮 k (z + z') := by
   obtain ⟨S, hS, h⟩ := hz
   obtain ⟨S', hS', h'⟩ := hz'
   refine ⟨S ⊓ S', J.intersection_covering hS hS', fun V f hf => ?_⟩
   obtain ⟨a, ha, hfa⟩ := h f hf.1
   obtain ⟨a', ha', hfa'⟩ := h' f hf.2
   refine ⟨a + a', ha.add ha', ?_⟩
-  refine (map_add (algToSheafAdd 𝒮 n (op V)) a a').trans ?_
-  rw [algToSheafAdd_apply, algToSheafAdd_apply, hfa, hfa']
+  refine (map_add (SheafOfModules.algToSheafAdd 𝒮 n (op V)) a a').trans ?_
+  rw [SheafOfModules.algToSheafAdd_apply, SheafOfModules.algToSheafAdd_apply, hfa, hfa']
   exact (map_add _ z z').symm
 
 /-- A multiple of a section locally below `k` by a section of `O` is locally below `k`. -/
-theorem smul {k : I} {n : ℤ} {U : Cᵒᵖ} (r : secRing Osharp U)
-    {z : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : IsLocallyBelow 𝒮 k z) :
-    IsLocallyBelow 𝒮 k (r • z) := by
+theorem _root_.Stacks.SheafOfModules.IsLocallyBelow.smul {k : I} {n : ℤ} {U : Cᵒᵖ} (r : SheafOfModules.secRing Osharp U)
+    {z : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : SheafOfModules.IsLocallyBelow 𝒮 k z) :
+    SheafOfModules.IsLocallyBelow 𝒮 k (r • z) := by
   obtain ⟨S, hS, h⟩ := hz
   refine ⟨S, hS, fun V f hf => ?_⟩
   obtain ⟨a, ha, hfa⟩ := h f hf
-  refine ⟨(toRingCat J Osharp).obj.map f.op r • a, ha.smul _, ?_⟩
-  refine (((algToSheaf 𝒮 n).app (op V)).hom.map_smul _ a).trans ?_
-  refine (congrArg (fun y => (toRingCat J Osharp).obj.map f.op r • y) hfa).trans ?_
-  exact (Stacks.sectionRestrict_smul (algPiece (Osharp := Osharp) 𝒮 n).val f.op r z).symm
+  refine ⟨(CategoryTheory.Sheaf.toRingCat J Osharp).obj.map f.op r • a, ha.smul _, ?_⟩
+  refine (((SheafOfModules.algToSheaf 𝒮 n).app (op V)).hom.map_smul _ a).trans ?_
+  refine (congrArg (fun y => (CategoryTheory.Sheaf.toRingCat J Osharp).obj.map f.op r • y) hfa).trans ?_
+  exact (Stacks.sectionRestrict_smul (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val f.op r z).symm
 
 /-- An integer multiple of a section locally below `k` is locally below `k`. -/
-theorem zsmul {k : I} {n : ℤ} {U : Cᵒᵖ} (m : ℤ)
-    {z : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : IsLocallyBelow 𝒮 k z) :
-    IsLocallyBelow 𝒮 k (m • z) := by
-  rw [← Int.cast_smul_eq_zsmul (secRing Osharp U)]
+theorem _root_.Stacks.SheafOfModules.IsLocallyBelow.zsmul {k : I} {n : ℤ} {U : Cᵒᵖ} (m : ℤ)
+    {z : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : SheafOfModules.IsLocallyBelow 𝒮 k z) :
+    SheafOfModules.IsLocallyBelow 𝒮 k (m • z) := by
+  rw [← Int.cast_smul_eq_zsmul (SheafOfModules.secRing Osharp U)]
   exact hz.smul _
 
 /-- The negative of a section locally below `k` is locally below `k`. -/
-theorem neg {k : I} {n : ℤ} {U : Cᵒᵖ}
-    {z : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : IsLocallyBelow 𝒮 k z) :
-    IsLocallyBelow 𝒮 k (-z) := by
+theorem _root_.Stacks.SheafOfModules.IsLocallyBelow.neg {k : I} {n : ℤ} {U : Cᵒᵖ}
+    {z : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : SheafOfModules.IsLocallyBelow 𝒮 k z) :
+    SheafOfModules.IsLocallyBelow 𝒮 k (-z) := by
   simpa using hz.zsmul (-1)
 
 /-- The restriction along `g` of a section locally below `k` is locally below `k`. -/
-theorem restrict {k : I} {n : ℤ} {U W : Cᵒᵖ} (g : U ⟶ W)
-    {z : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : IsLocallyBelow 𝒮 k z) :
-    IsLocallyBelow 𝒮 k (Stacks.sectionRestrict (algPiece 𝒮 n).val g z) := by
+theorem _root_.Stacks.SheafOfModules.IsLocallyBelow.restrict {k : I} {n : ℤ} {U W : Cᵒᵖ} (g : U ⟶ W)
+    {z : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : SheafOfModules.IsLocallyBelow 𝒮 k z) :
+    SheafOfModules.IsLocallyBelow 𝒮 k (Stacks.sectionRestrict (SheafOfModules.algPiece 𝒮 n).val g z) := by
   obtain ⟨S, hS, h⟩ := hz
   refine ⟨S.pullback g.unop, J.pullback_stable g.unop hS, fun V f hf => ?_⟩
   obtain ⟨a, ha, hfa⟩ := h (f ≫ g.unop) hf
@@ -260,8 +260,8 @@ variable (𝒮) in
 is locally below the level of `x`: the differential of a generator of level `k` is a local
 section of the subalgebra generated by the letters of level strictly below `k`. This is the
 source's condition that `δₖ : Sₖ ⟶ A_{k-1} = O⟨S₀ ⨿ ⋯ ⨿ S_{k-1}⟩`. -/
-def DerivationDatum.IsTriangular (δ : DerivationDatum (Osharp := Osharp) 𝒮) : Prop :=
-  ∀ (U : Cᵒᵖ) (x : Letter 𝒮 U), IsLocallyBelow 𝒮 x.1 (δ.app U x)
+def _root_.Stacks.SheafOfModules.DerivationDatum.IsTriangular (δ : SheafOfModules.DerivationDatum (Osharp := Osharp) 𝒮) : Prop :=
+  ∀ (U : Cᵒᵖ) (x : Letter 𝒮 U), SheafOfModules.IsLocallyBelow 𝒮 x.1 (δ.app U x)
 
 end SheafOfModules
 

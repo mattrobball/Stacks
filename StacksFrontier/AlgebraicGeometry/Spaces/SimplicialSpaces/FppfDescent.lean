@@ -46,14 +46,16 @@ morphisms under base change and composition.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Pseudofunctor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Pseudofunctor
 open CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Effective descent of spaces-étale sheaves along fppf coverings**: along every morphism of
 algebraic spaces over `S` which is surjective, flat and locally of finite presentation, sheaves on
@@ -194,14 +196,14 @@ theorem descentSquareApp_comm_of_pullHom_eq {S' X : C} {f : X ⟶ S'} (sq : Chos
     {M N : F.obj (.mk (op S'))}
     (h : (F.map f.op.toLoc).toFunctor.obj M ⟶ (F.map f.op.toLoc).toFunctor.obj N)
     (H : pullHom h sq.p₁ sq.p sq.p sq.hp₁ sq.hp₁ = pullHom h sq.p₂ sq.p sq.p sq.hp₂ sq.hp₂) :
-    (F.map sq.p₁.op.toLoc).toFunctor.map h ≫ descentSquareApp sq N =
-      descentSquareApp sq M ≫ (F.map sq.p₂.op.toLoc).toFunctor.map h := by
-  have H' := congrArg (fun t => (descentPullbackIso₁ sq).inv.toNatTrans.app M ≫ t ≫
-    (descentPullbackIso₂ sq).hom.toNatTrans.app N) H
-  dsimp only [pullHom, descentPullbackIso₁, descentPullbackIso₂] at H'
+    (F.map sq.p₁.op.toLoc).toFunctor.map h ≫ CategoryTheory.Pseudofunctor.descentSquareApp sq N =
+      CategoryTheory.Pseudofunctor.descentSquareApp sq M ≫ (F.map sq.p₂.op.toLoc).toFunctor.map h := by
+  have H' := congrArg (fun t => (CategoryTheory.Pseudofunctor.descentPullbackIso₁ sq).inv.toNatTrans.app M ≫ t ≫
+    (CategoryTheory.Pseudofunctor.descentPullbackIso₂ sq).hom.toNatTrans.app N) H
+  dsimp only [pullHom, CategoryTheory.Pseudofunctor.descentPullbackIso₁, CategoryTheory.Pseudofunctor.descentPullbackIso₂] at H'
   simp only [Category.assoc, Cat.Hom.inv_hom_id_toNatTrans_app_assoc,
     Cat.Hom.inv_hom_id_toNatTrans_app] at H'
-  simp only [descentSquareApp, descentPullbackIso₁, descentPullbackIso₂, Category.assoc]
+  simp only [CategoryTheory.Pseudofunctor.descentSquareApp, CategoryTheory.Pseudofunctor.descentPullbackIso₁, CategoryTheory.Pseudofunctor.descentPullbackIso₂, Category.assoc]
   exact H'.trans (congrArg (_ ≫ _ ≫ ·) (Category.comp_id _))
 
 /-- A morphism over `P` whose inverse image along `e` is the transport of `α` pulls back along `e`
@@ -257,8 +259,8 @@ theorem exists_map_eq {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
     {M N : spacesEtaleSheafCat B S hS Y}
     (h : (spacesEtaleInverseImage B S hS f).obj M ⟶ (spacesEtaleInverseImage B S hS f).obj N)
     (hcomm : ((spacesEtalePseudofunctor B S hS).map sq.p₁.op.toLoc).toFunctor.map h ≫
-        descentSquareApp (F := spacesEtalePseudofunctor B S hS) sq N =
-      descentSquareApp (F := spacesEtalePseudofunctor B S hS) sq M ≫
+        CategoryTheory.Pseudofunctor.descentSquareApp (F := spacesEtalePseudofunctor B S hS) sq N =
+      CategoryTheory.Pseudofunctor.descentSquareApp (F := spacesEtalePseudofunctor B S hS) sq M ≫
         ((spacesEtalePseudofunctor B S hS).map sq.p₂.op.toLoc).toFunctor.map h) :
     ∃ u : M ⟶ N, (spacesEtaleInverseImage B S hS f).map u = h := by
   have := hdesc.isEquivalence hf
@@ -266,7 +268,7 @@ theorem exists_map_eq {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
       DescentData.ofObj N :=
     { hom := fun _ => h
       comm := fun _ q _ _ f₁ f₂ hf₁ hf₂ =>
-        descentComparison_comm_of_comm (F := spacesEtalePseudofunctor B S hS) (M := M) (N := N)
+        CategoryTheory.Pseudofunctor.descentComparison_comm_of_comm (F := spacesEtalePseudofunctor B S hS) (M := M) (N := N)
           sq h hcomm q f₁ f₂ hf₁ hf₂ }
   obtain ⟨u, hu⟩ := ((spacesEtalePseudofunctor B S hS).toDescentData
     (fun _ : Unit => f)).map_surjective φ
@@ -286,3 +288,4 @@ theorem exists_iso {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
 end EffectiveFppfDescent
 
 end AlgebraicGeometry.Space
+end Stacks

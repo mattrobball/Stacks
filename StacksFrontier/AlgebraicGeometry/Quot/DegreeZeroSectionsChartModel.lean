@@ -34,6 +34,7 @@ local part of the proof of Stacks 08JX, part (1).
 * [Stacks Project, Tag 08JX](https://stacks.math.columbia.edu/tag/08JX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -41,20 +42,21 @@ attribute [local instance] AlgebraicGeometry.Space.toposPullbackModules_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (IsKFlat)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Costructured arrows along a composite are costructured arrows along the two morphisms in
 turn.** -/
-def _root_.CategoryTheory.CostructuredArrow.mapCompIso {C D : Type*} [Category* C] [Category* D]
+def _root_.Stacks.CategoryTheory.CostructuredArrow.mapCompIso {C D : Type*} [Category* C] [Category* D]
     {F : C ⥤ D} {T T' T'' : D} (f : T ⟶ T') (g : T' ⟶ T'') :
     CostructuredArrow.map (S := F) (f ≫ g) ≅ CostructuredArrow.map f ⋙ CostructuredArrow.map g :=
   NatIso.ofComponents (fun A => CostructuredArrow.isoMk (Iso.refl _) (by simp))
@@ -199,7 +201,7 @@ def chartRestrictionIso {c : BigFppfOver B S hS} (a : c ⟶ Y₀) :
   let D := degreeZeroSectionsFunctor (schemesOverCone X) P₀
   let e₁ : (CostructuredArrow.map (f ≫ g)).op ⋙ D ≅
       ((CostructuredArrow.map f).op ⋙ (CostructuredArrow.map g).op) ⋙ D :=
-    Functor.isoWhiskerRight (NatIso.op (CostructuredArrow.mapCompIso f g).symm) D
+    Functor.isoWhiskerRight (NatIso.op (CategoryTheory.CostructuredArrow.mapCompIso f g).symm) D
   let e₂ : ((CostructuredArrow.map f).op ⋙ (CostructuredArrow.map g).op) ⋙ D ≅
       (CostructuredArrow.map f).op ⋙ ((CostructuredArrow.map g).op ⋙ D) :=
     Functor.associator _ _ _
@@ -226,8 +228,8 @@ modules. -/
 theorem exists_retract_pull {c : BigFppfOver B S hS} (a : c ⟶ Y₀) (j : ℤ) :
     ∃ (n : ℕ) (i : ((((toposModulePullbackData B S hS).pull
         ((schemeSpaceFunctor B S hS).map a)).mapHomologicalComplex
-          (ComplexShape.up ℤ)).obj P).X j ⟶ freeObj (unitT c) n)
-      (r : freeObj (unitT c) n ⟶ ((((toposModulePullbackData B S hS).pull
+          (ComplexShape.up ℤ)).obj P).X j ⟶ CategoryTheory.freeObj (unitT c) n)
+      (r : CategoryTheory.freeObj (unitT c) n ⟶ ((((toposModulePullbackData B S hS).pull
         ((schemeSpaceFunctor B S hS).map a)).mapHomologicalComplex (ComplexShape.up ℤ)).obj P).X j),
       i ≫ r = 𝟙 _ := by
   have hP' : IsStrictlyPerfect
@@ -237,15 +239,15 @@ theorem exists_retract_pull {c : BigFppfOver B S hS} (a : c ⟶ Y₀) (j : ℤ) 
       (hP'.termDirectSummand j)
   let ι : SheafOfModules.free
       (R := ringedToposStructureRingSheaf B S hS ((schemeSpaceFunctor B S hS).obj Y₀))
-      (ULift.{u} (Fin n)) ≅ freeObj (unitT Y₀) n :=
+      (ULift.{u} (Fin n)) ≅ CategoryTheory.freeObj (unitT Y₀) n :=
     Sigma.whiskerEquiv (f := fun _ : ULift.{u} (Fin n) => SheafOfModules.unit
         (ringedToposStructureRingSheaf B S hS ((schemeSpaceFunctor B S hS).obj Y₀)))
       (g := fun _ : Fin n => unitT Y₀) Equiv.ulift (fun _ => Iso.refl _) ≪≫
     (biproduct.isoCoproduct (fun _ : Fin n => unitT Y₀)).symm
-  let ρ : Retract (P.X j) (freeObj (unitT Y₀) n) :=
+  let ρ : Retract (P.X j) (CategoryTheory.freeObj (unitT Y₀) n) :=
     (⟨i, r, hir⟩ : Retract _ _).trans ι.retract
   let F := (toposModulePullbackData B S hS).pull ((schemeSpaceFunctor B S hS).map a)
-  let ρ' : Retract (F.obj (P.X j)) (freeObj (unitT c) n) :=
+  let ρ' : Retract (F.obj (P.X j)) (CategoryTheory.freeObj (unitT c) n) :=
     (ρ.map F).trans (pullFreeIso ((schemeSpaceFunctor B S hS).map a) n).retract
   exact ⟨n, ρ'.i, ρ'.r, ρ'.retract⟩
 
@@ -333,3 +335,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

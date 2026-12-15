@@ -62,9 +62,10 @@ three base-changed gluing maps are obtained by conjugating the product-form maps
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -191,8 +192,9 @@ end TripleBaseChange
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable {ι : Type v} {X : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : ∀ i, X i ⟶ T)
@@ -219,7 +221,7 @@ def gluingProjEquiv (i j : ι) (Vi : Over (X i)) (Vj : Over (X j)) :
     (Over.mk (prod.map (structureMap (f i) Vi) (𝟙 (Over.mk (f j)))) ≅
         Over.mk (prod.map (𝟙 (Over.mk (f i))) (structureMap (f j) Vj))) ≃
       (projFstObj f i j Vi ≅ projSndObj f i j Vj) :=
-  prodGluingEquivPullbackGluing _ _
+  CategoryTheory.Limits.prodGluingEquivPullbackGluing _ _
 
 /-- The base change of an algebraic space `V` over `X i` along the projection
 `(X i ×_T X j) ×_T X k ⟶ X i`. -/
@@ -256,9 +258,9 @@ def projGluing (D : DescentData f hT hX) (i j : ι) :
 /-- The underlying map of the projection form of the gluing isomorphism. -/
 lemma projGluing_hom_left (D : DescentData f hT hX) (i j : ι) :
     (D.projGluing i j).hom.left =
-      (prodMapIdIsoPullbackFst (structureMap (f i) (D.obj i)) (Over.mk (f j))).inv.left ≫
+      (CategoryTheory.Limits.prodMapIdIsoPullbackFst (structureMap (f i) (D.obj i)) (Over.mk (f j))).inv.left ≫
         (D.gluing i j).hom.left ≫
-          (idProdMapIsoPullbackSnd (Over.mk (f i)) (structureMap (f j) (D.obj j))).hom.left :=
+          (CategoryTheory.Limits.idProdMapIsoPullbackSnd (Over.mk (f i)) (structureMap (f j) (D.obj j))).hom.left :=
   rfl
 
 /-- The projection form of the gluing isomorphism lies over the pairwise fibre product. -/
@@ -292,11 +294,11 @@ lemma gluing_prodMapId_comp (D : DescentData f hT hX) (i j k : ι) :
 /-- Applying `φ_jk` to the last two factors of a triple fibre product is a map over that
 triple fibre product. -/
 lemma gluing_prodMapLastTwo_comp (D : DescentData f hT hX) (i j k : ι) :
-    prodMapLastTwo (A := Over.mk (f i)) (D.gluing j k).hom.left ≫
+    CategoryTheory.Limits.prodMapLastTwo (A := Over.mk (f i)) (D.gluing j k).hom.left ≫
         prod.map (𝟙 (Over.mk (f i) ⨯ Over.mk (f j))) (structureMap (f k) (D.obj k)) =
       prod.map (prod.map (𝟙 (Over.mk (f i))) (structureMap (f j) (D.obj j)))
         (𝟙 (Over.mk (f k))) := by
-  simpa using (prodMapLastTwo_naturality (𝟙 (Over.mk (f i))) (structureMap (f j) (D.obj j))
+  simpa using (CategoryTheory.Limits.prodMapLastTwo_naturality (𝟙 (Over.mk (f i))) (structureMap (f j) (D.obj j))
     (𝟙 (Over.mk (f k))) (𝟙 (Over.mk (f j))) (structureMap (f k) (D.obj k))
     (D.gluing j k).hom.left (𝟙 (Over.mk (f j) ⨯ Over.mk (f k)))
     (by simpa using (D.gluing_hom_left_comp j k).symm)).symm
@@ -304,12 +306,12 @@ lemma gluing_prodMapLastTwo_comp (D : DescentData f hT hX) (i j k : ι) :
 /-- Applying `φ_ik` to the first and last factors of a triple fibre product is a map over that
 triple fibre product. -/
 lemma gluing_prodMapFirstThird_comp (D : DescentData f hT hX) (i j k : ι) :
-    prodMapFirstThird (B := Over.mk (f j)) (D.gluing i k).hom.left ≫
+    CategoryTheory.Limits.prodMapFirstThird (B := Over.mk (f j)) (D.gluing i k).hom.left ≫
         prod.map (𝟙 (Over.mk (f i) ⨯ Over.mk (f j))) (structureMap (f k) (D.obj k)) =
       prod.map (prod.map (structureMap (f i) (D.obj i)) (𝟙 (Over.mk (f j))))
         (𝟙 (Over.mk (f k))) := by
-  simpa only [prodMapFirstThird_id, Category.comp_id, prod.map_id_id] using
-    (prodMapFirstThird_naturality (structureMap (f i) (D.obj i)) (𝟙 (Over.mk (f j)))
+  simpa only [CategoryTheory.Limits.prodMapFirstThird_id, Category.comp_id, prod.map_id_id] using
+    (CategoryTheory.Limits.prodMapFirstThird_naturality (structureMap (f i) (D.obj i)) (𝟙 (Over.mk (f j)))
     (𝟙 (Over.mk (f k))) (𝟙 (Over.mk (f i))) (structureMap (f k) (D.obj k))
     (D.gluing i k).hom.left (𝟙 (Over.mk (f i) ⨯ Over.mk (f k)))
     (by rw [Category.comp_id]; exact (D.gluing_hom_left_comp i k).symm)).symm
@@ -330,7 +332,7 @@ def gluingTriple12 (D : DescentData f hT hX) (i j k : ι) :
     Over.mk (prod.map (prod.map (𝟙 (Over.mk (f i))) (structureMap (f j) (D.obj j)))
         (𝟙 (Over.mk (f k)))) ⟶
       Over.mk (prod.map (𝟙 (Over.mk (f i) ⨯ Over.mk (f j))) (structureMap (f k) (D.obj k))) :=
-  Over.homMk (prodMapLastTwo (D.gluing j k).hom.left)
+  Over.homMk (CategoryTheory.Limits.prodMapLastTwo (D.gluing j k).hom.left)
     (D.gluing_prodMapLastTwo_comp i j k)
 
 /-- The gluing isomorphism `φ_ik` pulled back to the triple fibre product along `pr₀₂`,
@@ -339,7 +341,7 @@ def gluingTriple02 (D : DescentData f hT hX) (i j k : ι) :
     Over.mk (prod.map (prod.map (structureMap (f i) (D.obj i)) (𝟙 (Over.mk (f j))))
         (𝟙 (Over.mk (f k)))) ⟶
       Over.mk (prod.map (𝟙 (Over.mk (f i) ⨯ Over.mk (f j))) (structureMap (f k) (D.obj k))) :=
-  Over.homMk (prodMapFirstThird (D.gluing i k).hom.left)
+  Over.homMk (CategoryTheory.Limits.prodMapFirstThird (D.gluing i k).hom.left)
     (D.gluing_prodMapFirstThird_comp i j k)
 
 /-- The cocycle condition, in product form on the triple fibre product. -/
@@ -351,27 +353,27 @@ lemma gluingTriple01_comp_gluingTriple12 (D : DescentData f hT hX) (i j k : ι) 
 the triple fibre product. -/
 def projGluing01 (D : DescentData f hT hX) (i j k : ι) :
     projTripleFstObj f i j k (D.obj i) ⟶ projTripleSndObj f i j k (D.obj j) :=
-  (prodFstFstIsoPullback (structureMap (f i) (D.obj i)) (Over.mk (f j)) (Over.mk (f k))).inv ≫
+  (CategoryTheory.Limits.prodFstFstIsoPullback (structureMap (f i) (D.obj i)) (Over.mk (f j)) (Over.mk (f k))).inv ≫
     D.gluingTriple01 i j k ≫
-      (prodFstSndIsoPullback (Over.mk (f i)) (structureMap (f j) (D.obj j))
+      (CategoryTheory.Limits.prodFstSndIsoPullback (Over.mk (f i)) (structureMap (f j) (D.obj j))
         (Over.mk (f k))).hom
 
 /-- The gluing isomorphism `φ_jk` read as a map `pr₁^* V_j ⟶ pr₂^* V_k` of base changes to
 the triple fibre product. -/
 def projGluing12 (D : DescentData f hT hX) (i j k : ι) :
     projTripleSndObj f i j k (D.obj j) ⟶ projTripleTrdObj f i j k (D.obj k) :=
-  (prodFstSndIsoPullback (Over.mk (f i)) (structureMap (f j) (D.obj j)) (Over.mk (f k))).inv ≫
+  (CategoryTheory.Limits.prodFstSndIsoPullback (Over.mk (f i)) (structureMap (f j) (D.obj j)) (Over.mk (f k))).inv ≫
     D.gluingTriple12 i j k ≫
-      (idProdMapIsoPullbackSnd (Over.mk (f i) ⨯ Over.mk (f j))
+      (CategoryTheory.Limits.idProdMapIsoPullbackSnd (Over.mk (f i) ⨯ Over.mk (f j))
         (structureMap (f k) (D.obj k))).hom
 
 /-- The gluing isomorphism `φ_ik` read as a map `pr₀^* V_i ⟶ pr₂^* V_k` of base changes to
 the triple fibre product. -/
 def projGluing02 (D : DescentData f hT hX) (i j k : ι) :
     projTripleFstObj f i j k (D.obj i) ⟶ projTripleTrdObj f i j k (D.obj k) :=
-  (prodFstFstIsoPullback (structureMap (f i) (D.obj i)) (Over.mk (f j)) (Over.mk (f k))).inv ≫
+  (CategoryTheory.Limits.prodFstFstIsoPullback (structureMap (f i) (D.obj i)) (Over.mk (f j)) (Over.mk (f k))).inv ≫
     D.gluingTriple02 i j k ≫
-      (idProdMapIsoPullbackSnd (Over.mk (f i) ⨯ Over.mk (f j))
+      (CategoryTheory.Limits.idProdMapIsoPullbackSnd (Over.mk (f i) ⨯ Over.mk (f j))
         (structureMap (f k) (D.obj k))).hom
 
 /-- The cocycle condition of a descent datum, read on base changes along the projections of
@@ -388,3 +390,4 @@ end DescentData
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

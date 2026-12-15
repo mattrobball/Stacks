@@ -29,7 +29,7 @@ identified with a fibre of the exceptional divisor of the second blow-up, the mo
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open AlgebraicGeometry.TwoStepTower AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open _root_.Stacks.AlgebraicGeometry.TwoStepTower _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 open Stacks.Examples.HironakaConicChart Stacks.Examples.HironakaNotProjective
 
@@ -59,12 +59,12 @@ theorem modelFacts_of_nodal
       ∃ o' : Spec (.of k) ⟶
           (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)).subscheme,
         ∀ {F' : Scheme.{u}}
-          (q' : F' ⟶ exceptionalDivisor (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)))
+          (q' : F' ⟶ AlgebraicGeometry.exceptionalDivisor (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)))
           (g' : F' ⟶ Spec (.of k)),
           IsPullback q' g' (Stacks.AlgebraicGeometry.exceptionalSubschemeMap
             (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))) o' →
           ∃ e : IB.subscheme ≅ F',
-            e.hom ≫ q' ≫ (exceptionalIdeal
+            e.hom ≫ q' ≫ (AlgebraicGeometry.exceptionalIdeal
               (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))).subschemeι =
                 IB.subschemeι ≫ qO ∧
               e.hom ≫ g' = IB.subschemeι ≫ gO) :

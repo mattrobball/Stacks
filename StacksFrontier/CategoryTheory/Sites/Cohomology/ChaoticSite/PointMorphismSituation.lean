@@ -76,9 +76,9 @@ universe w v u
 /-- The unique functor to the one-object category is a 1-morphism of fibred categories over that
 category: its image of any morphism is an identity, hence strongly cartesian. -/
 theorem star_isFibredOneMorphism (C : Type u) [Category.{v} C] :
-    (Functor.star C : C ⥤ Discrete PUnit.{u + 1}).IsFibredOneMorphism
+    (CategoryTheory.Functor.IsFibredOneMorphism (Functor.star C : C ⥤ Discrete PUnit.{u + 1})
       (Functor.star (Discrete PUnit.{u + 1}) : Discrete PUnit.{u + 1} ⥤ Discrete PUnit.{u + 1})
-      (Functor.star C : C ⥤ Discrete PUnit.{u + 1}) where
+      (Functor.star C : C ⥤ Discrete PUnit.{u + 1})) where
   comp_eq := rfl
   map_isStronglyCartesian := by
     intro R T f a b φ h

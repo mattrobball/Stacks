@@ -49,14 +49,16 @@ derived internal Hom out of free modules this construction is used with are stat
 * [Stacks Project, Tag 03A0](https://stacks.math.columbia.edu/tag/03A0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.DerivedCategoryComparisons
 
 universe c u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -154,8 +156,9 @@ def smallModelDerivedSheafHomHomologyIso (n : ℤ)
       (smallModelModulesEquiv X).inverse.obj ((DerivedCategory.homologyFunctor _ n).obj
         (((derivedSheafHomBifunctor (smallModel X)).obj
           (op ((toSmallModelDerived X).obj A))).obj ((toSmallModelDerived X).obj B))) :=
-  ((smallModelModulesEquiv X).inverse.mapDerivedCategoryHomologyIso n).app _
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (smallModelModulesEquiv X).inverse n)).app _
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

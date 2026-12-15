@@ -130,7 +130,7 @@ theorem isLocalRing_quotient_map_maximalIdeal {R A : Type*} [CommRing R] [IsLoca
 `f.fiberι (f x) (f.asFiber x)` of the fibre point of `x`. -/
 theorem isCompleteIntersectionFibreStalkAt_iff_fiberι (x : X) :
     IsCompleteIntersectionFibreStalkAt f x ↔
-      IsCompleteIntersectionFibreAt f (f.fiberι (f x) (f.asFiber x)) := by
+      AlgebraicGeometry.IsCompleteIntersectionFibreAt f (f.fiberι (f x) (f.asFiber x)) := by
   classical
   let s := f x
   let g := S.fromSpecResidueField s
@@ -209,7 +209,7 @@ theorem isCompleteIntersectionFibreStalkAt_iff_fiberι (x : X) :
 `AlgebraicGeometry.IsCompleteIntersectionFibreAt`, which reads it on the residue-field base
 change of the stalk of `X` at `x`. -/
 theorem isCompleteIntersectionFibreStalkAt_iff (x : X) :
-    IsCompleteIntersectionFibreStalkAt f x ↔ IsCompleteIntersectionFibreAt f x :=
+    IsCompleteIntersectionFibreStalkAt f x ↔ AlgebraicGeometry.IsCompleteIntersectionFibreAt f x :=
   (isCompleteIntersectionFibreStalkAt_iff_fiberι f x).trans
     (by rw [Scheme.Hom.fiberι_asFiber])
 
@@ -228,7 +228,7 @@ theorem completeIntersectionFibreStalkLocus_eq_preimage {X' X S' S : Scheme.{u}}
   rw [Set.mem_preimage, Set.mem_ofPred_eq, Set.mem_ofPred_eq,
     isCompleteIntersectionFibreStalkAt_iff f' x',
     isCompleteIntersectionFibreStalkAt_iff f (g' x')]
-  exact isCompleteIntersectionFibreAt_baseChange_iff g' f' f g hpb x'
+  exact AlgebraicGeometry.isCompleteIntersectionFibreAt_baseChange_iff g' f' f g hpb x'
 
 /-- For a cartesian square `g'`, `f'`, `f`, `g` with `f` locally of finite type, the set of
 points of `X'` at which the local ring of the scheme-theoretic fibre of `f'` is a complete

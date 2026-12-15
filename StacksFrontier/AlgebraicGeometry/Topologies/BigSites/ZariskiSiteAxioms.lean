@@ -41,7 +41,8 @@ the four private lemmas on `basicOpen` data do: `standardZariski_comp_data` for 
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -536,3 +537,4 @@ end SmallAffineZariski
 
 
 end AlgebraicGeometry
+end Stacks

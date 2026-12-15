@@ -58,13 +58,15 @@ atlas of the restricted space.
 * [Stacks Project, Tag 0E0B](https://stacks.math.columbia.edu/tag/0E0B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -219,8 +221,8 @@ private theorem exists_reduced_away_neighborhood_of_reduced_localization
 
 /-- The stalk of a scheme at a point of an affine open is reduced iff the corresponding
 localization of the ring of sections is. -/
-private theorem isReduced_stalk_iff_isReduced_localization {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) (x : X) (hxU : x ∈ U) :
+private theorem isReduced_stalk_iff_isReduced_localization {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (x : X) (hxU : x ∈ U) :
     _root_.IsReduced (X.presheaf.stalk x) ↔
       _root_.IsReduced (Localization.AtPrime (hU.primeIdealOf ⟨x, hxU⟩).asIdeal) := by
   let _ : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hxU).hom.toAlgebra
@@ -236,29 +238,29 @@ private theorem isReduced_stalk_iff_isReduced_localization {X : Scheme.{u}} {U :
 neighbourhood: shrink an affine neighbourhood to a basic open on which the ring is reduced. -/
 @[ega "I 6.1.13"]
 private theorem exists_reduced_open_neighborhood_of_reduced_stalk
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (x : X)
     (hx : _root_.IsReduced (X.presheaf.stalk x)) :
-    ∃ V : X.Opens, x ∈ V ∧ IsReduced V.toScheme := by
+    ∃ V : X.Opens, x ∈ V ∧ AlgebraicGeometry.IsReduced V.toScheme := by
   obtain ⟨U, hU, hxU, _⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
   let A := Γ(X, U)
   let p := hU.primeIdealOf ⟨x, hxU⟩
-  have : IsNoetherianRing A := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have : IsNoetherianRing A := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   have : _root_.IsReduced (Localization.AtPrime p.asIdeal) :=
     (isReduced_stalk_iff_isReduced_localization hU x hxU).mp hx
   obtain ⟨s, hs, haway⟩ :=
     exists_reduced_away_neighborhood_of_reduced_localization p.asIdeal
   let W := X.basicOpen s
-  have hW : IsAffineOpen W := hU.basicOpen s
+  have hW : AlgebraicGeometry.IsAffineOpen W := hU.basicOpen s
   let _ : IsLocalization.Away s Γ(X, W) := hU.isLocalization_basicOpen s
   let es : Localization.Away s ≃ₐ[A] Γ(X, W) :=
     IsLocalization.algEquiv (Submonoid.powers s) (Localization.Away s) Γ(X, W)
   have hredRing : _root_.IsReduced Γ(X, W) :=
     isReduced_of_injective es.symm.toRingHom es.symm.injective
-  have hredW : IsReduced W.toScheme := by
-    have : IsReduced (Spec (.of Γ(X, W))) :=
-      (affine_isReduced_iff (CommRingCat.of Γ(X, W))).2 hredRing
-    exact isReduced_of_isOpenImmersion hW.isoSpec.hom
+  have hredW : AlgebraicGeometry.IsReduced W.toScheme := by
+    have : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of Γ(X, W))) :=
+      (AlgebraicGeometry.affine_isReduced_iff (CommRingCat.of Γ(X, W))).2 hredRing
+    exact AlgebraicGeometry.isReduced_of_isOpenImmersion hW.isoSpec.hom
   have hxSpec : p ∈ PrimeSpectrum.basicOpen s := by
     rw [PrimeSpectrum.mem_basicOpen]
     exact hs
@@ -272,21 +274,21 @@ private theorem exists_reduced_open_neighborhood_of_reduced_stalk
 
 /-- The largest open subscheme of a scheme that is reduced: the union of all reduced open
 subschemes. -/
-private noncomputable def reducedOpenLocus (X : Scheme.{u}) : X.Opens :=
-  ⨆ V : {V : X.Opens // IsReduced V.toScheme}, V.val
+private noncomputable def reducedOpenLocus (X : AlgebraicGeometry.Scheme.{u}) : X.Opens :=
+  ⨆ V : {V : X.Opens // AlgebraicGeometry.IsReduced V.toScheme}, V.val
 
 /-- A point with reduced local ring lies in the reduced open locus. -/
 private theorem mem_reducedOpenLocus_of_reduced_stalk
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (x : X)
     (hx : _root_.IsReduced (X.presheaf.stalk x)) : x ∈ reducedOpenLocus X := by
   obtain ⟨V, hxV, hV⟩ := exists_reduced_open_neighborhood_of_reduced_stalk x hx
   exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨V, hV⟩, hxV⟩
 
 /-- The reduced open locus is reduced: the reduced open subschemes cover it. -/
-private theorem isReduced_reducedOpenLocus (X : Scheme.{u}) :
-    IsReduced (reducedOpenLocus X).toScheme := by
+private theorem isReduced_reducedOpenLocus (X : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.IsReduced (reducedOpenLocus X).toScheme := by
   let W := reducedOpenLocus X
-  let J := {V : X.Opens // IsReduced V.toScheme}
+  let J := {V : X.Opens // AlgebraicGeometry.IsReduced V.toScheme}
   let coverOpen : J → W.toScheme.Opens := fun i => W.ι ⁻¹ᵁ i.val
   have hcover : TopologicalSpace.IsOpenCover coverOpen := by
     apply TopologicalSpace.IsOpenCover.mk
@@ -299,24 +301,24 @@ private theorem isReduced_reducedOpenLocus (X : Scheme.{u}) :
       refine TopologicalSpace.Opens.mem_iSup.mpr ⟨i, ?_⟩
       change (x.val : X) ∈ i.val
       exact hi
-  let 𝒰 := Scheme.openCoverOfIsOpenCover W.toScheme coverOpen hcover
-  have hred : ∀ i : 𝒰.I₀, IsReduced (𝒰.X i) := by
+  let 𝒰 := AlgebraicGeometry.Scheme.openCoverOfIsOpenCover W.toScheme coverOpen hcover
+  have hred : ∀ i : 𝒰.I₀, AlgebraicGeometry.IsReduced (𝒰.X i) := by
     intro i
-    change IsReduced (coverOpen i).toScheme
-    let e := Scheme.Opens.isoOfLE (le_iSup (fun V : J => V.val) i)
+    change AlgebraicGeometry.IsReduced (coverOpen i).toScheme
+    let e := AlgebraicGeometry.Scheme.Opens.isoOfLE (le_iSup (fun V : J => V.val) i)
     have hOpen : AlgebraicGeometry.IsOpenImmersion e.hom := by
       let _ : IsIso e.hom := e.isIso_hom
-      exact IsOpenImmersion.of_isIso e.hom
-    exact @isReduced_of_isOpenImmersion _ _ e.hom hOpen i.property
-  exact IsReduced.of_openCover W.toScheme 𝒰
+      exact AlgebraicGeometry.IsOpenImmersion.of_isIso e.hom
+    exact @AlgebraicGeometry.isReduced_of_isOpenImmersion _ _ e.hom hOpen i.property
+  exact AlgebraicGeometry.IsReduced.of_openCover W.toScheme 𝒰
 
 /-! ### Stalks of a flat scheme over a discrete valuation ring -/
 
 /-- Reducedness of a fibre passes to an open subscheme of the source. -/
 private theorem isReduced_fiber_of_isOpenImmersion
-    {X Y Z : Scheme.{u}} (e : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion e]
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (e : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion e]
     (f : X ⟶ Z) (g : Y ⟶ Z) (he : e ≫ f = g) (y : Z)
-    [IsReduced (f.fiber y)] : IsReduced (g.fiber y) := by
+    [AlgebraicGeometry.IsReduced (f.fiber y)] : AlgebraicGeometry.IsReduced (g.fiber y) := by
   let i : g.fiber y ≅ pullback e (f.fiberι y) :=
     (pullback.congrHom he rfl).symm ≪≫
       (pullbackRightPullbackFstIso f (Z.fromSpecResidueField y) e).symm
@@ -325,54 +327,54 @@ private theorem isReduced_fiber_of_isOpenImmersion
     MorphismProperty.pullback_snd e (f.fiberι y) inferInstance
   have : AlgebraicGeometry.IsOpenImmersion i.hom := inferInstance
   have : AlgebraicGeometry.IsOpenImmersion j := inferInstance
-  exact isReduced_of_isOpenImmersion j
+  exact AlgebraicGeometry.isReduced_of_isOpenImmersion j
 
 /-- Over a local ring, the fibre over the closed point is the base change along the residue
 map. -/
 private theorem isReduced_fiber_closedPoint_of_isReduced_pullback_residue
     (R : Type u) [CommRing R] [IsLocalRing R]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of R))
-    [IsReduced (pullback f (Spec.map (CommRingCat.ofHom (IsLocalRing.residue R))))] :
-    IsReduced (f.fiber (IsLocalRing.closedPoint (CommRingCat.of R))) := by
-  let y : Spec (.of R) := IsLocalRing.closedPoint (CommRingCat.of R)
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.IsReduced (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue R))))] :
+    AlgebraicGeometry.IsReduced (f.fiber (IsLocalRing.closedPoint (CommRingCat.of R))) := by
+  let y : AlgebraicGeometry.Spec (.of R) := IsLocalRing.closedPoint (CommRingCat.of R)
   let m := IsLocalRing.maximalIdeal R
   let ek : CommRingCat.of (IsLocalRing.ResidueField R) ≅ .of m.ResidueField :=
     (RingEquiv.ofBijective (algebraMap (R ⧸ m) m.ResidueField)
       m.bijective_algebraMap_quotient_residueField).toCommRingCatIso
-  let s := Spec.map (CommRingCat.ofHom (IsLocalRing.residue R))
-  let e := ek ≪≫ (Scheme.Spec.residueFieldIso (.of R) y).symm
-  let i : Spec ((Spec (.of R)).residueField y) ⟶
-      Spec (.of (IsLocalRing.ResidueField R)) :=
-    Spec.map e.hom
+  let s := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue R))
+  let e := ek ≪≫ (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) y).symm
+  let i : AlgebraicGeometry.Spec ((AlgebraicGeometry.Spec (.of R)).residueField y) ⟶
+      AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R)) :=
+    AlgebraicGeometry.Spec.map e.hom
   have hkcomp : CommRingCat.ofHom (IsLocalRing.residue R) ≫ ek.hom =
       CommRingCat.ofHom (algebraMap R m.ResidueField) := by
     ext r
     exact (IsScalarTower.algebraMap_apply R (R ⧸ m) m.ResidueField r).symm
-  have hi : i ≫ s = (Spec (.of R)).fromSpecResidueField y := by
-    change Spec.map (ek.hom ≫ (Scheme.Spec.residueFieldIso (.of R) y).inv) ≫
-      Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) = _
+  have hi : i ≫ s = (AlgebraicGeometry.Spec (.of R)).fromSpecResidueField y := by
+    change AlgebraicGeometry.Spec.map (ek.hom ≫ (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) y).inv) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) = _
     calc
-      _ = Spec.map (CommRingCat.ofHom (IsLocalRing.residue R) ≫
-          (ek.hom ≫ (Scheme.Spec.residueFieldIso (.of R) y).inv)) :=
-        (Spec.map_comp _ _).symm
-      _ = Spec.map ((CommRingCat.ofHom (IsLocalRing.residue R) ≫ ek.hom) ≫
-          (Scheme.Spec.residueFieldIso (.of R) y).inv) :=
-        congrArg Spec.map (Category.assoc _ _ _).symm
-      _ = Spec.map (CommRingCat.ofHom (algebraMap R m.ResidueField) ≫
-          (Scheme.Spec.residueFieldIso (.of R) y).inv) :=
-        congrArg (fun t => Spec.map (t ≫ (Scheme.Spec.residueFieldIso (.of R) y).inv)) hkcomp
-      _ = _ := (Spec.map_comp _ _).trans
-        (Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField (.of R) y)
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue R) ≫
+          (ek.hom ≫ (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) y).inv)) :=
+        (AlgebraicGeometry.Spec.map_comp _ _).symm
+      _ = AlgebraicGeometry.Spec.map ((CommRingCat.ofHom (IsLocalRing.residue R) ≫ ek.hom) ≫
+          (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) y).inv) :=
+        congrArg AlgebraicGeometry.Spec.map (Category.assoc _ _ _).symm
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R m.ResidueField) ≫
+          (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) y).inv) :=
+        congrArg (fun t => AlgebraicGeometry.Spec.map (t ≫ (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) y).inv)) hkcomp
+      _ = _ := (AlgebraicGeometry.Spec.map_comp _ _).trans
+        (AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField (.of R) y)
   have : IsIso i := by
     dsimp only [i]
     infer_instance
   let j : f.fiber y ⟶ pullback f s :=
-    pullback.map f ((Spec (.of R)).fromSpecResidueField y) f s (𝟙 X) i (𝟙 _)
+    pullback.map f ((AlgebraicGeometry.Spec (.of R)).fromSpecResidueField y) f s (𝟙 X) i (𝟙 _)
       (by simp) (by simpa using hi.symm)
   have : IsIso j := by
     dsimp only [j]
     exact pullback.map_isIso _ _ _ _ _ _ _ _ _
-  exact isReduced_of_isOpenImmersion j
+  exact AlgebraicGeometry.isReduced_of_isOpenImmersion j
 
 /-- A flat, locally Noetherian scheme over a discrete valuation ring with reduced special
 fibre has reduced local rings at the points of that fibre: a uniformizer is a nonzerodivisor
@@ -380,45 +382,45 @@ in the local ring by flatness, and the quotient by it is a local ring of the fib
 @[ega "IV 11.3.13" "(ii), special case"]
 private theorem isReduced_stalk_of_closedPoint_of_flat
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [Flat f]
-    [IsLocallyNoetherian X]
-    [IsReduced (f.fiber (IsLocalRing.closedPoint (CommRingCat.of R)))]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsReduced (f.fiber (IsLocalRing.closedPoint (CommRingCat.of R)))]
     (x : X) (hfx : f x = IsLocalRing.closedPoint (CommRingCat.of R)) :
     _root_.IsReduced (X.presheaf.stalk x) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
   obtain ⟨U, hU, hxU, _⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
   let A := Γ(X, U)
   let q := hU.primeIdealOf ⟨x, hxU⟩
-  let φ : R →+* A := (Spec.preimage (hU.fromSpec ≫ f)).hom
-  have he : hU.fromSpec ≫ f = Spec.map (CommRingCat.ofHom φ) := by simp [φ]
+  let φ : R →+* A := (AlgebraicGeometry.Spec.preimage (hU.fromSpec ≫ f)).hom
+  have he : hU.fromSpec ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := by simp [φ]
   have hqx : hU.fromSpec q = x := by
     simpa [q] using hU.fromSpec_primeIdealOf ⟨x, hxU⟩
   have heval : f x = PrimeSpectrum.comap φ q := by
     have hcomp : f x = (hU.fromSpec ≫ f) q := by
       rw [← hqx]
       rfl
-    have hmap : (hU.fromSpec ≫ f) q = (Spec.map (CommRingCat.ofHom φ)) q :=
+    have hmap : (hU.fromSpec ≫ f) q = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) q :=
       congrArg (fun g => g q) he
     exact hcomp.trans (hmap.trans rfl)
   let y : PrimeSpectrum R := f x
   have hq : PrimeSpectrum.comap φ q = y :=
-    PrimeSpectrum.ext (congrArg (fun z : Spec (.of R) => z.asIdeal) heval).symm
+    PrimeSpectrum.ext (congrArg (fun z : AlgebraicGeometry.Spec (.of R) => z.asIdeal) heval).symm
   have hy : y = IsLocalRing.closedPoint (CommRingCat.of R) :=
-    congrArg (fun z : Spec (.of R) => (z : PrimeSpectrum R)) hfx
-  have : IsNoetherianRing A := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
-  have : IsReduced (f.fiber y) := by
+    congrArg (fun z : AlgebraicGeometry.Spec (.of R) => (z : PrimeSpectrum R)) hfx
+  have : IsNoetherianRing A := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have : AlgebraicGeometry.IsReduced (f.fiber y) := by
     rw [hy]
     infer_instance
-  have : IsReduced ((Spec.map (CommRingCat.ofHom φ)).fiber y) :=
+  have : AlgebraicGeometry.IsReduced ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).fiber y) :=
     isReduced_fiber_of_isOpenImmersion hU.fromSpec f _ he y
   have hredQuot := isReduced_quotient_localization_of_isReduced_fiber
     φ y q hq hy ϖ hϖ
   let _ : Algebra R A := RingHom.toAlgebra φ
-  have hflatSpec : Flat (Spec.map (CommRingCat.ofHom φ)) := by
+  have hflatSpec : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := by
     rw [← he]
     infer_instance
-  have hflatRing : (CommRingCat.ofHom φ).hom.Flat := Flat.SpecMap_iff.mp hflatSpec
+  have hflatRing : (CommRingCat.ofHom φ).hom.Flat := AlgebraicGeometry.Flat.SpecMap_iff.mp hflatSpec
   have : Module.Flat R A := RingHom.flat_algebraMap_iff.mpr hflatRing
   let Aq := Localization.AtPrime q.asIdeal
   let _ : IsLocalization.AtPrime Aq q.asIdeal := Localization.isLocalization
@@ -427,7 +429,7 @@ private theorem isReduced_stalk_of_closedPoint_of_flat
   have hπchart : φ ϖ ∈ q.asIdeal := by
     have hπR : ϖ ∈ y.asIdeal := by
       have hIdeal : y.asIdeal = IsLocalRing.maximalIdeal R :=
-        congrArg (fun z : Spec (.of R) => z.asIdeal) hy
+        congrArg (fun z : AlgebraicGeometry.Spec (.of R) => z.asIdeal) hy
       rw [hIdeal, hϖ.maximalIdeal_eq]
       exact Ideal.subset_span (by simp)
     have hπq : ϖ ∈ (PrimeSpectrum.comap φ q).asIdeal := by
@@ -461,7 +463,7 @@ private theorem isReduced_stalk_of_closedPoint_of_flat
 specializes to a point above the closed point. -/
 private theorem exists_specializes_closedPoint_of_closedMap
     {R : Type u} [CommRing R] [IsLocalRing R]
-    {X : Type*} [TopologicalSpace X] (f : X → Spec (.of R))
+    {X : Type*} [TopologicalSpace X] (f : X → AlgebraicGeometry.Spec (.of R))
     (hf : IsClosedMap f) (x : X) :
     ∃ y : X, f y = IsLocalRing.closedPoint (CommRingCat.of R) ∧ x ⤳ y := by
   have hspec : f x ⤳ IsLocalRing.closedPoint (CommRingCat.of R) :=
@@ -475,7 +477,7 @@ soon as its image contains the fibre over the closed point. -/
 private theorem surjective_of_closedMap_and_openMap
     {R : Type u} [CommRing R] [IsLocalRing R]
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    (f : X → Spec (.of R)) (hf : IsClosedMap f) (g : Y → X) (hg : IsOpenMap g)
+    (f : X → AlgebraicGeometry.Spec (.of R)) (hf : IsClosedMap f) (g : Y → X) (hg : IsOpenMap g)
     (hclosed : ∀ x : X, f x = IsLocalRing.closedPoint (CommRingCat.of R) →
       x ∈ Set.range g) : Function.Surjective g := by
   intro x
@@ -487,7 +489,7 @@ the spectrum of the ring: the fraction field is the localization away from a uni
 private theorem isOpenImmersion_specFractionRing
     (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] :
     AlgebraicGeometry.IsOpenImmersion
-      (Spec.map (CommRingCat.ofHom (algebraMap R (FractionRing R)))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (FractionRing R)))) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
   have hπ : algebraMap R (FractionRing R) ϖ ≠ 0 := by
     simpa using (IsFractionRing.injective R (FractionRing R)).ne hϖ.ne_zero
@@ -506,7 +508,7 @@ private theorem isOpenImmersion_specFractionRing
       simp
     · intro a b hab
       exact ⟨0, by simpa using (IsFractionRing.injective R (FractionRing R)) hab⟩
-  exact IsOpenImmersion.of_isLocalization ϖ
+  exact AlgebraicGeometry.IsOpenImmersion.of_isLocalization ϖ
 
 /-- **The local rings along the special fibre of a flat scheme over a discrete valuation
 ring.** If `f : X ⟶ Spec R` is flat, `X` is locally Noetherian and the fibre of `f` over the
@@ -514,14 +516,14 @@ closed point is reduced, then the local ring of `X` at every point of that fibre
 uniformizer is a nonzerodivisor in it by flatness, and the quotient by it is a local ring of
 the fibre, so Krull's intersection theorem applies. -/
 @[ega "IV 11.3.13" "(ii), special case"]
-public alias _root_.AlgebraicGeometry.isReduced_stalk_of_flat_of_isReduced_closedFiber :=
+public alias _root_.Stacks.AlgebraicGeometry.isReduced_stalk_of_flat_of_isReduced_closedFiber :=
   isReduced_stalk_of_closedPoint_of_flat
 
 /-! ### Restriction of a representable sheaf to a smaller base -/
 
 section Restriction
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- A representing object for the restriction of a representable sheaf along `g`, together
@@ -550,7 +552,7 @@ end Restriction
 
 section RestrictedChartApi
 
-variable {B : BigFppfSite.{u}} {S S' : Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
+variable {B : BigFppfSite.{u}} {S S' : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
   {g : B.obj hS ⟶ B.obj hS'} {X' X'' : BigFppfOver B S' hS'}
 
 namespace RestrictedChart
@@ -600,7 +602,7 @@ private noncomputable def equiv (D : RestrictedChart B S S' hS hS' g X')
 
 /-- A restricted chart does represent the restriction of the represented sheaf. -/
 private noncomputable def iso (D : RestrictedChart B S S' hS hS' g X') :
-    yoneda.obj D.base ≅ (OverShriek.relocalizeRestrict g).obj (yoneda.obj X') := by
+    yoneda.obj D.base ≅ (CategoryTheory.OverShriek.relocalizeRestrict g).obj (yoneda.obj X') := by
   refine NatIso.ofComponents (fun T => Equiv.toIso (D.equiv T.unop)) ?_
   intro T T' m
   ext f
@@ -636,7 +638,7 @@ private theorem map_projection (D : RestrictedChart B S S' hS hS' g X')
 /-- The identification of a restricted chart with the restricted sheaf is natural. -/
 private theorem iso_naturality (D : RestrictedChart B S S' hS hS' g X')
     (E : RestrictedChart B S S' hS hS' g X'') (f : X' ⟶ X'') :
-    D.iso.hom ≫ (OverShriek.relocalizeRestrict g).map (yoneda.map f) =
+    D.iso.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map (yoneda.map f) =
       yoneda.map (D.map E f) ≫ E.iso.hom := by
   ext T x
   apply Over.OverMorphism.ext
@@ -649,7 +651,7 @@ end RestrictedChart
 /-- Two cartesian squares over the same morphism make the square comparing their left-hand
 legs cartesian as well. -/
 private theorem isPullback_of_pullback_squares
-    {V U V' U' T T' : Scheme.{u}}
+    {V U V' U' T T' : AlgebraicGeometry.Scheme.{u}}
     {pV : V ⟶ V'} {pU : U ⟶ U'} {v : V ⟶ T} {u : U ⟶ T}
     {v' : V' ⟶ T'} {u' : U' ⟶ T'} {f : V ⟶ U} {f' : V' ⟶ U'}
     {e : T ⟶ T'}
@@ -675,12 +677,12 @@ private theorem RestrictedChart.map_isPullback (D : RestrictedChart B S S' hS hS
 /-- A base-change stable property of an étale chart of a sheaf over the larger base is
 inherited by the induced chart of the restricted sheaf. -/
 private theorem RestrictedChart.presheaf_property
-    (P : MorphismProperty Scheme.{u}) [hPbc : P.IsStableUnderBaseChange]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [hPbc : P.IsStableUnderBaseChange]
     {F' : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u}
     (D : RestrictedChart B S S' hS hS' g X') (f : yoneda.obj X' ⟶ F')
     (hf : (P.inverseImage (BigFppfOver.toScheme B S' hS')).presheaf f) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
-      (D.iso.hom ≫ (OverShriek.relocalizeRestrict g).map f) := by
+      (D.iso.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map f) := by
   classical
   have _ : (P.inverseImage (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange B S hS hPbc
@@ -689,7 +691,7 @@ private theorem RestrictedChart.presheaf_property
   have _ : P.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
   apply MorphismProperty.relative.of_exists
   intro T t
-  let Res := OverShriek.relocalizeRestrict g
+  let Res := CategoryTheory.OverShriek.relocalizeRestrict g
   let T' : BigFppfOver B S' hS' := (Over.map g).obj T
   let Tdata := restrictedChart B S S' hS hS' g T'
   let ξ : F'.obj (Opposite.op T') := by
@@ -751,7 +753,7 @@ end RestrictedChartApi
 
 /-- The map from the points of a representable sheaf to the points of the representing scheme
 is closed. -/
-private theorem isClosedMap_pointsToScheme (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem isClosedMap_pointsToScheme (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (U : BigFppfOver B S hS) :
     IsClosedMap (pointsToScheme B S hS U) :=
   (schemePointsHomeomorph B S hS U).isClosedMap
@@ -759,7 +761,7 @@ private theorem isClosedMap_pointsToScheme (B : BigFppfSite.{u}) (S : Scheme.{u}
 /-- A field-valued point of a representable sheaf whose scheme point lies in an open
 subobject comes from a field-valued point of that subobject. -/
 private theorem fieldPoint_factors_through_open
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V : BigFppfOver B S hS} (j : V ⟶ U)
     [AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)]
     (p : FieldValuedPoint B S hS (yoneda.obj U))
@@ -778,9 +780,9 @@ private theorem fieldPoint_factors_through_open
       (inferInstance : Subsingleton (PrimeSpectrum p.carrier)).elim _ _
     subst z
     simpa [schemePoint, G] using hp
-  let ψ : Spec (.of p.carrier) ⟶ G.obj V :=
-    IsOpenImmersion.lift (G.map j) (G.map p.value) hrange
-  have hψ : ψ ≫ G.map j = G.map p.value := IsOpenImmersion.lift_fac _ _ _
+  let ψ : AlgebraicGeometry.Spec (.of p.carrier) ⟶ G.obj V :=
+    AlgebraicGeometry.IsOpenImmersion.lift (G.map j) (G.map p.value) hrange
+  have hψ : ψ ≫ G.map j = G.map p.value := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   let k : A.left ⟶ V.left :=
     B.inclusion.preimage (show B.inclusion.obj A.left ⟶ B.inclusion.obj V.left from ψ)
   have hk : B.inclusion.map k = ψ := by
@@ -824,125 +826,125 @@ when its special fibre is reduced. -/
 public theorem isReduced_of_isReduced_specialFiber
     (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (B : BigFppfSite.{u})
-    (hR : B.Contains (Spec (.of R)))
-    (hk : B.Contains (Spec (.of (IsLocalRing.ResidueField R))))
-    (X : (BigFppfOver B (Spec (.of R)) hR)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of R)) hR X)
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R))))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of R)) hR X)
     (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hR))))
-    (hproper : IsProper B (Spec (.of R)) hR f)
-    (hflat : IsFlat B (Spec (.of R)) hR f)
+    (hproper : IsProper B (AlgebraicGeometry.Spec (.of R)) hR f)
+    (hflat : IsFlat B (AlgebraicGeometry.Spec (.of R)) hR f)
     (hspecial :
       let g : B.obj hk ⟶ B.obj hR :=
         B.inclusion.preimage
-          (Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)))
       HasEtaleLocalProperty B
-        (Spec (.of (IsLocalRing.ResidueField R))) hk
-        ((OverShriek.relocalizeRestrict g).obj X)
-        (fun T : Scheme.{u} => IsReduced T)) :
-    HasEtaleLocalProperty B (Spec (.of R)) hR X
-      (fun T : Scheme.{u} => IsReduced T) := by
+        (AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R))) hk
+        ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X)
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)) :
+    HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of R)) hR X
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) := by
   classical
   rcases hX.exists_atlas with ⟨U, a, haSurj, haEtale⟩
   let g : B.obj hk ⟶ B.obj hR :=
-    B.inclusion.preimage (Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)))
-  let Udata := restrictedChart B (Spec (.of (IsLocalRing.ResidueField R)))
-    (Spec (.of R)) hk hR g U
-  let Uₖ : BigFppfOver B (Spec (.of (IsLocalRing.ResidueField R))) hk := Udata.base
-  let Xₖ := (OverShriek.relocalizeRestrict g).obj X
+    B.inclusion.preimage (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)))
+  let Udata := restrictedChart B (AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R)))
+    (AlgebraicGeometry.Spec (.of R)) hk hR g U
+  let Uₖ : BigFppfOver B (AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R))) hk := Udata.base
+  let Xₖ := (CategoryTheory.OverShriek.relocalizeRestrict g).obj X
   let aₖ : yoneda.obj Uₖ ⟶ Xₖ :=
-    Udata.iso.hom ≫ (OverShriek.relocalizeRestrict g).map a
+    Udata.iso.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map a
   let hXₖ := isAlgebraicSpace_relocalizeRestrict B
-    (Spec (.of (IsLocalRing.ResidueField R))) (Spec (.of R)) hk hR g X hX
+    (AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R))) (AlgebraicGeometry.Spec (.of R)) hk hR g X hX
   have haₖEtale : MorphismProperty.presheaf
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of (IsLocalRing.ResidueField R))) hk))
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R))) hk))
       aₖ :=
-    Udata.presheaf_property (@Etale.{u} : MorphismProperty Scheme.{u}) a haEtale
-  have hredUₖ : IsReduced
+    Udata.presheaf_property (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) a haEtale
+  have hredUₖ : AlgebraicGeometry.IsReduced
       ((BigFppfOver.toScheme B
-        (Spec (.of (IsLocalRing.ResidueField R))) hk).obj Uₖ) :=
-    (exists_atlas_iff_forall_etale B (Spec (.of (IsLocalRing.ResidueField R))) hk Xₖ
-      (fun T : Scheme.{u} => IsReduced T) hXₖ).mp hspecial Uₖ aₖ haₖEtale
-  let T := BigFppfOver.toScheme B (Spec (.of R)) hR
+        (AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R))) hk).obj Uₖ) :=
+    (exists_atlas_iff_forall_etale B (AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R))) hk Xₖ
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) hXₖ).mp hspecial Uₖ aₖ haₖEtale
+  let T := BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR
   let Uₛ := T.obj U
   let fU := B.inclusion.map U.hom
-  have hredFiber : IsReduced (fU.fiber
+  have hredFiber : AlgebraicGeometry.IsReduced (fU.fiber
       (IsLocalRing.closedPoint (CommRingCat.of R))) := by
     have hpb : IsPullback (B.inclusion.map Udata.projection)
         (B.inclusion.map Udata.base.hom) fU
-        (Spec.map (CommRingCat.ofHom (IsLocalRing.residue R))) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue R))) := by
       simpa only [g, B.inclusion.map_preimage] using Udata.isPullback
-    have : IsReduced (B.inclusion.obj Udata.base.left) := hredUₖ
-    have : IsReduced (pullback fU
-        (Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)))) :=
-      isReduced_of_isOpenImmersion hpb.isoPullback.inv
+    have : AlgebraicGeometry.IsReduced (B.inclusion.obj Udata.base.left) := hredUₖ
+    have : AlgebraicGeometry.IsReduced (pullback fU
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)))) :=
+      AlgebraicGeometry.isReduced_of_isOpenImmersion hpb.isoPullback.inv
     exact isReduced_fiber_closedPoint_of_isReduced_pullback_residue R Uₛ fU
-  let base : BigFppfOver B (Spec (.of R)) hR := Over.mk (𝟙 (B.obj hR))
+  let base : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR := Over.mk (𝟙 (B.obj hR))
   let uToBase : U ⟶ base := Over.homMk U.hom
   have hbaseEtale : (MorphismProperty.presheaf
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T))
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T))
       (𝟙 (yoneda.obj base)) := by
-    let Q := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+    let Q := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
     change (MorphismProperty.relative yoneda Q) _
     refine ⟨Functor.relativelyRepresentable.of_isIso yoneda (𝟙 _), ?_⟩
     intro A C q fst snd hpb
     have : IsIso (yoneda.map snd) := hpb.isIso_snd_of_isIso
     have : IsIso snd := Yoneda.fullyFaithful.isIso_of_isIso_map _
     let _ : IsIso (T.map snd) := Functor.map_isIso T snd
-    exact (inferInstance : Etale (T.map snd))
+    exact (inferInstance : AlgebraicGeometry.Etale (T.map snd))
   have hbaseTerminal : IsTerminal (yoneda.obj base) :=
     (Over.mkIdTerminal : IsTerminal base).isTerminalObj yoneda base
   have hchartMap : yoneda.map uToBase ≫ 𝟙 (yoneda.obj base) = a ≫ f :=
     hbaseTerminal.hom_ext _ _
-  have hflatU : Flat fU :=
+  have hflatU : AlgebraicGeometry.Flat fU :=
     hflat U base a (𝟙 _) uToBase haEtale hbaseEtale hchartMap
-  have hlocalFTU : LocallyOfFiniteType fU :=
+  have hlocalFTU : AlgebraicGeometry.LocallyOfFiniteType fU :=
     hproper.2.1.1 U base a (𝟙 _) uToBase haEtale hbaseEtale hchartMap
-  let _ : IsLocallyNoetherian (B.inclusion.obj (B.obj hR)) := by
-    change IsLocallyNoetherian (Spec (.of R))
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (B.inclusion.obj (B.obj hR)) := by
+    change AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of R))
     infer_instance
-  let _ : LocallyOfFiniteType fU := hlocalFTU
-  let _ : IsLocallyNoetherian (B.inclusion.obj U.left) :=
-    LocallyOfFiniteType.isLocallyNoetherian fU
-  let _ : IsLocallyNoetherian Uₛ :=
-    (inferInstance : IsLocallyNoetherian (B.inclusion.obj U.left))
-  let _ : Flat fU := hflatU
-  let _ : IsReduced (fU.fiber (IsLocalRing.closedPoint (CommRingCat.of R))) := hredFiber
+  let _ : AlgebraicGeometry.LocallyOfFiniteType fU := hlocalFTU
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (B.inclusion.obj U.left) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian fU
+  let _ : AlgebraicGeometry.IsLocallyNoetherian Uₛ :=
+    (inferInstance : AlgebraicGeometry.IsLocallyNoetherian (B.inclusion.obj U.left))
+  let _ : AlgebraicGeometry.Flat fU := hflatU
+  let _ : AlgebraicGeometry.IsReduced (fU.fiber (IsLocalRing.closedPoint (CommRingCat.of R))) := hredFiber
   let W := reducedOpenLocus Uₛ
   let Wsite : B.Schemes :=
     ⟨W.toScheme, (Scheme.size_coe_opens_le _ W).trans_lt U.left.property⟩
   let j₀ : Wsite ⟶ U.left := ObjectProperty.homMk W.ι
-  let V : BigFppfOver B (Spec (.of R)) hR := Over.mk (j₀ ≫ U.hom)
+  let V : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR := Over.mk (j₀ ≫ U.hom)
   let j : V ⟶ U := Over.homMk j₀
   have hVEtale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf (yoneda.map j ≫ a) :=
-    etale_comp_of_scheme B (Spec (.of R)) hR j a (inferInstanceAs (Etale W.ι)) haEtale
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf (yoneda.map j ≫ a) :=
+    etale_comp_of_scheme B (AlgebraicGeometry.Spec (.of R)) hR j a (inferInstanceAs (AlgebraicGeometry.Etale W.ι)) haEtale
   refine ⟨V, yoneda.map j ≫ a, ?_, hVEtale, isReduced_reducedOpenLocus Uₛ⟩
-  apply (surjective_iff_surjective_pointsMap B (Spec (.of R)) hR X hX
+  apply (surjective_iff_surjective_pointsMap B (AlgebraicGeometry.Spec (.of R)) hR X hX
     V (yoneda.map j ≫ a)).2
-  let fpoints : points B (Spec (.of R)) hR X → Spec (.of R) :=
-    pointsToScheme B (Spec (.of R)) hR base ∘
-      pointsMap B (Spec (.of R)) hR X f
+  let fpoints : points B (AlgebraicGeometry.Spec (.of R)) hR X → AlgebraicGeometry.Spec (.of R) :=
+    pointsToScheme B (AlgebraicGeometry.Spec (.of R)) hR base ∘
+      pointsMap B (AlgebraicGeometry.Spec (.of R)) hR X f
   apply surjective_of_closedMap_and_openMap fpoints
-  · exact (isClosedMap_pointsToScheme B (Spec (.of R)) hR base).comp
-      (isClosed_of_universallyClosed B (Spec (.of R)) hR
-        (isAlgebraicSpace_yoneda B (Spec (.of R)) hR base) f hproper.2.2)
-  · exact (pointTopologyFamily B (Spec (.of R)) hR).etale_isOpenMap
+  · exact (isClosedMap_pointsToScheme B (AlgebraicGeometry.Spec (.of R)) hR base).comp
+      (isClosed_of_universallyClosed B (AlgebraicGeometry.Spec (.of R)) hR
+        (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of R)) hR base) f hproper.2.2)
+  · exact (pointTopologyFamily B (AlgebraicGeometry.Spec (.of R)) hR).etale_isOpenMap
       hX V (yoneda.map j ≫ a) hVEtale
   · intro x hx
     obtain ⟨p, rfl⟩ :=
-      (surjective_iff_surjective_pointsMap B (Spec (.of R)) hR X hX U a).1 haSurj x
+      (surjective_iff_surjective_pointsMap B (AlgebraicGeometry.Spec (.of R)) hR X hX U a).1 haSurj x
     induction p using Quot.inductionOn with
     | h p =>
-      have hpoint : fU (schemePoint B (Spec (.of R)) hR U p) =
+      have hpoint : fU (schemePoint B (AlgebraicGeometry.Spec (.of R)) hR U p) =
           IsLocalRing.closedPoint (CommRingCat.of R) := by
-        change pointsToScheme B (Spec (.of R)) hR base
-          (pointsMap B (Spec (.of R)) hR X f
-            (pointsMap B (Spec (.of R)) hR (yoneda.obj U) a
-              (p.class B (Spec (.of R)) hR (yoneda.obj U)))) = _ at hx
-        have hx' : pointsToScheme B (Spec (.of R)) hR base
-            (pointsMap B (Spec (.of R)) hR (yoneda.obj U) (a ≫ f)
-              (p.class B (Spec (.of R)) hR (yoneda.obj U))) =
+        change pointsToScheme B (AlgebraicGeometry.Spec (.of R)) hR base
+          (pointsMap B (AlgebraicGeometry.Spec (.of R)) hR X f
+            (pointsMap B (AlgebraicGeometry.Spec (.of R)) hR (yoneda.obj U) a
+              (p.class B (AlgebraicGeometry.Spec (.of R)) hR (yoneda.obj U)))) = _ at hx
+        have hx' : pointsToScheme B (AlgebraicGeometry.Spec (.of R)) hR base
+            (pointsMap B (AlgebraicGeometry.Spec (.of R)) hR (yoneda.obj U) (a ≫ f)
+              (p.class B (AlgebraicGeometry.Spec (.of R)) hR (yoneda.obj U))) =
             IsLocalRing.closedPoint (CommRingCat.of R) := by
           simpa only [pointsMap_comp, Function.comp_apply] using hx
         rw [← hchartMap, Category.comp_id] at hx'
@@ -952,14 +954,14 @@ public theorem isReduced_of_isReduced_specialFiber
           ((B.inclusion.map p.value.left) (IsLocalRing.closedPoint p.carrier)) = _
         rw [B.inclusion.map_comp] at hx'
         exact hx'
-      have hpW : schemePoint B (Spec (.of R)) hR U p ∈ W :=
+      have hpW : schemePoint B (AlgebraicGeometry.Spec (.of R)) hR U p ∈ W :=
         mem_reducedOpenLocus_of_reduced_stalk _
           (isReduced_stalk_of_closedPoint_of_flat fU _ hpoint)
       have : AlgebraicGeometry.IsOpenImmersion (T.map j) :=
         inferInstanceAs (AlgebraicGeometry.IsOpenImmersion W.ι)
-      obtain ⟨q, hq⟩ := fieldPoint_factors_through_open B (Spec (.of R)) hR j p
+      obtain ⟨q, hq⟩ := fieldPoint_factors_through_open B (AlgebraicGeometry.Spec (.of R)) hR j p
         ⟨⟨_, hpW⟩, rfl⟩
-      refine ⟨q.class B (Spec (.of R)) hR (yoneda.obj V), ?_⟩
+      refine ⟨q.class B (AlgebraicGeometry.Spec (.of R)) hR (yoneda.obj V), ?_⟩
       rw [pointsMap_comp, Function.comp_apply, hq]
 
 /-- **Stacks 0E0B.** The generic fibre of a proper flat algebraic space over a discrete
@@ -968,46 +970,47 @@ valuation ring with reduced special fibre is reduced. -/
 public theorem isReduced_genericFiber_of_isReduced_specialFiber
     (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (B : BigFppfSite.{u})
-    (hR : B.Contains (Spec (.of R)))
-    (hk : B.Contains (Spec (.of (IsLocalRing.ResidueField R))))
-    (hK : B.Contains (Spec (.of (FractionRing R))))
-    (X : (BigFppfOver B (Spec (.of R)) hR)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of R)) hR X)
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R))))
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of (FractionRing R))))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of R)) hR X)
     (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hR))))
-    (hproper : IsProper B (Spec (.of R)) hR f)
-    (hflat : IsFlat B (Spec (.of R)) hR f)
+    (hproper : IsProper B (AlgebraicGeometry.Spec (.of R)) hR f)
+    (hflat : IsFlat B (AlgebraicGeometry.Spec (.of R)) hR f)
     (hspecial :
       let g : B.obj hk ⟶ B.obj hR :=
         B.inclusion.preimage
-          (Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)))
       HasEtaleLocalProperty B
-        (Spec (.of (IsLocalRing.ResidueField R))) hk
-        ((OverShriek.relocalizeRestrict g).obj X)
-        (fun T : Scheme.{u} => IsReduced T)) :
+        (AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R))) hk
+        ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X)
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)) :
     let g : B.obj hK ⟶ B.obj hR :=
       B.inclusion.preimage
-        (Spec.map (CommRingCat.ofHom (algebraMap R (FractionRing R))))
-    HasEtaleLocalProperty B (Spec (.of (FractionRing R))) hK
-      ((OverShriek.relocalizeRestrict g).obj X)
-      (fun T : Scheme.{u} => IsReduced T) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (FractionRing R))))
+    HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of (FractionRing R))) hK
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) := by
   classical
   intro g
   obtain ⟨U, a, haSurj, haEtale, hredU⟩ :=
     isReduced_of_isReduced_specialFiber R B hR hk X hX f hproper hflat hspecial
-  let D := restrictedChart B (Spec (.of (FractionRing R))) (Spec (.of R)) hK hR g U
-  let aK := D.iso.hom ≫ (OverShriek.relocalizeRestrict g).map a
+  let D := restrictedChart B (AlgebraicGeometry.Spec (.of (FractionRing R))) (AlgebraicGeometry.Spec (.of R)) hK hR g U
+  let aK := D.iso.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map a
   refine ⟨D.base, aK, ?_, ?_, ?_⟩
-  · exact D.presheaf_property (@Surjective.{u}) a haSurj
-  · exact D.presheaf_property (@Etale.{u}) a haEtale
-  · have : IsReduced (B.inclusion.obj U.left) := hredU
+  · exact D.presheaf_property (@AlgebraicGeometry.Surjective.{u}) a haSurj
+  · exact D.presheaf_property (@AlgebraicGeometry.Etale.{u}) a haEtale
+  · have : AlgebraicGeometry.IsReduced (B.inclusion.obj U.left) := hredU
     have hgen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map g) := by
-      rw [show B.inclusion.map g = Spec.map
+      rw [show B.inclusion.map g = AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap R (FractionRing R))) from B.inclusion.map_preimage _]
       exact isOpenImmersion_specFractionRing R
     have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map D.projection) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback D.isPullback.flip hgen
-    exact isReduced_of_isOpenImmersion (B.inclusion.map D.projection)
+    exact AlgebraicGeometry.isReduced_of_isOpenImmersion (B.inclusion.map D.projection)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

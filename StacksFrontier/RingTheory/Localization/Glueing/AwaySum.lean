@@ -61,6 +61,7 @@ right-hand end of the sequence, so it does not subsume the three statements here
 * [Stacks Project, Tag 00EJ](https://stacks.math.columbia.edu/tag/00EJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AwaySum
@@ -281,3 +282,4 @@ theorem exists_eq_of_eq [IsLocalization.Away h Rh] [IsLocalization.Away (h * f) 
 end AwaySum
 
 end
+end Stacks

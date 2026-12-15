@@ -97,7 +97,7 @@ variable {X : Scheme.{u}}
 commutative `𝒪_X`-algebras: the direct image of the structure sheaf of the closed subscheme cut
 out by `I`.  A direct image of a sheaf is a sheaf, so no quotient presheaf has to be
 sheafified. -/
-def quotientAlgebra (I : X.IdealSheafData) : X.QuasicoherentAlgebra :=
+def quotientAlgebra (I : X.IdealSheafData) : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X) :=
   pushforwardAlgebra I.subschemeι
 
 /-- The structural ring map of `𝒪_X / I` over an open `U` is the map on sections induced by the
@@ -109,7 +109,7 @@ theorem hom_app_quotientAlgebra (I : X.IdealSheafData) (U : X.Opens) :
 /-- **`𝒪_X / I` is quasi-coherent.**  A closed immersion is an affine morphism, and a direct
 image of the structure sheaf along an affine morphism is a quasi-coherent algebra. -/
 theorem isQuasicoherent_quotientAlgebra (I : X.IdealSheafData) :
-    Scheme.QuasicoherentAlgebra.IsQuasicoherent (quotientAlgebra I) :=
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (quotientAlgebra I) :=
   isQuasicoherent_pushforwardAlgebra _
 
 /-- The map on sections over an affine open induced by the closed immersion of the subscheme cut
@@ -126,7 +126,7 @@ open.**  Over an affine open the structural ring map is the quotient map by `I.i
 surjective with kernel `I.ideal U`. -/
 theorem isOfFinitePresentation_quotientAlgebra (I : X.IdealSheafData)
     (hI : ∀ U : X.affineOpens, (I.ideal U).FG) :
-    Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (quotientAlgebra I) := by
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (quotientAlgebra I) := by
   intro U hU
   exact finitePresentation_subschemeι_app I hI ⟨U, hU⟩
 
@@ -134,8 +134,8 @@ theorem isOfFinitePresentation_quotientAlgebra (I : X.IdealSheafData)
 [Stacks, Tag 05JS]** when `I` is finitely generated over every affine open. -/
 theorem isQuasicoherent_and_isOfFinitePresentation_quotientAlgebra (I : X.IdealSheafData)
     (hI : ∀ U : X.affineOpens, (I.ideal U).FG) :
-    Scheme.QuasicoherentAlgebra.IsQuasicoherent (quotientAlgebra I) ∧
-      Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (quotientAlgebra I) :=
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (quotientAlgebra I) ∧
+      AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (quotientAlgebra I) :=
   ⟨isQuasicoherent_quotientAlgebra I, isOfFinitePresentation_quotientAlgebra I hI⟩
 
 /-! ### Quotients of an arbitrary finitely presented algebra sheaf -/
@@ -149,7 +149,7 @@ with finitely generated kernel. -/
 theorem isOfFinitePresentation_pushforwardAlgebra_subschemeι_comp {Y : Scheme.{u}} (f : Y ⟶ X)
     [IsAffineHom f] [LocallyOfFinitePresentation f] (I : Y.IdealSheafData)
     (hI : ∀ V : Y.affineOpens, (I.ideal V).FG) :
-    Scheme.QuasicoherentAlgebra.IsOfFinitePresentation
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation
       (pushforwardAlgebra (I.subschemeι ≫ f)) := by
   intro U hU
   change RingHom.FinitePresentation ((I.subschemeι ≫ f).app U).hom
@@ -161,7 +161,7 @@ theorem isOfFinitePresentation_pushforwardAlgebra_subschemeι_comp {Y : Scheme.{
 /-- Such a closed subscheme is affine over `X`, so its direct image is quasi-coherent. -/
 theorem isQuasicoherent_pushforwardAlgebra_subschemeι_comp {Y : Scheme.{u}} (f : Y ⟶ X)
     [IsAffineHom f] (I : Y.IdealSheafData) :
-    Scheme.QuasicoherentAlgebra.IsQuasicoherent (pushforwardAlgebra (I.subschemeι ≫ f)) :=
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (pushforwardAlgebra (I.subschemeι ≫ f)) :=
   isQuasicoherent_pushforwardAlgebra _
 
 /-! ### `Sym(F)/I` for `F` free of finite rank -/
@@ -171,13 +171,13 @@ the direct image of the structure sheaf of the closed subscheme of affine `n`-sp
 `I`.  For `n` finite this is `Sym(F)/I` with `F` free of rank `n`, which is the shape of the
 members of the directed system of [Stacks, Tag 05JS]. -/
 def polynomialQuotientAlgebra (X : Scheme.{u}) (n : Type u)
-    (I : (𝔸(n; X)).IdealSheafData) : X.QuasicoherentAlgebra :=
+    (I : (𝔸(n; X)).IdealSheafData) : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X) :=
   pushforwardAlgebra (I.subschemeι ≫ 𝔸(n; X) ↘ X)
 
 /-- **`𝒪_X[x_i] / I` is quasi-coherent.** -/
 theorem isQuasicoherent_polynomialQuotientAlgebra (X : Scheme.{u}) (n : Type u)
     (I : (𝔸(n; X)).IdealSheafData) :
-    Scheme.QuasicoherentAlgebra.IsQuasicoherent (polynomialQuotientAlgebra X n I) :=
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (polynomialQuotientAlgebra X n I) :=
   isQuasicoherent_pushforwardAlgebra_subschemeι_comp _ I
 
 /-- **`𝒪_X[x_i] / I` is of finite presentation** for finitely many variables and `I` finitely
@@ -186,7 +186,7 @@ that [Stacks, Tag 05JS] needs. -/
 theorem isOfFinitePresentation_polynomialQuotientAlgebra (X : Scheme.{u}) (n : Type u)
     [Finite n] (I : (𝔸(n; X)).IdealSheafData)
     (hI : ∀ V : (𝔸(n; X)).affineOpens, (I.ideal V).FG) :
-    Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (polynomialQuotientAlgebra X n I) :=
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (polynomialQuotientAlgebra X n I) :=
   isOfFinitePresentation_pushforwardAlgebra_subschemeι_comp _ I hI
 
 /-- **`𝒪_X[x_i] / I` satisfies both conditions imposed on the members of the directed system of
@@ -194,8 +194,8 @@ theorem isOfFinitePresentation_polynomialQuotientAlgebra (X : Scheme.{u}) (n : T
 theorem isQuasicoherent_and_isOfFinitePresentation_polynomialQuotientAlgebra
     (X : Scheme.{u}) (n : Type u) [Finite n] (I : (𝔸(n; X)).IdealSheafData)
     (hI : ∀ V : (𝔸(n; X)).affineOpens, (I.ideal V).FG) :
-    Scheme.QuasicoherentAlgebra.IsQuasicoherent (polynomialQuotientAlgebra X n I) ∧
-      Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (polynomialQuotientAlgebra X n I) :=
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (polynomialQuotientAlgebra X n I) ∧
+      AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (polynomialQuotientAlgebra X n I) :=
   ⟨isQuasicoherent_polynomialQuotientAlgebra X n I,
     isOfFinitePresentation_polynomialQuotientAlgebra X n I hI⟩
 

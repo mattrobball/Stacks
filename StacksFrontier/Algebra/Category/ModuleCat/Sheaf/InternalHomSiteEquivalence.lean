@@ -96,7 +96,7 @@ through `eq_of_heq`, the two sides of the resulting equation having definitional
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open CategoryTheory Opposite _root_.Stacks.AlgebraicGeometry
 open Stacks.PresheafOfModules.InternalHom
 
 universe u v w m u' v'
@@ -109,17 +109,17 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 
 /-- The forward functor of the equivalence of slices `C/W ≌ D/e(W)` is continuous for the
 localized topologies. -/
-instance postEquivFunctorIsContinuous (W : C) :
+instance _root_.Stacks.CategoryTheory.Over.postEquivFunctorIsContinuous (W : C) :
     (Over.postEquiv (X := W) e).functor.IsContinuous (J.over W) (K.over (e.functor.obj W)) :=
-  Functor.isContinuous_overPost J K e.functor W
+  Stacks.CategoryTheory.Functor.isContinuous_overPost J K e.functor W
 
 /-- The backward functor of the equivalence of slices `C/W ≌ D/e(W)` is continuous for the
 localized topologies: it is `Over.post e.inverse` followed by `Over.map` of the unit. -/
-instance postEquivInverseIsContinuous (W : C) :
+instance _root_.Stacks.CategoryTheory.Over.postEquivInverseIsContinuous (W : C) :
     (Over.postEquiv (X := W) e).inverse.IsContinuous (K.over (e.functor.obj W)) (J.over W) := by
   have h₁ : (Over.post (X := e.functor.obj W) e.inverse).IsContinuous (K.over (e.functor.obj W))
       (J.over (e.inverse.obj (e.functor.obj W))) :=
-    Functor.isContinuous_overPost K J e.inverse _
+    Stacks.CategoryTheory.Functor.isContinuous_overPost K J e.inverse _
   have h₂ : (Over.map (e.unitIso.inv.app W)).IsContinuous
       (J.over ((e.functor ⋙ e.inverse).obj W)) (J.over ((𝟭 C).obj W)) := inferInstance
   exact Functor.isContinuous_comp _ _ _ (J.over (e.inverse.obj (e.functor.obj W))) _

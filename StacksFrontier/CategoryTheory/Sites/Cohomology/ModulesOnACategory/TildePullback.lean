@@ -121,11 +121,11 @@ section Site
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 /-- The sections of the structure sheaf of a ringed site, as a presheaf of rings, commute. -/
-instance commSections_ringSheaf (Z : RingedSite.{u, u, u}) :
+instance commSections_ringSheaf (Z : AlgebraicGeometry.RingedSite.{u, u, u}) :
     Stacks.TerminalBaseChange.CommSections (Stacks.SheafOfModules.Tensor.ringSheaf Z.O).obj :=
   ⟨fun U x y => mul_comm (G := (Z.O.obj.obj U : Type u)) x y⟩
 
-variable {Z : RingedSite.{u, u, u}}
+variable {Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   {t : Z.C} (ht : IsTerminal t)
 
@@ -229,7 +229,7 @@ open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 open Stacks.Cohomology.DerivedPullbackCompositionOnTopoi
   (isIso_derivedPullbackComparison_app_of_isKFlat)
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   {t : Y.C} (ht : IsTerminal t) (hut : IsTerminal (f.u.obj t))
@@ -238,9 +238,9 @@ attribute [local instance] AlgebraicGeometry.RingedSite.derivedPullbackHasLeftDe
 
 /-- The inverse image of sheaves of modules along `f` is additive, being a left adjoint. -/
 local instance additive_pullbackTopos' : f.toRingedToposSiteHom.pullbackTopos.Additive :=
-  have := RingedToposSiteHom.pushforwardTopos_additive.{u} f.toRingedToposSiteHom
+  have := AlgebraicGeometry.RingedToposSiteHom.pushforwardTopos_additive.{u} f.toRingedToposSiteHom
   Adjunction.left_adjoint_additive
-    (RingedToposSiteHom.pullbackPushforwardAdjunctionTopos f.toRingedToposSiteHom)
+    (AlgebraicGeometry.RingedToposSiteHom.pullbackPushforwardAdjunctionTopos f.toRingedToposSiteHom)
 
 /-- The structure map `O_D(t) ⟶ O_C(u t)` of a morphism of ringed sites at an object `t`. -/
 abbrev structureMapAt (t : Y.C) :
@@ -283,7 +283,7 @@ def pullbackSheafifiedBaseChangeIso :
 /-- **The derived tilde functor** `M ↦ ε^*(M ⊗^L_{O(s)} O)` on a ringed site with a terminal
 object `s`: the derived pullback of
 `Stacks.ModulesOnACategory.TerminalMorphismOfSites.Lpullback` followed by sheafification. -/
-abbrev tilde {Z : RingedSite.{u, u, u}}
+abbrev tilde {Z : AlgebraicGeometry.RingedSite.{u, u, u}}
     [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     {s : Z.C} (hs : IsTerminal s) :
     DerivedCategory (ModuleCat.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O).obj.obj (op s))) ⥤
@@ -294,7 +294,7 @@ abbrev tilde {Z : RingedSite.{u, u, u}}
 
 /-- The comparison exhibiting `tilde` as the total left derived functor of the sheafified base
 change. -/
-abbrev tildeComparison {Z : RingedSite.{u, u, u}}
+abbrev tildeComparison {Z : AlgebraicGeometry.RingedSite.{u, u, u}}
     [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     {s : Z.C} (hs : IsTerminal s) :
     DerivedCategory.Q ⋙ tilde hs ⟶
@@ -307,7 +307,7 @@ abbrev tildeComparison {Z : RingedSite.{u, u, u}}
       (Stacks.SheafOfModules.Tensor.ringSheaf Z.O).obj hs)
 
 /-- `tilde` is a total left derived functor of the sheafified base change. -/
-instance isLeftDerivedFunctor_tilde {Z : RingedSite.{u, u, u}}
+instance isLeftDerivedFunctor_tilde {Z : AlgebraicGeometry.RingedSite.{u, u, u}}
     [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     {s : Z.C} (hs : IsTerminal s) :
     (tilde hs).IsLeftDerivedFunctor (tildeComparison hs)
@@ -322,7 +322,7 @@ instance isLeftDerivedFunctor_tilde {Z : RingedSite.{u, u, u}}
       (Stacks.SheafOfModules.Tensor.ringSheaf Z.O).obj hs)
 
 /-- `tilde` is computed degreewise on a K-flat complex. -/
-theorem isIso_tildeComparison_app {Z : RingedSite.{u, u, u}}
+theorem isIso_tildeComparison_app {Z : AlgebraicGeometry.RingedSite.{u, u, u}}
     [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     {s : Z.C} (hs : IsTerminal s)
     (P : CochainComplex

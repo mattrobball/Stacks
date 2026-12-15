@@ -68,15 +68,15 @@ theorem finite_globalSections_inverseImage_of_isConstructible {X : Scheme.{u}}
 end Sheaf
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
 /-- The second projection of `𝔸¹_k ×_k 𝔸¹_k` is locally of finite type. -/
 private theorem locallyOfFiniteType_pullback_snd_affineLineStructureMap (K : Type u) [Field K] :
     LocallyOfFiniteType (pullback.snd (affineLineStructureMap K) (affineLineStructureMap K)) := by
-  have : LocallyOfFiniteType (affineLineStructureMap K) := locallyOfFiniteType_specPolynomial K
+  have : LocallyOfFiniteType (affineLineStructureMap K) := AlgebraicGeometry.locallyOfFiniteType_specPolynomial K
   exact MorphismProperty.of_isPullback (P := @LocallyOfFiniteType)
     (IsPullback.of_hasPullback (affineLineStructureMap K) (affineLineStructureMap K)) inferInstance
 
@@ -84,11 +84,11 @@ omit [Fintype k] in
 /-- The affine plane `𝔸¹_k ×_k 𝔸¹_k` is Noetherian: it is of finite type over the Noetherian
 scheme `𝔸¹_k`. -/
 theorem isNoetherian_pullback_affineLineStructureMap :
-    AlgebraicGeometry.IsNoetherian (pullback 𝔸f 𝔸f) := by
+    AlgebraicGeometry.IsNoetherian (Limits.pullback 𝔸f 𝔸f) := by
   have := locallyOfFiniteType_pullback_snd_affineLineStructureMap k
-  have : IsLocallyNoetherian (pullback 𝔸f 𝔸f) :=
+  have : IsLocallyNoetherian (Limits.pullback 𝔸f 𝔸f) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd 𝔸f 𝔸f)
-  have : CompactSpace ↥(pullback 𝔸f 𝔸f) :=
+  have : CompactSpace ↥(Limits.pullback 𝔸f 𝔸f) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd 𝔸f 𝔸f)
   exact ⟨⟩
 
@@ -109,7 +109,7 @@ theorem isConstructibleEtaleModule_fourierIntegrand
 /-- **The cohomology sheaves of the Fourier transform of a constructible sheaf have finite
 geometric stalks.** -/
 theorem finite_globalSections_inverseImage_homology_fourierTransform_of_isConstructible
-    (j : CompactificationOf (Over.mk 𝔸f)) (A : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) (A : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
     (hA : IsConstructibleEtaleModule Λ A) (i : ℤ) (Ω : Type u) [Field Ω] [IsAlgClosed Ω]
     (w : Spec (.of Ω) ⟶ Spec (.of (Polynomial k))) :
     Finite ((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of Ω))).obj
@@ -120,7 +120,7 @@ theorem finite_globalSections_inverseImage_homology_fourierTransform_of_isConstr
 
 /-- **The cohomology sheaves of the Fourier transform of a constructible sheaf are
 constructible** ([Stacks, Tag 0GL0] for `R pr₂!` of the constructible integrand). -/
-theorem isConstructibleEtaleModule_homology_fourierTransform (j : CompactificationOf (Over.mk 𝔸f))
+theorem isConstructibleEtaleModule_homology_fourierTransform (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
     (A : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (hA : IsConstructibleEtaleModule Λ A)
     (i : ℤ) :
     IsConstructibleEtaleModule Λ ((DerivedCategory.Plus.homologyFunctor _ i).obj
@@ -151,10 +151,10 @@ theorem isConstructibleEtaleModule_homology_fourierTransform (j : Compactificati
     (IsPullback.of_hasPullback 𝔸f 𝔸f) inferInstance
   have : LocallyOfFinitePresentation pr₂ :=
     LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 ‹_›
-  let B' := BigEtaleSite.ofSet ({(pullback 𝔸f 𝔸f : Scheme.{u}), Spec (.of (Polynomial k))} :
+  let B' := AlgebraicGeometry.BigEtaleSite.ofSet ({(Limits.pullback 𝔸f 𝔸f : Scheme.{u}), Spec (.of (Polynomial k))} :
     Set Scheme.{u})
-  have hX : B'.Contains (pullback 𝔸f 𝔸f) := BigEtaleSite.contains_ofSet _ (by simp)
-  have hY : B'.Contains (Spec (.of (Polynomial k))) := BigEtaleSite.contains_ofSet _ (by simp)
+  have hX : B'.Contains (Limits.pullback 𝔸f 𝔸f) := AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)
+  have hY : B'.Contains (Spec (.of (Polynomial k))) := AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)
   have : CompactSpace (B'.obj _ hY).obj :=
     inferInstanceAs (CompactSpace (Spec (.of (Polynomial k))))
   have : QuasiSeparatedSpace (B'.obj _ hY).obj :=

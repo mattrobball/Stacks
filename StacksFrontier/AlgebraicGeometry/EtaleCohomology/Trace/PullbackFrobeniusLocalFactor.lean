@@ -71,7 +71,7 @@ public theorem inverseImageClosureEquiv_algebraMap [Finite (X'.residueField x')]
 /-- The morphism of geometric points from the image of the geometric point at `x'` to the geometric
 point at `g x'`, given by `κ̄(g x') ≅ κ̄(x')`. -/
 public def inverseImagePointHom [Finite (X'.residueField x')] :
-    GeometricPoint.Hom ((geometricPointAt X' x').map g) (geometricPointAt X (g x')) where
+    AlgebraicGeometry.GeometricPoint.Hom ((geometricPointAt X' x').map g) (geometricPointAt X (g x')) where
   hom := Spec.map (CommRingCat.ofHom (inverseImageClosureEquiv g x').toRingHom)
   comm := by
     change Spec.map _ ≫ Spec.map (CommRingCat.ofHom (algebraMap (X.residueField (g x'))
@@ -116,7 +116,7 @@ public theorem frobeniusPointHom_map_comp_inverseImagePointHom
     (hbij : Function.Bijective (g.residueFieldMap x').hom) :
     ((frobeniusPointHom X' x').map g).comp (inverseImagePointHom g x') =
       (inverseImagePointHom g x').comp (frobeniusPointHom X (g x')) := by
-  refine GeometricPoint.Hom.ext_of_hom ?_
+  refine AlgebraicGeometry.GeometricPoint.Hom.ext_of_hom ?_
   change Spec.map _ ≫ Spec.map _ = Spec.map _ ≫ Spec.map _
   rw [← Spec.map_comp, ← Spec.map_comp]
   congr 1
@@ -131,9 +131,9 @@ public def inverseImageStalkIso (F : EtaleModules.{u, r} Λ X) :
     (Scheme.pointSmallEtale (geometricPointAt X (g x')).hom).sheafFiber.obj F ≅
       (Scheme.pointSmallEtale (geometricPointAt X' x').hom).sheafFiber.obj
         ((etaleModuleInverseImage.{u, r} Λ g).obj F) :=
-  (Point.sheafFiberIsoOfIso (A := ModuleCat.{max (u + 1) r} Λ)
-      (@asIso _ _ _ _ (smallEtalePointHom X (inverseImagePointHom g x'))
-        (smallEtalePointHom_isIso _ _))).app F ≪≫
+  (CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfIso (A := ModuleCat.{max (u + 1) r} Λ)
+      (@asIso _ _ _ _ (AlgebraicGeometry.smallEtalePointHom X (inverseImagePointHom g x'))
+        (AlgebraicGeometry.smallEtalePointHom_isIso _ _))).app F ≪≫
     ((etaleModuleStalkPullbackIso Λ g (geometricPointAt X' x').hom).app F).symm
 
 /-- **The geometric Frobenius on the stalk of an inverse image** at a point whose residue field
@@ -146,7 +146,7 @@ public theorem frobeniusStalk_inverseImage_eq_conj
       (inverseImageStalkIso g x' Λ F).inv ≫
         frobeniusStalk (ModuleCat.{max (u + 1) r} Λ) X (g x') F ≫
           (inverseImageStalkIso g x' Λ F).hom := by
-  have hc := congrArg (smallEtalePointHom X)
+  have hc := congrArg (AlgebraicGeometry.smallEtalePointHom X)
     (frobeniusPointHom_map_comp_inverseImagePointHom g x' hbij)
   rw [smallEtalePointHom_comp ((frobeniusPointHom X' x').map g) (inverseImagePointHom g x')
       (((frobeniusPointHom X' x').map g).comp (inverseImagePointHom g x')) rfl,
@@ -157,13 +157,13 @@ public theorem frobeniusStalk_inverseImage_eq_conj
   simp only [Point.Hom.sheafFiber_comp, NatTrans.comp_app] at h3
   rw [← cancel_epi (inverseImageStalkIso g x' Λ F).hom, Iso.hom_inv_id_assoc]
   change ((Point.Hom.sheafFiber (A := ModuleCat.{max (u + 1) r} Λ)
-      (smallEtalePointHom X (inverseImagePointHom g x'))).app F ≫
+      (AlgebraicGeometry.smallEtalePointHom X (inverseImagePointHom g x'))).app F ≫
       (etaleModuleStalkPullbackIso Λ g (geometricPointAt X' x').hom).inv.app F) ≫
-      (Point.Hom.sheafFiber (smallEtalePointHom X' (frobeniusPointHom X' x'))).app
+      (Point.Hom.sheafFiber (AlgebraicGeometry.smallEtalePointHom X' (frobeniusPointHom X' x'))).app
         ((etaleModuleInverseImage Λ g).obj F) =
-    (Point.Hom.sheafFiber (smallEtalePointHom X (frobeniusPointHom X (g x')))).app F ≫
+    (Point.Hom.sheafFiber (AlgebraicGeometry.smallEtalePointHom X (frobeniusPointHom X (g x')))).app F ≫
       (Point.Hom.sheafFiber (A := ModuleCat.{max (u + 1) r} Λ)
-        (smallEtalePointHom X (inverseImagePointHom g x'))).app F ≫
+        (AlgebraicGeometry.smallEtalePointHom X (inverseImagePointHom g x'))).app F ≫
       (etaleModuleStalkPullbackIso Λ g (geometricPointAt X' x').hom).inv.app F
   rw [Category.assoc, ← smallEtalePointHom_sheafFiber_comp_etaleModuleStalkPullbackIso_inv g
     (frobeniusPointHom X' x') Λ F, ← Category.assoc, h3, Category.assoc]

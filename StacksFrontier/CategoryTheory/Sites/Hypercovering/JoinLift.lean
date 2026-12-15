@@ -87,8 +87,8 @@ def joinLiftSieve (K : SimplicialObject (FormalCoproduct.{w} C)) (m n : ℕ) {A 
     (s₁ : (FormalCoproduct.incl C).obj A ⟶ K.obj (op ⦋m⦌))
     (s₂ : (FormalCoproduct.incl C).obj A ⟶ K.obj (op ⦋n⦌)) : Sieve A where
   arrows _ g := ∃ t : (FormalCoproduct.incl C).obj _ ⟶ K.obj (op ⦋m + n + 1⦌),
-    t ≫ K.map (joinFst m n).op = (FormalCoproduct.incl C).map g ≫ s₁ ∧
-      t ≫ K.map (joinSnd m n).op = (FormalCoproduct.incl C).map g ≫ s₂
+    t ≫ K.map (SSet.stdSimplex.joinFst m n).op = (FormalCoproduct.incl C).map g ≫ s₁ ∧
+      t ≫ K.map (SSet.stdSimplex.joinSnd m n).op = (FormalCoproduct.incl C).map g ≫ s₂
   downward_closed := by
     rintro A' A'' g ⟨t, h₁, h₂⟩ h
     refine ⟨(FormalCoproduct.incl C).map h ≫ t, ?_, ?_⟩
@@ -209,9 +209,9 @@ theorem joinLiftSieve_mem_over (P : Pretopology C) {X : C}
       (isCoveringOver_joinProdLift P.toGrothendieck.toPretopology K m n hQ) (prod.lift s₁ s₂))
   rintro A' g ⟨t, ht⟩
   refine ⟨t, ?_, ?_⟩
-  · rw [show K.map (joinFst m n).op = joinProdLift K m n ≫ prod.fst from
+  · rw [show K.map (SSet.stdSimplex.joinFst m n).op = joinProdLift K m n ≫ prod.fst from
       (prod.lift_fst _ _).symm, ← Category.assoc, ht, Category.assoc, prod.lift_fst]
-  · rw [show K.map (joinSnd m n).op = joinProdLift K m n ≫ prod.snd from
+  · rw [show K.map (SSet.stdSimplex.joinSnd m n).op = joinProdLift K m n ≫ prod.snd from
       (prod.lift_snd _ _).symm, ← Category.assoc, ht, Category.assoc, prod.lift_snd]
 
 end Over

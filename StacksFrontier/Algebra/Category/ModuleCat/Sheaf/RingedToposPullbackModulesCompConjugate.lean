@@ -20,7 +20,8 @@ compositor of direct images and `t`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 namespace AlgebraicGeometry.RingedToposHom
 
@@ -52,6 +53,7 @@ theorem conjugateEquiv_pullbackModulesCompIso_inv_comp (f : RingedToposHom X Y)
       t.pushforwardModulesIso.inv ≫ (pushforwardModulesCompIso f g).hom := by
   rw [← conjugateEquiv_comp _ (pullbackAdjPushforwardModules (g.comp f)), TwoIso.pullbackModulesIso,
     Stacks.CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_hom, pullbackModulesCompIso,
-    Adjunction.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_inv]
+    CategoryTheory.Adjunction.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_inv]
 
 end AlgebraicGeometry.RingedToposHom
+end Stacks

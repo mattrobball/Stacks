@@ -22,9 +22,11 @@ injectively.
   principal ideal domain
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace PadicInt
+open scoped _root_.PadicInt
 
 /-- A `ℤ_[p]`-module on which multiplication by `p` is injective is flat.
 
@@ -59,3 +61,4 @@ public theorem flat_of_forall_smul_eq_zero {p : ℕ} [Fact p.Prime] {M : Type*}
 end PadicInt
 
 end
+end Stacks

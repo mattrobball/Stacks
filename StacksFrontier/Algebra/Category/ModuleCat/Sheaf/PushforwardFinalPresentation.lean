@@ -55,7 +55,7 @@ structure sheaf it is the comparison `S ⟶ F^*R` followed by the inverse of `F_
 invertible; both sides preserve colimits, so the mechanism of
 `Stacks.SheafOfModules.isIso_app_of_hasGlobalPresentation` applies. -/
 theorem isIso_pullbackPushforwardAdjunction_unit_app_of_hasGlobalPresentation
-    [IsIso φ] {M : _root_.SheafOfModules.{u} S} (hM : M.HasGlobalPresentation) :
+    [IsIso φ] {M : _root_.SheafOfModules.{u} S} (hM : (SheafOfModules.HasGlobalPresentation M)) :
     IsIso ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).unit.app M) := by
   have h₁ : PreservesColimitsOfSize.{u, u} (_root_.SheafOfModules.pushforward.{u} φ) :=
     pushforward_preservesColimits F φ
@@ -82,8 +82,8 @@ presentation and a map `c : P ⟶ N` whose restriction `F^*c` is invertible; nam
 the counit. -/
 theorem exists_hasGlobalPresentation_isIso_pushforward_map
     [IsIso φ] {N : _root_.SheafOfModules.{u} R}
-    (hN : ((_root_.SheafOfModules.pushforward.{u} φ).obj N).HasGlobalPresentation) :
-    ∃ (P : _root_.SheafOfModules.{u} R) (c : P ⟶ N), P.HasGlobalPresentation ∧
+    (hN : (SheafOfModules.HasGlobalPresentation ((_root_.SheafOfModules.pushforward.{u} φ).obj N))) :
+    ∃ (P : _root_.SheafOfModules.{u} R) (c : P ⟶ N), (SheafOfModules.HasGlobalPresentation P) ∧
       IsIso ((_root_.SheafOfModules.pushforward.{u} φ).map c) := by
   let adj := _root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ
   have hη := isIso_pullbackPushforwardAdjunction_unit_app_of_hasGlobalPresentation F φ hN

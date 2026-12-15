@@ -73,8 +73,8 @@ variable {A : Type*} [Category* A] [Abelian A] [EnoughInjectives A] [HasDerivedC
 /-- The complex `I[0]` of an injective object computes the right derived functor of `F` on
 `K⁺(𝒜)`, in the sense of [Stacks, Tag 05SX]. -/
 theorem computesRightDerived_singleFunctor_obj_of_injective (I : A) [Injective I] :
-    (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).ComputesRightDerived
-      (HomotopyCategory.Plus.quasiIso A) ((HomotopyCategory.Plus.singleFunctor A 0).obj I) := by
+    (CategoryTheory.Functor.ComputesRightDerived (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso A) ((HomotopyCategory.Plus.singleFunctor A 0).obj I)) := by
   have hres (K : HomotopyCategory.Plus A) :
       ∃ (Y : HomotopyCategory.Plus A) (f : K ⟶ Y)
         (_ : HomotopyCategory.Plus.quasiIso A f),
@@ -94,7 +94,7 @@ theorem computesRightDerived_singleFunctor_obj_of_injective (I : A) [Injective I
   have : ∀ m : ℤ, Injective (((HomotopyCategory.Plus.singleFunctor A 0).obj I).obj.as.X m) :=
     fun m ↦ inferInstanceAs
       (Injective (((HomologicalComplex.single A (ComplexShape.up ℤ) 0).obj I).X m))
-  exact (Functor.computesRightDerived_iff_isIso_app
+  exact (CategoryTheory.Functor.computesRightDerived_iff_isIso_app
     (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
     DerivedCategory.Plus.Qh F.rightDerivedFunctorPlus
     (HomotopyCategory.Plus.quasiIso A) F.rightDerivedFunctorPlusUnith
@@ -111,10 +111,10 @@ theorem isLE_obj_of_isZero_rightDerived [PreservesFiniteLimits F] (n : ℕ)
       DerivedCategory.Qh ⋙ RF)
     [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
     (E : DerivedCategory A) (b : ℤ) (hE : E.IsLE b) : (RF.obj E).IsLE (b + n - 1) :=
-  (((Functor.hasRightDerivedFunctor_of_isZero_rightDerived F F.rightDerivedFunctorPlus
+  (((CategoryTheory.Functor.hasRightDerivedFunctor_of_isZero_rightDerived F F.rightDerivedFunctorPlus
     F.rightDerivedFunctorPlusUnith
-    (fun X ↦ (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).ComputesRightDerived
-      (HomotopyCategory.Plus.quasiIso A) ((HomotopyCategory.Plus.singleFunctor A 0).obj X))
+    (fun X ↦ (CategoryTheory.Functor.ComputesRightDerived (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso A) ((HomotopyCategory.Plus.singleFunctor A 0).obj X)))
     (fun _ ↦ Iff.rfl)
     (fun X ↦ ⟨Injective.under X, Injective.ι X, inferInstance,
       computesRightDerived_singleFunctor_obj_of_injective F _⟩)
@@ -159,7 +159,7 @@ theorem isLE_etaleModuleDerivedExtensionByZeroUnbounded_obj {U X : Scheme.{u}} (
 `Rf_! = R(fbar)_* ∘ j_!` sends objects living in degrees `≤ b` to objects living in degrees
 `≤ b + n - 1`. -/
 theorem isLE_derivedLowerShriekUnbounded_obj {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (n : ℕ)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (n : ℕ)
     (hn : ∀ F : EtaleModules.{u, r} Λ j.space,
       IsZero (((etaleModuleDirectImage.{u, r} Λ j.toBase).rightDerived n).obj F))
     (E : DerivedCategory (EtaleModules.{u, r} Λ X)) (b : ℤ) (hE : E.IsLE b) :
@@ -169,7 +169,7 @@ theorem isLE_derivedLowerShriekUnbounded_obj {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- The unbounded derived lower shriek is additive. -/
 instance derivedLowerShriekUnbounded_additive {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     (derivedLowerShriekUnbounded.{u, r} f j Λ).Additive := by
   let := etaleModuleDerivedDirectImageUnboundedCommShift.{u, r} Λ j.toBase
   have := etaleModuleDerivedDirectImageUnbounded_isTriangulated.{u, r} Λ j.toBase
@@ -183,7 +183,7 @@ instance derivedLowerShriekUnbounded_additive {X Y : Scheme.{u}} (f : X ⟶ Y)
 `Rf_! = R(fbar)_* ∘ j_!` sends objects living in degrees `≥ a` to objects living in degrees
 `≥ a - (n - 1)`. -/
 theorem isGE_obj_of_derivedLowerShriekUnbounded_adjunction {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (n : ℕ)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (n : ℕ)
     (hn : ∀ F : EtaleModules.{u, r} Λ j.space,
       IsZero (((etaleModuleDirectImage.{u, r} Λ j.toBase).rightDerived n).obj F))
     {G : DerivedCategory (EtaleModules.{u, r} Λ Y) ⥤ DerivedCategory (EtaleModules.{u, r} Λ X)}

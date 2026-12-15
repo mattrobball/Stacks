@@ -122,13 +122,15 @@ mathematical hypotheses on the data.
 * [Stacks Project, Tag 0G3E](https://stacks.math.columbia.edu/tag/0G3E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 /-- **The universal property of a reflector onto a class of objects.** If `L` is left adjoint to
 the inclusion of the objects satisfying `P`, then for `E` satisfying `P` precomposition with the
@@ -156,6 +158,7 @@ theorem bijective_precomp_adjunction_unit {C : Type u} [Category.{v} C] (P : Obj
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -169,7 +172,7 @@ the unbounded derived unit and the localization of `R.ι` are invertible. -/
 private theorem exists_injectiveResolution_isIso_derivedUnit
     (K : CochainComplex (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) ℤ)
     (b : ℤ) [K.IsGE b] :
-    ∃ R : K.InjectiveResolution, R.cocomplex.IsStrictlyGE b ∧ R.cocomplex.IsKInjective ∧
+    ∃ R : (CochainComplex.InjectiveResolution K), R.cocomplex.IsStrictlyGE b ∧ R.cocomplex.IsKInjective ∧
       IsIso ((moduleGlobalSectionsDerivedUnit X A ρ).app R.cocomplex) ∧
       IsIso (DerivedCategory.Q.map R.ι) := by
   obtain ⟨R, -, hRGE⟩ := CochainComplex.exists_injectiveResolution_isStrictlyGE b K
@@ -208,9 +211,9 @@ theorem nonempty_iso_derivedGlobalSectionsOverUnbounded_of_plus
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).obj
         ⟨R.cocomplex, R.boundedBelow⟩)) := inferInstance
   have _ := hplusUnit
-  have hmap : IsIso ((moduleGlobalSectionsOver X A ρ).mapHomologicalComplexDerivedUnit
-      R.boundedBelow) := by
-    dsimp only [Functor.mapHomologicalComplexDerivedUnit]
+  have hmap : IsIso ((CategoryTheory.Functor.mapHomologicalComplexDerivedUnit (moduleGlobalSectionsOver X A ρ)
+      R.boundedBelow)) := by
+    dsimp only [CategoryTheory.Functor.mapHomologicalComplexDerivedUnit]
     infer_instance
   have hQh : IsIso (DerivedCategory.Plus.Qh.map
       (HomotopyCategory.Plus.quotientHomMk hK R.boundedBelow R.ι)) :=
@@ -225,8 +228,8 @@ theorem nonempty_iso_derivedGlobalSectionsOverUnbounded_of_plus
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).app ⟨K, hK⟩).symm ≪≫
         asIso (DerivedCategory.Plus.Qh.map
           (HomotopyCategory.Plus.quotientHomMk hK R.boundedBelow R.ι))) ≪≫
-    (asIso ((moduleGlobalSectionsOver X A ρ).mapHomologicalComplexDerivedUnit
-      R.boundedBelow)).symm ≪≫
+    (asIso ((CategoryTheory.Functor.mapHomologicalComplexDerivedUnit (moduleGlobalSectionsOver X A ρ)
+      R.boundedBelow))).symm ≪≫
     asIso ((moduleGlobalSectionsDerivedUnit X A ρ).app R.cocomplex) ≪≫
     (derivedGlobalSectionsOverUnbounded X A ρ).mapIso (asIso (DerivedCategory.Q.map R.ι)).symm⟩
 
@@ -248,7 +251,7 @@ theorem nonempty_iso_siteCohomologyOver_homologyFunctor
     ((CochainComplex.singleFunctor
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj F) 0
   exact ⟨(DerivedCategory.homologyFunctor (ModuleCat.{u} A) j).mapIso
-    ((moduleGlobalSectionsOver X A ρ).rightDerivedFunctorPlusInjectiveResolutionIso F R ≪≫
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso (moduleGlobalSectionsOver X A ρ) F R) ≪≫
       asIso ((moduleGlobalSectionsDerivedUnit X A ρ).app R.cocomplex) ≪≫
       (derivedGlobalSectionsOverUnbounded X A ρ).mapIso
         ((asIso (DerivedCategory.Q.map R.ι)).symm ≪≫
@@ -336,7 +339,7 @@ adjunction, and a bounded below representative of `ℱ^∧` is produced as well"
 theorem exists_iso_and_pages_derivedCompletion_globalSections
     (hI : I.FG) (h𝓘 : IsIdealSheafGeneratedBy A I X ρ 𝓘) :
     let Pm : ObjectProperty (DerivedCategory (ModuleCat.{u} A)) :=
-      fun L ↦ _root_.IsDerivedComplete I L
+      fun L ↦ Stacks.IsDerivedComplete I L
     let Ps : ObjectProperty
         (DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))) :=
       IsDerivedComplete.{u, u, u, u} X 𝓘
@@ -377,7 +380,7 @@ theorem exists_iso_and_pages_derivedCompletion_globalSections
           cokernel (Subobject.ofLE (M.inducedFiltrationStep (i + j) (-j + 1))
             (M.inducedFiltrationStep (i + j) (-j)) (hF (i + j) (by omega))))) ∧
       Nonempty (DerivedCategory.Q.obj Kc ≅ (completionSheaf ⋙ Ps.ι).obj F0) ∧
-      ∀ (Ires : Kc.CartanEilenbergResolution)
+      ∀ (Ires : (CochainComplex.CartanEilenbergResolution Kc))
         [HomologicalComplex₂.HasTotal
           ((((moduleGlobalSectionsOver X A ρ).mapHomologicalComplex
             (ComplexShape.up ℤ)).mapHomologicalComplex (ComplexShape.up ℤ)).obj Ires.bicomplex)
@@ -416,13 +419,13 @@ theorem exists_iso_and_pages_derivedCompletion_globalSections
       ((DerivedCategory.singleFunctor
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj F)
     refine ⟨?_ ≪≫ eid.symm⟩
-    exact (ObjectProperty.isoOfReflection
-      (fun L ↦ _root_.IsDerivedComplete (Ideal.span (Set.range a)) L)
+    exact (CategoryTheory.ObjectProperty.isoOfReflection
+      (fun L ↦ Stacks.IsDerivedComplete (Ideal.span (Set.range a)) L)
       (DerivedCompletion.derivedCompletionUnit A a) adj.unit
       (DerivedCompletion.derivedCompletion_isReflection A a).1
       (fun Z ↦ (completion.obj Z).property)
       (DerivedCompletion.derivedCompletion_isReflection A a).2
-      (fun Z E' hE' ↦ ObjectProperty.bijective_precomp_adjunction_unit _ adj Z E' hE') _).symm
+      (fun Z E' hE' ↦ CategoryTheory.ObjectProperty.bijective_precomp_adjunction_unit _ adj Z E' hE') _).symm
   · intro i j
     obtain ⟨eH⟩ := nonempty_iso_siteCohomologyOver_homologyFunctor X A ρ F j
     refine ⟨e₂ i j ≪≫ ?_⟩
@@ -444,3 +447,4 @@ end Whole
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

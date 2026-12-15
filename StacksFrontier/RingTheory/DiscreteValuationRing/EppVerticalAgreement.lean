@@ -55,7 +55,7 @@ open scoped TensorProduct
 
 namespace Stacks.EppTheorem
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
 /-- For `R`-algebras `C` and `S` there is a surjective `R`-algebra map
 
@@ -128,7 +128,7 @@ theorem ramificationIdx_eq_finrank_of_totallyRamified_under
     [Algebra.IsSeparable K₁ K₂] [Algebra R K₂] [IsScalarTower R K₁ K₂]
     (S : Type*) [CommRing S]
     [Algebra R S] [Algebra S K₂] [IsScalarTower R S K₂] [IsIntegralClosure S R K₂]
-    (htot : IsTotallyRamifiedWithRespectTo R K₁ K₂)
+    (htot : IsDiscreteValuationRing.IsTotallyRamifiedWithRespectTo R K₁ K₂)
     (m : Ideal S) (hm : m.IsMaximal) :
     m.ramificationIdx R = Module.finrank K₁ K₂ :=
   ramificationIdx_eq_finrank_of_totallyRamified_transport R K₁ K₂ S htot m hm
@@ -165,12 +165,12 @@ theorem isWeakSolution_of_totallyRamified_of_ramificationIdx_le
     [Field K] [Field L] [Field K₁] [Field K₂]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [Algebra K K₁] [Algebra A K₁] [Algebra K K₂] [Algebra A K₂]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [IsScalarTower A B L] [IsScalarTower A K L]
     [IsScalarTower A K K₁] [IsScalarTower A K K₂]
     [Module.Finite K K₁] [Module.Finite K K₂]
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂)
+    (D₁ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂)
     [Algebra D₁.A₁ D₂.A₁] [Algebra D₁.B₁ D₂.B₁]
     [Algebra D₁.A₁ D₂.B₁]
     [IsScalarTower D₁.A₁ D₁.B₁ D₂.B₁]
@@ -181,7 +181,7 @@ theorem isWeakSolution_of_totallyRamified_of_ramificationIdx_le
     [Algebra K₁ K₂] [FiniteDimensional K₁ K₂] [Algebra.IsSeparable K₁ K₂]
     [Algebra D₁.A₁ K₂] [IsScalarTower D₁.A₁ K₁ K₂] [IsScalarTower D₁.A₁ D₂.A₁ K₂]
     [IsIntegralClosure D₂.A₁ D₁.A₁ K₂]
-    (htot : IsTotallyRamifiedWithRespectTo D₁.A₁ K₁ K₂)
+    (htot : IsDiscreteValuationRing.IsTotallyRamifiedWithRespectTo D₁.A₁ K₁ K₂)
     (hmaxdown : ∀ q' : Ideal D₂.B₁, q'.IsMaximal → (q'.under D₂.A₁).IsMaximal)
     (hle : ∀ q' : Ideal D₂.B₁, q'.IsMaximal →
       q'.ramificationIdx D₁.B₁ ≤ Module.finrank K₁ K₂)
@@ -190,7 +190,7 @@ theorem isWeakSolution_of_totallyRamified_of_ramificationIdx_le
       (q'.under D₂.A₁).ramificationIdx D₁.A₁ = Module.finrank K₁ K₂ := fun q' hq' =>
     ramificationIdx_eq_finrank_of_totallyRamified_under D₁.A₁ K₁ K₂ D₂.A₁ htot _
       (hmaxdown q' hq')
-  refine IntegralClosureBaseChange.IsWeakSolution.of_ramificationIdx_vertical_le
+  refine IsDiscreteValuationRing.IntegralClosureBaseChange.IsWeakSolution.of_ramificationIdx_vertical_le
     D₁ D₂ ?_ ?_ ?_ hD₁
   · intro q' hq'
     rw [hAside q' hq']
@@ -231,12 +231,12 @@ theorem isWeakSolution_of_totallyRamified_of_finrank_fiber_le
     [Field K] [Field L] [Field K₁] [Field K₂]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [Algebra K K₁] [Algebra A K₁] [Algebra K K₂] [Algebra A K₂]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [IsScalarTower A B L] [IsScalarTower A K L]
     [IsScalarTower A K K₁] [IsScalarTower A K K₂]
     [Module.Finite K K₁] [Module.Finite K K₂]
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂)
+    (D₁ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂)
     [Algebra D₁.A₁ D₂.A₁] [Algebra D₁.B₁ D₂.B₁]
     [Algebra D₁.A₁ D₂.B₁]
     [IsScalarTower D₁.A₁ D₁.B₁ D₂.B₁]
@@ -247,7 +247,7 @@ theorem isWeakSolution_of_totallyRamified_of_finrank_fiber_le
     [Algebra K₁ K₂] [FiniteDimensional K₁ K₂] [Algebra.IsSeparable K₁ K₂]
     [Algebra D₁.A₁ K₂] [IsScalarTower D₁.A₁ K₁ K₂] [IsScalarTower D₁.A₁ D₂.A₁ K₂]
     [IsIntegralClosure D₂.A₁ D₁.A₁ K₂]
-    (htot : IsTotallyRamifiedWithRespectTo D₁.A₁ K₁ K₂)
+    (htot : IsDiscreteValuationRing.IsTotallyRamifiedWithRespectTo D₁.A₁ K₁ K₂)
     (hmaxdown : ∀ q' : Ideal D₂.B₁, q'.IsMaximal → (q'.under D₂.A₁).IsMaximal)
     (hfib : ∀ (q : Ideal D₁.B₁) [q.IsPrime],
       Module.finrank q.ResidueField (q.Fiber D₂.B₁) ≤ Module.finrank K₁ K₂)
@@ -267,12 +267,12 @@ theorem isWeakSolution_of_totallyRamified_of_finrank_fiber_le_minimalPrimes
     [Field K] [Field L] [Field K₁] [Field K₂]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [Algebra K K₁] [Algebra A K₁] [Algebra K K₂] [Algebra A K₂]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [IsScalarTower A B L] [IsScalarTower A K L]
     [IsScalarTower A K K₁] [IsScalarTower A K K₂]
     [Module.Finite K K₁] [Module.Finite K K₂]
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂)
+    (D₁ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂)
     [Algebra D₁.A₁ D₂.A₁] [Algebra D₁.B₁ D₂.B₁]
     [Algebra D₁.A₁ D₂.B₁]
     [IsScalarTower D₁.A₁ D₁.B₁ D₂.B₁]
@@ -283,7 +283,7 @@ theorem isWeakSolution_of_totallyRamified_of_finrank_fiber_le_minimalPrimes
     [Algebra K₁ K₂] [FiniteDimensional K₁ K₂] [Algebra.IsSeparable K₁ K₂]
     [Algebra D₁.A₁ K₂] [IsScalarTower D₁.A₁ K₁ K₂] [IsScalarTower D₁.A₁ D₂.A₁ K₂]
     [IsIntegralClosure D₂.A₁ D₁.A₁ K₂]
-    (htot : IsTotallyRamifiedWithRespectTo D₁.A₁ K₁ K₂)
+    (htot : IsDiscreteValuationRing.IsTotallyRamifiedWithRespectTo D₁.A₁ K₁ K₂)
     (hmaxdown : ∀ q' : Ideal D₂.B₁, q'.IsMaximal → (q'.under D₂.A₁).IsMaximal)
     (hgen : ∀ p : Ideal D₁.B₁, p ∈ minimalPrimes D₁.B₁ → ∀ _ : p.IsPrime,
       Module.finrank p.ResidueField (p.Fiber D₂.B₁) ≤ Module.finrank K₁ K₂)

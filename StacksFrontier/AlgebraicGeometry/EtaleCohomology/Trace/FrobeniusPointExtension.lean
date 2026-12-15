@@ -39,8 +39,8 @@ universe u
 namespace AlgebraicGeometry
 
 /-- Morphisms of geometric points are determined by their underlying morphisms of schemes. -/
-lemma GeometricPoint.Hom.ext' {S : Scheme.{u}} {s t : GeometricPoint S}
-    {a b : GeometricPoint.Hom s t}
+lemma _root_.Stacks.AlgebraicGeometry.GeometricPoint.Hom.ext' {S : Scheme.{u}} {s t : Stacks.AlgebraicGeometry.GeometricPoint S}
+    {a b : Stacks.AlgebraicGeometry.GeometricPoint.Hom s t}
     (h : a.hom = b.hom) : a = b := by
   cases a
   cases b
@@ -99,7 +99,7 @@ lemma residueClosureEmbedding_algebraMap (z : X.residueField (g.base y)) :
 /-- **The morphism of geometric points** from the geometric point at `y`, pushed to `X`, to the
 geometric point at `g(y)`: `Spec` of the embedding of algebraic closures. -/
 def residueClosurePointHom :
-    GeometricPoint.Hom ((geometricPointAt X' y).map g) (geometricPointAt X (g.base y)) where
+    AlgebraicGeometry.GeometricPoint.Hom ((geometricPointAt X' y).map g) (geometricPointAt X (g.base y)) where
   hom := Spec.map (CommRingCat.ofHom (residueClosureEmbedding g y))
   comm := by
     change Spec.map (CommRingCat.ofHom (residueClosureEmbedding g y)) ≫
@@ -124,7 +124,7 @@ theorem frobeniusPointHom_iterate_comm (e : ℕ)
     (he : Nat.card (X'.residueField y) = Nat.card (X.residueField (g.base y)) ^ (e + 1)) :
     (residueClosurePointHom g y).comp ((frobeniusPointHom X (g.base y)).iterate e) =
       ((frobeniusPointHom X' y).mapHom g).comp (residueClosurePointHom g y) := by
-  refine GeometricPoint.Hom.ext' ?_
+  refine AlgebraicGeometry.GeometricPoint.Hom.ext' ?_
   change Spec.map (CommRingCat.ofHom (residueClosureEmbedding g y)) ≫
       ((frobeniusPointHom X (g.base y)).iterate e).hom =
     Spec.map (CommRingCat.ofHom (residueGeometricFrobenius X' y).toAlgHom.toRingHom) ≫
@@ -159,18 +159,18 @@ namespace Stacks.EtaleCohomology
 
 open AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
-variable (B : BigEtaleSite.{u}) {X X' : B.Scheme} (g : X' ⟶ X) {ℓ : ℕ} [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X X' : B.Scheme} (g : X' ⟶ X) {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [IsNoetherian X'.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian X'.obj]
 
 /-- **The trace of the geometric Frobenius at a point above a point.**  If `y` is a point of `X'`
 with finite residue field over `x = g(y)`, with `#κ(y) = #κ(x) ^ (e + 1)`, then

@@ -68,18 +68,20 @@ locally in a member by the injectivity half of **Stacks 06FJ**
 * [Stacks Project, Tag 0DSM](https://stacks.math.columbia.edu/tag/0DSM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 open CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **The diagonal test is local on a cover by open substacks.** Let `𝒲 ⊆ 𝒳` be an open substack
@@ -96,7 +98,7 @@ theorem hasPropertyAtDiagonalPoints_of_cover
       y ⋙ 𝒳.val.val.p = Over.map T.hom → W.property (y.obj (Over.mk (𝟙 T.left))) →
       ∀ t : (BigFppfOver.toScheme B S hS).obj T,
         ∃ (V : BigFppfOver B T.left.obj T.left.property) (j : V ⟶ Over.mk (𝟙 T.left)),
-          Flat (B.inclusion.map j.left) ∧ LocallyOfFinitePresentation (B.inclusion.map j.left) ∧
+          AlgebraicGeometry.Flat (B.inclusion.map j.left) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map j.left) ∧
           t ∈ Set.range (B.inclusion.map j.left) ∧ ∃ U ∈ s, U.property (y.obj V))
     (hP : ∀ U ∈ s,
       HasPropertyAtDiagonalPoints B S hS P (structureMorphism B S hS U.toAlgebraicStack)) :
@@ -105,7 +107,7 @@ theorem hasPropertyAtDiagonalPoints_of_cover
   refine prop_algebraicSpaceMap_of_forall_point_local B S hS P
     (relativeDiagonal.{u, u, u + 1} B S hS W.toAlgebraicStack.val _
       (structureMorphism B S hS W.toAlgebraicStack).hom).hom V _
-    (by rw [Functor.assoc, CatFiberedInGroupoids.homFunctor_comp_p]; exact hx)
+    (by rw [Functor.assoc, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]; exact hx)
     (fun t => ?_) F hF hE
   obtain ⟨V0, j, hflat, hlfp, ht, U, hUs, hU⟩ :=
     hcov V (x ⋙ W.property.ι) hx (x.obj (Over.mk (𝟙 V.left))).property t
@@ -138,13 +140,13 @@ theorem hasPropertyAtDiagonalPoints_of_cover
     U.toAlgebraicStack.val.isFiberedInGroupoids z hFU hYU hYX
   have iW := relVertHomPresheafFullSubcategoryIso hq 𝒳.val.isFiberedInGroupoids hFX W.property
     W.toAlgebraicStack.val.isFiberedInGroupoids x' hFW hYW hYX
-  obtain ⟨e1⟩ := (nonempty_equivalenceOver_fst_iff hq W.toAlgebraicStack.val.isFiberedInGroupoids
+  obtain ⟨e1⟩ := (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.nonempty_equivalenceOver_fst_iff hq W.toAlgebraicStack.val.isFiberedInGroupoids
     hYW hFW G).mp hEG
   exact hP U hUs (Over.mk (j.left ≫ V.hom)) z hz G hG
-    ((nonempty_equivalenceOver_fst_iff hq U.toAlgebraicStack.val.isFiberedInGroupoids hYU hFU
+    ((CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.nonempty_equivalenceOver_fst_iff hq U.toAlgebraicStack.val.isFiberedInGroupoids hYU hFU
       G).mpr ⟨Functor.isoWhiskerRight (iU ≪≫ iW.symm) _ ≪≫ e1⟩)
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **A cover by DM open substacks is DM.** An open substack `𝒲` of `𝒳` every object of which
 lies, locally on a flat and locally finitely presented cover of its base, in a DM member of a
@@ -160,7 +162,7 @@ theorem isAbsolutelyDM_of_cover (W : OpenSubstack 𝒳) (s : Set (OpenSubstack �
       y ⋙ 𝒳.val.val.p = Over.map T.hom → W.property (y.obj (Over.mk (𝟙 T.left))) →
       ∀ t : (BigFppfOver.toScheme B S hS).obj T,
         ∃ (V : BigFppfOver B T.left.obj T.left.property) (j : V ⟶ Over.mk (𝟙 T.left)),
-          Flat (B.inclusion.map j.left) ∧ LocallyOfFinitePresentation (B.inclusion.map j.left) ∧
+          AlgebraicGeometry.Flat (B.inclusion.map j.left) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map j.left) ∧
           t ∈ Set.range (B.inclusion.map j.left) ∧ ∃ U ∈ s, U.property (y.obj V))
     (hs : ∀ U ∈ s, AlgebraicStacks.IsAbsolutelyDM B S hS hZ U.toAlgebraicStack) :
     AlgebraicStacks.IsAbsolutelyDM B S hS hZ W.toAlgebraicStack := by
@@ -184,7 +186,7 @@ theorem isAbsolutelyQuasiDM_of_cover (W : OpenSubstack 𝒳) (s : Set (OpenSubst
       y ⋙ 𝒳.val.val.p = Over.map T.hom → W.property (y.obj (Over.mk (𝟙 T.left))) →
       ∀ t : (BigFppfOver.toScheme B S hS).obj T,
         ∃ (V : BigFppfOver B T.left.obj T.left.property) (j : V ⟶ Over.mk (𝟙 T.left)),
-          Flat (B.inclusion.map j.left) ∧ LocallyOfFinitePresentation (B.inclusion.map j.left) ∧
+          AlgebraicGeometry.Flat (B.inclusion.map j.left) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map j.left) ∧
           t ∈ Set.range (B.inclusion.map j.left) ∧ ∃ U ∈ s, U.property (y.obj V))
     (hs : ∀ U ∈ s, AlgebraicStacks.IsAbsolutelyQuasiDM B S hS hZ U.toAlgebraicStack) :
     AlgebraicStacks.IsAbsolutelyQuasiDM B S hS hZ W.toAlgebraicStack := by
@@ -204,14 +206,14 @@ theorem exists_flat_cover_mem_of_le_iSup (W : OpenSubstack 𝒳) (s : Set (OpenS
     (_hy : y ⋙ 𝒳.val.val.p = Over.map T.hom) (hyW : W.property (y.obj (Over.mk (𝟙 T.left))))
     (t : (BigFppfOver.toScheme B S hS).obj T) :
     ∃ (V : BigFppfOver B T.left.obj T.left.property) (j : V ⟶ Over.mk (𝟙 T.left)),
-      Flat (B.inclusion.map j.left) ∧ LocallyOfFinitePresentation (B.inclusion.map j.left) ∧
+      AlgebraicGeometry.Flat (B.inclusion.map j.left) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map j.left) ∧
       t ∈ Set.range (B.inclusion.map j.left) ∧ ∃ U ∈ s, U.property (y.obj V) := by
   obtain ⟨⟨U, hU⟩, hyU⟩ := (ObjectProperty.prop_iSup_iff _ _).1 (hW _ hyW)
   refine ⟨Over.mk (𝟙 T.left), 𝟙 _, ?_, ?_, ⟨t, rfl⟩, U, hU, hyU⟩
-  · change Flat (B.inclusion.map (𝟙 T.left))
+  · change AlgebraicGeometry.Flat (B.inclusion.map (𝟙 T.left))
     rw [B.inclusion.map_id]
     infer_instance
-  · change LocallyOfFinitePresentation (B.inclusion.map (𝟙 T.left))
+  · change AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (𝟙 T.left))
     rw [B.inclusion.map_id]
     infer_instance
 
@@ -226,7 +228,7 @@ theorem exists_flat_cover_mem_of_le_pointsWithin (W : OpenSubstack 𝒳) (s : Se
     (hy : y ⋙ 𝒳.val.val.p = Over.map T.hom) (hyW : W.property (y.obj (Over.mk (𝟙 T.left))))
     (t : (BigFppfOver.toScheme B S hS).obj T) :
     ∃ (V : BigFppfOver B T.left.obj T.left.property) (j : V ⟶ Over.mk (𝟙 T.left)),
-      Flat (B.inclusion.map j.left) ∧ LocallyOfFinitePresentation (B.inclusion.map j.left) ∧
+      AlgebraicGeometry.Flat (B.inclusion.map j.left) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map j.left) ∧
       t ∈ Set.range (B.inclusion.map j.left) ∧ ∃ U ∈ s, U.property (y.obj V) := by
   obtain ⟨V, j, hj, ht, ⟨U, hU⟩, hyU⟩ :=
     OpenSubstack.exists_isOpenImmersion_property_of_pointsWithin_iUnion
@@ -347,3 +349,4 @@ theorem exists_nested_largest_isAbsolutelyDM_openSubstacks :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

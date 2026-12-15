@@ -90,7 +90,8 @@ statements quantify over and states no new source result.
 * [Stacks Project, Tag 0BYI](https://stacks.math.columbia.edu/tag/0BYI)
 -/
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 open CochainComplex.DerivedTensor
 
 namespace StacksDraft.TorAmplitude
@@ -210,8 +211,8 @@ public noncomputable def tensorRingEquivLiftIso (e : S ≃+* R) (M : ModuleCat.{
     fun f => ModuleCat.hom_ext <| LinearMap.ext fun z => ?_
   induction z using TensorProduct.inductionOn with
   | tmul x y => rfl
-  | add x y hx hy => exact (map_add _ x y).trans ((congrArg₂ (· + ·) hx hy).trans
-      (map_add _ x y).symm)
+  | add x y hx hy => exact (_root_.map_add _ x y).trans ((congrArg₂ (· + ·) hx hy).trans
+      (_root_.map_add _ x y).symm)
 
 /-- Restriction of scalars along a ring equivalence preserves flatness.
 
@@ -565,3 +566,4 @@ public theorem moduleHasFiniteTorDimension_smallCertified_of_flat
 end Small
 
 end StacksDraft.TorAmplitude
+end Stacks

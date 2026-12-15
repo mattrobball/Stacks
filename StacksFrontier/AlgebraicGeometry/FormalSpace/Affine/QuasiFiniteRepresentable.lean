@@ -43,13 +43,15 @@ it by lifting its values one universe up.
 * [Stacks Project, Tag 0AIG](https://stacks.math.columbia.edu/tag/0AIG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Descending a morphism of sheafified universe lifts -/
 
@@ -146,7 +148,7 @@ lemma eq_of_liftedSheafification_map_eq
 
 /-! ### Auxiliary results -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -211,7 +213,7 @@ private theorem exists_stage_factor_presheaf
   let Psh := presheafToSheaf J (Type (u + 1))
   obtain ⟨I, _, _, _, D, hD, ⟨e⟩⟩ := hX.2
   let formalX := Psh.obj (X.obj ⋙ uliftFunctor.{u + 1, u})
-  let stages := D ⋙ BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda J
+  let stages := D ⋙ BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J
   let hWsheaf := hW.isSheaf
   let φsheaf := Psh.map (Functor.whiskerRight φ uliftFunctor.{u + 1, u})
   obtain ⟨i, g, hfac⟩ := exists_factor_through_thickening' B S hS I D (fun _ _ g ↦ (hD g).1)
@@ -221,13 +223,13 @@ private theorem exists_stage_factor_presheaf
     (isAlgebraicSpace_yoneda B S hS U).isSheaf
   let α : Psh.obj (W ⋙ uliftFunctor.{u + 1, u}) ⟶
       Psh.obj (yoneda.obj U ⋙ uliftFunctor.{u + 1, u}) := by
-    simpa only [Sheaf.sheafifiedYoneda_obj, CategoryTheory.uliftYoneda,
+    simpa only [CategoryTheory.Sheaf.sheafifiedYoneda_obj, CategoryTheory.uliftYoneda,
       Functor.whiskeringRight_obj_obj, Functor.comp_obj] using g
   let a := presheafMapOfLiftedSheafification J hWsheaf hUsheaf α
   have haSpec : Psh.map (Functor.whiskerRight a uliftFunctor.{u + 1, u}) = α :=
     presheafMapOfLiftedSheafification_spec J hWsheaf hUsheaf α
   let αstage : Psh.obj (yoneda.obj U ⋙ uliftFunctor.{u + 1, u}) ⟶ formalX := by
-    simpa only [stages, U, Sheaf.sheafifiedYoneda_obj, CategoryTheory.uliftYoneda,
+    simpa only [stages, U, CategoryTheory.Sheaf.sheafifiedYoneda_obj, CategoryTheory.uliftYoneda,
       Functor.whiskeringRight_obj_obj, Functor.comp_obj] using (colimit.ι stages i ≫ e.inv)
   let p := presheafMapOfLiftedSheafification J hUsheaf X.property αstage
   have hpSpec : Psh.map (Functor.whiskerRight p uliftFunctor.{u + 1, u}) = αstage :=
@@ -267,7 +269,7 @@ theorem isRepresentable_of_isAffineFormalAlgebraicSpace_of_jointlyMono
   have hWi : IsAlgebraicSpace B S hS Wi.toFunctor := hWiOpen.1
   have hWiQc : Space.IsQuasiCompactSpace B S hS Wi.toFunctor := by
     refine ⟨A, atlas, ?_, hatlasSurj, ?_⟩
-    · let _ : IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hAaff
+    · let _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hAaff
       infer_instance
     · exact (Space.isEtale_iff_presheaf_of_yoneda B S hS atlas).2 hatlasEtale
   let φ := Wi.ι ≫ rP
@@ -335,7 +337,7 @@ theorem relativelyRepresentable_of_isAffineFormalAlgebraicSpace
     (hlqf : ∀ (T : BigFppfOver B S hS) (ξ : yoneda.obj T ⟶ Y),
       Space.IsLocallyQuasiFinite B S hS (pullback.fst ξ f)) :
     yoneda.relativelyRepresentable f := by
-  rw [yoneda_relativelyRepresentable_iff_pullback_representable]
+  rw [CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable]
   intro T ξ
   let ξ' := yonedaEquiv.symm ξ
   exact isRepresentable_of_isAffineFormalAlgebraicSpace_of_jointlyMono B S hS X hX (hf T ξ')
@@ -345,3 +347,4 @@ theorem relativelyRepresentable_of_isAffineFormalAlgebraicSpace
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

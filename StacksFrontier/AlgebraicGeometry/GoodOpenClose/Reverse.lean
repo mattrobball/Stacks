@@ -109,20 +109,20 @@ local instance instIsPrimeOfPoint (x : ProjectiveSpectrum.top 𝒮) :
 /-- The constant function `1` is a section of `𝒪(c)` for every `c` that is zero: it is the
 degree-zero fraction `1/1`. -/
 theorem one_mem_moduleSections {c : ℤ} (hc : c = 0) (W : Opens (ProjectiveSpectrum.top 𝒮)) :
-    (fun _ => 1) ∈ moduleSections 𝒮 (twistGrading (S := S) 𝒮 c) W := by
+    (fun _ => 1) ∈ ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 c) W := by
   intro y
   refine ⟨W, y.property, 𝟙 _, 0, 1, 1, ?_, SetLike.one_mem_graded 𝒮,
     fun z => z.val.isPrime.one_notMem, fun z =>
       (Localization.mk_self ⟨(1 : S), z.val.isPrime.one_notMem⟩).symm⟩
-  have hgrad : twistGrading (S := S) 𝒮 c ((0 : ℕ) : ℤ) = homogeneousSubmodule (S := S) 𝒮 0 := by
-    rw [twistGrading_apply, hc]
-    simpa using integerGrading_natCast (S := S) 𝒮 0
+  have hgrad : ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 c ((0 : ℕ) : ℤ) = ProjectiveSpectrum.Proj.homogeneousSubmodule (S := S) 𝒮 0 := by
+    rw [ProjectiveSpectrum.Proj.twistGrading_apply, hc]
+    simpa using ProjectiveSpectrum.Proj.integerGrading_natCast (S := S) 𝒮 0
   rw [hgrad]
   exact SetLike.one_mem_graded 𝒮
 
 /-- The section `1` of `𝒪(c)` over `W`, for `c` zero. -/
 def oneSection {c : ℤ} (hc : c = 0) (W : Opens (ProjectiveSpectrum.top 𝒮)) :
-    moduleSections 𝒮 (twistGrading (S := S) 𝒮 c) W :=
+    ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 c) W :=
   ⟨fun _ => 1, one_mem_moduleSections 𝒮 hc W⟩
 
 /-- The section `oneSection` takes the value `1` at every point of its domain. -/
@@ -133,7 +133,7 @@ def oneSection {c : ℤ} (hc : c = 0) (W : Opens (ProjectiveSpectrum.top 𝒮)) 
 
 /-- Evaluation of a section of `𝒪(c)` at a point of its domain, as an additive map. -/
 def twistEvalHom (c : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒮)) (y : W) :
-    moduleSections 𝒮 (twistGrading (S := S) 𝒮 c) W →+ ModuleFiber (M := S) 𝒮 y.val where
+    ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 c) W →+ ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒮 y.val where
   toFun s := s.val y
   map_zero' := rfl
   map_add' _ _ := rfl
@@ -143,7 +143,7 @@ def twistEvalHom (c : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒮)) (y : W) :
 sheafification unit followed by the multiplication map, as an additive map. -/
 def multEvalHom (a b : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒮)) (y : W) :
     ((PresheafOfModules.tensorObj (O := (AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf)
-      (twistingSheaf 𝒮 a).val (twistingSheaf 𝒮 b).val)).obj (op W) →+ ModuleFiber (M :=
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a).val (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b).val)).obj (op W) →+ ProjectiveSpectrum.Proj.ModuleFiber (M :=
           S) 𝒮 y.val :=
   (twistEvalHom 𝒮 (a + b) W y).comp
     ((((twistMultiplicationMap 𝒮 a b).val.app (op W)).hom.toAddMonoidHom).comp
@@ -151,12 +151,12 @@ def multEvalHom (a b : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒮)) (y : W) :
         (⟨(AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf,
           (AlgebraicGeometry.Proj 𝒮).toRingedSpace.IsSheaf⟩ : Sheaf _ CommRingCat.{u})).unit.app
         (PresheafOfModules.tensorObj (O := (AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf)
-          (twistingSheaf 𝒮 a).val (twistingSheaf 𝒮 b).val)).app (op W)).hom.toAddMonoidHom)
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a).val (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b).val)).app (op W)).hom.toAddMonoidHom)
 
 /-- On a pure tensor the value of `multEvalHom` is the product of the two local values. -/
 theorem multEvalHom_tmul (a b : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒮)) (y : W)
-    (ς : moduleSections 𝒮 (twistGrading (S := S) 𝒮 a) W)
-    (τ : moduleSections 𝒮 (twistGrading (S := S) 𝒮 b) W) :
+    (ς : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a) W)
+    (τ : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) W) :
     multEvalHom 𝒮 a b W y (ς ⊗ₜ[_] τ) = ς.val y * τ.val y :=
   TwistTensor.twistMultiplicationMap_tmul 𝒮 a b W ς τ y
 
@@ -164,7 +164,7 @@ theorem multEvalHom_tmul (a b : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒮)) (
 theorem multEvalHom_sum (a b : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒮)) (y : W)
     {ι : Type*} (F : Finset ι) (f : ι →
       ((PresheafOfModules.tensorObj (O := (AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf)
-      (twistingSheaf 𝒮 a).val (twistingSheaf 𝒮 b).val)).obj (op W)) :
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a).val (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b).val)).obj (op W)) :
     multEvalHom 𝒮 a b W y (∑ i ∈ F, f i) = ∑ i ∈ F, multEvalHom 𝒮 a b W y (f i) :=
   map_sum _ _ _
 
@@ -175,19 +175,19 @@ theorem multEvalHom_eq_one {a b : ℤ} (hab : a + b = 0)
     {U W : Opens (ProjectiveSpectrum.top 𝒮)} (i : W ⟶ U)
     (z : ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(((AlgebraicGeometry.Proj
       𝒮).toRingedSpace)).presheaf, (((AlgebraicGeometry.Proj
-      𝒮).toRingedSpace)).IsSheaf⟩).obj ((twistingSheaf 𝒮 a))).obj
-        ((twistingSheaf 𝒮 b)))).val.obj (op U))
+      𝒮).toRingedSpace)).IsSheaf⟩).obj ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a))).obj
+        ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b)))).val.obj (op U))
     (t : ((PresheafOfModules.tensorObj (O := (AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf)
-      (twistingSheaf 𝒮 a).val (twistingSheaf 𝒮 b).val)).obj (op W))
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a).val (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b).val)).obj (op W))
     (ht : PresheafOfModules.Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
         (⟨(AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf,
           (AlgebraicGeometry.Proj 𝒮).toRingedSpace.IsSheaf⟩ : Sheaf _ CommRingCat.{u})).unit.app
         (PresheafOfModules.tensorObj (O := (AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf)
-          (twistingSheaf 𝒮 a).val (twistingSheaf 𝒮 b).val)) (op W) t
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a).val (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b).val)) (op W) t
       = ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(((AlgebraicGeometry.Proj
         𝒮).toRingedSpace)).presheaf, (((AlgebraicGeometry.Proj
-        𝒮).toRingedSpace)).IsSheaf⟩).obj ((twistingSheaf 𝒮 a))).obj
-          ((twistingSheaf 𝒮 b)))).val.map i.op z)
+        𝒮).toRingedSpace)).IsSheaf⟩).obj ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a))).obj
+          ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b)))).val.map i.op z)
     (hz : PresheafOfModules.Hom.app (twistMultiplicationMap 𝒮 a b).val (op U) z
       = oneSection 𝒮 hab U) (y : W) :
     multEvalHom 𝒮 a b W y t = 1 := by
@@ -196,20 +196,20 @@ theorem multEvalHom_eq_one {a b : ℤ} (hab : a + b = 0)
         (⟨(AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf,
           (AlgebraicGeometry.Proj 𝒮).toRingedSpace.IsSheaf⟩ : Sheaf _ CommRingCat.{u})).unit.app
         (PresheafOfModules.tensorObj (O := (AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf)
-          (twistingSheaf 𝒮 a).val (twistingSheaf 𝒮 b).val)) (op W) t)
-      = (twistingSheaf 𝒮 (a + b)).val.map i.op (oneSection 𝒮 hab U) := by
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a).val (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b).val)) (op W) t)
+      = (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (a + b)).val.map i.op (oneSection 𝒮 hab U) := by
     rw [ht]
     exact (PresheafOfModules.naturality_apply (twistMultiplicationMap 𝒮 a b).val i.op z).trans
-      (congrArg (fun s => (twistingSheaf 𝒮 (a + b)).val.map i.op s) hz)
+      (congrArg (fun s => (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (a + b)).val.map i.op s) hz)
   exact congrArg
-    (fun s : moduleSections 𝒮 (twistGrading (S := S) 𝒮 (a + b)) W => s.val y) hstep
+    (fun s : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (a + b)) W => s.val y) hstep
 
 /-- If `a = d` and the value at `x` under `multEvalHom` of an element of the presheaf tensor
 product is `1`, then `x` lies in the ratio locus for `d`. -/
 theorem mem_ratioLocus_of_multEvalHom_eq_one {d : ℕ} {a b : ℤ} (ha : a = (d : ℤ))
     {W : Opens (ProjectiveSpectrum.top 𝒮)} {x : ProjectiveSpectrum.top 𝒮} (hxW : x ∈ W)
     (t : ((PresheafOfModules.tensorObj (O := (AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf)
-      (twistingSheaf 𝒮 a).val (twistingSheaf 𝒮 b).val)).obj (op W))
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a).val (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b).val)).obj (op W))
     (hval : multEvalHom 𝒮 a b W ⟨x, hxW⟩ t = 1) :
     x ∈ ProjShared.ratioLocus 𝒮 d := by
   obtain ⟨F, hF⟩ := TensorProduct.exists_finset t
@@ -239,7 +239,7 @@ theorem mem_ratioLocus_of_isIso_mul {d : ℕ} {a b : ℤ} (ha : a = (d : ℤ)) (
         (⟨(AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf,
           (AlgebraicGeometry.Proj 𝒮).toRingedSpace.IsSheaf⟩ : Sheaf _ CommRingCat.{u})).unit.app
         (PresheafOfModules.tensorObj (O := (AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf)
-          (twistingSheaf 𝒮 a).val (twistingSheaf 𝒮 b).val)) :=
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a).val (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b).val)) :=
     isLocallySurjective_sheafificationForgetAdjunction_unit_app _ _
   obtain ⟨W, i, ⟨t, ht⟩, hxW⟩ :=
     (Opens.mem_grothendieckTopology _).1 (hsurj.imageSieve_mem z) x hx

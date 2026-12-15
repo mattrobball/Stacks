@@ -42,15 +42,17 @@ chartwise heart of Stacks 0AYI, in the form of the argument of Stacks 0AB1.
 * [Stacks Project, Tag 0A0Q](https://stacks.math.columbia.edu/tag/0A0Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The global function of the represented space of `V` attached to a regular function on `V`,
 pulled back along the projection `X ×_Y V ⟶ V`, is the structure-algebra image of that regular
@@ -102,7 +104,7 @@ theorem globalFunctionsYonedaRingEquiv_globalFunctionsMap_schemeSpaceMap
 a generic fibre with only constant global functions.**  See the module documentation. -/
 theorem bijective_algebraMap_pushforwardAlgebra_of_genericChart {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (huc : UniversallyClosed B S hS f.hom) (W : SmallEtale B S hS Y.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj W))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj W))]
     [IsDomain Γ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj W), ⊤)]
     [IsIntegrallyClosed
       Γ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj W), ⊤)]
@@ -129,7 +131,7 @@ theorem bijective_algebraMap_pushforwardAlgebra_of_genericChart {X Y : Algebraic
       (hinj.comp (injective_directImageSectionsToGlobalFunctions B S hS f W)))
   have hint : ((pushforwardAlgebra B S hS (Over.mk f)).algebraMap (op W)).IsIntegral :=
     isIntegral_pushforwardAlgebra_of_universallyClosed B S hS f huc W
-      (inferInstanceAs (IsAffine
+      (inferInstanceAs (AlgebraicGeometry.IsAffine
         ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj W))))
   refine Stacks.bijective_of_isIntegral_of_injective_comp_eq_algebraMap
     (A := Γ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj W), ⊤))
@@ -157,3 +159,4 @@ theorem bijective_algebraMap_pushforwardAlgebra_of_genericChart {X Y : Algebraic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

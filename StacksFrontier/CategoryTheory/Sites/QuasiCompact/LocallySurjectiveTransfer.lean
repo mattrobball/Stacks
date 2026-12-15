@@ -34,11 +34,13 @@ is quasi-compact, then so is `h_V^#`.
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite
 
 universe v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -46,8 +48,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- A morphism of sheaves of sets that a surjection factors through is itself a surjection. -/
 public lemma isLocallySurjective_of_fac {F₁ F₂ F₃ : Sheaf J (Type max u v)} {f₁ : F₁ ⟶ F₂}
-    {f₂ : F₂ ⟶ F₃} {f₃ : F₁ ⟶ F₃} (fac : f₁ ≫ f₂ = f₃) [IsLocallySurjective f₃] :
-    IsLocallySurjective f₂ := by
+    {f₂ : F₂ ⟶ F₃} {f₃ : F₁ ⟶ F₃} (fac : f₁ ≫ f₂ = f₃) [CategoryTheory.Sheaf.IsLocallySurjective f₃] :
+    CategoryTheory.Sheaf.IsLocallySurjective f₂ := by
   refine Presheaf.isLocallySurjective_of_isLocallySurjective_fac J
     (f₁ := f₁.hom) (f₃ := f₃.hom) ?_
   rw [← ObjectProperty.FullSubcategory.comp_hom, fac]
@@ -62,9 +64,9 @@ private theorem sigmaDesc_comp {I : Type max u v} {G : I → Sheaf J (Type max u
 `p : F' ⟶ F`, and the family induces a surjection `∐_{i ∈ I} G_i ⟶ F`, then `p` is a surjection. -/
 public lemma isLocallySurjective_of_sigmaDesc_fac {I : Type max u v}
     {G : I → Sheaf J (Type max u v)} {F F' : Sheaf J (Type max u v)} {f : ∀ i, G i ⟶ F}
-    (hf : IsLocallySurjective (Sigma.desc f)) {p : F' ⟶ F} (g : ∀ i, G i ⟶ F')
+    (hf : CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc f)) {p : F' ⟶ F} (g : ∀ i, G i ⟶ F')
     (fac : ∀ i, g i ≫ p = f i) :
-    IsLocallySurjective p := by
+    CategoryTheory.Sheaf.IsLocallySurjective p := by
   exact isLocallySurjective_of_fac (f₁ := Sigma.desc g) (f₃ := Sigma.desc f)
     (by simp only [sigmaDesc_comp, fac])
 
@@ -73,7 +75,7 @@ public lemma isLocallySurjective_of_sigmaDesc_fac {I : Type max u v}
 every `f_i`. Then `T` contains every section of `F` locally, i.e. `T^# = ⊤`. -/
 public lemma sheafify_eq_top_of_range_le {I : Type max u v} {G : I → Sheaf J (Type max u v)}
     {F : Sheaf J (Type max u v)} {f : ∀ i, G i ⟶ F}
-    (hf : IsLocallySurjective (Sigma.desc f)) (T : Subfunctor F.obj)
+    (hf : CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc f)) (T : Subfunctor F.obj)
     (hT : ∀ i, Subfunctor.range (f i).hom ≤ T) :
     T.sheafify J = ⊤ := by
   have hF : Presieve.IsSheaf J F.obj := (isSheaf_iff_isSheaf_of_type J F.obj).1 F.property
@@ -96,7 +98,7 @@ in the image of a single `f_i`. -/
 @[sga "3 IV 4.4.8" "(v), (vi)"]
 theorem isLocallySurjective_sigmaDesc_iff {I : Type max u v} {G : I → Sheaf J (Type max u v)}
     {F : Sheaf J (Type max u v)} (f : ∀ i, G i ⟶ F) :
-    IsLocallySurjective (Sigma.desc f) ↔
+    CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc f) ↔
       ∀ ⦃U : C⦄ (s : F.obj.obj (op U)),
         ∃ T : Sieve U, T ∈ J U ∧
           ∀ ⦃V : C⦄ (g : V ⟶ U), T g →
@@ -128,10 +130,10 @@ each of its sources which does the same, induces a surjection out of the coprodu
 theorem isLocallySurjective_sigmaDesc_comp {F : Sheaf J (Type max u v)}
     {K : Type max u v} {G : K → Sheaf J (Type max u v)} (q : ∀ k, G k ⟶ F)
     {I : K → Type max u v} {H : ∀ k, I k → Sheaf J (Type max u v)} (w : ∀ k i, H k i ⟶ G k)
-    (hq : IsLocallySurjective (Sigma.desc q))
-    (hw : ∀ k, IsLocallySurjective (Sigma.desc (w k))) :
-    IsLocallySurjective (Sigma.desc fun p : Σ k, I k ↦ w p.1 p.2 ≫ q p.1) := by
-  rw [isLocallySurjective_iff_epi]
+    (hq : CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc q))
+    (hw : ∀ k, CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc (w k))) :
+    CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc fun p : Σ k, I k ↦ w p.1 p.2 ≫ q p.1) := by
+  rw [CategoryTheory.Sheaf.isLocallySurjective_iff_epi]
   refine ⟨fun g h hgh ↦ (cancel_epi (Sigma.desc q)).1 (Sigma.hom_ext _ _ fun k ↦ ?_)⟩
   rw [← Category.assoc, ← Category.assoc, Sigma.ι_comp_desc]
   refine (cancel_epi (Sigma.desc (w k))).1 (Sigma.hom_ext _ _ fun i ↦ ?_)
@@ -159,8 +161,8 @@ morphisms of sheaves of sets induces a surjection, then so does the family of se
 `(H_i ×_G F ⟶ F)_{i ∈ I}` obtained by pulling it back along any `φ : F ⟶ G`. -/
 theorem isLocallySurjective_sigmaDesc_pullback_snd {F G : Sheaf J (Type max u v)} (φ : F ⟶ G)
     {I : Type max u v} {H : I → Sheaf J (Type max u v)} (ψ : ∀ i, H i ⟶ G)
-    (hψ : IsLocallySurjective (Sigma.desc ψ)) :
-    IsLocallySurjective (Sigma.desc fun i ↦ pullback.snd (ψ i) φ) := by
+    (hψ : CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc ψ)) :
+    CategoryTheory.Sheaf.IsLocallySurjective (Sigma.desc fun i ↦ pullback.snd (ψ i) φ) := by
   refine (isLocallySurjective_sigmaDesc_iff _).2 fun U s ↦ ?_
   obtain ⟨T, hT, hcov⟩ := (isLocallySurjective_sigmaDesc_iff ψ).1 hψ (φ.hom.app (op U) s)
   refine ⟨T, hT, fun V g hg ↦ ?_⟩
@@ -174,7 +176,7 @@ theorem isLocallySurjective_sigmaDesc_pullback_snd {F G : Sheaf J (Type max u v)
 /-- Quasi-compactness of a sheaf of sets passes along a surjection `φ : F ⟶ G`. -/
 @[stacks 0GMP "(2)"]
 theorem isQuasiCompact_of_isLocallySurjective {F G : Sheaf J (Type max u v)} (φ : F ⟶ G)
-    (hφ : IsLocallySurjective φ) (hF : IsQuasiCompact F) :
+    (hφ : CategoryTheory.Sheaf.IsLocallySurjective φ) (hF : IsQuasiCompact F) :
     IsQuasiCompact G := by
   intro I H ψ hψ
   obtain ⟨T, hTfin, hT⟩ := hF I (fun i ↦ pullback (ψ i) φ) (fun i ↦ pullback.snd (ψ i) φ)
@@ -190,9 +192,10 @@ theorem isQuasiCompact_of_isLocallySurjective {F G : Sheaf J (Type max u v)} (φ
 `h_U^#` is quasi-compact, then so is `h_V^#`. -/
 @[stacks 0GMP "(1)"]
 theorem isQuasiCompact_sheafifiedYoneda_of_isLocallySurjective {U V : C} (f : U ⟶ V)
-    (hf : IsLocallySurjective ((sheafifiedYoneda J).map f))
+    (hf : CategoryTheory.Sheaf.IsLocallySurjective ((sheafifiedYoneda J).map f))
     (hU : IsQuasiCompact ((sheafifiedYoneda J).obj U)) :
     IsQuasiCompact ((sheafifiedYoneda J).obj V) :=
   isQuasiCompact_of_isLocallySurjective _ hf hU
 
 end CategoryTheory.Sheaf
+end Stacks

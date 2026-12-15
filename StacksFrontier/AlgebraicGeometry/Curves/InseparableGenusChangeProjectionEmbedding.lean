@@ -133,8 +133,8 @@ instance nontrivial_sections_basicOpen_X_zero_projectiveLine (k : Type u) [Field
 instance nonempty_basicOpen_X_zero_projectiveLine (k : Type u) [Field k] :
     Nonempty (AlgebraicGeometry.Proj.basicOpen
       (MvPolynomial.homogeneousSubmodule (Fin 2) k) (MvPolynomial.X (0 : Fin 2))) :=
-  (AlgebraicGeometry.Proj.isAffineOpen_basicOpen _ _ (X_mem_degree_one_two k 0)
-    Nat.one_pos).nonempty_of_nontrivial
+  (AlgebraicGeometry.IsAffineOpen.nonempty_of_nontrivial (AlgebraicGeometry.Proj.isAffineOpen_basicOpen _ _ (X_mem_degree_one_two k 0)
+    Nat.one_pos))
 
 /-- The standard chart of `𝐏¹_k` is the chart isomorphism followed by `awayι`. -/
 private theorem lineChart_eq_lineChartIso_comp_awayι (k : Type u) [Field k] :

@@ -107,7 +107,7 @@ theorem rightDerived_tensorSheafUnitRightIso_inv_comp_pullbackTildeUnit
     (hψ : ψ ≫ (sectionsIsoPushforwardUnitSections S h hWV).hom =
       (_root_.SheafOfModules.evaluation (V : Scheme).ringCatSheaf (op ⊤)).map
         (Scheme.Modules.unitToPushforwardUnit (h.resLE V W hWV))) :
-    ((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).map
+    ((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).map
         ((tensorSheafUnitRightIso (S.f' ⁻¹ᵁ V : Scheme).toRingedSpace
             ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F')).inv ≫
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -150,7 +150,7 @@ theorem rightDerived_tensorSheafUnitRightIso_inv_comp_pullbackTildeUnit
           (pushforwardUnitIsoAffineTilde (h.resLE V W hWV)).inv :=
     (congrArg (fun z => (Scheme.Modules.pullbackUnitIso (S.f' ∣_ V)).inv ≫ z)
       ((Scheme.Modules.pullback (S.f' ∣_ V)).map_comp _ _)).trans (Category.assoc _ _ _).symm
-  refine Eq.trans (congrArg ((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).map
+  refine Eq.trans (congrArg ((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).map
     (congrArg (fun z => (tensorSheafUnitRightIso (S.f' ⁻¹ᵁ V : Scheme).toRingedSpace
         ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F')).inv ≫ z)
       (tensorSheaf_map_pullbackTildeUnit_comp S F' h hWV ψ hψ))) ?_

@@ -56,15 +56,17 @@ compatibility is immediate from
 * [Stacks Project, Tag 0GB8](https://stacks.math.columbia.edu/tag/0GB8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace IsReduction
 
@@ -74,7 +76,7 @@ theorem eq_of_comp_inclusion_eq {X Xred : FppfSheaf B S hS} {i : Xred ⟶ X}
     (h : IsReduction B S hS X Xred i) {U : FppfSheaf B S hS}
     (hU : Space.IsAlgebraicSpaceULift.{u + 1} B S hS U.obj)
     (hUred : Space.HasEtaleLocalPropertyULift.{u + 1} B S hS U.obj
-      (fun T : Scheme.{u} ↦ IsReduced T))
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced T))
     {a b : U ⟶ Xred} (hab : a ≫ i = b ≫ i) : a = b := by
   obtain ⟨l, -, hu⟩ := h.universal U hU hUred (a ≫ i)
   rw [hu a rfl, hu b hab.symm]
@@ -173,3 +175,4 @@ theorem exists_iso_reduction_fibreProduct
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

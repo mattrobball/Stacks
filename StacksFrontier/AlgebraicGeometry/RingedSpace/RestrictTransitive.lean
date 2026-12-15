@@ -97,7 +97,7 @@ instance search does not discharge on the site of opens of a space. This version
 hypotheses: on that site the sheafification typeclasses — on the space and on each of its
 slices — are available unconditionally. -/
 @[sga "6 I 1.3" "partial"]
-public instance overFunctor_preservesFiniteLimits_opens {T : Type u} [TopologicalSpace T]
+public instance _root_.Stacks.SheafOfModules.overFunctor_preservesFiniteLimits_opens {T : Type u} [TopologicalSpace T]
     (R : Sheaf (_root_.Opens.grothendieckTopology T) RingCat.{u})
     (U : TopologicalSpace.Opens T) : PreservesFiniteLimits (overFunctor.{u} R U) := by
   have e : overFunctor.{u} R U ⋙
@@ -115,7 +115,7 @@ public instance overFunctor_preservesFiniteLimits_opens {T : Type u} [Topologica
 /-- Restriction of sheaves of modules to a slice has finite biproducts in its target: the
 category of sheaves of modules over the restricted sheaf of rings is preadditive and has finite
 products. -/
-public instance hasFiniteBiproducts_over (R : Sheaf J RingCat.{u}) (U : C) :
+public instance _root_.Stacks.SheafOfModules.hasFiniteBiproducts_over (R : Sheaf J RingCat.{u}) (U : C) :
     HasFiniteBiproducts (SheafOfModules.{v} (R.over U)) :=
   HasFiniteBiproducts.of_hasFiniteProducts
 
@@ -131,36 +131,36 @@ a morphism between their restrictions to `U'`.
 This is `SheafOfModules.overMap R f` conjugated by the isomorphism
 `SheafOfModules.overFunctorMap R f` which identifies restricting to `U` and pushing to `U'`
 with restricting to `U'`. -/
-public def overRestrict (γ : M.over U ⟶ N.over U) : M.over U' ⟶ N.over U' :=
+public def _root_.Stacks.SheafOfModules.overRestrict (γ : M.over U ⟶ N.over U) : M.over U' ⟶ N.over U' :=
   (overFunctorMap R f).inv.app M ≫ (overMap R f).map γ ≫ (overFunctorMap R f).hom.app N
 
 /-- Restricting the restriction of a global morphism gives its restriction: this is naturality
 of `SheafOfModules.overFunctorMap`. -/
 @[simp]
-public theorem overRestrict_map (u : M ⟶ N) :
-    overRestrict f ((overFunctor R U).map u) = (overFunctor R U').map u := by
-  rw [overRestrict, ← Functor.comp_map, (overFunctorMap R f).hom.naturality u,
+public theorem _root_.Stacks.SheafOfModules.overRestrict_map (u : M ⟶ N) :
+    Stacks.SheafOfModules.overRestrict f ((overFunctor R U).map u) = (overFunctor R U').map u := by
+  rw [Stacks.SheafOfModules.overRestrict, ← Functor.comp_map, (overFunctorMap R f).hom.naturality u,
     ← Category.assoc, Iso.inv_hom_id_app, Category.id_comp]
 
 /-- Restriction of morphisms along `f` is compatible with composition. -/
-public theorem overRestrict_comp (γ : M.over U ⟶ N.over U) (δ : N.over U ⟶ P.over U) :
-    overRestrict f (γ ≫ δ) = overRestrict f γ ≫ overRestrict f δ := by
-  simp only [overRestrict, Functor.map_comp, Category.assoc, Iso.hom_inv_id_app_assoc]
+public theorem _root_.Stacks.SheafOfModules.overRestrict_comp (γ : M.over U ⟶ N.over U) (δ : N.over U ⟶ P.over U) :
+    Stacks.SheafOfModules.overRestrict f (γ ≫ δ) = Stacks.SheafOfModules.overRestrict f γ ≫ Stacks.SheafOfModules.overRestrict f δ := by
+  simp only [Stacks.SheafOfModules.overRestrict, Functor.map_comp, Category.assoc, Iso.hom_inv_id_app_assoc]
 
 /-- Restriction of morphisms along `f` takes the zero morphism to the zero morphism. -/
 @[simp]
-public theorem overRestrict_zero : overRestrict f (0 : M.over U ⟶ N.over U) = 0 := by
-  simp only [overRestrict, Functor.map_zero, Limits.zero_comp, Limits.comp_zero]
+public theorem _root_.Stacks.SheafOfModules.overRestrict_zero : Stacks.SheafOfModules.overRestrict f (0 : M.over U ⟶ N.over U) = 0 := by
+  simp only [Stacks.SheafOfModules.overRestrict, Functor.map_zero, Limits.zero_comp, Limits.comp_zero]
 
 /-- Restriction of morphisms along `f` is additive. -/
-public theorem overRestrict_add (γ δ : M.over U ⟶ N.over U) :
-    overRestrict f (γ + δ) = overRestrict f γ + overRestrict f δ := by
-  simp only [overRestrict, Functor.map_add, Preadditive.comp_add, Preadditive.add_comp]
+public theorem _root_.Stacks.SheafOfModules.overRestrict_add (γ δ : M.over U ⟶ N.over U) :
+    Stacks.SheafOfModules.overRestrict f (γ + δ) = Stacks.SheafOfModules.overRestrict f γ + Stacks.SheafOfModules.overRestrict f δ := by
+  simp only [Stacks.SheafOfModules.overRestrict, Functor.map_add, Preadditive.comp_add, Preadditive.add_comp]
 
 /-- Restriction of morphisms along `f` commutes with subtraction. -/
-public theorem overRestrict_sub (γ δ : M.over U ⟶ N.over U) :
-    overRestrict f (γ - δ) = overRestrict f γ - overRestrict f δ := by
-  simp only [overRestrict, Functor.map_sub, Preadditive.comp_sub, Preadditive.sub_comp]
+public theorem _root_.Stacks.SheafOfModules.overRestrict_sub (γ δ : M.over U ⟶ N.over U) :
+    Stacks.SheafOfModules.overRestrict f (γ - δ) = Stacks.SheafOfModules.overRestrict f γ - Stacks.SheafOfModules.overRestrict f δ := by
+  simp only [Stacks.SheafOfModules.overRestrict, Functor.map_sub, Preadditive.comp_sub, Preadditive.sub_comp]
 
 end OverRestrict
 
@@ -171,7 +171,7 @@ variable {U' U : C} {M N : SheafOfModules.{u} R}
 /-- A section of `M` over `U` gives a global section of the restriction of `M` to `U'` along
 `f : U' ⟶ U`: the value at an object `V` of the slice `Over U'` is the restriction of the
 section along `V.hom ≫ f`. -/
-public def overSectionsAlong (f : U' ⟶ U) (a : M.val.obj (op U)) : (M.over U').sections :=
+public def _root_.Stacks.SheafOfModules.overSectionsAlong (f : U' ⟶ U) (a : M.val.obj (op U)) : (M.over U').sections :=
   PresheafOfModules.sectionsMk
     (fun V : (Over U')ᵒᵖ => M.val.map (V.unop.hom ≫ f).op a)
     (fun V V' g => by
@@ -186,57 +186,57 @@ the restricted sheaf of rings.
 The two are definitionally equal; this isomorphism exists so that the two spellings can be
 converted into one another inside proofs, where unfolding the definitions of
 `SheafOfModules.unit` and `SheafOfModules.overFunctor` is not available. -/
-public def overUnitIso (R : Sheaf J RingCat.{u}) (U : C) :
+public def _root_.Stacks.SheafOfModules.overUnitIso (R : Sheaf J RingCat.{u}) (U : C) :
     (unit R).over U ≅ unit (R.over U) :=
   Iso.refl _
 
 /-- The section over `U` classified by a morphism out of the restriction to `U` of the unit
 sheaf of modules, namely its value at the terminal object `Over.mk (𝟙 U)` of the slice. -/
-public def unitSection (γ : (unit R).over U ⟶ N.over U) : N.val.obj (op U) :=
-  ((N.over U).unitHomEquiv ((overUnitIso R U).inv ≫ γ)).val (op (Over.mk (𝟙 U)))
+public def _root_.Stacks.Root.SheafOfModules.unitSection (γ : (unit R).over U ⟶ N.over U) : N.val.obj (op U) :=
+  ((N.over U).unitHomEquiv ((Stacks.SheafOfModules.overUnitIso R U).inv ≫ γ)).val (op (Over.mk (𝟙 U)))
 
 /-- The morphism out of the restriction to `U'` of the unit sheaf of modules classified by the
 restriction along `f : U' ⟶ U` of a section of `M` over `U`. -/
-public def overUnitHom (f : U' ⟶ U) (a : M.val.obj (op U)) : (unit R).over U' ⟶ M.over U' :=
-  (overUnitIso R U').hom ≫ (M.over U').unitHomEquiv.symm (overSectionsAlong f a)
+public def _root_.Stacks.SheafOfModules.overUnitHom (f : U' ⟶ U) (a : M.val.obj (op U)) : (unit R).over U' ⟶ M.over U' :=
+  (Stacks.SheafOfModules.overUnitIso R U').hom ≫ (M.over U').unitHomEquiv.symm (Stacks.SheafOfModules.overSectionsAlong f a)
 
 /-- The value, at an object `V` of the slice `Over U'`, of the section classified by the
 restriction along `f : U' ⟶ U` of `γ : (unit R).over U ⟶ N.over U`: it is the value of the
 section classified by `γ` at `Over.mk (V.hom ≫ f)`. -/
-public theorem unitHomEquiv_overRestrict_val (f : U' ⟶ U)
+public theorem _root_.Stacks.SheafOfModules.unitHomEquiv_overRestrict_val (f : U' ⟶ U)
     (γ : (unit R).over U ⟶ N.over U) (V : (Over U')ᵒᵖ) :
-    ((N.over U').unitHomEquiv ((overUnitIso R U').inv ≫ overRestrict f γ)).val V =
-      ((N.over U).unitHomEquiv ((overUnitIso R U).inv ≫ γ)).val
+    ((N.over U').unitHomEquiv ((Stacks.SheafOfModules.overUnitIso R U').inv ≫ Stacks.SheafOfModules.overRestrict f γ)).val V =
+      ((N.over U).unitHomEquiv ((Stacks.SheafOfModules.overUnitIso R U).inv ≫ γ)).val
         (op (Over.mk (V.unop.hom ≫ f))) :=
   rfl
 
 /-- A section classified by a morphism out of the restriction of the unit sheaf of modules is,
 at the index `Over.mk h`, the restriction along `h` of the section over `U`. -/
-public theorem unitHomEquiv_val_over_mk {V : C} (γ : (unit R).over U ⟶ N.over U) (h : V ⟶ U) :
-    ((N.over U).unitHomEquiv ((overUnitIso R U).inv ≫ γ)).val (op (Over.mk h)) =
-      N.val.map h.op (unitSection γ) :=
-  (((N.over U).unitHomEquiv ((overUnitIso R U).inv ≫ γ)).property
+public theorem _root_.Stacks.SheafOfModules.unitHomEquiv_val_over_mk {V : C} (γ : (unit R).over U ⟶ N.over U) (h : V ⟶ U) :
+    ((N.over U).unitHomEquiv ((Stacks.SheafOfModules.overUnitIso R U).inv ≫ γ)).val (op (Over.mk h)) =
+      N.val.map h.op (Stacks.Root.SheafOfModules.unitSection γ) :=
+  (((N.over U).unitHomEquiv ((Stacks.SheafOfModules.overUnitIso R U).inv ≫ γ)).property
     (Over.homMk h (by simp) : Over.mk h ⟶ Over.mk (𝟙 U)).op).symm
 
 /-- Restricting a morphism out of the restriction of the unit sheaf of modules is classified by
 the restriction of the section that classifies it. -/
-public theorem overRestrict_eq_overUnitHom (f : U' ⟶ U) (γ : (unit R).over U ⟶ N.over U) :
-    overRestrict f γ = overUnitHom f (unitSection γ) := by
-  rw [overUnitHom, ← Iso.inv_comp_eq]
+public theorem _root_.Stacks.SheafOfModules.overRestrict_eq_overUnitHom (f : U' ⟶ U) (γ : (unit R).over U ⟶ N.over U) :
+    Stacks.SheafOfModules.overRestrict f γ = Stacks.SheafOfModules.overUnitHom f (Stacks.Root.SheafOfModules.unitSection γ) := by
+  rw [Stacks.SheafOfModules.overUnitHom, ← Iso.inv_comp_eq]
   refine (N.over U').unitHomEquiv.injective
     (PresheafOfModules.sections_ext _ _ fun V₀ => ?_)
-  rw [Equiv.apply_symm_apply, unitHomEquiv_overRestrict_val, unitHomEquiv_val_over_mk]
+  rw [Equiv.apply_symm_apply, Stacks.SheafOfModules.unitHomEquiv_overRestrict_val, Stacks.SheafOfModules.unitHomEquiv_val_over_mk]
   rfl
 
 /-- Let `p : M ⟶ N` be a morphism of sheaves of modules, let `s` be a section of `N` over `U`,
 and let `a` be a section of `M` over `V` whose image under `p` is the restriction of `s` along
 `f₂ : V ⟶ U`. Then, over any `f₁ : U' ⟶ V`, the morphism out of the unit object classified by
 the restriction of `a` is a lift through `p` of the morphism classified by `s`. -/
-public theorem overUnitHom_comp (p : M ⟶ N) {V : C} (f₁ : U' ⟶ V) (f₂ : V ⟶ U)
+public theorem _root_.Stacks.SheafOfModules.overUnitHom_comp (p : M ⟶ N) {V : C} (f₁ : U' ⟶ V) (f₂ : V ⟶ U)
     (a : M.val.obj (op V)) (s : N.val.obj (op U))
     (hag : p.val.app (op V) a = N.val.map f₂.op s) :
-    overUnitHom f₁ a ≫ (overFunctor R U').map p = overUnitHom (f₁ ≫ f₂) s := by
-  rw [overUnitHom, overUnitHom, Category.assoc, ← Iso.eq_inv_comp, Iso.inv_hom_id_assoc]
+    Stacks.SheafOfModules.overUnitHom f₁ a ≫ (overFunctor R U').map p = Stacks.SheafOfModules.overUnitHom (f₁ ≫ f₂) s := by
+  rw [Stacks.SheafOfModules.overUnitHom, Stacks.SheafOfModules.overUnitHom, Category.assoc, ← Iso.eq_inv_comp, Iso.inv_hom_id_assoc]
   refine (N.over U').unitHomEquiv.injective
     (PresheafOfModules.sections_ext _ _ fun V₀ => ?_)
   rw [unitHomEquiv_comp_apply, Equiv.apply_symm_apply, Equiv.apply_symm_apply]

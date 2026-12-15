@@ -44,15 +44,17 @@ In the namespace `AlgebraicGeometry.Space`:
 * [Stacks Project, Tag 06N3](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The germ in `𝒪_{F, z̄}` of a regular function pulled back from an étale chart of `X` is the
 image, under the comparison homomorphism of étale local rings of **Stacks 04NG**, of its germ in
@@ -64,7 +66,7 @@ theorem chartLocalRingToEtaleLocalRing_germ_pullback {Xs Fs : AlgebraicSpaces B 
     (a : Γ(chartScheme Uch, ⊤)) :
     chartLocalRingToEtaleLocalRing B S hS Fs.obj Fs.property N
         ((chartScheme N.chart).presheaf.germ ⊤ (chartPoint B S hS Fs.obj N) trivial
-          ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map gNU).op).hom a)) =
+          ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map gNU).op).hom a)) =
       etaleLocalRingMap Fs.property ξ.hom z
         (etaleLocalRingGerm B S hS Xs.obj (geometricPointMap ξ.hom z)
           (op (targetNeighborhood B S hS N Uch gNU hsq)) a) :=
@@ -101,7 +103,7 @@ theorem isRegular_etaleLocalRing_of_isRegular_chartLocalRing {Xs Fs : AlgebraicS
     (hreg : RingTheory.Sequence.IsRegular (chartLocalRing B S hS Fs.obj N)
       (List.ofFn fun i : Fin r =>
         (chartScheme N.chart).presheaf.germ ⊤ (chartPoint B S hS Fs.obj N) trivial
-          ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map gNU).op).hom (a i)))) :
+          ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map gNU).op).hom (a i)))) :
     RingTheory.Sequence.IsRegular (etaleLocalRing B S hS Fs.obj z)
       (List.ofFn fun i : Fin r => etaleLocalRingMap Fs.property ξ.hom z
         (etaleLocalRingGerm B S hS Xs.obj (geometricPointMap ξ.hom z)
@@ -140,7 +142,7 @@ theorem forall_isRegular_etaleLocalRingMap_germ_of_isRegular_chartLocalRing
     (hreg : RingTheory.Sequence.IsRegular (chartLocalRing B S hS Fs.obj N)
       (List.ofFn fun i : Fin r =>
         (chartScheme N.chart).presheaf.germ ⊤ (chartPoint B S hS Fs.obj N) trivial
-          ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map gNU).op).hom
+          ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map gNU).op).hom
             ((fs i).eval (op Uch))))) :
     ∀ M : SmallEtaleNeighborhood (geometricPointMap ξ.hom z),
       RingTheory.Sequence.IsRegular (etaleLocalRing B S hS Fs.obj z)
@@ -167,7 +169,7 @@ theorem exists_fn_isRegular_ofList_eq_maximalIdeal_etaleLocalRing_of_unramifiedA
     {z : GeometricPoint B S hS Fs.obj} (N : SmallEtaleNeighborhood z)
     (Uch : SmallEtale B S hS Xs.obj) (gNU : N.chart.obj.left ⟶ Uch.obj.left)
     (hsq : N.chart.obj.hom ≫ ξ.hom = yoneda.map gNU ≫ Uch.obj.hom)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map gNU)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map gNU)]
     (hunr : UnramifiedAt ((BigFppfOver.toScheme B S hS).map gNU)
       (chartPoint B S hS Fs.obj N))
     (hregular : IsRegularLocalRing (chartLocalRing B S hS Fs.obj N)) :
@@ -208,3 +210,4 @@ theorem exists_fn_isRegular_ofList_eq_maximalIdeal_etaleLocalRing_of_unramifiedA
 end AlgebraicGeometry.Space
 
 end
+end Stacks

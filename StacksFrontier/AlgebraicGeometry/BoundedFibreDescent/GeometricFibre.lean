@@ -45,7 +45,7 @@ namespace Stacks.Etale
 
 /-- The geometric point of `S` attached to a point `s`, with residue field an algebraic closure
 of the residue field of `S` at `s`. -/
-def ofPoint {S : Scheme.{u}} (s : S) : GeometricPoint S where
+def ofPoint {S : Scheme.{u}} (s : S) : AlgebraicGeometry.GeometricPoint S where
   residueField := AlgebraicClosure (S.residueField s)
   hom := Spec.map (CommRingCat.ofHom
       (algebraMap (S.residueField s) (AlgebraicClosure (S.residueField s)))) ≫
@@ -65,7 +65,7 @@ lemma ofPoint_liesOver {S : Scheme.{u}} (s : S) : (ofPoint s).LiesOver s :=
 /-- A uniform bound on the number of points of the geometric fibres of a morphism bounds the
 number of points of each of its set-theoretic fibres. -/
 theorem cardinalMk_fibre_le {X Y : Scheme.{u}} (f : X ⟶ Y) (c : Cardinal.{u})
-    (h : ∀ p : GeometricPoint Y, Cardinal.mk (pullback p.hom f : Scheme.{u}) ≤ c)
+    (h : ∀ p : AlgebraicGeometry.GeometricPoint Y, Cardinal.mk (pullback p.hom f : Scheme.{u}) ≤ c)
     (y : Y) : Cardinal.mk {x : X // f.base x = y} ≤ c := by
   have key : ∀ z : (pullback (ofPoint y).hom f : Scheme.{u}),
       f ((pullback.snd (ofPoint y).hom f) z) = y := by

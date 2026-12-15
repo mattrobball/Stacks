@@ -52,9 +52,10 @@ generalized first.
 * [Stacks Project, Tag 03EH](https://stacks.math.columbia.edu/tag/03EH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite CategoryTheory.Limits
 
 namespace CategoryTheory.OverShriek
 
@@ -158,3 +159,4 @@ noncomputable def relocalizePresheafFunctorIdIso (A : C) :
 end CategoryTheory.OverShriek
 
 end
+end Stacks

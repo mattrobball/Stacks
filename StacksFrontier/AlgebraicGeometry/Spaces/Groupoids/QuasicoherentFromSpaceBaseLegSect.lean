@@ -71,17 +71,19 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open QuasiCoherentDescent
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Abstract
 
@@ -316,3 +318,4 @@ theorem legSect_comp_left (q : Q ⟶ P) (hq : IsEtale B S hS q.hom) (a b : P ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

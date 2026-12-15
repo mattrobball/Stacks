@@ -44,7 +44,8 @@ through the monomorphism preservation it implies.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopCat TopologicalSpace
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits _root_.TopCat TopologicalSpace
 
 universe u
 
@@ -66,3 +67,4 @@ theorem supportedSectionsOnClosed_injective {X : TopCat.{u}}
     Z hZ).map_injective I inferInstance
 
 end ClosedImmersionSheaves
+end Stacks

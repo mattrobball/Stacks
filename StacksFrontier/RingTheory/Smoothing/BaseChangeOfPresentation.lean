@@ -10,6 +10,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # Base change of elementary and strictly standard elements
@@ -518,3 +519,4 @@ theorem isStrictlyStandard_basechange (a : A) (ha : IsStrictlyStandard (R := R) 
   · exact Presentation.standardCond2_basechangePres P a c hcm hcond
 
 end
+end Stacks

@@ -56,9 +56,11 @@ singleton by `specializes_iff_mem_closure`.
 * [Stacks Project, Tag 096V](https://stacks.math.columbia.edu/tag/096V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -239,9 +241,9 @@ theorem localizationSubmonoid_eq_of_locallyClosedPoints_eq
 @[stacks 096V "part (3)"]
 instance localizationToCoordinateRing_isClosedImmersion
     (I : Ideal A) (f : A) :
-    IsClosedImmersion
-      (Spec.map (CommRingCat.ofHom (localizationToCoordinateRing I f))) := by
-  apply IsClosedImmersion.spec_of_surjective _
+    AlgebraicGeometry.IsClosedImmersion
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (localizationToCoordinateRing I f))) := by
+  apply AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
   intro z
   obtain ⟨n, b, hb⟩ := IsLocalization.Away.surj (Ideal.Quotient.mk I f) z
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective b
@@ -300,3 +302,4 @@ theorem localizationMap_unique
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

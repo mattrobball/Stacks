@@ -52,23 +52,25 @@ The elided prefix throughout is `AlgebraicGeometry`.
 * [Stacks Project, Tag 02OQ](https://stacks.math.columbia.edu/tag/02OQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Divisors (IsEffectiveCartierDivisor modulesInvertibleSheaf canonicalSections)
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### The invertible case of Tag 0AYX -/
 
 /-- **The invertible case of [Stacks, Tag 0AYX]**, `deg(ℒ ⊗ ℳ) = deg(ℒ) + deg(ℳ)` for
 invertible modules on a scheme proper of dimension at most one over a field. -/
-theorem invertibleCurveDegree_tensorSheaf_eq_add [IsProper f]
+theorem invertibleCurveDegree_tensorSheaf_eq_add [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L M : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     [hM : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M]
@@ -91,7 +93,7 @@ theorem invertibleCurveDegree_tensorSheaf_eq_add [IsProper f]
 global sections of the structure sheaf of the zero scheme of that section**,
 `deg(ℒ) = dim_k H⁰(Z(s), 𝒪_{Z(s)})`, for an invertible module on a scheme proper of dimension at
 most one over a field. -/
-theorem invertibleCurveDegree_eq_finrank_cohomologyOverField_zero_unit_zeroScheme [IsProper f]
+theorem invertibleCurveDegree_eq_finrank_cohomologyOverField_zero_unit_zeroScheme [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : L.sections)
     (hreg : IsRegularSection X.sheaf.obj X.ringCatSheaf.property s) :
@@ -108,7 +110,7 @@ theorem invertibleCurveDegree_eq_finrank_cohomologyOverField_zero_unit_zeroSchem
 
 /-- **The degree of `𝒪_X(D)` is the dimension of `H⁰(D, 𝒪_D)`** for an effective Cartier divisor
 `D` on a scheme proper of dimension at most one over a field. -/
-theorem invertibleCurveDegree_invertibleSheaf_eq_finrank_cohomologyOverField_zero [IsProper f]
+theorem invertibleCurveDegree_invertibleSheaf_eq_finrank_cohomologyOverField_zero [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (D : X.IdealSheafData)
     [hD : Stacks.Divisors.IsEffectiveCartierDivisor D] :
     invertibleCurveDegree k f hdim (Stacks.Divisors.modulesInvertibleSheaf D) =
@@ -122,15 +124,15 @@ theorem invertibleCurveDegree_invertibleSheaf_eq_finrank_cohomologyOverField_zer
 /-- **The rank-one case of the second assertion of [Stacks, Tag 0AYY]**,
 `deg(𝒪_X(D)) = deg(D)`, the degree of the divisor being the dimension `dim_k Γ(D, 𝒪_D)` of its
 ring of global sections, which is the rank at which `D ⟶ Spec(k)` is finite locally free. -/
-theorem invertibleCurveDegree_invertibleSheaf_eq_finrank_globalSections [IsProper f]
+theorem invertibleCurveDegree_invertibleSheaf_eq_finrank_globalSections [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (D : X.IdealSheafData)
     [hD : Stacks.Divisors.IsEffectiveCartierDivisor D] :
     letI : Algebra k Γ(D.subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
     invertibleCurveDegree k f hdim (Stacks.Divisors.modulesInvertibleSheaf D) =
       (Module.finrank k Γ(D.subscheme, ⊤) : ℤ) := by
   let : Algebra k Γ(D.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
   rw [invertibleCurveDegree_invertibleSheaf_eq_finrank_cohomologyOverField_zero k f hdim D]
   exact congrArg _
     (finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections k (D.subschemeι ≫ f))
@@ -139,13 +141,13 @@ theorem invertibleCurveDegree_invertibleSheaf_eq_finrank_globalSections [IsPrope
 
 section Restrict
 
-variable {Y : Scheme.{u}} (D D' : Y.IdealSheafData)
+variable {Y : AlgebraicGeometry.Scheme.{u}} (D D' : Y.IdealSheafData)
 
 /-- **The canonical section `1_{D'}` of `𝒪_Y(D')` restricted to a closed subscheme `D ⊆ Y`.**
 This is the section whose zero scheme is the scheme-theoretic intersection `D ∩ D'`, formed
 inside `D`. -/
 def restrictCanonicalSection :
-    ((Scheme.Modules.pullback D.subschemeι).obj (modulesInvertibleSheaf D')).sections :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (modulesInvertibleSheaf D')).sections :=
   Stacks.SheafOfModules.sectionsOfTopOfRingSheaf _
     (pullbackGlobalSections D.subschemeι (modulesInvertibleSheaf D')
       ((canonicalSections D').eval (op ⊤)))
@@ -161,7 +163,7 @@ theorem eval_restrictCanonicalSection :
 of the divisor**, `Z(1_{D'}|_D) = D' ∩ D` as a closed subscheme of `D`. -/
 theorem zeroScheme_restrictCanonicalSection [IsEffectiveCartierDivisor D'] :
     zeroScheme D.subscheme
-        ((Scheme.Modules.pullback D.subschemeι).obj (modulesInvertibleSheaf D'))
+        ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (modulesInvertibleSheaf D'))
         ((restrictCanonicalSection D D').eval (op ⊤)) =
       D'.comap D.subschemeι := by
   rw [eval_restrictCanonicalSection]
@@ -171,7 +173,7 @@ theorem zeroScheme_restrictCanonicalSection [IsEffectiveCartierDivisor D'] :
 /-- **The restricted canonical section is a regular section** when `D` is integral and is not
 contained in `D'`. -/
 theorem isRegularSection_restrictCanonicalSection [IsEffectiveCartierDivisor D']
-    (hD : IsIntegral D.subscheme) (hle : ¬ D' ≤ D) :
+    (hD : AlgebraicGeometry.IsIntegral D.subscheme) (hle : ¬ D' ≤ D) :
     IsRegularSection D.subscheme.sheaf.obj D.subscheme.ringCatSheaf.property
       (restrictCanonicalSection D D') := by
   have hcan : zeroScheme Y (modulesInvertibleSheaf D')
@@ -208,14 +210,14 @@ scheme. -/
 theorem comapCommIso_compat :
     (D'.comap D.subschemeι).subschemeι ≫ D.subschemeι =
       ((comapCommIso D D').hom ≫ (D.comap D'.subschemeι).subschemeι) ≫ D'.subschemeι := by
-  rw [comapCommIso_hom_subschemeι, ← Scheme.IdealSheafData.comapIso_hom_fst D' D.subschemeι,
+  rw [comapCommIso_hom_subschemeι, ← AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst D' D.subschemeι,
     Category.assoc, Category.assoc, pullback.condition]
 
 /-- **The dimension of `H⁰` of the structure sheaf of the intersection is symmetric in the two
 closed subschemes**, provided the two structure morphisms over `k` agree on the intersection
 under `AlgebraicGeometry.comapCommIso`. -/
 theorem finrank_cohomologyOverField_comap_comm (k : Type u) [Field k]
-    (g : D.subscheme ⟶ Spec (.of k)) (g' : D'.subscheme ⟶ Spec (.of k))
+    (g : D.subscheme ⟶ AlgebraicGeometry.Spec (.of k)) (g' : D'.subscheme ⟶ AlgebraicGeometry.Spec (.of k))
     (hcompat : ((comapCommIso D D').hom ≫ (D.comap D'.subschemeι).subschemeι) ≫ g' =
       (D'.comap D.subschemeι).subschemeι ≫ g) :
     Module.finrank k (cohomologyOverField k
@@ -233,3 +235,4 @@ end Restrict
 end AlgebraicGeometry
 
 end
+end Stacks

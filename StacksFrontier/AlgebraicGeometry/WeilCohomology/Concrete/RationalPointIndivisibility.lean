@@ -139,12 +139,12 @@ theorem zeroCycleToCodimension_mk_cycleAssociatedToClosedSubscheme {Z : Scheme.{
 /-- **Two integral closed subschemes with the same generic point have the same cycle.** -/
 theorem cycleAssociatedToClosedSubscheme_eq_of_genericPoint_eq (C : ChowSituation.{u})
     {T Z Z' : Scheme.{u}} (sT : T ⟶ C.S) [LocallyOfFiniteType sT] (i : Z ⟶ T)
-    [IsClosedImmersion i] (i' : Z' ⟶ T) [IsClosedImmersion i'] [IsIntegral Z] [IsIntegral Z']
+    [IsClosedImmersion i] (i' : Z' ⟶ T) [IsClosedImmersion i'] [AlgebraicGeometry.IsIntegral Z] [AlgebraicGeometry.IsIntegral Z']
     (h : i (genericPoint Z) = i' (genericPoint Z')) (n : ℤ) :
     cycleAssociatedToClosedSubscheme C sT i n = cycleAssociatedToClosedSubscheme C sT i' n := by
   have hZ := genericPoint_mem_genericPoints Z
   have hZ' := genericPoint_mem_genericPoints Z'
-  have hgen : ∀ (W : Scheme.{u}) [IsIntegral W] (ξ : genericPoints W),
+  have hgen : ∀ (W : Scheme.{u}) [AlgebraicGeometry.IsIntegral W] (ξ : genericPoints W),
       ξ.val = genericPoint W := fun W _ ξ ↦ by
     have hmem : (ξ : W) ∈ ({genericPoint W} : Set W) := by
       rw [← genericPoints_eq_singleton]; exact ξ.property
@@ -244,7 +244,7 @@ theorem smooth_fromSpecResidueField_comp :
     Smooth (Y.obj.left.fromSpecResidueField y ≫ Y.obj.hom) := by
   let := residueFieldAlgebra y
   have : Module.Finite k (Y.obj.left.residueField y) :=
-    residueField_finite_of_closed_point k Y.obj.hom y hy
+    AlgebraicGeometry.residueField_finite_of_closed_point k Y.obj.hom y hy
   have : Algebra.IsSeparable k (Y.obj.left.residueField y) := hsep
   have := etale_of_isSeparable (k := k) (Y.obj.left.residueField y)
   rw [fromSpecResidueField_comp_hom, HasRingHomProperty.Spec_iff (P := @Smooth)]
@@ -257,9 +257,9 @@ def closedPointObj : (SmoothProjectiveScheme k).FullSubcategory :=
     isClosed_singleton_iff_isClosedImmersion.mp hy
   ⟨Over.mk (Y.obj.left.fromSpecResidueField y ≫ Y.obj.hom),
     smooth_fromSpecResidueField_comp hy hsep,
-    IsProjectiveMorphism.isProjective <| by
+    AlgebraicGeometry.IsProjectiveMorphism.isProjective <| by
       obtain ⟨n, j, hj, h⟩ :=
-          ((isProjective_iff_isProjectiveMorphism_of_isAffine _).1
+          ((AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine _).1
           (SmoothProjectiveScheme.isProjective Y))
       exact ⟨n, Y.obj.left.fromSpecResidueField y ≫ j, inferInstance, by
         rw [Category.assoc, h]; rfl⟩⟩
@@ -302,8 +302,8 @@ theorem mk_integralComponentAt_eq :
       QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k) Y.obj.hom
         (closedPointHom hy hsep).hom.left 0) := by
   have := isIntegral_integralComponentAt y
-  have : IsIntegral (closedPointObj hy hsep).obj.left :=
-    inferInstanceAs (IsIntegral (Spec (.of (Y.obj.left.residueField y))))
+  have : AlgebraicGeometry.IsIntegral (closedPointObj hy hsep).obj.left :=
+    inferInstanceAs (AlgebraicGeometry.IsIntegral (Spec (.of (Y.obj.left.residueField y))))
   refine congrArg (QuotientAddGroup.mk' (rationalEquivalences (fieldChowSituation k) Y.obj.hom 0))
     (cycleAssociatedToClosedSubscheme_eq_of_genericPoint_eq (fieldChowSituation k) Y.obj.hom
     (integralComponentAt y).subschemeι (closedPointHom hy hsep).hom.left ?_ 0)
@@ -726,7 +726,7 @@ theorem cycleClass_eq_of_sub_eq_zsmul_of_equidimensional [CharZero F]
       W.trace Z 0 hZ (W.h0TwEquiv Z c) = Algebra.trace F (W.H0 Z) c)
     (Y : (SmoothProjectiveScheme k).FullSubcategory) (q : Y.obj.left ⟶ (fieldChowSituation k').S)
         [Smooth q]
-    (hq : IsProjectiveMorphism q) (hqY : q ≫ fieldExtensionSpecMap k k' = Y.obj.hom) {d : ℕ}
+    (hq : AlgebraicGeometry.IsProjectiveMorphism q) (hqY : q ≫ fieldExtensionSpecMap k k' = Y.obj.hom) {d : ℕ}
     (hY : IsNonemptyEquidimensional Y d) (y y' : (fieldChowSituation k').S ⟶ Y.obj.left)
     (hy : y ≫ q = 𝟙 _) (hy' : y' ≫ q = 𝟙 _) (n : ℤ) (hn : 1 < n)
     (c : chowGroup (fieldChowSituation k') q 0)
@@ -803,8 +803,8 @@ theorem cycleClass_eq_of_sub_eq_zsmul_of_equidimensional [CharZero F]
         (QuotientAddGroup.mk' _ (cycleAssociatedToClosedSubscheme (fieldChowSituation k') q
           (integralComponentAt z).subschemeι 0))))
       have := isIntegral_integralComponentAt z
-      have : IsIntegral (closedPointObj hzk hzsep').obj.left :=
-        inferInstanceAs (IsIntegral (Spec (.of (Y.obj.left.residueField z))))
+      have : AlgebraicGeometry.IsIntegral (closedPointObj hzk hzsep').obj.left :=
+        inferInstanceAs (AlgebraicGeometry.IsIntegral (Spec (.of (Y.obj.left.residueField z))))
       rw [show cycleAssociatedToClosedSubscheme (fieldChowSituation k') q
           (integralComponentAt z).subschemeι 0 =
           cycleAssociatedToClosedSubscheme (fieldChowSituation k') q zH.hom.left 0 from
@@ -841,7 +841,7 @@ section OverExtension
 
 variable {k' : Type u} [Field k'] [Algebra k k'] [FiniteDimensional k k']
   [Algebra.IsSeparable k k'] {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k').S) [Smooth p]
-  (hp : IsProjectiveMorphism p)
+  (hp : AlgebraicGeometry.IsProjectiveMorphism p)
 
 /-- **A smooth projective scheme over a finite separable extension `k'/k`, as a smooth projective
 scheme over `k`**, through `Spec k' ⟶ Spec k`. -/
@@ -853,7 +853,7 @@ omit [Smooth p] in
 include hp in
 /-- The restriction to an open and closed subscheme is again smooth and projective. -/
 theorem isProjectiveMorphism_opensι_comp (U : X.Opens) [IsClosedImmersion U.ι] :
-    IsProjectiveMorphism (U.ι ≫ p) := by
+    AlgebraicGeometry.IsProjectiveMorphism (U.ι ≫ p) := by
   obtain ⟨n, i, hi, h⟩ := hp
   exact ⟨n, U.ι ≫ i, inferInstance, by rw [Category.assoc, h]⟩
 
@@ -1030,7 +1030,7 @@ theorem cycleClass_rationalPoint_eq_of_mem_dimPart [CharZero F]
       W.trace Z 0 hZ (W.h0TwEquiv Z c) = Algebra.trace F (W.H0 Z) c)
     (X' : (SmoothProjectiveScheme k).FullSubcategory) (p : X'.obj.left ⟶ (fieldChowSituation k').S)
         [Smooth p]
-    (hp : IsProjectiveMorphism p) (hpX : p ≫ fieldExtensionSpecMap k k' = X'.obj.hom)
+    (hp : AlgebraicGeometry.IsProjectiveMorphism p) (hpX : p ≫ fieldExtensionSpecMap k k' = X'.obj.hom)
     (x x' : (fieldChowSituation k').S ⟶ X'.obj.left) (hx : x ≫ p = 𝟙 _) (hx' : x' ≫ p = 𝟙 _)
     {d : ℕ} (hd : rationalPointLocus x ∈ dimPart X'.obj.hom d)
     (hd' : rationalPointLocus x' ∈ dimPart X'.obj.hom d)
@@ -1042,7 +1042,7 @@ theorem cycleClass_rationalPoint_eq_of_mem_dimPart [CharZero F]
       W.cycleClass X' d (closedSubschemeClass X'.obj.hom x' d) := by
   have := isClosedImmersion_of_comp_eq_id p x hx
   have := isClosedImmersion_of_comp_eq_id p x' hx'
-  have : IsProper p := isProper_of_isProjectiveMorphism p hp
+  have : IsProper p := AlgebraicGeometry.isProper_of_isProjectiveMorphism p hp
   have := etale_of_isSeparable (k := k) k'
   set sX := X'.obj.hom
   set U := dimPart sX d
@@ -1077,7 +1077,7 @@ theorem cycleClass_rationalPoint_eq_of_mem_dimPart [CharZero F]
   have : IsOpenImmersion jc.hom.left := inferInstanceAs (IsOpenImmersion V.ι)
   have hYd : IsNonemptyEquidimensional Y d := by
     refine ⟨⟨⟨rationalPointLocus x, hd⟩⟩, ?_⟩
-    change RelativeDimension ((U.ι ≫ p) ≫ SmoothProjectiveScheme.specStructure k k') d
+    change AlgebraicGeometry.RelativeDimension ((U.ι ≫ p) ≫ SmoothProjectiveScheme.specStructure k k') d
     simpa only [partBase, sX, ← hpX, Category.assoc] using relativeDimension_partBase sX d
   have hdivU := congrArg (chowGroupRestrict (fieldChowSituation k') p (U.ι ≫ p) U.ι rfl 0) hdiv
   rw [map_sub, map_zsmul, chowGroupRestrict_rationalPointChowClass p U x hx y hyx,
@@ -1104,7 +1104,7 @@ theorem rationalPointChowClass_sub_ne_zsmul_of_hypotheses [CharZero F]
       W.trace Z 0 hZ (W.h0TwEquiv Z c) = Algebra.trace F (W.H0 Z) c)
     (X' : (SmoothProjectiveScheme k).FullSubcategory) (p : X'.obj.left ⟶ (fieldChowSituation k').S)
         [Smooth p]
-    (hp : IsProjectiveMorphism p) (hpX : p ≫ fieldExtensionSpecMap k k' = X'.obj.hom)
+    (hp : AlgebraicGeometry.IsProjectiveMorphism p) (hpX : p ≫ fieldExtensionSpecMap k k' = X'.obj.hom)
     (x x' : (fieldChowSituation k').S ⟶ X'.obj.left) (hx : x ≫ p = 𝟙 _) (hx' : x' ≫ p = 𝟙 _)
     (hne : haveI := isClosedImmersion_of_comp_eq_id p x hx
       haveI := isClosedImmersion_of_comp_eq_id p x' hx'
@@ -1115,7 +1115,7 @@ theorem rationalPointChowClass_sub_ne_zsmul_of_hypotheses [CharZero F]
   intro hdiv
   have := isClosedImmersion_of_comp_eq_id p x hx
   have := isClosedImmersion_of_comp_eq_id p x' hx'
-  have : IsProper p := isProper_of_isProjectiveMorphism p hp
+  have : IsProper p := AlgebraicGeometry.isProper_of_isProjectiveMorphism p hp
   have := etale_of_isSeparable (k := k) k'
   set sX := X'.obj.hom
   obtain ⟨d, hd⟩ := (isClopenDecomposition_dimPart sX).exists_mem (rationalPointLocus x)
@@ -1165,7 +1165,7 @@ by (C)(a), the Gysin map of an open immersion being restriction, and Stacks 0FHJ
   smooth projective k-schemes; γ(x) is the family of the classes γ([x]) in every codimension"]
 theorem rationalPointChowClass_sub_ne_zsmul [CharZero F] (hA : W.PoincareDuality)
     (hB : W.Kunneth) (hC : W.CycleClassAxiom hA.perfectPairing) {X : Scheme.{u}}
-    (p : X ⟶ (fieldChowSituation k').S) [Smooth p] (hp : IsProjectiveMorphism p)
+    (p : X ⟶ (fieldChowSituation k').S) [Smooth p] (hp : AlgebraicGeometry.IsProjectiveMorphism p)
     (x x' : (fieldChowSituation k').S ⟶ X) (hx : x ≫ p = 𝟙 _) (hx' : x' ≫ p = 𝟙 _)
     (hne : (fun i : ℤ ↦ W.cycleClass (ofOverField p hp) i (rationalPointClass p hp x hx i)) ≠
       fun i : ℤ ↦ W.cycleClass (ofOverField p hp) i (rationalPointClass p hp x' hx' i))

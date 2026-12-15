@@ -79,13 +79,15 @@ counterexamples for the same reason.
 * [Stacks Project, Tag 0D00](https://stacks.math.columbia.edu/tag/0D00)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 attribute [-instance] CategoryTheory.catToReflQuiver
 
 namespace AlgebraicGeometry.Space.QuotNonSeparated
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -94,28 +96,28 @@ open Stacks.Examples
 variable (k : Type u) [Field k]
 
 /-- The base `S = Spec k⟦t⟧`. -/
-abbrev base : Scheme.{u} := Spec (.of (PowerSeries k))
+abbrev base : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (PowerSeries k))
 
 /-- The doubled closed point `X`. -/
-abbrev space : Scheme.{u} := (doubledClosedPoint k).total
+abbrev space : AlgebraicGeometry.Scheme.{u} := (doubledClosedPoint k).total
 
 /-- The structure morphism `X ⟶ S`. -/
 abbrev structureMap : space k ⟶ base k := (doubledClosedPoint k).proj
 
 instance : _root_.AlgebraicGeometry.IsLocallyNoetherian (space k) :=
-  LocallyOfFiniteType.isLocallyNoetherian (structureMap k)
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (structureMap k)
 
 instance : CompactSpace (space k) := by
   have : CompactSpace (base k) := PrimeSpectrum.compactSpace
-  exact (quasiCompact_iff_compactSpace (structureMap k)).mp inferInstance
+  exact (AlgebraicGeometry.quasiCompact_iff_compactSpace (structureMap k)).mp inferInstance
 
-instance : QuasiSeparated (structureMap k) := by
+instance : AlgebraicGeometry.QuasiSeparated (structureMap k) := by
   have : _root_.AlgebraicGeometry.IsNoetherian (space k) := {}
   infer_instance
 
-instance : LocallyOfFinitePresentation (structureMap k) :=
+instance : AlgebraicGeometry.LocallyOfFinitePresentation (structureMap k) :=
   (doubledClosedPoint k).proj_prop _
-    (HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFinitePresentation))
+    (AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFinitePresentation))
     inferInstance
 
 theorem finitePresentation_structureMap : FinitePresentation (structureMap k) :=
@@ -174,13 +176,13 @@ abbrev formalBase : FormalBase (base k) where
   residueLocallyFiniteType := by
     have : _root_.AlgebraicGeometry.IsClosedImmersion (adicThickeningι (PowerSeries k)
         (IsLocalRing.maximalIdeal (PowerSeries k)) 0) :=
-      IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
     rw [Category.comp_id]
     infer_instance
   residueQuasiCompact := by
     have : _root_.AlgebraicGeometry.IsClosedImmersion (adicThickeningι (PowerSeries k)
         (IsLocalRing.maximalIdeal (PowerSeries k)) 0) :=
-      IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
     rw [Category.comp_id]
     infer_instance
 
@@ -280,11 +282,11 @@ theorem isClosedImmersion_pointSection {T : BigFppfOver B (base k) hS}
     IsClosedImmersion B (base k) hS (pointSection a) := by
   let Q := BigFppfOver.toScheme B (base k) hS
   have ha : a ≫ structureObjMap k B hS = toTerminal T := toTerminal_ext _ _
-  let i : T ⟶ pullback (structureObjMap k B hS) (toTerminal T) := pullback.lift a (𝟙 T)
+  let i : T ⟶ Limits.pullback (structureObjMap k B hS) (toTerminal T) := pullback.lift a (𝟙 T)
     (by rw [ha, Category.id_comp])
   have hi : i ≫ pullback.snd _ _ = 𝟙 T := pullback.lift_snd _ _ _
   have hclosed : AlgebraicGeometry.IsClosedImmersion (Q.map i) :=
-    isClosedImmersion_of_comp_eq_id (Q.map (pullback.snd _ _)) (Q.map i)
+    AlgebraicGeometry.isClosedImmersion_of_comp_eq_id (Q.map (pullback.snd _ _)) (Q.map i)
       (by rw [← Q.map_comp, hi, Q.map_id])
   have hc : IsClosedImmersion B (base k) hS (yoneda.map i) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B (base k) hS
@@ -528,11 +530,11 @@ def formalObj :
 
 /-- A closed immersion into `Spec R` through which every quotient `R ⧸ I n` factors, for a family
 of ideals with zero intersection, is an isomorphism. -/
-theorem isIso_of_isClosedImmersion_of_lifts_quotients {R : Type u} [CommRing R] {W : Scheme.{u}}
-    (f : W ⟶ Spec (.of R)) [_root_.AlgebraicGeometry.IsClosedImmersion f]
+theorem isIso_of_isClosedImmersion_of_lifts_quotients {R : Type u} [CommRing R] {W : AlgebraicGeometry.Scheme.{u}}
+    (f : W ⟶ AlgebraicGeometry.Spec (.of R)) [_root_.AlgebraicGeometry.IsClosedImmersion f]
     (I : ℕ → Ideal R) (hI : (⨅ n, I n) = ⊥)
-    (h : ∀ n, ∃ i : Spec (.of (R ⧸ I n)) ⟶ W,
-      i ≫ f = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I n)))) :
+    (h : ∀ n, ∃ i : AlgebraicGeometry.Spec (.of (R ⧸ I n)) ⟶ W,
+      i ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I n)))) :
     IsIso f := by
   obtain ⟨J, e, hf⟩ := _root_.AlgebraicGeometry.IsClosedImmersion.Spec_iff.mp
     (inferInstance : _root_.AlgebraicGeometry.IsClosedImmersion f)
@@ -542,11 +544,11 @@ theorem isIso_of_isClosedImmersion_of_lifts_quotients {R : Type u} [CommRing R] 
     apply le_iInf
     intro n x hx
     obtain ⟨i, hi⟩ := h n
-    obtain ⟨φ, hφ⟩ := Spec.map_surjective (i ≫ e.hom)
+    obtain ⟨φ, hφ⟩ := AlgebraicGeometry.Spec.map_surjective (i ≫ e.hom)
     have hc : (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ φ =
         CommRingCat.ofHom (Ideal.Quotient.mk (I n)) := by
-      apply Spec.map_injective
-      rw [Spec.map_comp, hφ, Category.assoc, ← hf, hi]
+      apply AlgebraicGeometry.Spec.map_injective
+      rw [AlgebraicGeometry.Spec.map_comp, hφ, Category.assoc, ← hf, hi]
     apply Ideal.Quotient.eq_zero_iff_mem.mp
     have he := congrArg (fun q : CommRingCat.of R ⟶ CommRingCat.of (R ⧸ I n) => q x) hc
     simpa [Ideal.Quotient.eq_zero_iff_mem.mpr hx] using he.symm
@@ -561,18 +563,18 @@ theorem isIso_of_isClosedImmersion_of_lifts_quotients {R : Type u} [CommRing R] 
 
 /-- A morphism `Spec R ⟶ X` lifts through a closed immersion `W ⟶ X` as soon as its restrictions
 to `Spec (R ⧸ I n)` do, for a family of ideals with zero intersection. -/
-theorem lifts_of_lifts_quotients {R : Type u} [CommRing R] {X W : Scheme.{u}}
-    (j : W ⟶ X) [_root_.AlgebraicGeometry.IsClosedImmersion j] (s : Spec (.of R) ⟶ X)
+theorem lifts_of_lifts_quotients {R : Type u} [CommRing R] {X W : AlgebraicGeometry.Scheme.{u}}
+    (j : W ⟶ X) [_root_.AlgebraicGeometry.IsClosedImmersion j] (s : AlgebraicGeometry.Spec (.of R) ⟶ X)
     (I : ℕ → Ideal R) (hI : (⨅ n, I n) = ⊥)
-    (h : ∀ n, ∃ t : Spec (.of (R ⧸ I n)) ⟶ W,
-      t ≫ j = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I n))) ≫ s) :
-    ∃ t : Spec (.of R) ⟶ W, t ≫ j = s := by
+    (h : ∀ n, ∃ t : AlgebraicGeometry.Spec (.of (R ⧸ I n)) ⟶ W,
+      t ≫ j = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I n))) ≫ s) :
+    ∃ t : AlgebraicGeometry.Spec (.of R) ⟶ W, t ≫ j = s := by
   have hP : IsIso (pullback.snd j s) :=
     isIso_of_isClosedImmersion_of_lifts_quotients (pullback.snd j s) I hI (by
       intro n
       obtain ⟨t, ht⟩ := h n
       exact ⟨pullback.lift t
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I n)))) ht,
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I n)))) ht,
         pullback.lift_snd _ _ _⟩)
   refine ⟨inv (pullback.snd j s) ≫ pullback.fst j s, ?_⟩
   rw [Category.assoc, pullback.condition, IsIso.inv_hom_id_assoc]
@@ -589,7 +591,7 @@ theorem iInf_maximalIdeal_pow_succ (R : Type u) [CommRing R]
 
 instance isReduced_space : _root_.AlgebraicGeometry.IsReduced (space k) := by
   have : ∀ i, _root_.AlgebraicGeometry.IsReduced ((doubledClosedPoint k).cover.X i) := fun _ =>
-    inferInstanceAs (_root_.AlgebraicGeometry.IsReduced (Spec (.of (PowerSeries k))))
+    inferInstanceAs (_root_.AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of (PowerSeries k))))
   exact _root_.AlgebraicGeometry.IsReduced.of_openCover (𝒰 := (doubledClosedPoint k).cover)
 
 /-! ### The formal object is not effective -/
@@ -734,7 +736,7 @@ theorem not_exists_family
     have hcl : IsClosed (Set.range (Q.map j)) := hjc.isClosedEmbedding.isClosed_range
     have hsub : Set.range ((doubledClosedPoint k).chart true) ⊆ Set.range (Q.map j) := by
       rintro _ ⟨y, rfl⟩
-      exact ⟨t y, by rw [← Scheme.Hom.comp_apply, ht]⟩
+      exact ⟨t y, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ht]⟩
     intro x
     obtain ⟨b, y, rfl⟩ := (doubledClosedPoint k).exists_chart_eq x
     by_cases hy : y = IsLocalRing.closedPoint (PowerSeries k)
@@ -743,14 +745,14 @@ theorem not_exists_family
         (doubledClosedPoint_chart_closedPoint_mem_closure k true b)
     · have hv := doubledClosedPoint_chart_true_apply_eq k
         ⟨y, (mem_powerSeriesGenericLocus_iff k y).2 hy⟩
-      simp only [Scheme.Opens.ι_apply] at hv
+      simp only [AlgebraicGeometry.Scheme.Opens.ι_apply] at hv
       apply hsub
       cases b
       · exact ⟨y, hv⟩
       · exact ⟨y, rfl⟩
-  have : Surjective (Q.map j) := ⟨hsurj⟩
+  have : AlgebraicGeometry.Surjective (Q.map j) := ⟨hsurj⟩
   have : _root_.AlgebraicGeometry.IsReduced (Q.obj (spaceObj k B hS)) := isReduced_space (k := k)
-  have : IsIso (Q.map j) := isIso_of_isClosedImmersion_of_surjective _
+  have : IsIso (Q.map j) := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
   let a' := truncSection k B hS false 0
   have hWj : Q.map j ≫ B.inclusion.map (spaceObj k B hS).hom = B.inclusion.map W.hom := by
     have h := congrArg B.inclusion.map (Over.w j)
@@ -811,11 +813,12 @@ variable (k B hS) in
 spaces. -/
 theorem isFlat_structureAlgMap : IsFlat B (base k) hS (structureAlgMap k B hS).hom :=
   isFlat_yoneda_map B (base k) hS (structureObjMap k B hS)
-    (inferInstanceAs (Flat (structureMap k)))
+    (inferInstanceAs (AlgebraicGeometry.Flat (structureMap k)))
 
 end AlgebraicGeometry.Space.QuotNonSeparated
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open QuotNonSeparated
 
@@ -829,8 +832,8 @@ algebraic space.
 
 Here `S = B = Spec k⟦t⟧`, `X` is two copies of `Spec k⟦t⟧` glued along `D(t)` and `F = 𝒪_X`. -/
 theorem exists_quotSituation_not_isAlgebraicSpace :
-    ∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (D : QuotSituation B S hS),
-      IsFlat B S hS D.f.hom ∧ ¬ IsSeparated B S hS D.f.hom ∧ D.F.IsFinitePresentationOnSite ∧
+    ∃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (D : QuotSituation B S hS),
+      IsFlat B S hS D.f.hom ∧ ¬ IsSeparated B S hS D.f.hom ∧ (SheafOfModules.IsFinitePresentationOnSite D.F) ∧
         Nonempty (QuotSitePresheafModel D) ∧
         ∀ N : QuotSitePresheafModel D, ¬ IsAlgebraicSpace B S hS N.presheaf := by
   obtain ⟨B, hS⟩ := BigFppfSite.exists_contains (QuotNonSeparated.base (ULift.{u} ℚ))
@@ -845,7 +848,7 @@ are a big fppf site, a scheme `S` in it and a coherent situation `f : X ⟶ Y` o
 08KB), with `f` of finite presentation and flat, such that `f` is not separated and `Coh_{X/Y}`
 is not an algebraic stack. -/
 theorem exists_coherentSituation_not_isAlgebraicStack.{w} :
-    ∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (D : CoherentSituation B S hS),
+    ∃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (D : CoherentSituation B S hS),
       IsFlat B S hS D.f.hom ∧ ¬ IsSeparated B S hS D.f.hom ∧
         ¬ Stack.IsAlgebraicStack.{u, w} B S hS D.coherentCFG.val := by
   obtain ⟨B, S, hS, D, hflat, hsep, hF, ⟨N⟩, hN⟩ := exists_quotSituation_not_isAlgebraicSpace.{u}
@@ -859,3 +862,4 @@ theorem exists_coherentSituation_not_isAlgebraicStack.{w} :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -35,15 +35,17 @@ representable presheaves).
 * [Stacks Project, Tag 03MJ](https://stacks.math.columbia.edu/tag/03MJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Flatness of a 1-morphism `f : 𝒳 ⟶ 𝒴` representable by algebraic spaces, read at a
 scheme-valued point `y` of `𝒴` as the relative property of Stacks 03YK: the structural morphism
@@ -56,10 +58,10 @@ private theorem isFlat_relocalizeToYoneda_of_isFlat
         Over.map U.hom) (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
-        (CatFiberedInGroupoids.homFunctor f.hom))
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
-    Space.IsFlat B S hS (OverShriek.relocalizeToYoneda U.hom F) := by
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
+    Space.IsFlat B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F) := by
   let flatP : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
     fun _ _ h => Space.IsFlat B S hS h
   have : (spaceProperty B S hS flatP).IsStableUnderBaseChange :=
@@ -90,21 +92,21 @@ private theorem flat_map_hom_mapIso_toCostructuredArrow
     (U : BigFppfOver B S hS) (y' : Over U.left ⥤ 𝒴.val.val.obj)
     (hy' : y' ⋙ 𝒴.val.val.p = Over.map U.hom) (ξ : y'.obj (Over.mk (𝟙 U.left)) ≅ y)
     [𝒴.val.val.p.IsHomLift (𝟙 U) ξ.hom]
-    (z : TwoFibreProductOver (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y'
-      (CatFiberedInGroupoids.homFunctor f.hom))
-    (hz : Flat ((BigFppfOver.toScheme B S hS).map
-      ((Over.map U.hom).map (TwoFibreProductOver.TerminalArrow.toTop z.x)))) :
-    Flat ((BigFppfOver.toScheme B S hS).map
+    (z : CategoryTheory.TwoFibreProductOver (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y'
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+    (hz : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map
+      ((Over.map U.hom).map (CategoryTheory.TwoFibreProductOver.TerminalArrow.toTop z.x)))) :
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map
       (𝒴.val.val.p.map ((CostructuredArrow.mapIso ξ).functor.obj
-      (TwoFibreProductOver.TerminalArrow.toCostructuredArrow (𝒞 := B.Schemes)
+      (CategoryTheory.TwoFibreProductOver.TerminalArrow.toCostructuredArrow (𝒞 := B.Schemes)
         (X := B.obj hS) (A := U.left) U.hom 𝒳.val.val.p 𝒴.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) y' z)).hom)) := by
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y' z)).hom)) := by
   have hcomp : 𝒴.val.val.p.map ((CostructuredArrow.mapIso ξ).functor.obj
-      (TwoFibreProductOver.TerminalArrow.toCostructuredArrow (𝒞 := B.Schemes)
+      (CategoryTheory.TwoFibreProductOver.TerminalArrow.toCostructuredArrow (𝒞 := B.Schemes)
         (X := B.obj hS) (A := U.left) U.hom 𝒳.val.val.p 𝒴.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) y' z)).hom =
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y' z)).hom =
       𝒴.val.val.p.map z.iso.inv ≫
-        𝒴.val.val.p.map (y'.map (TwoFibreProductOver.TerminalArrow.toTop z.x)) ≫
+        𝒴.val.val.p.map (y'.map (CategoryTheory.TwoFibreProductOver.TerminalArrow.toTop z.x)) ≫
           𝒴.val.val.p.map ξ.hom :=
     (Functor.map_comp _ _ _).trans ((congrArg (· ≫ _) (Functor.map_comp _ _ _)).trans
       (Category.assoc _ _ _))
@@ -113,10 +115,10 @@ private theorem flat_map_hom_mapIso_toCostructuredArrow
     have := z.vertical
     infer_instance
   rw [IsHomLift.fac' 𝒴.val.val.p (𝟙 z.base) z.iso.inv, IsHomLift.fac' 𝒴.val.val.p (𝟙 U) ξ.hom]
-  change Flat ((BigFppfOver.toScheme B S hS).map ((_ ≫ 𝟙 _ ≫ _) ≫
-    (y' ⋙ 𝒴.val.val.p).map (TwoFibreProductOver.TerminalArrow.toTop z.x) ≫ _ ≫ 𝟙 _ ≫ _))
-  rw [Functor.congr_hom hy' (TwoFibreProductOver.TerminalArrow.toTop z.x)]
-  have : MorphismProperty.RespectsIso (@Flat.{u}) := Flat.isStableUnderBaseChange.respectsIso
+  change AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map ((_ ≫ 𝟙 _ ≫ _) ≫
+    (y' ⋙ 𝒴.val.val.p).map (CategoryTheory.TwoFibreProductOver.TerminalArrow.toTop z.x) ≫ _ ≫ 𝟙 _ ≫ _))
+  rw [Functor.congr_hom hy' (CategoryTheory.TwoFibreProductOver.TerminalArrow.toTop z.x)]
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u}) := AlgebraicGeometry.Flat.isStableUnderBaseChange.respectsIso
   simp only [Category.id_comp, Functor.map_comp, eqToHom_map, eqToHom_trans]
   have hI : ∀ {X Y Z : BigFppfOver B S hS} (h₁ : X = Y) (h₂ : Y = Z),
       IsIso ((BigFppfOver.toScheme B S hS).map (eqToHom h₁ ≫ eqToHom h₂)) := by
@@ -135,48 +137,48 @@ schemes underneath `f x₀ ⟶ y` flat. -/
 theorem exists_isTerminal_of_isAffineHom_of_isFlat
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (hf : AlgebraicStacks.IsAffineHom B S hS f)
     (hfl : AlgebraicStacks.IsFlat B S hS f) (y : 𝒴.val.val.obj)
-    (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒴.val.val.p.obj y))) :
-    ∃ t : CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y,
+    (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒴.val.val.p.obj y))) :
+    ∃ t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y,
       Nonempty (IsTerminal t) ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj t.left)) ∧
-        Flat ((BigFppfOver.toScheme B S hS).map (𝒴.val.val.p.map t.hom)) := by
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj t.left)) ∧
+        AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒴.val.val.p.map t.hom)) := by
   classical
   set U := 𝒴.val.val.p.obj y
   obtain ⟨y', hy', ξ, hξ⟩ := StacksRepresentableCFG.exists_pointOverMap_of_obj 𝒴.val.val.p
     𝒴.val.isFiberedInGroupoids U y rfl
   obtain ⟨F, hF, ⟨e⟩⟩ := hf.1 U y' hy'
-  have haff : Space.IsAffineHom B S hS (OverShriek.relocalizeToYoneda U.hom F) :=
+  have haff : Space.IsAffineHom B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F) :=
     (prop_algebraicSpaceMap_iff B S hS (Space.affineMorphismProperty B S hS) U F hF).1
       (hf.2 U y' hy' F hF ⟨e⟩)
   obtain ⟨W, _, _, hpb⟩ := haff ⟨U, hy⟩ (𝟙 (yoneda.obj U))
   have iW : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj W) ≅
-      (OverShriek.relocalizePresheafFunctor U.hom).obj F :=
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F :=
     hpb.isoIsPullback _ _ IsPullback.of_id_fst
-  obtain ⟨j⟩ := OverShriek.nonempty_iso_yoneda_of_relocalize U.hom F iW.symm
-  let e' := e.trans (PresheafOfCategories.equivalenceOverOfIso j)
-  let z := TwoFibreProductOver.TerminalArrow.representingObject (𝒞 := B.Schemes)
+  obtain ⟨j⟩ := CategoryTheory.OverShriek.nonempty_iso_yoneda_of_relocalize U.hom F iW.symm
+  let e' := e.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso j)
+  let z := CategoryTheory.TwoFibreProductOver.TerminalArrow.representingObject (𝒞 := B.Schemes)
     (X := B.obj hS) (A := U.left) U.hom 𝒳.val.val.p 𝒴.val.val.p
-    (CatFiberedInGroupoids.homFunctor f.hom) y' e'
-  let t₀ := TwoFibreProductOver.TerminalArrow.toCostructuredArrow (𝒞 := B.Schemes)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y' e'
+  let t₀ := CategoryTheory.TwoFibreProductOver.TerminalArrow.toCostructuredArrow (𝒞 := B.Schemes)
       (X := B.obj hS) (A := U.left) U.hom 𝒳.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) y' z
-  have hA : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj
-      (TwoFibreProductOver.TerminalArrow.representingObject U.hom 𝒳.val.val.p 𝒴.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) y' e').y)) := by
-    rw [TwoFibreProductOver.TerminalArrow.p𝒳_obj_representingObject_y U.hom 𝒳.val.val.p
-      𝒴.val.val.p (CatFiberedInGroupoids.homFunctor f.hom) y' e']
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y' z
+  have hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj
+      (CategoryTheory.TwoFibreProductOver.TerminalArrow.representingObject U.hom 𝒳.val.val.p 𝒴.val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y' e').y)) := by
+    rw [CategoryTheory.TwoFibreProductOver.TerminalArrow.p𝒳_obj_representingObject_y U.hom 𝒳.val.val.p
+      𝒴.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y' e']
     exact W.property
   -- the representing morphism is the Yoneda image of the morphism `W ⟶ U`
-  let ψ := yoneda.preimage (iW.symm.inv ≫ OverShriek.relocalizeToYoneda U.hom F)
+  let ψ := yoneda.preimage (iW.symm.inv ≫ CategoryTheory.OverShriek.relocalizeToYoneda U.hom F)
   have h2 : Space.IsFlat B S hS (yoneda.map ψ) := by
-    rw [show yoneda.map ψ = iW.hom ≫ OverShriek.relocalizeToYoneda U.hom F from
+    rw [show yoneda.map ψ = iW.hom ≫ CategoryTheory.OverShriek.relocalizeToYoneda U.hom F from
       Functor.map_preimage yoneda _]
     -- flatness of `f` as the relative property of Stacks 03YK, at the point `y'`
     exact (Space.holdsOnEveryEtaleChart_iso_comp_iff B S hS _ iW.hom _).2
       (isFlat_relocalizeToYoneda_of_isFlat B S hS f hf.1 hfl U y' hy' F hF e)
   have key : ∀ (X : Over U.left) (_ : X = Over.mk ψ.left),
-      Flat ((BigFppfOver.toScheme B S hS).map
-        ((Over.map U.hom).map (TwoFibreProductOver.TerminalArrow.toTop X))) := by
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map
+        ((Over.map U.hom).map (CategoryTheory.TwoFibreProductOver.TerminalArrow.toTop X))) := by
     rintro X rfl
     exact (Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       Flat.isEtaleLocalOnSourceAndTarget ψ).1 h2
@@ -184,10 +186,11 @@ theorem exists_isTerminal_of_isAffineHom_of_isFlat
     ⟨(isTerminalRepresentingArrowStack B S hS f U y' hy' e').isTerminalObj
       (CostructuredArrow.mapIso ξ).functor⟩, hA,
     flat_map_hom_mapIso_toCostructuredArrow B S hS f U y' hy' ξ z
-      (key z.x (TwoFibreProductOver.TerminalArrow.representingObject_x
+      (key z.x (CategoryTheory.TwoFibreProductOver.TerminalArrow.representingObject_x
         (𝒞 := B.Schemes) (X := B.obj hS) (A := U.left) U.hom
-        𝒳.val.val.p 𝒴.val.val.p (CatFiberedInGroupoids.homFunctor f.hom) y' e'))⟩
+        𝒳.val.val.p 𝒴.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y' e'))⟩
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -36,15 +36,17 @@ conormal map of `(h, h')` (`AlgebraicGeometry.Space.etaleLocalizedDerivationDatu
 * [Stacks Project, Tag 04CX](https://stacks.math.columbia.edu/tag/04CX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Congr
 
@@ -303,3 +305,4 @@ end EtaleLocalization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

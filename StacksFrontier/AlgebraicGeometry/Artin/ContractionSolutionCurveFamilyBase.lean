@@ -40,15 +40,17 @@ over `Spec ℤ`:
 * [Stacks Project, Tag 0D4Z](https://stacks.math.columbia.edu/tag/0D4Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains integerBase)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains integerBase)
 
 /-- The structural morphism `toYonedaId` of a presheaf on the big fppf site of `S` to the
 representable presheaf of `𝟙 S` is its morphism to the terminal presheaf followed by the
@@ -62,7 +64,7 @@ theorem Space.toYonedaId_eq_terminal_from_comp (F : (BigFppfOver B S hS)ᵒᵖ �
 variable (B) in
 /-- The unique morphism `S ⟶ Spec ℤ` of the big fppf site. -/
 def integerBaseMap : B.obj hS ⟶ B.obj hZ :=
-  B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj)
+  B.inclusion.preimage (AlgebraicGeometry.specULiftZIsTerminal.from (B.obj hS).obj)
 
 /-- An algebraic space over `S` read over `Spec ℤ` by the forward functor of Stacks 04SG: an
 algebraic space over `Spec ℤ` together with a morphism to the representable algebraic space of
@@ -81,7 +83,7 @@ theorem isProper_spaceOverIntegers_hom_iff (F : AlgebraicSpaces B S hS) :
 
 /-- An every-étale-chart condition on an algebraic space over `S` is the same condition on its
 morphism to `S` read over `Spec ℤ`; in particular flatness. -/
-theorem holdsOnEveryEtaleChart_spaceOverIntegers_hom_iff (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_spaceOverIntegers_hom_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (F : AlgebraicSpaces B S hS) :
     Space.HoldsOnEveryEtaleChart B integerBase hZ P (spaceOverIntegers hS hZ F).obj.hom ↔
       Space.HoldsOnEveryEtaleChart B S hS P (terminal.from F.obj) := by
@@ -106,10 +108,11 @@ theorem nonempty_iso_yoneda_of_spaceOverIntegers_iso (F : AlgebraicSpaces B S hS
     {V : BigFppfOver B integerBase hZ}
     (e : (spaceOverIntegers hS hZ F).obj.left ≅ yoneda.obj V) :
     ∃ U : BigFppfOver B S hS, Nonempty (F.obj ≅ yoneda.obj U) :=
-  ⟨_, OverShriek.nonempty_iso_yoneda_of_relocalize (integerBaseMap B hS hZ) F.obj
+  ⟨_, CategoryTheory.OverShriek.nonempty_iso_yoneda_of_relocalize (integerBaseMap B hS hZ) F.obj
     (((spacesOverSmallerBaseFunctorForgetIso B S integerBase hS hZ
       (integerBaseMap B hS hZ)).app F).symm ≪≫ e)⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

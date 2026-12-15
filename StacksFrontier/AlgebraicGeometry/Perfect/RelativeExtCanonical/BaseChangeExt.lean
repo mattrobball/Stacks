@@ -49,7 +49,7 @@ open Stacks.Cohomology.RelativeExt
 
 attribute [local instance] hasSheafifyOpensSpace wEqualsLocallyBijectiveOpensSpace
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [LocallyOfFiniteType f]
+variable {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
   (E : DStd X) (hE : IsBoundedAboveCoherent E) (G : CochainComplex (TModules X.toRingedSpace) ℤ)
   (hG : Stacks.Cohomology.PerfectPushforward.FlatProperSupportComplex f G)
   {S' X' : Scheme.{u}} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X} (hsq : IsPullback g' f' f g)
@@ -67,7 +67,7 @@ def baseChangedSource : DStd X' := (stdPullback g'.toLRSHom.toShHom).obj E
 /-- **The base-change identification for the complex `L` of [Stacks, Tag 08IF] (B)**:
 `Hom(Lg^*L, N) ≃ Hom(L(g')^*E, L(f')^*N ⊗^L (g')^*𝒢)`, naturally in `N ∈ D^+_{QCoh}(𝒪_{S'})`. -/
 def pseudoCoherentRepresentativeBaseChangeHomEquiv :
-    ShiftedHom.NaturalHomEquiv (𝟭 (DStd S'))
+    CategoryTheory.ShiftedHom.NaturalHomEquiv (𝟭 (DStd S'))
       (pullbackTensorDerivedFunctor (isBoundedFlatOver_total_pullback hsq hG))
       (baseChangedRepresentative f E hE G hG g)
       (baseChangedSource E g') (plusQCohDerived S') :=
@@ -120,7 +120,7 @@ theorem exists_baseChange_relativeExt_iso :
         β m A.X₁ h₁ (baseExtBoundaryMap _ hA n m h z) =
           relativeExtBoundaryMap (baseChangedSource E g')
             (isBoundedFlatOver_total_pullback hsq hG) hA n m h (β n A.X₃ h₃ z)) ∧
-      ∃ θ : ShiftedHom.NaturalHomEquiv (𝟭 (DStd S'))
+      ∃ θ : CategoryTheory.ShiftedHom.NaturalHomEquiv (𝟭 (DStd S'))
           (pullbackTensorDerivedFunctor (isBoundedFlatOver_total_pullback hsq hG))
           (baseChangedRepresentative f E hE G hG g)
           (baseChangedSource E g') (plusQCohDerived S'),

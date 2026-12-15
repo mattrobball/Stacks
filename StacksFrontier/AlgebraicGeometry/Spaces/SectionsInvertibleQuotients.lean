@@ -85,15 +85,17 @@ hypothesis; only its unit law `(𝟙 X)^* ≅ 𝟭` is used, in `sectionPullback
 * [Stacks Project, Tag 0849](https://stacks.math.columbia.edu/tag/0849)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Invertible quotients of an `𝒪_X`-module -/
 
@@ -149,7 +151,7 @@ def invertibleQuotientSetoid (X : AlgebraicSpaces B S hS)
 /-- The isomorphism classes of invertible quotients of `E`. -/
 abbrev InvertibleQuotientClass (X : AlgebraicSpaces B S hS)
     (E : Modules.{u, u} B S hS X.obj X.property) :=
-  Quotient (invertibleQuotientSetoid X E)
+  _root_.Quotient (invertibleQuotientSetoid X E)
 
 /-! ### The identification `E ≅ σ^*π^*E` at a section -/
 
@@ -343,3 +345,4 @@ end TautologicalDatum
 end AlgebraicGeometry.Space
 
 end
+end Stacks

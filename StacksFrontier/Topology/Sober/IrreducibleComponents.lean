@@ -24,6 +24,7 @@ conclusion as the set equality `irreducibleComponents X = Set.range T` records b
 
 @[expose] public section
 
+namespace Stacks
 open Set
 
 variable {X : Type*} [TopologicalSpace X]
@@ -86,3 +87,4 @@ theorem irreducibleComponents_eq_range_of_irredundant_cover
   · -- Otherwise `T i ⊆ T j ⊆ ⋃ k ≠ i, T k`, contradicting `hmin i`.
     exact absurd (fun x hx => mem_iUnion₂.mpr ⟨j, (hji : j ≠ i), hTiY hx⟩) (hmin i)
 
+end Stacks

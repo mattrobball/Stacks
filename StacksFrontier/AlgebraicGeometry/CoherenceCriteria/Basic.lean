@@ -116,7 +116,7 @@ below the given open, which cover its slice site, and there it is the statement 
 of a finite module over a Noetherian ring is finitely generated. -/
 theorem isCoherent_of_isQuasicoherent_of_isFiniteType {X : Scheme.{u}} [IsLocallyNoetherian X]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
-    F.IsCoherent where
+    (Root.SheafOfModules.IsCoherent F) where
   isFiniteType := inferInstance
   kernel_isFiniteType U A hA φ := by
     have := hA
@@ -130,7 +130,7 @@ theorem isCoherent_of_isQuasicoherent_of_isFiniteType {X : Scheme.{u}} [IsLocall
 
 /-- A quasi-coherent module of finite type, given as a conjunction, is coherent. -/
 private theorem isCoherent_of_and {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules)
-    (h : F.IsQuasicoherent ∧ F.IsFiniteType) : F.IsCoherent :=
+    (h : F.IsQuasicoherent ∧ F.IsFiniteType) : (Root.SheafOfModules.IsCoherent F) :=
   have := h.1
   have := h.2
   isCoherent_of_isQuasicoherent_of_isFiniteType F
@@ -138,14 +138,14 @@ private theorem isCoherent_of_and {X : Scheme.{u}} [IsLocallyNoetherian X] (F : 
 /-- **(3) ⇒ (1) of [Stacks, Tag 01XZ].** On a locally Noetherian scheme a module of finite
 presentation is coherent. -/
 theorem isCoherent_of_isFinitePresentation {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) (h : F.IsFinitePresentation) : F.IsCoherent :=
+    (F : X.Modules) (h : F.IsFinitePresentation) : (Root.SheafOfModules.IsCoherent F) :=
   isCoherent_of_and F (isQuasicoherent_isFiniteType_of_isFinitePresentation F h)
 
 /-- **(4) ⇒ (1) of [Stacks, Tag 01XZ].** On a locally Noetherian scheme a module which on every
 affine open is the sheaf associated with a finite module is coherent. -/
 theorem isCoherent_of_isFiniteTildeOn {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules)
     (h : ∀ (U : X.Opens) (hU : IsAffineOpen U), IsFiniteTildeOn F U hU) :
-    F.IsCoherent :=
+    (Root.SheafOfModules.IsCoherent F) :=
   isCoherent_of_and F (isQuasicoherent_isFiniteType_of_cover_isFiniteTildeOn F
     (exists_affineOpenCover_isFiniteTildeOn F h))
 
@@ -155,7 +155,7 @@ theorem isCoherent_of_exists_affineOpenCover_isFiniteTildeOn {X : Scheme.{u}}
     [IsLocallyNoetherian X] (F : X.Modules)
     (h : ∃ (ι : Type u) (U : ι → X.Opens), IsOpenCover U ∧
       ∀ i, ∃ hU : IsAffineOpen (U i), IsFiniteTildeOn F (U i) hU) :
-    F.IsCoherent :=
+    (Root.SheafOfModules.IsCoherent F) :=
   isCoherent_of_and F (isQuasicoherent_isFiniteType_of_cover_isFiniteTildeOn F h)
 
 /-! ### The five equivalent conditions -/
@@ -167,7 +167,7 @@ members of some affine open covering it is the sheaf associated with a finite mo
 @[stacks 01XZ "five equivalent conditions", ega "I 1.5.1" "(a) <=> (b)"]
 theorem coherent_tfae (X : Scheme.{u}) [IsLocallyNoetherian X] (F : X.Modules) :
     List.TFAE [
-      F.IsCoherent,
+      (Root.SheafOfModules.IsCoherent F),
       F.IsQuasicoherent ∧ F.IsFiniteType,
       F.IsFinitePresentation,
       ∀ (U : X.Opens) (hU : IsAffineOpen U), IsFiniteTildeOn F U hU,
@@ -227,7 +227,7 @@ instance isFiniteType_unit (X : Scheme.{u}) :
 /-- **[Stacks, Tag 01XZ].** The structure sheaf of a locally Noetherian scheme is coherent. -/
 @[instance, stacks 01XZ "the structure sheaf is coherent"]
 theorem structureSheaf_isCoherent (X : Scheme.{u}) [IsLocallyNoetherian X] :
-    (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
   isCoherent_of_isQuasicoherent_of_isFiniteType _
 
 /-! ### Finite locally free modules -/
@@ -241,13 +241,13 @@ variable {C : Type u} [Category.{u, u} C] {J : GrothendieckTopology C} {R : Shea
 /-- A finite locally free sheaf of modules is of finite type: its locally free data is already
 local generators data with finite generating families. -/
 theorem isFiniteType_of_isFiniteLocallyFree (M : SheafOfModules.{u} R)
-    [h : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree M] : M.IsFiniteType := by
+    [h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree M] : M.IsFiniteType := by
   obtain ⟨q, -, hq⟩ := h.exists_isFiniteLocallyFreeData
   exact ⟨q, hq⟩
 
 /-- A finite locally free sheaf of modules is quasi-coherent, being locally free. -/
 theorem isQuasicoherent_of_isFiniteLocallyFree (M : SheafOfModules.{u} R)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree M] : M.IsQuasicoherent :=
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree M] : M.IsQuasicoherent :=
   have : M.IsLocallyFree := inferInstance
   inferInstance
 
@@ -257,8 +257,8 @@ end LocallyFree
 coherent. -/
 @[instance, stacks 01XZ "finite locally free modules are coherent"]
 theorem isCoherent_of_isFiniteLocallyFree (X : Scheme.{u}) [IsLocallyNoetherian X]
-    (F : X.Modules) [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-      (C := Opens ↥X) (J := Opens.grothendieckTopology ↥X) F] : F.IsCoherent :=
+    (F : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
+      (C := Opens ↥X) (J := Opens.grothendieckTopology ↥X) F] : (Root.SheafOfModules.IsCoherent F) :=
   @isCoherent_of_isQuasicoherent_of_isFiniteType X _ F
     (isQuasicoherent_of_isFiniteLocallyFree F) (isFiniteType_of_isFiniteLocallyFree F)
 
@@ -309,12 +309,12 @@ and the gap between the two is not a transparency mismatch at `X.ringCatSheaf`. 
 theorem is phrased at the wrong one of these two compiles, has a clean `#print axioms`, and proves
 the neighbouring statement. -/
 theorem isCoherent_of_isCoherent' {X : Scheme.{u}} {F : X.Modules}
-    (h : Stacks.SheafOfModules.IsCoherent F) : F.IsCoherent :=
+    (h : Stacks.SheafOfModules.IsCoherent F) : (Root.SheafOfModules.IsCoherent F) :=
         ⟨h.isFiniteType, h.kernel_isFiniteType⟩
 
 /-- The converse spelling change of `isCoherent_of_isCoherent'`. -/
 theorem isCoherent'_of_isCoherent {X : Scheme.{u}} {F : X.Modules}
-    (h : F.IsCoherent) : Stacks.SheafOfModules.IsCoherent F :=
+    (h : (Root.SheafOfModules.IsCoherent F)) : Stacks.SheafOfModules.IsCoherent F :=
         ⟨h.isFiniteType, h.kernel_isFiniteType⟩
 
 /-- **[Stacks, Tag 01XZ].** An invertible module on a locally Noetherian scheme is coherent.
@@ -326,7 +326,7 @@ and the structure sheaf is coherent, so
 @[instance, stacks 01XZ "invertible modules are coherent"]
 theorem isCoherent_of_isInvertible (X : Scheme.{u}) [IsLocallyNoetherian X] (F : X.Modules)
     [Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property F] :
-    F.IsCoherent := by
+    (Root.SheafOfModules.IsCoherent F) := by
   have hG : Stacks.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
     isCoherent'_of_isCoherent (structureSheaf_isCoherent X)
   refine isCoherent_of_isCoherent' ?_
@@ -364,9 +364,9 @@ is coherent: it is of finite type by `AlgebraicGeometry.tilde_isFiniteType_iff`,
 quasi-coherent sheaf of finite type on a locally Noetherian scheme is coherent by
 `Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType`. -/
 @[ega "I 1.5.1" "c) ⇒ a), for V = Spec(A)"]
-public theorem tilde_isCoherent_of_finite {R : CommRingCat.{u}} [IsNoetherianRing R]
-    (M : ModuleCat.{u} R) [Module.Finite R M] : (tilde M).IsCoherent :=
-  have : (tilde M).IsFiniteType := (tilde_isFiniteType_iff M).mpr inferInstance
+public theorem _root_.Stacks.AlgebraicGeometry.tilde_isCoherent_of_finite {R : CommRingCat.{u}} [IsNoetherianRing R]
+    (M : ModuleCat.{u} R) [Module.Finite R M] : (Stacks.Root.SheafOfModules.IsCoherent (tilde M)) :=
+  have : (tilde M).IsFiniteType := (Stacks.AlgebraicGeometry.tilde_isFiniteType_iff M).mpr inferInstance
   Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType
     (tilde M)
 

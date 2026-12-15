@@ -21,13 +21,15 @@ morphisms of a 2-compatible `ψ` being over `S`, which is
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04KL over an arbitrary base scheme**, in the form of
 `AlgebraicGeometry.Space.IsRecoveredFromSmallEtale`: a locally ringed morphism of the small étale
@@ -40,3 +42,4 @@ theorem isRecoveredFromSmallEtale_holds : IsRecoveredFromSmallEtale B S hS :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

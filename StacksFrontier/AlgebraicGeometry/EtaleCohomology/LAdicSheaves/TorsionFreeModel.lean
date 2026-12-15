@@ -45,31 +45,31 @@ This is the first step of the proof of [Tag 03V2](https://stacks.math.columbia.e
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 attribute [local instance] underlyingLevelFunctor_additive
   underlyingLevelFunctor_preservesMonomorphisms underlyingLevelFunctor_isLeftAdjoint
   underlyingLevelFunctor_preservesKernels underlyingLevelFunctor_full
 
-variable [Fact ℓ.Prime] [IsNoetherian X.obj]
+variable [Fact ℓ.Prime] [AlgebraicGeometry.IsNoetherian X.obj]
 
 namespace LAdicSheaf
 
@@ -77,17 +77,17 @@ attribute [local instance] underlyingTransitionLE_epi
 
 /-- The image `ℓᴺ F_{N+n}` of multiplication by `ℓᴺ` on the underlying level `N + n`. -/
 def torsionFreeModelImage (F : LAdicSheaf.{u, u + 1} B X ℓ) (N n : ℕ) :
-    Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1} :=
+    Sheaf (topology B X.obj X.property) AddCommGrpCat.{u + 1} :=
   Abelian.image ((ℓ ^ N) • 𝟙 (underlyingLAdicLevel B X ℓ F (N + n)))
 
 /-- `ℓᴺ F_{N+n}` is killed by `ℓⁿ⁺¹`. -/
 theorem torsionFreeModelImage_annihilated (F : LAdicSheaf.{u, u + 1} B X ℓ) (N n : ℕ) :
     (ℓ ^ (n + 1)) • 𝟙 (torsionFreeModelImage F N n) = 0 :=
-  abelianImage_pow_nsmul_eq_zero (N := N) (underlyingLAdicLevel_annihilated B X ℓ F (N + n))
+  CategoryTheory.Abelian.abelianImage_pow_nsmul_eq_zero (N := N) (underlyingLAdicLevel_annihilated B X ℓ F (N + n))
 
 /-- `ℓᴺ F_{N+n}` is killed by `ℓⁿ⁺¹`, sectionwise. -/
 theorem torsionFreeModelImage_annihilated_app (F : LAdicSheaf.{u, u + 1} B X ℓ) (N n : ℕ)
-    (U : (SmallEtale B X.obj X.property)ᵒᵖ) (x : (torsionFreeModelImage F N n).obj.obj U) :
+    (U : (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ) (x : (torsionFreeModelImage F N n).obj.obj U) :
     (ℓ ^ (n + 1)) • x = 0 := by
   have h := congrArg (fun f => (f.hom.app U).hom x) (torsionFreeModelImage_annihilated F N n)
   rwa [abelianSheaf_nsmul_app] at h
@@ -95,7 +95,7 @@ theorem torsionFreeModelImage_annihilated_app (F : LAdicSheaf.{u, u + 1} B X ℓ
 /-- The level `n` of `ℓᴺ F`: the sheaf `ℓᴺ F_{N+n}`, as a sheaf of `ℤ/ℓⁿ⁺¹ℤ`-modules. -/
 def torsionFreeModelLevel (F : LAdicSheaf.{u, u + 1} B X ℓ) (N n : ℕ) :
     FiniteLevelSheaf.{u, u + 1} B X ℓ n :=
-  zmodSheafOfAnnihilated.{u + 1, u + 1, u} (SmallEtale.topology B X.obj X.property) (ℓ ^ (n + 1))
+  zmodSheafOfAnnihilated.{u + 1, u + 1, u} (topology B X.obj X.property) (ℓ ^ (n + 1))
     (torsionFreeModelImage F N n) (torsionFreeModelImage_annihilated_app F N n)
 
 /-- The underlying sheaf of abelian groups of the level `n` of `ℓᴺ F` is `ℓᴺ F_{N+n}`. -/
@@ -118,23 +118,23 @@ def torsionFreeModelι (F : LAdicSheaf.{u, u + 1} B X ℓ) (N n : ℕ) :
 
 /-- Multiplication by `ℓᴺ` from `F_{N+n}` onto `ℓᴺ F_{N+n}` is an epimorphism. -/
 instance (F : LAdicSheaf.{u, u + 1} B X ℓ) (N n : ℕ) : Epi (torsionFreeModelπ F N n) :=
-  epi_factorThruImage_comp_inv _ _
+  CategoryTheory.Abelian.epi_factorThruImage_comp_inv _ _
 
 /-- The inclusion `ℓᴺ F_{N+n} ⊆ F_{N+n}` is a monomorphism. -/
 instance (F : LAdicSheaf.{u, u + 1} B X ℓ) (N n : ℕ) : Mono (torsionFreeModelι F N n) :=
-  mono_hom_comp_image_ι _ _
+  CategoryTheory.Abelian.mono_hom_comp_image_ι _ _
 
 /-- `ℓᴺ F_{N+n} ⊆ F_{N+n}` factors multiplication by `ℓᴺ`. -/
 @[reassoc]
 theorem torsionFreeModelπ_ι (F : LAdicSheaf.{u, u + 1} B X ℓ) (N n : ℕ) :
     torsionFreeModelπ F N n ≫ torsionFreeModelι F N n =
       (ℓ ^ N) • 𝟙 (underlyingLAdicLevel B X ℓ F (N + n)) :=
-  factorThruImage_comp_inv_comp_hom_comp_image_ι _ _
+  CategoryTheory.Abelian.factorThruImage_comp_inv_comp_hom_comp_image_ι _ _
 
 /-- The underlying level `n` of `ℓᴺ F` is killed by `ℓⁿ⁺¹`. -/
 theorem torsionFreeModelLevel_annihilated (F : LAdicSheaf.{u, u + 1} B X ℓ) (N n : ℕ) :
     (ℓ ^ (n + 1)) • 𝟙 ((underlyingLevelFunctor B X ℓ n).obj (torsionFreeModelLevel F N n)) = 0 :=
-  image_pow_nsmul_eq_zero (N := N) (underlyingLAdicLevel_annihilated B X ℓ F (N + n))
+  CategoryTheory.Abelian.image_pow_nsmul_eq_zero (N := N) (underlyingLAdicLevel_annihilated B X ℓ F (N + n))
     (torsionFreeModelπ F N n) (torsionFreeModelι F N n) (torsionFreeModelπ_ι F N n)
 
 /-- The transition `F_{N+n+1} ⟶ F_{N+n}` kills the kernel of `ℓᴺ` on `F_{N+n+1}`. -/
@@ -142,7 +142,7 @@ theorem torsionFreeModel_kernel_condition (F : LAdicSheaf.{u, u + 1} B X ℓ) (N
     kernel.ι (torsionFreeModelπ F N (n + 1)) ≫
       underlyingLAdicTransition B X ℓ F (N + n) ≫ torsionFreeModelπ F N n = 0 := by
   rw [← cancel_mono (torsionFreeModelι F N n), Category.assoc, Category.assoc,
-    torsionFreeModelπ_ι, ← nsmul_id_comp, ← torsionFreeModelπ_ι F N (n + 1), Category.assoc,
+    torsionFreeModelπ_ι, ← CategoryTheory.Abelian.nsmul_id_comp, ← torsionFreeModelπ_ι F N (n + 1), Category.assoc,
     kernel.condition_assoc, zero_comp, zero_comp]
 
 /-- The transition `ℓᴺ F_{N+n+1} ⟶ ℓᴺ F_{N+n}` of the underlying sheaves of `ℓᴺ F`, induced by the
@@ -187,7 +187,7 @@ theorem torsionFreeModelTransition_reduction_isIso (F : LAdicSheaf.{u, u + 1} B 
     rw [underlyingLevelFunctor_map_torsionFreeModelTransition]
     exact torsionFreeModelπ_underlyingTransition F N n
   exact reduction_isIso_of_underlying_cokernel B X ℓ n _ _ _ _
-    (isColimitImageTransition (N := N) (underlyingLAdicLevel_annihilated B X ℓ F (N + n))
+    (CategoryTheory.Abelian.isColimitImageTransition (N := N) (underlyingLAdicLevel_annihilated B X ℓ F (N + n))
       (underlyingLAdicTransition B X ℓ F (N + n))
       (underlyingTransition_condition B X ℓ F (N + n))
       (underlyingTransition_isCokernel B X ℓ F (N + n))
@@ -198,7 +198,7 @@ theorem torsionFreeModelTransition_reduction_isIso (F : LAdicSheaf.{u, u + 1} B 
 /-- `ℓᴺ` on `F_{N+n}` kills `ℓⁿ⁺¹ F_{N+n}`. -/
 theorem torsionFreeModelπ_condition (F : LAdicSheaf.{u, u + 1} B X ℓ) (N n : ℕ) :
     ((ℓ ^ (n + 1)) • 𝟙 (underlyingLAdicLevel B X ℓ F (N + n))) ≫ torsionFreeModelπ F N n = 0 := by
-  rw [nsmul_id_comp, torsionFreeModelLevel_annihilated, Limits.comp_zero]
+  rw [CategoryTheory.Abelian.nsmul_id_comp, torsionFreeModelLevel_annihilated, Limits.comp_zero]
 
 /-- The map `Fₙ ⟶ ℓᴺ F_{N+n}`, `x ↦ ℓᴺ x̃`, on underlying sheaves: multiplication by `ℓᴺ`
 descends along the quotient `F_{N+n} ⟶ Fₙ` by `ℓⁿ⁺¹`. -/
@@ -305,7 +305,7 @@ theorem fromTorsionFreeModelUnderlying_naturality (F : LAdicSheaf.{u, u + 1} B X
   rw [← cancel_epi (torsionFreeModelπ F N (n + 1)), torsionFreeModelπ_underlyingTransition_assoc]
   simp only [fromTorsionFreeModelUnderlying, Category.assoc]
   rw [torsionFreeModelπ_ι_assoc, torsionFreeModelπ_ι_assoc,
-    ← underlyingTransition_comp_transitionLE, ← Category.assoc, nsmul_id_comp, Category.assoc]
+    ← underlyingTransition_comp_transitionLE, ← Category.assoc, CategoryTheory.Abelian.nsmul_id_comp, Category.assoc]
 
 /-- The map `ℓᴺ F ⟶ F`, the inclusion `ℓᴺ F_{N+n} ⊆ F_{N+n}` followed by the transition to
 `Fₙ`. -/
@@ -336,7 +336,7 @@ theorem toTorsionFreeModelUnderlying_comp (F : LAdicSheaf.{u, u + 1} B X ℓ) (N
       (ℓ ^ N) • 𝟙 (underlyingLAdicLevel B X ℓ F n) := by
   rw [← cancel_epi (underlyingTransitionLE B X ℓ F (Nat.le_add_left n N)),
     transitionLE_toTorsionFreeModelUnderlying_assoc, fromTorsionFreeModelUnderlying,
-    torsionFreeModelπ_ι_assoc, nsmul_id_comp]
+    torsionFreeModelπ_ι_assoc, CategoryTheory.Abelian.nsmul_id_comp]
 
 /-- `ℓᴺ F_{N+n} ⟶ Fₙ ⟶ ℓᴺ F_{N+n}` is multiplication by `ℓᴺ`, on underlying sheaves. -/
 theorem fromTorsionFreeModelUnderlying_comp (F : LAdicSheaf.{u, u + 1} B X ℓ) (N n : ℕ) :
@@ -383,9 +383,9 @@ def torsionBound (F : LAdicSheaf.{u, u + 1} B X ℓ) : ℕ :=
 
 /-- Beyond the torsion bound, multiplication by `ℓᴺ` on `F_{N+n}` makes torsion divisible. -/
 theorem torsionBound_divisible (F : LAdicSheaf.{u, u + 1} B X ℓ) {N : ℕ} (hN : torsionBound F ≤ N)
-    (n : ℕ) ⦃T : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}⦄
+    (n : ℕ) ⦃T : Sheaf (topology B X.obj X.property) AddCommGrpCat.{u + 1}⦄
     (g : T ⟶ underlyingLAdicLevel B X ℓ F (N + n)) (hg : (ℓ ^ (N + n)) • g = 0) :
-    ∃ (T' : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) (π : T' ⟶ T)
+    ∃ (T' : Sheaf (topology B X.obj X.property) AddCommGrpCat.{u + 1}) (π : T' ⟶ T)
       (_ : Epi π) (y : T' ⟶ underlyingLAdicLevel B X ℓ F (N + n)),
       π ≫ ((ℓ ^ N) • g) = (ℓ ^ (N + 1)) • y := by
   have h := (underlyingLAdic_torsion_divisibility B X ℓ F).choose_spec N (N + n) hN
@@ -402,10 +402,10 @@ sheaf of `ℤ/ℓⁿ⁺¹ℤ`-modules. -/
 @[sga "4½ Rapport 2.8" "partial"]
 theorem powExact_torsionFreeModel_level (F : LAdicSheaf.{u, u + 1} B X ℓ) {N : ℕ}
     (hN : torsionBound F ≤ N) (n : ℕ) :
-    PowExact ℓ (n + 1) ((torsionFreeModel F N).level n) := by
-  change PowExact ℓ (n + 1) (torsionFreeModelLevel F N n)
-  refine PowExact.of_map (underlyingLevelFunctor B X ℓ n) ?_
-    (powExact_of_image (torsionBound_divisible F hN n) (torsionFreeModelπ F N n)
+    CategoryTheory.Abelian.PowExact ℓ (n + 1) ((torsionFreeModel F N).level n) := by
+  change CategoryTheory.Abelian.PowExact ℓ (n + 1) (torsionFreeModelLevel F N n)
+  refine CategoryTheory.Abelian.PowExact.of_map (underlyingLevelFunctor B X ℓ n) ?_
+    (CategoryTheory.Abelian.powExact_of_image (torsionBound_divisible F hN n) (torsionFreeModelπ F N n)
       (torsionFreeModelι F N n) (torsionFreeModelπ_ι F N n))
   apply (underlyingLevelFunctor B X ℓ n).map_injective
   rw [Functor.map_nsmul, CategoryTheory.Functor.map_id, Functor.map_zero]

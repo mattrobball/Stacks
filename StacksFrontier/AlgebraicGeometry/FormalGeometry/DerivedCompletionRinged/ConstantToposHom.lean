@@ -51,14 +51,16 @@ The ringed topos `(Sh(𝒞), Λ̲)` is presented by the constant ringed site
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable {C : Type u} [Category.{u} C] (J : GrothendieckTopology C) (Λ : Type u) [CommRing Λ]
 
@@ -67,15 +69,15 @@ underlying sheaf of sets of the structure sheaf of rings. Its value over `U` is
 `AlgebraicGeometry.RingedSite.constantSectionRingHom J Λ U a`. -/
 def constantSectionHom (a : Λ) :
     ⊤_ (Sheaf J (Type u)) ⟶
-      Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.constant J Λ).O) :=
-  Sheaf.constHom (fun U => RingedSite.constantSectionRingHom J Λ U a)
+      CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.constant J Λ).O) :=
+  CategoryTheory.Sheaf.constHom (fun U => RingedSite.constantSectionRingHom J Λ U a)
     (fun g => ((RingedSite.constantSection J Λ a).property g))
 
 /-- Over `U`, the morphism `constantSectionHom J Λ a` picks out the section
 `RingedSite.constantSectionRingHom J Λ U a`. -/
 theorem sectionsFunctor_map_constantSectionHom (a : Λ) (U : Cᵒᵖ)
-    (p : (Sheaf.sectionsFunctor J U).obj (⊤_ (Sheaf J (Type u)))) :
-    (Sheaf.sectionsFunctor J U).map (constantSectionHom J Λ a) p =
+    (p : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (⊤_ (Sheaf J (Type u)))) :
+    (CategoryTheory.Sheaf.sectionsFunctor J U).map (constantSectionHom J Λ a) p =
       RingedSite.constantSectionRingHom J Λ U a :=
   rfl
 
@@ -109,43 +111,43 @@ theorem constantSectionRingHom_apply (U : Cᵒᵖ) (a : Λ) :
 theorem constantSectionHom_add (a b : Λ) :
     constantSectionHom J Λ (a + b) =
       prod.lift (constantSectionHom J Λ a) (constantSectionHom J Λ b) ≫
-        Sheaf.ringAddHom (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.constant J Λ).O) := by
-  refine Sheaf.hom_ext_sections fun U s => ?_
-  rw [Functor.map_comp, types_comp_apply, Functor.map_lift_apply,
-    Sheaf.sectionsFunctor_map_ringAddHom]
+        CategoryTheory.Sheaf.ringAddHom (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.constant J Λ).O) := by
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U s => ?_
+  rw [Functor.map_comp, types_comp_apply, CategoryTheory.Functor.map_lift_apply,
+    CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom]
   exact map_add (RingedSite.constantSectionRingHom J Λ U) a b
 
 /-- The global section `(ab)̲` is the product of the global sections `a̲` and `b̲`. -/
 theorem constantSectionHom_mul (a b : Λ) :
     constantSectionHom J Λ (a * b) =
       prod.lift (constantSectionHom J Λ a) (constantSectionHom J Λ b) ≫
-        Sheaf.ringMulHom (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.constant J Λ).O) := by
-  refine Sheaf.hom_ext_sections fun U s => ?_
-  rw [Functor.map_comp, types_comp_apply, Functor.map_lift_apply,
-    Sheaf.sectionsFunctor_map_ringMulHom]
+        CategoryTheory.Sheaf.ringMulHom (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.constant J Λ).O) := by
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U s => ?_
+  rw [Functor.map_comp, types_comp_apply, CategoryTheory.Functor.map_lift_apply,
+    CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom]
   exact map_mul (RingedSite.constantSectionRingHom J Λ U) a b
 
 /-- The global section `0̲` is the zero section of `Λ̲`. -/
 theorem constantSectionHom_zero :
     constantSectionHom J Λ 0 =
-      Sheaf.ringZeroHom (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.constant J Λ).O) := by
-  refine Sheaf.hom_ext_sections fun U s => ?_
-  rw [Sheaf.sectionsFunctor_map_ringZeroHom]
+      CategoryTheory.Sheaf.ringZeroHom (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.constant J Λ).O) := by
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U s => ?_
+  rw [CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom]
   exact map_zero (RingedSite.constantSectionRingHom J Λ U)
 
 /-- The global section `1̲` is the unit section of `Λ̲`. -/
 theorem constantSectionHom_one :
     constantSectionHom J Λ 1 =
-      Sheaf.ringOneHom (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.constant J Λ).O) := by
-  refine Sheaf.hom_ext_sections fun U s => ?_
-  rw [Sheaf.sectionsFunctor_map_ringOneHom]
+      CategoryTheory.Sheaf.ringOneHom (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.constant J Λ).O) := by
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U s => ?_
+  rw [CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom]
   exact map_one (RingedSite.constantSectionRingHom J Λ U)
 
 end AlgebraicGeometry.RingedSite
 
 namespace MorphismOfTopoi
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   {D : Type u} [Category.{u} D] {K : GrothendieckTopology D} (Λ : Type u) [CommRing Λ]
@@ -153,9 +155,9 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
 
 /-- The section of the direct image of `Λ̲` over `U` which is the direct image of `a̲`. -/
 def constantPushforwardSection (U : Cᵒᵖ) (a : Λ) :
-    (f.pushforward ⋙ Sheaf.sectionsFunctor J U).obj
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.constant K Λ).O)) :=
-  (f.pushforward ⋙ Sheaf.sectionsFunctor J U).map (RingedSite.constantSectionHom K Λ a) default
+    (f.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor J U).obj
+      (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.constant K Λ).O)) :=
+  (f.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor J U).map (RingedSite.constantSectionHom K Λ a) default
 
 /-- The ring map `Λ ⟶ Γ(U, f_*Λ̲)`, `a ↦ f_*(a̲)`. -/
 def constantPushforwardRingHom (U : Cᵒᵖ) :
@@ -167,22 +169,22 @@ def constantPushforwardRingHom (U : Cᵒᵖ) :
   CommRingCat.ofHom
     { toFun := constantPushforwardSection Λ f U
       map_one' := by
-        change _ = Sheaf.ringOneObj _ _
+        change _ = CategoryTheory.Sheaf.ringOneObj _ _
         rw [constantPushforwardSection, RingedSite.constantSectionHom_one]
         exact congrArg _ (Subsingleton.elim _ _)
       map_mul' := fun a b => by
-        change _ = Sheaf.ringMulObj _ _ _ _
+        change _ = CategoryTheory.Sheaf.ringMulObj _ _ _ _
         rw [constantPushforwardSection, RingedSite.constantSectionHom_mul, Functor.map_comp,
-          types_comp_apply, Functor.map_lift_apply]
+          types_comp_apply, CategoryTheory.Functor.map_lift_apply]
         rfl
       map_zero' := by
-        change _ = Sheaf.ringZeroObj _ _
+        change _ = CategoryTheory.Sheaf.ringZeroObj _ _
         rw [constantPushforwardSection, RingedSite.constantSectionHom_zero]
         exact congrArg _ (Subsingleton.elim _ _)
       map_add' := fun a b => by
-        change _ = Sheaf.ringAddObj _ _ _ _
+        change _ = CategoryTheory.Sheaf.ringAddObj _ _ _ _
         rw [constantPushforwardSection, RingedSite.constantSectionHom_add, Functor.map_comp,
-          types_comp_apply, Functor.map_lift_apply]
+          types_comp_apply, CategoryTheory.Functor.map_lift_apply]
         rfl }
 
 /-- The ring map `Λ ⟶ Γ(U, f_*Λ̲)` sends `a` to the direct image of `a̲`. -/
@@ -199,15 +201,15 @@ def constantPushforwardNatTrans :
   naturality {U U'} g := by
     ext a
     change constantPushforwardSection Λ f U' a =
-      ((f.pushforward.obj (Sheaf.ringSheaf
+      ((f.pushforward.obj (CategoryTheory.Sheaf.ringSheaf
         (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.constant K Λ).O))).obj.map g)
         (constantPushforwardSection Λ f U a)
     rw [constantPushforwardSection, constantPushforwardSection, Functor.comp_map,
       Functor.comp_map]
-    have hd : (default : (f.pushforward ⋙ Sheaf.sectionsFunctor J U').obj
+    have hd : (default : (f.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor J U').obj
         (⊤_ (Sheaf K (Type u)))) =
         (f.pushforward.obj (⊤_ (Sheaf K (Type u)))).obj.map g
-          (default : (f.pushforward ⋙ Sheaf.sectionsFunctor J U).obj (⊤_ (Sheaf K (Type u)))) :=
+          (default : (f.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor J U).obj (⊤_ (Sheaf K (Type u)))) :=
       Subsingleton.elim _ _
     rw [hd]
     exact NatTrans.naturality_apply
@@ -249,15 +251,16 @@ theorem map_constantSectionHom_comp_fSharpInverseImageRing (a : Λ) :
   refine (f.adj.homEquiv_naturality_left _ _).trans ?_
   refine (congrArg (fun m => RingedSite.constantSectionHom J Λ a ≫ m)
     (RingedToposHom.fSharpInverseImageRing_adjunct (constantRingedToposHom Λ f)).symm).trans ?_
-  refine Sheaf.hom_ext_sections fun U s => ?_
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U s => ?_
   refine (fSharp_app_constantSectionRingHom Λ f U a).trans ?_
   rw [Adjunction.homEquiv_unit, f.pushforward.map_comp]
-  exact congrArg ((f.pushforward ⋙ Sheaf.sectionsFunctor J U).map
+  exact congrArg ((f.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor J U).map
     (RingedSite.constantSectionHom K Λ a))
-    (Subsingleton.elim (α := (f.pushforward ⋙ Sheaf.sectionsFunctor J U).obj
-      (⊤_ (Sheaf K (Type u)))) default ((Sheaf.sectionsFunctor J U).map
+    (Subsingleton.elim (α := (f.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor J U).obj
+      (⊤_ (Sheaf K (Type u)))) default ((CategoryTheory.Sheaf.sectionsFunctor J U).map
         (f.adj.unit.app _ ≫ f.pushforward.map f.inverseImageTerminalIso.hom) s))
 
 end MorphismOfTopoi
 
 end
+end Stacks

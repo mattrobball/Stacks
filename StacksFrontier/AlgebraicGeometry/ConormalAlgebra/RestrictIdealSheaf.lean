@@ -74,7 +74,7 @@ a morphism of ringed spaces.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace
 
 universe u
@@ -126,7 +126,7 @@ Mathlib's `AlgebraicGeometry.Scheme.Modules.restrictAdjunction` exhibits restric
 *left* adjoint, which gives preservation of colimits; this gives preservation of limits, and in
 particular of the kernel that defines an ideal sheaf. -/
 @[sga "4 IV 11.2.2" "special case"]
-instance isRightAdjoint_restrictFunctor (j : U ⟶ C) [IsOpenImmersion j] :
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isRightAdjoint_restrictFunctor (j : U ⟶ C) [IsOpenImmersion j] :
     (restrictFunctor j).IsRightAdjoint := by
   delta restrictFunctor
   exact Stacks.SheafOfModules.isRightAdjoint_pushforward_of_smallSites _
@@ -136,7 +136,7 @@ instance isRightAdjoint_restrictFunctor (j : U ⟶ C) [IsOpenImmersion j] :
 This is the counit of Mathlib's adjunction `restrictFunctor j ⊣ pushforward j`, which is an
 isomorphism, read at `a_* M`: the equality `a_* ⋙ j_* = (a ≫ j)_*` holds by `rfl`, so no
 transport along `AlgebraicGeometry.Scheme.Modules.pushforwardComp` is needed. -/
-noncomputable def restrictPushforwardCompIso (a : Z ⟶ U) (j : U ⟶ C) [IsOpenImmersion j]
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.restrictPushforwardCompIso (a : Z ⟶ U) (j : U ⟶ C) [IsOpenImmersion j]
     (M : Z.Modules) :
     (restrictFunctor j).obj ((pushforward (a ≫ j)).obj M) ≅ (pushforward a).obj M :=
   (restrictFunctorAdjCounitIso j).app ((pushforward a).obj M)
@@ -146,7 +146,7 @@ noncomputable def restrictPushforwardCompIso (a : Z ⟶ U) (j : U ⟶ C) [IsOpen
 On sections over `V` the left-hand side is the map `Γ(C, j ''ᵁ V) ⟶ Γ(U, j ⁻¹ᵁ (j ''ᵁ V))`
 induced by `j` followed by the restriction to `V`, and that composite is the inverse of the
 section-level isomorphism `AlgebraicGeometry.Scheme.Hom.appIso` of the open immersion. -/
-theorem restrictFunctor_map_unitToPushforwardObjUnit (j : U ⟶ C) [IsOpenImmersion j] :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.restrictFunctor_map_unitToPushforwardObjUnit (j : U ⟶ C) [IsOpenImmersion j] :
     (restrictFunctor j).map (_root_.SheafOfModules.unitToPushforwardObjUnit
         (structureSheafHom j.toLRSHom.toShHom)) ≫
       (restrictFunctorAdjCounitIso j).hom.app
@@ -159,12 +159,12 @@ theorem restrictFunctor_map_unitToPushforwardObjUnit (j : U ⟶ C) [IsOpenImmers
 map `𝒪_C ⟶ (a ≫ j)_* 𝒪_Z` of a composite along the open immersion `j` yields the
 structure-sheaf map `𝒪_U ⟶ a_* 𝒪_Z` of `a`, up to the two canonical identifications of the
 restricted source and target. -/
-theorem restrictFunctor_map_unitToPushforwardObjUnit_comp (a : Z ⟶ U) (j : U ⟶ C)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.restrictFunctor_map_unitToPushforwardObjUnit_comp (a : Z ⟶ U) (j : U ⟶ C)
     [IsOpenImmersion j] :
     (restrictFunctor j).map (_root_.SheafOfModules.unitToPushforwardObjUnit
         (structureSheafHom (a ≫ j).toLRSHom.toShHom)) ≫
-      (restrictPushforwardCompIso a j
-        (_root_.SheafOfModules.unit (structureSheafRing Z.toRingedSpace))).hom =
+      (Stacks.AlgebraicGeometry.Scheme.Modules.restrictPushforwardCompIso a j
+        (_root_.SheafOfModules.unit (Stacks.structureSheafRing Z.toRingedSpace))).hom =
       (restrictUnitIso j).hom ≫ _root_.SheafOfModules.unitToPushforwardObjUnit
         (structureSheafHom a.toLRSHom.toShHom) := by
   have hnat : (restrictFunctor j).map ((pushforward j).map
@@ -185,7 +185,7 @@ theorem restrictFunctor_map_unitToPushforwardObjUnit_comp (a : Z ⟶ U) (j : U �
       (restrictFunctorAdjCounitIso j).hom.app
         ((pushforward a).obj (_root_.SheafOfModules.unit Z.ringCatSheaf)) = _
   exact Stacks.comp_comp_eq_comp_of_square _ _ _ _ _ _ hnat
-    (restrictFunctor_map_unitToPushforwardObjUnit j)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.restrictFunctor_map_unitToPushforwardObjUnit j)
 
 end AlgebraicGeometry.Scheme.Modules
 
@@ -206,8 +206,8 @@ noncomputable def restrictIdealSheafIsoCompOpenImmersion (a : Z ⟶ U) (j : U �
       idealSheaf a.toLRSHom.toShHom :=
   PreservesKernel.iso (Scheme.Modules.restrictFunctor j) _ ≪≫
     kernel.mapIso _ _ (Scheme.Modules.restrictUnitIso j)
-      (Scheme.Modules.restrictPushforwardCompIso a j _)
-      (Scheme.Modules.restrictFunctor_map_unitToPushforwardObjUnit_comp a j)
+      (AlgebraicGeometry.Scheme.Modules.restrictPushforwardCompIso a j _)
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor_map_unitToPushforwardObjUnit_comp a j)
 
 /-- **The pullback of the ideal sheaf is unchanged by enlarging the ambient scheme along an open
 immersion**: for `j : U ⟶ C` an open immersion, `(a ≫ j)^* ℐ_{a ≫ j} ≅ a^* ℐ_a`.

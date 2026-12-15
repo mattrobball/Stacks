@@ -34,15 +34,17 @@ and precomposing with that isomorphism does not change the property.
 * [Stacks Project, Tag 02YU](https://stacks.math.columbia.edu/tag/02YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The range of a morphism of the site which is a closed immersion of schemes is a closed
 subspace of the target.** This is the form in which a closed subscheme `R ⊆ V` of a scheme in
@@ -56,7 +58,7 @@ theorem isClosedSubspace_range_yoneda_map {R V : BigFppfOver B S hS} (j : R ⟶ 
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
       (@AlgebraicGeometry.IsClosedImmersion.{u}) j).2 hj
   have hPmono : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) ≤
       MorphismProperty.monomorphisms (BigFppfOver B S hS) := by
     intro A A' g hg
@@ -74,10 +76,11 @@ theorem isClosedSubspace_range_yoneda_map {R V : BigFppfOver B S hS} (j : R ⟶ 
     (Iso.inv_comp_eq _).2 (Subfunctor.toRange_ι _).symm
   exact heq ▸ MorphismProperty.RespectsIso.precomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
     (asIso (Subfunctor.toRange (yoneda.map j))).inv (yoneda.map j) hpClosed
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

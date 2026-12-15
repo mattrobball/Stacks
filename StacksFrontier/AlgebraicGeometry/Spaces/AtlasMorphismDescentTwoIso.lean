@@ -86,15 +86,17 @@ what a caller descending a chart wants.
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04M6 at a representable source, read on the underlying presheaves.** Two morphisms
 `k₁, k₂ : h_R ⟶ Y` from the presheaf represented by an object of the big fppf site to an
@@ -135,10 +137,10 @@ second morphism of schemes `U ×_X U ⟶ V ×_Y V`; see the module documentation
 theorem existsUnique_hom_of_atlas_twoIso {X Y : AlgebraicSpaces B S hS}
     {U : BigFppfOver B S hS} (p : yoneda.obj U ⟶ X.obj)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (k : yoneda.obj U ⟶ Y.obj)
     (hcompat : ∀ (R : BigFppfOver B S hS) (s t : R ⟶ U),
@@ -185,7 +187,7 @@ theorem exists_hom_of_chartHoms_twoIso {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
             (schemeSpace T : AlgebraicSpaces B S hS) ⟶ Y))))
     (U : BigFppfOver B S hS) (b : yoneda.obj U ⟶ F) (hb : IsEtale B S hS b)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     ∃ l : F ⟶ Y.obj, ∀ (T : BigFppfOver B S hS) (hT : IsAffineOver B S hS T) (r : T ⟶ U)
       (hrb : IsEtale B S hS (yoneda.map r ≫ b)),
@@ -198,3 +200,4 @@ theorem exists_hom_of_chartHoms_twoIso {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

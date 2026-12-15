@@ -46,15 +46,17 @@ faithfulness and fullness are proved here by the same splitting.
 * [Stacks Project, Tag 0E90](https://stacks.math.columbia.edu/tag/0E90)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FinitePresentationSpacesOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace ClosedPointsGlueingData
 
@@ -204,27 +206,27 @@ private theorem finite_diff_of_compl_eq {F : Set S} (hF : F.Finite) {U : S.Opens
 
 /-- An open containing a quasi-compact open `V` with finitely many points outside `V` is
 quasi-compact over `S`. -/
-theorem quasiCompact_ι_of_finite_diff {V W : S.Opens} (hV : QuasiCompact V.ι) (hVW : V ≤ W)
-    (hfin : ((W : Set S) \ V).Finite) : QuasiCompact W.ι := by
-  rw [quasiCompact_iff_forall_isAffineOpen]
+theorem quasiCompact_ι_of_finite_diff {V W : S.Opens} (hV : AlgebraicGeometry.QuasiCompact V.ι) (hVW : V ≤ W)
+    (hfin : ((W : Set S) \ V).Finite) : AlgebraicGeometry.QuasiCompact W.ι := by
+  rw [AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen]
   intro A hA
   rw [W.ι.isOpenEmbedding.isEmbedding.isCompact_iff]
   change IsCompact (W.ι '' (W.ι ⁻¹' (A : Set S)))
-  rw [Set.image_preimage_eq_inter_range, Scheme.Opens.range_ι]
+  rw [Set.image_preimage_eq_inter_range, AlgebraicGeometry.Scheme.Opens.range_ι]
   have h₁ : IsCompact ((A : Set S) ∩ V) := by
     have := (hV.isCompact_preimage _ A.is_open' hA.isCompact).image V.ι.continuous
-    rwa [Set.image_preimage_eq_inter_range, Scheme.Opens.range_ι] at this
+    rwa [Set.image_preimage_eq_inter_range, AlgebraicGeometry.Scheme.Opens.range_ι] at this
   rw [← Set.union_sdiff_cancel (show (V : Set S) ⊆ W from hVW), Set.inter_union_distrib_left]
   exact h₁.union (hfin.subset Set.inter_subset_right).isCompact
 
 /-- The inclusion of a quasi-compact open into an open is of finite presentation. -/
-theorem finitePresentation_homOfLE {V W : S.Opens} (hV : QuasiCompact V.ι) (h : V ≤ W) :
+theorem finitePresentation_homOfLE {V W : S.Opens} (hV : AlgebraicGeometry.QuasiCompact V.ι) (h : V ≤ W) :
     FinitePresentation (S.homOfLE h) := by
-  have : QuasiCompact (S.homOfLE h ≫ W.ι) := by rwa [Scheme.homOfLE_ι]
-  exact ⟨inferInstance, QuasiCompact.of_comp _ W.ι, inferInstance⟩
+  have : AlgebraicGeometry.QuasiCompact (S.homOfLE h ≫ W.ι) := by rwa [AlgebraicGeometry.Scheme.homOfLE_ι]
+  exact ⟨inferInstance, AlgebraicGeometry.QuasiCompact.of_comp _ W.ι, inferInstance⟩
 
 /-- A quasi-compact open of `S` is of finite presentation over `S`. -/
-theorem finitePresentation_ι {V : S.Opens} (hV : QuasiCompact V.ι) : FinitePresentation V.ι :=
+theorem finitePresentation_ι {V : S.Opens} (hV : AlgebraicGeometry.QuasiCompact V.ι) : FinitePresentation V.ι :=
   ⟨inferInstance, hV, inferInstance⟩
 
 /-! ### Stacks 0E90 over the intermediate bases -/
@@ -251,7 +253,7 @@ inclusion of `Z`, which is quasi-compact because only finitely many points of `Z
 `U`. -/
 theorem isEquivalence_glueingFunctor_closedPoint_of_open {s : S} (hs : IsClosed ({s} : Set S))
     {F : Set S} (hF : ∀ x ∈ F, IsClosed {x}) (hsF : s ∈ F) (hFfin : F.Finite) (U : S.Opens)
-    (hU : (U : Set S) = Fᶜ) (hqc : QuasiCompact U.ι) (Z : S.Opens)
+    (hU : (U : Set S) = Fᶜ) (hqc : AlgebraicGeometry.QuasiCompact U.ι) (Z : S.Opens)
     (hZ : (Z : Set S) = (F \ {s})ᶜ) (hUZ : U ≤ Z) (hsZ : s ∈ Z) :
     (glueingFunctor B S hS (isSubterminal_opensObj B S hS Z
       (puncturedToOpens B S hS hF hsF U hU ≫ opensHomOfLE B S hS hUZ)
@@ -264,9 +266,9 @@ theorem isEquivalence_glueingFunctor_closedPoint_of_open {s : S} (hs : IsClosed 
     change x ∈ (U : Set S) at hx
     rw [hU] at hx
     exact fun h => hx ((Set.mem_singleton_iff.1 h) ▸ hsF)
-  have hqc' : QuasiCompact U'.ι :=
+  have hqc' : AlgebraicGeometry.QuasiCompact U'.ι :=
     quasiCompact_ι_of_finite_diff S hqc hUU' (finite_diff_of_compl_eq S hFfin hU U')
-  have hZqc : QuasiCompact Z.ι :=
+  have hZqc : AlgebraicGeometry.QuasiCompact Z.ι :=
     quasiCompact_ι_of_finite_diff S hqc hUZ (finite_diff_of_compl_eq S hFfin hU Z)
   have hT := isEquivalence_glueingFunctor_closedPoint B S hS hs U' hU' hqc'
   have : Mono (toBase B S hS (opensObj B S hS Z)) :=
@@ -427,7 +429,7 @@ tower of splittings whose comparison functors of Stacks 0E90 are essentially sur
 comparison functor is faithful and full. -/
 theorem solvable_and_faithful_and_full_closedPointsGlueingData :
     ∀ (n : ℕ) (s : Fin n → S), Function.Injective s → ∀ (hs : ∀ i, IsClosed ({s i} : Set S))
-      (U : S.Opens) (hU : (U : Set S) = (Set.range s)ᶜ), QuasiCompact U.ι →
+      (U : S.Opens) (hU : (U : Set S) = (Set.range s)ᶜ), AlgebraicGeometry.QuasiCompact U.ι →
       ClosedPointsGlueingData.Solvable n (closedPointsGlueingData B S hS s hs U hU) ∧
         (closedPointsGlueingData B S hS s hs U hU).comparisonFunctor.Faithful ∧
           (closedPointsGlueingData B S hS s hs U hU).comparisonFunctor.Full
@@ -435,7 +437,7 @@ theorem solvable_and_faithful_and_full_closedPointsGlueingData :
     isEquivalence_comparisonFunctor_closedPointsGlueingData_zero B S hS s hs U hU
   | n + 1, s, hinj, hs, U, hU, hqc => by
     let p := closedPointsPeel B S hS s hinj hs U hU
-    have hmid : QuasiCompact (midOpens S s hs).ι :=
+    have hmid : AlgebraicGeometry.QuasiCompact (midOpens S s hs).ι :=
       quasiCompact_ι_of_finite_diff S hqc (le_midOpens S s hs U hU)
         (finite_diff_of_compl_eq S (Set.finite_range s) hU _)
     have IH := solvable_and_faithful_and_full_closedPointsGlueingData n (s ∘ Fin.castSucc)
@@ -462,7 +464,7 @@ the two functors into `∀ i, FP_{Uᵢ}` assembled from the base changes. -/
 @[stacks 0E92]
 theorem isEquivalence_comparisonFunctor_closedPoints {n : ℕ} (s : Fin n → S)
     (hinj : Function.Injective s) (hs : ∀ i, IsClosed ({s i} : Set S)) (U : S.Opens)
-    (hU : (U : Set S) = (Set.range s)ᶜ) (hqc : QuasiCompact U.ι) :
+    (hU : (U : Set S) = (Set.range s)ᶜ) (hqc : AlgebraicGeometry.QuasiCompact U.ι) :
     (closedPointsGlueingData B S hS s hs U hU).comparisonFunctor.IsEquivalence := by
   obtain ⟨hsol, hfaith, hfull⟩ :=
     solvable_and_faithful_and_full_closedPointsGlueingData B S hS n s hinj hs U hU hqc
@@ -471,3 +473,4 @@ theorem isEquivalence_comparisonFunctor_closedPoints {n : ℕ} (s : Fin n → S)
 end AlgebraicGeometry.FinitePresentationSpacesOver
 
 end
+end Stacks

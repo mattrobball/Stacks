@@ -34,13 +34,15 @@ shift is a transport of degrees (`smulSheaf_shiftBy`), which a functor carries t
 degrees.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CategoryTheory.Sheaf PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory _root_.CategoryTheory.Sheaf _root_.PresheafOfModules
 
 universe w v₁ u₁ v₂ u₂
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 section DirectImageShift
 
@@ -57,7 +59,7 @@ attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
 /-- **The morphism-level action of a shift** is the action of the module in the shifted degree,
 followed by the transport of degrees `n + k + i = n + i + k`. -/
-theorem smulSheaf_shiftBy {E : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
+theorem smulSheaf_shiftBy {E : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (M : DifferentialGradedModule.{w, w, w} E) (k n i : ℤ) :
     smulSheaf (shiftBy M k) n i =
       smulSheaf M (n + k) i ≫
@@ -71,10 +73,10 @@ theorem smulSheaf_shiftBy {E : DifferentialGradedAlgebra.{w, w} (toRingCat J Osh
     (smulSheaf_unit M (n + k) i U x y).symm)
   exact castBilinearMap_app_apply _ _ U x y
 
-variable (G : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp))
+variable (G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp))
   [G.LaxMonoidal] [G.Additive]
-  {B : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp)}
+  {B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat K Psharp)}
   (ψ : A ⟶ toposPushforwardAlgebra G B) (hψ : ψ.IsUnital)
 
 /-- The action of the transport of a shift, on local sections, is the action of the transport
@@ -105,7 +107,7 @@ theorem transport_shiftBy_mul_app (Q : DifferentialGradedModule.{w, w, w} B) (k 
     rw [smulSheaf_shiftBy Q k n i]
     exact (transportedSmul_comp_eqToHom G Q (n + k) i (show n + k + i = n + i + k by omega)).symm
   have h := congrArg (fun φ ↦ φ.val.app U
-    ((tensorSheafUnit (G.obj (Q.complex.X (n + k)))
+    ((PresheafOfModules.tensorSheafUnit (G.obj (Q.complex.X (n + k)))
       ((toposPushforwardAlgebra G B).complex.X i)).app U (x ⊗ₜ z))) hs
   dsimp only at h
   refine (smulSheaf_unit (transport G (shiftBy Q k)
@@ -182,3 +184,4 @@ end DirectImageShift
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

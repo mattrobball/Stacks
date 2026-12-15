@@ -180,7 +180,7 @@ theorem quasiSeparatedSpace_and_isGeneratedByGlobalSections_of_isAmple (hL : IsA
     QuasiSeparatedSpace X ∧ ∀ F : X.Modules, F.IsQuasicoherent →
       SheafOfModules.IsFiniteType.{u, u, u} F →
         ∃ n₀ : ℤ, ∀ n : ℤ, n₀ ≤ n →
-          _root_.SheafOfModules.IsGeneratedByGlobalSections.{u, u, u}
+          SheafOfModules.IsGeneratedByGlobalSections.{u, u, u}
             ((F ⊗ tensorPowModule X L n : X.Modules)) :=
   haveI : CompactSpace X := hL.1
   (isAmple_iff_quasiSeparatedSpace_and_isGeneratedByGlobalSections L).mp hL
@@ -198,7 +198,7 @@ theorem isAmple_of_quasiSeparatedSpace_and_isGeneratedByGlobalSections [CompactS
     (h : QuasiSeparatedSpace X ∧ ∀ F : X.Modules, F.IsQuasicoherent →
       SheafOfModules.IsFiniteType.{u, u, u} F →
         ∃ n₀ : ℤ, ∀ n : ℤ, n₀ ≤ n →
-          _root_.SheafOfModules.IsGeneratedByGlobalSections.{u, u, u}
+          SheafOfModules.IsGeneratedByGlobalSections.{u, u, u}
             ((F ⊗ tensorPowModule X L n : X.Modules))) :
     IsAmple X L :=
   (isAmple_iff_quasiSeparatedSpace_and_isGeneratedByGlobalSections L).mpr h
@@ -214,7 +214,7 @@ theorem isAmple_of_quasiSeparatedSpace_and_exists_epi_biproduct [CompactSpace X]
     (h : QuasiSeparatedSpace X ∧ ∀ F : X.Modules, F.IsQuasicoherent →
       SheafOfModules.IsFiniteType.{u, u, u} F →
         ∃ (n : ℤ) (ι : Type u) (_ : Finite ι), 0 < n ∧
-          ∃ (b : Bicone fun _ : ι => tensorPowModule X L (-n)) (_ : b.IsBilimit)
+          ∃ (b : Limits.Bicone fun _ : ι => tensorPowModule X L (-n)) (_ : b.IsBilimit)
             (p : b.pt ⟶ F), Epi p) :
     IsAmple X L :=
   (isAmple_iff_quasiSeparatedSpace_and_exists_epi_biproduct L).mpr h
@@ -265,17 +265,17 @@ theorem tfae_isAmple [CompactSpace X] :
         QuasiSeparatedSpace X ∧ ∀ F : X.Modules, F.IsQuasicoherent →
           SheafOfModules.IsFiniteType.{u, u, u} F →
             ∃ n₀ : ℤ, ∀ n : ℤ, n₀ ≤ n →
-              _root_.SheafOfModules.IsGeneratedByGlobalSections.{u, u, u}
+              SheafOfModules.IsGeneratedByGlobalSections.{u, u, u}
                 ((F ⊗ tensorPowModule X L n : X.Modules)),
         QuasiSeparatedSpace X ∧ ∀ F : X.Modules, F.IsQuasicoherent →
           SheafOfModules.IsFiniteType.{u, u, u} F →
             ∃ (n : ℤ) (ι : Type u) (_ : Finite ι), 0 < n ∧
-              ∃ (b : Bicone fun _ : ι => tensorPowModule X L (-n)) (_ : b.IsBilimit)
+              ∃ (b : Limits.Bicone fun _ : ι => tensorPowModule X L (-n)) (_ : b.IsBilimit)
                 (p : b.pt ⟶ F), Epi p,
         QuasiSeparatedSpace X ∧ ∀ (J : X.Modules) (j : J ⟶ unitModule X), Mono j →
           J.IsQuasicoherent → SheafOfModules.IsFiniteType.{u, u, u} J →
             ∃ (n : ℤ) (ι : Type u) (_ : Finite ι), 0 < n ∧
-              ∃ (b : Bicone fun _ : ι => tensorPowModule X L (-n)) (_ : b.IsBilimit)
+              ∃ (b : Limits.Bicone fun _ : ι => tensorPowModule X L (-n)) (_ : b.IsBilimit)
                 (p : b.pt ⟶ J), Epi p ] := by
   tfae_have 1 ↔ 2 := isAmple_iff_exists_nvUnion_eq_top_and_isOpenImmersion L
   tfae_have 1 ↔ 3 :=

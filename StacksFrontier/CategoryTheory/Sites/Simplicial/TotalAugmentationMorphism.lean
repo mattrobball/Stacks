@@ -97,9 +97,10 @@ is the definition of that limit, and no reduction to the equalizer is required.
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -845,3 +846,4 @@ end SimplicialSite
 end CategoryTheory
 
 end
+end Stacks

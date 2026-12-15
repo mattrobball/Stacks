@@ -53,11 +53,11 @@ differ on an open `W` of both preimages by a section `c` of `𝒪_X`, then the p
 multipliers `g_i` and `g_j` differ there by the image of `c`, the factor `s` being regular. -/
 theorem restrict_pullback_eq_mul_of_isPullMeromorphicFamily
     {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
-    (L : _root_.SheafOfModules.{u} (_root_.structureSheafRing X.toRingedSpace))
-    (s : MeromorphicSection X.sheaf L) {ι : Type*} {A : ι → Y.Opens}
-    (g : ∀ i, (totalQuotientSheafAsModule Y).val.obj (op (A i)))
+    (L : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) {ι : Type*} {A : ι → Y.Opens}
+    (g : ∀ i, (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op (A i)))
     (t : ∀ i, L.val.obj (op ((f ⁻¹ᵁ A i : X.Opens) : Opens X.toRingedSpace.carrier)))
-    (hs : IsRegularMeromorphicSection X.sheaf L s)
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
     (ht : IsPullMeromorphicFamily f L s g t)
     (i j : ι) {W : Opens X.toRingedSpace.carrier}
     (hWi : W ≤ (f ⁻¹ᵁ A i : X.Opens)) (hWj : W ≤ (f ⁻¹ᵁ A j : X.Opens))
@@ -65,45 +65,45 @@ theorem restrict_pullback_eq_mul_of_isPullMeromorphicFamily
     (hc : L.val.restrictₛₗ (homOfLE hWi).op (t i)
       = c • L.val.restrictₛₗ (homOfLE hWj).op (t j)) :
     ((Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-        X.totalQuotientSheaf).obj.map (homOfLE hWi).op).hom
+        (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.map (homOfLE hWi).op).hom
           (((Scheme.ringSheafPullbackOfFlat f).hom.app (op (A i))).hom (g i))
-      = ((toTotalQuotientRingSheaf X).hom.app (op W)).hom c *
+      = ((AlgebraicGeometry.toTotalQuotientRingSheaf X).hom.app (op W)).hom c *
         ((Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-          X.totalQuotientSheaf).obj.map (homOfLE hWj).op).hom
+          (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.map (homOfLE hWj).op).hom
             (((Scheme.ringSheafPullbackOfFlat f).hom.app (op (A j))).hom (g j)) := by
   have key : ∀ (k : ι) (hWk : W ≤ (f ⁻¹ᵁ A k : X.Opens)),
-      (((meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s).val.app (op W)).hom
+      (((AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s).val.app (op W)).hom
           (((Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-            X.totalQuotientSheaf).obj.map (homOfLE hWk).op).hom
+            (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.map (homOfLE hWk).op).hom
               (((Scheme.ringSheafPullbackOfFlat f).hom.app (op (A k))).hom (g k)))
-        = (((toMeromorphicSectionSheafAsModule X L).val.app (op W)).hom
+        = (((AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op W)).hom
             (L.val.restrictₛₗ (homOfLE hWk).op (t k)) :
-              ↑((meromorphicSectionSheaf X.sheaf L).val.obj (op W))) := by
+              ↑((AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).val.obj (op W))) := by
     intro k hWk
     rw [← restrict_pullbackMeromorphicMul_val_app f L s (A k) hWk (g k), ht k]
-    exact (PresheafOfModules.naturality_apply (toMeromorphicSectionSheafAsModule X L).val
+    exact (PresheafOfModules.naturality_apply (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val
       (homOfLE hWk).op (t k)).symm
   have hlin : ∀ (y : ↑(L.val.obj (op W)))
-      (v : ↑((meromorphicSectionSheaf X.sheaf L).val.obj (op W))),
-      ((toMeromorphicSectionSheafAsModule X L).val.app (op W)).hom y = v →
-      ((toMeromorphicSectionSheafAsModule X L).val.app (op W)).hom (c • y)
-        = ((toTotalQuotientRingSheaf X).hom.app (op W)).hom c • v := by
+      (v : ↑((AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).val.obj (op W))),
+      ((AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op W)).hom y = v →
+      ((AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op W)).hom (c • y)
+        = ((AlgebraicGeometry.toTotalQuotientRingSheaf X).hom.app (op W)).hom c • v := by
     rintro y v rfl
-    exact LinearMap.map_smul ((toMeromorphicSectionSheafAsModule X L).val.app (op W)).hom c y
+    exact LinearMap.map_smul ((AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op W)).hom c y
   have hmul : ∀ (z : ↑((Stacks.Sheaves.Differentials.ringSheaf
-        (J := Opens.grothendieckTopology X) X.totalQuotientSheaf).obj.obj (op W)))
-      (v : ↑((meromorphicSectionSheaf X.sheaf L).val.obj (op W))),
-      (((meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s).val.app (op W)).hom z = v →
-      (((meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s).val.app (op W)).hom
-          (((toTotalQuotientRingSheaf X).hom.app (op W)).hom c * z)
-        = ((toTotalQuotientRingSheaf X).hom.app (op W)).hom c • v := by
+        (J := Opens.grothendieckTopology X) (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.obj (op W)))
+      (v : ↑((AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).val.obj (op W))),
+      (((AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s).val.app (op W)).hom z = v →
+      (((AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s).val.app (op W)).hom
+          (((AlgebraicGeometry.toTotalQuotientRingSheaf X).hom.app (op W)).hom c * z)
+        = ((AlgebraicGeometry.toTotalQuotientRingSheaf X).hom.app (op W)).hom c • v := by
     rintro z v rfl
     rw [← smul_eq_mul]
     exact map_smul _ _ _
   have hstep := hlin (L.val.restrictₛₗ (homOfLE hWj).op (t j)) _ rfl
   exact CategoryTheory.SheafOfModules.app_injective_of_mono hs (op W)
     (((key i hWi).trans (congrArg (fun y =>
-        ((toMeromorphicSectionSheafAsModule X L).val.app (op W)).hom y) hc)).trans
+        ((AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op W)).hom y) hc)).trans
       (hstep.trans (hmul _ _ (key j hWj)).symm))
 
 end Stacks.InvertiblePullback

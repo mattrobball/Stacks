@@ -64,7 +64,7 @@ theorem exists_iso_integralComponentAt_comp {Z X' : Scheme.{u}} (ι : Z ⟶ X')
 `f : X' ⟶ X`, the generic point of an irreducible component of the scheme-theoretic inverse image
 of an integral closed subscheme `W ⊆ X` lies over the generic point of `W`. -/
 theorem base_genericPoint_irreducibleComponents_comap {X' X : Scheme.{u}} (f : X' ⟶ X)
-    [LocallyOfFiniteType f] [Flat f] (W : X.IdealSheafData) [IsIntegral W.subscheme]
+    [LocallyOfFiniteType f] [Flat f] (W : X.IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (V : irreducibleComponents (W.comap f).subscheme) :
     f.base ((W.comap f).subschemeι.base V.property.1.genericPoint) =
       W.subschemeι.base (genericPoint W.subscheme) := by

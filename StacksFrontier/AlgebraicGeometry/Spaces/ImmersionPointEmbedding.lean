@@ -70,13 +70,15 @@ the image of `O` in `|X|` is open because the atlas is open on points, and its p
 * [Stacks Project, Tag 0ABJ](https://stacks.math.columbia.edu/tag/0ABJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -98,7 +100,7 @@ theorem isLocallyClosed_of_isLocallyClosed_preimage {α β : Type*} [Topological
     rw [Set.preimage_compl, Set.preimage_sdiff, ho.preimage_closure_eq_closure_preimage hc]
   rwa [hcob]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The point space of a represented presheaf, as a topological space -/
 
@@ -244,3 +246,4 @@ add_to_stacks 04CD AlgebraicGeometry.Space.isLocallyClosed_range_pointsMap_of_is
 end AlgebraicGeometry.Space
 
 end
+end Stacks

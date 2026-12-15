@@ -53,7 +53,7 @@ variable (X : Scheme.{u})
 /-- Abelian sheaves on the Zariski site of a scheme admit sheafification at the coefficient
 universe `u + 1`. -/
 local instance : HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
 
 /-- Abelian sheaves on the Zariski site of a scheme, valued in `AddCommGrpCat.{u + 1}`, form a
 Grothendieck abelian category; in particular they have enough injectives. -/
@@ -99,7 +99,7 @@ theorem isZero_rightDerived_sheafSections_uliftToSheaf_of_isAffineOpen (M : X.Mo
     Functor.preservesHomologyOfExact _
   (Functor.map_isZero AddCommGrpCat.uliftFunctor.{u + 1, u}
       (isZero_rightDerived_sheafSections_toSheaf_of_isAffineOpen X M V hV p hp)).of_iso
-    ((Functor.rightDerivedIsoOfSquare (uliftSheafFunctor.{u + 1, u} (Opens.grothendieckTopology X))
+    ((CategoryTheory.Functor.rightDerivedIsoOfSquare (uliftSheafFunctor.{u + 1, u} (Opens.grothendieckTopology X))
       ((sheafSections (Opens.grothendieckTopology X) AddCommGrpCat.{u}).obj (op V))
       ((sheafSections (Opens.grothendieckTopology X) AddCommGrpCat.{u + 1}).obj (op V))
       AddCommGrpCat.uliftFunctor.{u + 1, u}

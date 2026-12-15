@@ -46,24 +46,25 @@ effective, in the sense of Stacks 07X7.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory Opposite IsLocalRing Functor
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite IsLocalRing Functor
 
 universe u v w t
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : Type v} [Category.{w} F] {p : F ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- A *classifying invariant* of a category `p : F ⥤ (Sch/S)_fppf` with values in a presheaf
 `P`: an element `cl z ∈ P(p z)` for every object `z`, natural in `z`, which is surjective onto
 every `P(U)` and which detects morphisms over isomorphisms of the base. -/
-structure IsClassifyingInvariant (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type t)
+structure IsClassifyingInvariant (P : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type t)
     (cl : ∀ z : F, P.obj (op (p.obj z))) : Prop where
   /-- The invariant is natural along morphisms of `F`. -/
   naturality : ∀ {z' z : F} (φ : z' ⟶ z), cl z' = P.map (p.map φ).op (cl z)
   /-- Every element is the invariant of an object, up to an isomorphism of the base. -/
-  surjective : ∀ (U : BigFppfOver B S hS) (c : P.obj (op U)),
+  surjective : ∀ (U : AlgebraicGeometry.BigFppfOver B S hS) (c : P.obj (op U)),
     ∃ (z : F) (e : p.obj z ≅ U), cl z = P.map e.hom.op c
   /-- Two objects whose invariants agree along an isomorphism of their bases are related by a
   morphism lying over that isomorphism. -/
@@ -72,12 +73,12 @@ structure IsClassifyingInvariant (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type t)
 
 namespace IsClassifyingInvariant
 
-variable {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
+variable {P : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
 
 /-- For a category fibred in groupoids, every element of `P(U)` is the invariant of an object
 lying over `U` on the nose. -/
-theorem surjective_strict (hcl : IsClassifyingInvariant P cl) (hp : p.IsFiberedInGroupoids)
-    (U : BigFppfOver B S hS) (c : P.obj (op U)) :
+theorem surjective_strict (hcl : IsClassifyingInvariant P cl) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (U : AlgebraicGeometry.BigFppfOver B S hS) (c : P.obj (op U)) :
     ∃ (z : F) (hz : p.obj z = U), cl z = P.map (eqToHom hz).op c := by
   obtain ⟨z, e, hz⟩ := hcl.surjective U c
   obtain ⟨z', φ, hφ⟩ := hp.exists_lift e.inv z rfl
@@ -107,7 +108,7 @@ theorem FormalObject.Hom.restrictionToBase_baseMapOver {ξ ζ : FormalObject B S
     restrictionToBase B S hS ξ.base hξ ξ.contains n ≫ f.baseMapOver B S hS hξ hζ =
       (eqToHom (ξ.level_eq n).symm ≫ p.map (f.app n) ≫ eqToHom (ζ.level_eq n)) ≫
         restrictionToBase B S hS ζ.base hζ ζ.contains n := by
-  apply (BigFppfOver.toScheme B S hS).map_injective
+  apply (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
   rw [Functor.map_comp, Functor.map_comp, restrictionToBase_toScheme,
     restrictionToBase_toScheme]
   exact ((FormalObject.Hom.baseMap_spec f).2 n).symm
@@ -120,7 +121,7 @@ theorem FormalBase.eqToHom_toS {A₁ A₂ : FormalBase S} (h : A₁ = A₂) :
 
 /-- The object over a complete local base underlying an object of `CompleteLocalObjects`
 lies over the base of its approximation. -/
-theorem approximationFunctor_base_eq (hp : p.IsFiberedInGroupoids)
+theorem approximationFunctor_base_eq (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (x : CompleteLocalObjects B S hS p) :
     ∃ (hx : B.Contains (Spec (.of ((approximationFunctor B S hS p hp).obj x).base.R)))
       (r : ∀ n, ((approximationFunctor B S hS p hp).obj x).level n ⟶ x.obj.obj)
@@ -139,15 +140,15 @@ theorem approximationFunctor_base_eq (hp : p.IsFiberedInGroupoids)
     Over.homMk (ObjectProperty.homMk (X := B.obj hx) (Y := B.obj (chosenContains B S hS p x.obj))
       e) (ObjectProperty.hom_ext _ (FormalBase.eqToHom_toS S (hbase x)))
   refine ⟨hx, r x, β₀ ≫ eqToHom (chosenBase_eq B S hS p x.obj).symm, fun n ↦ ?_⟩
-  apply (BigFppfOver.toScheme B S hS).map_injective
-  have h' : (BigFppfOver.toScheme B S hS).map (eqToHom ((G.obj x).level_eq n).symm) ≫
-      (BigFppfOver.toScheme B S hS).map (p.map (r x n)) =
-      (adicThickeningι (G.obj x).base.R (maximalIdeal (G.obj x).base.R) n ≫ e) ≫
-        (BigFppfOver.toScheme B S hS).map (eqToHom (chosenBase_eq B S hS p x.obj).symm) := by
-    calc _ = ((BigFppfOver.toScheme B S hS).map (eqToHom ((G.obj x).level_eq n).symm) ≫
-          (BigFppfOver.toScheme B S hS).map (p.map (r x n)) ≫
-          (BigFppfOver.toScheme B S hS).map (eqToHom (chosenBase_eq B S hS p x.obj))) ≫
-          (BigFppfOver.toScheme B S hS).map (eqToHom (chosenBase_eq B S hS p x.obj).symm) := by
+  apply (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
+  have h' : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom ((G.obj x).level_eq n).symm) ≫
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map (r x n)) =
+      (AlgebraicGeometry.adicThickeningι (G.obj x).base.R (maximalIdeal (G.obj x).base.R) n ≫ e) ≫
+        (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom (chosenBase_eq B S hS p x.obj).symm) := by
+    calc _ = ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom ((G.obj x).level_eq n).symm) ≫
+          (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map (r x n)) ≫
+          (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom (chosenBase_eq B S hS p x.obj))) ≫
+          (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom (chosenBase_eq B S hS p x.obj).symm) := by
           simp only [Category.assoc, ← CategoryTheory.Functor.map_comp, eqToHom_trans,
             eqToHom_refl, Category.comp_id]
       _ = _ := by
@@ -163,8 +164,8 @@ variable {B S hS}
 formal object, over a complete local base `R` whose spectrum lies in the site, of a category
 fibred in groupoids with a classifying invariant `cl`. If no element of `P(Spec R)` restricts to
 the invariants of all levels of `ξ`, then `ξ` is not effective in the sense of Stacks 07X7. -/
-theorem not_isEffective_of_classes (hp : p.IsFiberedInGroupoids)
-    {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
+theorem not_isEffective_of_classes (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    {P : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
     (hcl : IsClassifyingInvariant P cl) (ξ : FormalObject B S hS p)
     (hξ : B.Contains (Spec (.of ξ.base.R)))
     (hnot : ∀ y : P.obj (op (baseOver B S hS ξ.base hξ)), ∃ n,
@@ -187,23 +188,23 @@ theorem not_isEffective_of_classes (hp : p.IsFiberedInGroupoids)
 
 /-- The level of the formal object attached to a compatible system: an object over the `n`-th
 thickening with the prescribed invariant. -/
-def levelOfCompatible (hp : p.IsFiberedInGroupoids)
-    {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
+def levelOfCompatible (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    {P : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
     (hcl : IsClassifyingInvariant P cl) (A : FormalBase S)
     (contains : ∀ n, B.Contains (A.truncation n))
     (s : ∀ n, P.obj (op (truncationOver B S hS A contains n))) (n : ℕ) : F :=
   (hcl.surjective_strict hp _ (s n)).choose
 
-theorem levelOfCompatible_eq (hp : p.IsFiberedInGroupoids)
-    {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
+theorem levelOfCompatible_eq (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    {P : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
     (hcl : IsClassifyingInvariant P cl) (A : FormalBase S)
     (contains : ∀ n, B.Contains (A.truncation n))
     (s : ∀ n, P.obj (op (truncationOver B S hS A contains n))) (n : ℕ) :
     p.obj (levelOfCompatible hp hcl A contains s n) = truncationOver B S hS A contains n :=
   (hcl.surjective_strict hp _ (s n)).choose_spec.choose
 
-theorem cl_levelOfCompatible (hp : p.IsFiberedInGroupoids)
-    {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
+theorem cl_levelOfCompatible (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    {P : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
     (hcl : IsClassifyingInvariant P cl) (A : FormalBase S)
     (contains : ∀ n, B.Contains (A.truncation n))
     (s : ∀ n, P.obj (op (truncationOver B S hS A contains n))) (n : ℕ) :
@@ -213,8 +214,8 @@ theorem cl_levelOfCompatible (hp : p.IsFiberedInGroupoids)
 
 /-- For a compatible system, the next level restricted to the `n`-th thickening receives a
 morphism from the `n`-th level lying over the transition of the thickenings. -/
-theorem exists_transitionOfCompatible (hp : p.IsFiberedInGroupoids)
-    {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
+theorem exists_transitionOfCompatible (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    {P : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
     (hcl : IsClassifyingInvariant P cl) (A : FormalBase S)
     (contains : ∀ n, B.Contains (A.truncation n))
     (s : ∀ n, P.obj (op (truncationOver B S hS A contains n)))
@@ -243,8 +244,8 @@ theorem exists_transitionOfCompatible (hp : p.IsFiberedInGroupoids)
 
 /-- The formal object attached to a compatible system of elements of `P` on the thickenings of
 a complete local base: its levels have the prescribed invariants. -/
-def formalObjectOfCompatible (hp : p.IsFiberedInGroupoids)
-    {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
+def formalObjectOfCompatible (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    {P : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
     (hcl : IsClassifyingInvariant P cl) (A : FormalBase S)
     (contains : ∀ n, B.Contains (A.truncation n))
     (s : ∀ n, P.obj (op (truncationOver B S hS A contains n)))
@@ -262,8 +263,8 @@ effective.** For a category fibred in groupoids with a classifying invariant wit
 and a compatible system `s` of elements of `P` on the thickenings of a complete local base `R`
 whose spectrum lies in the site, if no element of `P(Spec R)` restricts to `s`, then there is a
 formal object over `R` which is not effective in the sense of Stacks 07X7. -/
-theorem exists_not_isEffective_of_compatible (hp : p.IsFiberedInGroupoids)
-    {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
+theorem exists_not_isEffective_of_compatible (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    {P : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
     (hcl : IsClassifyingInvariant P cl) (A : FormalBase S) (hA : B.Contains (Spec (.of A.R)))
     (contains : ∀ n, B.Contains (A.truncation n))
     (s : ∀ n, P.obj (op (truncationOver B S hS A contains n)))
@@ -292,8 +293,8 @@ is not isomorphic to the system of restrictions of an object `x` over `Spec R`: 
 object `x` with morphisms `ξₙ ⟶ x` lying over the closed immersions `Spec R/𝔪ⁿ⁺¹ ⟶ Spec R`. In a
 category fibred in groupoids such morphisms are exactly the identifications of `ξₙ` with the
 restrictions of `x`. -/
-theorem exists_not_restriction_of_compatible (hp : p.IsFiberedInGroupoids)
-    {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
+theorem exists_not_restriction_of_compatible (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    {P : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl : ∀ z : F, P.obj (op (p.obj z))}
     (hcl : IsClassifyingInvariant P cl) (A : FormalBase S) (hA : B.Contains (Spec (.of A.R)))
     (contains : ∀ n, B.Contains (A.truncation n))
     (s : ∀ n, P.obj (op (truncationOver B S hS A contains n)))
@@ -330,9 +331,9 @@ theorem exists_not_restriction_of_compatible (hp : p.IsFiberedInGroupoids)
 a functor over the big fppf site (`G ⋙ q = p`) which is full and essentially surjective, for
 instance the forward functor of an equivalence over the site. A classifying invariant `cl'` of
 `q` induces a classifying invariant of `p`, the invariant of `z` being that of `G z`. -/
-theorem IsClassifyingInvariant.comp {F' : Type*} [Category F'] {q : F' ⥤ BigFppfOver B S hS}
+theorem IsClassifyingInvariant.comp {F' : Type*} [Category F'] {q : F' ⥤ AlgebraicGeometry.BigFppfOver B S hS}
     (G : F ⥤ F') (hG : G ⋙ q = p) [G.Full] [G.EssSurj]
-    {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl' : ∀ z : F', P.obj (op (q.obj z))}
+    {P : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type t} {cl' : ∀ z : F', P.obj (op (q.obj z))}
     (hcl' : IsClassifyingInvariant P cl') :
     IsClassifyingInvariant (p := p) P
       (fun z ↦ P.map (eqToHom (Functor.congr_obj hG z).symm).op (cl' (G.obj z))) where
@@ -366,3 +367,4 @@ theorem IsClassifyingInvariant.comp {F' : Type*} [Category F'] {q : F' ⥤ BigFp
     simp [e']
 
 end Deformation.Artin
+end Stacks

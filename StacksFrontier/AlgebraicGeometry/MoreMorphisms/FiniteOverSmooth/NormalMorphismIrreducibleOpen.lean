@@ -42,44 +42,46 @@ two remaining comparisons move the open and the two pullbacks into place.
 * [Stacks Project, Tag 06DG](https://stacks.math.columbia.edu/tag/06DG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The base change along a `K`-point of the source of an elementary étale neighbourhood of an
 open in a normal family is normal. -/
-private theorem isNormal_pullback_of_isNormal_hom {Y S : Scheme.{u}} (h : Y ⟶ S)
+private theorem isNormal_pullback_of_isNormal_hom {Y S : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S)
     (hnormal : Scheme.Hom.IsNormal h) (s : S) (U : EtaleNeighborhood S s)
     (V : (pullback h U.toBase).Opens) (K : Type u) [Field K]
-    (q : Spec (.of K) ⟶ U.scheme) :
-    IsNormal (pullback (V.ι ≫ pullback.snd h U.toBase) q : Scheme.{u}) := by
+    (q : AlgebraicGeometry.Spec (.of K) ⟶ U.scheme) :
+    IsNormal (pullback (V.ι ≫ pullback.snd h U.toBase) q : AlgebraicGeometry.Scheme.{u}) := by
   obtain ⟨⟨s₀, φ⟩, hqS⟩ :=
-    (Scheme.SpecToEquivOfField K S).symm.surjective (q ≫ U.toBase)
-  have hqS' : Spec.map φ ≫ S.fromSpecResidueField s₀ = q ≫ U.toBase := by
-    simpa [Scheme.SpecToEquivOfField] using hqS
-  have hKnormal : IsNormal (Spec (.of K)) := isNormal_spec_of_isIntegrallyClosed K
+    (AlgebraicGeometry.Scheme.SpecToEquivOfField K S).symm.surjective (q ≫ U.toBase)
+  have hqS' : AlgebraicGeometry.Spec.map φ ≫ S.fromSpecResidueField s₀ = q ≫ U.toBase := by
+    simpa [AlgebraicGeometry.Scheme.SpecToEquivOfField] using hqS
+  have hKnormal : IsNormal (AlgebraicGeometry.Spec (.of K)) := isNormal_spec_of_isIntegrallyClosed K
   have hfibre : IsNormal
-      (pullback (h.fiberToSpecResidueField s₀) (Spec.map φ) : Scheme.{u}) :=
-    isNormal_pullback_of_isGeometricallyNormal (h.fiberToSpecResidueField s₀) (Spec.map φ)
+      (pullback (h.fiberToSpecResidueField s₀) (AlgebraicGeometry.Spec.map φ) : AlgebraicGeometry.Scheme.{u}) :=
+    isNormal_pullback_of_isGeometricallyNormal (h.fiberToSpecResidueField s₀) (AlgebraicGeometry.Spec.map φ)
       (hnormal.isGeometricallyNormal_fiber s₀)
-  have hbase : IsNormal (pullback (pullback.snd h U.toBase) q : Scheme.{u}) := by
-    have e₁ := pullbackLeftPullbackSndIso h (S.fromSpecResidueField s₀) (Spec.map φ)
-    have e₂ : pullback h (Spec.map φ ≫ S.fromSpecResidueField s₀) ≅
+  have hbase : IsNormal (pullback (pullback.snd h U.toBase) q : AlgebraicGeometry.Scheme.{u}) := by
+    have e₁ := pullbackLeftPullbackSndIso h (S.fromSpecResidueField s₀) (AlgebraicGeometry.Spec.map φ)
+    have e₂ : pullback h (AlgebraicGeometry.Spec.map φ ≫ S.fromSpecResidueField s₀) ≅
         pullback h (q ≫ U.toBase) :=
-      pullback.congrHom (f₁ := h) (f₂ := h) (g₁ := Spec.map φ ≫ S.fromSpecResidueField s₀)
+      pullback.congrHom (f₁ := h) (f₂ := h) (g₁ := AlgebraicGeometry.Spec.map φ ≫ S.fromSpecResidueField s₀)
         (g₂ := q ≫ U.toBase) rfl hqS'
     have e₃ := pullbackLeftPullbackSndIso h U.toBase q
     have : IsNormal
-        (pullback (pullback.snd h (S.fromSpecResidueField s₀)) (Spec.map φ) : Scheme.{u}) :=
+        (pullback (pullback.snd h (S.fromSpecResidueField s₀)) (AlgebraicGeometry.Spec.map φ) : AlgebraicGeometry.Scheme.{u}) :=
       hfibre
     exact isNormal_of_iso (e₃ ≪≫ e₂.symm ≪≫ e₁.symm)
   have e₄ := pullbackRightPullbackFstIso (pullback.snd h U.toBase) q V.ι
-  have : IsNormal (pullback V.ι (pullback.fst (pullback.snd h U.toBase) q) : Scheme.{u}) := by
-    have : IsOpenImmersion
+  have : IsNormal (pullback V.ι (pullback.fst (pullback.snd h U.toBase) q) : AlgebraicGeometry.Scheme.{u}) := by
+    have : AlgebraicGeometry.IsOpenImmersion
         (pullback.snd V.ι (pullback.fst (pullback.snd h U.toBase) q)) :=
       MorphismProperty.pullback_snd V.ι _ inferInstance
     exact isNormal_of_isOpenImmersion
@@ -91,50 +93,51 @@ fibre of a normal, finitely presented morphism spreads, after an affine elementa
 change, to a quasi-compact open with geometrically integral fibres. -/
 theorem exists_elementaryEtaleNeighborhood_open_geometricallyIntegral_of_statement055W
     (h055W : Statement055W.{u})
-    {Y S : Scheme.{u}} (h : Y ⟶ S) (s : S)
+    {Y S : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S) (s : S)
     (T : (h.fiber s).Opens) (hfp : FinitePresentation h)
     (hnormal : Scheme.Hom.IsNormal h)
-    [GeometricallyIrreducible (T.ι ≫ h.fiberToSpecResidueField s)] :
-    ∃ (U : EtaleNeighborhood S s) (_ : U.IsElementary) (_ : IsAffine U.scheme)
+    [AlgebraicGeometry.GeometricallyIrreducible (T.ι ≫ h.fiberToSpecResidueField s)] :
+    ∃ (U : EtaleNeighborhood S s) (_ : U.IsElementary) (_ : AlgebraicGeometry.IsAffine U.scheme)
       (V : (pullback h U.toBase).Opens),
-      QuasiCompact V.ι ∧ GeometricallyIntegral (V.ι ≫ pullback.snd h U.toBase) ∧
+      AlgebraicGeometry.QuasiCompact V.ι ∧ AlgebraicGeometry.GeometricallyIntegral (V.ι ≫ pullback.snd h U.toBase) ∧
       ∀ x : (pullback.snd h U.toBase).fiber U.point,
         ((pullback.snd h U.toBase).fiberι U.point x ∈ V) ↔
           pullback.fst h U.toBase ((pullback.snd h U.toBase).fiberι U.point x) ∈
             h.fiberι s '' (T : Set (h.fiber s)) := by
-  have : Flat h := hnormal.flat
-  have : GeometricallyReduced h := hnormal.geometricallyReduced
-  have : GeometricallyConnected (T.ι ≫ h.fiberToSpecResidueField s) := by
+  have : AlgebraicGeometry.Flat h := hnormal.flat
+  have : AlgebraicGeometry.GeometricallyReduced h := hnormal.geometricallyReduced
+  have : AlgebraicGeometry.GeometricallyConnected (T.ι ≫ h.fiberToSpecResidueField s) := by
     refine ⟨fun K hK y Z fst snd hpull ↦ ?_⟩
     have : IrreducibleSpace Z :=
-      GeometricallyIrreducible.geometrically_irreducibleSpace (K := K) y fst snd hpull
+      AlgebraicGeometry.GeometricallyIrreducible.geometrically_irreducibleSpace (K := K) y fst snd hpull
     infer_instance
   obtain ⟨U, hU, hUa, V, hVqc, hVconn, hVfiber⟩ := h055W h s T hfp
-  have : LocallyOfFinitePresentation h := hfp.locallyOfFinitePresentation
-  have : QuasiCompact h := hfp.quasiCompact
-  have : LocallyOfFiniteType (V.ι ≫ pullback.snd h U.toBase) := by infer_instance
-  have : QuasiCompact (V.ι ≫ pullback.snd h U.toBase) := by infer_instance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation h := hfp.locallyOfFinitePresentation
+  have : AlgebraicGeometry.QuasiCompact h := hfp.quasiCompact
+  have : AlgebraicGeometry.LocallyOfFiniteType (V.ι ≫ pullback.snd h U.toBase) := by infer_instance
+  have : AlgebraicGeometry.QuasiCompact (V.ι ≫ pullback.snd h U.toBase) := by infer_instance
   refine ⟨U, hU, hUa, V, hVqc, ?_, hVfiber⟩
-  rw [GeometricallyIntegral.eq_geometrically]
+  rw [AlgebraicGeometry.GeometricallyIntegral.eq_geometrically]
   intro K hK q Z fst snd hpull
   set fV := V.ι ≫ pullback.snd h U.toBase with hfV
-  have : IsLocallyNoetherian (pullback fV q : Scheme.{u}) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.snd fV q)
-  have : CompactSpace (pullback fV q : Scheme.{u}) :=
-    (quasiCompact_iff_compactSpace (pullback.snd fV q)).mp inferInstance
-  have : IsNoetherian (pullback fV q : Scheme.{u}) := ⟨⟩
-  have hnormalQ : IsNormal (pullback fV q : Scheme.{u}) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (pullback fV q : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd fV q)
+  have : CompactSpace (pullback fV q : AlgebraicGeometry.Scheme.{u}) :=
+    (AlgebraicGeometry.quasiCompact_iff_compactSpace (pullback.snd fV q)).mp inferInstance
+  have : AlgebraicGeometry.IsNoetherian (pullback fV q : AlgebraicGeometry.Scheme.{u}) := ⟨⟩
+  have hnormalQ : IsNormal (pullback fV q : AlgebraicGeometry.Scheme.{u}) :=
     isNormal_pullback_of_isNormal_hom h hnormal s U V K q
-  have : ConnectedSpace (pullback fV q : Scheme.{u}) :=
+  have : ConnectedSpace (pullback fV q : AlgebraicGeometry.Scheme.{u}) :=
     hVconn.geometrically_connectedSpace (K := K) q (pullback.fst fV q) (pullback.snd fV q)
       (IsPullback.of_hasPullback fV q)
-  have : IrreducibleSpace (pullback fV q : Scheme.{u}) :=
+  have : IrreducibleSpace (pullback fV q : AlgebraicGeometry.Scheme.{u}) :=
     irreducibleSpace_of_isNormal_of_connectedSpace _ hnormalQ
-  have : IsReduced (pullback fV q : Scheme.{u}) := isReduced_of_isNormal _
-  rw [isIntegral_iff_irreducibleSpace_and_isReduced]
-  exact ⟨(Scheme.homeoOfIso hpull.isoPullback).irreducibleSpace_iff.mpr inferInstance,
-    isReduced_of_isOpenImmersion hpull.isoPullback.hom⟩
+  have : AlgebraicGeometry.IsReduced (pullback fV q : AlgebraicGeometry.Scheme.{u}) := isReduced_of_isNormal _
+  rw [AlgebraicGeometry.isIntegral_iff_irreducibleSpace_and_isReduced]
+  exact ⟨(AlgebraicGeometry.Scheme.homeoOfIso hpull.isoPullback).irreducibleSpace_iff.mpr inferInstance,
+    AlgebraicGeometry.isReduced_of_isOpenImmersion hpull.isoPullback.hom⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

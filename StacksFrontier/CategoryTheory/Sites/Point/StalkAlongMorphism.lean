@@ -23,6 +23,7 @@ Stacks 05V1 itself, for an arbitrary morphism of sites in the sense of 00X1, is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.GrothendieckTopology CategoryTheory.Limits
 
 universe w v u₁ u₂
@@ -61,3 +62,4 @@ theorem point_morphism_sites
     [HasColimitsOfSize.{w, w} A] :
     Nonempty ((q.comap u hu).sheafFiber (A := A) ≅ u.sheafPullback A J K ⋙ q.sheafFiber) :=
   ⟨point_morphism_sites_iso u hu q A⟩
+end Stacks

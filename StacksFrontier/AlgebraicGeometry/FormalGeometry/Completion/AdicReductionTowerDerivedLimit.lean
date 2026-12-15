@@ -70,7 +70,7 @@ attribute [local instance]
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-  AlgebraicGeometry AlgebraicGeometry.RingedSite
+  AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedSite
 
 universe u
 
@@ -100,7 +100,7 @@ theorem isDerivedLimit_adicReductionTower_derivedCompletion
     (K : DerivedCategory (_root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (Stacks.SheafOfModules.opensRingedSite Y.sheaf).O)))) :
-    IsDerivedLimit
+    CategoryTheory.Pretriangulated.IsDerivedLimit
       (adicReductionTower (Stacks.SheafOfModules.opensRingedSite Y.sheaf)
         (idealSheafSiteSubmodule 𝓘) K)
       ((derivedCompletion (Stacks.SheafOfModules.opensRingedSite Y.sheaf)
@@ -113,7 +113,7 @@ theorem isDerivedLimit_adicReductionTower_derivedCompletion
   obtain ⟨Kt, hKt, ⟨e⟩⟩ := Stacks.SheafOfModules.Tensor.exists_kFlat_representative X K
   have hpres := fun V : Y.affineOpens ↦
     exists_isDerivedLimitWithProjections_map_kInjectiveAdicMilnorObj X I Kt hKt V.val
-  have hL' : ∀ V : Y.affineOpens, IsDerivedComplete (X.over V.val) (overIdeal I V.val)
+  have hL' : ∀ V : Y.affineOpens, AlgebraicGeometry.RingedSite.IsDerivedComplete (X.over V.val) (overIdeal I V.val)
       ((_root_.SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         V.val).mapDerivedCategory.obj (kInjectiveAdicMilnorObj X I Kt)) := fun V ↦ by
     obtain ⟨π', hπ', -⟩ := hpres V
@@ -123,11 +123,11 @@ theorem isDerivedLimit_adicReductionTower_derivedCompletion
     (coversTop_affineOpens (X := Y)) hL' fun V ↦ ?_
   obtain ⟨r, g, hgen⟩ := Stacks.KoszulProZero.exists_eq_generatedIdealSheaf_overIdeal_affine Y 𝓘 V
   obtain ⟨π', hπ', hu⟩ := hpres V
-  have hco : _root_.SheafOfModules.IsCoherent
+  have hco : Root.SheafOfModules.IsCoherent
       (show Y.Modules from
         _root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit Y
-  have : (ObjectProperty.ι (IsDerivedComplete (X.over V.val) (overIdeal I V.val))).IsRightAdjoint :=
+  have : (ObjectProperty.ι (AlgebraicGeometry.RingedSite.IsDerivedComplete (X.over V.val) (overIdeal I V.val))).IsRightAdjoint :=
     isRightAdjoint_ι_isDerivedComplete_overIdeal X I V.val
   exact isIso_pinnedAdicComparison_of_exists_factor (X.over V.val)
     (fun i ↦ globalSectionOfSection X V.val (g i))

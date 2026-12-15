@@ -77,15 +77,17 @@ underlying category fibred in groupoids is the canonical one and carries no choi
 * [Stacks Project, Tag 050Q](https://stacks.math.columbia.edu/tag/050Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The relative inertia `I_{𝒳/𝒴}` of a 1-morphism of algebraic stacks over `S`, as an object
 of the 2-category of algebraic stacks (Stacks 03YP): the canonical
@@ -103,7 +105,7 @@ algebraic stacks are those of the ambient 2-category of categories over the site
 def relativeInertiaProjection {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) :
     relativeInertiaStack B S hS f ⟶ 𝒳 :=
   Bicategory.InducedBicategory.mkHom
-    (Bicategory.InducedBicategory.mkHom (RelativeInertia.basedProjection f.hom.hom))
+    (Bicategory.InducedBicategory.mkHom (CategoryTheory.RelativeInertia.basedProjection f.hom.hom))
 
 /-- **The left square of Stacks 06PQ.** For 1-morphisms `π : 𝒳 ⟶ 𝒴` and `f : 𝒴' ⟶ 𝒴` of
 algebraic stacks over `S`, a comparison 1-morphism from the relative inertia of the base change
@@ -132,7 +134,7 @@ structure CartesianRelativeInertiaSquare
   /-- the comparison sends a morphism to its `𝒳`-component -/
   canonical_map : ∀ {A D} (φ : A ⟶ D), HEq ((toInertia.hom.hom.toFunctor).map φ).hom φ.hom.a
   /-- the left square is a 2-fibre product of algebraic stacks -/
-  cartesian : Bicategory.IsTwoFibreProduct
+  cartesian : CategoryTheory.Bicategory.IsTwoFibreProduct
     { pt := relativeInertiaStack B S hS
         (twoFibreProductSquareAlgebraicStacks B S hS π f).snd
       fst := relativeInertiaProjection B S hS
@@ -148,10 +150,10 @@ variable {𝒳 𝒴' 𝒴 : AlgebraicStacks.{u, w} B S hS} (π : 𝒳 ⟶ 𝒴) 
 fibred in groupoids over the site, whose apex is the explicit 2-fibre product
 `I_{𝒳/𝒴} ×_𝒳 𝒳'` of Stacks 0040 and which is the model the left square of Stacks 06PQ is
 compared with. -/
-def inertiaBaseChangeModel : Bicategory.TwoCommSq
+def inertiaBaseChangeModel : CategoryTheory.Bicategory.TwoCommSq
     (relativeInertiaProjection B S hS π).hom
     (twoFibreProductSquareAlgebraicStacks B S hS π f).fst.hom :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (relativeInertiaProjection B S hS π).hom
     (twoFibreProductSquareAlgebraicStacks B S hS π f).fst.hom
 
@@ -164,9 +166,9 @@ def inertiaBaseChangeComparison :
         (twoFibreProductSquareAlgebraicStacks B S hS π f).snd).val ⟶
       (inertiaBaseChangeModel B S hS π f).pt :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := RelativeInertia.toBaseChangeFibreProduct 𝒳.val.val.p 𝒴'.val.val.p
+    { toFunctor := CategoryTheory.RelativeInertia.toBaseChangeFibreProduct 𝒳.val.val.p 𝒴'.val.val.p
         𝒴.val.val.p π.hom.hom.toFunctor f.hom.hom.toFunctor
-      w := RelativeInertia.toBaseChangeFibreProduct_comp_structureFunctor _ _ _ _ _ }
+      w := CategoryTheory.RelativeInertia.toBaseChangeFibreProduct_comp_structureFunctor _ _ _ _ _ }
 
 /-- **The left square of Stacks 06PQ is a 2-fibre product of categories fibred in groupoids,**
 in the order `(I_{𝒳/𝒴}, 𝒳')` of the cospan.
@@ -176,13 +178,13 @@ itself as a pre-morphism into it; `Θ` is an equivalence of the underlying categ
 Stacks 06PQ, the hypothesis there being that `π` is a 1-morphism over the site, which is its
 `w` field. -/
 noncomputable def isTwoFibreProduct_inertiaBaseChangePrecompose :
-    Bicategory.IsTwoFibreProduct
+    CategoryTheory.Bicategory.IsTwoFibreProduct
       ((inertiaBaseChangeModel B S hS π f).precompose
         (inertiaBaseChangeComparison B S hS π f)) :=
-  Bicategory.isTwoFibreProduct_of_isEquivalence_to
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
-    (Bicategory.TwoCommSq.PreHom.ofPrecompose _ _)
-    (RelativeInertia.toBaseChangeFibreProduct_isEquivalence π.hom.hom.w)
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+    (CategoryTheory.Bicategory.TwoCommSq.PreHom.ofPrecompose _ _)
+    (CategoryTheory.RelativeInertia.toBaseChangeFibreProduct_isEquivalence π.hom.hom.w)
 
 /-- **The canonical left square of Stacks 06PQ.** Its comparison 1-morphism is the composite of
 `AlgebraicGeometry.Stack.inertiaBaseChangeComparison` with the first projection of the model, so
@@ -201,8 +203,8 @@ noncomputable def cartesianRelativeInertiaSquare :
   canonical_obj _ := rfl
   canonical_auto _ := HEq.rfl
   canonical_map _ := HEq.rfl
-  cartesian := Bicategory.isTwoFibreProduct_of_underlying
-    (Bicategory.isTwoFibreProduct_swap
+  cartesian := CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_inertiaBaseChangePrecompose B S hS π f))
 
 /-- **Stacks 06PQ, the left square.** Both squares of the diagram of Stacks 06PQ are 2-fibre
@@ -220,3 +222,4 @@ end Construction
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

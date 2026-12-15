@@ -50,7 +50,7 @@ theorem exists_enlargement_conormalExtClass
     [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{max w u}]
     [HasDerivedCategory.{w} (SheafOfModules.{max w u} (Stacks.SheafOfModules.Tensor.ringSheaf B))]
     (G : SheafOfModules.{max w u} (Stacks.SheafOfModules.Tensor.ringSheaf B))
-    (ξ : DerivedCategory.Ext (DerivedCategory.Q.obj
+    (ξ : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj
         (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, max w u, w}
           (Opens.grothendieckTopology X) A B a))
       ((DerivedCategory.singleFunctor _ 0).obj G) 1) :

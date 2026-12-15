@@ -52,13 +52,15 @@ settled by `Subsingleton.elim` rather than by a computation.
 * [Stacks Project, Tag 03TB](https://stacks.math.columbia.edu/tag/03TB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Subobject Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Subobject Opposite
 
 universe v u
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 /-- For an epimorphism `f : X ⟶ Y` in an abelian category, the quotient of `X` by the kernel
 subobject of `f` is `Y`. -/
@@ -130,8 +132,8 @@ noncomputable def dualGrIso (X : FilteredObject A ℤᵒᵖ) (p : ℤ) :
   have h₂ : op (-(p + 1)) = op (-p - 1) := congrArg op (by omega)
   let e₁ := X.filtration.diagram.mapIso (eqToIso h₁)
   let e₂ := X.filtration.diagram.mapIso (eqToIso h₂)
-  have hs : X.filtration.step (dualSuccHom p) ≫ e₂.hom =
-      e₁.hom ≫ X.filtration.step (FilteredObject.succHom (-p - 1)) := by
+  have hs : (Filtration.step X.filtration (dualSuccHom p)) ≫ e₂.hom =
+      e₁.hom ≫ (Filtration.step X.filtration (FilteredObject.succHom (-p - 1))) := by
     change X.filtration.diagram.map (dualSuccHom p) ≫
         X.filtration.diagram.map (eqToHom h₂) =
       X.filtration.diagram.map (eqToHom h₁) ≫
@@ -150,7 +152,7 @@ noncomputable def dualHom {X Y : FilteredObject A ℤᵒᵖ} (u : Y ⟶ X) :
 
 /-- Dualizing a finite filtration reverses its top and bottom steps. -/
 theorem dualFilteredObject_finite (X : FilteredObject A ℤᵒᵖ)
-    (hX : X.filtration.IsFinite) : (dualFilteredObject A X).filtration.IsFinite := by
+    (hX : (Filtration.IsFinite X.filtration)) : (Filtration.IsFinite (dualFilteredObject A X).filtration) := by
   obtain ⟨a, ha⟩ := hX.exists_isIso_ι
   obtain ⟨b, hb⟩ := hX.exists_isZero_obj
   have hzero : X.filtration.ι.app (op b) = 0 := hb.eq_of_src _ _
@@ -211,7 +213,7 @@ lemma dualGrMapIso_hom_unop_comp (X : FilteredObject A ℤᵒᵖ) (p : ℤ) :
 expressed through the kernels of the quotient transitions. -/
 noncomputable def dualGrMapNatIso (p : ℤ) :
     dualFiniteFunctor A ⋙ FiniteFilteredObject.grP (𝒜 := Aᵒᵖ) p ≅
-      ((show ObjectProperty (FilteredObject A ℤᵒᵖ) from fun X => X.filtration.IsFinite).ι ⋙
+      ((show ObjectProperty (FilteredObject A ℤᵒᵖ) from fun X => (Filtration.IsFinite X.filtration)).ι ⋙
         FilteredObject.grMap (dualSuccHom p)).op :=
   NatIso.ofComponents (fun X => dualGrMapIso A X.unop.obj p) (by
     intro X Y f
@@ -238,7 +240,7 @@ noncomputable def dualGrNatIso (p : ℤ) :
       (FiniteFilteredObject.grP (𝒜 := A) (-p - 1)).op := by
   have h₁ : op (-p) = op ((-p - 1) + 1) := congrArg op (by omega)
   have h₂ : op (-(p + 1)) = op (-p - 1) := congrArg op (by omega)
-  let e : ((show ObjectProperty (FilteredObject A ℤᵒᵖ) from fun X => X.filtration.IsFinite).ι ⋙
+  let e : ((show ObjectProperty (FilteredObject A ℤᵒᵖ) from fun X => (Filtration.IsFinite X.filtration)).ι ⋙
       FilteredObject.grMap (dualSuccHom p)) ≅
       FiniteFilteredObject.grP (𝒜 := A) (-p - 1) :=
     NatIso.ofComponents (fun X => cokernel.mapIso _ _
@@ -270,8 +272,8 @@ theorem dualBackFiltration_antitone (Y : FilteredObject Aᵒᵖ ℤᵒᵖ) :
     Antitone (fun p => kernelSubobject (dualBackEpi A Y p)) := by
   intro p q hpq
   let f : op (-p) ⟶ op (-q) := opHomOfLE (show -q ≤ -p by omega)
-  have he : dualBackEpi A Y p = dualBackEpi A Y q ≫ (Y.filtration.step f).unop :=
-    (congrArg Quiver.Hom.unop (Y.filtration.step_comp_ι_app f)).symm
+  have he : dualBackEpi A Y p = dualBackEpi A Y q ≫ ((Filtration.step Y.filtration f)).unop :=
+    (congrArg Quiver.Hom.unop ((Filtration.step_comp_ι_app Y.filtration f))).symm
   change kernelSubobject (dualBackEpi A Y q) ≤ kernelSubobject (dualBackEpi A Y p)
   rw [he]
   exact kernelSubobject_comp_le _ _
@@ -291,7 +293,7 @@ noncomputable def dualBackFilteredObject (Y : FilteredObject Aᵒᵖ ℤᵒᵖ) 
 
 /-- The reconstructed filtration is finite when the opposite filtration is finite. -/
 theorem dualBackFilteredObject_finite (Y : FilteredObject Aᵒᵖ ℤᵒᵖ)
-    (hY : Y.filtration.IsFinite) : (dualBackFilteredObject A Y).filtration.IsFinite := by
+    (hY : (Filtration.IsFinite Y.filtration)) : (Filtration.IsFinite (dualBackFilteredObject A Y).filtration) := by
   obtain ⟨a, ha⟩ := hY.exists_isIso_ι
   obtain ⟨b, hb⟩ := hY.exists_isZero_obj
   have htop : IsIso ((dualBackFilteredObject A Y).filtration.ι.app (op (-b))) := by
@@ -321,7 +323,7 @@ noncomputable def dualBackHom {X Y : FilteredObject Aᵒᵖ ℤᵒᵖ} (f : Y �
           (X.filtration.obj (op (-p))).unop := dualBackEpi A X p
       let eY : (dualBackFilteredObject A Y).X ⟶
           (Y.filtration.obj (op (-p))).unop := dualBackEpi A Y p
-      have hsubY : (dualBackFilteredObject A Y).subobject (op p) =
+      have hsubY : (CategoryTheory.FilteredObject.subobject (dualBackFilteredObject A Y) (op p)) =
           kernelSubobject (dualBackEpi A Y p) :=
         Filtration.subobject_ofAntitone _ _ p
       rw [hsubY]
@@ -339,8 +341,8 @@ noncomputable def dualBackHom {X Y : FilteredObject Aᵒᵖ ℤᵒᵖ} (f : Y �
 
 /-- The quotient-kernel reconstruction recovers each original filtration step. -/
 theorem dualBack_dual_subobject (X : FilteredObject A ℤᵒᵖ) (p : ℤ) :
-    (dualBackFilteredObject A (dualFilteredObject A X)).subobject (op p) =
-      X.subobject (op p) := by
+    (CategoryTheory.FilteredObject.subobject (dualBackFilteredObject A (dualFilteredObject A X)) (op p)) =
+      (CategoryTheory.FilteredObject.subobject X (op p)) := by
   dsimp only [dualBackFilteredObject]
   change Subobject.mk (kernelSubobject (dualBackEpi A (dualFilteredObject A X) p)).arrow = _
   rw [Subobject.mk_arrow]
@@ -450,7 +452,7 @@ noncomputable def dualFiniteEquivalence :
       rfl }
   let η : 𝟭 (FiniteFilteredObject A)ᵒᵖ ≅ F ⋙ G := NatIso.ofComponents
     (fun X => (ObjectProperty.isoMk
-      (fun Z : FilteredObject A ℤᵒᵖ => Z.filtration.IsFinite)
+      (fun Z : FilteredObject A ℤᵒᵖ => (Filtration.IsFinite Z.filtration))
       (dualBack_dual_iso A X.unop.obj)).op) (by
       intro X Y f
       apply Quiver.Hom.unop_inj
@@ -460,7 +462,7 @@ noncomputable def dualFiniteEquivalence :
       simp)
   let ε : G ⋙ F ≅ 𝟭 (FiniteFilteredObject Aᵒᵖ) := NatIso.ofComponents
     (fun Y => ObjectProperty.isoMk
-      (fun Z : FilteredObject Aᵒᵖ ℤᵒᵖ => Z.filtration.IsFinite)
+      (fun Z : FilteredObject Aᵒᵖ ℤᵒᵖ => (Filtration.IsFinite Z.filtration))
       (dual_dualBack_iso A Y.obj)) (by
       intro X Y f
       apply ObjectProperty.hom_ext
@@ -473,7 +475,7 @@ noncomputable def dualFiniteEquivalence :
 opposite category. -/
 theorem dualFinite_filteredInjective (X : FiniteFilteredObject A)
     (hX : IsFilteredProjective X) :
-    (dualFilteredObject A X.obj).IsFilteredInjective := by
+    (CategoryTheory.FilteredObject.IsFilteredInjective (dualFilteredObject A X.obj)) := by
   refine ⟨dualFilteredObject_finite A X.obj X.property, fun p => ?_⟩
   have : Projective ((FilteredObject.gr (-p - 1)).obj X.obj) := hX (-p - 1)
   exact Injective.of_iso (dualGrIso A X.obj p).symm inferInstance
@@ -481,3 +483,4 @@ theorem dualFinite_filteredInjective (X : FiniteFilteredObject A)
 end CategoryTheory.FilteredDerived
 
 end
+end Stacks

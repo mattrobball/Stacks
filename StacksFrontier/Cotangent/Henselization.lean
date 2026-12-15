@@ -84,9 +84,10 @@ every degree, and acyclicity transfers. The same lemma also reconciles the `Alge
   `StacksFrontier.Cotangent.HenselizationUnconditional`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped TensorProduct
 
 universe u v w
@@ -94,6 +95,7 @@ universe u v w
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] diagonalAlgebra
 
@@ -104,7 +106,7 @@ colimits. -/
 theorem preservesColimitsOfShape_forget₂CommRingCat (A : Type u) [CommRing A] (J : Type u)
     [SmallCategory J] [IsFiltered J] :
     PreservesColimitsOfShape J (forget₂ (CommAlgCat.{u} A) CommRingCat) := by
-  have : IsConnected J := IsFiltered.isConnected J
+  have : CategoryTheory.IsConnected J := IsFiltered.isConnected J
   change PreservesColimitsOfShape J
     ((commAlgCatEquivUnder (.of A)).functor ⋙ Under.forget (CommRingCat.of A))
   infer_instance
@@ -226,7 +228,7 @@ theorem isZero_cotangentComplexDerived_of_ind_etale (hQX : HasEtaleDiagonalTrian
   have hvan := cotangentComplex_isZero_of_filtered_colimit Afun Bfun f hstage
   have hforget : PreservesColimitsOfShape J (forget₂ (CommAlgCat.{u} R) CommRingCat) :=
     preservesColimitsOfShape_forget₂CommRingCat R J
-  have hconn : IsConnected J := IsFiltered.isConnected J
+  have hconn : CategoryTheory.IsConnected J := IsFiltered.isConnected J
   have hcA : IsColimit (Cocone.mk (CommRingCat.of R) (𝟙 Afun)) := isColimitConstCocone J _
   have hcB : IsColimit ((forget₂ (CommAlgCat.{u} R) CommRingCat).mapCocone pres.cocone) :=
     isColimitOfPreserves _ pres.isColimit
@@ -261,8 +263,9 @@ end IndEtale
 end CommAlgCat
 
 namespace IsLocalRing.IsHenselization
+open scoped _root_.IsLocalRing
 
-open CommAlgCat
+open CommAlgCat _root_.CommAlgCat
 
 /-- **[Stacks, Tag 08R2] items (7) and (8), for a given family of triangles.** Let `(R, 𝔪, κ)` be
 a local ring and let `R → Rh` be a henselization of `R` with residue field a prescribed extension
@@ -278,7 +281,7 @@ The henselization hypothesis enters through `IsLocalRing.IsHenselization.ind_eta
 henselization is a filtered colimit of étale `R`-algebras, and
 `CommAlgCat.isZero_cotangentComplexDerived_of_ind_etale` concludes. -/
 theorem isZero_cotangentComplexDerived {R : Type u} [CommRing R] [IsLocalRing R] (L : Type v)
-    [Field L] [Algebra (ResidueField R) L] {Rh : Type u} [CommRing Rh] [IsLocalRing Rh]
+    [Field L] [Algebra (_root_.IsLocalRing.ResidueField R) L] {Rh : Type u} [CommRing Rh] [IsLocalRing Rh]
     [Algebra R Rh] [IsHenselization R L Rh] (hQX : HasEtaleDiagonalTriangle.{u} R) :
     IsZero (cotangentComplexDerived.{u, u} R (CommAlgCat.of R Rh)) :=
   isZero_cotangentComplexDerived_of_ind_etale hQX (ind_etale_of_universe_le.{u, v, u} L)
@@ -286,8 +289,9 @@ theorem isZero_cotangentComplexDerived {R : Type u} [CommRing R] [IsLocalRing R]
 end IsLocalRing.IsHenselization
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
-open IsLocalRing
+open IsLocalRing _root_.IsLocalRing
 
 section Identification
 
@@ -411,3 +415,4 @@ end Identification
 end CommAlgCat
 
 end
+end Stacks

@@ -45,11 +45,13 @@ over all natural numbers; for `g = 0` the substack is empty.
 * [Stacks Project, Tag 0E71](https://stacks.math.columbia.edu/tag/0E71)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -83,3 +85,4 @@ theorem isSmoothOverIntegers_curvesSemistable_and_curvesSemistableOfGenus :
 end AlgebraicGeometry
 
 end
+end Stacks

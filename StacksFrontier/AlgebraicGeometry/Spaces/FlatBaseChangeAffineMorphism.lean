@@ -42,6 +42,7 @@ in which `f` is affine, reduced to degree zero.
 * [Stacks Project, Tag 0736](https://stacks.math.columbia.edu/tag/0736)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_pushforwardModules_smallEtaleRingedToposHom
 attribute [local instance] AlgebraicGeometry.Space.pushforwardModules_additive
@@ -51,7 +52,7 @@ attribute [local instance] AlgebraicGeometry.Space.toposModules_enoughInjectives
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules (pushforwardModules)
 
 attribute [local instance] HasDerivedCategory.standard
@@ -60,8 +61,9 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Along an affine morphism -/
 
@@ -71,10 +73,10 @@ map consumes.  Its higher direct images vanish by **Stacks 073H**, and the two s
 direct image are isomorphic by **Stacks 03LU**. -/
 theorem rightAcyclic_pushforwardModules_of_isAffineHom {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
-    (pushforwardModules (X := smallEtaleRingedTopos B S hS X)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (CategoryTheory.Functor.rightAcyclic (pushforwardModules (X := smallEtaleRingedTopos B S hS X)
       (Y := smallEtaleRingedTopos B S hS Y)
-      (smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom).rightAcyclic F := by
+      (smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom) F) := by
   have := hasInjectiveResolutions_modules B S hS X.obj X.property
   have := enoughInjectives_modules B S hS X.obj X.property
   have := modulePushforward_additive B S hS f
@@ -93,7 +95,7 @@ theorem rightAcyclic_pushforwardModules_of_isAffineHom {X Y : AlgebraicSpaces B 
   have := Functor.additive_of_iso (modulePushforwardIso B S hS f)
   exact (isZero_rightDerived_modulePushforward_of_chartwise B S hS f hrep F p
     (chartwiseIsZeroHigherDirectImage_of_isAffineHom B S hS f hf hrep F hF p hp)).of_iso
-    ((Functor.rightDerivedIsoOfNatIso (modulePushforwardIso B S hS f) p).app F)
+    ((CategoryTheory.Functor.rightDerivedIsoOfNatIso (modulePushforwardIso B S hS f) p).app F)
 
 variable {B S hS}
 
@@ -132,3 +134,4 @@ end BaseChangeDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

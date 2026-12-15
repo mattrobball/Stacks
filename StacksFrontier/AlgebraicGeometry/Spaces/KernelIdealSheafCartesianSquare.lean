@@ -62,15 +62,17 @@ postcomposition with the inclusion `U ⟶ X`.
 * [Stacks Project, Tag 04CQ](https://stacks.math.columbia.edu/tag/04CQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Invariance of the kernel ideal sheaf -/
 
@@ -192,7 +194,7 @@ commutes. -/
 theorem immersionAmbientPreimageMap_comp_immersionAmbientι :
     immersionAmbientPreimageMap B S hS i' hi' g ≫ immersionAmbientι B S hS i' hi' =
       immersionAmbientPreimageι B S hS i' hi' g ≫ g :=
-  ObjectProperty.hom_ext _ (Subfunctor.isPullback_preimage g.hom _).w
+  ObjectProperty.hom_ext _ (CategoryTheory.Subfunctor.isPullback_preimage g.hom _).w
 
 /-- The inverse image in `g⁻¹(X' ∖ ∂Z')` of the image of an immersion in `X' ∖ ∂Z'`: the closed
 subspace through which the base change of the immersion factors. -/
@@ -276,7 +278,7 @@ private theorem isPullback_immersionPreimageSubspace :
       ((immersionRangeSubspace B S hS X'.property Z'.property i'.hom hi').val.ι ≫
         (boundaryComplement B S hS X'.obj (Set.range (pointsMap B S hS Z'.obj i'.hom))).ι)
       g.hom :=
-  (Subfunctor.isPullback_preimage _ _).paste_vert (Subfunctor.isPullback_preimage g.hom _)
+  (CategoryTheory.Subfunctor.isPullback_preimage _ _).paste_vert (CategoryTheory.Subfunctor.isPullback_preimage g.hom _)
 
 variable {Z : AlgebraicSpaces B S hS} {i : Z ⟶ X} {f : Z ⟶ Z'}
 
@@ -366,8 +368,8 @@ theorem kernelIdealSheaf_obj_eq_map_of_isPullback (sq : IsPullback i f g i')
     (V : SmallEtale B S hS (immersionAmbient B S hS X'.property Z'.property i'.hom hi').obj)
     (p : W.obj.left ⟶ V.obj.left)
     (hp : yoneda.map p ≫ V.obj.hom = W.obj.hom ≫ (immersionAmbientPreimageMap B S hS i' hi' g).hom)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)] :
     (kernelIdealSheaf B S hS i).obj
         (op ((smallEtalePostcomp B S hS (immersionAmbientPreimageι B S hS i' hi' g)
           (isEtale_immersionAmbientPreimageι B S hS i' hi' g)).obj W)) =
@@ -385,3 +387,4 @@ end Immersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

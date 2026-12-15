@@ -48,6 +48,7 @@ Noetherian: it is of finite presentation over an affine scheme of finite type ov
 * [Stacks Project, Tag 04ZL](https://stacks.math.columbia.edu/tag/04ZL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
@@ -60,7 +61,7 @@ attribute [local instance] AlgebraicGeometry.Space.toposPullbackModules_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped ZeroObject
 
 universe u
@@ -79,6 +80,7 @@ theorem DerivedCategory.isLE_zero_of_isIso_homologyFunctor_map_singleFunctor {C 
       (asIso ((DerivedCategory.homologyFunctor C i).map α))
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The derived pullbacks of algebraic spaces are stated on the standard model of the derived
 category, so the statements about them here must be too. -/
@@ -87,7 +89,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   Stacks.SheafOfModules.KFlatResolution.hasTotal_ofSize
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **`H⁰(Lh^*(𝓝[0])) ⟶ h^*𝓝` is an isomorphism**: `𝓝[0]` is resolved by a complex of flat
 modules strictly bounded above by `0`, on which the comparison of Stacks 06YY is invertible, and
@@ -117,7 +119,7 @@ theorem isIso_homology_singleComparison_toposPullbackData {X X' : AlgebraicSpace
   obtain ⟨G, p, -, hp, hGflat, hGLE⟩ := (CochainComplex.exists_quasiIso_prop Pflat hcover 0).1
     ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj N)
   have := hGLE
-  exact PullbackData.isIso_homology_singleComparison_of_resolution _ _ _ h N G hGLE p hp
+  exact CategoryTheory.PullbackData.isIso_homology_singleComparison_of_resolution _ _ _ h N G hGLE p hp
     (isIso_smallEtaleDerivedModulePullbackComparison_app_of_isKFlat h _
       (isKFlat_of_isStrictlyLE G 0 hGflat))
 
@@ -145,7 +147,7 @@ theorem isIso_homologyHomFun_singleComparison_of_approximation {X X' : Algebraic
 section DegreeZero
 
 variable {I : Type*} [Category* I] {π : I ⥤ AlgebraicSpaces B S hS} {X : AlgebraicSpaces B S hS}
-  (κ : PullbackData.ConeTo π X) {E : toposDerived B S hS X} {F : toposModules B S hS X}
+  (κ : CategoryTheory.PullbackData.ConeTo π X) {E : toposDerived B S hS X} {F : toposModules B S hS X}
   (α : E ⟶ (DerivedCategory.singleFunctor (toposModules B S hS X) 0).obj F)
   (hiso : ∀ i : ℤ, -1 < i →
     IsIso ((DerivedCategory.homologyFunctor (toposModules B S hS X) i).map α))
@@ -200,9 +202,9 @@ the form the degree-zero step of Stacks 08JY uses.**  There is a perfect `P` in 
 cohomology in positive degrees; and for every morphism `h : X' ⟶ X` of algebraic spaces, `Lh^*P`
 has no cohomology in positive degrees and `α` induces an isomorphism `H⁰(Lh^*P) ≅ h^*𝓕`. -/
 theorem exists_perfect_approximation_degreeZero_of_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (hXN : IsNoetherian B S hS hZ X.obj) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (hFt : SheafOfModules.IsFiniteTypeOnSite F) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (hFt : SheafOfModules.IsFiniteTypeOnSite F) :
     ∃ (E : toposDerived B S hS X)
       (_ : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E)
       (α : E ⟶ (DerivedCategory.singleFunctor (toposModules B S hS X) 0).obj F),
@@ -234,32 +236,32 @@ perfect `P` in `D(𝒪_X)` with `α : P ⟶ 𝓕[0]` inducing isomorphisms on `H
 surjection on `H⁻¹`, such that `P` and every `Lh^*P` have no cohomology in positive degrees and
 `α` induces isomorphisms `H⁰(Lh^*P) ≅ h^*𝓕`. -/
 theorem exists_perfect_approximation_degreeZero_of_stage
-    (T₀ : BigAffineFppf B (⊤_ Scheme.{u}) B.contains_terminal)
-    (hT₀ : LocallyOfFiniteType (terminal.from ((BigAffineFppf.toScheme _ _ _).obj T₀)))
-    (v : HomSituation B (⊤_ Scheme.{u}) B.contains_terminal)
-    (hv : v.base = (schemeSpaceFunctor B (⊤_ Scheme.{u}) B.contains_terminal).obj
+    (T₀ : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
+    (hT₀ : AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigAffineFppf.toScheme _ _ _).obj T₀)))
+    (v : HomSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
+    (hv : v.base = (schemeSpaceFunctor B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal).obj
       ((BigAffineFppf.inclusion _ _ _).obj T₀))
-    (hfp : IsFinitePresentation B (⊤_ Scheme.{u}) B.contains_terminal v.f.hom)
-    (hF : v.F.IsFinitePresentationOnSite) :
-    IsNoetherian B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal v.X.obj ∧
-    ∃ (E : toposDerived B (⊤_ Scheme.{u}) B.contains_terminal v.X)
-      (_ : (smallEtaleRingedSite B (⊤_ Scheme.{u}) B.contains_terminal v.X.obj
+    (hfp : IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal v.f.hom)
+    (hF : (SheafOfModules.IsFinitePresentationOnSite v.F)) :
+    IsNoetherian B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal v.X.obj ∧
+    ∃ (E : toposDerived B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal v.X)
+      (_ : (smallEtaleRingedSite B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal v.X.obj
           v.X.property).IsPerfect E)
       (α : E ⟶ (DerivedCategory.singleFunctor
-        (toposModules B (⊤_ Scheme.{u}) B.contains_terminal v.X) 0).obj v.F),
+        (toposModules B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal v.X) 0).obj v.F),
       (∀ i : ℤ, -1 < i →
         IsIso ((DerivedCategory.homologyFunctor
-          (toposModules B (⊤_ Scheme.{u}) B.contains_terminal v.X) i).map α)) ∧
+          (toposModules B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal v.X) i).map α)) ∧
       Epi ((DerivedCategory.homologyFunctor
-        (toposModules B (⊤_ Scheme.{u}) B.contains_terminal v.X) (-1)).map α) ∧
+        (toposModules B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal v.X) (-1)).map α) ∧
       E.IsLE 0 ∧
-      ∀ {X' : AlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal} (h : X' ⟶ v.X),
-        ((smallEtaleDerivedModulePullback B (⊤_ Scheme.{u}) B.contains_terminal h).obj E).IsLE 0 ∧
+      ∀ {X' : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal} (h : X' ⟶ v.X),
+        ((smallEtaleDerivedModulePullback B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal h).obj E).IsLE 0 ∧
         IsIso (Stacks.Sites.FibredCategory.homologyHomFun _ _
-          ((smallEtaleDerivedModulePullback B (⊤_ Scheme.{u}) B.contains_terminal h).map α ≫
-            (toposPullbackData B (⊤_ Scheme.{u}) B.contains_terminal).singleComparison
-              (fun f => smallEtaleDerivedModulePullback B (⊤_ Scheme.{u}) B.contains_terminal f)
-              (fun f => smallEtaleDerivedModulePullbackComparison B (⊤_ Scheme.{u})
+          ((smallEtaleDerivedModulePullback B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal h).map α ≫
+            (toposPullbackData B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal).singleComparison
+              (fun f => smallEtaleDerivedModulePullback B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal f)
+              (fun f => smallEtaleDerivedModulePullbackComparison B (⊤_ AlgebraicGeometry.Scheme.{u})
                 B.contains_terminal f) h v.F)) := by
   have hbase : IsNoetherian B _ _ B.contains_terminal v.base.obj := by
     rw [hv]
@@ -277,3 +279,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -287,11 +287,11 @@ is `R`.
 The source states the two parts for finitely many `f₁, …, f_n`; they are the two conjuncts
 here, and an arbitrary spanning set is the same hypothesis. -/
 @[stacks 032V]
-public theorem isUniversallyJapaneseRing_and_isNagataRing_of_localizationSpan {R : Type u}
+public theorem _root_.Stacks.isUniversallyJapaneseRing_and_isNagataRing_of_localizationSpan {R : Type u}
     [CommRing R] (t : Set R) (ht : Ideal.span t = ⊤) (Rₚ : ∀ _ : t, Type u)
     [∀ g, CommRing (Rₚ g)] [∀ g, Algebra R (Rₚ g)] [∀ g, IsLocalization.Away g.val (Rₚ g)] :
-    ((∀ g, IsUniversallyJapaneseRing (Rₚ g)) → IsUniversallyJapaneseRing R) ∧
-      ((∀ g, IsNagataRing (Rₚ g)) → IsNagataRing R) :=
+    ((∀ g, Stacks.IsUniversallyJapaneseRing (Rₚ g)) → Stacks.IsUniversallyJapaneseRing R) ∧
+      ((∀ g, Stacks.IsNagataRing (Rₚ g)) → Stacks.IsNagataRing R) :=
   Stacks.Nagata.PrincipalOpenDescent.solution t ht Rₚ
 
 end
@@ -332,8 +332,8 @@ open scoped TensorProduct
 
 /-- A field is N-2: a finite extension of its fraction field is finite-dimensional over it, so
 the integral closure is the whole extension. -/
-private theorem isJapaneseRing_of_isField (F : Type u) [CommRing F] [IsDomain F]
-    (hF : IsField F) : IsJapaneseRing F := by
+private theorem _root_.Stacks.isJapaneseRing_of_isField (F : Type u) [CommRing F] [IsDomain F]
+    (hF : IsField F) : Stacks.IsJapaneseRing F := by
   refine { finite := fun E _ _ _ _ _ => ?_ }
   have : Module.Finite F (FractionRing F) :=
     Module.Finite.equiv (IsLocalization.atUnits F (nonZeroDivisors F) fun x hx =>
@@ -345,14 +345,14 @@ private theorem isJapaneseRing_of_isField (F : Type u) [CommRing F] [IsDomain F]
 
 /-- An N-2 discrete valuation ring is a Nagata ring: its only primes are `⊥`, whose quotient is
 the ring itself, and the maximal ideal, whose quotient is a field. -/
-private theorem isNagataRing_of_isJapaneseRing (A : Type u) [CommRing A] [IsDomain A]
-    [IsDiscreteValuationRing A] (hA : IsJapaneseRing A) : IsNagataRing A := by
+private theorem _root_.Stacks.isNagataRing_of_isJapaneseRing (A : Type u) [CommRing A] [IsDomain A]
+    [IsDiscreteValuationRing A] (hA : Stacks.IsJapaneseRing A) : Stacks.IsNagataRing A := by
   refine ⟨inferInstance, fun p hp => ?_⟩
   by_cases hp0 : p = ⊥
   · subst p
-    exact IsJapaneseRing.of_ringEquiv (RingEquiv.quotientBot A).symm hA
+    exact Stacks.IsJapaneseRing.of_ringEquiv (RingEquiv.quotientBot A).symm hA
   · have : p.IsMaximal := IsPrime.to_maximal_ideal hp0
-    exact isJapaneseRing_of_isField _
+    exact Stacks.isJapaneseRing_of_isField _
       ((Ideal.Quotient.maximal_ideal_iff_isField_quotient p).mp inferInstance)
 
 open Stacks.GeometricallyReduced.Separability in
@@ -361,13 +361,13 @@ open Stacks.GeometricallyReduced.Separability in
 a field because `L/K` is separable and `K₁/K` purely inseparable; the integral closure of `B` in
 it is finite because `B` is N-2, and `B ⊗[A] integralClosure A K₁` embeds into that finite
 `B`-module, so faithful flatness of `A → B` descends the finiteness to `A`. -/
-private theorem finite_integralClosure_of_separable_fraction_extension
+private theorem _root_.Stacks.finite_integralClosure_of_separable_fraction_extension
     (A B K L : Type u) [CommRing A] [IsDomain A] [CommRing B] [IsDomain B]
     [IsDiscreteValuationRing A] [IsDiscreteValuationRing B] [Algebra A B]
-    [IsDiscreteValuationRing.IsExtension A B] [Field K] [Field L] [Algebra A K]
+    [Stacks.IsDiscreteValuationRing.IsExtension A B] [Field K] [Field L] [Algebra A K]
     [IsFractionRing A K] [Algebra B L] [IsFractionRing B L] [Algebra A L] [Algebra K L]
     [IsScalarTower A B L] [IsScalarTower A K L]
-    (hB : IsJapaneseRing B) (hsep : Algebra.IsTranscendentalSeparable K L)
+    (hB : Stacks.IsJapaneseRing B) (hsep : Algebra.IsTranscendentalSeparable K L)
     (K₁ : Type u) [Field K₁] [Algebra A K₁] [Algebra K K₁] [IsScalarTower A K K₁]
     [FiniteDimensional K K₁] [IsPurelyInseparable K K₁] :
     Module.Finite A (integralClosure A K₁) := by
@@ -380,7 +380,7 @@ private theorem finite_integralClosure_of_separable_fraction_extension
     Algebra.TensorProduct.lift (Algebra.ofId B L) (IsScalarTower.toAlgHom A K L)
       fun _ _ => Commute.all _ _
   have hψ₀ : Function.Injective ψ₀ :=
-    injective_of_isLocalization_of_injective
+    Stacks.injective_of_isLocalization_of_injective
       (M := Algebra.algebraMapSubmonoid B (nonZeroDivisors A)) ψ₀.toRingHom
       ψ₀.commutes (IsLocalization.injective L le_rfl)
   let φ : K ⊗[A] B →ₐ[K] L :=
@@ -444,7 +444,7 @@ private theorem finite_integralClosure_of_separable_fraction_extension
   have hTfin : Module.Finite B (integralClosure B T) := by
     have : Module.Finite L T :=
       Module.Finite.equiv (Algebra.TensorProduct.commRight K L K₁).toLinearEquiv
-    exact module_finite_integralClosure_of_isJapaneseRing hB L T
+    exact Stacks.module_finite_integralClosure_of_isJapaneseRing hB L T
   let θ : B ⊗[A] A₁ →ₗ[B] integralClosure B T :=
     { toFun := fun z => ⟨θ₀ (ν z), hmem z⟩
       map_add' := fun x y => Subtype.ext (by simp)
@@ -459,17 +459,17 @@ namespace IsNagataRing
 extension of their fraction fields. If `B` is Nagata and `L/K` is separable, then `A` is
 Nagata. -/
 @[stacks 0GLS]
-theorem of_isSeparable_fractionRing
+theorem _root_.Stacks.IsNagataRing.of_isSeparable_fractionRing
     (A B K L : Type u) [CommRing A] [IsDomain A] [CommRing B] [IsDomain B]
     [IsDiscreteValuationRing A] [IsDiscreteValuationRing B] [Algebra A B]
-    [IsDiscreteValuationRing.IsExtension A B]
+    [Stacks.IsDiscreteValuationRing.IsExtension A B]
     [Field K] [Field L] [Algebra A K] [IsFractionRing A K]
     [Algebra B L] [IsFractionRing B L] [Algebra A L] [Algebra K L]
     [IsScalarTower A B L] [IsScalarTower A K L]
-    (hB : IsNagataRing B) (hsep : Algebra.IsTranscendentalSeparable K L) :
-    IsNagataRing A := by
-  apply isNagataRing_of_isJapaneseRing A
-  rw [isJapaneseRing_iff_finite_integralClosure_isPurelyInseparable]
+    (hB : Stacks.IsNagataRing B) (hsep : Algebra.IsTranscendentalSeparable K L) :
+    Stacks.IsNagataRing A := by
+  apply Stacks.isNagataRing_of_isJapaneseRing A
+  rw [Stacks.isJapaneseRing_iff_finite_integralClosure_isPurelyInseparable]
   intro K₁ _ _ _ _ _ _
   let e : FractionRing A ≃ₐ[A] K := FractionRing.algEquiv A K
   let : Algebra K K₁ :=
@@ -494,7 +494,7 @@ theorem of_isSeparable_fractionRing
     change algebraMap (FractionRing A) K₁ (e.symm (e y)) = x ^ q ^ n
     simpa using hy
   have : (⊥ : Ideal B).IsPrime := Ideal.isPrime_bot
-  exact finite_integralClosure_of_separable_fraction_extension A B K L
-    (IsJapaneseRing.of_ringEquiv (RingEquiv.quotientBot B) (hB.isJapaneseRing_quotient ⊥)) hsep K₁
+  exact Stacks.finite_integralClosure_of_separable_fraction_extension A B K L
+    (Stacks.IsJapaneseRing.of_ringEquiv (RingEquiv.quotientBot B) (hB.isJapaneseRing_quotient ⊥)) hsep K₁
 
 end IsNagataRing

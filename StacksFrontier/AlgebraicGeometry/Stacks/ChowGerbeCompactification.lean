@@ -45,15 +45,17 @@ morphism of algebraic spaces covered by a proper morphism of stacks.
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The conclusion of [Stacks, Tag 0CQ7]** for a 1-morphism `f : 𝒳 ⟶ Y` from an algebraic
 stack to an algebraic space and a subfunctor `V` of `Y`: there are algebraic spaces `Z` and `Z̄`,
@@ -120,11 +122,11 @@ theorem HasProperCompactifiableCover.of_baseChange {Y Y' : (BigFppfOver B S hS)�
       (V.preimage g)) :
     HasProperCompactifiableCover.{u, w} B S hS hY f V := by
   let Q := twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS hY' hY g) f
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     isTwoFibreProduct_twoFibreProductSquare B S hS _ f
   have ha : IsProper B S hS Q.snd :=
     isProper_baseChange B S hS (algebraicSpaceStackMap.{u, w} B S hS hY' hY g) f Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQ)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ)
       ((isProper_algebraicSpaceStackMap_iff.{u, w} B S hS hY' hY g).2 hg)
   refine of_proper B S hS hY hY' f Q.fst g hg Q.snd ha Q.iso.symm V (V.preimage g) ?_ h
   rintro v ⟨w, rfl⟩
@@ -161,3 +163,4 @@ theorem HasProperCompactifiableCover.of_section {Y : (BigFppfOver B S hS)ᵒᵖ 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

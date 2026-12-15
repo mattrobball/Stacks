@@ -34,45 +34,47 @@ part (1)).
   structural acyclicity of special fibres is stable under composition.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- A morphism `φ : A ⟶ B` is *structurally acyclic* if `𝒪_B ⟶ φ_*𝒪_A` is an isomorphism and the
 higher direct images `Rⁱφ_*𝒪_A`, `i > 0`, vanish. -/
-abbrev IsStructurallyAcyclic {A B : Scheme.{u}} (φ : A ⟶ B) : Prop :=
+abbrev IsStructurallyAcyclic {A B : AlgebraicGeometry.Scheme.{u}} (φ : A ⟶ B) : Prop :=
   IsIso (SheafOfModules.unitToPushforwardObjUnit φ.toRingCatSheafHom) ∧
-    ∀ i : ℕ, 0 < i → IsZero (((Scheme.Modules.pushforward φ).rightDerived i).obj
+    ∀ i : ℕ, 0 < i → IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward φ).rightDerived i).obj
       (SheafOfModules.unit A.ringCatSheaf))
 
-variable {X Y Z : Scheme.{u}}
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Structural acyclicity is stable under composition**: `𝒪_Z = (ψ ∘ φ)_*𝒪_X` by composing the
 two isomorphisms, and `Rⁿ(ψ ∘ φ)_*𝒪_X ≅ Rⁿψ_*𝒪_Y` by Leray, since `Rφ_*𝒪_X = 𝒪_Y`. -/
-theorem IsStructurallyAcyclic.comp {φ : X ⟶ Y} {ψ : Y ⟶ Z} [QuasiCompact φ] [QuasiSeparated φ]
-    [CompactSpace Y] (hφ : φ.IsStructurallyAcyclic) (hψ : ψ.IsStructurallyAcyclic) :
-    (φ ≫ ψ).IsStructurallyAcyclic :=
+theorem IsStructurallyAcyclic.comp {φ : X ⟶ Y} {ψ : Y ⟶ Z} [AlgebraicGeometry.QuasiCompact φ] [AlgebraicGeometry.QuasiSeparated φ]
+    [CompactSpace Y] (hφ : (Hom.IsStructurallyAcyclic φ)) (hψ : (Hom.IsStructurallyAcyclic ψ)) :
+    (Hom.IsStructurallyAcyclic (φ ≫ ψ)) :=
   ⟨Stacks.Curves.StableModel.isIso_unitToPushforwardObjUnit_comp φ ψ hφ.1 hψ.1, fun i hi =>
     (hψ.2 i hi).of_iso (Stacks.Curves.StableModel.rightDerivedCompUnitIso φ ψ hφ.1 hφ.2 i)⟩
 
 /-- **An isomorphism is structurally acyclic.** -/
-theorem isStructurallyAcyclic_of_isIso (φ : X ⟶ Y) [IsIso φ] : φ.IsStructurallyAcyclic :=
+theorem isStructurallyAcyclic_of_isIso (φ : X ⟶ Y) [IsIso φ] : (Hom.IsStructurallyAcyclic φ) :=
   ⟨Stacks.Models.SpecialFibreIso.isIso_unitToPushforwardUnit_of_isIso φ, fun i hi =>
     Stacks.Models.SpecialFibreIso.isZero_rightDerived_unit_of_isAffineHom φ i hi⟩
 
 /-- **Structural acyclicity from degree one** ([Stacks, Tag 0E7D] part (1)): for a proper
 morphism all of whose fibres have dimension at most one, the higher direct images of `𝒪_X` in
 degrees at least two vanish, so it suffices that `𝒪_Y = φ_*𝒪_X` and `R¹φ_*𝒪_X = 0`. -/
-theorem isStructurallyAcyclic_of_isZero_rightDerived_one (φ : X ⟶ Y) [IsProper φ]
+theorem isStructurallyAcyclic_of_isZero_rightDerived_one (φ : X ⟶ Y) [AlgebraicGeometry.IsProper φ]
     (hdim : ∀ y : Y, topologicalKrullDim (φ.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
     (h₀ : IsIso (SheafOfModules.unitToPushforwardObjUnit φ.toRingCatSheafHom))
-    (h₁ : IsZero (((Scheme.Modules.pushforward φ).rightDerived 1).obj
+    (h₁ : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward φ).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf))) :
-    φ.IsStructurallyAcyclic := by
+    (Hom.IsStructurallyAcyclic φ) := by
   refine ⟨h₀, fun i hi => ?_⟩
   rcases (show i = 1 ∨ 1 < i by omega) with rfl | h
   · exact h₁
@@ -81,9 +83,10 @@ theorem isStructurallyAcyclic_of_isZero_rightDerived_one (φ : X ⟶ Y) [IsPrope
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.ContractionUniquenessComplete
+open scoped _root_.AlgebraicGeometry
 
 variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ]
-  {X Y Z : Scheme.{u}} (fX : X ⟶ Spec (.of Λ)) (fY : Y ⟶ Spec (.of Λ)) (fZ : Z ⟶ Spec (.of Λ))
+  {X Y Z : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ AlgebraicGeometry.Spec (.of Λ)) (fY : Y ⟶ AlgebraicGeometry.Spec (.of Λ)) (fZ : Z ⟶ AlgebraicGeometry.Spec (.of Λ))
 
 /-- **The special fibre of a composite is the composite of the special fibres.** -/
 theorem specialMap_comp (c : X ⟶ Y) (d : Y ⟶ Z) (hc : c ≫ fY = fX) (hd : d ≫ fZ = fY) :
@@ -96,23 +99,24 @@ theorem specialMap_comp (c : X ⟶ Y) (d : Y ⟶ Z) (hc : c ≫ fY = fX) (hd : d
   · rw [Category.assoc, specialMap_snd, specialMap_snd, specialMap_snd]
 
 /-- **The special fibre of a proper morphism is proper.** -/
-theorem isProper_specialMap [IsProper fX] [IsProper fY] (c : X ⟶ Y) (hc : c ≫ fY = fX) :
-    IsProper (specialMap fX fY c hc) := by
-  have : IsProper (specialMap fX fY c hc ≫ pullback.snd fY (closedPoint Λ)) := by
+theorem isProper_specialMap [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.IsProper fY] (c : X ⟶ Y) (hc : c ≫ fY = fX) :
+    AlgebraicGeometry.IsProper (specialMap fX fY c hc) := by
+  have : AlgebraicGeometry.IsProper (specialMap fX fY c hc ≫ pullback.snd fY (closedPoint Λ)) := by
     rw [specialMap_snd]
     infer_instance
-  exact IsProper.of_comp _ (pullback.snd fY (closedPoint Λ))
+  exact AlgebraicGeometry.IsProper.of_comp _ (pullback.snd fY (closedPoint Λ))
 
 /-- **Structural acyclicity of special fibres is stable under composition.** -/
 theorem isStructurallyAcyclic_specialMap_comp (c : X ⟶ Y) (d : Y ⟶ Z) (hc : c ≫ fY = fX)
-    (hd : d ≫ fZ = fY) [QuasiCompact (specialMap fX fY c hc)]
-    [QuasiSeparated (specialMap fX fY c hc)] [CompactSpace ↥(pullback fY (closedPoint Λ))]
-    (h₁ : (specialMap fX fY c hc).IsStructurallyAcyclic)
-    (h₂ : (specialMap fY fZ d hd).IsStructurallyAcyclic) :
-    (specialMap fX fZ (c ≫ d) (by rw [Category.assoc, hd, hc])).IsStructurallyAcyclic := by
+    (hd : d ≫ fZ = fY) [AlgebraicGeometry.QuasiCompact (specialMap fX fY c hc)]
+    [AlgebraicGeometry.QuasiSeparated (specialMap fX fY c hc)] [CompactSpace ↥(Limits.pullback fY (closedPoint Λ))]
+    (h₁ : (AlgebraicGeometry.Scheme.Hom.IsStructurallyAcyclic (specialMap fX fY c hc)))
+    (h₂ : (AlgebraicGeometry.Scheme.Hom.IsStructurallyAcyclic (specialMap fY fZ d hd))) :
+    (AlgebraicGeometry.Scheme.Hom.IsStructurallyAcyclic (specialMap fX fZ (c ≫ d) (by rw [Category.assoc, hd, hc]))) := by
   rw [specialMap_comp fX fY fZ c d hc hd]
   exact h₁.comp h₂
 
 end AlgebraicGeometry.ContractionUniquenessComplete
 
 end
+end Stacks

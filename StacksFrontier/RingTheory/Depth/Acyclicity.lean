@@ -202,13 +202,13 @@ open CategoryTheory Limits in
 the largest index at which `C` fails to be exact and `i > 0`, then
 `Ker(M_i → M_{i-1})/Im(M_{i+1} → M_i)` has depth at least `1`. -/
 @[stacks 00N0]
-public theorem Module.one_le_depth_homology_of_forall_le_depth_of_isGreatest_not_exactAt
+public theorem _root_.Stacks.Module.one_le_depth_homology_of_forall_le_depth_of_isGreatest_not_exactAt
     {R : Type u} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     (C : ChainComplex (ModuleCat.{v} R) ℕ) [∀ j, Module.Finite R (C.X j)] (e : ℕ)
     (hC : ∀ j, e < j → IsZero (C.X j))
-    (hdepth : ∀ j ≤ e, (j : ℕ∞) ≤ Module.depth R (IsLocalRing.maximalIdeal R) (C.X j))
+    (hdepth : ∀ j ≤ e, (j : ℕ∞) ≤ Stacks.Module.depth R (IsLocalRing.maximalIdeal R) (C.X j))
     {i : ℕ} (hi : IsGreatest {j : ℕ | ¬ C.ExactAt j} i) (hi0 : 0 < i) :
-    1 ≤ Module.depth R (IsLocalRing.maximalIdeal R) (C.homology i) :=
+    1 ≤ Stacks.Module.depth R (IsLocalRing.maximalIdeal R) (C.homology i) :=
   Stacks.Depth.AcyclicityLemma.solution C e hC hdepth hi hi0
 
 end

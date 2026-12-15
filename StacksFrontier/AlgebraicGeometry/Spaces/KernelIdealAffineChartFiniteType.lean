@@ -42,15 +42,17 @@ Stacks 03G8, part (2).
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : AlgebraicSpaces B S hS}
 
 /-- **The sections of the kernel ideal sheaf over an étale chart are the kernel of pullback of
@@ -97,7 +99,7 @@ theorem isFiniteTypeOnSite_kernelIdealSheaf_iff_forall_affine_fg (f : X ⟶ Y)
     (hqc : IsQuasiCompact B S hS f.hom) :
     SheafOfModules.IsFiniteTypeOnSite (kernelIdealSheaf B S hS f).toSheafOfModules ↔
       ∀ C : (smallEtaleRingedSite B S hS Y.obj Y.property).C,
-        IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj C) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj C) →
           (RingHom.ker ((structureSharp B S hS f).hom.app (op C)).hom).FG :=
   Iff.trans (isFiniteTypeOnSite_iff_forall_affine_moduleFinite B S hS Y.obj Y.property _
       (isCartesianOnAffineCharts_kernelIdealSheaf B S hS f hqc))
@@ -111,7 +113,7 @@ theorem isFiniteTypeOnSite_kernelIdealSheaf_iff_forall_affine_fg_ker (f : X ⟶ 
     (hqc : IsQuasiCompact B S hS f.hom) (hf : yoneda.relativelyRepresentable f.hom) :
     SheafOfModules.IsFiniteTypeOnSite (kernelIdealSheaf B S hS f).toSheafOfModules ↔
       ∀ C : (smallEtaleRingedSite B S hS Y.obj Y.property).C,
-        IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj C) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj C) →
           (RingHom.ker
             ((BigFppfOver.toScheme B S hS).map (hf.snd C.obj.hom)).appTop.hom).FG :=
   Iff.trans (isFiniteTypeOnSite_kernelIdealSheaf_iff_forall_affine_fg B S hS f hqc)
@@ -132,9 +134,9 @@ theorem isFiniteTypeOnSite_kernelIdealSheaf_of_isFinitePresentation (i : X ⟶ Y
     SheafOfModules.IsFiniteTypeOnSite (kernelIdealSheaf B S hS i).toSheafOfModules := by
   refine (isFiniteTypeOnSite_kernelIdealSheaf_iff_forall_affine_fg_ker B S hS i
     (isQuasiCompact_of_isClosedImmersion' B S hS hi) hi.rep).2 fun C hC => ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj C.obj.left) := hC
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj C.obj.left) := hC
   have hqEtale : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (hi.rep.fst C.obj.hom) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (hi.rep.isPullback C.obj.hom).flip C.property
@@ -144,10 +146,11 @@ theorem isFiniteTypeOnSite_kernelIdealSheaf_of_isFinitePresentation (i : X ⟶ Y
       ((hi.rep.isPullback C.obj.hom).w).symm
   have hclosed : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (hi.rep.snd C.obj.hom)) := hi.property_snd C.obj.hom
-  have hfg := (_root_.AlgebraicGeometry.locallyOfFinitePresentation_iff_fg_ker _).1 hq
-    ⟨⊤, isAffineOpen_top _⟩
-  rwa [Scheme.Hom.ker_apply] at hfg
+  have hfg := (locallyOfFinitePresentation_iff_fg_ker _).1 hq
+    ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
+  rwa [AlgebraicGeometry.Scheme.Hom.ker_apply] at hfg
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

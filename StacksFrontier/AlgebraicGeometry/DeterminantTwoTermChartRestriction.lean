@@ -95,25 +95,27 @@ already carried at two models elsewhere.
 * [Stacks Project, Lemma 20.28.2 (Tag 0D5S)](https://stacks.math.columbia.edu/tag/0D5S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open _root_.CategoryTheory
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.DerivedPullback (factorIso_assoc schemeFactorIso)
 
 universe u
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- The restriction `Γ(X, W) ⟶ Γ(X, V)` of functions along an inclusion `V ≤ W` of opens of a
 scheme `X`. -/
-abbrev chartRestriction (X : Scheme.{u}) {V W : X.Opens} (h : V ≤ W) : Γ(X, W) ⟶ Γ(X, V) :=
+abbrev chartRestriction (X : AlgebraicGeometry.Scheme.{u}) {V W : X.Opens} (h : V ≤ W) : Γ(X, W) ⟶ Γ(X, V) :=
   X.presheaf.map (homOfLE h).op
 
-variable {X : Scheme.{u}} {V V' W : X.Opens}
+variable {X : AlgebraicGeometry.Scheme.{u}} {V V' W : X.Opens}
 
 /-- Restriction of functions is transitive: for `V ≤ V' ≤ W` the restriction to `V` is the
 restriction to `V'` followed by the restriction from `V'`. -/
@@ -126,9 +128,9 @@ theorem chartRestriction_comp (h₁ : V ≤ V') (h₂ : V' ≤ W) :
 restriction of functions: for `V ≤ V' ≤ W` the morphisms of affine schemes attached to the two
 restrictions compose to the one attached to `V ≤ W`. -/
 theorem specMap_chartRestriction_comp (h₁ : V ≤ V') (h₂ : V' ≤ W) :
-    Spec.map (chartRestriction X h₁) ≫ Spec.map (chartRestriction X h₂) =
-      Spec.map (chartRestriction X (h₁.trans h₂)) := by
-  rw [← Spec.map_comp, chartRestriction_comp]
+    AlgebraicGeometry.Spec.map (chartRestriction X h₁) ≫ AlgebraicGeometry.Spec.map (chartRestriction X h₂) =
+      AlgebraicGeometry.Spec.map (chartRestriction X (h₁.trans h₂)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp, chartRestriction_comp]
 
 /-! ### The derived-pullback half -/
 
@@ -140,36 +142,36 @@ functions, is derived pullback along `hV.fromSpec`.
 This is the composition isomorphism of Stacks 0D5S at the factorisation
 `Spec ρ ≫ hW.fromSpec = hV.fromSpec` of `AlgebraicGeometry.IsAffineOpen.map_fromSpec`. No
 affineness is used beyond the existence of the two charts, and no determinant occurs. -/
-def chartFactorIso (hV : IsAffineOpen V) (hW : IsAffineOpen W) (h : V ≤ W) :
+def chartFactorIso (hV : AlgebraicGeometry.IsAffineOpen V) (hW : AlgebraicGeometry.IsAffineOpen W) (h : V ≤ W) :
     derivedPullback hW.fromSpec.toLRSHom.toShHom ⋙
-        derivedPullback (Spec.map (chartRestriction X h)).toLRSHom.toShHom ≅
+        derivedPullback (AlgebraicGeometry.Spec.map (chartRestriction X h)).toLRSHom.toShHom ≅
       derivedPullback hV.fromSpec.toLRSHom.toShHom :=
-  schemeFactorIso (Spec.map (chartRestriction X h)) hW.fromSpec hV.fromSpec
+  schemeFactorIso (AlgebraicGeometry.Spec.map (chartRestriction X h)) hW.fromSpec hV.fromSpec
     (hW.map_fromSpec hV (homOfLE h).op)
 
 /-- **Restriction to the chart of an affine open is derived pullback from the chart of a larger
 one.** The inverse of `chartFactorIso`, read in the direction the chart datum of the determinant
 uses it: derived pullback along the chart of `V` is derived pullback along the chart of `W`
 followed by derived pullback along `Spec ρ`. -/
-def chartPullbackIso (hV : IsAffineOpen V) (hW : IsAffineOpen W) (h : V ≤ W) :
+def chartPullbackIso (hV : AlgebraicGeometry.IsAffineOpen V) (hW : AlgebraicGeometry.IsAffineOpen W) (h : V ≤ W) :
     derivedPullback hV.fromSpec.toLRSHom.toShHom ≅
       derivedPullback hW.fromSpec.toLRSHom.toShHom ⋙
-        derivedPullback (Spec.map (chartRestriction X h)).toLRSHom.toShHom :=
+        derivedPullback (AlgebraicGeometry.Spec.map (chartRestriction X h)).toLRSHom.toShHom :=
   (chartFactorIso hV hW h).symm
 
 /-- **The restriction of a complex to a chart is the base change of its restriction to a larger
 chart.** The object-level form of `chartPullbackIso`: for affine opens `V ≤ W` of `X` and an
 object `K` of `D(𝒪_X)`, the derived pullback of `K` to `Spec Γ(X, V)` is the derived pullback
 along `Spec ρ` of the derived pullback of `K` to `Spec Γ(X, W)`. -/
-def chartPullbackObjIso (hV : IsAffineOpen V) (hW : IsAffineOpen W) (h : V ≤ W)
+def chartPullbackObjIso (hV : AlgebraicGeometry.IsAffineOpen V) (hW : AlgebraicGeometry.IsAffineOpen W) (h : V ≤ W)
     (K : DerivedCategory X.Modules) :
     (derivedPullback hV.fromSpec.toLRSHom.toShHom).obj K ≅
-      (derivedPullback (Spec.map (chartRestriction X h)).toLRSHom.toShHom).obj
+      (derivedPullback (AlgebraicGeometry.Spec.map (chartRestriction X h)).toLRSHom.toShHom).obj
         ((derivedPullback hW.fromSpec.toLRSHom.toShHom).obj K) :=
   ((chartFactorIso hV hW h).app K).symm
 
 /-- `chartPullbackObjIso` is `chartPullbackIso` read at an object. -/
-theorem chartPullbackIso_app (hV : IsAffineOpen V) (hW : IsAffineOpen W) (h : V ≤ W)
+theorem chartPullbackIso_app (hV : AlgebraicGeometry.IsAffineOpen V) (hW : AlgebraicGeometry.IsAffineOpen W) (h : V ≤ W)
     (K : DerivedCategory X.Modules) :
     (chartPullbackIso hV hW h).app K = chartPullbackObjIso hV hW h K :=
   rfl
@@ -178,13 +180,13 @@ theorem chartPullbackIso_app (hV : IsAffineOpen V) (hW : IsAffineOpen W) (h : V 
 chain `V ≤ V' ≤ W` of opens, at a single object: the composition isomorphism of Stacks 0D5S at
 the factorisation `Spec ρ_{V,V'} ≫ Spec ρ_{V',W} = Spec ρ_{V,W}`. -/
 def chartSpecRestrictionComp (h₁ : V ≤ V') (h₂ : V' ≤ W)
-    (N : DerivedCategory (Spec Γ(X, W)).Modules) :
-    (derivedPullback (Spec.map (chartRestriction X h₁)).toLRSHom.toShHom).obj
-        ((derivedPullback (Spec.map (chartRestriction X h₂)).toLRSHom.toShHom).obj N) ≅
+    (N : DerivedCategory (AlgebraicGeometry.Spec Γ(X, W)).Modules) :
+    (derivedPullback (AlgebraicGeometry.Spec.map (chartRestriction X h₁)).toLRSHom.toShHom).obj
+        ((derivedPullback (AlgebraicGeometry.Spec.map (chartRestriction X h₂)).toLRSHom.toShHom).obj N) ≅
       (derivedPullback
-        (Spec.map (chartRestriction X (h₁.trans h₂))).toLRSHom.toShHom).obj N :=
-  (schemeFactorIso (Spec.map (chartRestriction X h₁)) (Spec.map (chartRestriction X h₂))
-    (Spec.map (chartRestriction X (h₁.trans h₂)))
+        (AlgebraicGeometry.Spec.map (chartRestriction X (h₁.trans h₂))).toLRSHom.toShHom).obj N :=
+  (schemeFactorIso (AlgebraicGeometry.Spec.map (chartRestriction X h₁)) (AlgebraicGeometry.Spec.map (chartRestriction X h₂))
+    (AlgebraicGeometry.Spec.map (chartRestriction X (h₁.trans h₂)))
     (specMap_chartRestriction_comp h₁ h₂)).app N
 
 /-- **The cocycle for the chart factorisations.** For affine opens `V ≤ V' ≤ W` of `X`, the
@@ -195,26 +197,26 @@ derived pullback along `Spec ρ_{V,V'}` of `chartFactorIso` for `V' ≤ W` follo
 This is `Stacks.DerivedPullback.factorIso_assoc`, the associativity coherence of Stacks 0D5S, at
 the two two-step factorisations of `hV.fromSpec` through `hV'.fromSpec` and through
 `hW.fromSpec`. -/
-theorem chartFactorIso_assoc (hV : IsAffineOpen V) (hV' : IsAffineOpen V')
-    (hW : IsAffineOpen W) (h₁ : V ≤ V') (h₂ : V' ≤ W) (K : DerivedCategory X.Modules) :
+theorem chartFactorIso_assoc (hV : AlgebraicGeometry.IsAffineOpen V) (hV' : AlgebraicGeometry.IsAffineOpen V')
+    (hW : AlgebraicGeometry.IsAffineOpen W) (h₁ : V ≤ V') (h₂ : V' ≤ W) (K : DerivedCategory X.Modules) :
     chartSpecRestrictionComp h₁ h₂ ((derivedPullback hW.fromSpec.toLRSHom.toShHom).obj K) ≪≫
         (chartFactorIso hV hW (h₁.trans h₂)).app K =
-      (derivedPullback (Spec.map (chartRestriction X h₁)).toLRSHom.toShHom).mapIso
+      (derivedPullback (AlgebraicGeometry.Spec.map (chartRestriction X h₁)).toLRSHom.toShHom).mapIso
           ((chartFactorIso hV' hW h₂).app K) ≪≫
         (chartFactorIso hV hV' h₁).app K := by
   have key := factorIso_assoc
-    (Spec.map (chartRestriction X h₁)).toLRSHom.toShHom
-    (Spec.map (chartRestriction X h₂)).toLRSHom.toShHom
+    (AlgebraicGeometry.Spec.map (chartRestriction X h₁)).toLRSHom.toShHom
+    (AlgebraicGeometry.Spec.map (chartRestriction X h₂)).toLRSHom.toShHom
     hW.fromSpec.toLRSHom.toShHom hV'.fromSpec.toLRSHom.toShHom
-    (Spec.map (chartRestriction X (h₁.trans h₂))).toLRSHom.toShHom
+    (AlgebraicGeometry.Spec.map (chartRestriction X (h₁.trans h₂))).toLRSHom.toShHom
     hV.fromSpec.toLRSHom.toShHom
-    (congrArg (fun m : Spec Γ(X, V') ⟶ X => m.toLRSHom.toShHom)
+    (congrArg (fun m : AlgebraicGeometry.Spec Γ(X, V') ⟶ X => m.toLRSHom.toShHom)
       (hW.map_fromSpec hV' (homOfLE h₂).op))
-    (congrArg (fun m : Spec Γ(X, V) ⟶ Spec Γ(X, W) => m.toLRSHom.toShHom)
+    (congrArg (fun m : AlgebraicGeometry.Spec Γ(X, V) ⟶ AlgebraicGeometry.Spec Γ(X, W) => m.toLRSHom.toShHom)
       (specMap_chartRestriction_comp h₁ h₂))
-    (congrArg (fun m : Spec Γ(X, V) ⟶ X => m.toLRSHom.toShHom)
+    (congrArg (fun m : AlgebraicGeometry.Spec Γ(X, V) ⟶ X => m.toLRSHom.toShHom)
       (hW.map_fromSpec hV (homOfLE (h₁.trans h₂)).op))
-    (congrArg (fun m : Spec Γ(X, V) ⟶ X => m.toLRSHom.toShHom)
+    (congrArg (fun m : AlgebraicGeometry.Spec Γ(X, V) ⟶ X => m.toLRSHom.toShHom)
       (hV'.map_fromSpec hV (homOfLE h₁).op)) K
   exact key
 
@@ -225,13 +227,13 @@ pullback along `Spec ρ_{V,V'}` of the comparison for `V' ≤ W`.
 
 This is `chartFactorIso_assoc` read on the inverse isomorphisms, and it is the cocycle from
 which the chart datum of the determinant of Stacks 0FJX reads its transitions. -/
-theorem chartPullbackObjIso_trans (hV : IsAffineOpen V) (hV' : IsAffineOpen V')
-    (hW : IsAffineOpen W) (h₁ : V ≤ V') (h₂ : V' ≤ W) (K : DerivedCategory X.Modules) :
+theorem chartPullbackObjIso_trans (hV : AlgebraicGeometry.IsAffineOpen V) (hV' : AlgebraicGeometry.IsAffineOpen V')
+    (hW : AlgebraicGeometry.IsAffineOpen W) (h₁ : V ≤ V') (h₂ : V' ≤ W) (K : DerivedCategory X.Modules) :
     chartPullbackObjIso hV hW (h₁.trans h₂) K ≪≫
         (chartSpecRestrictionComp h₁ h₂
           ((derivedPullback hW.fromSpec.toLRSHom.toShHom).obj K)).symm =
       chartPullbackObjIso hV hV' h₁ K ≪≫
-        (derivedPullback (Spec.map (chartRestriction X h₁)).toLRSHom.toShHom).mapIso
+        (derivedPullback (AlgebraicGeometry.Spec.map (chartRestriction X h₁)).toLRSHom.toShHom).mapIso
           (chartPullbackObjIso hV' hW h₂ K) := by
   have key := congrArg Iso.symm (chartFactorIso_assoc hV hV' hW h₁ h₂ K)
   simpa only [chartPullbackObjIso, Iso.trans_symm, Functor.mapIso_symm] using key
@@ -250,17 +252,17 @@ Both sides are compared after derived sheafification: on the chart of `V` the le
 restricted to the chart of `W`, which by the affine comparison square of Stacks 08DW part (2) is
 the sheafification of the derived extension of scalars. Derived sheafification is fully faithful
 by Stacks 06Z0, so the comparison descends. -/
-def sourceComplexRestrictionIso (hV : IsAffineOpen V) (hW : IsAffineOpen W) (h : V ≤ W)
+def sourceComplexRestrictionIso (hV : AlgebraicGeometry.IsAffineOpen V) (hW : AlgebraicGeometry.IsAffineOpen W) (h : V ≤ W)
     (L : PerfectTwoTermAmplitude X) :
     (sourceComplex Γ(X, V) (derivedPullbackObj hV.fromSpec L)).obj ≅
       (totalDerivedExtensionScalars.{u, u, u} (chartRestriction X h).hom).functor.obj
         ((sourceComplex Γ(X, W) (derivedPullbackObj hW.fromSpec L)).obj) :=
   (StandardModel.mapDerivedCategoryFullyFaithful Γ(X, V)).preimageIso
-    ((IsPerfectTwoTermAmplitude (Spec Γ(X, V))).ι.mapIso
+    ((IsPerfectTwoTermAmplitude (AlgebraicGeometry.Spec Γ(X, V))).ι.mapIso
         (tildeSourceComplexIso Γ(X, V) (derivedPullbackObj hV.fromSpec L)) ≪≫
       chartPullbackObjIso hV hW h L.obj ≪≫
       (StandardModel.specDerivedPullback (chartRestriction X h)).mapIso
-        ((IsPerfectTwoTermAmplitude (Spec Γ(X, W))).ι.mapIso
+        ((IsPerfectTwoTermAmplitude (AlgebraicGeometry.Spec Γ(X, W))).ι.mapIso
           (tildeSourceComplexIso Γ(X, W) (derivedPullbackObj hW.fromSpec L))).symm ≪≫
       (StandardModel.affinePullbackComparison Γ(X, W) Γ(X, V) (chartRestriction X h)).app
         ((sourceComplex Γ(X, W) (derivedPullbackObj hW.fromSpec L)).obj))
@@ -268,3 +270,4 @@ def sourceComplexRestrictionIso (hV : IsAffineOpen V) (hW : IsAffineOpen W) (h :
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

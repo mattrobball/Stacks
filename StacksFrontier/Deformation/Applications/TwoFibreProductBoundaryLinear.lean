@@ -61,6 +61,7 @@ argument of the boundary map.
 * [Stacks Project, Tag 06L6](https://stacks.math.columbia.edu/tag/06L6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -68,7 +69,7 @@ namespace Deformation
 /-! ### Naturality of the comparison of the two square-zero normalizations -/
 
 section Cross
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -93,7 +94,7 @@ end Cross
 /-! ### Naturality of the two comparison isomorphisms of the boundary map -/
 
 section Compare
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -176,7 +177,7 @@ public theorem map_comp_boundaryCompareFst_hom
   have _ : pF.IsHomLift (𝟙 (squareZeroCrossUnder.{u, v, w} ((f ⋙ pF).obj y₀) N).right)
       (boundaryCompareFst.{u, v, w} f PH PF hcofF N).hom :=
     (isHomLift_boundaryCompareFst.{u, v, w} f PH PF hcofF N).1
-  let _ := isHomLift_map_of_comp_eq (rfl : f ⋙ pF = f ⋙ pF)
+  let _ := CategoryTheory.Functor.isHomLift_map_of_comp_eq (rfl : f ⋙ pF = f ⋙ pF)
     (squareZeroCrossUnderMap.{u, v, w} ((f ⋙ pF).obj y₀) φ).right
     (PH.map (squareZeroCrossUnderMap.{u, v, w} ((f ⋙ pF).obj y₀) φ))
   refine map_comp_eq_of_inclusion_comp PF _ _ _ _ _ _
@@ -206,7 +207,7 @@ public theorem map_comp_boundaryCompareSnd_hom
     (isHomLift_boundaryCompareSnd.{u, v, w} f g hzy hcmp PG PF hcofF N).1
   have _hg : pF.IsHomLift (squareZeroCrossUnderMap.{u, v, w} ((f ⋙ pF).obj y₀) φ).right
       (g.map (PG.map (squareZeroCrossUnderMap.{u, v, w} ((g ⋙ pF).obj z₀) φ))) :=
-    isHomLift_map_of_comp_eq (rfl : g ⋙ pF = g ⋙ pF)
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (rfl : g ⋙ pF = g ⋙ pF)
       (squareZeroCrossUnderMap.{u, v, w} ((g ⋙ pF).obj z₀) φ).right
       (PG.map (squareZeroCrossUnderMap.{u, v, w} ((g ⋙ pF).obj z₀) φ))
   refine map_comp_eq_of_inclusion_comp PF _ _ _ _ _ _
@@ -220,7 +221,7 @@ end Compare
 /-! ### The boundary map is natural in the coordinate module -/
 
 section Naturality
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -284,25 +285,25 @@ public theorem boundaryClass_naturality
     (PH : ChosenPushforwardsAt (f ⋙ pF) y₀) (PG : ChosenPushforwardsAt (g ⋙ pF) z₀)
     (PF : ChosenPushforwardsAt pF (f.obj y₀)) (hcofF : IsCofiberedInGroupoids pF)
     (hcofW : IsCofiberedInGroupoids
-      (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g))
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g))
     {M N : FGModuleCat.{max v w} k} (φ : M ⟶ N)
     (α : Aut (PF.obj (squareZeroCrossUnder.{u, v, w} ((f ⋙ pF).obj y₀) M))) :
     (isomorphismClasses (BasedCategory.ofFunctor
-          (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)) hcofW).map
+          (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)) hcofW).map
         ((squareZeroExtensionArtinian.{u, w, max v w} Λ k).map φ)
         (boundaryClass.{u, v, w} f g hzy hcmp PH PG PF hcofF hcofW M α) =
       boundaryClass.{u, v, w} f g hzy hcmp PH PG PF hcofF hcofW N
         (PF.transportAut (squareZeroCrossUnderMap.{u, v, w} ((f ⋙ pF).obj y₀) φ) α) := by
   have _hl : (BasedCategory.ofFunctor
-        (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)).p.IsHomLift
+        (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)).p.IsHomLift
       ((squareZeroExtensionArtinian.{u, w, max v w} Λ k).map φ)
       (boundaryObjectHom.{u, v, w} f g hzy hcmp PH PG PF hcofF φ α) :=
-    TwoFibreProductOver.structureFunctor_isHomLift
+    CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift
       (boundaryObjectHom.{u, v, w} f g hzy hcmp PH PG PF hcofF φ α)
       ((squareZeroExtensionArtinian.{u, w, max v w} Λ k).map φ)
       (PH.map_isHomLift (squareZeroCrossUnderMap.{u, v, w} ((f ⋙ pF).obj y₀) φ))
   exact map_classOf (BasedCategory.ofFunctor
-      (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)) hcofW
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)) hcofW
     ((squareZeroExtensionArtinian.{u, w, max v w} Λ k).map φ) _ _
     (boundaryObjectHom.{u, v, w} f g hzy hcmp PH PG PF hcofF φ α)
 
@@ -318,20 +319,20 @@ public theorem boundaryFun_naturality
     (PF : ChosenPushforwardsAt pF (f.obj y₀)) (hcofF : IsCofiberedInGroupoids pF)
     (hpreW : IsPredeformationCategory.{u, v, w}
       (BasedCategory.ofFunctor
-        (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)).p)
+        (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)).p)
     (hS2W : SchlessingerConditionS2 (Functor.Elements.π (isomorphismClasses
       (BasedCategory.ofFunctor
-        (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)) hpreW.cofibered)))
+        (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)) hpreW.cofibered)))
     {M N : FGModuleCat.{max v w} k} (φ : M ⟶ N)
     (α : Aut (PF.obj (squareZeroCrossUnder.{u, v, w} ((f ⋙ pF).obj y₀) M))) :
     boundaryFun.{u, v, w} f g hzy hcmp PH PG PF hcofF hpreW hS2W N
         (PF.transportAut (squareZeroCrossUnderMap.{u, v, w} ((f ⋙ pF).obj y₀) φ) α) =
       ((associatedTangentSpaceModuleStructure.{u, v, w} (BasedCategory.ofFunctor
-          (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g))
+          (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g))
           hpreW hS2W).functor.map φ)
         (boundaryFun.{u, v, w} f g hzy hcmp PH PG PF hcofF hpreW hS2W M α) := by
   set 𝒲 := BasedCategory.ofFunctor
-    (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)
   have hcast := moduleFunctor_map_cast k
     (associatedTangentSpaceModuleStructure.{u, v, w} 𝒲 hpreW hS2W).functor
     (squareZeroExtensionArtinian.{u, w, max v w} Λ k ⋙ isomorphismClasses 𝒲 hpreW.cofibered)
@@ -356,7 +357,7 @@ end Naturality
 /-! ### The boundary map as a linear map -/
 
 section Linear
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -532,3 +533,4 @@ end Linear
 end Deformation
 
 end
+end Stacks

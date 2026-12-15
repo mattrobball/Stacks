@@ -103,7 +103,7 @@ Pullback along an isomorphism is faithful, and on the affine scheme `T` a morphi
 quasi-coherent modules is determined by its global sections
 (`Stacks.AlgebraicGeometry.ModuleLimits.hom_ext_of_app_top`); the pullbacks are quasi-coherent by
 `Stacks.Modules.isQuasicoherent_pullback`. -/
-public theorem hom_ext_of_pullback_app_top {T S : Scheme.{u}} (g : T ⟶ S) [IsIso g] [IsAffine S]
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.hom_ext_of_pullback_app_top {T S : Scheme.{u}} (g : T ⟶ S) [IsIso g] [IsAffine S]
     {M N : S.Modules} [M.IsQuasicoherent] [N.IsQuasicoherent] {φ ψ : M ⟶ N}
     (h : ∀ m, ((Scheme.Modules.pullback g).map φ).app ⊤ m =
       ((Scheme.Modules.pullback g).map ψ).app ⊤ m) : φ = ψ :=
@@ -139,7 +139,7 @@ public theorem associatedModuleMap_injective (X₀ : C) [IsIso (toOver.obj X₀)
     Function.Injective fun φ : M ⟶ N => associatedModuleMap S toOver φ := by
   intro φ ψ h
   have h' : associatedModuleMap S toOver φ = associatedModuleMap S toOver ψ := h
-  refine Scheme.Modules.hom_ext_of_pullback_app_top (toOver.obj X₀).hom (fun m => ?_)
+  refine AlgebraicGeometry.Scheme.Modules.hom_ext_of_pullback_app_top (toOver.obj X₀).hom (fun m => ?_)
   exact congrArg (fun a : associatedModulePresheaf S M toOver ⟶
     associatedModulePresheaf S N toOver => (a.app (op X₀)).hom m) h'
 

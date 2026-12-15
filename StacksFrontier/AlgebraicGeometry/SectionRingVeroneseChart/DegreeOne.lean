@@ -113,7 +113,7 @@ repository does not carry. Nothing below uses it.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open Stacks.Ample (IsInvertibleModule tensorPowModule tensorPowModuleOneIso
   tensorPowModuleZeroIso tensorPowModuleAddIso unitModule)
 open Stacks.AmpleFiniteAvoidance (grading nvOpen)
@@ -147,8 +147,8 @@ variable {X : Scheme.{u}} (L : X.Modules) [IsInvertibleModule X L]
 claim of Stacks Tag 01QI
 (`Stacks.SectionRingProjGoodOpen.projHomOfIsAmple_preimage_whereInvertible`) puts the image of the
 canonical morphism inside `W₁`, and `AlgebraicGeometry.IsOpenImmersion.lift` factors it. -/
-def goodLift (hL : Stacks.Ample.IsAmple X L) : X ⟶ (goodOpen (grading L)).toScheme :=
-  IsOpenImmersion.lift (goodOpen (grading L)).ι
+def goodLift (hL : Stacks.Ample.IsAmple X L) : X ⟶ (goodOpen (AmpleFiniteAvoidance.grading L)).toScheme :=
+  IsOpenImmersion.lift (goodOpen (AmpleFiniteAvoidance.grading L)).ι
     (Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL) (by
       rw [Scheme.Opens.range_ι]
       rintro y ⟨x, rfl⟩
@@ -157,7 +157,7 @@ def goodLift (hL : Stacks.Ample.IsAmple X L) : X ⟶ (goodOpen (grading L)).toSc
 
 /-- The lift through `W₁`, composed with the open immersion, is the canonical morphism. -/
 @[reassoc] theorem goodLift_comp_ι (hL : Stacks.Ample.IsAmple X L) :
-    goodLift L hL ≫ (goodOpen (grading L)).ι
+    goodLift L hL ≫ (goodOpen (AmpleFiniteAvoidance.grading L)).ι
       = Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL :=
   IsOpenImmersion.lift_fac _ _ _
 
@@ -167,20 +167,20 @@ def goodLift (hL : Stacks.Ample.IsAmple X L) : X ⟶ (goodOpen (grading L)).toSc
 twist of `Proj Γ_*(X, L)`, for an arbitrary integer `c`. -/
 abbrev pbTwist (hL : Stacks.Ample.IsAmple X L) (c : ℤ) : X.Modules :=
   (Scheme.Modules.pullback (Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL)).obj
-    (twistingSheaf (grading L) c)
+    (twistingSheaf (AmpleFiniteAvoidance.grading L) c)
 
 /-- **`f^*𝒪_Y(c)` is the pullback along the lift through `W₁` of the restricted twist.** The
 canonical morphism is the lift followed by the open immersion, and
 `AlgebraicGeometry.Scheme.Modules.pullbackComp` identifies the iterated pullback with the pullback
 along the composite. -/
 def pbTwistIsoGood (hL : Stacks.Ample.IsAmple X L) (c : ℤ) :
-    pbTwist L hL c ≅ (Scheme.Modules.pullback (goodLift L hL)).obj (twist (grading L) c) :=
+    pbTwist L hL c ≅ (Scheme.Modules.pullback (goodLift L hL)).obj (twist (AmpleFiniteAvoidance.grading L) c) :=
   eqToIso (congrArg
-      (fun φ : X ⟶ AlgebraicGeometry.Proj (grading L) =>
-        (Scheme.Modules.pullback φ).obj (twistingSheaf (grading L) c))
+      (fun φ : X ⟶ AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L) =>
+        (Scheme.Modules.pullback φ).obj (twistingSheaf (AmpleFiniteAvoidance.grading L) c))
       (goodLift_comp_ι L hL).symm) ≪≫
-    ((Scheme.Modules.pullbackComp (goodLift L hL) (goodOpen (grading L)).ι).app
-      (twistingSheaf (grading L) c)).symm
+    ((Scheme.Modules.pullbackComp (goodLift L hL) (goodOpen (AmpleFiniteAvoidance.grading L)).ι).app
+      (twistingSheaf (AmpleFiniteAvoidance.grading L) c)).symm
 
 /-- **`f^*𝒪_Y(c)` is invertible**, in every integer degree: on `W₁` every twist is invertible
 (`Stacks.AlgebraicGeometry.GoodOpenIntTwist.isInvertibleModule_twist`) and invertibility is
@@ -199,8 +199,8 @@ powers read back as `f^*𝒪_Y(1)`. -/
 def pbTwistIsoTensorPow (hL : Stacks.Ample.IsAmple X L) (c : ℤ) :
     pbTwist L hL c ≅ tensorPowModule X (pbTwist L hL 1) c :=
   pbTwistIsoGood L hL c ≪≫
-    (Scheme.Modules.pullback (goodLift L hL)).mapIso (theta (grading L) c).symm ≪≫
-    pullbackTensorPowModuleIntIso (goodLift L hL) (twist (grading L) 1) c ≪≫
+    (Scheme.Modules.pullback (goodLift L hL)).mapIso (theta (AmpleFiniteAvoidance.grading L) c).symm ≪≫
+    pullbackTensorPowModuleIntIso (goodLift L hL) (twist (AmpleFiniteAvoidance.grading L) 1) c ≪≫
     tensorPowModuleIsoOfIsoInt X _ (pbTwist L hL 1) (pbTwistIsoGood L hL 1).symm c
 
 /-! ### Stacks Tag 01N8's comparison at the tensor-power spelling -/

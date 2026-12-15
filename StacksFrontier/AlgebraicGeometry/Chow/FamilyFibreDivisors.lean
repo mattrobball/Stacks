@@ -112,28 +112,28 @@ theorem coe_support_infinityDivisor :
 
 /-- For reduced `W`, the zero divisor is the whole of `W` exactly when `W` is contained in the
 image of the zero section. -/
-theorem zeroDivisor_eq_bot_iff [IsReduced W.subscheme] :
+theorem zeroDivisor_eq_bot_iff [AlgebraicGeometry.IsReduced W.subscheme] :
     zeroDivisor f W = ⊥ ↔
       Set.range W.subschemeι ⊆ Set.range (zeroSection f) := by
   simp [← Scheme.IdealSheafData.support_eq_top_iff, ← Closeds.coe_eq_univ]
 
 /-- For reduced `W`, the infinity divisor is the whole of `W` exactly when `W` is contained in
 the image of the infinity section. -/
-theorem infinityDivisor_eq_bot_iff [IsReduced W.subscheme] :
+theorem infinityDivisor_eq_bot_iff [AlgebraicGeometry.IsReduced W.subscheme] :
     infinityDivisor f W = ⊥ ↔
       Set.range W.subschemeι ⊆ Set.range (infinitySection f) := by
   simp [← Scheme.IdealSheafData.support_eq_top_iff, ← Closeds.coe_eq_univ]
 
 /-- **First step of Stacks Tag 02S4 (1).** Under the nondegeneracy hypothesis of the tag, the
 zero divisor is a proper closed subscheme of `W`. -/
-theorem zeroDivisor_ne_bot [IsReduced W.subscheme]
+theorem zeroDivisor_ne_bot [AlgebraicGeometry.IsReduced W.subscheme]
     (h : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection f)) :
     zeroDivisor f W ≠ ⊥ :=
   fun hb => h ((zeroDivisor_eq_bot_iff f W).mp hb)
 
 /-- **First step of Stacks Tag 02S4 (1).** Under the nondegeneracy hypothesis of the tag, the
 infinity divisor is a proper closed subscheme of `W`. -/
-theorem infinityDivisor_ne_bot [IsReduced W.subscheme]
+theorem infinityDivisor_ne_bot [AlgebraicGeometry.IsReduced W.subscheme]
     (h : ¬ Set.range W.subschemeι ⊆ Set.range (infinitySection f)) :
     infinityDivisor f W ≠ ⊥ :=
   fun hb => h ((infinityDivisor_eq_bot_iff f W).mp hb)

@@ -67,10 +67,10 @@ theorem chartsAreImmersions_of_cover {A : SheafGradedAlgebra.{u} S} (Q : GradedP
     (hcov : ⨆ j, V j = ⊤) (n : ι → ℕ) (N : ∀ j, (f ⁻¹ᵁ V j).toScheme.Modules)
     [∀ j, IsInvertibleModule (f ⁻¹ᵁ V j).toScheme (N j)]
     (t : ∀ j, Fin (n j + 1) → Γ(N j, ⊤)) (ht : ∀ j, GeneratesStalks (t j))
-    (himm : ∀ j (p : (f ⁻¹ᵁ V j).toScheme ⟶ projectiveSpaceOver (n j) (V j).toScheme),
-      p ≫ pullback.fst (terminal.from _) (terminal.from (projectiveSpaceAtUniverse.{u} (n j))) =
+    (himm : ∀ j (p : (f ⁻¹ᵁ V j).toScheme ⟶ AlgebraicGeometry.projectiveSpaceOver (n j) (V j).toScheme),
+      p ≫ pullback.fst (terminal.from _) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n j))) =
         f ∣_ V j →
-      (∀ i, (nvCover (t j) i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse (n j) _ =
+      (∀ i, (nvCover (t j) i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse (n j) _ =
         Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse (chartRatio (t j) i)
           (span_range_chartRatio (t j) i)) →
       IsImmersion p)
@@ -109,10 +109,10 @@ theorem exists_isImmersion_projectiveBundle_of_cover [CompactSpace S] [QuasiSepa
     (hcov : ⨆ j, V j = ⊤) (n : ι → ℕ) (N : ∀ j, (f ⁻¹ᵁ V j).toScheme.Modules)
     [∀ j, IsInvertibleModule (f ⁻¹ᵁ V j).toScheme (N j)]
     (t : ∀ j, Fin (n j + 1) → Γ(N j, ⊤)) (ht : ∀ j, GeneratesStalks (t j))
-    (himm : ∀ j (p : (f ⁻¹ᵁ V j).toScheme ⟶ projectiveSpaceOver (n j) (V j).toScheme),
-      p ≫ pullback.fst (terminal.from _) (terminal.from (projectiveSpaceAtUniverse.{u} (n j))) =
+    (himm : ∀ j (p : (f ⁻¹ᵁ V j).toScheme ⟶ AlgebraicGeometry.projectiveSpaceOver (n j) (V j).toScheme),
+      p ≫ pullback.fst (terminal.from _) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n j))) =
         f ∣_ V j →
-      (∀ i, (nvCover (t j) i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse (n j) _ =
+      (∀ i, (nvCover (t j) i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse (n j) _ =
         Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse (chartRatio (t j) i)
           (span_range_chartRatio (t j) i)) →
       IsImmersion p)
@@ -132,17 +132,17 @@ theorem exists_isImmersion_projectiveBundle_of_cover [CompactSpace S] [QuasiSepa
   let rp := schemeProjectiveBundle E (isQuasicoherentPieces_of_isQuasicoherent E)
   let a : ∀ j, Fin (n j + 1) → A.grading (V j) 1 := fun j k =>
     (A.componentEquiv (V j) 1).symm
-      (Scheme.Modules.Hom.app (Scheme.Modules.symmetricAlgebraGen S E) (V j) (e ⟨j, k⟩))
+      (Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S E) (V j) (e ⟨j, k⟩))
   have hval : ∀ j k, (Φ j).hom.app ⊤ ((Q.affineDatum (V j)).toFun 1 (a j k)) = t j k := by
     intro j k
     rw [GradedPowerMap.affineDatum_toFun_apply]
     have h1 : A.componentEquiv (V j) 1 (a j k) =
-        Scheme.Modules.Hom.app (Scheme.Modules.symmetricAlgebraGen S E) (V j) (e ⟨j, k⟩) :=
+        Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S E) (V j) (e ⟨j, k⟩) :=
       AddEquiv.apply_symm_apply _ _
     rw [h1]
     change (Φ j).hom.app ⊤ (restrictPowSection P.L (f ⁻¹ᵁ V j) 1 (P.value 1 (V j)
       (((symLift E B u).app 1).app (V j)
-        (Scheme.Modules.Hom.app (Scheme.Modules.symmetricAlgebraGen S E) (V j) (e ⟨j, k⟩))))) = _
+        (Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S E) (V j) (e ⟨j, k⟩))))) = _
     rw [symLift_app_one_symmetricAlgebraGen, hue ⟨j, k⟩]
     exact hσ ⟨j, k⟩
   have hcharts : ChartsAreImmersions Q :=

@@ -37,7 +37,7 @@ because the characteristic of `Λ` divides `(q^n v - 1)/G`.
 @[expose] public noncomputable section
 
 open CategoryTheory Stacks.GroupHomology Stacks.GroupHomology.Procyclic
-  CategoryTheory.FilteredDerived
+  _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 

@@ -87,15 +87,17 @@ the composite of two surjections of sets.
 * [Stacks Project, Tag 06QK](https://stacks.math.columbia.edu/tag/06QK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06QK.** Let `𝒵` be a reduced, locally Noetherian algebraic stack over `S` whose
 space of points is a singleton. Then there is an algebraic stack `Z` over `S` which is
@@ -133,3 +135,4 @@ theorem exists_gerbeOver_reducedLocallyNoetherianWithUniquePoint
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

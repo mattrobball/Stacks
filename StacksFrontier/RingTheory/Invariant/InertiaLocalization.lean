@@ -47,7 +47,9 @@ integral closure, inertia group, invariants, localization, Galois action, orbit
 
 @[expose] public section
 
+namespace Stacks
 namespace IsIntegralClosure
+open scoped _root_.IsIntegralClosure
 
 open scoped Pointwise
 
@@ -180,3 +182,4 @@ theorem exists_inertia_invariant_num_den (q : Ideal (integralClosure A L)) [q.Is
     fun ⟨c, t, htq, hxt⟩ => ⟨c, t, c.property, t.property, htq, hxt⟩⟩
 
 end IsIntegralClosure
+end Stacks

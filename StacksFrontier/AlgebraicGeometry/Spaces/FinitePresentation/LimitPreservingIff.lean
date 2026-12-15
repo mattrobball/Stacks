@@ -65,13 +65,15 @@ the type the composite functor assigns, which is what the colimit of the composi
 * [Stacks Project, Tag 0CM6](https://stacks.math.columbia.edu/tag/0CM6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Ulift
 
@@ -98,7 +100,7 @@ private theorem colimMap_apply_ι {J : Type u} [Category.{u} J] {F G : J ⥤ Typ
     colimMap α (colimit.ι F j z) = colimit.ι G j (α.app j z) :=
   congrArg (fun g : F.obj j ⟶ colimit G => g z) (ι_colimMap α j)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The surjectivity hypothesis of Tag 0CM6 holds for a relatively limit-preserving
 transformation of presheaves on the big fppf site of `S`.
@@ -113,8 +115,8 @@ private theorem affineLimit_surjective_of_relativelyLimitPreserving
     (I : Type u) [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ BigFppfOver B S hS) (c : Cone D)
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (hD : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i)))
-    (hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
     (x : X.obj (op c.pt)) (y : colimit (D.op ⋙ Y))
     (hxy : f.app (op c.pt) x = colimit.desc (D.op ⋙ Y) (Y.mapCocone c.op) y) :
     ∃ z : colimit (D.op ⋙ X),
@@ -195,9 +197,10 @@ theorem isLocallyOfFinitePresentation_iff_relativelyLimitPreserving
       RelativelyLimitPreserving.{u, u, u, u} B S hS f :=
   ⟨relativelyLimitPreserving_of_isLocallyOfFinitePresentation B S hS hX hY,
     fun hf =>
-      _root_.AlgebraicGeometry.Space.isLocallyOfFinitePresentation_of_relativelyLimitPreserving
+      isLocallyOfFinitePresentation_of_relativelyLimitPreserving
         B S hS hf⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

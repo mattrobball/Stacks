@@ -220,7 +220,7 @@ end Derived
 `j : X ⟶ Xbar` of `X` over `Y`, on the unbounded derived categories of sheaves of `Λ`-modules for
 the small étale topologies ([Stacks, Tag 0F7H]). -/
 abbrev derivedLowerShriekUnbounded {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
     DerivedCategory (EtaleModules.{u, r} Λ X) ⥤ DerivedCategory (EtaleModules.{u, r} Λ Y) :=
   etaleModuleDerivedExtensionByZeroUnbounded.{u, r} Λ j.immersion ⋙
     etaleModuleDerivedDirectImageUnbounded.{u, r} Λ j.toBase
@@ -234,7 +234,7 @@ complex of sheaves of `Λ`-modules on the small étale site of a separated finit
 @[stacks 0GJZ "RΓ_c(X, K) = RΓ(Spec k, Rf_! K) on D(X_étale, Λ)",
   sga "4½ Rapport 3.6",
   sga "7 XXII 3.4" "more general"]
-abbrev compactlySupportedCohomologyUnbounded (j : CompactificationOf (Over.mk f))
+abbrev compactlySupportedCohomologyUnbounded (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (Λ : Type r) [Ring Λ] :
     DerivedCategory (EtaleModules.{u, r} Λ X) ⥤ DerivedCategory (ModuleCat.{max (u + 1) r} Λ) :=
   derivedLowerShriekUnbounded.{u, r} f j Λ ⋙
@@ -243,7 +243,7 @@ abbrev compactlySupportedCohomologyUnbounded (j : CompactificationOf (Over.mk f)
 /-- The compactly supported cohomology module `H^i_c(X, K) = H^i(RΓ_c(X, K))` of an arbitrary
 complex `K` in `D(X_étale, Λ)`. -/
 @[stacks 0GJZ "H^i_c(X, K) = H^i(RΓ_c(X, K)) on D(X_étale, Λ)"]
-abbrev compactlySupportedCohomologyGroupUnbounded (j : CompactificationOf (Over.mk f))
+abbrev compactlySupportedCohomologyGroupUnbounded (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (Λ : Type r) [Ring Λ] (i : ℤ) :
     DerivedCategory (EtaleModules.{u, r} Λ X) ⥤ ModuleCat.{max (u + 1) r} Λ :=
   compactlySupportedCohomologyUnbounded.{u, r} k f j Λ ⋙

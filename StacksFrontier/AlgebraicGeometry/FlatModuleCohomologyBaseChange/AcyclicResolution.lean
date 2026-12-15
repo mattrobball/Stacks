@@ -87,7 +87,7 @@ followed by the unit of `Rf'_*` at `ΨL`.
 universe u
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.AlgebraicGeometry.ModuleBaseChange
 
@@ -265,12 +265,12 @@ theorem isIso_complexComparison (w : g' ≫ f = f' ≫ g)
     (G : SheafOfModules.{u} (structureSheafRing S'.toRingedSpace))
     (L : HomotopyCategory.Plus (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (hiso : ∀ n : ℤ, IsIso ((underivedComparison w G).app (L.obj.as.X n)))
-    (hac : ∀ n : ℤ, (modulePushforward f'.toLRSHom.toShHom).rightAcyclic
-      ((totalCoefficients g' f' G).obj (L.obj.as.X n))) :
+    (hac : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (modulePushforward f'.toLRSHom.toShHom)
+      ((totalCoefficients g' f' G).obj (L.obj.as.X n)))) :
     IsIso (complexComparison w G L) := by
   have hunit : IsIso ((modulePushforward f'.toLRSHom.toShHom).rightDerivedFunctorPlusUnith.app
       ((totalCoefficients g' f' G).mapHomotopyCategoryPlus.obj L)) :=
-    Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ hac
+    CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ hac
   have : ∀ n : ℤ, IsIso (((NatTrans.mapHomologicalComplex (underivedComparison w G)
       (ComplexShape.up ℤ)).app L.obj.as).f n) := hiso
   have hc : IsIso ((NatTrans.mapHomologicalComplex (underivedComparison w G)
@@ -338,8 +338,8 @@ theorem isIso_degreewiseComparison_app_of_degreewise (H : IsPullback g' f' f g)
         (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj F)
     (hL : IsIso ((modulePushforward f.toLRSHom.toShHom).rightDerivedFunctorPlusUnith.app L))
     (hiso : ∀ n : ℤ, IsIso ((underivedComparison H.w G).app (L.obj.as.X n)))
-    (hac : ∀ n : ℤ, (modulePushforward f'.toLRSHom.toShHom).rightAcyclic
-      ((totalCoefficients g' f' G).obj (L.obj.as.X n))) (i : ℕ) :
+    (hac : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (modulePushforward f'.toLRSHom.toShHom)
+      ((totalCoefficients g' f' G).obj (L.obj.as.X n)))) (i : ℕ) :
     IsIso ((degreewiseComparison H G hG i).app F) :=
   isIso_degreewiseComparison_app_of_complexComparison H G hG F L e hL
     (isIso_complexComparison H.w G L hiso hac) i

@@ -79,13 +79,15 @@ isomorphism `AlgebraicGeometry.geometricPointFiberBaseChangeIso` identifying the
 * [Stacks Project, Tag 04HX](https://stacks.math.columbia.edu/tag/04HX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -111,7 +113,7 @@ public def structureSharpRing :
     (SmallEtale.structureSheaf B Y.obj Y.property).obj ⟶
       (smallEtaleBaseChange B a).op ⋙ (SmallEtale.structureSheaf B X.obj X.property).obj :=
   Functor.whiskerRight (NatTrans.op (smallEtaleProjection B a))
-    (Scheme.Γ ⋙ forget₂ CommRingCat RingCat)
+    (AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat)
 
 /-- Base change of pointed étale neighborhoods along `a : X ⟶ Y`: an étale neighborhood
 `(V, v̄)` of the image point `ȳ = a ∘ x̄` goes to the étale neighborhood `(X ×_Y V, x̄ × v̄)`
@@ -202,7 +204,7 @@ category of rings out of the étale local ring there.
 
 This is `AlgebraicGeometry.structureSheafStalkToGeometricField`; naming the étale local ring as
 the source keeps the composite with a map of étale local rings typeable without a cast. -/
-private def geometricEval (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S) :
+private def geometricEval (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S) :
     etaleLocalRing B S hS s ⟶ RingCat.of s.residueField :=
   RingCat.ofHom (structureSheafStalkToGeometricField B S hS s)
 
@@ -226,8 +228,8 @@ private theorem etaleLocalRingMap_comp_geometricEval :
       (x.map (B.inclusion.map a)) V) s
   refine Eq.trans ?_ hY.symm
   refine Eq.trans hX ?_
-  exact congrArg (fun k => (Scheme.ΓSpecIso (CommRingCat.of x.residueField)).hom.hom
-      (CommRingCat.Hom.hom (Scheme.Hom.appTop k) s))
+  exact congrArg (fun k => (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of x.residueField)).hom.hom
+      (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appTop k) s))
     (baseChangeEtaleNeighborhood_point_comp_projection B a x (unop V))
 
 /-- The triangle of geometric evaluation maps commutes: evaluating a germ of `(𝒪_Y)_ȳ` at `ȳ` is
@@ -269,3 +271,4 @@ end StalkMap
 end AlgebraicGeometry
 
 end
+end Stacks

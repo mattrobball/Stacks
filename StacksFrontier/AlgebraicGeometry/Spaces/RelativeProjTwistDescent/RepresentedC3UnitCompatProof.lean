@@ -41,13 +41,15 @@ factors that enter it.
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Abstract
 
@@ -90,7 +92,7 @@ theorem unitCompat_of_readings {ZU ZV CU CV DU DV : Type*} [Category ZU] [Catego
 
 end Abstract
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Stacks 03LU round the square of `g`, with the comparison of the two factorizations written as
 the inverse mate `AlgebraicGeometry.Space.representedSquareMate`: the unit companion of
@@ -133,20 +135,20 @@ theorem representedQuasicoherentSchemeUnitIso_eq_representedReindexPullbackIso
     representedQuasicoherentSchemeUnitIso B S hS U =
       (representedSmallEtaleModuleEquivalence B S hS U).functor.mapIso
         (Stacks.SheafOfModules.pullbackUnitIsoTransport
-        (_root_.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom
+        (SmallEtale.toZariskiRingedToposModulesHom
           (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-        (_root_.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso (associatedBigEtaleSite B)
+        (SmallEtale.pullbackModulesToZariskiIso (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property)) ≪≫
       Stacks.SheafOfModules.pullbackUnitIsoTransport (representedReindexHom B S hS U)
         (representedReindexPullbackIso B S hS U) :=
   (representedQuasicoherentSchemeUnitIso_eq B S hS U).trans
     (congrArg (fun e => (representedSmallEtaleModuleEquivalence B S hS U).functor.mapIso
         (Stacks.SheafOfModules.pullbackUnitIsoTransport
-        (_root_.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom
+        (SmallEtale.toZariskiRingedToposModulesHom
           (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-        (_root_.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso (associatedBigEtaleSite B)
+        (SmallEtale.pullbackModulesToZariskiIso (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property)) ≪≫ e)
       (pullbackUnitIsoTransport_pullbackModulesReindexIso_eq_representedReindexPullbackIso
         B S hS U))
@@ -158,12 +160,13 @@ theorem representedQuasicoherentSchemeEquivalence_map_quasicoherentPullbackUnitI
     ((representedQuasicoherentSchemeEquivalence B S hS V).functor.map
       (quasicoherentPullbackUnitIso B S hS g).hom).hom =
     (representedSmallEtaleModuleEquivalence B S hS V).functor.map
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
-          (Stacks.PullbackAlgebra.pullbackUnitIso (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+          (Stacks.PullbackAlgebra.pullbackUnitIso (SmallEtale.schemeHom
             (associatedBigEtaleSite B) g.left).toLRSHom.toShHom).hom) :=
   rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

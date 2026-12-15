@@ -133,13 +133,13 @@ abbrev derivedTriples :=
 `(K, L, M) ↦ RSheafHom(K, RSheafHom(L, M))`. -/
 abbrev iteratedDerivedSheafHomFunctor :
     derivedTriples Rc ⥤ DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf Rc)) :=
-  RingedSite.iteratedHomFunctor (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.iteratedHomFunctor (ringedSite Rc)
 
 /-- The right-hand side of Stacks 08DJ as a trifunctor: the derived internal Hom out of the
 derived tensor product, `(K, L, M) ↦ RSheafHom(K ⊗^L_{O_X} L, M)`. -/
 abbrev derivedTensorSheafHomFunctor :
     derivedTriples Rc ⥤ DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf Rc)) :=
-  RingedSite.tensorHomFunctor (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.tensorHomFunctor (ringedSite Rc)
 
 /-- **The derived currying isomorphism of Stacks 08DJ at a triple of objects.** For objects
 `K`, `L`, `M` of `D(O_X)` on a ringed space, the canonical isomorphism
@@ -154,7 +154,7 @@ tensor product with a K-flat right factor is the total tensor complex. -/
 abbrev derivedCurryIso (K L M : DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf Rc))) :
     ((derivedSheafHom Rc).obj (op K)).obj (((derivedSheafHom Rc).obj (op L)).obj M) ≅
       ((derivedSheafHom Rc).obj (op (((derivedTensor Rc).obj K).obj L))).obj M :=
-  RingedSite.derivedCurryIso (ringedSite Rc) K L M
+  AlgebraicGeometry.RingedSite.derivedCurryIso (ringedSite Rc) K L M
 
 /-- **Stacks 08DJ: the derived currying isomorphism is an isomorphism of trifunctors.** The
 canonical isomorphism of `Stacks.SheafOfModules.derivedCurryIso`, bundled as an isomorphism
@@ -162,13 +162,13 @@ between the trifunctor `(K, L, M) ↦ RSheafHom(K, RSheafHom(L, M))` and the tri
 `(K, L, M) ↦ RSheafHom(K ⊗^L_{O_X} L, M)` on `D(O_X)ᵒᵖ × D(O_X)ᵒᵖ × D(O_X)`. -/
 abbrev derivedCurryNatIso :
     iteratedDerivedSheafHomFunctor Rc ≅ derivedTensorSheafHomFunctor Rc :=
-  RingedSite.derivedCurryNatIso (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.derivedCurryNatIso (ringedSite Rc)
 
 /-- The components of the isomorphism of trifunctors are the canonical isomorphisms. -/
 theorem derivedCurryNatIso_hom_app
     (K L M : DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf Rc))) :
     (derivedCurryNatIso Rc).hom.app (op K, op L, M) = (derivedCurryIso Rc K L M).hom :=
-  RingedSite.derivedCurryNatIso_hom_app (ringedSite Rc) K L M
+  AlgebraicGeometry.RingedSite.derivedCurryNatIso_hom_app (ringedSite Rc) K L M
 
 /-- **Functoriality of the derived currying isomorphism in all three objects.** For morphisms
 `k : K' ⟶ K`, `l : L' ⟶ L` and `m : M ⟶ M'` of `D(O_X)` the square formed by `derivedCurryIso`
@@ -192,7 +192,7 @@ by definition. -/
 theorem derivedSheafHomTensorEquiv_eq
     (K L M : DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf Rc))) :
     derivedSheafHomTensorEquiv Rc K L M =
-      RingedSite.derivedCurryHomEquiv (ringedSite Rc) K L M :=
+      AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc) K L M :=
   rfl
 
 /-- The identification of Stacks 08DK on a ringed space is the ringed-site one, by
@@ -200,7 +200,7 @@ definition. -/
 theorem derivedSheafHomGlobalSectionsEquiv_eq
     (L M : DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf Rc))) :
     derivedSheafHomGlobalSectionsEquiv Rc L M =
-      RingedSite.derivedSheafHomGlobalSectionsEquiv (ringedSite Rc) L M :=
+      AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv (ringedSite Rc) L M :=
   rfl
 
 /-- **Stacks 08DJ recovers Stacks 08DI on `H⁰(X, -)`.** The tensor--internal-Hom bijection
@@ -217,21 +217,21 @@ theorem derivedSheafHomTensorEquiv_eq_globalSectionsCurry
     derivedSheafHomTensorEquiv Rc K L M =
       @AddEquiv.trans _ _ _
         (Preadditive.homGroup (C := DerivedCategory (StructureSheafModules Rc)) K
-          (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)).toAdd _
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)).toAdd _
         (Preadditive.homGroup (C := DerivedCategory (StructureSheafModules Rc))
           (((derivedTensorProductFunctor (ringedSite Rc)).obj K).obj L) M).toAdd
         (@AddEquiv.symm _ _ _
           (Preadditive.homGroup (C := DerivedCategory (StructureSheafModules Rc)) K
-            (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)).toAdd
+            (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)).toAdd
           (derivedSheafHomGlobalSectionsEquiv Rc K
-            (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
+            (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
               (op L)).obj M)))
         (@AddEquiv.trans _ _ _ _ _
           (Preadditive.homGroup (C := DerivedCategory (StructureSheafModules Rc))
             (((derivedTensorProductFunctor (ringedSite Rc)).obj K).obj L) M).toAdd
           (((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).mapIso
               ((derivedModuleGlobalSections (ringedSite Rc)).mapIso
-                (RingedSite.derivedCurryIso (ringedSite Rc) K L
+                (AlgebraicGeometry.RingedSite.derivedCurryIso (ringedSite Rc) K L
                   M))).addCommGroupIsoToAddEquiv)
           (derivedSheafHomGlobalSectionsEquiv Rc
             (((derivedTensorProductFunctor (ringedSite Rc)).obj K).obj L) M)) :=
@@ -245,31 +245,31 @@ theorem derivedSheafHomTensorEquiv_globalSections
     (K L M : DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf Rc)))
     (x : ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
       ((derivedModuleGlobalSections (ringedSite Rc)).obj
-        (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).obj
-          (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M))) :
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).obj
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M))) :
         Type u)) :
     derivedSheafHomTensorEquiv Rc K L M
         (derivedSheafHomGlobalSectionsEquiv Rc K
-          (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M) x) =
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M) x) =
       derivedSheafHomGlobalSectionsEquiv Rc
           (((derivedTensorProductFunctor (ringedSite Rc)).obj K).obj L) M
         ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
           ((derivedModuleGlobalSections (ringedSite Rc)).map
-            (RingedSite.derivedCurryIso (ringedSite Rc) K L M).hom) x) := by
+            (AlgebraicGeometry.RingedSite.derivedCurryIso (ringedSite Rc) K L M).hom) x) := by
   refine (congrArg (fun equivalence => equivalence
     (derivedSheafHomGlobalSectionsEquiv Rc K
-      (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M) x))
+      (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M) x))
     (derivedSheafHomTensorEquiv_eq_globalSectionsCurry Rc K L M)).trans ?_
   exact congrArg (fun sectionValue => derivedSheafHomGlobalSectionsEquiv Rc
       (((derivedTensorProductFunctor (ringedSite Rc)).obj K).obj L) M
         ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
           ((derivedModuleGlobalSections (ringedSite Rc)).map
-            (RingedSite.derivedCurryIso (ringedSite Rc) K L M).hom) sectionValue))
+            (AlgebraicGeometry.RingedSite.derivedCurryIso (ringedSite Rc) K L M).hom) sectionValue))
     (@AddEquiv.symm_apply_apply _ _ _
       (Preadditive.homGroup (C := DerivedCategory (StructureSheafModules Rc)) K
-        (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)).toAdd
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)).toAdd
       (derivedSheafHomGlobalSectionsEquiv Rc K
-        (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)) x)
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)) x)
 
 end GlobalSections
 
@@ -288,11 +288,11 @@ theorem derivedCurryIso_comparison
     (hB : IsKFlat Rc B) [I.IsKInjective] :
     (derivedCurryIso Rc (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj B)
             (DerivedCategory.Q.obj I)).hom ≫
-        (RingedSite.tensorHomRepresentativeIso (ringedSite Rc) A B I hB).hom =
-      (RingedSite.iteratedHomRepresentativeIso (ringedSite Rc) A B I hB).hom ≫
+        (AlgebraicGeometry.RingedSite.tensorHomRepresentativeIso (ringedSite Rc) A B I hB).hom =
+      (AlgebraicGeometry.RingedSite.iteratedHomRepresentativeIso (ringedSite Rc) A B I hB).hom ≫
         DerivedCategory.Q.map
-          (RingedSite.sheafHomTensorCurryIso (ringedSite Rc) A B I).hom :=
-  RingedSite.derivedCurryIso_comparison (ringedSite Rc) A B I hB
+          (AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso (ringedSite Rc) A B I).hom :=
+  AlgebraicGeometry.RingedSite.derivedCurryIso_comparison (ringedSite Rc) A B I hB
 
 /-- The content of Stacks 08DJ for a ringed space `(X, O_X)`, as a single datum: the canonical
 isomorphism
@@ -321,21 +321,21 @@ structure DerivedCurryingData where
     derivedSheafHomTensorEquiv Rc K L M =
       @AddEquiv.trans _ _ _
         (Preadditive.homGroup (C := DerivedCategory (StructureSheafModules Rc)) K
-          (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)).toAdd _
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)).toAdd _
         (Preadditive.homGroup (C := DerivedCategory (StructureSheafModules Rc))
           (((derivedTensorProductFunctor (ringedSite Rc)).obj K).obj L) M).toAdd
         (@AddEquiv.symm _ _ _
           (Preadditive.homGroup (C := DerivedCategory (StructureSheafModules Rc)) K
-            (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)).toAdd
+            (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)).toAdd
           (derivedSheafHomGlobalSectionsEquiv Rc K
-            (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
+            (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
               (op L)).obj M)))
         (@AddEquiv.trans _ _ _ _ _
           (Preadditive.homGroup (C := DerivedCategory (StructureSheafModules Rc))
             (((derivedTensorProductFunctor (ringedSite Rc)).obj K).obj L) M).toAdd
           (((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).mapIso
               ((derivedModuleGlobalSections (ringedSite Rc)).mapIso
-                (RingedSite.derivedCurryIso (ringedSite Rc) K L
+                (AlgebraicGeometry.RingedSite.derivedCurryIso (ringedSite Rc) K L
                   M))).addCommGroupIsoToAddEquiv)
           (derivedSheafHomGlobalSectionsEquiv Rc
             (((derivedTensorProductFunctor (ringedSite Rc)).obj K).obj L) M))

@@ -29,11 +29,13 @@ isomorphism `A ⧸ ker (A → S) ≃ₐ[A] S` of `Ideal.quotientKerAlgEquivOfSur
 and no finiteness are used.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
 
 namespace IsBaseChange
+open scoped _root_.IsBaseChange
 
 variable {A S M N : Type*} [CommRing A] [CommRing S] [Algebra A S] [AddCommGroup M]
   [Module A M] [AddCommGroup N] [Module A N] [Module S N] [IsScalarTower A S N]
@@ -97,10 +99,10 @@ theorem of_surjective_of_ker_eq_ker_smul_top
     IsBaseChange S f := by
   have h₀ : IsBaseChange S (TensorProduct.mk A S M 1) := TensorProduct.isBaseChange A M S
   have hmksurj : Function.Surjective (TensorProduct.mk A S M 1) :=
-    h₀.surjective_of_surjective_algebraMap hs
+    (IsBaseChange.surjective_of_surjective_algebraMap h₀ hs)
   have hmkzero : ∀ y : M, (TensorProduct.mk A S M 1) y = 0 ↔
       y ∈ RingHom.ker (algebraMap A S) • (⊤ : Submodule A M) :=
-    h₀.eq_zero_iff_mem_ker_smul_top hs
+    (IsBaseChange.eq_zero_iff_mem_ker_smul_top h₀ hs)
   have hlift : ∀ x : M, (h₀.lift f) ((TensorProduct.mk A S M 1) x) = f x := h₀.lift_eq f
   have hbij : Function.Bijective (h₀.lift f) := by
     refine ⟨?_, ?_⟩
@@ -122,3 +124,4 @@ theorem of_surjective_of_ker_eq_ker_smul_top
 end IsBaseChange
 
 end
+end Stacks

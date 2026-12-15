@@ -45,7 +45,7 @@ variable {A : Type u} [CommRing A] (I : Ideal A) (X : Over (Spec (.of A)))
 theorem idealPowerSmul_one {n m : ℕ} (h : m ≤ n) (hq : m ≤ 0 + n) (hone : (1 : A) ∈ I ^ 0) :
     idealPowerSmul I X F hq (1 : A) hone =
       idealPowerMultipleMap (baseIdealSheaf A I X.hom) F h :=
-  cancel_sheafSubmodule_ι _ _ _
+  AlgebraicGeometry.cancel_sheafSubmodule_ι _ _ _
     (((idealPowerSmul_comp_ι I X F hq (1 : A) hone).trans
         ((congrArg (fun ψ : F ⟶ F ↦ (idealPowerSub I X F n).ι ≫ ψ)
             (one_smul A (𝟙 F))).trans (Category.comp_id _))).trans

@@ -24,13 +24,15 @@ isomorphisms on cohomology in every degree `> m` and surjective in degree `m`, t
 * [Stacks Project, Tag 08FT](https://stacks.math.columbia.edu/tag/08FT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Terminal
 
@@ -49,7 +51,7 @@ attribute [local instance] preservesFiniteLimitsOverFunctor preservesFiniteColim
 
 /-- If the members of a covering of a terminal object are covered by objects satisfying `Q`, then
 every object has a covering by objects satisfying `Q`. -/
-private theorem _root_.CategoryTheory.GrothendieckTopology.exists_covering_of_terminal_covering
+private theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.exists_covering_of_terminal_covering
     {C : Type*} [Category C] (J : GrothendieckTopology C) {T : C} (hT : IsTerminal T)
     (S : Presieve T) (hS : Sieve.generate S ∈ J T) (Q : C → Prop)
     (hkey : ∀ ⦃V⦄ (f : V ⟶ T), S f →
@@ -94,13 +96,13 @@ theorem isPseudoCoherentFrom_of_covering_of_terminal
     ⟨DerivedCategory.Q.objPreimage E, DerivedCategory.Q.objObjPreimageIso E⟩
   refine ⟨K, ?_, ⟨eK⟩⟩
   intro U
-  refine X.J.exists_covering_of_terminal_covering hT S hS
+  refine (CategoryTheory.GrothendieckTopology.exists_covering_of_terminal_covering X.J hT S hS
     (fun W => ∃ P : CochainComplex
         (SheafOfModules.{0} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W)) ℤ,
       IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W) P ∧
       ∃ α : P ⟶ X.restrictComplex K W,
         (∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap α j)) ∧
-        Epi (HomologicalComplex.homologyMap α m)) ?_ U
+        Epi (HomologicalComplex.homologyMap α m))) ?_ U
   intro V f hf
   obtain ⟨P, hP, α, hiso, hepi⟩ := hdata f hf
   have erep : DerivedCategory.Q.obj (X.restrictComplex K V) ≅
@@ -124,3 +126,4 @@ end Terminal
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

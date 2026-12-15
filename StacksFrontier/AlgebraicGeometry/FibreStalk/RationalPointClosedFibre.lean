@@ -69,9 +69,10 @@ tautological image point, which is `ideal_map_stalkMapAt`.
 * [Stacks Project, Tag 0C0X](https://stacks.math.columbia.edu/tag/0C0X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -87,7 +88,7 @@ private lemma eqToHom_fiber_comp_fiberι {W S : Scheme.{u}} (h : W ⟶ S) {x y :
 to the same ideal of the local ring of `X` at `x` as the maximal ideal at `f x` itself. -/
 private lemma ideal_map_stalkMapAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y)
     (hy : f x = y) :
-    Ideal.map (f.stalkMapAt x y hy) (IsLocalRing.maximalIdeal (Y.presheaf.stalk y)) =
+    Ideal.map ((AlgebraicGeometry.Scheme.Hom.stalkMapAt f x y hy)) (IsLocalRing.maximalIdeal (Y.presheaf.stalk y)) =
       Ideal.map (f.stalkMap x).hom
         (IsLocalRing.maximalIdeal (Y.presheaf.stalk (f x))) := by
   subst hy
@@ -133,7 +134,7 @@ theorem exists_ringEquiv_quotient_stalk_fiberι {W S : Scheme.{u}} (h : W ⟶ S)
             (IsLocalRing.maximalIdeal (S.presheaf.stalk (h (h.fiberι x z))))) ≃+*
           (h.fiber x).presheaf.stalk z,
       ∀ b, E (Ideal.Quotient.mk _ b) = ((h.fiberι x).stalkMap z).hom b := by
-  have hw : h (h.fiberι x z) = x := h.apply_fiberι x z
+  have hw : h (h.fiberι x z) = x := (AlgebraicGeometry.Scheme.Hom.apply_fiberι h x z)
   refine exists_ringEquiv_quotient_stalk_of_iso h (eqToIso (congrArg h.fiber hw.symm))
     (h.fiberι (h (h.fiberι x z))) (h.fiberι x) (eqToHom_fiber_comp_fiberι h hw.symm) z
     (h.asFiber (h.fiberι x z)) ?_ (quotientStalk_bridge h (h.fiberι x z))
@@ -147,7 +148,7 @@ maximal ideal of the local ring of `S` at `x`. -/
 theorem exists_ringEquiv_quotient_stalk_fiber {W S : Scheme.{u}} (h : W ⟶ S) (x : S)
     (z : h.fiber x) :
     ∃ E : (W.presheaf.stalk (h.fiberι x z) ⧸
-          Ideal.map (h.stalkMapAt (h.fiberι x z) x (h.apply_fiberι x z))
+          Ideal.map ((AlgebraicGeometry.Scheme.Hom.stalkMapAt h (h.fiberι x z) x ((AlgebraicGeometry.Scheme.Hom.apply_fiberι h x z))))
             (IsLocalRing.maximalIdeal (S.presheaf.stalk x))) ≃+*
           (h.fiber x).presheaf.stalk z,
       ∀ b, E (Ideal.Quotient.mk _ b) = ((h.fiberι x).stalkMap z).hom b := by
@@ -161,8 +162,8 @@ pullback of `h` along `s` is the scheme-theoretic fibre of `h` at `x`, isomorphi
 theorem exists_iso_fiber_pullback_of_fac {W S T : Scheme.{u}} (h : W ⟶ S) (x : S)
     {i : T ⟶ Spec (S.residueField x)} [IsIso i] {s : T ⟶ S}
     (hfac : i ≫ S.fromSpecResidueField x = s) :
-    ∃ e : h.fiber x ≅ pullback h s, e.hom ≫ pullback.fst h s = h.fiberι x := by
-  have h₁ : IsPullback (𝟙 (pullback h (S.fromSpecResidueField x)))
+    ∃ e : h.fiber x ≅ Limits.pullback h s, e.hom ≫ pullback.fst h s = h.fiberι x := by
+  have h₁ : IsPullback (𝟙 (Limits.pullback h (S.fromSpecResidueField x)))
       (pullback.snd h (S.fromSpecResidueField x) ≫ inv i)
       (pullback.snd h (S.fromSpecResidueField x)) i := IsPullback.of_horiz_isIso ⟨by simp⟩
   have h₂ := h₁.paste_horiz (IsPullback.of_hasPullback h (S.fromSpecResidueField x))
@@ -174,7 +175,7 @@ section `s` of a structure morphism `q : S ⟶ Spec k`, the pullback of `h` alon
 scheme-theoretic fibre of `h` at the point `s` picks out, isomorphically over `W`. -/
 theorem exists_iso_fiber_pullback_of_isSection {k : Type u} [Field k] {W S : Scheme.{u}}
     (h : W ⟶ S) {q : S ⟶ Spec (.of k)} {s : Spec (.of k) ⟶ S} (hs : s ≫ q = 𝟙 _) :
-    ∃ e : h.fiber (s.base (IsLocalRing.closedPoint k)) ≅ pullback h s,
+    ∃ e : h.fiber (s.base (IsLocalRing.closedPoint k)) ≅ Limits.pullback h s,
       e.hom ≫ pullback.fst h s = h.fiberι (s.base (IsLocalRing.closedPoint k)) := by
   obtain ⟨ψ, hψ, hfac⟩ := exists_isIso_residueField_hom_of_isSection hs
   have := hψ
@@ -184,7 +185,7 @@ theorem exists_iso_fiber_pullback_of_isSection {k : Type u} [Field k] {W S : Sch
 /-- A point of the pullback of `h : W ⟶ S` along a `k`-point `s` of `S` lies over the point of
 `S` that `s` picks out. -/
 theorem apply_pullback_fst_of_point {k : Type u} [Field k] {W S : Scheme.{u}} (h : W ⟶ S)
-    (s : Spec (.of k) ⟶ S) (p : ↥(pullback h s)) :
+    (s : Spec (.of k) ⟶ S) (p : ↥(Limits.pullback h s)) :
     h (pullback.fst h s p) = s.base (IsLocalRing.closedPoint k) := by
   have hp : pullback.snd h s p = IsLocalRing.closedPoint k :=
     Subsingleton.elim (α := PrimeSpectrum _) _ _
@@ -197,11 +198,11 @@ local ring of the pullback of `h` along `s` at a point `p` is the quotient of th
 ring of `S` at the image of that point, written tautologically. -/
 theorem exists_ringEquiv_quotient_stalk_pullback_fst_of_isSection {k : Type u} [Field k]
     {W S : Scheme.{u}} (h : W ⟶ S) {q : S ⟶ Spec (.of k)} {s : Spec (.of k) ⟶ S}
-    (hs : s ≫ q = 𝟙 _) (p : ↥(pullback h s)) :
+    (hs : s ≫ q = 𝟙 _) (p : ↥(Limits.pullback h s)) :
     ∃ E : (W.presheaf.stalk (pullback.fst h s p) ⧸
           Ideal.map (h.stalkMap (pullback.fst h s p)).hom
             (IsLocalRing.maximalIdeal (S.presheaf.stalk (h (pullback.fst h s p))))) ≃+*
-          (pullback h s).presheaf.stalk p,
+          (Limits.pullback h s).presheaf.stalk p,
       ∀ b, E (Ideal.Quotient.mk _ b) = ((pullback.fst h s).stalkMap p).hom b := by
   obtain ⟨e, he⟩ := exists_iso_fiber_pullback_of_isSection h hs
   refine exists_ringEquiv_quotient_stalk_of_iso h e.symm
@@ -217,13 +218,13 @@ local ring of the pullback of `h` along `s` at a point `p` is the quotient of th
 ring of `S` at the point `s` picks out. -/
 theorem exists_ringEquiv_quotient_stalk_pullback_of_isSection {k : Type u} [Field k]
     {W S : Scheme.{u}} (h : W ⟶ S) {q : S ⟶ Spec (.of k)} {s : Spec (.of k) ⟶ S}
-    (hs : s ≫ q = 𝟙 _) (p : ↥(pullback h s)) :
+    (hs : s ≫ q = 𝟙 _) (p : ↥(Limits.pullback h s)) :
     ∃ E : (W.presheaf.stalk (pullback.fst h s p) ⧸
-          Ideal.map (h.stalkMapAt (pullback.fst h s p) (s.base (IsLocalRing.closedPoint k))
-              (apply_pullback_fst_of_point h s p))
+          Ideal.map ((AlgebraicGeometry.Scheme.Hom.stalkMapAt h (pullback.fst h s p) (s.base (IsLocalRing.closedPoint k))
+              (apply_pullback_fst_of_point h s p)))
             (IsLocalRing.maximalIdeal
               (S.presheaf.stalk (s.base (IsLocalRing.closedPoint k))))) ≃+*
-          (pullback h s).presheaf.stalk p,
+          (Limits.pullback h s).presheaf.stalk p,
       ∀ b, E (Ideal.Quotient.mk _ b) = ((pullback.fst h s).stalkMap p).hom b := by
   rw [ideal_map_stalkMapAt]
   exact exists_ringEquiv_quotient_stalk_pullback_fst_of_isSection h hs p
@@ -231,3 +232,4 @@ theorem exists_ringEquiv_quotient_stalk_pullback_of_isSection {k : Type u} [Fiel
 end AlgebraicGeometry
 
 end
+end Stacks

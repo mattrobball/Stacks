@@ -162,6 +162,7 @@ the tagged statements.
 * [Stacks Project, Tag 02N0](https://stacks.math.columbia.edu/tag/02N0)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.RingedSite.moduleHasSheafify
   AlgebraicGeometry.RingedSite.moduleWEqualsLocallyBijective
@@ -171,11 +172,12 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   SheafOfModules.hasSheafify_commRingCat
@@ -208,7 +210,7 @@ theorem isMittagLefflerCategorical_of_proDominated_adicQuotient.{z, s}
   isMittagLefflerCategorical_of_proDominated F (adicQuotientModuleSystem Λ I N) c
     (surjective_adicQuotientModuleSystem_map Λ I N) β hβ α hαβ
 
-variable (X : Scheme.{u}) (Λ : Type r) [CommRing Λ]
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type r) [CommRing Λ]
 
 /-- The constant sheaf of a coefficient module, read as a sheaf of modules over the constant
 coefficient ring sheaf. -/
@@ -216,7 +218,7 @@ def constantSheafOverCoefficients :
     ModuleCat.{max (u + 1) r w} Λ ⥤
       RingedSite.Modules.{u + 1, u, max (u + 1) r w}
         (constantCoefficientRingedSite.{u, r, w} X Λ) :=
-  constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ) ⋙
+  constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ) ⋙
     moduleSheafOverConstantCoefficientsFunctor.{u, r, w} X Λ
 
 /-- An object of `D(X_proét, Λ)` is isomorphic to a complex of constant sheaves of
@@ -267,7 +269,7 @@ such that on each `U_i` the restriction of `K` has a model by a bounded complex 
 constant sheaves of finite projective `Λ^∧`-modules. -/
 def HasFiniteDisjointCompletedConstantModel (K : DerivedSheaves.{u, r, w} X Λ) : Prop :=
   ∃ (n : ℕ) (U : Fin n → X.Opens),
-    Pairwise (fun i j => Disjoint (U i) (U j)) ∧ ⨆ i, U i = ⊤ ∧
+    _root_.Pairwise (fun i j => Disjoint (U i) (U j)) ∧ ⨆ i, U i = ⊤ ∧
     ∀ i, ∃ ρ : CoefficientRestriction.{u, r, w} Λ (U i).ι,
       IsCompletedConstantComplexModel.{u, r, w} (U i).toScheme Λ I (ρ.derived.obj K)
 
@@ -281,7 +283,7 @@ def reductionSectionsObj (Tn : ∀ n : ℕ, DerivedReduction.{u, r, w} X Λ (I ^
   haveI := RingedSite.moduleWEqualsLocallyBijective.{u + 1, u, max (u + 1) r w}
     (constantCoefficientRingedSite.{u, r, w} X (Λ ⧸ I ^ n)).J
   (ModuleCat.restrictScalars (Ideal.Quotient.mk (I ^ n))).obj
-    (((sheafSections (Scheme.ProEt.topology X)
+    (((sheafSections (AlgebraicGeometry.Scheme.ProEt.topology X)
         (ModuleCat.{max (u + 1) r w} (Λ ⧸ I ^ n))).obj (op (⊤_ X.ProEt))).obj
       ((toCoefficientModuleSheaf.{u, r, w} X (Λ ⧸ I ^ n)).obj
         ((DerivedCategory.homologyFunctor
@@ -304,7 +306,7 @@ section Statements
 
 variable [IsNoetherianRing Λ]
   [∀ U : X.ProEt,
-    HasWeakSheafify ((Scheme.ProEt.topology X).over U) (ModuleCat.{max (u + 1) r w} (Λ ⧸ I))]
+    HasWeakSheafify ((AlgebraicGeometry.Scheme.ProEt.topology X).over U) (ModuleCat.{max (u + 1) r w} (Λ ⧸ I))]
   [∀ U : (constantCoefficientRingedSite.{u, r, w} X (Λ ⧸ I)).C,
     haveI := RingedSite.moduleHasSheafify.{u + 1, u, max (u + 1) r w}
       ((constantCoefficientRingedSite.{u, r, w} X (Λ ⧸ I)).over U).J
@@ -347,7 +349,7 @@ This is infrastructure, not Stacks 09C3: the covering, which is the whole conten
 is a hypothesis here. It is the shape change that lets a future proof of 09C3 — which will have
 to produce the covering from Stacks 09BQ, 09BP, idempotent lifting along `Λ^∧ = lim Λ/Iⁿ` and
 Stacks 09C2 — be stated against the library's `IsAdicLisseDerivedSheaf` of Stacks 09C4 (1). -/
-theorem hasFiniteDisjointCompletedConstantModel_of_constantDifferentialModel [IsAffine X]
+theorem hasFiniteDisjointCompletedConstantModel_of_constantDifferentialModel [AlgebraicGeometry.IsAffine X]
     (_hX : ProetaleWContractible.IsWeaklyContractibleObj X)
     (T : DerivedReduction.{u, r, w} X Λ I)
     (D : ∀ U : (constantCoefficientRingedSite.{u, r, w} X (Λ ⧸ I)).C,
@@ -365,13 +367,13 @@ theorem hasFiniteDisjointCompletedConstantModel_of_constantDifferentialModel [Is
         (constantCoefficientRingedSite.{u, r, w} X (Λ ⧸ I)).J
       haveI := RingedSite.moduleWEqualsLocallyBijective.{u + 1, u, max (u + 1) r w}
         (constantCoefficientRingedSite.{u, r, w} X (Λ ⧸ I)).J
-      ∀ i : ℤ, Stacks.ConstantSheaf.IsLocallyConstant (Scheme.ProEt.topology X)
+      ∀ i : ℤ, Stacks.ConstantSheaf.IsLocallyConstant (AlgebraicGeometry.Scheme.ProEt.topology X)
         ((toCoefficientModuleSheaf.{u, r, w} X (Λ ⧸ I)).obj
           ((DerivedCategory.homologyFunctor
             (RingedSite.Modules.{u + 1, u, max (u + 1) r w}
               (constantCoefficientRingedSite.{u, r, w} X (Λ ⧸ I))) i).obj (T.baseChange.obj K))))
     (hmodel : ∃ (n : ℕ) (U : Fin n → X.Opens),
-      Pairwise (fun i j => Disjoint (U i) (U j)) ∧ ⨆ i, U i = ⊤ ∧
+      _root_.Pairwise (fun i j => Disjoint (U i) (U j)) ∧ ⨆ i, U i = ⊤ ∧
       ∀ i,
         haveI := RingedSite.moduleHasSheafify.{u + 1, u, max (u + 1) r w}
           (constantCoefficientRingedSite.{u, r, w} (U i).toScheme Λ).J
@@ -400,7 +402,7 @@ theorem hasFiniteDisjointCompletedConstantModel_of_constantDifferentialModel [Is
     exact fun k hk => hF (M.isZero_of_isStrictlyLE b k hk)
 
 omit [∀ U : X.ProEt,
-  HasWeakSheafify ((Scheme.ProEt.topology X).over U) (ModuleCat.{max (u + 1) r w} (Λ ⧸ I))] in
+  HasWeakSheafify ((AlgebraicGeometry.Scheme.ProEt.topology X).over U) (ModuleCat.{max (u + 1) r w} (Λ ⧸ I))] in
 /-- **The pro-domination step of the proof of Stacks 09C5.** Let `X` be an affine scheme, `K`
 an object of `D(X_proét, Λ)` and `t` any family of transition maps for the modules
 `H⁰(X, K ⊗_Λ^L Λ/Iⁿ)`. If the resulting inverse system is pro-dominated, with shift `c`, by the
@@ -412,7 +414,7 @@ data `N`, `c`, `α`, `β` is an input, and the transition maps are arbitrary, so
 Stacks 09C5. The hypotheses `_hX`, `_hK` and `_hconstant` are not used. Stacks 09C5 itself, with
 the canonical transition maps and no pro-domination input, is
 `AlgebraicGeometry.ProEtale.isMittagLefflerCategorical_derivedReductionSectionsSystem`. -/
-theorem isMittagLefflerCategorical_reductionSectionsSystem [IsAffine X]
+theorem isMittagLefflerCategorical_reductionSectionsSystem [AlgebraicGeometry.IsAffine X]
     (_hX : ProetaleWContractible.IsWeaklyContractibleObj X)
     (T : DerivedReduction.{u, r, w} X Λ I)
     (D : ∀ U : (constantCoefficientRingedSite.{u, r, w} X (Λ ⧸ I)).C,
@@ -458,3 +460,4 @@ end Statements
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

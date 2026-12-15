@@ -51,13 +51,14 @@ ring `R`, but the canonical map has the scalars of its source and target forgott
 * [Stacks Project, Tag 0B6E](https://stacks.math.columbia.edu/tag/0B6E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open Stacks.Cohomology.ModuleSections CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open Stacks.Cohomology.ModuleSections _root_.CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -311,7 +312,7 @@ theorem repIso_hom_comp_quotientCompQhIso_inv
               (Rep.{u, u, u, u, u, o} X R K).algebra).obj
             (DifferentialGradedModule.propertyPModel.{o, u, 0}
               (Rep.{u, u, u, u, u, o} X R K).algebra M)) :=
-  comp_comp_cancel_right _ _ _ _
+  CategoryTheory.comp_comp_cancel_right _ _ _ _
     (Iso.hom_inv_id_app (DerivedCategory.quotientCompQhIso (TensorModO.{u, u, u, u, u} X))
       ((tensorWithComplexDG.{u, u, u, u, u, o} X R K).functor.obj
         (DifferentialGradedModule.propertyPModel.{o, u, 0}
@@ -759,3 +760,4 @@ theorem tensorWithComplexDerivedHomMapDerived_homology
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

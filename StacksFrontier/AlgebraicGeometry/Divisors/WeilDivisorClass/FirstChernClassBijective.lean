@@ -44,17 +44,19 @@ makes the first Chern class injective, by Tag 0BE8, so a surjective one is an is
 * [Stacks Project, Tag 0BE7](https://stacks.math.columbia.edu/tag/0BE7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] schemePicardGroupAddCommGroup
 
-variable (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- A scheme whose local rings are unique factorization domains is normal: a unique
 factorization domain is integrally closed, which is Tag 0AFV.
 
@@ -164,3 +166,4 @@ theorem forall_uniqueFactorizationMonoid_stalk_iff_isNormal_and_surjective_and_p
 end AlgebraicGeometry
 
 end
+end Stacks

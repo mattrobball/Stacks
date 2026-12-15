@@ -65,14 +65,16 @@ whose inverse image is exact.
 * [Stacks Project, Tag 0783](https://stacks.math.columbia.edu/tag/0783)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open ZeroObject
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ v₅ u₅
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -83,37 +85,37 @@ variable {𝒜 : Type u₁} [Category.{v₁} 𝒜] [Abelian 𝒜]
   {𝒬 : Type u₄} [Category.{v₄} 𝒬] [Preadditive 𝒬]
   {ℛ : Type u₅} [Category.{v₅} ℛ] [Abelian ℛ]
   {iB : 𝒬 ⥤ ℬ} {QB : ℬ ⥤ 𝒬} (adjB : iB ⊣ QB) [iB.Full] [iB.Faithful] [QB.Additive]
-  (LB : ObjectProperty ℬ) [LB.IsWeakSerreClass] (hiB : ∀ X, LB (iB.obj X))
+  (LB : ObjectProperty ℬ) [(CategoryTheory.ObjectProperty.IsWeakSerreClass LB)] (hiB : ∀ X, LB (iB.obj X))
   [PreservesFiniteColimits (LB.ι ⋙ QB)]
   {iC : ℛ ⥤ 𝒞} {QC : 𝒞 ⥤ ℛ} (adjC : iC ⊣ QC) [iC.Full] [iC.Faithful] [QC.Additive]
-  (LC : ObjectProperty 𝒞) [LC.IsWeakSerreClass] (hiC : ∀ X, LC (iC.obj X))
+  (LC : ObjectProperty 𝒞) [(CategoryTheory.ObjectProperty.IsWeakSerreClass LC)] (hiC : ∀ X, LC (iC.obj X))
   [PreservesFiniteColimits (LC.ι ⋙ QC)]
 
 /-- The `ℤ`-graded object of an `ℕ`-graded one, zero in negative degrees: the abutment of a
 first quadrant spectral sequence converging to an `ℕ`-graded object. -/
-def _root_.CategoryTheory.Limits.extendNatByZero {𝒟 : Type*} [Category 𝒟] [HasZeroObject 𝒟]
+def _root_.Stacks.CategoryTheory.Limits.extendNatByZero {𝒟 : Type*} [Category 𝒟] [HasZeroObject 𝒟]
     (H : ℕ → 𝒟) : ℤ → 𝒟
   | (n : ℕ) => H n
   | .negSucc _ => 0
 
 /-- In a degree `n : ℕ`, `extendNatByZero H` is `H n`. -/
 @[simp]
-lemma _root_.CategoryTheory.Limits.extendNatByZero_natCast {𝒟 : Type*} [Category 𝒟]
-    [HasZeroObject 𝒟] (H : ℕ → 𝒟) (n : ℕ) : extendNatByZero H n = H n :=
+lemma _root_.Stacks.CategoryTheory.Limits.extendNatByZero_natCast {𝒟 : Type*} [Category 𝒟]
+    [HasZeroObject 𝒟] (H : ℕ → 𝒟) (n : ℕ) : Limits.extendNatByZero H n = H n :=
   rfl
 
 /-- In every negative degree, `extendNatByZero H` is a zero object. -/
-lemma _root_.CategoryTheory.Limits.isZero_extendNatByZero_negSucc {𝒟 : Type*} [Category 𝒟]
-    [HasZeroObject 𝒟] (H : ℕ → 𝒟) (n : ℕ) : IsZero (extendNatByZero H (.negSucc n)) :=
+lemma _root_.Stacks.CategoryTheory.Limits.isZero_extendNatByZero_negSucc {𝒟 : Type*} [Category 𝒟]
+    [HasZeroObject 𝒟] (H : ℕ → 𝒟) (n : ℕ) : IsZero (Limits.extendNatByZero H (.negSucc n)) :=
   isZero_zero 𝒟
 
 /-- A weak Serre class containing the `ℕ`-indexed `R^mF X` contains all the `ℤ`-indexed
 `R^qF X`, since these vanish in negative degrees. -/
 private theorem prop_rightDerivedPlus_obj {C : Type u₁} [Category.{v₁} C] [Abelian C]
     {D : Type u₂} [Category.{v₂} D] [Abelian D] [EnoughInjectives C] [HasDerivedCategory C]
-    [HasDerivedCategory D] (F : C ⥤ D) [F.Additive] (P : ObjectProperty D) [P.IsWeakSerreClass]
+    [HasDerivedCategory D] (F : C ⥤ D) [F.Additive] (P : ObjectProperty D) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
     (X : C) (h : ∀ m : ℕ, P ((F.rightDerived m).obj X)) (q : ℤ) :
-    P ((F.rightDerivedPlus q).obj X) := by
+    P (((rightDerivedPlus F q)).obj X) := by
   rcases lt_or_ge q 0 with hq | hq
   · exact P.prop_of_isZero (isZero_rightDerivedPlus_of_neg F X q hq)
   · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hq
@@ -153,7 +155,7 @@ theorem exists_spectralSequence_rightDerived_comp_coreflection
         QC.obj ((G.rightDerived p).obj (iB.obj (QB.obj ((F.rightDerived q).obj X)))))) ∧
       (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 2 le_rfl).X (p, q))) ∧
       SpectralSequence.AbutsTo E
-        (extendNatByZero fun n => QC.obj ((H.rightDerived n).obj X)) := by
+        (Limits.extendNatByZero fun n => QC.obj ((H.rightDerived n).obj X)) := by
   let := HasDerivedCategory.standard 𝒜
   let := HasDerivedCategory.standard ℬ
   let := HasDerivedCategory.standard 𝒞
@@ -162,12 +164,12 @@ theorem exists_spectralSequence_rightDerived_comp_coreflection
     (fun I hI => Stacks.Cohomology.Leray.rightAcyclic_of_injective G (F.obj I) (hinj I hI))
     ((DerivedCategory.Plus.singleFunctor 𝒜 0).obj X)
   obtain ⟨E₀, -, hE₂, habuts₀⟩ := hK _ (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
-  let E := E₀.shiftStart (show (0 : ℤ) ≤ 2 by omega)
+  let E := (SpectralSequence.shiftStart E₀ (show (0 : ℤ) ≤ 2 by omega))
   have habuts : SpectralSequence.AbutsTo E _ := habuts₀.shiftStart (show (0 : ℤ) ≤ 2 by omega)
   -- the `ℤ`-indexed and `ℕ`-indexed derived functors
-  have hXplus : ∀ q : ℤ, LB ((F.rightDerivedPlus q).obj X) :=
+  have hXplus : ∀ q : ℤ, LB (((rightDerivedPlus F q)).obj X) :=
     prop_rightDerivedPlus_obj F LB X hX
-  have hGplus : ∀ Y, LB Y → ∀ p : ℤ, LC ((G.rightDerivedPlus p).obj Y) := fun Y hY =>
+  have hGplus : ∀ Y, LB Y → ∀ p : ℤ, LC (((rightDerivedPlus G p)).obj Y) := fun Y hY =>
     prop_rightDerivedPlus_obj G LC Y (hG Y hY)
   -- the second page lies in `L_𝒞`
   have hpage : ∀ pq : ℤ × ℤ, LC ((E.page 2 le_rfl).X pq) := fun ⟨p, q⟩ =>
@@ -186,7 +188,7 @@ theorem exists_spectralSequence_rightDerived_comp_coreflection
       (QC.mapIso ((Stacks.DerivedIndexing.rightDerivedIso G n).app Y).symm)
   refine ⟨E', fun p q => ?_, fun p q hpq => ?_, ?_⟩
   · -- the second page, through the counit of the coreflection of `ℬ`
-    let Y := (F.rightDerivedPlus q).obj X
+    let Y := ((rightDerivedPlus F q)).obj X
     have : IsIso (QB.map (adjB.counit.app Y)) := by
       have : IsIso (adjB.unit.app (QB.obj Y) ≫ QB.map (adjB.counit.app Y)) := by
         rw [adjB.right_triangle_components Y]
@@ -215,8 +217,9 @@ theorem exists_spectralSequence_rightDerived_comp_coreflection
           ((Stacks.DerivedIndexing.rightDerivedIso H m).app X).symm)⟩
     | negSucc m =>
       exact ⟨(QC.map_isZero (isZero_rightDerivedPlus_of_neg (F ⋙ G) X _
-        (Int.negSucc_lt_zero m))).iso (isZero_extendNatByZero_negSucc _ m)⟩
+        (Int.negSucc_lt_zero m))).iso (Limits.isZero_extendNatByZero_negSucc _ m)⟩
 
 end CategoryTheory.Functor
 
 end
+end Stacks

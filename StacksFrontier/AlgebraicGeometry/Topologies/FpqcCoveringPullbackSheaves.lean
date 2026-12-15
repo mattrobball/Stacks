@@ -180,13 +180,13 @@ theorem isSheaf_associatedPresheaf_of_preservesCoveringFibreProducts
     [F.IsQuasicoherent] :
     Presheaf.IsSheaf K.toGrothendieck (associatedPresheaf S F toOver) := by
   have htype : Presheaf.IsSheaf (Scheme.fpqcTopology.{u}.over S)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
-    (Presheaf.isSheaf_of_iso_iff (quasiCoherentPresheafIsoPresheafHom F)).mpr
-      (isSheaf_presheafHom' (Scheme.unitModule S) F)
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
+    (Presheaf.isSheaf_of_iso_iff (AlgebraicGeometry.quasiCoherentPresheafIsoPresheafHom F)).mpr
+      (AlgebraicGeometry.isSheaf_presheafHom' (AlgebraicGeometry.Scheme.unitModule S) F)
   exact isSheaf_addCommGrpCat_of_isSheaf_forget _ _
     (isSheaf_type_op_comp_of_preservesCoveringFibreProducts K
       (preservesCoveringFibreProducts_toOver hpres)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)
       ((isSheaf_iff_isSheaf_of_type _ _).1 htype)
       (generate_map_toOver_mem_fpqcOver K toOver hfpqc))
 

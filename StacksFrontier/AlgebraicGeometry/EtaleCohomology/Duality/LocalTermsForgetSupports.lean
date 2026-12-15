@@ -38,12 +38,12 @@ theorem forgetSupports_bounds_extensionByZero {N : ℕ} {U Y : Scheme.{u}} (j : 
     [IsOpenImmersion j] (G : EtaleModules.{u, 0} (ZMod N) U) {K₁ K₂ : ℕ}
     (h₁ : K₁ • 𝟙 (cokernel ((etaleModuleExtensionByZeroToDirectImage.{u, 0} (ZMod N) j).app G)) = 0)
     (h₂ : K₂ • 𝟙 (((etaleModuleDirectImage.{u, 0} (ZMod N) j).rightDerived 1).obj G) = 0) :
-    (∀ w : Ext (unitSheaf (X := Y) N) ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj G) 1,
+    (∀ w : Abelian.Ext (unitSheaf (X := Y) N) ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj G) 1,
       Stacks.ExtAdjunction.extMap (etaleModuleRestrictionDirectImageAdj.{u, 0} (ZMod N) j) _ G 1
         (w.comp (Ext.mk₀ ((etaleModuleExtensionByZeroToDirectImage.{u, 0} (ZMod N) j).app G))
           (add_zero 1)) = 0 → K₁ • w = 0) ∧
-      ∀ x : Ext ((etaleModuleRestriction.{u, 0} (ZMod N) j).obj (unitSheaf (X := Y) N)) G 1,
-        ∃ w : Ext (unitSheaf (X := Y) N) ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj G) 1,
+      ∀ x : Abelian.Ext ((etaleModuleRestriction.{u, 0} (ZMod N) j).obj (unitSheaf (X := Y) N)) G 1,
+        ∃ w : Abelian.Ext (unitSheaf (X := Y) N) ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj G) 1,
           Stacks.ExtAdjunction.extMap (etaleModuleRestrictionDirectImageAdj.{u, 0} (ZMod N) j) _ G
             1 (w.comp (Ext.mk₀ ((etaleModuleExtensionByZeroToDirectImage.{u, 0} (ZMod N) j).app G))
               (add_zero 1)) = (K₁ * K₂) • x := by

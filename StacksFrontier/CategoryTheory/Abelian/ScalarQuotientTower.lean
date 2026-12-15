@@ -39,6 +39,7 @@ of `S`: its level `n` is killed by `ℓⁿ⁺¹`.
 * [Stacks Project, Tag 03UO](https://stacks.math.columbia.edu/tag/03UO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -594,3 +595,4 @@ end TowerNormalization
 end CategoryTheory
 
 end
+end Stacks

@@ -43,7 +43,7 @@ not use.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open TopologicalSpace
-open RingedSpaceModuleAdjunction StrictlyPerfect
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 
@@ -88,7 +88,7 @@ theorem isIso_projectionFormulaMap_isStrictlyPerfect_of_coherence
         (derivedPullback f).map
             ((Stacks.RingedSpace.derivedTensorShiftedUnitorNatIso Y a).app Z).hom ≫
           (((derivedPullback f).commShiftIso (-a)).hom.app Z))
-    (P : CochainComplex (OXMod.{u, u} Y) ℤ) (hP : IsStrictlyPerfect P) :
+    (P : CochainComplex (OXMod.{u, u} Y) ℤ) (hP : StrictlyPerfect.IsStrictlyPerfect P) :
     IsIso (projectionFormulaMap f E (DerivedCategory.Q.obj P)) :=
   ProjectionFormulaPerfect.isIso_projectionFormulaMap_of_isStrictlyPerfect f E P hP
 

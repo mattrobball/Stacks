@@ -54,28 +54,28 @@ variable {C₁ C₂ D : Type*} [Category C₁] [Category C₂] [Category D]
 omit [HasZeroObject D] [HasMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj M)
     ((CochainComplex.singleFunctor C₂ 0).obj N') F (ComplexShape.up ℤ)] in
 /-- `Tot(F(M[0], N[0]))⁰ ≅ F(M, N)` on the summand `(0, 0)`. -/
-theorem ι_mapBifunctorSingleXZeroIso_hom (h) :
+theorem _root_.Stacks.HomologicalComplex.ι_mapBifunctorSingleXZeroIso_hom (h) :
     ιMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj M)
         ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ) 0 0 0 h ≫
-      (mapBifunctorSingleXZeroIso F M N).hom =
+      (Stacks.HomologicalComplex.mapBifunctorSingleXZeroIso F M N).hom =
     (F.map (singleObjXSelf (ComplexShape.up ℤ) 0 M).hom).app _ ≫
       (F.obj M).map (singleObjXSelf (ComplexShape.up ℤ) 0 N).hom := by
-  simp [mapBifunctorSingleXZeroIso]
+  simp [Stacks.HomologicalComplex.mapBifunctorSingleXZeroIso]
 
 omit [HasMapBifunctor ((CochainComplex.singleFunctor C₁ 0).obj M)
     ((CochainComplex.singleFunctor C₂ 0).obj N') F (ComplexShape.up ℤ)] in
 /-- The degree-zero component of `Tot(F(M[0], N[0])) ≅ F(M, N)[0]`. -/
-theorem mapBifunctorSingleIso_hom_f_zero_comp_singleObjXSelf :
-    (mapBifunctorSingleIso F M N).hom.f 0 ≫ (singleObjXSelf (ComplexShape.up ℤ) 0 _).hom =
-      (mapBifunctorSingleXZeroIso F M N).hom :=
+theorem _root_.Stacks.HomologicalComplex.mapBifunctorSingleIso_hom_f_zero_comp_singleObjXSelf :
+    (Stacks.HomologicalComplex.mapBifunctorSingleIso F M N).hom.f 0 ≫ (singleObjXSelf (ComplexShape.up ℤ) 0 _).hom =
+      (Stacks.HomologicalComplex.mapBifunctorSingleXZeroIso F M N).hom :=
   Category.comp_id _
 
 /-- `Tot(F(M[0], N[0])) ≅ F(M, N)[0]` is natural in `N`. -/
-theorem mapBifunctorSingleIso_hom_naturality_right :
+theorem _root_.Stacks.HomologicalComplex.mapBifunctorSingleIso_hom_naturality_right :
     mapBifunctorMap (𝟙 ((CochainComplex.singleFunctor C₁ 0).obj M))
         ((CochainComplex.singleFunctor C₂ 0).map g) F (ComplexShape.up ℤ) ≫
-      (mapBifunctorSingleIso F M N').hom =
-    (mapBifunctorSingleIso F M N).hom ≫
+      (Stacks.HomologicalComplex.mapBifunctorSingleIso F M N').hom =
+    (Stacks.HomologicalComplex.mapBifunctorSingleIso F M N).hom ≫
       (CochainComplex.singleFunctor D 0).map ((F.obj M).map g) := by
   refine HomologicalComplex.hom_ext _ _ (fun k => ?_)
   by_cases hk : k = 0
@@ -96,9 +96,9 @@ theorem mapBifunctorSingleIso_hom_naturality_right :
           (singleObjXSelf (ComplexShape.up ℤ) 0 N).hom ≫ g ≫
             (singleObjXSelf (ComplexShape.up ℤ) 0 N').inv := by
         simp [CochainComplex.singleFunctor, single_map_f_self]
-      rw [e1, reassoc_of% (mapBifunctorSingleIso_hom_f_zero_comp_singleObjXSelf F M (N := N)),
-        mapBifunctorSingleIso_hom_f_zero_comp_singleObjXSelf, ι_mapBifunctorSingleXZeroIso_hom,
-        reassoc_of% (ι_mapBifunctorSingleXZeroIso_hom F M (N := N)), e2]
+      rw [e1, reassoc_of% (Stacks.HomologicalComplex.mapBifunctorSingleIso_hom_f_zero_comp_singleObjXSelf F M (N := N)),
+        Stacks.HomologicalComplex.mapBifunctorSingleIso_hom_f_zero_comp_singleObjXSelf, Stacks.HomologicalComplex.ι_mapBifunctorSingleXZeroIso_hom,
+        reassoc_of% (Stacks.HomologicalComplex.ι_mapBifunctorSingleXZeroIso_hom F M (N := N)), e2]
       simp only [id_f]
       rw [F.map_id, NatTrans.id_app, Category.id_comp]
       have h := (F.map (singleObjXSelf (ComplexShape.up ℤ) 0 M).hom).naturality
@@ -106,7 +106,7 @@ theorem mapBifunctorSingleIso_hom_naturality_right :
           (singleObjXSelf (ComplexShape.up ℤ) 0 N').inv)
       exact Eq.trans ((reassoc_of% h) ((F.obj M).map (singleObjXSelf (ComplexShape.up ℤ) 0 N').hom))
         (by simp)
-    · exact (isZero_obj_obj_single_obj_X F M N i j (Or.inl hi)).eq_of_src _ _
+    · exact (Stacks.HomologicalComplex.isZero_obj_obj_single_obj_X F M N i j (Or.inl hi)).eq_of_src _ _
   · exact (isZero_single_obj_X _ 0 _ k hk).eq_of_tgt _ _
 
 end HomologicalComplex

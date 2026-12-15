@@ -31,9 +31,11 @@ law.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C₀ C₁ C₂ C₃ : Type*} [Category* C₀] [Category* C₁] [Category* C₂] [Category* C₃]
 
@@ -62,7 +64,7 @@ theorem unitTranspose_naturality {L : C₀ ⥤ C₁} {R : C₁ ⥤ C₀} {L' : C
     (g : A ⟶ A') :
     L.map g ≫ unitTranspose a a' M e A' = unitTranspose a a' M e A ≫ M.map (L'.map g) := by
   apply (a.homEquiv _ _).injective
-  rw [homEquiv_unit, homEquiv_unit, Functor.map_comp, Functor.map_comp,
+  rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, Functor.map_comp, Functor.map_comp,
     ← Category.assoc, a.unit_naturality, Category.assoc,
     unit_comp_map_unitTranspose, unit_comp_map_unitTranspose_assoc]
   rw [← map_comp_inv_app, ← Category.assoc, ← Category.assoc, a'.unit_naturality]
@@ -80,7 +82,7 @@ theorem unitTranspose_comp {L₁ : C₀ ⥤ C₁} {L₂ : C₀ ⥤ C₂} {L₃ :
     unitTranspose a₁ a₃ R₃₁ e₀₁₃ A ≫ e₁₂₃.inv.app _ =
       unitTranspose a₁ a₂ R₂₁ e₀₁₂ A ≫ R₂₁.map (unitTranspose a₂ a₃ R₃₂ e₀₂₃ A) := by
   apply (a₁.homEquiv _ _).injective
-  rw [homEquiv_unit, homEquiv_unit, Functor.map_comp, Functor.map_comp,
+  rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, Functor.map_comp, Functor.map_comp,
     unit_comp_map_unitTranspose_assoc a₁ a₃, unit_comp_map_unitTranspose_assoc a₁ a₂]
   rw [← map_comp_inv_app, unit_comp_map_unitTranspose_assoc a₂ a₃]
   congr 1
@@ -97,22 +99,23 @@ theorem homEquiv_symm_unitTranspose {L : C₀ ⥤ C₁} {R : C₁ ⥤ C₀} {L' 
     {R' : C₂ ⥤ C₀} {LM : C₁ ⥤ C₂} {M : C₂ ⥤ C₁} (a : L ⊣ R) (a' : L' ⊣ R') (aM : LM ⊣ M)
     (e : M ⋙ R ≅ R') (A : C₀) :
     (aM.homEquiv _ _).symm (unitTranspose a a' M e A) =
-      (leftAdjointCompIso a aM a' e).hom.app A := by
+      (Adjunction.leftAdjointCompIso a aM a' e).hom.app A := by
   rw [Equiv.symm_apply_eq]
   apply (a.homEquiv _ _).injective
   rw [unitTranspose, Equiv.apply_symm_apply]
-  have hc := unit_conjugateEquiv (a.comp aM) a' (leftAdjointCompIso a aM a' e).inv A
-  rw [conjugateEquiv_leftAdjointCompIso_inv] at hc
+  have hc := unit_conjugateEquiv (a.comp aM) a' (Adjunction.leftAdjointCompIso a aM a' e).inv A
+  rw [Adjunction.conjugateEquiv_leftAdjointCompIso_inv] at hc
   have hu : (a.comp aM).unit.app A = a'.unit.app A ≫
-      R'.map ((leftAdjointCompIso a aM a' e).inv.app A) ≫ e.inv.app _ := by
+      R'.map ((Adjunction.leftAdjointCompIso a aM a' e).inv.app A) ≫ e.inv.app _ := by
     rw [← reassoc_of% hc]
     exact (Category.comp_id _).symm.trans (congrArg _ (e.hom_inv_id_app _).symm)
-  have hh : a.homEquiv _ _ (aM.homEquiv _ _ ((leftAdjointCompIso a aM a' e).hom.app A)) =
-      (a.comp aM).unit.app A ≫ R.map (M.map ((leftAdjointCompIso a aM a' e).hom.app A)) := by
-    rw [homEquiv_unit, homEquiv_unit, Functor.map_comp, comp_unit_app, Category.assoc]
+  have hh : a.homEquiv _ _ (aM.homEquiv _ _ ((Adjunction.leftAdjointCompIso a aM a' e).hom.app A)) =
+      (a.comp aM).unit.app A ≫ R.map (M.map ((Adjunction.leftAdjointCompIso a aM a' e).hom.app A)) := by
+    rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, Functor.map_comp, Adjunction.comp_unit_app, Category.assoc]
   rw [hh, hu, Category.assoc, Category.assoc]
   congr 1
   rw [← map_comp_inv_app, ← Category.assoc, ← Functor.map_comp, Iso.inv_hom_id_app, Functor.map_id]
   exact (Category.id_comp _).symm
 
 end CategoryTheory.Adjunction
+end Stacks

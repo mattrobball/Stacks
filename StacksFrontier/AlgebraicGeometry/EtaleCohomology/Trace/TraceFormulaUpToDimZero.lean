@@ -45,15 +45,15 @@ closed subscheme `X_red` (with the same underlying space) reduces `X` to `X_red`
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CategoryTheory.FilteredDerived Stacks.Frobenius
+open _root_.Stacks.CategoryTheory.FilteredDerived Stacks.Frobenius
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
 section Etale
@@ -77,11 +77,11 @@ If the stalks of `K` at all geometric points are perfect, `RΓ(X_k̄, K)` is per
 `Tr(π_X^* | RΓ(X_k̄, K)) = ∑_{x ∈ X(k)} Tr(π_x | K_x̄)`. -/
 theorem canonicalTraceFormula_ofProper_of_etale {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
     [Etale f] [IsFinite f] (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X))
-    (hstalk : ∀ s : GeometricPoint X, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
+    (hstalk : ∀ s : AlgebraicGeometry.GeometricPoint X, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((Scheme.pointSmallEtale s.hom).sheafFiber
         (A := ModuleCat.{max (u + 1) 0} Λ)).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj
           K.obj))) :
-    CanonicalTraceFormula Λ kbar p q hcard f (CompactificationOf.ofProper f) K := by
+    CanonicalTraceFormula Λ kbar p q hcard f (AlgebraicGeometry.CompactificationOf.ofProper f) K := by
   classical
   have : Finite (rationalPoints f) := finite_rationalPoints f
   let : Fintype (rationalPoints f) := Fintype.ofFinite _
@@ -101,23 +101,23 @@ theorem canonicalTraceFormula_ofProper_of_etale {X : Scheme.{u}} (f : X ⟶ Spec
 /-- **The trace formula for a scheme finite étale over `k`**, through any compactification: if
 the stalks of `K` at all geometric points are perfect, the trace formula holds for `K`. -/
 theorem canonicalTraceFormula_of_etale {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Etale f]
-    [IsFinite f] (j : CompactificationOf (Over.mk f))
+    [IsFinite f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X))
-    (hstalk : ∀ s : GeometricPoint X, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
+    (hstalk : ∀ s : AlgebraicGeometry.GeometricPoint X, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((Scheme.pointSmallEtale s.hom).sheafFiber
         (A := ModuleCat.{max (u + 1) 0} Λ)).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj
           K.obj))) :
     CanonicalTraceFormula Λ kbar p q hcard f j K :=
   canonicalTraceFormula_of_compactification Λ
     (fun _ E => torsionCohomologyProperty_etaleModuleForgetDerived_of_finite Λ E) kbar p q hcard f
-    (CompactificationOf.ofProper f) j K
+    (AlgebraicGeometry.CompactificationOf.ofProper f) j K
     (canonicalTraceFormula_ofProper_of_etale Λ kbar p q hcard f K hstalk)
 
 end Etale
 
 section DimensionZero
 
-variable (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k]
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime]
   [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
 
@@ -128,7 +128,7 @@ theorem isFinite_of_topologicalKrullDim_le_zero {X : Scheme.{u}} (f : X ⟶ Spec
     [QuasiCompact f] [LocallyOfFiniteType f] (hX : topologicalKrullDim X ≤ 0) : IsFinite f := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have : LocallyQuasiFinite f := locallyQuasiFinite_iff_finite_preimage_singleton.2 fun _ =>
     (Stacks.Topology.Dimension.finite_of_topologicalKrullDim_le_zero hX).subset (Set.subset_univ _)
   exact IsFinite.of_locallyQuasiFinite f
@@ -145,12 +145,12 @@ theorem traceFormulaUpToDim_zero : TraceFormulaUpToDim B Λ kbar p q hcard 0 := 
   let Z := (Scheme.IdealSheafData.vanishingIdeal C).subscheme
   let i : Z ⟶ X.obj := (Scheme.IdealSheafData.vanishingIdeal C).subschemeι
   have hrange : Set.range i.base = Set.univ :=
-    Scheme.IdealSheafData.range_subschemeι_vanishingIdeal C
+    AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal C
   let jU : (∅ : Scheme.{u}) ⟶ X.obj := Scheme.emptyTo X.obj
   have hij : Set.range jU.base = (Set.range i.base)ᶜ := by
     rw [hrange, Set.compl_univ, Set.range_eq_empty_iff]
     infer_instance
-  have hZB : B.Contains Z := Scheme.size_lt_of_isClosedImmersion i X.property
+  have hZB : B.Contains Z := AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion i X.property
   refine canonicalTraceFormula_of_openClosed Λ kbar p q hcard j jU i hij K ?_ ?_
   · -- the empty open
     have : IsClosedImmersion (jU ≫ f) := .of_isPreimmersion _ (by simp)

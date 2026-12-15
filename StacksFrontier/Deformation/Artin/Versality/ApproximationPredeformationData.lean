@@ -50,9 +50,10 @@ one.
 * [Stacks Project, Tag 07X6](https://stacks.math.columbia.edu/tag/07X6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation.Artin
 
@@ -68,7 +69,7 @@ section ApproximationPackage
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {F : Type v} [Category.{w} F]
-  (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (U : Over S) (x : F) (hx : (p ⋙ Over.post B.inclusion).obj x = U)
   (u₀ : U.left) [IsLocallyNoetherian U.left]
   (xR : Deformation.Artin.CompleteLocalObjects B S hS p)
@@ -307,3 +308,4 @@ end ApproximationPackage
 end Deformation.Artin
 
 end
+end Stacks

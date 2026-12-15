@@ -98,7 +98,7 @@ variable {S : Scheme.{u}} (A : SheafGradedAlgebra.{u} S) (TA : TensorAlgebras.{u
 /-- The strict equivalence class of quadruples that the relative universal property at degree one
 attaches to the identity morphism of `X`. -/
 public def universalQuadrupleClass :
-    Quotient (Quadruple.setoid X.toBase (situationAlgebra A) (1 : ℤ)) :=
+    _root_.Quotient (Quadruple.setoid X.toBase (situationAlgebra A) (1 : ℤ)) :=
   (quadrupleClassEquiv A X hgen X.toBase).symm ⟨𝟙 X.scheme, Category.id_comp _⟩
 
 /-- A quadruple of Section 01NS at `d = 1` over the structure morphism of `X`, whose strict

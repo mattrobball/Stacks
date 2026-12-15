@@ -113,7 +113,7 @@ variable {X : Scheme.{u}}
 /-- The sections of a finite product of quasi-coherent ideal sheaves on an affine open are the
 product of their sections: the general sum `∑ nᵢ Dᵢ` is computed on an affine open by the product
 of the defining ideals. -/
-theorem ideal_finsetProd_eq_prod {ι : Type*} (s : Finset ι)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.ideal_finsetProd_eq_prod {ι : Type*} (s : Finset ι)
     (I : ι → X.IdealSheafData) (U : X.affineOpens) :
     (∏ i ∈ s, I i).ideal U = ∏ i ∈ s, (I i).ideal U := by
   classical
@@ -125,18 +125,18 @@ theorem ideal_finsetProd_eq_prod {ι : Type*} (s : Finset ι)
 
 /-- **Each summand is contained in the sum.** Containment of closed subschemes reverses the
 inequality of their sheaves of ideals, so `D₁ ⊆ D₁ + D₂` reads `𝓘_{D₁} 𝓘_{D₂} ≤ 𝓘_{D₁}`. -/
-theorem mul_le_left (I J : X.IdealSheafData) : I * J ≤ I :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.mul_le_left (I J : X.IdealSheafData) : I * J ≤ I :=
   le_def.2 fun U => by
     change I.ideal U * J.ideal U ≤ I.ideal U
     exact Ideal.mul_le_left
 
 /-- **Each summand is contained in the sum**, on the right. -/
-theorem mul_le_right (I J : X.IdealSheafData) : I * J ≤ J :=
-  (mul_comm I J) ▸ mul_le_left J I
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.mul_le_right (I J : X.IdealSheafData) : I * J ≤ J :=
+  (mul_comm I J) ▸ Stacks.AlgebraicGeometry.Scheme.IdealSheafData.mul_le_left J I
 
 /-- **`mD ⊆ nD` for `m ≤ n`.** The smaller multiple of an effective Cartier divisor is a closed
 subscheme of the larger one, which on sheaves of ideals is `𝓘 ^ n ≤ 𝓘 ^ m`. -/
-theorem pow_le_pow_right_of_le (I : X.IdealSheafData) {m n : ℕ} (h : m ≤ n) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_right_of_le (I : X.IdealSheafData) {m n : ℕ} (h : m ≤ n) :
     I ^ n ≤ I ^ m :=
   le_def.2 fun U => by
     change I.ideal U ^ n ≤ I.ideal U ^ m

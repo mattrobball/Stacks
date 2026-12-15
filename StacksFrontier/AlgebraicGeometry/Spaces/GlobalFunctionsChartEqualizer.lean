@@ -47,15 +47,17 @@ the comparison being restriction of a global function to the chart `U`.
 * [Stacks Project, Tag 03G6](https://stacks.math.columbia.edu/tag/03G6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- Restriction of regular functions along a morphism of étale charts of `F`, as a ring
@@ -63,7 +65,7 @@ homomorphism.  This is the restriction map of the structure presheaf of the smal
 read as a map of the rings of global regular functions of the underlying schemes. -/
 abbrev chartSectionsRestriction {U V : SmallEtale B S hS F} (a : V ⟶ U) :
     Γ(chartScheme U, ⊤) →+* Γ(chartScheme V, ⊤) :=
-  (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
     ((SmallEtale.toOver B S hS F).map a)).op).hom
 
 /-- Let `U` be an étale chart of `F` and let `a, b : V ⟶ U` be two morphisms of charts whose
@@ -178,3 +180,4 @@ def globalFunctionsEqualizerRingEquiv (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

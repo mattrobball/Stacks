@@ -47,17 +47,18 @@ the invariants then have the same length.
 * [Stacks Project, Tag 0C3Y](https://stacks.math.columbia.edu/tag/0C3Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits CommRingCat
-open AlgebraicGeometry
-open IsLocalRing
+open _root_.CategoryTheory Limits _root_.CommRingCat
+open _root_.AlgebraicGeometry
+open _root_.IsLocalRing
 
 universe u v
 
 namespace AlgebraicGeometry
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 private theorem isGeometricallyNormal_of_isGeometricallyRegular
     {k : Type u} {R : Type v} [Field k] [CommRing R] [Algebra k R]
@@ -933,3 +934,4 @@ public lemma deltaInvariant_stalk_baseChange
 end AlgebraicGeometry
 
 end
+end Stacks

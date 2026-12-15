@@ -36,21 +36,23 @@ over a normal modification of `Spec R`, then reduction to rational singularities
 * [Stacks Project, Tag 0AXJ](https://stacks.math.columbia.edu/tag/0AXJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open PuncturedRestriction SeparableGoUp
 
 /-- Over a modification of the spectrum of a regular local ring of dimension two, the first
 cohomology of the structure sheaf vanishes, in the abelian-group model. -/
 theorem isZero_hgroup_of_isModification_of_isRegularLocalRing (R : Type u) [CommRing R]
-    [IsRegularLocalRing R] [IsNagataRing R] (hR : ringKrullDim R = 2) {X : Scheme.{u}}
-    [IsNormal X] (f : X ⟶ Spec (.of R))
+    [IsRegularLocalRing R] [IsNagataRing R] (hR : ringKrullDim R = 2) {X : AlgebraicGeometry.Scheme.{u}}
+    [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of R))
     (hf : letI := IsRegularLocalRing.isDomain R; IsModification f) :
     IsZero (Hgroup (structureSheafRing X.toLocallyRingedSpace.toRingedSpace) ⊤ 1
       (SheafOfModules.unit (structureSheafRing X.toLocallyRingedSpace.toRingedSpace))) := by
@@ -72,9 +74,9 @@ theorem isReductionToRationalSingularitiesPossible_of_forall_smul_eq_zero (R A :
     [IsNormalDomain A] [Algebra R A] [Module.Finite R A] [FaithfulSMul R A]
     [IsLocalHom (algebraMap R A)] (hR : IsNagataRing R) (hA : IsNagataRing A)
     (hdimR : ringKrullDim R = 2) (hdimA : ringKrullDim A = 2) (c : R) (hc : c ≠ 0)
-    (hkill : ∀ (X Y : Scheme.{u}) [IsNormal X] [IsNormal Y] (f : X ⟶ Spec (.of R))
-      (g : Y ⟶ Spec (.of A)) (π : Y ⟶ X), IsModification f → IsModification g → IsFinite π →
-        Surjective π → π ≫ f = g ≫ Spec.map (CommRingCat.ofHom (algebraMap R A)) →
+    (hkill : ∀ (X Y : AlgebraicGeometry.Scheme.{u}) [IsNormal X] [IsNormal Y] (f : X ⟶ AlgebraicGeometry.Spec (.of R))
+      (g : Y ⟶ AlgebraicGeometry.Spec (.of A)) (π : Y ⟶ X), IsModification f → IsModification g → AlgebraicGeometry.IsFinite π →
+        AlgebraicGeometry.Surjective π → π ≫ f = g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) →
           ∀ x : firstCohomologyAsBaseModule Y g, algebraMap R A c • x = 0) :
     IsReductionToRationalSingularitiesPossible A := by
   have : IsNagataRing A := hA
@@ -82,7 +84,7 @@ theorem isReductionToRationalSingularitiesPossible_of_forall_smul_eq_zero (R A :
     (map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective R A)).mpr hc
   obtain ⟨N, hN⟩ := exists_uniform_bound_length_quotient_baseToZeroSchemeSections hdimA hc'
   refine ⟨N, fun Y _ g hg => ?_⟩
-  have : IsIntegral Y := hg.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral Y := hg.source_isIntegral
   obtain ⟨Y', X', g', f', π, q, hY', hX', hg', hf', hπ, hπs, hcomm, hq⟩ :=
     isDominatedByFiniteOverBase R A hR hA hdimR hdimA Y g hg
   have hqmod : IsModification q := by
@@ -110,10 +112,10 @@ theorem smul_firstCohomology_eq_zero_of_frobenius (R A : Type u) [CommRing R] [I
     [IsDomain R] [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A]
     [Algebra R A] [Algebra.IsIntegral R A] [IsLocalHom (algebraMap R A)]
     (hdimA : ringKrullDim A = 2)
-    {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y] [IsNormal X] [IsNormal Y]
-    (f : X ⟶ Spec (.of R))
-    (g : Y ⟶ Spec (.of A)) (π : Y ⟶ X) (hg : IsModification g) [IsFinite π] [Surjective π]
-    (hcomm : π ≫ f = g ≫ Spec.map (CommRingCat.ofHom (algebraMap R A)))
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsNormal X] [IsNormal Y]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R))
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of A)) (π : Y ⟶ X) (hg : IsModification g) [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.Surjective π]
+    (hcomm : π ≫ f = g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))
     (hH : IsZero (Hgroup (structureSheafRing X.toLocallyRingedSpace.toRingedSpace) ⊤ 1
       (SheafOfModules.unit (structureSheafRing X.toLocallyRingedSpace.toRingedSpace))))
     (p : ℕ) [Fact p.Prime] [CharP X.functionField p]
@@ -135,14 +137,14 @@ theorem smul_firstCohomology_eq_zero_of_frobenius (R A : Type u) [CommRing R] [I
     (x : firstCohomologyAsBaseModule Y g) : algebraMap R A c • x = 0 := by
   let V := vanishingSituationOfModification A hdimA g hg
   have : IsNormal V.X := ‹IsNormal Y›
-  have : IsIntegral V.X := hg.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral V.X := hg.source_isIntegral
   let π' : V.X ⟶ X := π
-  have : IsFinite π' := ‹IsFinite π›
-  have : Surjective π' := ‹Surjective π›
+  have : AlgebraicGeometry.IsFinite π' := ‹AlgebraicGeometry.IsFinite π›
+  have : AlgebraicGeometry.Surjective π' := ‹AlgebraicGeometry.Surjective π›
   have hW : π ⁻¹ᵁ (f ⁻¹ᵁ Stacks.puncturedSpectrum R) = V.preimagePuncturedSpectrum := by
     change (π ≫ f) ⁻¹ᵁ Stacks.puncturedSpectrum R = g ⁻¹ᵁ Stacks.puncturedSpectrum A
     rw [hcomm]
-    change g ⁻¹ᵁ (Spec.map (CommRingCat.ofHom (algebraMap R A)) ⁻¹ᵁ
+    change g ⁻¹ᵁ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ⁻¹ᵁ
       Stacks.puncturedSpectrum R) = _
     rw [preimage_puncturedSpectrum_eq]
   let E := (firstCohomologyRestrictEquiv f g π hcomm).trans (firstCohomologyPushforwardEquiv f π)
@@ -156,3 +158,4 @@ theorem smul_firstCohomology_eq_zero_of_frobenius (R A : Type u) [CommRing R] [I
 end AlgebraicGeometry
 
 end
+end Stacks

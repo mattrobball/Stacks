@@ -63,18 +63,20 @@ the object of the restricted system and its target as the pullback.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.LimitNoetherianSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   {D : LimitNoetherianSituation.{v, u} I}
 
 namespace GoodDiagram
 
-variable {Y : Scheme.{u}} {pY : Y ⟶ D.limitScheme}
+variable {Y : AlgebraicGeometry.Scheme.{u}} {pY : Y ⟶ D.limitScheme}
 
 /-- The closed embedding of the scheme-theoretic image at a stage of the system restricted to the
 stages above a common index, with its source spelled as the object of the restricted system. -/
@@ -87,9 +89,9 @@ noncomputable def restrictedImageι (GY : GoodDiagram D pY) {i₀ : I} (hY : GY.
 /-- The closed embedding `GoodDiagram.restrictedImageι` of the image at a stage is a closed
 immersion. -/
 instance isClosedImmersion_restrictedImageι (GY : GoodDiagram D pY) {i₀ : I}
-    (hY : GY.index ≤ i₀) (j : Over (op i₀)) : IsClosedImmersion (GY.restrictedImageι hY j) :=
+    (hY : GY.index ≤ i₀) (j : Over (op i₀)) : AlgebraicGeometry.IsClosedImmersion (GY.restrictedImageι hY j) :=
   inferInstanceAs
-    (IsClosedImmersion (GY.stageMap ((Over.map (homOfLE hY).op).obj j)).imageι)
+    (AlgebraicGeometry.IsClosedImmersion (GY.stageMap ((Over.map (homOfLE hY).op).obj j)).imageι)
 
 /-- The closed embeddings of the images are natural for the transitions of the restricted
 system. -/
@@ -123,7 +125,7 @@ end GoodDiagram
 
 namespace MorphismAt
 
-variable {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme} {f : X ⟶ Y}
+variable {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme} {f : X ⟶ Y}
   {GX : GoodDiagram D pX} {GY : GoodDiagram D pY}
   {i₀ : I} {hX : GX.index ≤ i₀} {hY : GY.index ≤ i₀}
 
@@ -169,3 +171,4 @@ theorem eventually_eq_of_exists_eq_app (F G : MorphismAt D f GX GY i₀ hX hY)
 end MorphismAt
 
 end AlgebraicGeometry.LimitNoetherianSituation
+end Stacks

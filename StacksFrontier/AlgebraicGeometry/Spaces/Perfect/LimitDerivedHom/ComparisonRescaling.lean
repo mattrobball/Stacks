@@ -43,11 +43,13 @@ arbitrary category.
 * [Stacks Project, Lemma 75.24.2 (Tag 09RI)](https://stacks.math.columbia.edu/tag/09RI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory.Iso
 
 variable {D : Type*} [Category* D] {X X' Y Y' : D}
 
@@ -59,7 +61,7 @@ theorem inv_comp_comp_hom_trans_eq_of_central (e : X ≅ X') (f : Y ≅ Y') (u :
     (e ≪≫ u).inv ≫ g ≫ (f ≪≫ v).hom = e.inv ≫ g ≫ f.hom := by
   have hlhs : (e ≪≫ u).inv ≫ g ≫ (f ≪≫ v).hom =
       u.inv ≫ ((e.inv ≫ g ≫ f.hom) ≫ v.hom) := by
-    simp only [trans_inv, trans_hom, Category.assoc]
+    simp only [CategoryTheory.Iso.trans_inv, CategoryTheory.Iso.trans_hom, Category.assoc]
   rw [hlhs, ← h, u.inv_hom_id_assoc]
 
 /-- **A conjugation is unchanged when both comparison isomorphisms are composed with the
@@ -75,3 +77,4 @@ theorem inv_comp_comp_hom_trans_eq_of_natIso (e : X ≅ X') (f : Y ≅ Y') (u : 
 end CategoryTheory.Iso
 
 end
+end Stacks

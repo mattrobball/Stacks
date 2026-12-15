@@ -48,24 +48,26 @@ exceptional complements correspond because the square of blow-ups commutes.
 * [Stacks Project, Tag 080D](https://stacks.math.columbia.edu/tag/080D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.TwoStepTower
+open scoped _root_.AlgebraicGeometry
 
-variable {W : Scheme.{u}}
+variable {W : AlgebraicGeometry.Scheme.{u}}
 
 /-- The kernel of a quasi-compact morphism `f : X ⟶ Y` pulls back along an open immersion
 `iV : V ⟶ Y` to the kernel of the base change of `f`. -/
-theorem ker_eq_comap_of_isPullback {X Y U V : Scheme.{u}} {f : X ⟶ Y} {f' : U ⟶ V}
-    {iU : U ⟶ X} {iV : V ⟶ Y} [IsOpenImmersion iV] [QuasiCompact f]
+theorem ker_eq_comap_of_isPullback {X Y U V : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {f' : U ⟶ V}
+    {iU : U ⟶ X} {iV : V ⟶ Y} [AlgebraicGeometry.IsOpenImmersion iV] [AlgebraicGeometry.QuasiCompact f]
     (H : IsPullback f' iU iV f) : f'.ker = f.ker.comap iV := by
   ext W
-  rw [Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion,
-    Scheme.ker_ideal_of_isPullback_of_isOpenImmersion f f' iU iV H]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion,
+    AlgebraicGeometry.Scheme.ker_ideal_of_isPullback_of_isOpenImmersion f f' iU iV H]
 
 /-- The strict-transform centre is the kernel of the composite of the inclusion of the
 complement of the exceptional preimage in `V(J) ×_W Bl_I W` with the projection to `Bl_I W`:
@@ -74,44 +76,44 @@ theorem strictCentre_eq_ker (I J : W.IdealSheafData) :
     strictCentre I J =
       ((Stacks.StrictTransform.exceptionalComplement J.subschemeι (blowUpToBase I)
         (exceptionalIdeal I)).ι ≫ pullback.snd J.subschemeι (blowUpToBase I)).ker := by
-  rw [strictCentre, Scheme.Hom.ker_comp, Scheme.Hom.ker_comp,
-    Scheme.IdealSheafData.ker_subschemeι, Stacks.StrictTransform.ideal_eq_ker_ι]
+  rw [strictCentre, AlgebraicGeometry.Scheme.Hom.ker_comp, AlgebraicGeometry.Scheme.Hom.ker_comp,
+    AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, Stacks.StrictTransform.ideal_eq_ker_ι]
 
 section Restriction
 
-variable {W₁ : Scheme.{u}} (g : W₁ ⟶ W) [IsOpenImmersion g] (I J : W.IdealSheafData)
+variable {W₁ : AlgebraicGeometry.Scheme.{u}} (g : W₁ ⟶ W) [AlgebraicGeometry.IsOpenImmersion g] (I J : W.IdealSheafData)
   {h : blowUp (I.comap g) ⟶ blowUp I}
 
 /-- The morphism of blow-ups in the cartesian square of [Stacks, Tag 0805] along an open
 immersion is an open immersion. -/
 theorem isOpenImmersion_of_isPullback
-    (H : IsPullback (blowUpToBase (I.comap g)) h g (blowUpToBase I)) : IsOpenImmersion h :=
-  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsOpenImmersion) H
+    (H : IsPullback (blowUpToBase (I.comap g)) h g (blowUpToBase I)) : AlgebraicGeometry.IsOpenImmersion h :=
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion) H
     inferInstance
 
 /-- The comparison morphism `V(J|W₁) ×_{W₁} Bl_{I|W₁} W₁ ⟶ V(J) ×_W Bl_I W` of the two base
 changes on which the strict transforms live. -/
 def baseChangeMap (H : IsPullback (blowUpToBase (I.comap g)) h g (blowUpToBase I)) :
-    pullback (J.comap g).subschemeι (blowUpToBase (I.comap g)) ⟶
-      pullback J.subschemeι (blowUpToBase I) :=
+    Limits.pullback (J.comap g).subschemeι (blowUpToBase (I.comap g)) ⟶
+      Limits.pullback J.subschemeι (blowUpToBase I) :=
   pullback.lift
     (pullback.fst _ _ ≫ (J.comapIso g).hom ≫ pullback.snd g J.subschemeι)
     (pullback.snd _ _ ≫ h) (by
       simp only [Category.assoc]
-      rw [← pullback.condition, Scheme.IdealSheafData.comapIso_hom_fst_assoc,
+      rw [← pullback.condition, AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst_assoc,
         pullback.condition_assoc, H.w])
 
-omit [IsOpenImmersion g] in
+omit [AlgebraicGeometry.IsOpenImmersion g] in
 /-- `V(J|W₁)` is the base change of `V(J)` along `g`. -/
 theorem isPullback_subschemeι_comap :
     IsPullback (J.comap g).subschemeι ((J.comapIso g).hom ≫ pullback.snd g J.subschemeι) g
       J.subschemeι :=
   IsPullback.of_iso_pullback
-    ⟨by rw [← Scheme.IdealSheafData.comapIso_hom_fst, Category.assoc, Category.assoc,
+    ⟨by rw [← AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst, Category.assoc, Category.assoc,
       pullback.condition]⟩
-    (J.comapIso g) (Scheme.IdealSheafData.comapIso_hom_fst J g) rfl
+    (J.comapIso g) (AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst J g) rfl
 
-omit [IsOpenImmersion g] in
+omit [AlgebraicGeometry.IsOpenImmersion g] in
 /-- The base change on which the strict transform over `W₁` lives is the base change, along the
 open immersion of blow-ups, of the one over `W`. -/
 theorem isPullback_baseChangeMap
@@ -128,12 +130,12 @@ theorem isPullback_baseChangeMap
 /-- The comparison morphism of base changes is an open immersion. -/
 theorem isOpenImmersion_baseChangeMap
     (H : IsPullback (blowUpToBase (I.comap g)) h g (blowUpToBase I)) :
-    IsOpenImmersion (baseChangeMap g I J H) :=
+    AlgebraicGeometry.IsOpenImmersion (baseChangeMap g I J H) :=
   haveI := isOpenImmersion_of_isPullback g I H
-  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsOpenImmersion)
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion)
     (isPullback_baseChangeMap g I J H).flip inferInstance
 
-omit [IsOpenImmersion g] in
+omit [AlgebraicGeometry.IsOpenImmersion g] in
 /-- The exceptional complement over `W₁` is the inverse image of the one over `W`. -/
 theorem preimage_exceptionalComplement
     (H : IsPullback (blowUpToBase (I.comap g)) h g (blowUpToBase I)) :
@@ -147,10 +149,10 @@ theorem preimage_exceptionalComplement
       ((I.comap (blowUpToBase I)).support : Set (blowUp I))ᶜ ↔
     (pullback.snd (J.comap g).subschemeι (blowUpToBase (I.comap g))).base x ∈
       (((I.comap g).comap (blowUpToBase (I.comap g))).support : Set (blowUp (I.comap g)))ᶜ
-  rw [← Scheme.Hom.comp_apply, baseChangeMap, pullback.lift_snd,
-    ← Scheme.IdealSheafData.comap_comp, H.w, Scheme.IdealSheafData.comap_comp,
-    Scheme.Hom.comp_apply]
-  simp only [Scheme.IdealSheafData.support_comap]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, baseChangeMap, pullback.lift_snd,
+    ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, H.w, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp,
+    AlgebraicGeometry.Scheme.Hom.comp_apply]
+  simp only [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
   rfl
 
 /-- **The strict-transform centre restricts to opens.** Along the open immersion
@@ -160,7 +162,7 @@ theorem comap_strictCentre_of_isPullback
     (H : IsPullback (blowUpToBase (I.comap g)) h g (blowUpToBase I)) :
     (strictCentre I J).comap h = strictCentre (I.comap g) (J.comap g) := by
   have := isOpenImmersion_of_isPullback g I H
-  have hsq := (isPullback_morphismRestrict (baseChangeMap g I J H)
+  have hsq := (AlgebraicGeometry.isPullback_morphismRestrict (baseChangeMap g I J H)
     (Stacks.StrictTransform.exceptionalComplement J.subschemeι (blowUpToBase I)
       (exceptionalIdeal I))).paste_vert (isPullback_baseChangeMap g I J H)
   have hk := ker_eq_comap_of_isPullback hsq.flip
@@ -188,9 +190,10 @@ theorem nonempty_restrictIso (I J : W.IdealSheafData) (V : W.Opens) :
     Nonempty (Over.mk (strictTower (I.comap V.ι) (J.comap V.ι)) ≅
       Over.mk (strictTower I J ∣_ V)) := by
   obtain ⟨t, T⟩ := exists_isPullback_strictTower V.ι I J
-  let e := T.isoIsPullback _ _ (isPullback_morphismRestrict (strictTower I J) V)
+  let e := T.isoIsPullback _ _ (AlgebraicGeometry.isPullback_morphismRestrict (strictTower I J) V)
   exact ⟨Over.isoMk e (T.isoIsPullback_hom_fst _ _ _)⟩
 
 end AlgebraicGeometry.TwoStepTower
 
 end
+end Stacks

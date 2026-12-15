@@ -71,7 +71,7 @@ where the ideal is the unit ideal; it does not supply the shrinking that tag 063
 
 @[expose] public section
 
-open RingTheory.Sequence
+open _root_.Stacks.RingTheory.Sequence
 
 namespace Stacks.AlgebraicGeometry.QuasiRegularUnitIdeal
 

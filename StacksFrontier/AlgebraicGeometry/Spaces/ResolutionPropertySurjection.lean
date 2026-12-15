@@ -40,6 +40,7 @@ the trace the counit `π_*𝒢 ⟶ ℱ` (evaluation at `1`).
 * [Stacks Project, Tag 0GUZ](https://stacks.math.columbia.edu/tag/0GUZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePushforward
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -47,13 +48,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The abelian structure on modules, pinned at the universes in use. -/
 noncomputable local instance (priority := high) abelianModules_resolutionPropertySurjection
@@ -98,7 +100,7 @@ theorem exists_factor_etaleModulePullback_map {X U : AlgebraicSpaces B S hS} (g 
   refine ⟨(adj.homEquiv _ _).symm d₀, ?_⟩
   rw [← adj.homEquiv_naturality_left_symm, ← hd₀, Equiv.symm_apply_apply]
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] pointTopology
 
@@ -130,11 +132,11 @@ theorem exists_epi_biproduct_idealSheafPowPushforward_of_le (hX : IsNoetherian B
   have hπA : IsAffineHom B S hS π.hom := D.isFinite_π.isAffineHom
   have hNo := isNoetherian_Y_of_resolutionSituation B S hS hZ X hqc hqs D hX
   have : Fact (HasEtaleLocalProperty B S hS D.Y.obj
-    (fun T : Scheme.{u} => IsLocallyNoetherian T)) := ⟨hNo.2.2⟩
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hNo.2.2⟩
   have hA : IsCoherent B S hS X.obj X.property (pushforwardStructureModule B S hS π) :=
     isCoherent_modulePushforward_of_isFinite' B S hS π D.isFinite_π hX.2.2 _
       (isCoherent_structureSheaf B S hS D.Y.obj D.Y.property)
-  have hfp : (pushforwardStructureModule B S hS π).IsFinitePresentationOnSite :=
+  have hfp : (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureModule B S hS π)) :=
     SheafOfModules.isFinitePresentationOnSite_of_isCoherentOnSite _ hA.toIsCoherentOnSite
   -- the module `𝒢 = π^!ℱ`
   have hG := isCoherent_affinePushforwardRightAdjoint_obj B S hS π D.isFinite_π hX.2.2 hNo.2.2 F hF
@@ -238,3 +240,4 @@ theorem exists_epi_biproduct_idealSheafPowPushforward (hX : IsNoetherian B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

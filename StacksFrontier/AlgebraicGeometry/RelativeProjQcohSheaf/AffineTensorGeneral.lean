@@ -319,7 +319,7 @@ sides. -/
 
 section Tensored
 
-open RingedSpaceModuleAdjunction (opensMap)
+open _root_.Stacks.RingedSpaceModuleAdjunction (opensMap)
 
 variable {T : Scheme.{u}} (g : T ⟶ S)
 
@@ -334,9 +334,9 @@ abbrev pullbackSheafMod (M : S.Modules) :
 `g^*F ⊗ g^*G` over `g^{-1}⊤`. -/
 def pullbackTmul (F G : S.Modules) (s : Γ(F, ⊤)) (t : Γ(G, ⊤)) :
     (pullbackSheafMod g F ⊗ pullbackSheafMod g G).val.obj
-      ((opensMap g.toLRSHom.toShHom).op.obj (op ⊤)) :=
+      ((RingedSpaceModuleAdjunction.opensMap g.toLRSHom.toShHom).op.obj (op ⊤)) :=
   tmul T.toRingedSpace (pullbackSheafMod g F) (pullbackSheafMod g G)
-    ((opensMap g.toLRSHom.toShHom).op.obj (op ⊤))
+    ((RingedSpaceModuleAdjunction.opensMap g.toLRSHom.toShHom).op.obj (op ⊤))
     (pullbackUnit g.toLRSHom.toShHom (ofScheme F) (op ⊤) s)
     (pullbackUnit g.toLRSHom.toShHom (ofScheme G) (op ⊤) t)
 
@@ -350,12 +350,12 @@ theorem sectionsMap_comparison_comp (F G : S.Modules)
     AffineHomRecovery.sectionsMap g (tensorMod F G) N
         (pullbackTensorComparison g.toLRSHom.toShHom (ofScheme F) (ofScheme G) ≫ u)
         (gammaTmul F G s t) =
-      u.val.app ((opensMap g.toLRSHom.toShHom).op.obj (op ⊤)) (pullbackTmul g F G s t) := by
+      u.val.app ((RingedSpaceModuleAdjunction.opensMap g.toLRSHom.toShHom).op.obj (op ⊤)) (pullbackTmul g F G s t) := by
   refine (SheafOfModules.GradedAlgebra.homEquiv_val_app g.toLRSHom.toShHom
     (pullbackTensorComparison g.toLRSHom.toShHom (ofScheme F) (ofScheme G) ≫ u) (op ⊤)
     (gammaTmul F G s t)).trans ?_
   refine (SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  exact congrArg (u.val.app ((opensMap g.toLRSHom.toShHom).op.obj (op ⊤)))
+  exact congrArg (u.val.app ((RingedSpaceModuleAdjunction.opensMap g.toLRSHom.toShHom).op.obj (op ⊤)))
     (pullbackTensorComparison_pullbackUnit g.toLRSHom.toShHom
       (ofScheme F) (ofScheme G) (op ⊤) s t)
 
@@ -372,8 +372,8 @@ theorem tensor_hom_ext_of_sections (F G : S.Modules)
     (N : SheafOfModules.{u} (structureRingSheaf T.toRingedSpace))
     {u u' : pullbackSheafMod g F ⊗ pullbackSheafMod g G ⟶ N}
     (hyp : ∀ (s : Γ(F, ⊤)) (t : Γ(G, ⊤)),
-      u.val.app ((opensMap g.toLRSHom.toShHom).op.obj (op ⊤)) (pullbackTmul g F G s t) =
-        u'.val.app ((opensMap g.toLRSHom.toShHom).op.obj (op ⊤)) (pullbackTmul g F G s t)) :
+      u.val.app ((RingedSpaceModuleAdjunction.opensMap g.toLRSHom.toShHom).op.obj (op ⊤)) (pullbackTmul g F G s t) =
+        u'.val.app ((RingedSpaceModuleAdjunction.opensMap g.toLRSHom.toShHom).op.obj (op ⊤)) (pullbackTmul g F G s t)) :
     u = u' := by
   have hc : pullbackTensorComparison g.toLRSHom.toShHom (ofScheme F) (ofScheme G) ≫ u =
       pullbackTensorComparison g.toLRSHom.toShHom (ofScheme F) (ofScheme G) ≫ u' :=

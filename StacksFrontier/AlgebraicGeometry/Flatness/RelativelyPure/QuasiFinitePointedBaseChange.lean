@@ -39,13 +39,15 @@ canonical pullback; this is the same presentation as in
 * [Stacks Project, Tag 05J7](https://stacks.math.columbia.edu/tag/05J7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 05J7.** If a morphism of pointed schemes `(S', s') → (S, s)` is
 quasi-finite at `s'` and a finite type quasi-coherent module is pure along the fibre over `s`,
@@ -54,7 +56,7 @@ then its pullback to the base change is pure along the fibre over `s'`. -/
 public theorem isPureAlong_of_quasiFiniteAt_of_isPureAlong {P Q : PrePureSituation.{u}}
     (g : Q.S ⟶ P.S) (hg : g.base Q.s = P.s) (toX : Q.X ⟶ P.X)
     (hpb : IsPullback toX Q.f P.f g)
-    (hF : Q.F ≅ (Scheme.Modules.pullback toX).obj P.F)
+    (hF : Q.F ≅ (AlgebraicGeometry.Scheme.Modules.pullback toX).obj P.F)
     (hqf : quasiFiniteAt g Q.s) (hP : IsPureAlong P) :
     IsPureAlong Q := by
   intro D hEt _hElem hImp
@@ -74,3 +76,4 @@ public theorem isPureAlong_of_quasiFiniteAt_of_isPureAlong {P Q : PrePureSituati
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -36,18 +36,20 @@ cube by `AlgebraicGeometry.Space.DerivedPullbackComposition.squareIso_cube`.
 * [Stacks Project, Tag 08HB](https://stacks.math.columbia.edu/tag/08HB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 3000] Abelian.toPreadditive
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Descending an object along a morphism of elementary distinguished squares.**  In the
 situation of the module docstring, with `αU : LpU^* A ≅ E|_{U'}`, `αV : LpV^* B ≅ E|_{V'}` and
@@ -180,3 +182,4 @@ theorem exists_glue_derivedPullback_iso_of_eds
 end AlgebraicGeometry.Space
 
 end
+end Stacks

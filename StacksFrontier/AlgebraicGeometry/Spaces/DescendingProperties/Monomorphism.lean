@@ -31,16 +31,18 @@ finite type and its base change to `B` is a monomorphism, then its base change t
 * [Stacks Project, Tag 07SM](https://stacks.math.columbia.edu/tag/07SM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.MorphismDescentSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSystem B S hS hZ I)
 
 end AlgebraicGeometry.Space.MorphismDescentSystem
@@ -52,9 +54,10 @@ For `AlgebraicGeometry.Space.MorphismDescentSituation` the results take the hypo
 under `hb : AlgebraicGeometry.Space.IsSiteSmall B S hS D.base`, which implies it. -/
 
 namespace AlgebraicGeometry.Space.MorphismDescentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSituation B S hS hZ I)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -86,7 +89,7 @@ theorem exists_mono_mapAt_of_siteContainsBaseChangeLimits (hconv : SiteContainsB
       limit_isAlgebraicSpace := D.limit_isAlgebraicSpace
       initial := D.initial
       source₀ := D.source₀
-      target₀ := pullback D.map₀ D.map₀
+      target₀ := Limits.pullback D.map₀ D.map₀
       sourceToBase := D.sourceToBase
       targetToBase := pullback.fst D.map₀ D.map₀ ≫ D.sourceToBase
       map₀ := pullback.diagonal D.map₀
@@ -132,9 +135,10 @@ end AlgebraicGeometry.Space.MorphismDescentSituation
 
 
 namespace AlgebraicGeometry.Space.MorphismDescentSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSystem B S hS hZ I)
 
 /-- If the base change `f` of `f₀` to the limit `B` is a monomorphism and `f₀` is locally of
@@ -153,3 +157,4 @@ theorem exists_mono_mapAt (hf : Mono D.mapLimit)
 end AlgebraicGeometry.Space.MorphismDescentSystem
 
 end
+end Stacks

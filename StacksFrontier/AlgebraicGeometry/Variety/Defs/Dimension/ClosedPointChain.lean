@@ -61,27 +61,29 @@ the proof.
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-  [LocallyOfFiniteType f]
+variable (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [AlgebraicGeometry.LocallyOfFiniteType f]
 
 /-- The transcendence degree over `k` of the residue field at a point of a scheme locally of
 finite type over `k`, as a natural number. -/
 noncomputable def natTrdegResidueField (x : X) : ℕ :=
   letI : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
   Cardinal.toNat (Algebra.trdeg k (X.residueField x))
 
 /-- The `k`-algebra structure on the residue field at `x`, through global sections. -/
 private noncomputable abbrev residueFieldAlgebra (x : X) : Algebra k (X.residueField x) :=
-  ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
 
 /-- The residue-field transcendence degree drops strictly along a nontrivial specialization. -/
 theorem natTrdegResidueField_lt_of_specializes {x x' : X} (hxx' : x ⤳ x') (hne : x ≠ x') :
@@ -95,7 +97,7 @@ theorem natTrdegResidueField_lt_of_specializes {x x' : X} (hxx' : x ⤳ x') (hne
 /-- The residue-field transcendence degree drops by exactly one along an immediate
 specialization. -/
 theorem natTrdegResidueField_eq_add_one_of_isImmediateSpecialization {x x' : X}
-    (h : IsImmediateSpecialization x x') :
+    (h : TopologicalSpace.IsImmediateSpecialization x x') :
     natTrdegResidueField k X f x = natTrdegResidueField k X f x' + 1 := by
   let := residueFieldAlgebra k X f x
   let := residueFieldAlgebra k X f x'
@@ -108,7 +110,7 @@ theorem natTrdegResidueField_eq_add_one_of_isImmediateSpecialization {x x' : X}
 
 /-- The residue-field transcendence degree is a dimension function on a scheme locally of finite
 type over a field. -/
-noncomputable def residueFieldTrdegDimensionFunction : DimensionFunction X where
+noncomputable def residueFieldTrdegDimensionFunction : TopologicalSpace.DimensionFunction X where
   toFun x := (natTrdegResidueField k X f x : ℤ)
   strictAnti_specializes := by
     intro x x' hxy hne
@@ -123,20 +125,20 @@ finite extension of the base field, so its transcendence degree vanishes. -/
 theorem natTrdegResidueField_eq_zero_of_isClosed (x : X) (hx : IsClosed ({x} : Set X)) :
     natTrdegResidueField k X f x = 0 := by
   let := residueFieldAlgebra k X f x
-  let : LocallyOfFiniteType (X.fromSpecResidueField x) := by
-    have := isClosed_singleton_iff_isClosedImmersion.mp hx; infer_instance
-  have hcomp : LocallyOfFiniteType (X.fromSpecResidueField x ≫ f) := inferInstance
+  let : AlgebraicGeometry.LocallyOfFiniteType (X.fromSpecResidueField x) := by
+    have := AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hx; infer_instance
+  have hcomp : AlgebraicGeometry.LocallyOfFiniteType (X.fromSpecResidueField x ≫ f) := inferInstance
   rw [← f.SpecMap_residueFieldMap_fromSpecResidueField x] at hcomp
-  simp only [Scheme.fromSpecResidueField, Spec.fromSpecStalk_eq, Spec.map_comp] at hcomp
-  simp only [← Spec.map_comp] at hcomp
-  change LocallyOfFiniteType (Spec.map _) at hcomp
-  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)] at hcomp
+  simp only [AlgebraicGeometry.Scheme.fromSpecResidueField, AlgebraicGeometry.Spec.fromSpecStalk_eq, AlgebraicGeometry.Spec.map_comp] at hcomp
+  simp only [← AlgebraicGeometry.Spec.map_comp] at hcomp
+  change AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map _) at hcomp
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)] at hcomp
   let : Algebra.FiniteType k (X.residueField x) := by
     change RingHom.FiniteType (algebraMap k (X.residueField x))
     convert hcomp using 1
     simp only [RingHom.algebraMap_toAlgebra]
-    rw [← Scheme.Γevaluation_naturality]
-    simp only [Scheme.Γevaluation, Scheme.evaluation, Category.assoc]
+    rw [← AlgebraicGeometry.Scheme.Γevaluation_naturality]
+    simp only [AlgebraicGeometry.Scheme.Γevaluation, AlgebraicGeometry.Scheme.evaluation, Category.assoc]
   let : Module.Finite k (X.residueField x) := finite_of_finite_type_of_isJacobsonRing _ _
   let : Algebra.IsAlgebraic k (X.residueField x) := Algebra.IsAlgebraic.of_finite _ _
   change Cardinal.toNat (Algebra.trdeg k (X.residueField x)) = 0
@@ -162,7 +164,7 @@ theorem isClosed_singleton_of_natTrdegResidueField_eq_zero (x : X)
 specialization, and it drops the degree by one. -/
 private theorem exists_isImmediateSpecialization_of_pos (x : X)
     (hx : 0 < natTrdegResidueField k X f x) :
-    ∃ z : X, IsImmediateSpecialization x z ∧
+    ∃ z : X, TopologicalSpace.IsImmediateSpecialization x z ∧
       natTrdegResidueField k X f z + 1 = natTrdegResidueField k X f x := by
   have hnot : ¬ IsClosed ({x} : Set X) := fun hcl ↦ by
     have := natTrdegResidueField_eq_zero_of_isClosed k X f x hcl
@@ -182,7 +184,7 @@ private theorem exists_isImmediateSpecialization_of_pos (x : X)
 private theorem exists_chain_aux (n : ℕ) :
     ∀ x : X, natTrdegResidueField k X f x = n →
       ∃ c : Fin (n + 1) → X, c 0 = x ∧
-        (∀ i : Fin n, IsImmediateSpecialization (c i.castSucc) (c i.succ)) ∧
+        (∀ i : Fin n, TopologicalSpace.IsImmediateSpecialization (c i.castSucc) (c i.succ)) ∧
         natTrdegResidueField k X f (c (Fin.last n)) = 0 := by
   induction n with
   | zero => exact fun x hx ↦ ⟨fun _ ↦ x, rfl, fun i ↦ i.elim0, hx⟩
@@ -203,7 +205,7 @@ specializations whose final term is a closed point. -/
 theorem exists_chain_isImmediateSpecialization_isClosed (x : X) :
     ∃ c : Fin (natTrdegResidueField k X f x + 1) → X, c 0 = x ∧
       (∀ i : Fin (natTrdegResidueField k X f x),
-        IsImmediateSpecialization (c i.castSucc) (c i.succ)) ∧
+        TopologicalSpace.IsImmediateSpecialization (c i.castSucc) (c i.succ)) ∧
       IsClosed ({c (Fin.last (natTrdegResidueField k X f x))} : Set X) := by
   obtain ⟨c, hc0, hcstep, hclast⟩ := exists_chain_aux k X f _ x rfl
   exact ⟨c, hc0, hcstep, isClosed_singleton_of_natTrdegResidueField_eq_zero k X f _ hclast⟩
@@ -211,3 +213,4 @@ theorem exists_chain_isImmediateSpecialization_isClosed (x : X) :
 end AlgebraicGeometry
 
 end
+end Stacks

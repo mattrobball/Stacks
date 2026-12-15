@@ -86,7 +86,7 @@ element `b` of `Γ(Y, V)` has annihilator exactly 𝔮. Flatness of `Γ(X, U) �
 torsion-free over `Γ(X, U)`, so the contraction of 𝔮 — the prime of `Γ(X, U)` corresponding to
 the image point — is the zero ideal, which on the integral scheme `X` is the generic point. -/
 private theorem map_eq_genericPoint_of_mem_schemeAssociatedPoints {Y X : Scheme.{u}} (q : Y ⟶ X)
-    [Flat q] [IsIntegral X] [IsLocallyNoetherian Y] (y : Y)
+    [Flat q] [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian Y] (y : Y)
     (hy : y ∈ Stacks.Divisors.schemeAssociatedPoints Y) :
     q y = genericPoint X := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hx, _⟩ :=
@@ -237,8 +237,8 @@ generic point does not lie on the section: the inverse image of the section in `
 and a closed set containing the generic point is everything, which `W` being contained in no
 section forbids. -/
 private theorem notMem_range_constantSection_of_mem_schemeAssociatedPoints
-    (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme]
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) [IsClosedImmersion e]
+    (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) [IsClosedImmersion e]
     (hW : ¬ Set.range W.subschemeι ⊆ Set.range (constantSection f e))
     (ζ : (baseChangedFamily f B.g W).subscheme)
     (hζ : ζ ∈ Stacks.Divisors.schemeAssociatedPoints (baseChangedFamily f B.g W).subscheme) :

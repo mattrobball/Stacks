@@ -71,9 +71,10 @@ Exactness is delivered as the pair `CategoryTheory.Limits.PreservesFiniteLimits`
 * [Stacks Project, Tag 0778](https://stacks.math.columbia.edu/tag/0778)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe vA uA vJ uJ vC uC vD uD u w
 
@@ -336,3 +337,4 @@ end Stacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

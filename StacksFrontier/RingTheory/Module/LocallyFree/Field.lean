@@ -31,11 +31,13 @@ universes for the field and the module; it is not restated here.
 * [Stacks Project, Tag 00NW](https://stacks.math.columbia.edu/tag/00NW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 /-- A module which is finite locally free of rank `r` over a field is finite dimensional of
 dimension `r`. -/
@@ -89,3 +91,4 @@ theorem isFiniteLocallyFreeOfRank_of_finrank_eq {K M : Type u} [Field K] [AddCom
 end Module
 
 end
+end Stacks

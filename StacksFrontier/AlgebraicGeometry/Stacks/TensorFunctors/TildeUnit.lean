@@ -24,16 +24,18 @@ the global function `a`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FibredSite.hasWeakSheafify_associatedTopology
   FibredSite.wEqualsLocallyBijective_associatedTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (U : BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (U : BigFppfOver B S hS)
 
 local notation "𝒪[" Y "]" => AlgebraicStacks.fppfStructureRingSheaf _ _ _ Y
 local notation "𝒪c[" Y "]" => AlgebraicStacks.fppfStructureSheaf _ _ _ Y
@@ -128,7 +130,7 @@ lemma sheafifyUnitIso_hom_globalMul (a : schemeGlobalRing U) :
 theorem tildeFunctor_map_regularMul (a : schemeGlobalRing U) :
     (tildeFunctor.{u, w} U).map (ModuleCat.regularMul _ a) ≫ (tildeSelfIso.{u, w} U).hom =
       (tildeSelfIso.{u, w} U).hom ≫ globalMul.{u, w} U a :=
-  Functor.map_comp_mapIso_trans_hom
+  CategoryTheory.Functor.map_comp_mapIso_trans_hom
     (Stacks.SheafOfModules.sheafifyFunctor (𝒪c[schemeStack.{u, w} B S hS U]).obj
       (AlgebraicStacks.isSheaf_structureRingPresheaf B S hS (schemeStack.{u, w} B S hS U)))
     ((tildePresheafFunctor.{u, w} U).map (ModuleCat.regularMul _ a))
@@ -139,3 +141,4 @@ theorem tildeFunctor_map_regularMul (a : schemeGlobalRing U) :
     (sheafifyUnitIso_hom_globalMul.{u, w} U a)
 
 end AlgebraicGeometry.Stack
+end Stacks

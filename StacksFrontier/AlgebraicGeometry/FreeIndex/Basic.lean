@@ -220,7 +220,7 @@ pair of universes. -/
 theorem statement09ZN_of_statementEventuallyAffine
     (h : StatementEventuallyAffine.{w, u}) : Stacks.Card09ZNResidue.Statement09ZN.{w, u} := by
   intro I _ _ _ S _ _ F q c hc f hf _ _ _ haffine hfinite _
-  exact eventually_isFinite_of_isLimit_of_isIntegral_of_eventually_isAffineHom F q c hc f hf
+  exact AlgebraicGeometry.eventually_isFinite_of_isLimit_of_isIntegral_of_eventually_isAffineHom F q c hc f hf
     (fun h ↦ haffine h) (fun h ↦ hfinite h)
     (@h I _ _ _ S _ _ F q c hc f hf _ _ _ (fun h ↦ haffine h) (fun h ↦ hfinite h) _)
 

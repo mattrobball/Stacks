@@ -95,9 +95,10 @@ presentation of it a consumer has.
   comparison of Tag 0BZ2 is invertible.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -284,7 +285,7 @@ followed by the comparison of Tag 0BZ2 for `P` followed by `τ`. -/
 theorem derivedTensorRestrictTrans_app_comp_counit (φ : A.Hom A') (P : Bimodule A B)
     (P' : Bimodule A' B)
     (τ : restrictScalarsFunctor φ ⋙ tensorCompFunctor P ⟶ tensorCompFunctor P')
-    (Z : HomotopyCategory A') :
+    (Z : Stacks.DifferentialGradedModule.HomotopyCategory A') :
     (derivedTensorRestrictTrans φ P P' τ).app ((quasiIsomorphisms' A').Q.obj Z) ≫
         (derivedTensorFunctorCounit P').app Z =
       (derivedTensorRestrictTransQuotient φ P P' τ).app Z :=
@@ -295,7 +296,7 @@ from, at an object of the homotopy category. -/
 theorem derivedTensorRestrictTransQuotient_app (φ : A.Hom A') (P : Bimodule A B)
     (P' : Bimodule A' B)
     (τ : restrictScalarsFunctor φ ⋙ tensorCompFunctor P ⟶ tensorCompFunctor P')
-    (Z : HomotopyCategory A') :
+    (Z : Stacks.DifferentialGradedModule.HomotopyCategory A') :
     (derivedTensorRestrictTransQuotient φ P P' τ).app Z =
       (derivedTensorFunctor P).map ((derivedRestrictionFactorization φ).hom.app Z) ≫
         (derivedTensorFunctorCounit P).app ((restrictScalarsHomotopyFunctor φ).obj Z) ≫
@@ -310,7 +311,7 @@ below as soon as it satisfies this one identity. -/
 theorem derivedTensorRestrictTrans_unique (φ : A.Hom A') (P : Bimodule A B) (P' : Bimodule A' B)
     (τ : restrictScalarsFunctor φ ⋙ tensorCompFunctor P ⟶ tensorCompFunctor P')
     (c : derivedRestriction φ ⋙ derivedTensorFunctor P ⟶ derivedTensorFunctor P')
-    (hc : ∀ Z : HomotopyCategory A',
+    (hc : ∀ Z : Stacks.DifferentialGradedModule.HomotopyCategory A',
       c.app ((quasiIsomorphisms' A').Q.obj Z) ≫ (derivedTensorFunctorCounit P').app Z =
         (derivedTensorRestrictTransQuotient φ P P' τ).app Z) :
     c = derivedTensorRestrictTrans φ P P' τ := by
@@ -459,3 +460,4 @@ theorem derivedTensorObjIsoOfTensorIso_naturality
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

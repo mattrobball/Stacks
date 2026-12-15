@@ -60,7 +60,7 @@ theorem IsStableContraction.of_iso {f : X ⟶ Spec (.of k)} {gY : Y ⟶ Spec (.o
       Stacks.Curves.HasAtWorstNodalSingularities k Y' :=
     Stacks.Curves.hasAtWorstNodalSingularities_of_isIso gY (e.hom ≫ gY) h.topologicalKrullDim_eq
       e.hom (𝟙 _) (by rw [Spec.map_id, Category.comp_id]) h.hasAtWorstNodalSingularities
-  have hunit := c.isIso_unitToPushforwardObjUnit_of_isPullback hsq h.isIso_unitToPushforwardObjUnit
+  have hunit := (AlgebraicGeometry.Scheme.Hom.isIso_unitToPushforwardObjUnit_of_isPullback c hsq h.isIso_unitToPushforwardObjUnit)
   have hcomp : c' ≫ e.hom ≫ gY = f := by rw [← Category.assoc, hc, h.comp_eq]
   have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (e.hom ≫ gY).appTop) := by
     have hcTop : IsIso c'.appTop :=
@@ -91,10 +91,10 @@ theorem IsStableContraction.of_iso {f : X ⟶ Spec (.of k)} {gY : Y ⟶ Spec (.o
     have : IsProper (Y' ↘ Spec (.of k)) := inferInstanceAs (IsProper (e.hom ≫ gY))
     have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (Y' ↘ Spec (.of k)).appTop) :=
       inferInstanceAs (IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (e.hom ≫ gY).appTop))
-    have : ConnectedSpace Y' := connectedSpace_of_isIso_globalSections k (Y' ↘ Spec (.of k))
-    exact isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k Y' hdim hnodal
-  exact ⟨hωY', Scheme.Modules.isAmple_of_iso eY
-    (Scheme.Modules.isAmple_pullback_of_isIso e.hom _ hωYample)⟩
+    have : ConnectedSpace Y' := AlgebraicGeometry.connectedSpace_of_isIso_globalSections k (Y' ↘ Spec (.of k))
+    exact AlgebraicGeometry.isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k Y' hdim hnodal
+  exact ⟨hωY', AlgebraicGeometry.Scheme.Modules.isAmple_of_iso eY
+    (AlgebraicGeometry.Scheme.Modules.isAmple_pullback_of_isIso e.hom _ hωYample)⟩
 
 end Stacks.Curves.StableModel
 

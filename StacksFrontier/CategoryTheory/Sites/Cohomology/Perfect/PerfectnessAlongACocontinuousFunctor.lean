@@ -44,13 +44,15 @@ hypothesis.  The second principle rests on Stacks 08G6 (1) at independent univer
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe uX vX uY vY w dX dY t u₀ v₀
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] overMapLimits overMapColimits
 
@@ -367,3 +369,4 @@ end Descent
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

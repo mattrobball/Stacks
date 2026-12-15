@@ -51,7 +51,7 @@ variable {X Y : Scheme.{u}} (i : X ⟶ Y) (M : Y.Modules)
 of `i^* ⊣ i_*` alone, and the one that composes it with the restriction along `i ⁻¹ᵁ ⊤ = ⊤`. That
 restriction is along an identity, so the comparison is `Functor.map_id_apply`. -/
 theorem pullbackGlobalSections_eq_pullbackGlobalSection (s : Γ(M, ⊤)) :
-    pullbackGlobalSections i M s = pullbackGlobalSection i M s := by
+    AlgebraicGeometry.pullbackGlobalSections i M s = pullbackGlobalSection i M s := by
   change ((Scheme.Modules.pullback i).obj M).presheaf.map
       (eqToHom (show i ⁻¹ᵁ (⊤ : Y.Opens) = ⊤ from rfl)).op
       (pullbackGlobalSection i M s) = _
@@ -62,7 +62,7 @@ image of the nonvanishing locus of a global section is the nonvanishing locus of
 theorem preimage_nonvanishingLocus_pullbackGlobalSections (s : Γ(M, ⊤)) :
     i.base ⁻¹' Stacks.Ample.nonvanishingLocus M s =
       Stacks.Ample.nonvanishingLocus ((Scheme.Modules.pullback i).obj M)
-        (pullbackGlobalSections i M s) := by
+        (AlgebraicGeometry.pullbackGlobalSections i M s) := by
   rw [pullbackGlobalSections_eq_pullbackGlobalSection]
   exact preimage_nonvanishingLocus i M s
 

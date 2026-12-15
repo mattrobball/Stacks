@@ -19,6 +19,7 @@ at a prime: a localization of a localization at a prime is again local, and this
 prime it localizes at.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- **A localization whose target is a local ring is the localization at the prime lying under
@@ -41,3 +42,4 @@ theorem isLocalization_atPrime_of_eq_under_maximalIdeal {R : Type*} [CommRing R]
   exact isLocalization_atPrime_under_maximalIdeal W M
 
 end
+end Stacks

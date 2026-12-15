@@ -86,13 +86,15 @@ isomorphism is the structure sheaf.
 * [Stacks Project, Tag 01PS](https://stacks.math.columbia.edu/tag/01PS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] twistedSheaf_isCoherent isCoherent_pushforward_of_isClosedImmersion
   Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent
@@ -102,32 +104,32 @@ attribute [local instance] twistedSheaf_isCoherent isCoherent_pushforward_of_isC
 /-- **An integral dominant morphism of schemes is surjective.**  An integral morphism is closed,
 so its range is a closed set; dominance says that range is dense, hence everything. -/
 @[ega "IV 6.15.5" "more general"]
-public theorem surjective_of_isIntegralHom_of_isDominant {Y X : Scheme.{u}} (f : Y ⟶ X)
-    [IsIntegralHom f] [IsDominant f] : Surjective f := by
+public theorem surjective_of_isIntegralHom_of_isDominant {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsIntegralHom f] [AlgebraicGeometry.IsDominant f] : AlgebraicGeometry.Surjective f := by
   refine ⟨fun x => ?_⟩
-  have hx := (isDominant_iff f).mp ‹IsDominant f› x
+  have hx := (AlgebraicGeometry.isDominant_iff f).mp ‹AlgebraicGeometry.IsDominant f› x
   rwa [f.isClosedMap.isClosed_range.closure_eq] at hx
 
 /-- **A finite dominant morphism of schemes preserves the dimension.**  It is integral and, by
 `AlgebraicGeometry.surjective_of_isIntegralHom_of_isDominant`, surjective, so this is
 [Stacks, Tag 0ECG]. -/
 @[ega "IV 5.4.1" "special case", ega "IV 5.4.2" "more general", ega "IV 5.6.6" "special case"]
-public theorem topologicalKrullDim_eq_of_isFinite_of_isDominant {Y X : Scheme.{u}} (f : Y ⟶ X)
-    [IsFinite f] [IsDominant f] : topologicalKrullDim Y = topologicalKrullDim X :=
+public theorem topologicalKrullDim_eq_of_isFinite_of_isDominant {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsDominant f] : topologicalKrullDim Y = topologicalKrullDim X :=
   have := surjective_of_isIntegralHom_of_isDominant f
   topologicalKrullDim_eq_of_isIntegralHom_of_surjective f
 
 /-- **The immersion of the scheme-theoretic image of a surjective morphism is surjective.** -/
-public theorem surjective_imageι {Y X : Scheme.{u}} (g : Y ⟶ X) [Surjective g] :
-    Surjective g.imageι := by
+public theorem surjective_imageι {Y X : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) [AlgebraicGeometry.Surjective g] :
+    AlgebraicGeometry.Surjective g.imageι := by
   refine ⟨fun x => ?_⟩
-  obtain ⟨y, rfl⟩ := (surjective_iff g).mp inferInstance x
-  exact ⟨g.toImage y, by rw [← Scheme.Hom.comp_apply, g.toImage_imageι]⟩
+  obtain ⟨y, rfl⟩ := (AlgebraicGeometry.surjective_iff g).mp inferInstance x
+  exact ⟨g.toImage y, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, g.toImage_imageι]⟩
 
 /-! ### The degree of a dominant morphism is unchanged by an isomorphism of the target -/
 
 /-- Transporting a stalk map along an equality of its image point preserves bijectivity. -/
-private theorem bijective_eqRec_stalkMap {Y X : Scheme.{u}} (f : Y ⟶ X) (y : Y) {x : X}
+private theorem bijective_eqRec_stalkMap {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (y : Y) {x : X}
     (h : f.base y = x) (hb : Function.Bijective (f.stalkMap y).hom) :
     Function.Bijective ((h ▸ f.stalkMap y).hom) := by
   cases h
@@ -137,8 +139,8 @@ private theorem bijective_eqRec_stalkMap {Y X : Scheme.{u}} (f : Y ⟶ X) (y : Y
 of function fields is the stalk map at the generic point, transported along the identification of
 its image with the generic point of the target, and the stalk map of an isomorphism is an
 isomorphism. -/
-public theorem bijective_dominantFunctionFieldMap_of_isIso {T X : Scheme.{u}} (ι : T ⟶ X)
-    [IsIntegral T] [IsIntegral X] [IsDominant ι] [IsIso ι] :
+public theorem bijective_dominantFunctionFieldMap_of_isIso {T X : AlgebraicGeometry.Scheme.{u}} (ι : T ⟶ X)
+    [AlgebraicGeometry.IsIntegral T] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsDominant ι] [IsIso ι] :
     Function.Bijective (dominantFunctionFieldMap ι) := by
   unfold dominantFunctionFieldMap
   exact bijective_eqRec_stalkMap ι (genericPoint T) _
@@ -151,12 +153,12 @@ Both degrees are degrees of the extension of function fields induced by the morp
 extensions differ by the ring isomorphism of function fields that `ι` induces; the tower of the
 two extensions commutes by the functoriality of the function-field map,
 [Stacks, Tag 02JU]. -/
-public theorem degreeOver_eq_degreeOver_of_isIso {Y T X : Scheme.{u}} (f : Y ⟶ X) (g : Y ⟶ T)
-    (ι : T ⟶ X) (hf : g ≫ ι = f) [IsIntegral Y] [IsIntegral T] [IsIntegral X]
-    [LocallyOfFiniteType g] [IsDominant g] [IsIso ι] [LocallyOfFiniteType f] [IsDominant f] :
+public theorem degreeOver_eq_degreeOver_of_isIso {Y T X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (g : Y ⟶ T)
+    (ι : T ⟶ X) (hf : g ≫ ι = f) [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral T] [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.IsDominant g] [IsIso ι] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsDominant f] :
     degreeOver f = degreeOver g := by
   subst hf
-  let : IsDominant ι := (isDominant_iff ι).mpr
+  let : AlgebraicGeometry.IsDominant ι := (AlgebraicGeometry.isDominant_iff ι).mpr
     (Function.Surjective.denseRange (ι.homeomorph.surjective))
   let : Algebra T.functionField Y.functionField := (dominantFunctionFieldMap g).toAlgebra
   let : Algebra X.functionField Y.functionField :=
@@ -181,29 +183,29 @@ becomes the Euler characteristic of a twist of `j_*𝒪_W`; there `j_*𝒪_W ≅
 `AlgebraicGeometry.pushforwardUnitIso`, and the Euler characteristic is an isomorphism invariant.
 -/
 public theorem intersectionNumber_eq_intersectionNumber_id (k : Type u) [Field k]
-    {X W : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p] [IsLocallyNoetherian X]
-    (j : W ⟶ X) [IsClosedImmersion j] [IsIso j] (d : ℕ)
+    {X W : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] [AlgebraicGeometry.IsLocallyNoetherian X]
+    (j : W ⟶ X) [AlgebraicGeometry.IsClosedImmersion j] [IsIso j] (d : ℕ)
     (hW : topologicalKrullDim W ≤ (d : WithBot ℕ∞))
     (hX : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (L : Fin d → X.Modules)
     [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)] :
     intersectionNumber k p j d hW L = intersectionNumber k p (𝟙 X) d hX L := by
-  have : IsLocallyNoetherian W := isLocallyNoetherian_of_isClosedImmersion j
+  have : AlgebraicGeometry.IsLocallyNoetherian W := isLocallyNoetherian_of_isClosedImmersion j
   rw [intersectionNumber_eq_sum_eulerCharacteristic,
     intersectionNumber_eq_sum_eulerCharacteristic]
   refine Finset.sum_congr rfl fun T _ => ?_
   congr 1
-  have hiso : (Scheme.Modules.pushforward j).obj (SheafOfModules.unit W.ringCatSheaf) ≅
-      (Scheme.Modules.pushforward (𝟙 X)).obj (SheafOfModules.unit X.ringCatSheaf) :=
-    pushforwardUnitIso j ≪≫ ((Scheme.Modules.pushforwardId X).app _).symm
+  have hiso : (AlgebraicGeometry.Scheme.Modules.pushforward j).obj (SheafOfModules.unit W.ringCatSheaf) ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward (𝟙 X)).obj (SheafOfModules.unit X.ringCatSheaf) :=
+    pushforwardUnitIso j ≪≫ ((AlgebraicGeometry.Scheme.Modules.pushforwardId X).app _).symm
   have hup := @eulerCharacteristic_eq_of_iso k _ X p _
-    (twistedSheaf ((Scheme.Modules.pushforward j).obj (SheafOfModules.unit W.ringCatSheaf)) L
+    (twistedSheaf ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj (SheafOfModules.unit W.ringCatSheaf)) L
       (fun i => if i ∈ T then 1 else 0))
-    (twistedSheaf ((Scheme.Modules.pushforward (𝟙 X)).obj (SheafOfModules.unit X.ringCatSheaf)) L
+    (twistedSheaf ((AlgebraicGeometry.Scheme.Modules.pushforward (𝟙 X)).obj (SheafOfModules.unit X.ringCatSheaf)) L
       (fun i => if i ∈ T then 1 else 0))
     inferInstance inferInstance
     (twistedSheafIsoOfIso L hiso (fun i => if i ∈ T then 1 else 0))
-  have push : ∀ {V : Scheme.{u}} (g : V ⟶ X) [IsClosedImmersion g]
-      [IsLocallyNoetherian V], _ = _ := fun g =>
+  have push : ∀ {V : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ X) [AlgebraicGeometry.IsClosedImmersion g]
+      [AlgebraicGeometry.IsLocallyNoetherian V], _ = _ := fun g =>
     eulerCharacteristic_twistedSheaf_pushforward_of_isClosedImmersion k g p L
       (SheafOfModules.unit _) (fun i => if i ∈ T then 1 else 0) inferInstance
       (isCoherent_twistedSheafUnitPullback k p g L fun i => if i ∈ T then 1 else 0)
@@ -225,25 +227,25 @@ Ampleness is not assumed: it is not used by the source's proof and neither side 
 formed. -/
 @[stacks 0BEX "for an arbitrary invertible module, with no ampleness"]
 public theorem selfIntersectionNumber_pullback_of_isFinite (k : Type u) [Field k]
-    {Y X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsVariety k p] [IsProper p] (f : Y ⟶ X)
-    [IsFinite f] [IsDominant f] [IsVariety k (f ≫ p)] (d : ℕ)
+    {Y X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k p] [AlgebraicGeometry.IsProper p] (f : Y ⟶ X)
+    [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsDominant f] [IsVariety k (f ≫ p)] (d : ℕ)
     (hd : topologicalKrullDim X = (d : WithBot ℕ∞)) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     selfIntersectionNumber k (f ≫ p) (𝟙 Y) d
           (((topologicalKrullDim_eq_of_isFinite_of_isDominant f).trans hd).le)
-          ((Scheme.Modules.pullback f).obj L) =
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L) =
       (degreeOver f : ℤ) * selfIntersectionNumber k p (𝟙 X) d hd.le L := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
   have hdY : topologicalKrullDim Y = (d : WithBot ℕ∞) :=
     (topologicalKrullDim_eq_of_isFinite_of_isDominant f).trans hd
   -- the scheme-theoretic image of `𝟙 Y ≫ f` is the whole of `X`
-  have : Surjective (𝟙 Y ≫ f) := by
+  have : AlgebraicGeometry.Surjective (𝟙 Y ≫ f) := by
     rw [Category.id_comp]; exact surjective_of_isIntegralHom_of_isDominant f
-  have : Surjective (𝟙 Y ≫ f).imageι := surjective_imageι (𝟙 Y ≫ f)
+  have : AlgebraicGeometry.Surjective (𝟙 Y ≫ f).imageι := surjective_imageι (𝟙 Y ≫ f)
   have : IsIso (𝟙 Y ≫ f).imageι :=
-    isIso_of_isClosedImmersion_of_surjective (𝟙 Y ≫ f).imageι
-  have : IsIntegral (𝟙 Y ≫ f).image := Stacks.Chow.isIntegral_image (𝟙 Y ≫ f)
-  have : IsProper (𝟙 Y ≫ f).toImage := Stacks.Chow.isProper_toImage (𝟙 Y ≫ f)
+    AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective (𝟙 Y ≫ f).imageι
+  have : AlgebraicGeometry.IsIntegral (𝟙 Y ≫ f).image := Stacks.Chow.isIntegral_image (𝟙 Y ≫ f)
+  have : AlgebraicGeometry.IsProper (𝟙 Y ≫ f).toImage := Stacks.Chow.isProper_toImage (𝟙 Y ≫ f)
   have hIm : topologicalKrullDim (𝟙 Y ≫ f).image = (d : WithBot ℕ∞) :=
     (IsHomeomorph.topologicalKrullDim_eq (𝟙 Y ≫ f).imageι
       (isHomeomorph_iff_isEmbedding_surjective.mpr
@@ -270,10 +272,10 @@ This is [Stacks, Tag 0892] part (2) for a finite — hence affine — morphism, 
 spelling of the same tag, read across the comparison of the two spellings
 `Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple`.  No attribute is attached: Tag 0892 is
 already carried where it is proved. -/
-public theorem isAmple_pullback_of_isFinite {Y X : Scheme.{u}} (f : Y ⟶ X) [IsFinite f]
+public theorem isAmple_pullback_of_isFinite {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f]
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple X L) :
-    Scheme.Modules.IsAmple Y ((Scheme.Modules.pullback f).obj L) :=
+    Scheme.Modules.IsAmple Y ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L) :=
   (Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple Y _).mpr
     (Stacks.AmpleFiniteSurjective.isAmple_modulePullback_of_isFinite f L
       ((Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple X L).mp hL))
@@ -296,17 +298,18 @@ mention ampleness; `AlgebraicGeometry.degreeWithRespectTo` is by definition the
 self-intersection number, so this is that statement read at the source's notation. -/
 @[stacks 0BEX]
 public theorem degreeWithRespectTo_pullback_of_isFinite (k : Type u) [Field k]
-    {Y X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsVariety k p] [IsProper p] (f : Y ⟶ X)
-    [IsFinite f] [IsDominant f] [IsVariety k (f ≫ p)] (d : ℕ)
+    {Y X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k p] [AlgebraicGeometry.IsProper p] (f : Y ⟶ X)
+    [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsDominant f] [IsVariety k (f ≫ p)] (d : ℕ)
     (hd : topologicalKrullDim X = (d : WithBot ℕ∞)) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple X L) :
     degreeWithRespectTo k (f ≫ p) (𝟙 Y) d
           ((topologicalKrullDim_eq_of_isFinite_of_isDominant f).trans hd)
-          ((Scheme.Modules.pullback f).obj L) (isAmple_pullback_of_isFinite f L hL) =
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L) (isAmple_pullback_of_isFinite f L hL) =
       (degreeOver f : ℤ) * degreeWithRespectTo k p (𝟙 X) d hd L hL :=
   selfIntersectionNumber_pullback_of_isFinite k p f d hd L
 
 end AlgebraicGeometry
 
 end
+end Stacks

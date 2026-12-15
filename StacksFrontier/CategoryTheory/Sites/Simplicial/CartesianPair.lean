@@ -38,101 +38,103 @@ condition `(f_{δ²₁})⁻¹α = (f_{δ²₀})⁻¹α ∘ (f_{δ²₂})⁻¹α`
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped Simplicial
 
 universe u
 
 namespace SimplexCategory
+open scoped _root_.SimplexCategory
 
 /-- A simplex map is monotone on vertices. -/
 theorem hom_le {m n : SimplexCategory} (φ : m ⟶ n) {i j : Fin (m.len + 1)} (h : i ≤ j) :
     φ.toOrderHom i ≤ φ.toOrderHom j := φ.toOrderHom.monotone h
 
 /-- The source vertex of the face `δ²₂` of `⦋2⦌` is the vertex `0`. -/
-theorem delta_one_comp_delta_two : δ (1 : Fin 2) ≫ δ (2 : Fin 3) = const (mk 0) (mk 2) 0 := by
-  apply Hom.ext_zero_left; rfl
+theorem delta_one_comp_delta_two : _root_.SimplexCategory.δ (1 : Fin 2) ≫ _root_.SimplexCategory.δ (2 : Fin 3) = _root_.SimplexCategory.const (_root_.SimplexCategory.mk 0) (_root_.SimplexCategory.mk 2) 0 := by
+  apply _root_.SimplexCategory.Hom.ext_zero_left; rfl
 
 /-- The source vertex of the face `δ²₁` of `⦋2⦌` is the vertex `0`. -/
-theorem delta_one_comp_delta_one : δ (1 : Fin 2) ≫ δ (1 : Fin 3) = const (mk 0) (mk 2) 0 := by
-  apply Hom.ext_zero_left; rfl
+theorem delta_one_comp_delta_one : _root_.SimplexCategory.δ (1 : Fin 2) ≫ _root_.SimplexCategory.δ (1 : Fin 3) = _root_.SimplexCategory.const (_root_.SimplexCategory.mk 0) (_root_.SimplexCategory.mk 2) 0 := by
+  apply _root_.SimplexCategory.Hom.ext_zero_left; rfl
 
 /-- The target vertex of the face `δ²₂` of `⦋2⦌` is the vertex `1`. -/
-theorem delta_zero_comp_delta_two : δ (0 : Fin 2) ≫ δ (2 : Fin 3) = const (mk 0) (mk 2) 1 := by
-  apply Hom.ext_zero_left; rfl
+theorem delta_zero_comp_delta_two : _root_.SimplexCategory.δ (0 : Fin 2) ≫ _root_.SimplexCategory.δ (2 : Fin 3) = _root_.SimplexCategory.const (_root_.SimplexCategory.mk 0) (_root_.SimplexCategory.mk 2) 1 := by
+  apply _root_.SimplexCategory.Hom.ext_zero_left; rfl
 
 /-- The source vertex of the face `δ²₀` of `⦋2⦌` is the vertex `1`. -/
-theorem delta_one_comp_delta_zero : δ (1 : Fin 2) ≫ δ (0 : Fin 3) = const (mk 0) (mk 2) 1 := by
-  apply Hom.ext_zero_left; rfl
+theorem delta_one_comp_delta_zero : _root_.SimplexCategory.δ (1 : Fin 2) ≫ _root_.SimplexCategory.δ (0 : Fin 3) = _root_.SimplexCategory.const (_root_.SimplexCategory.mk 0) (_root_.SimplexCategory.mk 2) 1 := by
+  apply _root_.SimplexCategory.Hom.ext_zero_left; rfl
 
 /-- The target vertex of the face `δ²₀` of `⦋2⦌` is the vertex `2`. -/
-theorem delta_zero_comp_delta_zero : δ (0 : Fin 2) ≫ δ (0 : Fin 3) = const (mk 0) (mk 2) 2 := by
-  apply Hom.ext_zero_left; rfl
+theorem delta_zero_comp_delta_zero : _root_.SimplexCategory.δ (0 : Fin 2) ≫ _root_.SimplexCategory.δ (0 : Fin 3) = _root_.SimplexCategory.const (_root_.SimplexCategory.mk 0) (_root_.SimplexCategory.mk 2) 2 := by
+  apply _root_.SimplexCategory.Hom.ext_zero_left; rfl
 
 /-- The target vertex of the face `δ²₁` of `⦋2⦌` is the vertex `2`. -/
-theorem delta_zero_comp_delta_one : δ (0 : Fin 2) ≫ δ (1 : Fin 3) = const (mk 0) (mk 2) 2 := by
-  apply Hom.ext_zero_left; rfl
+theorem delta_zero_comp_delta_one : _root_.SimplexCategory.δ (0 : Fin 2) ≫ _root_.SimplexCategory.δ (1 : Fin 3) = _root_.SimplexCategory.const (_root_.SimplexCategory.mk 0) (_root_.SimplexCategory.mk 2) 2 := by
+  apply _root_.SimplexCategory.Hom.ext_zero_left; rfl
 
 /-- The first edge of `⦋2⦌` is its face `δ²₂`. -/
-theorem edgeMap_two_zero_one_eq (h : (0 : Fin 3) ≤ 1) : mkOfLe 0 1 h = δ (2 : Fin 3) := by
-  apply Hom.ext_one_left <;> rfl
+theorem edgeMap_two_zero_one_eq (h : (0 : Fin 3) ≤ 1) : _root_.SimplexCategory.mkOfLe 0 1 h = _root_.SimplexCategory.δ (2 : Fin 3) := by
+  apply _root_.SimplexCategory.Hom.ext_one_left <;> rfl
 
 /-- The long edge of `⦋2⦌` is its face `δ²₁`. -/
-theorem edgeMap_two_zero_two_eq (h : (0 : Fin 3) ≤ 2) : mkOfLe 0 2 h = δ (1 : Fin 3) := by
-  apply Hom.ext_one_left <;> rfl
+theorem edgeMap_two_zero_two_eq (h : (0 : Fin 3) ≤ 2) : _root_.SimplexCategory.mkOfLe 0 2 h = _root_.SimplexCategory.δ (1 : Fin 3) := by
+  apply _root_.SimplexCategory.Hom.ext_one_left <;> rfl
 
 /-- The second edge of `⦋2⦌` is its face `δ²₀`. -/
-theorem edgeMap_two_one_two_eq (h : (1 : Fin 3) ≤ 2) : mkOfLe 1 2 h = δ (0 : Fin 3) := by
-  apply Hom.ext_one_left <;> rfl
+theorem edgeMap_two_one_two_eq (h : (1 : Fin 3) ≤ 2) : _root_.SimplexCategory.mkOfLe 1 2 h = _root_.SimplexCategory.δ (0 : Fin 3) := by
+  apply _root_.SimplexCategory.Hom.ext_one_left <;> rfl
 
 /-- The source of an edge is its vertex `i`. -/
 theorem delta_one_comp_mkOfLe (n : ℕ) (i j : Fin (n + 1)) (h : i ≤ j) :
-    δ (1 : Fin 2) ≫ mkOfLe i j h = const (mk 0) (mk n) i := by
-  apply Hom.ext_zero_left; rfl
+    _root_.SimplexCategory.δ (1 : Fin 2) ≫ _root_.SimplexCategory.mkOfLe i j h = _root_.SimplexCategory.const (_root_.SimplexCategory.mk 0) (_root_.SimplexCategory.mk n) i := by
+  apply _root_.SimplexCategory.Hom.ext_zero_left; rfl
 
 /-- The target of an edge is its vertex `j`. -/
 theorem delta_zero_comp_mkOfLe (n : ℕ) (i j : Fin (n + 1)) (h : i ≤ j) :
-    δ (0 : Fin 2) ≫ mkOfLe i j h = const (mk 0) (mk n) j := by
-  apply Hom.ext_zero_left; rfl
+    _root_.SimplexCategory.δ (0 : Fin 2) ≫ _root_.SimplexCategory.mkOfLe i j h = _root_.SimplexCategory.const (_root_.SimplexCategory.mk 0) (_root_.SimplexCategory.mk n) j := by
+  apply _root_.SimplexCategory.Hom.ext_zero_left; rfl
 
 /-- The face `δ²₂` of a triangle is its first edge. -/
 theorem delta_two_comp_mkOfLeComp (n : ℕ) (i j k : Fin (n + 1)) (hij : i ≤ j) (hjk : j ≤ k) :
-    δ (2 : Fin 3) ≫ mkOfLeComp i j k hij hjk = mkOfLe i j hij := by
-  apply Hom.ext_one_left <;> rfl
+    _root_.SimplexCategory.δ (2 : Fin 3) ≫ _root_.SimplexCategory.mkOfLeComp i j k hij hjk = _root_.SimplexCategory.mkOfLe i j hij := by
+  apply _root_.SimplexCategory.Hom.ext_one_left <;> rfl
 
 /-- The face `δ²₁` of a triangle is its long edge. -/
 theorem delta_one_comp_mkOfLeComp (n : ℕ) (i j k : Fin (n + 1)) (hij : i ≤ j) (hjk : j ≤ k) :
-    δ (1 : Fin 3) ≫ mkOfLeComp i j k hij hjk = mkOfLe i k (hij.trans hjk) := by
-  apply Hom.ext_one_left <;> rfl
+    _root_.SimplexCategory.δ (1 : Fin 3) ≫ _root_.SimplexCategory.mkOfLeComp i j k hij hjk = _root_.SimplexCategory.mkOfLe i k (hij.trans hjk) := by
+  apply _root_.SimplexCategory.Hom.ext_one_left <;> rfl
 
 /-- The face `δ²₀` of a triangle is its second edge. -/
 theorem delta_zero_comp_mkOfLeComp (n : ℕ) (i j k : Fin (n + 1)) (hij : i ≤ j) (hjk : j ≤ k) :
-    δ (0 : Fin 3) ≫ mkOfLeComp i j k hij hjk = mkOfLe j k hjk := by
-  apply Hom.ext_one_left <;> rfl
+    _root_.SimplexCategory.δ (0 : Fin 3) ≫ _root_.SimplexCategory.mkOfLeComp i j k hij hjk = _root_.SimplexCategory.mkOfLe j k hjk := by
+  apply _root_.SimplexCategory.Hom.ext_one_left <;> rfl
 
 /-- The image of an edge under a simplex map is the edge between the images of its vertices. -/
 theorem edgeMap_comp {m n : SimplexCategory} (φ : m ⟶ n) (i j : Fin (m.len + 1)) (h : i ≤ j) :
-    mkOfLe i j h ≫ φ =
-      mkOfLe (φ.toOrderHom i) (φ.toOrderHom j) (hom_le φ h) := by
-  apply Hom.ext_one_left <;> rfl
+    _root_.SimplexCategory.mkOfLe i j h ≫ φ =
+      _root_.SimplexCategory.mkOfLe (φ.toOrderHom i) (φ.toOrderHom j) (hom_le φ h) := by
+  apply _root_.SimplexCategory.Hom.ext_one_left <;> rfl
 
 /-- The image of a vertex under a simplex map is the image vertex. -/
 theorem vertexMap_comp {m n : SimplexCategory} (φ : m ⟶ n) (i : Fin (m.len + 1)) :
-    const (mk 0) (mk m.len) i ≫ φ = const (mk 0) (mk n.len) (φ.toOrderHom i) := const_comp _ _ _
+    _root_.SimplexCategory.const (_root_.SimplexCategory.mk 0) (_root_.SimplexCategory.mk m.len) i ≫ φ = _root_.SimplexCategory.const (_root_.SimplexCategory.mk 0) (_root_.SimplexCategory.mk n.len) (φ.toOrderHom i) := _root_.SimplexCategory.const_comp _ _ _
 
 /-- The only edge of `⦋1⦌` is its identity. -/
-theorem edgeMap_one_zero_one (h : (0 : Fin 2) ≤ 1) : mkOfLe 0 1 h = 𝟙 ⦋1⦌ := by
-  apply Hom.ext_one_left <;> rfl
+theorem edgeMap_one_zero_one (h : (0 : Fin 2) ≤ 1) : _root_.SimplexCategory.mkOfLe 0 1 h = 𝟙 ⦋1⦌ := by
+  apply _root_.SimplexCategory.Hom.ext_one_left <;> rfl
 
 /-- The target vertex of `δ¹₀` is the last vertex of `⦋1⦌`. -/
-theorem vertexMap_one_one : const (mk 0) (mk 1) 1 = δ (0 : Fin 2) := by
-  apply Hom.ext_zero_left; rfl
+theorem vertexMap_one_one : _root_.SimplexCategory.const (_root_.SimplexCategory.mk 0) (_root_.SimplexCategory.mk 1) 1 = _root_.SimplexCategory.δ (0 : Fin 2) := by
+  apply _root_.SimplexCategory.Hom.ext_zero_left; rfl
 
 /-- The source vertex of `δ¹₁` is the first vertex of `⦋1⦌`. -/
-theorem vertexMap_one_zero : const (mk 0) (mk 1) 0 = δ (1 : Fin 2) := by
-  apply Hom.ext_zero_left; rfl
+theorem vertexMap_one_zero : _root_.SimplexCategory.const (_root_.SimplexCategory.mk 0) (_root_.SimplexCategory.mk 1) 0 = _root_.SimplexCategory.δ (1 : Fin 2) := by
+  apply _root_.SimplexCategory.Hom.ext_zero_left; rfl
 
 end SimplexCategory
 
@@ -726,3 +728,4 @@ theorem edgeTransport_naturality {A B : CartesianPair S} (f : A ⟶ B) {n : ℕ}
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

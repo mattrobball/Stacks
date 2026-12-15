@@ -78,17 +78,19 @@ of part (3) between effective Cartier divisors and pairs `(L, s)` is complete, a
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 open Stacks.PresheafOfModules.TensorInternalHom
 open Stacks.SheafOfModules.Invertible
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
     (D : ClosedSubspaces B S hS X.obj) (hD : IsEffectiveCartierDivisor B S hS X D)
 
 /-! ### Contraction of a section of `𝒪_X(D)` with a section of `𝓘_D` -/
@@ -278,14 +280,14 @@ so membership descends along a covering of the chart by charts which are affine 
 `𝒪_X(D)` is quasi-coherent. -/
 theorem definingIdealAt_eq_sectionEvaluationIdealAt_canonicalSection
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj) :
     definingIdealAt B S hS X D (op U) =
       sectionEvaluationIdealAt B S hS X (associatedInvertibleSheaf B S hS X D hD)
         (canonicalSection B S hS X D hD) U := by
   classical
   refine le_antisymm
     (definingIdealAt_le_sectionEvaluationIdealAt_canonicalSection B S hS X D hD U) ?_
-  have hqc : (associatedInvertibleSheaf B S hS X D hD).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (associatedInvertibleSheaf B S hS X D hD)) :=
     isQuasicoherentOnSite_of_isInvertible B S hS X _
       (associatedInvertibleSheaf_isInvertible B S hS X D hD)
   have hcart : IsCartesianOnAffineCharts (associatedInvertibleSheaf B S hS X D hD) :=
@@ -413,3 +415,4 @@ theorem eq_zeroScheme_of_canonicalSectionHom_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -31,17 +31,19 @@ an affine Noetherian étale chart on which the base change of `ŵ` factors throu
 * [Stacks Project, Tag 0GI3](https://stacks.math.columbia.edu/tag/0GI3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -68,14 +70,14 @@ theorem exists_morToModificationCompletion_eq_of_forall_affine
     {X' X W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hX' : IsAlgebraicSpace B S hS X')
     (hW : IsAlgebraicSpace B S hS W)
-    (hXnoeth : HasEtaleLocalProperty B S hS X (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hXnoeth : HasEtaleLocalProperty B S hS X (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     {T : Set (points B S hS X)} (hT : IsClosed T)
     (f : X' ⟶ X) (hfproper : IsProper B S hS f)
     (hfU : IsIso (pullback.snd f (openSubspaceOfPoints B S hS X Tᶜ).ι))
-    (hlocal : ∀ (V W₀ : BigFppfOver B S hS) (O : S.Opens), IsAffineOpen O →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-      IsNoetherian ((BigFppfOver.toScheme B S hS).obj V) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W₀) →
+    (hlocal : ∀ (V W₀ : BigFppfOver B S hS) (O : S.Opens), AlgebraicGeometry.IsAffineOpen O →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W₀) →
       Set.range (B.inclusion.map V.hom).base ⊆ (O : Set S) →
       Set.range (B.inclusion.map W₀.hom).base ⊆ (O : Set S) →
       ∀ {X'₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B S hS X'₁ →
@@ -97,7 +99,7 @@ theorem exists_morToModificationCompletion_eq_of_forall_affine
         Functor.whiskerRight w' uliftFunctor.{u + 1}) :
     ∃ w : X ⟶ W, morToModificationCompletion B S hS f T W w = (w', ŵ) := by
   obtain ⟨Va, p, hpsurj, hpet, hVnoeth⟩ := id hXnoeth
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Va) := hVnoeth
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Va) := hVnoeth
   exact exists_morToModificationCompletion_eq_of_affine_charts B S hS hX hX' hW hXnoeth hT f
     hfproper hfU hlocal w' ŵ hcompat p hpsurj hpet
     fun v hv => exists_affine_chart_completion_factorization B S hS hW hT ŵ p v hv
@@ -107,3 +109,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

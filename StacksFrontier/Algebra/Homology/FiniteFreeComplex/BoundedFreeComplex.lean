@@ -21,9 +21,10 @@ local ring of depth `0`: unit entries of differentials, invariance of exactness 
 isomorphism, and the block form of a complex at an index with a unit entry.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Matrix
+open _root_.Matrix
 
 variable {R : Type*} [CommRing R]
 
@@ -736,3 +737,4 @@ theorem isPartialPerm_submatrix {a b a' b' : ℕ} (M : Matrix (Fin a) (Fin b) R)
 end BoundedFreeComplex
 
 end
+end Stacks

@@ -38,13 +38,15 @@ the cap product, as long as the rule on the subspaces `W ⊆ E` is that datum.
 * [Stacks Project, Tag 0EQ6](https://stacks.math.columbia.edu/tag/0EQ6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] Classical.propDecidable
@@ -53,7 +55,7 @@ attribute [local instance] Classical.propDecidable
 
 section Functoriality
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The image of an integral closed subspace along a composite of closed immersions is the image
@@ -296,3 +298,4 @@ end Comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

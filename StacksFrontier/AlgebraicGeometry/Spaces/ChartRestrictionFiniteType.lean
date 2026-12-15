@@ -47,15 +47,17 @@ epimorphisms rather than sheafified free sheaves.
 * [Stacks Project, Tag 03DM](https://stacks.math.columbia.edu/tag/03DM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 /-- **Finite type is invariant under the comparison of Stacks 04M0.**  The restriction of an
@@ -67,8 +69,8 @@ Sites, Lemma 03DM for clause (5) of Stacks 03DL — at the equivalence of ringed
 Stacks 04M0. -/
 theorem isFiniteTypeOnSite_chartSmallEtaleRestriction_iff
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (U : SmallEtale B S hS X.obj) :
-    (chartSmallEtaleRestriction B S hS X M U).IsFiniteTypeOnSite ↔
-      (M.over U).IsFiniteTypeOnSite :=
+    (Stacks.SheafOfModules.IsFiniteTypeOnSite (chartSmallEtaleRestriction B S hS X M U)) ↔
+      (Stacks.SheafOfModules.IsFiniteTypeOnSite (M.over U)) :=
   (@Stacks.SheafOfModules.FiniteTypeTransport.isFiniteTypeOnSite_reindex_iff _ _ _ _
     ((SmallEtale.topology B S hS X.obj).over U)
     (SmallEtale.topology B S hS (chartSpace B S hS X U).obj)
@@ -82,3 +84,4 @@ theorem isFiniteTypeOnSite_chartSmallEtaleRestriction_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

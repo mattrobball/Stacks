@@ -33,7 +33,7 @@ has finite Tor dimension.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -46,7 +46,7 @@ namespace Stacks.Duality
 /-- **A flat ring map has finite Tor dimension**: `S`, in degree zero, is its own flat
 representative. -/
 theorem hasFiniteTorDimensionRingHom_of_flat {R S : Type u} [CommRing R] [CommRing S]
-    (φ : R →+* S) (hφ : φ.Flat) : HasFiniteTorDimensionRingHom φ := by
+    (φ : R →+* S) (hφ : φ.Flat) : AlgebraicGeometry.HasFiniteTorDimensionRingHom φ := by
   let := φ.toAlgebra
   have : Module.Flat R S := hφ
   refine ⟨0, 0, (StacksDraft.TorAmplitude.hasTorAmplitudeCanonical_iff_hasFlatRepresentative
@@ -67,7 +67,7 @@ theorem isBoundedBelow_quasiCoherentDerivedPullback_obj_of_flat {Z W : Scheme.{u
     [Flat e] (K : quasiCoherentDerivedCategory W)
     (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
     DerivedCategoryB.IsBoundedBelow ((quasiCoherentDerivedPullback' e).obj K).obj := by
-  have := preservesFiniteLimits_modulesPullback_of_flat e
+  have := AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat e
   have := AlgebraicGeometry.preservesFiniteColimits_modulesPullback e
   obtain ⟨n₀, hn₀⟩ := hK
   exact ⟨n₀, fun m hm => ((Scheme.Modules.pullback e).map_isZero (hn₀ m hm)).of_iso
@@ -80,7 +80,7 @@ section Chart
 variable {X' X Y' Y : Scheme.{u}} [CompactSpace X'] [QuasiSeparatedSpace X'] [CompactSpace X]
   [QuasiSeparatedSpace X] [CompactSpace Y'] [QuasiSeparatedSpace Y'] [CompactSpace Y]
   [QuasiSeparatedSpace Y] {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
-  [IsProper f] [Flat g] [IsNoetherian Y] [IsNoetherian Y']
+  [IsProper f] [Flat g] [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian Y']
 
 /-- **The base change map of [Stacks, Tag 0AA6] for `f` proper and `g` flat over Noetherian bases
 is invertible over an affine chart on `D^+_QCoh`**: over affine opens `V' ⊆ g⁻¹V`, the
@@ -89,7 +89,7 @@ theorem isIso_map_rightAdjointBaseChange_app_of_isAffineOpen_of_flat_right
     (sq : IsPullback g' f' f g) (V : Y.Opens) (hV : IsAffineOpen V) (V' : Y'.Opens)
     (hV' : IsAffineOpen V') (hVV' : V' ≤ g ⁻¹ᵁ V) (K : quasiCoherentDerivedCategory Y)
     (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
-    haveI := isIso_rightAdjointSquare_of_torIndependent sq (torIndependent_of_flat_right f g)
+    haveI := isIso_rightAdjointSquare_of_torIndependent sq (AlgebraicGeometry.torIndependent_of_flat_right f g)
     IsIso ((quasiCoherentDerivedPullback' (f' ⁻¹ᵁ V').ι).map
       ((Stacks.CategoryTheory.BaseChange.rightAdjointBaseChange
         (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
@@ -107,7 +107,7 @@ theorem isIso_map_rightAdjointBaseChange_app_of_isAffineOpen_of_flat_right
           (isQuasicoherent_homology_derivedPushforward_of_qcqs f'))).app K)) := by
   have : IsAffine V.toScheme := hV
   have : IsAffine V'.toScheme := hV'
-  have : IsNoetherian V.toScheme := isNoetherian_of_isOpenImmersion V.ι
+  have : AlgebraicGeometry.IsNoetherian V.toScheme := isNoetherian_of_isOpenImmersion V.ι
   have : IsProper f' := MorphismProperty.of_isPullback sq inferInstance
   have sq₂ := (isPullback_morphismRestrict f' V').flip
   have sqC := (isPullback_morphismRestrict f V).flip
@@ -133,7 +133,7 @@ theorem isIso_map_rightAdjointBaseChange_app_of_isAffineOpen_of_flat_right
     rw [← cancel_mono V.ι, Category.assoc, Category.assoc, morphismRestrict_ι, hq,
       ← Category.assoc, hp, Category.assoc, sq.w, ← Category.assoc, ← Category.assoc,
       morphismRestrict_ι]
-  have hT := torIndependent_of_flat_right (f ∣_ V) (g.resLE V V' hVV')
+  have hT := AlgebraicGeometry.torIndependent_of_flat_right (f ∣_ V) (g.resLE V V' hVV')
   -- over the affine chart: [Stacks, Tag 0AA8] part (3)
   have hflat : (g.resLE V V' hVV').appTop.hom.Flat := by
     have h := (g.resLE V V' hVV').flat_appLE (isAffineOpen_top V.toScheme)
@@ -149,19 +149,19 @@ theorem isIso_map_rightAdjointBaseChange_app_of_isAffineOpen_of_flat_right
   have := isIso_rightAdjointSquare_of_torIndependent sqD hT
   rw [twistedInverseImageBaseChangeMap_eq_rightAdjointBaseChange] at hD
   -- the open immersions: [Stacks, Tag 0A9P] (2)
-  have : IsNoetherian X := isNoetherian_of_isProper f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper f
   have hC := isIso_rightAdjointBaseChange_app_of_isIso_twistedInverseImageRestrictionMap _ _ _ _
     sqC K (isIso_twistedInverseImageRestrictionMap_app_of_isProper _ _ _ _ sqC K hK)
   have hO := (isIso_rightAdjointBaseChange_app_iff_of_paste_of_torIndependent sqC sqD sqO hp hq
-    (torIndependent_of_flat_right f V.ι) hT (torIndependent_of_flat_right f (V'.ι ≫ g)) K hD).2
+    (AlgebraicGeometry.torIndependent_of_flat_right f V.ι) hT (AlgebraicGeometry.torIndependent_of_flat_right f (V'.ι ≫ g)) K hD).2
     (Functor.map_isIso _ _)
   have hB := isIso_rightAdjointBaseChange_app_of_isIso_twistedInverseImageRestrictionMap _ _ _ _
     sq₂ ((quasiCoherentDerivedPullback' g).obj K)
     (isIso_twistedInverseImageRestrictionMap_app_of_isProper _ _ _ _ sq₂ _
       (isBoundedBelow_quasiCoherentDerivedPullback_obj_of_flat g K hK))
   exact (isIso_rightAdjointBaseChange_app_iff_of_paste_of_torIndependent sq sq₂ sqO rfl rfl
-    (torIndependent_of_flat_right f g) (torIndependent_of_flat_right f' V'.ι)
-    (torIndependent_of_flat_right f (V'.ι ≫ g)) K hB).1 hO
+    (AlgebraicGeometry.torIndependent_of_flat_right f g) (AlgebraicGeometry.torIndependent_of_flat_right f' V'.ι)
+    (AlgebraicGeometry.torIndependent_of_flat_right f (V'.ι ≫ g)) K hB).1 hO
 
 end Chart
 
@@ -172,7 +172,7 @@ is an isomorphism for every `K ∈ D^+_QCoh(𝒪_Y)`. This is the core of [Stack
 theorem isIso_twistedInverseImageBaseChangeMap_app_of_isProper_of_flat_right
     {X' X Y' Y : Scheme.{u}} [CompactSpace Y'] [QuasiSeparatedSpace Y'] [CompactSpace Y]
     [QuasiSeparatedSpace Y] {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    (sq : IsPullback g' f' f g) [IsProper f] [Flat g] [IsNoetherian Y] [IsNoetherian Y']
+    (sq : IsPullback g' f' f g) [IsProper f] [Flat g] [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian Y']
     (K : quasiCoherentDerivedCategory Y) (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
     haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
@@ -181,7 +181,7 @@ theorem isIso_twistedInverseImageBaseChangeMap_app_of_isProper_of_flat_right
     haveI : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
     haveI : QuasiSeparatedSpace X' := quasiSeparatedSpace_of_quasiSeparated f'
     haveI := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq
-      (torIndependent_of_flat_right f g)
+      (AlgebraicGeometry.torIndependent_of_flat_right f g)
     IsIso ((twistedInverseImageBaseChangeMap g' f' f g
       (isQuasicoherent_homology_derivedPushforward_of_qcqs g')
       (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
@@ -195,8 +195,8 @@ theorem isIso_twistedInverseImageBaseChangeMap_app_of_isProper_of_flat_right
   have : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
   have : QuasiSeparatedSpace X' := quasiSeparatedSpace_of_quasiSeparated f'
   have := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq
-    (torIndependent_of_flat_right f g)
-  have := isIso_rightAdjointSquare_of_torIndependent sq (torIndependent_of_flat_right f g)
+    (AlgebraicGeometry.torIndependent_of_flat_right f g)
+  have := isIso_rightAdjointSquare_of_torIndependent sq (AlgebraicGeometry.torIndependent_of_flat_right f g)
   rw [twistedInverseImageBaseChangeMap_eq_rightAdjointBaseChange sq]
   let I := {VV : Y.affineOpens × Y'.affineOpens // (VV.2 : Y'.Opens) ≤ g ⁻¹ᵁ (VV.1 : Y.Opens)}
   have hU : TopologicalSpace.IsOpenCover (fun i : I => f' ⁻¹ᵁ (i.val.2 : Y'.Opens)) := by

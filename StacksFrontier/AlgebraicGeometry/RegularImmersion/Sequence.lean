@@ -29,7 +29,7 @@ whose quotient `B/(f₁, …, f_r)` is flat over `A`, and let `q` be a prime of 
 
 namespace Stacks.RingTheory.SpreadingOut
 
-open RingTheory.Sequence
+open _root_.RingTheory.Sequence
 
 section Elementwise
 
@@ -286,7 +286,7 @@ sequence in `B_g` for some `g ∉ q`. -/
 theorem exists_notMem_isWeaklyRegular_away_of_isRegular_atPrime
     [Module.Flat A B] [Algebra.FinitePresentation A B]
     (q : Ideal B) [q.IsPrime] {r : ℕ} (f : Fin r → B) (hq : ∀ i, f i ∈ q)
-    (hregT : IsRegular (Localization.AtPrime q)
+    (hregT : RingTheory.Sequence.IsRegular (Localization.AtPrime q)
       (List.ofFn fun i => algebraMap B (Localization.AtPrime q) (f i)))
     (hflatT : ∀ k : ℕ, Module.Flat A (Localization.AtPrime q ⧸
       Ideal.ofList ((List.ofFn fun j => algebraMap B (Localization.AtPrime q) (f j)).take k))) :
@@ -360,7 +360,7 @@ sequence contained in a prime `q` and such that `B/(f₁, …, f_r)` is flat ove
 theorem exists_notMem_isWeaklyRegular_away
     [Module.Flat A B] [Algebra.FinitePresentation A B]
     (q : Ideal B) [q.IsPrime] {r : ℕ} (f : Fin r → B) (hq : ∀ i, f i ∈ q)
-    (hqr : IsQuasiRegular B (List.ofFn f))
+    (hqr : Sequence.IsQuasiRegular B (List.ofFn f))
     (hflat : Module.Flat A (B ⧸ Ideal.span (Set.range f))) :
     ∃ g ∉ q, IsWeaklyRegular (Localization.Away g)
       (List.ofFn fun i => algebraMap B (Localization.Away g) (f i)) :=

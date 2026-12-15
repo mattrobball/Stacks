@@ -63,13 +63,15 @@ Everything else in the argument is universe generic.
 * [Stacks Project, Tag 08FI](https://stacks.math.columbia.edu/tag/08FI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory Opposite _root_.CochainComplex.HomComplex
 
 universe c u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of complexes of sheaves of modules is a quasi-isomorphism as soon as the induced
 morphism of the underlying complexes of presheaves of modules is one: sheafification is
@@ -145,8 +147,8 @@ private theorem quasiIso_sections_homMap (i : I' ⟶ I) [QuasiIso i] [I'.IsKInje
   refine (quasiIso_iff_comp_right _ β.hom).1 ?_
   let lU := restrictComplexMap X U l
   let iU := restrictComplexMap X U i
-  have : QuasiIso (homComplexMap lU iU) := homComplexMap_quasiIso lU iU
-  have : QuasiIso (α.hom ≫ homComplexMap lU iU) := inferInstance
+  have : QuasiIso (Stacks.CochainComplex.HomComplex.homComplexMap lU iU) := Stacks.CochainComplex.HomComplex.homComplexMap_quasiIso lU iU
+  have : QuasiIso (α.hom ≫ Stacks.CochainComplex.HomComplex.homComplexMap lU iU) := inferInstance
   convert this using 1
   refine HomologicalComplex.hom_ext _ _ fun n ↦ ?_
   ext s
@@ -155,7 +157,7 @@ private theorem quasiIso_sections_homMap (i : I' ⟶ I) [QuasiIso i] [I'.IsKInje
   change ((AddCommGrpCat.Hom.hom (β.hom.f n))
     (((homMap X l i).f n).val.app (op U) s)).v p q hpq = _
   rw [sectionsIso_homMap_v X l i U n p q hpq s]
-  exact (cochainMap_v lU iU n p q hpq _).symm
+  exact (Stacks.CochainComplex.HomComplex.cochainMap_v lU iU n p q hpq _).symm
 
 /-- **Stacks 0A95.** A quasi-isomorphism `l : L' ⟶ L` and a quasi-isomorphism `i : I' ⟶ I`
 between K-injective complexes of `O`-modules induce a quasi-isomorphism
@@ -190,3 +192,4 @@ theorem homMap_quasiIso_of_collapsed (Y : RingedSite.{u, u, u})
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

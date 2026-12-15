@@ -207,11 +207,11 @@ def homFiltered (P : CochainComplex A ℤ) (J : CochainComplex.Filtered A) :
         letI : Mono (homComplexPostcomp P (J.filtration.ι.app i)) :=
           mono_homComplexPostcomp P _
         MonoOver.mk (homComplexPostcomp P (J.filtration.ι.app i))
-      map := fun {i j} f => MonoOver.homMk (homComplexPostcomp P (J.filtration.step f)) (by
-        change homComplexPostcomp P (J.filtration.step f) ≫
+      map := fun {i j} f => MonoOver.homMk (homComplexPostcomp P ((CategoryTheory.Filtration.step J.filtration f))) (by
+        change homComplexPostcomp P ((CategoryTheory.Filtration.step J.filtration f)) ≫
             homComplexPostcomp P (J.filtration.ι.app j) =
           homComplexPostcomp P (J.filtration.ι.app i)
-        rw [homComplexPostcomp_comp, J.filtration.step_comp_ι_app])
+        rw [homComplexPostcomp_comp, (CategoryTheory.Filtration.step_comp_ι_app J.filtration)])
       map_id := fun _ => Subsingleton.elim _ _
       map_comp := fun _ _ => Subsingleton.elim _ _ }
 
@@ -267,7 +267,7 @@ lemma quasiIso_gr_homFilteredMap (P : CochainComplex A ℤ)
     (hJ : ∀ p : ℤ, (J.filtration.obj (op p)).IsKInjective)
     (hJ' : ∀ p : ℤ, (J'.filtration.obj (op p)).IsKInjective)
     (hg : ∀ p : ℤ, QuasiIso (g.natTrans.app (op p))) (p : ℤ) :
-    QuasiIso ((FilteredObject.gr p).map (homFilteredMap P g)) := by
+    QuasiIso ((CategoryTheory.FilteredObject.gr p).map (homFilteredMap P g)) := by
   have key : ∀ r : ℤ, QuasiIso ((homFilteredMap P g).natTrans.app (op r)) := by
     intro r
     have := hJ r
@@ -333,8 +333,8 @@ lemma quasiIso_gr_extIntoFilteredHomComplexMap (M : DerivedCategory A)
     {K L : CochainComplex.Filtered A}
     (g : (extIntoSetup.{w', w} M K).J ⟶ (extIntoSetup.{w', w} M L).J)
     (hg : ∀ p : ℤ, QuasiIso (g.natTrans.app (op p))) (p : ℤ) :
-    QuasiIso ((FilteredObject.gr p).map (extIntoFilteredHomComplexMap.{w', w} M g)) := by
-  have : QuasiIso ((FilteredObject.gr p).map
+    QuasiIso ((CategoryTheory.FilteredObject.gr p).map (extIntoFilteredHomComplexMap.{w', w} M g)) := by
+  have : QuasiIso ((CategoryTheory.FilteredObject.gr p).map
       (homFilteredMap (DerivedCategory.Q.objPreimage M) g)) :=
     quasiIso_gr_homFilteredMap _ g (isKInjective_extIntoSetup_filtration_obj.{w', w} M K)
       (isKInjective_extIntoSetup_filtration_obj.{w', w} M L) hg p
@@ -393,7 +393,7 @@ theorem extSpectralSequenceInto_map_isIso_hom_of_isIso_firstPage (M : DerivedCat
     (g : (extIntoSetup.{w', w} M K).J ⟶ (extIntoSetup.{w', w} M L).J)
     (h : IsIso ((extSpectralSequenceInto_map.{w', w} M g).hom 1)) (r : ℤ) (hr : 1 ≤ r) :
     IsIso ((extSpectralSequenceInto_map.{w', w} M g).hom r hr) :=
-  SpectralSequence.isIso_hom_of_GE (extSpectralSequenceInto_map.{w', w} M g) 1 r hr h
+  CategoryTheory.SpectralSequence.isIso_hom_of_GE (extSpectralSequenceInto_map.{w', w} M g) 1 r hr h
 
 /-- A first-page isomorphism gives an isomorphism of the entire Ext spectral sequence, including
 its differentials and page-turning isomorphisms. -/

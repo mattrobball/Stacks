@@ -12,10 +12,11 @@ so that a property of ring maps respecting isomorphisms passes from one to the o
 (`app_basicOpen_of_tensor`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -101,3 +102,4 @@ theorem app_basicOpen_of_tensor (hP : RingHom.RespectsIso @P) {X S : Scheme.{u}}
 end StacksDraft.Perfect.GeomReducedFibre
 
 end
+end Stacks

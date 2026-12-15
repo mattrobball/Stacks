@@ -67,13 +67,15 @@ in which [Stacks, Tag 0A0F] states the restriction of a derived completion.
 * [Stacks Project, Tag 0D6F](https://stacks.math.columbia.edu/tag/0D6F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasSheafCompose_forget₂_ringCat
@@ -197,7 +199,7 @@ theorem sectionsEval_comp_overSectionsRingHom :
 theorem globalSectionOfSections_overSectionsRingHom (b : sectionRing X U) :
     globalSectionOfSections (X := X.over U) (overSectionsRingHom X U b) =
       globalSectionOfTerminalSection (X := X.over U) Over.mkIdTerminal b := by
-  refine (Presheaf.globalSectionsEquivSections _).injective (Subtype.ext (funext fun V => ?_))
+  refine (CategoryTheory.Presheaf.globalSectionsEquivSections _).injective (Subtype.ext (funext fun V => ?_))
   exact (globalSectionVal_globalSectionOfSections _ V).trans
     (globalSectionVal_globalSectionOfTerminalSection (X := X.over U) Over.mkIdTerminal b V).symm
 
@@ -258,3 +260,4 @@ end Slice
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

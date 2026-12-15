@@ -26,7 +26,7 @@ universe u
 
 namespace AlgebraicGeometry.FormalSpace
 
-variable (𝔅 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝔅.Contains S)
+variable (𝔅 : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝔅.Contains S)
 
 end AlgebraicGeometry.FormalSpace
 

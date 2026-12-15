@@ -34,9 +34,10 @@ functor of derived categories, are Mathlib's `CategoryTheory.Functor.mapDerivedC
 * [Stacks Project, Tag 06VT](https://stacks.math.columbia.edu/tag/06VT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -221,3 +222,4 @@ public theorem affineDerivedPushforward_comparison {X Y : Scheme.{u}} (f : X ⟶
 end AlgebraicGeometry
 
 end
+end Stacks

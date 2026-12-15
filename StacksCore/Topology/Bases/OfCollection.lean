@@ -25,9 +25,11 @@ topology named rather than hidden inside an existential.
 
 @[expose] public section
 
+namespace Stacks
 open Set
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 /-- A collection `B` of subsets of `X` which covers `X` and which refines its own pairwise
 intersections is a topological basis for the topology it generates. The intersection condition
@@ -37,9 +39,10 @@ requires that, for all `B₁, B₂ ∈ B` and `x ∈ B₁ ∩ B₂`, some `B₃ 
 theorem isTopologicalBasis_generateFrom {X : Type*} {B : Set (Set X)}
     (hcov : ⋃₀ B = univ)
     (hinter : ∀ B₁ ∈ B, ∀ B₂ ∈ B, ∀ x ∈ B₁ ∩ B₂, ∃ B₃ ∈ B, x ∈ B₃ ∧ B₃ ⊆ B₁ ∩ B₂) :
-    @IsTopologicalBasis X (generateFrom B) B :=
-  @IsTopologicalBasis.mk X (generateFrom B) B hinter hcov rfl
+    @TopologicalSpace.IsTopologicalBasis X (TopologicalSpace.generateFrom B) B :=
+  @TopologicalSpace.IsTopologicalBasis.mk X (TopologicalSpace.generateFrom B) B hinter hcov rfl
 
 end TopologicalSpace
 
 add_to_stacks 0D5P "uniqueness" TopologicalSpace.IsTopologicalBasis.eq_generateFrom
+end Stacks

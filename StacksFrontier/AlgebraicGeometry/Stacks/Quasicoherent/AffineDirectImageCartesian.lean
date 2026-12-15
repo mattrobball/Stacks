@@ -50,19 +50,21 @@ is flat (or étale), so cartesianness of `F` along flat (étale) maps of affines
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w v' w'
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section General
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
   [f.IsCocontinuous (associatedTopology B S hS p τ) (associatedTopology B S hS q τ)]
@@ -71,22 +73,22 @@ variable {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} �
 
 /-- If `𝒳` and `𝒴` have terminal objects over affine schemes, a terminal object of
 `CostructuredArrow f z` with `z` over an affine scheme lies over an affine scheme. -/
-private theorem isAffine_obj_left_of_isTerminal_costructuredArrow (hp : p.IsFiberedInGroupoids)
-    (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
+private theorem isAffine_obj_left_of_isTerminal_costructuredArrow (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
     {x₀ : 𝒳} (hx₀ : IsTerminal x₀) {y₀ : 𝒴} (hy₀ : IsTerminal y₀)
-    (hax₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₀)))
-    (hay₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj y₀)))
+    (hax₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₀)))
+    (hay₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj y₀)))
     {z : 𝒴} {t : CostructuredArrow f z} (ht : IsTerminal t)
-    (hz : IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj z))) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj t.left)) := by
+    (hz : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj z))) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj t.left)) := by
   subst hf
   have := Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  have hzero := isTerminalCostructuredArrowMkOfIsTerminal f hx₀ hy₀
+  have hzero := CategoryTheory.isTerminalCostructuredArrowMkOfIsTerminal f hx₀ hy₀
   have := hz
   have := hay₀
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (q.obj (f.obj (CostructuredArrow.mk (hy₀.from (f.obj x₀))).left))) := hax₀
-  exact .of_isPullback ((isPullback_map_of_isTerminal_costructuredArrow (f ⋙ q) q f hp hq
+  exact .of_isPullback ((CategoryTheory.isPullback_map_of_isTerminal_costructuredArrow (f ⋙ q) q f hp hq
     rfl (hy₀.from z) ht hzero).map (BigFppfOver.toScheme B S hS))
 
 /-- **The direct image is cartesian over an arrow of affines with terminal arrows.** Let
@@ -98,9 +100,9 @@ theorem isIso_restrictionBaseChange_moduleDirectImage_of_isTerminal
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ hτ))
     {y y' : 𝒴} (φ : y ⟶ y') {t : CostructuredArrow f y} (ht : IsTerminal t)
     {t' : CostructuredArrow f y'} (ht' : IsTerminal t')
-    (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj y)))
-    (hy' : IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj y')))
-    (hx' : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj t'.left)))
+    (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj y)))
+    (hy' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj y')))
+    (hx' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj t'.left)))
     (hF : IsIso (Stacks.PresheafOfModules.restrictionBaseChange
       (R := (structureSheaf B S hS p hp τ hτ).obj) F.val
       (ht'.from (CostructuredArrow.mk (t.hom ≫ φ))).left.op)) :
@@ -110,12 +112,12 @@ theorem isIso_restrictionBaseChange_moduleDirectImage_of_isTerminal
   subst hf
   have := Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
   let k : t.left ⟶ t'.left := (ht'.from (CostructuredArrow.mk (t.hom ≫ φ))).left
-  have hpb := (isPullback_map_of_isTerminal_costructuredArrow (f ⋙ q) q f hp hq rfl φ ht
+  have hpb := (CategoryTheory.isPullback_map_of_isTerminal_costructuredArrow (f ⋙ q) q f hp hq rfl φ ht
     ht').map (BigFppfOver.toScheme B S hS)
   have := hy
   have := hy'
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj (f.obj t'.left))) := hx'
-  have hpo := isPushout_appTop_of_isPullback hpb
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj (f.obj t'.left))) := hx'
+  have hpo := AlgebraicGeometry.isPushout_appTop_of_isPullback hpb
   rw [ConcreteCategory.isIso_iff_bijective]
   refine Stacks.SheafOfModules.bijective_restrictionBaseChange_ranObj_of_isTerminal f
     (S := (structureSheaf B S hS (f ⋙ q) hp τ hτ).obj) (T := (structureSheaf B S hS q hq τ hτ).obj)
@@ -137,18 +139,18 @@ by affine schemes), and let `P` be a class of morphisms of schemes stable under 
 as the flat or the étale morphisms. If `F` is cartesian over every arrow of `𝒳` between objects
 over affine schemes lying over a morphism in `P`, then so is `f_*F` on `𝒴`. -/
 theorem isIso_restrictionBaseChange_moduleDirectImage_of_isTerminal_of_isTerminal
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ hτ))
     {x₀ : 𝒳} (hx₀ : IsTerminal x₀) {y₀ : 𝒴} (hy₀ : IsTerminal y₀)
-    (hax₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₀)))
-    (hay₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj y₀)))
-    (hF : ∀ ⦃x x' : 𝒳⦄ (ψ : x ⟶ x'), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x')) →
+    (hax₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₀)))
+    (hay₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj y₀)))
+    (hF : ∀ ⦃x x' : 𝒳⦄ (ψ : x ⟶ x'), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x')) →
       P ((BigFppfOver.toScheme B S hS).map (p.map ψ)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
         (R := (structureSheaf B S hS p hp τ hτ).obj) F.val ψ.op))
-    ⦃y y' : 𝒴⦄ (φ : y ⟶ y') (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj y)))
-    (hy' : IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj y')))
+    ⦃y y' : 𝒴⦄ (φ : y ⟶ y') (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj y)))
+    (hy' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj y')))
     (hφ : P ((BigFppfOver.toScheme B S hS).map (q.map φ))) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
       (R := (structureSheaf B S hS q hq τ hτ).obj)
@@ -156,15 +158,15 @@ theorem isIso_restrictionBaseChange_moduleDirectImage_of_isTerminal_of_isTermina
   subst hf
   have := Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have haff : ∀ (z : 𝒴) (t : CostructuredArrow f z), IsTerminal t →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj z)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj (f.obj t.left))) :=
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj z)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (q.obj (f.obj t.left))) :=
     fun _ _ ht hz => isAffine_obj_left_of_isTerminal_costructuredArrow B S hS (f ⋙ q) q hp hq f
       rfl hx₀ hy₀ hax₀ hay₀ ht hz
-  obtain ⟨t, ⟨ht⟩⟩ := exists_isTerminal_costructuredArrow (f ⋙ q) q f hp hq rfl hx₀ hy₀ y
-  obtain ⟨t', ⟨ht'⟩⟩ := exists_isTerminal_costructuredArrow (f ⋙ q) q f hp hq rfl hx₀ hy₀ y'
+  obtain ⟨t, ⟨ht⟩⟩ := CategoryTheory.exists_isTerminal_costructuredArrow (f ⋙ q) q f hp hq rfl hx₀ hy₀ y
+  obtain ⟨t', ⟨ht'⟩⟩ := CategoryTheory.exists_isTerminal_costructuredArrow (f ⋙ q) q f hp hq rfl hx₀ hy₀ y'
   refine isIso_restrictionBaseChange_moduleDirectImage_of_isTerminal B S hS (f ⋙ q) q hp hq f rfl
     τ hτ F φ ht ht' hy hy' (haff y' t' ht' hy') (hF _ (haff y t ht hy) (haff y' t' ht' hy') ?_)
-  exact P.of_isPullback ((isPullback_map_of_isTerminal_costructuredArrow (f ⋙ q) q f hp hq rfl
+  exact P.of_isPullback ((CategoryTheory.isPullback_map_of_isTerminal_costructuredArrow (f ⋙ q) q f hp hq rfl
     φ ht ht').map (BigFppfOver.toScheme B S hS)).flip hφ
 
 end General
@@ -172,15 +174,16 @@ end General
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic stack represented by an affine scheme `U` has a terminal object, lying over `U`:
 the object corresponding to `id_U`. -/
 theorem AlgebraicStacks.exists_isTerminal_of_isAffineRepresentable
     {𝒳 : AlgebraicStacks.{u, w} B S hS} (h𝒳 : AlgebraicStacks.IsAffineRepresentable B S hS 𝒳) :
     ∃ x₀ : 𝒳.val.val.obj, Nonempty (IsTerminal x₀) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₀)) := by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₀)) := by
   obtain ⟨U, hU, ⟨e⟩⟩ := h𝒳
   refine ⟨e.inv.functor.obj (Over.mk (𝟙 U)),
     ⟨(Over.mkIdTerminal (X := U)).isTerminalObj e.toEquivalence.inverse⟩, ?_⟩
@@ -198,18 +201,18 @@ theorem AlgebraicStacks.exists_isTerminal_costructuredArrow_of_isAffineRepresent
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (h𝒳 : AlgebraicStacks.IsAffineRepresentable B S hS 𝒳)
     (h𝒴 : AlgebraicStacks.IsAffineRepresentable B S hS 𝒴) (y : 𝒴.val.val.obj) :
-    ∃ t : CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y, Nonempty (IsTerminal t) ∧
-      (IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒴.val.val.p.obj y)) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj t.left))) := by
+    ∃ t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y, Nonempty (IsTerminal t) ∧
+      (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒴.val.val.p.obj y)) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj t.left))) := by
   obtain ⟨x₀, ⟨hx₀⟩, hax₀⟩ := AlgebraicStacks.exists_isTerminal_of_isAffineRepresentable B S hS h𝒳
   obtain ⟨y₀, ⟨hy₀⟩, hay₀⟩ := AlgebraicStacks.exists_isTerminal_of_isAffineRepresentable B S hS h𝒴
-  have hp := CatFiberedInGroupoids.homFunctor_comp_p f.hom
-  obtain ⟨t, ⟨ht⟩⟩ := exists_isTerminal_costructuredArrow 𝒳.val.val.p 𝒴.val.val.p
-    (CatFiberedInGroupoids.homFunctor f.hom) 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
+  have hp := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom
+  obtain ⟨t, ⟨ht⟩⟩ := CategoryTheory.exists_isTerminal_costructuredArrow 𝒳.val.val.p 𝒴.val.val.p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
     hp hx₀ hy₀ y
   exact ⟨t, ⟨ht⟩, fun hy => isAffine_obj_left_of_isTerminal_costructuredArrow B S hS
     𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) hp hx₀ hy₀
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) hp hx₀ hy₀
     hax₀ hay₀ ht hy⟩
 
 /-- **The direct image along a 1-morphism of algebraic stacks represented by affine schemes is
@@ -220,21 +223,21 @@ and `F` a module on `𝒳_τ` which is cartesian over every arrow between object
 schemes lying over a morphism in `P`. Then `f_*F` is cartesian over every such arrow of `𝒴`:
 `Γ(y) ⊗_{Γ(y')} (f_*F)(y') ⟶ (f_*F)(y)` is bijective. -/
 theorem isIso_restrictionBaseChange_stackModuleDirectImage
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] (τ : SiteKind)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] (τ : SiteKind)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (h𝒳 : AlgebraicStacks.IsAffineRepresentable B S hS 𝒳)
     (h𝒴 : AlgebraicStacks.IsAffineRepresentable B S hS 𝒴)
     (F : StackModules B S hS τ 𝒳)
     (hF : ∀ ⦃x x' : 𝒳.val.val.obj⦄ (ψ : x ⟶ x'),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')) →
       P ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map ψ)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
         (R := (structureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (B.baseTopology τ)
           (B.baseTopology_le_topology τ)).obj) F.val ψ.op))
     ⦃y y' : 𝒴.val.val.obj⦄ (φ : y ⟶ y')
-    (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒴.val.val.p.obj y)))
-    (hy' : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒴.val.val.p.obj y')))
+    (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒴.val.val.p.obj y)))
+    (hy' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒴.val.val.p.obj y')))
     (hφ : P ((BigFppfOver.toScheme B S hS).map (𝒴.val.val.p.map φ))) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
       (R := (structureSheaf B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids (B.baseTopology τ)
@@ -244,10 +247,11 @@ theorem isIso_restrictionBaseChange_stackModuleDirectImage
   obtain ⟨y₀, ⟨hy₀⟩, hay₀⟩ := AlgebraicStacks.exists_isTerminal_of_isAffineRepresentable B S hS h𝒴
   have := isIso_restrictionBaseChange_moduleDirectImage_of_isTerminal_of_isTerminal B S hS
     𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
     (B.baseTopology τ) (B.baseTopology_le_topology τ) P F hx₀ hy₀ hax₀ hay₀ hF φ hy hy' hφ
   exact @Stacks.PresheafOfModules.isIso_restrictionBaseChange_of_iso _ _ _ _ _
     ((SheafOfModules.forget _).mapIso
       ((stackModuleDirectImageIsoModuleDirectImage B S hS f τ).app F).symm) _ _ φ.op this
 
 end AlgebraicGeometry.Stack
+end Stacks

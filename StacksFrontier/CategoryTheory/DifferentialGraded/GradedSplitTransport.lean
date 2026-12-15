@@ -39,6 +39,7 @@ diagrammatic order.
 * [Stacks Project, Tag 09P6](https://stacks.math.columbia.edu/tag/09P6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
@@ -279,3 +280,4 @@ end GradedSplitShortExact
 end DGCategory
 
 end
+end Stacks

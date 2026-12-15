@@ -59,11 +59,11 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.ReflexivePowers
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
-  [F.IsCoherent] (s : F.sections)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
+  [(Root.SheafOfModules.IsCoherent F)] (s : F.sections)
   [Nonempty (AlgebraicGeometry.sectionIsomorphismOpen X F s).toScheme]
 
-omit [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] in
+omit [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] in
 /-- Restricting a section along an equality of opens and back is the identity. -/
 theorem presheaf_map_eqToHom_map_eqToHom {A B : X.Opens} (h : A = B) (t : Γ(X, A)) :
     X.presheaf.map (eqToHom h).op (X.presheaf.map (eqToHom h.symm).op t) = t := by
@@ -158,9 +158,9 @@ theorem cocone_ι_app_app_eq_zero (hF : IsReflexive F) (hU : genericPoint X ∈
           (op ((sectionIsomorphismOpen X F s).ι ⁻¹ᵁ W))).hom _) = 0
     rw [hz]
     exact map_zero _
-  have : _root_.SheafOfModules.IsCoherent (reflexivePower F n) :=
+  have : Root.SheafOfModules.IsCoherent (reflexivePower F n) :=
     isCoherent_reflexivePower' F ‹_› n
-  have : (reflexivePower F n).IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent _
+  have : (reflexivePower F n).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   exact eq_zero_of_presheaf_map_eq_zero (reflexivePower F n)
     (ReflexiveModules.isTorsionFree_of_isReflexive_of_isLocallyNoetherian _
       (isReflexive_reflexivePower F ‹_› hF n))
@@ -215,7 +215,7 @@ theorem exists_leg_app_eq_of_chart (D : X.Opens) (hD : IsAffineOpen D) (e : Γ(F
   refine (hℓ y b).trans ?_
   rw [key, mul_assoc, mul_comm ξ, ← mul_assoc, hone, one_mul]
 
-omit [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] in
+omit [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] in
 /-- A morphism of `𝒪_X`-modules commutes with restriction of sections. -/
 theorem hom_app_presheaf_map {M N : X.Modules} (φ : M ⟶ N) {W W' : X.Opens} (h : W' ≤ W)
     (t : Γ(M, W)) :
@@ -223,7 +223,7 @@ theorem hom_app_presheaf_map {M N : X.Modules} (φ : M ⟶ N) {W W' : X.Opens} (
       N.presheaf.map (homOfLE h).op (Scheme.Modules.Hom.app φ W t) :=
   PresheafOfModules.naturality_apply φ.val (homOfLE h).op t
 
-omit [IsIntegral X] [IsNormal X] in
+omit [AlgebraicGeometry.IsIntegral X] [IsNormal X] in
 /-- `V ⊓ W` is quasi-compact when `W` is an affine open of a locally Noetherian scheme. -/
 theorem isCompact_inf_of_isAffineOpen (V W : X.Opens) (hW : IsAffineOpen W) :
     IsCompact ((V ⊓ W : X.Opens) : Set X) := by
@@ -312,7 +312,7 @@ private theorem exists_leg_app_inf_eq_of_isAffineOpen (hF : IsReflexive F)
 `V` whose complement has codimension at least two and whose points have arbitrarily small affine
 charts `D` with `s|_D = g e` and `U ⊓ D = D(g)`. -/
 theorem exists_leg_app_eq_of_isAffineOpen (hF : IsReflexive F) (V : X.Opens)
-    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (hchart : ∀ y ∈ V, ∀ N : X.Opens, y ∈ N → ∃ D : X.Opens, IsAffineOpen D ∧ y ∈ D ∧ D ≤ N ∧
       ∃ (e : Γ(F, D)) (g : Γ(X, D)), s.eval (op D) = g • e ∧
         sectionIsomorphismOpen X F s ⊓ D = X.basicOpen g)

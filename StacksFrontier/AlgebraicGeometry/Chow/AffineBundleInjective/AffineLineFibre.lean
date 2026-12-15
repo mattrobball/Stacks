@@ -269,7 +269,7 @@ theorem milnorKTotalResidue_one_apply {k : Type u} [Field k] (θ : MilnorKTheory
     milnorKTotalResidue k 1 θ ψ =
       milnorKTransport ((quotientRingEquivResidueField
           (Ideal.span {MonicIrreducibleOfDegree.poly ψ.2})).symm : _ →+* _) 1
-        (milnorKTwoTameSymbol (A := Localization.AtPrime
+        (AlgebraicGeometry.milnorKTwoTameSymbol (A := Localization.AtPrime
             (Ideal.span {MonicIrreducibleOfDegree.poly ψ.2})) (K := RatFunc k)
           (IsDiscreteValuationRing.ringKrullDim_eq_one _) θ) := by
   refine Subtype.ext ?_
@@ -287,7 +287,7 @@ theorem exists_milnorKTwoTameSymbol_eq {k : Type u} [Field k] {ι : Type*}
     (β : ∀ i, MilnorKTheory (IsLocalRing.ResidueField
       (Localization.AtPrime (Ideal.span {MonicIrreducibleOfDegree.poly (ψ i).2}))) 1)
     (hβ : ∀ i ∉ s, β i = 0) :
-    ∃ θ : MilnorKTheory (RatFunc k) 2, ∀ i, milnorKTwoTameSymbol
+    ∃ θ : MilnorKTheory (RatFunc k) 2, ∀ i, AlgebraicGeometry.milnorKTwoTameSymbol
         (A := Localization.AtPrime (Ideal.span {MonicIrreducibleOfDegree.poly (ψ i).2}))
         (K := RatFunc k) (IsDiscreteValuationRing.ringKrullDim_eq_one _) θ = β i := by
   classical
@@ -333,7 +333,7 @@ theorem exists_addEquiv_pointClosureMilnorBoundary
         MilnorKTheory (IsLocalRing.ResidueField (Localization.AtPrime P)) 1,
       ∀ θ, e (pointClosureMilnorBoundary C p ζ h hdim
           ((milnorKTwoRingEquiv (fibreGenericResidueFieldEquiv hζ)).symm θ)) =
-        milnorKTwoTameSymbol (A := Localization.AtPrime P)
+        AlgebraicGeometry.milnorKTwoTameSymbol (A := Localization.AtPrime P)
           (K := RatFunc ((Spec A).residueField (specPolynomialBase ζ)))
           (IsDiscreteValuationRing.ringKrullDim_eq_one _) θ := by
   obtain ⟨ε, hε⟩ := exists_closureStalk_ringEquiv h hζ P hP
@@ -379,7 +379,7 @@ theorem exists_monicIrreduciblePoint_fibre
               (Ideal.span {MonicIrreducibleOfDegree.poly (ψ x).2}))) 1,
           ∀ θ, e (pointClosureMilnorBoundary C p ζ h hdim
               ((milnorKTwoRingEquiv (fibreGenericResidueFieldEquiv hζ)).symm θ)) =
-            milnorKTwoTameSymbol (A := Localization.AtPrime
+            AlgebraicGeometry.milnorKTwoTameSymbol (A := Localization.AtPrime
                 (Ideal.span {MonicIrreducibleOfDegree.poly (ψ x).2}))
               (K := RatFunc ((Spec A).residueField (specPolynomialBase ζ)))
               (IsDiscreteValuationRing.ringKrullDim_eq_one _) θ := by

@@ -104,15 +104,17 @@ lemmas Stacks 0DF9 states alongside the structure sheaf.
 * [Stacks Project, Tag 04LZ](https://stacks.math.columbia.edu/tag/04LZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- Presheaves of types on the big fppf site of `S` have pullbacks. Recorded here because
@@ -335,10 +337,11 @@ noncomputable def structureSheaf :
 end AlgebraicGeometry.Space.SpacesEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Étale localization of the ringed spaces-étale site -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The ringed site `(X_{spaces,étale}, 𝒪_X)` of an algebraic space `X`: its spaces-étale site
 of Stacks 03G0, together with the sheaf of global regular functions. -/
@@ -438,3 +441,4 @@ theorem isEquivalence_spacesEtaleLocalizationRingedHom_u :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -21,6 +21,7 @@ with the divided power differentials by isomorphisms `e_B`, `e_C`.  If an `f`-se
 * [Stacks Project, Tag 07J6](https://stacks.math.columbia.edu/tag/07J6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -30,8 +31,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u w
 
@@ -202,3 +203,5 @@ theorem degreeZeroEquiv_termMap (x) :
 end Degreewise
 
 end Crystalline.DeRhamPair
+end
+end Stacks

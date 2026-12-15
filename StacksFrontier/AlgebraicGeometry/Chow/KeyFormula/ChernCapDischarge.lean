@@ -123,7 +123,7 @@ omit [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.p
 /-- **The restriction of a generator of `M_x` to `W` is a nonzero meromorphic section of `M|_W`**,
 `x` the generic point of `W`. It is a basis of the stalk of `M|_W` there, and zero generates no
 module over a nontrivial ring. -/
-theorem restrictStalk_ne_zero (W : X.IdealSheafData) [IsIntegral W.subscheme] {x : X}
+theorem restrictStalk_ne_zero (W : X.IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] {x : X}
     (hx : W.subschemeι.base (genericPoint W.subscheme) = x) {m : M.presheaf.stalk x}
     (hm : IsStalkBasis M x m) : restrictStalk W M hx m ≠ 0 := by
   intro h
@@ -144,7 +144,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFini
 /-- **`div_{M|W}(m|_W)` as a component rule value.** For an integral closed subscheme `W ⊆ X` of
 delta-dimension `k + 1` with generic point `x` and an element `m` of `M_x`, this is the divisor
 cycle on `W` of the restricted meromorphic section `m|_W` of `M|_W`, as a `k`-cycle. -/
-def chernCycleOfRestrictedStalk (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+def chernCycleOfRestrictedStalk (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     {x : X} (hx : genericPointOf W hW = x) (m : M.presheaf.stalk x) :
     CycleGroup C (W.subschemeι ≫ p) k :=
@@ -173,7 +173,7 @@ variable {ι : Type u} (ξ : ι → X) (m : (i : ι) → M.presheaf.stalk (ξ i)
 equivalent to the value of `Stacks.Chow.firstChernComponentCycleRule`: the class of a component
 cycle is the class of the divisor cycle of any nonzero meromorphic section, Stacks 02SJ (2). -/
 theorem exists_restrictedChernCycle (hξ : Function.Injective ξ)
-    (hm : ∀ i, IsStalkBasis M (ξ i) (m i)) (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (hm : ∀ i, IsStalkBasis M (ξ i) (m i)) (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     ∃ c : CycleGroup C (W.subschemeι ≫ p) k,
       (∀ (i : ι) (hi : genericPointOf W hW = ξ i),
@@ -208,7 +208,7 @@ def restrictedChernRule (hξ : Function.Injective ξ) (hm : ∀ i, IsStalkBasis 
 /-- The prescribed rule has the prescribed value at the integral closed subscheme with generic
 point `ξ_i`. -/
 theorem restrictedChernRule_of_genericPointOf (hξ : Function.Injective ξ)
-    (hm : ∀ i, IsStalkBasis M (ξ i) (m i)) (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (hm : ∀ i, IsStalkBasis M (ξ i) (m i)) (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) (i : ι)
     (hi : genericPointOf W hW = ξ i) :
     restrictedChernRule C p k M ξ m hξ hm W hW hDim =
@@ -219,7 +219,7 @@ theorem restrictedChernRule_of_genericPointOf (hξ : Function.Injective ξ)
 chosen nonzero meromorphic section of `M|_W` moves the component cycle inside its class, which is
 Stacks 02SJ (2). -/
 theorem rationallyEquivalent_restrictedChernRule (hξ : Function.Injective ξ)
-    (hm : ∀ i, IsStalkBasis M (ξ i) (m i)) (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (hm : ∀ i, IsStalkBasis M (ξ i) (m i)) (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     RationallyEquivalent C (W.subschemeι ≫ p) k
       (restrictedChernRule C p k M ξ m hξ hm W hW hDim)
@@ -242,7 +242,7 @@ end Rule
 section DivisorCycle
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-  [IsIntegral X] {k : ℤ}
+  [AlgebraicGeometry.IsIntegral X] {k : ℤ}
 
 /-- **The divisor cycle `div_L(s)` of Stacks 02SJ (1) on a scheme of delta-dimension `k + 2`.**
 The Weil divisor `div_L(s) = ∑_Z ord_{Z, L}(s) [Z]` of a meromorphic section `s` of an invertible
@@ -304,7 +304,7 @@ end DivisorCycle
 
 namespace KeyFormulaSituation
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] {L N : X.Modules}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {L N : X.Modules}
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
   (ℱ : KeyFormulaSituation L N)
@@ -475,7 +475,7 @@ end KeyFormulaSituation
 
 section Comm
 
-variable {X : Scheme.{u}} [IsIntegral X] (C : ChowSituation.{u}) (p : X ⟶ C.S)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (C : ChowSituation.{u}) (p : X ⟶ C.S)
   [LocallyOfFiniteType p] {k : ℤ}
 
 /-- **Stacks 02TH.** Let `X` be integral and locally of finite type over the base scheme `S` of
@@ -513,7 +513,7 @@ end Comm
 
 section Vanishing
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] {L : X.Modules}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {L : X.Modules}
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   (C : ChowSituation.{u}) (p : X ⟶ C.S) [LocallyOfFiniteType p] {k : ℤ}
 

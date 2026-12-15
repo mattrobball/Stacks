@@ -55,18 +55,20 @@ ringed space the stalks are read on.
 * [Stacks Project, Lemma 20.48.8 (09U9)](https://stacks.math.columbia.edu/tag/09U9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **Tor amplitude in an interval is inherited by every larger interval.** By Stacks 0654 Tor
 amplitude in `[a, b]` at the canonical derived tensor product is representability by a complex of
@@ -154,14 +156,14 @@ An affine open is a compact subset, so this is the interval the source's proof o
 reads off a chart; it is the direction opposite to
 `locallyHasFiniteTorDimension_derivedScalarRestriction_of_exists_uniform_bound`. -/
 public theorem exists_stalkTorAmplitude_of_isPerfectRelativeTo_of_isCompact
-    [Flat f] [LocallyOfFinitePresentation f]
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (D : ∀ U : TopologicalSpace.Opens
         (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring
         ((RingedSpace.inverseImage S.toRingedSpace f.base).restrict U.isOpenEmbedding))
     (hD : IsGenuineRelativeTensorFamily f D)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (hE : f.IsPerfectRelativeTo D E)
+    (hE : (IsPerfectRelativeTo f D E))
     (W : Set X) (hW : IsCompact W) :
     ∃ a b : ℤ, ∀ y : X, y ∈ W →
       HasTorAmplitudeCanonical
@@ -182,14 +184,14 @@ Together with
 over a quasi-compact source the Tor conjunct of relative perfectness is a *single* interval
 bounding every stalk. -/
 public theorem exists_stalkTorAmplitude_of_isPerfectRelativeTo_of_compactSpace
-    [Flat f] [LocallyOfFinitePresentation f] [CompactSpace X]
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [CompactSpace X]
     (D : ∀ U : TopologicalSpace.Opens
         (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring
         ((RingedSpace.inverseImage S.toRingedSpace f.base).restrict U.isOpenEmbedding))
     (hD : IsGenuineRelativeTensorFamily f D)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (hE : f.IsPerfectRelativeTo D E) :
+    (hE : (IsPerfectRelativeTo f D E)) :
     ∃ a b : ℤ, ∀ y : X,
       HasTorAmplitudeCanonical
         (ToType (TopCat.Presheaf.stalk (C := RingCat.{u})
@@ -206,3 +208,4 @@ public theorem exists_stalkTorAmplitude_of_isPerfectRelativeTo_of_compactSpace
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

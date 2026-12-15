@@ -31,7 +31,7 @@ For a closed subvariety `Z ⊆ P`, `Z × 0 = (Z × 𝐏¹) · (P × 0)` by Tag 0
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry.TorFormula Stacks.Chow
+open _root_.Stacks.AlgebraicGeometry.TorFormula Stacks.Chow
 
 universe u
 
@@ -41,10 +41,10 @@ variable (K : Type u) [Field K]
 
 section Projection
 
-variable {K} [IsAlgClosed K] {X P : Scheme.{u}} (sP : P ⟶ Spec (.of K)) [IsVariety K sP]
-  (ι : X ⟶ P) [IsClosedImmersion ι] [IsVariety K (ι ≫ sP)]
+variable {K} [IsAlgClosed K] {X P : Scheme.{u}} (sP : P ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sP]
+  (ι : X ⟶ P) [IsClosedImmersion ι] [AlgebraicGeometry.IsVariety K (ι ≫ sP)]
 
-omit [IsAlgClosed K] [IsVariety K sP] in
+omit [IsAlgClosed K] [AlgebraicGeometry.IsVariety K sP] in
 /-- The part of the image of the zero section lying over `A ⊆ P` is the image of `A`. -/
 theorem range_zeroSection_inter_preimage (A : Set P) :
     Set.range (zeroSection sP).base ∩
@@ -59,11 +59,11 @@ theorem range_zeroSection_inter_preimage (A : Set P) :
     refine ⟨⟨y, rfl⟩, ?_⟩
     rwa [Set.mem_preimage, ← Scheme.Hom.comp_apply, zeroSection_comp_fst]
 
-omit [IsAlgClosed K] [IsVariety K sP] in
+omit [IsAlgClosed K] [AlgebraicGeometry.IsVariety K sP] in
 /-- The zero section preserves dimensions of subsets. -/
 theorem topologicalKrullDim_image_zeroSection (A : Set P) :
     topologicalKrullDim ((zeroSection sP).base '' A) = topologicalKrullDim A :=
-  topologicalKrullDim_image_eq_of_isEmbedding (zeroSection sP).isClosedEmbedding.isEmbedding A
+  AlgebraicGeometry.topologicalKrullDim_image_eq_of_isEmbedding (zeroSection sP).isClosedEmbedding.isEmbedding A
 
 omit [IsAlgClosed K] in
 /-- The closure of the image of the generic point of `P` under the zero section is the image of
@@ -75,7 +75,7 @@ theorem closure_zeroSection_genericPoint :
 
 /-- Proper intersection of two prime cycles is proper intersection of their closures. -/
 theorem intersectProperly_closure_of_single {Y' : Scheme.{u}} [DecidableEq Y'] {a b : Y'}
-    (h : AlgebraicCycle.IntersectProperly (Function.locallyFinsuppWithin.single a (1 : ℤ))
+    (h : AlgebraicGeometry.AlgebraicCycle.IntersectProperly (Function.locallyFinsuppWithin.single a (1 : ℤ))
       (Function.locallyFinsuppWithin.single b (1 : ℤ))) :
     AlgebraicGeometry.IntersectProperly
       ⟨closure {a}, isIrreducible_singleton.closure, isClosed_closure⟩
@@ -115,7 +115,7 @@ private theorem cycleAssociatedToClosedSubscheme_integralComponentAt_eq_single {
 private theorem torFormulaCycleIntersectionProduct_sum_single_left {F : Type u} [Field F]
     {Y : Scheme.{u}} (sY : Y ⟶ Spec (.of F)) [DecidableEq Y] [LocallyOfFiniteType sY]
     [IsLocallyNoetherian Y] [CompactSpace Y]
-    (hY : IsRegular Y) (n : ℤ) {J : Type*} (s : Finset J) (a : J → ℤ) (f : J → Y)
+    (hY : AlgebraicGeometry.IsRegular Y) (n : ℤ) {J : Type*} (s : Finset J) (a : J → ℤ) (f : J → Y)
     (c : AlgebraicCycle Y ℤ) :
     (⟨torFormulaCycleIntersectionProduct (fieldChowSituation F) sY hY n
         (∑ e ∈ s, a e • Function.locallyFinsuppWithin.single (f e) 1) c,
@@ -137,7 +137,7 @@ private theorem torFormulaCycleIntersectionProduct_sum_single_left {F : Type u} 
 private theorem torFormulaCycleIntersectionProduct_eq_sum_single_left {F : Type u}
     [Field F] {Y : Scheme.{u}} (sY : Y ⟶ Spec (.of F)) [DecidableEq Y] [LocallyOfFiniteType sY]
     [IsLocallyNoetherian Y] [CompactSpace Y]
-    (hY : IsRegular Y) (n : ℤ) (c d : AlgebraicCycle Y ℤ) (hc : (Function.support c).Finite) :
+    (hY : AlgebraicGeometry.IsRegular Y) (n : ℤ) (c d : AlgebraicCycle Y ℤ) (hc : (Function.support c).Finite) :
     (⟨torFormulaCycleIntersectionProduct (fieldChowSituation F) sY hY n c d,
       torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩ :
         CycleGroup (fieldChowSituation F) sY n) =
@@ -145,7 +145,7 @@ private theorem torFormulaCycleIntersectionProduct_eq_sum_single_left {F : Type 
         (Function.locallyFinsuppWithin.single e 1) d,
         torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩ :=
   (Subtype.ext (congrArg (torFormulaCycleIntersectionProduct (fieldChowSituation F) sY hY n · d)
-    (AlgebraicCycle.eq_sum_zsmul_single hc))).trans
+    (AlgebraicGeometry.AlgebraicCycle.eq_sum_zsmul_single hc))).trans
     (torFormulaCycleIntersectionProduct_sum_single_left sY hY n hc.toFinset c id d)
 
 /-- The proper pushforward of a cycle of finite support is the sum of the pushforwards of its
@@ -170,7 +170,7 @@ private theorem properPushforward_eq_sum_single {F : Type u} [Field F] {Y Z : Sc
     simp only [AddSubgroup.coe_zsmul]
     rw [Finset.sum_attach hfin.toFinset
       (fun q => γ.val q • Function.locallyFinsuppWithin.single q 1)]
-    exact AlgebraicCycle.eq_sum_zsmul_single hfin
+    exact AlgebraicGeometry.AlgebraicCycle.eq_sum_zsmul_single hfin
   refine (congrArg (fun c => (properPushforward (fieldChowSituation F) sY sZ f hf k c).val)
     hsum).trans ?_
   rw [← properPushforwardHom_apply, map_sum, AddSubgroup.val_finsetSum,
@@ -184,7 +184,7 @@ open scoped Classical in
 subvariety `Z = closure {z}` of `P` of dimension `r` meeting `X` properly, the intersection
 product `Z · X` on `P` is the pushforward along `pr : P × 𝐏¹ ⟶ P` of the product of the image
 `Z × 0` of `Z` under the zero section with `X × 𝐏¹`. -/
-theorem torFormula_single_eq_properPushforward_zeroSection (hP : IsRegular P)
+theorem torFormula_single_eq_properPushforward_zeroSection (hP : AlgebraicGeometry.IsRegular P)
     (d p r n : ℕ) (hd : topologicalKrullDim X = (d : WithBot ℕ∞))
     (hp : topologicalKrullDim P = (p : WithBot ℕ∞)) (z : P)
     (hz : relativeDimension (fieldChowSituation K).dimensionFunction sP z = r)
@@ -192,9 +192,9 @@ theorem torFormula_single_eq_properPushforward_zeroSection (hP : IsRegular P)
     (hprop : AlgebraicGeometry.IntersectProperly
       ⟨closure {z}, isIrreducible_singleton.closure, isClosed_closure⟩
       ⟨closure {ι.base (genericPoint X)}, isIrreducible_singleton.closure, isClosed_closure⟩) :
-    letI : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
+    letI : IsLocallyNoetherian P := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
     letI : IsLocallyNoetherian (projectiveLineProduct sP) :=
-      isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
+      AlgebraicGeometry.isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
     torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP n
         (Function.locallyFinsuppWithin.single z 1)
         (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) 1) =
@@ -208,9 +208,9 @@ theorem torFormula_single_eq_properPushforward_zeroSection (hP : IsRegular P)
           (Function.locallyFinsuppWithin.single
             ((familyBaseChange sP ι).base (genericPoint (projectiveLineProduct (ι ≫ sP)))) 1),
           torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩).val := by
-  let : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
+  let : IsLocallyNoetherian P := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
   let : IsLocallyNoetherian (projectiveLineProduct sP) :=
-    isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
+    AlgebraicGeometry.isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
   set L := relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)
   set hQ := isRegular_projectiveLineProduct sP hP
   set w := lineGenericPoint sP z
@@ -223,7 +223,7 @@ theorem torFormula_single_eq_properPushforward_zeroSection (hP : IsRegular P)
     rw [topologicalKrullDim_projectiveLineProduct]; rfl
   have hdQ : topologicalKrullDim (projectiveLineProduct sP) = ((p + 1 : ℕ) : WithBot ℕ∞) := by
     rw [he, hp]; push_cast; rfl
-  have hf := relativeDimension_of_flat_of_isVariety K (pullback.fst sP L ≫ sP) sP
+  have hf := AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K (pullback.fst sP L ≫ sP) sP
     (pullback.fst sP L) rfl 1 he
   have hzr : topologicalKrullDim (closure ({z} : Set P)) = (r : WithBot ℕ∞) := by
     rw [topologicalKrullDim_closure_singleton_eq K sP z, hz]; rfl
@@ -295,9 +295,9 @@ theorem torFormula_single_eq_properPushforward_zeroSection (hP : IsRegular P)
     cycleAssociatedToClosedSubscheme_integralComponentAt_eq_single sP z r hz
   have hβ1 : β.val = Function.locallyFinsuppWithin.single x 1 := by
     rw [cycleAssociatedToClosedSubscheme_eq_single _ _ _ _ hxd]
-  have hαβ : AlgebraicCycle.IntersectProperly α.val β.val := by
+  have hαβ : AlgebraicGeometry.AlgebraicCycle.IntersectProperly α.val β.val := by
     rw [hα1, hβ1]
-    have h := AlgebraicCycle.intersectProperly_single_genericPoint hprop
+    have h := AlgebraicGeometry.AlgebraicCycle.intersectProperly_single_genericPoint hprop
     have e1 : (⟨closure {z}, isIrreducible_singleton.closure, isClosed_closure⟩ :
         IrreducibleCloseds P).isIrreducible.genericPoint = z := genericPoint_closure_singleton z
     have e2 : (⟨closure {x}, isIrreducible_singleton.closure, isClosed_closure⟩ :
@@ -364,20 +364,20 @@ open scoped Classical in
 /-- **The projection formula for `pr : P × 𝐏¹ ⟶ P` on cycles supported on `P × 0`.** For an
 `r`-cycle `γ` on `P × 𝐏¹` supported on the image of the zero section whose pushforward meets
 `X` properly, `pr_*(γ) · X = pr_*(γ · (X × 𝐏¹))`. -/
-theorem torFormula_properPushforward_eq_properPushforward_zeroSection (hP : IsRegular P)
+theorem torFormula_properPushforward_eq_properPushforward_zeroSection (hP : AlgebraicGeometry.IsRegular P)
     (d p r n : ℕ) (hd : topologicalKrullDim X = (d : WithBot ℕ∞))
     (hp : topologicalKrullDim P = (p : WithBot ℕ∞)) (hrn : r + d = p + n)
     (γ : CycleGroup (fieldChowSituation K)
       (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP) (r : ℤ))
     (hγ : ∀ q, γ.val q ≠ 0 → q ∈ Set.range (zeroSection sP).base)
-    (hγX : AlgebraicCycle.IntersectProperly
+    (hγX : AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (properPushforward (fieldChowSituation K)
         (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP) sP
         (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) rfl r γ).val
       (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) 1)) :
-    letI : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
+    letI : IsLocallyNoetherian P := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
     letI : IsLocallyNoetherian (projectiveLineProduct sP) :=
-      isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
+      AlgebraicGeometry.isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
     torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP n
         (properPushforward (fieldChowSituation K)
           (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP) sP
@@ -392,9 +392,9 @@ theorem torFormula_properPushforward_eq_properPushforward_zeroSection (hP : IsRe
           (Function.locallyFinsuppWithin.single
             ((familyBaseChange sP ι).base (genericPoint (projectiveLineProduct (ι ≫ sP)))) 1),
           torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩).val := by
-  let : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
+  let : IsLocallyNoetherian P := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
   let : IsLocallyNoetherian (projectiveLineProduct sP) :=
-    isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
+    AlgebraicGeometry.isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
   have : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace sP
   have : CompactSpace (projectiveLineProduct sP) := QuasiCompact.compactSpace_of_compactSpace
     (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP)
@@ -542,8 +542,8 @@ open scoped Classical in
 /-- **Intersecting with the zero section commutes with `X × 𝐏¹ ⊆ P × 𝐏¹`.** For a
 `(k + 1)`-cycle `β` on `X × 𝐏¹` none of whose components, nor their images in `P × 𝐏¹`, lies on
 the zero section, `ι_* pr_{X,*}(β · X × 0) = pr_{P,*}(j_* β · P × 0)`. -/
-theorem properPushforward_properPushforward_product_zeroSection (hX : IsRegular X)
-    (hP : IsRegular P) (k : ℤ)
+theorem properPushforward_properPushforward_product_zeroSection (hX : AlgebraicGeometry.IsRegular X)
+    (hP : AlgebraicGeometry.IsRegular P) (k : ℤ)
     (β : CycleGroup (fieldChowSituation K)
       (pullback.fst (ι ≫ sP) (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ ι ≫ sP)
       (k + 1))
@@ -553,9 +553,9 @@ theorem properPushforward_properPushforward_product_zeroSection (hX : IsRegular 
       (integralComponentAt ((familyBaseChange sP ι).base e)).subschemeι.base ⊆
         Set.range (zeroSection sP).base) :
     letI : IsLocallyNoetherian (projectiveLineProduct sP) :=
-      isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
+      AlgebraicGeometry.isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
     letI : IsLocallyNoetherian (projectiveLineProduct (ι ≫ sP)) :=
-      isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct (ι ≫ sP) hX)
+      AlgebraicGeometry.isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct (ι ≫ sP) hX)
     properPushforward (fieldChowSituation K) (ι ≫ sP) sP ι rfl k
         (properPushforward (fieldChowSituation K)
           (pullback.fst (ι ≫ sP) (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ ι ≫ sP)
@@ -580,9 +580,9 @@ theorem properPushforward_properPushforward_product_zeroSection (hX : IsRegular 
             (Function.locallyFinsuppWithin.single ((zeroSection sP).base (genericPoint P)) 1),
           torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩ := by
   let : IsLocallyNoetherian (projectiveLineProduct sP) :=
-    isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
+    AlgebraicGeometry.isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
   let : IsLocallyNoetherian (projectiveLineProduct (ι ≫ sP)) :=
-    isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct (ι ≫ sP) hX)
+    AlgebraicGeometry.isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct (ι ≫ sP) hX)
   have : CompactSpace (projectiveLineProduct sP) := QuasiCompact.compactSpace_of_compactSpace
     (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP)
   have : CompactSpace (projectiveLineProduct (ι ≫ sP)) :=

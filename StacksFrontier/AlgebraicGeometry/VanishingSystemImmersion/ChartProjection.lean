@@ -53,12 +53,12 @@ variable {X S : Scheme.{u}} {N m : ℕ}
 a family of regular functions on that chart spanning the unit ideal. For a family of linear forms
 divided by `Tᵢ` this is a linear projection. -/
 def chartProjOf (i : Fin (N + 1))
-    (h : Fin (m + 1) → Γ((projectiveSpaceOver.standardChart N S i).toScheme, ⊤))
+    (h : Fin (m + 1) → Γ((AlgebraicGeometry.projectiveSpaceOver.standardChart N S i).toScheme, ⊤))
     (hh : Ideal.span (Set.range h) = ⊤) :
-    (projectiveSpaceOver.standardChart N S i).toScheme ⟶ projectiveSpaceOver m S :=
-  liftOver ((projectiveSpaceOver.standardChart N S i).ι ≫
+    (AlgebraicGeometry.projectiveSpaceOver.standardChart N S i).toScheme ⟶ AlgebraicGeometry.projectiveSpaceOver m S :=
+  liftOver ((AlgebraicGeometry.projectiveSpaceOver.standardChart N S i).ι ≫
       pullback.fst (terminal.from S)
-        (terminal.from (projectiveSpaceAtUniverse.{u} N)))
+        (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N)))
     (toProjectiveSpaceAtUniverse h hh)
 
 variable {M : X.Modules} [IsInvertibleModule X M] {M' : X.Modules} [IsInvertibleModule X M']
@@ -70,38 +70,38 @@ the chart restriction of `q` followed by `Stacks.LinearChartProjection.chartProj
 restriction of `j`. -/
 theorem resLE_comp_chartProjOf
     (P : Fin (N + 1) → Γ(M, ⊤)) (s : Fin (m + 1) → Γ(M', ⊤)) {f : X ⟶ S}
-    (q : X ⟶ projectiveSpaceOver N S)
+    (q : X ⟶ AlgebraicGeometry.projectiveSpaceOver N S)
     (hqf : q ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} N)) = f)
-    (j : X ⟶ projectiveSpaceOver m S)
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N)) = f)
+    (j : X ⟶ AlgebraicGeometry.projectiveSpaceOver m S)
     (hjf : j ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} m)) = f)
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m)) = f)
     (i : Fin (N + 1)) (α : Fin (m + 1))
-    (hjchart : (nvCover s α).ι ≫ j ≫ projectiveSpaceOver.toIntegralAtUniverse m S =
+    (hjchart : (nvCover s α).ι ≫ j ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse m S =
       toProjectiveSpaceAtUniverse (chartRatio s α) (span_range_chartRatio s α))
     (hle : nvCover P i ≤ nvCover s α)
-    (e : nvCover P i ≤ q ⁻¹ᵁ projectiveSpaceOver.standardChart N S i)
-    (h : Fin (m + 1) → Γ((projectiveSpaceOver.standardChart N S i).toScheme, ⊤))
+    (e : nvCover P i ≤ q ⁻¹ᵁ AlgebraicGeometry.projectiveSpaceOver.standardChart N S i)
+    (h : Fin (m + 1) → Γ((AlgebraicGeometry.projectiveSpaceOver.standardChart N S i).toScheme, ⊤))
     (hh : Ideal.span (Set.range h) = ⊤)
     (hpull : ∀ α' : Fin (m + 1),
-      (q.resLE (projectiveSpaceOver.standardChart N S i) (nvCover P i) e).appTop (h α') =
+      (q.resLE (AlgebraicGeometry.projectiveSpaceOver.standardChart N S i) (nvCover P i) e).appTop (h α') =
         (X.homOfLE hle).appTop (chartRatio s α α')) :
-    q.resLE (projectiveSpaceOver.standardChart N S i) (nvCover P i) e ≫ chartProjOf i h hh =
+    q.resLE (AlgebraicGeometry.projectiveSpaceOver.standardChart N S i) (nvCover P i) e ≫ chartProjOf i h hh =
       (nvCover P i).ι ≫ j := by
   have hspan1 : Ideal.span (Set.range fun α' =>
-      (q.resLE (projectiveSpaceOver.standardChart N S i) (nvCover P i) e).appTop (h α')) = ⊤ :=
+      (q.resLE (AlgebraicGeometry.projectiveSpaceOver.standardChart N S i) (nvCover P i) e).appTop (h α')) = ⊤ :=
     Stacks.SectionsToProjectiveSpace.span_range_comp _ _ hh
   have hspan2 : Ideal.span
       (Set.range fun α' => (X.homOfLE hle).appTop (chartRatio s α α')) = ⊤ :=
     Stacks.SectionsToProjectiveSpace.span_range_comp _ _ (span_range_chartRatio s α)
   refine pullback.hom_ext ?_ ?_ <;> simp only [Category.assoc]
   · rw [show chartProjOf i h hh ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} m)) =
-        (projectiveSpaceOver.standardChart N S i).ι ≫
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m)) =
+        (AlgebraicGeometry.projectiveSpaceOver.standardChart N S i).ι ≫
           pullback.fst (terminal.from S)
-            (terminal.from (projectiveSpaceAtUniverse.{u} N)) from liftOver_fst _ _,
+            (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N)) from liftOver_fst _ _,
       hjf, ← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, hqf]
-  · rw [show chartProjOf i h hh ≫ projectiveSpaceOver.toIntegralAtUniverse m S =
+  · rw [show chartProjOf i h hh ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse m S =
         toProjectiveSpaceAtUniverse h hh from liftOver_snd _ _,
       Stacks.ProjGlobalSectionsAppTop.hasPullbackNaturality _ _ _ hspan1,
       toProjectiveSpaceAtUniverse_congr (funext hpull) hspan1 hspan2,
@@ -112,30 +112,30 @@ theorem resLE_comp_chartProjOf
 of `j` to `X_{Pᵢ}` is an immersion then so is the restriction of `q`. -/
 theorem isImmersion_ι_comp_of_chart
     (P : Fin (N + 1) → Γ(M, ⊤)) (s : Fin (m + 1) → Γ(M', ⊤)) {f : X ⟶ S}
-    (q : X ⟶ projectiveSpaceOver N S)
+    (q : X ⟶ AlgebraicGeometry.projectiveSpaceOver N S)
     (hqf : q ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} N)) = f)
-    (j : X ⟶ projectiveSpaceOver m S)
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N)) = f)
+    (j : X ⟶ AlgebraicGeometry.projectiveSpaceOver m S)
     (hjf : j ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} m)) = f)
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m)) = f)
     (i : Fin (N + 1)) (α : Fin (m + 1))
-    (hjchart : (nvCover s α).ι ≫ j ≫ projectiveSpaceOver.toIntegralAtUniverse m S =
+    (hjchart : (nvCover s α).ι ≫ j ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse m S =
       toProjectiveSpaceAtUniverse (chartRatio s α) (span_range_chartRatio s α))
     (hle : nvCover P i ≤ nvCover s α)
-    (e : nvCover P i ≤ q ⁻¹ᵁ projectiveSpaceOver.standardChart N S i)
-    (h : Fin (m + 1) → Γ((projectiveSpaceOver.standardChart N S i).toScheme, ⊤))
+    (e : nvCover P i ≤ q ⁻¹ᵁ AlgebraicGeometry.projectiveSpaceOver.standardChart N S i)
+    (h : Fin (m + 1) → Γ((AlgebraicGeometry.projectiveSpaceOver.standardChart N S i).toScheme, ⊤))
     (hh : Ideal.span (Set.range h) = ⊤)
     (hpull : ∀ α' : Fin (m + 1),
-      (q.resLE (projectiveSpaceOver.standardChart N S i) (nvCover P i) e).appTop (h α') =
+      (q.resLE (AlgebraicGeometry.projectiveSpaceOver.standardChart N S i) (nvCover P i) e).appTop (h α') =
         (X.homOfLE hle).appTop (chartRatio s α α'))
     (himm : IsImmersion ((nvCover P i).ι ≫ j)) :
     IsImmersion ((nvCover P i).ι ≫ q) := by
   have : IsImmersion
-      (q.resLE (projectiveSpaceOver.standardChart N S i) (nvCover P i) e ≫
+      (q.resLE (AlgebraicGeometry.projectiveSpaceOver.standardChart N S i) (nvCover P i) e ≫
         chartProjOf i h hh) := by
     rwa [resLE_comp_chartProjOf P s q hqf j hjf i α hjchart hle e h hh hpull]
   have := IsImmersion.of_comp
-    (q.resLE (projectiveSpaceOver.standardChart N S i) (nvCover P i) e) (chartProjOf i h hh)
+    (q.resLE (AlgebraicGeometry.projectiveSpaceOver.standardChart N S i) (nvCover P i) e) (chartProjOf i h hh)
   rw [← q.resLE_comp_ι e]
   infer_instance
 

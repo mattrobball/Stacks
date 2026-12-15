@@ -93,7 +93,7 @@ This is Tag 01MS with the exponent `e * (d : ℤ)` rewritten to `m`; the rewriti
 on the isomorphism because the twisting sheaf occurs in its type. -/
 public def twistingSheafOverBasicOpenIsoUnitOfMul {f : S} {d : ℕ} (hf : f ∈ 𝒮 d) {m : ℤ} (e : ℤ)
     (he : e * (d : ℤ) = m) :
-    (twistingSheaf 𝒮 m).over (ProjectiveSpectrum.basicOpen 𝒮 f) ≅
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m).over (ProjectiveSpectrum.basicOpen 𝒮 f) ≅
       SheafOfModules.unit ((projRingSheaf 𝒮).over (ProjectiveSpectrum.basicOpen 𝒮 f)) :=
   he ▸ twistingSheafOverBasicOpenIsoUnit 𝒮 hf e
 
@@ -111,7 +111,7 @@ public theorem isInvertible_twistingSheaf_of_cover {ι : Type*} (f : ι → S) (
     (he : ∀ k, e k * (d k : ℤ) = m) :
     Stacks.SheafOfModules.IsInvertible
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj (projRingSheaf 𝒮).property
-      (twistingSheaf 𝒮 m) :=
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m) :=
   Stacks.SheafOfModules.isInvertible_of_coversTop_iso_unit _ _ _
     (coversTop_basicOpen 𝒮 f hcover)
     (fun k ↦ twistingSheafOverBasicOpenIsoUnitOfMul 𝒮 (hf k) (e k) (he k))
@@ -124,7 +124,7 @@ public theorem isInvertible_twistingSheaf_of_cover_of_dvd {ι : Type*} (f : ι �
     (hdvd : ∀ k, (d k : ℤ) ∣ m) :
     Stacks.SheafOfModules.IsInvertible
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj (projRingSheaf 𝒮).property
-      (twistingSheaf 𝒮 m) :=
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m) :=
   isInvertible_twistingSheaf_of_cover 𝒮 f d hf hcover (fun k ↦ (hdvd k).choose)
     fun k ↦ by rw [mul_comm]; exact ((hdvd k).choose_spec).symm
 

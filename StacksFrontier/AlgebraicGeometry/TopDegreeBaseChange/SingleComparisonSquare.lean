@@ -72,13 +72,13 @@ implementation notes of
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Category AlgebraicGeometry
-open RingedSpaceModuleAdjunction HomologicalComplex
+open _root_.Stacks.RingedSpaceModuleAdjunction HomologicalComplex
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedPullback.Composition (derivedPullbackCompIsoCanonical)
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 universe u
 

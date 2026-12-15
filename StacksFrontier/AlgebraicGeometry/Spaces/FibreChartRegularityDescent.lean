@@ -63,15 +63,17 @@ and substituting, which is what makes the transport disappear.
 * [Stacks Project, Lemma 06LW](https://stacks.math.columbia.edu/tag/06LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The third step of the proof of the flatness half of Stacks 06LW: the fibre hypothesis
 descends to the local ring of a chart of the fibre.**  Let `ξ : F ⟶ X` be a morphism of algebraic
@@ -98,9 +100,9 @@ theorem isRegular_chartFiber_of_isRegular_etaleLocalRing
     {k' : Type u} [Field k'] {v : (BigFppfOver.toScheme B S hS).obj V}
     (φ : ((BigFppfOver.toScheme B S hS).obj V).residueField v ⟶ CommRingCat.of k')
     (e : chartScheme N.chart ≅
-      pullback (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField v) (Spec.map φ))
+      Limits.pullback (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ))
     (he : e.hom ≫ pullback.fst
-            (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField v) (Spec.map φ) ≫
+            (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ) ≫
           ((BigFppfOver.toScheme B S hS).map gUV).fiberι v =
         (BigFppfOver.toScheme B S hS).map gNU)
     {r : ℕ} (fs : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS Xs)).sections)
@@ -129,14 +131,14 @@ theorem isRegular_chartFiber_of_isRegular_etaleLocalRing
               ((BigFppfOver.toScheme B S hS).map gNU (chartPoint B S hS Fs.obj N)) trivial
               ((fs i).eval (op Uch))))) := by
   have he2 : (e.hom ≫ pullback.fst
-        (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField v) (Spec.map φ)) ≫
+        (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ)) ≫
       ((BigFppfOver.toScheme B S hS).map gUV).fiberι v =
       (BigFppfOver.toScheme B S hS).map gNU := by
     rw [Category.assoc]; exact he
   -- the point of the chart of `X` under `z` lies in the fibre over `v`
   have hfib : ((BigFppfOver.toScheme B S hS).map gUV).fiberι v
       ((e.hom ≫ pullback.fst
-        (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField v) (Spec.map φ))
+        (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ))
           (chartPoint B S hS Fs.obj N)) =
       (BigFppfOver.toScheme B S hS).map gNU (chartPoint B S hS Fs.obj N) := by
     exact congrArg (· (chartPoint B S hS Fs.obj N)) he2
@@ -145,7 +147,7 @@ theorem isRegular_chartFiber_of_isRegular_etaleLocalRing
     rw [← hfib]
     have hmem : ((BigFppfOver.toScheme B S hS).map gUV).fiberι v
         ((e.hom ≫ pullback.fst
-          (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField v) (Spec.map φ))
+          (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ))
             (chartPoint B S hS Fs.obj N)) ∈
         ((BigFppfOver.toScheme B S hS).map gUV) ⁻¹' {v} :=
       ((BigFppfOver.toScheme B S hS).map gUV).range_fiberι v ▸ Set.mem_range_self _
@@ -157,11 +159,11 @@ theorem isRegular_chartFiber_of_isRegular_etaleLocalRing
         (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField
           ((BigFppfOver.toScheme B S hS).map gUV
             ((BigFppfOver.toScheme B S hS).map gNU (chartPoint B S hS Fs.obj N))))
-        (Spec.map φ)) (chartPoint B S hS Fs.obj N) =
+        (AlgebraicGeometry.Spec.map φ)) (chartPoint B S hS Fs.obj N) =
       ((BigFppfOver.toScheme B S hS).map gUV).asFiber
         ((BigFppfOver.toScheme B S hS).map gNU (chartPoint B S hS Fs.obj N)) := by
     refine (((BigFppfOver.toScheme B S hS).map gUV).fiberι _).isEmbedding.injective ?_
-    rw [Scheme.Hom.fiberι_asFiber]
+    rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
     exact hfib
   -- generalise the point of the fibre and the equation identifying it, so that the transport in
   -- the statement becomes a reflexivity
@@ -176,7 +178,7 @@ theorem isRegular_chartFiber_of_isRegular_etaleLocalRing
         (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField
           ((BigFppfOver.toScheme B S hS).map gUV
             ((BigFppfOver.toScheme B S hS).map gNU (chartPoint B S hS Fs.obj N))))
-        (Spec.map φ)) (chartPoint B S hS Fs.obj N) = y)
+        (AlgebraicGeometry.Spec.map φ)) (chartPoint B S hS Fs.obj N) = y)
       (_ : p = (BigFppfOver.toScheme B S hS).map gNU (chartPoint B S hS Fs.obj N)),
       RingTheory.Sequence.IsRegular
         ((((BigFppfOver.toScheme B S hS).map gUV).fiber
@@ -199,29 +201,29 @@ theorem isRegular_chartFiber_of_isRegular_etaleLocalRing
   refine (iff_of_eq (congrArg (fun l : List ↥(etaleLocalRing B S hS Fs.obj z) =>
     RingTheory.Sequence.IsRegular ↥(etaleLocalRing B S hS Fs.obj z) l)
     (congrArg List.ofFn (funext fun i => ?_)))).mpr hreg
-  have hsec : (Scheme.Γ.map (e.hom ≫ pullback.fst
+  have hsec : (AlgebraicGeometry.Scheme.Γ.map (e.hom ≫ pullback.fst
           (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField _)
-          (Spec.map φ)).op).hom
-        ((Scheme.Γ.map (((BigFppfOver.toScheme B S hS).map gUV).fiberι _).op).hom
+          (AlgebraicGeometry.Spec.map φ)).op).hom
+        ((AlgebraicGeometry.Scheme.Γ.map (((BigFppfOver.toScheme B S hS).map gUV).fiberι _).op).hom
           ((fs i).eval (op Uch))) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map gNU).op).hom
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map gNU).op).hom
         ((fs i).eval (op Uch)) := by
-    have h : (Scheme.Γ.map (((BigFppfOver.toScheme B S hS).map gUV).fiberι _).op ≫
-        Scheme.Γ.map (e.hom ≫ pullback.fst
-          (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField _) (Spec.map φ)).op) =
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map gNU).op := by
+    have h : (AlgebraicGeometry.Scheme.Γ.map (((BigFppfOver.toScheme B S hS).map gUV).fiberι _).op ≫
+        AlgebraicGeometry.Scheme.Γ.map (e.hom ≫ pullback.fst
+          (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField _) (AlgebraicGeometry.Spec.map φ)).op) =
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map gNU).op := by
       rw [← Functor.map_comp, ← op_comp, he2]
     exact ConcreteCategory.congr_hom h ((fs i).eval (op Uch))
   simp only [RingHom.coe_comp, Function.comp_apply]
   refine Eq.trans (congrArg (chartLocalRingToEtaleLocalRing B S hS Fs.obj Fs.property N)
     (Eq.trans (congrArg (fun y => ((e.hom ≫ pullback.fst
             (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField _)
-            (Spec.map φ)).stalkMap (chartPoint B S hS Fs.obj N)).hom y)
-        (Scheme.Hom.germ_stalkMap_apply (((BigFppfOver.toScheme B S hS).map gUV).fiberι _) ⊤ _
+            (AlgebraicGeometry.Spec.map φ)).stalkMap (chartPoint B S hS Fs.obj N)).hom y)
+        (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply (((BigFppfOver.toScheme B S hS).map gUV).fiberι _) ⊤ _
           trivial ((fs i).eval (op Uch))))
-      (Eq.trans (Scheme.Hom.germ_stalkMap_apply (e.hom ≫ pullback.fst
+      (Eq.trans (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply (e.hom ≫ pullback.fst
             (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField _)
-            (Spec.map φ)) ⊤ (chartPoint B S hS Fs.obj N) trivial _)
+            (AlgebraicGeometry.Spec.map φ)) ⊤ (chartPoint B S hS Fs.obj N) trivial _)
         (congrArg ((chartScheme N.chart).presheaf.germ ⊤ (chartPoint B S hS Fs.obj N) trivial)
           hsec)))) ?_
   refine Eq.trans (etaleLocalRingMap_chartLocalRingToEtaleLocalRing_germ B S hS ξ z N
@@ -233,3 +235,4 @@ theorem isRegular_chartFiber_of_isRegular_etaleLocalRing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

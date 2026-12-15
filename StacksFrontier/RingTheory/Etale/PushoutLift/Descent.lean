@@ -39,7 +39,7 @@ The surjectivity of `π` is the degree-zero descent for the faithfully flat map
 
 @[expose] public section
 
-open TensorProduct Module.Descent.SquareZero
+open TensorProduct _root_.Stacks.Module.Descent.SquareZero
 
 universe u
 
@@ -113,7 +113,7 @@ section Effective
 
 variable {B : Type u} [CommRing B] [Algebra B Γ]
   (hB : ∀ b, s (algebraMap B Γ b) = algebraMap Γ Δ (algebraMap B Γ b))
-  [Module.FaithfullyFlat B Γ] (hbij : Function.Bijective (cmp s B hB))
+  [Module.FaithfullyFlat B Γ] (hbij : Function.Bijective (Module.Descent.SquareZero.cmp s B hB))
 
 /-- The comparison `Γ ⊗[B] Γ → Δ`, as a map of `Γ`-algebras. -/
 noncomputable def cmpAlgHom : Γ ⊗[B] Γ →ₐ[Γ] Δ :=
@@ -124,7 +124,7 @@ noncomputable def cmpAlgHom : Γ ⊗[B] Γ →ₐ[Γ] Δ :=
 
 omit [Algebra.Etale Γ Δ] [Module.FaithfullyFlat B Γ] in
 /-- The underlying function of `cmpAlgHom` is `cmp`. -/
-lemma cmpAlgHom_apply (z : Γ ⊗[B] Γ) : cmpAlgHom s hB z = cmp s B hB z := by
+lemma cmpAlgHom_apply (z : Γ ⊗[B] Γ) : cmpAlgHom s hB z = Module.Descent.SquareZero.cmp s B hB z := by
   induction z using TensorProduct.inductionOn with
   | tmul x y => rfl
   | add z w hz hw => rw [map_add, map_add, hz, hw]
@@ -133,7 +133,7 @@ include hbij in
 /-- **`B → Γ` is étale** when the comparison `Γ ⊗[B] Γ → Δ` is bijective. -/
 theorem etale_of_isEffective : Algebra.Etale B Γ := by
   have hb : Function.Bijective (cmpAlgHom s hB) := by
-    rwa [show (cmpAlgHom s hB : Γ ⊗[B] Γ → Δ) = cmp s B hB from funext (cmpAlgHom_apply s hB)]
+    rwa [show (cmpAlgHom s hB : Γ ⊗[B] Γ → Δ) = Module.Descent.SquareZero.cmp s B hB from funext (cmpAlgHom_apply s hB)]
   have : Algebra.Etale Γ (Γ ⊗[B] Γ) := Algebra.Etale.of_equiv (AlgEquiv.ofBijective _ hb).symm
   exact Algebra.Etale.of_etale_tensorProduct_of_faithfullyFlat Γ
 
@@ -178,7 +178,7 @@ include hbij in
 `cmp` of an element of `K • (Γ ⊗[B] Γ)`. -/
 lemma exists_cmp_eq_of_mem (K : Ideal B) {δ : Δ}
     (hδ : δ ∈ (K.map (algebraMap B Γ)).map (algebraMap Γ Δ)) :
-    ∃ z ∈ K • (⊤ : Submodule B (Γ ⊗[B] Γ)), cmp s B hB z = δ := by
+    ∃ z ∈ K • (⊤ : Submodule B (Γ ⊗[B] Γ)), Module.Descent.SquareZero.cmp s B hB z = δ := by
   rw [Ideal.map_map] at hδ
   induction hδ using Submodule.span_induction with
   | mem δ hδ =>

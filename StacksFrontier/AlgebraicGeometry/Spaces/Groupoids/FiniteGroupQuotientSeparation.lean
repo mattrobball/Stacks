@@ -63,13 +63,15 @@ immediate consequences once it lands.
 * [Stacks Project, Tag 02WZ](https://stacks.math.columbia.edu/tag/02WZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The kernel-pair square of `q` exhibits `yoneda.map (prod.lift t s)` as the base change of the
 diagonal of `F` along the square of `q`, through the comparison of `yoneda` with products. -/
@@ -82,7 +84,7 @@ private theorem isPullback_yoneda_diag_of_kernelPair {C : Type*} [Category.{v} C
   have hpair : prod.lift (yoneda.map t) (yoneda.map s) ≫ c.inv = yoneda.map (prod.lift t s) :=
     c.comp_inv_eq.2 <| prod.hom_ext (by simp [c, ← Functor.map_comp])
       (by simp [c, ← Functor.map_comp])
-  refine (isPullback_diagonal_prod_of_kernelPair _ _ q hker).of_iso (Iso.refl _) (Iso.refl _)
+  refine (CategoryTheory.Limits.isPullback_diagonal_prod_of_kernelPair _ _ q hker).of_iso (Iso.refl _) (Iso.refl _)
     c.symm (Iso.refl _) ?_ hpair ?_ ?_ <;> simp [c]
 
 /-- The square of a morphism of presheaves with a property inverse-imaged along a functor has the
@@ -95,13 +97,13 @@ private theorem presheaf_inverseImage_prodComparison_comp_prodMap {C D : Type*}
   have : (P.inverseImage G).IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
   exact MorphismProperty.RespectsIso.precomp _ _ _
-    (MorphismProperty.relative_prod_map yoneda _ q q hq hq)
+    (CategoryTheory.MorphismProperty.relative_prod_map yoneda _ q q hq hq)
 
 /-- A property of scheme morphisms respecting isomorphisms holds for the site map
 `prod.lift t s` of the graph relation of a group action once it holds for the graph relation. -/
-private theorem toScheme_map_prodLift_siteActionRelation (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem toScheme_map_prodLift_siteActionRelation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (V : BigFppfOver B S hS) (G : Type v) [Group G] [Small.{u} G]
-    [HasBinaryProducts (BigFppfOver B S hS)] (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+    [HasBinaryProducts (BigFppfOver B S hS)] (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     (a : G →* Aut (underlyingOver B hS V))
     (hR : B.Contains (actionRelationScheme (underlyingOver B hS V) G).left)
     (hj : P (actionRelation (underlyingOver B hS V) G a).left) :
@@ -131,11 +133,11 @@ private theorem toScheme_map_prodLift_siteActionRelation (B : BigFppfSite.{u}) (
 
 /-- A property of scheme morphisms local at the target for the fpqc precoverage is local at the
 target for the fppf precoverage. -/
-private theorem isLocalAtTarget_fppfPrecoverage (P : MorphismProperty Scheme.{u})
-    [P.IsLocalAtTarget Scheme.fpqcPrecoverage] : P.IsLocalAtTarget Scheme.fppfPrecoverage :=
-  MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+private theorem isLocalAtTarget_fppfPrecoverage (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fpqcPrecoverage] : P.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage :=
+  MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (V : BigFppfOver B S hS) (G : Type v) [Group G] [Finite G]
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 
@@ -147,8 +149,8 @@ This is the reduction step of **Stacks 02Z4**. It does not carry `@[stacks 02Z4]
 algebraic-space property `hQ` of the quotient is the conclusion of Stacks 02Z2 rather than a
 hypothesis of the source, and is undischarged here. -/
 theorem presheaf_diag_actionQuotient
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget Scheme.fppfPrecoverage]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage]
     (a : G →* Aut (underlyingOver B hS V))
     (ha : ActsNontriviallyOnFixedResidueFields (underlyingOver B hS V) G a)
     (hQ : IsAlgebraicSpace B S hS (actionQuotient G B hS V a))
@@ -169,7 +171,7 @@ theorem presheaf_diag_actionQuotient
   have : HasBinaryProducts (BigFppfOver B S hS) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
   have : MorphismProperty.IsStableUnderComposition
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toIsStableUnderComposition
   let q₂ : yoneda.obj (V ⨯ V) ⟶ Q ⨯ Q := prodComparison yoneda V V ≫ prod.map q q
   have hdRep : yoneda.relativelyRepresentable (diag Q) := hQ.diagonal_representable
@@ -203,7 +205,7 @@ theorem isSeparatedOver_actionQuotient
     [_root_.AlgebraicGeometry.IsSeparated (underlyingOver B hS V).hom] :
     IsSeparatedOver B S hS (actionQuotient G B hS V a) := by
   have := isLocalAtTarget_fppfPrecoverage
-    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
   exact presheaf_diag_actionQuotient B S hS V G
     (@_root_.AlgebraicGeometry.IsClosedImmersion.{u}) a ha hQ
     (isClosedImmersion_actionRelation (underlyingOver B hS V) G a ha)
@@ -219,12 +221,13 @@ theorem isQuasiSeparatedOver_actionQuotient
     (a : G →* Aut (underlyingOver B hS V))
     (ha : ActsNontriviallyOnFixedResidueFields (underlyingOver B hS V) G a)
     (hQ : IsAlgebraicSpace B S hS (actionQuotient G B hS V a))
-    [QuasiSeparated (underlyingOver B hS V).hom] :
+    [AlgebraicGeometry.QuasiSeparated (underlyingOver B hS V).hom] :
     IsQuasiSeparatedOver B S hS (actionQuotient G B hS V a) := by
-  have := isLocalAtTarget_fppfPrecoverage (@QuasiCompact.{u} : MorphismProperty Scheme.{u})
-  exact presheaf_diag_actionQuotient B S hS V G (@QuasiCompact.{u}) a ha hQ
+  have := isLocalAtTarget_fppfPrecoverage (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+  exact presheaf_diag_actionQuotient B S hS V G (@AlgebraicGeometry.QuasiCompact.{u}) a ha hQ
     (quasiCompact_actionRelation (underlyingOver B hS V) G a)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

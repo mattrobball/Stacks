@@ -114,7 +114,7 @@ generation transports one degree at a time.
 
 open CategoryTheory MonoidalCategory
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.ProjectiveCohomology (polyGrading)
 open Stacks.AlgebraicGeometry.ProjTwistedSections (twistScalarSheafMap twistSheafScalarMap)
@@ -135,8 +135,8 @@ tensor by applying `g` to the right factor, which is
 `tensorSheafMap_app_toTensorSheafSection` on the other, and a morphism out of a sheafified
 tensor product is determined by its effect on local pure tensors. -/
 public theorem whiskerLeft_eq_tensorSheafMap (Z : RingedSpace.{u, u})
-    (A : SheafOfModules.{u} (_root_.structureSheafRing Z))
-    {B B' : SheafOfModules.{u} (_root_.structureSheafRing Z)} (g : B ⟶ B') :
+    (A : SheafOfModules.{u} (structureSheafRing Z))
+    {B B' : SheafOfModules.{u} (structureSheafRing Z)} (g : B ⟶ B') :
     letI := Stacks.SheafOfModules.OnSpace.monoidal Z
     (A ◁ g) = ((Functor.uncurry.obj
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf)).map

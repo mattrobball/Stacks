@@ -75,7 +75,7 @@ lets the ideal sheaf act on `Ω^a_{L/S}` with values in `b^*Ω^a_{X/S}`, and unt
 by the evaluation pairing of `𝒪_L((n-1)E)` with `ℐ_{(n-1)E}` gives a map into the twist. -/
 @[stacks 0G5G "the second canonical map Ω^a_{L/S} ⟶ b^*Ω^a_{X/S} ⊗_{𝒪_L} 𝒪_L((n-1)E)"]
 noncomputable def blowupFormsTwistedComparison (a : ℕ) :
-    Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) a ⟶
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) a ⟶
       blowupFormsExceptionalTwist R m n a :=
   haveI := mono_blowupFormsPullbackMap R m n a
   Stacks.Divisors.twistedRetraction (coordinateExceptional R m n ^ (n - 1))

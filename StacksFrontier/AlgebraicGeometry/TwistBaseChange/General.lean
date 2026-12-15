@@ -247,9 +247,9 @@ public theorem exists_fraction_lift_of_eq {U V W : S.AffineZariskiSite}
     (g : Γ(S, U.toOpens)) (hWf : W = V.basicOpen f) (hWg : W = U.basicOpen g)
     (hg : 𝒜.str U g = 𝒜.res h (𝒜.str V f)) (q : ProjectiveSpectrum (𝒜.grading U))
     (hgq : 𝒜.str U g ∉ q.asHomogeneousIdeal) (m : ℤ) (K : ℕ) {b s : 𝒜.ring U}
-    (hb : b ∈ twistGrading (S := 𝒜.ring U) (𝒜.grading U) m (K : ℤ))
+    (hb : b ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := 𝒜.ring U) (𝒜.grading U) m (K : ℤ))
     (hs : s ∈ 𝒜.grading U K) (hsq : s ∉ q.asHomogeneousIdeal) :
-    ∃ β c : 𝒜.ring V, β ∈ twistGrading (S := 𝒜.ring V) (𝒜.grading V) m (K : ℤ) ∧
+    ∃ β c : 𝒜.ring V, β ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := 𝒜.ring V) (𝒜.grading V) m (K : ℤ) ∧
       c ∈ 𝒜.grading V K ∧ 𝒜.res h c ∉ q.asHomogeneousIdeal ∧
       s * 𝒜.res h β = 𝒜.res h c * b := by
   let := 𝒜.algebra hWU

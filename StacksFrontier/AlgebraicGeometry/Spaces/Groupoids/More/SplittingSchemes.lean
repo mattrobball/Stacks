@@ -67,9 +67,10 @@ form of the tag does not carry.
 * [Stacks Project, Tag 04RY](https://stacks.math.columbia.edu/tag/04RY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -131,3 +132,4 @@ theorem exists_finitePartGroupoid_isRepresentable_isSeparated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

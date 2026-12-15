@@ -53,6 +53,7 @@ together with the vanishing
 * [Stacks Project, Tag 066E](https://stacks.math.columbia.edu/tag/066E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -68,11 +69,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -81,8 +83,8 @@ attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
 
 section Affine
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- **An `m`-pseudo-coherent `RΓ(E)` approximates `E` above `m`.** Let `U = Spec R` be affine and
 `E ∈ D_QCoh(𝒪_U)`. If `RΓ(E)` is an `m`-pseudo-coherent object of `D(R)`, there are a bounded
@@ -97,7 +99,7 @@ theorem exists_approximation_of_isPseudoCoherentFrom_representedAffineDerivedSec
       ((representedAffineDerivedSections B S hS U).obj E) m) :
     ∃ P : CochainComplex (Modules.{u, u} B S hS (yoneda.obj U)
         (isAlgebraicSpace_yoneda B S hS U)) ℤ,
-      (∀ j, IsRetractOfFiniteFree (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
+      (∀ j, CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)).O))
           (P.X j)) ∧
       (∃ a b : ℤ, P.IsStrictlyGE a ∧ P.IsStrictlyLE b) ∧
@@ -118,15 +120,15 @@ theorem exists_approximation_of_isPseudoCoherentFrom_representedAffineDerivedSec
       (representedAffineDerivedAdjunction B S hS U).counit.app E
   have hL : Φ₀.IsLeftAdjoint := (representedAffineAssociatedAdjunction B S hS U).isLeftAdjoint
   have key : ∀ j : ℤ, (DerivedCategory.homologyFunctor _ j).map (Φ₀.mapDerivedCategory.map α) =
-      ((Φ₀.mapDerivedCategoryHomologyIso j).app _).hom ≫
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ₀ j)).app _).hom ≫
         Φ₀.map ((DerivedCategory.homologyFunctor _ j).map α) ≫
-          ((Φ₀.mapDerivedCategoryHomologyIso j).app _).inv := fun j =>
-    (NatIso.naturality_2 (Φ₀.mapDerivedCategoryHomologyIso j) α).symm
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ₀ j)).app _).inv := fun j =>
+    (NatIso.naturality_2 ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ₀ j)) α).symm
   have hφ : ∀ j : ℤ, (DerivedCategory.homologyFunctor _ j).map φ =
       (DerivedCategory.homologyFunctor _ j).map (Φ₀.mapDerivedCategoryFactors.app N).inv ≫
-        (((Φ₀.mapDerivedCategoryHomologyIso j).app _).hom ≫
+        ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ₀ j)).app _).hom ≫
           Φ₀.map ((DerivedCategory.homologyFunctor _ j).map α) ≫
-            ((Φ₀.mapDerivedCategoryHomologyIso j).app _).inv) ≫
+            (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ₀ j)).app _).inv) ≫
           (DerivedCategory.homologyFunctor _ j).map
             ((representedAffineDerivedAdjunction B S hS U).counit.app E) := fun j => by
     simp only [φ, Functor.map_comp, key, Category.assoc]
@@ -153,15 +155,15 @@ theorem exists_approximation_of_isPseudoCoherentFrom_representedAffineDerivedSec
       (@IsIso.epi_of_iso _ _ _ _ _ (Iso.isIso_hom ((DerivedCategory.homologyFunctor _ m).mapIso
         (Φ₀.mapDerivedCategoryFactors.app N).symm)))
       (epi_comp' (epi_comp'
-        (@IsIso.epi_of_iso _ _ _ _ _ (Iso.isIso_hom ((Φ₀.mapDerivedCategoryHomologyIso m).app _)))
+        (@IsIso.epi_of_iso _ _ _ _ _ (Iso.isIso_hom (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ₀ m)).app _)))
         (epi_comp' hα
           (@IsIso.epi_of_iso _ _ _ _ _
-            (Iso.isIso_inv ((Φ₀.mapDerivedCategoryHomologyIso m).app _)))))
+            (Iso.isIso_inv (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ₀ m)).app _)))))
         (@IsIso.epi_of_iso _ _ _ _ _ hε))
 
 end Affine
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The sections over an affine chart of an object of `D_QCoh` with coherent cohomology.** Let
 `X` be locally Noetherian, `E ∈ D_QCoh(𝒪_X)` with coherent cohomology in degrees `≥ m`, vanishing
@@ -169,7 +171,7 @@ in degrees `> b`, and `p : W ⟶ X` an affine étale chart, `W = Spec R`. Then `
 `m`-pseudo-coherent object of `D(R)`: its cohomology `Γ(W, Hⁱ(E))` is a finite `R`-module for
 `i ≥ m` and vanishes for `i > b`, and `R` is Noetherian (Stacks 066E). -/
 theorem isPseudoCoherentFrom_representedAffineDerivedSections_chart (X : AlgebraicSpaces B S hS)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (hE : DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -181,12 +183,12 @@ theorem isPseudoCoherentFrom_representedAffineDerivedSections_chart (X : Algebra
     (b : ℤ) (hb : ∀ i : ℤ, b < i →
       IsZero ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).obj E))
     (W : SmallEtale B S hS X.obj) (hW : IsAffineChart B S hS X.obj W) :
-    haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W)) :=
+    haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W)) :=
       hW
     StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
       ((representedAffineDerivedSections B S hS ((SmallEtale.toOver B S hS X.obj).obj W)).obj
         ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X W)).obj E)) m := by
-  have hWa : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hWa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj W)) :=
     hW
   let U₀ := (SmallEtale.toOver B S hS X.obj).obj W
@@ -198,7 +200,7 @@ theorem isPseudoCoherentFrom_representedAffineDerivedSections_chart (X : Algebra
     hLE
   have hnoeth : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj U₀, ⊤) := by
     have := isLocallyNoetherian_chart B S hS hN W
-    exact IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    exact AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   -- the cohomology of the restriction is the restriction of the cohomology
   let N' : ℤ → Modules.{u, u} B S hS (yoneda.obj U₀) (isAlgebraicSpace_yoneda B S hS U₀) :=
     fun i => (etaleModulePullback.{u, u} B S hS p hp).obj
@@ -214,7 +216,7 @@ theorem isPseudoCoherentFrom_representedAffineDerivedSections_chart (X : Algebra
     intro i hi
     let N := (DerivedCategory.homologyFunctor (Modules.{u, u} B S hS (yoneda.obj U₀)
       (isAlgebraicSpace_yoneda B S hS U₀)) i).obj (L.obj E)
-    have hNq : N.IsQuasicoherentOnSite := hLE i
+    have hNq : (SheafOfModules.IsQuasicoherentOnSite N) := hLE i
     have hTa : IsAffineChart B S hS (yoneda.obj U₀) (idEtaleChart B S hS U₀) := hWa
     have : Module.Finite (chartRing B S hS (yoneda.obj U₀) (isAlgebraicSpace_yoneda B S hS U₀)
         (idEtaleChart B S hS U₀)) ((N' i).val.obj (op (idEtaleChart B S hS U₀))) :=
@@ -246,7 +248,7 @@ theorem isPseudoCoherentFrom_representedAffineDerivedSections_chart (X : Algebra
 `D_QCoh(𝒪_X)` whose cohomology sheaves are coherent in degrees `≥ m` and vanish in all
 sufficiently large degrees. Then `E` is `m`-pseudo-coherent. -/
 theorem isPseudoCoherentFrom_of_isCoherent_homology_of_qcohDerived (X : AlgebraicSpaces B S hS)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (hE : DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -262,7 +264,7 @@ theorem isPseudoCoherentFrom_of_isCoherent_homology_of_qcohDerived (X : Algebrai
   refine isPseudoCoherentFrom_of_chart_approximation E m fun U =>
     ⟨fun W _ => IsAffineChart B S hS X.obj W, generate_isAffineChart_mem_topology B S hS X U,
       fun W g hW => ?_⟩
-  have hWa : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hWa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj W)) :=
     hW
   exact exists_approximation_of_isPseudoCoherentFrom_representedAffineDerivedSections B S hS _
@@ -274,7 +276,7 @@ object of `D_QCoh(𝒪_X)`. For `m ∈ ℤ` the following are equivalent:
 1. `Hⁱ(E)` is coherent for `i ≥ m` and zero for `i ≫ 0`, and
 2. `E` is `m`-pseudo-coherent. -/
 @[stacks 08IK]
-theorem isCoherent_homology_iff_isPseudoCoherentFrom (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isCoherent_homology_iff_isPseudoCoherentFrom (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZ X.obj)
     (E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property) (m : ℤ) :
     ((∀ i : ℤ, m ≤ i → IsCoherent B S hS X.obj X.property
@@ -295,7 +297,7 @@ theorem isCoherent_homology_iff_isPseudoCoherentFrom (hZ : B.Contains (⊤_ Sche
 object `E` of `D_QCoh(𝒪_X)` is pseudo-coherent if and only if it lies in `D⁻_Coh(𝒪_X)`: its
 cohomology sheaves are coherent and vanish in all sufficiently large degrees. -/
 @[stacks 08IK "pseudo-coherent objects of D_QCoh are those of D⁻_Coh"]
-theorem isPseudoCoherent_iff_isCoherent_homology (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isPseudoCoherent_iff_isCoherent_homology (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZ X.obj)
     (E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property) :
     (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherent E.obj ↔
@@ -321,3 +323,4 @@ theorem isPseudoCoherent_iff_isCoherent_homology (hZ : B.Contains (⊤_ Scheme.{
 end AlgebraicGeometry.Space
 
 end
+end Stacks

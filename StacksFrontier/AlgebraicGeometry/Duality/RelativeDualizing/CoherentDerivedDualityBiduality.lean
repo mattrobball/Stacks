@@ -156,7 +156,7 @@ evaluation morphism is invertible at a source with coherent cohomology sheaves
 @[stacks 0A89 "canonical biduality"]
 theorem isIso_dualizingDerivedSheafHomBiduality_app [IsLocallyNoetherian X]
     {K : DerivedCategory X.Modules} (hK : IsDualizingComplex K) (L : DerivedCategory X.Modules)
-    (hL : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj L).IsCoherent) :
+    (hL : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj L))) :
     IsIso ((dualizingDerivedSheafHomBiduality X K).app L) := by
   -- Apply the component equation in term position: left to the elaborator, identifying the
   -- component of the natural transformation with `derivedSheafHomBidualMap` is a `whnf` through

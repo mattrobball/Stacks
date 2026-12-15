@@ -40,6 +40,7 @@ cofilteredness hypothesis is imposed on `I` or `J`.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 open CategoryTheory Limits Opposite
@@ -149,3 +150,4 @@ lemma component_homEquiv (t : coyonedaColim G ⟶ coyonedaColim F) (j : J) :
   rfl
 
 end CategoryTheory.Pro
+end Stacks

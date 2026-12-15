@@ -31,11 +31,13 @@ geometrically irreducible over the subfield `k(x₁, …, xₙ, ξ)`.
 * [Jou, Theorem 6.3, part 4]
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **The fraction field of an algebra of finite type is a finitely generated field extension.**
 If `A` is a `k`-algebra of finite type with fraction field `K`, then `K` is generated over `k` by
@@ -139,3 +141,4 @@ end LinearCombination
 end Algebra
 
 end
+end Stacks

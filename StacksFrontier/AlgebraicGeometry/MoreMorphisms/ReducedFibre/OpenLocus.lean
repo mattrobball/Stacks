@@ -123,39 +123,41 @@ of a restricted morphism. Turning the one into the other is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section
 
 /-- **Geometric reducedness is local on the source.** A morphism is geometrically reduced exactly
 when its restriction to each member of an open cover of the source is. -/
-private theorem geometricallyReduced_iff_forall_openCover {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem geometricallyReduced_iff_forall_openCover {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (𝒰 : X.OpenCover) :
-    GeometricallyReduced f ↔ ∀ i, GeometricallyReduced (𝒰.f i ≫ f) := by
-  simp only [geometricallyReduced_iff, geometrically_iff_of_isClosedUnderIsomorphisms]
+    AlgebraicGeometry.GeometricallyReduced f ↔ ∀ i, AlgebraicGeometry.GeometricallyReduced (𝒰.f i ≫ f) := by
+  simp only [AlgebraicGeometry.geometricallyReduced_iff, AlgebraicGeometry.geometrically_iff_of_isClosedUnderIsomorphisms]
   refine ⟨fun h i K _ y => ?_, fun h K _ y => ?_⟩
-  · have : IsReduced (pullback f y) := h K y
-    have : IsOpenImmersion (pullback.snd (𝒰.f i) (pullback.fst f y)) :=
+  · have : AlgebraicGeometry.IsReduced (Limits.pullback f y) := h K y
+    have : AlgebraicGeometry.IsOpenImmersion (pullback.snd (𝒰.f i) (pullback.fst f y)) :=
       MorphismProperty.pullback_snd _ _ inferInstance
-    exact ObjectProperty.prop_of_iso IsReduced (pullbackRightPullbackFstIso f y (𝒰.f i))
-      (isReduced_of_isOpenImmersion (pullback.snd (𝒰.f i) (pullback.fst f y)))
-  · have : ∀ i, IsReduced ((𝒰.pullback₂ (pullback.fst f y)).X i) := fun i =>
-      ObjectProperty.prop_of_iso IsReduced (pullbackRightPullbackFstIso f y (𝒰.f i)).symm
+    exact ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced (pullbackRightPullbackFstIso f y (𝒰.f i))
+      (AlgebraicGeometry.isReduced_of_isOpenImmersion (pullback.snd (𝒰.f i) (pullback.fst f y)))
+  · have : ∀ i, AlgebraicGeometry.IsReduced ((𝒰.pullback₂ (pullback.fst f y)).X i) := fun i =>
+      ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced (pullbackRightPullbackFstIso f y (𝒰.f i)).symm
         (h i K y)
-    exact IsReduced.of_openCover _ (𝒰.pullback₂ (pullback.fst f y))
+    exact AlgebraicGeometry.IsReduced.of_openCover _ (𝒰.pullback₂ (pullback.fst f y))
 
 /-- **The geometrically reduced fibre locus is local on the source.** The fibre of `f` at `y` is
 geometrically reduced exactly when the fibre at `y` of each restriction of `f` to a member of an
 open cover of the source is. -/
-private theorem geometricallyReduced_fiber_iff_forall_openCover {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem geometricallyReduced_fiber_iff_forall_openCover {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (𝒰 : X.OpenCover) (y : Y) :
-    GeometricallyReduced (f.fiberToSpecResidueField y) ↔
-      ∀ i, GeometricallyReduced ((𝒰.f i ≫ f).fiberToSpecResidueField y) := by
-  have : MorphismProperty.RespectsIso (@GeometricallyReduced : MorphismProperty Scheme.{u}) :=
+    AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y) ↔
+      ∀ i, AlgebraicGeometry.GeometricallyReduced ((𝒰.f i ≫ f).fiberToSpecResidueField y) := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyReduced : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   rw [geometricallyReduced_iff_forall_openCover (f.fiberToSpecResidueField y)
     (𝒰.pullback₂ (pullback.fst f (Y.fromSpecResidueField y)))]
@@ -169,38 +171,38 @@ private theorem geometricallyReduced_fiber_iff_forall_openCover {X Y : Scheme.{u
       (pullback.snd (𝒰.f i) (pullback.fst f (Y.fromSpecResidueField y)) ≫
         pullback.snd f (Y.fromSpecResidueField y)) ≫ 𝟙 _
     simp
-  exact MorphismProperty.arrow_mk_iso_iff (P := @GeometricallyReduced) harrow
+  exact MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.GeometricallyReduced) harrow
 
 /-- The geometrically reduced fibre locus is the intersection of the loci of the restrictions to
 the members of a finite affine cover of the source. -/
-private theorem geometricallyReduced_fiber_set_eq_iInter_finiteSubcover {X S : Scheme.{u}}
+private theorem geometricallyReduced_fiber_set_eq_iInter_finiteSubcover {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) [CompactSpace X] :
-    {y : S | GeometricallyReduced (f.fiberToSpecResidueField y)} =
+    {y : S | AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} =
       ⋂ i, {y : S |
-        GeometricallyReduced ((X.affineCover.finiteSubcover.f i ≫ f).fiberToSpecResidueField y)} :=
+        AlgebraicGeometry.GeometricallyReduced ((X.affineCover.finiteSubcover.f i ≫ f).fiberToSpecResidueField y)} :=
   Set.ext fun y => by
     simpa using geometricallyReduced_fiber_iff_forall_openCover f X.affineCover.finiteSubcover y
 
 /-- The geometrically reduced fibre locus of a restriction `f ∣_ U` is the inverse image of the
 locus of `f`, by Stacks 0576. -/
-private theorem geometricallyReduced_fiber_set_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem geometricallyReduced_fiber_set_morphismRestrict {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (U : Y.Opens) :
-    {z : (U : Scheme.{u}) | GeometricallyReduced ((f ∣_ U).fiberToSpecResidueField z)} =
-      U.ι ⁻¹' {y : Y | GeometricallyReduced (f.fiberToSpecResidueField y)} :=
+    {z : (U : AlgebraicGeometry.Scheme.{u}) | AlgebraicGeometry.GeometricallyReduced ((f ∣_ U).fiberToSpecResidueField z)} =
+      U.ι ⁻¹' {y : Y | AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} :=
   geometricallyReduced_fiber_set_eq_preimage_of_isPullback f (f ∣_ U) (f ⁻¹ᵁ U).ι U.ι
-    (isPullback_morphismRestrict f U).flip
+    (AlgebraicGeometry.isPullback_morphismRestrict f U).flip
 
 /-- **[Stacks, Tag 0579] over an affine Noetherian base.** For a morphism of finite presentation
 onto an affine locally Noetherian scheme, the locus of points whose fibre is geometrically reduced
 is locally constructible. -/
 @[ega "IV 9.7.7" "(iii), special case"]
 private theorem isLocallyConstructible_geometricallyReduced_fiber_of_isAffine_target
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine S] [IsLocallyNoetherian S]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsLocallyNoetherian S]
     (hf : FinitePresentation f) :
-    IsLocallyConstructible {y : S | GeometricallyReduced (f.fiberToSpecResidueField y)} := by
-  have : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
-  have : QuasiCompact f := hf.quasiCompact
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+    IsLocallyConstructible {y : S | AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+  have : AlgebraicGeometry.QuasiCompact f := hf.quasiCompact
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   rw [geometricallyReduced_fiber_set_eq_iInter_finiteSubcover f]
   refine IsLocallyConstructible.iInter fun i => ?_
   exact isLocallyConstructible_geometricallyReduced_fiber_of_isAffine _
@@ -210,41 +212,41 @@ private theorem isLocallyConstructible_geometricallyReduced_fiber_of_isAffine_ta
 It is the base change of a flat proper morphism of finite presentation over the spectrum of a
 Noetherian ring, namely a subring of finite type over `ℤ` of the base ring. -/
 @[ega "IV 11.2.7" "a⇒b for proper f"]
-private theorem exists_flat_isProper_noetherian_model {Y : Scheme.{u}} (R : CommRingCat.{u})
-    (f : Y ⟶ Spec R) [Flat f] [IsProper f] (hfp : FinitePresentation f) :
-    ∃ (R₀ : CommRingCat.{u}) (X₀ : Scheme.{u}) (g : Spec R ⟶ Spec R₀) (f₀ : X₀ ⟶ Spec R₀),
-      IsNoetherianRing R₀ ∧ FinitePresentation f₀ ∧ Flat f₀ ∧ IsProper f₀ ∧
+private theorem exists_flat_isProper_noetherian_model {Y : AlgebraicGeometry.Scheme.{u}} (R : CommRingCat.{u})
+    (f : Y ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] (hfp : FinitePresentation f) :
+    ∃ (R₀ : CommRingCat.{u}) (X₀ : AlgebraicGeometry.Scheme.{u}) (g : AlgebraicGeometry.Spec R ⟶ AlgebraicGeometry.Spec R₀) (f₀ : X₀ ⟶ AlgebraicGeometry.Spec R₀),
+      IsNoetherianRing R₀ ∧ FinitePresentation f₀ ∧ AlgebraicGeometry.Flat f₀ ∧ AlgebraicGeometry.IsProper f₀ ∧
         Nonempty (Over.mk f ≅ (Over.pullback g).obj (Over.mk f₀)) := by
   let D := specAdjoinFinsetDiagram (R : Type u)
   let c := specAdjoinFinsetCone (R : Type u)
   have hc : IsLimit c := isLimit_specAdjoinFinsetCone (R : Type u)
-  have hproperMk : IsProper (Over.mk f).hom := ‹IsProper f›
+  have hproperMk : AlgebraicGeometry.IsProper (Over.mk f).hom := ‹AlgebraicGeometry.IsProper f›
   obtain ⟨j, Z, hfpZ, hproperZ, ⟨e⟩⟩ :=
     @exists_isProper_model_baseChange_specAdjoinFinsetDiagram (R : Type u) _ (Over.mk f)
       hproperMk hfp
-  have : LocallyOfFinitePresentation Z.hom := hfpZ.locallyOfFinitePresentation
-  have : QuasiCompact Z.hom := hfpZ.quasiCompact
-  have : QuasiSeparated Z.hom := hfpZ.quasiSeparated
-  have : CompactSpace Z.left := QuasiCompact.compactSpace_of_compactSpace Z.hom
-  have : QuasiSeparatedSpace Z.left := quasiSeparatedSpace_of_quasiSeparated Z.hom
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Z.hom := hfpZ.locallyOfFinitePresentation
+  have : AlgebraicGeometry.QuasiCompact Z.hom := hfpZ.quasiCompact
+  have : AlgebraicGeometry.QuasiSeparated Z.hom := hfpZ.quasiSeparated
+  have : CompactSpace Z.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace Z.hom
+  have : QuasiSeparatedSpace Z.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated Z.hom
   have : CompactSpace (Over.mk (𝟙 (D.obj j))).left := inferInstanceAs (CompactSpace (D.obj j))
   have : QuasiSeparatedSpace (Over.mk (𝟙 (D.obj j))).left :=
     inferInstanceAs (QuasiSeparatedSpace (D.obj j))
   let t : Z ⟶ Over.mk (𝟙 (D.obj j)) := Over.homMk Z.hom (Category.comp_id Z.hom)
-  have : LocallyOfFinitePresentation t.left :=
-    inferInstanceAs (LocallyOfFinitePresentation Z.hom)
-  have : MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation t.left :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation Z.hom)
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : Flat ((Over.pullback (c.π.app j)).map t).left :=
+  have : AlgebraicGeometry.Flat ((Over.pullback (c.π.app j)).map t).left :=
     (flat_overPullback_terminal_iff _ Z).mpr
-      (prop_of_overIso (@Flat) e (show Flat (Over.mk f).hom from ‹Flat f›))
+      (prop_of_overIso (@AlgebraicGeometry.Flat) e (show AlgebraicGeometry.Flat (Over.mk f).hom from ‹AlgebraicGeometry.Flat f›))
   obtain ⟨k, a, hflat⟩ :=
     exists_flat_baseChange_of_limitBaseChange D c j Z (Over.mk (𝟙 (D.obj j))) t hc
   have hfpZ' : FinitePresentation ((Over.pullback (D.map a)).obj Z).hom :=
     finitePresentation_overPullbackObj _ Z hfpZ
-  have hproperZ' : IsProper ((Over.pullback (D.map a)).obj Z).hom := by
-    have : IsProper Z.hom := hproperZ
-    change IsProper (pullback.snd Z.hom (D.map a))
+  have hproperZ' : AlgebraicGeometry.IsProper ((Over.pullback (D.map a)).obj Z).hom := by
+    have : AlgebraicGeometry.IsProper Z.hom := hproperZ
+    change AlgebraicGeometry.IsProper (pullback.snd Z.hom (D.map a))
     infer_instance
   exact ⟨CommRingCat.of (Algebra.adjoin ℤ ((k.unop : Finset (R : Type u)) : Set (R : Type u))),
     ((Over.pullback (D.map a)).obj Z).left, c.π.app k, ((Over.pullback (D.map a)).obj Z).hom,
@@ -254,14 +256,14 @@ private theorem exists_flat_isProper_noetherian_model {Y : Scheme.{u}} (R : Comm
 
 /-- A scheme geometrically reduced over a field is reduced. -/
 private theorem isReduced_of_geometricallyReduced_over_field {k : Type u} [Field k]
-    {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k))
-    (hg : GeometricallyReduced g) : IsReduced Z := by
-  have hgeom : geometrically IsReduced g := by
-    rwa [← GeometricallyReduced.eq_geometrically]
-  have hpb : IsReduced (pullback g (𝟙 (Spec (.of k)))) :=
-    (geometrically_iff_of_isClosedUnderIsomorphisms.mp hgeom) k (𝟙 _)
-  have : IsIso (pullback.fst g (𝟙 (Spec (.of k)))) := by infer_instance
-  exact ObjectProperty.prop_of_iso IsReduced (asIso (pullback.fst g (𝟙 _))) hpb
+    {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k))
+    (hg : AlgebraicGeometry.GeometricallyReduced g) : AlgebraicGeometry.IsReduced Z := by
+  have hgeom : AlgebraicGeometry.geometrically AlgebraicGeometry.IsReduced g := by
+    rwa [← AlgebraicGeometry.GeometricallyReduced.eq_geometrically]
+  have hpb : AlgebraicGeometry.IsReduced (Limits.pullback g (𝟙 (AlgebraicGeometry.Spec (.of k)))) :=
+    (AlgebraicGeometry.geometrically_iff_of_isClosedUnderIsomorphisms.mp hgeom) k (𝟙 _)
+  have : IsIso (pullback.fst g (𝟙 (AlgebraicGeometry.Spec (.of k)))) := by infer_instance
+  exact ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced (asIso (pullback.fst g (𝟙 _))) hpb
 
 /-- Every irreducible component of a scheme flat over a discrete valuation ring dominates the
 base: its generic point has no proper generalization, so it must lie over the generic point. -/
@@ -273,7 +275,7 @@ base: its generic point has no proper generalization, so it must lie over the ge
   sga "7 VIII 5.2" "special case"]
 private theorem flat_irreducibleComponent_dense_over_dvr
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [Flat f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.Flat f]
     (Z : Set X) (hZ : Z ∈ irreducibleComponents X) : Dense (f '' Z) := by
   let c : irreducibleComponents X := ⟨Z, hZ⟩
   let ξ : X := genericPoints.ofComponent c
@@ -288,42 +290,42 @@ private theorem flat_irreducibleComponent_dense_over_dvr
     have hzZ : z ∈ Z := hmax (subset_closure (by simp))
     have hreverse : ξ ⤳ z := specializes_iff_mem_closure.mpr (hξgeneric.def.symm ▸ hzZ)
     exact (hz.antisymm hreverse).eq
-  have hη_image : (⟨⊥, inferInstance⟩ : Spec (.of R)) ∈ f '' Z := by
-    let η : Spec (.of R) := ⟨⊥, inferInstance⟩
+  have hη_image : (⟨⊥, inferInstance⟩ : AlgebraicGeometry.Spec (.of R)) ∈ f '' Z := by
+    let η : AlgebraicGeometry.Spec (.of R) := ⟨⊥, inferInstance⟩
     have hηne : η ≠ IsLocalRing.closedPoint (CommRingCat.of R) := by
       obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible R
       intro heq
       have hIdealEq : (⊥ : Ideal R) = IsLocalRing.maximalIdeal R :=
-        congrArg (fun z : Spec (.of R) => z.asIdeal) heq
+        congrArg (fun z : AlgebraicGeometry.Spec (.of R) => z.asIdeal) heq
       have hπmax : π ∈ IsLocalRing.maximalIdeal R := by
         rw [hπ.maximalIdeal_eq]
         exact Ideal.subset_span (by simp)
       exact hπ.ne_zero (Ideal.mem_bot.mp (hIdealEq ▸ hπmax))
     have hfx : f ξ = η := by
       rcases IsLocalRing.Ring.KrullDimLE.eq_bot_or_eq_top (f ξ : PrimeSpectrum R) with hbot | htop
-      · exact congrArg (fun z : PrimeSpectrum R => (z : Spec (.of R))) hbot
+      · exact congrArg (fun z : PrimeSpectrum R => (z : AlgebraicGeometry.Spec (.of R))) hbot
       · have hclosed : f ξ = IsLocalRing.closedPoint (CommRingCat.of R) := by
           have htop' : (⊤ : PrimeSpectrum R) = IsLocalRing.closedPoint (CommRingCat.of R) := rfl
-          exact congrArg (fun z : PrimeSpectrum R => (z : Spec (.of R))) (htop.trans htop')
+          exact congrArg (fun z : PrimeSpectrum R => (z : AlgebraicGeometry.Spec (.of R))) (htop.trans htop')
         have hηspec : η ⤳ f ξ := by
           rw [hclosed]
           change (⊥ : PrimeSpectrum R) ⤳ _
           exact (PrimeSpectrum.le_iff_specializes _ _).mp bot_le
-        obtain ⟨z, hz, hfz⟩ := Flat.generalizingMap f hηspec
+        obtain ⟨z, hz, hfz⟩ := AlgebraicGeometry.Flat.generalizingMap f hηspec
         obtain rfl := hnoGeneralization z hz
         exact (hηne (hfz.symm.trans hclosed)).elim
     exact ⟨ξ, hξZ, hfx⟩
   rw [dense_iff_closure_eq]
   ext y
   refine ⟨fun _ => trivial, fun _ => ?_⟩
-  · let η : Spec (.of R) := ⟨⊥, inferInstance⟩
+  · let η : AlgebraicGeometry.Spec (.of R) := ⟨⊥, inferInstance⟩
     rcases IsLocalRing.Ring.KrullDimLE.eq_bot_or_eq_top (y : PrimeSpectrum R) with hbot | htop
-    · have hy : y = η := congrArg (fun z : PrimeSpectrum R => (z : Spec (.of R))) hbot
+    · have hy : y = η := congrArg (fun z : PrimeSpectrum R => (z : AlgebraicGeometry.Spec (.of R))) hbot
       rw [hy]
       exact subset_closure hη_image
     · have hclosed : y = IsLocalRing.closedPoint (CommRingCat.of R) := by
         have htop' : (⊤ : PrimeSpectrum R) = IsLocalRing.closedPoint (CommRingCat.of R) := rfl
-        exact congrArg (fun z : PrimeSpectrum R => (z : Spec (.of R))) (htop.trans htop')
+        exact congrArg (fun z : PrimeSpectrum R => (z : AlgebraicGeometry.Spec (.of R))) (htop.trans htop')
       rw [hclosed]
       have hηclosed : η ⤳ IsLocalRing.closedPoint (CommRingCat.of R) := by
         change (⊥ : PrimeSpectrum R) ⤳ _
@@ -334,25 +336,25 @@ private theorem flat_irreducibleComponent_dense_over_dvr
 /-- The geometrically reduced fibre locus of a flat proper morphism over a Noetherian affine base
 is stable under generalization. -/
 private theorem stableUnderGeneralization_geometricallyReduced_fiber
-    {R : Type u} [CommRing R] [IsNoetherianRing R] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of R)) [Flat f] [IsProper f] :
+    {R : Type u} [CommRing R] [IsNoetherianRing R] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] :
     StableUnderGeneralization
-      {y : Spec (.of R) | GeometricallyReduced (f.fiberToSpecResidueField y)} := by
+      {y : AlgebraicGeometry.Spec (.of R) | AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} := by
   intro x y hxy hy
   by_cases hEq : x = y
   · simpa [hEq] using hy
   · by_contra hGeom
-    let k := (Spec (.of R)).residueField y
+    let k := (AlgebraicGeometry.Spec (.of R)).residueField y
     let F := f.fiberToSpecResidueField y
     let p := ringExpChar k
     let K := AlgebraicClosure k
     let kperf := perfectClosure k K
     let tfae := AlgebraicGeometry.geometricallyReduced_tfae k p F kperf K
-    have hnot : ¬ GeometricallyReduced F := by
+    have hnot : ¬ AlgebraicGeometry.GeometricallyReduced F := by
       simpa [F] using hGeom
     have hbad : ¬ ∀ (L : Type u) (hField : Field L) (hAlg : Algebra k L)
         (hDim : FiniteDimensional k L) (hPure : IsPurelyInseparable k L),
-        IsReduced (pullback F (Spec.map (CommRingCat.ofHom (algebraMap k L)))) :=
+        AlgebraicGeometry.IsReduced (Limits.pullback F (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)))) :=
       fun hgood => hnot ((tfae.out 1 3).mpr hgood)
     push Not at hbad
     obtain ⟨L, hField, hAlg, hDim, hPure, hL⟩ := hbad
@@ -363,7 +365,7 @@ private theorem stableUnderGeneralization_geometricallyReduced_fiber
     have : Algebra.EssFiniteType k L := inferInstance
     obtain ⟨A, hCommA, hDomA, hDvrA, q, hqη, hqclosed, e, he⟩ :=
       AlgebraicGeometry.exists_dvr_morphism_of_specializes_with_residueField_equiv
-        (X := Spec (.of R)) hxy hEq L
+        (X := AlgebraicGeometry.Spec (.of R)) hxy hEq L
     subst y
     let : CommRing A := hCommA
     let : IsDomain A := hDomA
@@ -373,74 +375,74 @@ private theorem stableUnderGeneralization_geometricallyReduced_fiber
     have hlocus := AlgebraicGeometry.geometricallyReduced_fiber_set_eq_preimage_of_isPullback
       f fR (pullback.fst f q) q hpull
     have hclosedGeom : IsLocalRing.closedPoint A ∈
-        {z : Spec (.of A) | GeometricallyReduced (fR.fiberToSpecResidueField z)} := by
+        {z : AlgebraicGeometry.Spec (.of A) | AlgebraicGeometry.GeometricallyReduced (fR.fiberToSpecResidueField z)} := by
       rw [hlocus]
-      change GeometricallyReduced (f.fiberToSpecResidueField (q (IsLocalRing.closedPoint A)))
+      change AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField (q (IsLocalRing.closedPoint A)))
       rw [hqclosed]
       exact hy
-    have : IsReduced (fR.fiber (IsLocalRing.closedPoint A)) :=
+    have : AlgebraicGeometry.IsReduced (fR.fiber (IsLocalRing.closedPoint A)) :=
       isReduced_of_geometricallyReduced_over_field
         (fR.fiberToSpecResidueField (IsLocalRing.closedPoint A)) hclosedGeom
-    let η : Spec (.of A) := genericPoint (Spec (.of A))
-    let X' : Scheme.{u} := pullback f q
+    let η : AlgebraicGeometry.Spec (.of A) := genericPoint (AlgebraicGeometry.Spec (.of A))
+    let X' : AlgebraicGeometry.Scheme.{u} := Limits.pullback f q
     have hcomponents : ∀ Z ∈ irreducibleComponents X', Dense (fR '' Z) := fun Z hZ =>
       flat_irreducibleComponent_dense_over_dvr (X := X') fR Z hZ
     have hred :=
       AlgebraicGeometry.isReduced_genericFiber_of_isProper_over_dvr_of_isReduced_specialFiber
         (f := fR) hcomponents
-    have hredη : IsReduced (fR.fiber η) := by
-      change IsReduced (fR.fiber (genericPoint (Spec (.of A))))
-      rw [genericPoint_eq_bot_of_affine (CommRingCat.of A)]
+    have hredη : AlgebraicGeometry.IsReduced (fR.fiber η) := by
+      change AlgebraicGeometry.IsReduced (fR.fiber (genericPoint (AlgebraicGeometry.Spec (.of A))))
+      rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine (CommRingCat.of A)]
       exact hred
-    let κ := (Spec (.of A)).residueField η
+    let κ := (AlgebraicGeometry.Spec (.of A)).residueField η
     let ρ : k ⟶ κ := q.residueFieldMap η
-    let gρ : Spec (.of κ) ⟶ Spec (.of k) := Spec.map ρ
-    let gL : Spec (.of L) ⟶ Spec (.of k) :=
-      Spec.map (CommRingCat.ofHom (algebraMap k L))
-    let ie : Spec (.of L) ⟶ Spec (.of κ) :=
-      Spec.map e.toCommRingCatIso.hom
+    let gρ : AlgebraicGeometry.Spec (.of κ) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map ρ
+    let gL : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of k) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))
+    let ie : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of κ) :=
+      AlgebraicGeometry.Spec.map e.toCommRingCatIso.hom
     have : IsIso ie := by dsimp [ie]; infer_instance
     have hfield : (CommRingCat.ofHom (algebraMap k L)) = ρ ≫ e.toCommRingCatIso.hom := by
       apply CommRingCat.hom_ext
       ext a
       simpa [k, ρ] using (he a).symm
     have hbase : gL = ie ≫ gρ := by
-      change Spec.map (CommRingCat.ofHom (algebraMap k L)) =
-        Spec.map e.toCommRingCatIso.hom ≫ Spec.map ρ
-      rw [← Spec.map_comp]
-      simpa [k, ρ] using congrArg Spec.map hfield
-    have hpullGeneric := isPullback_fiberToSpecResidueField_of_isPullback hpull η
-    have hgenericIso : fR.fiber η ≅ pullback F gρ := hpullGeneric.isoPullback
-    have hredρ : IsReduced (pullback F gρ) :=
-      ObjectProperty.prop_of_iso IsReduced hgenericIso hredη
-    let m : pullback F gL ⟶ pullback F gρ :=
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)) =
+        AlgebraicGeometry.Spec.map e.toCommRingCatIso.hom ≫ AlgebraicGeometry.Spec.map ρ
+      rw [← AlgebraicGeometry.Spec.map_comp]
+      simpa [k, ρ] using congrArg AlgebraicGeometry.Spec.map hfield
+    have hpullGeneric := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback hpull η
+    have hgenericIso : fR.fiber η ≅ Limits.pullback F gρ := hpullGeneric.isoPullback
+    have hredρ : AlgebraicGeometry.IsReduced (Limits.pullback F gρ) :=
+      ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced hgenericIso hredη
+    let m : Limits.pullback F gL ⟶ Limits.pullback F gρ :=
       pullback.map F gL F gρ (𝟙 _) ie (𝟙 _) (by simp) (by
         simpa [gL, gρ] using hbase)
     have : IsIso m := by dsimp [m]; infer_instance
-    have hredL : IsReduced (pullback F gL) :=
-      ObjectProperty.prop_of_iso IsReduced (asIso m).symm hredρ
+    have hredL : AlgebraicGeometry.IsReduced (Limits.pullback F gL) :=
+      ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced (asIso m).symm hredρ
     exact hL hredL
 
 /-- The geometrically reduced fibre locus is invariant under an isomorphism of schemes over the
 base. -/
-private theorem fiber_geometricallyReduced_iff_of_over_iso {Y X X' : Scheme.{u}}
+private theorem fiber_geometricallyReduced_iff_of_over_iso {Y X X' : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ Y} {f' : X' ⟶ Y} (e : Over.mk f ≅ Over.mk f') (y : Y) :
-    GeometricallyReduced (f.fiberToSpecResidueField y) ↔
-      GeometricallyReduced (f'.fiberToSpecResidueField y) := by
+    AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y) ↔
+      AlgebraicGeometry.GeometricallyReduced (f'.fiberToSpecResidueField y) := by
   let e₁ := (Over.pullback (Y.fromSpecResidueField y)).mapIso e
   have eArrow : Arrow.mk (f.fiberToSpecResidueField y) ≅
       Arrow.mk (f'.fiberToSpecResidueField y) := by
     refine Arrow.isoMk ((Over.forget _).mapIso e₁) (Iso.refl _) ?_
     change e₁.hom.left ≫ _ = _
     exact e₁.hom.w
-  rw [GeometricallyReduced.eq_geometrically]
-  exact MorphismProperty.arrow_mk_iso_iff (P := geometrically IsReduced) eArrow
+  rw [AlgebraicGeometry.GeometricallyReduced.eq_geometrically]
+  exact MorphismProperty.arrow_mk_iso_iff (P := AlgebraicGeometry.geometrically AlgebraicGeometry.IsReduced) eArrow
 
 /-- The geometrically reduced fibre locus is transported by an isomorphism of the base. -/
-private theorem fiber_geometricallyReduced_iff_of_target_iso {X Y Y' : Scheme.{u}}
+private theorem fiber_geometricallyReduced_iff_of_target_iso {X Y Y' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (e : Y ≅ Y') (y : Y) :
-    GeometricallyReduced (f.fiberToSpecResidueField y) ↔
-      GeometricallyReduced ((f ≫ e.hom).fiberToSpecResidueField (e.hom y)) := by
+    AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y) ↔
+      AlgebraicGeometry.GeometricallyReduced ((f ≫ e.hom).fiberToSpecResidueField (e.hom y)) := by
   let g := f ≫ e.hom
   let pb := pullback.snd g e.hom
   let eover : Over.mk pb ≅ Over.mk f := by
@@ -452,21 +454,21 @@ private theorem fiber_geometricallyReduced_iff_of_target_iso {X Y Y' : Scheme.{u
   have hpb := fiber_geometricallyReduced_iff_of_over_iso eover y
   have hbase := AlgebraicGeometry.geometricallyReduced_fiber_set_eq_preimage_of_isPullback
     g pb (pullback.fst g e.hom) e.hom (IsPullback.of_hasPullback g e.hom)
-  have hbase' : GeometricallyReduced (pb.fiberToSpecResidueField y) ↔
-      GeometricallyReduced (g.fiberToSpecResidueField (e.hom y)) := by
+  have hbase' : AlgebraicGeometry.GeometricallyReduced (pb.fiberToSpecResidueField y) ↔
+      AlgebraicGeometry.GeometricallyReduced (g.fiberToSpecResidueField (e.hom y)) := by
     simpa using congrArg (fun E => y ∈ E) hbase
   exact hpb.symm.trans hbase'
 
 /-- Over a Noetherian affine base the locus is constructible and stable under generalization,
 hence open. -/
 private theorem isOpen_geometricallyReduced_fiber_of_isNoetherianRing
-    {R : Type u} [CommRing R] [IsNoetherianRing R] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of R)) [Flat f] [IsProper f]
+    {R : Type u} [CommRing R] [IsNoetherianRing R] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f]
     (hfp : FinitePresentation f) :
-    IsOpen {y : Spec (CommRingCat.of R) |
-      GeometricallyReduced (f.fiberToSpecResidueField y)} := by
+    IsOpen {y : AlgebraicGeometry.Spec (CommRingCat.of R) |
+      AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} := by
   have hcon : IsConstructible
-      {y : Spec (CommRingCat.of R) | GeometricallyReduced (f.fiberToSpecResidueField y)} :=
+      {y : AlgebraicGeometry.Spec (CommRingCat.of R) | AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} :=
     (isLocallyConstructible_geometricallyReduced_fiber_of_isAffine_target f hfp).isConstructible
   exact isOpen_of_stableUnderGeneralization_of_isConstructible _ _ hcon
     (stableUnderGeneralization_geometricallyReduced_fiber f)
@@ -474,27 +476,27 @@ private theorem isOpen_geometricallyReduced_fiber_of_isNoetherianRing
 /-- Over an affine base the locus is the preimage of the locus of a Noetherian model, hence
 open. -/
 private theorem isOpen_geometricallyReduced_fiber_spec
-    {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
-    [Flat f] [IsProper f] (hfp : FinitePresentation f) :
-    IsOpen {y : Spec (CommRingCat.of R) |
-      GeometricallyReduced (f.fiberToSpecResidueField y)} := by
+    {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] (hfp : FinitePresentation f) :
+    IsOpen {y : AlgebraicGeometry.Spec (CommRingCat.of R) |
+      AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} := by
   obtain ⟨R₀, X₀, g, f₀, hRing₀, hfp₀, hflat₀, hproper₀, ⟨e⟩⟩ :=
     exists_flat_isProper_noetherian_model (CommRingCat.of R) f hfp
   let : IsNoetherianRing R₀ := hRing₀
-  let : Flat f₀ := hflat₀
-  let : IsProper f₀ := hproper₀
+  let : AlgebraicGeometry.Flat f₀ := hflat₀
+  let : AlgebraicGeometry.IsProper f₀ := hproper₀
   have hopen₀ := isOpen_geometricallyReduced_fiber_of_isNoetherianRing f₀ hfp₀
-  have heq : {y : Spec (CommRingCat.of R) |
-      GeometricallyReduced (f.fiberToSpecResidueField y)} =
-      g ⁻¹' {z : Spec R₀ | GeometricallyReduced (f₀.fiberToSpecResidueField z)} := by
+  have heq : {y : AlgebraicGeometry.Spec (CommRingCat.of R) |
+      AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} =
+      g ⁻¹' {z : AlgebraicGeometry.Spec R₀ | AlgebraicGeometry.GeometricallyReduced (f₀.fiberToSpecResidueField z)} := by
     ext y
     have hp := AlgebraicGeometry.geometricallyReduced_fiber_set_eq_preimage_of_isPullback
       f₀ (pullback.snd f₀ g) (pullback.fst f₀ g) g (IsPullback.of_hasPullback f₀ g)
-    have hbc : GeometricallyReduced ((pullback.snd f₀ g).fiberToSpecResidueField y) ↔
-        GeometricallyReduced (f₀.fiberToSpecResidueField (g y)) := by
+    have hbc : AlgebraicGeometry.GeometricallyReduced ((pullback.snd f₀ g).fiberToSpecResidueField y) ↔
+        AlgebraicGeometry.GeometricallyReduced (f₀.fiberToSpecResidueField (g y)) := by
       simpa using congrArg (fun E => y ∈ E) hp
-    change GeometricallyReduced (f.fiberToSpecResidueField y) ↔
-      GeometricallyReduced (f₀.fiberToSpecResidueField (g y))
+    change AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y) ↔
+      AlgebraicGeometry.GeometricallyReduced (f₀.fiberToSpecResidueField (g y))
     exact (fiber_geometricallyReduced_iff_of_over_iso e y).trans hbc
   rw [heq]
   exact hopen₀.preimage g.continuous
@@ -503,18 +505,18 @@ private theorem isOpen_geometricallyReduced_fiber_spec
 with the spectrum of the global sections. -/
 @[ega "IV 12.2.4" "clause (v), affine base"]
 private theorem isOpen_geometricallyReduced_fiber_of_isAffine
-    {X Y : Scheme.{u}} [IsAffine Y] (f : X ⟶ Y) [Flat f] [IsProper f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f]
     (hfp : FinitePresentation f) :
-    IsOpen {y : Y | GeometricallyReduced (f.fiberToSpecResidueField y)} := by
-  have : LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
-  have : QuasiCompact f := hfp.quasiCompact
-  have : QuasiSeparated f := hfp.quasiSeparated
+    IsOpen {y : Y | AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
+  have : AlgebraicGeometry.QuasiCompact f := hfp.quasiCompact
+  have : AlgebraicGeometry.QuasiSeparated f := hfp.quasiSeparated
   have hfpSpec : FinitePresentation (f ≫ Y.isoSpec.hom) :=
     ⟨inferInstance, inferInstance, inferInstance⟩
   have hopen := isOpen_geometricallyReduced_fiber_spec (f ≫ Y.isoSpec.hom) hfpSpec
-  have heq : {y : Y | GeometricallyReduced (f.fiberToSpecResidueField y)} =
-      Y.isoSpec.hom ⁻¹' {z : Spec (CommRingCat.of Γ(Y, ⊤)) |
-        GeometricallyReduced ((f ≫ Y.isoSpec.hom).fiberToSpecResidueField z)} :=
+  have heq : {y : Y | AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} =
+      Y.isoSpec.hom ⁻¹' {z : AlgebraicGeometry.Spec (CommRingCat.of Γ(Y, ⊤)) |
+        AlgebraicGeometry.GeometricallyReduced ((f ≫ Y.isoSpec.hom).fiberToSpecResidueField z)} :=
     Set.ext fun y => fiber_geometricallyReduced_iff_of_target_iso f Y.isoSpec y
   rw [heq]
   exact hopen.preimage Y.isoSpec.hom.continuous
@@ -525,19 +527,19 @@ end
 presented morphism form an open locus in the base. -/
 @[stacks 0C0E]
 theorem isOpen_geometricallyReduced_fiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsProper f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f]
     (hfp : FinitePresentation f) :
-    IsOpen {y : Y | GeometricallyReduced (f.fiberToSpecResidueField y)} := by
-  have : LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
-  have : QuasiCompact f := hfp.quasiCompact
-  have : QuasiSeparated f := hfp.quasiSeparated
+    IsOpen {y : Y | AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
+  have : AlgebraicGeometry.QuasiCompact f := hfp.quasiCompact
+  have : AlgebraicGeometry.QuasiSeparated f := hfp.quasiSeparated
   rw [(Y.affineCover.isOpenCover_opensRange).isOpen_iff_coe_preimage]
   intro i
   let U := (Y.affineCover.f i).opensRange
-  let : IsAffine (↑U : Scheme.{u}) := isAffineOpen_opensRange (Y.affineCover.f i)
+  let : AlgebraicGeometry.IsAffine (↑U : AlgebraicGeometry.Scheme.{u}) := AlgebraicGeometry.isAffineOpen_opensRange (Y.affineCover.f i)
   have hfpU : FinitePresentation (f ∣_ U) := ⟨inferInstance, inferInstance, inferInstance⟩
   have hopenU := isOpen_geometricallyReduced_fiber_of_isAffine (f ∣_ U) hfpU
-  change IsOpen (U.ι ⁻¹' {y : Y | GeometricallyReduced (f.fiberToSpecResidueField y)})
+  change IsOpen (U.ι ⁻¹' {y : Y | AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)})
   rw [← geometricallyReduced_fiber_set_morphismRestrict f U]
   exact hopenU
 
@@ -567,10 +569,10 @@ private theorem exists_isOpen_mem_subset_of_isConstructible {T : Type*} [Topolog
 
 /-- A point of an open subscheme lying over a generic point of the ambient scheme is a generic
 point of that open subscheme: the inclusion is an embedding, so it reflects specialization. -/
-private theorem isGenericPoint_of_mem_opens {Y : Scheme.{u}} {η : Y}
-    (hη : IsGenericPoint η (Set.univ : Set Y)) (W : Y.Opens) (w : (W : Scheme.{u}))
+private theorem isGenericPoint_of_mem_opens {Y : AlgebraicGeometry.Scheme.{u}} {η : Y}
+    (hη : IsGenericPoint η (Set.univ : Set Y)) (W : Y.Opens) (w : (W : AlgebraicGeometry.Scheme.{u}))
     (hw : W.ι w = η) :
-    IsGenericPoint w (Set.univ : Set (W : Scheme.{u})) := by
+    IsGenericPoint w (Set.univ : Set (W : AlgebraicGeometry.Scheme.{u})) := by
   rw [isGenericPoint_iff_specializes]
   refine fun z => ⟨fun _ => Set.mem_univ _, fun _ => ?_⟩
   rw [← W.ι.isOpenEmbedding.isInducing.specializes_iff, hw]
@@ -588,10 +590,10 @@ Quasi-separatedness of `f` is not needed: each composite `Uᵢ ⟶ X ⟶ S` has 
 is quasi-separated for free. -/
 @[ega "IV 9.7.7" "(iii), special case"]
 private theorem isConstructible_geometricallyReduced_fiber_of_isAffine_target
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine S] [QuasiCompact f]
-    [LocallyOfFinitePresentation f] :
-    IsConstructible {y : S | GeometricallyReduced (f.fiberToSpecResidueField y)} := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] :
+    IsConstructible {y : S | AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} := by
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   rw [geometricallyReduced_fiber_set_eq_iInter_finiteSubcover f]
   refine (IsLocallyConstructible.iInter fun i => ?_).isConstructible
   exact isLocallyConstructible_geometricallyReduced_fiber_of_isAffine_source _
@@ -607,26 +609,26 @@ restriction `f ∣_ U` is again quasi-compact and locally of finite presentation
 geometrically reduced fibre locus is the inverse image of that of `f` by Stacks 0576, so
 `AlgebraicGeometry.isConstructible_geometricallyReduced_fiber_of_isAffine_target` applies. -/
 @[stacks 0579, ega "IV 9.7.7" "more general"]
-theorem isLocallyConstructible_geometricallyReduced_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] [LocallyOfFinitePresentation f] :
-    IsLocallyConstructible {y : Y | GeometricallyReduced (f.fiberToSpecResidueField y)} := by
+theorem isLocallyConstructible_geometricallyReduced_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.LocallyOfFinitePresentation f] :
+    IsLocallyConstructible {y : Y | AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} := by
   rw [isLocallyConstructible_iff_forall_affineOpens]
   intro U
-  have : IsAffine (U.val : Scheme.{u}) := U.property
+  have : AlgebraicGeometry.IsAffine (U.val : AlgebraicGeometry.Scheme.{u}) := U.property
   have h := isConstructible_geometricallyReduced_fiber_of_isAffine_target (f ∣_ U.val)
   rwa [geometricallyReduced_fiber_set_morphismRestrict] at h
 
 /-- An open subscheme of the base all of whose points have geometrically reduced fibre has
 geometrically reduced restricted morphism: the locus of the restriction is the inverse image of
 the locus of `f`, by Stacks 0576. -/
-private theorem geometricallyReduced_morphismRestrict_of_subset_setOf {X Y : Scheme.{u}}
+private theorem geometricallyReduced_morphismRestrict_of_subset_setOf {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (V : Y.Opens)
-    (hVE : (V : Set Y) ⊆ {y : Y | GeometricallyReduced (f.fiberToSpecResidueField y)}) :
-    GeometricallyReduced (f ∣_ V) := by
+    (hVE : (V : Set Y) ⊆ {y : Y | AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)}) :
+    AlgebraicGeometry.GeometricallyReduced (f ∣_ V) := by
   rw [GeometricallyReduced.iff_geometricallyReduced_fiber]
   intro z
-  exact show z ∈ {z : (V : Scheme.{u}) |
-    GeometricallyReduced ((f ∣_ V).fiberToSpecResidueField z)} from
+  exact show z ∈ {z : (V : AlgebraicGeometry.Scheme.{u}) |
+    AlgebraicGeometry.GeometricallyReduced ((f ∣_ V).fiberToSpecResidueField z)} from
     geometricallyReduced_fiber_set_morphismRestrict f V ▸ hVE z.property
 
 /-- **The locus half of Stacks 0578 for a morphism of finite presentation.** For a morphism of
@@ -642,18 +644,18 @@ The point of `W` over `η` is a generic point of `W`, so
 containing it and inside the locus; its image in `Y` is open, contains `η`, and lies in the
 locus. -/
 private theorem exists_opens_mem_subset_setOf_geometricallyReduced_fiber_of_finitePresentation
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y] (hf : FinitePresentation f) (η : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y] (hf : FinitePresentation f) (η : Y)
     (hη : IsGenericPoint η (Set.univ : Set Y))
-    (hηE : GeometricallyReduced (f.fiberToSpecResidueField η)) :
+    (hηE : AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField η)) :
     ∃ V : Y.Opens, η ∈ (V : Set Y) ∧
-      (V : Set Y) ⊆ {y : Y | GeometricallyReduced (f.fiberToSpecResidueField y)} := by
-  have : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
-  have : QuasiCompact f := hf.quasiCompact
-  have : QuasiSeparated f := hf.quasiSeparated
-  set E : Set Y := {y : Y | GeometricallyReduced (f.fiberToSpecResidueField y)} with hE
+      (V : Set Y) ⊆ {y : Y | AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+  have : AlgebraicGeometry.QuasiCompact f := hf.quasiCompact
+  have : AlgebraicGeometry.QuasiSeparated f := hf.quasiSeparated
+  set E : Set Y := {y : Y | AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} with hE
   set W : Y.Opens := (Y.affineCover.f (Y.affineCover.idx η)).opensRange with hWdef
-  have hWaff : IsAffine (W : Scheme.{u}) := isAffineOpen_opensRange _
-  obtain ⟨w, hw⟩ : ∃ w : (W : Scheme.{u}), W.ι w = η := by
+  have hWaff : AlgebraicGeometry.IsAffine (W : AlgebraicGeometry.Scheme.{u}) := AlgebraicGeometry.isAffineOpen_opensRange _
+  obtain ⟨w, hw⟩ : ∃ w : (W : AlgebraicGeometry.Scheme.{u}), W.ι w = η := by
     obtain ⟨x, hx⟩ : η ∈ (W : Set Y) := Y.affineCover.covers η
     exact ⟨⟨η, ⟨x, hx⟩⟩, rfl⟩
   have hpreW := geometricallyReduced_fiber_set_morphismRestrict f W
@@ -678,14 +680,14 @@ This is the special case of
 which carries `@[stacks 0578]`, in which the finite type hypothesis of the source is strengthened
 to finite presentation; it is the form in which the locus is directly constructible, and the
 general statement is deduced from it by generic flatness over the reduction of the base. -/
-theorem exists_opens_nonempty_geometricallyReduced_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem exists_opens_nonempty_geometricallyReduced_morphismRestrict {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [IrreducibleSpace Y] (hf : FinitePresentation f) (η : Y)
     (hη : IsGenericPoint η (Set.univ : Set Y))
-    [GeometricallyReduced (f.fiberToSpecResidueField η)] :
-    ∃ V : Y.Opens, Nonempty V ∧ GeometricallyReduced (f ∣_ V) := by
+    [AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField η)] :
+    ∃ V : Y.Opens, Nonempty V ∧ AlgebraicGeometry.GeometricallyReduced (f ∣_ V) := by
   obtain ⟨V, hηV, hVE⟩ :=
     exists_opens_mem_subset_setOf_geometricallyReduced_fiber_of_finitePresentation f hf η hη
-      ‹GeometricallyReduced (f.fiberToSpecResidueField η)›
+      ‹AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField η)›
   exact ⟨V, ⟨⟨η, hηV⟩⟩, geometricallyReduced_morphismRestrict_of_subset_setOf f V hVE⟩
 
 /-- **Stacks Project, Tag 0578.** Let `f : X ⟶ Y` be a morphism of finite type onto an
@@ -705,31 +707,31 @@ immersion of `U` followed by the homeomorphism `r` is open, nonempty and inside 
 `f`. -/
 @[stacks 0578]
 theorem exists_opens_nonempty_geometricallyReduced_morphismRestrict_of_finiteType
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
-    [LocallyOfFiniteType f] [QuasiCompact f] (η : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (η : Y)
     (hη : IsGenericPoint η (Set.univ : Set Y))
-    [GeometricallyReduced (f.fiberToSpecResidueField η)] :
-    ∃ V : Y.Opens, Nonempty V ∧ GeometricallyReduced (f ∣_ V) := by
-  set E : Set Y := {y : Y | GeometricallyReduced (f.fiberToSpecResidueField y)} with hE
+    [AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField η)] :
+    ∃ V : Y.Opens, Nonempty V ∧ AlgebraicGeometry.GeometricallyReduced (f ∣_ V) := by
+  set E : Set Y := {y : Y | AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} with hE
   -- The reduction of the base, a universal homeomorphism onto `Y`.
   set r : Y.nilradical.subscheme ⟶ Y := Y.nilradical.subschemeι with hrdef
   have hrhomeo : IsHomeomorph r :=
     (inferInstance : UniversalHomeomorphism r).universally_isHomeomorph _ _ _
       IsPullback.of_id_snd
-  have hred : IsReduced Y.nilradical.subscheme := by
-    rw [← Scheme.IdealSheafData.vanishingIdeal_top]
+  have hred : AlgebraicGeometry.IsReduced Y.nilradical.subscheme := by
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top]
     exact Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal ⊤
   have hirrsp : IrreducibleSpace Y.nilradical.subscheme :=
     (hrhomeo.homeomorph r).irreducibleSpace_iff.mpr inferInstance
   -- The base change of `f` to the reduction, and its geometrically reduced fibre locus.
-  set fred : pullback f r ⟶ Y.nilradical.subscheme := pullback.snd f r with hfreddef
+  set fred : Limits.pullback f r ⟶ Y.nilradical.subscheme := pullback.snd f r with hfreddef
   have hpb : IsPullback (pullback.fst f r) fred f r := IsPullback.of_hasPullback f r
-  have hftred : LocallyOfFiniteType fred :=
+  have hftred : AlgebraicGeometry.LocallyOfFiniteType fred :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb inferInstance
-  have hqcred : QuasiCompact fred :=
+  have hqcred : AlgebraicGeometry.QuasiCompact fred :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb inferInstance
   have hEred : {y : Y.nilradical.subscheme |
-      GeometricallyReduced (fred.fiberToSpecResidueField y)} = r ⁻¹' E :=
+      AlgebraicGeometry.GeometricallyReduced (fred.fiberToSpecResidueField y)} = r ⁻¹' E :=
     geometricallyReduced_fiber_set_eq_preimage_of_isPullback f fred (pullback.fst f r) r hpb
   -- The generic point of the reduction lies over `η`.
   set ηred : Y.nilradical.subscheme := genericPoint Y.nilradical.subscheme with hηreddef
@@ -741,41 +743,41 @@ theorem exists_opens_nonempty_geometricallyReduced_morphismRestrict_of_finiteTyp
         hηredgen.image r.continuous)).symm
   -- Generic flatness over the reduced base: shrink to where `fred` is of finite presentation.
   obtain ⟨U, hUdense, -, hUfp⟩ := exists_dense_open_flat_finitePresentation_structureSheaf fred
-  rw [Scheme.Hom.resLE_eq_morphismRestrict] at hUfp
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] at hUfp
   have hηredU : ηred ∈ (U : Set Y.nilradical.subscheme) :=
     (hηredgen.mem_open_set_iff U.is_open').2 (by simpa using hUdense.nonempty)
   -- The generic point of `U`, and the locus of the restriction over `U`.
-  set ηU : (U : Scheme.{u}) := ⟨ηred, hηredU⟩ with hηUdef
-  have hηUgen : IsGenericPoint ηU (Set.univ : Set (U : Scheme.{u})) :=
+  set ηU : (U : AlgebraicGeometry.Scheme.{u}) := ⟨ηred, hηredU⟩ with hηUdef
+  have hηUgen : IsGenericPoint ηU (Set.univ : Set (U : AlgebraicGeometry.Scheme.{u})) :=
     isGenericPoint_of_mem_opens hηredgen U ηU rfl
-  have hUirr : IrreducibleSpace (U : Scheme.{u}) :=
+  have hUirr : IrreducibleSpace (U : AlgebraicGeometry.Scheme.{u}) :=
     { toPreirreducibleSpace := ⟨by
         rw [← hηUgen]
         exact (isIrreducible_singleton.closure).isPreirreducible⟩
       toNonempty := ⟨ηU⟩ }
   have hEU := geometricallyReduced_fiber_set_morphismRestrict fred U
-  have hηUE : GeometricallyReduced ((fred ∣_ U).fiberToSpecResidueField ηU) := by
-    change ηU ∈ {z : (U : Scheme.{u}) |
-      GeometricallyReduced ((fred ∣_ U).fiberToSpecResidueField z)}
+  have hηUE : AlgebraicGeometry.GeometricallyReduced ((fred ∣_ U).fiberToSpecResidueField ηU) := by
+    change ηU ∈ {z : (U : AlgebraicGeometry.Scheme.{u}) |
+      AlgebraicGeometry.GeometricallyReduced ((fred ∣_ U).fiberToSpecResidueField z)}
     rw [hEU]
     change U.ι ηU ∈ {y : Y.nilradical.subscheme |
-      GeometricallyReduced (fred.fiberToSpecResidueField y)}
+      AlgebraicGeometry.GeometricallyReduced (fred.fiberToSpecResidueField y)}
     rw [hEred]
     change r (U.ι ηU) ∈ E
     rw [show U.ι ηU = ηred from rfl, hrη]
-    exact ‹GeometricallyReduced (f.fiberToSpecResidueField η)›
+    exact ‹AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField η)›
   -- The finite presentation case over `U`.
   obtain ⟨V', hηV', hV'E⟩ :=
     exists_opens_mem_subset_setOf_geometricallyReduced_fiber_of_finitePresentation
       (fred ∣_ U) hUfp ηU hηUgen hηUE
   -- Transport the open subset of `U` back to `Y` along `U.ι` and the homeomorphism `r`.
-  refine ⟨⟨r '' (U.ι '' (V' : Set (U : Scheme.{u}))),
+  refine ⟨⟨r '' (U.ι '' (V' : Set (U : AlgebraicGeometry.Scheme.{u}))),
     hrhomeo.isOpenMap _ (U.ι.isOpenEmbedding.isOpenMap _ V'.is_open')⟩, ⟨⟨η, ?_⟩⟩,
     geometricallyReduced_morphismRestrict_of_subset_setOf f _ ?_⟩
   · exact ⟨U.ι ηU, ⟨ηU, hηV', rfl⟩, by rw [show U.ι ηU = ηred from rfl, hrη]⟩
   · rintro - ⟨-, ⟨z, hz, rfl⟩, rfl⟩
     have hz' : z ∈ U.ι ⁻¹' {y : Y.nilradical.subscheme |
-        GeometricallyReduced (fred.fiberToSpecResidueField y)} := by
+        AlgebraicGeometry.GeometricallyReduced (fred.fiberToSpecResidueField y)} := by
       rw [← hEU]; exact hV'E hz
     rwa [hEred] at hz'
 
@@ -790,15 +792,16 @@ presentation and has a locally Noetherian, hence quasi-separated, source, so it 
 presentation and
 `AlgebraicGeometry.exists_opens_nonempty_geometricallyReduced_morphismRestrict` applies. -/
 theorem exists_opens_nonempty_geometricallyReduced_morphismRestrict_of_locallyOfFiniteType
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y] [IsLocallyNoetherian Y]
-    [LocallyOfFiniteType f] [QuasiCompact f] (η : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (η : Y)
     (hη : IsGenericPoint η (Set.univ : Set Y))
-    [GeometricallyReduced (f.fiberToSpecResidueField η)] :
-    ∃ V : Y.Opens, Nonempty V ∧ GeometricallyReduced (f ∣_ V) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+    [AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField η)] :
+    ∃ V : Y.Opens, Nonempty V ∧ AlgebraicGeometry.GeometricallyReduced (f ∣_ V) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   exact exists_opens_nonempty_geometricallyReduced_morphismRestrict f
     ⟨inferInstance, inferInstance, inferInstance⟩ η hη
 
 end GenericFibre
 
 end AlgebraicGeometry
+end Stacks

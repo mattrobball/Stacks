@@ -206,7 +206,7 @@ theorem tensorBridge_hom_eq :
   refine Stacks.Cohomology.DerivedPullbackTensor.natTrans_ext_of_kFlat Z _ _ fun K L hK hL => ?_
   rw [tensorBridge_hom_app_of_kFlat Z K L hK hL, tensorBridgeModel_eq]
   let := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal Z.sheaf
-  have h₁ : (reseatIso (Stacks.SheafOfModules.DerivedMonoidal.monoidalTensorCanonicalIso Z.sheaf)
+  have h₁ : (CategoryTheory.MonoidalCategory.reseatIso (Stacks.SheafOfModules.DerivedMonoidal.monoidalTensorCanonicalIso Z.sheaf)
         (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom ≫
       ((pullbackTensorProduct Z).comparison K L hK hL).hom =
       (CochainComplex.KFlatMonoidal.derivedTensorIso
@@ -265,19 +265,19 @@ private theorem uncurry_reseat_associator {C : Type*} [Category C] [MonoidalCate
     (Functor.uncurry.map (e₁.inv ≫ e₂.hom)).app ((Functor.uncurry.obj T₁).obj (X, Y), Z) ≫
         (Functor.uncurry.obj T₂).map
           ((Functor.uncurry.map (e₁.inv ≫ e₂.hom)).app (X, Y) ×ₘ 𝟙 Z) ≫
-          (@MonoidalCategoryStruct.associator C _ (reseat e₂ ε₂).toMonoidalCategoryStruct
+          (@MonoidalCategoryStruct.associator C _ (CategoryTheory.MonoidalCategory.reseat e₂ ε₂).toMonoidalCategoryStruct
             X Y Z).hom =
-      (@MonoidalCategoryStruct.associator C _ (reseat e₁ ε₁).toMonoidalCategoryStruct
+      (@MonoidalCategoryStruct.associator C _ (CategoryTheory.MonoidalCategory.reseat e₁ ε₁).toMonoidalCategoryStruct
           X Y Z).hom ≫
         (Functor.uncurry.map (e₁.inv ≫ e₂.hom)).app (X, (Functor.uncurry.obj T₁).obj (Y, Z)) ≫
           (Functor.uncurry.obj T₂).map
             (𝟙 X ×ₘ (Functor.uncurry.map (e₁.inv ≫ e₂.hom)).app (Y, Z)) :=
   uncurry_associator e₁ e₂
     (fun X Y Z => (@MonoidalCategoryStruct.associator C _
-      (reseat e₁ ε₁).toMonoidalCategoryStruct X Y Z).hom)
+      (CategoryTheory.MonoidalCategory.reseat e₁ ε₁).toMonoidalCategoryStruct X Y Z).hom)
     (fun X Y Z => (@MonoidalCategoryStruct.associator C _
-      (reseat e₂ ε₂).toMonoidalCategoryStruct X Y Z).hom) X Y Z
-    (reseatComparison_associator e₁ e₂ ε₁ ε₂ X Y Z)
+      (CategoryTheory.MonoidalCategory.reseat e₂ ε₂).toMonoidalCategoryStruct X Y Z).hom) X Y Z
+    (CategoryTheory.MonoidalCategory.reseatComparison_associator e₁ e₂ ε₁ ε₂ X Y Z)
 
 /-- `uncurry_reseat_associator` for a transformation `β` and families `a₁`, `a₂` given as equal
 to the uncurried comparison of the two re-seatings and to their associativity constraints. -/
@@ -289,10 +289,10 @@ private theorem associator_of_reseat {C : Type*} [Category C] [MonoidalCategory 
     (a₁ : ∀ X Y Z : C, (T₁.obj ((T₁.obj X).obj Y)).obj Z ⟶ (T₁.obj X).obj ((T₁.obj Y).obj Z))
     (a₂ : ∀ X Y Z : C, (T₂.obj ((T₂.obj X).obj Y)).obj Z ⟶ (T₂.obj X).obj ((T₂.obj Y).obj Z))
     (ha₁ : ∀ X Y Z : C, a₁ X Y Z =
-      (@MonoidalCategoryStruct.associator C _ (reseat e₁ ε₁).toMonoidalCategoryStruct
+      (@MonoidalCategoryStruct.associator C _ (CategoryTheory.MonoidalCategory.reseat e₁ ε₁).toMonoidalCategoryStruct
         X Y Z).hom)
     (ha₂ : ∀ X Y Z : C, a₂ X Y Z =
-      (@MonoidalCategoryStruct.associator C _ (reseat e₂ ε₂).toMonoidalCategoryStruct
+      (@MonoidalCategoryStruct.associator C _ (CategoryTheory.MonoidalCategory.reseat e₂ ε₂).toMonoidalCategoryStruct
         X Y Z).hom)
     (X Y Z : C) :
     β.app ((Functor.uncurry.obj T₁).obj (X, Y), Z) ≫
@@ -312,7 +312,7 @@ private theorem derivedAssociatorHom_eq_reseat
     Stacks.SheafOfModules.derivedAssociatorHom Z.sheaf A B C =
       (@MonoidalCategoryStruct.associator
         (Stacks.SheafOfModules.DerivedMonoidal.DerivedModules Z.sheaf) _
-        (@reseat _ _ (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal Z.sheaf) _ _
+        (@CategoryTheory.MonoidalCategory.reseat _ _ (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal Z.sheaf) _ _
           (Stacks.SheafOfModules.derivedTensorMonoidalIso Z.sheaf)
           (Stacks.SheafOfModules.DerivedMonoidal.canonicalUnitIso Z.sheaf)).toMonoidalCategoryStruct
         A B C).hom :=
@@ -325,7 +325,7 @@ private theorem canonicalAssociatorHom_eq_reseat
     Stacks.SheafOfModules.DerivedMonoidal.canonicalAssociatorHom Z.sheaf A B C =
       (@MonoidalCategoryStruct.associator
         (Stacks.SheafOfModules.DerivedMonoidal.DerivedModules Z.sheaf) _
-        (@reseat _ _ (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal Z.sheaf) _ _
+        (@CategoryTheory.MonoidalCategory.reseat _ _ (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal Z.sheaf) _ _
           (Stacks.SheafOfModules.DerivedMonoidal.monoidalTensorCanonicalIso Z.sheaf)
           (Stacks.SheafOfModules.DerivedMonoidal.canonicalUnitIso Z.sheaf)).toMonoidalCategoryStruct
         A B C).hom :=

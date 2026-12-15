@@ -82,12 +82,13 @@ only consumer so far.
 * [Stacks Project, Tag 093J](https://stacks.math.columbia.edu/tag/093J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
-  SheafOfModules.hasSheafify_commRingCat
+  AlgebraicGeometry.SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
   AlgebraicGeometry.ProEtale.wEqualsLocallyBijective_proetale_addCommGrpCat_succ
 
@@ -268,3 +269,4 @@ theorem isZero_of_isDerivedComplete_constantCoefficients (X : Scheme.{u}) (Λ : 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

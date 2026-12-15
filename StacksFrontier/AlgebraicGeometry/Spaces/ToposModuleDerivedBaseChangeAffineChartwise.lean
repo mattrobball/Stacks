@@ -110,6 +110,7 @@ untouched.
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.additive_toposModulePushforward
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -119,11 +120,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] enoughInjectives_modules
 
@@ -140,7 +142,7 @@ attribute [local instance] chartwiseLocalityAdditiveModulePullback
 
 section Detection
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A family of étale charts with enough objects detects isomorphisms of `𝒪_Y`-modules.**  Let
 `P` be a property of the étale scheme charts of `Y` such that every chart is covered by charts
@@ -153,7 +155,7 @@ with the affine charts replaced by `P`; the proof is the same one, since
 property of objects of the site. -/
 theorem isIso_of_forall_isIso_etaleModulePullback_chartToSpace_of_hasEnoughObjects
     (Y : AlgebraicSpaces B S hS) {P : ObjectProperty (SmallEtale B S hS Y.obj)}
-    (hP : (SmallEtale.topology B S hS Y.obj).HasEnoughObjects P)
+    (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects (SmallEtale.topology B S hS Y.obj) P))
     {M N : Modules.{u, u} B S hS Y.obj Y.property} (φ : M ⟶ N)
     (hφ : ∀ V : SmallEtale B S hS Y.obj, P V →
       IsIso ((etaleModulePullback B S hS (chartToSpace B S hS Y V)
@@ -181,7 +183,7 @@ cohomology map of `φ` is invertible after inverse image along every chart with 
 degree-zero statement above concludes. -/
 theorem isIso_of_forall_isIso_rightDerivedFunctorPlus_chartToSpace_of_hasEnoughObjects
     (Y : AlgebraicSpaces B S hS) {P : ObjectProperty (SmallEtale B S hS Y.obj)}
-    (hP : (SmallEtale.topology B S hS Y.obj).HasEnoughObjects P)
+    (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects (SmallEtale.topology B S hS Y.obj) P))
     {K L : DerivedCategory.Plus (Modules.{u, u} B S hS Y.obj Y.property)} (φ : K ⟶ L)
     (h : ∀ V : SmallEtale B S hS Y.obj, P V →
       IsIso ((modulePullback B S hS (chartToSpace B S hS Y V)).rightDerivedFunctorPlus.map φ)) :
@@ -219,7 +221,7 @@ end Detection
 
 section Chartwise
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' Y Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
     (g' : X' ⟶ X)
     [PreservesFiniteLimits (modulePullback B S hS g)]
@@ -236,7 +238,7 @@ conclusion. -/
 theorem isIso_toposModuleDerivedBaseChangeMap_app_of_forall_chart_of_hasEnoughObjects
     (comm : g' ≫ f = f' ≫ g)
     {P : ObjectProperty (SmallEtale B S hS Y'.obj)}
-    (hP : (SmallEtale.topology B S hS Y'.obj).HasEnoughObjects P)
+    (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects (SmallEtale.topology B S hS Y'.obj) P))
     (M : DerivedCategory.Plus (Modules.{u, u} B S hS X.obj X.property))
     (hchart : ∀ V : SmallEtale B S hS Y'.obj, P V →
       ∃ (X'' : AlgebraicSpaces B S hS) (f'' : X'' ⟶ chartSpace B S hS Y' V) (g'' : X'' ⟶ X')
@@ -293,7 +295,7 @@ end Chartwise
 
 section Paste
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' X'' Y Y' Y'' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (f' : X' ⟶ Y')
     (f'' : X'' ⟶ Y'') (g : Y' ⟶ Y) (g' : X' ⟶ X) (h : Y'' ⟶ Y') (g'' : X'' ⟶ X')
     [PreservesFiniteLimits (modulePullback B S hS g)]
@@ -343,3 +345,4 @@ end Paste
 end AlgebraicGeometry.Space
 
 end
+end Stacks

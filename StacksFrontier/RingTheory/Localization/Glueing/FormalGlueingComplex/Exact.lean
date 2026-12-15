@@ -28,15 +28,16 @@ initial term — as soon as `R → S` is flat and induces an isomorphism `R / I 
 
 /-! ### Exactness of the module glueing complex -/
 
+namespace Stacks
 section
 
 namespace FormalGlueing
 
-open TensorProduct FormalGlueing Cech
+open TensorProduct FormalGlueing Cech _root_.Stacks.Root.Cech
 
 universe u v w w'
 
-open _root_.IPowerTorsion (unitMap)
+open _root_.Stacks.IPowerTorsion (unitMap)
 
 private lemma unitMap_bijective_of_torsion
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
@@ -459,3 +460,4 @@ end FormalGlueing
 
 
 end
+end Stacks

@@ -32,20 +32,23 @@ The subalgebra is not assumed finitely generated: flatness needs only that `A` i
 * [Stacks Project, Tag 09MT](https://stacks.math.columbia.edu/tag/09MT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.FieldExtensionDescent
+open scoped _root_.AlgebraicGeometry
 
 /-- For a subalgebra `A` of a field `K` over a field `k`, the morphism of spectra
 `Spec K ⟶ Spec A` is flat: `A` is a domain inside the field `K`, so `K` is flat over `A`. -/
 theorem flat_specMap_subalgebra {k : Type u} (K : Type u) [Field k] [Field K] [Algebra k K]
     (A : Subalgebra k K) :
-    Flat (Spec.map (CommRingCat.ofHom (algebraMap A K))) := by
-  rw [Flat.SpecMap_iff]
+    AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))) := by
+  rw [AlgebraicGeometry.Flat.SpecMap_iff]
   exact RingHom.flat_algebraMap_iff.mpr (Module.Flat.of_subalgebra_of_field K A)
 
 end AlgebraicGeometry.FieldExtensionDescent
 
 end
+end Stacks

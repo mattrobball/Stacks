@@ -48,9 +48,9 @@ mention it in positions that do not themselves determine it.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
-attribute [local instance] AlgebraicGeometry.RingedSpace.overToRestricted_additive
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSpace.overToRestricted_additive
 
 namespace Stacks.Cohomology
 
@@ -99,9 +99,9 @@ private lemma comp_eq_of_lift_fraction {D : Type*} [Category D] {dE dF dG qE qF 
 /-- If `γ` lifts through `f` up to homotopy over an open `U`, then the restriction to `U` of the
 left fraction `Q(γ) ∘ Q(f)⁻¹` is represented by a morphism of complexes. -/
 private lemma exists_restricted_complex_map (U : Opens X.carrier)
-    (hadd : (RingedSpace.restrictModules.{u, u} X U).Additive)
-    (hlim : PreservesFiniteLimits (RingedSpace.restrictModules.{u, u} X U))
-    (hcolim : PreservesFiniteColimits (RingedSpace.restrictModules.{u, u} X U))
+    (hadd : (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).Additive)
+    (hlim : PreservesFiniteLimits (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U))
+    (hcolim : PreservesFiniteColimits (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U))
     {G : CochainComplex (OXMod.{u, u} X) ℤ} (γ : E ⟶ G) (f : F ⟶ G)
     [IsIso (DerivedCategory.Q.map f)] [QuasiIso f]
     (α : DerivedCategory.Q.obj E ⟶ DerivedCategory.Q.obj F)
@@ -118,26 +118,26 @@ private lemma exists_restricted_complex_map (U : Opens X.carrier)
     letI := hadd
     letI := hlim
     letI := hcolim
-    ∃ βR : ((RingedSpace.restrictModules.{u, u} X U).mapHomologicalComplex
+    ∃ βR : ((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj E ⟶
-        ((RingedSpace.restrictModules.{u, u} X U).mapHomologicalComplex
+        ((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj F,
-      (RingedSpace.restrictModules.{u, u} X U).mapDerivedCategory.map α ≫
-          (RingedSpace.restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app F =
-        (RingedSpace.restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app E ≫
+      (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategory.map α ≫
+          (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app F =
+        (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app E ≫
           DerivedCategory.Q.map βR := by
   let := hadd
   let := hlim
   let := hcolim
-  let R := RingedSpace.restrictModules.{u, u} X U
-  let T := RingedSpace.overToRestricted X U
+  let R := AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U
+  let T := AlgebraicGeometry.RingedSpace.overToRestricted X U
   let O := SheafOfModules.overFunctor (structureSheafOfRings X) U
   let OHC := O.mapHomologicalComplex (ComplexShape.up ℤ)
   let THC := T.mapHomologicalComplex (ComplexShape.up ℤ)
   let RHC := R.mapHomologicalComplex (ComplexShape.up ℤ)
   let QU := DerivedCategory.Q (C := OXMod.{u, u} (X.restrict U.isOpenEmbedding))
   let eHC := Functor.mapHomologicalComplexCompIso
-    (RingedSpace.restrictModulesIsoOverComp X U) (ComplexShape.up ℤ)
+    (AlgebraicGeometry.RingedSpace.restrictModulesIsoOverComp X U) (ComplexShape.up ℤ)
   let : R.PreservesHomology := Functor.preservesHomologyOfExact R
   have hfRiso : IsIso (QU.map (RHC.map f)) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso
@@ -216,27 +216,27 @@ complexes. -/
 theorem exists_local_complex_map (hE : IsStrictlyPerfect E)
     (α : DerivedCategory.Q.obj E ⟶ DerivedCategory.Q.obj F) :
     ∀ x : X.carrier, ∃ U : Opens X.carrier, x ∈ U ∧
-      ∃ (hadd : (RingedSpace.restrictModules.{u, u} X U).Additive)
-        (hlim : PreservesFiniteLimits (RingedSpace.restrictModules.{u, u} X U))
-        (hcolim : PreservesFiniteColimits (RingedSpace.restrictModules.{u, u} X U)),
+      ∃ (hadd : (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).Additive)
+        (hlim : PreservesFiniteLimits (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U))
+        (hcolim : PreservesFiniteColimits (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U)),
         letI := hadd
         letI := hlim
         letI := hcolim
-        ∃ β : ((RingedSpace.restrictModules.{u, u} X U).mapHomologicalComplex
+        ∃ β : ((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj E ⟶
-            ((RingedSpace.restrictModules.{u, u} X U).mapHomologicalComplex
+            ((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj F,
-          (RingedSpace.restrictModules.{u, u} X U).mapDerivedCategory.map α ≫
-              (RingedSpace.restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app F =
-          (RingedSpace.restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app E ≫
+          (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategory.map α ≫
+              (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app F =
+          (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app E ≫
               DerivedCategory.Q.map β := by
   intro x
   obtain ⟨_, γ, f, hf, hfq, hα, U, hx, β, hhom⟩ := exists_local_lift_of_left_fac hE α x
-  let hadd : (RingedSpace.restrictModules.{u, u} X U).Additive := inferInstance
-  let hlim : PreservesFiniteLimits (RingedSpace.restrictModules.{u, u} X U) :=
-    RingedSpace.restrictModules_preservesFiniteLimits X U
-  let hcolim : PreservesFiniteColimits (RingedSpace.restrictModules.{u, u} X U) :=
-    RingedSpace.restrictModules_preservesFiniteColimits X U
+  let hadd : (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).Additive := inferInstance
+  let hlim : PreservesFiniteLimits (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U) :=
+    AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteLimits X U
+  let hcolim : PreservesFiniteColimits (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U) :=
+    AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteColimits X U
   exact ⟨U, hx, hadd, hlim, hcolim,
     exists_restricted_complex_map U hadd hlim hcolim γ f α hα β hhom⟩
 

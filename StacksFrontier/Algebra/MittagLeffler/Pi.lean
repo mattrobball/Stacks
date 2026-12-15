@@ -4,6 +4,7 @@ public import StacksFrontier.Algebra.MittagLeffler.Flat
 public import StacksFrontier.RingTheory.Coherent.Basic
 public import StacksFrontier.RingTheory.Coherent.Flat
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -105,14 +106,15 @@ Mittag-Leffler by Example 059I.
 -/
 
 namespace TensorProduct
+open scoped _root_.TensorProduct
 
 /-- The comparison map `G ⊗[R] (A → R) → (A → G)` is bijective for a finitely presented module
 `G`: this is item (1) ⇒ item (4) of Stacks 059K. -/
 private lemma bijective_piScalarRightHom (R : Type u) [CommRing R] [Small.{v} R] (G : Type v)
     [AddCommGroup G] [Module R G] [Module.FinitePresentation R G] (A : Type v) :
-    Function.Bijective (piScalarRightHom R R G A) := by
+    Function.Bijective (TensorProduct.piScalarRightHom R R G A) := by
   have h : Module.FinitePresentation R G ↔
-      ∀ B : Type v, Function.Bijective (piScalarRightHom R R G B) :=
+      ∀ B : Type v, Function.Bijective (TensorProduct.piScalarRightHom R R G B) :=
     (Module.FinitePresentation.tfae_piRightHom_bijective R G).out 1 4
   exact h.mp ‹_› A
 
@@ -120,7 +122,7 @@ end TensorProduct
 
 section MittagLeffler
 
-open TensorProduct LinearMap
+open TensorProduct _root_.TensorProduct _root_.LinearMap
 
 /-- The Mittag-Leffler half of Stacks 05D0. Let `R` be Noetherian, let `F` be a finite `R`-module
 and let `x ∈ F ⊗[R] (A → R)`. Then the submodule of `F` spanned by the coordinates of `x` under
@@ -175,3 +177,4 @@ theorem Module.flat_and_mittagLeffler_pi (R : Type u) [CommRing R] [IsNoetherian
 end MittagLeffler
 
 end
+end Stacks

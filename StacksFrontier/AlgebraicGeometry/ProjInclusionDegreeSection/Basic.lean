@@ -186,15 +186,15 @@ public theorem factor₃_degreeSection (c : (A.grading V) k) :
         (pullbackSection (projInclusionTopSection A U V h hU hV)
           ((Scheme.Modules.pullback
               (projMapData (A.grading V) (A.grading U) (A.res h)).hom).obj
-            (twistingSheaf (A.grading V) (k : ℤ)))
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) (k : ℤ)))
           (pullbackSection (projMapData (A.grading V) (A.grading U) (A.res h)).hom
-            (twistingSheaf (A.grading V) (k : ℤ)) (degreeSection (A.grading V) k c))) =
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) (k : ℤ)) (ProjectiveSpectrum.Proj.degreeSection (A.grading V) k c))) =
       pullbackSection (projInclusionTopSection A U V h hU hV)
         ((Scheme.Modules.pullback (mapDomain (A.grading V) (A.grading U) (A.res h)).ι).obj
-          (twistingSheaf (A.grading U) (k : ℤ)))
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)))
         (pullbackSection (mapDomain (A.grading V) (A.grading U) (A.res h)).ι
-          (twistingSheaf (A.grading U) (k : ℤ))
-          (degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩)) :=
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ))
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩)) :=
   (pullback_map_pullbackSection (projInclusionTopSection A U V h hU hV)
       ((projMapData (A.grading V) (A.grading U) (A.res h)).twistMap (k : ℤ)) _).trans
     (congrArg (pullbackSection (projInclusionTopSection A U V h hU hV) _)
@@ -205,26 +205,26 @@ congruence for the factorisation of the morphism, the pseudofunctoriality isomor
 factorisation, and the functor image of Tag 01MY's twist map. -/
 public theorem head_degreeSection (c : (A.grading V) k) :
     ((Scheme.Modules.pullbackCongr (projInclusionMap_eq_comp A U V h hU hV)).inv.app
-          (twistingSheaf (A.grading V) (k : ℤ)) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) (k : ℤ)) ≫
         (Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
             (projMapData (A.grading V) (A.grading U) (A.res h)).hom).inv.app
-          (twistingSheaf (A.grading V) (k : ℤ)) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) (k : ℤ)) ≫
         (Scheme.Modules.pullback (projInclusionTopSection A U V h hU hV)).map
           ((projMapData (A.grading V) (A.grading U) (A.res h)).twistMap
             (k : ℤ))).val.app (op ⊤)
         (pullbackSection (projInclusionMap A U V h hU hV)
-          (twistingSheaf (A.grading V) (k : ℤ)) (degreeSection (A.grading V) k c)) =
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) (k : ℤ)) (ProjectiveSpectrum.Proj.degreeSection (A.grading V) k c)) =
       pullbackSection (projInclusionTopSection A U V h hU hV)
         ((Scheme.Modules.pullback (mapDomain (A.grading V) (A.grading U) (A.res h)).ι).obj
-          (twistingSheaf (A.grading U) (k : ℤ)))
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)))
         (pullbackSection (mapDomain (A.grading V) (A.grading U) (A.res h)).ι
-          (twistingSheaf (A.grading U) (k : ℤ))
-          (degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩)) := by
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ))
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩)) := by
   refine Eq.trans (pullbackCongr_inv_comp_app (projInclusionMap_eq_comp A U V h hU hV) _ _ _) ?_
   refine Eq.trans (comp_app_of _ _ ⊤
     (pullbackComp_inv_pullbackSection (projInclusionTopSection A U V h hU hV)
       (projMapData (A.grading V) (A.grading U) (A.res h)).hom
-      (twistingSheaf (A.grading V) (k : ℤ)) (degreeSection (A.grading V) k c))) ?_
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) (k : ℤ)) (ProjectiveSpectrum.Proj.degreeSection (A.grading V) k c))) ?_
   exact factor₃_degreeSection A U V h hU hV k c
 
 /-- **The last three factors of Tag 01NO's composite on a homogeneous global section:** the
@@ -235,31 +235,31 @@ attached to the restricted element. -/
 public theorem tail_degreeSection (c : (A.grading V) k) :
     (((Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
           (mapDomain (A.grading V) (A.grading U) (A.res h)).ι).hom.app
-            (twistingSheaf (A.grading U) (k : ℤ))) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ))) ≫
       (Scheme.Modules.pullbackCongr (projInclusionTopSection_ι A U V h hU hV)).hom.app
-        (twistingSheaf (A.grading U) (k : ℤ)) ≫
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)) ≫
       (Scheme.Modules.pullbackId
         (AlgebraicGeometry.Proj (A.grading U))).hom.app
-          (twistingSheaf (A.grading U) (k : ℤ))).val.app (op ⊤)
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ))).val.app (op ⊤)
         (pullbackSection (projInclusionTopSection A U V h hU hV)
           ((Scheme.Modules.pullback (mapDomain (A.grading V) (A.grading U) (A.res h)).ι).obj
-            (twistingSheaf (A.grading U) (k : ℤ)))
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)))
           (pullbackSection (mapDomain (A.grading V) (A.grading U) (A.res h)).ι
-            (twistingSheaf (A.grading U) (k : ℤ))
-            (degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩))) =
-      degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩ := by
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ))
+            (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩))) =
+      ProjectiveSpectrum.Proj.degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩ := by
   refine Eq.trans (comp_app_of _ _ ⊤
     (pullbackComp_hom_pullbackSection (projInclusionTopSection A U V h hU hV)
       (mapDomain (A.grading V) (A.grading U) (A.res h)).ι
-      (twistingSheaf (A.grading U) (k : ℤ))
-      (degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩))) ?_
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ))
+      (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩))) ?_
   refine Eq.trans (comp_app_of _ _ ⊤
     (pullbackCongr_hom_pullbackSection (projInclusionTopSection_ι A U V h hU hV)
-      (twistingSheaf (A.grading U) (k : ℤ))
-      (degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩))) ?_
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ))
+      (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩))) ?_
   exact pullbackId_hom_pullbackSection (AlgebraicGeometry.Proj (A.grading U))
-    (twistingSheaf (A.grading U) (k : ℤ))
-    (degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩)
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ))
+    (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩)
 
 /-- **Tag 01NO's twist comparison carries the pulled-back homogeneous global section to the
 homogeneous global section of the restricted element.**
@@ -273,23 +273,23 @@ The composite is written as the first three factors followed by the last three; 
 docstring for why the split point is not a matter of taste. -/
 public theorem composite_degreeSection (c : (A.grading V) k) :
     (((Scheme.Modules.pullbackCongr (projInclusionMap_eq_comp A U V h hU hV)).inv.app
-            (twistingSheaf (A.grading V) (k : ℤ)) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) (k : ℤ)) ≫
           (Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
               (projMapData (A.grading V) (A.grading U) (A.res h)).hom).inv.app
-            (twistingSheaf (A.grading V) (k : ℤ)) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) (k : ℤ)) ≫
           (Scheme.Modules.pullback (projInclusionTopSection A U V h hU hV)).map
             ((projMapData (A.grading V) (A.grading U) (A.res h)).twistMap (k : ℤ))) ≫
         ((Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
               (mapDomain (A.grading V) (A.grading U) (A.res h)).ι).hom.app
-            (twistingSheaf (A.grading U) (k : ℤ)) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)) ≫
           (Scheme.Modules.pullbackCongr (projInclusionTopSection_ι A U V h hU hV)).hom.app
-            (twistingSheaf (A.grading U) (k : ℤ)) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)) ≫
           (Scheme.Modules.pullbackId
             (AlgebraicGeometry.Proj (A.grading U))).hom.app
-              (twistingSheaf (A.grading U) (k : ℤ)))).val.app (op ⊤)
+              (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)))).val.app (op ⊤)
         (pullbackSection (projInclusionMap A U V h hU hV)
-          (twistingSheaf (A.grading V) (k : ℤ)) (degreeSection (A.grading V) k c)) =
-      degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩ := by
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) (k : ℤ)) (ProjectiveSpectrum.Proj.degreeSection (A.grading V) k c)) =
+      ProjectiveSpectrum.Proj.degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩ := by
   refine Eq.trans (comp_app_of_pullback_comp (projInclusionTopSection A U V h hU hV)
     (mapDomain (A.grading V) (A.grading U) (A.res h)).ι _ _
     (head_degreeSection A U V h hU hV k c)) ?_
@@ -308,8 +308,8 @@ under the section map, so no conversion at these types is requested of the kerne
 public theorem projInclusionTwistMap_degreeSection (c : (A.grading V) k) :
     (ProjInclusionTwist.projInclusionTwistMap A U V h hU hV (k : ℤ)).val.app (op ⊤)
         (pullbackSection (projInclusionMap A U V h hU hV)
-          (twistingSheaf (A.grading V) (k : ℤ)) (degreeSection (A.grading V) k c)) =
-      degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩ := by
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) (k : ℤ)) (ProjectiveSpectrum.Proj.degreeSection (A.grading V) k c)) =
+      ProjectiveSpectrum.Proj.degreeSection (A.grading U) k ⟨A.res h c, (A.res h).map_mem c.property⟩ := by
   rw [ProjInclusionTwist.projInclusionTwistMap_eq_split]
   exact composite_degreeSection A U V h hU hV k c
 

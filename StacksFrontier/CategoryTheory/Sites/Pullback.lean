@@ -44,7 +44,9 @@ definitions carry the tag through the `add_to_stacks` annotations at the end of 
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -59,15 +61,15 @@ This version takes the right adjointness of `u.sheafPushforwardContinuous A J K`
 argument; Mathlib derives that instance from the other hypotheses, and
 `lanCompPresheafToSheafIsoSheafPullback` (Stacks 00WY) is the statement without it. -/
 noncomputable def sheafPullbackSheafificationCompatibility
-    {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (A : Type u₃)
-    [Category.{v₃} A] (J : GrothendieckTopology C) (K : GrothendieckTopology D) (u : C ⥤ D)
-    [u.IsContinuous J K] [HasWeakSheafify J A] [HasWeakSheafify K A]
+    {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] (A : Type u₃)
+    [CategoryTheory.Category.{v₃} A] (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D) (u : C ⥤ D)
+    [u.IsContinuous J K] [CategoryTheory.HasWeakSheafify J A] [CategoryTheory.HasWeakSheafify K A]
     [(u.sheafPushforwardContinuous A J K).IsRightAdjoint]
     [∀ F : Cᵒᵖ ⥤ A, u.op.HasLeftKanExtension F] :
-    u.op.lan ⋙ presheafToSheaf K A ≅ presheafToSheaf J A ⋙ u.sheafPullback A J K :=
-  Adjunction.leftAdjointUniq
-    ((u.op.lanAdjunction A).comp (sheafificationAdjunction K A))
-    ((sheafificationAdjunction J A).comp (u.sheafAdjunctionContinuous A J K))
+    u.op.lan ⋙ CategoryTheory.presheafToSheaf K A ≅ CategoryTheory.presheafToSheaf J A ⋙ u.sheafPullback A J K :=
+  CategoryTheory.Adjunction.leftAdjointUniq
+    ((u.op.lanAdjunction A).comp (CategoryTheory.sheafificationAdjunction K A))
+    ((CategoryTheory.sheafificationAdjunction J A).comp (u.sheafAdjunctionContinuous A J K))
 
 /-- **Stacks 00WY**.
 For a continuous functor `u : C ⥤ D` between sites and a presheaf `G` on `C`,
@@ -78,11 +80,11 @@ the sheaf pullback `u_s = u.sheafPullback`. The right adjointness of `u^s` neede
 not a hypothesis here. -/
 @[stacks 00WY]
 noncomputable def lanCompPresheafToSheafIsoSheafPullback
-    {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (A : Type u₃)
-    [Category.{v₃} A] (J : GrothendieckTopology C) (K : GrothendieckTopology D) (u : C ⥤ D)
-    [u.IsContinuous J K] [HasWeakSheafify J A] [HasWeakSheafify K A]
+    {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] (A : Type u₃)
+    [CategoryTheory.Category.{v₃} A] (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D) (u : C ⥤ D)
+    [u.IsContinuous J K] [CategoryTheory.HasWeakSheafify J A] [CategoryTheory.HasWeakSheafify K A]
     [∀ F : Cᵒᵖ ⥤ A, u.op.HasLeftKanExtension F] :
-    u.op.lan ⋙ presheafToSheaf K A ≅ presheafToSheaf J A ⋙ u.sheafPullback A J K :=
+    u.op.lan ⋙ CategoryTheory.presheafToSheaf K A ≅ CategoryTheory.presheafToSheaf J A ⋙ u.sheafPullback A J K :=
   sheafPullbackSheafificationCompatibility A J K u
 
 end CategoryTheory.Functor
@@ -102,3 +104,4 @@ add_to_stacks 04BF "g_{p!} = u_p, the left Kan extension along `u.op`"
   CategoryTheory.Functor.lan
 add_to_stacks 04BF "g_! F = (g_{p!} F)^#"
   CategoryTheory.Functor.sheafPullbackConstruction.sheafPullback
+end Stacks

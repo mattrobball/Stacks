@@ -44,25 +44,27 @@ with product zero there.
 * [Stacks Project, Tag 0ENT](https://stacks.math.columbia.edu/tag/0ENT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing CochainComplex.DerivedChangeOfRings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing CochainComplex.DerivedChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.CoordinateAxesQuotient
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
 variable (S : Setup.{u})
 
 /-- The origin, as a `k`-point of the coordinate axes. -/
-def originSection : Spec (.of S.k) ⟶ coordinateAxes S :=
-  Spec.map (CommRingCat.ofHom (originRingMap S))
+def originSection : AlgebraicGeometry.Spec (.of S.k) ⟶ coordinateAxes S :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (originRingMap S))
 
 /-- The origin is a section of the structure morphism of the coordinate axes. -/
 theorem originSection_comp_baseMap : originSection S ≫ baseMap S = 𝟙 _ := by
-  rw [originSection, baseMap, ← Spec.map_comp, ← Spec.map_id]
+  rw [originSection, baseMap, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_id]
   congr 1
   ext r
   change originRingMap S (algebraMap S.k (NodalRing S.k) r) = r
@@ -80,23 +82,23 @@ theorem coheight_origin : Order.coheight (origin S) = 1 := by
     IsLocalization.isNoetherianRing (origin S).asIdeal.primeCompl _ inferInstance
   have hdim := Ring.ringKrullDim_eq_one_of_mul_eq_zero (originGerm_xSection_mul_ySection S)
     (maximalIdeal_originStalk S) (originGerm_xSection_ne_zero S) (originGerm_ySection_ne_zero S)
-  rw [ringKrullDim_stalk_eq_coheight] at hdim
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at hdim
   exact_mod_cast hdim
 
-variable (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of S.k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of S.k)) hS) (Type u)]
+variable (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of S.k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS) (Type u)]
 
 /-- The chart `U ⟶ X` is étale. -/
-theorem isEtale_chart : Space.IsEtale B (Spec (.of S.k)) hS (chart S B hS) :=
-  (Space.isEtale_iff_presheaf_of_yoneda B (Spec (.of S.k)) hS _).2 (presheafEtale_chart S B hS)
+theorem isEtale_chart : Space.IsEtale B (AlgebraicGeometry.Spec (.of S.k)) hS (chart S B hS) :=
+  (Space.isEtale_iff_presheaf_of_yoneda B (AlgebraicGeometry.Spec (.of S.k)) hS _).2 (presheafEtale_chart S B hS)
 
 /-- The point `x` of `X` over the origin: the image of the origin of the chart. -/
-def originPoint : Space.points B (Spec (.of S.k)) hS (quotientSpace S B hS).obj :=
-  Space.pointsMap B (Spec (.of S.k)) hS _ (chart S B hS)
-    (Space.presheafPoint B (Spec (.of S.k)) hS (axesChart S B hS) (origin S)
+def originPoint : Space.points B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj :=
+  Space.pointsMap B (AlgebraicGeometry.Spec (.of S.k)) hS _ (chart S B hS)
+    (Space.presheafPoint B (AlgebraicGeometry.Spec (.of S.k)) hS (axesChart S B hS) (origin S)
       (B.residueField_spec_contains (axesChart S B hS).left.property (origin S)))
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of S.k)) hS) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS) (Type u)] in
 /-- The residue field of the coordinate axes at the origin is the ground field. -/
 theorem mono_fromSpecResidueField_origin :
     Mono ((axesChart S B hS).left.obj.fromSpecResidueField (origin S) ≫
@@ -107,37 +109,37 @@ theorem mono_fromSpecResidueField_origin :
 
 /-- The chart `U ⟶ X` is an elementary étale neighbourhood of any point `ξ` that the origin maps
 to, the origin being a rational point. -/
-def originNeighborhood (ξ : Space.points B (Spec (.of S.k)) hS (quotientSpace S B hS).obj)
+def originNeighborhood (ξ : Space.points B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj)
     (hξ : originPoint S B hS = ξ) :
-    Space.ElementaryEtaleNeighborhood B (Spec (.of S.k)) hS (quotientSpace S B hS).obj
+    Space.ElementaryEtaleNeighborhood B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj
       (isAlgebraicSpace_quotientSpace S B hS) ξ :=
-  Space.elementaryEtaleNeighborhoodOfMonoStructure B (Spec (.of S.k)) hS (axesChart S B hS)
+  Space.elementaryEtaleNeighborhoodOfMonoStructure B (AlgebraicGeometry.Spec (.of S.k)) hS (axesChart S B hS)
     (isAlgebraicSpace_quotientSpace S B hS) (chart S B hS) (isEtale_chart S B hS) (origin S)
     (mono_fromSpecResidueField_origin S B hS) ξ hξ
 
 /-- The point over the origin is the generic point of a prime divisor: the origin of the chart
 has coheight one. -/
-theorem exists_primeDivisor_genericPoint_eq_originPoint (hZ : B.Contains (⊤_ Scheme.{u})) :
-    ∃ Z : Space.PrimeDivisor B (Spec (.of S.k)) hS (quotientSpace S B hS).obj,
-      Z.genericPoint B (Spec (.of S.k)) hS _ = originPoint S B hS := by
-  have h := Space.chartPoint_pointsToScheme B (Spec (.of S.k)) hS (axesChart S B hS)
-    (chart S B hS) (Space.presheafPoint B (Spec (.of S.k)) hS (axesChart S B hS) (origin S)
+theorem exists_primeDivisor_genericPoint_eq_originPoint (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    ∃ Z : Space.PrimeDivisor B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj,
+      Z.genericPoint B (AlgebraicGeometry.Spec (.of S.k)) hS _ = originPoint S B hS := by
+  have h := Space.chartPoint_pointsToScheme B (AlgebraicGeometry.Spec (.of S.k)) hS (axesChart S B hS)
+    (chart S B hS) (Space.presheafPoint B (AlgebraicGeometry.Spec (.of S.k)) hS (axesChart S B hS) (origin S)
       (B.residueField_spec_contains (axesChart S B hS).left.property (origin S)))
   refine Space.exists_primeDivisor_genericPoint_eq_of_coheight_chartPoint_eq_one B
-    (Spec (.of S.k)) hS (isAlgebraicSpace_quotientSpace S B hS)
+    (AlgebraicGeometry.Spec (.of S.k)) hS (isAlgebraicSpace_quotientSpace S B hS)
     (isIntegralSpace_quotientSpace S B hS hZ).isDecentSpace (axesChart S B hS) (chart S B hS)
     (presheafEtale_chart S B hS) _ _ h ?_
-  exact (Space.pointsToScheme_presheafPoint B (Spec (.of S.k)) hS (axesChart S B hS) (origin S)
+  exact (Space.pointsToScheme_presheafPoint B (AlgebraicGeometry.Spec (.of S.k)) hS (axesChart S B hS) (origin S)
     _).symm ▸ coheight_origin S
 
 /-- The prime divisor of `X` over the origin. -/
-def originDivisor (hZ : B.Contains (⊤_ Scheme.{u})) :
-    Space.PrimeDivisor B (Spec (.of S.k)) hS (quotientSpace S B hS).obj :=
+def originDivisor (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    Space.PrimeDivisor B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj :=
   (exists_primeDivisor_genericPoint_eq_originPoint S B hS hZ).choose
 
 /-- The generic point of `originDivisor` is the point `originPoint` over the origin. -/
-theorem genericPoint_originDivisor (hZ : B.Contains (⊤_ Scheme.{u})) :
-    (originDivisor S B hS hZ).genericPoint B (Spec (.of S.k)) hS _ = originPoint S B hS :=
+theorem genericPoint_originDivisor (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    (originDivisor S B hS hZ).genericPoint B (AlgebraicGeometry.Spec (.of S.k)) hS _ = originPoint S B hS :=
   (exists_primeDivisor_genericPoint_eq_originPoint S B hS hZ).choose_spec
 
 /-- The chart followed by the sum map is the sum of the coordinates. -/
@@ -153,33 +155,33 @@ theorem yonedaEquiv_chart_comp_sumMap :
 theorem coordinateSumMap_appTop_coordinate :
     (coordinateSumMap S).left.appTop (AffineLineInvolution.coordinate S.k) =
       xSection S + ySection S :=
-  AffineSpace.homOfVector_appTop_coord _ _ _
+  AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord _ _ _
 
 /-- **The divisor of `t` at the node.** The pullback of the coordinate `t` of the affine line
 vanishes to order two along the prime divisor over the origin: on the chart `U` it is `x + y`,
 and the order of vanishing of `x + y` at the origin of the coordinate axes is `2`. -/
 theorem ordRationalFunction_coordinatePullbackUnit_originDivisor
-    (hZ : B.Contains (⊤_ Scheme.{u})) :
-    Space.ordRationalFunction B (Spec (.of S.k)) hS (isAlgebraicSpace_quotientSpace S B hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    Space.ordRationalFunction B (AlgebraicGeometry.Spec (.of S.k)) hS (isAlgebraicSpace_quotientSpace S B hS)
         (isIntegralSpace_quotientSpace S B hS hZ)
         (hasEtaleLocalProperty_isLocallyNoetherian S B hS)
         (Space.coordinatePullbackUnit (sumMap S B hS) (isAlgebraicSpace_quotientSpace S B hS)
           (isIntegralSpace_quotientSpace S B hS hZ)
           (isIso_sumMap_pullback_puncturedAffineLine B S hS))
         (originDivisor S B hS hZ) = 2 := by
-  have : IsAffine (axesChart S B hS).left.obj := inferInstanceAs (IsAffine (Spec _))
-  have : IsReduced (axesChart S B hS).left.obj := isReduced_axesChart S B hS
-  have : IsLocallyNoetherian (axesChart S B hS).left.obj := isLocallyNoetherian_axesChart S B hS
+  have : AlgebraicGeometry.IsAffine (axesChart S B hS).left.obj := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
+  have : AlgebraicGeometry.IsReduced (axesChart S B hS).left.obj := isReduced_axesChart S B hS
+  have : AlgebraicGeometry.IsLocallyNoetherian (axesChart S B hS).left.obj := isLocallyNoetherian_axesChart S B hS
   let U := originNeighborhood S B hS _ (genericPoint_originDivisor S B hS hZ).symm
-  have : IsAffine U.scheme.left.obj := inferInstanceAs (IsAffine (Spec _))
-  have : IsReduced U.scheme.left.obj := isReduced_axesChart S B hS
-  have : IsLocallyNoetherian U.scheme.left.obj := isLocallyNoetherian_axesChart S B hS
-  have ha : Space.rationalFunctionsToTotalFractionRing B (Spec (.of S.k)) hS
+  have : AlgebraicGeometry.IsAffine U.scheme.left.obj := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
+  have : AlgebraicGeometry.IsReduced U.scheme.left.obj := isReduced_axesChart S B hS
+  have : AlgebraicGeometry.IsLocallyNoetherian U.scheme.left.obj := isLocallyNoetherian_axesChart S B hS
+  have ha : Space.rationalFunctionsToTotalFractionRing B (AlgebraicGeometry.Spec (.of S.k)) hS
       (isAlgebraicSpace_quotientSpace S B hS) U.scheme U.toSpace U.etale_toSpace
       ((Space.coordinatePullbackUnit (sumMap S B hS) (isAlgebraicSpace_quotientSpace S B hS)
           (isIntegralSpace_quotientSpace S B hS hZ)
           (isIso_sumMap_pullback_puncturedAffineLine B S hS) :
-        Space.rationalFunctions B (Spec (.of S.k)) hS (isAlgebraicSpace_quotientSpace S B hS))) =
+        Space.rationalFunctions B (AlgebraicGeometry.Spec (.of S.k)) hS (isAlgebraicSpace_quotientSpace S B hS))) =
       algebraMap Γ(U.scheme.left.obj, ⊤) (FractionRing Γ(U.scheme.left.obj, ⊤))
         (xSection S + ySection S) := by
     have h1 := Space.rationalFunctionsToTotalFractionRing_linePullbackFunction (sumMap S B hS)
@@ -188,17 +190,17 @@ theorem ordRationalFunction_coordinatePullbackUnit_originDivisor
     rw [yonedaEquiv_chart_comp_sumMap] at h1
     exact h1.trans (congrArg _ (coordinateSumMap_appTop_coordinate S))
   rw [(originDivisor S B hS hZ).ordRationalFunction_eq_ord_germ
-    B (Spec (.of S.k)) hS _ _ _ U _ _ ha]
+    B (AlgebraicGeometry.Spec (.of S.k)) hS _ _ _ U _ _ ha]
   exact (congrArg (fun n : ℕ∞ => ((n.toNat : ℕ) : ℤ)) (ord_originGerm_sum S)).trans rfl
 
 /-! ### The henselian local ring at the node -/
 
 /-- **The henselian local ring of `X` at `x` is the henselization of `𝒪_{U, 0_U}`.** -/
-theorem isHenselization_henselianLocalRing_originPoint (hZ : B.Contains (⊤_ Scheme.{u})) :
-    letI := Space.henselianLocalRing_isLocalRing B (Spec (.of S.k)) hS (quotientSpace S B hS).obj
+theorem isHenselization_henselianLocalRing_originPoint (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    letI := Space.henselianLocalRing_isLocalRing B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj
       (isAlgebraicSpace_quotientSpace S B hS) (originPoint S B hS)
       (isIntegralSpace_quotientSpace S B hS hZ).isDecentSpace
-    letI := Space.stalkAlgebra B (Spec (.of S.k)) hS (quotientSpace S B hS).obj
+    letI := Space.stalkAlgebra B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj
       (isAlgebraicSpace_quotientSpace S B hS) (originPoint S B hS)
       (isIntegralSpace_quotientSpace S B hS hZ).isDecentSpace (originNeighborhood S B hS _ rfl)
     IsLocalRing.IsHenselization
@@ -206,24 +208,24 @@ theorem isHenselization_henselianLocalRing_originPoint (hZ : B.Contains (⊤_ Sc
         (originNeighborhood S B hS _ rfl).point)
       (ResidueField ((originNeighborhood S B hS _ rfl).scheme.left.obj.presheaf.stalk
         (originNeighborhood S B hS _ rfl).point))
-      (Space.henselianLocalRing B (Spec (.of S.k)) hS (quotientSpace S B hS).obj
+      (Space.henselianLocalRing B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj
         (isAlgebraicSpace_quotientSpace S B hS) (originPoint S B hS)
         (isIntegralSpace_quotientSpace S B hS hZ).isDecentSpace : Type (u + 1)) :=
-  Space.henselianLocalRing_isHenselization B (Spec (.of S.k)) hS (quotientSpace S B hS).obj
+  Space.henselianLocalRing_isHenselization B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj
     (isAlgebraicSpace_quotientSpace S B hS) (originPoint S B hS)
     (isIntegralSpace_quotientSpace S B hS hZ).isDecentSpace (originNeighborhood S B hS _ rfl)
 
 /-- **The henselian local ring of `X` at `x` is not a domain.** It contains the local ring
 `𝒪_{U, 0_U}`, the henselization being faithfully flat, and there the germs of `x` and `y` are
 nonzero with product zero. -/
-theorem not_isDomain_henselianLocalRing_originPoint (hZ : B.Contains (⊤_ Scheme.{u})) :
-    ¬ IsDomain (Space.henselianLocalRing B (Spec (.of S.k)) hS (quotientSpace S B hS).obj
+theorem not_isDomain_henselianLocalRing_originPoint (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    ¬ IsDomain (Space.henselianLocalRing B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj
       (isAlgebraicSpace_quotientSpace S B hS) (originPoint S B hS)
       (isIntegralSpace_quotientSpace S B hS hZ).isDecentSpace) := by
-  let := Space.henselianLocalRing_isLocalRing B (Spec (.of S.k)) hS (quotientSpace S B hS).obj
+  let := Space.henselianLocalRing_isLocalRing B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj
     (isAlgebraicSpace_quotientSpace S B hS) (originPoint S B hS)
     (isIntegralSpace_quotientSpace S B hS hZ).isDecentSpace
-  let := Space.stalkAlgebra B (Spec (.of S.k)) hS (quotientSpace S B hS).obj
+  let := Space.stalkAlgebra B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj
     (isAlgebraicSpace_quotientSpace S B hS) (originPoint S B hS)
     (isIntegralSpace_quotientSpace S B hS hZ).isDecentSpace (originNeighborhood S B hS _ rfl)
   have := isHenselization_henselianLocalRing_originPoint S B hS hZ
@@ -232,13 +234,13 @@ theorem not_isDomain_henselianLocalRing_originPoint (hZ : B.Contains (⊤_ Schem
       (originNeighborhood S B hS _ rfl).point)
     (L := ResidueField ((originNeighborhood S B hS _ rfl).scheme.left.obj.presheaf.stalk
       (originNeighborhood S B hS _ rfl).point))
-    (Rh := (Space.henselianLocalRing B (Spec (.of S.k)) hS (quotientSpace S B hS).obj
+    (Rh := (Space.henselianLocalRing B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj
       (isAlgebraicSpace_quotientSpace S B hS) (originPoint S B hS)
       (isIntegralSpace_quotientSpace S B hS hZ).isDecentSpace : Type (u + 1)))
   have hinj := FaithfulSMul.algebraMap_injective
     ((originNeighborhood S B hS _ rfl).scheme.left.obj.presheaf.stalk
       (originNeighborhood S B hS _ rfl).point)
-    (Space.henselianLocalRing B (Spec (.of S.k)) hS (quotientSpace S B hS).obj
+    (Space.henselianLocalRing B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj
       (isAlgebraicSpace_quotientSpace S B hS) (originPoint S B hS)
       (isIntegralSpace_quotientSpace S B hS hZ).isDecentSpace : Type (u + 1))
   have key : ∀ {R : Type u} {Rh : Type (u + 1)} [CommRing R] [CommRing Rh] (φ : R →+* Rh),
@@ -268,46 +270,46 @@ final scheme is the one under which `AlgebraicGeometry.Space.IsNoetherian` is fo
 integrality, the class group and the henselian local ring, which is defined for decent spaces,
 use it through the decency of a Noetherian space. -/
 @[stacks 0ENU]
-theorem coordinateAxesQuotient_properties (hZ : B.Contains (⊤_ Scheme.{u})) :
+theorem coordinateAxesQuotient_properties (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
     Stacks.Groupoids.IsEtaleEquivalenceRelation (relationPreRelation S) ∧
-      IsAlgebraicSpace B (Spec (.of S.k)) hS (quotientSpace S B hS).obj ∧
+      IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj ∧
       quotientMap S B hS ≫ sumMap S B hS =
         (Over.post (X := B.obj hS) B.inclusion).op.whiskerLeft
           (yoneda.map (coordinateSumMap S)) ∧
-      Space.UniversalHomeomorphism B (Spec (.of S.k)) hS (sumMap S B hS) ∧
+      Space.UniversalHomeomorphism B (AlgebraicGeometry.Spec (.of S.k)) hS (sumMap S B hS) ∧
       IsIso (pullback.snd (sumMap S B hS) (Space.puncturedLineInclusion S.k B hS)) ∧
-      Space.IsIntegralSpace B (Spec (.of S.k)) hS (quotientSpace S B hS).obj ∧
-      Space.IsNoetherian B (Spec (.of S.k)) hS hZ (quotientSpace S B hS).obj ∧
-      (∀ ξ : Space.points B (Spec (.of S.k)) hS (quotientSpace S B hS).obj,
-        (∃ Z : Space.PrimeDivisor B (Spec (.of S.k)) hS (quotientSpace S B hS).obj,
-          Z.genericPoint B (Spec (.of S.k)) hS _ = ξ) ↔ IsClosed {ξ}) ∧
-      (originDivisor S B hS hZ).genericPoint B (Spec (.of S.k)) hS _ = originPoint S B hS ∧
+      Space.IsIntegralSpace B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj ∧
+      Space.IsNoetherian B (AlgebraicGeometry.Spec (.of S.k)) hS hZ (quotientSpace S B hS).obj ∧
+      (∀ ξ : Space.points B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj,
+        (∃ Z : Space.PrimeDivisor B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj,
+          Z.genericPoint B (AlgebraicGeometry.Spec (.of S.k)) hS _ = ξ) ↔ IsClosed {ξ}) ∧
+      (originDivisor S B hS hZ).genericPoint B (AlgebraicGeometry.Spec (.of S.k)) hS _ = originPoint S B hS ∧
       IsClosed {originPoint S B hS} ∧
-      (∀ ξ : Space.points B (Spec (.of S.k)) hS (quotientSpace S B hS).obj,
+      (∀ ξ : Space.points B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj,
         Space.pointsHomeomorphAffineLine (sumMap S B hS) (universalHomeomorphism_sumMap B S hS) ξ =
             AffineLineInvolution.origin S.k ↔ ξ = originPoint S B hS) ∧
-      Space.divRationalFunction B (Spec (.of S.k)) hS (isAlgebraicSpace_quotientSpace S B hS)
+      Space.divRationalFunction B (AlgebraicGeometry.Spec (.of S.k)) hS (isAlgebraicSpace_quotientSpace S B hS)
           (isIntegralSpace_quotientSpace S B hS hZ)
           (hasEtaleLocalProperty_isLocallyNoetherian S B hS)
           (Space.coordinatePullbackUnit (sumMap S B hS) (isAlgebraicSpace_quotientSpace S B hS)
             (isIntegralSpace_quotientSpace S B hS hZ)
             (isIso_sumMap_pullback_puncturedAffineLine B S hS)) =
         2 • Space.primeDivisorClass (originDivisor S B hS hZ) ∧
-      (∀ Z : Space.PrimeDivisor B (Spec (.of S.k)) hS (quotientSpace S B hS).obj,
+      (∀ Z : Space.PrimeDivisor B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj,
         Z ≠ originDivisor S B hS hZ →
-        (Space.primeDivisorClass Z : Space.weilDivisorClassGroup B (Spec (.of S.k)) hS
+        (Space.primeDivisorClass Z : Space.weilDivisorClassGroup B (AlgebraicGeometry.Spec (.of S.k)) hS
             (isAlgebraicSpace_quotientSpace S B hS)
             (isIntegralSpace_quotientSpace S B hS hZ)
             (hasEtaleLocalProperty_isLocallyNoetherian S B hS)) = 0) ∧
-      (∃ e : Space.weilDivisorClassGroup B (Spec (.of S.k)) hS
+      (∃ e : Space.weilDivisorClassGroup B (AlgebraicGeometry.Spec (.of S.k)) hS
             (isAlgebraicSpace_quotientSpace S B hS)
             (isIntegralSpace_quotientSpace S B hS hZ)
             (hasEtaleLocalProperty_isLocallyNoetherian S B hS) ≃+ ZMod 2,
         e (Space.primeDivisorClass (originDivisor S B hS hZ)) = 1) ∧
-      (letI := Space.henselianLocalRing_isLocalRing B (Spec (.of S.k)) hS (quotientSpace S B hS).obj
+      (letI := Space.henselianLocalRing_isLocalRing B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj
           (isAlgebraicSpace_quotientSpace S B hS) (originPoint S B hS)
             (isIntegralSpace_quotientSpace S B hS hZ).isDecentSpace;
-        letI := Space.stalkAlgebra B (Spec (.of S.k)) hS (quotientSpace S B hS).obj
+        letI := Space.stalkAlgebra B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj
           (isAlgebraicSpace_quotientSpace S B hS) (originPoint S B hS)
             (isIntegralSpace_quotientSpace S B hS hZ).isDecentSpace
           (originNeighborhood S B hS _ rfl);
@@ -316,10 +318,10 @@ theorem coordinateAxesQuotient_properties (hZ : B.Contains (⊤_ Scheme.{u})) :
             (originNeighborhood S B hS _ rfl).point)
           (ResidueField ((originNeighborhood S B hS _ rfl).scheme.left.obj.presheaf.stalk
             (originNeighborhood S B hS _ rfl).point))
-          (Space.henselianLocalRing B (Spec (.of S.k)) hS (quotientSpace S B hS).obj
+          (Space.henselianLocalRing B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj
             (isAlgebraicSpace_quotientSpace S B hS) (originPoint S B hS)
               (isIntegralSpace_quotientSpace S B hS hZ).isDecentSpace : Type (u + 1))) ∧
-      ¬ IsDomain (Space.henselianLocalRing B (Spec (.of S.k)) hS (quotientSpace S B hS).obj
+      ¬ IsDomain (Space.henselianLocalRing B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj
         (isAlgebraicSpace_quotientSpace S B hS) (originPoint S B hS)
           (isIntegralSpace_quotientSpace S B hS hZ).isDecentSpace) := by
   have hX := isAlgebraicSpace_quotientSpace S B hS
@@ -348,3 +350,4 @@ theorem coordinateAxesQuotient_properties (hZ : B.Contains (⊤_ Scheme.{u})) :
 end AlgebraicGeometry.CoordinateAxesQuotient
 
 end
+end Stacks

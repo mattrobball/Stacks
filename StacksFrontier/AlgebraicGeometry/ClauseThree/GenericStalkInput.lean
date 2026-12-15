@@ -51,7 +51,7 @@ alias hasGenericStalkIdealCoproductSub :=
 /-- A Noetherian scheme admitting a finite surjective morphism from an affine scheme is affine,
 granted the irreducible higher-rank criterion. -/
 theorem isAffine_of_isFinite_surjective_of_h01YL {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsFinite f] [Surjective f] [IsAffine Y] [IsNoetherian X]
+    [IsFinite f] [Surjective f] [IsAffine Y] [AlgebraicGeometry.IsNoetherian X]
     (h01YL : Tag01YMHigherRank.HasIrreducibleHigherRankCriterion X) :
     IsAffine X :=
   isAffine_of_isFinite_surjective_of_h01YE_h01YL f (hasGenericStalkIdealCoproductSub X) h01YL
@@ -59,7 +59,7 @@ theorem isAffine_of_isFinite_surjective_of_h01YL {X Y : Scheme.{u}} (f : Y ⟶ X
 /-- A Noetherian scheme admitting a finite surjective morphism from an affine scheme is affine. -/
 @[stacks 01YQ]
 theorem isAffine_of_isFinite_surjective {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsFinite f] [Surjective f] [IsAffine Y] [IsNoetherian X] :
+    [IsFinite f] [Surjective f] [IsAffine Y] [AlgebraicGeometry.IsNoetherian X] :
     IsAffine X :=
   isAffine_of_isFinite_surjective_of_h01YL f
     (HigherRankIrreducibleDevissage.hasIrreducibleHigherRankCriterion X)

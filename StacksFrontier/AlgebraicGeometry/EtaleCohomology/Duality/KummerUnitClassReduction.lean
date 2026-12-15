@@ -33,7 +33,7 @@ so the reduction of the Kummer class `κ_N(a) ∈ H¹(V, ℤ/N)` is the Kummer c
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -118,7 +118,7 @@ theorem etaleModuleUnderlyingAbelianConstantMap_comp_map_unitSheafReduction :
 abelian sheaf cohomology**: `y ↦ res(y) ∘ ρ_V` followed by `Ext_{ℤ/N}(Λ_V, -) → H(V, U -)` is the
 comparison `Ext_{ℤ/N'}(Λ'_V, -) → H(V, U -)`. -/
 theorem extForgetSheafH_mk₀_unitSheafReduction_comp (M : EtaleModules.{u, 0} (ZMod N') V) {i : ℕ}
-    (y : Ext.{u + 1} (unitSheaf (X := V) N') M i) :
+    (y : Abelian.Ext.{u + 1} (unitSheaf (X := V) N') M i) :
     extForgetSheafH (ZMod N) V ((etaleModuleRestrictScalars (ZMod.castHom h (ZMod N')) V).obj M) i
         ((Ext.mk₀ (unitSheafReduction V h)).comp
           (y.mapExactFunctor (etaleModuleRestrictScalars (ZMod.castHom h (ZMod N')) V))
@@ -165,7 +165,7 @@ instance epi_etaleModuleUnderlyingAbelianConstantMap :
 
 /-- Composing with two maps in degree zero is composing with their composite. -/
 private theorem comp_mk₀_comp_mk₀ {C : Type*} [Category C] [Abelian C] [HasExt C]
-    {X Y Z T : C} {n : ℕ} (x : Ext X Y n) (f : Y ⟶ Z) (g : Z ⟶ T) :
+    {X Y Z T : C} {n : ℕ} (x : Abelian.Ext X Y n) (f : Y ⟶ Z) (g : Z ⟶ T) :
     (x.comp (Ext.mk₀ f) (add_zero n)).comp (Ext.mk₀ g) (add_zero n) =
       x.comp (Ext.mk₀ (f ≫ g)) (add_zero n) := by
   rw [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀]

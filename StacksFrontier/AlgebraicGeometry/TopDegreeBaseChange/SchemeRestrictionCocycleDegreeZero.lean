@@ -61,7 +61,7 @@ the degree-uniform ringed-space cocycle in place of the positive-degree one.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 
 universe u
@@ -170,10 +170,10 @@ in every degree.**  `restrictIsoOfLEAnyDegree` conjugated by
 `Stacks.DerivedIndexing.rightDerivedIso` on either side. -/
 noncomputable def rightDerivedPlusRestrictIsoOfLEAnyDegree :
     (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι ⋙
-          (Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ)) ⋙
+          (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (p : ℤ))) ⋙
         Scheme.Modules.restrictFunctor (Y.homOfLE h) ≅
       Scheme.Modules.restrictFunctor (f ⁻¹ᵁ W).ι ⋙
-        (Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (p : ℤ) :=
+        (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ W)) (p : ℤ)) :=
   Functor.isoWhiskerRight
       (Functor.isoWhiskerLeft (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι)
         (Stacks.DerivedIndexing.rightDerivedIso
@@ -196,7 +196,7 @@ theorem rightDerivedPlusRestrictObjIso_ofLE_anyDegree (F : X.Modules) :
     (Scheme.Modules.restrictFunctor (Y.homOfLE h)).map
           (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f V p F).hom ≫
         (Stacks.AlgebraicGeometry.ModuleLimits.restrictLEIso h).hom.app
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj F) =
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj F) =
       (rightDerivedPlusRestrictIsoOfLEAnyDegree f h p).hom.app F ≫
         (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f W p F).hom := by
   have key := restrictIso_ofLE_anyDegree_app f h p F

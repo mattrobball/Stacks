@@ -35,12 +35,14 @@ K-injective complexes; for sheaves of modules it usually does not.
 * [Stacks Project, Tag 075A](https://stacks.math.columbia.edu/tag/075A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforward
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -193,3 +195,4 @@ def derivedPushforwardExactSquareIso
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

@@ -50,15 +50,17 @@ modules are phrased with `CategoryTheory.constantSheaf`, which is the same funct
 * [Stacks Project, Tag 09BG](https://stacks.math.columbia.edu/tag/09BG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v₂ u₂
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (η : X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (η : X)
   (hη : IsGenericPoint η Set.univ) (s : GeometricPoint X) (hs : s.hom default = η)
 
 include hη hs in
@@ -70,14 +72,14 @@ See [Stacks Project, Tag 09BG](https://stacks.math.columbia.edu/tag/09BG). -/
 public theorem exists_geometricPointFiber_element_of_nonempty (U : SmallEtale B X hX)
     (hU : Nonempty ((SmallEtale.toScheme B X hX).obj U)) :
     Nonempty ((geometricPointFiber B X hX s).obj U) := by
-  have hf : Etale (B.inclusion.map U.obj.hom) := U.property
-  have : Flat (B.inclusion.map U.obj.hom) := inferInstance
-  have : LocallyOfFinitePresentation (B.inclusion.map U.obj.hom) := inferInstance
+  have hf : AlgebraicGeometry.Etale (B.inclusion.map U.obj.hom) := U.property
+  have : AlgebraicGeometry.Flat (B.inclusion.map U.obj.hom) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map U.obj.hom) := inferInstance
   obtain ⟨y⟩ := hU
   obtain ⟨z, hz⟩ := (hη.mem_open_set_iff (B.inclusion.map U.obj.hom).isOpenMap.isOpen_range).2
     ⟨(B.inclusion.map U.obj.hom).base y, Set.mem_univ _, y, rfl⟩
   have hzs : (B.inclusion.map U.obj.hom) z = s.hom default := by rwa [hs]
-  obtain ⟨p, hp, _⟩ := Scheme.exists_fac_of_etale_of_isSepClosed
+  obtain ⟨p, hp, _⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed
     (B.inclusion.map U.obj.hom) s.hom z hzs
   exact ⟨⟨p, hp⟩⟩
 
@@ -128,7 +130,7 @@ public theorem constantSubsheaf_isIso_of_genericStalk {A' A : D} (m : A' ⟶ A) 
           (toSheafify (SmallEtale.topology B X hX)
             ((Functor.const (SmallEtale B X hX)ᵒᵖ).obj A)).app (op W) a :=
         (NatTrans.naturality_apply j.hom f.op g).trans ha.symm
-      obtain ⟨b, hb⟩ := Sites.exists_preimage_of_stalk_value
+      obtain ⟨b, hb⟩ := CategoryTheory.Sites.exists_preimage_of_stalk_value
         (geometricPointSitePoint B X hX s) m G i j hij hstalk W qW (G.obj.map f.op g) a hdesc
       refine ⟨(toSheafify (SmallEtale.topology B X hX)
         ((Functor.const (SmallEtale B X hX)ᵒᵖ).obj A')).app (op W) b, ?_⟩
@@ -212,3 +214,4 @@ public theorem constantModuleSubsheaf_eq_of_genericStalk (Λ : Type (u + 1)) [Ri
 end AlgebraicGeometry
 
 end
+end Stacks

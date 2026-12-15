@@ -76,7 +76,7 @@ instance isStableUnderComposition_pretopology :
 /-- A `P`-hypercovering, with each of its levels read as a one-member family of objects over the
 point of its augmentation, is a hypercovering of that point for the pretopology of `P`. -/
 theorem isHypercovering_pretopology_of_isHypercovering
-    (A : SimplicialObject.Augmented C) (hA : P.IsHypercovering A) :
+    (A : SimplicialObject.Augmented C) (hA : (CategoryTheory.MorphismProperty.IsHypercovering P A)) :
     IsHypercovering.{w} P.pretopology (associatedSimplicialObject.{w} A.left A.hom) := by
   rw [isHypercovering_associatedSimplicialObject_iff]
   simp only [singleton_mem_pretopology]
@@ -95,15 +95,15 @@ variable {C : Type u} [Category.{v} C] [HasPullbacks C]
 omit [HasPullbacks C] in
 /-- A morphism belongs to a property respecting isomorphisms as soon as its composite with a
 transport along an equality of objects does. -/
-private lemma of_comp_eqToHom {P : MorphismProperty C} [P.RespectsIso] {X Y Z : C} (f : X ⟶ Y)
+private lemma _root_.Stacks.CategoryTheory.MorphismProperty.IsHypercovering.of_comp_eqToHom {P : MorphismProperty C} [P.RespectsIso] {X Y Z : C} (f : X ⟶ Y)
     (p : Y = Z) (h : P (f ≫ eqToHom p)) : P f :=
   (P.cancel_right_of_respectsIso f (eqToHom p)).1 h
 
 /-- Every face map in positive degree of a `P`-hypercovering belongs to `P`. -/
 @[stacks 0DER "faces_in_p"]
-lemma face_mem (P : MorphismProperty C) [P.IsStableUnderBaseChange] [P.IsMultiplicative]
+lemma _root_.Stacks.CategoryTheory.MorphismProperty.IsHypercovering.face_mem (P : MorphismProperty C) [P.IsStableUnderBaseChange] [P.IsMultiplicative]
     {A : SimplicialObject.Augmented C}
-    (hA : MorphismProperty.IsHypercovering P A) (n : ℕ) (i : Fin (n + 2)) :
+    (hA : Stacks.CategoryTheory.MorphismProperty.IsHypercovering P A) (n : ℕ) (i : Fin (n + 2)) :
     P (A.left.δ i) := by
   have h := isCoveringOver_delta P.pretopology
     (associatedSimplicialObject.{u} A.left A.hom)
@@ -113,7 +113,7 @@ lemma face_mem (P : MorphismProperty C) [P.IsStableUnderBaseChange] [P.IsMultipl
   have h₀ := h ⟨PUnit.unit, rfl⟩
   simp only [associatedSimplicialObject, FormalCoproduct.incl, SimplicialObject.δ,
     Functor.comp_map] at h₀
-  exact of_comp_eqToHom _ _ h₀
+  exact Stacks.CategoryTheory.MorphismProperty.IsHypercovering.of_comp_eqToHom _ _ h₀
 
 variable {P : MorphismProperty C} {A : SimplicialObject.Augmented C}
 
@@ -121,8 +121,8 @@ variable {P : MorphismProperty C} {A : SimplicialObject.Augmented C}
 
 This is the `levels_in_p` assertion of **Stacks Project, Tag 0DER**. -/
 @[stacks 0DER "levels_in_p"]
-lemma hom_app [P.IsMultiplicative] [P.IsStableUnderBaseChange]
-    (hA : MorphismProperty.IsHypercovering P A) (n : ℕ) :
+lemma _root_.Stacks.CategoryTheory.MorphismProperty.IsHypercovering.hom_app [P.IsMultiplicative] [P.IsStableUnderBaseChange]
+    (hA : Stacks.CategoryTheory.MorphismProperty.IsHypercovering P A) (n : ℕ) :
     P (A.hom.app (Opposite.op (SimplexCategory.mk n))) := by
   induction n with
   | zero => exact hA.map_zero
@@ -130,7 +130,7 @@ lemma hom_app [P.IsMultiplicative] [P.IsStableUnderBaseChange]
     have hnat : A.left.δ (0 : Fin (n + 2)) ≫ A.hom.app (Opposite.op (SimplexCategory.mk n)) =
         A.hom.app (Opposite.op (SimplexCategory.mk (n + 1))) := by
       simp [SimplicialObject.δ]
-    exact hnat ▸ P.comp_mem _ _ (face_mem P hA n 0) ih
+    exact hnat ▸ P.comp_mem _ _ (Stacks.CategoryTheory.MorphismProperty.IsHypercovering.face_mem P hA n 0) ih
 
 end CategoryTheory.MorphismProperty.IsHypercovering
 

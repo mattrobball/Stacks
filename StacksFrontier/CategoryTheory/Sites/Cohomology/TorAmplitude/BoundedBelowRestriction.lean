@@ -101,14 +101,14 @@ attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
 section Site
 
-variable {X : RingedSite.{u, u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- **The kernel sequence of the projection onto a truncation is short exact.** The projection is
 an epimorphism, being one in each degree. -/
 private theorem shortExact_kernelSequence_πTruncGE
-    (A : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ) :
+    (A : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ) :
     (ShortComplex.kernelSequence (A.πTruncGE a)).ShortExact := by
   have hπepi : Epi (A.πTruncGE a) :=
     HomologicalComplex.epi_of_epi_f _ fun i => by
@@ -119,16 +119,16 @@ private theorem shortExact_kernelSequence_πTruncGE
 /-- **The kernel of the projection onto `τ_{≥a}` vanishes above `a`**, because the projection is
 an isomorphism in each degree above `a`. -/
 private theorem isStrictlyLE_kernelSequence_πTruncGE
-    (A : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ) :
+    (A : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ) :
     (ShortComplex.kernelSequence (A.πTruncGE a)).X₁.IsStrictlyLE a := by
   rw [CochainComplex.isStrictlyLE_iff]
   intro i hi
   have _ : IsIso ((A.πTruncGE a).f i) :=
-    A.isIso_πTruncGE_f _
+    (HomologicalComplex.isIso_πTruncGE_f A _
       (show (ComplexShape.embeddingUpIntGE a).f (i - a).natAbs = i by
         rw [ComplexShape.embeddingUpIntGE_f, Int.natAbs_of_nonneg (by omega)]
         omega)
-      (by rw [ComplexShape.boundaryGE_embeddingUpIntGE_iff, Int.natAbs_eq_zero]; omega)
+      (by rw [ComplexShape.boundaryGE_embeddingUpIntGE_iff, Int.natAbs_eq_zero]; omega))
   have hSi := (shortExact_kernelSequence_πTruncGE A a).map_of_exact
     (HomologicalComplex.eval _ (ComplexShape.up ℤ) i)
   have _ := hSi.mono_f
@@ -138,7 +138,7 @@ private theorem isStrictlyLE_kernelSequence_πTruncGE
 /-- **The kernel of the projection onto `τ_{≥a}` has flat terms**, by two-out-of-three for
 flatness in the degreewise short exact sequence. -/
 private theorem isFlat_kernelSequence_πTruncGE_X
-    (A : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ)
+    (A : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ)
     (hAflat : ∀ i : ℤ,
       AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) (A.X i))
     (hTruncFlat : ∀ i : ℤ,
@@ -152,10 +152,10 @@ private theorem isFlat_kernelSequence_πTruncGE_X
       (HomologicalComplex.eval _ (ComplexShape.up ℤ) i))
     (hAflat i) (hTruncFlat i)
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} X)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
 
@@ -164,7 +164,7 @@ Tor amplitude in `[a, ∞)`. Above `a` they are the terms of `A`; in degree `a` 
 cokernel of `d_A^{a-1}`, flat by Tag 08G0 in the form
 `isFlat_cokernel_of_hasTorAmplitudeGE`; below `a` the term is zero. -/
 private theorem isFlat_truncGE_X_of_hasTorAmplitudeGE (T : DerivedTensorProduct.{u, u, u, d} X)
-    (A : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ)
+    (A : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ)
     (hAkflat : IsKFlat X.O A)
     (hAflat : ∀ i : ℤ,
       AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) (A.X i))
@@ -173,7 +173,7 @@ private theorem isFlat_truncGE_X_of_hasTorAmplitudeGE (T : DerivedTensorProduct.
       ((A.truncGE a).X i) := by
   have hCoker := isFlat_cokernel_of_hasTorAmplitudeGE T A a hAkflat hAflat hAamp
   have eOpCoker : A.opcycles a ≅
-      (cokernel (A.d (a - 1) a) : RingedSite.Modules.{u, u, u} X) :=
+      (cokernel (A.d (a - 1) a) : AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) :=
     IsColimit.coconePointUniqueUpToIso
       (A.opcyclesIsCokernel (a - 1) a (by simp)) (colimit.isColimit _)
   intro i
@@ -192,22 +192,22 @@ end Site
 
 section Slice
 
-variable {X : RingedSite.{u, u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
 /-- **Restriction to a slice is exact**, by Tag 04IX: it carries a short exact sequence of
 sheaves of `O`-modules to one of sheaves of `O|_U`-modules. The two preservation facts are taken
 by name rather than by instance search, as in
 `Stacks.SheafOfModules.GoodExtensionByZero.restrict_shortExact`. -/
 private theorem shortExact_map_over (U : X.C)
-    {S : ShortComplex (RingedSite.Modules.{u, u, u} X)} (hS : S.ShortExact) :
+    {S : ShortComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)} (hS : S.ShortExact) :
     (S.map (SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U)).ShortExact := by
   have hl := Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits
@@ -220,7 +220,7 @@ private theorem shortExact_map_over (U : X.C)
 /-- The restriction of a short exact sequence of complexes is a monomorphism in each degree,
 hence a monomorphism. -/
 private theorem mono_map_restrictComplex_f (U : X.C)
-    {S : ShortComplex (CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ)} (hS : S.ShortExact) :
+    {S : ShortComplex (CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ)} (hS : S.ShortExact) :
     Mono (S.map ((SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapHomologicalComplex
       (ComplexShape.up ℤ))).f :=
@@ -231,7 +231,7 @@ private theorem mono_map_restrictComplex_f (U : X.C)
 /-- The restriction of a short exact sequence of complexes is an epimorphism in each degree,
 hence an epimorphism. -/
 private theorem epi_map_restrictComplex_g (U : X.C)
-    {S : ShortComplex (CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ)} (hS : S.ShortExact) :
+    {S : ShortComplex (CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ)} (hS : S.ShortExact) :
     Epi (S.map ((SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapHomologicalComplex
       (ComplexShape.up ℤ))).g :=
@@ -242,7 +242,7 @@ private theorem epi_map_restrictComplex_g (U : X.C)
 /-- The restriction of a short exact sequence of complexes is exact in each degree, hence
 exact. -/
 private theorem exact_map_restrictComplex (U : X.C)
-    {S : ShortComplex (CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ)} (hS : S.ShortExact) :
+    {S : ShortComplex (CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ)} (hS : S.ShortExact) :
     (S.map ((SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapHomologicalComplex
       (ComplexShape.up ℤ))).Exact :=
@@ -258,7 +258,7 @@ The three clauses are separate declarations above, and the preservation facts in
 taken by name rather than by instance search: a single declaration applying exactness to the
 functor on complexes in one step exhausts the heartbeat budget. -/
 private theorem shortExact_map_restrictComplex (U : X.C)
-    {S : ShortComplex (CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ)} (hS : S.ShortExact) :
+    {S : ShortComplex (CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ)} (hS : S.ShortExact) :
     (S.map ((SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapHomologicalComplex
       (ComplexShape.up ℤ))).ShortExact where
@@ -270,7 +270,7 @@ private theorem shortExact_map_restrictComplex (U : X.C)
 in degrees `≤ a` with flat terms, both conditions surviving restriction, so Tag 06YQ applies on
 the slice. -/
 private theorem isKFlat_restrictComplex_kernelSequence (U : X.C)
-    (A : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ)
+    (A : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ)
     (hAflat : ∀ i : ℤ,
       AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) (A.X i))
     (hTruncFlat : ∀ i : ℤ,
@@ -289,7 +289,7 @@ omit [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The two restricted maps of the kernel sequence of `A ⟶ τ_{≥a}A` compose to zero. -/
 private theorem restrictComplexMap_kernelSequence_comp_zero (U : X.C)
-    (A : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ) :
+    (A : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ) :
     ((SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapHomologicalComplex
         (ComplexShape.up ℤ)).map (ShortComplex.kernelSequence (A.πTruncGE a)).f ≫
@@ -303,7 +303,7 @@ three terms out rather than as the image of the sequence on `X` is what makes th
 step below affordable: its three terms are then syntactically the restrictions of the kernel, of
 `A` and of `τ_{≥a}A`, so nothing has to be reduced to recognise them. -/
 private theorem shortExact_restrictKernelSequence (U : X.C)
-    (A : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ) :
+    (A : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ) :
     (ShortComplex.mk
       (((SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapHomologicalComplex
@@ -319,7 +319,7 @@ whose restriction to that slice is K-flat and whose truncation has flat terms: t
 kernel sequence is short exact with K-flat first and second terms and flat terms on the right,
 so two-out-of-three for K-flatness applies on the slice. -/
 private theorem isKFlat_restrictComplex_truncGE (U : X.C)
-    (A : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ)
+    (A : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ)
     (hAflat : ∀ i : ℤ,
       AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) (A.X i))
     (hArestr : IsKFlat (X.over U).O (X.restrictComplex A U))
@@ -334,19 +334,19 @@ private theorem isKFlat_restrictComplex_truncGE (U : X.C)
 
 variable [∀ U : X.C, (X.J.over U).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} X)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory sliceDerived
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasDerivedCategory sliceDerived
 
 variable [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
   [∀ U : X.C, (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (X.over U).O).Additive]
   [∀ (U : X.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (X.over U).O).obj M).Additive]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{u, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over U).O) (ComplexShape.up ℤ)]
 
@@ -363,8 +363,8 @@ module documentation explains why the resolution has to be chosen before the tru
 taken. -/
 theorem exists_kFlatRepresentative_restriction_of_hasTorAmplitudeGE
     (T : DerivedTensorProduct.{u, u, u, d} X)
-    (E : RingedSite.DerivedModules.{u, u, u, d} X) (a : ℤ) (hE : HasTorAmplitudeGE T E a) :
-    ∃ K : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ,
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X) (a : ℤ) (hE : HasTorAmplitudeGE T E a) :
+    ∃ K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ,
       IsKFlat X.O K ∧
       (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) (K.X i)) ∧
       (∀ i : ℤ, i < a → IsZero (K.X i)) ∧
@@ -395,7 +395,7 @@ theorem exists_kFlatRepresentative_restriction_of_hasTorAmplitudeGE
     ⟨(asIso (DerivedCategory.Q.map (A.πTruncGE a))).symm ≪≫ eA⟩⟩
 
 variable [hSliceDerived : ∀ U : X.C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} (X.over U))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} (X.over U))]
 
 /-- **Tor amplitude in `[a, ∞)` restricts to a slice.** If an object `E` of `D(O)` has Tor
 amplitude in `[a, ∞)` for a derived tensor product `T` on `D(O)`, then its restriction to the
@@ -407,11 +407,11 @@ This is the half-infinite counterpart of
 a local argument about a complex with no upper Tor bound begins with. -/
 theorem hasTorAmplitudeGE_derivedRestriction (T : DerivedTensorProduct.{u, u, u, d} X) (U : X.C)
     (T' : DerivedTensorProduct.{u, u, u, d} (X.over U))
-    (E : RingedSite.DerivedModules.{u, u, u, d} X) (a : ℤ) (hamp : HasTorAmplitudeGE T E a) :
-    HasTorAmplitudeGE T' ((RingedSite.derivedRestriction.{u, u, u, d} X U).obj E) a := by
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X) (a : ℤ) (hamp : HasTorAmplitudeGE T E a) :
+    HasTorAmplitudeGE T' ((AlgebraicGeometry.RingedSite.derivedRestriction.{u, u, u, d} X U).obj E) a := by
   obtain ⟨K, -, -, hzero, hrestr, ⟨e⟩⟩ :=
     exists_kFlatRepresentative_restriction_of_hasTorAmplitudeGE T E a hamp
-  let KU : CochainComplex (RingedSite.Modules.{u, u, u} (X.over U)) ℤ := X.restrictComplex K U
+  let KU : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} (X.over U)) ℤ := X.restrictComplex K U
   refine hasTorAmplitudeGE_of_kFlatRepresentative T' _ a KU (hrestr U) (fun i hi => ?_) ?_
   · exact (SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).map_isZero (hzero i hi)

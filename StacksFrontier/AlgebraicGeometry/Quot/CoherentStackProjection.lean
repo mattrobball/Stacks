@@ -65,15 +65,17 @@ is a statement about the functor of the source.
 * [Stacks Project, Tag 04ZZ](https://stacks.math.columbia.edu/tag/04ZZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The underlying morphism of schemes of a composite of morphisms of test schemes.  This is
 `CategoryTheory.Comma.comp_left` for the category structure that
@@ -216,3 +218,4 @@ theorem coherentToBase_comp_projection (cd : CoherentCategoryData hc D) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

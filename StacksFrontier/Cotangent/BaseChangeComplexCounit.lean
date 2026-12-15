@@ -74,13 +74,15 @@ elaborate at default transparency and build no motive.
 * [Stacks Project, Tag 08QQ](https://stacks.math.columbia.edu/tag/08QQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Opposite
 
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
   {ι : Type*} (c : ComplexShape ι)
@@ -218,6 +220,7 @@ theorem extendMap_comp_extendRestrictScalarsAdjCounitComplex {ι' : Type*}
 end ModuleCat
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 section Square
 
@@ -295,3 +298,4 @@ end Square
 end CommAlgCat
 
 end
+end Stacks

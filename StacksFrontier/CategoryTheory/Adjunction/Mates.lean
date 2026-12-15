@@ -85,7 +85,7 @@ functor and then taking its adjunct gives the adjunct for the second adjunction.
 
 This is `CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_hom_app` with a morphism out of the
 comparison's target appended. -/
-theorem homEquiv_leftAdjointUniq_hom_app_comp {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
+theorem _root_.Stacks.CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_hom_app_comp {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
     [Category.{v₂} D] {L L' : C ⥤ D} {R : D ⥤ C} (adj1 : L ⊣ R) (adj2 : L' ⊣ R) {x : C}
     {y : D} (h : L'.obj x ⟶ y) :
     adj1.homEquiv x y ((adj1.leftAdjointUniq adj2).hom.app x ≫ h) = adj2.homEquiv x y h := by
@@ -101,7 +101,7 @@ a morphism `h : W ⟶ P₁Z` changes its adjunct only by `cmp`.
 
 This is what reduces an equation between two structure maps, one of them composed with the
 comparison of the two direct images, to an equation between their inverse-image forms. -/
-theorem homEquiv_symm_comp_rightAdjointUniq_hom_app {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
+theorem _root_.Stacks.CategoryTheory.Adjunction.homEquiv_symm_comp_rightAdjointUniq_hom_app {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
     [Category.{v₂} D] {L₁ L₂ : C ⥤ D} {P₁ P₂ : D ⥤ C} (adj₁ : L₁ ⊣ P₁) (adj₂ : L₂ ⊣ P₂)
     (cmp : L₁ ≅ L₂) {W : C} {Z : D} (h : W ⟶ P₁.obj Z) :
     (adj₂.homEquiv W Z).symm

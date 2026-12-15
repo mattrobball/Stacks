@@ -54,7 +54,7 @@ are defined there.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
@@ -73,9 +73,9 @@ def CurveTraceCore (Λ : Type) [Ring Λ] [Finite Λ] (k : Type u) [Field k] [Fin
     (_hΛ : (Nat.card Λ : k) ≠ 0) (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar]
     [Algebra.IsAlgebraic k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP kbar p]
     (hcard : Fintype.card k = p ^ q) : Prop :=
-  ∀ (U : Scheme.{u}) (fU : U ⟶ Spec (.of k)) [IsCurve k fU] [Smooth fU] [LocallyOfFiniteType fU]
+  ∀ (U : Scheme.{u}) (fU : U ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k fU] [Smooth fU] [LocallyOfFiniteType fU]
     [QuasiCompact fU] [IsSeparated fU] [ConnectedSpace U] [IsAffine U]
-    [IsEmpty (rationalPoints fU)] (J : CompactificationOf (Over.mk fU))
+    [IsEmpty (rationalPoints fU)] (J : AlgebraicGeometry.CompactificationOf (Over.mk fU))
     (F : EtaleModules.{u, 0} Λ U),
     Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ U.smallEtaleTopology F →
       ∃ hperf : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
@@ -92,7 +92,7 @@ variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] [Fintype k] (kbar : Type u
 /-- `RΓ_c(X_k̄, K)` is perfect and `Tr(π_X^* | RΓ_c(X_k̄, K)) = 0`, for the compactification `J`
 of `X`. -/
 def CompactSupportTraceVanishes {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (J : CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) :
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) :
     Prop :=
   ∃ hperf : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} Λ f J kbar K)),
@@ -103,7 +103,7 @@ variable {Λ kbar p q hcard}
 
 /-- The vanishing only depends on the complex up to isomorphism. -/
 theorem CompactSupportTraceVanishes.of_iso {X : Scheme.{u}} {f : X ⟶ Spec (.of k)}
-    {J : CompactificationOf (Over.mk f)} {K K' : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)}
+    {J : AlgebraicGeometry.CompactificationOf (Over.mk f)} {K K' : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)}
     (e : K ≅ K') (h : CompactSupportTraceVanishes Λ kbar p q hcard f J K) :
     CompactSupportTraceVanishes Λ kbar p q hcard f J K' := by
   obtain ⟨hp, ht⟩ := h
@@ -114,7 +114,7 @@ theorem CompactSupportTraceVanishes.of_iso {X : Scheme.{u}} {f : X ⟶ Spec (.of
 /-- **The vanishing on an open subscheme for the induced compactification gives the vanishing for
 the extension by zero**: `RΓ_c(U_k̄, K) ≅ RΓ_c(X_k̄, j_{U!} K)`, Frobenius-equivariantly. -/
 theorem CompactSupportTraceVanishes.extensionByZero {X : Scheme.{u}} {f : X ⟶ Spec (.of k)}
-    {J : CompactificationOf (Over.mk f)} {U : Scheme.{u}} (jU : U ⟶ X) [IsOpenImmersion jU]
+    {J : AlgebraicGeometry.CompactificationOf (Over.mk f)} {U : Scheme.{u}} (jU : U ⟶ X) [IsOpenImmersion jU]
     {K : CochainComplex.Plus (EtaleModules.{u, 0} Λ U)}
     (h : CompactSupportTraceVanishes Λ kbar p q hcard (jU ≫ f) (J.restrictOpen jU) K) :
     CompactSupportTraceVanishes Λ kbar p q hcard f J
@@ -148,7 +148,7 @@ with `A`, `B` open, and the trace vanishes on `RΓ_c(A_k̄, K|_A)` and on `RΓ_c
 induced compactifications, it vanishes on `RΓ_c(W_k̄, K)`: by Step 1 of Tag 03UG along
 `0 → j_{A!} K|_A → K → i_{B*} K|_B → 0`, with `i_{B*} = j_{B!}` since `B` is also closed. -/
 theorem compactSupportTraceVanishes_of_isCompl {W : Scheme.{u}} (g : W ⟶ Spec (.of k))
-    (J : CompactificationOf (Over.mk g)) (A B : W.Opens) (hAB : IsCompl A B)
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk g)) (A B : W.Opens) (hAB : IsCompl A B)
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ W))
     (hA : CompactSupportTraceVanishes Λ kbar p q hcard (A.ι ≫ g) (J.restrictOpen A.ι)
       ((etaleModuleRestriction.{u, 0} Λ A.ι).mapCochainComplexPlus.obj K))
@@ -208,16 +208,16 @@ opens of `X`, and suppose that the trace vanishes on `RΓ_c(V_k̄, K|_V)` for ev
 `V ⟶ X` whose image is one of the `Z i` and every compactification of `V`. Then it vanishes for
 every open subscheme whose image is the union of finitely many (at least one) of the `Z i`. -/
 theorem compactSupportTraceVanishes_of_partition {X : Scheme.{u}} (fX : X ⟶ Spec (.of k))
-    {ι : Type*} (Z : ι → X.Opens) (hdisj : Pairwise fun i j => Disjoint (Z i) (Z j))
+    {ι : Type*} (Z : ι → X.Opens) (hdisj : _root_.Pairwise fun i j => Disjoint (Z i) (Z j))
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X))
     (hleaf : ∀ (V : Scheme.{u}) (e : V ⟶ X) [IsOpenImmersion e] (i : ι),
       Set.range e.base = Z i → ∀ (g : V ⟶ Spec (.of k)), g = e ≫ fX →
-        ∀ J : CompactificationOf (Over.mk g), CompactSupportTraceVanishes Λ kbar p q hcard g J
+        ∀ J : AlgebraicGeometry.CompactificationOf (Over.mk g), CompactSupportTraceVanishes Λ kbar p q hcard g J
           ((etaleModuleRestriction.{u, 0} Λ e).mapCochainComplexPlus.obj K))
     (s : Finset ι) (hs : s.Nonempty) :
     ∀ (V : Scheme.{u}) (e : V ⟶ X) [IsOpenImmersion e],
       Set.range e.base = ⋃ i ∈ s, (Z i : Set X) → ∀ (g : V ⟶ Spec (.of k)), g = e ≫ fX →
-        ∀ J : CompactificationOf (Over.mk g), CompactSupportTraceVanishes Λ kbar p q hcard g J
+        ∀ J : AlgebraicGeometry.CompactificationOf (Over.mk g), CompactSupportTraceVanishes Λ kbar p q hcard g J
           ((etaleModuleRestriction.{u, 0} Λ e).mapCochainComplexPlus.obj K) := by
   classical
   induction hs using Finset.Nonempty.cons_induction with
@@ -272,13 +272,13 @@ theorem compactSupportTraceVanishes_of_curveTraceCore [IsAlgClosed kbar] [CharP 
     [Algebra.IsAlgebraic k kbar]
     {hΛ : (Nat.card Λ : k) ≠ 0} (hcore : CurveTraceCore Λ k hΛ kbar p q hcard) {X : Scheme.{u}}
     (fX : X ⟶ Spec (.of k)) [LocallyOfFiniteType fX] [IsSeparated fX] (Z : X.Opens)
-    [IsIntegral Z] [IsAffine Z] (hZdim : topologicalKrullDim Z = 1) [Smooth (Z.ι ≫ fX)]
+    [AlgebraicGeometry.IsIntegral Z] [IsAffine Z] (hZdim : topologicalKrullDim Z = 1) [Smooth (Z.ι ≫ fX)]
     (hZrat : IsEmpty (rationalPoints (Z.ι ≫ fX))) (F : EtaleModules.{u, 0} Λ X)
     (hF : ∀ (V : Scheme.{u}) (e : V ⟶ X) [IsOpenImmersion e], Set.range e.base ⊆ Z →
       Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ V.smallEtaleTopology
         ((etaleModuleRestriction.{u, 0} Λ e).obj F))
     (V : Scheme.{u}) (e : V ⟶ X) [IsOpenImmersion e] (he : Set.range e.base = Z)
-    (g : V ⟶ Spec (.of k)) (hg : g = e ≫ fX) (J : CompactificationOf (Over.mk g)) :
+    (g : V ⟶ Spec (.of k)) (hg : g = e ≫ fX) (J : AlgebraicGeometry.CompactificationOf (Over.mk g)) :
     CompactSupportTraceVanishes Λ kbar p q hcard g J
       ((etaleModuleRestriction.{u, 0} Λ e).mapCochainComplexPlus.obj
         ⟨(CochainComplex.singleFunctor _ 0).obj F, CochainComplex.plus_singleFunctor_obj F⟩) := by
@@ -286,12 +286,12 @@ theorem compactSupportTraceVanishes_of_curveTraceCore [IsAlgClosed kbar] [CharP 
   let φ := IsOpenImmersion.isoOfRangeEq e Z.ι (by rw [Scheme.Opens.range_ι, he])
   have hφ : φ.hom ≫ Z.ι = e := IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
   have : Nonempty V := ⟨φ.inv (Nonempty.some inferInstance)⟩
-  have : IsIntegral V := isIntegral_of_isOpenImmersion φ.hom
+  have : AlgebraicGeometry.IsIntegral V := isIntegral_of_isOpenImmersion φ.hom
   have : IsAffine V := IsAffine.of_isIso φ.hom
   have : Smooth (e ≫ fX) := by rw [← hφ, Category.assoc]; infer_instance
   have : IsSeparated e := IsSeparated.isSeparated_of_mono e
   have : QuasiCompact (e ≫ fX) := quasiCompact_of_compactSpace _
-  have : IsCurve k (e ≫ fX) :=
+  have : AlgebraicGeometry.IsCurve k (e ≫ fX) :=
     { topologicalKrullDim_eq_one :=
         (IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso φ).isHomeomorph).trans hZdim }
   have : IsEmpty (rationalPoints (e ≫ fX)) := ⟨fun x => hZrat.false

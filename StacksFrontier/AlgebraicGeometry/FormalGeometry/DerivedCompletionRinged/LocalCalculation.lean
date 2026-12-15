@@ -88,9 +88,10 @@ from the nilpotence hypothesis inside its statement.
 * [Stacks Project, Tag 0CQI](https://stacks.math.columbia.edu/tag/0CQI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -315,7 +316,7 @@ theorem isDerivedComplete_derivedSectionsOverObject
     (hnil : ∀ (V : X.C) (g : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.obj (op V)),
       g ∈ 𝓘.toSubmodule.obj (op V) → IsNilpotent g)
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))) :
-    _root_.IsDerivedComplete (localIdeal X U f)
+    Stacks.IsDerivedComplete (localIdeal X U f)
       ((derivedSectionsOverObject X U).obj K) := by
   intro a ha
   obtain ⟨n, hn⟩ := isNilpotent_of_mem_localIdeal X 𝓘 U f hgen.1 hnil a ha
@@ -327,3 +328,4 @@ end Nilpotent
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -94,15 +94,17 @@ value universe of the formal algebraic spaces.
 * [Stacks Project, Tag 0AJC](https://stacks.math.columbia.edu/tag/0AJC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y Xred Yred : FppfSheaf B S hS} {f : X ⟶ Y} {iX : Xred ⟶ X} {iY : Yred ⟶ Y}
   {fred : Xred ⟶ Yred}
@@ -119,14 +121,14 @@ private theorem isQuasiCompactSpaceULift_pullback_of_affine
     (hiX : IsReduction B S hS X Xred iX) (hiY : IsReduction B S hS Y Yred iY)
     (hfred : fred ≫ iY = iX ≫ f)
     (hf : IsQuasiCompact B S hS f)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (η : (uliftYoneda.{u + 1}).obj U ⟶ Yred.obj) :
-    Space.IsQuasiCompactSpaceULift.{u + 1} B S hS (pullback η fred.hom) := by
+    Space.IsQuasiCompactSpaceULift.{u + 1} B S hS (Limits.pullback η fred.hom) := by
   -- the fibre product `U ×_Y X`, as a cartesian square of fppf sheaves and of presheaves
   let gs : yonedaSheaf B S hS U ⟶ Y := ⟨η ≫ iY.hom⟩
   have hWsheaf : IsPullback (pullback.fst gs f) (pullback.snd gs f) gs f :=
     IsPullback.of_hasPullback gs f
-  have hWqc : IsQuasiCompactSpace B S hS (pullback gs f) :=
+  have hWqc : IsQuasiCompactSpace B S hS (Limits.pullback gs f) :=
     hf U hU gs _ _ _ hWsheaf
   have hW : IsPullback (pullback.fst gs f).hom (pullback.snd gs f).hom (η ≫ iY.hom) f.hom :=
     hWsheaf.map (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
@@ -153,9 +155,9 @@ private theorem isQuasiCompactSpaceULift_pullback_of_affine
       ((BigFppfOver.toScheme B S hS).map snd)).compactSpace
   -- the composite is surjective on points
   have hsnd : Function.Surjective
-      (Space.pointsMapULift.{u + 1} B S hS (pullback a c) (pullback.snd a c)) := by
+      (Space.pointsMapULift.{u + 1} B S hS (Limits.pullback a c) (pullback.snd a c)) := by
     intro p
-    obtain ⟨t, ht⟩ := ha (Space.pointsMapULift.{u + 1} B S hS (pullback η fred.hom) c p)
+    obtain ⟨t, ht⟩ := ha (Space.pointsMapULift.{u + 1} B S hS (Limits.pullback η fred.hom) c p)
     obtain ⟨v, -, hv⟩ := Space.exists_point_of_isPullbackULift B S hS hsq t p ht
     exact ⟨v, hv⟩
   have hcomp : Function.Surjective (Space.pointsMapULift.{u + 1} B S hS
@@ -202,3 +204,4 @@ theorem IsQuasiCompactOnSchemeBaseChanges.isQuasiCompactOnReductions
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

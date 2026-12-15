@@ -41,9 +41,10 @@ and tag 08CJ.
 * [Stacks Project, Tag 08DN](https://stacks.math.columbia.edu/tag/08DN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open StrictlyPerfect RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
@@ -53,6 +54,7 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The image and the kernel -/
 
@@ -62,7 +64,7 @@ of `D^{≤ 0}` lies in `D^{≤ 0}`.
 
 For a module placed in degree zero the upper end of the Tor-amplitude condition is therefore
 automatic, and only the vanishing below the lower end has to be proved. -/
-theorem isZero_homology_derTensor_single_single {Y : RingedSpace.{u, u}}
+theorem isZero_homology_derTensor_single_single {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     (M N : OXMod.{u, u} Y) (i : ℤ) (hi : 0 < i) :
     IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y) i).obj
       (((Stacks.Cohomology.TorAmplitude.derTensor Y).tensor.obj
@@ -87,7 +89,7 @@ theorem isZero_homology_derTensor_single_single {Y : RingedSpace.{u, u}}
 
 /-- The kernel of an epimorphism of `𝒪_Y`-modules is perfect of Tor dimension at most one as soon
 as its source and target are. -/
-private theorem isPerfectTorLEOne_kernel_of_epi {Y : Scheme.{u}}
+private theorem isPerfectTorLEOne_kernel_of_epi {Y : AlgebraicGeometry.Scheme.{u}}
     {B C : OXMod.{u, u} Y.toRingedSpace} (f : B ⟶ C) [Epi f] (hB : IsPerfectTorLEOne Y B)
     (hC : IsPerfectTorLEOne Y C) : IsPerfectTorLEOne Y (kernel f) := by
   have hT : (ShortComplex.kernelSequence f).ShortExact :=
@@ -122,7 +124,7 @@ cokernel of `φ` are.
 
 This is Stacks tag 08CR and the Tor amplitude of the short exact sequence
 `0 ⟶ Im(φ) ⟶ 𝒢 ⟶ Coker(φ) ⟶ 0`, the image being the kernel of the cokernel. -/
-theorem isPerfectTorLEOne_abelianImage_of_cokernel {Y : Scheme.{u}}
+theorem isPerfectTorLEOne_abelianImage_of_cokernel {Y : AlgebraicGeometry.Scheme.{u}}
     {F G : OXMod.{u, u} Y.toRingedSpace}
     (φ : F ⟶ G) (hG : IsPerfectTorLEOne Y G) (hC : IsPerfectTorLEOne Y (cokernel φ)) :
     IsPerfectTorLEOne Y (Abelian.image φ) :=
@@ -133,7 +135,7 @@ dimension at most one as soon as `ℱ` and the image of `φ` are.
 
 This is Stacks tag 08CR and the Tor amplitude of the short exact sequence
 `0 ⟶ Ker(φ) ⟶ ℱ ⟶ Im(φ) ⟶ 0`. -/
-theorem isPerfectTorLEOne_kernel {Y : Scheme.{u}} {F G : OXMod.{u, u} Y.toRingedSpace}
+theorem isPerfectTorLEOne_kernel {Y : AlgebraicGeometry.Scheme.{u}} {F G : OXMod.{u, u} Y.toRingedSpace}
     (φ : F ⟶ G) (hF : IsPerfectTorLEOne Y F) (hI : IsPerfectTorLEOne Y (Abelian.image φ)) :
     IsPerfectTorLEOne Y (kernel φ) :=
   (isPerfectTorLEOne_kernel_of_epi (Abelian.factorThruImage φ) hF hI).of_iso
@@ -161,13 +163,13 @@ image — the source's "kernel of the cokernel" — and then the kernel are
 `AlgebraicGeometry.isPerfectTorLEOne_kernel`. -/
 @[stacks 0ESV "the U-admissible blowup after which the kernel, image and cokernel of the \
 pullback of φ are perfect of Tor dimension ≤ 1"]
-theorem exists_admissibleBlowup_isPerfectTorLEOne_ker_im_coker {X : Scheme.{u}}
+theorem exists_admissibleBlowup_isPerfectTorLEOne_ker_im_coker {X : AlgebraicGeometry.Scheme.{u}}
     (F G : OXMod.{u, u} X.toRingedSpace) (φ : F ⟶ G)
     (hF : IsPerfectTorLEOne X F) (hG : IsPerfectTorLEOne X G)
     (U : X.Opens) (hU : Scheme.Opens.IsSchemeTheoreticallyDense U)
     (_hFU : IsZero ((modulePullback U.ι.toLRSHom.toShHom).obj F))
     (hGU : IsZero ((modulePullback U.ι.toLRSHom.toShHom).obj G)) :
-    ∃ (X' : Scheme.{u}) (b : X' ⟶ X), Stacks.Blowup.IsAdmissibleBlowup U b ∧
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (b : X' ⟶ X), Stacks.Blowup.IsAdmissibleBlowup U b ∧
       IsPerfectTorLEOne X' (kernel ((modulePullback b.toLRSHom.toShHom).map φ)) ∧
       IsPerfectTorLEOne X' (Abelian.image ((modulePullback b.toLRSHom.toShHom).map φ)) ∧
       IsPerfectTorLEOne X' (cokernel ((modulePullback b.toLRSHom.toShHom).map φ)) := by
@@ -209,7 +211,8 @@ theorem exists_admissibleBlowup_isPerfectTorLEOne_ker_im_coker {X : Scheme.{u}}
   have hz0 : ((-1 : ℤ) + 1) = 0 := by norm_num
   rw [hz0] at hfpH
   have hfpC : SheafOfModules.IsFinitePresentation
-      (R := structureSheafOfRings X.toRingedSpace) (cokernel φ) := hfpH.of_iso eC
+      (R := structureSheafOfRings X.toRingedSpace) (cokernel φ) :=
+    Stacks.SheafOfModules.IsFinitePresentation.of_iso.{u, u, u} hfpH eC
   have hfpC' : ((cokernel φ : X.Modules)).IsFinitePresentation := hfpC
   -- The cokernel vanishes over `U`, because `𝒢` does and pullback is right exact.
   have hpc₀ : PreservesFiniteColimits (modulePullback U.ι.toLRSHom.toShHom) :=
@@ -221,7 +224,7 @@ theorem exists_admissibleBlowup_isPerfectTorLEOne_ker_im_coker {X : Scheme.{u}}
       Category.comp_id]
     exact hGU.eq_zero_of_src _
   have hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj (cokernel φ)) 0 :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj (cokernel φ)) 0 :=
     isFiniteLocallyFreeOfRank_zero_of_isZero hCU
   -- The blowup of `X` in the zeroth Fitting ideal of the cokernel.
   set I : X.IdealSheafData := fittingIdeal (cokernel φ) ((0 : ℕ) : ℤ) with hIdef
@@ -229,7 +232,7 @@ theorem exists_admissibleBlowup_isPerfectTorLEOne_ker_im_coker {X : Scheme.{u}}
     isAdmissibleBlowup_fittingIdeal (cokernel φ) U 0 hrank
   -- Tag 0ESN (4): the pullback of the cokernel is perfect of Tor dimension at most one.
   have hCpull : IsPerfectTorLEOne (blowUp I)
-      ((Scheme.Modules.pullback (blowUpToBase I)).obj (cokernel φ)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (blowUpToBase I)).obj (cokernel φ)) :=
     isPerfect_and_hasTorAmplitude_modulePullback_fittingBlowUp (cokernel φ) U 0 hU hrank
   have hpc₁ : PreservesFiniteColimits (modulePullback (blowUpToBase I).toLRSHom.toShHom) :=
     RingedSpaceModuleAdjunction.preservesFiniteColimits_modulePullback _
@@ -255,3 +258,4 @@ theorem exists_admissibleBlowup_isPerfectTorLEOne_ker_im_coker {X : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

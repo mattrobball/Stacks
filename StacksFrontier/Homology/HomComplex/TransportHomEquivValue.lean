@@ -46,9 +46,10 @@ tag.
 * [Stacks Project, Tag 0E1W](https://stacks.math.columbia.edu/tag/0E1W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u₁ u₂ v₁ v₂ w₁ w₂
 
@@ -141,3 +142,4 @@ public theorem derivedHomAdjunctionOverRing_homEquiv_comp_functor_map
 end StacksDraft.DerivedHom
 
 end
+end Stacks

@@ -124,13 +124,15 @@ site rather than the structure sheaf of a ringed site; a ringed site `X` is the 
   differential graded algebras and their homomorphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a m w z v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -154,7 +156,7 @@ homomorphism over an object of the site. -/
 def LocalHom.ofDgHom {K L : DifferentialGradedModule.{t, a, m} A} (g : K ⟶ L) (U : C) :
     LocalHom K L 0 U where
   app i j hij V := (castHom L.complex.X ((add_zero i).symm.trans hij) (Opposite.op V.left)).comp
-    (homSections (g.toHomologicalComplex.f i) (Opposite.op V.left))
+    (Root.SheafOfModules.homSections (g.toHomologicalComplex.f i) (Opposite.op V.left))
   map_smul i j hij V r x := by
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, homSections_smul, castHom_smul]
   naturality i j hij {V W} q x := by
@@ -189,8 +191,8 @@ def LocalHom.diffDefect {K : DifferentialGradedModule.{t, a, w} A}
     {L : DifferentialGradedModule.{t, a, z} A} {U : C} (h : LocalHom K L 0 U) :
     LocalHom K L 1 U where
   app i j hij V :=
-    (homSections (L.complex.d i j) (Opposite.op V.left)).comp (h.app i i (add_zero i) V) -
-      (h.app j j (add_zero j) V).comp (homSections (K.complex.d i j) (Opposite.op V.left))
+    (Root.SheafOfModules.homSections (L.complex.d i j) (Opposite.op V.left)).comp (h.app i i (add_zero i) V) -
+      (h.app j j (add_zero j) V).comp (Root.SheafOfModules.homSections (K.complex.d i j) (Opposite.op V.left))
   map_smul i j hij V r x := by
     simp only [AddMonoidHom.sub_apply, AddMonoidHom.coe_comp, Function.comp_apply,
       h.map_smul, homSections_smul, smul_sub]
@@ -529,7 +531,7 @@ def extensionDescendApp (f : M ⟶ (restriction.{t, a, m} φ hφ).obj L) (i j k 
   AddMonoidHom.mk'
     (fun x => (castHom L.complex.X (show i + j = k by omega) (Opposite.op V.left)).comp
       (((L.mul i j).app (Opposite.op V.left)
-          (homSections (restrictionHomComponent φ hφ f i) (Opposite.op V.left) x)).comp
+          (Root.SheafOfModules.homSections (restrictionHomComponent φ hφ f i) (Opposite.op V.left) x)).comp
         (toBimoduleSection φ hφ j (Opposite.op V.left))))
     (fun x x' => AddMonoidHom.ext fun y => by
       simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.add_apply, map_add])
@@ -542,7 +544,7 @@ theorem extensionDescendApp_apply (f : M ⟶ (restriction.{t, a, m} φ hφ).obj 
     extensionDescendApp φ hφ f i j k hijk V x y =
       castHom L.complex.X (show i + j = k by omega) (Opposite.op V.left)
         ((L.mul i j).app (Opposite.op V.left)
-          (homSections (restrictionHomComponent φ hφ f i) (Opposite.op V.left) x)
+          (Root.SheafOfModules.homSections (restrictionHomComponent φ hφ f i) (Opposite.op V.left) x)
           (toBimoduleSection φ hφ j (Opposite.op V.left) y)) :=
   rfl
 
@@ -853,3 +855,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

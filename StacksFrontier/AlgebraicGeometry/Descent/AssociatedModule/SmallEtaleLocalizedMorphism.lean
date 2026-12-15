@@ -61,15 +61,17 @@ equivalence of ringed topoi.
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S T : Scheme.{u}) (hS : B.Contains S) (hT : B.Contains T)
+variable (B : BigEtaleSite.{u}) (S T : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hT : B.Contains T)
 
 /-- **Stacks 04IF for the small étale ringed topoi of schemes.**  Let
 `ψ : (S_étale, 𝒪_S) ⟶ (T_étale, 𝒪_T)` be a morphism of the small étale ringed topoi of two
@@ -102,3 +104,4 @@ def localizedSmallModelMorphism
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

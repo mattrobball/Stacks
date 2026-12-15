@@ -49,15 +49,17 @@ the spectrum of a field is reduced.
 * [Stacks Project, Tag 0AIN](https://stacks.math.columbia.edu/tag/0AIN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A representable thickening is open on points.** Let `W` be open in the point space of the
 source and let `a : U ⟶ G` be a scheme-valued point of the target. Pulling the thickening back
@@ -145,7 +147,7 @@ theorem isHomeomorph_pointsMapULift_of_isRepresentableThickeningULift
 
 namespace IsReduction
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Xred : FppfSheaf B S hS} {i : Xred ⟶ X}
 
 /-- **The inclusion of a reduction is open on points.** Let `W ⊆ |X_red|` be open and let
@@ -204,3 +206,4 @@ end IsReduction
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

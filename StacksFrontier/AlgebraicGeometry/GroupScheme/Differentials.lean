@@ -52,21 +52,23 @@ field the pulled-back factor is a vector space, so `Ω_{G/S}` is a free module.
 * [BookAV, Proposition 3.15]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.GroupSchemeDifferentials
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {S G : Scheme.{u}} (f : G ⟶ S) [GrpObj (Over.mk f)]
+variable {S G : AlgebraicGeometry.Scheme.{u}} (f : G ⟶ S) [GrpObj (Over.mk f)]
 
 /-- The multiplication of a group scheme as a morphism of schemes `G ×_S G ⟶ G`. -/
-noncomputable def mul : pullback f f ⟶ G := (μ[Over.mk f]).left
+noncomputable def mul : Limits.pullback f f ⟶ G := (μ[Over.mk f]).left
 
 /-- The identity section of a group scheme as a morphism of schemes `S ⟶ G`. -/
 noncomputable def identity : S ⟶ G := (η[Over.mk f]).left
@@ -102,7 +104,7 @@ lemma isPullback_mul : IsPullback (mul f) (pullback.snd f f) f f := by
     simp [shearIso]
 
 /-- The morphism `(e ∘ f, 1) : G ⟶ G ×_S G`. -/
-noncomputable def unitSection : G ⟶ pullback f f :=
+noncomputable def unitSection : G ⟶ Limits.pullback f f :=
   (lift (toUnit (Over.mk f) ≫ η[Over.mk f]) (𝟙 (Over.mk f))).left
 
 /-- The composite of `(e ∘ f, 1)` with multiplication is the identity. -/
@@ -129,16 +131,16 @@ sides are identified with `Ω_{(G ×_S G)/G}` by the base change isomorphism of
 [Stacks, Tag 01V0], applied to the cartesian square of `isPullback_mul` and to the standard
 pullback square. -/
 noncomputable def shearDifferentialsIso :
-    (Scheme.Modules.pullback (mul f)).obj (relativeDifferentials f) ≅
-      (Scheme.Modules.pullback (pullback.fst f f)).obj (relativeDifferentials f) :=
-  haveI : IsIso (relativeDifferentialsMap (mul f) f (pullback.snd f f) f (isPullback_mul f).w) :=
-    isIso_relativeDifferentialsMap_of_isPullback (mul f) (pullback.snd f f) f f (isPullback_mul f)
-  haveI : IsIso (relativeDifferentialsMap (pullback.fst f f) f (pullback.snd f f) f
+    (AlgebraicGeometry.Scheme.Modules.pullback (mul f)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f f)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) :=
+  haveI : IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (mul f) f (pullback.snd f f) f (isPullback_mul f).w) :=
+    AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsMap_of_isPullback (mul f) (pullback.snd f f) f f (isPullback_mul f)
+  haveI : IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (pullback.fst f f) f (pullback.snd f f) f
       (IsPullback.of_hasPullback f f).w) :=
-    isIso_relativeDifferentialsMap_of_isPullback (pullback.fst f f) (pullback.snd f f) f f
+    AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsMap_of_isPullback (pullback.fst f f) (pullback.snd f f) f f
       (IsPullback.of_hasPullback f f)
-  (asIso (relativeDifferentialsMap (mul f) f (pullback.snd f f) f (isPullback_mul f).w)).trans
-    (asIso (relativeDifferentialsMap (pullback.fst f f) f (pullback.snd f f) f
+  (asIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (mul f) f (pullback.snd f f) f (isPullback_mul f).w)).trans
+    (asIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (pullback.fst f f) f (pullback.snd f f) f
       (IsPullback.of_hasPullback f f).w)).symm
 
 /-- **The canonical isomorphism `Ω_{G/S} ≅ f^*e^*Ω_{G/S}`.**  The sheaf of relative
@@ -147,21 +149,21 @@ section. -/
 @[stacks 047I "the composite Ω_{G/S} ≅ f^*e^*Ω_{G/S} of the chain of isomorphisms",
   sga "3 II 4.11.4" "(a)"]
 noncomputable def relativeDifferentialsIsoPullbackIdentity :
-    relativeDifferentials f ≅
-      (Scheme.Modules.pullback f).obj
-        ((Scheme.Modules.pullback (identity f)).obj (relativeDifferentials f)) :=
-  ((Scheme.Modules.pullbackId G).app (relativeDifferentials f)).symm ≪≫
-  (Scheme.Modules.pullbackCongr (unitSection_mul f).symm).app (relativeDifferentials f) ≪≫
-  ((Scheme.Modules.pullbackComp (unitSection f) (mul f)).app (relativeDifferentials f)).symm ≪≫
-  (Scheme.Modules.pullback (unitSection f)).mapIso (shearDifferentialsIso f) ≪≫
-  (Scheme.Modules.pullbackComp (unitSection f) (pullback.fst f f)).app
-    (relativeDifferentials f) ≪≫
-  (Scheme.Modules.pullbackCongr (unitSection_fst f)).app (relativeDifferentials f) ≪≫
-  ((Scheme.Modules.pullbackComp f (identity f)).app (relativeDifferentials f)).symm
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback f).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (identity f)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) :=
+  ((AlgebraicGeometry.Scheme.Modules.pullbackId G).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)).symm ≪≫
+  (AlgebraicGeometry.Scheme.Modules.pullbackCongr (unitSection_mul f).symm).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) ≪≫
+  ((AlgebraicGeometry.Scheme.Modules.pullbackComp (unitSection f) (mul f)).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)).symm ≪≫
+  (AlgebraicGeometry.Scheme.Modules.pullback (unitSection f)).mapIso (shearDifferentialsIso f) ≪≫
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp (unitSection f) (pullback.fst f f)).app
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) ≪≫
+  (AlgebraicGeometry.Scheme.Modules.pullbackCongr (unitSection_fst f)).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) ≪≫
+  ((AlgebraicGeometry.Scheme.Modules.pullbackComp f (identity f)).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)).symm
 
 /-- The identity section of a group scheme is an immersion. -/
 @[ega "IV 16.2.3" "special case"]
-instance isImmersion_identity : IsImmersion (identity f) :=
+instance isImmersion_identity : AlgebraicGeometry.IsImmersion (identity f) :=
   Stacks.ConormalSequenceSplit.isImmersion_of_section f (identity f) (identity_comp f)
 
 /-- **The conormal sheaf of the identity section**, `𝒞_{S/G} ≅ e^*Ω_{G/S}`: the first arrow of the
@@ -169,7 +171,7 @@ conormal sequence of the immersion `e`, which is an isomorphism because `e` is a
 ([Stacks, Tag 0474]). -/
 noncomputable def conormalIsoPullbackIdentity :
     (Stacks.AlgebraicGeometry.RegularIdealSheaf.conormalSheaf (identity f) : S.Modules) ≅
-      (Scheme.Modules.pullback (identity f)).obj (relativeDifferentials f) :=
+      (AlgebraicGeometry.Scheme.Modules.pullback (identity f)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) :=
   haveI := Stacks.ConormalSequenceSplit.isIso_conormalDifferential_of_section f (identity f)
     (identity_comp f)
   asIso (Stacks.ConormalSequenceRight.conormalDifferential (identity f) f)
@@ -189,11 +191,11 @@ conormal sequence of `e`. -/
 is the conormal sheaf of the identity section e: f^* of the first arrow of the conormal sequence
 of e, an isomorphism by Tag 0474"]
 noncomputable def pullbackConormalIsoPullbackIdentity :
-    (Scheme.Modules.pullback f).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj
         (Stacks.AlgebraicGeometry.RegularIdealSheaf.conormalSheaf (identity f) : S.Modules) ≅
-      (Scheme.Modules.pullback f).obj
-        ((Scheme.Modules.pullback (identity f)).obj (relativeDifferentials f)) :=
-  (Scheme.Modules.pullback f).mapIso (conormalIsoPullbackIdentity f)
+      (AlgebraicGeometry.Scheme.Modules.pullback f).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (identity f)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) :=
+  (AlgebraicGeometry.Scheme.Modules.pullback f).mapIso (conormalIsoPullbackIdentity f)
 
 /-- **The first isomorphism of the chain**, `Ω_{G/S} ≅ f^*𝒞_{S/G}`, where
 `𝒞_{S/G}` is the conormal sheaf of the identity section `e`: the shearing isomorphism
@@ -201,8 +203,8 @@ noncomputable def pullbackConormalIsoPullbackIdentity :
 @[stacks 047I "the first isomorphism of the chain, Ω_{G/S} ≅ f^*𝒞_{S/G}, where 𝒞_{S/G} is the
 conormal sheaf of the identity section e"]
 noncomputable def relativeDifferentialsIsoPullbackConormal :
-    relativeDifferentials f ≅
-      (Scheme.Modules.pullback f).obj
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback f).obj
         (Stacks.AlgebraicGeometry.RegularIdealSheaf.conormalSheaf (identity f) : S.Modules) :=
   relativeDifferentialsIsoPullbackIdentity f ≪≫ (pullbackConormalIsoPullbackIdentity f).symm
 
@@ -216,30 +218,31 @@ lemma relativeDifferentialsIsoPullbackConormal_trans :
 
 /-- **A quasi-coherent module on the spectrum of a field is free.** -/
 theorem exists_free_iso_of_isQuasicoherent_spec_field (k : Type u) [Field k]
-    (N : (Spec (CommRingCat.of k)).Modules) [N.IsQuasicoherent] :
+    (N : (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules) [N.IsQuasicoherent] :
     ∃ I : Type u,
-      Nonempty (N ≅ SheafOfModules.free (R := (Spec (CommRingCat.of k)).ringCatSheaf) I) := by
+      Nonempty (N ≅ SheafOfModules.free (R := (AlgebraicGeometry.Spec (CommRingCat.of k)).ringCatSheaf) I) := by
   let R : CommRingCat.{u} := CommRingCat.of k
-  let V : ModuleCat.{u} R := (modulesSpecToSheaf.obj N).presheaf.obj (.op ⊤)
+  let V : ModuleCat.{u} R := (AlgebraicGeometry.modulesSpecToSheaf.obj N).presheaf.obj (.op ⊤)
   let _ : Field (R : Type u) := inferInstanceAs (Field k)
   let b := Module.Basis.ofVectorSpace (R : Type u) (V : Type u)
   refine ⟨Module.Basis.ofVectorSpaceIndex (R : Type u) (V : Type u), ⟨?_⟩⟩
-  exact (asIso N.fromTildeΓ).symm ≪≫ (tilde.functor R).mapIso b.repr.toModuleIso ≪≫
-    tildeFinsupp _
+  exact (asIso N.fromTildeΓ).symm ≪≫ (AlgebraicGeometry.tilde.functor R).mapIso b.repr.toModuleIso ≪≫
+    AlgebraicGeometry.tildeFinsupp _
 
 /-- **Freeness over a field.**  If the base is the spectrum of a field, the sheaf of relative
 differentials of a group scheme is a free `𝒪_G`-module. -/
 @[stacks 047I "freeness over a field", sga "3 II 4.11.4" "(a) over a field"]
-theorem exists_free_iso_relativeDifferentials_of_field (k : Type u) [Field k] (G : Scheme.{u})
-    (f : G ⟶ Spec (CommRingCat.of k)) [GrpObj (Over.mk f)] :
+theorem exists_free_iso_relativeDifferentials_of_field (k : Type u) [Field k] (G : AlgebraicGeometry.Scheme.{u})
+    (f : G ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [GrpObj (Over.mk f)] :
     ∃ I : Type u,
-      Nonempty (relativeDifferentials f ≅
+      Nonempty (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ≅
         SheafOfModules.free (R := G.ringCatSheaf) I) := by
   obtain ⟨I, ⟨e⟩⟩ := exists_free_iso_of_isQuasicoherent_spec_field k
-    ((Scheme.Modules.pullback (identity f)).obj (relativeDifferentials f))
+    ((AlgebraicGeometry.Scheme.Modules.pullback (identity f)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))
   exact ⟨I, ⟨relativeDifferentialsIsoPullbackIdentity f ≪≫
-    (Scheme.Modules.pullback f).mapIso e ≪≫ Scheme.Modules.pullbackFreeIso f I⟩⟩
+    (AlgebraicGeometry.Scheme.Modules.pullback f).mapIso e ≪≫ Scheme.Modules.pullbackFreeIso f I⟩⟩
 
 end AlgebraicGeometry.GroupSchemeDifferentials
 
 end
+end Stacks

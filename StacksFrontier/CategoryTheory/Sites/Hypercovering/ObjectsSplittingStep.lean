@@ -120,7 +120,7 @@ variable {A : Type u} [Category.{v} A]
 /-- **A colimit cofan stays a colimit after reindexing.** The index type is moved along an
 equivalence, the summands are identified one by one and the vertex is identified, and the legs are
 required to correspond. -/
-def Cofan.isColimitOfReindex {ι ι' : Type*} (ε : ι ≃ ι') {g : ι → A} {g' : ι' → A}
+def _root_.Stacks.CategoryTheory.Limits.Cofan.isColimitOfReindex {ι ι' : Type*} (ε : ι ≃ ι') {g : ι → A} {g' : ι' → A}
     {P P' : A} (hP : P = P') (hg : ∀ i, g' (ε i) = g i)
     {c : ∀ i, g i ⟶ P} {c' : ∀ i', g' i' ⟶ P'}
     (hc : ∀ i, c' (ε i) = eqToHom (hg i) ≫ c i ≫ eqToHom hP)
@@ -148,14 +148,14 @@ def Cofan.isColimitOfReindex {ι ι' : Type*} (ε : ι ≃ ι') {g : ι → A} {
 /-- A cofan on a family extended by one more member at `none`. This is the shape of the
 degree-`M + 1` coproduct decomposition of a one-step extension: a new nondegenerate part together
 with the degenerate summands. -/
-def Cofan.cons {𝒜 : Type} (Z : A) (g : 𝒜 → A) {P : A} (z : Z ⟶ P) (σ : ∀ a, g a ⟶ P) :
+def _root_.Stacks.CategoryTheory.Limits.Cofan.cons {𝒜 : Type} (Z : A) (g : 𝒜 → A) {P : A} (z : Z ⟶ P) (σ : ∀ a, g a ⟶ P) :
     Cofan (Option.elim' Z g) :=
   Cofan.mk P fun o ↦ o.rec z σ
 
 /-- The vertex of `Cofan.cons Z g z σ` is `P`. -/
 @[simp]
-theorem Cofan.cons_pt {𝒜 : Type} (Z : A) (g : 𝒜 → A) {P : A} (z : Z ⟶ P) (σ : ∀ a, g a ⟶ P) :
-    (Cofan.cons Z g z σ).pt = P := rfl
+theorem _root_.Stacks.CategoryTheory.Limits.Cofan.cons_pt {𝒜 : Type} (Z : A) (g : 𝒜 → A) {P : A} (z : Z ⟶ P) (σ : ∀ a, g a ⟶ P) :
+    (Stacks.CategoryTheory.Limits.Cofan.cons Z g z σ).pt = P := rfl
 
 end Cofan
 
@@ -167,10 +167,10 @@ variable {D : Type u} [Category.{v} D] {𝒜 : Type} {g : 𝒜 → FormalCoprodu
 a coproduct.** This generalises `FormalCoproduct.isColimitCofanOfType`, which is the special case
 where the index map is the tautological one; it is how a coproduct decomposition of a concretely
 built semi-representable object is recognised. -/
-noncomputable def isColimitCofanOfBijective (t : Cofan g)
+noncomputable def _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.isColimitCofanOfBijective (t : Cofan g)
     (hbij : Function.Bijective fun p : (a : 𝒜) × (g a).I ↦ (t.inj p.1).f p.2)
     (hiso : ∀ (a : 𝒜) (k : (g a).I), IsIso ((t.inj a).φ k)) : IsColimit t := by
-  refine IsColimit.ofIsoColimit (isColimitCofanOfType g)
+  refine IsColimit.ofIsoColimit (Stacks.CategoryTheory.Limits.FormalCoproduct.isColimitCofanOfType g)
     (Cocone.ext (isoOfComponents (Equiv.ofBijective _ hbij)
       (fun p ↦ @asIso _ _ _ _ _ (hiso p.1 p.2))) ?_)
   rintro ⟨a⟩
@@ -189,17 +189,17 @@ namespace CategoryTheory.SimplicialObject.Truncated
 variable {A : Type u} [Category.{v} A] {M : ℕ}
 
 /-- An index out of a simplex, read one truncation level higher. -/
-def EpiOut.raise {S : SimplexCategory} (j : EpiOut M S) : EpiOut (M + 1) S :=
+def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.raise {S : SimplexCategory} (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M S) : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut (M + 1) S :=
   ⟨⟨j.target.obj, j.target.property.trans (Nat.le_succ M)⟩, j.hom, j.2.property⟩
 
 /-- An index whose target is `M`-truncated, read one truncation level lower. -/
-def EpiOut.lowerOf {S : SimplexCategory} (j : EpiOut (M + 1) S) (h : j.target.obj.len ≤ M) :
-    EpiOut M S := ⟨⟨j.target.obj, h⟩, j.hom, j.2.property⟩
+def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.lowerOf {S : SimplexCategory} (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut (M + 1) S) (h : j.target.obj.len ≤ M) :
+    Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M S := ⟨⟨j.target.obj, h⟩, j.hom, j.2.property⟩
 
 /-- **For a simplex of dimension at most `M` the indices out of it do not depend on whether the
 ambient truncation level is `M` or `M + 1`**, because an epimorphism cannot raise the dimension. -/
-def EpiOut.equivSucc {S : SimplexCategory} (hS : S.len ≤ M) : EpiOut M S ≃ EpiOut (M + 1) S where
-  toFun := EpiOut.raise
+def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.equivSucc {S : SimplexCategory} (hS : S.len ≤ M) : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M S ≃ Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut (M + 1) S where
+  toFun := Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.raise
   invFun j := j.lowerOf ((SimplexCategory.len_le_of_epi j.hom).trans hS)
   left_inv _ := rfl
   right_inv _ := rfl
@@ -207,9 +207,9 @@ def EpiOut.equivSucc {S : SimplexCategory} (hS : S.len ≤ M) : EpiOut M S ≃ E
 /-- **The indices out of `⦋M + 1⦌` at truncation level `M + 1` are the identity together with the
 indices at level `M`.** An index whose target has dimension `M + 1` is the identity, its
 epimorphism being an isomorphism of `SimplexCategory` and hence an identity. -/
-def EpiOut.equivSuccTop :
-    Option (EpiOut M ⦋M + 1⦌) ≃ EpiOut (M + 1) (⦋M + 1⦌ : SimplexCategory) where
-  toFun o := o.elim (EpiOut.id (M + 1) ⟨⦋M + 1⦌, le_rfl⟩) EpiOut.raise
+def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.equivSuccTop :
+    Option (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M ⦋M + 1⦌) ≃ Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut (M + 1) (⦋M + 1⦌ : SimplexCategory) where
+  toFun o := o.elim (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.id (M + 1) ⟨⦋M + 1⦌, le_rfl⟩) Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.raise
   invFun j := if h : j.target.obj.len ≤ M then some (j.lowerOf h) else none
   left_inv o := by
     rcases o with _ | j
@@ -223,36 +223,36 @@ def EpiOut.equivSuccTop :
     · rw [dite_eq_right h]
       obtain ⟨t, e, he⟩ := j
       obtain rfl : t = ⟨⦋M + 1⦌, le_rfl⟩ :=
-        ObjectProperty.FullSubcategory.ext (SimplexCategory.Truncated.obj_eq_mk_of_not_le h)
+        ObjectProperty.FullSubcategory.ext (Stacks.SimplexCategory.Truncated.obj_eq_mk_of_not_le h)
       obtain rfl : e = 𝟙 _ := SimplexCategory.eq_id_of_epi e
       rfl
 
 /-- Composing an index with the identity index at its target gives it back. -/
-theorem EpiOut.comp_epiOutId {S : SimplexCategory} (j : EpiOut M S) :
-    EpiOut.comp j.hom (EpiOut.id M j.target) = j :=
-  congrArg (fun q : { e : S ⟶ j.target.obj // Epi e } ↦ (⟨j.target, q⟩ : EpiOut M S))
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp_epiOutId {S : SimplexCategory} (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M S) :
+    Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp j.hom (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.id M j.target) = j :=
+  congrArg (fun q : { e : S ⟶ j.target.obj // Epi e } ↦ (⟨j.target, q⟩ : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M S))
     (Subtype.ext (Category.comp_id j.hom))
 
 /-- A functor on truncated simplices sends the identity morphism to the identity. -/
-private theorem map_homMk_id {n : ℕ} (F : (SimplexCategory.Truncated n)ᵒᵖ ⥤ A)
+private theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.map_homMk_id {n : ℕ} (F : (SimplexCategory.Truncated n)ᵒᵖ ⥤ A)
     (x : SimplexCategory.Truncated n) :
     F.map (ObjectProperty.homMk (X := x) (Y := x) (𝟙 x.obj)).op = 𝟙 (F.obj (op x)) :=
   F.map_id (op x)
 
 namespace ExtensionData
 
-variable {Y : SimplicialObject.Truncated A M} (D : ExtensionData Y)
+variable {Y : SimplicialObject.Truncated A M} (D : Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData Y)
 
 /-- `ExtensionData.obj_of_le`, spelled through `ExtensionData.extend`. -/
-theorem extend_obj_of_le {x : SimplexCategory.Truncated (M + 1)} (h : x.obj.len ≤ M) :
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData.extend_obj_of_le {x : SimplexCategory.Truncated (M + 1)} (h : x.obj.len ≤ M) :
     D.extend.obj (op x) = Y.obj (op ⟨x.obj, h⟩) := D.obj_of_le h
 
 /-- `ExtensionData.obj_of_not_le`, spelled through `ExtensionData.extend`. -/
-theorem extend_obj_of_not_le {x : SimplexCategory.Truncated (M + 1)} (h : ¬ x.obj.len ≤ M) :
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData.extend_obj_of_not_le {x : SimplexCategory.Truncated (M + 1)} (h : ¬ x.obj.len ≤ M) :
     D.extend.obj (op x) = D.pt := D.obj_of_not_le h
 
 /-- `ExtensionData.map_of_le_le`, spelled through `ExtensionData.extend`. -/
-theorem extend_map_of_le_le {a b : SimplexCategory.Truncated (M + 1)} (f : a.obj ⟶ b.obj)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData.extend_map_of_le_le {a b : SimplexCategory.Truncated (M + 1)} (f : a.obj ⟶ b.obj)
     (ha : a.obj.len ≤ M) (hb : b.obj.len ≤ M) :
     D.extend.map (ObjectProperty.homMk (X := a) (Y := b) f).op
       = eqToHom (D.extend_obj_of_le hb)
@@ -261,58 +261,58 @@ theorem extend_map_of_le_le {a b : SimplexCategory.Truncated (M + 1)} (f : a.obj
         ≫ eqToHom (D.extend_obj_of_le ha).symm := D.map_of_le_le a b f ha hb
 
 /-- `ExtensionData.map_of_not_le_le`, spelled through `ExtensionData.extend`. -/
-theorem extend_map_of_not_le_le {a b : SimplexCategory.Truncated (M + 1)} (f : a.obj ⟶ b.obj)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData.extend_map_of_not_le_le {a b : SimplexCategory.Truncated (M + 1)} (f : a.obj ⟶ b.obj)
     (ha : ¬ a.obj.len ≤ M) (hb : b.obj.len ≤ M) :
     D.extend.map (ObjectProperty.homMk (X := a) (Y := b) f).op
       = eqToHom (D.extend_obj_of_le hb)
         ≫ D.degen ⟨b.obj, hb⟩
-            (eqToHom (SimplexCategory.Truncated.obj_eq_mk_of_not_le ha).symm ≫ f)
+            (eqToHom (Stacks.SimplexCategory.Truncated.obj_eq_mk_of_not_le ha).symm ≫ f)
         ≫ eqToHom (D.extend_obj_of_not_le ha).symm := D.map_of_not_le_le a b f ha hb
 
 /-- The extension acts as the identity on the identity of a degree. -/
-theorem extend_map_id (x : SimplexCategory.Truncated (M + 1)) :
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData.extend_map_id (x : SimplexCategory.Truncated (M + 1)) :
     D.extend.map (ObjectProperty.homMk (X := x) (Y := x) (𝟙 x.obj)).op
       = 𝟙 (D.extend.obj (op x)) :=
-  map_homMk_id D.extend x
+  Stacks.CategoryTheory.SimplicialObject.Truncated.map_homMk_id D.extend x
 
 end ExtensionData
 
 namespace EpiExtensionData
 
 /-- Along an epimorphism the reconstructed degeneracy family is the prescribed one. -/
-theorem degen_of_epi {Y : SimplicialObject.Truncated A M} (D : EpiExtensionData Y)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.EpiExtensionData.degen_of_epi {Y : SimplicialObject.Truncated A M} (D : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiExtensionData Y)
     (x : SimplexCategory.Truncated M) (e : (⦋M + 1⦌ : SimplexCategory) ⟶ x.obj) [Epi e] :
     D.degen x e = D.degenEpi x e := by
-  rw [D.degen_eq_of_fac x.property e (𝟙 x.obj) (Category.comp_id e), map_homMk_id Y x]
+  rw [D.degen_eq_of_fac x.property e (𝟙 x.obj) (Category.comp_id e), Stacks.CategoryTheory.SimplicialObject.Truncated.map_homMk_id Y x]
   exact Category.id_comp _
 
 end EpiExtensionData
 
 namespace Splitting
 
-variable {Y : SimplicialObject.Truncated A M} (S : Splitting Y)
+variable {Y : SimplicialObject.Truncated A M} (S : Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting Y)
 
 /-- **The nondegenerate parts of a one-step extension**: those of `Y` in the degrees of dimension
 at most `M`, and a prescribed object `Z'` in degree `M + 1`. -/
-def extN (Z' : A) (x : SimplexCategory.Truncated (M + 1)) : A :=
+def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.extN (Z' : A) (x : SimplexCategory.Truncated (M + 1)) : A :=
   if h : x.obj.len ≤ M then S.N ⟨x.obj, h⟩ else Z'
 
 /-- In a degree of dimension at most `M`, `extN Z'` is the nondegenerate part of `Y`. -/
-theorem extN_of_le (Z' : A) {x : SimplexCategory.Truncated (M + 1)} (h : x.obj.len ≤ M) :
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.extN_of_le (Z' : A) {x : SimplexCategory.Truncated (M + 1)} (h : x.obj.len ≤ M) :
     S.extN Z' x = S.N ⟨x.obj, h⟩ := dite_eq_left h
 
 /-- In degree `M + 1`, `extN Z'` is `Z'`. -/
-theorem extN_of_not_le (Z' : A) {x : SimplexCategory.Truncated (M + 1)} (h : ¬ x.obj.len ≤ M) :
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.extN_of_not_le (Z' : A) {x : SimplexCategory.Truncated (M + 1)} (h : ¬ x.obj.len ≤ M) :
     S.extN Z' x = Z' := dite_eq_right h
 
 /-- At the target of a raised index, `extN Z'` is the nondegenerate part of `Y` at the target of
 the original index. -/
-theorem extN_raise (Z' : A) {T : SimplexCategory} (j : EpiOut M T) :
-    S.extN Z' (EpiOut.raise j).target = S.N j.target :=
-  S.extN_of_le Z' (x := (EpiOut.raise j).target) j.target.property
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.extN_raise (Z' : A) {T : SimplexCategory} (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M T) :
+    S.extN Z' (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.raise j).target = S.N j.target :=
+  S.extN_of_le Z' (x := (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.raise j).target) j.target.property
 
 /-- **The inclusions of the nondegenerate parts of a one-step extension.** -/
-noncomputable def extι (D : ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.extι (D : Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
     (x : SimplexCategory.Truncated (M + 1)) : S.extN Z' x ⟶ D.extend.obj (op x) :=
   if h : x.obj.len ≤ M then
     eqToHom (S.extN_of_le Z' h) ≫ S.ι ⟨x.obj, h⟩ ≫ eqToHom (D.extend_obj_of_le h).symm
@@ -322,7 +322,7 @@ noncomputable def extι (D : ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
 /-- In a degree of dimension at most `M`, `extι` is the inclusion `S.ι` of the nondegenerate part
 of `Y`, up to the identifications of source and target. -/
 @[reassoc]
-theorem extι_of_le (D : ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.extι_of_le (D : Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
     {x : SimplexCategory.Truncated (M + 1)} (h : x.obj.len ≤ M) :
     S.extι D z' x
       = eqToHom (S.extN_of_le Z' h) ≫ S.ι ⟨x.obj, h⟩
@@ -330,7 +330,7 @@ theorem extι_of_le (D : ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
   dite_eq_left h
 
 /-- In degree `M + 1`, `extι` is `z'`, up to the identifications of source and target. -/
-theorem extι_of_not_le (D : ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.extι_of_not_le (D : Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
     {x : SimplexCategory.Truncated (M + 1)} (h : ¬ x.obj.len ≤ M) :
     S.extι D z' x
       = eqToHom (S.extN_of_not_le Z' h) ≫ z'
@@ -338,21 +338,21 @@ theorem extι_of_not_le (D : ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
   dite_eq_right h
 
 /-- In a degree of dimension at most `M` the legs of the extension's splitting are those of `Y`. -/
-theorem extι_leg_of_le (D : ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
-    {x : SimplexCategory.Truncated (M + 1)} (h : x.obj.len ≤ M) (j : EpiOut M x.obj) :
-    S.extι D z' (EpiOut.raise j).target
-        ≫ D.extend.map (ObjectProperty.homMk (EpiOut.raise j).hom).op
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.extι_leg_of_le (D : Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
+    {x : SimplexCategory.Truncated (M + 1)} (h : x.obj.len ≤ M) (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M x.obj) :
+    S.extι D z' (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.raise j).target
+        ≫ D.extend.map (ObjectProperty.homMk (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.raise j).hom).op
       = eqToHom (S.extN_raise Z' j)
         ≫ (S.ι j.target ≫ Y.map (ObjectProperty.homMk j.hom).op)
         ≫ eqToHom (D.extend_obj_of_le h).symm := by
-  rw [S.extι_of_le_assoc D z' (x := (EpiOut.raise j).target) j.target.property,
-    D.extend_map_of_le_le (EpiOut.raise j).hom h j.target.property,
+  rw [S.extι_of_le_assoc D z' (x := (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.raise j).target) j.target.property,
+    D.extend_map_of_le_le (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.raise j).hom h j.target.property,
     Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
   rfl
 
 /-- In degree `M + 1` the leg of the extension's splitting at the identity index is the inclusion
 of the new nondegenerate part. -/
-theorem extι_leg_top_none (D : ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.extι_leg_top_none (D : Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
     (hnot : ¬ (⟨⦋M + 1⦌, le_rfl⟩ : SimplexCategory.Truncated (M + 1)).obj.len ≤ M) :
     S.extι D z' ⟨⦋M + 1⦌, le_rfl⟩
         ≫ D.extend.map (ObjectProperty.homMk
@@ -364,17 +364,17 @@ theorem extι_leg_top_none (D : ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
 
 /-- In degree `M + 1` the leg of the extension's splitting at an index of level `M` is the
 degeneracy of the extension along that index. -/
-theorem extι_leg_top_raise (D : ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.extι_leg_top_raise (D : Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
     (hnot : ¬ (⟨⦋M + 1⦌, le_rfl⟩ : SimplexCategory.Truncated (M + 1)).obj.len ≤ M)
-    (j : EpiOut M ⦋M + 1⦌) :
-    S.extι D z' (EpiOut.raise j).target
+    (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M ⦋M + 1⦌) :
+    S.extι D z' (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.raise j).target
         ≫ D.extend.map (ObjectProperty.homMk
             (X := (⟨⦋M + 1⦌, le_rfl⟩ : SimplexCategory.Truncated (M + 1)))
-            (Y := (EpiOut.raise j).target) (EpiOut.raise j).hom).op
+            (Y := (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.raise j).target) (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.raise j).hom).op
       = eqToHom (S.extN_raise Z' j) ≫ (S.ι j.target ≫ D.degen j.target j.hom)
         ≫ eqToHom (D.extend_obj_of_not_le hnot).symm := by
-  rw [S.extι_of_le_assoc D z' (x := (EpiOut.raise j).target) j.target.property,
-    D.extend_map_of_not_le_le (EpiOut.raise j).hom hnot j.target.property, Category.assoc,
+  rw [S.extι_of_le_assoc D z' (x := (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.raise j).target) j.target.property,
+    D.extend_map_of_not_le_le (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.raise j).hom hnot j.target.property, Category.assoc,
     eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
   simp only [eqToHom_refl, Category.id_comp]
   rfl
@@ -384,10 +384,10 @@ section Extend
 /-- **A degeneracy of a split simplicial object acts on indices by precomposition**, read at the
 identity index: the nondegenerate part of the target of an index goes to the summand of the
 degenerate part at that index. -/
-theorem ι_comp_degenEpi [HasCoproduct S.degenFamily] (j : EpiOut M ⦋M + 1⦌) :
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.ι_comp_degenEpi [HasCoproduct S.degenFamily] (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M ⦋M + 1⦌) :
     S.ι j.target ≫ S.degenEpi j.target j.hom = Sigma.ι S.degenFamily j := by
-  have h := S.inj_comp_degenEpi j.target j.hom (EpiOut.id M j.target)
-  rw [S.inj_epiOutId, ← Sigma.eqToHom_comp_ι _ (EpiOut.comp_epiOutId j).symm, eqToHom_refl,
+  have h := S.inj_comp_degenEpi j.target j.hom (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.id M j.target)
+  rw [S.inj_epiOutId, ← Sigma.eqToHom_comp_ι _ (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp_epiOutId j).symm, eqToHom_refl,
     Category.id_comp] at h
   exact h
 
@@ -397,20 +397,20 @@ the epimorphisms out of `⦋M + 1⦌`, the latter legs computing the degeneracie
 
 In the degrees of dimension at most `M` the extension is `Y` and the index types agree, so the
 colimit condition is the one `S` carries; in degree `M + 1` it is the assumed decomposition. -/
-noncomputable def extSplittingOfData (D : ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
-    (σ : ∀ j : EpiOut M ⦋M + 1⦌, S.N j.target ⟶ D.pt)
-    (hσ : ∀ j : EpiOut M ⦋M + 1⦌, S.ι j.target ≫ D.degen j.target j.hom = σ j)
-    (hcol : IsColimit (Cofan.cons Z' S.degenFamily z' σ)) : Splitting D.extend where
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.extSplittingOfData (D : Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData Y) {Z' : A} (z' : Z' ⟶ D.pt)
+    (σ : ∀ j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M ⦋M + 1⦌, S.N j.target ⟶ D.pt)
+    (hσ : ∀ j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M ⦋M + 1⦌, S.ι j.target ≫ D.degen j.target j.hom = σ j)
+    (hcol : IsColimit (Stacks.CategoryTheory.Limits.Cofan.cons Z' S.degenFamily z' σ)) : Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting D.extend where
   N := S.extN Z'
   ι := S.extι D z'
   isColimit x := by
     by_cases h : x.obj.len ≤ M
-    · exact Cofan.isColimitOfReindex (EpiOut.equivSucc h) (D.extend_obj_of_le h).symm
+    · exact Stacks.CategoryTheory.Limits.Cofan.isColimitOfReindex (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.equivSucc h) (D.extend_obj_of_le h).symm
         (fun j ↦ S.extN_raise Z' j) (fun j ↦ S.extι_leg_of_le D z' h j)
         (S.isColimit ⟨x.obj, h⟩)
     · obtain rfl : x = ⟨⦋M + 1⦌, le_rfl⟩ :=
-        ObjectProperty.FullSubcategory.ext (SimplexCategory.Truncated.obj_eq_mk_of_not_le h)
-      refine Cofan.isColimitOfReindex EpiOut.equivSuccTop
+        ObjectProperty.FullSubcategory.ext (Stacks.SimplexCategory.Truncated.obj_eq_mk_of_not_le h)
+      refine Stacks.CategoryTheory.Limits.Cofan.isColimitOfReindex Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.equivSuccTop
         (D.extend_obj_of_not_le h).symm ?_ ?_ hcol
       · rintro (_ | j)
         · exact S.extN_of_not_le Z' h
@@ -423,12 +423,12 @@ noncomputable def extSplittingOfData (D : ExtensionData Y) {Z' : A} (z' : Z' ⟶
 
 variable [∀ F : (SimplexCategory.Truncated M)ᵒᵖ ⥤ A,
   (SimplexCategory.Truncated.inclusion M).op.HasPointwiseRightKanExtension F]
-  [HasCoproduct S.degenFamily] {P : A} (u : P ⟶ matchingObj Y) (s : S.degenPart ⟶ P)
+  [HasCoproduct S.degenFamily] {P : A} (u : P ⟶ Stacks.CategoryTheory.SimplicialObject.Truncated.matchingObj Y) (s : S.degenPart ⟶ P)
   (hsu : s ≫ u = S.degenToMatching)
 
 /-- The degeneracies of the extension data transported along a factorization are the summand
 inclusions of the degenerate part followed by that factorization. -/
-theorem ι_comp_degen_ofFac (j : EpiOut M ⦋M + 1⦌) :
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.ι_comp_degen_ofFac (j : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M ⦋M + 1⦌) :
     S.ι j.target
         ≫ (S.coskExtensionData.ofFac s u hsu).toEpiExtensionData.toExtensionData.degen
             j.target j.hom
@@ -436,7 +436,7 @@ theorem ι_comp_degen_ofFac (j : EpiOut M ⦋M + 1⦌) :
   rw [show (S.coskExtensionData.ofFac s u hsu).toEpiExtensionData.toExtensionData.degen
       j.target j.hom
       = (S.coskExtensionData.ofFac s u hsu).toEpiExtensionData.degen j.target j.hom from rfl,
-    EpiExtensionData.degen_of_epi]
+    Stacks.CategoryTheory.SimplicialObject.Truncated.EpiExtensionData.degen_of_epi]
   change S.ι j.target ≫ S.degenEpi j.target j.hom ≫ s = _
   rw [← Category.assoc, S.ι_comp_degenEpi j]
 
@@ -448,7 +448,7 @@ end CategoryTheory.SimplicialObject.Truncated
 
 namespace Stacks.CategoryTheory.Hypercovering
 
-open CategoryTheory.SimplicialObject.Truncated CategoryTheory.Limits.FormalCoproduct
+open _root_.CategoryTheory.SimplicialObject.Truncated _root_.CategoryTheory.Limits.FormalCoproduct
 
 variable {C : Type u} [Category.{v} C] [HasPullbacks C]
 
@@ -472,29 +472,29 @@ theorem exists_isCoveringOver_objects_in_cofan (J : Pretopology C) (B : Set C)
     {X : C} (W : FormalCoproduct.{w} (Over X)) {𝒜 : Type}
     (g : 𝒜 → FormalCoproduct.{w} (Over X))
     (hg : ∀ (aa : 𝒜) (k : (g aa).I), ((g aa).obj k).left ∈ B)
-    (v : (cofanOfType g).pt ⟶ W) (hv : Function.Injective v.f) :
+    (v : (Limits.FormalCoproduct.cofanOfType g).pt ⟶ W) (hv : Function.Injective v.f) :
     ∃ (Z' P : FormalCoproduct.{w} (Over X)) (u : P ⟶ W) (z' : Z' ⟶ P)
-      (s : (cofanOfType g).pt ⟶ P),
+      (s : (Limits.FormalCoproduct.cofanOfType g).pt ⟶ P),
       (∀ k : P.I, (P.obj k).left ∈ B) ∧ (∀ k : Z'.I, (Z'.obj k).left ∈ B) ∧
         IsCoveringOver J u ∧ s ≫ u = v ∧
-        Nonempty (IsColimit (Cofan.cons Z' g z' fun aa ↦ (cofanOfType g).inj aa ≫ s)) := by
+        Nonempty (IsColimit (Limits.Cofan.cons Z' g z' fun aa ↦ (Limits.FormalCoproduct.cofanOfType g).inj aa ≫ s)) := by
   classical
-  have hsub : ∀ i : W.I, Subsingleton { k : (cofanOfType g).pt.I // v.f k = i } :=
+  have hsub : ∀ i : W.I, Subsingleton { k : (Limits.FormalCoproduct.cofanOfType g).pt.I // v.f k = i } :=
     fun i ↦ ⟨fun k k' ↦ Subtype.ext (hv (k.property.trans k'.property.symm))⟩
   choose ι A a hAB hAJ using fun i : W.I ↦
     exists_ofArrows_sum_mem J B hcover hadjoin (hsub i)
-      (fun k : { k : (cofanOfType g).pt.I // v.f k = i } ↦ ((cofanOfType g).pt.obj k.val).left)
+      (fun k : { k : (Limits.FormalCoproduct.cofanOfType g).pt.I // v.f k = i } ↦ ((Limits.FormalCoproduct.cofanOfType g).pt.obj k.val).left)
       (fun k ↦ (v.φ k.val).left ≫ eqToHom (congrArg (fun m ↦ (W.obj m).left) k.property))
       (fun k ↦ hg k.val.1 k.val.2)
   have hdex : ∃ d : ∀ (i : W.I)
-        (m : ι i ⊕ { k : (cofanOfType g).pt.I // v.f k = i }),
+        (m : ι i ⊕ { k : (Limits.FormalCoproduct.cofanOfType g).pt.I // v.f k = i }),
         Sum.elim (A i)
-            (fun k : { k : (cofanOfType g).pt.I // v.f k = i } ↦
-              ((cofanOfType g).pt.obj k.val).left) m ⟶ (W.obj i).left,
+            (fun k : { k : (Limits.FormalCoproduct.cofanOfType g).pt.I // v.f k = i } ↦
+              ((Limits.FormalCoproduct.cofanOfType g).pt.obj k.val).left) m ⟶ (W.obj i).left,
       (∀ i, Presieve.ofArrows (Sum.elim (A i)
-          (fun k : { k : (cofanOfType g).pt.I // v.f k = i } ↦
-            ((cofanOfType g).pt.obj k.val).left)) (d i) ∈ J (W.obj i).left) ∧
-      (∀ (i : W.I) (k : { k : (cofanOfType g).pt.I // v.f k = i }), d i (Sum.inr k)
+          (fun k : { k : (Limits.FormalCoproduct.cofanOfType g).pt.I // v.f k = i } ↦
+            ((Limits.FormalCoproduct.cofanOfType g).pt.obj k.val).left)) (d i) ∈ J (W.obj i).left) ∧
+      (∀ (i : W.I) (k : { k : (Limits.FormalCoproduct.cofanOfType g).pt.I // v.f k = i }), d i (Sum.inr k)
         = (v.φ k.val).left ≫ eqToHom (congrArg (fun m ↦ (W.obj m).left) k.property)) := by
     refine ⟨fun i ↦ Sum.rec (a i)
       (fun k ↦ (v.φ k.val).left ≫ eqToHom (congrArg (fun m ↦ (W.obj m).left) k.property)),
@@ -503,8 +503,8 @@ theorem exists_isCoveringOver_objects_in_cofan (J : Pretopology C) (B : Set C)
     funext z
     cases z <;> rfl
   obtain ⟨d, hdJ, hdr⟩ := hdex
-  have hwk : ∀ k : (cofanOfType g).pt.I, d (v.f k) (Sum.inr ⟨k, rfl⟩) ≫ (W.obj (v.f k)).hom
-      = ((cofanOfType g).pt.obj k).hom := by
+  have hwk : ∀ k : (Limits.FormalCoproduct.cofanOfType g).pt.I, d (v.f k) (Sum.inr ⟨k, rfl⟩) ≫ (W.obj (v.f k)).hom
+      = ((Limits.FormalCoproduct.cofanOfType g).pt.obj k).hom := by
     intro k
     rw [hdr]
     simp only [eqToHom_refl, Category.comp_id]
@@ -514,7 +514,7 @@ theorem exists_isCoveringOver_objects_in_cofan (J : Pretopology C) (B : Set C)
     have h : IsIso ((Over.forget X).map f) := hf
     exact isIso_of_reflects_iso f (Over.forget X)
   refine ⟨⟨(i : W.I) × ι i, fun z ↦ Over.mk (d z.1 (Sum.inl z.2) ≫ (W.obj z.1).hom)⟩,
-    ⟨(i : W.I) × (ι i ⊕ { k : (cofanOfType g).pt.I // v.f k = i }),
+    ⟨(i : W.I) × (ι i ⊕ { k : (Limits.FormalCoproduct.cofanOfType g).pt.I // v.f k = i }),
       fun z ↦ Over.mk (d z.1 z.2 ≫ (W.obj z.1).hom)⟩,
     ⟨fun z ↦ z.1, fun z ↦ Over.homMk (d z.1 z.2)⟩,
     ⟨fun z ↦ ⟨z.1, Sum.inl z.2⟩, fun _ ↦ 𝟙 _⟩,
@@ -525,15 +525,15 @@ theorem exists_isCoveringOver_objects_in_cofan (J : Pretopology C) (B : Set C)
     · exact hg k.val.1 k.val.2
   · rintro ⟨i, m⟩
     exact hAB i m
-  · exact isCoveringOver_sigma J W (fun i ↦ ι i ⊕ { k : (cofanOfType g).pt.I // v.f k = i })
-      (fun i ↦ Sum.elim (A i) (fun k ↦ ((cofanOfType g).pt.obj k.val).left)) d hdJ
+  · exact isCoveringOver_sigma J W (fun i ↦ ι i ⊕ { k : (Limits.FormalCoproduct.cofanOfType g).pt.I // v.f k = i })
+      (fun i ↦ Sum.elim (A i) (fun k ↦ ((Limits.FormalCoproduct.cofanOfType g).pt.obj k.val).left)) d hdJ
   · refine FormalCoproduct.hom_ext rfl fun k ↦ ?_
     rw [eqToHom_refl, Category.comp_id]
     refine Over.OverMorphism.ext ?_
     simp only [FormalCoproduct.category_comp_φ, Over.comp_left, hdr, eqToHom_refl,
       Category.comp_id]
     exact Category.id_comp _
-  · refine ⟨isColimitCofanOfBijective _ ?_ ?_⟩
+  · refine ⟨Limits.FormalCoproduct.isColimitCofanOfBijective _ ?_ ?_⟩
     · constructor
       · refine Function.LeftInverse.injective (g := fun q ↦
           Sum.elim (fun m ↦ ⟨none, ⟨q.1, m⟩⟩) (fun k ↦ ⟨some k.val.1, k.val.2⟩) q.2) ?_

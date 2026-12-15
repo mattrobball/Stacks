@@ -70,15 +70,17 @@ the square, so on an object it is the triple consisting of its image in `[U/R]`,
 * [Stacks Project, Tag 0DTG](https://stacks.math.columbia.edu/tag/0DTG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-! ### The equivalence criterion -/
@@ -100,16 +102,16 @@ This uses only condition (1)
 that `CategoryTheory.Functor.isEquivalenceOver_of_locallyEssSurjOnFibers` asks of its target. -/
 theorem isEquivalenceOver_baseChangeTwoFibreProduct
     {𝒳 : Type (u + 1)} [Category.{u + 1} 𝒳] {p : 𝒳 ⥤ BigFppfOver C S hS} [p.IsFibered]
-    (hdesc : Functor.HasEffectiveDescent p (BigFppfOver.topology C S hS))
+    (hdesc : CategoryTheory.Functor.HasEffectiveDescent p (BigFppfOver.topology C S hS))
     {F : 𝒳 ⥤ baseChangeTwoFibreProductObj G XtoB g φ hφB hφ}
-    (hF : Functor.IsFibredOneMorphism p (baseChangeTwoFibreProduct G XtoB g φ hφB hφ) F)
+    (hF : CategoryTheory.Functor.IsFibredOneMorphism p (baseChangeTwoFibreProduct G XtoB g φ hφB hφ) F)
     [F.Full] [F.Faithful]
     (hloc : have := isFibered_baseChangeTwoFibreProduct G XtoB g φ hφB hφ
-      Functor.LocallyEssSurjOnFibers (isFibered_baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
+      CategoryTheory.Functor.LocallyEssSurjOnFibers (isFibered_baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
         hF.comp_eq (BigFppfOver.topology C S hS)) :
-    Nonempty (Functor.IsEquivalenceOver p (baseChangeTwoFibreProduct G XtoB g φ hφB hφ) F) := by
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver p (baseChangeTwoFibreProduct G XtoB g φ hφB hφ) F) := by
   have := isFibered_baseChangeTwoFibreProduct G XtoB g φ hφB hφ
-  exact Functor.isEquivalenceOver_of_locallyEssSurjOnFibers hdesc
+  exact CategoryTheory.Functor.isEquivalenceOver_of_locallyEssSurjOnFibers hdesc
     (isMorSheaf_baseChangeTwoFibreProduct G XtoB g φ hφB hφ) hF hloc
 
 end Criterion
@@ -166,7 +168,7 @@ theorem baseChangeQuotientStackComparison_comp :
 It is strictly over the site, and preservation of strongly cartesian morphisms is free because
 the target is fibred in groupoids (Stacks 0041 for the 2-fibre product). -/
 theorem isFibredOneMorphism_baseChangeQuotientStackComparison :
-    Functor.IsFibredOneMorphism
+    CategoryTheory.Functor.IsFibredOneMorphism
       (quotientStack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ)).p
       (baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
       (baseChangeQuotientStackComparison.{u, w} G XtoB X'toB g hg φ hφB hφ) :=
@@ -184,10 +186,10 @@ noncomputable def isTwoFibreProduct_baseChangeQuotientStackSquare
     (hfull : (baseChangeQuotientStackComparison.{u, w} G XtoB X'toB g hg φ hφB hφ).Full)
     (hfaithful : (baseChangeQuotientStackComparison.{u, w} G XtoB X'toB g hg φ hφB hφ).Faithful)
     (hloc : have := isFibered_baseChangeTwoFibreProduct G XtoB g φ hφB hφ
-      Functor.LocallyEssSurjOnFibers (isFibered_baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
+      CategoryTheory.Functor.LocallyEssSurjOnFibers (isFibered_baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
         (isFibredOneMorphism_baseChangeQuotientStackComparison.{u, w}
           G XtoB X'toB g hg φ hφB hφ).comp_eq (BigFppfOver.topology C S hS)) :
-    Bicategory.IsTwoFibreProduct
+    CategoryTheory.Bicategory.IsTwoFibreProduct
       (baseChangeQuotientStackSquare.{u, w} G XtoB X'toB g hg φ hφB hφ) := by
   refine Nonempty.some ?_
   have := hfull
@@ -207,14 +209,14 @@ noncomputable def isTwoFibreProduct_baseChangeQuotientStackSquare
     (CategoryTheory.Equivalence.mk
       (baseChangeQuotientStackComparison.{u, w} G XtoB X'toB g hg φ hφB hφ) hequiv.inv
       hequiv.unitIso.symm hequiv.counitIso).isEquivalence_functor
-  obtain ⟨K, hK, η, ε, hη, hε⟩ := Functor.IsFiberedInGroupoids.isEquivalence_over
+  obtain ⟨K, hK, η, ε, hη, hε⟩ := CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over
     (quotientStack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ)).p
     (baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
     (isFiberedInGroupoids_quotientStack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ))
     (isFiberedInGroupoids_baseChangeTwoFibreProduct G XtoB g φ hφB hφ)
     (baseChangeQuotientStackComparison.{u, w} G XtoB X'toB g hg φ hφB hφ)
     (baseChangeQuotientStackComparison_comp.{u, w} G XtoB X'toB g hg φ hφB hφ) hce
-  exact ⟨Bicategory.isTwoFibreProduct_of_section hP
+  exact ⟨CategoryTheory.Bicategory.isTwoFibreProduct_of_section hP
     (k.ofSection (Bicategory.InducedBicategory.mkHom ⟨K, hK⟩)
       (Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso ε hε)))
     k.hom (Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso η hη))⟩
@@ -224,3 +226,4 @@ end BaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -32,14 +32,16 @@ same construction under the extra hypothesis that `k̄` is separable over `k`.
 * `AlgebraicGeometry.ker_geometricGaloisProjectionOfAlgClosure`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Restriction
 
@@ -74,8 +76,8 @@ end Restriction
 
 section Projection
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar))
 
@@ -102,7 +104,7 @@ def geometricGaloisProjectionOfAlgClosure :
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)) }
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- The image of `γ` in `Aut(k̄/k)` is its class in `π₁(X, η̄) ⧸ π₁(X_k̄, η̄) ≃* Aut(k̄/k)`. -/
 theorem geometricGaloisProjectionOfAlgClosure_apply
     (γ : letI := connectedSpace_of_isCurve B X f
@@ -114,7 +116,7 @@ theorem geometricGaloisProjectionOfAlgClosure_apply
       geometricQuotientGaloisEquiv B X f kbar y (QuotientGroup.mk γ) :=
   rfl
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- `π₁(X, η̄) ⟶ Aut(k̄/k)` is surjective. -/
 theorem surjective_geometricGaloisProjectionOfAlgClosure :
     Function.Surjective (geometricGaloisProjectionOfAlgClosure B X f kbar y) := by
@@ -123,7 +125,7 @@ theorem surjective_geometricGaloisProjectionOfAlgClosure :
   exact (geometricQuotientGaloisEquiv B X f kbar y).surjective.comp
     (QuotientGroup.mk'_surjective _)
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- **The kernel of `π₁(X, η̄) ⟶ Aut(k̄/k)` is the image of `π₁(X_k̄, η̄)`.** -/
 theorem ker_geometricGaloisProjectionOfAlgClosure :
     letI := connectedSpace_of_isCurve B X f
@@ -137,7 +139,7 @@ theorem ker_geometricGaloisProjectionOfAlgClosure :
   change geometricQuotientGaloisEquiv B X f kbar y (QuotientGroup.mk γ) = 1 ↔ _
   rw [MulEquiv.map_eq_one_iff, QuotientGroup.eq_one_iff]
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- Under the extra hypothesis that `k̄` is separable over `k`, the projection is
 `AlgebraicGeometry.geometricGaloisProjection`. -/
 theorem geometricGaloisProjectionOfAlgClosure_eq [Algebra.IsSeparable k kbar] :
@@ -149,3 +151,4 @@ end Projection
 end AlgebraicGeometry
 
 end
+end Stacks

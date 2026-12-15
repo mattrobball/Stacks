@@ -51,9 +51,10 @@ complexes. So the comparison is exhibited as a left derived functor by the conve
 * [Stacks Project, Tag 0794](https://stacks.math.columbia.edu/tag/0794)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open StacksDraft.UnboundedLeftDerivedFunctor
 
 universe d d₀ v' u u'
@@ -197,3 +198,4 @@ def derivedIdealTensorIsoOf (T : DerivedExtensionOfScalars.{d, d₀} f) :
 end Deformation.ComplexLift
 
 end
+end Stacks

@@ -44,6 +44,7 @@ colimit cocone — any other is isomorphic to it and
 `CategoryTheory.Limits.IsUniversalColimit.of_iso` transports the conclusion.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -148,3 +149,4 @@ theorem sheaf_filteredColimit_isUniversalColimit
 end CategoryTheory.Limits
 
 end
+end Stacks

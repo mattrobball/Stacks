@@ -166,12 +166,12 @@ point in `Y ×_k Z`. -/
 theorem isCohenMacaulayLocalRing_stalk_intersectionToProduct (k : Type u) [Field k]
     {X Y Z : Scheme.{u}} (p : X ⟶ Spec (.of k)) [Smooth p] (i : Y ⟶ X) [IsClosedImmersion i]
     (j : Z ⟶ X) [IsClosedImmersion j] {d : ℤ} (hCM : CohenMacaulayAtIntersection k p i j d)
-    (ζ : ↑(pullback i j))
+    (ζ : ↑(Limits.pullback i j))
     (hζ : relativeDimension (fieldDimensionFunction k) (pullback.fst i j ≫ i ≫ p) ζ = d) :
-    letI : IsLocallyNoetherian ↑(pullback (i ≫ p) (j ≫ p)) :=
+    letI : IsLocallyNoetherian ↑(Limits.pullback (i ≫ p) (j ≫ p)) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst (i ≫ p) (j ≫ p) ≫ i ≫ p)
     IsCohenMacaulayLocalRing
-      ((pullback (i ≫ p) (j ≫ p) : Scheme.{u}).presheaf.stalk
+      ((Limits.pullback (i ≫ p) (j ≫ p) : Scheme.{u}).presheaf.stalk
         ((intersectionToProduct p i j).base ζ)) := by
   let _ : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (i ≫ p)
   let _ : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian (j ≫ p)
@@ -195,15 +195,15 @@ the diagonal `Δ : X ⟶ X ×_k X` and the morphism `Y ×_k Z ⟶ X ×_k X`, in 
 before quoting that formula. The conclusion `[Y] · [Z] = [Y ∩ Z]_d` that the source draws from it
 is `selfIntersectionProduct_diagonalGysinClass_mk_of_cohenMacaulayAtIntersection`. -/
 theorem gysinFormulaHypotheses_of_cohenMacaulay (k : Type u) [Field k]
-    {X Y Z : Scheme.{u}} (p : X ⟶ Spec (.of k)) [Smooth p] [IsIntegral X]
-    (i : Y ⟶ X) [IsClosedImmersion i] [IsIntegral Y]
-    (j : Z ⟶ X) [IsClosedImmersion j] [IsIntegral Z]
+    {X Y Z : Scheme.{u}} (p : X ⟶ Spec (.of k)) [Smooth p] [AlgebraicGeometry.IsIntegral X]
+    (i : Y ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Y]
+    (j : Z ⟶ X) [IsClosedImmersion j] [AlgebraicGeometry.IsIntegral Z]
     (dX dY dZ d : ℕ)
     (_hXdim : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hYdim : topologicalKrullDim Y = (dY : WithBot ℕ∞))
     (hZdim : topologicalKrullDim Z = (dZ : WithBot ℕ∞))
     (_hd : dY + dZ = dX + d)
-    (hIntDim : topologicalKrullDim ↑(pullback i j) ≤ (d : WithBot ℕ∞))
+    (hIntDim : topologicalKrullDim ↑(Limits.pullback i j) ≤ (d : WithBot ℕ∞))
     (hCM : CohenMacaulayAtIntersection k p i j (d : ℤ)) :
     GysinFormulaHypotheses k p i j dY dZ d := by
   let _ : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (i ≫ p)
@@ -262,7 +262,7 @@ theorem relativeDimension_toNat_of_forall_deltaDimension_eq {T : Scheme.{u}}
     (q : T ⟶ Spec (.of k)) [LocallyOfFiniteType q] {n : ℤ}
     (hT : ∀ V : irreducibleComponents T, deltaDimension (fieldChowSituation k) q
       ⟨V, V.property.1, isClosed_of_mem_irreducibleComponents _ V.property⟩ = n) :
-    RelativeDimension q n.toNat := by
+    AlgebraicGeometry.RelativeDimension q n.toNat := by
   have hcomp : ∀ V ∈ irreducibleComponents T,
       topologicalKrullDim V = (n.toNat : WithBot ℕ∞) := by
     intro V hV
@@ -285,8 +285,8 @@ theorem relativeDimension_toNat_of_forall_deltaDimension_eq {T : Scheme.{u}}
   rw [IsHomeomorph.topologicalKrullDim_eq e e.isHomeomorph]
   obtain ⟨t⟩ := hs
   obtain ⟨V, hV, -, hVdim⟩ :=
-    exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k T q (e t)
-  rw [← topologicalKrullDimAt_eq_topologicalKrullDim_of_equidimensional k T q hequi (e t), ← hVdim,
+    AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k T q (e t)
+  rw [← AlgebraicGeometry.topologicalKrullDimAt_eq_topologicalKrullDim_of_equidimensional k T q hequi (e t), ← hVdim,
     hcomp V hV]
 
 /-- On a nonempty scheme pure of `δ`-dimension `n` over a field, `n` is non-negative. -/
@@ -310,11 +310,11 @@ theorem deltaDimension_irreducibleComponent_pullback {Y Z : Scheme.{u}}
       ⟨V, V.property.1, isClosed_of_mem_irreducibleComponents _ V.property⟩ = n)
     (hZ : ∀ V : irreducibleComponents Z, deltaDimension (fieldChowSituation k) q
       ⟨V, V.property.1, isClosed_of_mem_irreducibleComponents _ V.property⟩ = m)
-    (T : irreducibleComponents (pullback p q : Scheme.{u})) :
+    (T : irreducibleComponents (Limits.pullback p q : Scheme.{u})) :
     deltaDimension (fieldChowSituation k) (pullback.fst p q ≫ p)
       ⟨T, T.property.1, isClosed_of_mem_irreducibleComponents _ T.property⟩ = n + m := by
-  have hrel : RelativeDimension (pullback.snd p q) n.toNat :=
-    RelativeDimension.of_isPullback (IsPullback.of_hasPullback p q)
+  have hrel : AlgebraicGeometry.RelativeDimension (pullback.snd p q) n.toNat :=
+    AlgebraicGeometry.RelativeDimension.of_isPullback (IsPullback.of_hasPullback p q)
       (relativeDimension_toNat_of_forall_deltaDimension_eq k p hY)
   obtain ⟨V, hV⟩ := exists_irreducibleComponent_map_genericPoint (pullback.snd p q) T
   have h := deltaDimension_irreducibleComponent_eq_add (fieldChowSituation k) (pullback.snd p q) q
@@ -353,7 +353,7 @@ ideals.** For closed immersions `a : A ⟶ X` and `b : B ⟶ Y` over `S`, the pr
 `A ×_S B ⟶ X ×_S Y` is the closed subscheme of `X ×_S Y` cut out by
 `pr_X⁻¹(ker a) + pr_Y⁻¹(ker b)`. -/
 def pullbackIsoSubschemeSupComap (hA : a ≫ f = fA) (hB : b ≫ g = gB) :
-    (pullback fA gB : Scheme.{u}) ≅
+    (Limits.pullback fA gB : Scheme.{u}) ≅
       (a.ker.comap (pullback.fst f g) ⊔ b.ker.comap (pullback.snd f g)).subscheme := by
   let I := a.ker.comap (pullback.fst f g)
   let J := b.ker.comap (pullback.snd f g)
@@ -372,7 +372,7 @@ def pullbackIsoSubschemeSupComap (hA : a ≫ f = fA) (hB : b ≫ g = gB) :
       (pullback.lift_fst _ _ _).symm
     rw [e]
     exact Scheme.Hom.le_ker_comp _ _
-  let ψ : (pullback fA gB : Scheme.{u}) ⟶ (I ⊔ J).subscheme :=
+  let ψ : (Limits.pullback fA gB : Scheme.{u}) ⟶ (I ⊔ J).subscheme :=
     IsClosedImmersion.lift (I ⊔ J).subschemeι h (by
       rw [Scheme.IdealSheafData.ker_subschemeι]
       exact sup_le hI hJ)
@@ -395,7 +395,7 @@ def pullbackIsoSubschemeSupComap (hA : a ≫ f = fA) (hB : b ≫ g = gB) :
     simp only [qB, Category.assoc, this]
     rw [← pullback.condition, Scheme.IdealSheafData.comapIso_hom_fst_assoc,
       Scheme.IdealSheafData.inclusion_subschemeι_assoc]
-  let φ : (I ⊔ J).subscheme ⟶ (pullback fA gB : Scheme.{u}) :=
+  let φ : (I ⊔ J).subscheme ⟶ (Limits.pullback fA gB : Scheme.{u}) :=
     pullback.lift qA qB (by
       rw [← hA, ← hB, ← Category.assoc, hqA, ← Category.assoc, hqB, Category.assoc,
         Category.assoc, pullback.condition])
@@ -441,7 +441,7 @@ theorem exteriorProduct_cycleAssociatedToClosedSubscheme_subschemeι {X Y : Sche
     (sX : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sX]
     (sY : Y ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sY]
     (I : X.IdealSheafData) (J : Y.IdealSheafData) (r : ℕ)
-    (hI : RelativeDimension (I.subschemeι ≫ sX) r) {m : ℤ}
+    (hI : AlgebraicGeometry.RelativeDimension (I.subschemeι ≫ sX) r) {m : ℤ}
     (hJ : schemeDeltaDimension (fieldChowSituation k) (J.subschemeι ≫ sY) ≤ (m : EInt)) :
     exteriorProduct (fieldChowSituation k) sX sY r m
         (cycleAssociatedToClosedSubscheme (fieldChowSituation k) sX I.subschemeι r)
@@ -525,23 +525,23 @@ theorem exteriorProduct_cycleAssociatedToClosedSubscheme {X Y A B : Scheme.{u}}
   rcases isEmpty_or_nonempty A with hAe | ⟨⟨t⟩⟩
   · have hA0 : cycleAssociatedToClosedSubscheme (fieldChowSituation k) sX a n = 0 :=
       cycleAssociatedToClosedSubscheme_eq_zero_of_isEmpty _ sX a n
-    have : IsEmpty (pullback (a ≫ sX) (b ≫ sY) : Scheme.{u}) :=
+    have : IsEmpty (Limits.pullback (a ≫ sX) (b ≫ sY) : Scheme.{u}) :=
       Function.isEmpty (pullback.fst (a ≫ sX) (b ≫ sY)).base
     rw [hA0, map_zero, AddMonoidHom.zero_apply,
       cycleAssociatedToClosedSubscheme_eq_zero_of_isEmpty]
   obtain ⟨r, rfl⟩ := Int.eq_ofNat_of_zero_le (nonneg_of_forall_deltaDimension_eq k _ hAn t)
-  have hrel : RelativeDimension (a ≫ sX) r := by
+  have hrel : AlgebraicGeometry.RelativeDimension (a ≫ sX) r := by
     simpa using relativeDimension_toNat_of_forall_deltaDimension_eq k _ hAn
   -- replace `A` and `B` by the closed subschemes cut out by the kernels
   let eA : A ≅ a.ker.subscheme := asIso a.toImage
   let eB : B ≅ b.ker.subscheme := asIso b.toImage
   have heA : eA.hom ≫ a.ker.subschemeι = a := a.toImage_imageι
   have heB : eB.hom ≫ b.ker.subschemeι = b := b.toImage_imageι
-  have hI : RelativeDimension (a.ker.subschemeι ≫ sX) r := by
+  have hI : AlgebraicGeometry.RelativeDimension (a.ker.subschemeι ≫ sX) r := by
     have h' : eA.inv ≫ a = a.ker.subschemeι := by rw [Iso.inv_comp_eq, heA]
     have hsq : IsPullback eA.inv (a.ker.subschemeι ≫ sX) (a ≫ sX) (𝟙 _) :=
       IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id, ← Category.assoc, h']⟩
-    exact RelativeDimension.of_isPullback hsq hrel
+    exact AlgebraicGeometry.RelativeDimension.of_isPullback hsq hrel
   have hJ : schemeDeltaDimension (fieldChowSituation k) (b.ker.subschemeι ≫ sY) ≤ (m : EInt) := by
     refine schemeDeltaDimension_le_of_forall_relativeDimension_le _ sY _ fun w ↦ ?_
     have h' : eB.inv ≫ b = b.ker.subschemeι := by rw [Iso.inv_comp_eq, heB]
@@ -568,15 +568,15 @@ virtual normal bundle `Stacks.Chow.VirtualNormalBundle.ofIsRegularImmersion` of 
 the dual of the conormal sheaf `𝒞_Δ ≅ Ω_{W/S}` (Stacks 08S2), that is the tangent sheaf
 `𝒯_{W/S}`, finite locally free of rank `N`. -/
 theorem isFiniteLocallyFreeOfRank_ofIsRegularImmersion_diagonal {W S : Scheme.{u}}
-    (sW : W ⟶ S) [Smooth sW] [IsLocallyNoetherian W] {N : ℕ} (hN : RelativeDimension sW N) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    (sW : W ⟶ S) [Smooth sW] [IsLocallyNoetherian W] {N : ℕ} (hN : AlgebraicGeometry.RelativeDimension sW N) :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (VirtualNormalBundle.ofIsRegularImmersion (pullback.diagonal sW)
         (isRegularImmersion_diagonal_of_smooth sW)).bundle N := by
-  have hC : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := W.ringCatSheaf)
+  have hC : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := W.ringCatSheaf)
       (conormalModule (pullback.diagonal sW)) N :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       (Stacks.Tag08S2Assembly.relativeDifferentialsIsoDiagonalConormal sW)
-      (Scheme.Hom.isFiniteLocallyFreeOfRank_relativeDifferentials_of_relativeDimension
+      (AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFreeOfRank_relativeDifferentials_of_relativeDimension
         sW hN)
   exact Stacks.AlgebraicGeometry.ReflexiveModules.isFiniteLocallyFreeOfRank_dualSheaf _ N hC
 
@@ -592,13 +592,13 @@ variable {W V₁ V₂ : Scheme.{u}} (sW : W ⟶ (fieldChowSituation k).S)
 intersection product of `Stacks.Chow.selfIntersectionProduct` caps, to the self-product over
 `sW`. -/
 private abbrev idSelfProductMap :
-    (pullback (𝟙 W ≫ sW) (𝟙 W ≫ sW) : Scheme.{u}) ⟶ pullback sW sW :=
+    (Limits.pullback (𝟙 W ≫ sW) (𝟙 W ≫ sW) : Scheme.{u}) ⟶ Limits.pullback sW sW :=
   exteriorToSelfProduct (fieldChowSituation k) sW (𝟙 W) (𝟙 W)
 
 /-- The product `V₁ ×_k V₂ ⟶ W ×_k W` of two morphisms into `W`, with target the self-product
 of `W` over `𝟙 W ≫ sW`. -/
 private abbrev selfProductMap (i₁ : V₁ ⟶ W) (i₂ : V₂ ⟶ W) :
-    (pullback (i₁ ≫ sW) (i₂ ≫ sW) : Scheme.{u}) ⟶ pullback (𝟙 W ≫ sW) (𝟙 W ≫ sW) :=
+    (Limits.pullback (i₁ ≫ sW) (i₂ ≫ sW) : Scheme.{u}) ⟶ Limits.pullback (𝟙 W ≫ sW) (𝟙 W ≫ sW) :=
   pullback.map (i₁ ≫ sW) (i₂ ≫ sW) (𝟙 W ≫ sW) (𝟙 W ≫ sW) i₁ i₂ (𝟙 _) (by simp) (by simp)
 
 end ProductMaps
@@ -609,7 +609,7 @@ section Immersion
 function `δ_{X/S}` of Stacks 02JW pulls back to `δ_{Z/S}`: `i` is a closed immersion into the open
 subscheme `i.coborderRange`, followed by the inclusion of that open subscheme, and neither changes
 the relative dimension. -/
-theorem relativeDimension_comp_isImmersion {X Z S : Scheme.{u}} (δ : DimensionFunction S)
+theorem relativeDimension_comp_isImmersion {X Z S : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction S)
     (i : Z ⟶ X) [IsImmersion i] (p : X ⟶ S) (z : Z) :
     relativeDimension δ (i ≫ p) z = relativeDimension δ p (i z) := by
   have h := i.liftCoborder_ι
@@ -675,7 +675,7 @@ theorem cap_fundamentalChowClass_exteriorToSelfProduct {N : ℕ}
         (pullback.fst (pullback.diagonal sW) (exteriorToSelfProduct _ sW i₁ i₂) ≫ sW)
         (n₁ + n₂ - N) := by
   let _ : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian sW
-  have hrel : ∀ ξ : (pullback (pullback.diagonal sW) (exteriorToSelfProduct _ sW i₁ i₂) :
+  have hrel : ∀ ξ : (Limits.pullback (pullback.diagonal sW) (exteriorToSelfProduct _ sW i₁ i₂) :
       Scheme.{u}),
       relativeDimension (fieldChowSituation k).dimensionFunction
           (exteriorToSelfProduct _ sW i₁ i₂ ≫ selfProductStructure _ sW)
@@ -707,7 +707,7 @@ theorem cap_fundamentalChowClass_exteriorToSelfProduct {N : ℕ}
       (by simpa using hpt)
   · intro ξ hξ
     rw [hrel] at hξ
-    let : IsLocallyNoetherian (pullback (i₁ ≫ sW) (i₂ ≫ sW) : Scheme.{u}) :=
+    let : IsLocallyNoetherian (Limits.pullback (i₁ ≫ sW) (i₂ ≫ sW) : Scheme.{u}) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst (i₁ ≫ sW) (i₂ ≫ sW) ≫ i₁ ≫ sW)
     exact isCohenMacaulayLocalRing_stalk_of_eq
       (base_apply_comp (diagonalPullbackIso_hom_intersectionToProduct sW i₁ i₂) ξ)
@@ -728,7 +728,7 @@ private theorem cap_fundamentalChowClass_of_eq_exteriorToSelfProduct {N : ℕ}
     (hdim : schemeDeltaDimension (fieldChowSituation k) (pullback.fst i₁ i₂ ≫ i₁ ≫ sW) ≤
       ((n₁ + n₂ - N : ℤ) : EInt))
     (hCM : CohenMacaulayAtIntersection k sW i₁ i₂ (n₁ + n₂ - N))
-    (g : (pullback (i₁ ≫ sW) (i₂ ≫ sW) : Scheme.{u}) ⟶ pullback sW sW) [LocallyOfFiniteType g]
+    (g : (Limits.pullback (i₁ ≫ sW) (i₂ ≫ sW) : Scheme.{u}) ⟶ Limits.pullback sW sW) [LocallyOfFiniteType g]
     (hg : g = exteriorToSelfProduct _ sW i₁ i₂) :
     D.cap g (n₁ + n₂) (fundamentalChowClass _ (g ≫ selfProductStructure _ sW) (n₁ + n₂)) =
       fundamentalChowClass _ (pullback.fst (pullback.diagonal sW) g ≫ sW) (n₁ + n₂ - N) := by
@@ -889,7 +889,7 @@ variable (k)
 /-- On an integral scheme of dimension `e` locally of finite type over a field, the generic point
 has `δ`-dimension `e` (Stacks 02QO). -/
 theorem relativeDimension_genericPoint_eq_of_topologicalKrullDim_eq {T : Scheme.{u}}
-    [IsIntegral T] (q : T ⟶ Spec (.of k)) [LocallyOfFiniteType q] {e : ℕ}
+    [AlgebraicGeometry.IsIntegral T] (q : T ⟶ Spec (.of k)) [LocallyOfFiniteType q] {e : ℕ}
     (hT : topologicalKrullDim T = (e : WithBot ℕ∞)) :
     relativeDimension (fieldChowSituation k).dimensionFunction q (genericPoint T) = e := by
   have h := topologicalKrullDim_closure_singleton_eq k q (genericPoint T)
@@ -902,7 +902,7 @@ theorem relativeDimension_genericPoint_eq_of_topologicalKrullDim_eq {T : Scheme.
 
 /-- On an integral scheme of dimension `e` locally of finite type over a field, the only
 irreducible component has `δ`-dimension `e`. -/
-theorem deltaDimension_eq_of_isIntegral {T : Scheme.{u}} [IsIntegral T] (q : T ⟶ Spec (.of k))
+theorem deltaDimension_eq_of_isIntegral {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] (q : T ⟶ Spec (.of k))
     [LocallyOfFiniteType q] {e : ℕ} (hT : topologicalKrullDim T = (e : WithBot ℕ∞))
     (V : irreducibleComponents T) :
     deltaDimension (fieldChowSituation k) q
@@ -940,15 +940,15 @@ class is `selfIntersectionProduct_diagonalGysinClass_mk_of_cohenMacaulayAtInters
 theorem selfIntersectionProduct_mk_of_cohenMacaulayAtIntersection
     (G : GysinSystem (fieldChowSituation k)) {X Y Z : Scheme.{u}}
     (p : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType p] [Smooth p]
-    [IsIntegral X] (i : Y ⟶ X) [IsClosedImmersion i] [IsIntegral Y] (j : Z ⟶ X)
-    [IsClosedImmersion j] [IsIntegral Z] (dX dY dZ : ℕ) (d : ℤ)
+    [AlgebraicGeometry.IsIntegral X] (i : Y ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Y] (j : Z ⟶ X)
+    [IsClosedImmersion j] [AlgebraicGeometry.IsIntegral Z] (dX dY dZ : ℕ) (d : ℤ)
     (hYdim : topologicalKrullDim Y = (dY : WithBot ℕ∞))
     (hZdim : topologicalKrullDim Z = (dZ : WithBot ℕ∞)) (hd : (dY : ℤ) + dZ - dX = d)
     (D : BivariantClass (fieldChowSituation k) G p (selfProductStructure _ p)
       (pullback.diagonal p) (diagonal_comp_selfProductStructure _ p) dX)
     (hD : D.CapCohenMacaulayFormula (fieldChowSituation k) G p (selfProductStructure _ p)
       (pullback.diagonal p) (diagonal_comp_selfProductStructure _ p) dX ((dY : ℤ) + dZ))
-    (hIntDim : topologicalKrullDim ↑(pullback i j) + (dX : WithBot ℕ∞) ≤
+    (hIntDim : topologicalKrullDim ↑(Limits.pullback i j) + (dX : WithBot ℕ∞) ≤
       (dY : WithBot ℕ∞) + (dZ : WithBot ℕ∞))
     (hCM : CohenMacaulayAtIntersection k p i j d) :
     chowGroupDegreeEquiv (fieldChowSituation k) p hd
@@ -964,9 +964,9 @@ theorem selfIntersectionProduct_mk_of_cohenMacaulayAtIntersection
     (deltaDimension_eq_of_isIntegral k (j ≫ p) hZdim) ?_ hCM
   refine iSup_le fun V ↦ WithBotTop.coe_le_coe.mpr ?_
   have h := topologicalKrullDim_irreducibleComponent_eq k (pullback.fst i j ≫ i ≫ p) V.property
-  have hle := (h ▸ topologicalKrullDim_subspace_le _ (V : Set ↑(pullback i j)) :
+  have hle := (h ▸ topologicalKrullDim_subspace_le _ (V : Set ↑(Limits.pullback i j)) :
     (((relativeDimension (fieldChowSituation k).dimensionFunction (pullback.fst i j ≫ i ≫ p)
-      V.property.1.genericPoint).toNat : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim ↑(pullback i j))
+      V.property.1.genericPoint).toNat : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim ↑(Limits.pullback i j))
   have hsum : (((relativeDimension (fieldChowSituation k).dimensionFunction
       (pullback.fst i j ≫ i ≫ p) V.property.1.genericPoint).toNat + dX : ℕ) : WithBot ℕ∞) ≤
       ((dY + dZ : ℕ) : WithBot ℕ∞) := by
@@ -981,9 +981,9 @@ theorem selfIntersectionProduct_mk_of_cohenMacaulayAtIntersection
 
 /-- An integral scheme of dimension `dX` locally of finite type over `k` has relative dimension
 `dX` over `k` in the sense of Stacks 02NJ. -/
-theorem relativeDimension_of_isIntegral_of_topologicalKrullDim_eq {X : Scheme.{u}} [IsIntegral X]
+theorem relativeDimension_of_isIntegral_of_topologicalKrullDim_eq {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (p : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType p] {dX : ℕ}
-    (hXdim : topologicalKrullDim X = (dX : WithBot ℕ∞)) : RelativeDimension p dX := by
+    (hXdim : topologicalKrullDim X = (dX : WithBot ℕ∞)) : AlgebraicGeometry.RelativeDimension p dX := by
   have h := relativeDimension_of_isIntegral_over_field k p
   rwa [relativeDimension_genericPoint_eq_of_topologicalKrullDim_eq k p hXdim,
     Int.toNat_natCast] at h
@@ -992,7 +992,7 @@ theorem relativeDimension_of_isIntegral_of_topologicalKrullDim_eq {X : Scheme.{u
 relative dimension `N`, read as a class in `A^N(X ⟶ X ×_k X)` for the structure morphisms of the
 intersection product `Stacks.Chow.selfIntersectionProduct`. -/
 noncomputable def diagonalGysinClassOverField (p : X ⟶ (fieldChowSituation k).S)
-    [LocallyOfFiniteType p] [Smooth p] {N : ℕ} (hN : RelativeDimension p N) :
+    [LocallyOfFiniteType p] [Smooth p] {N : ℕ} (hN : AlgebraicGeometry.RelativeDimension p N) :
     BivariantClass (fieldChowSituation k) (Stacks.WeilCohomology.fieldGysinSystem k) p
       (selfProductStructure _ p) (pullback.diagonal p) (diagonal_comp_selfProductStructure _ p)
       N :=
@@ -1004,7 +1004,7 @@ noncomputable def diagonalGysinClassOverField (p : X ⟶ (fieldChowSituation k).
 every degree (`Stacks.Chow.diagonalGysinClass_capCohenMacaulayFormula`), read for the structure
 morphisms of the intersection product. -/
 theorem diagonalGysinClassOverField_capCohenMacaulayFormula (p : X ⟶ (fieldChowSituation k).S)
-    [LocallyOfFiniteType p] [Smooth p] {N : ℕ} (hN : RelativeDimension p N) (n : ℤ) :
+    [LocallyOfFiniteType p] [Smooth p] {N : ℕ} (hN : AlgebraicGeometry.RelativeDimension p N) (n : ℤ) :
     (diagonalGysinClassOverField k p hN).CapCohenMacaulayFormula (fieldChowSituation k)
       (Stacks.WeilCohomology.fieldGysinSystem k) p (selfProductStructure _ p)
       (pullback.diagonal p) (diagonal_comp_selfProductStructure _ p) N n := by
@@ -1036,12 +1036,12 @@ excess for its closed factor) gives `Δ^! ∩ [Y ×_k Z] = [Y ∩ Z]_d`. Hypothe
 @[stacks 0FFD]
 theorem selfIntersectionProduct_diagonalGysinClass_mk_of_cohenMacaulayAtIntersection
     {X Y Z : Scheme.{u}} (p : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType p] [Smooth p]
-    [IsIntegral X] (i : Y ⟶ X) [IsClosedImmersion i] [IsIntegral Y] (j : Z ⟶ X)
-    [IsClosedImmersion j] [IsIntegral Z] (dX dY dZ : ℕ) (d : ℤ)
+    [AlgebraicGeometry.IsIntegral X] (i : Y ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Y] (j : Z ⟶ X)
+    [IsClosedImmersion j] [AlgebraicGeometry.IsIntegral Z] (dX dY dZ : ℕ) (d : ℤ)
     (hXdim : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hYdim : topologicalKrullDim Y = (dY : WithBot ℕ∞))
     (hZdim : topologicalKrullDim Z = (dZ : WithBot ℕ∞)) (hd : (dY : ℤ) + dZ - dX = d)
-    (hIntDim : topologicalKrullDim ↑(pullback i j) + (dX : WithBot ℕ∞) ≤
+    (hIntDim : topologicalKrullDim ↑(Limits.pullback i j) + (dX : WithBot ℕ∞) ≤
       (dY : WithBot ℕ∞) + (dZ : WithBot ℕ∞))
     (hCM : CohenMacaulayAtIntersection k p i j d) :
     chowGroupDegreeEquiv (fieldChowSituation k) p hd

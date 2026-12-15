@@ -32,16 +32,18 @@ morphisms factors, because there all three pairwise isomorphisms are of the form
   `AlgebraicGeometry.PolarizedOverSpace.glueModuleIso : M₀ ≅ s₀^* L`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pseudofunctor.CoGrothendieck
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Pseudofunctor.CoGrothendieck
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor schemeSpace
-  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete typeToGrpd Grpd.forgetToCat
+  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd Grpd.forgetToCat
   MorphismProperty
 
 -- Elaboration compares the inverse images of the pseudofunctor with the functors themselves
@@ -340,7 +342,7 @@ def glueModule : Space.Modules.{u, u} B integerBase (hZ B) (glueTotal G).obj (gl
   (isEffective_glueDescentDatum G).choose
 
 /-- The descended module `L` on the glued space is quasi-coherent. -/
-theorem isQuasicoherentOnSite_glueModule : (glueModule G).IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_glueModule : (SheafOfModules.IsQuasicoherentOnSite (glueModule G)) :=
   (isEffective_glueDescentDatum G).choose_spec.choose
 
 /-- The isomorphism of the descent datum with the canonical descent datum of `L`. -/
@@ -358,3 +360,4 @@ end Descent
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

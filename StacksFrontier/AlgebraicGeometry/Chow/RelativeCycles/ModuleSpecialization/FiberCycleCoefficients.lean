@@ -55,7 +55,7 @@ private lemma generic_of_specializes_ne {R : Type u} [CommRing R] [IsDomain R]
     exact (hne ((h.antisymm hyx).eq)).elim
 
 private def dvrDimensionFunction (R : Type u) [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] : DimensionFunction (Spec (.of R)) where
+    [IsDiscreteValuationRing R] : TopologicalSpace.DimensionFunction (Spec (.of R)) where
   toFun p := if p = genericPoint (Spec (.of R)) then 1 else 0
   strictAnti_specializes := by
     intro x y h hne
@@ -69,7 +69,7 @@ private def dvrDimensionFunction (R : Type u) [CommRing R] [IsDomain R]
     norm_num
 
 private lemma relativeDimension_postcomp_surjectiveOnStalks
-    {X Y S : Scheme.{u}} (δ : DimensionFunction S) (δY : DimensionFunction Y)
+    {X Y S : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction S) (δY : TopologicalSpace.DimensionFunction Y)
     (i : Y ⟶ S) [SurjectiveOnStalks i] (f : X ⟶ Y) (x : X) :
     relativeDimension δ (f ≫ i) x =
       δ (i (f x)) + relativeDimension δY f x - δY (f x) := by
@@ -79,7 +79,7 @@ private lemma relativeDimension_postcomp_surjectiveOnStalks
   let : Algebra K L := ((f ≫ i).residueFieldMap x).hom.toAlgebra
   let : Algebra K' L := (f.residueFieldMap x).hom.toAlgebra
   let eK : K ≃+* K' := RingEquiv.ofBijective (i.residueFieldMap (f x)).hom
-    (i.bijective_residueFieldMap (f x))
+    ((AlgebraicGeometry.Scheme.Hom.bijective_residueFieldMap i (f x)))
   have hmap : ((f ≫ i).residueFieldMap x).hom =
       (f.residueFieldMap x).hom.comp (i.residueFieldMap (f x)).hom := by
     simp only [Scheme.residueFieldMap_comp]
@@ -94,13 +94,13 @@ private lemma relativeDimension_postcomp_surjectiveOnStalks
   omega
 
 private lemma relativeDimension_fiber {X S : Scheme.{u}} (f : X ⟶ S)
-    (δ : DimensionFunction S) (s : S) (x : f.fiber s) :
+    (δ : TopologicalSpace.DimensionFunction S) (s : S) (x : f.fiber s) :
     relativeDimension δ f (f.fiberι s x) = δ s +
       relativeDimension
         (fieldChowSituation
           (S.residueField s)).dimensionFunction (f.fiberToSpecResidueField s) x := by
   rw [← relativeDimension_comp_of_bijective_residueFieldMap δ (f.fiberι s) f x
-    ((f.fiberι s).bijective_residueFieldMap x)]
+    ((AlgebraicGeometry.Scheme.Hom.bijective_residueFieldMap (f.fiberι s) x))]
   have hcomp : f.fiberι s ≫ f =
       f.fiberToSpecResidueField s ≫ S.fromSpecResidueField s := pullback.condition
   rw [hcomp, relativeDimension_postcomp_surjectiveOnStalks δ
@@ -136,7 +136,7 @@ lemma relativeDimension_generic_ge_special {R : Type u} [CommRing R]
       f.fiberι (IsLocalRing.closedPoint R) x := by
     intro he
     exact genericPoint_ne_closedPoint R
-      ((f.apply_fiberι _ ξ).symm.trans ((congrArg f he).trans (f.apply_fiberι _ x)))
+      (((AlgebraicGeometry.Scheme.Hom.apply_fiberι f _ ξ)).symm.trans ((congrArg f he).trans ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f _ x))))
   have hlt := d.strictAnti_specializes h hne
   rw [hd, hd, relativeDimension_fiber f (dvrDimensionFunction R)
       (IsLocalRing.closedPoint R) x,
@@ -169,7 +169,7 @@ private lemma relativeDimension_le_schemeDeltaDimension
 
 lemma relativeDimension_le_of_mem_supp
     (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) (hF : F.IsCoherent)
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F))
     (k : ℤ) (hbound : Stacks.Chow.schemeDeltaDimension C
       ((@reducedSupport _ F hF).subschemeι ≫ f) ≤ (k : EInt))
     (x : X) (hx : x ∈ SheafOfModules.supp F) :
@@ -177,12 +177,12 @@ lemma relativeDimension_le_of_mem_supp
   let I := @reducedSupport _ F hF
   have hxI : x ∈ I.support := by
     change x ∈ ((@reducedSupport _ F hF).support : Set X)
-    let : F.IsCoherent := hF
+    let : (Root.SheafOfModules.IsCoherent F) := hF
     rwa [coe_support_reducedSupport]
   let z : I.subscheme := ⟨x, hxI⟩
   have hle := (relativeDimension_le_schemeDeltaDimension C (I.subschemeι ≫ f) z).trans hbound
   rw [relativeDimension_comp_of_bijective_residueFieldMap _ _ _ _
-    (Scheme.Hom.bijective_residueFieldMap _ _)] at hle
+    (AlgebraicGeometry.Scheme.Hom.bijective_residueFieldMap _ _)] at hle
   exact WithBotTop.coe_le_coe.mp hle
 
 private lemma notMem_minimal_support_of_isSMulRegular
@@ -235,7 +235,7 @@ end DimensionComparison
 
 theorem cycleAssociatedToCoherentSheaf_apply_of_active
     (C : ChowSituation.{u}) {Y : Scheme.{u}}
-    (g : Y ⟶ C.S) [LocallyOfFiniteType g] (G : Y.Modules) (hG : G.IsCoherent)
+    (g : Y ⟶ C.S) [LocallyOfFiniteType g] (G : Y.Modules) (hG : (Root.SheafOfModules.IsCoherent G))
     (k : ℤ) (hGk : Stacks.Chow.schemeDeltaDimension C
       ((@reducedSupport _ G hG).subschemeι ≫ g) ≤ (k : EInt))
     (x : Y) (hx : x ∈ SheafOfModules.supp G)
@@ -258,7 +258,7 @@ noncomputable abbrev fiberModule {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules
 residue field `κ(s)` of the canonical reduced closed subscheme of the fibre supporting
 `F_s`. -/
 noncomputable abbrev fiberSupportDimension {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) (hF : F.IsCoherent) (s : S) : EInt :=
+    [LocallyOfFiniteType f] (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) (s : S) : EInt :=
   Stacks.Chow.schemeDeltaDimension
     (fieldChowSituation (S.residueField s))
     ((@reducedSupport _ (fiberModule f F s)
@@ -268,7 +268,7 @@ noncomputable abbrev fiberSupportDimension {X S : Scheme.{u}} (f : X ⟶ S)
 /-- The cycle `[F_s]_r` on the fibre over `s` associated to the coherent module `F_s`, defined
 when the support of `F_s` has dimension at most `r`. -/
 noncomputable def fiberCycle {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
-    (F : X.Modules) (hF : F.IsCoherent) (r : ℕ) (s : S)
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) (r : ℕ) (s : S)
     (hdim : fiberSupportDimension f F hF s ≤ ((r : ℤ) : EInt)) :
     FiberCycleGroup f s r :=
   @Stacks.Chow.cycleAssociatedToCoherentSheaf _
@@ -280,7 +280,7 @@ noncomputable def fiberCycle {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteTy
 
 lemma eq_of_mem_supp_of_specializes_of_relativeDimension_eq
     (C : ChowSituation.{u}) {Y : Scheme.{u}} (g : Y ⟶ C.S)
-    [LocallyOfFiniteType g] (G : Y.Modules) (hG : G.IsCoherent) (k : ℤ)
+    [LocallyOfFiniteType g] (G : Y.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (k : ℤ)
     (hbound : Stacks.Chow.schemeDeltaDimension C
       ((@reducedSupport _ G hG).subschemeι ≫ g) ≤ (k : EInt))
     {x y : Y} (hy : y ∈ SheafOfModules.supp G)
@@ -325,7 +325,7 @@ private lemma mem_genericPoints_of_no_proper_generalization {Y : Scheme.{u}} (x 
 
 private lemma closedSubschemeCycleCoeff_eq_ringLength
     (C : ChowSituation.{u}) {Y Z : Scheme.{u}} (g : Y ⟶ C.S)
-    [LocallyOfFiniteType g] (G : Y.Modules) (hG : G.IsCoherent) (k : ℤ)
+    [LocallyOfFiniteType g] (G : Y.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (k : ℤ)
     (hbound : Stacks.Chow.schemeDeltaDimension C
       ((@reducedSupport _ G hG).subschemeι ≫ g) ≤ (k : EInt))
     (i : Z ⟶ Y) [IsClosedImmersion i]
@@ -349,7 +349,7 @@ end CycleCoefficients
 
 section GenericMultiplicity
 
-private lemma isIso_stalkMap_genericFiber {X S : Scheme.{u}} [IsIntegral S]
+private lemma isIso_stalkMap_genericFiber {X S : Scheme.{u}} [AlgebraicGeometry.IsIntegral S]
     (f : X ⟶ S) (ξ : f.fiber (genericPoint S)) :
     IsIso ((f.fiberι (genericPoint S)).stalkMap ξ) := by
   apply (ConcreteCategory.isIso_iff_bijective _).2
@@ -358,12 +358,12 @@ private lemma isIso_stalkMap_genericFiber {X S : Scheme.{u}} [IsIntegral S]
   rw [fiber_stalkMap_ker]
   have hbot :
       IsLocalRing.maximalIdeal (S.presheaf.stalk (f (f.fiberι (genericPoint S) ξ))) = ⊥ := by
-    rw [f.apply_fiberι]
+    rw [(AlgebraicGeometry.Scheme.Hom.apply_fiberι f)]
     exact IsLocalRing.maximalIdeal_eq_bot
   rw [hbot, Ideal.map_bot]
 
 lemma sheafMultiplicity_genericFiber_eq_localized_length
-    {X S : Scheme.{u}} [IsIntegral S] (f : X ⟶ S) (F : X.Modules)
+    {X S : Scheme.{u}} [AlgebraicGeometry.IsIntegral S] (f : X ⟶ S) (F : X.Modules)
     [F.IsQuasicoherent] (x : X) (ξ : f.fiber (genericPoint S))
     (p : PrimeSpectrum (X.presheaf.stalk x))
     (hp : X.fromSpecStalk x p = f.fiberι (genericPoint S) ξ) :
@@ -381,13 +381,13 @@ section ComapCoefficients
 
 private lemma closedSubschemeCycleCoeff_comap_eq_length_quotient
     (C : ChowSituation.{u}) {X Y : Scheme.{u}} (g : Y ⟶ C.S)
-    [LocallyOfFiniteType g] (G : Y.Modules) (hG : G.IsCoherent) (k : ℤ)
+    [LocallyOfFiniteType g] (G : Y.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (k : ℤ)
     (hbound : Stacks.Chow.schemeDeltaDimension C
       ((@reducedSupport _ G hG).subschemeι ≫ g) ≤ (k : EInt))
     (i : Y ⟶ X) [SurjectiveOnStalks i] (I : X.IdealSheafData)
-    [IsIntegral I.subscheme]
+    [AlgebraicGeometry.IsIntegral I.subscheme]
     (hsupp : Set.range (I.comap i).subschemeι ⊆ SheafOfModules.supp G)
-    (w : (pullback i I.subschemeι).carrier)
+    (w : (Limits.pullback i I.subschemeι).carrier)
     (hδ : relativeDimension C.dimensionFunction g (pullback.fst i I.subschemeι w) = k)
     (p : PrimeSpectrum (X.presheaf.stalk (i (pullback.fst i I.subschemeι w))))
     (hp : X.fromSpecStalk (i (pullback.fst i I.subschemeι w)) p =
@@ -415,8 +415,8 @@ private lemma closedSubschemeCycleCoeff_comap_eq_length_quotient
     Submodule.Quotient.module _
   calc
     Module.length (D.presheaf.stalk wD) (D.presheaf.stalk wD) =
-        Module.length ((pullback i I.subschemeι).presheaf.stalk w)
-          ((pullback i I.subschemeι).presheaf.stalk w) :=
+        Module.length ((Limits.pullback i I.subschemeι).presheaf.stalk w)
+          ((Limits.pullback i I.subschemeι).presheaf.stalk w) :=
       ringLength_eq_of_ringEquiv
         (asIso ((I.comapIso i).inv.stalkMap w)).commRingCatIsoToRingEquiv
     _ = Module.length (X.presheaf.stalk (i (pullback.fst i I.subschemeι w)))
@@ -428,7 +428,7 @@ private lemma closedSubschemeCycleCoeff_comap_eq_length_quotient
       have hpk : RingHom.ker ((pullback.fst i I.subschemeι ≫ i).stalkMap w).hom =
           RingHom.ker (i.stalkMap (pullback.fst i I.subschemeι w)).hom ⊔
           RingHom.ker (eqToHom (congrArg X.presheaf.stalk
-            (congrArg (fun k : pullback i I.subschemeι ⟶ X ↦ k w) pullback.condition)) ≫
+            (congrArg (fun k : Limits.pullback i I.subschemeι ⟶ X ↦ k w) pullback.condition)) ≫
             I.subschemeι.stalkMap (pullback.snd i I.subschemeι w)).hom :=
         pullback_stalkMap_ker i I.subschemeι w
       have hJ : RingHom.ker ((pullback.fst i I.subschemeι ≫ i).stalkMap w).hom =
@@ -440,7 +440,7 @@ private lemma closedSubschemeCycleCoeff_comap_eq_length_quotient
               Ideal.span {a} ⊔ J)
             (ker_stalkMap_congr_eq_prime_of_genericPoint I.subschemeι
               (pullback.snd i I.subschemeι w) _
-              (congrArg (fun k : pullback i I.subschemeι ⟶ X ↦ k w) pullback.condition) p hp))
+              (congrArg (fun k : Limits.pullback i I.subschemeι ⟶ X ↦ k w) pullback.condition) p hp))
       exact ringLength_quotient_congr hJ
 
 end ComapCoefficients
@@ -449,11 +449,11 @@ section PointCoefficients
 
 private lemma closedSubschemeCycleCoeff_comap_eq_length_quotient_at
     (C : ChowSituation.{u}) {X Y : Scheme.{u}} (g : Y ⟶ C.S)
-    [LocallyOfFiniteType g] (G : Y.Modules) (hG : G.IsCoherent) (k : ℤ)
+    [LocallyOfFiniteType g] (G : Y.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (k : ℤ)
     (hbound : Stacks.Chow.schemeDeltaDimension C
       ((@reducedSupport _ G hG).subschemeι ≫ g) ≤ (k : EInt))
     (i : Y ⟶ X) [SurjectiveOnStalks i] (I : X.IdealSheafData)
-    [IsIntegral I.subscheme]
+    [AlgebraicGeometry.IsIntegral I.subscheme]
     (hsupp : Set.range (I.comap i).subschemeι ⊆ SheafOfModules.supp G)
     (x : Y) (hx : i x ∈ I.support)
     (hδ : relativeDimension C.dimensionFunction g x = k)
@@ -473,7 +473,7 @@ private lemma closedSubschemeCycleCoeff_comap_eq_length_quotient_at
 lemma specializationCycleCoeff_eq_length_quotient
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f]
-    (F : X.Modules) (hF : F.IsCoherent) (r : ℕ)
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) (r : ℕ)
     (hs : fiberSupportDimension f F hF (IsLocalRing.closedPoint R) ≤ ((r : ℤ) : EInt))
     (ξ : f.fiber (genericPoint (Spec (.of R))))
     (hξ : ξ ∈ SheafOfModules.supp (fiberModule f F (genericPoint (Spec (.of R)))))
@@ -500,13 +500,13 @@ lemma specializationCycleCoeff_eq_length_quotient
     (Closeds.closure ({f.fiberι η ξ} : Set X))
   have hsupport : (I.support : Set X) = closure ({f.fiberι η ξ} : Set X) :=
     Scheme.IdealSheafData.coe_support_vanishingIdeal _
-  let : IsReduced I.subscheme :=
-    Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  let : AlgebraicGeometry.IsReduced I.subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
   let : IrreducibleSpace I.subscheme :=
-    Scheme.IdealSheafData.irreducibleSpace_subscheme X I (by
+    AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme X I (by
       rw [I.range_subschemeι, hsupport]
       exact isIrreducible_singleton.closure)
-  let : IsIntegral I.subscheme := isIntegral_of_irreducibleSpace_of_isReduced _
+  let : AlgebraicGeometry.IsIntegral I.subscheme := isIntegral_of_irreducibleSpace_of_isReduced _
   have hgen : I.subschemeι (genericPoint I.subscheme) = f.fiberι η ξ := by
     have hcl : closure ({I.subschemeι (genericPoint I.subscheme)} : Set X) =
         closure ({f.fiberι η ξ} : Set X) := by

@@ -40,9 +40,10 @@ tensor orders:
 * [Stacks Project, Tag 06YM](https://stacks.math.columbia.edu/tag/06YM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v' u u'
 
@@ -142,3 +143,4 @@ def restrictExtensionIsoTensorRight :
 end Deformation.ComplexLift
 
 end
+end Stacks

@@ -29,15 +29,16 @@ stack satisfies (RS*): this is [Stacks Project, Tag 0CXP].
 * [Stacks Project, Tag 06D3](https://stacks.math.columbia.edu/tag/06D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace Deformation.Artin
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CXP.** Every algebraic stack over `S` satisfies condition (RS*) of
 [Stacks Project, Tag 07Y8].
@@ -49,23 +50,24 @@ morphisms of algebraic spaces are formally smooth
 ([Stacks Project, Tag 06D3]), and `Deformation.Artin.satisfiesRSStar_of_atlas` applies. -/
 @[stacks 0CXP]
 theorem satisfiesRSStar_of_isAlgebraicStack
-    (𝒳 : BasedCategory.{u, u + 1} (BigFppfOver B S hS))
-    (h𝒳 : Stack.IsAlgebraicStack.{u, w} B S hS 𝒳) :
-    ∀ hp : 𝒳.p.IsFiberedInGroupoids, SatisfiesRSStar B S hS 𝒳.p hp := by
+    (𝒳 : BasedCategory.{u, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
+    (h𝒳 : AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B S hS 𝒳) :
+    ∀ hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p), SatisfiesRSStar B S hS 𝒳.p hp := by
   intro hp
   obtain ⟨h𝒳', ⟨hst, -⟩, hdiag, U, f, hrep, hprop⟩ := h𝒳
-  let 𝒳' : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInGroupoids.mk 𝒳 h𝒳'
-  let P : Stack.schemeFibredCategory B S hS U ⟶ 𝒳' := Bicategory.InducedBicategory.mkHom f
-  have hFS : Stack.IsFormallySmoothOnObjects B S hS (Stack.schemeFibredCategory B S hS U) 𝒳' P :=
-    BigFppfOver.isFormallySmoothOnObjects_of_isRelativelyFormallySmooth B S hS P hrep
+  let 𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h𝒳'
+  let P : AlgebraicGeometry.Stack.schemeFibredCategory B S hS U ⟶ 𝒳' := Bicategory.InducedBicategory.mkHom f
+  have hFS : AlgebraicGeometry.Stack.IsFormallySmoothOnObjects B S hS (AlgebraicGeometry.Stack.schemeFibredCategory B S hS U) 𝒳' P :=
+    AlgebraicGeometry.BigFppfOver.isFormallySmoothOnObjects_of_isRelativelyFormallySmooth B S hS P hrep
       fun V y hy F hF hE => by
-        refine Space.formallySmooth_of_isSmooth_unconditional ?_ ?_ _ (hprop V y hy F hF hE).2
-        · exact ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj
+        refine AlgebraicGeometry.Space.formallySmooth_of_isSmooth_unconditional ?_ ?_ _ (hprop V y hy F hF hE).2
+        · exact ((AlgebraicGeometry.spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj
             ⟨F, hF⟩).property
-        · exact isAlgebraicSpace_yoneda B S hS _
+        · exact AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS _
   exact satisfiesRSStar_of_atlas B S hS 𝒳' hst hdiag P hrep hprop hFS
 
 end Deformation.Artin
 
 end
+end Stacks

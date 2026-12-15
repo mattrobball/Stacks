@@ -76,7 +76,7 @@ private lemma rightAcyclic_of_injective
     [HasDerivedCategory A]
     {B : Type u₂} [Category.{v₂} B] [Abelian B] [HasDerivedCategory B]
     (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F]
-    (X : A) [Injective X] : F.rightAcyclic X := by
+    (X : A) [Injective X] : (CategoryTheory.Functor.rightAcyclic F X) := by
   apply (CategoryTheory.rightAcyclic_iff_isZero_rightDerived F X).2
   intro q hq
   cases q with
@@ -91,8 +91,8 @@ private lemma rightAcyclic_complexCoproduct_terms
     (I : Type w) [HasColimitsOfShape (Discrete I) A]
     (hcoproducts : ∀ q : ℕ, PreservesColimitsOfShape (Discrete I) (F.rightDerived q))
     (K : I → CochainComplex A ℤ)
-    (hK : ∀ i n, F.rightAcyclic ((K i).X n)) (n : ℤ) :
-    F.rightAcyclic ((∐ K).X n) := by
+    (hK : ∀ i n, (CategoryTheory.Functor.rightAcyclic F ((K i).X n))) (n : ℤ) :
+    (CategoryTheory.Functor.rightAcyclic F ((∐ K).X n)) := by
   apply (CategoryTheory.rightAcyclic_iff_isZero_rightDerived F _).2
   intro q hq
   let E := HomologicalComplex.eval A (ComplexShape.up ℤ) n
@@ -109,10 +109,10 @@ private lemma rightAcyclic_iff_computesRightDerived
     [HasDerivedCategory A]
     {B : Type u₂} [Category.{v₂} B] [Abelian B] [HasDerivedCategory B]
     (F : A ⥤ B) [F.Additive] (X : A) :
-    F.rightAcyclic X ↔
-      (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).ComputesRightDerived
+    (CategoryTheory.Functor.rightAcyclic F X) ↔
+      (CategoryTheory.Functor.ComputesRightDerived (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
         (HomotopyCategory.Plus.quasiIso A)
-        ((HomotopyCategory.Plus.singleFunctor A 0).obj X) := by
+        ((HomotopyCategory.Plus.singleFunctor A 0).obj X)) := by
   classical
   have hres (K : HomotopyCategory.Plus A) :
       ∃ (Y : HomotopyCategory.Plus A) (f : K ⟶ Y)
@@ -136,7 +136,7 @@ private lemma rightAcyclic_iff_computesRightDerived
   have : (HomotopyCategory.Plus.quasiIso A).HasLeftCalculusOfFractions := by
     rw [HomotopyCategory.Plus.quasiIso_eq_subcategoryAcyclic_trW]
     infer_instance
-  have key : F.rightAcyclic X ↔ IsIso (F.rightDerivedFunctorPlusUnith.app
+  have key : (CategoryTheory.Functor.rightAcyclic F X) ↔ IsIso (F.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.singleFunctor A 0).obj X)) := by
     let tU := (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A)
@@ -152,7 +152,7 @@ private lemma rightAcyclic_iff_computesRightDerived
     rw [← h, isIso_comp_right_iff]
     exact Iff.rfl
   rw [key]
-  exact (Functor.computesRightDerived_iff_isIso_app
+  exact (CategoryTheory.Functor.computesRightDerived_iff_isIso_app
     (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
     DerivedCategory.Plus.Qh F.rightDerivedFunctorPlus
     (HomotopyCategory.Plus.quasiIso A) F.rightDerivedFunctorPlusUnith
@@ -168,16 +168,16 @@ private lemma isIso_alpha_of_rightAcyclic_terms
     (α : F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
       DerivedCategory.Qh ⋙ RF)
     [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
-    (K : CochainComplex A ℤ) (hK : ∀ i : ℤ, F.rightAcyclic (K.X i)) :
+    (K : CochainComplex A ℤ) (hK : ∀ i : ℤ, (CategoryTheory.Functor.rightAcyclic F (K.X i))) :
     IsIso (α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K)) := by
-  have hmono (X : A) : ∃ (Y : A) (i : X ⟶ Y) (_ : Mono i), F.rightAcyclic Y := by
+  have hmono (X : A) : ∃ (Y : A) (i : X ⟶ Y) (_ : Mono i), (CategoryTheory.Functor.rightAcyclic F Y) := by
     exact ⟨Injective.under X, Injective.ι X, inferInstance, rightAcyclic_of_injective F _⟩
   have hn (X : A) : IsZero ((DerivedCategory.Plus.homologyFunctor B n).obj
       (F.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor A 0).obj X))) := by
-    change IsZero ((F.rightDerivedPlus (n : ℤ)).obj X)
+    change IsZero (((CategoryTheory.Functor.rightDerivedPlus F (n : ℤ))).obj X)
     exact (hvanish X).of_iso (CategoryTheory.rightDerivedPlusObjIso F X n)
-  have h := Functor.hasRightDerivedFunctor_of_isZero_rightDerived
-    F F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith F.rightAcyclic
+  have h := CategoryTheory.Functor.hasRightDerivedFunctor_of_isZero_rightDerived
+    F F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith (CategoryTheory.Functor.rightAcyclic F)
     (rightAcyclic_iff_computesRightDerived F) hmono n hn
   exact (h.2.2 RF α).1 K hK
 
@@ -215,7 +215,7 @@ private lemma complexComparison_isIso
     (α : F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
       DerivedCategory.Qh ⋙ RF)
     [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
-    (K : CochainComplex A ℤ) (hK : ∀ i : ℤ, F.rightAcyclic (K.X i)) :
+    (K : CochainComplex A ℤ) (hK : ∀ i : ℤ, (CategoryTheory.Functor.rightAcyclic F (K.X i))) :
     IsIso ((complexComparison F RF α).app K) := by
   have := isIso_alpha_of_rightAcyclic_terms F n hvanish RF α K hK
   unfold complexComparison
@@ -283,7 +283,7 @@ private lemma preservesColimit_of_rightAcyclic_terms
       DerivedCategory.Qh ⋙ RF)
     [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
     (K : I → CochainComplex A ℤ)
-    (hK : ∀ i j, F.rightAcyclic ((K i).X j)) :
+    (hK : ∀ i j, (CategoryTheory.Functor.rightAcyclic F ((K i).X j))) :
     PreservesColimit (Discrete.functor K) (DerivedCategory.Q (C := A) ⋙ RF) := by
   let := hcoproducts 0
   have := preservesCoproducts_complexMapped A B F I
@@ -387,7 +387,7 @@ private lemma preservesColimit_Q_comp_of_finiteCohomologicalDimension
   have hp (i : I) : IsIso ((DerivedCategory.Q (C := A)).map (p i)) := by
     let : QuasiIso (p i) := inferInstance
     infer_instance
-  have hL (i : I) (j : ℤ) : F.rightAcyclic ((L i).X j) := by
+  have hL (i : I) (j : ℤ) : (CategoryTheory.Functor.rightAcyclic F ((L i).X j)) := by
     have : Injective ((L i).X j) :=
       Stacks.Injectives.kInjectiveResolutionFunctor_obj_X_injective A (K i) j
     exact rightAcyclic_of_injective F _

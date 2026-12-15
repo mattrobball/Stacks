@@ -92,9 +92,10 @@ source of [stacks 0E2D] does not assume and which is unconditional only over a f
 * [Stacks Project, Tag 00DV](https://stacks.math.columbia.edu/tag/00DV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -213,3 +214,4 @@ theorem isLE_zero_and_tensor_homology_zero_iso_quotient [IsNoetherianRing A]
 end Dualizing
 
 end
+end Stacks

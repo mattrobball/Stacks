@@ -29,15 +29,17 @@ chart, which is what a statement about sections over an affine chart needs.
 * [Stacks Project, Tag 0ADU](https://stacks.math.columbia.edu/tag/0ADU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -54,13 +56,13 @@ theorem exists_clopen_decomposition_graph
     (hA : IsAlgebraicSpace B S hS A) (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (hsep : IsSeparated B S hS f)
     (a : A ⟶ X) (ha : IsOpenImmersion B S hS a) (haf : IsEtale B S hS (a ≫ f)) :
-    ∃ (W V : Subfunctor (pullback (a ≫ f) f)),
+    ∃ (W V : Subfunctor (Limits.pullback (a ≫ f) f)),
       IsOpenSubspace B S hS W ∧
       IsClosedSubspace B S hS W ∧
       IsOpenSubspace B S hS V ∧
       IsClosedSubspace B S hS V ∧
       (W ⊔ V).sheafify (BigFppfOver.topology B S hS) = ⊤ ∧
-      W ⊓ V = (⊥ : Subfunctor (pullback (a ≫ f) f)).sheafify (BigFppfOver.topology B S hS) ∧
+      W ⊓ V = (⊥ : Subfunctor (Limits.pullback (a ≫ f) f)).sheafify (BigFppfOver.topology B S hS) ∧
       IsIso (V.ι ≫ pullback.fst (a ≫ f) f) ∧
       (∃ t : V.toFunctor ⟶ A, t ≫ a = V.ι ≫ pullback.snd (a ≫ f) f) := by
   have hcomm : 𝟙 A ≫ (a ≫ f) = a ≫ f := Category.id_comp _
@@ -74,8 +76,8 @@ theorem exists_clopen_decomposition_graph
     isClosedImmersion_of_isSeparated_of_section B S hS (pullback.fst (a ≫ f) f)
       (isSeparated_pullbackFst B S hS (a ≫ f) hsep)
       (pullback.lift (𝟙 A) a hcomm) hΓfst
-  have hP : IsAlgebraicSpace B S hS (pullback (a ≫ f) f) :=
-    _root_.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS (a ≫ f) f hA hX hY
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback (a ≫ f) f) :=
+    isAlgebraicSpace_pullback B S hS (a ≫ f) f hA hX hY
   have hVo : IsOpenSubspace B S hS (Subfunctor.range (pullback.lift (𝟙 A) a hcomm)) :=
     isOpenSubspace_subfunctorRange B S hS hA hΓopen
   have hVc : IsClosedSubspace B S hS (Subfunctor.range (pullback.lift (𝟙 A) a hcomm)) :=
@@ -90,7 +92,7 @@ theorem exists_clopen_decomposition_graph
     refine (cancel_epi (Subfunctor.toRange (pullback.lift (𝟙 A) a hcomm))).1 ?_
     rw [← Category.assoc, ← Category.assoc, ← Category.assoc, Subfunctor.toRange_ι,
       hΓfst, hΓsnd, Category.id_comp]
-  obtain ⟨T, hTdef⟩ : ∃ T : Set (points B S hS (pullback (a ≫ f) f)),
+  obtain ⟨T, hTdef⟩ : ∃ T : Set (points B S hS (Limits.pullback (a ≫ f) f)),
       T = Set.range (pointsMap B S hS
         (Subfunctor.range (pullback.lift (𝟙 A) a hcomm)).toFunctor
         (Subfunctor.range (pullback.lift (𝟙 A) a hcomm)).ι) := ⟨_, rfl⟩
@@ -101,20 +103,20 @@ theorem exists_clopen_decomposition_graph
     hTdef ▸ isClosed_range_pointsMap_of_isClosedImmersion B S hS hP
       (Subfunctor.range (pullback.lift (𝟙 A) a hcomm)).ι hVc.2
   have hVeq : Subfunctor.range (pullback.lift (𝟙 A) a hcomm) =
-      openSubspaceOfPoints B S hS (pullback (a ≫ f) f) T := by
+      openSubspaceOfPoints B S hS (Limits.pullback (a ≫ f) f) T := by
     refine le_antisymm (le_of_range_pointsMap_ι_subset B S hS
       (isOpenSubspace_openSubspaceOfPoints B S hS hP T hTo) ?_)
       (le_of_range_pointsMap_ι_subset B S hS hVo ?_) <;>
       rw [range_pointsMap_ι_openSubspaceOfPoints, hTdef]
   rw [hVeq] at hVo hVc hiso hfac
-  exact ⟨openSubspaceOfPoints B S hS (pullback (a ≫ f) f) Tᶜ,
-    openSubspaceOfPoints B S hS (pullback (a ≫ f) f) T,
+  exact ⟨openSubspaceOfPoints B S hS (Limits.pullback (a ≫ f) f) Tᶜ,
+    openSubspaceOfPoints B S hS (Limits.pullback (a ≫ f) f) T,
     isOpenSubspace_openSubspaceOfPoints B S hS hP Tᶜ hTc.isOpen_compl,
     isClosedSubspace_openSubspaceOfPoints B S hS hP Tᶜ hTc.isOpen_compl hTo.isClosed_compl,
     hVo, hVc, sheafify_sup_openSubspaceOfPoints_eq_top B S hS T hTo hTc,
     inf_openSubspaceOfPoints_eq_sheafify_bot B S hS T, hiso, ⟨_, hfac⟩⟩
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 variable (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
@@ -214,3 +216,4 @@ theorem exists_chart_split_section_factorsThrough_idealSheafPow :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

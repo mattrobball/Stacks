@@ -191,20 +191,20 @@ theorem relativeDifferentialFormsPullback_comp {X X' X'' S S' S'' : Scheme.{u}}
     (t : S' ⟶ S) (t' : S'' ⟶ S') (t'' : S'' ⟶ S)
     (h₁ : f ≫ π = π' ≫ t) (h₂ : f' ≫ π' = π'' ≫ t')
     (h₃ : (f' ≫ f) ≫ π = π'' ≫ t'') (n : ℤ) (U : X.Opens)
-    (ω : Γ(relativeDifferentialForms π n, U)) :
-    relativeDifferentialFormsPullback (f' ≫ f) π π'' t'' h₃ n U ω
-      = relativeDifferentialFormsPullback f' π' π'' t' h₂ n (f ⁻¹ᵁ U)
-          (relativeDifferentialFormsPullback f π π' t h₁ n U ω) := by
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n, U)) :
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback (f' ≫ f) π π'' t'' h₃ n U ω
+      = AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback f' π' π'' t' h₂ n (f ⁻¹ᵁ U)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback f π π' t h₁ n U ω) := by
   refine Eq.trans (congrArg (fun φ => ConcreteCategory.hom
       (Scheme.Modules.Hom.app φ ((f' ≫ f) ⁻¹ᵁ U))
-      (modulesPullbackUnit (f' ≫ f) (relativeDifferentialForms π n) U ω))
-    (relativeDifferentialFormsMap_comp f f' π π' π'' t t' t'' h₁ h₂ h₃ n)) ?_
+      (modulesPullbackUnit (f' ≫ f) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n) U ω))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap_comp f f' π π' π'' t t' t'' h₁ h₂ h₃ n)) ?_
   simp only [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply]
-  rw [modulesPullbackUnit_pullbackComp_inv f' f (relativeDifferentialForms π n) U ω]
+  rw [modulesPullbackUnit_pullbackComp_inv f' f (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n) U ω]
   exact congrArg (fun z => ConcreteCategory.hom (Scheme.Modules.Hom.app
-      (relativeDifferentialFormsMap f' π' π'' t' h₂ n) (f' ⁻¹ᵁ f ⁻¹ᵁ U)) z)
-    (modulesPullbackUnit_pullback_map f' (relativeDifferentialFormsMap f π π' t h₁ n) (f ⁻¹ᵁ U)
-      (modulesPullbackUnit f (relativeDifferentialForms π n) U ω))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap f' π' π'' t' h₂ n) (f' ⁻¹ᵁ f ⁻¹ᵁ U)) z)
+    (modulesPullbackUnit_pullback_map f' (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap f π π' t h₁ n) (f ⁻¹ᵁ U)
+      (modulesPullbackUnit f (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n) U ω))
 
 /-- **The pullback of a relative differential form depends only on the morphism**, not on which
 of two equal morphisms it is spelled by: the two preimage opens are then equal and the pullbacks
@@ -212,11 +212,11 @@ agree after restriction along that equality. -/
 theorem relativeDifferentialFormsPullback_congrMor {X W S S'' : Scheme.{u}} {k k' : W ⟶ X}
     (hk : k = k') (π : X ⟶ S) (π'' : W ⟶ S'') (t : S'' ⟶ S)
     (h₁ : k ≫ π = π'' ≫ t) (h₂ : k' ≫ π = π'' ≫ t) (n : ℤ) (V : X.Opens)
-    (ω : Γ(relativeDifferentialForms π n, V)) :
-    (relativeDifferentialForms π'' n).presheaf.map
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n, V)) :
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π'' n).presheaf.map
         (homOfLE (le_of_eq (show k' ⁻¹ᵁ V = k ⁻¹ᵁ V by rw [hk]))).op
-        (relativeDifferentialFormsPullback k π π'' t h₁ n V ω)
-      = relativeDifferentialFormsPullback k' π π'' t h₂ n V ω := by
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback k π π'' t h₁ n V ω)
+      = AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback k' π π'' t h₂ n V ω := by
   subst hk
   exact presheaf_map_le_refl _ _ _
 
@@ -231,30 +231,30 @@ variable {X X' S S' : Scheme.{u}} (g : X' ⟶ X) (π : X ⟶ S) (π' : X' ⟶ S'
 `AlgebraicGeometry.Scheme.Hom.exactOneForm` that the equation wedge uses. This is
 [Stacks, Tag 01UV] on sections. -/
 theorem relativeDifferentialFormsPullback_exactOneForm (V : X.Opens) (b : Γ(X, V)) :
-    relativeDifferentialFormsPullback g π π' t hcomm 1 V (exactOneForm π (op V) b)
-      = exactOneForm π' (op (g ⁻¹ᵁ V)) ((g.app V).hom b) :=
-  relativeDifferentialFormsPullback_exactOne g π π' t hcomm V b
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t hcomm 1 V (AlgebraicGeometry.Scheme.Hom.exactOneForm π (op V) b)
+      = AlgebraicGeometry.Scheme.Hom.exactOneForm π' (op (g ⁻¹ᵁ V)) ((g.app V).hom b) :=
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_exactOne g π π' t hcomm V b
 
 /-- **The pullback of an ordered wedge of exact one-forms is the ordered wedge of the exact
 one-forms of the pulled-back functions.** Pulling back is multiplicative and unital, so this is
 the previous lemma spread over the recursion defining the ordered product. -/
 theorem relativeDifferentialFormsPullback_prodDegOne (V : X.Opens) :
     ∀ (c : ℕ) (b : Fin c → Γ(X, V)),
-    relativeDifferentialFormsPullback g π π' t hcomm (c : ℤ) V
-        ((relativeDifferentialFormsAlgebra π).prodDegOne (op V) c
-          fun j => exactOneForm π (op V) (b j))
-      = (relativeDifferentialFormsAlgebra π').prodDegOne (op (g ⁻¹ᵁ V)) c
-          fun j => exactOneForm π' (op (g ⁻¹ᵁ V)) ((g.app V).hom (b j)) := by
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t hcomm (c : ℤ) V
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).prodDegOne (op V) c
+          fun j => AlgebraicGeometry.Scheme.Hom.exactOneForm π (op V) (b j))
+      = (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π').prodDegOne (op (g ⁻¹ᵁ V)) c
+          fun j => AlgebraicGeometry.Scheme.Hom.exactOneForm π' (op (g ⁻¹ᵁ V)) ((g.app V).hom (b j)) := by
   intro c
   induction c with
-  | zero => intro _; exact relativeDifferentialFormsPullback_one g π π' t hcomm V
+  | zero => intro _; exact AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_one g π π' t hcomm V
   | succ n ih =>
       intro b
-      refine Eq.trans (relativeDifferentialFormsPullback_mul g π π' t hcomm (n : ℤ) 1 V
-        ((relativeDifferentialFormsAlgebra π).prodDegOne (op V) n
-          fun i => exactOneForm π (op V) (b i.castSucc))
-        (exactOneForm π (op V) (b (Fin.last n)))) ?_
-      exact congrArg₂ (fun x y => ((relativeDifferentialFormsAlgebra π').mul (n : ℤ) 1).app
+      refine Eq.trans (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_mul g π π' t hcomm (n : ℤ) 1 V
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).prodDegOne (op V) n
+          fun i => AlgebraicGeometry.Scheme.Hom.exactOneForm π (op V) (b i.castSucc))
+        (AlgebraicGeometry.Scheme.Hom.exactOneForm π (op V) (b (Fin.last n)))) ?_
+      exact congrArg₂ (fun x y => ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π').mul (n : ℤ) 1).app
           (op (g ⁻¹ᵁ V)) x y)
         (ih fun j => b j.castSucc)
         (relativeDifferentialFormsPullback_exactOneForm g π π' t hcomm V (b (Fin.last n)))
@@ -264,15 +264,15 @@ theorem relativeDifferentialFormsPullback_prodDegOne (V : X.Opens) :
 proof of [Stacks, Tag 0G89] ends on. -/
 theorem relativeDifferentialFormsPullback_equationsWedgeOn {V : X.Opens} {c : ℕ}
     (f : Fin c → Γ(X, V)) :
-    relativeDifferentialFormsPullback g π π' t hcomm (c : ℤ) V
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t hcomm (c : ℤ) V
         (equationsWedgeOn π f (le_refl V))
       = equationsWedgeOn π' (fun j => (g.app V).hom (f j)) (le_refl (g ⁻¹ᵁ V)) := by
-  change relativeDifferentialFormsPullback g π π' t hcomm (c : ℤ) V
-      ((relativeDifferentialFormsAlgebra π).prodDegOne (op V) c
-        fun j => exactOneForm π (op V)
+  change AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t hcomm (c : ℤ) V
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).prodDegOne (op V) c
+        fun j => AlgebraicGeometry.Scheme.Hom.exactOneForm π (op V)
           ((X.presheaf.map (homOfLE (le_refl V)).op).hom (f j)))
-    = (relativeDifferentialFormsAlgebra π').prodDegOne (op (g ⁻¹ᵁ V)) c
-        fun j => exactOneForm π' (op (g ⁻¹ᵁ V))
+    = (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π').prodDegOne (op (g ⁻¹ᵁ V)) c
+        fun j => AlgebraicGeometry.Scheme.Hom.exactOneForm π' (op (g ⁻¹ᵁ V))
           ((X'.presheaf.map (homOfLE (le_refl (g ⁻¹ᵁ V))).op).hom ((g.app V).hom (f j)))
   simp only [structurePresheaf_map_le_refl]
   exact relativeDifferentialFormsPullback_prodDegOne g π π' t hcomm V c f
@@ -280,15 +280,15 @@ theorem relativeDifferentialFormsPullback_equationsWedgeOn {V : X.Opens} {c : �
 /-- **Wedging with the equation wedge commutes with base change.** The pullback of
 `ω ∧ d f₁ ∧ ⋯ ∧ d f_c` is `g^*ω ∧ d f'₁ ∧ ⋯ ∧ d f'_c`. -/
 theorem relativeDifferentialFormsPullback_gysinWedgeOn {V : X.Opens} {c : ℕ}
-    (f : Fin c → Γ(X, V)) (p : ℤ) (ω : Γ(relativeDifferentialForms π p, V)) :
-    relativeDifferentialFormsPullback g π π' t hcomm (p + (c : ℤ)) V
+    (f : Fin c → Γ(X, V)) (p : ℤ) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p, V)) :
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t hcomm (p + (c : ℤ)) V
         (gysinWedgeOn π f p (le_refl V) ω)
       = gysinWedgeOn π' (fun j => (g.app V).hom (f j)) p (le_refl (g ⁻¹ᵁ V))
-          (relativeDifferentialFormsPullback g π π' t hcomm p V ω) :=
-  (relativeDifferentialFormsPullback_mul g π π' t hcomm p (c : ℤ) V ω
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t hcomm p V ω) :=
+  (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_mul g π π' t hcomm p (c : ℤ) V ω
     (equationsWedgeOn π f (le_refl V))).trans
-    (congrArg (((relativeDifferentialFormsAlgebra π').mul p (c : ℤ)).app (op (g ⁻¹ᵁ V))
-        (relativeDifferentialFormsPullback g π π' t hcomm p V ω))
+    (congrArg (((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π').mul p (c : ℤ)).app (op (g ⁻¹ᵁ V))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t hcomm p V ω))
       (relativeDifferentialFormsPullback_equationsWedgeOn g π π' t hcomm f))
 
 end Wedge
@@ -321,9 +321,9 @@ through the direct images, this is a map
 def subschemeFormBaseChange (left_comm : h ≫ i = i' ≫ g) (right_comm : g ≫ π = π' ≫ t) (n : ℤ)
     (V : X.Opens) (x : Γ(pushforwardRelativeForms i π n, V)) :
     Γ(pushforwardRelativeForms i' π' n, g ⁻¹ᵁ V) :=
-  (relativeDifferentialForms (i' ≫ π') n).presheaf.map
+  (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i' ≫ π') n).presheaf.map
     (homOfLE (le_of_eq (preimage_eq_of_left_comm i i' h g left_comm V))).op
-    (relativeDifferentialFormsPullback h (i ≫ π) (i' ≫ π') t (outer_comm left_comm right_comm) n
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback h (i ≫ π) (i' ≫ π') t (outer_comm left_comm right_comm) n
       (i ⁻¹ᵁ V) x)
 
 /-- **The left vertical arrow commutes with restriction**, which is what lets the commutativity
@@ -335,17 +335,17 @@ theorem subschemeFormBaseChange_res (left_comm : h ≫ i = i' ≫ g) (right_comm
         (subschemeFormBaseChange i i' h g π π' t left_comm right_comm n V x)
       = subschemeFormBaseChange i i' h g π π' t left_comm right_comm n V₀
           ((pushforwardRelativeForms i π n).presheaf.map (homOfLE hV₀).op x) := by
-  refine Eq.trans (presheaf_map_map (relativeDifferentialForms (i' ≫ π') n) _ _
+  refine Eq.trans (presheaf_map_map (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i' ≫ π') n) _ _
     (homOfLE (show i' ⁻¹ᵁ (g ⁻¹ᵁ V₀) ≤ h ⁻¹ᵁ (i ⁻¹ᵁ V) from
       le_of_eq_of_le (preimage_eq_of_left_comm i i' h g left_comm V₀)
         (fun _ hz => hV₀ hz))) _) ?_
   refine Eq.trans ?_ (congrArg
-    ((relativeDifferentialForms (i' ≫ π') n).presheaf.map
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i' ≫ π') n).presheaf.map
       (homOfLE (le_of_eq (preimage_eq_of_left_comm i i' h g left_comm V₀))).op)
-    (relativeDifferentialFormsPullback_map h (i ≫ π) (i' ≫ π') t
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_map h (i ≫ π) (i' ≫ π') t
       (outer_comm left_comm right_comm) n (i.preimage_mono hV₀)
       x).symm)
-  exact (presheaf_map_map (relativeDifferentialForms (i' ≫ π') n) _ _ _ _).symm
+  exact (presheaf_map_map (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i' ≫ π') n) _ _ _ _).symm
 
 /-- **Restriction of an ambient form to the closed subscheme commutes with base change.** Both
 ways around the outer square `Z' → X` are the canonical map of that square on relative
@@ -353,28 +353,28 @@ differential forms, by `relativeDifferentialFormsPullback_comp`, and the two spe
 `h ≫ i` and `i' ≫ g` of its upper edge are equal. -/
 theorem subschemeFormBaseChange_subschemeFormPullback (left_comm : h ≫ i = i' ≫ g)
     (right_comm : g ≫ π = π' ≫ t) (n : ℤ) (V : X.Opens)
-    (ω : Γ(relativeDifferentialForms π n, V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n, V)) :
     subschemeFormBaseChange i i' h g π π' t left_comm right_comm n V
         (subschemeFormPullback i π n V ω)
       = subschemeFormPullback i' π' n (g ⁻¹ᵁ V)
-          (relativeDifferentialFormsPullback g π π' t right_comm n V ω) := by
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t right_comm n V ω) := by
   have hhi : h ≫ (i ≫ π) = (i' ≫ π') ≫ t := outer_comm left_comm right_comm
   have hcomp : (h ≫ i) ≫ π = (i' ≫ π') ≫ t := by
     rw [Category.assoc]; exact hhi
   have hcomp' : (i' ≫ g) ≫ π = (i' ≫ π') ≫ t := by rw [← left_comm]; exact hcomp
-  have hleft : relativeDifferentialFormsPullback h (i ≫ π) (i' ≫ π') t hhi n (i ⁻¹ᵁ V)
+  have hleft : AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback h (i ≫ π) (i' ≫ π') t hhi n (i ⁻¹ᵁ V)
       (subschemeFormPullback i π n V ω)
-      = relativeDifferentialFormsPullback (h ≫ i) π (i' ≫ π') t hcomp n V ω :=
+      = AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback (h ≫ i) π (i' ≫ π') t hcomp n V ω :=
     (relativeDifferentialFormsPullback_comp i h π (i ≫ π) (i' ≫ π') (𝟙 S) t t
       (Category.comp_id (i ≫ π)).symm hhi hcomp n V ω).symm
-  have hright : relativeDifferentialFormsPullback i' π' (i' ≫ π') (𝟙 S')
+  have hright : AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback i' π' (i' ≫ π') (𝟙 S')
       (Category.comp_id (i' ≫ π')).symm n (g ⁻¹ᵁ V)
-      (relativeDifferentialFormsPullback g π π' t right_comm n V ω)
-      = relativeDifferentialFormsPullback (i' ≫ g) π (i' ≫ π') t hcomp' n V ω :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t right_comm n V ω)
+      = AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback (i' ≫ g) π (i' ≫ π') t hcomp' n V ω :=
     (relativeDifferentialFormsPullback_comp g i' π π' (i' ≫ π') t (𝟙 S') t right_comm
       (Category.comp_id (i' ≫ π')).symm hcomp' n V ω).symm
   refine Eq.trans (congrArg
-    ((relativeDifferentialForms (i' ≫ π') n).presheaf.map
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i' ≫ π') n).presheaf.map
       (homOfLE (le_of_eq (preimage_eq_of_left_comm i i' h g left_comm V))).op) hleft) ?_
   exact Eq.trans (relativeDifferentialFormsPullback_congrMor left_comm π (i' ≫ π') t
     hcomp hcomp' n V ω) hright.symm
@@ -416,11 +416,11 @@ structure GysinBaseChange {Z X S Z' X' S' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' �
   `c_{f₁, …, f_c}` and `c_{f'₁, …, f'_c}` fit into a commutative square with the base-change map
   on the targets and the canonical map on the ambient relative forms. -/
   tgt_cls : ∀ (a : D.Chart) (V : X.Opens) (hV : V ≤ D.ambient a)
-    (y : Γ(relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V)),
+    (y : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V)),
     tgt V (D.cls a V hV y)
       = D'.cls (chart a) (g ⁻¹ᵁ V)
           (le_trans (show g ⁻¹ᵁ V ≤ g ⁻¹ᵁ D.ambient a from fun _ hz => hV hz) (chart_ambient a))
-          (relativeDifferentialFormsPullback g π π' t right_comm ((p : ℤ) + (c : ℤ)) V y)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t right_comm ((p : ℤ) + (c : ℤ)) V y)
   /-- **Local liftability of relative `p`-forms**: every section of `i_*Ω^p_{Z/S}` over an open
   of `X` is, on a covering of that open by opens each inside an equation chart, the restriction
   of an ambient relative `p`-form. -/
@@ -455,7 +455,7 @@ both Gysin maps are given by the Gysin formula of [Stacks, Tag 0G83], the class 
 compatible with base change by [Stacks, Tag 0G7U], and the equation wedge pulls back to the
 equation wedge of the pulled-back equations. -/
 theorem gysinHom_baseChange_subschemeFormPullback (a : D.Chart) (V : X.Opens)
-    (hV : V ≤ D.ambient a) (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (hV : V ≤ D.ambient a) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     B.tgt V (D.gysinHom.app V (subschemeFormPullback i π (p : ℤ) V ω))
       = D'.gysinHom.app (g ⁻¹ᵁ V) (subschemeFormBaseChange i i' h g π π' t left_comm right_comm
           (p : ℤ) V (subschemeFormPullback i π (p : ℤ) V ω)) := by
@@ -470,10 +470,10 @@ theorem gysinHom_baseChange_subschemeFormPullback (a : D.Chart) (V : X.Opens)
     relativeDifferentialFormsPullback_gysinWedgeOn g π π' t right_comm
       (fun j => (X.presheaf.map (homOfLE hV).op).hom (D.equations a j)) (p : ℤ) ω,
     ← gysinWedgeOn_restrict π' (D'.equations (B.chart a)) (p : ℤ) hV'
-      (relativeDifferentialFormsPullback g π π' t right_comm (p : ℤ) V ω)]
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t right_comm (p : ℤ) V ω)]
   exact congrArg
     (fun z : Fin c → Γ(X', g ⁻¹ᵁ V) => gysinWedgeOn π' z (p : ℤ) (le_refl (g ⁻¹ᵁ V))
-      (relativeDifferentialFormsPullback g π π' t right_comm (p : ℤ) V ω))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t right_comm (p : ℤ) V ω))
     (funext fun j => (B.chart_equations_res a hV j).symm)
 
 /-- **The Gysin square commutes for abstract chart data.** Given base-change data `B` between

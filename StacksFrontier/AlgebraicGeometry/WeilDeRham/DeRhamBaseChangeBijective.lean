@@ -68,7 +68,7 @@ open Stacks.Cohomology.DerivedGlobalCupProduct Stacks.Cohomology.GlobalKunneth
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.LerayCupPairing
 open Stacks.Cohomology.HomologyPullback Stacks.Cohomology.ResidueFieldPoint
 open Stacks.Cohomology.OnePointDetection
-open Stacks.DeRhamDirectImage AlgebraicGeometry.DeRhamCohomologyDirectImage
+open Stacks.DeRhamDirectImage _root_.Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage
 open Stacks.WeilCohomology Stacks.WeilCohomology.SmoothProjectiveScheme
 open scoped Stacks.StandardDerivedModel TensorProduct
 
@@ -121,7 +121,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of
 def deRhamLerayEquiv (j : ℤ) :
     (pointCohomology k j).obj (derivedDeRhamDirectImageUnbounded f) ≃ₗ[k]
       (ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom).obj
-        (Scheme.Hom.deRhamCohomologyBaseModule f j) :=
+        (AlgebraicGeometry.Scheme.Hom.deRhamCohomologyBaseModule f j) :=
   ((restrictToField k).mapIso (lerayCohomologyIso (inverseImageBaseProjection f)
     (DerivedCategory.Q.obj (deRhamCochainComplex f)) j)).toLinearEquiv
 
@@ -148,7 +148,7 @@ theorem exists_subsingleton_pointCohomology_deRhamDirectImage [IsProper f] [Smoo
     · exact DerivedCategory.isZero_of_isLE _ b j hj
   have h₁ := ModuleCat.isZero_iff_subsingleton.1 hz
   have h₂ : Subsingleton ((DerivedCategory.homologyFunctor (ModuleCat.{u} (CommRingCat.of k))
-      j).obj ((derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
+      j).obj ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
         (deRhamDirectImageQCoh f))) := h₁
   exact ((deRhamLerayEquiv f j).toEquiv.trans
     (deRhamCohomologyModuleIso f j).toLinearEquiv.toEquiv).subsingleton
@@ -183,7 +183,7 @@ change isomorphism of [Stacks, Tag 0FM0]. -/
 theorem baseChangePiece_pieceLerayEquiv_evalUnit (j : ℤ)
     (a : DerivedCategory.Q.obj (unitComplex (Spec (CommRingCat.of k)).toRingedSpace j) ⟶
       derivedDeRhamDirectImageUnbounded X.obj.hom) :
-    haveI : IsProper X.obj.hom := (isProjective X).isProper
+    haveI : IsProper X.obj.hom := (SmoothProjectiveScheme.isProjective X).isProper
     DeRhamWeil.baseChangePiece (fieldBaseChangeProj X) (fieldBaseChangeProj_comp_hom X) j
         (pieceLerayEquiv X j (evalUnit (derivedDeRhamDirectImageUnbounded X.obj.hom) j a)) =
       pieceLerayEquiv ((fieldBaseChange k K).obj X) j
@@ -193,7 +193,7 @@ theorem baseChangePiece_pieceLerayEquiv_evalUnit (j : ℤ)
               (isPullback_fieldBaseChangeProj (k' := K) X)).hom)).hom
           (homologyPullback (specStructure k K).toLRSHom.toShHom _ j
             (unitCycleClass (Spec (CommRingCat.of k)).toRingedSpace j))) := by
-  have : IsProper X.obj.hom := (isProjective X).isProper
+  have : IsProper X.obj.hom := (SmoothProjectiveScheme.isProjective X).isProper
   exact (homologyPullback_unitCycleClass_deRhamUnboundedBaseChange (fieldBaseChangeProj X) _
     X.obj.hom (specStructure k K) (isPullback_fieldBaseChangeProj (k' := K) X) j a).symm
 
@@ -220,7 +220,7 @@ theorem exists_basis_baseChange {N : ℕ} (nd : Fin N → ℤ)
     (d : ∀ i, DerivedCategory.Q.obj (unitComplex (Spec (CommRingCat.of k)).toRingedSpace (nd i)) ⟶
       derivedDeRhamDirectImageUnbounded X.obj.hom)
     (hd : IsIso (biproduct.desc d)) :
-    haveI : IsProper X.obj.hom := (isProjective X).isProper
+    haveI : IsProper X.obj.hom := (SmoothProjectiveScheme.isProjective X).isProper
     ∃ B' : Module.Basis (Fin N) K (DirectSum ℤ fun j => ((pointCohomology K j).obj
         (derivedDeRhamDirectImageUnbounded ((fieldBaseChange k K).obj X).obj.hom) : Type u)),
       ∀ i, B' i = DirectSum.lof K ℤ (fun j => ((pointCohomology K j).obj
@@ -232,7 +232,7 @@ theorem exists_basis_baseChange {N : ℕ} (nd : Fin N → ℤ)
               (isPullback_fieldBaseChangeProj (k' := K) X)).hom)).hom
           (homologyPullback (specStructure k K).toLRSHom.toShHom _ (nd i)
             (unitCycleClass (Spec (CommRingCat.of k)).toRingedSpace (nd i)))) := by
-  have : IsProper X.obj.hom := (isProjective X).isProper
+  have : IsProper X.obj.hom := (SmoothProjectiveScheme.isProjective X).isProper
   have := hd
   have hΨ := isIso_biproduct_desc_map_comp (derivedPullback (specStructure k K).toLRSHom.toShHom) d
     (Stacks.DeRhamSmooth.deRhamUnboundedBaseChangeIsoOfIsPullback X.obj.hom
@@ -278,7 +278,7 @@ degree-`n` component of `y` to the degree-`n` component of the pullback to `Spec
 of `1`, carried by the base change of the morphism `𝒪[-j] ⟶ Rf_*Ω^•_{X/k}` with value `y`. -/
 theorem baseChangePiece_component_lof (n j : ℤ) (hj : j = n)
     (y : (pointCohomology k j).obj (derivedDeRhamDirectImageUnbounded X.obj.hom)) :
-    haveI : IsProper X.obj.hom := (isProjective X).isProper
+    haveI : IsProper X.obj.hom := (SmoothProjectiveScheme.isProjective X).isProper
     DeRhamWeil.baseChangePiece (fieldBaseChangeProj X) (fieldBaseChangeProj_comp_hom X) n
         (pieceLerayEquiv X n (DirectSum.component k ℤ (fun j => ((pointCohomology k j).obj
           (derivedDeRhamDirectImageUnbounded X.obj.hom) : Type u)) n
@@ -319,7 +319,7 @@ field.** For `X` smooth projective over `k` and an extension `K` of `k`, the com
 theorem bijective_deRhamBaseChangeLinear (n : ℤ) :
     Function.Bijective (deRhamBaseChangeLinear K X n) := by
   classical
-  have : IsProper X.obj.hom := (isProjective X).isProper
+  have : IsProper X.obj.hom := (SmoothProjectiveScheme.isProjective X).isProper
   -- a homogeneous basis of the total cohomology over `k`
   have := finiteDimensional_pointCohomology_deRhamDirectImage X.obj.hom
   obtain ⟨a, b, hz⟩ := exists_subsingleton_pointCohomology_deRhamDirectImage X.obj.hom

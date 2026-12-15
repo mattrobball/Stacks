@@ -36,9 +36,10 @@ direct image of a direct image, is expensive, and here it is decided once, at a 
 and a variable module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.RingedToposHom
 
@@ -57,10 +58,10 @@ underlying sheaves of sets.** Both are the direct image `f_*` of the underlying 
 the module — restriction of scalars does not touch it. -/
 lemma moduleSheafFunctor_map_toModulesPushforwardIso_hom_app_eq_id (f : RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         (f.toModulesPushforwardIso.hom.app F) =
       𝟙 (f.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F)) := by
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F)) := by
   rw [moduleSheafFunctor_map_toModulesPushforwardIso_hom_app]
   rfl
 
@@ -85,3 +86,4 @@ lemma toModulesPushforwardIso_inv_app_val_app (f : RingedToposHom X Y)
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

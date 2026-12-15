@@ -17,22 +17,24 @@ public import StacksFrontier.AlgebraicGeometry.Quot.CoherentStackApproximation
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.IsLocalRing
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 open Deformation.Artin
 
 /-- **The closed fibre of a complete local base meets every nonempty closed set of points.** -/
 theorem exists_pointsMap_truncation_mem (A : FormalBase S)
     (contains : ∀ n, B.Contains (A.truncation n))
-    (hA : B.Contains (Spec (.of A.R)))
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A.R)))
     (W : Set (points B S hS ((schemeSpaceFunctor B S hS).obj (baseOver B S hS A hA)).obj))
     (hW : IsClosed W) (hne : W.Nonempty) :
     ∃ y₀, pointsMap B S hS ((schemeSpaceFunctor B S hS).obj
@@ -43,7 +45,7 @@ theorem exists_pointsMap_truncation_mem (A : FormalBase S)
   have hW' : IsClosed (pointsToScheme B S hS (baseOver B S hS A hA) '' W) :=
     (isClosed_pointTopology_yoneda_iff_isClosed_image B S hS _ W).1 hW
   obtain ⟨w, hw⟩ := hne
-  have hcl : (closedPoint A.R : Spec (.of A.R)) ∈
+  have hcl : (closedPoint A.R : AlgebraicGeometry.Spec (.of A.R)) ∈
       pointsToScheme B S hS (baseOver B S hS A hA) '' W :=
     (specializes_closedPoint (pointsToScheme B S hS (baseOver B S hS A hA) w)).mem_closed hW'
       ⟨w, hw, rfl⟩
@@ -58,7 +60,7 @@ theorem exists_pointsMap_truncation_mem (A : FormalBase S)
   have himg : pointsToScheme B S hS (baseOver B S hS A hA)
       (pointsMap B S hS (yoneda.obj (truncationOver B S hS A contains 0))
         (yoneda.map (restrictionToBase B S hS A hA contains 0)) y₀) =
-      (closedPoint A.R : Spec (.of A.R)) := by
+      (closedPoint A.R : AlgebraicGeometry.Spec (.of A.R)) := by
     rw [pointsToScheme_pointsMap_yoneda, restrictionToBase_toScheme, hy₀]
     change PrimeSpectrum.comap (Ideal.Quotient.mk (I ^ (0 + 1))) q = closedPoint A.R
     ext1
@@ -86,9 +88,9 @@ pullbacks of one quotient over `Spec A`: Grothendieck's existence theorem (Stack
 quotient modules, the representability of `Hom` sheaves (Stacks 08K6) for the quotient map, and
 surjectivity of that map on the closed fibre, which meets every closed set. -/
 theorem exists_quotient_of_formal (hsep : IsSeparated B S hS D.f.hom)
-    (hF : D.F.IsFinitePresentationOnSite)
+    (hF : (SheafOfModules.IsFinitePresentationOnSite D.F))
     (A : FormalBase S) (contains : ∀ n, B.Contains (A.truncation n))
-    (hA : B.Contains (Spec (.of A.R)))
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A.R)))
     (K : ∀ n, D.properlySupportedQuotients (D.testOver ι (truncationOver B S hS A contains n)))
     (hK : ∀ n, D.quotientPullback (D.testHom ι (truncationOverSucc B S hS A contains n))
       (K (n + 1)).val = (K n).val) :
@@ -135,7 +137,7 @@ theorem exists_quotient_of_formal (hsep : IsSeparated B S hS D.f.hom)
     have h := hr n
     rw [hψr n, hψr (n + 1)] at h
     exact h
-  have hqF : (D.baseChangeModule (D.testOver ι c.pt)).IsQuasicoherentOnSite :=
+  have hqF : (SheafOfModules.IsQuasicoherentOnSite (D.baseChangeModule (D.testOver ι c.pt))) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ D.F D.quasicoherent
   have := hfp
   have hGft : SheafOfModules.IsFiniteTypeOnSite G := inferInstance
@@ -161,7 +163,7 @@ section OverBase
 
 variable (X : AlgebraicSpaces B S hS) (f : X ⟶ schemeSpace (BigFppfOver.terminalObj B S hS))
   (hf : IsFinitePresentation B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-  (hF : F.IsQuasicoherentOnSite)
+  (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- **Stacks 0CZW, axiom [4]: formal objects of `Quot_{F/X/S}` are effective.** For `f`
 separated and `F` of finite presentation, every formal object of `𝒮_{Quot_{F/X/S}}` over a
@@ -171,7 +173,7 @@ Noetherian complete local ring is effective. This is Grothendieck's existence th
 fibre. -/
 @[stacks 0CZW "axiom [4]: formal objects of Quot_{F/X/S} are effective"]
 theorem isEffective_quotOverBase (hsep : IsSeparated B S hS f.hom)
-    (hFfp : F.IsFinitePresentationOnSite)
+    (hFfp : (SheafOfModules.IsFinitePresentationOnSite F))
     (ξ : FormalObject B S hS
       (Stack.fibredCategory B S hS (quotOverBasePresheaf X f hf F hF)).val.p) :
     FormalObject.IsEffective B S hS
@@ -188,3 +190,4 @@ theorem isEffective_quotOverBase (hsep : IsSeparated B S hS f.hom)
 end OverBase
 
 end AlgebraicGeometry.Space
+end Stacks

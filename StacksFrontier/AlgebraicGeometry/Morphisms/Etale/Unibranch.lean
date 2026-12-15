@@ -25,11 +25,13 @@ point lying over the generic point of `Y`, then `f` is étale at `x`.
 * [Stacks Project, Tag 0GS8](https://stacks.math.columbia.edu/tag/0GS8)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -39,7 +41,7 @@ is unramified at `x` and `x` is a specialization of a point lying over the gener
 then `f` is étale at `x`. -/
 @[stacks 0GS8, ega "IV 18.10.1" "suff.; generic pt in"]
 theorem etaleAt_of_unramifiedAt_of_specializes_genericPoint
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral Y] [LocallyOfFiniteType f] {x x' : X}
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.LocallyOfFiniteType f] {x x' : X}
     (hy : IsGeometricallyUnibranchAt Y (f x))
     (hxx' : x' ⤳ x) (hx' : f x' = genericPoint Y)
     (hunramified : UnramifiedAt f x) :
@@ -62,7 +64,7 @@ theorem etaleAt_of_unramifiedAt_of_specializes_genericPoint
   let : Algebra A B := φ.toAlgebra
   have : q.LiesOver p :=
     ⟨(congrArg PrimeSpectrum.asIdeal
-      (IsAffineOpen.comap_primeIdealOf_appLE V hVaff U hUaff hVU hxU)).symm⟩
+      (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V hVaff U hUaff hVU hxU)).symm⟩
   have hq'bot : q'.comap φ = ⊥ := by
     have hp'bot : (hVaff.primeIdealOf ⟨f x', hfx'V⟩).asIdeal = ⊥ := by
       have hpoint : (⟨f x', hfx'V⟩ : V) =
@@ -70,14 +72,14 @@ theorem etaleAt_of_unramifiedAt_of_specializes_genericPoint
       rw [hpoint, hVaff.primeIdealOf_genericPoint]
       simp
     exact (congrArg PrimeSpectrum.asIdeal
-      (IsAffineOpen.comap_primeIdealOf_appLE V hVaff U hUaff hVU hx'U)).trans hp'bot
+      (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V hVaff U hUaff hVU hx'U)).trans hp'bot
   have hq'leq : q' ≤ q := by
     refine (PrimeSpectrum.asIdeal_le_asIdeal _ _).2 ?_
     rw [PrimeSpectrum.le_iff_specializes]
     refine hUaff.fromSpec.isOpenEmbedding.isInducing.specializes_iff.mp ?_
     rw [hUaff.fromSpec_primeIdealOf, hUaff.fromSpec_primeIdealOf]
     exact hxx'
-  have hgeom : _root_.IsGeometricallyUnibranch (Localization.AtPrime p) := by
+  have hgeom : Stacks.IsGeometricallyUnibranch (Localization.AtPrime p) := by
     let : Algebra A (Y.presheaf.stalk (f x)) :=
       Y.presheaf.algebra_section_stalk ⟨f x, hfxV⟩
     let : IsLocalization.AtPrime (Y.presheaf.stalk (f x)) p :=
@@ -122,9 +124,9 @@ theorem etaleAt_of_unramifiedAt_of_specializes_genericPoint
   obtain ⟨g, hgq, hEtaleAway⟩ :=
     exists_etale_away_of_isGeometricallyUnibranch_of_isUnramifiedAt p q hgeom hqUnram hinj
   let U' : X.Opens := X.basicOpen g
-  have hU'aff : IsAffineOpen U' := hUaff.basicOpen g
+  have hU'aff : AlgebraicGeometry.IsAffineOpen U' := hUaff.basicOpen g
   have hxU' : x ∈ U' := by
-    rw [Scheme.mem_basicOpen X g x hxU]
+    rw [AlgebraicGeometry.Scheme.mem_basicOpen X g x hxU]
     refine IsLocalRing.notMem_maximalIdeal.mp fun hmax ↦ hgq ?_
     change g ∈ (hUaff.primeIdealOf ⟨x, hxU⟩).asIdeal
     rwa [hUaff.primeIdealOf_eq_map_closedPoint]
@@ -150,3 +152,4 @@ theorem etaleAt_of_unramifiedAt_of_specializes_genericPoint
 end AlgebraicGeometry
 
 end
+end Stacks

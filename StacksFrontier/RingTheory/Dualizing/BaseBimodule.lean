@@ -77,9 +77,10 @@ encoding of the differential graded chapter in this tree (Tag 09JJ).
   homomorphisms into the endomorphism algebra.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex DifferentialGraded
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.HomComplex DifferentialGraded
   DifferentialGradedModule
 
 universe u
@@ -107,27 +108,27 @@ form of Tag 0FQ3. -/
 def baseLeftAction (M : CochainComplex (ModuleCat.{u} R) ℤ) :
     (baseAlgebra R).LeftAction M :=
   (DifferentialGradedAlgebra.leftActionEquivHom (baseAlgebra R) M).val.symm
-    (baseHom (endomorphismDGA M).algebra)
+    (baseHom (Stacks.CochainComplex.endomorphismDGA M).algebra)
 
 /-- In degree zero the scalar action is the scalar multiple of the identity cochain. -/
 theorem baseLeftAction_action_zero (M : CochainComplex (ModuleCat.{u} R) ℤ)
     (a : (baseAlgebra R).grading 0) :
     (baseLeftAction M).action 0 a = (a : R) • Cochain.ofHom (𝟙 M) := by
   have hhom : (DifferentialGradedAlgebra.leftActionEquivHom (baseAlgebra R) M).val
-      (baseLeftAction M) = baseHom (endomorphismDGA M).algebra :=
+      (baseLeftAction M) = baseHom (Stacks.CochainComplex.endomorphismDGA M).algebra :=
     (DifferentialGradedAlgebra.leftActionEquivHom (baseAlgebra R) M).val.apply_symm_apply _
   rw [← (DifferentialGradedAlgebra.leftActionEquivHom (baseAlgebra R) M).property
     (baseLeftAction M) 0 a]
   generalize_proofs p1 p2 p3 p4
   have hv : ((DifferentialGradedAlgebra.leftActionEquivHom (baseAlgebra R) M).val
       (baseLeftAction M)).toAlgebraHom (a : R) =
-      (a : R) • (1 : (endomorphismDGA M).algebra.A) := by
+      (a : R) • (1 : (Stacks.CochainComplex.endomorphismDGA M).algebra.A) := by
     rw [congrArg (fun ψ => DifferentialGradedAlgebra.Hom.toAlgebraHom ψ (a : R)) hhom]
-    change (algebraMap R (endomorphismDGA M).algebra.A) (a : R) = _
+    change (algebraMap R (Stacks.CochainComplex.endomorphismDGA M).algebra.A) (a : R) = _
     rw [Algebra.algebraMap_eq_smul_one]
-  rw [show (⟨_, p3⟩ : (endomorphismDGA M).algebra.grading 0) =
-      (a : R) • ⟨1, SetLike.one_mem_graded (endomorphismDGA M).algebra.grading⟩ from
-    Subtype.ext hv, map_smul, (endomorphismDGA M).map_one]
+  rw [show (⟨_, p3⟩ : (Stacks.CochainComplex.endomorphismDGA M).algebra.grading 0) =
+      (a : R) • ⟨1, SetLike.one_mem_graded (Stacks.CochainComplex.endomorphismDGA M).algebra.grading⟩ from
+    Subtype.ext hv, map_smul, (Stacks.CochainComplex.endomorphismDGA M).map_one]
 
 /-- A homogeneous element of nonzero degree of `Dualizing.baseAlgebra R` is zero. -/
 private theorem baseAlgebra_grading_eq_zero {n : ℤ} (hn : n ≠ 0) (a : (baseAlgebra R).grading n) :
@@ -332,3 +333,4 @@ end DegreeZero
 end Dualizing
 
 end
+end Stacks

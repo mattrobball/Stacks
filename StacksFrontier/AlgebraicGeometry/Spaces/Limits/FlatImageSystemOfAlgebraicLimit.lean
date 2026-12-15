@@ -53,15 +53,17 @@ proof.
 * [Stacks Project, Tag 0CP4](https://stacks.math.columbia.edu/tag/0CP4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -89,7 +91,7 @@ of `f₀` to the limit is flat, then the base change of `f₀` to some later mem
 No bound is put on the size of the index category: this is the case of flatness of
 `AlgebraicGeometry.Space.exists_holdsOnEveryEtaleChart_of_isPullback_of_hasChartLimitBridges`,
 with Stacks 04AI for the affine schemes charting the members. -/
-theorem exists_isFlat_of_isPullback_of_hasChartLimitBridges {hZ : B.Contains (⊤_ Scheme.{u})}
+theorem exists_isFlat_of_isPullback_of_hasChartLimitBridges {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
     {J : Type u} [Category.{u} J] [IsCofiltered J]
     (Ys : J ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) (bridges : HasChartLimitBridges Ys)
     {c : Cone Ys} (hc : IsLimit c) (algYs : ∀ j, IsAlgebraicSpace B S hS (Ys.obj j))
@@ -104,23 +106,23 @@ theorem exists_isFlat_of_isPullback_of_hasChartLimitBridges {hZ : B.Contains (�
     ∃ (j : J) (a : j ⟶ m),
       ∀ {X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (q' : X' ⟶ X₀) (f' : X' ⟶ Ys.obj j),
         IsPullback q' f' f₀ (Ys.map a) → IsFlat B S hS f' := by
-  have : MorphismProperty.RespectsIso (@Flat.{u} : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   refine exists_holdsOnEveryEtaleChart_of_isPullback_of_hasChartLimitBridges (hZ := hZ)
-    (@Flat.{u}) Flat.isEtaleLocalOnSourceAndTarget Ys bridges hc algYs affYs qcYm qsYm algX₀
+    (@AlgebraicGeometry.Flat.{u}) Flat.isEtaleLocalOnSourceAndTarget Ys bridges hc algYs affYs qcYm qsYm algX₀
     qcX₀ f₀ fp sq ?_ flat
   intro Ds cs hcs haff k₀ X₀' Y₀' φ hk₀ hX₀ hY₀ hφ hlim
   have : ∀ {j k : Over m} (g : j ⟶ k), _root_.AlgebraicGeometry.IsAffineHom (Ds.map g) := haff
-  have : CompactSpace (Ds.obj k₀) := Scheme.compactSpace_of_isAffine _
-  have : CompactSpace X₀'.left := Scheme.compactSpace_of_isAffine _
-  have : CompactSpace Y₀'.left := Scheme.compactSpace_of_isAffine _
+  have : CompactSpace (Ds.obj k₀) := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
+  have : CompactSpace X₀'.left := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
+  have : CompactSpace Y₀'.left := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   exact exists_flat_baseChange_of_limitBaseChange Ds cs k₀ X₀' Y₀' φ hcs
 
 namespace GoodDiagram
 
 namespace SystemMorphism
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
   [IsDirectedOrder I] {D : NoetherianLimitSystem B S hS hZ I}
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {pX : X ⟶ D.limitCone.pt} {pY : Y ⟶ D.limitCone.pt}
 
@@ -219,9 +221,9 @@ theorem exists_flat_model_of_algebraicLimit (algX : IsAlgebraicSpace B S hS X)
     fpU.1 sqU flat
   have sqR : IsPullback (pullback.snd (Yr.map a) u) (pullback.fst (Yr.map a) u) u (Yr.map a) :=
     (IsPullback.of_hasPullback (Yr.map a) u).flip
-  have algP : IsAlgebraicSpace B S hS (pullback (Yr.map a) u) :=
+  have algP : IsAlgebraicSpace B S hS (Limits.pullback (Yr.map a) u) :=
     isAlgebraicSpace_pullback B S hS _ _ (aYr _) algU (aYr _)
-  refine ⟨n, pullback (Yr.map a) u, algP, pullback.fst _ _,
+  refine ⟨n, Limits.pullback (Yr.map a) u, algP, pullback.fst _ _,
     pullback.lift (f ≫ cY.π.app n) toU ?_, flatA _ _ sqR,
     isFinitePresentation_of_isPullback B S hS algP algU (aYr _) (aYr _) sqR fpU, ?_⟩
   · rw [Category.assoc, cY.w a]
@@ -270,7 +272,7 @@ theorem nonempty_flatComparison_of_algebraicLimit (algX : IsAlgebraicSpace B S h
   clear ht1 ht2
   -- Step 4: the system of base changes `U_l = Y_l ×_{Y_n} U`, whose limit is `X`.
   have hcU : IsLimit (baseChangeCone Yr n u cY) := isLimitBaseChangeCone Yr n u hcY
-  let e : X ≅ pullback (cY.π.app n) u := sqU.flip.isoPullback
+  let e : X ≅ Limits.pullback (cY.π.app n) u := sqU.flip.isoPullback
   have hefst : e.inv ≫ f = pullback.fst (cY.π.app n) u := by
     rw [← sqU.flip.isoPullback_hom_fst, Iso.inv_hom_id_assoc]
   have aUs : ∀ l, IsAlgebraicSpace B S hS ((baseChangeSystem Yr n u).obj l) :=
@@ -571,3 +573,4 @@ end GoodDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

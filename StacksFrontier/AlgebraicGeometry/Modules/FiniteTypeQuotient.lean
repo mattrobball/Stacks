@@ -15,6 +15,7 @@ is of finite type. This is `Stacks.SheafOfModules.isFiniteType_of_epi`, stated a
   on a scheme is of finite type.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -22,11 +23,12 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- A quotient of a module of finite type on a scheme is of finite type. The hypothesis and the
 conclusion are transported between `X.Modules` and `SheafOfModules X.ringCatSheaf`, which are
 definitionally equal but carry separate category instances. -/
-theorem isFiniteType_of_epi {X : Scheme.{u}} {M N : X.Modules} (p : M ⟶ N) [Epi p]
+theorem isFiniteType_of_epi {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (p : M ⟶ N) [Epi p]
     [M.IsFiniteType] : N.IsFiniteType := by
   let M' : _root_.SheafOfModules.{u} X.ringCatSheaf := M
   let N' : _root_.SheafOfModules.{u} X.ringCatSheaf := N
@@ -38,3 +40,4 @@ theorem isFiniteType_of_epi {X : Scheme.{u}} {M N : X.Modules} (p : M ⟶ N) [Ep
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -52,11 +52,13 @@ a chosen equivalent functor.
 * [Stacks Project, Tag 06CW](https://stacks.math.columbia.edu/tag/06CW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -65,62 +67,62 @@ objects: every comparison over an affine inverse limit descends, with the compar
 commuting. -/
 @[stacks 06CU]
 def IsLimitPreservingOnObjects
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 𝒴 : CatFiberedInGroupoids (BigFppfOver B S hS)) (p : 𝒳 ⟶ 𝒴) : Prop :=
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS)) (p : 𝒳 ⟶ 𝒴) : Prop :=
   ∀ (I : Type v) [Category.{w} I] [IsCofiltered I]
     (D : I ⥤ BigAffineFppf B S hS) (c : Cone D),
     IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c) →
     ∀ (i : I) (y : 𝒴.val.p.Fiber ((BigAffineFppf.inclusion B S hS).obj (D.obj i)))
       (x : 𝒳.val.p.Fiber ((BigAffineFppf.inclusion B S hS).obj c.pt))
-      (γ : (CatFiberedInGroupoids.homFunctor p).obj x.val ⟶ y.val),
+      (γ : (CategoryTheory.CatFiberedInGroupoids.homFunctor p).obj x.val ⟶ y.val),
       𝒴.val.p.IsStronglyCartesian
         ((BigAffineFppf.inclusion B S hS).map (c.π.app i)) γ →
       ∃ (i' : I) (j : i' ⟶ i)
         (x' : 𝒳.val.p.Fiber ((BigAffineFppf.inclusion B S hS).obj (D.obj i')))
         (xU : 𝒳.val.p.Fiber ((BigAffineFppf.inclusion B S hS).obj c.pt))
         (δ : xU.val ⟶ x'.val) (β : xU.val ⟶ x.val)
-        (γ' : (CatFiberedInGroupoids.homFunctor p).obj x'.val ⟶ y.val),
+        (γ' : (CategoryTheory.CatFiberedInGroupoids.homFunctor p).obj x'.val ⟶ y.val),
         𝒳.val.p.IsStronglyCartesian
           ((BigAffineFppf.inclusion B S hS).map (c.π.app i')) δ ∧
         𝒳.val.p.IsHomLift
           (𝟙 ((BigAffineFppf.inclusion B S hS).obj c.pt)) β ∧ IsIso β ∧
         𝒴.val.p.IsStronglyCartesian
           ((BigAffineFppf.inclusion B S hS).map (D.map j)) γ' ∧
-        (CatFiberedInGroupoids.homFunctor p).map δ ≫ γ' =
-          (CatFiberedInGroupoids.homFunctor p).map β ≫ γ
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor p).map δ ≫ γ' =
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor p).map β ≫ γ
 
 /-- A 1-morphism of categories fibred in groupoids preserves the object of the base lying under
 an object. -/
-private theorem proj_homFunctor_obj {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {𝒳 𝒴 : CatFiberedInGroupoids (BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴) {U : BigFppfOver B S hS}
-    (x : 𝒳.val.p.Fiber U) : 𝒴.val.p.obj ((CatFiberedInGroupoids.homFunctor p).obj x.val) = U :=
-  (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p p) x.val).trans x.property
+private theorem proj_homFunctor_obj {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴) {U : BigFppfOver B S hS}
+    (x : 𝒳.val.p.Fiber U) : 𝒴.val.p.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor p).obj x.val) = U :=
+  (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) x.val).trans x.property
 
 section BaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+variable (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
   (BigFppfOver B S hS))
 variable (p : 𝒳 ⟶ 𝒴) (q : 𝒵 ⟶ 𝒴)
 
 /-- The base change of `p` along `q`, formed as a 2-fibre product over the base site. -/
-def twoFibreProduct : CatFiberedInGroupoids (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk
+def twoFibreProduct : CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk
     (BasedCategory.ofFunctor
-      (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p
-        (CatFiberedInGroupoids.homFunctor p) (CatFiberedInGroupoids.homFunctor q)))
-    (TwoFibreProductOver.isFiberedInGroupoids 𝒳.val.p 𝒵.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor p) (CatFiberedInGroupoids.homFunctor q)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor p) (CategoryTheory.CatFiberedInGroupoids.homFunctor q)))
+    (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids 𝒳.val.p 𝒵.val.p 𝒴.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor p) (CategoryTheory.CatFiberedInGroupoids.homFunctor q)
       𝒳.isFiberedInGroupoids 𝒵.isFiberedInGroupoids 𝒴.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor_comp_p p)
-      (CatFiberedInGroupoids.homFunctor_comp_p q))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q))
 
 /-- The canonical projection of the base change to the second factor. -/
 def twoFibreProductSnd : twoFibreProduct B S hS 𝒳 𝒴 𝒵 p q ⟶ 𝒵 :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.snd 𝒳.val.p 𝒵.val.p 𝒴.val.p
-        (CatFiberedInGroupoids.homFunctor p) (CatFiberedInGroupoids.homFunctor q)
-      w := TwoFibreProductOver.snd_comp_eq }
+    { toFunctor := CategoryTheory.TwoFibreProductOver.snd 𝒳.val.p 𝒵.val.p 𝒴.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor p) (CategoryTheory.CatFiberedInGroupoids.homFunctor q)
+      w := CategoryTheory.TwoFibreProductOver.snd_comp_eq }
 
 /-- **Stacks 06CV.** Limit preservation on objects is stable under base change. -/
 @[stacks 06CV]
@@ -130,13 +132,13 @@ theorem isLimitPreservingOnObjects_baseChange
       (twoFibreProduct B S hS 𝒳 𝒴 𝒵 p q) 𝒵
       (twoFibreProductSnd B S hS 𝒳 𝒴 𝒵 p q) := by
   intro I hI hcof D c hc i zi W δ hδ
-  let Fp := CatFiberedInGroupoids.homFunctor p
-  let Gq := CatFiberedInGroupoids.homFunctor q
+  let Fp := CategoryTheory.CatFiberedInGroupoids.homFunctor p
+  let Gq := CategoryTheory.CatFiberedInGroupoids.homFunctor q
   have : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   have : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
   have : 𝒵.val.p.IsFibered := 𝒵.isFiberedInGroupoids.isFibered
   let inc := BigAffineFppf.inclusion B S hS
-  let T := TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq
+  let T := CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq
   let fi := inc.map (c.π.app i)
   let W0 := W.val
   have hW : W0.base = c.pt.obj := W.property
@@ -144,7 +146,7 @@ theorem isLimitPreservingOnObjects_baseChange
   let y0 : 𝒴.val.p.Fiber (D.obj i).obj := ⟨_, proj_homFunctor_obj q zi⟩
   let gamma : Fp.obj x0.val ⟶ y0.val := W0.iso.hom ≫ Gq.map δ
   have hδY : 𝒴.val.p.IsStronglyCartesian fi (Gq.map δ) :=
-    CatFiberedInGroupoids.isStronglyCartesian_map q fi δ
+    CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map q fi δ
   have hα : 𝒴.val.p.IsHomLift (𝟙 c.pt.obj) W0.iso.hom := by
     rw [← hW]
     exact W0.vertical
@@ -168,7 +170,7 @@ theorem isLimitPreservingOnObjects_baseChange
   let ζ : z' ⟶ zi.val := Functor.IsPreFibered.pullbackMap zi.property gj
   have hζ : 𝒵.val.p.IsStronglyCartesian gj ζ := inferInstance
   have hGζ : 𝒴.val.p.IsStronglyCartesian gj (Gq.map ζ) :=
-    CatFiberedInGroupoids.isStronglyCartesian_map q gj ζ
+    CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map q gj ζ
   have hbaseIso : gj = (Iso.refl ((D.obj i').obj)).hom ≫ gj := by simp
   let theta : Fp.obj x'.val ≅ Gq.obj z' :=
     Functor.IsStronglyCartesian.domainIsoOfBaseIso 𝒴.val.p hbaseIso (Gq.map ζ) gamma'
@@ -180,7 +182,7 @@ theorem isLimitPreservingOnObjects_baseChange
     rw [hthetaHom]
     simpa using Functor.IsStronglyCartesian.map_isHomLift 𝒴.val.p
       gj (Gq.map ζ) hbaseIso gamma'
-  let W' : TwoFibreProductOver 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq :=
+  let W' : CategoryTheory.TwoFibreProductOver 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq :=
     { base := (D.obj i').obj
       x := x'.val
       y := z'
@@ -196,11 +198,11 @@ theorem isLimitPreservingOnObjects_baseChange
       hom_inv_id := by simp
       inv_hom_id := by simp }
   have hFpβ : 𝒴.val.p.IsStronglyCartesian (𝟙 c.pt.obj) (Fp.map β) :=
-    CatFiberedInGroupoids.isStronglyCartesian_map p (𝟙 c.pt.obj) β
+    CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map p (𝟙 c.pt.obj) β
   have hαU : 𝒴.val.p.IsHomLift (𝟙 c.pt.obj) αU.hom := by
     simpa [αU] using IsHomLift.comp_lift_id_left' 𝒴.val.p c.pt.obj
       (Fp.map β) (𝟙 c.pt.obj) W0.iso.hom
-  let WU : TwoFibreProductOver 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq :=
+  let WU : CategoryTheory.TwoFibreProductOver 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq :=
     { base := c.pt.obj
       x := xU.val
       y := W0.y
@@ -221,9 +223,9 @@ theorem isLimitPreservingOnObjects_baseChange
     exact Functor.IsStronglyCartesian.of_comp 𝒵.val.p
       (f := f') (g := gj) (φ := zmap) (ψ := ζ)
   have hFpδx : 𝒴.val.p.IsStronglyCartesian f' (Fp.map δx) :=
-    CatFiberedInGroupoids.isStronglyCartesian_map p f' δx
+    CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map p f' δx
   have hGzmap : 𝒴.val.p.IsStronglyCartesian f' (Gq.map zmap) :=
-    CatFiberedInGroupoids.isStronglyCartesian_map q f' zmap
+    CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map q f' zmap
   have hdeltaSquare : Fp.map δx ≫ theta.hom = αU.hom ≫ Gq.map zmap := by
     have hleft : 𝒴.val.p.IsHomLift f' (Fp.map δx ≫ theta.hom) :=
       IsHomLift.comp_lift_id_right' 𝒴.val.p f' (Fp.map δx) ((D.obj i').obj) theta.hom
@@ -236,7 +238,7 @@ theorem isLimitPreservingOnObjects_baseChange
       refine hcomm.trans ?_
       simp only [gamma, αU, Fp, Gq, ← hzmapfac, Category.assoc]
       congr 2
-      exact (CatFiberedInGroupoids.homFunctor q).map_comp zmap ζ
+      exact (CategoryTheory.CatFiberedInGroupoids.homFunctor q).map_comp zmap ζ
     exact Functor.IsStronglyCartesian.ext 𝒴.val.p gj (Gq.map ζ) f' hpost
   let δtot : WU ⟶ W' :=
     { hbase := f'
@@ -262,16 +264,16 @@ theorem isLimitPreservingOnObjects_baseChange
     apply IsHomLift.of_commsq T (𝟙 c.pt.obj) βtot rfl hW
     change eqToHom hW.symm ≫ eqToHom hW = eqToHom rfl ≫ 𝟙 c.pt.obj
     simp
-  have hβtotIso : IsIso βtot := TwoFibreProductOver.isIso_of_components βtot
+  have hβtotIso : IsIso βtot := CategoryTheory.TwoFibreProductOver.isIso_of_components βtot
   have hδtotLift : T.IsHomLift f' δtot := by
     change T.IsHomLift (T.map δtot) δtot
     exact inferInstance
   have hδtotSC : T.IsStronglyCartesian f' δtot :=
-    TwoFibreProductOver.isStronglyCartesian_of_components
+    CategoryTheory.TwoFibreProductOver.isStronglyCartesian_of_components
       (𝒴.isFiberedInGroupoids.isFibredOneMorphism
-        (CatFiberedInGroupoids.homFunctor_comp_p p))
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p))
       (𝒴.isFiberedInGroupoids.isFibredOneMorphism
-        (CatFiberedInGroupoids.homFunctor_comp_p q))
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q))
       f' δtot hδtotLift hδxInc hzmapSC
   refine ⟨i', j, W'fib, WUfib, δtot, βtot, ζ, hδtotSC, hβtotLift, hβtotIso, ?_, ?_⟩
   · exact hζ
@@ -284,8 +286,8 @@ end BaseChange
 limit preserving on objects is limit preserving on objects. -/
 @[stacks 06CW]
 theorem isLimitPreservingOnObjects_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids (BigFppfOver B S hS))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS))
     (p : 𝒳 ⟶ 𝒴) (q : 𝒴 ⟶ 𝒵)
     (hp : IsLimitPreservingOnObjects.{u, v, w} B S hS 𝒳 𝒴 p)
     (hq : IsLimitPreservingOnObjects.{u, v, w} B S hS 𝒴 𝒵 q) :
@@ -297,7 +299,7 @@ theorem isLimitPreservingOnObjects_comp
     ⟨i₁, j₁, y₁, yU, δq, βq, γq, hδq, hβq, hβqIso, hγq, hcommq⟩
   let U := (BigAffineFppf.inclusion B S hS).obj c.pt
   have : 𝒴.val.p.IsHomLift (𝟙 U) βq := hβq
-  let eβ : yU.val ≅ (CatFiberedInGroupoids.homFunctor p).obj x.val := asIso βq
+  let eβ : yU.val ≅ (CategoryTheory.CatFiberedInGroupoids.homFunctor p).obj x.val := asIso βq
   have : 𝒴.val.p.IsHomLift (𝟙 U) eβ.inv := IsHomLift.lift_id_inv_isIso 𝒴.val.p U βq
   have hcart : 𝒴.val.p.IsStronglyCartesian
       ((BigAffineFppf.inclusion B S hS).map (c.π.app i₁)) (eβ.inv ≫ δq) := by
@@ -309,39 +311,40 @@ theorem isLimitPreservingOnObjects_comp
     ⟨i₂, j₂, x₂, xU, δp, βp, γp, hδp, hβp, hβpIso, hγp, hcommp⟩
   have hγout : 𝒵.val.p.IsStronglyCartesian
       ((BigAffineFppf.inclusion B S hS).map (D.map (j₂ ≫ j₁)))
-      ((CatFiberedInGroupoids.homFunctor q).map γp ≫ γq) := by
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor q).map γp ≫ γq) := by
     have : 𝒵.val.p.IsStronglyCartesian
         ((BigAffineFppf.inclusion B S hS).map (D.map j₂))
-        ((CatFiberedInGroupoids.homFunctor q).map γp) :=
-      CatFiberedInGroupoids.isStronglyCartesian_map q _ γp
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor q).map γp) :=
+      CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map q _ γp
     simpa using (inferInstance : 𝒵.val.p.IsStronglyCartesian
       ((BigAffineFppf.inclusion B S hS).map (D.map j₂) ≫
         (BigAffineFppf.inclusion B S hS).map (D.map j₁))
-      ((CatFiberedInGroupoids.homFunctor q).map γp ≫ γq))
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor q).map γp ≫ γq))
   refine ⟨i₂, j₂ ≫ j₁, x₂, xU, δp, βp,
-    (CatFiberedInGroupoids.homFunctor q).map γp ≫ γq, hδp, hβp, hβpIso, hγout, ?_⟩
-  change (CatFiberedInGroupoids.homFunctor q).map
-      ((CatFiberedInGroupoids.homFunctor p).map δp) ≫
-        ((CatFiberedInGroupoids.homFunctor q).map γp ≫ γq) =
-      (CatFiberedInGroupoids.homFunctor q).map
-        ((CatFiberedInGroupoids.homFunctor p).map βp) ≫ γ
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor q).map γp ≫ γq, hδp, hβp, hβpIso, hγout, ?_⟩
+  change (CategoryTheory.CatFiberedInGroupoids.homFunctor q).map
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor p).map δp) ≫
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor q).map γp ≫ γq) =
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor q).map
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor p).map βp) ≫ γ
   calc
-    _ = (CatFiberedInGroupoids.homFunctor q).map
-          ((CatFiberedInGroupoids.homFunctor p).map δp ≫ γp) ≫ γq := by
+    _ = (CategoryTheory.CatFiberedInGroupoids.homFunctor q).map
+          ((CategoryTheory.CatFiberedInGroupoids.homFunctor p).map δp ≫ γp) ≫ γq := by
       simp only [Functor.map_comp, Category.assoc]
-    _ = (CatFiberedInGroupoids.homFunctor q).map
-          ((CatFiberedInGroupoids.homFunctor p).map βp ≫ eβ.inv ≫ δq) ≫ γq := by
+    _ = (CategoryTheory.CatFiberedInGroupoids.homFunctor q).map
+          ((CategoryTheory.CatFiberedInGroupoids.homFunctor p).map βp ≫ eβ.inv ≫ δq) ≫ γq := by
       rw [hcommp]
     _ = _ := by
       simp only [Functor.map_comp, Category.assoc]
-      rw [hcommq, ← Category.assoc ((CatFiberedInGroupoids.homFunctor q).map eβ.inv)
-        ((CatFiberedInGroupoids.homFunctor q).map βq) γ,
+      rw [hcommq, ← Category.assoc ((CategoryTheory.CatFiberedInGroupoids.homFunctor q).map eβ.inv)
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor q).map βq) γ,
         ← Functor.map_comp]
       simp only [eβ, asIso_inv, IsIso.inv_hom_id]
-      rw [(CatFiberedInGroupoids.homFunctor q).map_id]
-      exact congrArg (fun f => (CatFiberedInGroupoids.homFunctor q).map
-        ((CatFiberedInGroupoids.homFunctor p).map βp) ≫ f) (Category.id_comp γ)
+      rw [(CategoryTheory.CatFiberedInGroupoids.homFunctor q).map_id]
+      exact congrArg (fun f => (CategoryTheory.CatFiberedInGroupoids.homFunctor q).map
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor p).map βp) ≫ f) (Category.id_comp γ)
 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

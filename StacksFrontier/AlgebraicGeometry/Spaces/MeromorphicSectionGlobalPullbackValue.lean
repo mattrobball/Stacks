@@ -58,15 +58,17 @@ once in each direction, and cancels.
 * [Stacks Project, Tag 03G4](https://stacks.math.columbia.edu/tag/03G4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The sheafification map of Stacks 0EN5 over an étale chart.**  A meromorphic section of a
 sheaf of `𝒪_F`-modules `M` over an étale scheme chart `V`, that is an element of
@@ -214,3 +216,4 @@ end Value
 end AlgebraicGeometry.Space
 
 end
+end Stacks

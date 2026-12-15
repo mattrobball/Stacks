@@ -38,15 +38,17 @@ is discharged by Stacks 07SU — and the conclusion descends back to `S`.
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CQ8 with absolute Noetherian approximation discharged.** Let `f : 𝒳 ⟶ Y` be a
 1-morphism from an algebraic stack to a quasi-compact and quasi-separated algebraic space over a
@@ -69,58 +71,58 @@ and `AlgebraicGeometry.Stack.AlgebraicStacks.isFiniteType_changeBaseToAlgebraicS
 on `Y` by `AlgebraicGeometry.Space.isQuasiCompactSpace_relocalize` and
 `AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_relocalize`. -/
 theorem exists_isProper_isSurjective_cover_of_isSeparated_isFiniteType_of_overIntegers
-    (hZ : B.Contains (⊤_ Scheme.{u}))
-    (h0CQ2step : (∀ (Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
-      (hY : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Y),
-      Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Y →
-      Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ B.contains_terminal Y →
-      ∀ (𝒳 : AlgebraicStacks.{u, w} B (⊤_ Scheme.{u}) hZ)
-        (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B (⊤_ Scheme.{u}) hZ Y hY),
-        IsSeparated B (⊤_ Scheme.{u}) hZ f → IsFinitePresentation B (⊤_ Scheme.{u}) hZ f →
-          HasChowCover.{u, w} B (⊤_ Scheme.{u}) hZ hY f) →
-      ∀ {Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-        (hY : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Y),
-        Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Y →
-        Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ B.contains_terminal Y →
-        ∀ {𝒳 : AlgebraicStacks.{u, w} B (⊤_ Scheme.{u}) hZ}
-          (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B (⊤_ Scheme.{u}) hZ Y hY),
-          IsSeparated B (⊤_ Scheme.{u}) hZ f → IsFiniteType B (⊤_ Scheme.{u}) hZ f →
-            HasChowCover.{u, w} B (⊤_ Scheme.{u}) hZ hY f)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (h0CQ2step : (∀ (Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+      (hY : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y),
+      Space.IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y →
+      Space.IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ B.contains_terminal Y →
+      ∀ (𝒳 : AlgebraicStacks.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+        (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y hY),
+        IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f → IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f →
+          HasChowCover.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hY f) →
+      ∀ {Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+        (hY : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y),
+        Space.IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y →
+        Space.IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ B.contains_terminal Y →
+        ∀ {𝒳 : AlgebraicStacks.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+          (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y hY),
+          IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f → IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f →
+            HasChowCover.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hY f)
     (h0CN4 : ∀ {I : Type u} [Category.{u} I] [IsCofiltered I]
-      (D : I ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) (c : Cone D) (_ : IsLimit c)
-      (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ c.pt)
-      (hD : ∀ i, IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (D.obj i))
-      (_ : ∀ {i j : I} (f : i ⟶ j), Space.IsAffineHom B (⊤_ Scheme.{u}) hZ (D.map f))
-      (_ : ∀ i, Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (D.obj i))
-      (_ : ∀ i, Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ
+      (D : I ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) (c : Cone D) (_ : IsLimit c)
+      (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ c.pt)
+      (hD : ∀ i, IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.obj i))
+      (_ : ∀ {i j : I} (f : i ⟶ j), Space.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.map f))
+      (_ : ∀ i, Space.IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.obj i))
+      (_ : ∀ i, Space.IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
         (BigFppfSite.contains_terminal B) (D.obj i))
-      (𝒳 : AlgebraicStacks.{u, w} B (⊤_ Scheme.{u}) hZ)
-      (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B (⊤_ Scheme.{u}) hZ c.pt hX),
-      IsFinitePresentation B (⊤_ Scheme.{u}) hZ f →
-      ∃ (i : I) (𝒳ᵢ : AlgebraicStacks.{u, w} B (⊤_ Scheme.{u}) hZ)
-        (fᵢ : 𝒳ᵢ ⟶ algebraicSpaceStack.{u, w} B (⊤_ Scheme.{u}) hZ (D.obj i) (hD i)),
-        IsFinitePresentation B (⊤_ Scheme.{u}) hZ fᵢ ∧
+      (𝒳 : AlgebraicStacks.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+      (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ c.pt hX),
+      IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f →
+      ∃ (i : I) (𝒳ᵢ : AlgebraicStacks.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+        (fᵢ : 𝒳ᵢ ⟶ algebraicSpaceStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.obj i) (hD i)),
+        IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ fᵢ ∧
         ∃ e : Bicategory.Equivalence 𝒳 (twoFibreProductSquareAlgebraicStacks B
-            (⊤_ Scheme.{u}) hZ fᵢ (algebraicSpaceStackMap.{u, w} B (⊤_ Scheme.{u}) hZ hX (hD i)
+            (⊤_ AlgebraicGeometry.Scheme.{u}) hZ fᵢ (algebraicSpaceStackMap.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hX (hD i)
               (c.π.app i))).pt,
-          Nonempty (e.hom ≫ (twoFibreProductSquareAlgebraicStacks B (⊤_ Scheme.{u}) hZ fᵢ
-            (algebraicSpaceStackMap.{u, w} B (⊤_ Scheme.{u}) hZ hX (hD i) (c.π.app i))).snd ≅ f))
+          Nonempty (e.hom ≫ (twoFibreProductSquareAlgebraicStacks B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ fᵢ
+            (algebraicSpaceStackMap.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hX (hD i) (c.π.app i))).snd ≅ f))
     (h0CPZ : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : Space.DescentSituation B (⊤_ Scheme.{u}) hZ (BigFppfSite.contains_terminal B) I)
-      (𝒳₀ : AlgebraicStacks.{u, w} B (⊤_ Scheme.{u}) hZ)
-      (f₀ : 𝒳₀ ⟶ algebraicSpaceStack.{u, w} B (⊤_ Scheme.{u}) hZ (D.system.obj (op D.base))
+      (D : Space.DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (BigFppfSite.contains_terminal B) I)
+      (𝒳₀ : AlgebraicStacks.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+      (f₀ : 𝒳₀ ⟶ algebraicSpaceStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.system.obj (op D.base))
         (D.algebraicSpace D.base)),
-      IsQuasiCompactStack.{u, w} B (⊤_ Scheme.{u}) hZ 𝒳₀.val 𝒳₀.property →
-      AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B (⊤_ Scheme.{u}) hZ
+      IsQuasiCompactStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒳₀.val 𝒳₀.property →
+      AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
         (BigFppfSite.contains_terminal B) 𝒳₀ →
-      IsSeparated B (⊤_ Scheme.{u}) hZ
-        (twoFibreProductSquareAlgebraicStacks B (⊤_ Scheme.{u}) hZ f₀
-          (algebraicSpaceStackMap.{u, w} B (⊤_ Scheme.{u}) hZ D.limitAlgebraicSpace
+      IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+        (twoFibreProductSquareAlgebraicStacks B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f₀
+          (algebraicSpaceStackMap.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ D.limitAlgebraicSpace
             (D.algebraicSpace D.base) (D.limitCone.π.app (op D.base)))).snd →
       ∃ (i₀ : I) (h₀ : D.base ≤ i₀), ∀ (i : I) (hi : i₀ ≤ i),
-        IsSeparated B (⊤_ Scheme.{u}) hZ
-          (twoFibreProductSquareAlgebraicStacks B (⊤_ Scheme.{u}) hZ f₀
-            (algebraicSpaceStackMap.{u, w} B (⊤_ Scheme.{u}) hZ (D.algebraicSpace i)
+        IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+          (twoFibreProductSquareAlgebraicStacks B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f₀
+            (algebraicSpaceStackMap.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.algebraicSpace i)
               (D.algebraicSpace D.base) (D.system.map (homOfLE (h₀.trans hi)).op))).snd)
     {𝒳 : AlgebraicStacks.{u, w} B S hS} {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hYqc : Space.IsQuasiCompactSpace B S hS Y)
@@ -133,28 +135,29 @@ theorem exists_isProper_isSurjective_cover_of_isSeparated_isFiniteType_of_overIn
       IsProper B S hS a ∧ Stack.IsSurjective B S hS a ∧ Space.IsOpenImmersion B S hS i ∧
         Space.IsProper B S hS g ∧
         Nonempty (a ≫ f ≅ algebraicSpaceStackMap.{u, w} B S hS hX hY (i ≫ g)) :=
-  hasChowCover_of_changeBase.{u, w} B S (⊤_ Scheme.{u}) hS hZ ⟨terminal.from S⟩ hY f
-    (hasChowCover_of_forall_isNoetherian B (⊤_ Scheme.{u}) hZ h0CQ2step
+  hasChowCover_of_changeBase.{u, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ ⟨terminal.from S⟩ hY f
+    (hasChowCover_of_forall_isNoetherian B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ h0CQ2step
       (fun _ hY' hY'qc hY'qs =>
         Space.hasNoetherianApproximation_of_isQuasiCompactSpace hY' hY'qc hY'qs)
       h0CN4 h0CPZ
       (fun _ hY' hY'N _ f' hsep' hft' => HasChowCover.of_forall_isReducedStack
-        B (⊤_ Scheme.{u}) hZ
+        B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
         (fun _ hY'' hY''N _ f'' hred'' hsep'' hft'' =>
           hasChowCover_of_isNoetherian_of_isReducedStack hY'' hY''N f'' hsep'' hft'' hred'')
         hY' hY'N f' hsep' hft')
       (fun _ hY' h => isAbsolutelyQuasiSeparated_algebraicSpaceStack.{u, w}
-        B (⊤_ Scheme.{u}) hZ B.contains_terminal hY' h)
-      (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ ⟨terminal.from S⟩ Y hY)
+        B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ B.contains_terminal hY' h)
+      (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ ⟨terminal.from S⟩ Y hY)
       (Space.isQuasiCompactSpace_relocalize B S hS hZ ⟨terminal.from S⟩ hYqc)
-      (Space.isAbsolutelyQuasiSeparated_relocalize B S (⊤_ Scheme.{u}) hS hZ
+      (Space.isAbsolutelyQuasiSeparated_relocalize B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         ⟨terminal.from S⟩ hZ Y hYqs)
-      (changeBaseToAlgebraicSpace.{u, w} B S (⊤_ Scheme.{u}) hS hZ ⟨terminal.from S⟩ hY f)
-      (isSeparated_changeBaseToAlgebraicSpace.{u, w} B S (⊤_ Scheme.{u}) hS hZ
+      (changeBaseToAlgebraicSpace.{u, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ ⟨terminal.from S⟩ hY f)
+      (isSeparated_changeBaseToAlgebraicSpace.{u, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         ⟨terminal.from S⟩ hY f hsep)
-      (isFiniteType_changeBaseToAlgebraicSpace.{u, w} B S (⊤_ Scheme.{u}) hS hZ
+      (isFiniteType_changeBaseToAlgebraicSpace.{u, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         ⟨terminal.from S⟩ hY f hft))
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

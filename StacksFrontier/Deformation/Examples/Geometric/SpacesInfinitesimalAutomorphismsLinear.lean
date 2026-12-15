@@ -42,6 +42,7 @@ through the structure morphism `X ⟶ Spec k`:
 * [Stacks Project, Tag 06JV](https://stacks.math.columbia.edu/tag/06JV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.derivationAddCommGroupModules
 attribute [local instance] AlgebraicGeometry.Space.derivationGlobalSectionModule
 attribute [local instance] AlgebraicGeometry.Space.modulesGlobalSectionLinear
@@ -50,7 +51,7 @@ attribute [local instance] Deformation.Examples.spaceOfStructureRingSheaf_isMulC
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open AlgebraicGeometry.Space Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
@@ -61,10 +62,10 @@ namespace Deformation.Examples
 attribute [local irreducible] modulePullback
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 variable {Aε : ArtinianLocalAlgCat.{u, u, u} Λ k}
@@ -359,3 +360,4 @@ end Linear
 end Deformation.Examples
 
 end
+end Stacks

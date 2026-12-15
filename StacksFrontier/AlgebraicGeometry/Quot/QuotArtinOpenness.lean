@@ -40,13 +40,15 @@ and reads the effectivity condition on elements.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Functor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Functor _root_.CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Lift classes of a category fibred in sets -/
 
@@ -55,7 +57,7 @@ section LiftClasses
 open Deformation.Artin
 
 variable {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {A : Type u} [CommRing A]
-  {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+  {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : (Stack.fibredCategory B S hS F).val.obj)
   (hx : (Stack.fibredCategory B S hS F).val.p.obj x = algebraOver A B S hS toS hA)
 
@@ -203,10 +205,10 @@ theorem isSquareZeroTowerEffectiveOnClasses_fibredCategory
     (h : ∀ (R : ℕ → Type u) [∀ n, CommRing (R n)] (f : ∀ n, R (n + 1) →+* R n)
       (_ : ∀ n, Function.Surjective (f n))
       (_ : ∀ n, RingHom.ker (SquareZeroTower.toBase f n) ^ 2 = ⊥)
-      (toS : Spec (.of (R 0)) ⟶ S) (hA : B.Contains (Spec (.of (R 0))))
+      (toS : AlgebraicGeometry.Spec (.of (R 0)) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of (R 0))))
       (Λ : AugmentedSiteRing (R 0) B S hS toS hA) (β : ∀ n, Λ.ring →+* R n)
       (hβ : ∀ n, (f n).comp (β (n + 1)) = β n) (hβ0 : β 0 = Λ.aug)
-      (hR : ∀ n, B.Contains (Spec (.of (R n)))),
+      (hR : ∀ n, B.Contains (AlgebraicGeometry.Spec (.of (R n)))),
       MapsIntoAffineOpen S toS →
       ∀ t : ∀ n, F.obj (op (SquareZeroTower.level f Λ β hβ hβ0 hR n).siteOver),
         (∀ n, F.map (SquareZeroTower.transition f Λ β hβ hβ0 hR n).toHom.right.op (t (n + 1)) =
@@ -301,10 +303,10 @@ theorem QuotSitePresheafModel.towerEffective_of_quotients {D : QuotSituation B S
     (ι : ∀ T : BigFppfOver B S hS, (schemeSpaceFunctor B S hS).obj T ⟶ D.Y)
     [∀ T : BigFppfOver B S hS, Subsingleton ((schemeSpaceFunctor B S hS).obj T ⟶ D.Y)]
     {R : ℕ → Type u} [∀ n, CommRing (R n)] {f : ∀ n, R (n + 1) →+* R n}
-    {toS : Spec (.of (R 0)) ⟶ S} {hA : B.Contains (Spec (.of (R 0)))}
+    {toS : AlgebraicGeometry.Spec (.of (R 0)) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of (R 0)))}
     {Λ : AugmentedSiteRing (R 0) B S hS toS hA} {β : ∀ n, Λ.ring →+* R n}
     {hβ : ∀ n, (f n).comp (β (n + 1)) = β n} {hβ0 : β 0 = Λ.aug}
-    {hR : ∀ n, B.Contains (Spec (.of (R n)))}
+    {hR : ∀ n, B.Contains (AlgebraicGeometry.Spec (.of (R n)))}
     (hquot : ∀ K : ∀ n, D.properlySupportedQuotients
         (D.testOver ι (SquareZeroTower.level f Λ β hβ hβ0 hR n).siteOver),
       (∀ n, D.quotientPullback
@@ -339,8 +341,8 @@ theorem QuotSitePresheafModel.limitPreserving_of_exists_stage {D : QuotSituation
     (hFt : SheafOfModules.IsFiniteTypeOnSite D.F)
     (hsurj : ∀ (I : Type u) [Category.{u} I] [IsCofiltered I] (E : I ⥤ BigFppfOver B S hS)
       (c : Cone E), IsLimit ((BigFppfOver.toScheme B S hS).mapCone c) →
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i))) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i))) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
       ∀ x : M.presheaf.obj (op c.pt), ∃ (i : I) (y : M.presheaf.obj (op (E.obj i))),
         M.presheaf.map (c.π.app i).op y = x) :
     AlgebraicGeometry.LimitPreserving.{u, u, u, u} (BigFppfOver.toScheme B S hS) M.presheaf := by
@@ -358,10 +360,10 @@ section AffineTower
 open Deformation.Artin
 
 variable {R : ℕ → Type u} [∀ n, CommRing (R n)] {f : ∀ n, R (n + 1) →+* R n}
-  {toS : Spec (.of (R 0)) ⟶ S} {hA : B.Contains (Spec (.of (R 0)))}
+  {toS : AlgebraicGeometry.Spec (.of (R 0)) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of (R 0)))}
   {Λ : AugmentedSiteRing (R 0) B S hS toS hA} {β : ∀ n, Λ.ring →+* R n}
   {hβ : ∀ n, (f n).comp (β (n + 1)) = β n} {hβ0 : β 0 = Λ.aug}
-  {hR : ∀ n, B.Contains (Spec (.of (R n)))}
+  {hR : ∀ n, B.Contains (AlgebraicGeometry.Spec (.of (R n)))}
 
 /-- The projections of the limit of a tower are compatible with its transitions, as morphisms of
 the site. -/
@@ -400,10 +402,10 @@ private theorem exists_hom_of_scheme_section {V P : BigFppfOver B S hS} (p : V �
 compatibilities are indexed by the edges `tr e : T (src e) ⟶ T (tgt e)`. -/
 private theorem exists_point_of_exists_section {ε : Type} {src tgt : ε → ℕ}
     {T : ℕ → BigFppfOver B S hS} {P : BigFppfOver B S hS}
-    (hP : IsAffine ((BigFppfOver.toScheme B S hS).obj P))
+    (hP : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P))
     (l : ∀ n, T n ⟶ P) (tr : ∀ e, T (src e) ⟶ T (tgt e))
     (hlc : ∀ e, tr e ≫ l (tgt e) = l (src e))
-    (hsec : ∀ (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (hsec : ∀ (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
       (q : V ⟶ P) (g : ∀ n, T n ⟶ V), (∀ n, g n ≫ q = l n) →
       (∀ e, tr e ≫ g (tgt e) = g (src e)) → ∃ s : P ⟶ V, s ≫ q = 𝟙 _ ∧ ∀ n, l n ≫ s = g n)
     {H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : H ⟶ yoneda.obj P) (hp : IsAffineHom B S hS p)
@@ -411,7 +413,7 @@ private theorem exists_point_of_exists_section {ε : Type} {src tgt : ε → ℕ
     (hc : ∀ e, yoneda.map (tr e) ≫ x (tgt e) = x (src e)) :
     ∃ y : yoneda.obj P ⟶ H, y ≫ p = 𝟙 _ ∧ ∀ n, yoneda.map (l n) ≫ y = x n := by
   obtain ⟨W, pW, q, hpb⟩ := hp ⟨P, hP⟩ (𝟙 _)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj W)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj W)) :=
     W.property
   let g : ∀ n, T n ⟶ (BigAffineFppf.inclusion B S hS).obj W := fun n =>
     yoneda.preimage (hpb.lift (x n) (yoneda.map (l n)) (by rw [hx n, Category.comp_id]))
@@ -447,10 +449,10 @@ family `T n` to a limit, provided affine objects over `P` admit the sections of
 `AlgebraicGeometry.Space.exists_point_of_exists_section`. -/
 private theorem exists_eq_of_exists_section {ε : Type} {src tgt : ε → ℕ}
     {T : ℕ → BigFppfOver B S hS} {P : BigFppfOver B S hS}
-    (hP : IsAffine ((BigFppfOver.toScheme B S hS).obj P))
+    (hP : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P))
     (l : ∀ n, T n ⟶ P) (tr : ∀ e, T (src e) ⟶ T (tgt e))
     (hlc : ∀ e, tr e ≫ l (tgt e) = l (src e))
-    (hsec : ∀ (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (hsec : ∀ (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
       (q : V ⟶ P) (g : ∀ n, T n ⟶ V), (∀ n, g n ≫ q = l n) →
       (∀ e, tr e ≫ g (tgt e) = g (src e)) → ∃ s : P ⟶ V, s ≫ q = 𝟙 _ ∧ ∀ n, l n ≫ s = g n)
     {Rf : (SchemesOver (schemeSpace P))ᵒᵖ ⥤ Type (u + 1)}
@@ -509,7 +511,7 @@ and let `gₙ : Spec Rₙ ⟶ V` be compatible with the transitions and lie over
 projection and `s`: maps into an affine scheme are ring maps out of its ring of functions, and
 compatible ring maps into the `Rₙ` are a ring map into `lim Rₙ`. -/
 theorem exists_section_of_compatible {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (p : V ⟶ (SquareZeroTower.limitRing f Λ β hβ hβ0 hR).siteOver)
     (g : ∀ n, (SquareZeroTower.level f Λ β hβ hβ0 hR n).siteOver ⟶ V)
     (hg : ∀ n, g n ≫ p = (SquareZeroTower.limitProj f Λ β hβ hβ0 hR n).toHom.right)
@@ -517,51 +519,51 @@ theorem exists_section_of_compatible {V : BigFppfOver B S hS}
     ∃ s : (SquareZeroTower.limitRing f Λ β hβ hβ0 hR).siteOver ⟶ V, s ≫ p = 𝟙 _ ∧
       ∀ n, (SquareZeroTower.limitProj f Λ β hβ hβ0 hR n).toHom.right ≫ s = g n := by
   let V' := (BigFppfOver.toScheme B S hS).obj V
-  let tg : ∀ n, Spec (.of (R n)) ⟶ V' := fun n => (BigFppfOver.toScheme B S hS).map (g n)
+  let tg : ∀ n, AlgebraicGeometry.Spec (.of (R n)) ⟶ V' := fun n => (BigFppfOver.toScheme B S hS).map (g n)
   let ψ : ∀ n, Γ(V', ⊤) ⟶ CommRingCat.of (R n) := fun n =>
-    Spec.preimage (tg n ≫ V'.isoSpec.hom)
-  have hψ : ∀ n, Spec.map (ψ n) = tg n ≫ V'.isoSpec.hom := fun n => Spec.map_preimage _
-  have hcancel : ∀ {Y : Scheme.{u}} (a : Y ⟶ V'), (a ≫ V'.isoSpec.hom) ≫ V'.isoSpec.inv = a :=
+    AlgebraicGeometry.Spec.preimage (tg n ≫ V'.isoSpec.hom)
+  have hψ : ∀ n, AlgebraicGeometry.Spec.map (ψ n) = tg n ≫ V'.isoSpec.hom := fun n => AlgebraicGeometry.Spec.map_preimage _
+  have hcancel : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ V'), (a ≫ V'.isoSpec.hom) ≫ V'.isoSpec.inv = a :=
     fun a => by simp
-  have hcancel2 : ∀ {Y Z : Scheme.{u}} (a : Y ⟶ V') (m : V' ⟶ Z),
+  have hcancel2 : ∀ {Y Z : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ V') (m : V' ⟶ Z),
       (a ≫ V'.isoSpec.hom) ≫ V'.isoSpec.inv ≫ m = a ≫ m := fun a m => by simp
-  have htr : ∀ n, Spec.map (CommRingCat.ofHom (f n)) ≫ tg (n + 1) = tg n := fun n =>
+  have htr : ∀ n, AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f n)) ≫ tg (n + 1) = tg n := fun n =>
     (Functor.map_comp _ _ _).symm.trans (congrArg (BigFppfOver.toScheme B S hS).map (hc n))
   have hcomp : ∀ n, ψ (n + 1) ≫ CommRingCat.ofHom (f n) = ψ n := fun n => by
-    apply Spec.map_injective
-    rw [Spec.map_comp, hψ, hψ, ← Category.assoc, htr]
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp, hψ, hψ, ← Category.assoc, htr]
   let Ψ : Γ(V', ⊤) →+* SquareZeroTower.limit f :=
     (RingHom.pi fun n => (ψ n).hom).codRestrict (SquareZeroTower.limit f) fun x n =>
       congrArg (fun φ => φ.hom x) (hcomp n)
-  let s' : Spec (.of (SquareZeroTower.limit f)) ⟶ V' :=
-    Spec.map (CommRingCat.ofHom Ψ) ≫ V'.isoSpec.inv
-  have hproj : ∀ n, Spec.map (CommRingCat.ofHom
+  let s' : AlgebraicGeometry.Spec (.of (SquareZeroTower.limit f)) ⟶ V' :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom Ψ) ≫ V'.isoSpec.inv
+  have hproj : ∀ n, AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (SquareZeroTower.limitProj f Λ β hβ hβ0 hR n).hom) ≫ s' = tg n := fun n => by
     have e : CommRingCat.ofHom Ψ ≫ CommRingCat.ofHom
         (SquareZeroTower.limitProj f Λ β hβ hβ0 hR n).hom = ψ n := by
       ext x
       rfl
-    have h1 := Spec.map_comp (CommRingCat.ofHom Ψ) (CommRingCat.ofHom
+    have h1 := AlgebraicGeometry.Spec.map_comp (CommRingCat.ofHom Ψ) (CommRingCat.ofHom
       (SquareZeroTower.limitProj f Λ β hβ hβ0 hR n).hom)
     rw [e] at h1
     exact ((Category.assoc _ _ _).symm.trans
       (congrArg (· ≫ V'.isoSpec.inv) (h1.symm.trans (hψ n)))).trans (hcancel (tg n))
   let π : CommRingCat.of (SquareZeroTower.limit f) ⟶ Γ(V', ⊤) :=
-    Spec.preimage (V'.isoSpec.inv ≫ (BigFppfOver.toScheme B S hS).map p)
-  have hπ : Spec.map π = V'.isoSpec.inv ≫ (BigFppfOver.toScheme B S hS).map p :=
-    Spec.map_preimage _
+    AlgebraicGeometry.Spec.preimage (V'.isoSpec.inv ≫ (BigFppfOver.toScheme B S hS).map p)
+  have hπ : AlgebraicGeometry.Spec.map π = V'.isoSpec.inv ≫ (BigFppfOver.toScheme B S hS).map p :=
+    AlgebraicGeometry.Spec.map_preimage _
   have hπψ : ∀ n, π ≫ ψ n = CommRingCat.ofHom (SquareZeroTower.limitProj f Λ β hβ hβ0 hR n).hom :=
     fun n => by
-      apply Spec.map_injective
-      rw [Spec.map_comp, hψ, hπ]
+      apply AlgebraicGeometry.Spec.map_injective
+      rw [AlgebraicGeometry.Spec.map_comp, hψ, hπ]
       exact (hcancel2 (tg n) _).trans ((Functor.map_comp _ _ _).symm.trans
         (congrArg (BigFppfOver.toScheme B S hS).map (hg n)))
   have hπΨ : π ≫ CommRingCat.ofHom Ψ = 𝟙 _ := by
     ext x n
     exact congrArg (fun φ => φ.hom x) (hπψ n)
   have hsec' : s' ≫ (BigFppfOver.toScheme B S hS).map p = 𝟙 _ :=
-    (Category.assoc _ _ _).trans ((congrArg (Spec.map (CommRingCat.ofHom Ψ) ≫ ·) hπ.symm).trans
-      ((Spec.map_comp _ _).symm.trans ((congrArg Spec.map hπΨ).trans (Spec.map_id _))))
+    (Category.assoc _ _ _).trans ((congrArg (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Ψ) ≫ ·) hπ.symm).trans
+      ((AlgebraicGeometry.Spec.map_comp _ _).symm.trans ((congrArg AlgebraicGeometry.Spec.map hπΨ).trans (AlgebraicGeometry.Spec.map_id _))))
   obtain ⟨s, hsp, hs⟩ := exists_hom_of_scheme_section p s' hsec'
   exact ⟨s, hsp, fun n => (BigFppfOver.toScheme B S hS).map_injective
     (by rw [Functor.map_comp, hs]; exact hproj n)⟩
@@ -584,7 +586,7 @@ theorem exists_point_of_compatible {H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   exact exists_point_of_exists_section
     (T := fun n => (SquareZeroTower.level f Λ β hβ hβ0 hR n).siteOver)
     (l := fun n => (SquareZeroTower.limitProj f Λ β hβ hβ0 hR n).toHom.right)
-    (src := id) (tgt := (· + 1)) (inferInstanceAs (IsAffine (Spec _)))
+    (src := id) (tgt := (· + 1)) (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _)))
     (tr := fun n => (SquareZeroTower.transition f Λ β hβ hβ0 hR n).toHom.right)
     transition_right_comp_limitProj_right
     (fun V _ q g hg hgc => exists_section_of_compatible q g hg hgc) p hp x hx hc
@@ -631,7 +633,7 @@ theorem exists_eq_of_isAffineAlgebraicSpaceOver
   exact exists_eq_of_exists_section
     (T := fun n => (SquareZeroTower.level f Λ β hβ hβ0 hR n).siteOver)
     (l := fun n => (SquareZeroTower.limitProj f Λ β hβ hβ0 hR n).toHom.right)
-    (src := id) (tgt := (· + 1)) (inferInstanceAs (IsAffine (Spec _)))
+    (src := id) (tgt := (· + 1)) (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _)))
     (tr := fun n => (SquareZeroTower.transition f Λ β hβ hβ0 hR n).toHom.right)
     transition_right_comp_limitProj_right
     (fun V _ q g hg hgc => exists_section_of_compatible q g hg hgc) hRf u hu
@@ -669,21 +671,21 @@ tower of square-zero thickenings of affine schemes with its limit cocone as in
 `Deformation.Artin.IsSquareZeroEffective`, compatible elements of `F` over the members come from
 one element over the vertex, then `𝒮_F` satisfies `Deformation.Artin.IsSquareZeroEffective`. -/
 theorem isSquareZeroEffective_fibredCategory
-    (h : ∀ (Λ : Type u) [CommRing Λ] (chart : Spec (.of Λ) ⟶ S)
+    (h : ∀ (Λ : Type u) [CommRing Λ] (chart : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
       [AlgebraicGeometry.IsOpenImmersion chart]
       (R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ) (cR : Cone R) (_ : IsLimit cR)
       (_ : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
       (_ : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), (RingHom.ker (R.map f).hom.toRingHom) ^ 2 = ⊥)
       (T : ℕ ⥤ BigFppfOver B S hS) (c : Cocone T)
-      (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (T.obj n) ≅ Spec (.of (R.obj (.op n))))
-      (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ Spec (.of cR.pt)),
+      (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (T.obj n) ≅ AlgebraicGeometry.Spec (.of (R.obj (.op n))))
+      (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ AlgebraicGeometry.Spec (.of cR.pt)),
       (∀ {i j : ℕ} (f : i ⟶ j),
         (BigFppfOver.toScheme B S hS).map (T.map f) ≫ (e j).hom =
-          (e i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op) →
+          (e i).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op) →
       (∀ n : ℕ, (BigFppfOver.toScheme B S hS).map (c.ι.app n) ≫ eLimit.hom =
-        (e n).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op) →
+        (e n).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op) →
       (eLimit.inv ≫ B.inclusion.map c.pt.hom =
-        Scheme.Spec.map (CommRingCat.ofHom (algebraMap Λ cR.pt)).op ≫ chart) →
+        AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap Λ cR.pt)).op ≫ chart) →
       ∀ t : ∀ n, F.obj (op (T.obj n)),
         (∀ n, F.map (T.map (homOfLE (n.le_add_right 1))).op (t (n + 1)) = t n) →
         ∃ τ : F.obj (op c.pt), ∀ n, F.map (c.ι.app n).op τ = t n) :
@@ -695,7 +697,7 @@ theorem isSquareZeroEffective_fibredCategory
   have ht : ∀ n, F.map ((ξ ⋙ (Stack.fibredCategory B S hS F).val.p).map
       (homOfLE (n.le_add_right 1))).op (t (n + 1)) = t n := fun n =>
     Stack.presheafFiberElement_map B S hS F _ ⟨ξ.obj n, rfl⟩ ⟨ξ.obj (n + 1), rfl⟩
-      (ξ.map (homOfLE (n.le_add_right 1))) (IsHomLift.map _ _)
+      (ξ.map (homOfLE (n.le_add_right 1))) (CategoryTheory.IsHomLift.map _ _)
   obtain ⟨τ, hτ⟩ := h Λ chart R cR hcR hsurj hsq _ c e eLimit he heL hch t ht
   exact isEffectiveSystem_fibredCategory ξ c τ hτ
 
@@ -708,42 +710,42 @@ section SpecLimit
 /-- **Compatible maps from the spectra of an inverse system of rings into an affine scheme are
 induced by exactly one map from the spectrum of the limit.** -/
 theorem existsUnique_spec_limit_hom_of_isAffine {A : ℕᵒᵖ ⥤ CommRingCat.{u}} {cA : Cone A}
-    (hcA : IsLimit cA) {V : Scheme.{u}} [IsAffine V] (t : ∀ n, Spec (A.obj (op n)) ⟶ V)
-    (ht : ∀ {i j : ℕ} (f : i ⟶ j), Spec.map (A.map f.op) ≫ t j = t i) :
-    ∃! τ : Spec cA.pt ⟶ V, ∀ n, Spec.map (cA.π.app (op n)) ≫ τ = t n := by
-  let ψ : ∀ n, Γ(V, ⊤) ⟶ A.obj (op n) := fun n => Spec.preimage (t n ≫ V.isoSpec.hom)
-  have hψ : ∀ n, Spec.map (ψ n) = t n ≫ V.isoSpec.hom := fun n => Spec.map_preimage _
+    (hcA : IsLimit cA) {V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] (t : ∀ n, AlgebraicGeometry.Spec (A.obj (op n)) ⟶ V)
+    (ht : ∀ {i j : ℕ} (f : i ⟶ j), AlgebraicGeometry.Spec.map (A.map f.op) ≫ t j = t i) :
+    ∃! τ : AlgebraicGeometry.Spec cA.pt ⟶ V, ∀ n, AlgebraicGeometry.Spec.map (cA.π.app (op n)) ≫ τ = t n := by
+  let ψ : ∀ n, Γ(V, ⊤) ⟶ A.obj (op n) := fun n => AlgebraicGeometry.Spec.preimage (t n ≫ V.isoSpec.hom)
+  have hψ : ∀ n, AlgebraicGeometry.Spec.map (ψ n) = t n ≫ V.isoSpec.hom := fun n => AlgebraicGeometry.Spec.map_preimage _
   let cV : Cone A :=
     { pt := Γ(V, ⊤)
       π := { app := fun n => ψ n.unop
              naturality := fun i j f => by
-               apply Spec.map_injective
+               apply AlgebraicGeometry.Spec.map_injective
                simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.id_comp,
-                 Spec.map_comp, hψ]
+                 AlgebraicGeometry.Spec.map_comp, hψ]
                rw [← Category.assoc]
                exact congrArg (· ≫ V.isoSpec.hom) (ht f.unop).symm } }
-  refine ⟨Spec.map (hcA.lift cV) ≫ V.isoSpec.inv, fun n => ?_, fun τ hτ => ?_⟩
-  · rw [← Category.assoc, ← Spec.map_comp, hcA.fac cV (op n)]
-    change Spec.map (ψ n) ≫ _ = _
+  refine ⟨AlgebraicGeometry.Spec.map (hcA.lift cV) ≫ V.isoSpec.inv, fun n => ?_, fun τ hτ => ?_⟩
+  · rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hcA.fac cV (op n)]
+    change AlgebraicGeometry.Spec.map (ψ n) ≫ _ = _
     rw [hψ, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  · have hΦ := Spec.map_preimage (τ ≫ V.isoSpec.hom)
-    have heq : Spec.preimage (τ ≫ V.isoSpec.hom) = hcA.lift cV := by
+  · have hΦ := AlgebraicGeometry.Spec.map_preimage (τ ≫ V.isoSpec.hom)
+    have heq : AlgebraicGeometry.Spec.preimage (τ ≫ V.isoSpec.hom) = hcA.lift cV := by
       refine hcA.hom_ext fun n => ?_
       rw [hcA.fac cV n]
-      apply Spec.map_injective
-      rw [Spec.map_comp, hΦ, hψ, ← Category.assoc, hτ n.unop]
+      apply AlgebraicGeometry.Spec.map_injective
+      rw [AlgebraicGeometry.Spec.map_comp, hΦ, hψ, ← Category.assoc, hτ n.unop]
     rw [← heq, hΦ, Category.assoc, Iso.hom_inv_id, Category.comp_id]
 
 
 variable {Λ : Type u} [CommRing Λ] {R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ} {cR : Cone R}
   (hcR : IsLimit cR) {T : ℕ ⥤ BigFppfOver B S hS} {c : Cocone T}
-  {e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (T.obj n) ≅ Spec (.of (R.obj (.op n)))}
-  {eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ Spec (.of cR.pt)}
+  {e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (T.obj n) ≅ AlgebraicGeometry.Spec (.of (R.obj (.op n)))}
+  {eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ AlgebraicGeometry.Spec (.of cR.pt)}
   (he : ∀ {i j : ℕ} (f : i ⟶ j),
     (BigFppfOver.toScheme B S hS).map (T.map f) ≫ (e j).hom =
-      (e i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
+      (e i).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
   (heL : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).map (c.ι.app n) ≫ eLimit.hom =
-    (e n).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
+    (e n).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
 
 include hcR he heL in
 /-- **A compatible family of points of an affine scheme over the members of a tower of spectra
@@ -752,33 +754,33 @@ site, identified with `Spec Rₙ` and its vertex with `Spec (lim Rₙ)`; let `p 
 affine and `gₙ : Tₙ ⟶ V` compatible maps over the legs of `c`. Then `p` has a section restricting
 to every `gₙ`. -/
 theorem exists_section_of_cocone {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (p : V ⟶ c.pt) (g : ∀ n, T.obj n ⟶ V)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (p : V ⟶ c.pt) (g : ∀ n, T.obj n ⟶ V)
     (hg : ∀ n, g n ≫ p = c.ι.app n) (hc : ∀ {i j : ℕ} (f : i ⟶ j), T.map f ≫ g j = g i) :
     ∃ s : c.pt ⟶ V, s ≫ p = 𝟙 _ ∧ ∀ n, c.ι.app n ≫ s = g n := by
   let Φ := BigFppfOver.toScheme B S hS
   let A : ℕᵒᵖ ⥤ CommRingCat.{u} := R ⋙ forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}
   have hA := CommAlgCat.isLimitForget₂CommRingCat hcR
-  let t : ∀ n, Spec (A.obj (op n)) ⟶ Φ.obj V := fun n => (e n).inv ≫ Φ.map (g n)
-  have he' : ∀ {i j : ℕ} (f : i ⟶ j), Spec.map (A.map f.op) =
+  let t : ∀ n, AlgebraicGeometry.Spec (A.obj (op n)) ⟶ Φ.obj V := fun n => (e n).inv ≫ Φ.map (g n)
+  have he' : ∀ {i j : ℕ} (f : i ⟶ j), AlgebraicGeometry.Spec.map (A.map f.op) =
       (e i).inv ≫ Φ.map (T.map f) ≫ (e j).hom := fun f =>
     (Iso.eq_inv_comp _).2 (he f).symm
-  have ht : ∀ {i j : ℕ} (f : i ⟶ j), Spec.map (A.map f.op) ≫ t j = t i := fun f => by
-    change Spec.map (A.map f.op) ≫ (e _).inv ≫ Φ.map (g _) = (e _).inv ≫ Φ.map (g _)
+  have ht : ∀ {i j : ℕ} (f : i ⟶ j), AlgebraicGeometry.Spec.map (A.map f.op) ≫ t j = t i := fun f => by
+    change AlgebraicGeometry.Spec.map (A.map f.op) ≫ (e _).inv ≫ Φ.map (g _) = (e _).inv ≫ Φ.map (g _)
     rw [he' f, Category.assoc, Category.assoc, Iso.hom_inv_id_assoc, ← Functor.map_comp, hc f]
-  have heL' : ∀ n, Spec.map ((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).mapCone cR |>.π.app
+  have heL' : ∀ n, AlgebraicGeometry.Spec.map ((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).mapCone cR |>.π.app
       (op n)) = (e n).inv ≫ Φ.map (c.ι.app n) ≫ eLimit.hom := fun n =>
     (Iso.eq_inv_comp _).2 (heL n).symm
   obtain ⟨τ, hτ, -⟩ := existsUnique_spec_limit_hom_of_isAffine hA t ht
   have hπ : ∀ {i j : ℕ} (f : i ⟶ j),
-      Spec.map (A.map f.op) ≫ Spec.map (((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).mapCone
+      AlgebraicGeometry.Spec.map (A.map f.op) ≫ AlgebraicGeometry.Spec.map (((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).mapCone
         cR).π.app (op j)) =
-      Spec.map (((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).mapCone cR).π.app (op i)) :=
+      AlgebraicGeometry.Spec.map (((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).mapCone cR).π.app (op i)) :=
     fun f => by
-      rw [← Spec.map_comp]
+      rw [← AlgebraicGeometry.Spec.map_comp]
       congr 1
       exact ((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).mapCone cR).w f.op
   obtain ⟨τ₀, -, huniq⟩ := existsUnique_spec_limit_hom_of_isAffine hA
-    (fun n => Spec.map (((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).mapCone cR).π.app (op n)))
+    (fun n => AlgebraicGeometry.Spec.map (((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).mapCone cR).π.app (op n)))
     hπ
   have hsec : τ ≫ Φ.map p ≫ eLimit.hom = 𝟙 _ := by
     have h1 := huniq (τ ≫ Φ.map p ≫ eLimit.hom) (fun n => by
@@ -811,7 +813,7 @@ theorem exists_point_of_cocone {H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     ∃ y : yoneda.obj c.pt ⟶ H, y ≫ p = 𝟙 _ ∧ ∀ n, yoneda.map (c.ι.app n) ≫ y = x n := by
   exact exists_point_of_exists_section (T := T.obj) (l := c.ι.app)
     (src := fun e : Arrow ℕ => e.left) (tgt := fun e => e.right) (tr := fun e => T.map e.hom)
-    (IsAffine.of_isIso eLimit.hom) (fun e => c.w e.hom)
+    (AlgebraicGeometry.IsAffine.of_isIso eLimit.hom) (fun e => c.w e.hom)
     (fun V _ q g hg hgc => exists_section_of_cocone hcR he heL q g hg fun f => hgc (Arrow.mk f))
     p hp x hx fun e => hc e.hom
 
@@ -846,7 +848,7 @@ theorem exists_eq_of_isAffineAlgebraicSpaceOver_cocone
     (hu : ∀ {i j : ℕ} (f : i ⟶ j), Rf.map (legOverMap c f).op (u j) = u i) :
     ∃ v : Rf.obj (op (vertexOver c)), ∀ n, Rf.map (legOverProj c n).op v = u n := by
   exact exists_eq_of_exists_section (T := T.obj) (l := c.ι.app) (src := fun e : Arrow ℕ => e.left)
-    (tgt := fun e => e.right) (tr := fun e => T.map e.hom) (IsAffine.of_isIso eLimit.hom)
+    (tgt := fun e => e.right) (tr := fun e => T.map e.hom) (AlgebraicGeometry.IsAffine.of_isIso eLimit.hom)
     (fun e => c.w e.hom)
     (fun V _ q g hg hgc => exists_section_of_cocone hcR he heL q g hg fun f => hgc (Arrow.mk f))
     hRf u fun e => hu e.hom
@@ -928,3 +930,4 @@ theorem isEffective_fibredCategory_of_exists_eq
 end FormalObjects
 
 end AlgebraicGeometry.Space
+end Stacks

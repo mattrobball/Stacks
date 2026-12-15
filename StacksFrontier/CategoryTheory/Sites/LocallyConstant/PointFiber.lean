@@ -67,8 +67,8 @@ noncomputable def sheafFiberIsoOfConstantOver
     (Φ : J.Point.{w}) {X : C} (x : Φ.fiber.obj X) (F : Sheaf J D) (E : D)
     (e : (constantSheaf (J.over X) D).obj E ≅ (J.overPullback D X).obj F) :
     Φ.sheafFiber.obj F ≅ E :=
-  ((Φ.sheafFiberOverIso x D).app F).symm ≪≫ ((Φ.over x).sheafFiber.mapIso e).symm ≪≫
-    Sites.constantSheafFiberIso (Φ.over x) E
+  (((CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso Φ x D)).app F).symm ≪≫ ((Φ.over x).sheafFiber.mapIso e).symm ≪≫
+    CategoryTheory.Sites.constantSheafFiberIso (Φ.over x) E
 
 /-- A morphism of sheaves which restricts over `X` to the constant sheaf morphism on `g` induces
 `g` itself on the fibres at `Φ`, read through
@@ -86,27 +86,27 @@ theorem sheafFiberIsoOfConstantOver_naturality
       eF.inv ≫ (constantSheaf (J.over X) D).map g := by
     rw [Iso.eq_inv_comp, ← Category.assoc, ← hsq, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
-  have hnat : Φ.sheafFiber.map φ ≫ ((Φ.sheafFiberOverIso x D).app G).inv =
-      ((Φ.sheafFiberOverIso x D).app F).inv ≫
+  have hnat : Φ.sheafFiber.map φ ≫ (((CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso Φ x D)).app G).inv =
+      (((CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso Φ x D)).app F).inv ≫
         (Φ.over x).sheafFiber.map ((J.overPullback D X).map φ) :=
-    (Φ.sheafFiberOverIso x D).inv.naturality φ
+    ((CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso Φ x D)).inv.naturality φ
   have hmap : (Φ.over x).sheafFiber.map ((J.overPullback D X).map φ) ≫
       (Φ.over x).sheafFiber.map eG.inv =
       (Φ.over x).sheafFiber.map eF.inv ≫
         (Φ.over x).sheafFiber.map ((constantSheaf (J.over X) D).map g) := by
     rw [← Functor.map_comp, ← Functor.map_comp, hinv]
   have key : (Φ.over x).sheafFiber.map ((J.overPullback D X).map φ) ≫
-      (Φ.over x).sheafFiber.map eG.inv ≫ (Sites.constantSheafFiberIso (Φ.over x) E').hom =
+      (Φ.over x).sheafFiber.map eG.inv ≫ (CategoryTheory.Sites.constantSheafFiberIso (Φ.over x) E').hom =
       ((Φ.over x).sheafFiber.map eF.inv ≫
-        (Sites.constantSheafFiberIso (Φ.over x) E).hom) ≫ g :=
+        (CategoryTheory.Sites.constantSheafFiberIso (Φ.over x) E).hom) ≫ g :=
     (Category.assoc _ _ _).symm.trans <|
       (congrArg (· ≫ _) hmap).trans <| (Category.assoc _ _ _).trans <|
-        (congrArg (_ ≫ ·) (Sites.constantSheafFiberIso_naturality (Φ.over x) g).symm).trans
+        (congrArg (_ ≫ ·) (CategoryTheory.Sites.constantSheafFiberIso_naturality (Φ.over x) g).symm).trans
           (Category.assoc _ _ _).symm
-  change Φ.sheafFiber.map φ ≫ ((Φ.sheafFiberOverIso x D).app G).inv ≫
-      (Φ.over x).sheafFiber.map eG.inv ≫ (Sites.constantSheafFiberIso (Φ.over x) E').hom =
-    (((Φ.sheafFiberOverIso x D).app F).inv ≫ (Φ.over x).sheafFiber.map eF.inv ≫
-      (Sites.constantSheafFiberIso (Φ.over x) E).hom) ≫ g
+  change Φ.sheafFiber.map φ ≫ (((CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso Φ x D)).app G).inv ≫
+      (Φ.over x).sheafFiber.map eG.inv ≫ (CategoryTheory.Sites.constantSheafFiberIso (Φ.over x) E').hom =
+    ((((CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso Φ x D)).app F).inv ≫ (Φ.over x).sheafFiber.map eF.inv ≫
+      (CategoryTheory.Sites.constantSheafFiberIso (Φ.over x) E).hom) ≫ g
   rw [reassoc_of% hnat, key, Category.assoc]
 
 end Sheaf

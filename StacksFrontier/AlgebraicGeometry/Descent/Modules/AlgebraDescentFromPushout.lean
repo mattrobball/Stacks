@@ -100,6 +100,7 @@ transports with "details omitted".
 * [Stacks Project, Tag 0245](https://stacks.math.columbia.edu/tag/0245)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -109,6 +110,7 @@ universe u
 open CategoryTheory CategoryTheory.Limits TensorProduct
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- Applying an equation `f ≫ g = k` of morphisms in `CommRingCat` to an element. -/
 private lemma comp_apply_of_comp_eq {X Y Z : CommRingCat.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {k : X ⟶ Z}
@@ -162,6 +164,7 @@ lemma tensorProductIsoOfIsPushout_inv_right
 end CommRingCat
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R A C : Type u} [CommRing R] [CommRing A] [CommRing C] [Algebra R A] [Algebra A C]
     [Algebra R C] [IsScalarTower R A C] {P Q : CommRingCat.{u}}
@@ -299,3 +302,4 @@ end ModuleCat
 end
 
 end
+end Stacks

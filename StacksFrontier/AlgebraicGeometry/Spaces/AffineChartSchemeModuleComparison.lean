@@ -138,15 +138,17 @@ surjectivity that is owed.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u t
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The equivalence of module categories of a represented algebraic space -/
 
@@ -160,7 +162,7 @@ the counit of the equivalence does not move the underlying scheme of an object, 
 the identity. -/
 theorem representedStructureMap_counit_whiskerRight :
     Functor.whiskerRight (NatTrans.op (representedSmallEtaleEquivalence B S hS U).counit)
-        (_root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+        (SmallEtale.structureSheaf (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj =
       (representedStructureMapInverse B S hS U).hom ≫
         (representedSmallEtaleEquivalence B S hS U).inverse.op.whiskerLeft
@@ -187,7 +189,7 @@ the nose, so the two transports of modules along it,
 `AlgebraicGeometry.Space.representedModulePushforward` and
 `AlgebraicGeometry.Space.representedModuleRestriction`, are mutually inverse. -/
 noncomputable def representedModuleEquivalence :
-    SheafOfModules.{t} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+    SheafOfModules.{t} (SmallEtale.structureSheaf
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property) ≌
       SheafOfModules.{t} (ringStructureSheaf B S hS (yoneda.obj U)) :=
   SheafOfModules.pushforwardPushforwardEquivalence
@@ -221,8 +223,8 @@ and it commutes with raising the universe of the sections because both sides hav
 sections over every object. -/
 theorem hasGlobalPresentation_representedModuleRestriction
     (N : SheafOfModules.{u} (ringStructureSheaf B S hS (yoneda.obj U)))
-    (h : N.HasGlobalPresentation) :
-    ((representedModuleRestriction B S hS U).obj N).HasGlobalPresentation := by
+    (h : (SheafOfModules.HasGlobalPresentation N)) :
+    (SheafOfModules.HasGlobalPresentation ((representedModuleRestriction B S hS U).obj N)) := by
   let ψ := representedStructureMapInverse B S hS U
   let F₀ := SheafOfModules.pushforward.{u} ψ
   let F := SheafOfModules.pushforward.{u + 1} ψ
@@ -244,11 +246,11 @@ unconditional local step of Stacks 03DX (2) at `τ = étale` — and transport t
 isomorphism back. -/
 theorem exists_isQuasicoherent_iso_representedAssociatedModule
     (hU : IsAlgebraicSpace B S hS (yoneda.obj U))
-    (N : Modules.{u, u} B S hS (yoneda.obj U) hU) (h : N.HasGlobalPresentation) :
+    (N : Modules.{u, u} B S hS (yoneda.obj U) hU) (h : (SheafOfModules.HasGlobalPresentation N)) :
     ∃ G : ((BigFppfOver.toScheme B S hS).obj U).Modules, G.IsQuasicoherent ∧
       Nonempty ((representedAssociatedModule B S hS U hU).obj G ≅ N) := by
   obtain ⟨G, hG, ⟨e⟩⟩ :=
-    _root_.AlgebraicGeometry.SmallEtale.exists_isQuasicoherent_iso_associatedModule_of_presentation
+    SmallEtale.exists_isQuasicoherent_iso_associatedModule_of_presentation
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property
       (Stacks.SheafOfModules.nonempty_presentation_of_hasGlobalPresentation
         (hasGlobalPresentation_representedModuleRestriction B S hS U N h)).some
@@ -265,7 +267,7 @@ noncomputable def representedAssociatedModuleQcoh :
     (SheafOfModules.isQuasicoherent
         ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory ⥤
       SheafOfModules.{u} (ringStructureSheaf B S hS (yoneda.obj U)) :=
-  _root_.AlgebraicGeometry.SmallEtale.associatedModuleQcoh (associatedBigEtaleSite B)
+  SmallEtale.associatedModuleQcoh (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
     representedModulePushforward B S hS U
 
@@ -288,7 +290,7 @@ Stacks 0GN7 at `τ = étale`, and the second is half of the equivalence
 `AlgebraicGeometry.Space.representedModuleEquivalence`. -/
 noncomputable def fullyFaithfulRepresentedAssociatedModuleQcoh :
     (representedAssociatedModuleQcoh B S hS U).FullyFaithful :=
-  (_root_.AlgebraicGeometry.SmallEtale.fullyFaithfulAssociatedModuleQcoh'
+  (SmallEtale.fullyFaithfulAssociatedModuleQcoh'
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property).comp
     (representedModuleEquivalence.{u, u} B S hS U).fullyFaithfulFunctor
 
@@ -331,9 +333,9 @@ restriction of a quasi-coherent module, with no hypothesis.  Stacks 03DX for the
 ringed site of `X` presents `M` globally on an affine chart, and a globally presented module on a
 represented algebraic space comes from a quasi-coherent module on the representing scheme. -/
 theorem exists_isQuasicoherent_iso_etaleModulePullback_of_isAffine
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W))) :
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W))) :
     ∃ G : ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS X.obj).obj W)).Modules, G.IsQuasicoherent ∧
       Nonempty ((representedAssociatedModule B S hS
@@ -354,9 +356,9 @@ This is `AlgebraicGeometry.Space.exists_isQuasicoherent_iso_etaleModulePullback_
 the pullback to the chart space replaced by the restriction to the slice; the two agree by
 `AlgebraicGeometry.Space.chartSmallEtaleRestriction`, which is the pullback on the nose. -/
 theorem exists_isQuasicoherent_iso_over_of_isAffine
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W))) :
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W))) :
     ∃ G : ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS X.obj).obj W)).Modules, G.IsQuasicoherent ∧
       Nonempty ((representedAssociatedModule B S hS
@@ -369,3 +371,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

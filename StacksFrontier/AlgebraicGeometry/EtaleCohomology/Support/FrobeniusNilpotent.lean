@@ -40,6 +40,7 @@ dimensionality and Frobenius semilinearity.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
@@ -155,3 +156,4 @@ public theorem exists_invariant_subspace_nilpotent_quotient_injective
   exact ⟨AddEquiv.ofBijective G ⟨hG_injective, hG_surjective⟩, fun _ => rfl⟩
 
 end AlgebraicGeometry
+end Stacks

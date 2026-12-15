@@ -58,19 +58,19 @@ namespace Stacks.Thickenings
 /-- Syntomicity is invariant under a flat deformation diagram. -/
 @[stacks 0CF4 "syntomic"]
 theorem FlatDeformationDiagram.syntomic_iff (D : FlatDeformationDiagram.{u}) :
-    Syntomic D.f ↔ Syntomic D.f' := by
+    AlgebraicGeometry.Syntomic D.f ↔ AlgebraicGeometry.Syntomic D.f' := by
   refine ⟨fun hf => ?_, fun hf' =>
     MorphismProperty.of_isPullback (D.isPullback_X.of_bot D.comm_f D.isPullback_Y) hf'⟩
   have : Flat D.f := AlgebraicGeometry.flat hf
   have : LocallyOfFiniteType D.g' := D.finiteType_Y'
   have : LocallyOfFinitePresentation (D.f' ≫ D.g') := D.finitePresentation_X'
-  have : LocallyOfFinitePresentation D.f' := locallyOfFinitePresentation_of_comp D.f' D.g'
+  have : LocallyOfFinitePresentation D.f' := AlgebraicGeometry.locallyOfFinitePresentation_of_comp D.f' D.g'
   have : Flat D.f' := D.flat_iff.1 inferInstance
-  have : MorphismProperty.RespectsIso (@Syntomic.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Syntomic.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  refine syntomic_of_lci_fibers D.f' fun y' => ?_
+  refine AlgebraicGeometry.syntomic_of_lci_fibers D.f' fun y' => ?_
   obtain ⟨y, rfl⟩ := D.iY_thickening.2 y'
-  exact (D.prop_fiberToSpecResidueField_iff (@Syntomic.{u}) y).1
+  exact (D.prop_fiberToSpecResidueField_iff (@AlgebraicGeometry.Syntomic.{u}) y).1
     (MorphismProperty.of_isPullback
       (IsPullback.of_hasPullback D.f (D.Y.fromSpecResidueField y)) hf)
 
@@ -78,18 +78,18 @@ theorem FlatDeformationDiagram.syntomic_iff (D : FlatDeformationDiagram.{u}) :
 deformation with flat ambient source. -/
 @[stacks 06AG "syntomic"]
 theorem CartesianFiniteOrderDeformationDiagram.syntomic_iff
-    (D : CartesianFiniteOrderDeformationDiagram.{u}) : Syntomic D.f ↔ Syntomic D.f' := by
+    (D : CartesianFiniteOrderDeformationDiagram.{u}) : AlgebraicGeometry.Syntomic D.f ↔ AlgebraicGeometry.Syntomic D.f' := by
   refine ⟨fun hf => ?_,
-    CartesianFiniteOrderDeformationDiagram.property_of_baseChange @Syntomic.{u} D⟩
+    CartesianFiniteOrderDeformationDiagram.property_of_baseChange @AlgebraicGeometry.Syntomic.{u} D⟩
   have : Flat D.f := AlgebraicGeometry.flat hf
   have : LocallyOfFinitePresentation D.f := AlgebraicGeometry.locallyOfFinitePresentation hf
   have : LocallyOfFinitePresentation D.f' := D.locallyOfFinitePresentation_iff.1 inferInstance
   have : Flat D.f' := D.flat_iff.1 inferInstance
-  have : MorphismProperty.RespectsIso (@Syntomic.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Syntomic.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  refine syntomic_of_lci_fibers D.f' fun y' => ?_
+  refine AlgebraicGeometry.syntomic_of_lci_fibers D.f' fun y' => ?_
   obtain ⟨y, rfl⟩ := D.iY_thickening.2 y'
-  exact (D.prop_fiberToSpecResidueField_iff (@Syntomic.{u}) y).1
+  exact (D.prop_fiberToSpecResidueField_iff (@AlgebraicGeometry.Syntomic.{u}) y).1
     (MorphismProperty.of_isPullback
       (IsPullback.of_hasPullback D.f (D.Y.fromSpecResidueField y)) hf)
 

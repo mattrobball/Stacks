@@ -42,19 +42,21 @@ of Stacks 0DKD and Stacks 0DKT.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z Y : AlgebraicSpaces B S hS}
 
 /-- **The stalk of a restriction of scalars along `φ⁻¹𝒪_Y ⟶ 𝒪_Z`, for complexes.** The stalk at
@@ -178,3 +180,4 @@ def pullbackModulesStalkComplexIso (f : Z ⟶ Y) (x : GeometricPoint B S hS Z.ob
 end AlgebraicGeometry.Space
 
 end
+end Stacks

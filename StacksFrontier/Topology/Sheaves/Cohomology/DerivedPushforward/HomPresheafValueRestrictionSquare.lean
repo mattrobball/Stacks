@@ -30,7 +30,7 @@ restriction of morphisms of derived categories, `AlgebraicGeometry.RingedSite.re
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.Cohomology.DerivedSectionsLeray (derivedPreimageSections
   derivedPreimageSectionsRestrictHomology)

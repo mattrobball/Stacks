@@ -111,20 +111,20 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 /-- Coherent `𝒪_Y`-modules are a weak Serre class, at the spelling of the category of modules on
 a scheme. -/
 local instance isWeakSerreClass_isCoherent (Y : Scheme.{u}) :
-    ObjectProperty.IsWeakSerreClass (fun M : Y.Modules => M.IsCoherent) :=
-  @_root_.SheafOfModules.coherentModules_isWeakSerreClass _ _ Y.ringCatSheaf
+    CategoryTheory.ObjectProperty.IsWeakSerreClass (fun M : Y.Modules => (Root.SheafOfModules.IsCoherent M)) :=
+  @Root.SheafOfModules.coherentModules_isWeakSerreClass _ _ Y.ringCatSheaf
 
 /-- **Coherent `𝒪_Y`-modules form a weak Serre subcategory**, in the five-term formulation: in
 an exact sequence `M₀ → M₁ → M₂ → M₃ → M₄` of `𝒪_Y`-modules whose four outer terms are coherent,
 the middle term is coherent. -/
 @[sga "6 I 3.4" "special case"]
 theorem isCoherent_isWeakSerre (Y : Scheme.{u}) :
-    WeakSerre.IsWeakSerre (fun M : Y.Modules => M.IsCoherent) := by
+    WeakSerre.IsWeakSerre (fun M : Y.Modules => (Root.SheafOfModules.IsCoherent M)) := by
   refine ⟨inferInstance,
-    ObjectProperty.exists_prop_of_isWeakSerreClass (fun M : Y.Modules => M.IsCoherent),
+    CategoryTheory.ObjectProperty.exists_prop_of_isWeakSerreClass (fun M : Y.Modules => (Root.SheafOfModules.IsCoherent M)),
     fun E h₀ h₁ h₃ h₄ => ?_⟩
-  exact prop_mid_of_exact₄
-    (ObjectProperty.prop_obj₂_of_exact (P := fun M : Y.Modules => M.IsCoherent))
+  exact CategoryTheory.ObjectProperty.prop_mid_of_exact₄
+    (CategoryTheory.ObjectProperty.prop_obj₂_of_exact (P := fun M : Y.Modules => (Root.SheafOfModules.IsCoherent M)))
     E.zero₀ E.zero₁ E.zero₂ E.exact₁ E.exact₂ E.exact₃ h₀ h₁ h₃ h₄
 
 section DerivedPushforward
@@ -135,9 +135,9 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- Every higher direct image `R^p f_* M` is coherent, and they vanish for `p` large. -/
 def HasCoherentBoundedDirectImages (M : X.Modules) : Prop :=
-  (∀ p : ℤ, (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj M).IsCoherent) ∧
+  (∀ p : ℤ, (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj M))) ∧
     ∃ N : ℤ, ∀ p : ℤ, N ≤ p →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj M)
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj M)
 
 /-- `HasCoherentBoundedDirectImages` depends only on the isomorphism class of the module. -/
 theorem HasCoherentBoundedDirectImages.of_iso {M M' : X.Modules} (e : M ≅ M')
@@ -146,9 +146,9 @@ theorem HasCoherentBoundedDirectImages.of_iso {M M' : X.Modules} (e : M ≅ M')
   refine ⟨fun p => ?_, N, fun p hp => ?_⟩
   · have := hcoh p
     exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso (R := S.ringCatSheaf)
-      (((Scheme.Modules.pushforward f).rightDerivedPlus p).mapIso e.symm)
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).mapIso e.symm)
   · exact IsZero.of_iso (hN p hp)
-      (((Scheme.Modules.pushforward f).rightDerivedPlus p).mapIso e.symm)
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).mapIso e.symm)
 
 /-! ### A module in a single degree -/
 
@@ -159,7 +159,7 @@ theorem nonempty_homology_derivedPushforward_single_zero (M : X.Modules) (i : �
     Nonempty ((DerivedCategory.homologyFunctor S.Modules i).obj
         ((derivedPushforwardModules f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj M)) ≅
-      ((Scheme.Modules.pushforward f).rightDerivedPlus i).obj M) := by
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj M) := by
   obtain ⟨e⟩ := Stacks.Perfect.CechAugmentation.nonempty_obj_iso_rightDerivedFunctorPlus
     (Scheme.Modules.pushforward f) (derivedPushforwardModules f)
     (derivedPushforwardModulesUnit f)
@@ -174,7 +174,7 @@ coherent and vanish in large degrees. Its cohomology in degree `i` is `R^i f_* M
 vanishes for `i < 0`. -/
 theorem derivedCategoryBBounded_derivedPushforward_single_zero (M : X.Modules)
     (hM : HasCoherentBoundedDirectImages f M) :
-    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => N.IsCoherent)
+    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
       ((derivedPushforwardModules f).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj M)) := by
   obtain ⟨hcoh, N, hN⟩ := hM
@@ -193,11 +193,11 @@ theorem derivedCategoryBBounded_derivedPushforward_single_zero (M : X.Modules)
 it. -/
 theorem derivedCategoryBBounded_derivedPushforward_singleFunctor (M : X.Modules)
     (hM : HasCoherentBoundedDirectImages f M) (c : ℤ) :
-    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => N.IsCoherent)
+    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
       ((derivedPushforwardModules f).obj
         ((DerivedCategory.singleFunctor X.Modules c).obj M)) := by
   have hzero := derivedCategoryBBounded_derivedPushforward_single_zero f M hM
-  have hshift : DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => N.IsCoherent)
+  have hshift : DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
       ((shiftFunctor (DerivedCategory S.Modules) (-c)).obj
         ((derivedPushforwardModules f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj M))) :=
@@ -205,7 +205,7 @@ theorem derivedCategoryBBounded_derivedPushforward_singleFunctor (M : X.Modules)
       DerivedCategoryB.isBoundedAbove_shift (-c) hzero.1.2⟩,
       DerivedCategoryB.derivedCategoryB_shift_mem _ (isCoherent_isWeakSerre S) (-c) hzero.2⟩
   refine (DerivedCategoryB.derivedCategoryBBounded_isClosedUnderIsomorphisms
-    (fun N : S.Modules => N.IsCoherent) (isCoherent_isWeakSerre S)).of_iso ?_ hshift
+    (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N)) (isCoherent_isWeakSerre S)).of_iso ?_ hshift
   exact (((derivedPushforwardModules f).commShiftIso (-c)).app
       ((DerivedCategory.singleFunctor X.Modules 0).obj M)).symm ≪≫
     (derivedPushforwardModules f).mapIso
@@ -220,7 +220,7 @@ theorem derivedCategoryBBounded_derivedPushforward_of_pure (a : ℤ)
     (hE : HasCoherentBoundedDirectImages f
       ((DerivedCategory.homologyFunctor X.Modules a).obj E))
     (hGE : E.IsGE a) (hLE : E.IsLE a) :
-    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => N.IsCoherent)
+    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
       ((derivedPushforwardModules f).obj E) := by
   have hGE' := hGE
   have hLE' := hLE
@@ -230,7 +230,7 @@ theorem derivedCategoryBBounded_derivedPushforward_of_pure (a : ℤ)
       ((DerivedCategory.homologyFunctor X.Modules a).mapIso e ≪≫
         (DerivedCategory.singleFunctorCompHomologyFunctorIso X.Modules a).app M) hE
   exact (DerivedCategoryB.derivedCategoryBBounded_isClosedUnderIsomorphisms
-      (fun N : S.Modules => N.IsCoherent) (isCoherent_isWeakSerre S)).of_iso
+      (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N)) (isCoherent_isWeakSerre S)).of_iso
     ((derivedPushforwardModules f).mapIso e).symm
     (derivedCategoryBBounded_derivedPushforward_singleFunctor f M hM a)
 
@@ -246,7 +246,7 @@ theorem derivedCategoryBBounded_derivedPushforward_of_bounded :
       (∀ j : ℤ, a ≤ j → HasCoherentBoundedDirectImages f
         ((DerivedCategory.homologyFunctor X.Modules j).obj E)) →
       E.IsGE a → E.IsLE (a + (k : ℤ)) →
-      DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => N.IsCoherent)
+      DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
         ((derivedPushforwardModules f).obj E) := by
   intro k
   induction k with
@@ -262,7 +262,7 @@ theorem derivedCategoryBBounded_derivedPushforward_of_bounded :
     have hT : (DerivedCategory.TStructure.t.triangleLEGE a (a + 1) rfl).obj E ∈
         distTriang (DerivedCategory X.Modules) :=
       DerivedCategory.TStructure.t.triangleLEGE_distinguished a (a + 1) rfl E
-    have h₁ : DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => N.IsCoherent)
+    have h₁ : DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
         ((derivedPushforwardModules f).obj
           ((DerivedCategory.TStructure.t.truncLE a).obj E)) := by
       refine derivedCategoryBBounded_derivedPushforward_of_pure f a _ ?_ inferInstance
@@ -271,7 +271,7 @@ theorem derivedCategoryBBounded_derivedPushforward_of_bounded :
       exact HasCoherentBoundedDirectImages.of_iso f
         (asIso ((DerivedCategory.homologyFunctor X.Modules a).map
           ((DerivedCategory.TStructure.t.truncLEι a).app E))).symm (hE a le_rfl)
-    have h₃ : DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => N.IsCoherent)
+    have h₃ : DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
         ((derivedPushforwardModules f).obj
           ((DerivedCategory.TStructure.t.truncGE (a + 1)).obj E)) := by
       have hb : ((DerivedCategory.TStructure.t.truncGE (a + 1)).obj E).IsLE (a + 1 + (k : ℤ)) :=
@@ -295,19 +295,19 @@ the first assertion of that tag, equivalent to the assertion itself by
 `AlgebraicGeometry.ProperCoherentImage.higherDirectImageIsCoherent_iff_overAffineBase`. -/
 theorem forall_isCoherent_rightDerivedPlus_of_isProper [IsLocallyNoetherian S]
     (haff : AlgebraicGeometry.ProperCoherentImage.HigherDirectImageIsCoherentOverAffineBase.{u})
-    (Z : Scheme.{u}) (g : Z ⟶ S) (hg : IsProper g) (G : Z.Modules) (hG : G.IsCoherent) (q : ℕ) :
-    (((Scheme.Modules.pushforward g).rightDerivedPlus (q : ℤ)).obj G).IsCoherent := by
+    (Z : Scheme.{u}) (g : Z ⟶ S) (hg : IsProper g) (G : Z.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (q : ℕ) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) (q : ℤ))).obj G)) := by
   have := hg
   have := hG
   exact AlgebraicGeometry.ProperCoherentImage.isCoherent_higherDirectImage_of_isProper haff g G q
 
 /-- The higher direct images of a coherent module with proper support vanish in large degrees. -/
-private theorem exists_isZero_rightDerivedPlus_of_isProperOver_supp [IsNoetherian S]
-    [LocallyOfFiniteType f] (M : X.Modules) (hM : M.IsCoherent)
+private theorem exists_isZero_rightDerivedPlus_of_isProperOver_supp [AlgebraicGeometry.IsNoetherian S]
+    [LocallyOfFiniteType f] (M : X.Modules) (hM : (Root.SheafOfModules.IsCoherent M))
     (hsupp : IsProperOver f
       ⟨SheafOfModules.supp M, @SheafOfModules.isClosed_supp _ _ _ hM.isFiniteType⟩) :
     ∃ N : ℤ, ∀ p : ℤ, N ≤ p →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj M) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj M) := by
   have := hM
   have : M.IsFiniteType := hM.isFiniteType
   have : M.IsQuasicoherent := isQuasicoherent_of_isCoherent M
@@ -326,8 +326,8 @@ Coherence of the higher direct images is [Stacks, Tag 08DS], carried here with
 unconditional: by `exists_isProper_rightDerivedPlus_iso` they are the higher direct images of a
 coherent module along a *proper* morphism `Z ⟶ S`, which is quasi-compact and quasi-separated
 over the quasi-compact base `S`, so [Stacks, Tag 01XJ] provides a uniform vanishing degree. -/
-theorem hasCoherentBoundedDirectImages_of_isProperOver_supp [IsNoetherian S]
-    [LocallyOfFiniteType f] (M : X.Modules) (hM : M.IsCoherent)
+theorem hasCoherentBoundedDirectImages_of_isProperOver_supp [AlgebraicGeometry.IsNoetherian S]
+    [LocallyOfFiniteType f] (M : X.Modules) (hM : (Root.SheafOfModules.IsCoherent M))
     (hsupp : IsProperOver f
       ⟨SheafOfModules.supp M, @SheafOfModules.isClosed_supp _ _ _ hM.isFiniteType⟩)
     (haff : AlgebraicGeometry.ProperCoherentImage.HigherDirectImageIsCoherentOverAffineBase.{u}) :
@@ -344,8 +344,8 @@ theorem hasCoherentBoundedDirectImages_of_isProperOver_supp [IsNoetherian S]
 [Stacks, Tag 02O5] discharged by
 `isCoherent_rightDerivedPlus_of_isAffineHom`: the closed subscheme the reduction produces is
 proper and affine over `S`, hence finite over it. -/
-theorem hasCoherentBoundedDirectImages_of_isAffineHom [IsNoetherian S] [LocallyOfFiniteType f]
-    [IsAffineHom f] (M : X.Modules) (hM : M.IsCoherent)
+theorem hasCoherentBoundedDirectImages_of_isAffineHom [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
+    [IsAffineHom f] (M : X.Modules) (hM : (Root.SheafOfModules.IsCoherent M))
     (hsupp : IsProperOver f
       ⟨SheafOfModules.supp M, @SheafOfModules.isClosed_supp _ _ _ hM.isFiniteType⟩) :
     HasCoherentBoundedDirectImages f M := by
@@ -362,7 +362,7 @@ private theorem derivedCategoryBBounded_derivedPushforward_of_hasCoherentBounded
     (h : ∀ j : ℤ, HasCoherentBoundedDirectImages f
       ((DerivedCategory.homologyFunctor X.Modules j).obj E))
     (a b : ℤ) (hGE : E.IsGE a) (hLE : E.IsLE b) :
-    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => N.IsCoherent)
+    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
       ((derivedPushforwardModules f).obj E) := by
   have hLE' := hLE
   exact derivedCategoryBBounded_derivedPushforward_of_bounded f (b - a).toNat a E
@@ -382,15 +382,15 @@ assertion, equivalent to the assertion itself. It is the hypothesis that
 needs. It is supplied in
 `StacksFrontier/AlgebraicGeometry/ProperSupportCoherent/DerivedDirectImageUnconditional.lean`, where
 `derivedCategoryBBounded_derivedPushforward_of_properSupp` carries the tag's label. -/
-theorem derivedCategoryBBounded_derivedPushforward_of_isProperOver_supp [IsNoetherian S]
+theorem derivedCategoryBBounded_derivedPushforward_of_isProperOver_supp [AlgebraicGeometry.IsNoetherian S]
     [LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (hsupp : ∀ j : ℤ, IsProperOver f
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules j).obj E),
         @SheafOfModules.isClosed_supp _ _ _ (hcoh j).isFiniteType⟩)
     (haff : AlgebraicGeometry.ProperCoherentImage.HigherDirectImageIsCoherentOverAffineBase.{u})
     (a b : ℤ) (hGE : E.IsGE a) (hLE : E.IsLE b) :
-    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => N.IsCoherent)
+    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
       ((derivedPushforwardModules f).obj E) := by
   exact derivedCategoryBBounded_derivedPushforward_of_hasCoherentBoundedDirectImages f E
     (fun j => hasCoherentBoundedDirectImages_of_isProperOver_supp f _ (hcoh j) (hsupp j) haff)
@@ -402,14 +402,14 @@ coherent with support proper over `S`, `Rf_*E` is an object of `D^b_Coh(𝒪_S)`
 
 `IsAffineHom f` is a hypothesis the source does not make, so this is a special case of the tag
 rather than one of its clauses, and its label is not attached. -/
-theorem derivedCategoryBBounded_derivedPushforward_of_isAffineHom [IsNoetherian S]
+theorem derivedCategoryBBounded_derivedPushforward_of_isAffineHom [AlgebraicGeometry.IsNoetherian S]
     [LocallyOfFiniteType f] [IsAffineHom f] (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (hsupp : ∀ j : ℤ, IsProperOver f
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules j).obj E),
         @SheafOfModules.isClosed_supp _ _ _ (hcoh j).isFiniteType⟩)
     (a b : ℤ) (hGE : E.IsGE a) (hLE : E.IsLE b) :
-    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => N.IsCoherent)
+    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
       ((derivedPushforwardModules f).obj E) := by
   exact derivedCategoryBBounded_derivedPushforward_of_hasCoherentBoundedDirectImages f E
     (fun j => hasCoherentBoundedDirectImages_of_isAffineHom f _ (hcoh j) (hsupp j)) a b hGE hLE

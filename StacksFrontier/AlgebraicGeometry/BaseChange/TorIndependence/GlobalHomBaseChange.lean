@@ -58,22 +58,24 @@ complex Stacks 08IB identifies with `g'_*𝒪_{X'}` — of finite Tor dimension 
 * [Stacks Project, Tag 09U8](https://stacks.math.columbia.edu/tag/09U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.DerivedBaseChange
 open Stacks.Cohomology.DerivedInternalHomPullback
 
 namespace AlgebraicGeometry.GlobalHomBaseChange
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X X' S S' : Scheme.{u}}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}}
 
 /-- `R𝓗om_{𝒪_X}(M, K)`, the derived internal hom of Stacks 08DI on a scheme. -/
-public abbrev derivedHom (X : Scheme.{u}) (M K : DerivedCategory X.Modules) :
+public abbrev derivedHom (X : AlgebraicGeometry.Scheme.{u}) (M K : DerivedCategory X.Modules) :
     DerivedCategory X.Modules :=
   ((Stacks.SheafOfModules.derivedSheafHom X.toRingedSpace.sheaf).obj (op M)).obj K
 
@@ -124,17 +126,17 @@ public abbrev algebraComplex (R R' : CommRingCat.{u}) (φ : R ⟶ R') :
 this is the derived pullback along `f` of the sheaf on `Spec R` associated with `R'`.  For the
 cartesian square over `g = Spec(φ)`, Stacks 08IB identifies it with `g'_*𝒪_{X'}`. -/
 public abbrev baseChangeStructureSheafComplex (R R' : CommRingCat.{u}) (φ : R ⟶ R')
-    (f : X ⟶ Spec R) :
+    (f : X ⟶ AlgebraicGeometry.Spec R) :
     DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace) :=
   (derivedPullback f.toLRSHom.toShHom).obj
-    ((tilde.functor R).mapDerivedCategory.obj (algebraComplex R R' φ))
+    ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj (algebraComplex R R' φ))
 
 /-- **Finite Tor dimension of `R'` over `R` passes to `Lf^*((R')^~)` on `X`.**
 
 The hypothesis is Stacks 0652 (2) for the complex `R'[0]`, which is Stacks 0652 (4) for the
 `R`-module `R'`: the statement that `R'` has finite Tor dimension over `R`. -/
 public theorem hasFiniteTorDimension_baseChangeStructureSheafComplex (R R' : CommRingCat.{u})
-    (φ : R ⟶ R') (f : X ⟶ Spec R)
+    (φ : R ⟶ R') (f : X ⟶ AlgebraicGeometry.Spec R)
     (hφ : StacksDraft.TorAmplitude.HasFiniteTorDimensionCanonical R
       (algebraComplex R R' φ)) :
     Stacks.Cohomology.TorAmplitude.HasFiniteTorDimension X.toRingedSpace
@@ -146,3 +148,4 @@ public theorem hasFiniteTorDimension_baseChangeStructureSheafComplex (R R' : Com
 end AlgebraicGeometry.GlobalHomBaseChange
 
 end
+end Stacks

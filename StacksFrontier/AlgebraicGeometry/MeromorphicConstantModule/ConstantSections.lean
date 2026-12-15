@@ -45,7 +45,7 @@ namespace Stacks.AlgebraicGeometry.MeromorphicConstantModule
 
 open Stacks.AlgebraicGeometry.MeromorphicConstant
 
-variable (X : Scheme.{u}) [IsIntegral X]
+variable (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
 
 /-- Over an open set containing the generic point the sheafification unit of the constant presheaf
 with value the function field is an isomorphism. -/

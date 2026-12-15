@@ -30,13 +30,15 @@ are the chart coordinates.
 * [Stacks Project, Tag 089T](https://stacks.math.columbia.edu/tag/089T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Grassmannian
+open scoped _root_.AlgebraicGeometry
 
 open Classical in
 /-- **The matrix of the normalised quotient on the chart attached to `ι`**, with coordinates
@@ -74,10 +76,10 @@ theorem chartMatrix_map {k n : ℕ} (ι : Fin (n - k) ↪ Fin n) {R S : Type*} [
 
 /-- **The quotient classified by a morphism into a chart has the chart matrix of the pulled
 back coordinates as its matrix.** -/
-theorem toMatrix_chartQuotientMap {T : Scheme.{u}} {k n : ℕ} (ι : Fin (n - k) ↪ Fin n)
-    (g : T ⟶ Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ)))) :
+theorem toMatrix_chartQuotientMap {T : AlgebraicGeometry.Scheme.{u}} {k n : ℕ} (ι : Fin (n - k) ↪ Fin n)
+    (g : T ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ)))) :
     Stacks.FreeSheafMatrix.toMatrix (chartQuotientMap k n ι g) =
-      chartMatrix ι (AffineSpace.toSpecMvPolyIntEquiv _ g) := by
+      chartMatrix ι (AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv _ g) := by
   funext i j
   rw [Stacks.FreeSheafMatrix.toMatrix_apply]
   by_cases hj : j ∈ Set.range ι
@@ -91,14 +93,14 @@ theorem toMatrix_chartQuotientMap {T : Scheme.{u}} {k n : ℕ} (ι : Fin (n - k)
 /-- **Two charts that agree on a scheme have matrices differing by an invertible matrix.** If
 `g ≫ chart ι = h ≫ chart κ` then `chartMatrix ι (g^*x) = E * chartMatrix κ (h^*x)` with `E`
 invertible. -/
-theorem exists_isUnit_det_chartMatrix_eq_mul {T : Scheme.{u}} {k n : ℕ}
+theorem exists_isUnit_det_chartMatrix_eq_mul {T : AlgebraicGeometry.Scheme.{u}} {k n : ℕ}
     {ι κ : Fin (n - k) ↪ Fin n}
-    (g : T ⟶ Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))))
-    (h : T ⟶ Spec (.of (MvPolynomial (ChartIndex.{u} κ) (ULift.{u} ℤ))))
+    (g : T ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))))
+    (h : T ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (ChartIndex.{u} κ) (ULift.{u} ℤ))))
     (hgh : g ≫ chart k n ι = h ≫ chart k n κ) :
     ∃ E : Matrix (Fin (n - k)) (Fin (n - k)) Γ(T, ⊤), IsUnit E.det ∧
-      chartMatrix ι (AffineSpace.toSpecMvPolyIntEquiv _ g) =
-        E * chartMatrix κ (AffineSpace.toSpecMvPolyIntEquiv _ h) := by
+      chartMatrix ι (AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv _ g) =
+        E * chartMatrix κ (AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv _ h) := by
   obtain ⟨e, he⟩ := exists_iso_chartQuotientMap_comp_eq g h hgh
   let a : Stacks.FreeSheafMatrix.F T (n - k) ⟶ Stacks.FreeSheafMatrix.F T (n - k) := e.hom
   let b : Stacks.FreeSheafMatrix.F T (n - k) ⟶ Stacks.FreeSheafMatrix.F T (n - k) := e.inv
@@ -112,11 +114,11 @@ theorem exists_isUnit_det_chartMatrix_eq_mul {T : Scheme.{u}} {k n : ℕ}
 
 /-- **A point of the chart attached to `κ` lies in the chart attached to `ι` as soon as the
 square submatrix of its matrix on the columns `ι` is invertible.** -/
-theorem exists_comp_chart_eq_of_isUnit_det {T : Scheme.{u}} {k n : ℕ}
+theorem exists_comp_chart_eq_of_isUnit_det {T : AlgebraicGeometry.Scheme.{u}} {k n : ℕ}
     {ι κ : Fin (n - k) ↪ Fin n}
-    (h : T ⟶ Spec (.of (MvPolynomial (ChartIndex.{u} κ) (ULift.{u} ℤ))))
-    (hdet : IsUnit ((chartMatrix κ (AffineSpace.toSpecMvPolyIntEquiv _ h)).submatrix id ι).det) :
-    ∃ g : T ⟶ Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))),
+    (h : T ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (ChartIndex.{u} κ) (ULift.{u} ℤ))))
+    (hdet : IsUnit ((chartMatrix κ (AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv _ h)).submatrix id ι).det) :
+    ∃ g : T ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ))),
       g ≫ chart k n ι = h ≫ chart k n κ := by
   refine exists_comp_chart_eq_of_isIso h ?_
   rw [Stacks.FreeSheafMatrix.isIso_iff_isUnit_det, Stacks.FreeSheafMatrix.toMatrix_comp,
@@ -130,3 +132,4 @@ theorem exists_comp_chart_eq_of_isUnit_det {T : Scheme.{u}} {k n : ℕ}
 end AlgebraicGeometry.Grassmannian
 
 end
+end Stacks

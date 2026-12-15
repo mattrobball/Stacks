@@ -10,7 +10,7 @@ public import StacksCore.Tactic.StacksAttribute
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AssociatedGraded
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AssociatedGraded
 
 universe u
 
@@ -42,10 +42,10 @@ theorem exists_forall_isRegularDegree [IsNoetherianRing A] :
 this is the definition of `AssociatedGraded.dInvariant` read through
 `dInvariant_eq_fibreDim`. -/
 theorem topologicalKrullDim_fiber_toSpecGradeZero_le [IsNoetherianRing A]
-    (y : Spec (.of (grading I 0))) :
+    (y : Spec (.of (AssociatedGraded.grading I 0))) :
     topologicalKrullDim ((toSpecGradeZero I).fiber y) ≤ (fibreDim I : WithBot ℕ∞) := by
   have h1 : (topologicalKrullDim ((toSpecGradeZero I).fiber y)).unbotD 0 ≤ dInvariant I :=
-    le_iSup (fun y : Spec (.of (grading I 0)) =>
+    le_iSup (fun y : Spec (.of (AssociatedGraded.grading I 0)) =>
       (topologicalKrullDim (Scheme.Hom.fiber (toSpecGradeZero I) y)).unbotD 0) y
   rw [dInvariant_eq_fibreDim I] at h1
   cases h : topologicalKrullDim ((toSpecGradeZero I).fiber y) with
@@ -65,16 +65,16 @@ theorem isZero_projGr_cohomology_of_fibreDim_lt [IsNoetherianRing A] (F : (projG
     [F.IsQuasicoherent] {i : ℕ} (hi : fibreDim I < i) :
     IsZero (((Stacks.Cohomology.sectionsFunctor (projGr I) ⊤).rightDerived i).obj F) := by
   have : IsNoetherianRing (gradedRing I) := isNoetherianRing_gradedRing I
-  have : IsNoetherianRing (grading I 0) :=
-    Stacks.AlgebraicGeometry.ProjNoetherian.isNoetherianRing_gradeZero (grading I)
-  have : IsLocallyNoetherian (Spec (.of (grading I 0))) :=
+  have : IsNoetherianRing (AssociatedGraded.grading I 0) :=
+    Stacks.AlgebraicGeometry.ProjNoetherian.isNoetherianRing_gradeZero (AssociatedGraded.grading I)
+  have : IsLocallyNoetherian (Spec (.of (AssociatedGraded.grading I 0))) :=
     AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
   have : IsProper (toSpecGradeZero I) :=
-    Stacks.AlgebraicGeometry.ProjNoetherian.isProper_toSpecZero (grading I)
+    Stacks.AlgebraicGeometry.ProjNoetherian.isProper_toSpecZero (AssociatedGraded.grading I)
   have hvan : ∀ q : ℕ, fibreDim I + 1 ≤ q →
-      IsZero (((Scheme.Modules.pushforward (toSpecGradeZero I)).rightDerivedPlus
-        (q : ℤ)).obj F) := fun q hq =>
-    isZero_of_forall_isZero_stalk _ fun s => open Stacks.AlgebraicGeometry in
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (toSpecGradeZero I))
+        (q : ℤ))).obj F) := fun q hq =>
+    AlgebraicGeometry.isZero_of_forall_isZero_stalk _ fun s => open Stacks.AlgebraicGeometry in
       FibreDimension.isZero_stalk_rightDerivedPlus_of_fiber_dimension_le_of_isQuasicoherent
         (toSpecGradeZero I) s (fibreDim I) (topologicalKrullDim_fiber_toSpecGradeZero_le I s) F
         (q : ℤ) (by lia)

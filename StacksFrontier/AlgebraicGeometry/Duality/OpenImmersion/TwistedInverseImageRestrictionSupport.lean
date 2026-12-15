@@ -115,8 +115,8 @@ Part (2) is registered, at the source's hypotheses, on
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -150,7 +150,7 @@ def stalkRestrictHomologyIso (n : ℤ) (E : DerivedCategory Y.Modules) (v : V) :
       TopCat.Presheaf.stalk (X := Y)
         (((DerivedCategory.homologyFunctor Y.Modules n).obj E).val.presheaf) (j.base v) :=
   Functor.mapIso (Scheme.Modules.toPresheaf V ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} v)
-      (((Scheme.Modules.restrictFunctor j).mapDerivedCategoryHomologyIso n).app E) ≪≫
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor j) n)).app E) ≪≫
     (Scheme.Modules.restrictStalkNatIso j v).app
       ((DerivedCategory.homologyFunctor Y.Modules n).obj E)
 
@@ -259,7 +259,7 @@ theorem cohomologySupportedOn_compl_range_iff_isZero_quasiCoherentDerivedRestric
         Y.ringCatSheaf (Set.range j.base)ᶜ Q.obj ↔
       IsZero ((quasiCoherentDerivedRestrict j hresj).obj Q) := by
   rw [cohomologySupportedOn_compl_range_iff_isZero_derivedRestrict]
-  exact ⟨fun h => ObjectProperty.isZero_fullSubcategory_of_isZero_obj h,
+  exact ⟨fun h => CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj h,
     Functor.map_isZero (ObjectProperty.ι _)⟩
 
 end Lift

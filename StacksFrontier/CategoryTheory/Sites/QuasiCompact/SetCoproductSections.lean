@@ -112,7 +112,7 @@ of the sections over `W` of the finite sub-coproducts of `f` to the sections ove
 `∐ f` is bijective. This is Stacks 0738 part (3), applied to the filtered diagram of finite
 sub-coproducts, whose transition maps are monomorphisms by `mono_liftToFinsetObj_map`. -/
 theorem bijective_colimit_post_liftToFinsetObj (J : GrothendieckTopology C)
-    (W : C) (hW : J.IsQuasiCompactObject W) {ι : Type max u v}
+    (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W)) {ι : Type max u v}
     (f : ι → Sheaf J (Type max u v)) :
     Function.Bijective (colimit.post (liftToFinsetObj (Discrete.functor f))
       ((sheafSections J (Type max u v)).obj (op W))) :=
@@ -134,7 +134,7 @@ commute with coproducts, is false as stated; see the module documentation and
   filtered colimit of its finite sub-coproducts to a colimit of sets. The source's part (1), that
   sections commute with coproducts, is false as stated; see the module documentation."]
 noncomputable def isColimitSectionsFiniteSubcoproductsCocone (J : GrothendieckTopology C)
-    (W : C) (hW : J.IsQuasiCompactObject W) {ι : Type max u v}
+    (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W)) {ι : Type max u v}
     (f : ι → Sheaf J (Type max u v)) :
     IsColimit (((sheafSections J (Type max u v)).obj (op W)).mapCocone
       (finiteSubcoproductsCocone f)) :=
@@ -168,7 +168,7 @@ does not state the corrected part (1) in its generality, which is why both are r
 theorem bijective_colimit_post_sheafSections_of_isQuasiCompactObject_of_mono
     (J : GrothendieckTopology C) {I : Type w₁} [Category.{w₂} I] [IsFiltered I]
     [HasColimitsOfShape I (Type max u v)] (F : I ⥤ Sheaf J (Type max u v)) (U : C)
-    (hU : J.IsQuasiCompactObject U)
+    (hU : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U))
     (hmono : ∀ (i j : I) (f : i ⟶ j), Mono (F.map f)) :
     Function.Bijective (colimit.post F ((sheafSections J (Type max u v)).obj (op U))) :=
   (CategoryTheory.Sheaf.injective_and_bijective_colimit_post_sheafSections J F U).2.2.1 hU hmono
@@ -188,7 +188,7 @@ private lemma sieve₀_eq_bot {W : C} (𝒱 : PreZeroHypercover.{max u v} W) (h 
 is a covering of such an object, and it refines every covering through the empty index map,
 whose image is finite. -/
 theorem isQuasiCompactObject_of_bot_mem {W : C} (hW : (⊥ : Sieve W) ∈ J W) :
-    J.IsQuasiCompactObject W := by
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W) := by
   intro 𝒰 _
   refine ⟨{ I₀ := PEmpty.{max u v + 1}, X := fun i => i.elim, f := fun i => i.elim },
     { s₀ := fun i => i.elim, h₀ := fun i => i.elim, w₀ := fun i => i.elim }, ?_,
@@ -217,7 +217,7 @@ open is a quasi-compact object of `Opens X`, and the sections functor at it does
 with the empty coproduct of sheaves of sets. -/
 theorem not_preservesColimitsOfShape_pempty_sheafSections_opens_bot (X : Type u)
     [TopologicalSpace X] :
-    (Opens.grothendieckTopology X).IsQuasiCompactObject ⊥ ∧
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (Opens.grothendieckTopology X)) ⊥ ∧
       ¬ PreservesColimitsOfShape (Discrete PEmpty.{u + 1})
         ((sheafSections (Opens.grothendieckTopology X) (Type u)).obj (op ⊥)) :=
   have hbot : (⊥ : Sieve (⊥ : Opens X)) ∈ Opens.grothendieckTopology X ⊥ :=

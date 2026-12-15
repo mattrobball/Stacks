@@ -31,9 +31,11 @@ reads `p ≫ i = g`, and `q ∘ j = id` reads `j ≫ q = 𝟙`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Idempotents
+open scoped _root_.CategoryTheory.Idempotents
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
@@ -43,7 +45,7 @@ variable {C : Type*} [Category* C] [Preadditive C]
 theorem comp_id_sub_eq_zero_and_id_sub_comp_eq_zero_and_id_sub_idem {x : C} (f : x ⟶ x)
     (hf : f ≫ f = f) :
     (𝟙 x - f) ≫ f = 0 ∧ f ≫ (𝟙 x - f) = 0 ∧ (𝟙 x - f) ≫ (𝟙 x - f) = 𝟙 x - f := by
-  refine ⟨?_, ?_, idem_of_id_sub_idem f hf⟩
+  refine ⟨?_, ?_, Idempotents.idem_of_id_sub_idem f hf⟩
   · simp [Preadditive.sub_comp, hf]
   · simp [Preadditive.comp_sub, hf]
 
@@ -123,7 +125,7 @@ theorem comp_retraction_eq_id_and_isColimit_of_isLimit_kernelFork_id_sub_idempot
     j ≫ q = 𝟙 K ∧
       ∃ hgq : (𝟙 x - f) ≫ q = 0, Nonempty (IsColimit (CokernelCofork.ofπ q hgq)) :=
   comp_retraction_eq_id_and_isColimit_of_isLimit_kernelFork_idempotent
-    (idem_of_id_sub_idem f hf) hj hlim (by rw [hq, sub_sub_cancel])
+    (Idempotents.idem_of_id_sub_idem f hf) hj hlim (by rw [hq, sub_sub_cancel])
 
 /-- **Stacks 0H9P (4).** Let `f : x ⟶ x` be idempotent in a preadditive category and
 `g = 𝟙 x - f`. If `g` has cokernel `q : x ⟶ L` and `j : L ⟶ x` is the (unique) morphism with
@@ -135,7 +137,7 @@ theorem comp_retraction_eq_id_and_isLimit_of_isColimit_cokernelCofork_id_sub_ide
     j ≫ q = 𝟙 K ∧
       ∃ hjg : j ≫ (𝟙 x - f) = 0, Nonempty (IsLimit (KernelFork.ofι j hjg)) :=
   comp_retraction_eq_id_and_isLimit_of_isColimit_cokernelCofork_idempotent
-    (idem_of_id_sub_idem f hf) hq hcolim (by rw [hqj, sub_sub_cancel])
+    (Idempotents.idem_of_id_sub_idem f hf) hq hcolim (by rw [hqj, sub_sub_cancel])
 
 /-- **Stacks 0H9Q.** Let `f : x ⟶ x` be idempotent in a preadditive category and
 `g = 𝟙 x - f`. Suppose `f` has a kernel `i : K ⟶ x` or a cokernel `p : x ⟶ K`, and `g` has a
@@ -181,7 +183,7 @@ theorem nonempty_biprod_iso_of_idempotent_kernel_or_cokernel (hf : f ≫ f = f) 
           hqj
       exact ⟨h1, h2, ⟨w, ⟨hc⟩⟩⟩
   have htot : p ≫ i + q ≫ j = 𝟙 x := by rw [hpi, hqj, sub_add_cancel]
-  have hb := isBinaryBilimitOfTotal (BinaryBicone.mk' hip hjq htot) htot
+  have hb := isBinaryBilimitOfTotal (Limits.BinaryBicone.mk' hip hjq htot) htot
   have : HasBinaryBiproduct K L := HasBinaryBiproduct.mk ⟨_, hb⟩
   obtain ⟨wi, hli⟩ := hK₁
   obtain ⟨wj, hlj⟩ := hL₁
@@ -308,3 +310,4 @@ theorem kernel_cokernel_biprod_of_retraction (hjq : j ≫ q = 𝟙 y)
 end Retraction
 
 end CategoryTheory.Idempotents
+end Stacks

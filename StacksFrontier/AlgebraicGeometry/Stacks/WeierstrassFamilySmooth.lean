@@ -46,11 +46,13 @@ relative dimension one, the second of the conditions of [Stacks, Tag 072J] that
 
 @[expose] public noncomputable section
 
-open CategoryTheory MvPolynomial
+namespace Stacks
+open CategoryTheory _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+open scoped _root_.AlgebraicGeometry
 
 section Algebra
 
@@ -415,15 +417,15 @@ variable {R : Type u} [CommRing R] (W : WeierstrassCurve R)
 its base.** -/
 @[stacks 072S "f_W is smooth of relative dimension one"]
 theorem smoothOfRelativeDimension_projectionOf (hΔ : IsUnit W.Δ) :
-    SmoothOfRelativeDimension 1 (projectionOf W) := by
-  let : IsZariskiLocalAtSource (@SmoothOfRelativeDimension.{u} 1) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
+    AlgebraicGeometry.SmoothOfRelativeDimension 1 (projectionOf W) := by
+  let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.SmoothOfRelativeDimension.{u} 1) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
       (Q := RingHom.Locally (RingHom.IsStandardSmoothOfRelativeDimension 1))
-  let 𝒰 : (projOf W).OpenCover := Scheme.Cover.mkOfCovers Bool
-    (fun b => Bool.rec (Spec (CommRingCat.of (ChartYRing W)))
-      (Spec (CommRingCat.of W.toAffine.CoordinateRing)) b)
-    (fun b => Bool.rec (motive := fun b => Bool.rec (Spec (CommRingCat.of (ChartYRing W)))
-      (Spec (CommRingCat.of W.toAffine.CoordinateRing)) b ⟶ projOf W) (chartY W) (chartZ W) b)
+  let 𝒰 : (projOf W).OpenCover := AlgebraicGeometry.Scheme.Cover.mkOfCovers Bool
+    (fun b => Bool.rec (AlgebraicGeometry.Spec (CommRingCat.of (ChartYRing W)))
+      (AlgebraicGeometry.Spec (CommRingCat.of W.toAffine.CoordinateRing)) b)
+    (fun b => Bool.rec (motive := fun b => Bool.rec (AlgebraicGeometry.Spec (CommRingCat.of (ChartYRing W)))
+      (AlgebraicGeometry.Spec (CommRingCat.of W.toAffine.CoordinateRing)) b ⟶ projOf W) (chartY W) (chartZ W) b)
     (fun x => by
       have hx : x ∈ Set.range (chartZ W) ∪ Set.range (chartY W) := by
         rw [range_chartZ_union_range_chartY]; trivial
@@ -431,17 +433,18 @@ theorem smoothOfRelativeDimension_projectionOf (hΔ : IsUnit W.Δ) :
       · exact ⟨true, y, hy⟩
       · exact ⟨false, y, hy⟩)
     (fun b => by cases b <;> infer_instance)
-  refine IsZariskiLocalAtSource.of_openCover (P := @SmoothOfRelativeDimension.{u} 1) 𝒰 fun b => ?_
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (P := @AlgebraicGeometry.SmoothOfRelativeDimension.{u} 1) 𝒰 fun b => ?_
   cases b
-  · change SmoothOfRelativeDimension 1 (chartY W ≫ projectionOf W)
+  · change AlgebraicGeometry.SmoothOfRelativeDimension 1 (chartY W ≫ projectionOf W)
     rw [chartY_projectionOf]
-    exact (HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension.{u} 1)).mpr
+    exact (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.SmoothOfRelativeDimension.{u} 1)).mpr
       (locally_isStandardSmoothOfRelativeDimension_chartYRing W hΔ)
-  · change SmoothOfRelativeDimension 1 (chartZ W ≫ projectionOf W)
+  · change AlgebraicGeometry.SmoothOfRelativeDimension 1 (chartZ W ≫ projectionOf W)
     rw [chartZ_projectionOf]
-    exact (HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension.{u} 1)).mpr
+    exact (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.SmoothOfRelativeDimension.{u} 1)).mpr
       (locally_isStandardSmoothOfRelativeDimension_coordinateRing W hΔ)
 
 end Scheme
 
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+end Stacks

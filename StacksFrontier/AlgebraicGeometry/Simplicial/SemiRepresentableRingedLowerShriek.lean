@@ -147,12 +147,13 @@ decomposition.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open CategoryTheory.SemiRepresentable
 
 universe x u v w r
 
-attribute [local instance] GrothendieckTopology.hasSheafify_addCommGrpCat
+attribute [local instance] CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
   componentwiseTopology_hasSheafCompose_forget₂
 
@@ -708,7 +709,7 @@ instance componentInclusion_isContinuous (n : SimplexCategory) :
                 (⟨i, A⟩ : ComponentOver (L.obj (op n))) ⟶ (componentInclusion L n).obj
                 (⟨i, A⟩ : ComponentOver (L.obj (op n))) =>
               G.obj.map k.op (x fS hf)) hid
-        _ = x fS hf := by rw [op_id, Functor.map_id]; rfl
+        _ = x fS hf := by rw [op_id, CategoryTheory.Functor.map_id]; rfl
     · intro t' ht'
       refine htuniq t' fun Z h hh => ?_
       change G.obj.map h.op t' = G.obj.map (fibreFactor h).op (x (fibreArrow h) (hmem h hh))
@@ -981,3 +982,4 @@ theorem componentInclusion_comp_totalLocalizationFunctor_eq :
 end ComponentMorphism
 
 end CategoryTheory.SemiRepresentable.Simplicial
+end Stacks

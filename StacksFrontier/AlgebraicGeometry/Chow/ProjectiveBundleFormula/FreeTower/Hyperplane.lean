@@ -66,12 +66,12 @@ theorem generatesStalks_coordGlobalSection :
     AlgebraicGeometry.Proj.iSup_basicOpen_eq_top _ _
       (AlgebraicGeometry.projectiveSpaceOver.irrelevant_coordGrading_le_span_X m)
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp (hint.ge
-    (show x ∈ (⊤ : (projectiveSpaceAtUniverse.{u} m).Opens) from trivial))
+    (show x ∈ (⊤ : (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m).Opens) from trivial))
   exact ⟨i, mem_nonvanishingLocus_coordGlobalSection i hi⟩
 
 /-- **The tuple classifying the hyperplane**: `𝒪(1)` on `ℙᵐ_ℤ` with the sections
 `(0, T₀, …, Tₘ)`. -/
-def hyperplaneTuple : GeneratingTuple (projectiveSpaceAtUniverse.{u} m) (m + 1) where
+def hyperplaneTuple : GeneratingTuple (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m) (m + 1) where
   bundle := twistingSheafAtUniverse.{u} m
   isInvertible := inferInstance
   coord := Fin.cons 0 (coordGlobalSection.{u} m)
@@ -85,7 +85,7 @@ def hyperplaneTuple : GeneratingTuple (projectiveSpaceAtUniverse.{u} m) (m + 1) 
 
 /-- **The coordinate hyperplane** `ℙᵐ_ℤ ⟶ ℙ^{m+1}_ℤ`, `[T₀ : … : Tₘ] ↦ [0 : T₀ : … : Tₘ]`: the
 morphism classified by `hyperplaneTuple m` under [Stacks, Tag 01NE]. -/
-def hyperplane : projectiveSpaceAtUniverse.{u} m ⟶ projectiveSpaceAtUniverse.{u} (m + 1) :=
+def hyperplane : AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (m + 1) :=
   (pointsEquiv _ (m + 1)).symm ⟦hyperplaneTuple m⟧
 
 /-- The tautological tuple of the morphism classifying a tuple is that tuple. -/
@@ -173,7 +173,7 @@ theorem pullbackTuple_consZero (f : Y ⟶ X) (t : GeneratingTuple X n) :
   refine ⟨Iso.refl _, fun i => ?_⟩
   cases i using Fin.cases with
   | zero =>
-    change pullbackGlobalSections f t.bundle 0 = 0
+    change AlgebraicGeometry.pullbackGlobalSections f t.bundle 0 = 0
     exact map_zero _
   | succ k => rfl
 
@@ -187,17 +187,17 @@ theorem isomorphic_tautological_pointsEquiv_symm (t : GeneratingTuple X n) :
   isomorphic_tautological_symm t
 
 /-- Two morphisms to projective space with isomorphic tautological tuples are equal. -/
-theorem eq_of_isomorphic_tautological {g g' : X ⟶ projectiveSpaceAtUniverse.{u} n}
+theorem eq_of_isomorphic_tautological {g g' : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n}
     (h : Isomorphic (tautological g) (tautological g')) : g = g' :=
   pointsOfHom_injective (Quotient.sound h)
 
 /-- The tautological tuple of a composite is the pullback of the tautological tuple. -/
-theorem isomorphic_tautological_comp (f : Y ⟶ X) (g : X ⟶ projectiveSpaceAtUniverse.{u} n) :
+theorem isomorphic_tautological_comp (f : Y ⟶ X) (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) :
     Isomorphic (tautological (f ≫ g)) (pullbackTuple f (tautological g)) :=
   Quotient.exact (pointsOfHom_comp f g)
 
 /-- Equal morphisms have isomorphic tautological tuples. -/
-theorem isomorphic_tautological_of_eq {g g' : X ⟶ projectiveSpaceAtUniverse.{u} n}
+theorem isomorphic_tautological_of_eq {g g' : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n}
     (h : g = g') : Isomorphic (tautological g) (tautological g') := by
   subst h
   exact isomorphic_refl _
@@ -207,7 +207,7 @@ end Tuples
 /-! ### The hyperplane is the zero scheme of `T₀` -/
 
 /-- **The tuple of coordinates of `ℙᵐ_ℤ`**: `𝒪(1)` with `T₀, …, Tₘ`. -/
-def baseTuple : GeneratingTuple (projectiveSpaceAtUniverse.{u} m) m where
+def baseTuple : GeneratingTuple (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m) m where
   bundle := twistingSheafAtUniverse.{u} m
   isInvertible := inferInstance
   coord := coordGlobalSection.{u} m
@@ -220,13 +220,13 @@ theorem hyperplaneTuple_eq : hyperplaneTuple m = consZero (baseTuple m) := rfl
 `AlgebraicGeometry.Scheme.Modules.pullbackId`. -/
 theorem pullbackGlobalSections_id {X : Scheme.{u}} (F : X.Modules) (s : Γ(F, ⊤)) :
     Scheme.Modules.Hom.app ((Scheme.Modules.pullbackId X).hom.app F) ⊤
-      (pullbackGlobalSections (𝟙 X) F s) = s := by
+      (AlgebraicGeometry.pullbackGlobalSections (𝟙 X) F s) = s := by
   have h : Scheme.Modules.Hom.app ((Scheme.Modules.pullbackId X).hom.app F) (𝟙 X ⁻¹ᵁ ⊤)
       (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X)).unit.app F)
         ⊤ s) = s :=
     congrArg (fun (t : F ⟶ (Scheme.Modules.pushforward (𝟙 X)).obj F) =>
       Scheme.Modules.Hom.app t ⊤ s) (AlgebraicGeometry.pullbackId_unit F)
-  have hu : pullbackGlobalSections (𝟙 X) F s = Scheme.Modules.Hom.app
+  have hu : AlgebraicGeometry.pullbackGlobalSections (𝟙 X) F s = Scheme.Modules.Hom.app
       ((Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X)).unit.app F) ⊤ s := by
     have hid : ((Scheme.Modules.pullback (𝟙 X)).obj F).presheaf.map
         (eqToHom (by simp : (⊤ : X.Opens) = 𝟙 X ⁻¹ᵁ ⊤)).op = 𝟙 _ := by
@@ -243,17 +243,17 @@ theorem pullbackGlobalSections_id {X : Scheme.{u}} (F : X.Modules) (s : Γ(F, �
 
 /-- The tautological tuple of the identity of `ℙᵐ_ℤ` is the coordinate tuple. -/
 theorem isomorphic_tautological_id :
-    Isomorphic (tautological (𝟙 (projectiveSpaceAtUniverse.{u} m))) (baseTuple m) :=
+    Isomorphic (tautological (𝟙 (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m))) (baseTuple m) :=
   ⟨(Scheme.Modules.pullbackId _).app _, fun _ => pullbackGlobalSections_id _ _⟩
 
 /-- `𝒪(1)` on `ℙᵐ_ℤ` is invertible, in the spelling the zero scheme is formed in. -/
 instance isInvertible_twistingSheafAtUniverse :
-    AlgebraicGeometry.SheafOfModules.IsInvertible (projectiveSpaceAtUniverse.{u} m).sheaf.obj
-      (projectiveSpaceAtUniverse.{u} m).ringCatSheaf.property (twistingSheafAtUniverse.{u} m) :=
+    AlgebraicGeometry.SheafOfModules.IsInvertible (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m).sheaf.obj
+      (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m).ringCatSheaf.property (twistingSheafAtUniverse.{u} m) :=
   Stacks.TwistInvertibleOverBase.isInvertibleModule_twistingSheafAtUniverse m
 
 /-- **The hyperplane `V(T₀)`**: the zero scheme of the first coordinate of `ℙ^{m+1}_ℤ`. -/
-abbrev hyperplaneIdeal : (projectiveSpaceAtUniverse.{u} (m + 1)).IdealSheafData :=
+abbrev hyperplaneIdeal : (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (m + 1)).IdealSheafData :=
   Stacks.Divisors.zeroScheme _ (twistingSheafAtUniverse.{u} (m + 1))
     (coordGlobalSection.{u} (m + 1) 0)
 
@@ -266,7 +266,7 @@ theorem pullbackCoordSection_hyperplane_zero :
   exact map_zero _
 
 /-- The hyperplane factors through the zero scheme of `T₀`. -/
-def toHyperplaneIdeal : projectiveSpaceAtUniverse.{u} m ⟶ (hyperplaneIdeal m).subscheme :=
+def toHyperplaneIdeal : AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m ⟶ (hyperplaneIdeal m).subscheme :=
   ((Stacks.Divisors.pullbackSection_eq_zero_iff_factorsThrough_zeroScheme _ _ _
     (hyperplane m)).1 (pullbackCoordSection_hyperplane_zero m)).choose
 
@@ -289,7 +289,7 @@ def zeroSchemeTuple : GeneratingTuple (hyperplaneIdeal m).subscheme m :=
   tail (tautological (hyperplaneIdeal m).subschemeι) (pullbackCoordSection_subschemeι_zero m)
 
 /-- **The morphism `V(T₀) ⟶ ℙᵐ_ℤ`** classified by `zeroSchemeTuple m`. -/
-def fromHyperplaneIdeal : (hyperplaneIdeal m).subscheme ⟶ projectiveSpaceAtUniverse.{u} m :=
+def fromHyperplaneIdeal : (hyperplaneIdeal m).subscheme ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m :=
   (pointsEquiv _ m).symm ⟦zeroSchemeTuple m⟧
 
 /-- `ℙᵐ_ℤ ⟶ V(T₀) ⟶ ℙᵐ_ℤ` is the identity, by Tag 01NE. -/
@@ -306,7 +306,7 @@ theorem toHyperplaneIdeal_fromHyperplaneIdeal :
   have h₂ := isomorphic_trans h₁ (isomorphic_tautological_hyperplane m)
   have h₀ : (pullbackTuple (toHyperplaneIdeal m)
       (tautological (hyperplaneIdeal m).subschemeι)).coord 0 = 0 := by
-    change pullbackGlobalSections _ _ (pullbackCoordSection (hyperplaneIdeal m).subschemeι 0) = 0
+    change AlgebraicGeometry.pullbackGlobalSections _ _ (pullbackCoordSection (hyperplaneIdeal m).subschemeι 0) = 0
     rw [pullbackCoordSection_subschemeι_zero]
     exact map_zero _
   exact isomorphic_trans (tail_isomorphic h₂ h₀ rfl) (tail_consZero (baseTuple m))
@@ -327,7 +327,7 @@ theorem fromHyperplaneIdeal_hyperplane :
   exact isomorphic_tautological_pointsEquiv_symm _
 
 /-- **`ℙᵐ_ℤ` is the zero scheme of `T₀` on `ℙ^{m+1}_ℤ`.** -/
-def hyperplaneZeroSchemeIso : (hyperplaneIdeal m).subscheme ≅ projectiveSpaceAtUniverse.{u} m where
+def hyperplaneZeroSchemeIso : (hyperplaneIdeal m).subscheme ≅ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m where
   hom := fromHyperplaneIdeal m
   inv := toHyperplaneIdeal m
   hom_inv_id := by

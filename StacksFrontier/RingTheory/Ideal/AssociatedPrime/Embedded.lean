@@ -420,7 +420,7 @@ is minimal among the associated primes of `M'`, that is, `M'` has no embedded as
 primes; (3) for every `f ∈ R` lying in all embedded associated primes of `M`, the localization
 of `M → M'` at the powers of `f` is bijective, so `M_f ≅ M'_f`. -/
 @[stacks 02M6]
-public theorem exists_isGreatest_isNowhereDense_support :
+public theorem _root_.Stacks.Module.exists_isGreatest_isNowhereDense_support :
     ∃ K : Submodule R M,
       IsGreatest {K : Submodule R M |
           IsNowhereDense (Subtype.val ⁻¹' support R ↥K : Set ↥(support R M))} K ∧
@@ -859,7 +859,7 @@ submonoid `p` and `g : M →ₗ[R] Mₚ` the localization of `M` at `p`. Then th
 Since `(M ⧸ K)ₚ = Mₚ ⧸ Kₚ`, this says that removing the embedded associated primes commutes
 with localization: `(M')ₚ = (Mₚ)'`. -/
 @[stacks 02M7]
-public theorem isGreatest_isNowhereDense_support_localized' (p : Submonoid R)
+public theorem _root_.Stacks.Module.isGreatest_isNowhereDense_support_localized' (p : Submonoid R)
     [IsLocalization p Rₚ] (g : M →ₗ[R] Mₚ) [IsLocalizedModule p g] {K : Submodule R M}
     (hK : IsGreatest {K : Submodule R M |
         IsNowhereDense (Subtype.val ⁻¹' support R ↥K : Set ↥(support R M))} K) :
@@ -903,7 +903,7 @@ element, whereas Stacks 00LA asks that it be *exactly* the annihilator of an ele
 agree over a Noetherian ring, and so do the two notions of embedded associated prime
 (`isEmbeddedAssociatedPrimeStacks_iff_isEmbeddedAssociatedPrime`); over a general ring they
 differ. Stacks 02M5 itself is `IsEmbeddedAssociatedPrimeStacks`. -/
-def IsEmbeddedAssociatedPrime
+def _root_.Stacks.IsEmbeddedAssociatedPrime
     (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M] (𝔭 : Ideal R) : Prop :=
   𝔭 ∈ associatedPrimes R M ∧ ∃ 𝔮 ∈ associatedPrimes R M, 𝔮 < 𝔭
 
@@ -911,16 +911,16 @@ def IsEmbeddedAssociatedPrime
 minimal among the associated primes of `M`: for all `𝔭, 𝔮 ∈ associatedPrimes R M`,
 if `𝔮 ≤ 𝔭` then `𝔮 = 𝔭`. -/
 @[ega "IV 3.2.2" "partial"]
-def HasNoEmbeddedAssociatedPrimes
+def _root_.Stacks.HasNoEmbeddedAssociatedPrimes
     (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M] : Prop :=
   ∀ ⦃𝔭⦄, 𝔭 ∈ associatedPrimes R M → ∀ ⦃𝔮⦄, 𝔮 ∈ associatedPrimes R M → 𝔮 ≤ 𝔭 → 𝔮 = 𝔭
 
 /-- Correctness statement linking the two formulations of Definition 1:
 `M` has no embedded associated primes iff no prime is an embedded associated
 prime of `M`. -/
-theorem hasNoEmbeddedAssociatedPrimes_iff
+theorem _root_.Stacks.hasNoEmbeddedAssociatedPrimes_iff
     (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M] :
-    HasNoEmbeddedAssociatedPrimes R M ↔ ∀ 𝔭, ¬ IsEmbeddedAssociatedPrime R M 𝔭 := by
+    Stacks.HasNoEmbeddedAssociatedPrimes R M ↔ ∀ 𝔭, ¬ Stacks.IsEmbeddedAssociatedPrime R M 𝔭 := by
   refine ⟨fun h 𝔭 ⟨hp, 𝔮, hq, hlt⟩ ↦ hlt.ne (h hp hq hlt.le), fun h 𝔭 hp 𝔮 hq hle ↦ ?_⟩
   by_contra hne
   exact h 𝔭 ⟨hp, 𝔮, hq, lt_of_le_of_ne hle hne⟩
@@ -930,22 +930,22 @@ theorem hasNoEmbeddedAssociatedPrimes_iff
 exactly the annihilator of some element of `M`) which is not minimal among the associated
 primes of `M`. -/
 @[stacks 02M5 "(1) embedded associated primes of a module"]
-def IsEmbeddedAssociatedPrimeStacks
+def _root_.Stacks.IsEmbeddedAssociatedPrimeStacks
     (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M] (𝔭 : Ideal R) : Prop :=
-  𝔭 ∈ assStacks R M ∧ ¬ Minimal (· ∈ assStacks R M) 𝔭
+  𝔭 ∈ Stacks.assStacks R M ∧ ¬ Minimal (· ∈ Stacks.assStacks R M) 𝔭
 
 /-- **Stacks 02M5 (2).** The *embedded primes of a ring* `R` are the embedded associated
 primes of `R` regarded as a module over itself. -/
 @[stacks 02M5 "(2) embedded primes of a ring"]
-def IsEmbeddedPrimeStacks (R : Type*) [CommRing R] (𝔭 : Ideal R) : Prop :=
-  IsEmbeddedAssociatedPrimeStacks R R 𝔭
+def _root_.Stacks.IsEmbeddedPrimeStacks (R : Type*) [CommRing R] (𝔭 : Ideal R) : Prop :=
+  Stacks.IsEmbeddedAssociatedPrimeStacks R R 𝔭
 
 /-- An associated prime is embedded exactly when some associated prime lies strictly
 below it. -/
-theorem isEmbeddedAssociatedPrimeStacks_iff
+theorem _root_.Stacks.isEmbeddedAssociatedPrimeStacks_iff
     (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M] (𝔭 : Ideal R) :
-    IsEmbeddedAssociatedPrimeStacks R M 𝔭 ↔
-      𝔭 ∈ assStacks R M ∧ ∃ 𝔮 ∈ assStacks R M, 𝔮 < 𝔭 := by
+    Stacks.IsEmbeddedAssociatedPrimeStacks R M 𝔭 ↔
+      𝔭 ∈ Stacks.assStacks R M ∧ ∃ 𝔮 ∈ Stacks.assStacks R M, 𝔮 < 𝔭 := by
   refine and_congr_right fun hp => ?_
   simp only [Minimal, hp, true_and, not_forall, exists_prop]
   exact ⟨fun ⟨𝔮, hq, hle, hne⟩ => ⟨𝔮, hq, lt_of_le_not_ge hle hne⟩,
@@ -954,22 +954,22 @@ theorem isEmbeddedAssociatedPrimeStacks_iff
 /-- Over a Noetherian ring the Stacks notion of embedded associated prime agrees with the
 one built on Mathlib's `associatedPrimes`, because the two notions of associated prime
 agree there. -/
-theorem isEmbeddedAssociatedPrimeStacks_iff_isEmbeddedAssociatedPrime
+theorem _root_.Stacks.isEmbeddedAssociatedPrimeStacks_iff_isEmbeddedAssociatedPrime
     (R M : Type*) [CommRing R] [IsNoetherianRing R] [AddCommGroup M] [Module R M]
     (𝔭 : Ideal R) :
-    IsEmbeddedAssociatedPrimeStacks R M 𝔭 ↔ IsEmbeddedAssociatedPrime R M 𝔭 := by
-  have key : assStacks R M = associatedPrimes R M := by
+    Stacks.IsEmbeddedAssociatedPrimeStacks R M 𝔭 ↔ Stacks.IsEmbeddedAssociatedPrime R M 𝔭 := by
+  have key : Stacks.assStacks R M = associatedPrimes R M := by
     ext q
-    change IsAssociatedPrimeStacks R M q ↔ IsAssociatedPrime q M
+    change Stacks.IsAssociatedPrimeStacks R M q ↔ IsAssociatedPrime q M
     rw [isAssociatedPrime_iff]
     refine and_congr_right fun _ => exists_congr fun m => ?_
     rw [Submodule.colon_span, eq_comm]
-  rw [isEmbeddedAssociatedPrimeStacks_iff, key]
+  rw [Stacks.isEmbeddedAssociatedPrimeStacks_iff, key]
   rfl
 
 /-- The colon of `⊥` against the singleton `{f}`, for a tuple `f : ι → M`, is the infimum
 over `i` of the colons of `⊥` against `{f i}`. -/
-theorem bot_colon_singleton_pi_eq_inf {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+theorem _root_.Stacks.bot_colon_singleton_pi_eq_inf {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     {ι : Type*} [Fintype ι] (f : ι → M) :
     (⊥ : Submodule R (ι → M)).colon {f}
       = Finset.univ.inf (fun i => (⊥ : Submodule R M).colon {f i}) := by
@@ -978,12 +978,12 @@ theorem bot_colon_singleton_pi_eq_inf {R M : Type*} [CommRing R] [AddCommGroup M
 
 /-- **Sub-lemma A.** An associated prime of the finite product module `ι → M` is an
 associated prime of `M`. -/
-theorem IsAssociatedPrime.of_pi {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+theorem _root_.Stacks.IsAssociatedPrime.of_pi {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     {ι : Type*} [Finite ι] {p : Ideal R}
     (h : IsAssociatedPrime p (ι → M)) : IsAssociatedPrime p M := by
   let := Fintype.ofFinite ι
   obtain ⟨hp, f, hf⟩ := h
-  rw [bot_colon_singleton_pi_eq_inf] at hf
+  rw [Stacks.bot_colon_singleton_pi_eq_inf] at hf
   obtain ⟨i, _, hi⟩ := hp.inf_le'.mp (hf ▸ Ideal.le_radical)
   refine ⟨hp, f i, le_antisymm ?_ ?_⟩
   · rw [hf]
@@ -996,7 +996,7 @@ theorem IsAssociatedPrime.of_pi {R M : Type*} [CommRing R] [AddCommGroup M] [Mod
 /-- **Sub-lemma B.** If `P` is an associated prime of `R ⧸ I` regarded as a module over
 `R ⧸ I`, then its contraction `comap (algebraMap R (R ⧸ I)) P` is an associated prime of
 `R ⧸ I` regarded as a module over `R`. -/
-theorem IsAssociatedPrime.comap_algebraMap_quotient {R : Type*} [CommRing R] {I : Ideal R}
+theorem _root_.Stacks.IsAssociatedPrime.comap_algebraMap_quotient {R : Type*} [CommRing R] {I : Ideal R}
     {P : Ideal (R ⧸ I)} (h : IsAssociatedPrime P (R ⧸ I)) :
     IsAssociatedPrime (Ideal.comap (algebraMap R (R ⧸ I)) P) (R ⧸ I) := by
   obtain ⟨hPrime, x, hx⟩ := h
@@ -1005,7 +1005,7 @@ theorem IsAssociatedPrime.comap_algebraMap_quotient {R : Type*} [CommRing R] {I 
   congr 1
 
 /-- The kernel of `r ↦ r • s` for a generating family `s` of `M` is the annihilator of `M`. -/
-theorem ker_toSpanSingleton_eq_annihilator {R M : Type*} [CommRing R] [AddCommGroup M]
+theorem _root_.Stacks.ker_toSpanSingleton_eq_annihilator {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] {n : ℕ} {s : Fin n → M} (hs : Submodule.span R (Set.range s) = ⊤) :
     LinearMap.ker (LinearMap.toSpanSingleton R (Fin n → M) s) = Module.annihilator R M := by
   ext r
@@ -1026,15 +1026,15 @@ annihilator of `M`. Then `R ⧸ I`, viewed as a module over itself, has no embed
 associated primes (i.e. the ring `R ⧸ I` has no embedded primes, in the sense of
 `HasNoEmbeddedAssociatedPrimes`). -/
 @[stacks 02M8]
-theorem hasNoEmbeddedAssociatedPrimes_quotient_annihilator
+theorem _root_.Stacks.hasNoEmbeddedAssociatedPrimes_quotient_annihilator
     (R M : Type*) [CommRing R] [IsNoetherianRing R]
     [AddCommGroup M] [Module R M] [Module.Finite R M]
-    (hM : HasNoEmbeddedAssociatedPrimes R M) :
-    HasNoEmbeddedAssociatedPrimes (R ⧸ Module.annihilator R M) (R ⧸ Module.annihilator R M) := by
+    (hM : Stacks.HasNoEmbeddedAssociatedPrimes R M) :
+    Stacks.HasNoEmbeddedAssociatedPrimes (R ⧸ Module.annihilator R M) (R ⧸ Module.annihilator R M) := by
   -- Build an injection `R ⧸ Module.annihilator R M ↪ (Fin n → M)`.
   obtain ⟨n, s, hs⟩ := Module.Finite.exists_fin (R := R) (M := M)
   let g : R →ₗ[R] (Fin n → M) := LinearMap.toSpanSingleton R (Fin n → M) s
-  have hker : LinearMap.ker g = Module.annihilator R M := ker_toSpanSingleton_eq_annihilator hs
+  have hker : LinearMap.ker g = Module.annihilator R M := Stacks.ker_toSpanSingleton_eq_annihilator hs
   -- The induced map on the quotient, and its injectivity.
   have hle : (Module.annihilator R M : Submodule R R) ≤ LinearMap.ker g := hker.ge
   set f : (R ⧸ Module.annihilator R M) →ₗ[R] (Fin n → M) :=
@@ -1043,14 +1043,14 @@ theorem hasNoEmbeddedAssociatedPrimes_quotient_annihilator
     LinearMap.ker_eq_bot.mp (Submodule.ker_liftQ_eq_bot _ g hle hker.le)
   -- From an associated prime of `R ⧸ I` (as `R`-module), get an associated prime of `M`.
   have key : ∀ p : Ideal R, IsAssociatedPrime p (R ⧸ Module.annihilator R M) →
-      IsAssociatedPrime p M := fun _ hp ↦ (hp.map_of_injective f hfinj).of_pi
+      IsAssociatedPrime p M := fun _ hp ↦ (Stacks.IsAssociatedPrime.of_pi (hp.map_of_injective f hfinj))
   -- Now assemble the main argument.
   intro P hP Q hQ hQP
   rw [AssociatedPrimes.mem_iff] at hP hQ
   -- Comap to `R`.
   exact Ideal.comap_injective_of_surjective _ Ideal.Quotient.mk_surjective
-    (hM (AssociatedPrimes.mem_iff.mpr (key _ hP.comap_algebraMap_quotient))
-      (AssociatedPrimes.mem_iff.mpr (key _ hQ.comap_algebraMap_quotient))
+    (hM (AssociatedPrimes.mem_iff.mpr (key _ (Stacks.IsAssociatedPrime.comap_algebraMap_quotient hP)))
+      (AssociatedPrimes.mem_iff.mpr (key _ (Stacks.IsAssociatedPrime.comap_algebraMap_quotient hQ)))
       (Ideal.comap_mono hQP))
 
 end

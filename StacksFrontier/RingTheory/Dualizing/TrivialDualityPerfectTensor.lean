@@ -78,10 +78,11 @@ is the generality of the reduction file.
   tensor--Hom diagonal.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex CochainComplex.DerivedTensor DifferentialGradedModule
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CochainComplex CochainComplex.DerivedTensor DifferentialGradedModule
 
 -- `StacksFrontier/Homology/DerivedCategory/LocallySmall.lean` installs a locally small model of
 -- `D(Mod R)` as a global instance, and the imported statements of this chapter are all read at the
@@ -202,3 +203,4 @@ theorem restrictedComparison_unitComplex
 end Stacks0BZE
 
 end
+end Stacks

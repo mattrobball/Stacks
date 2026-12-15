@@ -33,6 +33,7 @@ whose localizations are flat once it is known for the ring itself.
 * [Stacks Project, Tag 00LI](https://stacks.math.columbia.edu/tag/00LI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open RingTheory.Sequence
@@ -40,6 +41,7 @@ open RingTheory.Sequence
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 /-- An ideal acting on the ring itself is itself. -/
 private lemma ideal_smul_top_self {R : Type u} [CommRing R] (J : Ideal R) :
@@ -73,12 +75,13 @@ public theorem depth_le_depth_of_flat {R : Type u} [CommRing R] (I : Ideal R)
     rw [Ideal.ofList, Ideal.span_le]
     intro x hx
     exact hmem x hx
-  have hreg' : IsRegular M rs := by
-    refine (isRegular_iff M rs).mpr ⟨hwr, fun htop => hM (le_antisymm le_top ?_)⟩
+  have hreg' : RingTheory.Sequence.IsRegular M rs := by
+    refine (RingTheory.Sequence.isRegular_iff M rs).mpr ⟨hwr, fun htop => hM (le_antisymm le_top ?_)⟩
     exact htop.le.trans (Submodule.smul_mono hle le_rfl)
   exact le_biSup (fun rs : List R => ((rs.length : ℕ) : ℕ∞))
-    (show rs ∈ {rs : List R | (∀ r ∈ rs, r ∈ I) ∧ IsRegular M rs} from ⟨hmem, hreg'⟩)
+    (show rs ∈ {rs : List R | (∀ r ∈ rs, r ∈ I) ∧ RingTheory.Sequence.IsRegular M rs} from ⟨hmem, hreg'⟩)
 
 end Module
 
 end
+end Stacks

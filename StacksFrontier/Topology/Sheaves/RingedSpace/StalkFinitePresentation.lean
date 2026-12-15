@@ -30,14 +30,14 @@ This file shows that for every point `x` the stalk `F_x` is a finitely presented
 @[expose] public section
 
 open CategoryTheory Limits Opposite TopologicalSpace SheafOfModules
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
 /-- A module with a finite generating family `g` and a finite family `r` of relations between
 the `g` which generates all relations is finitely presented. -/
 @[ega "0 1.0.5" "partial"]
-theorem Module.finitePresentation_of_gens_rel {A : Type*} [Ring A] {M : Type*}
+theorem _root_.Stacks.Module.finitePresentation_of_gens_rel {A : Type*} [Ring A] {M : Type*}
     [AddCommGroup M] [Module A M] {Gen Rel : Type*} [Fintype Gen] [Fintype Rel]
     (g : Gen → M) (r : Rel → Gen → A)
     (hr : ∀ l, ∑ k, r l k • g k = 0)

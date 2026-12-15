@@ -64,6 +64,7 @@ dependencies.
 * [Stacks Project, Tag 0552](https://stacks.math.columbia.edu/tag/0552)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -71,16 +72,17 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Birationality over a base (an isomorphism of dense open subschemes over the base) of two
 integral schemes locally of finite type over it is equivalent to their generic points having the
 same image in the base together with an isomorphism of their residue fields at those generic
 points over the residue field of that common image. -/
 theorem birationalOver_iff_generic_residueField_iso
-    {S X Y : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
-    [IsIntegral X] [IsIntegral Y]
-    [LocallyOfFiniteType sX] [LocallyOfFiniteType sY] :
-    Scheme.BirationalOver sX sY ↔
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [AlgebraicGeometry.LocallyOfFiniteType sY] :
+    AlgebraicGeometry.Scheme.BirationalOver sX sY ↔
       ∃ (h : sX (genericPoint X) = sY (genericPoint Y))
         (e : X.residueField (genericPoint X) ≅ Y.residueField (genericPoint Y)),
         h ▸ (sX.residueFieldMap (genericPoint X) ≫ e.hom) =
@@ -91,7 +93,7 @@ theorem birationalOver_iff_generic_residueField_iso
     classical
     let C := genericPointContext sX sY
     let i : Fin C.numberOfComponents := ⟨0, by simp [C]⟩
-    have : IsIntegral C.X := inferInstanceAs (IsIntegral X)
+    have : AlgebraicGeometry.IsIntegral C.X := inferInstanceAs (AlgebraicGeometry.IsIntegral X)
     let eStalk := genericStalkResidueFieldIso X ≪≫ e ≪≫ (genericStalkResidueFieldIso Y).symm
     let d : C.GenericPointLocalMap i := by
       simpa [C, i, genericPointContext] using genericPointLocalMapOfResidueFieldIso sX sY h e he
@@ -104,18 +106,18 @@ theorem birationalOver_iff_generic_residueField_iso
         simp only [i, C, genericPointContext] at *
         omega
       exact hj ▸ d
-    have : LocallyOfFiniteType C.toBaseTarget := inferInstanceAs (LocallyOfFiniteType sY)
-    have : IsReduced C.X := inferInstanceAs (IsReduced X)
+    have : AlgebraicGeometry.LocallyOfFiniteType C.toBaseTarget := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType sY)
+    have : AlgebraicGeometry.IsReduced C.X := inferInstanceAs (AlgebraicGeometry.IsReduced X)
     obtain ⟨f, hfdata⟩ :=
       (GenericPointMapContext.bijective_genericPointMapForRationalMaps_of_isReduced C).surjective
         data
-    have : f.val.IsOver sX sY := Scheme.RationalMap.isOver_iff.mpr f.property
+    have : f.val.IsOver sX sY := AlgebraicGeometry.Scheme.RationalMap.isOver_iff.mpr f.property
     obtain ⟨g, hgOver, hg⟩ := f.val.exists_partialMap_over sX sY
     have hOver : g.hom ≫ sY = g.domain.ι ≫ sX := hgOver.over
     let z : g.domain := ⟨genericPoint X, genericPoint_mem_dense_open g.domain g.dense_domain⟩
     have : Nonempty g.domain.toScheme := ⟨z⟩
-    have : IsIntegral g.domain.toScheme := isIntegral_of_isOpenImmersion g.domain.ι
-    have : IsIntegral C.Y := inferInstanceAs (IsIntegral Y)
+    have : AlgebraicGeometry.IsIntegral g.domain.toScheme := AlgebraicGeometry.isIntegral_of_isOpenImmersion g.domain.ι
+    have : AlgebraicGeometry.IsIntegral C.Y := inferInstanceAs (AlgebraicGeometry.IsIntegral Y)
     have hpointMap := C.genericPointMapForRationalMaps.map_point f g hg hOver
       (fun _ => genericPoint_mem_dense_open g.domain g.dense_domain) i
     have hdatai : C.genericPointMapForRationalMaps f i = d := by
@@ -139,7 +141,7 @@ theorem birationalOver_iff_generic_residueField_iso
     have hgStalk : IsIso (g.hom.stalkMap z) :=
       IsIso.of_isIso_comp_right _ (g.domain.stalkIso z).hom
     have hz : z = genericPoint g.domain.toScheme :=
-      Subtype.ext (genericPoint_eq_of_isOpenImmersion g.domain.ι).symm
+      Subtype.ext (AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion g.domain.ι).symm
     have hBirational : IsBirational g.hom := by
       apply isBirational_of_bijOn_of_isIso_stalkMap
       · rwa [genericPoints_eq_singleton, genericPoints_eq_singleton, Set.bijOn_singleton, ← hz]
@@ -154,10 +156,10 @@ theorem birationalOver_iff_generic_residueField_iso
     have : Finite (irreducibleComponents Y) := by
       rw [irreducibleComponents_eq_singleton]
       infer_instance
-    have : LocallyOfFiniteType (g.hom ≫ sY) := by
+    have : AlgebraicGeometry.LocallyOfFiniteType (g.hom ≫ sY) := by
       rw [hOver]
       infer_instance
-    have hgLFT : LocallyOfFiniteType g.hom := locallyOfFiniteType_of_comp g.hom sY
+    have hgLFT : AlgebraicGeometry.LocallyOfFiniteType g.hom := AlgebraicGeometry.locallyOfFiniteType_of_comp g.hom sY
     exact (g.domain.birationalOver_of_dense sX g.dense_domain).symm.trans
       (birationalOver_of_isBirational (g.domain.ι ≫ sX) sY g.hom hBirational hOver
         (Or.inl ⟨hgLFT, inferInstance⟩))
@@ -165,3 +167,4 @@ theorem birationalOver_iff_generic_residueField_iso
 end AlgebraicGeometry
 
 end
+end Stacks

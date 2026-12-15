@@ -62,9 +62,10 @@ module universe, which is the universe of the ring.
 * [Stacks Project, Tag 0A7E](https://stacks.math.columbia.edu/tag/0A7E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated ZeroObject
 
 universe u
 
@@ -120,7 +121,7 @@ along projectivity, and the two endomorphisms it builds with the top truncation 
 invertible. -/
 public theorem exists_iso_residueObject_of_isBrick_of_projective [IsNoetherianRing A]
     (m : Ideal A) [m.IsMaximal] [Module.Projective A m.ResidueField]
-    (W : BoundedCoherentDerivedCategory.{u, u} A) (hW : IsBrick W)
+    (W : BoundedCoherentDerivedCategory.{u, u} A) (hW : CategoryTheory.IsBrick W)
     (hkill : ∀ r ∈ m, r • 𝟙 W = 0) (hW0 : ¬ IsZero W.obj) :
     ∃ b : ℤ, Nonempty (W ≅ residueObject m b) := by
   classical
@@ -278,7 +279,7 @@ public theorem residueObject_image_facts [IsNoetherianRing A]
   · obtain ⟨ℓ, hℓ⟩ := hℓ
     obtain ⟨e, he⟩ := exists_ne_zero_hom_residueObject_shift_one m ℓ hℓ
     have hshift : ∀ n : ℤ, Nonempty (F.obj (X⟦n⟧) ≅ (F.obj X)⟦n⟧) :=
-      Pretriangulated.nonempty_iso_map_shift F (isBrick_residueObject m 0) e he
+      CategoryTheory.Pretriangulated.nonempty_iso_map_shift F (isBrick_residueObject m 0) e he
         (hom_shift_one_residueObject_eq_zero m) (not_isZero_residueObject m 0)
     have hneg : ∀ n : ℤ, n < 0 → ∀ g : (F.obj (finiteModuleObject A κA)).obj ⟶
         (F.obj (finiteModuleObject A κA)).obj⟦n⟧, g = 0 := by
@@ -328,7 +329,7 @@ public theorem residueObject_image_facts [IsNoetherianRing A]
     have hne : ¬ IsZero W.obj := fun hz =>
       not_isZero_residueObject m j (IsZero.of_iso (F.map_isZero (hzero hz)) eW.symm)
     obtain ⟨n, ⟨eWn⟩⟩ := exists_iso_residueObject_of_isBrick_of_projective m W
-      (IsBrick.of_map F ((isBrick_residueObject m j).of_iso eW.symm)) hkill hne
+      (CategoryTheory.IsBrick.of_map F ((isBrick_residueObject m j).of_iso eW.symm)) hkill hne
     exact ⟨n, ⟨F.mapIso eWn.symm ≪≫ eW⟩⟩
 
 /-- **The Hom side of the fibre computation.** For a linear autoequivalence `F` and a maximal
@@ -647,7 +648,7 @@ public theorem isInvertible_obj_ring_of_linear_isEquivalence [IsNoetherianRing A
     [F.IsEquivalence] [F.Linear A] :
     let m := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
     letI := m
-    MonoidalCategory.IsInvertible (F.obj (ringObject A)).obj := by
+    CategoryTheory.MonoidalCategory.IsInvertible (F.obj (ringObject A)).obj := by
   -- Additivity is not an extra hypothesis: `F` is full, so it preserves zero morphisms, and it
   -- preserves binary products, being an equivalence.
   have : F.Additive := F.additive_of_preserves_binary_products
@@ -680,3 +681,4 @@ public theorem isInvertible_obj_ring_of_linear_isEquivalence [IsNoetherianRing A
 end Dualizing
 
 end
+end Stacks

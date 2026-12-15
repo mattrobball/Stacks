@@ -193,7 +193,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 `g` with components `𝟙 X` and `X ⟶ Spec k ⟶ H'` is the inverse of the canonical isomorphism
 `X ×_k Spec k ≅ X` followed by the base-change map along `p`. -/
 private theorem fiber_maps {H : Over (Spec (.of k))} (p : Over.mk (𝟙 (Spec (.of k))) ⟶ H)
-    (g : X ⟶ pullback f H.hom) (hgX : g ≫ pullback.fst f H.hom = 𝟙 X)
+    (g : X ⟶ Limits.pullback f H.hom) (hgX : g ≫ pullback.fst f H.hom = 𝟙 X)
     (hgH : g ≫ pullback.snd f H.hom = f ≫ p.left) :
     g = (asIso (pullback.fst f (𝟙 (Spec (.of k))))).inv ≫
       familyBaseChangeMap (Over.mk f) p := by
@@ -212,7 +212,7 @@ private theorem fiber_maps {H : Over (Spec (.of k))} (p : Over.mk (𝟙 (Spec (.
 /-- **Stacks Project, Tag 0B9J, fact (1).** The universal family on a scheme representing
 `Hilb^{d+1}_{X/k}` is a relative effective Cartier divisor over it; stated for every degree `d`,
 which the proof does not distinguish. -/
-theorem isRelativeEffectiveCartierDivisor_universalFamily [IsCurve k f] [Smooth f] {d : ℕ}
+theorem isRelativeEffectiveCartierDivisor_universalFamily [AlgebraicGeometry.IsCurve k f] [Smooth f] {d : ℕ}
     {H' : Over (Spec (.of k))} (hH' : RepresentsHilbertFunctorOfRank (Over.mk f) H' d) :
     Stacks.Divisors.IsRelativeEffectiveCartierDivisor
       ((Over.pullback H'.hom).obj (Over.mk f)).hom (hH'.family (𝟙 H')).ideal := by
@@ -224,7 +224,7 @@ theorem isRelativeEffectiveCartierDivisor_universalFamily [IsCurve k f] [Smooth 
       ((Over.pullback H'.hom).obj (Over.mk f)).hom) :=
     @Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ _ _ d
       (hH'.family (𝟙 H')).isFiniteLocallyFreeOfRank
-  exact isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree _ _
+  exact AlgebraicGeometry.isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree _ _
 
 /-- **Stacks Project, Tag 0B9J, fact (2).** The universal family `D_univ` on a scheme `H'`
 representing `Hilb^{d+1}_{X/k}` is isomorphic to `H ×_k X`, where `H` represents
@@ -232,7 +232,7 @@ representing `Hilb^{d+1}_{X/k}` is isomorphic to `H ×_k X`, where `H` represent
 of the universal point, pushed along point addition, to `D_univ`. It is a monomorphism, and every
 point of `D_univ` comes from a point of `H ×_k X` by subtracting the graph of the point (Stacks
 Tag 0B9F). -/
-def universalDivisorIso [IsCurve k f] [Smooth f] [IsProper f] {d : ℕ}
+def universalDivisorIso [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] {d : ℕ}
     {H H' : Over (Spec (.of k))} (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d)
     (hH' : RepresentsHilbertFunctorOfRank (Over.mk f) H' (d + 1)) :
     (H ⨯ Over.mk f).left ≅ (hH'.family (𝟙 H')).ideal.subscheme :=
@@ -245,7 +245,7 @@ def universalDivisorIso [IsCurve k f] [Smooth f] [IsProper f] {d : ℕ}
     (ker_subschemeι_le_ker_incidence (isPointAddition_addPoint hH hH')))
 
 /-- The underlying morphism of `Stacks.Hilbert.universalDivisorIso` is the incidence morphism. -/
-theorem universalDivisorIso_hom [IsCurve k f] [Smooth f] [IsProper f] {d : ℕ}
+theorem universalDivisorIso_hom [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] {d : ℕ}
     {H H' : Over (Spec (.of k))} (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d)
     (hH' : RepresentsHilbertFunctorOfRank (Over.mk f) H' (d + 1)) :
     letI : SmoothOfRelativeDimension 1 (Over.mk f).hom := smoothOfRelativeDimension_one_of_isCurve f
@@ -259,7 +259,7 @@ theorem universalDivisorIso_hom [IsCurve k f] [Smooth f] [IsProper f] {d : ℕ}
 
 /-- Under `Stacks.Hilbert.universalDivisorIso`, the inclusion of `D_univ` is the incidence
 morphism of point addition. -/
-private theorem universalDivisorIso_hom_comp_subschemeι [IsCurve k f] [Smooth f] [IsProper f]
+private theorem universalDivisorIso_hom_comp_subschemeι [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
     {d : ℕ} {H H' : Over (Spec (.of k))} (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d)
     (hH' : RepresentsHilbertFunctorOfRank (Over.mk f) H' (d + 1)) :
     letI : SmoothOfRelativeDimension 1 (Over.mk f).hom := smoothOfRelativeDimension_one_of_isCurve f
@@ -272,7 +272,7 @@ private theorem universalDivisorIso_hom_comp_subschemeι [IsCurve k f] [Smooth f
 
 /-- Under `Stacks.Hilbert.universalDivisorIso`, the projection of `D_univ` to `H'` is point
 addition `H ×_k X ⟶ H'`. -/
-theorem universalDivisorIso_hom_comp_snd [IsCurve k f] [Smooth f] [IsProper f] {d : ℕ}
+theorem universalDivisorIso_hom_comp_snd [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] {d : ℕ}
     {H H' : Over (Spec (.of k))} (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d)
     (hH' : RepresentsHilbertFunctorOfRank (Over.mk f) H' (d + 1)) :
     letI : SmoothOfRelativeDimension 1 (Over.mk f).hom := smoothOfRelativeDimension_one_of_isCurve f
@@ -285,7 +285,7 @@ theorem universalDivisorIso_hom_comp_snd [IsCurve k f] [Smooth f] [IsProper f] {
 
 /-- Under `Stacks.Hilbert.universalDivisorIso`, the projection of `D_univ` to `X` is the second
 projection of `H ×_k X`. -/
-theorem universalDivisorIso_hom_comp_fst [IsCurve k f] [Smooth f] [IsProper f] {d : ℕ}
+theorem universalDivisorIso_hom_comp_fst [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] {d : ℕ}
     {H H' : Over (Spec (.of k))} (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d)
     (hH' : RepresentsHilbertFunctorOfRank (Over.mk f) H' (d + 1)) :
     (universalDivisorIso f hH hH').hom ≫ (hH'.family (𝟙 H')).ideal.subschemeι ≫
@@ -299,10 +299,10 @@ a `k`-rational point of `H'`. Identify `X` with the fibre of `X ×_k H'` over `p
 `g : X ⟶ X ×_k H'`, and let `D = g⁻¹ D_univ` be the divisor classified by `p`. Then `D` is an
 effective Cartier divisor of degree `d + 1` on `X`, and the restriction `g^* 𝒪(D_univ)` of the
 invertible sheaf of the universal divisor is `𝒪_X(D)`. -/
-theorem nonempty_pullback_invertibleSheaf_universalFamily_iso [IsCurve k f] [Smooth f]
+theorem nonempty_pullback_invertibleSheaf_universalFamily_iso [AlgebraicGeometry.IsCurve k f] [Smooth f]
     [IsProper f] {d : ℕ} {H' : Over (Spec (.of k))}
     (hH' : RepresentsHilbertFunctorOfRank (Over.mk f) H' (d + 1))
-    (p : Over.mk (𝟙 (Spec (.of k))) ⟶ H') (g : X ⟶ pullback f H'.hom)
+    (p : Over.mk (𝟙 (Spec (.of k))) ⟶ H') (g : X ⟶ Limits.pullback f H'.hom)
     (hgX : g ≫ pullback.fst f H'.hom = 𝟙 X) (hgH : g ≫ pullback.snd f H'.hom = f ≫ p.left) :
     Stacks.Divisors.IsEffectiveCartierDivisor ((hH'.family (𝟙 H')).ideal.comap g) ∧
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank
@@ -335,7 +335,7 @@ theorem nonempty_pullback_invertibleSheaf_universalFamily_iso [IsCurve k f] [Smo
     @Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ _ _ (d + 1) hrank
   have hcart : Stacks.Divisors.IsEffectiveCartierDivisor (I.comap g) := by
     rw [hD']
-    exact (isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree f (J.comap e.inv)).1
+    exact (AlgebraicGeometry.isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree f (J.comap e.inv)).1
   exact ⟨hcart, by rwa [hD'], ⟨@Stacks.Divisors.invertibleSheafPullbackIso _ _ g I
     (isRelativeEffectiveCartierDivisor_universalFamily f hH').1 hcart⟩⟩
 

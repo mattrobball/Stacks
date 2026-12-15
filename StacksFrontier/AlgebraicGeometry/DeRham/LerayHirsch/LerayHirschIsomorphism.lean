@@ -76,13 +76,14 @@ pullback map of de Rham cohomology, through the comparison of realizations.
 * [Stacks Project, Tag 0FM0](https://stacks.math.columbia.edu/tag/0FM0)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedGlobalCupProduct Stacks.Cohomology.GlobalKunneth
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.LerayCupPairing
 open Stacks.Cohomology.HomologyPullback Stacks.Cohomology.ResidueFieldPoint
@@ -399,3 +400,5 @@ theorem isIso_deRhamClassSumMorphism [Smooth f] [IsProper f] {N : ℕ} (n : Fin 
     rfl
 
 end AlgebraicGeometry.DeRhamLerayHirsch
+end
+end Stacks

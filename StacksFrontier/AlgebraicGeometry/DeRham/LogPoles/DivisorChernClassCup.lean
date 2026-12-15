@@ -95,30 +95,30 @@ namespace AlgebraicGeometry.SheafOfModules
 
 variable {X : Scheme.{u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier}
   {φ : A ⟶ X.toRingedSpace.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
-  (D : DeRhamDifferential B) (Y : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor Y]
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+  (D : Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDifferential B) (Y : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor Y]
 
 /-- **`c₁^{dR}(𝒪_X(Y)) = -c₁^{dR}(𝒪_X(-Y))`** for an effective Cartier divisor `Y ⊆ X`: the de
 Rham first Chern class of Tag 0FLE is a homomorphism out of the Picard group, in which the
 classes of `𝒪_X(Y)` and of its ideal sheaf `𝒪_X(-Y)` are inverse to each other. This is the
 first equality of the proof of Tag 0FMX. -/
-theorem deRhamFirstChernClassAbelianOf_invertibleSheaf :
-    deRhamFirstChernClassAbelianOf B D (Stacks.Divisors.invertibleSheaf' Y) inferInstance =
-      -deRhamFirstChernClassAbelianOf B D (Stacks.Divisors.negativeTwist' Y) inferInstance := by
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelianOf_invertibleSheaf :
+    Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelianOf B D (Stacks.Divisors.invertibleSheaf' Y) inferInstance =
+      -Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelianOf B D (Stacks.Divisors.negativeTwist' Y) inferInstance := by
   let _ := Stacks.SheafOfModules.Picard.instAddCommGroupPicardGroup X.toRingedSpace.sheaf.obj
-    (structureSheaf X.toRingedSpace.sheaf).property
-  change deRhamFirstChernClassAbelian B D _ = -deRhamFirstChernClassAbelian B D _
+    (Stacks.structureSheaf X.toRingedSpace.sheaf).property
+  change Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian B D _ = -Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian B D _
   rw [← map_neg,
     eq_neg_of_add_eq_zero_left (Stacks.Divisors.picardClassOf_invertibleSheaf_add_negativeTwist Y)]
 
 /-- **`c₁^{dR}(𝒪_X(Y)) = -c₁^{dR}(𝒪_X(-Y))` in the sheaf-of-modules realization** `H^2_{dR}`, the
 realization in which the cup product of Section 0FM3 and the morphisms of Tag 0FU7 live. -/
-theorem deRhamCohomologyFirstChernClass_invertibleSheaf :
-    deRhamCohomologyFirstChernClass B D (Stacks.Divisors.invertibleSheaf' Y) inferInstance =
-      -deRhamCohomologyFirstChernClass B D (Stacks.Divisors.negativeTwist' Y) inferInstance := by
-  unfold deRhamCohomologyFirstChernClass
-  rw [deRhamFirstChernClassAbelianOf_invertibleSheaf, map_neg]
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyFirstChernClass_invertibleSheaf :
+    Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyFirstChernClass B D (Stacks.Divisors.invertibleSheaf' Y) inferInstance =
+      -Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyFirstChernClass B D (Stacks.Divisors.negativeTwist' Y) inferInstance := by
+  unfold Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyFirstChernClass
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelianOf_invertibleSheaf, map_neg]
 
 end AlgebraicGeometry.SheafOfModules
 
@@ -127,19 +127,19 @@ namespace AlgebraicGeometry.SheafOfModules
 attribute [local instance] HasDerivedCategory.standard
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
-  (D : DeRhamDifferential B)
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+  (D : Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
 
 /-- A class killed on hypercohomology by a morphism `f` of the derived category of sheaves of
 `A`-modules is killed by every composite `f ≫ g`. -/
-theorem derivedSectionsBase_homology_map_comp_apply_eq_zero
-    {Z W V : DerivedCategory (_root_.SheafOfModules.{u} (underlyingRingSheaf A))}
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.derivedSectionsBase_homology_map_comp_apply_eq_zero
+    {Z W V : DerivedCategory (_root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A))}
     (f : Z ⟶ W) (g : W ⟶ V) (m : ℤ)
-    (b : (DerivedCategory.homologyFunctor (ModuleCat.{u} ((underlyingRingSheaf A).obj.obj (op ⊤)))
-      m).obj ((derivedSectionsBase A).obj Z))
-    (h : ((DerivedCategory.homologyFunctor _ m).map ((derivedSectionsBase A).map f)).hom b = 0) :
-    ((DerivedCategory.homologyFunctor _ m).map ((derivedSectionsBase A).map (f ≫ g))).hom b =
+    (b : (DerivedCategory.homologyFunctor (ModuleCat.{u} ((Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A).obj.obj (op ⊤)))
+      m).obj ((Stacks.AlgebraicGeometry.SheafOfModules.derivedSectionsBase A).obj Z))
+    (h : ((DerivedCategory.homologyFunctor _ m).map ((Stacks.AlgebraicGeometry.SheafOfModules.derivedSectionsBase A).map f)).hom b = 0) :
+    ((DerivedCategory.homologyFunctor _ m).map ((Stacks.AlgebraicGeometry.SheafOfModules.derivedSectionsBase A).map (f ≫ g))).hom b =
       0 := by
   rw [Functor.map_comp, Functor.map_comp, ModuleCat.comp_apply, h, map_zero]
 
@@ -150,29 +150,29 @@ complexes of abelian sheaves out of the de Rham complex is killed, in the Čech 
 sheaf-of-modules realization, by any map `r` of complexes of modules whose underlying map is `a`
 up to an identification `e` of the targets. This is the naturality of the comparison of Tag
 01F1. -/
-theorem hypercohomologyMap_deRhamCohomologyAbelianIso_eq_zero
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.hypercohomologyMap_deRhamCohomologyAbelianIso_eq_zero
     {K : CochainComplex.Plus (_root_.SheafOfModules.{u} (ringSheaf A))}
-    (r : deRhamComplexPlus (X := X) B D ⟶ K)
+    (r : Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexPlus (X := X) B D ⟶ K)
     {L : CochainComplex.Plus (AbelianSheaf X.carrier)}
-    (e : L ≅ (_root_.SheafOfModules.toSheaf (underlyingRingSheaf A)).mapCochainComplexPlus.obj K)
-    (a : deRhamAbelianComplexPlus B D ⟶ L)
-    (h : a ≫ e.hom = (deRhamAbelianComplexPlusIso B D).hom ≫
-      (_root_.SheafOfModules.toSheaf (underlyingRingSheaf A)).mapCochainComplexPlus.map r)
-    (m : ℤ) (b : deRhamCohomologyAbelian B D m)
+    (e : L ≅ (_root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)).mapCochainComplexPlus.obj K)
+    (a : Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus B D ⟶ L)
+    (h : a ≫ e.hom = (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso B D).hom ≫
+      (_root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)).mapCochainComplexPlus.map r)
+    (m : ℤ) (b : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelian B D m)
     (hb : ((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} m).map
       ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus.map
         (DerivedCategory.Plus.Q.map a))).hom b = 0) :
     (Stacks.Cech.Hypercohomology.hypercohomologyMap A r m).hom
-        ((deRhamCohomologyAbelianIso B D m).hom.hom b) = 0 := by
-  have hnat := Stacks.Cech.Hypercohomology.realizationIsoOfIso_naturality (baseRingedSpace A)
-    (deRhamAbelianComplexPlusIso B D) e a r h m
+        ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIso B D m).hom.hom b) = 0 := by
+  have hnat := Stacks.Cech.Hypercohomology.realizationIsoOfIso_naturality (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A)
+    (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso B D) e a r h m
   have h1 := ConcreteCategory.congr_hom hnat b
-  have h2 : (Stacks.Cech.Hypercohomology.realizationIsoOfIso (baseRingedSpace A) e m).hom.hom
+  have h2 : (Stacks.Cech.Hypercohomology.realizationIsoOfIso (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A) e m).hom.hom
       (((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} m).map
         ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Q.map a))).hom b) =
       (Stacks.Cech.Hypercohomology.hypercohomologyMap A r m).hom
-        ((deRhamCohomologyAbelianIso B D m).hom.hom b) := h1
+        ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIso B D m).hom.hom b) := h1
   rw [hb] at h2
   exact h2.symm.trans (AddMonoidHom.map_zero _)
 
@@ -183,40 +183,40 @@ The class is carried from one realization to the other by
 `AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology`, the comparison of
 Tag 01F1 followed by the identification of the Čech model of hypercohomology with derived global
 sections. -/
-theorem derivedSectionsBase_map_realization_eq_zero
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.derivedSectionsBase_map_realization_eq_zero
     {K : CochainComplex.Plus (_root_.SheafOfModules.{u} (ringSheaf A))}
-    (r : deRhamComplexPlus (X := X) B D ⟶ K)
+    (r : Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexPlus (X := X) B D ⟶ K)
     {L : CochainComplex.Plus (AbelianSheaf X.carrier)}
-    (e : L ≅ (_root_.SheafOfModules.toSheaf (underlyingRingSheaf A)).mapCochainComplexPlus.obj K)
-    (a : deRhamAbelianComplexPlus B D ⟶ L)
-    (h : a ≫ e.hom = (deRhamAbelianComplexPlusIso B D).hom ≫
-      (_root_.SheafOfModules.toSheaf (underlyingRingSheaf A)).mapCochainComplexPlus.map r)
-    (m : ℤ) (b : deRhamCohomologyAbelian B D m)
+    (e : L ≅ (_root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)).mapCochainComplexPlus.obj K)
+    (a : Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus B D ⟶ L)
+    (h : a ≫ e.hom = (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso B D).hom ≫
+      (_root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)).mapCochainComplexPlus.map r)
+    (m : ℤ) (b : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelian B D m)
     (hb : ((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} m).map
       ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus.map
         (DerivedCategory.Plus.Q.map a))).hom b = 0) :
-    ((DerivedCategory.homologyFunctor _ m).map ((derivedSectionsBase A).map
-      (DerivedCategory.Q.map (show deRhamComplexInt B D ⟶ K.obj from r.hom)))).hom
-        ((deRhamCohomologyAbelianIsoDeRhamCohomology B D m).hom.hom b) = 0 := by
-  have h0 := hypercohomologyMap_deRhamCohomologyAbelianIso_eq_zero B D r e a h m b hb
+    ((DerivedCategory.homologyFunctor _ m).map ((Stacks.AlgebraicGeometry.SheafOfModules.derivedSectionsBase A).map
+      (DerivedCategory.Q.map (show Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexInt B D ⟶ K.obj from r.hom)))).hom
+        ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology B D m).hom.hom b) = 0 := by
+  have h0 := Stacks.AlgebraicGeometry.SheafOfModules.hypercohomologyMap_deRhamCohomologyAbelianIso_eq_zero B D r e a h m b hb
   have hnat := (Stacks.Cohomology.DerivedSectionsModels.derivedSectionsFunctorIso
-    (baseRingedSpace A) ⊤).hom.naturality r
+    (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A) ⊤).hom.naturality r
   have h3 := congrArg (fun g => (DerivedCategory.homologyFunctor _ m).map g) hnat
   simp only [Functor.map_comp] at h3
   have h4 := LinearMap.congr_fun (congrArg ModuleCat.Hom.hom h3)
-    ((deRhamCohomologyAbelianIso B D m).hom.hom b)
+    ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIso B D m).hom.hom b)
   have h5 : ((DerivedCategory.homologyFunctor _ m).map
-      ((Stacks.Cech.Linear.derivedSectionsFunctor (baseRingedSpace A).carrier
-        (structureSheafRing (baseRingedSpace A)) ⊤).map r)).hom
-        ((deRhamCohomologyAbelianIso B D m).hom.hom b) = 0 := h0
+      ((Stacks.Cech.Linear.derivedSectionsFunctor (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A).carrier
+        (Stacks.structureSheafRing (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A)) ⊤).map r)).hom
+        ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIso B D m).hom.hom b) = 0 := h0
   refine h4.symm.trans ?_
   change ((DerivedCategory.homologyFunctor _ m).map
     ((Stacks.Cohomology.DerivedSectionsModels.derivedSectionsFunctorIso
-      (baseRingedSpace A) ⊤).hom.app K)).hom
+      (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A) ⊤).hom.app K)).hom
       (((DerivedCategory.homologyFunctor _ m).map
-        ((Stacks.Cech.Linear.derivedSectionsFunctor (baseRingedSpace A).carrier
-          (structureSheafRing (baseRingedSpace A)) ⊤).map r)).hom
-        ((deRhamCohomologyAbelianIso B D m).hom.hom b)) = 0
+        ((Stacks.Cech.Linear.derivedSectionsFunctor (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A).carrier
+          (Stacks.structureSheafRing (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A)) ⊤).map r)).hom
+        ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIso B D m).hom.hom b)) = 0
   rw [h5]
   exact map_zero _
 

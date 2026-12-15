@@ -290,7 +290,7 @@ def truncGECompHomologyIso (i : ℤ) :
         DerivedCategory.homologyFunctor A i ⋙ w :=
   haveI : ∀ Y, IsIso ((Functor.whiskerRight (DerivedCategory.TStructure.t.truncGEπ i)
       (DerivedCategory.homologyFunctor A i ⋙ w)).app Y) := fun Y ↦
-    haveI := DerivedCategory.isIso_homologyMap_truncGEπ_app i i le_rfl Y
+    haveI := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app i i le_rfl Y
     Functor.map_isIso w _
   haveI : IsIso (Functor.whiskerRight (DerivedCategory.TStructure.t.truncGEπ i)
       (DerivedCategory.homologyFunctor A i ⋙ w)) := NatIso.isIso_of_isIso_app _

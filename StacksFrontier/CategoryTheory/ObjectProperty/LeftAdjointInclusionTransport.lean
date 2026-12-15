@@ -23,9 +23,11 @@ sites, for instance across the comparison `ε : X_étale ⟶ X_Zar` of Stacks 07
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {D : Type*} [Category* D] {D' : Type*} [Category* D']
 
@@ -59,3 +61,4 @@ theorem isEquivalence_lift_of_isEquivalence (P : ObjectProperty D) (P' : ObjectP
   exact { }
 
 end CategoryTheory.ObjectProperty
+end Stacks

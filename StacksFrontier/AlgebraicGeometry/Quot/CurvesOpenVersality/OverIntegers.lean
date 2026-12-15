@@ -48,11 +48,12 @@ families. The part ends with the relocalized Yoneda charts and the schemes over 
 viewed as algebraic spaces, used for the comparison over a Noetherian base.
 -/
 
+namespace Stacks
 @[expose] public section
 
 attribute [local implicit_reducible] AlgebraicGeometry.curvesProjectionOver
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
 
@@ -194,7 +195,7 @@ private theorem isVersalAt_curve_of_properFlatCurve
   simpa using hb
 
 private theorem properFlatCurves_openVersality
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) [IsNoetherian S]
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) [AlgebraicGeometry.IsNoetherian S]
     (hS : B.Contains S)
     (hPF : OpenVersalityOf
       (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion)) :
@@ -542,13 +543,13 @@ private theorem sigma_yoneda_ext
     {a b : Σ ψ : W ⟶ V, Over.mk ψ ⟶ T} (h : a.2.left = b.2.left) : a = b := by
   rcases a with ⟨ψ, a⟩
   rcases b with ⟨φ, b⟩
-  have hh := OverShriek.sigmaMk_eq (yoneda.obj T) (𝟙 T) a b h
+  have hh := CategoryTheory.OverShriek.sigmaMk_eq (yoneda.obj T) (𝟙 T) a b h
   change (⟨ψ, a ≫ 𝟙 T⟩ : Σ ψ : W ⟶ V, Over.mk ψ ⟶ T) = ⟨φ, b ≫ 𝟙 T⟩ at hh
   simpa only [Category.comp_id] using hh
 
 private noncomputable def relocalizedYonedaRepresentableBy
     {C : Type*} [Category.{u} C] {U V : C} (c : V ⟶ U) (T : Over V) :
-    ((OverShriek.relocalizePresheafFunctor c).obj (yoneda.obj T)).RepresentableBy
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor c).obj (yoneda.obj T)).RepresentableBy
       ((Over.map c).obj T) := by
   refine ⟨?_, ?_⟩
   · intro W
@@ -574,19 +575,19 @@ private noncomputable def relocalizedYonedaRepresentableBy
 private noncomputable def relocalizedYonedaIso
     {C : Type*} [Category.{u} C] {U V : C} (c : V ⟶ U) (T : Over V) :
     yoneda.obj ((Over.map c).obj T) ≅
-      (OverShriek.relocalizePresheafFunctor c).obj (yoneda.obj T) :=
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor c).obj (yoneda.obj T) :=
   Functor.representableByEquiv (relocalizedYonedaRepresentableBy c T)
 
 private noncomputable abbrev relocalizedChartBase
     {C : Type*} [Category.{u} C] {U V : C} (g : V ⟶ U)
     {F : (Over V)ᵒᵖ ⥤ Type u} {T : Over U}
-    (f : yoneda.obj T ⟶ (OverShriek.relocalizePresheafFunctor g).obj F) : Over V :=
+    (f : yoneda.obj T ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) : Over V :=
   Over.mk (yonedaEquiv f).val.1
 
 private noncomputable def relocalizedChartIso
     {C : Type*} [Category.{u} C] {U V : C} (g : V ⟶ U)
     {F : (Over V)ᵒᵖ ⥤ Type u} {T : Over U}
-    (f : yoneda.obj T ⟶ (OverShriek.relocalizePresheafFunctor g).obj F) :
+    (f : yoneda.obj T ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) :
     (Over.map g).obj (relocalizedChartBase g f) ≅ T :=
   Over.isoMk (Iso.refl _) (by
     change 𝟙 T.left ≫ T.hom = (yonedaEquiv f).val.1 ≫ g
@@ -596,19 +597,19 @@ private noncomputable def relocalizedChartIso
 private noncomputable def relocalizedChartMap
     {C : Type*} [Category.{u} C] {U V : C} (g : V ⟶ U)
     {F : (Over V)ᵒᵖ ⥤ Type u} {T : Over U}
-    (f : yoneda.obj T ⟶ (OverShriek.relocalizePresheafFunctor g).obj F) :
+    (f : yoneda.obj T ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) :
     yoneda.obj (relocalizedChartBase g f) ⟶ F :=
   yonedaEquiv.symm (yonedaEquiv f).val.2
 
 private theorem relocalizedChartMap_fac
     {C : Type*} [Category.{u} C] {U V : C} (g : V ⟶ U)
     {F : (Over V)ᵒᵖ ⥤ Type u} {T : Over U}
-    (f : yoneda.obj T ⟶ (OverShriek.relocalizePresheafFunctor g).obj F) :
+    (f : yoneda.obj T ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) :
     yoneda.map (relocalizedChartIso g f).inv ≫
       (relocalizedYonedaIso g (relocalizedChartBase g f)).hom ≫
-        (OverShriek.relocalizePresheafFunctor g).map (relocalizedChartMap g f) = f := by
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map (relocalizedChartMap g f) = f := by
   apply yonedaEquiv.injective
-  change ((OverShriek.relocalizePresheafFunctor g).map
+  change ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map
     (relocalizedChartMap g f)).app (Opposite.op T)
       ((relocalizedYonedaIso g (relocalizedChartBase g f)).hom.app (Opposite.op T)
         (𝟙 T ≫ (relocalizedChartIso g f).inv)) = yonedaEquiv f
@@ -618,14 +619,14 @@ private theorem relocalizedChartMap_fac
       Over.mk ((𝟙 T.left) ≫ (yonedaEquiv f).val.1) ⟶
         relocalizedChartBase g f).op (yonedaEquiv f).val.2⟩ :
       Σ a, F.obj (Opposite.op (Over.mk a))) = (yonedaEquiv f).val
-  exact OverShriek.sigmaMk_eq_self F (yonedaEquiv f).val.2 _ rfl
+  exact CategoryTheory.OverShriek.sigmaMk_eq_self F (yonedaEquiv f).val.2 _ rfl
 
 private theorem relocalizedYonedaIso_naturality
     {C : Type*} [Category.{u} C] {U V : C} (c : V ⟶ U)
     {T T' : Over V} (f : T ⟶ T') :
     yoneda.map ((Over.map c).map f) ≫ (relocalizedYonedaIso c T').hom =
       (relocalizedYonedaIso c T).hom ≫
-        (OverShriek.relocalizePresheafFunctor c).map (yoneda.map f) := by
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor c).map (yoneda.map f) := by
   ext W a
   apply Subtype.ext
   apply sigma_yoneda_ext
@@ -722,3 +723,4 @@ end CurvesVersality
 end AlgebraicGeometry
 
 end
+end Stacks

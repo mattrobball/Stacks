@@ -80,7 +80,7 @@ namespace SmoothFactorization
 /-- The morphism `i' : X' ⟶ P ×_Y Y'` induced by `g' ∘ i` and `f'`, for a factorization
 `f = h ∘ i` and a commutative square `g' ≫ f = f' ≫ g`. -/
 noncomputable def baseChangeImm (F : SmoothFactorization f) (w : g' ≫ f = f' ≫ g) :
-    X' ⟶ pullback F.proj g :=
+    X' ⟶ Limits.pullback F.proj g :=
   pullback.lift (g' ≫ F.imm) f' (by rw [Category.assoc, F.imm_proj, w])
 
 /-- The composite of `i' : X' ⟶ P ×_Y Y'` with the first projection is `g' ≫ i`. -/
@@ -118,7 +118,7 @@ second projection and `i'` induced by `g' ∘ i` and `f'`. -/
 @[sga "6 VIII 1.6" "Proof construction"]
 noncomputable def baseChange (F : SmoothFactorization f) (hsq : IsPullback g' f' f g) :
     SmoothFactorization f' where
-  ambient := pullback F.proj g
+  ambient := Limits.pullback F.proj g
   imm := F.baseChangeImm hsq.w
   proj := pullback.snd F.proj g
   isImmersion := F.isImmersion_baseChangeImm hsq
@@ -128,7 +128,7 @@ noncomputable def baseChange (F : SmoothFactorization f) (hsq : IsPullback g' f'
 /-- The ambient scheme of the base-changed factorization is `P ×_Y Y'`. -/
 @[simp]
 theorem baseChange_ambient (F : SmoothFactorization f) (hsq : IsPullback g' f' f g) :
-    (F.baseChange hsq).ambient = pullback F.proj g :=
+    (F.baseChange hsq).ambient = Limits.pullback F.proj g :=
   rfl
 
 /-- The immersion of the base-changed factorization is `i' : X' ⟶ P ×_Y Y'`. -/
@@ -148,7 +148,7 @@ theorem baseChange_proj (F : SmoothFactorization f) (hsq : IsPullback g' f' f g)
 factorization is Koszul-regular: it is the immersion of a factorization of `f'` through a smooth
 scheme, so Stacks 069G applies. -/
 theorem isKoszulRegularImmersion_baseChange (F : SmoothFactorization f)
-    (hsq : IsPullback g' f' f g) (hf' : IsLocalCompleteIntersectionMorphism f') :
+    (hsq : IsPullback g' f' f g) (hf' : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f') :
     @IsKoszulRegularImmersion _ _ (F.baseChangeImm hsq.w) (F.isImmersion_baseChangeImm hsq) :=
   (F.baseChange hsq).isKoszulRegularImmersion_of_lci hf'
 

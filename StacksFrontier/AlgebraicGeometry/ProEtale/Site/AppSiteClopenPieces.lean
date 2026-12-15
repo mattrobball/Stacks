@@ -40,15 +40,17 @@ sections of Stacks 098X — is again an object of `S_app`.
 * [Stacks Project, Tag 098X](https://stacks.math.columbia.edu/tag/098X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite ProetaleWContractible
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite ProetaleWContractible
 
 universe u w
 
 namespace AlgebraicGeometry.Scheme.ProEt
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.ProEt
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Clopen refinements at an affine weakly contractible object.** Every covering sieve of an
 affine weakly contractible object `W` of the small pro-étale site of `S` contains the members of
@@ -59,40 +61,40 @@ disjoint clopen images covering `W.left`, viewed as objects of the small pro-ét
 This is the refinement property of Tag 098H, as in
 `AlgebraicGeometry.Scheme.ProEt.exists_disjointUnionRefinement_of_isWeaklyContractible`, but
 remembering the clopen decomposition itself rather than only the coproduct it forms. -/
-theorem exists_clopenDecomposition_of_isWeaklyContractible (W : S.ProEt) [IsAffine W.left]
-    (hW : (ProEt.topology S).IsWeaklyContractible W) (R : Sieve W)
-    (hR : R ∈ ProEt.topology S W) :
-    ∃ (n : ℕ) (U : Fin n → Scheme.{u}) (f : (i : Fin n) → U i ⟶ W.left)
-      (_ : IsClopenDecompositionCover U f) (hf : ∀ i, WeaklyEtale (f i ≫ W.hom)),
+theorem exists_clopenDecomposition_of_isWeaklyContractible (W : S.ProEt) [AlgebraicGeometry.IsAffine W.left]
+    (hW : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AlgebraicGeometry.Scheme.ProEt.topology S) W)) (R : Sieve W)
+    (hR : R ∈ AlgebraicGeometry.Scheme.ProEt.topology S W) :
+    ∃ (n : ℕ) (U : Fin n → AlgebraicGeometry.Scheme.{u}) (f : (i : Fin n) → U i ⟶ W.left)
+      (_ : IsClopenDecompositionCover U f) (hf : ∀ i, AlgebraicGeometry.WeaklyEtale (f i ≫ W.hom)),
       ∀ i, R.arrows (clopenDecompositionHom W f hf i) := by
   classical
-  set G := ProEt.forget S ⋙ Over.forget S with hG
-  have hpush : R.functorPushforward G ∈ Scheme.proetaleTopology.{u} W.left :=
-    (CoverPreserving.of_isContinuous G (ProEt.topology S) Scheme.proetaleTopology).cover_preserve
+  set G := AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S with hG
+  have hpush : R.functorPushforward G ∈ AlgebraicGeometry.Scheme.proetaleTopology.{u} W.left :=
+    (CoverPreserving.of_isContinuous G (AlgebraicGeometry.Scheme.ProEt.topology S) AlgebraicGeometry.Scheme.proetaleTopology).cover_preserve
       hR
   let e : specOf Γ(W.left, ⊤) ≅ W.left := W.left.isoSpec.symm
   obtain ⟨n, U, f, hdec, href⟩ :=
     everyProetaleCoverHasZariskiRefinement_of_wContractible Γ(W.left, ⊤)
       (isWContractible_globalSections_of_isWeaklyContractible W hW)
       ((R.functorPushforward G).pullback e.hom)
-      (Scheme.proetaleTopology.pullback_stable e.hom hpush)
+      (AlgebraicGeometry.Scheme.proetaleTopology.pullback_stable e.hom hpush)
   have hdec' : IsClopenDecompositionCover U (fun i ↦ f i ≫ e.hom) :=
     IsClopenDecompositionCover.comp_iso e U f hdec
-  have hf : ∀ i, WeaklyEtale ((f i ≫ e.hom) ≫ W.hom) := by
+  have hf : ∀ i, AlgebraicGeometry.WeaklyEtale ((f i ≫ e.hom) ≫ W.hom) := by
     intro i
-    have _ : IsOpenImmersion (f i ≫ e.hom) := hdec'.openImmersion i
+    have _ : AlgebraicGeometry.IsOpenImmersion (f i ≫ e.hom) := hdec'.openImmersion i
     infer_instance
   refine ⟨n, U, _, hdec', hf, fun i ↦ ?_⟩
   obtain ⟨Z, b, lift, hb, hfac⟩ := Presieve.getFunctorPushforwardStructure (href i)
-  have hfac' : f i ≫ e.hom = lift ≫ ((ProEt.forget S).map b).left := hfac
+  have hfac' : f i ≫ e.hom = lift ≫ ((AlgebraicGeometry.Scheme.ProEt.forget S).map b).left := hfac
   have hlift : lift ≫ Z.hom = (clopenDecompositionObj W (fun i ↦ f i ≫ e.hom) hf i).hom :=
-    (congrArg (fun q ↦ lift ≫ q) ((ProEt.forget S).map b).w.symm).trans
+    (congrArg (fun q ↦ lift ≫ q) ((AlgebraicGeometry.Scheme.ProEt.forget S).map b).w.symm).trans
       ((Category.assoc lift _ W.hom).symm.trans
         (congrArg (fun q ↦ q ≫ W.hom) hfac'.symm))
   let a : clopenDecompositionObj W (fun i ↦ f i ≫ e.hom) hf i ⟶ Z :=
     MorphismProperty.Over.homMk lift hlift
   have hab : a ≫ b = clopenDecompositionHom W (fun i ↦ f i ≫ e.hom) hf i := by
-    refine (ProEt.forgetFullyFaithful S).map_injective ?_
+    refine (AlgebraicGeometry.Scheme.ProEt.forgetFullyFaithful S).map_injective ?_
     ext
     exact hfac'.symm
   exact hab ▸ R.downward_closed hb a
@@ -100,13 +102,14 @@ theorem exists_clopenDecomposition_of_isWeaklyContractible (W : S.ProEt) [IsAffi
 end AlgebraicGeometry.Scheme.ProEt
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The topology on the site `S_app` of affine objects with ind-étale ring of global sections
 induced from the small pro-étale site of `S`; for `S` affine, restriction of sheaves along the
 inclusion is an equivalence of topoi for it (Stacks 098X). -/
-abbrev AppSmallProetale.inducedTopology (S : Scheme.{u}) :
+abbrev AppSmallProetale.inducedTopology (S : AlgebraicGeometry.Scheme.{u}) :
     GrothendieckTopology (AppSmallProetale S) :=
-  (AppSmallProetale.inclusion S).inducedTopology (Scheme.ProEt.topology S)
+  (AppSmallProetale.inclusion S).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology S)
 
 /-! ### Sheaves send clopen decompositions to products -/
 
@@ -147,8 +150,8 @@ underlying morphisms of schemes form a clopen decomposition cover of `W`. Then t
 The family generates a covering sieve, being a Zariski covering. A family of sections over the
 `V k` is automatically compatible: two distinct members of the family meet only in the empty
 scheme, over which `F` has a single section, and each member is a monomorphism. -/
-theorem bijective_sections_of_isClopenDecompositionCover {S : Scheme.{u}}
-    (F : S.ProEtᵒᵖ ⥤ Type w) (hF : Presheaf.IsSheaf (Scheme.ProEt.topology S) F)
+theorem bijective_sections_of_isClopenDecompositionCover {S : AlgebraicGeometry.Scheme.{u}}
+    (F : S.ProEtᵒᵖ ⥤ Type w) (hF : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.ProEt.topology S) F)
     {W : S.ProEt} {n : ℕ} {V : Fin n → S.ProEt} (g : (k : Fin n) → V k ⟶ W)
     (hdec : IsClopenDecompositionCover (fun k ↦ (V k).left) (fun k ↦ (g k).left)) :
     Function.Bijective (fun (x : F.obj (op W)) (k : Fin n) ↦ F.map (g k).op x) := by
@@ -157,21 +160,21 @@ theorem bijective_sections_of_isClopenDecompositionCover {S : Scheme.{u}}
     intro x
     have hx : x ∈ ⋃ k, Set.range (g k).left.base := by rw [hdec.cover]; trivial
     exact Set.mem_iUnion.mp hx
-  have hcov : Sieve.ofArrows V g ∈ Scheme.ProEt.topology S W :=
+  have hcov : Sieve.ofArrows V g ∈ AlgebraicGeometry.Scheme.ProEt.topology S W :=
     sieve_ofArrows_mem_proetaleTopology_of_isOpenImmersion V g hdec.openImmersion hsurj
   have hmono (k : Fin n) : Mono (g k) := by
     have _ := hdec.openImmersion k
-    have : Mono ((Scheme.ProEt.forget S ⋙ Over.forget S).map (g k)) :=
+    have : Mono ((AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S).map (g k)) :=
       inferInstanceAs (Mono (g k).left)
-    exact (Scheme.ProEt.forget S ⋙ Over.forget S).mono_of_mono_map this
+    exact (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S).mono_of_mono_map this
   refine bijective_sections_of_sieve_mem_of_bot_mem _ F hF g hcov fun i j hij T a b hab ↦ ?_
   have hT : IsEmpty T.left := by
     refine ⟨fun t ↦ ?_⟩
     have h1 : (g i).left.base (a.left.base t) = (g j).left.base (b.left.base t) := by
-      rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact congrArg (fun q : T ⟶ W ↦ q.left.base t) hab
     exact Set.disjoint_iff.mp (hdec.disjoint i j hij) ⟨⟨_, rfl⟩, ⟨_, h1.symm⟩⟩
-  exact Scheme.ProEt.bot_mem_topology T
+  exact AlgebraicGeometry.Scheme.ProEt.bot_mem_topology T
 
 /-! ### Members of clopen decompositions of objects of `S_app` -/
 
@@ -180,32 +183,32 @@ the small pro-étale site of `S` which is affine with ind-étale ring of global 
 `f : U ⟶ W.left` be an open immersion with closed image. Then `U` is affine, being a closed
 subscheme of `W.left`, and its ring of global sections is ind-étale over that of `S`, being étale
 over that of `W.left`. -/
-theorem isAppSmall_of_isOpenImmersion_of_isClosed {S : Scheme.{u}} {W : S.ProEt}
-    (hW : IsAppSmall S W) {U : Scheme.{u}} (f : U ⟶ W.left) [IsOpenImmersion f]
-    (hf : IsClosed (Set.range f.base)) [WeaklyEtale (f ≫ W.hom)] :
-    IsAppSmall S (Scheme.ProEt.mk (f ≫ W.hom)) := by
-  have _ : IsAffine W.left := hW.1
-  have _ : IsClosedImmersion f := IsClosedImmersion.of_isPreimmersion f hf
-  have _ : IsAffine U := isAffine_of_isAffineHom f
-  refine ⟨‹IsAffine U›, ?_⟩
+theorem isAppSmall_of_isOpenImmersion_of_isClosed {S : AlgebraicGeometry.Scheme.{u}} {W : S.ProEt}
+    (hW : IsAppSmall S W) {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ W.left) [AlgebraicGeometry.IsOpenImmersion f]
+    (hf : IsClosed (Set.range f.base)) [AlgebraicGeometry.WeaklyEtale (f ≫ W.hom)] :
+    IsAppSmall S (AlgebraicGeometry.Scheme.ProEt.mk (f ≫ W.hom)) := by
+  have _ : AlgebraicGeometry.IsAffine W.left := hW.1
+  have _ : AlgebraicGeometry.IsClosedImmersion f := AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion f hf
+  have _ : AlgebraicGeometry.IsAffine U := AlgebraicGeometry.isAffine_of_isAffineHom f
+  refine ⟨‹AlgebraicGeometry.IsAffine U›, ?_⟩
   let _ : Algebra Γ(S, ⊤) Γ(W.left, ⊤) := W.hom.appTop.hom.toAlgebra
   let _ : Algebra Γ(W.left, ⊤) Γ(U, ⊤) := f.appTop.hom.toAlgebra
   let _ : Algebra Γ(S, ⊤) Γ(U, ⊤) := (f ≫ W.hom).appTop.hom.toAlgebra
   have _ : IsScalarTower Γ(S, ⊤) Γ(W.left, ⊤) Γ(U, ⊤) := by
     refine IsScalarTower.of_algebraMap_eq fun a ↦ ?_
     change (f ≫ W.hom).appTop.hom a = f.appTop.hom (W.hom.appTop.hom a)
-    rw [Scheme.Hom.comp_appTop]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
   have hét : Algebra.Etale Γ(W.left, ⊤) Γ(U, ⊤) :=
-    (HasRingHomProperty.appTop @Etale f inferInstance : f.appTop.hom.Etale).toAlgebra
+    (AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.Etale f inferInstance : f.appTop.hom.Etale).toAlgebra
   exact StacksDraft.indEtale_comp (A := Γ(S, ⊤)) (B := Γ(W.left, ⊤)) (C := Γ(U, ⊤)) hW.2
     (indEtale_of_etale hét)
 
 /-- **A sheaf on `S_app` sends a clopen decomposition to a product.** The same statement as
 `bijective_sections_of_isClopenDecompositionCover`, for a sheaf of sets on `S_app` with the
 topology induced from the small pro-étale site. -/
-theorem AppSmallProetale.bijective_sections_of_isClopenDecompositionCover {S : Scheme.{u}}
-    [IsAffine S] (F : (AppSmallProetale S)ᵒᵖ ⥤ Type w)
+theorem AppSmallProetale.bijective_sections_of_isClopenDecompositionCover {S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine S] (F : (AppSmallProetale S)ᵒᵖ ⥤ Type w)
     (hF : Presheaf.IsSheaf (AppSmallProetale.inducedTopology S) F)
     {W : AppSmallProetale S} {n : ℕ} {V : Fin n → AppSmallProetale S} (g : (k : Fin n) → V k ⟶ W)
     (hdec : IsClopenDecompositionCover (fun k ↦ (V k).obj.left) (fun k ↦ (g k).hom.left)) :
@@ -217,34 +220,35 @@ theorem AppSmallProetale.bijective_sections_of_isClopenDecompositionCover {S : S
     have hx : x ∈ ⋃ k, Set.range (g k).hom.left.base := by rw [hdec.cover]; trivial
     exact Set.mem_iUnion.mp hx
   have hcov₀ : Sieve.ofArrows (fun k ↦ ι.obj (V k)) (fun k ↦ ι.map (g k)) ∈
-      Scheme.ProEt.topology S (ι.obj W) :=
+      AlgebraicGeometry.Scheme.ProEt.topology S (ι.obj W) :=
     sieve_ofArrows_mem_proetaleTopology_of_isOpenImmersion _ _ hdec.openImmersion hsurj
   have hcov : Sieve.ofArrows V g ∈ AppSmallProetale.inducedTopology S W := by
     refine (ι.functorPushforward_mem_iff (AppSmallProetale.inducedTopology S)
-      (Scheme.ProEt.topology S)).mp ((Scheme.ProEt.topology S).superset_covering ?_ hcov₀)
+      (AlgebraicGeometry.Scheme.ProEt.topology S)).mp ((AlgebraicGeometry.Scheme.ProEt.topology S).superset_covering ?_ hcov₀)
     rintro T f hf
     obtain ⟨k, a, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hf
     exact ⟨V k, g k, a, Sieve.ofArrows_mk _ _ k, rfl⟩
   have hmono (k : Fin n) : Mono (g k) := by
     have _ := hdec.openImmersion k
-    have : Mono ((ι ⋙ Scheme.ProEt.forget S ⋙ Over.forget S).map (g k)) :=
+    have : Mono ((ι ⋙ AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S).map (g k)) :=
       inferInstanceAs (Mono (g k).hom.left)
-    exact (ι ⋙ Scheme.ProEt.forget S ⋙ Over.forget S).mono_of_mono_map this
+    exact (ι ⋙ AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S).mono_of_mono_map this
   refine bijective_sections_of_sieve_mem_of_bot_mem _ F hF g hcov fun i j hij T a b hab ↦ ?_
   have hT : IsEmpty T.obj.left := by
     refine ⟨fun t ↦ ?_⟩
     have h1 : (g i).hom.left.base (a.hom.left.base t) =
         (g j).hom.left.base (b.hom.left.base t) := by
-      rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact congrArg (fun q : T ⟶ W ↦ q.hom.left.base t) hab
     exact Set.disjoint_iff.mp (hdec.disjoint i j hij) ⟨⟨_, rfl⟩, ⟨_, h1.symm⟩⟩
   refine (ι.functorPushforward_mem_iff (AppSmallProetale.inducedTopology S)
-    (Scheme.ProEt.topology S)).mp ?_
+    (AlgebraicGeometry.Scheme.ProEt.topology S)).mp ?_
   rw [Sieve.functorPushforward_bot]
   have : IsEmpty (ι.obj T).left := hT
-  exact Scheme.ProEt.bot_mem_topology (ι.obj T)
+  exact AlgebraicGeometry.Scheme.ProEt.bot_mem_topology (ι.obj T)
 
 end AlgebraicGeometry.ProEtale
 
 end
 
+end Stacks

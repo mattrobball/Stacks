@@ -38,14 +38,14 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable (B : BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : B.obj hX ⟶ B.obj hS) (σ : S ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 S)
-  (hOiso : ∀ U : BigFppfOver B S hS, IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
+  (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B S hS, IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
 
 include σ hσ hOiso in
 /-- **The values of the Picard functor are `u`-small**: they are quotients of the Picard groups
 of the base changes (Tag 0B9N), which have a model in `Type u`. -/
-theorem small_picardFunctor_obj (T : BigFppfOver B S hS) :
+theorem small_picardFunctor_obj (T : AlgebraicGeometry.BigFppfOver B S hS) :
     Small.{u} ((picardFunctor B hX hS f).obj (op T)) :=
   have : Small.{u} (picardAt B hX hS f T) :=
     Small.mk' (Stacks.GluePicard.picardModelEquiv (baseChange B hX hS f T).toRingedSpace)
@@ -55,12 +55,12 @@ end Stacks.PicardFunctor
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
-  (hOiso : ∀ U : BigFppfOver B (Spec (.of k)) hk,
+  (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
     IsIso (baseChangeProj B hX hk f U).toLRSHom.toHom.c)
-  [IsProper (B.inclusion.map f)] [X.IsSeparated] [IsNoetherian X]
+  [IsProper (B.inclusion.map f)] [X.IsSeparated] [AlgebraicGeometry.IsNoetherian X]
   (hdim : topologicalKrullDim X ≤ 1)
 
 include hdim in
@@ -70,42 +70,42 @@ functor is, around each point of its base, translated into the normalized subfun
 `k`-rational point of the Picard functor, then the Picard functor is representable, as soon as
 the `k`-rational points and `W` are bounded by one cardinal below the cutoff of the site. -/
 theorem isRepresentable_picardFunctor_of_normalized
-    (W : BigFppfOver B (Spec (.of k)) hk)
+    (W : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (e : (normalizedSubfunctor B hX hk f σ hσ hOiso).toFunctor.RepresentableBy W)
-    (htrans : ∀ (T : BigFppfOver B (Spec (.of k)) hk)
-      (ξ : (picardFunctor B hX hk f).obj (op T)) (t : (BigFppfOver.toScheme B _ hk).obj T),
+    (htrans : ∀ (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
+      (ξ : (picardFunctor B hX hk f).obj (op T)) (t : (AlgebraicGeometry.BigFppfOver.toScheme B _ hk).obj T),
       ∃ g, t ∈ normalizedLocus B hX hk f σ hσ hOiso hdim T
         ((translate B hX hk f g).hom.app (op T) ξ))
     (c : Cardinal.{u}) (hc : c < B.cutoff)
     (hpts : #((picardFunctor B hX hk f).obj (op (baseObj B hk))) ≤ Cardinal.lift.{u + 1} c)
-    (hW : ((BigFppfOver.toScheme B _ hk).obj W).size ≤ c) :
+    (hW : (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme B _ hk).obj W)) ≤ c) :
     (picardFunctor B hX hk f).IsRepresentable := by
   have : FunctorToTypes.Small.{u} (picardFunctor B hX hk f) := fun T =>
     small_picardFunctor_obj B hX hk f σ hσ hOiso T.unop
   let P := picardFunctor B hX hk f
-  let G' : Sheaf (BigFppfOver.topology B (Spec (.of k)) hk) (Type u) :=
+  let G' : Sheaf (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hk) (Type u) :=
     ⟨FunctorToTypes.shrink.{u} P, (isSheaf_iff_isSheaf_of_type _ _).2
-      (FunctorToTypes.isSheaf_shrink P
+      (CategoryTheory.FunctorToTypes.isSheaf_shrink P
         ((isSheaf_iff_isSheaf_of_type _ _).1 (isSheaf_picardFunctor B hX hk f)))⟩
   let ι := Shrink.{u} (P.obj (op (baseObj B hk)))
   let g (i : ι) : P.obj (op (baseObj B hk)) := (equivShrink _).symm i
   let F (i : ι) : Subfunctor G'.obj :=
-    FunctorToTypes.shrinkSubfunctor.{u} P (translateSubfunctor B hX hk f σ hσ hOiso (g i))
+    CategoryTheory.FunctorToTypes.shrinkSubfunctor.{u} P (translateSubfunctor B hX hk f σ hσ hOiso (g i))
   let R (i : ι) : (F i).toFunctor.RepresentableBy W :=
-    FunctorToTypes.shrinkSubfunctorRepresentableBy P _
-      (Subfunctor.preimageIsoRepresentableBy _ (translate B hX hk f (g i)) e)
-  let Wo (i : ι) (T : BigFppfOver B (Spec (.of k)) hk) (ξ : G'.obj.obj (op T)) :
+    CategoryTheory.FunctorToTypes.shrinkSubfunctorRepresentableBy P _
+      (CategoryTheory.Subfunctor.preimageIsoRepresentableBy _ (translate B hX hk f (g i)) e)
+  let Wo (i : ι) (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) (ξ : G'.obj.obj (op T)) :
       T.left.obj.Opens :=
     normalizedLocus B hX hk f σ hσ hOiso hdim T
       ((translate B hX hk f (g i)).hom.app (op T) ((equivShrink _).symm ξ))
-  have hWo : ∀ (i : ι) (T T' : BigFppfOver B (Spec (.of k)) hk) (ξ : G'.obj.obj (op T))
+  have hWo : ∀ (i : ι) (T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) (ξ : G'.obj.obj (op T))
       (h : T' ⟶ T), G'.obj.map h.op ξ ∈ (F i).obj (op T') ↔
-        ∀ t, (BigFppfOver.toScheme B _ hk).map h t ∈ Wo i T ξ := by
+        ∀ t, (AlgebraicGeometry.BigFppfOver.toScheme B _ hk).map h t ∈ Wo i T ξ := by
     intro i T T' ξ h
-    rw [FunctorToTypes.mem_shrinkSubfunctor_iff, FunctorToTypes.shrink_map_apply,
+    rw [CategoryTheory.FunctorToTypes.mem_shrinkSubfunctor_iff, CategoryTheory.FunctorToTypes.shrink_map_apply,
       Equiv.symm_apply_apply]
     exact map_mem_translateSubfunctor_iff B hX hk f σ hσ hOiso hdim (g i) h _
-  have hcov : ∀ (T : BigFppfOver B (Spec (.of k)) hk) (ξ : G'.obj.obj (op T))
+  have hcov : ∀ (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) (ξ : G'.obj.obj (op T))
       (t : T.left.obj), ∃ i, t ∈ Wo i T ξ := by
     intro T ξ t
     obtain ⟨g₀, hg₀⟩ := htrans T ((equivShrink _).symm ξ) t
@@ -120,9 +120,9 @@ theorem isRepresentable_picardFunctor_of_normalized
     have h := Cardinal.lift_mk_eq'.2 ⟨(equivShrink (P.obj (op (baseObj B hk)))).symm⟩
     exact h.trans (Cardinal.lift_id'.{u, u + 1} _)
   have hrep : G'.obj.IsRepresentable :=
-    Space.isRepresentable_of_openSubfunctors G' F (fun _ => W) R Wo hWo hcov c hc hι
+    AlgebraicGeometry.Space.isRepresentable_of_openSubfunctors G' F (fun _ => W) R Wo hWo hcov c hc hι
       (fun _ => hW)
   obtain ⟨Y, ⟨eY⟩⟩ := hrep.has_representation
-  exact (FunctorToTypes.representableByOfShrink P eY).isRepresentable
+  exact (CategoryTheory.FunctorToTypes.representableByOfShrink P eY).isRepresentable
 
 end Stacks.PicardFunctor

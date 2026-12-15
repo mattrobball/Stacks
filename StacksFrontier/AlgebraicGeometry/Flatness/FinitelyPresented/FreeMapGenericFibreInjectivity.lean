@@ -60,15 +60,17 @@ rewriting under the `Ideal.IsPrime` instance arguments of `Ideal.primeCompl` and
 * [Stacks Project, Tag 05MS](https://stacks.math.columbia.edu/tag/05MS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CommRingCat
+open _root_.AlgebraicGeometry _root_.CommRingCat
 open Stacks.UniversalInjectivity.LocalizationCriteria
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u w
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Stacks Project, Tag 05IA, the implication (1) ⟹ (4).** If `N_𝔮` is flat over `R` and
 `alpha` is injective over the residue field of the generic point of the fibre through `𝔮`, then
@@ -79,7 +81,7 @@ This is `Module.universallyInjective_localizedMap_of_flat_localizedModule` follo
 public theorem injective_localizedMap_under_of_flat_localizedModule
     (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
     (q : Ideal S) [q.IsPrime]
     (N : Type w) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
     [Module.Finite S N] (n : ℕ) (alpha : (Fin n → S) →ₗ[S] N)
@@ -106,7 +108,7 @@ contained in no maximal ideal of `R` and hence contains `1`. -/
 public theorem injective_of_forall_flat_localizedModule_genericFibre
     (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
     (N : Type w) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
     [Module.Finite S N] (n : ℕ) (alpha : (Fin n → S) →ₗ[S] N)
     (halpha : ∀ (r : Ideal R) (_ : r.IsPrime),
@@ -151,7 +153,7 @@ the assumed surjectivity. -/
 public theorem bijective_of_forall_flat_localizedModule_genericFibre
     (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
     (N : Type w) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
     [Module.Finite S N] (n : ℕ) (alpha : (Fin n → S) →ₗ[S] N)
     (halpha : ∀ (r : Ideal R) (_ : r.IsPrime),
@@ -167,3 +169,4 @@ public theorem bijective_of_forall_flat_localizedModule_genericFibre
 end Module
 
 end
+end Stacks

@@ -28,6 +28,7 @@ decomposition of `J` into its connected components is `CategoryTheory.decomposed
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory
@@ -83,3 +84,4 @@ theorem isFiltered_component_of_cocone_and_coequaliser
   exact ⟨⟩
 
 end CategoryTheory
+end Stacks

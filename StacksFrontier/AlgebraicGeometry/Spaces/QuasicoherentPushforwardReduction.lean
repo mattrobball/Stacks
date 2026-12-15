@@ -111,15 +111,17 @@ quasi-coherence of the restriction `F|_U`.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -173,7 +175,7 @@ theorem isQuasiSeparated_chartBaseChangeProjection (f : X ⟶ Y) (V : SmallEtale
 The presheaf it represents is an affine algebraic space, and an affine algebraic space is
 quasi-compact in the sense of Stacks 03E3. -/
 theorem isQuasiCompactSpace_chart (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V))) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V))) :
     IsQuasiCompactSpace B S hS (yoneda.obj ((SmallEtale.toOver B S hS Y.obj).obj V)) :=
   IsAffineSpace.isQuasiCompactSpace ⟨_, hV, ⟨Iso.refl _⟩⟩
 
@@ -184,7 +186,7 @@ This is quasi-compactness of `f` in the sense of Stacks 03HE applied to the quas
 algebraic space represented by the scheme underlying `V`, together with invariance of
 quasi-compactness of an algebraic space under isomorphism. -/
 theorem isQuasiCompactSpace_chartBaseChange (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
     (hfqc : IsQuasiCompact B S hS f.hom) :
     IsQuasiCompactSpace B S hS
       ((SpacesEtale.toSpaces B S hS X).obj (chartBaseChange B S hS f V)).obj :=
@@ -201,14 +203,14 @@ This is the chart that the second step of the proof of Stacks 03M9 feeds to the 
 of Stacks 03M8. -/
 theorem exists_affine_etale_surjective_chart_chartBaseChange (f : X ⟶ Y)
     (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
     (hfqc : IsQuasiCompact B S hS f.hom) :
     ∃ (W : BigFppfOver B S hS)
       (p : yoneda.obj W ⟶
         ((SpacesEtale.toSpaces B S hS X).obj (chartBaseChange B S hS f V)).obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
         (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf p ∧
         IsEtale B S hS p :=
   (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS _
@@ -228,12 +230,12 @@ and the restriction of `f_*F` to such a chart is identified with `f'_*(F|_U)` by
 invariant under isomorphism.  No hypothesis on `f` and no quasi-coherence of `F` is used. -/
 theorem isQuasicoherentOnSite_modulePushforward_iff_forall_affine (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) :
-    ((modulePushforward B S hS f).obj F).IsQuasicoherentOnSite ↔
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj F)) ↔
       ∀ V : SmallEtale B S hS Y.obj,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS Y.obj).obj V)) →
-        ((chartLocalizedModulePushforward B S hS f V).obj
-          ((moduleChartBaseChangeRestriction B S hS f V).obj F)).IsQuasicoherentOnSite := by
+        (SheafOfModules.IsQuasicoherentOnSite ((chartLocalizedModulePushforward B S hS f V).obj
+          ((moduleChartBaseChangeRestriction B S hS f V).obj F))) := by
   rw [isQuasicoherentOnSite_iff_forall_affine_over]
   refine ⟨fun h V hV ↦ ?_, fun h V hV ↦ ?_⟩
   · exact SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -256,14 +258,14 @@ notes, which also record why `haffine` cannot be stated with `f'_*` taken to be
 `AlgebraicGeometry.Space.chartBaseChangeProjection`. -/
 theorem pushforward_isQuasicoherentOnSite_of_forall_affine (f : X ⟶ Y)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (haffine : ∀ V : SmallEtale B S hS Y.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)) →
       IsQuasiCompact B S hS (chartBaseChangeProjection B S hS f V).hom →
       IsQuasiSeparated B S hS (chartBaseChangeProjection B S hS f V).hom →
-      ((chartLocalizedModulePushforward B S hS f V).obj
-        ((moduleChartBaseChangeRestriction B S hS f V).obj F)).IsQuasicoherentOnSite) :
-    ((modulePushforward B S hS f).obj F).IsQuasicoherentOnSite :=
+      (SheafOfModules.IsQuasicoherentOnSite ((chartLocalizedModulePushforward B S hS f V).obj
+        ((moduleChartBaseChangeRestriction B S hS f V).obj F)))) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj F)) :=
   (isQuasicoherentOnSite_modulePushforward_iff_forall_affine B S hS f F).2 fun V hV ↦
     haffine V hV (isQuasiCompact_chartBaseChangeProjection B S hS f V hfqc)
       (isQuasiSeparated_chartBaseChangeProjection B S hS f V hfqs)
@@ -271,3 +273,4 @@ theorem pushforward_isQuasicoherentOnSite_of_forall_affine (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

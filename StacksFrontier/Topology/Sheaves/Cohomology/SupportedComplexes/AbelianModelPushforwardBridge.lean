@@ -93,8 +93,8 @@ confined to one `have` with its type written out, as the implementation notes of
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -275,14 +275,14 @@ private theorem postCompSplit :
           (abelianClosedPushforward Z) (derivedAbelianSupportedSectionsOnClosed X Z hZ)
           (derivedAbelianSupportedSectionsOnClosedUnit X Z hZ))
         enoughKInjectives n).hom.app G =
-      ((abelianClosedPushforward Z).mapDerivedCategoryHomologyIso (n : ℤ)).hom.app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (abelianClosedPushforward Z) (n : ℤ))).hom.app
           ((derivedAbelianSupportedSectionsOnClosed X Z hZ).obj
             ((DerivedCategory.singleFunctor
               (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}) 0).obj G)) ≫
         (abelianClosedPushforward Z).map
             ((abelianLocalCohomologySheafOfComplexFunctorIso X Z hZ n).hom.app G) ≫
-          ((abelianSupportedSectionsOnClosed X Z hZ).rightDerivedCompIso
-            (abelianClosedPushforward Z) n).inv.app G := by
+          ((CategoryTheory.Functor.rightDerivedCompIso (abelianSupportedSectionsOnClosed X Z hZ)
+            (abelianClosedPushforward Z) n)).inv.app G := by
   let :=
     Stacks.Cohomology.AbelianSupportedCounit.abelianClosedPushforward_preservesFiniteLimits
       X Z hZ
@@ -311,7 +311,7 @@ private theorem modelSplit :
       Stacks.Cohomology.AbelianSupportedCounit.abelianClosedPushforward_preservesFiniteColimits
         X Z hZ
     (abelianModelComponent X Z hZ n G).hom =
-      ((abelianClosedPushforward Z).mapDerivedCategoryHomologyIso (n : ℤ)).hom.app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (abelianClosedPushforward Z) (n : ℤ))).hom.app
           ((derivedAbelianSupportedSectionsOnClosed X Z hZ).obj
             ((DerivedCategory.singleFunctor
               (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}) 0).obj G)) ≫
@@ -323,10 +323,10 @@ private theorem modelSplit :
   let :=
     Stacks.Cohomology.AbelianSupportedCounit.abelianClosedPushforward_preservesFiniteColimits
       X Z hZ
-  have hiso : (abelianClosedPushforward Z).mapDerivedCategoryHomologyIso (n : ℤ) =
-      (abelianClosedPushforward Z).mapDerivedCategoryHomologyFunctorIso (n : ℤ) :=
-    Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso _ _
-  have hpush : ((abelianClosedPushforward Z).mapDerivedCategoryHomologyIso (n : ℤ)).hom.app
+  have hiso : (CategoryTheory.Functor.mapDerivedCategoryHomologyIso (abelianClosedPushforward Z) (n : ℤ)) =
+      (CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (abelianClosedPushforward Z) (n : ℤ)) :=
+    CategoryTheory.Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso _ _
+  have hpush : ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (abelianClosedPushforward Z) (n : ℤ))).hom.app
         ((derivedAbelianSupportedSectionsOnClosed X Z hZ).obj
           ((DerivedCategory.singleFunctor
             (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}) 0).obj G)) =
@@ -346,8 +346,8 @@ two spellings, is the identification of the two models of `i_*ℋ ⁿ_Z`.**  Thi
 private theorem targetSplit :
     letI := abelianClosedPushforward_preservesHomology Z hZ
     (abelianLocalCohomologySheafPushforwardIso Z hZ n).hom.app G =
-      ((abelianSupportedSectionsOnClosed X Z hZ).rightDerivedCompIso
-          (abelianClosedPushforward Z) n).inv.app G ≫
+      ((CategoryTheory.Functor.rightDerivedCompIso (abelianSupportedSectionsOnClosed X Z hZ)
+          (abelianClosedPushforward Z) n)).inv.app G ≫
         (NatTrans.rightDerived
           (abelianSupportedSectionsRealizedCompPushforwardIso Z hZ).hom n).app G := by
   let := abelianClosedPushforward_preservesHomology Z hZ

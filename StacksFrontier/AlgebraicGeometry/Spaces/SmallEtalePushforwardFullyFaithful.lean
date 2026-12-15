@@ -137,19 +137,21 @@ coefficient universe `v` of the sheaves is free throughout, as in the source.
 * [Stacks Project, Tag 057R](https://stacks.math.columbia.edu/tag/057R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Full faithfulness from cover density of chart base change -/
 
 section Restriction
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Full faithfulness of restriction along chart base change**, for sheaves with values in an
@@ -202,7 +204,7 @@ section Complement
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The open subspace that Stacks 03BZ attaches to an open set of points of an algebraic space
@@ -226,7 +228,7 @@ theorem openSubspacesOrderIso_symm_val_eq_openSubspaceOfPoints
 
 end Complement
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS} (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom)
 
@@ -411,7 +413,7 @@ theorem smallEtalePushforward_isRightAdjoint_abelian :
       (SmallEtale.topology B S hS Z.obj)).IsRightAdjoint) := by
   let _ := (smallBaseChange_isMorphismOfSites B S hS i hi.1).toIsContinuous
   have : HasSheafify (SmallEtale.topology B S hS Z.obj) AddCommGrpCat.{max (u + 1) v} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) v, u, u + 1}
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) v, u, u + 1}
       (SmallEtale.topology B S hS Z.obj)
   exact ⟨inferInstance⟩
 
@@ -493,3 +495,4 @@ theorem smallEtalePushforward_essImage_iff_abelian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

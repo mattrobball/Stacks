@@ -75,9 +75,10 @@ is carried across.
 * [Stacks Project, Tag 03CD](https://stacks.math.columbia.edu/tag/03CD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.PresheafOfCategories
 
@@ -249,3 +250,4 @@ end Monoidal
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

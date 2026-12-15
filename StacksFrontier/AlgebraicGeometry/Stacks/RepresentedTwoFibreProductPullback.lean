@@ -51,23 +51,25 @@ corresponding component of the pair the class names.
 * [Stacks Project, Tag 04SW](https://stacks.math.columbia.edu/tag/04SW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   (F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eF : StacksRepresentableCFG.EquivalenceOver
-    𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+    𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver
-    𝒴.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+    𝒴.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
   (eH : StacksRepresentableCFG.EquivalenceOver
-    𝒵.val.p (presheafOfCategories (H ⋙ typeToCat)).p)
+    𝒵.val.p (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
   (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵)
 
 section Representing
@@ -76,7 +78,7 @@ variable [(twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g).IsFibered]
   (T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eT : StacksRepresentableCFG.EquivalenceOver
     (twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g)
-    (presheafOfCategories (T ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
 
 /-- **The representing square of a 2-fibre product is cartesian.** For the canonical 2-fibre
 product square of a cospan of categories fibred in groupoids over the big fppf site of `S`, all
@@ -89,27 +91,27 @@ transported to the pullback the functor category provides. -/
 theorem isPullback_representingMap_twoFibreProductSquare :
     IsPullback
       (representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒳 T F eT eF
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst)
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒳 T F eT eF
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst)
       (representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒴 T G eT eG
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd)
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒴 T G eT eG
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd)
       (representingMap B S hS 𝒳 𝒵 F H eF eH f)
       (representingMap B S hS 𝒴 𝒵 G H eG eH g) := by
   set mF := representingMap B S hS 𝒳 𝒵 F H eF eH f with hmF
   set mG := representingMap B S hS 𝒴 𝒵 G H eG eH g with hmG
   set ι := fibreProductIsoRepresenting B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g T eT with hι
   set pF := representingMap B S hS
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒳 T F eT eF
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst with hpF
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒳 T F eT eF
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst with hpF
   set pG := representingMap B S hS
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒴 T G eT eG
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd with hpG
-  have hfst : ι.hom ≫ pF = Presheaf.fibreProductFst mF mG :=
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒴 T G eT eG
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd with hpG
+  have hfst : ι.hom ≫ pF = CategoryTheory.Presheaf.fibreProductFst mF mG :=
     fibreProductIsoRepresenting_hom_comp_representingMap_fst B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g T eT
-  have hsnd : ι.hom ≫ pG = Presheaf.fibreProductSnd mF mG :=
+  have hsnd : ι.hom ≫ pG = CategoryTheory.Presheaf.fibreProductSnd mF mG :=
     fibreProductIsoRepresenting_hom_comp_representingMap_snd B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g T eT
-  exact (Presheaf.isPullback_fibreProduct mF mG).of_iso ι (Iso.refl _) (Iso.refl _) (Iso.refl _)
+  exact (CategoryTheory.Presheaf.isPullback_fibreProduct mF mG).of_iso ι (Iso.refl _) (Iso.refl _) (Iso.refl _)
     (by simpa using hfst.symm) (by simpa using hsnd.symm) (by simp) (by simp)
 
 end Representing
@@ -117,3 +119,4 @@ end Representing
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

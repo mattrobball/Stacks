@@ -134,15 +134,15 @@ of Definition 09Q3.
 An affine open neighbourhood presents the stalk as the localization of a finite type
 `k`-algebra at a prime, where Stacks 09Q6 (1) applies; both predicates transport along the
 comparison isomorphism with `Localization.AtPrime`. -/
-theorem isCompleteIntersection_stalk_iff_isCompleteIntersectionRing
+theorem _root_.Stacks.AlgebraicGeometry.isCompleteIntersection_stalk_iff_isCompleteIntersectionRing
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
     (x : X) :
     letI : Algebra k (X.presheaf.stalk x) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.presheaf.germ ⊤ x (by simp)).hom.toAlgebra
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    (IsCompleteIntersection k (X.presheaf.stalk x) ↔
-      LocalCompleteIntersection.IsCompleteIntersectionRing (X.presheaf.stalk x)) := by
+    (Stacks.IsCompleteIntersection k (X.presheaf.stalk x) ↔
+      Stacks.LocalCompleteIntersection.IsCompleteIntersectionRing (X.presheaf.stalk x)) := by
   let _ : Algebra k (X.presheaf.stalk x) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.presheaf.germ ⊤ x (by simp)).hom.toAlgebra
@@ -200,18 +200,18 @@ theorem isCompleteIntersection_stalk_iff_isCompleteIntersectionRing
   -- Both predicates transport along the comparison with `Localization.AtPrime q`.
   let eStalk : X.presheaf.stalk x ≃ₐ[Γ(X, U.val)] Localization.AtPrime q :=
     IsLocalization.algEquiv q.primeCompl (X.presheaf.stalk x) (Localization.AtPrime q)
-  have hCI : IsCompleteIntersection k (X.presheaf.stalk x) ↔
-      IsCompleteIntersection k (Localization.AtPrime q) :=
-    ((IsCompleteIntersection.localization_atPrime_tfae.{u, u, u, u} k Γ(X, U.val) q
+  have hCI : Stacks.IsCompleteIntersection k (X.presheaf.stalk x) ↔
+      Stacks.IsCompleteIntersection k (Localization.AtPrime q) :=
+    ((Stacks.IsCompleteIntersection.localization_atPrime_tfae.{u, u, u, u} k Γ(X, U.val) q
         (X.presheaf.stalk x)).out 1 2).trans
-      ((IsCompleteIntersection.localization_atPrime_tfae.{u, u, u, u} k Γ(X, U.val) q
+      ((Stacks.IsCompleteIntersection.localization_atPrime_tfae.{u, u, u, u} k Γ(X, U.val) q
         (Localization.AtPrime q)).out 1 2).symm
-  have hCIR : LocalCompleteIntersection.IsCompleteIntersectionRing (X.presheaf.stalk x) ↔
-      LocalCompleteIntersection.IsCompleteIntersectionRing (Localization.AtPrime q) :=
-    ⟨LocalCompleteIntersection.isCompleteIntersectionRing_of_ringEquiv eStalk.toRingEquiv,
-      LocalCompleteIntersection.isCompleteIntersectionRing_of_ringEquiv eStalk.toRingEquiv.symm⟩
+  have hCIR : Stacks.LocalCompleteIntersection.IsCompleteIntersectionRing (X.presheaf.stalk x) ↔
+      Stacks.LocalCompleteIntersection.IsCompleteIntersectionRing (Localization.AtPrime q) :=
+    ⟨Stacks.LocalCompleteIntersection.isCompleteIntersectionRing_of_ringEquiv eStalk.toRingEquiv,
+      Stacks.LocalCompleteIntersection.isCompleteIntersectionRing_of_ringEquiv eStalk.toRingEquiv.symm⟩
   rw [hCI, hCIR]
-  exact LocalCompleteIntersection.isCompleteIntersection_atPrime_iff_isCompleteIntersectionRing
+  exact Stacks.LocalCompleteIntersection.isCompleteIntersection_atPrime_iff_isCompleteIntersectionRing
     k Γ(X, U.val) q
 
 end AlgebraicGeometry

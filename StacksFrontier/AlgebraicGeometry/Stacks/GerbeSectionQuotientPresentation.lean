@@ -120,16 +120,18 @@ The group law of **Stacks 04YP**, `AlgebraicGeometry.Stack.isomSpaceOverGrpObj`,
 * [Stacks Project, Tag 06PP](https://stacks.math.columbia.edu/tag/06PP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **A section of a gerbe is locally essentially surjective on fibres.** Let `π : 𝒳 ⟶ 𝒴` make
 `𝒳` a gerbe over `𝒴` and let `x : 𝒴 ⟶ 𝒳` be a section of `π`. Then every object of a fibre of
@@ -141,9 +143,9 @@ hypothesis Stacks 046N consumes on the way to the equivalence of part (1). -/
 theorem locallyEssSurjOnFibers_of_section_of_isGerbeOver
     (π : 𝒳 ⟶ 𝒴) (x : 𝒴 ⟶ 𝒳) (hx : x ≫ π ≅ 𝟙 𝒴)
     (hπ : CategoryTheory.IsGerbeOver (BigFppfOver.topology B S hS) 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor π)) :
-    Functor.LocallyEssSurjOnFibers 𝒳.isFiberedInGroupoids.isFibered
-      (CatFiberedInGroupoids.homFunctor_comp_p x) (BigFppfOver.topology B S hS) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor π)) :
+    CategoryTheory.Functor.LocallyEssSurjOnFibers 𝒳.isFiberedInGroupoids.isFibered
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p x) (BigFppfOver.topology B S hS) := by
   have : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   intro V y
   obtain ⟨ξ, hξ⟩ := y
@@ -156,11 +158,11 @@ theorem locallyEssSurjOnFibers_of_section_of_isGerbeOver
   intro V' g hg
   obtain ⟨a₁, a₁', e₁, e₁', a, h₁, h₂, h₃, -⟩ := hcov g hg
   have he₁ : 𝒳.val.p.IsHomLift g e₁ := by
-    rw [← CatFiberedInGroupoids.homFunctor_comp_p π]; exact h₁
+    rw [← CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π]; exact h₁
   have he₁' : 𝒳.val.p.IsHomLift g e₁' := by
-    rw [← CatFiberedInGroupoids.homFunctor_comp_p π]; exact h₂
+    rw [← CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π]; exact h₂
   have ha : 𝒳.val.p.IsHomLift (𝟙 V') a := by
-    rw [← CatFiberedInGroupoids.homFunctor_comp_p π]; exact h₃
+    rw [← CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π]; exact h₃
   -- A cartesian lift of `g` in `𝒴`, carried into `𝒳` by the section.
   obtain ⟨u, φ, hφ⟩ := 𝒴.isFiberedInGroupoids.exists_lift g (π.hom.toFunctor.obj ξ) rfl
   have hxφ : 𝒳.val.p.IsHomLift g (x.hom.toFunctor.map φ) := inferInstance
@@ -172,7 +174,7 @@ theorem locallyEssSurjOnFibers_of_section_of_isGerbeOver
   have hθcart : 𝒳.val.p.IsStronglyCartesian g θ :=
     𝒳.isFiberedInGroupoids.isStronglyCartesian_homLift g θ
   refine ⟨⟨u, IsHomLift.domain_eq 𝒴.val.p g φ⟩, ⟨?_⟩⟩
-  exact (Functor.fiberIsoOfCartesian g (IsPreFibered.pullbackMap hξ g) θ
+  exact (CategoryTheory.Functor.fiberIsoOfCartesian g (IsPreFibered.pullbackMap hξ g) θ
     (IsPreFibered.pullbackMap.IsCartesian hξ g)
     (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian 𝒳.val.p g θ)).symm
 
@@ -182,10 +184,10 @@ variable {x : 𝒴 ⟶ 𝒳}
 variable {U R : AlgebraicSpaces B S hS}
 variable
   (eU : StacksRepresentableCFG.EquivalenceOver
-    𝒴.val.p (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    𝒴.val.p (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eR : StacksRepresentableCFG.EquivalenceOver
     (relation B S hS 𝒴 𝒳 x.hom).val.p
-    (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
 
 /-- **The canonical 1-morphism of the presentation datum of Stacks 04T4 (4) and (5) is locally
 essentially surjective on fibres** as soon as `x` is.
@@ -202,9 +204,9 @@ instead for a single covering morphism; neither implies the other, and a gerbe s
 covering sieve. -/
 theorem locallyEssSurjOnFibers_canonicalMap_of_locallyEssSurjOnFibers
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
-    (hloc : Functor.LocallyEssSurjOnFibers 𝒳.isFiberedInGroupoids.isFibered
-      (CatFiberedInGroupoids.homFunctor_comp_p x) (BigFppfOver.topology B S hS)) :
-    Functor.LocallyEssSurjOnFibers 𝒳.isFiberedInGroupoids.isFibered
+    (hloc : CategoryTheory.Functor.LocallyEssSurjOnFibers 𝒳.isFiberedInGroupoids.isFibered
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p x) (BigFppfOver.topology B S hS)) :
+    CategoryTheory.Functor.LocallyEssSurjOnFibers 𝒳.isFiberedInGroupoids.isFibered
       (selfIntersectionPresentation eU eR h𝒳).canonicalMap.w
       (BigFppfOver.topology B S hS) := by
   classical
@@ -227,13 +229,13 @@ theorem locallyEssSurjOnFibers_canonicalMap_of_locallyEssSurjOnFibers
   let zObj : pObj.Fiber V' := Fiber.mk (hSPobj.trans z.property)
   let hProjobj := congrArg (fun G => G.obj zObj.val) hProj
   let zQ : pQ.Fiber V' := Fiber.mk (hProjobj.trans zObj.property)
-  let zH := (Fiber.mapOfComp pQ pX P.canonicalMap.toFunctor hFmor.comp_eq V').obj zQ
-  let zF := (Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p x) V').obj z
+  let zH := (CategoryTheory.Functor.Fiber.mapOfComp pQ pX P.canonicalMap.toFunctor hFmor.comp_eq V').obj zQ
+  let zF := (CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p x) V').obj z
   let α := P.extends_f.val.app z.val
   have hα : pX.IsHomLift (𝟙 V') α.hom := by
     have h := P.extends_f.property z.val
     rwa [z.property] at h
-  let eExt : zH ≅ zF := Fiber.isoMk (p := pX) α hα
+  let eExt : zH ≅ zF := CategoryTheory.Functor.Fiber.isoMk (p := pX) α hα
   refine ⟨zQ, ⟨?_⟩⟩
   simpa [zQ, zObj, zH, zF] using (eExt ≪≫ eX)
 
@@ -253,16 +255,16 @@ theorem relationSourceMap_eq_relationTargetMap (π : 𝒳 ⟶ 𝒴) (hx : x ≫ 
   have hbW : r.base = W := h
   have hv := r.vertical
   have h1 : 𝒴.val.p.IsHomLift (𝟙 W) (hx.inv.hom.toNatTrans.app r.y) := by
-    have hi := CatFiberedInGroupoids.isHomLift_app hx.inv r.y
+    have hi := CategoryTheory.CatFiberedInGroupoids.isHomLift_app hx.inv r.y
     rw [hyW] at hi; exact hi
   have h3 : 𝒴.val.p.IsHomLift (𝟙 W) (hx.hom.hom.toNatTrans.app r.x) := by
-    have hi := CatFiberedInGroupoids.isHomLift_app hx.hom r.x
+    have hi := CategoryTheory.CatFiberedInGroupoids.isHomLift_app hx.hom r.x
     rw [hxW] at hi; exact hi
   have h2' : 𝒳.val.p.IsHomLift (𝟙 W) r.iso.inv := by
     rw [← hbW]; infer_instance
   have h2 : 𝒴.val.p.IsHomLift (𝟙 W) (π.hom.toFunctor.map r.iso.inv) :=
-    (Functor.isHomLift_comp_iff (CatFiberedInGroupoids.homFunctor π) 𝒴.val.p (𝟙 W)
-      r.iso.inv).1 (by rw [CatFiberedInGroupoids.homFunctor_comp_p π]; exact h2')
+    (CategoryTheory.Functor.isHomLift_comp_iff (CategoryTheory.CatFiberedInGroupoids.homFunctor π) 𝒴.val.p (𝟙 W)
+      r.iso.inv).1 (by rw [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π]; exact h2')
   have hπy : 𝒴.val.p.obj (π.hom.toFunctor.obj (x.hom.toFunctor.obj r.y)) = W :=
     (BasedFunctor.w_obj π.hom _).trans ((BasedFunctor.w_obj x.hom r.y).trans hyW)
   have hπx : 𝒴.val.p.obj (π.hom.toFunctor.obj (x.hom.toFunctor.obj r.x)) = W :=
@@ -274,7 +276,7 @@ theorem relationSourceMap_eq_relationTargetMap (π : 𝒳 ⟶ 𝒴) (hx : x ≫ 
     ⟨π.hom.toFunctor.map r.iso.inv, h2⟩
   let m3 : (Functor.Fiber.mk hπx : 𝒴.val.p.Fiber W) ⟶ Functor.Fiber.mk hxW :=
     ⟨hx.hom.hom.toNatTrans.app r.x, h3⟩
-  exact PresheafOfCategories.sectionOfObj_eq_of_hom eU hyW hxW
+  exact CategoryTheory.PresheafOfCategories.sectionOfObj_eq_of_hom eU hyW hxW
     (m1 ≫ m2 ≫ m3).val (m1 ≫ m2 ≫ m3).property
 
 /-- **Stacks 06QG, part (1): the action is trivial**, read on the presentation datum of
@@ -319,8 +321,8 @@ self-intersection groupoid is an equivalence"]
 theorem nonempty_isEquivalenceOver_canonicalMap_of_section_of_isGerbeOver
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) (π : 𝒳 ⟶ 𝒴) (hx : x ≫ π ≅ 𝟙 𝒴)
     (hπ : CategoryTheory.IsGerbeOver (BigFppfOver.topology B S hS) 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor π)) :
-    Nonempty (Functor.IsEquivalenceOver
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor π)) :
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver
       (Stack.quotientStack (selfIntersectionPresentation eU eR h𝒳).groupoid).p
       𝒳.val.p
       (selfIntersectionPresentation eU eR h𝒳).canonicalMap.toFunctor) := by
@@ -333,7 +335,7 @@ theorem nonempty_isEquivalenceOver_canonicalMap_of_section_of_isGerbeOver
   have : 𝒳.val.p.IsFibered := h𝒳fiber.isFibered
   have hFbase : P.canonicalMap.toFunctor ⋙ 𝒳.val.p =
       (Stack.quotientStack P.groupoid).p := P.canonicalMap.w
-  have hFmor : (Stack.quotientStack P.groupoid).p.IsFibredOneMorphism
+  have hFmor : (CategoryTheory.Functor.IsFibredOneMorphism (Stack.quotientStack P.groupoid).p)
       𝒳.val.p P.canonicalMap.toFunctor := h𝒳fiber.isFibredOneMorphism hFbase
   have : P.canonicalMap.toFunctor.Full := ⟨fun g => ⟨hFF.preimage g, hFF.map_preimage g⟩⟩
   have : P.canonicalMap.toFunctor.Faithful := ⟨by
@@ -345,19 +347,20 @@ theorem nonempty_isEquivalenceOver_canonicalMap_of_section_of_isGerbeOver
   have hLoc := locallyEssSurjOnFibers_canonicalMap_of_locallyEssSurjOnFibers eU eR h𝒳
     (locallyEssSurjOnFibers_of_section_of_isGerbeOver π x hx hπ)
   have hess : ∀ V : BigFppfOver B S hS,
-      (Fiber.mapOfComp (Stack.quotientStack P.groupoid).p 𝒳.val.p
+      (CategoryTheory.Functor.Fiber.mapOfComp (Stack.quotientStack P.groupoid).p 𝒳.val.p
         P.canonicalMap.toFunctor hFmor.comp_eq V).EssSurj := by
     intro V
     refine ⟨fun y => ?_⟩
     obtain ⟨RS, hRS, hRSess⟩ := hLoc V y
-    exact Functor.exists_iso_of_locally_essImage hFmor
+    exact CategoryTheory.Functor.exists_iso_of_locally_essImage hFmor
       (Stack.isStack_quotientStack P.groupoid).hasEffectiveDescent
       (h𝒳stack.1.isMorSheaf V) y hRS hRSess
-  exact ⟨Functor.isEquivalenceOver_of_exists_vertical_iso hFbase
-    (Functor.exists_vertical_iso_of_fiber_essSurj hFbase hess)⟩
+  exact ⟨CategoryTheory.Functor.isEquivalenceOver_of_exists_vertical_iso hFbase
+    (CategoryTheory.Functor.exists_vertical_iso_of_fiber_essSurj hFbase hess)⟩
 
 end SelfIntersection
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

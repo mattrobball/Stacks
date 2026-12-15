@@ -91,6 +91,7 @@ of charts needed in the argument are just morphisms of schemes over `Spec k`.
 * [Stacks Project, Tag 03QV](https://stacks.math.columbia.edu/tag/03QV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -98,7 +99,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -118,10 +119,11 @@ theorem IsGalois.exists_sum_algEquiv_apply_eq_one (K L : Type*) [Field K] [Field
 attribute [-instance] CategoryTheory.catToReflQuiver
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (K : Type u) [Field K] (V : BigFppfOver B S hS)
-    (e : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of K))
+    (e : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of K))
 
 /-! ### The separable charts of the spectrum of a field -/
 
@@ -130,17 +132,17 @@ section SeparableChart
 variable (L : Type u) [Field L] [Algebra K L] [FiniteDimensional K L] [Algebra.IsSeparable K L]
 
 /-- The morphism `Spec L ⟶ V` through the identification of `V` with `Spec k`. -/
-abbrev separableSpecHom : Spec (.of L) ⟶ (BigFppfOver.toScheme B S hS).obj V :=
-  Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ e.inv
+abbrev separableSpecHom : AlgebraicGeometry.Spec (.of L) ⟶ (BigFppfOver.toScheme B S hS).obj V :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ e.inv
 
 /-- The morphism `Spec L ⟶ V` of a finite separable extension `L / k` is étale. -/
-instance etale_separableSpecHom : Etale (separableSpecHom B S hS K V e L) := by
+instance etale_separableSpecHom : AlgebraicGeometry.Etale (separableSpecHom B S hS K V e L) := by
   have := etale_specMap_algebraMap K L
   infer_instance
 
 include e in
 /-- The spectrum of a finite separable extension lies in the big fppf site. -/
-theorem contains_spec_of_isSeparable : B.Contains (Spec (.of L)) :=
+theorem contains_spec_of_isSeparable : B.Contains (AlgebraicGeometry.Spec (.of L)) :=
   Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (separableSpecHom B S hS K V e L)
     V.left.property
 
@@ -169,7 +171,7 @@ abbrev separableChart : SmallEtale B S hS (yoneda.obj V) :=
 
 /-- The scheme of the separable chart of `L` is `Spec L`. -/
 theorem chartScheme_separableChart :
-    chartScheme (separableChart B S hS K V e L) = Spec (.of L) := rfl
+    chartScheme (separableChart B S hS K V e L) = AlgebraicGeometry.Spec (.of L) := rfl
 
 /-- The morphism from the separable chart to the identity chart. -/
 def separableChartToId : separableChart B S hS K V e L ⟶ idEtaleChart B S hS V :=
@@ -179,11 +181,11 @@ def separableChartToId : separableChart B S hS K V e L ⟶ idEtaleChart B S hS V
 /-- The action of an automorphism `σ` of `L / k` on the spectrum `Spec L`, over `V`. -/
 def separableSpecAut (σ : L ≃ₐ[K] L) :
     separableSpecObject B S hS K V e L ⟶ separableSpecObject B S hS K V e L :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom σ.toRingHom))) (by
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom))) (by
     apply ObjectProperty.hom_ext
-    change Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ separableSpecHom B S hS K V e L ≫ _ =
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ separableSpecHom B S hS K V e L ≫ _ =
       separableSpecHom B S hS K V e L ≫ _
-    rw [← Category.assoc, ← Category.assoc, ← Spec.map_comp]
+    rw [← Category.assoc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     congr 3
     ext x
     exact σ.commutes x)
@@ -193,9 +195,9 @@ theorem separableSpecAut_comp_separableSpecMap (σ : L ≃ₐ[K] L) :
     separableSpecAut B S hS K V e L σ ≫ separableSpecMap B S hS K V e L =
       separableSpecMap B S hS K V e L := by
   ext
-  change Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ separableSpecHom B S hS K V e L =
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ separableSpecHom B S hS K V e L =
     separableSpecHom B S hS K V e L
-  rw [← Category.assoc, ← Spec.map_comp]
+  rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
   congr 3
   ext x
   exact σ.commutes x
@@ -215,7 +217,7 @@ def separableChartAut (σ : L ≃ₐ[K] L) :
 theorem toScheme_map_toOver_map_separableChartAut (σ : L ≃ₐ[K] L) :
     (BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS (yoneda.obj V)).map (separableChartAut B S hS K V e L σ)) =
-      Spec.map (CommRingCat.ofHom σ.toRingHom) := rfl
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom) := rfl
 
 /-- The action of `σ * τ` on the separable chart is the action of `σ` followed by that of
 `τ`. -/
@@ -225,9 +227,9 @@ theorem separableChartAut_mul (σ τ : L ≃ₐ[K] L) :
   apply ObjectProperty.hom_ext
   apply CostructuredArrow.hom_ext
   ext
-  change Spec.map (CommRingCat.ofHom (σ * τ).toRingHom) =
-    Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ Spec.map (CommRingCat.ofHom τ.toRingHom)
-  rw [← Spec.map_comp]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (σ * τ).toRingHom) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom τ.toRingHom)
+  rw [← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 end SeparableChart
@@ -254,7 +256,7 @@ abbrev representableChartHom (W : SmallEtale B S hS (yoneda.obj V)) :
 
 /-- The structure morphism over `V` of an étale chart of `V` is étale. -/
 theorem etale_representableChartHom (W : SmallEtale B S hS (yoneda.obj V)) :
-    Etale (representableChartHom B S hS V W) :=
+    AlgebraicGeometry.Etale (representableChartHom B S hS V W) :=
   (presheaf_yoneda_map_etale_iff B S hS _).1
     ((yoneda_map_representableChartOverHom B S hS V W).symm ▸ W.property)
 
@@ -296,7 +298,7 @@ variable {B S hS K V e}
 `V` from `Spec L` to the scheme of an étale chart `W`. -/
 def separableSpecOverHom (L : Type u) [Field L] [Algebra K L] [FiniteDimensional K L]
     [Algebra.IsSeparable K L] (W : SmallEtale B S hS (yoneda.obj V))
-    (h : Spec (.of L) ⟶ chartScheme W)
+    (h : AlgebraicGeometry.Spec (.of L) ⟶ chartScheme W)
     (hh : h ≫ representableChartHom B S hS V W = separableSpecHom B S hS K V e L) :
     separableSpecObject B S hS K V e L ⟶ (SmallEtale.toOver B S hS (yoneda.obj V)).obj W :=
   Over.homMk (ObjectProperty.homMk h) (by
@@ -312,7 +314,7 @@ def separableSpecOverHom (L : Type u) [Field L] [Algebra K L] [FiniteDimensional
 over `V` is `separableSpecMap`. -/
 theorem separableSpecOverHom_comp (L : Type u) [Field L] [Algebra K L] [FiniteDimensional K L]
     [Algebra.IsSeparable K L] (W : SmallEtale B S hS (yoneda.obj V))
-    (h : Spec (.of L) ⟶ chartScheme W)
+    (h : AlgebraicGeometry.Spec (.of L) ⟶ chartScheme W)
     (hh : h ≫ representableChartHom B S hS V W = separableSpecHom B S hS K V e L) :
     separableSpecOverHom L W h hh ≫ representableChartOverHom B S hS V W =
       separableSpecMap B S hS K V e L := by
@@ -323,7 +325,7 @@ theorem separableSpecOverHom_comp (L : Type u) [Field L] [Algebra K L] [FiniteDi
 `Spec L ⟶ W` over `V`. -/
 def separableChartHomOfScheme (L : Type u) [Field L] [Algebra K L] [FiniteDimensional K L]
     [Algebra.IsSeparable K L] (W : SmallEtale B S hS (yoneda.obj V))
-    (h : Spec (.of L) ⟶ chartScheme W)
+    (h : AlgebraicGeometry.Spec (.of L) ⟶ chartScheme W)
     (hh : h ≫ representableChartHom B S hS V W = separableSpecHom B S hS K V e L) :
     separableChart B S hS K V e L ⟶ W :=
   ObjectProperty.homMk (CostructuredArrow.homMk (separableSpecOverHom L W h hh) (by
@@ -334,7 +336,7 @@ def separableChartHomOfScheme (L : Type u) [Field L] [Algebra K L] [FiniteDimens
 @[simp]
 theorem toScheme_map_separableChartHomOfScheme (L : Type u) [Field L] [Algebra K L]
     [FiniteDimensional K L] [Algebra.IsSeparable K L] (W : SmallEtale B S hS (yoneda.obj V))
-    (h : Spec (.of L) ⟶ chartScheme W)
+    (h : AlgebraicGeometry.Spec (.of L) ⟶ chartScheme W)
     (hh : h ≫ representableChartHom B S hS V W = separableSpecHom B S hS K V e L) :
     (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS (yoneda.obj V)).map
       (separableChartHomOfScheme L W h hh)) = h := rfl
@@ -364,15 +366,15 @@ theorem exists_algHom_of_separableChart_hom {L L' : Type u} [Field L] [Algebra K
     [FiniteDimensional K L'] [Algebra.IsSeparable K L']
     (φ : separableChart B S hS K V e L' ⟶ separableChart B S hS K V e L) :
     ∃ ρ : L →ₐ[K] L', (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS _).map φ) =
-      Spec.map (CommRingCat.ofHom ρ.toRingHom) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ.toRingHom) := by
   set φs := (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS _).map φ)
   have h1 := toScheme_map_comp_representableChartHom φ
   rw [representableChartHom_separableChart, separableSpecHom, ← Category.assoc] at h1
-  set ρ0 := Spec.preimage φs
-  have hρ0 : Spec.map ρ0 = φs := Spec.map_preimage φs
+  set ρ0 := AlgebraicGeometry.Spec.preimage φs
+  have hρ0 : AlgebraicGeometry.Spec.map ρ0 = φs := AlgebraicGeometry.Spec.map_preimage φs
   have hcomm : CommRingCat.ofHom (algebraMap K L) ≫ ρ0 = CommRingCat.ofHom (algebraMap K L') := by
-    apply Spec.map_injective
-    rw [Spec.map_comp, hρ0]
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp, hρ0]
     exact (cancel_mono e.inv).1 h1
   exact ⟨{ ρ0.hom with commutes' := fun x => congrArg (fun f => f.hom x) hcomm }, hρ0.symm⟩
 
@@ -383,9 +385,9 @@ def separableChartHomOfAlgHom {L L' : Type u} [Field L] [Algebra K L]
     [FiniteDimensional K L'] [Algebra.IsSeparable K L'] (ι : L →ₐ[K] L') :
     separableChart B S hS K V e L' ⟶ separableChart B S hS K V e L :=
   separableChartHomOfScheme L' (separableChart B S hS K V e L)
-    (Spec.map (CommRingCat.ofHom ι.toRingHom)) (by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι.toRingHom)) (by
       rw [representableChartHom_separableChart, separableSpecHom, separableSpecHom,
-        ← Category.assoc, ← Spec.map_comp]
+        ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
       congr 3
       ext x
       exact ι.commutes x)
@@ -403,7 +405,7 @@ theorem exists_separableChartAut_of_isGalois {L L' : Type u} [Field L] [Algebra 
   obtain ⟨σ, hσ⟩ := AlgHom.exists_algEquiv_comp_eq_of_normal K L L' ρ₂ ρ₁
   refine ⟨σ, SmallEtale.hom_ext_of_toScheme ?_⟩
   rw [Functor.map_comp, Functor.map_comp, h₂, h₁, toScheme_map_toOver_map_separableChartAut,
-    ← Spec.map_comp, ← hσ]
+    ← AlgebraicGeometry.Spec.map_comp, ← hσ]
   rfl
 
 /-- **The scheme of an étale chart of `Spec k` is covered by separable charts**: every point
@@ -419,17 +421,17 @@ theorem exists_separableChart_hom_mem_range (W : SmallEtale B S hS (yoneda.obj V
   obtain ⟨I, Kf, hK, hAlg, hFin, hSep, e', he'⟩ :=
     (etale_iff_iso_coproduct_spectra_finite_separable K
       (representableChartHom B S hS V W ≫ e.hom)).1 inferInstance
-  obtain ⟨⟨i, y⟩, hy⟩ := (sigmaMk fun i ↦ Spec (.of (Kf i))).surjective (e'.hom x)
-  rw [sigmaMk_mk] at hy
-  have hh : (Sigma.ι (fun i ↦ Spec (.of (Kf i))) i ≫ e'.inv) ≫ representableChartHom B S hS V W =
+  obtain ⟨⟨i, y⟩, hy⟩ := (AlgebraicGeometry.sigmaMk fun i ↦ AlgebraicGeometry.Spec (.of (Kf i))).surjective (e'.hom x)
+  rw [AlgebraicGeometry.sigmaMk_mk] at hy
+  have hh : (Sigma.ι (fun i ↦ AlgebraicGeometry.Spec (.of (Kf i))) i ≫ e'.inv) ≫ representableChartHom B S hS V W =
       separableSpecHom B S hS K V (L := Kf i) e := by
     rw [separableSpecHom, ← cancel_mono e.hom, Category.assoc, Category.assoc, Category.assoc,
       e.inv_hom_id, Category.comp_id, ← he', Iso.inv_hom_id_assoc, Sigma.ι_comp_desc]
   refine ⟨Kf i, hK i, hAlg i, hFin i, hSep i,
     separableChartHomOfScheme (Kf i) W _ hh, y, ?_⟩
   rw [toScheme_map_separableChartHomOfScheme]
-  change e'.inv (Sigma.ι (fun i ↦ Spec (.of (Kf i))) i y) = x
-  rw [hy, ← Scheme.Hom.comp_apply, e'.hom_inv_id]
+  change e'.inv (Sigma.ι (fun i ↦ AlgebraicGeometry.Spec (.of (Kf i))) i y) = x
+  rw [hy, ← AlgebraicGeometry.Scheme.Hom.comp_apply, e'.hom_inv_id]
   rfl
 
 end Charts
@@ -459,11 +461,11 @@ theorem generate_separableChartToId_mem_topology (L : Type u) [Field L] [Algebra
   rw [SmallEtale.mem_topology_iff_exists_mem_range]
   intro x
   have key : ∀ y : (BigFppfOver.toScheme B S hS).obj V,
-      (Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ e.inv)
-        (Classical.arbitrary (Spec (.of L))) = y := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ e.inv)
+        (Classical.arbitrary (AlgebraicGeometry.Spec (.of L))) = y := by
     intro y
-    rw [Scheme.Hom.comp_apply, Subsingleton.elim (Spec.map _ _) (e.hom y),
-      ← Scheme.Hom.comp_apply, e.hom_inv_id]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, Subsingleton.elim (AlgebraicGeometry.Spec.map _ _) (e.hom y),
+      ← AlgebraicGeometry.Scheme.Hom.comp_apply, e.hom_inv_id]
     rfl
   exact ⟨_, separableChartToId B S hS K V e L,
     ⟨_, 𝟙 _, _, Presieve.singleton.mk, Category.id_comp _⟩, _, key x⟩
@@ -516,11 +518,11 @@ theorem surjective_app_idEtaleChart_of_epi
     {M N : SheafOfModules.{u} R} (p : M ⟶ N) [Epi p] :
     Function.Surjective (p.val.app (op (idEtaleChart B S hS V))) := by
   have nat : ∀ {X : (SmallEtale B S hS (yoneda.obj V))ᵒᵖ} (m : M.val.obj X) {Y} (g : Y ⟶ X.unop),
-      p.val.app (op Y) (sectionRestrict M m g) = sectionRestrict N (p.val.app X m) g :=
+      p.val.app (op Y) (Stacks.SheafOfModules.ChangeOfRings.sectionRestrict M m g) = Stacks.SheafOfModules.ChangeOfRings.sectionRestrict N (p.val.app X m) g :=
     fun m _ g => PresheafOfModules.naturality_apply p.val g.op m
   have rsum : ∀ {X : (SmallEtale B S hS (yoneda.obj V))ᵒᵖ} {ι : Type u} (A : Finset ι)
       (m : ι → M.val.obj X) {Y} (g : Y ⟶ X.unop),
-      sectionRestrict M (∑ i ∈ A, m i) g = ∑ i ∈ A, sectionRestrict M (m i) g :=
+      Stacks.SheafOfModules.ChangeOfRings.sectionRestrict M (∑ i ∈ A, m i) g = ∑ i ∈ A, Stacks.SheafOfModules.ChangeOfRings.sectionRestrict M (m i) g :=
     fun A m _ g => map_sum (M.val.map g.op).hom m A
   intro s
   have hls := Stacks.SheafOfModules.EpiMono.isLocallySurjective_of_epi p
@@ -528,8 +530,8 @@ theorem surjective_app_idEtaleChart_of_epi
     ((PresheafOfModules.toPresheaf R.obj).map p.val) s
   obtain ⟨W, g, ⟨t, ht⟩, x, -⟩ :=
     (SmallEtale.mem_topology_iff_exists_mem_range B S hS (yoneda.obj V) _).1 hmem
-      (e.inv (Classical.arbitrary (Spec (.of K))))
-  obtain ⟨t, ht'⟩ : ∃ t' : M.val.obj (op W), p.val.app (op W) t' = sectionRestrict N s g :=
+      (e.inv (Classical.arbitrary (AlgebraicGeometry.Spec (.of K))))
+  obtain ⟨t, ht'⟩ : ∃ t' : M.val.obj (op W), p.val.app (op W) t' = Stacks.SheafOfModules.ChangeOfRings.sectionRestrict N s g :=
     ⟨t, ht⟩
   obtain ⟨K', _, _, _, _, m, -⟩ := exists_separableChart_hom_mem_range (e := e) W x
   obtain ⟨L, _, _, _, _, ⟨ι⟩⟩ := exists_isGalois_of_finiteDimensional_of_isSeparable K K'
@@ -539,29 +541,29 @@ theorem surjective_app_idEtaleChart_of_epi
   have hcσ : ∀ σ : L ≃ₐ[K] L, separableChartAut B S hS K V e L σ ≫ c = c := fun σ =>
     (isTerminalIdEtaleChart B S hS V).hom_ext _ _
   set aut := separableChartAut B S hS K V e L
-  have ht₁ : p.val.app _ (sectionRestrict M t n) = sectionRestrict N s c := by
+  have ht₁ : p.val.app _ (Stacks.SheafOfModules.ChangeOfRings.sectionRestrict M t n) = Stacks.SheafOfModules.ChangeOfRings.sectionRestrict N s c := by
     rw [nat, ht', sectionRestrict_sectionRestrict, hc]
   obtain ⟨l, hl⟩ := hR L
   obtain ⟨t₂, ht₂⟩ : ∃ t₂ : M.val.obj (op (separableChart B S hS K V e L)),
-      t₂ = ∑ σ : L ≃ₐ[K] L, sectionRestrict M (l • sectionRestrict M t n) (aut σ) := ⟨_, rfl⟩
-  have hinv : ∀ τ : L ≃ₐ[K] L, sectionRestrict M t₂ (aut τ) = t₂ := fun τ => by
+      t₂ = ∑ σ : L ≃ₐ[K] L, Stacks.SheafOfModules.ChangeOfRings.sectionRestrict M (l • Stacks.SheafOfModules.ChangeOfRings.sectionRestrict M t n) (aut σ) := ⟨_, rfl⟩
+  have hinv : ∀ τ : L ≃ₐ[K] L, Stacks.SheafOfModules.ChangeOfRings.sectionRestrict M t₂ (aut τ) = t₂ := fun τ => by
     rw [ht₂, rsum]
     refine Fintype.sum_bijective (τ * ·) (Group.mulLeft_bijective τ) _ _ fun σ => ?_
     rw [sectionRestrict_sectionRestrict]
     exact congrArg _ (separableChartAut_mul B S hS K V e L τ σ).symm
   obtain ⟨t₀, ht₀'⟩ : ∃ t₀ : M.val.obj (op (idEtaleChart B S hS V)),
-      sectionRestrict M t₀ c = t₂ := exists_map_separableChartToId_eq (e := e)
+      Stacks.SheafOfModules.ChangeOfRings.sectionRestrict M t₀ c = t₂ := exists_map_separableChartToId_eq (e := e)
         (isSheafOfTypes_of_isSheaf M.val.presheaf M.isSheaf) L t₂ hinv
   have hterm : ∀ σ : L ≃ₐ[K] L,
-      p.val.app _ (sectionRestrict M (l • sectionRestrict M t n) (aut σ)) =
-        R.obj.map (aut σ).op l • sectionRestrict N s c := fun σ => by
-    rw [nat, map_smul, sectionRestrict_smul, ht₁, sectionRestrict_sectionRestrict, hcσ]
-  have key : sectionRestrict N (p.val.app _ t₀) c = sectionRestrict N s c := by
+      p.val.app _ (Stacks.SheafOfModules.ChangeOfRings.sectionRestrict M (l • Stacks.SheafOfModules.ChangeOfRings.sectionRestrict M t n) (aut σ)) =
+        R.obj.map (aut σ).op l • Stacks.SheafOfModules.ChangeOfRings.sectionRestrict N s c := fun σ => by
+    rw [nat, map_smul, Stacks.SheafOfModules.ChangeOfRings.sectionRestrict_smul, ht₁, sectionRestrict_sectionRestrict, hcσ]
+  have key : Stacks.SheafOfModules.ChangeOfRings.sectionRestrict N (p.val.app _ t₀) c = Stacks.SheafOfModules.ChangeOfRings.sectionRestrict N s c := by
     rw [← nat, ht₀', ht₂, map_sum, Finset.sum_congr rfl fun σ _ => hterm σ, ← Finset.sum_smul,
       hl, one_smul]
   refine ⟨t₀, sections_ext N (generate_separableChartToId_mem_topology (e := e) L) ?_⟩
   rintro Y _ ⟨_, h, _, ⟨⟩, rfl⟩
-  have := congrArg (fun z => sectionRestrict N z h) key
+  have := congrArg (fun z => Stacks.SheafOfModules.ChangeOfRings.sectionRestrict N z h) key
   rwa [sectionRestrict_sectionRestrict, sectionRestrict_sectionRestrict] at this
 
 variable (hV : IsAlgebraicSpace B S hS (yoneda.obj V))
@@ -578,15 +580,15 @@ theorem exists_sum_structureSheaf_map_separableChartAut_eq_one (L : Type u) [Fie
         (smallEtaleRingedSite B S hS (yoneda.obj V) hV).O).obj.map
           (separableChartAut B S hS K V e L σ).op c = 1 := by
   obtain ⟨x, hx⟩ := IsGalois.exists_sum_algEquiv_apply_eq_one K L
-  refine ⟨(Scheme.ΓSpecIso (.of L)).inv.hom x, ?_⟩
+  refine ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).inv.hom x, ?_⟩
   have hσ : ∀ σ : L ≃ₐ[K] L, (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS (yoneda.obj V) hV).O).obj.map
-        (separableChartAut B S hS K V e L σ).op ((Scheme.ΓSpecIso (.of L)).inv.hom x) =
-      (Scheme.ΓSpecIso (.of L)).inv.hom (σ x) := fun σ =>
+        (separableChartAut B S hS K V e L σ).op ((AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).inv.hom x) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).inv.hom (σ x) := fun σ =>
     (congrArg (fun f => f.hom x)
-      (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom σ.toRingHom))).symm
+      (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom σ.toRingHom))).symm
   refine (Finset.sum_congr rfl fun σ _ => hσ σ).trans ?_
-  exact (map_sum (Scheme.ΓSpecIso (.of L)).inv.hom (fun σ : L ≃ₐ[K] L => σ x)
+  exact (map_sum (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).inv.hom (fun σ : L ≃ₐ[K] L => σ x)
     Finset.univ).symm.trans (by rw [hx, map_one]; rfl)
 
 include e in
@@ -659,7 +661,7 @@ theorem isZero_rightDerived_globalSectionsFunctor_of_field
   have := hasInjectiveResolutions_modules B S hS (yoneda.obj V) hV
   have := preservesFiniteLimits_globalSectionsFunctor_structureRingSheaf B S hS (yoneda.obj V) hV
   have := preservesFiniteColimits_globalSectionsFunctor_of_field e hV
-  exact Functor.isZero_rightDerived_of_exact _ N n hn
+  exact CategoryTheory.Functor.isZero_rightDerived_of_exact _ N n hn
 
 include e in
 /-- **The higher direct images along a morphism to `Spec k` are acyclic for global sections.**
@@ -673,3 +675,5 @@ theorem acyclicHigherDirectImages_of_field {X : AlgebraicSpaces B S hS} (f : X �
 end Vanishing
 
 end AlgebraicGeometry.Space
+end
+end Stacks

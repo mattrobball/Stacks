@@ -81,7 +81,7 @@ discipline of the neighbouring files.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CategoryTheory.Localization CochainComplex.KFlatBifunctor
+open CategoryTheory.Localization _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe d u
 
@@ -128,12 +128,12 @@ carries a computation of the associator of `derivedMonoidal` over to the prescri
 bifunctor. -/
 theorem derivedTensorAssociator_hom (K L M : DerivedModules R) :
     (derivedTensorAssociator R T K L M).hom =
-      ((reseatIso (derivedTensorMonoidalIso R T) ((T.tensor.obj K).obj L) M).inv ≫
-          ((reseatIso (derivedTensorMonoidalIso R T) K L).inv ⊗ₘ 𝟙 M)) ≫
+      ((CategoryTheory.MonoidalCategory.reseatIso (derivedTensorMonoidalIso R T) ((T.tensor.obj K).obj L) M).inv ≫
+          ((CategoryTheory.MonoidalCategory.reseatIso (derivedTensorMonoidalIso R T) K L).inv ⊗ₘ 𝟙 M)) ≫
         (α_ K L M).hom ≫
-          (𝟙 K ⊗ₘ (reseatIso (derivedTensorMonoidalIso R T) L M).hom) ≫
-            (reseatIso (derivedTensorMonoidalIso R T) K ((T.tensor.obj L).obj M)).hom :=
-  reseat_associator (derivedTensorMonoidalIso R T) (canonicalUnitIso R) K L M
+          (𝟙 K ⊗ₘ (CategoryTheory.MonoidalCategory.reseatIso (derivedTensorMonoidalIso R T) L M).hom) ≫
+            (CategoryTheory.MonoidalCategory.reseatIso (derivedTensorMonoidalIso R T) K ((T.tensor.obj L).obj M)).hom :=
+  CategoryTheory.MonoidalCategory.reseat_associator (derivedTensorMonoidalIso R T) (canonicalUnitIso R) K L M
 
 /-- **For K-flat complexes a prescribed derived tensor product is the total tensor product of
 complexes.** This is `Stacks.SheafOfModules.DerivedMonoidal.kFlatComparison`, the comparison for
@@ -143,7 +143,7 @@ prescribed bifunctor. -/
 abbrev kFlatTensorComparison {K L : Complexes R} (hK : KFlat R K) (hL : KFlat R L) :
     (T.tensor.obj (DerivedCategory.Q.obj K)).obj (DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj (K ⊗ L) :=
-  (reseatIso (derivedTensorMonoidalIso R T) (DerivedCategory.Q.obj K)
+  (CategoryTheory.MonoidalCategory.reseatIso (derivedTensorMonoidalIso R T) (DerivedCategory.Q.obj K)
       (DerivedCategory.Q.obj L)).symm ≪≫ kFlatComparison R hK hL
 
 /-- **The associativity constraint of a prescribed derived tensor product is the associator of
@@ -168,7 +168,7 @@ theorem kFlatTensorComparison_associator {K L M : Complexes R}
         (T.tensor.obj (DerivedCategory.Q.obj K)).map (kFlatTensorComparison R T hL hM).hom ≫
           (kFlatTensorComparison R T hK
             (CochainComplex.KFlatMonoidal.kFlat_tensor (Mod R) hL hM)).hom :=
-  reseat_associativity (derivedTensorMonoidalIso R T) (kFlatComparison R hK hL)
+  CategoryTheory.MonoidalCategory.reseat_associativity (derivedTensorMonoidalIso R T) (kFlatComparison R hK hL)
     (kFlatComparison R (CochainComplex.KFlatMonoidal.kFlat_tensor (Mod R) hK hL) hM)
     (kFlatComparison R hL hM)
     (kFlatComparison R hK (CochainComplex.KFlatMonoidal.kFlat_tensor (Mod R) hL hM))

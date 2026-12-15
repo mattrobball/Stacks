@@ -29,15 +29,17 @@ Results about the objects of
 imports beyond those of that module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.ModuleSkyscraper (modulesStalkFunctor)
 open Stacks.SheafOfModules.TensorSheafification
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Untwisting a morphism into a twist -/
 
@@ -45,7 +47,7 @@ section Invertible
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 
-private theorem exists_tensorInverse_injective_hom_aux (Z : RingedSpace.{u, u})
+private theorem exists_tensorInverse_injective_hom_aux (Z : AlgebraicGeometry.RingedSpace.{u, u})
     (L W M F : SheafOfModules.{u} (Stacks.RingedSpace.structureRingSheaf Z))
     [Stacks.SheafOfModules.IsInvertible Z.presheaf (structureSheafRing Z).property L]
     (hF : F = (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Z.presheaf,
@@ -61,7 +63,7 @@ private theorem exists_tensorInverse_injective_hom_aux (Z : RingedSpace.{u, u})
                 (structureSheafRing Z).property⟩).obj M).obj N) →
         ∃ f : (M ⟶ F) → (P ⟶ W), Function.Injective f := by
   subst hF
-  have hL : MonoidalCategory.HasInverse L :=
+  have hL : CategoryTheory.MonoidalCategory.HasInverse L :=
     Stacks.SheafOfModules.TensorFactorization.hasInverse Z L
   refine ⟨hL.inv, Stacks.SheafOfModules.TensorFactorization.isInvertible_of_tensorInverse Z
     hL.inv hL.hasInverseInv, ?_⟩
@@ -81,7 +83,7 @@ private theorem exists_tensorInverse_injective_hom_aux (Z : RingedSpace.{u, u})
 end Invertible
 
 /-- An invertible module over a scheme is invertible over its underlying ringed space. -/
-private theorem isInvertible_structureSheafRing_of_isInvertible {X : Scheme.{u}} (L : X.Modules)
+private theorem isInvertible_structureSheafRing_of_isInvertible {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property L :=
@@ -98,7 +100,7 @@ The two targets are taken as arguments `ℱ` and `𝒫` together with equations 
 with the tensor products, so that the two morphism groups are formed at `X.Modules`; written
 directly the tensor product sheaf carries its own spelling of the category and the morphism
 groups of the conclusion are then not the ones a consumer has. -/
-public theorem exists_tensorInverse_injective_hom {X : Scheme.{u}} (L W M F : X.Modules)
+public theorem exists_tensorInverse_injective_hom {X : AlgebraicGeometry.Scheme.{u}} (L W M F : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hF : F = (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
           CategoryTheory.Presheaf.isSheaf_of_isSheaf_comp _ X.presheaf
@@ -175,7 +177,7 @@ zero. -/
 public theorem VanishingSectionPresentation.isZero_of_mono {ω F : S.X.Modules} {d : ℤ} {x : S.X}
     (D : S.VanishingSectionPresentation ω F d x)
     (hnosub : S.NoCoherentSubmoduleOfZeroDimensionalSupport F)
-    (M : S.X.Modules) (u : M ⟶ F) (hu : Mono u) (hMc : M.IsCoherent)
+    (M : S.X.Modules) (u : M ⟶ F) (hu : Mono u) (hMc : (Root.SheafOfModules.IsCoherent M))
     (huβ : Mono (u ≫ D.β)) : IsZero M :=
   have := huβ
   hnosub M u hu hMc ((topologicalKrullDim_supp_le_of_supp_subset
@@ -207,7 +209,7 @@ public theorem noSubmoduleOfZeroDimensionalSupport_tensorSheaf (ω L : S.X.Modul
               (CategoryTheory.forget₂ CommRingCat RingCat)
               S.X.ringCatSheaf.property⟩).obj ω).obj L)) := by
   intro M u hu hMc hdim
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   have := hMc
   obtain ⟨N, hNinv, hfs⟩ := exists_tensorInverse_injective_hom L ω M _ rfl
   obtain ⟨f, hf⟩ := hfs _ rfl
@@ -278,7 +280,7 @@ public theorem epi_globalSectionsHom_of_forall_isClosed_of_presentation {ω F : 
     (hnosub : S.NoCoherentSubmoduleOfZeroDimensionalSupport F) {d : ℤ} (hd : 2 ≤ d)
     (hsec : ∀ x : S.X, IsClosed ({x} : Set S.X) → S.VanishingSectionPresentation ω F d x) :
     Epi (globalSectionsHom F) := by
-  have : CompactSpace S.X := QuasiCompact.compactSpace_of_compactSpace S.f
+  have : CompactSpace S.X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace S.f
   refine epi_of_isZero_cokernel _ ?_
   refine Stacks.AlgebraicGeometry.DevissageNoetherian.isZero_of_supp_eq_empty _ ?_
   by_contra hne
@@ -373,3 +375,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

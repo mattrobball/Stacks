@@ -95,13 +95,15 @@ canonical representative, which is a monomorphism.
 * [Stacks Project, Tag 0CUY](https://stacks.math.columbia.edu/tag/0CUY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Morphisms between spectra of fields -/
 
@@ -109,25 +111,25 @@ namespace AlgebraicGeometry
 a field as its only local ring, its source is nonempty and its target has one point, and both
 are affine. -/
 private theorem flat_surjective_isAffineHom_fieldSpec (K L : Type u) [Field K] [Field L]
-    (g : Spec (CommRingCat.of L) ⟶ Spec (CommRingCat.of K)) :
-    Flat g ∧ Surjective g ∧ IsAffineHom g :=
+    (g : AlgebraicGeometry.Spec (CommRingCat.of L) ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) :
+    AlgebraicGeometry.Flat g ∧ AlgebraicGeometry.Surjective g ∧ AlgebraicGeometry.IsAffineHom g :=
   ⟨flat_of_isField_stalk g fun _ ↦ isField_stalk_Spec_field K _, inferInstance, inferInstance⟩
 
 /-! ### Fibres of a morphism precomposed with an isomorphism -/
 
 /-- Local Noetherianity of the fibres is unchanged by composing with an isomorphism on the
 source. -/
-lemma isLocallyNoetherian_fiber_iso_comp {A A' W : Scheme.{u}} (e : A ≅ A')
-    (k : A' ⟶ W) (h : ∀ y, IsLocallyNoetherian (k.fiber y)) (y : W) :
-    IsLocallyNoetherian ((e.hom ≫ k).fiber y) := by
+lemma isLocallyNoetherian_fiber_iso_comp {A A' W : AlgebraicGeometry.Scheme.{u}} (e : A ≅ A')
+    (k : A' ⟶ W) (h : ∀ y, AlgebraicGeometry.IsLocallyNoetherian (k.fiber y)) (y : W) :
+    AlgebraicGeometry.IsLocallyNoetherian ((e.hom ≫ k).fiber y) := by
   let m : (e.hom ≫ k).fiber y ⟶ k.fiber y :=
     pullback.map (e.hom ≫ k) (W.fromSpecResidueField y) k (W.fromSpecResidueField y)
       e.hom (𝟙 _) (𝟙 _) (by simp) (by simp)
   have hm : IsIso m := by
-    dsimp only [m, Scheme.Hom.fiber]
+    dsimp only [m, AlgebraicGeometry.Scheme.Hom.fiber]
     infer_instance
   exact ObjectProperty.IsClosedUnderIsomorphisms.of_iso
-    (P := fun Z : Scheme.{u} => IsLocallyNoetherian Z) (asIso m).symm (h y)
+    (P := fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z) (asIso m).symm (h y)
 
 namespace Space
 
@@ -149,7 +151,7 @@ private theorem isPullback_pullbackMap {C : Type*} [Category C] [HasPullbacks C]
 
 /-! ### Local Noetherianity of a fibre -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The fibre of `f` at a field-valued point `p` of its target is locally Noetherian: the base
 change of `f` along the morphism presented by `p` admits a locally Noetherian surjective étale
@@ -157,7 +159,7 @@ atlas. -/
 abbrev IsLocallyNoetherianFiberAt {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (p : FieldValuedPoint B S hS Y) : Prop :=
   HasEtaleLocalProperty B S hS (pullback f (fieldMorphism B S hS Y p))
-    (fun T : Scheme.{u} => IsLocallyNoetherian T)
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
 
 /-- Local Noetherianity of the fibre descends along a factorisation of field-valued points: if
 the morphism presented by `p` factors through the one presented by `p₀`, then the fibre at `p₀`
@@ -171,13 +173,13 @@ private theorem isLocallyNoetherianFiberAt_of_factor {X Y : (BigFppfOver B S hS)
     IsLocallyNoetherianFiberAt B S hS f p₀ := by
   obtain ⟨hαFlat, hαSurjective, hαAffine⟩ :=
     flat_surjective_isAffineHom_fieldSpec p₀.carrier p.carrier
-      (show Spec (CommRingCat.of p.carrier) ⟶ Spec (CommRingCat.of p₀.carrier) from
+      (show AlgebraicGeometry.Spec (CommRingCat.of p.carrier) ⟶ AlgebraicGeometry.Spec (CommRingCat.of p₀.carrier) from
         (BigFppfOver.toScheme B S hS).map α)
   have hSurjectiveBC : MorphismProperty.IsStableUnderBaseChange
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) := inferInstance
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := inferInstance
   have hαAffineSpace : Space.IsAffineHom B S hS (yoneda.map α) :=
     isAffineHom_of_presheaf
-      ((presheaf_yoneda_map_iff B S hS isAffineHom_isStableUnderBaseChange α).2 hαAffine)
+      ((presheaf_yoneda_map_iff B S hS AlgebraicGeometry.isAffineHom_isStableUnderBaseChange α).2 hαAffine)
   let X₀ : AlgebraicSpaces B S hS :=
     ⟨pullback f (fieldMorphism B S hS Y p₀),
       isAlgebraicSpace_pullback B S hS f (fieldMorphism B S hS Y p₀) hX
@@ -224,7 +226,7 @@ private theorem locallyOfFiniteType_toScheme_map_siteHom_comp
     (p : FieldValuedPoint B S hS Y) {A : BigFppfOver B S hS} (j : A ⟶ p.siteObject)
     [Unramified ((BigFppfOver.toScheme B S hS).map j)]
     (x : (BigFppfOver.toScheme B S hS).obj A) :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       ((schemePointRepresentative B S hS A x).siteHom ≫ j)) := by
   let : Algebra
       (((BigFppfOver.toScheme B S hS).obj p.siteObject).residueField
@@ -243,19 +245,19 @@ private theorem locallyOfFiniteType_toScheme_map_siteHom_comp
     Module.Finite.finiteType _
   have htMap : (BigFppfOver.toScheme B S hS).map
         ((schemePointRepresentative B S hS A x).siteHom ≫ j) =
-      Spec.map (((BigFppfOver.toScheme B S hS).map j).residueFieldMap x) ≫
+      AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).map j).residueFieldMap x) ≫
         ((BigFppfOver.toScheme B S hS).obj p.siteObject).fromSpecResidueField
           ((BigFppfOver.toScheme B S hS).map j x) := by
-    rw [Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField
+    rw [AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField
       ((BigFppfOver.toScheme B S hS).map j) x,
       ← toScheme_map_siteHom_schemePointRepresentative B S hS A x]
     exact (BigFppfOver.toScheme B S hS).map_comp _ j
   rw [htMap]
-  have hfirst : LocallyOfFiniteType
-      (Spec.map (((BigFppfOver.toScheme B S hS).map j).residueFieldMap x)) := by
-    change LocallyOfFiniteType
-      (Spec (CommRingCat.of (((BigFppfOver.toScheme B S hS).obj A).residueField x)) ↘
-        Spec (CommRingCat.of
+  have hfirst : AlgebraicGeometry.LocallyOfFiniteType
+      (AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).map j).residueFieldMap x)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType
+      (AlgebraicGeometry.Spec (CommRingCat.of (((BigFppfOver.toScheme B S hS).obj A).residueField x)) ↘
+        AlgebraicGeometry.Spec (CommRingCat.of
           (((BigFppfOver.toScheme B S hS).obj p.siteObject).residueField
             ((BigFppfOver.toScheme B S hS).map j x))))
     infer_instance
@@ -285,7 +287,7 @@ private theorem isLocallyNoetherianFiberAt_map_of_locallyOfFiniteType
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     {p : FieldValuedPoint B S hS Y} (hp : IsLocallyNoetherianFiberAt B S hS f p)
     (q : FieldValuedPoint B S hS (yoneda.obj p.siteObject))
-    (hq : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+    (hq : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       (q.value : q.siteObject ⟶ p.siteObject))) :
     IsLocallyNoetherianFiberAt B S hS f
       (FieldValuedPoint.map B S hS (yoneda.obj p.siteObject) (fieldMorphism B S hS Y p) q) := by
@@ -294,7 +296,7 @@ private theorem isLocallyNoetherianFiberAt_map_of_locallyOfFiniteType
   let PP : AlgebraicSpaces B S hS :=
     ⟨yoneda.obj p.siteObject, isAlgebraicSpace_yoneda B S hS p.siteObject⟩
   have hZ₀ : HasEtaleLocalProperty B S hS (pullback pY f)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     hasEtaleLocalProperty_of_iso B S hS _ (pullbackSymmetry f pY) hp
   let Z₀S : AlgebraicSpaces B S hS :=
     ⟨pullback pY f, isAlgebraicSpace_pullback B S hS pY f PP.property hX hY⟩
@@ -315,7 +317,7 @@ private theorem isLocallyNoetherianFiberAt_map_of_locallyOfFiniteType
   have hπZLFT : IsLocallyOfFiniteType B S hS πZ.hom :=
     isLocallyOfFiniteType_pullback_snd B S hS QP.property Z₀S.property PP.property _ _ htLFT
   have hZ₁ : HasEtaleLocalProperty B S hS Z₁S.obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS Z₁S.property Z₀S.property πZ.hom
       hπZLFT hZ₀
   have hqmap : fieldMorphism B S hS Y
@@ -342,7 +344,7 @@ private theorem exists_etale_chart_point_of_class_eq {Y : (BigFppfOver B S hS)�
       ((schemePointRepresentative B S hS V v).class B S hS (yoneda.obj V)) = p.class B S hS Y) :
     ∃ (A : BigFppfOver B S hS) (j : A ⟶ p.siteObject) (l : A ⟶ V)
       (x : (BigFppfOver.toScheme B S hS).obj A),
-      Etale ((BigFppfOver.toScheme B S hS).map j) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j) ∧
       yoneda.map l ≫ g = yoneda.map j ≫ fieldMorphism B S hS Y p ∧
       (FieldValuedPoint.map B S hS (yoneda.obj A) (yoneda.map l)
         (schemePointRepresentative B S hS A x)).class B S hS (yoneda.obj V) =
@@ -533,13 +535,13 @@ theorem isLocallyNoetherianFiberAt_of_isLocallyOfFiniteType
   have hW : IsAlgebraicSpace B S hS (pullback f (fieldMorphism B S hS Y p)) :=
     isAlgebraicSpace_pullback B S hS f (fieldMorphism B S hS Y p) hX hP hY
   have hPNoetherian :
-      IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj p.siteObject) := by
-    change IsLocallyNoetherian (Spec (CommRingCat.of p.carrier))
-    exact isLocallyNoetherian_Spec.mpr inferInstance
+      AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj p.siteObject) := by
+    change AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (CommRingCat.of p.carrier))
+    exact AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
   have hPAtlas : HasEtaleLocalProperty B S hS (yoneda.obj p.siteObject)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     (exists_atlas_iff_of_representable B S hS (yoneda.obj p.siteObject)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) p.siteObject (Iso.refl _)).2 hPNoetherian
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) p.siteObject (Iso.refl _)).2 hPNoetherian
   exact isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hW hP
     (pullback.snd f (fieldMorphism B S hS Y p))
     (isLocallyOfFiniteType_pullback_snd B S hS hX hP hY _ _ hf) hPAtlas
@@ -563,7 +565,7 @@ attribute [local instance] etale_isStableUnderComposition
 /-- A property of morphisms of schemes stable under composition induces, by inverse image
 along the functor to schemes and passage to the relative property, a property of morphisms of
 presheaves on the big fppf site of `S` which is again stable under composition. -/
-theorem presheafProperty_comp (P : MorphismProperty Scheme.{u})
+theorem presheafProperty_comp (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderComposition] {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f)
@@ -575,7 +577,7 @@ theorem presheafProperty_comp (P : MorphismProperty Scheme.{u})
 morphism, that is the first projection of their fibre product, inherits the induced property
 of any property `P` of morphisms of schemes. No stability hypothesis on `P` is needed: a
 relative property is stable under base change by construction. -/
-theorem presheafProperty_pullback_fst (P : MorphismProperty Scheme.{u})
+theorem presheafProperty_pullback_fst (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z)
     (hg : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf g) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst f g) := by
@@ -586,7 +588,7 @@ theorem presheafProperty_pullback_fst (P : MorphismProperty Scheme.{u})
 
 /-- In a cartesian square of presheaves on the big fppf site of `S`, the side parallel to a
 morphism with the induced property of a property `P` of morphisms of schemes again has it. -/
-theorem presheafProperty_of_isPullback (P : MorphismProperty Scheme.{u})
+theorem presheafProperty_of_isPullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {X Y Z W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {a : W ⟶ X} {b : W ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (hsq : IsPullback a b f g)
     (hg : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf g) :
@@ -606,19 +608,19 @@ lemma isLocallyNoetherian_fiber_of_etale_pullback_chart
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y)
-    (hg : (MorphismProperty.inverseImage (@Etale.{u})
+    (hg : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ pullback f g) (h : U ⟶ V)
     (comm : a ≫ pullback.snd f g = yoneda.map h)
-    (haEtale : (MorphismProperty.inverseImage (@Etale.{u})
+    (haEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (v : (BigFppfOver.toScheme B S hS).obj V)
     (hf : IsLocallyNoetherianFiber B S hS f (pointsMap B S hS (yoneda.obj V) g
       ((schemePointRepresentative B S hS V v).class B S hS (yoneda.obj V)))) :
-    IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber v) := by
+    AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber v) := by
   let T := BigFppfOver.toScheme B S hS
   have hgEtale : IsEtale B S hS g := fun W φ hφ =>
-    presheafProperty_comp B S hS (@Etale.{u}) φ g hφ hg
+    presheafProperty_comp B S hS (@AlgebraicGeometry.Etale.{u}) φ g hφ hg
   let r := (schemePointRepresentative B S hS V v).siteHom
   let q := FieldValuedPoint.map B S hS (yoneda.obj V) g (schemePointRepresentative B S hS V v)
   have hpoint : pointsMap B S hS (yoneda.obj V) g
@@ -628,7 +630,7 @@ lemma isLocallyNoetherian_fiber_of_etale_pullback_chart
   have hall := (htfae.out 3 2).mp (by rw [← hpoint]; exact hf)
   have hlocal := hall V g v hgEtale hpoint
   change HasEtaleLocalProperty B S hS (pullback f (fieldMorphism B S hS Y q))
-    (fun Z : Scheme.{u} => IsLocallyNoetherian Z) at hlocal
+    (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z) at hlocal
   rw [fieldMorphism_map_yoneda B S hS Y g (schemePointRepresentative B S hS V v)] at hlocal
   let Uv := pullback h r
   let av : yoneda.obj Uv ⟶ pullback (pullback.snd f g) (yoneda.map r) :=
@@ -642,23 +644,23 @@ lemma isLocallyNoetherian_fiber_of_etale_pullback_chart
     · simp only [av, pullback.lift_snd]
       simpa [comm] using ((IsPullback.of_hasPullback h r).map yoneda).flip
     · simp only [av, pullback.lift_fst]
-  have havEtale := presheafProperty_of_isPullback B S hS (@Etale.{u}) hav haEtale
+  have havEtale := presheafProperty_of_isPullback B S hS (@AlgebraicGeometry.Etale.{u}) hav haEtale
   let e := pullbackLeftPullbackSndIso f g (yoneda.map r)
-  have hchartEtale : (MorphismProperty.inverseImage (@Etale.{u}) T).presheaf (av ≫ e.hom) :=
+  have hchartEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) T).presheaf (av ≫ e.hom) :=
     (MorphismProperty.cancel_right_of_respectsIso
-      (P := (MorphismProperty.inverseImage (@Etale.{u}) T).presheaf) av e.hom).mpr havEtale
+      (P := (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) T).presheaf) av e.hom).mpr havEtale
   have hFiber := isAlgebraicSpace_pullback B S hS f (yoneda.map r ≫ g) hX
     (isAlgebraicSpace_yoneda B S hS _) hY
-  have hUv : IsLocallyNoetherian (T.obj Uv) :=
+  have hUv : AlgebraicGeometry.IsLocallyNoetherian (T.obj Uv) :=
     (exists_atlas_iff_forall_etale B S hS _
-      (fun Z : Scheme.{u} => IsLocallyNoetherian Z) hFiber).mp hlocal Uv (av ≫ e.hom)
+      (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z) hFiber).mp hlocal Uv (av ≫ e.hom)
         hchartEtale
   have hr : T.map r = (T.obj V).fromSpecResidueField v :=
     toScheme_map_siteHom_schemePointRepresentative B S hS V v
   let eScheme : T.obj Uv ≅ pullback (T.map h) (T.map r) := PreservesPullback.iso T h r
   rw [hr] at eScheme
   exact ObjectProperty.IsClosedUnderIsomorphisms.of_iso
-    (P := fun Z : Scheme.{u} => IsLocallyNoetherian Z) eScheme hUv
+    (P := fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z) eScheme hUv
 
 /-- Base changing an étale chart of the target to the residue field of one of its points gives
 an étale scheme over the corresponding fibre of the algebraic space, so the chart morphism has
@@ -668,13 +670,13 @@ lemma locallyNoetherianFibers_of_etale_pullback_chart
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hf : HasLocallyNoetherianFibersAtPoints B S hS f)
     (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y)
-    (hg : (MorphismProperty.inverseImage (@Etale.{u})
+    (hg : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ pullback f g) (h : U ⟶ V)
     (comm : a ≫ pullback.snd f g = yoneda.map h)
-    (haEtale : (MorphismProperty.inverseImage (@Etale.{u})
+    (haEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
-    ∀ v, IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber v) := fun v =>
+    ∀ v, AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber v) := fun v =>
   isLocallyNoetherian_fiber_of_etale_pullback_chart B S hS hX hY f V g hg U a h comm haEtale v
     (hf _)
 
@@ -683,3 +685,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

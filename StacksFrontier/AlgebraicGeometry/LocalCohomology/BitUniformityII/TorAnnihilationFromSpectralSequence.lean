@@ -171,7 +171,7 @@ theorem exists_pow_le_annihilator_tor_quotient_pow_of_abutsTo [IsNoetherianRing 
     (hSS : ∀ (M : ModuleCat.{u} A) (i q : ℕ), t ≤ i → q₀ ≤ q →
       ∃ (r₀ : ℤ) (E : CohomologicalSpectralSequence (ModuleCat.{u} A) r₀)
         (H : ℤ → ModuleCat.{u} A) (s : ℤ) (hs : r₀ ≤ s),
-        SpectralSequence.AbutsTo E H ∧
+        CategoryTheory.SpectralSequence.AbutsTo E H ∧
         (∀ p : ℤ, p < 0 ∨ (N : ℤ) ≤ p → IsZero ((E.page s hs).X (p, -(i : ℤ) - p))) ∧
         (∀ p : ℤ, I ^ c ≤ Module.annihilator A ((E.page s hs).X (p, -(i : ℤ) - p))) ∧
         Nonempty (H (-(i : ℤ)) ≅
@@ -204,7 +204,7 @@ theorem exists_pow_le_annihilator_tor_quotient_pow_of_abutsTo_restrictScalars
     (hSS : ∀ (M : ModuleCat.{u} A) (i q : ℕ), t ≤ i → q₀ ≤ q →
       ∃ (r₀ : ℤ) (E : CohomologicalSpectralSequence (ModuleCat.{u} R) r₀)
         (H : ℤ → ModuleCat.{u} R) (s : ℤ) (hs : r₀ ≤ s),
-        SpectralSequence.AbutsTo E H ∧
+        CategoryTheory.SpectralSequence.AbutsTo E H ∧
         (∀ p : ℤ, p < 0 ∨ (N : ℤ) ≤ p → IsZero ((E.page s hs).X (p, -(i : ℤ) - p))) ∧
         (∀ p : ℤ, (I ^ c).map ρ ≤
           Module.annihilator R ((E.page s hs).X (p, -(i : ℤ) - p))) ∧

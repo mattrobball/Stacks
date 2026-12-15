@@ -48,20 +48,20 @@ namespace Stacks.PicardFunctor
 
 attribute [local instance] bigFppfOverCartesianMonoidal
 
-variable (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (k : Type u) [Field k] [IsAlgClosed k] {hk : B.Contains (Spec (.of k))}
-  (g : B.obj hX ⟶ B.obj hk) [IsCurve k (B.inclusion.map g)]
-  [IsProjectiveVariety k (B.inclusion.map g)] [Smooth (B.inclusion.map g)]
-  {P : BigFppfOver B (Spec (.of k)) hk} (R : (picardFunctor B hX hk g).RepresentableBy P)
+  (g : B.obj hX ⟶ B.obj hk) [AlgebraicGeometry.IsCurve k (B.inclusion.map g)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map g)] [Smooth (B.inclusion.map g)]
+  {P : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (R : (picardFunctor B hX hk g).RepresentableBy P)
 
 include R in
 /-- **The Picard scheme of a smooth projective curve is smooth of relative dimension the
 genus**, given an object `Hb` of the site representing `Hilb^g_{X/k}`. -/
-theorem smoothOfRelativeDimension_of_representsHilbert {Hb : BigFppfOver B (Spec (.of k)) hk}
+theorem smoothOfRelativeDimension_of_representsHilbert {Hb : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (hHb : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map g))
-      ((BigFppfOver.toOver B (Spec (.of k)) hk).obj Hb) (genus (B.inclusion.map g))) :
-    SmoothOfRelativeDimension (genus (B.inclusion.map g))
-      ((BigFppfOver.toOver B (Spec (.of k)) hk).obj P).hom := by
+      ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj Hb) (AlgebraicGeometry.genus (B.inclusion.map g))) :
+    SmoothOfRelativeDimension (AlgebraicGeometry.genus (B.inclusion.map g))
+      ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj P).hom := by
   set f := B.inclusion.map g
   have : IsProper f := inferInstance
   obtain ⟨F, W, i, j, hio, hopen, hjF, hjsurj, hjinj, hcov⟩ :=
@@ -69,14 +69,14 @@ theorem smoothOfRelativeDimension_of_representsHilbert {Hb : BigFppfOver B (Spec
   obtain ⟨-, hsm, -, -, -⟩ := Stacks.Hilbert.isProper_smooth_irreducible_dim_of_represents f
     (Stacks.Hilbert.exists_representsHilbertFunctorOfRank_of_isCurve f) hHb
   have := hsm
-  have : IsOpenImmersion ((BigFppfOver.toOver B (Spec (.of k)) hk).map i).left := hio
-  have hW : SmoothOfRelativeDimension (genus f)
-      ((BigFppfOver.toOver B (Spec (.of k)) hk).obj W).hom := by
-    rw [← Over.w ((BigFppfOver.toOver B (Spec (.of k)) hk).map i)]
-    simpa using (inferInstance : SmoothOfRelativeDimension (0 + genus f)
-      (((BigFppfOver.toOver B (Spec (.of k)) hk).map i).left ≫
-        ((BigFppfOver.toOver B (Spec (.of k)) hk).obj Hb).hom))
-  refine smoothOfRelativeDimension_of_representsOpen R (genus f) F hopen j hjF hjsurj hjinj
+  have : IsOpenImmersion ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).map i).left := hio
+  have hW : SmoothOfRelativeDimension (AlgebraicGeometry.genus f)
+      ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj W).hom := by
+    rw [← Over.w ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).map i)]
+    simpa using (inferInstance : SmoothOfRelativeDimension (0 + AlgebraicGeometry.genus f)
+      (((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).map i).left ≫
+        ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj Hb).hom))
+  refine smoothOfRelativeDimension_of_representsOpen R (AlgebraicGeometry.genus f) F hopen j hjF hjsurj hjinj
     (fun p => ?_) hW
   obtain ⟨T, x, t, r, hxt, hF⟩ := hcov p
   exact ⟨T, x, t, r, hxt, hF (toUnit T)⟩
@@ -86,11 +86,11 @@ include R in
 genus.** The Hilbert scheme `Hilb^g_{X/k}` is an object of every big fppf site containing
 `Spec k`, where it represents `Hilb^g_{X/k}` (`Stacks.Hilbert.representsHilbSiteObject`). -/
 theorem smoothOfRelativeDimension_picardScheme_of_representableBy :
-    SmoothOfRelativeDimension (genus (B.inclusion.map g))
-      ((BigFppfOver.toOver B (Spec (.of k)) hk).obj P).hom := by
+    SmoothOfRelativeDimension (AlgebraicGeometry.genus (B.inclusion.map g))
+      ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj P).hom := by
   have : IsProper (B.inclusion.map g) := inferInstance
   exact smoothOfRelativeDimension_of_representsHilbert B hX k g R
-    (Stacks.Hilbert.representsHilbSiteObject B hk (B.inclusion.map g) (genus (B.inclusion.map g)))
+    (Stacks.Hilbert.representsHilbSiteObject B hk (B.inclusion.map g) (AlgebraicGeometry.genus (B.inclusion.map g)))
 
 end Stacks.PicardFunctor
 

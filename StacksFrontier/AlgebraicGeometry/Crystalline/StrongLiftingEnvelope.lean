@@ -112,11 +112,13 @@ defining it.
 * [Stacks Project, Tag 07L6](https://stacks.math.columbia.edu/tag/07L6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **The strong lifting property of [Stacks, Tag 07K4].**  An `R`-algebra `S` has it when for
 every `R`-algebra `B` and every locally nilpotent ideal `L ⊆ B`, each `R`-algebra map
@@ -127,7 +129,7 @@ isolating it is that the lifting arguments of the crystalline chapter use smooth
 through it. -/
 def HasStrongLiftingProperty (R : Type u) (S : Type v) [CommRing R] [CommRing S]
     [Algebra R S] : Prop :=
-  ∀ (B : Type v) [CommRing B] [Algebra R B] (L : Ideal B), L.IsLocallyNilpotent →
+  ∀ (B : Type v) [CommRing B] [Algebra R B] (L : Ideal B), (Stacks.Ideal.IsLocallyNilpotent L) →
     ∀ g : S →ₐ[R] B ⧸ L, ∃ f : S →ₐ[R] B, (Ideal.Quotient.mkₐ R L).comp f = g
 
 namespace HasStrongLiftingProperty
@@ -143,7 +145,7 @@ exists along any surjection with locally nilpotent kernel, not only along a quot
 theorem exists_lift_of_surjective {R : Type u} {S : Type v} [CommRing R] [CommRing S]
     [Algebra R S] (h : HasStrongLiftingProperty R S) {B B' : Type v} [CommRing B] [CommRing B']
     [Algebra R B] [Algebra R B'] (φ : B →ₐ[R] B') (hφ : Function.Surjective φ)
-    (hker : (RingHom.ker (φ : B →+* B')).IsLocallyNilpotent) (g : S →ₐ[R] B') :
+    (hker : (Stacks.Ideal.IsLocallyNilpotent (RingHom.ker (φ : B →+* B')))) (g : S →ₐ[R] B') :
     ∃ f : S →ₐ[R] B, φ.comp f = g := by
   classical
   obtain ⟨f, hf⟩ := h B (RingHom.ker (φ : B →+* B')) hker
@@ -180,7 +182,7 @@ namespace Crystalline
 /-- The divided power ideal of a divided power ring in which `p` is nilpotent is locally
 nilpotent.  This is one direction of [Stacks, Tag 07GR]. -/
 theorem locallyNilpotent_dpIdeal {p : ℕ} (hp : p.Prime) (B : DividedPowerRing.{u})
-    (hpB : IsNilpotent (p : B)) : B.ideal.IsLocallyNilpotent := by
+    (hpB : IsNilpotent (p : B)) : (Stacks.Ideal.IsLocallyNilpotent B.ideal) := by
   have hq : IsNilpotent ((p : ℕ) : B ⧸ B.ideal) := by
     obtain ⟨n, hn⟩ := hpB
     refine ⟨n, ?_⟩
@@ -224,7 +226,7 @@ theorem exists_dpMorphism_envelope_of_hasStrongLiftingProperty {p : ℕ} (hp : p
   classical
   -- The divided power ideal of `B` is locally nilpotent by [Stacks, Tag 07GR], hence so is `L`.
   have hBnil := locallyNilpotent_dpIdeal hp B hpB
-  have hLnil : L.IsLocallyNilpotent := fun x hx => hBnil x (hL hx)
+  have hLnil : (Stacks.Ideal.IsLocallyNilpotent L) := fun x hx => hBnil x (hL hx)
   -- Lift `g` along `B → B ⧸ L` using the strong lifting property.
   let _ : Algebra (A : Type u) (B : Type u) := aB.toRingHom.toAlgebra
   let gA : P' →ₐ[(A : Type u)] (B : Type u) ⧸ L :=
@@ -301,3 +303,4 @@ theorem exists_dpMorphism_envelope_of_smooth {p : ℕ} (hp : p.Prime)
 end Crystalline
 
 end
+end Stacks

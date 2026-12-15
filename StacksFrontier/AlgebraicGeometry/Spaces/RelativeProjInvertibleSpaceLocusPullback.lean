@@ -48,12 +48,14 @@ with it, and collects the whole situation in `tag0D2Y`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
 
 universe u m
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable {s : RelativeProjSituation.{u, m}}
   {X X' : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type u} {f : X ⟶ s.space.obj}
@@ -120,3 +122,4 @@ theorem tag0D2Y (hX : IsAlgebraicSpace s.site s.base s.containsBase X) :
     fun g => R.locus_comap g⟩
 
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+end Stacks

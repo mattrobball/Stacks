@@ -31,7 +31,8 @@ every geometric fibre.
 
 public section
 
-open Polynomial TensorProduct
+namespace Stacks
+open _root_.Polynomial TensorProduct
 
 namespace Polynomial
 
@@ -102,3 +103,4 @@ theorem exists_isPrime_le_one_tmul_aeval_mem [Algebra.FiniteType A B] (a : A) (t
   rwa [aeval_one_tmul_map] at hmem
 
 end Polynomial
+end Stacks

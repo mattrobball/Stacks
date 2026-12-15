@@ -42,9 +42,10 @@ dual.
 * [Stacks Project, Tag 06GY](https://stacks.math.columbia.edu/tag/06GY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite IsLocalRing
+open _root_.CategoryTheory TopologicalSpace Opposite IsLocalRing
 open AlgebraicGeometry.SheafOfModules
 open Stacks.RelativeDifferentialStalkMap
 open Stacks.SmoothAtJacobian (relativeDifferentialStalk relativeDifferentialStalkModule)
@@ -64,8 +65,9 @@ noncomputable abbrev relativeCotangentSpace.isScalarTower {R A : Type*} [CommRin
 end Deformation
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X)
 
 /-! ### The scalar structures at a point -/
 
@@ -116,7 +118,7 @@ theorem algebraMap_residueFieldMapAlgebra :
   refine RingHom.ext fun z => ?_
   obtain ⟨y, rfl⟩ := IsLocalRing.residue_surjective z
   exact (congrArg (fun h => CommRingCat.Hom.hom h y)
-    (Scheme.residue_residueFieldMap f x)).symm
+    (AlgebraicGeometry.Scheme.residue_residueFieldMap f x)).symm
 
 /-! ### The cotangent space as a quotient of the maximal ideal -/
 
@@ -230,3 +232,4 @@ theorem dottedTangentArrowEquivDualRelativeCotangentSpace_apply_germ
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -31,15 +31,17 @@ invertible. This is the Yoneda argument of Stacks 0E5Q, `K'` being the dual of a
 * [Stacks Project, Tag 0E5Q](https://stacks.math.columbia.edu/tag/0E5Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.PullbackComparisonData
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
   [HasSheafify (smallEtaleRingedSite B S hS X.obj X.property).J AddCommGrpCat.{u}]
   [(smallEtaleRingedSite B S hS X.obj X.property).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -140,3 +142,4 @@ theorem isIso_compareWithPullbackTensor_of_mateEquiv
 end AlgebraicGeometry.Space.PullbackComparisonData
 
 end
+end Stacks

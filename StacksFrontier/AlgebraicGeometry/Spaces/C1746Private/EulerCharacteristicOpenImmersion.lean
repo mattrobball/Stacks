@@ -40,19 +40,21 @@ Stacks 0D2U both Euler characteristics are `χ(Z, G ⊗ i^*M)`.
 * [Stacks Project, Tag 0D2U](https://stacks.math.columbia.edu/tag/0D2U)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The Euler characteristic along a closed immersion, through the projection formula.** For a
 closed immersion `i : Z ⟶ Y`, a quasi-coherent `𝒪_Z`-module `G` and a quasi-coherent
@@ -61,9 +63,9 @@ closed immersion `i : Z ⟶ Y`, a quasi-coherent `𝒪_Z`-module `G` and a quasi
 theorem eulerCharacteristicAlong_tensor_modulePushforward_of_isClosedImmersion
     {Z Y : AlgebraicSpaces B S hS} (i : Z ⟶ Y) (hi : IsClosedImmersion B S hS i.hom)
     {V : BigFppfOver B S hS} (φ : Y.obj ⟶ yoneda.obj V) (k : Type u) [Field k]
-    (α : k →+* Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj V)))
-    (G : Modules.{u, u} B S hS Z.obj Z.property) (hG : G.IsQuasicoherentOnSite)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite) :
+    (α : k →+* AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj V)))
+    (G : Modules.{u, u} B S hS Z.obj Z.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     eulerCharacteristicAlong B S hS Y.obj Y.property k ((globalSectionsRingHom B S hS Y.obj
         Y.property φ).comp α)
         (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -76,11 +78,11 @@ theorem eulerCharacteristicAlong_tensor_modulePushforward_of_isClosedImmersion
             ((modulePullback B S hS i).obj M)) := by
   have haff := isAffineHom_of_isClosedImmersion B S hS i.hom hi
   have hrep := relativelyRepresentable_of_isAffineHom B S hS i haff
-  have hMqc : ((modulePullback B S hS i).obj M).IsQuasicoherentOnSite :=
+  have hMqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS i).obj M)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS i M hM
-  have hqc : (((Stacks.SheafOfModules.Tensor.sheafTensor
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (((Stacks.SheafOfModules.Tensor.sheafTensor
       (smallEtaleRingedSite B S hS Z.obj Z.property).O).obj G).obj
-        ((modulePullback B S hS i).obj M)).IsQuasicoherentOnSite :=
+        ((modulePullback B S hS i).obj M))) :=
     @Stacks.SheafOfModules.TensorLocalProperties.tensorSheaf_isQuasicoherentOnSite.{u + 1, u, u}
       _ _ (smallEtaleRingedSite B S hS Z.obj Z.property).J _ _ _
       (smallEtaleRingedSite B S hS Z.obj Z.property).O G ((modulePullback B S hS i).obj M) hG hMqc
@@ -96,12 +98,12 @@ and `φX ∘ α` on `X`, for any `φX = j ≫ φ`. -/
 theorem eulerCharacteristicAlong_tensor_modulePullback_of_isOpenImmersion
     {X Y : AlgebraicSpaces B S hS} (j : X ⟶ Y) (hj : IsOpenImmersion B S hS j.hom)
     {V : BigFppfOver B S hS} (φ : Y.obj ⟶ yoneda.obj V) (k : Type u) [Field k]
-    (α : k →+* Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj V)))
-    (N : Modules.{u, u} B S hS Y.obj Y.property) (hN : N.IsQuasicoherentOnSite)
+    (α : k →+* AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj V)))
+    (N : Modules.{u, u} B S hS Y.obj Y.property) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (hNft : SheafOfModules.IsFiniteTypeOnSite N)
     (hsupp : supportOfSheaf B S hS Y.obj ((SheafOfModules.toSheaf _).obj N) ⊆
       Set.range (pointsMap B S hS X.obj j.hom))
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (φX : X.obj ⟶ yoneda.obj V) (hφX : j.hom ≫ φ = φX) :
     eulerCharacteristicAlong B S hS Y.obj Y.property k ((globalSectionsRingHom B S hS Y.obj
         Y.property φ).comp α)
@@ -141,7 +143,7 @@ theorem eulerCharacteristicAlong_tensor_modulePullback_of_isOpenImmersion
   let eM : (modulePullback B S hS i').obj ((modulePullback B S hS j).obj M) ≅
       (modulePullback B S hS i).obj M :=
     (modulePullbackTriangle B S hS hi'j).symm.app M
-  have hjM : ((modulePullback B S hS j).obj M).IsQuasicoherentOnSite :=
+  have hjM : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS j).obj M)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS j M hM
   refine (eulerCharacteristicAlong_congr _ _ _ _ _ _ _
     (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -163,3 +165,4 @@ theorem eulerCharacteristicAlong_tensor_modulePullback_of_isOpenImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

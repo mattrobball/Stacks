@@ -47,13 +47,15 @@ finite type over a field whose irreducible components all have dimension `d` has
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A dense open subset of a locally Noetherian scheme contains every generic point of an
 irreducible component: the statement is local, and an affine open subscheme of a locally
@@ -64,27 +66,27 @@ private alias mem_of_mem_genericPoints_of_dense_scheme :=
 /-- If a fibre has dimension more than `b`, then some piece of relative dimension exceeding `b`
 has that point of the base in its image: the generic point of a component of the fibre of maximal
 dimension lies in one of the pieces. -/
-private theorem exists_relativeDimension_image_mem {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
-    [LocallyOfFinitePresentation f] (U : ℕ → X.Opens)
+private theorem exists_relativeDimension_image_mem {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (U : ℕ → X.Opens)
     (hdense : ∀ y : Y, Dense ((f.fiberι y) ⁻¹' ((iSup U : X.Opens) : Set X)))
     (hrel : ∀ d : ℕ, RelativeDimension ((U d).ι ≫ f) d) (b : WithBot ℕ∞) {y : Y}
-    (hy : b < f.fiberDimension y) :
+    (hy : b < (AlgebraicGeometry.Scheme.Hom.fiberDimension f y)) :
     ∃ d : ℕ, b < (d : WithBot ℕ∞) ∧ y ∈ f '' (U d : Set X) := by
-  have hq : LocallyOfFiniteType (f.fiberToSpecResidueField y) := by
-    change LocallyOfFiniteType (Limits.pullback.snd f (Y.fromSpecResidueField y))
+  have hq : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField y) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd f (Y.fromSpecResidueField y))
     infer_instance
   have hdim : b < topologicalKrullDim (f.fiber y) := hy
-  rw [topologicalKrullDim_eq_iSup_localKrullDim] at hdim
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim] at hdim
   obtain ⟨x, hx⟩ := lt_iSup_iff.1 hdim
-  rw [← topologicalKrullDimAt_eq_localKrullDim] at hx
+  rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim] at hx
   obtain ⟨Z, hZ, hxZ, hZdim⟩ :=
     exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt
       (Y.residueField y) (f.fiber y) (f.fiberToSpecResidueField y) x
   let c : irreducibleComponents (f.fiber y) := ⟨Z, hZ⟩
   let η : f.fiber y := (genericPoints.ofComponent c).val
   have hηZ : closure ({η} : Set (f.fiber y)) = Z := genericPoints.isGenericPoint_ofComponent c
-  have : IsLocallyNoetherian (f.fiber y) :=
-    LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
   obtain ⟨d, hηd⟩ : ∃ d : ℕ, f.fiberι y η ∈ U d :=
     Opens.mem_iSup.mp (mem_of_mem_genericPoints_of_dense_scheme (f.fiber y)
       ((iSup U).is_open'.preimage (f.fiberι y).continuous) (hdense y)
@@ -109,13 +111,13 @@ private theorem exists_relativeDimension_image_mem {X Y : Scheme.{u}} (f : X ⟶
 /-- **Stacks Project, Tag 0D4H.** The dimension-of-fibres function of a flat morphism of finite
 presentation is lower semicontinuous. -/
 @[stacks 0D4H]
-public lemma lowerSemicontinuous_fiberDimension {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
-    (hf : FinitePresentation f) : LowerSemicontinuous f.fiberDimension := by
-  have : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+public lemma lowerSemicontinuous_fiberDimension {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f]
+    (hf : FinitePresentation f) : LowerSemicontinuous (AlgebraicGeometry.Scheme.Hom.fiberDimension f) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
   obtain ⟨U, hdense, hrel⟩ := exists_open_relativeDimension_fiberwise_dense f
   rw [lowerSemicontinuous_iff_isOpen_preimage]
   intro b
-  have hlevel : f.fiberDimension ⁻¹' Set.Ioi b =
+  have hlevel : (AlgebraicGeometry.Scheme.Hom.fiberDimension f) ⁻¹' Set.Ioi b =
       ⋃ d : {d : ℕ // b < (d : WithBot ℕ∞)}, f '' (U d.val : Set X) := by
     ext y
     simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_Ioi]
@@ -134,3 +136,4 @@ public lemma lowerSemicontinuous_fiberDimension {X Y : Scheme.{u}} (f : X ⟶ Y)
 end AlgebraicGeometry
 
 end
+end Stacks

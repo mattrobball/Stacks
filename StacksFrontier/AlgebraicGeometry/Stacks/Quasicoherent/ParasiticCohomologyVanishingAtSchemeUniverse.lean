@@ -29,18 +29,20 @@ a parasitic module is parasitic, and at `u + 1` the vanishing is
 * [Stacks Project, Tag 0775](https://stacks.math.columbia.edu/tag/0775)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 
 universe u w t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FlatFppf.hasSheafify_fppf_addCommGrpCat
   FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0775** part (1), for the fppf topology, at the module universe `u` of the schemes.
 Let `𝒳` be an algebraic stack and `ℱ` a parasitic sheaf of `𝒪_𝒳`-modules (**Stacks 0773**).
@@ -69,9 +71,9 @@ theorem isZero_fppfModuleCohomology_of_isParasitic_atSchemeUniverse
     (isZero_ext_uliftUnit_of_isParasitic.{u, w, u + 1} (Or.inr rfl)
       ((fppfModulesULift B S hS 𝒳).obj N) (fun x hx =>
         @Equiv.subsingleton _ _ Equiv.ulift (hN x hx)) i)
-  have : Subsingleton (Ext.{u + 1} (SheafOfModules.unit _) N i) :=
+  have : Subsingleton (Abelian.Ext.{u + 1} (SheafOfModules.unit _) N i) :=
     AddCommGrpCat.subsingleton_of_isZero h
-  have : Subsingleton (Ext.{t} (SheafOfModules.unit _) N i) :=
+  have : Subsingleton (Abelian.Ext.{t} (SheafOfModules.unit _) N i) :=
     Ext.chgUniv.{u + 1, t}.subsingleton
   exact @AddCommGrpCat.isZero_of_subsingleton _ this
 
@@ -136,3 +138,4 @@ end SiteKind
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

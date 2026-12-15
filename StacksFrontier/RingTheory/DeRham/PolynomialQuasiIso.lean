@@ -65,7 +65,8 @@ instance of evaluation at `0` is enabled: with that instance `A[X] ⊗_A Ω[A⁄
 * [Stacks 0FUI](https://stacks.math.columbia.edu/tag/0FUI), the Poincaré lemma
 -/
 
-open CategoryTheory Function Polynomial
+namespace Stacks
+open _root_.CategoryTheory Function _root_.Polynomial
 
 open scoped TensorProduct
 
@@ -76,6 +77,7 @@ noncomputable section
 universe u
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 section WedgeLeft
 
@@ -85,49 +87,49 @@ variable {R : Type*} [CommRing R] {M N : Type*} [AddCommGroup M] [Module R M]
 /-- Wedging by the zero vector is the zero map. -/
 @[simp]
 theorem wedgeLeft_zero (n : ℕ) : wedgeLeft (R := R) (M := M) 0 n = 0 := by
-  refine linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
+  refine exteriorPower.linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
   simp only [LinearMap.compAlternatingMap_apply, wedgeLeft_ιMulti, LinearMap.zero_apply]
-  exact (ιMulti R (n + 1)).map_coord_zero 0 (by simp)
+  exact (exteriorPower.ιMulti R (n + 1)).map_coord_zero 0 (by simp)
 
 /-- Wedging by a vector is additive in the vector. -/
 theorem wedgeLeft_add (e e' : M) (n : ℕ) :
     wedgeLeft (R := R) (e + e') n = wedgeLeft e n + wedgeLeft e' n := by
-  refine linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
+  refine exteriorPower.linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
   simp only [LinearMap.compAlternatingMap_apply, wedgeLeft_ιMulti, LinearMap.add_apply]
   rw [show (Fin.cons (e + e') v : Fin (n + 1) → M) =
       Function.update (Fin.cons e v) 0 (e + e') from by
     funext i; refine Fin.cases ?_ ?_ i <;> simp]
-  rw [(ιMulti R (n + 1)).map_update_add]
+  rw [(exteriorPower.ιMulti R (n + 1)).map_update_add]
   congr 1 <;> congr 1 <;> funext i <;> refine Fin.cases ?_ ?_ i <;> simp
 
 /-- Wedging by a vector is homogeneous in the vector. -/
 theorem wedgeLeft_smul (c : R) (e : M) (n : ℕ) :
     wedgeLeft (R := R) (c • e) n = c • wedgeLeft e n := by
-  refine linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
+  refine exteriorPower.linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
   simp only [LinearMap.compAlternatingMap_apply, wedgeLeft_ιMulti, LinearMap.smul_apply]
   rw [show (Fin.cons (c • e) v : Fin (n + 1) → M) =
       Function.update (Fin.cons e v) 0 (c • e) from by
     funext i; refine Fin.cases ?_ ?_ i <;> simp]
-  rw [(ιMulti R (n + 1)).map_update_smul (Fin.cons e v) 0 c e]
+  rw [(exteriorPower.ιMulti R (n + 1)).map_update_smul (Fin.cons e v) 0 c e]
   congr 2
   funext i; refine Fin.cases ?_ ?_ i <;> simp
 
 /-- Wedging by a vector is natural: pushing forward along `f` and wedging by `e` is wedging by
 `f e` and pushing forward. -/
 theorem map_comp_wedgeLeft' (f : M →ₗ[R] N) (e : M) (n : ℕ) :
-    map (n + 1) f ∘ₗ wedgeLeft e n = wedgeLeft (f e) n ∘ₗ map n f := by
-  refine linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
-  simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, comp_apply,
-    wedgeLeft_ιMulti, map_apply_ιMulti]
+    exteriorPower.map (n + 1) f ∘ₗ wedgeLeft e n = wedgeLeft (f e) n ∘ₗ exteriorPower.map n f := by
+  refine exteriorPower.linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
+  simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, Function.comp_apply,
+    wedgeLeft_ιMulti, exteriorPower.map_apply_ιMulti]
   congr 1
   funext i; refine Fin.cases ?_ ?_ i <;> simp
 
 /-- Contraction is natural: contracting the image of `f` against `φ` is the image of the
 contraction against `φ ∘ f`. -/
 theorem contraction_comp_map' (φ : N →ₗ[R] R) (f : M →ₗ[R] N) (n : ℕ) :
-    contraction φ n ∘ₗ map (n + 1) f = map n f ∘ₗ contraction (φ ∘ₗ f) n := by
-  refine linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
-  simp only [LinearMap.compAlternatingMap_apply, comp_apply, map_apply_ιMulti,
+    contraction φ n ∘ₗ exteriorPower.map (n + 1) f = exteriorPower.map n f ∘ₗ contraction (φ ∘ₗ f) n := by
+  refine exteriorPower.linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
+  simp only [LinearMap.compAlternatingMap_apply, Function.comp_apply, exteriorPower.map_apply_ιMulti,
     contraction_ιMulti, map_sum, map_zsmul, map_smul, LinearMap.comp_apply]
   rfl
 
@@ -135,12 +137,12 @@ theorem contraction_comp_map' (φ : N →ₗ[R] R) (f : M →ₗ[R] N) (n : ℕ)
 `e ∧ f_*(·)`. -/
 theorem contraction_comp_wedgeLeft_comp_map_eq_zero (φ : N →ₗ[R] R) (f : M →ₗ[R] N) (e : N)
     (he : φ e = 0) (hf : φ ∘ₗ f = 0) (n : ℕ) :
-    contraction φ n ∘ₗ wedgeLeft e n ∘ₗ map n f = 0 := by
-  refine linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
+    contraction φ n ∘ₗ wedgeLeft e n ∘ₗ exteriorPower.map n f = 0 := by
+  refine exteriorPower.linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
   have hf' (m : M) : φ (f m) = 0 := by
     rw [← LinearMap.comp_apply, hf, LinearMap.zero_apply]
-  simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, comp_apply,
-    map_apply_ιMulti, wedgeLeft_ιMulti, contraction_ιMulti, LinearMap.zero_apply]
+  simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, Function.comp_apply,
+    exteriorPower.map_apply_ιMulti, wedgeLeft_ιMulti, contraction_ιMulti, LinearMap.zero_apply]
   refine Finset.sum_eq_zero fun i _ ↦ ?_
   refine Fin.cases ?_ ?_ i
   · simp [he]
@@ -177,8 +179,8 @@ variable {R S M N : Type*} [CommRing R] [CommRing S] [Algebra R S]
 theorem mapTower_comp_wedgeLeft (f : M →ₗ[R] N) (e : M) (n : ℕ) :
     mapTower (S := S) (n + 1) f ∘ₗ wedgeLeft e n =
       (wedgeLeft (f e) n).restrictScalars R ∘ₗ mapTower (S := S) n f := by
-  refine linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
-  simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, comp_apply,
+  refine exteriorPower.linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
+  simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, Function.comp_apply,
     wedgeLeft_ιMulti, mapTower_ιMulti, LinearMap.coe_restrictScalars]
   congr 1
   funext i; refine Fin.cases ?_ ?_ i <;> simp
@@ -188,6 +190,7 @@ end Tower
 end exteriorPower
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 section Rat
 
@@ -195,24 +198,24 @@ variable (R A : Type*) [CommRing R] [CommRing A] [Algebra R A] [Algebra ℚ A]
 
 /-- A derivation of a `ℚ`-algebra kills the rationals: the denominator of `q` is a unit, and
 multiplying `d q` by it gives the differential of an integer. -/
-theorem D_algebraMap_rat (q : ℚ) : D R A (algebraMap ℚ A q) = 0 := by
-  have hden : ((q.den : A)) • D R A (algebraMap ℚ A q) = 0 := by
+theorem D_algebraMap_rat (q : ℚ) : KaehlerDifferential.D R A (algebraMap ℚ A q) = 0 := by
+  have hden : ((q.den : A)) • KaehlerDifferential.D R A (algebraMap ℚ A q) = 0 := by
     have hq : algebraMap ℚ A q * (q.den : A) = (q.num : A) := by
       rw [← map_natCast (algebraMap ℚ A) q.den, ← map_mul, ← map_intCast (algebraMap ℚ A) q.num]
       exact congrArg _ (by exact_mod_cast q.mul_den_eq_num)
-    have h := (D R A).leibniz (algebraMap ℚ A q) ((q.den : A))
+    have h := (KaehlerDifferential.D R A).leibniz (algebraMap ℚ A q) ((q.den : A))
     rw [hq, Derivation.map_intCast, Derivation.map_natCast, smul_zero, zero_add] at h
     exact h.symm
   have hu : algebraMap ℚ A ((q.den : ℚ)⁻¹) * (q.den : A) = 1 := by
     rw [← map_natCast (algebraMap ℚ A) q.den, ← map_mul, inv_mul_cancel₀ (by positivity), map_one]
-  calc D R A (algebraMap ℚ A q)
-      = (1 : A) • D R A (algebraMap ℚ A q) := (one_smul A _).symm
-    _ = algebraMap ℚ A ((q.den : ℚ)⁻¹) • ((q.den : A) • D R A (algebraMap ℚ A q)) := by
+  calc KaehlerDifferential.D R A (algebraMap ℚ A q)
+      = (1 : A) • KaehlerDifferential.D R A (algebraMap ℚ A q) := (one_smul A _).symm
+    _ = algebraMap ℚ A ((q.den : ℚ)⁻¹) • ((q.den : A) • KaehlerDifferential.D R A (algebraMap ℚ A q)) := by
         rw [smul_smul, hu]
     _ = 0 := by rw [hden, smul_zero]
 
 /-- The universal derivation of a `ℚ`-algebra is `ℚ`-linear. -/
-theorem D_rat_smul (c : ℚ) (a : A) : D R A (c • a) = c • D R A a := by
+theorem D_rat_smul (c : ℚ) (a : A) : KaehlerDifferential.D R A (c • a) = c • KaehlerDifferential.D R A a := by
   rw [Algebra.smul_def, Derivation.leibniz, D_algebraMap_rat, smul_zero, add_zero,
     algebraMap_smul]
 
@@ -225,50 +228,50 @@ variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 /-- The Leibniz rule for the de Rham differential: `d (b ξ) = d b ∧ ξ + b dξ`. -/
 theorem deRhamDifferential_smul (p : ℕ) (b : B) (ξ : ⋀[B]^p (Ω[B⁄A])) :
     deRhamDifferential (A := A) p (b • ξ) =
-      exteriorPower.wedgeLeft (D A B b) p ξ + b • deRhamDifferential (A := A) p ξ := by
+      exteriorPower.wedgeLeft (KaehlerDifferential.D A B b) p ξ + b • deRhamDifferential (A := A) p ξ := by
   refine LinearMap.congr_fun (LinearMap.ext_on
-    (Crystalline.span_range_smul_ιMulti_eq_top (R := A) (D A B) (span_range_derivation A B) p)
+    (Crystalline.span_range_smul_ιMulti_eq_top (R := A) (KaehlerDifferential.D A B) (KaehlerDifferential.span_range_derivation A B) p)
     (f := (deRhamDifferential (A := A) p) ∘ₗ
       (DistribSMul.toLinearMap A (⋀[B]^p (Ω[B⁄A])) b))
-    (g := (exteriorPower.wedgeLeft (D A B b) p).restrictScalars A +
+    (g := (exteriorPower.wedgeLeft (KaehlerDifferential.D A B b) p).restrictScalars A +
       (DistribSMul.toLinearMap A (⋀[B]^(p + 1) (Ω[B⁄A])) b) ∘ₗ deRhamDifferential (A := A) p)
     ?_) ξ
   rintro _ ⟨v, rfl⟩
-  have htail : (fun i : Fin p ↦ D A B (Function.update v 0 (b * v 0) i.succ)) =
-      fun i : Fin p ↦ D A B (v i.succ) := by
+  have htail : (fun i : Fin p ↦ KaehlerDifferential.D A B (Function.update v 0 (b * v 0) i.succ)) =
+      fun i : Fin p ↦ KaehlerDifferential.D A B (v i.succ) := by
     funext i; rw [Function.update_of_ne (Fin.succ_ne_zero i)]
-  have hupd : (fun i ↦ D A B (Function.update v 0 (b * v 0) i)) =
-      Function.update (fun j ↦ D A B (v j)) 0 (D A B (b * v 0)) := by
+  have hupd : (fun i ↦ KaehlerDifferential.D A B (Function.update v 0 (b * v 0) i)) =
+      Function.update (fun j ↦ KaehlerDifferential.D A B (v j)) 0 (KaehlerDifferential.D A B (b * v 0)) := by
     funext i
     refine Fin.cases ?_ ?_ i
     · simp
     · intro j; simp
-  have hcons : (Fin.cons (D A B b) (fun i ↦ D A B (v i.succ)) : Fin (p + 1) → Ω[B⁄A]) =
-      Function.update (fun j ↦ D A B (v j)) 0 (D A B b) := by
+  have hcons : (Fin.cons (KaehlerDifferential.D A B b) (fun i ↦ KaehlerDifferential.D A B (v i.succ)) : Fin (p + 1) → Ω[B⁄A]) =
+      Function.update (fun j ↦ KaehlerDifferential.D A B (v j)) 0 (KaehlerDifferential.D A B b) := by
     funext i
     refine Fin.cases ?_ ?_ i
     · simp
     · intro j; simp
   have hleft : deRhamDifferential (A := A) p
-      ((b * v 0) • exteriorPower.ιMulti B p fun i ↦ D A B (v i.succ)) =
-      b • exteriorPower.ιMulti B (p + 1) (fun j ↦ D A B (v j)) +
+      ((b * v 0) • exteriorPower.ιMulti B p fun i ↦ KaehlerDifferential.D A B (v i.succ)) =
+      b • exteriorPower.ιMulti B (p + 1) (fun j ↦ KaehlerDifferential.D A B (v j)) +
         v 0 • exteriorPower.ιMulti B (p + 1)
-          (Function.update (fun j ↦ D A B (v j)) 0 (D A B b)) := by
+          (Function.update (fun j ↦ KaehlerDifferential.D A B (v j)) 0 (KaehlerDifferential.D A B b)) := by
     have h := deRhamDifferential_smul_ιMulti_D (A := A) p (Function.update v 0 (b * v 0))
     rw [Function.update_self, htail, hupd] at h
     rw [h, Derivation.leibniz, (exteriorPower.ιMulti B (p + 1)).map_update_add,
       (exteriorPower.ιMulti B (p + 1)).map_update_smul,
       (exteriorPower.ιMulti B (p + 1)).map_update_smul,
-      Function.update_eq_self 0 (fun j ↦ D A B (v j))]
-  simp only [LinearMap.coe_comp, comp_apply, LinearMap.add_apply, LinearMap.coe_restrictScalars,
+      Function.update_eq_self 0 (fun j ↦ KaehlerDifferential.D A B (v j))]
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.add_apply, LinearMap.coe_restrictScalars,
     DistribSMul.toLinearMap_apply, smul_smul, hleft, map_smul,
     exteriorPower.wedgeLeft_ιMulti, hcons, deRhamDifferential_smul_ιMulti_D]
   abel
 
 /-- The de Rham differential anticommutes with wedging by an exact one-form. -/
 theorem deRhamDifferential_wedgeLeft_D (p : ℕ) (b : B) (ξ : ⋀[B]^p (Ω[B⁄A])) :
-    deRhamDifferential (A := A) (p + 1) (exteriorPower.wedgeLeft (D A B b) p ξ) =
-      -exteriorPower.wedgeLeft (D A B b) (p + 1) (deRhamDifferential (A := A) p ξ) := by
+    deRhamDifferential (A := A) (p + 1) (exteriorPower.wedgeLeft (KaehlerDifferential.D A B b) p ξ) =
+      -exteriorPower.wedgeLeft (KaehlerDifferential.D A B b) (p + 1) (deRhamDifferential (A := A) p ξ) := by
   have h := deRhamDifferential_comp_self (A := A) p (b • ξ)
   rw [deRhamDifferential_smul, map_add, deRhamDifferential_smul,
     deRhamDifferential_comp_self p ξ, smul_zero, add_zero] at h
@@ -282,14 +285,14 @@ variable (R A B : Type u) [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [
 /-- The maps induced by a tower `A → B` are compatible with wedging by a one-form. -/
 theorem mapExteriorPower_wedgeLeft (p : ℕ) (α : Ω[A⁄R]) (ω : ⋀[A]^p (Ω[A⁄R])) :
     mapExteriorPower R A B (p + 1) (exteriorPower.wedgeLeft α p ω) =
-      exteriorPower.wedgeLeft (map R R A B α) p (mapExteriorPower R A B p ω) :=
-  LinearMap.congr_fun (exteriorPower.mapTower_comp_wedgeLeft (S := B) (map R R A B) α p) ω
+      exteriorPower.wedgeLeft (KaehlerDifferential.map R R A B α) p (mapExteriorPower R A B p ω) :=
+  LinearMap.congr_fun (exteriorPower.mapTower_comp_wedgeLeft (S := B) (KaehlerDifferential.map R R A B) α p) ω
 
 end KaehlerDifferential
 
 namespace PolynomialDeRham
 
-open KaehlerDifferential
+open KaehlerDifferential _root_.KaehlerDifferential
 
 /-! ### The degreewise decomposition -/
 
@@ -472,7 +475,7 @@ theorem deRhamProdEquiv_symm_apply (p : ℕ) (ζ : A[X] ⊗[A] ↥(⋀[A]^(p + 1
 theorem mapBaseChangePow_comp_coeffProjPow_zero :
     mapBaseChangePow R A 0 ∘ₗ coeffProjPow R A 0 = LinearMap.id := by
   refine exteriorPower.linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
-  simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, comp_apply,
+  simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, Function.comp_apply,
     coeffProjPow, mapBaseChangePow, exteriorPower.map_apply_ιMulti, LinearMap.id_coe, id_eq]
   congr 1
   funext i
@@ -518,7 +521,7 @@ theorem mapExteriorPower_eq_mapBaseChangePow (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A�
       ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p).toLinearMap.restrictScalars A)
         ∘ₗ TensorProduct.mk A A[X] (↥(⋀[A]^p (Ω[A⁄R]))) 1)
     (AlternatingMap.ext fun v ↦ ?_)) ω
-  simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, comp_apply,
+  simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, Function.comp_apply,
     LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, TensorProduct.mk_apply,
     mapExteriorPower_ιMulti, exteriorPower.baseChangeEquiv_tmul_ιMulti, one_smul,
     mapBaseChangePow, exteriorPower.map_apply_ιMulti]
@@ -601,18 +604,18 @@ variable (R A : Type u) [CommRing R] [CommRing A] [Algebra R A] [Algebra ℚ A]
 
 /-- Antidifferentiation in `X` commutes with differentiation of the coefficients. -/
 theorem coeffDerivation_integral (q : A[X]) :
-    coeffDerivation R A (integral q) =
-      LinearMap.rTensor (Ω[A⁄R]) (integral (A := A)) (coeffDerivation R A q) := by
+    coeffDerivation R A (Polynomial.integral q) =
+      LinearMap.rTensor (Ω[A⁄R]) (Polynomial.integral (A := A)) (coeffDerivation R A q) := by
   induction q using Polynomial.induction_on' with
   | add p q hp hq => simp only [map_add, hp, hq]
   | monomial n a =>
       have hsm : ((n : ℚ) + 1)⁻¹ • D R A a = algebraMap ℚ A (((n : ℚ) + 1)⁻¹) • D R A a :=
         (algebraMap_smul A _ _).symm
-      rw [integral_monomial, coeffDerivation_monomial, coeffDerivation_monomial,
+      rw [Polynomial.integral_monomial, coeffDerivation_monomial, coeffDerivation_monomial,
         LinearMap.rTensor_tmul, D_rat_smul, hsm, TensorProduct.tmul_smul,
         TensorProduct.smul_tmul']
       congr 1
-      rw [smul_eq_C_mul, C_mul_X_pow_eq_monomial, X_pow_eq_monomial, integral_monomial,
+      rw [smul_eq_C_mul, C_mul_X_pow_eq_monomial, X_pow_eq_monomial, Polynomial.integral_monomial,
         Algebra.smul_def, mul_one]
 
 /-- Antidifferentiation in `X` of the `dX`-free part of a relative `p`-form: in the
@@ -621,7 +624,7 @@ decomposition `Ω^p_{A[X]/R} ≅ (A[X] ⊗_A Ω^p_{A/R}) ⊕ (A[X] dX ⊗_A Ω^{
 def integralPow (p : ℕ) : ⋀[A[X]]^p (Ω[A[X]⁄R]) →ₗ[R] ⋀[A[X]]^p (Ω[A[X]⁄R]) :=
   (mapBaseChangePow R A p).restrictScalars R ∘ₗ
     ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p).toLinearMap.restrictScalars R ∘ₗ
-      ((LinearMap.rTensor (↥(⋀[A]^p (Ω[A⁄R]))) (integral (A := A))).restrictScalars R ∘ₗ
+      ((LinearMap.rTensor (↥(⋀[A]^p (Ω[A⁄R]))) (Polynomial.integral (A := A))).restrictScalars R ∘ₗ
         ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p).symm.toLinearMap.restrictScalars R ∘ₗ
           (coeffProjPow R A p).restrictScalars R)))
 
@@ -630,7 +633,7 @@ coefficient component of a form. -/
 theorem integralPow_apply (p : ℕ) (x : ↥(⋀[A[X]]^p (Ω[A[X]⁄R]))) :
     integralPow R A p x =
       mapBaseChangePow R A p (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p
-        (LinearMap.rTensor (↥(⋀[A]^p (Ω[A⁄R]))) (integral (A := A))
+        (LinearMap.rTensor (↥(⋀[A]^p (Ω[A⁄R]))) (Polynomial.integral (A := A))
           ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p).symm
             (coeffProjPow R A p x)))) := rfl
 
@@ -638,7 +641,7 @@ theorem integralPow_apply (p : ℕ) (x : ↥(⋀[A[X]]^p (Ω[A[X]⁄R]))) :
 on the polynomial. -/
 theorem integralPow_smul_mapExteriorPower (p : ℕ) (g : A[X]) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
     integralPow R A p (g • mapExteriorPower R A A[X] p ω) =
-      integral g • mapExteriorPower R A A[X] p ω := by
+      Polynomial.integral g • mapExteriorPower R A A[X] p ω := by
   have hcoeff : coeffProjPow R A p (g • mapExteriorPower R A A[X] p ω) =
       exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p (g ⊗ₜ[A] ω) := by
     rw [mapExteriorPower_eq_mapBaseChangePow, ← map_smul, coeffProjPow_mapBaseChangePow,
@@ -654,7 +657,7 @@ theorem integralPow_wedgeLeft_mapBaseChange (p : ℕ) (ζ : A[X] ⊗[A] Ω[A⁄R
     integralPow R A (p + 1) (exteriorPower.wedgeLeft (mapBaseChange R A A[X] ζ) p
         (mapExteriorPower R A A[X] p ω)) =
       exteriorPower.wedgeLeft
-        (mapBaseChange R A A[X] (LinearMap.rTensor (Ω[A⁄R]) (integral (A := A)) ζ)) p
+        (mapBaseChange R A A[X] (LinearMap.rTensor (Ω[A⁄R]) (Polynomial.integral (A := A)) ζ)) p
         (mapExteriorPower R A A[X] p ω) := by
   induction ζ using TensorProduct.inductionOn with
   | tmul g α =>
@@ -698,7 +701,7 @@ theorem inclHomotopyMap_deRhamDifferential_smul (p : ℕ) (g : A[X])
     rw [deRhamDifferential_smul_mapExteriorPower, map_add, map_add, map_smul, map_smul,
       contraction_wedgeLeft_mapBaseChange_mapExteriorPower, contraction_wedgeLeft_mapExteriorPower,
       contraction_mapExteriorPower, smul_zero, zero_add, add_zero]
-  rw [inclHomotopyMap_apply, hK, integralPow_smul_mapExteriorPower, integral_derivative]
+  rw [inclHomotopyMap_apply, hK, integralPow_smul_mapExteriorPower, Polynomial.integral_derivative]
 
 /-- The homotopy identity on the forms divisible by `dX`: there the homotopy operator alone
 accounts for the whole form. -/
@@ -712,20 +715,20 @@ theorem inclHomotopy_comm_wedgeLeft (p : ℕ) (g : A[X]) (ω : ↥(⋀[A]^p (Ω[
       g • exteriorPower.wedgeLeft (D R A[X] (X : A[X])) p
         (mapExteriorPower R A A[X] p ω) := by
   have hh : inclHomotopyMap R A p (g • exteriorPower.wedgeLeft (D R A[X] (X : A[X])) p
-      (mapExteriorPower R A A[X] p ω)) = integral g • mapExteriorPower R A A[X] p ω := by
+      (mapExteriorPower R A A[X] p ω)) = Polynomial.integral g • mapExteriorPower R A A[X] p ω := by
     rw [inclHomotopyMap_apply, map_smul, contraction_wedgeLeft_mapExteriorPower,
       integralPow_smul_mapExteriorPower]
   have hdh : deRhamDifferential (A := R) p (inclHomotopyMap R A p
       (g • exteriorPower.wedgeLeft (D R A[X] (X : A[X])) p
         (mapExteriorPower R A A[X] p ω))) =
       exteriorPower.wedgeLeft
-          (mapBaseChange R A A[X] (coeffDerivation R A (integral g))) p
+          (mapBaseChange R A A[X] (coeffDerivation R A (Polynomial.integral g))) p
           (mapExteriorPower R A A[X] p ω) +
         g • exteriorPower.wedgeLeft (D R A[X] (X : A[X])) p
           (mapExteriorPower R A A[X] p ω) +
-        integral g • mapExteriorPower R A A[X] (p + 1)
+        Polynomial.integral g • mapExteriorPower R A A[X] (p + 1)
           (deRhamDifferential (A := R) p ω) := by
-    rw [hh, deRhamDifferential_smul_mapExteriorPower, derivative_integral]
+    rw [hh, deRhamDifferential_smul_mapExteriorPower, Polynomial.derivative_integral]
   have hdy : deRhamDifferential (A := R) (p + 1)
       (g • exteriorPower.wedgeLeft (D R A[X] (X : A[X])) p
         (mapExteriorPower R A A[X] p ω)) =
@@ -754,9 +757,9 @@ theorem inclHomotopy_comm_wedgeLeft (p : ℕ) (g : A[X]) (ω : ↥(⋀[A]^p (Ω[
       (g • exteriorPower.wedgeLeft (D R A[X] (X : A[X])) p
         (mapExteriorPower R A A[X] p ω))) =
       -exteriorPower.wedgeLeft
-          (mapBaseChange R A A[X] (coeffDerivation R A (integral g))) p
+          (mapBaseChange R A A[X] (coeffDerivation R A (Polynomial.integral g))) p
           (mapExteriorPower R A A[X] p ω) -
-        integral g • mapExteriorPower R A A[X] (p + 1)
+        Polynomial.integral g • mapExteriorPower R A A[X] (p + 1)
           (deRhamDifferential (A := R) p ω) := by
     rw [inclHomotopyMap_apply, hKdy, map_sub, map_neg, integralPow_wedgeLeft_mapBaseChange,
       integralPow_smul_mapExteriorPower, coeffDerivation_integral]
@@ -792,10 +795,10 @@ theorem mapExteriorPower_evalZero_wedgeLeft (p : ℕ) (ξ : ↥(⋀[A[X]]^p (Ω[
     mapExteriorPower R A[X] A (p + 1) (exteriorPower.wedgeLeft (D R A[X] (X : A[X])) p ξ) = 0 := by
   have h : mapExteriorPower R A[X] A (p + 1)
       (exteriorPower.wedgeLeft (D R A[X] (X : A[X])) p ξ) =
-      exteriorPower.wedgeLeft (map R R A[X] A (D R A[X] (X : A[X]))) p
+      exteriorPower.wedgeLeft (KaehlerDifferential.map R R A[X] A (D R A[X] (X : A[X]))) p
         (mapExteriorPower R A[X] A p ξ) :=
     LinearMap.congr_fun
-      (exteriorPower.mapTower_comp_wedgeLeft (S := A) (map R R A[X] A) (D R A[X] (X : A[X])) p) ξ
+      (exteriorPower.mapTower_comp_wedgeLeft (S := A) (KaehlerDifferential.map R R A[X] A) (D R A[X] (X : A[X])) p) ξ
   rw [h, map_evalZero_D_X, exteriorPower.wedgeLeft_zero, LinearMap.zero_apply]
 
 /-- The homotopy identity in degree zero. -/
@@ -810,7 +813,7 @@ theorem inclHomotopy_comm_zero (x : ↥(⋀[A[X]]^0 (Ω[A[X]⁄R]))) :
       F y = inclHomotopyMap R A 0 (deRhamDifferential (A := R) 0 y) +
         mapExteriorPower R A A[X] 0 (mapExteriorPower R A[X] A 0 y) := by
     rw [hF]
-    simp only [LinearMap.add_apply, LinearMap.coe_comp, comp_apply, LinearMap.coe_restrictScalars]
+    simp only [LinearMap.add_apply, LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars]
   have h := eq_on_mapBaseChangePow_of_forall_smul R A 0 F LinearMap.id
     (fun g ω ↦ by
       rw [LinearMap.id_apply, hFapply, inclHomotopyMap_deRhamDifferential_smul,
@@ -834,7 +837,7 @@ theorem inclHomotopy_comm_succ (p : ℕ) (x : ↥(⋀[A[X]]^(p + 1) (Ω[A[X]⁄R
         deRhamDifferential (A := R) p (inclHomotopyMap R A p y) +
         mapExteriorPower R A A[X] (p + 1) (mapExteriorPower R A[X] A (p + 1) y) := by
     rw [hF]
-    simp only [LinearMap.add_apply, LinearMap.coe_comp, comp_apply, LinearMap.coe_restrictScalars]
+    simp only [LinearMap.add_apply, LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars]
     abel
   have hbc1 := eq_on_mapBaseChangePow_of_forall_smul R A (p + 1) F LinearMap.id
     (fun g ω ↦ by
@@ -906,3 +909,6 @@ instance quasiIso_incl : QuasiIso (incl R A) :=
 end EvalZero
 
 end PolynomialDeRham
+end
+end
+end Stacks

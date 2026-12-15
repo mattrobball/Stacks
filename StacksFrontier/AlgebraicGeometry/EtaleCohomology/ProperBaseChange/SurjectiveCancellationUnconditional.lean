@@ -42,8 +42,8 @@ them.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -81,29 +81,29 @@ functor is faithful, so it reflects monomorphisms. -/
 public theorem mono_etaleAbelianUnit_of_surjective_univ [Surjective f]
     (A : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :
     Mono ((etaleAbelianInverseImageDirectImageAdj.{u, v} f).unit.app A) := by
-  have : (forget AddCommGrpCat.{max (u + 1) v}).PreservesLeftKanExtensions
+  have : (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}).PreservesLeftKanExtensions
       (smallEtaleBaseChange f).op := by
     intro P
     have hfil : ∀ V : X.Etaleᵒᵖ,
         IsFiltered (CostructuredArrow (smallEtaleBaseChange f).op V) := fun V =>
       IsFiltered.of_equivalence (structuredArrowOpEquivalence (smallEtaleBaseChange f) V.unop)
-    have : PreservesFilteredColimitsOfSize.{u, u + 1} (forget AddCommGrpCat.{max (u + 1) v}) :=
+    have : PreservesFilteredColimitsOfSize.{u, u + 1} (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) :=
       preservesFilteredColimitsOfSize_of_univLE.{max (u + 1) v, max (u + 1) v, u, u + 1} _
     infer_instance
-  have : X.smallEtaleTopology.PreservesSheafification (forget AddCommGrpCat.{max (u + 1) v}) :=
-    GrothendieckTopology.preservesSheafification_forget_addCommGrpCat.{max (u + 1) v} _
+  have : X.smallEtaleTopology.PreservesSheafification (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) :=
+    CategoryTheory.GrothendieckTopology.preservesSheafification_forget_addCommGrpCat.{max (u + 1) v} _
   have h := coefficientPullbackComparison_unit (smallEtaleBaseChange f) Y.smallEtaleTopology
-    X.smallEtaleTopology (forget AddCommGrpCat.{max (u + 1) v}) A
+    X.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) A
   have hS : Mono ((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
       (smallEtaleBaseChange f) (Type (max (u + 1) v)) Y.smallEtaleTopology
       X.smallEtaleTopology).unit.app
-        ((sheafCompose Y.smallEtaleTopology (forget AddCommGrpCat.{max (u + 1) v})).obj A)) :=
+        ((sheafCompose Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})).obj A)) :=
     mono_smallEtaleUnit_of_surjective.{v, u} f _
   have hc : IsIso (coefficientPullbackComparison (smallEtaleBaseChange f) Y.smallEtaleTopology
-      X.smallEtaleTopology (forget AddCommGrpCat.{max (u + 1) v}) A) := by
+      X.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) A) := by
     rw [← coefficientPullbackTwoSquare_app]
     infer_instance
-  exact (sheafCompose Y.smallEtaleTopology (forget AddCommGrpCat.{max (u + 1) v})).mono_of_mono_map
+  exact (sheafCompose Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})).mono_of_mono_map
     (mono_of_comp_eq_comp h hS (by infer_instance))
 
 end Unit

@@ -54,16 +54,18 @@ target of the germ-level fibre condition of Tag 0E0U.
 * [Stacks Project, Tag 0E10](https://stacks.math.columbia.edu/tag/0E10)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Two germ morphisms induced by equal morphisms of schemes at the same point agree. -/
-private theorem MorphismOfGerms.ofSchemeHomOfEq_congr {X Y : Scheme.{u}} {m n : X ⟶ Y}
+private theorem MorphismOfGerms.ofSchemeHomOfEq_congr {X Y : AlgebraicGeometry.Scheme.{u}} {m n : X ⟶ Y}
     (hmn : m = n) (x : X) (y : Y) (hm : m x = y) (hn : n x = y) :
     MorphismOfGerms.ofSchemeHomOfEq m x y hm =
       MorphismOfGerms.ofSchemeHomOfEq n x y hn := by
@@ -72,7 +74,7 @@ private theorem MorphismOfGerms.ofSchemeHomOfEq_congr {X Y : Scheme.{u}} {m n : 
 
 /-- The fibre local ring condition of Tag 0E0U on a germ morphism induced by a morphism of
 schemes does not depend on how the image point is presented. -/
-private theorem hasCohenMacaulayFiberLocalRing_ofSchemeHomOfEq_iff {X Y : Scheme.{u}}
+private theorem hasCohenMacaulayFiberLocalRing_ofSchemeHomOfEq_iff {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (x : X) (y : Y) (hxy : f x = y) :
     HasCohenMacaulayFiberLocalRing (MorphismOfGerms.ofSchemeHomOfEq f x y hxy) ↔
       HasCohenMacaulayFiberLocalRing (MorphismOfGerms.ofSchemeHom f x) := by
@@ -87,13 +89,13 @@ point does.
 
 This is the étale locality of the condition on source and target (Tag 0E0U), applied to the
 square of germ morphisms induced by the given one. -/
-private theorem hasCohenMacaulayFiberLocalRing_iff_of_etale_square {U' U V' V : Scheme.{u}}
-    (a : U' ⟶ U) (b : V' ⟶ V) (h' : U' ⟶ V') (h : U ⟶ V) (ha : Etale a) (hb : Etale b)
+private theorem hasCohenMacaulayFiberLocalRing_iff_of_etale_square {U' U V' V : AlgebraicGeometry.Scheme.{u}}
+    (a : U' ⟶ U) (b : V' ⟶ V) (h' : U' ⟶ V') (h : U ⟶ V) (ha : AlgebraicGeometry.Etale a) (hb : AlgebraicGeometry.Etale b)
     (hsq : a ≫ h = h' ≫ b) (x' : U') :
     HasCohenMacaulayFiberLocalRing (MorphismOfGerms.ofSchemeHom h (a x')) ↔
       HasCohenMacaulayFiberLocalRing (MorphismOfGerms.ofSchemeHom h' x') := by
   have hy : h (a x') = b (h' x') := by
-    simpa only [Scheme.Hom.comp_apply] using congrArg (fun k : U' ⟶ V => k x') hsq
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k : U' ⟶ V => k x') hsq
   refine (hasCohenMacaulayFiberLocalRing_ofSchemeHomOfEq_iff h (a x') (b (h' x')) hy).symm.trans
     (hasCohenMacaulayFiberLocalRing_isEtaleLocalOnSourceAndTarget.iff_of_etale_square
       (MorphismOfGerms.ofSchemeHom a x') (MorphismOfGerms.ofSchemeHom b (h' x'))
@@ -112,20 +114,20 @@ source of `h'` if and only if `h'` is Cohen–Macaulay at that point.
 Both flatness conjuncts hold outright, so only the fibre conditions have to be compared, and
 that comparison is the étale locality of Tag 0E0U. -/
 @[ega "IV 18.4.11" "(iii)"]
-private theorem schemeIsCohenMacaulayAt_iff_of_etale_square {U' U V' V : Scheme.{u}}
-    (a : U' ⟶ U) (b : V' ⟶ V) (h' : U' ⟶ V') (h : U ⟶ V) (ha : Etale a) (hb : Etale b)
-    [Flat h] [Flat h'] (hf : ∀ y : V, IsLocallyNoetherian (h.fiber y))
-    (hf' : ∀ y' : V', IsLocallyNoetherian (h'.fiber y'))
+private theorem schemeIsCohenMacaulayAt_iff_of_etale_square {U' U V' V : AlgebraicGeometry.Scheme.{u}}
+    (a : U' ⟶ U) (b : V' ⟶ V) (h' : U' ⟶ V') (h : U ⟶ V) (ha : AlgebraicGeometry.Etale a) (hb : AlgebraicGeometry.Etale b)
+    [AlgebraicGeometry.Flat h] [AlgebraicGeometry.Flat h'] (hf : ∀ y : V, AlgebraicGeometry.IsLocallyNoetherian (h.fiber y))
+    (hf' : ∀ y' : V', AlgebraicGeometry.IsLocallyNoetherian (h'.fiber y'))
     (hsq : a ≫ h = h' ≫ b) (x' : U') :
-    h.IsCohenMacaulayAt hf (a x') ↔ h'.IsCohenMacaulayAt hf' x' := by
+    (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt h hf (a x')) ↔ (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt h' hf' x') := by
   rw [Scheme.Hom.isCohenMacaulayAt_iff_germ, Scheme.Hom.isCohenMacaulayAt_iff_germ]
   have hgerm := hasCohenMacaulayFiberLocalRing_iff_of_etale_square a b h' h ha hb hsq x'
-  exact ⟨fun hcm => ⟨Flat.stalkMap h' x', hgerm.mp hcm.2⟩,
-    fun hcm => ⟨Flat.stalkMap h (a x'), hgerm.mpr hcm.2⟩⟩
+  exact ⟨fun hcm => ⟨AlgebraicGeometry.Flat.stalkMap h' x', hgerm.mp hcm.2⟩,
+    fun hcm => ⟨AlgebraicGeometry.Flat.stalkMap h (a x'), hgerm.mpr hcm.2⟩⟩
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -141,10 +143,10 @@ theorem isOpen_setOf_isCohenMacaulayAt {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
   obtain ⟨U, p, h, -, hp_surjective, hp_etale, hh_flat, hh_lfp, hlocus⟩ :=
     exists_etale_presentation_cohenMacaulayLocus B S hS hX hY f hf_flat hf_lfp V q
       hq_surjective hq_etale
-  have : Flat ((BigFppfOver.toScheme B S hS).map h) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h) :=
     (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       Flat.isEtaleLocalOnSourceAndTarget h).mp hh_flat
-  have : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h) :=
     (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget h).mp hh_lfp
   have hsurjective : Function.Surjective (pointsMap B S hS (yoneda.obj U) p) :=
@@ -165,16 +167,16 @@ projection to `X`. -/
 theorem isCohenMacaulayAt_pullback_locus {X Y Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (g : Y' ⟶ Y) (hf_flat : IsFlat B S hS f.hom)
     (hf_lfp : IsLocallyOfFinitePresentation B S hS f.hom) :
-    {x' : points B S hS (pullback f.hom g.hom) |
+    {x' : points B S hS (Limits.pullback f.hom g.hom) |
         IsCohenMacaulayAt B S hS (pullback.snd f.hom g.hom) x'} =
-      pointsMap B S hS (pullback f.hom g.hom) (pullback.fst f.hom g.hom) ⁻¹'
+      pointsMap B S hS (Limits.pullback f.hom g.hom) (pullback.fst f.hom g.hom) ⁻¹'
         {x : points B S hS X.obj | IsCohenMacaulayAt B S hS f.hom x} := by
   let T := BigFppfOver.toScheme B S hS
-  let E := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+  let E := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have : E.IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition.{u}
   have : E.IsStableUnderBaseChange :=
-    inverseImage_isStableUnderBaseChange B S hS Etale.etale_isStableUnderBaseChange
+    inverseImage_isStableUnderBaseChange B S hS AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   have : E.presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition E
   have : E.presheaf.IsStableUnderBaseChange :=
@@ -202,11 +204,11 @@ theorem isCohenMacaulayAt_pullback_locus {X Y Y' : AlgebraicSpaces B S hS} (f : 
       (MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback v g.hom) hv_etale)
   -- The presenting morphism of schemes and its base change along the chart of `Y'`.
-  have : Flat (T.map p) := hf_flat U V pX v p hpX hv_etale hcommF
-  have : LocallyOfFinitePresentation (T.map p) := hf_lfp U V pX v p hpX hv_etale hcommF
-  have : Flat (T.map pV') :=
-    Flat.isStableUnderBaseChange.of_isPullback hsquare inferInstance
-  have : LocallyOfFinitePresentation (T.map pV') :=
+  have : AlgebraicGeometry.Flat (T.map p) := hf_flat U V pX v p hpX hv_etale hcommF
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (T.map p) := hf_lfp U V pX v p hpX hv_etale hcommF
+  have : AlgebraicGeometry.Flat (T.map pV') :=
+    AlgebraicGeometry.Flat.isStableUnderBaseChange.of_isPullback hsquare inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (T.map pV') :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsquare inferInstance
   let hfP := fun y => isLocallyNoetherian_fiber_of_locallyOfFinitePresentation (T.map p) y
   let hfP' := fun y => isLocallyNoetherian_fiber_of_locallyOfFinitePresentation (T.map pV') y
@@ -225,7 +227,7 @@ theorem isCohenMacaulayAt_pullback_locus {X Y Y' : AlgebraicSpaces B S hS} (f : 
       IsCohenMacaulayAt B S hS (pullback.snd f.hom g.hom)
           (pointsMap B S hS (yoneda.obj U') c (t.class B S hS (yoneda.obj U'))) ↔
         IsCohenMacaulayAt B S hS f.hom
-          (pointsMap B S hS (pullback f.hom g.hom) (pullback.fst f.hom g.hom)
+          (pointsMap B S hS (Limits.pullback f.hom g.hom) (pullback.fst f.hom g.hom)
             (pointsMap B S hS (yoneda.obj U') c (t.class B S hS (yoneda.obj U')))) := by
     let z := schemePoint B S hS U' t
     let tU := FieldValuedPoint.map B S hS (yoneda.obj U') (yoneda.map pU) t
@@ -241,22 +243,22 @@ theorem isCohenMacaulayAt_pullback_locus {X Y Y' : AlgebraicSpaces B S hS} (f : 
     have hiso := schemeIsCohenMacaulayAt_iff_of_etale_square e.hom (𝟙 _) (T.map pV')
       (pullback.snd (T.map p) (T.map q)) inferInstance inferInstance hfC hfP'
       (by simpa using hesnd) z
-    have hbase := _root_.AlgebraicGeometry.isCohenMacaulayAt_pullback_locus
+    have hbase := AlgebraicGeometry.isCohenMacaulayAt_pullback_locus
       (T.map p) (T.map q)
-    have hbaseAt : (pullback.snd (T.map p) (T.map q)).IsCohenMacaulayAt hfC (e.hom z) ↔
-        (T.map p).IsCohenMacaulayAt hfP (pullback.fst (T.map p) (T.map q) (e.hom z)) := by
+    have hbaseAt : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt (pullback.snd (T.map p) (T.map q)) hfC (e.hom z)) ↔
+        (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt (T.map p) hfP (pullback.fst (T.map p) (T.map q) (e.hom z))) := by
       simpa using congrArg (fun W : Set _ => e.hom z ∈ W) hbase
     have hprojPoint : pullback.fst (T.map p) (T.map q) (e.hom z) = T.map pU z := by
-      rw [← Scheme.Hom.comp_apply, hefst]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hefst]
     have hschemePoint : schemePoint B S hS U tU = T.map pU z :=
       schemePoint_map_yoneda B S hS pU t
-    have hTransfer : (T.map pV').IsCohenMacaulayAt hfP' z ↔
-        (T.map p).IsCohenMacaulayAt hfP (schemePoint B S hS U tU) := by
+    have hTransfer : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt (T.map pV') hfP' z) ↔
+        (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt (T.map p) hfP (schemePoint B S hS U tU)) := by
       rw [hschemePoint, ← hprojPoint]
       exact hiso.symm.trans hbaseAt
     -- The two chart projections agree on points.
     have hPointTransfer :
-        pointsMap B S hS (pullback f.hom g.hom) (pullback.fst f.hom g.hom)
+        pointsMap B S hS (Limits.pullback f.hom g.hom) (pullback.fst f.hom g.hom)
             (pointsMap B S hS (yoneda.obj U') c (t.class B S hS (yoneda.obj U'))) =
           pointsMap B S hS (yoneda.obj U) pX (tU.class B S hS (yoneda.obj U)) := by
       have harrow : c ≫ pullback.fst f.hom g.hom = yoneda.map pU ≫ pX := by
@@ -266,7 +268,7 @@ theorem isCohenMacaulayAt_pullback_locus {X Y Y' : AlgebraicSpaces B S hS} (f : 
     rw [hPointTransfer]
     exact hchart'.symm.trans (hscheme'.trans (hTransfer.trans (hscheme.symm.trans hchart)))
   have hcPoints : Function.Surjective (pointsMap B S hS (yoneda.obj U') c) :=
-    (surjective_iff_surjective_pointsMap B S hS (pullback f.hom g.hom) hSpace U' c).mp
+    (surjective_iff_surjective_pointsMap B S hS (Limits.pullback f.hom g.hom) hSpace U' c).mp
       hc_surjective
   refine Set.ext fun x' => ?_
   obtain ⟨w, rfl⟩ := hcPoints x'
@@ -278,3 +280,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

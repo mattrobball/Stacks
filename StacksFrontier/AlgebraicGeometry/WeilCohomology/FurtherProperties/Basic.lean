@@ -58,6 +58,7 @@ Tag 0FHT, namely Tag 0FHU.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w x
 
 open Polynomial
@@ -411,7 +412,7 @@ private theorem ker_eq_ker_of_trace_sub_trace_eq_zsmul
     refine ⟨fun h p => by simp [chr, h], fun h => ?_⟩
     apply e.injective
     rw [map_zero]
-    refine funext fun j => ?_
+    refine _root_.funext fun j => ?_
     change (e (f a)) j = 0
     obtain ⟨ψ⟩ := IntermediateField.nonempty_algHom_of_splits
       (F := F) (E := E j) (K := Ω) (fun y =>
@@ -558,3 +559,4 @@ theorem AlgHom.eq_of_trace_sub_trace_eq_zsmul
   have h4 := AlgHom.congr_fun hθ a
   rw [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom, hfix (σ a)] at h4
   exact h4.symm
+end Stacks

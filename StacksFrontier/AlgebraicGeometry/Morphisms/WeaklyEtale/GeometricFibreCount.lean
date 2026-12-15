@@ -47,11 +47,13 @@ attained only on a nonempty target, which
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On a discrete space, the quotient map to the connected components is bijective. -/
 private lemma bijective_mk_connectedComponents_of_discrete (α : Type*) [TopologicalSpace α]
@@ -87,22 +89,22 @@ private lemma discrete_component_counts_agree (α : Type u) [TopologicalSpace α
 
 /-- The geometric fibre over the separable closure of a residue field is discrete for a locally
 quasi-finite morphism. -/
-private lemma discreteTopology_geometricFiber {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyQuasiFinite f] (y : Y) :
+private lemma discreteTopology_geometricFiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyQuasiFinite f] (y : Y) :
     DiscreteTopology (geometricFiber f y (SeparableClosure (Y.residueField y))) := by
   let K := SeparableClosure (Y.residueField y)
-  let g : geometricFiber f y K ⟶ Spec (CommRingCat.of K) :=
+  let g : geometricFiber f y K ⟶ AlgebraicGeometry.Spec (CommRingCat.of K) :=
     pullback.snd (f.fiberToSpecResidueField y)
-      (Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y) K)))
-  have : LocallyQuasiFinite (f.fiberToSpecResidueField y) := by
-    change LocallyQuasiFinite (pullback.snd f (Y.fromSpecResidueField y))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y) K)))
+  have : AlgebraicGeometry.LocallyQuasiFinite (f.fiberToSpecResidueField y) := by
+    change AlgebraicGeometry.LocallyQuasiFinite (pullback.snd f (Y.fromSpecResidueField y))
     infer_instance
-  have hg : LocallyQuasiFinite g := by
-    change LocallyQuasiFinite (pullback.snd (f.fiberToSpecResidueField y)
-      (Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y) K))))
+  have hg : AlgebraicGeometry.LocallyQuasiFinite g := by
+    change AlgebraicGeometry.LocallyQuasiFinite (pullback.snd (f.fiberToSpecResidueField y)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y) K))))
     infer_instance
-  have h := g.isDiscrete_preimage_singleton (Classical.arbitrary (Spec (CommRingCat.of K)))
-  rw [Set.eq_univ_of_forall (s := g ⁻¹' {Classical.arbitrary (Spec (CommRingCat.of K))})
+  have h := g.isDiscrete_preimage_singleton (Classical.arbitrary (AlgebraicGeometry.Spec (CommRingCat.of K)))
+  rw [Set.eq_univ_of_forall (s := g ⁻¹' {Classical.arbitrary (AlgebraicGeometry.Spec (CommRingCat.of K))})
     fun _ => Subsingleton.elim _ _] at h
   exact isDiscrete_univ_iff.mp h
 
@@ -110,7 +112,7 @@ private lemma discreteTopology_geometricFiber {X Y : Scheme.{u}} (f : X ⟶ Y)
 geometrically connected components of its fibres agree. -/
 @[stacks 0F35 "agreement"]
 theorem geometricIrreducibleComponentCount_eq_numGeometricConnectedComponents
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f] :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyQuasiFinite f] :
     geometricIrreducibleComponentCount f =
       numGeometricConnectedComponents f := by
   funext y
@@ -120,7 +122,7 @@ theorem geometricIrreducibleComponentCount_eq_numGeometricConnectedComponents
 /-- The geometric fibre count of a locally quasi-finite morphism is the cardinality of a
 geometric fibre. -/
 theorem geometricIrreducibleComponentCount_eq_card
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f] (y : Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyQuasiFinite f] (y : Y) :
     geometricIrreducibleComponentCount f y =
       ENat.card (geometricFiber f y (SeparableClosure (Y.residueField y))) := by
   have := discreteTopology_geometricFiber f y
@@ -132,25 +134,25 @@ theorem geometricIrreducibleComponentCount_eq_card
 exhibiting `P` as the base change of `f` to the spectrum of the separable closure of the residue
 field at `y`. -/
 theorem geometricIrreducibleComponentCount_eq_card_of_isPullback
-    {X Y P : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f] (y : Y)
-    (p : P ⟶ X) (q : P ⟶ Spec (.of (SeparableClosure (Y.residueField y))))
+    {X Y P : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyQuasiFinite f] (y : Y)
+    (p : P ⟶ X) (q : P ⟶ AlgebraicGeometry.Spec (.of (SeparableClosure (Y.residueField y))))
     (h : IsPullback p q f
-      (Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y)
         (SeparableClosure (Y.residueField y)))) ≫ Y.fromSpecResidueField y)) :
     geometricIrreducibleComponentCount f y = ENat.card P := by
   rw [geometricIrreducibleComponentCount_eq_card]
-  exact ENat.card_congr (Scheme.homeoOfIso
+  exact ENat.card_congr (AlgebraicGeometry.Scheme.homeoOfIso
     (((IsPullback.of_hasPullback (f.fiberToSpecResidueField y)
-      (Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y)
         (SeparableClosure (Y.residueField y)))))).paste_horiz
           (IsPullback.of_hasPullback f (Y.fromSpecResidueField y))).isoIsPullback _ _ h)).toEquiv
 
 /-- A locally quasi-finite morphism with quasi-compact source admits a natural number bounding
 the number of points of each of its base changes to the spectrum of a field. -/
-private theorem exists_cardinalMk_pullback_le {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] [CompactSpace X] :
-    ∃ N : ℕ, ∀ (k : Type u) [Field k] (g : Spec (.of k) ⟶ Y),
-      Cardinal.mk (pullback g f : Scheme.{u}) ≤ N := by
+private theorem exists_cardinalMk_pullback_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] [CompactSpace X] :
+    ∃ N : ℕ, ∀ (k : Type u) [Field k] (g : AlgebraicGeometry.Spec (.of k) ⟶ Y),
+      Cardinal.mk (pullback g f : AlgebraicGeometry.Scheme.{u}) ≤ N := by
   obtain ⟨n, hn⟩ := hasUniversallyBoundedFibers_of_locallyQuasiFinite f
   refine ⟨n.toNat, cardinalMk_pullback_le_of_degree_le f n.toNat fun k _ g => ?_⟩
   obtain ⟨r, hr, hrank⟩ := (boundsFiberDegrees_iff_field_baseChange f n).mp hn k g
@@ -159,13 +161,13 @@ private theorem exists_cardinalMk_pullback_le {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- The geometric fibre count of a locally quasi-finite morphism whose source is quasi-compact
 is bounded by a natural number. -/
 @[stacks 0F35 "boundedness"]
-theorem exists_forall_geometricIrreducibleComponentCount_le {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] [CompactSpace X] :
+theorem exists_forall_geometricIrreducibleComponentCount_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] [CompactSpace X] :
     ∃ d : ℕ, ∀ y : Y, geometricIrreducibleComponentCount f y ≤ (d : ℕ∞) := by
   obtain ⟨N, hN⟩ := exists_cardinalMk_pullback_le f
   refine ⟨N, fun y => ?_⟩
   rw [geometricIrreducibleComponentCount_eq_card_of_isPullback f y _ _
-    (IsPullback.of_hasPullback (Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y)
+    (IsPullback.of_hasPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y)
       (SeparableClosure (Y.residueField y)))) ≫ Y.fromSpecResidueField y) f).flip]
   exact Cardinal.toENat_le_natCast.mpr (hN (SeparableClosure (Y.residueField y)) _)
 
@@ -173,8 +175,8 @@ theorem exists_forall_geometricIrreducibleComponentCount_le {X Y : Scheme.{u}} (
 and whose target is nonempty attains a finite maximum: its set of values has a greatest element.
 -/
 @[stacks 0F35 "maximum, the target is assumed nonempty"]
-theorem exists_isGreatest_range_geometricIrreducibleComponentCount {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] [CompactSpace X] [Nonempty Y] :
+theorem exists_isGreatest_range_geometricIrreducibleComponentCount {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] [CompactSpace X] [Nonempty Y] :
     ∃ d : ℕ, IsGreatest (Set.range (geometricIrreducibleComponentCount f)) (d : ℕ∞) := by
   classical
   obtain ⟨c, hc⟩ := exists_forall_geometricIrreducibleComponentCount_le f
@@ -194,3 +196,4 @@ theorem exists_isGreatest_range_geometricIrreducibleComponentCount {X Y : Scheme
   exact_mod_cast hub (Set.mem_range_self y)
 
 end AlgebraicGeometry
+end Stacks

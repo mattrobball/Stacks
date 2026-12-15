@@ -40,10 +40,11 @@ inclusion and `β_{K,s,t}` is the cospecialization unit `cospecializationUnit`.
 * [Stacks Project, Tag 095T](https://stacks.math.columbia.edu/tag/095T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -187,8 +188,8 @@ theorem isIso_specializationMap_of_isProper (hX : B.Contains X)
   have hi' : IsIso ((smallEtaleDerivedGlobalSectionsRestriction i').app
       ((smallEtaleDerivedPullbackAb φ).obj M)) :=
     hasClosedGeometricFibreRestrictionIso_of_cohomologyCommutesWithBaseChange B h095T hS f t' _ m
-      ((smallEtalePullbackAb φ).isGE_obj_mapDerivedCategory _ m
-        ((smallEtalePullbackAb _).isGE_obj_mapDerivedCategory K m hK))
+      ((CategoryTheory.Functor.isGE_obj_mapDerivedCategory (smallEtalePullbackAb φ) _ m
+        ((CategoryTheory.Functor.isGE_obj_mapDerivedCategory (smallEtalePullbackAb _) K m hK))))
       (torsionCohomologyProperty_smallEtaleDerivedPullbackAb _ _
         (torsionCohomologyProperty_smallEtaleDerivedPullbackAb _ K hKt))
   have hφ : IsIso ((smallEtaleDerivedGlobalSectionsRestriction φ).app M) := by
@@ -256,3 +257,4 @@ theorem isIso_specializationMap_and_cospecializationMap_of_isProper
 end AlgebraicGeometry
 
 end
+end Stacks

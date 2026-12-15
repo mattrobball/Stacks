@@ -81,7 +81,8 @@ resolutions.
 
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory Limits Pretriangulated
 
 universe w v u w₁ v₁ v₂ u₁ u₂
 
@@ -222,6 +223,7 @@ private noncomputable def isLimitFanQh (ht : IsLimit t) [∀ a, (L a).IsKInjecti
 end KInjective
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 /-! ### Products of bounded below objects of the derived category -/
 
@@ -272,13 +274,14 @@ sitting in a distinguished triangle `K ⟶ ∏ Kₙ ⟶ ∏ Kₙ ⟶ K⟦1⟧` w
 @[stacks 0BK7]
 public theorem exists_isDerivedLimit_of_forall_isGE (F : ℕᵒᵖ ⥤ DerivedCategory 𝒜)
     (hF : ∀ n : ℕ, ∃ a : ℤ, (F.obj ⟨n⟩).IsGE a) :
-    ∃ (_ : HasProduct fun n : ℕ => F.obj ⟨n⟩) (K : DerivedCategory 𝒜), IsDerivedLimit F K :=
+    ∃ (_ : HasProduct fun n : ℕ => F.obj ⟨n⟩) (K : DerivedCategory 𝒜), CategoryTheory.Pretriangulated.IsDerivedLimit F K :=
   have := hasProduct_of_forall_isGE (fun n : ℕ ↦ F.obj ⟨n⟩) hF
-  ⟨this, exists_isDerivedLimit F⟩
+  ⟨this, CategoryTheory.Pretriangulated.exists_isDerivedLimit F⟩
 
 end DerivedCategory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-! ### The section of the difference map of a tower -/
 
@@ -300,7 +303,7 @@ end TowerW
 
 section KInjectiveTower
 
-open Category DerivedCategory
+open Category DerivedCategory _root_.DerivedCategory
 
 section
 
@@ -739,7 +742,7 @@ public theorem isKInjective_limit_and_isDerivedLimit_of_isSplitEpi
     (𝓘 : ℕᵒᵖ ⥤ CochainComplex A ℤ) (h𝓘 : ∀ n : ℕ, (𝓘.obj ⟨n⟩).IsKInjective)
     (hsplit : ∀ (n : ℕ) (i : ℤ), IsSplitEpi ((𝓘.map (homOfLE (Nat.le_succ n)).op).f i)) :
     ∃ (_ : HasLimit 𝓘) (_ : HasProduct fun n : ℕ => (𝓘 ⋙ Q).obj ⟨n⟩),
-      (limit 𝓘).IsKInjective ∧ IsDerivedLimit (𝓘 ⋙ Q) (Q.obj (limit 𝓘)) ∧
+      (limit 𝓘).IsKInjective ∧ CategoryTheory.Pretriangulated.IsDerivedLimit (𝓘 ⋙ Q) (Q.obj (limit 𝓘)) ∧
         ∀ (K : CochainComplex A ℤ) (f : ∀ n : ℕ, K.truncGE (-(n : ℤ)) ⟶ 𝓘.obj ⟨n⟩),
           (∀ n : ℕ, QuasiIso (f n)) →
           (∀ n : ℕ, K.πTruncGE (-((n + 1 : ℕ) : ℤ)) ≫ f (n + 1) ≫
@@ -776,7 +779,7 @@ end KInjectiveTower
 
 section KInjectiveResolutions
 
-open DerivedCategory ZeroObject
+open DerivedCategory _root_.DerivedCategory ZeroObject
 
 section Tower
 
@@ -1095,3 +1098,4 @@ public theorem exists_quasiIso_isKInjective {𝒜 : Type u} [Category.{v} 𝒜] 
 end KInjectiveResolutions
 
 end CochainComplex
+end Stacks

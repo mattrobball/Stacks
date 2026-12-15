@@ -154,7 +154,7 @@ theorem mem_preimage {k : Type u} [Field k] {X' X : Scheme.{u}} (f : X' ⟶ X)
 It is through this reading, rather than through a transported equality, that the quotient maps of
 the two sequences are pinned down on sections. -/
 def skyscraperAddSheafVal {k : Type u} [Field k] (X : Scheme.{u}) (x : X) {U : X.Opens}
-    (hx : x ∈ U) (s : (skyscraperAddSheaf (k := k) X x).obj.obj (op U)) : k :=
+    (hx : x ∈ U) (s : (AlgebraicGeometry.skyscraperAddSheaf (k := k) X x).obj.obj (op U)) : k :=
   (eqToHom (skyscraperAddSheaf_obj_eq X x hx)) s
 
 /-- `Stacks.SquishSheafSequence.skyscraperAddSheafVal` undoes the reading of a scalar as a
@@ -178,7 +178,7 @@ private theorem skyscraperAddSheafVal_zero {k : Type u} [Field k] (X : Scheme.{u
 
 /-- A section of the additive skyscraper vanishes exactly when its scalar reading does. -/
 private theorem skyscraperAddSheafVal_eq_zero_iff {k : Type u} [Field k] (X : Scheme.{u})
-    (x : X) {U : X.Opens} (hx : x ∈ U) {s : (skyscraperAddSheaf (k := k) X x).obj.obj (op U)} :
+    (x : X) {U : X.Opens} (hx : x ∈ U) {s : (AlgebraicGeometry.skyscraperAddSheaf (k := k) X x).obj.obj (op U)} :
     skyscraperAddSheafVal X x hx s = 0 ↔ s = 0 :=
   (skyscraperAddSheafVal_injective X x hx).eq_iff' (skyscraperAddSheafVal_zero X x hx)
 
@@ -186,8 +186,8 @@ private theorem skyscraperAddSheafVal_eq_zero_iff {k : Type u} [Field k] (X : Sc
 a smaller open still containing the point. -/
 theorem skyscraperAddSheafVal_res {k : Type u} [Field k] (X : Scheme.{u}) (x : X)
     {U V : X.Opens} (i : V ⟶ U) (hx : x ∈ V)
-    (s : (skyscraperAddSheaf (k := k) X x).obj.obj (op U)) :
-    skyscraperAddSheafVal X x hx ((skyscraperAddSheaf (k := k) X x).obj.map i.op s) =
+    (s : (AlgebraicGeometry.skyscraperAddSheaf (k := k) X x).obj.obj (op U)) :
+    skyscraperAddSheafVal X x hx ((AlgebraicGeometry.skyscraperAddSheaf (k := k) X x).obj.map i.op s) =
       skyscraperAddSheafVal X x (i.le hx) s := by
   classical
   exact congrArg (fun g : AddCommGrpCat.Hom _ _ => g.hom s)
@@ -227,13 +227,13 @@ private theorem shortExact_addSheaf {k : Type u} [Field k] [IsAlgClosed k]
     {X' X : Scheme.{u}} [X'.Over (Spec (.of k))] [X.Over (Spec (.of k))]
     (f : X' ⟶ X) (θ : Spec (.of (DualNumber k)) ⟶ X')
     (h : AlgebraicGeometry.IsSquishingTangentVector f θ) :
-    ∃ (ψ : pushforwardAddSheaf f ⟶ skyscraperAddSheaf (k := k) X (squishedPoint f θ))
+    ∃ (ψ : pushforwardAddSheaf f ⟶ AlgebraicGeometry.skyscraperAddSheaf (k := k) X (squishedPoint f θ))
       (hzero : structureToPushforwardAddSheaf f ≫ ψ = 0),
       (ShortComplex.mk (structureToPushforwardAddSheaf f) ψ hzero).ShortExact ∧
         ∀ (U : X.Opens) (hz : squishedPoint f θ ∈ U) (s : Γ(X', f ⁻¹ᵁ U)),
           ψ.hom.app (op U) s =
             skyscraperAddSheafMk X (squishedPoint f θ) hz
-              (epsilonCoefficientAt θ (f ⁻¹ᵁ U) (mem_preimage f θ hz) s) :=
+              (AlgebraicGeometry.epsilonCoefficientAt θ (f ⁻¹ᵁ U) (mem_preimage f θ hz) s) :=
   shortExact_of_isSquishingTangentVector f θ h
 
 /-! ### The logarithmic derivative on the dual numbers -/
@@ -394,7 +394,7 @@ private theorem dlog_units_surjective_of_coefficient_sequence {A B k : Type u} [
 dual numbers.** This is where the hypothesis that the vector is defined over `k` enters. -/
 private theorem germ_stalkClosedPointTo_const {k : Type u} [Field k] {Y : Scheme.{u}}
     [Y.Over (Spec (.of k))] (η : Spec (.of (DualNumber k)) ⟶ Y)
-    (hη : η ≫ (Y ↘ Spec (.of k)) = dualNumberToBase k) (c : k) :
+    (hη : η ≫ (Y ↘ Spec (.of k)) = AlgebraicGeometry.dualNumberToBase k) (c : k) :
     (Y.presheaf.germ ⊤ (η.base (IsLocalRing.closedPoint (DualNumber k))) trivial ≫
           Scheme.stalkClosedPointTo η).hom
         (((Scheme.ΓSpecIso (.of k)).inv ≫ (Y ↘ Spec (.of k)).appTop).hom c) =
@@ -455,7 +455,7 @@ alias germ_stalkClosedPointTo_const' := germ_stalkClosedPointTo_const
 constant. -/
 private theorem constantCoefficient_surjective {k : Type u} [Field k] {Y : Scheme.{u}}
     [Y.Over (Spec (.of k))] (η : Spec (.of (DualNumber k)) ⟶ Y)
-    (hη : η ≫ (Y ↘ Spec (.of k)) = dualNumberToBase k) :
+    (hη : η ≫ (Y ↘ Spec (.of k)) = AlgebraicGeometry.dualNumberToBase k) :
     Function.Surjective (fun a => ((Scheme.stalkClosedPointTo η).hom a).fst) := by
   intro c
   refine ⟨Y.presheaf.germ ⊤ (η.base (IsLocalRing.closedPoint (DualNumber k))) trivial
@@ -619,7 +619,7 @@ private theorem epsilonCoefficientAt_pullback_eq_zero {k : Type u} [Field k] [Is
     (f : X' ⟶ X) (θ : Spec (.of (DualNumber k)) ⟶ X')
     (h : AlgebraicGeometry.IsSquishingTangentVector f θ) (V : X.Opens)
     (hz : squishedPoint f θ ∈ V) (s : Γ(X, V)) :
-    epsilonCoefficientAt θ (f ⁻¹ᵁ V) (mem_preimage f θ hz) ((f.app V).hom s) = 0 := by
+    AlgebraicGeometry.epsilonCoefficientAt θ (f ⁻¹ᵁ V) (mem_preimage f θ hz) ((f.app V).hom s) = 0 := by
   obtain ⟨ψ, hzeroAdd, -, hψ⟩ := shortExact_addSheaf f θ h
   have hzero : ψ.hom.app (op V) ((f.app V).hom s) = 0 :=
     congrArg (fun m => m.hom.app (op V) s) hzeroAdd
@@ -683,7 +683,7 @@ theorem shortExact_units_of_isSquishingTangentVector {k : Type u} [Field k] [IsA
   -- The quotient map of the additive sequence, read as a scalar.
   have hcoef (V : X.Opens) (hz : squishedPoint f θ ∈ V) (s : Γ(X', f ⁻¹ᵁ V)) :
       skyscraperAddSheafVal (k := k) X (squishedPoint f θ) hz (ψ.hom.app (op V) s) =
-        epsilonCoefficientAt θ (f ⁻¹ᵁ V) (mem_preimage f θ hz) s := by
+        AlgebraicGeometry.epsilonCoefficientAt θ (f ⁻¹ᵁ V) (mem_preimage f θ hz) s := by
     rw [hψ V hz s, skyscraperAddSheafVal_mk]
   have hdlog := epsilonLogDerivSheafHom_val f θ
   -- Injectivity of `f.app V`, from monomorphy of the first map of the additive sequence.
@@ -774,7 +774,7 @@ theorem shortExact_units_of_isSquishingTangentVector {k : Type u} [Field k] [IsA
           (skyscraperAddSheafMk X (squishedPoint f θ) (Opens.mem_top _) c)
           (squishedPoint f θ) trivial
       have hs' : ψ.hom.app (op V) s =
-          (skyscraperAddSheaf (k := k) X (squishedPoint f θ)).obj.map (homOfLE hV).op
+          (AlgebraicGeometry.skyscraperAddSheaf (k := k) X (squishedPoint f θ)).obj.map (homOfLE hV).op
             (skyscraperAddSheafMk X (squishedPoint f θ) (Opens.mem_top _) c) := hs
       refine ⟨(pushforwardRingedSpace f).presheaf.germ V (squishedPoint f θ) hzV s, ?_⟩
       refine Eq.trans (congrArg TrivSqZeroExt.snd
@@ -975,7 +975,7 @@ theorem injective_picardTangentHom_of_isProper_of_isReduced {k : Type u} [Field 
     [IsAlgClosed k] {X' X : Scheme.{u}} [X'.Over (Spec (.of k))] [X.Over (Spec (.of k))]
     (f : X' ⟶ X) (θ : Spec (.of (DualNumber k)) ⟶ X')
     (h : AlgebraicGeometry.IsSquishingTangentVector f θ)
-    [IsProper (X' ↘ Spec (.of k))] [IsReduced X'] :
+    [IsProper (X' ↘ Spec (.of k))] [AlgebraicGeometry.IsReduced X'] :
     Function.Injective (picardTangentHom f θ h) := by
   intro c d hcd
   have hzero : picardTangentHom f θ h (c - d) = 0 := by rw [map_sub, hcd, sub_self]

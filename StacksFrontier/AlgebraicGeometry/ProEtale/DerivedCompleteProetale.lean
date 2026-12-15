@@ -66,19 +66,21 @@ completeness `isDerivedComplete_iff_homology` applies to.
 * [Stacks Project, Tag 09BY](https://stacks.math.columbia.edu/tag/09BY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.ProEtale.constantCoefficientRingMap_isLocallyInjective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : Scheme.{u}) (Λ : Type r) [CommRing Λ]
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type r) [CommRing Λ]
   (J : SheafOfModules.Submodule (SheafOfModules.unit
     ((Stacks.SheafOfModules.Tensor.ringSheaf (constantCoefficientRingedSite.{u, r, w} X Λ).O))))
 
@@ -109,7 +111,7 @@ theorem derivedCompleteSheaves_isWeakSerreClass :
       (constantCoefficientRingedSite.{u, r, w} X Λ).J
     haveI := RingedSite.moduleWEqualsLocallyBijective.{u + 1, u, max (u + 1) r w}
       (constantCoefficientRingedSite.{u, r, w} X Λ).J
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (fun F : RingedSite.Modules.{u + 1, u, max (u + 1) r w}
           (constantCoefficientRingedSite.{u, r, w} X Λ) =>
         RingedSite.IsDerivedComplete.{u + 1, u, max (u + 1) r w, max r w}
@@ -151,7 +153,7 @@ section IdealSheaf
 
 attribute [local instance] SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
 variable (I : Ideal Λ)
@@ -176,7 +178,7 @@ theorem constantCoefficientRingReduction_coefficientSectionsMap (V : X.ProEt) (l
     ((constantCoefficientRingReduction.{u, r, w} X Λ I).hom.app (op V))
       (coefficientSectionsMap.{u, r, w} X Λ V l) =
       coefficientSectionsMap.{u, r, w} X (Λ ⧸ I) V (Ideal.Quotient.mk I l) := by
-  have := NatTrans.congr_app (toSheafify_naturality (Scheme.ProEt.topology X)
+  have := NatTrans.congr_app (toSheafify_naturality (AlgebraicGeometry.Scheme.ProEt.topology X)
     ((Functor.const X.ProEtᵒᵖ).map (CommRingCat.ofHom
       ((ULift.ringEquiv.{r, max (u + 1) w} (R := Λ ⧸ I)).symm.toRingHom.comp
         ((Ideal.Quotient.mk I).comp
@@ -222,7 +224,7 @@ section comes from a constant `l ∈ Λ`, and locally again `l mod I = 0`, so `l
 theorem exists_covering_restrict_mem_span (n : ℕ) (g : Fin n → Λ)
     (hg : Submodule.span Λ (Set.range g) = I) (V : X.ProEt)
     (m : (constantCoefficientIdealSheaf.{u, r, w} X Λ I).toSheafOfModules.val.obj (op V)) :
-    ∃ S ∈ Scheme.ProEt.topology X V, ∀ ⦃W : X.ProEt⦄ (f : W ⟶ V), S f →
+    ∃ S ∈ AlgebraicGeometry.Scheme.ProEt.topology X V, ∀ ⦃W : X.ProEt⦄ (f : W ⟶ V), S f →
       (constantCoefficientIdealSheaf.{u, r, w} X Λ I).toSheafOfModules.val.restrictₛₗ f.op m ∈
         Submodule.span (((Stacks.SheafOfModules.Tensor.ringSheaf
             (constantCoefficientRingedSite.{u, r, w} X Λ).O)).obj.obj (op W))
@@ -233,14 +235,14 @@ theorem exists_covering_restrict_mem_span (n : ℕ) (g : Fin n → Λ)
   obtain ⟨a, ha⟩ := m
   change ((Stacks.SheafOfModules.Tensor.ringSheaf
     (constantCoefficientRingedSite.{u, r, w} X Λ).O)).obj.obj (op V) at a
-  have hS1 := Presheaf.imageSieve_mem (Scheme.ProEt.topology X)
+  have hS1 := Presheaf.imageSieve_mem (AlgebraicGeometry.Scheme.ProEt.topology X)
     (constantCoefficientRingMap.{u, r, w} X Λ) (U := op V) a
-  refine ⟨_, (Scheme.ProEt.topology X).bind_covering hS1 (R := fun V' f
+  refine ⟨_, (AlgebraicGeometry.Scheme.ProEt.topology X).bind_covering hS1 (R := fun V' f
       (hf : (Presheaf.imageSieve (constantCoefficientRingMap.{u, r, w} X Λ) (U := V) a).arrows f) =>
     Presheaf.equalizerSieve (F := (Functor.const X.ProEtᵒᵖ).obj
         (RingCat.of (ULift.{max (u + 1) w} (Λ ⧸ I)))) (X := op V')
       (ULift.up (Ideal.Quotient.mk I (Exists.choose hf).down)) 0) (fun V' f hf => ?_), ?_⟩
-  · refine Presheaf.equalizerSieve_mem (Scheme.ProEt.topology X)
+  · refine Presheaf.equalizerSieve_mem (AlgebraicGeometry.Scheme.ProEt.topology X)
       (constantCoefficientRingMap.{u, r, w} X (Λ ⧸ I)) _ _ ?_
     have hl := Exists.choose_spec hf
     rw [map_zero]
@@ -292,10 +294,10 @@ theorem constantCoefficientIdealSheaf_obj_eq_map (W : X.ProEt)
   obtain ⟨n, g, hg⟩ := Submodule.fg_iff_exists_fin_generating_family.mp hI
   have := hW.1
   have hgI : ∀ k, g k ∈ I := fun k => hg ▸ Submodule.subset_span ⟨k, rfl⟩
-  have hU : ∀ {F G : Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) r w}}
+  have hU : ∀ {F G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) r w}}
       (φ : F ⟶ G), Sheaf.IsLocallySurjective φ → Function.Surjective (φ.hom.app (op W)) :=
     fun φ hφ => Scheme.ProEt.surjective_app_of_isWContractible_of_concrete W hW.2 φ hφ
-  have htop := @Stacks.SheafOfModules.span_range_eval_eq_top _ _ (Scheme.ProEt.topology X)
+  have htop := @Stacks.SheafOfModules.span_range_eval_eq_top _ _ (AlgebraicGeometry.Scheme.ProEt.topology X)
     ((Stacks.SheafOfModules.Tensor.ringSheaf (constantCoefficientRingedSite.{u, r, w} X Λ).O)) _ _
     ((constantCoefficientIdealSheaf.{u, r, w} X Λ I).toSheafOfModules)
     (ULift.{max (u + 1) r w} (Fin n)) _
@@ -350,3 +352,4 @@ end IdealSheaf
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

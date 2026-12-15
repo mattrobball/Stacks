@@ -44,9 +44,11 @@ scalars along `PrimeSpectrum.ringRestrictionMap`.
 * [Stacks Project, Tag 01HS](https://stacks.math.columbia.edu/tag/01HS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 universe u v
 
@@ -155,3 +157,4 @@ theorem moduleRestrictionMap_unique {R : Type u} [CommRing R]
 end PrimeSpectrum
 
 end
+end Stacks

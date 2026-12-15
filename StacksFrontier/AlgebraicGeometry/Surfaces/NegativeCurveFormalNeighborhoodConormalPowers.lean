@@ -21,17 +21,19 @@ Consequently an isomorphism `L ≅ 𝒪_C(p)` alone produces the whole family
 that one isomorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory TopologicalSpace Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory _root_.TopologicalSpace Stacks.Divisors
 open AlgebraicGeometry.GenusOne
 open Stacks.TensorPowers (natTensorPow)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData) [IsEffectiveCartierDivisor D]
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) [IsEffectiveCartierDivisor D]
 
 omit [IsEffectiveCartierDivisor D] in
 /-- The class of a restricted product ideal sheaf is the product of the classes:
@@ -40,13 +42,13 @@ public theorem mk_pullback_negativeTwist_mul (I J : X.IdealSheafData)
     [IsEffectiveCartierDivisor J] :
     Stacks.SheafPicardGroup.mk D.subscheme.presheaf
         (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf D.subscheme)
-        ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (I * J))) =
+        ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (I * J))) =
       Stacks.SheafPicardGroup.mk D.subscheme.presheaf
           (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf D.subscheme)
-          ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist I)) *
+          ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist I)) *
         Stacks.SheafPicardGroup.mk D.subscheme.presheaf
           (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf D.subscheme)
-          ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist J)) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist J)) :=
   (Stacks.SheafPicardGroup.mk_eq_mk_of_iso _ _
     (restrictedIdealTensorMulIso D I J inferInstance)).symm.trans
     (Stacks.SheafPicardGroup.mk_tensorSheaf _ _ _ _)
@@ -56,10 +58,10 @@ omit [IsEffectiveCartierDivisor D] in
 private theorem mk_pullback_negativeTwist_congr {I J : X.IdealSheafData} (h : I = J) :
     Stacks.SheafPicardGroup.mk D.subscheme.presheaf
         (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf D.subscheme)
-        ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist I)) =
+        ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist I)) =
       Stacks.SheafPicardGroup.mk D.subscheme.presheaf
         (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf D.subscheme)
-        ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist J)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist J)) := by
   subst h; rfl
 
 /-- **The class of `𝒪_X(-D ^ (n + 1))|_C` is the `(n + 1)`-st power of the class of the conormal
@@ -67,10 +69,10 @@ sheaf**, in the monoid of isomorphism classes of `𝒪_C`-modules. -/
 public theorem mk_pullback_negativeTwist_pow (n : ℕ) :
     Stacks.SheafPicardGroup.mk D.subscheme.presheaf
         (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf D.subscheme)
-        ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))) =
+        ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))) =
       Stacks.SheafPicardGroup.mk D.subscheme.presheaf
         (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf D.subscheme)
-        ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist D)) ^ (n + 1) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist D)) ^ (n + 1) := by
   induction n with
   | zero =>
     exact (mk_pullback_negativeTwist_congr D (pow_one D)).trans (pow_one _).symm
@@ -90,8 +92,8 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
 /-- **An isomorphism `L ≅ M` of the conormal sheaf with an `𝒪_C`-module gives isomorphisms
 `𝒪_X(-D ^ (n + 1))|_C ≅ M ^⊗ (n + 1)` for every `n`.** -/
 public theorem nonempty_pullback_negativeTwist_pow_iso (M : D.subscheme.Modules)
-    (ψ : (Scheme.Modules.pullback D.subschemeι).obj (negativeTwist D) ≅ M) (n : ℕ) :
-    Nonempty ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))) ≅
+    (ψ : (AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist D) ≅ M) (n : ℕ) :
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))) ≅
       natTensorPow M (n + 1)) := by
   refine (Stacks.SheafPicardGroup.mk_eq_mk_iff D.subscheme.presheaf
     (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf D.subscheme)).1 ?_
@@ -101,9 +103,9 @@ public theorem nonempty_pullback_negativeTwist_pow_iso (M : D.subscheme.Modules)
 
 section GenusOne
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} {D : X.IdealSheafData}
-  [IsEffectiveCartierDivisor D] [D.subscheme.Over (Spec (.of k))]
-  [IsProper (D.subscheme ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (D.subscheme ↘ Spec (.of k))]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData}
+  [IsEffectiveCartierDivisor D] [D.subscheme.Over (AlgebraicGeometry.Spec (.of k))]
+  [AlgebraicGeometry.IsProper (D.subscheme ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.SmoothOfRelativeDimension 1 (D.subscheme ↘ AlgebraicGeometry.Spec (.of k))]
 
 /-- **The formal neighbourhood of a curve of genus one with conormal bundle `𝒪(p)`, from the one
 isomorphism `𝒪_X(-D)|_C ≅ 𝒪_C(p)`.** Let `D` be an effective Cartier divisor on a scheme `X`
@@ -112,12 +114,12 @@ be a `k`-point of `C`, and suppose the conormal sheaf of `C` is `𝒪_C(p)`. The
 `lim Γ(Cₙ, 𝒪)` of compatible functions on the thickenings of `C` is a complete Noetherian local
 domain of Krull dimension `2`. -/
 public theorem formalNeighborhoodRing_of_genusOne_of_iso
-    (h0 : Module.finrank k (structureSheafCohomology (D.subscheme ↘ Spec (.of k)) 0) = 1)
-    (hg : genus (D.subscheme ↘ Spec (.of k)) = 1) (p : Spec (.of k) ⟶ D.subscheme)
-    (hp : p ≫ (D.subscheme ↘ Spec (.of k)) = 𝟙 _)
-    [IsEffectiveCartierDivisor (vanishingIdeal
-      (⟨{point p}, isClosed_point (D.subscheme ↘ Spec (.of k)) p hp⟩ : Closeds D.subscheme) ^ 1)]
-    (ψ : (Scheme.Modules.pullback D.subschemeι).obj (negativeTwist D) ≅
+    (h0 : Module.finrank k (structureSheafCohomology (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) 0) = 1)
+    (hg : genus (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) = 1) (p : AlgebraicGeometry.Spec (.of k) ⟶ D.subscheme)
+    (hp : p ≫ (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) = 𝟙 _)
+    [IsEffectiveCartierDivisor (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+      (⟨{point p}, isClosed_point (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) p hp⟩ : Closeds D.subscheme) ^ 1)]
+    (ψ : (AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist D) ≅
       pointDivisorSheaf p hp 1) :
     IsNoetherianCompleteLocalRing (formalNeighborhoodRing D) ∧
       ringKrullDim (formalNeighborhoodRing D) = 2 ∧ IsDomain (formalNeighborhoodRing D) :=
@@ -129,3 +131,4 @@ end GenusOne
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

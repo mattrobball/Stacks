@@ -79,7 +79,7 @@ attribute [local instance]
 
 section OneMorphism
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -98,7 +98,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 /-- For a morphism of ringed topoi
 `f : (Sh(C), 𝒪_C) ⟶ (Sh(D), 𝒪_D)` — a morphism of the underlying topoi together with the
@@ -199,7 +199,7 @@ end OneMorphism
 
 section Composition
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [Z.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -212,7 +212,7 @@ variable {X Y Z : RingedSite.{u, u, u}}
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)] [HasSheafify Z.J (Type u)]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z)
 
 /-- **The composition isomorphism for derived pushforward is the conjugate of the one for
 derived pullback.**  The conjugate, for the composite of the two derived adjunctions and the
@@ -220,7 +220,7 @@ derived adjunction of the composite, of the inverse of the isomorphism of
 [Stacks, Tag 0D6D] is `derivedPushforwardCompIsoOfAdjoints`. -/
 theorem conjugateEquiv_derivedPullbackCompIso_inv :
     conjugateEquiv ((derivedAdjunction g).comp (derivedAdjunction f))
-        (derivedAdjunction (RingedToposHom.comp (X := X) g f)) (derivedPullbackCompIso f g).inv =
+        (derivedAdjunction (AlgebraicGeometry.RingedToposHom.comp (X := X) g f)) (derivedPullbackCompIso f g).inv =
       (derivedPushforwardCompIsoOfAdjoints f g).hom :=
   Stacks.Cohomology.DerivedBaseChangePasting.conjugateEquiv_iso_inv _ _ _
 
@@ -228,10 +228,10 @@ theorem conjugateEquiv_derivedPullbackCompIso_inv :
 the derived adjunction of `g ∘ f` by the composite of the two derived adjunctions, is the inverse
 of `derivedPushforwardCompIsoOfAdjoints`. -/
 theorem conjugateEquiv_derivedPullbackCompIso_hom :
-    conjugateEquiv (derivedAdjunction (RingedToposHom.comp (X := X) g f))
+    conjugateEquiv (derivedAdjunction (AlgebraicGeometry.RingedToposHom.comp (X := X) g f))
         ((derivedAdjunction g).comp (derivedAdjunction f)) (derivedPullbackCompIso f g).hom =
       (derivedPushforwardCompIsoOfAdjoints f g).inv := by
-  have h := conjugateEquiv_comm (derivedAdjunction (RingedToposHom.comp (X := X) g f))
+  have h := conjugateEquiv_comm (derivedAdjunction (AlgebraicGeometry.RingedToposHom.comp (X := X) g f))
     ((derivedAdjunction g).comp (derivedAdjunction f))
     (α := (derivedPullbackCompIso f g).hom) (β := (derivedPullbackCompIso f g).inv)
     (Iso.inv_hom_id _)

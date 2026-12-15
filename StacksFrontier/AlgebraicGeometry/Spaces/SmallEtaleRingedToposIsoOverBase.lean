@@ -35,18 +35,20 @@ which is 2-compatible with a pair of morphisms of algebraic spaces
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isEquivalence_inverse_pushforward
 attribute [local instance] AlgebraicGeometry.Space.isIso_inverse_fSharp
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A morphism of algebraic spaces over `S` inducing an isomorphism of small étale ringed topoi
 is an isomorphism.**  The inverse of `(c_small, c♯)` and the inverse of that are induced by
@@ -73,3 +75,4 @@ theorem isIso_of_isIso_smallEtaleRingedToposHom {X Y : AlgebraicSpaces B S hS} (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

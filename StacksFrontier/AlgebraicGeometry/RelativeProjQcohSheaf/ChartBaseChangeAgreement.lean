@@ -44,7 +44,7 @@ quadruple at `U'` (`...RelativeProjQcohSheaf.veroneseSections_chartTwisting_toFu
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry Stacks.RingedSpace RingedSpaceModuleAdjunction
+open AlgebraicGeometry Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.CoherentMulSections (powCompare)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal
@@ -93,9 +93,9 @@ theorem veroneseSections_chartTwisting_toFun_baseChange
     with hX
   set eU' := (homOfLE (top_le_preimage_image_top (V := U') (gV := gU'))).op with heU'
   set eU := (homOfLE (top_le_preimage_image_top (V := U) (gV := gU))).op with heU
-  set mU := (opensMap (ringedSpaceHom (gU' ≫ U'.ι))).op.map (homOfLE hUU).op with hmU
+  set mU := (RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom (gU' ≫ U'.ι))).op.map (homOfLE hUU).op with hmU
   set e₁ := eqToHom (congrArg
-    (fun w : T ⟶ S => ((opensMap (ringedSpaceHom w)).op.obj
+    (fun w : T ⟶ S => ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom w)).op.obj
       (op (U.ι ''ᵁ (⊤ : Opens U.toScheme.toRingedSpace.carrier)))
         : (Opens T.toRingedSpace.carrier)ᵒᵖ)) hbase) with he₁
   -- the `U'`-side value of the transposed map
@@ -297,7 +297,7 @@ theorem Fd.toProj_chartEquiv_chartClass_comp_projMap_baseChange (V : S.AffineZar
 inverse image. -/
 private theorem eq_chartClass_of_snd_eq {S : Scheme.{u}} (B : SheafGradedAlgebra S) (V : S.Opens)
     {k : ℤ} {T : Scheme.{u}} (η : Fd (situationAlgebra (B.restrict V.ι)) k T)
-    (q : Quotient (Quadruple.setoid (η.1 ≫ V.ι) (situationAlgebra B) k))
+    (q : _root_.Quotient (Quadruple.setoid (η.1 ≫ V.ι) (situationAlgebra B) k))
     (hq : (Fd.chartClassInv B V η).2 = q) : η = Fd.chartClass B V η.1 q := by
   subst hq
   exact (Fd.chartClass_chartClassInv B V η).symm
@@ -320,7 +320,7 @@ theorem Fd.chartHom_comp_baseChangeHom (V : S.AffineZariskiSite) (V' : S'.Affine
   obtain ⟨gV, q⟩ := η
   have hbase : (gV' ≫ V'.toOpens.ι) ≫ g = gV ≫ V.toOpens.ι := congrArg Sigma.fst h
   obtain ⟨P', hP'⟩ := Quotient.exists_rep
-    (show Quotient (Quadruple.setoid (gV' ≫ V'.toOpens.ι) (situationAlgebra (A.pullback g))
+    (show _root_.Quotient (Quadruple.setoid (gV' ≫ V'.toOpens.ι) (situationAlgebra (A.pullback g))
         (k : ℤ)) from
       (Fd.chartClassInv (A.pullback g) V'.toOpens
         (⟨gV', q'⟩ : Fd (situationAlgebra ((A.pullback g).restrict V'.toOpens.ι)) (k : ℤ) T)).2)
@@ -332,7 +332,7 @@ theorem Fd.chartHom_comp_baseChangeHom (V : S.AffineZariskiSite) (V' : S'.Affine
         (P'.baseChangeUp g (gV' ≫ V'.toOpens.ι) (situationAlgebra A) (k : ℤ)) := by
     rw [h'class, Fd.chartClassInv_chartClass]
     rfl
-  have hq2 : (show Quotient (Quadruple.setoid (gV ≫ V.toOpens.ι) (situationAlgebra A) (k : ℤ))
+  have hq2 : (show _root_.Quotient (Quadruple.setoid (gV ≫ V.toOpens.ι) (situationAlgebra A) (k : ℤ))
         from (Fd.chartClassInv A V.toOpens
           (⟨gV, q⟩ : Fd (situationAlgebra (A.restrict V.toOpens.ι)) (k : ℤ) T)).2)
       = Quotient.mk _ (Quadruple.congrBaseStrict hbase

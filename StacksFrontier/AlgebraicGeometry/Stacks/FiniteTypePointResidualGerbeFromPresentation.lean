@@ -32,15 +32,17 @@ of finite type — granted that every such `u` factors, up to 2-isomorphism, as 
 * [Stacks Project, Tag 06G3](https://stacks.math.columbia.edu/tag/06G3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Fully faithful factorizations of locally-of-finite-type field-valued points.** Every
 1-morphism `u` to an algebraic stack over `S` from the algebraic stack of the spectrum of a field
@@ -52,8 +54,8 @@ abbrev HasFullyFaithfulFiniteTypeFieldPointPresentations : Prop :=
     AlgebraicStacks.IsLocallyOfFiniteType B S hS u →
       ∃ (𝒵 : AlgebraicStacks.{u, w} B S hS) (f : 𝒵 ⟶ 𝒳)
         (z : schemeStack.{u, w} B S hS F.base ⟶ 𝒵),
-        (CatFiberedInGroupoids.homFunctor f.hom).Full ∧
-          (CatFiberedInGroupoids.homFunctor f.hom).Faithful ∧
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Full ∧
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful ∧
             AlgebraicStacks.IsLocallyOfFinitePresentation B S hS z ∧
               IsSurjective B S hS z ∧
                 AlgebraicStacks.IsFlat B S hS z ∧ Nonempty (z ≫ f ≅ u)
@@ -89,7 +91,7 @@ theorem hasLocallyOfFiniteTypeResidualGerbeAt_of_hasPresentation
   obtain ⟨𝒵, f, z, hfull, hfaith, hzlfp, hzsurj, hzflat, ⟨α⟩⟩ := hpres 𝒳 F u hplft
   have hzf : AlgebraicStacks.IsLocallyOfFiniteType B S hS (z ≫ f) :=
     AlgebraicStacks.isLocallyOfFiniteType_of_twoIso B S hS
-      (Bicategory.InducedBicategory.isoHom α.symm) hplft
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom α.symm) hplft
   have himg : Set.range (AlgebraicStacks.pointsMap B S hS f) = {x} :=
     calc Set.range (AlgebraicStacks.pointsMap B S hS f)
         = Set.range (AlgebraicStacks.pointsMap B S hS f ∘ AlgebraicStacks.pointsMap B S hS z) :=
@@ -116,3 +118,4 @@ theorem existsLocallyOfFiniteTypeResidualGerbe_of_hasPresentation
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

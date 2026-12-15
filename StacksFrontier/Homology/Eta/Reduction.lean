@@ -1163,7 +1163,7 @@ variable {A : Type u} [CommRing A]
 /-- The short exactness of the sequence
 `M ⊗ (fⁱ⁺¹A/fⁱ⁺²A) → M ⊗ (fⁱA/fⁱ⁺²A) → M ⊗ (fⁱA/fⁱ⁺¹A)`.
 This is the lower row of the power-ideal Bockstein diagram. -/
-theorem successivePowerQuotientShortExact (f : A) (hf : f ∈ nonZeroDivisors A)
+theorem _root_.Stacks.EtaPow.Bockstein.successivePowerQuotientShortExact (f : A) (hf : f ∈ nonZeroDivisors A)
     (M : CochainComplex (ModuleCat.{u} A) ℤ)
     (hM : ∀ n, IsSMulRegular (M.X n) f) (i : ℤ) :
     (successivePowerQuotientShortComplex M f i).ShortExact :=
@@ -1173,21 +1173,21 @@ theorem successivePowerQuotientShortExact (f : A) (hf : f ∈ nonZeroDivisors A)
 /-- The Bockstein map
 `Hⁱ(M ⊗ fⁱA/fⁱ⁺¹A) ⟶ Hⁱ⁺¹(M ⊗ fⁱ⁺¹A/fⁱ⁺²A)` induced by the
 canonical successive-quotient short exact sequence. -/
-def bocksteinOperator (f : A) (hf : f ∈ nonZeroDivisors A)
+def _root_.Stacks.EtaPow.Bockstein.bocksteinOperator (f : A) (hf : f ∈ nonZeroDivisors A)
     (M : CochainComplex (ModuleCat.{u} A) ℤ)
     (hM : ∀ n, IsSMulRegular (M.X n) f) (i : ℤ) :
     (successivePowerQuotientShortComplex M f i).X₃.homology i ⟶
       (successivePowerQuotientShortComplex M f (i + 1)).X₃.homology (i + 1) :=
-  powerBocksteinOperator M f i i (successivePowerQuotientShortExact f hf M hM i)
+  powerBocksteinOperator M f i i (Stacks.EtaPow.Bockstein.successivePowerQuotientShortExact f hf M hM i)
 
 /-- The canonical Bockstein connecting maps for three consecutive fractional power ideals
 form a differential: `βⁱ⁺¹ ∘ βⁱ = 0`.
 
 This is what makes `bocksteinComplex` a complex. -/
-theorem bockstein_comp_bockstein (f : A) (hf : f ∈ nonZeroDivisors A)
+theorem _root_.Stacks.EtaPow.Bockstein.bockstein_comp_bockstein (f : A) (hf : f ∈ nonZeroDivisors A)
     (M : CochainComplex (ModuleCat.{u} A) ℤ)
     (hM : ∀ n, IsSMulRegular (M.X n) f) (i : ℤ) :
-    bocksteinOperator f hf M hM i ≫ bocksteinOperator f hf M hM (i + 1) = 0 :=
+    Stacks.EtaPow.Bockstein.bocksteinOperator f hf M hM i ≫ Stacks.EtaPow.Bockstein.bocksteinOperator f hf M hM (i + 1) = 0 :=
   by
     obtain ⟨hUpper, hLower, hβ⟩ :=
       powerBocksteinOperator_eq_connectingHom_comp_reduction f hf M hM i i
@@ -1209,20 +1209,20 @@ theorem bockstein_comp_bockstein (f : A) (hf : f ∈ nonZeroDivisors A)
       rw [← HomologicalComplex.homologyMap_comp, hq]
     let hr : (ComplexShape.up ℤ).Rel (i + 1) (i + 1 + 1) := by simp
     have hcomp :=
-      (successivePowerQuotientShortExact f hf M hM (i + 1)).comp_δ
+      (Stacks.EtaPow.Bockstein.successivePowerQuotientShortExact f hf M hM (i + 1)).comp_δ
         (i + 1) (i + 1 + 1) hr
     change HomologicalComplex.homologyMap (T.map (quotientProjection a b)) (i + 1) ≫
-        (successivePowerQuotientShortExact f hf M hM (i + 1)).δ
+        (Stacks.EtaPow.Bockstein.successivePowerQuotientShortExact f hf M hM (i + 1)).δ
           (i + 1) (i + 1 + 1) hr = 0 at hcomp
     have hzero : HomologicalComplex.homologyMap (T.map (cokernel.π b)) (i + 1) ≫
-        (successivePowerQuotientShortExact f hf M hM (i + 1)).δ
+        (Stacks.EtaPow.Bockstein.successivePowerQuotientShortExact f hf M hM (i + 1)).δ
           (i + 1) (i + 1 + 1) hr = 0 := by
       dsimp [successivePowerQuotientShortComplex] at hcomp ⊢
       rw [← hhom, Category.assoc, hcomp]
       exact comp_zero
-    change powerBocksteinOperator M f i i (successivePowerQuotientShortExact f hf M hM i) ≫
+    change powerBocksteinOperator M f i i (Stacks.EtaPow.Bockstein.successivePowerQuotientShortExact f hf M hM i) ≫
         powerBocksteinOperator M f (i + 1) (i + 1)
-          (successivePowerQuotientShortExact f hf M hM (i + 1)) = 0
+          (Stacks.EtaPow.Bockstein.successivePowerQuotientShortExact f hf M hM (i + 1)) = 0
     rw [hβ]
     dsimp [powerBocksteinOperator, powerIdealShortComplex,
       successivePowerQuotientShortComplex, T, b] at hzero ⊢
@@ -1233,31 +1233,31 @@ theorem bockstein_comp_bockstein (f : A) (hf : f ∈ nonZeroDivisors A)
 /-- **Stacks 0GSQ.** The complex `Hᵇ(M/f)` has term
 `Hⁱ(M ⊗ fⁱA/fⁱ⁺¹A)` in degree `i` and the canonical Bockstein map as its differential. -/
 @[stacks 0GSQ]
-def bocksteinComplex (f : A) (hf : f ∈ nonZeroDivisors A)
+def _root_.Stacks.EtaPow.Bockstein.bocksteinComplex (f : A) (hf : f ∈ nonZeroDivisors A)
     (M : CochainComplex (ModuleCat.{u} A) ℤ)
     (hM : ∀ n, IsSMulRegular (M.X n) f) :
     CochainComplex (ModuleCat.{u} A) ℤ :=
   CochainComplex.of
     (fun i ↦ (successivePowerQuotientShortComplex M f i).X₃.homology i)
-    (bocksteinOperator f hf M hM)
-    (by intro i; exact bockstein_comp_bockstein f hf M hM i)
+    (Stacks.EtaPow.Bockstein.bocksteinOperator f hf M hM)
+    (by intro i; exact Stacks.EtaPow.Bockstein.bockstein_comp_bockstein f hf M hM i)
 
 /-- The degree-`i` term of the Bockstein complex is the cohomology of the
 corresponding fractional-power quotient complex. -/
 @[simp]
-theorem bocksteinComplex_X (f : A) (hf : f ∈ nonZeroDivisors A)
+theorem _root_.Stacks.EtaPow.Bockstein.bocksteinComplex_X (f : A) (hf : f ∈ nonZeroDivisors A)
     (M : CochainComplex (ModuleCat.{u} A) ℤ)
     (hM : ∀ n, IsSMulRegular (M.X n) f) (i : ℤ) :
-    (bocksteinComplex f hf M hM).X i =
+    (Stacks.EtaPow.Bockstein.bocksteinComplex f hf M hM).X i =
       (successivePowerQuotientShortComplex M f i).X₃.homology i := rfl
 
 /-- The differential of the Bockstein complex is the connecting morphism of the
 successive-quotient short exact sequence. -/
-theorem bocksteinComplex_d (f : A) (hf : f ∈ nonZeroDivisors A)
+theorem _root_.Stacks.EtaPow.Bockstein.bocksteinComplex_d (f : A) (hf : f ∈ nonZeroDivisors A)
     (M : CochainComplex (ModuleCat.{u} A) ℤ)
     (hM : ∀ n, IsSMulRegular (M.X n) f) (i : ℤ) :
-    (bocksteinComplex f hf M hM).d i (i + 1) = bocksteinOperator f hf M hM i := by
-  simp only [bocksteinComplex, CochainComplex.of_d]
+    (Stacks.EtaPow.Bockstein.bocksteinComplex f hf M hM).d i (i + 1) = Stacks.EtaPow.Bockstein.bocksteinOperator f hf M hM i := by
+  simp only [Stacks.EtaPow.Bockstein.bocksteinComplex, CochainComplex.of_d]
 
 end
 

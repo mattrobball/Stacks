@@ -28,15 +28,17 @@ members are monomorphisms.
 * `AlgebraicGeometry.Space.nonempty_finiteAffineChartCover_of_iso`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two morphisms into an étale chart whose structure morphism is a monomorphism agree. -/
 theorem SmallEtale.hom_ext_of_mono {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -95,14 +97,14 @@ theorem coversTop_openChart_isoChart {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     openChartInclusion B S hS F Y _,
     (Sieve.mem_ofObjects_iff _ _).2 ⟨k, ⟨openChartRestrict B S hS F g (U k)⟩⟩, ?_⟩
   rw [toScheme_map_toOver_map_openChartInclusion]
-  exact (Scheme.Opens.range_ι (chartSchemeMap g ⁻¹ᵁ U k)).symm ▸ hk
+  exact (AlgebraicGeometry.Scheme.Opens.range_ι (chartSchemeMap g ⁻¹ᵁ U k)).symm ▸ hk
 
 /-- **A finite affine chart cover with affine overlaps of a representable space.** -/
 theorem nonempty_finiteAffineChartCover_of_iso (P : AlgebraicSpaces B S hS)
     {O : BigFppfOver B S hS} (eP : P.obj ≅ yoneda.obj O)
     (hO : CompactSpace ((BigFppfOver.toScheme B S hS).obj O))
     (hsep : ∀ U V : ((BigFppfOver.toScheme B S hS).obj O).Opens,
-      IsAffineOpen U → IsAffineOpen V → IsAffineOpen (U ⊓ V)) :
+      AlgebraicGeometry.IsAffineOpen U → AlgebraicGeometry.IsAffineOpen V → AlgebraicGeometry.IsAffineOpen (U ⊓ V)) :
     Nonempty (FiniteAffineChartCover B S hS P) := by
   classical
   let C := isoChart B S hS eP.symm
@@ -112,11 +114,11 @@ theorem nonempty_finiteAffineChartCover_of_iso (P : AlgebraicSpaces B S hS)
       ((⊤ : (chartScheme C).Opens) : Set (chartScheme C)) := by
     rw [TopologicalSpace.Opens.coe_top]
     exact isCompact_univ
-  obtain ⟨s, hs, htop⟩ := isCompact_iff_finite_and_eq_biUnion_affineOpens.1 hcpt
+  obtain ⟨s, hs, htop⟩ := AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affineOpens.1 hcpt
   have := hs.to_subtype
   obtain ⟨n, ⟨eqv⟩⟩ := Finite.exists_equiv_fin s
   let U : Fin n → (chartScheme C).Opens := fun k => ((eqv.symm k).val : (chartScheme C).Opens)
-  have hU : ∀ k, IsAffineOpen (U k) := fun k => (eqv.symm k).val.property
+  have hU : ∀ k, AlgebraicGeometry.IsAffineOpen (U k) := fun k => (eqv.symm k).val.property
   let T : Fin n → SmallEtale B S hS P.obj := fun k => openChart B S hS P.obj C (U k)
   have hTimm : ∀ k, IsOpenImmersion B S hS (T k).obj.hom := fun k =>
     isOpenImmersion_openChart C hC (U k)
@@ -147,3 +149,4 @@ theorem nonempty_finiteAffineChartCover_of_iso (P : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

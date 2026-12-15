@@ -140,13 +140,13 @@ namespace Stacks.StrictTransformFittingRank
 /-- The base change of `f` along the blowup of `I`: the general
 `Stacks.StrictTransform.baseChange` at that blowup. -/
 abbrev baseChange {X S : Scheme.{u}} (f : X ⟶ S) (I : S.IdealSheafData) : Scheme.{u} :=
-  Stacks.StrictTransform.baseChange f (blowUpToBase I)
+  Stacks.StrictTransform.baseChange f (AlgebraicGeometry.blowUpToBase I)
 
 /-- The inverse image of the exceptional divisor in the base change: the general
 `Stacks.StrictTransform.exceptionalPreimage` at that blowup and its exceptional ideal. -/
 abbrev exceptionalPreimage {X S : Scheme.{u}} (f : X ⟶ S) (I : S.IdealSheafData) :
     Set (baseChange f I) :=
-  Stacks.StrictTransform.exceptionalPreimage f (blowUpToBase I) (exceptionalIdeal I)
+  Stacks.StrictTransform.exceptionalPreimage f (AlgebraicGeometry.blowUpToBase I) (AlgebraicGeometry.exceptionalIdeal I)
 
 /-- The strict transform of a quasi-coherent module along the blowup of the base: the general
 `Stacks.StrictTransform.sheaf` at that blowup and its exceptional ideal. The quasi-coherence
@@ -154,7 +154,7 @@ binder is not needed for the construction and is kept only so that the consumers
 the source does. -/
 abbrev strictTransformSheaf {X S : Scheme.{u}} (f : X ⟶ S) (I : S.IdealSheafData)
     (F : X.Modules) [F.IsQuasicoherent] : (baseChange f I).Modules :=
-  Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I) F
+  Stacks.StrictTransform.sheaf f (AlgebraicGeometry.blowUpToBase I) (AlgebraicGeometry.exceptionalIdeal I) F
 
 /-- An ideal vanishing after a schematically dominant base change vanishes. -/
 @[ega "IV 11.10.1" "(a) ⇒ (c), special case"]
@@ -165,11 +165,11 @@ theorem ideal_eq_bot_of_comap_eq_bot {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- An ideal sheaf whose stalk ideals are all the unit ideal is the unit ideal. -/
 theorem ideal_eq_top_of_stalk_eq_top {X : Scheme.{u}} (I : X.IdealSheafData)
-    (hI : ∀ x, IdealSheafData.stalk I x = ⊤) : I = ⊤ := by
+    (hI : ∀ x, AlgebraicGeometry.IdealSheafData.stalk I x = ⊤) : I = ⊤ := by
   apply I.support_eq_bot_iff.mp
   apply bot_unique
   intro x hx
-  have hle : IdealSheafData.stalk I x ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
+  have hle : AlgebraicGeometry.IdealSheafData.stalk I x ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
     apply iSup_le
     intro U
     apply iSup_le
@@ -186,7 +186,7 @@ theorem ideal_eq_top_of_stalk_eq_top {X : Scheme.{u}} (I : X.IdealSheafData)
 
 /-- Pointwise finite generating families assemble into finite type data. -/
 theorem isFiniteType_of_isGeneratedByNear {X : Scheme.{u}} (F : X.Modules) (k : ℕ)
-    (h : ∀ x, IsGeneratedByNear F k x) : F.IsFiniteType := by
+    (h : ∀ x, AlgebraicGeometry.IsGeneratedByNear F k x) : F.IsFiniteType := by
   classical
   choose U hx g hg using h
   let q : F.LocalGeneratorsData.{u} :=
@@ -203,8 +203,8 @@ theorem isFiniteType_of_isGeneratedByNear {X : Scheme.{u}} (F : X.Modules) (k : 
 
 /-- A sheaf isomorphism transports finite local bases and their rank. -/
 theorem isFiniteLocallyFreeOfRank_of_iso {X : Scheme.{u}} {F G : X.Modules} (e : F ≅ G) (k : ℕ)
-    (h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F k) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} G k := by
+    (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F k) :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} G k := by
   obtain ⟨q, hfree, hrank⟩ := h.exists_isFiniteLocallyFreeOfRankData
   let q' : G.LocalGeneratorsData :=
     { I := q.I
@@ -223,7 +223,7 @@ theorem isFiniteLocallyFreeOfRank_of_iso {X : Scheme.{u}} {F G : X.Modules} (e :
 theorem restrict_supportedSectionsSubmodule_ι_eq_zero {X : Scheme.{u}} (F : X.Modules)
     (Z : Set X) (U : X.Opens) (hU : Disjoint (U : Set X) Z) :
     (Scheme.Modules.restrictFunctor U.ι).map
-      (Scheme.Modules.supportedSectionsSubmodule Z F).ι = 0 := by
+      (AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z F).ι = 0 := by
   ext V s
   change (s.val : Γ(F, U.ι ''ᵁ V)) = 0
   apply TopCat.Presheaf.section_ext ⟨F.val.presheaf, F.isSheaf⟩
@@ -239,10 +239,10 @@ the support condition. -/
 def pullbackSupportedSectionsCokernelIso {X : Scheme.{u}} (F : X.Modules) (Z : Set X)
     (U : X.Opens) (hU : Disjoint (U : Set X) Z) :
     (Scheme.Modules.pullback U.ι).obj
-        (cokernel (Scheme.Modules.supportedSectionsSubmodule Z F).ι) ≅
+        (cokernel (AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z F).ι) ≅
       (Scheme.Modules.pullback U.ι).obj F := by
   let T := Scheme.Modules.restrictFunctor U.ι
-  let i := (Scheme.Modules.supportedSectionsSubmodule Z F).ι
+  let i := (AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z F).ι
   let e := Scheme.Modules.restrictFunctorIsoPullback U.ι
   let : T.Additive := Functor.additive_of_iso e.symm
   exact (e.app _).symm ≪≫ PreservesCokernel.iso T i ≪≫
@@ -254,31 +254,31 @@ locally free of rank `r` exactly when its `(r-1)`st Fitting ideal vanishes and i
 unit ideal. -/
 def FittingRankCriterion : Prop :=
   ∀ {X : Scheme.{u}} (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (r : ℕ),
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r ↔
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r ↔
       ((r = 0 ∨ AlgebraicGeometry.fittingIdeal F ((r : ℤ) - 1) = ⊥) ∧
         AlgebraicGeometry.fittingIdeal F (r : ℤ) = ⊤)
 
 /-- Generation by `k` sections near every point makes the `k`th Fitting ideal the unit ideal. -/
 theorem fittingIdeal_eq_top_of_isGeneratedByNear {X : Scheme.{u}} (F : X.Modules)
-    [F.IsFiniteType] [F.IsQuasicoherent] (k : ℕ) (h : ∀ x, IsGeneratedByNear F k x) :
+    [F.IsFiniteType] [F.IsQuasicoherent] (k : ℕ) (h : ∀ x, AlgebraicGeometry.IsGeneratedByNear F k x) :
     AlgebraicGeometry.fittingIdeal F (k : ℤ) = ⊤ :=
   ideal_eq_top_of_stalk_eq_top _ fun x ↦
-    (isGeneratedByNear_iff_fittingIdeal_stalk_eq_top F k x).mp (h x)
+    (AlgebraicGeometry.isGeneratedByNear_iff_fittingIdeal_stalk_eq_top F k x).mp (h x)
 
 /-- The pullback of a finite type quasi-coherent module is finite type and quasi-coherent. -/
 private theorem pullback_isFiniteType_and_isQuasicoherent {X Y : Scheme.{u}} (f : X ⟶ Y)
     (F : Y.Modules) [F.IsFiniteType] [F.IsQuasicoherent] :
     ((Scheme.Modules.pullback f).obj F).IsFiniteType ∧
       ((Scheme.Modules.pullback f).obj F).IsQuasicoherent :=
-  ⟨SheafOfModules.pullback_isFiniteType f.toLRSHom.toShHom F,
-    @SheafOfModules.modulePullback_isQuasicoherent X.toRingedSpace Y.toRingedSpace
+  ⟨AlgebraicGeometry.SheafOfModules.pullback_isFiniteType f.toLRSHom.toShHom F,
+    @AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent X.toRingedSpace Y.toRingedSpace
       f.toLRSHom.toShHom F ‹F.IsQuasicoherent›⟩
 
 /-- Finite local freeness of a fixed rank is preserved by base change. -/
 theorem isFiniteLocallyFreeOfRank_pullback (hcrit : FittingRankCriterion.{u})
     {X Y : Scheme.{u}} (f : X ⟶ Y) (F : Y.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
-    (k : ℕ) (h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F k) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    (k : ℕ) (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F k) :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback f).obj F) k := by
   obtain ⟨hFT, hQC⟩ := pullback_isFiniteType_and_isQuasicoherent f F
   have hp := (hcrit F k).mp h
@@ -294,10 +294,10 @@ point whose restriction to a scheme-theoretically dominant open is finite locall
 theorem isFiniteLocallyFreeOfRank_of_generated_of_dense_open (hcrit : FittingRankCriterion.{u})
     {X : Scheme.{u}} (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (k : ℕ)
     (U : X.Opens) [IsSchemeTheoreticallyDominant U.ι]
-    (hgen : ∀ x, IsGeneratedByNear F k x)
-    (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    (hgen : ∀ x, AlgebraicGeometry.IsGeneratedByNear F k x)
+    (hrank : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback U.ι).obj F) k) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F k := by
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F k := by
   obtain ⟨hFT, hQC⟩ := pullback_isFiniteType_and_isQuasicoherent U.ι F
   refine (hcrit F k).mpr ⟨?_, fittingIdeal_eq_top_of_isGeneratedByNear F k hgen⟩
   exact ((hcrit _ k).mp hrank).1.imp id fun hk ↦
@@ -309,7 +309,7 @@ near every point. -/
 def StrictTransformGeneration : Prop :=
   ∀ {S : Scheme.{u}} (F : S.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (k : ℕ)
     (s : baseChange (𝟙 S) (AlgebraicGeometry.fittingIdeal F (k : ℤ))),
-      IsGeneratedByNear
+      AlgebraicGeometry.IsGeneratedByNear
         (strictTransformSheaf (𝟙 S) (AlgebraicGeometry.fittingIdeal F (k : ℤ)) F) k s
 
 /-- **The quasi-coherence assertion of Stacks Tag 080D, as a named hypothesis.** The strict
@@ -327,16 +327,16 @@ def StrictTransformQuasicoherent : Prop :=
 theorem isSchemeTheoreticallyDominant_exceptionalPreimageCompl {S : Scheme.{u}}
     (I : S.IdealSheafData) :
     IsSchemeTheoreticallyDominant
-      ((pullback.snd (𝟙 S) (blowUpToBase I)) ⁻¹ᵁ
-        ((exceptionalIdeal I).support.compl : (blowUp I).Opens)).ι := by
-  set p : baseChange (𝟙 S) I ⟶ blowUp I := pullback.snd (𝟙 S) (blowUpToBase I) with hp
-  set W : (blowUp I).Opens := (exceptionalIdeal I).support.compl
+      ((pullback.snd (𝟙 S) (AlgebraicGeometry.blowUpToBase I)) ⁻¹ᵁ
+        ((AlgebraicGeometry.exceptionalIdeal I).support.compl : (AlgebraicGeometry.blowUp I).Opens)).ι := by
+  set p : baseChange (𝟙 S) I ⟶ AlgebraicGeometry.blowUp I := pullback.snd (𝟙 S) (AlgebraicGeometry.blowUpToBase I) with hp
+  set W : (AlgebraicGeometry.blowUp I).Opens := (AlgebraicGeometry.exceptionalIdeal I).support.compl
   have hpiso : IsIso p := by
     rw [hp]
     infer_instance
   have hWdom : IsSchemeTheoreticallyDominant W.ι :=
     Stacks.SchemeTheoreticImage.isSchemeTheoreticallyDominant_of_dense W
-      (Stacks.CartierAffineLocal.isSchemeTheoreticallyDense_supportCompl (exceptionalIdeal I)
+      (Stacks.CartierAffineLocal.isSchemeTheoreticallyDense_supportCompl (AlgebraicGeometry.exceptionalIdeal I)
         (Stacks.BlowUpChartCover.isEffectiveCartierDivisor_exceptionalIdeal I))
   have hfac : (p ⁻¹ᵁ W).ι = (p ∣_ W) ≫ W.ι ≫ inv p := by
     rw [← Category.assoc, morphismRestrict_ι, Category.assoc, IsIso.hom_inv_id,
@@ -349,20 +349,20 @@ theorem isFiniteLocallyFreeOfRank_strictTransform_fittingBlowUp
     (hcrit : FittingRankCriterion.{u}) (hgenz : StrictTransformGeneration.{u})
     (hqc : StrictTransformQuasicoherent.{u})
     {S : Scheme.{u}} (F : S.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (k : ℕ)
-    (h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback
           (Scheme.Opens.ι (AlgebraicGeometry.fittingIdeal F (k : ℤ)).support.compl)).obj F) k) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (strictTransformSheaf (𝟙 S) (AlgebraicGeometry.fittingIdeal F (k : ℤ)) F) k := by
   set I := AlgebraicGeometry.fittingIdeal F (k : ℤ)
-  set b : baseChange (𝟙 S) I ⟶ S := pullback.fst (𝟙 S) (blowUpToBase I)
-  set p : baseChange (𝟙 S) I ⟶ blowUp I := pullback.snd (𝟙 S) (blowUpToBase I)
-  set W : (blowUp I).Opens := (exceptionalIdeal I).support.compl
+  set b : baseChange (𝟙 S) I ⟶ S := pullback.fst (𝟙 S) (AlgebraicGeometry.blowUpToBase I)
+  set p : baseChange (𝟙 S) I ⟶ AlgebraicGeometry.blowUp I := pullback.snd (𝟙 S) (AlgebraicGeometry.blowUpToBase I)
+  set W : (AlgebraicGeometry.blowUp I).Opens := (AlgebraicGeometry.exceptionalIdeal I).support.compl
   set V : (baseChange (𝟙 S) I).Opens := p ⁻¹ᵁ W
   set U : S.Opens := I.support.compl
   set G := strictTransformSheaf (𝟙 S) I F
-  have hbp : b = p ≫ blowUpToBase I := (Category.comp_id b).symm.trans (pullback.condition ..)
-  have hgen : ∀ x, IsGeneratedByNear G k x := hgenz F k
+  have hbp : b = p ≫ AlgebraicGeometry.blowUpToBase I := (Category.comp_id b).symm.trans (pullback.condition ..)
+  have hgen : ∀ x, AlgebraicGeometry.IsGeneratedByNear G k x := hgenz F k
   have hGFT : G.IsFiniteType := isFiniteType_of_isGeneratedByNear G k hgen
   have hGQC : G.IsQuasicoherent := hqc F k
   have hVdom : IsSchemeTheoreticallyDominant V.ι :=
@@ -370,10 +370,10 @@ theorem isFiniteLocallyFreeOfRank_strictTransform_fittingBlowUp
   have hVU : Set.range (V.ι ≫ b).base ⊆ Set.range U.ι.base := by
     rw [Scheme.Opens.range_ι]
     rintro _ ⟨x, rfl⟩
-    have hx : p.base (V.ι.base x) ∉ ((exceptionalIdeal I).support : Set (blowUp I)) :=
+    have hx : p.base (V.ι.base x) ∉ ((AlgebraicGeometry.exceptionalIdeal I).support : Set (AlgebraicGeometry.blowUp I)) :=
       x.property
     rw [Scheme.IdealSheafData.support_comap] at hx
-    have : (V.ι ≫ b).base x = (blowUpToBase I).base (p.base (V.ι.base x)) := by
+    have : (V.ι ≫ b).base x = (AlgebraicGeometry.blowUpToBase I).base (p.base (V.ι.base x)) := by
       rw [hbp]
       rfl
     rwa [this]
@@ -381,7 +381,7 @@ theorem isFiniteLocallyFreeOfRank_strictTransform_fittingBlowUp
   have hg : g ≫ U.ι = V.ι ≫ b := IsOpenImmersion.lift_fac _ _ hVU
   obtain ⟨hUFT, hUQC⟩ := pullback_isFiniteType_and_isQuasicoherent U.ι F
   refine isFiniteLocallyFreeOfRank_of_generated_of_dense_open hcrit G k V hgen ?_
-  have hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have hrank : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback g).obj ((Scheme.Modules.pullback U.ι).obj F)) k :=
     isFiniteLocallyFreeOfRank_pullback hcrit g _ k h
   have hdisj : Disjoint (V : Set (baseChange (𝟙 S) I)) (exceptionalPreimage (𝟙 S) I) := by

@@ -49,9 +49,10 @@ agreement.
 * [Stacks Project, Tag 07YA](https://stacks.math.columbia.edu/tag/07YA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] Deformation.Artin.squareZeroRing
   CategoryTheory.Functor.Fiber
@@ -67,16 +68,16 @@ namespace Deformation.Artin
 section Deformations
 
 variable (A : Type u) [CommRing A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
 
 /-! ### Infinitesimal automorphisms across a deformation situation -/
 
 section InfinitesimalComparison
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-! ### The comparison is canonical, and the two actions on morphisms of lifts agree -/
 
@@ -96,7 +97,7 @@ private def liftOfIsHomLift (D : AffineDeformation A B S hS toS hA) {y : X} (m :
 base arrow into `a` and `a'`, and `κ : a ≅ a'`, then restricting `κ θ κ⁻¹` along `φ` is
 conjugate to restricting `θ` along `φ'`. -/
 private theorem fiberEndRestrict_conj_iso {𝒞 : Type*} [Category 𝒞] {𝒴 : Type*} [Category 𝒴]
-    (r : 𝒴 ⥤ 𝒞) (hr : r.IsFiberedInGroupoids) {U V : 𝒞} {u : V ⟶ U} {a a' : r.Fiber U}
+    (r : 𝒴 ⥤ 𝒞) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r)) {U V : 𝒞} {u : V ⟶ U} {a a' : r.Fiber U}
     {b : r.Fiber V} (κ : a ≅ a') (φ : b.val ⟶ a.val) (hφ : r.IsHomLift u φ)
     (φ' : b.val ⟶ a'.val) (hφ' : r.IsHomLift u φ') (θ : a' ⟶ a') :
     ∃ e : b ≅ b, fiberEndRestrict r hr φ hφ (κ.hom ≫ θ ≫ κ.inv) =
@@ -106,10 +107,10 @@ private theorem fiberEndRestrict_conj_iso {𝒞 : Type*} [Category 𝒞] {𝒴 :
   have hcart : ∀ {ψ : b.val ⟶ a'.val}, r.IsHomLift u ψ → r.IsCartesian u ψ := fun hψ =>
     have := hψ
     (hr.isStronglyCartesian_homLift _ _).isCartesian_of_isStronglyCartesian
-  refine ⟨Functor.fiberIsoOfCartesian u _ φ' (hcart hc) (hcart hφ'), ?_⟩
+  refine ⟨CategoryTheory.Functor.fiberIsoOfCartesian u _ φ' (hcart hc) (hcart hφ'), ?_⟩
   rw [← fiberEndRestrict_comp_iso r hr φ hφ κ hc θ]
   exact fiberEndRestrict_conj r hr _ hc φ' hφ' _
-    (Functor.fiberIsoOfCartesian_hom_fac u _ φ' (hcart hc) (hcart hφ')) θ
+    (CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac u _ φ' (hcart hc) (hcart hφ')) θ
 
 /-- A bijection from an additive commutative group onto the endomorphisms of an object which
 turns addition into composition makes composition of those endomorphisms commutative. -/
@@ -125,7 +126,7 @@ two projections, because `Spec (A' ×_A A')` is the pushout of two copies of `Sp
 private theorem structureMap_eq_of_projections (R : AffineDeformation A B S hS toS hA)
     (hq : Function.Surjective R.aug) {hP : B.Contains (Spec (.of (R.aug.pullback R.aug)))}
     {toSP : B.obj hP ⟶ B.obj hS}
-    (r₁ r₂ : (Over.mk R.structureMap : BigFppfOver B S hS) ⟶ Over.mk toSP)
+    (r₁ r₂ : (Over.mk R.structureMap : AlgebraicGeometry.BigFppfOver B S hS) ⟶ Over.mk toSP)
     (hr₁ : B.inclusion.map r₁.left = Spec.map (CommRingCat.ofHom (R.aug.pullbackFst R.aug)))
     (hr₂ : B.inclusion.map r₂.left = Spec.map (CommRingCat.ofHom (R.aug.pullbackSnd R.aug))) :
     toSP = (BasedRing.prod (BasedRing.original R) (BasedRing.original R)).structureMap := by
@@ -160,7 +161,7 @@ private theorem inclusion_map_comp_eq_delta (R : AffineDeformation A B S hS toS 
         ((TrivSqZeroExt.fstHom A A (RingHom.ker R.aug)).toRingHom))))}
     {toSQ : B.obj hQ ⟶ B.obj hS}
     (s : squareZeroOver A B S hS toS (BasedRing.kernelSite R hq hsq) ⟶ Over.mk toSQ)
-    (e : (Over.mk toSQ : BigFppfOver B S hS) ≅ Over.mk toSP)
+    (e : (Over.mk toSQ : AlgebraicGeometry.BigFppfOver B S hS) ≅ Over.mk toSP)
     (er : letI : Module A (RingHom.ker R.aug) := Stacks.Smooth.kerModule hq hsq
       letI : Module Aᵐᵒᵖ (RingHom.ker R.aug) :=
         oppositeModule A (ModuleCat.of A (RingHom.ker R.aug))
@@ -384,7 +385,7 @@ public theorem IsGeometricInfDifference.conj
     (A' : Type u) [CommRing A'] (hA' : B.Contains (Spec (.of A')))
     (toS' : B.obj hA' ⟶ B.obj hS) (q : A' →+* A) (hq : Function.Surjective q)
     (hsq : RingHom.ker q ^ 2 = ⊥)
-    (g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : BigFppfOver B S hS))
+    (g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS))
     (hI : letI : Module A (RingHom.ker q) := Stacks.Smooth.kerModule hq hsq
       IsSiteModule A B (ModuleCat.of A (RingHom.ker q)))
     {x' x'' : (Under.post p).Fiber (Under.mk (eqToHom hx ≫ g))} (f : x' ≅ x'')
@@ -399,7 +400,7 @@ public theorem IsGeometricInfDifference.conj
       (f.inv ≫ α ≫ f.hom) := by
   obtain ⟨hP, hQ, toSP, toSQ, r₁, r₂, s, e, er, hr₁, hr₂, hs, he, her, v, w, φ₁, φ₂, ψ, ε, θ,
     hφ₁, hφ₂, hψ, hε, hc₁, hc₂, hθ, hθ₂, hα, hαI⟩ := h
-  have : p.IsHomLift (𝟙 (Over.mk toS' : BigFppfOver B S hS)) f.inv.val.right :=
+  have : p.IsHomLift (𝟙 (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS)) f.inv.val.right :=
     underPost_isHomLift_right p _ _ f.inv.property
   have := hφ₁.toIsHomLift
   have := hφ₂.toIsHomLift
@@ -442,7 +443,7 @@ public theorem InfComparisonData.actions_agree (hRS : SatisfiesRSStar B S hS p h
     (A' : Type u) [CommRing A'] (hA' : B.Contains (Spec (.of A')))
     (toS' : B.obj hA' ⟶ B.obj hS) (q : A' →+* A) (hq : Function.Surjective q)
     (hsq : RingHom.ker q ^ 2 = ⊥)
-    (g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : BigFppfOver B S hS))
+    (g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS))
     (hg : B.inclusion.map g.left = Spec.map (CommRingCat.ofHom q))
     {x' x'' : (Under.post p).Fiber (Under.mk (eqToHom hx ≫ g))}
     (C' : InfComparisonData A B S hS toS hA p x hx hp Inf A' hA' toS' q hq hsq g x')
@@ -498,7 +499,7 @@ end InfinitesimalComparison
 
 section GeometricUniqueness
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- **The geometric difference, read on lift classes.** A witness of
@@ -567,7 +568,7 @@ public theorem isGeometricDifference_unique (hRS : SatisfiesRSStar B S hS p hp)
     (A' : Type u) [CommRing A'] (hA' : B.Contains (Spec (.of A')))
     (toS' : B.obj hA' ⟶ B.obj hS) (q : A' →+* A) (hq : Function.Surjective q)
     (hsq : RingHom.ker q ^ 2 = ⊥)
-    (g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : BigFppfOver B S hS))
+    (g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS))
     (hg : B.inclusion.map g.left = Spec.map (CommRingCat.ofHom q))
     (hI : letI : Module A (RingHom.ker q) := Stacks.Smooth.kerModule hq hsq
       IsSiteModule A B (ModuleCat.of A (RingHom.ker q)))
@@ -597,7 +598,7 @@ public theorem ActionOnLiftsData.difference_eq_of_isGeometricDifference
     {A' : Type u} [CommRing A'] {hA' : B.Contains (Spec (.of A'))}
     {toS' : B.obj hA' ⟶ B.obj hS} {q : A' →+* A} {hq : Function.Surjective q}
     {hsq : RingHom.ker q ^ 2 = ⊥}
-    {g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : BigFppfOver B S hS)}
+    {g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS)}
     (hg : B.inclusion.map g.left = Spec.map (CommRingCat.ofHom q))
     (D : ActionOnLiftsData A B S hS toS hA p x hx T A' hA' toS' q hq hsq g)
     (z₁ z₂ : liftClassesOver A B S hS toS hA p x hx g)
@@ -618,7 +619,7 @@ public theorem ActionOnLiftsData.action_eq_of_isGeometricDifference
     {A' : Type u} [CommRing A'] {hA' : B.Contains (Spec (.of A'))}
     {toS' : B.obj hA' ⟶ B.obj hS} {q : A' →+* A} {hq : Function.Surjective q}
     {hsq : RingHom.ker q ^ 2 = ⊥}
-    {g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : BigFppfOver B S hS)}
+    {g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS)}
     (hg : B.inclusion.map g.left = Spec.map (CommRingCat.ofHom q))
     (D : ActionOnLiftsData A B S hS toS hA p x hx T A' hA' toS' q hq hsq g)
     (z z' : liftClassesOver A B S hS toS hA p x hx g)
@@ -643,7 +644,7 @@ public theorem InfComparisonData.equiv_eq_of_isGeometricInfDifference
     {A' : Type u} [CommRing A'] {hA' : B.Contains (Spec (.of A'))}
     {toS' : B.obj hA' ⟶ B.obj hS} {q : A' →+* A} {hq : Function.Surjective q}
     {hsq : RingHom.ker q ^ 2 = ⊥}
-    {g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : BigFppfOver B S hS)}
+    {g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS)}
     (hg : B.inclusion.map g.left = Spec.map (CommRingCat.ofHom q))
     {x' : (Under.post p).Fiber (Under.mk (eqToHom hx ≫ g))}
     (C : InfComparisonData A B S hS toS hA p x hx hp Inf A' hA' toS' q hq hsq g x')
@@ -672,23 +673,23 @@ end Deformations
 
 section Restriction
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 variable {A C : Type u} [CommRing A] [CommRing C]
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
   {toSC : Spec (.of C) ⟶ S} {hC : B.Contains (Spec (.of C))}
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {x y : X} {hx : p.obj x = algebraOver A B S hS toS hA}
   {hy : p.obj y = algebraOver C B S hS toSC hC} (φ₀ : y ⟶ x)
-  {U V : BigFppfOver B S hS} {gA : algebraOver A B S hS toS hA ⟶ U}
+  {U V : AlgebraicGeometry.BigFppfOver B S hS} {gA : algebraOver A B S hS toS hA ⟶ U}
   {gC : algebraOver C B S hS toSC hC ⟶ V} {k : V ⟶ U}
 
 include hp in
 /-- Two vertical endomorphisms of a lift which agree after composing with an arrow of `𝒳`
 out of the lift are equal: every arrow of a category fibred in groupoids is cartesian. -/
 public theorem underFiber_end_ext {z : X} {T : Under (p.obj z)} {b : (Under.post p).Fiber T}
-    {a : X} {W : BigFppfOver B S hS} {k' : T.right ⟶ W} (φ : b.val.right ⟶ a)
+    {a : X} {W : AlgebraicGeometry.BigFppfOver B S hS} {k' : T.right ⟶ W} (φ : b.val.right ⟶ a)
     (hφ : p.IsHomLift k' φ)
     (χ χ' : b ⟶ b) (h : χ.val.right ≫ φ = χ'.val.right ≫ φ) : χ = χ' := by
   have := hφ
@@ -789,15 +790,15 @@ public theorem exists_liftRestriction (a : (Under.post p).Fiber (Under.mk (eqToH
   have := underFiber_isHomLift p hx gA a
   have hcomp : p.IsHomLift (specMap ≫ gA) (φ₀ ≫ a.val.hom) := inferInstance
   let xa : p.Fiber U := ⟨a.val.right, underFiber_right_obj p hx gA a⟩
-  let ρ := (Functor.chosenPullbacks p).map k xa
-  have hρ : p.IsStronglyCartesian k ρ := (Functor.chosenPullbacks p).isStronglyCartesian k xa
+  let ρ := (CategoryTheory.Functor.chosenPullbacks p).map k xa
+  have hρ : p.IsStronglyCartesian k ρ := (CategoryTheory.Functor.chosenPullbacks p).isStronglyCartesian k xa
   have : p.IsHomLift (specMap ≫ gA) (φ₀ ≫ a.val.hom) := hcomp
   let m := IsStronglyCartesian.map p k ρ hk (φ₀ ≫ a.val.hom)
   have hm : p.IsHomLift gC m := IsStronglyCartesian.map_isHomLift p k ρ hk _
   refine ⟨⟨Under.mk m,
-      StructuredArrow.obj_ext _ _ ((Functor.chosenPullbacks p).obj k xa).property ?_⟩,
+      StructuredArrow.obj_ext _ _ ((CategoryTheory.Functor.chosenPullbacks p).obj k xa).property ?_⟩,
     ρ, hρ.toIsHomLift, IsStronglyCartesian.fac p k ρ hk _⟩
-  change p.map m ≫ eqToHom ((Functor.chosenPullbacks p).obj k xa).property = eqToHom hy ≫ gC
+  change p.map m ≫ eqToHom ((CategoryTheory.Functor.chosenPullbacks p).obj k xa).property = eqToHom hy ≫ gC
   rw [IsHomLift.fac' p gC m, Category.assoc, Category.assoc, eqToHom_trans, eqToHom_refl,
     Category.comp_id]
 
@@ -885,12 +886,12 @@ private theorem specMap_comp_eq {R₁ R₂ R₃ R₄ : Type u} [CommRing R₁] [
 section RestrictedBase
 
 variable {A C : Type u} [CommRing A] [CommRing C]
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
   {toSC : Spec (.of C) ⟶ S} {hC : B.Contains (Spec (.of C))}
 
 /-- Two morphisms of the site over `S` with the same underlying morphism of schemes agree. -/
-private theorem bigFppfOver_hom_ext {U V : BigFppfOver B S hS} (a b : U ⟶ V)
+private theorem bigFppfOver_hom_ext {U V : AlgebraicGeometry.BigFppfOver B S hS} (a b : U ⟶ V)
     (h : B.inclusion.map a.left = B.inclusion.map b.left) : a = b :=
   Over.OverMorphism.ext (ObjectProperty.hom_ext _ h)
 
@@ -908,7 +909,7 @@ private theorem exists_restrictedDifferenceBase {f : A →+* C}
     (RC : AffineDeformation C B S hS toSC hC) (hqC : Function.Surjective RC.aug)
     (hsqC : RingHom.ker RC.aug ^ 2 = ⊥)
     {f' : A' →+* RC.ring} (hff : RC.aug.comp f' = f.comp q)
-    {k : RC.siteOver ⟶ (Over.mk toS' : BigFppfOver B S hS)}
+    {k : RC.siteOver ⟶ (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS)}
     (hk : B.inclusion.map k.left = Spec.map (CommRingCat.ofHom f'))
     (hI : letI : Module A (RingHom.ker q) := Stacks.Smooth.kerModule hq hsq
       IsSiteModule A B (ModuleCat.of A (RingHom.ker q)))
@@ -929,10 +930,10 @@ private theorem exists_restrictedDifferenceBase {f : A →+* C}
       letI : IsCentralScalar A (RingHom.ker q) := centralScalar A (ModuleCat.of A (RingHom.ker q))
       B.Contains (Spec (.of (q.pullback ((TrivSqZeroExt.fstHom A A (RingHom.ker q)).toRingHom)))))
     (toSP : B.obj hP ⟶ B.obj hS) (toSQ : B.obj hQ ⟶ B.obj hS)
-    (r₁ r₂ : (Over.mk toS' : BigFppfOver B S hS) ⟶ Over.mk toSP)
+    (r₁ r₂ : (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS) ⟶ Over.mk toSP)
     (s : letI : Module A (RingHom.ker q) := Stacks.Smooth.kerModule hq hsq
       squareZeroOver A B S hS toS ⟨ModuleCat.of A (RingHom.ker q), hI⟩ ⟶ Over.mk toSQ)
-    (e : (Over.mk toSQ : BigFppfOver B S hS) ≅ Over.mk toSP)
+    (e : (Over.mk toSQ : AlgebraicGeometry.BigFppfOver B S hS) ≅ Over.mk toSP)
     (er : letI : Module A (RingHom.ker q) := Stacks.Smooth.kerModule hq hsq
       letI : Module Aᵐᵒᵖ (RingHom.ker q) := oppositeModule A (ModuleCat.of A (RingHom.ker q))
       letI : IsCentralScalar A (RingHom.ker q) := centralScalar A (ModuleCat.of A (RingHom.ker q))
@@ -1069,25 +1070,25 @@ end RestrictedBase
 
 section DeformationSituationMorphism
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 variable {A C : Type u} [CommRing A] [CommRing C]
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
   {toSC : Spec (.of C) ⟶ S} {hC : B.Contains (Spec (.of C))}
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {x y : X} {hx : p.obj x = algebraOver A B S hS toS hA}
   {hy : p.obj y = algebraOver C B S hS toSC hC} (φ₀ : y ⟶ x) {f : A →+* C}
   {A' : Type u} [CommRing A'] {hA' : B.Contains (Spec (.of A'))} {toS' : B.obj hA' ⟶ B.obj hS}
   {q : A' →+* A} (hq : Function.Surjective q) (hsq : RingHom.ker q ^ 2 = ⊥)
-  {gA : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : BigFppfOver B S hS)}
+  {gA : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS)}
   {C' : Type u} [CommRing C'] {hC' : B.Contains (Spec (.of C'))}
   {toSC' : B.obj hC' ⟶ B.obj hS}
   {qC : C' →+* C} (hqC : Function.Surjective qC) (hsqC : RingHom.ker qC ^ 2 = ⊥)
-  {gC : algebraOver C B S hS toSC hC ⟶ (Over.mk toSC' : BigFppfOver B S hS)}
+  {gC : algebraOver C B S hS toSC hC ⟶ (Over.mk toSC' : AlgebraicGeometry.BigFppfOver B S hS)}
   (hgC : B.inclusion.map gC.left = Spec.map (CommRingCat.ofHom qC))
   {f' : A' →+* C'} (hff : qC.comp f' = f.comp q)
-  {k : (Over.mk toSC' : BigFppfOver B S hS) ⟶ Over.mk toS'}
+  {k : (Over.mk toSC' : AlgebraicGeometry.BigFppfOver B S hS) ⟶ Over.mk toS'}
   (hk : B.inclusion.map k.left = Spec.map (CommRingCat.ofHom f'))
   (hI : letI : Module A (RingHom.ker q) := Stacks.Smooth.kerModule hq hsq
     IsSiteModule A B (ModuleCat.of A (RingHom.ker q)))
@@ -1158,15 +1159,15 @@ public theorem IsGeometricInfDifference.restrict
     (BasedRing.differenceEquiv RC hqC hsqC) rfl
   obtain ⟨kP₀, kQ₀, hkr₁₀, hkr₂₀, hks₀, hke₀⟩ := exists_restrictedDifferenceBase hq hsq RC hqC
     hsqC hff hk hI eI heI kI hkI hP hQ toSP toSQ r₁ r₂ s e er hr₁ hr₂ hs he her
-  let r₁C : (Over.mk toSC' : BigFppfOver B S hS) ⟶ Over.mk PC.structureMap :=
+  let r₁C : (Over.mk toSC' : AlgebraicGeometry.BigFppfOver B S hS) ⟶ Over.mk PC.structureMap :=
     (BasedRing.fst OC OC).toHom.right
-  let r₂C : (Over.mk toSC' : BigFppfOver B S hS) ⟶ Over.mk PC.structureMap :=
+  let r₂C : (Over.mk toSC' : AlgebraicGeometry.BigFppfOver B S hS) ⟶ Over.mk PC.structureMap :=
     (BasedRing.snd OC OC).toHom.right
   let sC : squareZeroOver C B S hS toSC ⟨ModuleCat.of C (RingHom.ker qC), hJ⟩ ⟶
       Over.mk QC.structureMap := (BasedRing.snd OC WC).toHom.right
-  let eC' : (Over.mk QC.structureMap : BigFppfOver B S hS) ≅ Over.mk PC.structureMap := eC
-  let kP : (Over.mk PC.structureMap : BigFppfOver B S hS) ⟶ Over.mk toSP := kP₀
-  let kQ : (Over.mk QC.structureMap : BigFppfOver B S hS) ⟶ Over.mk toSQ := kQ₀
+  let eC' : (Over.mk QC.structureMap : AlgebraicGeometry.BigFppfOver B S hS) ≅ Over.mk PC.structureMap := eC
+  let kP : (Over.mk PC.structureMap : AlgebraicGeometry.BigFppfOver B S hS) ⟶ Over.mk toSP := kP₀
+  let kQ : (Over.mk QC.structureMap : AlgebraicGeometry.BigFppfOver B S hS) ⟶ Over.mk toSQ := kQ₀
   have hkr₁ : k ≫ r₁ = r₁C ≫ kP := hkr₁₀
   have hkr₂ : k ≫ r₂ = r₂C ≫ kP := hkr₂₀
   have hks : kI ≫ s = sC ≫ kQ := hks₀
@@ -1229,13 +1230,13 @@ public theorem IsGeometricInfDifference.restrict
   have : p.IsHomLift eC'.hom εC := IsStronglyCartesian.map_isHomLift p kP ρv hke (ρw ≫ ε)
   have : p.IsHomLift sC ψC :=
     IsStronglyCartesian.map_isHomLift p kQ ρw (f' := kI ≫ s) hks (ρ ≫ ψ)
-  have : p.IsHomLift (𝟙 (Over.mk PC.structureMap : BigFppfOver B S hS)) θC :=
+  have : p.IsHomLift (𝟙 (Over.mk PC.structureMap : AlgebraicGeometry.BigFppfOver B S hS)) θC :=
     IsStronglyCartesian.map_isHomLift p kP ρv (Category.id_comp kP).symm (ρv ≫ θ)
   have := underFiber_isHomLift p hy gC y'
   have := underFiber_isHomLift p hy
     (squareZeroArrow C B S hS toSC hC ⟨ModuleCat.of C (RingHom.ker qC), hJ⟩)
     (trivialDeformation C B S hS toSC hC p y hy hp ⟨ModuleCat.of C (RingHom.ker qC), hJ⟩)
-  have : p.IsHomLift (𝟙 (Over.mk toSC' : BigFppfOver B S hS)) α'.val.right :=
+  have : p.IsHomLift (𝟙 (Over.mk toSC' : AlgebraicGeometry.BigFppfOver B S hS)) α'.val.right :=
     underPost_isHomLift_right p (𝟙 _) α'.val α'.property
   have : p.IsHomLift
       (𝟙 (squareZeroOver C B S hS toSC ⟨ModuleCat.of C (RingHom.ker qC), hJ⟩)) αI'.val.right :=
@@ -1244,7 +1245,7 @@ public theorem IsGeometricInfDifference.restrict
   have sc₂ : p.IsStronglyCartesian r₁C φ₂C := hp.isStronglyCartesian_homLift r₁C φ₂C
   have scψ : p.IsStronglyCartesian sC ψC := hp.isStronglyCartesian_homLift sC ψC
   have scε : p.IsStronglyCartesian eC'.hom εC := hp.isStronglyCartesian_homLift eC'.hom εC
-  have hθC : p.IsHomLift (𝟙 (Over.mk PC.structureMap : BigFppfOver B S hS)) θC := inferInstance
+  have hθC : p.IsHomLift (𝟙 (Over.mk PC.structureMap : AlgebraicGeometry.BigFppfOver B S hS)) θC := inferInstance
   refine ⟨PC.contains, QC.contains, PC.structureMap, QC.structureMap,
     r₁C, r₂C, sC, eC', BasedRing.differenceEquiv RC hqC hsqC,
     rfl, rfl, rfl, rfl, (squareZeroDifferenceEquiv qC hqC hsqC).property,
@@ -1321,15 +1322,15 @@ public theorem IsGeometricDifference.restrict
     (BasedRing.differenceEquiv RC hqC hsqC) rfl
   obtain ⟨kP₀, kQ₀, hkr₁₀, hkr₂₀, hks₀, hke₀⟩ := exists_restrictedDifferenceBase hq hsq RC hqC
     hsqC hff hk hI eI heI kI hkI hP hQ toSP toSQ r₁ r₂ s e er hr₁ hr₂ hs he her
-  let r₁C : (Over.mk toSC' : BigFppfOver B S hS) ⟶ Over.mk PC.structureMap :=
+  let r₁C : (Over.mk toSC' : AlgebraicGeometry.BigFppfOver B S hS) ⟶ Over.mk PC.structureMap :=
     (BasedRing.fst OC OC).toHom.right
-  let r₂C : (Over.mk toSC' : BigFppfOver B S hS) ⟶ Over.mk PC.structureMap :=
+  let r₂C : (Over.mk toSC' : AlgebraicGeometry.BigFppfOver B S hS) ⟶ Over.mk PC.structureMap :=
     (BasedRing.snd OC OC).toHom.right
   let sC : squareZeroOver C B S hS toSC ⟨ModuleCat.of C (RingHom.ker qC), hJ⟩ ⟶
       Over.mk QC.structureMap := (BasedRing.snd OC WC).toHom.right
-  let eC' : (Over.mk QC.structureMap : BigFppfOver B S hS) ≅ Over.mk PC.structureMap := eC
-  let kP : (Over.mk PC.structureMap : BigFppfOver B S hS) ⟶ Over.mk toSP := kP₀
-  let kQ : (Over.mk QC.structureMap : BigFppfOver B S hS) ⟶ Over.mk toSQ := kQ₀
+  let eC' : (Over.mk QC.structureMap : AlgebraicGeometry.BigFppfOver B S hS) ≅ Over.mk PC.structureMap := eC
+  let kP : (Over.mk PC.structureMap : AlgebraicGeometry.BigFppfOver B S hS) ⟶ Over.mk toSP := kP₀
+  let kQ : (Over.mk QC.structureMap : AlgebraicGeometry.BigFppfOver B S hS) ⟶ Over.mk toSQ := kQ₀
   have hkr₁ : k ≫ r₁ = r₁C ≫ kP := hkr₁₀
   have hkr₂ : k ≫ r₂ = r₂C ≫ kP := hkr₂₀
   have hks : kI ≫ s = sC ≫ kQ := hks₀
@@ -1405,3 +1406,4 @@ end DeformationSituationMorphism
 end Deformation.Artin
 
 end
+end Stacks

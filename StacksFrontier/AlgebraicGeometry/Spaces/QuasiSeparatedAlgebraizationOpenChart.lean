@@ -31,28 +31,30 @@ maps to `V`, and the composite `E ⟶ V ⟶ Y` has adic fibres `E_n ⟶ X_n ⟶ 
 * `AlgebraicGeometry.Space.exists_isOpenSubspace_chart_adicFibre`: the open subspace `E`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {B : BigFppfSite.{u}}
-  {hS : B.Contains (Spec (.of A))}
+  {hS : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 /-! ### Generic lemmas -/
 
 section Generic
 
-variable {M R Vt V' : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (h : M ⟶ R) (c : Vt ⟶ R)
+variable {M R Vt V' : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (h : M ⟶ R) (c : Vt ⟶ R)
   (k : V' ⟶ Vt)
 
 /-- The morphism `M ×_R V' ⟶ M ×_R Vt` induced by `k : V' ⟶ Vt` over `R`. -/
-def pullbackCompIncl : pullback h (k ≫ c) ⟶ pullback h c :=
+def pullbackCompIncl : Limits.pullback h (k ≫ c) ⟶ Limits.pullback h c :=
   pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ k) (by
     rw [pullback.condition, Category.assoc])
 
@@ -82,7 +84,7 @@ end Generic
 base, the image on points of `E_n ⟶ W_n` is the inverse image of the points of `E` under
 `W_n ⟶ W`. -/
 theorem range_pointsMap_adicFibreMap_ι {hSn : ∀ n, B.Contains (adicThickening A I n)}
-    {W : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    {W : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
     {fW : W ⟶ yoneda.obj (baseObject A B hS)} (E : Subfunctor W) (n : ℕ) :
     Set.range (pointsMap B _ hS _ (adicFibreMap A I B hS hSn E.ι rfl n)) =
       pointsMap B _ hS _ (pullback.fst fW (yoneda.map (adicThickeningMap A I B hS hSn n))) ⁻¹'
@@ -99,7 +101,7 @@ theorem range_pointsMap_adicFibreMap_ι {hSn : ∀ n, B.Contains (adicThickening
 
 /-- **Two open immersions with the same image on points differ by an isomorphism.** -/
 theorem exists_isIso_comp_eq_of_range_pointsMap_eq
-    {P₁ P₂ Q : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    {P₁ P₂ Q : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
     (h₁ : IsAlgebraicSpace B _ hS P₁) (h₂ : IsAlgebraicSpace B _ hS P₂) {j₁ : P₁ ⟶ Q}
     {j₂ : P₂ ⟶ Q} (hj₁ : IsOpenImmersion B _ hS j₁) (hj₂ : IsOpenImmersion B _ hS j₂)
     (h : Set.range (pointsMap B _ hS _ j₁) = Set.range (pointsMap B _ hS _ j₂)) :
@@ -124,17 +126,17 @@ theorem exists_isIso_comp_eq_of_range_pointsMap_eq
 
 section Chart
 
-variable {X Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+variable {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
   {fX : X ⟶ yoneda.obj (baseObject A B hS)} {fY : Y ⟶ yoneda.obj (baseObject A B hS)}
   (g : ∀ n, adicFibre A I B hS (contains_adicThickening A I B hS) fX n ⟶ adicFibre A I B hS
       (contains_adicThickening A I B hS) fY n)
-  {V P : BigFppfOver B (Spec (.of A)) hS} (v : yoneda.obj V ⟶ Y) (p : P ⟶ baseObject A B hS)
-  (o : V ⟶ P) {Vb Vt : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (πb : Vb ⟶ Y)
-  (k : yoneda.obj V ⟶ Vt) (c : Vt ⟶ pullback (πb ≫ fY) (yoneda.map p))
-  {F : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (π : F ⟶ X)
+  {V P : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS} (v : yoneda.obj V ⟶ Y) (p : P ⟶ baseObject A B hS)
+  (o : V ⟶ P) {Vb Vt : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (πb : Vb ⟶ Y)
+  (k : yoneda.obj V ⟶ Vt) (c : Vt ⟶ Limits.pullback (πb ≫ fY) (yoneda.map p))
+  {F : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (π : F ⟶ X)
   (u : ∀ n, adicFibre A I B hS (contains_adicThickening A I B hS) (π ≫ fX) n ⟶ Vb)
-  {W : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (i : W ⟶ pullback (π ≫ fX) (yoneda.map p))
-  (e : ∀ n, pullback (adicFibreProdMap (fQ := πb ≫ fY) p n (u n)) c ≅
+  {W : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (i : W ⟶ Limits.pullback (π ≫ fX) (yoneda.map p))
+  (e : ∀ n, Limits.pullback (adicFibreProdMap (fQ := πb ≫ fY) p n (u n)) c ≅
     adicFibre A I B hS (contains_adicThickening A I B hS) (i ≫ pullback.fst (π ≫ fX) (yoneda.map p)
         ≫ π ≫ fX) n)
 
@@ -241,8 +243,8 @@ theorem exists_isOpen_preimage_chartOpenPart (hW : IsAlgebraicSpace B _ hS W)
           Set.range (pointsMap B _ hS _ k) := by
   classical
   have hopen : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of A)) hS))).IsStableUnderBaseChange :=
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hω0 : IsOpenImmersion B _ hS
       (pullbackCompIncl (adicFibreProdMap (fQ := πb ≫ fY) p 0 (u 0)) c k ≫ (e 0).hom) :=
@@ -252,10 +254,10 @@ theorem exists_isOpen_preimage_chartOpenPart (hW : IsAlgebraicSpace B _ hS W)
   have hr0 : IsClosedImmersion B _ hS
       (pullback.fst (i ≫ pullback.fst (π ≫ fX) (yoneda.map p) ≫ π ≫ fX)
           (yoneda.map (adicThickeningMap A I B hS (contains_adicThickening A I B hS) 0))) := by
-    have := isClosedImmersion_isStableUnderBaseChange B (Spec (.of A)) hS
+    have := isClosedImmersion_isStableUnderBaseChange B (AlgebraicGeometry.Spec (.of A)) hS
     exact MorphismProperty.of_isPullback
       (IsPullback.of_hasPullback (i ≫ pullback.fst (π ≫ fX) (yoneda.map p) ≫ π ≫ fX) _).flip
-      ((presheaf_yoneda_map_iff B (Spec (.of A)) hS inferInstance _).2
+      ((presheaf_yoneda_map_iff B (AlgebraicGeometry.Spec (.of A)) hS inferInstance _).2
         (isClosedImmersion_toScheme_map_adicThickeningMap A I B hS _ 0))
   have hemb := isEmbedding_pointsMap_of_isImmersion B _ hS hW _
     (isImmersion_of_isClosedImmersion B _ hS hr0)
@@ -289,7 +291,7 @@ theorem exists_isOpen_preimage_chartOpenPart (hW : IsAlgebraicSpace B _ hS W)
     have hT : Function.Surjective (pointsMap B _ hS _
         (yoneda.map (adicThickeningSuccMap A I B hS (contains_adicThickening A I B hS) n))) :=
       (surjective_yonedaMap_iff_surjective_pointsMap B _ hS _).1
-        ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B _ hS @Surjective _).2
+        ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B _ hS @AlgebraicGeometry.Surjective _).2
           (surjective_adicThickeningSucc A I n))
     ext y
     obtain ⟨t, ht⟩ := hT (pointsMap B _ hS _
@@ -324,7 +326,7 @@ theorem adicFibreMap_chart_comp_eq (ho : IsOpenImmersion B _ hS (yoneda.map o))
     (hℓ : ℓ ≫ yoneda.map o = E.ι ≫ i ≫ pullback.snd (π ≫ fX) (yoneda.map p)) (n : ℕ)
     (lam : adicFibre A I B hS (contains_adicThickening A I B hS) (E.ι ≫ i ≫ pullback.fst (π ≫ fX)
         (yoneda.map p) ≫ π ≫ fX) n ⟶
-      pullback (adicFibreProdMap (fQ := πb ≫ fY) p n (u n)) (k ≫ c))
+      Limits.pullback (adicFibreProdMap (fQ := πb ≫ fY) p n (u n)) (k ≫ c))
     (hlam : lam ≫ pullbackCompIncl (adicFibreProdMap (fQ := πb ≫ fY) p n (u n)) c k ≫
       (e n).hom = adicFibreMap A I B hS (contains_adicThickening A I B hS) E.ι rfl n)
     (hcompE : adicFibreMap A I B hS (contains_adicThickening A I B hS)
@@ -363,7 +365,7 @@ subspace `E ⊆ W` and a morphism `ℓ : E ⟶ V` over `P` such that the adic fi
 `E ⟶ W ⟶ X` are étale, surjective on the closed fibre, and the adic fibres of `E ⟶ V ⟶ Y` are
 those of `E ⟶ X` followed by `g_n`. -/
 theorem exists_isOpenSubspace_chart_adicFibre
-    {X Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B _ hS X) (hY : IsAlgebraicSpace B _ hS Y)
     {fX : X ⟶ yoneda.obj (baseObject A B hS)} {fY : Y ⟶ yoneda.obj (baseObject A B hS)}
     (g : ∀ n, adicFibre A I B hS (contains_adicThickening A I B hS) fX n ⟶
@@ -372,14 +374,14 @@ theorem exists_isOpenSubspace_chart_adicFibre
         (yoneda.map (adicThickeningMap A I B hS (contains_adicThickening A I B hS) n)) =
       pullback.snd fX
         (yoneda.map (adicThickeningMap A I B hS (contains_adicThickening A I B hS) n)))
-    {V P : BigFppfOver B (Spec (.of A)) hS} (v : yoneda.obj V ⟶ Y) (hv : IsEtale B _ hS v)
+    {V P : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS} (v : yoneda.obj V ⟶ Y) (hv : IsEtale B _ hS v)
     (hvs : IsSurjective B _ hS v) (p : P ⟶ baseObject A B hS) (o : V ⟶ P)
     (ho : IsOpenImmersion B _ hS (yoneda.map o))
-    {Vb Vt : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hVb : IsAlgebraicSpace B _ hS Vb)
+    {Vb Vt : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hVb : IsAlgebraicSpace B _ hS Vb)
     (πb : Vb ⟶ Y) (k : yoneda.obj V ⟶ Vt)
-    (hk : IsOpenImmersion B _ hS k) (c : Vt ⟶ pullback (πb ≫ fY) (yoneda.map p))
+    (hk : IsOpenImmersion B _ hS k) (c : Vt ⟶ Limits.pullback (πb ≫ fY) (yoneda.map p))
     (hkv : k ≫ c ≫ pullback.fst _ _ ≫ πb = v) (hko : k ≫ c ≫ pullback.snd _ _ = yoneda.map o)
-    {F : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B _ hS F)
+    {F : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B _ hS F)
     (π : F ⟶ X)
     (u : ∀ n, adicFibre A I B hS (contains_adicThickening A I B hS) (π ≫ fX) n ⟶ Vb)
     (hsqu : ∀ n, IsPullback (u n)
@@ -388,9 +390,9 @@ theorem exists_isOpenSubspace_chart_adicFibre
         (yoneda.map (adicThickeningMap A I B hS (contains_adicThickening A I B hS) n))))
     (hu : ∀ n, adicFibreSucc A I B hS (contains_adicThickening A I B hS) (π ≫ fX) n ≫
       u (n + 1) = u n)
-    {W : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B _ hS W)
-    (i : W ⟶ pullback (π ≫ fX) (yoneda.map p))
-    (e : ∀ n, pullback (adicFibreProdMap (fQ := πb ≫ fY) p n (u n)) c ≅
+    {W : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B _ hS W)
+    (i : W ⟶ Limits.pullback (π ≫ fX) (yoneda.map p))
+    (e : ∀ n, Limits.pullback (adicFibreProdMap (fQ := πb ≫ fY) p n (u n)) c ≅
       adicFibre A I B hS (contains_adicThickening A I B hS)
         (i ≫ pullback.fst (π ≫ fX) (yoneda.map p) ≫ π ≫ fX) n)
     (he1 : ∀ n, (e n).hom ≫ adicFibreMap A I B hS (contains_adicThickening A I B hS) i rfl n =
@@ -420,8 +422,8 @@ theorem exists_isOpenSubspace_chart_adicFibre
   have hPyo := isAlgebraicSpace_yoneda B _ hS P
   have hVyo := isAlgebraicSpace_yoneda B _ hS V
   have hopen : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of A)) hS))).IsStableUnderBaseChange :=
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   obtain ⟨U, hUo, hU⟩ := exists_isOpen_preimage_chartOpenPart p πb k c π u i e hW hk hu he2
   have hRo : IsOpen (Set.range (pointsMap B _ hS _ (yoneda.map o))) :=
@@ -463,10 +465,10 @@ theorem exists_isOpenSubspace_chart_adicFibre
   have hMn : ∀ n, IsAlgebraicSpace B _ hS (adicFibre A I B hS (contains_adicThickening A I B hS)
       (pullback.fst (π ≫ fX) (yoneda.map p) ≫ π ≫ fX) n) :=
     isAlgebraicSpace_adicFibre A I B hS _ (isAlgebraicSpace_pullback B _ hS _ _ hF hPyo hbase) _
-  have hVbP : IsAlgebraicSpace B _ hS (pullback (πb ≫ fY) (yoneda.map p)) :=
+  have hVbP : IsAlgebraicSpace B _ hS (Limits.pullback (πb ≫ fY) (yoneda.map p)) :=
     isAlgebraicSpace_pullback B _ hS _ _ hVb hPyo hbase
   have hOn : ∀ n, IsAlgebraicSpace B _ hS
-      (pullback (adicFibreProdMap (fQ := πb ≫ fY) p n (u n)) (k ≫ c)) := fun n =>
+      (Limits.pullback (adicFibreProdMap (fQ := πb ≫ fY) p n (u n)) (k ≫ c)) := fun n =>
     isAlgebraicSpace_pullback B _ hS _ _ (hMn n) hVyo hVbP
   choose lam hlamiso hlam using fun n =>
     exists_isIso_comp_eq_of_range_pointsMap_eq (hEn n) (hOn n) (hj1 n) (hω n) (hpts n)
@@ -529,3 +531,4 @@ theorem exists_isOpenSubspace_chart_adicFibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -57,7 +57,7 @@ If `f x` is weakly associated to `G` and `x` lies in the relative assassin `Ass_
 theorem isWeaklyAssociatedPoint_tensorPullback_of_mem_relativeAssassin_of_finiteType
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (F : X.Modules) (G : S.Modules) (x : X)
-    (hF : IsFlatOverAt f.toLRSHom.toShHom F x)
+    (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x)
     (hG : IsWeaklyAssociatedPoint G (f x))
     (hx : x ∈ relativeAssassin f F) :
     IsWeaklyAssociatedPoint
@@ -84,7 +84,7 @@ theorem isWeaklyAssociatedPoint_tensorPullback_of_mem_relativeAssassin_of_finite
         infer_instance
       exact LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField (f x))
     rw [RingHom.algebraMap_toAlgebra]
-    exact isNoetherianRing_of_ringEquiv _ (quotientStalkEquivFiberStalk f x).symm
+    exact isNoetherianRing_of_ringEquiv _ (AlgebraicGeometry.quotientStalkEquivFiberStalk f x).symm
   rw [mem_relativeAssassin_iff_isAssociatedPoint_asFiber,
     isAssociatedPoint_pullback_fiberι_iff] at hx
   have hq : IsAssociatedPrimeStacks B
@@ -118,7 +118,7 @@ weakly associated to `G` and `x` is an associated point of the restriction of `F
 theorem isWeaklyAssociatedPoint_tensorPullback_iff_of_finiteType
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (F : X.Modules) (G : S.Modules) [F.IsQuasicoherent] [F.IsFiniteType] [G.IsQuasicoherent]
-    (x : X) (hF : IsFlatOverAt f.toLRSHom.toShHom F x) :
+    (x : X) (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x) :
     IsWeaklyAssociatedPoint
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
                   ⟨((X.toLocallyRingedSpace.toRingedSpace)).presheaf,

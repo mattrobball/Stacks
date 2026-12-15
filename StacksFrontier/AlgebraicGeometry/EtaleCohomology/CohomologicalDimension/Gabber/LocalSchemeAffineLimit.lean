@@ -26,23 +26,25 @@ written as a diagram of objects of the small étale site of `X`, the opens `V �
 * `AlgebraicGeometry.Scheme.isLimitLocalAffineCone`: it is a limit cone.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X : Scheme.{u}} (η : X) (V₀ : AffineOpenNhds X η)
+variable {X : AlgebraicGeometry.Scheme.{u}} (η : X) (V₀ : AffineOpenNhds X η)
 
 /-- The affine open neighbourhoods of `η` contained in `V₀`, ordered by reverse inclusion. -/
 abbrev LocalAffineIndex : Type u :=
-  {V : X.Opens // IsAffineOpen V ∧ η ∈ V ∧ V ≤ V₀.obj.val}ᵒᵈ
+  {V : X.Opens // AlgebraicGeometry.IsAffineOpen V ∧ η ∈ V ∧ V ≤ V₀.obj.val}ᵒᵈ
 
 /-- Two affine open neighbourhoods of `η` in `V₀` contain a third. -/
 instance : IsDirected (LocalAffineIndex η V₀) (· ≤ ·) := ⟨fun a b => by
-  obtain ⟨W, hW, hηW, hWab⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨W, hW, hηW, hWab⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show η ∈ (OrderDual.ofDual a).val ⊓ (OrderDual.ofDual b).val from
       ⟨(OrderDual.ofDual a).property.2.1, (OrderDual.ofDual b).property.2.1⟩)
   refine ⟨OrderDual.toDual ⟨W, hW, hηW, ?_⟩, ?_, ?_⟩
@@ -71,7 +73,7 @@ def localAffineIndexToNhds : (LocalAffineIndex η V₀)ᵒᵖ ⥤ AffineOpenNhds
 neighbourhoods of `η`. -/
 instance : (localAffineIndexToNhds η V₀).Initial :=
   Functor.initial_of_exists_of_isCofiltered _ (fun W => by
-    obtain ⟨V, hV, hηV, hVW⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨V, hV, hηV, hVW⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (show η ∈ W.obj.val ⊓ V₀.obj.val from ⟨W.obj.property, V₀.obj.property⟩)
     exact ⟨op (OrderDual.toDual ⟨V, hV, hηV, fun x hx => (hVW hx).2⟩),
       ⟨ObjectProperty.homMk (homOfLE fun x hx => (hVW hx).1)⟩⟩)
@@ -83,22 +85,22 @@ def localAffineEtaleDiagram : (LocalAffineIndex η V₀)ᵒᵖ ⥤ X.Etale :=
 
 /-- The underlying diagram of schemes is the diagram of affine open neighbourhoods. -/
 theorem localAffineEtaleDiagram_comp_forget :
-    localAffineEtaleDiagram η V₀ ⋙ Scheme.Etale.forget X ⋙ Over.forget X =
+    localAffineEtaleDiagram η V₀ ⋙ AlgebraicGeometry.Scheme.Etale.forget X ⋙ Over.forget X =
       localAffineIndexToNhds η V₀ ⋙ affineOpenNhdsDiagram X η :=
   rfl
 
 /-- **The cone with vertex `Spec 𝒪_{X,η}`** on the affine open neighbourhoods of `η` in `V₀`. -/
 def localAffineCone :
-    Cone (localAffineEtaleDiagram η V₀ ⋙ Scheme.Etale.forget X ⋙ Over.forget X) :=
+    Cone (localAffineEtaleDiagram η V₀ ⋙ AlgebraicGeometry.Scheme.Etale.forget X ⋙ Over.forget X) :=
   (specStalkCone X η).whisker (localAffineIndexToNhds η V₀)
 
 /-- The vertex of `localAffineCone η V₀` is `Spec 𝒪_{X,η}`. -/
-theorem localAffineCone_pt : (localAffineCone η V₀).pt = Spec (X.presheaf.stalk η) := rfl
+theorem localAffineCone_pt : (localAffineCone η V₀).pt = AlgebraicGeometry.Spec (X.presheaf.stalk η) := rfl
 
 /-- The leg of `localAffineCone η V₀` at `V` is the canonical morphism `Spec 𝒪_{X,η} ⟶ V`. -/
 theorem localAffineCone_π_app (i : (LocalAffineIndex η V₀)ᵒᵖ) :
     (localAffineCone η V₀).π.app i =
-      Scheme.Opens.fromSpecStalkOfMem (X := X) (OrderDual.ofDual i.unop).val η
+      AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := X) (OrderDual.ofDual i.unop).val η
         (OrderDual.ofDual i.unop).property.2.1 :=
   rfl
 
@@ -106,7 +108,7 @@ theorem localAffineCone_π_app (i : (LocalAffineIndex η V₀)ᵒᵖ) :
 theorem localAffineCone_π_app_comp (i : (LocalAffineIndex η V₀)ᵒᵖ) :
     (localAffineCone η V₀).π.app i ≫ ((localAffineEtaleDiagram η V₀).obj i).hom =
       X.fromSpecStalk η :=
-  Scheme.Opens.fromSpecStalkOfMem_ι _ _ _
+  AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι _ _ _
 
 /-- **`Spec 𝒪_{X,η}` is the limit of the affine open neighbourhoods of `η` in `V₀`.** -/
 def isLimitLocalAffineCone : IsLimit (localAffineCone η V₀) :=
@@ -115,24 +117,25 @@ def isLimitLocalAffineCone : IsLimit (localAffineCone η V₀) :=
 
 /-- Each scheme of the underlying diagram is affine. -/
 instance isAffine_localAffineDiagram_obj (i : (LocalAffineIndex η V₀)ᵒᵖ) :
-    IsAffine ((localAffineEtaleDiagram η V₀ ⋙ Scheme.Etale.forget X ⋙ Over.forget X).obj i) :=
+    AlgebraicGeometry.IsAffine ((localAffineEtaleDiagram η V₀ ⋙ AlgebraicGeometry.Scheme.Etale.forget X ⋙ Over.forget X).obj i) :=
   (OrderDual.ofDual i.unop).property.1
 
 /-- Each étale `X`-scheme `V ⟶ X` of the diagram has affine source. -/
 instance isAffine_localAffineEtaleDiagram_obj_left (i : (LocalAffineIndex η V₀)ᵒᵖ) :
-    IsAffine ((localAffineEtaleDiagram η V₀).obj i).left :=
+    AlgebraicGeometry.IsAffine ((localAffineEtaleDiagram η V₀).obj i).left :=
   (OrderDual.ofDual i.unop).property.1
 
 /-- The transition morphisms of the underlying diagram are affine. -/
 instance isAffineHom_localAffineDiagram_map {i j : (LocalAffineIndex η V₀)ᵒᵖ} (a : i ⟶ j) :
-    IsAffineHom ((localAffineEtaleDiagram η V₀ ⋙ Scheme.Etale.forget X ⋙ Over.forget X).map a) :=
+    AlgebraicGeometry.IsAffineHom ((localAffineEtaleDiagram η V₀ ⋙ AlgebraicGeometry.Scheme.Etale.forget X ⋙ Over.forget X).map a) :=
   inferInstance
 
 /-- The transition morphisms of the étale diagram are affine on underlying schemes. -/
 instance isAffineHom_localAffineEtaleDiagram_map_left {i j : (LocalAffineIndex η V₀)ᵒᵖ}
-    (a : i ⟶ j) : IsAffineHom ((localAffineEtaleDiagram η V₀).map a).left :=
+    (a : i ⟶ j) : AlgebraicGeometry.IsAffineHom ((localAffineEtaleDiagram η V₀).map a).left :=
   isAffineHom_localAffineDiagram_map η V₀ a
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

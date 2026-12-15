@@ -171,17 +171,17 @@ the inverse image of a constant sheaf
 theorem pullback_map_torsionSectionSheafHom_comp {N : ℕ} [NeZero N]
     {F : Sheaf (smallEtaleTopology S) Ab.{u + 1}} {G : Sheaf (smallEtaleTopology X) Ab.{u + 1}}
     (φ : (smallEtalePullbackAb f).obj F ⟶ G)
-    (s : ToType (F.obj.obj (op ((opensToEtale S).obj ⊤)))) (hs : N • s = 0)
-    (s' : ToType (G.obj.obj (op ((opensToEtale X).obj ⊤)))) (hs' : N • s' = 0)
-    (h : ((smallEtaleAdjunctionAb f).homEquiv _ _ φ).hom.app (op ((opensToEtale S).obj ⊤)) s =
-      G.obj.map ((isTerminal_opensToEtale_top X).from
-        ((smallEtaleBaseChange f).obj ((opensToEtale S).obj ⊤))).op s') :
+    (s : ToType (F.obj.obj (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)))) (hs : N • s = 0)
+    (s' : ToType (G.obj.obj (op ((AlgebraicGeometry.opensToEtale X).obj ⊤)))) (hs' : N • s' = 0)
+    (h : ((smallEtaleAdjunctionAb f).homEquiv _ _ φ).hom.app (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)) s =
+      G.obj.map ((AlgebraicGeometry.isTerminal_opensToEtale_top X).from
+        ((smallEtaleBaseChange f).obj ((AlgebraicGeometry.opensToEtale S).obj ⊤))).op s') :
     (smallEtalePullbackAb f).map (torsionSectionSheafHom s hs) ≫ φ =
       (smallEtalePullbackAbConstantIso f).hom.app _ ≫ torsionSectionSheafHom s' hs' := by
   apply ((smallEtaleAdjunctionAb f).homEquiv _ _).injective
   rw [Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_naturality_right]
   apply ((constantSheafAdj (smallEtaleTopology S) Ab.{u + 1}
-    (isTerminal_opensToEtale_top S)).homEquiv _ _).injective
+    (AlgebraicGeometry.isTerminal_opensToEtale_top S)).homEquiv _ _).injective
   rw [Stacks.ConstantSheaf.constantSheafAdj_homEquiv_apply,
     Stacks.ConstantSheaf.constantSheafAdj_homEquiv_apply]
   ext ⟨n⟩
@@ -192,53 +192,53 @@ theorem pullback_map_torsionSectionSheafHom_comp {N : ℕ} [NeZero N]
     (ULift.up n)
   rw [torsionSectionHom_apply] at hr
   have hθ := smallEtalePullbackAbConstantIso_transpose_apply f
-    (AddCommGrpCat.of (ULift.{u + 1} (ZMod N))) (T := (opensToEtale S).obj ⊤) (ULift.up n)
+    (AddCommGrpCat.of (ULift.{u + 1} (ZMod N))) (T := (AlgebraicGeometry.opensToEtale S).obj ⊤) (ULift.up n)
   have hcX := ConcreteCategory.congr_hom (toSheafify_app_comp_constantSheaf_map
     (smallEtaleTopology X) (AddCommGrpCat.of (ULift.{u + 1} (ZMod N)))
-    ((isTerminal_opensToEtale_top X).from
-      ((smallEtaleBaseChange f).obj ((opensToEtale S).obj ⊤)))) (ULift.up n)
+    ((AlgebraicGeometry.isTerminal_opensToEtale_top X).from
+      ((smallEtaleBaseChange f).obj ((AlgebraicGeometry.opensToEtale S).obj ⊤)))) (ULift.up n)
   have hnat := NatTrans.naturality_apply (torsionSectionSheafHom s' hs').hom
-    ((isTerminal_opensToEtale_top X).from
-      ((smallEtaleBaseChange f).obj ((opensToEtale S).obj ⊤))).op
+    ((AlgebraicGeometry.isTerminal_opensToEtale_top X).from
+      ((smallEtaleBaseChange f).obj ((AlgebraicGeometry.opensToEtale S).obj ⊤))).op
     ((toSheafify (smallEtaleTopology X)
       ((Functor.const _).obj (AddCommGrpCat.of (ULift.{u + 1} (ZMod N))))).app
-        (op ((opensToEtale X).obj ⊤)) (ULift.up n))
-  change ((smallEtaleAdjunctionAb f).homEquiv _ _ φ).hom.app (op ((opensToEtale S).obj ⊤))
-      ((torsionSectionSheafHom s hs).hom.app (op ((opensToEtale S).obj ⊤))
+        (op ((AlgebraicGeometry.opensToEtale X).obj ⊤)) (ULift.up n))
+  change ((smallEtaleAdjunctionAb f).homEquiv _ _ φ).hom.app (op ((AlgebraicGeometry.opensToEtale S).obj ⊤))
+      ((torsionSectionSheafHom s hs).hom.app (op ((AlgebraicGeometry.opensToEtale S).obj ⊤))
         ((toSheafify (smallEtaleTopology S)
           ((Functor.const _).obj (AddCommGrpCat.of (ULift.{u + 1} (ZMod N))))).app
-            (op ((opensToEtale S).obj ⊤)) (ULift.up n))) =
+            (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)) (ULift.up n))) =
     (torsionSectionSheafHom s' hs').hom.app
-      (op ((smallEtaleBaseChange f).obj ((opensToEtale S).obj ⊤)))
+      (op ((smallEtaleBaseChange f).obj ((AlgebraicGeometry.opensToEtale S).obj ⊤)))
       (((smallEtaleAdjunctionAb f).homEquiv _ _
         ((smallEtalePullbackAbConstantIso f).hom.app _)).hom.app
-          (op ((opensToEtale S).obj ⊤))
+          (op ((AlgebraicGeometry.opensToEtale S).obj ⊤))
         ((toSheafify (smallEtaleTopology S)
           ((Functor.const _).obj (AddCommGrpCat.of (ULift.{u + 1} (ZMod N))))).app
-            (op ((opensToEtale S).obj ⊤)) (ULift.up n)))
-  have hl' : (torsionSectionSheafHom s hs).hom.app (op ((opensToEtale S).obj ⊤))
+            (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)) (ULift.up n)))
+  have hl' : (torsionSectionSheafHom s hs).hom.app (op ((AlgebraicGeometry.opensToEtale S).obj ⊤))
       ((toSheafify (smallEtaleTopology S)
         ((Functor.const _).obj (AddCommGrpCat.of (ULift.{u + 1} (ZMod N))))).app
-          (op ((opensToEtale S).obj ⊤)) (ULift.up n)) = n.val • s := hl
-  have hr' : (torsionSectionSheafHom s' hs').hom.app (op ((opensToEtale X).obj ⊤))
+          (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)) (ULift.up n)) = n.val • s := hl
+  have hr' : (torsionSectionSheafHom s' hs').hom.app (op ((AlgebraicGeometry.opensToEtale X).obj ⊤))
       ((toSheafify (smallEtaleTopology X)
         ((Functor.const _).obj (AddCommGrpCat.of (ULift.{u + 1} (ZMod N))))).app
-          (op ((opensToEtale X).obj ⊤)) (ULift.up n)) = n.val • s' := hr
-  have hcX' : (torsionConstantSheaf X N).obj.map ((isTerminal_opensToEtale_top X).from
-      ((smallEtaleBaseChange f).obj ((opensToEtale S).obj ⊤))).op
+          (op ((AlgebraicGeometry.opensToEtale X).obj ⊤)) (ULift.up n)) = n.val • s' := hr
+  have hcX' : (torsionConstantSheaf X N).obj.map ((AlgebraicGeometry.isTerminal_opensToEtale_top X).from
+      ((smallEtaleBaseChange f).obj ((AlgebraicGeometry.opensToEtale S).obj ⊤))).op
       ((toSheafify (smallEtaleTopology X)
         ((Functor.const _).obj (AddCommGrpCat.of (ULift.{u + 1} (ZMod N))))).app
-          (op ((opensToEtale X).obj ⊤)) (ULift.up n)) =
+          (op ((AlgebraicGeometry.opensToEtale X).obj ⊤)) (ULift.up n)) =
       (toSheafify (smallEtaleTopology X)
         ((Functor.const _).obj (AddCommGrpCat.of (ULift.{u + 1} (ZMod N))))).app
-          (op ((smallEtaleBaseChange f).obj ((opensToEtale S).obj ⊤))) (ULift.up n) := hcX
+          (op ((smallEtaleBaseChange f).obj ((AlgebraicGeometry.opensToEtale S).obj ⊤))) (ULift.up n) := hcX
   refine ((congrArg (ConcreteCategory.hom (((smallEtaleAdjunctionAb f).homEquiv _ _ φ).hom.app
-    (op ((opensToEtale S).obj ⊤)))) hl').trans ((map_nsmul _ _ _).trans
+    (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)))) hl').trans ((map_nsmul _ _ _).trans
       (congrArg (n.val • ·) h))).trans ?_
   refine Eq.trans ?_ (congrArg (ConcreteCategory.hom ((torsionSectionSheafHom s' hs').hom.app
-    (op ((smallEtaleBaseChange f).obj ((opensToEtale S).obj ⊤))))) hθ).symm
+    (op ((smallEtaleBaseChange f).obj ((AlgebraicGeometry.opensToEtale S).obj ⊤))))) hθ).symm
   refine Eq.trans ?_ (congrArg (ConcreteCategory.hom ((torsionSectionSheafHom s' hs').hom.app
-    (op ((smallEtaleBaseChange f).obj ((opensToEtale S).obj ⊤))))) hcX')
+    (op ((smallEtaleBaseChange f).obj ((AlgebraicGeometry.opensToEtale S).obj ⊤))))) hcX')
   refine Eq.trans ?_ hnat.symm
   rw [hr', map_nsmul]
   rfl
@@ -333,7 +333,7 @@ theorem kummerDirectImageδ_comp_homEquiv_kummerBaseChangeMap :
 /-- A morphism into `⊤ ×_U U₀` pulls the punctured function of a global `t` back to the pullback
 of `t` along the composite to `U`. -/
 theorem appTop_puncturedFunction_top {U₀ U Z : Scheme.{u}} (j : U₀ ⟶ U)
-    (φ : Z ⟶ pullback (⊤ : U.Opens).ι j) (t : Γ(U, ⊤)) :
+    (φ : Z ⟶ Limits.pullback (⊤ : U.Opens).ι j) (t : Γ(U, ⊤)) :
     φ.appTop (puncturedFunction j ⊤ t) = (φ ≫ pullback.snd _ j ≫ j).appTop t := by
   rw [puncturedFunction_eq_appTop, openFunction,
     Stacks.AlgebraicGeometry.GlobalSectionsBaseChange.appLE_top_top]
@@ -348,76 +348,76 @@ theorem homEquiv_kummerBaseChangeMap_localKummerClass (t : Γ(S, ⊤))
     (ht : IsUnit (puncturedFunction g ⊤ t))
     (ht' : IsUnit (puncturedFunction h ⊤ (f'.appTop t))) :
     ((smallEtaleAdjunctionAb f').homEquiv _ _ (kummerBaseChangeMap f' g h e w N)).hom.app
-        (op ((opensToEtale S).obj ⊤)) (localKummerClass g hN0 hNT ⊤ t ht) =
-      (kummerTarget h N).obj.map ((isTerminal_opensToEtale_top X').from
-        ((smallEtaleBaseChange f').obj ((opensToEtale S).obj ⊤))).op
+        (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)) (localKummerClass g hN0 hNT ⊤ t ht) =
+      (kummerTarget h N).obj.map ((AlgebraicGeometry.isTerminal_opensToEtale_top X').from
+        ((smallEtaleBaseChange f').obj ((AlgebraicGeometry.opensToEtale S).obj ⊤))).op
         (localKummerClass h hN0 hNY ⊤ (f'.appTop t) ht') := by
   refine (ConcreteCategory.congr_hom
-    (congrArg (fun φ => φ.hom.app (op ((opensToEtale S).obj ⊤)))
+    (congrArg (fun φ => φ.hom.app (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)))
       (kummerDirectImageδ_comp_homEquiv_kummerBaseChangeMap f' g h e w hN0 hNT hNY))
     (ofUnit.{u, 0} (X := T) (U := puncturedOpen g ⊤) ht.unit)).trans ?_
   refine Eq.trans ?_ (NatTrans.naturality_apply (kummerDirectImageδ h hN0 hNY).hom
-    ((isTerminal_opensToEtale_top X').from
-      ((smallEtaleBaseChange f').obj ((opensToEtale S).obj ⊤))).op
+    ((AlgebraicGeometry.isTerminal_opensToEtale_top X').from
+      ((smallEtaleBaseChange f').obj ((AlgebraicGeometry.opensToEtale S).obj ⊤))).op
     (ofUnit.{u, 0} (X := Y) (U := puncturedOpen h ⊤) ht'.unit))
   change (kummerDirectImageδ h hN0 hNY).hom.app
-      (op ((smallEtaleBaseChange f').obj ((opensToEtale S).obj ⊤)))
+      (op ((smallEtaleBaseChange f').obj ((AlgebraicGeometry.opensToEtale S).obj ⊤)))
       (((smallEtaleSquarePushforwardIso f' g h e w).hom.app (multiplicativeSheaf.{u, 0} Y)).hom.app
-        (op ((opensToEtale S).obj ⊤))
+        (op ((AlgebraicGeometry.opensToEtale S).obj ⊤))
         ((multiplicativeDirectImageComparison.{u, 0} e).hom.app (op (puncturedOpen g ⊤))
           (ofUnit.{u, 0} ht.unit))) = _
   refine congrArg (ConcreteCategory.hom ((kummerDirectImageδ h hN0 hNY).hom.app
-    (op ((smallEtaleBaseChange f').obj ((opensToEtale S).obj ⊤))))) ?_
+    (op ((smallEtaleBaseChange f').obj ((AlgebraicGeometry.opensToEtale S).obj ⊤))))) ?_
   change ofUnit.{u, 0} (X := Y) (U := (smallEtaleBaseChange h).obj
-      ((smallEtaleBaseChange f').obj ((opensToEtale S).obj ⊤)))
+      ((smallEtaleBaseChange f').obj ((AlgebraicGeometry.opensToEtale S).obj ⊤)))
       (Units.map ((smallEtaleBaseChangeComp' h f' (h ≫ f') rfl).inv.app
-          ((opensToEtale S).obj ⊤)).left.appTop.hom.toMonoidHom
+          ((AlgebraicGeometry.opensToEtale S).obj ⊤)).left.appTop.hom.toMonoidHom
         (Units.map ((smallEtaleBaseChangeComp' e g (h ≫ f') w).hom.app
-            ((opensToEtale S).obj ⊤)).left.appTop.hom.toMonoidHom
+            ((AlgebraicGeometry.opensToEtale S).obj ⊤)).left.appTop.hom.toMonoidHom
           (Units.map (pullback.fst (puncturedOpen g ⊤).hom e).appTop.hom.toMonoidHom
             ht.unit))) =
-    ofUnit.{u, 0} (Units.map ((smallEtaleBaseChange h).map ((isTerminal_opensToEtale_top X').from
-        ((smallEtaleBaseChange f').obj ((opensToEtale S).obj ⊤)))).left.appTop.hom.toMonoidHom
+    ofUnit.{u, 0} (Units.map ((smallEtaleBaseChange h).map ((AlgebraicGeometry.isTerminal_opensToEtale_top X').from
+        ((smallEtaleBaseChange f').obj ((AlgebraicGeometry.opensToEtale S).obj ⊤)))).left.appTop.hom.toMonoidHom
           ht'.unit)
   refine congrArg ofUnit.{u, 0} (Units.ext ?_)
   simp only [Units.coe_map]
   have L := appTop_puncturedFunction_top g (((smallEtaleBaseChangeComp' h f' (h ≫ f') rfl).inv.app
-    ((opensToEtale S).obj ⊤)).left ≫ ((smallEtaleBaseChangeComp' e g (h ≫ f') w).hom.app
-      ((opensToEtale S).obj ⊤)).left ≫ pullback.fst (puncturedOpen g ⊤).hom e) t
+    ((AlgebraicGeometry.opensToEtale S).obj ⊤)).left ≫ ((smallEtaleBaseChangeComp' e g (h ≫ f') w).hom.app
+      ((AlgebraicGeometry.opensToEtale S).obj ⊤)).left ≫ pullback.fst (puncturedOpen g ⊤).hom e) t
   have R := appTop_puncturedFunction_top h ((smallEtaleBaseChange h).map
-    ((isTerminal_opensToEtale_top X').from
-      ((smallEtaleBaseChange f').obj ((opensToEtale S).obj ⊤)))).left (f'.appTop t)
+    ((AlgebraicGeometry.isTerminal_opensToEtale_top X').from
+      ((smallEtaleBaseChange f').obj ((AlgebraicGeometry.opensToEtale S).obj ⊤)))).left (f'.appTop t)
   refine L.trans (Eq.trans ?_ R.symm)
-  change _ = (((smallEtaleBaseChange h).map ((isTerminal_opensToEtale_top X').from
-      ((smallEtaleBaseChange f').obj ((opensToEtale S).obj ⊤)))).left ≫
+  change _ = (((smallEtaleBaseChange h).map ((AlgebraicGeometry.isTerminal_opensToEtale_top X').from
+      ((smallEtaleBaseChange f').obj ((AlgebraicGeometry.opensToEtale S).obj ⊤)))).left ≫
         pullback.snd _ h ≫ h ≫ f').appTop t
   refine congrArg (fun m => ConcreteCategory.hom (Scheme.Hom.appTop m) t) ?_
   have c1 : pullback.fst (puncturedOpen g ⊤).hom e ≫ pullback.snd (⊤ : S.Opens).ι g =
       pullback.snd (puncturedOpen g ⊤).hom e ≫ e := pullback.condition
   have o1 : ((smallEtaleBaseChangeComp' e g (h ≫ f') w).hom.app
-      ((opensToEtale S).obj ⊤)).left ≫ pullback.snd (puncturedOpen g ⊤).hom e =
-      ((smallEtaleBaseChange (h ≫ f')).obj ((opensToEtale S).obj ⊤)).hom :=
+      ((AlgebraicGeometry.opensToEtale S).obj ⊤)).left ≫ pullback.snd (puncturedOpen g ⊤).hom e =
+      ((smallEtaleBaseChange (h ≫ f')).obj ((AlgebraicGeometry.opensToEtale S).obj ⊤)).hom :=
     MorphismProperty.Over.w ((smallEtaleBaseChangeComp' e g (h ≫ f') w).hom.app
-      ((opensToEtale S).obj ⊤))
+      ((AlgebraicGeometry.opensToEtale S).obj ⊤))
   have o2 := MorphismProperty.Over.w ((smallEtaleBaseChangeComp' h f' (h ≫ f') rfl).inv.app
-    ((opensToEtale S).obj ⊤))
-  have o3 : ((smallEtaleBaseChange h).map ((isTerminal_opensToEtale_top X').from
-      ((smallEtaleBaseChange f').obj ((opensToEtale S).obj ⊤)))).left ≫
-        pullback.snd ((opensToEtale X').obj ⊤).hom h =
-      ((smallEtaleBaseChange h).obj ((smallEtaleBaseChange f').obj ((opensToEtale S).obj ⊤))).hom :=
+    ((AlgebraicGeometry.opensToEtale S).obj ⊤))
+  have o3 : ((smallEtaleBaseChange h).map ((AlgebraicGeometry.isTerminal_opensToEtale_top X').from
+      ((smallEtaleBaseChange f').obj ((AlgebraicGeometry.opensToEtale S).obj ⊤)))).left ≫
+        pullback.snd ((AlgebraicGeometry.opensToEtale X').obj ⊤).hom h =
+      ((smallEtaleBaseChange h).obj ((smallEtaleBaseChange f').obj ((AlgebraicGeometry.opensToEtale S).obj ⊤))).hom :=
     MorphismProperty.Over.w ((smallEtaleBaseChange h).map
-      ((isTerminal_opensToEtale_top X').from
-        ((smallEtaleBaseChange f').obj ((opensToEtale S).obj ⊤))))
+      ((AlgebraicGeometry.isTerminal_opensToEtale_top X').from
+        ((smallEtaleBaseChange f').obj ((AlgebraicGeometry.opensToEtale S).obj ⊤))))
   exact square_chain_eq ((smallEtaleBaseChangeComp' h f' (h ≫ f') rfl).inv.app
-      ((opensToEtale S).obj ⊤)).left
-    ((smallEtaleBaseChangeComp' e g (h ≫ f') w).hom.app ((opensToEtale S).obj ⊤)).left
+      ((AlgebraicGeometry.opensToEtale S).obj ⊤)).left
+    ((smallEtaleBaseChangeComp' e g (h ≫ f') w).hom.app ((AlgebraicGeometry.opensToEtale S).obj ⊤)).left
     (pullback.fst (puncturedOpen g ⊤).hom e) (pullback.snd (⊤ : S.Opens).ι g) g
     (pullback.snd (puncturedOpen g ⊤).hom e) e
-    ((smallEtaleBaseChange (h ≫ f')).obj ((opensToEtale S).obj ⊤)).hom
-    ((smallEtaleBaseChange h).obj ((smallEtaleBaseChange f').obj ((opensToEtale S).obj ⊤))).hom
-    ((smallEtaleBaseChange h).map ((isTerminal_opensToEtale_top X').from
-      ((smallEtaleBaseChange f').obj ((opensToEtale S).obj ⊤)))).left
-    (pullback.snd ((opensToEtale X').obj ⊤).hom h) h f' c1 o1 o2 o3 w
+    ((smallEtaleBaseChange (h ≫ f')).obj ((AlgebraicGeometry.opensToEtale S).obj ⊤)).hom
+    ((smallEtaleBaseChange h).obj ((smallEtaleBaseChange f').obj ((AlgebraicGeometry.opensToEtale S).obj ⊤))).hom
+    ((smallEtaleBaseChange h).map ((AlgebraicGeometry.isTerminal_opensToEtale_top X').from
+      ((smallEtaleBaseChange f').obj ((AlgebraicGeometry.opensToEtale S).obj ⊤)))).left
+    (pullback.snd ((AlgebraicGeometry.opensToEtale X').obj ⊤).hom h) h f' c1 o1 o2 o3 w
 
 /-- **The Kummer generator commutes with base change, at sheaf level.** For a commutative square
 `h ≫ f' = e ≫ g` and a global function `t` on `S` invertible on `T` and with `f'^* t` invertible

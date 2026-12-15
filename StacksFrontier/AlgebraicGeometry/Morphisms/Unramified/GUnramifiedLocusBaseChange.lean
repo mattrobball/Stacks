@@ -74,16 +74,18 @@ untouched when passing to the G-unramified reading.
 * [Stacks Project, Tag 02GF](https://stacks.math.columbia.edu/tag/02GF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.SmoothAtJacobian
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The G-unramified clause of Tag 02GF -/
 
@@ -93,7 +95,7 @@ chart witnessing either notion witnesses the other, local finite presentation of
 supplying finite presentation of the map of sections. -/
 @[stacks 02GF "the G-unramified reading of condition (1): for `f` locally of finite presentation,
 G-unramified at `x` is equivalent to unramified at `x`"]
-public theorem gUnramifiedAt_iff_unramifiedAt (f : X ⟶ S) [LocallyOfFinitePresentation f]
+public theorem gUnramifiedAt_iff_unramifiedAt (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (x : X) : GUnramifiedAt f x ↔ UnramifiedAt f x := by
   refine ⟨fun ⟨U, hU, hxU, V, hV, e, halg⟩ ↦ ⟨U, hU, hxU, V, hV, e, ?_⟩,
     fun ⟨U, hU, hxU, V, hV, e, halg⟩ ↦ ⟨U, hU, hxU, V, hV, e, ?_⟩⟩
@@ -113,7 +115,7 @@ in either of its two canonically identified spellings; and `𝔪_s 𝒪_{X,x} = 
 `κ(x)/κ(s)` finite separable. -/
 @[stacks 02GF "the `resp. G-unramified` reading, under local finite presentation; the unramified
 reading is `AlgebraicGeometry.unramifiedAt_tfae`"]
-public theorem gUnramifiedAt_tfae (f : X ⟶ S) [LocallyOfFinitePresentation f] (x : X) :
+public theorem gUnramifiedAt_tfae (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] (x : X) :
     List.TFAE [
       GUnramifiedAt f x,
       UnramifiedAt f x,
@@ -155,7 +157,7 @@ is unramified. -/
   sga "1 I 5.8" "Net clause, special case",
   sga "3 VIB 2.7" "(iii) ⇔ (iv)"]
 public theorem setOf_unramifiedAt_fiber_eq_setOf_unramifiedAt (f : X ⟶ S)
-    [LocallyOfFiniteType f] :
+    [AlgebraicGeometry.LocallyOfFiniteType f] :
     {x : X | UnramifiedAt (f.fiberToSpecResidueField (f x)) (f.asFiber x)} =
       {x : X | UnramifiedAt f x} :=
   Set.ext fun x ↦ (unramifiedAt_iff_unramifiedAt_fiberToSpecResidueField f x).symm
@@ -172,7 +174,7 @@ identifying `T` with the G-unramified locus",
   sga "1 I 5.8" "Net clause, special case",
   sga "3 VIB 2.7" "(iii) ⇔ (iv)"]
 public theorem setOf_unramifiedAt_fiber_eq_setOf_gUnramifiedAt (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] :
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     {x : X | UnramifiedAt (f.fiberToSpecResidueField (f x)) (f.asFiber x)} =
       {x : X | GUnramifiedAt f x} :=
   Set.ext fun x ↦
@@ -192,9 +194,9 @@ base change of `f` along `g : S' ⟶ S`. Then the unramified locus `T'` of `f'` 
 image under `g' : X' ⟶ X` of the unramified locus `T` of `f`. -/
 @[stacks 0475 "`T' = (g')⁻¹ T` in set form, for the unramified locus",
   ega "IV 17.7.2" "more general"]
-public theorem setOf_unramifiedAt_eq_preimage_of_isPullback {X' X S' S : Scheme.{u}}
+public theorem setOf_unramifiedAt_eq_preimage_of_isPullback {X' X S' S : AlgebraicGeometry.Scheme.{u}}
     {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S}
-    (sq : IsPullback g' f' f g) [LocallyOfFiniteType f] :
+    (sq : IsPullback g' f' f g) [AlgebraicGeometry.LocallyOfFiniteType f] :
     {x' : X' | UnramifiedAt f' x'} = g'.base ⁻¹' {x : X | UnramifiedAt f x} :=
   Set.ext fun x' ↦ (unramifiedAt_iff_of_isPullback sq x').symm
 
@@ -211,12 +213,12 @@ of `f`. -/
 @[stacks 0475 "base change of the G-unramified locus, pointwise",
   sga "1 I 3.5" "more general",
   sga "3 XI 1.3" "more general"]
-public theorem gUnramifiedAt_iff_of_isPullback {X' X S' S : Scheme.{u}}
+public theorem gUnramifiedAt_iff_of_isPullback {X' X S' S : AlgebraicGeometry.Scheme.{u}}
     {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S}
-    (sq : IsPullback g' f' f g) [LocallyOfFinitePresentation f] (x' : X') :
+    (sq : IsPullback g' f' f g) [AlgebraicGeometry.LocallyOfFinitePresentation f] (x' : X') :
     GUnramifiedAt f (g'.base x') ↔ GUnramifiedAt f' x' := by
-  have _ : LocallyOfFinitePresentation f' :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback sq ‹LocallyOfFinitePresentation f›
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback sq ‹AlgebraicGeometry.LocallyOfFinitePresentation f›
   rw [gUnramifiedAt_iff_unramifiedAt f (g'.base x'), gUnramifiedAt_iff_unramifiedAt f' x']
   exact unramifiedAt_iff_of_isPullback sq x'
 
@@ -225,12 +227,13 @@ with `f : X ⟶ S` locally of finite presentation, the G-unramified locus of the
 `f' : X' ⟶ S'` is the inverse image under `g' : X' ⟶ X` of the G-unramified locus of `f`. -/
 @[stacks 0475 "`T' = (g')⁻¹ T` in set form, for the G-unramified locus, under local finite
 presentation"]
-public theorem setOf_gUnramifiedAt_eq_preimage_of_isPullback {X' X S' S : Scheme.{u}}
+public theorem setOf_gUnramifiedAt_eq_preimage_of_isPullback {X' X S' S : AlgebraicGeometry.Scheme.{u}}
     {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S}
-    (sq : IsPullback g' f' f g) [LocallyOfFinitePresentation f] :
+    (sq : IsPullback g' f' f g) [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     {x' : X' | GUnramifiedAt f' x'} = g'.base ⁻¹' {x : X | GUnramifiedAt f x} :=
   Set.ext fun x' ↦ (gUnramifiedAt_iff_of_isPullback sq x').symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

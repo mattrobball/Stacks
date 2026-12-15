@@ -54,8 +54,8 @@ derived category, with no boundedness or torsion condition.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -170,7 +170,7 @@ public def etaleAbelianDerivedBaseChange :
     (etaleAbelianDerivedInverseImage.{u, v} g' ⋙ etaleAbelianDerivedDirectImage.{u, v} f')
     (bcBeta.{u, v} f g g' f' h)
 
-variable (K : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+variable (K : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   HomotopyCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
     (ComplexShape.up ℤ))
 

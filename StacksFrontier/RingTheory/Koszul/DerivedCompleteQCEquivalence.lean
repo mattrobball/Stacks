@@ -28,15 +28,16 @@ Proposition 0GZK.
 * [Stacks Project, Proposition 24.35.4 (Tag 0GZK)](https://stacks.math.columbia.edu/tag/0GZK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.PresheafOfModules Stacks.ChaoticSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.PresheafOfModules Stacks.ChaoticSite
 
 universe u
 
 namespace Koszul
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective
@@ -55,13 +56,14 @@ def derivedCompleteQCEquivalenceOfKernel
         IsZero ((derivedGlobalSections R (liftedPowSheafAlgebra f)).obj M) → IsZero M) :
     (derivedComplete f).FullSubcategory ≌
       (Chaotic.QC (liftedPowSheafAlgebra f)).FullSubcategory :=
-  (derivedExtendAdjunction (extendInvertsQuasiIso f)).restrictEquivalence
+  (CategoryTheory.Adjunction.restrictEquivalence (derivedExtendAdjunction (extendInvertsQuasiIso f))
     (P := derivedComplete f) (Q := Chaotic.QC (liftedPowSheafAlgebra f))
     (fun X _ => qc_derivedExtend_obj (extendInvertsQuasiIso f) X)
     (fun Y _ => isDerivedComplete_derivedGlobalSections f Y)
     (fun X hX => isIso_derivedExtendAdjunction_unit_app (extendInvertsQuasiIso f) X hX)
-    (fun _ _ g hY hY' hg => isIso_of_isIso_derivedGlobalSections_map_of_kernel R _ hker hY hY' g hg)
+    (fun _ _ g hY hY' hg => isIso_of_isIso_derivedGlobalSections_map_of_kernel R _ hker hY hY' g hg))
 
 end Koszul
 
 end
+end Stacks

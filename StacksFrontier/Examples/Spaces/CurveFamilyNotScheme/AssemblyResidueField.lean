@@ -36,13 +36,15 @@ situation of Stacks 0D5E.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
 
 /-- If the ring of formal functions `A` is local with maximal ideal inside the kernel `F₁` of the
 projection `A ⟶ Γ(C₀, 𝒪)`, then `C₀ ⟶ Spec A` sends every point to the closed point. -/
@@ -68,38 +70,39 @@ theorem locallyOfFiniteType_fromSpecResidueField_comp_formalNeighborhoodToSpec
     [IsLocalRing (formalNeighborhoodRing D)]
     (hI : IsLocalRing.maximalIdeal (formalNeighborhoodRing D) ≤ formalNeighborhoodFiltration D 1)
     [CompactSpace X] (hne : (D.support : Set X).Nonempty)
-    {R : CommRingCat.{u}} [IsJacobsonRing R] [IsNoetherianRing R] (f : X ⟶ Spec R)
-    [LocallyOfFiniteType f] :
-    LocallyOfFiniteType
-      ((Spec (.of (formalNeighborhoodRing D))).fromSpecResidueField
+    {R : CommRingCat.{u}} [IsJacobsonRing R] [IsNoetherianRing R] (f : X ⟶ AlgebraicGeometry.Spec R)
+    [AlgebraicGeometry.LocallyOfFiniteType f] :
+    AlgebraicGeometry.LocallyOfFiniteType
+      ((AlgebraicGeometry.Spec (.of (formalNeighborhoodRing D))).fromSpecResidueField
           (IsLocalRing.closedPoint (formalNeighborhoodRing D)) ≫
         formalNeighborhoodToSpec D f) := by
   -- a closed point `w` of `C₀`
   have : CompactSpace (thickening D 0) :=
-    QuasiCompact.compactSpace_of_compactSpace (D ^ (0 + 1)).subschemeι
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (D ^ (0 + 1)).subschemeι
   have hne0 : (Set.univ : Set (thickening D 0)).Nonempty := by
     obtain ⟨x, hx⟩ := hne
-    rw [← support_pow_succ D 0, ← range_subschemeι] at hx
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.support_pow_succ D 0, ← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι] at hx
     obtain ⟨w, -⟩ := hx
     exact ⟨w, trivial⟩
   obtain ⟨w, -, hw⟩ := isClosed_univ.exists_closed_singleton hne0
-  have : IsClosedImmersion ((thickening D 0).fromSpecResidueField w) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hw
+  have : AlgebraicGeometry.IsClosedImmersion ((thickening D 0).fromSpecResidueField w) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hw
   rw [← thickeningToSpec_zero_eq_closedPoint D hI w]
   -- the composite `Spec κ(w) ⟶ Spec R` is locally of finite type
-  have hw' : LocallyOfFiniteType (Spec.map ((thickeningToSpec D 0).residueFieldMap w) ≫
-      (Spec (.of (formalNeighborhoodRing D))).fromSpecResidueField (thickeningToSpec D 0 w) ≫
+  have hw' : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map ((thickeningToSpec D 0).residueFieldMap w) ≫
+      (AlgebraicGeometry.Spec (.of (formalNeighborhoodRing D))).fromSpecResidueField (thickeningToSpec D 0 w) ≫
         formalNeighborhoodToSpec D f) := by
-    rw [Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc,
+    rw [AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc,
       thickeningToSpec_formalNeighborhoodToSpec]
     infer_instance
-  set g := (Spec (.of (formalNeighborhoodRing D))).fromSpecResidueField (thickeningToSpec D 0 w) ≫
+  set g := (AlgebraicGeometry.Spec (.of (formalNeighborhoodRing D))).fromSpecResidueField (thickeningToSpec D 0 w) ≫
     formalNeighborhoodToSpec D f
-  rw [← Spec.map_preimage g] at hw' ⊢
-  rw [← Spec.map_comp, HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)] at hw'
-  rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+  rw [← AlgebraicGeometry.Spec.map_preimage g] at hw' ⊢
+  rw [← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)] at hw'
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
   exact RingHom.FiniteType.of_finite
-    (RingHom.finite_of_algHom_finiteType_of_isJacobsonRing (Spec.preimage g).hom
+    (RingHom.finite_of_algHom_finiteType_of_isJacobsonRing (AlgebraicGeometry.Spec.preimage g).hom
       ((thickeningToSpec D 0).residueFieldMap w).hom hw')
 
 end AlgebraicGeometry.Scheme.IdealSheafData
+end Stacks

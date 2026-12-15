@@ -49,15 +49,17 @@ affineness hypothesis is itself stated at the level of presheaves on the big fpp
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Affine morphisms pull affine étale charts back to affine étale charts.**
 
@@ -72,17 +74,18 @@ fibre product, so the two are isomorphic and affineness transfers. -/
 theorem isAffine_smallBaseChange_obj {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : yoneda.relativelyRepresentable f.hom) (haff : IsAffineHom B S hS f.hom)
     (Q : SmallEtale B S hS X.obj)
-    (hQ : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Q)) :
-    IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj
+    (hQ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Q)) :
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj
       ((smallBaseChange B S hS f hf).obj Q)) := by
   obtain ⟨W, p, q, hpb⟩ := haff ⟨(SmallEtale.toOver B S hS X.obj).obj Q, hQ⟩ Q.obj.hom
-  have hW : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj W)) := W.property
   have e := (BigFppfOver.toScheme B S hS).mapIso
     (yoneda.preimageIso (hpb.isoIsPullback _ _ (hf.isPullback Q.obj.hom)))
-  change IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.pullback Q.obj.hom))
-  exact IsAffine.of_isIso e.inv
+  change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.pullback Q.obj.hom))
+  exact AlgebraicGeometry.IsAffine.of_isIso e.inv
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

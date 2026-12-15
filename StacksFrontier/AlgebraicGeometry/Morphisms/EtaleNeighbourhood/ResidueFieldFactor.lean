@@ -36,6 +36,7 @@ Isomorphy in `CommRingCat` is bijectivity of the underlying map.
 * [Stacks Project, Tag 0GDX](https://stacks.math.columbia.edu/tag/0GDX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -43,20 +44,21 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `f ≫ g` induces an isomorphism of residue fields at `a`, the underlying map of the composite
 `κ(g (f a)) ⟶ κ(f a) ⟶ κ(a)` is bijective. -/
 private theorem bijective_residueFieldMap_comp_of_isIso
-    {A B C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) (a : A)
+    {A B C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) (a : A)
     (h : IsIso ((f ≫ g).residueFieldMap a)) :
     Function.Bijective ((f.residueFieldMap a).hom ∘ (g.residueFieldMap (f a)).hom) := by
-  rw [Scheme.residueFieldMap_comp] at h
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp] at h
   exact (ConcreteCategory.isIso_iff_bijective _).mp h
 
 /-- If `f ≫ g` induces an isomorphism of residue fields at `a`, then `g` induces one at
 `f a`. -/
 public theorem isIso_residueFieldMap_of_isIso_residueFieldMap_comp
-    {A B C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) (a : A)
+    {A B C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) (a : A)
     (h : IsIso ((f ≫ g).residueFieldMap a)) :
     IsIso (g.residueFieldMap (f a)) :=
   (ConcreteCategory.isIso_iff_bijective _).mpr
@@ -66,7 +68,7 @@ public theorem isIso_residueFieldMap_of_isIso_residueFieldMap_comp
 
 /-- If `f ≫ g` induces an isomorphism of residue fields at `a`, then so does `f`. -/
 public theorem isIso_residueFieldMap_left_of_isIso_residueFieldMap_comp
-    {A B C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) (a : A)
+    {A B C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) (a : A)
     (h : IsIso ((f ≫ g).residueFieldMap a)) :
     IsIso (f.residueFieldMap a) :=
   (ConcreteCategory.isIso_iff_bijective _).mpr
@@ -77,24 +79,25 @@ public theorem isIso_residueFieldMap_left_of_isIso_residueFieldMap_comp
 point. This is what lets a conclusion proved after shrinking the target to an open subscheme be
 read back on the original target. -/
 public theorem isIso_residueFieldMap_comp_isOpenImmersion
-    {W X' X : Scheme.{u}} (F : W ⟶ X') (j : X' ⟶ X) [IsOpenImmersion j] (w : W)
+    {W X' X : AlgebraicGeometry.Scheme.{u}} (F : W ⟶ X') (j : X' ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (w : W)
     (h : IsIso (F.residueFieldMap w)) :
     IsIso ((F ≫ j).residueFieldMap w) := by
   have hj : IsIso (j.residueFieldMap (F w)) := inferInstance
-  rw [Scheme.residueFieldMap_comp]
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact IsIso.comp_isIso' hj h
 
 /-- Precomposing with an open immersion preserves triviality of the residue field extension at
 the image point. This is what lets a statement about a scheme be restricted to an open
 subscheme. -/
 public theorem isIso_residueFieldMap_isOpenImmersion_comp
-    {V X Y : Scheme.{u}} (j : V ⟶ X) [IsOpenImmersion j] (f : X ⟶ Y) (v : V)
+    {V X Y : AlgebraicGeometry.Scheme.{u}} (j : V ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (f : X ⟶ Y) (v : V)
     (h : IsIso (f.residueFieldMap (j v))) :
     IsIso ((j ≫ f).residueFieldMap v) := by
   have hj : IsIso (j.residueFieldMap v) := inferInstance
-  rw [Scheme.residueFieldMap_comp]
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact IsIso.comp_isIso' h hj
 
 end AlgebraicGeometry
 
 end
+end Stacks

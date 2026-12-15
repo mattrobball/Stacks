@@ -48,15 +48,17 @@ injectivity of all the components, which is the source's formulation.
 * [Stacks Project, Tag 043C](https://stacks.math.columbia.edu/tag/043C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The object property of presheaves on the big fppf site of `S` cut out by being an
 algebraic space over `S`; its full subcategory is `AlgebraicGeometry.AlgebraicSpaces`. -/
@@ -103,44 +105,45 @@ noncomputable instance hasBinaryProducts_over_algebraicSpace
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Products of algebraic spaces -/
 
 /-- The presheaf product of two algebraic spaces over `S` is an algebraic space over `S`. -/
 @[stacks 02X0 "the product is an algebraic space"]
-theorem isAlgebraicSpace_prod (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isAlgebraicSpace_prod (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G) :
     IsAlgebraicSpace B S hS (F ⨯ G) := by
   have _ : HasBinaryProducts (BigFppfOver B S hS) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
-  have hbc (P : MorphismProperty Scheme.{u}) : (MorphismProperty.presheaf
+  have hbc (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) : (MorphismProperty.presheaf
       (P.inverseImage (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
-  have _ := hbc (@Surjective.{u})
-  have _ := hbc (@Etale.{u})
+  have _ := hbc (@AlgebraicGeometry.Surjective.{u})
+  have _ := hbc (@AlgebraicGeometry.Etale.{u})
   obtain ⟨U, a, ha₁, ha₂⟩ := hF.exists_atlas
   obtain ⟨V, b, hb₁, hb₂⟩ := hG.exists_atlas
-  refine ⟨?_, MorphismProperty.diag_mem_of_prod _ hF.diagonal_representable
+  refine ⟨?_, CategoryTheory.MorphismProperty.diag_mem_of_prod _ hF.diagonal_representable
     hG.diagonal_representable, U ⨯ V,
     (PreservesLimitPair.iso yoneda U V).hom ≫ prod.map a b, ?_, ?_⟩
   · exact ObjectProperty.prop_of_isLimit _ (c := BinaryFan.mk prod.fst prod.snd) (prodIsProd F G)
       (by rintro ⟨_ | _⟩; exacts [hF.isSheaf, hG.isSheaf])
-  · exact MorphismProperty.RespectsIso.precomp _ _ _ (MorphismProperty.prod_map_mem _ ha₁ hb₁)
-  · exact MorphismProperty.RespectsIso.precomp _ _ _ (MorphismProperty.prod_map_mem _ ha₂ hb₂)
+  · exact MorphismProperty.RespectsIso.precomp _ _ _ (CategoryTheory.MorphismProperty.prod_map_mem _ ha₁ hb₁)
+  · exact MorphismProperty.RespectsIso.precomp _ _ _ (CategoryTheory.MorphismProperty.prod_map_mem _ ha₂ hb₂)
 
 namespace AlgebraicSpaces
 
 /-- The product in the category of algebraic spaces over `S`: the presheaf product of the two
 underlying presheaves. -/
-noncomputable def product (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+noncomputable def product (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F G : AlgebraicSpaces B S hS) : AlgebraicSpaces B S hS :=
   ⟨F.obj ⨯ G.obj, isAlgebraicSpace_prod B S hS F.property G.property⟩
 
 /-- The presheaf product of two algebraic spaces over `S`, with the two presheaf projections, is
 a product in the category of algebraic spaces over `S`. -/
 @[stacks 02X0 "the universal property"]
-noncomputable def isLimitBinaryFanProduct (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def isLimitBinaryFanProduct (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F G : AlgebraicSpaces B S hS) :
     IsLimit (BinaryFan.mk
       (ObjectProperty.homMk (prod.fst : F.obj ⨯ G.obj ⟶ F.obj) : product B S hS F G ⟶ F)
@@ -163,7 +166,7 @@ noncomputable def isLimitBinaryFanProduct (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 /-- The category of algebraic spaces over `S` has binary products, namely the presheaf
 products. -/
-noncomputable instance hasBinaryProducts (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable instance hasBinaryProducts (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : HasBinaryProducts (AlgebraicSpaces B S hS) := by
   have _ : ∀ F G : AlgebraicSpaces B S hS, HasLimit (pair F G) := fun F G ↦
     HasLimit.mk ⟨_, isLimitBinaryFanProduct B S hS F G⟩
@@ -174,3 +177,4 @@ end AlgebraicSpaces
 end AlgebraicGeometry
 
 end
+end Stacks

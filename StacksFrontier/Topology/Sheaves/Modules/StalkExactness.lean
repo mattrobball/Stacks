@@ -45,13 +45,15 @@ distinguished triangle: the outer stalks vanish, hence so does the middle one.
 * [Stacks Project, Tag 08DA](https://stacks.math.columbia.edu/tag/08DA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}} (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (x : X)
 
@@ -78,6 +80,7 @@ theorem isZero_stalkFunctor_obj_iff (M : _root_.SheafOfModules.{u} O) :
 end AlgebraicGeometry.SheafOfModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -104,3 +107,4 @@ theorem cohomologySupportedOn_obj₂_of_distinguished {X : TopCat.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

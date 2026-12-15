@@ -71,11 +71,11 @@ end Stacks.Henselian
 
 /-- A henselian local algebra which is module-finite over a local ring with separably closed
 residue field is strictly henselian. -/
-theorem strictlyHenselianLocalRing_of_module_finite
+theorem _root_.Stacks.strictlyHenselianLocalRing_of_module_finite
     (R S : Type*) [CommRing R] [IsLocalRing R] [CommRing S]
     [HenselianLocalRing S] [Algebra R S] [IsLocalHom (algebraMap R S)]
     [Module.Finite R S] [IsSepClosed (ResidueField R)] :
-    StrictlyHenselianLocalRing S := by
+    Stacks.StrictlyHenselianLocalRing S := by
   let : Algebra.IsAlgebraic (ResidueField R) (ResidueField S) :=
     Algebra.IsAlgebraic.of_finite _ _
   let : IsSepClosed (ResidueField S) :=
@@ -83,16 +83,16 @@ theorem strictlyHenselianLocalRing_of_module_finite
   exact ⟨⟩
 
 /-- A ring isomorphic to a strictly henselian local ring is strictly henselian local. -/
-theorem strictlyHenselianLocalRing_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
-    [StrictlyHenselianLocalRing R] (e : R ≃+* S) : StrictlyHenselianLocalRing S := by
+theorem _root_.Stacks.strictlyHenselianLocalRing_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
+    [Stacks.StrictlyHenselianLocalRing R] (e : R ≃+* S) : Stacks.StrictlyHenselianLocalRing S := by
   let : IsLocalRing S := e.isLocalRing
   let : HenselianLocalRing S := Stacks.Henselian.henselianLocalRing_of_ringEquiv e
   let : IsSepClosed (ResidueField S) :=
-    IsSepClosed.of_ringEquiv (ResidueField.mapEquiv e.symm)
+    Stacks.IsSepClosed.of_ringEquiv (ResidueField.mapEquiv e.symm)
   exact ⟨⟩
 
 /-- The structure map of a module-finite algebra between local rings is a local homomorphism. -/
-theorem isLocalHom_algebraMap_of_finite_local
+theorem _root_.Stacks.isLocalHom_algebraMap_of_finite_local
     (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
     [IsLocalRing R] [IsLocalRing S] [Module.Finite R S] :
     IsLocalHom (algebraMap R S) := by
@@ -104,30 +104,30 @@ theorem isLocalHom_algebraMap_of_finite_local
 /-- A module-finite algebra over a strictly henselian local ring is a finite product of
 strictly henselian local rings, each finite over the base. -/
 @[ega "IV 18.5.10" "special case", sga "4 VIII 4.1" "(i), special case"]
-theorem exists_algEquiv_pi_strictHenselian_of_module_finite
-    (R : Type u) [CommRing R] [StrictlyHenselianLocalRing R]
+theorem _root_.Stacks.exists_algEquiv_pi_strictHenselian_of_module_finite
+    (R : Type u) [CommRing R] [Stacks.StrictlyHenselianLocalRing R]
     (A : Type u) [CommRing A] [Algebra R A] [Module.Finite R A] :
     ∃ (ι : Type u) (_ : Finite ι) (B : ι → Type u)
       (_ : ∀ i, CommRing (B i)) (_ : ∀ i, Algebra R (B i))
-      (_ : ∀ i, StrictlyHenselianLocalRing (B i)),
+      (_ : ∀ i, Stacks.StrictlyHenselianLocalRing (B i)),
       (∀ i, Module.Finite R (B i)) ∧ Nonempty (A ≃ₐ[R] ∀ i, B i) := by
   obtain ⟨ι, hι, B, hBcomm, hBalg, hBhen, hBfinite, he⟩ :=
-    exists_algEquiv_pi_henselianLocalRing_of_module_finite R A
+    Stacks.exists_algEquiv_pi_henselianLocalRing_of_module_finite R A
   let : Finite ι := hι
   let : ∀ i, CommRing (B i) := hBcomm
   let : ∀ i, Algebra R (B i) := hBalg
   let : ∀ i, HenselianLocalRing (B i) := hBhen
-  have hBstrict : ∀ i, StrictlyHenselianLocalRing (B i) := by
+  have hBstrict : ∀ i, Stacks.StrictlyHenselianLocalRing (B i) := by
     intro i
     let : IsLocalRing (B i) := hBhen i |>.toIsLocalRing
     let : Module.Finite R (B i) := hBfinite i
-    let : IsLocalHom (algebraMap R (B i)) := isLocalHom_algebraMap_of_finite_local R (B i)
-    exact strictlyHenselianLocalRing_of_module_finite R (B i)
+    let : IsLocalHom (algebraMap R (B i)) := Stacks.isLocalHom_algebraMap_of_finite_local R (B i)
+    exact Stacks.strictlyHenselianLocalRing_of_module_finite R (B i)
   exact ⟨ι, hι, B, hBcomm, hBalg, hBstrict, hBfinite, he⟩
 
 /-- A local homomorphism from a local ring with separably closed residue field into an
 algebraically closed field extends along any module-finite local extension. -/
-theorem exists_ringHom_to_algClosed_of_finite_local_algebra
+theorem _root_.Stacks.exists_ringHom_to_algClosed_of_finite_local_algebra
     {R S k : Type u} [CommRing R] [IsLocalRing R] [CommRing S] [IsLocalRing S]
     [Field k] [IsAlgClosed k] [Algebra R S] [Module.Finite R S]
     [IsLocalHom (algebraMap R S)] [IsSepClosed (ResidueField R)]
@@ -151,7 +151,7 @@ theorem exists_ringHom_to_algClosed_of_finite_local_algebra
 
 /-- A homomorphism into a field which restricts to a local homomorphism on a module-finite
 local subring is itself local. -/
-theorem isLocalHom_of_ringHom_to_field_of_finite_local_algebra
+theorem _root_.Stacks.isLocalHom_of_ringHom_to_field_of_finite_local_algebra
     (R S k : Type u) [CommRing R] [IsLocalRing R] [CommRing S] [IsLocalRing S]
     [Field k] [Algebra R S] [Module.Finite R S]
     (φ : R →+* k) [IsLocalHom φ] (ψ : S →+* k)
@@ -176,7 +176,7 @@ theorem isLocalHom_of_ringHom_to_field_of_finite_local_algebra
 
 /-- The extension of a local homomorphism into an algebraically closed field along a
 module-finite local extension with separably closed base residue field is unique. -/
-theorem unique_ringHom_to_algClosed_of_finite_local_algebra
+theorem _root_.Stacks.unique_ringHom_to_algClosed_of_finite_local_algebra
     (R S k : Type u) [CommRing R] [IsLocalRing R] [CommRing S] [IsLocalRing S]
     [Field k] [IsAlgClosed k] [IsSepClosed (ResidueField R)]
     [Algebra R S] [Module.Finite R S] [IsLocalHom (algebraMap R S)]
@@ -189,8 +189,8 @@ theorem unique_ringHom_to_algClosed_of_finite_local_algebra
   let : Algebra κ k := fκ.toAlgebra
   let : IsScalarTower R κ k :=
     IsScalarTower.of_algebraMap_eq' (ResidueField.lift_comp_residue φ).symm
-  let : IsLocalHom ψ := isLocalHom_of_ringHom_to_field_of_finite_local_algebra R S k φ ψ hψ
-  let : IsLocalHom ψ' := isLocalHom_of_ringHom_to_field_of_finite_local_algebra R S k φ ψ' hψ'
+  let : IsLocalHom ψ := Stacks.isLocalHom_of_ringHom_to_field_of_finite_local_algebra R S k φ ψ hψ
+  let : IsLocalHom ψ' := Stacks.isLocalHom_of_ringHom_to_field_of_finite_local_algebra R S k φ ψ' hψ'
   have hlift (χ : S →+* k) [IsLocalHom χ] (hχ : χ.comp (algebraMap R S) = φ) :
       (ResidueField.lift χ).comp (ResidueField.map (algebraMap R S)) = fκ := by
     ext x
@@ -217,7 +217,7 @@ theorem unique_ringHom_to_algClosed_of_finite_local_algebra
 /-- A homomorphism from a finite product of module-finite local algebras into an algebraically
 closed field, restricting to a given local homomorphism on the base, factors through exactly
 one projection, and the factor through it is unique. -/
-theorem existsUnique_factor_ringHom_pi
+theorem _root_.Stacks.existsUnique_factor_ringHom_pi
     {R k ι : Type u} [CommRing R] [IsLocalRing R] [IsSepClosed (ResidueField R)]
     [Field k] [IsAlgClosed k]
     [Finite ι] (B : ι → Type u) [∀ i, CommRing (B i)] [∀ i, IsLocalRing (B i)]
@@ -279,12 +279,12 @@ theorem existsUnique_factor_ringHom_pi
     rfl
   obtain rfl : i = j :=
     congrArg Sigma.fst ((PrimeSpectrum.sigmaToPi_injective B) (hp.trans hp'.symm))
-  rw [unique_ringHom_to_algClosed_of_finite_local_algebra R (B i) k φ γ β hγ hβ]
+  rw [Stacks.unique_ringHom_to_algClosed_of_finite_local_algebra R (B i) k φ γ β hγ hβ]
 
 /-- For a module-finite algebra presented as a finite product of local algebras over a local
 ring with separably closed residue field, the index set is in bijection with the homomorphisms
 to a fixed algebraically closed field extending a fixed local homomorphism from the base. -/
-def finiteAlgHomCharsEquiv
+def _root_.Stacks.finiteAlgHomCharsEquiv
     {R k ι A : Type u} [CommRing R] [IsLocalRing R] [IsSepClosed (ResidueField R)]
     [Field k] [IsAlgClosed k]
     [Finite ι] (B : ι → Type u) [∀ i, CommRing (B i)] [∀ i, IsLocalRing (B i)]
@@ -295,28 +295,28 @@ def finiteAlgHomCharsEquiv
     ι ≃ {ψ : A →+* k // ψ.comp (algebraMap R A) = φ} := by
   classical
   let ψi : ∀ i, B i →+* k := fun i =>
-    Classical.choose (exists_ringHom_to_algClosed_of_finite_local_algebra
+    Classical.choose (Stacks.exists_ringHom_to_algClosed_of_finite_local_algebra
       (R := R) (S := B i) (k := k) φ)
   have hψi (i) : (ψi i).comp (algebraMap R (B i)) = φ :=
-    Classical.choose_spec (exists_ringHom_to_algClosed_of_finite_local_algebra
+    Classical.choose_spec (Stacks.exists_ringHom_to_algClosed_of_finite_local_algebra
       (R := R) (S := B i) (k := k) φ)
   let cpi : ∀ i, {ψ : (∀ j, B j) →+* k // ψ.comp (algebraMap R (∀ j, B j)) = φ} := fun i =>
     ⟨(ψi i).comp (Pi.evalRingHom B i), RingHom.ext fun r => DFunLike.congr_fun (hψi i) r⟩
   have hcpi_inj : Function.Injective cpi := by
     intro i j hij
     have hij' := congrArg Subtype.val hij
-    obtain ⟨z, hz, hzu⟩ := existsUnique_factor_ringHom_pi
+    obtain ⟨z, hz, hzu⟩ := Stacks.existsUnique_factor_ringHom_pi
       (R := R) (k := k) (ι := ι) (B := B) φ (ψ := (cpi i).val) (hψ := (cpi i).property)
     have hi : (⟨i, ψi i⟩ : Σ j, B j →+* k) = z := hzu _ ⟨hψi i, rfl⟩
     have hj : (⟨j, ψi j⟩ : Σ j, B j →+* k) = z := hzu _ ⟨hψi j, hij'⟩
     exact congrArg Sigma.fst (hi.trans hj.symm)
   have hcpi_surj : Function.Surjective cpi := by
     rintro ⟨ψ, hψ⟩
-    obtain ⟨z, hz, hzu⟩ := existsUnique_factor_ringHom_pi
+    obtain ⟨z, hz, hzu⟩ := Stacks.existsUnique_factor_ringHom_pi
       (R := R) (k := k) (ι := ι) (B := B) φ (ψ := ψ) (hψ := hψ)
     rcases z with ⟨i, ψ'⟩
     have hψ' : ψ' = ψi i :=
-      unique_ringHom_to_algClosed_of_finite_local_algebra R (B i) k φ ψ' (ψi i) hz.1 (hψi i)
+      Stacks.unique_ringHom_to_algClosed_of_finite_local_algebra R (B i) k φ ψ' (ψi i) hz.1 (hψi i)
     refine ⟨i, Subtype.ext ?_⟩
     change (ψi i).comp (Pi.evalRingHom B i) = ψ
     rw [hz.2, hψ']

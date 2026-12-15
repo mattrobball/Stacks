@@ -41,11 +41,12 @@ so it is Artinian, being Noetherian. The germ `f` of the coordinate of `s` is a 
 * [Stacks Project, Tag 0EQN](https://stacks.math.columbia.edu/tag/0EQN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
-open TopologicalSpace.IrreducibleCloseds (closureSingleton)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton)
 
 universe u
 
@@ -75,6 +76,7 @@ theorem codimension_closureSingleton_eq_zero {A : Type*} [TopologicalSpace A] [Q
 end TopologicalSpace
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -82,7 +84,7 @@ attribute [local instance] pointTopology
 
 section ChartPoints
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
 
 include hY in
@@ -112,18 +114,18 @@ theorem exists_rep_snd_eq_of_chartSchemeToPoints_mem (Z : ClosedSubspaces B S hS
 the chart point lies in the zero locus of the defining ideal over the chart, so the germs of the
 elements of that ideal lie in the maximal ideal of the local ring. -/
 theorem map_germ_definingIdealAt_ne_top (Z : ClosedSubspaces B S hS Y) (W : SmallEtale B S hS Y)
-    [IsAffine (chartScheme W)] (u : chartScheme W)
+    [AlgebraicGeometry.IsAffine (chartScheme W)] (u : chartScheme W)
     (hu : chartSchemeToPoints B S hS Y W u ∈ subspacePointSet B S hS Y Z.val) :
     Ideal.map ((chartScheme W).presheaf.germ ⊤ u trivial).hom
         (definingIdealAt B S hS ⟨Y, hY⟩ Z (op W)) ≠ ⊤ := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) := ‹IsAffine (chartScheme W)›
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) := ‹AlgebraicGeometry.IsAffine (chartScheme W)›
   have hmem := exists_rep_snd_eq_of_chartSchemeToPoints_mem hY Z W u hu
   rw [range_rep_snd_eq_zeroLocus_definingIdealAt B S hS ⟨Y, hY⟩ Z W,
-    Scheme.mem_zeroLocus_iff] at hmem
+    AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at hmem
   refine ne_top_of_le_ne_top (IsLocalRing.maximalIdeal.isMaximal _).ne_top
     (Ideal.map_le_iff_le_comap.2 fun g hg => ?_)
   exact (IsLocalRing.mem_maximalIdeal _).2 fun hunit =>
-    hmem g hg ((Scheme.mem_basicOpen _ g u trivial).2 hunit)
+    hmem g hg ((AlgebraicGeometry.Scheme.mem_basicOpen _ g u trivial).2 hunit)
 
 end ChartPoints
 
@@ -145,10 +147,10 @@ theorem ringKrullDim_stalk_chartScheme_le_zero {k : ℤ}
     (hw : D.deltaValue sX (chartSchemeToPoints D.site D.base D.base_mem X W w) = k) :
     ringKrullDim ((chartScheme W).presheaf.stalk w) ≤ 0 := by
   have : QuasiSober (points D.site D.base D.base_mem X) := quasiSober_points_of_isGood D sX hX
-  rw [ringKrullDim_stalk_eq_coheight w,
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight w,
     coheight_eq_codimension_chartSchemeToPoints D.site D.base D.base_mem hX.1
       (isDecentSpace_of_isGood D sX hX) W w]
-  have h := codimension_closureSingleton_eq_zero (deltaDimensionFunction D sX hX)
+  have h := TopologicalSpace.codimension_closureSingleton_eq_zero (deltaDimensionFunction D sX hX)
     (k := k) (fun y => by
       rw [deltaDimensionFunction_apply]
       exact (deltaDimensionClosed_le_coe_iff D sX hX Set.univ isClosed_univ k).mp hdim y
@@ -195,11 +197,11 @@ theorem notMem_vanishingLocus_of_deltaValue_eq (L : Modules.{u, u} D.site D.base
     mem_nonZeroDivisors_iff_right.mpr fun r hr => hinjg (hr.trans (zero_mul _).symm)
   let : Algebra Γ(chartScheme W, ⊤) ((chartScheme W).presheaf.stalk w) :=
     (chartScheme W).presheaf.algebra_section_stalk (U := ⊤) ⟨w, trivial⟩
-  have hloc := (isAffineOpen_top (chartScheme W)).isLocalization_stalk ⟨w, trivial⟩
+  have hloc := (AlgebraicGeometry.isAffineOpen_top (chartScheme W)).isLocalization_stalk ⟨w, trivial⟩
   have hf : ((chartScheme W).presheaf.germ ⊤ w trivial).hom (l₀ (s.eval (op W))) ∈
       nonZeroDivisors ((chartScheme W).presheaf.stalk w) :=
     IsLocalization.nonZeroDivisors_le_comap
-      ((isAffineOpen_top (chartScheme W)).primeIdealOf ⟨w, trivial⟩).asIdeal.primeCompl
+      ((AlgebraicGeometry.isAffineOpen_top (chartScheme W)).primeIdealOf ⟨w, trivial⟩).asIdeal.primeCompl
       ((chartScheme W).presheaf.stalk w) hg
   -- the local ring is Artinian, so the germ is a unit
   have : IsNoetherianRing ((chartScheme W).presheaf.stalk w) :=
@@ -266,3 +268,4 @@ end DeltaDimension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

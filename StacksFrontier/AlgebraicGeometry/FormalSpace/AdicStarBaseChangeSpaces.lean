@@ -53,15 +53,17 @@ algebraic space with one leg representable étale.
 * [Stacks Project, Tag 0AJ3](https://stacks.math.columbia.edu/tag/0AJ3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An adic\* affine formal algebraic space is a chart of the class `WAdm^{adic*}`: its
 presenting ring is adic with a finitely generated ideal of definition, and the weak-ideal
@@ -91,7 +93,7 @@ of the completed tensor product of the three presenting rings, which is adic wit
 generated ideal of definition by Lemma 87.4.12 (Stacks 0GB4). -/
 theorem isAdicStar_pullback_of_isAdicStar {U V W : FppfSheaf B S hS} (t : U ⟶ V) (s : W ⟶ V)
     (hU : IsAdicStar B S hS U) (hV : IsAdicStar B S hS V) (hW : IsAdicStar B S hS W) :
-    IsAdicStar B S hS (pullback t s) := by
+    IsAdicStar B S hS (Limits.pullback t s) := by
   obtain ⟨⟨hVaff, -⟩, A₀, i₀a, i₀b, i₀c, i₀d, ⟨h₀, ⟨P₀⟩⟩, hadic₀, hI₀⟩ := hV
   obtain ⟨⟨hUaff, -⟩, A₁, i₁a, i₁b, i₁c, i₁d, ⟨h₁, ⟨P₁⟩⟩, hadic₁, hI₁⟩ := hU
   obtain ⟨⟨hWaff, -⟩, A, ia, ib, ic, id, ⟨hA, ⟨P⟩⟩, hadic, hI⟩ := hW
@@ -118,9 +120,9 @@ theorem isAdicStar_pullback_of_isAdicStar {U V W : FppfSheaf B S hS} (t : U ⟶ 
       (R := A₀) (M := A₁) (N := A)) :=
     TopologicalRing.completedTensorProduct_isWeaklyAdmissible (B := A₀) h₁.1 hA.1
   have hpres : IsPresentingRing B S hS (TopologicalRing.CompletedTensorProduct
-      (R := A₀) (M := A₁) (N := A)) (pullback t s) :=
+      (R := A₀) (M := A₁) (N := A)) (Limits.pullback t s) :=
     ⟨hT, ⟨DT.weakIdealColimitPresentation.ofIso (hpb.isoPullback ≪≫ eT)⟩⟩
-  have hset : SatisfiesSetTheoreticCondition B S hS (pullback t s) :=
+  have hset : SatisfiesSetTheoreticCondition B S hS (Limits.pullback t s) :=
     satisfiesSetTheoreticCondition_pullback_of_hasRepresentableRelativeProducts B S hS t s
       (hasRepresentableRelativeProducts_of_isAffineFormalAlgebraicSpace B S hS hVaff)
       (hasRepresentableRelativeProducts_of_isAffineFormalAlgebraicSpace B S hS hUaff)
@@ -146,12 +148,12 @@ the chart base change maps. -/
 private theorem isAffineEtaleCover_chartPullback {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y)
     (g : Z ⟶ Y) {J : Type (u + 1)} {V : J → FppfSheaf B S hS} (v : ∀ j, V j ⟶ Y)
     {I K : J → Type (u + 1)} {U : ∀ j, I j → FppfSheaf B S hS}
-    {W : ∀ j, K j → FppfSheaf B S hS} (a : ∀ j i, U j i ⟶ pullback (v j) f)
-    (b : ∀ j k, W j k ⟶ pullback (v j) g) (hV : IsAffineEtaleCover B S hS V v)
+    {W : ∀ j, K j → FppfSheaf B S hS} (a : ∀ j i, U j i ⟶ Limits.pullback (v j) f)
+    (b : ∀ j k, W j k ⟶ Limits.pullback (v j) g) (hV : IsAffineEtaleCover B S hS V v)
     (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
     (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j)) :
     IsAffineEtaleCover B S hS
-      (fun p : Σ j, I j × K j ↦ pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
+      (fun p : Σ j, I j × K j ↦ Limits.pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
         (b p.1 p.2.2 ≫ pullback.fst (v p.1) g))
       fun p ↦ chartPullbackMap B S hS f g (v p.1) (a p.1 p.2.1) (b p.1 p.2.2) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
@@ -177,7 +179,7 @@ theorem exists_isAdicStar_affineEtaleCover_pullback
     {X Y V : FppfSheaf B S hS} (f : X ⟶ Y) (v : V ⟶ Y)
     (hX : HasAffineEtaleAtlasWithProperty B S hS X (IsAdicStar B S hS))
     (hv : IsRepresentableEtale B S hS v) :
-    ∃ (I : Type (u + 1)) (U : I → FppfSheaf B S hS) (a : ∀ i, U i ⟶ pullback v f),
+    ∃ (I : Type (u + 1)) (U : I → FppfSheaf B S hS) (a : ∀ i, U i ⟶ Limits.pullback v f),
       IsAffineEtaleCover B S hS U a ∧ ∀ i, IsAdicStar B S hS (U i) := by
   obtain ⟨M, Xm, x, hXaff, hXet, hXsurj, hXadic⟩ := hX
   obtain ⟨I, U, a, ι, r, hU, hr, -⟩ := exists_affineEtaleCover_pullback_of_atlas B S hS hEt f v
@@ -227,7 +229,7 @@ theorem isLocallyAdicStar_pullback_of_representableEtaleOverAffine
     {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Z ⟶ Y)
     (hX : IsLocallyAdicStar B S hS X) (hY : IsLocallyAdicStar B S hS Y)
     (hZ : IsLocallyAdicStar B S hS Z) :
-    IsLocallyAdicStar B S hS (pullback f g) := by
+    IsLocallyAdicStar B S hS (Limits.pullback f g) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨J, V, v, hVaff, hVet, hVsurj, hVadic⟩ := hY.2
   have hV : IsAffineEtaleCover B S hS V v := ⟨hVaff, hVet, hVsurj⟩
@@ -342,3 +344,4 @@ theorem hasPropertyAfterSourceCoverOfClass_pullback_snd_of_isLocallyAdicStar
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

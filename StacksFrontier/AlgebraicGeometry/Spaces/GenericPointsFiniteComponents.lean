@@ -144,13 +144,15 @@ over it.
 * [Stacks Project, Tag 03JX](https://stacks.math.columbia.edu/tag/03JX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Topological preliminaries -/
 
@@ -327,7 +329,7 @@ private theorem mem_genericPoints_map_iff {Y Z : Type*} [TopologicalSpace Y]
 
 /-! ### The three conditions -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -453,9 +455,9 @@ theorem mem_genericPoints_of_localRingDimension_eq_zero_of_isOpenSubspace
       G.toFunctor.reprX (G.toFunctor.reprW.hom ≫ G.ι) _ hc hchart
   have hgen' : (pointsHomeomorphOfIso B S hS G.toFunctor.reprW).symm x' ∈
       genericPoints (points B S hS (yoneda.obj G.toFunctor.reprX)) :=
-    ((schemePointsHomeomorph B S hS G.toFunctor.reprX).mem_genericPoints_iff _).1 hgen
+    ((Homeomorph.mem_genericPoints_iff (schemePointsHomeomorph B S hS G.toFunctor.reprX) _)).1 hgen
   exact pointsMap_reprW_symm B S hS x' ▸
-    (pointsHomeomorphOfIso B S hS G.toFunctor.reprW).mem_genericPoints hgen'
+    (Homeomorph.mem_genericPoints (pointsHomeomorphOfIso B S hS G.toFunctor.reprW) hgen')
 
 /-- **A point of a representable open subspace is represented by a monomorphism from the
 spectrum of a field.** The residue field at the corresponding point of a representing scheme
@@ -689,13 +691,13 @@ theorem localRingDimension_eq_zero_of_mem_genericPoints_of_isOpenSubspace
     localRingDimension B S hS (pointsMap B S hS G.toFunctor G.ι x') = 0 := by
   have : G.toFunctor.IsRepresentable := hrep
   have hc := isEtale_reprW_hom_comp_ι B S hS hG (G := G)
-  have hiff := (pointsHomeomorphOfIso B S hS G.toFunctor.reprW).mem_genericPoints_iff
-    ((pointsHomeomorphOfIso B S hS G.toFunctor.reprW).symm x')
+  have hiff := (Homeomorph.mem_genericPoints_iff (pointsHomeomorphOfIso B S hS G.toFunctor.reprW)
+    ((pointsHomeomorphOfIso B S hS G.toFunctor.reprW).symm x'))
   rw [pointsHomeomorphOfIso_apply, pointsMap_reprW_symm] at hiff
   have hsch : pointsToScheme B S hS G.toFunctor.reprX
       ((pointsHomeomorphOfIso B S hS G.toFunctor.reprW).symm x') ∈
       genericPoints ((BigFppfOver.toScheme B S hS).obj G.toFunctor.reprX) :=
-    (schemePointsHomeomorph B S hS G.toFunctor.reprX).mem_genericPoints (hiff.1 h)
+    (Homeomorph.mem_genericPoints (schemePointsHomeomorph B S hS G.toFunctor.reprX) (hiff.1 h))
   rw [← pointsMap_reprW_symm_comp]
   exact (localRingDimension_eq_zero_iff_exists_etale_genericPoint B S hS hX _).2
     ⟨G.toFunctor.reprX, G.toFunctor.reprW.hom ≫ G.ι, _, hc,
@@ -824,3 +826,4 @@ theorem image_genericPoints_eq_genericPoints_of_denseRange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

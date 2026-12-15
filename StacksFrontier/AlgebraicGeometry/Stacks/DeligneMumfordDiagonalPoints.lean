@@ -54,18 +54,20 @@ self-base-change — is unchanged.
 * [Stacks Project, Tag 0CL0](https://stacks.math.columbia.edu/tag/0CL0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 open CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The test of Stacks 03YK at one point.** A 1-morphism `f : 𝒳 ⟶ 𝒴` of categories fibred in
 groupoids over the big fppf site of `S` *has `P` at the scheme-valued point `y` of `𝒴` with
@@ -73,14 +75,14 @@ values in `U`* when every algebraic space representing the base change of `f` al
 structural morphism with `P`, read as a morphism of algebraic spaces over `S`. The relative
 property `AlgebraicGeometry.Stack.HasRelativeProperty` is this at every point. -/
 abbrev HasRelativePropertyAtPoint (P : MorphismProperty (AlgebraicSpaces B S hS))
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj) : Prop :=
   ∀ (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f))
-      (presheafOfCategories (F ⋙ typeToCat)).p) →
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
     P (algebraicSpaceMap B S hS U
       ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))
 
@@ -93,7 +95,7 @@ abbrev HasPropertyAtDiagonalPoints (P : MorphismProperty (AlgebraicSpaces B S hS
     x ⋙ 𝒳.val.val.p = Over.map U.hom →
       HasRelativePropertyAtPoint B S hS P
         (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom) U
-        (x ⋙ CatFiberedInGroupoids.homFunctor
+        (x ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor
           (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom))
 
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
@@ -101,23 +103,23 @@ variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 /-- A DM 1-morphism has unramified relative diagonal at the diagonal points. -/
 theorem hasPropertyAtDiagonalPoints_of_isDM (f : 𝒳 ⟶ 𝒴) (hf : IsDM B S hS f) :
     HasPropertyAtDiagonalPoints B S hS (Space.unramifiedMorphismProperty B S hS) f :=
-  fun U x hx => hf.2 U _ (by rw [Functor.assoc, CatFiberedInGroupoids.homFunctor_comp_p]; exact hx)
+  fun U x hx => hf.2 U _ (by rw [Functor.assoc, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]; exact hx)
 
 /-- A quasi-DM 1-morphism has locally quasi-finite relative diagonal at the diagonal points. -/
 theorem hasPropertyAtDiagonalPoints_of_isQuasiDM (f : 𝒳 ⟶ 𝒴)
     (hf : AlgebraicStacks.IsQuasiDM B S hS f) :
     HasPropertyAtDiagonalPoints B S hS (Space.locallyQuasiFiniteProperty B S hS) f :=
-  fun U x hx => hf U _ (by rw [Functor.assoc, CatFiberedInGroupoids.homFunctor_comp_p]; exact hx)
+  fun U x hx => hf U _ (by rw [Functor.assoc, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]; exact hx)
 
 /-- The common core of the two diagonal-point criteria: if a property `Q` of schemes, tested on
 étale charts, is stable under base change and descends along `pullback.snd g g`, then it holds at
 every point of the relative diagonal as soon as it does at the diagonal points. -/
-private theorem hasRelativePropertyAtPoint_of_diagonalPoints (Q : MorphismProperty Scheme.{u})
-    (hbc : ∀ (T : Scheme.{u}) (hT : B.Contains T),
+private theorem hasRelativePropertyAtPoint_of_diagonalPoints (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hbc : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T),
       MorphismProperty.IsStableUnderBaseChange
         (fun ⦃F G : AlgebraicSpaces B T hT⦄ (k : F ⟶ G) =>
           Space.HoldsOnEveryEtaleChart B T hT Q k.hom))
-    (hdesc : ∀ (T : Scheme.{u}) (hT : B.Contains T) {P V : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u},
+    (hdesc : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T) {P V : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u},
       IsAlgebraicSpace B T hT P → IsAlgebraicSpace B T hT V → ∀ g : P ⟶ V,
       Space.IsLocallyOfFiniteType B T hT g →
         Space.HoldsOnEveryEtaleChart B T hT Q (pullback.snd g g) →
@@ -159,11 +161,11 @@ private theorem hasRelativePropertyAtPoint_of_diagonalPoints (Q : MorphismProper
         (Over.mkIdTerminal.isTerminalObj yoneda (Over.mk (𝟙 (B.obj U.left.property)))))
       (isAlgebraicSpace_yoneda B U.left.obj U.left.property (Over.mk (𝟙 (B.obj U.left.property))))
   -- the relative automorphism presheaf is unramified over `U`
-  obtain ⟨e⟩ := (nonempty_equivalenceOver_fst_iff 𝒴.val.isFiberedInGroupoids
+  obtain ⟨e⟩ := (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.nonempty_equivalenceOver_fst_iff 𝒴.val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids (diagPoint_comp_relProdP hy f.hom.hom.w) f.hom.hom.w
     (relVertHomPresheaf 𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
       (diagPoint_comp_relProdP hy f.hom.hom.w) f.hom.hom.w)).mpr ⟨Iso.refl _⟩
-  have hGS := h U (Y₂' y) (h2' hy) _ hG ⟨e⟩
+  have hGS := h U (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.Y₂' y) (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h2' hy) _ hG ⟨e⟩
   have hGU : Space.HoldsOnEveryEtaleChart B U.left.obj U.left.property Q
       (terminal.from (relVertHomPresheaf 𝒴.val.isFiberedInGroupoids
         𝒳.val.isFiberedInGroupoids (diagPoint_comp_relProdP hy f.hom.hom.w) f.hom.hom.w)) := by
@@ -191,7 +193,7 @@ private theorem hasRelativePropertyAtPoint_of_diagonalPoints (Q : MorphismProper
         𝒳.val.isFiberedInGroupoids hy f.hom.hom.w))
     have sq' : IsPullback
         (ObjectProperty.homMk (pullback.fst _ _) :
-          (⟨pullback _ _, isAlgebraicSpace_pullback B U.left.obj U.left.property _ _ hG hR hT⟩ :
+          (⟨Limits.pullback _ _, isAlgebraicSpace_pullback B U.left.obj U.left.property _ _ hG hR hT⟩ :
             AlgebraicSpaces B U.left.obj U.left.property) ⟶ ⟨_, hG⟩)
         (ObjectProperty.homMk (pullback.snd _ _)) (ObjectProperty.homMk (terminal.from _))
         (ObjectProperty.homMk
@@ -221,7 +223,7 @@ private theorem hasRelativePropertyAtPoint_of_diagonalPoints (Q : MorphismProper
     (terminal.from (relVertHomPresheaf 𝒴.val.isFiberedInGroupoids
       𝒳.val.isFiberedInGroupoids hy f.hom.hom.w)) hlft hsnd
   -- back to the statement of Section 04XB
-  obtain ⟨e₀⟩ := (nonempty_equivalenceOver_fst_iff 𝒴.val.isFiberedInGroupoids
+  obtain ⟨e₀⟩ := (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.nonempty_equivalenceOver_fst_iff 𝒴.val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids hy f.hom.hom.w F).mp hE
   refine (prop_algebraicSpaceMap_iff B S hS
     (fun _ _ k => Space.HoldsOnEveryEtaleChart B S hS Q k.hom) U F hF).mpr ?_
@@ -264,3 +266,4 @@ theorem isQuasiDM_of_hasPropertyAtDiagonalPoints (f : 𝒳 ⟶ 𝒴)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

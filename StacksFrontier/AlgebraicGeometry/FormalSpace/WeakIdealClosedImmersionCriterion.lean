@@ -65,11 +65,13 @@ compares the two presentations over `X`.
 * [Stacks Project, Tag 0AIA](https://stacks.math.columbia.edu/tag/0AIA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -82,24 +84,24 @@ such a way that the resulting morphism `T ⟶ Spec A` — which is the compositi
 the canonical `X ⟶ Spec A` — is a closed immersion of schemes. -/
 @[stacks 0AIC "(1) implies (2)"]
 theorem isClosedImmersion_toSpec_of_weakIdealColimitPresentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
     (hA : TopologicalRing.IsWeaklyAdmissible A) {X : FppfSheaf B S hS}
     (hset : SatisfiesSetTheoreticCondition B S hS X)
     (P : WeakIdealColimitPresentation B S hS A X) :
     IsAffineFormalAlgebraicSpace B S hS X ∧
       ∀ (T : BigAffineFppf B S hS)
-        (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+        (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
             ((BigAffineFppf.inclusion B S hS).obj T) ⟶ X),
         IsClosedImmersionInto B S hS g →
         ∃ (K : WeakIdeals A) (c : T ⟶ P.diagram.obj K),
-          (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+          (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
               ((BigAffineFppf.inclusion B S hS).map c) ≫
             colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-              Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) K ≫ P.colimitIso.inv = g ∧
-          IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map c ≫
+              CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) K ≫ P.colimitIso.inv = g ∧
+          AlgebraicGeometry.IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map c ≫
             (P.quotientIso K).hom ≫
-              Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val))) := by
+              AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val))) := by
   classical
   have hXaff : IsAffineFormalAlgebraicSpace B S hS X :=
     isAffineFormalAlgebraicSpace_of_weakIdealColimitPresentation B S hS A hA hset P
@@ -119,20 +121,21 @@ theorem isClosedImmersion_toSpec_of_weakIdealColimitPresentation
     presentation_quotients_cofinal B S hS A hA X P I D hD eD
   refine ⟨Jmap i, h' ≫ (eiso i).hom, ?_, ?_⟩
   · rw [(BigAffineFppf.inclusion B S hS).map_comp,
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp, Category.assoc,
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp, Category.assoc,
       hcanonical i, hh']
     exact hfac
-  · have hci' : IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map h') := by
+  · have hci' : AlgebraicGeometry.IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map h') := by
       have heq : (BigAffineFppf.toScheme B S hS).map h' =
           (BigFppfOver.toScheme B S hS).map h := by rw [← hh']; rfl
       rw [heq]
       exact hci
-    have hmk : IsClosedImmersion
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Jmap i).val))) :=
-      IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+    have hmk : AlgebraicGeometry.IsClosedImmersion
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Jmap i).val))) :=
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
     rw [(BigAffineFppf.toScheme B S hS).map_comp]
     infer_instance
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

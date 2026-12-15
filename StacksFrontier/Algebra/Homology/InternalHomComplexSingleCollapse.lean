@@ -47,9 +47,10 @@ index type and so uses `Classical`.
 * [Stacks Project, Tag 0FP9](https://stacks.math.columbia.edu/tag/0FP9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory MonoidalClosed
+open _root_.CategoryTheory Limits MonoidalCategory MonoidalClosed
 
 universe w v u
 
@@ -88,6 +89,7 @@ theorem isZero_ihom_obj (X : A) {Y : A} (hY : IsZero Y) : IsZero ((ihom X).obj Y
 end CategoryTheory.MonoidalClosed
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 noncomputable section
 
@@ -100,7 +102,7 @@ isomorphism. -/
 theorem isIso_internalHomπ_of_isZero (K L : CochainComplex A ℤ) (n p₀ : ℤ)
     (h : ∀ p : ℤ, p ≠ p₀ → IsZero (L.X (p + n))) :
     IsIso (internalHomπ K L n p₀) :=
-  isIso_pi_π_of_isZero _ p₀ fun p hp => isZero_ihom_obj _ (h p hp)
+  CategoryTheory.Limits.isIso_pi_π_of_isZero _ p₀ fun p hp => CategoryTheory.MonoidalClosed.isZero_ihom_obj _ (h p hp)
 
 variable [HasZeroObject A]
 
@@ -129,3 +131,4 @@ end
 end CochainComplex
 
 end
+end Stacks

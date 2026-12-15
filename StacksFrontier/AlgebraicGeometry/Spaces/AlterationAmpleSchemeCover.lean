@@ -36,25 +36,27 @@ restricts to an ample module on the closed subscheme, a closed immersion being a
 * [Stacks Project, Tag 0DMN](https://stacks.math.columbia.edu/tag/0DMN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A proper surjective scheme cover with an ample invertible module and of no larger
 dimension.**  Let `Q` be an integral, locally Noetherian algebraic space proper over an affine
 object `U` of the site.  There are an object `P` of the site, a proper surjective
 `ρ : P ⟶ Q`, and an ample invertible module on the scheme `P`, with `dim P ≤ dim Q`. -/
 theorem exists_properSurjective_ampleSchemeCover_dimension_le (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hQ : IsAlgebraicSpace B S hS Q)
     (hQint : IsIntegralSpace B S hS Q)
-    (hQN : HasEtaleLocalProperty B S hS Q (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hQN : HasEtaleLocalProperty B S hS Q (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (q : Q ⟶ yoneda.obj U) (hq : IsProper B S hS q) :
     ∃ (P : BigFppfOver B S hS) (ρ : yoneda.obj P ⟶ Q)
       (L : ((BigFppfOver.toScheme B S hS).obj P).Modules)
@@ -64,7 +66,7 @@ theorem exists_properSurjective_ampleSchemeCover_dimension_le (U : BigFppfOver B
           dimension B S hS Q hQ := by
   obtain ⟨W, ρ₀, hρp, hρs, T, t, hT, htq⟩ :=
     exists_properSurjective_hQuasiProjective_schemeCover_of_isProper_toAffine B S hS U hU hQ q hq
-  have : IsAffine T := hT
+  have : AlgebraicGeometry.IsAffine T := hT
   obtain ⟨L₀, hL₀inv, hL₀amp⟩ := exists_isAmple_of_isHQuasiProjective t htq
   obtain ⟨Y, hYc, -, halt⟩ := exists_isClosedSubspace_isAlteration B S hS
     (isAlgebraicSpace_yoneda B S hS W) hQ hQint ρ₀ hρp hρs
@@ -80,7 +82,7 @@ theorem exists_properSurjective_ampleSchemeCover_dimension_le (U : BigFppfOver B
   have : _root_.AlgebraicGeometry.IsAffineHom r := inferInstance
   have hPalg := isAlgebraicSpace_yoneda B S hS P
   have heci : IsClosedImmersion B S hS e := isClosedImmersion_of_isIso B S hS e
-  exact ⟨P, e ≫ Y.ι ≫ ρ₀, (Scheme.Modules.pullback r).obj L₀,
+  exact ⟨P, e ≫ Y.ι ≫ ρ₀, (AlgebraicGeometry.Scheme.Modules.pullback r).obj L₀,
     Stacks.InvertiblePullback.isInvertibleModule_pullback r L₀,
     Stacks.AmpleQuasiAffinePullback.isAmple_modulePullback_of_isAffineHom r L₀ hL₀amp,
     isProper_comp B S hS hPalg hYc.1 hQ e (Y.ι ≫ ρ₀)
@@ -95,3 +97,4 @@ theorem exists_properSurjective_ampleSchemeCover_dimension_le (U : BigFppfOver B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -15,7 +15,7 @@ situation along an inclusion `V₀ ≤ U₀` of quasi-compact opens of the fixed
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.DerivedPullback.Composition (derivedPullbackCompIsoCanonical)
 open Stacks.Cohomology.DerivedPushforwardAssociativity (derivedPullbackCompIsoCanonical_assoc
@@ -205,11 +205,11 @@ end Stacks.DerivedPullback
 
 namespace AlgebraicGeometry.RelativeDescentSituation
 
-variable {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation.{v, u} I)
+variable {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)] (D : Stacks.AlgebraicGeometry.RelativeDescentSituation.{v, u} I)
 
-attribute [local implicit_reducible] restrict
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.RelativeDescentSituation.restrict
 
-variable (K₀ L₀ : DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+variable (K₀ L₀ : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
 variable (U₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))
 variable (V₀ : D.X₀.left.Opens) (hV₀ : IsCompact (V₀ : Set D.X₀.left)) (hVU : V₀ ≤ U₀)
 
@@ -217,7 +217,7 @@ variable (V₀ : D.X₀.left.Opens) (hV₀ : IsCompact (V₀ : Set D.X₀.left))
 
 /-- The canonical morphism `Vᵢ = Sᵢ ×_{S₀} V₀ ⟶ Uᵢ = Sᵢ ×_{S₀} U₀`, the base change along
 `f_{i0}` of the inclusion `V₀ ⟶ U₀` of quasi-compact opens of `X₀`. -/
-def restrictToLarger (i : D.LaterIndex) :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToLarger (i : D.LaterIndex) :
     (D.restrict V₀ hV₀).schemeAt i ⟶ (D.restrict U₀ hU₀).schemeAt i :=
   pullback.lift ((D.restrict V₀ hV₀).toFixedStage i ≫ D.X₀.left.homOfLE hVU)
     (pullback.snd (V₀.ι ≫ D.X₀.hom) (D.baseMap i))
@@ -228,19 +228,19 @@ def restrictToLarger (i : D.LaterIndex) :
       exact pullback.condition)
 
 /-- The inclusion `Vᵢ ⟶ Uᵢ` lies over the inclusion `V₀ ⟶ U₀`. -/
-theorem restrictToLarger_comp_toFixedStage (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToLarger_comp_toFixedStage (i : D.LaterIndex) :
     D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i ≫ (D.restrict U₀ hU₀).toFixedStage i =
       (D.restrict V₀ hV₀).toFixedStage i ≫ D.X₀.left.homOfLE hVU :=
   pullback.lift_fst _ _ _
 
 /-- The inclusion `Vᵢ ⟶ Uᵢ` is a morphism over `Sᵢ`. -/
-theorem restrictToLarger_comp_snd (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToLarger_comp_snd (i : D.LaterIndex) :
     D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i ≫ pullback.snd (U₀.ι ≫ D.X₀.hom) (D.baseMap i) =
       pullback.snd (V₀.ι ≫ D.X₀.hom) (D.baseMap i) :=
   pullback.lift_snd _ _ _
 
 /-- The inclusions `Vᵢ ⟶ Uᵢ ⟶ Xᵢ` compose to the inclusion `Vᵢ ⟶ Xᵢ`. -/
-theorem restrictToLarger_comp_restrictToAmbient (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToLarger_comp_restrictToAmbient (i : D.LaterIndex) :
     D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i ≫ D.restrictToAmbient U₀ hU₀ i =
       D.restrictToAmbient V₀ hV₀ i := by
   apply pullback.hom_ext
@@ -251,7 +251,7 @@ theorem restrictToLarger_comp_restrictToAmbient (i : D.LaterIndex) :
       D.restrictToLarger_comp_snd U₀ hU₀ V₀ hV₀ hVU i, D.restrictToAmbient_comp_snd V₀ hV₀ i]
 
 /-- The smaller restricted stage is an open subscheme of the larger one. -/
-instance isOpenImmersion_restrictToLarger (i : D.LaterIndex) :
+instance _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.isOpenImmersion_restrictToLarger (i : D.LaterIndex) :
     IsOpenImmersion (D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i) := by
   have : IsOpenImmersion
       (D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i ≫ D.restrictToAmbient U₀ hU₀ i) := by
@@ -261,7 +261,7 @@ instance isOpenImmersion_restrictToLarger (i : D.LaterIndex) :
 
 /-- If `f ≫ a = b` for open immersions, the range of `f` is the preimage under `a` of the range
 of `b`, given as `W`. -/
-private theorem opensRange_eq_preimage_of_comp_eq {X Y Z : Scheme.{u}} (f : X ⟶ Y)
+private theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.opensRange_eq_preimage_of_comp_eq {X Y Z : Scheme.{u}} (f : X ⟶ Y)
     [IsOpenImmersion f] (a : Y ⟶ Z) [IsOpenImmersion a] (b : X ⟶ Z) [IsOpenImmersion b]
     (hfab : f ≫ a = b) (W : Z.Opens) (hb : b.opensRange = W) :
     f.opensRange = a ⁻¹ᵁ W := by
@@ -271,17 +271,17 @@ private theorem opensRange_eq_preimage_of_comp_eq {X Y Z : Scheme.{u}} (f : X �
   simpa only [Scheme.Hom.preimage_image_eq] using congrArg (a ⁻¹ᵁ ·) key
 
 /-- The smaller restricted stage is the preimage of `V₀` in `Uᵢ`. -/
-theorem opensRange_restrictToLarger (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.opensRange_restrictToLarger (i : D.LaterIndex) :
     (D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i).opensRange =
       (D.restrict U₀ hU₀).toFixedStage i ⁻¹ᵁ U₀.ι ⁻¹ᵁ V₀ := by
-  rw [opensRange_eq_preimage_of_comp_eq _ (D.restrictToAmbient U₀ hU₀ i) _
+  rw [Stacks.AlgebraicGeometry.RelativeDescentSituation.opensRange_eq_preimage_of_comp_eq _ (D.restrictToAmbient U₀ hU₀ i) _
     (D.restrictToLarger_comp_restrictToAmbient U₀ hU₀ V₀ hV₀ hVU i) _
     (D.opensRange_restrictToAmbient V₀ hV₀ i)]
   exact congrArg (fun m ↦ m ⁻¹ᵁ V₀) (D.restrictToAmbient_comp_toFixedStage U₀ hU₀ i)
 
 /-- The canonical morphism `V = S ×_{S₀} V₀ ⟶ U = S ×_{S₀} U₀`, the base change along `f₀` of
 the inclusion `V₀ ⟶ U₀` of quasi-compact opens of `X₀`. -/
-def restrictToLargerLimit : (D.restrict V₀ hV₀).limitScheme ⟶ (D.restrict U₀ hU₀).limitScheme :=
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToLargerLimit : (D.restrict V₀ hV₀).limitScheme ⟶ (D.restrict U₀ hU₀).limitScheme :=
   pullback.lift ((D.restrict V₀ hV₀).limitToFixedStage ≫ D.X₀.left.homOfLE hVU)
     (pullback.snd (V₀.ι ≫ D.X₀.hom) (D.descent.limitCone.π.app (op D.descent.base)))
     (by
@@ -292,20 +292,20 @@ def restrictToLargerLimit : (D.restrict V₀ hV₀).limitScheme ⟶ (D.restrict 
       exact pullback.condition)
 
 /-- The inclusion `V ⟶ U` lies over the inclusion `V₀ ⟶ U₀`. -/
-theorem restrictToLargerLimit_comp_limitToFixedStage :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToLargerLimit_comp_limitToFixedStage :
     D.restrictToLargerLimit U₀ hU₀ V₀ hV₀ hVU ≫ (D.restrict U₀ hU₀).limitToFixedStage =
       (D.restrict V₀ hV₀).limitToFixedStage ≫ D.X₀.left.homOfLE hVU :=
   pullback.lift_fst _ _ _
 
 /-- The inclusion `V ⟶ U` is a morphism over `S`. -/
-theorem restrictToLargerLimit_comp_snd :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToLargerLimit_comp_snd :
     D.restrictToLargerLimit U₀ hU₀ V₀ hV₀ hVU ≫
         pullback.snd (U₀.ι ≫ D.X₀.hom) (D.descent.limitCone.π.app (op D.descent.base)) =
       pullback.snd (V₀.ι ≫ D.X₀.hom) (D.descent.limitCone.π.app (op D.descent.base)) :=
   pullback.lift_snd _ _ _
 
 /-- The inclusions `V ⟶ U ⟶ X` compose to the inclusion `V ⟶ X`. -/
-theorem restrictToLargerLimit_comp_restrictToAmbientLimit :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToLargerLimit_comp_restrictToAmbientLimit :
     D.restrictToLargerLimit U₀ hU₀ V₀ hV₀ hVU ≫ D.restrictToAmbientLimit U₀ hU₀ =
       D.restrictToAmbientLimit V₀ hV₀ := by
   apply pullback.hom_ext
@@ -316,7 +316,7 @@ theorem restrictToLargerLimit_comp_restrictToAmbientLimit :
       D.restrictToLargerLimit_comp_snd U₀ hU₀ V₀ hV₀ hVU, D.restrictToAmbientLimit_comp_snd V₀ hV₀]
 
 /-- The smaller restricted limit is an open subscheme of the larger one. -/
-instance isOpenImmersion_restrictToLargerLimit :
+instance _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.isOpenImmersion_restrictToLargerLimit :
     IsOpenImmersion (D.restrictToLargerLimit U₀ hU₀ V₀ hV₀ hVU) := by
   have : IsOpenImmersion
       (D.restrictToLargerLimit U₀ hU₀ V₀ hV₀ hVU ≫ D.restrictToAmbientLimit U₀ hU₀) := by
@@ -325,16 +325,16 @@ instance isOpenImmersion_restrictToLargerLimit :
   exact IsOpenImmersion.of_comp _ (D.restrictToAmbientLimit U₀ hU₀)
 
 /-- The smaller restricted limit is the preimage of `V₀` in `U`. -/
-theorem opensRange_restrictToLargerLimit :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.opensRange_restrictToLargerLimit :
     (D.restrictToLargerLimit U₀ hU₀ V₀ hV₀ hVU).opensRange =
       (D.restrict U₀ hU₀).limitToFixedStage ⁻¹ᵁ U₀.ι ⁻¹ᵁ V₀ := by
-  rw [opensRange_eq_preimage_of_comp_eq _ (D.restrictToAmbientLimit U₀ hU₀) _
+  rw [Stacks.AlgebraicGeometry.RelativeDescentSituation.opensRange_eq_preimage_of_comp_eq _ (D.restrictToAmbientLimit U₀ hU₀) _
     (D.restrictToLargerLimit_comp_restrictToAmbientLimit U₀ hU₀ V₀ hV₀ hVU) _
     (D.opensRange_restrictToAmbientLimit V₀ hV₀)]
   exact congrArg (fun m ↦ m ⁻¹ᵁ V₀) (D.restrictToAmbientLimit_comp_limitToFixedStage U₀ hU₀)
 
 /-- The inclusions `Vᵢ ⟶ Uᵢ` are compatible with the transition morphisms. -/
-theorem restrictToLarger_transition {i j : D.LaterIndex} (hij : i.val ≤ j.val) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToLarger_transition {i j : D.LaterIndex} (hij : i.val ≤ j.val) :
     (D.restrict V₀ hV₀).transition hij ≫ D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i =
       D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU j ≫ (D.restrict U₀ hU₀).transition hij := by
   apply pullback.hom_ext
@@ -352,7 +352,7 @@ theorem restrictToLarger_transition {i j : D.LaterIndex} (hij : i.val ≤ j.val)
     exact pullback.lift_snd _ _ _
 
 /-- The inclusions `Vᵢ ⟶ Uᵢ` and `V ⟶ U` are compatible with the projections from the limit. -/
-theorem restrictToLarger_projection (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToLarger_projection (i : D.LaterIndex) :
     (D.restrict V₀ hV₀).projection i ≫ D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i =
       D.restrictToLargerLimit U₀ hU₀ V₀ hV₀ hVU ≫ (D.restrict U₀ hU₀).projection i := by
   apply pullback.hom_ext
@@ -370,7 +370,7 @@ theorem restrictToLarger_projection (i : D.LaterIndex) :
     exact pullback.lift_snd _ _ _
 
 /-- The inclusion of a quasi-compact open into itself induces the identity at each stage. -/
-theorem restrictToLarger_refl (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToLarger_refl (i : D.LaterIndex) :
     D.restrictToLarger U₀ hU₀ U₀ hU₀ le_rfl i = 𝟙 ((D.restrict U₀ hU₀).schemeAt i) := by
   apply pullback.hom_ext
   · rw [D.restrictToLarger_comp_toFixedStage U₀ hU₀ U₀ hU₀ le_rfl i, Scheme.homOfLE_rfl,
@@ -381,7 +381,7 @@ theorem restrictToLarger_refl (i : D.LaterIndex) :
     rw [D.restrictToLarger_comp_snd U₀ hU₀ U₀ hU₀ le_rfl i, Category.id_comp]
 
 /-- The inclusion of a quasi-compact open into itself induces the identity at the limit. -/
-theorem restrictToLargerLimit_refl :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToLargerLimit_refl :
     D.restrictToLargerLimit U₀ hU₀ U₀ hU₀ le_rfl = 𝟙 ((D.restrict U₀ hU₀).limitScheme) := by
   apply pullback.hom_ext
   · rw [D.restrictToLargerLimit_comp_limitToFixedStage U₀ hU₀ U₀ hU₀ le_rfl, Scheme.homOfLE_rfl,
@@ -395,7 +395,7 @@ theorem restrictToLargerLimit_refl :
 variable (W₀ : D.X₀.left.Opens) (hW₀ : IsCompact (W₀ : Set D.X₀.left)) (hWV : W₀ ≤ V₀)
 
 /-- The inclusions induced by `W₀ ≤ V₀ ≤ U₀` compose at each stage. -/
-theorem restrictToLarger_comp_restrictToLarger (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToLarger_comp_restrictToLarger (i : D.LaterIndex) :
     D.restrictToLarger V₀ hV₀ W₀ hW₀ hWV i ≫ D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i =
       D.restrictToLarger U₀ hU₀ W₀ hW₀ (hWV.trans hVU) i := by
   apply pullback.hom_ext
@@ -409,7 +409,7 @@ theorem restrictToLarger_comp_restrictToLarger (i : D.LaterIndex) :
       D.restrictToLarger_comp_snd U₀ hU₀ W₀ hW₀ (hWV.trans hVU) i]
 
 /-- The inclusions induced by `W₀ ≤ V₀ ≤ U₀` compose at the limit. -/
-theorem restrictToLargerLimit_comp_restrictToLargerLimit :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToLargerLimit_comp_restrictToLargerLimit :
     D.restrictToLargerLimit V₀ hV₀ W₀ hW₀ hWV ≫ D.restrictToLargerLimit U₀ hU₀ V₀ hV₀ hVU =
       D.restrictToLargerLimit U₀ hU₀ W₀ hW₀ (hWV.trans hVU) := by
   apply pullback.hom_ext
@@ -428,7 +428,7 @@ theorem restrictToLargerLimit_comp_restrictToLargerLimit :
 
 /-- The inclusion `Vᵢ ⟶ Uᵢ` lies over `X₀`: the composites `Vᵢ ⟶ Uᵢ ⟶ U₀ ⟶ X₀` and
 `Vᵢ ⟶ V₀ ⟶ X₀` agree. -/
-theorem restrictToLarger_comp_toFixedStage_comp_ι (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToLarger_comp_toFixedStage_comp_ι (i : D.LaterIndex) :
     D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i ≫ (D.restrict U₀ hU₀).toFixedStage i ≫ U₀.ι =
       (D.restrict V₀ hV₀).toFixedStage i ≫ V₀.ι := by
   rw [← Category.assoc, D.restrictToLarger_comp_toFixedStage U₀ hU₀ V₀ hV₀ hVU i,
@@ -436,7 +436,7 @@ theorem restrictToLarger_comp_toFixedStage_comp_ι (i : D.LaterIndex) :
 
 /-- The inclusion `V ⟶ U` lies over `X₀`: the composites `V ⟶ U ⟶ U₀ ⟶ X₀` and `V ⟶ V₀ ⟶ X₀`
 agree. -/
-theorem restrictToLargerLimit_comp_limitToFixedStage_comp_ι :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictToLargerLimit_comp_limitToFixedStage_comp_ι :
     D.restrictToLargerLimit U₀ hU₀ V₀ hV₀ hVU ≫ (D.restrict U₀ hU₀).limitToFixedStage ≫ U₀.ι =
       (D.restrict V₀ hV₀).limitToFixedStage ≫ V₀.ι := by
   rw [← Category.assoc, D.restrictToLargerLimit_comp_limitToFixedStage U₀ hU₀ V₀ hV₀ hVU,
@@ -446,7 +446,7 @@ theorem restrictToLargerLimit_comp_limitToFixedStage_comp_ι :
 from `Hom_{D(𝒪_{Uᵢ})}(Lf_{i0}^*(K₀|_{U₀}), Lf_{i0}^*(L₀|_{U₀}))` to
 `Hom_{D(𝒪_{Vᵢ})}(Lf_{i0}^*(K₀|_{V₀}), Lf_{i0}^*(L₀|_{V₀}))`: apply the derived pullback along
 `Vᵢ ⟶ Uᵢ` and transport along the comparison isomorphisms. -/
-def homRestrictToSmaller (i : D.LaterIndex)
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homRestrictToSmaller (i : D.LaterIndex)
     (φ : (derivedPullback ((D.restrict U₀ hU₀).toFixedStage i).toLRSHom.toShHom).obj
           ((derivedPullback U₀.ι.toLRSHom.toShHom).obj K₀) ⟶
         (derivedPullback ((D.restrict U₀ hU₀).toFixedStage i).toLRSHom.toShHom).obj
@@ -462,7 +462,7 @@ def homRestrictToSmaller (i : D.LaterIndex)
 /-- Restriction from `U₀` to a smaller quasi-compact open `V₀` on derived morphism sets at the
 limit, from `Hom_{D(𝒪_U)}(Lf₀^*(K₀|_{U₀}), Lf₀^*(L₀|_{U₀}))` to
 `Hom_{D(𝒪_V)}(Lf₀^*(K₀|_{V₀}), Lf₀^*(L₀|_{V₀}))`. -/
-def homRestrictToSmallerLimit
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homRestrictToSmallerLimit
     (φ : (derivedPullback (D.restrict U₀ hU₀).limitToFixedStage.toLRSHom.toShHom).obj
           ((derivedPullback U₀.ι.toLRSHom.toShHom).obj K₀) ⟶
         (derivedPullback (D.restrict U₀ hU₀).limitToFixedStage.toLRSHom.toShHom).obj
@@ -477,7 +477,7 @@ def homRestrictToSmallerLimit
 
 /-- Restriction to a smaller quasi-compact open is a map of systems of derived morphism sets. It
 commutes with the transition maps of the two restricted situations. -/
-theorem homTransition_homRestrictToSmaller {i j : D.LaterIndex} (hij : i.val ≤ j.val)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homTransition_homRestrictToSmaller {i j : D.LaterIndex} (hij : i.val ≤ j.val)
     (φ : (derivedPullback ((D.restrict U₀ hU₀).toFixedStage i).toLRSHom.toShHom).obj
           ((derivedPullback U₀.ι.toLRSHom.toShHom).obj K₀) ⟶
         (derivedPullback ((D.restrict U₀ hU₀).toFixedStage i).toLRSHom.toShHom).obj
@@ -502,7 +502,7 @@ theorem homTransition_homRestrictToSmaller {i j : D.LaterIndex} (hij : i.val ≤
 /-- Restriction to a smaller quasi-compact open is a map of cocones on the systems of derived
 morphism sets. It commutes with the comparison maps to the limits of the two restricted
 situations. -/
-theorem homComparison_homRestrictToSmaller (i : D.LaterIndex)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homComparison_homRestrictToSmaller (i : D.LaterIndex)
     (φ : (derivedPullback ((D.restrict U₀ hU₀).toFixedStage i).toLRSHom.toShHom).obj
           ((derivedPullback U₀.ι.toLRSHom.toShHom).obj K₀) ⟶
         (derivedPullback ((D.restrict U₀ hU₀).toFixedStage i).toLRSHom.toShHom).obj
@@ -526,7 +526,7 @@ theorem homComparison_homRestrictToSmaller (i : D.LaterIndex)
 
 /-- Restriction to a smaller quasi-compact open as a morphism of the systems of derived morphism
 sets over the stages at or beyond the fixed stage. -/
-def homFunctorRestrictToSmaller :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homFunctorRestrictToSmaller :
     (D.restrict U₀ hU₀).homFunctor ((derivedPullback U₀.ι.toLRSHom.toShHom).obj K₀)
         ((derivedPullback U₀.ι.toLRSHom.toShHom).obj L₀) ⟶
       (D.restrict V₀ hV₀).homFunctor ((derivedPullback V₀.ι.toLRSHom.toShHom).obj K₀)
@@ -538,7 +538,7 @@ def homFunctorRestrictToSmaller :
 
 /-- Restriction to `U₀` followed by restriction to a smaller `V₀` is restriction to `V₀`. The
 restriction maps of the ambient situation to all quasi-compact opens of `X₀` are coherent. -/
-theorem homRestrictToSmaller_homRestrictToOpen (i : D.LaterIndex)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homRestrictToSmaller_homRestrictToOpen (i : D.LaterIndex)
     (ψ : (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj K₀ ⟶
       (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj L₀) :
     D.homRestrictToSmaller K₀ L₀ U₀ hU₀ V₀ hV₀ hVU i (D.homRestrictToOpen K₀ L₀ U₀ hU₀ i ψ) =
@@ -553,7 +553,7 @@ theorem homRestrictToSmaller_homRestrictToOpen (i : D.LaterIndex)
 
 /-- Restriction to `U₀` followed by restriction to a smaller `V₀` is restriction to `V₀`, at the
 limit. -/
-theorem homRestrictToSmallerLimit_homRestrictToOpenLimit
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homRestrictToSmallerLimit_homRestrictToOpenLimit
     (ψ : (derivedPullback D.limitToFixedStage.toLRSHom.toShHom).obj K₀ ⟶
       (derivedPullback D.limitToFixedStage.toLRSHom.toShHom).obj L₀) :
     D.homRestrictToSmallerLimit K₀ L₀ U₀ hU₀ V₀ hV₀ hVU
@@ -568,21 +568,21 @@ theorem homRestrictToSmallerLimit_homRestrictToOpenLimit
     (D.restrictToAmbientLimit_comp_limitToFixedStage V₀ hV₀) K₀ L₀ ψ
 
 /-- Restriction along `U₀ ≤ U₀` is the identity at each stage. -/
-theorem homRestrictToSmaller_refl (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homRestrictToSmaller_refl (i : D.LaterIndex) :
     D.homRestrictToSmaller K₀ L₀ U₀ hU₀ U₀ hU₀ le_rfl i = id :=
   funext fun φ ↦ Stacks.DerivedPullback.schemeFactorTowerHom_id
     (D.restrictToLarger_refl U₀ hU₀ i) ((D.restrict U₀ hU₀).toFixedStage i) U₀.ι
     (D.restrictToLarger_comp_toFixedStage_comp_ι U₀ hU₀ U₀ hU₀ le_rfl i) K₀ L₀ φ
 
 /-- Restriction along `U₀ ≤ U₀` is the identity at the limit. -/
-theorem homRestrictToSmallerLimit_refl :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homRestrictToSmallerLimit_refl :
     D.homRestrictToSmallerLimit K₀ L₀ U₀ hU₀ U₀ hU₀ le_rfl = id :=
   funext fun φ ↦ Stacks.DerivedPullback.schemeFactorTowerHom_id
     (D.restrictToLargerLimit_refl U₀ hU₀) (D.restrict U₀ hU₀).limitToFixedStage U₀.ι
     (D.restrictToLargerLimit_comp_limitToFixedStage_comp_ι U₀ hU₀ U₀ hU₀ le_rfl) K₀ L₀ φ
 
 /-- Restriction along `W₀ ≤ V₀ ≤ U₀` composes at each stage. -/
-theorem homRestrictToSmaller_homRestrictToSmaller (i : D.LaterIndex)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homRestrictToSmaller_homRestrictToSmaller (i : D.LaterIndex)
     (φ : (derivedPullback ((D.restrict U₀ hU₀).toFixedStage i).toLRSHom.toShHom).obj
           ((derivedPullback U₀.ι.toLRSHom.toShHom).obj K₀) ⟶
         (derivedPullback ((D.restrict U₀ hU₀).toFixedStage i).toLRSHom.toShHom).obj
@@ -601,7 +601,7 @@ theorem homRestrictToSmaller_homRestrictToSmaller (i : D.LaterIndex)
     (D.restrictToLarger_comp_restrictToLarger U₀ hU₀ V₀ hV₀ hVU W₀ hW₀ hWV i) K₀ L₀ φ
 
 /-- Restriction along `W₀ ≤ V₀ ≤ U₀` composes at the limit. -/
-theorem homRestrictToSmallerLimit_homRestrictToSmallerLimit
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homRestrictToSmallerLimit_homRestrictToSmallerLimit
     (φ : (derivedPullback (D.restrict U₀ hU₀).limitToFixedStage.toLRSHom.toShHom).obj
           ((derivedPullback U₀.ι.toLRSHom.toShHom).obj K₀) ⟶
         (derivedPullback (D.restrict U₀ hU₀).limitToFixedStage.toLRSHom.toShHom).obj

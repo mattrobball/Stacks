@@ -153,16 +153,18 @@ of a tag, and the clauses of Stacks 03DU, 03DX and 03LU used are already covered
 * [Stacks Project, Tag 0D31](https://stacks.math.columbia.edu/tag/0D31)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AmpleLocallyClosed (pullbackModule)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The restriction to a chart scheme as a direct image -/
 
@@ -218,7 +220,7 @@ the identification of the small étale site of `yoneda.obj U` with the small ét
 scheme. -/
 abbrev selfOpensFunctor :
     (chartScheme (idEtaleChart B S hS U)).Opens ⥤ SmallEtale B S hS (yoneda.obj U) :=
-  _root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+  SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
     (representedSmallEtaleEquivalence B S hS U).inverse
 
@@ -247,12 +249,12 @@ instance subsingleton_hom_selfOpensFunctor (P : SmallEtale B S hS (yoneda.obj U)
     (O : (chartScheme (idEtaleChart B S hS U)).Opens) :
     Subsingleton (P ⟶ (selfOpensFunctor B S hS U).obj O) :=
   haveI : Subsingleton ((representedSmallEtaleEquivalence B S hS U).functor.obj P ⟶
-      _root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+      SmallEtale.opensObj (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property O) :=
-    _root_.AlgebraicGeometry.SmallEtale.subsingleton_hom_opensToSmallEtale
+    SmallEtale.subsingleton_hom_opensToSmallEtale
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property _ O
   (((representedSmallEtaleEquivalence B S hS U).toAdjunction.homEquiv P
-    (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+    (SmallEtale.opensObj (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property O)).symm).subsingleton
 
 /-- The identification of the two readings of a Zariski open of the scheme underlying `U` as an
@@ -272,7 +274,7 @@ instance isContinuous_selfOpensFunctor :
       (Opens.grothendieckTopology ↥(chartScheme (idEtaleChart B S hS U)))
       (SmallEtale.topology B S hS (yoneda.obj U)) :=
   @Functor.isContinuous_comp _ _ _ _ _ _ _ _ _ _ _
-    (_root_.AlgebraicGeometry.SmallEtale.isContinuous_opensToSmallEtale
+    (SmallEtale.isContinuous_opensToSmallEtale
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (isContinuous_representedSmallEtaleEquivalence_inverse B S hS U)
 
@@ -293,9 +295,9 @@ def selfOpensStructureMap :
           (Opens.grothendieckTopology ↥(chartScheme (idEtaleChart B S hS U)))
           (SmallEtale.topology B S hS (yoneda.obj U))).obj
         (representedStructureRingSheaf B S hS U) :=
-  _root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+  SmallEtale.structureMap (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ≫
-    ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+    ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U)
         U.left.property).sheafPushforwardContinuous RingCat.{u}
       (Opens.grothendieckTopology ↥((BigFppfOver.toScheme B S hS).obj U))
@@ -312,12 +314,12 @@ a composite of two morphisms of ringed sites compose. -/
 def selfOpensPushforwardIso
     (N : Modules.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)) :
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
         ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N) ≅
       (SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS U)).obj N :=
   (SheafOfModules.pushforwardComp.{u}
-    (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+    (SmallEtale.structureMap (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (Stacks.SheafOfModules.reindexBackSharp
       (J' := SmallEtale.topology B S hS (yoneda.obj U))
@@ -337,7 +339,7 @@ def restrictToChartSchemeIdEtaleChartIso
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)) :
     restrictToChartScheme B S hS (yoneda.obj U)
         (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) N (idEtaleChart B S hS U) ≅
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
         ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N) := by
   haveI := isContinuous_openChartFunctor_idEtaleChart B S hS U
@@ -352,12 +354,12 @@ def restrictToChartSchemeIdEtaleChartIso
   apply Sheaf.hom_ext
   refine NatTrans.ext (funext fun O => ?_)
   have h1 : (representedSmallEtaleEquivalence B S hS U).counit.app
-      (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+      (SmallEtale.opensObj (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property O.unop) = 𝟙 _ :=
-    @Subsingleton.elim _ (_root_.AlgebraicGeometry.SmallEtale.subsingleton_hom_opensToSmallEtale
+    @Subsingleton.elim _ (SmallEtale.subsingleton_hom_opensToSmallEtale
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property _ O.unop)
       _ _
-  have h2 : ((((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+  have h2 : ((((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U)
         U.left.property).sheafPushforwardContinuous RingCat.{u}
         (Opens.grothendieckTopology ↥((BigFppfOver.toScheme B S hS).obj U))
@@ -368,7 +370,7 @@ def restrictToChartSchemeIdEtaleChartIso
           (representedSchemeStructureSheaf B S hS U))).hom.app O) = 𝟙 _ := by
     change (representedSchemeStructureSheaf B S hS U).obj.map
         ((representedSmallEtaleEquivalence B S hS U).counit.app
-          (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+          (SmallEtale.opensObj (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property O.unop)).op = 𝟙 _
     exact (congrArg (fun k => (representedSchemeStructureSheaf B S hS U).obj.map
           (Quiver.Hom.op k)) h1).trans
@@ -403,8 +405,8 @@ identification. -/
 theorem isQuasicoherentOnSite_representedSmallEtaleModuleInverse {U : BigFppfOver B S hS}
     (N : Modules.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite) :
-    ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N).IsQuasicoherentOnSite :=
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N)) :=
   (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS U
       ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N)).1
     (SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -418,12 +420,12 @@ theorem isQuasicoherent_restrictModule_representedSmallEtaleModuleInverse
     {U : BigFppfOver B S hS}
     (N : Modules.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     SheafOfModules.IsQuasicoherent
-      ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      ((SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
         ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N)) :=
-  _root_.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule (associatedBigEtaleSite B)
+  SmallEtale.isQuasicoherent_restrictModule (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property
     ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N)
     (isQuasicoherentOnSite_representedSmallEtaleModuleInverse N hN)
@@ -440,14 +442,14 @@ It is named because it is a factor of
 composite, there being nothing to name it by. -/
 def associatedModuleRestrictModuleIsoSelf {U : BigFppfOver B S hS}
     (M : SheafOfModules.{u} (representedSchemeStructureSheaf B S hS U))
-    (hM : M.IsQuasicoherentOnSite) :
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        ((SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M) ≅ M :=
-  @asIso _ _ _ _ _ (_root_.AlgebraicGeometry.SmallEtale.isIso_counit (associatedBigEtaleSite B)
+  @asIso _ _ _ _ _ (SmallEtale.isIso_counit (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property M hM
-    (_root_.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.isQuasicoherent_restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property M hM))
 
 /-- **A quasi-coherent Zariski module on the scheme underlying `U` is the Zariski restriction of
@@ -460,11 +462,11 @@ It is named for the same reason as
 def restrictModuleAssociatedModuleIsoSelf {U : BigFppfOver B S hS}
     (𝓕 : ((BigFppfOver.toScheme B S hS).obj U).Modules)
     (h𝓕 : SheafOfModules.IsQuasicoherent 𝓕) :
-    𝓕 ≅ (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    𝓕 ≅ (SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj 𝓕) :=
-  @asIso _ _ _ _ _ (_root_.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent
+  @asIso _ _ _ _ _ (SmallEtale.unitIsoOnQuasicoherent
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⟨𝓕, h𝓕⟩)
 
 /-- **Every factor of `AlgebraicGeometry.Space.restrictToChartSchemeBaseChangeIso` except the
@@ -491,13 +493,13 @@ def restrictToChartSchemeBaseChangeIsoHead
     {U' U : BigFppfOver B S hS} (r : U' ⟶ U)
     (N : Modules.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     restrictToChartScheme B S hS (yoneda.obj U')
           (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U')
           ((modulePullback B S hS (representedSpaceMap B S hS r)).obj N)
           (idEtaleChart B S hS U') ≅
         (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map r.left)).obj
-          ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+          ((SmallEtale.restrictModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
             ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N)) :=
   (restrictToChartSchemeFunctor B S hS (yoneda.obj U')
@@ -512,29 +514,29 @@ def restrictToChartSchemeBaseChangeIsoHead
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U') (idEtaleChart B S hS U')).mapIso
       (representedAssociatedModulePullbackIso B S hS r
         (relativelyRepresentable_yoneda_map B S hS r)
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        ((SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
           ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N))) ≪≫
     restrictToChartSchemeIdEtaleChartIso B S hS U'
       ((representedSmallEtaleModuleEquivalence B S hS U').functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U') U'.left.property).obj
           ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map r.left)).obj
-            ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+            ((SmallEtale.restrictModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
               ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N))))) ≪≫
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U') U'.left.property).mapIso
       ((representedSmallEtaleModuleEquivalence B S hS U').unitIso.app
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U') U'.left.property).obj
           ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map r.left)).obj
-            ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+            ((SmallEtale.restrictModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
               ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N))))).symm ≪≫
     (restrictModuleAssociatedModuleIsoSelf
       ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map r.left)).obj
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        ((SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
           ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N)))
       (Stacks.Modules.isQuasicoherent_pullback _ _
@@ -574,7 +576,7 @@ def restrictToChartSchemeBaseChangeIso
     {U' U : BigFppfOver B S hS} (r : U' ⟶ U)
     (N : Modules.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     restrictToChartScheme B S hS (yoneda.obj U')
           (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U')
           ((modulePullback B S hS (representedSpaceMap B S hS r)).obj N)
@@ -594,7 +596,7 @@ theorem nonempty_restrictToChartScheme_baseChange_of_isQuasicoherent
     {U' U : BigFppfOver B S hS} (r : U' ⟶ U)
     (N : Modules.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     Nonempty (restrictToChartScheme B S hS (yoneda.obj U')
           (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U')
           ((modulePullback B S hS (representedSpaceMap B S hS r)).obj N)
@@ -616,7 +618,7 @@ theorem isQuasicoherentOnSite_modulePullback_of_isInvertible
     (hL : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS Y.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS Y.obj Y.property).O)).property L) :
-    ((modulePullback B S hS f).obj L).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj L)) :=
   isQuasicoherentOnSite_of_isInvertible B S hS X _
     ((Stacks.SheafOfModules.isInvertible_pullbackModules_obj
       (f := smallEtaleRingedToposModulesHom B S hS f) (L := L) (hL := hL)).toAlgebraicGeometry
@@ -657,3 +659,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

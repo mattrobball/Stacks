@@ -78,17 +78,19 @@ four shapes for quasi-compactness.
 * [Stacks Project, Tag 0GQE](https://stacks.math.columbia.edu/tag/0GQE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Comparison
 
@@ -203,3 +205,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

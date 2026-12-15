@@ -213,15 +213,15 @@ section Wedge
 
 variable {S : Scheme.{u}}
 
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- The canonical isomorphism between two terms of the de Rham complex of equal degree acts
 trivially on local sections.  This restates the private helper `XIsoOfEq_app_eq` of
 `StacksFrontier/AlgebraicGeometry/DeRham/Gysin/LocalizedLeibniz.lean`. -/
 private theorem deRham_XIsoOfEq_app_eq (π : X ⟶ S) {m n : ℕ} (h : m = n) (U : X.Opensᵒᵖ)
-    (x : (relativeDifferentialForms π (m : ℤ)).val.obj U)
-    (y : (relativeDifferentialForms π (n : ℤ)).val.obj U) (hxy : HEq x y) :
-    ((deRhamComplex π).XIsoOfEq h).hom.val.app U x = y := by
+    (x : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (m : ℤ)).val.obj U)
+    (y : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (n : ℤ)).val.obj U) (hxy : HEq x y) :
+    ((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).XIsoOfEq h).hom.val.app U x = y := by
   subst h
   cases eq_of_heq hxy
   rw [HomologicalComplex.XIsoOfEq_rfl]
@@ -234,20 +234,20 @@ carried by `HomologicalComplex.XIsoOfEq`.  This is
 public theorem d_smul_gysinWedgeHom_app (π : X ⟶ S) {m : ℕ} (f : Fin m → Γ(X, ⊤)) (p : ℕ)
     (V : X.Opens) (v : Γ(X, V))
     (hgv : X.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (∏ j, f j) * v = 1)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V))
-    (α : Γ(relativeDifferentialForms π ((p + m : ℕ) : ℤ), V))
-    (hα : (gysinWedgeHom π f (p : ℤ)).app V ω = α)
-    (β : Γ(relativeDifferentialForms π ((p + m + 1 : ℕ) : ℤ), V))
-    (hβ : ((deRhamComplex π).XIsoOfEq (show p + 1 + m = p + m + 1 by omega)).hom.val.app (op V)
-        ((gysinWedgeHom π f ((p + 1 : ℕ) : ℤ)).app V
-          (((deRhamComplex π).d p (p + 1)).val.app (op V) ω)) = β) :
-    ((deRhamComplex π).d (p + m) (p + m + 1)).val.app (op V) (v • α) = v • β := by
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V))
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + m : ℕ) : ℤ), V))
+    (hα : (AlgebraicGeometry.Scheme.Hom.gysinWedgeHom π f (p : ℤ)).app V ω = α)
+    (β : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + m + 1 : ℕ) : ℤ), V))
+    (hβ : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).XIsoOfEq (show p + 1 + m = p + m + 1 by omega)).hom.val.app (op V)
+        ((AlgebraicGeometry.Scheme.Hom.gysinWedgeHom π f ((p + 1 : ℕ) : ℤ)).app V
+          (((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).d p (p + 1)).val.app (op V) ω)) = β) :
+    ((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).d (p + m) (p + m + 1)).val.app (op V) (v • α) = v • β := by
   subst hα
   subst hβ
-  refine Eq.trans (d_smul_equationsWedge_of_mul_eq_one π f p (op V) _ v rfl hgv ω) ?_
-  refine congrArg (fun z : Γ(relativeDifferentialForms π ((p + m + 1 : ℕ) : ℤ), V) => v • z) ?_
+  refine Eq.trans (AlgebraicGeometry.Scheme.Hom.d_smul_equationsWedge_of_mul_eq_one π f p (op V) _ v rfl hgv ω) ?_
+  refine congrArg (fun z : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + m + 1 : ℕ) : ℤ), V) => v • z) ?_
   exact (deRham_XIsoOfEq_app_eq π (show p + 1 + m = p + m + 1 by omega) (op V) _ _
-    (AlgebraicGeometry.SheafOfModules.reindexForm_heq (deRhamAlgebras π)
+    (AlgebraicGeometry.SheafOfModules.reindexForm_heq (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras π)
       (show p + 1 + m = p + m + 1 by omega) (op V) _).symm).symm
 
 /-- Applying a composite of morphisms of abelian presheaves to a section. -/
@@ -262,24 +262,24 @@ with its target degree spelled as the natural number `p + c` rather than as a su
 that is the spelling in which the de Rham differential and the Čech fraction read it, and naming
 the morphism here keeps the two spellings from ever meeting. -/
 public def gysinWedgePresheafHom (π : X ⟶ S) {m : ℕ} (f : Fin m → Γ(X, ⊤)) (p : ℕ) :
-    Scheme.Modules.presheaf (relativeDifferentialForms π (p : ℤ)) ⟶
-      Scheme.Modules.presheaf (relativeDifferentialForms π ((p + m : ℕ) : ℤ)) :=
-  Scheme.Modules.Hom.mapPresheaf (gysinWedgeHom π f (p : ℤ))
+    Scheme.Modules.presheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) ⟶
+      Scheme.Modules.presheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + m : ℕ) : ℤ)) :=
+  Scheme.Modules.Hom.mapPresheaf (AlgebraicGeometry.Scheme.Hom.gysinWedgeHom π f (p : ℤ))
 
 /-- On local sections `gysinWedgePresheafHom` is the wedge with `d f₁ ∧ ⋯ ∧ d f_c`. -/
 public theorem sectionsHom_gysinWedgePresheafHom (π : X ⟶ S) {m : ℕ} (f : Fin m → Γ(X, ⊤))
-    (p : ℕ) (W : X.Opens) (y : Γ(relativeDifferentialForms π (p : ℤ), W)) :
+    (p : ℕ) (W : X.Opens) (y : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), W)) :
     AbelianFraction.sectionsHom (gysinWedgePresheafHom π f p) W y =
-      (gysinWedgeHom π f (p : ℤ)).app W y := rfl
+      (AlgebraicGeometry.Scheme.Hom.gysinWedgeHom π f (p : ℤ)).app W y := rfl
 
 /-- **The numerator of the Gysin formula in degree `p + 1`**, as a morphism of the underlying
 abelian presheaves: differentiate, wedge with `d f₁ ∧ ⋯ ∧ d f_c`, and read the result in the
 degree `p + c + 1` of the de Rham complex. -/
 public def gysinNumeratorPresheafHom (π : X ⟶ S) {m : ℕ} (f : Fin m → Γ(X, ⊤)) (p : ℕ) :
-    Scheme.Modules.presheaf (relativeDifferentialForms π (p : ℤ)) ⟶
-      Scheme.Modules.presheaf (relativeDifferentialForms π ((p + m + 1 : ℕ) : ℤ)) :=
-  deRhamDifferentialPresheafHom π p ≫ gysinWedgePresheafHom π f (p + 1) ≫
-    deRhamReindexPresheafHom π (show p + 1 + m = p + m + 1 by omega)
+    Scheme.Modules.presheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) ⟶
+      Scheme.Modules.presheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + m + 1 : ℕ) : ℤ)) :=
+  AlgebraicGeometry.Scheme.Hom.deRhamDifferentialPresheafHom π p ≫ gysinWedgePresheafHom π f (p + 1) ≫
+    AlgebraicGeometry.Scheme.Hom.deRhamReindexPresheafHom π (show p + 1 + m = p + m + 1 by omega)
 
 /-- `d_smul_gysinWedgeHom_app` in the vocabulary of morphisms of abelian presheaves: dividing by
 an invertible restriction of the product of the equations commutes with the de Rham differential
@@ -287,8 +287,8 @@ on the image of the Gysin wedge factor. -/
 public theorem sectionsHom_d_smul_gysinWedgeHom (π : X ⟶ S) {m : ℕ} (f : Fin m → Γ(X, ⊤))
     (p : ℕ) (W : X.Opens) (v : Γ(X, W))
     (hv : X.presheaf.map (homOfLE (show W ≤ ⊤ from le_top)).op (∏ j, f j) * v = 1)
-    (y : Γ(relativeDifferentialForms π (p : ℤ), W)) :
-    AbelianFraction.sectionsHom (deRhamDifferentialPresheafHom π (p + m)) W
+    (y : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), W)) :
+    AbelianFraction.sectionsHom (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialPresheafHom π (p + m)) W
         (v • AbelianFraction.sectionsHom (gysinWedgePresheafHom π f p) W y) =
       v • AbelianFraction.sectionsHom (gysinNumeratorPresheafHom π f p) W y :=
   d_smul_gysinWedgeHom_app π f p W v hv y _ rfl _ rfl
@@ -322,14 +322,14 @@ public theorem prodTermAbApp_fracTerm_of_smul {E F G : X.Modules}
 `(ω ∧ d f₁ ∧ ⋯ ∧ d f_c) / (f₁ ⋯ f_c)` is carried by the de Rham differential to the Gysin
 fraction of `d ω`. -/
 public theorem prodTermAbApp_fracTerm_gysinWedgeHom (π : X ⟶ S) (p : ℕ) (V : X.Opens)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
-    AbelianFraction.prodTermAbApp f (deRhamDifferentialPresheafHom π (p + (n + 1))) n V
-        ((FractionClass.fracTerm f (relativeDifferentialForms π ((p + (n + 1) : ℕ) : ℤ))).app V
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
+    AbelianFraction.prodTermAbApp f (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialPresheafHom π (p + (n + 1))) n V
+        ((FractionClass.fracTerm f (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (n + 1) : ℕ) : ℤ))).app V
           (AbelianFraction.sectionsHom (gysinWedgePresheafHom π f p) V ω)) =
       (FractionClass.fracTerm f
-            (relativeDifferentialForms π ((p + (n + 1) + 1 : ℕ) : ℤ))).app V
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (n + 1) + 1 : ℕ) : ℤ))).app V
           (AbelianFraction.sectionsHom (gysinNumeratorPresheafHom π f p) V ω) :=
-  prodTermAbApp_fracTerm_of_smul f (deRhamDifferentialPresheafHom π (p + (n + 1)))
+  prodTermAbApp_fracTerm_of_smul f (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialPresheafHom π (p + (n + 1)))
     (gysinWedgePresheafHom π f p) (gysinNumeratorPresheafHom π f p)
     (fun W v y hv => sectionsHom_d_smul_gysinWedgeHom π f p W v hv y) V ω
 
@@ -412,7 +412,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
 
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 open Stacks.Perfect.AbelianFraction (abelianSheaf abHom)
 
 variable {S : Scheme.{u}} {n : ℕ} (f : Fin (n + 1) → Γ(X, ⊤))
@@ -420,14 +420,14 @@ variable {S : Scheme.{u}} {n : ℕ} (f : Fin (n + 1) → Γ(X, ⊤))
 /-- The underlying abelian-sheaf morphism of the Gysin wedge factor is
 `gysinWedgePresheafHom`. -/
 private theorem abelianSheaf_map_gysinWedgeHom (π : X ⟶ S) (p : ℕ) :
-    (abelianSheaf X).map (gysinWedgeHom π f (p : ℤ)) = abHom (gysinWedgePresheafHom π f p) := rfl
+    (abelianSheaf X).map (AlgebraicGeometry.Scheme.Hom.gysinWedgeHom π f (p : ℤ)) = abHom (gysinWedgePresheafHom π f p) := rfl
 
 /-- The right-hand composite of the square of [Stacks, Tag 0G85] is the numerator of the Gysin
 formula in degree `p + 1`. -/
 private theorem abHom_gysinNumeratorPresheafHom (π : X ⟶ S) (p : ℕ) :
-    abHom (deRhamDifferentialPresheafHom π p) ≫
-        abHom (Scheme.Modules.Hom.mapPresheaf (gysinWedgeHom π f ((p + 1 : ℕ) : ℤ)) ≫
-          deRhamReindexPresheafHom π (show p + 1 + (n + 1) = p + (n + 1) + 1 by omega)) =
+    abHom (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialPresheafHom π p) ≫
+        abHom (Scheme.Modules.Hom.mapPresheaf (AlgebraicGeometry.Scheme.Hom.gysinWedgeHom π f ((p + 1 : ℕ) : ℤ)) ≫
+          AlgebraicGeometry.Scheme.Hom.deRhamReindexPresheafHom π (show p + 1 + (n + 1) = p + (n + 1) + 1 by omega)) =
       abHom (gysinNumeratorPresheafHom π f p) := rfl
 
 /-- `prodTermAbApp_fracTerm_of_smul` as an equality of morphisms of abelian presheaves. -/
@@ -450,12 +450,12 @@ presheaves.** -/
 public theorem gysinFraction_comm_prodTermPre (π : X ⟶ S) (p : ℕ) :
     gysinWedgePresheafHom π f p ≫
         Scheme.Modules.Hom.mapPresheaf (FractionClass.fracTerm f
-          (relativeDifferentialForms π ((p + (n + 1) : ℕ) : ℤ))) ≫
-          AbelianFraction.prodTermPre f (deRhamDifferentialPresheafHom π (p + (n + 1))) n =
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (n + 1) : ℕ) : ℤ))) ≫
+          AbelianFraction.prodTermPre f (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialPresheafHom π (p + (n + 1))) n =
       gysinNumeratorPresheafHom π f p ≫
         Scheme.Modules.Hom.mapPresheaf (FractionClass.fracTerm f
-          (relativeDifferentialForms π ((p + (n + 1) + 1 : ℕ) : ℤ))) :=
-  fracTerm_comm_prodTermPre_of_smul f (deRhamDifferentialPresheafHom π (p + (n + 1)))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (n + 1) + 1 : ℕ) : ℤ))) :=
+  fracTerm_comm_prodTermPre_of_smul f (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialPresheafHom π (p + (n + 1)))
     (gysinWedgePresheafHom π f p) (gysinNumeratorPresheafHom π f p)
     (fun W v y hv => sectionsHom_d_smul_gysinWedgeHom π f p W v hv y)
 
@@ -464,13 +464,13 @@ sheaves.** -/
 public theorem gysinFraction_comm_prodTermAb (π : X ⟶ S) (p : ℕ) :
     abHom (gysinWedgePresheafHom π f p) ≫
         abHom (Scheme.Modules.Hom.mapPresheaf (FractionClass.fracTerm f
-          (relativeDifferentialForms π ((p + (n + 1) : ℕ) : ℤ)))) ≫
-          AbelianFraction.prodTermAb f (deRhamDifferentialPresheafHom π (p + (n + 1))) n =
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (n + 1) : ℕ) : ℤ)))) ≫
+          AbelianFraction.prodTermAb f (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialPresheafHom π (p + (n + 1))) n =
       abHom (gysinNumeratorPresheafHom π f p) ≫
         abHom (Scheme.Modules.Hom.mapPresheaf (FractionClass.fracTerm f
-          (relativeDifferentialForms π ((p + (n + 1) + 1 : ℕ) : ℤ)))) :=
-  congrArg (abHom (F := relativeDifferentialForms π (p : ℤ))
-      (G := prodTerm f (relativeDifferentialForms π ((p + (n + 1) + 1 : ℕ) : ℤ)) n))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (n + 1) + 1 : ℕ) : ℤ)))) :=
+  congrArg (abHom (F := AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))
+      (G := prodTerm f (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (n + 1) + 1 : ℕ) : ℤ)) n))
     (gysinFraction_comm_prodTermPre f π p)
 
 /-- **The one statement still missing for [Stacks, Tag 0G85]**: the class in `i_*ℋ ᶜ_Z(ℱ)` of a
@@ -504,23 +504,23 @@ This is a reduction and not in itself a proof of [Stacks, Tag 0G85].  Its hypoth
 by `Stacks.Perfect.SupportedEndoForgetDegreewise.topCechClassAbelianNatural`, which is what makes
 `Stacks.Perfect.SupportedEndoForgetDegreewise.gysinFormulaCommutesWithDeRham` unconditional. -/
 public theorem gysinFormulaCommutesWithDeRham_of_topCechClassNatural (π : X ⟶ S) (p : ℕ)
-    (hnat : TopCechClassAbelianNatural f (deRhamDifferentialPresheafHom π (p + (n + 1)))) :
-    GysinFormulaCommutesWithDeRham π f p := by
+    (hnat : TopCechClassAbelianNatural f (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialPresheafHom π (p + (n + 1)))) :
+    AlgebraicGeometry.Scheme.Hom.GysinFormulaCommutesWithDeRham π f p := by
   have hsq := gysinFraction_comm_prodTermAb f π p
   simp only [TopCechClassAbelianNatural] at hnat
-  simp only [GysinFormulaCommutesWithDeRham, deRhamDifferentialAbHom, gysinTargetDeRhamMap]
-  rw [show gysinFormulaHom π f (p : ℤ) = gysinWedgeHom π f (p : ℤ) ≫
-        formFractionClass π f ((p + (n + 1) : ℕ) : ℤ) from rfl,
+  simp only [AlgebraicGeometry.Scheme.Hom.GysinFormulaCommutesWithDeRham, AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom, AlgebraicGeometry.Scheme.Hom.gysinTargetDeRhamMap]
+  rw [show AlgebraicGeometry.Scheme.Hom.gysinFormulaHom π f (p : ℤ) = AlgebraicGeometry.Scheme.Hom.gysinWedgeHom π f (p : ℤ) ≫
+        AlgebraicGeometry.Scheme.Hom.formFractionClass π f ((p + (n + 1) : ℕ) : ℤ) from rfl,
     formFractionClass_eq, formFractionClass_eq, CategoryTheory.Functor.map_comp,
     CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, Category.assoc,
     Category.assoc, hnat, abelianSheaf_map_gysinWedgeHom,
     AbelianFraction.abelianSheaf_map (FractionClass.fracTerm f
-      (relativeDifferentialForms π ((p + (n + 1) : ℕ) : ℤ))),
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (n + 1) : ℕ) : ℤ))),
     AbelianFraction.abelianSheaf_map (FractionClass.fracTerm f
-      (relativeDifferentialForms π ((p + (n + 1) + 1 : ℕ) : ℤ))),
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p + (n + 1) + 1 : ℕ) : ℤ))),
     ← Category.assoc, ← Category.assoc, Category.assoc (abHom (gysinWedgePresheafHom π f p)),
     hsq, Category.assoc (abHom (gysinNumeratorPresheafHom π f p)),
-    ← Category.assoc (abHom (deRhamDifferentialPresheafHom π p)),
+    ← Category.assoc (abHom (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialPresheafHom π p)),
     abHom_gysinNumeratorPresheafHom]
 
 end Assembly

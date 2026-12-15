@@ -34,11 +34,13 @@ pieces of degree a large multiple of `deg a` are flat `R`-modules.
 * [Stacks Project, Tag 05UT](https://stacks.math.columbia.edu/tag/05UT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v w
 
 namespace GradedRing
+open scoped _root_.GradedRing
 
 variable {ι : Type u} {R : Type v} {A : Type w} {σ : Type*} [CommRing R] [CommRing A]
   [Algebra R A] [SetLike σ A] [AddSubgroupClass σ A] [AddCommMonoid ι] [DecidableEq ι]
@@ -103,8 +105,9 @@ public theorem ofSubmodulesHom_apply (x : A) : ofSubmodulesHom 𝒜 h0 x = x := 
 end GradedRing
 
 namespace HomogeneousLocalization.Away
+open scoped _root_.HomogeneousLocalization _root_.HomogeneousLocalization.Away
 
-open GradedRing
+open GradedRing _root_.GradedRing
 
 variable {ι : Type u} {R : Type v} {A : Type w} {σ : Type*} [CommRing R] [CommRing A]
   [Algebra R A] [SetLike σ A] [AddSubgroupClass σ A] [AddCommMonoid ι] [DecidableEq ι]
@@ -113,16 +116,16 @@ variable {ι : Type u} {R : Type v} {A : Type w} {σ : Type*} [CommRing R] [Comm
 /-- **The degree-zero localization does not see the promotion of the grading:** the identity of
 `A` induces an isomorphism between the degree-zero localizations away from `a` with respect to the
 two gradings. -/
-public def toSubmodulesEquiv : Away 𝒜 a ≃+* Away (toSubmodules 𝒜 h0) a where
-  __ := Away.map (toSubmodulesHom 𝒜 h0) a
-  invFun := Away.map (ofSubmodulesHom 𝒜 h0) a
+public def toSubmodulesEquiv : HomogeneousLocalization.Away 𝒜 a ≃+* HomogeneousLocalization.Away (toSubmodules 𝒜 h0) a where
+  __ := HomogeneousLocalization.Away.map (toSubmodulesHom 𝒜 h0) a
+  invFun := HomogeneousLocalization.Away.map (ofSubmodulesHom 𝒜 h0) a
   left_inv := by rintro ⟨c⟩; rfl
   right_inv := by rintro ⟨c⟩; rfl
 
 /-- The identification of the two degree-zero localizations does not change the underlying
 fraction in the ordinary localization. -/
 @[simp]
-public theorem val_toSubmodulesEquiv (z : Away 𝒜 a) :
+public theorem val_toSubmodulesEquiv (z : HomogeneousLocalization.Away 𝒜 a) :
     (toSubmodulesEquiv 𝒜 h0 a z).val = z.val := by
   induction z using Quotient.ind
   rfl
@@ -131,9 +134,9 @@ public theorem val_toSubmodulesEquiv (z : Away 𝒜 a) :
 the structure map of `Away (toSubmodules 𝒜 h0) a` as an `R`-algebra. -/
 public theorem toSubmodulesEquiv_fromZeroRingHom_comp (r : R) :
     toSubmodulesEquiv 𝒜 h0 a
-        ((fromZeroRingHom 𝒜 (Submonoid.powers a)) (toGradeZero 𝒜 h0 r)) =
-      algebraMap R (Away (toSubmodules 𝒜 h0) a) r := by
-  refine val_injective _ ?_
+        ((HomogeneousLocalization.fromZeroRingHom 𝒜 (Submonoid.powers a)) (toGradeZero 𝒜 h0 r)) =
+      algebraMap R (HomogeneousLocalization.Away (toSubmodules 𝒜 h0) a) r := by
+  refine HomogeneousLocalization.val_injective _ ?_
   rw [val_toSubmodulesEquiv, val_algebraMap]
   change Localization.mk (algebraMap R A r) 1 = _
   rw [Localization.mk_one_eq_algebraMap, ← IsScalarTower.algebraMap_apply R A _]
@@ -143,12 +146,12 @@ include h0 in
 ring as soon as the graded pieces of degree a large multiple of `d` are flat.** -/
 public theorem flat_fromZeroRingHom_comp {d : ι} (ha : a ∈ 𝒜 d) (N : ℕ)
     (hflat : ∀ n : ℕ, N ≤ n → Module.Flat R (toSubmodules 𝒜 h0 (n • d))) :
-    RingHom.Flat ((fromZeroRingHom 𝒜 (Submonoid.powers a)).comp (toGradeZero 𝒜 h0)) := by
+    RingHom.Flat ((HomogeneousLocalization.fromZeroRingHom 𝒜 (Submonoid.powers a)).comp (toGradeZero 𝒜 h0)) := by
   rw [← RingHom.Flat.comp_iff_of_bijective_left (g := (toSubmodulesEquiv 𝒜 h0 a).toRingHom)
     (toSubmodulesEquiv 𝒜 h0 a).bijective]
   have he : ((toSubmodulesEquiv 𝒜 h0 a).toRingHom.comp
-      ((fromZeroRingHom 𝒜 (Submonoid.powers a)).comp (toGradeZero 𝒜 h0))) =
-      algebraMap R (Away (toSubmodules 𝒜 h0) a) :=
+      ((HomogeneousLocalization.fromZeroRingHom 𝒜 (Submonoid.powers a)).comp (toGradeZero 𝒜 h0))) =
+      algebraMap R (HomogeneousLocalization.Away (toSubmodules 𝒜 h0) a) :=
     RingHom.ext fun r => toSubmodulesEquiv_fromZeroRingHom_comp 𝒜 h0 a r
   rw [he, RingHom.flat_algebraMap_iff]
   exact flat_of_eventually_flat (toSubmodules 𝒜 h0) ha N hflat
@@ -156,3 +159,4 @@ public theorem flat_fromZeroRingHom_comp {d : ι} (ha : a ∈ 𝒜 d) (N : ℕ)
 end HomogeneousLocalization.Away
 
 end
+end Stacks

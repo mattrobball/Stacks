@@ -40,26 +40,26 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-local notation "𝒯" => BigFppfOver.toScheme B S hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
-local instance hasPullbacks_presheaf_QuasiCompactRepresentableOfAffine :
-    HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
+local instance _root_.Stacks.AlgebraicGeometry.Space.hasPullbacks_presheaf_QuasiCompactRepresentableOfAffine :
+    HasPullbacks ((Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
-local instance (priority := high) hasPullback_presheaf_QuasiCompactRepresentableOfAffine
-    {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+local instance (priority := high) _root_.Stacks.AlgebraicGeometry.Space.hasPullback_presheaf_QuasiCompactRepresentableOfAffine
+    {X Y Z : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 /-- The property of the representing morphisms: quasi-compact and locally of finite type. -/
-abbrev QuasiCompactFiniteType : MorphismProperty Scheme.{u} :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.QuasiCompactFiniteType : MorphismProperty Scheme.{u} :=
   @QuasiCompact.{u} ⊓ @LocallyOfFiniteType.{u}
 
 /-- Being quasi-compact and locally of finite type is Zariski local on the target. -/
-instance : IsZariskiLocalAtTarget QuasiCompactFiniteType.{u} :=
+instance _root_.Stacks.AlgebraicGeometry.Space.instIsZariskiLocalAtTargetQuasiCompactFiniteType : IsZariskiLocalAtTarget Stacks.AlgebraicGeometry.Space.QuasiCompactFiniteType.{u} :=
   have : IsZariskiLocalAtTarget (@QuasiCompact.{u}) :=
     @HasAffineProperty.instIsZariskiLocalAtTarget _ _
       instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat
@@ -69,22 +69,22 @@ instance : IsZariskiLocalAtTarget QuasiCompactFiniteType.{u} :=
 
 /-- **Representing a base change by a quasi-compact scheme of finite type, over every object of
 the site, from the affine objects.** -/
-theorem exists_isPullback_quasiCompact_of_isAffine
-    {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
-    (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G) (a : F ⟶ G)
-    (h : ∀ (W : BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ G),
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isPullback_quasiCompact_of_isAffine
+    {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hF : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) F)
+    (hG : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) G) (a : F ⟶ G)
+    (h : ∀ (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ G),
       IsAffine ((𝒯).obj W) →
-        ∃ (Z : BigFppfOver B S hS) (s : yoneda.obj Z ⟶ F) (q : Z ⟶ W),
-          IsPullback s (yoneda.map q) a ξ ∧ QuasiCompactFiniteType ((𝒯).map q))
-    (V : BigFppfOver B S hS) (ξ : yoneda.obj V ⟶ G) :
-    ∃ (Y : BigFppfOver B S hS) (s : yoneda.obj Y ⟶ F) (P : Y ⟶ V),
-      IsPullback s (yoneda.map P) a ξ ∧ QuasiCompactFiniteType ((𝒯).map P) := by
+        ∃ (Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (s : yoneda.obj Z ⟶ F) (q : Z ⟶ W),
+          IsPullback s (yoneda.map q) a ξ ∧ Stacks.AlgebraicGeometry.Space.QuasiCompactFiniteType ((𝒯).map q))
+    (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (ξ : yoneda.obj V ⟶ G) :
+    ∃ (Y : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (s : yoneda.obj Y ⟶ F) (P : Y ⟶ V),
+      IsPullback s (yoneda.map P) a ξ ∧ Stacks.AlgebraicGeometry.Space.QuasiCompactFiniteType ((𝒯).map P) := by
   classical
-  let Vi : ((𝒯).obj V).affineOpens → BigFppfOver B S hS :=
-    fun W => BigFppfOver.opensRestrictObj B S hS V W.val
+  let Vi : ((𝒯).obj V).affineOpens → Stacks.AlgebraicGeometry.BigFppfOver B S hS :=
+    fun W => Stacks.AlgebraicGeometry.BigFppfOver.opensRestrictObj B S hS V W.val
   let ui : ∀ W : ((𝒯).obj V).affineOpens, Vi W ⟶ V :=
-    fun W => BigFppfOver.opensRestrictHom B S hS V W.val
+    fun W => Stacks.AlgebraicGeometry.BigFppfOver.opensRestrictHom B S hS V W.val
   have hVi : ∀ W : ((𝒯).obj V).affineOpens, IsAffine ((𝒯).obj (Vi W)) := fun W => W.property
   choose Z s q hpb hprop using
     fun W : ((𝒯).obj V).affineOpens => h (Vi W) (yoneda.map (ui W) ≫ ξ) (hVi W)
@@ -99,24 +99,24 @@ theorem exists_isPullback_quasiCompact_of_isAffine
   have hpbW : ∀ W : ((𝒯).obj V).affineOpens,
       IsPullback (t W) (yoneda.map (q W)) (pullback.fst ξ a) (yoneda.map (ui W)) :=
     fun W => IsPullback.of_right (by rw [ht₂]; exact hpb W) (pullback.lift_fst _ _ _) hsq.flip
-  have hFV : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (pullback ξ a) :=
-    Presheaf.isSheaf_pullback _ ξ a (BigFppfOver.isSheaf_yoneda_obj B S hS V) hF hG
-  obtain ⟨Y, e, P, he, hP⟩ := exists_representing_over_of_openCover_of_size_le B S hS
-    (inferInstance : IsZariskiLocalAtTarget QuasiCompactFiniteType.{u}) hFV
+  have hFV : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (pullback ξ a) :=
+    Stacks.CategoryTheory.Presheaf.isSheaf_pullback _ ξ a (Stacks.AlgebraicGeometry.BigFppfOver.isSheaf_yoneda_obj B S hS V) hF hG
+  obtain ⟨Y, e, P, he, hP⟩ := Stacks.AlgebraicGeometry.Space.exists_representing_over_of_openCover_of_size_le B S hS
+    (inferInstance : IsZariskiLocalAtTarget Stacks.AlgebraicGeometry.Space.QuasiCompactFiniteType.{u}) hFV
     (pullback.fst ξ a) (V := Vi) (W := Z) (u := ui) (p := q) (q := t)
     (fun W => inferInstanceAs (_root_.AlgebraicGeometry.IsOpenImmersion W.val.ι))
     (fun y => by
       obtain ⟨W, hW, hyW, -⟩ :=
         exists_isAffineOpen_mem_and_subset (U := ⊤) (x := y) (by trivial)
       exact ⟨⟨W, hW⟩, ⟨y, hyW⟩, rfl⟩)
-    hpbW hprop (μ := ((𝒯).obj V).size) V.left.property
+    hpbW hprop (μ := (Stacks.AlgebraicGeometry.Scheme.size ((𝒯).obj V))) V.left.property
     (fun (W : ((𝒯).obj V).affineOpens) => by
       have : QuasiCompact ((𝒯).map (q W)) := (hprop W).1
       have : LocallyOfFiniteType ((𝒯).map (q W)) := (hprop W).2
       have hW : _root_.AlgebraicGeometry.IsOpenImmersion (W.val : ((𝒯).obj V).Opens).ι :=
         inferInstance
-      exact (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact ((𝒯).map (q W))).trans
-        (@Scheme.size_le_of_isOpenImmersion _ _ (W.val : ((𝒯).obj V).Opens).ι hW))
+      exact (Stacks.AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact ((𝒯).map (q W))).trans
+        (@Stacks.AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion _ _ (W.val : ((𝒯).obj V).Opens).ι hW))
   refine ⟨Y, e.inv ≫ pullback.snd ξ a, P, ?_, hP⟩
   have hc : CommSq (yoneda.map P) (e.inv ≫ pullback.snd ξ a) ξ a :=
     ⟨by rw [← he, Category.assoc, Category.assoc, pullback.condition]⟩
@@ -124,41 +124,41 @@ theorem exists_isPullback_quasiCompact_of_isAffine
 
 /-- **A morphism of sheaves whose affine base changes are represented by quasi-compact schemes of
 finite type is representable.** -/
-theorem relativelyRepresentable_of_isAffine_quasiCompact
-    {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
-    (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G) (a : F ⟶ G)
-    (h : ∀ (W : BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ G),
+theorem _root_.Stacks.AlgebraicGeometry.Space.relativelyRepresentable_of_isAffine_quasiCompact
+    {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hF : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) F)
+    (hG : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) G) (a : F ⟶ G)
+    (h : ∀ (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ G),
       IsAffine ((𝒯).obj W) →
-        ∃ (Z : BigFppfOver B S hS) (s : yoneda.obj Z ⟶ F) (q : Z ⟶ W),
-          IsPullback s (yoneda.map q) a ξ ∧ QuasiCompactFiniteType ((𝒯).map q)) :
+        ∃ (Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (s : yoneda.obj Z ⟶ F) (q : Z ⟶ W),
+          IsPullback s (yoneda.map q) a ξ ∧ Stacks.AlgebraicGeometry.Space.QuasiCompactFiniteType ((𝒯).map q)) :
     yoneda.relativelyRepresentable a := by
   intro V ξ
-  obtain ⟨Y, s, P, hpb, -⟩ := exists_isPullback_quasiCompact_of_isAffine B S hS hF hG a h V ξ
+  obtain ⟨Y, s, P, hpb, -⟩ := Stacks.AlgebraicGeometry.Space.exists_isPullback_quasiCompact_of_isAffine B S hS hF hG a h V ξ
   exact ⟨Y, P, s, hpb⟩
 
 /-- **Algebraicity and quasi-compactness from the affine base changes.**  A morphism `a : F ⟶ G`
 from an fppf sheaf to an algebraic space, whose base changes along morphisms from affine schemes
 are represented by schemes quasi-compact and locally of finite type over them, is representable,
 so `F` is an algebraic space (Stacks 02WY), and `a` is quasi-compact (Stacks 03KG). -/
-theorem isAlgebraicSpace_isQuasiCompact_of_isAffine
-    {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
-    (hG : IsAlgebraicSpace B S hS G) (a : F ⟶ G)
-    (h : ∀ (W : BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ G),
+theorem _root_.Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_isQuasiCompact_of_isAffine
+    {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hF : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) F)
+    (hG : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS G) (a : F ⟶ G)
+    (h : ∀ (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ G),
       IsAffine ((𝒯).obj W) →
-        ∃ (Z : BigFppfOver B S hS) (s : yoneda.obj Z ⟶ F) (q : Z ⟶ W),
-          IsPullback s (yoneda.map q) a ξ ∧ QuasiCompactFiniteType ((𝒯).map q)) :
-    IsAlgebraicSpace B S hS F ∧ IsQuasiCompact B S hS a := by
-  have hFa : IsAlgebraicSpace B S hS F :=
-    isAlgebraicSpace_of_relativelyRepresentable B S hS a
-      (relativelyRepresentable_of_isAffine_quasiCompact B S hS hF hG.isSheaf a h) hG
-  refine ⟨hFa, isQuasiCompact_of_isQuasiCompactSpace_pullback_affine B S hS hFa hG a
+        ∃ (Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (s : yoneda.obj Z ⟶ F) (q : Z ⟶ W),
+          IsPullback s (yoneda.map q) a ξ ∧ Stacks.AlgebraicGeometry.Space.QuasiCompactFiniteType ((𝒯).map q)) :
+    Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F ∧ Stacks.AlgebraicGeometry.Space.IsQuasiCompact B S hS a := by
+  have hFa : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F :=
+    Stacks.AlgebraicGeometry.isAlgebraicSpace_of_relativelyRepresentable B S hS a
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_of_isAffine_quasiCompact B S hS hF hG.isSheaf a h) hG
+  refine ⟨hFa, Stacks.AlgebraicGeometry.Space.isQuasiCompact_of_isQuasiCompactSpace_pullback_affine B S hS hFa hG a
     fun W hW ξ => ?_⟩
   obtain ⟨Z, s, q, hpb, hq⟩ := h W ξ hW
   have : QuasiCompact ((𝒯).map q) := hq.1
   have : CompactSpace ((𝒯).obj Z) := QuasiCompact.compactSpace_of_compactSpace ((𝒯).map q)
-  exact IsQuasiCompactSpace.of_iso B S hS (isQuasiCompact_yoneda_of_compact B S hS Z this)
+  exact Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace.of_iso B S hS (Stacks.AlgebraicGeometry.Space.isQuasiCompact_yoneda_of_compact B S hS Z this)
     hpb.flip.isoPullback
 
 end AlgebraicGeometry.Space

@@ -77,7 +77,7 @@ variable {A : Type*} [CommRing A]
 
 /-- An alternating sum of lengths of a sequence of modules vanishing from `N` on does not change
 when it is taken over a longer range. -/
-theorem sum_range_neg_one_pow_mul_length_eq_of_isZero {f : ℕ → ModuleCat.{v} A} {N : ℕ}
+theorem _root_.Stacks.Module.sum_range_neg_one_pow_mul_length_eq_of_isZero {f : ℕ → ModuleCat.{v} A} {N : ℕ}
     (hf : ∀ i, N ≤ i → IsZero (f i)) {m : ℕ} (hm : N ≤ m) :
     ∑ i ∈ Finset.range m, (-1 : ℤ) ^ i * ((length A (f i)).toNat : ℤ) =
       ∑ i ∈ Finset.range N, (-1 : ℤ) ^ i * ((length A (f i)).toNat : ℤ) :=
@@ -88,7 +88,7 @@ theorem sum_range_neg_one_pow_mul_length_eq_of_isZero {f : ℕ → ModuleCat.{v}
 end Module
 
 /-- The length of a biproduct of modules is the sum of the lengths. -/
-theorem ModuleCat.length_biprod {A : Type*} [CommRing A] (M N : ModuleCat.{v} A) :
+theorem _root_.Stacks.ModuleCat.length_biprod {A : Type*} [CommRing A] (M N : ModuleCat.{v} A) :
     Module.length A ↑(M ⊞ N) = Module.length A M + Module.length A N := by
   rw [(ModuleCat.biprodIsoProd M N).toLinearEquiv.length_eq, Module.length_prod]
 

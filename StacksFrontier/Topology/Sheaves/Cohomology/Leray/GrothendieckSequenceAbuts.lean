@@ -120,10 +120,10 @@ filtration of `K`, which [Stacks, Tag 015N] concludes. -/
 @[sga "4 VII 1.5" "more general",
   sga "4½ Arcata 2.3.3" "more general",
   sga "4½ Arcata 2.3.4" "more general"]
-theorem exists_abutsTo_spectralSequence_rightDerivedFunctorPlus_comp (F : A ⥤ B) (G : B ⥤ C)
+theorem _root_.Stacks.CategoryTheory.Functor.exists_abutsTo_spectralSequence_rightDerivedFunctorPlus_comp (F : A ⥤ B) (G : B ⥤ C)
     [F.Additive] [G.Additive] [EnoughInjectives A] [EnoughInjectives B]
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I)) (X : DerivedCategory.Plus A) :
-    ∃ K : CochainComplex.Filtered C,
+    (hFG : ∀ I : A, Injective I → (Stacks.CategoryTheory.Functor.rightAcyclic G (F.obj I))) (X : DerivedCategory.Plus A) :
+    ∃ K : Stacks.CochainComplex.Filtered C,
       (∀ n : ℤ, Nonempty (K.X.homology n ≅
         (DerivedCategory.Plus.homologyFunctor C n).obj
           ((F ⋙ G).rightDerivedFunctorPlus.obj X))) ∧
@@ -139,16 +139,16 @@ theorem exists_abutsTo_spectralSequence_rightDerivedFunctorPlus_comp (F : A ⥤ 
         (_ : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
           cokernel (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n))),
         (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-          (G.rightDerivedPlus p).obj
+          ((Stacks.CategoryTheory.Functor.rightDerivedPlus G p)).obj
             ((DerivedCategory.Plus.homologyFunctor B q).obj (F.rightDerivedFunctorPlus.obj X)))) ∧
-        SpectralSequence.AbutsTo E (fun n => K.X.homology n) := by
-  obtain ⟨K, hK, hfin, hrest⟩ := exists_spectralSequence_rightDerivedFunctorPlus_comp F G hFG X
+        Stacks.CategoryTheory.SpectralSequence.AbutsTo E (fun n => K.X.homology n) := by
+  obtain ⟨K, hK, hfin, hrest⟩ := Stacks.CategoryTheory.Functor.exists_spectralSequence_rightDerivedFunctorPlus_comp F G hFG X
   refine ⟨K, hK, fun Fil hFil Z hZ D hD => ?_⟩
   obtain ⟨E, e, hE₂, -, -, -, -⟩ := hrest Fil hFil Z hZ D hD
     (fun n p => imageSubobject (HomologicalComplex.homologyMap (K.filtration.ι.app (op p)) n))
     (fun _ _ => rfl)
   exact ⟨E, e, hE₂,
-    CochainComplex.Filtered.abutsTo_of_isDegreewiseFinite K Fil hFil Z hZ D hD E e hfin⟩
+    Stacks.CochainComplex.Filtered.abutsTo_of_isDegreewiseFinite K Fil hFil Z hZ D hD E e hfin⟩
 
 /-- **The Grothendieck spectral sequence abuts to `H^*(R(G ∘ F)(X))`.**  This is
 `exists_abutsTo_spectralSequence_rightDerivedFunctorPlus_comp` with the abutment family moved off
@@ -163,10 +163,10 @@ the identifications at two degrees. -/
 @[sga "4 V 0.3" "(ii) ⇒ (i)",
   sga "4½ Arcata 2.3.3" "more general",
   sga "4½ Arcata 2.3.4" "more general"]
-theorem exists_abutsTo_homology_rightDerivedFunctorPlus_comp (F : A ⥤ B) (G : B ⥤ C)
+theorem _root_.Stacks.CategoryTheory.Functor.exists_abutsTo_homology_rightDerivedFunctorPlus_comp (F : A ⥤ B) (G : B ⥤ C)
     [F.Additive] [G.Additive] [EnoughInjectives A] [EnoughInjectives B]
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I)) (X : DerivedCategory.Plus A) :
-    ∃ K : CochainComplex.Filtered C,
+    (hFG : ∀ I : A, Injective I → (Stacks.CategoryTheory.Functor.rightAcyclic G (F.obj I))) (X : DerivedCategory.Plus A) :
+    ∃ K : Stacks.CochainComplex.Filtered C,
       ∀ (Fil : ∀ (_p n : ℤ), Subobject (K.X.X n))
         (_ : ∀ p n : ℤ, Fil p n = Subobject.mk ((K.filtration.ι.app (op p)).f n))
         (Z : ∀ (_r _p n : ℤ), Subobject (K.X.X n))
@@ -179,13 +179,13 @@ theorem exists_abutsTo_homology_rightDerivedFunctorPlus_comp (F : A ⥤ B) (G : 
         (_ : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
           cokernel (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n))),
         (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-          (G.rightDerivedPlus p).obj
+          ((Stacks.CategoryTheory.Functor.rightDerivedPlus G p)).obj
             ((DerivedCategory.Plus.homologyFunctor B q).obj (F.rightDerivedFunctorPlus.obj X)))) ∧
-        SpectralSequence.AbutsTo E (fun n =>
+        Stacks.CategoryTheory.SpectralSequence.AbutsTo E (fun n =>
           (DerivedCategory.Plus.homologyFunctor C n).obj
             ((F ⋙ G).rightDerivedFunctorPlus.obj X)) := by
   obtain ⟨K, hK, hrest⟩ :=
-    exists_abutsTo_spectralSequence_rightDerivedFunctorPlus_comp F G hFG X
+    Stacks.CategoryTheory.Functor.exists_abutsTo_spectralSequence_rightDerivedFunctorPlus_comp F G hFG X
   refine ⟨K, fun Fil hFil Z hZ D hD => ?_⟩
   obtain ⟨E, e, hE₂, habuts⟩ := hrest Fil hFil Z hZ D hD
   exact ⟨E, e, hE₂, habuts.of_nonempty_iso hK⟩
@@ -208,18 +208,18 @@ names the abutting spectral sequence: it is the value at `X` of the functor
 consumer such as [Stacks, Tag 01F2], whose convergence clause is about the value of a *chosen*
 functor `D⁺(𝒜) ⥤ E₂CohomologicalSpectralSequence 𝒞`, is served by this and not by the
 existential -- provided its spectral object is bounded. -/
-theorem abutsTo_spectralSequence' (X : SpectralObject D EInt) [X.IsBounded] :
-    SpectralSequence.AbutsTo (X.spectralSequence coreE₂Cohomological) X.abutment :=
-  X.abutsTo_spectralSequence
+theorem _root_.Stacks.CategoryTheory.Abelian.SpectralObject.abutsTo_spectralSequence' (X : SpectralObject D EInt) [(Stacks.CategoryTheory.Abelian.SpectralObject.IsBounded X)] :
+    Stacks.CategoryTheory.SpectralSequence.AbutsTo (X.spectralSequence coreE₂Cohomological) (Stacks.CategoryTheory.Abelian.SpectralObject.abutment X) :=
+  (Stacks.CategoryTheory.Abelian.SpectralObject.abutsTo_spectralSequence X)
 
 /-- **The abutment clause for the spectral sequence functor.**  The spectral sequence of a
 bounded spectral object `X` abuts to `n ↦ H^n(⊥ ≤ ⊤)` when it is read as the value at `X` of
 `spectralSequenceFunctor coreE₂Cohomological`, the form in which the convergence of a
 functorially produced spectral sequence is stated. -/
-theorem abutsTo_spectralSequenceFunctor_obj (X : SpectralObject D EInt) [X.IsBounded] :
-    SpectralSequence.AbutsTo
-      ((E₂SpectralSequenceFunctor D).obj X) X.abutment :=
-  X.abutsTo_spectralSequence
+theorem _root_.Stacks.CategoryTheory.Abelian.SpectralObject.abutsTo_spectralSequenceFunctor_obj (X : SpectralObject D EInt) [(Stacks.CategoryTheory.Abelian.SpectralObject.IsBounded X)] :
+    Stacks.CategoryTheory.SpectralSequence.AbutsTo
+      ((Stacks.CategoryTheory.Abelian.SpectralObject.E₂SpectralSequenceFunctor D).obj X) (Stacks.CategoryTheory.Abelian.SpectralObject.abutment X) :=
+  (Stacks.CategoryTheory.Abelian.SpectralObject.abutsTo_spectralSequence X)
 
 end CategoryTheory.Abelian.SpectralObject
 
@@ -250,7 +250,7 @@ lemma isBounded_cohomologySpectralObjectFunctor_obj
     (hΦ : ∀ (Y : DerivedCategory.Plus B) (m : ℤ), DerivedCategory.Plus.IsGE Y m →
       DerivedCategory.Plus.IsGE (Φ.obj Y) m)
     (K : DerivedCategory.Plus B) :
-    ((cohomologySpectralObjectFunctor Φ).obj K).IsBounded where
+    (CategoryTheory.Abelian.SpectralObject.IsBounded ((cohomologySpectralObjectFunctor Φ).obj K)) where
   exists_isZero_of_le n := by
     obtain ⟨m, hm⟩ : ∃ m : ℤ, DerivedCategory.Plus.IsGE K m :=
       ⟨K.property.choose, (DerivedCategory.Plus.isGE_ι_obj_iff _ _).1 K.property.choose_spec⟩
@@ -278,9 +278,9 @@ functor is left `t`-exact -- `CategoryTheory.Functor.isGE_rightDerivedFunctorPlu
 source is needed. -/
 lemma isBounded_cohomologySpectralObjectFunctor_rightDerivedFunctorPlus_obj
     (G : B ⥤ C) [G.Additive] [EnoughInjectives B] (K : DerivedCategory.Plus B) :
-    ((cohomologySpectralObjectFunctor G.rightDerivedFunctorPlus).obj K).IsBounded :=
+    (CategoryTheory.Abelian.SpectralObject.IsBounded ((cohomologySpectralObjectFunctor G.rightDerivedFunctorPlus).obj K)) :=
   isBounded_cohomologySpectralObjectFunctor_obj _
-    (fun Y m hm ↦ have := hm; Functor.isGE_rightDerivedFunctorPlus_obj G Y m) K
+    (fun Y m hm ↦ have := hm; CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj G Y m) K
 
 /-- **The spectral sequence of the truncation tower of `RG` abuts to `H^*(RG(K))`.**  For `G`
 additive with enough injectives in its source and `K` in `D⁺(ℬ)`, the `E₂`-cohomological
@@ -296,13 +296,13 @@ for on the nose: `cohomologySpectralObjectFunctor`'s `H^n(⊥ ≤ ⊤)` **is**
 `H^n(RG(K))`, because `τ^{<⊤}` and `τ^{≥⊥}` are the identity. -/
 theorem abutsTo_spectralSequence_cohomologySpectralObjectFunctor_obj
     (G : B ⥤ C) [G.Additive] [EnoughInjectives B] (K : DerivedCategory.Plus B) :
-    SpectralSequence.AbutsTo
-      ((Abelian.SpectralObject.E₂SpectralSequenceFunctor C).obj
+    CategoryTheory.SpectralSequence.AbutsTo
+      ((CategoryTheory.Abelian.SpectralObject.E₂SpectralSequenceFunctor C).obj
         ((cohomologySpectralObjectFunctor G.rightDerivedFunctorPlus).obj K))
       (fun n : ℤ ↦ (DerivedCategory.Plus.homologyFunctor C n).obj
         (G.rightDerivedFunctorPlus.obj K)) :=
   have := isBounded_cohomologySpectralObjectFunctor_rightDerivedFunctorPlus_obj G K
-  Abelian.SpectralObject.abutsTo_spectralSequenceFunctor_obj _
+  CategoryTheory.Abelian.SpectralObject.abutsTo_spectralSequenceFunctor_obj _
 
 end Generic
 
@@ -347,7 +347,7 @@ theorem exists_abutsTo_leray {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (K : DerivedCategory.Plus (SheafOfModules.{u} (structureSheafRing X))) :
     ∃ E : E₂CohomologicalSpectralSequence
         (ModuleCat.{u} ((structureSheafRing Y).obj.obj (op (⊤ : Opens Y.carrier)))),
-      SpectralSequence.AbutsTo E (fun n : ℤ =>
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n : ℤ =>
         (DerivedCategory.Plus.homologyFunctor _ n).obj
           (((SheafOfModules.evaluation (structureSheafRing X)
                 (op ((opensMap f).obj (⊤ : Opens Y.carrier)))).rightDerivedFunctorPlus ⋙
@@ -360,7 +360,7 @@ theorem exists_abutsTo_leray {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
       (SheafOfModules.evaluation (structureSheafRing Y) (op (⊤ : Opens Y.carrier)))
       (rightAcyclic_modulePushforward_obj f ⊤) K
   obtain ⟨E, -, -, habuts⟩ := hrest _ (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
-  exact ⟨E.shiftStart zero_le_two,
+  exact ⟨(CategoryTheory.SpectralSequence.shiftStart E zero_le_two),
     (habuts.of_iso fun n =>
       (DerivedCategory.Plus.homologyFunctor _ n).mapIso ((abutmentIso f).app K)).shiftStart
         zero_le_two⟩
@@ -381,8 +381,8 @@ for `G = Γ(Y, -)` at the object `Rf_* K`, the spectral object being that compos
 definition. -/
 theorem abutsTo_lerayCohomologySpectralObject {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (K : DerivedCategory.Plus (SheafOfModules.{u} (structureSheafRing X))) :
-    SpectralSequence.AbutsTo
-      ((Abelian.SpectralObject.E₂SpectralSequenceFunctor
+    CategoryTheory.SpectralSequence.AbutsTo
+      ((CategoryTheory.Abelian.SpectralObject.E₂SpectralSequenceFunctor
           (ModuleCat.{u} ((structureSheafRing Y).obj.obj (op (⊤ : Opens Y.carrier))))).obj
         ((Stacks.Cohomology.LerayTruncation.lerayCohomologySpectralObject f).obj K))
       (fun n : ℤ ↦ (DerivedCategory.Plus.homologyFunctor _ n).obj

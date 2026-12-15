@@ -58,60 +58,60 @@ variable {S : Scheme.{u}} (U : Over S) [IsAffine U.left]
 /-- **The `Γ ⊣ Spec` coherence.** The composite
 `ULift Γ(U.left, 𝒪) ⟶ Γ(Spec (ULift Γ(U.left, 𝒪)), 𝒪) ⟶ Γ(U.left, 𝒪)`, the second map being
 `Γ` of `AlgebraicGeometry.specOverAffineBaseRingIso`, is the universe-lift isomorphism. -/
-public theorem ΓSpecIso_inv_comp_Γ_map_specOverAffineBaseRingIso_inv :
-    (Scheme.ΓSpecIso (overAffineBaseRing U)).inv ≫
-        Scheme.Γ.map (specOverAffineBaseRingIso U).inv.op =
+public theorem _root_.Stacks.AlgebraicGeometry.ΓSpecIso_inv_comp_Γ_map_specOverAffineBaseRingIso_inv :
+    (Scheme.ΓSpecIso (Stacks.AlgebraicGeometry.overAffineBaseRing U)).inv ≫
+        Scheme.Γ.map (Stacks.AlgebraicGeometry.specOverAffineBaseRingIso U).inv.op =
       uliftHom Γ(U.left, ⊤) := by
-  simp [specOverAffineBaseRingIso, Scheme.isoSpec, uliftHom, uliftCommRingCatIso]
+  simp [Stacks.AlgebraicGeometry.specOverAffineBaseRingIso, Scheme.isoSpec, uliftHom, Stacks.AlgebraicGeometry.uliftCommRingCatIso]
 
 /-- The slice at `U` of all schemes over `S`, with its coordinate rings read as rings under the
 universe-lifted coordinate ring of `U.left` through `AlgebraicGeometry.overAffineAlgΓ`. -/
-public abbrev overAffineUnder : (Over U)ᵒᵖ ⥤ Under (overAffineBaseRing U) :=
+public abbrev _root_.Stacks.AlgebraicGeometry.overAffineUnder : (Over U)ᵒᵖ ⥤ Under (Stacks.AlgebraicGeometry.overAffineBaseRing U) :=
   ((Over.iteratedSliceEquiv U).functor ⋙
-    (Over.mapIso (specOverAffineBaseRingIso U)).inverse ⋙
+    (Over.mapIso (Stacks.AlgebraicGeometry.specOverAffineBaseRingIso U)).inverse ⋙
       Over.post Scheme.Γ.rightOp ⋙
-        Over.map (Scheme.ΓSpecIso (overAffineBaseRing U)).inv.op ⋙
-          (Over.opEquivOpUnder (overAffineBaseRing U)).functor).leftOp
+        Over.map (Scheme.ΓSpecIso (Stacks.AlgebraicGeometry.overAffineBaseRing U)).inv.op ⋙
+          (Over.opEquivOpUnder (Stacks.AlgebraicGeometry.overAffineBaseRing U)).functor).leftOp
 
 /-- The two routes to the structure map of the coordinate ring of an object over `U` agree. -/
-public theorem gammaUnder_hom_eq (Z : (Over U)ᵒᵖ) :
+public theorem _root_.Stacks.AlgebraicGeometry.gammaUnder_hom_eq (Z : (Over U)ᵒᵖ) :
     ((gammaUnder S (𝟭 (Over S)) U ⋙ Under.map (uliftHom Γ(U.left, ⊤))).obj Z).hom =
-      ((overAffineUnder U).obj Z).hom := by
+      ((Stacks.AlgebraicGeometry.overAffineUnder U).obj Z).hom := by
   change uliftHom Γ(U.left, ⊤) ≫ Scheme.Hom.appTop (Z.unop.hom.left) =
-    (Scheme.ΓSpecIso (overAffineBaseRing U)).inv ≫
-      Scheme.Hom.appTop (Z.unop.hom.left ≫ (specOverAffineBaseRingIso U).inv)
+    (Scheme.ΓSpecIso (Stacks.AlgebraicGeometry.overAffineBaseRing U)).inv ≫
+      Scheme.Hom.appTop (Z.unop.hom.left ≫ (Stacks.AlgebraicGeometry.specOverAffineBaseRingIso U).inv)
   rw [← Scheme.Γ_map_op (Over.Hom.left (unop Z).hom),
-    ← Scheme.Γ_map_op (Over.Hom.left (unop Z).hom ≫ (specOverAffineBaseRingIso U).inv),
+    ← Scheme.Γ_map_op (Over.Hom.left (unop Z).hom ≫ (Stacks.AlgebraicGeometry.specOverAffineBaseRingIso U).inv),
     op_comp, Scheme.Γ.map_comp]
   exact ((Category.assoc _ _ _).symm.trans
     (congrArg (· ≫ Scheme.Γ.map (Over.Hom.left (unop Z).hom).op)
-      (ΓSpecIso_inv_comp_Γ_map_specOverAffineBaseRingIso_inv U))).symm
+      (Stacks.AlgebraicGeometry.ΓSpecIso_inv_comp_Γ_map_specOverAffineBaseRingIso_inv U))).symm
 
 /-- The two routes agree as functors into rings under the lifted coordinate ring. -/
-public def gammaUnderIsoOverAffineUnder :
-    gammaUnder S (𝟭 (Over S)) U ⋙ Under.map (uliftHom Γ(U.left, ⊤)) ≅ overAffineUnder U :=
+public def _root_.Stacks.AlgebraicGeometry.gammaUnderIsoOverAffineUnder :
+    gammaUnder S (𝟭 (Over S)) U ⋙ Under.map (uliftHom Γ(U.left, ⊤)) ≅ Stacks.AlgebraicGeometry.overAffineUnder U :=
   NatIso.ofComponents
-    (fun Z => Under.isoMk (Iso.refl _) ((Category.comp_id _).trans (gammaUnder_hom_eq U Z)))
+    (fun Z => Under.isoMk (Iso.refl _) ((Category.comp_id _).trans (Stacks.AlgebraicGeometry.gammaUnder_hom_eq U Z)))
     (by intro X Y f; ext; rfl)
 
 /-- **The two coordinate-algebra functors agree.** `Stacks.Sites.gammaAlg` is isomorphic to the
 left adjoint `AlgebraicGeometry.overAffineAlgΓ` of `AlgebraicGeometry.overAffineAlgSpec`. -/
-public def gammaAlgIsoOverAffineAlgΓ :
-    gammaAlg S (𝟭 (Over S)) U ≅ (overAffineAlgΓ U).leftOp :=
-  Functor.isoWhiskerRight (gammaUnderIsoOverAffineUnder U)
-    (commAlgCatEquivUnder (overAffineBaseRing U)).inverse
+public def _root_.Stacks.AlgebraicGeometry.gammaAlgIsoOverAffineAlgΓ :
+    gammaAlg S (𝟭 (Over S)) U ≅ (Stacks.AlgebraicGeometry.overAffineAlgΓ U).leftOp :=
+  Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.gammaUnderIsoOverAffineUnder U)
+    (commAlgCatEquivUnder (Stacks.AlgebraicGeometry.overAffineBaseRing U)).inverse
 
 /-- Whiskering `AlgebraicGeometry.gammaAlgIsoOverAffineAlgΓ`: the Amitsur coefficients of `M`
 along the power sections of `Y` are the same whether the coordinate algebras are read through
 `Stacks.Sites.gammaAlg` or through `AlgebraicGeometry.overAffineAlgΓ`. -/
-public def powerSectionsAmitsurCoefficientsIso (Y : Over U) (M : Type m) [AddCommGroup M]
+public def _root_.Stacks.AlgebraicGeometry.powerSectionsAmitsurCoefficientsIso (Y : Over U) (M : Type m) [AddCommGroup M]
     [Module (Γ(U.left, ⊤) : Type u) M] :
     Stacks.CechSite.powerSections Y (gammaAlg S (𝟭 (Over S)) U) ⋙
         Stacks.Descent.amitsurCoefficients.{u, u, m} (Γ(U.left, ⊤) : Type u) M ≅
-      Stacks.CechSite.powerSections Y ((overAffineAlgΓ U).leftOp) ⋙
+      Stacks.CechSite.powerSections Y ((Stacks.AlgebraicGeometry.overAffineAlgΓ U).leftOp) ⋙
         Stacks.Descent.amitsurCoefficients.{u, u, m} (Γ(U.left, ⊤) : Type u) M :=
   Functor.isoWhiskerRight
-    (Functor.isoWhiskerLeft (cechNerveTerminalFrom Y).rightOp (gammaAlgIsoOverAffineAlgΓ U))
+    (Functor.isoWhiskerLeft (cechNerveTerminalFrom Y).rightOp (Stacks.AlgebraicGeometry.gammaAlgIsoOverAffineAlgΓ U))
     (Stacks.Descent.amitsurCoefficients.{u, u, m} (Γ(U.left, ⊤) : Type u) M)
 
 end AlgebraicGeometry

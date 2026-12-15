@@ -37,7 +37,7 @@ It is used in the proof of Tag 0FIT (`WeilChernData.cycleClassPushforward_of_glo
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.VectorBundleKZero
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.VectorBundleKZero
   Stacks.Chow
 
 universe u w
@@ -52,8 +52,8 @@ graded by codimension**, for `Z` and `X` nonempty and equidimensional of dimensi
 `π_*` is the proper pushforward `CH^{r-1}(E) ⟶ CH^0(Z)`, `r = m + 1 - e`. -/
 theorem equidimensionalPushforward_codimensionGysin_blowupTheta {m e : ℕ}
     (hZ : IsNonemptyEquidimensional Z e) (hX : IsNonemptyEquidimensional X (m + 1))
-    (he : e < m + 1) (α : VectorBundleKZero X.obj.left)
-    (hα : VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) :
+    (he : e < m + 1) (α : AlgebraicGeometry.VectorBundleKZero X.obj.left)
+    (hα : AlgebraicGeometry.VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) :
     equidimensionalPushforward (exceptionalProj i) m e ((m + 1 - e - 1 : ℕ) : ℤ) 0 (by omega)
         (codimensionGysin (exceptionalObj i).obj.hom (blowupObj i).obj.hom
           (Over.w (exceptionalHom i).hom) ((m + 1 - e - 1 : ℕ) : ℤ)
@@ -123,8 +123,8 @@ theorem cycleClass_fundamentalClass_eq_unitTw (Z : (SmoothProjectiveScheme k).Fu
 theorem pushforward_pullTw_cycleClass_blowupTheta {Z X : (SmoothProjectiveScheme k).FullSubcategory}
     (i : Z ⟶ X) [IsClosedImmersion i.hom.left] {m e : ℕ} (hZ : IsNonemptyEquidimensional Z e)
     (hX : IsNonemptyEquidimensional X (m + 1)) (he : e < m + 1)
-    (α : VectorBundleKZero X.obj.left)
-    (hα : VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) :
+    (α : AlgebraicGeometry.VectorBundleKZero X.obj.left)
+    (hα : AlgebraicGeometry.VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) :
     haveI := hZ.nonempty
     𝔚.toWeilData.pushforward 𝔚.perfectPairing (exceptionalProj i)
       (isNonemptyEquidimensional_exceptionalObj i hX.relativeDimension

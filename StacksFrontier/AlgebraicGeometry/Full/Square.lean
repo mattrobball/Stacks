@@ -39,9 +39,10 @@ covering family into a single map into the overlap.
 * `CategoryTheory.Over.pullbackSquareObjIso_lift_fst`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
@@ -59,6 +60,7 @@ theorem comp_pullback_snd_comp {X Y Z W : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPul
 end CategoryTheory.Limits
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type u} [Category.{v} C] [HasPullbacks C]
 variable {S U L V : C} {u : U ⟶ S} {p : L ⟶ S} {v : V ⟶ L} {q : V ⟶ U}
@@ -113,3 +115,4 @@ theorem pullbackSquareObjIso_lift_fst (w : q ≫ u = v ≫ p) {X : Over S} {Z : 
 end CategoryTheory.Over
 
 end
+end Stacks

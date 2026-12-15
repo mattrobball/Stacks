@@ -43,13 +43,15 @@ immersion, the predicate of [Stacks, Tag 01TP], as in `Stacks.Blowup.IsAdmissibl
 * [Stacks Project, Tag 0815](https://stacks.math.columbia.edu/tag/0815)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A **flattening neighbourhood** of `f : X ⟶ S`, a module `F` on `X` and an open `U ⊆ S` at a
 point `x : X`: a quasi-compact étale neighbourhood `base ⟶ S`, an étale neighbourhood
@@ -59,12 +61,12 @@ strict transform of the pullback of `F` to `source`.
 
 This is one point's worth of the local input to the étale-local flattening statement
 [Stacks, Tag 0814]. -/
-structure FlatteningNeighborhood {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+structure FlatteningNeighborhood {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     [F.IsQuasicoherent] (U : S.Opens) (x : X) where
   /-- The étale neighbourhood of the base. -/
-  base : Scheme.{u}
+  base : AlgebraicGeometry.Scheme.{u}
   /-- The étale neighbourhood of the source. -/
-  source : Scheme.{u}
+  source : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism of the étale neighbourhood of the base. -/
   toBase : base ⟶ S
   /-- The structure morphism of the étale neighbourhood of the source. -/
@@ -76,11 +78,11 @@ structure FlatteningNeighborhood {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules
   /-- The distinguished point maps to `x`. -/
   point_eq : toSource point = x
   /-- The neighbourhood of the base is étale over `S`. -/
-  etale_base : Etale toBase
+  etale_base : AlgebraicGeometry.Etale toBase
   /-- The neighbourhood of the base is quasi-compact over `S`. -/
-  quasiCompact_base : QuasiCompact toBase
+  quasiCompact_base : AlgebraicGeometry.QuasiCompact toBase
   /-- The neighbourhood of the source is étale over `X`. -/
-  etale_source : Etale toSource
+  etale_source : AlgebraicGeometry.Etale toSource
   /-- The morphism `map` lies over `f`. -/
   commutes : toSource ≫ f = map ≫ toBase
   /-- The centre to be blown up on the neighbourhood of the base. -/
@@ -93,7 +95,7 @@ structure FlatteningNeighborhood {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules
   flat :
     IsFlatOver (pullback.snd map (blowUpToBase center)).toLRSHom.toShHom
       (Stacks.StrictTransform.sheaf map (blowUpToBase center) (exceptionalIdeal center)
-        ((Scheme.Modules.pullback toSource).obj F))
+        ((AlgebraicGeometry.Scheme.Modules.pullback toSource).obj F))
 
 /-! ### Away from the support -/
 
@@ -101,13 +103,13 @@ structure FlatteningNeighborhood {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules
 the complement of the support of `F` is an open neighbourhood of `x` on which the pullback of `F`
 is already flat over `S` ([Stacks, Tag 056J] computes its support), so the empty centre does the
 job by `AlgebraicGeometry.isFlatOver_strictTransformSheaf_of_isFlatOver`. -/
-theorem nonempty_flatteningNeighborhood_of_notMem_supp {X S : Scheme.{u}} (f : X ⟶ S)
+theorem nonempty_flatteningNeighborhood_of_notMem_supp {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (U : S.Opens) (x : X)
     (hx : x ∉ SheafOfModules.supp F) :
     Nonempty (FlatteningNeighborhood f F U x) := by
   let W : X.Opens :=
     ⟨(SheafOfModules.supp F)ᶜ, (SheafOfModules.isClosed_supp F).isOpen_compl⟩
-  let G := (Scheme.Modules.pullback W.ι).obj F
+  let G := (AlgebraicGeometry.Scheme.Modules.pullback W.ι).obj F
   have : G.IsQuasicoherent :=
     @AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _
       W.ι.toLRSHom.toShHom F ‹F.IsQuasicoherent›
@@ -133,13 +135,13 @@ theorem nonempty_flatteningNeighborhood_of_notMem_supp {X S : Scheme.{u}} (f : X
 
 /-- If `i : Z ⟶ X` and `π : Z ⟶ Y` are affine and the strict transform of `π_* G` is flat over the
 blowup of the base, then so is the strict transform of any module isomorphic to `i_* G`. -/
-private theorem isFlatOver_strictTransformSheaf_of_pushforward_iso {Z X Y S : Scheme.{u}}
-    (i : Z ⟶ X) (π : Z ⟶ Y) (h : X ⟶ S) (g : Y ⟶ S) [IsAffineHom i] [IsAffineHom π]
+private theorem isFlatOver_strictTransformSheaf_of_pushforward_iso {Z X Y S : AlgebraicGeometry.Scheme.{u}}
+    (i : Z ⟶ X) (π : Z ⟶ Y) (h : X ⟶ S) (g : Y ⟶ S) [AlgebraicGeometry.IsAffineHom i] [AlgebraicGeometry.IsAffineHom π]
     (hcomm : i ≫ h = π ≫ g) (I : S.IdealSheafData) (G : Z.Modules) [G.IsQuasicoherent]
-    {F : X.Modules} (e : (Scheme.Modules.pushforward i).obj G ≅ F)
+    {F : X.Modules} (e : (AlgebraicGeometry.Scheme.Modules.pushforward i).obj G ≅ F)
     (hM : IsFlatOver (pullback.snd g (blowUpToBase I)).toLRSHom.toShHom
       (Stacks.StrictTransform.sheaf g (blowUpToBase I) (exceptionalIdeal I)
-        ((Scheme.Modules.pushforward π).obj G))) :
+        ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj G))) :
     IsFlatOver (pullback.snd h (blowUpToBase I)).toLRSHom.toShHom
       (Stacks.StrictTransform.sheaf h (blowUpToBase I) (exceptionalIdeal I) F) := by
   refine isFlatOver_strictTransformSheaf_of_iso h I e
@@ -156,18 +158,18 @@ strict transform is unchanged by direct image along an affine morphism
 morphism `Z ⟶ Y` and to the closed immersion `Z ⟶ U`) and by an isomorphism of the module
 (`AlgebraicGeometry.isFlatOver_strictTransformSheaf_of_iso`, applied to the dévissage's
 identification of the direct image with the pullback of `F`). -/
-theorem nonempty_flatteningNeighborhood_of_elementaryDevissage {X S : Scheme.{u}}
+theorem nonempty_flatteningNeighborhood_of_elementaryDevissage {X S : AlgebraicGeometry.Scheme.{u}}
     [QuasiSeparatedSpace S] (f : X ⟶ S) (F : X.Modules) [F.IsQuasicoherent] (U : S.Opens)
     (x : X)
     (hx : f.asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
     (D : ElementaryDevissage f F x hx)
     (hflat : ∃ I : D.V.scheme.IdealSheafData,
       (FinitePresentation I.subschemeι ∧
         Disjoint (D.V.toBase ⁻¹ᵁ U : Set D.V.scheme) (I.support : Set D.V.scheme)) ∧
       IsFlatOver (pullback.snd D.h (blowUpToBase I)).toLRSHom.toShHom
         (Stacks.StrictTransform.sheaf D.h (blowUpToBase I) (exceptionalIdeal I)
-          ((Scheme.Modules.pushforward D.π).obj D.G))) :
+          ((AlgebraicGeometry.Scheme.Modules.pushforward D.π).obj D.G))) :
     Nonempty (FlatteningNeighborhood f F U x) := by
   have := D.quasicoherent_G
   have := D.finite_π
@@ -197,31 +199,31 @@ dévissage of the pullback of `F` to a given étale neighbourhood of `x` over a 
 neighbourhood of `f x`: the dévissage supplies the closed subscheme finite over the smooth
 scheme, and its identification of the pullback of `F` with the direct image transports flatness
 of the strict transform back. -/
-theorem nonempty_flatteningNeighborhood_of_oneStepDevissage {X S : Scheme.{u}}
+theorem nonempty_flatteningNeighborhood_of_oneStepDevissage {X S : AlgebraicGeometry.Scheme.{u}}
     [QuasiSeparatedSpace S] (f : X ⟶ S) (F : X.Modules) [F.IsQuasicoherent] (U : S.Opens)
     (x : X) (A : EtaleNeighborhood X x) (B : EtaleNeighborhood S (f x))
     (h : A.scheme ⟶ B.scheme) (hcomm : A.toBase ≫ f = h ≫ B.toBase)
-    (hft : LocallyOfFiniteType h)
-    (hQqc : ((Scheme.Modules.pullback A.toBase).obj F).IsQuasicoherent)
-    (hQft : ((Scheme.Modules.pullback A.toBase).obj F).IsFiniteType)
-    (D : letI : LocallyOfFiniteType h := hft
-      letI : ((Scheme.Modules.pullback A.toBase).obj F).IsQuasicoherent := hQqc
-      letI : ((Scheme.Modules.pullback A.toBase).obj F).IsFiniteType := hQft
-      OneStepDevissage h ((Scheme.Modules.pullback A.toBase).obj F) B.point)
+    (hft : AlgebraicGeometry.LocallyOfFiniteType h)
+    (hQqc : ((AlgebraicGeometry.Scheme.Modules.pullback A.toBase).obj F).IsQuasicoherent)
+    (hQft : ((AlgebraicGeometry.Scheme.Modules.pullback A.toBase).obj F).IsFiniteType)
+    (D : letI : AlgebraicGeometry.LocallyOfFiniteType h := hft
+      letI : ((AlgebraicGeometry.Scheme.Modules.pullback A.toBase).obj F).IsQuasicoherent := hQqc
+      letI : ((AlgebraicGeometry.Scheme.Modules.pullback A.toBase).obj F).IsFiniteType := hQft
+      OneStepDevissage h ((AlgebraicGeometry.Scheme.Modules.pullback A.toBase).obj F) B.point)
     (hflat : ∃ I : B.scheme.IdealSheafData,
       (FinitePresentation I.subschemeι ∧
         Disjoint (B.toBase ⁻¹ᵁ U : Set B.scheme) (I.support : Set B.scheme)) ∧
       IsFlatOver (pullback.snd D.g (blowUpToBase I)).toLRSHom.toShHom
         (Stacks.StrictTransform.sheaf D.g (blowUpToBase I) (exceptionalIdeal I)
-          ((Scheme.Modules.pushforward D.π).obj D.G))) :
+          ((AlgebraicGeometry.Scheme.Modules.pushforward D.π).obj D.G))) :
     Nonempty (FlatteningNeighborhood f F U x) := by
-  have : LocallyOfFiniteType h := hft
-  have : ((Scheme.Modules.pullback A.toBase).obj F).IsQuasicoherent := hQqc
-  have : ((Scheme.Modules.pullback A.toBase).obj F).IsFiniteType := hQft
+  have : AlgebraicGeometry.LocallyOfFiniteType h := hft
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback A.toBase).obj F).IsQuasicoherent := hQqc
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback A.toBase).obj F).IsFiniteType := hQft
   have : D.G.IsQuasicoherent := D.quasi_coherent_G
-  have : IsFinite D.π := D.finite
-  have : IsClosedImmersion D.i := D.closed_immersion
-  have : IsAffine B.scheme := D.affine_S
+  have : AlgebraicGeometry.IsFinite D.π := D.finite
+  have : AlgebraicGeometry.IsClosedImmersion D.i := D.closed_immersion
+  have : AlgebraicGeometry.IsAffine B.scheme := D.affine_S
   obtain ⟨I, hI, hM⟩ := hflat
   exact ⟨{
     base := B.scheme
@@ -243,3 +245,4 @@ theorem nonempty_flatteningNeighborhood_of_oneStepDevissage {X S : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -132,12 +132,12 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
 degree zero. -/
 abbrev derivedDual (L : DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf.{u, u, u} Rc))) :
     DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf.{u, u, u} Rc)) :=
-  RingedSite.derivedDual (ringedSite Rc) L
+  AlgebraicGeometry.RingedSite.derivedDual (ringedSite Rc) L
 
 /-- The derived dual is the derived internal Hom into the structure sheaf. -/
 theorem derivedDual_eq (L : DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf.{u, u, u} Rc))) :
     derivedDual Rc L =
-      ((derivedSheafHom Rc).obj (op L)).obj (RingedSite.derivedStructureSheaf (ringedSite Rc)) :=
+      ((derivedSheafHom Rc).obj (op L)).obj (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) :=
   rfl
 
 variable
@@ -155,7 +155,7 @@ def derivedTensorDualToSheafHom
     (L M : DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf.{u, u, u} Rc))) :
     ((derivedTensor Rc).obj M).obj (derivedDual Rc L) ⟶
       ((derivedSheafHom Rc).obj (op L)).obj M :=
-  RingedSite.derivedTensorDualToSheafHom (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.derivedTensorDualToSheafHom (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) L M
 
 /-- The canonical map of Stacks 08I1 is the derived composition morphism at intermediate object
@@ -165,12 +165,12 @@ theorem derivedTensorDualToSheafHom_eq_composition
     (L M : DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf.{u, u, u} Rc))) :
     derivedTensorDualToSheafHom Rc L M =
       ((derivedTensor Rc).map
-            (RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv).app
+            (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv).app
           (derivedDual Rc L) ≫
-        RingedSite.derivedSheafHomComposition (ringedSite Rc)
+        AlgebraicGeometry.RingedSite.derivedSheafHomComposition (ringedSite Rc)
           (canonicalDerivedTensorProduct (ringedSite Rc))
-          (RingedSite.derivedInternalHomOfBifunctor (ringedSite Rc)) L
-          (RingedSite.derivedStructureSheaf (ringedSite Rc)) M :=
+          (AlgebraicGeometry.RingedSite.derivedInternalHomOfBifunctor (ringedSite Rc)) L
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M :=
   rfl
 
 /-- **The canonical map of Stacks 08I1 is functorial in `M`.** This is the covariant naturality
@@ -183,7 +183,7 @@ theorem derivedTensorDualToSheafHom_naturality
     ((derivedTensor Rc).map m).app (derivedDual Rc L) ≫
         derivedTensorDualToSheafHom Rc L M' =
       derivedTensorDualToSheafHom Rc L M ≫ ((derivedSheafHom Rc).obj (op L)).map m :=
-  RingedSite.derivedTensorDualToSheafHom_naturality (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.derivedTensorDualToSheafHom_naturality (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) L m
 
 /-- Functoriality in `M` of the canonical map of Stacks 08I1, in the `derivedTensorMap` and
@@ -200,7 +200,7 @@ theorem derivedTensorDualToSheafHom_naturality_tensorMap
     exact (congrArg (((derivedTensor Rc).map m).app (derivedDual Rc L) ≫ ·)
       (((derivedTensor Rc).obj M').map_id (derivedDual Rc L))).trans (Category.comp_id _)
   have hhom : derivedSheafHomMap Rc (𝟙 L) m = ((derivedSheafHom Rc).obj (op L)).map m := by
-    change RingedSite.derivedSheafHomMap (ringedSite Rc) (derivedInternalHom Rc) (𝟙 L) m =
+    change AlgebraicGeometry.RingedSite.derivedSheafHomMap (ringedSite Rc) (derivedInternalHom Rc) (𝟙 L) m =
       ((derivedInternalHom Rc).hom.obj (op L)).map m
     exact (congrArg (· ≫ ((derivedInternalHom Rc).hom.obj (op L)).map m)
       (NatTrans.congr_app ((derivedInternalHom Rc).hom.map_id (op L)) M)).trans
@@ -219,7 +219,7 @@ def derivedTensorDualSectionsMap
       ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
         ((derivedModuleGlobalSections (ringedSite Rc)).obj
           (((derivedSheafHom Rc).obj (op L)).obj M)) : Type u) :=
-  RingedSite.derivedTensorDualSectionsMap (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.derivedTensorDualSectionsMap (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) L M
 
 /-- **Functoriality in `M` of the canonical map of Stacks 08I1 on degree-zero global
@@ -240,7 +240,7 @@ theorem derivedTensorDualSections_naturality
         (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
           ((derivedModuleGlobalSections (ringedSite Rc)).map
             (((derivedSheafHom Rc).obj (op L)).map m)) :=
-  RingedSite.derivedTensorDualSections_naturality (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.derivedTensorDualSections_naturality (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) L m
 
 /-- **Stacks 08I1: the induced map on degree-zero global cohomology.** The canonical map
@@ -256,7 +256,7 @@ def derivedTensorDualGlobalSectionsMap
     ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
         ((derivedModuleGlobalSections (ringedSite Rc)).obj
           (((derivedTensor Rc).obj M).obj (derivedDual Rc L))) : Type u) →+ (L ⟶ M) :=
-  RingedSite.derivedTensorDualGlobalSectionsMap (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.derivedTensorDualGlobalSectionsMap (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) L M
 
 /-- The induced map of Stacks 08I1 is the degree-zero global hypercohomology of the canonical

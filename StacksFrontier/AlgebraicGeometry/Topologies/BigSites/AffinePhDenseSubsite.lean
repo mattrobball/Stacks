@@ -41,7 +41,8 @@ Stacks 0DBK part 3.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -265,7 +266,7 @@ theorem BigAffinePH.inclusion_coverPreserving
       IsAffine.of_isIso (HasLimit.isoOfNatIso (diagramIsoCospan G)).hom
     exact IsAffine.of_isIso (preservesLimitIso (BigPHOver.toScheme B S hS) F).hom
   have : PreservesLimitsOfShape WalkingCospan u := by infer_instance
-  apply coverPreserving_of_generators u (BigAffinePH.precoverage B S hS) K
+  apply CategoryTheory.coverPreserving_of_generators u (BigAffinePH.precoverage B S hS) K
   intro X R hR
   obtain ⟨E, rfl, hE⟩ := hR
   rw [← Sieve.generate_map_eq_functorPushforward]
@@ -304,7 +305,8 @@ public instance BigAffinePH.inclusion_isDenseSubsite
     exact J.top_mem U'
   have : u.IsCocontinuous J K := BigAffinePH.inclusion_isCocontinuous B S hS
   have : u.IsCoverDense K := inclusion_isCoverDense B S hS
-  exact Functor.isDenseSubsite_of_isCocontinuous u J K
+  exact CategoryTheory.Functor.isDenseSubsite_of_isCocontinuous u J K
     (BigAffinePH.inclusion_coverPreserving B S hS) hfaithful hfull
 
 end AlgebraicGeometry
+end Stacks

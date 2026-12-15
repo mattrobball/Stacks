@@ -76,9 +76,10 @@ minimal prime.
 * [Stacks Project, Tag 0DQ3](https://stacks.math.columbia.edu/tag/0DQ3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -98,12 +99,12 @@ separably closed residue field. -/
 theorem encard_minimalPrimes_eq_numberOfGeometricBranchesOfLocalRing (R : Type u) [CommRing R]
     [IsLocalRing R] (L : Type u) [Field L] [Algebra (ResidueField R) L]
     [IsSepClosure (ResidueField R) L] (A : Type u) [CommRing A] [IsLocalRing A] [Algebra R A]
-    [IsHenselization R L A] :
+    [Stacks.IsLocalRing.IsHenselization R L A] :
     Set.encard (minimalPrimes A) = numberOfGeometricBranchesOfLocalRing R := by
   let D := (strictHenselizationData R).carrier
-  let : HenselianLocalRing A := IsHenselization.henselian (R := R) (L := L) (Rh := A)
+  let : HenselianLocalRing A := Stacks.IsLocalRing.IsHenselization.henselian (R := R) (L := L) (Rh := A)
   let : HenselianLocalRing D := (strictHenselizationDataIsHenselization R).henselian
-  obtain ⟨eA, heA⟩ := IsHenselization.exists_residueFieldEquiv (R := R) (L := L) (Rh := A)
+  obtain ⟨eA, heA⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := R) (L := L) (Rh := A)
   obtain ⟨eD, heD⟩ := (strictHenselizationDataIsHenselization R).exists_residueFieldEquiv
   let eL := IsSepClosure.equiv (ResidueField R) L (SeparableClosure (ResidueField R))
   let : Algebra R L := ((algebraMap (ResidueField R) L).comp (residue R)).toAlgebra
@@ -120,14 +121,15 @@ theorem encard_minimalPrimes_eq_numberOfGeometricBranchesOfLocalRing (R : Type u
           algebraMap (ResidueField R) L (residue R r)
         rw [← heD, RingEquiv.symm_apply_apply, AlgEquiv.commutes] }
   obtain ⟨e, -⟩ := HenselianLocalRing.existsUnique_algEquiv_of_ind_etale
-    (IsHenselization.ind_etale_of_universe_le (R := R) (L := L) (Rh := A))
-    (IsHenselization.ind_etale_of_universe_le
+    (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := R) (L := L) (Rh := A))
+    (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le
       (R := R) (L := SeparableClosure (ResidueField R)) (Rh := D))
     pA pD (eA.symm.surjective.comp residue_surjective)
     (eL.symm.surjective.comp (eD.symm.surjective.comp residue_surjective))
   exact encard_minimalPrimes_ringEquiv e.toRingEquiv
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The three counts attached to a point of a scheme -/
 
@@ -139,11 +141,11 @@ theorem GermOfScheme.isEtaleLocal_numberOfGeometricBranches_eq (n : ℕ∞) :
       numberOfGeometricBranches X.scheme X.point = n := by
   intro X Y f hf
   obtain ⟨g, -, hg⟩ := hf
-  have : Etale g.hom := hg
-  have h := (numberOfGeometricBranches_eq_of_smooth (Scheme.Opens.ι g.source)
+  have : AlgebraicGeometry.Etale g.hom := hg
+  have h := (numberOfGeometricBranches_eq_of_smooth (AlgebraicGeometry.Scheme.Opens.ι g.source)
       ⟨X.point, g.mem_source⟩).symm.trans
     (numberOfGeometricBranches_eq_of_smooth g.hom ⟨X.point, g.mem_source⟩)
-  rw [show Scheme.Opens.ι g.source ⟨X.point, g.mem_source⟩ = X.point from rfl, g.map_point] at h
+  rw [show AlgebraicGeometry.Scheme.Opens.ι g.source ⟨X.point, g.mem_source⟩ = X.point from rfl, g.map_point] at h
   change (numberOfGeometricBranches Y.scheme Y.point = n) ↔
     (numberOfGeometricBranches X.scheme X.point = n)
   rw [h]
@@ -152,7 +154,7 @@ theorem GermOfScheme.isEtaleLocal_numberOfGeometricBranches_eq (n : ℕ∞) :
 branches there: the scheme itself, with the identity structure morphism, is an elementary étale
 neighbourhood of the point, and the number of branches is the supremum of the component counts
 of all of them. -/
-theorem encard_irreducibleComponentsThrough_le_numberOfBranches (X : Scheme.{u}) (x : X) :
+theorem encard_irreducibleComponentsThrough_le_numberOfBranches (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     Set.encard {Z ∈ irreducibleComponents X | x ∈ Z} ≤ numberOfBranches X x := by
   rw [numberOfBranches_eq_iSup_encard_irreducibleComponentsThrough]
   exact le_iSup_of_le (EtaleNeighborhood.self X x)
@@ -162,7 +164,7 @@ theorem encard_irreducibleComponentsThrough_le_numberOfBranches (X : Scheme.{u})
 there: both are suprema of the number of irreducible components through the distinguished point
 of an étale neighbourhood, and the branch count restricts that supremum to the elementary
 neighbourhoods. -/
-theorem numberOfBranches_le_numberOfGeometricBranches (X : Scheme.{u}) (x : X) :
+theorem numberOfBranches_le_numberOfGeometricBranches (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     numberOfBranches X x ≤ numberOfGeometricBranches X x := by
   rw [numberOfBranches_eq_iSup_encard_irreducibleComponentsThrough,
     numberOfGeometricBranches_eq_iSup_encard]
@@ -172,13 +174,13 @@ theorem numberOfBranches_le_numberOfGeometricBranches (X : Scheme.{u}) (x : X) :
 its local ring there: on an affine open around the point this is the correspondence of Tag 00ET
 between the irreducible components through a prime and the minimal primes of the
 localization. -/
-theorem encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk (X : Scheme.{u}) (x : X) :
+theorem encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     Set.encard {Z ∈ irreducibleComponents X | x ∈ Z} =
       Set.encard (minimalPrimes (X.presheaf.stalk x)) := by
   classical
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-  have : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
   let p : PrimeSpectrum Γ(X, U) := hU.primeIdealOf ⟨x, hxU⟩
   have hp : hU.fromSpec p = x := hU.fromSpec_primeIdealOf ⟨x, hxU⟩
   let : p.asIdeal.IsPrime := p.isPrime
@@ -195,7 +197,7 @@ namespace Space
 
 /-! ### The five conditions -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 0DQ3, condition (1).** The local ring of an étale scheme chart of `F` at a point
@@ -274,7 +276,7 @@ private theorem exists_chartPoint_encard_irreducibleComponentsThrough_eq
     (x : points B S hS F) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F)
     (ha : IsEtale B S hS a) (p : FieldValuedPoint B S hS (yoneda.obj U))
     (hp : pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x)
-    (N : _root_.AlgebraicGeometry.EtaleNeighborhood
+    (N : AlgebraicGeometry.EtaleNeighborhood
       ((BigFppfOver.toScheme B S hS).obj U) (schemePoint B S hS U p)) :
     ∃ (V : BigFppfOver B S hS) (b : yoneda.obj V ⟶ F)
       (v : (BigFppfOver.toScheme B S hS).obj V),
@@ -356,18 +358,18 @@ private theorem exists_chartPoint_encard_eq_of_numberOfBranches_eq (x : points B
   classical
   obtain ⟨p, rfl, hp⟩ := hu
   let X := (BigFppfOver.toScheme B S hS).obj U
-  let I := {N : _root_.AlgebraicGeometry.EtaleNeighborhood X (schemePoint B S hS U p) //
+  let I := {N : AlgebraicGeometry.EtaleNeighborhood X (schemePoint B S hS U p) //
     N.IsElementary}
   let c : I → ℕ∞ := fun N ↦
     Set.encard {Z ∈ irreducibleComponents N.val.scheme | N.val.point ∈ Z}
   have : Nonempty I :=
-    ⟨⟨_root_.AlgebraicGeometry.EtaleNeighborhood.self X (schemePoint B S hS U p),
-      _root_.AlgebraicGeometry.EtaleNeighborhood.isElementary_self X
+    ⟨⟨AlgebraicGeometry.EtaleNeighborhood.self X (schemePoint B S hS U p),
+      EtaleNeighborhood.isElementary_self X
         (schemePoint B S hS U p)⟩⟩
   have hsup : (⨆ N : I, c N) = (n : ℕ∞) := by
     rw [← hn, numberOfBranches_eq_iSup_encard_irreducibleComponentsThrough]
     exact (iSup_subtype'
-      (p := fun N : _root_.AlgebraicGeometry.EtaleNeighborhood X (schemePoint B S hS U p) ↦
+      (p := fun N : AlgebraicGeometry.EtaleNeighborhood X (schemePoint B S hS U p) ↦
         N.IsElementary)
       (f := fun N _ ↦ Set.encard {Z ∈ irreducibleComponents N.scheme | N.point ∈ Z})).symm
   obtain ⟨N, hN⟩ := ENat.exists_eq_iSup_of_lt_top (hsup.trans_lt (ENat.natCast_lt_top n))
@@ -428,9 +430,9 @@ theorem branchCount_iff_geometricBranchCount (hF : IsAlgebraicSpace B S hS F)
       have ha' : IsEtale B S hS a := (isEtale_iff_presheaf_of_yoneda B S hS a).mpr ha
       have hs := hgeo U a (schemePoint B S hS U p) ha' ⟨p, rfl, hp⟩
       rw [numberOfGeometricBranches_eq_iSup_encard] at hs
-      have : Nonempty (_root_.AlgebraicGeometry.EtaleNeighborhood
+      have : Nonempty (AlgebraicGeometry.EtaleNeighborhood
           ((BigFppfOver.toScheme B S hS).obj U) (schemePoint B S hS U p)) :=
-        ⟨_root_.AlgebraicGeometry.EtaleNeighborhood.self _ _⟩
+        ⟨AlgebraicGeometry.EtaleNeighborhood.self _ _⟩
       obtain ⟨N, hN⟩ := ENat.exists_eq_iSup_of_lt_top (hs.trans_lt (ENat.natCast_lt_top n))
       obtain ⟨V, b, v, hb, hv, heq⟩ :=
         exists_chartPoint_encard_irreducibleComponentsThrough_eq B S hS x U a ha' p hp N
@@ -465,7 +467,7 @@ geometric point. -/
 private theorem exists_geometricPoint_numberOfGeometricBranches_eq (x : points B S hS F)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
     (p : FieldValuedPoint B S hS (yoneda.obj U))
     (hp : pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x) :
     ∃ (g : GeometricPoint B S hS F) (_ : GeometricPoint.LiesOver g x)
@@ -476,9 +478,9 @@ private theorem exists_geometricPoint_numberOfGeometricBranches_eq (x : points B
           ((chartGeometricPoint V).hom
             (closedPoint (chartGeometricPoint V).residueField)) := by
   let K := AlgebraicClosure p.carrier
-  let e : Spec (.of K) ⟶ Spec (.of p.carrier) :=
-    Spec.map (CommRingCat.ofHom (algebraMap p.carrier K))
-  have hK : B.Contains (Spec (.of K)) :=
+  let e : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of p.carrier) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap p.carrier K))
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of K)) :=
     contains_specAlgebraicClosure B p.carrier p.contained
   let e' : B.obj hK ⟶ p.siteObject.left := B.inclusion.preimage e
   let q : FieldValuedPoint B S hS (yoneda.obj U) :=
@@ -544,3 +546,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

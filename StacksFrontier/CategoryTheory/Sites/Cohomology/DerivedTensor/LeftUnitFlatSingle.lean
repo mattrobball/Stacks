@@ -151,7 +151,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace Stacks.DerivedTensor.RingedSite
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [hTensorAdditive : (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} X.O).Additive]
@@ -485,14 +485,14 @@ its image under `𝒪[0] ⊗^L_𝒪 -` is an epimorphism and can be cancelled. -
 lemma leftUnitTrans_app_eq_flatSingle (A : DerivedModules X.O) :
     (leftUnitTrans X T).app A = (flatSingleLeftUnitTrans X T).app A := by
   have h₁ := (leftUnitTrans X T).naturality
-    (_root_.AlgebraicGeometry.RingedSite.kFlatModelIso X A).hom
+    (AlgebraicGeometry.RingedSite.kFlatModelIso X A).hom
   have h₂ := (flatSingleLeftUnitTrans X T).naturality
-    (_root_.AlgebraicGeometry.RingedSite.kFlatModelIso X A).hom
+    (AlgebraicGeometry.RingedSite.kFlatModelIso X A).hom
   refine (cancel_epi (((T.tensor.obj (unitObject X)).mapIso
-    (_root_.AlgebraicGeometry.RingedSite.kFlatModelIso X A)).hom)).1 ?_
+    (AlgebraicGeometry.RingedSite.kFlatModelIso X A)).hom)).1 ?_
   rw [Functor.mapIso_hom, h₁, h₂,
     leftUnitTrans_app_eq_flatSingle_Q X T _
-      (_root_.AlgebraicGeometry.RingedSite.isKFlat_kFlatModel X A)]
+      (AlgebraicGeometry.RingedSite.isKFlat_kFlatModel X A)]
 
 end Agree
 

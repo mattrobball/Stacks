@@ -31,9 +31,10 @@ The identification `ζ` is spelled as the fourth factor of the source identifica
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -42,10 +43,11 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section PsiPoint
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
   (f : X ⟶ Y) (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS Y))
   (L : SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
@@ -61,10 +63,10 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : Algeb
 /-- `AlgebraicGeometry.Space.compIso_hom_app_comp_map_pointPsi_app` with the transport along
 `x ≫ f = f ∘ x` written as an `eqToHom`. -/
 theorem compIso_hom_app_comp_eqToHom_comp_map_pointPsi_app
-    (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
-    (hN : ((etalePointAlgebra ((gradedPull (X := smallEtaleRingedTopos B S hS X)
+    (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra ((gradedPull (X := smallEtaleRingedTopos B S hS X)
       (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f)).obj A)
-        T x).piece n).IsQuasicoherentOnSite) :
+        T x).piece n))) :
     (modulePullbackCompIso B S hS (pointHom x) f).hom.app (A.piece n) ≫
         eqToHom (congrArg (fun k => (modulePullback B S hS k).obj (A.piece n))
           (rfl : pointHom x ≫ f = pointHom (x ≫ f.hom))) ≫
@@ -83,6 +85,7 @@ end PsiPoint
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable {s : RelativeProjSituation.{u, m}}
   {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} {f : X ⟶ s.shrink.space}
@@ -107,11 +110,11 @@ variable {s : RelativeProjSituation.{u, m}}
 /-- The degree-`d` piece of the restriction of `f^*𝒜` to the scheme point of `X` underlying `w`
 is quasi-coherent: it is isomorphic to the restriction of `𝒜_d` along `f ∘ x`. -/
 theorem isQuasicoherentOnSite_etalePointAlgebra_gradedPull_piece_locusPoint :
-    ((etalePointAlgebra ((gradedPull
+    (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra ((gradedPull
       (X := smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X)
       (Y := smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase s.shrink.space)
       (smallEtaleRingedToposHom s.shrink.site s.shrink.base s.shrink.containsBase f)).obj
-        s.shrink.algebra) W (locusPoint w)).piece (d : ℤ)).IsQuasicoherentOnSite :=
+        s.shrink.algebra) W (locusPoint w)).piece (d : ℤ))) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     (@asIso _ _ _ _ ((pullbackEtalePointHom f s.shrink.algebra (Iso.refl _) W (locusPoint w)).app
       (d : ℤ))
@@ -137,3 +140,4 @@ theorem compIso_hom_app_comp_map_pointPsi_app_locusPoint :
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

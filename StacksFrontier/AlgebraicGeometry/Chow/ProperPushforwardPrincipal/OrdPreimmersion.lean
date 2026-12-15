@@ -42,29 +42,29 @@ namespace Stacks.Chow
 
 section Compatibility
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsIntegral X] [IsIntegral Z] [IsDominant i]
+variable {X Z : Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Z] [IsDominant i]
 
 /-- For a dominant morphism `i : Z ⟶ X` of integral schemes, a point `z` of `Z` and a germ `a` at
 `i z`, the function-field map carries the image of `a` in `R(X)` to the image in `R(Z)` of the germ
 `i^* a` at `z`. -/
 theorem dominantFunctionFieldMap_algebraMap (z : Z) (a : X.presheaf.stalk (i.base z)) :
-    dominantFunctionFieldMap i (algebraMap (X.presheaf.stalk (i.base z)) X.functionField a) =
+    AlgebraicGeometry.dominantFunctionFieldMap i (algebraMap (X.presheaf.stalk (i.base z)) X.functionField a) =
       algebraMap (Z.presheaf.stalk z) Z.functionField ((i.stalkMap z).hom a) := by
   have hη : i.base (genericPoint Z) = genericPoint X :=
-    ((tfae_isDominant_of_isIntegral i).out 1 2).mp (inferInstance : IsDominant i)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral i).out 1 2).mp (inferInstance : IsDominant i)
   have htransport := stalkMap_cast_target i (genericPoint Z) hη
   have hgen := (genericPoint_spec Z).specializes (Set.mem_univ z)
   have hgenX : genericPoint X ⤳ i.base z := by
     rw [← hη]
     exact hgen.map i.continuous
   have hfieldMap (b : X.presheaf.stalk (genericPoint X)) :
-      dominantFunctionFieldMap i b =
+      AlgebraicGeometry.dominantFunctionFieldMap i b =
         (i.stalkMap (genericPoint Z)).hom
           ((eqToHom (congrArg X.presheaf.stalk hη.symm)).hom b) := by
     change (hη ▸ i.stalkMap (genericPoint Z)).hom b = _
     rw [htransport, eqToHom_stalkCongr X.presheaf hη.symm, stalkCongr_inv_hom X.presheaf hη]
     rfl
-  change dominantFunctionFieldMap i ((X.presheaf.stalkSpecializes hgenX).hom a) =
+  change AlgebraicGeometry.dominantFunctionFieldMap i ((X.presheaf.stalkSpecializes hgenX).hom a) =
     (Z.presheaf.stalkSpecializes hgen).hom ((i.stalkMap z).hom a)
   have hmap := i.base.hom.map_specializes hgen
   have hstalkHom :
@@ -86,25 +86,25 @@ end Compatibility
 
 section Preimmersion
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsIntegral X] [IsIntegral Z] [IsDominant i]
+variable {X Z : Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Z] [IsDominant i]
   [IsPreimmersion i]
 
 /-- A dominant preimmersion of integral schemes has isomorphisms as stalk maps. -/
 instance isIso_stalkMap_of_isDominant_of_isPreimmersion (z : Z) : IsIso (i.stalkMap z) := by
   refine (ConcreteCategory.isIso_iff_bijective (i.stalkMap z)).2
     ⟨fun a b hab ↦ IsFractionRing.injective (X.presheaf.stalk (i.base z)) X.functionField
-      ((dominantFunctionFieldMap i).injective ?_), i.stalkMap_surjective z⟩
+      ((AlgebraicGeometry.dominantFunctionFieldMap i).injective ?_), i.stalkMap_surjective z⟩
   rw [dominantFunctionFieldMap_algebraMap i z a, dominantFunctionFieldMap_algebraMap i z b, hab]
 
 /-- A dominant preimmersion of integral schemes induces an isomorphism of function fields. -/
 def functionFieldEquivOfIsDominantOfIsPreimmersion : X.functionField ≃+* Z.functionField := by
   have hη : i.base (genericPoint Z) = genericPoint X :=
-    ((tfae_isDominant_of_isIntegral i).out 1 2).mp (inferInstance : IsDominant i)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral i).out 1 2).mp (inferInstance : IsDominant i)
   have htransport := stalkMap_cast_target i (genericPoint Z) hη
-  refine RingEquiv.ofBijective (dominantFunctionFieldMap i) ⟨RingHom.injective _, fun b ↦ ?_⟩
+  refine RingEquiv.ofBijective (AlgebraicGeometry.dominantFunctionFieldMap i) ⟨RingHom.injective _, fun b ↦ ?_⟩
   obtain ⟨a, ha⟩ := i.stalkMap_surjective (genericPoint Z) b
   refine ⟨(eqToHom (congrArg X.presheaf.stalk hη)).hom a, ?_⟩
-  calc dominantFunctionFieldMap i ((eqToHom (congrArg X.presheaf.stalk hη)).hom a)
+  calc AlgebraicGeometry.dominantFunctionFieldMap i ((eqToHom (congrArg X.presheaf.stalk hη)).hom a)
       = (i.stalkMap (genericPoint Z)).hom a := by
         change (hη ▸ i.stalkMap (genericPoint Z)).hom
           ((eqToHom (congrArg X.presheaf.stalk hη)).hom a) = _
@@ -120,7 +120,7 @@ def functionFieldEquivOfIsDominantOfIsPreimmersion : X.functionField ≃+* Z.fun
 map `dominantFunctionFieldMap i`. -/
 @[simp]
 theorem functionFieldEquivOfIsDominantOfIsPreimmersion_apply (f : X.functionField) :
-    functionFieldEquivOfIsDominantOfIsPreimmersion i f = dominantFunctionFieldMap i f :=
+    functionFieldEquivOfIsDominantOfIsPreimmersion i f = AlgebraicGeometry.dominantFunctionFieldMap i f :=
   rfl
 
 /-- A dominant preimmersion of integral schemes preserves codimension. -/
@@ -134,7 +134,7 @@ theorem coheight_eq_of_isDominant_of_isPreimmersion (z : Z) :
 locally Noetherian integral schemes. -/
 theorem ord_dominantFunctionFieldMap_of_isPreimmersion [IsLocallyNoetherian X]
     [IsLocallyNoetherian Z] (f : X.functionField) (z : Z) :
-    Z.ord (dominantFunctionFieldMap i f) z = X.ord f (i.base z) := by
+    Z.ord (AlgebraicGeometry.dominantFunctionFieldMap i f) z = X.ord f (i.base z) := by
   set E := functionFieldEquivOfIsDominantOfIsPreimmersion i with hE
   change Z.ord (E f) z = X.ord f (i.base z)
   set e : X.presheaf.stalk (i.base z) ≃+* Z.presheaf.stalk z :=

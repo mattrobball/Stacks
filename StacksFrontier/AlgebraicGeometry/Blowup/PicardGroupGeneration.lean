@@ -58,13 +58,15 @@ part (1) of [Stacks, Tag 0AGQ]: `E` is the projective line over `κ`.
 * [Stacks Project, Tag 02OS](https://stacks.math.columbia.edu/tag/02OS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The two presentations of the blowup of a local ring in its maximal ideal -/
 
@@ -80,22 +82,22 @@ private theorem ideal_map_eq_comap_symm {R S : Type*} [CommRing R] [CommRing S]
 /-- The image of an ideal of `A` along the inverse of `AlgebraicGeometry.Scheme.ΓSpecIso` is its
 inverse image along `AlgebraicGeometry.Scheme.ΓSpecIso`. -/
 theorem ideal_map_ΓSpecIso_inv_eq_comap_hom (A : Type u) [CommRing A] (I : Ideal A) :
-    Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom I =
-      Ideal.comap (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom I := by
-  set g : A ≃+* ↥Γ(Spec (CommRingCat.of A), ⊤) :=
-    (Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv with hg
-  have h1 : (g : A →+* ↥Γ(Spec (CommRingCat.of A), ⊤)) =
-      (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom := by ext a; rfl
-  have h2 : (g.symm : ↥Γ(Spec (CommRingCat.of A), ⊤) →+* A) =
-      (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom := by ext a; rfl
+    Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom I =
+      Ideal.comap (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom I := by
+  set g : A ≃+* ↥Γ(AlgebraicGeometry.Spec (CommRingCat.of A), ⊤) :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv with hg
+  have h1 : (g : A →+* ↥Γ(AlgebraicGeometry.Spec (CommRingCat.of A), ⊤)) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom := by ext a; rfl
+  have h2 : (g.symm : ↥Γ(AlgebraicGeometry.Spec (CommRingCat.of A), ⊤) →+* A) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom := by ext a; rfl
   rw [← h1, ← h2]
   exact ideal_map_eq_comap_symm g I
 
 /-- The complement of the support of an inverse-image ideal sheaf is the inverse image of the
 complement of the support. -/
-theorem compl_support_comap {X Y : Scheme.{u}} (J : Y.IdealSheafData) (f : X ⟶ Y) :
+theorem compl_support_comap {X Y : AlgebraicGeometry.Scheme.{u}} (J : Y.IdealSheafData) (f : X ⟶ Y) :
     Closeds.compl (J.comap f).support = f ⁻¹ᵁ Closeds.compl J.support := by
-  rw [Scheme.IdealSheafData.support_comap]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
   rfl
 
 /-- **The two presentations of the blowup of a local ring in its maximal ideal are identified,
@@ -104,29 +106,29 @@ and their exceptional ideal sheaves correspond.** The identification over `Spec 
 because both are inverse images of the centre along the structure morphism to `Spec A`. -/
 theorem exists_iso_blowUpSpec_comap_exceptionalIdeal (A : Type u) [CommRing A] [IsLocalRing A] :
     ∃ ψ : Stacks.Blowup.blowUpSpec (maximalIdeal A) ≅
-        blowUp (Scheme.IdealSheafData.ofIdealTop
-          (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))),
-      (exceptionalIdeal (Scheme.IdealSheafData.ofIdealTop
-            (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
+        blowUp (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+          (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))),
+      (exceptionalIdeal (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+            (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
               (maximalIdeal A)))).comap ψ.hom =
         Stacks.Blowup.exceptionalIdealData (maximalIdeal A) := by
   obtain ⟨φ⟩ := Stacks.Blowup.nonempty_over_iso_blowUpToBase A (maximalIdeal A)
-  have hw : φ.hom.left ≫ blowUpToBase (Scheme.IdealSheafData.ofIdealTop
-        (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))) =
+  have hw : φ.hom.left ≫ blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))) =
       Stacks.Blowup.toSpec (maximalIdeal A) := Over.w φ.hom
   refine ⟨(Over.forget _).mapIso φ, ?_⟩
   change (exceptionalIdeal _).comap φ.hom.left = _
-  rw [show exceptionalIdeal (Scheme.IdealSheafData.ofIdealTop (Ideal.map
-        (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))) =
-      (Scheme.IdealSheafData.ofIdealTop (Ideal.map
-        (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))).comap
+  rw [show exceptionalIdeal (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.map
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))) =
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.map
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))).comap
           (blowUpToBase _) from rfl,
-    ← Scheme.IdealSheafData.comap_comp, hw]
-  change (Scheme.IdealSheafData.ofIdealTop (Ideal.map
-      (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))).comap
+    ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, hw]
+  change (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.map
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))).comap
         (Stacks.Blowup.toSpec (maximalIdeal A)) =
-    (Scheme.IdealSheafData.ofIdealTop (Ideal.comap
-      (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom (maximalIdeal A))).comap
+    (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.comap
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom (maximalIdeal A))).comap
         (Stacks.Blowup.toSpec (maximalIdeal A))
   rw [ideal_map_ΓSpecIso_inv_eq_comap_hom]
 
@@ -152,23 +154,23 @@ theorem surjective_zsmul_picardClass_exceptionalIdealData (A : Type u) [CommRing
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) :
     Function.Surjective fun n : ℤ => n • Stacks.Divisors.picardClass
       (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)) := by
-  let B := Scheme.IdealSheafData.ofIdealTop
-    (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))
+  let B := AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+    (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))
   obtain ⟨ψ, hψ⟩ := exists_iso_blowUpSpec_comap_exceptionalIdeal A
   have : IsDomain A := IsRegularLocalRing.isDomain A
-  have : IsNoetherian (blowUp B) := Stacks.ResolutionOfSurfaces.isNoetherian_blowUp _
+  have : AlgebraicGeometry.IsNoetherian (blowUp B) := Stacks.ResolutionOfSurfaces.isNoetherian_blowUp _
   have : IsNormal (blowUp B) := isNormal_blowUp_maximalIdeal_of_isRegularLocalRing A hdim
-  have : IsReduced (blowUp B) := isReduced_of_isNormal _
+  have : AlgebraicGeometry.IsReduced (blowUp B) := isReduced_of_isNormal _
   have : IrreducibleSpace (blowUp B) := irreducibleSpace_blowUp_maximalIdeal A hdim
-  have : IsIntegral (blowUp B) :=
-    (isIntegral_iff_irreducibleSpace_and_isReduced _).2 ⟨inferInstance, inferInstance⟩
-  have : IsIntegral (Stacks.Blowup.blowUpSpec (maximalIdeal A)) := IsIntegral.of_isIso ψ.inv
-  have : IsLocallyNoetherian (Stacks.Blowup.blowUpSpec (maximalIdeal A)) :=
-    isLocallyNoetherian_of_isOpenImmersion ψ.hom
+  have : AlgebraicGeometry.IsIntegral (blowUp B) :=
+    (AlgebraicGeometry.isIntegral_iff_irreducibleSpace_and_isReduced _).2 ⟨inferInstance, inferInstance⟩
+  have : AlgebraicGeometry.IsIntegral (Stacks.Blowup.blowUpSpec (maximalIdeal A)) := AlgebraicGeometry.IsIntegral.of_isIso ψ.inv
+  have : AlgebraicGeometry.IsLocallyNoetherian (Stacks.Blowup.blowUpSpec (maximalIdeal A)) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion ψ.hom
   have : IsNormal (Stacks.Blowup.blowUpSpec (maximalIdeal A)) :=
     isNormal_of_isOpenImmersion ψ.hom
   obtain ⟨e, -⟩ := Stacks.Blowup.exists_isExceptionalCurveOfFirstKind_exceptionalIdealData A hdim
-  have : IsIntegral (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)).subscheme :=
+  have : AlgebraicGeometry.IsIntegral (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)).subscheme :=
     isIntegral_subscheme_of_iso_projectiveLineProj _ (ResidueField A) e
   refine surjective_zsmul_picardClass_of_subsingleton_picardGroup_compl _ ?_
   rw [show Closeds.compl (Stacks.Blowup.exceptionalIdealData (maximalIdeal A)).support =
@@ -238,3 +240,4 @@ theorem picardGroupEquivInt_blowUpSpec_maximalIdeal_one (A : Type u) [CommRing A
 end AlgebraicGeometry
 
 end
+end Stacks

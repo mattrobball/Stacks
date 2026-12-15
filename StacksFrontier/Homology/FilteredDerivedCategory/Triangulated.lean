@@ -50,13 +50,15 @@ of triangulated categories, compatible with `gr^p` and `forget F`.
 
 @[expose] public section
 
+namespace Stacks
 universe w v u
 
-open CategoryTheory Limits Pretriangulated Opposite HomologicalComplex
+open _root_.CategoryTheory Limits Pretriangulated Opposite _root_.HomologicalComplex
 
 noncomputable section
 
 namespace CochainComplex.FilteredDerivedCategory
+open scoped _root_.CochainComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -108,7 +110,7 @@ instance : IsTriangulated (FilteredDerivedCategory 𝒜) :=
 
 /-- Every object of `DF⁺(𝒜)` is the image under `Qh` of an object of `K⁺(Fil^f(𝒜))`. -/
 lemma exists_Qh_obj_iso_of_plus {Y : FilteredDerivedCategory 𝒜} (hY : plus 𝒜 Y) :
-    ∃ X : HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ), HomotopyCategory.plus _ X ∧
+    ∃ X : HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ), HomotopyCategory.plus _ X ∧
       Nonempty (Qh.obj X ≅ Y) := by
   obtain ⟨X, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage (F := Qplus (𝒜 := 𝒜)) ⟨Y, hY⟩
   exact ⟨X.obj, X.property, ⟨(plus 𝒜).ι.mapIso e⟩⟩
@@ -121,7 +123,7 @@ instance : (plus 𝒜).IsClosedUnderIsomorphisms := by
 instance : (plus 𝒜).ContainsZero where
   exists_zero := by
     obtain ⟨Z, hZ, hZ'⟩ :=
-      (HomotopyCategory.plus (FiniteFilteredObject 𝒜)).exists_prop_of_containsZero
+      (HomotopyCategory.plus (CategoryTheory.FiniteFilteredObject 𝒜)).exists_prop_of_containsZero
     exact ⟨_, Qh.map_isZero hZ, plus_Qh_obj_of_plus hZ'⟩
 
 /-- `DF⁺(𝒜)` is stable under the shifts. -/
@@ -167,7 +169,7 @@ instance : (plus 𝒜).IsTriangulated where
 
 /-- Every object of `DF⁻(𝒜)` is the image under `Qh` of an object of `K⁻(Fil^f(𝒜))`. -/
 lemma exists_Qh_obj_iso_of_minus {Y : FilteredDerivedCategory 𝒜} (hY : minus 𝒜 Y) :
-    ∃ X : HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ), Kminus X ∧
+    ∃ X : HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ), Kminus X ∧
       Nonempty (Qh.obj X ≅ Y) := by
   obtain ⟨X, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage (F := Qminus (𝒜 := 𝒜)) ⟨Y, hY⟩
   exact ⟨X.obj, X.property, ⟨(minus 𝒜).ι.mapIso e⟩⟩
@@ -227,13 +229,13 @@ instance : (minus 𝒜).IsTriangulated where
 /-- The cohomology `H^i(gr^p(-))` descends to `DF(𝒜)`: isomorphic objects of `DF(𝒜)` have
 isomorphic `H^i(gr^p(-))`. -/
 private noncomputable def homologyGrPIso (p i : ℤ)
-    {X X' : HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ)} (e : Qh.obj X ≅ Qh.obj X') :
-    (((FiniteFilteredObject.grP p).mapHomotopyCategory _ ⋙
+    {X X' : HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ)} (e : Qh.obj X ≅ Qh.obj X') :
+    (((CategoryTheory.FiniteFilteredObject.grP p).mapHomotopyCategory _ ⋙
         HomotopyCategory.homologyFunctor 𝒜 _ i).obj X) ≅
-      (((FiniteFilteredObject.grP p).mapHomotopyCategory _ ⋙
+      (((CategoryTheory.FiniteFilteredObject.grP p).mapHomotopyCategory _ ⋙
         HomotopyCategory.homologyFunctor 𝒜 _ i).obj X') :=
   have hH : (HomotopyCategory.filteredQuasiIso 𝒜).IsInvertedBy
-      ((FiniteFilteredObject.grP p).mapHomotopyCategory _ ⋙
+      ((CategoryTheory.FiniteFilteredObject.grP p).mapHomotopyCategory _ ⋙
         HomotopyCategory.homologyFunctor 𝒜 _ i) := fun _ _ _ hf ↦ hf p i
   ((Localization.fac _ hH Qh).app X).symm ≪≫ (Localization.lift _ hH Qh).mapIso e ≪≫
     (Localization.fac _ hH Qh).app X'
@@ -247,25 +249,25 @@ lemma bounded_eq_plus_inf_minus : bounded 𝒜 = plus 𝒜 ⊓ minus 𝒜 := by
   obtain ⟨K', ⟨a, _⟩, rfl⟩ := (ObjectProperty.strictMap_iff _ _ _).1 hX'
   obtain ⟨K, ⟨b, _⟩, rfl⟩ := (ObjectProperty.strictMap_iff _ _ _).1 hX
   have hGE : ∀ p,
-      CochainComplex.IsGE (((FiniteFilteredObject.grP p).mapHomologicalComplex _).obj K) a :=
+      CochainComplex.IsGE (((CategoryTheory.FiniteFilteredObject.grP p).mapHomologicalComplex _).obj K) a :=
     fun p ↦ by
-      rw [isGE_iff]
+      rw [_root_.CochainComplex.isGE_iff]
       intro i hi
       have := isStrictlyGE_grP K' a p
       rw [HomologicalComplex.exactAt_iff_isZero_homology]
       exact IsZero.of_iso ((HomologicalComplex.exactAt_iff_isZero_homology _ _).1
           (CochainComplex.exactAt_of_isGE
-            (((FiniteFilteredObject.grP p).mapHomologicalComplex _).obj K') a i hi))
+            (((CategoryTheory.FiniteFilteredObject.grP p).mapHomologicalComplex _).obj K') a i hi))
         (((HomotopyCategory.homologyFunctorFactors 𝒜 _ i).app _).symm ≪≫
           homologyGrPIso p i (e ≪≫ e'.symm) ≪≫
             (HomotopyCategory.homologyFunctorFactors 𝒜 _ i).app _)
   exact ⟨toFilf.obj K,
     ⟨⟨a, fun p ↦ by
         have := hGE p
-        exact isGE_of_iso ((grIso p).app K).symm a⟩,
+        exact _root_.CochainComplex.isGE_of_iso ((grIso p).app K).symm a⟩,
       ⟨b, fun p ↦ by
         have := isStrictlyLE_grP K b p
-        exact isLE_of_iso ((grIso p).app K).symm b⟩⟩,
+        exact _root_.CochainComplex.isLE_of_iso ((grIso p).app K).symm b⟩⟩,
     ⟨(quotientCompQhIso.app K).symm ≪≫ e⟩⟩
 
 /-- `DFᵇ(𝒜)` is a triangulated subcategory. -/
@@ -292,40 +294,40 @@ theorem isTriangulated_isLocalization_Qplus_Qminus_Qbounded :
 
 /-- An additive functor `Fil^f(𝒜) ⥤ 𝒜` carries a strictly `≥ a` complex to a strictly `≥ a`
 complex. -/
-private theorem isStrictlyGE_map_of_additive (G : FiniteFilteredObject 𝒜 ⥤ 𝒜) [G.Additive]
-    (K : CochainComplex (FiniteFilteredObject 𝒜) ℤ) (a : ℤ) [K.IsStrictlyGE a] :
+private theorem isStrictlyGE_map_of_additive (G : CategoryTheory.FiniteFilteredObject 𝒜 ⥤ 𝒜) [G.Additive]
+    (K : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ) (a : ℤ) [K.IsStrictlyGE a] :
     CochainComplex.IsStrictlyGE ((G.mapHomologicalComplex _).obj K) a := by
-  rw [isStrictlyGE_iff]
+  rw [_root_.CochainComplex.isStrictlyGE_iff]
   intro i hi
   exact G.map_isZero (K.isZero_of_isStrictlyGE a i hi)
 
 /-- The graded pieces of the filtered complex attached to a complex of filtered injective objects
 are injective. -/
-private theorem injective_gr_toFilf_X {J : CochainComplex (FiniteFilteredObject 𝒜) ℤ}
-    (hJ : ∀ n p, Injective ((FiniteFilteredObject.grP p).obj (J.X n))) (p n : ℤ) :
-    Injective (((FilteredObject.gr p).obj (toFilf.obj J).obj).X n) :=
+private theorem injective_gr_toFilf_X {J : CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ}
+    (hJ : ∀ n p, Injective ((CategoryTheory.FiniteFilteredObject.grP p).obj (J.X n))) (p n : ℤ) :
+    Injective (((CategoryTheory.FilteredObject.gr p).obj (toFilf.obj J).obj).X n) :=
   Injective.of_iso (HomologicalComplex.Hom.isoApp ((grIso p).app J) n).symm (hJ n p)
 
 variable (𝒜) in
 /-- The bounded below complexes of filtered injective objects of `Fil^f(𝒜)`: complexes `I^•`
 with `I^n = 0` for `n ≪ 0` all of whose terms are filtered injective, i.e. have injective graded
 pieces `gr^p(I^n)` ([Stacks, Tag 015P]). -/
-def filteredInjectivePlusC : ObjectProperty (CochainComplex (FiniteFilteredObject 𝒜) ℤ) :=
+def filteredInjectivePlusC : ObjectProperty (CochainComplex (CategoryTheory.FiniteFilteredObject 𝒜) ℤ) :=
   fun K => (∃ a : ℤ, K.IsStrictlyGE a) ∧
-    ∀ n p : ℤ, Injective ((FiniteFilteredObject.grP p).obj (K.X n))
+    ∀ n p : ℤ, Injective ((CategoryTheory.FiniteFilteredObject.grP p).obj (K.X n))
 
 variable (𝒜) in
 /-- `K⁺(I^f)`: the full subcategory of `K(Fil^f(𝒜))` on the bounded below complexes of filtered
 injective objects. -/
 def filteredInjectivePlus :
-    ObjectProperty (HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ)) :=
+    ObjectProperty (HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ)) :=
   (filteredInjectivePlusC 𝒜).strictMap (HomotopyCategory.quotient _ _)
 
 /-- `K⁺(I^f)` is a triangulated subcategory of `K(Fil^f(𝒜))`. -/
 instance : (filteredInjectivePlus 𝒜).IsTriangulated :=
   HomotopyCategory.isTriangulated_strictMap_quotient _
-    ⟨⟨0, inferInstance⟩, fun n p ↦ ((FiniteFilteredObject.grP p).map_isZero
-      ((HomologicalComplex.eval _ _ n).map_isZero (isZero_zero _))).injective⟩
+    ⟨⟨0, inferInstance⟩, fun n p ↦ ((CategoryTheory.FiniteFilteredObject.grP p).map_isZero
+      ((HomologicalComplex.eval _ _ n).map_isZero (Limits.isZero_zero _))).injective⟩
     (fun K n hK ↦ by
       obtain ⟨⟨a, _⟩, h⟩ := hK
       exact ⟨⟨a - n, K.isStrictlyGE_shift a n (a - n) (by lia)⟩, fun m p ↦ h (m + n) p⟩)
@@ -336,15 +338,15 @@ instance : (filteredInjectivePlus 𝒜).IsTriangulated :=
         fun n p ↦ ?_⟩
       have := hK (n + 1) p
       have := hL n p
-      have : PreservesBinaryBiproducts (FiniteFilteredObject.grP (𝒜 := 𝒜) p) :=
+      have : PreservesBinaryBiproducts (CategoryTheory.FiniteFilteredObject.grP (𝒜 := 𝒜) p) :=
         preservesBinaryBiproducts_of_preservesBinaryProducts _
-      exact Injective.of_iso ((FiniteFilteredObject.grP p).mapIso
+      exact Injective.of_iso ((CategoryTheory.FiniteFilteredObject.grP p).mapIso
         (homotopyCofiber.XIsoBiprod f n (n + 1) rfl) ≪≫
-          (FiniteFilteredObject.grP p).mapBiprod _ _).symm inferInstance)
+          (CategoryTheory.FiniteFilteredObject.grP p).mapBiprod _ _).symm inferInstance)
 
 /-- Bounded below complexes of filtered injective objects are bounded below. -/
 lemma filteredInjectivePlus_le_plus :
-    filteredInjectivePlus 𝒜 ≤ HomotopyCategory.plus (FiniteFilteredObject 𝒜) := by
+    filteredInjectivePlus 𝒜 ≤ HomotopyCategory.plus (CategoryTheory.FiniteFilteredObject 𝒜) := by
   intro X hX
   obtain ⟨K, ⟨hK, -⟩, rfl⟩ := (ObjectProperty.strictMap_iff _ _ _).1 hX
   exact (HomotopyCategory.plus_quotient_obj_iff K).2 hK
@@ -352,27 +354,27 @@ lemma filteredInjectivePlus_le_plus :
 /-- There are no nonzero morphisms from a filtered
 acyclic complex to a bounded below complex of filtered injective objects. -/
 lemma rightOrthogonal_of_filteredInjectivePlus
-    {I : HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ)} (hI : filteredInjectivePlus 𝒜 I) :
+    {I : HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ)} (hI : filteredInjectivePlus 𝒜 I) :
     (HomotopyCategory.filteredAcyclic 𝒜).rightOrthogonal I := by
   intro X f hX
   obtain ⟨J, ⟨⟨a, _⟩, hJ⟩, rfl⟩ := (ObjectProperty.strictMap_iff _ _ _).1 hI
   obtain ⟨K, rfl⟩ := X.quotient_obj_surjective
   obtain ⟨g, rfl⟩ := (HomotopyCategory.quotient _ _).map_surjective f
   have : (toFilf.obj J).obj.X.IsStrictlyGE a :=
-    isStrictlyGE_map_of_additive FiniteFilteredObject.forget J a
+    isStrictlyGE_map_of_additive CategoryTheory.FiniteFilteredObject.forget J a
   have hK : filteredAcyclic 𝒜 (toFilf.obj K).obj := fun p n ↦ by
     have : HomotopyCategory.subcategoryAcyclic 𝒜 ((HomotopyCategory.quotient _ _).obj
-        (((FiniteFilteredObject.grP p).mapHomologicalComplex _).obj K)) :=
+        (((CategoryTheory.FiniteFilteredObject.grP p).mapHomologicalComplex _).obj K)) :=
       (HomotopyCategory.filteredAcyclic_iff _).1 hX p
     rw [HomotopyCategory.quotient_obj_mem_subcategoryAcyclic_iff_exactAt] at this
     exact (this n).of_iso ((grIso p).app K).symm
-  have hIinj : ∀ n, (evalFil (toFilf.obj J).obj n).IsFilteredInjective := fun n ↦
+  have hIinj : ∀ n, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil (toFilf.obj J).obj n)) := fun n ↦
     (isFilteredInjective_evalFil_iff _ n).2 ⟨(toFilf.obj J).property n,
       fun p ↦ injective_gr_toFilf_X hJ p n⟩
   obtain ⟨h, hh⟩ := exists_homotopy_zero_of_filteredAcyclic_of_injective_gradedPiece
     (toFilf.map g).hom a hK (toFilf.obj K).property hIinj
   rw [← (HomotopyCategory.quotient _ _).map_zero]
-  let F : FiniteFilteredObject 𝒜 ⥤ 𝒜 := FiniteFilteredObject.forget
+  let F : CategoryTheory.FiniteFilteredObject 𝒜 ⥤ 𝒜 := CategoryTheory.FiniteFilteredObject.forget
   exact HomotopyCategory.eq_of_homotopy _ _
     { hom i j := ObjectProperty.homMk (FilteredObject.homMk (h.hom i j)
         (fun q ↦ (hh i j q.unop).choose) (fun q ↦ (hh i j q.unop).choose_spec))
@@ -396,8 +398,8 @@ noncomputable abbrev toPlus :
 
 /-- `Qh` is bijective on morphisms into a bounded below complex of filtered injective objects. -/
 lemma map_bijective_Qh_of_filteredInjectivePlus
-    (X : HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ))
-    {I : HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ)} (hI : filteredInjectivePlus 𝒜 I) :
+    (X : HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ))
+    {I : HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ)} (hI : filteredInjectivePlus 𝒜 I) :
     Function.Bijective (Qh.map : (X ⟶ I) → _) :=
   (rightOrthogonal_of_filteredInjectivePlus hI).map_bijective_of_isTriangulated Qh X
 
@@ -420,9 +422,9 @@ instance [EnoughInjectives 𝒜] : (toPlus 𝒜).EssSurj where
     obtain ⟨X, hX, ⟨e⟩⟩ := exists_Qh_obj_iso_of_plus Y.property
     obtain ⟨K, ⟨a, _⟩, rfl⟩ := (ObjectProperty.strictMap_iff _ _ _).1 hX
     have : (toFilf.obj K).obj.X.IsStrictlyGE a := by
-      rw [isStrictlyGE_iff]
+      rw [_root_.CochainComplex.isStrictlyGE_iff]
       intro i hi
-      exact FiniteFilteredObject.forget.map_isZero (K.isZero_of_isStrictlyGE a i hi)
+      exact CategoryTheory.FiniteFilteredObject.forget.map_isZero (K.isZero_of_isStrictlyGE a i hi)
     obtain ⟨I, α, hα, -, -, hIGE, hI⟩ :=
       exists_mono_isStrictHom_filteredQuasiIso_isStrictlyGE_injective_gradedPiece
         (toFilf.obj K).obj a (toFilf.obj K).property
@@ -462,27 +464,27 @@ lemma injectivePlus_le_plus : injectivePlus 𝒜 ≤ HomotopyCategory.plus 𝒜 
   exact (HomotopyCategory.plus_quotient_obj_iff K).2 hK
 
 /-- An additive functor `Fil^f(𝒜) ⥤ 𝒜` carries `K⁺(Fil^f(𝒜))` into `K⁺(𝒜)`. -/
-lemma plus_mapHomotopyCategory_obj (G : FiniteFilteredObject 𝒜 ⥤ 𝒜) [G.Additive]
-    {X : HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ)} (hX : HomotopyCategory.plus _ X) :
+lemma plus_mapHomotopyCategory_obj (G : CategoryTheory.FiniteFilteredObject 𝒜 ⥤ 𝒜) [G.Additive]
+    {X : HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ)} (hX : HomotopyCategory.plus _ X) :
     HomotopyCategory.plus 𝒜 ((G.mapHomotopyCategory _).obj X) := by
   obtain ⟨K, ⟨a, _⟩, rfl⟩ := (ObjectProperty.strictMap_iff _ _ _).1 hX
   exact (HomotopyCategory.plus_quotient_obj_iff ((G.mapHomologicalComplex _).obj K)).2
     ⟨a, isStrictlyGE_map_of_additive G K a⟩
 
 /-- `gr^p` carries `K⁺(I^f)` into `K⁺(I)`. -/
-lemma injectivePlus_grP_obj (p : ℤ) {X : HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ)}
+lemma injectivePlus_grP_obj (p : ℤ) {X : HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ)}
     (hX : filteredInjectivePlus 𝒜 X) :
-    injectivePlus 𝒜 (((FiniteFilteredObject.grP p).mapHomotopyCategory _).obj X) := by
+    injectivePlus 𝒜 (((CategoryTheory.FiniteFilteredObject.grP p).mapHomotopyCategory _).obj X) := by
   obtain ⟨J, ⟨⟨a, _⟩, hJ⟩, rfl⟩ := (ObjectProperty.strictMap_iff _ _ _).1 hX
-  exact ⟨((FiniteFilteredObject.grP p).mapHomologicalComplex _).obj J,
+  exact ⟨((CategoryTheory.FiniteFilteredObject.grP p).mapHomologicalComplex _).obj J,
     ⟨⟨a, isStrictlyGE_grP J a p⟩, fun n ↦ hJ n p⟩⟩
 
 /-- `forget F` carries `K⁺(I^f)` into `K⁺(I)`: a filtered injective object is injective. -/
-lemma injectivePlus_forget_obj {X : HomotopyCategory (FiniteFilteredObject 𝒜) (.up ℤ)}
+lemma injectivePlus_forget_obj {X : HomotopyCategory (CategoryTheory.FiniteFilteredObject 𝒜) (.up ℤ)}
     (hX : filteredInjectivePlus 𝒜 X) :
-    injectivePlus 𝒜 ((FiniteFilteredObject.forget.mapHomotopyCategory _).obj X) := by
+    injectivePlus 𝒜 ((CategoryTheory.FiniteFilteredObject.forget.mapHomotopyCategory _).obj X) := by
   obtain ⟨J, ⟨⟨a, _⟩, hJ⟩, rfl⟩ := (ObjectProperty.strictMap_iff _ _ _).1 hX
-  exact ⟨(FiniteFilteredObject.forget.mapHomologicalComplex _).obj J,
+  exact ⟨(CategoryTheory.FiniteFilteredObject.forget.mapHomologicalComplex _).obj J,
     ⟨⟨a, isStrictlyGE_map_of_additive _ J a⟩, fun n ↦
       Stacks.FilteredDerived.ForgetCommutes.injective_X_of_injective_gradedPiece
         (toFilf.obj J).obj (toFilf.obj J).property (fun p m ↦ injective_gr_toFilf_X hJ p m) n⟩⟩
@@ -497,17 +499,17 @@ noncomputable abbrev injectivePlusQ : (injectivePlus 𝒜).FullSubcategory ⥤ D
 
 /-- `gr^p` followed by the localization to `D(𝒜)` inverts the filtered quasi-isomorphisms. -/
 lemma grP_inverts (p : ℤ) : (HomotopyCategory.filteredQuasiIso 𝒜).IsInvertedBy
-    ((FiniteFilteredObject.grP p).mapHomotopyCategory _ ⋙ DerivedCategory.Qh) :=
+    ((CategoryTheory.FiniteFilteredObject.grP p).mapHomotopyCategory _ ⋙ DerivedCategory.Qh) :=
   fun _ _ _ hf ↦ Localization.inverts DerivedCategory.Qh (HomotopyCategory.quasiIso _ _) _ (hf p)
 
 /-- `forget F` followed by the localization to `D(𝒜)` inverts the filtered
 quasi-isomorphisms. -/
 lemma forget_inverts : (HomotopyCategory.filteredQuasiIso 𝒜).IsInvertedBy
-    (FiniteFilteredObject.forget.mapHomotopyCategory _ ⋙ DerivedCategory.Qh) := by
+    (CategoryTheory.FiniteFilteredObject.forget.mapHomotopyCategory _ ⋙ DerivedCategory.Qh) := by
   rintro ⟨K⟩ ⟨L⟩ f hf
   obtain ⟨g, rfl⟩ := (HomotopyCategory.quotient _ _).map_surjective f
   have hg := (filteredQuasiIso_toFilf_map_iff g).2 ((filteredQuasiIso_quotient_map_iff g).1 hf)
-  have : QuasiIso ((FiniteFilteredObject.forget.mapHomologicalComplex _).map g) :=
+  have : QuasiIso ((CategoryTheory.FiniteFilteredObject.forget.mapHomologicalComplex _).map g) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).1
       ((isIso_Q_map_gradedPiece_and_forget_of_filteredQuasiIso _ hg).2
         (toFilf.obj K).property (toFilf.obj L).property)
@@ -516,7 +518,7 @@ lemma forget_inverts : (HomotopyCategory.filteredQuasiIso 𝒜).IsInvertedBy
 
 /-- The functor `DF(𝒜) ⥤ D(𝒜)` induced by an additive functor `G : Fil^f(𝒜) ⥤ 𝒜` sending
 filtered quasi-isomorphisms to quasi-isomorphisms. -/
-noncomputable abbrev liftDF (G : FiniteFilteredObject 𝒜 ⥤ 𝒜) [G.Additive]
+noncomputable abbrev liftDF (G : CategoryTheory.FiniteFilteredObject 𝒜 ⥤ 𝒜) [G.Additive]
     (hG : (HomotopyCategory.filteredQuasiIso 𝒜).IsInvertedBy
       (G.mapHomotopyCategory _ ⋙ DerivedCategory.Qh)) :
     FilteredDerivedCategory 𝒜 ⥤ DerivedCategory 𝒜 :=
@@ -524,7 +526,7 @@ noncomputable abbrev liftDF (G : FiniteFilteredObject 𝒜 ⥤ 𝒜) [G.Additive
 
 /-- The restriction `DF⁺(𝒜) ⥤ D⁺(𝒜)` of
 `CochainComplex.FilteredDerivedCategory.liftDF`. -/
-noncomputable abbrev liftDFPlus (G : FiniteFilteredObject 𝒜 ⥤ 𝒜) [G.Additive]
+noncomputable abbrev liftDFPlus (G : CategoryTheory.FiniteFilteredObject 𝒜 ⥤ 𝒜) [G.Additive]
     (hG : (HomotopyCategory.filteredQuasiIso 𝒜).IsInvertedBy
       (G.mapHomotopyCategory _ ⋙ DerivedCategory.Qh)) :
     (plus 𝒜).FullSubcategory ⥤ DerivedCategory.Plus 𝒜 :=
@@ -536,15 +538,15 @@ noncomputable abbrev liftDFPlus (G : FiniteFilteredObject 𝒜 ⥤ 𝒜) [G.Addi
 
 /-- `gr^p : DF(𝒜) ⥤ D(𝒜)`. -/
 noncomputable abbrev grDF (p : ℤ) : FilteredDerivedCategory 𝒜 ⥤ DerivedCategory 𝒜 :=
-  liftDF (FiniteFilteredObject.grP p) (grP_inverts p)
+  liftDF (CategoryTheory.FiniteFilteredObject.grP p) (grP_inverts p)
 
 /-- `forget F : DF(𝒜) ⥤ D(𝒜)`. -/
 noncomputable abbrev forgetDF : FilteredDerivedCategory 𝒜 ⥤ DerivedCategory 𝒜 :=
-  liftDF FiniteFilteredObject.forget forget_inverts
+  liftDF CategoryTheory.FiniteFilteredObject.forget forget_inverts
 
 /-- The square `Qh ⋙ liftDF G ≅ G ⋙ Qh`, restricted to `K⁺(I^f) ⥤ DF⁺(𝒜) ⥤ D⁺(𝒜)` and
 `K⁺(I^f) ⥤ K⁺(I) ⥤ D⁺(𝒜)`. -/
-noncomputable def toPlusCompLiftDFPlusIso (G : FiniteFilteredObject 𝒜 ⥤ 𝒜) [G.Additive]
+noncomputable def toPlusCompLiftDFPlusIso (G : CategoryTheory.FiniteFilteredObject 𝒜 ⥤ 𝒜) [G.Additive]
     (hG : (HomotopyCategory.filteredQuasiIso 𝒜).IsInvertedBy
       (G.mapHomotopyCategory _ ⋙ DerivedCategory.Qh))
     (hGI : ∀ X, filteredInjectivePlus 𝒜 X → injectivePlus 𝒜 ((G.mapHomotopyCategory _).obj X)) :
@@ -571,16 +573,16 @@ commute. Here `gr^p, forget F : DF(𝒜) ⥤ D(𝒜)` are the functors induced b
 theorem isEquivalence_isTriangulated_toPlus_and_squares [EnoughInjectives 𝒜] :
     (toPlus 𝒜).IsEquivalence ∧ (toPlus 𝒜).IsTriangulated ∧
       (∀ p : ℤ, Nonempty (Qh (𝒜 := 𝒜) ⋙ grDF p ≅
-          (FiniteFilteredObject.grP p).mapHomotopyCategory _ ⋙ DerivedCategory.Qh) ∧
-        Nonempty (toPlus 𝒜 ⋙ liftDFPlus (FiniteFilteredObject.grP p) (grP_inverts p) ≅
+          (CategoryTheory.FiniteFilteredObject.grP p).mapHomotopyCategory _ ⋙ DerivedCategory.Qh) ∧
+        Nonempty (toPlus 𝒜 ⋙ liftDFPlus (CategoryTheory.FiniteFilteredObject.grP p) (grP_inverts p) ≅
           (injectivePlus 𝒜).lift ((filteredInjectivePlus 𝒜).ι ⋙
-              (FiniteFilteredObject.grP p).mapHomotopyCategory _)
+              (CategoryTheory.FiniteFilteredObject.grP p).mapHomotopyCategory _)
             (fun X => injectivePlus_grP_obj p X.property) ⋙ injectivePlusQ 𝒜)) ∧
       Nonempty (Qh (𝒜 := 𝒜) ⋙ forgetDF ≅
-        FiniteFilteredObject.forget.mapHomotopyCategory _ ⋙ DerivedCategory.Qh) ∧
-      Nonempty (toPlus 𝒜 ⋙ liftDFPlus FiniteFilteredObject.forget forget_inverts ≅
+        CategoryTheory.FiniteFilteredObject.forget.mapHomotopyCategory _ ⋙ DerivedCategory.Qh) ∧
+      Nonempty (toPlus 𝒜 ⋙ liftDFPlus CategoryTheory.FiniteFilteredObject.forget forget_inverts ≅
         (injectivePlus 𝒜).lift ((filteredInjectivePlus 𝒜).ι ⋙
-            FiniteFilteredObject.forget.mapHomotopyCategory _)
+            CategoryTheory.FiniteFilteredObject.forget.mapHomotopyCategory _)
           (fun X => injectivePlus_forget_obj X.property) ⋙ injectivePlusQ 𝒜) :=
   ⟨inferInstance, inferInstance,
     fun p ↦ ⟨⟨Localization.fac _ _ _⟩,
@@ -591,3 +593,4 @@ theorem isEquivalence_isTriangulated_toPlus_and_squares [EnoughInjectives 𝒜] 
 end CochainComplex.FilteredDerivedCategory
 
 end
+end Stacks

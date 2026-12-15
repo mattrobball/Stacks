@@ -51,16 +51,18 @@ There are no new definitions.
 * [Stacks Project, Tag 0726](https://stacks.math.columbia.edu/tag/0726)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 
 /-- **The quotient `U_p = W_p/S_{p+1}` is an affine algebraic space.** The complement `W_p` of
@@ -95,3 +97,4 @@ theorem isAffineSpace_diagonalComplementQuotient (U : SpacesEtale B S hS X) (p :
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

@@ -84,7 +84,7 @@ Tag 0FI8 in the de Rham situation of the proof of Tag 0FW9. The formula in every
 `Stacks.DeRhamChern.IsDeRhamTotalChernClass.apply_classOf_tensorObj_invertible_of_any`. -/
 theorem IsDeRhamTotalChernClass.apply_classOf_tensorObj_invertible
     {c : ∀ X : (QCQSScheme (Spec (CommRingCat.of ℤ))).FullSubcategory,
-      VectorBundleKZero ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left → ℕ →
+      AlgebraicGeometry.VectorBundleKZero ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left → ℕ →
         evenDeRhamRing ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).hom}
     (hc : IsDeRhamTotalChernClass (QCQSScheme (Spec (CommRingCat.of ℤ))).ι c)
     (X : (QCQSScheme (Spec (CommRingCat.of ℤ))).FullSubcategory)
@@ -94,11 +94,11 @@ theorem IsDeRhamTotalChernClass.apply_classOf_tensorObj_invertible
       ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left.presheaf
       ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left.ringCatSheaf.property L)
     (i : ℕ) (hi : i ≤ r) :
-    c X (VectorBundleKZero.classOf _
-        (Scheme.Modules.tensorObjRingedSpace
+    c X (AlgebraicGeometry.VectorBundleKZero.classOf _
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace
           ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left E L)) i =
       ∑ j ∈ Finset.range (i + 1), (r - i + j).choose j •
-        (c X (VectorBundleKZero.classOf _ E) (i - j) *
+        (c X (AlgebraicGeometry.VectorBundleKZero.classOf _ E) (i - j) *
           c₁ (QCQSScheme (Spec (CommRingCat.of ℤ))).ι X
             (picardClassOf ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left L hL) ^ j) :=
   ((isTotalChernClassOnLocallyFree_chernSetup_iff (QCQSScheme (Spec (CommRingCat.of ℤ))).ι

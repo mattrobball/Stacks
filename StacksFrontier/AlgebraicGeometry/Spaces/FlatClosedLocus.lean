@@ -67,29 +67,31 @@ source's "flat closed immersion".
 * [Stacks Project, Tag 02YU](https://stacks.math.columbia.edu/tag/02YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A flat closed subscheme whose support is open is an open subscheme: the open subscheme on
 the support and the closed immersion factor through each other (the first by Stacks 04PW, the
 second because an open immersion lifts every morphism landing in its image), and both are
 monomorphisms. -/
-theorem isOpenImmersion_subschemeι_of_isOpen {X : Scheme.{u}} (I : X.IdealSheafData)
-    [Flat I.subschemeι] (hopen : IsOpen (I.support : Set X)) :
+theorem isOpenImmersion_subschemeι_of_isOpen {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
+    [AlgebraicGeometry.Flat I.subschemeι] (hopen : IsOpen (I.support : Set X)) :
     _root_.AlgebraicGeometry.IsOpenImmersion I.subschemeι := by
   let O : X.Opens := ⟨I.support, hopen⟩
   have hO : Set.range O.ι = Set.range I.subschemeι := by
-    rw [Scheme.Opens.range_ι, I.range_subschemeι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, I.range_subschemeι]
     rfl
-  let l : I.subscheme ⟶ O := IsOpenImmersion.lift O.ι I.subschemeι hO.ge
-  have hl : l ≫ O.ι = I.subschemeι := IsOpenImmersion.lift_fac O.ι I.subschemeι hO.ge
+  let l : I.subscheme ⟶ O := AlgebraicGeometry.IsOpenImmersion.lift O.ι I.subschemeι hO.ge
+  have hl : l ≫ O.ι = I.subschemeι := AlgebraicGeometry.IsOpenImmersion.lift_fac O.ι I.subschemeι hO.ge
   obtain ⟨k, hk, -⟩ := existsUnique_lift_of_flat_closedImmersion I O.ι
     (by rw [hO, I.range_subschemeι])
   have hkl : k ≫ l = 𝟙 _ := (cancel_mono O.ι).1 (by simp [hl, hk])
@@ -112,7 +114,7 @@ theorem exists_flat_closedImmersion_factors_iff (U : BigFppfOver B S hS)
     (hgen : StableUnderGeneralization Z) :
     ∃ (V : BigFppfOver B S hS) (s : V ⟶ U),
       _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map s) ∧
-      Flat ((BigFppfOver.toScheme B S hS).map s) ∧
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map s) ∧
       (IsOpen Z → _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map s)) ∧
       ∀ ⦃W : BigFppfOver B S hS⦄ (h : W ⟶ U),
         (∃ k : W ⟶ V, k ≫ s = h) ↔ Set.range ((BigFppfOver.toScheme B S hS).map h) ⊆ Z := by
@@ -121,7 +123,7 @@ theorem exists_flat_closedImmersion_factors_iff (U : BigFppfOver B S hS)
       (show (⟨Z, hZ⟩ : Closeds ((BigFppfOver.toScheme B S hS).obj U)) ∈
         {C : Closeds ((BigFppfOver.toScheme B S hS).obj U) |
           StableUnderGeneralization (C : Set ((BigFppfOver.toScheme B S hS).obj U))} from hgen)
-  have : Flat I.subschemeι := hIflat
+  have : AlgebraicGeometry.Flat I.subschemeι := hIflat
   have hsupp : (I.support : Set ((BigFppfOver.toScheme B S hS).obj U)) = Z :=
     congrArg (fun C : Closeds ((BigFppfOver.toScheme B S hS).obj U) =>
       (C : Set ((BigFppfOver.toScheme B S hS).obj U))) hIsupp
@@ -134,11 +136,11 @@ theorem exists_flat_closedImmersion_factors_iff (U : BigFppfOver B S hS)
     rfl)
   have hs : (BigFppfOver.toScheme B S hS).map s = I.subschemeι := rfl
   refine ⟨V, s, inferInstanceAs (_root_.AlgebraicGeometry.IsClosedImmersion I.subschemeι),
-    inferInstanceAs (Flat I.subschemeι),
+    inferInstanceAs (AlgebraicGeometry.Flat I.subschemeι),
     fun hopen => isOpenImmersion_subschemeι_of_isOpen I (by rwa [hsupp]),
     fun W h => ⟨?_, fun hh => ?_⟩⟩
   · rintro ⟨k, rfl⟩
-    rw [Functor.map_comp, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hs,
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hs,
       ← hsupp, ← I.range_subschemeι]
     exact Set.image_subset_range _ _
   · obtain ⟨k₀, hk₀, -⟩ := existsUnique_lift_of_flat_closedImmersion I
@@ -226,8 +228,8 @@ private theorem mono_of_isClosedImmersion_map {U V : BigFppfOver B S hS} {s : V 
 
 /-- The inverse image of an intersection of two isomorphism-stable properties of morphisms of
 schemes along a functor is isomorphism-stable. -/
-private theorem respectsIso_inverseImage_inf {C : Type*} [Category C] (F : C ⥤ Scheme.{u})
-    (P Q : MorphismProperty Scheme.{u}) [P.RespectsIso] [Q.RespectsIso] :
+private theorem respectsIso_inverseImage_inf {C : Type*} [Category C] (F : C ⥤ AlgebraicGeometry.Scheme.{u})
+    (P Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] [Q.RespectsIso] :
     (MorphismProperty.inverseImage (P ⊓ Q) F).RespectsIso :=
   MorphismProperty.RespectsIso.inverseImage _ _
 
@@ -240,14 +242,14 @@ theorem relative_closedImmersion_flat_ι {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
     (G : Subfunctor F)
     (hG : IsCutOutByPoints G fun _ Z => IsClosed Z ∧ StableUnderGeneralization Z) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{w} G.ι := by
-  have : MorphismProperty.RespectsIso (@Flat.{u}) := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u}) := by
     apply MorphismProperty.respectsIso_of_isStableUnderComposition
     intro X Y f (hf : IsIso f)
     infer_instance
   have := respectsIso_inverseImage_inf (BigFppfOver.toScheme B S hS)
-    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u}) (@Flat.{u})
+    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u}) (@AlgebraicGeometry.Flat.{u})
   apply MorphismProperty.relative.of_exists
   intro U g
   obtain ⟨Z, ⟨hZ, hgen⟩, hGZ⟩ := hG U (uliftYonedaEquiv g)
@@ -265,7 +267,7 @@ theorem relative_openImmersion_closedImmersion_ι {F : (BigFppfOver B S hS)ᵒ�
     (G : Subfunctor F) (hG : IsCutOutByPoints G fun _ Z => IsClopen Z) :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} ⊓
-        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{w} G.ι := by
   have := respectsIso_inverseImage_inf (BigFppfOver.toScheme B S hS)
     (@_root_.AlgebraicGeometry.IsOpenImmersion.{u})
@@ -352,3 +354,4 @@ end Numerical
 end AlgebraicGeometry.Space
 
 end
+end Stacks

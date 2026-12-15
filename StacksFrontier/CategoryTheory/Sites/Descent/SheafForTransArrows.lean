@@ -50,6 +50,7 @@ for `{Uᵢ ⟶ U}`, provided that each restriction map `ℱ(Uᵢ) ⟶ ∏ⱼ ℱ
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite Limits
 
 /--
@@ -105,3 +106,4 @@ theorem isSheafFor_ofArrows_of_refinement
   exact isSheafFor_trans_ofArrows α f hf uvToV uvToU huv hV fun i _ _ _ ht₁ ht₂ =>
     hinj i <| funext fun j => (ht₁ _ (.mk j)).trans (ht₂ _ (.mk j)).symm
 
+end Stacks

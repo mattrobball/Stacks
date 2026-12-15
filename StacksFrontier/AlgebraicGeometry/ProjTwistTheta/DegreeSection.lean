@@ -104,7 +104,7 @@ public theorem twistPushforwardMap_degreeSection_val (ψ : 𝒜 →+*ᵍ ℬ) (n
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ
       (mapHom 𝒜 ℬ ψ ⁻¹ᵁ (⊤ : (AlgebraicGeometry.Proj 𝒜).Opens)))) :
     (((twistPushforwardMap 𝒜 ℬ ψ (n : ℤ)).val.app (.op ⊤)).hom'
-        (degreeSection 𝒜 n a)).val z =
+        (ProjectiveSpectrum.Proj.degreeSection 𝒜 n a)).val z =
       LocalizedModule.mk ((ψ a : B)) 1 := by
   have hone : (ψ (1 : A)) = 1 := map_one ψ
   have hs : (1 : A) ∉ (basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)).asHomogeneousIdeal.toIdeal :=
@@ -114,7 +114,7 @@ public theorem twistPushforwardMap_degreeSection_val (ψ : 𝒜 →+*ᵍ ℬ) (n
     rw [hone]
     exact (ambientPoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)).isPrime.one_notMem
   refine Eq.trans
-    (twistPushforwardMap_app_val 𝒜 ℬ ψ (n : ℤ) (.op ⊤) (degreeSection 𝒜 n a) z) ?_
+    (twistPushforwardMap_app_val 𝒜 ℬ ψ (n : ℤ) (.op ⊤) (ProjectiveSpectrum.Proj.degreeSection 𝒜 n a) z) ?_
   refine Eq.trans (congrArg (twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z))
     (degreeSection_apply 𝒜 n a
       ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩)) ?_
@@ -134,8 +134,8 @@ public theorem restrictUnit_degreeSection_val (ψ : 𝒜 →+*ᵍ ℬ) (n : ℕ)
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ
       (mapHom 𝒜 ℬ ψ ⁻¹ᵁ (⊤ : (AlgebraicGeometry.Proj 𝒜).Opens)))) :
     ((((Scheme.Modules.restrictAdjunction (mapDomain 𝒜 ℬ ψ).ι).unit.app
-          (twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)).hom'
-        (degreeSection ℬ n b)).val z =
+          (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)).hom'
+        (ProjectiveSpectrum.Proj.degreeSection ℬ n b)).val z =
       LocalizedModule.mk ((b : B)) 1 :=
   degreeSection_apply ℬ n b ⟨z.val, trivial⟩
 
@@ -146,10 +146,10 @@ the domain of definition, of the global section of `O(n)` on `Proj B` attached t
 The right-hand side is written through the unit of the restriction adjunction, which over `⊤`
 is the restriction map of the twisting sheaf. -/
 public theorem twistPushforwardMap_degreeSection (ψ : 𝒜 →+*ᵍ ℬ) (n : ℕ) (a : 𝒜 n) :
-    ((twistPushforwardMap 𝒜 ℬ ψ (n : ℤ)).val.app (.op ⊤)).hom' (degreeSection 𝒜 n a) =
+    ((twistPushforwardMap 𝒜 ℬ ψ (n : ℤ)).val.app (.op ⊤)).hom' (ProjectiveSpectrum.Proj.degreeSection 𝒜 n a) =
       (((Scheme.Modules.restrictAdjunction (mapDomain 𝒜 ℬ ψ).ι).unit.app
-          (twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)).hom'
-        (degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩) :=
+          (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)).hom'
+        (ProjectiveSpectrum.Proj.degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩) :=
   Subtype.ext (funext fun z =>
     (twistPushforwardMap_degreeSection_val 𝒜 ℬ ψ n a z).trans
       (restrictUnit_degreeSection_val 𝒜 ℬ ψ n ⟨ψ a, ψ.map_mem a.property⟩ z).symm)
@@ -164,34 +164,34 @@ This is `CategoryTheory.Adjunction.homEquiv_unit` for the transpose that defines
 `Stacks.AlgebraicGeometry.ProjTwistCompare.twistMap`. -/
 public theorem unit_comp_map_twistMap (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) :
     (Scheme.Modules.pullbackPushforwardAdjunction (mapHom 𝒜 ℬ ψ)).unit.app
-        (twistingSheaf 𝒜 n) ≫
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
       (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).map (twistMap 𝒜 ℬ ψ n) =
     twistPushforwardMap 𝒜 ℬ ψ n ≫ (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).map
       ((Scheme.Modules.restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι).hom.app
-        (twistingSheaf ℬ n)) := by
+        (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) := by
   have hmap : (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).map (twistMap 𝒜 ℬ ψ n) =
       (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).map
           (((Scheme.Modules.pullbackPushforwardAdjunction (mapHom 𝒜 ℬ ψ)).homEquiv
-            (twistingSheaf 𝒜 n) _).symm (twistPushforwardMap 𝒜 ℬ ψ n)) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) _).symm (twistPushforwardMap 𝒜 ℬ ψ n)) ≫
         (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).map
           ((Scheme.Modules.restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι).hom.app
-            (twistingSheaf ℬ n)) :=
+            (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) :=
     Functor.map_comp _ _ _
   have hu : (Scheme.Modules.pullbackPushforwardAdjunction (mapHom 𝒜 ℬ ψ)).unit.app
-        (twistingSheaf 𝒜 n) ≫
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
       (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).map
         (((Scheme.Modules.pullbackPushforwardAdjunction (mapHom 𝒜 ℬ ψ)).homEquiv
-          (twistingSheaf 𝒜 n) _).symm (twistPushforwardMap 𝒜 ℬ ψ n)) =
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) _).symm (twistPushforwardMap 𝒜 ℬ ψ n)) =
       twistPushforwardMap 𝒜 ℬ ψ n :=
     (Adjunction.homEquiv_unit (Scheme.Modules.pullbackPushforwardAdjunction (mapHom 𝒜 ℬ ψ))
       _ _ _).symm.trans (Equiv.apply_symm_apply _ _)
   refine Eq.trans (congrArg (fun k =>
     (Scheme.Modules.pullbackPushforwardAdjunction (mapHom 𝒜 ℬ ψ)).unit.app
-      (twistingSheaf 𝒜 n) ≫ k) hmap) ?_
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫ k) hmap) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   exact congrArg (fun k => k ≫ (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).map
     ((Scheme.Modules.restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι).hom.app
-      (twistingSheaf ℬ n))) hu
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))) hu
 
 /-- The unit of the restriction adjunction followed by the pushforward of the identification of
 restriction with pullback is the unit of the pullback--pushforward adjunction.
@@ -224,18 +224,18 @@ adjunction. -/
 public theorem twistMap_degreeSection (ψ : 𝒜 →+*ᵍ ℬ) (n : ℕ) (a : 𝒜 n) :
     ((projMapData 𝒜 ℬ ψ).twistMap (n : ℤ)).val.app (.op ⊤)
       (((Scheme.Modules.pullbackPushforwardAdjunction (projMapData 𝒜 ℬ ψ).hom).unit.app
-        (twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤)
-          (degreeSection 𝒜 n a)) =
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤)
+          (ProjectiveSpectrum.Proj.degreeSection 𝒜 n a)) =
     ((Scheme.Modules.pullbackPushforwardAdjunction (mapDomain 𝒜 ℬ ψ).ι).unit.app
-      (twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)
-        (degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩) := by
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)
+        (ProjectiveSpectrum.Proj.degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩) := by
   refine Eq.trans (hom_app_top_congr (unit_comp_map_twistMap 𝒜 ℬ ψ (n : ℤ)) _) ?_
   refine Eq.trans (congrArg
     (((Scheme.Modules.restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι).hom.app
-      (twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)).hom'
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)).hom'
     (twistPushforwardMap_degreeSection 𝒜 ℬ ψ n a)) ?_
   exact hom_app_top_congr (restrictUnit_comp_map_restrictFunctorIsoPullback
-    (mapDomain 𝒜 ℬ ψ).ι (twistingSheaf ℬ (n : ℤ))) _
+    (mapDomain 𝒜 ℬ ψ).ι (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))) _
 
 end Stacks.AlgebraicGeometry.ProjTwistTheta
 

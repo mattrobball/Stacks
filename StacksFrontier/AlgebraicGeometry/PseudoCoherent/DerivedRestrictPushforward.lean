@@ -58,15 +58,17 @@ source and target.
 * [Stacks Project, Lemma 17.6.1 (Tag 01AX)](https://stacks.math.columbia.edu/tag/01AX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe d d' u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {Z X : RingedSpace.{u, u}} (i : Z ⟶ X) (U : Opens X.carrier)
+variable {Z X : AlgebraicGeometry.RingedSpace.{u, u}} (i : Z ⟶ X) (U : Opens X.carrier)
   [HasDerivedCategory.{d} (OXMod.{u, u} Z)] [HasDerivedCategory.{d} (OXMod.{u, u} X)]
   [HasDerivedCategory.{d'} (OXMod.{u, u} (X.restrict U.isOpenEmbedding))]
   [HasDerivedCategory.{d'}
@@ -93,8 +95,8 @@ public def derivedRestrictPushforwardIso (hi : Topology.IsClosedEmbedding i.hom.
       pushforwardOXMod (restrictHom i U)) := comp_preservesFiniteLimits _ _
   haveI : PreservesFiniteColimits (restrictModules Z ((Opens.map i.hom.base).obj U) ⋙
       pushforwardOXMod (restrictHom i U)) := comp_preservesFiniteColimits _ _
-  exact Functor.mapDerivedCategoryCompIsoOfCompIso (restrictPushforwardIso i U) ≪≫
-    (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl
+  exact CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (restrictPushforwardIso i U) ≪≫
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl
       (restrictModules Z ((Opens.map i.hom.base).obj U) ⋙
         pushforwardOXMod (restrictHom i U)))).symm
 
@@ -115,3 +117,4 @@ public def derivedRestrictPushforwardObjIso (hi : Topology.IsClosedEmbedding i.h
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

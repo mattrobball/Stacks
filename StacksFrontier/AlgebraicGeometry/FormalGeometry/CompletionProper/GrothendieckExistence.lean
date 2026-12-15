@@ -53,9 +53,9 @@ closed subscheme structure is immersed in `X` by a closed immersion, and a close
 followed by a proper morphism is proper. -/
 public theorem hasProperSupport_of_isProper {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f]
     (M : X.Modules) [M.IsFiniteType] : HasProperSupport f M := by
-  refine ⟨⟨_root_.SheafOfModules.supp M, _root_.SheafOfModules.isClosed_supp M⟩, rfl, ?_⟩
+  refine ⟨⟨SheafOfModules.supp M, SheafOfModules.isClosed_supp M⟩, rfl, ?_⟩
   change IsProper ((Scheme.IdealSheafData.vanishingIdeal
-    (⟨_root_.SheafOfModules.supp M, _root_.SheafOfModules.isClosed_supp M⟩ :
+    (⟨SheafOfModules.supp M, SheafOfModules.isClosed_supp M⟩ :
       Closeds X)).subschemeι ≫ f)
   exact (IsProper.comp_iff (g := f)).2 inferInstance
 
@@ -64,7 +64,7 @@ are coherent, hence of finite type, so `hasProperSupport_of_isProper` applies. -
 public theorem hasProperSupport_coherentAdicSystem_of_isProper {X S : Scheme.{u}} (f : X ⟶ S)
     [IsProper f] (J : X.IdealSheafData) (M : Stacks.Coherent.CoherentAdicSystems J) :
     HasProperSupport f (M.obj.obj (op 0)) :=
-  have hcoh : (M.obj.obj (op 0)).IsCoherent := M.property.1 0
+  have hcoh : (Root.SheafOfModules.IsCoherent (M.obj.obj (op 0))) := M.property.1 0
   have : (M.obj.obj (op 0)).IsFiniteType := hcoh.isFiniteType
   hasProperSupport_of_isProper f (M.obj.obj (op 0))
 

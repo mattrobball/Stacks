@@ -31,29 +31,31 @@ the source are kept as a disjunction.
 * [Stacks Project, Tag 0B48](https://stacks.math.columbia.edu/tag/0B48)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A proper flat morphism which is finite over a dense open of the base is finite, provided it is
 locally of finite presentation or the open is retrocompact. -/
 @[stacks 0B48]
-theorem isFinite_of_isFinite_over_dense_open {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [Flat f] (U : S.Opens) (hU : Dense (U : Set S))
-    [IsFinite (pullback.snd f U.ι)]
-    (hfin : LocallyOfFinitePresentation f ∨ IsRetrocompact (U : Set S)) :
-    IsFinite f := by
+theorem isFinite_of_isFinite_over_dense_open {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] (U : S.Opens) (hU : Dense (U : Set S))
+    [AlgebraicGeometry.IsFinite (pullback.snd f U.ι)]
+    (hfin : AlgebraicGeometry.LocallyOfFinitePresentation f ∨ IsRetrocompact (U : Set S)) :
+    AlgebraicGeometry.IsFinite f := by
   have hdim : RelativeDimensionLE f 0 :=
     relativeDimensionLE_of_dense_open f U hU 0
       (fun x => le_of_eq ((quasiFiniteAt_iff_fiberDimensionAt_eq_zero
         (pullback.snd f U.ι) x).mp
         (((forall_quasiFiniteAt_iff (pullback.snd f U.ι)).mpr
           ⟨inferInstance, inferInstance⟩) x))) hfin
-  exact (IsFinite.iff_isProper_and_locallyQuasiFinite f).2
+  exact (AlgebraicGeometry.IsFinite.iff_isProper_and_locallyQuasiFinite f).2
     ⟨inferInstance, ((forall_quasiFiniteAt_iff f).mp fun x ↦
       (quasiFiniteAt_iff_fiberDimensionAt_eq_zero f x).mpr
         (le_antisymm (hdim x) (topologicalKrullDimAt_nonneg (f.asFiber x)))).2⟩
@@ -61,3 +63,4 @@ theorem isFinite_of_isFinite_over_dense_open {X S : Scheme.{u}} (f : X ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

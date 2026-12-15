@@ -70,7 +70,7 @@ universe u
 
 /-- **Finiteness and projectivity transfer along a ring isomorphism** together with a compatible
 additive isomorphism of modules. -/
-theorem finite_projective_of_ringEquiv {A B : Type u} [CommRing A] [CommRing B] (σ : A ≃+* B)
+theorem _root_.Stacks.finite_projective_of_ringEquiv {A B : Type u} [CommRing A] [CommRing B] (σ : A ≃+* B)
     {N : Type u} [AddCommGroup N] [Module A N] {N' : Type u} [AddCommGroup N'] [Module B N']
     (φ : N ≃+ N') (hφ : ∀ (a : A) (x : N), φ (a • x) = σ a • φ x)
     (hfin : Module.Finite A N) (hproj : Module.Projective A N) :
@@ -106,7 +106,7 @@ free, then every point of the image of `g` has an open neighbourhood in `X` over
 free on a finite index type. -/
 theorem exists_restrict_iso_free_of_isOpenImmersion' {Y : Scheme.{u}} (g : Y ⟶ X)
     [IsOpenImmersion g] (F : X.Modules) (y : Y)
-    (h : Scheme.Modules.IsFiniteLocallyFree (F.restrict g)) :
+    (h : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (F.restrict g)) :
     ∃ (U : X.Opens) (_ : g.base y ∈ U) (I : Type u) (_ : Finite I),
       Nonempty (F.restrict U.ι ≅ SheafOfModules.free.{u} I) := by
   obtain ⟨W, hW, I, hI, ⟨e⟩⟩ := h y
@@ -124,8 +124,8 @@ If `Γ(F, U)` is a finite locally free `Γ(X, U)`-module, the restriction of `F`
 is a finite locally free sheaf of modules. -/
 theorem isFiniteLocallyFree_restrict_fromSpec (F : X.Modules) [F.IsQuasicoherent]
     {U : X.Opens} (hU : IsAffineOpen U) (h : Module.IsFiniteLocallyFree Γ(X, U) Γ(F, U)) :
-    Scheme.Modules.IsFiniteLocallyFree (F.restrict hU.fromSpec) :=
-  Scheme.Modules.IsFiniteLocallyFree.of_iso (tildeIsoRestrictFromSpec F hU)
+    AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (F.restrict hU.fromSpec) :=
+  AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.of_iso (tildeIsoRestrictFromSpec F hU)
     ((tilde_isFiniteLocallyFree_iff Γ(X, U) Γ(F, U)).mpr h)
 
 /-- **Finite local freeness is affine-local on sections.**  A quasi-coherent `𝒪_X`-module each of
@@ -135,7 +135,7 @@ theorem isFiniteLocallyFree_of_module_affineOpens (F : X.Modules) [F.IsQuasicohe
     (h : ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧
       Module.IsFiniteLocallyFree Γ(X, U.val) Γ(F, U.val)) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F := by
-  refine (Scheme.Modules.isFiniteLocallyFree_iff F).mp fun x => ?_
+  refine (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff F).mp fun x => ?_
   obtain ⟨U, hxU, hmod⟩ := h x
   have hU : IsAffineOpen U.val := U.property
   have hx : x ∈ Set.range hU.fromSpec.base := by
@@ -164,7 +164,7 @@ theorem exists_affineOpen_isFiniteLocallyFree_sections_conormalSheaf (i : Z ⟶ 
     (h : IsQuasiRegularImmersion i) (C : Z.Modules)
     (hC : C = Stacks.Conormal.conormalSheaf i) (z : Z) :
     ∃ U : Z.affineOpens, z ∈ U.val ∧ Module.IsFiniteLocallyFree Γ(Z, U.val) Γ(C, U.val) := by
-  have hgen := (_root_.AlgebraicGeometry.isQuasiRegularIdealSheaf_iff_kerGeneratedBy
+  have hgen := (isQuasiRegularIdealSheaf_iff_kerGeneratedBy
     i.liftCoborder).mp h
   obtain ⟨V, hzV, r, f, hspan, hqseq⟩ := hgen (i.liftCoborder.base z) (subset_closure ⟨z, rfl⟩)
   obtain ⟨I, e, he⟩ := Stacks.Conormal.exists_affineModel i.liftCoborder V.val V.property

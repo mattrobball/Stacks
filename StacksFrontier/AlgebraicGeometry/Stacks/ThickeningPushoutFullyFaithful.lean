@@ -58,13 +58,15 @@ every equation between morphisms of a fibre is checked after composing with a ca
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack.ThickeningPushout
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Over an object `U` of the big fppf site of `S`, a presheaf `H` on `Over U` which, read
 through the iterated-slice equivalence, is an algebraic space over `U` (up to universe lifts),
@@ -75,7 +77,7 @@ theorem existsUnique_section_over {U : BigFppfOver B S hS} (H : (Over U)ᵒᵖ �
     (e : F ⋙ uliftFunctor.{v, u} ≅ ((Over.iteratedSliceBackward U).op ⋙ H) ⋙ uliftFunctor.{u, v})
     {X X' Y Y' : Over U} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y') (b : Y ⟶ Y')
     (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i.left))
-    [IsAffineHom ((BigFppfOver.toScheme B S hS).map f.left)]
+    [AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f.left)]
     (hPushout : IsPushout ((BigFppfOver.toScheme B S hS).map i.left)
       ((BigFppfOver.toScheme B S hS).map f.left)
       ((BigFppfOver.toScheme B S hS).map a.left)
@@ -105,8 +107,8 @@ theorem existsUnique_section_over {U : BigFppfOver B S hS} (H : (Over U)ᵒᵖ �
         (e.hom.app (op (Φ.obj Z₂)) (ULift.up s)).down)
       = H.map g.op (H.map (unit Z₂).hom.op (e.hom.app (op (Φ.obj Z₂)) (ULift.up s)).down)
     rw [← Functor.map_comp_apply, ← Functor.map_comp_apply, ← op_comp, ← op_comp, hu]
-  have : IsAffineHom ((BigFppfOver.toScheme B U.left.obj U.left.property).map (Φ.map f)) :=
-    ‹IsAffineHom ((BigFppfOver.toScheme B S hS).map f.left)›
+  have : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B U.left.obj U.left.property).map (Φ.map f)) :=
+    ‹AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f.left)›
   have hcompat' : F.map (Φ.map i).op ((θ X').symm sX') = F.map (Φ.map f).op ((θ Y).symm sY) := by
     apply (θ X).injective
     rw [hθ, hθ, Equiv.apply_symm_apply, Equiv.apply_symm_apply, hcompat]
@@ -124,7 +126,7 @@ theorem existsUnique_section_over {U : BigFppfOver B S hS} (H : (Over U)ᵒᵖ �
 
 section FiberComputations
 
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 
 variable {𝒮 : Type*} [Category 𝒮] {𝒳 : Type*} [Category 𝒳] (p : 𝒳 ⥤ 𝒮) [p.IsFibered]
 
@@ -132,30 +134,30 @@ attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
 
 /-- The value of the restriction map of `Isom(x, y)`. -/
 lemma isomPresheaf_map_val {U : 𝒮} (x y : p.Fiber U) {g₁ g₂ : Over U} (h : g₁ ⟶ g₂)
-    (s : (p.isomPresheaf x y).obj (op g₂)) :
-    ((p.isomPresheaf x y).map h.op s).val = morRestrict p x y h s.val :=
+    (s : ((CategoryTheory.Functor.isomPresheaf p x y)).obj (op g₂)) :
+    (((CategoryTheory.Functor.isomPresheaf p x y)).map h.op s).val = CategoryTheory.Functor.morRestrict p x y h s.val :=
   rfl
 
 /-- A morphism `φ : x ⟶ y` of the fibre over `U`, read as a section of `Mor(x, y)` over the
 identity of `U`. -/
 noncomputable def idSection {U : 𝒮} {x y : p.Fiber U} (φ : x ⟶ y) :
-    pullbackFiber p x (𝟙 U) ⟶ pullbackFiber p y (𝟙 U) :=
-  (pullbackFiberIdIso x).hom ≫ φ ≫ (pullbackFiberIdIso y).inv
+    CategoryTheory.Functor.pullbackFiber p x (𝟙 U) ⟶ CategoryTheory.Functor.pullbackFiber p y (𝟙 U) :=
+  (CategoryTheory.Functor.pullbackFiberIdIso x).hom ≫ φ ≫ (CategoryTheory.Functor.pullbackFiberIdIso y).inv
 
 /-- The image in `𝒳` of the canonical isomorphism from the pullback of `x` along the identity of
 `U` to `x` is the chosen lift of the identity. -/
 lemma fiberInclusion_map_pullbackFiberIdIso_hom {U : 𝒮} (x : p.Fiber U) :
-    Fiber.fiberInclusion.map (pullbackFiberIdIso
+    Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberIdIso
         x).hom = IsPreFibered.pullbackMap x.property (𝟙 U) := by
-  rw [← chosenPullbacks_objIdIso]
-  exact (chosenPullbacks p).fiberInclusion_map_objIdIso_hom x
+  rw [← CategoryTheory.Functor.chosenPullbacks_objIdIso]
+  exact (CategoryTheory.Functor.chosenPullbacks p).fiberInclusion_map_objIdIso_hom x
 
 /-- The section of `Mor(x, y)` over the identity attached to `φ`, followed by the chosen
 lift of the identity, is the chosen lift of the identity followed by `φ`. -/
 lemma idSection_fac {U : 𝒮} {x y : p.Fiber U} (φ : x ⟶ y) :
     Fiber.fiberInclusion.map (idSection p φ) ≫ IsPreFibered.pullbackMap y.property (𝟙 U) =
       IsPreFibered.pullbackMap x.property (𝟙 U) ≫ Fiber.fiberInclusion.map φ := by
-  have h2 : Fiber.fiberInclusion.map (pullbackFiberIdIso y).inv ≫
+  have h2 : Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberIdIso y).inv ≫
       IsPreFibered.pullbackMap y.property (𝟙 U) = 𝟙 _ := by
     rw [← fiberInclusion_map_pullbackFiberIdIso_hom, ← CategoryTheory.Functor.map_comp,
       Iso.inv_hom_id, CategoryTheory.Functor.map_id]
@@ -166,16 +168,16 @@ lemma idSection_fac {U : 𝒮} {x y : p.Fiber U} (φ : x ⟶ y) :
 /-- Restricting the section of `Mor(x, y)` over the identity attached to `φ` along `k : V ⟶ U`
 gives the base change of `φ` along `k`. -/
 lemma morRestrict_idSection {U V : 𝒮} {x y : p.Fiber U} (φ : x ⟶ y) (k : V ⟶ U) :
-    morRestrict p x y (Over.homMk k (Category.comp_id k) : Over.mk k ⟶ Over.mk (𝟙 U))
-      (idSection p φ) = (chosenPullbacks p).homMap k φ := by
-  refine (morRestrict_uniq p x y _ _ _ ?_).symm
-  have h1 : Fiber.fiberInclusion.map ((chosenPullbacks p).homMap k φ) ≫
+    CategoryTheory.Functor.morRestrict p x y (Over.homMk k (Category.comp_id k) : Over.mk k ⟶ Over.mk (𝟙 U))
+      (idSection p φ) = (CategoryTheory.Functor.chosenPullbacks p).homMap k φ := by
+  refine (CategoryTheory.Functor.morRestrict_uniq p x y _ _ _ ?_).symm
+  have h1 : Fiber.fiberInclusion.map ((CategoryTheory.Functor.chosenPullbacks p).homMap k φ) ≫
       IsPreFibered.pullbackMap y.property k = IsPreFibered.pullbackMap x.property k ≫
-        Fiber.fiberInclusion.map φ := (chosenPullbacks p).homMap_fac k φ
-  have h3 : pullbackFiberMap p x
+        Fiber.fiberInclusion.map φ := (CategoryTheory.Functor.chosenPullbacks p).homMap_fac k φ
+  have h3 : CategoryTheory.Functor.pullbackFiberMap p x
       (Over.homMk k (Category.comp_id k) : Over.mk k ⟶ Over.mk (𝟙 U)) ≫
         IsPreFibered.pullbackMap x.property (𝟙 U) = IsPreFibered.pullbackMap x.property k :=
-    pullbackFiberMap_fac p x _
+    CategoryTheory.Functor.pullbackFiberMap_fac p x _
   refine h1.trans ?_
   rw [← h3, Category.assoc, ← idSection_fac]
   rfl
@@ -184,20 +186,20 @@ lemma morRestrict_idSection {U V : 𝒮} {x y : p.Fiber U} (φ : x ⟶ y) (k : V
 lemma idSection_injective {U : 𝒮} {x y : p.Fiber U} {φ ψ : x ⟶ y}
     (h : idSection p φ = idSection p ψ) : φ = ψ := by
   simpa [idSection] using
-    congrArg (fun t => (pullbackFiberIdIso x).inv ≫ t ≫ (pullbackFiberIdIso y).hom) h
+    congrArg (fun t => (CategoryTheory.Functor.pullbackFiberIdIso x).inv ≫ t ≫ (CategoryTheory.Functor.pullbackFiberIdIso y).hom) h
 
 /-- Every section of `Mor(x, y)` over the identity comes from a morphism of the fibre. -/
 lemma idSection_surjective {U : 𝒮} {x y : p.Fiber U}
-    (m : pullbackFiber p x (𝟙 U) ⟶ pullbackFiber p y (𝟙 U)) :
-    idSection p ((pullbackFiberIdIso x).inv ≫ m ≫ (pullbackFiberIdIso y).hom) = m := by
+    (m : CategoryTheory.Functor.pullbackFiber p x (𝟙 U) ⟶ CategoryTheory.Functor.pullbackFiber p y (𝟙 U)) :
+    idSection p ((CategoryTheory.Functor.pullbackFiberIdIso x).inv ≫ m ≫ (CategoryTheory.Functor.pullbackFiberIdIso y).hom) = m := by
   simp [idSection]
 
 /-- The transport of the chosen pullback along an equality of base morphisms. -/
 lemma fiberInclusion_map_eqToHom_app_comp {U V : 𝒮} {k₁ k₂ : V ⟶ U} (h : k₁ = k₂)
     (y : p.Fiber U) :
     Fiber.fiberInclusion.map
-        ((eqToHom (congrArg (chosenPullbacks p).pullbackFunctor h)).app y) ≫
-      (chosenPullbacks p).map k₂ y = (chosenPullbacks p).map k₁ y := by
+        ((eqToHom (congrArg (CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor h)).app y) ≫
+      (CategoryTheory.Functor.chosenPullbacks p).map k₂ y = (CategoryTheory.Functor.chosenPullbacks p).map k₁ y := by
   subst h
   simp only [eqToHom_refl, NatTrans.id_app]
   exact Category.id_comp _
@@ -206,30 +208,30 @@ lemma fiberInclusion_map_eqToHom_app_comp {U V : 𝒮} {k₁ k₂ : V ⟶ U} (h 
 along `g` which is compatible with the chosen lifts, followed by the chosen lift of `g`. -/
 private lemma pullbackFiberMap_homMk_eq {U V W : 𝒮} (x : p.Fiber U) {g : W ⟶ V} {k : V ⟶ U}
     {m : W ⟶ U} (hm : g ≫ k = m)
-    (θ : (chosenPullbacks p).obj m x ⟶ (chosenPullbacks p).obj g ((chosenPullbacks p).obj k x))
-    (hθ : Fiber.fiberInclusion.map θ ≫ (chosenPullbacks p).map g ((chosenPullbacks p).obj k x) ≫
-      (chosenPullbacks p).map k x = (chosenPullbacks p).map m x) :
-    pullbackFiberMap p x (Over.homMk g hm : Over.mk m ⟶ Over.mk k) =
-      Fiber.fiberInclusion.map θ ≫ (chosenPullbacks p).map g ((chosenPullbacks p).obj k x) := by
+    (θ : (CategoryTheory.Functor.chosenPullbacks p).obj m x ⟶ (CategoryTheory.Functor.chosenPullbacks p).obj g ((CategoryTheory.Functor.chosenPullbacks p).obj k x))
+    (hθ : Fiber.fiberInclusion.map θ ≫ (CategoryTheory.Functor.chosenPullbacks p).map g ((CategoryTheory.Functor.chosenPullbacks p).obj k x) ≫
+      (CategoryTheory.Functor.chosenPullbacks p).map k x = (CategoryTheory.Functor.chosenPullbacks p).map m x) :
+    CategoryTheory.Functor.pullbackFiberMap p x (Over.homMk g hm : Over.mk m ⟶ Over.mk k) =
+      Fiber.fiberInclusion.map θ ≫ (CategoryTheory.Functor.chosenPullbacks p).map g ((CategoryTheory.Functor.chosenPullbacks p).obj k x) := by
   have h0 : p.IsHomLift (𝟙 W ≫ g) (Fiber.fiberInclusion.map θ ≫
-      (chosenPullbacks p).map g ((chosenPullbacks p).obj k x)) := by
+      (CategoryTheory.Functor.chosenPullbacks p).map g ((CategoryTheory.Functor.chosenPullbacks p).obj k x)) := by
     have : p.IsHomLift (𝟙 W) (Fiber.fiberInclusion.map θ) := θ.property
     infer_instance
   rw [Category.id_comp] at h0
-  have h1 : p.IsHomLift g (pullbackFiberMap p x (Over.homMk g hm : Over.mk m ⟶ Over.mk k)) :=
-    pullbackFiberMap_isHomLift p x (Over.homMk g hm : Over.mk m ⟶ Over.mk k)
+  have h1 : p.IsHomLift g (CategoryTheory.Functor.pullbackFiberMap p x (Over.homMk g hm : Over.mk m ⟶ Over.mk k)) :=
+    CategoryTheory.Functor.pullbackFiberMap_isHomLift p x (Over.homMk g hm : Over.mk m ⟶ Over.mk k)
   have h2 : p.IsStronglyCartesian k (IsPreFibered.pullbackMap x.property k) := inferInstance
   refine @IsStronglyCartesian.ext _ _ _ _ p _ _ _ _ k (IsPreFibered.pullbackMap x.property
       k) h2 _ _ g
     _ _ h1 h0 ?_
-  exact (pullbackFiberMap_fac p x _).trans (hθ.symm.trans (Category.assoc _ _ _).symm)
+  exact (CategoryTheory.Functor.pullbackFiberMap_fac p x _).trans (hθ.symm.trans (Category.assoc _ _ _).symm)
 
 /-- The restriction map of the chosen pullbacks along `homMk g`, for a composite `g ≫ k`. -/
 lemma pullbackFiberMap_homMk_comp {U V W : 𝒮} (x : p.Fiber U) (g : W ⟶ V) (k : V ⟶ U) :
-    pullbackFiberMap p x (Over.homMk g rfl : Over.mk (g ≫ k) ⟶ Over.mk k) =
-      Fiber.fiberInclusion.map ((chosenPullbacks p).objCompIso g k x).hom ≫
-        (chosenPullbacks p).map g ((chosenPullbacks p).obj k x) :=
-  pullbackFiberMap_homMk_eq p x rfl _ ((chosenPullbacks p).objCompIso_hom_fac g k x)
+    CategoryTheory.Functor.pullbackFiberMap p x (Over.homMk g rfl : Over.mk (g ≫ k) ⟶ Over.mk k) =
+      Fiber.fiberInclusion.map ((CategoryTheory.Functor.chosenPullbacks p).objCompIso g k x).hom ≫
+        (CategoryTheory.Functor.chosenPullbacks p).map g ((CategoryTheory.Functor.chosenPullbacks p).obj k x) :=
+  pullbackFiberMap_homMk_eq p x rfl _ ((CategoryTheory.Functor.chosenPullbacks p).objCompIso_hom_fac g k x)
 
 variable {X X' Y Y' : 𝒮} (f : X ⟶ Y) (i : X ⟶ X') (b : Y ⟶ Y') (a : X' ⟶ Y')
   (w : f ≫ b = i ≫ a)
@@ -238,10 +240,10 @@ variable {X X' Y Y' : 𝒮} (f : X ⟶ Y) (i : X ⟶ X') (b : Y ⟶ Y') (a : X' 
 `i` and `a`, is the composite of the chosen lifts along `f` and `b`. -/
 lemma fiberSquareComparison_iso_fac (y : p.Fiber Y') :
     Fiber.fiberInclusion.map
-        ((Deformation.Artin.fiberSquareComparison p (chosenPullbacks p) f i b a w).obj y).iso.hom ≫
-      (chosenPullbacks p).map i ((chosenPullbacks p).obj a y) ≫ (chosenPullbacks p).map a y =
-    (chosenPullbacks p).map f ((chosenPullbacks p).obj b y) ≫ (chosenPullbacks p).map b y := by
-  let c := chosenPullbacks p
+        ((Deformation.Artin.fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p) f i b a w).obj y).iso.hom ≫
+      (CategoryTheory.Functor.chosenPullbacks p).map i ((CategoryTheory.Functor.chosenPullbacks p).obj a y) ≫ (CategoryTheory.Functor.chosenPullbacks p).map a y =
+    (CategoryTheory.Functor.chosenPullbacks p).map f ((CategoryTheory.Functor.chosenPullbacks p).obj b y) ≫ (CategoryTheory.Functor.chosenPullbacks p).map b y := by
+  let c := CategoryTheory.Functor.chosenPullbacks p
   let A := (c.objCompIso f b y).inv
   let E : c.obj (f ≫ b) y ⟶ c.obj (i ≫ a) y := (eqToHom (congrArg c.pullbackFunctor w)).app y
   let C := (c.objCompIso i a y).hom
@@ -272,23 +274,23 @@ lemma fiberSquareComparison_iso_fac (y : p.Fiber Y') :
 /-- The two components of a morphism of the two-fibre product of fibres have the same
 restriction to the corner `X`, read as sections of `Mor`. -/
 lemma morRestrict_snd_eq_morRestrict_fst {y₁ y₂ : p.Fiber Y'}
-    (α : (chosenPullbacks p).obj b y₁ ⟶ (chosenPullbacks p).obj b y₂)
-    (β : (chosenPullbacks p).obj a y₁ ⟶ (chosenPullbacks p).obj a y₂)
-    (hαβ : (chosenPullbacks p).homMap f α ≫
-        ((Deformation.Artin.fiberSquareComparison p (chosenPullbacks p) f i b a w).obj y₂).iso.hom =
-      ((Deformation.Artin.fiberSquareComparison p (chosenPullbacks p) f i b a w).obj y₁).iso.hom ≫
-        (chosenPullbacks p).homMap i β) :
-    morRestrict p y₁ y₂ (Over.homMk i rfl : Over.mk (i ≫ a) ⟶ Over.mk a) β =
-      morRestrict p y₁ y₂ (Over.homMk f w : Over.mk (i ≫ a) ⟶ Over.mk b) α := by
-  let c := chosenPullbacks p
+    (α : (CategoryTheory.Functor.chosenPullbacks p).obj b y₁ ⟶ (CategoryTheory.Functor.chosenPullbacks p).obj b y₂)
+    (β : (CategoryTheory.Functor.chosenPullbacks p).obj a y₁ ⟶ (CategoryTheory.Functor.chosenPullbacks p).obj a y₂)
+    (hαβ : (CategoryTheory.Functor.chosenPullbacks p).homMap f α ≫
+        ((Deformation.Artin.fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p) f i b a w).obj y₂).iso.hom =
+      ((Deformation.Artin.fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p) f i b a w).obj y₁).iso.hom ≫
+        (CategoryTheory.Functor.chosenPullbacks p).homMap i β) :
+    CategoryTheory.Functor.morRestrict p y₁ y₂ (Over.homMk i rfl : Over.mk (i ≫ a) ⟶ Over.mk a) β =
+      CategoryTheory.Functor.morRestrict p y₁ y₂ (Over.homMk f w : Over.mk (i ≫ a) ⟶ Over.mk b) α := by
+  let c := CategoryTheory.Functor.chosenPullbacks p
   let F := Deformation.Artin.fiberSquareComparison p c f i b a w
   let ι : ∀ {T : 𝒮}, p.Fiber T ⥤ 𝒳 := fun {T} => Fiber.fiberInclusion
   have hcart : p.IsCartesian (i ≫ a) (IsPreFibered.pullbackMap y₂.property (i ≫ a)) := inferInstance
-  refine fiber_hom_ext_of_cartesian (i ≫
+  refine CategoryTheory.Functor.fiber_hom_ext_of_cartesian (i ≫
       a) (IsPreFibered.pullbackMap y₂.property (i ≫ a)) hcart _ _ ?_
-  refine (morRestrict_fac p y₁ y₂ (Over.homMk i rfl : Over.mk (i ≫ a) ⟶ Over.mk a) β).trans
-    (Eq.trans ?_ (morRestrict_fac p y₁ y₂ (Over.homMk f w : Over.mk (i ≫ a) ⟶ Over.mk b) α).symm)
-  have hA : pullbackFiberMap p y₁ (Over.homMk i rfl : Over.mk (i ≫ a) ⟶ Over.mk a) =
+  refine (CategoryTheory.Functor.morRestrict_fac p y₁ y₂ (Over.homMk i rfl : Over.mk (i ≫ a) ⟶ Over.mk a) β).trans
+    (Eq.trans ?_ (CategoryTheory.Functor.morRestrict_fac p y₁ y₂ (Over.homMk f w : Over.mk (i ≫ a) ⟶ Over.mk b) α).symm)
+  have hA : CategoryTheory.Functor.pullbackFiberMap p y₁ (Over.homMk i rfl : Over.mk (i ≫ a) ⟶ Over.mk a) =
       ι.map (c.objCompIso i a y₁).hom ≫ c.map i (c.obj a y₁) :=
     pullbackFiberMap_homMk_comp p y₁ i a
   let Q : ∀ y : p.Fiber Y', c.obj f (c.obj b y) ≅ c.obj i (c.obj a y) := fun y => (F.obj y).iso
@@ -298,7 +300,7 @@ lemma morRestrict_snd_eq_morRestrict_fst {y₁ y₂ : p.Fiber Y'}
       c.map i (c.obj a y) ≫ c.map a y := fun y => by
     rw [← eQ y, ← Category.assoc, ← ι.map_comp, Iso.inv_hom_id, ι.map_id, Category.id_comp]
   let θ : c.obj (i ≫ a) y₁ ⟶ c.obj f (c.obj b y₁) := (c.objCompIso i a y₁).hom ≫ (Q y₁).inv
-  have hB : pullbackFiberMap p y₁ (Over.homMk f w : Over.mk (i ≫ a) ⟶ Over.mk b) =
+  have hB : CategoryTheory.Functor.pullbackFiberMap p y₁ (Over.homMk f w : Over.mk (i ≫ a) ⟶ Over.mk b) =
       ι.map θ ≫ c.map f (c.obj b y₁) := by
     refine pullbackFiberMap_homMk_eq p y₁ w θ ?_
     rw [ι.map_comp, Category.assoc, eQ' y₁]
@@ -337,7 +339,7 @@ lemma morRestrict_snd_eq_morRestrict_fst {y₁ y₂ : p.Fiber Y'}
 
 end FiberComputations
 
-open Functor in
+open _root_.Functor _root_.CategoryTheory.Functor in
 /-- **Restriction to a thickening-and-affine pushout is fully faithful.** Let `X ⟶ X'` be a
 thickening and `X ⟶ Y` an affine morphism of schemes over `S` with pushout `Y'`, and let `𝒳` be
 a category fibred in groupoids over the big fppf site of `S` whose isomorphism presheaves are
@@ -349,57 +351,57 @@ This is the first half of the proof of Stacks 07WN: a morphism over `Y'` is a se
 algebraic space `Isom` over `Y'`, and sections of an algebraic space glue along the pushout by
 Stacks 07SY. -/
 theorem fiberSquareComparison_full_and_faithful
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicSpaceIsomPresheaf B S hS 𝒳)
     {X X' Y Y' : BigFppfOver B S hS}
     (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y') (b : Y ⟶ Y') (w : i ≫ a = f ≫ b)
     (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i))
-    [IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
+    [AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
     (hsq : IsPushout ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f)
       ((BigFppfOver.toScheme B S hS).map a)
       ((BigFppfOver.toScheme B S hS).map b)) :
     letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-    (Deformation.Artin.fiberSquareComparison 𝒳.val.p (𝒳.val.p.chosenPullbacks)
+    (Deformation.Artin.fiberSquareComparison 𝒳.val.p ((CategoryTheory.Functor.chosenPullbacks 𝒳.val.p))
       f i b a w.symm).Full ∧
-    (Deformation.Artin.fiberSquareComparison 𝒳.val.p (𝒳.val.p.chosenPullbacks)
+    (Deformation.Artin.fiberSquareComparison 𝒳.val.p ((CategoryTheory.Functor.chosenPullbacks 𝒳.val.p))
       f i b a w.symm).Faithful := by
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   set p := 𝒳.val.p
-  set c := p.chosenPullbacks
+  set c := (CategoryTheory.Functor.chosenPullbacks p)
   have hgrp := 𝒳.isFiberedInGroupoids.fiber_isGroupoid
   let iX : Over.mk (i ≫ a) ⟶ Over.mk a := Over.homMk i rfl
   let fX : Over.mk (i ≫ a) ⟶ Over.mk b := Over.homMk f w.symm
   let aX : Over.mk a ⟶ Over.mk (𝟙 Y') := Over.homMk a (Category.comp_id a)
   let bX : Over.mk b ⟶ Over.mk (𝟙 Y') := Over.homMk b (Category.comp_id b)
   have hsqX : iX ≫ aX = fX ≫ bX := Over.OverMorphism.ext w
-  have : IsAffineHom ((BigFppfOver.toScheme B S hS).map fX.left) :=
-    ‹IsAffineHom ((BigFppfOver.toScheme B S hS).map f)›
-  have glue : ∀ (y₁ y₂ : p.Fiber Y') (sX' : (p.isomPresheaf y₁ y₂).obj (op (Over.mk a)))
-      (sY : (p.isomPresheaf y₁ y₂).obj (op (Over.mk b))),
-      (p.isomPresheaf y₁ y₂).map iX.op sX' = (p.isomPresheaf y₁ y₂).map fX.op sY →
-      ∃! s : (p.isomPresheaf y₁ y₂).obj (op (Over.mk (𝟙 Y'))),
-        (p.isomPresheaf y₁ y₂).map aX.op s = sX' ∧ (p.isomPresheaf y₁ y₂).map bX.op s = sY := by
+  have : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map fX.left) :=
+    ‹AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f)›
+  have glue : ∀ (y₁ y₂ : p.Fiber Y') (sX' : ((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).obj (op (Over.mk a)))
+      (sY : ((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).obj (op (Over.mk b))),
+      ((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).map iX.op sX' = ((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).map fX.op sY →
+      ∃! s : ((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).obj (op (Over.mk (𝟙 Y'))),
+        ((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).map aX.op s = sX' ∧ ((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).map bX.op s = sY := by
     intro y₁ y₂ sX' sY hc
     obtain ⟨F, hF, ⟨e⟩⟩ := h𝒳 Y' y₁ y₂
-    exact existsUnique_section_over B S hS (p.isomPresheaf y₁ y₂) F hF e iX fX aX bX hi hsq
+    exact existsUnique_section_over B S hS ((CategoryTheory.Functor.isomPresheaf p y₁ y₂)) F hF e iX fX aX bX hi hsq
       sX' sY hc
   let toSec : ∀ {y₁ y₂ : p.Fiber Y'} (φ : y₁ ⟶ y₂),
-      (p.isomPresheaf y₁ y₂).obj (op (Over.mk (𝟙 Y'))) := fun {y₁ y₂} φ =>
+      ((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).obj (op (Over.mk (𝟙 Y'))) := fun {y₁ y₂} φ =>
     ⟨idSection p φ, (hgrp Y').all_isIso _⟩
   have resA : ∀ {y₁ y₂ : p.Fiber Y'} (φ : y₁ ⟶ y₂),
-      ((p.isomPresheaf y₁ y₂).map aX.op (toSec φ)).val = c.homMap a φ := fun φ =>
+      (((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).map aX.op (toSec φ)).val = c.homMap a φ := fun φ =>
     morRestrict_idSection p φ a
   have resB : ∀ {y₁ y₂ : p.Fiber Y'} (φ : y₁ ⟶ y₂),
-      ((p.isomPresheaf y₁ y₂).map bX.op (toSec φ)).val = c.homMap b φ := fun φ =>
+      (((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).map bX.op (toSec φ)).val = c.homMap b φ := fun φ =>
     morRestrict_idSection p φ b
   refine ⟨⟨fun {y₁ y₂} ψ => ?_⟩, ⟨fun {y₁ y₂} φ₁ φ₂ hφ => ?_⟩⟩
-  · let sX' : (p.isomPresheaf y₁ y₂).obj (op (Over.mk a)) := ⟨ψ.snd, (hgrp _).all_isIso _⟩
-    let sY : (p.isomPresheaf y₁ y₂).obj (op (Over.mk b)) := ⟨ψ.fst, (hgrp _).all_isIso _⟩
-    have hc : (p.isomPresheaf y₁ y₂).map iX.op sX' = (p.isomPresheaf y₁ y₂).map fX.op sY :=
+  · let sX' : ((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).obj (op (Over.mk a)) := ⟨ψ.snd, (hgrp _).all_isIso _⟩
+    let sY : ((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).obj (op (Over.mk b)) := ⟨ψ.fst, (hgrp _).all_isIso _⟩
+    have hc : ((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).map iX.op sX' = ((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).map fX.op sY :=
       Subtype.ext (morRestrict_snd_eq_morRestrict_fst p f i b a w.symm ψ.fst ψ.snd ψ.w)
     obtain ⟨s, ⟨hs₁, hs₂⟩, -⟩ := glue y₁ y₂ sX' sY hc
-    let φ : y₁ ⟶ y₂ := (pullbackFiberIdIso y₁).inv ≫ s.val ≫ (pullbackFiberIdIso y₂).hom
+    let φ : y₁ ⟶ y₂ := (CategoryTheory.Functor.pullbackFiberIdIso y₁).inv ≫ s.val ≫ (CategoryTheory.Functor.pullbackFiberIdIso y₂).hom
     have hφ : toSec φ = s := Subtype.ext (idSection_surjective p s.val)
     refine ⟨φ, ?_⟩
     apply CategoricalPullback.hom_ext
@@ -409,8 +411,8 @@ theorem fiberSquareComparison_full_and_faithful
       rw [← resA, hφ, hs₁]
   · have h₁ : c.homMap b φ₁ = c.homMap b φ₂ := congrArg CategoricalPullback.Hom.fst hφ
     have h₂ : c.homMap a φ₁ = c.homMap a φ₂ := congrArg CategoricalPullback.Hom.snd hφ
-    have hc : (p.isomPresheaf y₁ y₂).map iX.op ((p.isomPresheaf y₁ y₂).map aX.op (toSec φ₁)) =
-        (p.isomPresheaf y₁ y₂).map fX.op ((p.isomPresheaf y₁ y₂).map bX.op (toSec φ₁)) := by
+    have hc : ((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).map iX.op (((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).map aX.op (toSec φ₁)) =
+        ((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).map fX.op (((CategoryTheory.Functor.isomPresheaf p y₁ y₂)).map bX.op (toSec φ₁)) := by
       rw [← Functor.map_comp_apply, ← Functor.map_comp_apply, ← op_comp, ← op_comp, hsqX]
     obtain ⟨s, -, huniq⟩ := glue y₁ y₂ _ _ hc
     have e₂ := huniq (toSec φ₂) ⟨Subtype.ext (by rw [resA, resA, h₂]),
@@ -429,19 +431,20 @@ theorem fiberSquareComparison_full_and_faithful_of_isAlgebraicStack.{w'}
     {X X' Y Y' : BigFppfOver B S hS}
     (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y') (b : Y ⟶ Y') (w : i ≫ a = f ≫ b)
     (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i))
-    [IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
+    [AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
     (hsq : IsPushout ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f)
       ((BigFppfOver.toScheme B S hS).map a)
       ((BigFppfOver.toScheme B S hS).map b)) :
     letI : 𝒵.p.IsFibered := (Classical.choose h𝒵).isFibered
-    (Deformation.Artin.fiberSquareComparison 𝒵.p (𝒵.p.chosenPullbacks) f i b a w.symm).Full ∧
-    (Deformation.Artin.fiberSquareComparison 𝒵.p (𝒵.p.chosenPullbacks) f i b a
+    (Deformation.Artin.fiberSquareComparison 𝒵.p ((CategoryTheory.Functor.chosenPullbacks 𝒵.p)) f i b a w.symm).Full ∧
+    (Deformation.Artin.fiberSquareComparison 𝒵.p ((CategoryTheory.Functor.chosenPullbacks 𝒵.p)) f i b a
       w.symm).Faithful := by
-  let 𝒳 := CatFiberedInGroupoids.mk 𝒵 (Classical.choose h𝒵)
+  let 𝒳 := CategoryTheory.CatFiberedInGroupoids.mk 𝒵 (Classical.choose h𝒵)
   exact fiberSquareComparison_full_and_faithful B S hS 𝒳
     ((hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳).mp
       (Classical.choose_spec h𝒵).2.1)
     i f a b w hi hsq
 
 end AlgebraicGeometry.Stack.ThickeningPushout
+end Stacks

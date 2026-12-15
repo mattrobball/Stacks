@@ -133,12 +133,12 @@ end Modules
 
 section Lisse
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {R S : Type} [CommRing R] [CommRing S] [Finite R] [Finite S] (ρ : R →+* S)
 
 /-- **`res_ρ ℱ_P ≅ ℱ_{res_ρ P}`** on Mathlib's small étale site. -/
 def lisseEtaleSheafRestrictScalarsModuleIso
-    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} S (EtaleFundamentalGroup X.obj x)) :
+    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} S (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)) :
     (etaleModuleRestrictScalars ρ X.obj).obj ((lisseEtaleSheaf B X x S).obj P) ≅
       (lisseEtaleSheaf B X x R).obj (finiteTypeContinuousModuleRestrictScalars ρ P) :=
   lisseEtaleSheafRestrictScalarsIso B X x ρ (Iso.refl _) fun _ => rfl
@@ -152,7 +152,7 @@ section RestrictScalars
 attribute [local instance] HasDerivedCategory.standard
 
 variable {R S : Type} [CommRing R] [CommRing S] (ρ : R →+* S) {k : Type u} [Field k] [Fintype k]
-  {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f)) (kbar : Type u)
+  {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u)
   [Field kbar] [Algebra k kbar]
 
 /-- **`Hⁱ_c(X_k̄, G)|_R ≅ Hⁱ_c(X_k̄, res_ρ G)`** for a sheaf `G` of `S`-modules ([Tag 03V2]'s
@@ -197,25 +197,25 @@ end Stacks.EtaleCohomology
 
 namespace Stacks.ArtinSchreier
 
-open Polynomial Stacks.EtaleCohomology
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial Stacks.EtaleCohomology
 
 /-! ### The counting argument over `ℤ/p` on the affine line -/
 
 section Counting
 
-variable (k : Type u) [Field k] [Fintype k] (B : BigEtaleSite.{u})
+variable (k : Type u) [Field k] [Fintype k] (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- **`Hⁱ_c(𝔸¹_k̄, ℱ_M) = 0` over the field `ℤ/p`** for a finite `ℤ/p`-module `M` on which
 `π₁(𝔸¹_k)` acts through the character of the Artin–Schreier cover by an action of `k` without
 invariants, `p ∤ q`. -/
 theorem subsingleton_compactSupportSheafCohomology_affineLine_torsor_character (p : ℕ)
     [Fact p.Prime] (hp : IsUnit (Fintype.card k : ZMod p))
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k)))
-    (x : GeometricPoint (Spec (.of k[X])))
-    (p₀ : (finiteEtaleFiberFunctor x).obj (cover k k[X] Polynomial.X))
-    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod p) (EtaleFundamentalGroup _ x))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k)))
+    (x : AlgebraicGeometry.GeometricPoint (Spec (.of k[X])))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k k[X] Polynomial.X))
+    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod p) (AlgebraicGeometry.EtaleFundamentalGroup _ x))
     (ρK : Multiplicative k →* Module.End (ZMod p) M.obj.obj.obj.V)
-    (hM : ∀ (σ : EtaleFundamentalGroup _ x) (v : M.obj.obj.obj.V),
+    (hM : ∀ (σ : AlgebraicGeometry.EtaleFundamentalGroup _ x) (v : M.obj.obj.obj.V),
       (M.obj.obj.obj.ρ σ).asHom.hom v = ρK ((torsorCover k k[X] Polynomial.X).character x p₀ σ) v)
     (hfix : ∀ v, ∑ a : k, ρK (Multiplicative.ofAdd a) v = 0) (i : ℤ) :
     Subsingleton ((compactSupportSheafCohomology (ZMod p) (affineLineStructureMap k) j
@@ -224,10 +224,10 @@ theorem subsingleton_compactSupportSheafCohomology_affineLine_torsor_character (
           (ZMod p)).obj M)) := by
   let pU := affineLineStructureMap k
   let U := specObject k[X] B (schemeSizeBelow_spec_polynomial k B)
-  have : IsCurve k pU := isCurve_specPolynomial k
-  have : LocallyOfFiniteType pU := locallyOfFiniteType_specPolynomial k
+  have : AlgebraicGeometry.IsCurve k pU := AlgebraicGeometry.isCurve_specPolynomial k
+  have : LocallyOfFiniteType pU := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   have : Algebra.Smooth k k[X] := {}
-  have : Smooth pU := smooth_Spec_map_algebraMap k k[X]
+  have : Smooth pU := AlgebraicGeometry.smooth_Spec_map_algebraMap k k[X]
   have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   let g : U ⟶ U := ObjectProperty.homMk (affineLineASHom k)
   have : IsFinite (B.inclusion.map g) := inferInstanceAs (IsFinite (affineLineASHom k))
@@ -246,15 +246,15 @@ end Stacks.ArtinSchreier
 
 namespace Stacks.EtaleCohomology
 
-open Polynomial Stacks.ArtinSchreier
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial Stacks.ArtinSchreier
 
 /-! ### Modules killed by a prime: reduction to `ℤ/p` -/
 
 section Prime
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 /-- The affine line as an object of the big étale site. -/
 local notation "𝕌" => specObject k[X] B (schemeSizeBelow_spec_polynomial k B)
@@ -268,7 +268,7 @@ local notation "hχ" =>
 
 /-- Through any morphism `ℤ/n → R`, a scalar acts on an `R`-module as the natural number it
 represents. -/
-theorem zmod_smul_eq_val_nsmul_of_ringHom {n : ℕ} [NeZero n] {R : Type*} [Ring R]
+theorem zmod_smul_eq_val_nsmul_of_ringHom {n : ℕ} [NeZero n] {R : Type*} [_root_.Ring R]
     (σ : ZMod n →+* R) {M : Type*} [AddCommGroup M] [Module R M] (c : ZMod n) (v : M) :
     σ c • v = c.val • v := by
   rw [← ZMod.natCast_zmod_val c, map_natCast, Nat.cast_smul_eq_nsmul,
@@ -276,7 +276,7 @@ theorem zmod_smul_eq_val_nsmul_of_ringHom {n : ℕ} [NeZero n] {R : Type*} [Ring
 
 /-- Multiplication by a scalar `c` of `R` on an `R`-module carrying a `ℤ/n`-module structure, as a
 `ℤ/n`-linear map. -/
-def scalarZModLinearMap {n : ℕ} [NeZero n] {R : Type*} [Ring R] {M : Type*} [AddCommGroup M]
+def scalarZModLinearMap {n : ℕ} [NeZero n] {R : Type*} [_root_.Ring R] {M : Type*} [AddCommGroup M]
     [Module R M] [Module (ZMod n) M] (c : R) : M →ₗ[ZMod n] M where
   toFun v := c • v
   map_add' := smul_add c
@@ -285,7 +285,7 @@ def scalarZModLinearMap {n : ℕ} [NeZero n] {R : Type*} [Ring R] {M : Type*} [A
     simpa only [Nat.cast_smul_eq_nsmul] using smul_comm c z.val v
 
 /-- `scalarZModLinearMap c` sends `v` to `c • v`. -/
-theorem scalarZModLinearMap_apply {n : ℕ} [NeZero n] {R : Type*} [Ring R] {M : Type*}
+theorem scalarZModLinearMap_apply {n : ℕ} [NeZero n] {R : Type*} [_root_.Ring R] {M : Type*}
     [AddCommGroup M] [Module R M] [Module (ZMod n) M] (c : R) (v : M) :
     scalarZModLinearMap (n := n) c v = c • v :=
   rfl
@@ -295,7 +295,7 @@ Artin–Schreier character, as a finite continuous `ℤ/p`-module.** -/
 def artinSchreierPrimeTwist (p : ℕ) [Fact p.Prime] (W : Type (u + 1)) [AddCommGroup W]
     [Module Λ W] [Module (ZMod p) W] [Finite W] :
     FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod p)
-      (EtaleFundamentalGroup (Spec (.of k[X])) (affineLineOrigin k)) :=
+      (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of k[X])) (affineLineOrigin k)) :=
   ⟨ofRepresentation (R := ZMod p) (M := W)
       { toFun := fun g => scalarZModLinearMap (n := p) (χ g : Λ)
         map_one' := by
@@ -315,7 +315,7 @@ include ψ in
 prime**, `W_χ` the twist of `W` by the Artin–Schreier character and `∑ ψ = 0`. -/
 theorem subsingleton_compactSupportSheafCohomology_lisseEtaleSheaf_characterTwist_of_zmod
     (hψ : ∑ a : k, ψ a = 0) (p : ℕ) [Fact p.Prime] (hp : IsUnit (Fintype.card k : ZMod p))
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k))) (W : Type (u + 1))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) (W : Type (u + 1))
     [AddCommGroup W] [Module Λ W] [Module (ZMod p) W] [Finite W] (i : ℤ) :
     Subsingleton ((compactSupportSheafCohomology Λ (affineLineStructureMap k) j
       (AlgebraicClosure k) i).obj ((lisseEtaleSheaf B 𝕌 (affineLineOrigin k) Λ).obj
@@ -382,8 +382,8 @@ section Tensor
 attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 /-- The affine line as an object of the big étale site. -/
 local notation "𝕌" => specObject k[X] B (schemeSizeBelow_spec_polynomial k B)
@@ -410,7 +410,7 @@ theorem nonempty_constantSheaf_tensor_affineLineArtinSchreierSheaf_iso (M : Modu
         affineLineArtinSchreierSheaf k Λ ψ B p₀ ≅
       (lisseEtaleSheaf B 𝕌 (affineLineOrigin k) Λ).obj
         (characterTwistContinuousModule Λ χ hχ M)) := by
-  let G := EtaleFundamentalGroup (Spec (.of k[X])) (affineLineOrigin k)
+  let G := AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of k[X])) (affineLineOrigin k)
   let M₁ := characterTwistContinuousModule Λ (1 : G →* Λˣ) (isOpen_ker_one Λ) M
   let Lχ := characterContinuousModule Λ χ hχ
   let Mχ := characterTwistContinuousModule Λ χ hχ M
@@ -452,8 +452,8 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
   HasDerivedCategory.standard
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 /-- **`M ↦ M ⊗ L_ψ`**, from finite `Λ`-modules to sheaves on `𝔸¹_k`: an exact functor. -/
 abbrev constantTensorArtinSchreier :
@@ -466,7 +466,7 @@ include ψ in
 `∑ ψ = 0`. -/
 theorem subsingleton_compactSupportSheafCohomology_constantSheaf_tensor_affineLineArtinSchreierSheaf
     (hψ : ∑ a : k, ψ a = 0) (hq : IsUnit (Fintype.card k : Λ))
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k))) (M : ModuleCat.{u + 1} Λ)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) (M : ModuleCat.{u + 1} Λ)
     [Finite M] (i : ℤ) :
     Subsingleton ((compactSupportSheafCohomology Λ (affineLineStructureMap k) j
       (AlgebraicClosure k) i).obj
@@ -563,13 +563,13 @@ commutative ring `Λ` in which `q` is invertible and an additive character `ψ` 
 ([Laumon, 1.2.2.1]). -/
 theorem isZero_derivedLowerShriek_constantSheaf_tensor_affineLineArtinSchreierSheaf
     (hψ : ∑ a : k, ψ a = 0) (hq : IsUnit (Fintype.card k : Λ))
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k))) (M : ModuleCat.{u + 1} Λ)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) (M : ModuleCat.{u + 1} Λ)
     [Finite M] :
     IsZero ((derivedLowerShriek.{u, 0} (affineLineStructureMap k) j Λ).obj
       ((DerivedCategory.Plus.singleFunctor _ 0).obj
         (etaleModuleConstantSheaf Λ M (Spec (.of k[X])) ⊗
           affineLineArtinSchreierSheaf k Λ ψ B p₀))) := by
-  have : LocallyOfFiniteType (affineLineStructureMap k) := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType (affineLineStructureMap k) := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   exact isZero_derivedLowerShriek_single_of_forall_subsingleton Λ (affineLineStructureMap k) j _
     fun i =>
       subsingleton_compactSupportSheafCohomology_constantSheaf_tensor_affineLineArtinSchreierSheaf

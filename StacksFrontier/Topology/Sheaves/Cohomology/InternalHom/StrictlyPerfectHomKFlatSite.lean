@@ -64,13 +64,15 @@ inlines its value, so the statement is the one it would be without it.
 * [Stacks Project, Lemma 20.49.11 (Tag 0BYT)](https://stacks.math.columbia.edu/tag/0BYT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
   curriedTensorPreservesZeroMorphisms curriedTensorObjPreservesZeroMorphisms
@@ -145,3 +147,4 @@ theorem isKFlat_sheafHomComplex_of_isKFlat
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

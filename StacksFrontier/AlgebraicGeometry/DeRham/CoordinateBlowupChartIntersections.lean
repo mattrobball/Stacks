@@ -60,18 +60,18 @@ abbrev centreSection (j : Fin n) :
 
 /-- **The standard chart `L_j`** of the coordinate blowup at the coordinate `y_j`. -/
 abbrev chart (j : Fin n) : (coordinateBlowup R m n).Opens :=
-  (blowUpChartOpen (Stacks.MoreMorphisms.coordinateIdeal R m n)
+  (AlgebraicGeometry.blowUpChartOpen (Stacks.MoreMorphisms.coordinateIdeal R m n)
     (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n j)).val
 
 /-- The chart `L_j` is an affine open. -/
 theorem isAffineOpen_chart (j : Fin n) : IsAffineOpen (chart R m n j) :=
-  (blowUpChartOpen (Stacks.MoreMorphisms.coordinateIdeal R m n)
+  (AlgebraicGeometry.blowUpChartOpen (Stacks.MoreMorphisms.coordinateIdeal R m n)
     (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n j)).property
 
 /-- Pulling a function on `X` back to the chart `L_j`. -/
 abbrev chartMap (j : Fin n) :
     Γ(coordinateAmbient R m n, ⊤) ⟶ Γ(coordinateBlowup R m n, chart R m n j) :=
-  blowUpChartMap (Stacks.MoreMorphisms.coordinateIdeal R m n)
+  AlgebraicGeometry.blowUpChartMap (Stacks.MoreMorphisms.coordinateIdeal R m n)
     (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n j)
 
 /-- The coordinate `y_j` as a global function on `X`. -/
@@ -89,7 +89,7 @@ theorem ideal_top_eq_span :
 /-- **The `n` standard charts cover the blowup**, as soon as there is at least one of them. -/
 theorem iSup_chart (hn : 0 < n) : ⨆ j, chart R m n j = ⊤ := by
   classical
-  have h := iSup_blowUpChartOpen (Stacks.MoreMorphisms.coordinateIdeal R m n)
+  have h := AlgebraicGeometry.iSup_blowUpChartOpen (Stacks.MoreMorphisms.coordinateIdeal R m n)
     (Stacks.MoreMorphisms.topAffineOpen R m n) (Finset.univ.image (centreSection R m n))
     (Finset.univ_nonempty_iff.2 ⟨⟨0, hn⟩⟩ |>.image _) (by
       refine Eq.trans ?_ (ideal_top_eq_span R m n).symm
@@ -98,7 +98,7 @@ theorem iSup_chart (hn : 0 < n) : ⨆ j, chart R m n j = ⊤ := by
   rw [Finset.iSup_finset_image] at h
   refine eq_top_iff.2 ?_
   have htop : (⊤ : (coordinateBlowup R m n).Opens) ≤
-      blowUpToBase (Stacks.MoreMorphisms.coordinateIdeal R m n) ⁻¹ᵁ
+      AlgebraicGeometry.blowUpToBase (Stacks.MoreMorphisms.coordinateIdeal R m n) ⁻¹ᵁ
         (Stacks.MoreMorphisms.topAffineOpen R m n).val := fun _ _ => trivial
   exact htop.trans (h.symm.le.trans (iSup_le fun j => iSup_le fun _ =>
     le_iSup (fun j => chart R m n j) j))
@@ -114,14 +114,14 @@ theorem coord_mem (k : Fin n) :
 /-- **The ratio `t_{jk} = y_k / y_j`** on the chart `L_j`: a section of `𝒪_L` over `L_j` whose
 product with the pullback of `y_j` is the pullback of `y_k`. -/
 def ratio (j k : Fin n) : Γ(coordinateBlowup R m n, chart R m n j) :=
-  (exists_mul_eq_blowUpChartMap_of_mem_pow (Stacks.MoreMorphisms.coordinateIdeal R m n)
+  (AlgebraicGeometry.exists_mul_eq_blowUpChartMap_of_mem_pow (Stacks.MoreMorphisms.coordinateIdeal R m n)
     (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n j) (coord_mem R m n k)).choose
 
 /-- The defining property of the ratio: `y_k = y_j · t_{jk}` on `L_j`. -/
 theorem chartMap_coord_eq (j k : Fin n) :
     (chartMap R m n j).hom (coord R m n k) =
       ratio R m n j k * (chartMap R m n j).hom (coord R m n j) :=
-  (exists_mul_eq_blowUpChartMap_of_mem_pow (Stacks.MoreMorphisms.coordinateIdeal R m n)
+  (AlgebraicGeometry.exists_mul_eq_blowUpChartMap_of_mem_pow (Stacks.MoreMorphisms.coordinateIdeal R m n)
     (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n j)
     (coord_mem R m n k)).choose_spec.trans ((congrArg (· * _) (pow_one _)).trans (mul_comm _ _))
 
@@ -129,13 +129,13 @@ theorem chartMap_coord_eq (j k : Fin n) :
 theorem chartMap_coord_self_mem_nonZeroDivisors (j : Fin n) :
     (chartMap R m n j).hom (coord R m n j) ∈
       nonZeroDivisors Γ(coordinateBlowup R m n, chart R m n j) :=
-  blowUpChartMap_self_mem_nonZeroDivisors (Stacks.MoreMorphisms.coordinateIdeal R m n)
+  AlgebraicGeometry.blowUpChartMap_self_mem_nonZeroDivisors (Stacks.MoreMorphisms.coordinateIdeal R m n)
     (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n j)
 
 /-- The basic open of the ratio `t_{jk}` lies in the chart `L_k`. -/
 theorem basicOpen_ratio_le (j k : Fin n) :
     (coordinateBlowup R m n).basicOpen (ratio R m n j k) ≤ chart R m n k :=
-  basicOpen_le_blowUpChartOpen (Stacks.MoreMorphisms.coordinateIdeal R m n)
+  AlgebraicGeometry.basicOpen_le_blowUpChartOpen (Stacks.MoreMorphisms.coordinateIdeal R m n)
     (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n j) (centreSection R m n k)
     (ratio R m n j k) (chartMap_coord_eq R m n j k)
 
@@ -169,11 +169,11 @@ quotient `t_{jk}` is a unit there. -/
 theorem chart_inf_chart_le_basicOpen (j k : Fin n) :
     chart R m n j ⊓ chart R m n k ≤ (coordinateBlowup R m n).basicOpen (ratio R m n j k) := by
   rintro x ⟨hxj, hxk⟩
-  have hxU : blowUpToBase (Stacks.MoreMorphisms.coordinateIdeal R m n) x ∈
+  have hxU : AlgebraicGeometry.blowUpToBase (Stacks.MoreMorphisms.coordinateIdeal R m n) x ∈
       (Stacks.MoreMorphisms.topAffineOpen R m n).val := trivial
-  have hj := (mem_blowUpChartOpen_iff (Stacks.MoreMorphisms.coordinateIdeal R m n)
+  have hj := (AlgebraicGeometry.mem_blowUpChartOpen_iff (Stacks.MoreMorphisms.coordinateIdeal R m n)
     (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n j) x hxU).1 hxj
-  have hk := (mem_blowUpChartOpen_iff (Stacks.MoreMorphisms.coordinateIdeal R m n)
+  have hk := (AlgebraicGeometry.mem_blowUpChartOpen_iff (Stacks.MoreMorphisms.coordinateIdeal R m n)
     (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n k) x hxU).1 hxk
   rw [(coordinateBlowup R m n).mem_basicOpen _ x hxj]
   set gj := (coordinateBlowup R m n).presheaf.germ (chart R m n j) x hxj
@@ -182,7 +182,7 @@ theorem chart_inf_chart_le_basicOpen (j k : Fin n) :
   have hgk : (coordinateBlowup R m n).presheaf.germ (chart R m n j) x hxj
       ((chartMap R m n j).hom (coord R m n k)) = t * gj := by
     rw [chartMap_coord_eq R m n j k, map_mul]
-  rw [← germ_blowUpChartMap (Stacks.MoreMorphisms.coordinateIdeal R m n)
+  rw [← AlgebraicGeometry.germ_blowUpChartMap (Stacks.MoreMorphisms.coordinateIdeal R m n)
     (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n j) x hxj] at hj hk
   change _ = Ideal.span {gj} at hj
   change _ = Ideal.span (singleton ((coordinateBlowup R m n).presheaf.germ (chart R m n j) x hxj
@@ -259,7 +259,7 @@ theorem punctured_le_chart (hn : 0 < n) (j : Fin n) : punctured R m n ≤ chart 
   rw [(coordinateBlowup R m n).mem_basicOpen _ x hxk]
   have hj : IsUnit ((coordinateBlowup R m n).presheaf.germ (chart R m n k) x hxk
       ((chartMap R m n k).hom (coord R m n j))) := by
-    rw [germ_blowUpChartMap (Stacks.MoreMorphisms.coordinateIdeal R m n)
+    rw [AlgebraicGeometry.germ_blowUpChartMap (Stacks.MoreMorphisms.coordinateIdeal R m n)
       (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n k) x hxk]
     exact (isUnit_germ_coord R m n hx j).map _
   rw [chartMap_coord_eq R m n k j, map_mul] at hj
@@ -288,11 +288,11 @@ theorem isIso_app_basicOpen_coordProd (hn : 0 < n) :
       (coordinateAmbient R m n).basicOpen (coordProd R m n) := by
     rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
     exact inf_eq_right.2 (basicOpen_coordProd_le_compl_support R m n hn)
-  have h : IsIso ((blowUpToBase (Stacks.MoreMorphisms.coordinateIdeal R m n) ∣_ U).app
+  have h : IsIso ((AlgebraicGeometry.blowUpToBase (Stacks.MoreMorphisms.coordinateIdeal R m n) ∣_ U).app
         (U.ι ⁻¹ᵁ (coordinateAmbient R m n).basicOpen (coordProd R m n))) :=
     inferInstance
   rw [morphismRestrict_app] at h
-  have h2 : IsIso (Scheme.Hom.app (blowUpToBase (Stacks.MoreMorphisms.coordinateIdeal R m n))
+  have h2 : IsIso (Scheme.Hom.app (AlgebraicGeometry.blowUpToBase (Stacks.MoreMorphisms.coordinateIdeal R m n))
       (U.ι ''ᵁ U.ι ⁻¹ᵁ (coordinateAmbient R m n).basicOpen (coordProd R m n))) :=
     @IsIso.of_isIso_comp_right _ _ _ _ _ _ _ (Functor.map_isIso _ _) h
   rwa [hD] at h2
@@ -401,7 +401,7 @@ theorem exists_toFracOf_chart (hn : 0 < n) (j : Fin n)
       z * (chartMap R m n j).hom (coord R m n j) ^ N = (chartMap R m n j).hom a ∧
       toFracOf R m n hn (punctured_le_chart R m n hn j) z * toFrac R m n (coord R m n j) ^ N =
         toFrac R m n a := by
-  obtain ⟨N, a, ha, hz⟩ := exists_mem_pow_mul_eq_blowUpChartMap
+  obtain ⟨N, a, ha, hz⟩ := AlgebraicGeometry.exists_mem_pow_mul_eq_blowUpChartMap
     (Stacks.MoreMorphisms.coordinateIdeal R m n) (Stacks.MoreMorphisms.topAffineOpen R m n)
     (centreSection R m n j) z
   exact ⟨N, a, ha, hz, toFracOf_chart_mul_pow_eq R m n hn j hz⟩
@@ -537,7 +537,7 @@ theorem mem_range_toFracOf_basicOpen_tupleRatio (hn : 0 < n) {p : ℕ} (x : Fin 
     toFracOf R m n hn (punctured_le_basicOpen_tupleRatio R m n hn x)
   have hT : IsUnit (algebraMap Γ(coordinateBlowup R m n, chart R m n (x 0))
       Γ(coordinateBlowup R m n, B) (tupleRatio R m n x)) := IsLocalization.Away.algebraMap_isUnit _
-  obtain ⟨w, hw⟩ := exists_mul_eq_blowUpChartMap_of_mem_pow
+  obtain ⟨w, hw⟩ := AlgebraicGeometry.exists_mul_eq_blowUpChartMap_of_mem_pow
     (Stacks.MoreMorphisms.coordinateIdeal R m n) (Stacks.MoreMorphisms.topAffineOpen R m n)
     (centreSection R m n (x 0)) ha
   have hew : e (algebraMap _ _ w) * toFrac R m n (coord R m n (x 0)) ^ N = toFrac R m n a := by

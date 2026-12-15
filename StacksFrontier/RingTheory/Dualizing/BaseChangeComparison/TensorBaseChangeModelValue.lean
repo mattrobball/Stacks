@@ -49,9 +49,10 @@ chain map.  The two together pin `μ` determinately, so the map `h` here is neve
 * [Stacks Project, Tag 0E1X](https://stacks.math.columbia.edu/tag/0E1X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor MonoidalCategory StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor MonoidalCategory StacksDraft.DerivedHom
 
 universe u v w
 
@@ -59,7 +60,7 @@ namespace StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
 
-open CochainComplex HomComplex in
+open _root_.CochainComplex _root_.CochainComplex.HomComplex in
 /-- **The coevaluation of [stacks 0A63] has a chain-level value.** The coevaluation
 `K ⟶ RHom(L, K ⊗ᴸ L)` is by definition the inverse transpose of the identity of `K ⊗ᴸ L`, so its
 target is a derived tensor product and `derivedHomAdjunctionOverRing_homEquiv_symm_apply` — which
@@ -71,7 +72,7 @@ This is the first factor of the lax monoidal structure map of derived base chang
 `Dualizing.derivedTensorBaseChange_eq`. -/
 theorem tensorHomUnit_eq_model {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{max u v} R)]
-    (K L : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hL : L.KFlat) :
+    (K L : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) :
     ∃ (I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (_ : I.IsKInjective)
       (φ : (derivedScalarEquivalence.{u, v, w} R).functor.obj (DerivedCategory.Q.obj I) ≅
         (derivedHomAdjunctionOverRing.{u, v, w} R).tensor.obj
@@ -150,7 +151,7 @@ is assumed of the target `F.obj (X ⊗ᴸ_R Y)`, which is a derived tensor produ
 theorem derivedTensorBaseChange_eq_model
     (X Y : DerivedCategory (ModuleCat.{max uR uA uM} R)) :
     ∃ (K L I : CochainComplex (ModuleCat.{max uR uA uM} (ULift.{max uR uA uM} A)) ℤ)
-      (hL : L.KFlat)
+      (hL : (Stacks.CochainComplex.KFlat L))
       (α : (derivedScalarEquivalence.{uA, max uR uA uM, max uR uA uM + 1} A).functor.obj
         (DerivedCategory.Q.obj K) ≅ F.obj X)
       (β : (derivedScalarEquivalence.{uA, max uR uA uM, max uR uA uM + 1} A).functor.obj
@@ -185,3 +186,4 @@ theorem derivedTensorBaseChange_eq_model
 end Dualizing
 
 end
+end Stacks

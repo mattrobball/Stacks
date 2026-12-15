@@ -50,9 +50,9 @@ variable {X X' : Scheme.{u}} (γ : X' ⟶ X) {E : X.Modules} {E' : X'.Modules}
           (relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU ∧
       ∀ x : Γ(E, U),
         φ (DirectSum.of ((schemeSheafGradedAlgebra E hqc).sectionPieces U) 1
-            ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x)) =
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x)) =
           DirectSum.of ((schemeSheafGradedAlgebra E' hqc').sectionPieces U') 1
-            ((Scheme.Modules.symmetricAlgebraGen X' E').val.app (op U')
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X' E').val.app (op U')
               (E'.val.map (homOfLE hUU').op
                 (((Scheme.Modules.pullbackPushforwardAdjunction γ).homEquiv E E' u).val.app
                   (op U) x))))

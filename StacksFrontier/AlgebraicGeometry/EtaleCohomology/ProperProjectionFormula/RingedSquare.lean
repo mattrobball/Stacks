@@ -60,11 +60,11 @@ variable (Λ : Type r) [CommRing Λ]
 /-- The composite of the morphisms of étale ringed topoi of `a : X ⟶ Y` and `b : Y ⟶ Z`, as a
 morphism of ringed topoi `(X_étale, Λ̲) ⟶ (Z_étale, Λ̲)`. -/
 abbrev etaleRingedToposHomComp {X Y Z : Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z) :=
-  RingedToposHom.comp (X := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+  AlgebraicGeometry.RingedToposHom.comp (X := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
       (etaleRingedSite.{u, r} Λ X)))
-    (Y := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+    (Y := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
       (etaleRingedSite.{u, r} Λ Y)))
-    (Z := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+    (Z := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
       (etaleRingedSite.{u, r} Λ Z)))
     (etaleRingedToposHom.{u, r} Λ b) (etaleRingedToposHom.{u, r} Λ a)
 
@@ -135,10 +135,10 @@ theorem etaleRingedSiteFSharp_comp :
 morphisms of ringed topoi of `a : X ⟶ Y` and `b : Y ⟶ Z` is 2-isomorphic to the morphism of
 ringed topoi of `a ≫ b`. -/
 def etaleRingedToposHomCompTwoIso :
-    RingedToposHom.TwoIso
-      (A := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+    AlgebraicGeometry.RingedToposHom.TwoIso
+      (A := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
       (etaleRingedSite.{u, r} Λ X)))
-      (B := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (B := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
       (etaleRingedSite.{u, r} Λ Z))) (etaleRingedToposHomComp Λ a b)
       (etaleRingedToposHom.{u, r} Λ (a ≫ b)) where
   e := by
@@ -148,13 +148,13 @@ def etaleRingedToposHomCompTwoIso :
       (etaleSmallModelTopology.{u, r} X)
     exact Functor.sheafPushforwardContinuousIso (etaleSmallModelBaseChangeCompIso.{u, r} a b) _ _ _
   commutes := by
-    have h := RingedToposHom.comp_fSharp_forget (etaleRingedToposHom.{u, r} Λ b)
+    have h := AlgebraicGeometry.RingedToposHom.comp_fSharp_forget (etaleRingedToposHom.{u, r} Λ b)
       (etaleRingedToposHom.{u, r} Λ a)
     refine (congrArg (· ≫ _) h).trans ?_
-    have hb := RingedSite.Hom.forgetFSharp_ringedToposHom (etaleRingedSiteHom.{u, r} Λ b)
-    have ha := RingedSite.Hom.forgetFSharp_ringedToposHom (etaleRingedSiteHom.{u, r} Λ a)
-    have hab := RingedSite.Hom.forgetFSharp_ringedToposHom (etaleRingedSiteHom.{u, r} Λ (a ≫ b))
-    unfold RingedToposHom.forgetFSharp at hb ha hab ⊢
+    have hb := AlgebraicGeometry.RingedSite.Hom.forgetFSharp_ringedToposHom (etaleRingedSiteHom.{u, r} Λ b)
+    have ha := AlgebraicGeometry.RingedSite.Hom.forgetFSharp_ringedToposHom (etaleRingedSiteHom.{u, r} Λ a)
+    have hab := AlgebraicGeometry.RingedSite.Hom.forgetFSharp_ringedToposHom (etaleRingedSiteHom.{u, r} Λ (a ≫ b))
+    unfold AlgebraicGeometry.RingedToposHom.forgetFSharp at hb ha hab ⊢
     rw [hb, ha, hab]
     exact congrArg (sheafCompose (etaleRingedSite.{u, r} Λ Z).J (forget CommRingCat)).map
       (etaleRingedSiteFSharp_comp.{u, r} Λ a b)
@@ -162,10 +162,10 @@ def etaleRingedToposHomCompTwoIso :
 /-- The 2-isomorphism between the morphisms of étale ringed topoi of two equal morphisms of
 schemes: the action on direct images of the identification of the two base change functors. -/
 def etaleRingedToposHomEqTwoIso {a a' : X ⟶ Y} (h : a = a') :
-    RingedToposHom.TwoIso
-      (A := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+    AlgebraicGeometry.RingedToposHom.TwoIso
+      (A := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
       (etaleRingedSite.{u, r} Λ X)))
-      (B := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (B := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
       (etaleRingedSite.{u, r} Λ Y))) (etaleRingedToposHom.{u, r} Λ a)
       (etaleRingedToposHom.{u, r} Λ a') where
   e := Functor.sheafPushforwardContinuousIso
@@ -185,10 +185,10 @@ variable {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') 
 `g' ≫ f = f' ≫ g` the composites `g ∘ f'` and `f ∘ g'` of morphisms of ringed topoi are
 2-isomorphic, through the morphism of ringed topoi of the common composite. -/
 def etaleRingedToposHomSquareTwoIso :
-    RingedToposHom.TwoIso
-      (A := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+    AlgebraicGeometry.RingedToposHom.TwoIso
+      (A := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
       (etaleRingedSite.{u, r} Λ X')))
-      (B := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (B := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
       (etaleRingedSite.{u, r} Λ Y))) (etaleRingedToposHomComp Λ f' g)
       (etaleRingedToposHomComp Λ g' f) :=
   (etaleRingedToposHomCompTwoIso Λ f' g).trans ((etaleRingedToposHomEqTwoIso Λ w.symm).trans

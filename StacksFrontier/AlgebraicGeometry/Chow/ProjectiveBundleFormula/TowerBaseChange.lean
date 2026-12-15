@@ -166,7 +166,7 @@ theorem IsProjectiveTower.of_isPullback {n : ℕ} {P U : Scheme.{u}} {π : P ⟶
     have := hπ
     obtain ⟨i⟩ := hL
     exact .zero π' L' (hsq.isIso_snd_of_isIso)
-      ⟨e ≪≫ (Scheme.Modules.pullback g').mapIso i ≪≫ Scheme.Modules.pullbackUnitIso g'⟩
+      ⟨e ≪≫ (Scheme.Modules.pullback g').mapIso i ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g'⟩
   | @succ P U n π L hL _ _ _ hπ s hD _ hq htower haff ih =>
     have hLp : AlgebraicGeometry.SheafOfModules.IsInvertible P'.sheaf.obj
         P'.ringCatSheaf.property ((Scheme.Modules.pullback g').obj L) :=
@@ -178,7 +178,7 @@ theorem IsProjectiveTower.of_isPullback {n : ℕ} {P U : Scheme.{u}} {π : P ⟶
     have : Flat π' := MorphismProperty.of_isPullback hsq inferInstance
     have : IsProper π' := MorphismProperty.of_isPullback hsq inferInstance
     set D := Stacks.Divisors.zeroScheme P L s with hDdef
-    let s' : Γ(L', ⊤) := Scheme.Modules.Hom.app e.inv ⊤ (pullbackGlobalSections g' L s)
+    let s' : Γ(L', ⊤) := Scheme.Modules.Hom.app e.inv ⊤ (AlgebraicGeometry.pullbackGlobalSections g' L s)
     have hDs' : Stacks.Divisors.zeroScheme P' L' s' = D.comap g' :=
       (AlgebraicGeometry.zeroScheme_eq_of_iso e.symm rfl).symm.trans
         (Stacks.Divisors.zeroScheme_pullback g' L s)
@@ -189,14 +189,14 @@ theorem IsProjectiveTower.of_isPullback {n : ℕ} {P U : Scheme.{u}} {π : P ⟶
       have := hD.2
       rw [← hsq.flip.isoPullback_hom_snd, Scheme.IdealSheafData.comap_comp]
       exact Stacks.Divisors.isPullbackDefined_of_flat _ _
-        (isEffectiveCartierDivisor_comap_pullback π g D hD.1)
+        (AlgebraicGeometry.isEffectiveCartierDivisor_comap_pullback π g D hD.1)
     have hD' : Stacks.Divisors.IsRelativeEffectiveCartierDivisor π' (D.comap g') :=
       ⟨hcart, MorphismProperty.of_isPullback hDsq hD.2⟩
-    have hq' := RelativeDimension.of_isPullback hDsq hq
+    have hq' := AlgebraicGeometry.RelativeDimension.of_isPullback hDsq hq
     have htower' := ih hDsq (pullbackIsoOfComm (comapRestrict_subschemeι D g').symm e)
     have haff' := IsAffineSpaceBundle.of_isPullback
       ((isPullback_morphismRestrict g' (zeroSchemeComplement P L s)).paste_vert hsq) haff
-    refine IsProjectiveTower.succ_of_eq n π' L' (RelativeDimension.of_isPullback hsq hπ) s'
+    refine IsProjectiveTower.succ_of_eq n π' L' (AlgebraicGeometry.RelativeDimension.of_isPullback hsq hπ) s'
       (D.comap g') hDs' hD' hq' htower' _ ?_ haff'
     simp [zeroSchemeComplement, D]
 

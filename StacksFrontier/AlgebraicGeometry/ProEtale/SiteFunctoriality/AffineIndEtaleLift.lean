@@ -68,10 +68,11 @@ Coverings of the affine ind-étale site are the finite small-site covering famil
 * [Stacks Project, Tag 09BK](https://stacks.math.columbia.edu/tag/09BK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
@@ -80,34 +81,34 @@ namespace AlgebraicGeometry.ProEtale
 variable (B : BigProetaleSite.{u}) {X Z : B.Scheme}
 
 private def weaklyEtaleMor (B : BigProetaleSite.{u}) : MorphismProperty B.Scheme :=
-  fun _ _ f => WeaklyEtale (B.inclusion.map f)
+  fun _ _ f => AlgebraicGeometry.WeaklyEtale (B.inclusion.map f)
 
 private lemma weaklyEtaleMor_stable (B : BigProetaleSite.{u}) :
     (weaklyEtaleMor B).IsStableUnderBaseChange :=
-  ⟨fun hPB hg => WeaklyEtale.instIsStableUnderBaseChangeScheme.of_isPullback
+  ⟨fun hPB hg => AlgebraicGeometry.WeaklyEtale.instIsStableUnderBaseChangeScheme.of_isPullback
     (B.inclusion.map_isPullback hPB) hg⟩
 
 private lemma affineIndEtalePullback_isAffine (B : BigProetaleSite.{u})
-    {X Z : B.Scheme} (i : Z ⟶ X) [IsAffine X.obj] [IsAffine Z.obj]
+    {X Z : B.Scheme} (i : Z ⟶ X) [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj]
     (U : AffineIndEtaleProetale B X) :
-    IsAffine (B.inclusion.obj ((Over.forget Z).obj ((Over.pullback i).obj
+    AlgebraicGeometry.IsAffine (B.inclusion.obj ((Over.forget Z).obj ((Over.pullback i).obj
       ((AffineIndEtaleProetale.inclusion B X ⋙
         SmallProetale.inclusion B X.obj X.property).obj U)))) := by
   let U0 : SmallProetale B X.obj X.property :=
     (AffineIndEtaleProetale.inclusion B X).obj U
   let U1 : BigProetaleOver B X.obj X.property :=
     (SmallProetale.inclusion B X.obj X.property).obj U0
-  let : IsAffine (B.inclusion.obj X) := ‹IsAffine X.obj›
-  let : IsAffine (B.inclusion.obj Z) := ‹IsAffine Z.obj›
+  let : AlgebraicGeometry.IsAffine (B.inclusion.obj X) := ‹AlgebraicGeometry.IsAffine X.obj›
+  let : AlgebraicGeometry.IsAffine (B.inclusion.obj Z) := ‹AlgebraicGeometry.IsAffine Z.obj›
   let hpbB := IsPullback.of_hasPullback U1.hom i
   have hpb : IsPullback (B.inclusion.map (pullback.fst U1.hom i))
       (B.inclusion.map (pullback.snd U1.hom i)) (B.inclusion.map U1.hom)
       (B.inclusion.map i) := B.inclusion.map_isPullback hpbB
-  let : IsAffine (B.inclusion.obj U1.left) := U.property.1
-  exact IsAffine.of_isPullback hpb
+  let : AlgebraicGeometry.IsAffine (B.inclusion.obj U1.left) := U.property.1
+  exact AlgebraicGeometry.IsAffine.of_isPullback hpb
 
 private instance affineIndEtaleProetale_isClosedUnderIsomorphisms
-    (B : BigProetaleSite.{u}) (X : B.Scheme) [IsAffine X.obj] :
+    (B : BigProetaleSite.{u}) (X : B.Scheme) [AlgebraicGeometry.IsAffine X.obj] :
     (IsAffineIndEtale B X).IsClosedUnderIsomorphisms where
   of_iso {U V} e hU := by
     let eSmall := (SmallProetale.inclusion B X.obj X.property).map e.inv
@@ -117,12 +118,12 @@ private instance affineIndEtaleProetale_isClosedUnderIsomorphisms
     have : IsIso eOver := Functor.map_isIso _ _
     have : IsIso f := Functor.map_isIso _ _
     refine ⟨?_, ?_⟩
-    · let : IsAffine (B.inclusion.obj
+    · let : AlgebraicGeometry.IsAffine (B.inclusion.obj
           ((Over.forget X).obj
             ((SmallProetale.inclusion B X.obj X.property).obj U))) := by
-        change IsAffine U.obj.left.obj
+        change AlgebraicGeometry.IsAffine U.obj.left.obj
         exact hU.1
-      exact IsAffine.of_isIso (f := f)
+      exact AlgebraicGeometry.IsAffine.of_isIso (f := f)
     · have : IsIso f.appTop := by
         change IsIso (f.app ⊤)
         infer_instance
@@ -136,7 +137,7 @@ private instance affineIndEtaleProetale_isClosedUnderIsomorphisms
       exact (ObjectProperty.ind _).prop_of_iso (Under.isoMk (asIso f.appTop) h) hU.2
 
 private instance affineIndEtaleProetale_isClosedUnderPullbacks
-    (B : BigProetaleSite.{u}) (X : B.Scheme) [IsAffine X.obj] :
+    (B : BigProetaleSite.{u}) (X : B.Scheme) [AlgebraicGeometry.IsAffine X.obj] :
     (IsAffineIndEtale B X).IsClosedUnderLimitsOfShape WalkingCospan := by
   apply ObjectProperty.IsClosedUnderLimitsOfShape.mk'
   intro Y hY
@@ -162,39 +163,39 @@ private instance affineIndEtaleProetale_isClosedUnderPullbacks
   have hU : IsAffineIndEtale B X U := hF .left
   have hV : IsAffineIndEtale B X V := hF .right
   have hW : IsAffineIndEtale B X W := hF .one
-  change IsAffine (B.inclusion.obj P.obj.left) ∧
+  change AlgebraicGeometry.IsAffine (B.inclusion.obj P.obj.left) ∧
     ObjectProperty.ind.{u}
       (fun C : Under Γ(X.obj, ⊤) ↦ C.hom.hom.Etale)
       (Under.mk (B.inclusion.map P.obj.hom).appTop)
-  have hPAff : IsAffine (B.inclusion.obj P.obj.left) := by
-    let : IsAffine (B.inclusion.obj ((F ⋙ G).obj .left)) := by
-      change IsAffine U.obj.left.obj
+  have hPAff : AlgebraicGeometry.IsAffine (B.inclusion.obj P.obj.left) := by
+    let : AlgebraicGeometry.IsAffine (B.inclusion.obj ((F ⋙ G).obj .left)) := by
+      change AlgebraicGeometry.IsAffine U.obj.left.obj
       exact hU.1
-    let : IsAffine (B.inclusion.obj ((F ⋙ G).obj .right)) := by
-      change IsAffine V.obj.left.obj
+    let : AlgebraicGeometry.IsAffine (B.inclusion.obj ((F ⋙ G).obj .right)) := by
+      change AlgebraicGeometry.IsAffine V.obj.left.obj
       exact hV.1
-    let : IsAffine (B.inclusion.obj ((F ⋙ G).obj .one)) := by
-      change IsAffine W.obj.left.obj
+    let : AlgebraicGeometry.IsAffine (B.inclusion.obj ((F ⋙ G).obj .one)) := by
+      change AlgebraicGeometry.IsAffine W.obj.left.obj
       exact hW.1
-    exact IsAffine.of_isPullback (hpb.map B.inclusion)
+    exact AlgebraicGeometry.IsAffine.of_isPullback (hpb.map B.inclusion)
   refine ⟨hPAff, ?_⟩
   have hpV : pV ≫ V.obj.hom = P.obj.hom :=
     Over.w ((SmallProetale.inclusion B X.obj X.property).map (limit.π F .right))
   rw [← hpV]
-  let : IsAffine (G.obj P).obj := by
-    change IsAffine (B.inclusion.obj P.obj.left)
+  let : AlgebraicGeometry.IsAffine (G.obj P).obj := by
+    change AlgebraicGeometry.IsAffine (B.inclusion.obj P.obj.left)
     exact hPAff
   exact indEtale_pullback_small B hU hV hW f g pU pV hpb
 
 private instance affineIndEtaleProetale_hasPullbacks
-    (B : BigProetaleSite.{u}) (X : B.Scheme) [IsAffine X.obj] :
+    (B : BigProetaleSite.{u}) (X : B.Scheme) [AlgebraicGeometry.IsAffine X.obj] :
     HasPullbacks (AffineIndEtaleProetale B X) := by
   change HasLimitsOfShape WalkingCospan
     ((IsAffineIndEtale B X).FullSubcategory)
   infer_instance
 
 public noncomputable def affineIndEtaleGlobalSections
-    (B : BigProetaleSite.{u}) (S : B.Scheme) [IsAffine S.obj] :
+    (B : BigProetaleSite.{u}) (S : B.Scheme) [AlgebraicGeometry.IsAffine S.obj] :
     AffineIndEtaleProetale B S ⥤
       (IndEtaleAlgebra Γ(S.obj, ⊤))ᵒᵖ where
   obj U := Opposite.op ⟨
@@ -213,7 +214,7 @@ public noncomputable def affineIndEtaleGlobalSections
       have hw : (B.inclusion.map V.obj.obj.hom).appTop ≫ q =
           (B.inclusion.map U.obj.obj.hom).appTop := by
         have hh := congrArg (fun g => (B.inclusion.map g).appTop) (Over.w f₁)
-        simp only [Functor.map_comp, Scheme.Hom.comp_appTop] at hh
+        simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop] at hh
         change (B.inclusion.map V.obj.obj.hom).appTop ≫ q =
           (B.inclusion.map U.obj.obj.hom).appTop at hh
         exact hh
@@ -225,7 +226,7 @@ public noncomputable def affineIndEtaleGlobalSections
     exact Opposite.op m
 
 private lemma affineIndEtaleGlobalSections_map_right
-    (B : BigProetaleSite.{u}) (S : B.Scheme) [IsAffine S.obj]
+    (B : BigProetaleSite.{u}) (S : B.Scheme) [AlgebraicGeometry.IsAffine S.obj]
     {U V : AffineIndEtaleProetale B S} (f : U ⟶ V) :
     Under.Hom.right (((affineIndEtaleGlobalSections B S).map f).unop.hom) =
       (B.inclusion.map (((SmallProetale.inclusion B S.obj S.property).map
@@ -280,18 +281,18 @@ public noncomputable def rebaseIndEtaleAlongIso
 public noncomputable def specIndEtaleOver
     (A : Type u) [CommRing A] :
     (IndEtaleAlgebra A)ᵒᵖ ⥤
-      Over (Scheme.Spec.obj (Opposite.op (CommRingCat.of A))) where
-  obj V := Over.mk (Scheme.Spec.map V.unop.obj.hom.op)
-  map {U V} f := Over.homMk (Scheme.Spec.map f.unop.hom.right.op) (by
-    change Scheme.Spec.map f.unop.hom.right.op ≫
-      Scheme.Spec.map V.unop.obj.hom.op = Scheme.Spec.map U.unop.obj.hom.op
-    rw [← Scheme.Spec.map_comp]
-    exact congrArg (fun g => Scheme.Spec.map g.op) (Under.w f.unop.hom))
+      Over (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of A))) where
+  obj V := Over.mk (AlgebraicGeometry.Scheme.Spec.map V.unop.obj.hom.op)
+  map {U V} f := Over.homMk (AlgebraicGeometry.Scheme.Spec.map f.unop.hom.right.op) (by
+    change AlgebraicGeometry.Scheme.Spec.map f.unop.hom.right.op ≫
+      AlgebraicGeometry.Scheme.Spec.map V.unop.obj.hom.op = AlgebraicGeometry.Scheme.Spec.map U.unop.obj.hom.op
+    rw [← AlgebraicGeometry.Scheme.Spec.map_comp]
+    exact congrArg (fun g => AlgebraicGeometry.Scheme.Spec.map g.op) (Under.w f.unop.hom))
 
 public noncomputable def boundedOver
     (B : BigProetaleSite.{u}) (X : B.Scheme)
     {C : Type*} [Category C] (F : C ⥤ Over X.obj)
-    (hsize : ∀ c, (F.obj c).left.size < B.cutoff) :
+    (hsize : ∀ c, (Scheme.size (F.obj c).left) < B.cutoff) :
     C ⥤ BigProetaleOver B X.obj X.property where
   obj c := by
     let Y : B.Scheme := ⟨(F.obj c).left, hsize c⟩
@@ -335,20 +336,20 @@ public noncomputable def boundedOver
 
 public noncomputable def affineClosedImmersionRingData
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)] :
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] :
     Σ I : Ideal Γ(X.obj, ⊤),
       CommRingCat.of (Γ(X.obj, ⊤) ⧸ I) ≅ CommRingCat.of Γ(Z.obj, ⊤) := by
-  letI : IsAffine (B.inclusion.obj X) := ‹IsAffine X.obj›
-  letI : IsAffine (B.inclusion.obj Z) := ‹IsAffine Z.obj›
+  letI : AlgebraicGeometry.IsAffine (B.inclusion.obj X) := ‹AlgebraicGeometry.IsAffine X.obj›
+  letI : AlgebraicGeometry.IsAffine (B.inclusion.obj Z) := ‹AlgebraicGeometry.IsAffine Z.obj›
   let f := (B.inclusion.map i).appTop
-  let hsurj := (IsClosedImmersion.isAffine_surjective_of_isAffine
+  let hsurj := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     (B.inclusion.map i)).2
   refine ⟨RingHom.ker f.hom, ?_⟩
   exact (RingHom.quotientKerEquivOfSurjective (f := f.hom) hsurj).toCommRingCatIso
 
 public noncomputable def affineIndEtaleLiftAlgebra
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)] :
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] :
     AffineIndEtaleProetale B Z ⥤
       (IndEtaleAlgebra Γ(X.obj, ⊤))ᵒᵖ := by
   let d := affineClosedImmersionRingData B i
@@ -358,39 +359,39 @@ public noncomputable def affineIndEtaleLiftAlgebra
 
 public noncomputable def affineIndEtaleLiftRawOverSpec
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)] :
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] :
     AffineIndEtaleProetale B Z ⥤
-      Over (Scheme.Spec.obj (Opposite.op (CommRingCat.of Γ(X.obj, ⊤)))) :=
+      Over (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of Γ(X.obj, ⊤)))) :=
   affineIndEtaleLiftAlgebra B i ⋙ specIndEtaleOver Γ(X.obj, ⊤)
 
 public noncomputable def affineIndEtaleLiftRawOver
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)] :
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] :
     AffineIndEtaleProetale B Z ⥤ Over X.obj :=
   affineIndEtaleLiftRawOverSpec B i ⋙ Over.map X.obj.isoSpec.inv
 
 public lemma affineIndEtaleLiftRawOver_size
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (V : AffineIndEtaleProetale B Z) :
-    ((affineIndEtaleLiftRawOver B i).obj V).left.size < B.cutoff := by
+    (Scheme.size ((affineIndEtaleLiftRawOver B i).obj V).left) < B.cutoff := by
   let d := affineClosedImmersionRingData B i
   let W := ((affineIndEtaleGlobalSections B Z).obj V).unop
   let V' := ((rebaseIndEtaleAlongIso d.2).obj (Opposite.op W)).unop
   let C := (indEtaleQuotientLift Γ(X.obj, ⊤) d.1).obj V'
-  have hV : Cardinal.mk V'.obj.right ≤ V.obj.obj.left.obj.size := by
-    let : IsAffine V.obj.obj.left.obj := V.property.1
-    change Cardinal.mk Γ(V.obj.obj.left.obj, ⊤) ≤ V.obj.obj.left.obj.size
+  have hV : Cardinal.mk V'.obj.right ≤ (Scheme.size V.obj.obj.left.obj) := by
+    let : AlgebraicGeometry.IsAffine V.obj.obj.left.obj := V.property.1
+    change Cardinal.mk Γ(V.obj.obj.left.obj, ⊤) ≤ (Scheme.size V.obj.obj.left.obj)
     exact section_ring_le_size_of_affine V.obj.obj.left.obj
-  change (Spec (CommRingCat.of C.obj.right)).size < B.cutoff
+  change (Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of C.obj.right))) < B.cutoff
   exact liftedSpec_size_lt_cutoff B d.1 V' X.property
     V.obj.obj.left.property (section_ring_le_size_of_affine X.obj) hV
 
 private lemma affineIndEtaleLiftRawOver_weaklyEtale
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (V : AffineIndEtaleProetale B Z) :
-    WeaklyEtale ((affineIndEtaleLiftRawOver B i).obj V).hom := by
+    AlgebraicGeometry.WeaklyEtale ((affineIndEtaleLiftRawOver B i).obj V).hom := by
   let d := affineClosedImmersionRingData B i
   let W := ((affineIndEtaleGlobalSections B Z).obj V).unop
   let V' := ((rebaseIndEtaleAlongIso d.2).obj (Opposite.op W)).unop
@@ -405,17 +406,17 @@ private lemma affineIndEtaleLiftRawOver_weaklyEtale
   have hweakAlg : @Algebra.WeaklyEtale Γ(X.obj, ⊤) C.obj.right _ _
       C.obj.hom.hom.toAlgebra :=
     Algebra.weaklyEtale_of_ind_etale (StacksDraft.indEtale_iff.mpr hindAlg)
-  have hweakSpec : WeaklyEtale (Spec.map C.obj.hom) :=
+  have hweakSpec : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map C.obj.hom) :=
     (weaklyEtale_specMap_iff C.obj.hom).2 hweakAlg
-  change WeaklyEtale (Scheme.Spec.map C.obj.hom.op ≫ X.obj.isoSpec.inv)
+  change AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Scheme.Spec.map C.obj.hom.op ≫ X.obj.isoSpec.inv)
   have : IsIso X.obj.isoSpec.inv := inferInstance
-  let : WeaklyEtale (Spec.map C.obj.hom) := hweakSpec
-  have : WeaklyEtale (Scheme.Spec.map C.obj.hom.op) := by simpa using hweakSpec
+  let : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map C.obj.hom) := hweakSpec
+  have : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Scheme.Spec.map C.obj.hom.op) := by simpa using hweakSpec
   infer_instance
 
 private lemma affineIndEtaleLiftRawOver_indEtale
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (V : AffineIndEtaleProetale B Z) :
     ObjectProperty.ind.{u}
       (fun C : Under Γ(X.obj, ⊤) ↦ C.hom.hom.Etale)
@@ -424,36 +425,36 @@ private lemma affineIndEtaleLiftRawOver_indEtale
   let W := ((affineIndEtaleGlobalSections B Z).obj V).unop
   let V' := ((rebaseIndEtaleAlongIso d.2).obj (Opposite.op W)).unop
   let C := (indEtaleQuotientLift Γ(X.obj, ⊤) d.1).obj V'
-  let eA := Scheme.ΓSpecIso (CommRingCat.of Γ(X.obj, ⊤))
-  let eC := Scheme.ΓSpecIso (CommRingCat.of C.obj.right)
+  let eA := AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Γ(X.obj, ⊤))
+  let eC := AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C.obj.right)
   have hspec : X.obj.isoSpec.hom.appTop = eA.hom := by
     change X.obj.toSpecΓ.appTop = eA.hom
-    rw [Scheme.toSpecΓ_appTop]
+    rw [AlgebraicGeometry.Scheme.toSpecΓ_appTop]
     rfl
   have hbase : X.obj.isoSpec.inv.appTop = eA.inv := by
     apply (cancel_mono eA.hom).mp
     calc
       X.obj.isoSpec.inv.appTop ≫ eA.hom =
           (X.obj.isoSpec.hom ≫ X.obj.isoSpec.inv).appTop := by
-        rw [Scheme.Hom.comp_appTop, hspec]
+        rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, hspec]
       _ = eA.inv ≫ eA.hom := by
         rw [X.obj.isoSpec.hom_inv_id]
-        rw [Scheme.Hom.id_appTop]
+        rw [AlgebraicGeometry.Scheme.Hom.id_appTop]
         exact eA.inv_hom_id.symm
   have hraw : ((affineIndEtaleLiftRawOver B i).obj V).hom.appTop =
-      X.obj.isoSpec.inv.appTop ≫ (Spec.map C.obj.hom).appTop := by
-    change (Spec.map C.obj.hom ≫ X.obj.isoSpec.inv).appTop = _
-    rw [Scheme.Hom.comp_appTop]
-  have hmaps : (Spec.map C.obj.hom).appTop =
-      (Scheme.Spec.map C.obj.hom.op).appTop := rfl
+      X.obj.isoSpec.inv.appTop ≫ (AlgebraicGeometry.Spec.map C.obj.hom).appTop := by
+    change (AlgebraicGeometry.Spec.map C.obj.hom ≫ X.obj.isoSpec.inv).appTop = _
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
+  have hmaps : (AlgebraicGeometry.Spec.map C.obj.hom).appTop =
+      (AlgebraicGeometry.Scheme.Spec.map C.obj.hom.op).appTop := rfl
   have hraw' : ((affineIndEtaleLiftRawOver B i).obj V).hom.appTop =
-      X.obj.isoSpec.inv.appTop ≫ (Scheme.Spec.map C.obj.hom.op).appTop := by
+      X.obj.isoSpec.inv.appTop ≫ (AlgebraicGeometry.Scheme.Spec.map C.obj.hom.op).appTop := by
     rw [hraw, hmaps]
   have hcomm : C.obj.hom ≫ eC.inv =
       ((affineIndEtaleLiftRawOver B i).obj V).hom.appTop := by
-    have hfirst : C.obj.hom ≫ eC.inv = eA.inv ≫ (Spec.map C.obj.hom).appTop :=
-      Scheme.ΓSpecIso_inv_naturality C.obj.hom
-    have hsecond : eA.inv ≫ (Spec.map C.obj.hom).appTop =
+    have hfirst : C.obj.hom ≫ eC.inv = eA.inv ≫ (AlgebraicGeometry.Spec.map C.obj.hom).appTop :=
+      AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality C.obj.hom
+    have hsecond : eA.inv ≫ (AlgebraicGeometry.Spec.map C.obj.hom).appTop =
         ((affineIndEtaleLiftRawOver B i).obj V).hom.appTop := by
       rw [← hbase, hmaps]
       exact hraw'.symm
@@ -493,9 +494,9 @@ private lemma cardinal_mk_colimit_le {J : Type u} [SmallCategory J] [IsFiltered 
 
 private lemma spec_size_le_proetaleBound {R : Type u} [CommRing R]
     {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 ≤ κ) (hR : Cardinal.mk R ≤ κ) :
-    (Scheme.Spec.obj (Opposite.op (CommRingCat.of R))).size ≤
+    (Scheme.size (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of R)))) ≤
       Cardinal.proetaleBound κ := by
-  change (Spec (CommRingCat.of R)).size ≤ Cardinal.proetaleBound κ
+  change (Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of R))) ≤ Cardinal.proetaleBound κ
   rw [Scheme.size_Spec]
   apply max_le
   · have hpow : κ ≤ κ ^ Cardinal.aleph0 :=
@@ -515,16 +516,16 @@ private lemma spec_size_le_proetaleBound {R : Type u} [CommRing R]
 /-- Pullback along a morphism of the base, on affine ind-étale pro-étale sites. -/
 @[stacks 09BK "the base-change functor"]
 public noncomputable def affineIndEtaleBaseChange (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] :
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] :
     AffineIndEtaleProetale B X ⥤ AffineIndEtaleProetale B Z := by
   let F0 : AffineIndEtaleProetale B X ⥤ BigProetaleOver B Z.obj Z.property :=
     AffineIndEtaleProetale.inclusion B X ⋙
       SmallProetale.inclusion B X.obj X.property ⋙ Over.pullback i
-  let P : MorphismProperty B.Scheme := fun _ _ f => WeaklyEtale (B.inclusion.map f)
+  let P : MorphismProperty B.Scheme := fun _ _ f => AlgebraicGeometry.WeaklyEtale (B.inclusion.map f)
   have hP : P.IsStableUnderBaseChange := by
     constructor
     intro T Y Y' S f g f' g' hPB hg
-    exact WeaklyEtale.instIsStableUnderBaseChangeScheme.of_isPullback
+    exact AlgebraicGeometry.WeaklyEtale.instIsStableUnderBaseChangeScheme.of_isPullback
       (B.inclusion.map_isPullback hPB) hg
   let F1 : AffineIndEtaleProetale B X ⥤ SmallProetale B Z.obj Z.property :=
     ObjectProperty.lift (IsWeaklyEtaleOver B Z.obj Z.property) F0 (by
@@ -545,23 +546,23 @@ public noncomputable def affineIndEtaleBaseChange (i : Z ⟶ X)
       have hpb : IsPullback (B.inclusion.map (pullback.fst U1.hom i))
           (B.inclusion.map (pullback.snd U1.hom i)) (B.inclusion.map U1.hom)
           (B.inclusion.map i) := B.inclusion.map_isPullback hpbB
-      let : IsAffine (B.inclusion.obj U1.left) := U.property.1
-      let : IsAffine (B.inclusion.obj X) := ‹IsAffine X.obj›
-      let : IsAffine (B.inclusion.obj Z) := ‹IsAffine Z.obj›
-      exact IsAffine.of_isPullback hpb
+      let : AlgebraicGeometry.IsAffine (B.inclusion.obj U1.left) := U.property.1
+      let : AlgebraicGeometry.IsAffine (B.inclusion.obj X) := ‹AlgebraicGeometry.IsAffine X.obj›
+      let : AlgebraicGeometry.IsAffine (B.inclusion.obj Z) := ‹AlgebraicGeometry.IsAffine Z.obj›
+      exact AlgebraicGeometry.IsAffine.of_isPullback hpb
     · let U0 : SmallProetale B X.obj X.property :=
         (AffineIndEtaleProetale.inclusion B X).obj U
       let U1 : BigProetaleOver B X.obj X.property :=
         (SmallProetale.inclusion B X.obj X.property).obj U0
       let hpbB := IsPullback.of_hasPullback U1.hom i
-      let : IsAffine (B.inclusion.obj U1.left) := U.property.1
-      let : IsAffine (B.inclusion.obj X) := ‹IsAffine X.obj›
-      let : IsAffine (B.inclusion.obj Z) := ‹IsAffine Z.obj›
+      let : AlgebraicGeometry.IsAffine (B.inclusion.obj U1.left) := U.property.1
+      let : AlgebraicGeometry.IsAffine (B.inclusion.obj X) := ‹AlgebraicGeometry.IsAffine X.obj›
+      let : AlgebraicGeometry.IsAffine (B.inclusion.obj Z) := ‹AlgebraicGeometry.IsAffine Z.obj›
       have hpb : IsPullback (B.inclusion.map (pullback.fst U1.hom i))
           (B.inclusion.map (pullback.snd U1.hom i)) (B.inclusion.map U1.hom)
           (B.inclusion.map i) := B.inclusion.map_isPullback hpbB
-      let : IsAffine (B.inclusion.obj ((Over.forget Z).obj ((Over.pullback i).obj U1))) :=
-        IsAffine.of_isPullback hpb
+      let : AlgebraicGeometry.IsAffine (B.inclusion.obj ((Over.forget Z).obj ((Over.pullback i).obj U1))) :=
+        AlgebraicGeometry.IsAffine.of_isPullback hpb
       let A := Γ(X.obj, ⊤)
       let S := Γ(U1.left.obj, ⊤)
       let R := Γ(Z.obj, ⊤)
@@ -570,7 +571,7 @@ public noncomputable def affineIndEtaleBaseChange (i : Z ⟶ X)
       let g := (B.inclusion.map i).appTop
       let f' := (B.inclusion.map (pullback.fst U1.hom i)).appTop
       let g' := (B.inclusion.map (pullback.snd U1.hom i)).appTop
-      have hpush0 : IsPushout f g f' g' := isPushout_appTop_of_isPullback hpb
+      have hpush0 : IsPushout f g f' g' := AlgebraicGeometry.isPushout_appTop_of_isPullback hpb
       have hpush : IsPushout g f g' f' := hpush0.flip
       let : Algebra A S := f.hom.toAlgebra
       let : Algebra A R := g.hom.toAlgebra
@@ -579,7 +580,7 @@ public noncomputable def affineIndEtaleBaseChange (i : Z ⟶ X)
       let : Algebra A T := (f ≫ f').hom.toAlgebra
       have hfg : (f ≫ f') = (g ≫ g') := by
         have h := congrArg (fun q => (B.inclusion.map q).appTop) hpbB.w
-        simpa [f, g, f', g', Scheme.Hom.comp_appTop] using h
+        simpa [f, g, f', g', AlgebraicGeometry.Scheme.Hom.comp_appTop] using h
       let : IsScalarTower A S T := IsScalarTower.of_algebraMap_eq' (by
         apply RingHom.ext
         intro x
@@ -612,7 +613,7 @@ public noncomputable def affineIndEtaleBaseChange (i : Z ⟶ X)
 /-- Base change on the affine ind-étale sites is continuous. -/
 @[stacks 09BK]
 public instance affineIndEtaleBaseChange_isContinuous (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] :
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] :
     (affineIndEtaleBaseChange B i).IsContinuous (AffineIndEtaleProetale.topology B X)
       (AffineIndEtaleProetale.topology B Z) := by
   let F := smallProetaleBaseChange B Z X i
@@ -640,7 +641,7 @@ public instance affineIndEtaleBaseChange_isContinuous (i : Z ⟶ X)
 
 /-- The left-adjoint lift of an affine ind-étale object across the closed immersion. -/
 public noncomputable def affineIndEtaleLift (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)] :
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] :
     AffineIndEtaleProetale B Z ⥤ AffineIndEtaleProetale B X := by
   classical
   let F0 : AffineIndEtaleProetale B Z ⥤
@@ -653,7 +654,7 @@ public noncomputable def affineIndEtaleLift (i : Z ⟶ X)
       intro V
       let Y : B.Scheme :=
         ⟨((affineIndEtaleLiftRawOver B i).obj V).left, affineIndEtaleLiftRawOver_size B i V⟩
-      change WeaklyEtale (B.inclusion.map (B.inclusion.preimage
+      change AlgebraicGeometry.WeaklyEtale (B.inclusion.map (B.inclusion.preimage
         (show B.inclusion.obj Y ⟶ B.inclusion.obj X from
           ((affineIndEtaleLiftRawOver B i).obj V).hom)))
       rw [B.inclusion.map_preimage]
@@ -666,10 +667,10 @@ public noncomputable def affineIndEtaleLift (i : Z ⟶ X)
     let Y : B.Scheme :=
       ⟨((affineIndEtaleLiftRawOver B i).obj V).left, affineIndEtaleLiftRawOver_size B i V⟩
     refine ⟨?_, ?_⟩
-    · change IsAffine (B.inclusion.obj ((F1.obj V).obj.left))
-      change IsAffine ((affineIndEtaleLiftRawOver B i).obj V).left
-      let : IsAffine ((affineIndEtaleLiftRawOver B i).obj V).left := by
-        change IsAffine (Scheme.Spec.obj (Opposite.op (CommRingCat.of C.obj.right)))
+    · change AlgebraicGeometry.IsAffine (B.inclusion.obj ((F1.obj V).obj.left))
+      change AlgebraicGeometry.IsAffine ((affineIndEtaleLiftRawOver B i).obj V).left
+      let : AlgebraicGeometry.IsAffine ((affineIndEtaleLiftRawOver B i).obj V).left := by
+        change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of C.obj.right)))
         infer_instance
       infer_instance
     · change ObjectProperty.ind.{u}
@@ -854,24 +855,24 @@ private lemma quotientLiftCounit_spec_isPullback
     (V : IndEtaleAlgebra (A ⧸ I)) :
     let C := (indEtaleQuotientLift A I).obj V
     let t := quotientLiftCounitRingMap I adj V
-    IsPullback (Scheme.Spec.map t.op)
-      (Scheme.Spec.map V.obj.hom.op) (Scheme.Spec.map C.obj.hom.op)
-      (Scheme.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)).op) := by
+    IsPullback (AlgebraicGeometry.Scheme.Spec.map t.op)
+      (AlgebraicGeometry.Scheme.Spec.map V.obj.hom.op) (AlgebraicGeometry.Scheme.Spec.map C.obj.hom.op)
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)).op) := by
   classical
   dsimp only
   let C := (indEtaleQuotientLift A I).obj V
   let b : CommRingCat.of A ⟶ CommRingCat.of (A ⧸ I) :=
     CommRingCat.ofHom (Ideal.Quotient.mk I)
   let t := quotientLiftCounitRingMap I adj V
-  change IsPullback (Scheme.Spec.map t.op) (Scheme.Spec.map V.obj.hom.op)
-    (Scheme.Spec.map C.obj.hom.op) (Scheme.Spec.map b.op)
-  exact isPullback_SpecMap_of_isPushout
+  change IsPullback (AlgebraicGeometry.Scheme.Spec.map t.op) (AlgebraicGeometry.Scheme.Spec.map V.obj.hom.op)
+    (AlgebraicGeometry.Scheme.Spec.map C.obj.hom.op) (AlgebraicGeometry.Scheme.Spec.map b.op)
+  exact AlgebraicGeometry.isPullback_SpecMap_of_isPushout
     C.obj.hom b t V.obj.hom (quotientLiftCounit_isPushout I adj V)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The natural map from an affine ind-étale object over `Z` into its lift over `X`. -/
 public noncomputable def closedFiberInclusion (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)] :
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] :
     (AffineIndEtaleProetale.inclusion B Z ⋙ SmallProetale.inclusion B Z.obj Z.property ⋙
       Over.forget Z ⋙ B.inclusion) ⟶
     (affineIndEtaleLift B i ⋙ AffineIndEtaleProetale.inclusion B X ⋙
@@ -887,10 +888,10 @@ public noncomputable def closedFiberInclusion (i : Z ⟶ X)
     let t := quotientLiftCounitRingMap d.1 adj V1
     let S := (SmallProetale.toScheme B Z.obj Z.property).obj
       ((AffineIndEtaleProetale.inclusion B Z).obj V)
-    letI : IsAffine S := V.property.1
+    letI : AlgebraicGeometry.IsAffine S := V.property.1
     let eS := S.isoSpec
-    change S ⟶ Scheme.Spec.obj (Opposite.op (CommRingCat.of C.obj.right))
-    exact eS.hom ≫ Scheme.Spec.map t.op
+    change S ⟶ AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of C.obj.right))
+    exact eS.hom ≫ AlgebraicGeometry.Scheme.Spec.map t.op
   · intro V W f
     let d := affineClosedImmersionRingData B i
     let f₀ := ((affineIndEtaleGlobalSections B Z).map f).unop
@@ -905,12 +906,12 @@ public noncomputable def closedFiberInclusion (i : Z ⟶ X)
       ((AffineIndEtaleProetale.inclusion B Z).obj V)
     let SW := (SmallProetale.toScheme B Z.obj Z.property).obj
       ((AffineIndEtaleProetale.inclusion B Z).obj W)
-    let : IsAffine SV := V.property.1
-    let : IsAffine SW := W.property.1
+    let : AlgebraicGeometry.IsAffine SV := V.property.1
+    let : AlgebraicGeometry.IsAffine SW := W.property.1
     let fS := (Over.Hom.left f.hom.hom).hom
     have hmap : (affineIndEtaleLift B i ⋙ AffineIndEtaleProetale.inclusion B X ⋙
         SmallProetale.inclusion B X.obj X.property ⋙ Over.forget X ⋙
-        B.inclusion).map f = Scheme.Spec.map g.hom.right.op := by
+        B.inclusion).map f = AlgebraicGeometry.Scheme.Spec.map g.hom.right.op := by
       dsimp [affineIndEtaleLift]
       let F0 := boundedOver B X (affineIndEtaleLiftRawOver B i) (affineIndEtaleLiftRawOver_size B i)
       have hbounded : B.inclusion.map (Over.Hom.left (F0.map f)) =
@@ -923,24 +924,24 @@ public noncomputable def closedFiberInclusion (i : Z ⟶ X)
       rw [hbounded]
       dsimp [affineIndEtaleLiftRawOver, affineIndEtaleLiftRawOverSpec, affineIndEtaleLiftAlgebra,
         specIndEtaleOver, g, f₀, f₁, affineIndEtaleGlobalSections, rebaseIndEtaleAlongIso]
-    change fS ≫ SW.isoSpec.hom ≫ Scheme.Spec.map tW.op =
-      SV.isoSpec.hom ≫ Scheme.Spec.map tV.op ≫
+    change fS ≫ SW.isoSpec.hom ≫ AlgebraicGeometry.Scheme.Spec.map tW.op =
+      SV.isoSpec.hom ≫ AlgebraicGeometry.Scheme.Spec.map tV.op ≫
         (affineIndEtaleLift B i ⋙ AffineIndEtaleProetale.inclusion B X ⋙
           SmallProetale.inclusion B X.obj X.property ⋙
           Over.forget X ⋙ B.inclusion).map f
     rw [hmap]
-    have hspec : SV.isoSpec.hom ≫ Scheme.Spec.map (fS.appTop).op =
+    have hspec : SV.isoSpec.hom ≫ AlgebraicGeometry.Scheme.Spec.map (fS.appTop).op =
         fS ≫ SW.isoSpec.hom := by
-      simpa [SV, SW] using Scheme.isoSpec_hom_naturality fS
+      simpa [SV, SW] using AlgebraicGeometry.Scheme.isoSpec_hom_naturality fS
     calc
-      _ = SV.isoSpec.hom ≫ Scheme.Spec.map (fS.appTop).op ≫
-          Scheme.Spec.map tW.op := by
-            exact congrArg (fun q => q ≫ Scheme.Spec.map tW.op) hspec.symm
-      _ = SV.isoSpec.hom ≫ Scheme.Spec.map tV.op ≫
-          Scheme.Spec.map g.hom.right.op := by
-            rw [← Scheme.Spec.map_comp, ← Scheme.Spec.map_comp]
+      _ = SV.isoSpec.hom ≫ AlgebraicGeometry.Scheme.Spec.map (fS.appTop).op ≫
+          AlgebraicGeometry.Scheme.Spec.map tW.op := by
+            exact congrArg (fun q => q ≫ AlgebraicGeometry.Scheme.Spec.map tW.op) hspec.symm
+      _ = SV.isoSpec.hom ≫ AlgebraicGeometry.Scheme.Spec.map tV.op ≫
+          AlgebraicGeometry.Scheme.Spec.map g.hom.right.op := by
+            rw [← AlgebraicGeometry.Scheme.Spec.map_comp, ← AlgebraicGeometry.Scheme.Spec.map_comp]
             have h := quotientLiftCounitRingMap_naturality d.1 adj f₁
-            have hSpec := congrArg (fun k => Scheme.Spec.map k.op) h.symm
+            have hSpec := congrArg (fun k => AlgebraicGeometry.Scheme.Spec.map k.op) h.symm
             have hf : Under.Hom.right f₁.hom = fS.appTop := by
               dsimp [f₁, f₀, fS, affineIndEtaleGlobalSections, rebaseIndEtaleAlongIso]
             have hg : Under.Hom.right g.hom = g.hom.right := rfl
@@ -949,9 +950,9 @@ public noncomputable def closedFiberInclusion (i : Z ⟶ X)
             simpa only [op_comp, Functor.map_comp, Category.assoc] using
               hSpec'
 
-variable (i : Z ⟶ X) [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+variable (i : Z ⟶ X) [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
-omit [IsClosedImmersion (B.inclusion.map i)] in
+omit [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] in
 /-- On underlying schemes, affine ind-étale base change is ordinary fibre product. -/
 @[stacks 09BK "the base-change comparison"]
 public theorem affineIndEtaleBaseChange_comp_forget :
@@ -964,7 +965,7 @@ public theorem affineIndEtaleBaseChange_comp_forget :
   intro U V f
   rfl
 
-omit [IsClosedImmersion (B.inclusion.map i)] in
+omit [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] in
 private lemma affineIndEtaleBaseChange_coverPreserving :
     CoverPreserving (AffineIndEtaleProetale.precoverage B X).toGrothendieck
       (AffineIndEtaleProetale.topology B Z) (affineIndEtaleBaseChange B i) := by
@@ -1014,47 +1015,47 @@ private lemma affineIndEtaleBaseChange_coverPreserving :
       SmallProetale.inclusion B X.obj X.property)) hbase
   exact ⟨(B.covering_iff _).2 ⟨hpb, by simpa using hbound⟩, hfinite⟩
 
-private lemma schemeHom_eq_of_appTop {Y X : Scheme.{u}}
-    [IsAffine Y] [IsAffine X] (f g : Y ⟶ X) (h : f.appTop = g.appTop) : f = g := by
-  have hf : f = Y.isoSpec.hom ≫ Spec.map f.appTop ≫ X.isoSpec.inv := by
+private lemma schemeHom_eq_of_appTop {Y X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine X] (f g : Y ⟶ X) (h : f.appTop = g.appTop) : f = g := by
+  have hf : f = Y.isoSpec.hom ≫ AlgebraicGeometry.Spec.map f.appTop ≫ X.isoSpec.inv := by
     calc
       f = Y.isoSpec.hom ≫ Y.isoSpec.inv ≫ f := by simp
-      _ = Y.isoSpec.hom ≫ Spec.map f.appTop ≫ X.isoSpec.inv := by
-        rw [← Scheme.isoSpec_inv_naturality f]
-  have hg : g = Y.isoSpec.hom ≫ Spec.map g.appTop ≫ X.isoSpec.inv := by
+      _ = Y.isoSpec.hom ≫ AlgebraicGeometry.Spec.map f.appTop ≫ X.isoSpec.inv := by
+        rw [← AlgebraicGeometry.Scheme.isoSpec_inv_naturality f]
+  have hg : g = Y.isoSpec.hom ≫ AlgebraicGeometry.Spec.map g.appTop ≫ X.isoSpec.inv := by
     calc
       g = Y.isoSpec.hom ≫ Y.isoSpec.inv ≫ g := by simp
-      _ = Y.isoSpec.hom ≫ Spec.map g.appTop ≫ X.isoSpec.inv := by
-        rw [← Scheme.isoSpec_inv_naturality g]
+      _ = Y.isoSpec.hom ≫ AlgebraicGeometry.Spec.map g.appTop ≫ X.isoSpec.inv := by
+        rw [← AlgebraicGeometry.Scheme.isoSpec_inv_naturality g]
   rw [hf, hg, h]
 
 /-- Reading an object of the affine ind-étale site as an ind-étale algebra is full: a map of
 algebras of global sections is induced by a morphism of affine schemes, and that morphism is
 compatible with the structure morphisms. -/
 public lemma affineIndEtaleGlobalSections_full
-    (B : BigProetaleSite.{u}) (S : B.Scheme) [IsAffine S.obj] :
+    (B : BigProetaleSite.{u}) (S : B.Scheme) [AlgebraicGeometry.IsAffine S.obj] :
     (affineIndEtaleGlobalSections B S).Full := by
   constructor
   intro U V h
-  let : IsAffine (B.inclusion.obj S) := by
-    change IsAffine S.obj
+  let : AlgebraicGeometry.IsAffine (B.inclusion.obj S) := by
+    change AlgebraicGeometry.IsAffine S.obj
     infer_instance
   let U0 := (AffineIndEtaleProetale.inclusion B S).obj U
   let V0 := (AffineIndEtaleProetale.inclusion B S).obj V
   let U1 := (SmallProetale.inclusion B S.obj S.property).obj U0
   let V1 := (SmallProetale.inclusion B S.obj S.property).obj V0
   let q : Γ(V1.left.obj, ⊤) →+* Γ(U1.left.obj, ⊤) := h.unop.hom.right.hom
-  let : IsAffine (B.inclusion.obj U1.left) := by
-    change IsAffine (B.inclusion.obj U.obj.obj.left)
+  let : AlgebraicGeometry.IsAffine (B.inclusion.obj U1.left) := by
+    change AlgebraicGeometry.IsAffine (B.inclusion.obj U.obj.obj.left)
     exact U.property.1
-  let : IsAffine (B.inclusion.obj V1.left) := by
-    change IsAffine (B.inclusion.obj V.obj.obj.left)
+  let : AlgebraicGeometry.IsAffine (B.inclusion.obj V1.left) := by
+    change AlgebraicGeometry.IsAffine (B.inclusion.obj V.obj.obj.left)
     exact V.property.1
-  let : IsAffine U1.left.obj := by
-    change IsAffine U.obj.obj.left.obj
+  let : AlgebraicGeometry.IsAffine U1.left.obj := by
+    change AlgebraicGeometry.IsAffine U.obj.obj.left.obj
     exact U.property.1
-  let : IsAffine V1.left.obj := by
-    change IsAffine V.obj.obj.left.obj
+  let : AlgebraicGeometry.IsAffine V1.left.obj := by
+    change AlgebraicGeometry.IsAffine V.obj.obj.left.obj
     exact V.property.1
   let p : B.inclusion.obj U1.left ⟶ B.inclusion.obj V1.left :=
     affineHomOfRingHom q
@@ -1067,11 +1068,11 @@ public lemma affineIndEtaleGlobalSections_full
     exact hh
   have htop : (p ≫ B.inclusion.map V1.hom).appTop =
       (B.inclusion.map U1.hom).appTop := by
-    rw [Scheme.Hom.comp_appTop]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
     have hh := congrArg CommRingCat.ofHom hbase
-    change CommRingCat.ofHom (Scheme.Hom.appTop (B.inclusion.map V1.hom)).hom ≫
+    change CommRingCat.ofHom (AlgebraicGeometry.Scheme.Hom.appTop (B.inclusion.map V1.hom)).hom ≫
       CommRingCat.ofHom p.appTop.hom =
-      CommRingCat.ofHom (Scheme.Hom.appTop (B.inclusion.map U1.hom)).hom
+      CommRingCat.ofHom (AlgebraicGeometry.Scheme.Hom.appTop (B.inclusion.map U1.hom)).hom
     rw [hp]
     exact hh
   have htriangle : p ≫ B.inclusion.map V1.hom = B.inclusion.map U1.hom :=
@@ -1098,7 +1099,7 @@ public lemma affineIndEtaleGlobalSections_full
 /-- Reading an object of the affine ind-étale site as an ind-étale algebra is faithful: a
 morphism of affine schemes is determined by its map on global sections. -/
 public lemma affineIndEtaleGlobalSections_faithful
-    (B : BigProetaleSite.{u}) (S : B.Scheme) [IsAffine S.obj] :
+    (B : BigProetaleSite.{u}) (S : B.Scheme) [AlgebraicGeometry.IsAffine S.obj] :
     (affineIndEtaleGlobalSections B S).Faithful := by
   constructor
   intro U V f g h
@@ -1112,11 +1113,11 @@ public lemma affineIndEtaleGlobalSections_faithful
   let g₁ := (SmallProetale.inclusion B S.obj S.property).map g₀
   let fS := B.inclusion.map ((Over.forget S).map f₁)
   let gS := B.inclusion.map ((Over.forget S).map g₁)
-  let : IsAffine (B.inclusion.obj ((Over.forget S).obj U1)) := by
-    change IsAffine (B.inclusion.obj U.obj.obj.left)
+  let : AlgebraicGeometry.IsAffine (B.inclusion.obj ((Over.forget S).obj U1)) := by
+    change AlgebraicGeometry.IsAffine (B.inclusion.obj U.obj.obj.left)
     exact U.property.1
-  let : IsAffine (B.inclusion.obj ((Over.forget S).obj V1)) := by
-    change IsAffine (B.inclusion.obj V.obj.obj.left)
+  let : AlgebraicGeometry.IsAffine (B.inclusion.obj ((Over.forget S).obj V1)) := by
+    change AlgebraicGeometry.IsAffine (B.inclusion.obj V.obj.obj.left)
     exact V.property.1
   have hfgTop : fS.appTop = gS.appTop := by
     change (B.inclusion.map f₁.left).appTop = (B.inclusion.map g₁.left).appTop
@@ -1124,8 +1125,8 @@ public lemma affineIndEtaleGlobalSections_faithful
     exact congrArg (fun q => q.unop.hom.right) h
   have hfg : (B.inclusion.obj ((Over.forget S).obj U1)).isoSpec.inv ≫ fS =
       (B.inclusion.obj ((Over.forget S).obj U1)).isoSpec.inv ≫ gS := by
-    rw [← Scheme.isoSpec_inv_naturality fS,
-      ← Scheme.isoSpec_inv_naturality gS, hfgTop]
+    rw [← AlgebraicGeometry.Scheme.isoSpec_inv_naturality fS,
+      ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality gS, hfgTop]
   apply (AffineIndEtaleProetale.inclusion B S).map_injective
   apply (SmallProetale.inclusion B S.obj S.property).map_injective
   apply (Over.forget S).map_injective
@@ -1137,7 +1138,7 @@ the ind-étale `Γ(X, ⊤)`-algebra of the lift of `V` is the quotient-lift of t
 `Γ(Z, ⊤)`-algebra of `V`. -/
 public noncomputable def affineIndEtaleLiftGlobalSectionsIso
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (V : AffineIndEtaleProetale B Z) :
     (((affineIndEtaleLift B i ⋙ affineIndEtaleGlobalSections B X).obj V).unop) ≅
       (((affineIndEtaleGlobalSections B Z ⋙
@@ -1149,36 +1150,36 @@ public noncomputable def affineIndEtaleLiftGlobalSectionsIso
   let V1 := ((rebaseIndEtaleAlongIso d.2).obj (Opposite.op V0)).unop
   let C := (indEtaleQuotientLift Γ(X.obj, ⊤) d.1).obj V1
   let W := ((affineIndEtaleLift B i ⋙ affineIndEtaleGlobalSections B X).obj V).unop
-  let eA := Scheme.ΓSpecIso (CommRingCat.of Γ(X.obj, ⊤))
-  let eC := Scheme.ΓSpecIso (CommRingCat.of C.obj.right)
+  let eA := AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Γ(X.obj, ⊤))
+  let eC := AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C.obj.right)
   have hspec : X.obj.isoSpec.hom.appTop = eA.hom := by
     change X.obj.toSpecΓ.appTop = eA.hom
-    rw [Scheme.toSpecΓ_appTop]
+    rw [AlgebraicGeometry.Scheme.toSpecΓ_appTop]
     rfl
   have hbase : X.obj.isoSpec.inv.appTop = eA.inv := by
     apply (cancel_mono eA.hom).mp
     calc
       X.obj.isoSpec.inv.appTop ≫ eA.hom =
           (X.obj.isoSpec.hom ≫ X.obj.isoSpec.inv).appTop := by
-        rw [Scheme.Hom.comp_appTop, hspec]
+        rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, hspec]
       _ = eA.inv ≫ eA.hom := by
-        rw [X.obj.isoSpec.hom_inv_id, Scheme.Hom.id_appTop]
+        rw [X.obj.isoSpec.hom_inv_id, AlgebraicGeometry.Scheme.Hom.id_appTop]
         exact eA.inv_hom_id.symm
   have hraw : ((affineIndEtaleLiftRawOver B i).obj V).hom.appTop =
-      X.obj.isoSpec.inv.appTop ≫ (Spec.map C.obj.hom).appTop := by
-    change (Spec.map C.obj.hom ≫ X.obj.isoSpec.inv).appTop = _
-    rw [Scheme.Hom.comp_appTop]
-  have hmaps : (Spec.map C.obj.hom).appTop =
-      (Scheme.Spec.map C.obj.hom.op).appTop := rfl
+      X.obj.isoSpec.inv.appTop ≫ (AlgebraicGeometry.Spec.map C.obj.hom).appTop := by
+    change (AlgebraicGeometry.Spec.map C.obj.hom ≫ X.obj.isoSpec.inv).appTop = _
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
+  have hmaps : (AlgebraicGeometry.Spec.map C.obj.hom).appTop =
+      (AlgebraicGeometry.Scheme.Spec.map C.obj.hom.op).appTop := rfl
   have hraw' : ((affineIndEtaleLiftRawOver B i).obj V).hom.appTop =
-      X.obj.isoSpec.inv.appTop ≫ (Scheme.Spec.map C.obj.hom.op).appTop := by
+      X.obj.isoSpec.inv.appTop ≫ (AlgebraicGeometry.Scheme.Spec.map C.obj.hom.op).appTop := by
     rw [hraw, hmaps]
   have hcomm : C.obj.hom ≫ eC.inv =
       ((affineIndEtaleLiftRawOver B i).obj V).hom.appTop := by
     have hfirst : C.obj.hom ≫ eC.inv =
-        eA.inv ≫ (Spec.map C.obj.hom).appTop :=
-      Scheme.ΓSpecIso_inv_naturality C.obj.hom
-    have hsecond : eA.inv ≫ (Spec.map C.obj.hom).appTop =
+        eA.inv ≫ (AlgebraicGeometry.Spec.map C.obj.hom).appTop :=
+      AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality C.obj.hom
+    have hsecond : eA.inv ≫ (AlgebraicGeometry.Spec.map C.obj.hom).appTop =
         ((affineIndEtaleLiftRawOver B i).obj V).hom.appTop := by
       rw [← hbase, hmaps]
       exact hraw'.symm
@@ -1207,7 +1208,7 @@ public noncomputable def affineIndEtaleLiftGlobalSectionsIso
 
 private noncomputable def affineIndEtaleLiftSiteRingIso
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (V : AffineIndEtaleProetale B Z) :
     (((affineIndEtaleLift B i ⋙ affineIndEtaleGlobalSections B X).obj V).unop) ≅
       (((affineIndEtaleGlobalSections B Z ⋙
@@ -1220,7 +1221,7 @@ private noncomputable def affineIndEtaleLiftSiteRingIso
 the pushout. -/
 public lemma affineIndEtalePullback_globalSections_isPushout
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj]
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj]
     (U : AffineIndEtaleProetale B X) :
     IsPushout (B.inclusion.map U.obj.obj.hom).appTop
       (B.inclusion.map i).appTop
@@ -1228,23 +1229,23 @@ public lemma affineIndEtalePullback_globalSections_isPushout
       (B.inclusion.map (pullback.snd U.obj.obj.hom i)).appTop := by
   let U0 := (AffineIndEtaleProetale.inclusion B X).obj U
   let U1 := (SmallProetale.inclusion B X.obj X.property).obj U0
-  let : IsAffine (B.inclusion.obj X) := ‹IsAffine X.obj›
-  let : IsAffine (B.inclusion.obj Z) := ‹IsAffine Z.obj›
-  let : IsAffine (B.inclusion.obj U1.left) := by
-    change IsAffine (B.inclusion.obj U.obj.obj.left)
+  let : AlgebraicGeometry.IsAffine (B.inclusion.obj X) := ‹AlgebraicGeometry.IsAffine X.obj›
+  let : AlgebraicGeometry.IsAffine (B.inclusion.obj Z) := ‹AlgebraicGeometry.IsAffine Z.obj›
+  let : AlgebraicGeometry.IsAffine (B.inclusion.obj U1.left) := by
+    change AlgebraicGeometry.IsAffine (B.inclusion.obj U.obj.obj.left)
     exact U.property.1
   have hpbB := IsPullback.of_hasPullback U1.hom i
   have hpb : IsPullback (B.inclusion.map (pullback.fst U1.hom i))
       (B.inclusion.map (pullback.snd U1.hom i)) (B.inclusion.map U1.hom)
       (B.inclusion.map i) := B.inclusion.map_isPullback hpbB
-  simpa [U0, U1] using isPushout_appTop_of_isPullback hpb
+  simpa [U0, U1] using AlgebraicGeometry.isPushout_appTop_of_isPullback hpb
 
 /-- The ring of global sections of the base change of `U` along `i` is the quotient base change
 of the ring of global sections of `U`, together with the identifications of the two structure
 maps with the two pushout inclusions. -/
 public noncomputable def affineIndEtaleBaseChangeSiteRingData
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (U : AffineIndEtaleProetale B X) :
     { e : (((affineIndEtaleGlobalSections B X ⋙
       (indEtaleQuotientBaseChange Γ(X.obj, ⊤)
@@ -1328,7 +1329,7 @@ public noncomputable def affineIndEtaleBaseChangeSiteRingData
 of the ring of global sections of `U`. -/
 public noncomputable def affineIndEtaleBaseChangeSiteRingIso
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (U : AffineIndEtaleProetale B X) :
     (((affineIndEtaleGlobalSections B X ⋙
       (indEtaleQuotientBaseChange Γ(X.obj, ⊤)
@@ -1340,7 +1341,7 @@ public noncomputable def affineIndEtaleBaseChangeSiteRingIso
 /-- The first pushout inclusion corresponds to the first projection of the fibre product. -/
 public lemma affineIndEtaleBaseChangeSiteRingIso_inl
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (U : AffineIndEtaleProetale B X) :
     pushout.inl (B.inclusion.map U.obj.obj.hom).appTop
         (CommRingCat.ofHom (Ideal.Quotient.mk (affineClosedImmersionRingData B i).1)) ≫
@@ -1351,7 +1352,7 @@ public lemma affineIndEtaleBaseChangeSiteRingIso_inl
 /-- The second pushout inclusion corresponds to the second projection of the fibre product. -/
 public lemma affineIndEtaleBaseChangeSiteRingIso_inr
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (U : AffineIndEtaleProetale B X) :
     pushout.inr (B.inclusion.map U.obj.obj.hom).appTop
         (CommRingCat.ofHom (Ideal.Quotient.mk (affineClosedImmersionRingData B i).1)) ≫
@@ -1363,7 +1364,7 @@ public lemma affineIndEtaleBaseChangeSiteRingIso_inr
 /-- The inverse comparison takes the first projection to the first pushout inclusion. -/
 public lemma affineIndEtaleBaseChangeSiteRingIso_inl_inv
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (U : AffineIndEtaleProetale B X) :
     (B.inclusion.map (pullback.fst U.obj.obj.hom i)).appTop ≫
       Under.Hom.right (affineIndEtaleBaseChangeSiteRingIso B i U).symm.hom.hom =
@@ -1374,7 +1375,7 @@ public lemma affineIndEtaleBaseChangeSiteRingIso_inl_inv
 /-- The inverse comparison takes the second projection to the second pushout inclusion. -/
 public lemma affineIndEtaleBaseChangeSiteRingIso_inr_inv
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (U : AffineIndEtaleProetale B X) :
     (affineClosedImmersionRingData B i).2.hom ≫
         (B.inclusion.map (pullback.snd U.obj.obj.hom i)).appTop ≫
@@ -1449,7 +1450,7 @@ public noncomputable def rebaseIndEtaleAlongIso_fullyFaithful
 
 private noncomputable def affineIndEtaleLiftSiteRingCommutingIso
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)] :
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] :
     (affineIndEtaleGlobalSections B Z ⋙
       rebaseIndEtaleAlongIso (affineClosedImmersionRingData B i).2 ⋙
       (indEtaleQuotientLift Γ(X.obj, ⊤)
@@ -1469,7 +1470,7 @@ private noncomputable def affineIndEtaleLiftSiteRingCommutingIso
     let g := (indEtaleQuotientLift Γ(X.obj, ⊤) d.1).map f₁
     have hmap : (affineIndEtaleLift B i ⋙ AffineIndEtaleProetale.inclusion B X ⋙
         SmallProetale.inclusion B X.obj X.property ⋙ Over.forget X ⋙
-        B.inclusion).map f = Scheme.Spec.map g.hom.right.op := by
+        B.inclusion).map f = AlgebraicGeometry.Scheme.Spec.map g.hom.right.op := by
       dsimp [affineIndEtaleLift]
       let F0 := boundedOver B X (affineIndEtaleLiftRawOver B i) (affineIndEtaleLiftRawOver_size B i)
       have hbounded : B.inclusion.map (Over.Hom.left (F0.map f)) =
@@ -1482,7 +1483,7 @@ private noncomputable def affineIndEtaleLiftSiteRingCommutingIso
       rw [hbounded]
       dsimp [affineIndEtaleLiftRawOver, affineIndEtaleLiftRawOverSpec, affineIndEtaleLiftAlgebra,
         specIndEtaleOver, g, f₀, f₁, affineIndEtaleGlobalSections, rebaseIndEtaleAlongIso]
-    have htop := congrArg Scheme.Hom.appTop hmap
+    have htop := congrArg AlgebraicGeometry.Scheme.Hom.appTop hmap
     simp only [Functor.comp_map, Functor.op_map,
       CategoryTheory.unop_comp, ObjectProperty.FullSubcategory.comp_hom,
       Under.comp_right,
@@ -1494,15 +1495,15 @@ private noncomputable def affineIndEtaleLiftSiteRingCommutingIso
           SmallProetale.inclusion B X.obj X.property ⋙
           Over.forget X ⋙ B.inclusion).map f := by
       rfl
-    rw [congrArg Scheme.Hom.appTop hschemeMap]
+    rw [congrArg AlgebraicGeometry.Scheme.Hom.appTop hschemeMap]
     rw [htop]
     exact (congrArg CommRingCat.Hom.hom
-      (Scheme.ΓSpecIso_naturality g.hom.right)).symm
+      (AlgebraicGeometry.Scheme.ΓSpecIso_naturality g.hom.right)).symm
 
 set_option backward.isDefEq.respectTransparency false in
 private noncomputable def affineIndEtaleBaseChangeSiteRingCommutingIso
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)] :
+    [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] :
     (affineIndEtaleGlobalSections B X ⋙
       (indEtaleQuotientBaseChange Γ(X.obj, ⊤)
         (affineClosedImmersionRingData B i).1).op) ≅
@@ -1597,7 +1598,7 @@ private noncomputable def affineIndEtaleBaseChangeSiteRingCommutingIso
         Quiver.Hom.unop_op', ObjectProperty.homMk_hom, Under.homMk_right, pullback.fst,
         ObjectProperty.lift_map, Functor.comp_map, Over.pullback_map_left, Functor.op_map,
         Quiver.Hom.unop_op, Under.map_map_right]
-      rw [← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop]
       exact congrArg (fun q => (B.inclusion.map q).appTop)
         (pullback.lift_fst
           (pullback.fst (Over.hom U.obj.obj) i ≫ Over.Hom.left f.hom.hom)
@@ -1658,7 +1659,7 @@ private noncomputable def affineIndEtaleBaseChangeSiteRingCommutingIso
         ObjectProperty.lift_map, Functor.comp_map, ObjectProperty.homMk_hom, Over.pullback_map_left,
         Functor.op_map, Quiver.Hom.unop_op', Quiver.Hom.unop_op, Under.map_map_right,
         Under.homMk_right, Category.assoc, Iso.cancel_iso_hom_left]
-      rw [← Scheme.Hom.comp_appTop]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop]
       exact congrArg (fun q => (B.inclusion.map q).appTop)
         (pullback.lift_snd _ _ _).symm
 
@@ -1803,59 +1804,59 @@ public theorem closedFiberInclusion_isPullback
     ((AffineIndEtaleProetale.inclusion B Z).obj V)
   let T := (SmallProetale.toScheme B X.obj X.property).obj
     ((AffineIndEtaleProetale.inclusion B X).obj ((affineIndEtaleLift B i).obj V))
-  let : IsAffine S := V.property.1
-  let : IsAffine T := ((affineIndEtaleLift B i).obj V).property.1
+  let : AlgebraicGeometry.IsAffine S := V.property.1
+  let : AlgebraicGeometry.IsAffine T := ((affineIndEtaleLift B i).obj V).property.1
   let h := quotientLiftCounit_spec_isPullback d.1 adj V1
-  let e₁ : Scheme.Spec.obj (Opposite.op (CommRingCat.of V1.obj.right)) ≅ S := by
+  let e₁ : AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of V1.obj.right)) ≅ S := by
     dsimp [V1, V0, rebaseIndEtaleAlongIso, affineIndEtaleGlobalSections]
     exact S.isoSpec.symm
-  let e₂ : Scheme.Spec.obj (Opposite.op (CommRingCat.of C.obj.right)) ≅ T := by
-    change Scheme.Spec.obj (Opposite.op (CommRingCat.of C.obj.right)) ≅
-      Scheme.Spec.obj (Opposite.op (CommRingCat.of C.obj.right))
+  let e₂ : AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of C.obj.right)) ≅ T := by
+    change AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of C.obj.right)) ≅
+      AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of C.obj.right))
     exact Iso.refl _
-  let e₃ : Scheme.Spec.obj (Opposite.op (CommRingCat.of (Γ(X.obj, ⊤) ⧸ d.1))) ≅ Z.obj :=
-    Scheme.Spec.mapIso d.2.symm.op ≪≫ Z.obj.isoSpec.symm
-  let e₄ : Scheme.Spec.obj (Opposite.op (CommRingCat.of Γ(X.obj, ⊤))) ≅ X.obj :=
+  let e₃ : AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of (Γ(X.obj, ⊤) ⧸ d.1))) ≅ Z.obj :=
+    AlgebraicGeometry.Scheme.Spec.mapIso d.2.symm.op ≪≫ Z.obj.isoSpec.symm
+  let e₄ : AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of Γ(X.obj, ⊤))) ≅ X.obj :=
     X.obj.isoSpec.symm
   apply h.of_iso e₁ e₂ e₃ e₄
-  · change Scheme.Spec.map t.op ≫ 𝟙 _ =
-      S.isoSpec.inv ≫ S.isoSpec.hom ≫ Scheme.Spec.map t.op
+  · change AlgebraicGeometry.Scheme.Spec.map t.op ≫ 𝟙 _ =
+      S.isoSpec.inv ≫ S.isoSpec.hom ≫ AlgebraicGeometry.Scheme.Spec.map t.op
     simp
   · dsimp [e₁, e₃]
-    let : IsAffine (B.inclusion.obj V.obj.obj.left) := V.property.1
-    let : IsAffine (B.inclusion.obj Z) := ‹IsAffine Z.obj›
+    let : AlgebraicGeometry.IsAffine (B.inclusion.obj V.obj.obj.left) := V.property.1
+    let : AlgebraicGeometry.IsAffine (B.inclusion.obj Z) := ‹AlgebraicGeometry.IsAffine Z.obj›
     have hRing : d.2.symm.hom ≫ V1.obj.hom = (B.inclusion.map V.obj.obj.hom).appTop := by
       ext x
       simp [V1, V0, d, affineClosedImmersionRingData,
         rebaseIndEtaleAlongIso, affineIndEtaleGlobalSections]
     calc
-      Scheme.Spec.map V1.obj.hom.op ≫ Scheme.Spec.map d.2.symm.hom.op ≫ Z.obj.isoSpec.inv =
-          Scheme.Spec.map (d.2.symm.hom ≫ V1.obj.hom).op ≫ Z.obj.isoSpec.inv := by
+      AlgebraicGeometry.Scheme.Spec.map V1.obj.hom.op ≫ AlgebraicGeometry.Scheme.Spec.map d.2.symm.hom.op ≫ Z.obj.isoSpec.inv =
+          AlgebraicGeometry.Scheme.Spec.map (d.2.symm.hom ≫ V1.obj.hom).op ≫ Z.obj.isoSpec.inv := by
             calc
-              _ = Scheme.Spec.map (V1.obj.hom.op ≫ d.2.symm.hom.op) ≫
+              _ = AlgebraicGeometry.Scheme.Spec.map (V1.obj.hom.op ≫ d.2.symm.hom.op) ≫
                     Z.obj.isoSpec.inv := by
-                      have hm : Scheme.Spec.map V1.obj.hom.op ≫
-                          Scheme.Spec.map d.2.symm.hom.op =
-                            Scheme.Spec.map (V1.obj.hom.op ≫ d.2.symm.hom.op) := by
-                        rw [← Scheme.Spec.map_comp]
+                      have hm : AlgebraicGeometry.Scheme.Spec.map V1.obj.hom.op ≫
+                          AlgebraicGeometry.Scheme.Spec.map d.2.symm.hom.op =
+                            AlgebraicGeometry.Scheme.Spec.map (V1.obj.hom.op ≫ d.2.symm.hom.op) := by
+                        rw [← AlgebraicGeometry.Scheme.Spec.map_comp]
                       exact congrArg (fun q => q ≫ Z.obj.isoSpec.inv) hm
-              _ = Scheme.Spec.map (d.2.symm.hom ≫ V1.obj.hom).op ≫
+              _ = AlgebraicGeometry.Scheme.Spec.map (d.2.symm.hom ≫ V1.obj.hom).op ≫
                     Z.obj.isoSpec.inv := by rw [op_comp]
-      _ = Scheme.Spec.map ((B.inclusion.map V.obj.obj.hom).appTop).op ≫
+      _ = AlgebraicGeometry.Scheme.Spec.map ((B.inclusion.map V.obj.obj.hom).appTop).op ≫
           Z.obj.isoSpec.inv := by rw [hRing]
       _ = S.isoSpec.inv ≫ (Over.hom V.obj.obj).hom := by
-        simpa [S] using Scheme.isoSpec_inv_naturality (B.inclusion.map V.obj.obj.hom)
+        simpa [S] using AlgebraicGeometry.Scheme.isoSpec_inv_naturality (B.inclusion.map V.obj.obj.hom)
   · let Y : B.Scheme := ((affineIndEtaleLift B i).obj V).obj.obj.left
-    change Scheme.Spec.map C.obj.hom.op ≫ X.obj.isoSpec.inv =
+    change AlgebraicGeometry.Scheme.Spec.map C.obj.hom.op ≫ X.obj.isoSpec.inv =
       B.inclusion.map (B.inclusion.preimage (show
         B.inclusion.obj Y ⟶ B.inclusion.obj X from
-          Scheme.Spec.map C.obj.hom.op ≫ X.obj.isoSpec.inv))
+          AlgebraicGeometry.Scheme.Spec.map C.obj.hom.op ≫ X.obj.isoSpec.inv))
     rw [B.inclusion.map_preimage]
   · dsimp [e₃, e₄]
-    let : IsAffine (B.inclusion.obj X) := ‹IsAffine X.obj›
-    let : IsAffine (B.inclusion.obj Z) := ‹IsAffine Z.obj›
+    let : AlgebraicGeometry.IsAffine (B.inclusion.obj X) := ‹AlgebraicGeometry.IsAffine X.obj›
+    let : AlgebraicGeometry.IsAffine (B.inclusion.obj Z) := ‹AlgebraicGeometry.IsAffine Z.obj›
     let f := (B.inclusion.map i).appTop
-    let hsurj := (IsClosedImmersion.isAffine_surjective_of_isAffine
+    let hsurj := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
       (B.inclusion.map i)).2
     have hRing : f ≫ d.2.inv = CommRingCat.ofHom (Ideal.Quotient.mk d.1) := by
       ext x
@@ -1863,21 +1864,21 @@ public theorem closedFiberInclusion_isPullback
         (f := f.hom) hsurj).symm (f.hom x) =
           Ideal.Quotient.mk (RingHom.ker f.hom) x
       exact RingHom.quotientKerEquivOfSurjective_symm_apply hsurj x
-    have hSpec : Scheme.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk d.1)).op =
-        Scheme.Spec.map d.2.inv.op ≫ Scheme.Spec.map f.op := by
+    have hSpec : AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk d.1)).op =
+        AlgebraicGeometry.Scheme.Spec.map d.2.inv.op ≫ AlgebraicGeometry.Scheme.Spec.map f.op := by
       calc
-        _ = Scheme.Spec.map (f ≫ d.2.inv).op := by rw [hRing]
-        _ = Scheme.Spec.map (d.2.inv.op ≫ f.op) := by rw [op_comp]
-        _ = Scheme.Spec.map d.2.inv.op ≫ Scheme.Spec.map f.op := by rw [Functor.map_comp]
+        _ = AlgebraicGeometry.Scheme.Spec.map (f ≫ d.2.inv).op := by rw [hRing]
+        _ = AlgebraicGeometry.Scheme.Spec.map (d.2.inv.op ≫ f.op) := by rw [op_comp]
+        _ = AlgebraicGeometry.Scheme.Spec.map d.2.inv.op ≫ AlgebraicGeometry.Scheme.Spec.map f.op := by rw [Functor.map_comp]
     calc
-      Scheme.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk d.1)).op ≫ X.obj.isoSpec.inv =
-          Scheme.Spec.map d.2.inv.op ≫ Scheme.Spec.map f.op ≫ X.obj.isoSpec.inv := by
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk d.1)).op ≫ X.obj.isoSpec.inv =
+          AlgebraicGeometry.Scheme.Spec.map d.2.inv.op ≫ AlgebraicGeometry.Scheme.Spec.map f.op ≫ X.obj.isoSpec.inv := by
             rw [hSpec]
             simp [Category.assoc]
-      _ = Scheme.Spec.map d.2.inv.op ≫ Z.obj.isoSpec.inv ≫ i.hom := by
+      _ = AlgebraicGeometry.Scheme.Spec.map d.2.inv.op ≫ Z.obj.isoSpec.inv ≫ i.hom := by
           simpa [f] using congrArg
-            (fun q => Scheme.Spec.map d.2.inv.op ≫ q)
-            (Scheme.isoSpec_inv_naturality i.hom)
+            (fun q => AlgebraicGeometry.Scheme.Spec.map d.2.inv.op ≫ q)
+            (AlgebraicGeometry.Scheme.isoSpec_inv_naturality i.hom)
 
 private lemma closedFiberInclusion_isPullback_internal
     (V : AffineIndEtaleProetale B Z) :
@@ -2041,14 +2042,14 @@ public theorem affineIndEtaleLift_fullyFaithful :
 @[stacks 09BK]
 public instance closedFiberInclusion_isClosedImmersion
     (V : AffineIndEtaleProetale B Z) :
-    IsClosedImmersion ((closedFiberInclusion B i).app V) :=
-  IsClosedImmersion.isStableUnderBaseChange.of_isPullback
+    AlgebraicGeometry.IsClosedImmersion ((closedFiberInclusion B i).app V) :=
+  AlgebraicGeometry.IsClosedImmersion.isStableUnderBaseChange.of_isPullback
     (closedFiberInclusion_isPullback B i V).flip inferInstance
 
 private lemma affineIndEtaleProetale_hom_weaklyEtale
     (B : BigProetaleSite.{u}) (S : B.Scheme)
     {U V : AffineIndEtaleProetale B S} (f : U ⟶ V) :
-    WeaklyEtale (B.inclusion.map (((AffineIndEtaleProetale.inclusion B S ⋙
+    AlgebraicGeometry.WeaklyEtale (B.inclusion.map (((AffineIndEtaleProetale.inclusion B S ⋙
       SmallProetale.inclusion B S.obj S.property).map f).left)) := by
   let F := AffineIndEtaleProetale.inclusion B S ⋙
     SmallProetale.inclusion B S.obj S.property
@@ -2056,11 +2057,11 @@ private lemma affineIndEtaleProetale_hom_weaklyEtale
   have hcomp : B.inclusion.map (f₀ ≫ V.obj.obj.hom) = B.inclusion.map U.obj.obj.hom := by
     rw [B.inclusion.map_comp]
     exact congrArg B.inclusion.map (Over.w (F.map f))
-  have : WeaklyEtale (B.inclusion.map f₀ ≫ B.inclusion.map V.obj.obj.hom) := by
+  have : AlgebraicGeometry.WeaklyEtale (B.inclusion.map f₀ ≫ B.inclusion.map V.obj.obj.hom) := by
     rw [← B.inclusion.map_comp, hcomp]
     exact U.obj.property
-  have : WeaklyEtale (B.inclusion.map V.obj.obj.hom) := V.obj.property
-  exact WeaklyEtale.of_comp (B.inclusion.map f₀) (B.inclusion.map V.obj.obj.hom)
+  have : AlgebraicGeometry.WeaklyEtale (B.inclusion.map V.obj.obj.hom) := V.obj.property
+  exact AlgebraicGeometry.WeaklyEtale.of_comp (B.inclusion.map f₀) (B.inclusion.map V.obj.obj.hom)
 
 /-- Every point of the lift specializes to a point of its closed fibre. -/
 @[stacks 09BK]
@@ -2079,7 +2080,7 @@ public theorem exists_specialization_closedFiber
   let t := quotientLiftCounitRingMap d.1 adj V1
   let S := (SmallProetale.toScheme B Z.obj Z.property).obj
     ((AffineIndEtaleProetale.inclusion B Z).obj V)
-  let : IsAffine S := V.property.1
+  let : AlgebraicGeometry.IsAffine S := V.property.1
   let eS := S.isoSpec
   let xP : PrimeSpectrum C.obj.right := x
   obtain ⟨q, hxq, hIq⟩ := exists_specialization_indEtaleQuotientLift
@@ -2090,11 +2091,11 @@ public theorem exists_specialization_closedFiber
     ⟨q.asIdeal.map t.hom, Ideal.map_isPrime_of_surjective hsurj hker⟩
   refine ⟨eS.inv.base zP, ?_⟩
   have himage : ((closedFiberInclusion B i).app V).base (eS.inv.base zP) = q := by
-    change (Scheme.Spec.map t.op).base ((eS.inv ≫ eS.hom).base zP) = q
+    change (AlgebraicGeometry.Scheme.Spec.map t.op).base ((eS.inv ≫ eS.hom).base zP) = q
     rw [eS.inv_hom_id]
-    simp only [Scheme.Hom.id_base]
+    simp only [AlgebraicGeometry.Scheme.Hom.id_base]
     apply PrimeSpectrum.ext
-    simp only [Scheme.Spec_map]
+    simp only [AlgebraicGeometry.Scheme.Spec_map]
     change (q.asIdeal.map t.hom).comap t.hom = q.asIdeal
     rw [Ideal.comap_map_of_surjective t.hom hsurj]
     change q.asIdeal ⊔ RingHom.ker t.hom = q.asIdeal
@@ -2137,16 +2138,16 @@ public theorem affineIndEtaleLift_isCovering
             SmallProetale.inclusion B Z.obj Z.property)).map
               (Over.forget Z)⟩ := hE.1
     have hEpro : B.IsProetaleCovering _ := (B.covering_iff _).mp hEcov |>.1
-    have hOrig : Eorig.presieve₀ ∈ Scheme.proetalePrecoverage (FZ.obj E.1) := by
+    have hOrig : Eorig.presieve₀ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage (FZ.obj E.1) := by
       rw [B.isProetaleCovering_iff] at hEpro
       exact hEpro
     have hOrig' : Eorig.presieve₀ ∈
-        (Scheme.qcPrecoverage ⊓ Scheme.precoverage @WeaklyEtale) (FZ.obj E.1) := by
-      simpa only [Scheme.proetalePrecoverage, Scheme.propQCPrecoverage] using hOrig
+        (AlgebraicGeometry.Scheme.qcPrecoverage ⊓ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.WeaklyEtale) (FZ.obj E.1) := by
+      simpa only [AlgebraicGeometry.Scheme.proetalePrecoverage, AlgebraicGeometry.Scheme.propQCPrecoverage] using hOrig
     have hjsOrig : ∀ z : FZ.obj E.1, ∃ j, z ∈ Set.range (Eorig.f j) := by
       intro z
-      have h := (Scheme.ofArrows_mem_precoverage_iff
-        (P := @WeaklyEtale) (X := Eorig.X) (f := Eorig.f)).mp hOrig'.2
+      have h := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+        (P := @AlgebraicGeometry.WeaklyEtale) (X := Eorig.X) (f := Eorig.f)).mp hOrig'.2
       exact h.1 z
     have hjsLift : ∀ x : Y, ∃ j, x ∈ Set.range (Elift.f j) := by
       intro x
@@ -2158,7 +2159,7 @@ public theorem affineIndEtaleLift_isCovering
       have hn := (closedFiberInclusion B i).naturality (E.2.f j)
       have hpoint : (Elift.f j).base (ηW.base y) = ηV.base z := by
         have h := congrArg (fun f => f.base) hn
-        rw [Scheme.Hom.comp_base, Scheme.Hom.comp_base] at h
+        rw [AlgebraicGeometry.Scheme.Hom.comp_base, AlgebraicGeometry.Scheme.Hom.comp_base] at h
         have h' := congrArg (fun f => f y) h
         have hpoint' :
             (FX.map ((affineIndEtaleLift B i).map (E.2.f j))).base (ηW.base y) =
@@ -2173,43 +2174,43 @@ public theorem affineIndEtaleLift_isCovering
       have hrel : x ⤳ (Elift.f j).base (ηW.base y) := by
         rw [hpoint]
         exact hxz
-      have : WeaklyEtale (Elift.f j) := by
+      have : AlgebraicGeometry.WeaklyEtale (Elift.f j) := by
         exact affineIndEtaleProetale_hom_weaklyEtale B X ((affineIndEtaleLift B i).map (E.2.f j))
       have hgen : GeneralizingMap (Elift.f j).base :=
-        Flat.generalizingMap (Elift.f j)
+        AlgebraicGeometry.Flat.generalizingMap (Elift.f j)
       obtain ⟨xj, -, hxj⟩ := hgen hrel
       exact ⟨j, ⟨xj, hxj⟩⟩
-    let weaklyEtaleProperty : MorphismProperty Scheme := fun _ _ f => WeaklyEtale f
-    let hCover : Scheme.Cover (Scheme.precoverage weaklyEtaleProperty) Y := by
+    let weaklyEtaleProperty : MorphismProperty AlgebraicGeometry.Scheme := fun _ _ f => AlgebraicGeometry.WeaklyEtale f
+    let hCover : AlgebraicGeometry.Scheme.Cover (AlgebraicGeometry.Scheme.precoverage weaklyEtaleProperty) Y := by
       refine ⟨Elift, ?_⟩
-      rw [Scheme.ofArrows_mem_precoverage_iff]
+      rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
       refine ⟨hjsLift, ?_⟩
       intro j
       exact affineIndEtaleProetale_hom_weaklyEtale B X ((affineIndEtaleLift B i).map (E.2.f j))
     have : Finite hCover.I₀ := hE.2
-    have : ∀ j, QuasiCompact (hCover.f j) := by
+    have : ∀ j, AlgebraicGeometry.QuasiCompact (hCover.f j) := by
       intro j
-      have : IsAffine (hCover.X j) := by
+      have : AlgebraicGeometry.IsAffine (hCover.X j) := by
         exact (affineIndEtaleLift B i).obj (E.2.X j) |>.property.1
-      have : IsAffine Y := by
+      have : AlgebraicGeometry.IsAffine Y := by
         exact (affineIndEtaleLift B i).obj E.1 |>.property.1
-      have : IsAffineHom (hCover.f j) := inferInstance
+      have : AlgebraicGeometry.IsAffineHom (hCover.f j) := inferInstance
       infer_instance
-    have : Scheme.JointlySurjective (Scheme.precoverage weaklyEtaleProperty) :=
+    have : AlgebraicGeometry.Scheme.JointlySurjective (AlgebraicGeometry.Scheme.precoverage weaklyEtaleProperty) :=
       inferInstance
-    have : QuasiCompactCover Elift := by
-      change QuasiCompactCover hCover.toPreZeroHypercover
+    have : AlgebraicGeometry.QuasiCompactCover Elift := by
+      change AlgebraicGeometry.QuasiCompactCover hCover.toPreZeroHypercover
       exact AlgebraicGeometry.QuasiCompactCover.of_finite (𝒰 := hCover)
     have hLift' : hCover.toPreZeroHypercover.presieve₀ ∈
-        (Scheme.qcPrecoverage ⊓ Scheme.precoverage weaklyEtaleProperty) Y := by
+        (AlgebraicGeometry.Scheme.qcPrecoverage ⊓ AlgebraicGeometry.Scheme.precoverage weaklyEtaleProperty) Y := by
       constructor
-      · rw [Scheme.presieve₀_mem_qcPrecoverage_iff]
+      · rw [AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff]
         infer_instance
       · exact hCover.mem₀
-    have hLift : hCover.toPreZeroHypercover.presieve₀ ∈ Scheme.proetalePrecoverage Y := by
+    have hLift : hCover.toPreZeroHypercover.presieve₀ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage Y := by
       change hCover.toPreZeroHypercover.presieve₀ ∈
-        Scheme.propQCPrecoverage weaklyEtaleProperty Y
-      simpa only [Scheme.propQCPrecoverage] using hLift'
+        AlgebraicGeometry.Scheme.propQCPrecoverage weaklyEtaleProperty Y
+      simpa only [AlgebraicGeometry.Scheme.propQCPrecoverage] using hLift'
     change SmallProetale.IsCovering B X.obj X.property
       ⟨(AffineIndEtaleProetale.inclusion B X).obj ((affineIndEtaleLift B i).obj E.1),
         (E.2.map (affineIndEtaleLift B i)).map (AffineIndEtaleProetale.inclusion B X)⟩ ∧
@@ -2218,7 +2219,7 @@ public theorem affineIndEtaleLift_isCovering
     · apply (B.covering_iff _).2
       constructor
       · rw [B.isProetaleCovering_iff]
-        change hCover.toPreZeroHypercover.presieve₀ ∈ Scheme.proetalePrecoverage Y
+        change hCover.toPreZeroHypercover.presieve₀ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage Y
         exact hLift
       · exact (B.covering_iff _).mp hEcov |>.2
     · exact hE.2
@@ -2226,3 +2227,4 @@ public theorem affineIndEtaleLift_isCovering
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

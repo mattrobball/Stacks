@@ -29,6 +29,7 @@ with the canonical map of complexes `c_M^•`.
 * [Stacks Project, Lemma 60.25.3, Tag 07N1](https://stacks.math.columbia.edu/tag/07N1)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -38,9 +39,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u w
 
@@ -70,7 +71,7 @@ variable (p : ℕ) (S : Type*) [CommRing S] [Algebra R S] (M : Type*) [AddCommGr
 
 /-- `pⁿ` kills `S ⊗_R (M / pⁿ M)`. -/
 theorem pow_nsmul_baseChangeLevel_eq_zero
-    (z : S ⊗[R] (M ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R M))) : (p ^ n : ℕ) • z = 0 := by
+    (z : S ⊗[R] (M ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R M))) : (p ^ n : ℕ) • z = 0 := by
   induction z using TensorProduct.inductionOn with
   | tmul s x =>
     obtain ⟨m, rfl⟩ := Submodule.Quotient.mk_surjective _ x
@@ -81,18 +82,18 @@ theorem pow_nsmul_baseChangeLevel_eq_zero
 
 /-- The forward map of `Crystalline.CompletedLevels.baseChangeLevelEquiv`. -/
 def baseChangeLevelFwd :
-    ((S ⊗[R] M) ⧸ (pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S (S ⊗[R] M))) →ₗ[S]
-      S ⊗[R] (M ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R M)) :=
-  Submodule.liftQ _ ((pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R M).mkQ.baseChange S)
+    ((S ⊗[R] M) ⧸ (DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S (S ⊗[R] M))) →ₗ[S]
+      S ⊗[R] (M ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R M)) :=
+  Submodule.liftQ _ ((DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R M).mkQ.baseChange S)
     (fun y hy ↦ by
       obtain ⟨y', rfl⟩ := (PAdicCompletion.mem_pow_smul_top_iff p S n y).mp hy
       rw [LinearMap.mem_ker, map_nsmul, pow_nsmul_baseChangeLevel_eq_zero])
 
 /-- The backward map of `Crystalline.CompletedLevels.baseChangeLevelEquiv` on the second factor. -/
 def baseChangeLevelBwdAux :
-    (M ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R M)) →ₗ[R]
-      ((S ⊗[R] M) ⧸ (pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S (S ⊗[R] M))) :=
-  Submodule.liftQ _ (((pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S (S ⊗[R] M)).mkQ.restrictScalars
+    (M ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R M)) →ₗ[R]
+      ((S ⊗[R] M) ⧸ (DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S (S ⊗[R] M))) :=
+  Submodule.liftQ _ (((DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S (S ⊗[R] M)).mkQ.restrictScalars
       R).comp (TensorProduct.mk R S M 1)) (fun m hm ↦ by
     obtain ⟨m', rfl⟩ := (PAdicCompletion.mem_pow_smul_top_iff p R n m).mp hm
     rw [LinearMap.mem_ker, map_nsmul, LinearMap.comp_apply, LinearMap.restrictScalars_apply,
@@ -101,8 +102,8 @@ def baseChangeLevelBwdAux :
 
 /-- **`(S ⊗_R M) / pⁿ ≃ S ⊗_R (M / pⁿ M)`**, linear over `S`. -/
 def baseChangeLevelEquiv :
-    ((S ⊗[R] M) ⧸ (pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S (S ⊗[R] M))) ≃ₗ[S]
-      S ⊗[R] (M ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R M)) :=
+    ((S ⊗[R] M) ⧸ (DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S (S ⊗[R] M))) ≃ₗ[S]
+      S ⊗[R] (M ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R M)) :=
   LinearEquiv.ofLinearMap (baseChangeLevelFwd n p S M)
     ((baseChangeLevelBwdAux n p S M).liftBaseChange S)
     (by
@@ -110,7 +111,7 @@ def baseChangeLevelEquiv :
       obtain ⟨m, rfl⟩ := Submodule.Quotient.mk_surjective _ x
       have h1 : s • Submodule.Quotient.mk ((1 : S) ⊗ₜ[R] m) =
           (Submodule.Quotient.mk (s ⊗ₜ[R] m) :
-            (S ⊗[R] M) ⧸ (pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S (S ⊗[R] M))) := by
+            (S ⊗[R] M) ⧸ (DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S (S ⊗[R] M))) := by
         rw [← Submodule.Quotient.mk_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
       simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.liftBaseChange_tmul,
         LinearMap.id_apply]
@@ -121,7 +122,7 @@ def baseChangeLevelEquiv :
       refine Submodule.linearMap_qext _ (TensorProduct.AlgebraTensorModule.ext fun s m ↦ ?_)
       change s • Submodule.Quotient.mk ((1 : S) ⊗ₜ[R] m) =
         (Submodule.Quotient.mk (s ⊗ₜ[R] m) :
-          (S ⊗[R] M) ⧸ (pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S (S ⊗[R] M)))
+          (S ⊗[R] M) ⧸ (DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S (S ⊗[R] M)))
       rw [← Submodule.Quotient.mk_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one])
 
 /-- The identification `(S ⊗_R M) / pⁿ ≃ S ⊗_R (M / pⁿ M)` on a pure tensor. -/
@@ -157,30 +158,30 @@ variable (p n : ℕ) {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] (M X 
 /-- The level `pⁿ` of the base-changed module `(S ⊗_R M)^∧` is `S ⊗_R (M / pⁿ M)`. -/
 abbrev baseChangeCarrierLevelEquiv :
     (CompletedConnection.baseChangeCarrier p R S M ⧸
-      (pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S (CompletedConnection.baseChangeCarrier p R S M)))
-      ≃ₗ[S] S ⊗[R] (M ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R M)) :=
-  (quotientAdicCompletionEquiv (pAdicIdeal (A := S) p) n (S ⊗[R] M)
+      (DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S (CompletedConnection.baseChangeCarrier p R S M)))
+      ≃ₗ[S] S ⊗[R] (M ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R M)) :=
+  (quotientAdicCompletionEquiv (DividedPowers.pAdicIdeal (A := S) p) n (S ⊗[R] M)
     (CompletedConnection.pAdicIdeal_fg p S)).trans (baseChangeLevelEquiv n p S M)
 
 /-- **The level `pⁿ` of `ψ_* : M ⊗̂_R X̂ → M' ⊗̂_S Ŷ` is `ψ_*` on the level modules.** -/
 theorem levelTensorEquiv_adicQuotientMap_baseChangeTensor
-    (y : (M ⊗[R] AdicCompletion (pAdicIdeal (A := R) p) X) ⧸
-      (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R
-        (M ⊗[R] AdicCompletion (pAdicIdeal (A := R) p) X))) :
+    (y : (M ⊗[R] AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X) ⧸
+      (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R
+        (M ⊗[R] AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X))) :
     TensorProduct.map (baseChangeCarrierLevelEquiv p n M).toLinearMap LinearMap.id
-        (levelTensorEquiv (pAdicIdeal (A := S) p) n (CompletedConnection.baseChangeCarrier p R S M)
+        (levelTensorEquiv (DividedPowers.pAdicIdeal (A := S) p) n (CompletedConnection.baseChangeCarrier p R S M)
             Y
           (CompletedConnection.pAdicIdeal_fg p S)
           (adicQuotientMap (CompletedConnection.baseChangeTensor p R S M
-            (AdicCompletion (pAdicIdeal (A := R) p) X) (AdicCompletion (pAdicIdeal (A := S) p) Y)
+            (AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X) (AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) Y)
             (adicCompletionMapₛₗ g (CompletedConnection.pAdicIdeal_map_le p R S)))
             (CompletedConnection.pAdicIdeal_map_le p R S) n y)) =
       Connection.baseChangeValues g
-        (levelTensorEquiv (pAdicIdeal (A := R) p) n M X (CompletedConnection.pAdicIdeal_fg p R)
+        (levelTensorEquiv (DividedPowers.pAdicIdeal (A := R) p) n M X (CompletedConnection.pAdicIdeal_fg p R)
             y) := by
-  rw [← (levelTensorEquiv (pAdicIdeal (A := R) p) n M X (CompletedConnection.pAdicIdeal_fg p
+  rw [← (levelTensorEquiv (DividedPowers.pAdicIdeal (A := R) p) n M X (CompletedConnection.pAdicIdeal_fg p
       R)).symm_apply_apply y]
-  generalize levelTensorEquiv (pAdicIdeal (A := R) p) n M X (CompletedConnection.pAdicIdeal_fg p R)
+  generalize levelTensorEquiv (DividedPowers.pAdicIdeal (A := R) p) n M X (CompletedConnection.pAdicIdeal_fg p R)
       y = t
   rw [LinearEquiv.apply_symm_apply]
   induction t using TensorProduct.inductionOn with
@@ -189,7 +190,7 @@ theorem levelTensorEquiv_adicQuotientMap_baseChangeTensor
     obtain ⟨m, rfl⟩ := Submodule.Quotient.mk_surjective _ a
     rw [levelTensorEquiv_symm_mk_tmul]
     change TensorProduct.map (baseChangeCarrierLevelEquiv p n M).toLinearMap LinearMap.id
-      (levelTensorEquiv (pAdicIdeal (A := S) p) n (CompletedConnection.baseChangeCarrier p R S M) Y
+      (levelTensorEquiv (DividedPowers.pAdicIdeal (A := S) p) n (CompletedConnection.baseChangeCarrier p R S M) Y
         (CompletedConnection.pAdicIdeal_fg p S) (Submodule.Quotient.mk
           (AdicCompletion.of _ _ ((1 : S) ⊗ₜ m) ⊗ₜ
             adicCompletionMapₛₗ g (CompletedConnection.pAdicIdeal_map_le p R S)
@@ -359,7 +360,7 @@ theorem primeLevel_baseChangeValues (n : ℕ)
   change TensorProduct.map (baseChangeCarrierLevelEquiv p n M).toLinearMap LinearMap.id
       (LinearMap.lTensor _ (exteriorPower.oneEquiv (primeRing B p lam)
         (primeForms A B p lam hp)).toLinearMap
-        (levelTensorEquiv (pAdicIdeal (A := primeRing B p lam) p) n
+        (levelTensorEquiv (DividedPowers.pAdicIdeal (A := primeRing B p lam) p) n
           (CompletedConnection.baseChangeCarrier p (B : Type u) (primeRing B p lam) M)
           (dividedPowerDifferentialForms (A := A) (primeDividedPowers B p lam hp) 1)
           (CompletedConnection.pAdicIdeal_fg p _)
@@ -370,7 +371,7 @@ theorem primeLevel_baseChangeValues (n : ℕ)
             (CompletedConnection.pAdicIdeal_map_le p _ _) n (z.val n)))) =
     Connection.baseChangeValues (primeFormsComparison A B p lam hp)
       (LinearMap.lTensor _ (exteriorPower.oneEquiv (B : Type u) (baseForms A B)).toLinearMap
-        (levelTensorEquiv (pAdicIdeal (A := (B : Type u)) p) n M
+        (levelTensorEquiv (DividedPowers.pAdicIdeal (A := (B : Type u)) p) n M
           (dividedPowerDifferentialForms (A := A) B.dividedPowers 1)
           (CompletedConnection.pAdicIdeal_fg p _) (z.val n)))
   refine (lTensor_map_id_comm _ _ _).symm.trans ?_
@@ -494,15 +495,15 @@ theorem primeLevelConnection_horizontal (n : ℕ)
       LinearMap.id).toAddMonoidHom.comp (primeLevelConnection A B p lam hp M nabla
           n).toAddMonoidHom).comp
         ((Submodule.mkQ _).toAddMonoidHom.comp
-          (AdicCompletion.of (pAdicIdeal (A := primeRing B p lam) p)
+          (AdicCompletion.of (DividedPowers.pAdicIdeal (A := primeRing B p lam) p)
             (primeRing B p lam ⊗[(B : Type u)] M)).toAddMonoidHom))
     (G := ((baseChangedLevelConnection A B p lam hp M nabla n).toAddMonoidHom.comp
       (primeLevelModuleEquiv B p lam M n).toLinearMap.toAddMonoidHom).comp
         ((Submodule.mkQ _).toAddMonoidHom.comp
-          (AdicCompletion.of (pAdicIdeal (A := primeRing B p lam) p)
+          (AdicCompletion.of (DividedPowers.pAdicIdeal (A := primeRing B p lam) p)
             (primeRing B p lam ⊗[(B : Type u)] M)).toAddMonoidHom))
     (fun b' m ↦ primeLevelConnection_horizontal_tmul A B p lam hp M nabla n b' m)
-  have := quotientAdicCompletion_addMonoidHom_ext (pAdicIdeal (A := primeRing B p lam) p) n
+  have := quotientAdicCompletion_addMonoidHom_ext (DividedPowers.pAdicIdeal (A := primeRing B p lam) p) n
     (primeRing B p lam ⊗[(B : Type u)] M) (CompletedConnection.pAdicIdeal_fg p _)
     (F := (TensorProduct.map (primeLevelModuleEquiv B p lam M n).toLinearMap
       LinearMap.id).toAddMonoidHom.comp (primeLevelConnection A B p lam hp M nabla
@@ -566,7 +567,7 @@ extension to the de Rham complex of the base change of `∇_n`.** -/
 theorem primeLevel_levelDifferential (q n : ℕ)
     (y : (primeCarrier B p lam M ⊗[primeRing B p lam]
         completedDividedPowerForms p A (primeDividedPowers B p lam hp) q) ⧸
-      (pAdicIdeal (A := primeRing B p lam) p ^ n • ⊤ : Submodule (primeRing B p lam)
+      (DividedPowers.pAdicIdeal (A := primeRing B p lam) p ^ n • ⊤ : Submodule (primeRing B p lam)
         (primeCarrier B p lam M ⊗[primeRing B p lam]
           completedDividedPowerForms p A (primeDividedPowers B p lam hp) q))) :
     TensorProduct.map (primeLevelModuleEquiv B p lam M n).toLinearMap LinearMap.id
@@ -605,3 +606,5 @@ end Target
 end PthRootExtension
 
 end Crystalline
+end
+end Stacks

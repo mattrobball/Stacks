@@ -27,11 +27,13 @@ flat morphisms, which do not have the cancellation property.
   lying in `W` are closed under finite products.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 variable {T : Type*} [Category* T] [HasPullbacks T] (W : MorphismProperty T)
   [W.IsStableUnderBaseChange] [W.IsStableUnderComposition] (X : T)
@@ -75,3 +77,4 @@ theorem isClosedUnderFiniteProducts_overObj :
 end CategoryTheory.MorphismProperty
 
 end
+end Stacks

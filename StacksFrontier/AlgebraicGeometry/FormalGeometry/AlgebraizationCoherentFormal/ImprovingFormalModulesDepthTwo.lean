@@ -106,9 +106,9 @@ public theorem bijective_precomp_of_adjunction {C : Type*} {D : Type*} [Category
 isomorphism on the stalks away from a closed subset `T'` and `𝒦` is a coherent module whose
 stalks have depth at least two at the points of `T'`, then every map `ℱ ⟶ 𝒦` factors uniquely
 through `φ`. -/
-public theorem bijective_precomp_of_isDepthTwoExtension {X : Scheme.{u}} [IsNoetherian X]
+public theorem bijective_precomp_of_isDepthTwoExtension {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     {T' : Set X} (hT' : IsClosed T') {F G : X.Modules} (φ : F ⟶ G)
-    (hφ : IsDepthTwoExtension T' φ) (K : X.Modules) [K.IsCoherent]
+    (hφ : AlgebraicGeometry.IsDepthTwoExtension T' φ) (K : X.Modules) [(Root.SheafOfModules.IsCoherent K)]
     (hK : ∀ x : X, x ∈ T' →
       letI : Module (X.presheaf.stalk x)
           (TopCat.Presheaf.stalk (C := Ab.{u}) K.val.presheaf x) :=
@@ -120,7 +120,7 @@ public theorem bijective_precomp_of_isDepthTwoExtension {X : Scheme.{u}} [IsNoet
     Function.Bijective fun l : G ⟶ K => φ ≫ l := by
   obtain ⟨V, hV⟩ : ∃ V : X.Opens, (V : Set X) = T'ᶜ := ⟨⟨T'ᶜ, hT'.isOpen_compl⟩, rfl⟩
   have hunitP : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app K) :=
-    isIso_unit_restrict_pushforward_of_depth_ge_two X K V fun x hx =>
+    AlgebraicGeometry.isIso_unit_restrict_pushforward_of_depth_ge_two X K V fun x hx =>
       hK x (by simpa [hV] using hx)
   have hunitL : IsIso ((Scheme.Modules.restrictAdjunction V.ι).unit.app K) := by
     have hcomp : (Scheme.Modules.restrictAdjunction V.ι).unit.app K ≫
@@ -135,35 +135,35 @@ public theorem bijective_precomp_of_isDepthTwoExtension {X : Scheme.{u}} [IsNoet
     exact IsIso.of_isIso_comp_right _ ((Scheme.Modules.pushforward V.ι).map
       ((Scheme.Modules.restrictFunctorIsoPullback V.ι).hom.app K))
   have hisoV : IsIso ((Scheme.Modules.restrictFunctor V.ι).map φ) := by
-    refine isIso_restrict_of_forall_stalkAb_isIso V φ fun x hx => ?_
+    refine AlgebraicGeometry.isIso_restrict_of_forall_stalkAb_isIso V φ fun x hx => ?_
     rw [hV] at hx
-    exact isIso_stalkAb_of_isIso_stalkMap φ x (hφ.2.1 x hx)
+    exact AlgebraicGeometry.isIso_stalkAb_of_isIso_stalkMap φ x (hφ.2.1 x hx)
   exact bijective_precomp_of_adjunction (Scheme.Modules.restrictAdjunction V.ι) φ hisoV hunitL
 
 /-! ### The depth-two improvement of an inverse system -/
 
-variable {X : Scheme.{u}} [IsNoetherian X] {T T' : Set X}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {T T' : Set X}
   {hT : StableUnderSpecialization T} {F : ℕᵒᵖ ⥤ X.Modules}
-  [∀ n : ℕᵒᵖ, (F.obj n).IsCoherent]
+  [∀ n : ℕᵒᵖ, (Root.SheafOfModules.IsCoherent (F.obj n))]
 
 /-- A termwise depth-two extension of the system `(ℱ'ₙ)` of depth-one quotients of `(ℱₙ)`
 along `T`: for each `n` a coherent module `ℱ''ₙ` and a map `ℱ'ₙ ⟶ ℱ''ₙ` which is an isomorphism
 on the stalks away from `T'` and whose target has depth at least two along `T'`. -/
 public structure DepthTwoImprovement (T T' : Set X) (hT : StableUnderSpecialization T)
-    (F : ℕᵒᵖ ⥤ X.Modules) [∀ n : ℕᵒᵖ, (F.obj n).IsCoherent] where
+    (F : ℕᵒᵖ ⥤ X.Modules) [∀ n : ℕᵒᵖ, (Root.SheafOfModules.IsCoherent (F.obj n))] where
   /-- The depth-two extension `ℱ''ₙ` of the `n`-th term of the improved system. -/
   term : ℕᵒᵖ → X.Modules
   /-- The extension map `ℱ'ₙ ⟶ ℱ''ₙ`. -/
   extend : ∀ n : ℕᵒᵖ, (improvedSystem T hT F).obj n ⟶ term n
   /-- Every extension map is a depth-two extension along `T'`. -/
-  extend_isDepthTwoExtension : ∀ n : ℕᵒᵖ, IsDepthTwoExtension T' (extend n)
+  extend_isDepthTwoExtension : ∀ n : ℕᵒᵖ, AlgebraicGeometry.IsDepthTwoExtension T' (extend n)
 
 /-- Precomposition with the depth-two extension at `m` is a bijection onto the morphisms from
 `ℱ'ₘ` to the depth-two extension at `n`. -/
 public theorem bijective_precomp_extend (hT' : IsClosed T')
     (S : DepthTwoImprovement T T' hT F) (m n : ℕᵒᵖ) :
     Function.Bijective fun l : S.term m ⟶ S.term n => S.extend m ≫ l :=
-  letI : (S.term n).IsCoherent := (S.extend_isDepthTwoExtension n).1
+  letI : (Root.SheafOfModules.IsCoherent (S.term n)) := (S.extend_isDepthTwoExtension n).1
   bijective_precomp_of_isDepthTwoExtension hT' (S.extend m)
     (S.extend_isDepthTwoExtension m) (S.term n) (S.extend_isDepthTwoExtension n).2.2
 
@@ -256,7 +256,7 @@ public theorem depth_stalk_depthTwoImprovedSystem (S : DepthTwoImprovement T T' 
   refine ⟨fun hx => ?_, fun hx => (S.extend_isDepthTwoExtension n).2.2 x hx⟩
   by_cases hx' : x ∈ T'
   · exact le_trans (by norm_num) ((S.extend_isDepthTwoExtension n).2.2 x hx')
-  · rw [← depth_stalk_eq_of_isIso_stalkMap (S.extend n) x
+  · rw [← AlgebraicGeometry.depth_stalk_eq_of_isIso_stalkMap (S.extend n) x
       ((S.extend_isDepthTwoExtension n).2.1 x hx')]
     exact one_le_depth_improvedSystem_stalk T hT F n x hx
 

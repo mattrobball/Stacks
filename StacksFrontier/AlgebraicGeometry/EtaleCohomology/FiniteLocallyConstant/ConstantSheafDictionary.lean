@@ -53,9 +53,10 @@ three legs, and no object has to be built to compare with.
 * [Stacks Project, Tag 0DV5](https://stacks.math.columbia.edu/tag/0DV5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open scoped FintypeCatDiscrete
 
 universe w u
@@ -159,8 +160,8 @@ theorem rho_eq_one_finiteLocallyConstantSetsEquivalence_constantSheaf
     (σ : EtaleFundamentalGroup X.obj x) :
     ((finiteLocallyConstantSetsEquivalence B X x).functor.obj
       (constantSheafFiniteLocallyConstant B X ι)).obj.ρ σ = 1 :=
-  rho_eq_one_contActionUniverseEquivalence _
-    (contAction_rho_eq_one_of_iso
+  CategoryTheory.rho_eq_one_contActionUniverseEquivalence _
+    (CategoryTheory.contAction_rho_eq_one_of_iso
       ((finiteEtaleEquivalenceOfIsGaloisCategory X.obj x).functor.mapIso
         (finiteEtaleOfConstantSheafIso B X ι)).symm
       (rho_eq_one_finiteEtaleEquivalence_splitCover B X ι x)) σ
@@ -171,8 +172,8 @@ that set as its underlying set. -/
 def finiteLocallyConstantSetsEquivalenceConstantSheafEquiv :
     ((finiteLocallyConstantSetsEquivalence B X x).functor.obj
       (constantSheafFiniteLocallyConstant B X ι)).obj.V ≃ ι :=
-  (FintypeCat.equivEquivIso.symm (contActionIsoV
-    ((contActionUniverseEquivalence.{u, u + 1} (EtaleFundamentalGroup X.obj x)).functor.mapIso
+  (FintypeCat.equivEquivIso.symm (CategoryTheory.contActionIsoV
+    ((CategoryTheory.contActionUniverseEquivalence.{u, u + 1} (EtaleFundamentalGroup X.obj x)).functor.mapIso
       ((finiteEtaleEquivalenceOfIsGaloisCategory X.obj x).functor.mapIso
         (finiteEtaleOfConstantSheafIso B X ι))))).trans
     ((FintypeCat.uSwitchEquiv _).trans (Stacks.FundamentalGroup.splitCoverFiberEquiv x ι))
@@ -180,3 +181,4 @@ def finiteLocallyConstantSetsEquivalenceConstantSheafEquiv :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -83,18 +83,18 @@ with a basis indexed by a finite linearly ordered type of cardinality `a + b`, a
 satisfies `ω ∧ θ = 0` for every `ω ∈ ⋀ᵇ M`, then `θ = 0`. -/
 theorem eq_zero_of_forall_wedgeMul_eq_zero {ι : Type*} [Fintype ι] [LinearOrder ι]
     (v : Module.Basis ι R M) {a b : ℕ} (hab : a + b = Fintype.card ι) (θ : ⋀[R]^a M)
-    (h : ∀ ω : ⋀[R]^b M, wedgeMul b a ω θ = 0) : θ = 0 := by
-  refine (wedgeBasisMap_bijective v hab).1 ?_
+    (h : ∀ ω : ⋀[R]^b M, exteriorPower.wedgeMul b a ω θ = 0) : θ = 0 := by
+  refine (exteriorPower.wedgeBasisMap_bijective v hab).1 ?_
   rw [map_zero]
   funext s
-  rw [wedgeBasisMap_apply, wedgeMul_comm, h, LinearEquiv.map_zero, smul_zero]
+  rw [exteriorPower.wedgeBasisMap_apply, exteriorPower.wedgeMul_comm, h, LinearEquiv.map_zero, smul_zero]
   rfl
 
 /-- **The top exterior power is spanned by the wedge of a basis**: if `M` has a basis `v` indexed
 by `Fin d`, every element of `⋀ᵈ M` is a multiple of `v₁ ∧ ⋯ ∧ v_d`. -/
 theorem exists_eq_smul_ιMulti_basis {d : ℕ} (v : Module.Basis (Fin d) R M) (ω : ⋀[R]^d M) :
     ∃ c : R, ω = c • ιMulti R d v := by
-  have := subsingleton_powersetCard_card (ι := Fin d) (n := d) (Fintype.card_fin d).symm
+  have := exteriorPower.subsingleton_powersetCard_card (ι := Fin d) (n := d) (Fintype.card_fin d).symm
   let s₀ : Set.powersetCard (Fin d) d :=
     ⟨Finset.univ, by rw [Set.powersetCard.mem_iff, Finset.card_univ, Fintype.card_fin]⟩
   have : Unique (Set.powersetCard (Fin d) d) :=
@@ -161,10 +161,10 @@ variable {Λ A B : Type u} [CommRing Λ] [CommRing A] [CommRing B] [Algebra Λ A
 /-- If the pull-back `Ω_{A/Λ} → Ω_{B/Λ}` of differentials is zero, so is the pull-back of forms
 in every positive degree. -/
 theorem mapExteriorPower_eq_zero (h : KaehlerDifferential.map Λ Λ A B = 0) {q : ℕ} (hq : q ≠ 0) :
-    mapExteriorPower Λ A B q = 0 := by
+    KaehlerDifferential.mapExteriorPower Λ A B q = 0 := by
   refine LinearMap.ext_on (ιMulti_span A q (M := Ω[A⁄Λ])) ?_
   rintro _ ⟨v, rfl⟩
-  rw [mapExteriorPower_ιMulti, LinearMap.zero_apply]
+  rw [KaehlerDifferential.mapExteriorPower_ιMulti, LinearMap.zero_apply]
   exact (ιMulti B q).toMultilinearMap.map_coord_zero ⟨0, Nat.pos_of_ne_zero hq⟩ (by simp [h])
 
 /-- If `a` becomes the `p`-th power `x ^ p`, then `d a` pulls back to `p x ^ (p - 1) dx`. -/
@@ -192,17 +192,17 @@ rank `d` and the pull-back `Ω_{A/Λ} → Ω_{B/Λ}` is zero: a value `θ` of de
 wedge pairing. -/
 theorem relativeTrace_eq_zero_of_lt {d : ℕ} (v : Module.Basis (Fin d) A Ω[A⁄Λ])
     (hmap : KaehlerDifferential.map Λ Λ A B = 0) {k : ℕ} (hk : k < d) :
-    relativeTrace Λ Θ hΘ k = 0 := by
+    KaehlerDifferential.relativeTrace Λ Θ hΘ k = 0 := by
   refine LinearMap.ext fun η => ?_
   refine eq_zero_of_forall_wedgeMul_eq_zero v (a := k) (b := d - k)
     (by rw [Fintype.card_fin]; omega) _ fun ω => ?_
-  rw [← relativeTrace_wedgeMul Λ Θ hΘ, mapExteriorPower_eq_zero hmap (by omega)]
+  rw [← KaehlerDifferential.relativeTrace_wedgeMul Λ Θ hΘ, mapExteriorPower_eq_zero hmap (by omega)]
   simp
 
 /-- **Above the rank the forms vanish**: if `Ω_{A/Λ}` is free of rank `d`, the trace on relative
 forms is zero in every degree `k > d`, its target being zero. -/
 theorem relativeTrace_eq_zero_of_gt {d : ℕ} (v : Module.Basis (Fin d) A Ω[A⁄Λ]) {k : ℕ}
-    (hk : d < k) : relativeTrace Λ Θ hΘ k = 0 := by
+    (hk : d < k) : KaehlerDifferential.relativeTrace Λ Θ hΘ k = 0 := by
   have := subsingleton_exteriorPower_of_card_lt v (k := k) (by rwa [Fintype.card_fin])
   exact LinearMap.ext fun _ => Subsingleton.elim _ _
 
@@ -210,7 +210,7 @@ theorem relativeTrace_eq_zero_of_gt {d : ℕ} (v : Module.Basis (Fin d) A Ω[A�
 rank `d` and the pull-back `Ω_{A/Λ} → Ω_{B/Λ}` is zero. -/
 theorem relativeTrace_eq_zero_of_ne {d : ℕ} (v : Module.Basis (Fin d) A Ω[A⁄Λ])
     (hmap : KaehlerDifferential.map Λ Λ A B = 0) {k : ℕ} (hk : k ≠ d) :
-    relativeTrace Λ Θ hΘ k = 0 := by
+    KaehlerDifferential.relativeTrace Λ Θ hΘ k = 0 := by
   rcases Nat.lt_or_gt_of_ne hk with h | h
   · exact relativeTrace_eq_zero_of_lt Θ hΘ v hmap h
   · exact relativeTrace_eq_zero_of_gt Θ hΘ v h
@@ -219,8 +219,8 @@ theorem relativeTrace_eq_zero_of_ne {d : ℕ} (v : Module.Basis (Fin d) A Ω[A�
 `v₁ ∧ ⋯ ∧ v_d` of a basis of `Ω_{A/Λ}`: the top forms are the multiples of that wedge, and the
 trace is `A`-linear. -/
 theorem relativeTrace_surjective_of_eq {d : ℕ} (v : Module.Basis (Fin d) A Ω[A⁄Λ])
-    (η₀ : ⋀[B]^d Ω[B⁄Λ]) (h : relativeTrace Λ Θ hΘ d η₀ = ιMulti A d v) :
-    Function.Surjective (relativeTrace Λ Θ hΘ d) := by
+    (η₀ : ⋀[B]^d Ω[B⁄Λ]) (h : KaehlerDifferential.relativeTrace Λ Θ hΘ d η₀ = ιMulti A d v) :
+    Function.Surjective (KaehlerDifferential.relativeTrace Λ Θ hΘ d) := by
   intro ω
   obtain ⟨c, rfl⟩ := exists_eq_smul_ιMulti_basis v ω
   exact ⟨c • η₀, by rw [map_smul, h]⟩
@@ -282,7 +282,7 @@ theorem relativeTrace_prod_pow_smul_ιMulti_D_of_isPushout
     (hB : Subsingleton B ∨ Nonempty (AnyFrame A B)) {p d : ℕ} (y : Fin d → A₀) (x : Fin d → B₀)
     (h₀ : frameTrace A₀ B₀ d ((∏ i, x i ^ (p - 1)) • ιMulti B₀ d (fun i => D ℤ B₀ (x i))) =
       ιMulti A₀ d (fun i => D ℤ A₀ (y i))) :
-    relativeTrace Λ (frameTrace A B) (isWedgeLinear_frameTrace hB) d
+    KaehlerDifferential.relativeTrace Λ (frameTrace A B) (isWedgeLinear_frameTrace hB) d
         ((∏ i, algebraMap B₀ B (x i) ^ (p - 1)) •
           ιMulti B d (fun i => D Λ B (algebraMap B₀ B (x i)))) =
       ιMulti A d (fun i => D Λ A (algebraMap A₀ A (y i))) := by
@@ -297,10 +297,10 @@ theorem relativeTrace_prod_pow_smul_ιMulti_D_of_isPushout
   simp only [map_D] at h
   have hrel : (∏ i, algebraMap B₀ B (x i) ^ (p - 1)) •
         ιMulti B d (fun i => D Λ B (algebraMap B₀ B (x i))) =
-      absoluteToRelative Λ B d ((∏ i, algebraMap B₀ B (x i) ^ (p - 1)) •
+      KaehlerDifferential.absoluteToRelative Λ B d ((∏ i, algebraMap B₀ B (x i) ^ (p - 1)) •
         ιMulti B d (fun i => D ℤ B (algebraMap B₀ B (x i)))) := by
-    rw [map_smul, absoluteToRelative_ιMulti_D]
-  rw [hrel, relativeTrace_absoluteToRelative, h, absoluteToRelative_ιMulti_D]
+    rw [map_smul, KaehlerDifferential.absoluteToRelative_ιMulti_D]
+  rw [hrel, KaehlerDifferential.relativeTrace_absoluteToRelative, h, KaehlerDifferential.absoluteToRelative_ιMulti_D]
 
 end Pushout
 

@@ -181,14 +181,14 @@ theorem isZero_derivedPullback_of_fac {T X Z : Scheme.{u}} {i : Z ⟶ X} {a : T 
 /-- **Restriction to zero over a reduced scheme.** If `E|_Z` is zero along the closed immersion
 `i : Z ⟶ X`, then the derived pullback of `E` along every morphism `t : T ⟶ X` from a reduced
 scheme with image in `Z` is zero: such a morphism factors through `i`. -/
-theorem isZero_derivedPullback_of_range_subset {T X Z : Scheme.{u}} [IsReduced T] (i : Z ⟶ X)
+theorem isZero_derivedPullback_of_range_subset {T X Z : Scheme.{u}} [AlgebraicGeometry.IsReduced T] (i : Z ⟶ X)
     [IsClosedImmersion i] (t : T ⟶ X) (ht : Set.range t ⊆ Set.range i)
     {E : DerivedCategory X.Modules}
     (hzero : IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       i.toLRSHom.toShHom).obj E)) :
     IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       t.toLRSHom.toShHom).obj E) := by
-  obtain ⟨g, hg⟩ := (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support
+  obtain ⟨g, hg⟩ := (AlgebraicGeometry.Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support
     i.ker t).2 (by rw [Scheme.Hom.support_ker]; exact ht.trans subset_closure)
   refine isZero_derivedPullback_of_fac (a := g ≫ inv i.toImage) ?_ hzero
   rw [Category.assoc, inv_toImage_comp, hg]
@@ -223,8 +223,8 @@ Let `E`, `E'` be perfect objects of `D(𝒪_X)` restricting to zero on closed su
 (`AlgebraicGeometry.isZero_of_forall_isZero_derivedPullback_fromSpecResidueField`). -/
 theorem isZero_derivedPullback_derivedTensor_of_range_subset {V X X₁ X₁' : Scheme.{u}}
     (i₁ : X₁ ⟶ X) (j₁ : X₁' ⟶ X) [IsClosedImmersion i₁] [IsClosedImmersion j₁]
-    {E E' : DerivedCategory X.Modules} (perfectE : RingedSpace.IsPerfect.{u, u + 1} E)
-    (perfectE' : RingedSpace.IsPerfect.{u, u + 1} E')
+    {E E' : DerivedCategory X.Modules} (perfectE : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E)
+    (perfectE' : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E')
     (hzero : IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       i₁.toLRSHom.toShHom).obj E))
     (hzero' : IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -232,11 +232,11 @@ theorem isZero_derivedPullback_derivedTensor_of_range_subset {V X X₁ X₁' : S
     (t : V ⟶ X) (ht : Set.range t ⊆ Set.range i₁ ∪ Set.range j₁) :
     IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback t.toLRSHom.toShHom).obj
       (((derivedTensorProductFunctor X.sheaf).obj E).obj E')) := by
-  have hT : RingedSpace.IsPerfect.{u, u + 1}
+  have hT : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1}
       (((derivedTensorProductFunctor X.sheaf).obj E).obj E') :=
-    RingedSpace.isPerfect_canonicalDerivedTensorProduct X.toRingedSpace E E' perfectE perfectE'
-  refine isZero_of_forall_isZero_derivedPullback_fromSpecResidueField _
-    (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback t.toLRSHom.toShHom _ hT)
+    AlgebraicGeometry.RingedSpace.isPerfect_canonicalDerivedTensorProduct X.toRingedSpace E E' perfectE perfectE'
+  refine AlgebraicGeometry.isZero_of_forall_isZero_derivedPullback_fromSpecResidueField _
+    (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback t.toLRSHom.toShHom _ hT)
     fun v ↦ ?_
   set φ := V.fromSpecResidueField v ≫ t
   refine IsZero.of_iso ?_ (derivedPullbackCompIsoOfScheme (V.fromSpecResidueField v) t _ ≪≫
@@ -399,7 +399,7 @@ section RankChoose
 
 variable (C : ChowSituation.{u}) {X X₁ X₂ : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (i₁ : X₁ ⟶ X) (i₂ : X₂ ⟶ X) [IsClosedImmersion i₁] [IsClosedImmersion i₂]
-  {E : DerivedCategory X.Modules} (perfect : RingedSpace.IsPerfect.{u, u + 1} E)
+  {E : DerivedCategory X.Modules} (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E)
 
 /-- The rank of a perfect object vanishes at the points over which the object restricts to
 zero. -/
@@ -407,8 +407,8 @@ theorem perfectRank_eq_zero_of_isZero {Z : Scheme.{u}} (i : Z ⟶ X)
     (hzero : IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       i.toLRSHom.toShHom).obj E)) (z : Z) :
     perfectRank E perfect (i.base z) = 0 := by
-  have h := congrFun (DerivedFibreBetti.chiDerivedFibre_derivedPullback i E
-    (DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect)) z
+  have h := congrFun (AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_derivedPullback i E
+    (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect)) z
   rw [Function.comp_apply] at h
   rw [perfectRank_apply, ← h]
   exact chiDerivedFibre_eq_zero_of_isZero hzero _ z
@@ -541,7 +541,7 @@ section TensorProduct
 
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
-open Finset TotalChowClass
+open _root_.Finset TotalChowClass
 
 variable (C : ChowSituation.{u}) {X X₁ X₂ X₁' X₂' : Scheme.{u}} (sX : X ⟶ C.S)
   [LocallyOfFiniteType sX] (i₁ : X₁ ⟶ X) (i₂ : X₂ ⟶ X) (j₁ : X₁' ⟶ X) (j₂ : X₂' ⟶ X)
@@ -598,18 +598,18 @@ theorem isClosedCoverExtension_derivedTensor_powerSum {Y : Scheme.{u}} (iY : Y �
     IsClosedCoverExtension C (gysinSystemOfInvertible C) sX iY (pullback.snd i₂ j₂ ≫ j₂) _ rfl
       (perfectPowerSumComponent C _ ((hasDefinedChernClasses_derivedTensor hE hE').derivedPullback
         (pullback.snd i₂ j₂ ≫ j₂)) p)
-      (∑ q ∈ (antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
+      (∑ q ∈ (HasAntidiagonal.antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
         bivariantClassDegreeCongr C _ _ sX _ rfl
-          (by have := mem_antidiagonal.1 q.property; omega)
+          (by have := HasAntidiagonal.mem_antidiagonal.1 q.property; omega)
           (supportedIntersectionMul C sX i₂ j₂ (IsPullback.of_hasPullback i₂ j₂) _ rfl
             (closedCoverPowerSumRestrict C sX i₁ i₂ hcover hE hzero q.val.1)
             (closedCoverPowerSumRestrict C sX j₁ j₂ hcover' hE' hzero' q.val.2))) := by
   set iW := pullback.snd i₂ j₂ ≫ j₂
   have hEE' := hasDefinedChernClasses_derivedTensor hE hE'
   have hD : perfectPowerSumComponent C (iW ≫ sX) (hEE'.derivedPullback iW) p =
-      ∑ q ∈ (antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
+      ∑ q ∈ (HasAntidiagonal.antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
         bivariantClassDegreeCongr C _ _ _ (𝟙 _) (Category.id_comp _)
-          (by have := mem_antidiagonal.1 q.property; omega)
+          (by have := HasAntidiagonal.mem_antidiagonal.1 q.property; omega)
           ((res iW rfl (perfectPowerSum C sX hE q.val.1) q.val.1).mulId C (iW ≫ sX)
             (res iW rfl (perfectPowerSum C sX hE' q.val.2) q.val.2)) := by
     change perfectPowerSum C (iW ≫ sX) (hEE'.derivedPullback iW) p p = _
@@ -619,7 +619,7 @@ theorem isClosedCoverExtension_derivedTensor_powerSum {Y : Scheme.{u}} (iY : Y �
     refine Finset.sum_congr rfl fun q _ ↦ ?_
     rw [map_zsmul, zsmul_apply, map_mul,
       ((isHomogeneous_perfectPowerSum C sX hE q.val.1).res iW rfl).mul_apply _
-        (mem_antidiagonal.1 q.property)]
+        (HasAntidiagonal.mem_antidiagonal.1 q.property)]
   rw [hD]
   refine IsClosedCoverExtension.sum C sX iY iW _ fun q _ ↦ ?_
   refine IsClosedCoverExtension.zsmul C sX iY iW ?_ _
@@ -642,7 +642,7 @@ omit [IsClosedImmersion i₂] [IsClosedImmersion j₂] in
 /-- The reduced closed subscheme on `X₁ ∪ X₁'` has underlying set `X₁ ∪ X₁'`. -/
 theorem range_subschemeι_reducedUnionIdeal :
     Set.range (reducedUnionIdeal i₁ j₁).subschemeι = Set.range i₁ ∪ Set.range j₁ :=
-  Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
+  AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
 
 include hcover hcover' in
 omit [IsClosedImmersion i₂] [IsClosedImmersion j₂] in
@@ -677,9 +677,9 @@ theorem closedCoverPowerSum_derivedTensor_of_closedCover {Y : Scheme.{u}} (iY : 
           (((derivedTensorProductFunctor X.sheaf).obj E).obj E')))) (p : ℕ) :
     closedCoverPowerSum C sX iY (pullback.snd i₂ j₂ ≫ j₂) _ rfl
         ((hasDefinedChernClasses_derivedTensor hE hE').derivedPullback _) p hcoverY hzeroY =
-      ∑ q ∈ (antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
+      ∑ q ∈ (HasAntidiagonal.antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
         bivariantClassDegreeCongr C _ _ sX _ rfl
-          (by have := mem_antidiagonal.1 q.property; omega)
+          (by have := HasAntidiagonal.mem_antidiagonal.1 q.property; omega)
           (supportedIntersectionMul C sX i₂ j₂ (IsPullback.of_hasPullback i₂ j₂) _ rfl
             (closedCoverPowerSumRestrict C sX i₁ i₂ hcover hE hzero q.val.1)
             (closedCoverPowerSumRestrict C sX j₁ j₂ hcover' hE' hzero' q.val.2)) := by
@@ -777,8 +777,8 @@ theorem closedCoverChernClass_derivedTensor_one_of_closedCover {Y : Scheme.{u}} 
 with the products of `A^*(W)` and the binomial coefficients read as in
 `Stacks.Chow.perfectChernClass_derivedTensor_two`; each summand is read in degree `2`. -/
 theorem perfectChernClass_two_derivedPullback_derivedTensor
-    (perfectE : RingedSpace.IsPerfect.{u, u + 1} E)
-    (perfectE' : RingedSpace.IsPerfect.{u, u + 1} E') {W : Scheme.{u}} (h : W ⟶ X)
+    (perfectE : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E)
+    (perfectE' : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E') {W : Scheme.{u}} (h : W ⟶ X)
     [LocallyOfFiniteType h] :
     perfectChernClass C (h ≫ sX)
         ((hasDefinedChernClasses_derivedTensor hE hE').derivedPullback h) 2 =
@@ -848,8 +848,8 @@ characterization of Stacks 0F9H for `c'_2((E ⊗^L E')|_{X₂ ∩ X₂'})` along
 in `X₁ ∪ X₁'`; no vanishing hypothesis on `Y` is needed. The readings of `C(r, 2)` and of
 `(r r' - 1) γ'_1 γ_1` are those of `Stacks.Chow.closedCoverChernClass_derivedTensor_two`. -/
 theorem isClosedCoverExtension_derivedTensor_chernClass_two
-    (perfectE : RingedSpace.IsPerfect.{u, u + 1} E)
-    (perfectE' : RingedSpace.IsPerfect.{u, u + 1} E') {Y : Scheme.{u}} (iY : Y ⟶ X)
+    (perfectE : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E)
+    (perfectE' : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E') {Y : Scheme.{u}} (iY : Y ⟶ X)
     [IsClosedImmersion iY] (hY : Set.range iY ⊆ Set.range i₁ ∪ Set.range j₁)
     (hcoverY : Set.range iY ∪ Set.range (pullback.snd i₂ j₂ ≫ j₂) = Set.univ) :
     IsClosedCoverExtension C (gysinSystemOfInvertible C) sX iY (pullback.snd i₂ j₂ ≫ j₂) _ rfl
@@ -955,8 +955,8 @@ theorem isClosedCoverExtension_derivedTensor_chernClass_two
 `(E ⊗^L E')|_{X₂ ∩ X₂'}` restricts to zero on `Y ∩ X₂ ∩ X₂'`; see
 `Stacks.Chow.closedCoverChernClass_derivedTensor_two` for the cover of the source. -/
 theorem closedCoverChernClass_derivedTensor_two_of_closedCover
-    (perfectE : RingedSpace.IsPerfect.{u, u + 1} E)
-    (perfectE' : RingedSpace.IsPerfect.{u, u + 1} E') {Y : Scheme.{u}} (iY : Y ⟶ X)
+    (perfectE : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E)
+    (perfectE' : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E') {Y : Scheme.{u}} (iY : Y ⟶ X)
     [IsClosedImmersion iY]
     (hcoverY : Set.range iY ∪ Set.range (pullback.snd i₂ j₂ ≫ j₂) = Set.univ)
     (hzeroY : IsZero
@@ -1016,8 +1016,8 @@ omit [IsClosedImmersion i₂] [IsClosedImmersion j₂] in
 `X₁ ∪ X₁'` and `E`, `E'` perfect: the image of `Y ∩ (X₂ ∩ X₂') ⟶ X` lies in `X₁ ∪ X₁'`
 (`Stacks.Chow.isZero_derivedPullback_derivedTensor_of_range_subset`). -/
 theorem isZero_derivedPullback_derivedTensor_reducedUnion
-    (perfectE : RingedSpace.IsPerfect.{u, u + 1} E)
-    (perfectE' : RingedSpace.IsPerfect.{u, u + 1} E') :
+    (perfectE : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E)
+    (perfectE' : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E') :
     IsZero ((derivedPullback (pullback.snd (reducedUnionIdeal i₁ j₁).subschemeι
         (pullback.snd i₂ j₂ ≫ j₂)).toLRSHom.toShHom).obj
       ((derivedPullback (pullback.snd i₂ j₂ ≫ j₂).toLRSHom.toShHom).obj
@@ -1053,16 +1053,16 @@ fibres), for E, E' perfect as in the source. The source's Y = (X_1 cap X'_1) cup
 cup (X_2 cap X'_1) has the same underlying set; by 0FAH the class does not depend on the choice. \
 The product of a class on X_2 and a class on X'_2 is supportedIntersectionMul, res(c_1) o c_2 for \
 the restriction of 0F9Z and the composition of 0B75"]
-theorem closedCoverPowerSum_derivedTensor (perfectE : RingedSpace.IsPerfect.{u, u + 1} E)
-    (perfectE' : RingedSpace.IsPerfect.{u, u + 1} E') (p : ℕ) :
+theorem closedCoverPowerSum_derivedTensor (perfectE : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E)
+    (perfectE' : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E') (p : ℕ) :
     closedCoverPowerSum C sX (reducedUnionIdeal i₁ j₁).subschemeι (pullback.snd i₂ j₂ ≫ j₂) _ rfl
         ((hasDefinedChernClasses_derivedTensor hE hE').derivedPullback _) p
         (range_union_range_reducedUnionIdeal i₁ i₂ j₁ j₂ hcover hcover')
         (isZero_derivedPullback_derivedTensor_reducedUnion i₁ i₂ j₁ j₂ hzero hzero' perfectE
           perfectE') =
-      ∑ q ∈ (antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
+      ∑ q ∈ (HasAntidiagonal.antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
         bivariantClassDegreeCongr C _ _ sX _ rfl
-          (by have := mem_antidiagonal.1 q.property; omega)
+          (by have := HasAntidiagonal.mem_antidiagonal.1 q.property; omega)
           (supportedIntersectionMul C sX i₂ j₂ (IsPullback.of_hasPullback i₂ j₂) _ rfl
             (closedCoverPowerSumRestrict C sX i₁ i₂ hcover hE hzero q.val.1)
             (closedCoverPowerSumRestrict C sX j₁ j₂ hcover' hE' hzero' q.val.2)) :=
@@ -1093,8 +1093,8 @@ for E, E' perfect as in the source. The source's Y = (X_1 cap X'_1) cup (X_1 cap
 cap X'_1) has the same underlying set; by 0FAH the class does not depend on the choice. Products \
 are supportedIntersectionMul, res(c_1) o c_2, landing in the class group of X_2 x_X X'_2 -> X for \
 both orders of the factors"]
-theorem closedCoverChernClass_derivedTensor_one (perfectE : RingedSpace.IsPerfect.{u, u + 1} E)
-    (perfectE' : RingedSpace.IsPerfect.{u, u + 1} E') :
+theorem closedCoverChernClass_derivedTensor_one (perfectE : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E)
+    (perfectE' : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E') :
     closedCoverChernClassOfIsZero C sX (reducedUnionIdeal i₁ j₁).subschemeι
         (pullback.snd i₂ j₂ ≫ j₂) _ rfl
         ((hasDefinedChernClasses_derivedTensor hE hE').derivedPullback _)
@@ -1145,8 +1145,8 @@ r')(gamma'_1 gamma_1) - gamma'_1 gamma_1, since 1 is not a class supported on X_
 products of classes supported on X_2 and X'_2 are supportedIntersectionMul, products of classes on \
 one support are supportedMul (0FA0). The source's 'and so on for higher Chern classes' is not a \
 precise assertion and is not formalized"]
-theorem closedCoverChernClass_derivedTensor_two (perfectE : RingedSpace.IsPerfect.{u, u + 1} E)
-    (perfectE' : RingedSpace.IsPerfect.{u, u + 1} E') :
+theorem closedCoverChernClass_derivedTensor_two (perfectE : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E)
+    (perfectE' : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E') :
     closedCoverChernClassOfIsZero C sX (reducedUnionIdeal i₁ j₁).subschemeι
         (pullback.snd i₂ j₂ ≫ j₂) _ rfl
         ((hasDefinedChernClasses_derivedTensor hE hE').derivedPullback _)

@@ -34,45 +34,45 @@ open CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf Stacks.GroupCohom
 
 universe u
 
-attribute [local instance] discreteForget₂AddCommGrpCat
+attribute [local instance] Stacks.discreteForget₂AddCommGrpCat
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] {x x' : GeometricPoint X.obj}
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] {x x' : AlgebraicGeometry.GeometricPoint X.obj}
   (Λ : Type) [CommRing Λ] [Finite Λ]
 
 /-- **Tag 0DV5 (3) at two base points**: the equivalence at `x̄` followed by restriction along
 `π₁(X, x̄') → π₁(X, x̄)` is the equivalence at `x̄'`. -/
 theorem nonempty_finiteTypeLocallyConstantModuleSheafEquivalenceBasePointIso
-    (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor x') :
-    Nonempty ((finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor ⋙
-        finiteTypeContinuousModuleRes Λ (etaleFundamentalGroupBasePointHom t) ≅
-      𝟭 _ ⋙ (finiteTypeLocallyConstantModuleSheafEquivalence B X x' Λ).functor) := by
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor x ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x') :
+    Nonempty ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor ⋙
+        finiteTypeContinuousModuleRes Λ (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t) ≅
+      𝟭 _ ⋙ (AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x' Λ).functor) := by
   have α := finiteLocallyConstantAbelianSheafEquivalenceBasePointIso B X t
-  let S := (finiteTypeLocallyConstantModuleSheafBridge B X Λ).symm.trans
+  let S := (AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafBridge B X Λ).symm.trans
     (finiteLocallyConstantModuleSheafScalarActionEquivalence
-        (SmallEtale.topology B X.obj X.property) Λ)
-  have h₂ := (Equivalence.conjugateSquare
-    (finiteTypeContinuousModuleScalarActionEquivalence Λ (EtaleFundamentalGroup X.obj x))
-    (finiteTypeContinuousModuleScalarActionEquivalence Λ (EtaleFundamentalGroup X.obj x'))
+        (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ)
+  have h₂ := (CategoryTheory.Equivalence.conjugateSquare
+    (finiteTypeContinuousModuleScalarActionEquivalence Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x))
+    (finiteTypeContinuousModuleScalarActionEquivalence Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x'))
     (eqToIso (finiteTypeContinuousModuleToScalarAction_res Λ
-      (etaleFundamentalGroupBasePointHom t)))).symm
-  exact ⟨scalarActionTransportSquare Λ S S
-    (finiteTypeContinuousModuleScalarActionEquivalence Λ (EtaleFundamentalGroup X.obj x)).symm
-    (finiteTypeContinuousModuleScalarActionEquivalence Λ (EtaleFundamentalGroup X.obj x')).symm
+      (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t)))).symm
+  exact ⟨CategoryTheory.scalarActionTransportSquare Λ S S
+    (finiteTypeContinuousModuleScalarActionEquivalence Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).symm
+    (finiteTypeContinuousModuleScalarActionEquivalence Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x')).symm
     (Iso.refl _) h₂ α⟩
 
 /-- **The lisse sheaf at two base points**: `ℱ_P` built at `x̄` is `ℱ_{P|φ_t}` built at `x̄'`,
 naturally in the finite continuous `π₁(X, x̄)`-module `P`. -/
 theorem nonempty_lisseSheaf_basePointIso
-    (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor x') :
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor x ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x') :
     Nonempty (lisseSheaf B X x Λ ≅
-      finiteTypeContinuousModuleRes Λ (etaleFundamentalGroupBasePointHom t) ⋙
+      finiteTypeContinuousModuleRes Λ (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t) ⋙
         lisseSheaf B X x' Λ) := by
   obtain ⟨α⟩ := nonempty_finiteTypeLocallyConstantModuleSheafEquivalenceBasePointIso B X Λ t
-  set E := finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ
-  set E' := finiteTypeLocallyConstantModuleSheafEquivalence B X x' Λ
-  set res := finiteTypeContinuousModuleRes Λ (etaleFundamentalGroupBasePointHom t)
+  set E := AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ
+  set E' := AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x' Λ
+  set res := finiteTypeContinuousModuleRes Λ (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t)
   -- `E⁻¹ ≅ E⁻¹ ⋙ E' ⋙ E'⁻¹ ≅ E⁻¹ ⋙ E ⋙ res ⋙ E'⁻¹ ≅ res ⋙ E'⁻¹`
   have β : E.inverse ≅ res ⋙ E'.inverse :=
     (Functor.rightUnitor _).symm ≪≫ Functor.isoWhiskerLeft _ E'.unitIso ≪≫

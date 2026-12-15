@@ -85,7 +85,7 @@ degree zero are their ordinary pullbacks placed in degree zero
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -170,7 +170,7 @@ namespace AlgebraicGeometry
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- The derived stalk of a derived tensor product of two modules placed in degree zero. -/
-def derivedStalkSingleTensorIso (W : Scheme.{u}) (w : ↥W) (M N : W.Modules) :
+def _root_.Stacks.AlgebraicGeometry.derivedStalkSingleTensorIso (W : Scheme.{u}) (w : ↥W) (M N : W.Modules) :
     (derivedStalkFunctor w).obj
         ((dtenLeft W ((DerivedCategory.singleFunctor W.Modules 0).obj M)).obj
           ((DerivedCategory.singleFunctor W.Modules 0).obj N)) ≅
@@ -189,7 +189,7 @@ def derivedStalkSingleTensorIso (W : Scheme.{u}) (w : ↥W) (M N : W.Modules) :
 
 /-- **The derived stalk of a triple derived tensor product of modules placed in degree zero**,
 computed by the derived form of [Stacks, Tag 01CB]. -/
-def derivedStalkTripleTensorIso (W : Scheme.{u}) (w : ↥W) (M₁ M₂ M₃ : W.Modules) :
+def _root_.Stacks.AlgebraicGeometry.derivedStalkTripleTensorIso (W : Scheme.{u}) (w : ↥W) (M₁ M₂ M₃ : W.Modules) :
     (derivedStalkFunctor w).obj
         ((dtenLeft W ((dtenLeft W ((DerivedCategory.singleFunctor W.Modules 0).obj M₁)).obj
             ((DerivedCategory.singleFunctor W.Modules 0).obj M₂))).obj
@@ -211,7 +211,7 @@ def derivedStalkTripleTensorIso (W : Scheme.{u}) (w : ↥W) (M₁ M₂ M₃ : W.
 
 /-- Tensoring a zero object of `D(𝒪_{W,w})` on the right with anything is zero: the derived
 tensor product of [Stacks, Tag 0BYI] is exact, hence additive, in its second variable. -/
-theorem isZero_localRingDerivedTensor_of_isZero_right (W : Scheme.{u}) (w : ↥W)
+theorem _root_.Stacks.AlgebraicGeometry.isZero_localRingDerivedTensor_of_isZero_right (W : Scheme.{u}) (w : ↥W)
     (P Q : DerivedCategory (ModuleCat.{u} (W.presheaf.stalk w))) (hQ : IsZero Q) :
     IsZero (((localRingDerivedTensor W w).tensor.obj P).obj Q) :=
   let _ := (localRingDerivedTensor W w).commShift_right P
@@ -219,7 +219,7 @@ theorem isZero_localRingDerivedTensor_of_isZero_right (W : Scheme.{u}) (w : ↥W
   Functor.map_isZero ((localRingDerivedTensor W w).tensor.obj P) hQ
 
 /-- **A module whose stalks all vanish is zero**, in the `modulesStalkFunctor` spelling. -/
-theorem isZero_of_forall_isZero_modulesStalk {W : Scheme.{u}} (M : W.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.isZero_of_forall_isZero_modulesStalk {W : Scheme.{u}} (M : W.Modules)
     (h : ∀ w : ↥W, IsZero ((Stacks.ModuleSkyscraper.modulesStalkFunctor W w).obj M)) :
     IsZero M :=
   isZero_of_forall_isZero_stalk M fun w =>
@@ -227,7 +227,7 @@ theorem isZero_of_forall_isZero_modulesStalk {W : Scheme.{u}} (M : W.Modules)
       (isZero_stalkFunctor_of_isZero_modulesStalk w (h w))
 
 /-- **An object of `D(𝒪_W)` whose derived stalks all vanish has vanishing cohomology sheaves.** -/
-theorem isZero_homology_of_forall_isZero_derivedStalk {W : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isZero_homology_of_forall_isZero_derivedStalk {W : Scheme.{u}}
     (E : DerivedCategory W.Modules)
     (h : ∀ w : ↥W, IsZero ((derivedStalkFunctor w).obj E)) (i : ℤ) :
     IsZero ((DerivedCategory.homologyFunctor W.Modules i).obj E) :=
@@ -235,14 +235,14 @@ theorem isZero_homology_of_forall_isZero_derivedStalk {W : Scheme.{u}}
     IsZero.of_iso
       (Functor.map_isZero
         (DerivedCategory.homologyFunctor (ModuleCat.{u} (W.presheaf.stalk w)) i) (h w))
-      (((Stacks.ModuleSkyscraper.modulesStalkFunctor W w).mapDerivedCategoryHomologyIso i).app
+      (((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.ModuleSkyscraper.modulesStalkFunctor W w) i)).app
         E).symm
 
 /-- **The derived tensor product of two modules with disjoint supports, placed in degree zero,
 has vanishing cohomology sheaves.**  At every point one of the two stalks is zero, so the
 derived stalk of the tensor product vanishes by the derived form of [Stacks, Tag 01CB]. -/
 @[sga "4 XVIII 1.3.17" "more general"]
-theorem isZero_homology_dtenL_single_of_supp_disjoint {W : Scheme.{u}} (M N : W.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.isZero_homology_dtenL_single_of_supp_disjoint {W : Scheme.{u}} (M N : W.Modules)
     (h : ∀ w : ↥W, IsZero ((Stacks.ModuleSkyscraper.modulesStalkFunctor W w).obj M) ∨
       IsZero ((Stacks.ModuleSkyscraper.modulesStalkFunctor W w).obj N)) (i : ℤ) :
     IsZero ((DerivedCategory.homologyFunctor W.Modules i).obj
@@ -263,7 +263,7 @@ theorem isZero_homology_dtenL_single_of_supp_disjoint {W : Scheme.{u}} (M N : W.
 stalk in the `modulesStalkFunctor` spelling.**  This is the converse of
 `AlgebraicGeometry.isZero_stalkFunctor_of_isZero_modulesStalk`; the two stalks have the same
 carrier. -/
-theorem isZero_modulesStalk_of_isZero_stalkFunctor {W : Scheme.{u}} (w : ↥W) {M : W.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.isZero_modulesStalk_of_isZero_stalkFunctor {W : Scheme.{u}} (w : ↥W) {M : W.Modules}
     (h : IsZero ((Scheme.Modules.stalkFunctor W w).obj M)) :
     IsZero ((Stacks.ModuleSkyscraper.modulesStalkFunctor W w).obj M) := by
   refine IsZero.of_iso ?_ ((restrictScalarsStalkFunctorIso w).app M).symm
@@ -272,16 +272,16 @@ theorem isZero_modulesStalk_of_isZero_stalkFunctor {W : Scheme.{u}} (w : ↥W) {
 
 /-- A point outside the support of a module is a point where its stalk vanishes, in the
 `modulesStalkFunctor` spelling. -/
-theorem isZero_modulesStalk_of_notMem_supp {W : Scheme.{u}} {M : W.Modules} {w : ↥W}
-    (h : w ∉ SheafOfModules.supp M) :
+theorem _root_.Stacks.AlgebraicGeometry.isZero_modulesStalk_of_notMem_supp {W : Scheme.{u}} {M : W.Modules} {w : ↥W}
+    (h : w ∉ Stacks.SheafOfModules.supp M) :
     IsZero ((Stacks.ModuleSkyscraper.modulesStalkFunctor W w).obj M) :=
   isZero_modulesStalk_of_isZero_stalkFunctor w
     ((Scheme.Modules.notMem_supp_iff_isZero_stalk M w).1 h)
 
 /-- A point of the support of a module is a point where its stalk is nonzero, in the
 `modulesStalkFunctor` spelling. -/
-theorem nontrivial_modulesStalk_of_mem_supp {W : Scheme.{u}} {M : W.Modules} {w : ↥W}
-    (h : w ∈ SheafOfModules.supp M) :
+theorem _root_.Stacks.AlgebraicGeometry.nontrivial_modulesStalk_of_mem_supp {W : Scheme.{u}} {M : W.Modules} {w : ↥W}
+    (h : w ∈ Stacks.SheafOfModules.supp M) :
     Nontrivial ((Stacks.ModuleSkyscraper.modulesStalkFunctor W w).obj M) := by
   rw [← not_subsingleton_iff_nontrivial]
   intro hs
@@ -320,13 +320,13 @@ theorem isZero_modulesStalk_of_closedPoint_ne
     (hw₁ : (Limits.pullback.fst f f).base w = x)
     (hw₂ : (Limits.pullback.snd f f).base w = y) :
     IsZero ((Stacks.ModuleSkyscraper.modulesStalkFunctor (Limits.pullback f f) w).obj 𝒦) := by
-  have hreg : IsRegular X := isRegular_of_smooth_over_field f
-  have : IsNoetherian (Spec (CommRingCat.of k)) :=
+  have hreg : AlgebraicGeometry.IsRegular X := isRegular_of_smooth_over_field f
+  have : AlgebraicGeometry.IsNoetherian (Spec (CommRingCat.of k)) :=
     isNoetherian_Spec.mpr (inferInstanceAs (IsNoetherianRing k))
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   have := isNoetherian_pullback_self f
-  have hFxc : (pointTestModule x 1).IsCoherent := isCoherent_pointTestModule x 1
-  have hFyc : (pointTestModule y 1).IsCoherent := isCoherent_pointTestModule y 1
+  have hFxc : (Root.SheafOfModules.IsCoherent (pointTestModule x 1)) := isCoherent_pointTestModule x 1
+  have hFyc : (Root.SheafOfModules.IsCoherent (pointTestModule y 1)) := isCoherent_pointTestModule y 1
   have : (pointTestModule x 1).IsFiniteType := hFxc.isFiniteType
   have : (pointTestModule y 1).IsFiniteType := hFyc.isFiniteType
   have : (pointTestModule x 1).IsQuasicoherent := isQuasicoherent_of_isCoherent _
@@ -470,8 +470,8 @@ theorem isZero_modulesStalk_of_closedPoint_ne
       ((Scheme.Modules.pullback (Limits.pullback.snd f f)).obj (pointTestModule y 1)))
   have hstalk0 := (Functor.map_isZero
       (Stacks.ModuleSkyscraper.modulesStalkFunctor (Limits.pullback f f) w) (hTvan 0)).of_iso
-    (((Stacks.ModuleSkyscraper.modulesStalkFunctor
-      (Limits.pullback f f) w).mapDerivedCategoryHomologyIso 0).app _)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.ModuleSkyscraper.modulesStalkFunctor
+      (Limits.pullback f f) w) 0)).app _)
   have hzero := hstalk0.of_iso ((DerivedCategory.homologyFunctor
       (ModuleCat.{u} ((Limits.pullback f f).presheaf.stalk w)) 0).mapIso
     ((derivedStalkFunctor w).mapIso eT ≪≫
@@ -498,9 +498,9 @@ theorem base_fst_eq_of_mem_supp_of_base_snd_eq
     (hw : w ∈ SheafOfModules.supp 𝒦)
     (hw₂ : (Limits.pullback.snd f f).base w = y) :
     (Limits.pullback.fst f f).base w = y := by
-  have : IsNoetherian (Spec (CommRingCat.of k)) :=
+  have : AlgebraicGeometry.IsNoetherian (Spec (CommRingCat.of k)) :=
     isNoetherian_Spec.mpr (inferInstanceAs (IsNoetherianRing k))
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   have : JacobsonSpace ↥X := LocallyOfFiniteType.jacobsonSpace f
   have hJ : JacobsonSpace ↥(Limits.pullback f f : Scheme.{u}) := jacobsonSpace_pullback f f
   have hsuppclosed : IsClosed (SheafOfModules.supp 𝒦) := by

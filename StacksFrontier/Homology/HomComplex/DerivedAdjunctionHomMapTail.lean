@@ -44,9 +44,10 @@ each variable, and every one of them enters as `lam` or as `rho`.
 * [Stacks Project, Tag 0A63](https://stacks.math.columbia.edu/tag/0A63)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -169,3 +170,4 @@ public theorem comp_homEquiv_symm_comp_nested_hom_map
 end StacksDraft.DerivedHom.DerivedHomAdjunction
 
 end
+end Stacks

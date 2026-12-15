@@ -45,7 +45,7 @@ open CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
-attribute [local instance] discreteForget₂AddCommGrpCat
+attribute [local instance] Stacks.discreteForget₂AddCommGrpCat
 
 open scoped Stacks.DiscreteModuleTopology
 
@@ -73,17 +73,17 @@ public instance preadditive_contAction_addCommGrp :
 
 /-- Discrete `G`-modules form a preadditive category. -/
 public instance preadditive_continuousGAddCommGrp :
-    Preadditive (ContinuousGAddCommGrp.{v, w} G) :=
+    Preadditive (CategoryTheory.ContinuousGAddCommGrp.{v, w} G) :=
   Preadditive.fullSubcategory _
 
 /-- Finite discrete `G`-modules form a preadditive category. -/
 public instance preadditive_finiteContinuousGAddCommGrp :
-    Preadditive (ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory :=
+    Preadditive (CategoryTheory.ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory :=
   Preadditive.fullSubcategory _
 
 /-- Two morphisms of finite discrete `G`-modules agree as soon as their underlying maps do. -/
 public theorem finiteContinuousAbelianHom_ext
-    {M N : (ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory} {f g : M ⟶ N}
+    {M N : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory} {f g : M ⟶ N}
     (h : f.hom.hom.hom.hom.hom = g.hom.hom.hom.hom.hom) : f = g :=
   ObjectProperty.hom_ext _ <| ObjectProperty.hom_ext _ <| ObjectProperty.hom_ext _ <|
     Action.Hom.ext <| AddCommGrpCat.hom_ext h
@@ -91,7 +91,7 @@ public theorem finiteContinuousAbelianHom_ext
 /-- The finite discrete `G`-module underlying a finite `Λ`-`G`-module. -/
 public def finiteTypeContinuousModuleForgetAbelian [Finite Λ] :
     FiniteTypeContinuousModule.{u, v, w} Λ G ⥤
-      (ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory where
+      (CategoryTheory.ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory where
   obj M := by
     let A : Action AddCommGrpCat.{w} G :=
       { V := AddCommGrpCat.of (ToType M.obj.obj.obj.V)
@@ -129,7 +129,7 @@ on `Λ`: multiplication by `a` is a morphism of discrete `G`-modules because the
 `Λ`-linear maps. -/
 public def finiteContinuousScalarFunctor [Finite Λ]
     (M : FiniteTypeContinuousModule.{u, v, w} Λ G) :
-    SingleObj Λ ⥤ (ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory where
+    SingleObj Λ ⥤ (CategoryTheory.ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory where
   obj _ := (finiteTypeContinuousModuleForgetAbelian Λ G).obj M
   map a := ObjectProperty.homMk (ObjectProperty.homMk (ObjectProperty.homMk
     { hom := AddCommGrpCat.ofHom
@@ -163,7 +163,7 @@ public instance finiteContinuousScalarFunctor_additive [Finite Λ]
 operations. -/
 public def finiteTypeContinuousModuleToScalarAction [Finite Λ] :
     FiniteTypeContinuousModule.{u, v, w} Λ G ⥤
-      (SingleObj Λ ⥤+ (ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory) where
+      (SingleObj Λ ⥤+ (CategoryTheory.ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory) where
   obj M := AdditiveFunctor.of (finiteContinuousScalarFunctor Λ G M)
   map f := ObjectProperty.homMk
     { app := fun _ ↦ (finiteTypeContinuousModuleForgetAbelian Λ G).map f
@@ -176,7 +176,7 @@ public def finiteTypeContinuousModuleToScalarAction [Finite Λ] :
 
 /-- The abelian group underlying a finite discrete `G`-module. -/
 public abbrev finiteContinuousAbelianForget :
-    (ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory ⥤ AddCommGrpCat.{w} :=
+    (CategoryTheory.ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory ⥤ AddCommGrpCat.{w} :=
   ObjectProperty.ι _ ⋙ ObjectProperty.ι _ ⋙ ObjectProperty.ι _ ⋙
     Action.forget AddCommGrpCat.{w} G
 
@@ -188,12 +188,12 @@ public instance finiteContinuousAbelianForget_additive :
 /-- The finite `Λ`-`G`-module attached to a finite discrete `G`-module with additive scalar
 operations. -/
 public def scalarActionToFiniteTypeContinuousModuleObj [Finite Λ]
-    (F : SingleObj Λ ⥤+ (ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory) :
+    (F : SingleObj Λ ⥤+ (CategoryTheory.ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory) :
     FiniteTypeContinuousModule.{u, v, w} Λ G := by
   let S := AdditiveFunctor.of (F.obj ⋙ finiteContinuousAbelianForget.{v, w} G)
-  letI := scalarActionModule Λ S
+  letI := CategoryTheory.scalarActionModule Λ S
   let A := F.obj.obj (SingleObj.star Λ)
-  let V := (scalarActionToModule Λ).obj S
+  let V := (CategoryTheory.scalarActionToModule Λ).obj S
   let ρ : G →* End V :=
     { toFun := fun g ↦ End.of <| ModuleCat.ofHom
         { (A.obj.obj.obj.ρ g).asHom.hom with
@@ -227,14 +227,14 @@ public def scalarActionToFiniteTypeContinuousModuleObj [Finite Λ]
 /-- A finite discrete `G`-module with additive scalar operations, read as a finite
 `Λ`-`G`-module. -/
 public def scalarActionToFiniteTypeContinuousModule [Finite Λ] :
-    (SingleObj Λ ⥤+ (ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory) ⥤
+    (SingleObj Λ ⥤+ (CategoryTheory.ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory) ⥤
       FiniteTypeContinuousModule.{u, v, w} Λ G where
   obj := scalarActionToFiniteTypeContinuousModuleObj Λ G
   map {F H} f := by
     let S := AdditiveFunctor.of (F.obj ⋙ finiteContinuousAbelianForget.{v, w} G)
     let T := AdditiveFunctor.of (H.obj ⋙ finiteContinuousAbelianForget.{v, w} G)
-    letI := scalarActionModule Λ S
-    letI := scalarActionModule Λ T
+    letI := CategoryTheory.scalarActionModule Λ S
+    letI := CategoryTheory.scalarActionModule Λ T
     let a := f.hom.app (SingleObj.star Λ)
     refine ObjectProperty.homMk (ObjectProperty.homMk (ObjectProperty.homMk
       { hom := ModuleCat.ofHom
@@ -256,7 +256,7 @@ public def scalarActionToFiniteTypeContinuousModule [Finite Λ] :
 additive scalar operations.** -/
 public def finiteTypeContinuousModuleScalarActionEquivalence [Finite Λ] :
     FiniteTypeContinuousModule.{u, v, w} Λ G ≌
-      (SingleObj Λ ⥤+ (ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory) where
+      (SingleObj Λ ⥤+ (CategoryTheory.ContinuousGAddCommGrp.isFinite.{v, w} G).FullSubcategory) where
   functor := finiteTypeContinuousModuleToScalarAction Λ G
   inverse := scalarActionToFiniteTypeContinuousModule Λ G
   unitIso := NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl)

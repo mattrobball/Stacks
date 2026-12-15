@@ -152,20 +152,22 @@ step; and the three support lemmas are not statements of a tag.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology _root_.TopologicalSpace
 open scoped ZeroObject
 open Stacks.SheafOfModules.TensorSheafification
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Supports of monomorphisms, short exact sequences and biproducts -/
 
 /-- **The support of a submodule lies in the support of the module.** A monomorphism of sheaves
 of modules is detected stalkwise, so its stalk maps are injective and a nonzero element of a
 stalk upstairs produces one downstairs. -/
-theorem supp_subset_of_mono {X : Scheme.{u}} {A B : X.Modules} (g : A ⟶ B) [Mono g] :
+theorem supp_subset_of_mono {X : AlgebraicGeometry.Scheme.{u}} {A B : X.Modules} (g : A ⟶ B) [Mono g] :
     SheafOfModules.supp A ⊆ SheafOfModules.supp B := by
   intro x hx
   let T : ShortComplex X.Modules := ShortComplex.mk (0 : (0 : X.Modules) ⟶ A) g (by simp)
@@ -186,7 +188,7 @@ theorem supp_subset_of_mono {X : Scheme.{u}} {A B : X.Modules} (g : A ⟶ B) [Mo
 /-- **The support of the middle term of a short exact sequence lies in the union of the supports
 of the outer terms.** The sequence of stalks at a point is exact, so a stalk of the middle term
 killed in the third term comes from the first. -/
-theorem supp_subset_union_of_shortExact {X : Scheme.{u}} (S : ShortComplex X.Modules)
+theorem supp_subset_union_of_shortExact {X : AlgebraicGeometry.Scheme.{u}} (S : ShortComplex X.Modules)
     (hS : S.ShortExact) :
     SheafOfModules.supp S.X₂ ⊆ SheafOfModules.supp S.X₁ ∪ SheafOfModules.supp S.X₃ := by
   intro x hx
@@ -214,27 +216,27 @@ theorem isNowhereDense_preimage_val_congr {Y : Type*} [TopologicalSpace Y] {S S'
 against the module argument of `SheafOfModules.supp`, whose sheaf of rings is implicit: instance
 search is syntactic and `HasBinaryBiproduct` is not found while that implicit is a metavariable.
 Compare `AlgebraicGeometry.tensorModules`. -/
-noncomputable abbrev biprodModules {X : Scheme.{u}} (A B : X.Modules) : X.Modules := A ⊞ B
+noncomputable abbrev biprodModules {X : AlgebraicGeometry.Scheme.{u}} (A B : X.Modules) : X.Modules := A ⊞ B
 
 /-- **The support of a biproduct lies in the union of the supports**, by
 `AlgebraicGeometry.supp_subset_union_of_shortExact` applied to the split short exact sequence
 `0 ⟶ 𝒜 ⟶ 𝒜 ⊞ ℬ ⟶ ℬ ⟶ 0`. -/
-theorem supp_biprodModules_subset {X : Scheme.{u}} (A B : X.Modules) :
+theorem supp_biprodModules_subset {X : AlgebraicGeometry.Scheme.{u}} (A B : X.Modules) :
     SheafOfModules.supp (biprodModules A B) ⊆
       SheafOfModules.supp A ∪ SheafOfModules.supp B :=
   supp_subset_union_of_shortExact (biprodShortComplex A B)
     (biprodShortComplexSplitting A B).shortExact
 
 /-- Coherence of a biproduct, with the coherence of the summands taken as explicit arguments. -/
-theorem isCoherent_biprodModules {X : Scheme.{u}} (A B : X.Modules)
-    (hA : SheafOfModules.IsCoherent A) (hB : SheafOfModules.IsCoherent B) :
-    SheafOfModules.IsCoherent (biprodModules A B) :=
+theorem isCoherent_biprodModules {X : AlgebraicGeometry.Scheme.{u}} (A B : X.Modules)
+    (hA : Root.SheafOfModules.IsCoherent A) (hB : Root.SheafOfModules.IsCoherent B) :
+    Root.SheafOfModules.IsCoherent (biprodModules A B) :=
   SheafOfModules.isCoherent_biprod A B hA hB
 
 /-! ### The inductive step, and the removal of embedded associated points -/
 
 /-- The biproduct of two sheaves supported on nowhere dense parts of `Supp G` is again so. -/
-private theorem supp_biprodModules_subset_and_isNowhereDense {X : Scheme.{u}}
+private theorem supp_biprodModules_subset_and_isNowhereDense {X : AlgebraicGeometry.Scheme.{u}}
     {G A B : X.Modules} (hA : SheafOfModules.supp A ⊆ SheafOfModules.supp G)
     (hB : SheafOfModules.supp B ⊆ SheafOfModules.supp G)
     (hndA : IsNowhereDense ((Subtype.val : SheafOfModules.supp G → X) ⁻¹' SheafOfModules.supp A))
@@ -248,7 +250,7 @@ private theorem supp_biprodModules_subset_and_isNowhereDense {X : Scheme.{u}}
 
 section
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {r : ℕ}
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {r : ℕ}
   (L : Fin r → X.Modules)
   [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
 
@@ -257,10 +259,10 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {r : �
 `AlgebraicGeometry.eulerCharacteristic_twistedSheaf_add_of_shortExact` at the split sequence
 `0 ⟶ 𝒜 ⟶ 𝒜 ⊞ ℬ ⟶ ℬ ⟶ 0`; it is what merges a four-term combination of Euler characteristics
 into a difference of two. -/
-theorem eulerCharacteristic_twistedSheaf_biprodModules [IsProper f]
-    (hfin : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+theorem eulerCharacteristic_twistedSheaf_biprodModules [AlgebraicGeometry.IsProper f]
+    (hfin : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m : ℕ, FiniteDimensional k (cohomologyOverField k f G m))
-    (A B : X.Modules) (hA : SheafOfModules.IsCoherent A) (hB : SheafOfModules.IsCoherent B)
+    (A B : X.Modules) (hA : Root.SheafOfModules.IsCoherent A) (hB : Root.SheafOfModules.IsCoherent B)
     (n : Fin r → ℤ) :
     @eulerCharacteristic k _ X f _ (twistedSheaf (biprodModules A B) L n)
         (@twistedSheaf_isCoherent X r _ L _ (isCoherent_biprodModules A B hA hB) n)
@@ -281,11 +283,11 @@ Taking `P` to be `fun _ => True` this is the hypothesis `hstep` of
 `AlgebraicGeometry.exists_eulerPolynomial_twistedSheaf_of_hstep` with its two strict
 `AlgebraicGeometry.natDimSupp` inequalities strengthened to relative nowhere density; see the
 module docstring for why the nowhere-dense form is the one carried. -/
-def IsTwistDifferenceStep [IsProper f] (P : X.Modules → Prop) : Prop :=
-  ∀ (G : X.Modules) (hG : SheafOfModules.IsCoherent G), P G → natDimSupp G ≠ 0 →
+def IsTwistDifferenceStep [AlgebraicGeometry.IsProper f] (P : X.Modules → Prop) : Prop :=
+  ∀ (G : X.Modules) (hG : Root.SheafOfModules.IsCoherent G), P G → natDimSupp G ≠ 0 →
     ∀ i : Fin r,
-    ∃ (G₁ G₂ : X.Modules) (hG₁ : SheafOfModules.IsCoherent G₁)
-      (hG₂ : SheafOfModules.IsCoherent G₂),
+    ∃ (G₁ G₂ : X.Modules) (hG₁ : Root.SheafOfModules.IsCoherent G₁)
+      (hG₂ : Root.SheafOfModules.IsCoherent G₂),
       SheafOfModules.supp G₁ ⊆ SheafOfModules.supp G ∧
       IsNowhereDense ((Subtype.val : SheafOfModules.supp G → X) ⁻¹'
         SheafOfModules.supp G₁) ∧
@@ -326,20 +328,20 @@ for `Q`-sheaves follows from the step for `Q`-sheaves without embedded associate
 taking `Q` to be *full support* is what lets the step be run on the scheme-theoretic support of
 [Stacks, Tag 02OM], where that is the only hypothesis [Stacks, Tag 02P2] can be fed, and clause
 (b) of Tag 02OM — blocked on [Stacks, Tag 05EY] — is not available to supply the rest. -/
-theorem isTwistDifferenceStep_of_hasNoEmbeddedAssociatedPoints [IsProper f]
-    (hfin : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+theorem isTwistDifferenceStep_of_hasNoEmbeddedAssociatedPoints [AlgebraicGeometry.IsProper f]
+    (hfin : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m : ℕ, FiniteDimensional k (cohomologyOverField k f G m))
     {Q : X.Modules → Prop}
     (hQ : ∀ A B : X.Modules, SheafOfModules.supp A = SheafOfModules.supp B → Q B → Q A)
     (hstep : IsTwistDifferenceStep k f L (fun G => Q G ∧ HasNoEmbeddedAssociatedPoints G)) :
     IsTwistDifferenceStep k f L Q := by
   intro G hG hQG hG0 i
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := IsNoetherian.mk
-  have : G.IsCoherent := hG
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
+  have : (Root.SheafOfModules.IsCoherent G) := hG
   obtain ⟨K, hK, hmax⟩ := exists_greatest_isNowhereDenseCoherentSubobject G
-  have hKcoh : (K : X.Modules).IsCoherent := hK.1
+  have hKcoh : (Root.SheafOfModules.IsCoherent (K : X.Modules)) := hK.1
   have hKnd : IsNowhereDense
       ((Subtype.val : SheafOfModules.supp G → X) ⁻¹' SheafOfModules.supp (K : X.Modules)) :=
     hK.2
@@ -352,8 +354,9 @@ theorem isTwistDifferenceStep_of_hasNoEmbeddedAssociatedPoints [IsProper f]
       (K : X.Modules)).1
   have hQqc : (cokernel K.arrow).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel K.arrow
-  have hQcoh : (cokernel K.arrow).IsCoherent :=
-    Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_epi (cokernel.π K.arrow)
+  have hQcoh : (Root.SheafOfModules.IsCoherent (cokernel K.arrow)) :=
+    @Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_epi
+      X inferInstance G (cokernel K.arrow) hG hQqc (cokernel.π K.arrow) inferInstance
   have hQsupp : SheafOfModules.supp (R := X.ringCatSheaf) (cokernel K.arrow)
       = SheafOfModules.supp (R := X.ringCatSheaf) G := supp_cokernel_eq G K hK
   have hQemb : HasNoEmbeddedAssociatedPoints (cokernel K.arrow) :=
@@ -373,7 +376,7 @@ theorem isTwistDifferenceStep_of_hasNoEmbeddedAssociatedPoints [IsProper f]
   set KL : X.Modules := (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
           (X.ringCatSheaf.property)⟩).obj ((K : X.Modules))).obj ((L i))) with hKL
-  have hKLc : KL.IsCoherent := isCoherent_tensorSheaf_invertible L (K : X.Modules) hKcoh i
+  have hKLc : (Root.SheafOfModules.IsCoherent KL) := isCoherent_tensorSheaf_invertible L (K : X.Modules) hKcoh i
   have hKLsub : SheafOfModules.supp KL ⊆ SheafOfModules.supp (K : X.Modules) := fun y hy => by
     by_contra hyK
     exact notMem_supp_tensorSheaf_of_notMem_supp (K : X.Modules) (L i) hyK hy
@@ -384,7 +387,7 @@ theorem isTwistDifferenceStep_of_hasNoEmbeddedAssociatedPoints [IsProper f]
     isCoherent_biprodModules _ _ hKLc hQ1c, isCoherent_biprodModules _ _ hKcoh hQ2c,
     hsub1, hndb1, hsub2, hndb2, fun n => ?_⟩
   have hSES : (ShortComplex.mk K.arrow (cokernel.π K.arrow)
-      (cokernel.condition _)).ShortExact := ShortComplex.shortExact_mk_cokernel_π _
+      (cokernel.condition _)).ShortExact := CategoryTheory.ShortComplex.shortExact_mk_cokernel_π _
   have addU := eulerCharacteristic_twistedSheaf_add_of_shortExact k f L hfin hSES
     hKcoh hG hQcoh (Function.update n i (n i + 1))
   have addN := eulerCharacteristic_twistedSheaf_add_of_shortExact k f L hfin hSES
@@ -403,18 +406,18 @@ density converted to a strict drop of `AlgebraicGeometry.natDimSupp` by
 `AlgebraicGeometry.natDimSupp_lt_natDimSupp_of_isNowhereDense`. The Noetherian hypothesis that
 conversion asks for is not asked of the caller: a scheme proper over a field is locally of
 finite type over a Noetherian base and quasi-compact. -/
-theorem exists_eulerPolynomial_twistedSheaf_of_isTwistDifferenceStep [IsProper f]
+theorem exists_eulerPolynomial_twistedSheaf_of_isTwistDifferenceStep [AlgebraicGeometry.IsProper f]
     (hstep : IsTwistDifferenceStep k f L (fun _ => True))
-    (F : X.Modules) (hF : SheafOfModules.IsCoherent F) :
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ P : MvPolynomial (Fin r) ℚ,
       (P = 0 ∨ (P.totalDegree : WithBot ℕ∞) ≤
         topologicalKrullDim (SheafOfModules.supp F)) ∧
       ∀ n : Fin r → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P
         = (@eulerCharacteristic k _ X f _ (twistedSheaf F L n)
             (@twistedSheaf_isCoherent X r F L _ hF n) : ℚ) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := IsNoetherian.mk
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
   refine exists_eulerPolynomial_twistedSheaf_of_hstep k f L ?_ F hF
   intro G hG hG0 i
   obtain ⟨G₁, G₂, h1, h2, hs1, hnd1, hs2, hnd2, hid⟩ := hstep G hG trivial hG0 i
@@ -431,11 +434,11 @@ The sheaf `ℱ` itself is arbitrary: the restriction to sheaves without embedded
 is on the *hypothesis*, and is discharged by
 `AlgebraicGeometry.isTwistDifferenceStep_of_hasNoEmbeddedAssociatedPoints` at the trivial side
 condition `Q = fun _ => True`, whose support-invariance is `trivial`. -/
-theorem exists_eulerPolynomial_twistedSheaf_of_hasNoEmbeddedAssociatedPointsStep [IsProper f]
-    (hfin : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+theorem exists_eulerPolynomial_twistedSheaf_of_hasNoEmbeddedAssociatedPointsStep [AlgebraicGeometry.IsProper f]
+    (hfin : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m : ℕ, FiniteDimensional k (cohomologyOverField k f G m))
     (hstep : IsTwistDifferenceStep k f L HasNoEmbeddedAssociatedPoints)
-    (F : X.Modules) (hF : SheafOfModules.IsCoherent F) :
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ P : MvPolynomial (Fin r) ℚ,
       (P = 0 ∨ (P.totalDegree : WithBot ℕ∞) ≤
         topologicalKrullDim (SheafOfModules.supp F)) ∧
@@ -451,3 +454,4 @@ theorem exists_eulerPolynomial_twistedSheaf_of_hasNoEmbeddedAssociatedPointsStep
 end
 
 end AlgebraicGeometry
+end Stacks

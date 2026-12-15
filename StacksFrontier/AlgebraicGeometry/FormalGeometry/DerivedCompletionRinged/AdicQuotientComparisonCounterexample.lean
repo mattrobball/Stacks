@@ -39,16 +39,18 @@ carries them into degree `-2`, where they see the derived limit but not `K^∧`.
 * [Stacks Project, Tag 0CQH](https://stacks.math.columbia.edu/tag/0CQH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.PointRingedSite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -252,3 +254,5 @@ theorem not_isIso_derivedCompletionComparison_shiftIdealization (k : Type u) [Co
     Stacks.ShiftIdealization.x_mul_e_succ htri c
 
 end AlgebraicGeometry.RingedSite
+end
+end Stacks

@@ -47,6 +47,7 @@ any exponent killing the maximal ideal of `B`.
 * [Stacks Project, Tag 02HT](https://stacks.math.columbia.edu/tag/02HT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation.Artin.GRingNecessity
@@ -350,3 +351,4 @@ end Completion
 end Deformation.Artin.GRingNecessity
 
 end
+end Stacks

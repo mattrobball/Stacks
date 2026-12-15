@@ -40,20 +40,22 @@ the cube relation is polynomial (`Stacks.QuadraticMap.exists_mvPolynomial_multil
 * `AlgebraicGeometry.picardIntersection_picardClass` — the form on classes of modules.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-  (i : Z ⟶ X) [IsClosedImmersion i] (d : ℕ) (hd : topologicalKrullDim Z ≤ (d : WithBot ℕ∞))
+variable (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+  (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (d : ℕ) (hd : topologicalKrullDim Z ≤ (d : WithBot ℕ∞))
 
 /-- **The intersection number depends only on the isomorphism classes of the modules.** If
 `L q ≅ M q` for every `q`, then `(L_1 ⋯ L_d · Z) = (M_1 ⋯ M_d · Z)`. The slots are replaced one at
@@ -87,45 +89,45 @@ theorem intersectionNumber_eq_of_forall_iso (L M : Fin d → X.Modules)
 
 /-- The representative `Stacks.Picard.picardRepresentative` of a class in `Pic(X)`, as an
 `𝒪_X`-module. -/
-abbrev picardRep (x : Stacks.SheafOfModules.PicardGroup X.presheaf X.ringCatIsSheaf) : X.Modules :=
+abbrev picardRep (x : Stacks.SheafOfModules.PicardGroup X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)) : X.Modules :=
   (Stacks.Picard.picardRepresentative X.toRingedSpace x).obj
 
 /-- The representative `AlgebraicGeometry.picardRep x` of a class in `Pic(X)` is invertible. -/
 instance isInvertible_picardRep
-    (x : Stacks.SheafOfModules.PicardGroup X.presheaf X.ringCatIsSheaf) :
+    (x : Stacks.SheafOfModules.PicardGroup X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)) :
     SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (picardRep x) :=
   (Stacks.Picard.picardRepresentative X.toRingedSpace x).property
 
 /-- The class of the representative is the class represented. -/
-theorem picardClass_picardRep (x : Stacks.SheafOfModules.PicardGroup X.presheaf X.ringCatIsSheaf) :
-    Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf (picardRep x)
+theorem picardClass_picardRep (x : Stacks.SheafOfModules.PicardGroup X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)) :
+    Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (picardRep x)
       (isInvertible_picardRep x) = x :=
   Stacks.Picard.classOf_picardRepresentative X.toRingedSpace x
 
 /-- The representative of `x` is isomorphic to any invertible module whose class is `x`. -/
 private theorem nonempty_picardRep_iso_of_picardClass_eq
-    (x : Stacks.SheafOfModules.PicardGroup X.presheaf X.ringCatIsSheaf) (L : X.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L)
-    (h : Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf L hL = x) :
+    (x : Stacks.SheafOfModules.PicardGroup X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)) (L : X.Modules)
+    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L)
+    (h : Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L hL = x) :
     Nonempty (picardRep x ≅ L) :=
-  (Stacks.SheafOfModules.picardClass_eq_iff X.presheaf X.ringCatIsSheaf _ _
+  (Stacks.SheafOfModules.picardClass_eq_iff X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) _ _
     (isInvertible_picardRep _) hL).mp (by rw [picardClass_picardRep, h])
 
 /-- The representative of a class is isomorphic to any invertible module of that class. -/
 theorem nonempty_picardRep_picardClass_iso (L : X.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L) :
-    Nonempty (picardRep (Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf L hL) ≅ L) :=
+    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L) :
+    Nonempty (picardRep (Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L hL) ≅ L) :=
   nonempty_picardRep_iso_of_picardClass_eq _ L hL rfl
 
 /-- The intersection number of the representatives of a family of classes. -/
 def picardIntersectionFun
-    (x : Fin d → Stacks.SheafOfModules.PicardGroup X.presheaf X.ringCatIsSheaf) : ℤ :=
+    (x : Fin d → Stacks.SheafOfModules.PicardGroup X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)) : ℤ :=
   intersectionNumber k f i d hd fun q => picardRep (x q)
 
 /-- **Additivity in each slot**, from [Stacks, Tag 0BER]. -/
 theorem picardIntersectionFun_update_add [DecidableEq (Fin d)]
-    (x : Fin d → Stacks.SheafOfModules.PicardGroup X.presheaf X.ringCatIsSheaf) (j : Fin d)
-    (a b : Stacks.SheafOfModules.PicardGroup X.presheaf X.ringCatIsSheaf) :
+    (x : Fin d → Stacks.SheafOfModules.PicardGroup X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)) (j : Fin d)
+    (a b : Stacks.SheafOfModules.PicardGroup X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)) :
     picardIntersectionFun k f i d hd (Function.update x j (a + b)) =
       picardIntersectionFun k f i d hd (Function.update x j a) +
         picardIntersectionFun k f i d hd (Function.update x j b) := by
@@ -147,12 +149,12 @@ theorem picardIntersectionFun_update_add [DecidableEq (Fin d)]
 ([Stacks, Tags 0BEP, 0BER]). -/
 @[sga "6 X 4.4" "partial"]
 def picardIntersection :
-    (Fin d → Stacks.SheafOfModules.PicardGroup X.presheaf X.ringCatIsSheaf) →ₘₗ[ℤ] ℤ where
+    (Fin d → Stacks.SheafOfModules.PicardGroup X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)) →ₘₗ[ℤ] ℤ where
   toFun := picardIntersectionFun k f i d hd
   map_update_add' x j a b := by
     convert picardIntersectionFun_update_add k f i d hd x j a b
   map_update_smul' x j c a := by
-    let φ : Stacks.SheafOfModules.PicardGroup X.presheaf X.ringCatIsSheaf →+ ℤ :=
+    let φ : Stacks.SheafOfModules.PicardGroup X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) →+ ℤ :=
       AddMonoidHom.mk' (fun a => picardIntersectionFun k f i d hd (Function.update x j a))
         (fun a b => picardIntersectionFun_update_add k f i d hd x j a b)
     exact φ.map_zsmul c a
@@ -160,7 +162,7 @@ def picardIntersection :
 /-- The form `AlgebraicGeometry.picardIntersection` evaluated at a family of classes is the
 intersection number of their representatives. -/
 theorem picardIntersection_apply
-    (x : Fin d → Stacks.SheafOfModules.PicardGroup X.presheaf X.ringCatIsSheaf) :
+    (x : Fin d → Stacks.SheafOfModules.PicardGroup X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)) :
     picardIntersection k f i d hd x = intersectionNumber k f i d hd fun q => picardRep (x q) :=
   rfl
 
@@ -168,9 +170,11 @@ theorem picardIntersection_apply
 theorem picardIntersection_picardClass (L : Fin d → X.Modules)
     [hL : ∀ q, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L q)] :
     picardIntersection k f i d hd
-        (fun q => Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf (L q) (hL q)) =
+        (fun q => Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (L q) (hL q)) =
       intersectionNumber k f i d hd L :=
   intersectionNumber_eq_of_forall_iso k f i d hd _ _ fun q =>
     nonempty_picardRep_picardClass_iso (L q) (hL q)
 
 end AlgebraicGeometry
+end
+end Stacks

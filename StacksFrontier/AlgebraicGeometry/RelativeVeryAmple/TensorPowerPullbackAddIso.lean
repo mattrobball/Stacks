@@ -105,7 +105,7 @@ both categories. The scheme-level statements are at a single universe, forced by
 
 open CategoryTheory MonoidalCategory
 open CategoryTheory.Functor.LaxMonoidal CategoryTheory.Functor.OplaxMonoidal
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.RelativeVeryAmple
 open Stacks.PullbackTensorCoherence
 open Stacks.AlgebraicGeometry.ThetaMul

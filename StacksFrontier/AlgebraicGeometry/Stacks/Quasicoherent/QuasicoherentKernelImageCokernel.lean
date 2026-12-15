@@ -45,9 +45,10 @@ the two facts as instance arguments.
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
@@ -140,3 +141,4 @@ theorem isQuasicoherent_cokernel_quasicoherentInclusion
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

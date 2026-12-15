@@ -63,13 +63,15 @@ are found at, so a bundled map with that target cannot be applied to a section o
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- The sections of the structure sheaf commute, read at the ring-sheaf spelling. The
 `RingCat`-valued `structureSheafRing` carries only a `Ring` instance, so `mul_comm` is not found
@@ -132,3 +134,4 @@ theorem smul_apply_comm_negativeTwist (V : X.Opens) {M : Type u} [AddCommGroup M
     (ψ.map_smul (negativeTwistInclusion I V b) a)
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

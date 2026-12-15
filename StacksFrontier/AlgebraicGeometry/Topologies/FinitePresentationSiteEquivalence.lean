@@ -77,7 +77,7 @@ theorem hasFiniteGlobalPresentation_of_functor'
       SheafOfModules.uliftForPresentation.{u, v, w, w, max u v m} (SheafOfModules.unit R'))
     (ηM : F.obj (SheafOfModules.uliftForPresentation.{u, v, w, m, max u v w} M) ≅
       SheafOfModules.uliftForPresentation.{u, v, w, m, max u v w} N) :
-    M.HasFiniteGlobalPresentation → N.HasFiniteGlobalPresentation := by
+    (Stacks.SheafOfModules.HasFiniteGlobalPresentation M) → (Stacks.SheafOfModules.HasFiniteGlobalPresentation N) := by
   classical
   have := hF
   have := hF₀
@@ -130,9 +130,9 @@ variable (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J 
 /-- **Reindexing carries finite global presentations to finite global presentations**, at a free
 module universe. -/
 theorem hasFiniteGlobalPresentation_reindex' (M : SheafOfModules.{m} R)
-    (h : M.HasFiniteGlobalPresentation) :
-    ((SheafOfModules.pushforward.{m} (𝟙 (reindexRing J' e R))).obj
-      M).HasFiniteGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasFiniteGlobalPresentation M)) :
+    (Stacks.SheafOfModules.HasFiniteGlobalPresentation ((SheafOfModules.pushforward.{m} (𝟙 (reindexRing J' e R))).obj
+      M)) := by
   let φ : reindexRing J' e R ⟶
       (e.functor.sheafPushforwardContinuous RingCat.{w} J' J).obj R := 𝟙 _
   let F₀ := SheafOfModules.pushforward.{m} φ
@@ -167,8 +167,8 @@ variable {C : Type u} [Category.{v} C] {C' : Type u} [Category.{v} C']
 
 /-- **Reindexing reflects finite global presentations.** -/
 theorem hasFiniteGlobalPresentation_of_reindex (M : SheafOfModules.{w} R)
-    (h : ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-      M).HasFiniteGlobalPresentation) : M.HasFiniteGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasFiniteGlobalPresentation ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+      M))) : (Stacks.SheafOfModules.HasFiniteGlobalPresentation M) := by
   let Sr := reindexRing J' e R
   let ψ : R ⟶ (e.inverse.sheafPushforwardContinuous RingCat.{w} J J').obj Sr :=
     reindexBackSharp e R
@@ -204,9 +204,9 @@ omit [e.inverse.IsContinuous J J'] in
 /-- The restriction of `M` to `e.functor.obj V` has a finite global presentation if the
 restriction to `V` of its reindexing does. -/
 theorem hasFiniteGlobalPresentation_of_over_reindex (M : SheafOfModules.{w} R) (V : C')
-    (h : (((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over
-      V).HasFiniteGlobalPresentation) :
-    (M.over (e.functor.obj V)).HasFiniteGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasFiniteGlobalPresentation (((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over
+      V))) :
+    (Stacks.SheafOfModules.HasFiniteGlobalPresentation (M.over (e.functor.obj V))) := by
   rw [over_reindex_eq] at h
   exact hasFiniteGlobalPresentation_of_reindex (overSiteEquivalence e V)
     (R.over (e.functor.obj V)) (M.over (e.functor.obj V)) h
@@ -214,8 +214,8 @@ theorem hasFiniteGlobalPresentation_of_over_reindex (M : SheafOfModules.{w} R) (
 omit [e.inverse.IsContinuous J J'] in
 /-- **Finite presentation on the site is reflected by an equivalence of ringed sites.** -/
 theorem isFinitePresentationOnSite_of_reindex (M : SheafOfModules.{w} R)
-    (hN : ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-      M).IsFinitePresentationOnSite) : M.IsFinitePresentationOnSite := by
+    (hN : (Stacks.SheafOfModules.IsFinitePresentationOnSite ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+      M))) : (Stacks.SheafOfModules.IsFinitePresentationOnSite M) := by
   constructor
   intro U
   obtain ⟨I, V, f, hcov, hpres⟩ := hN.locally_hasFiniteGlobalPresentation (e.inverse.obj U)
@@ -242,8 +242,8 @@ omit [e.inverse.IsContinuous J J'] in
 modules is of finite presentation exactly when its reindexing along an equivalence of sites, over
 the transported structure sheaf, is. -/
 theorem isFinitePresentationOnSite_reindex_iff (M : SheafOfModules.{w} R) :
-    ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-      M).IsFinitePresentationOnSite ↔ M.IsFinitePresentationOnSite :=
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+      M)) ↔ (Stacks.SheafOfModules.IsFinitePresentationOnSite M) :=
   ⟨isFinitePresentationOnSite_of_reindex e R M, fun _ => isFinitePresentationOnSite_reindex e R M⟩
 
 end Slice
@@ -296,7 +296,7 @@ theorem isFinitePresentation_reindex (M : _root_.SheafOfModules.{w} R)
   refine (isFinitePresentation_iff_exists_cover_isFinitePresentation
     ((_root_.SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M)).2
     ⟨q.I, fun i ↦ e.inverse.obj (q.X i),
-      GrothendieckTopology.coversTop_inverse_obj e q.coversTop, fun i ↦ ?_⟩
+      CategoryTheory.GrothendieckTopology.coversTop_inverse_obj e q.coversTop, fun i ↦ ?_⟩
   have := hq.isFinite_presentation i
   rw [over_reindex_eq]
   let c : e.functor.obj (e.inverse.obj (q.X i)) ⟶ q.X i := e.counitIso.hom.app (q.X i)
@@ -332,7 +332,7 @@ theorem isFinitePresentation_of_reindex (M : _root_.SheafOfModules.{w} R)
     ((_root_.SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M)
   refine (isFinitePresentation_iff_exists_cover_isFinitePresentation M).2
     ⟨q.I, fun i ↦ e.functor.obj (q.X i),
-      GrothendieckTopology.coversTop_inverse_obj e.symm q.coversTop, fun i ↦ ?_⟩
+      CategoryTheory.GrothendieckTopology.coversTop_inverse_obj e.symm q.coversTop, fun i ↦ ?_⟩
   have := hq.isFinite_presentation i
   let eq := reindexEquivalence (J' := J'.over (q.X i)) (overSiteEquivalence e (q.X i))
     (R.over (e.functor.obj (q.X i)))

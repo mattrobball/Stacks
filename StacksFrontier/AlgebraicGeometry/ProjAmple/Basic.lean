@@ -122,23 +122,23 @@ scheme is ample as soon as every point lies in an affine nonvanishing locus of a
 `L` itself: the definition asks for a section of a positive tensor power, and the first power is
 `L` by `Stacks.SheafOfModules.Invertible.tensorPowerOneIso`, which moves neither the nonvanishing
 locus nor its affineness. -/
-public theorem isAmple_of_forall_exists_affine_nonvanishingOpen (X : Scheme.{u}) (L : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L]
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isAmple_of_forall_exists_affine_nonvanishingOpen (X : Scheme.{u}) (L : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property L]
     [Stacks.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L]
+      (Stacks.structureSheafRing X.toRingedSpace).property L]
     (hcpt : CompactSpace X)
     (h : ∀ x : X, ∃ s : L.sections,
         x ∈ Stacks.SheafOfModules.nonvanishingOpen (X := X.toRingedSpace) L s ∧
           IsAffineOpen (Stacks.SheafOfModules.nonvanishingOpen (X := X.toRingedSpace) L s)) :
-    IsAmple X L := by
+    Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple X L := by
   refine ⟨hcpt, fun x => ?_⟩
   obtain ⟨s, hxs, haff⟩ := h x
   have e := Stacks.SheafOfModules.Invertible.tensorPowerOneIso X.toRingedSpace.presheaf
-    (structureSheafRing X.toRingedSpace).property L
+    (Stacks.structureSheafRing X.toRingedSpace).property L
   have hnv : Stacks.SheafOfModules.nonvanishingOpen (X := X.toRingedSpace)
         (Stacks.SheafOfModules.Invertible.tensorPower X.toRingedSpace.presheaf
-          (structureSheafRing X.toRingedSpace).property L ((1 : ℕ) : ℤ))
+          (Stacks.structureSheafRing X.toRingedSpace).property L ((1 : ℕ) : ℤ))
         (_root_.SheafOfModules.sectionsMap e.symm.hom s)
       = Stacks.SheafOfModules.nonvanishingOpen (X := X.toRingedSpace) L s :=
     Stacks.SheafOfModules.nonvanishingOpen_sectionsMap (X := X.toRingedSpace) e.symm s

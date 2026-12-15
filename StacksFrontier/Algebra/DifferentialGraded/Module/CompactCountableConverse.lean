@@ -91,9 +91,10 @@ tested.
   [Tag 090Z](https://stacks.math.columbia.edu/tag/090Z).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
@@ -149,7 +150,7 @@ that `H^*(A)` is countable is used: a compact object has countable cohomology
 (`DifferentialGradedModule.countable_cohomology_of_isCompactObject`), hence countably many
 cells. -/
 private theorem exists_surjective_cell (hA : ∀ k : ℤ, Countable (A.Cohomology k))
-    (X : derivedCategory.{u, u, u} A) (hX : IsCompactObject.{u} X) :
+    (X : derivedCategory.{u, u, u} A) (hX : CategoryTheory.IsCompactObject.{u} X) :
     ∃ e : ℕ → Cell A X, Function.Surjective e :=
   exists_surjective_cell_of_countable A X
     fun i => countable_cohomology_of_isCompactObject A hA X hX i
@@ -169,19 +170,19 @@ compact objects is compact (Tag 07LS). This is the simultaneous form of
 kills one prescribed cohomology class; attaching finitely many cells at a time, rather than all
 of them, is what keeps the stages of the tower below compact. -/
 theorem exists_isCompactObject_comp_eq_forall_comp_eq_zero
-    {M E : derivedCategory.{u, u, u} A} (hE : IsCompactObject.{u} E) (u : E ⟶ M) {J : Type u}
+    {M E : derivedCategory.{u, u, u} A} (hE : CategoryTheory.IsCompactObject.{u} E) (u : E ⟶ M) {J : Type u}
     [Finite J] (m : J → ℤ) (ρ : ∀ j, (regularObject A)⟦m j⟧ ⟶ E) (hρ : ∀ j, ρ j ≫ u = 0) :
     ∃ (E' : derivedCategory.{u, u, u} A) (f : E ⟶ E') (u' : E' ⟶ M),
-      IsCompactObject.{u} E' ∧ f ≫ u' = u ∧ ∀ j, ρ j ≫ f = 0 := by
-  have hP : IsCompactObject.{u} (regularObject A) := isCompactObject_q_regularModule A
-  have hZ : IsCompactObject.{u} (∐ fun j => (regularObject A)⟦m j⟧) :=
-    isCompactObject_sigma _ fun j => isCompactObject_shift hP (m j)
+      CategoryTheory.IsCompactObject.{u} E' ∧ f ≫ u' = u ∧ ∀ j, ρ j ≫ f = 0 := by
+  have hP : CategoryTheory.IsCompactObject.{u} (regularObject A) := isCompactObject_q_regularModule A
+  have hZ : CategoryTheory.IsCompactObject.{u} (∐ fun j => (regularObject A)⟦m j⟧) :=
+    CategoryTheory.isCompactObject_sigma _ fun j => CategoryTheory.isCompactObject_shift hP (m j)
   have hcu : Limits.Sigma.desc ρ ≫ u = 0 := by
     refine Limits.Sigma.hom_ext _ _ fun j => ?_
     rw [← Category.assoc, Limits.Sigma.ι_comp_desc, hρ j, comp_zero]
   obtain ⟨E', f, w, hT⟩ := Pretriangulated.distinguished_cocone_triangle (Limits.Sigma.desc ρ)
   obtain ⟨u', hu'⟩ := Pretriangulated.Triangle.yoneda_exact₂ _ hT u hcu
-  refine ⟨E', f, u', isCompactObject_obj₃ _ hT hZ hE, hu'.symm, fun j => ?_⟩
+  refine ⟨E', f, u', CategoryTheory.isCompactObject_obj₃ _ hT hZ hE, hu'.symm, fun j => ?_⟩
   have h0 : Limits.Sigma.desc ρ ≫ f = 0 := Pretriangulated.comp_distTriang_mor_zero₁₂ _ hT
   rw [← Limits.Sigma.ι_comp_desc ρ j, Category.assoc, h0, comp_zero]
 
@@ -211,7 +212,7 @@ private structure Stage (M : derivedCategory.{u, u, u} A) where
   /-- the object of the stage -/
   obj : derivedCategory.{u, u, u} A
   /-- the object of the stage is compact -/
-  compact : IsCompactObject.{u} obj
+  compact : CategoryTheory.IsCompactObject.{u} obj
   /-- the structure morphism to `M` -/
   hom : obj ⟶ M
   /-- an enumeration of the cells of the stage -/
@@ -251,12 +252,12 @@ indices carry the latter. -/
 private theorem nonempty_stepData (hA : ∀ k : ℤ, Countable (A.Cohomology k))
     {M : derivedCategory.{u, u, u} A} (s : Stage A M) (n : ℕ) (t : Cell A M) :
     Nonempty (StepData A s n t) := by
-  have hP : IsCompactObject.{u} (regularObject A) := isCompactObject_q_regularModule A
+  have hP : CategoryTheory.IsCompactObject.{u} (regularObject A) := isCompactObject_q_regularModule A
   -- attach the prescribed cell of `M`
   set E₁ := s.obj ⊞ (regularObject A)⟦t.1⟧
   set u₁ : E₁ ⟶ M := biprod.desc s.hom t.2
-  have hc₁ : IsCompactObject.{u} E₁ :=
-    isCompactObject_biprod s.compact (isCompactObject_shift hP t.1)
+  have hc₁ : CategoryTheory.IsCompactObject.{u} E₁ :=
+    CategoryTheory.isCompactObject_biprod s.compact (CategoryTheory.isCompactObject_shift hP t.1)
   have hinl : (biprod.inl : s.obj ⟶ E₁) ≫ u₁ = s.hom := biprod.inl_desc _ _
   have hinr : (biprod.inr : (regularObject A)⟦t.1⟧ ⟶ E₁) ≫ u₁ = t.2 := biprod.inr_desc _ _
   -- kill the dead cells of the window
@@ -330,7 +331,7 @@ private noncomputable def towerEnum (c : ℕ → Cell A M) (s₀ : Stage A M) (n
 
 /-- Every term of the tower is compact: this is what the whole construction is for. -/
 private theorem isCompactObject_cellTower_obj (c : ℕ → Cell A M) (s₀ : Stage A M) (n : ℕ) :
-    IsCompactObject.{u} ((cellTower A hA c s₀).obj n) :=
+    CategoryTheory.IsCompactObject.{u} ((cellTower A hA c s₀).obj n) :=
   (tower A hA c s₀ n).compact
 
 /-- The enumeration carried by a term of the tower is onto its cells. -/
@@ -462,7 +463,7 @@ form in which the cell-tower machinery takes its generators. -/
 private def regularFamily : PUnit.{u + 1} → derivedCategory.{u, u, u} A := fun _ => regularObject A
 
 private instance isCompactObject_regularFamily (i : PUnit.{u + 1}) :
-    IsCompactObject.{u} (regularFamily A i) :=
+    CategoryTheory.IsCompactObject.{u} (regularFamily A i) :=
   isCompactObject_q_regularModule A
 
 /-- **The one-element family generates `D(A, d)`**: an object receiving only zero morphisms from
@@ -500,13 +501,13 @@ theorem exists_isHomotopyColimit_isCompactObject_of_countable_cohomology
     (hA : ∀ k : ℤ, Countable (A.Cohomology k)) (M : derivedCategory.{u, u, u} A)
     (hM : ∀ i : ℤ, Countable ((cohomologyFunctor A i).obj M)) :
     ∃ F : ℕ ⥤ derivedCategory.{u, u, u} A,
-      (∀ n : ℕ, IsCompactObject.{u} (F.obj n)) ∧ IsHomotopyColimit F M := by
+      (∀ n : ℕ, CategoryTheory.IsCompactObject.{u} (F.obj n)) ∧ CategoryTheory.Pretriangulated.IsHomotopyColimit F M := by
   obtain ⟨c, hc⟩ := exists_surjective_cell_of_countable A M hM
   obtain ⟨e₀, he₀⟩ :=
     exists_surjective_cell A hA (regularObject A) (isCompactObject_q_regularModule A)
   let s₀ : Stage A M := ⟨regularObject A, isCompactObject_q_regularModule A, 0, e₀, he₀⟩
   refine ⟨cellTower A hA c s₀, isCompactObject_cellTower_obj A hA c s₀, ?_⟩
-  refine isHomotopyColimit_of_forall_fac_of_forall_eventually_eq_zero (regularFamily A)
+  refine CategoryTheory.Pretriangulated.isHomotopyColimit_of_forall_fac_of_forall_eventually_eq_zero (regularFamily A)
     (isZero_of_rightOrthogonal_regularFamily A) (cellTower A hA c s₀)
     (towerHom A hA c s₀) (fun n => ?_)
     (fun _ m ψ => exists_comp_eq_of_surjective A hA c s₀ hc ⟨m, ψ⟩)
@@ -527,7 +528,7 @@ the implementation notes of this file. -/
 theorem exists_isHomotopyColimit_isCompactObject_iff_countable_cohomology
     (hA : ∀ k : ℤ, Countable (A.Cohomology k)) (M : derivedCategory.{u, u, u} A) :
     (∃ F : ℕ ⥤ derivedCategory.{u, u, u} A,
-        (∀ n : ℕ, IsCompactObject.{u} (F.obj n)) ∧ IsHomotopyColimit F M) ↔
+        (∀ n : ℕ, CategoryTheory.IsCompactObject.{u} (F.obj n)) ∧ CategoryTheory.Pretriangulated.IsHomotopyColimit F M) ↔
       ∀ i : ℤ, Countable ((cohomologyFunctor A i).obj M) :=
   ⟨fun ⟨F, hF, hFM⟩ i =>
       countable_cohomology_of_isHomotopyColimit_of_isCompactObject A hA M F hF hFM i,
@@ -536,3 +537,4 @@ theorem exists_isHomotopyColimit_isCompactObject_iff_countable_cohomology
 end DifferentialGradedModule
 
 end
+end Stacks

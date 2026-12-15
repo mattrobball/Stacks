@@ -42,11 +42,13 @@ source; the derived category `D⁺(𝒜)` enters only the proof, through a model
 
 @[expose] public section
 
+namespace Stacks
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C]
 
@@ -67,7 +69,7 @@ private lemma exists_unique_leftInverse_of_injective (K : HomotopyCategory.Plus 
   refine ⟨?_, fun r r' h h' ↦ hb.1 ?_⟩
   · obtain ⟨r, hr⟩ := hb.2 (CategoryTheory.inv (DerivedCategory.Plus.Qh.map s))
     refine ⟨r, (DerivedCategory.Plus.Qh_map_bijective_of_isKInjective K K hK).1 ?_⟩
-    rw [Functor.map_comp, hr, IsIso.hom_inv_id, Functor.map_id]
+    rw [Functor.map_comp, hr, IsIso.hom_inv_id, CategoryTheory.Functor.map_id]
   · rw [← cancel_epi (DerivedCategory.Plus.Qh.map s), ← Functor.map_comp, ← Functor.map_comp,
       h, h']
 
@@ -81,7 +83,7 @@ functors into triangulated categories; it holds for all functors. -/
 theorem computesRightDerived_of_injective {H : Type u₃} [Category.{v₃} H]
     (F : HomotopyCategory.Plus C ⥤ H) (K : HomotopyCategory.Plus C)
     [∀ n : ℤ, Injective (K.obj.as.X n)] :
-    F.ComputesRightDerived (HomotopyCategory.Plus.quasiIso C) K := by
+    (ComputesRightDerived F (HomotopyCategory.Plus.quasiIso C) K) := by
   let W := HomotopyCategory.Plus.quasiIso C
   choose r hr using fun s : W.Under ⊤ K ↦ (exists_unique_leftInverse_of_injective K s.hom s.prop).1
   have huniq (s : W.Under ⊤ K) := (exists_unique_leftInverse_of_injective K s.hom s.prop).2
@@ -117,8 +119,8 @@ Stacks 0157(3): the complex `I[0]` computes the right derived functor of
   `𝒜` have enough injectives"]
 theorem computesRightDerived_single_of_injective {D : Type u₂} [Category.{v₂} D] [Abelian D]
     [HasDerivedCategory.{w} D] (F : C ⥤ D) [F.Additive] (I : C) [Injective I] :
-    (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).ComputesRightDerived
-      (HomotopyCategory.Plus.quasiIso C) ((HomotopyCategory.Plus.singleFunctor C 0).obj I) := by
+    (ComputesRightDerived (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C) ((HomotopyCategory.Plus.singleFunctor C 0).obj I)) := by
   have (m : ℤ) : Injective (((HomotopyCategory.Plus.singleFunctor C 0).obj I).obj.as.X m) := by
     rcases eq_or_ne m 0 with rfl | hm
     · exact Injective.of_iso
@@ -129,3 +131,4 @@ theorem computesRightDerived_single_of_injective {D : Type u₂} [Category.{v₂
   exact computesRightDerived_of_injective _ _
 
 end CategoryTheory.Functor
+end Stacks

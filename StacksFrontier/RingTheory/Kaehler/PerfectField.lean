@@ -234,7 +234,7 @@ field of characteristic `p > 0`, let `K/k` be a field extension and let `a : K`.
 base. See the module docstring.",
   ega "0 21.4.4" "more general",
   ega "0 21.4.6" "(a) ⇔ (b), special case"]
-public theorem KaehlerDifferential.D_eq_zero_iff_exists_pow_eq {k K : Type*} [Field k] [Field K]
+public theorem _root_.Stacks.KaehlerDifferential.D_eq_zero_iff_exists_pow_eq {k K : Type*} [Field k] [Field K]
     [Algebra k K] [PerfectField k] (p : ℕ) [Fact p.Prime] [CharP k p] (a : K) :
     KaehlerDifferential.D k K a = 0 ↔ ∃ b : K, b ^ p = a :=
   Stacks.KaehlerDifferential.PthPowers.solution p a

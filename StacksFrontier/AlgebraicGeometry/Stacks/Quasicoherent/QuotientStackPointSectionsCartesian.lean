@@ -77,122 +77,122 @@ theorem Stacks.bijective_of_bijective_liftBaseChange_extendScalars {A Rv N N' : 
 
 namespace AlgebraicGeometry.Stack
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
 
 /-- The restriction along a chart diagram as a linear map over the target chart. -/
-def chartRestrictLinear {X Y : AlgebraicSpaces C S hS} (f : X ⟶ Y)
-    (N : Space.Modules.{u, u} C S hS Y.obj Y.property) (P : Space.Modules.{u, u} C S hS X.obj
+def _root_.Stacks.AlgebraicGeometry.Stack.chartRestrictLinear {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS} (f : X ⟶ Y)
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} C S hS Y.obj Y.property) (P : Stacks.AlgebraicGeometry.Space.Modules.{u, u} C S hS X.obj
         X.property)
-    (φ : (Space.modulePullback C S hS f).obj N ⟶
-        P) (d : Space.ChartDiagram C S hS X.obj Y.obj f.hom) :
-    letI := Module.compHom (P.val.obj (op d.U)) (Space.chartDiagramRestrict C S hS f d)
-    N.val.obj (op d.V) →ₗ[Space.chartRing C S hS Y.obj Y.property d.V] P.val.obj (op d.U) :=
-  letI := Module.compHom (P.val.obj (op d.U)) (Space.chartDiagramRestrict C S hS f d)
-  { toFun := chartRestrict f N P φ d
-    map_add' := chartRestrict_add f N P φ d
-    map_smul' := chartRestrict_smul f N P φ d }
+    (φ : (Stacks.AlgebraicGeometry.Space.modulePullback C S hS f).obj N ⟶
+        P) (d : Stacks.AlgebraicGeometry.Space.ChartDiagram C S hS X.obj Y.obj f.hom) :
+    letI := Module.compHom (P.val.obj (op d.U)) (Stacks.AlgebraicGeometry.Space.chartDiagramRestrict C S hS f d)
+    N.val.obj (op d.V) →ₗ[Stacks.AlgebraicGeometry.Space.chartRing C S hS Y.obj Y.property d.V] P.val.obj (op d.U) :=
+  letI := Module.compHom (P.val.obj (op d.U)) (Stacks.AlgebraicGeometry.Space.chartDiagramRestrict C S hS f d)
+  { toFun := Stacks.AlgebraicGeometry.Stack.chartRestrict f N P φ d
+    map_add' := Stacks.AlgebraicGeometry.Stack.chartRestrict_add f N P φ d
+    map_smul' := Stacks.AlgebraicGeometry.Stack.chartRestrict_smul f N P φ d }
 
 /-- The linear map `chartRestrictLinear f N P φ d` evaluates to `chartRestrict f N P φ d`. -/
-theorem chartRestrictLinear_apply {X Y : AlgebraicSpaces C S hS} (f : X ⟶ Y)
-    (N : Space.Modules.{u, u} C S hS Y.obj Y.property) (P : Space.Modules.{u, u} C S hS X.obj
+theorem _root_.Stacks.AlgebraicGeometry.Stack.chartRestrictLinear_apply {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS} (f : X ⟶ Y)
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} C S hS Y.obj Y.property) (P : Stacks.AlgebraicGeometry.Space.Modules.{u, u} C S hS X.obj
         X.property)
-    (φ : (Space.modulePullback C S hS f).obj N ⟶
-        P) (d : Space.ChartDiagram C S hS X.obj Y.obj f.hom)
-    (m : N.val.obj (op d.V)) : chartRestrictLinear f N P φ d m = chartRestrict f N P φ d m :=
+    (φ : (Stacks.AlgebraicGeometry.Space.modulePullback C S hS f).obj N ⟶
+        P) (d : Stacks.AlgebraicGeometry.Space.ChartDiagram C S hS X.obj Y.obj f.hom)
+    (m : N.val.obj (op d.V)) : Stacks.AlgebraicGeometry.Stack.chartRestrictLinear f N P φ d m = Stacks.AlgebraicGeometry.Stack.chartRestrict f N P φ d m :=
   rfl
 
 /-- **The restriction through an isomorphism along a diagram of affine charts is a base change
 of the sections of a quasi-coherent module.** -/
-theorem bijective_liftBaseChange_chartRestrictLinear {X Y : AlgebraicSpaces C S hS} (f : X ⟶ Y)
-    (N : Space.Modules.{u, u} C S hS Y.obj Y.property) (P : Space.Modules.{u, u} C S hS X.obj
+theorem _root_.Stacks.AlgebraicGeometry.Stack.bijective_liftBaseChange_chartRestrictLinear {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS} (f : X ⟶ Y)
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} C S hS Y.obj Y.property) (P : Stacks.AlgebraicGeometry.Space.Modules.{u, u} C S hS X.obj
         X.property)
-    (φ : (Space.modulePullback C S hS f).obj N ⟶ P) (hφ : IsIso φ)
-    (d : Space.ChartDiagram C S hS X.obj Y.obj f.hom) (hN : N.IsQuasicoherentOnSite)
-    (haU : IsAffine ((Space.SmallEtale.toOver C S hS X.obj ⋙ BigFppfOver.toScheme C S hS).obj d.U))
+    (φ : (Stacks.AlgebraicGeometry.Space.modulePullback C S hS f).obj N ⟶ P) (hφ : IsIso φ)
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram C S hS X.obj Y.obj f.hom) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
+    (haU : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj d.U))
     (haV : IsAffine
-        ((Space.SmallEtale.toOver C S hS Y.obj ⋙ BigFppfOver.toScheme C S hS).obj d.V)) :
-    letI := Space.chartDiagramAlgebra C S hS f d
-    letI := Module.compHom (P.val.obj (op d.U)) (Space.chartDiagramRestrict C S hS f d)
-    haveI : IsScalarTower (Space.chartRing C S hS Y.obj Y.property d.V)
-        (Space.chartRing C S hS X.obj X.property d.U)
+        ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS Y.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme C S hS).obj d.V)) :
+    letI := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebra C S hS f d
+    letI := Module.compHom (P.val.obj (op d.U)) (Stacks.AlgebraicGeometry.Space.chartDiagramRestrict C S hS f d)
+    haveI : IsScalarTower (Stacks.AlgebraicGeometry.Space.chartRing C S hS Y.obj Y.property d.V)
+        (Stacks.AlgebraicGeometry.Space.chartRing C S hS X.obj X.property d.U)
         (P.val.obj (op d.U)) := IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
-    Function.Bijective ((chartRestrictLinear f N P φ d).liftBaseChange
-      (Space.chartRing C S hS X.obj X.property d.U)) := by
-  let := Space.chartDiagramAlgebra C S hS f d
-  let := Module.compHom (P.val.obj (op d.U)) (Space.chartDiagramRestrict C S hS f d)
-  have : IsScalarTower (Space.chartRing C S hS Y.obj Y.property d.V)
-      (Space.chartRing C S hS X.obj X.property d.U)
+    Function.Bijective ((Stacks.AlgebraicGeometry.Stack.chartRestrictLinear f N P φ d).liftBaseChange
+      (Stacks.AlgebraicGeometry.Space.chartRing C S hS X.obj X.property d.U)) := by
+  let := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebra C S hS f d
+  let := Module.compHom (P.val.obj (op d.U)) (Stacks.AlgebraicGeometry.Space.chartDiagramRestrict C S hS f d)
+  have : IsScalarTower (Stacks.AlgebraicGeometry.Space.chartRing C S hS Y.obj Y.property d.V)
+      (Stacks.AlgebraicGeometry.Space.chartRing C S hS X.obj X.property d.U)
       (P.val.obj (op d.U)) := IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
-  have hb := Space.bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite C S hS f N hN
+  have hb := Stacks.AlgebraicGeometry.Space.bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite C S hS f N hN
     d haU haV
-  have hφb := SheafOfModules.bijective_val_app_of_isIso φ hφ (op d.U)
+  have hφb := Stacks.Root.SheafOfModules.bijective_val_app_of_isIso φ hφ (op d.U)
   refine Stacks.AlgebraicGeometry.SectionsBaseChange.bijective_liftBaseChange_of_bijective
-    (chartRestrictLinear f N P φ d)
-    (fun z => φ.val.app (op d.U) (Space.modulePullbackChartBaseChange C S hS f N d z))
+    (Stacks.AlgebraicGeometry.Stack.chartRestrictLinear f N P φ d)
+    (fun z => φ.val.app (op d.U) (Stacks.AlgebraicGeometry.Space.modulePullbackChartBaseChange C S hS f N d z))
     (fun z w => by rw [map_add, map_add]) (fun b m => ?_) (hφb.comp hb)
-  change φ.val.app (op d.U) (Space.modulePullbackChartBaseChange C S hS f N d
-    (TensorProduct.tmul _ b m)) = b • chartRestrict f N P φ d m
-  rw [Space.modulePullbackChartBaseChange_tmul, map_smul]
+  change φ.val.app (op d.U) (Stacks.AlgebraicGeometry.Space.modulePullbackChartBaseChange C S hS f N d
+    (TensorProduct.tmul _ b m)) = b • Stacks.AlgebraicGeometry.Stack.chartRestrict f N P φ d m
+  rw [Stacks.AlgebraicGeometry.Space.modulePullbackChartBaseChange_tmul, map_smul]
   rfl
 
-variable {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
-  (M : Space.QuasicoherentModule C S hS G)
+variable {B : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS} (G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B)
+  (M : Stacks.AlgebraicGeometry.Space.QuasicoherentModule C S hS G)
 
 /-- The presheaf `pointPresheaf` over the commutative structure presheaf of the affine points. -/
-def pointCommPresheaf : PresheafOfModules.{u} (((AffineCategory.toScheme C S hS
-    (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p).op ⋙ Scheme.Γ) ⋙
+def _root_.Stacks.AlgebraicGeometry.Stack.pointCommPresheaf : PresheafOfModules.{u} (((Stacks.AlgebraicGeometry.Stack.AffineCategory.toScheme C S hS
+    (Stacks.CategoryTheory.presheafOfGroupoids (Stacks.AlgebraicGeometry.Stack.evaluationGroupoidFunctor G.toGroupoidInFunctors)).p).op ⋙ Scheme.Γ) ⋙
       forget₂ CommRingCat RingCat) :=
-  pointPresheaf G M
+  Stacks.AlgebraicGeometry.Stack.pointPresheaf G M
 
 /-- **The module `(T, a) ↦ Γ(T, a^*𝒢)` is cartesian**: all its base change maps
 `Γ(T, a^*𝒢) ⊗_{Γ(T)} Γ(T') ⟶ Γ(T', a'^*𝒢)` are isomorphisms. -/
-theorem isIso_restrictionBaseChange_pointPresheaf {x y : (AffineCategory C S hS
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)ᵒᵖ}
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isIso_restrictionBaseChange_pointPresheaf {x y : (Stacks.AlgebraicGeometry.Stack.AffineCategory C S hS
+      (Stacks.CategoryTheory.presheafOfGroupoids (Stacks.AlgebraicGeometry.Stack.evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)ᵒᵖ}
     (f : x ⟶ y) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
-      (R := (AffineCategory.toScheme C S hS (presheafOfGroupoids
-        (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p).op ⋙ Scheme.Γ)
-      (pointCommPresheaf G M) f) := by
+      (R := (Stacks.AlgebraicGeometry.Stack.AffineCategory.toScheme C S hS (Stacks.CategoryTheory.presheafOfGroupoids
+        (Stacks.AlgebraicGeometry.Stack.evaluationGroupoidFunctor G.toGroupoidInFunctors)).p).op ⋙ Scheme.Γ)
+      (Stacks.AlgebraicGeometry.Stack.pointCommPresheaf G M) f) := by
   refine (ConcreteCategory.isIso_iff_bijective _).mpr ?_
-  have hN := Space.isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite C S hS
-    (pointMap G x.unop.obj) M.F.obj M.F.property
-  have hiso : IsIso (pointwiseTransition G M f.unop.hom) :=
-    Space.isIso_pointTransition M (baseMap f.unop.hom.base) (pointMap G x.unop.obj)
-      (arrowMap G f.unop.hom) (arrowMap_source G f.unop.hom) (arrowMap_target G f.unop.hom)
-  have hb := bijective_liftBaseChange_chartRestrictLinear (baseMap f.unop.hom.base)
-    ((Space.modulePullback C S hS (pointMap G x.unop.obj)).obj M.F.obj)
-    ((Space.modulePullback C S hS (pointMap G y.unop.obj)).obj M.F.obj)
-    (pointwiseTransition G M f.unop.hom) hiso (Space.selfChartDiagram C S hS f.unop.hom.base) hN
+  have hN := Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite C S hS
+    (Stacks.AlgebraicGeometry.Stack.pointMap G x.unop.obj) M.F.obj M.F.property
+  have hiso : IsIso (Stacks.AlgebraicGeometry.Stack.pointwiseTransition G M f.unop.hom) :=
+    Stacks.AlgebraicGeometry.Space.isIso_pointTransition M (Stacks.AlgebraicGeometry.Stack.baseMap f.unop.hom.base) (Stacks.AlgebraicGeometry.Stack.pointMap G x.unop.obj)
+      (Stacks.AlgebraicGeometry.Stack.arrowMap G f.unop.hom) (Stacks.AlgebraicGeometry.Stack.arrowMap_source G f.unop.hom) (Stacks.AlgebraicGeometry.Stack.arrowMap_target G f.unop.hom)
+  have hb := Stacks.AlgebraicGeometry.Stack.bijective_liftBaseChange_chartRestrictLinear (Stacks.AlgebraicGeometry.Stack.baseMap f.unop.hom.base)
+    ((Stacks.AlgebraicGeometry.Space.modulePullback C S hS (Stacks.AlgebraicGeometry.Stack.pointMap G x.unop.obj)).obj M.F.obj)
+    ((Stacks.AlgebraicGeometry.Space.modulePullback C S hS (Stacks.AlgebraicGeometry.Stack.pointMap G y.unop.obj)).obj M.F.obj)
+    (Stacks.AlgebraicGeometry.Stack.pointwiseTransition G M f.unop.hom) hiso (Stacks.AlgebraicGeometry.Space.selfChartDiagram C S hS f.unop.hom.base) hN
     y.unop.property x.unop.property
   refine Stacks.bijective_of_bijective_liftBaseChange_extendScalars
-    (A := ((AffineCategory.toScheme C S hS (presheafOfGroupoids
-        (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p).op ⋙ Scheme.Γ).obj x)
-    (Rv := ((AffineCategory.toScheme C S hS (presheafOfGroupoids
-        (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p).op ⋙ Scheme.Γ).obj y)
-    (N := (pointCommPresheaf G M).obj x) (N' := (pointCommPresheaf G M).obj y) _ _
-    (chartRestrictLinear (baseMap f.unop.hom.base)
-      ((Space.modulePullback C S hS (pointMap G x.unop.obj)).obj M.F.obj)
-      ((Space.modulePullback C S hS (pointMap G y.unop.obj)).obj M.F.obj)
-      (pointwiseTransition G M f.unop.hom) (Space.selfChartDiagram C S hS f.unop.hom.base))
+    (A := ((Stacks.AlgebraicGeometry.Stack.AffineCategory.toScheme C S hS (Stacks.CategoryTheory.presheafOfGroupoids
+        (Stacks.AlgebraicGeometry.Stack.evaluationGroupoidFunctor G.toGroupoidInFunctors)).p).op ⋙ Scheme.Γ).obj x)
+    (Rv := ((Stacks.AlgebraicGeometry.Stack.AffineCategory.toScheme C S hS (Stacks.CategoryTheory.presheafOfGroupoids
+        (Stacks.AlgebraicGeometry.Stack.evaluationGroupoidFunctor G.toGroupoidInFunctors)).p).op ⋙ Scheme.Γ).obj y)
+    (N := (Stacks.AlgebraicGeometry.Stack.pointCommPresheaf G M).obj x) (N' := (Stacks.AlgebraicGeometry.Stack.pointCommPresheaf G M).obj y) _ _
+    (Stacks.AlgebraicGeometry.Stack.chartRestrictLinear (Stacks.AlgebraicGeometry.Stack.baseMap f.unop.hom.base)
+      ((Stacks.AlgebraicGeometry.Space.modulePullback C S hS (Stacks.AlgebraicGeometry.Stack.pointMap G x.unop.obj)).obj M.F.obj)
+      ((Stacks.AlgebraicGeometry.Space.modulePullback C S hS (Stacks.AlgebraicGeometry.Stack.pointMap G y.unop.obj)).obj M.F.obj)
+      (Stacks.AlgebraicGeometry.Stack.pointwiseTransition G M f.unop.hom) (Stacks.AlgebraicGeometry.Space.selfChartDiagram C S hS f.unop.hom.base))
     (fun m => ?_) hb
   refine (Stacks.PresheafOfModules.restrictionBaseChange_one_tmul
-    (pointCommPresheaf G M) f m).trans ?_
-  refine (Stacks.PresheafOfModules.mkOfSemilinear_map_apply (fun x => pointModule G M x.unop)
-    (fun f => affinePointSemilinear G M f) (affinePointSemilinear_id G M)
-    (fun f g s => affinePointSemilinear_comp G M f g s) f m).trans ?_
-  refine (affinePointSemilinear_apply G M f m).trans ?_
-  exact (chartRestrictLinear_apply (baseMap f.unop.hom.base)
-      ((Space.modulePullback C S hS (pointMap G x.unop.obj)).obj M.F.obj)
-      ((Space.modulePullback C S hS (pointMap G y.unop.obj)).obj M.F.obj)
-      (pointwiseTransition G M f.unop.hom) (Space.selfChartDiagram C S hS f.unop.hom.base) m).symm
+    (Stacks.AlgebraicGeometry.Stack.pointCommPresheaf G M) f m).trans ?_
+  refine (Stacks.PresheafOfModules.mkOfSemilinear_map_apply (fun x => Stacks.AlgebraicGeometry.Stack.pointModule G M x.unop)
+    (fun f => Stacks.AlgebraicGeometry.Stack.affinePointSemilinear G M f) (Stacks.AlgebraicGeometry.Stack.affinePointSemilinear_id G M)
+    (fun f g s => Stacks.AlgebraicGeometry.Stack.affinePointSemilinear_comp G M f g s) f m).trans ?_
+  refine (Stacks.AlgebraicGeometry.Stack.affinePointSemilinear_apply G M f m).trans ?_
+  exact (Stacks.AlgebraicGeometry.Stack.chartRestrictLinear_apply (Stacks.AlgebraicGeometry.Stack.baseMap f.unop.hom.base)
+      ((Stacks.AlgebraicGeometry.Space.modulePullback C S hS (Stacks.AlgebraicGeometry.Stack.pointMap G x.unop.obj)).obj M.F.obj)
+      ((Stacks.AlgebraicGeometry.Space.modulePullback C S hS (Stacks.AlgebraicGeometry.Stack.pointMap G y.unop.obj)).obj M.F.obj)
+      (Stacks.AlgebraicGeometry.Stack.pointwiseTransition G M f.unop.hom) (Stacks.AlgebraicGeometry.Space.selfChartDiagram C S hS f.unop.hom.base) m).symm
 
 /-- **Condition (1) of Stacks 0H0E for `(T, a) ↦ Γ(T, a^*𝒢)`.** -/
-theorem isIso_canonicalMap_pointModuleSheaf {x x' : AffineCategory C S hS (presheafOfGroupoids
-      (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p} (f : x ⟶ x') :
-    IsIso (Stacks.SheafOfModules.canonicalMap (AffineCategory.siteKindRingedSite C S hS
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-      (isFiberedInGroupoids_presheafOfGroupoids _) .fppf).chaotic (pointModuleSheaf G M) f) :=
-  isIso_restrictionBaseChange_pointPresheaf G M f.op
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isIso_canonicalMap_pointModuleSheaf {x x' : Stacks.AlgebraicGeometry.Stack.AffineCategory C S hS (Stacks.CategoryTheory.presheafOfGroupoids
+      (Stacks.AlgebraicGeometry.Stack.evaluationGroupoidFunctor G.toGroupoidInFunctors)).p} (f : x ⟶ x') :
+    IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.Stack.AffineCategory.siteKindRingedSite C S hS
+      (Stacks.CategoryTheory.presheafOfGroupoids (Stacks.AlgebraicGeometry.Stack.evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+      (Stacks.CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) .fppf).chaotic (Stacks.AlgebraicGeometry.Stack.pointModuleSheaf G M) f) :=
+  Stacks.AlgebraicGeometry.Stack.isIso_restrictionBaseChange_pointPresheaf G M f.op
 
 end AlgebraicGeometry.Stack
 

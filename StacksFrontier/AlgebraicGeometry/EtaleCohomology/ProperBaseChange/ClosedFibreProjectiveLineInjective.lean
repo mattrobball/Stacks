@@ -119,7 +119,7 @@ end Stacks.Cohomology.DenseSubsiteTransport
 
 namespace Stacks.EtaleCohomology.ConstantTransport
 
-open AlgebraicGeometry.Scheme.Etale
+open _root_.AlgebraicGeometry.Scheme.Etale
 
 variable (Y : Scheme.{u})
 
@@ -258,13 +258,13 @@ fibre `X₀`, `ℓ` a prime number and `𝓘` an injective sheaf of `ℤ/ℓℤ`
 theorem subsingleton_H_closedFibre_projectiveLine_of_injective
     (ℓ : ℕ) (hℓ : ℓ.Prime) (A : Type u) [CommRing A] [HenselianLocalRing A]
     (J : SheafOfModules.{u + 1} (zmodRingSheaf.{u + 1}
-      (ProjectiveSpace 1 (Spec (.of A))).smallEtaleTopology ℓ)) [Injective J]
+      (AlgebraicGeometry.ProjectiveSpace 1 (Spec (.of A))).smallEtaleTopology ℓ)) [Injective J]
     (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{u + 1} ((etaleAbelianInverseImage.{u, 0}
-      (closedFibreInclusion A (ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A)))).obj
+      (closedFibreInclusion A (AlgebraicGeometry.ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A)))).obj
         ((SheafOfModules.toSheaf _).obj J)) q) := by
   have : NeZero ℓ := ⟨hℓ.ne_zero⟩
-  let X := projectiveSpaceOverRing 1 (.of A)
+  let X := AlgebraicGeometry.projectiveSpaceOverRing 1 (.of A)
   let p : X ⟶ Spec (.of A) := X ↘ Spec (.of A)
   let i := closedFibreInclusion A p
   have : IsClosedImmersion i := isClosedImmersion_closedFibreInclusion A p
@@ -273,9 +273,9 @@ theorem subsingleton_H_closedFibre_projectiveLine_of_injective
   rcases Nat.lt_or_ge q 2 with hq2 | hq2
   · obtain rfl : q = 1 := by omega
     exact subsingleton_H_one_closedFibre_of_injective A p ℓ J'
-  have hstd : ∀ k : Fin 2, IsAffineOpen (ProjectiveSpace.standardOpen 1 (Spec (.of A)) k) :=
-    ProjectiveSpace.isAffineOpen_standardOpen 1 (Spec (.of A))
-  have : X.IsSeparated := projectiveSpaceOver.isSeparated 1 (Spec (.of A))
+  have hstd : ∀ k : Fin 2, IsAffineOpen (AlgebraicGeometry.ProjectiveSpace.standardOpen 1 (Spec (.of A)) k) :=
+    AlgebraicGeometry.ProjectiveSpace.isAffineOpen_standardOpen 1 (Spec (.of A))
+  have : X.IsSeparated := AlgebraicGeometry.projectiveSpaceOver.isSeparated 1 (Spec (.of A))
   have : IsSeparated (terminal.from X) := Scheme.IsSeparated.isSeparated_terminal_from
   have : IsClosedImmersion (pullback.diagonal (terminal.from X)) :=
     IsSeparated.isClosedImmersion_diagonal

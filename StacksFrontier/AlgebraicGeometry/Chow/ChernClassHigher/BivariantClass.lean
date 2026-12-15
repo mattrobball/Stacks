@@ -183,7 +183,7 @@ proving. -/
 def IdentityCapRule.FlatNaturalityAlongBaseChange (op : IdentityCapRule C sX p) : Prop :=
   ∀ {T T' : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] (h : T' ⟶ T)
     [LocallyOfFiniteType h] [Flat h] (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension h r)
-    (h' : pullback (𝟙 X) (h ≫ g) ⟶ pullback (𝟙 X) g)
+    (h' : Limits.pullback (𝟙 X) (h ≫ g) ⟶ Limits.pullback (𝟙 X) g)
     (sq : IsPullback (pullback.snd (𝟙 X) (h ≫ g)) h' h (pullback.snd (𝟙 X) g))
     (_hfst : h' ≫ pullback.fst (𝟙 X) g = pullback.fst (𝟙 X) (h ≫ g)) (k : ℤ),
     letI : LocallyOfFiniteType h' :=
@@ -376,7 +376,7 @@ theorem IdentityCapRule.transportGysinNaturality (op : IdentityCapRule C sX p)
     identityBaseChangeIso_hom_comp C sX ((Stacks.Divisors.zeroScheme T N s).subschemeι ≫ g)
   have hv : ((identityBaseChangeIso
         ((Stacks.Divisors.zeroScheme T N s).subschemeι ≫ g)).inv ≫ e.hom) ≫
-      ((Stacks.Divisors.zeroScheme (pullback (𝟙 X) g)
+      ((Stacks.Divisors.zeroScheme (Limits.pullback (𝟙 X) g)
         ((Scheme.Modules.pullback (pullback.snd (𝟙 X) g)).obj N)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (𝟙 X) g) N s)).subschemeι ≫
           pullback.fst (𝟙 X) g ≫ sX) =
@@ -386,7 +386,7 @@ theorem IdentityCapRule.transportGysinNaturality (op : IdentityCapRule C sX p)
     (properChowPushforward_comp C
       ((Stacks.Divisors.zeroScheme T N s).subschemeι ≫ g ≫ sX)
       (pullback.fst (𝟙 X) ((Stacks.Divisors.zeroScheme T N s).subschemeι ≫ g) ≫ sX)
-      ((Stacks.Divisors.zeroScheme (pullback (𝟙 X) g)
+      ((Stacks.Divisors.zeroScheme (Limits.pullback (𝟙 X) g)
         ((Scheme.Modules.pullback (pullback.snd (𝟙 X) g)).obj N)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (𝟙 X) g) N s)).subschemeι ≫
           pullback.fst (𝟙 X) g ≫ sX)
@@ -402,7 +402,7 @@ theorem IdentityCapRule.transportGysinNaturality (op : IdentityCapRule C sX p)
   refine hcomp.trans ?_
   refine gysin_transport_aux C (g ≫ sX) (pullback.fst (𝟙 X) g ≫ sX)
     ((Stacks.Divisors.zeroScheme T N s).subschemeι ≫ g ≫ sX)
-    ((Stacks.Divisors.zeroScheme (pullback (𝟙 X) g)
+    ((Stacks.Divisors.zeroScheme (Limits.pullback (𝟙 X) g)
       ((Scheme.Modules.pullback (pullback.snd (𝟙 X) g)).obj N)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (𝟙 X) g) N s)).subschemeι ≫
         pullback.fst (𝟙 X) g ≫ sX)
@@ -428,7 +428,7 @@ theorem IdentityCapRule.transportGysinNaturality (op : IdentityCapRule C sX p)
         simp)
     (properPushforwardFactorsThroughRationalEquivalence_of_isIso C
       ((Stacks.Divisors.zeroScheme T N s).subschemeι ≫ g ≫ sX)
-      ((Stacks.Divisors.zeroScheme (pullback (𝟙 X) g)
+      ((Stacks.Divisors.zeroScheme (Limits.pullback (𝟙 X) g)
         ((Scheme.Modules.pullback (pullback.snd (𝟙 X) g)).obj N)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (𝟙 X) g) N s)).subschemeι ≫
           pullback.fst (𝟙 X) g ≫ sX)

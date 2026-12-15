@@ -79,19 +79,21 @@ definitional unfolding and not an instance search.
 * [Stacks Project, Tag 070K](https://stacks.math.columbia.edu/tag/070K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.FilteredComplex
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
 
 /-- **`A`-linear global sections of a scheme over `A`**, in the spelling of the canonical
 truncation datum: sections over `⊤` of a sheaf of `𝒪_X`-modules, regarded as an `A`-module by
@@ -199,3 +201,4 @@ def baseHypercohomologyIso
 end AlgebraicGeometry
 
 end
+end Stacks

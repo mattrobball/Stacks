@@ -44,15 +44,17 @@ glueing data of the two projective bundles, and glue to a morphism `𝐏(ℱ) �
 * [Stacks Project, Tag 03LV](https://stacks.math.columbia.edu/tag/03LV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 section Reading
 
@@ -63,7 +65,7 @@ variable {E F : Modules.{u, u} B S hS X.obj X.property} (q : E ⟶ F)
 /-- The reading `q_ψ : ℰ_ψ ⟶ ℱ_ψ` of a morphism of modules on a scheme over `X`. -/
 abbrev moduleReadingMap {T : BigFppfOver B S hS} (ψ : representedAlgebraicSpace B S hS T ⟶ X) :
     schemeReading E ψ ⟶ schemeReading F ψ :=
-  (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  (AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
     ((representedSmallEtaleModuleEquivalence B S hS T).inverse.map
       ((modulePullback B S hS ψ).map q))
@@ -74,7 +76,7 @@ abbrev readingFunctor (T : BigFppfOver B S hS) :
         (representedAlgebraicSpace B S hS T).property ⥤ ((BigFppfOver.toScheme B S hS).obj
             T).Modules :=
   (representedSmallEtaleModuleEquivalence B S hS T).inverse ⋙
-    _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property
 
 /-- On morphisms, `readingFunctor T` is the inverse of the small étale module equivalence
@@ -83,7 +85,7 @@ theorem readingFunctor_map {T : BigFppfOver B S hS}
     {M N : Modules.{u, u} B S hS (representedAlgebraicSpace B S hS T).obj
       (representedAlgebraicSpace B S hS T).property} (x : M ⟶ N) :
     (readingFunctor T).map x =
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
         ((representedSmallEtaleModuleEquivalence B S hS T).inverse.map x) :=
   rfl
@@ -95,7 +97,7 @@ theorem moduleReadingMap_eq {T : BigFppfOver B S hS} (ψ : representedAlgebraicS
 
 /-- The comparison `g^*ℰ_ψ ≅ ℰ_{ψ'}` is the Zariski pullback comparison followed by the reading
 of the inverse of the pullback comparison `g^*ψ^*ℰ ≅ ψ'^*ℰ`. -/
-theorem schemeReadingPullbackIso_hom_eq (hE : E.IsQuasicoherentOnSite) {T' T : BigFppfOver B S hS}
+theorem schemeReadingPullbackIso_hom_eq (hE : (SheafOfModules.IsQuasicoherentOnSite E)) {T' T : BigFppfOver B S hS}
     (g : T' ⟶ T) {ψ : representedAlgebraicSpace B S hS T ⟶ X}
     {ψ' : representedAlgebraicSpace B S hS T' ⟶ X} (w : representedSpaceMap B S hS g ≫ ψ = ψ') :
     (schemeReadingPullbackIso E hE g w).hom =
@@ -109,11 +111,11 @@ theorem schemeReadingPullbackIso_hom_eq (hE : E.IsQuasicoherentOnSite) {T' T : B
     Iso.symm_hom, readingFunctor_map]
 
 /-- **The comparisons `g^*ℰ_ψ ≅ ℰ_{ψ'}` are natural in the module.** -/
-theorem schemeReadingPullbackIso_naturality (hE : E.IsQuasicoherentOnSite)
-    (hF : F.IsQuasicoherentOnSite) {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
+theorem schemeReadingPullbackIso_naturality (hE : (SheafOfModules.IsQuasicoherentOnSite E))
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     {ψ : representedAlgebraicSpace B S hS T ⟶ X} {ψ' : representedAlgebraicSpace B S hS T' ⟶ X}
     (w : representedSpaceMap B S hS g ≫ ψ = ψ') :
-    (Scheme.Modules.pullback (siteSchemeHom g)).map (moduleReadingMap q ψ) ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom g)).map (moduleReadingMap q ψ) ≫
         (schemeReadingPullbackIso F hF g w).hom =
       (schemeReadingPullbackIso E hE g w).hom ≫ moduleReadingMap q ψ' := by
   have h1 := representedZariskiModulePullbackIso_naturality B S hS g
@@ -133,11 +135,11 @@ a scheme to its small Zariski site is right exact on sequences with quasi-cohere
 (Stacks 06VE). -/
 theorem epi_moduleReadingMap {L : Modules.{u, u} B S hS X.obj X.property} (i : L ⟶
     E) (hiq : i ≫ q = 0)
-    (hC : (ShortComplex.mk i q hiq).ShortExact) (hL : L.IsQuasicoherentOnSite)
+    (hC : (ShortComplex.mk i q hiq).ShortExact) (hL : (SheafOfModules.IsQuasicoherentOnSite L))
     {T : BigFppfOver B S hS} (ψ : representedAlgebraicSpace B S hS T ⟶ X)
     (hψ : IsEtale B S hS ψ.hom) : Epi (moduleReadingMap q ψ) := by
   let : Limits.HasZeroMorphisms (SheafOfModules.{u}
-      (_root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property)) :=
     Preadditive.preadditiveHasZeroMorphisms
   have hex : exactFunctor (Modules.{u, u} B S hS X.obj X.property)
@@ -160,7 +162,7 @@ theorem epi_moduleReadingMap {L : Modules.{u, u} B S hS X.obj X.property} (i : L
     inferInstance
   have hc : PreservesFiniteColimits (representedSmallEtaleModuleEquivalence B S hS T).inverse :=
     inferInstance
-  refine _root_.AlgebraicGeometry.SmallEtale.epi_restrictModule_map.{u}
+  refine AlgebraicGeometry.SmallEtale.epi_restrictModule_map.{u}
     (C := C'.map (representedSmallEtaleModuleEquivalence B S hS T).inverse) ?_ h₃
   exact @ShortComplex.ShortExact.map_of_exact _ _ _ _ _ _ _ h₁'
     (representedSmallEtaleModuleEquivalence B S hS T).inverse _ _ _
@@ -169,8 +171,8 @@ end Reading
 
 section Charts
 
-variable {E F : Modules.{u, u} B S hS X.obj X.property} [hE : E.IsQuasicoherentOnSite]
-  [hF : F.IsQuasicoherentOnSite] (q : E ⟶ F)
+variable {E F : Modules.{u, u} B S hS X.obj X.property} [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
+  [hF : (SheafOfModules.IsQuasicoherentOnSite F)] (q : E ⟶ F)
 
 /-- The reading `q_V : ℰ_V ⟶ ℱ_V` of a morphism of modules over an étale chart. -/
 abbrev chartModuleMap (V : SmallEtale B S hS
@@ -180,7 +182,7 @@ abbrev chartModuleMap (V : SmallEtale B S hS
 /-- **The readings over charts commute with the identifications along morphisms of charts.** -/
 theorem chartModuleMap_comp_chartModuleIso_hom {V V' : SmallEtale B S hS X.obj} (h : V' ⟶ V) :
     chartModuleMap q V' ≫ (chartBundleModuleIso F h).hom =
-      (chartBundleModuleIso E h).hom ≫ (Scheme.Modules.pullback (chartSchemeMap h)).map
+      (chartBundleModuleIso E h).hom ≫ (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap h)).map
         (chartModuleMap q V) := by
   have key := schemeReadingPullbackIso_naturality q hE hF ((SmallEtale.toOver B S hS X.obj).map h)
     (representedSpaceMap_toOver_map_comp_chartToSpace h)
@@ -192,7 +194,7 @@ omit hE hF in
 /-- The reading over a chart of a surjection with quasi-coherent kernel is a surjection. -/
 theorem epi_chartModuleMap {L : Modules.{u, u} B S hS X.obj X.property} (i : L ⟶
     E) (hiq : i ≫ q = 0)
-    (hC : (ShortComplex.mk i q hiq).ShortExact) (hL : L.IsQuasicoherentOnSite)
+    (hC : (ShortComplex.mk i q hiq).ShortExact) (hL : (SheafOfModules.IsQuasicoherentOnSite L))
     (V : SmallEtale B S hS X.obj) : Epi (chartModuleMap q V) :=
   epi_moduleReadingMap q i hiq hC hL _ (isEtale_chartToSpace B S hS X V)
 
@@ -214,8 +216,8 @@ private theorem embedding_naturality_shape {C : Type*} [Category C]
   rw [Category.assoc, Category.assoc, hE', ← Category.assoc eF', hemb, Category.assoc βF,
     ← Category.assoc PF'.inv, ← hF, Category.assoc]
 
-variable {E F : Modules.{u, u} B S hS X.obj X.property} [hE : E.IsQuasicoherentOnSite]
-  [hF : F.IsQuasicoherentOnSite] (hfreeE : SheafOfModules.IsFiniteLocallyFreeOnSite E)
+variable {E F : Modules.{u, u} B S hS X.obj X.property} [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
+  [hF : (SheafOfModules.IsQuasicoherentOnSite F)] (hfreeE : SheafOfModules.IsFiniteLocallyFreeOnSite E)
   (hfreeF : SheafOfModules.IsFiniteLocallyFreeOnSite F) (q : E ⟶ F)
   (hq : ∀ V : SmallEtale B S hS X.obj, Epi (chartModuleMap q V))
 
@@ -290,3 +292,4 @@ end Embedding
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

@@ -80,13 +80,13 @@ variable (X : Scheme.{u})
 Serre subcategory. -/
 instance isQuasicoherent_ι_preservesFiniteLimits :
     PreservesFiniteLimits (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι :=
-  preservesFiniteLimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
 
 /-- The inclusion `QCoh(𝒪_X) ⥤ Mod(𝒪_X)` preserves finite colimits, quasi-coherence being a weak
 Serre subcategory. -/
 instance isQuasicoherent_ι_preservesFiniteColimits :
     PreservesFiniteColimits (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι :=
-  preservesFiniteColimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
 
 /-! ### The comparison functor -/
 

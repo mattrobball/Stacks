@@ -78,69 +78,69 @@ variable (k : Type u) [Field k] {X Y : Scheme.{u}} (g : X ⟶ Spec (.of k))
 /-- **The map `Hⁿ(X, 𝒪_X) ⟶ Hⁿ(Y, 𝒪_Y)` of an affine morphism `j : Y ⟶ X` over `k`**: `Hⁿ` of the
 comparison map `𝒪_X ⟶ j_*𝒪_Y`, followed by the identification `Hⁿ(X, j_*𝒪_Y) = Hⁿ(Y, 𝒪_Y)` of
 [Stacks, Tag 089W]. -/
-def cohomologyOverFieldStructureSheafMap (j : Y ⟶ X) [IsAffineHom j] (n : ℕ) :
-    cohomologyOverField k g (structureSheafModule X) n ⟶
-      cohomologyOverField k (j ≫ g) (structureSheafModule Y) n :=
-  cohomologyOverFieldMap k g (structureSheafToPushforward j) n ≫
-    (cohomologyOverFieldPushforwardIsoOfIsAffineHom k j g (structureSheafModule Y) n).inv
+def _root_.Stacks.AlgebraicGeometry.cohomologyOverFieldStructureSheafMap (j : Y ⟶ X) [IsAffineHom j] (n : ℕ) :
+    Stacks.AlgebraicGeometry.cohomologyOverField k g (Stacks.AlgebraicGeometry.structureSheafModule X) n ⟶
+      Stacks.AlgebraicGeometry.cohomologyOverField k (j ≫ g) (Stacks.AlgebraicGeometry.structureSheafModule Y) n :=
+  Stacks.AlgebraicGeometry.cohomologyOverFieldMap k g (Stacks.AlgebraicGeometry.structureSheafToPushforward j) n ≫
+    (Stacks.AlgebraicGeometry.cohomologyOverFieldPushforwardIsoOfIsAffineHom k j g (Stacks.AlgebraicGeometry.structureSheafModule Y) n).inv
 
 /-- The genus is the dimension of the first cohomology of the structure sheaf over the field. -/
-private theorem genus_eq_finrank_cohomologyOverField_structureSheafModule (f : X ⟶ Spec (.of k)) :
-    genus f = Module.finrank k (cohomologyOverField k f (structureSheafModule X) 1) := by
-  rw [genus_eq_finrank_structureSheafCohomology,
-    (structureSheafCohomologyIsoCohomologyOverField k f 1).toLinearEquiv.finrank_eq]
+private theorem _root_.Stacks.AlgebraicGeometry.genus_eq_finrank_cohomologyOverField_structureSheafModule (f : X ⟶ Spec (.of k)) :
+    Stacks.AlgebraicGeometry.genus f = Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k f (Stacks.AlgebraicGeometry.structureSheafModule X) 1) := by
+  rw [Stacks.AlgebraicGeometry.genus_eq_finrank_structureSheafCohomology,
+    (Stacks.AlgebraicGeometry.structureSheafCohomologyIsoCohomologyOverField k f 1).toLinearEquiv.finrank_eq]
 
 /-- **For a closed immersion into a proper scheme of dimension at most one over a field, the map
 `H¹(X, 𝒪_X) ⟶ H¹(Y, 𝒪_Y)` is surjective.** The comparison map `𝒪_X ⟶ j_*𝒪_Y` is onto, so its
 cokernel has no cohomology, and its kernel has no `H²` because `X` has dimension at most one. -/
-theorem surjective_cohomologyOverFieldStructureSheafMap_of_isClosedImmersion [IsProper g]
+theorem _root_.Stacks.AlgebraicGeometry.surjective_cohomologyOverFieldStructureSheafMap_of_isClosedImmersion [IsProper g]
     (hdim : topologicalKrullDim X ≤ 1) (j : Y ⟶ X) [IsClosedImmersion j] :
-    Function.Surjective (cohomologyOverFieldStructureSheafMap k g j 1) := by
+    Function.Surjective (Stacks.AlgebraicGeometry.cohomologyOverFieldStructureSheafMap k g j 1) := by
   have : IsLocallyNoetherian X :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isLocallyNoetherian_of_isProper_over_field k g
   have : IsNoetherian X := isNoetherian_of_isProper_over_field k g
   have : NoetherianSpace (X : Type u) := IsNoetherian.noetherianSpace
-  have : IsLocallyNoetherian Y := isLocallyNoetherian_of_isClosedImmersion j
+  have : IsLocallyNoetherian Y := Stacks.AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion j
   have : IsClosedImmersion (j ∣_ (⊤ : X.Opens)) :=
-    isClosedImmersion_morphismRestrict_of_isClosedImmersion_pullback_snd j ⊤ inferInstance
-  have hQ : SheafOfModules.IsCoherent (cokernel (Scheme.Modules.pushforwardUnitHom j)) :=
-    isCoherent_cokernel (Scheme.Modules.pushforwardUnitHom j)
+    Stacks.AlgebraicGeometry.isClosedImmersion_morphismRestrict_of_isClosedImmersion_pullback_snd j ⊤ inferInstance
+  have hQ : Stacks.Root.SheafOfModules.IsCoherent (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom j)) :=
+    Stacks.AlgebraicGeometry.isCoherent_cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom j)
   have hgen : ∀ y ∈ genericPointsOne X,
-      y ∉ _root_.SheafOfModules.supp (cokernel (Scheme.Modules.pushforwardUnitHom j)) :=
-    fun y _ => notMem_supp_cokernel_pushforwardUnitHom_of_mem j ⊤ (Set.mem_univ y)
+      y ∉ Stacks.SheafOfModules.supp (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom j)) :=
+    fun y _ => Stacks.AlgebraicGeometry.notMem_supp_cokernel_pushforwardUnitHom_of_mem j ⊤ (Set.mem_univ y)
   have hsupp : topologicalKrullDim
-      (_root_.SheafOfModules.supp (cokernel (structureSheafToPushforward j)) : Set X) ≤ 0 :=
-    topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne hdim
-      (cokernel (Scheme.Modules.pushforwardUnitHom j)) hQ hgen
-  have hQ' : SheafOfModules.IsCoherent (cokernel (structureSheafToPushforward j)) := hQ
+      (Stacks.SheafOfModules.supp (cokernel (Stacks.AlgebraicGeometry.structureSheafToPushforward j)) : Set X) ≤ 0 :=
+    Stacks.AlgebraicGeometry.topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne hdim
+      (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom j)) hQ hgen
+  have hQ' : Stacks.Root.SheafOfModules.IsCoherent (cokernel (Stacks.AlgebraicGeometry.structureSheafToPushforward j)) := hQ
   have hcoker : IsZero
-      (cohomologyOverField k g (cokernel (structureSheafToPushforward j)) 1) :=
-    @isZero_cohomologyOverField_of_topologicalKrullDim_supp_le_zero k _ X g _
-      (cokernel (structureSheafToPushforward j)) hQ' hsupp 1 (by norm_num)
-  have hker : IsZero (cohomologyOverField k g (kernel (structureSheafToPushforward j)) 2) :=
-    isZero_cohomologyOverField_of_topologicalKrullDim_le k g
-      (kernel (structureSheafToPushforward j)) (d := 1) (i := 2) hdim (by norm_num)
+      (Stacks.AlgebraicGeometry.cohomologyOverField k g (cokernel (Stacks.AlgebraicGeometry.structureSheafToPushforward j)) 1) :=
+    @Stacks.AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_supp_le_zero k _ X g _
+      (cokernel (Stacks.AlgebraicGeometry.structureSheafToPushforward j)) hQ' hsupp 1 (by norm_num)
+  have hker : IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k g (kernel (Stacks.AlgebraicGeometry.structureSheafToPushforward j)) 2) :=
+    Stacks.AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_le k g
+      (kernel (Stacks.AlgebraicGeometry.structureSheafToPushforward j)) (d := 1) (i := 2) hdim (by norm_num)
   intro y
-  obtain ⟨x, hx⟩ := surjective_cohomologyOverFieldMap_structureSheafToPushforward k g j hcoker hker
-    ((cohomologyOverFieldPushforwardIsoOfIsAffineHom k j g (structureSheafModule Y) 1).hom y)
+  obtain ⟨x, hx⟩ := Stacks.AlgebraicGeometry.surjective_cohomologyOverFieldMap_structureSheafToPushforward k g j hcoker hker
+    ((Stacks.AlgebraicGeometry.cohomologyOverFieldPushforwardIsoOfIsAffineHom k j g (Stacks.AlgebraicGeometry.structureSheafModule Y) 1).hom y)
   refine ⟨x, ?_⟩
-  simp only [cohomologyOverFieldStructureSheafMap, ModuleCat.hom_comp, LinearMap.coe_comp,
+  simp only [Stacks.AlgebraicGeometry.cohomologyOverFieldStructureSheafMap, ModuleCat.hom_comp, LinearMap.coe_comp,
     Function.comp_apply, hx]
-  exact (cohomologyOverFieldPushforwardIsoOfIsAffineHom k j g (structureSheafModule Y)
+  exact (Stacks.AlgebraicGeometry.cohomologyOverFieldPushforwardIsoOfIsAffineHom k j g (Stacks.AlgebraicGeometry.structureSheafModule Y)
     1).hom_inv_id_apply y
 
 /-- **The genus does not increase along a closed immersion into a proper scheme of dimension at
 most one over a field**, `dim H¹(Y, 𝒪_Y) ≤ dim H¹(X, 𝒪_X)`. -/
-theorem genus_comp_le_of_isClosedImmersion [IsProper g] (hdim : topologicalKrullDim X ≤ 1)
-    (j : Y ⟶ X) [IsClosedImmersion j] : genus (j ≫ g) ≤ genus g := by
-  have : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+theorem _root_.Stacks.AlgebraicGeometry.genus_comp_le_of_isClosedImmersion [IsProper g] (hdim : topologicalKrullDim X ≤ 1)
+    (j : Y ⟶ X) [IsClosedImmersion j] : Stacks.AlgebraicGeometry.genus (j ≫ g) ≤ Stacks.AlgebraicGeometry.genus g := by
+  have : (Stacks.Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k g
-  have := finiteDimensional_cohomologyOverField_of_isProper k g (structureSheafModule X) 1
-  rw [genus_eq_finrank_cohomologyOverField_structureSheafModule,
-    genus_eq_finrank_cohomologyOverField_structureSheafModule k g]
+  have := Stacks.AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k g (Stacks.AlgebraicGeometry.structureSheafModule X) 1
+  rw [Stacks.AlgebraicGeometry.genus_eq_finrank_cohomologyOverField_structureSheafModule,
+    Stacks.AlgebraicGeometry.genus_eq_finrank_cohomologyOverField_structureSheafModule k g]
   exact LinearMap.finrank_le_finrank_of_surjective
-    (f := (cohomologyOverFieldStructureSheafMap k g j 1).hom)
-    (surjective_cohomologyOverFieldStructureSheafMap_of_isClosedImmersion k g hdim j)
+    (f := (Stacks.AlgebraicGeometry.cohomologyOverFieldStructureSheafMap k g j 1).hom)
+    (Stacks.AlgebraicGeometry.surjective_cohomologyOverFieldStructureSheafMap_of_isClosedImmersion k g hdim j)
 
 end AlgebraicGeometry
 
@@ -171,9 +171,9 @@ theorem inclusion_comp_fibreSubschemeToSpec {T T' : S.X.IdealSheafData}
 
 /-- The reduced closed subscheme of `X` on the special fibre is reduced. -/
 private theorem isReduced_radical_specialFiberIdeal_subscheme :
-    IsReduced S.specialFiberIdeal.radical.subscheme :=
+    AlgebraicGeometry.IsReduced S.specialFiberIdeal.radical.subscheme :=
   Scheme.IdealSheafData.vanishingIdeal_support (I := S.specialFiberIdeal) ▸
-    Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal S.specialFiberIdeal.support
+    AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal S.specialFiberIdeal.support
 
 /-- **A closed subscheme between `X_k` and `(X_k)_red` whose global functions form a field has
 `H⁰ = k` when `(X_k)_red` does.** Its global functions map `k`-linearly and, being a field,
@@ -195,7 +195,7 @@ theorem finrank_globalSections_eq_one_of_le_radical (T : S.X.IdealSheafData)
     ((Scheme.ΓSpecIso (.of S.k)).inv ≫ (S.fibreSubschemeToSpec R hR).appTop).hom.toAlgebra
   have hR1 : Module.finrank S.k Γ(R.subscheme, ⊤) = 1 :=
     have := hred
-    finrank_globalSections_eq_one_of_isIso S.k (S.fibreSubschemeToSpec R hR)
+    AlgebraicGeometry.finrank_globalSections_eq_one_of_isIso S.k (S.fibreSubschemeToSpec R hR)
   have hcomp := S.inclusion_comp_fibreSubschemeToSpec hT hR hTR
   let f : Γ(T.subscheme, ⊤) →ₐ[S.k] Γ(R.subscheme, ⊤) :=
     { (Scheme.IdealSheafData.inclusion hTR).appTop.hom with
@@ -222,17 +222,17 @@ theorem eulerCharacteristic_pushforward_eq_one_sub_genus (T : S.X.IdealSheafData
       (S.fibreSubschemeToSpec S.specialFiberIdeal.radical
         (Scheme.IdealSheafData.le_radical _)).appTop))
     (hfield : IsField Γ(T.subscheme, ⊤)) :
-    eulerCharacteristic S.k S.specialFiberToSpec
+    AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         ((Scheme.Modules.pushforward (S.fibreSubschemeι T hT)).obj
           (SheafOfModules.unit T.subscheme.ringCatSheaf)) =
-      1 - (genus (S.fibreSubschemeToSpec T hT) : ℤ) := by
+      1 - (AlgebraicGeometry.genus (S.fibreSubschemeToSpec T hT) : ℤ) := by
   have : IsLocallyNoetherian T.subscheme :=
-    isLocallyNoetherian_of_isClosedImmersion (S.fibreSubschemeι T hT)
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (S.fibreSubschemeι T hT)
   have := Stacks.AlgebraicGeometry.CoherentKernel.structureSheaf_isCoherent T.subscheme
-  refine (eulerCharacteristic_pushforward_of_isClosedImmersion S.k (S.fibreSubschemeι T hT)
+  refine (AlgebraicGeometry.eulerCharacteristic_pushforward_of_isClosedImmersion S.k (S.fibreSubschemeι T hT)
     S.specialFiberToSpec (SheafOfModules.unit T.subscheme.ringCatSheaf) inferInstance
     inferInstance).trans ?_
-  have h := eulerCharacteristic_unit_eq_finrank_globalSections_sub_genus S.k
+  have h := AlgebraicGeometry.eulerCharacteristic_unit_eq_finrank_globalSections_sub_genus S.k
     (S.fibreSubschemeToSpec T hT) (topologicalKrullDim_fibreSubscheme_le S T hT)
   rw [S.finrank_globalSections_eq_one_of_le_radical T hT hTR hred hfield] at h
   exact_mod_cast h
@@ -241,21 +241,21 @@ theorem eulerCharacteristic_pushforward_eq_one_sub_genus (T : S.X.IdealSheafData
 of `X_k`. -/
 theorem genus_fibreSubschemeToSpec_of_eq (T : S.X.IdealSheafData)
     (hT : S.specialFiberIdeal ≤ T) (hTe : T = S.specialFiberIdeal) :
-    genus (S.fibreSubschemeToSpec T hT) = genus S.specialFiberToSpec := by
+    AlgebraicGeometry.genus (S.fibreSubschemeToSpec T hT) = AlgebraicGeometry.genus S.specialFiberToSpec := by
   subst hTe
-  exact genus_comp_iso_eq S.k S.specialFiberToSpec (asIso (S.fibreSubschemeι _ le_rfl))
+  exact AlgebraicGeometry.genus_comp_iso_eq S.k S.specialFiberToSpec (asIso (S.fibreSubschemeι _ le_rfl))
 
 /-- **The genus is antitone in the ideal** for closed subschemes of `X` containing the special
 fibre: `I ≤ J` gives `g_J ≤ g_I`. -/
 private theorem genus_fibreSubschemeToSpec_le_of_le {I J : S.X.IdealSheafData}
     (hI : S.specialFiberIdeal ≤ I) (hJ : S.specialFiberIdeal ≤ J) (h : I ≤ J) :
-    genus (S.fibreSubschemeToSpec J hJ) ≤ genus (S.fibreSubschemeToSpec I hI) := by
+    AlgebraicGeometry.genus (S.fibreSubschemeToSpec J hJ) ≤ AlgebraicGeometry.genus (S.fibreSubschemeToSpec I hI) := by
   have : IsClosedImmersion (Scheme.IdealSheafData.inclusion h) := by
     have : IsClosedImmersion (Scheme.IdealSheafData.inclusion h ≫ I.subschemeι) := by
       rw [Scheme.IdealSheafData.inclusion_subschemeι]
       infer_instance
     exact IsClosedImmersion.of_comp_isClosedImmersion _ I.subschemeι
-  have h' := genus_comp_le_of_isClosedImmersion S.k (S.fibreSubschemeToSpec I hI)
+  have h' := AlgebraicGeometry.genus_comp_le_of_isClosedImmersion S.k (S.fibreSubschemeToSpec I hI)
     (topologicalKrullDim_fibreSubscheme_le S _ hI) (Scheme.IdealSheafData.inclusion h)
   rwa [S.inclusion_comp_fibreSubschemeToSpec hI hJ h] at h'
 
@@ -320,7 +320,7 @@ private theorem exists_mul_specialFiberComponentIdeal_eq_specialFiberIdeal
 
 /-- **The special fibre is reduced when its ideal is radical.** -/
 private theorem isReduced_specialFiber_of_radical_eq
-    (heq : S.specialFiberIdeal.radical = S.specialFiberIdeal) : IsReduced S.specialFiber := by
+    (heq : S.specialFiberIdeal.radical = S.specialFiberIdeal) : AlgebraicGeometry.IsReduced S.specialFiber := by
   set hR := Scheme.IdealSheafData.le_radical S.specialFiberIdeal
   have := S.isReduced_radical_specialFiberIdeal_subscheme
   have hiso : IsIso (S.fibreSubschemeι S.specialFiberIdeal.radical hR) := by
@@ -441,8 +441,8 @@ theorem genus_radical_lt_of_isMinimal_associatedNumericalType
       (S.fibreSubschemeToSpec S.specialFiberIdeal.radical
         (Scheme.IdealSheafData.le_radical _)).appTop))
     (hne : S.specialFiberIdeal.radical ≠ S.specialFiberIdeal) :
-    genus (S.fibreSubschemeToSpec S.specialFiberIdeal.radical
-        (Scheme.IdealSheafData.le_radical _)) < genus S.specialFiberToSpec := by
+    AlgebraicGeometry.genus (S.fibreSubschemeToSpec S.specialFiberIdeal.radical
+        (Scheme.IdealSheafData.le_radical _)) < AlgebraicGeometry.genus S.specialFiberToSpec := by
   classical
   obtain ⟨D, i, hstep, hkD, hDR, hDcart, hDfield, hMfield⟩ :=
     S.exists_mul_specialFiberComponentIdeal_eq_specialFiberIdeal hgcd hne
@@ -472,8 +472,8 @@ theorem genus_radical_lt_of_isMinimal_associatedNumericalType
   have hkey := S.intersectionMatrix_self_add_weight_mul_lt_zero n e hmin
     (S.one_lt_of_radical_specialFiberIdeal_ne n e hgcd hne i) i
   -- dimensions: `g(X_k) > g(D) ≥ g((X_k)_red)`
-  have hgt : genus (S.fibreSubschemeToSpec (∏ W, S.specialFiberComponentIdeal W ^ c W) hkc) <
-      genus S.specialFiberToSpec := by
+  have hgt : AlgebraicGeometry.genus (S.fibreSubschemeToSpec (∏ W, S.specialFiberComponentIdeal W ^ c W) hkc) <
+      AlgebraicGeometry.genus S.specialFiberToSpec := by
     zify
     linarith
   exact (S.genus_fibreSubschemeToSpec_le_of_le hkc hR (hDprod ▸ hDR)).trans_lt hgt
@@ -484,8 +484,8 @@ closed immersion `(X_k)_red ⟶ X_k` of the reduced closed subscheme of `X` supp
 surjective with reduced source, so its kernel is the nilradical of `X_k`, which is the kernel of
 `X_k.reductionι`. -/
 theorem exists_iso_reduction_specialFiber :
-    ∃ φ : S.specialFiberIdeal.radical.subscheme ≅ S.specialFiber.reduction,
-      φ.hom ≫ S.specialFiber.reductionι =
+    ∃ φ : S.specialFiberIdeal.radical.subscheme ≅ (AlgebraicGeometry.Scheme.reduction S.specialFiber),
+      φ.hom ≫ (AlgebraicGeometry.Scheme.reductionι S.specialFiber) =
         S.fibreSubschemeι S.specialFiberIdeal.radical (Scheme.IdealSheafData.le_radical _) := by
   set hR := Scheme.IdealSheafData.le_radical S.specialFiberIdeal
   set j := S.fibreSubschemeι S.specialFiberIdeal.radical hR
@@ -500,15 +500,15 @@ theorem exists_iso_reduction_specialFiber :
     refine ⟨z, S.specialFiberι.isClosedEmbedding.injective ?_⟩
     rw [← hz, ← S.fibreSubschemeι_comp S.specialFiberIdeal.radical hR]
     rfl
-  have hker : j.ker = S.specialFiber.reductionι.ker := by
+  have hker : j.ker = (AlgebraicGeometry.Scheme.reductionι S.specialFiber).ker := by
     have hsupp : j.ker.support = ⊤ :=
       eq_top_iff.2 fun y _ => j.range_subset_ker_support (hrange ▸ Set.mem_univ y)
-    rw [ker_eq_vanishingIdeal_of_reduced_closed_immersion j, hsupp,
+    rw [AlgebraicGeometry.ker_eq_vanishingIdeal_of_reduced_closed_immersion j, hsupp,
       Scheme.IdealSheafData.vanishingIdeal_top]
     exact (Scheme.IdealSheafData.ker_subschemeι _).symm
-  let i := IsClosedImmersion.lift S.specialFiber.reductionι j hker.ge
-  have hi : i ≫ S.specialFiber.reductionι = j := IsClosedImmersion.lift_fac _ _ _
-  have : IsIso i := IsClosedImmersion.isIso_of_ker_eq j S.specialFiber.reductionι i hi hker
+  let i := IsClosedImmersion.lift (AlgebraicGeometry.Scheme.reductionι S.specialFiber) j hker.ge
+  have hi : i ≫ (AlgebraicGeometry.Scheme.reductionι S.specialFiber) = j := IsClosedImmersion.lift_fac _ _ _
+  have : IsIso i := IsClosedImmersion.isIso_of_ker_eq j (AlgebraicGeometry.Scheme.reductionι S.specialFiber) i hi hker
   exact ⟨asIso i, hi⟩
 
 /-- **Stacks Project, Tag 0CE9, for a model with minimal associated numerical type.** In the
@@ -522,20 +522,20 @@ theorem surjective_and_not_injective_of_isMinimal_associatedNumericalType
     (hmin : (S.associatedNumericalType n e).IsMinimal)
     (hgcd : Finset.univ.gcd S.specialFiberMultiplicity = 1)
     (hred : IsIso ((Scheme.ΓSpecIso (.of S.k)).inv ≫
-      (S.specialFiber.reductionι ≫ S.specialFiberToSpec).appTop)) :
-    Function.Surjective (cohomologyOverFieldStructureSheafMap S.k S.specialFiberToSpec
-        S.specialFiber.reductionι 1) ∧
-      (¬ IsReduced S.specialFiber →
-        ¬ Function.Injective (cohomologyOverFieldStructureSheafMap S.k S.specialFiberToSpec
-          S.specialFiber.reductionι 1)) := by
+      ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec).appTop)) :
+    Function.Surjective (AlgebraicGeometry.cohomologyOverFieldStructureSheafMap S.k S.specialFiberToSpec
+        (AlgebraicGeometry.Scheme.reductionι S.specialFiber) 1) ∧
+      (¬ AlgebraicGeometry.IsReduced S.specialFiber →
+        ¬ Function.Injective (AlgebraicGeometry.cohomologyOverFieldStructureSheafMap S.k S.specialFiberToSpec
+          (AlgebraicGeometry.Scheme.reductionι S.specialFiber) 1)) := by
   set hR := Scheme.IdealSheafData.le_radical S.specialFiberIdeal
   have hdimk : topologicalKrullDim S.specialFiber ≤ 1 :=
     (S.toRegularModelSituation.topologicalKrullDim_specialFiber S.nonempty_specialFiber).le
-  have hsurj := surjective_cohomologyOverFieldStructureSheafMap_of_isClosedImmersion S.k
-    S.specialFiberToSpec hdimk S.specialFiber.reductionι
+  have hsurj := AlgebraicGeometry.surjective_cohomologyOverFieldStructureSheafMap_of_isClosedImmersion S.k
+    S.specialFiberToSpec hdimk (AlgebraicGeometry.Scheme.reductionι S.specialFiber)
   refine ⟨hsurj, fun hnr hinj => ?_⟩
   obtain ⟨φ, hφ⟩ := S.exists_iso_reduction_specialFiber
-  have hcomp : φ.hom ≫ S.specialFiber.reductionι ≫ S.specialFiberToSpec =
+  have hcomp : φ.hom ≫ (AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec =
       S.fibreSubschemeToSpec S.specialFiberIdeal.radical hR := by
     rw [← Category.assoc, hφ]
     rfl
@@ -551,16 +551,16 @@ theorem surjective_and_not_injective_of_isMinimal_associatedNumericalType
   have hne : S.specialFiberIdeal.radical ≠ S.specialFiberIdeal := fun heq =>
     hnr (S.isReduced_specialFiber_of_radical_eq heq)
   have hlt := S.genus_radical_lt_of_isMinimal_associatedNumericalType n e hmin hgcd hred' hne
-  have hgeq : genus (S.specialFiber.reductionι ≫ S.specialFiberToSpec) =
-      genus (S.fibreSubschemeToSpec S.specialFiberIdeal.radical hR) := by
+  have hgeq : AlgebraicGeometry.genus ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec) =
+      AlgebraicGeometry.genus (S.fibreSubschemeToSpec S.specialFiberIdeal.radical hR) := by
     rw [← hcomp]
-    exact (genus_comp_iso_eq S.k _ φ).symm
+    exact (AlgebraicGeometry.genus_comp_iso_eq S.k _ φ).symm
   -- a bijection would equate the two dimensions
-  have : (SheafOfModules.unit S.specialFiber.ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit S.specialFiber.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k S.specialFiberToSpec
   have heq := (LinearEquiv.ofBijective _ ⟨hinj, hsurj⟩).finrank_eq
-  rw [← genus_eq_finrank_cohomologyOverField_structureSheafModule,
-    ← genus_eq_finrank_cohomologyOverField_structureSheafModule] at heq
+  rw [← AlgebraicGeometry.genus_eq_finrank_cohomologyOverField_structureSheafModule,
+    ← AlgebraicGeometry.genus_eq_finrank_cohomologyOverField_structureSheafModule] at heq
   omega
 
 end RegularProperModelSituation

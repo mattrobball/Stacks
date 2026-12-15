@@ -184,7 +184,7 @@ private lemma epi_derived_homologyMap
 
 private lemma weakSerre_homology_single
     {A : Type*} [Category* A] [Abelian A] [HasDerivedCategory A]
-    (P : ObjectProperty A) [P.IsWeakSerreClass] (E : A) (hE : P E) (b : ℤ) :
+    (P : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] (E : A) (hE : P E) (b : ℤ) :
     ∀ n, P ((DerivedCategory.homologyFunctor A n).obj
       ((DerivedCategory.singleFunctor A b).obj E)) := by
   intro n
@@ -201,7 +201,7 @@ which is surjective on degree-`b` cohomology has cohomology in `[a, b - 1]`, and
 its cohomology keeps a weak Serre property shared by the source and the target. -/
 lemma mappingCone_isGE_isLE_and_prop
     {A : Type*} [Category* A] [Abelian A] [HasDerivedCategory A]
-    (P : ObjectProperty A) [P.IsWeakSerreClass]
+    (P : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
     (T : CochainComplex A ℤ) (a b : ℤ) (hab : a < b)
     [T.IsStrictlyGE a] [T.IsStrictlyLE b]
     (hT : ∀ n, P ((DerivedCategory.homologyFunctor A n).obj (DerivedCategory.Q.obj T)))

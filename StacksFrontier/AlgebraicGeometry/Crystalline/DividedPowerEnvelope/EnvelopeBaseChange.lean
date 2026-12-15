@@ -27,13 +27,14 @@ base-changed envelope is the envelope of the base-changed ideal
 (`Crystalline.dividedPowerEnvelope_baseChange`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
 
 section BaseChange
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u v w
@@ -327,3 +328,4 @@ end BaseChange
 end Crystalline
 
 end
+end Stacks

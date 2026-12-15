@@ -24,13 +24,15 @@ isomorphism `F.mapDerivedCategory ⋙ Hⁿ ≅ Hⁿ ⋙ F`, i.e. `Hⁿ(F(K)) ≅
   isomorphism if and only if `F.map (Hⁿ(φ))` is an isomorphism for every `n`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w₁ w₂ v₁ v₂ u₁ u₂ t
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {ι : Type t} {C₁ : Type u₁} [Category.{v₁} C₁] [Abelian C₁]
   {C₂ : Type u₂} [Category.{v₂} C₂] [Abelian C₂]
@@ -54,11 +56,11 @@ noncomputable def mapDerivedCategoryHomologyIsoAux (n : ℤ) :
     (F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q) ⋙
         DerivedCategory.homologyFunctor C₂ n ≅
       DerivedCategory.Q ⋙ DerivedCategory.homologyFunctor C₁ n ⋙ F :=
-  associator .. ≪≫
-    isoWhiskerLeft _ (DerivedCategory.homologyFunctorFactors C₂ n) ≪≫
-    F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n ≪≫
-    isoWhiskerRight (DerivedCategory.homologyFunctorFactors C₁ n).symm F ≪≫
-    associator ..
+  Functor.associator .. ≪≫
+    Functor.isoWhiskerLeft _ (DerivedCategory.homologyFunctorFactors C₂ n) ≪≫
+    (mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) n) ≪≫
+    Functor.isoWhiskerRight (DerivedCategory.homologyFunctorFactors C₁ n).symm F ≪≫
+    Functor.associator ..
 
 /-- For an exact additive functor `F : C₁ ⥤ C₂` between abelian categories, the induced functor
 `F.mapDerivedCategory : D(C₁) ⥤ D(C₂)` satisfies `Hⁿ(F(K)) ≅ F(Hⁿ(K))` naturally in
@@ -73,7 +75,7 @@ noncomputable def mapDerivedCategoryHomologyIso (n : ℤ) :
     (DerivedCategory.Q ⋙ DerivedCategory.homologyFunctor C₁ n ⋙ F)
     (F.mapDerivedCategory ⋙ DerivedCategory.homologyFunctor C₂ n)
     (DerivedCategory.homologyFunctor C₁ n ⋙ F)
-    (F.mapDerivedCategoryHomologyIsoAux n)
+    ((Functor.mapDerivedCategoryHomologyIsoAux F n))
 
 /-- For a morphism `φ` of `D(C₁)`, `Hⁿ(F.mapDerivedCategory.map φ)` is an isomorphism if and only
 if `F.map (Hⁿ(φ))` is. -/
@@ -81,7 +83,7 @@ lemma isIso_homologyFunctor_map_mapDerivedCategory_map_iff {K L : DerivedCategor
     (n : ℤ) :
     IsIso ((DerivedCategory.homologyFunctor C₂ n).map (F.mapDerivedCategory.map φ)) ↔
       IsIso (F.map ((DerivedCategory.homologyFunctor C₁ n).map φ)) :=
-  NatIso.isIso_map_iff (F.mapDerivedCategoryHomologyIso n) φ
+  NatIso.isIso_map_iff ((Functor.mapDerivedCategoryHomologyIso F n)) φ
 
 /-- An exact additive functor carries a morphism of `D(C₁)` to an isomorphism exactly when it
 carries each of that morphism's homology maps to an isomorphism. -/
@@ -89,10 +91,11 @@ lemma isIso_mapDerivedCategory_map_iff {K L : DerivedCategory C₁} (φ : K ⟶ 
     IsIso (F.mapDerivedCategory.map φ) ↔
       ∀ n : ℤ, IsIso (F.map ((DerivedCategory.homologyFunctor C₁ n).map φ)) :=
   (DerivedCategory.isIso_iff _ (F.mapDerivedCategory.map φ)).trans <|
-    forall_congr' fun n => F.isIso_homologyFunctor_map_mapDerivedCategory_map_iff φ n
+    forall_congr' fun n => (Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff F φ n)
 
 end Derived
 
 end CategoryTheory.Functor
 
 end
+end Stacks

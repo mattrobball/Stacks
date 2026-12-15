@@ -134,10 +134,11 @@ spelling of `AlgebraicGeometry.Space.Modules`, and then passed by hand, and
   sheaf.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.preservesZeroMorphisms_modulePullback
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -318,8 +319,9 @@ theorem epi_homEquiv_of_epi {D : Type*} [Category D] {F : C ⥤ D} {G : D ⥤ C}
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Monomorphy at the spelling of `AlgebraicGeometry.Space.Modules` -/
 
@@ -369,7 +371,7 @@ theorem idealSheafMap_comp_homEquiv_idealSheafMap_eq_zero :
           (subspaceInclusion_homOfLe_square B S hS Y Z hZY) ≫
         (modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Y)).homEquiv _ _
           (idealSheafMap B S hS W Z (subspaceInclusion B S hS X Y) p hsq) = 0 :=
-  comp_eq_zero_of_natIsoId (modulePullbackIdIso B S hS X)
+  CategoryTheory.Limits.comp_eq_zero_of_natIsoId (modulePullbackIdIso B S hS X)
     (definingIdealSheaf B S hS X Y).ι (structureProjection B S hS X Y)
     (kernel.ι (structureProjection B S hS X Y))
     (kernel.condition (structureProjection B S hS X Y))
@@ -399,7 +401,7 @@ theorem exact_idealSheafShortComplex :
       (idealSheafMap_comp_homEquiv_idealSheafMap_eq_zero B S hS Y Z hZY W p hsq) :
     ShortComplex (Modules.{u, u} B S hS X.obj X.property)).Exact :=
   exact_of_isLimit_kernelFork B S hS _
-    (isLimit_kernelFork_of_natIsoId (modulePullbackIdIso B S hS X)
+    (CategoryTheory.Limits.isLimit_kernelFork_of_natIsoId (modulePullbackIdIso B S hS X)
     (definingIdealSheaf B S hS X Y).ι (structureProjection B S hS X Y)
     (kernel.ι (structureProjection B S hS X Y))
     (kernel.condition (structureProjection B S hS X Y))
@@ -429,7 +431,7 @@ theorem epi_homEquiv_idealSheafMap
     (hepi : Epi (idealSheafMap B S hS W Z (subspaceInclusion B S hS X Y) p hsq)) :
     Epi ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Y)).homEquiv _ _
       (idealSheafMap B S hS W Z (subspaceInclusion B S hS X Y) p hsq)) :=
-  epi_homEquiv_of_epi (modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Y))
+  CategoryTheory.Limits.epi_homEquiv_of_epi (modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Y))
     (idealSheafMap B S hS W Z (subspaceInclusion B S hS X Y) p hsq)
     (epi_modulePullbackAdjunction_unit_of_essImage_of_annihilated B S hS
       (subspaceInclusion B S hS X Y) Y.property.2
@@ -461,7 +463,7 @@ theorem conormalSequence_comparison_square₁₂ :
           (subspaceInclusion_homOfLe_square B S hS Y Z hZY)) ≫
       (conormalPullbackCompIso B S hS W Z (subspaceInclusion B S hS X Y) p hsq).hom.app
         (definingIdealSheaf B S hS X Z).toSheafOfModules :=
-  comp_natTrans_app_eq_of_fac
+  CategoryTheory.Limits.comp_natTrans_app_eq_of_fac
     (conormalPullbackCompIso B S hS W Z (subspaceInclusion B S hS X Y) p hsq).hom
     (idealSheafMap B S hS Z Y (𝟙 X) (ObjectProperty.homMk (Subfunctor.homOfLe hZY))
       (subspaceInclusion_homOfLe_square B S hS Y Z hZY))
@@ -554,13 +556,13 @@ theorem exact_map_idealSheafSequence :
           (subspaceInclusion B S hS X Y)
           (preimageProjection B S hS (subspaceInclusion B S hS X Y) Z)
           (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Y) Z))
-        (comp_eq_zero_of_map_of_fac (modulePullback B S hS (subspaceInclusion B S hS X Y))
+        (CategoryTheory.Limits.comp_eq_zero_of_map_of_fac (modulePullback B S hS (subspaceInclusion B S hS X Y))
           (preservesZeroMorphisms_modulePullback B S hS (subspaceInclusion B S hS X Y)) _ _
           (idealSheafMap_comp_homEquiv_idealSheafMap_eq_zero B S hS Y Z hZY
             (preimageSubspace B S hS (subspaceInclusion B S hS X Y) Z)
             (preimageProjection B S hS (subspaceInclusion B S hS X Y) Z)
             (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Y) Z)) _ _
-          (map_homEquiv_comp_counit
+          (CategoryTheory.Limits.map_homEquiv_comp_counit
             (modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Y))
             (idealSheafMap B S hS (preimageSubspace B S hS (subspaceInclusion B S hS X Y) Z) Z
               (subspaceInclusion B S hS X Y)
@@ -593,7 +595,7 @@ theorem exact_map_idealSheafSequence :
       (asIso ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Y)).counit.app
         (definingIdealSheaf B S hS (⟨Y.val.toFunctor, Y.property.1⟩ : AlgebraicSpaces B S hS)
           (preimageSubspace B S hS (subspaceInclusion B S hS X Y) Z)).toSheafOfModules)) _
-      (map_homEquiv_comp_counit
+      (CategoryTheory.Limits.map_homEquiv_comp_counit
         (modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Y))
         (idealSheafMap B S hS (preimageSubspace B S hS (subspaceInclusion B S hS X Y) Z) Z
           (subspaceInclusion B S hS X Y)
@@ -621,20 +623,20 @@ theorem exact_mk_map_idealSheafSequence :
           (subspaceInclusion B S hS X Y)
           (preimageProjection B S hS (subspaceInclusion B S hS X Y) Z)
           (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Y) Z)))
-      (map_comp_eq_zero
+      (CategoryTheory.Limits.map_comp_eq_zero
         (modulePullback B S hS (subspaceInclusion B S hS
           (⟨Y.val.toFunctor, Y.property.1⟩ : AlgebraicSpaces B S hS)
           (preimageSubspace B S hS (subspaceInclusion B S hS X Y) Z)))
         (preservesZeroMorphisms_modulePullback B S hS (subspaceInclusion B S hS
           (⟨Y.val.toFunctor, Y.property.1⟩ : AlgebraicSpaces B S hS)
           (preimageSubspace B S hS (subspaceInclusion B S hS X Y) Z))) _ _
-        (comp_eq_zero_of_map_of_fac (modulePullback B S hS (subspaceInclusion B S hS X Y))
+        (CategoryTheory.Limits.comp_eq_zero_of_map_of_fac (modulePullback B S hS (subspaceInclusion B S hS X Y))
           (preservesZeroMorphisms_modulePullback B S hS (subspaceInclusion B S hS X Y)) _ _
           (idealSheafMap_comp_homEquiv_idealSheafMap_eq_zero B S hS Y Z hZY
             (preimageSubspace B S hS (subspaceInclusion B S hS X Y) Z)
             (preimageProjection B S hS (subspaceInclusion B S hS X Y) Z)
             (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Y) Z)) _ _
-          (map_homEquiv_comp_counit
+          (CategoryTheory.Limits.map_homEquiv_comp_counit
             (modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Y))
             (idealSheafMap B S hS (preimageSubspace B S hS (subspaceInclusion B S hS X Y) Z) Z
               (subspaceInclusion B S hS X Y)
@@ -693,7 +695,7 @@ theorem exact_conormalShortComplex :
         (preimageSubspace B S hS (subspaceInclusion B S hS X Y) Z)
         (preimageProjection B S hS (subspaceInclusion B S hS X Y) Z)
         (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Y) Z))).Exact :=
-  exact_mk_of_squares _ _ _
+  CategoryTheory.Limits.exact_mk_of_squares _ _ _
     (conormalSequence_comparison_square₁₂ B S hS Y Z hZY
       (preimageSubspace B S hS (subspaceInclusion B S hS X Y) Z)
       (preimageProjection B S hS (subspaceInclusion B S hS X Y) Z)
@@ -702,12 +704,12 @@ theorem exact_conormalShortComplex :
       (preimageSubspace B S hS (subspaceInclusion B S hS X Y) Z)
       (preimageProjection B S hS (subspaceInclusion B S hS X Y) Z)
       (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Y) Z))
-    (isIso_comp_of _ _
-      (isIso_map_of _ _
+    (CategoryTheory.Limits.isIso_comp_of _ _
+      (CategoryTheory.Limits.isIso_map_of _ _
         (isIso_conormalPullbackComparison B S hS Z Y (𝟙 X)
           (ObjectProperty.homMk (Subfunctor.homOfLe hZY))
           (subspaceInclusion_homOfLe_square B S hS Y Z hZY)))
-      (isIso_hom_app
+      (CategoryTheory.Limits.isIso_hom_app
         ((conormalPullbackCompIso B S hS
             (preimageSubspace B S hS (subspaceInclusion B S hS X Y) Z) Z
             (subspaceInclusion B S hS X Y)
@@ -715,14 +717,14 @@ theorem exact_conormalShortComplex :
             (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Y) Z)).app
           ((modulePullback B S hS (𝟙 X)).obj
             (definingIdealSheaf B S hS X Y).toSheafOfModules))))
-    (isIso_hom_app
+    (CategoryTheory.Limits.isIso_hom_app
       ((conormalPullbackCompIso B S hS
           (preimageSubspace B S hS (subspaceInclusion B S hS X Y) Z) Z
           (subspaceInclusion B S hS X Y)
           (preimageProjection B S hS (subspaceInclusion B S hS X Y) Z)
           (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Y) Z)).app
         (definingIdealSheaf B S hS X Z).toSheafOfModules))
-    (isIso_hom_app (Iso.refl _))
+    (CategoryTheory.Limits.isIso_hom_app (Iso.refl _))
     (exact_mk_map_idealSheafSequence B S hS Y Z hZY)
 
 end Preimage
@@ -730,3 +732,4 @@ end Preimage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

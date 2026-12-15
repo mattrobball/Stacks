@@ -71,6 +71,7 @@ unit and the inverse of the group scheme are recorded by the group structure its
 * [Stacks Project, Tag 0GY4](https://stacks.math.columbia.edu/tag/0GY4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Polynomial TensorProduct CategoryTheory CategoryTheory.Limits
@@ -79,6 +80,7 @@ open Polynomial TensorProduct CategoryTheory CategoryTheory.Limits
 universe u v
 
 namespace AlgebraicGeometry.MultiplicativeDeformation
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A]
 
@@ -354,14 +356,15 @@ noncomputable abbrev kernelCoordinateRing (ℓ : ℕ) [NeZero ℓ] (ζ : A)
 
 /-- The section of the constant group scheme over `Spec A` indexed by `j`. -/
 noncomputable abbrev constantComponentOver (ℓ : ℕ) (j : Multiplicative (ZMod ℓ)) :
-    (𝟙_ (Over (Spec (.of A)))) ⟶
-      (constantGroupScheme (Multiplicative (ZMod ℓ)) (Spec (.of A))).X :=
-  ((Over.mapPullbackAdj (terminal.from (Spec (.of A)))).homEquiv _
+    (𝟙_ (Over (AlgebraicGeometry.Spec (.of A)))) ⟶
+      (constantGroupScheme (Multiplicative (ZMod ℓ)) (AlgebraicGeometry.Spec (.of A))).X :=
+  ((Over.mapPullbackAdj (terminal.from (AlgebraicGeometry.Spec (.of A)))).homEquiv _
     (constantSchemeOverIntegersObj.{u, 0} (Multiplicative (ZMod ℓ))))
-    (toUnit ((Over.map (terminal.from (Spec (.of A)))).obj
-        (𝟙_ (Over (Spec (.of A))))) ≫
+    (toUnit ((Over.map (terminal.from (AlgebraicGeometry.Spec (.of A)))).obj
+        (𝟙_ (Over (AlgebraicGeometry.Spec (.of A))))) ≫
       constantComponent.{u, 0} (Multiplicative (ZMod ℓ)) j)
 
 end AlgebraicGeometry.MultiplicativeDeformation
 
 end
+end Stacks

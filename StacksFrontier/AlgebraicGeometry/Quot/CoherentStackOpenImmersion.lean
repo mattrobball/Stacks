@@ -47,17 +47,19 @@ morphism of stacks itself is not constructed here.
 * [Stacks Project, Tag 0CZD](https://stacks.math.columbia.edu/tag/0CZD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentSituation
 
@@ -109,7 +111,7 @@ theorem isOpenImmersion_baseChangeOfMap (hπ : π ≫ D.f = bX)
     (hopen : IsOpenImmersion B S hS π.hom) (T : SchemesOver D.Y) :
     IsOpenImmersion B S hS (baseChangeOfMap D hπ T).hom := by
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -212,3 +214,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -49,9 +49,10 @@ and it is the form in which the hypothesis of rig-étaleness (Stacks 0GAY) is us
 * [Stacks Project, Tag 0AK2](https://stacks.math.columbia.edu/tag/0AK2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace TwoTermComplex
 
@@ -191,3 +192,4 @@ public theorem smul_id_eq_zero_of_comparison (f : R) {K : DerivedCategory (Modul
 end TwoTermComplex
 
 end
+end Stacks

@@ -292,7 +292,7 @@ theorem isRightDerivedFunctor_openSubschemeUnitOfNatTransUnit
       (((openSubschemeRestrictionOf X U).mapHomotopyCategory (ComplexShape.up ℤ)).obj
         ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
           (ComplexShape.up ℤ)).obj I))) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       ((preimageSections (f.resLE V U e).toLRSHom.toShHom ⊤).mapHomotopyCategory
         (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (exists_quasiIso_isKInjective (U : Scheme).toRingedSpace)).2
@@ -417,7 +417,7 @@ theorem isRightDerivedFunctor_openSubschemeUnitOfIsoUnit
       (((openSubschemeRestriction f V).mapHomotopyCategory (ComplexShape.up ℤ)).obj
         ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
           (ComplexShape.up ℤ)).obj I))) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       ((preimageSections (f ∣_ V).toLRSHom.toShHom ⊤).mapHomotopyCategory
         (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (exists_quasiIso_isKInjective (f ⁻¹ᵁ V : Scheme).toRingedSpace)).2

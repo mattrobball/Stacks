@@ -50,12 +50,14 @@ minimal primes.
 * [Stacks Project, Tag 047M](https://stacks.math.columbia.edu/tag/047M)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -155,7 +157,7 @@ theorem existsUnique_minimalPrime_of_ringEquiv
 /-- A unique irreducible component through a point of a scheme gives a unique minimal prime in
 the local ring at that point. -/
 theorem existsUnique_minimalPrime_stalk_of_irreducibleComponent
-    {X : Scheme.{u}} (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (x : X)
     (h : ∃! Z : irreducibleComponents X, x ∈ (Z : Set X)) :
     ∃! p : Ideal (X.presheaf.stalk x), p ∈ minimalPrimes _ := by
   classical
@@ -164,7 +166,7 @@ theorem existsUnique_minimalPrime_stalk_of_irreducibleComponent
   let p := hU.primeIdealOf ⟨x, hxU⟩
   have hcomp : ∃! Z : irreducibleComponents (PrimeSpectrum Γ(X, U)),
       p ∈ (Z : Set (PrimeSpectrum Γ(X, U))) := by
-    have : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+    have : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
     apply existsUnique_irreducibleComponent_of_openEmbedding hU.fromSpec.isOpenEmbedding p
     simpa [p, hU.fromSpec_primeIdealOf] using h
   have hLoc := existsUnique_minimalPrime_localization_of_irreducibleComponent p hcomp
@@ -181,25 +183,25 @@ theorem existsUnique_minimalPrime_stalk_of_irreducibleComponent
 unique minimal prime ideal. -/
 @[stacks 047M "local_unique_minimal_prime"]
 theorem existsUnique_minimalPrime_stalk (k : Type u) [Field k]
-    (G : Grp (Over (Spec (CommRingCat.of k)))) (g : G.X.left) :
+    (G : Grp (Over (AlgebraicGeometry.Spec (CommRingCat.of k)))) (g : G.X.left) :
     ∃! p : Ideal (G.X.left.presheaf.stalk g),
       p ∈ minimalPrimes (G.X.left.presheaf.stalk g) := by
   classical
   let f := G.X.hom
   let K := G.X.left.residueField g
-  let b : Spec K ⟶ Spec (.of k) := G.X.left.fromSpecResidueField g ≫ f
-  let Y : Scheme := Limits.pullback f b
-  let t : Spec K ⟶ Y :=
+  let b : AlgebraicGeometry.Spec K ⟶ AlgebraicGeometry.Spec (.of k) := G.X.left.fromSpecResidueField g ≫ f
+  let Y : AlgebraicGeometry.Scheme := Limits.pullback f b
+  let t : AlgebraicGeometry.Spec K ⟶ Y :=
     Limits.pullback.lift (G.X.left.fromSpecResidueField g) (𝟙 _) (by simp [b])
   let y : Y := t (IsLocalRing.closedPoint K)
   have hy : (Limits.pullback.fst f b) y = g := by
     change (t ≫ Limits.pullback.fst f b) (IsLocalRing.closedPoint K) = g
     rw [Limits.pullback.lift_fst]
-    exact Scheme.fromSpecResidueField_apply g _
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply g _
   let : GrpObj (Over.mk f) := G.grp
-  let H : Over (Spec (.of K)) := Over.mk (Limits.pullback.snd f b)
+  let H : Over (AlgebraicGeometry.Spec (.of K)) := Over.mk (Limits.pullback.snd f b)
   let : GrpObj H := Over.grpObjMkPullbackSnd
-  let x' : MonoidalCategoryStruct.tensorUnit (Over (Spec (.of K))) ⟶ H :=
+  let x' : MonoidalCategoryStruct.tensorUnit (Over (AlgebraicGeometry.Spec (.of K))) ⟶ H :=
     Over.homMk t (by dsimp [t, H]; rw [Limits.pullback.lift_snd]; rfl)
   let α := (GrpObj.mulRight x').symm ≪≫ (GrpObj.mulRight (η[H]))
   have hα : x' ≫ α.hom = η[H] := by
@@ -207,26 +209,26 @@ theorem existsUnique_minimalPrime_stalk (k : Type u) [Field k]
     rw [← Category.assoc, ← Iso.eq_comp_inv]
     simp [comp_lift_assoc]
   have hα' : α.hom.left y = (η[H]).left (IsLocalRing.closedPoint K) := by
-    let s : Spec K := IsLocalRing.closedPoint K
+    let s : AlgebraicGeometry.Spec K := IsLocalRing.closedPoint K
     have h := congrArg
-      (fun z : MonoidalCategoryStruct.tensorUnit (Over (Spec (.of K))) ⟶ H =>
+      (fun z : MonoidalCategoryStruct.tensorUnit (Over (AlgebraicGeometry.Spec (.of K))) ⟶ H =>
         z.left s) hα
     change (t ≫ α.hom.left) s = _ at h
-    rw [Scheme.Hom.comp_apply] at h
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply] at h
     simpa [y, s] using h
   let : GrpObj (Over.mk H.hom) := by dsimp [H]; infer_instance
   have hcomp : ∃! Z : irreducibleComponents Y, y ∈ (Z : Set Y) := by
     have : IsIso α.hom.left := by
       change IsIso ((Over.forget _).map α.hom)
       infer_instance
-    have : IsOpenImmersion α.hom.left := inferInstance
+    have : AlgebraicGeometry.IsOpenImmersion α.hom.left := inferInstance
     apply existsUnique_irreducibleComponent_of_openEmbedding α.hom.left.isOpenEmbedding y
     simpa [hα'] using
       existsUnique_irreducibleComponent_containing_identity
-        (H.hom : H.left ⟶ Spec (.of K))
+        (H.hom : H.left ⟶ AlgebraicGeometry.Spec (.of K))
   have hX := existsUnique_minimalPrime_of_flat_localHom
     ((Limits.pullback.fst f b).stalkMap y).hom
-    (by have : Flat (Limits.pullback.fst f b) := inferInstance; exact Flat.stalkMap _ _)
+    (by have : AlgebraicGeometry.Flat (Limits.pullback.fst f b) := inferInstance; exact AlgebraicGeometry.Flat.stalkMap _ _)
     (existsUnique_minimalPrime_stalk_of_irreducibleComponent y hcomp)
   rw [hy] at hX
   exact hX
@@ -234,3 +236,4 @@ theorem existsUnique_minimalPrime_stalk (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

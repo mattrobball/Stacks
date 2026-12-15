@@ -79,27 +79,27 @@ ambient local ring by a minimal prime which is not the maximal ideal — two min
 no minimal prime maximal — so it is a local domain which is not a field. -/
 theorem ringKrullDim_stalk_subscheme_eq_one {I : X.IdealSheafData} (z : I.subscheme) {x : X}
     (hzx : I.subschemeι.base z = x)
-    (hmin : IdealSheafData.stalk I x ∈ minimalPrimes (X.presheaf.stalk x))
+    (hmin : AlgebraicGeometry.IdealSheafData.stalk I x ∈ minimalPrimes (X.presheaf.stalk x))
     (htwo : Set.encard (minimalPrimes (X.presheaf.stalk x)) = 2)
     (hdim : topologicalKrullDim I.subscheme = 1) :
     ringKrullDim (I.subscheme.presheaf.stalk z) = 1 := by
   subst hzx
   have hne := ne_maximalIdeal_of_mem_minimalPrimes_of_one_lt_encard hmin (by rw [htwo]; decide)
-  have : (IdealSheafData.stalk I (I.subschemeι.base z)).IsPrime := hmin.1.1
+  have : (AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι.base z)).IsPrime := hmin.1.1
   have : IsDomain (X.presheaf.stalk (I.subschemeι.base z) ⧸
-      IdealSheafData.stalk I (I.subschemeι.base z)) := Ideal.Quotient.isDomain _
+      AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι.base z)) := Ideal.Quotient.isDomain _
   have hone : 1 ≤ ringKrullDim (X.presheaf.stalk (I.subschemeι.base z) ⧸
-      IdealSheafData.stalk I (I.subschemeι.base z)) := by
+      AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι.base z)) := by
     have hnk : ¬ Ring.KrullDimLE 0 (X.presheaf.stalk (I.subschemeι.base z) ⧸
-        IdealSheafData.stalk I (I.subschemeι.base z)) := fun _ =>
+        AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι.base z)) := fun _ =>
       hne (IsLocalRing.eq_maximalIdeal ((Ideal.Quotient.maximal_ideal_iff_isField_quotient
         _).mpr Ring.KrullDimLE.isField_of_isDomain))
     rw [Ring.krullDimLE_iff] at hnk
     exact (WithBot.one_le_iff_pos _).2 (lt_of_not_ge hnk)
-  rw [ringKrullDim_eq_of_ringEquiv (IdealSheafData.subschemeStalkQuotEquiv I z)] at hone
+  rw [ringKrullDim_eq_of_ringEquiv (AlgebraicGeometry.IdealSheafData.subschemeStalkQuotEquiv I z)] at hone
   refine le_antisymm ?_ hone
   rw [← hdim]
-  exact ringKrullDim_stalk_le_topologicalKrullDim z
+  exact AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim z
 
 /-- **The local ring of a branch through a node is a regular local ring.** Precisely: let `I` cut
 out a one-dimensional closed subscheme of `X` through a point `x` at which the local ring of `X`
@@ -119,21 +119,21 @@ theorem isRegularLocalRing_stalk_subscheme_of_mem_minimalPrimes
     (hred : _root_.IsReduced (X.presheaf.stalk x))
     (hδ : Ring.deltaInvariant (X.presheaf.stalk x) = 1)
     (htwo : Set.encard (minimalPrimes (X.presheaf.stalk x)) = 2)
-    (hmin : IdealSheafData.stalk I x ∈ minimalPrimes (X.presheaf.stalk x))
+    (hmin : AlgebraicGeometry.IdealSheafData.stalk I x ∈ minimalPrimes (X.presheaf.stalk x))
     (hdim : topologicalKrullDim I.subscheme = 1) :
     IsRegularLocalRing (I.subscheme.presheaf.stalk z) := by
   subst hzx
   have : IsNagataRing (X.presheaf.stalk (I.subschemeι.base z)) :=
-    isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ Spec (.of k)) _
-  have : (IdealSheafData.stalk I (I.subschemeι.base z)).IsPrime := hmin.1.1
+    AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ Spec (.of k)) _
+  have : (AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι.base z)).IsPrime := hmin.1.1
   have : IsDomain (X.presheaf.stalk (I.subschemeι.base z) ⧸
-      IdealSheafData.stalk I (I.subschemeι.base z)) := Ideal.Quotient.isDomain _
+      AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι.base z)) := Ideal.Quotient.isDomain _
   have : IsLocalRing (X.presheaf.stalk (I.subschemeι.base z) ⧸
-      IdealSheafData.stalk I (I.subschemeι.base z)) :=
+      AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι.base z)) :=
     IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
   have hdimq : ringKrullDim (X.presheaf.stalk (I.subschemeι.base z) ⧸
-      IdealSheafData.stalk I (I.subschemeι.base z)) = 1 := by
-    rw [ringKrullDim_eq_of_ringEquiv (IdealSheafData.subschemeStalkQuotEquiv I z)]
+      AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι.base z)) = 1 := by
+    rw [ringKrullDim_eq_of_ringEquiv (AlgebraicGeometry.IdealSheafData.subschemeStalkQuotEquiv I z)]
     exact ringKrullDim_stalk_subscheme_eq_one z rfl hmin htwo hdim
   obtain ⟨a, b, hab, hset⟩ := Set.encard_eq_two.mp htwo
   have ha : a ∈ minimalPrimes (X.presheaf.stalk (I.subschemeι.base z)) := by
@@ -148,9 +148,9 @@ theorem isRegularLocalRing_stalk_subscheme_of_mem_minimalPrimes
     Ring.isDiscreteValuationRing_quotient_minimalPrimes_of_deltaInvariant_eq_one
       (X.presheaf.stalk (I.subschemeι.base z)) inferInstance hfin hab' hδ ⟨_, hmin⟩ hdimq
   have : IsRegularLocalRing (X.presheaf.stalk (I.subschemeι.base z) ⧸
-      IdealSheafData.stalk I (I.subschemeι.base z)) :=
+      AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι.base z)) :=
     ((isDiscreteValuationRing_tfae_of_ringKrullDim_eq_one _ hdimq).out 3 1).mp hdvr
-  exact IsRegularLocalRing.of_ringEquiv (IdealSheafData.subschemeStalkQuotEquiv I z)
+  exact IsRegularLocalRing.of_ringEquiv (AlgebraicGeometry.IdealSheafData.subschemeStalkQuotEquiv I z)
 
 /-- **The residue field of a closed subscheme at a point is the residue field of the ambient
 scheme there**, as an extension of the ground field; so separability over the ground field
@@ -195,7 +195,7 @@ theorem smoothAt_subscheme_of_mem_minimalPrimes
     (hred : _root_.IsReduced (X.presheaf.stalk x))
     (hδ : Ring.deltaInvariant (X.presheaf.stalk x) = 1)
     (htwo : Set.encard (minimalPrimes (X.presheaf.stalk x)) = 2)
-    (hmin : IdealSheafData.stalk I x ∈ minimalPrimes (X.presheaf.stalk x))
+    (hmin : AlgebraicGeometry.IdealSheafData.stalk I x ∈ minimalPrimes (X.presheaf.stalk x))
     (hdim : topologicalKrullDim I.subscheme = 1)
     (hsep : letI : Algebra k (X.residueField x) :=
         ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
@@ -203,7 +203,7 @@ theorem smoothAt_subscheme_of_mem_minimalPrimes
       Algebra.IsTranscendentalSeparable k (X.residueField x)) :
     InfinitesimalLifting.SmoothAt (I.subschemeι ≫ (X ↘ Spec (.of k))) z := by
   subst hzx
-  rw [smoothAt_iff_isRegularLocalRing_stalk (I.subschemeι ≫ (X ↘ Spec (.of k))) z
+  rw [AlgebraicGeometry.smoothAt_iff_isRegularLocalRing_stalk (I.subschemeι ≫ (X ↘ Spec (.of k))) z
     (isTranscendentalSeparable_residueField_subscheme k X z hsep)]
   exact isRegularLocalRing_stalk_subscheme_of_mem_minimalPrimes k X z rfl hred hδ htwo hmin hdim
 
@@ -221,8 +221,8 @@ primes: the point is a node. -/
 theorem isReduced_deltaInvariant_encard_minimalPrimes_stalk_intersection_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) {x : X}
-    (hx : x ∈ ((intersectionWithComplementaryCurveIdeal C).support : Set X)) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) {x : X}
+    (hx : x ∈ ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).support : Set X)) :
     _root_.IsReduced (X.presheaf.stalk x) ∧
       Ring.deltaInvariant (X.presheaf.stalk x) = 1 ∧
         Set.encard (minimalPrimes (X.presheaf.stalk x)) = 2 := by
@@ -244,18 +244,18 @@ branches, so its local ring is a discrete valuation ring, and the residue field 
 theorem smoothAt_bridge_intersection
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C)
-    (w : intersectionWithComplementaryCurve C) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C)
+    (w : AlgebraicGeometry.intersectionWithComplementaryCurve C) :
     InfinitesimalLifting.SmoothAt (C.subschemeι ≫ (X ↘ Spec (.of k)))
       ((Scheme.IdealSheafData.inclusion
-        (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).base w) := by
+        (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).base w) := by
   set z := (Scheme.IdealSheafData.inclusion
-    (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).base w
+    (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).base w
   have hbase : C.subschemeι.base z =
-      (intersectionWithComplementaryCurveIdeal C).subschemeι.base w :=
+      (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.base w :=
     Stacks.Chow.inclusion_subschemeι_base
-      (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C) w
-  have hx := subschemeι_base_mem_support (I := intersectionWithComplementaryCurveIdeal C) w
+      (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) w
+  have hx := subschemeι_base_mem_support (I := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) w
   obtain ⟨hred, hδ, htwo⟩ :=
     isReduced_deltaInvariant_encard_minimalPrimes_stalk_intersection_bridge hdim hnodal hC hx
   obtain ⟨hxC, -⟩ := mem_support_and_mem_support_complementaryCurveIdeal_of_mem_intersection hx
@@ -263,7 +263,7 @@ theorem smoothAt_bridge_intersection
     (isReduced_and_equidimensional_and_dim_bridge hdim hC).2.2
   have hminC := stalk_mem_minimalPrimes_of_isRationalBridge hC hxC
   have hsepC := isTranscendentalSeparable_residueField_of_isNode k X hdim
-    ((intersectionWithComplementaryCurveIdeal C).subschemeι.base w)
+    ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.base w)
     (isNode_of_mem_support_intersection_bridge hdim hnodal hC hx)
   exact smoothAt_subscheme_of_mem_minimalPrimes k X z hbase hred hδ htwo hminC hdimC hsepC
 
@@ -278,22 +278,22 @@ theorem smoothAt_bridge_and_complementaryCurve_of_mem_intersection
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalBridge k X C)
-    (w : intersectionWithComplementaryCurve C) :
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalBridge k X C)
+    (w : AlgebraicGeometry.intersectionWithComplementaryCurve C) :
     InfinitesimalLifting.SmoothAt (C.subschemeι ≫ (X ↘ Spec (.of k)))
         ((Scheme.IdealSheafData.inclusion
-          (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).base w) ∧
-      InfinitesimalLifting.SmoothAt (complementaryCurveι C ≫ (X ↘ Spec (.of k)))
+          (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).base w) ∧
+      InfinitesimalLifting.SmoothAt (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k)))
         ((Scheme.IdealSheafData.inclusion
-          (le_sup_right : complementaryCurveIdeal C ≤
-            intersectionWithComplementaryCurveIdeal C)).base w) :=
+          (le_sup_right : AlgebraicGeometry.complementaryCurveIdeal C ≤
+            AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).base w) :=
   ⟨smoothAt_bridge_intersection hdim hnodal hC w,
     smoothAt_complementaryCurve_intersection_bridge hdim hnodal hC _ (by
       obtain ⟨hxC, -⟩ := mem_support_and_mem_support_complementaryCurveIdeal_of_mem_intersection
-        (subschemeι_base_mem_support (I := intersectionWithComplementaryCurveIdeal C) w)
+        (subschemeι_base_mem_support (I := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) w)
       rw [Stacks.Chow.inclusion_subschemeι_base
-        (le_sup_right : complementaryCurveIdeal C ≤
-          intersectionWithComplementaryCurveIdeal C) w]
+        (le_sup_right : AlgebraicGeometry.complementaryCurveIdeal C ≤
+          AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) w]
       exact hxC)⟩
 
 end Stacks.Curves

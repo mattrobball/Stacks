@@ -70,8 +70,8 @@ private theorem algebraMap_lciMk_X_eq {R S T : Type u} [CommRing R] [CommRing S]
     (he : ∀ q : MvPolynomial (Fin n) S, e (algebraMap _ T (lciMk h f q)) =
       lciMk H g (MvPolynomial.map (algebraMap S R) q)) (i : Fin n) :
     letI := e.symm.toRingHom.toAlgebra
-    algebraMap _ T (lciMk h f (X i)) =
-      algebraMap (localizedCompleteIntersection R n H g) T (lciMk H g (X i)) := by
+    algebraMap _ T (lciMk h f (_root_.MvPolynomial.X i)) =
+      algebraMap (localizedCompleteIntersection R n H g) T (lciMk H g (_root_.MvPolynomial.X i)) := by
   let := e.symm.toRingHom.toAlgebra
   change _ = e.symm _
   rw [AlgEquiv.eq_symm_apply, he, MvPolynomial.map_X]
@@ -196,7 +196,7 @@ theorem tateOf_eq_tateOf {n₁ d₁ : ℕ} [NeZero d₁]
   have c1 := presRel_side k₁ (algebraMap _ A) p₁ H₁ f₁ hH₁ hf₁' e₁ dL (decompψ e₁g e₂g)
   have c2 : PresRel (B := B) (1 : MvPolynomial (Fin _) A) (decompRelLeft e₁g e₂g) 1
       (M.mulVec (decompRelRight e₁g e₂g)) :=
-    presRel_of_eqRelations (fun i ↦ congrFun hM i) fun i ↦ (xL' (X i)).symm
+    presRel_of_eqRelations (fun i ↦ congrFun hM i) fun i ↦ (xL' (_root_.MvPolynomial.X i)).symm
   have c3 : PresRel (B := B) (1 : MvPolynomial (Fin _) A) (M.mulVec (decompRelRight e₁g e₂g))
       (M.det * M.det) (M.mulVec (decompRelRight e₁g e₂g)) :=
     presRel_of_eqRelations (fun _ ↦ rfl) fun i ↦ by
@@ -206,7 +206,7 @@ theorem tateOf_eq_tateOf {n₁ d₁ : ℕ} [NeZero d₁]
     hdetR).symm
   have c5 : PresRel (B := B) M.det (decompRelRight e₁g e₂g) (1 : MvPolynomial (Fin _) A)
       (decompRelRight e₁g e₂g) :=
-    presRel_of_eqRelations (fun _ ↦ rfl) fun i ↦ xRd (X i)
+    presRel_of_eqRelations (fun _ ↦ rfl) fun i ↦ xRd (_root_.MvPolynomial.X i)
   have c6 := (presRel_side k₂ (algebraMap _ A) p₂ H₂ f₂ hH₂ hf₂' e₂ dR (decompφ e₁g e₂g)).symm
   have hrel := ((((c1.trans 1 c2).trans 1 c3).trans 1 c4).trans 1 c5).trans 1 c6
   have : IsLocalization.Away (1 : B) B :=

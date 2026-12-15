@@ -27,28 +27,31 @@ Stacks 0FH1, 0FH2 and 0FH3, found by instance search from `CategoryTheory.Graded
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.GradedObject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GradedObject
 
 universe w v u
 
-variable {β : Type w} {C : Type u} [Category.{v} C] [Preadditive C]
-  (R : Type*) [Semiring R] [Linear R C]
+variable {β : Type w} {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C]
+  (R : Type*) [Semiring R] [CategoryTheory.Linear R C]
 
 /-- The degreewise `R`-linear structure on the category of graded objects of an `R`-linear
 category. -/
-instance linear : Linear R (GradedObject β C) where
+instance linear : CategoryTheory.Linear R (CategoryTheory.GradedObject β C) where
   homModule X Y := inferInstanceAs (Module R (∀ b, X b ⟶ Y b))
-  smul_comp _ _ _ _ _ _ := funext fun _ => Linear.smul_comp ..
-  comp_smul _ _ _ _ _ _ := funext fun _ => Linear.comp_smul ..
+  smul_comp _ _ _ _ _ _ := funext fun _ => CategoryTheory.Linear.smul_comp ..
+  comp_smul _ _ _ _ _ _ := funext fun _ => CategoryTheory.Linear.comp_smul ..
 
-variable {R} {X Y : GradedObject β C}
+variable {R} {X Y : CategoryTheory.GradedObject β C}
 
 /-- Scalars act on a morphism of graded objects degreewise. -/
 @[simp]
 lemma smul_apply (r : R) (f : X ⟶ Y) (b : β) : (r • f) b = r • f b := rfl
 
 -- Graded vector spaces over a field of characteristic zero form a `ℚ`-linear category.
-example (F : Type*) [Field F] [CharZero F] : Linear ℚ (GradedObject β (ModuleCat F)) :=
+example (F : Type*) [Field F] [CharZero F] : CategoryTheory.Linear ℚ (CategoryTheory.GradedObject β (ModuleCat F)) :=
   inferInstance
 
 end CategoryTheory.GradedObject
+end Stacks

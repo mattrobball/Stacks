@@ -48,15 +48,17 @@ This file proves the first step of the proof of Stacks 0DUS: the 2-fibre product
 * [Stacks Project, Tag 04YS](https://stacks.math.columbia.edu/tag/04YS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace AlgebraicStacks
 
@@ -96,30 +98,30 @@ transfer uses. -/
 theorem prop_pullbackFst_representingMap_of_prop_relocalize_of_respectsIso
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.RespectsIso]
     (U : BigFppfOver B S hS)
-    {𝒜 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (h : 𝒜 ⟶ 𝒵)
+    {𝒜 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (h : 𝒜 ⟶ 𝒵)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒵.val.obj) (hy : y ⋙ 𝒵.val.p = Over.map U.hom)
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒵.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒵.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (T : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (eT : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒜.val.p 𝒵.val.p y
-        (CatFiberedInGroupoids.homFunctor h))
-      (presheafOfCategories (T ⋙ typeToCat)).p)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒜.val.p 𝒵.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor h))
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
     (hT : IsAlgebraicSpace B U.left.obj U.left.property T)
     (a : yoneda.obj U ⟶ G)
     (ha : representingMap B S hS (schemeSlice B S hS U) 𝒵 (yoneda.obj U) G
       (schemeSliceEquivalenceOver B S hS U) eG (schemeSliceMap B S hS U y hy) = a)
-    (hprop : P (ObjectProperty.homMk (OverShriek.relocalizeToYoneda U.hom T) :
-      (⟨(OverShriek.relocalizePresheafFunctor U.hom).obj T,
+    (hprop : P (ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeToYoneda U.hom T) :
+      (⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T,
           isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom T hT⟩ :
         AlgebraicSpaces B S hS) ⟶
       (schemeSpace U : AlgebraicSpaces B S hS))) :
     P (ObjectProperty.homMk (pullback.fst a (representingMap B S hS 𝒜 𝒵 F G eF eG h)) :
-        (⟨pullback a (representingMap B S hS 𝒜 𝒵 F G eF eG h),
+        (⟨Limits.pullback a (representingMap B S hS 𝒜 𝒵 F G eF eG h),
           isAlgebraicSpace_pullback B S hS a (representingMap B S hS 𝒜 𝒵 F G eF eG h)
             (isAlgebraicSpace_yoneda B S hS U) hF hG⟩ :
           AlgebraicSpaces B S hS) ⟶
@@ -127,15 +129,15 @@ theorem prop_pullbackFst_representingMap_of_prop_relocalize_of_respectsIso
   subst ha
   let : (twoFibreProductStructureFunctor B S hS (schemeSlice B S hS U) 𝒜 𝒵
       (schemeSliceMap B S hS U y hy) h).IsFibered :=
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeSliceMap B S hS U y hy) h).pt.property.isFibered
   -- the equivalence of `AlgebraicGeometry.Stack.relocalizeFibreEquivalence`, read with the
   -- 2-fibre product written as the apex of the canonical square
   let eT' : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductStructureFunctor B S hS (schemeSlice B S hS U) 𝒜 𝒵
         (schemeSliceMap B S hS U y hy) h)
-      (presheafOfCategories
-        ((OverShriek.relocalizePresheafFunctor U.hom).obj T ⋙ typeToCat)).p :=
+      (CategoryTheory.presheafOfCategories
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T ⋙ typeToCat)).p :=
     relocalizeFibreEquivalence B S hS U h y T eT
   -- the section of `Λ_U T` named by a class in the fibre of the 2-fibre product has, as its
   -- factorization through `U`, the first of the pair of sections that class corresponds to
@@ -143,8 +145,8 @@ theorem prop_pullbackFst_representingMap_of_prop_relocalize_of_respectsIso
       (c : _root_.Quotient (isIsomorphicSetoid
         ((twoFibreProductStructureFunctor B S hS (schemeSlice B S hS U) 𝒜 𝒵
           (schemeSliceMap B S hS U y hy) h).Fiber V.unop))),
-      (OverShriek.relocalizeToYoneda U.hom T).app V
-          (PresheafOfCategories.isoClassSection eT' V.unop c) =
+      (CategoryTheory.OverShriek.relocalizeToYoneda U.hom T).app V
+          (CategoryTheory.PresheafOfCategories.isoClassSection eT' V.unop c) =
         (twoFibreProductIsoClassSectionEquiv B S hS (schemeSlice B S hS U) 𝒜 𝒵
           (yoneda.obj U) F G (schemeSliceEquivalenceOver B S hS U) eF eG
           (schemeSliceMap B S hS U y hy) h V.unop c).val.1 := by
@@ -152,23 +154,23 @@ theorem prop_pullbackFst_representingMap_of_prop_relocalize_of_respectsIso
     rw [twoFibreProductIsoClassSectionEquiv_val_fst,
       ← representingMap_relocalizeFibre B S hS U h y T eT hy]
     exact morphismSpaceEquiv_app_isoClassSection B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS U y hy) h).pt (schemeSlice B S hS U)
-      ((OverShriek.relocalizePresheafFunctor U.hom).obj T) (yoneda.obj U)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T) (yoneda.obj U)
       (relocalizeFibreEquivalence B S hS U h y T eT)
       (schemeSliceEquivalenceOver B S hS U) _ V.unop c
   -- hence the comparison of the fibre product of presheaves with `Λ_U T` is over `h_U`
   have hA : (fibreProductIsoRepresenting B S hS (schemeSlice B S hS U) 𝒜 𝒵
           (yoneda.obj U) F G (schemeSliceEquivalenceOver B S hS U) eF eG
           (schemeSliceMap B S hS U y hy) h
-          ((OverShriek.relocalizePresheafFunctor U.hom).obj T) eT').hom ≫
-        OverShriek.relocalizeToYoneda U.hom T =
-      Presheaf.fibreProductFst
+          ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T) eT').hom ≫
+        CategoryTheory.OverShriek.relocalizeToYoneda U.hom T =
+      CategoryTheory.Presheaf.fibreProductFst
         (representingMap B S hS (schemeSlice B S hS U) 𝒵 (yoneda.obj U) G
           (schemeSliceEquivalenceOver B S hS U) eG (schemeSliceMap B S hS U y hy))
         (representingMap B S hS 𝒜 𝒵 F G eF eG h) := by
     ext V s
-    refine (congrArg ((OverShriek.relocalizeToYoneda U.hom T).app V)
+    refine (congrArg ((CategoryTheory.OverShriek.relocalizeToYoneda U.hom T).app V)
       (fibreProductIsoRepresenting_hom_app B S hS (schemeSlice B S hS U) 𝒜 𝒵
         (yoneda.obj U) F G (schemeSliceEquivalenceOver B S hS U) eF eG
         (schemeSliceMap B S hS U y hy) h _ eT' V s)).trans ?_
@@ -181,37 +183,37 @@ theorem prop_pullbackFst_representingMap_of_prop_relocalize_of_respectsIso
           (representingMap B S hS (schemeSlice B S hS U) 𝒵 (yoneda.obj U) G
             (schemeSliceEquivalenceOver B S hS U) eG (schemeSliceMap B S hS U y hy))
           (representingMap B S hS 𝒜 𝒵 F G eF eG h)) :
-        (⟨pullback
+        (⟨Limits.pullback
             (representingMap B S hS (schemeSlice B S hS U) 𝒵 (yoneda.obj U) G
               (schemeSliceEquivalenceOver B S hS U) eG (schemeSliceMap B S hS U y hy))
             (representingMap B S hS 𝒜 𝒵 F G eF eG h),
           isAlgebraicSpace_pullback B S hS _ _ (isAlgebraicSpace_yoneda B S hS U) hF hG⟩ :
           AlgebraicSpaces B S hS) ⟶
         (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS)) ≅
-      Arrow.mk (ObjectProperty.homMk (OverShriek.relocalizeToYoneda U.hom T) :
-        (⟨(OverShriek.relocalizePresheafFunctor U.hom).obj T,
+      Arrow.mk (ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeToYoneda U.hom T) :
+        (⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T,
             isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom T hT⟩ :
           AlgebraicSpaces B S hS) ⟶
         (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS)) := by
     refine Arrow.isoMk (ObjectProperty.isoMk _
-      ((Presheaf.fibreProductIsoPullback _ _).symm ≪≫
+      ((CategoryTheory.Presheaf.fibreProductIsoPullback _ _).symm ≪≫
         fibreProductIsoRepresenting B S hS (schemeSlice B S hS U) 𝒜 𝒵
           (yoneda.obj U) F G (schemeSliceEquivalenceOver B S hS U) eF eG
           (schemeSliceMap B S hS U y hy) h
-          ((OverShriek.relocalizePresheafFunctor U.hom).obj T) eT')) (Iso.refl _) ?_
+          ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T) eT')) (Iso.refl _) ?_
     apply ObjectProperty.hom_ext
-    change ((Presheaf.fibreProductIsoPullback _ _).symm ≪≫
+    change ((CategoryTheory.Presheaf.fibreProductIsoPullback _ _).symm ≪≫
         fibreProductIsoRepresenting B S hS (schemeSlice B S hS U) 𝒜 𝒵
           (yoneda.obj U) F G (schemeSliceEquivalenceOver B S hS U) eF eG
           (schemeSliceMap B S hS U y hy) h
-          ((OverShriek.relocalizePresheafFunctor U.hom).obj T) eT').hom ≫
-        OverShriek.relocalizeToYoneda U.hom T =
+          ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T) eT').hom ≫
+        CategoryTheory.OverShriek.relocalizeToYoneda U.hom T =
       pullback.fst
         (representingMap B S hS (schemeSlice B S hS U) 𝒵 (yoneda.obj U) G
           (schemeSliceEquivalenceOver B S hS U) eG (schemeSliceMap B S hS U y hy))
         (representingMap B S hS 𝒜 𝒵 F G eF eG h) ≫ 𝟙 _
     rw [Category.comp_id, Iso.trans_hom, Category.assoc, hA, Iso.symm_hom]
-    exact (Presheaf.isPullback_fibreProduct _ _).isoPullback_inv_fst
+    exact (CategoryTheory.Presheaf.isPullback_fibreProduct _ _).isoPullback_inv_fst
   exact (P.arrow_mk_iso_iff hiso).mpr hprop
 
 
@@ -225,7 +227,7 @@ along the identity is the representing map itself, so only invariance under isom
 arrows is needed, and no locality of `P` on the target. -/
 theorem prop_representingMap_of_relativeProperty_yoneda
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.RespectsIso]
-    {𝒜 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒜 ⟶ 𝒵)
+    {𝒜 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒜 ⟶ 𝒵)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hPf : ∀ (U : BigFppfOver B S hS)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒵.val.obj)
@@ -233,45 +235,45 @@ theorem prop_representingMap_of_relativeProperty_yoneda
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒜.val.p 𝒵.val.p y
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒜.val.p 𝒵.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)))
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (U : BigFppfOver B S hS)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒵.val.p (presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p) :
+      𝒵.val.p (CategoryTheory.presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p) :
     P (ObjectProperty.homMk (representingMap B S hS 𝒜 𝒵 F (yoneda.obj U) eF eG f) :
       (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶
         (schemeSpace U : AlgebraicSpaces B S hS)) := by
   set m := representingMap B S hS 𝒜 𝒵 F (yoneda.obj U) eF eG f with hm
   obtain ⟨T, hT, ⟨eT⟩⟩ := hf U
-    (CatFiberedInGroupoids.homFunctor (schemePointMap B S hS U (yoneda.obj U) eG (𝟙 _)))
-    (CatFiberedInGroupoids.homFunctor_comp_p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (schemePointMap B S hS U (yoneda.obj U) eG (𝟙 _)))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
       (schemePointMap B S hS U (yoneda.obj U) eG (𝟙 _)))
   have hprop := prop_pullbackFst_representingMap_of_prop_relocalize_of_respectsIso B S hS P U f
-    (CatFiberedInGroupoids.homFunctor (schemePointMap B S hS U (yoneda.obj U) eG (𝟙 _)))
-    (CatFiberedInGroupoids.homFunctor_comp_p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (schemePointMap B S hS U (yoneda.obj U) eG (𝟙 _)))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
       (schemePointMap B S hS U (yoneda.obj U) eG (𝟙 _)))
     F (yoneda.obj U) eF eG hF (isAlgebraicSpace_yoneda B S hS U) T eT hT (𝟙 _)
     (representingMap_schemePointMap B S hS U (yoneda.obj U) eG (𝟙 _))
     ((prop_algebraicSpaceMap_iff B S hS P U T hT).mp
-      (hPf U (CatFiberedInGroupoids.homFunctor
+      (hPf U (CategoryTheory.CatFiberedInGroupoids.homFunctor
           (schemePointMap B S hS U (yoneda.obj U) eG (𝟙 _)))
-        (CatFiberedInGroupoids.homFunctor_comp_p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
           (schemePointMap B S hS U (yoneda.obj U) eG (𝟙 _))) T hT ⟨eT⟩))
   have hiso : Arrow.mk (ObjectProperty.homMk (pullback.fst (𝟙 (yoneda.obj U)) m) :
-      (⟨pullback (𝟙 (yoneda.obj U)) m, isAlgebraicSpace_pullback B S hS (𝟙 _) m
+      (⟨Limits.pullback (𝟙 (yoneda.obj U)) m, isAlgebraicSpace_pullback B S hS (𝟙 _) m
         (isAlgebraicSpace_yoneda B S hS U) hF (isAlgebraicSpace_yoneda B S hS U)⟩ :
         AlgebraicSpaces B S hS) ⟶
       (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS)) ≅
     Arrow.mk (ObjectProperty.homMk m :
       (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶
         (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS)) := by
-    let e : (⟨pullback (𝟙 (yoneda.obj U)) m, isAlgebraicSpace_pullback B S hS (𝟙 _) m
+    let e : (⟨Limits.pullback (𝟙 (yoneda.obj U)) m, isAlgebraicSpace_pullback B S hS (𝟙 _) m
           (isAlgebraicSpace_yoneda B S hS U) hF (isAlgebraicSpace_yoneda B S hS U)⟩ :
           AlgebraicSpaces B S hS) ≅ ⟨F, hF⟩ :=
       ObjectProperty.isoMk _ (asIso (pullback.snd (𝟙 (yoneda.obj U)) m))
@@ -295,9 +297,9 @@ private theorem relativeProperty_chartBaseChangeSquare_snd
     RelativeProperty B S hS P (chartBaseChangeSquare h x).snd.hom :=
   relativeProperty_baseChange.{u, u, u + 1} B S hS P
     𝒳'.val 𝒳.val (schemeStack.{u, w} B S hS U).val h.hom x.hom
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} h.hom x.hom).swap
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} h.hom x.hom).swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         h.hom x.hom)) hP
 
 /-- The projection `𝒳' ×_𝒳 𝒮_U ⟶ 𝒮_U` is separated in the relative sense of Stacks 04XB when
@@ -309,7 +311,7 @@ theorem isSeparated_chartBaseChangeSquare_snd (hsep : Stack.IsSeparated B S hS h
 /-- The 1-morphism `f : 𝒰' ⟶ 𝒮_U` of a base-changed chart is separated in the relative sense of
 Stacks 04XB when `h` is. -/
 theorem isSeparated_chartMap (hsep : Stack.IsSeparated B S hS h.hom)
-    {𝒰' : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒰' : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (eK : StacksRepresentableCFG.EquivalenceOver 𝒰'.val.p
       (chartBaseChangeSquare h x).pt.val.val.p) :
     Stack.IsSeparated B S hS (chartMap h x eK) := by
@@ -338,9 +340,9 @@ theorem exists_etale_isSeparated_chartBaseChange (he : IsEtale B S hS h)
       (eK : StacksRepresentableCFG.EquivalenceOver (schemeStack.{u, w} B S hS W).val.val.p
         (chartBaseChangeSquare h x).pt.val.val.p) (fU : W ⟶ U),
       yoneda.map fU = representingMap B S hS _ _ (yoneda.obj W) (yoneda.obj U)
-        (PresheafOfCategories.sliceElementsEquivalenceOver W)
-        (PresheafOfCategories.sliceElementsEquivalenceOver U) (chartMap h x eK) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map fU) ∧
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) (chartMap h x eK) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map fU) ∧
       _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map fU) := by
   have hrep := AlgebraicStacks.isRepresentableByAlgebraicSpaces_of_isEtale_of_inducesIsomorphismAt
     h he hauto
@@ -353,18 +355,18 @@ theorem exists_etale_isSeparated_chartBaseChange (he : IsEtale B S hS h)
   have hU := isAlgebraicSpace_yoneda B S hS U
   set m := representingMap B S hS (chartBaseChangeSquare h x).pt.val
     (schemeStack.{u, w} B S hS U).val F (yoneda.obj U) eF
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
     (chartBaseChangeSquare h x).snd.hom
   have hsnd := isRepresentableByAlgebraicSpaces_chartBaseChangeSquare_snd B S hS h x hrep
   have hmsep : Space.IsSeparated B S hS m :=
     prop_representingMap_of_relativeProperty_yoneda (Space.separatedProperty B S hS)
       (chartBaseChangeSquare h x).snd.hom hsnd (isSeparated_chartBaseChangeSquare_snd h x hsep')
-      F hF U eF (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      F hF U eF (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
   have hmet : Space.IsEtale B S hS m := by
     obtain ⟨-, hrel⟩ := isRelativelyEtale_of_isEtale B S hS h hrep he
     exact isEtale_representingMap_of_isRelativelyEtale B S hS
       (chartBaseChangeSquare h x).snd.hom hsnd F (yoneda.obj U) hF hU eF
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
       ⟨hsnd, relativeProperty_chartBaseChangeSquare_snd h x (Space.etaleMorphisms B S hS) hrel⟩
   -- Stacks 0418: `F` is representable
   obtain ⟨W, _snd, fst, hpb⟩ :=
@@ -373,19 +375,19 @@ theorem exists_etale_isSeparated_chartBaseChange (he : IsEtale B S hS h)
   have : IsIso fst := hpb.flip.isIso_snd_of_isIso
   let eK : StacksRepresentableCFG.EquivalenceOver (schemeStack.{u, w} B S hS W).val.val.p
       (chartBaseChangeSquare h x).pt.val.val.p :=
-    ((PresheafOfCategories.sliceElementsEquivalenceOver W).trans
-      (PresheafOfCategories.equivalenceOverOfIso (asIso fst))).trans eF.symm
+    ((CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W).trans
+      (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso (asIso fst))).trans eF.symm
   obtain ⟨fU, hfU⟩ : ∃ fU : W ⟶ U, yoneda.map fU = representingMap B S hS _ _ (yoneda.obj W)
-      (yoneda.obj U) (PresheafOfCategories.sliceElementsEquivalenceOver W)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) (chartMap h x eK) :=
+      (yoneda.obj U) (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) (chartMap h x eK) :=
     ⟨_, yoneda.map_preimage _⟩
   have hsepW : Space.IsSeparated B S hS (yoneda.map fU) := by
     rw [hfU]
     exact prop_representingMap_of_relativeProperty_yoneda (Space.separatedProperty B S hS)
       (chartMap h x eK) (isRepresentableByAlgebraicSpaces_chartMap h x eK hrep)
       (isSeparated_chartMap h x hsep' eK) (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W) U
-      (PresheafOfCategories.sliceElementsEquivalenceOver W)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
   exact ⟨W, eK, fU, hfU, etale_toScheme_map_of_chartMap h x eK hrep he fU hfU,
     (Space.isSeparated_yoneda_map_iff B S hS fU).1 hsepW⟩
 
@@ -394,3 +396,4 @@ end ChartBaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -29,15 +29,17 @@ restriction to `q⁻¹V` contains `Ri_*𝒪_W`. The Fourier–Mukai transform `M
 Direct image along a closed immersion reflects `D^b_Coh`, so `K|_U ∈ D^b_Coh`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.CoherentConverse
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 attribute [local instance] MvPolynomial.gradedAlgebra
@@ -51,25 +53,25 @@ attribute [local instance] AlgebraicGeometry.modulesLinear
 
 /-- The polynomial model of projective space is proper and smooth over `k`, by its comparison with
 the library's model. -/
-theorem isProper_projToSpecCoeff (m : ℕ) : IsProper (projToSpecCoeff k m) := by
+theorem isProper_projToSpecCoeff (m : ℕ) : AlgebraicGeometry.IsProper (projToSpecCoeff k m) := by
   rw [← projModelIso_hom_comp_over]; infer_instance
 
 /-- The polynomial model of projective space is smooth over `k`. -/
-theorem smooth_projToSpecCoeff (m : ℕ) : Smooth (projToSpecCoeff k m) := by
+theorem smooth_projToSpecCoeff (m : ℕ) : AlgebraicGeometry.Smooth (projToSpecCoeff k m) := by
   rw [← projModelIso_hom_comp_over]; infer_instance
 
 /-- **[Stacks, Tag 0FYD], (2) ⇒ (1), granted the Fourier–Mukai step `hC`.** -/
-theorem derivedCategoryBBounded_of_fourierMukai (X : Over (Spec (CommRingCat.of k)))
-    [IsProper X.hom] (K : DerivedCategory X.left.Modules)
+theorem derivedCategoryBBounded_of_fourierMukai (X : Over (AlgebraicGeometry.Spec (CommRingCat.of k)))
+    [AlgebraicGeometry.IsProper X.hom] (K : DerivedCategory X.left.Modules)
     (hK : DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherent X.left.ringCatSheaf) K)
-    (hC : ∀ (m : ℕ) (E' : DerivedCategory (pullback X.hom (projToSpecCoeff k m)).Modules),
+    (hC : ∀ (m : ℕ) (E' : DerivedCategory (Limits.pullback X.hom (projToSpecCoeff k m)).Modules),
       Stacks.Cohomology.PerfectComplexes.IsPerfect
-        (X := (pullback X.hom (projToSpecCoeff k m)).toRingedSpace) E' →
-      ∀ a : Fin (m + 1), Pretriangulated.HasFiniteTotalHom k (seqE k m a)
+        (X := (Limits.pullback X.hom (projToSpecCoeff k m)).toRingedSpace) E' →
+      ∀ a : Fin (m + 1), CategoryTheory.Pretriangulated.HasFiniteTotalHom k (seqE k m a)
         ((fourierMukai X.hom (projToSpecCoeff k m) E').obj K)) :
-    DerivedCategoryB.derivedCategoryBBounded (fun M : X.left.Modules => M.IsCoherent) K := by
-  have : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType_over_field X.hom
+    DerivedCategoryB.derivedCategoryBBounded (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K := by
+  have : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType_over_field X.hom
   refine Stacks.AlgebraicGeometry.BoundedCoherentLocal.derivedCategoryBBounded_of_forall_restrict
     K fun x => ?_
   obtain ⟨U, m, V, Z, iZ, hxU, hiZ, hb, hV, hW⟩ := exists_chowGraphDatum X.hom x
@@ -78,10 +80,10 @@ theorem derivedCategoryBBounded_of_fourierMukai (X : Over (Spec (CommRingCat.of 
   have := smooth_projToSpecCoeff (k := k) m
   let p := pullback.fst X.hom (projToSpecCoeff k m)
   let q := pullback.snd X.hom (projToSpecCoeff k m)
-  have : IsNoetherian (pullback X.hom (projToSpecCoeff k m)) :=
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback X.hom (projToSpecCoeff k m)) :=
     isNoetherian_of_locallyOfFiniteType_over_field (p ≫ X.hom)
-  have : IsLocallyNoetherian (Proj (polyGrading k m)) :=
-    LocallyOfFiniteType.isLocallyNoetherian (projToSpecCoeff k m)
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Proj (polyGrading k m)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (projToSpecCoeff k m)
   obtain ⟨E', hE', ⟨ρ⟩⟩ := exists_isPerfect_retract_chowDatum p q iZ U V hb hW
     (NoetherianSpace.isCompact _)
   have hKq : Stacks.DerivedQCoh.IsDQCoh (R := structureSheafRing X.left.toRingedSpace) K :=
@@ -93,12 +95,12 @@ theorem derivedCategoryBBounded_of_fourierMukai (X : Over (Spec (CommRingCat.of 
         (Stacks.AlgebraicGeometry.TwistEndomorphisms.projOver k m).left.ringCatSheaf) M :=
     isQuasicoherent_homology_fourierMukai X.hom (projToSpecCoeff k m) E'
       (PerfectApproximation.isQuasicoherent_homology_of_isPerfect _ E' hE') K hK
-  have hMb : DerivedCategoryB.derivedCategoryBBounded (fun F : PMods k m => F.IsCoherent) M :=
+  have hMb : DerivedCategoryB.derivedCategoryBBounded (fun F : PMods k m => (Root.SheafOfModules.IsCoherent F)) M :=
     derivedCategoryBBounded_of_hasFiniteTotalHom k m M hMq (hC m E' hE')
   have := isClosedImmersion_chowDatumMorphism p q iZ U V hb hV hW
-  have hRet := fun S : Scheme.{u} =>
+  have hRet := fun S : AlgebraicGeometry.Scheme.{u} =>
     DerivedCategoryB.derivedCategoryBBounded_isStableUnderRetracts
-      (fun F : S.Modules => F.IsCoherent)
+      (fun F : S.Modules => (Root.SheafOfModules.IsCoherent F))
       (Stacks.AlgebraicGeometry.ProperSupportCoherent.isCoherent_isWeakSerre S)
   have hc := (hRet _).of_retract (σ.trans (Retract.ofIso
     ((Scheme.Modules.derivedRestrictIsoDerivedPullback V.ι).app M).symm))
@@ -113,3 +115,4 @@ theorem derivedCategoryBBounded_of_fourierMukai (X : Over (Spec (CommRingCat.of 
 end AlgebraicGeometry.CoherentConverse
 
 end
+end Stacks

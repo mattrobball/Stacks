@@ -456,11 +456,13 @@ particular is unique.
 * [Stacks Project, Tag 0G47](https://stacks.math.columbia.edu/tag/0G47)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v w
 
 namespace Algebra
+open scoped _root_.Algebra
 
 open MvPolynomial
 
@@ -776,7 +778,7 @@ private theorem isIrreducible_zeroLocus_of_surjective_comap {R S : Type*} [CommR
   exact h.image _ (PrimeSpectrum.continuous_comap _).continuousOn
 
 /-- Transporting a zero locus along an isomorphism of rings preserves irreducibility. -/
-theorem _root_.PrimeSpectrum.isIrreducible_zeroLocus_image {R S : Type*} [CommRing R] [CommRing S]
+theorem _root_.Stacks.PrimeSpectrum.isIrreducible_zeroLocus_image {R S : Type*} [CommRing R] [CommRing S]
     (e : R ≃+* S) (s : Set R)
     (h : IsIrreducible (PrimeSpectrum.zeroLocus s)) :
     IsIrreducible (PrimeSpectrum.zeroLocus (e '' s) : Set (PrimeSpectrum S)) := by
@@ -903,3 +905,4 @@ end Reduction
 end Algebra
 
 end
+end Stacks

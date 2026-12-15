@@ -24,9 +24,11 @@ isomorphic to `M^n`, which is countable.
   cohomology of a derived tensor product with a perfect object.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TensorProduct
+open scoped _root_.TensorProduct
 
 /-- **The tensor product of a countable module with a finite module is countable.** A finite
 module `P` is a quotient of `R^n`, so `M ⊗[R] P` is a quotient of `M ⊗[R] R^n ≅ M^n`; no
@@ -41,3 +43,4 @@ theorem countable {R : Type*} [CommSemiring R] {M P : Type*} [AddCommMonoid M] [
 end TensorProduct
 
 end
+end Stacks

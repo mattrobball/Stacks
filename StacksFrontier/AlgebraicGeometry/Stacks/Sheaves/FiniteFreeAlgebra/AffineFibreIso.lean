@@ -36,13 +36,15 @@ structures to the morphism of covers that the 1-morphism `Spec` attaches to it. 
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] FiniteFreeAlgebra.map
 
@@ -50,11 +52,11 @@ variable {d : ℕ} [NeZero d]
 
 /-- **Over an affine base the projection of the cover to the spectrum of the algebra of its
 structure is an isomorphism.** -/
-instance isIso_coverProj (W : Scheme.{u}) [IsAffine W] (m : FiniteFreeAlgebra ↑Γ(W, ⊤) d) :
+instance isIso_coverProj (W : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine W] (m : FiniteFreeAlgebra ↑Γ(W, ⊤) d) :
     IsIso (coverProj W m) :=
   (isPullback_cover W m).isIso_fst_of_isIso
 
-variable (W : Scheme.{u}) [IsAffine W] {m n p : FiniteFreeAlgebra ↑Γ(W, ⊤) d}
+variable (W : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine W] {m n p : FiniteFreeAlgebra ↑Γ(W, ⊤) d}
 
 /-- Conjugating by the projections to the spectra carries a morphism of spectra over
 `Spec Γ(W, 𝒪_W)` to a morphism of covers over `W`. -/
@@ -143,9 +145,9 @@ noncomputable def structureIsoEquivCoverIso (m n : FiniteFreeAlgebra ↑Γ(W, �
 
 /-- Extending the scalars along the identity does not move the canonical morphism to the spectrum
 of the global sections. -/
-theorem toSpecΓ_id_naturality (T : Scheme.{u}) :
-    T.toSpecΓ ≫ Spec.map (ofHom (RingHom.id ↑Γ(T, ⊤))) = 𝟙 T ≫ T.toSpecΓ := by
-  rw [ofHom_id, Spec.map_id]
+theorem toSpecΓ_id_naturality (T : AlgebraicGeometry.Scheme.{u}) :
+    T.toSpecΓ ≫ AlgebraicGeometry.Spec.map (ofHom (RingHom.id ↑Γ(T, ⊤))) = 𝟙 T ≫ T.toSpecΓ := by
+  rw [ofHom_id, AlgebraicGeometry.Spec.map_id]
   exact (Category.comp_id T.toSpecΓ).trans (Category.id_comp T.toSpecΓ).symm
 
 /-- **The identification of isomorphisms over an affine base is the 1-morphism `Spec`.** The
@@ -159,7 +161,7 @@ theorem structureIsoEquivCoverIso_hom_left (m n : FiniteFreeAlgebra ↑Γ(W, ⊤
       (specCoverIso e).hom.left := by
     rw [specMapOf_eq,
       show (Carrier.mapRingHom (RingHom.id ↑Γ(W, ⊤)) n) = RingHom.id (Carrier n) from rfl,
-      ofHom_id, Spec.map_id]
+      ofHom_id, AlgebraicGeometry.Spec.map_id]
     exact Category.comp_id _
   refine (isPullback_cover W n).hom_ext ?_ ?_
   · rw [coverMap_proj, hmap]
@@ -172,3 +174,4 @@ theorem structureIsoEquivCoverIso_hom_left (m n : FiniteFreeAlgebra ↑Γ(W, ⊤
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

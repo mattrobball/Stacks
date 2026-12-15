@@ -33,11 +33,13 @@ objects of the site.
 * [Stacks Project, Tag 055V](https://stacks.math.columbia.edu/tag/055V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -46,21 +48,21 @@ underlying category of a big fppf site is refined by a jointly surjective family
 of étale morphisms whose sources are affine and each of which factors through `m`. -/
 theorem exists_affine_etaleRefinement_of_smooth_surjective
     (B : BigFppfSite.{u}) {U T : B.Schemes} (m : T ⟶ U)
-    (hsm : Smooth (B.inclusion.map m)) (hsurj : Surjective (B.inclusion.map m)) :
+    (hsm : AlgebraicGeometry.Smooth (B.inclusion.map m)) (hsurj : AlgebraicGeometry.Surjective (B.inclusion.map m)) :
     ∃ (I : Type (u + 1)) (W : I → B.Schemes) (e : ∀ i, W i ⟶ U),
-      (∀ i, Etale (B.inclusion.map (e i))) ∧ (∀ i, IsAffine (B.inclusion.obj (W i))) ∧
+      (∀ i, AlgebraicGeometry.Etale (B.inclusion.map (e i))) ∧ (∀ i, AlgebraicGeometry.IsAffine (B.inclusion.obj (W i))) ∧
       (∀ x : B.inclusion.obj U, ∃ i, x ∈ Set.range (B.inclusion.map (e i))) ∧
       ∀ i, ∃ c : W i ⟶ T, c ≫ m = e i := by
   classical
   have := hsm
   have hdata (x : B.inclusion.obj U) :
-      ∃ (X : Scheme.{u}) (_ : B.Contains X) (_ : IsAffine X) (e : X ⟶ B.inclusion.obj U),
-        Etale e ∧ x ∈ Set.range e ∧ ∃ c : X ⟶ B.inclusion.obj T, c ≫ B.inclusion.map m = e := by
+      ∃ (X : AlgebraicGeometry.Scheme.{u}) (_ : B.Contains X) (_ : AlgebraicGeometry.IsAffine X) (e : X ⟶ B.inclusion.obj U),
+        AlgebraicGeometry.Etale e ∧ x ∈ Set.range e ∧ ∃ c : X ⟶ B.inclusion.obj T, c ≫ B.inclusion.map m = e := by
     obtain ⟨N, g, hg⟩ := exists_etaleNeighborhood_lift_of_smooth (B.inclusion.map m) x
       ((B.inclusion.map m).surjective x)
     obtain ⟨V, hV, hpV, -⟩ :=
-      exists_isAffineOpen_mem_and_subset (X := N.scheme) (x := N.point) (U := ⊤) trivial
-    have : IsAffine V.toScheme := hV
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := N.scheme) (x := N.point) (U := ⊤) trivial
+    have : AlgebraicGeometry.IsAffine V.toScheme := hV
     have hcontains : B.Contains V.toScheme :=
       (Scheme.size_le_of_locallyOfFiniteType (V.ι ≫ N.toBase)).trans_lt U.property
     exact ⟨V.toScheme, hcontains, hV, V.ι ≫ N.toBase, inferInstance,
@@ -73,7 +75,7 @@ theorem exists_affine_etaleRefinement_of_smooth_surjective
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks Project, Tag 06XH, part (2), family form with affine members.** Along a 1-morphism
 `f : 𝒳 ⟶ 𝒴` of categories fibred in groupoids over the big fppf site of `S` which is representable
@@ -82,7 +84,7 @@ every object `y` of `𝒴` over `U` admits a jointly surjective family `e k : W 
 morphisms of the site with affine sources, together with, for each member, an object of `𝒳` and a
 morphism from its image to `y` lying over that member. -/
 theorem exists_affine_etale_family_lift_of_representable
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hprop : ∀ (V : BigFppfOver B S hS)
       (yv : BigFppfOver B V.left.obj V.left.property ⥤ 𝒴.val.obj)
@@ -90,19 +92,19 @@ theorem exists_affine_etale_family_lift_of_representable
       (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p yv
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p yv
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       (let h := (algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
        Space.IsSurjective B S hS h ∧ Space.IsSmooth B S hS h))
     (U : BigFppfOver B S hS) (y : 𝒴.val.p.Fiber U) :
     ∃ (I : Type (u + 1)) (W : I → BigFppfOver B S hS) (e : ∀ k, W k ⟶ U),
-      (∀ k, Etale ((BigFppfOver.toScheme B S hS).map (e k))) ∧
-      (∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (W k))) ∧
+      (∀ k, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (e k))) ∧
+      (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W k))) ∧
       (∀ x : (BigFppfOver.toScheme B S hS).obj U,
         ∃ k, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (e k))) ∧
-      ∀ k, ∃ (x : 𝒳.val.obj) (α : (CatFiberedInGroupoids.homFunctor f).obj x ⟶ y.val),
+      ∀ k, ∃ (x : 𝒳.val.obj) (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x ⟶ y.val),
         𝒴.val.p.IsHomLift (e k) α := by
   obtain ⟨T, m, hmsm, hmsurj, z, φ, hφ⟩ :=
     exists_scheme_lift_of_representable_isSurjective_isSmooth B S hS f hf hprop U y
@@ -116,24 +118,25 @@ theorem exists_affine_etale_family_lift_of_representable
   have hb : b ≫ (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) ⟶ U)
       = (Over.homMk (e k) : (Over.mk (e k ≫ U.hom) : BigFppfOver B S hS) ⟶ U) :=
     Over.OverMorphism.ext (by simp [b, hc])
-  have hw : CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p := f.hom.w
+  have hw : CategoryTheory.CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p := f.hom.w
   have hzbase : 𝒳.val.p.obj z = Over.mk (m ≫ U.hom) := by
     rw [← hw]
     exact IsHomLift.domain_eq 𝒴.val.p
       (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) ⟶ U) φ
   obtain ⟨z', ρ, hρ⟩ := 𝒳.isFiberedInGroupoids.exists_lift b z hzbase
-  refine ⟨z', (CatFiberedInGroupoids.homFunctor f).map ρ ≫ φ, ?_⟩
+  refine ⟨z', (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map ρ ≫ φ, ?_⟩
   change 𝒴.val.p.IsHomLift
     (Over.homMk (e k) : (Over.mk (e k ≫ U.hom) : BigFppfOver B S hS) ⟶ U) _
   rw [← hb]
-  have h₁ : 𝒴.val.p.IsHomLift b ((CatFiberedInGroupoids.homFunctor f).map ρ) :=
-    PresheafOfCategories.isHomLift_map_of_comp hw b ρ hρ
+  have h₁ : 𝒴.val.p.IsHomLift b ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).map ρ) :=
+    CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp hw b ρ hρ
   exact IsHomLift.comp 𝒴.val.p b
     (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) ⟶ U)
-    ((CatFiberedInGroupoids.homFunctor f).map ρ) φ
+    ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).map ρ) φ
 
 end Stack
 
 end AlgebraicGeometry
 
 end
+end Stacks

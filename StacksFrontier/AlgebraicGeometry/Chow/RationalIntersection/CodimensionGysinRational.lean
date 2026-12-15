@@ -105,7 +105,7 @@ theorem chowGroupRestrict_cap_smoothGysinClass_eq_zero (d e : ℕ) {q : ℤ} (hq
         ((smoothGysinClass (fieldChowSituation k) sX sY hf q).cap (dimPart sY e).ι n β) = 0 := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
-  have hlci := isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf
+  have hlci := AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf
   have hex := GysinMapExists.of_smooth_source f sY sX hf
   set π := (dimPartPiece sX sY f d e).ι ≫ (dimPart sX d).ι
   have hYe := relativeDimension_partBase sY e
@@ -118,12 +118,12 @@ theorem chowGroupRestrict_cap_smoothGysinClass_eq_zero (d e : ℕ) {q : ℤ} (hq
   refine chowGroup_eq_of_chowGroupRestrict_preimage_connectedComponent_eq
     (C := fieldChowSituation k) _ π _ fun w ↦ ?_
   rw [map_zero, chowGroupRestrict_comp]
-  rcases isEmpty_or_nonempty (π ⁻¹ᵁ X.connectedComponentOpens w).toScheme with hw | ⟨⟨x, hx⟩⟩
+  rcases isEmpty_or_nonempty (π ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens X) w).toScheme with hw | ⟨⟨x, hx⟩⟩
   · have := subsingleton_chowGroup_of_isEmpty (fieldChowSituation k)
-      ((π ⁻¹ᵁ X.connectedComponentOpens w).ι ≫ dimPartPieceBase sX sY f d e) (n - q)
+      ((π ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens X) w).ι ≫ dimPartPieceBase sX sY f d e) (n - q)
     exact Subsingleton.elim _ _
   have hsub : ∀ U : X.Opens, IsClopen (U : Set X) → π x ∈ U →
-      ∀ y ∈ X.connectedComponentOpens w, y ∈ U := by
+      ∀ y ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens X w), y ∈ U := by
     intro U hU hxU y hy
     refine hU.connectedComponent_subset hxU ?_
     rw [← ConnectedComponents.coe_eq_coe']
@@ -139,14 +139,14 @@ theorem chowGroupRestrict_cap_smoothGysinClass_eq_zero (d e : ℕ) {q : ℤ} (hq
     have hξd : ξ ∈ dimPart sX d := hsub _ hXdc hxd ξ hξw
     have hξe : f ξ ∈ dimPart sY e :=
       hsub (f ⁻¹ᵁ dimPart sY e) (hYec.preimage f.continuous) hxe ξ hξw
-    have hV : Y.connectedComponentOpens (f.continuous.connectedComponentsMap
-        (ConnectedComponents.mk ξ)) ≤ dimPart sY e := by
+    have hV : (AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap
+        (ConnectedComponents.mk ξ))) ≤ dimPart sY e := by
       intro y hy
       refine hYec.connectedComponent_subset hξe ?_
       rw [← ConnectedComponents.coe_eq_coe']
       exact hy
     have hgen : (⟨ξ, hξd⟩ : (dimPart sX d).toScheme) ∈ genericPoints (dimPart sX d).toScheme :=
-      (dimPart sX d).ι.isOpenEmbedding.mem_genericPoints_of_image hξ
+      (Topology.IsOpenEmbedding.mem_genericPoints_of_image (dimPart sX d).ι.isOpenEmbedding hξ)
     have hδ : relativeDimension (fieldChowSituation k).dimensionFunction sX ξ = d := by
       have h := WeilCohomology.relativeDimension_of_mem_irreducibleComponents_of_relativeDimension
         k (partBase sX d) d hXd _ hgen
@@ -172,9 +172,9 @@ theorem chowGroupRestrict_cap_smoothGysinClass_eq_zero (d e : ℕ) {q : ℤ} (hq
     (fieldChowSituation k) (gysinSystemOfInvertible (fieldChowSituation k)) sX sY f hf q
     (gysinSystemOfInvertible_isNaturalUnderOpenImmersion (fieldChowSituation k))
     (smoothGysinClass (fieldChowSituation k) sX sY hf q) w (hres.trans h0) (dimPart sY e).ι n β
-    _ ((π ⁻¹ᵁ X.connectedComponentOpens w).ι ≫ dimPartPieceToPullback sX sY f d e)
+    _ ((π ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens X) w).ι ≫ dimPartPieceToPullback sX sY f d e)
     (by rw [Category.assoc, dimPartPieceToPullback_comp_base])
-    (π.resLE (X.connectedComponentOpens w) (π ⁻¹ᵁ X.connectedComponentOpens w) le_rfl)
+    (π.resLE ((AlgebraicGeometry.Scheme.connectedComponentOpens X w)) (π ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens X) w) le_rfl)
     (by rw [Scheme.Hom.resLE_comp_ι, Category.assoc, dimPartPieceToPullback_fst])
 
 /-- The pushforward from the part `Y_e` of `Y`. -/
@@ -275,14 +275,14 @@ theorem codimensionToRationalChow_codimensionGysin [CompactSpace X] [CompactSpac
     (b : codimensionChowGroup k sY i) :
     codimensionToRationalChow k sX i (codimensionGysin sX sY hf i b) =
       lciGysinRational (fieldChowSituation k) sX sY hf
-        (isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf)
+        (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf)
         (GysinMapExists.of_smooth_source f sY sX hf) (codimensionToRationalChow k sY i b) := by
   classical
   have := isNoetherian_of_compactSpace sX
   have : Finite (_root_.ConnectedComponents X) :=
     TopologicalSpace.NoetherianSpace.finite_connectedComponents X
   set S := (finite_lciGysinSupport (fieldChowSituation k) sX sY hf
-    (isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf)
+    (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf)
     (GysinMapExists.of_smooth_source f sY sX hf)).toFinset
   rw [codimensionToRationalChow_apply, ← sum_rationalIncludePart_rationalRestrictPart k sX
     (lciGysinRational _ _ _ _ _ _ _)]
@@ -290,7 +290,7 @@ theorem codimensionToRationalChow_codimensionGysin [CompactSpace X] [CompactSpac
   rw [codimensionToRationalChow_apply, map_sum, map_sum]
   have hterm : ∀ e ∈ nonemptyDimParts k sY,
       rationalRestrictPart k sX d (lciGysinRational (fieldChowSituation k) sX sY hf
-        (isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf)
+        (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf)
         (GysinMapExists.of_smooth_source f sY sX hf) (rationalIncludePart k sY e
           (DirectSum.of (fun j : ℤ => ℚ ⊗[ℤ] chowGroup (fieldChowSituation k) (partBase sY e) j)
             ((e : ℤ) - i) ((1 : ℚ) ⊗ₜ[ℤ] b e)))) =

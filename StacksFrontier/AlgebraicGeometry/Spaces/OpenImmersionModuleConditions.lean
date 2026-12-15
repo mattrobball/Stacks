@@ -46,28 +46,30 @@ pass between `𝒪_Y`-modules and `𝒪_X`-modules along `j`.
 * [Stacks Project, Tag 0CZG](https://stacks.math.columbia.edu/tag/0CZG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y T : AlgebraicSpaces B S hS}
 
 /-- **Pullback along a flat morphism preserves flatness over the base** (Stacks 05VY): if `G`
 is a quasi-coherent `𝒪_Y`-module flat over `T` along `g : Y ⟶ T` and `f : X ⟶ Y` is flat, then
 `f^*G` is flat over `T` along `f ≫ g`.  The statement is pointwise on geometric points. -/
 theorem isFlatOver_comp_modulePullback_of_isFlat (f : X ⟶ Y) (g : Y ⟶ T)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) (hqc : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS Y.obj Y.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite G))
     (hf : IsFlat B S hS f.hom) (hG : IsFlatOver B S hS Y.property g.hom G) :
     IsFlatOver B S hS X.property (f ≫ g).hom ((modulePullback B S hS f).obj G) := by
   have := hqc
-  have : ((modulePullback B S hS f).obj G).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj G)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f G hqc
   rw [isFlatOver_iff_forall_isFlatOverAtGeometricPoint B S hS g G] at hG
   rw [isFlatOver_iff_forall_isFlatOverAtGeometricPoint B S hS (f ≫ g)]
@@ -114,7 +116,7 @@ theorem hasProperSupport_modulePullback_of_isOpenImmersion (j : X ⟶ Y)
       hRalg j.hom hj
     R.ι).2 (by rw [hRdef, range_pointsMap_ι_reducedClosedSubspace]; exact hsub)
   set W := R.preimage j.hom with hWdef
-  have hsq : IsPullback (R.fromPreimage j.hom) W.ι R.ι j.hom := Subfunctor.isPullback_preimage _ R
+  have hsq : IsPullback (R.fromPreimage j.hom) W.ι R.ι j.hom := CategoryTheory.Subfunctor.isPullback_preimage _ R
   have hWalg : IsAlgebraicSpace B S hS W.toFunctor :=
     isAlgebraicSpace_of_isPullback hRalg X.property Y.property.isSheaf
       Y.property.diagonal_representable hsq
@@ -174,3 +176,4 @@ theorem supportOfSheaf_modulePushforward_subset_range_of_hasProperSupport (j : X
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -46,6 +46,7 @@ Associativity does not use the symmetry of `μ`: both sides equal
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.PairDeformation
 
 variable {R' : Type*} [CommRing R'] {L : Type*} [AddCommGroup L] [Module R' L]
@@ -311,3 +312,4 @@ theorem ringHomFrom_comp_ringHomTo {S T : Type*} [Semiring S] [Ring T] (φ : S �
 end CorrectedRing
 
 end Deformation.PairDeformation
+end Stacks

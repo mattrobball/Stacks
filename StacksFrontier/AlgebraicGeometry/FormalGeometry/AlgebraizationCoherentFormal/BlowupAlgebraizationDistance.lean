@@ -57,7 +57,7 @@ abbrev situationExceptionalι : situationExceptional S ⟶ situationBlowUp S :=
 abbrev situationBlowUpU : (situationBlowUp S).Opens := situationBlowUpToBase S ⁻¹ᵁ S.U
 
 /-- The exceptional divisor `Y'` is a Noetherian scheme. -/
-instance isNoetherian_situationExceptional : IsNoetherian (situationExceptional S) := by
+instance isNoetherian_situationExceptional : AlgebraicGeometry.IsNoetherian (situationExceptional S) := by
   have := isNoetherian_situationBlowUp S
   have : IsLocallyNoetherian (situationExceptional S) :=
     LocallyOfFiniteType.isLocallyNoetherian (situationExceptionalι S)
@@ -86,7 +86,7 @@ instance : LocallyOfFiniteType (exceptionalToY S) := by
   have : LocallyOfFiniteType (exceptionalToY S ≫ S.Yι) := by
     rw [exceptionalToY_Yι]
     infer_instance
-  exact LocallyOfFiniteType.of_comp this
+  exact AlgebraicGeometry.LocallyOfFiniteType.of_comp this
 
 /-- The morphism `Y' ⟶ Y` is quasi-compact. -/
 instance : QuasiCompact (exceptionalToY S) := by
@@ -139,7 +139,7 @@ theorem mem_exceptionalZ_iff (x : situationExceptional S) :
 /-- **[Stacks, Tag 0EIZ] for `Y' ⟶ Y`.** If `Y` is universally catenary and the fibres of
 `Y' ⟶ Y` have dimension at most `e`, then
 `δ^Y_Z(y) + trdeg_{κ(y)} κ(y') ≤ δ^{Y'}_{Z'}(y') + e` for `y'` over `y`. -/
-theorem distanceToZ_add_trdeg_le_exceptional (hcat : Scheme.IsUniversallyCatenary S.Y) (e : ℕ)
+theorem distanceToZ_add_trdeg_le_exceptional (hcat : AlgebraicGeometry.Scheme.IsUniversallyCatenary S.Y) (e : ℕ)
     (he : ∀ y : S.Y, topologicalKrullDim ((exceptionalToY S).fiber y) ≤ (e : WithBot ℕ∞))
     (x : situationExceptional S) :
     letI := ((exceptionalToY S).residueFieldMap x).hom.toAlgebra
@@ -230,7 +230,7 @@ theorem topologicalKrullDim_fiber_exceptionalToY_le (y : S.Y) :
 specialization of the points themselves. -/
 theorem IsImmediateSpecialization.of_isEmbedding {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X → Y} (hf : Topology.IsEmbedding f) {x y : X}
-    (h : IsImmediateSpecialization (f x) (f y)) : IsImmediateSpecialization x y := by
+    (h : Stacks.TopologicalSpace.IsImmediateSpecialization (f x) (f y)) : Stacks.TopologicalSpace.IsImmediateSpecialization x y := by
   obtain ⟨hspec, hne, hmid⟩ := h
   exact ⟨hf.isInducing.specializes_iff.mp hspec, fun he => hne (congrArg f he),
     fun z hxz hzy =>
@@ -279,10 +279,10 @@ theorem stableUnderSpecialization_blowupT (k : ℕ∞) : StableUnderSpecializati
 theorem mem_blowupT_two_of_isImmediateSpecialization
     (hcat : IrreducibleClosedsCodim.IsCatenarySpace (situationExceptional S))
     (x x' : (situationBlowUpU S).toScheme) (hx : x ∈ ((blowupIdealU S).support : Set _))
-    (hxx' : IsImmediateSpecialization x x') (hx' : x' ∈ blowupT S 1) : x ∈ blowupT S 2 := by
+    (hxx' : Stacks.TopologicalSpace.IsImmediateSpecialization x x') (hx' : x' ∈ blowupT S 1) : x ∈ blowupT S 2 := by
   obtain ⟨e', he', hk⟩ := hx'
   obtain ⟨e, he⟩ := (mem_support_blowupIdealU_iff S x).1 hx
-  have him : IsImmediateSpecialization e e' := by
+  have him : Stacks.TopologicalSpace.IsImmediateSpecialization e e' := by
     refine IsImmediateSpecialization.of_isEmbedding
       (situationExceptionalι S).isClosedEmbedding.isEmbedding ?_
     rw [he, he']

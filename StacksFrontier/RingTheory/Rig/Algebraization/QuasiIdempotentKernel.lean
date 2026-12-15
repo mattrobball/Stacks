@@ -21,6 +21,7 @@ so `P t = −αⁿ⁻ᶜ (P w − αᶜ w)` is `α`-power torsion. It also lies 
 
 @[expose] public section
 
+namespace Stacks
 namespace Rig
 
 variable {R : Type*} [CommRing R] [IsNoetherianRing R]
@@ -69,3 +70,4 @@ theorem exists_mulVec_eq_zero_of_mulVec_mem (α : R) (c : ℕ) :
     exact hmem _ _ _ le_rfl
 
 end Rig
+end Stacks

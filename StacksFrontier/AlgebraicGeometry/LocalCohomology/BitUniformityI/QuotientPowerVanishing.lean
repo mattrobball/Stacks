@@ -48,7 +48,7 @@ not needed: for `n = 0` the target `A/I^0` is zero and every condition holds.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open Dualizing (localCohomology quotientPowerSucc extPowers)
+open _root_.Stacks.Dualizing (localCohomology quotientPowerSucc extPowers)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -97,7 +97,7 @@ private def localCohomologyModelHomologyIso (A : Type u) [CommRing A] [IsNoether
     (DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).obj
         ((Dualizing.derivedPowerTorsionProperty A I hI).ι.obj
           ((Dualizing.localCohomologyFunctor A I hI).obj K)) ≅
-      (DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).obj (localCohomology A I K) := by
+      (DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).obj (Dualizing.localCohomology A I K) := by
   have := isIso_compareSectionsWithSupportLocalCohomology_app.{u, 0} A I hI K
   exact ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).mapIso
       (asIso ((compareSectionsWithSupportLocalCohomology.{u, 0} A I hI).app K))).symm ≪≫
@@ -120,7 +120,7 @@ private lemma isZero_colimit_extPowers (A : Type u) [CommRing A] [IsNoetherianRi
 maps between the powers of `I`. -/
 private lemma extPowers_map_apply {A : Type u} [CommRing A] (I : Ideal A)
     (K : DerivedCategory (ModuleCat.{u} A)) (q : ℤ) {i j : ℕ} (h : i ≤ j)
-    (x : DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
+    (x : CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
       (ModuleCat.of A (A ⧸ I ^ i))) K q) :
     (extPowers A I K q).map (homOfLE h) x =
       (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).map
@@ -240,7 +240,7 @@ theorem exists_quotientPower_extMapVanishesAbove
   let z₀ : DerivedCategory.Q.obj
       ((CochainComplex.singleFunctor (ModuleCat.{u} A) 0).obj Mn) ⟶ Kcoeff⟦q⟧ :=
     inv (DerivedCategory.Q.map pn) ≫ DerivedCategory.Q.map b ≫ (derivedSingleShiftIso N q).hom
-  let z : DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj Mn)
+  let z : CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj Mn)
       Kcoeff q := ((DerivedCategory.singleFunctorIsoCompQ (ModuleCat.{u} A) 0).app Mn).hom ≫ z₀
   -- The class `z` dies at some finite stage of the system of Ext modules.
   let F := extPowers A I Kcoeff q

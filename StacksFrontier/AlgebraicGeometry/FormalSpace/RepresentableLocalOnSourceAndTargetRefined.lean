@@ -20,15 +20,17 @@ complementing `StacksFrontier.AlgebraicGeometry.FormalSpace.RepresentableLocalOn
 Where a statement of that module is strengthened here, the stronger form carries the primed name.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AN4, condition (1) implies condition (3).** In a square as in condition (3) the
 composite `U ⟶ X ⟶ Y` is representable by algebraic spaces by Stacks 0APY, and it factors
@@ -160,7 +162,7 @@ theorem exists_memberChart_pullback {X Y U : FppfSheaf B S hS}
     (hpf : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (p ≫ f).hom)
     (T : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj T ⟶ Y.obj) :
     ∃ (Z : BigFppfOver B S hS)
-      (β : (uliftYoneda.{u + 1}).obj Z ⟶ pullback (pullback.snd ξ f.hom) p.hom),
+      (β : (uliftYoneda.{u + 1}).obj Z ⟶ Limits.pullback (pullback.snd ξ f.hom) p.hom),
       (Space.surjectiveOnSite B S hS).relative (uliftYoneda.{u + 1}) β ∧
       (Space.etaleOnSite B S hS).relative (uliftYoneda.{u + 1}) β ∧
       (Space.etaleOnSite B S hS).relative (uliftYoneda.{u + 1})
@@ -173,7 +175,7 @@ theorem exists_memberChart_pullback {X Y U : FppfSheaf B S hS}
       (pullback.fst (pullback.snd ξ f.hom) p.hom) :=
     Space.isRepresentableByAlgebraicSpacesULift_of_isPullback B S hS _ _ _ _ hsq hprep
   have haet : ∀ (V : BigFppfOver B S hS)
-      (η : (uliftYoneda.{u + 1}).obj V ⟶ pullback ξ f.hom),
+      (η : (uliftYoneda.{u + 1}).obj V ⟶ Limits.pullback ξ f.hom),
       Space.IsEtaleULift.{u + 1} B S hS
         (pullback.fst η (pullback.fst (pullback.snd ξ f.hom) p.hom)) :=
     isEtaleULift_pullback_fst_of_isPullback B S hS hsq hpet
@@ -185,7 +187,7 @@ theorem exists_memberChart_pullback {X Y U : FppfSheaf B S hS}
       (β ≫ pullback.fst (pullback.snd ξ f.hom) p.hom) :=
     Space.isRepresentableByAlgebraicSpacesULift_comp B S hS β _ hβrep harep
   have hcet : ∀ (V : BigFppfOver B S hS)
-      (η : (uliftYoneda.{u + 1}).obj V ⟶ pullback ξ f.hom),
+      (η : (uliftYoneda.{u + 1}).obj V ⟶ Limits.pullback ξ f.hom),
       Space.IsEtaleULift.{u + 1} B S hS
         (pullback.fst η (β ≫ pullback.fst (pullback.snd ξ f.hom) p.hom)) :=
     isEtaleULift_pullback_fst_comp B S hS harep haet
@@ -205,7 +207,7 @@ theorem exists_schemeChart_pullback_of_locallySurjective {X Y U : FppfSheaf B S 
     (hpf : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (p ≫ f).hom)
     (T : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj T ⟶ Y.obj) :
     ∃ (Z : BigFppfOver B S hS)
-      (β : (uliftYoneda.{u + 1}).obj Z ⟶ pullback (pullback.snd ξ f.hom) p.hom),
+      (β : (uliftYoneda.{u + 1}).obj Z ⟶ Limits.pullback (pullback.snd ξ f.hom) p.hom),
       (Space.etaleOnSite B S hS).relative (uliftYoneda.{u + 1}) β ∧
       (Space.surjectiveOnSite B S hS).relative (uliftYoneda.{u + 1})
         (β ≫ pullback.fst (pullback.snd ξ f.hom) p.hom) ∧
@@ -218,7 +220,7 @@ theorem exists_schemeChart_pullback_of_locallySurjective {X Y U : FppfSheaf B S 
     isLocallySurjective_of_relative_surjective_etale B S hS β hβS hβE
   have hals : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
       (pullback.fst (pullback.snd ξ f.hom) p.hom) :=
-    Presheaf.isLocallySurjective_pullback_fst (BigFppfOver.topology B S hS)
+    CategoryTheory.Presheaf.isLocallySurjective_pullback_fst (BigFppfOver.topology B S hS)
       (pullback.snd ξ f.hom) p.hom
   exact relative_surjective_of_locallySurjective B S hS _ hce.rep
     (Presheaf.isLocallySurjective_comp _ _ _)
@@ -248,7 +250,7 @@ theorem isRepresentableByAlgebraicSpacesULift_of_comp_of_locallySurjective
   obtain ⟨Z, β, -, hcs, hce⟩ :=
     exists_schemeChart_pullback_of_locallySurjective B S hS f p hp hsurj hpf T ξ
   exact Space.isAlgebraicSpaceULift_of_relative_surjective_etale B S hS
-    (Presheaf.isSheaf_pullback _ ξ f.hom
+    (CategoryTheory.Presheaf.isSheaf_pullback _ ξ f.hom
       (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS T).isSheaf X.property Y.property)
     (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS Z) _ hcs hce
 
@@ -286,3 +288,4 @@ theorem isRepresentable_tfae_squares {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

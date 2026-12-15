@@ -42,11 +42,13 @@ alternative, flatness of the morphism being based changed along.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 047W, case (8).**  In the flat, locally finitely presented groupoid
 situation the largest open of `U' ×_{g, U, t} R` on which `h` is étale is the inverse image
@@ -55,13 +57,13 @@ along the projection of an open of `U'`. -/
 public theorem exists_open_with_preimage_maximal_etaleLocus
     (D : FlatLocallyFinitelyPresentedGroupoidSituation.{u}) :
     ∃ W : D.U'.Opens,
-      IsGreatest {V : D.fiberProduct.Opens | Etale (V.ι ≫ D.h)}
+      IsGreatest {V : D.fiberProduct.Opens | AlgebraicGeometry.Etale (V.ι ≫ D.h)}
         ((pullback.fst D.g D.groupoid.target.left) ⁻¹ᵁ W) := by
-  have hzar : IsZariskiLocalAtSource (@Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Etale)
-  let R : MorphismProperty Scheme.{u} := fun _ _ f => Flat f ∧ LocallyOfFinitePresentation f
+  have hzar : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Etale)
+  let R : MorphismProperty AlgebraicGeometry.Scheme.{u} := fun _ _ f => AlgebraicGeometry.Flat f ∧ AlgebraicGeometry.LocallyOfFinitePresentation f
   exact exists_open_with_preimage_maximal_locus_of_pointwise
-    (@Etale.{u}) (@LocallyOfFinitePresentation.{u}) R (fun _ _ _ hf => hf.2)
+    (@AlgebraicGeometry.Etale.{u}) (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) R (fun _ _ _ hf => hf.2)
     (fun _ _ f x => EtaleAt f x)
     (fun _ _ f _ => isOpen_setOf_etaleAt f)
     (fun _ _ f _ x =>
@@ -70,7 +72,7 @@ public theorem exists_open_with_preimage_maximal_etaleLocus
             U.ι f ⟨x, hxU⟩ ((etale_iff_forall_etaleAt (U.ι ≫ f)).mp hU ⟨x, hxU⟩),
         fun hx => exists_open_etale_of_etaleAt f hx⟩)
     (fun {_ _ _ _ f _ p q} hf hq hp x' => by
-      have : LocallyOfFinitePresentation f := hf
+      have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf
       exact (etaleAt_iff_of_isPullback hp (Or.inr hq.1) x').symm)
     D.groupoid D.g
     (show R D.groupoid.source.left from ⟨inferInstance, inferInstance⟩)
@@ -78,3 +80,4 @@ public theorem exists_open_with_preimage_maximal_etaleLocus
     inferInstance
 
 end AlgebraicGeometry
+end Stacks

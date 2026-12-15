@@ -43,7 +43,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} [LocallySmal
   (F : A ⥤ B) [PreservesFilteredColimitsOfSize.{w, w} F] {Φ₁ Φ₂ : Point.{w} J} (f : Φ₁ ⟶ Φ₂)
 
 /-- A morphism of points `f` sends the germ of `x` at `Φ₂` to the germ of `f x` at `Φ₁`. -/
-private theorem toPresheafFiber_comp_presheafFiber_app {D : Type u} [Category.{v} D]
+private theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.Hom.toPresheafFiber_comp_presheafFiber_app {D : Type u} [Category.{v} D]
     {K : GrothendieckTopology D} {E : Type u'} [Category.{v'} E] [HasColimitsOfSize.{w, w} E]
     {Ψ₁ Ψ₂ : Point.{w} K} (g : Ψ₁ ⟶ Ψ₂) (P : Dᵒᵖ ⥤ E) (X : D) (x : Ψ₂.fiber.obj X) :
     Ψ₂.toPresheafFiber X x P ≫ g.presheafFiber.app P =
@@ -53,29 +53,29 @@ private theorem toPresheafFiber_comp_presheafFiber_app {D : Type u} [Category.{v
 
 /-- **A morphism of points commutes with taking fibres after a change of coefficients.** -/
 @[reassoc]
-public theorem presheafFiber_app_comp_presheafFiberCompIso_hom_app (P : Cᵒᵖ ⥤ A) :
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.Hom.presheafFiber_app_comp_presheafFiberCompIso_hom_app (P : Cᵒᵖ ⥤ A) :
     f.presheafFiber.app (P ⋙ F) ≫ (Φ₁.presheafFiberCompIso F).hom.app P =
       (Φ₂.presheafFiberCompIso F).hom.app P ≫ F.map (f.presheafFiber.app P) := by
   refine Φ₂.presheafFiber_hom_ext fun X x => ?_
-  rw [reassoc_of% toPresheafFiber_comp_presheafFiber_app,
+  rw [reassoc_of% Stacks.CategoryTheory.GrothendieckTopology.Point.Hom.toPresheafFiber_comp_presheafFiber_app,
     Φ₁.toPresheafFiber_presheafFiberCompIso_hom_app,
     Φ₂.toPresheafFiber_presheafFiberCompIso_hom_app_assoc, ← F.map_comp,
-    toPresheafFiber_comp_presheafFiber_app]
+    Stacks.CategoryTheory.GrothendieckTopology.Point.Hom.toPresheafFiber_comp_presheafFiber_app]
 
 /-- **A morphism of points commutes with taking fibres of sheaves after a change of
 coefficients.** The comparison is `presheafFiberCompIso` at the underlying presheaf. -/
 @[reassoc]
-public theorem sheafFiber_app_comp_presheafFiberCompIso_hom_app [J.HasSheafCompose F]
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.Hom.sheafFiber_app_comp_presheafFiberCompIso_hom_app [J.HasSheafCompose F]
     (P : Sheaf J A) :
     f.sheafFiber.app ((sheafCompose J F).obj P) ≫ (Φ₁.presheafFiberCompIso F).hom.app P.obj =
       (Φ₂.presheafFiberCompIso F).hom.app P.obj ≫ F.map (f.sheafFiber.app P) :=
-  f.presheafFiber_app_comp_presheafFiberCompIso_hom_app F P.obj
+  _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.Hom.presheafFiber_app_comp_presheafFiberCompIso_hom_app F f P.obj
 
 end CategoryTheory.GrothendieckTopology.Point.Hom
 
 namespace Stacks.Frobenius
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {X : Scheme.{u}} {A : Type u'} [Category.{v'} A] [HasColimitsOfSize.{u, u} A]
   {B : Type u''} [Category.{v''} B] [HasColimitsOfSize.{u, u} B]
@@ -94,8 +94,8 @@ public theorem frobeniusStalk_sheafCompose_comp_presheafFiberCompIso_hom_app (y 
           P.obj =
       ((Scheme.pointSmallEtale (geometricPointAt X y).hom).presheafFiberCompIso F).hom.app P.obj ≫
         F.map (frobeniusStalk A X y P) :=
-  GrothendieckTopology.Point.Hom.sheafFiber_app_comp_presheafFiberCompIso_hom_app.{u, u, v', v'',
-    u + 1, u', u''} F (smallEtalePointHom X (frobeniusPointHom X y)) P
+  CategoryTheory.GrothendieckTopology.Point.Hom.sheafFiber_app_comp_presheafFiberCompIso_hom_app.{u, u, v', v'',
+    u + 1, u', u''} F (AlgebraicGeometry.smallEtalePointHom X (frobeniusPointHom X y)) P
 
 end Stacks.Frobenius
 

@@ -66,9 +66,10 @@ lifts. It is the lemma `exists_linearEquiv_of_natIso` of
 * [Stacks Project, Tag 06IH](https://stacks.math.columbia.edu/tag/06IH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-! ### Isomorphism classes along fibrewise bijections -/
 
@@ -237,7 +238,7 @@ namespace Deformation.Artin
 
 noncomputable section PresentationChange
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -618,3 +619,4 @@ end PresentationChange
 end Deformation.Artin
 
 end
+end Stacks

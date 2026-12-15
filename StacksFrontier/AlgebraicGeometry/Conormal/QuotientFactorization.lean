@@ -98,7 +98,7 @@ sections, which needs in addition that the ambient ideal lies in the ideal sheaf
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 
 universe u
@@ -279,7 +279,7 @@ through the identification `Ψ_U` of the given factorization and the identificat
 defining one, so precomposing with `Ψ_U` leaves exactly
 `Stacks.Immersion.conormalSheafSelfIso`. -/
 theorem conormalSheafFactorIso_hom_comp_conormalSheafIsoPullbackIdealSheaf_inv (U : X.Opens)
-    (i' : Z ⟶ U.toScheme) [IsClosedImmersion i'] [IsImmersion (i' ≫ U.ι)] :
+    (i' : Z ⟶ U.toScheme) [AlgebraicGeometry.IsClosedImmersion i'] [IsImmersion (i' ≫ U.ι)] :
     (conormalSheafFactorIso U i').hom ≫
         (Stacks.Conormal.conormalSheafIsoPullbackIdealSheaf (i' ≫ U.ι) U i' rfl).inv =
       (conormalSheafSelfIso (i' ≫ U.ι)).hom := by
@@ -302,7 +302,7 @@ factorization hypothesis is substituted.
 This is `Stacks.ClosedImmersion.idealSheafOfRestrictComparison_comp_unit` on sections, followed by
 `Stacks.Immersion.conormalSheafFactorIso_hom_comp_conormalSheafIsoPullbackIdealSheaf_inv`. -/
 theorem conormalQuotientMap_apply_idealSheafComparison (i : Z ⟶ X) [IsImmersion i] (U : X.Opens)
-    (i' : Z ⟶ U.toScheme) [IsClosedImmersion i'] (hfac : i' ≫ U.ι = i) (A : X.Opens)
+    (i' : Z ⟶ U.toScheme) [AlgebraicGeometry.IsClosedImmersion i'] (hfac : i' ≫ U.ι = i) (A : X.Opens)
     (T : Z.Opens) (hT : T ≤ i ⁻¹ᵁ A) (hT' : T ≤ i' ⁻¹ᵁ (U.ι ⁻¹ᵁ A))
     (y : (idealSheaf i.toLRSHom.toShHom).val.obj (op A)) :
     (conormalSheaf i.liftCoborder.toLRSHom.toShHom).val.map (homOfLE hT').op

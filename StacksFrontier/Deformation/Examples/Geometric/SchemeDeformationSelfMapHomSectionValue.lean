@@ -52,9 +52,10 @@ needed only on the source, since the perturbation takes its values in `𝒞_{X/P
 * [Stacks Project, Tag 0E3V](https://stacks.math.columbia.edu/tag/0E3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -141,3 +142,4 @@ theorem homSectionValue_comm_of_selfMap {S : Scheme.{u}}
 end Deformation.Examples
 
 end
+end Stacks

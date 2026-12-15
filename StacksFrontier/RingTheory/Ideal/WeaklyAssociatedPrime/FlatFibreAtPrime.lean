@@ -125,7 +125,7 @@ universe u v w t
 
 namespace Stacks.WeaklyAssociatedPrimes
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -310,8 +310,8 @@ local instance isNoetherianRing_quotient_maximalIdeal_localization
 /-- **`R_𝔭 → S_𝔭` is essentially of finite presentation.**  The ring `S_𝔭` is a localization of
 the base change `R_𝔭 ⊗_R S`, which is of finite presentation over `R_𝔭`. -/
 theorem essentiallyOfFinitePresentation_localization [Algebra.FinitePresentation R S] :
-    (algebraMap (Localization p.primeCompl)
-      (Localization (primeComplImage S p))).EssentiallyOfFinitePresentation := by
+    (RingHom.EssentiallyOfFinitePresentation (algebraMap (Localization p.primeCompl)
+      (Localization (primeComplImage S p)))) := by
   have : IsLocalization (primeComplImage S p) (Localization p.primeCompl ⊗[R] S) :=
     IsLocalization.tensorRight _ p.primeCompl
   let φ : Localization p.primeCompl ⊗[R] S →ₐ[Localization p.primeCompl]

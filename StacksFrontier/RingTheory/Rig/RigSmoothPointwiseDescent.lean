@@ -54,10 +54,11 @@ killed by a power of `I B`.
 * [Stacks Project, Tag 0GH6](https://stacks.math.columbia.edu/tag/0GH6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TopologicalRing Rig.CompletedPolynomialPresentation
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -609,3 +610,4 @@ theorem isRigEtale_of_forall_prime_exists_rigEtale
 end Rig
 
 end
+end Stacks

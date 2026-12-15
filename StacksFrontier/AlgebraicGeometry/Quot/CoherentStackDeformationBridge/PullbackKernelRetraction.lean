@@ -21,12 +21,13 @@ This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 08MQ](https://stacks.math.columbia.edu/tag/08MQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
@@ -35,8 +36,9 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 universe u vS uS wS vS' uS' wS' vT uT wT vT' uT' wT'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance 10000] smallEtaleRingedTopos_hasSheafCompose_forget_ringCat
   smallEtaleRingedTopos_hasSheafCompose_forget₂_commRingCat
@@ -135,3 +137,4 @@ theorem retraction_map_idealTensorMap_comp_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

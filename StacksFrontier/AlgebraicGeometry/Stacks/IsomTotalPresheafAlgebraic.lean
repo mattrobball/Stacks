@@ -58,17 +58,19 @@ is a comparison of two descriptions of one set and is not proved here.
 * [Stacks Project, Tag 06PP](https://stacks.math.columbia.edu/tag/06PP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
@@ -80,15 +82,15 @@ stack are groupoids. -/
 noncomputable abbrev isomorphismTotalPresheaf
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) :
     (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  PresheafOfCategories.elementsTotalPresheaf Z
-    (TwoFibreProductOver.DiagonalFibre.vertHomPresheaf 𝒳.val.isFiberedInGroupoids
+  CategoryTheory.PresheafOfCategories.elementsTotalPresheaf Z
+    (CategoryTheory.TwoFibreProductOver.DiagonalFibre.vertHomPresheaf 𝒳.val.isFiberedInGroupoids
       (isomorphismPairPoint B S hS Z hZ x₁ x₂).hom.w)
 
 /-- **Stacks 06PP: `Isom_𝒳(x₁, x₂)` as an object over `Z`.** -/
 noncomputable abbrev isomorphismSpaceOver
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) : Over Z :=
-  Over.mk (PresheafOfCategories.elementsTotalProj Z
-    (TwoFibreProductOver.DiagonalFibre.vertHomPresheaf 𝒳.val.isFiberedInGroupoids
+  Over.mk (CategoryTheory.PresheafOfCategories.elementsTotalProj Z
+    (CategoryTheory.TwoFibreProductOver.DiagonalFibre.vertHomPresheaf 𝒳.val.isFiberedInGroupoids
       (isomorphismPairPoint B S hS Z hZ x₁ x₂).hom.w))
 
 /-- **Stacks 06PP: the sheaf `Isom_𝒳(x₁, x₂)` on the big fppf site is an algebraic space over
@@ -114,16 +116,16 @@ over `W` are the pairs of a point `z` of `Z` over `W` and a vertical morphism
 noncomputable abbrev relativeIsomorphismTotalPresheaf (f : 𝒳 ⟶ 𝒴)
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) (α : x₁ ≫ f ⟶ x₂ ≫ f) :
     (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  PresheafOfCategories.elementsTotalPresheaf Z
-    (TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
+  CategoryTheory.PresheafOfCategories.elementsTotalPresheaf Z
+    (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
       𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
       (relativeIsomorphismTwistedPoint B S hS Z hZ f x₁ x₂ α).w f.hom.hom.w)
 
 /-- **Stacks 06PP, part (2): `Isom^α_{𝒳/𝒴}(x₁, x₂)` as an object over `Z`.** -/
 noncomputable abbrev relativeIsomorphismSpaceOver (f : 𝒳 ⟶ 𝒴)
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) (α : x₁ ≫ f ⟶ x₂ ≫ f) : Over Z :=
-  Over.mk (PresheafOfCategories.elementsTotalProj Z
-    (TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
+  Over.mk (CategoryTheory.PresheafOfCategories.elementsTotalProj Z
+    (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
       𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
       (relativeIsomorphismTwistedPoint B S hS Z hZ f x₁ x₂ α).w f.hom.hom.w))
 
@@ -161,3 +163,4 @@ theorem isAlgebraicSpace_relativeIsomorphismSpaceOver_left (f : 𝒳 ⟶ 𝒴)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

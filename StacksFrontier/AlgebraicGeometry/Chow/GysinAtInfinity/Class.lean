@@ -141,8 +141,8 @@ include hcompl htriv in
 /-- `infinityCap` commutes with proper pushforward along `h : T' ⟶ T`. -/
 theorem infinityCap_properChowPushforward {T T' : Scheme.{u}} (g : T ⟶ X)
     [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h]
-    (h' : pullback (gysinTripleInclusion L s ≫ π) (h ≫ g) ⟶
-      pullback (gysinTripleInclusion L s ≫ π) g)
+    (h' : Limits.pullback (gysinTripleInclusion L s ≫ π) (h ≫ g) ⟶
+      Limits.pullback (gysinTripleInclusion L s ≫ π) g)
     (sq : IsPullback (pullback.snd (gysinTripleInclusion L s ≫ π) (h ≫ g)) h' h
       (pullback.snd (gysinTripleInclusion L s ≫ π) g))
     (hfst : h' ≫ pullback.fst (gysinTripleInclusion L s ≫ π) g =
@@ -171,8 +171,8 @@ include hcompl htriv in
 theorem infinityCap_flatPullbackChow {T T' : Scheme.{u}} (g : T ⟶ X)
     [LocallyOfFiniteType g] (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (r : ℕ)
     (hr : AlgebraicGeometry.RelativeDimension h r)
-    (h' : pullback (gysinTripleInclusion L s ≫ π) (h ≫ g) ⟶
-      pullback (gysinTripleInclusion L s ≫ π) g)
+    (h' : Limits.pullback (gysinTripleInclusion L s ≫ π) (h ≫ g) ⟶
+      Limits.pullback (gysinTripleInclusion L s ≫ π) g)
     (sq : IsPullback (pullback.snd (gysinTripleInclusion L s ≫ π) (h ≫ g)) h' h
       (pullback.snd (gysinTripleInclusion L s ≫ π) g))
     (hfst : h' ≫ pullback.fst (gysinTripleInclusion L s ≫ π) g =
@@ -215,8 +215,8 @@ theorem infinityCap_gysin {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g]
     let L' := (Scheme.Modules.pullback (pullback.snd (gysinTripleInclusion L s ≫ π) g)).obj M
     let s' := AlgebraicGeometry.pullbackGlobalSections
       (pullback.snd (gysinTripleInclusion L s ≫ π) g) M t
-    let E := Stacks.Divisors.zeroScheme (pullback (gysinTripleInclusion L s ≫ π) g) L' s'
-    ∀ (e : pullback (gysinTripleInclusion L s ≫ π) (D.subschemeι ≫ g) ≅ E.subscheme)
+    let E := Stacks.Divisors.zeroScheme (Limits.pullback (gysinTripleInclusion L s ≫ π) g) L' s'
+    ∀ (e : Limits.pullback (gysinTripleInclusion L s ≫ π) (D.subschemeι ≫ g) ≅ E.subscheme)
       (_he : e.hom ≫ E.subschemeι =
         bivariantBaseChangeMap (gysinTripleInclusion L s ≫ π) g D.subschemeι)
       (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst (gysinTripleInclusion L s ≫ π) g ≫

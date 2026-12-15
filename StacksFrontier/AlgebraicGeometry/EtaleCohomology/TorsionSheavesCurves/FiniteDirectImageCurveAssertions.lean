@@ -50,8 +50,8 @@ of `F` on `X`, compatibly with restriction along cartesian squares. Consequently
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -277,7 +277,7 @@ theorem isIso_etaleAbelianBaseChange_of_isPullback [IsFinite f]
     IsIso (etaleAbelianBaseChange.{u, 0} f i j f' sq.w) := by
   have := small_single.{u} Y'
   obtain ⟨B, hB⟩ :=
-    BigEtaleSite.exists_contains_of_small ({X, Y, X', Y'} : Set AlgebraicGeometry.Scheme.{u})
+    AlgebraicGeometry.BigEtaleSite.exists_contains_of_small ({X, Y, X', Y'} : Set AlgebraicGeometry.Scheme.{u})
   have hX : B.Contains X := hB X (by simp)
   have hY : B.Contains Y := hB Y (by simp)
   have hX' : B.Contains X' := hB X' (by simp)
@@ -421,7 +421,7 @@ The restriction to `Z_{k'}` is restriction along the projection
 is restriction along the open immersion `U.ι`. Cohomology is `CategoryTheory.Sheaf.H` with
 coefficients in `AddCommGrpCat.{u + 1}`, the universe in which the sections of an abelian sheaf
 on the small étale site of a `Scheme.{u}` live. -/
-structure CurveCohomologyAssertions (B : BigEtaleSite.{u}) {k : Type u} [Field k]
+structure CurveCohomologyAssertions (B : AlgebraicGeometry.BigEtaleSite.{u}) {k : Type u} [Field k]
     {Z : Scheme.{u}} (hZ : B.Contains Z) (π : Z ⟶ Spec (.of k))
     (G : Sheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1}) : Prop where
   /-- **Statement (1), Tag 0A53.** The étale cohomology of `G` vanishes above degree two. -/
@@ -486,7 +486,7 @@ end ScalarExtensionSquare
 
 section Faithful
 
-variable (B : BigEtaleSite.{u}) {k : Type u} [Field k] {X Y : Scheme.{u}}
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {k : Type u} [Field k] {X Y : Scheme.{u}}
   (hX : B.Contains X) (hY : B.Contains Y)
 
 /-- Let `k` be a field, let `f : X ⟶ Y` be a finite morphism of schemes of finite type over `k`,
@@ -506,7 +506,7 @@ theorem curveCohomologyAssertions_smallEtaleDirectImageAb (π : Y ⟶ Spec (.of 
     CurveCohomologyAssertions B hY π ((smallEtaleDirectImageAb f).obj F) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (f ≫ π)
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace (f ≫ π)
-  have : IsNoetherian X := {}
+  have : AlgebraicGeometry.IsNoetherian X := {}
   refine
     { vanishing := fun q hq ↦
         subsingleton_smallEtaleDirectImageAb_of_isIntegralHom.{u, 0, u + 1} f q (h.vanishing q hq)

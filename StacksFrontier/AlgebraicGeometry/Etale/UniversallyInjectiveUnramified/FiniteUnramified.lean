@@ -35,6 +35,7 @@ cuts out the required affine neighbourhood.
 * [Stacks Project, Tag 04DG](https://stacks.math.columbia.edu/tag/04DG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -42,9 +43,10 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private lemma residueFieldMap_surjective_of_pure
-    {X S : Scheme.{u}} (f : X ⟶ S) [Unramified f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [Unramified f]
     (s : S) (x : X) (hxs : f x = s)
     (hpure :
       letI := ((S.residueFieldCongr hxs).inv ≫ f.residueFieldMap x).hom.toAlgebra
@@ -145,7 +147,7 @@ private lemma exists_awayMap_surjective_of_localRingHom_surjective
 extension is a closed immersion over some neighbourhood of the point in the target. -/
 @[stacks 04DG]
 public theorem exists_open_restrict_isClosedImmersion_of_finite_unramified_fiber_eq_singleton
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f] [Unramified f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsFinite f] [Unramified f]
     (s : S) (x : X) (hfiber : f ⁻¹' {s} = {x})
     (hpure :
       let hxs : f x = s := by
@@ -153,7 +155,7 @@ public theorem exists_open_restrict_isClosedImmersion_of_finite_unramified_fiber
         simpa only [Set.mem_preimage, Set.mem_singleton_iff] using this
       letI := ((S.residueFieldCongr hxs).inv ≫ f.residueFieldMap x).hom.toAlgebra
       IsPurelyInseparable (S.residueField s) (X.residueField x)) :
-    ∃ U : S.Opens, s ∈ U ∧ IsClosedImmersion (f ∣_ U) := by
+    ∃ U : S.Opens, s ∈ U ∧ AlgebraicGeometry.IsClosedImmersion (f ∣_ U) := by
   have hxs : f x = s := by
     have hx : x ∈ f ⁻¹' {s} := by simp [hfiber]
     simpa only [Set.mem_preimage, Set.mem_singleton_iff] using hx
@@ -165,9 +167,9 @@ public theorem exists_open_restrict_isClosedImmersion_of_finite_unramified_fiber
     simpa [Category.assoc] using hz
   obtain ⟨_, ⟨V, hV, rfl⟩, hsV, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ s) isOpen_univ
-  change IsAffineOpen V at hV
+  change AlgebraicGeometry.IsAffineOpen V at hV
   let W : X.Opens := f ⁻¹ᵁ V
-  have hW : IsAffineOpen W := hV.preimage f
+  have hW : AlgebraicGeometry.IsAffineOpen W := hV.preimage f
   have hxW : x ∈ W := by
     change f x ∈ V
     simpa [hxs] using hsV
@@ -181,7 +183,7 @@ public theorem exists_open_restrict_isClosedImmersion_of_finite_unramified_fiber
   let : q.IsPrime := qpt.isPrime
   let pI : Ideal A := ppt.asIdeal
   have hqOver : q.LiesOver pI := by
-    have hcomap := IsAffineOpen.comap_primeIdealOf_appLE V hV W hW le_rfl hxW
+    have hcomap := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V hV W hW le_rfl hxW
     have hideal : q.comap φ = pI := congrArg PrimeSpectrum.asIdeal hcomap
     refine ⟨?_⟩
     simpa [Ideal.under, RingHom.algebraMap_toAlgebra] using hideal.symm
@@ -196,29 +198,29 @@ public theorem exists_open_restrict_isClosedImmersion_of_finite_unramified_fiber
     let y : X := yW.val
     have hyW : y ∈ W := yW.property
     have hySpec : hW.isoSpec.hom.base yW = qpt' :=
-      (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso hW.isoSpec)).apply_symm_apply qpt'
+      (TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso hW.isoSpec)).apply_symm_apply qpt'
     have hqy : (hW.primeIdealOf ⟨y, hyW⟩).comap φ = qpt'.comap φ := by
       apply congrArg (fun z : PrimeSpectrum B => z.comap φ)
       apply PrimeSpectrum.ext
       change (hW.isoSpec.hom.base yW).asIdeal = qpt'.asIdeal
-      simpa [IsAffineOpen.primeIdealOf] using congrArg PrimeSpectrum.asIdeal hySpec
+      simpa [AlgebraicGeometry.IsAffineOpen.primeIdealOf] using congrArg PrimeSpectrum.asIdeal hySpec
     have hcomapEq : qpt'.comap φ = ppt := by
       apply PrimeSpectrum.ext
       change Ideal.comap φ q' = pI
       simpa [Ideal.under, RingHom.algebraMap_toAlgebra] using (q'.over_def pI).symm
     have hprimeY : hV.primeIdealOf ⟨f y, hyW⟩ = ppt := by
-      have h := IsAffineOpen.comap_primeIdealOf_appLE V hV W hW le_rfl hyW
+      have h := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V hV W hW le_rfl hyW
       exact h.symm.trans (hqy.trans hcomapEq)
     have hprimeW : hW.primeIdealOf ⟨y, hyW⟩ = qpt' := by
       have hyW_eq : yW = ⟨y, hyW⟩ := by rfl
       have htmp := (congrArg hW.isoSpec.hom.base hyW_eq).symm.trans hySpec
       apply PrimeSpectrum.ext
-      simpa only [IsAffineOpen.primeIdealOf] using
-        congrArg (fun z : ↥(Spec B) => z.asIdeal) htmp
+      simpa only [AlgebraicGeometry.IsAffineOpen.primeIdealOf] using
+        congrArg (fun z : ↥(AlgebraicGeometry.Spec B) => z.asIdeal) htmp
     have hpoint : (⟨f y, hyW⟩ : V) = ⟨f x, hxW⟩ := by
       have hinv := congrArg hV.fromSpec hprimeY
       apply Subtype.ext
-      simpa only [ppt, IsAffineOpen.fromSpec_primeIdealOf] using hinv
+      simpa only [ppt, AlgebraicGeometry.IsAffineOpen.fromSpec_primeIdealOf] using hinv
     have hyx : (y : X) = x := by
       have hbase : f y = s := by simpa [hxs] using congrArg Subtype.val hpoint
       have hyfiber : (y : X) ∈ f ⁻¹' {s} := by simp [Set.mem_preimage, hbase]
@@ -239,7 +241,7 @@ public theorem exists_open_restrict_isClosedImmersion_of_finite_unramified_fiber
   let : Algebra.Unramified A B := by
     have h := (unramified_tfae f).out 1 2
     exact h.mp (inferInstance : Unramified f) W hW V hV le_rfl
-  let eStalk := IsAffineOpen.arrowStalkMapIso f V hV W hW le_rfl hxW
+  let eStalk := AlgebraicGeometry.IsAffineOpen.arrowStalkMapIso f V hV W hW le_rfl hxW
   let e₁ := (asIso eStalk.hom.left).commRingCatIsoToRingEquiv
   let e₂ := (asIso eStalk.hom.right).commRingCatIsoToRingEquiv
   have hcomm : (Localization.localRingHom pI q φ (q.over_def pI)).comp e₁.toRingHom =
@@ -253,7 +255,7 @@ public theorem exists_open_restrict_isClosedImmersion_of_finite_unramified_fiber
   obtain ⟨r, hr, haway⟩ := exists_awayMap_surjective_of_localRingHom_surjective
     pI q hqUnique hlocal
   let U := S.basicOpen r
-  have hU : IsAffineOpen U := hV.basicOpen r
+  have hU : AlgebraicGeometry.IsAffineOpen U := hV.basicOpen r
   have hsU : s ∈ U := by
     have hprimeS : hV.primeIdealOf ⟨s, hsV⟩ = ppt :=
       congrArg hV.primeIdealOf (Subtype.ext hxs.symm)
@@ -264,8 +266,8 @@ public theorem exists_open_restrict_isClosedImmersion_of_finite_unramified_fiber
       rw [← hV.fromSpec_image_basicOpen r]
       exact ⟨hV.primeIdealOf ⟨s, hsV⟩, hmem, rfl⟩
     simpa only [hV.fromSpec_primeIdealOf] using h'
-  let : IsAffine (f ⁻¹ᵁ U).toScheme := hU.preimage f
-  let : IsAffine U.toScheme := hU
+  let : AlgebraicGeometry.IsAffine (f ⁻¹ᵁ U).toScheme := hU.preimage f
+  let : AlgebraicGeometry.IsAffine U.toScheme := hU
   have halg : algebraMap A B = (f.app V).hom := by
     rw [RingHom.algebraMap_toAlgebra]
     ext z
@@ -274,7 +276,7 @@ public theorem exists_open_restrict_isClosedImmersion_of_finite_unramified_fiber
     simp
   rw [halg] at haway
   have hsurjLE : Function.Surjective ((f.appLE U (f ⁻¹ᵁ U) le_rfl).hom) := by
-    rw [Scheme.Hom.appLE, hV.app_basicOpen_eq_away_map f hW r]
+    rw [AlgebraicGeometry.Scheme.Hom.appLE, hV.app_basicOpen_eq_away_map f hW r]
     let := hV.isLocalization_basicOpen r
     let := hW.isLocalization_basicOpen (f.app V r)
     let eSrc : Localization.Away r ≃ₐ[A] Γ(S, S.basicOpen r) :=
@@ -317,23 +319,24 @@ public theorem exists_open_restrict_isClosedImmersion_of_finite_unramified_fiber
         _ = z := by rw [hy]; exact eTgt.apply_symm_apply z
     let e :=
       (asIso (X.presheaf.map
-        (eqToHom (Scheme.preimage_basicOpen f r)).op)).commRingCatIsoToRingEquiv
+        (eqToHom (AlgebraicGeometry.Scheme.preimage_basicOpen f r)).op)).commRingCatIsoToRingEquiv
     simp only [homOfLE_refl, op_id, CommRingCat.hom_comp]
     have hid : Function.Surjective
         (CommRingCat.Hom.hom (X.presheaf.map (𝟙 (Opposite.op (f ⁻¹ᵁ U))))) :=
       fun z => ⟨z, by simp⟩
     exact hid.comp (e.surjective.comp hawayBasic)
   have hsurj : Function.Surjective ((f ∣_ U).appTop) := by
-    rw [← Scheme.Hom.resLE_eq_morphismRestrict]
+    rw [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
     change Function.Surjective (((f.resLE U (f ⁻¹ᵁ U) le_rfl).app ⊤).hom)
-    rw [Scheme.Hom.resLE_app_top]
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_app_top]
     let eU := U.topIso.commRingCatIsoToRingEquiv
     let eW := (f ⁻¹ᵁ U).topIso.commRingCatIsoToRingEquiv
     change Function.Surjective
       (eW.symm.toRingHom.comp ((f.appLE U (f ⁻¹ᵁ U) le_rfl).hom.comp eU.toRingHom))
     exact (eW.symm.surjective.comp (hsurjLE.comp eU.surjective))
-  exact ⟨U, hsU, IsClosedImmersion.of_surjective_of_isAffine (f ∣_ U) hsurj⟩
+  exact ⟨U, hsU, AlgebraicGeometry.IsClosedImmersion.of_surjective_of_isAffine (f ∣_ U) hsurj⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -19,9 +19,10 @@ descent object, and the projections of the inverse limit detect surjectivity.
 * [Stacks Project, Tag 06T2](https://stacks.math.columbia.edu/tag/06T2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w uF vF
 
@@ -246,3 +247,4 @@ theorem surjective_base_of_hom_to_stageBaseTowerFormalObject
 end Deformation
 
 end
+end Stacks

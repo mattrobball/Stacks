@@ -141,7 +141,7 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{ww} RingCat.{ww})] in
 /-- Taking the underlying sheaf of sets of a sheaf of commutative rings in one step agrees with
 forgetting commutativity first. -/
 lemma ringSheaf_ringSheaf_eq_underlyingRingSheaf (O : Sheaf J CommRingCat.{ww}) :
-    Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O) = Stacks.underlyingRingSheaf J O :=
+    CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O) = Stacks.underlyingRingSheaf J O :=
   rfl
 
 end Underlying
@@ -224,8 +224,8 @@ structure PushforwardCommRingModuleData
   /-- Identification with the canonical direct image, as a sheaf of commutative rings. -/
   ringIso : ring ≅ (pushforwardCommRingFunctor f).obj O
   /-- The underlying sheaf of a pushed-forward module is naturally its direct-image sheaf. -/
-  moduleIso : moduleFunctor ⋙ Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf ring) ≅
-    Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf O) ⋙ f.pushforward
+  moduleIso : moduleFunctor ⋙ CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf ring) ≅
+    CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf O) ⋙ f.pushforward
   /-- The canonical product comparison for the underlying ring and module sheaves. -/
   productIso (G : SheafOfModules.{ww} (SheafOfModules.Tensor.ringSheaf O)) :
     f.pushforward.obj (Stacks.underlyingRingSheaf J O ⨯ Stacks.underlyingModuleSheaf J G) ≅
@@ -343,10 +343,10 @@ noncomputable def pushforwardCommRingModule
     (Stacks.underlyingModuleSheaf J G)
   productIso_hom_fst G := pushforwardProdIso_hom_fst f _ _
   productIso_hom_snd G := pushforwardProdIso_hom_snd f _ _
-  sourceAction G := Sheaf.moduleSMulHom (SheafOfModules.Tensor.ringSheaf O) G
+  sourceAction G := CategoryTheory.Sheaf.moduleSMulHom (SheafOfModules.Tensor.ringSheaf O) G
   sourceAction_apply _ _ _ := rfl
   action G :=
-    Sheaf.moduleSMulHom (SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor f).obj O))
+    CategoryTheory.Sheaf.moduleSMulHom (SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor f).obj O))
       ((pushforwardModuleFunctor f (SheafOfModules.Tensor.ringSheaf O)).obj G)
   action_apply _ _ _ := rfl
   action_eq G := by

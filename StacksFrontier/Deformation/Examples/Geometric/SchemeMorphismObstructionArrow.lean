@@ -121,9 +121,10 @@ target has to be the twisted one for the statement to be about the source's obst
 * [Stacks Project, Tag 08U8](https://stacks.math.columbia.edu/tag/08U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.RingedSpaceThickening
 
 universe u
@@ -353,7 +354,7 @@ variable
     (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY)))
   (M : FGModuleCat.{u} k)
   (hkf : Stacks.Cohomology.KFlatDerivedPullback.KFlatComplex Y.toRingedSpace
-    (RingedSpace.naiveCotangentComplex pY.toLRSHom.toShHom))
+    (AlgebraicGeometry.RingedSpace.naiveCotangentComplex pY.toLRSHom.toShHom))
   (ξ : (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pX)).Fiber
         ((squareZeroExtensionArtinian.{u, u, u} Λ k).obj M) →
       (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk pY)).Fiber
@@ -418,3 +419,4 @@ end DerivedPullback
 end Deformation.Examples
 
 end
+end Stacks

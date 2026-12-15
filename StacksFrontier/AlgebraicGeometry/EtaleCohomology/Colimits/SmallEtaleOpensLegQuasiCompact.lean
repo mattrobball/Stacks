@@ -163,7 +163,7 @@ small cofiltered model exactly as
 form; see the implementation notes of
 `StacksFrontier/AlgebraicGeometry/LimitUniverse/AffineTransitionLimit.lean`. The one-sided form is
 what a consumer with only one quasi-compact open has, and the two-sided form does not cover it. -/
-public theorem exists_map_preimage_le_map_preimage_of_initiallySmall {I : Type uI}
+public theorem _root_.Stacks.AlgebraicGeometry.exists_map_preimage_le_map_preimage_of_initiallySmall {I : Type uI}
     [Category.{v} I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
     [IsCofiltered I] [LocallySmall.{u} I] [InitiallySmall.{u} I]
     [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
@@ -254,9 +254,9 @@ public theorem exists_isCompact_le_map_preimage (hc : IsLimit c) (i : Iᵒᵖ)
     (hW : IsCompact ((conePi c i ⁻¹ᵁ W : (c.pt).Opens) : Set c.pt)) :
     ∃ (j : Iᵒᵖ) (a : j ⟶ i) (V : (D.obj j).Opens), IsCompact (V : Set (D.obj j)) ∧
       V ≤ D.map a ⁻¹ᵁ W ∧ conePi c j ⁻¹ᵁ V = conePi c j ⁻¹ᵁ (D.map a ⁻¹ᵁ W) := by
-  have : InitiallySmall.{max u v} Iᵒᵖ := initiallySmall_of_small_of_locallySmall.{max u v} Iᵒᵖ
+  have : InitiallySmall.{max u v} Iᵒᵖ := CategoryTheory.initiallySmall_of_small_of_locallySmall.{max u v} Iᵒᵖ
   obtain ⟨k, V₀, hV₀c, hV₀⟩ :=
-    exists_preimage_eq_of_initiallySmall D c hc (conePi c i ⁻¹ᵁ W) hW
+    AlgebraicGeometry.exists_preimage_eq_of_initiallySmall D c hc (conePi c i ⁻¹ᵁ W) hW
   replace hV₀ : conePi c k ⁻¹ᵁ V₀ = conePi c i ⁻¹ᵁ W := hV₀
   obtain ⟨m, a, b, -⟩ := IsCofilteredOrEmpty.cone_objs i k
   have hpre : conePi c m ⁻¹ᵁ (D.map b ⁻¹ᵁ V₀) = conePi c m ⁻¹ᵁ (D.map a ⁻¹ᵁ W) := by
@@ -264,7 +264,7 @@ public theorem exists_isCompact_le_map_preimage (hc : IsLimit c) (i : Iᵒᵖ)
   have hV₁c : IsCompact ((D.map b ⁻¹ᵁ V₀ : (D.obj m).Opens) : Set (D.obj m)) :=
     QuasiCompact.isCompact_preimage _ V₀.isOpen hV₀c
   obtain ⟨n, d, hd⟩ :=
-    exists_map_preimage_le_map_preimage_of_initiallySmall D c hc hV₁c hpre.le
+    AlgebraicGeometry.exists_map_preimage_le_map_preimage_of_initiallySmall D c hc hV₁c hpre.le
   refine ⟨n, d ≫ a, D.map d ⁻¹ᵁ (D.map b ⁻¹ᵁ V₀),
     QuasiCompact.isCompact_preimage _ (D.map b ⁻¹ᵁ V₀).isOpen hV₁c,
     by rwa [CategoryTheory.Functor.map_comp, Scheme.Hom.comp_preimage], ?_⟩

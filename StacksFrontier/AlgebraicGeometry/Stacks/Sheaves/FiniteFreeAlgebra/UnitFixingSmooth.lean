@@ -30,13 +30,15 @@ is a smooth affine group scheme over `Spec(ℤ)` (Stacks 05YQ).
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A unit modulo a square-zero ideal is a unit.** If `φ` is a surjective ring homomorphism
 whose kernel has square zero and `φ x` is a unit, then `x` is a unit. -/
@@ -221,12 +223,12 @@ theorem smooth_unitFixingCoordinateRing :
 /-- **Part of Stacks 05YQ: the group `G` is smooth over `Spec(ℤ)`.** The unit-fixing subgroup
 scheme of `GL_d` is a smooth affine scheme over the integers. -/
 theorem smooth_unitFixingScheme :
-    Smooth (specULiftZIsTerminal.from (unitFixingScheme.{u} d)) := by
-  have he : specULiftZIsTerminal.from (unitFixingScheme.{u} d) =
-      Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Smooth (AlgebraicGeometry.specULiftZIsTerminal.from (unitFixingScheme.{u} d)) := by
+  have he : AlgebraicGeometry.specULiftZIsTerminal.from (unitFixingScheme.{u} d) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap (ULift.{u} ℤ) (unitFixingCoordinateRing.{u} d))) :=
-    specULiftZIsTerminal.hom_ext _ _
-  rw [he, HasRingHomProperty.Spec_iff (P := @Smooth)]
+    AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
+  rw [he, AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Smooth)]
   exact RingHom.smooth_algebraMap.mpr (smooth_unitFixingCoordinateRing.{u} d)
 
 end FiniteFreeAlgebra
@@ -234,3 +236,4 @@ end FiniteFreeAlgebra
 end AlgebraicGeometry
 
 end
+end Stacks

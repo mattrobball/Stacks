@@ -76,20 +76,22 @@ hypothesis.
 * [Stacks Project, Tag 04R3](https://stacks.math.columbia.edu/tag/04R3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 01T8.** If a composite of morphisms of schemes is locally of finite
 type, then so is its first factor. -/
 @[stacks 01T8, ega "IV 1.3.4"]
-theorem LocallyOfFiniteType.of_comp {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
-    (h : LocallyOfFiniteType (f ≫ g)) : LocallyOfFiniteType f :=
-  HasRingHomProperty.of_comp (P := @LocallyOfFiniteType.{u}) (Q := RingHom.FiniteType)
+theorem LocallyOfFiniteType.of_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
+    (h : AlgebraicGeometry.LocallyOfFiniteType (f ≫ g)) : AlgebraicGeometry.LocallyOfFiniteType f :=
+  AlgebraicGeometry.HasRingHomProperty.of_comp (P := @AlgebraicGeometry.LocallyOfFiniteType.{u}) (Q := RingHom.FiniteType)
     (fun _ _ hfg => RingHom.FiniteType.of_comp_finiteType hfg) h
 
 /-- Being locally of finite type is local on the source for the étale topology.
@@ -98,31 +100,31 @@ This is the étale case of Tag 036H applied to local finite type. Its only non-f
 Tag 0367, the descent of finite type along a faithfully flat ring map of finite presentation. -/
 instance LocallyOfFiniteType.isLocalAtSource_etalePrecoverage :
     MorphismProperty.IsLocalAtSource
-      (@LocallyOfFiniteType : MorphismProperty Scheme.{u}) Scheme.etalePrecoverage :=
+      (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.etalePrecoverage :=
   letI : MorphismProperty.RespectsLeft
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
-      (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     { precomp := fun i hi f hf => by
-        have : Etale i := hi
-        have : LocallyOfFiniteType f := hf
+        have : AlgebraicGeometry.Etale i := hi
+        have : AlgebraicGeometry.LocallyOfFiniteType f := hf
         exact inferInstance }
-  letI : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
-  letI : IsZariskiLocalAtTarget (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget
-      (P := @LocallyOfFiniteType.{u}) (Q := RingHom.FiniteType)
-  isLocalAtSource_etale_of_affine_descent (@LocallyOfFiniteType.{u})
+  letI : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+  letI : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget
+      (P := @AlgebraicGeometry.LocallyOfFiniteType.{u}) (Q := RingHom.FiniteType)
+  isLocalAtSource_etale_of_affine_descent (@AlgebraicGeometry.LocallyOfFiniteType.{u})
     fun {_X' _X _Y} _ _ _ g f hg hg' hcomp => by
-      have : Surjective g := hg
-      have : Etale g := hg'
-      have : LocallyOfFiniteType (g ≫ f) := hcomp
-      rw [HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)]
+      have : AlgebraicGeometry.Surjective g := hg
+      have : AlgebraicGeometry.Etale g := hg'
+      have : AlgebraicGeometry.LocallyOfFiniteType (g ≫ f) := hcomp
+      rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)]
       refine RingHom.finiteType_of_comp_of_faithfullyFlat_of_finitePresentation
         (f := f.appTop.hom) (g := g.appTop.hom) ?_ ?_
-        (Scheme.Hom.finitePresentation_appTop g)
-      · simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
-          HasRingHomProperty.appTop (@LocallyOfFiniteType.{u}) (g ≫ f) hcomp
-      · exact (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp
+        (AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop g)
+      · simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
+          AlgebraicGeometry.HasRingHomProperty.appTop (@AlgebraicGeometry.LocallyOfFiniteType.{u}) (g ≫ f) hcomp
+      · exact (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp
           ⟨inferInstance, inferInstance⟩
 
 /-- Postcomposition with an étale morphism preserves local finite type: an étale morphism is
@@ -130,11 +132,11 @@ locally of finite type, and the property is stable under composition. -/
 @[ega "IV 1.3.4" "(ii), special case"]
 theorem LocallyOfFiniteType.respectsRight_etale :
     MorphismProperty.RespectsRight
-      (@LocallyOfFiniteType : MorphismProperty Scheme.{u})
-      (@Etale : MorphismProperty Scheme.{u}) where
+      (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   postcomp i hi f hf := by
-    have : Etale i := hi
-    have : LocallyOfFiniteType f := hf
+    have : AlgebraicGeometry.Etale i := hi
+    have : AlgebraicGeometry.LocallyOfFiniteType f := hf
     exact inferInstance
 
 /-- **Stacks Project, Tag 04R3, the case of being locally of finite type.** Being a morphism of
@@ -142,10 +144,11 @@ schemes locally of finite type is étale local on the source and target. -/
 @[stacks 04R3 "locally finite type"]
 theorem LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget :
     IsEtaleLocalOnSourceAndTarget
-      (@LocallyOfFiniteType : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   let := LocallyOfFiniteType.respectsRight_etale.{u}
   IsEtaleLocalOnSourceAndTarget.of_isLocalAtSource _
 
 end AlgebraicGeometry
 
 end
+end Stacks

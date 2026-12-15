@@ -52,14 +52,16 @@ no statement about it can be deduced from Stacks 04WC.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type u₂} [Category.{v₂} 𝒟]
-  {𝒮 : Type u₃} [Category.{v₃} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒟 : Type u₂} [CategoryTheory.Category.{v₂} 𝒟]
+  {𝒮 : Type u₃} [CategoryTheory.Category.{v₃} 𝒮]
 
 namespace StrictPullback
 
@@ -70,7 +72,7 @@ This is a special case of Stacks 04WC, which is
 `CategoryTheory.StrictPullback.isStack_structureFunctor_toGrothendieck`: Stacks 00VH and 00WU
 ask for the fibre products of the members of a covering only, and for their preservation by `u`
 only. -/
-theorem isStack_structureFunctor (J : GrothendieckTopology 𝒞) (K : GrothendieckTopology 𝒟)
+theorem isStack_structureFunctor (J : CategoryTheory.GrothendieckTopology 𝒞) (K : CategoryTheory.GrothendieckTopology 𝒟)
     (u : 𝒞 ⥤ 𝒟) [u.IsContinuous J K] [HasPullbacks 𝒞] [PreservesLimitsOfShape WalkingCospan u]
     (p : 𝒮 ⥤ 𝒟) (hp : Functor.IsStack p K) :
     Functor.IsStack (structureFunctor u p) J :=
@@ -84,19 +86,19 @@ theorem isStack_structureFunctor (J : GrothendieckTopology 𝒞) (K : Grothendie
 of `u^p𝒮` over `U` is an object of `𝒮` over `u U`, and a morphism of `u^p𝒮` is determined by its
 `𝒞`-component together with its `𝒮`-component. No topology and no continuity is involved. -/
 theorem isFiberedInGroupoids_structureFunctor (u : 𝒞 ⥤ 𝒟) (p : 𝒮 ⥤ 𝒟)
-    (hp : p.IsFiberedInGroupoids) : (structureFunctor u p).IsFiberedInGroupoids where
+    (hp : (Functor.IsFiberedInGroupoids p)) : (Functor.IsFiberedInGroupoids (structureFunctor u p)) where
   exists_lift {V U} a X hX := by
     obtain ⟨y, β, hβ⟩ := hp.exists_lift (u.map a) X.fib (X.over.trans (congrArg u.obj hX))
     have := hβ
-    have hy : p.obj y = u.obj V := IsHomLift.domain_eq p (u.map a) β
-    have hlift : p.IsHomLift (u.map (a ≫ eqToHom hX.symm)) β := by
-      rw [u.map_comp, eqToHom_map]
-      exact (IsHomLift.lift_comp_eqToHom_iff p (u.map a) β _).2 hβ
-    refine ⟨⟨V, y, hy⟩, homMk' (X := ⟨V, y, hy⟩) (a ≫ eqToHom hX.symm) β hlift, ?_⟩
-    exact IsHomLift.of_fac' (structureFunctor u p) a _ rfl hX (by simp)
+    have hy : p.obj y = u.obj V := CategoryTheory.IsHomLift.domain_eq p (u.map a) β
+    have hlift : p.IsHomLift (u.map (a ≫ CategoryTheory.eqToHom hX.symm)) β := by
+      rw [u.map_comp, CategoryTheory.eqToHom_map]
+      exact (CategoryTheory.IsHomLift.lift_comp_eqToHom_iff p (u.map a) β _).2 hβ
+    refine ⟨⟨V, y, hy⟩, homMk' (X := ⟨V, y, hy⟩) (a ≫ CategoryTheory.eqToHom hX.symm) β hlift, ?_⟩
+    exact CategoryTheory.IsHomLift.of_fac' (structureFunctor u p) a _ rfl hX (by simp)
   unique_lift {X Y Z} φ ψ f hf := by
     have hf' : (f : Z.base ⟶ Y.base) ≫ φ.base = ψ.base := hf
-    have hcompat : (eqToHom Z.over ≫ u.map (f : Z.base ⟶ Y.base) ≫ eqToHom Y.over.symm) ≫
+    have hcompat : (CategoryTheory.eqToHom Z.over ≫ u.map (f : Z.base ⟶ Y.base) ≫ CategoryTheory.eqToHom Y.over.symm) ≫
         p.map φ.fib = p.map ψ.fib := by
       rw [φ.over, ψ.over, ← hf']
       simp [u.map_comp]
@@ -112,15 +114,16 @@ products that preserves them.
 
 This is a special case of Stacks 04WD, which is
 `CategoryTheory.StrictPullback.isStack_isFiberedInGroupoids_structureFunctor_toGrothendieck`. -/
-theorem isStack_isFiberedInGroupoids_structureFunctor (J : GrothendieckTopology 𝒞)
-    (K : GrothendieckTopology 𝒟) (u : 𝒞 ⥤ 𝒟) [u.IsContinuous J K] [HasPullbacks 𝒞]
+theorem isStack_isFiberedInGroupoids_structureFunctor (J : CategoryTheory.GrothendieckTopology 𝒞)
+    (K : CategoryTheory.GrothendieckTopology 𝒟) (u : 𝒞 ⥤ 𝒟) [u.IsContinuous J K] [HasPullbacks 𝒞]
     [PreservesLimitsOfShape WalkingCospan u] (p : 𝒮 ⥤ 𝒟) (hp : Functor.IsStack p K)
-    (hp' : p.IsFiberedInGroupoids) :
+    (hp' : (Functor.IsFiberedInGroupoids p)) :
     Functor.IsStack (structureFunctor u p) J ∧
-      (structureFunctor u p).IsFiberedInGroupoids :=
+      (Functor.IsFiberedInGroupoids (structureFunctor u p)) :=
   ⟨isStack_structureFunctor J K u p hp, isFiberedInGroupoids_structureFunctor u p hp'⟩
 
 
 end StrictPullback
 
 end CategoryTheory
+end Stacks

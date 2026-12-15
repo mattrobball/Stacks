@@ -33,7 +33,8 @@ every choice of `t` and `t'`, hence for the homomorphisms of the source whatever
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v u' v' u'' v'' w
 
@@ -63,3 +64,4 @@ public theorem inducedHom_comp_eq_one_iff_forall_isFiniteCoproductOfTerminal
   exact comp_hom_eq_one_iff_forall_isFiniteCoproductOfTerminal F F' F'' H H' t t' d d'
 
 end CategoryTheory
+end Stacks

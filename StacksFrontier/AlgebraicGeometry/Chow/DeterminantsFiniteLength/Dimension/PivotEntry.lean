@@ -16,9 +16,11 @@ at which a given element first appears in the span of an admissible sequence.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 universe u v w
 
 lemma finite_determinant_of_spanning
@@ -535,3 +537,4 @@ noncomputable def choosePivotEntry
 end Module.FiniteLength
 
 end
+end Stacks

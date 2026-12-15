@@ -106,6 +106,7 @@ Without those the kernel and the cokernel of a morphism of `𝒜`-modules do not
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -113,15 +114,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 noncomputable section
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
 
 /-- **Extension of scalars along the structure map `f♯ : 𝒪_X ⟶ 𝒜`** of Stacks 03G8, for
@@ -168,9 +170,9 @@ it is the pullback of that module by
 `AlgebraicGeometry.Space.directImageAlgebraPullbackExtendScalarsIso`, and the pullback of a
 quasi-coherent module is quasi-coherent. -/
 theorem isQuasicoherentOnSite_directImageAlgebraPullback_extendScalars
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
-    ((directImageAlgebraPullback B S hS f).obj
-      ((directImageAlgebraExtendScalars B S hS f).obj F)).IsQuasicoherentOnSite :=
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((directImageAlgebraPullback B S hS f).obj
+      ((directImageAlgebraExtendScalars B S hS f).obj F))) :=
   (SheafOfModules.isQuasicoherentOnSite _).prop_of_iso
     ((directImageAlgebraPullbackExtendScalarsIso B S hS f).app F).symm
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f F hF)
@@ -196,9 +198,9 @@ preserves quasi-coherence**, as a statement: the single input of
 
 This is `𝒢 ↦ 𝒜 ⊗_{𝒪_X} 𝒢` preserving quasi-coherence. -/
 def ExtendScalarsPreservesQuasicoherence : Prop :=
-  ∀ F : Modules.{u, u} B S hS X.obj X.property, F.IsQuasicoherentOnSite →
-    ((directImageAlgebraRestrictScalars B S hS f).obj
-      ((directImageAlgebraExtendScalars B S hS f).obj F)).IsQuasicoherentOnSite
+  ∀ F : Modules.{u, u} B S hS X.obj X.property, (Stacks.SheafOfModules.IsQuasicoherentOnSite F) →
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((directImageAlgebraRestrictScalars B S hS f).obj
+      ((directImageAlgebraExtendScalars B S hS f).obj F)))
 
 /-- **The quasi-inverse of Stacks 08AI preserves quasi-coherence, given
 `AlgebraicGeometry.Space.ExtendScalarsPreservesQuasicoherence`.**  For an affine morphism
@@ -216,8 +218,8 @@ theorem isQuasicoherentOnSite_directImageAlgebraPullback_of_extendScalars
     (hf : IsAffineHom B S hS f.hom)
     (hE : ExtendScalarsPreservesQuasicoherence B S hS f)
     (G : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f))
-    (hG : G.IsQuasicoherentOnSite) :
-    ((directImageAlgebraPullback B S hS f).obj G).IsQuasicoherentOnSite := by
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((directImageAlgebraPullback B S hS f).obj G)) := by
   let : Abelian (SheafOfModules.{u} (structureRingSheafDirectImage B S hS f)) :=
     SheafOfModules.instAbelian _
   let : PreservesColimitsOfSize.{0, 0} (directImageAlgebraPullback B S hS f) :=
@@ -226,11 +228,11 @@ theorem isQuasicoherentOnSite_directImageAlgebraPullback_of_extendScalars
     Stacks.AlgebraicGeometry.QcohOverAlgebra.preservesFiniteLimits_restrictScalars.{u}
       (structureSharp B S hS f)
   set ε := (directImageAlgebraExtendRestrictAdjunction B S hS f).counit.app G with hε
-  have hRsG : ((directImageAlgebraRestrictScalars B S hS f).obj G).IsQuasicoherentOnSite :=
+  have hRsG : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((directImageAlgebraRestrictScalars B S hS f).obj G)) :=
     (isQuasicoherentOnSite_restrictScalars_structureSharp_iff B S hS f hf G).2 hG
   have hRsERsG := hE _ hRsG
-  have hRsK : ((directImageAlgebraRestrictScalars B S hS f).obj
-      (kernel ε)).IsQuasicoherentOnSite := by
+  have hRsK : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((directImageAlgebraRestrictScalars B S hS f).obj
+      (kernel ε))) := by
     have hker := (isQuasicoherentOnSite_kernel_and_cokernel B S hS X.obj X.property
       ((directImageAlgebraRestrictScalars B S hS f).map ε) hRsERsG hRsG).1
     exact (SheafOfModules.isQuasicoherentOnSite _).prop_of_iso
@@ -244,8 +246,8 @@ theorem isQuasicoherentOnSite_directImageAlgebraPullback_of_extendScalars
   have hc := isColimitOfPreserves (directImageAlgebraPullback B S hS f) hcoker
   have : HasColimit (parallelPair (η ≫ kernel.ι ε) 0 ⋙ directImageAlgebraPullback B S hS f) :=
     ⟨⟨⟨_, hc⟩⟩⟩
-  have hD : ∀ k, ((parallelPair (η ≫ kernel.ι ε) 0 ⋙
-      directImageAlgebraPullback B S hS f).obj k).IsQuasicoherentOnSite := by
+  have hD : ∀ k, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((parallelPair (η ≫ kernel.ι ε) 0 ⋙
+      directImageAlgebraPullback B S hS f).obj k)) := by
     intro k
     obtain _ | _ := k
     · exact isQuasicoherentOnSite_directImageAlgebraPullback_extendScalars B S hS f _ hRsK
@@ -268,9 +270,9 @@ theorem affineDirectImageEquivalence_of_extendScalars_of_isIso_unit_counit
     (hf : IsAffineHom B S hS f.hom)
     (hE : ExtendScalarsPreservesQuasicoherence B S hS f)
     (hunit : ∀ G : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f),
-      G.IsQuasicoherentOnSite →
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite G) →
         IsIso ((directImageAlgebraPullbackAdjunction B S hS f).unit.app G))
-    (hcounit : ∀ M : Modules.{u, u} B S hS Y.obj Y.property, M.IsQuasicoherentOnSite →
+    (hcounit : ∀ M : Modules.{u, u} B S hS Y.obj Y.property, (Stacks.SheafOfModules.IsQuasicoherentOnSite M) →
       IsIso ((directImageAlgebraPullbackAdjunction B S hS f).counit.app M)) :
     AffineDirectImageEquivalence B S hS f :=
   affineDirectImageEquivalence_of_isIso_unit_counit B S hS f
@@ -283,3 +285,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

@@ -71,15 +71,17 @@ The blowup is `AlgebraicGeometry.blowUp` and the strict transform is
 * [Stacks Project, Tag 01PH](https://stacks.math.columbia.edu/tag/01PH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The strict transform covers the blowup over the isomorphism locus -/
 
@@ -96,12 +98,12 @@ private theorem mem_range_strictTransformToBlowUp_of_notMem {f : X ⟶ S} (I : S
     rw [IsIso.inv_hom_id]
     rfl
   have hfx : f ((f ⁻¹ᵁ U).ι x) = blowUpToBase I z := by
-    have hrestr := congrArg (fun g : (f ⁻¹ᵁ U).toScheme ⟶ S ↦ g x) (morphismRestrict_ι f U)
+    have hrestr := congrArg (fun g : (f ⁻¹ᵁ U).toScheme ⟶ S ↦ g x) (AlgebraicGeometry.morphismRestrict_ι f U)
     change U.ι ((f ∣_ U) x) = f ((f ⁻¹ᵁ U).ι x) at hrestr
     rw [← hrestr, hx]
     rfl
   obtain ⟨y, -, hyz⟩ :=
-    Scheme.Pullback.exists_preimage_pullback (f := f) (g := blowUpToBase I)
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := f) (g := blowUpToBase I)
       ((f ⁻¹ᵁ U).ι x) z hfx
   have hyE : y ∉ Stacks.StrictTransform.exceptionalPreimage f (blowUpToBase I)
       (exceptionalIdeal I) := by
@@ -112,30 +114,30 @@ private theorem mem_range_strictTransformToBlowUp_of_notMem {f : X ⟶ S} (I : S
   obtain ⟨t, ht⟩ :
       y ∈ Set.range (Stacks.StrictTransform.ideal f (blowUpToBase I)
         (exceptionalIdeal I)).subschemeι.base := by
-    rw [Scheme.IdealSheafData.range_subschemeι]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     exact Stacks.StrictTransform.mem_support_ideal_of_notMem_exceptionalPreimage f
       (blowUpToBase I) (exceptionalIdeal I) hyE
   exact ⟨t, by
-    simpa only [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply, ht] using hyz⟩
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply, ht] using hyz⟩
 
 /-! ### Density of the complement of an effective Cartier divisor -/
 
 /-- The complement of an effective Cartier divisor is topologically dense: it is
 scheme-theoretically dense and its inclusion is affine, hence dominant. -/
-private theorem dense_compl_support_of_isEffectiveCartierDivisor {Y : Scheme.{u}}
+private theorem dense_compl_support_of_isEffectiveCartierDivisor {Y : AlgebraicGeometry.Scheme.{u}}
     (D : Y.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) :
     Dense (D.support.compl : Set Y) := by
-  have : IsAffineHom (Scheme.Opens.ι D.support.compl) :=
+  have : AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Scheme.Opens.ι D.support.compl) :=
     Stacks.Divisors.isAffineHom_compl_of_isEffectiveCartierDivisor D hD
-  have : IsSchemeTheoreticallyDominant (Scheme.Opens.ι D.support.compl) :=
+  have : AlgebraicGeometry.IsSchemeTheoreticallyDominant (AlgebraicGeometry.Scheme.Opens.ι D.support.compl) :=
     (Scheme.Opens.isSchemeTheoreticallyDense_iff_isSchemeTheoreticallyDominant
       D.support.compl).mp
       (Stacks.Divisors.isSchemeTheoreticallyDense_compl_of_isEffectiveCartierDivisor D hD)
-  have hdense := (Scheme.Opens.ι D.support.compl).denseRange
-  rwa [DenseRange, Scheme.Opens.range_ι] at hdense
+  have hdense := (AlgebraicGeometry.Scheme.Opens.ι D.support.compl).denseRange
+  rwa [DenseRange, AlgebraicGeometry.Scheme.Opens.range_ι] at hdense
 
 /-- If `c ≫ b = b'` and `z` lies over `U` along `b'`, then `c z` lies over `U` along `b`. -/
-private theorem mem_preimage_of_comp_eq {A B C : Scheme.{u}} {U : C.Opens} {c : A ⟶ B}
+private theorem mem_preimage_of_comp_eq {A B C : AlgebraicGeometry.Scheme.{u}} {U : C.Opens} {c : A ⟶ B}
     {b : B ⟶ C} {b' : A ⟶ C} (h : c ≫ b = b') {z : A} (hz : z ∈ b' ⁻¹ᵁ U) :
     c z ∈ b ⁻¹ᵁ U := by
   subst h
@@ -144,7 +146,7 @@ private theorem mem_preimage_of_comp_eq {A B C : Scheme.{u}} {U : C.Opens} {c : 
 /-- If an open is the complement of an effective Cartier divisor, its inverse image under any
 admissible blowup is dense: that inverse image contains the complement of the pulled-back
 divisor, which is dense. -/
-private theorem dense_preimage_of_isAdmissibleBlowup {Y Y' : Scheme.{u}} (U : Y.Opens)
+private theorem dense_preimage_of_isAdmissibleBlowup {Y Y' : AlgebraicGeometry.Scheme.{u}} (U : Y.Opens)
     (g : Y' ⟶ Y) (hg : Stacks.Blowup.IsAdmissibleBlowup U g) (D : Y.IdealSheafData)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
     (hU : (D.support.compl : Set Y) = (U : Set Y)) :
@@ -170,7 +172,7 @@ private theorem dense_preimage_of_isAdmissibleBlowup {Y Y' : Scheme.{u}} (U : Y.
 
 /-- The conclusion of [Stacks, Tag 080Y] used below: a `U`-admissible blowup of `S` whose
 exceptional divisor is exactly the complement of the inverse image of `U`. -/
-public def CartierBoundaryReduction (S : Scheme.{u}) (U : S.Opens) : Prop :=
+public def CartierBoundaryReduction (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) : Prop :=
   ∃ I : S.IdealSheafData, FinitePresentation I.subschemeι ∧
     Disjoint (U : Set S) (I.support : Set S) ∧
       ((exceptionalIdeal I).support : Set (blowUp I)) =
@@ -191,15 +193,15 @@ public theorem cartierBoundaryReduction [CompactSpace S] [QuasiSeparatedSpace S]
   · have hcomap : ((exceptionalIdeal I).support : Set (blowUp I)) =
         (blowUpToBase I).base ⁻¹' (I.support : Set S) := by
       change ((I.comap (blowUpToBase I)).support : Set (blowUp I)) = _
-      rw [Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage]
-    rw [hcomap, hIsupp, Set.preimage_compl, Scheme.Hom.coe_preimage]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage]
+    rw [hcomap, hIsupp, Set.preimage_compl, AlgebraicGeometry.Scheme.Hom.coe_preimage]
 
 /-- The conclusion of [Stacks, Tag 081S]: a `U`-admissible blowup of `S` along which the strict
 transform of `X` is an open subscheme of the blowup. -/
 public def StrictTransformOpenImmersion (f : X ⟶ S) (U : S.Opens) : Prop :=
   ∃ J : S.IdealSheafData, FinitePresentation J.subschemeι ∧
     Disjoint (U : Set S) (J.support : Set S) ∧
-      IsOpenImmersion (strictTransformToBlowUp f J)
+      AlgebraicGeometry.IsOpenImmersion (strictTransformToBlowUp f J)
 
 /-! ### Tag 081T -/
 
@@ -208,10 +210,10 @@ public def StrictTransformOpenImmersion (f : X ⟶ S) (U : S.Opens) : Prop :=
 `U` and `f`: there are a `U`-admissible blowup `b : S' ⟶ S` and a morphism `g : S' ⟶ X` with
 `g ≫ f = b`. This is the argument of [Stacks, Tag 081T]; the tag itself, under the source's
 hypotheses, is `AlgebraicGeometry.exists_isAdmissibleBlowup_dominating_of_affineCase`. -/
-public theorem exists_isAdmissibleBlowup_dominating (f : X ⟶ S) [IsProper f] (U : S.Opens)
+public theorem exists_isAdmissibleBlowup_dominating (f : X ⟶ S) [AlgebraicGeometry.IsProper f] (U : S.Opens)
     [IsIso (f ∣_ U)] (h080Y : CartierBoundaryReduction S U)
     (h081S : StrictTransformOpenImmersion f U) :
-    ∃ (S' : Scheme.{u}) (b : S' ⟶ S),
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (b : S' ⟶ S),
       Stacks.Blowup.IsAdmissibleBlowup U b ∧ ∃ g : S' ⟶ X, g ≫ f = b := by
   classical
   obtain ⟨I, hI, hIU, hIboundary⟩ := h080Y
@@ -219,7 +221,7 @@ public theorem exists_isAdmissibleBlowup_dominating (f : X ⟶ S) [IsProper f] (
   set b₁ : blowUp I ⟶ S := blowUpToBase I with hb₁
   set b₂ : blowUp J ⟶ S := blowUpToBase J with hb₂
   -- One admissible blowup dominating both, by Stacks tag 080N.
-  let Y : Bool → Scheme.{u} := fun
+  let Y : Bool → AlgebraicGeometry.Scheme.{u} := fun
     | false => blowUp I
     | true => blowUp J
   let q : ∀ i : Bool, Y i ⟶ S := fun
@@ -248,13 +250,13 @@ public theorem exists_isAdmissibleBlowup_dominating (f : X ⟶ S) [IsProper f] (
     have h := dense_preimage_of_isAdmissibleBlowup (b₁ ⁻¹ᵁ U) c₁ (hcAdm false)
       (exceptionalIdeal I)
       (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal I) hU₁
-    rwa [← Scheme.Hom.comp_preimage, hc₁] at h
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hc₁] at h
   -- The strict transform of `X` in `blowUp J` is proper, hence has closed range, and it covers
   -- `b₂⁻¹(U)`: it covers everything off the exceptional divisor, whose complement is dense.
-  have : IsProper (Stacks.StrictTransform.ideal f b₂ (exceptionalIdeal J)).subschemeι :=
+  have : AlgebraicGeometry.IsProper (Stacks.StrictTransform.ideal f b₂ (exceptionalIdeal J)).subschemeι :=
     inferInstance
-  have : IsProper (strictTransformToBlowUp f J) := inferInstance
-  have hopen₂ : IsOpenImmersion (strictTransformToBlowUp f J) := hJopen
+  have : AlgebraicGeometry.IsProper (strictTransformToBlowUp f J) := inferInstance
+  have hopen₂ : AlgebraicGeometry.IsOpenImmersion (strictTransformToBlowUp f J) := hJopen
   have hrange₂ : ((b₂ ⁻¹ᵁ U : (blowUp J).Opens) : Set (blowUp J)) ⊆
       Set.range (strictTransformToBlowUp f J).base := by
     intro z hz
@@ -270,20 +272,20 @@ public theorem exists_isAdmissibleBlowup_dominating (f : X ⟶ S) [IsProper f] (
     exact hw.1 (mem_range_strictTransformToBlowUp_of_notMem J w hw.2 hwE)
   -- Pull the strict transform back to `S₃`: an open immersion with closed dense range, hence an
   -- isomorphism.
-  set j₃ : pullback (strictTransformToBlowUp f J) c₂ ⟶ S₃ :=
+  set j₃ : Limits.pullback (strictTransformToBlowUp f J) c₂ ⟶ S₃ :=
     pullback.snd (strictTransformToBlowUp f J) c₂ with hj₃
-  have : IsOpenImmersion j₃ := inferInstance
-  have : IsProper j₃ := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion j₃ := inferInstance
+  have : AlgebraicGeometry.IsProper j₃ := inferInstance
   have hrange₃ : ((b₃ ⁻¹ᵁ U : S₃.Opens) : Set S₃) ⊆ Set.range j₃.base := by
     intro z hz
     obtain ⟨t, ht⟩ := hrange₂ (mem_preimage_of_comp_eq hc₂ hz)
-    obtain ⟨w, -, hw⟩ := Scheme.Pullback.exists_preimage_pullback
+    obtain ⟨w, -, hw⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
       (f := strictTransformToBlowUp f J) (g := c₂) t z ht
     exact ⟨w, hw⟩
   have hsurj₃ : Function.Surjective j₃.base := by
     rw [← Set.range_eq_univ, ← j₃.isClosedMap.isClosed_range.closure_eq]
     exact (hdense₃.mono hrange₃).closure_eq
-  have : IsIso j₃ := isIso_of_isOpenImmersion_of_opensRange_eq_top j₃
+  have : IsIso j₃ := AlgebraicGeometry.isIso_of_isOpenImmersion_of_opensRange_eq_top j₃
     (by ext z; exact ⟨fun _ ↦ trivial, fun _ ↦ hsurj₃ z⟩)
   -- Assemble the factorization.
   set k₂ : Stacks.StrictTransform.scheme f b₂ (exceptionalIdeal J) ⟶ X :=
@@ -306,13 +308,14 @@ isomorphism over a quasi-compact open `U ⊆ S` is dominated by a `U`-admissible
 that the strict transform of `X` is an open subscheme of some `U`-admissible blowup. Here the
 boundary reduction is no longer a hypothesis: it is
 `AlgebraicGeometry.cartierBoundaryReduction`. -/
-public theorem exists_isAdmissibleBlowup_dominating_of_isCompact (f : X ⟶ S) [IsProper f]
+public theorem exists_isAdmissibleBlowup_dominating_of_isCompact (f : X ⟶ S) [AlgebraicGeometry.IsProper f]
     [CompactSpace S] [QuasiSeparatedSpace S] (U : S.Opens) [IsIso (f ∣_ U)]
     (hU : IsCompact (U : Set S)) (h081S : StrictTransformOpenImmersion f U) :
-    ∃ (S' : Scheme.{u}) (b : S' ⟶ S),
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (b : S' ⟶ S),
       Stacks.Blowup.IsAdmissibleBlowup U b ∧ ∃ g : S' ⟶ X, g ≫ f = b :=
   exists_isAdmissibleBlowup_dominating f U (cartierBoundaryReduction U hU) h081S
 
 end AlgebraicGeometry
 
 end
+end Stacks

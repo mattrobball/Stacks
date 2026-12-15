@@ -34,7 +34,7 @@ exactly one family `c`: this is degree-zero flat base change ([Stacks, Tag 02KH]
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.AlgebraicGeometry.SectionsBaseChange
-open AlgebraicGeometry.SectionsEqualizer (pullbackGlobalSections_smul pullbackGlobalSections_comp
+open _root_.Stacks.AlgebraicGeometry.SectionsEqualizer (pullbackGlobalSections_smul pullbackGlobalSections_comp
   pullbackGlobalSections_unit)
 
 universe u
@@ -46,7 +46,7 @@ variable {X Y Y' T S : Scheme.{u}}
 /-- **The coordinate section** `Σⱼ q^*(cⱼ) · p^*(wⱼ)` of `p^* L`. -/
 def coordSection (p : Y ⟶ X) (q : Y ⟶ T) (L : X.Modules) {n : ℕ} (w : Fin n → Γ(L, ⊤))
     (c : Fin n → Γ(T, ⊤)) : Γ((Scheme.Modules.pullback p).obj L, ⊤) :=
-  ∑ j, q.appTop (c j) • pullbackGlobalSections p L (w j)
+  ∑ j, q.appTop (c j) • AlgebraicGeometry.pullbackGlobalSections p L (w j)
 
 /-- The coordinate section is additive in the family of coordinates `c`. -/
 theorem coordSection_add (p : Y ⟶ X) (q : Y ⟶ T) (L : X.Modules) {n : ℕ}
@@ -66,7 +66,7 @@ along `h : Y' ⟶ Y`, and identifying `h^* p^* L` with `(h ≫ p)^* L`, gives
 theorem coordSection_pullback (h : Y' ⟶ Y) (p : Y ⟶ X) (q : Y ⟶ T) (L : X.Modules) {n : ℕ}
     (w : Fin n → Γ(L, ⊤)) (c : Fin n → Γ(T, ⊤)) :
     ((Scheme.Modules.pullbackComp h p).hom.app L).app ⊤
-        (pullbackGlobalSections h ((Scheme.Modules.pullback p).obj L)
+        (AlgebraicGeometry.pullbackGlobalSections h ((Scheme.Modules.pullback p).obj L)
           (coordSection p q L w c)) =
       coordSection (h ≫ p) (h ≫ q) L w c := by
   simp only [coordSection, map_sum, pullbackGlobalSections_smul, Scheme.Modules.Hom.app_smul,
@@ -77,7 +77,7 @@ theorem coordSection_pullback (h : Y' ⟶ Y) (p : Y ⟶ X) (q : Y ⟶ T) (L : X.
 theorem baseModule_smul_eq (q : Y ⟶ T) (M : Y.Modules) (r : Γ(T, ⊤)) (s : Γ(M, ⊤)) :
     (letI := baseModule q M ⊤; r • s) = q.appTop r • s := by
   change (q.appLE ⊤ ⊤ (le_preimage_top q ⊤)).hom r • s = _
-  rw [show q.appLE ⊤ ⊤ (le_preimage_top q ⊤) = q.app ⊤ from Scheme.Hom.appLE_preimage_self q ⊤]
+  rw [show q.appLE ⊤ ⊤ (le_preimage_top q ⊤) = q.app ⊤ from AlgebraicGeometry.Scheme.Hom.appLE_preimage_self q ⊤]
 
 /-- **Degree-zero flat base change in coordinates.** For a cartesian square
 `Y = X ×_S T` with `S`, `T` affine, `T ⟶ S` flat and `X` quasi-compact and quasi-separated, a

@@ -47,23 +47,25 @@ witnesses of the existential directly.
 * [Stacks Project, Tag 06QC](https://stacks.math.columbia.edu/tag/06QC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06QC.** A 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S` makes `𝒳` a *gerbe
 over* `𝒴` when its underlying functor makes `𝒳` a gerbe over `𝒴` in the sense of Stacks 06P2,
 for the fppf topology on the big fppf site of `S`. -/
 @[stacks 06QC "gerbe over an algebraic stack"]
 abbrev IsGerbeOver {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) : Prop :=
-  _root_.CategoryTheory.IsGerbeOver (BigFppfOver.topology B S hS) 𝒴.val.val.p
-    (CatFiberedInGroupoids.homFunctor f.hom)
+  CategoryTheory.IsGerbeOver (BigFppfOver.topology B S hS) 𝒴.val.val.p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
 
 /-- **Stacks 06QC.** An algebraic stack `𝒳` over `S` *is a gerbe* when there is an algebraic
 stack `𝒴` representable by an algebraic space over `S` and a 1-morphism `𝒳 ⟶ 𝒴` making `𝒳` a
@@ -76,3 +78,4 @@ abbrev IsGerbe (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) : Prop :=
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

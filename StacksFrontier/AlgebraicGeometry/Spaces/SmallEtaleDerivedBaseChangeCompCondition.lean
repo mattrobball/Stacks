@@ -28,22 +28,24 @@ composite is read on the ring comparison.
 * `AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeComp_of_affineChartwiseBaseChange`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Coherence
 
@@ -205,10 +207,10 @@ theorem isIso_smallEtaleDerivedBaseChangeComp_of_affineChartwiseBaseChange_quadr
     (hK' : QcohDerived B S hS X' K')
     (φ : (smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K')
     (h2 : AffineChartwiseBaseChange B S hS f g f' g' w K K' φ)
-    {U V V' U' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+    {U V V' U' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
     (a : (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) ⟶ X)
     (b : (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS) ⟶ Y)
     (c : (⟨yoneda.obj V', isAlgebraicSpace_yoneda B S hS V'⟩ : AlgebraicSpaces B S hS) ⟶ Y')
@@ -284,10 +286,10 @@ theorem isIso_smallEtaleDerivedBaseChangeComp_of_affineChartwiseBaseChange_chart
     (φ : (smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K')
     (h2 : AffineChartwiseBaseChange B S hS f g f' g' w K K' φ)
     {X₁ X₁' : AlgebraicSpaces B S hS} {V₀ W₀ U₀ P₀ : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W₀)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj P₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P₀)]
     (f₁ : X₁ ⟶ ⟨yoneda.obj V₀, isAlgebraicSpace_yoneda B S hS V₀⟩)
     (f₁' : X₁' ⟶ ⟨yoneda.obj W₀, isAlgebraicSpace_yoneda B S hS W₀⟩) (c₁ : X₁' ⟶ X₁)
     (q₀ : W₀ ⟶ V₀) (ι : X₁ ⟶ X) (ιW : X₁' ⟶ X')
@@ -347,10 +349,10 @@ theorem isIso_smallEtaleDerivedBaseChangeComp_of_affineChartwiseBaseChange_chart
     (φ : (smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K')
     (h2 : AffineChartwiseBaseChange B S hS f g f' g' w K K' φ)
     {X₁ X₁' : AlgebraicSpaces B S hS} {V₀ W₀ U₀ P₀ : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W₀)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj P₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P₀)]
     (f₁ : X₁ ⟶ ⟨yoneda.obj V₀, isAlgebraicSpace_yoneda B S hS V₀⟩)
     (f₁' : X₁' ⟶ ⟨yoneda.obj W₀, isAlgebraicSpace_yoneda B S hS W₀⟩) (c₁ : X₁' ⟶ X₁)
     (q₀ : W₀ ⟶ V₀) (ι : X₁ ⟶ X) (ιW : X₁' ⟶ X')
@@ -439,11 +441,11 @@ variable {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' :
 
 /-- The pullback in the big fppf site of two morphisms of affine objects is affine. -/
 theorem isAffine_toScheme_pullback {U V W : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (a : U ⟶ V) (c : W ⟶ V) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (pullback a c)) :=
-  IsAffine.of_isPullback ((IsPullback.of_hasPullback a c).map (BigFppfOver.toScheme B S hS))
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (a : U ⟶ V) (c : W ⟶ V) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Limits.pullback a c)) :=
+  AlgebraicGeometry.IsAffine.of_isPullback ((IsPullback.of_hasPullback a c).map (BigFppfOver.toScheme B S hS))
 
 /-- A cartesian square of the big fppf site gives a cartesian square of represented algebraic
 spaces. -/
@@ -461,7 +463,7 @@ section ChartFamily
 
 variable {X₁ X₁' : AlgebraicSpaces B S hS} {V₀ W₀ : BigFppfOver B S hS}
   (f₁ : X₁ ⟶ ⟨yoneda.obj V₀, isAlgebraicSpace_yoneda B S hS V₀⟩) (q₀ : W₀ ⟶ V₀)
-  (i : {U : SmallEtale B S hS X₁.obj // IsAffine ((BigFppfOver.toScheme B S hS).obj
+  (i : {U : SmallEtale B S hS X₁.obj // AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS X₁.obj).obj U))})
 
 /-- The morphism of the big fppf site underlying an affine chart of `X₁` followed by
@@ -476,7 +478,7 @@ theorem representedSpaceMap_affineChartBaseMap :
 
 /-- The fibre product `U ×_{V₀} W₀` of an affine chart `U` of `X₁` with `q₀ : W₀ ⟶ V₀`. -/
 noncomputable def affineChartPullback : BigFppfOver B S hS :=
-  pullback (affineChartBaseMap B S hS f₁ i) q₀
+  Limits.pullback (affineChartBaseMap B S hS f₁ i) q₀
 
 /-- The algebraic space represented by `affineChartPullback`. -/
 noncomputable def affineChartPullbackSpace : AlgebraicSpaces B S hS :=
@@ -502,7 +504,7 @@ theorem affineChartPullback_condition :
 noncomputable def affineChartPullbackLift {c₁ : X₁' ⟶ X₁}
     {f₁' : X₁' ⟶ ⟨yoneda.obj W₀, isAlgebraicSpace_yoneda B S hS W₀⟩}
     (sq₁ : IsPullback c₁ f₁' f₁ (representedSpaceMap B S hS q₀))
-    (j : {U : SmallEtale B S hS X₁.obj // IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (j : {U : SmallEtale B S hS X₁.obj // AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS X₁.obj).obj U))}) :
     affineChartPullbackSpace B S hS f₁ q₀ j ⟶ X₁' :=
   sq₁.lift _ _ (affineChartPullback_condition B S hS f₁ q₀ j)
@@ -545,8 +547,8 @@ theorem isIso_smallEtaleDerivedBaseChangeComp_of_affineChartwiseBaseChange_chart
     (φ : (smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K')
     (h2 : AffineChartwiseBaseChange B S hS f g f' g' w K K' φ)
     {X₁ X₁' : AlgebraicSpaces B S hS} {V₀ W₀ : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W₀)]
     (f₁ : X₁ ⟶ ⟨yoneda.obj V₀, isAlgebraicSpace_yoneda B S hS V₀⟩)
     (f₁' : X₁' ⟶ ⟨yoneda.obj W₀, isAlgebraicSpace_yoneda B S hS W₀⟩) (c₁ : X₁' ⟶ X₁)
     (q₀ : W₀ ⟶ V₀) (sq₁ : IsPullback c₁ f₁' f₁ (representedSpaceMap B S hS q₀))
@@ -582,7 +584,7 @@ theorem isIso_smallEtaleDerivedBaseChangeComp_of_affineChartwiseBaseChange_chart
       (affineChartPullbackFst B S hS f₁ q₀ i) c₁ (chartToSpace B S hS X₁ i.val) := fun i =>
     IsPullback.of_right (hout i).flip (affineChartPullbackLift_comp_fst B S hS f₁ q₀ i sq₁)
       sq₁.flip
-  have hAi : ∀ i : {U : SmallEtale B S hS X₁.obj // IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hAi : ∀ i : {U : SmallEtale B S hS X₁.obj // AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X₁.obj).obj U))},
       IsAffineSpace B S hS (chartSpace B S hS X₁ i.val).obj := fun i =>
     isAffineSpace_yoneda B S hS ((SmallEtale.toOver B S hS X₁.obj).obj i.val) i.property
@@ -595,9 +597,9 @@ theorem isIso_smallEtaleDerivedBaseChangeComp_of_affineChartwiseBaseChange_chart
     hAi (affineChartPullbackSpace B S hS f₁ q₀) (affineChartPullbackFst B S hS f₁ q₀)
     (affineChartPullbackLift B S hS f₁ q₀ sq₁) hsq
     (fun i => (hqcs _ (hAi i) hV₀).1) (fun i => (hqcs _ (hAi i) hV₀).2) fun i => ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X₁.obj).obj i.val)) := i.property
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (affineChartPullback B S hS f₁ q₀ i)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (affineChartPullback B S hS f₁ q₀ i)) :=
     isAffine_toScheme_pullback B S hS _ _
   exact isIso_smallEtaleDerivedBaseChangeComp_of_affineChartwiseBaseChange_chartQuadruple_of_eq
     B S hS f g f' g' w K hK K' hK' φ h2 f₁ f₁' c₁ q₀ ι ιW b cW hι hb hcW e1 hιf hιWf hq₀
@@ -621,8 +623,8 @@ theorem isIso_smallEtaleDerivedBaseChangeComp_of_affineChartwiseBaseChange_chart
     (φ : (smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K')
     (h2 : AffineChartwiseBaseChange B S hS f g f' g' w K K' φ)
     {X₁ X₁' Y₁ Y₁' : AlgebraicSpaces B S hS} {V₀ W₀ : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W₀)]
     (hY₁ : Y₁ = ⟨yoneda.obj V₀, isAlgebraicSpace_yoneda B S hS V₀⟩)
     (hY₁' : Y₁' = ⟨yoneda.obj W₀, isAlgebraicSpace_yoneda B S hS W₀⟩)
     (f₁ : X₁ ⟶ Y₁) (f₁' : X₁' ⟶ Y₁') (c₁ : X₁' ⟶ X₁) (g₁ : Y₁' ⟶ Y₁) (q₀ : W₀ ⟶ V₀)
@@ -694,3 +696,5 @@ theorem isIso_smallEtaleDerivedBaseChangeComp_of_affineChartwiseBaseChange
 end Main
 
 end AlgebraicGeometry.Space
+end
+end Stacks

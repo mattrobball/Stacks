@@ -62,15 +62,17 @@ bootstrap theorem Stacks 04S6 does not appear.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S} {d : ℕ} [NeZero d]
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S} {d : ℕ} [NeZero d]
   {B : AlgebraicSpaces 𝒞 S hS} (G : GroupoidInAlgebraicSpaces 𝒞 S hS B)
   (η : ffaSitePresheaf 𝒞 S hS d ≅
     AlgebraicGeometry.Stack.evaluationGroupoidFunctor G.toGroupoidInFunctors)
@@ -91,29 +93,29 @@ transported along the identification of `ℋ_d` with the quotient stack. -/
 theorem exists_opens_essImage_toQuotientStack
     (T : BigFppfOver 𝒞 S hS) (x : (AlgebraicGeometry.Stack.quotientStack G).p.Fiber T) :
     ∃ O : ↥T.left.obj → T.left.obj.Opens, (∀ t, t ∈ O t) ∧
-      ∀ t, (Functor.fiberFunctorOfCompEq
+      ∀ t, (CategoryTheory.Functor.fiberFunctorOfCompEq
           (AlgebraicGeometry.Stack.isFibredOneMorphism_toQuotientStack G).comp_eq
           (BigFppfOver.openSubObj 𝒞 S hS T (O t))).essImage
-        (Functor.pullbackFiber (AlgebraicGeometry.Stack.quotientStack G).p x
+        (CategoryTheory.Functor.pullbackFiber (AlgebraicGeometry.Stack.quotientStack G).p x
           (BigFppfOver.openSubHom 𝒞 S hS T (O t))) := by
   classical
   obtain ⟨hΦeq⟩ := nonempty_isEquivalenceOver_finiteCover_quotientStack G η
-  have hΦ := Functor.Stackification.extend_isFibredOneMorphism
+  have hΦ := CategoryTheory.Functor.Stackification.extend_isFibredOneMorphism
     (AlgebraicGeometry.Stack.isFibredOneMorphism_toQuotientStack G)
     (isFibredOneMorphism_specQuotientPrestack G η)
     (AlgebraicGeometry.Stack.isLocallyBijective_toQuotientStack G)
     (isStack_uliftHomProj_finiteCoverProjection 𝒞 S hS d).isMorSheaf
     (AlgebraicGeometry.Stack.essImage_toQuotientStack G)
     (isStack_uliftHomProj_finiteCoverProjection 𝒞 S hS d).hasEffectiveDescent
-  obtain ⟨y₀, hy₀⟩ := Functor.IsFibredOneMorphism.surjective_fiberFunctorOfCompEq_uliftHomUp_obj
+  obtain ⟨y₀, hy₀⟩ := CategoryTheory.Functor.IsFibredOneMorphism.surjective_fiberFunctorOfCompEq_uliftHomUp_obj
     (AlgebraicGeometry.Stack.finiteCoverProjection (B := 𝒞) (S := S) (hS := hS) (d := d)) T
-    ((Functor.fiberFunctorOfCompEq hΦ.comp_eq T).obj x)
+    ((CategoryTheory.Functor.fiberFunctorOfCompEq hΦ.comp_eq T).obj x)
   obtain ⟨O, hmem, hess⟩ := exists_opens_essImage_specFiniteCover T y₀
   refine ⟨O, hmem, fun t => ?_⟩
-  refine Functor.Stackification.essImage_of_essImage_comp_of_isEquivalenceOver
+  refine CategoryTheory.Functor.Stackification.essImage_of_essImage_comp_of_isEquivalenceOver
     (AlgebraicGeometry.Stack.isFibredOneMorphism_toQuotientStack G) hΦ hΦeq
     (BigFppfOver.openSubHom 𝒞 S hS T (O t)) x ?_
-  refine Functor.Stackification.essImage_extend_comp_of_essImage
+  refine CategoryTheory.Functor.Stackification.essImage_extend_comp_of_essImage
     (AlgebraicGeometry.Stack.isFibredOneMorphism_toQuotientStack G)
     (isFibredOneMorphism_specQuotientPrestack G η)
     (AlgebraicGeometry.Stack.isLocallyBijective_toQuotientStack G)
@@ -121,15 +123,16 @@ theorem exists_opens_essImage_toQuotientStack
     (AlgebraicGeometry.Stack.essImage_toQuotientStack G)
     (isStack_uliftHomProj_finiteCoverProjection 𝒞 S hS d).hasEffectiveDescent
     (BigFppfOver.openSubObj 𝒞 S hS T (O t)) ?_
-  refine Functor.Stackification.essImage_comp_apply_of_isEquivalenceOver
+  refine CategoryTheory.Functor.Stackification.essImage_comp_apply_of_isEquivalenceOver
     (isFibredOneMorphism_quotientPrestackToFfa G η)
     (isEquivalenceOver_quotientPrestackToFfa G η)
     (isFibredOneMorphism_specFiniteCoverLift 𝒞 S hS d) ?_
   rw [← hy₀]
-  exact Functor.IsFibredOneMorphism.essImage_uliftHom_pullbackFiber
+  exact CategoryTheory.Functor.IsFibredOneMorphism.essImage_uliftHom_pullbackFiber
     (isFibredOneMorphism_specFiniteCover 𝒞 S hS d)
     (BigFppfOver.openSubHom 𝒞 S hS T (O t)) y₀ (hess t)
 
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

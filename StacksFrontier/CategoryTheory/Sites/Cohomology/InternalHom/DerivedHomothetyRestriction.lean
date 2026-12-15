@@ -24,14 +24,16 @@ K-injective complex: the homothety map of `Q B` is the class of the currying of
 staying K-flat (Stacks 0E8K) and K-injective (Stacks 08FI).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   sliceSheafTensorAdditive sliceSheafTensorObjAdditive
@@ -165,3 +167,4 @@ theorem isIso_map_derivedHomothety_overFunctor_iff
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

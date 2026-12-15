@@ -69,15 +69,17 @@ sections only, so the conclusion is stated on the étale module `ℱ` itself.
 * [Stacks Project, Tag 0779](https://stacks.math.columbia.edu/tag/0779)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
   (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
@@ -87,15 +89,15 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 theorem subsingleton_obj_map_chartObject_of_isZero (F : lqcohFbcModules B S hS 𝒳)
     (hF : IsZero ((lqcohFbcSpaceRestriction B S hS 𝒳 U hU f).obj F))
     (V : Space.SmallEtale B S hS U) :
-    Subsingleton (F.obj.val.obj (op ((CatFiberedInGroupoids.homFunctor f.hom).obj
+    Subsingleton (F.obj.val.obj (op ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj
       (FlatFppf.chartObject.{u, w} B S hS U hU V)))) := by
   have h₁ := Functor.map_isZero (ObjectProperty.ι _) hF
-  have h₂ := Functor.map_isZero (SheafOfModules.evaluation _ (op V)) h₁
+  have h₂ := Functor.map_isZero (_root_.SheafOfModules.evaluation _ (op V)) h₁
   have h₃ := ModuleCat.subsingleton_of_isZero h₂
   exact h₃
 
 /-- A presheaf of modules with no sections over an object has none over an isomorphic one. -/
-theorem _root_.PresheafOfModules.subsingleton_obj_of_iso {C : Type*} [Category C]
+theorem _root_.Stacks.PresheafOfModules.subsingleton_obj_of_iso {C : Type*} [Category C]
     {R : Cᵒᵖ ⥤ RingCat.{u}} (M : PresheafOfModules.{u} R) {X Y : C} (e : X ≅ Y)
     [h : Subsingleton (M.obj (op Y))] : Subsingleton (M.obj (op X)) :=
   @Equiv.subsingleton _ _
@@ -111,17 +113,17 @@ over an identity, hence is an isomorphism. -/
 theorem subsingleton_obj_of_hom_map_chartObject {R : (𝒳.val.val.obj)ᵒᵖ ⥤ RingCat.{u}}
     (M : PresheafOfModules.{u} R)
     (hM : ∀ V : Space.SmallEtale B S hS U, Subsingleton (M.obj (op
-      ((CatFiberedInGroupoids.homFunctor f.hom).obj (FlatFppf.chartObject.{u, w} B S hS U hU V)))))
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj (FlatFppf.chartObject.{u, w} B S hS U hU V)))))
     (V₀ : Space.SmallEtale B S hS U) {y : 𝒳.val.val.obj}
-    (g : y ⟶ (CatFiberedInGroupoids.homFunctor f.hom).obj
+    (g : y ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj
       (FlatFppf.chartObject.{u, w} B S hS U hU V₀))
-    (hg : Etale ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map g))) :
+    (hg : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map g))) :
     Subsingleton (M.obj (op y)) := by
-  have hx : 𝒳.val.val.p.obj ((CatFiberedInGroupoids.homFunctor f.hom).obj
+  have hx : 𝒳.val.val.p.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj
       (FlatFppf.chartObject.{u, w} B S hS U hU V₀)) = V₀.obj.left :=
     Functor.congr_obj f.hom.hom.w _
   let w' : 𝒳.val.val.p.obj y ⟶ V₀.obj.left := 𝒳.val.val.p.map g ≫ eqToHom hx
-  have hw' : Etale ((BigFppfOver.toScheme B S hS).map w') := by
+  have hw' : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map w') := by
     rw [Functor.map_comp, eqToHom_map]
     have := hg
     infer_instance
@@ -131,14 +133,14 @@ theorem subsingleton_obj_of_hom_map_chartObject {R : (𝒳.val.val.obj)ᵒᵖ �
   have hψ : (algebraicSpaceStack.{u, w} B S hS U hU).val.val.p.IsHomLift w' ψ :=
     (inferInstance : (algebraicSpaceStack.{u, w} B S hS U hU).val.val.p.IsHomLift
       ((algebraicSpaceStack.{u, w} B S hS U hU).val.val.p.map ψ) ψ)
-  have hfψ : 𝒳.val.val.p.IsHomLift w' ((CatFiberedInGroupoids.homFunctor f.hom).map ψ) :=
-    PresheafOfCategories.isHomLift_map_of_comp f.hom.hom.w w' ψ hψ
+  have hfψ : 𝒳.val.val.p.IsHomLift w' ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map ψ) :=
+    CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp f.hom.hom.w w' ψ hψ
   have hgl : 𝒳.val.val.p.IsHomLift w' g := IsHomLift.of_fac' _ w' g rfl hx (by simp [w'])
-  have := Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift 𝒳.val.isFiberedInGroupoids w'
-    ((CatFiberedInGroupoids.homFunctor f.hom).map ψ)
+  have := CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift 𝒳.val.isFiberedInGroupoids w'
+    ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map ψ)
   let χ := Functor.IsStronglyCartesian.map 𝒳.val.val.p w'
-    ((CatFiberedInGroupoids.homFunctor f.hom).map ψ) (g := 𝟙 _) (Category.id_comp w').symm g
-  have := Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift 𝒳.val.isFiberedInGroupoids
+    ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map ψ) (g := 𝟙 _) (Category.id_comp w').symm g
+  have := CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift 𝒳.val.isFiberedInGroupoids
     (𝟙 (𝒳.val.val.p.obj y)) χ
   have : IsIso χ :=
     Functor.IsStronglyCartesian.isIso_of_base_isIso 𝒳.val.val.p (𝟙 (𝒳.val.val.p.obj y)) χ
@@ -153,7 +155,7 @@ representing presheaves being the atlas; and by the 2-Yoneda lemma the 1-morphis
 the two objects. -/
 theorem exists_surjective_pointsMap_map_chartObject (hsurj : Stack.IsSurjective B S hS f) :
     ∃ V₀ : Space.SmallEtale B S hS U, Function.Surjective (AlgebraicStacks.pointsMap B S hS
-      (fibreObjectStackMap B S hS 𝒳 (𝒳.val.val.p.obj ((CatFiberedInGroupoids.homFunctor f.hom).obj
+      (fibreObjectStackMap B S hS 𝒳 (𝒳.val.val.p.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj
         (FlatFppf.chartObject.{u, w} B S hS U hU V₀))) (Functor.Fiber.mk rfl))) := by
   obtain ⟨T, a, hsa, hea⟩ := hU.exists_atlas
   let V₀ : Space.SmallEtale B S hS U := ⟨CostructuredArrow.mk a, hea⟩
@@ -163,19 +165,19 @@ theorem exists_surjective_pointsMap_map_chartObject (hsurj : Stack.IsSurjective 
       (Functor.Fiber.mk (a := FlatFppf.chartObject.{u, w} B S hS U hU V₀) rfl)
   have hrep : representingMap B S hS (schemeFibredCategory B S hS V₀.obj.left)
       (algebraicSpaceStack.{u, w} B S hS U hU).val
-      (yoneda.obj V₀.obj.left) U (PresheafOfCategories.sliceElementsEquivalenceOver V₀.obj.left)
+      (yoneda.obj V₀.obj.left) U (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀.obj.left)
       (StacksRepresentableCFG.EquivalenceOver.refl _) c.hom = a :=
     FlatFppf.representingMap_objectMorphism_chartObject.{u, w} B S hS U hU V₀
   have hc : IsSurjective B S hS c := by
     refine isSurjective_of_isSurjective_representingMap B S hS (yoneda.obj V₀.obj.left) U
       (isAlgebraicSpace_yoneda B S hS V₀.obj.left) hU
-      (PresheafOfCategories.sliceElementsEquivalenceOver V₀.obj.left)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀.obj.left)
       (StacksRepresentableCFG.EquivalenceOver.refl _) c ?_
     have ha : Space.IsSurjective B S hS a :=
       Space.surjective_pointsMap_of_presheaf_surjective B S hS a hsa
     rw [hrep]
     exact ha
-  let x := (CatFiberedInGroupoids.homFunctor f.hom).obj
+  let x := (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj
     (FlatFppf.chartObject.{u, w} B S hS U hU V₀)
   have hx : 𝒳.val.val.p.obj x = V₀.obj.left := Functor.congr_obj f.hom.hom.w _
   have hψ : 𝒳.val.val.p.IsHomLift (eqToHom hx.symm) (𝟙 x) :=
@@ -209,7 +211,7 @@ theorem isParasitic_of_isZero_lqcohFbcSpaceRestriction_obj
     IsParasitic B S hS 𝒳 .etale F.obj.val := by
   let G := fppfModuleOfLqcohSheafFbc B (associatedBigEtaleSite B) rfl S hS 𝒳 F.obj F.property
   obtain ⟨V₀, hV₀⟩ := exists_surjective_pointsMap_map_chartObject B S hS 𝒳 U hU f hsurj
-  let x := (CatFiberedInGroupoids.homFunctor f.hom).obj
+  let x := (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj
     (FlatFppf.chartObject.{u, w} B S hS U hU V₀)
   have hxflat : flatObject B S hS 𝒳.val x :=
     FlatFppf.flatObject_map_chartObject B S hS 𝒳 U hU f hf V₀
@@ -242,3 +244,4 @@ theorem isParasitic_of_isZero_lqcohFbcSpaceRestriction_obj
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

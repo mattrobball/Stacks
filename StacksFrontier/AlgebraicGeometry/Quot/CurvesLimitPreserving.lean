@@ -68,13 +68,15 @@ that the reduction is exactly the source's and nothing of 0D55 beyond 0D1I is le
 * [Stacks Project, Tag 07XL](https://stacks.math.columbia.edu/tag/07XL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 attribute [local implicit_reducible] AlgebraicGeometry.curvesProjectionOver
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -170,3 +172,4 @@ theorem isLimitPreserving_curvesFiberedCategory
 end AlgebraicGeometry
 
 end
+end Stacks

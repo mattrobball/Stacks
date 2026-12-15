@@ -39,6 +39,7 @@ The system is indexed by `ℕᵒᵖ` and zero-indexed: the term at `n` is the St
 * [Stacks Project, Tag 087X](https://stacks.math.columbia.edu/tag/087X)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.mono_stableKernelImageIncl
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -46,11 +47,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 variable {C : Type*} [Category* C] [Abelian C]
 
@@ -59,7 +61,7 @@ of its horizontal arrows is a pullback square.** -/
 theorem isPullback_of_isIso_kernelMap {X₁ X₂ X₃ X₄ : C} {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃}
     {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄} (w : t ≫ r = l ≫ b) [Epi t]
     [IsIso (kernel.map t b l r w)] : IsPullback t l r b := by
-  let φ : X₁ ⟶ pullback r b := pullback.lift t l w
+  let φ : X₁ ⟶ Limits.pullback r b := pullback.lift t l w
   have hφ₁ : φ ≫ pullback.fst r b = t := pullback.lift_fst _ _ _
   have hφ₂ : φ ≫ pullback.snd r b = l := pullback.lift_snd _ _ _
   have hmap : kernel.map t b l r w ≫ kernel.ι b = kernel.ι t ≫ l := kernel.lift_ι _ _ _
@@ -128,8 +130,9 @@ theorem imageIsoOfFac_hom_comp {X Y Z : C} (e : X ⟶ Y) (i : Y ⟶ Z) (f : X �
 end CategoryTheory.Abelian
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -142,7 +145,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 def kernelImageAtIsoKernelOfEpi (π : E ⟶ E') (hπ : Epi π) (m l : ℕ) (h : m ≤ l) :
     kernel (π.hom.app (op m)) ≅ kernelImageAt B S hS F hF 𝓘 π m l h :=
   have := epi_kernelLevelMap B S hS F hF 𝓘 π hπ m l h
-  Abelian.imageIsoOfFac (kernelLevelMap B S hS F hF 𝓘 π m l h) (kernel.ι (π.hom.app (op m)))
+  CategoryTheory.Abelian.imageIsoOfFac (kernelLevelMap B S hS F hF 𝓘 π m l h) (kernel.ι (π.hom.app (op m)))
     (kernel.ι (π.hom.app (op l)) ≫ E.obj.map (homOfLE h).op)
     (kernelLevelMap_ι B S hS F hF 𝓘 π m l h)
 
@@ -153,11 +156,11 @@ theorem kernelImageAtIsoKernelOfEpi_hom_comp (π : E ⟶ E') (hπ : Epi π) (m l
         kernelImageAtIncl B S hS F hF 𝓘 π m l h =
       kernel.ι (π.hom.app (op m)) :=
   have := epi_kernelLevelMap B S hS F hF 𝓘 π hπ m l h
-  Abelian.imageIsoOfFac_hom_comp (kernelLevelMap B S hS F hF 𝓘 π m l h)
+  CategoryTheory.Abelian.imageIsoOfFac_hom_comp (kernelLevelMap B S hS F hF 𝓘 π m l h)
     (kernel.ι (π.hom.app (op m))) (kernel.ι (π.hom.app (op l)) ≫ E.obj.map (homOfLE h).op)
     (kernelLevelMap_ι B S hS F hF 𝓘 π m l h)
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
 
 /-- For a surjection the stable kernel image at level `m` is the kernel of `π_m`, over `E_m`. -/
@@ -177,7 +180,7 @@ theorem stableKernelImageIsoKernelOfEpi_hom_comp (π : E ⟶ E') (hπ : Epi π) 
 
 /-- **The transition maps of the levelwise kernels of a surjection are eventually
 isomorphisms**, when those kernels are annihilated by one power `𝓘 ^ t`. -/
-theorem exists_isIso_kernelLevelMap_of_epi (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isIso_kernelLevelMap_of_epi (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZ F) (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     (π : E ⟶ E') (hπ : Epi π) (t : ℕ) (ht : 0 < t)
     (hker : ∀ k : ℕ, idealPowerMultiple B S hS F hF 𝓘 t (kernel (π.hom.app (op k))) = ⊥) :
@@ -220,7 +223,7 @@ theorem exists_isIso_kernelLevelMap_of_epi (hZ : B.Contains (⊤_ Scheme.{u}))
 Under the hypotheses of `AlgebraicGeometry.Space.exists_isIso_kernelLevelMap_of_epi`, from some
 level `m₀` on, the square formed by `π_l`, `π_m` and the transition maps `E_l ⟶ E_m`,
 `E'_l ⟶ E'_m` is a pullback square of `𝒪_F`-modules. -/
-theorem exists_isPullback_transition_of_epi (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isPullback_transition_of_epi (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZ F) (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     (π : E ⟶ E') (hπ : Epi π) (t : ℕ) (ht : 0 < t)
     (hker : ∀ k : ℕ, idealPowerMultiple B S hS F hF 𝓘 t (kernel (π.hom.app (op k))) = ⊥) :
@@ -239,8 +242,9 @@ theorem exists_isPullback_transition_of_epi (hZ : B.Contains (⊤_ Scheme.{u}))
   have : IsIso (kernel.map (π.hom.app (op l)) (π.hom.app (op m)) (E.obj.map (homOfLE h).op)
       (E'.obj.map (homOfLE h).op) w) := by
     rw [hk]; exact hm₀ m hm l h
-  exact Abelian.isPullback_of_isIso_kernelMap w
+  exact CategoryTheory.Abelian.isPullback_of_isIso_kernelMap w
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

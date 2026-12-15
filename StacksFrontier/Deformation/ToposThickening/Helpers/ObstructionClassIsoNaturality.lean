@@ -22,10 +22,11 @@ This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 08MF](https://stacks.math.columbia.edu/tag/08MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w' e
@@ -63,7 +64,7 @@ variable [HasExt.{e} (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringShea
 /-- Composing the quotient map of a degree-zero Yoneda extension with an isomorphism of the
 quotient gives a short exact sequence. -/
 private theorem yonedaExtension_shortExact_comp_iso {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜]
-    {B A B' : 𝒜} (E : Abelian.YonedaExtension B A 0) (e : B ≅ B') :
+    {B A B' : 𝒜} (E : CategoryTheory.Abelian.YonedaExtension B A 0) (e : B ≅ B') :
     (ShortComplex.mk E.f (E.g ≫ e.hom)
       (by rw [← Category.assoc, yonedaExtension_comp_zero, zero_comp])).ShortExact :=
   ShortComplex.shortExact_of_iso
@@ -85,7 +86,7 @@ theorem existenceObstructionClass_of_iso
   have hres := restrictScalars_exact (structureRingMap i)
   -- `E'` read as an extension of `F` through `α`
   have hSE := yonedaExtension_shortExact_comp_iso E' ((structureRestrict i).mapIso α.symm)
-  let E := Abelian.shortExactYonedaExtension hSE
+  let E := CategoryTheory.Abelian.shortExactYonedaExtension hSE
   let ι := ((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).obj hi.I).mapIso α
   have hdE : (extensionActionMap hi E).val = ι.hom ≫ (extensionActionMap hi E').val := by
     refine extensionActionMap_unique hi E _ ?_
@@ -108,7 +109,7 @@ theorem existenceObstructionClass_of_iso
       ((congrArg (ι.inv ≫ ·) hdE).trans ((ι.inv_hom_id_assoc _).trans (Category.comp_id _).symm))
       ((Category.id_comp _).trans (Category.comp_id _).symm)
   have hSD := yonedaExtension_shortExact_comp_iso P'.descent α.symm
-  let D := Abelian.shortExactYonedaExtension hSD
+  let D := CategoryTheory.Abelian.shortExactYonedaExtension hSD
   let P : MonoActionPresentation hi E :=
     { C := P'.C
       proj := P'.proj
@@ -152,3 +153,4 @@ theorem existenceObstructionClass_of_iso
 end Deformation.ToposThickening
 
 end
+end Stacks

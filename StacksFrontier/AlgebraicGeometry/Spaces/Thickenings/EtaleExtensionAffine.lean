@@ -33,15 +33,17 @@ system of thickenings is transported to a later stage and stays affine.
 * [Stacks Project, Tag 0AIU](https://stacks.math.columbia.edu/tag/0AIU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The étale extension of an étale morphism across a thickening is an algebraic space.** For
 a monomorphism `i : F₀ ⟶ F` which is a representable thickening into an algebraic space `F`, and
@@ -52,11 +54,11 @@ theorem isAlgebraicSpaceULift_monoPushforward
     {F₀ F C₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (i : F₀ ⟶ F) [Mono i]
     (hi : IsRepresentableThickeningULift.{u + 1} B S hS i)
     (hF : IsAlgebraicSpaceULift.{u + 1} B S hS F) (u₀ : C₀ ⟶ F₀)
-    (hu₀ : HasSchemePropertyULift.{u + 1} B S hS (@Etale) u₀) :
-    IsAlgebraicSpaceULift.{u + 1} B S hS (monoPushforward i u₀) := by
+    (hu₀ : HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) u₀) :
+    IsAlgebraicSpaceULift.{u + 1} B S hS (CategoryTheory.monoPushforward i u₀) := by
   have hπ := hasSchemePropertyULift_etale_monoPushforward_π B S hS i hi u₀ hu₀
   refine isAlgebraicSpaceULift_of_isRepresentableByAlgebraicSpacesULift B S hS
-    (monoPushforward.π i u₀) (fun U ξ ↦ ?_) hF
+    (CategoryTheory.monoPushforward.π i u₀) (fun U ξ ↦ ?_) hF
   exact isAlgebraicSpaceULift_of_iso B S hS (hπ.rep.isPullback ξ).flip.isoPullback
     (isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS _)
 
@@ -73,21 +75,22 @@ theorem exists_isAffine_iso_uliftYoneda_monoPushforward
     {F₀ F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (i : F₀ ⟶ F) [Mono i]
     (hi : IsRepresentableThickeningULift.{u + 1} B S hS i)
     (hF : IsAlgebraicSpaceULift.{u + 1} B S hS F)
-    (G : BigFppfOver B S hS) (hG : IsAffine ((BigFppfOver.toScheme B S hS).obj G))
+    (G : BigFppfOver B S hS) (hG : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj G))
     (u₀ : uliftYoneda.{u + 1}.obj G ⟶ F₀)
-    (hu₀ : HasSchemePropertyULift.{u + 1} B S hS (@Etale) u₀) :
-    ∃ T : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
-      Nonempty (monoPushforward i u₀ ≅ uliftYoneda.{u + 1}.obj T) := by
+    (hu₀ : HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) u₀) :
+    ∃ T : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
+      Nonempty (CategoryTheory.monoPushforward i u₀ ≅ uliftYoneda.{u + 1}.obj T) := by
   have := MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (F := uliftYoneda.{u + 1} (C := BigFppfOver B S hS))
-  have hunit : IsRepresentableThickeningULift.{u + 1} B S hS (monoPushforward.unit i u₀) :=
-    MorphismProperty.of_isPullback (isPullback_monoPushforward_unit i u₀).flip hi
+  have hunit : IsRepresentableThickeningULift.{u + 1} B S hS (CategoryTheory.monoPushforward.unit i u₀) :=
+    MorphismProperty.of_isPullback (CategoryTheory.isPullback_monoPushforward_unit i u₀).flip hi
   exact exists_isAffine_iso_uliftYoneda_of_isRepresentableThickeningULift B S hS
-    (monoPushforward.unit i u₀) (isAlgebraicSpaceULift_monoPushforward B S hS i hi hF u₀ hu₀)
+    (CategoryTheory.monoPushforward.unit i u₀) (isAlgebraicSpaceULift_monoPushforward B S hS i hi hF u₀ hu₀)
     hunit G hG (Iso.refl _)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

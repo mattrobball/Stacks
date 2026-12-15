@@ -82,7 +82,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- The projective dimension of a finite product of copies of a module of finite projective
 dimension is again finite. -/
-private lemma projectiveDimension_pi_ne_top {R : Type u} [Ring R] [Small.{v} R]
+private lemma _root_.Stacks.RestrictScalarsPerfect.projectiveDimension_pi_ne_top {R : Type u} [Ring R] [Small.{v} R]
     (X : Type v) [AddCommGroup X] [Module R X]
     (hX : CategoryTheory.projectiveDimension (ModuleCat.of R X) ≠ ⊤) (n : ℕ) :
     CategoryTheory.projectiveDimension (ModuleCat.of R (Fin n → X)) ≠ ⊤ := by
@@ -109,7 +109,7 @@ private lemma projectiveDimension_pi_ne_top {R : Type u} [Ring R] [Small.{v} R]
 variable {R : Type u} [CommRing R]
 
 /-- A finite `R ⧸ I`-module is finite over `R`. -/
-private lemma finite_restrictScalars (I : Ideal R) (N : ModuleCat.{v} (R ⧸ I))
+private lemma _root_.Stacks.RestrictScalarsPerfect.finite_restrictScalars (I : Ideal R) (N : ModuleCat.{v} (R ⧸ I))
     [Module.Finite (R ⧸ I) N] :
     Module.Finite R (((ModuleCat.restrictScalars.{v} (Ideal.Quotient.mk I)).obj N :
       ModuleCat.{v} R) : Type v) := by
@@ -120,7 +120,7 @@ private lemma finite_restrictScalars (I : Ideal R) (N : ModuleCat.{v} (R ⧸ I))
 
 /-- A finite projective `R ⧸ I`-module has finite projective dimension over `R` as soon as
 `R ⧸ I` does: it is a retract of a finite free `R ⧸ I`-module. -/
-private lemma projectiveDimension_restrictScalars_ne_top_of_projective
+private lemma _root_.Stacks.RestrictScalarsPerfect.projectiveDimension_restrictScalars_ne_top_of_projective
     (I : Ideal R)
     (hI : CategoryTheory.projectiveDimension
       ((ModuleCat.restrictScalars.{max u v} (Ideal.Quotient.mk I)).obj
@@ -163,60 +163,60 @@ private lemma projectiveDimension_restrictScalars_ne_top_of_projective
         right_inv := fun _ => rfl }
     rw [ModuleCat.projectiveDimension_eq_of_linearEquiv (M := F.obj Free)
       (N := ModuleCat.of R (Fin n → ULift.{max u v} (R ⧸ I))) eFree]
-    exact projectiveDimension_pi_ne_top (ULift.{max u v} (R ⧸ I)) hbase n
+    exact Stacks.RestrictScalarsPerfect.projectiveDimension_pi_ne_top (ULift.{max u v} (R ⧸ I)) hbase n
   obtain ⟨m, hm⟩ := (CategoryTheory.projectiveDimension_ne_top_iff _).mp hFree
   rw [CategoryTheory.projectiveDimension_ne_top_iff]
   have := hm
   exact ⟨m, ρ.hasProjectiveDimensionLT (m + 1)⟩
 
 /-- Perfectness of a module is the finiteness of its projective dimension. -/
-private lemma isPerfectModule_iff_projectiveDimension_ne_top
+private lemma _root_.Stacks.RestrictScalarsPerfect.isPerfectModule_iff_projectiveDimension_ne_top
     {R : Type u} [CommRing R] [IsNoetherianRing R] [Small.{v} R]
     (M : Type v) [AddCommGroup M] [Module R M] [Module.Finite R M] :
-    StacksDraft.Perfect.IsPerfectModule (R := R) M ↔ Module.projectiveDimension R M ≠ ⊤ := by
+    Stacks.StacksDraft.Perfect.IsPerfectModule (R := R) M ↔ Stacks.Module.projectiveDimension R M ≠ ⊤ := by
   refine ⟨fun h => ?_, fun h => ?_⟩
   · obtain ⟨d, F, hF, hzero⟩ :=
-      (StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution M).mp h
+      (Stacks.StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution M).mp h
     rw [CategoryTheory.projectiveDimension_ne_top_iff]
-    let G : CategoryTheory.ObjectProperty.LeftResolution
+    let G : Stacks.CategoryTheory.ObjectProperty.LeftResolution
         (fun N : ModuleCat.{v} R => CategoryTheory.Projective N ∧ Module.Finite R N)
         (ModuleCat.of R M) :=
       { complex := F.complex, property := fun i =>
           ⟨(IsProjective.iff_projective _).mp (hF i).2, (hF i).1⟩,
         π := F.π, quasiIso := F.quasiIso }
-    refine ⟨d, (ModuleCat.hasProjectiveDimensionLE_iff_exists_leftResolution_projective_finite
+    refine ⟨d, (Stacks.ModuleCat.hasProjectiveDimensionLE_iff_exists_leftResolution_projective_finite
       (ModuleCat.of R M) d).mpr ⟨G, ?_⟩⟩
     simpa [G] using hzero
   · obtain ⟨d, hd⟩ := (CategoryTheory.projectiveDimension_ne_top_iff _).mp h
     obtain ⟨F, hzero⟩ :=
-      (ModuleCat.hasProjectiveDimensionLE_iff_exists_leftResolution_projective_finite
+      (Stacks.ModuleCat.hasProjectiveDimensionLE_iff_exists_leftResolution_projective_finite
         (ModuleCat.of R M) d).mp hd
-    let G : ModuleResolution R M :=
+    let G : Stacks.ModuleResolution R M :=
       { complex := F.complex
         hasHomology := F.hasHomology
         π := F.π
         quasiIso := F.quasiIso }
-    exact (StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution M).mpr
+    exact (Stacks.StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution M).mpr
       ⟨d, G, fun i => ⟨(F.property i).2, (IsProjective.iff_projective _).mpr (F.property i).1⟩,
         hzero⟩
 
 /-- Perfectness of objects of the derived category is invariant under isomorphism. -/
-private lemma isPerfect_iso {R : Type u} [Ring R]
+private lemma _root_.Stacks.RestrictScalarsPerfect.isPerfect_iso {R : Type u} [Ring R]
     {X Y : DerivedCategory (ModuleCat.{v} R)} (e : X ≅ Y)
-    (h : StacksDraft.Perfect.IsPerfect X) : StacksDraft.Perfect.IsPerfect Y := by
+    (h : Stacks.StacksDraft.Perfect.IsPerfect X) : Stacks.StacksDraft.Perfect.IsPerfect Y := by
   obtain ⟨P, a, b, hge, hle, hfin, hproj, ⟨i⟩⟩ := h
   exact ⟨P, a, b, hge, hle, hfin, hproj, ⟨e.symm ≪≫ i⟩⟩
 
 /-- **Local untagged replay of the content of tag 066V**, specialized to the quotient map and to
 modules.  If `R ⧸ I` has finite projective dimension over the Noetherian ring `R`, then a perfect
 `R ⧸ I`-module is perfect as an `R`-module. -/
-private theorem isPerfectModule_restrictScalars [IsNoetherianRing R] (I : Ideal R)
+private theorem _root_.Stacks.RestrictScalarsPerfect.isPerfectModule_restrictScalars [IsNoetherianRing R] (I : Ideal R)
     (hI : CategoryTheory.projectiveDimension
       ((ModuleCat.restrictScalars.{max u v} (Ideal.Quotient.mk I)).obj
         (ModuleCat.of (R ⧸ I) (ULift.{max u v} (R ⧸ I)))) ≠ ⊤)
     (M : ModuleCat.{max u v} (R ⧸ I))
-    (hM : StacksDraft.Perfect.IsPerfectModule (R := R ⧸ I) (M : Type max u v)) :
-    StacksDraft.Perfect.IsPerfectModule (R := R)
+    (hM : Stacks.StacksDraft.Perfect.IsPerfectModule (R := R ⧸ I) (M : Type max u v)) :
+    Stacks.StacksDraft.Perfect.IsPerfectModule (R := R)
       (((ModuleCat.restrictScalars.{max u v} (Ideal.Quotient.mk I)).obj M :
         ModuleCat.{max u v} R) : Type max u v) := by
   set F := ModuleCat.restrictScalars.{max u v} (Ideal.Quotient.mk I) with hF
@@ -227,18 +227,18 @@ private theorem isPerfectModule_restrictScalars [IsNoetherianRing R] (I : Ideal 
     (CochainComplex.isStrictlyGE_mapHomologicalComplex_obj_iff (K := P) F a).2 hGE
   have hP'LE : CochainComplex.IsStrictlyLE P' b :=
     (CochainComplex.isStrictlyLE_mapHomologicalComplex_obj_iff (K := P) F b).2 hLE
-  have hterms : ∀ i : ℤ, StacksDraft.Perfect.IsPerfectModule (R := R) (P'.X i) := by
+  have hterms : ∀ i : ℤ, Stacks.StacksDraft.Perfect.IsPerfectModule (R := R) (P'.X i) := by
     intro i
     have := hfin i
     have : Module.Finite R ((P'.X i : ModuleCat.{max u v} R) : Type max u v) :=
-      finite_restrictScalars I (P.X i)
-    exact (isPerfectModule_iff_projectiveDimension_ne_top
+      Stacks.RestrictScalarsPerfect.finite_restrictScalars I (P.X i)
+    exact (Stacks.RestrictScalarsPerfect.isPerfectModule_iff_projectiveDimension_ne_top
       (R := R) (M := ((P'.X i : ModuleCat.{max u v} R) : Type max u v))).mpr
-      (projectiveDimension_restrictScalars_ne_top_of_projective I hI (P.X i) (hproj i))
-  have hperf : StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj P') :=
-    StacksDraft.Perfect.isPerfect_of_bounded_of_isPerfectModule P'
+      (Stacks.RestrictScalarsPerfect.projectiveDimension_restrictScalars_ne_top_of_projective I hI (P.X i) (hproj i))
+  have hperf : Stacks.StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj P') :=
+    Stacks.StacksDraft.Perfect.isPerfect_of_bounded_of_isPerfectModule P'
       ⟨a, b, hP'GE, hP'LE⟩ hterms
-  refine isPerfect_iso ?_ hperf
+  refine Stacks.RestrictScalarsPerfect.isPerfect_iso ?_ hperf
   exact ((F.mapDerivedCategorySingleFunctor 0).app M).symm ≪≫
       F.mapDerivedCategory.mapIso e ≪≫ F.mapDerivedCategoryFactors.app P |>.symm
 

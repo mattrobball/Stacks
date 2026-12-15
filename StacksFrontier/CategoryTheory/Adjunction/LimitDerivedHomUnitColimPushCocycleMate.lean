@@ -25,11 +25,13 @@ the pointwise form follows.
   as an equation of natural transformations.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory.Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
 section CocycleOfIso
 
@@ -54,8 +56,8 @@ theorem mateOfRightIso_cocycle_app_of_iso (e₁ : R₁ ⋙ G₀ ≅ G₁ ⋙ R�
     (M : C₂) :
     G₀.map (c.hom.app M) ≫ e₁₂.hom.app M =
       e₁.hom.app (R₂.obj M) ≫ R₁'.map (e₂.hom.app M) ≫ c'.hom.app (G₂.obj M) := by
-  simpa only [Iso.trans_hom, isoWhiskerRight_hom, isoWhiskerLeft_hom, NatTrans.comp_app,
-    whiskerRight_app, whiskerLeft_app, Functor.comp_obj] using congr_app (congrArg Iso.hom hc) M
+  simpa only [CategoryTheory.Iso.trans_hom, isoWhiskerRight_hom, isoWhiskerLeft_hom, CategoryTheory.NatTrans.comp_app,
+    whiskerRight_app, whiskerLeft_app, comp_obj] using CategoryTheory.congr_app (congrArg CategoryTheory.Iso.hom hc) M
 
 variable {G₀' : C₀ ⥤ D₀} {G₁' : C₁ ⥤ D₁} {G₂' : C₂ ⥤ D₂}
 
@@ -74,18 +76,18 @@ theorem cocycle_iso_conj (e₁ : R₁ ⋙ G₀ ≅ G₁ ⋙ R₁') (e₂ : R₂ 
       isoWhiskerLeft R₂ (isoWhiskerLeft R₁ θ₀.symm ≪≫ e₁ ≪≫ isoWhiskerRight θ₁ R₁') ≪≫
         isoWhiskerRight (isoWhiskerLeft R₂ θ₁.symm ≪≫ e₂ ≪≫ isoWhiskerRight θ₂ R₂') R₁' ≪≫
         isoWhiskerLeft G₂' c' := by
-  refine Iso.ext (NatTrans.ext (funext fun M ↦ ?_))
+  refine CategoryTheory.Iso.ext (CategoryTheory.NatTrans.ext (funext fun M ↦ ?_))
   have h := mateOfRightIso_cocycle_app_of_iso e₁ e₂ e₁₂ c c' hc M
   have hθ := θ₀.inv.naturality (c.hom.app M)
   have hc' := c'.hom.naturality (θ₂.hom.app M)
-  simp only [comp_obj, Functor.comp_map] at hθ hc'
-  simp only [Iso.trans_hom, Iso.symm_hom, isoWhiskerLeft_hom, isoWhiskerRight_hom,
-    NatTrans.comp_app, whiskerLeft_app, whiskerRight_app, comp_obj, Category.assoc,
-    Functor.map_comp]
+  simp only [comp_obj, CategoryTheory.Functor.comp_map] at hθ hc'
+  simp only [CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, isoWhiskerLeft_hom, isoWhiskerRight_hom,
+    CategoryTheory.NatTrans.comp_app, whiskerLeft_app, whiskerRight_app, comp_obj, CategoryTheory.Category.assoc,
+    map_comp]
   rw [reassoc_of% hθ, reassoc_of% h]
-  slice_rhs 3 4 => rw [← R₁'.map_comp, Iso.hom_inv_id_app, R₁'.map_id]
-  rw [Category.id_comp, ← hc']
-  simp only [Category.assoc]
+  slice_rhs 3 4 => rw [← R₁'.map_comp, CategoryTheory.Iso.hom_inv_id_app, R₁'.map_id]
+  rw [CategoryTheory.Category.id_comp, ← hc']
+  simp only [CategoryTheory.Category.assoc]
 
 end CocycleOfIso
 
@@ -110,8 +112,8 @@ theorem leftAdjointCompIso_hom_app_comp_mateOfRightIso_app_of_iso
     (c : R₂ ⋙ R₁ ≅ R₁₂) (c' : R₂' ⋙ R₁' ≅ R₁₂')
     (hc : isoWhiskerRight c G₀ ≪≫ e₁₂ =
       isoWhiskerLeft R₂ e₁ ≪≫ isoWhiskerRight e₂ R₁' ≪≫ isoWhiskerLeft G₂ c')
-    (ι : L₁ ⋙ L₂ ≅ L₁₂) (hι : ι = leftAdjointCompIso a₁ a₂ a₁₂ c) (N : C₀) :
-    (leftAdjointCompIso b₁ b₂ b₁₂ c').hom.app (G₀.obj N) ≫ (mateOfRightIso a₁₂ b₁₂ e₁₂).app N =
+    (ι : L₁ ⋙ L₂ ≅ L₁₂) (hι : ι = CategoryTheory.Adjunction.leftAdjointCompIso a₁ a₂ a₁₂ c) (N : C₀) :
+    (CategoryTheory.Adjunction.leftAdjointCompIso b₁ b₂ b₁₂ c').hom.app (G₀.obj N) ≫ (mateOfRightIso a₁₂ b₁₂ e₁₂).app N =
       L₂'.map ((mateOfRightIso a₁ b₁ e₁).app N) ≫ (mateOfRightIso a₂ b₂ e₂).app (L₁.obj N) ≫
         G₂.map (ι.hom.app N) :=
   leftAdjointCompIso_hom_app_comp_mateOfRightIso_app a₁ a₂ a₁₂ b₁ b₂ b₁₂ e₁ e₂ e₁₂ c c'
@@ -126,11 +128,11 @@ theorem leftAdjointCompIso_whiskerLeft_comp_mateOfRightIso_of_iso
     (c : R₂ ⋙ R₁ ≅ R₁₂) (c' : R₂' ⋙ R₁' ≅ R₁₂')
     (hc : isoWhiskerRight c G₀ ≪≫ e₁₂ =
       isoWhiskerLeft R₂ e₁ ≪≫ isoWhiskerRight e₂ R₁' ≪≫ isoWhiskerLeft G₂ c')
-    (ι : L₁ ⋙ L₂ ≅ L₁₂) (hι : ι = leftAdjointCompIso a₁ a₂ a₁₂ c) :
-    whiskerLeft G₀ (leftAdjointCompIso b₁ b₂ b₁₂ c').hom ≫ mateOfRightIso a₁₂ b₁₂ e₁₂ =
+    (ι : L₁ ⋙ L₂ ≅ L₁₂) (hι : ι = CategoryTheory.Adjunction.leftAdjointCompIso a₁ a₂ a₁₂ c) :
+    whiskerLeft G₀ (CategoryTheory.Adjunction.leftAdjointCompIso b₁ b₂ b₁₂ c').hom ≫ mateOfRightIso a₁₂ b₁₂ e₁₂ =
       whiskerRight (mateOfRightIso a₁ b₁ e₁) L₂' ≫
         whiskerLeft L₁ (mateOfRightIso a₂ b₂ e₂) ≫ whiskerRight ι.hom G₂ := by
-  refine NatTrans.ext (funext fun N ↦ ?_)
+  refine CategoryTheory.NatTrans.ext (funext fun N ↦ ?_)
   simpa using
     leftAdjointCompIso_hom_app_comp_mateOfRightIso_app_of_iso a₁ a₂ a₁₂ b₁ b₂ b₁₂
       e₁ e₂ e₁₂ c c' hc ι hι N
@@ -140,3 +142,4 @@ end Composition
 end CategoryTheory.Adjunction
 
 end
+end Stacks

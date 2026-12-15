@@ -84,7 +84,7 @@ theorem abelianInverseImageAdjPushforward_unit_forget (G : Sheaf K AddCommGrpCat
 of the transpose of a morphism out of the abelian inverse image gives the transpose of the
 forgotten morphism along the geometric adjunction. -/
 theorem abelianInverseImageAdjPushforward_homEquiv_forget (G : Sheaf K AddCommGrpCat.{w'})
-    (F : Sheaf J AddCommGrpCat.{w}) (α : (Sites.abelianInverseImage f).obj G ⟶ F) :
+    (F : Sheaf J AddCommGrpCat.{w}) (α : (CategoryTheory.Sites.abelianInverseImage f).obj G ⟶ F) :
     (sheafCompose K (forget AddCommGrpCat.{w'})).map
         ((abelianInverseImageAdjPushforward J f).homEquiv G F α) =
       f.adj.homEquiv _ _ ((sheafCompose J (forget AddCommGrpCat.{w})).map α) := by

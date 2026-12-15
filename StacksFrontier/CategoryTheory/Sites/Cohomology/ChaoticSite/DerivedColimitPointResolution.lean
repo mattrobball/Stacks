@@ -51,9 +51,10 @@ in the second degree supplies here is instead the existence of the total complex
 * [Stacks, Tag 0133]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits HomologicalComplex ComplexShape
+open _root_.CategoryTheory Limits _root_.HomologicalComplex ComplexShape
 
 namespace StacksDraft.TotalComplexQuasiIso
 
@@ -366,3 +367,4 @@ lemma quasiIso_total_map_of_upperBound_flip
 end StacksDraft.TotalComplexQuasiIso
 
 end
+end Stacks

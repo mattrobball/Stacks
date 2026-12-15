@@ -46,15 +46,17 @@ algebraic space over the field, on which the notions of algebraic spaces over a 
 * [Stacks Project, Tag 04YP](https://stacks.math.columbia.edu/tag/04YP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The isomorphism of the site from the recorded base of a field-valued point onto the spectrum
 of its field: the recorded identification of the underlying schemes, read in the site. -/
@@ -76,16 +78,16 @@ instance FieldValuedPoint.isIso_toFieldSpectrum
 `AlgebraicGeometry.Stack.FieldValuedPoint.toFieldSpectrum`. -/
 noncomputable def automorphismGroupSpaceOverField (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (x : FieldValuedPoint B S hS 𝒳.val.val) :
-    (BigFppfOver B (Spec (.of x.carrier)) (contains_spectrum_fieldValuedPoint B S hS x))ᵒᵖ ⥤
+    (BigFppfOver B (AlgebraicGeometry.Spec (.of x.carrier)) (contains_spectrum_fieldValuedPoint B S hS x))ᵒᵖ ⥤
       Type u :=
-  (OverShriek.relocalizePresheafFunctor (x.toFieldSpectrum B S hS)).obj
+  (CategoryTheory.OverShriek.relocalizePresheafFunctor (x.toFieldSpectrum B S hS)).obj
     (automorphismGroupSpace B S hS 𝒳.val 𝒳.property x.base ⟨x.obj, x.over⟩).obj.X.left
 
 /-- The automorphism group of a field-valued point, viewed over the field, is an algebraic space
 over the field (Stacks 03I5 (2)). -/
 theorem isAlgebraicSpace_automorphismGroupSpaceOverField (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (x : FieldValuedPoint B S hS 𝒳.val.val) :
-    IsAlgebraicSpace B (Spec (.of x.carrier)) (contains_spectrum_fieldValuedPoint B S hS x)
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of x.carrier)) (contains_spectrum_fieldValuedPoint B S hS x)
       (automorphismGroupSpaceOverField B S hS 𝒳 x) :=
   isAlgebraicSpace_viewOver B _ _ _ _ _ _
     (automorphismGroupSpace B S hS 𝒳.val 𝒳.property x.base ⟨x.obj, x.over⟩).property
@@ -102,7 +104,7 @@ theorem isUnramifiedAutomorphismGroupSpace_iff_isGeometricallyReduced_and_dimens
       Space.IsGeometricallyReduced x.carrier B (contains_spectrum_fieldValuedPoint B S hS x)
           (automorphismGroupSpaceOverField B S hS 𝒳 x)
           (isAlgebraicSpace_automorphismGroupSpaceOverField B S hS 𝒳 x) ∧
-        Space.dimension B (Spec (.of x.carrier)) (contains_spectrum_fieldValuedPoint B S hS x)
+        Space.dimension B (AlgebraicGeometry.Spec (.of x.carrier)) (contains_spectrum_fieldValuedPoint B S hS x)
           (automorphismGroupSpaceOverField B S hS 𝒳 x)
           (isAlgebraicSpace_automorphismGroupSpaceOverField B S hS 𝒳 x) ≤ 0 :=
   Space.isUnramified_iff_isGeometricallyReduced_viewOver_and_dimension_le_zero x.carrier B
@@ -113,7 +115,7 @@ theorem isUnramifiedAutomorphismGroupSpace_iff_isGeometricallyReduced_and_dimens
 `⊥`: it has a point, the identity. -/
 theorem dimension_automorphismGroupSpaceOverField_ne_bot (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (x : FieldValuedPoint B S hS 𝒳.val.val) :
-    Space.dimension B (Spec (.of x.carrier)) (contains_spectrum_fieldValuedPoint B S hS x)
+    Space.dimension B (AlgebraicGeometry.Spec (.of x.carrier)) (contains_spectrum_fieldValuedPoint B S hS x)
       (automorphismGroupSpaceOverField B S hS 𝒳 x)
       (isAlgebraicSpace_automorphismGroupSpaceOverField B S hS 𝒳 x) ≠ ⊥ := by
   let hk := contains_spectrum_fieldValuedPoint B S hS x
@@ -121,12 +123,12 @@ theorem dimension_automorphismGroupSpaceOverField_ne_bot (𝒳 : AlgebraicStacks
   let ι := x.toFieldSpectrum B S hS
   let s : G.obj.X.left.obj (Opposite.op (Over.mk (inv ι))) :=
     (MonObj.one (X := G.obj.X)).left.app _ (terminal.from _)
-  let p : Space.FieldValuedPoint B (Spec (.of x.carrier)) hk
+  let p : Space.FieldValuedPoint B (AlgebraicGeometry.Spec (.of x.carrier)) hk
       (automorphismGroupSpaceOverField B S hS 𝒳 x) :=
     { carrier := x.carrier
       contained := hk
       toBase := 𝟙 _
-      value := OverShriek.relocalizeMk ι _ (inv ι) s (IsIso.inv_hom_id ι) }
+      value := CategoryTheory.OverShriek.relocalizeMk ι _ (inv ι) s (IsIso.inv_hom_id ι) }
   intro hbot
   refine Space.dimensionAtPoint_ne_bot B _ hk _
     (isAlgebraicSpace_automorphismGroupSpaceOverField B S hS 𝒳 x) (p.class B _ hk _)
@@ -148,7 +150,7 @@ theorem isUnramifiedAutomorphismGroupSpace_iff_isGeometricallyReduced_and_dimens
       Space.IsGeometricallyReduced x.carrier B (contains_spectrum_fieldValuedPoint B S hS x)
           (automorphismGroupSpaceOverField B S hS 𝒳 x)
           (isAlgebraicSpace_automorphismGroupSpaceOverField B S hS 𝒳 x) ∧
-        Space.dimension B (Spec (.of x.carrier)) (contains_spectrum_fieldValuedPoint B S hS x)
+        Space.dimension B (AlgebraicGeometry.Spec (.of x.carrier)) (contains_spectrum_fieldValuedPoint B S hS x)
           (automorphismGroupSpaceOverField B S hS 𝒳 x)
           (isAlgebraicSpace_automorphismGroupSpaceOverField B S hS 𝒳 x) = 0 := by
   rw [isUnramifiedAutomorphismGroupSpace_iff_isGeometricallyReduced_and_dimension_le_zero B S hS
@@ -164,10 +166,10 @@ the site of a representable presheaf is representable: by the scheme representin
 the target of `g`. -/
 theorem isRepresentable_relocalizePresheafFunctor_obj {T T' : B.Schemes} (g : T ⟶ T')
     (F : (BigFppfOver B (B.inclusion.obj T) T.property)ᵒᵖ ⥤ Type u) [F.IsRepresentable] :
-    ((OverShriek.relocalizePresheafFunctor g).obj F).IsRepresentable :=
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F).IsRepresentable :=
   isRepresentable_of_natIso _
     ((relocalizedYonedaIso B T T' g F.reprX).symm ≪≫
-      (OverShriek.relocalizePresheafFunctor g).mapIso F.reprW)
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor g).mapIso F.reprW)
 
 /-- If the automorphism group algebraic space of a field-valued point is a scheme, so is the
 automorphism group viewed over the field. -/
@@ -182,7 +184,7 @@ theorem isRepresentable_automorphismGroupSpaceOverField (𝒳 : AlgebraicStacks.
 
 section Locus
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The open substack of objects with unramified automorphism group is Deligne–Mumford. -/
 private theorem isAbsolutelyDM_automorphismLocusSubstack (𝒳 : AlgebraicStacks.{u, w} B S hS) :
@@ -197,7 +199,7 @@ unramified over the base of the object. This is the argument of Stacks 0DSN, whi
 that the object lies over a field. -/
 theorem dmLocus_iff_automorphismLocus (𝒳 : AlgebraicStacks.{u, w} B S hS) (x : 𝒳.val.val.obj) :
     dmLocus B S hS hZ 𝒳 x ↔
-      automorphismLocus B S hS (@_root_.AlgebraicGeometry.Unramified) 𝒳 x := by
+      automorphismLocus B S hS (@Unramified) 𝒳 x := by
   refine (dmLocus_apply_iff B S hS hZ 𝒳 x).trans ⟨?_, fun hx => ?_⟩
   · rintro ⟨V, hV, hxV⟩
     exact (automorphismLocus_toAlgebraicStack_iff B S hS _ 𝒳 V ⟨x, hxV⟩).mp
@@ -238,3 +240,4 @@ end Locus
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

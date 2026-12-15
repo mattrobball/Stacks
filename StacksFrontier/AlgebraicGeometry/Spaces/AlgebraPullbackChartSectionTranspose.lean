@@ -43,16 +43,18 @@ identification, on objects.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- The source of a morphism, as a function of the morphism. -/
 abbrev homSource {C : Type*} [Category C] {P Q : C} (_ : P ⟶ Q) : C := P
@@ -74,7 +76,7 @@ theorem inverseImageModules_obj_underlyingModule_eq_domOf (g : Y ⟶ X)
 
 /-- Transposes along an adjunction of heterogeneously equal morphisms between equal objects are
 heterogeneously equal. -/
-theorem _root_.CategoryTheory.Adjunction.homEquiv_heq_of_eq {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Adjunction.homEquiv_heq_of_eq {C D : Type*} [Category C]
     [Category D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) {A₁ A₂ : C} {B₁ B₂ : D}
     (hA : A₁ = A₂) (hB : B₁ = B₂) {k₁ : F.obj A₁ ⟶ B₁} {k₂ : F.obj A₂ ⟶ B₂} (hk : HEq k₁ k₂) :
     HEq (adj.homEquiv A₁ B₁ k₁) (adj.homEquiv A₂ B₂ k₂) := by
@@ -84,7 +86,7 @@ theorem _root_.CategoryTheory.Adjunction.homEquiv_heq_of_eq {C D : Type*} [Categ
 
 /-- `CategoryTheory.Adjunction.map_homEquiv_mapIso_trans_eqToIso_trans_hom_of_eq` with the source
 of the transposed morphism given up to an equality of objects. -/
-theorem _root_.CategoryTheory.Adjunction.map_homEquiv_heq_of_src_eq
+theorem _root_.Stacks.CategoryTheory.Adjunction.map_homEquiv_heq_of_src_eq
     {C D E : Type*} [Category C] [Category D] [Category E] {L : C ⥤ D} {R : D ⥤ C}
     (adj : L ⊣ R) (F : C ⥤ E) {a₀ a a' b : C} (h₀ : a₀ = a)
     (e : a ≅ a') (h : a' = b) {c : D} (k : L.obj b ≅ c) {m : b ⟶ R.obj c}
@@ -95,7 +97,7 @@ theorem _root_.CategoryTheory.Adjunction.map_homEquiv_heq_of_src_eq
     HEq (F.map (adj.homEquiv a₀ c k₀)) t := by
   subst h₀
   cases hk₀
-  rw [Adjunction.map_homEquiv_mapIso_trans_eqToIso_trans_hom_of_eq adj F e h k hk]
+  rw [CategoryTheory.Adjunction.map_homEquiv_mapIso_trans_eqToIso_trans_hom_of_eq adj F e h k hk]
   exact heq_of_eq ht
 
 /-- On sheaves of sets, the transpose along Stacks 03CZ of the identification of `g^*(A_mod)` with
@@ -108,7 +110,7 @@ sheafification with Mathlib's that precedes it in
 `AlgebraicGeometry.Space.moduleSheafFunctor_map_pullbackAdjPushforwardModules_homEquiv_heq_of`. -/
 theorem moduleSheafFunctor_map_extendScalarsAdjunction_homEquiv_heq (g : Y ⟶ X)
     (A : AlgebraSheaf.{u, u} B S hS X.obj X.property) :
-    HEq ((Sheaf.moduleSheafFunctor.{u, u, u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
+    HEq ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
         ((ringSheafPullback B S hS g).obj (structureSheaf B S hS X.obj X.property)))).map
       ((Stacks.FlatChangeOfRings.extendScalarsAdjunction (structurePullbackMap B S hS g)).homEquiv
         ((inverseImageModules (smallEtaleRingedToposHom B S hS g).toToposHom
@@ -117,9 +119,9 @@ theorem moduleSheafFunctor_map_extendScalarsAdjunction_homEquiv_heq (g : Y ⟶ X
         (underlyingModuleAlgebraPullbackExtendScalarsIso B S hS g A).hom))
       ((sheafCompose (SmallEtale.topology B S hS Y.obj) (forget CommRingCat.{u})).map
         ((algebraPullbackMap B S hS g).app A)) :=
-  Adjunction.map_homEquiv_heq_of_src_eq
+  CategoryTheory.Adjunction.map_homEquiv_heq_of_src_eq
     (Stacks.FlatChangeOfRings.extendScalarsAdjunction (structurePullbackMap B S hS g))
-    (Sheaf.moduleSheafFunctor.{u, u, u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
         ((ringSheafPullback B S hS g).obj (structureSheaf B S hS X.obj X.property))))
     (inverseImageModules_obj_underlyingModule_eq_domOf B S hS g A)
     (pullbackModuleObjRestrictScalarsIso
@@ -158,14 +160,14 @@ theorem moduleSheafFunctor_map_pullbackAdjPushforwardModules_homEquiv_heq_of (g 
         ((inverseImageModules (smallEtaleRingedToposHom B S hS g).toToposHom
           (Stacks.SheafOfModules.Tensor.ringSheaf (structureSheaf B S hS X.obj X.property))).obj
             A.underlyingModule) ≫ ε')
-    (hinner : HEq ((Sheaf.moduleSheafFunctor.{u, u, u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
+    (hinner : HEq ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
         ((ringSheafPullback B S hS g).obj (structureSheaf B S hS X.obj X.property)))).map
       ((Stacks.FlatChangeOfRings.extendScalarsAdjunction (structurePullbackMap B S hS g)).homEquiv
         ((inverseImageModules (smallEtaleRingedToposHom B S hS g).toToposHom
           (Stacks.SheafOfModules.Tensor.ringSheaf (structureSheaf B S hS X.obj X.property))).obj
             A.underlyingModule) P.underlyingModule ε'))
       ((sheafCompose (SmallEtale.topology B S hS Y.obj) (forget CommRingCat.{u})).map k)) :
-    HEq ((Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS X)).map
+    HEq ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS X)).map
       ((pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).homEquiv
         A.underlyingModule P.underlyingModule ε))
       ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).map
@@ -180,8 +182,8 @@ theorem moduleSheafFunctor_map_pullbackAdjPushforwardModules_homEquiv_heq_of (g 
   refine (heq_of_eq hfSharp).trans ?_
   refine HEq.trans ?_ (heq_of_eq (forget_map_commRingImageAdjunction_homEquiv
     (smallEtaleRingedToposHom B S hS g).toToposHom A.right P.right k)).symm
-  exact Adjunction.homEquiv_heq_of_eq (smallEtaleRingedToposHom B S hS g).toToposHom.adj
-    rfl rfl ((heq_of_eq (congrArg (Sheaf.moduleSheafFunctor.{u, u, u + 1}
+  exact CategoryTheory.Adjunction.homEquiv_heq_of_eq (smallEtaleRingedToposHom B S hS g).toToposHom.adj
+    rfl rfl ((heq_of_eq (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         ((ringSheafPullback B S hS g).obj (structureSheaf B S hS X.obj X.property)))).map
       (fSharpAdjunction_homEquiv_comp_structurePullbackMap B S hS g ε'))).trans hinner)
@@ -190,7 +192,7 @@ theorem moduleSheafFunctor_map_pullbackAdjPushforwardModules_homEquiv_heq_of (g 
 the module underlying `g^*A` is the transpose along Stacks 00YV of the pushout inclusion. -/
 theorem moduleSheafFunctor_map_pullbackAdjPushforwardModules_homEquiv_heq (g : Y ⟶ X)
     (A : AlgebraSheaf.{u, u} B S hS X.obj X.property) :
-    HEq ((Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS X)).map
+    HEq ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS X)).map
       ((pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).homEquiv
         A.underlyingModule ((algebraPullback B S hS g).obj A).underlyingModule
         (underlyingModuleAlgebraPullbackModulePullbackIso B S hS g A).hom))
@@ -206,7 +208,7 @@ theorem moduleSheafFunctor_map_pullbackAdjPushforwardModules_homEquiv_heq (g : Y
     (moduleSheafFunctor_map_extendScalarsAdjunction_homEquiv_heq B S hS g A)
 
 /-- Heterogeneously equal morphisms of sheaves of sets agree on sections. -/
-theorem _root_.CategoryTheory.Sheaf.hom_app_heq {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Sheaf.hom_app_heq {C : Type*} [Category C]
     {J : GrothendieckTopology C}
     {P₁ P₂ Q₁ Q₂ : Sheaf J (Type u)} (hP : P₁ = P₂) (hQ : Q₁ = Q₂) {f₁ : P₁ ⟶ Q₁} {f₂ : P₂ ⟶ Q₂}
     (h : HEq f₁ f₂) (V : Cᵒᵖ) (x : P₁.obj.obj V) :
@@ -221,7 +223,7 @@ sections. -/
 theorem moduleSheafFunctor_map_pullbackAdjPushforwardModules_homEquiv_app (g : Y ⟶ X)
     (A : AlgebraSheaf.{u, u} B S hS X.obj X.property) (V : (SmallEtale B S hS X.obj)ᵒᵖ)
     (s : A.right.obj.obj V) :
-    ((Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS X)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS X)).map
       ((pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).homEquiv
         A.underlyingModule ((algebraPullback B S hS g).obj A).underlyingModule
         (underlyingModuleAlgebraPullbackModulePullbackIso B S hS g A).hom)).hom.app V s =
@@ -229,7 +231,7 @@ theorem moduleSheafFunctor_map_pullbackAdjPushforwardModules_homEquiv_app (g : Y
         ((commRingImageAdjunction (smallEtaleRingedToposHom B S hS g).toToposHom).homEquiv
           A.right ((algebraPullback B S hS g).obj A).right
           ((algebraPullbackMap B S hS g).app A))).hom.app V s :=
-  eq_of_heq (Sheaf.hom_app_heq rfl rfl
+  eq_of_heq (CategoryTheory.Sheaf.hom_app_heq rfl rfl
     (moduleSheafFunctor_map_pullbackAdjPushforwardModules_homEquiv_heq B S hS g A) V s)
 
 /-- A morphism `ε : g^*(A_mod) ⟶ P_mod` whose transpose along Stacks 03D7 agrees on sections with
@@ -241,7 +243,7 @@ theorem chartSection_of_pullbackAdjPushforwardModules_homEquiv_app (g : Y ⟶ X)
     (k : (ringSheafPullback B S hS g).obj A.right ⟶ P.right)
     (ε : (modulePullback B S hS g).obj A.underlyingModule ⟶ P.underlyingModule)
     (hset : ∀ (V : (SmallEtale B S hS X.obj)ᵒᵖ) (s : A.right.obj.obj V),
-      ((Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS X)).map
+      ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS X)).map
         ((pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS g)).homEquiv
           A.underlyingModule P.underlyingModule ε)).hom.app V s =
         ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).map
@@ -257,9 +259,9 @@ theorem chartSection_of_pullbackAdjPushforwardModules_homEquiv_app (g : Y ⟶ X)
     (Adjunction.homEquiv_unit
       (pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS g))
       A.underlyingModule P.underlyingModule ε)
-  refine Eq.trans (Functor.natTrans_app_map_apply
+  refine Eq.trans (CategoryTheory.Functor.natTrans_app_map_apply
     (moduleChartProjection B S hS g d.V (indexOfChartDiagram B S hS g d))
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map ε)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map ε)
     (((pullbackAdjPushforwardModules
         (smallEtaleRingedToposModulesHom B S hS g)).unit.app A.underlyingModule).val.app
       (op d.V) s)).symm ?_
@@ -288,3 +290,4 @@ theorem underlyingModuleAlgebraPullbackModulePullbackIso_chartSection (g : Y ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

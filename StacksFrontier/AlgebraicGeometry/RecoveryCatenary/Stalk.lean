@@ -39,9 +39,11 @@ auxiliary structure, so that the localization may be presented by any ring satis
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace IrreducibleClosedsCodim
+namespace Stacks
+open CategoryTheory _root_.TopologicalSpace IrreducibleClosedsCodim
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -108,7 +110,7 @@ private theorem ringIsUniversallyCatenary_of_forall_primeLocalization {R : Type 
 is universally catenary. -/
 @[stacks 02JA, ega "IV 5.6.3"]
 theorem isUniversallyCatenary_iff_stalk_isUniversallyCatenary
-    (S : Scheme.{u}) [IsLocallyNoetherian S] :
+    (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian S] :
     IsUniversallyCatenary S ↔
       ∀ s : S, Ring.IsUniversallyCatenary (S.presheaf.stalk s) := by
   refine ⟨fun hS s => ?_, fun hStalk => ?_⟩
@@ -135,3 +137,4 @@ theorem isUniversallyCatenary_iff_stalk_isUniversallyCatenary
       hStalk x⟩
 
 end AlgebraicGeometry.Scheme
+end Stacks

@@ -48,6 +48,7 @@ equalities, isolated through `cast_eqToHom_apply`.
 * [Stacks Project, Tag 0B9Q](https://stacks.math.columbia.edu/tag/0B9Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -55,27 +56,28 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The spectrum of a field extension, as a scheme over the ground field. -/
 noncomputable abbrev fieldExtensionPoint (k : Type u) [Field k] (K : Type u) [Field K]
-    [Algebra k K] : Over (Spec (.of k)) :=
-  Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+    [Algebra k K] : Over (AlgebraicGeometry.Spec (.of k)) :=
+  Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
 
 private noncomputable def totalPresheafMap (k : Type u) [Field k]
-    (G : (Over (Spec (.of k)))ᵒᵖ ⥤ Type u) {X Y : Schemeᵒᵖ} (α : X ⟶ Y) :
-    (Σ f : unop X ⟶ Spec (.of k), G.obj (op (Over.mk f))) ⟶
-      (Σ f : unop Y ⟶ Spec (.of k), G.obj (op (Over.mk f))) :=
+    (G : (Over (AlgebraicGeometry.Spec (.of k)))ᵒᵖ ⥤ Type u) {X Y : AlgebraicGeometry.Schemeᵒᵖ} (α : X ⟶ Y) :
+    (Σ f : unop X ⟶ AlgebraicGeometry.Spec (.of k), G.obj (op (Over.mk f))) ⟶
+      (Σ f : unop Y ⟶ AlgebraicGeometry.Spec (.of k), G.obj (op (Over.mk f))) :=
   ↾fun x =>
     let a : unop Y ⟶ unop X := α.unop
-    let b : unop Y ⟶ Spec (.of k) := a ≫ x.1
+    let b : unop Y ⟶ AlgebraicGeometry.Spec (.of k) := a ≫ x.1
     let h : Over.mk b ⟶ Over.mk x.1 := Over.homMk a
     ⟨b, G.map h.op x.2⟩
 
 /-- The total presheaf of a presheaf on schemes over `Spec k`.
 Its sections remember both the structural map to the base and the relative section. -/
 private noncomputable def totalPresheaf (k : Type u) [Field k]
-    (G : (Over (Spec (.of k)))ᵒᵖ ⥤ Type u) : Schemeᵒᵖ ⥤ Type u where
-  obj X := Σ f : X.unop ⟶ Spec (.of k), G.obj (op (Over.mk f))
+    (G : (Over (AlgebraicGeometry.Spec (.of k)))ᵒᵖ ⥤ Type u) : AlgebraicGeometry.Schemeᵒᵖ ⥤ Type u where
+  obj X := Σ f : X.unop ⟶ AlgebraicGeometry.Spec (.of k), G.obj (op (Over.mk f))
   map α := totalPresheafMap k G α
   map_id X := by
     apply ConcreteCategory.hom_ext
@@ -105,8 +107,8 @@ private noncomputable def totalPresheaf (k : Type u) [Field k]
       congr 1
 
 private noncomputable def totalPresheafBase (k : Type u) [Field k]
-    (G : (Over (Spec (.of k)))ᵒᵖ ⥤ Type u) :
-    totalPresheaf k G ⟶ yoneda.obj (Spec (.of k)) where
+    (G : (Over (AlgebraicGeometry.Spec (.of k)))ᵒᵖ ⥤ Type u) :
+    totalPresheaf k G ⟶ yoneda.obj (AlgebraicGeometry.Spec (.of k)) where
   app X := ↾fun x => x.1
   naturality := by
     intro X Y f
@@ -131,9 +133,9 @@ private lemma heq_iff_eq_map_eqToHom {C : Type*} [Category C] (G : Cᵒᵖ ⥤ T
 /-- Pulling back a transported section along a morphism of the slice category agrees, up to
 transport, with pulling it back along the underlying morphism. -/
 private lemma map_op_eqToHom_heq_map_homMk {k : Type u} [Field k]
-    (G : (Over (Spec (.of k)))ᵒᵖ ⥤ Type u) {U₀ V₀ : Scheme.{u}}
-    {fU : U₀ ⟶ Spec (.of k)} {fV : V₀ ⟶ Spec (.of k)} (g : Over.mk fV ⟶ Over.mk fU)
-    {s : U₀ ⟶ Spec (.of k)} (hu : fU = s) (z : G.obj (op (Over.mk s))) :
+    (G : (Over (AlgebraicGeometry.Spec (.of k)))ᵒᵖ ⥤ Type u) {U₀ V₀ : AlgebraicGeometry.Scheme.{u}}
+    {fU : U₀ ⟶ AlgebraicGeometry.Spec (.of k)} {fV : V₀ ⟶ AlgebraicGeometry.Spec (.of k)} (g : Over.mk fV ⟶ Over.mk fU)
+    {s : U₀ ⟶ AlgebraicGeometry.Spec (.of k)} (hu : fU = s) (z : G.obj (op (Over.mk s))) :
     G.map g.op (G.map (eqToHom (congrArg Over.mk hu)).op z) ≍
       G.map (Over.homMk g.left : Over.mk (g.left ≫ s) ⟶ Over.mk s).op z := by
   have hv : fV = g.left ≫ s := (Over.w g).symm.trans (congrArg (g.left ≫ ·) hu)
@@ -145,23 +147,23 @@ private lemma map_op_eqToHom_heq_map_homMk {k : Type u} [Field k]
     ← Functor.map_comp_apply, ← op_comp, ← op_comp, hm]
 
 private theorem totalPresheaf_isSheaf (k : Type u) [Field k]
-    (G : (Over (Spec (.of k)))ᵒᵖ ⥤ Type u)
-    (hG : Presieve.IsSheaf (Scheme.zariskiTopology.over (Spec (.of k))) G) :
-    Presieve.IsSheaf Scheme.zariskiTopology (totalPresheaf k G) := by
+    (G : (Over (AlgebraicGeometry.Spec (.of k)))ᵒᵖ ⥤ Type u)
+    (hG : Presieve.IsSheaf (AlgebraicGeometry.Scheme.zariskiTopology.over (AlgebraicGeometry.Spec (.of k))) G) :
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.zariskiTopology (totalPresheaf k G) := by
   intro X R hR x hx
-  have hbase : Presieve.IsSheaf Scheme.zariskiTopology (yoneda.obj (Spec (.of k))) :=
+  have hbase : Presieve.IsSheaf AlgebraicGeometry.Scheme.zariskiTopology (yoneda.obj (AlgebraicGeometry.Spec (.of k))) :=
     GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _
   let xb := x.map (totalPresheafBase k G)
   have hxb : xb.Compatible := hx.map (totalPresheafBase k G)
   obtain ⟨f, hf, hfuniq⟩ := hbase R hR xb hxb
-  let Y : Over (Spec (.of k)) := Over.mk f
+  let Y : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk f
   let R' : Sieve Y := (Sieve.overEquiv Y).symm R
-  have hR' : R' ∈ (Scheme.zariskiTopology.over (Spec (.of k))) Y := by
-    apply Scheme.zariskiTopology.overEquiv_symm_mem_over
+  have hR' : R' ∈ (AlgebraicGeometry.Scheme.zariskiTopology.over (AlgebraicGeometry.Spec (.of k))) Y := by
+    apply AlgebraicGeometry.Scheme.zariskiTopology.overEquiv_symm_mem_over
     exact hR
-  have hleft {Z : Over (Spec (.of k))} {a : Z ⟶ Y} (ha : R'.arrows a) : R a.left :=
+  have hleft {Z : Over (AlgebraicGeometry.Spec (.of k))} {a : Z ⟶ Y} (ha : R'.arrows a) : R a.left :=
     (Sieve.overEquiv_symm_iff R a).1 ha
-  have hfst {Z : Scheme.{u}} {a : Z ⟶ X} (ha : R a) : (x a ha).1 = a ≫ f := by
+  have hfst {Z : AlgebraicGeometry.Scheme.{u}} {a : Z ⟶ X} (ha : R a) : (x a ha).1 = a ≫ f := by
     simpa [xb, totalPresheafBase] using (hf a ha).symm
   let y : R'.arrows.FamilyOfElements G := fun Z a ha => by
     cases Z with
@@ -260,8 +262,8 @@ private theorem totalPresheaf_isSheaf (k : Type u) [Field k]
       exact hinj hcancel
 
 private noncomputable def totalChart (k : Type u) [Field k]
-    (G : (Over (Spec (.of k)))ᵒᵖ ⥤ GrpCat.{u})
-    (F : Subfunctor (G ⋙ forget GrpCat)) (Y : Over (Spec (.of k)))
+    (G : (Over (AlgebraicGeometry.Spec (.of k)))ᵒᵖ ⥤ GrpCat.{u})
+    (F : Subfunctor (G ⋙ forget GrpCat)) (Y : Over (AlgebraicGeometry.Spec (.of k)))
     (e : yoneda.obj Y ≅ F.toFunctor) :
     yoneda.obj Y.left ⟶ totalPresheaf k (G ⋙ forget GrpCat) where
   app X := ↾fun f =>
@@ -284,11 +286,11 @@ private noncomputable def totalChart (k : Type u) [Field k]
       exact F.nat_trans_naturality e.hom m.op n
 
 private noncomputable def totalTranslation (k : Type u) [Field k]
-    (G : (Over (Spec (.of k)))ᵒᵖ ⥤ GrpCat.{u})
-    (r : G.obj (op (Over.mk (𝟙 (Spec (.of k)))))) :
+    (G : (Over (AlgebraicGeometry.Spec (.of k)))ᵒᵖ ⥤ GrpCat.{u})
+    (r : G.obj (op (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))))) :
     totalPresheaf k (G ⋙ forget GrpCat) ⟶ totalPresheaf k (G ⋙ forget GrpCat) where
   app X := ↾fun x =>
-    let h : Over.mk x.1 ⟶ Over.mk (𝟙 (Spec (.of k))) := Over.homMk x.1
+    let h : Over.mk x.1 ⟶ Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k))) := Over.homMk x.1
     ⟨x.1, ((G ⋙ forget GrpCat).map h.op) r * x.2⟩
   naturality := by
     intro X X' α
@@ -298,8 +300,8 @@ private noncomputable def totalTranslation (k : Type u) [Field k]
     · apply heq_of_eq
       let a : unop X' ⟶ unop X := α.unop
       let q : Over.mk (a ≫ x.1) ⟶ Over.mk x.1 := Over.homMk a
-      let h₁ : Over.mk x.1 ⟶ Over.mk (𝟙 (Spec (.of k))) := Over.homMk x.1
-      let h₂ : Over.mk (a ≫ x.1) ⟶ Over.mk (𝟙 (Spec (.of k))) := Over.homMk (a ≫ x.1)
+      let h₁ : Over.mk x.1 ⟶ Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k))) := Over.homMk x.1
+      let h₂ : Over.mk (a ≫ x.1) ⟶ Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k))) := Over.homMk (a ≫ x.1)
       have hcomp : h₂ = q ≫ h₁ := by
         apply Over.OverMorphism.ext
         simp [q, h₁, h₂, Over.comp_left]
@@ -314,33 +316,33 @@ private noncomputable def totalTranslation (k : Type u) [Field k]
         _ = (G.map q.op).hom ((G.map h₁.op).hom r * x₂) := by rw [map_mul]
 
 private noncomputable def totalTranslatedChart (k : Type u) [Field k]
-    (G : (Over (Spec (.of k)))ᵒᵖ ⥤ GrpCat.{u})
-    (F : Subfunctor (G ⋙ forget GrpCat)) (Y : Over (Spec (.of k)))
+    (G : (Over (AlgebraicGeometry.Spec (.of k)))ᵒᵖ ⥤ GrpCat.{u})
+    (F : Subfunctor (G ⋙ forget GrpCat)) (Y : Over (AlgebraicGeometry.Spec (.of k)))
     (e : yoneda.obj Y ≅ F.toFunctor)
-    (r : G.obj (op (Over.mk (𝟙 (Spec (.of k)))))) :
+    (r : G.obj (op (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))))) :
     yoneda.obj Y.left ⟶ totalPresheaf k (G ⋙ forget GrpCat) :=
   totalChart k G F Y e ≫ totalTranslation k G r⁻¹
 
 private theorem totalTranslation_inv_apply (k : Type u) [Field k]
-    (G : (Over (Spec (.of k)))ᵒᵖ ⥤ GrpCat.{u})
-    (r : G.obj (op (Over.mk (𝟙 (Spec (.of k)))))) (X : Schemeᵒᵖ)
+    (G : (Over (AlgebraicGeometry.Spec (.of k)))ᵒᵖ ⥤ GrpCat.{u})
+    (r : G.obj (op (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))))) (X : AlgebraicGeometry.Schemeᵒᵖ)
     (x : (totalPresheaf k (G ⋙ forget GrpCat)).obj X) :
     (totalTranslation k G r).app X ((totalTranslation k G r⁻¹).app X x) = x := by
   apply Sigma.ext
   · rfl
   · dsimp [totalTranslation]
     apply heq_of_eq
-    let h : Over.mk x.1 ⟶ Over.mk (𝟙 (Spec (.of k))) := Over.homMk x.1
+    let h : Over.mk x.1 ⟶ Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k))) := Over.homMk x.1
     let φ := G.map h.op
     let z : ↑(G.obj (op (Over.mk x.1))) := x.2
     change φ.hom' r * (φ.hom' r⁻¹ * z) = z
     rw [φ.hom'.map_inv, mul_inv_cancel_left]
 
 private theorem totalChart_naturality_from_section (k : Type u) [Field k]
-    (G : (Over (Spec (.of k)))ᵒᵖ ⥤ GrpCat.{u})
+    (G : (Over (AlgebraicGeometry.Spec (.of k)))ᵒᵖ ⥤ GrpCat.{u})
     (F : Subfunctor (G ⋙ forget GrpCat))
-    (T : Scheme.{u}) (b : T ⟶ Spec (.of k))
-    (W : Over (Spec (.of k)))
+    (T : AlgebraicGeometry.Scheme.{u}) (b : T ⟶ AlgebraicGeometry.Spec (.of k))
+    (W : Over (AlgebraicGeometry.Spec (.of k)))
     (u : yoneda.obj W ⟶ F.toFunctor)
     (v : yoneda.obj W ⟶ yoneda.obj (Over.mk b))
     (x : (G ⋙ forget GrpCat).obj (op (Over.mk b)))
@@ -350,16 +352,16 @@ private theorem totalChart_naturality_from_section (k : Type u) [Field k]
   yonedaEquiv.injective h
 
 private theorem totalChart_pullback_lift (k : Type u) [Field k]
-    (G : (Over (Spec (.of k)))ᵒᵖ ⥤ GrpCat.{u})
+    (G : (Over (AlgebraicGeometry.Spec (.of k)))ᵒᵖ ⥤ GrpCat.{u})
     (F : Subfunctor (G ⋙ forget GrpCat))
-    (Y : Over (Spec (.of k))) (e : yoneda.obj Y ≅ F.toFunctor)
-    (T : Scheme.{u}) (b : T ⟶ Spec (.of k))
+    (Y : Over (AlgebraicGeometry.Spec (.of k))) (e : yoneda.obj Y ≅ F.toFunctor)
+    (T : AlgebraicGeometry.Scheme.{u}) (b : T ⟶ AlgebraicGeometry.Spec (.of k))
     (x : (G ⋙ forget GrpCat).obj (op (Over.mk b)))
-    (P : Over (Spec (.of k))) (snd : P ⟶ Over.mk b)
+    (P : Over (AlgebraicGeometry.Spec (.of k))) (snd : P ⟶ Over.mk b)
     (fst : yoneda.obj P ⟶ F.toFunctor)
     (hPB : IsPullback fst (yoneda.map snd) F.ι (yonedaEquiv.symm x))
     (uOver : P ⟶ Y) (huYoneda : yoneda.map uOver = fst ≫ e.inv)
-    (W : Over (Spec (.of k))) (i : W ⟶ Y) (j : W ⟶ Over.mk b)
+    (W : Over (AlgebraicGeometry.Spec (.of k))) (i : W ⟶ Y) (j : W ⟶ Over.mk b)
     (hcompat : (F.ι.app (op W)).hom ((e.hom.app (op W)).hom i) =
       ((G ⋙ forget GrpCat).map j.op).hom x) :
     ∃ a : W ⟶ P, a ≫ uOver = i ∧ a ≫ snd = j := by
@@ -417,12 +419,12 @@ private theorem totalChart_pullback_lift (k : Type u) [Field k]
 
 -- The pullback construction involves repeated transports between objects of the slice category.
 private theorem totalTranslatedChart_isOpenImmersion (k : Type u) [Field k]
-    (G : (Over (Spec (.of k)))ᵒᵖ ⥤ GrpCat.{u})
+    (G : (Over (AlgebraicGeometry.Spec (.of k)))ᵒᵖ ⥤ GrpCat.{u})
     (F : Subfunctor (G ⋙ forget GrpCat))
-    (Y : Over (Spec (.of k))) (e : yoneda.obj Y ≅ F.toFunctor)
-    (r : G.obj (op (Over.mk (𝟙 (Spec (.of k))))))
-    (hopen : (IsOpenImmersion.over (X := Spec (.of k))).presheaf F.ι) :
-    IsOpenImmersion.presheaf (totalTranslatedChart k G F Y e r) := by
+    (Y : Over (AlgebraicGeometry.Spec (.of k))) (e : yoneda.obj Y ≅ F.toFunctor)
+    (r : G.obj (op (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k))))))
+    (hopen : (AlgebraicGeometry.IsOpenImmersion.over (X := AlgebraicGeometry.Spec (.of k))).presheaf F.ι) :
+    AlgebraicGeometry.IsOpenImmersion.presheaf (totalTranslatedChart k G F Y e r) := by
   apply MorphismProperty.relative.of_exists
   intro T q
   let qR := yonedaEquiv (q ≫ totalTranslation k G r)
@@ -433,8 +435,8 @@ private theorem totalTranslatedChart_isOpenImmersion (k : Type u) [Field k]
   let uOver : P ⟶ Y := yonedaEquiv (fst ≫ e.inv)
   let chartMap : yoneda.obj P.left ⟶ yoneda.obj Y.left := yoneda.map uOver.left
   let baseMap : yoneda.obj P.left ⟶ yoneda.obj T := yoneda.map snd.left
-  have hopenSnd : IsOpenImmersion.over snd := hopen.property gOver fst snd hPB
-  have hOpenLeft : IsOpenImmersion snd.left := hopenSnd
+  have hopenSnd : AlgebraicGeometry.IsOpenImmersion.over snd := hopen.property gOver fst snd hPB
+  have hOpenLeft : AlgebraicGeometry.IsOpenImmersion snd.left := hopenSnd
   have hPBval : (F.ι.app (op P)).hom ((fst.app (op P)).hom (𝟙 P)) =
       (gOver.app (op P)) snd := by
     have h := congrArg (fun η => η.app (op P) (𝟙 P)) hPB.w
@@ -540,7 +542,7 @@ private theorem totalTranslatedChart_isOpenImmersion (k : Type u) [Field k]
         rw [← Functor.map_comp_apply, ← op_comp, hcompUV]
   have hleftU : (eqToHom eU).left ≫ uOver.left = uOver.left := by simp
   have hleftV : (eqToHom eV).left ≫ snd.left = snd.left := by simp
-  have hqNat {Z : Scheme.{u}} (g : Z ⟶ T) :
+  have hqNat {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ T) :
       (totalPresheaf k (G ⋙ forget GrpCat)).map g.op qR =
         (q ≫ totalTranslation k G r).app (op Z) g := by
     have h := yonedaEquiv_naturality (q ≫ totalTranslation k G r) g
@@ -566,7 +568,7 @@ private theorem totalTranslatedChart_isOpenImmersion (k : Type u) [Field k]
       ((G ⋙ forget GrpCat).map
         (Over.homMk snd.left : Over.mk (snd.left ≫ b) ⟶ Over.mk b).op).hom x := by
     rw [hsecVmap, hmapV]
-  have hchartT {Z : Schemeᵒᵖ} (c : Z.unop ⟶ Y.left)
+  have hchartT {Z : AlgebraicGeometry.Schemeᵒᵖ} (c : Z.unop ⟶ Y.left)
       (w : (totalPresheaf k (G ⋙ forget GrpCat)).obj Z) :
       (totalTranslatedChart k G F Y e r).app Z c = w ↔
         (totalChart k G F Y e).app Z c = (totalTranslation k G r).app Z w := by
@@ -635,7 +637,7 @@ private theorem totalTranslatedChart_isOpenImmersion (k : Type u) [Field k]
       have hb := congrArg Sigma.fst hsection1
       change fY ≫ Y.hom = fT ≫ b at hb
       exact hb
-    let W : Over (Spec (.of k)) := Over.mk (fY ≫ Y.hom)
+    let W : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (fY ≫ Y.hom)
     let i : W ⟶ Y := Over.homMk fY
     let eW : W = Over.mk (fT ≫ b) := congrArg Over.mk hbase
     let j0 : Over.mk (fT ≫ b) ⟶ Over.mk b := Over.homMk fT
@@ -660,14 +662,14 @@ private theorem totalTranslatedChart_isOpenImmersion (k : Type u) [Field k]
         _ = fT := by simp [j, j0, Over.comp_left]
 
 private theorem locallySurjective_of_residuePoint_lifts
-    {I : Type u} (Y : Scheme.{u}) (T : Schemeᵒᵖ ⥤ Type u)
+    {I : Type u} (Y : AlgebraicGeometry.Scheme.{u}) (T : AlgebraicGeometry.Schemeᵒᵖ ⥤ Type u)
     (chart : I → (yoneda.obj Y ⟶ T))
-    (hchart : ∀ i, IsOpenImmersion.presheaf (chart i))
-    (hpoint : ∀ (U : Scheme.{u}) (s : T.obj (op U)) (x : U),
-      ∃ i, ∃ t : Spec (U.residueField x) ⟶ Y,
-        (chart i).app (op (Spec (U.residueField x))) t =
+    (hchart : ∀ i, AlgebraicGeometry.IsOpenImmersion.presheaf (chart i))
+    (hpoint : ∀ (U : AlgebraicGeometry.Scheme.{u}) (s : T.obj (op U)) (x : U),
+      ∃ i, ∃ t : AlgebraicGeometry.Spec (U.residueField x) ⟶ Y,
+        (chart i).app (op (AlgebraicGeometry.Spec (U.residueField x))) t =
           T.map (U.fromSpecResidueField x).op s) :
-    Presheaf.IsLocallySurjective Scheme.zariskiTopology (Sigma.desc chart) := by
+    Presheaf.IsLocallySurjective AlgebraicGeometry.Scheme.zariskiTopology (Sigma.desc chart) := by
   classical
   constructor
   intro U s
@@ -677,11 +679,11 @@ private theorem locallySurjective_of_residuePoint_lifts
     (hchart i).rep.fst q
   let fst (i : I) : P i ⟶ Y := yonedaEquiv (fstNat i)
   let snd (i : I) : P i ⟶ U := (hchart i).rep.snd q
-  have hsnd (i : I) : IsOpenImmersion (snd i) :=
+  have hsnd (i : I) : AlgebraicGeometry.IsOpenImmersion (snd i) :=
     (hchart i).property q (fstNat i) (snd i) ((hchart i).rep.isPullback q)
-  let (i : I) : IsOpenImmersion (snd i) := hsnd i
+  let (i : I) : AlgebraicGeometry.IsOpenImmersion (snd i) := hsnd i
   let O (i : I) : U.Opens := by
-    let : IsOpenImmersion (snd i) := hsnd i
+    let : AlgebraicGeometry.IsOpenImmersion (snd i) := hsnd i
     exact (snd i).opensRange
   have hO : TopologicalSpace.IsOpenCover O := by
     apply TopologicalSpace.IsOpenCover.mk
@@ -696,7 +698,7 @@ private theorem locallySurjective_of_residuePoint_lifts
       obtain ⟨i, t, ht⟩ := hpoint U s x
       have heq : yoneda.map t ≫ chart i = yoneda.map (U.fromSpecResidueField x) ≫ q := by
         apply yonedaEquiv.injective
-        have hleft : (chart i).app (op (Spec (U.residueField x))) t =
+        have hleft : (chart i).app (op (AlgebraicGeometry.Spec (U.residueField x))) t =
             yonedaEquiv (yoneda.map t ≫ chart i) := by
           rw [← yonedaEquiv_naturality (chart i) t]
           simpa [yonedaEquiv] using
@@ -712,11 +714,11 @@ private theorem locallySurjective_of_residuePoint_lifts
       let a := (hchart i).rep.lift (yoneda.map t) (U.fromSpecResidueField x) heq
       have ha : a ≫ snd i = U.fromSpecResidueField x :=
         (hchart i).rep.lift_snd (yoneda.map t) (U.fromSpecResidueField x) heq
-      let : IsOpenImmersion (snd i) := hsnd i
+      let : AlgebraicGeometry.IsOpenImmersion (snd i) := hsnd i
       refine ⟨i, ?_⟩
-      rw [Scheme.Hom.mem_opensRange]
+      rw [AlgebraicGeometry.Scheme.Hom.mem_opensRange]
       have hxrange : x ∈ Set.range (U.fromSpecResidueField x) := by
-        rw [Scheme.range_fromSpecResidueField]
+        rw [AlgebraicGeometry.Scheme.range_fromSpecResidueField]
         simp
       obtain ⟨p, hp⟩ := hxrange
       refine ⟨a p, ?_⟩
@@ -725,7 +727,7 @@ private theorem locallySurjective_of_residuePoint_lifts
         _ = U.fromSpecResidueField x p := by rw [ha]
         _ = x := hp
   let 𝒰 := U.openCoverOfIsOpenCover O hO
-  refine Scheme.zariskiTopology.superset_covering ?_ 𝒰.mem_grothendieckTopology
+  refine AlgebraicGeometry.Scheme.zariskiTopology.superset_covering ?_ 𝒰.mem_grothendieckTopology
   have hbase (i : I) : Presheaf.imageSieve (Sigma.desc chart) s (𝒰.f i) := by
     let e := (snd i).isoOpensRange
     let a : (O i).toScheme ⟶ Y := e.inv ≫ fst i
@@ -765,8 +767,8 @@ private theorem locallySurjective_of_residuePoint_lifts
   exact (Presheaf.imageSieve (Sigma.desc chart) s).downward_closed (hbase i) g
 
 private lemma totalPresheaf_map_mk (k : Type u) [Field k]
-    (G : (Over (Spec (.of k)))ᵒᵖ ⥤ Type u)
-    {V W : Over (Spec (.of k))} (f : V ⟶ W) (g : G.obj (op W)) :
+    (G : (Over (AlgebraicGeometry.Spec (.of k)))ᵒᵖ ⥤ Type u)
+    {V W : Over (AlgebraicGeometry.Spec (.of k))} (f : V ⟶ W) (g : G.obj (op W)) :
     (totalPresheaf k G).map f.left.op ⟨W.hom, g⟩ =
       ⟨V.hom, G.map f.op g⟩ := by
   cases V with
@@ -780,19 +782,19 @@ private lemma totalPresheaf_map_mk (k : Type u) [Field k]
       rfl
 
 private theorem representableOver_of_totalRepresentable (k : Type u) [Field k]
-    (G : (Over (Spec (.of k)))ᵒᵖ ⥤ Type u)
+    (G : (Over (AlgebraicGeometry.Spec (.of k)))ᵒᵖ ⥤ Type u)
     (hG : (totalPresheaf k G).IsRepresentable) : G.IsRepresentable := by
   obtain ⟨T, ⟨rT⟩⟩ := hG.has_representation
   let t := rT.homEquiv (𝟙 T)
-  let X : Over (Spec (.of k)) := Over.mk t.1
-  have hval (U : Scheme.{u}) (f : U ⟶ T) :
+  let X : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk t.1
+  have hval (U : AlgebraicGeometry.Scheme.{u}) (f : U ⟶ T) :
       rT.homEquiv f = (totalPresheaf k G).map f.op t := by
     simpa only [Category.comp_id] using rT.homEquiv_comp f (𝟙 T)
-  have hbase (U : Scheme.{u}) (f : U ⟶ T) :
+  have hbase (U : AlgebraicGeometry.Scheme.{u}) (f : U ⟶ T) :
       (rT.homEquiv f).1 = f ≫ t.1 := by
     rw [hval]
     rfl
-  have hrelative {V : Over (Spec (.of k))} (f : V ⟶ X) :
+  have hrelative {V : Over (AlgebraicGeometry.Spec (.of k))} (f : V ⟶ X) :
       rT.homEquiv f.left =
         (⟨V.hom, G.map f.op t.2⟩ : (totalPresheaf k G).obj (op V.left)) := by
     rw [hval]
@@ -813,7 +815,7 @@ private theorem representableOver_of_totalRepresentable (k : Type u) [Field k]
     refine ⟨m, ?_⟩
     exact eq_of_heq (Sigma.ext_iff.mp ((hrelative m).symm.trans hf)).2
 
-private theorem groupObjectOfRepresentable (S : Scheme.{u})
+private theorem groupObjectOfRepresentable (S : AlgebraicGeometry.Scheme.{u})
     (G : (Over S)ᵒᵖ ⥤ GrpCat.{u})
     (hG : (G ⋙ forget GrpCat).IsRepresentable) :
     ∃ X : Grp (Over S), Nonempty (yonedaGrp.obj X ≅ G) := by
@@ -825,20 +827,20 @@ private theorem groupObjectOfRepresentable (S : Scheme.{u})
 field-valued point after translation by a rational point is a group scheme. -/
 @[stacks 0B9Q]
 theorem exists_grp_iso_of_representable_openSubfunctor (k : Type u) [Field k]
-    (G : (Over (Spec (.of k)))ᵒᵖ ⥤ GrpCat.{u})
-    (hG : Presheaf.IsSheaf (Scheme.zariskiTopology.over (Spec (.of k)))
+    (G : (Over (AlgebraicGeometry.Spec (.of k)))ᵒᵖ ⥤ GrpCat.{u})
+    (hG : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.zariskiTopology.over (AlgebraicGeometry.Spec (.of k)))
       (G ⋙ forget GrpCat))
     (F : Subfunctor (G ⋙ forget GrpCat))
     (hF : F.toFunctor.IsRepresentable)
-    (hopen : (IsOpenImmersion.over (X := Spec (.of k))).presheaf F.ι)
+    (hopen : (AlgebraicGeometry.IsOpenImmersion.over (X := AlgebraicGeometry.Spec (.of k))).presheaf F.ι)
     (hfield : ∀ (K : Type u) [Field K] [Algebra k K]
       (g : G.obj (op (fieldExtensionPoint k K))),
-      ∃ g' : G.obj (op (Over.mk (𝟙 (Spec (.of k))))),
+      ∃ g' : G.obj (op (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k))))),
         (G.map (Over.homMk (fieldExtensionPoint k K).hom).op).hom g' * g ∈
           F.obj (op (fieldExtensionPoint k K))) :
-    ∃ X : Grp (Over (Spec (.of k))), Nonempty (yonedaGrp.obj X ≅ G) := by
+    ∃ X : Grp (Over (AlgebraicGeometry.Spec (.of k))), Nonempty (yonedaGrp.obj X ≅ G) := by
   classical
-  let B : Over (Spec (.of k)) := Over.mk (𝟙 (Spec (.of k)))
+  let B : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))
   obtain ⟨Y, hY⟩ := hF.has_representation
   let e : yoneda.obj Y ≅ F.toFunctor :=
     Functor.representableByEquiv (Classical.choice hY)
@@ -846,23 +848,23 @@ theorem exists_grp_iso_of_representable_openSubfunctor (k : Type u) [Field k]
   let chart (r : I) : yoneda.obj Y.left ⟶ totalPresheaf k (G ⋙ forget GrpCat) :=
     totalTranslatedChart k G F Y e r
   have hchart (r : I) :
-      IsOpenImmersion.presheaf (chart r) :=
+      AlgebraicGeometry.IsOpenImmersion.presheaf (chart r) :=
     totalTranslatedChart_isOpenImmersion k G F Y e r hopen
-  have hpoint : ∀ (U : Scheme.{u})
+  have hpoint : ∀ (U : AlgebraicGeometry.Scheme.{u})
       (s : (totalPresheaf k (G ⋙ forget GrpCat)).obj (op U)) (x : U),
-      ∃ r : I, ∃ t : Spec (U.residueField x) ⟶ Y.left,
-        (chart r).app (op (Spec (U.residueField x))) t =
+      ∃ r : I, ∃ t : AlgebraicGeometry.Spec (U.residueField x) ⟶ Y.left,
+        (chart r).app (op (AlgebraicGeometry.Spec (U.residueField x))) t =
           (totalPresheaf k (G ⋙ forget GrpCat)).map
             (U.fromSpecResidueField x).op s := by
     intro U s x
     rcases s with ⟨b, g⟩
     let K : Type u := U.residueField x
-    let α : Spec (U.residueField x) ⟶ Spec (.of k) :=
+    let α : AlgebraicGeometry.Spec (U.residueField x) ⟶ AlgebraicGeometry.Spec (.of k) :=
       U.fromSpecResidueField x ≫ b
-    let : Algebra k K := RingHom.toAlgebra (Spec.homEquiv α).hom
-    let V : Over (Spec (.of k)) := fieldExtensionPoint k K
+    let : Algebra k K := RingHom.toAlgebra (AlgebraicGeometry.Spec.homEquiv α).hom
+    let V : Over (AlgebraicGeometry.Spec (.of k)) := fieldExtensionPoint k K
     have hbase : V.hom = α := by
-      apply Spec.homEquiv.injective
+      apply AlgebraicGeometry.Spec.homEquiv.injective
       simp [V, fieldExtensionPoint, α, RingHom.algebraMap_toAlgebra]
     let m : V ⟶ Over.mk b := Over.homMk (U.fromSpecResidueField x) (by
         change U.fromSpecResidueField x ≫ b = V.hom
@@ -872,9 +874,9 @@ theorem exists_grp_iso_of_representable_openSubfunctor (k : Type u) [Field k]
     let z := (G.map (Over.homMk V.hom).op).hom r * gK
     let zF : F.toFunctor.obj (op V) := ⟨z, hr⟩
     let tO : V ⟶ Y := (e.inv.app (op V)) zF
-    let t : Spec (U.residueField x) ⟶ Y.left := tO.left
+    let t : AlgebraicGeometry.Spec (U.residueField x) ⟶ Y.left := tO.left
     have htbase : tO.left ≫ Y.hom = V.hom := Over.w tO
-    let W : Over (Spec (.of k)) := Over.mk (tO.left ≫ Y.hom)
+    let W : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (tO.left ≫ Y.hom)
     have eW : W = V := congrArg Over.mk htbase
     let mEW : W ⟶ V := eqToHom eW
     let tW : W ⟶ Y := mEW ≫ tO
@@ -912,26 +914,26 @@ theorem exists_grp_iso_of_representable_openSubfunctor (k : Type u) [Field k]
       simp [mEW, m, mAlpha, Over.comp_left, α]
     refine ⟨r, tO.left, ?_⟩
     have hchartVal : (totalChart k G F Y e).app
-        (op (Spec (U.residueField x))) tO.left =
+        (op (AlgebraicGeometry.Spec (U.residueField x))) tO.left =
         (⟨W.hom, (F.ι.app (op W)).hom
           ((e.hom.app (op W)).hom tW)⟩ :
           (totalPresheaf k (G ⋙ forget GrpCat)).obj
-            (op (Spec (U.residueField x)))) := by
+            (op (AlgebraicGeometry.Spec (U.residueField x)))) := by
       change (⟨tO.left ≫ Y.hom,
         (F.ι.app (op W)).hom
           ((e.hom.app (op W)).hom (Over.homMk tO.left))⟩ :
           (totalPresheaf k (G ⋙ forget GrpCat)).obj
-            (op (Spec (U.residueField x)))) = _
+            (op (AlgebraicGeometry.Spec (U.residueField x)))) = _
       rw [htOver]
       rfl
     have hlhs :
-        (chart r).app (op (Spec (U.residueField x))) tO.left =
+        (chart r).app (op (AlgebraicGeometry.Spec (U.residueField x))) tO.left =
           ⟨W.hom, ((G ⋙ forget GrpCat).map nW.op).hom r⁻¹ *
             ((F.ι.app (op W)).hom ((e.hom.app (op W)).hom tW))⟩ := by
       change (totalTranslation k G r⁻¹).app
-        (op (Spec (U.residueField x)))
+        (op (AlgebraicGeometry.Spec (U.residueField x)))
         ((totalChart k G F Y e).app
-          (op (Spec (U.residueField x))) tO.left) = _
+          (op (AlgebraicGeometry.Spec (U.residueField x))) tO.left) = _
       dsimp [totalTranslation]
       rw [hchartVal]
       rfl
@@ -975,22 +977,23 @@ theorem exists_grp_iso_of_representable_openSubfunctor (k : Type u) [Field k]
         exact (G.map nW.op).hom.map_inv r
       rw [hninv]
       group
-  let total : Sheaf Scheme.zariskiTopology (Type u) :=
+  let total : Sheaf AlgebraicGeometry.Scheme.zariskiTopology (Type u) :=
     ⟨totalPresheaf k (G ⋙ forget GrpCat),
-      (isSheaf_iff_isSheaf_of_type Scheme.zariskiTopology
+      (isSheaf_iff_isSheaf_of_type AlgebraicGeometry.Scheme.zariskiTopology
         (totalPresheaf k (G ⋙ forget GrpCat))).2 (totalPresheaf_isSheaf k
           (G ⋙ forget GrpCat)
           ((isSheaf_iff_isSheaf_of_type
-            (Scheme.zariskiTopology.over (Spec (.of k)))
+            (AlgebraicGeometry.Scheme.zariskiTopology.over (AlgebraicGeometry.Spec (.of k)))
             (G ⋙ forget GrpCat)).1 hG))⟩
-  let : Presheaf.IsLocallySurjective Scheme.zariskiTopology (Sigma.desc chart) :=
+  let : Presheaf.IsLocallySurjective AlgebraicGeometry.Scheme.zariskiTopology (Sigma.desc chart) :=
     locallySurjective_of_residuePoint_lifts Y.left total.obj chart hchart hpoint
   have htotal : total.obj.IsRepresentable :=
-    Scheme.LocalRepresentability.isRepresentable (F := total) (f := chart) hchart
+    AlgebraicGeometry.Scheme.LocalRepresentability.isRepresentable (F := total) (f := chart) hchart
   have hGrep : (G ⋙ forget GrpCat).IsRepresentable :=
     representableOver_of_totalRepresentable k (G ⋙ forget GrpCat) htotal
-  exact groupObjectOfRepresentable (Spec (.of k)) G hGrep
+  exact groupObjectOfRepresentable (AlgebraicGeometry.Spec (.of k)) G hGrep
 
 end AlgebraicGeometry
 
 end
+end Stacks

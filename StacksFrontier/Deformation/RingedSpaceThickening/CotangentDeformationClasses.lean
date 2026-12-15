@@ -127,9 +127,10 @@ along an isomorphism of their sources is `Stacks.Injectives.homCongrAddEquiv`.
 * [Stacks Project, Tag 0GQ3](https://stacks.math.columbia.edu/tag/0GQ3), the solutions as a fibre
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open RingedSpaceModuleAdjunction
 open Stacks.Sheaves.RingedSpaceCotangent
 
@@ -161,7 +162,7 @@ def extOneCotangentAddEquivOfTruncIso (f : X ⟶ S)
     (G : SheafOfModules.{u} (structureSheafRing X))
     {N : DerivedCategory (SheafOfModules.{u} (structureSheafRing X))}
     (hN : N ≅ truncCotangentComplexDerived f) :
-    DerivedCategory.Ext N
+    CategoryTheory.DerivedCategory.Ext N
         ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj G) 1 ≃+
       cotangentExt f G 1 :=
   (Stacks.Injectives.homCongrAddEquiv hN (Iso.refl _)).trans
@@ -190,7 +191,7 @@ theorem nonempty_addTorsor_cotangentExtOne
     {N : DerivedCategory (SheafOfModules.{u} (structureSheafRing X))}
     (hN : N ≅ truncCotangentComplexDerived f)
     (T : SolutionObstruction (DeformationSolution t ht f G c)
-      (DerivedCategory.Ext N
+      (CategoryTheory.DerivedCategory.Ext N
         ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj G) 1))
     (hne : Nonempty (DeformationSolution t ht f G c)) :
     Nonempty (AddTorsor (cotangentExt f G 1) T.IsomorphismClasses) :=
@@ -211,7 +212,7 @@ def cotangentObstructionClass (f : X ⟶ S)
     {G : SheafOfModules.{u} (structureSheafRing X)}
     {A : DerivedCategory (SheafOfModules.{u} (structureSheafRing X))}
     (w : cotangentComplexDerived.{u, u + 1} f ⟶ A⟦(1 : ℤ)⟧)
-    (xi : DerivedCategory.Ext A
+    (xi : CategoryTheory.DerivedCategory.Ext A
       ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj G) 1) :
     cotangentExt f G 2 :=
   ShiftedHom.comp w xi (show (1 : ℤ) + 1 = 2 by omega)
@@ -245,7 +246,7 @@ theorem cotangentObstructionClass_eq_zero_iff
     (htri : Triangle.mk u
         (DerivedCategory.Q.map (cotangentChangeOfBase f t)) w ∈
       distTriang (DerivedCategory (SheafOfModules.{u} (structureSheafRing X))))
-    (xi : DerivedCategory.Ext A
+    (xi : CategoryTheory.DerivedCategory.Ext A
       ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj G) 1)
     (hsol : Nonempty (DeformationSolution t ht f G c) ↔
       ∃ z : cotangentExt (f ≫ t) G 1, xi = u ≫ z) :
@@ -257,3 +258,4 @@ theorem cotangentObstructionClass_eq_zero_iff
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

@@ -59,7 +59,7 @@ theorem length_stalk_ne_top_iff_mem_genericPoints {X : Scheme.{u}} [IsLocallyNoe
     (u : X) :
     Module.length (X.presheaf.stalk u) (X.presheaf.stalk u) ≠ ⊤ ↔ u ∈ genericPoints X := by
   have hsupp : SheafOfModules.supp (SheafOfModules.unit X.ringCatSheaf) = Set.univ :=
-    Set.eq_univ_of_forall (mem_supp_structureSheaf X)
+    Set.eq_univ_of_forall (AlgebraicGeometry.mem_supp_structureSheaf X)
   have hgen : (∃ Z : irreducibleComponents
         (SheafOfModules.supp (SheafOfModules.unit X.ringCatSheaf) : Set X),
       IsGenericPoint u (Subtype.val '' Z.val : Set X)) ↔ u ∈ genericPoints X := by

@@ -30,7 +30,7 @@ free of finite rank in each degree.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite ExtensionByZeroModules
+open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite _root_.Stacks.ExtensionByZeroModules
 
 universe u
 

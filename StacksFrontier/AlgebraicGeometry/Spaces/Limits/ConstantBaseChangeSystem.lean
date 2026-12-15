@@ -45,15 +45,17 @@ field of a point, is the system `X_{i, y_i}` of fibres whose limit is the fibre 
 * [Stacks Project, Tag 0D3D](https://stacks.math.columbia.edu/tag/0D3D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I]
   {X Y : Iᵒᵖ ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)} (φ : X ⟶ Y)
   {cY : Cone Y} {K : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : K ⟶ cY.pt)
@@ -99,7 +101,7 @@ the limit of `Xᵢ ×_{Yᵢ} K` is `cX.pt ×_{cY.pt} K`. -/
 def constantBaseChangeSystemLimitIso {cX : Cone X} (hcX : IsLimit cX) (hcY : IsLimit cY)
     (f : cX.pt ⟶ cY.pt) (hf : ∀ i, f ≫ cY.π.app i = cX.π.app i ≫ φ.app i) :
     limit (constantBaseChangeSystem φ k) ≅ Limits.pullback f k := by
-  have _ : IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
+  have _ : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
   let e₁ : limit X ≅ cX.pt := (limit.isLimit X).conePointUniqueUpToIso hcX
   let e₂ : limit ((Functor.const Iᵒᵖ).obj K) ≅ K :=
     (limit.isLimit _).conePointUniqueUpToIso (isLimitConstCone Iᵒᵖ K)
@@ -129,7 +131,7 @@ theorem constantBaseChangeSystemLimitIso_hom_fst_π {cX : Cone X} (hcX : IsLimit
     (constantBaseChangeSystemLimitIso hcX hcY f hf).hom ≫ pullback.fst f k ≫ cX.π.app i =
       limit.π (constantBaseChangeSystem φ k) i ≫
         (pullback.fst φ (constantBaseChangeMap k)).app i := by
-  have _ : IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
+  have _ : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
   simp only [constantBaseChangeSystemLimitIso, Iso.trans_hom, asIso_hom, Category.assoc,
     pullback.lift_fst_assoc, IsLimit.conePointUniqueUpToIso_hom_comp,
     PreservesPullback.iso_hom_fst_assoc]
@@ -143,7 +145,7 @@ theorem constantBaseChangeSystemLimitIso_hom_snd {cX : Cone X} (hcX : IsLimit cX
     (constantBaseChangeSystemLimitIso hcX hcY f hf).hom ≫ pullback.snd f k =
       limit.π (constantBaseChangeSystem φ k) i ≫
         (pullback.snd φ (constantBaseChangeMap k)).app i := by
-  have _ : IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
+  have _ : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
   have h₂ : ((limit.isLimit ((Functor.const Iᵒᵖ).obj K)).conePointUniqueUpToIso
       (isLimitConstCone Iᵒᵖ K)).hom = limit.π ((Functor.const Iᵒᵖ).obj K) i := by
     have := IsLimit.conePointUniqueUpToIso_hom_comp (limit.isLimit ((Functor.const Iᵒᵖ).obj K))
@@ -219,7 +221,7 @@ quasi-separated, then the base change system `Xᵢ ×_{Yᵢ} K` has affine trans
 quasi-compact, quasi-separated stages, and its limit is an algebraic space. The stages of `Y`
 need not be affine: the transition morphisms of the base change system are affine by
 `AlgebraicGeometry.Space.isAffineHom_of_isPullback_of_isPullback`. -/
-def constantBaseChangeDescentSituation (hZ : B.Contains (⊤_ Scheme.{u}))
+def constantBaseChangeDescentSituation (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hX : ∀ i : I, IsAlgebraicSpace B S hS (X.obj (op i)))
     (hXaff : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B S hS (X.map g))
     (hY : ∀ i : I, IsAlgebraicSpace B S hS (Y.obj (op i)))
@@ -263,3 +265,4 @@ def constantBaseChangeDescentSituation (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

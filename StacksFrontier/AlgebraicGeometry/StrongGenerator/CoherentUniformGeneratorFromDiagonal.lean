@@ -66,13 +66,15 @@ increase with `n`, the existential statement is the same in either indexing.
 * [Stacks Project, Tag 0FZ5](https://stacks.math.columbia.edu/tag/0FZ5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -92,29 +94,29 @@ else in the proof of the source is done here. For each coherent `ℱ` the exact 
 the uniform transfer `exists_uniform_retractClosure_extensionProductIter_of_triangEnvelope` in
 `Stacks.TriangulatedGenerators` then gives one `m` and one `n` for all `ℱ`. -/
 theorem exists_uniform_generator_isCoherent_of_exists_triangEnvelope_diagonal {k : Type u}
-    [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
+    [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f]
     (hdiag : ∃ E G : X.Modules,
       SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E ∧
       SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) G ∧
-      (ObjectProperty.singleton ((DerivedCategory.singleFunctor (pullback f f).Modules 0).obj
+      (ObjectProperty.singleton ((DerivedCategory.singleFunctor (Limits.pullback f f).Modules 0).obj
           (externalTensorProduct f f E G))).triangEnvelope
-        ((DerivedCategory.singleFunctor (pullback f f).Modules 0).obj
-          ((Scheme.Modules.pushforward (pullback.diagonal f)).obj
+        ((DerivedCategory.singleFunctor (Limits.pullback f f).Modules 0).obj
+          ((AlgebraicGeometry.Scheme.Modules.pushforward (pullback.diagonal f)).obj
             (SheafOfModules.unit X.ringCatSheaf)))) :
     ∃ (m n : ℕ) (𝒢 : X.Modules), 1 ≤ m ∧ 1 ≤ n ∧
       SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) 𝒢 ∧
-      ∀ F : X.Modules, F.IsCoherent →
+      ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
         ((⨆ i ∈ Set.Icc (-(m : ℤ)) (m : ℤ), (ObjectProperty.singleton
             ((DerivedCategory.singleFunctor X.Modules 0).obj 𝒢)).isoClosure.shift i
           ).binaryProductsClosure.extensionProductIter n).retractClosure
             ((DerivedCategory.singleFunctor X.Modules 0).obj F) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨E, G, hE, hG, hdiag⟩ := hdiag
   obtain ⟨t, ht⟩ := exists_isZero_homology_dpush_singleTensor_of_isFiniteLocallyFree f E hE
   obtain ⟨m, n, hm, hn, h⟩ :=
     open Stacks.TriangulatedGenerators in
     exists_uniform_retractClosure_extensionProductIter_of_triangEnvelope
-      (ι := {F : X.Modules // F.IsCoherent}) (fun F => fourierMukaiKernelFunctor f f
+      (ι := {F : X.Modules // (Root.SheafOfModules.IsCoherent F)}) (fun F => fourierMukaiKernelFunctor f f
         ((DerivedCategory.singleFunctor X.Modules 0).obj F.val))
       _ _ hdiag ((DerivedCategory.singleFunctor X.Modules 0).obj G) 0 t
       (fun F => (DerivedCategory.singleFunctor X.Modules 0).obj F.val)
@@ -135,19 +137,20 @@ presentation produced by
 `AlgebraicGeometry.exists_finiteLocallyFree_triangEnvelope_diagonal_of_homVanishing`; a proper
 `X` over `k` is quasi-compact and separated over `k`, which is what that statement asks. -/
 theorem exists_uniform_generator_isCoherent_of_homVanishing
-    (hvan : HomVanishingAcrossCohomologyGap.{u}) {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f] :
+    (hvan : HomVanishingAcrossCohomologyGap.{u}) {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] :
     ∃ (m n : ℕ) (𝒢 : X.Modules), 1 ≤ m ∧ 1 ≤ n ∧
       SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) 𝒢 ∧
-      ∀ F : X.Modules, F.IsCoherent →
+      ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
         ((⨆ i ∈ Set.Icc (-(m : ℤ)) (m : ℤ), (ObjectProperty.singleton
             ((DerivedCategory.singleFunctor X.Modules 0).obj 𝒢)).isoClosure.shift i
           ).binaryProductsClosure.extensionProductIter n).retractClosure
             ((DerivedCategory.singleFunctor X.Modules 0).obj F) := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   exact exists_uniform_generator_isCoherent_of_exists_triangEnvelope_diagonal f
     (exists_finiteLocallyFree_triangEnvelope_diagonal_of_homVanishing hvan f)
 
 end AlgebraicGeometry
 
 end
+end Stacks

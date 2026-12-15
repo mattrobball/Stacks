@@ -53,18 +53,20 @@ shape in which a client holding a morphism of schemes has it.
 * [Stacks Project, Tag 0G4F](https://stacks.math.columbia.edu/tag/0G4F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section SpecBase
 
-variable {R : CommRingCat.{u}} [IsDomain R] {X : Scheme.{u}} [IrreducibleSpace X]
-  (f : X ⟶ Spec R) (hgen : f (genericPoint X) = genericPoint (Spec R))
+variable {R : CommRingCat.{u}} [IsDomain R] {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
+  (f : X ⟶ AlgebraicGeometry.Spec R) (hgen : f (genericPoint X) = genericPoint (AlgebraicGeometry.Spec R))
 
 include hgen in
 /-- **The generic fibre is geometrically irreducible exactly when the residue field at the
@@ -81,58 +83,58 @@ generic point with that of `X`. `X` is not assumed reduced. -/
   ega "IV 4.5.12" "more general"]
 theorem geometricallyIrreducible_fiber_iff_isGeometricallyIrreducible_residueField :
     letI := residueFieldAlgebraOfEq f hgen
-    GeometricallyIrreducible (f.fiberToSpecResidueField (genericPoint (Spec R))) ↔
+    AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec R))) ↔
       Algebra.IsGeometricallyIrreducible
-        ↥((Spec R).residueField (genericPoint (Spec R))) ↥(X.residueField (genericPoint X)) := by
-  have : IrreducibleSpace (f.fiber (genericPoint (Spec R))) :=
-    f.irreducibleSpace_fiber_of_genericPoint hgen
-  let algFib : Algebra ↥((Spec R).residueField (genericPoint (Spec R)))
-      ↥((f.fiber (genericPoint (Spec R))).residueField
-        (genericPoint (f.fiber (genericPoint (Spec R))))) :=
-    ((Scheme.ΓSpecIso ((Spec R).residueField (genericPoint (Spec R)))).inv ≫
-      (f.fiberToSpecResidueField (genericPoint (Spec R))).appTop ≫
-      (f.fiber (genericPoint (Spec R))).Γevaluation
-        (genericPoint (f.fiber (genericPoint (Spec R))))).hom.toAlgebra
+        ↥((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R))) ↥(X.residueField (genericPoint X)) := by
+  have : IrreducibleSpace (f.fiber (genericPoint (AlgebraicGeometry.Spec R))) :=
+    (AlgebraicGeometry.Scheme.Hom.irreducibleSpace_fiber_of_genericPoint f hgen)
+  let algFib : Algebra ↥((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R)))
+      ↥((f.fiber (genericPoint (AlgebraicGeometry.Spec R))).residueField
+        (genericPoint (f.fiber (genericPoint (AlgebraicGeometry.Spec R))))) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso ((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R)))).inv ≫
+      (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec R))).appTop ≫
+      (f.fiber (genericPoint (AlgebraicGeometry.Spec R))).Γevaluation
+        (genericPoint (f.fiber (genericPoint (AlgebraicGeometry.Spec R))))).hom.toAlgebra
   let := residueFieldAlgebraOfEq f hgen
-  let e : ↥(X.residueField (genericPoint X)) ≃ₐ[↥((Spec R).residueField
-        (genericPoint (Spec R)))]
-      ↥((f.fiber (genericPoint (Spec R))).residueField
-        (genericPoint (f.fiber (genericPoint (Spec R))))) :=
+  let e : ↥(X.residueField (genericPoint X)) ≃ₐ[↥((AlgebraicGeometry.Spec R).residueField
+        (genericPoint (AlgebraicGeometry.Spec R)))]
+      ↥((f.fiber (genericPoint (AlgebraicGeometry.Spec R))).residueField
+        (genericPoint (f.fiber (genericPoint (AlgebraicGeometry.Spec R))))) :=
     AlgEquiv.ofCommutes
       (asIso (genericFiberResidueFieldMap f hgen)).commRingCatIsoToRingEquiv
       fun r ↦ congrArg
-        (fun φ : (Spec R).residueField (genericPoint (Spec R)) ⟶
-          (f.fiber (genericPoint (Spec R))).residueField
-            (genericPoint (f.fiber (genericPoint (Spec R)))) ↦ φ.hom r)
+        (fun φ : (AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R)) ⟶
+          (f.fiber (genericPoint (AlgebraicGeometry.Spec R))).residueField
+            (genericPoint (f.fiber (genericPoint (AlgebraicGeometry.Spec R)))) ↦ φ.hom r)
         (residueFieldMapOfEq_comp_genericFiberResidueFieldMap f hgen)
   exact ((geometricallyIrreducible_tfae_functionField
-      ↥((Spec R).residueField (genericPoint (Spec R))) (f.fiber (genericPoint (Spec R)))
-      (f.fiberToSpecResidueField (genericPoint (Spec R)))
-      (genericPoint (f.fiber (genericPoint (Spec R))))
-      (genericPoint_spec (f.fiber (genericPoint (Spec R))))).out 1 2).trans
+      ↥((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R))) (f.fiber (genericPoint (AlgebraicGeometry.Spec R)))
+      (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec R)))
+      (genericPoint (f.fiber (genericPoint (AlgebraicGeometry.Spec R))))
+      (genericPoint_spec (f.fiber (genericPoint (AlgebraicGeometry.Spec R))))).out 1 2).trans
     (isGeometricallyIrreducible_iff_of_algEquiv _ _ _ e).symm
 
 end SpecBase
 
 section AffineBase
 
-variable {Y : Scheme.{u}} [IsAffine Y] [IsIntegral Y] {X : Scheme.{u}} [IrreducibleSpace X]
+variable {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsIntegral Y] {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
   (f : X ⟶ Y)
 
 /-- **The canonical isomorphism of an affine scheme with the spectrum of its ring of functions
 carries the generic point to the generic point.** -/
-theorem isoSpec_genericPoint (Y : Scheme.{u}) [IsAffine Y] [IsIntegral Y] :
-    Y.isoSpec.hom (genericPoint Y) = genericPoint (Spec Γ(Y, ⊤)) := by
+theorem isoSpec_genericPoint (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsIntegral Y] :
+    Y.isoSpec.hom (genericPoint Y) = genericPoint (AlgebraicGeometry.Spec Γ(Y, ⊤)) := by
   have hsur : Set.range Y.isoSpec.hom = Set.univ :=
     Y.isoSpec.hom.homeomorph.surjective.range_eq
   exact (isGenericPoint_apply_of_denseRange Y.isoSpec.hom
       (by rw [hsur]; exact dense_univ) (by simpa using genericPoint_spec Y)).eq
-    (by simpa using genericPoint_spec (Spec Γ(Y, ⊤)))
+    (by simpa using genericPoint_spec (AlgebraicGeometry.Spec Γ(Y, ⊤)))
 
 /-- A dominant morphism onto an integral affine scheme is dominant onto the spectrum of its ring
 of functions. -/
 theorem comp_isoSpec_genericPoint_eq (hgen : f (genericPoint X) = genericPoint Y) :
-    (f ≫ Y.isoSpec.hom) (genericPoint X) = genericPoint (Spec Γ(Y, ⊤)) := by
+    (f ≫ Y.isoSpec.hom) (genericPoint X) = genericPoint (AlgebraicGeometry.Spec Γ(Y, ⊤)) := by
   change Y.isoSpec.hom.base (f.base (genericPoint X)) = _
   rw [hgen, isoSpec_genericPoint]
 
@@ -147,16 +149,16 @@ domain; the residue field of the base is then written at the generic point of
 theorem geometricallyIrreducible_fiber_genericPoint_iff_residueField_of_isAffine
     (hgen : f (genericPoint X) = genericPoint Y) :
     letI := residueFieldAlgebraOfEq (f ≫ Y.isoSpec.hom) (comp_isoSpec_genericPoint_eq f hgen)
-    GeometricallyIrreducible (f.fiberToSpecResidueField (genericPoint Y)) ↔
+    AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField (genericPoint Y)) ↔
       Algebra.IsGeometricallyIrreducible
-        ↥((Spec Γ(Y, ⊤)).residueField (genericPoint (Spec Γ(Y, ⊤))))
+        ↥((AlgebraicGeometry.Spec Γ(Y, ⊤)).residueField (genericPoint (AlgebraicGeometry.Spec Γ(Y, ⊤))))
         ↥(X.residueField (genericPoint X)) := by
-  have : MorphismProperty.RespectsIso @GeometricallyIrreducible.{u} :=
+  have : MorphismProperty.RespectsIso @AlgebraicGeometry.GeometricallyIrreducible.{u} :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   refine Iff.trans ?_ (geometricallyIrreducible_fiber_iff_isGeometricallyIrreducible_residueField
     (f ≫ Y.isoSpec.hom) (comp_isoSpec_genericPoint_eq f hgen))
   rw [← isoSpec_genericPoint Y]
-  exact (prop_fiberToSpecResidueField_comp_iso_iff (P := @GeometricallyIrreducible) f
+  exact (prop_fiberToSpecResidueField_comp_iso_iff (P := @AlgebraicGeometry.GeometricallyIrreducible) f
     Y.isoSpec (genericPoint Y)).symm
 
 end AffineBase
@@ -164,3 +166,4 @@ end AffineBase
 end AlgebraicGeometry
 
 end
+end Stacks

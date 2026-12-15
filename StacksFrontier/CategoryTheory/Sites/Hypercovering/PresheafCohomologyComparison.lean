@@ -48,7 +48,7 @@ universe q w v u
 
 open CategoryTheory CategoryTheory.Limits HomologicalComplex Opposite
 open CategoryTheory.SimplicialObject.Augmented
-open StacksDraft.DerivedSectionsComparison
+open _root_.Stacks.StacksDraft.DerivedSectionsComparison
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -64,7 +64,7 @@ variable {C : Type u} [Category.{v} C] [HasEqualizers C] [HasPullbacks C]
 noncomputable abbrev presheafSectionsFunctor :
     Sheaf J.toGrothendieck AddCommGrpCat.{max (max u v) (max q w)} ⥤
       AddCommGrpCat.{max (max u v) (max q w)} :=
-  freeAbelianSheafSections J.toGrothendieck (K.toAugmentedULift.{q, w, v, u} J G)
+  SimplicialObject.Augmented.freeAbelianSheafSections J.toGrothendieck (K.toAugmentedULift.{q, w, v, u} J G)
 
 /-- **Derived sections `RΓ(G, -)` over the presheaf `G`**, with values in `D⁺(Ab)`. -/
 noncomputable def presheafDerivedSectionsFunctor :
@@ -89,7 +89,7 @@ complex out of the complex of free abelian sheaves of `HypercoveringOf.toAugment
 noncomputable def sectionsComplexIsoFreeAbelianSheafHomCx :
     SemiRepresentable.sectionsComplexFunctor.{q, w, v, u} J.toGrothendieck
         K.toSimplicialObject ≅
-      freeAbelianSheafHomCx J.toGrothendieck (K.toAugmentedULift.{q, w, v, u} J G) :=
+      SimplicialObject.Augmented.freeAbelianSheafHomCx J.toGrothendieck (K.toAugmentedULift.{q, w, v, u} J G) :=
   SemiRepresentable.sectionsComplexFunctorIsoHomComplexFunctor.{q, w, v, u} J.toGrothendieck
       K.toSimplicialObject ≪≫
     ChainComplex.homComplexFunctorIsoOfIso
@@ -100,7 +100,7 @@ degrees. -/
 noncomputable def sectionsComplexIntIsoFreeAbelianSheafHomCxZ :
     SemiRepresentable.sectionsComplexIntFunctor.{q, w, v, u} J.toGrothendieck
         K.toSimplicialObject ≅
-      freeAbelianSheafHomCxZ J.toGrothendieck (K.toAugmentedULift.{q, w, v, u} J G) :=
+      SimplicialObject.Augmented.freeAbelianSheafHomCxZ J.toGrothendieck (K.toAugmentedULift.{q, w, v, u} J G) :=
   Functor.isoWhiskerRight (sectionsComplexIsoFreeAbelianSheafHomCx.{q, w, v, u} J G K)
     (ComplexShape.embeddingUpNat.extendFunctor AddCommGrpCat.{max (max u v) (max q w)})
 
@@ -114,7 +114,7 @@ noncomputable def hypercoverPresheafAugmentation :
           (ComplexShape.up ℤ) 0 ⟶
       SemiRepresentable.sectionsComplexIntFunctor.{q, w, v, u} J.toGrothendieck
         K.toSimplicialObject :=
-  freeAbelianSheafEpsNatTrans J.toGrothendieck (K.toAugmentedULift.{q, w, v, u} J G) ≫
+  SimplicialObject.Augmented.freeAbelianSheafEpsNatTrans J.toGrothendieck (K.toAugmentedULift.{q, w, v, u} J G) ≫
     (sectionsComplexIntIsoFreeAbelianSheafHomCxZ.{q, w, v, u} J G K).inv
 
 omit [EnoughInjectives (Sheaf J.toGrothendieck AddCommGrpCat.{max (max u v) (max q w)})] in
@@ -123,13 +123,13 @@ sheaf `I`, the augmentation `Γ(G, I)[0] ⟶ s(I(K))` is a quasi-isomorphism. -/
 theorem quasiIso_hypercoverPresheafAugmentation
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max (max u v) (max q w)}) [Injective F] :
     QuasiIso ((hypercoverPresheafAugmentation.{q, w, v, u} J G K).app F) := by
-  have hmid : QuasiIso (freeAbelianSheafEps J.toGrothendieck
+  have hmid : QuasiIso (SimplicialObject.Augmented.freeAbelianSheafEps J.toGrothendieck
       (K.toAugmentedULift.{q, w, v, u} J G) F) :=
     quasiIso_freeAbelianSheafEps_toAugmentedULift J G K F
   have hright : QuasiIso
       ((sectionsComplexIntIsoFreeAbelianSheafHomCxZ.{q, w, v, u} J G K).inv.app F) :=
     quasiIso_of_isIso _
-  have key : QuasiIso (freeAbelianSheafEps J.toGrothendieck
+  have key : QuasiIso (SimplicialObject.Augmented.freeAbelianSheafEps J.toGrothendieck
         (K.toAugmentedULift.{q, w, v, u} J G) F ≫
       (sectionsComplexIntIsoFreeAbelianSheafHomCxZ.{q, w, v, u} J G K).inv.app F) :=
     quasiIso_comp _ _ (hφ := hmid) (hφ' := hright)

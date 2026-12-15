@@ -18,6 +18,7 @@ public import StacksFrontier.RingTheory.Henselian.Pair
 public import StacksFrontier.RingTheory.Idempotents.Lifting
 public import StacksFrontier.RingTheory.ZariskiPair
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -649,3 +650,4 @@ theorem exists_integralClosure_quotient_prod_and_awayMap_bijective
 end
 
 end
+end Stacks

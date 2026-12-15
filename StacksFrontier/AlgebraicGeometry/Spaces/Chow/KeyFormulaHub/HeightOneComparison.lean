@@ -48,18 +48,20 @@ cutting out the point `q` of `V`. At the geometric point `x̄` over `q` of
 * [Stacks Project, Tag 0EAX](https://stacks.math.columbia.edu/tag/0EAX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite IsLocalRing Stacks.Chow
+open _root_.CategoryTheory Opposite _root_.IsLocalRing Stacks.Chow
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicFunctionAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (V : SmallEtale B S hS X) (w : chartScheme V)
     (𝔮 : {𝔮 : Ideal ((chartScheme V).presheaf.stalk w) // 𝔮.IsPrime ∧ 𝔮.height = 1})
@@ -179,7 +181,7 @@ abbrev heightOnePrimeToEtaleFractionRing :
 /-! ### The reading of a meromorphic function factors through `Q(A_𝔮)` -/
 
 variable (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS ⟨X, hX⟩, localRingDimension B S hS z = 0)
-  (hfin : HasLocallyFiniteIrreducibleComponents B S hS X) (hV : IsAffine (chartScheme V))
+  (hfin : HasLocallyFiniteIrreducibleComponents B S hS X) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
 
 /-- **The reading of a meromorphic function of `V` in `Q(𝒪_{X, x̄})` factors through
 `Q(A_𝔮)`.** For `x̄` over the point `q` cut out by `𝔮`, it is the germ at `w` in `Q(A)`
@@ -315,3 +317,4 @@ theorem heightOneOrd_tameSymbol_eq_zero_of_isUnit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

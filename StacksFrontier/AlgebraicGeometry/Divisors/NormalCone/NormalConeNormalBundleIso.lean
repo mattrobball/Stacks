@@ -126,7 +126,7 @@ theorem isIso_conormalSymmetricAlgebraSheafHom
     IsIso (conormalSymmetricAlgebraSheafHom i) :=
   haveI := h
   Stacks.RelativeSpec.isIso_gradedAlgebraSheafMap Z (conormalSymmetricHom i)
-    (Scheme.Modules.symmetricAlgebra_mul_comm Z (conormalSheafDegreeOne i))
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm Z (conormalSheafDegreeOne i))
     (conormalAlgebra i).mul_comm_int
 
 variable [hc : (conormalAlgebraSheaf i).IsQuasicoherent]

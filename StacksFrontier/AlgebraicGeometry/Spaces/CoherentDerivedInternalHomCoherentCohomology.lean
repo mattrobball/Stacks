@@ -52,6 +52,7 @@ coherence is `SheafOfModules.IsCoherentOnSite`, coherence on the site (Stacks 01
 * [Stacks Project, Tag 0FPV](https://stacks.math.columbia.edu/tag/0FPV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_chartSlice
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
@@ -69,14 +70,15 @@ attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_chart
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry.RingedSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite AlgebraicGeometry.RingedSite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe t u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- The small étale site of an algebraic space is essentially small. -/
@@ -93,7 +95,7 @@ local instance essentiallySmall_site_over (V : (smallEtaleRingedSite B S hS X.ob
 space, for `A` concentrated in degrees `≤ d` with coherent cohomology and `J` K-injective,
 concentrated in degrees `≥ b` and with coherent cohomology. -/
 theorem isCoherentOnSite_homology_sheafHomComplex
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (d b : ℤ) (A J : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ)
     [CochainComplex.IsStrictlyLE A d] [CochainComplex.IsKInjective J]
     [CochainComplex.IsStrictlyGE J b]
@@ -164,7 +166,7 @@ a K-injective model `J` of `L`. -/
 @[stacks 0D0S "read on a model of K and a K-injective model of L"]
 theorem derivedCategoryBPlus_isCoherentOnSite_sheafHomComplex
     [HasDerivedCategory.{t} (Modules.{u, u + 1} B S hS X.obj X.property)]
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (d b : ℤ) (A J : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ)
     [CochainComplex.IsStrictlyLE A d] [CochainComplex.IsKInjective J]
     [CochainComplex.IsStrictlyGE J b]
@@ -185,3 +187,4 @@ theorem derivedCategoryBPlus_isCoherentOnSite_sheafHomComplex
 end AlgebraicGeometry.Space
 
 end
+end Stacks

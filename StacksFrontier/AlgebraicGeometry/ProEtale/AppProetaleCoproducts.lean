@@ -40,27 +40,29 @@ jointly surjective finite family of morphisms `Tₖ ⟶ W` of `S_app` has a sect
 * [Stacks Project, Tag 0981](https://stacks.math.columbia.edu/tag/0981)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t u
 
 namespace AlgebraicGeometry.ProEtale.AppProetale
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- Two morphisms of `S_app` are equal as soon as their underlying morphisms of schemes are. -/
 theorem hom_ext {V W : AppProetale S} {a b : V ⟶ W} (h : a.hom.left = b.hom.left) : a = b :=
   ObjectProperty.hom_ext _ (MorphismProperty.Over.Hom.ext h)
 
 /-- A sieve of `S_app` is covering if its pushforward to the pro-étale site is. -/
-private theorem mem_inducedTopology_of_functorPushforward_mem [IsAffine S] {Y : AppProetale S}
+private theorem mem_inducedTopology_of_functorPushforward_mem [AlgebraicGeometry.IsAffine S] {Y : AppProetale S}
     {R : Sieve Y} (h : R.functorPushforward (inclusion S) ∈
-      Scheme.ProEt.topology S ((inclusion S).obj Y)) :
-    R ∈ (inclusion S).inducedTopology (Scheme.ProEt.topology S) Y :=
+      AlgebraicGeometry.Scheme.ProEt.topology S ((inclusion S).obj Y)) :
+    R ∈ (inclusion S).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology S) Y :=
   have := appInclusion_isDenseSubsite S (hasAppCover S)
-  ((inclusion S).functorPushforward_mem_iff _ (Scheme.ProEt.topology S)).mp h
+  ((inclusion S).functorPushforward_mem_iff _ (AlgebraicGeometry.Scheme.ProEt.topology S)).mp h
 
 section Sigma
 
@@ -70,16 +72,16 @@ variable {ι : Type u} [Finite ι] (T : ι → AppProetale S)
 ind-étale over `S` on global sections. -/
 theorem indEtale_appTop_sigmaDesc :
     ObjectProperty.ind.{u} (fun D : Under Γ(S, ⊤) ↦ D.hom.hom.Etale)
-      (Under.mk (Sigma.desc fun k ↦ (T k).obj.hom).appTop) :=
+      (Under.mk (Limits.Sigma.desc fun k ↦ (T k).obj.hom).appTop) :=
   ProEtale.indEtale_appTop_sigmaDesc _ _ fun k ↦ (T k).property.2
 
 /-- The disjoint union of a finite family of affine ind-étale objects of `S`. -/
 def sigmaObj : AppProetale S where
-  obj := @Scheme.ProEt.mk S (∐ fun k ↦ (T k).obj.left) (Sigma.desc fun k ↦ (T k).obj.hom)
-    (IsZariskiLocalAtSource.sigmaDesc (P := @WeaklyEtale) fun k ↦ (T k).obj.prop)
+  obj := @AlgebraicGeometry.Scheme.ProEt.mk S (∐ fun k ↦ (T k).obj.left) (Limits.Sigma.desc fun k ↦ (T k).obj.hom)
+    (AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.WeaklyEtale) fun k ↦ (T k).obj.prop)
   property := ⟨by
-      have (k : ι) : IsAffine (T k).obj.left := (T k).property.1
-      exact show IsAffine (∐ fun k ↦ (T k).obj.left) from inferInstance,
+      have (k : ι) : AlgebraicGeometry.IsAffine (T k).obj.left := (T k).property.1
+      exact show AlgebraicGeometry.IsAffine (∐ fun k ↦ (T k).obj.left) from inferInstance,
     indEtale_appTop_sigmaDesc T⟩
 
 /-- The underlying scheme of the disjoint union is the disjoint union of the underlying
@@ -99,7 +101,7 @@ theorem sigmaι_hom_left (k : ι) :
 
 /-- The morphism out of the disjoint union induced by a family of morphisms. -/
 def sigmaDesc {W : AppProetale S} (g : ∀ k, T k ⟶ W) : sigmaObj T ⟶ W :=
-  ObjectProperty.homMk (MorphismProperty.Over.homMk (Sigma.desc fun k ↦ (g k).hom.left)
+  ObjectProperty.homMk (MorphismProperty.Over.homMk (Limits.Sigma.desc fun k ↦ (g k).hom.left)
     (Sigma.hom_ext _ _ fun k ↦ (Sigma.ι_comp_desc_assoc _ _ _).trans
       ((MorphismProperty.Over.w (g k).hom).trans
         (Sigma.ι_comp_desc (fun k ↦ (T k).obj.hom) k).symm)))
@@ -108,7 +110,7 @@ def sigmaDesc {W : AppProetale S} (g : ∀ k, T k ⟶ W) : sigmaObj T ⟶ W :=
 induced by the underlying morphisms of the `g k`. -/
 @[simp]
 theorem sigmaDesc_hom_left {W : AppProetale S} (g : ∀ k, T k ⟶ W) :
-    (sigmaDesc T g).hom.left = Sigma.desc fun k ↦ (g k).hom.left := rfl
+    (sigmaDesc T g).hom.left = Limits.Sigma.desc fun k ↦ (g k).hom.left := rfl
 
 /-- The `k`-th injection followed by `sigmaDesc T g` is `g k`. -/
 @[reassoc (attr := simp)]
@@ -127,13 +129,13 @@ def isColimitSigmaCofan : IsColimit (sigmaCofan T) :=
       exact congrArg (fun f ↦ f.hom.left) (hm k)))
 
 /-- The coproduct injections of a finite disjoint union generate a covering sieve. -/
-theorem sieve_ofArrows_sigmaι_mem [IsAffine S] :
+theorem sieve_ofArrows_sigmaι_mem [AlgebraicGeometry.IsAffine S] :
     Sieve.ofArrows T (sigmaι T) ∈
-      (inclusion S).inducedTopology (Scheme.ProEt.topology S) (sigmaObj T) := by
+      (inclusion S).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology S) (sigmaObj T) := by
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin ι
   refine mem_inducedTopology_of_functorPushforward_mem ?_
   rw [Sieve.functorPushforward_ofArrows]
-  have : IsAffine (sigmaObj T).obj.left := (sigmaObj T).property.1
+  have : AlgebraicGeometry.IsAffine (sigmaObj T).obj.left := (sigmaObj T).property.1
   refine Scheme.ProEt.ofArrows_mem_topology_of_isAffine (fun k ↦ (T k).obj)
     (fun k ↦ (sigmaι T k).hom) n e.symm (fun _ ↦ ⊤) (fun m ↦ ?_) ?_
   · have := (T (e.symm m)).property.1
@@ -142,22 +144,22 @@ theorem sieve_ofArrows_sigmaι_mem [IsAffine S] :
   · refine (e.symm.surjective.iUnion_comp
       (fun k ↦ (sigmaι T k).hom.left '' ((⊤ : (T k).obj.left.Opens) : Set (T k).obj.left))).trans
       (Set.eq_univ_of_forall fun x ↦ ?_)
-    obtain ⟨k, y, rfl⟩ := (sigmaOpenCover fun k ↦ (T k).obj.left).exists_eq x
+    obtain ⟨k, y, rfl⟩ := (AlgebraicGeometry.sigmaOpenCover fun k ↦ (T k).obj.left).exists_eq x
     exact Set.mem_iUnion.mpr ⟨k, y, trivial, rfl⟩
 
 end Sigma
 
 /-- An object of `S_app` with empty underlying scheme is covered by the empty sieve. -/
-theorem bot_mem_of_isEmpty [IsAffine S] {Y : AppProetale S} (hY : IsEmpty Y.obj.left) :
-    (⊥ : Sieve Y) ∈ (inclusion S).inducedTopology (Scheme.ProEt.topology S) Y := by
+theorem bot_mem_of_isEmpty [AlgebraicGeometry.IsAffine S] {Y : AppProetale S} (hY : IsEmpty Y.obj.left) :
+    (⊥ : Sieve Y) ∈ (inclusion S).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology S) Y := by
   refine mem_inducedTopology_of_functorPushforward_mem ?_
   rw [Sieve.functorPushforward_bot]
   exact Scheme.ProEt.bot_mem_topology_of_isEmpty Y.obj hY
 
 /-- **A sheaf of sets on `S_app` takes a finite coproduct to a product.** -/
-theorem bijective_map_cofan_inj_of_isSheaf [IsAffine S] {ι : Type u} [Finite ι]
+theorem bijective_map_cofan_inj_of_isSheaf [AlgebraicGeometry.IsAffine S] {ι : Type u} [Finite ι]
     {T : ι → AppProetale S} (P : (AppProetale S)ᵒᵖ ⥤ Type t)
-    (hP : Presieve.IsSheaf ((inclusion S).inducedTopology (Scheme.ProEt.topology S)) P)
+    (hP : Presieve.IsSheaf ((inclusion S).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology S)) P)
     {c : Cofan T} (hc : IsColimit c) :
     Function.Bijective (fun x : P.obj (op c.pt) ↦ fun k ↦ P.map (c.inj k).op x) := by
   classical
@@ -191,7 +193,7 @@ theorem bijective_map_cofan_inj_of_isSheaf [IsAffine S] {ι : Type u} [Finite ι
             (Sigma.ι (fun k ↦ (T k).obj.left) i).opensRange := ⟨gi.hom.left y, rfl⟩
         have hj : (gi ≫ sigmaι T i).hom.left y ∈
             (Sigma.ι (fun k ↦ (T k).obj.left) j).opensRange := hy ▸ ⟨gj.hom.left y, rfl⟩
-        exact (disjoint_opensRange_sigmaι (fun k ↦ (T k).obj.left) i j hij).le_bot ⟨hi, hj⟩⟩
+        exact (AlgebraicGeometry.disjoint_opensRange_sigmaι (fun k ↦ (T k).obj.left) i j hij).le_bot ⟨hi, hj⟩⟩
       exact (hP _ (bot_mem_of_isEmpty hY)).isSeparatedFor.ext fun _ _ h ↦ h.elim
   refine ⟨fun x y hxy ↦ ?_, fun z ↦ ?_⟩
   · obtain ⟨t, -, ht⟩ := hsh (fun k ↦ P.map (sigmaι T k).op x) (hcompat _)
@@ -202,15 +204,15 @@ theorem bijective_map_cofan_inj_of_isSheaf [IsAffine S] {ι : Type u} [Finite ι
 /-- **A surjection onto an affine scheme with w-contractible global sections splits.** Let
 `d : X ⟶ Y` be a surjective weakly étale morphism of affine schemes, with `Γ(Y, ⊤)` w-contractible.
 Then `d` has a section. -/
-theorem _root_.AlgebraicGeometry.Scheme.exists_comp_eq_id_of_isWContractible {X Y : Scheme.{u}}
-    [IsAffine X] [IsAffine Y] (d : X ⟶ Y) [WeaklyEtale d] [Surjective d]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.exists_comp_eq_id_of_isWContractible {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (d : X ⟶ Y) [AlgebraicGeometry.WeaklyEtale d] [AlgebraicGeometry.Surjective d]
     (hY : ProetaleWContractible.IsWContractible.{u, u} Γ(Y, ⊤)) : ∃ σ : Y ⟶ X, σ ≫ d = 𝟙 Y := by
   let r := d.appTop
-  have hSpec (P : MorphismProperty Scheme) [P.RespectsIso] (h : P d) : P (Spec.map r) :=
-    (P.arrow_mk_iso_iff (arrowIsoSpecΓOfIsAffine d)).mp h
-  have hwe' : WeaklyEtale (Spec.map r) := hSpec @WeaklyEtale inferInstance
-  have hsurj' : Surjective (Spec.map r) := hSpec @Surjective inferInstance
-  have hff : r.hom.FaithfullyFlat := (flat_and_surjective_SpecMap_iff r).mp
+  have hSpec (P : MorphismProperty AlgebraicGeometry.Scheme) [P.RespectsIso] (h : P d) : P (AlgebraicGeometry.Spec.map r) :=
+    (P.arrow_mk_iso_iff (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine d)).mp h
+  have hwe' : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map r) := hSpec @AlgebraicGeometry.WeaklyEtale inferInstance
+  have hsurj' : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map r) := hSpec @AlgebraicGeometry.Surjective inferInstance
+  have hff : r.hom.FaithfullyFlat := (AlgebraicGeometry.flat_and_surjective_SpecMap_iff r).mp
     ⟨inferInstance, hsurj'⟩
   algebraize [r.hom]
   have hweA := (Algebra.weaklyEtale_iff _ _).mp ((weaklyEtale_specMap_iff r).mp hwe')
@@ -218,23 +220,23 @@ theorem _root_.AlgebraicGeometry.Scheme.exists_comp_eq_id_of_isWContractible {X 
   have hρ : r ≫ CommRingCat.ofHom ρ.toRingHom = 𝟙 _ := by
     ext a
     exact ρ.commutes a
-  refine ⟨Y.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom ρ.toRingHom) ≫ X.isoSpec.inv, ?_⟩
-  rw [Category.assoc, Category.assoc, ← Scheme.isoSpec_inv_naturality, ← Spec.map_comp_assoc, hρ,
-    Spec.map_id, Category.id_comp, Iso.hom_inv_id]
+  refine ⟨Y.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ.toRingHom) ≫ X.isoSpec.inv, ?_⟩
+  rw [Category.assoc, Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality, ← AlgebraicGeometry.Spec.map_comp_assoc, hρ,
+    AlgebraicGeometry.Spec.map_id, Category.id_comp, Iso.hom_inv_id]
 
 /-- **A surjection onto an object with w-contractible global sections splits.** -/
 theorem exists_comp_eq_id_of_surjective {V W : AppProetale S}
     (hW : ProetaleWContractible.IsWContractible.{u, u} Γ(W.obj.left, ⊤)) (d : V ⟶ W)
     (hd : Function.Surjective d.hom.left) : ∃ σ : W ⟶ V, σ ≫ d = 𝟙 W := by
-  have : IsAffine V.obj.left := V.property.1
-  have : IsAffine W.obj.left := W.property.1
-  have : WeaklyEtale d.hom.left := by
-    have hk : WeaklyEtale (d.hom.left ≫ W.obj.hom) := by
+  have : AlgebraicGeometry.IsAffine V.obj.left := V.property.1
+  have : AlgebraicGeometry.IsAffine W.obj.left := W.property.1
+  have : AlgebraicGeometry.WeaklyEtale d.hom.left := by
+    have hk : AlgebraicGeometry.WeaklyEtale (d.hom.left ≫ W.obj.hom) := by
       rw [MorphismProperty.Over.w d.hom]
       exact V.obj.prop
-    exact MorphismProperty.of_postcomp (W := @WeaklyEtale) (W' := @WeaklyEtale) d.hom.left
+    exact MorphismProperty.of_postcomp (W := @AlgebraicGeometry.WeaklyEtale) (W' := @AlgebraicGeometry.WeaklyEtale) d.hom.left
       W.obj.hom W.obj.prop hk
-  have : Surjective d.hom.left := ⟨hd⟩
+  have : AlgebraicGeometry.Surjective d.hom.left := ⟨hd⟩
   obtain ⟨σ, hσ⟩ := Scheme.exists_comp_eq_id_of_isWContractible d.hom.left hW
   refine ⟨ObjectProperty.homMk (MorphismProperty.Over.homMk σ ?_), hom_ext hσ⟩
   calc σ ≫ V.obj.hom = σ ≫ d.hom.left ≫ W.obj.hom := by rw [MorphismProperty.Over.w d.hom]
@@ -254,3 +256,4 @@ theorem exists_comp_sigmaDesc_eq_id {ι : Type u} [Finite ι] {T : ι → AppPro
 end AlgebraicGeometry.ProEtale.AppProetale
 
 end
+end Stacks

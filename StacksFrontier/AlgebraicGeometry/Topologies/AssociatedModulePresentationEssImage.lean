@@ -218,7 +218,7 @@ public theorem exists_cokernel_iso_of_hasGlobalPresentation
         ∃ Q : Presieve T, Q ∈ K T ∧
           Presieve.map (toOver ⋙ Over.forget S) Q ≤ (Sieve.generate R).arrows)
     {𝒢 : SheafOfModules.{u} (siteStructureSheaf S toOver J hR)}
-    (h : 𝒢.HasGlobalPresentation) :
+    (h : (SheafOfModules.HasGlobalPresentation 𝒢)) :
     ∃ (L L' : Type u) (φ : SheafOfModules.free (R := S.ringCatSheaf) L' ⟶
         SheafOfModules.free (R := S.ringCatSheaf) L),
       Nonempty (siteAssociatedModule S (cokernel (C := S.Modules) φ) toOver J hR
@@ -265,7 +265,7 @@ public theorem essImage_associatedSheafFunctor_of_hasGlobalPresentation
         ∃ Q : Presieve T, Q ∈ K T ∧
           Presieve.map (toOver ⋙ Over.forget S) Q ≤ (Sieve.generate R).arrows)
     {𝒢 : SheafOfModules.{u} (siteStructureSheaf S toOver J hR)}
-    (h : 𝒢.HasGlobalPresentation) :
+    (h : (SheafOfModules.HasGlobalPresentation 𝒢)) :
     (associatedSheafFunctor S toOver J hR hSh).essImage 𝒢 := by
   subst hJ
   exact essImage_associatedSheafFunctor_of_presentation S toOver K K.toGrothendieck rfl hR hSh e

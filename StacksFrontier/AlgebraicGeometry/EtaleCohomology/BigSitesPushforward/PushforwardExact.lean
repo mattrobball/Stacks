@@ -65,7 +65,8 @@ transports back by the induced equivalence of sheaf categories.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u t t'
 
@@ -111,7 +112,7 @@ private theorem almostLift
         𝟙 (eD.functor.obj (v.obj (eC.inverse.obj U))) := rfl
     rwa [hc, Category.comp_id] at hS2
 
-open Functor in
+open _root_.Functor _root_.CategoryTheory.Functor in
 private theorem exactSmallify
     {C : Type (u + 1)} [Category.{u} C]
     {D : Type (u + 1)} [Category.{u} D]
@@ -134,12 +135,12 @@ private theorem exactSmallify
   have adj' : eD.inverse ⋙ L ⋙ eC.functor ⊣ v' := by
     dsimp [v']
     exact eD.symm.toAdjunction.comp (adj.comp eC.toAdjunction)
-  have hm' : _root_.IsMorphismOfSites.{u + 1} v' J' K' :=
+  have hm' : IsMorphismOfSites.{u + 1} v' J' K' :=
     { toIsContinuous := hv'
       hasExactLeftAdjoint := ⟨v'.sheafPullback (Type (u + 1)) J' K',
         ⟨v'.sheafAdjunctionContinuous (Type (u + 1)) J' K'⟩,
-        (adj'.isMorphismOfSites_of_isLeftAdjoint (J := K') (K := J')).preservesFiniteLimits⟩ }
-  have hG := exactFunctor_sheafPushforwardContinuous_of_isAlmostCocontinuous_of_smallCategory
+        ((CategoryTheory.Adjunction.isMorphismOfSites_of_isLeftAdjoint (adj := adj') (J := K') (K := J'))).preservesFiniteLimits⟩ }
+  have hG := CategoryTheory.Functor.exactFunctor_sheafPushforwardContinuous_of_isAlmostCocontinuous_of_smallCategory
     hm' (almostLift v ha)
   let EC := eC.sheafCongr J J' Ab.{u + 1}
   let ED := eD.sheafCongr K K' Ab.{u + 1}
@@ -171,7 +172,7 @@ equivalent small site is needed, Tag 04B9 being stated for an arbitrary pair of 
 public theorem bigSyntomicPushforward_preservesConnectedColimits
     (B : AlgebraicGeometry.BigSyntomicSite.{u}) {X Y : B.category} (f : X ⟶ Y)
     [IsClosedImmersion (B.inclusion.map f)]
-    (I : Type t) [Category.{t'} I] [IsConnected I] [HasColimitsOfShape I (Type (u + 1))] :
+    (I : Type t) [Category.{t'} I] [CategoryTheory.IsConnected I] [HasColimitsOfShape I (Type (u + 1))] :
     PreservesColimitsOfShape I
       ((Over.pullback f).sheafPushforwardContinuous (Type (u + 1))
         (AlgebraicGeometry.BigSyntomicOver.topology B Y.obj Y.property)
@@ -182,7 +183,7 @@ public theorem bigSyntomicPushforward_preservesConnectedColimits
       (Type (u + 1)) := inferInstance
   have : (AlgebraicGeometry.BigSyntomicOver.topology B X.obj X.property).WEqualsLocallyBijective
       (Type (u + 1)) := inferInstance
-  exact Functor.preservesColimitsOfShape_sheafPushforwardContinuous_of_isAlmostCocontinuous
+  exact CategoryTheory.Functor.preservesColimitsOfShape_sheafPushforwardContinuous_of_isAlmostCocontinuous
     (Over.pullback f) _ _ (AlgebraicGeometry.bigSyntomicPullback_isAlmostCocontinuous B f) I
 
 /-- **Stacks Project, Tag 04C4, part (1): pushouts.** Direct image of sheaves of sets by a closed
@@ -216,7 +217,7 @@ of big smooth sites preserves colimits of every connected shape whose colimits o
 public theorem bigSmoothPushforward_preservesConnectedColimits
     (B : AlgebraicGeometry.BigSmoothSite.{u}) {X Y : B.category} (f : X ⟶ Y)
     [IsClosedImmersion ((ObjectProperty.ι _).map f)]
-    (I : Type t) [Category.{t'} I] [IsConnected I] [HasColimitsOfShape I (Type (u + 1))] :
+    (I : Type t) [Category.{t'} I] [CategoryTheory.IsConnected I] [HasColimitsOfShape I (Type (u + 1))] :
     PreservesColimitsOfShape I
       ((Over.pullback f).sheafPushforwardContinuous (Type (u + 1))
         (AlgebraicGeometry.BigSmoothOver.topology B Y.obj Y.property)
@@ -227,7 +228,7 @@ public theorem bigSmoothPushforward_preservesConnectedColimits
       (Type (u + 1)) := inferInstance
   have : (AlgebraicGeometry.BigSmoothOver.topology B X.obj X.property).WEqualsLocallyBijective
       (Type (u + 1)) := inferInstance
-  exact Functor.preservesColimitsOfShape_sheafPushforwardContinuous_of_isAlmostCocontinuous
+  exact CategoryTheory.Functor.preservesColimitsOfShape_sheafPushforwardContinuous_of_isAlmostCocontinuous
     (Over.pullback f) _ _ (AlgebraicGeometry.bigSmoothPullback_isAlmostCocontinuous B f) I
 
 /-- **Stacks Project, Tag 04C4, part (1): pushouts.** Direct image of sheaves of sets by a closed
@@ -260,7 +261,7 @@ of big étale sites preserves colimits of every connected shape whose colimits o
 public theorem bigEtalePushforward_preservesConnectedColimits
     (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
     [IsClosedImmersion (B.inclusion.map f)]
-    (I : Type t) [Category.{t'} I] [IsConnected I] [HasColimitsOfShape I (Type (u + 1))] :
+    (I : Type t) [Category.{t'} I] [CategoryTheory.IsConnected I] [HasColimitsOfShape I (Type (u + 1))] :
     PreservesColimitsOfShape I
       ((Over.pullback f).sheafPushforwardContinuous (Type (u + 1))
         (AlgebraicGeometry.BigEtaleOver.topology B Y.obj Y.property)
@@ -271,7 +272,7 @@ public theorem bigEtalePushforward_preservesConnectedColimits
       (Type (u + 1)) := inferInstance
   have : (AlgebraicGeometry.BigEtaleOver.topology B X.obj X.property).WEqualsLocallyBijective
       (Type (u + 1)) := inferInstance
-  exact Functor.preservesColimitsOfShape_sheafPushforwardContinuous_of_isAlmostCocontinuous
+  exact CategoryTheory.Functor.preservesColimitsOfShape_sheafPushforwardContinuous_of_isAlmostCocontinuous
     (Over.pullback f) _ _ (AlgebraicGeometry.bigEtalePullback_isAlmostCocontinuous B f) I
 
 /-- **Stacks Project, Tag 04C4, part (1): pushouts.** Direct image of sheaves of sets by a closed
@@ -337,3 +338,4 @@ public theorem bigEtalePushforward_isExact
     (AlgebraicGeometry.bigEtalePullback_isAlmostCocontinuous B f)
 
 end AlgebraicGeometry
+end Stacks

@@ -76,15 +76,17 @@ statement holds for every one of them.
 * [Stacks Project, Tag 0GVS](https://stacks.math.columbia.edu/tag/0GVS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The set-theoretic condition of Stacks 0AIS for a completion -/
 
@@ -104,18 +106,18 @@ theorem satisfiesSetTheoreticCondition_of_epi_of_mono_factor
     {X Y hU hR : FppfSheaf B S hS} {U R V : BigFppfOver B S hS}
     (hUrep : Nonempty (hU.obj ≅ (uliftYoneda.{u + 1}).obj U))
     (hRrep : Nonempty (hR.obj ≅ (uliftYoneda.{u + 1}).obj R))
-    (p : hU ⟶ X) (q : hR ⟶ pullback p p) (hq : Epi q)
+    (p : hU ⟶ X) (q : hR ⟶ Limits.pullback p p) (hq : Epi q)
     (m : Y ⟶ X) (hm : Mono m)
-    (e : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ Y) (he : Epi e)
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ hU)
+    (e : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ Y) (he : Epi e)
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ hU)
     (ha : a ≫ p = e ≫ m) :
     SatisfiesSetTheoreticCondition B S hS Y := by
   classical
   let J := BigFppfOver.topology B S hS
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let G := Sheaf.sheafifiedYoneda J
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda J
   let Fp := sheafToPresheaf J (Type (u + 1))
-  let eG := Sheaf.sheafifiedYonedaIsoUliftYoneda' J
+  let eG := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J
   let _ : PreservesLimitsOfShape WalkingCospan G :=
     preservesLimitsOfShape_walkingCospan_sheafifiedYoneda B S hS
   let eU : hU ≅ G.obj U :=
@@ -127,16 +129,16 @@ theorem satisfiesSetTheoreticCondition_of_epi_of_mono_factor
   -- `a` is a morphism between representable sheaves, hence relatively representable
   have hrep_a : G.relativelyRepresentable a := by
     have h := MorphismProperty.comp_mem _ _ _
-      (Functor.relativelyRepresentable.map G (Sheaf.representingHom (a ≫ eU.hom)))
+      (Functor.relativelyRepresentable.map G (CategoryTheory.Sheaf.representingHom (a ≫ eU.hom)))
       (Functor.relativelyRepresentable.of_isIso G eU.inv)
-    rwa [Sheaf.map_representingHom, Category.assoc, Iso.hom_inv_id, Category.comp_id] at h
+    rwa [CategoryTheory.Sheaf.map_representingHom, Category.assoc, Iso.hom_inv_id, Category.comp_id] at h
   let w := a ≫ p
   -- the comparison `h_V ×_X h_V ⟶ h_V ×_X h_U ⟶ h_U ×_X h_U`, two base changes of `a`
-  let φ₁ : pullback w w ⟶ pullback w p :=
+  let φ₁ : Limits.pullback w w ⟶ Limits.pullback w p :=
     pullback.lift (pullback.fst w w) (pullback.snd w w ≫ a) (by
       rw [Category.assoc]
       exact pullback.condition)
-  let φ₂ : pullback w p ⟶ pullback p p :=
+  let φ₂ : Limits.pullback w p ⟶ Limits.pullback p p :=
     pullback.lift (pullback.fst w p ≫ a) (pullback.snd w p) (by
       rw [Category.assoc]
       exact pullback.condition)
@@ -155,7 +157,7 @@ theorem satisfiesSetTheoreticCondition_of_epi_of_mono_factor
       (MorphismProperty.of_isPullback h₁.flip hrep_a)
       (MorphismProperty.of_isPullback h₂.flip hrep_a)
   -- the base change of the surjection onto `h_U ×_X h_U` is represented
-  let q' : G.obj R ⟶ pullback p p := eR.inv ≫ q
+  let q' : G.obj R ⟶ Limits.pullback p p := eR.inv ≫ q
   have hq' : Epi q' := by dsimp only [q']; infer_instance
   obtain ⟨Q, s, f₁, hpb⟩ := hφ q'
   have hf₁ : Epi f₁ := by
@@ -163,12 +165,12 @@ theorem satisfiesSetTheoreticCondition_of_epi_of_mono_factor
     rw [← hpb.flip.isoPullback_hom_snd]
     infer_instance
   -- `h_V ×_X h_V` is `h_V ×_Y h_V`, since `m` is a monomorphism
-  let c : pullback w w ⟶ pullback e e :=
+  let c : Limits.pullback w w ⟶ Limits.pullback e e :=
     pullback.lift (pullback.fst w w) (pullback.snd w w) (by
       refine hm.right_cancellation _ _ ?_
       rw [Category.assoc, Category.assoc, ← ha]
       exact pullback.condition)
-  let d : pullback e e ⟶ pullback w w :=
+  let d : Limits.pullback e e ⟶ Limits.pullback w w :=
     pullback.lift (pullback.fst e e) (pullback.snd e e) (by
       change _ ≫ a ≫ p = _ ≫ a ≫ p
       rw [ha, ← Category.assoc, ← Category.assoc, pullback.condition])
@@ -205,9 +207,9 @@ theorem satisfiesSetTheoreticCondition_completionSheafULift_of_satisfiesSetTheor
   classical
   let J := BigFppfOver.topology B S hS
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let G := Sheaf.sheafifiedYoneda J
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda J
   let Fp := sheafToPresheaf J (Type (u + 1))
-  let eG := Sheaf.sheafifiedYonedaIsoUliftYoneda' J
+  let eG := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J
   -- the representable surjection onto `X` and onto its kernel pair
   obtain ⟨U₀, R₀, hU₀, hR₀, hU₀rep, hR₀rep, p, hp, q₀, hq₀⟩ := hX
   let Y : FppfSheaf B S hS := ⟨yoneda.obj U₀ ⋙ uliftFunctor.{u + 1},
@@ -331,3 +333,4 @@ theorem isFormalAlgebraicSpace_completionFunctor {X Xred : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

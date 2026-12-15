@@ -72,7 +72,7 @@ open TensorProduct
 
 universe v u w
 
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 attribute [local instance_reducible] PresheafOfModules.unit
 
@@ -140,10 +140,10 @@ private lemma isIso_sheafification_tensorHom
     IsIso ((PresheafOfModules.sheafification
       (R := Stacks.SheafOfModules.Tensor.ringSheaf O) (𝟙 _)).map
         (PresheafOfModulesOfCommRing.Monoidal.tensorHom a b)) := by
-  let S := _root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)
+  let S := Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)
   let T := Functor.uncurry.obj
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} O)
-  let e := _root_.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)
+  let e := Stacks.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)
   have : IsIso (S.map a) := ha
   have : IsIso (S.map b) := hb
   have : IsIso (Prod.mkHom (S.map a) (S.map b)) :=

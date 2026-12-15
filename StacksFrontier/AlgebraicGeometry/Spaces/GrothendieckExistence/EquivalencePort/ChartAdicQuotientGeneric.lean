@@ -2,11 +2,13 @@ module
 
 public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.EquivalencePort.ChartFormalFunctionsTransport
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -22,26 +24,26 @@ a base-change chart.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
-open _root_.CategoryTheory.C1573
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.C1573 _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} (A : SmallEtale B S hS X.obj)
   (𝓘 : (SheafOfModules.unit
     ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS X.obj X.property).O))).Submodule)
   (K : (chartScheme A).IdealSheafData)
-  (hK : ∀ (W : (chartScheme A).Opens) (hW : IsAffineOpen W),
+  (hK : ∀ (W : (chartScheme A).Opens) (hW : AlgebraicGeometry.IsAffineOpen W),
     Ideal.map (chartSectionsRingHom B S hS X A W) (K.ideal ⟨W, hW⟩) =
       chartSectionIdeal B S hS X.obj X.property 𝓘 (openChartOfComparison B S hS X A W))
-  [IsLocallyNoetherian (chartScheme A)]
+  [AlgebraicGeometry.IsLocallyNoetherian (chartScheme A)]
   (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
   (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
 
@@ -55,7 +57,7 @@ abbrev C1573.chartCoherentModuleOf :
 is rebound so that the unused `IsLocallyNoetherian` variable is not pulled in. -/
 private theorem chartZariskiModule_affine_annihilated_aux {A : SmallEtale B S hS X.obj}
     {K : (chartScheme A).IdealSheafData}
-    (hK : ∀ (W : (chartScheme A).Opens) (hW : IsAffineOpen W),
+    (hK : ∀ (W : (chartScheme A).Opens) (hW : AlgebraicGeometry.IsAffineOpen W),
       Ideal.map (chartSectionsRingHom B S hS X A W) (K.ideal ⟨W, hW⟩) =
         chartSectionIdeal B S hS X.obj X.property 𝓘 (openChartOfComparison B S hS X A W))
     (m : ℕ) (N : Modules.{u, u} B S hS X.obj X.property) (hN : IsPowAnnihilated B S hS X.obj
@@ -73,7 +75,7 @@ private theorem chartZariskiModule_affine_annihilated_aux {A : SmallEtale B S hS
     chartIdeal B S hS X 𝓘 (openChartOfComparison B S hS X A W) from hK W hW] at hmem
   exact hN _ _ hmem x
 
-omit [IsLocallyNoetherian (chartScheme A)] in
+omit [AlgebraicGeometry.IsLocallyNoetherian (chartScheme A)] in
 include hK in
 /-- The chart restriction of `𝓕 / 𝓘ⁿ⁺¹𝓕` is annihilated by `ℐⁿ⁺¹` on every affine open. -/
 theorem C1573.chartAdicQuotientGen_annihilated (n : ℕ)
@@ -130,7 +132,7 @@ theorem C1573.isIso_chartAdicQuotientGenHom (n : ℕ) :
   have hFcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property F
     hF.toIsQuasicoherentOnSite
   refine Scheme.Modules.C1573.isIso_of_bijective_app_affineOpens _ fun ⟨W, hW⟩ => ?_
-  have hWc : IsAffine (chartScheme (openChartOfComparison B S hS X A W)) := hW
+  have hWc : AlgebraicGeometry.IsAffine (chartScheme (openChartOfComparison B S hS X A W)) := hW
   have hcomp := congrArg (fun k => k.val.app (op W))
     (completionProjection_comp_chartAdicQuotientGenHom B S hS A 𝓘 K hK F hF n)
   have hp : Function.Surjective ((Stacks.Algebraization.completionProjection _ K
@@ -208,7 +210,7 @@ theorem C1573.chartAdicQuotientGenHom_transition (n : ℕ) :
       (𝓘) (n + 1) F)).trans
     (completionProjection_comp_chartAdicQuotientGenHom B S hS A 𝓘 K hK F hF n).symm
 
-omit [IsLocallyNoetherian (chartScheme A)] in
+omit [AlgebraicGeometry.IsLocallyNoetherian (chartScheme A)] in
 include hK in
 /-- **The chart restriction of a module annihilated by `𝓘ᵐ` is annihilated by `Kᵐ`.** -/
 theorem C1573.chartZariskiModule_affine_annihilated (m : ℕ) (N : Modules.{u, u} B S hS X.obj
@@ -277,3 +279,4 @@ theorem C1573.isIso_chartCompletionHom : IsIso (chartCompletionHom B S hS A 𝓘
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -104,14 +104,14 @@ theorem genericPoint_mem [IrreducibleSpace X] (U : X.Opens) [h : Nonempty U] :
 /-- The local ring of an integral scheme at its generic point is the function field, so every
 nonzero element of it is a unit. -/
 @[ega "I 8.2.1" "partial"]
-theorem isUnit_of_ne_zero_stalk_genericPoint [IsIntegral X]
+theorem isUnit_of_ne_zero_stalk_genericPoint [AlgebraicGeometry.IsIntegral X]
     {t : ↑(X.presheaf.stalk (genericPoint X))} (ht : t ≠ 0) : IsUnit t :=
   isUnit_iff_ne_zero.mpr ht
 
 /-- A section of a module on an integral scheme whose germ at the generic point is torsion has
 vanishing germ at the generic point: the local ring there is a field. This is the implication
 (1) → (3) of [Stacks, Tag 0AXR] at the generic point. -/
-theorem germ_genericPoint_eq_zero [IsIntegral X] (F : X.Modules) {U : X.Opens} [Nonempty U]
+theorem germ_genericPoint_eq_zero [AlgebraicGeometry.IsIntegral X] (F : X.Modules) {U : X.Opens} [Nonempty U]
     {s : Γ(F, U)}
     (hs : IsTorsionElement (R := X.presheaf.stalk (genericPoint X))
       (M := F.presheaf.stalk (genericPoint X))
@@ -125,7 +125,7 @@ theorem germ_genericPoint_eq_zero [IsIntegral X] (F : X.Modules) {U : X.Opens} [
 /-- A section of a module on an integral scheme that is annihilated by a nonzero function is
 torsion, because the germ maps of the structure sheaf are injective. This is the implication
 (3) → (2) of [Stacks, Tag 0AXR], in the form in which it is used. -/
-theorem isTorsionSection_of_smul_eq_zero [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+theorem isTorsionSection_of_smul_eq_zero [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
     {U : X.Opens} {b : Γ(X, U)} (hb : b ≠ 0) {s : Γ(F, U)} (hbs : b • s = 0) :
     IsTorsionSection F s := fun x hx ↦
   ⟨X.presheaf.germ U x hx b,
@@ -149,7 +149,7 @@ private theorem exists_pow_smul_eq_zero_of_map_eq_zero (F : X.Modules) [F.IsQuas
 the generic point vanishes is annihilated by a nonzero function: the section already dies on a
 basic open `X.basicOpen c` containing the generic point, so `c ≠ 0`, and the sections of `F`
 over `X.basicOpen c` are the localization of `Γ(F, U)` away from `c`. -/
-theorem exists_ne_zero_smul_eq_zero [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+theorem exists_ne_zero_smul_eq_zero [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
     {U : X.Opens} (hU : IsAffineOpen U) [Nonempty U] {s : Γ(F, U)}
     (hs : F.presheaf.germ U (genericPoint X) (genericPoint_mem U) s = 0) :
     ∃ b : Γ(X, U), b ≠ 0 ∧ b • s = 0 := by
@@ -167,7 +167,7 @@ theorem exists_ne_zero_smul_eq_zero [IsIntegral X] (F : X.Modules) [F.IsQuasicoh
 
 /-- **[Stacks, Tag 0AXR].** On a nonempty affine open of an integral scheme, a section of a
 quasi-coherent module is torsion if and only if it is annihilated by a nonzero function. -/
-theorem isTorsionSection_iff_exists_ne_zero [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+theorem isTorsionSection_iff_exists_ne_zero [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
     {U : X.Opens} (hU : IsAffineOpen U) [Nonempty U] (s : Γ(F, U)) :
     IsTorsionSection F s ↔ ∃ b : Γ(X, U), b ≠ 0 ∧ b • s = 0 :=
   ⟨fun hs ↦ exists_ne_zero_smul_eq_zero F hU
@@ -200,11 +200,11 @@ theorem smul_bijective_of_isLocalizedModule {R : Type*} [CommRing R] {M N : Type
 
 /-- The torsion subsheaf of `F`, bundled as an `𝒪_X`-module. -/
 @[ega "I 7.4.1" "special case"]
-noncomputable def torsionModule [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] :
+noncomputable def torsionModule [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] :
     X.Modules :=
   (torsionSubsheaf F).toSheafOfModules
 
-variable [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+variable [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
 
 /-- A torsion section of `F`, viewed as a section of the torsion subsheaf. -/
 noncomputable def mk {W : X.Opens} (s : Γ(F, W)) (hs : IsTorsionSection F s) :

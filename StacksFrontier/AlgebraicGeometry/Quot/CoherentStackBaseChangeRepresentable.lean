@@ -49,21 +49,23 @@ properties of Stacks 03YK (Stacks 045C) from `𝒮_{Y'} ⟶ 𝒮_Y` to `Coh_{X'/
 * [Stacks Project, Tag 045C](https://stacks.math.columbia.edu/tag/045C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- `𝒮_Y` as a category fibred in groupoids over the big fppf site of `S`, at the morphism universe
 of `Coh_{X/Y}`. -/
 def baseCatFiberedInGroupoids (Y : AlgebraicSpaces B S hS) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (baseBasedCategory Y) (baseBasedCategory_isFiberedInGroupoids Y)
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (baseBasedCategory Y) (baseBasedCategory_isFiberedInGroupoids Y)
 
 /-- The 1-morphism `𝒮_{Y'} ⟶ 𝒮_Y` of categories fibred in groupoids attached to `g : Y' ⟶ Y`. -/
 def baseCatMap {Y' Y : AlgebraicSpaces B S hS} (g : Y' ⟶ Y) :
@@ -77,7 +79,7 @@ def baseCatMap {Y' Y : AlgebraicSpaces B S hS} (g : Y' ⟶ Y) :
 def baseElementsEquivalence (Y : AlgebraicSpaces B S hS) :
     BaseObjects Y ≌ (Stack.fibredCategory B S hS Y.obj).val.obj :=
   (ULiftHom.equiv.symm.trans (schemesOverEquivYoneda Y)).trans
-    (PresheafOfCategories.costructuredArrowToElements Y.obj).asEquivalence
+    (CategoryTheory.PresheafOfCategories.costructuredArrowToElements Y.obj).asEquivalence
 
 /-- The functor of `AlgebraicGeometry.Space.baseElementsEquivalence`. -/
 abbrev baseToElementsFunctor (Y : AlgebraicSpaces B S hS) :
@@ -105,20 +107,20 @@ def baseToElementsBased (Y : AlgebraicSpaces B S hS) :
 /-- **`𝒮_Y` is equivalent over the site to the category of elements of `Y`.** -/
 def baseEquivalenceOver (Y : AlgebraicSpaces B S hS) :
     StacksRepresentableCFG.EquivalenceOver (baseCatFiberedInGroupoids Y).val.p
-      (presheafOfCategories (Y.obj ⋙ typeToCat)).p :=
+      (CategoryTheory.presheafOfCategories (Y.obj ⋙ typeToCat)).p :=
   haveI : (show (baseCatFiberedInGroupoids Y).val.obj ⥤
-      (presheafOfCategories (Y.obj ⋙ typeToCat)).obj
+      (CategoryTheory.presheafOfCategories (Y.obj ⋙ typeToCat)).obj
     from baseToElementsFunctor Y).Full := (baseElementsEquivalence Y).full_functor
   haveI : (show (baseCatFiberedInGroupoids Y).val.obj ⥤
-      (presheafOfCategories (Y.obj ⋙ typeToCat)).obj
+      (CategoryTheory.presheafOfCategories (Y.obj ⋙ typeToCat)).obj
     from baseToElementsFunctor Y).Faithful := (baseElementsEquivalence Y).faithful_functor
   StacksRepresentableCFG.EquivalenceOver.ofIsEquivalenceOver
-    (nonempty_isEquivalenceOver_of_forall_verticalObjPreimage
-      (baseCatFiberedInGroupoids Y).val.p (presheafOfCategories (Y.obj ⋙ typeToCat)).p
+    (CategoryTheory.nonempty_isEquivalenceOver_of_forall_verticalObjPreimage
+      (baseCatFiberedInGroupoids Y).val.p (CategoryTheory.presheafOfCategories (Y.obj ⋙ typeToCat)).p
       (baseToElementsFunctor Y) rfl (fun y => ⟨ULiftHom.objUp.{u + 1, u + 1}
         (CostructuredArrow.mk (ObjectProperty.homMk (yonedaEquiv.symm y.fiber.as) :
           (schemeSpaceFunctor B S hS).obj y.base ⟶ Y)), rfl,
-        PresheafOfCategories.elementsIsoOfBaseIso (Iso.refl y.base) (by
+        CategoryTheory.PresheafOfCategories.elementsIsoOfBaseIso (Iso.refl y.base) (by
           change _ = Y.obj.map (𝟙 y.base).op (yonedaEquiv (yonedaEquiv.symm y.fiber.as))
           rw [Equiv.apply_symm_apply]
           simp),
@@ -179,7 +181,7 @@ def toBaseCat : D.coherentCFG ⟶ baseCatFiberedInGroupoids D.Y :=
 
 /-- **The square of Stacks 08LP in the 2-category of categories fibred in groupoids.** -/
 def catBaseChangeSquare (g : Y' ⟶ D.Y) :
-    Bicategory.TwoCommSq D.toBaseCat (baseCatMap g) where
+    CategoryTheory.Bicategory.TwoCommSq D.toBaseCat (baseCatMap g) where
   pt := (D.baseChange g).coherentCFG
   fst := Bicategory.InducedBicategory.mkHom (D.canonicalBaseChangeSquare g).fst
   snd := Bicategory.InducedBicategory.mkHom (D.canonicalBaseChangeSquare g).snd
@@ -187,8 +189,8 @@ def catBaseChangeSquare (g : Y' ⟶ D.Y) :
 
 /-- **Stacks 08LP in the 2-category of categories fibred in groupoids.** -/
 def catBaseChangeSquare_isTwoFibreProduct (g : Y' ⟶ D.Y) :
-    Bicategory.IsTwoFibreProduct (D.catBaseChangeSquare g) :=
-  Bicategory.isTwoFibreProduct_of_underlying (D.canonicalBaseChangeSquare_isTwoFibreProduct g)
+    CategoryTheory.Bicategory.IsTwoFibreProduct (D.catBaseChangeSquare g) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying (D.canonicalBaseChangeSquare_isTwoFibreProduct g)
 
 /-- **Stacks 0302 for the base-change 1-morphism of `Coh_{X/Y}`.** If `𝒮_{Y'} ⟶ 𝒮_Y` is
 representable by algebraic spaces, then so is `Coh_{X'/Y'} ⟶ Coh_{X/Y}`. -/
@@ -219,3 +221,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

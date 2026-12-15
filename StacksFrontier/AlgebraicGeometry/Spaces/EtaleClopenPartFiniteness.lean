@@ -107,23 +107,25 @@ Nothing here carries the tag 082H.
 * [Stacks Project, Tag 082H](https://stacks.math.columbia.edu/tag/082H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids AlgebraicGeometry.GroupoidScheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids AlgebraicGeometry.GroupoidScheme
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Descending finiteness along a flat surjective morphism of affine schemes -/
 
 /-- A morphism of affine schemes has a base-change-stable property iff `Spec` of its global
 sections map does. -/
-private theorem property_iff_property_specMap_appTop {P : MorphismProperty Scheme.{u}}
-    [P.IsStableUnderBaseChange] {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y) :
-    P f ↔ P (Spec.map f.appTop) :=
+private theorem property_iff_property_specMap_appTop {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.IsStableUnderBaseChange] {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) :
+    P f ↔ P (AlgebraicGeometry.Spec.map f.appTop) :=
   have := MorphismProperty.IsStableUnderBaseChange.respectsIso (P := P)
-  MorphismProperty.arrow_mk_iso_iff P (arrowIsoSpecΓOfIsAffine f)
+  MorphismProperty.arrow_mk_iso_iff P (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine f)
 
 /-- **A morphism of affine schemes which becomes finite after a flat surjective
 precomposition, and is locally of finite type, is finite.** Let `g : Z ⟶ V` be flat and
@@ -138,38 +140,38 @@ On global sections `g` induces a faithfully flat, hence injective, ring map, so 
 of `Γ(U) ⟶ Γ(Z)` descends to `Γ(U) ⟶ Γ(V)` by `RingHom.IsIntegral.tower_bot`; finite type is
 `CategoryTheory.HasRingHomProperty.appTop` at `AlgebraicGeometry.LocallyOfFiniteType`, and
 integral together with finite type is finite. -/
-theorem IsFinite.of_comp_of_flat_surjective {Z V U : Scheme.{u}} (g : Z ⟶ V) (h : V ⟶ U)
-    [IsAffine V] [IsAffine U] [Flat g] [Surjective g] [IsFinite (g ≫ h)]
-    [LocallyOfFiniteType h] : IsFinite h := by
-  have hZ : IsAffine Z := isAffine_of_isAffineHom (g ≫ h)
-  have hfl : Flat (Spec.map g.appTop) :=
-    (property_iff_property_specMap_appTop (P := @Flat) g).mp ‹_›
-  have hsu : Surjective (Spec.map g.appTop) :=
-    (property_iff_property_specMap_appTop (P := @Surjective) g).mp ‹_›
+theorem IsFinite.of_comp_of_flat_surjective {Z V U : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ V) (h : V ⟶ U)
+    [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.Flat g] [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.IsFinite (g ≫ h)]
+    [AlgebraicGeometry.LocallyOfFiniteType h] : AlgebraicGeometry.IsFinite h := by
+  have hZ : AlgebraicGeometry.IsAffine Z := AlgebraicGeometry.isAffine_of_isAffineHom (g ≫ h)
+  have hfl : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map g.appTop) :=
+    (property_iff_property_specMap_appTop (P := @AlgebraicGeometry.Flat) g).mp ‹_›
+  have hsu : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map g.appTop) :=
+    (property_iff_property_specMap_appTop (P := @AlgebraicGeometry.Surjective) g).mp ‹_›
   have hff : (g.appTop).hom.FaithfullyFlat :=
-    (flat_and_surjective_SpecMap_iff g.appTop).mp ⟨hfl, hsu⟩
-  have hcomp : ((g ≫ h).appTop).hom.Finite := Scheme.Hom.finite_appTop (g ≫ h)
+    (AlgebraicGeometry.flat_and_surjective_SpecMap_iff g.appTop).mp ⟨hfl, hsu⟩
+  have hcomp : ((g ≫ h).appTop).hom.Finite := AlgebraicGeometry.Scheme.Hom.finite_appTop (g ≫ h)
   have heq : ((g ≫ h).appTop).hom = (g.appTop).hom.comp (h.appTop).hom := by
-    rw [Scheme.Hom.comp_appTop]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
   have hint : (h.appTop).hom.IsIntegral :=
     RingHom.IsIntegral.tower_bot (h.appTop).hom (g.appTop).hom hff.injective
       (by rw [← heq]; exact hcomp.to_isIntegral)
   have hft : (h.appTop).hom.FiniteType :=
-    HasRingHomProperty.appTop (P := @LocallyOfFiniteType) h inferInstance
+    AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.LocallyOfFiniteType) h inferInstance
   have hfin : RingHom.Finite (h.appTop).hom := hint.to_finite hft
-  exact (property_iff_property_specMap_appTop (P := @IsFinite) h).mpr
-    ((IsFinite.SpecMap_iff h.appTop).mpr hfin)
+  exact (property_iff_property_specMap_appTop (P := @AlgebraicGeometry.IsFinite) h).mpr
+    ((AlgebraicGeometry.IsFinite.SpecMap_iff h.appTop).mpr hfin)
 
 /-- **The same with the precomposed morphism finite locally free and surjective**, which is
 the form in which Stacks 03BM supplies the projection onto the invariant spectrum: finite
 locally free is finite, flat and locally of finite presentation. -/
-theorem IsFinite.of_comp_of_isFiniteLocallyFree {Z V U : Scheme.{u}} (g : Z ⟶ V) (h : V ⟶ U)
-    [IsAffine V] [IsAffine U] [Stacks.Morphisms.IsFiniteLocallyFree g] [Surjective g]
-    [IsFinite (g ≫ h)] [LocallyOfFiniteType h] : IsFinite h :=
+theorem IsFinite.of_comp_of_isFiniteLocallyFree {Z V U : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ V) (h : V ⟶ U)
+    [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine U] [Stacks.Morphisms.IsFiniteLocallyFree g] [AlgebraicGeometry.Surjective g]
+    [AlgebraicGeometry.IsFinite (g ≫ h)] [AlgebraicGeometry.LocallyOfFiniteType h] : AlgebraicGeometry.IsFinite h :=
   have hg := (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
     g).mp inferInstance
-  have : Flat g := hg.2.1
+  have : AlgebraicGeometry.Flat g := hg.2.1
   IsFinite.of_comp_of_flat_surjective g h
 
 /-! ### Finiteness of the invariant quotient over an affine base -/
@@ -185,24 +187,25 @@ The canonical projection onto the invariant spectrum is finite locally free by T
 (`AlgebraicGeometry.objectsToInvariantSpectrum_isFiniteLocallyFree`) and surjective by Tag
 03BL (`AlgebraicGeometry.GroupoidScheme.surjective_objectsToInvariantSpectrum`), so
 `AlgebraicGeometry.IsFinite.of_comp_of_isFiniteLocallyFree` applies. -/
-theorem isFinite_of_isFinite_objectsToInvariantSpectrum_comp {S U : Scheme.{u}}
-    (G : GroupoidScheme S) [IsAffine G.objects.left] [IsAffine G.arrows.left]
+theorem isFinite_of_isFinite_objectsToInvariantSpectrum_comp {S U : AlgebraicGeometry.Scheme.{u}}
+    (G : GroupoidScheme S) [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     [Stacks.Morphisms.IsFiniteLocallyFree G.source.left]
     [Stacks.Morphisms.IsFiniteLocallyFree G.target.left]
-    [IsEquivalenceRelation G.target G.source] [IsAffine U]
-    (h : Spec (CommRingCat.of (invariantRing G)) ⟶ U)
-    (hfin : IsFinite (objectsToInvariantSpectrum G ≫ h))
-    (hft : LocallyOfFiniteType h) : IsFinite h :=
-  have : Surjective (objectsToInvariantSpectrum G) :=
-    (surjective_iff (objectsToInvariantSpectrum G)).2
+    [IsEquivalenceRelation G.target G.source] [AlgebraicGeometry.IsAffine U]
+    (h : AlgebraicGeometry.Spec (CommRingCat.of (invariantRing G)) ⟶ U)
+    (hfin : AlgebraicGeometry.IsFinite (objectsToInvariantSpectrum G ≫ h))
+    (hft : AlgebraicGeometry.LocallyOfFiniteType h) : AlgebraicGeometry.IsFinite h :=
+  have : AlgebraicGeometry.Surjective (objectsToInvariantSpectrum G) :=
+    (AlgebraicGeometry.surjective_iff (objectsToInvariantSpectrum G)).2
       (surjective_objectsToInvariantSpectrum G)
   IsFinite.of_comp_of_isFiniteLocallyFree (objectsToInvariantSpectrum G) h
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Finiteness of a morphism of algebraic spaces from a representing scheme morphism -/
 
@@ -216,15 +219,15 @@ The argument is the one of `AlgebraicGeometry.Space.isFinite_of_isClosedImmersio
 finiteness in place of the closed-immersion property. -/
 theorem isFinite_of_presheaf_isFinite {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     IsFinite B S hS f := by
   intro U hU ξ
   refine ⟨hf.rep.pullback ξ, hf.rep.snd ξ, hf.rep.fst ξ, ?_, ?_, hf.rep.isPullback ξ⟩
   · have hfi : _root_.AlgebraicGeometry.IsFinite
       ((BigFppfOver.toScheme B S hS).map (hf.rep.snd ξ)) := hf.property_snd ξ
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
-    exact isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hf.rep.snd ξ))
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+    exact AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hf.rep.snd ξ))
   · exact hf.property_snd ξ
 
 /-- The commuting square of a morphism of presheaves identified, through two isomorphisms,
@@ -254,7 +257,7 @@ theorem isFinite_of_isFinite_map_of_iso {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
     (hj : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map j)) :
     IsFinite B S hS f := by
   have hpre := (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-    (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) j).mpr hj
+    (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) j).mpr hj
   have hiso : Arrow.mk (yoneda.map j) ≅ Arrow.mk f :=
     Arrow.isoMk eX.symm eY.symm (by
       simp only [Arrow.mk_hom, Iso.symm_hom]
@@ -270,22 +273,22 @@ theorem locallyOfFiniteType_map_of_iso {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
     (eX : X ≅ yoneda.obj V₀) (eY : Y ≅ yoneda.obj U₀)
     (hcomm : f ≫ eY.hom = eX.hom ≫ yoneda.map j)
     (hf : IsLocallyOfFiniteType B S hS f) :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map j) := by
-  have hE : MorphismProperty.ContainsIdentities (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+    AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map j) := by
+  have hE : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
-  have hEi : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
-    MorphismProperty.IsStableUnderBaseChange.respectsIso (P := @Etale.{u})
+  have hEi : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    MorphismProperty.IsStableUnderBaseChange.respectsIso (P := @AlgebraicGeometry.Etale.{u})
   have hE' : MorphismProperty.ContainsIdentities
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.ContainsIdentities.inverseImage (BigFppfOver.toScheme B S hS)
   have hEi' : MorphismProperty.RespectsIso
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme B S hS)
   exact hf V₀ U₀ eX.inv eY.inv j
-    (MorphismProperty.presheaf_of_isIso _ eX.inv)
-    (MorphismProperty.presheaf_of_isIso _ eY.inv)
+    (CategoryTheory.MorphismProperty.presheaf_of_isIso _ eX.inv)
+    (CategoryTheory.MorphismProperty.presheaf_of_isIso _ eY.inv)
     (yoneda_map_comp_inv_eq B S hS hcomm)
 
 /-- **The finiteness clause of Stacks 082H, from representability of the open-and-closed
@@ -314,10 +317,10 @@ finite-type hypothesis, not from the isomorphisms. -/
 theorem isFinite_of_iso_yoneda_of_flat_surjective_atlas
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     {Z₁ V₀ U₀ : BigFppfOver B S hS} (g : Z₁ ⟶ V₀) (j : V₀ ⟶ U₀)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
-    (hgfl : Flat ((BigFppfOver.toScheme B S hS).map g))
-    (hgsu : Surjective ((BigFppfOver.toScheme B S hS).map g))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hgfl : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g))
+    (hgsu : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map g))
     (hgj : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map (g ≫ j)))
     (eX : X ≅ yoneda.obj V₀) (eY : Y ≅ yoneda.obj U₀)
     (hcomm : f ≫ eY.hom = eX.hom ≫ yoneda.map j)
@@ -326,12 +329,13 @@ theorem isFinite_of_iso_yoneda_of_flat_surjective_atlas
   have h₁ : _root_.AlgebraicGeometry.IsFinite
       ((BigFppfOver.toScheme B S hS).map g ≫ (BigFppfOver.toScheme B S hS).map j) := by
     rwa [← Functor.map_comp]
-  have h₂ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map j) :=
+  have h₂ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map j) :=
     locallyOfFiniteType_map_of_iso B S hS j eX eY hcomm hf
   exact isFinite_of_isFinite_map_of_iso B S hS f j eX eY hcomm
-    (_root_.AlgebraicGeometry.IsFinite.of_comp_of_flat_surjective
+    (AlgebraicGeometry.IsFinite.of_comp_of_flat_surjective
       ((BigFppfOver.toScheme B S hS).map g) ((BigFppfOver.toScheme B S hS).map j))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

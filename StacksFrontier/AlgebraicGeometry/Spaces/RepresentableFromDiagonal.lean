@@ -61,9 +61,10 @@ declaration, to avoid colliding with any `isAlgebraicSpace_prod` a concurrent fi
 * [Stacks Project, Tag 04S6](https://stacks.math.columbia.edu/tag/04S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Limits
 
@@ -108,10 +109,11 @@ lemma isPullback_diag_prodMap {W X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z} {p : W �
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If the diagonal of a presheaf `F` on the big fppf site of `S` is representable by algebraic
 spaces, then every morphism to `F` whose source is an algebraic space over `S` is representable
@@ -144,7 +146,7 @@ theorem isRepresentableByAlgebraicSpaces_of_diagonal
           (pullbackIsPullback _ _))).symm hp
   have hsq : IsPullback (pullback.fst ξ f ≫ ξ)
       (prod.lift (pullback.fst ξ f) (pullback.snd ξ f)) (diag F) (prod.map ξ f) :=
-    isPullback_diag_prodMap (IsPullback.of_hasPullback ξ f)
+    CategoryTheory.Limits.isPullback_diag_prodMap (IsPullback.of_hasPullback ξ f)
   have hrep : IsRepresentableByAlgebraicSpaces B S hS
       (prod.lift (pullback.fst ξ f) (pullback.snd ξ f)) :=
     isRepresentableByAlgebraicSpaces_of_isPullback B S hS _ _ (diag F) (prod.map ξ f) hsq hdiag
@@ -190,3 +192,4 @@ theorem isAlgebraicSpace_of_representableDiagonal_of_representableCriterion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

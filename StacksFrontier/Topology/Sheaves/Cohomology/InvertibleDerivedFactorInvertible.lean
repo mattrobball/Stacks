@@ -22,7 +22,7 @@ an invertible `𝒪_n`-module.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
-open Opposite TopologicalSpace StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
+open Opposite TopologicalSpace _root_.Stacks.StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
 
 universe u
 
@@ -32,7 +32,7 @@ variable {X : RingedSpace.{u, u}}
 
 /-- Modules whose restrictions to an open subspace are isomorphic have isomorphic restrictions to
 the slice site over that open. -/
-public def overIsoOfRestrictIso (V : Opens X.carrier) {A B : Mod X.sheaf}
+public def overIsoOfRestrictIso (V : Opens X.carrier) {A B : Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf}
     (e : (restrictModules X V).obj A ≅ (restrictModules X V).obj B) : A.over V ≅ B.over V :=
   haveI := AlgebraicGeometry.RingedSpace.overToRestricted_isEquivalence X V
   (AlgebraicGeometry.RingedSpace.overToRestricted X V).preimageIso e
@@ -88,7 +88,7 @@ public theorem isInvertibleModule_of_restrict_tensorObj_iso (D : ProductDecompos
     (V : X.carrier → Opens X.carrier) (hxV : ∀ x, x ∈ V x)
     (e : ∀ x, letI := SheafOfModules.monoidalCategorySheafTensor X.sheaf
       Nonempty ((restrictModules X (V x)).obj
-          ((D.toOXMod n).obj H ⊗ (D.toOXMod n).obj H' : Mod X.sheaf) ≅
+          ((D.toOXMod n).obj H ⊗ (D.toOXMod n).obj H' : Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) ≅
         (restrictModules X (V x)).obj ((D.toOXMod n).obj (SheafOfModules.unit _)))) :
     Stacks.SheafOfModules.Tensor.IsInvertibleModule (D.factor n) H := by
   let := SheafOfModules.monoidalCategorySheafTensor X.sheaf

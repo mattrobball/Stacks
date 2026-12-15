@@ -43,9 +43,10 @@ module-theoretic case of part (2) of [stacks 0BDI].
 * [Stacks Project, Tag 0BCD](https://stacks.math.columbia.edu/tag/0BCD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 universe u v
 
@@ -240,7 +241,7 @@ theorem stupidTruncXIso_hom_d {ι ι' : Type*} {c : ComplexShape ι} {c' : Compl
     {i j : ι} {i' j' : ι'} (hi : e.f i = i') (hj : e.f j = j') :
     (K.stupidTrunc e).d i' j' ≫ (K.stupidTruncXIso e hj).hom =
       (K.stupidTruncXIso e hi).hom ≫ K.d i' j' := by
-  simp [K.stupidTrunc_d_eq e hi hj]
+  simp [(Stacks.HomologicalComplex.stupidTrunc_d_eq K e hi hj)]
 
 /-- For a bounded above complex `F` of projectives, the dimension of the `i`-th cohomology of the
 derived base change of `Q.obj F` is that of the `i`-th cohomology of the degreewise base change of
@@ -356,3 +357,4 @@ theorem upperSemicontinuous_fibreBetti_of_isPseudoCoherent {R : Type u} [CommRin
 end StacksDraft.Perfect
 
 end
+end Stacks

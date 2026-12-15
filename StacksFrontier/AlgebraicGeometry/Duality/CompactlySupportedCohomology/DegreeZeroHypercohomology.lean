@@ -52,15 +52,17 @@ on a scheme, the description of its image on global sections as the sections kil
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The edge transformation of the derived direct image in degree zero**,
 `H^0(Rf_*M) ⟶ f_*H^0(M)`, natural in `M`. It is `Stacks.DerivedFunctor.homologyEdge` for the
@@ -68,11 +70,11 @@ right derived functor `Rf_*` of the left exact functor `f_*`, the agreement `R^0
 modules being `Stacks.DerivedFunctor.derivedDegreeNatIsoOfKInjective`. -/
 def derivedPushforwardHomologyEdge :
     derivedPushforwardModules f ⋙ DerivedCategory.homologyFunctor S.Modules 0 ⟶
-      DerivedCategory.homologyFunctor X.Modules 0 ⋙ Scheme.Modules.pushforward f :=
-  Stacks.DerivedFunctor.homologyEdge (Scheme.Modules.pushforward f) (derivedPushforwardModules f)
+      DerivedCategory.homologyFunctor X.Modules 0 ⋙ AlgebraicGeometry.Scheme.Modules.pushforward f :=
+  Stacks.DerivedFunctor.homologyEdge (AlgebraicGeometry.Scheme.Modules.pushforward f) (derivedPushforwardModules f)
     (fun Z n hZ ↦ Stacks.AlgebraicGeometry.ProperSupportCoherent.isGE_derivedPushforward f Z n hZ)
     0
-    (Stacks.DerivedFunctor.derivedDegreeNatIsoOfKInjective (Scheme.Modules.pushforward f)
+    (Stacks.DerivedFunctor.derivedDegreeNatIsoOfKInjective (AlgebraicGeometry.Scheme.Modules.pushforward f)
       (derivedPushforwardModules f) (derivedPushforwardModulesUnit f)
       (fun _ ↦ Stacks.AlgebraicGeometry.ProperSupportCoherent.isGE_derivedPushforward f _ 0
         inferInstance)
@@ -129,14 +131,14 @@ theorem derivedPushforwardHomEquiv_comp {M M' : DerivedCategory X.Modules} (hM :
       (DerivedCategory.homologyFromSingle (C := S.Modules)
         (SheafOfModules.unit S.ringCatSheaf) ((derivedPushforwardModules f).obj M) 0 a ≫
           (derivedPushforwardHomologyEdge f).app M) ≫
-        (Scheme.Modules.pushforward f).map ((DerivedCategory.homologyFunctor X.Modules 0).map g) :=
+        (AlgebraicGeometry.Scheme.Modules.pushforward f).map ((DerivedCategory.homologyFunctor X.Modules 0).map g) :=
     (congrArg (· ≫ (derivedPushforwardHomologyEdge f).app M')
         (DerivedCategory.homologyFromSingle_comp _ _ _ a _)).trans <|
       (Category.assoc _ _ _).trans <|
         (congrArg (_ ≫ ·) ((derivedPushforwardHomologyEdge f).naturality g)).trans
           (Category.assoc _ _ _).symm
   rw [derivedPushforwardHomEquiv_apply, derivedPushforwardHomEquiv_apply]
-  exact congrArg (fun x : SheafOfModules.unit S.ringCatSheaf ⟶ (Scheme.Modules.pushforward f).obj
+  exact congrArg (fun x : SheafOfModules.unit S.ringCatSheaf ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj
       ((DerivedCategory.homologyFunctor X.Modules 0).obj M') ↦
     Stacks.SheafOfModules.FiniteTypeKernel.sectionsEquivOfTerminal _ isTerminalTop
       (SheafOfModules.unitHomEquiv _ x)) h2
@@ -144,19 +146,20 @@ theorem derivedPushforwardHomEquiv_comp {M M' : DerivedCategory X.Modules} (hM :
 end AlgebraicGeometry
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
 
 /-- For a complex `G` strictly in degrees `≥ 0`, the degree-zero cohomology of `G` in the
 derived category is the cycles of `G` in degree `0`: nothing maps into degree `0`. -/
 def homologyZeroIsoCycles (G : CochainComplex C ℤ) [G.IsStrictlyGE 0] :
-    (homologyFunctor C 0).obj (Q.obj G) ≅ G.cycles 0 :=
-  (homologyFunctorFactors C 0).app G ≪≫
+    (_root_.DerivedCategory.homologyFunctor C 0).obj (_root_.DerivedCategory.Q.obj G) ≅ G.cycles 0 :=
+  (_root_.DerivedCategory.homologyFunctorFactors C 0).app G ≪≫
     (G.isoHomologyπ (-1) 0 (by simp) ((G.isZero_of_isStrictlyGE 0 (-1)).eq_of_src _ _)).symm
 
 /-- For a complex `G` strictly in degrees `≥ 0`, the inclusion `H^0(G) = ker(d^0) ⟶ G^0`. -/
 def homologyZeroToX (G : CochainComplex C ℤ) [G.IsStrictlyGE 0] :
-    (homologyFunctor C 0).obj (Q.obj G) ⟶ G.X 0 :=
+    (_root_.DerivedCategory.homologyFunctor C 0).obj (_root_.DerivedCategory.Q.obj G) ⟶ G.X 0 :=
   (homologyZeroIsoCycles G).hom ≫ G.iCycles 0
 
 /-- `homologyZeroToX` read on the cycles. -/
@@ -181,7 +184,7 @@ instance mono_homologyZeroToX (G : CochainComplex C ℤ) [G.IsStrictlyGE 0] :
 @[reassoc]
 theorem homologyZeroIsoCycles_hom_naturality {G G' : CochainComplex C ℤ} [G.IsStrictlyGE 0]
     [G'.IsStrictlyGE 0] (φ : G ⟶ G') :
-    (homologyFunctor C 0).map (Q.map φ) ≫ (homologyZeroIsoCycles G').hom =
+    (_root_.DerivedCategory.homologyFunctor C 0).map (_root_.DerivedCategory.Q.map φ) ≫ (homologyZeroIsoCycles G').hom =
       (homologyZeroIsoCycles G).hom ≫ HomologicalComplex.cyclesMap φ 0 := by
   have key : HomologicalComplex.homologyMap φ 0 ≫ (G'.isoHomologyπ (-1) 0 (by simp)
       ((G'.isZero_of_isStrictlyGE 0 (-1)).eq_of_src _ _)).inv =
@@ -190,22 +193,23 @@ theorem homologyZeroIsoCycles_hom_naturality {G G' : CochainComplex C ℤ} [G.Is
     rw [← cancel_epi (G.homologyπ 0)]
     simp [HomologicalComplex.homologyπ_naturality_assoc]
   exact (Category.assoc _ _ _).symm.trans <|
-    (congrArg (· ≫ _) (homologyFunctorFactors_hom_naturality φ 0)).trans <|
+    (congrArg (· ≫ _) (_root_.DerivedCategory.homologyFunctorFactors_hom_naturality φ 0)).trans <|
       (Category.assoc _ _ _).trans <| (congrArg (_ ≫ ·) key).trans (Category.assoc _ _ _).symm
 
 /-- `homologyZeroToX` is natural in the complex. -/
 theorem homologyZeroToX_naturality {G G' : CochainComplex C ℤ} [G.IsStrictlyGE 0]
     [G'.IsStrictlyGE 0] (φ : G ⟶ G') :
-    (homologyFunctor C 0).map (Q.map φ) ≫ homologyZeroToX G' = homologyZeroToX G ≫ φ.f 0 := by
+    (_root_.DerivedCategory.homologyFunctor C 0).map (_root_.DerivedCategory.Q.map φ) ≫ homologyZeroToX G' = homologyZeroToX G ≫ φ.f 0 := by
   simp [homologyZeroToX, homologyZeroIsoCycles_hom_naturality_assoc]
 
 end DerivedCategory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The global sections of `H^0(G)` are the global sections of `G^0` killed by `d^0`**, for a
 complex `G` of modules on a scheme strictly in degrees `≥ 0`. -/
-theorem mem_range_homologyZeroToX_app_top_iff {X : Scheme.{u}} (G : CochainComplex X.Modules ℤ)
+theorem mem_range_homologyZeroToX_app_top_iff {X : AlgebraicGeometry.Scheme.{u}} (G : CochainComplex X.Modules ℤ)
     [G.IsStrictlyGE 0] (s : Γ(G.X 0, ⊤)) :
     s ∈ Set.range ((DerivedCategory.homologyZeroToX G).app ⊤) ↔ (G.d 0 1).app ⊤ s = 0 := by
   let O : X.Modules := SheafOfModules.unit X.ringCatSheaf
@@ -219,8 +223,8 @@ theorem mem_range_homologyZeroToX_app_top_iff {X : Scheme.{u}} (G : CochainCompl
     rfl
   constructor
   · rintro ⟨t, rfl⟩
-    rw [← ConcreteCategory.comp_apply, ← Scheme.Modules.Hom.comp_app,
-      DerivedCategory.homologyZeroToX_d, Scheme.Modules.Hom.zero_app]
+    rw [← ConcreteCategory.comp_apply, ← AlgebraicGeometry.Scheme.Modules.Hom.comp_app,
+      DerivedCategory.homologyZeroToX_d, AlgebraicGeometry.Scheme.Modules.Hom.zero_app]
     rfl
   · intro hs
     obtain ⟨φ, rfl⟩ := (e (G.X 0)).surjective s
@@ -233,3 +237,4 @@ theorem mem_range_homologyZeroToX_app_top_iff {X : Scheme.{u}} (G : CochainCompl
     simp [ψ]
 
 end AlgebraicGeometry
+end Stacks

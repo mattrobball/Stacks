@@ -46,6 +46,7 @@ The statement is universally quantified over all `R`, `S`, `R`-algebra structure
 
 @[expose] public section
 
+namespace Stacks
 variable (R S : Type*) [CommRing R] [CommRing S] [Algebra R S] (I : Ideal S) (n : ℕ)
 
 /-- The canonical `(S ⧸ I^(n+1))`-algebra structure on `S ⧸ I^n`, coming from the
@@ -394,3 +395,4 @@ isomorphism). -/
 theorem kaehlerReductionMap_bijective :
     Function.Bijective (kaehlerReductionMap R S I n) :=
   ⟨kaehlerReductionMap_injective R S I n, kaehlerReductionMap_surjective R S I n⟩
+end Stacks

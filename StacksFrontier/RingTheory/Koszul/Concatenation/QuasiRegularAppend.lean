@@ -16,6 +16,7 @@ public import StacksFrontier.RingTheory.Koszul.Regular
 public import StacksFrontier.RingTheory.Koszul.Relations
 public import StacksFrontier.RingTheory.Koszul.Augmentation
 
+namespace Stacks
 @[expose] public section
 
 /-! # Adjoining an H₁-regular sequence to a quasi-regular one
@@ -29,7 +30,7 @@ namespace Koszul
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-! ## Adjoining an H₁-regular sequence to a quasi-regular one (Tag 0667)
 
@@ -43,7 +44,7 @@ assembled in the first subsection below is shared with Tag 066A.
 
 section QuasiRegularAppend
 
-open RingTheory.Sequence
+open _root_.RingTheory.Sequence
 
 /-! ### The coefficient calculus of the quasi-regular canonical map
 
@@ -71,7 +72,7 @@ private theorem bijective_quasiRegularCanonicalMap_congr {c c' : ℕ} (h : c' = 
   rw [show f' = f from funext hf]
 
 private theorem isQuasiRegular_ofFn_iff (f : Fin c → R) :
-    IsQuasiRegular R (List.ofFn f) ↔
+    RingTheory.Sequence.IsQuasiRegular R (List.ofFn f) ↔
       Function.Bijective (quasiRegularCanonicalMap (M := R) f) :=
   bijective_quasiRegularCanonicalMap_congr (List.length_ofFn (f := f)) f
     (fun i : Fin (List.ofFn f).length => (List.ofFn f)[i]) fun i => List.get_ofFn f i
@@ -581,3 +582,4 @@ end QuasiRegularAppend
 end Koszul
 
 end
+end Stacks

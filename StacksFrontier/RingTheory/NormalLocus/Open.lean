@@ -555,7 +555,7 @@ Faithfulness to [StacksProject 0332]:
   predicate for a normal ring; the `IsDomain` conjunct of the spelling used for tags 030C (1) \
   and 031S is automatic here because `R` is a domain. `R_f` is the canonical model \
   `Localization.Away f`. See the module docstring."]
-public theorem PrimeSpectrum.isOpen_setOf_isIntegrallyClosed_atPrime
+public theorem _root_.Stacks.PrimeSpectrum.isOpen_setOf_isIntegrallyClosed_atPrime
     {R : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R] {f : R} (hf : f ≠ 0)
     (hf' : IsIntegrallyClosed (Localization.Away f)) :
     IsOpen {p : PrimeSpectrum R | IsIntegrallyClosed (Localization.AtPrime p.asIdeal)} :=

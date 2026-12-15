@@ -14,10 +14,11 @@ gives the extension of `F` by `K₁` over the first thickening, with action map 
 See `StacksFrontier.Deformation.ToposThickening.ExtensionPushout` for the overview.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v₂ u₂ t
@@ -57,7 +58,7 @@ attribute [local instance] sectionsModuleOverSqZero sectionsModuleOfSqZeroExt
 namespace PushoutExtensionData
 
 variable {D : MorphismOfFirstOrderThickenings i} (dat : D.PushoutExtensionData)
-  (E₂ : Abelian.YonedaExtension ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.F)
+  (E₂ : CategoryTheory.Abelian.YonedaExtension ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.F)
     ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.K₂) 0)
 
 /-- The twisting term `c₁(m ⊗ p̄)`, read in the pushout: the correction by which the action of
@@ -423,7 +424,7 @@ by descending the action of `T = O'₂ ⋉ I₁` twisted by `c₁` along the loc
 `restrictScalars_extQuotOne`. -/
 @[stacks 08MJ "the canonical map on extensions, by pushout along the map of kernel modules"]
 noncomputable def extensionOne :
-    Abelian.YonedaExtension
+    CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars (structureRingMap i)).obj dat.F)
       ((SheafOfModules.restrictScalars (structureRingMap i)).obj dat.K₁) 0 where
   Z := ComposableArrows.mk₀ (dat.middle E₂ hE₂)
@@ -515,3 +516,4 @@ end PushoutExtension
 end Deformation.ToposThickening
 
 end
+end Stacks

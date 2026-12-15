@@ -70,11 +70,13 @@ available.
 
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 /-- The global section of a presheaf of modules on a space obtained from a value over an open
 set containing the whole space, by restricting that value to every open set. -/
@@ -87,19 +89,21 @@ noncomputable def sectionsOfTop {Z : TopCat.{u}} {R : (Opens Z)ᵒᵖ ⥤ RingCa
 end PresheafOfModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LocallyRingedSpace
+open scoped _root_.AlgebraicGeometry.LocallyRingedSpace
 
 /-- The structure sheaf of a locally ringed space as a sheaf of `RingCat`-valued rings; this
 is the form over which sheaves of modules on the space are taken. -/
-noncomputable abbrev ringCatSheaf (Z : LocallyRingedSpace.{u}) :
+noncomputable abbrev ringCatSheaf (Z : AlgebraicGeometry.LocallyRingedSpace.{u}) :
     Sheaf (Opens.grothendieckTopology Z.toPresheafedSpace) RingCat.{u} :=
   Stacks.Sheaves.Differentials.ringSheaf (C := Opens Z.toPresheafedSpace)
     (J := Opens.grothendieckTopology Z.toPresheafedSpace) Z.sheaf
 
 /-- The sheaf of meromorphic functions of a locally ringed space as a sheaf of `RingCat`-valued
 rings. -/
-noncomputable abbrev totalQuotientRingCatSheaf (Z : LocallyRingedSpace.{u}) :
+noncomputable abbrev totalQuotientRingCatSheaf (Z : AlgebraicGeometry.LocallyRingedSpace.{u}) :
     Sheaf (Opens.grothendieckTopology Z.toPresheafedSpace) RingCat.{u} :=
   Stacks.Sheaves.Differentials.ringSheaf (C := Opens Z.toPresheafedSpace)
     (J := Opens.grothendieckTopology Z.toPresheafedSpace) (totalQuotientSheaf Z.sheaf)
@@ -107,14 +111,14 @@ noncomputable abbrev totalQuotientRingCatSheaf (Z : LocallyRingedSpace.{u}) :
 /-- The canonical map `𝒪_Z ⟶ 𝒦_Z` from regular to meromorphic functions, as a morphism of
 `RingCat`-valued sheaves of rings. -/
 @[ega "IV 20.1.4"]
-noncomputable abbrev toTotalQuotientRingCatSheaf (Z : LocallyRingedSpace.{u}) :
+noncomputable abbrev toTotalQuotientRingCatSheaf (Z : AlgebraicGeometry.LocallyRingedSpace.{u}) :
     ringCatSheaf Z ⟶ totalQuotientRingCatSheaf Z :=
   (sheafCompose (Opens.grothendieckTopology Z.toPresheafedSpace)
     (forget₂ CommRingCat.{u} RingCat.{u})).map (toTotalQuotientSheaf Z.sheaf)
 
 end LocallyRingedSpace
 
-variable {X Y : LocallyRingedSpace.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}} (f : X ⟶ Y)
 
 /-- Direct image of `RingCat`-valued sheaves of rings along the morphism of sites induced by a
 morphism of locally ringed spaces. -/
@@ -155,7 +159,7 @@ the adjunction at which the pullback of meromorphic sections is read. It is
 `Stacks.Sheaves.ChangeOfRings.changeOfRingsRestrictScalarsAdjunction` along `𝒪_Z ⟶ 𝒦_Z`, whose left
 adjoint ends in Mathlib's sheafification of presheaves of modules. -/
 noncomputable abbrev LocallyRingedSpace.meromorphicExtendRestrictAdjunction
-    (Z : LocallyRingedSpace.{u}) :
+    (Z : AlgebraicGeometry.LocallyRingedSpace.{u}) :
     Stacks.Sheaves.ChangeOfRings.changeOfRings
         (Opens.grothendieckTopology Z.toPresheafedSpace) (toTotalQuotientSheaf Z.sheaf) ⊣
       SheafOfModules.restrictScalars (LocallyRingedSpace.toTotalQuotientRingCatSheaf Z) :=
@@ -220,3 +224,4 @@ noncomputable def pullbackMeromorphicSection (s : MeromorphicSection Y.sheaf F) 
     ((SheafOfModules.sectionsMap (meromorphicSectionSheafPullback f hf F) s).val (op ⊤))
 
 end AlgebraicGeometry
+end Stacks

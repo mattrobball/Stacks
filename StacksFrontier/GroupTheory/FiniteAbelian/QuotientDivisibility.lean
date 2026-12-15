@@ -27,7 +27,9 @@ class group is the quotient by the classes of the finitely many missing points.
 
 @[expose] public section
 
+namespace Stacks
 namespace AddMonoidHom
+open scoped _root_.AddMonoidHom
 
 variable {A B : Type*} [AddCommGroup A] [AddCommGroup B]
 
@@ -156,3 +158,4 @@ theorem finite_nsmul_torsion_of_surjective_of_fg_ker (φ : A →+ B)
   exact Subtype.ext (sub_left_injective h2)
 
 end AddMonoidHom
+end Stacks

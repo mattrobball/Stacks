@@ -53,12 +53,14 @@ does not give the tensor product `ℚ[ε] ⊗ K` its ring structure without furt
 * [Stacks Project, Tag 04CY](https://stacks.math.columbia.edu/tag/04CY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
-open Polynomial (C derivative)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
+open _root_.Polynomial (C derivative)
 
 namespace AlgebraicGeometry.Space.DoubledSection.Rational
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The rings -/
 
@@ -146,41 +148,41 @@ theorem not_injective_fstC : ¬ Function.Injective fstC.hom := by
 
 /-- The closed immersion `Spec ℚ ⟶ Spec ℚ[ε]` is a first-order thickening. -/
 theorem isFirstOrderThickening_fstC :
-    Stacks.Thickenings.IsFirstOrderThickening (Spec.map fstC) :=
+    Stacks.Thickenings.IsFirstOrderThickening (AlgebraicGeometry.Spec.map fstC) :=
   Stacks.Smooth.isFirstOrderThickening_specMap _ (fun r => ⟨TrivSqZeroExt.inl r, rfl⟩)
     ker_fstC_sq
 
 /-- The morphism `Spec (ℚ[ε] ⊗_ℚ K) ⟶ Spec ℚ[ε]` is étale. -/
-theorem etale_piC : Etale (Spec.map piC) := by
-  rw [HasRingHomProperty.Spec_iff (P := @Etale)]
+theorem etale_piC : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map piC) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)]
   exact RingHom.etale_algebraMap.mpr inferInstance
 
 /-- The morphism `Spec (ℚ[ε] ⊗_ℚ K) ⟶ Spec ℚ[ε]` is surjective. -/
-theorem surjective_piC : Surjective (Spec.map piC) :=
-  ((flat_and_surjective_SpecMap_iff piC).mpr
+theorem surjective_piC : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map piC) :=
+  ((AlgebraicGeometry.flat_and_surjective_SpecMap_iff piC).mpr
     (RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance)).2
 
 /-- There is no morphism of schemes `Spec ℚ[ε] ⟶ Spec (ℚ[ε] ⊗_ℚ K)`. -/
-theorem not_hom_spec (f : Spec (CommRingCat.of D) ⟶ Spec (CommRingCat.of E)) : False := by
+theorem not_hom_spec (f : AlgebraicGeometry.Spec (CommRingCat.of D) ⟶ AlgebraicGeometry.Spec (CommRingCat.of E)) : False := by
   let χ : CommRingCat.of E ⟶ CommRingCat.of ℚ :=
-    (Scheme.ΓSpecIso _).inv ≫ f.appTop ≫ (Scheme.ΓSpecIso _).hom ≫ fstC
+    (AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫ f.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).hom ≫ fstC
   exact not_ringHom_K (χ.hom.comp Algebra.TensorProduct.includeRight.toRingHom)
 
 /-- The closed immersion `Spec ℚ ⟶ Spec ℚ[ε]` has no retraction. -/
-theorem not_retraction_spec (g : Spec (CommRingCat.of D) ⟶ Spec (CommRingCat.of ℚ))
-    (hg : g ≫ Spec.map fstC = 𝟙 _) : False := by
+theorem not_retraction_spec (g : AlgebraicGeometry.Spec (CommRingCat.of D) ⟶ AlgebraicGeometry.Spec (CommRingCat.of ℚ))
+    (hg : g ≫ AlgebraicGeometry.Spec.map fstC = 𝟙 _) : False := by
   apply not_injective_fstC
-  have hbij := fun R => ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso R).hom
-  have h := congrArg Scheme.Hom.appTop hg
-  rw [Scheme.Hom.comp_appTop, Scheme.Hom.id_appTop] at h
-  have hinj : Function.Injective (Spec.map fstC).appTop.hom := by
+  have hbij := fun R => ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso R).hom
+  have h := congrArg AlgebraicGeometry.Scheme.Hom.appTop hg
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.id_appTop] at h
+  have hinj : Function.Injective (AlgebraicGeometry.Spec.map fstC).appTop.hom := by
     intro a b hab
     have := congrArg g.appTop.hom hab
     rw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply, h] at this
     simpa using this
-  have hinj2 : Function.Injective ((Spec.map fstC).appTop ≫ (Scheme.ΓSpecIso _).hom).hom :=
+  have hinj2 : Function.Injective ((AlgebraicGeometry.Spec.map fstC).appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).hom).hom :=
     (hbij _).1.comp hinj
-  rw [Scheme.ΓSpecIso_naturality fstC] at hinj2
+  rw [AlgebraicGeometry.Scheme.ΓSpecIso_naturality fstC] at hinj2
   intro a b hab
   obtain ⟨a', rfl⟩ := (hbij _).2 a
   obtain ⟨b', rfl⟩ := (hbij _).2 b
@@ -189,8 +191,8 @@ theorem not_retraction_spec (g : Spec (CommRingCat.of D) ⟶ Spec (CommRingCat.o
 /-! ### The site -/
 
 /-- The three spectra of the example. -/
-abbrev spectra : Set Scheme.{0} :=
-  {Spec (CommRingCat.of ℚ), Spec (CommRingCat.of D), Spec (CommRingCat.of E)}
+abbrev spectra : Set AlgebraicGeometry.Scheme.{0} :=
+  {AlgebraicGeometry.Spec (CommRingCat.of ℚ), AlgebraicGeometry.Spec (CommRingCat.of D), AlgebraicGeometry.Spec (CommRingCat.of E)}
 
 /-- There is a big fppf site containing each of the three spectra in `spectra`. -/
 theorem exists_site : ∃ B : BigFppfSite.{0}, ∀ Y ∈ spectra, B.Contains Y :=
@@ -200,39 +202,39 @@ theorem exists_site : ∃ B : BigFppfSite.{0}, ∀ Y ∈ spectra, B.Contains Y :
 abbrev site : BigFppfSite.{0} := exists_site.choose
 
 /-- The site `site` contains `Spec ℚ`. -/
-theorem site_contains_Q : site.Contains (Spec (CommRingCat.of ℚ)) :=
+theorem site_contains_Q : site.Contains (AlgebraicGeometry.Spec (CommRingCat.of ℚ)) :=
   exists_site.choose_spec _ (by simp)
 
 /-- The site `site` contains `Spec ℚ[ε]`. -/
-theorem site_contains_D : site.Contains (Spec (CommRingCat.of D)) :=
+theorem site_contains_D : site.Contains (AlgebraicGeometry.Spec (CommRingCat.of D)) :=
   exists_site.choose_spec _ (by simp)
 
 /-- The site `site` contains `Spec (ℚ[ε] ⊗_ℚ K)`. -/
-theorem site_contains_E : site.Contains (Spec (CommRingCat.of E)) :=
+theorem site_contains_E : site.Contains (AlgebraicGeometry.Spec (CommRingCat.of E)) :=
   exists_site.choose_spec _ (by simp)
 
 /-- The base scheme `S = Spec ℚ`. -/
-abbrev S : Scheme.{0} := Spec (CommRingCat.of ℚ)
+abbrev S : AlgebraicGeometry.Scheme.{0} := AlgebraicGeometry.Spec (CommRingCat.of ℚ)
 
 /-- The thickening `T' = Spec ℚ[ε]`, over `S`. -/
 abbrev T' : BigFppfOver site S site_contains_Q :=
-  BigFppfOver.mk site S site_contains_Q site_contains_D (Spec.map baseC)
+  BigFppfOver.mk site S site_contains_Q site_contains_D (AlgebraicGeometry.Spec.map baseC)
 
 /-- The closed subscheme `T = Spec ℚ` of `T'`, over `S`. -/
 abbrev T : BigFppfOver site S site_contains_Q :=
-  BigFppfOver.mk site S site_contains_Q site_contains_Q (Spec.map fstC ≫ Spec.map baseC)
+  BigFppfOver.mk site S site_contains_Q site_contains_Q (AlgebraicGeometry.Spec.map fstC ≫ AlgebraicGeometry.Spec.map baseC)
 
 /-- The étale cover `X = Spec (ℚ[ε] ⊗_ℚ K)` of `T'`, over `S`. -/
 abbrev X : BigFppfOver site S site_contains_Q :=
-  BigFppfOver.mk site S site_contains_Q site_contains_E (Spec.map piC ≫ Spec.map baseC)
+  BigFppfOver.mk site S site_contains_Q site_contains_E (AlgebraicGeometry.Spec.map piC ≫ AlgebraicGeometry.Spec.map baseC)
 
 /-- The square-zero closed immersion `i : T ⟶ T'`. -/
 abbrev i : T ⟶ T' :=
-  BigFppfOver.homMk site S site_contains_Q site_contains_D (Spec.map baseC) (Spec.map fstC) rfl
+  BigFppfOver.homMk site S site_contains_Q site_contains_D (AlgebraicGeometry.Spec.map baseC) (AlgebraicGeometry.Spec.map fstC) rfl
 
 /-- The étale surjection `π : X ⟶ T'`. -/
 abbrev π : X ⟶ T' :=
-  BigFppfOver.homMk site S site_contains_Q site_contains_D (Spec.map baseC) (Spec.map piC) rfl
+  BigFppfOver.homMk site S site_contains_Q site_contains_D (AlgebraicGeometry.Spec.map baseC) (AlgebraicGeometry.Spec.map piC) rfl
 
 /-! ### The counterexample -/
 
@@ -245,8 +247,8 @@ theorem exists_not_formallyUnramified_of_comp :
         ¬ FormallyUnramified s.b ∧ ¬ FormallyEtale s.b := by
   obtain ⟨s, -, -, het, hnu, hne⟩ := DoubledSection.exists_not_formallyUnramified_of_comp i π
     (preservesLimitsOfShape_walkingCospan_toScheme site S site_contains_Q)
-    (inferInstanceAs (IsAffine (Spec (CommRingCat.of ℚ))))
-    (inferInstanceAs (IsAffine (Spec (CommRingCat.of D))))
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of ℚ))))
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of D))))
     isFirstOrderThickening_fstC etale_piC surjective_piC
     (fun ξ _ => not_hom_spec ((BigFppfOver.toScheme site S site_contains_Q).map ξ))
     (fun g hg => not_retraction_spec ((BigFppfOver.toScheme site S site_contains_Q).map g)
@@ -276,3 +278,4 @@ theorem not_forall_descend :
 end AlgebraicGeometry.Space.DoubledSection.Rational
 
 end
+end Stacks

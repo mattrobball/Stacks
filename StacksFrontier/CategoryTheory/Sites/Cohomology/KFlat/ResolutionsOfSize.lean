@@ -239,7 +239,7 @@ theorem exists_resolution_colimit_ofSize (G : CochainComplex (ModOfSize.{v, u, w
     omega
   have h1 : Epi ((q (i.toNat + 1)).f i) := hepi (i.toNat + 1) i
   have h2 : Epi ((G.ιTruncLE ((i.toNat + 1 : ℕ) : ℤ)).f i) :=
-    G.epi_ιTruncLE_f_of_lt _ i hlt
+    (Stacks.CochainComplex.epi_ιTruncLE_f_of_lt G _ i hlt)
   have hfac : (c.ι.app (i.toNat + 1)).f i ≫ α.f i
       = (q (i.toNat + 1)).f i ≫ (G.ιTruncLE ((i.toNat + 1 : ℕ) : ℤ)).f i :=
     congrArg (fun φ ↦ φ.f i) (hα (i.toNat + 1))

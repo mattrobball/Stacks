@@ -100,7 +100,7 @@ theorem BivariantClass.CapBijective.capInjective {C : ChowSituation.{u}} {G : Gy
 `compositeMiddleBaseChange g t h`. -/
 private theorem eq_compositeMiddleBaseChange {Y Z T T' : Scheme.{u}} (g : Y ⟶ Z) (t : T ⟶ Z)
     (h : T' ⟶ T)
-    (h' : pullback g (h ≫ t) ⟶ pullback g t)
+    (h' : Limits.pullback g (h ≫ t) ⟶ Limits.pullback g t)
     (sq : IsPullback (pullback.snd g (h ≫ t)) h' h (pullback.snd g t))
     (hfst : h' ≫ pullback.fst g t = pullback.fst g (h ≫ t)) :
     h' = compositeMiddleBaseChange g t h := by
@@ -175,7 +175,7 @@ theorem eq_bivariantDivisionCap {T : Scheme.{u}} (t : T ⟶ Z) [LocallyOfFiniteT
 schemes, the base change of the morphism being the one the proper-pushforward condition
 quantifies over [Stacks, Tag 0B76] (1). -/
 theorem bivariantDivisionCap_proper_naturality {T T' : Scheme.{u}} (t : T ⟶ Z)
-    [LocallyOfFiniteType t] (h : T' ⟶ T) [IsProper h] (h' : pullback g (h ≫ t) ⟶ pullback g t)
+    [LocallyOfFiniteType t] (h : T' ⟶ T) [IsProper h] (h' : Limits.pullback g (h ≫ t) ⟶ Limits.pullback g t)
     (sq : IsPullback (pullback.snd g (h ≫ t)) h' h (pullback.snd g t))
     (hfst : h' ≫ pullback.fst g t = pullback.fst g (h ≫ t)) (k : ℤ) :
     letI : IsProper h' := MorphismProperty.of_isPullback sq (P := @IsProper) inferInstance
@@ -212,7 +212,7 @@ theorem bivariantDivisionCap_proper_naturality {T T' : Scheme.{u}} (t : T ⟶ Z)
 along a morphism of test schemes [Stacks, Tag 0B76] (2). -/
 theorem bivariantDivisionCap_flat_naturality {T T' : Scheme.{u}} (t : T ⟶ Z)
     [LocallyOfFiniteType t] (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (r : ℕ)
-    (hr : AlgebraicGeometry.RelativeDimension h r) (h' : pullback g (h ≫ t) ⟶ pullback g t)
+    (hr : AlgebraicGeometry.RelativeDimension h r) (h' : Limits.pullback g (h ≫ t) ⟶ Limits.pullback g t)
     (sq : IsPullback (pullback.snd g (h ≫ t)) h' h (pullback.snd g t))
     (hfst : h' ≫ pullback.fst g t = pullback.fst g (h ≫ t)) (k : ℤ) :
     letI : LocallyOfFiniteType h' :=
@@ -280,11 +280,11 @@ private theorem eq_bivariantDivisionCap_gysin
       (comp_comp_structureMorphism_eq hf hg) e)
     {T : Scheme.{u}} (t : T ⟶ Z) [LocallyOfFiniteType t] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback g t).sheaf.obj
-      (pullback g t).ringCatSheaf.property ((Scheme.Modules.pullback (pullback.snd g t)).obj L)]
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback g t).sheaf.obj
+      (Limits.pullback g t).ringCatSheaf.property ((Scheme.Modules.pullback (pullback.snd g t)).obj L)]
     (s : Γ(L, ⊤)) (k : ℤ)
     (hbase : (bivariantDivisorBaseChangeIso g t L s).hom ≫
-        ((Stacks.Divisors.zeroScheme (pullback g t)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
             ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
             (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
           pullback.fst g t ≫ sY) =
@@ -294,7 +294,7 @@ private theorem eq_bivariantDivisionCap_gysin
       (k - q))
     (hξ' : chowGroupEquivOfIso C
         (pullback.fst g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≫ sY)
-        ((Stacks.Divisors.zeroScheme (pullback g t)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
             ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
             (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
           pullback.fst g t ≫ sY)
@@ -330,7 +330,7 @@ private theorem eq_bivariantDivisionCap_gysin
     (properPushforwardDescends C _ _ _ _ _) α
   have hinj : Function.Injective (properChowPushforward C
       (pullback.fst (f ≫ g) ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≫ sX)
-      ((Stacks.Divisors.zeroScheme (pullback (f ≫ g) t)
+      ((Stacks.Divisors.zeroScheme (Limits.pullback (f ≫ g) t)
           ((Scheme.Modules.pullback (pullback.snd (f ≫ g) t)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (f ≫ g) t) L s)).subschemeι ≫
         pullback.fst (f ≫ g) t ≫ sX)
@@ -342,7 +342,7 @@ private theorem eq_bivariantDivisionCap_gysin
     ha ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) (k - q)).1 (hinj ?_)
   have hcomm := chowGroupDegreeEquiv_properChowPushforward_comp C
     (pullback.fst (f ≫ g) ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≫ sX)
-    ((Stacks.Divisors.zeroScheme (pullback (f ≫ g) t)
+    ((Stacks.Divisors.zeroScheme (Limits.pullback (f ≫ g) t)
         ((Scheme.Modules.pullback (pullback.snd (f ≫ g) t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (f ≫ g) t) L s)).subschemeι ≫
       pullback.fst (f ≫ g) t ≫ sX)
@@ -378,14 +378,14 @@ theorem bivariantDivisionCap_gysin_naturality
       (comp_comp_structureMorphism_eq hf hg) e)
     {T : Scheme.{u}} (t : T ⟶ Z) [LocallyOfFiniteType t] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback g t).sheaf.obj
-      (pullback g t).ringCatSheaf.property ((Scheme.Modules.pullback (pullback.snd g t)).obj L)]
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback g t).sheaf.obj
+      (Limits.pullback g t).ringCatSheaf.property ((Scheme.Modules.pullback (pullback.snd g t)).obj L)]
     (s : Γ(L, ⊤)) (k : ℤ) :
     let D := Stacks.Divisors.zeroScheme T L s
     let L' := (Scheme.Modules.pullback (pullback.snd g t)).obj L
     let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s
-    let E' := Stacks.Divisors.zeroScheme (pullback g t) L' s'
-    ∀ (ε : pullback g (D.subschemeι ≫ t) ≅ E'.subscheme)
+    let E' := Stacks.Divisors.zeroScheme (Limits.pullback g t) L' s'
+    ∀ (ε : Limits.pullback g (D.subschemeι ≫ t) ≅ E'.subscheme)
       (_hε : ε.hom ≫ E'.subschemeι = bivariantBaseChangeMap g t D.subschemeι)
       (hbase : ε.hom ≫ (E'.subschemeι ≫ pullback.fst g t ≫ sY) =
         pullback.fst g (D.subschemeι ≫ t) ≫ sY)
@@ -406,7 +406,7 @@ theorem bivariantDivisionCap_gysin_naturality
   intro ε hε hbase hfac α
   obtain rfl : ε = bivariantDivisorBaseChangeIso g t L s := by
     refine Iso.ext ?_
-    rw [← cancel_mono (Stacks.Divisors.zeroScheme (pullback g t)
+    rw [← cancel_mono (Stacks.Divisors.zeroScheme (Limits.pullback g t)
       ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι, hε,
       bivariantDivisorBaseChangeIso_hom_subschemeι]
@@ -414,7 +414,7 @@ theorem bivariantDivisionCap_gysin_naturality
   -- the quotient's cap at `t`
   obtain ⟨ξ', hξ'⟩ := (chowGroupEquivOfIso C (pullback.fst g
       ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≫ sY)
-    ((Stacks.Divisors.zeroScheme (pullback g t)
+    ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
         ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
       pullback.fst g t ≫ sY)

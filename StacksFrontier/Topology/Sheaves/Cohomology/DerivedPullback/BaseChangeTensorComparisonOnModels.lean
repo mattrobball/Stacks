@@ -27,7 +27,7 @@ universe u
 
 namespace CategoryTheory
 
-private theorem chase_btc {C : Type*} [Category C] {A₀ A₁ A₂ B₁ B₂ B₃ D₁ D₂ T₁ E₀ : C}
+private theorem _root_.Stacks.CategoryTheory.chase_btc {C : Type*} [Category C] {A₀ A₁ A₂ B₁ B₂ B₃ D₁ D₂ T₁ E₀ : C}
     (btc : A₀ ⟶ B₂) (u79 : A₀ ⟶ A₂) (lC : A₀ ⟶ A₁) (rC : A₂ ⟶ A₁) (iR : A₁ ⟶ A₂)
     (φ₁ : A₂ ⟶ B₁) (φ₂ : B₁ ⟶ B₂) (dP : B₂ ⟶ B₃)
     (tt : B₃ ⟶ E₀) (dP' : A₂ ⟶ D₁) (φ₁' : D₁ ⟶ D₂) (dP'' : B₁ ⟶ D₂) (φ₂' : D₂ ⟶ B₃)
@@ -116,7 +116,7 @@ theorem baseChangeTensorComparison_comp_toTensor
   have hp : DerivedCategory.Q.map ((pullbackTensorComplexNatIso f).inv.app (P, N)) ≫
       DerivedCategory.Q.map ((pullbackTensorComplexNatIso f).hom.app (P, N)) = 𝟙 _ := by
     rw [← DerivedCategory.Q.map_comp, Iso.inv_hom_id_app, DerivedCategory.Q.map_id]
-  exact chase_btc _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ rfl hu (Functor.map_comp _ _ _)
+  exact CategoryTheory.chase_btc _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ rfl hu (Functor.map_comp _ _ _)
     (IsIso.inv_hom_id _) hr n1 n2 tn' hp (DerivedCategory.Q.map_comp _ _)
 
 /-- For a K-flat complex `P` on `Y`, the canonical map `P ⊗^L N ⟶ Tot(P ⊗ N)` is an isomorphism. -/

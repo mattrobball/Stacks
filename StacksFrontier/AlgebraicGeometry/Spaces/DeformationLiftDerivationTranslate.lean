@@ -90,20 +90,22 @@ conormal module, `AlgebraicGeometry.Space.conormalModuleEtaleRestrictionIso`.
 * [Stacks Project, Tag 0619](https://stacks.math.columbia.edu/tag/0619)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Additivity
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y T : AlgebraicSpaces B S hS} (a : X ⟶ Y) (b : Y ⟶ T) (C : Modules B S hS X.obj X.property)
 
 /-- **The derivation attached by Equation (0619) is additive in the linear map.**  For
@@ -135,7 +137,7 @@ theorem derivationDirectImageEquiv_zero_d (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
 
 end Additivity
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W Bas : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
   (hZ : IsFirstOrderThickening B S hS X Z.val) (W₀ : ClosedSubspaces B S hS W.obj)
   (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -420,3 +422,4 @@ noncomputable def derivationAddAction :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -6,11 +6,12 @@ public import Mathlib.Algebra.Algebra.Tower
 
 @[expose] public section
 
+namespace Stacks
 /-- The underlying function of `AlgEquiv.restrictScalarsHom` is `AlgEquiv.restrictScalars`. -/
 @[simp] theorem AlgEquiv.coe_restrictScalarsHom (R S A : Type*)
     [CommSemiring R] [CommSemiring S] [Semiring A]
     [Algebra R A] [Algebra R S] [Algebra S A] [IsScalarTower R S A] :
-    ⇑(AlgEquiv.restrictScalarsHom R (S := S) (A := A)) = restrictScalars R := rfl
+    ⇑(AlgEquiv.restrictScalarsHom R (S := S) (A := A)) = AlgEquiv.restrictScalars R := rfl
 
 /-- An `S`-linear map is `R`-semilinear along `algebraMap R S`: it turns an `R`-scalar on the
 source into the corresponding `S`-scalar on the target.
@@ -22,3 +23,4 @@ theorem IsScalarTower.map_smul {R S M N : Type*} [CommSemiring R] [CommSemiring 
     [AddCommMonoid N] [Module S N] (f : M →ₗ[S] N) (r : R) (m : M) :
     f (r • m) = algebraMap R S r • f m := by
   rw [← IsScalarTower.algebraMap_smul S r m, _root_.map_smul]
+end Stacks

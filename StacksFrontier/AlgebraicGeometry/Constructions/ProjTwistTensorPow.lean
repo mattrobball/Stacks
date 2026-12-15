@@ -63,7 +63,7 @@ are tensor inverses of `𝒪(1)^{⊗ (-d)} ≅ 𝒪(-d)`, and a tensor inverse i
 
 open CategoryTheory
 open AlgebraicGeometry AlgebraicGeometry.ProjectiveSpectrum.Proj
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleProjectiveImmersion Stacks.RelativeVeryAmple
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus
 
@@ -127,7 +127,7 @@ variable (n : ℕ) (S : Scheme.{u})
 `d = 1` this is `Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n S` on the nose. -/
 abbrev twistOver (d : ℤ) : (projectiveSpaceOver n S).Modules :=
   (Scheme.Modules.pullback (projectiveSpaceOver.toIntegralAtUniverse n S)).obj
-    (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) d)
+    (ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) d)
 
 /-- The hyperplane sheaf on `ℙⁿ_S` is the degree-one twist. -/
 theorem twistOver_one : twistOver n S 1 = projectiveSpaceTwistingSheaf n S := rfl
@@ -158,7 +158,7 @@ spelling `AlgebraicGeometry.projectiveSpaceAtUniverse`, which is a `def` that in
 does not unfold. -/
 instance isInvertibleModule_twistingSheaf_integralModel (d : ℤ) :
     IsInvertibleModule (projectiveSpaceAtUniverse.{u} n)
-      (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) d) :=
+      (ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) d) :=
   Stacks.ProjectiveSpace.isInvertibleModule_twistingSheaf_homogeneousSubmodule
     (ULift.{u} ℤ) n d
 
@@ -178,8 +178,8 @@ def twistOverMulIso (a b : ℤ) :
     tensorModules (projectiveSpaceOver n S) (twistOver n S a) (twistOver n S b) ≅
       twistOver n S (a + b) :=
   (pullbackTensorModulesIso (projectiveSpaceOver.toIntegralAtUniverse n S)
-      (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) a)
-      (twistingSheaf
+      (ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) a)
+      (ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) b)).symm ≪≫
     (modulePullback
         (projectiveSpaceOver.toIntegralAtUniverse n S).toLRSHom.toShHom).mapIso
@@ -258,7 +258,7 @@ twist of Stacks Tag 01MN, pulled back from the integral model. -/
 def tensorPowModuleProjectiveTwistIso : (d : ℤ) →
     tensorPowModule (projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S) d ≅
       (Scheme.Modules.pullback (projectiveSpaceOver.toIntegralAtUniverse n S)).obj
-        (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) d)
+        (ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) d)
   | .ofNat 0 =>
       tensorPowModuleZeroIso (projectiveSpaceOver n S) (twistOver n S 1) ≪≫
         (twistZeroIsoUnit n S).symm

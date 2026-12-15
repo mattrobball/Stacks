@@ -37,15 +37,17 @@ the cohomology sheaves of `ω^•_{X/S}` pull back to those of `Lp^*ω^•_{X/S}
 * [Stacks Project, Tag 0E6F](https://stacks.math.columbia.edu/tag/0E6F)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -117,3 +119,5 @@ theorem C1764Prereq.nonempty_relDualizing_iso_single {X : CurveFamily B hZ}
       (DerivedCategory.homologyFunctor _ (-1)).mapIso e.symm)⟩
 
 end AlgebraicGeometry
+end
+end Stacks

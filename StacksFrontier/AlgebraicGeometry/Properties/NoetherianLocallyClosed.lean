@@ -38,6 +38,7 @@ instance search could not use them.
 * [Stacks Project, Tag 02IK](https://stacks.math.columbia.edu/tag/02IK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalSpace
@@ -45,32 +46,34 @@ open TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {Z X : Scheme.{u}} (f : Z ⟶ X)
+variable {Z X : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ X)
 
 /-- A locally closed subscheme of a locally Noetherian scheme is locally Noetherian: the source
 of an immersion into a locally Noetherian scheme is locally Noetherian. -/
 @[stacks 02IK "the locally Noetherian case, for the source of an arbitrary immersion",
   ega "I 6.1.4"]
-theorem isLocallyNoetherian_of_isImmersion [IsImmersion f] [IsLocallyNoetherian X] :
-    IsLocallyNoetherian Z :=
-  LocallyOfFiniteType.isLocallyNoetherian f
+theorem isLocallyNoetherian_of_isImmersion [AlgebraicGeometry.IsImmersion f] [AlgebraicGeometry.IsLocallyNoetherian X] :
+    AlgebraicGeometry.IsLocallyNoetherian Z :=
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
 
 /-- The underlying space of the source of an immersion into a Noetherian scheme is a Noetherian
 topological space. -/
 @[ega "I 6.1.2" "more general"]
-theorem noetherianSpace_of_isImmersion [IsImmersion f] [IsNoetherian X] :
+theorem noetherianSpace_of_isImmersion [AlgebraicGeometry.IsImmersion f] [AlgebraicGeometry.IsNoetherian X] :
     NoetherianSpace Z :=
   f.isEmbedding.isInducing.noetherianSpace
 
 /-- A locally closed subscheme of a Noetherian scheme is Noetherian: the source of an immersion
 into a Noetherian scheme is Noetherian. -/
 @[stacks 02IK "the Noetherian case, for the source of an arbitrary immersion", ega "I 6.1.4"]
-theorem isNoetherian_of_isImmersion [IsImmersion f] [IsNoetherian X] : IsNoetherian Z :=
-  have : IsLocallyNoetherian Z := isLocallyNoetherian_of_isImmersion f
+theorem isNoetherian_of_isImmersion [AlgebraicGeometry.IsImmersion f] [AlgebraicGeometry.IsNoetherian X] : AlgebraicGeometry.IsNoetherian Z :=
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := isLocallyNoetherian_of_isImmersion f
   have : NoetherianSpace Z := noetherianSpace_of_isImmersion f
   ⟨⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

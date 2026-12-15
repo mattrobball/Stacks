@@ -26,9 +26,10 @@ only slowly.
 * [Stacks Project, Tag 0CYF](https://stacks.math.columbia.edu/tag/0CYF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
@@ -38,8 +39,9 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 universe e e' u vS uS wS vS' uS' wS' vT uT wT vT' uT' wT'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The topology of the small étale ringed topos of `W` admits sheaf composition with the
 forgetful functor of `RingCat`. -/
@@ -172,3 +174,4 @@ theorem extDescentAddEquiv_symm_existenceObstructionClass_smallEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

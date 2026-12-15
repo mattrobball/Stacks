@@ -22,9 +22,10 @@ changes of index and shifts, and the values of `RF` moved along morphisms of `W`
 proof of [Stacks, Tag 05SC].
 -/
 
+namespace Stacks
 section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 open scoped CategoryTheory.Pretriangulated.Opposite
 
@@ -36,7 +37,7 @@ namespace DerivedFunctorValues
 
 section Transport
 
-open EssentiallyConstantInd
+open _root_.Stacks.CategoryTheory.EssentiallyConstantInd
 
 variable {A : Type*} [Category A] {B : Type*} [Category B] {I : Type*} [Category I]
   {J : Type*} [Category J]
@@ -311,14 +312,14 @@ section IndexTransport
 variable {C : Type u₁} [Category.{v₁} C] {H : Type u₂} [Category.{v₂} H]
   (F : C ⥤ H) (W : MorphismProperty C)
 
-open EssentiallyConstantInd
+open _root_.Stacks.CategoryTheory.EssentiallyConstantInd
 
 /-- Being a value of `RF` at `X` (Tag 05S9) is essential constancy of the ind-object at `X` in
 the sense of `CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith`; the two differ
 only in the order in which the two transition morphisms of the cofinality clause are
 quantified. -/
 private lemma exists_isEssentiallyConstantWith_of_isRightDerivedValueAt {X : C}
-    {c : Cocone (indDiagram F W X)} (hc : F.IsRightDerivedValueAt W X c) :
+    {c : Cocone (indDiagram F W X)} (hc : (CategoryTheory.Functor.IsRightDerivedValueAt F W X c)) :
     ∃ (s₀ : W.Under ⊤ X) (r : c.pt ⟶ (indDiagram F W X).obj s₀),
       IsEssentiallyConstantWith (indDiagram F W X) c s₀ r := by
   obtain ⟨s₀, r, hr, hcof⟩ := hc
@@ -330,7 +331,7 @@ private lemma exists_isEssentiallyConstantWith_of_isRightDerivedValueAt {X : C}
 lemma isRightDerivedValueAt_of_isEssentiallyConstantWith {X : C}
     {c : Cocone (indDiagram F W X)} {s₀ : W.Under ⊤ X} {r : c.pt ⟶ (indDiagram F W X).obj s₀}
     (h : IsEssentiallyConstantWith (indDiagram F W X) c s₀ r) :
-    F.IsRightDerivedValueAt W X c := by
+    (CategoryTheory.Functor.IsRightDerivedValueAt F W X c) := by
   refine ⟨s₀, r, h.retraction, fun s => ?_⟩
   obtain ⟨k, σ, τ, hk⟩ := h.cofinal s
   exact ⟨k, τ, σ, hk⟩
@@ -366,7 +367,7 @@ private lemma underPrecomp_essSurj {X Y : C} (e : X ≅ Y) : (underPrecomp W e).
 
 /-- **Tag 05S9 is invariant under isomorphism of the object.** -/
 private lemma exists_isRightDerivedValueAt_of_iso {X Y : C} (e : X ≅ Y)
-    (h : ∃ c, F.IsRightDerivedValueAt W X c) : ∃ c, F.IsRightDerivedValueAt W Y c := by
+    (h : ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W X c)) : ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W Y c) := by
   have := underPrecomp_full W e
   have := underPrecomp_essSurj W e
   obtain ⟨c, hc⟩ := h
@@ -431,7 +432,7 @@ The functor `s ↦ s⟦n⟧` of index categories is full and essentially surject
 `s ↦ F(X'⟦n⟧)` on `X/W`; the commutation of `F` with the shift identifies that with
 `(s ↦ F(X')) ⋙ (-)⟦n⟧`, and applying `(-)⟦-n⟧` returns the ind-object at `X`. -/
 private lemma exists_isRightDerivedValueAt_of_shift (X : C) (n : ℤ)
-    (h : ∃ c, F.IsRightDerivedValueAt W (X⟦n⟧) c) : ∃ c, F.IsRightDerivedValueAt W X c := by
+    (h : ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W (X⟦n⟧) c)) : ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W X c) := by
   have := underShift_full W X n
   have := underShift_essSurj W X n
   obtain ⟨c, hc⟩ := h
@@ -450,7 +451,7 @@ private lemma exists_isRightDerivedValueAt_of_shift (X : C) (n : ℤ)
 
 /-- **Tag 05SU(1)**. `RF` is defined at `X` if and only if it is defined at `X⟦n⟧`. -/
 theorem exists_isRightDerivedValueAt_shift_iff (X : C) (n : ℤ) :
-    (∃ c, F.IsRightDerivedValueAt W X c) ↔ ∃ c, F.IsRightDerivedValueAt W (X⟦n⟧) c := by
+    (∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W X c)) ↔ ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W (X⟦n⟧) c) := by
   refine ⟨fun h => exists_isRightDerivedValueAt_of_shift F W (X⟦n⟧) (-n)
     (exists_isRightDerivedValueAt_of_iso F W
       ((shiftFunctorCompIsoId C n (-n) (add_neg_cancel n)).symm.app X) h),
@@ -470,8 +471,8 @@ diagram with `(s ↦ F(X')) ⋙ (-)⟦n⟧`, on which the shift of the cocone `c
 Two essentially constant cocones on one diagram are colimit cocones, hence uniquely isomorphic
 compatibly with the coprojections. -/
 lemma exists_iso_shift_of_isRightDerivedValueAt (X : C) (n : ℤ)
-    {c : Cocone (indDiagram F W X)} (hc : F.IsRightDerivedValueAt W X c)
-    {c₁ : Cocone (indDiagram F W (X⟦n⟧))} (hc₁ : F.IsRightDerivedValueAt W (X⟦n⟧) c₁) :
+    {c : Cocone (indDiagram F W X)} (hc : (CategoryTheory.Functor.IsRightDerivedValueAt F W X c))
+    {c₁ : Cocone (indDiagram F W (X⟦n⟧))} (hc₁ : (CategoryTheory.Functor.IsRightDerivedValueAt F W (X⟦n⟧) c₁)) :
     ∃ e : c.pt⟦n⟧ ≅ c₁.pt, ∀ s : W.Under ⊤ X,
       ((F.commShiftIso n).hom.app s.right ≫ (c.ι.app s)⟦n⟧') ≫ e.hom =
         c₁.ι.app ((underShift W X n).obj s) := by
@@ -491,7 +492,7 @@ section MoveValues
 variable {C : Type u₁} [Category.{v₁} C] {H : Type u₂} [Category.{v₂} H]
   (F : C ⥤ H) (W : MorphismProperty C) [W.HasLeftCalculusOfFractions]
 
-open EssentiallyConstantInd
+open _root_.Stacks.CategoryTheory.EssentiallyConstantInd
 
 /-- **Moving a value forward along a morphism of `W`** (Tag 05SB). Let `RF` be defined at `X` with
 value `c`, let `s` be an index of `X/W` and let `α : c.pt ⟶ F(X')` split the coprojection of `c` at
@@ -505,15 +506,15 @@ characterisation of `φ` at the square `s ≫ 𝟙 = s ≫ 𝟙`, so `α` splits
 essential-constancy witness may be moved to any index carrying such a splitting
 (`isEssentiallyConstantWith_changeIndex`, the index category being filtered by Tag 05Q0). -/
 lemma exists_isEssentiallyConstantWith_at_index {X : C}
-    {c : Cocone (indDiagram F W X)} (hc : F.IsRightDerivedValueAt W X c) (s : W.Under ⊤ X)
+    {c : Cocone (indDiagram F W X)} (hc : (CategoryTheory.Functor.IsRightDerivedValueAt F W X c)) (s : W.Under ⊤ X)
     (α : c.pt ⟶ F.obj s.right) (hα : α ≫ c.ι.app s = 𝟙 c.pt) :
     ∃ ι : indDiagram F W s.right ⟶ (Functor.const (W.Under ⊤ s.right)).obj c.pt,
       IsEssentiallyConstantWith (indDiagram F W s.right) (Cocone.mk c.pt ι)
         (idIndex W s.right) α := by
   have : IsFiltered (W.Under ⊤ s.right) :=
-    W.isFiltered_under_of_hasLeftCalculusOfFractions s.right
-  obtain ⟨hiff, hcomp⟩ := F.exists_isRightDerivedValueAt_iff_and_isIso_of_mem W
-    (X := X) (Y := s.right) (s := (s.hom : X ⟶ s.right)) s.prop
+    (CategoryTheory.MorphismProperty.isFiltered_under_of_hasLeftCalculusOfFractions W s.right)
+  obtain ⟨hiff, hcomp⟩ := (CategoryTheory.Functor.exists_isRightDerivedValueAt_iff_and_isIso_of_mem F W
+    (X := X) (Y := s.right) (s := (s.hom : X ⟶ s.right)) s.prop)
   obtain ⟨d, hd⟩ := hiff.mp ⟨c, hc⟩
   obtain ⟨φ, hφ, hφiso⟩ := hcomp hc hd
   obtain ⟨t₀, r, h₀⟩ := exists_isEssentiallyConstantWith_of_isRightDerivedValueAt F W hd
@@ -529,12 +530,12 @@ lemma exists_isEssentiallyConstantWith_at_index {X : C}
 value `d` and `s : X ⟶ X'` lies in `W`, then `d.pt` is a value of `RF` at `X`, for the cocone whose
 coprojection at an index `a` of `X/W` is `F(f) ≫ d_b` for every square `a ≫ f = s ≫ b`. -/
 lemma exists_isRightDerivedValueAt_of_mem {X X' : C} {s : X ⟶ X'} (hs : W s)
-    {d : Cocone (indDiagram F W X')} (hd : F.IsRightDerivedValueAt W X' d) :
+    {d : Cocone (indDiagram F W X')} (hd : (CategoryTheory.Functor.IsRightDerivedValueAt F W X' d)) :
     ∃ ι : indDiagram F W X ⟶ (Functor.const (W.Under ⊤ X)).obj d.pt,
-      F.IsRightDerivedValueAt W X (Cocone.mk d.pt ι) ∧
+      (CategoryTheory.Functor.IsRightDerivedValueAt F W X (Cocone.mk d.pt ι)) ∧
       ∀ (a : W.Under ⊤ X) (b : W.Under ⊤ X') (f : a.right ⟶ b.right),
         a.hom ≫ f = s ≫ b.hom → ι.app a = F.map f ≫ d.ι.app b := by
-  obtain ⟨hiff, hcomp⟩ := F.exists_isRightDerivedValueAt_iff_and_isIso_of_mem W hs
+  obtain ⟨hiff, hcomp⟩ := (CategoryTheory.Functor.exists_isRightDerivedValueAt_iff_and_isIso_of_mem F W hs)
   obtain ⟨c, hc⟩ := hiff.mpr ⟨d, hd⟩ -- 05SB: definedness at `X` follows from definedness at `X'`
   obtain ⟨φ, hφ, hφiso⟩ := hcomp hc hd
   obtain ⟨s₀, r, h₀⟩ := exists_isEssentiallyConstantWith_of_isRightDerivedValueAt F W hc
@@ -548,3 +549,4 @@ end DerivedFunctorValues
 end
 
 end
+end Stacks

@@ -38,9 +38,10 @@ idempotent and square-zero matrices; consequently every perfect object of the de
 This is the descent half of [stacks 0BC7].
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 open scoped TensorProduct
 
@@ -706,3 +707,4 @@ theorem perfect_object_descends (E : DerivedExtendScalars.{uR})
 end StacksDraft.Perfect
 
 end
+end Stacks

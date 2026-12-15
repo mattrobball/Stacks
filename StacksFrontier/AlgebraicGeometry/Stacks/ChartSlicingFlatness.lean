@@ -101,17 +101,19 @@ what makes *one* point of the fibre enough.
 * [Stacks Project, Tag 0CID](https://stacks.math.columbia.edu/tag/0CID)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] Space.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Functoriality of the 1-morphism attached to a morphism of algebraic spaces -/
 
@@ -171,7 +173,7 @@ variable (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
   (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hP : IsAlgebraicSpace B S hS P)
   (eP : StacksRepresentableCFG.EquivalenceOver
     (twoFibreProductSquareAlgebraicStacks B S hS chart f).pt.val.val.p
-    (presheafOfCategories (P ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
 
 include hP hWv in
 /-- **Flatness of the zero locus over `𝒳` at a point, read on a chart.** Let `f : U ⟶ 𝒳` be a
@@ -266,7 +268,7 @@ theorem isFlatAt_chartZeroLocusToStack_of_isFlatAt_vanishingSubfunctor
     (algebraicSpaceStackMap.{u, w} B S hS
       (Space.vanishingSubfunctor_isClosedSubspace B S hS ⟨U, hU⟩ a).1 hU
       (chartZeroLocus B S hS U hU a).ι ≫ f) hQ hWv eQ hbsm
-    (Bicategory.isTwoFibreProduct_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_underlying
       (twoFibreProductSquareAlgebraicStacks B S hS chart
         (algebraicSpaceStackMap.{u, w} B S hS
           (Space.vanishingSubfunctor_isClosedSubspace B S hS ⟨U, hU⟩ a).1 hU
@@ -276,7 +278,7 @@ theorem isFlatAt_chartZeroLocusToStack_of_isFlatAt_vanishingSubfunctor
         (Space.vanishingSubfunctor_isClosedSubspace B S hS ⟨U, hU⟩ a).1
         (chartZeroLocus B S hS U hU a).ι f
         (algebraicSpaceStack.{u, w} B S hS Wv hWv) chart)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         chart.hom (algebraicSpaceStackMap.{u, w} B S hS
           (Space.vanishingSubfunctor_isClosedSubspace B S hS ⟨U, hU⟩ a).1 hU
           (chartZeroLocus B S hS U hU a).ι ≫ f).hom))
@@ -393,7 +395,7 @@ private theorem isOpenImmersion_fromPreimage_of_isOpenSubspace {X : (BigFppfOver
       IsPullback.of_map_of_faithful
         (F := ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
           IsAlgebraicSpace B S hS T))
-        (Subfunctor.isPullback_preimage V.ι Z).flip)
+        (CategoryTheory.Subfunctor.isPullback_preimage V.ι Z).flip)
     hV.2
 
 
@@ -514,12 +516,12 @@ theorem isFlatAt_chartZeroLocusToStack_of_mem_image
 
 /-! ### The open subspace swept out by the chart -/
 
-variable (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+variable (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
   (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳)
   (Fsp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hFsp : IsAlgebraicSpace B S hS Fsp)
   (eF : StacksRepresentableCFG.EquivalenceOver
     (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val.val.p
-    (presheafOfCategories (Fsp ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Fsp ⋙ typeToCat)).p)
 
 include hU hP hWv hFsp in
 /-- **The flatness half of Stacks 06LW, applied on a chart of `𝒳`.** Let `chart : Wv ⟶ 𝒳` be a
@@ -593,7 +595,7 @@ theorem isFlat_chartBaseChangeSpaceProjection
       (twoFibreProductSquareAlgebraicStacks B S hS chart f).snd :=
     AlgebraicStacks.isFlat_baseChange B S hS chart f
       (twoFibreProductSquareAlgebraicStacks B S hS chart f).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS chart f))
       (AlgebraicStacks.isFlat_of_isSmooth B S hS _ hchartsm)
   exact isFlat_representingMap_of_isFlat.{u, w} B S hS P U hP hU eP
@@ -617,7 +619,7 @@ theorem isLocallyOfFinitePresentation_chartBaseChangeSpaceProjection
       (twoFibreProductSquareAlgebraicStacks B S hS chart f).snd :=
     AlgebraicStacks.isLocallyOfFinitePresentation_baseChange B S hS chart f
       (twoFibreProductSquareAlgebraicStacks B S hS chart f).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS chart f))
       (AlgebraicStacks.isLocallyOfFinitePresentation_of_isSmooth B S hS _ hchartsm)
   exact isLocallyOfFinitePresentation_representingMap_of_isLocallyOfFinitePresentation.{u, w}
@@ -820,3 +822,4 @@ theorem exists_openSubspace_isFlat_isLocallyOfFinitePresentation_zeroLocus_of_is
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

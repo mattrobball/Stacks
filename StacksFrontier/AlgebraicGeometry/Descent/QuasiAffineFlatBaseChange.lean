@@ -97,15 +97,17 @@ proof of Stacks 0247 only after this step, when the descended open is cut out.
 * [Stacks Project, Tag 0247](https://stacks.math.columbia.edu/tag/0247)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Stacks 01SM, part (4), over an affine base -/
 
@@ -113,23 +115,23 @@ variable {X S : Scheme.{u}}
 source of a morphism `f : X ⟶ S`. Over an affine base this is the structure morphism of the
 relative spectrum of `f_*𝒪_X`, and `AlgebraicGeometry.toSpecΓ_specΓToBase` is the factorization
 of `f` through it. -/
-noncomputable def specΓToBase [IsAffine S] (f : X ⟶ S) : Spec Γ(X, ⊤) ⟶ S :=
-  Spec.map f.appTop ≫ S.isoSpec.inv
+noncomputable def specΓToBase [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) : AlgebraicGeometry.Spec Γ(X, ⊤) ⟶ S :=
+  AlgebraicGeometry.Spec.map f.appTop ≫ S.isoSpec.inv
 
 /-- The structure morphism of the affine hull over an affine base is an affine morphism, both
 its source and its target being affine. -/
-instance isAffineHom_specΓToBase [IsAffine S] (f : X ⟶ S) : IsAffineHom (specΓToBase f) :=
+instance isAffineHom_specΓToBase [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) : AlgebraicGeometry.IsAffineHom (specΓToBase f) :=
   inferInstance
 
 /-- A morphism to an affine scheme is recovered from its map on global sections. -/
-private theorem toSpecΓ_comp_map_appTop_comp_isoSpec_inv [IsAffine S] (f : X ⟶ S) :
-    X.toSpecΓ ≫ Spec.map f.appTop ≫ S.isoSpec.inv = f := by
-  rw [← Category.assoc, ← Scheme.toSpecΓ_naturality, Category.assoc,
-    Scheme.toSpecΓ_isoSpec_inv, Category.comp_id]
+private theorem toSpecΓ_comp_map_appTop_comp_isoSpec_inv [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) :
+    X.toSpecΓ ≫ AlgebraicGeometry.Spec.map f.appTop ≫ S.isoSpec.inv = f := by
+  rw [← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
+    AlgebraicGeometry.Scheme.toSpecΓ_isoSpec_inv, Category.comp_id]
 
 /-- A morphism to an affine scheme factors through the affine hull of its source. -/
 @[reassoc (attr := simp)]
-theorem toSpecΓ_specΓToBase [IsAffine S] (f : X ⟶ S) : X.toSpecΓ ≫ specΓToBase f = f :=
+theorem toSpecΓ_specΓToBase [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) : X.toSpecΓ ≫ specΓToBase f = f :=
   toSpecΓ_comp_map_appTop_comp_isoSpec_inv f
 
 /-- **Stacks Project, Tag 01SM, part (4), over an affine base.** A morphism to an affine scheme
@@ -137,13 +139,13 @@ is quasi-affine if and only if the canonical morphism from its source to the spe
 global sections — the relative spectrum of the pushforward of the structure sheaf — is a
 quasi-compact open immersion. -/
 @[stacks 01SM "(4) over an affine base", ega "II 5.1.6" "(a)<=>(b), affine base", ega "II 5.1.8"]
-theorem isQuasiAffineHom_iff_toSpecΓ [IsAffine S] (f : X ⟶ S) :
-    IsQuasiAffineHom f ↔ IsOpenImmersion X.toSpecΓ ∧ QuasiCompact X.toSpecΓ := by
+theorem isQuasiAffineHom_iff_toSpecΓ [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) :
+    IsQuasiAffineHom f ↔ AlgebraicGeometry.IsOpenImmersion X.toSpecΓ ∧ AlgebraicGeometry.QuasiCompact X.toSpecΓ := by
   rw [isQuasiAffineHom_iff_isQuasiAffine f]
   refine ⟨fun hX ↦ have := hX; ⟨inferInstance, inferInstance⟩, fun ⟨hi, hc⟩ ↦ ?_⟩
   have := hc
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace X.toSpecΓ
-  have : IsImmersion X.toSpecΓ := have := hi; inferInstance
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.toSpecΓ
+  have : AlgebraicGeometry.IsImmersion X.toSpecΓ := have := hi; inferInstance
   constructor
 
 /-! ### Flat base change -/
@@ -166,16 +168,16 @@ Mathlib's `AlgebraicGeometry.pushoutSection` read at the total opens. -/
 @[ega "III 1.4.15" "q=0, F=O_X, affine base",
   sga "3 XV 4.7" "special case",
   sga "7 VII 1.3.8" "special case"]
-theorem isPushout_appTop_of_flat {Y T : Scheme.{u}} {π : X ⟶ S} {g : T ⟶ S} {p : Y ⟶ X}
-    {q : Y ⟶ T} (H : IsPullback p q π g) [IsAffine S] [IsAffine T] [Flat g]
+theorem isPushout_appTop_of_flat {Y T : AlgebraicGeometry.Scheme.{u}} {π : X ⟶ S} {g : T ⟶ S} {p : Y ⟶ X}
+    {q : Y ⟶ T} (H : IsPullback p q π g) [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.Flat g]
     [CompactSpace X] [QuasiSeparatedSpace X] :
     IsPushout π.appTop g.appTop p.appTop q.appTop := by
   have h₁ : (⊤ : T.Opens) ≤ g ⁻¹ᵁ (⊤ : S.Opens) := le_top
   have h₂ : (⊤ : X.Opens) ≤ π ⁻¹ᵁ (⊤ : S.Opens) := le_top
   have h₃ : (⊤ : Y.Opens) = p ⁻¹ᵁ (⊤ : X.Opens) ⊓ q ⁻¹ᵁ (⊤ : T.Opens) := by simp
-  have hiso := isIso_pushoutSection_of_isQuasiSeparated_of_flat_right H h₁ h₂ h₃
-    (isAffineOpen_top S) (isAffineOpen_top T) isCompact_univ isQuasiSeparated_univ
-  have h := (isIso_pushoutSection_iff H h₁ h₂ h₃).1 hiso
+  have hiso := AlgebraicGeometry.isIso_pushoutSection_of_isQuasiSeparated_of_flat_right H h₁ h₂ h₃
+    (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top T) isCompact_univ isQuasiSeparated_univ
+  have h := (AlgebraicGeometry.isIso_pushoutSection_iff H h₁ h₂ h₃).1 hiso
   rwa [Stacks.AffineAlgebraEquivalence.appLE_top_top,
     Stacks.AffineAlgebraEquivalence.appLE_top_top,
     Stacks.AffineAlgebraEquivalence.appLE_top_top,
@@ -184,16 +186,16 @@ theorem isPushout_appTop_of_flat {Y T : Scheme.{u}} {π : X ⟶ S} {g : T ⟶ S}
 /-- The affine hulls of a Cartesian square as in `AlgebraicGeometry.isPushout_appTop_of_flat`
 again form a Cartesian square: `Spec Γ(X ×_S T, ⊤) = Spec Γ(X, ⊤) ×_S T`, compatibly with the
 structure morphisms over `S` and over `T`. -/
-theorem isPullback_specMap_appTop_of_flat {Y T : Scheme.{u}} {π : X ⟶ S} {g : T ⟶ S} {p : Y ⟶ X}
-    {q : Y ⟶ T} (H : IsPullback p q π g) [IsAffine S] [IsAffine T] [Flat g]
+theorem isPullback_specMap_appTop_of_flat {Y T : AlgebraicGeometry.Scheme.{u}} {π : X ⟶ S} {g : T ⟶ S} {p : Y ⟶ X}
+    {q : Y ⟶ T} (H : IsPullback p q π g) [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.Flat g]
     [CompactSpace X] [QuasiSeparatedSpace X] :
-    IsPullback (Spec.map p.appTop) (Spec.map q.appTop ≫ T.isoSpec.inv) (specΓToBase π) g := by
-  have HS : IsPullback (Spec.map p.appTop) (Spec.map q.appTop) (Spec.map π.appTop)
-      (Spec.map g.appTop) := ((isPushout_appTop_of_flat H).op.map Scheme.Spec).flip
+    IsPullback (AlgebraicGeometry.Spec.map p.appTop) (AlgebraicGeometry.Spec.map q.appTop ≫ T.isoSpec.inv) (specΓToBase π) g := by
+  have HS : IsPullback (AlgebraicGeometry.Spec.map p.appTop) (AlgebraicGeometry.Spec.map q.appTop) (AlgebraicGeometry.Spec.map π.appTop)
+      (AlgebraicGeometry.Spec.map g.appTop) := ((isPushout_appTop_of_flat H).op.map AlgebraicGeometry.Scheme.Spec).flip
   refine HS.of_iso (Iso.refl _) (Iso.refl _) T.isoSpec.symm S.isoSpec.symm
     (by simp) (by simp) (by simp [specΓToBase]) ?_
-  rw [Iso.symm_hom, Iso.symm_hom, Iso.eq_inv_comp, ← Category.assoc, Scheme.isoSpec_hom,
-    ← Scheme.toSpecΓ_naturality, Category.assoc, Scheme.toSpecΓ_isoSpec_inv, Category.comp_id]
+  rw [Iso.symm_hom, Iso.symm_hom, Iso.eq_inv_comp, ← Category.assoc, AlgebraicGeometry.Scheme.isoSpec_hom,
+    ← AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc, AlgebraicGeometry.Scheme.toSpecΓ_isoSpec_inv, Category.comp_id]
 
 /-- **The affine hull of a quasi-compact quasi-separated scheme over an affine base commutes
 with flat base change, compatibly with the canonical morphism into it.** In the Cartesian square
@@ -212,19 +214,19 @@ change — being an open immersion, being quasi-compact — is inherited by `Y �
 This is the step of the proof of Stacks 0247 which transports a descent datum on a quasi-affine
 `X` over the base to a descent datum on the affine scheme `Spec Γ(X, ⊤)`, with the quasi-compact
 open immersion `X ⟶ Spec Γ(X, ⊤)` a morphism of descent data. -/
-theorem isPullback_toSpecΓ_of_flat {Y T : Scheme.{u}} {π : X ⟶ S} {g : T ⟶ S} {p : Y ⟶ X}
-    {q : Y ⟶ T} (H : IsPullback p q π g) [IsAffine S] [IsAffine T] [Flat g]
+theorem isPullback_toSpecΓ_of_flat {Y T : AlgebraicGeometry.Scheme.{u}} {π : X ⟶ S} {g : T ⟶ S} {p : Y ⟶ X}
+    {q : Y ⟶ T} (H : IsPullback p q π g) [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.Flat g]
     [CompactSpace X] [QuasiSeparatedSpace X] :
-    IsPullback Y.toSpecΓ p (Spec.map p.appTop) X.toSpecΓ := by
-  refine IsPullback.of_right ?_ (Scheme.toSpecΓ_naturality p).symm
+    IsPullback Y.toSpecΓ p (AlgebraicGeometry.Spec.map p.appTop) X.toSpecΓ := by
+  refine IsPullback.of_right ?_ (AlgebraicGeometry.Scheme.toSpecΓ_naturality p).symm
     (isPullback_specMap_appTop_of_flat H).flip
   rw [toSpecΓ_comp_map_appTop_comp_isoSpec_inv, toSpecΓ_specΓToBase]
   exact H.flip
 
 /-- `isPullback_toSpecΓ_of_flat` for the base change of a quasi-affine morphism `π`. -/
-private theorem isPullback_toSpecΓ_of_flat_of_isQuasiAffineHom {Y T : Scheme.{u}} {π : X ⟶ S}
-    {g : T ⟶ S} {p : Y ⟶ X} {q : Y ⟶ T} (H : IsPullback p q π g) [IsAffine S] [IsAffine T]
-    [Flat g] [IsQuasiAffineHom π] : IsPullback Y.toSpecΓ p (Spec.map p.appTop) X.toSpecΓ :=
+private theorem isPullback_toSpecΓ_of_flat_of_isQuasiAffineHom {Y T : AlgebraicGeometry.Scheme.{u}} {π : X ⟶ S}
+    {g : T ⟶ S} {p : Y ⟶ X} {q : Y ⟶ T} (H : IsPullback p q π g) [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine T]
+    [AlgebraicGeometry.Flat g] [IsQuasiAffineHom π] : IsPullback Y.toSpecΓ p (AlgebraicGeometry.Spec.map p.appTop) X.toSpecΓ :=
   have : X.IsQuasiAffine := (isQuasiAffineHom_iff_isQuasiAffine π).1 inferInstance
   isPullback_toSpecΓ_of_flat H
 
@@ -232,10 +234,10 @@ private theorem isPullback_toSpecΓ_of_flat_of_isQuasiAffineHom {Y T : Scheme.{u
 canonical morphism to the affine hull is again a quasi-compact open immersion. With
 `AlgebraicGeometry.isPullback_toSpecΓ_of_flat` this says that the factorization of Stacks 01SM
 part (4) is stable under such a base change. -/
-theorem isOpenImmersion_toSpecΓ_of_flat {Y T : Scheme.{u}} {π : X ⟶ S} {g : T ⟶ S} {p : Y ⟶ X}
-    {q : Y ⟶ T} (H : IsPullback p q π g) [IsAffine S] [IsAffine T] [Flat g]
+theorem isOpenImmersion_toSpecΓ_of_flat {Y T : AlgebraicGeometry.Scheme.{u}} {π : X ⟶ S} {g : T ⟶ S} {p : Y ⟶ X}
+    {q : Y ⟶ T} (H : IsPullback p q π g) [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.Flat g]
     [IsQuasiAffineHom π] :
-    IsOpenImmersion Y.toSpecΓ ∧ QuasiCompact Y.toSpecΓ := by
+    AlgebraicGeometry.IsOpenImmersion Y.toSpecΓ ∧ AlgebraicGeometry.QuasiCompact Y.toSpecΓ := by
   have hY : IsQuasiAffineHom q :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback H inferInstance
   have : Y.IsQuasiAffine := (isQuasiAffineHom_iff_isQuasiAffine q).1 hY
@@ -253,7 +255,7 @@ of the affine hull at those two projections, which is what turns such an isomorp
 isomorphism of the two base changes of `Spec Γ(V, ⊤)`. -/
 
 /-- `V ×_S X` is the base change of `V ⟶ X` along the first projection of `X ×_S X`. -/
-theorem isPullback_fst_pullback_comp {V : Scheme.{u}} (f : X ⟶ S) (π : V ⟶ X) :
+theorem isPullback_fst_pullback_comp {V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (π : V ⟶ X) :
     IsPullback (pullback.fst (π ≫ f) f)
       (pullback.lift (pullback.fst (π ≫ f) f ≫ π) (pullback.snd (π ≫ f) f)
         (by rw [Category.assoc, pullback.condition])) π (pullback.fst f f) := by
@@ -262,7 +264,7 @@ theorem isPullback_fst_pullback_comp {V : Scheme.{u}} (f : X ⟶ S) (π : V ⟶ 
   exact IsPullback.of_hasPullback (π ≫ f) f
 
 /-- `X ×_S V` is the base change of `V ⟶ X` along the second projection of `X ×_S X`. -/
-theorem isPullback_snd_pullback_comp {V : Scheme.{u}} (f : X ⟶ S) (π : V ⟶ X) :
+theorem isPullback_snd_pullback_comp {V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (π : V ⟶ X) :
     IsPullback (pullback.snd f (π ≫ f))
       (pullback.lift (pullback.fst f (π ≫ f)) (pullback.snd f (π ≫ f) ≫ π)
         (by rw [Category.assoc, ← pullback.condition])) π (pullback.snd f f) := by
@@ -270,24 +272,25 @@ theorem isPullback_snd_pullback_comp {V : Scheme.{u}} (f : X ⟶ S) (π : V ⟶ 
   rw [pullback.lift_fst]
   exact (IsPullback.of_hasPullback f (π ≫ f)).flip
 
-variable {V : Scheme.{u}} (f : X ⟶ S) (π : V ⟶ X)
+variable {V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (π : V ⟶ X)
 
 /-- The affine hull of `V ×_S X` is the first base change of the affine hull of `V`, and
 `V ×_S X` sits inside it as the preimage of `V`. -/
-theorem isPullback_toSpecΓ_pullback_fst [IsAffine S] [IsAffine X] [Flat f]
+theorem isPullback_toSpecΓ_pullback_fst [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f]
     [IsQuasiAffineHom π] :
     IsPullback (pullback (π ≫ f) f).toSpecΓ (pullback.fst (π ≫ f) f)
-      (Spec.map (pullback.fst (π ≫ f) f).appTop) V.toSpecΓ :=
+      (AlgebraicGeometry.Spec.map (pullback.fst (π ≫ f) f).appTop) V.toSpecΓ :=
   isPullback_toSpecΓ_of_flat_of_isQuasiAffineHom (isPullback_fst_pullback_comp f π)
 
 /-- The affine hull of `X ×_S V` is the second base change of the affine hull of `V`, and
 `X ×_S V` sits inside it as the preimage of `V`. -/
-theorem isPullback_toSpecΓ_pullback_snd [IsAffine S] [IsAffine X] [Flat f]
+theorem isPullback_toSpecΓ_pullback_snd [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f]
     [IsQuasiAffineHom π] :
     IsPullback (pullback f (π ≫ f)).toSpecΓ (pullback.snd f (π ≫ f))
-      (Spec.map (pullback.snd f (π ≫ f)).appTop) V.toSpecΓ :=
+      (AlgebraicGeometry.Spec.map (pullback.snd f (π ≫ f)).appTop) V.toSpecΓ :=
   isPullback_toSpecΓ_of_flat_of_isQuasiAffineHom (isPullback_snd_pullback_comp f π)
 
 end AlgebraicGeometry
 
 end
+end Stacks

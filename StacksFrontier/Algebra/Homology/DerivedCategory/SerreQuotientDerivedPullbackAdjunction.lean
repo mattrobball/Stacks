@@ -72,14 +72,15 @@ variables by construction and only its bijectivity has to be checked.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.Triangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+  _root_.CategoryTheory.Triangulated
 
 universe v₁ u₁ w₁ v₂ u₂ w₂
 
 namespace DerivedCategoryB
 
-open DerivedCategory ObjectProperty WeakSerre
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory ObjectProperty WeakSerre
 
 section Single
 
@@ -142,9 +143,9 @@ instance liftingSerreQuotientPlusToSerreQuotient :
       (plusInclusion 𝒜 ⋙ (serreQuotientW 𝒜 𝒮).Q) (serreQuotientPlusToSerreQuotient 𝒜 𝒮) :=
   Localization.liftingConstructionLift _ _
 
-variable [𝒜.IsWeakSerreClass] [𝒮.IsWeakSerreClass]
+variable [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒜)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒮)]
 
-omit [𝒮.IsWeakSerreClass] in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒮)] in
 /-- The inverted class is the class attached to the triangulated subcategory `D_𝒮(A)` of the
 triangulated category `D_𝒜(A)`. -/
 theorem serreQuotientW_eq_trW : serreQuotientW 𝒜 𝒮 = (serreQuotientKernel 𝒜 𝒮).trW := by
@@ -180,9 +181,9 @@ variable {𝒜 𝒮}
 `D_𝒮(A)`, in the sense of **Stacks 05SV**, once the colocalization of **Stacks 07BA** exists. -/
 theorem isLeftDerivable_of_hasColocalizations {H : Type*} [Category* H]
     (F : (derivedCategoryB 𝒜).FullSubcategory ⥤ H) (hres : HasColocalizations 𝒜 𝒮) :
-    F.IsLeftDerivable (serreQuotientW 𝒜 𝒮) := by
+    (CategoryTheory.Functor.IsLeftDerivable F (serreQuotientW 𝒜 𝒮)) := by
   rw [serreQuotientW_eq_trW]
-  exact (serreQuotientKernel 𝒜 𝒮).isLeftDerivable_trW_of_leftOrthogonal_resolutions F
+  exact (CategoryTheory.ObjectProperty.isLeftDerivable_trW_of_leftOrthogonal_resolutions (serreQuotientKernel 𝒜 𝒮) F)
     fun K => by
       obtain ⟨K', s, hs, hK'⟩ := hres K
       exact ⟨K', s, serreQuotientW_eq_trW 𝒜 𝒮 ▸ hs, hK'⟩
@@ -193,8 +194,8 @@ theorem hasPointwiseLeftDerivedFunctor_of_hasColocalizations {H : Type*} [Catego
     (F : (derivedCategoryB 𝒜).FullSubcategory ⥤ H) (hres : HasColocalizations 𝒜 𝒮) :
     F.HasPointwiseLeftDerivedFunctor (serreQuotientW 𝒜 𝒮) := by
   rw [serreQuotientW_eq_trW]
-  exact (serreQuotientKernel 𝒜 𝒮).hasPointwiseLeftDerivedFunctor_of_leftOrthogonal_resolutions
-    F fun K => by
+  exact (CategoryTheory.ObjectProperty.hasPointwiseLeftDerivedFunctor_of_leftOrthogonal_resolutions (serreQuotientKernel 𝒜 𝒮)
+    F) fun K => by
       obtain ⟨K', s, hs, hK'⟩ := hres K
       exact ⟨K', s, serreQuotientW_eq_trW 𝒜 𝒮 ▸ hs, hK'⟩
 
@@ -220,7 +221,7 @@ into `𝒜₂`: since `L` is exact the cohomology objects of `L K` are the image
 def derivedCategoryBMap [𝒜₂.IsClosedUnderIsomorphisms] (hL : ∀ M, 𝒜₁ M → 𝒜₂ (L.obj M)) :
     (derivedCategoryB 𝒜₁).FullSubcategory ⥤ (derivedCategoryB 𝒜₂).FullSubcategory :=
   (derivedCategoryB 𝒜₂).lift ((derivedCategoryB 𝒜₁).ι ⋙ L.mapDerivedCategory) fun K n =>
-    𝒜₂.prop_of_iso ((L.mapDerivedCategoryHomologyIso n).app K.obj).symm (hL _ (K.property n))
+    𝒜₂.prop_of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso L n)).app K.obj).symm (hL _ (K.property n))
 
 /-- The restriction of `L` commutes with the inclusions into the derived categories. -/
 theorem derivedCategoryBMap_comp_ι [𝒜₂.IsClosedUnderIsomorphisms]
@@ -229,7 +230,7 @@ theorem derivedCategoryBMap_comp_ι [𝒜₂.IsClosedUnderIsomorphisms]
       (derivedCategoryB 𝒜₁).ι ⋙ L.mapDerivedCategory :=
   rfl
 
-variable [𝒜₁.IsWeakSerreClass] [𝒮₁.IsWeakSerreClass] [𝒜₂.IsWeakSerreClass]
+variable [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒜₁)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒮₁)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒜₂)]
   (hL : ∀ M, 𝒜₁ M → 𝒜₂ (L.obj M)) (hres : HasColocalizations 𝒜₁ 𝒮₁)
 
 /-- The composite `D_{𝒜₁}(A₁) ⥤ D_{𝒜₂}(A₂) ⥤ D_{𝒜₂}(A₂)/D_{𝒮₂}(A₂)` whose left derived functor is
@@ -284,8 +285,8 @@ instance isLeftDerivedFunctor_serreQuotientDerivedPullback :
 /-- The localization functor of `D_𝒜(A)` is a localization at the class attached to the
 triangulated subcategory `D_𝒮(A)`. -/
 theorem isLocalization_serreQuotientW_Q_trW {A : Type*} [Category* A] [Abelian A]
-    [HasDerivedCategory A] (𝒜 𝒮 : ObjectProperty A) [𝒜.IsWeakSerreClass]
-    [𝒮.IsWeakSerreClass] :
+    [HasDerivedCategory A] (𝒜 𝒮 : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒜)]
+    [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒮)] :
     (serreQuotientW 𝒜 𝒮).Q.IsLocalization (serreQuotientKernel 𝒜 𝒮).trW := by
   rw [← serreQuotientW_eq_trW]
   infer_instance
@@ -304,7 +305,7 @@ theorem isIso_serreQuotientDerivedPullbackCounit_app {E' : (derivedCategoryB �
       IsIso (((serreQuotientPullbackComp (𝒮₂ := 𝒮₂) L hL).totalLeftDerivedCounit
         (serreQuotientW 𝒜₁ 𝒮₁).Q W').app E') := by
     rintro _ rfl _ _
-    exact (serreQuotientKernel 𝒜₁ 𝒮₁).isIso_totalLeftDerivedCounit_app_of_leftOrthogonal _ _ hE'
+    exact (CategoryTheory.ObjectProperty.isIso_totalLeftDerivedCounit_app_of_leftOrthogonal (serreQuotientKernel 𝒜₁ 𝒮₁) _ _ hE')
   have := hasPointwiseLeftDerivedFunctor_serreQuotientPullbackComp (𝒮₂ := 𝒮₂) L hL hres
   exact key _ (serreQuotientW_eq_trW 𝒜₁ 𝒮₁)
 
@@ -316,7 +317,7 @@ variable {A₁ : Type u₁} [Category.{v₁} A₁] [Abelian A₁] [HasDerivedCat
   {A₂ : Type u₂} [Category.{v₂} A₂] [Abelian A₂] [HasDerivedCategory.{w₂} A₂]
   [EnoughInjectives A₁] [EnoughInjectives A₂]
   {𝒜₁ 𝒮₁ : ObjectProperty A₁} {𝒜₂ 𝒮₂ : ObjectProperty A₂}
-  [𝒜₁.IsWeakSerreClass] [𝒮₁.IsWeakSerreClass] [𝒜₂.IsWeakSerreClass] [𝒮₂.IsWeakSerreClass]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒜₁)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒮₁)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒜₂)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒮₂)]
   {L : A₁ ⥤ A₂} [L.Additive] [PreservesFiniteLimits L] [PreservesFiniteColimits L]
   {R : A₂ ⥤ A₁} [R.Additive] (adj : L ⊣ R)
   (hL : ∀ M, 𝒜₁ M → 𝒜₂ (L.obj M)) (hres : HasColocalizations 𝒜₁ 𝒮₁)
@@ -333,8 +334,8 @@ def derivedCategoryBInPlusMap :
     fun K => hR𝒜 K.obj K.property
 
 include hR𝒮 in
-omit [EnoughInjectives A₁] [𝒜₁.IsWeakSerreClass] [𝒮₁.IsWeakSerreClass] [𝒜₂.IsWeakSerreClass]
-    [𝒮₂.IsWeakSerreClass] in
+omit [EnoughInjectives A₁] [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒜₁)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒮₁)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒜₂)]
+    [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒮₂)] in
 /-- `R⁺` followed by the quotient functor inverts the class of `D⁺_{𝒜₂}(A₂) ⥤ D⁺/N⁺`: being
 triangulated, `R⁺` carries a cone to a cone, and it carries `D⁺_{𝒮₂}` into `D⁺_{𝒮₁}`. -/
 theorem derivedCategoryBInPlusMap_inverts :
@@ -342,8 +343,8 @@ theorem derivedCategoryBInPlusMap_inverts :
       (derivedCategoryBInPlusMap R hR𝒜 ⋙ (serreQuotientWPlus 𝒜₁ 𝒮₁).Q) := by
   rintro X Y s ⟨Z, g, h, hT, hZ⟩
   apply MorphismProperty.Q_inverts
-  let := R.commShiftRightDerivedFunctorPlus
-  have := R.isTriangulated_rightDerivedFunctorPlus
+  let := (DerivedIndexing.commShiftRightDerivedFunctorPlus R)
+  have := (DerivedIndexing.isTriangulated_rightDerivedFunctorPlus R)
   exact ⟨_, _, _, R.rightDerivedFunctorPlus.map_distinguished _ hT, hR𝒮 _ hZ⟩
 
 variable (R) in
@@ -379,8 +380,8 @@ def serreQuotientPushforwardPlusCompIso :
 def derivedCategoryBPlusCounit :
     derivedCategoryBInPlusMap R hR𝒜 ⋙ plusInclusion 𝒜₁ ⋙ derivedCategoryBMap L hL ⟶
       plusInclusion 𝒜₂ where
-  app H := ObjectProperty.homMk (adj.plusCounit H.obj)
-  naturality _ _ f := ObjectProperty.hom_ext _ (adj.plusCounit_naturality f.hom)
+  app H := ObjectProperty.homMk ((CategoryTheory.Adjunction.plusCounit adj H.obj))
+  naturality _ _ f := ObjectProperty.hom_ext _ ((CategoryTheory.Adjunction.plusCounit_naturality adj f.hom))
 
 /-- The natural transformation on representatives underlying
 `DerivedCategoryB.serreQuotientCounit`: on `H` it is
@@ -450,7 +451,7 @@ theorem bijective_homMk {C : Type*} [Category* C] {P : ObjectProperty C} (X Y : 
     fun g => ⟨g.hom, ObjectProperty.hom_ext _ rfl⟩⟩
 
 include adj hR𝒜 hR𝒮 in
-omit [𝒜₁.IsWeakSerreClass] [𝒮₁.IsWeakSerreClass] [𝒮₂.IsWeakSerreClass] in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒜₁)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒮₁)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒮₂)] in
 /-- **`L E'` is left orthogonal to the bounded below part of `D_{𝒮₂}(A₂)`** as soon as `E'` is
 left orthogonal to `D_{𝒮₁}(A₁)`: `Hom(L E', P) = Hom(E', R⁺ P)` and `R⁺ P` lies in
 `D_{𝒮₁}(A₁)`. -/
@@ -462,12 +463,12 @@ theorem leftOrthogonal_derivedCategoryBMap_obj {E' : (derivedCategoryB 𝒜₁).
   let P' : DerivedCategory.Plus A₂ := ⟨P.obj, hP.1⟩
   let Y : (derivedCategoryB 𝒜₁).FullSubcategory :=
     ⟨(R.rightDerivedFunctorPlus.obj P').obj, hR𝒜 P' P.property⟩
-  have h0 : (ObjectProperty.homMk (adj.unboundedHomEquiv E'.obj P' g.hom) : E' ⟶ Y) = 0 :=
+  have h0 : (ObjectProperty.homMk ((CategoryTheory.Adjunction.unboundedHomEquiv adj E'.obj P' g.hom)) : E' ⟶ Y) = 0 :=
     hE' _ (hR𝒮 P' hP.2)
-  have h1 : adj.unboundedHomEquiv E'.obj P' g.hom = 0 := congrArg InducedCategory.Hom.hom h0
+  have h1 : (CategoryTheory.Adjunction.unboundedHomEquiv adj E'.obj P' g.hom) = 0 := congrArg InducedCategory.Hom.hom h0
   apply ObjectProperty.hom_ext
-  have h2 := (adj.unboundedHomEquiv E'.obj P').symm_apply_apply g.hom
-  rw [h1, Adjunction.unboundedHomEquiv_symm_apply, Functor.map_zero, zero_comp] at h2
+  have h2 := ((CategoryTheory.Adjunction.unboundedHomEquiv adj E'.obj P')).symm_apply_apply g.hom
+  rw [h1, CategoryTheory.Adjunction.unboundedHomEquiv_symm_apply, Functor.map_zero, zero_comp] at h2
   exact h2.symm
 
 /-- **The adjointness on representatives.** For `E'` left orthogonal to `D_{𝒮₁}(A₁)` and `H` in
@@ -494,17 +495,17 @@ theorem bijective_serreQuotientHomMap_of_leftOrthogonal
         (serreQuotientW 𝒜₂ 𝒮₂).Q.obj ((plusInclusion 𝒜₂).obj H)) := fun b =>
     (serreQuotientDerivedPullbackCounit L hL hres).app E' ≫
       (serreQuotientW 𝒜₂ 𝒮₂).Q.map
-        (ObjectProperty.homMk ((adj.unboundedHomEquiv E'.obj H.obj).symm b) :
+        (ObjectProperty.homMk (((CategoryTheory.Adjunction.unboundedHomEquiv adj E'.obj H.obj)).symm b) :
           M ⟶ (plusInclusion 𝒜₂).obj H)
   have hψ₂ : Function.Bijective ψ₂ := by
     have : IsIso ((serreQuotientDerivedPullbackCounit (𝒮₂ := 𝒮₂) L hL hres).app E') :=
       isIso_serreQuotientDerivedPullbackCounit_app (𝒮₂ := 𝒮₂) L hL hres hE'
-    have hQ := map_bijective_of_leftOrthogonal_inf (boundedBelowPart 𝒜₂)
+    have hQ := CategoryTheory.ObjectProperty.map_bijective_of_leftOrthogonal_inf (boundedBelowPart 𝒜₂)
       (serreQuotientKernel 𝒜₂ 𝒮₂) (serreQuotientW 𝒜₂ 𝒮₂).Q
       (leftOrthogonal_derivedCategoryBMap_obj adj hL hR𝒜 hR𝒮 hE')
       (H := (plusInclusion 𝒜₂).obj H) H.obj.property
     have hm := (bijective_homMk M ((plusInclusion 𝒜₂).obj H)).comp
-      (adj.unboundedHomEquiv E'.obj H.obj).symm.bijective
+      ((CategoryTheory.Adjunction.unboundedHomEquiv adj E'.obj H.obj)).symm.bijective
     exact (bijective_comp_left_of_isIso _).comp (hQ.comp hm)
   let Φ : ((serreQuotientW 𝒜₁ 𝒮₁).Q.obj E' ⟶ (serreQuotientW 𝒜₁ 𝒮₁).Q.obj Y) →
       ((serreQuotientDerivedPullback L hL hres).obj ((serreQuotientW 𝒜₁ 𝒮₁).Q.obj E') ⟶
@@ -523,7 +524,7 @@ theorem bijective_serreQuotientHomMap_of_leftOrthogonal
           (serreQuotientW 𝒜₂ 𝒮₂).Q.map ((derivedCategoryBPlusCounit adj hL hR𝒜).app H) =
         (serreQuotientDerivedPullbackCounit L hL hres).app E' ≫
           (serreQuotientW 𝒜₂ 𝒮₂).Q.map
-            (ObjectProperty.homMk ((adj.unboundedHomEquiv E'.obj H.obj).symm b) :
+            (ObjectProperty.homMk (((CategoryTheory.Adjunction.unboundedHomEquiv adj E'.obj H.obj)).symm b) :
               M ⟶ (plusInclusion 𝒜₂).obj H) := by
       rw [reassoc_of% h₄, ← Functor.map_comp]
       congr 2
@@ -639,3 +640,4 @@ theorem serreQuotientHomEquiv_naturality_right (A : (serreQuotientW 𝒜₁ 𝒮
 end Adjunction
 
 end DerivedCategoryB
+end Stacks

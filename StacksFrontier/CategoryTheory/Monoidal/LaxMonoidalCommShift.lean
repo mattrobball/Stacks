@@ -83,11 +83,13 @@ Nothing here assumes `R` strong monoidal, nothing assumes the categories additiv
 triangulated, and no coherence between the two variables is asserted.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
 universe v₁ v₂ u₁ u₂
 
@@ -97,8 +99,8 @@ namespace MonoidalCategory
 
 section
 
-variable (A : Type u₁) [Category.{v₁} A] [MonoidalCategory A]
-  (T : Type*) [AddMonoid T] [HasShift A T]
+variable (A : Type u₁) [CategoryTheory.Category.{v₁} A] [CategoryTheory.MonoidalCategory A]
+  (T : Type*) [AddMonoid T] [CategoryTheory.HasShift A T]
   [∀ X : A, (tensorLeft X).CommShift T] [∀ Y : A, (tensorRight Y).CommShift T]
 
 /-- **The tensor product of a monoidal category with a shift acts on morphisms compatibly with
@@ -114,10 +116,10 @@ a single variable. -/
 class TensorCommShift : Prop where
   /-- Whiskering a morphism on the right of the tensor product commutes with the shift. -/
   commShift_curriedTensor_map {X X' : A} (f : X ⟶ X') :
-    NatTrans.CommShift ((curriedTensor A).map f) T
+    CategoryTheory.NatTrans.CommShift ((curriedTensor A).map f) T
   /-- Whiskering a morphism on the left of the tensor product commutes with the shift. -/
   commShift_curriedTensor_flip_map {Y Y' : A} (g : Y ⟶ Y') :
-    NatTrans.CommShift ((curriedTensor A).flip.map g) T
+    CategoryTheory.NatTrans.CommShift ((curriedTensor A).flip.map g) T
 
 attribute [instance] TensorCommShift.commShift_curriedTensor_map
   TensorCommShift.commShift_curriedTensor_flip_map
@@ -133,9 +135,9 @@ of `X ⊗ -` and `- ⊗ Y` with the shift that it is relative to are the fields 
 This is how the class is discharged in practice: a derived tensor product carries
 `CategoryTheory.Functor.CommShift₂Int` by descent from the sign coherence on complexes, and
 `CategoryTheory.Functor.CommShift₂.ofIso` moves it along a comparison of bifunctors. -/
-theorem TensorCommShift.of_commShift₂ (A : Type u₁) [Category.{v₁} A] [MonoidalCategory A]
-    {T : Type*} [AddCommMonoid T] [HasShift A T]
-    (h : CommShift₂Setup A T) [(curriedTensor A).CommShift₂ h] :
+theorem TensorCommShift.of_commShift₂ (A : Type u₁) [CategoryTheory.Category.{v₁} A] [CategoryTheory.MonoidalCategory A]
+    {T : Type*} [AddCommMonoid T] [CategoryTheory.HasShift A T]
+    (h : CategoryTheory.CommShift₂Setup A T) [(curriedTensor A).CommShift₂ h] :
     TensorCommShift A T where
   commShift_curriedTensor_map _ := inferInstance
   commShift_curriedTensor_flip_map _ := inferInstance
@@ -145,11 +147,12 @@ end MonoidalCategory
 /-! ### The tensorator in one variable -/
 
 namespace Functor.LaxMonoidal
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.LaxMonoidal
 
-open Functor.LaxMonoidal
+open Functor.LaxMonoidal _root_.CategoryTheory.Functor.LaxMonoidal
 
-variable {E : Type u₁} [Category.{v₁} E] [MonoidalCategory E]
-  {A : Type u₂} [Category.{v₂} A] [MonoidalCategory A]
+variable {E : Type u₁} [CategoryTheory.Category.{v₁} E] [CategoryTheory.MonoidalCategory E]
+  {A : Type u₂} [CategoryTheory.Category.{v₂} A] [CategoryTheory.MonoidalCategory A]
   (R : E ⥤ A) [R.LaxMonoidal]
 
 /-- **The tensorator of a lax monoidal functor, read as a natural transformation in its first
@@ -184,19 +187,19 @@ the same transformation; it exists only for a strong monoidal functor, since its
 from `CategoryTheory.Functor.LaxMonoidal.μIso`, whereas the two readings above are defined for a
 lax one and are what a comparison morphism which is not known to be invertible is built from. -/
 lemma commTensorRight_hom (Y : E) :
-    (Functor.Monoidal.commTensorRight F Y).hom = μNatTransFst F Y :=
+    (CategoryTheory.Functor.Monoidal.commTensorRight F Y).hom = μNatTransFst F Y :=
   rfl
 
 /-- **For a strong monoidal functor the second one-variable reading of the tensorator is the
 isomorphism `CategoryTheory.Functor.Monoidal.commTensorLeft` of Mathlib.**  The companion of
 `CategoryTheory.Functor.LaxMonoidal.commTensorRight_hom`. -/
 lemma commTensorLeft_hom (X : E) :
-    (Functor.Monoidal.commTensorLeft F X).hom = μNatTransSnd F X :=
+    (CategoryTheory.Functor.Monoidal.commTensorLeft F X).hom = μNatTransSnd F X :=
   rfl
 
 end Strong
 
-variable (T : Type*) [AddMonoid T] [HasShift E T] [HasShift A T] [R.CommShift T]
+variable (T : Type*) [AddMonoid T] [CategoryTheory.HasShift E T] [CategoryTheory.HasShift A T] [R.CommShift T]
   [∀ X : E, (tensorLeft X).CommShift T] [∀ Y : E, (tensorRight Y).CommShift T]
   [∀ X : A, (tensorLeft X).CommShift T] [∀ Y : A, (tensorRight Y).CommShift T]
 
@@ -213,24 +216,25 @@ and the tensorator -- and is the monoidal analogue of `CategoryTheory.Adjunction
 which is likewise a condition and not a theorem. -/
 class CommShift : Prop where
   /-- The tensorator, read in the first variable, commutes with the shift. -/
-  commShift_μNatTransFst (Y : E) : NatTrans.CommShift (μNatTransFst R Y) T
+  commShift_μNatTransFst (Y : E) : CategoryTheory.NatTrans.CommShift (μNatTransFst R Y) T
   /-- The tensorator, read in the second variable, commutes with the shift. -/
-  commShift_μNatTransSnd (X : E) : NatTrans.CommShift (μNatTransSnd R X) T
+  commShift_μNatTransSnd (X : E) : CategoryTheory.NatTrans.CommShift (μNatTransSnd R X) T
 
 attribute [instance] CommShift.commShift_μNatTransFst CommShift.commShift_μNatTransSnd
 
 /-- **The identity functor satisfies the condition.**  Its tensorator is the identity, and the
 two commutations with the shift that the condition compares are then the same one. -/
 instance CommShift.id : CommShift (𝟭 E) T where
-  commShift_μNatTransFst _ := NatTrans.CommShift.of_core fun _ ↦ ⟨by
+  commShift_μNatTransFst _ := CategoryTheory.NatTrans.CommShift.of_core fun _ ↦ ⟨by
     ext
-    simp [μNatTransFst, Functor.commShiftIso_comp_hom_app]⟩
-  commShift_μNatTransSnd _ := NatTrans.CommShift.of_core fun _ ↦ ⟨by
+    simp [μNatTransFst, CategoryTheory.Functor.commShiftIso_comp_hom_app]⟩
+  commShift_μNatTransSnd _ := CategoryTheory.NatTrans.CommShift.of_core fun _ ↦ ⟨by
     ext
-    simp [μNatTransSnd, Functor.commShiftIso_comp_hom_app]⟩
+    simp [μNatTransSnd, CategoryTheory.Functor.commShiftIso_comp_hom_app]⟩
 
 end Functor.LaxMonoidal
 
 end CategoryTheory
 
 end
+end Stacks

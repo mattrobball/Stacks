@@ -93,24 +93,26 @@ takes for the enlargement of `k` there.
 * [Stacks Project, Tag 06Q4](https://stacks.math.columbia.edu/tag/06Q4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (𝒳 𝒯 𝒲 : AlgebraicStacks.{u, w} B S hS) (c : 𝒯 ⟶ 𝒳) (a : 𝒲 ⟶ 𝒳)
   (P W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (hP : IsAlgebraicSpace B S hS P) (hW : IsAlgebraicSpace B S hS W)
   (eP : StacksRepresentableCFG.EquivalenceOver
     (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val.val.p
-    (presheafOfCategories (P ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
   (eW : StacksRepresentableCFG.EquivalenceOver 𝒲.val.val.p
-    (presheafOfCategories (W ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
 
 include hP hW in
 /-- **The projection `𝒯 ×_𝒳 𝒲 ⟶ 𝒲` is flat as a morphism of algebraic spaces.** Let `c : 𝒯 ⟶ 𝒳`
@@ -220,7 +222,7 @@ presheaf-surjectivity they need holds for *every* morphism of spectra of fields,
 having one point and the source at least one; it is produced here by
 `AlgebraicGeometry.Space.presheaf_yoneda_map_of_inverseImage`. -/
 theorem exists_geometricPoint_lift_fieldSpectrum
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (V : BigFppfOver B S hS) (hV : IsFieldObject B S hS V)
     (ρ : V ⟶ (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS) : BigFppfOver B S hS))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -238,11 +240,11 @@ theorem exists_geometricPoint_lift_fieldSpectrum
   obtain ⟨k', hk', ⟨eV⟩⟩ := hV
   let _ : Field k' := hk'
   have hne : Nonempty ((BigFppfOver.toScheme B S hS).obj V) :=
-    ⟨eV.inv.base (Classical.arbitrary (Spec (CommRingCat.of k')))⟩
+    ⟨eV.inv.base (Classical.arbitrary (AlgebraicGeometry.Spec (CommRingCat.of k')))⟩
   have hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj
       (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS) : BigFppfOver B S hS)) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of k)))
-  have hsurj : Surjective ((BigFppfOver.toScheme B S hS).map ρ) := inferInstance
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of k)))
+  have hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map ρ) := inferInstance
   obtain ⟨z', c₀, t, hπ, hfac, himg⟩ :=
     Space.exists_geometricPoint_factorThroughChart B S hS V (yoneda.map ρ)
       (Space.presheaf_yoneda_map_of_inverseImage B S hS inferInstance ρ hsurj)
@@ -255,3 +257,4 @@ theorem exists_geometricPoint_lift_fieldSpectrum
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

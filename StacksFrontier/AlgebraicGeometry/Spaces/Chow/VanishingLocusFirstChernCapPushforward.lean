@@ -49,13 +49,15 @@ second display of step 3 of the proof of Stacks 0ER9, carried to `X`.
 * [Stacks Project, Tag 0ER9](https://stacks.math.columbia.edu/tag/0ER9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -131,3 +133,4 @@ theorem cycleGroupClosedPushforward_firstChernCapCycleMap_vanishingLocusTopCycle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

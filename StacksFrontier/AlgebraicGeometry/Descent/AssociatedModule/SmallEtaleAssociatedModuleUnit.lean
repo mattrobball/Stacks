@@ -25,15 +25,17 @@ of `𝓕` over an open `U` of `S` to its pullback to the open subscheme `U`.
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 private theorem unit_sections_algebra {C : Type*} [Category C] {O₁ O₂ O₃ O₄ : C}
     (a : O₁ ⟶ O₂) (b : O₂ ⟶ O₃) (c : O₃ ⟶ O₄) (su : O₁ ⟶ O₄) (etam : O₄ ⟶ O₃)
@@ -119,3 +121,4 @@ public theorem forget_map_associatedModuleAdjunction_unit_comp_isoSectionsPreshe
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

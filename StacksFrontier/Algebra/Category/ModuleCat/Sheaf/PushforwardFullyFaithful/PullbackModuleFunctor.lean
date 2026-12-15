@@ -97,12 +97,12 @@ is the addition map of the transported module read through the product compariso
 `moduleAdd_map_aux'`. -/
 lemma moduleAddHom_comp_of_map_eq [Φ.Faithful]
     (g : (pullbackModuleFunctor J Φ O).obj G ⟶ (pullbackModuleFunctor J Φ O).obj G')
-    (h : moduleSheaf O G ⟶ moduleSheaf O G')
-    (hmap : Φ.map h = (moduleSheafFunctor (pullbackRingSheaf J Φ O)).map g) :
-    moduleAddHom O G ≫ h = Limits.prod.map h h ≫ moduleAddHom O G' := by
-  have key : moduleAddHom (pullbackRingSheaf J Φ O) ((pullbackModuleFunctor J Φ O).obj G) ≫
+    (h : CategoryTheory.Sheaf.moduleSheaf O G ⟶ CategoryTheory.Sheaf.moduleSheaf O G')
+    (hmap : Φ.map h = (CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ O)).map g) :
+    CategoryTheory.Sheaf.moduleAddHom O G ≫ h = Limits.prod.map h h ≫ CategoryTheory.Sheaf.moduleAddHom O G' := by
+  have key : CategoryTheory.Sheaf.moduleAddHom (pullbackRingSheaf J Φ O) ((pullbackModuleFunctor J Φ O).obj G) ≫
       Φ.map h = Limits.prod.map (Φ.map h) (Φ.map h) ≫
-        moduleAddHom (pullbackRingSheaf J Φ O) ((pullbackModuleFunctor J Φ O).obj G') := by
+        CategoryTheory.Sheaf.moduleAddHom (pullbackRingSheaf J Φ O) ((pullbackModuleFunctor J Φ O).obj G') := by
     rw [hmap]
     exact moduleAddHom_comp_moduleSheafFunctor_map g
   exact comp_eq_of_map_comp_eq Φ (moduleAdd_map_aux' J Φ O G) (moduleAdd_map_aux' J Φ O G')
@@ -117,23 +117,23 @@ The argument is that of `moduleAddHom_comp_of_map_eq`, with `moduleSMul_map_aux'
 product. -/
 lemma moduleSMulHom_comp_of_map_eq [Φ.Faithful]
     (g : (pullbackModuleFunctor J Φ O).obj G ⟶ (pullbackModuleFunctor J Φ O).obj G')
-    (h : moduleSheaf O G ⟶ moduleSheaf O G')
-    (hmap : Φ.map h = (moduleSheafFunctor (pullbackRingSheaf J Φ O)).map g) :
-    moduleSMulHom O G ≫ h =
-      Limits.prod.map (𝟙 (Sheaf.ringSheaf O)) h ≫ moduleSMulHom O G' := by
-  have key := ((congrArg (fun t ↦ moduleSMulHom (pullbackRingSheaf J Φ O)
+    (h : CategoryTheory.Sheaf.moduleSheaf O G ⟶ CategoryTheory.Sheaf.moduleSheaf O G')
+    (hmap : Φ.map h = (CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ O)).map g) :
+    CategoryTheory.Sheaf.moduleSMulHom O G ≫ h =
+      Limits.prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf O)) h ≫ CategoryTheory.Sheaf.moduleSMulHom O G' := by
+  have key := ((congrArg (fun t ↦ CategoryTheory.Sheaf.moduleSMulHom (pullbackRingSheaf J Φ O)
       ((pullbackModuleFunctor J Φ O).obj G) ≫ t) hmap).trans
     (moduleSMulHom_comp_moduleSheafFunctor_map g)).trans
-      (congrArg (fun t ↦ Limits.prod.map (𝟙 (Sheaf.ringSheaf (pullbackRingSheaf J Φ O))) t ≫
-        moduleSMulHom (pullbackRingSheaf J Φ O) ((pullbackModuleFunctor J Φ O).obj G'))
+      (congrArg (fun t ↦ Limits.prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J Φ O))) t ≫
+        CategoryTheory.Sheaf.moduleSMulHom (pullbackRingSheaf J Φ O) ((pullbackModuleFunctor J Φ O).obj G'))
         hmap.symm)
-  have nat : Φ.map (Limits.prod.map (𝟙 (Sheaf.ringSheaf O)) h) ≫
-        Limits.prodComparison Φ (Sheaf.ringSheaf O) (moduleSheaf O G') =
-      Limits.prodComparison Φ (Sheaf.ringSheaf O) (moduleSheaf O G) ≫
-        Limits.prod.map (𝟙 (Φ.obj (Sheaf.ringSheaf O))) (Φ.map h) :=
-    (Limits.prodComparison_natural Φ (𝟙 (Sheaf.ringSheaf O)) h).trans
-      (congrArg (fun t ↦ Limits.prodComparison Φ (Sheaf.ringSheaf O) (moduleSheaf O G) ≫
-        Limits.prod.map t (Φ.map h)) (Φ.map_id (Sheaf.ringSheaf O)))
+  have nat : Φ.map (Limits.prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf O)) h) ≫
+        Limits.prodComparison Φ (CategoryTheory.Sheaf.ringSheaf O) (CategoryTheory.Sheaf.moduleSheaf O G') =
+      Limits.prodComparison Φ (CategoryTheory.Sheaf.ringSheaf O) (CategoryTheory.Sheaf.moduleSheaf O G) ≫
+        Limits.prod.map (𝟙 (Φ.obj (CategoryTheory.Sheaf.ringSheaf O))) (Φ.map h) :=
+    (Limits.prodComparison_natural Φ (𝟙 (CategoryTheory.Sheaf.ringSheaf O)) h).trans
+      (congrArg (fun t ↦ Limits.prodComparison Φ (CategoryTheory.Sheaf.ringSheaf O) (CategoryTheory.Sheaf.moduleSheaf O G) ≫
+        Limits.prod.map t (Φ.map h)) (Φ.map_id (CategoryTheory.Sheaf.ringSheaf O)))
   exact comp_eq_of_map_comp_eq Φ (moduleSMul_map_aux' J Φ O G) (moduleSMul_map_aux' J Φ O G')
     nat key
 
@@ -144,12 +144,12 @@ the original one, so the composite with the forgetful functor to sheaves of sets
 instance faithful_pullbackModuleFunctor [Φ.Faithful] :
     (pullbackModuleFunctor J Φ O).Faithful := by
   have h : (pullbackModuleFunctor J Φ O ⋙
-      moduleSheafFunctor (pullbackRingSheaf J Φ O)).Faithful := by
-    rw [show pullbackModuleFunctor J Φ O ⋙ moduleSheafFunctor (pullbackRingSheaf J Φ O) =
-      moduleSheafFunctor O ⋙ Φ from rfl]
+      CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ O)).Faithful := by
+    rw [show pullbackModuleFunctor J Φ O ⋙ CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ O) =
+      CategoryTheory.Sheaf.moduleSheafFunctor O ⋙ Φ from rfl]
     infer_instance
   exact Functor.Faithful.of_comp (pullbackModuleFunctor J Φ O)
-    (moduleSheafFunctor (pullbackRingSheaf J Φ O))
+    (CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ O))
 
 /-- Transport of sheaves of modules along a fully faithful functor is full. A morphism of
 transported sheaves of modules is a morphism of the `Φ`-images of the underlying sheaves of
@@ -160,7 +160,7 @@ instance full_pullbackModuleFunctor [Φ.Full] [Φ.Faithful] :
     (pullbackModuleFunctor J Φ O).Full where
   map_surjective {G G'} g := by
     refine ⟨homEquivSubtype.symm
-      ⟨Φ.preimage ((moduleSheafFunctor (pullbackRingSheaf J Φ O)).map g),
+      ⟨Φ.preimage ((CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ O)).map g),
         moduleAddHom_comp_of_map_eq Φ O g _ (Φ.map_preimage _),
         moduleSMulHom_comp_of_map_eq Φ O g _ (Φ.map_preimage _)⟩, ?_⟩
     exact hom_ext_moduleSheafFunctor (Φ.map_preimage _)

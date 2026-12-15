@@ -58,13 +58,15 @@ blowup is brought into this shape by the isomorphism-invariance of `P`, which is
 * [Stacks Project, Tag 080L](https://stacks.math.columbia.edu/tag/080L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace StrictTransformProblem
 
@@ -145,3 +147,4 @@ end StrictTransformProblem
 end AlgebraicGeometry
 
 end
+end Stacks

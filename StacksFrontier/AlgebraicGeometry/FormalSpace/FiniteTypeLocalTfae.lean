@@ -52,15 +52,17 @@ sixth item of the source's list is the placeholder "add more here" and states no
 * [Stacks Project, Tag 0ANL](https://stacks.math.columbia.edu/tag/0ANL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Being locally of finite type is local on the source and the target.** For a morphism
 `f : X ⟶ Y` of formal algebraic spaces over `S`, the following are equivalent:
@@ -96,3 +98,4 @@ theorem isLocallyOfFiniteType_tfae {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

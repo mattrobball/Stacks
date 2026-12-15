@@ -77,18 +77,20 @@ and the comparison with the *chosen* fibre product that
 * [Stacks Project, Tag 045B](https://stacks.math.columbia.edu/tag/045B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.OverShriek
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.OverShriek
 open CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03I5 part (2), read through Stacks 04SG.** The lower-shriek extension along the
 structural morphism of `U` of an algebraic space over `U` is an algebraic space over `S`: it is
@@ -185,20 +187,20 @@ consequence of it that the proof uses, namely the one
 `AlgebraicGeometry.Stack.hasRelativeProperty_comp` is the specialisation back to the instance
 form. -/
 theorem prop_comp_of_atlasDescent
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.RespectsIso] [P.IsStableUnderComposition]
     (hatlas : ∀ {X Y : AlgebraicSpaces B S hS} (k : X ⟶ Y) {T : BigFppfOver B S hS}
       {a : yoneda.obj T ⟶ Y.obj},
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a →
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a →
       P (Limits.pullback.snd k (ObjectProperty.homMk a :
         (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ : AlgebraicSpaces B S hS) ⟶ Y)) → P k)
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hg : IsRepresentableByAlgebraicSpaces B S hS g.hom)
@@ -208,9 +210,9 @@ theorem prop_comp_of_atlasDescent
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-            (CatFiberedInGroupoids.homFunctor f))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)))
     (hPg : ∀ (U : BigFppfOver B S hS)
@@ -219,9 +221,9 @@ theorem prop_comp_of_atlasDescent
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒴.val.p 𝒵.val.p z
-            (CatFiberedInGroupoids.homFunctor g))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒴.val.p 𝒵.val.p z
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor g))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) :
     ∀ (U : BigFppfOver B S hS)
@@ -230,9 +232,9 @@ theorem prop_comp_of_atlasDescent
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒵.val.p z
-            (CatFiberedInGroupoids.homFunctor (f ≫ g)))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒵.val.p z
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (f ≫ g)))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨F, hF⟩)) := by
@@ -304,12 +306,12 @@ site of `S` are representable by algebraic spaces and have the relative property
 03YK, then so does their composite. -/
 @[stacks 045B]
 theorem hasRelativeProperty_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, t} B S hS)]
     [P.IsStableUnderComposition]
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hg : IsRepresentableByAlgebraicSpaces B S hS g.hom)
@@ -326,3 +328,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

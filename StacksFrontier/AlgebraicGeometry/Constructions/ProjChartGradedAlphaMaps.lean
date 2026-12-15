@@ -68,7 +68,7 @@ are then at the spelling that lemma applies at.
 
 open CategoryTheory TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading twistingSheaf)
 open Stacks.AlgebraicGeometry.ProjChartAlphaInstance (pullbackDegreeSection)
 open Stacks.AlgebraicGeometry.ProjChartFullGraded (GradedSections)
 open Stacks.AlgebraicGeometry.ProjChartGradedAlphaMatch (alphaVeronese alphaVeronese_hom_app_top
@@ -78,7 +78,7 @@ open Stacks.AlgebraicGeometry.ProjChartGradedDivision (chartSection chartSection
 open Stacks.AlgebraicGeometry.ProjChartGradedVeronese (gluedVeronese)
 open Stacks.AlgebraicGeometry.ProjTwistAwayPiece (sectionsTwistEquivGradedPiece
   coe_sectionsTwistEquivGradedPiece_degreeSection)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
 open Stacks.AlgebraicGeometry.ProjVeroneseRestrict (mem_graded_of_eq)
 open Stacks.GradedLocalization (gradedPiece smul_mem_gradedPiece)
 open Stacks.NonvanishingOpen (nonvanishingOpen)

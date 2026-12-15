@@ -33,9 +33,10 @@ The identification of the locus itself is the determinantal description of the r
 minors along the map to the residue field, `StacksDraft.MinorRank.minorIdeal_map`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Topology
+open _root_.Topology
 
 namespace StacksDraft.MinorRank
 
@@ -112,3 +113,4 @@ theorem isConstructible_rank_eq {R : Type*} [CommRing R] {b a : ℕ}
 end StacksDraft.MinorRank
 
 end
+end Stacks

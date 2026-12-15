@@ -29,6 +29,7 @@ and then `hasFiniteCoproducts_of_has_binary_and_initial` and
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Limits
@@ -55,3 +56,4 @@ theorem hasFiniteColimits_tfae (C : Type*) [Category C] :
   tfae_finish
 
 end CategoryTheory.Limits
+end Stacks

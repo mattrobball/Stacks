@@ -40,9 +40,10 @@ which they become free, the sections over such a basic open being the correspond
 * [Stacks Project, Tag 00NW](https://stacks.math.columbia.edu/tag/00NW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -71,8 +72,9 @@ private noncomputable def basisOfLocalizationAway {R : Type u} [CommRing R] {A :
 /-! ### A basis gives a coproduct decomposition -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The global section of the restriction of `G` to the slice at a chart `U` determined by a
@@ -111,7 +113,7 @@ sections over every affine chart below it.**  The base change comparison is bije
 carries the base change of a basis to the restricted basis. -/
 private noncomputable def basisChartRestrict (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {U V : SmallEtale B S hS F}
-    (hU : IsAffine (chartScheme U)) (hV : IsAffine (chartScheme V)) (f : V ⟶ U) {I : Type*}
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (f : V ⟶ U) {I : Type*}
     (b : Module.Basis I (chartRing B S hS F hF U) (G.val.obj (op U))) :
     Module.Basis I (chartRing B S hS F hF V) (G.val.obj (op V)) :=
   letI := chartAlgebra (hF := hF) f
@@ -122,7 +124,7 @@ private noncomputable def basisChartRestrict (G : Modules.{u, u} B S hS F hF)
 
 private theorem basisChartRestrict_apply (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {U V : SmallEtale B S hS F}
-    (hU : IsAffine (chartScheme U)) (hV : IsAffine (chartScheme V)) (f : V ⟶ U) {I : Type*}
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (f : V ⟶ U) {I : Type*}
     (b : Module.Basis I (chartRing B S hS F hF U) (G.val.obj (op U))) (i : I) :
     basisChartRestrict B S hS F hF G hG hU hV f b i = chartRestrictLinear G f (b i) := by
   let := chartAlgebra (hF := hF) f
@@ -139,16 +141,16 @@ coproduct by `Stacks.Sites.bijective_freeSectionsMap`, since an affine chart is 
 object, and the module by the restricted basis. -/
 private theorem bijective_freeChartComparison_app (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) (U : SmallEtale B S hS F)
-    (hU : IsAffine (chartScheme U)) {I : Type u}
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) {I : Type u}
     (b : Module.Basis I (chartRing B S hS F hF U) (G.val.obj (op U)))
-    (V : Over U) (hV : IsAffine (chartScheme V.left)) :
+    (V : Over U) (hV : AlgebraicGeometry.IsAffine (chartScheme V.left)) :
     Function.Bijective
       ((freeChartComparison B S hS F hF G U (fun i => b i)).val.app (op V)).hom := by
   classical
   have hfs : Function.Bijective (Stacks.Sites.freeSectionsMap
       (R := SmallEtale.sliceRingSheaf B S hS F hF U) I (op V)).hom :=
     Stacks.Sites.bijective_freeSectionsMap I V
-      (GrothendieckTopology.isQuasiCompactObject_over _ V
+      (CategoryTheory.GrothendieckTopology.isQuasiCompactObject_over _ V
         (isQuasiCompactObject_of_isAffine B S hS F V.left hV))
   let b' : Module.Basis I ((SmallEtale.sliceRingSheaf B S hS F hF U).obj.obj (op V))
       ((SmallEtale.sliceModule B S hS F hF U G).val.obj (op V)) :=
@@ -179,7 +181,7 @@ copies of the structure sheaf.**  The comparison morphism attached to the basis 
 the sections over the affine charts below, which cover, so it is an isomorphism. -/
 theorem exists_isColimitCofan_of_basis (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) (U : SmallEtale B S hS F)
-    (hU : IsAffine (chartScheme U)) {r : ℕ}
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) {r : ℕ}
     (b : Module.Basis (Fin r) (chartRing B S hS F hF U) (G.val.obj (op U))) :
     ∃ ι : ∀ _ : Fin r, SheafOfModules.unit (SmallEtale.sliceRingSheaf B S hS F hF U) ⟶
         SmallEtale.sliceModule B S hS F hF U G,
@@ -204,7 +206,7 @@ theorem exists_isColimitCofan_of_basis (G : Modules.{u, u} B S hS F hF)
 presieve on an étale chart. -/
 def basisPresieve (G : Modules.{u, u} B S hS F hF) (r : ℕ) (U : SmallEtale B S hS F) :
     Presieve U :=
-  fun V _ => IsAffine (chartScheme V) ∧
+  fun V _ => AlgebraicGeometry.IsAffine (chartScheme V) ∧
     Nonempty (Module.Basis (Fin r) (chartRing B S hS F hF V) (G.val.obj (op V)))
 
 include hF in
@@ -215,7 +217,7 @@ such a basic-open chart are the corresponding localization, by
 `AlgebraicGeometry.Space.isLocalizedModule_chartRestrictLinear_openChart_basicOpen`. -/
 theorem basisPresieve_mem_topology_of_isFiniteLocallyFreeOfRank
     (G : Modules.{u, u} B S hS F hF) (hG : IsCartesianOnAffineCharts G) (r : ℕ)
-    (U : SmallEtale B S hS F) (hU : IsAffine (chartScheme U))
+    (U : SmallEtale B S hS F) (hU : AlgebraicGeometry.IsAffine (chartScheme U))
     (hflf : Module.IsFiniteLocallyFreeOfRank (chartRing B S hS F hF U)
       (G.val.obj (op U)) r) :
     Sieve.generate (basisPresieve B S hS F hF G r U) ∈ SmallEtale.topology B S hS F U := by
@@ -238,7 +240,7 @@ theorem basisPresieve_mem_topology_of_isFiniteLocallyFreeOfRank
         (openChartInclusion B S hS F U ((chartScheme U).basicOpen (g i)))) (hb i).some⟩
   refine smallEtale_sieve_of_pointwise_covering B S hS F U _ fun z => ?_
   have hz : z ∈ (⨆ i ∈ Set.range g, (chartScheme U).basicOpen i) :=
-    (iSup_basicOpen_of_span_eq_top (X := chartScheme U) ⊤ (Set.range g) hspan).ge
+    (AlgebraicGeometry.iSup_basicOpen_of_span_eq_top (X := chartScheme U) ⊤ (Set.range g) hspan).ge
       (show z ∈ (⊤ : (chartScheme U).Opens) from trivial)
   simp only [TopologicalSpace.Opens.mem_iSup, Set.mem_range] at hz
   obtain ⟨a, ⟨i, rfl⟩, hi⟩ := hz
@@ -256,7 +258,7 @@ theorem basisPresieve_mem_topology_of_freeRankPresieve (G : Modules.{u, u} B S h
     (hG : IsCartesianOnAffineCharts G) (r : ℕ)
     (h : ∀ U : SmallEtale B S hS F,
       Sieve.generate (fun (V : SmallEtale B S hS F) (_ : V ⟶ U) =>
-        IsAffine (chartScheme V) ∧
+        AlgebraicGeometry.IsAffine (chartScheme V) ∧
           Module.IsFiniteLocallyFreeOfRank (chartRing B S hS F hF V)
             (G.val.obj (op V)) r) ∈ SmallEtale.topology B S hS F U)
     (U : SmallEtale B S hS F) :
@@ -282,7 +284,7 @@ theorem isFiniteLocallyFreeOfRank_of_freeRankPresieve (G : Modules.{u, u} B S hS
     (hG : IsCartesianOnAffineCharts G) (r : ℕ)
     (h : ∀ U : SmallEtale B S hS F,
       Sieve.generate (fun (V : SmallEtale B S hS F) (_ : V ⟶ U) =>
-        IsAffine (chartScheme V) ∧
+        AlgebraicGeometry.IsAffine (chartScheme V) ∧
           Module.IsFiniteLocallyFreeOfRank (chartRing B S hS F hF V)
             (G.val.obj (op V)) r) ∈ SmallEtale.topology B S hS F U) :
     RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS F hF) G r := by
@@ -309,7 +311,7 @@ theorem isFiniteLocallyFreeOfRank_iff_freeRankPresieve (G : Modules.{u, u} B S h
     RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS F hF) G r ↔
       ∀ U : SmallEtale B S hS F,
         Sieve.generate (fun (V : SmallEtale B S hS F) (_ : V ⟶ U) =>
-          IsAffine (chartScheme V) ∧
+          AlgebraicGeometry.IsAffine (chartScheme V) ∧
             Module.IsFiniteLocallyFreeOfRank (chartRing B S hS F hF V)
               (G.val.obj (op V)) r) ∈ SmallEtale.topology B S hS F U :=
   ⟨freeRankPresieve_mem_topology_of_isFiniteLocallyFreeOfRank B S hS F hF G r,
@@ -318,3 +320,4 @@ theorem isFiniteLocallyFreeOfRank_iff_freeRankPresieve (G : Modules.{u, u} B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

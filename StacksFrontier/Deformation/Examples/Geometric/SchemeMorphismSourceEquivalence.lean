@@ -28,9 +28,10 @@ onto the deformations of `X`.
 * [Stacks Project, Tag 0E3T](https://stacks.math.columbia.edu/tag/0E3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -50,7 +51,7 @@ theorem exists_pushforwardTarget_isPullback_of_specialFibre
     {iX : X ⟶ U} {qX : X ⟶ baseSpec (residueFieldBase Λ k)}
     (hcart : IsPullback iX qX p (residueSpecMap A))
     (fXY : X ⟶ Y) (qY : Y ⟶ baseSpec (residueFieldBase Λ k)) (hf : fXY ≫ qY = qX)
-    (h0 : IsIso (C := Y.Modules) (Scheme.Modules.unitToPushforwardUnit fXY))
+    (h0 : IsIso (C := Y.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit fXY))
     (hR : IsZero (((Scheme.Modules.pushforward fXY).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf))) :
     ∃ (V : Scheme.{u}) (pV : V ⟶ baseSpec A) (g : U ⟶ V) (iY : Y ⟶ V),
@@ -69,7 +70,7 @@ theorem exists_pushforwardTarget_isPullback_of_specialFibre
   have : IsClosedImmersion iY := hiYt.1
   obtain ⟨hflat, hkY⟩ :=
     Stacks.BaseAdicFiltration.flat_and_ker_eq_baseIdeal_of_specialFibre p pV iX iY fXY g
-      hgp (Scheme.isIso_unitToPushforwardUnit_of_isIso_c g hgc) hkm hsq h0 hR
+      hgp (AlgebraicGeometry.Scheme.isIso_unitToPushforwardUnit_of_isIso_c g hgc) hkm hsq h0 hR
   have htgt : IsPullback iY qY pV (residueSpecMap A) :=
     isPullback_of_ker_eq_baseIdeal_of_eq pV iY qY hiYq rfl hkY
   refine ⟨V, pV, g, iY, hflat, hgp, htgt, IsPullback.of_right ?_ hsq.symm htgt.flip⟩
@@ -85,7 +86,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- If `f_*𝒪_X = 𝒪_Y` and `R¹f_*𝒪_X = 0`, every deformation of `X` is the source of a
 deformation of `f`: the source-forgetful functor is essentially surjective. -/
 theorem schemeMorphismSourceForgetful_essSurj_of_specialFibre
-    (h0 : IsIso (C := Y.Modules) (Scheme.Modules.unitToPushforwardUnit f))
+    (h0 : IsIso (C := Y.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit f))
     (hR : IsZero (((Scheme.Modules.pushforward f).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf))) :
     (schemeMorphismSourceForgetful f pX pY hf).EssSurj where
@@ -121,7 +122,7 @@ target of a deformation of `f` is an equivalence from the deformation category o
 deformation category of `X`. -/
 @[stacks 0E3X]
 theorem schemeMorphismSourceForgetful_isEquivalence_of_specialFibre
-    (h0 : IsIso (C := Y.Modules) (Scheme.Modules.unitToPushforwardUnit f))
+    (h0 : IsIso (C := Y.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit f))
     (hR : IsZero (((Scheme.Modules.pushforward f).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf))) :
     (schemeMorphismSourceForgetful f pX pY hf).IsEquivalence where
@@ -134,3 +135,4 @@ end SourceForgetful
 end Deformation.Examples
 
 end
+end Stacks

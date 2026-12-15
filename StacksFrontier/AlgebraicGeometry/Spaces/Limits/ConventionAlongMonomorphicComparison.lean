@@ -29,15 +29,17 @@ This applies to systems of closed subspaces of base changes of `D`, such as the 
 * [Stacks Project, Tag 07SD](https://stacks.math.columbia.edu/tag/07SD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The chapter's convention passes along a monomorphic comparison.** Let `t : E ⟶ D` be a
 morphism of cofiltered inverse systems of presheaves, `D` with affine transition morphisms and
@@ -115,7 +117,7 @@ theorem SiteContainsBaseChangeLimits.of_mono_lift {I : Type u} [Category.{u} I] 
       (yoneda (C := BigFppfOver B S hS)).mono_of_mono_map this
     infer_instance
   -- the limit of the schemes of the base changes of `D`, inside the site
-  have hWDaff : ∀ k, IsAffine ((underlyingDiagram (WD ⋙ BigAffineFppf.inclusion B S hS)).obj k) :=
+  have hWDaff : ∀ k, AlgebraicGeometry.IsAffine ((underlyingDiagram (WD ⋙ BigAffineFppf.inclusion B S hS)).obj k) :=
     fun k => (WD.obj k).property
   have := CofilteredLimit.hasLimit_of_isAffine
     (underlyingDiagram (WD ⋙ BigAffineFppf.inclusion B S hS))
@@ -138,3 +140,4 @@ theorem SiteContainsBaseChangeLimits.of_mono_lift {I : Type u} [Category.{u} I] 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

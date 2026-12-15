@@ -54,7 +54,7 @@ public theorem not_isAssociatedPoint_pushforward_of_not_mem_range {X S : Scheme.
     (hs : s ∉ Set.range f) :
     ¬ Stacks.Divisors.IsAssociatedPoint ((Scheme.Modules.pushforward f).obj F) s := fun h =>
   WeakAssPushforward.not_isWeaklyAssociatedPoint_pushforward_of_not_mem_range f F s hs
-    (_root_.AlgebraicGeometry.associatedPoints_subset_weaklyAssociatedPoints _ h)
+    (associatedPoints_subset_weaklyAssociatedPoints _ h)
 
 end Stacks.AlgebraicGeometry.PushforwardRegularity
 

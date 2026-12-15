@@ -78,7 +78,7 @@ universe u
 namespace Stacks.AlgebraicGeometry.GradedProperCohomology
 
 variable {X : Scheme.{u}}
-  {𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf} [𝓑.IsCommutative]
+  {𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf} [𝓑.IsCommutative]
 
 /-! ### The total module over the ungraded realization -/
 
@@ -86,9 +86,9 @@ variable {X : Scheme.{u}}
 realization `𝓑.ungradedSheaf`.** This is the object [Stacks, Tag 01SB] turns into the module
 `ℱ'` on the relative spectrum `X' = Spec_X(𝓑)` with `π_* ℱ' ≅ ⨁ₙ ℱₙ`, which is what the proof
 of [Stacks, Tag 0897] needs and what an `𝒪_X`-module cannot supply. -/
-abbrev ungradedTotalModule (F : _root_.SheafOfModules.GradedModule 𝓑) :
+abbrev ungradedTotalModule (F : SheafOfModules.GradedModule 𝓑) :
     _root_.SheafOfModules.{u} 𝓑.ungradedSheaf :=
-  _root_.SheafOfModules.GradedModule.ungradedSheaf F
+  SheafOfModules.GradedModule.ungradedSheaf F
 
 /-- **The `𝒪_X`-module underlying the total module is `totalModule F = ∐ₙ ℱₙ`**, the coproduct
 of the homogeneous pieces over all of `ℤ`.
@@ -97,11 +97,11 @@ There is no hypothesis: the direct sum over `ℤ` of the homogeneous sections is
 presheaf total module whose sheafification `ungradedTotalModule` is, so the identification is
 `Stacks.sheafifyDirectSumIso` followed by
 `SheafOfModules.GradedModule.directSumIsoUngradedSheaf`. -/
-def totalModuleIsoUngradedTotalModule (F : _root_.SheafOfModules.GradedModule 𝓑) :
+def totalModuleIsoUngradedTotalModule (F : SheafOfModules.GradedModule 𝓑) :
     totalModule F ≅
       (_root_.SheafOfModules.restrictScalars.{u} 𝓑.ungradedStructureMap).obj
         (ungradedTotalModule F) :=
-  _root_.SheafOfModules.GradedModule.coprodIntIsoUngradedSheaf F
+  SheafOfModules.GradedModule.coprodIntIsoUngradedSheaf F
 
 /-! ### Quasi-coherence -/
 
@@ -110,7 +110,7 @@ omit [𝓑.IsCommutative] in
 is.** The grading is by `ℤ`, which lies in the universe of the scheme only when that universe is
 `0`, so the index type is shrunk by
 `Stacks.Cohomology.FormalFunctions.isQuasicoherent_coprod_of_small`. -/
-theorem isQuasicoherent_totalModule (F : _root_.SheafOfModules.GradedModule 𝓑)
+theorem isQuasicoherent_totalModule (F : SheafOfModules.GradedModule 𝓑)
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent) :
     (totalModule F).IsQuasicoherent :=
   Stacks.Cohomology.FormalFunctions.isQuasicoherent_coprod_of_small
@@ -124,7 +124,7 @@ The `𝒪_X`-module underlying it is the coproduct of the pieces
 (`isQuasicoherent_totalModule`); [Stacks, Tag 0H88] then reads that as quasi-coherence over
 `𝓑.ungradedSheaf`, its hypothesis being that `𝓑.ungradedSheaf` is itself quasi-coherent as an
 `𝒪_X`-module. -/
-theorem isQuasicoherent_ungradedTotalModule (F : _root_.SheafOfModules.GradedModule 𝓑)
+theorem isQuasicoherent_ungradedTotalModule (F : SheafOfModules.GradedModule 𝓑)
     (h𝓑 : ((_root_.SheafOfModules.restrictScalars.{u} 𝓑.ungradedStructureMap).obj
       (_root_.SheafOfModules.unit 𝓑.ungradedSheaf)).IsQuasicoherent)
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent) :
@@ -154,7 +154,7 @@ theorem isQuasicoherent_ungradedTotalModule_of_algebraSheaf
       (b : (𝓑.piece j).val.obj W), HEq ((𝓑.mul i j).app W a b) ((𝓑.mul j i).app W b a))
     (h𝓑 : Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent
       (Stacks.RelativeSpec.gradedAlgebraSheaf X 𝓑 hc))
-    (F : _root_.SheafOfModules.GradedModule 𝓑)
+    (F : SheafOfModules.GradedModule 𝓑)
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent) :
     (ungradedTotalModule F).IsQuasicoherent :=
   isQuasicoherent_ungradedTotalModule F h𝓑 hqc

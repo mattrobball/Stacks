@@ -59,11 +59,13 @@ of `A` into the common field.
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory Polynomial
 
 universe u
 
 namespace Ring.SemilocalDVRGluingSituation
+open scoped _root_.Ring
 
 private lemma inv_mem_of_isUnit {K : Type*} [Field K] {T : Subring K} {x : T}
     (hx : IsUnit x) : (x : K)⁻¹ ∈ T := by
@@ -116,7 +118,7 @@ private lemma exists_unit_quad_mem_jacobson {A : Type*} [CommRing A]
     ∃ y : A, IsUnit y ∧ x ^ 2 - x * y ∈ Ring.jacobson A := by
   classical
   let f : MaximalSpectrum A → Ideal A := fun p => p.asIdeal
-  have hf : Pairwise (fun p q => IsCoprime (f p) (f q)) := fun p q hpq =>
+  have hf : _root_.Pairwise (fun p q => IsCoprime (f p) (f q)) := fun p q hpq =>
     p.isCoprime_of_ne (by simpa [f] using hpq)
   let z : MaximalSpectrum A → A := fun p => if x ∈ p.asIdeal then 1 else x
   obtain ⟨y, hy⟩ := Ideal.exists_forall_sub_mem_ideal hf z
@@ -639,3 +641,4 @@ public theorem tensorProductTo_bijective_of_unit_not_mem_R
   exact eTotal.bijective
 
 end Ring.SemilocalDVRGluingSituation
+end Stacks

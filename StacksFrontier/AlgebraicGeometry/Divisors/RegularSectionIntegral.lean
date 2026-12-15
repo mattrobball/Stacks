@@ -60,16 +60,18 @@ construction has; the compatible family of its restrictions is built inside the 
 * [Stacks Project, Tag 0B40](https://stacks.math.columbia.edu/tag/0B40)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.TorsionQuasicoherent
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsIntegral X] (L : X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
 
 include L in
@@ -82,7 +84,7 @@ private theorem eq_zero_of_germ_genericPoint_eq_zero (U : X.affineOpens) [Nonemp
     s = 0 := by
   have := isQuasicoherent_of_isInvertible L
   obtain ⟨b, hb, hbs⟩ := exists_ne_zero_smul_eq_zero L U.property hs
-  have : IsDomain Γ(X, U.val) := IsIntegral.component_integral U.val
+  have : IsDomain Γ(X, U.val) := AlgebraicGeometry.IsIntegral.component_integral U.val
   have hba : b * e s = 0 := by rw [← smul_eq_mul, ← map_smul, hbs, map_zero]
   have hes : e s = 0 := (mul_eq_zero.mp hba).resolve_left hb
   simpa using e.injective (by simpa using hes)
@@ -138,14 +140,14 @@ theorem eq_of_smul_map_le_top_eq_of_isIntegral (s : Γ(L, ⊤)) (hs : s ≠ 0)
     refine hs (eq_zero_of_map_le_top_eq_zero_of_isIntegral L s (U := U.val) (e.injective ?_))
     rw [map_zero, ← hadef, h0]
   have hres := congrArg (fun z : Γ(L, T) => L.presheaf.map (homOfLE hUT).op z) hrt
-  simp only [Scheme.Modules.map_smul, Scheme.Modules.map_map_le_top L s hUT] at hres
+  simp only [AlgebraicGeometry.Scheme.Modules.map_smul, Scheme.Modules.map_map_le_top L s hUT] at hres
   have hcoord (q : Γ(X, U.val)) :
       e (q • L.presheaf.map (homOfLE (le_top : U.val ≤ ⊤)).op s) = q * a := by
     rw [map_smul, hadef, smul_eq_mul]
   have hprod : (X.presheaf.map (homOfLE hUT).op).hom r * a =
       (X.presheaf.map (homOfLE hUT).op).hom t * a := by
     simpa only [hcoord] using congrArg e hres
-  have : IsDomain Γ(X, U.val) := IsIntegral.component_integral U.val
+  have : IsDomain Γ(X, U.val) := AlgebraicGeometry.IsIntegral.component_integral U.val
   rw [← congrArg (fun φ => φ r) (X.presheaf.germ_res (homOfLE hUT) x hxU),
     ← congrArg (fun φ => φ t) (X.presheaf.germ_res (homOfLE hUT) x hxU)]
   exact congrArg (X.presheaf.germ U.val x hxU).hom (mul_right_cancel₀ ha hprod)
@@ -194,7 +196,7 @@ theorem injective_stalkFunctor_map_unitHomEquiv_symm_of_eval_top_ne_zero (s : L.
     (hs : s.eval (op ⊤) ≠ 0) (x : X) :
     Function.Injective (ConcreteCategory.hom
       ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-        ((Scheme.Modules.toPresheaf X).map (L.unitHomEquiv.symm s)))) :=
+        ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map (L.unitHomEquiv.symm s)))) :=
   TopCat.Presheaf.stalkFunctor_map_injective_of_app_injective
     (fun U => Scheme.Modules.injective_unitHomEquiv_symm_app_of_isRegularSection L s
       (isRegularSection_of_eval_top_ne_zero L s hs) U) x
@@ -202,3 +204,4 @@ theorem injective_stalkFunctor_map_unitHomEquiv_symm_of_eval_top_ne_zero (s : L.
 end AlgebraicGeometry
 
 end
+end Stacks

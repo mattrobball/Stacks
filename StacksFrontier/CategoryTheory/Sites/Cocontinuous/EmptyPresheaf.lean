@@ -42,6 +42,7 @@ Tags covered: 04B6.
 
 @[expose] public section
 
+namespace Stacks
 namespace StacksSheafTheoreticallyEmpty
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -184,3 +185,4 @@ theorem isIso_map_emptyPresheafTo_of_hom [HasWeakSheafify J (Type u)] {U U' : C}
           (nonempty_sheafify_emptyPresheaf_of_isIso J h))))
 
 end StacksSheafTheoreticallyEmpty
+end Stacks

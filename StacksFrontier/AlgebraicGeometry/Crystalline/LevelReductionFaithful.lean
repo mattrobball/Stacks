@@ -81,6 +81,7 @@ the four items of [Stacks, Tag 07JG].
 * [Stacks Project, Tag 07KI](https://stacks.math.columbia.edu/tag/07KI)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -90,7 +91,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u uI
 
@@ -227,3 +228,5 @@ theorem LevelReduction07JG.faithful_functor07JG [IsAffine S.X] [IsAffine S.S.sch
     (R.toLevelComparison07JG.faithful_functor_of_surjective_step hdet hstep)
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end Stacks

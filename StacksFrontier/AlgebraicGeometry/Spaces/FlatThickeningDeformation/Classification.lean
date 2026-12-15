@@ -36,20 +36,22 @@ proof (`Deformation.autMulEquivAmbientSolution`), whose automorphisms are `Ext�
 * [Stacks Project, Tag 0D17](https://stacks.math.columbia.edu/tag/0D17)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
 attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t u
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val) {X : AlgebraicSpaces B S hS}
   (f : X ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))
@@ -72,7 +74,7 @@ variable {f} in
 solution of `D` (`Deformation.autMulEquivAmbientSolution`), which is `Ext⁰` by Stacks 08UG
 (`solutionAutMulEquivExtZero`). -/
 def Deformation.autMulEquivNaiveCotangentExtZero (D : Deformation f) :
-    Aut D ≃* Multiplicative (DerivedCategory.Ext
+    Aut D ≃* Multiplicative (CategoryTheory.DerivedCategory.Ext
       (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
       ((DerivedCategory.singleFunctor _ 0).obj (liftedPulledBackConormal hZ f)) 0) :=
   (Deformation.autMulEquivAmbientSolution hZ D).trans
@@ -103,10 +105,10 @@ with `Ext¹`; the natural action of the source, characterised by the obstruction
 theorem classes_addTorsor_and_autMulEquiv (hf : IsFlat B S hS f.hom)
     (hD : Nonempty (Deformation f)) :
     Nonempty (AddTorsor
-        (DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
+        (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
           ((DerivedCategory.singleFunctor _ 0).obj (liftedPulledBackConormal hZ f)) 1)
         (Classes f)) ∧
-      ∀ D : Deformation f, Nonempty (Aut D ≃* Multiplicative (DerivedCategory.Ext
+      ∀ D : Deformation f, Nonempty (Aut D ≃* Multiplicative (CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
         ((DerivedCategory.singleFunctor _ 0).obj (liftedPulledBackConormal hZ f)) 0)) :=
   ⟨classes_addTorsor hZ f hf hD.some, fun D => ⟨D.autMulEquivNaiveCotangentExtZero hZ⟩⟩
@@ -114,3 +116,4 @@ theorem classes_addTorsor_and_autMulEquiv (hf : IsFlat B S hS f.hom)
 end AlgebraicGeometry.Space.FlatThickeningDeformation
 
 end
+end Stacks

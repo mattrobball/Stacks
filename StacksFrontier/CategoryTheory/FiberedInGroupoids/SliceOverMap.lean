@@ -29,23 +29,26 @@ the object `X/Y` and `Over.map g` is the corresponding localization functor
 * [Stacks Project, Tag 09WW](https://stacks.math.columbia.edu/tag/09WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮]
 
 /-- A category over the slice `𝒞/X` is fibred in groupoids there exactly when, viewed over the
 slice `𝒞/Y` along `g : X ⟶ Y`, it is fibred in groupoids over `𝒞/Y`. -/
-theorem isFiberedInGroupoids_comp_overMap_iff {X Y : 𝒞} (g : X ⟶ Y) (p : 𝒮 ⥤ Over X) :
-    (p ⋙ Over.map g).IsFiberedInGroupoids ↔ p.IsFiberedInGroupoids := by
-  refine ⟨fun h => IsFiberedInGroupoids.of_comp_over X (p ⋙ Over.forget X) p rfl ?_,
-    fun h => IsFiberedInGroupoids.comp p (Over.map g) h (.over_map g)⟩
+theorem isFiberedInGroupoids_comp_overMap_iff {X Y : 𝒞} (g : X ⟶ Y) (p : 𝒮 ⥤ CategoryTheory.Over X) :
+    (IsFiberedInGroupoids (p ⋙ CategoryTheory.Over.map g)) ↔ (IsFiberedInGroupoids p) := by
+  refine ⟨fun h => IsFiberedInGroupoids.of_comp_over X (p ⋙ CategoryTheory.Over.forget X) p rfl ?_,
+    fun h => IsFiberedInGroupoids.comp p (CategoryTheory.Over.map g) h (.over_map g)⟩
   have h₂ := IsFiberedInGroupoids.comp _ _ h (IsFiberedInGroupoids.over_forget Y)
-  rwa [Functor.assoc, Over.mapForget_eq g] at h₂
+  rwa [CategoryTheory.Functor.assoc, CategoryTheory.Over.mapForget_eq g] at h₂
 
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -78,17 +78,19 @@ scheme strict transform lives, so the two strict transforms are modules on the s
 * [Stacks Project, Tag 0863](https://stacks.math.columbia.edu/tag/0863)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of the underlying presheaves of algebraic spaces (instance search times out
 without this shortcut). -/
@@ -102,7 +104,7 @@ variable {Y 𝔅 𝔅' : AlgebraicSpaces B S hS} (f : Y ⟶ 𝔅) (b : 𝔅' ⟶
   (cV : SmallEtale B S hS Y.obj) {W W' : BigFppfOver B S hS}
   (cW : yoneda.obj W ⟶ 𝔅.obj) (cW' : yoneda.obj W' ⟶ 𝔅'.obj)
   (p : cV.obj.left ⟶ W) (b₀ : W' ⟶ W)
-  (hT : B.Contains (pullback ((BigFppfOver.toScheme B S hS).map p)
+  (hT : B.Contains (Limits.pullback ((BigFppfOver.toScheme B S hS).map p)
     ((BigFppfOver.toScheme B S hS).map b₀)))
 
 /-- The fibre product `V ×_W W'` of two objects of the big fppf site over a third, built on the
@@ -177,8 +179,8 @@ section Criteria
 
 /-- A morphism of modules on a scheme which is surjective on the sections over every affine open
 is an epimorphism: the affine opens form a basis, so the morphism is locally surjective. -/
-theorem epi_of_surjective_app_isAffineOpen {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N)
-    (h : ∀ U : X.Opens, IsAffineOpen U → Function.Surjective (φ.app U)) : Epi φ := by
+theorem epi_of_surjective_app_isAffineOpen {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N)
+    (h : ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U → Function.Surjective (φ.app U)) : Epi φ := by
   apply (SheafOfModules.toSheaf.{u} X.ringCatSheaf).epi_of_epi_map
   apply (TopCat.Sheaf.isLocallySurjective_iff_epi (X := X.carrier)
     ((SheafOfModules.toSheaf.{u} X.ringCatSheaf).map φ)).mp
@@ -196,7 +198,7 @@ epimorphism as soon as the morphism is surjective on the sections over the chart
 the affine opens of the chart. -/
 theorem epi_pushforward_chartRestrictionSheafHom_map {N N' : Modules.{u, u} B S hS X.obj X.property}
     (φ : N ⟶ N')
-    (h : ∀ O : (chartScheme U).Opens, IsAffineOpen O →
+    (h : ∀ O : (chartScheme U).Opens, AlgebraicGeometry.IsAffineOpen O →
       Function.Surjective (φ.val.app (op ((chartOpens B S hS U).obj O)))) :
     Epi ((SheafOfModules.pushforward.{u} (chartRestrictionSheafHom B S hS X.property U)).map φ) :=
   epi_of_surjective_app_isAffineOpen _ fun O hO => h O hO
@@ -208,10 +210,10 @@ theorem mono_restrictFunctor_pushforward_chartRestrictionSheafHom_map
     {N N' : Modules.{u, u} B S hS X.obj X.property} (φ : N ⟶ N') (O : (chartScheme U).Opens)
     (h : ∀ O' : (chartScheme U).Opens, O' ≤ O →
       Function.Injective (φ.val.app (op ((chartOpens B S hS U).obj O')))) :
-    Mono ((Scheme.Modules.restrictFunctor O.ι).map
+    Mono ((AlgebraicGeometry.Scheme.Modules.restrictFunctor O.ι).map
       ((SheafOfModules.pushforward.{u} (chartRestrictionSheafHom B S hS X.property U)).map φ)) :=
   Stacks.RegularSequence.mono_of_injective_app _ fun O' =>
-    h _ (O.ι.image_le_opensRange O' |>.trans_eq (Scheme.Opens.opensRange_ι O))
+    h _ (O.ι.image_le_opensRange O' |>.trans_eq (AlgebraicGeometry.Scheme.Opens.opensRange_ι O))
 
 /-- The unit of the restriction to an open `O` of the chart is a monomorphism on the direct image
 of a module as soon as a section over a chart cut out by an open which vanishes on the part of
@@ -221,7 +223,7 @@ theorem mono_restrictAdjunction_unit_app_pushforward_chartRestrictionSheafHom
     (h : ∀ (O' : (chartScheme U).Opens) (s : N.val.obj (op ((chartOpens B S hS U).obj O'))),
       N.val.map ((chartOpens B S hS U).map (homOfLE (O.ι.image_preimage_le O'))).op s = 0 →
         s = 0) :
-    Mono ((Scheme.Modules.restrictAdjunction O.ι).unit.app
+    Mono ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction O.ι).unit.app
       ((SheafOfModules.pushforward.{u} (chartRestrictionSheafHom B S hS X.property U)).obj N)) :=
   Stacks.RegularSequence.mono_of_injective_app _ fun O' =>
     (injective_iff_map_eq_zero _).mpr (h O')
@@ -264,13 +266,13 @@ theorem exists_comp_chartOpens_map_eq {T : SmallEtale B S hS F}
     (i : U'' ⟶ (chartOpens B S hS T).obj O') (hi : ∀ v, O'.ι (chartSchemeMap i v) ∈ O'') :
     ∃ i' : U'' ⟶ (chartOpens B S hS T).obj O'',
       i' ≫ (chartOpens B S hS T).map (homOfLE hle) = i := by
-  let iS : chartScheme U'' ⟶ (O' : Scheme.{u}) := chartSchemeMap i
+  let iS : chartScheme U'' ⟶ (O' : AlgebraicGeometry.Scheme.{u}) := chartSchemeMap i
   let h₀ : chartScheme U'' ⟶ O''.toScheme :=
-    IsOpenImmersion.lift O''.ι (iS ≫ O'.ι) (by
+    AlgebraicGeometry.IsOpenImmersion.lift O''.ι (iS ≫ O'.ι) (by
       rintro _ ⟨v, rfl⟩
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       exact hi v)
-  have hh₀ : h₀ ≫ O''.ι = iS ≫ O'.ι := IsOpenImmersion.lift_fac _ _ _
+  have hh₀ : h₀ ≫ O''.ι = iS ≫ O'.ι := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hw : iS ≫ O'.ι ≫ B.inclusion.map T.obj.left.hom = B.inclusion.map U''.obj.left.hom :=
     congrArg B.inclusion.map (Over.w i.hom.left)
   let hsite : U''.obj.left ⟶ chartOpenOver B S hS T O'' :=
@@ -294,7 +296,7 @@ theorem exists_comp_chartOpens_map_eq {T : SmallEtale B S hS F}
     apply CostructuredArrow.hom_ext
     apply (BigFppfOver.toScheme B S hS).map_injective
     change h₀ ≫ (chartScheme T).homOfLE hle = iS
-    rw [← cancel_mono O'.ι, Category.assoc, Scheme.homOfLE_ι, hh₀]
+    rw [← cancel_mono O'.ι, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, hh₀]
 
 end Points
 
@@ -342,7 +344,7 @@ theorem eq_zero_of_cokernel_π_restrict_eq_zero
   refine sectionSupportedIn_of_restrict_eq_zero_of_imageInOpen B S hS X TE hTE _ _ s
     fun U'' i hi => ?_
   obtain ⟨i', hi'⟩ := exists_comp_chartOpens_map_eq (Oc.ι.image_preimage_le O') i (fun v => by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     refine ⟨(hOc _).mpr ?_, Subtype.prop _⟩
     have h1 := hi ((pointsEquivScheme B S hS U''.obj.left).symm v)
     simp only [Set.mem_preimage, Set.mem_compl_iff] at h1
@@ -361,14 +363,14 @@ theorem eq_zero_of_cokernel_π_restrict_eq_zero
 end SupportedQuotient
 
 /-- A composite `β.hom ≫ ρ.hom ≫ π` of two isomorphisms and an epimorphism is an epimorphism. -/
-theorem _root_.CategoryTheory.epi_iso_hom_comp_iso_hom_comp {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.epi_iso_hom_comp_iso_hom_comp {C : Type*} [Category C]
     {X₁ X₂ X₃ X₄ : C} (β : X₁ ≅ X₂) (ρ : X₂ ≅ X₃) {π : X₃ ⟶ X₄} (hπ : Epi π) :
     Epi (β.hom ≫ ρ.hom ≫ π) :=
   inferInstance
 
 /-- A functor sends `β.hom ≫ ρ.hom ≫ π`, for isomorphisms `β`, `ρ`, to a monomorphism as soon as
 it sends `π` to one. -/
-theorem _root_.CategoryTheory.mono_map_iso_hom_comp_iso_hom_comp {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.mono_map_iso_hom_comp_iso_hom_comp {C D : Type*} [Category C]
     [Category D] (F : C ⥤ D) {X₁ X₂ X₃ X₄ : C} (β : X₁ ≅ X₂) (ρ : X₂ ≅ X₃) {π : X₃ ⟶ X₄}
     (hπ : Mono (F.map π)) : Mono (F.map (β.hom ≫ ρ.hom ≫ π)) := by
   rw [F.map_comp, F.map_comp]
@@ -382,7 +384,7 @@ variable {Y 𝔅 𝔅' : AlgebraicSpaces B S hS} {f : Y ⟶ 𝔅} {b : 𝔅' ⟶
   {cV : SmallEtale B S hS Y.obj} {W W' : BigFppfOver B S hS}
   {cW : yoneda.obj W ⟶ 𝔅.obj} {cW' : yoneda.obj W' ⟶ 𝔅'.obj}
   {p : cV.obj.left ⟶ W} {b₀ : W' ⟶ W}
-  (hT : B.Contains (pullback ((BigFppfOver.toScheme B S hS).map p)
+  (hT : B.Contains (Limits.pullback ((BigFppfOver.toScheme B S hS).map p)
     ((BigFppfOver.toScheme B S hS).map b₀)))
   (hp : cV.obj.hom ≫ f.hom = yoneda.map p ≫ cW)
   (hb : yoneda.map b₀ ≫ cW = cW' ≫ b.hom) (hsq : IsPullback (yoneda.map b₀) cW' cW b.hom)
@@ -401,7 +403,7 @@ support cuts out the points of `E` on `V ×_W W'`.
 Two hypotheses carry the geometry: the points of the inverse image of `E` form a closed set,
 and the sections of the pullback of `M` supported there form a module cartesian on affine
 charts; both hold for the exceptional divisor of a blowup (Stacks 0859). -/
-theorem nonempty_strictTransformSheaf_iso_restrictToChart (hM : M.IsQuasicoherentOnSite)
+theorem nonempty_strictTransformSheaf_iso_restrictToChart (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (hE₀ : ∀ t : chartScheme (strictTransformBaseChangeChart hT hp hb hsq),
       t ∈ Stacks.StrictTransform.exceptionalPreimage ((BigFppfOver.toScheme B S hS).map p)
         ((BigFppfOver.toScheme B S hS).map b₀) E₀ ↔
@@ -442,7 +444,7 @@ theorem nonempty_strictTransformSheaf_iso_restrictToChart (hM : M.IsQuasicoheren
   have hepi : Epi πs :=
     epi_pushforward_chartRestrictionSheafHom_map _ _ fun O hO =>
       surjective_val_app_cokernel_π_of_cartesian _ hK hGcart _ hO
-  have hmono : Mono ((Scheme.Modules.restrictFunctor Oc.ι).map πs) :=
+  have hmono : Mono ((AlgebraicGeometry.Scheme.Modules.restrictFunctor Oc.ι).map πs) :=
     mono_restrictFunctor_pushforward_chartRestrictionSheafHom_map _ _ Oc
       (injective_cokernel_π_app_of_le _ _ _ Oc hOc)
   have hunit := mono_restrictAdjunction_unit_app_pushforward_chartRestrictionSheafHom
@@ -453,14 +455,14 @@ theorem nonempty_strictTransformSheaf_iso_restrictToChart (hM : M.IsQuasicoheren
     (Limits.pullback.lift_fst _ _ _).symm
   let ρ := restrictToChartIsoPushforward B S hS _ (strictTransformBaseChangeChart hT hp hb hsq)
     ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj M)
-  let q := @CategoryStruct.comp (Scheme.Modules (chartScheme
+  let q := @CategoryStruct.comp (AlgebraicGeometry.Scheme.Modules (chartScheme
       (strictTransformBaseChangeChart hT hp hb hsq))) _ _ _ _ β.hom
-    (@CategoryStruct.comp (Scheme.Modules (chartScheme
+    (@CategoryStruct.comp (AlgebraicGeometry.Scheme.Modules (chartScheme
       (strictTransformBaseChangeChart hT hp hb hsq))) _ _ _ _ ρ.hom πs)
   have hq : Epi q := CategoryTheory.epi_iso_hom_comp_iso_hom_comp β ρ
-    (⟨fun g k e => hepi.left_cancellation g k e⟩ : Epi (C := Scheme.Modules (chartScheme
+    (⟨fun g k e => hepi.left_cancellation g k e⟩ : Epi (C := AlgebraicGeometry.Scheme.Modules (chartScheme
       (strictTransformBaseChangeChart hT hp hb hsq))) πs)
-  have hqm : Mono ((Scheme.Modules.restrictFunctor Oc.ι).map q) :=
+  have hqm : Mono ((AlgebraicGeometry.Scheme.Modules.restrictFunctor Oc.ι).map q) :=
     CategoryTheory.mono_map_iso_hom_comp_iso_hom_comp _ β ρ hmono
   obtain ⟨e, -⟩ := @Scheme.Modules.exists_cokernelSupportedSectionsIso_of_compl_eq _ Oc _
     (Stacks.StrictTransform.exceptionalPreimage_eq_compl ((BigFppfOver.toScheme B S hS).map p)
@@ -477,3 +479,4 @@ end Comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

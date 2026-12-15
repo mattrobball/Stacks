@@ -64,31 +64,31 @@ public theorem EulerSystem.eulerProduct_eq_mul {Λ : Type*} [CommRing Λ] {ι : 
     EulerSystem.partialProduct, hsupp', hsupp'', ← Finset.prod_mul_distrib]
   exact congrArg _ (Finset.prod_congr rfl fun i _ => hfac i)
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
-  (S : ShortComplex (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)))
-  (hS : ∀ s : GeometricPoint X.obj,
-    (S.map (etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s)).ShortExact)
-  (hfin₁ : ∀ s : GeometricPoint X.obj,
-    Module.Finite Λ ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj S.X₁))
-  (hproj₁ : ∀ s : GeometricPoint X.obj,
-    Module.Projective Λ ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj S.X₁))
-  (hfin₂ : ∀ s : GeometricPoint X.obj,
-    Module.Finite Λ ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj S.X₂))
-  (hproj₂ : ∀ s : GeometricPoint X.obj,
-    Module.Projective Λ ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj S.X₂))
-  (hfin₃ : ∀ s : GeometricPoint X.obj,
-    Module.Finite Λ ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj S.X₃))
-  (hproj₃ : ∀ s : GeometricPoint X.obj,
-    Module.Projective Λ ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj S.X₃))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+  (S : ShortComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)))
+  (hS : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+    (S.map (AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s)).ShortExact)
+  (hfin₁ : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+    Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj S.X₁))
+  (hproj₁ : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+    Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj S.X₁))
+  (hfin₂ : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+    Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj S.X₂))
+  (hproj₂ : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+    Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj S.X₂))
+  (hfin₃ : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+    Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj S.X₃))
+  (hproj₃ : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+    Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj S.X₃))
   {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
 
 include hS in
 /-- The sequence of stalks on Mathlib's site is short exact. -/
-public theorem shortExact_map_sheafEquiv_sheafFiber (s : GeometricPoint X.obj) :
-    (S.map ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).functor ⋙
+public theorem shortExact_map_sheafEquiv_sheafFiber (s : AlgebraicGeometry.GeometricPoint X.obj) :
+    (S.map ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).functor ⋙
       (Scheme.pointSmallEtale s.hom).sheafFiber)).ShortExact :=
   ShortComplex.shortExact_of_iso
-    (S.mapNatIso (sheafEquivCompSheafFiberIso.{u, max (u + 1) r, r} B X Λ s)).symm (hS s)
+    (S.mapNatIso (AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, max (u + 1) r, r} B X Λ s)).symm (hS s)
 
 include hS in
 /-- **The local factor is multiplicative along a stalkwise short exact sequence.** -/
@@ -98,17 +98,17 @@ public theorem finiteProjectiveLocalCharSeries_X₂_eq_mul (x : closedPoints X.o
         finiteProjectiveLocalCharSeries.{u, max (u + 1) r, r} B X Λ S.X₃ f hfin₃ hproj₃ x := by
   have := finite_residueField f x.val x.property
   have hE := shortExact_map_sheafEquiv_sheafFiber B X Λ S hS (geometricPointAt X.obj x.val)
-  have := finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) S.X₁ (hfin₁ _)
+  have := AlgebraicGeometry.finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) S.X₁ (hfin₁ _)
   have := projective_sheafFiber_sheafEquiv B X Λ S.X₁ (geometricPointAt X.obj x.val) (hproj₁ _)
-  have := finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) S.X₂ (hfin₂ _)
+  have := AlgebraicGeometry.finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) S.X₂ (hfin₂ _)
   have := projective_sheafFiber_sheafEquiv B X Λ S.X₂ (geometricPointAt X.obj x.val) (hproj₂ _)
-  have := finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) S.X₃ (hfin₃ _)
+  have := AlgebraicGeometry.finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) S.X₃ (hfin₃ _)
   have := projective_sheafFiber_sheafEquiv B X Λ S.X₃ (geometricPointAt X.obj x.val) (hproj₃ _)
   have h₁ := frobeniusStalk_naturality (ModuleCat.{max (u + 1) r} Λ) X.obj x.val
-    ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).functor.map S.f)
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).functor.map S.f)
   have h₂ := frobeniusStalk_naturality (ModuleCat.{max (u + 1) r} Λ) X.obj x.val
-    ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).functor.map S.g)
-  let L := (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).functor
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).functor.map S.g)
+  let L := (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).functor
   let Φ := (Scheme.pointSmallEtale (geometricPointAt X.obj x.val).hom).sheafFiber
     (A := ModuleCat.{max (u + 1) r} Λ)
   let i : Φ.obj (L.obj S.X₁) →ₗ[Λ] Φ.obj (L.obj S.X₂) := (Φ.map (L.map S.f)).hom
@@ -170,8 +170,8 @@ public theorem lFunctionOfFiniteProjectiveStalks_X₂_eq_mul_of_shortExact (hS :
   lFunctionOfFiniteProjectiveStalks_X₂_eq_mul B X Λ S (fun s => by
     have : AB5OfSize.{u, u} (ModuleCat.{max (u + 1) r} Λ) :=
       AB5OfSize_shrink.{u, u, max (u + 1) r, max (u + 1) r} (C := ModuleCat.{max (u + 1) r} Λ)
-    have := preservesFiniteLimits_etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s
-    have := preservesFiniteColimits_etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s
+    have := AlgebraicGeometry.preservesFiniteLimits_etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s
+    have := AlgebraicGeometry.preservesFiniteColimits_etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s
     exact hS.map_of_exact _) hfin₁ hproj₁ hfin₂ hproj₂ hfin₃ hproj₃ f
 
 end Stacks.EtaleCohomology

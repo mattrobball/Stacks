@@ -36,6 +36,7 @@ is an isomorphism of complexes.
 * [Stacks Project, Tag 05GG](https://stacks.math.columbia.edu/tag/05GG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -47,7 +48,7 @@ attribute [local instance high]
 
 namespace Crystalline
 
-open CategoryTheory DividedPowers TensorProduct
+open _root_.CategoryTheory _root_.DividedPowers _root_.TensorProduct
 
 universe u v w
 
@@ -101,25 +102,25 @@ It is the associativity isomorphism `D'' ⊗_D M ≅ D'' ⊗_{D'} (D' ⊗_D M)` 
 `D'' ⊗_D M` — but it is a section of the map the comparison is the completion of. -/
 public def baseChangeCompositeSection :
     (D'' ⊗[D] M) →ₗ[D''] (D'' ⊗[D'] baseChangeCarrier p D D' M) :=
-  (LinearMap.baseChange D'' (AdicCompletion.of (pAdicIdeal (A := D') p) (D' ⊗[D] M))) ∘ₗ
+  (LinearMap.baseChange D'' (AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) (D' ⊗[D] M))) ∘ₗ
     (AlgebraTensorModule.cancelBaseChange D D' D'' D'' M).symm.toLinearMap
 
 /-- The section on a pure tensor: `b'' ⊗ m ↦ b'' ⊗ (1 ⊗ m)^∧`. -/
 @[simp] public theorem baseChangeCompositeSection_tmul (b'' : D'') (m : M) :
     baseChangeCompositeSection p D D' D'' M (b'' ⊗ₜ[D] m) =
-      b'' ⊗ₜ[D'] AdicCompletion.of (pAdicIdeal (A := D') p) (D' ⊗[D] M) ((1 : D') ⊗ₜ[D] m) :=
+      b'' ⊗ₜ[D'] AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) (D' ⊗[D] M) ((1 : D') ⊗ₜ[D] m) :=
   rfl
 
 /-- **`h` composed with the uncompleted comparison `ĉ : D' ⊗_D M → D'' ⊗_D M` is
 `v ↦ 1 ⊗ v^∧`.** -/
 public theorem baseChangeCompositeSection_carrierTensorMap (v : D' ⊗[D] M) :
     baseChangeCompositeSection p D D' D'' M (carrierTensorMap D D' D'' M v) =
-      (1 : D'') ⊗ₜ[D'] AdicCompletion.of (pAdicIdeal (A := D') p) (D' ⊗[D] M) v := by
+      (1 : D'') ⊗ₜ[D'] AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) (D' ⊗[D] M) v := by
   induction v using TensorProduct.inductionOn with
   | tmul b' m =>
     rw [carrierTensorMap_tmul, baseChangeCompositeSection_tmul,
-      show AdicCompletion.of (pAdicIdeal (A := D') p) (D' ⊗[D] M) (b' ⊗ₜ[D] m) =
-          b' • AdicCompletion.of (pAdicIdeal (A := D') p) (D' ⊗[D] M) ((1 : D') ⊗ₜ[D] m) from by
+      show AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) (D' ⊗[D] M) (b' ⊗ₜ[D] m) =
+          b' • AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) (D' ⊗[D] M) ((1 : D') ⊗ₜ[D] m) from by
         rw [← _root_.map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one],
       TensorProduct.tmul_smul, TensorProduct.smul_tmul', Algebra.smul_def, mul_one]
   | add a b ha hb =>
@@ -130,7 +131,7 @@ completion**: `g (h (b'' ⊗ m)) = (b'' ⊗ m)^∧`. -/
 public theorem liftBaseChange_baseChangeCompositeSection (x : D'' ⊗[D] M) :
     (carrierMapLinear p D D' D'' M).liftBaseChange D''
         (baseChangeCompositeSection p D D' D'' M x) =
-      AdicCompletion.of (pAdicIdeal (A := D'') p) (D'' ⊗[D] M) x := by
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := D'') p) (D'' ⊗[D] M) x := by
   induction x using TensorProduct.inductionOn with
   | tmul b'' m =>
     rw [baseChangeCompositeSection_tmul, LinearMap.liftBaseChange_tmul, carrierMapLinear_apply,
@@ -142,11 +143,11 @@ omit [Algebra D D''] [IsScalarTower D D' D''] in
 /-- The image of `pⁿ (D' ⊗_D M)^∧` under `w ↦ b'' ⊗ w` lies in `pⁿ` times the twice
 base-changed module. -/
 public theorem tmul_mem_pow_smul_top (n : ℕ) (b'' : D'') {w : baseChangeCarrier p D D' M}
-    (hw : w ∈ pAdicIdeal (A := D') p ^ n • (⊤ : Submodule D' (baseChangeCarrier p D D' M))) :
-    b'' ⊗ₜ[D'] w ∈ pAdicIdeal (A := D'') p ^ n •
+    (hw : w ∈ DividedPowers.pAdicIdeal (A := D') p ^ n • (⊤ : Submodule D' (baseChangeCarrier p D D' M))) :
+    b'' ⊗ₜ[D'] w ∈ DividedPowers.pAdicIdeal (A := D'') p ^ n •
       (⊤ : Submodule D'' (D'' ⊗[D'] baseChangeCarrier p D D' M)) := by
-  have hmap : (pAdicIdeal (A := D') p ^ n).map (algebraMap D' D'') =
-      pAdicIdeal (A := D'') p ^ n := by
+  have hmap : (DividedPowers.pAdicIdeal (A := D') p ^ n).map (algebraMap D' D'') =
+      DividedPowers.pAdicIdeal (A := D'') p ^ n := by
     rw [Ideal.map_pow, pAdicIdeal_map_eq p D' D'']
   refine Submodule.smul_induction_on hw (fun c hc w' _ ↦ ?_) (fun x y hx hy ↦ ?_)
   · have key : b'' ⊗ₜ[D'] (c • w') =
@@ -173,28 +174,28 @@ public theorem exists_rep_liftBaseChange (n : ℕ)
     ∃ a : D'' ⊗[D] M,
       ((carrierMapLinear p D D' D'' M).liftBaseChange D'' x).val n =
           Submodule.Quotient.mk a ∧
-        baseChangeCompositeSection p D D' D'' M a - x ∈ pAdicIdeal (A := D'') p ^ n •
+        baseChangeCompositeSection p D D' D'' M a - x ∈ DividedPowers.pAdicIdeal (A := D'') p ^ n •
           (⊤ : Submodule D'' (D'' ⊗[D'] baseChangeCarrier p D D' M)) := by
   classical
   induction x using TensorProduct.inductionOn with
   | tmul b'' z =>
     obtain ⟨v, hv⟩ := Submodule.Quotient.mk_surjective
-      (pAdicIdeal (A := D') p ^ n • (⊤ : Submodule D' (D' ⊗[D] M))) (z.val n)
+      (DividedPowers.pAdicIdeal (A := D') p ^ n • (⊤ : Submodule D' (D' ⊗[D] M))) (z.val n)
     refine ⟨b'' • carrierTensorMap D D' D'' M v, ?_, ?_⟩
     · rw [LinearMap.liftBaseChange_tmul, carrierMapLinear_apply,
         show (b'' • carrierMap p D D' D'' M z).val n =
             b'' • (carrierMap p D D' D'' M z).val n from
-          (AdicCompletion.eval (pAdicIdeal (A := D'') p) (D'' ⊗[D] M) n).map_smul b''
+          (AdicCompletion.eval (DividedPowers.pAdicIdeal (A := D'') p) (D'' ⊗[D] M) n).map_smul b''
             (carrierMap p D D' D'' M z),
         carrierMap_val, ← hv, adicQuotientMap_mk]
       rfl
     · have hsec : baseChangeCompositeSection p D D' D'' M
           (b'' • carrierTensorMap D D' D'' M v) =
-            b'' ⊗ₜ[D'] AdicCompletion.of (pAdicIdeal (A := D') p) (D' ⊗[D] M) v := by
+            b'' ⊗ₜ[D'] AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) (D' ⊗[D] M) v := by
         rw [_root_.map_smul, baseChangeCompositeSection_carrierTensorMap,
           TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-      have hmem : AdicCompletion.of (pAdicIdeal (A := D') p) (D' ⊗[D] M) v - z ∈
-          pAdicIdeal (A := D') p ^ n • (⊤ : Submodule D' (baseChangeCarrier p D D' M)) := by
+      have hmem : AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) (D' ⊗[D] M) v - z ∈
+          DividedPowers.pAdicIdeal (A := D') p ^ n • (⊤ : Submodule D' (baseChangeCarrier p D D' M)) := by
         rw [AdicCompletion.pow_smul_top_eq_ker_eval (pAdicIdeal_fg p D'), LinearMap.mem_ker,
           _root_.map_sub]
         change Submodule.Quotient.mk v - z.val n = 0
@@ -222,29 +223,29 @@ public theorem exists_rep_liftBaseChange (n : ℕ)
 /-- **The uncompleted comparison is bijective at every level `pⁿ`.** -/
 public theorem adicQuotientMap_liftBaseChange_bijective (n : ℕ) :
     Function.Bijective (adicQuotientMap ((carrierMapLinear p D D' D'' M).liftBaseChange D'')
-      (le_of_eq (Ideal.map_id (pAdicIdeal (A := D'') p))) n) := by
+      (le_of_eq (Ideal.map_id (DividedPowers.pAdicIdeal (A := D'') p))) n) := by
   classical
   constructor
   · intro s t hst
     obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective
-      (pAdicIdeal (A := D'') p ^ n •
+      (DividedPowers.pAdicIdeal (A := D'') p ^ n •
         (⊤ : Submodule D'' (D'' ⊗[D'] baseChangeCarrier p D D' M))) s
     obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective
-      (pAdicIdeal (A := D'') p ^ n •
+      (DividedPowers.pAdicIdeal (A := D'') p ^ n •
         (⊤ : Submodule D'' (D'' ⊗[D'] baseChangeCarrier p D D' M))) t
     rw [adicQuotientMap_mk, adicQuotientMap_mk, Submodule.Quotient.eq,
       ← _root_.map_sub] at hst
     obtain ⟨a, ha, ha'⟩ := exists_rep_liftBaseChange p D D' D'' M n (x - y)
     have hzero : ((carrierMapLinear p D D' D'' M).liftBaseChange D'' (x - y)).val n = 0 :=
       LinearMap.mem_ker.mp ((AdicCompletion.pow_smul_top_eq_ker_eval
-        (M := D'' ⊗[D] M) (I := pAdicIdeal (A := D'') p) (n := n)
+        (M := D'' ⊗[D] M) (I := DividedPowers.pAdicIdeal (A := D'') p) (n := n)
         (pAdicIdeal_fg p D'')).le hst)
-    have hamem : a ∈ pAdicIdeal (A := D'') p ^ n • (⊤ : Submodule D'' (D'' ⊗[D] M)) := by
+    have hamem : a ∈ DividedPowers.pAdicIdeal (A := D'') p ^ n • (⊤ : Submodule D'' (D'' ⊗[D] M)) := by
       rw [← Submodule.Quotient.mk_eq_zero, ← ha, hzero]
     rw [Submodule.Quotient.eq, show x - y = baseChangeCompositeSection p D D' D'' M a -
       (baseChangeCompositeSection p D D' D'' M a - (x - y)) by abel]
     have hmap : baseChangeCompositeSection p D D' D'' M a ∈
-        pAdicIdeal (A := D'') p ^ n •
+        DividedPowers.pAdicIdeal (A := D'') p ^ n •
           (⊤ : Submodule D'' (D'' ⊗[D'] baseChangeCarrier p D D' M)) := by
       refine Submodule.smul_induction_on hamem (fun c hc w _ ↦ ?_) (fun u v hu hv ↦ ?_)
       · rw [_root_.map_smul]
@@ -254,9 +255,9 @@ public theorem adicQuotientMap_liftBaseChange_bijective (n : ℕ) :
     exact Submodule.sub_mem _ hmap ha'
   · intro t
     obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective
-      (pAdicIdeal (A := D'') p ^ n • (⊤ : Submodule D'' (baseChangeCarrier p D D'' M))) t
+      (DividedPowers.pAdicIdeal (A := D'') p ^ n • (⊤ : Submodule D'' (baseChangeCarrier p D D'' M))) t
     obtain ⟨a, ha⟩ := Submodule.Quotient.mk_surjective
-      (pAdicIdeal (A := D'') p ^ n • (⊤ : Submodule D'' (D'' ⊗[D] M))) (y.val n)
+      (DividedPowers.pAdicIdeal (A := D'') p ^ n • (⊤ : Submodule D'' (D'' ⊗[D] M))) (y.val n)
     refine ⟨Submodule.Quotient.mk (baseChangeCompositeSection p D D' D'' M a), ?_⟩
     rw [adicQuotientMap_mk, liftBaseChange_baseChangeCompositeSection,
       Submodule.Quotient.eq,
@@ -269,12 +270,12 @@ public theorem adicQuotientMap_liftBaseChange_bijective (n : ℕ) :
 bijective.** -/
 public theorem baseChangeComposite_bijective :
     Function.Bijective (baseChangeComposite p D D' D'' M) := by
-  let : IsAdicComplete (pAdicIdeal (A := D'') p) (baseChangeCarrier p D D'' M) :=
+  let : IsAdicComplete (DividedPowers.pAdicIdeal (A := D'') p) (baseChangeCarrier p D D'' M) :=
     isPAdicallyComplete_baseChangeCarrier p D D'' M
   have hcollapse : Function.Bijective
-      ((AdicCompletion.ofLinearEquiv (pAdicIdeal (A := D'') p)
+      ((AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := D'') p)
         (baseChangeCarrier p D D'' M)).symm.toLinearMap) :=
-    (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := D'') p)
+    (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := D'') p)
       (baseChangeCarrier p D D'' M)).symm.bijective
   exact hcollapse.comp (adicCompletionMapₛₗ_bijective _ _
     (adicQuotientMap_liftBaseChange_bijective p D D' D'' M))
@@ -316,7 +317,7 @@ variable (p : ℕ) (D : Type u) [CommRing D] (D' : Type u) [CommRing D'] [Algebr
     (CompletedConnection.baseChangeCarrier p D D'' M))
   (hleib : IsGradedLeibniz D'' Om wedge deRham dmap)
   (hnabla : ∀ m, nablaN (CompletedConnection.baseChangeComposite p D D' D'' M m) =
-    AdicCompletion.map (pAdicIdeal (A := D'') p)
+    AdicCompletion.map (DividedPowers.pAdicIdeal (A := D'') p)
       (TensorProduct.map (CompletedConnection.baseChangeComposite p D D' D'' M)
         (LinearMap.id (R := D'') (M := Om 1))) (nablaM m))
 
@@ -354,3 +355,4 @@ end CompletedDeRham
 end Crystalline
 
 end
+end Stacks

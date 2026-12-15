@@ -56,13 +56,15 @@ equivalence that the two assemble into — which is where the tag sits — are i
 * [Stacks Project, Tag 08G1](https://stacks.math.columbia.edu/tag/08G1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, w})
 variable [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{w}]
@@ -98,3 +100,4 @@ theorem isPseudoCoherent_of_isPerfect_general
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

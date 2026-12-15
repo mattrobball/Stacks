@@ -63,10 +63,10 @@ is `AlgebraicGeometry.Scheme.Modules.pullbackFreeIso`, restated as an isomorphis
 composes with morphisms of `Y.Modules` under `simp` and `rw`. -/
 def pullbackFreeIso {Y Z : Scheme.{u}} (g : Y ⟶ Z) (I : Type u) :
     (Scheme.Modules.pullback g).obj (freeModule Z I) ≅ freeModule Y I where
-  hom := (Scheme.Modules.pullbackFreeIso g I).hom
-  inv := (Scheme.Modules.pullbackFreeIso g I).inv
-  hom_inv_id := (Scheme.Modules.pullbackFreeIso g I).hom_inv_id
-  inv_hom_id := (Scheme.Modules.pullbackFreeIso g I).inv_hom_id
+  hom := (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso g I).hom
+  inv := (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso g I).inv
+  hom_inv_id := (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso g I).hom_inv_id
+  inv_hom_id := (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso g I).inv_hom_id
 
 variable {k : Type u} [Field k] [Fintype k] (p f : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ f)

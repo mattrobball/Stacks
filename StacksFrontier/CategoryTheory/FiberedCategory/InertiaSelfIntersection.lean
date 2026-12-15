@@ -87,14 +87,16 @@ and `P.x.obj` are the same object spelled two ways.
 * [Stacks Project, Tag 06QG](https://stacks.math.columbia.edu/tag/06QG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒰 : Type u₂} [Category.{v₂} 𝒰]
-  {𝒳 : Type u₃} [Category.{v₃} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒰 : Type u₂} [CategoryTheory.Category.{v₂} 𝒰]
+  {𝒳 : Type u₃} [CategoryTheory.Category.{v₃} 𝒳]
 
 namespace InertiaSelfIntersection
 
@@ -111,8 +113,8 @@ abbrev InertiaBase : Type _ :=
 lemma map_eq_id_of_isHomLift_id {W : 𝒞} {a : 𝒳} (φ : a ⟶ a)
     (h : p𝒳.IsHomLift (𝟙 W) φ) : p𝒳.map φ = 𝟙 (p𝒳.obj a) := by
   have := h
-  have hd : p𝒳.obj a = W := IsHomLift.domain_eq p𝒳 (𝟙 W) φ
-  rw [IsHomLift.fac' p𝒳 (𝟙 W) φ]
+  have hd : p𝒳.obj a = W := CategoryTheory.IsHomLift.domain_eq p𝒳 (𝟙 W) φ
+  rw [CategoryTheory.IsHomLift.fac' p𝒳 (𝟙 W) φ]
   subst hd
   simp
 
@@ -123,7 +125,7 @@ lemma isHomLift_map (hX : X ⋙ p𝒳 = p𝒰) {k l : 𝒞} (f : k ⟶ l) {a b :
   rwa [hX]
 
 /-- A morphism over `f` followed by a vertical morphism lies over `f`. -/
-lemma isHomLift_comp_vertical {𝒜 : Type*} [Category 𝒜] (p : 𝒜 ⥤ 𝒞) {R S : 𝒞} {a b c : 𝒜}
+lemma isHomLift_comp_vertical {𝒜 : Type*} [CategoryTheory.Category 𝒜] (p : 𝒜 ⥤ 𝒞) {R S : 𝒞} {a b c : 𝒜}
     (f : R ⟶ S) (φ : a ⟶ b) (ψ : b ⟶ c) (hφ : p.IsHomLift f φ)
     (hψ : p.IsHomLift (𝟙 S) ψ) : p.IsHomLift f (φ ≫ ψ) :=
   have := hφ
@@ -131,7 +133,7 @@ lemma isHomLift_comp_vertical {𝒜 : Type*} [Category 𝒜] (p : 𝒜 ⥤ 𝒞)
   inferInstance
 
 /-- A vertical morphism followed by a morphism over `f` lies over `f`. -/
-lemma isHomLift_vertical_comp {𝒜 : Type*} [Category 𝒜] (p : 𝒜 ⥤ 𝒞) {R S : 𝒞} {a b c : 𝒜}
+lemma isHomLift_vertical_comp {𝒜 : Type*} [CategoryTheory.Category 𝒜] (p : 𝒜 ⥤ 𝒞) {R S : 𝒞} {a b c : 𝒜}
     (f : R ⟶ S) (φ : a ⟶ b) (ψ : b ⟶ c) (hφ : p.IsHomLift (𝟙 R) φ)
     (hψ : p.IsHomLift f ψ) : p.IsHomLift f (φ ≫ ψ) :=
   have := hφ
@@ -139,10 +141,10 @@ lemma isHomLift_vertical_comp {𝒜 : Type*} [Category 𝒜] (p : 𝒜 ⥤ 𝒞)
   inferInstance
 
 /-- The inverse of a vertical isomorphism is vertical. -/
-lemma isHomLift_inv {𝒜 : Type*} [Category 𝒜] (p : 𝒜 ⥤ 𝒞) {W : 𝒞} {a b : 𝒜} (e : a ≅ b)
+lemma isHomLift_inv {𝒜 : Type*} [CategoryTheory.Category 𝒜] (p : 𝒜 ⥤ 𝒞) {W : 𝒞} {a b : 𝒜} (e : a ≅ b)
     (h : p.IsHomLift (𝟙 W) e.hom) : p.IsHomLift (𝟙 W) e.inv :=
   have := h
-  IsHomLift.lift_id_inv p W e
+  CategoryTheory.IsHomLift.lift_id_inv p W e
 
 /-- Conjugating an endomorphism by an isomorphism, read backwards. -/
 lemma isoCancelLeft {A B : 𝒳} (e : A ≅ B) (f : A ⟶ A) :
@@ -163,7 +165,7 @@ abbrev ThinData : Prop :=
     p𝒰.IsHomLift k φ₁ → p𝒰.IsHomLift k φ₂ → φ₁ = φ₂
 
 /-- The automorphism of `X R.x` attached to an object of the self-intersection. -/
-def auto (sep : SeparationData p𝒰 p𝒳 X) (R : Relation p𝒰 p𝒳 X) : Aut (X.obj R.x) :=
+def auto (sep : SeparationData p𝒰 p𝒳 X) (R : Relation p𝒰 p𝒳 X) : CategoryTheory.Aut (X.obj R.x) :=
   .of (R.iso ≪≫ (X.mapIso (sep R).val).symm)
 
 /-- The automorphism attached to an object of the self-intersection lies over an identity: both
@@ -185,7 +187,7 @@ lemma isHomLift_auto_hom (hX : X ⋙ p𝒳 = p𝒰) (sep : SeparationData p𝒰 
 object. -/
 lemma obj_eq_base (hX : X ⋙ p𝒳 = p𝒰) (R : Relation p𝒰 p𝒳 X) :
     p𝒳.obj (X.obj R.x) = R.base := by
-  rw [← Functor.comp_obj X p𝒳, hX]
+  rw [← CategoryTheory.Functor.comp_obj X p𝒳, hX]
   exact R.hx
 
 /-- The object of the inertia attached to an object of the self-intersection. -/
@@ -205,8 +207,8 @@ def toInertiaBase (hX : X ⋙ p𝒳 = p𝒰) (sep : SeparationData p𝒰 p𝒳 X
       y := R.x
       hx := obj_eq_base p𝒰 p𝒳 X hX R
       hy := R.hx
-      iso := Iso.refl _
-      vertical := IsHomLift.id (obj_eq_base p𝒰 p𝒳 X hX R) }
+      iso := CategoryTheory.Iso.refl _
+      vertical := CategoryTheory.IsHomLift.id (obj_eq_base p𝒰 p𝒳 X hX R) }
   map {R T} h :=
     { hbase := h.hbase
       a :=
@@ -220,13 +222,13 @@ def toInertiaBase (hX : X ⋙ p𝒳 = p𝒰) (sep : SeparationData p𝒰 p𝒳 X
                   (isHomLift_inv p𝒰 (sep T).val (sep T).property)
               · exact isHomLift_vertical_comp p𝒰 h.hbase (sep R).val.inv h.a
                   (isHomLift_inv p𝒰 (sep R).val (sep R).property) h.ha
-            simp only [auto, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_inv, Category.assoc]
-            rw [← Category.assoc, h.w, Category.assoc, ← X.map_comp, key, X.map_comp] }
+            simp only [auto, CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, CategoryTheory.Functor.mapIso_inv, CategoryTheory.Category.assoc]
+            rw [← CategoryTheory.Category.assoc, h.w, CategoryTheory.Category.assoc, ← X.map_comp, key, X.map_comp] }
       b := h.a
       ha := (Functor.isHomLift_comp_iff (RelativeInertia.π p𝒳) p𝒳 h.hbase _).2
         (isHomLift_map p𝒰 p𝒳 X hX h.hbase _ h.ha)
       hb := h.ha
-      w := (Category.comp_id (X.map h.a)).trans (Category.id_comp (X.map h.a)).symm }
+      w := (CategoryTheory.Category.comp_id (X.map h.a)).trans (CategoryTheory.Category.id_comp (X.map h.a)).symm }
   map_id R := TwoFibreProductOver.Hom.ext' (RelativeInertiaHom.ext (X.map_id R.x)) rfl
   map_comp f g :=
     TwoFibreProductOver.Hom.ext' (RelativeInertiaHom.ext (X.map_comp f.a g.a)) rfl
@@ -234,7 +236,7 @@ def toInertiaBase (hX : X ⋙ p𝒳 = p𝒰) (sep : SeparationData p𝒰 p𝒳 X
 /-- A vertical endomorphism condition recognised from the inertia's `cond` field. -/
 lemma isHomLift_of_map_eq_id {W : 𝒞} {a : 𝒳} (φ : a ⟶ a)
     (h : p𝒳.map φ = 𝟙 (p𝒳.obj a)) (hb : p𝒳.obj a = W) : p𝒳.IsHomLift (𝟙 W) φ := by
-  refine IsHomLift.of_fac' p𝒳 (𝟙 W) φ hb hb ?_
+  refine CategoryTheory.IsHomLift.of_fac' p𝒳 (𝟙 W) φ hb hb ?_
   rw [h]
   subst hb
   simp
@@ -288,8 +290,8 @@ def preimage (sep : SeparationData p𝒰 p𝒳 X)
     (isHomLift_comp_vertical p𝒰 k m (sep T).val.hom hm (sep T).property)
   w := by
     have step := congrArg (fun z => z ≫ X.map (sep T).val.hom) hcomm
-    simp only [Category.assoc, ← Functor.map_comp, Iso.inv_hom_id, Functor.map_id,
-      Category.comp_id] at step
+    simp only [CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp, CategoryTheory.Iso.inv_hom_id, CategoryTheory.Functor.map_id,
+      CategoryTheory.Category.comp_id] at step
     exact step
 
 /-- The comparison functor from the self-intersection to the base change of the inertia is
@@ -298,8 +300,8 @@ instance full_toInertiaBase : (toInertiaBase p𝒰 p𝒳 X hX sep thin).Full whe
   map_surjective {R T} h := by
     set m : R.x ⟶ T.x := h.b
     have hw : h.a.hom ≫ 𝟙 (X.obj T.x) = 𝟙 (X.obj R.x) ≫ X.map m := h.w
-    have e1 : h.a.hom ≫ 𝟙 (X.obj T.x) = h.a.hom := Category.comp_id _
-    have e2 : 𝟙 (X.obj R.x) ≫ X.map m = X.map m := Category.id_comp _
+    have e1 : h.a.hom ≫ 𝟙 (X.obj T.x) = h.a.hom := CategoryTheory.Category.comp_id _
+    have e2 : 𝟙 (X.obj R.x) ≫ X.map m = X.map m := CategoryTheory.Category.id_comp _
     have hah : h.a.hom = X.map m := e1.symm.trans (hw.trans e2)
     refine ⟨preimage sep h.hbase m h.hb ?_, ?_⟩
     · rw [← hah]
@@ -329,7 +331,7 @@ abbrev ofInertiaBase (P : InertiaBase p𝒰 p𝒳 X) : Relation p𝒰 p𝒳 X wh
 /-- The identity of `P.y` is vertical. -/
 lemma isHomLift_id_y (P : InertiaBase p𝒰 p𝒳 X) :
     p𝒰.IsHomLift (𝟙 P.base) (𝟙 P.y) :=
-  IsHomLift.id P.hy
+  CategoryTheory.IsHomLift.id P.hy
 
 include thin in
 /-- For that object the separating isomorphism is the identity: both its ends are the same
@@ -349,7 +351,7 @@ lemma auto_ofInertiaBase (P : InertiaBase p𝒰 p𝒳 X) :
   change (P.iso.inv ≫ P.x.auto.asIso.hom ≫ P.iso.hom)
       ≫ X.map (sep (ofInertiaBase P)).val.inv
     = P.iso.inv ≫ P.x.auto.asIso.hom ≫ P.iso.hom
-  rw [sep_ofInertiaBase_inv sep thin P, X.map_id, Category.comp_id]
+  rw [sep_ofInertiaBase_inv sep thin P, X.map_id, CategoryTheory.Category.comp_id]
 
 /-- The comparison 1-morphism out of the object attached to `P`. -/
 def essSurjHom (P : InertiaBase p𝒰 p𝒳 X) :
@@ -362,7 +364,7 @@ def essSurjHom (P : InertiaBase p𝒰 p𝒳 X) :
     exact isoCancelLeft P.iso P.x.auto.asIso.hom
   · exact isHomLift_inertiaHom _ (isHomLift_inv p𝒳 P.iso P.vertical)
   · change P.iso.inv ≫ P.iso.hom = 𝟙 (X.obj P.y) ≫ X.map (𝟙 P.y)
-    rw [X.map_id, Category.id_comp]
+    rw [X.map_id, CategoryTheory.Category.id_comp]
     exact P.iso.inv_hom_id
 
 /-- The comparison 1-morphism into the object attached to `P`. -/
@@ -389,14 +391,14 @@ def essSurjIso (P : InertiaBase p𝒰 p𝒳 X) :
       change P.iso.inv ≫ P.iso.hom = 𝟙 (X.obj P.y)
       exact P.iso.inv_hom_id
     · change (𝟙 P.y : P.y ⟶ P.y) ≫ 𝟙 P.y = 𝟙 P.y
-      exact Category.id_comp _
+      exact CategoryTheory.Category.id_comp _
   inv_hom_id := by
     refine TwoFibreProductOver.Hom.ext' ?_ ?_
     · refine RelativeInertiaHom.ext ?_
       change P.iso.hom ≫ P.iso.inv = 𝟙 P.x.obj
       exact P.iso.hom_inv_id
     · change (𝟙 P.y : P.y ⟶ P.y) ≫ 𝟙 P.y = 𝟙 P.y
-      exact Category.id_comp _
+      exact CategoryTheory.Category.id_comp _
 
 /-- The comparison functor from the self-intersection to the base change of the inertia is
 essentially surjective. -/
@@ -415,3 +417,4 @@ end InertiaSelfIntersection
 end CategoryTheory
 
 end
+end Stacks

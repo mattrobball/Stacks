@@ -180,7 +180,7 @@ the restriction taken in the Grothendieck slice; the content here is only the tr
 `AlgebraicGeometry.Scheme.Modules.overEquiv`. -/
 public theorem exists_hom_idealPowerMultiple_restrict_eq [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (U : X.Opens) (hU : U = I.support.compl)
-    (G F : X.Modules) [G.IsCoherent] [F.IsQuasicoherent]
+    (G F : X.Modules) [(Root.SheafOfModules.IsCoherent G)] [F.IsQuasicoherent]
     (φ : (Scheme.Modules.restrictFunctor U.ι).obj G ⟶
       (Scheme.Modules.restrictFunctor U.ι).obj F) :
     ∃ (n : ℕ) (ψ : idealPowSmul I n G ⟶ F),

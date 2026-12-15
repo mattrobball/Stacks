@@ -100,36 +100,36 @@ theorem flatPullbackChow_injective_of_comp_eq_of_injective (C : ChowSituation.{u
 `𝐕(ℰ') ≅ 𝐕(ℰ)` over `Y`. -/
 theorem flatPullbackChow_injective_vectorBundleToBase_of_iso {Y : Scheme.{u}} (sY : Y ⟶ C.S)
     [LocallyOfFiniteType sY] {E E' : Y.Modules} [E.IsQuasicoherent] [E'.IsQuasicoherent]
-    (e : E ≅ E') (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' n] (k : ℤ)
+    (e : E ≅ E') (n : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' n] (k : ℤ)
     (hE : letI := locallyOfFiniteType_vectorBundleToBase E n
       letI := flat_vectorBundleToBase E n
       Function.Injective (flatPullbackChowOfRelativeDimension C
-        (Scheme.Modules.vectorBundleToBase Y E ≫ sY) sY (Scheme.Modules.vectorBundleToBase Y E)
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E ≫ sY) sY (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E)
         rfl n (relativeDimension_vectorBundleToBase E n) k)) :
     letI := locallyOfFiniteType_vectorBundleToBase E' n
     letI := flat_vectorBundleToBase E' n
     Function.Injective (flatPullbackChowOfRelativeDimension C
-      (Scheme.Modules.vectorBundleToBase Y E' ≫ sY) sY (Scheme.Modules.vectorBundleToBase Y E')
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E' ≫ sY) sY (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E')
       rfl n (relativeDimension_vectorBundleToBase E' n) k) := by
   have := locallyOfFiniteType_vectorBundleToBase E n
   have := flat_vectorBundleToBase E n
   have := locallyOfFiniteType_vectorBundleToBase E' n
   have := flat_vectorBundleToBase E' n
-  have hiso : IsIso (Scheme.Modules.vectorBundleMap Y e.hom) :=
-    ⟨⟨Scheme.Modules.vectorBundleMap Y e.inv,
-      (Scheme.Modules.vectorBundleMap_comp Y e.inv e.hom).symm.trans
-        ((congrArg (Scheme.Modules.vectorBundleMap Y) e.inv_hom_id).trans
-          (Scheme.Modules.vectorBundleMap_id Y)),
-      (Scheme.Modules.vectorBundleMap_comp Y e.hom e.inv).symm.trans
-        ((congrArg (Scheme.Modules.vectorBundleMap Y) e.hom_inv_id).trans
-          (Scheme.Modules.vectorBundleMap_id Y))⟩⟩
-  have : IsIso (Scheme.Modules.vectorBundleMap Y e.hom).left :=
-    inferInstanceAs (IsIso ((Over.forget Y).map (Scheme.Modules.vectorBundleMap Y e.hom)))
-  have hp := Scheme.Modules.vectorBundleMap_left_comp Y e.hom
-  exact flatPullbackChow_injective_of_isIso_comp C _ (Scheme.Modules.vectorBundleToBase Y E ≫ sY)
-    sY (Scheme.Modules.vectorBundleMap Y e.hom).left (Scheme.Modules.vectorBundleToBase Y E)
-    (Scheme.Modules.vectorBundleToBase Y E') hp (by rw [← Category.assoc, hp]) rfl rfl n
+  have hiso : IsIso (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Y e.hom) :=
+    ⟨⟨AlgebraicGeometry.Scheme.Modules.vectorBundleMap Y e.inv,
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp Y e.inv e.hom).symm.trans
+        ((congrArg (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Y) e.inv_hom_id).trans
+          (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_id Y)),
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp Y e.hom e.inv).symm.trans
+        ((congrArg (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Y) e.hom_inv_id).trans
+          (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_id Y))⟩⟩
+  have : IsIso (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Y e.hom).left :=
+    inferInstanceAs (IsIso ((Over.forget Y).map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Y e.hom)))
+  have hp := AlgebraicGeometry.Scheme.Modules.vectorBundleMap_left_comp Y e.hom
+  exact flatPullbackChow_injective_of_isIso_comp C _ (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E ≫ sY)
+    sY (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Y e.hom).left (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E)
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E') hp (by rw [← Category.assoc, hp]) rfl rfl n
     (relativeDimension_vectorBundleToBase E n) (relativeDimension_vectorBundleToBase E' n) k
     (flatPullbackFactorsThroughRationalEquivalence_general C _ _ _ _ _ _ _)
     (flatPullbackFactorsThroughRationalEquivalence_general C _ _ _ _ _ _ _)
@@ -143,11 +143,11 @@ bundle (`Stacks.LineBundle.Situation.totalSpaceIsoVectorBundle`), and there inje
 zero-section argument of [Stacks, Tag 0B74]. -/
 theorem flatPullbackChow_injective_vectorBundleToBase_one {Y : Scheme.{u}} (sY : Y ⟶ C.S)
     [LocallyOfFiniteType sY] (E : Y.Modules) [E.IsQuasicoherent]
-    [hE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E 1] (k : ℤ) :
+    [hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E 1] (k : ℤ) :
     letI := locallyOfFiniteType_vectorBundleToBase E 1
     letI := flat_vectorBundleToBase E 1
     Function.Injective (flatPullbackChowOfRelativeDimension C
-      (Scheme.Modules.vectorBundleToBase Y E ≫ sY) sY (Scheme.Modules.vectorBundleToBase Y E)
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E ≫ sY) sY (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E)
       rfl 1 (relativeDimension_vectorBundleToBase E 1) k) := by
   have := locallyOfFiniteType_vectorBundleToBase E 1
   have := flat_vectorBundleToBase E 1
@@ -158,10 +158,10 @@ theorem flatPullbackChow_injective_vectorBundleToBase_one {Y : Scheme.{u}} (sY :
   let D : Stacks.LineBundle.Situation.{u} := { X := Y, S := Y, f := 𝟙 Y, L := E }
   have := Stacks.LineBundle.Situation.flat_totalSpaceToBase D
   have hp : D.totalSpaceIsoVectorBundle.inv ≫ D.totalSpaceToBase =
-      Scheme.Modules.vectorBundleToBase Y E :=
+      AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E :=
     D.totalSpaceIsoVectorBundle_inv_comp_totalSpaceToBase
   exact flatPullbackChow_injective_of_isIso_comp C _ (D.totalSpaceToBase ≫ sY) sY
-    D.totalSpaceIsoVectorBundle.inv D.totalSpaceToBase (Scheme.Modules.vectorBundleToBase Y E) hp
+    D.totalSpaceIsoVectorBundle.inv D.totalSpaceToBase (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E) hp
     (by rw [← Category.assoc, hp]) rfl rfl 1 D.relativeDimension_totalSpaceToBase
     (relativeDimension_vectorBundleToBase E 1) k
     (flatPullbackFactorsThroughRationalEquivalence_general C _ _ _ _ _ _ _)
@@ -174,12 +174,12 @@ theorem flatPullbackChow_injective_vectorBundleToBase_one {Y : Scheme.{u}} (sY :
 /-- A module that is finite locally free of rank `n` and its dual are finite locally free, and the
 dual is quasi-coherent. -/
 private theorem isFiniteLocallyFree_and_dualSheaf_isQuasicoherent {Y : Scheme.{u}} (M : Y.Modules)
-    (n : ℕ) [hM : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M n] :
-    SheafOfModules.IsFiniteLocallyFree.{u, u, u} M ∧
-      SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf M) ∧
+    (n : ℕ) [hM : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M n] :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M ∧
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf M) ∧
       (dualSheaf M).IsQuasicoherent :=
   have := isFiniteLocallyFreeOfRank_dualSheaf M n hM
-  have := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree (dualSheaf M) n
+  have := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree (dualSheaf M) n
   ⟨hM.isFiniteLocallyFree M n, this,
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree.{u} _⟩
 
@@ -195,20 +195,20 @@ injectivity along `𝐕((π^*ℰ^∨)^∨) ⟶ P`; and `(π^*ℰ^∨)^∨ ≅ π
 `𝐕(π^*ℰ) = 𝐕(ℰ) ×_Y P`, and the two factorizations of `𝐕(π^*ℰ) ⟶ Y` conclude. -/
 theorem flatPullbackChow_injective_vectorBundleToBase_of_bundleStep (m : ℕ)
     (ih : ∀ {Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (E : Y.Modules)
-      [E.IsQuasicoherent] [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (m + 1)]
+      [E.IsQuasicoherent] [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (m + 1)]
       (k : ℤ),
       letI := locallyOfFiniteType_vectorBundleToBase E (m + 1)
       letI := flat_vectorBundleToBase E (m + 1)
       Function.Injective (flatPullbackChowOfRelativeDimension C
-        (Scheme.Modules.vectorBundleToBase Y E ≫ sY) sY (Scheme.Modules.vectorBundleToBase Y E)
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E ≫ sY) sY (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E)
         rfl (m + 1) (relativeDimension_vectorBundleToBase E (m + 1)) k))
     {Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (E : Y.Modules)
-    [E.IsQuasicoherent] [hE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (m + 1 + 1)]
+    [E.IsQuasicoherent] [hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (m + 1 + 1)]
     (D : BundleStep C sY (dualSheaf E) (m + 1)) (k : ℤ) :
     letI := locallyOfFiniteType_vectorBundleToBase E (m + 1 + 1)
     letI := flat_vectorBundleToBase E (m + 1 + 1)
     Function.Injective (flatPullbackChowOfRelativeDimension C
-      (Scheme.Modules.vectorBundleToBase Y E ≫ sY) sY (Scheme.Modules.vectorBundleToBase Y E)
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E ≫ sY) sY (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E)
       rfl (m + 1 + 1) (relativeDimension_vectorBundleToBase E (m + 1 + 1)) k) := by
   have := locallyOfFiniteType_vectorBundleToBase E (m + 1 + 1)
   have := flat_vectorBundleToBase E (m + 1 + 1)
@@ -216,12 +216,12 @@ theorem flatPullbackChow_injective_vectorBundleToBase_of_bundleStep (m : ℕ)
   obtain ⟨_, _, _⟩ := isFiniteLocallyFree_and_dualSheaf_isQuasicoherent E (m + 1 + 1)
   -- the three terms of the tautological sequence on `P` and their duals
   set G := (Scheme.Modules.pullback D.π).obj (dualSheaf E)
-  have hGr : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} G (m + 1 + 1) :=
+  have hGr : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} G (m + 1 + 1) :=
     AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback D.π (dualSheaf E) (m + 1 + 1)
-  have hLr : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} D.twistModule 1 :=
+  have hLr : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} D.twistModule 1 :=
     Stacks.ProjectiveBundleSplitting.isFiniteLocallyFreeOfRank_one_of_isInvertible _
       D.twistModule_isInvertible
-  have hKr : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} D.sub (m + 1) := D.sub_rank
+  have hKr : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} D.sub (m + 1) := D.sub_rank
   have hGd := isFiniteLocallyFreeOfRank_dualSheaf G (m + 1 + 1) hGr
   have hLd := isFiniteLocallyFreeOfRank_dualSheaf D.twistModule 1 hLr
   have hKd := isFiniteLocallyFreeOfRank_dualSheaf D.sub (m + 1) hKr
@@ -238,46 +238,46 @@ theorem flatPullbackChow_injective_vectorBundleToBase_of_bundleStep (m : ℕ)
       let := locallyOfFiniteType_vectorBundleToBase (dualSheaf G) (m + 1 + 1)
       let := flat_vectorBundleToBase (dualSheaf G) (m + 1 + 1)
       Function.Injective (flatPullbackChowOfRelativeDimension C
-        (Scheme.Modules.vectorBundleToBase D.P (dualSheaf G) ≫ D.sP) D.sP
-        (Scheme.Modules.vectorBundleToBase D.P (dualSheaf G)) rfl (m + 1 + 1)
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase D.P (dualSheaf G) ≫ D.sP) D.sP
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase D.P (dualSheaf G)) rfl (m + 1 + 1)
         (relativeDimension_vectorBundleToBase (dualSheaf G) (m + 1 + 1)) j) := fun j =>
     flatPullbackChow_injective_vectorBundleToBase_of_line C D.sP (dualMap D.quot)
       (dualMap D.incl) w' hS' (m + 1) (fun i => ih D.sP (dualSheaf D.sub) i) j
   -- `(π^*ℰ^∨)^∨ ≅ π^*ℰ`
   set N := (Scheme.Modules.pullback D.π).obj E
-  have hNr : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N (m + 1 + 1) :=
+  have hNr : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N (m + 1 + 1) :=
     AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback D.π E (m + 1 + 1)
   have := isIso_toDoubleDual_of_isFiniteLocallyFree E
   let e₂ : (Scheme.Modules.pullback D.π).obj (dualSheaf (dualSheaf E)) ≅ dualSheaf G :=
     @asIso _ _ _ _ (pullbackDualMap D.π (dualSheaf E))
       (pullbackDualMap_isIso D.π (dualSheaf E)
-        (SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} _ (m + 1 + 1)))
+        (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} _ (m + 1 + 1)))
   let eN : N ≅ dualSheaf G :=
     (Scheme.Modules.pullback D.π).mapIso (asIso (toDoubleDual E)) ≪≫ e₂
   have hinjN : ∀ j : ℤ,
       let := locallyOfFiniteType_vectorBundleToBase N (m + 1 + 1)
       let := flat_vectorBundleToBase N (m + 1 + 1)
       Function.Injective (flatPullbackChowOfRelativeDimension C
-        (Scheme.Modules.vectorBundleToBase D.P N ≫ D.sP) D.sP
-        (Scheme.Modules.vectorBundleToBase D.P N) rfl (m + 1 + 1)
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase D.P N ≫ D.sP) D.sP
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase D.P N) rfl (m + 1 + 1)
         (relativeDimension_vectorBundleToBase N (m + 1 + 1)) j) := fun j =>
     flatPullbackChow_injective_vectorBundleToBase_of_iso C D.sP eN.symm (m + 1 + 1) j (hinjG j)
   -- the base-change square `𝐕(π^*ℰ) = 𝐕(ℰ) ×_Y P`
   have := locallyOfFiniteType_vectorBundleToBase N (m + 1 + 1)
   have := flat_vectorBundleToBase N (m + 1 + 1)
-  have hsq := Scheme.Modules.isPullback_vectorBundleBaseChangeMap D.π E
-  set q := Scheme.Modules.vectorBundleBaseChangeMap D.π E
+  have hsq := AlgebraicGeometry.Scheme.Modules.isPullback_vectorBundleBaseChangeMap D.π E
+  set q := AlgebraicGeometry.Scheme.Modules.vectorBundleBaseChangeMap D.π E
   have : Flat q := MorphismProperty.of_isPullback hsq.flip inferInstance
   have : LocallyOfFiniteType q := MorphismProperty.of_isPullback hsq.flip inferInstance
   have hqr : AlgebraicGeometry.RelativeDimension q (m + 1) :=
-    RelativeDimension.of_isPullback hsq.flip D.relDim
+    AlgebraicGeometry.RelativeDimension.of_isPullback hsq.flip D.relDim
   -- the composite `𝐕(π^*ℰ) ⟶ P ⟶ Y` has injective flat pullback
-  have hcomp : Scheme.Modules.vectorBundleToBase D.P N ≫ D.π =
-      q ≫ Scheme.Modules.vectorBundleToBase Y E := hsq.w.symm
+  have hcomp : AlgebraicGeometry.Scheme.Modules.vectorBundleToBase D.P N ≫ D.π =
+      q ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E := hsq.w.symm
   have hinjc := flatPullbackChow_injective_of_comp_eq C
-    (Scheme.Modules.vectorBundleToBase D.P N ≫ D.sP) D.sP sY
-    (Scheme.Modules.vectorBundleToBase D.P N) D.π
-    (Scheme.Modules.vectorBundleToBase D.P N ≫ D.π) rfl rfl D.hsP
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase D.P N ≫ D.sP) D.sP sY
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase D.P N) D.π
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase D.P N ≫ D.π) rfl rfl D.hsP
     (by rw [Category.assoc, D.hsP]) (m + 1 + 1) (m + 1) ((m + 1 + 1) + (m + 1)) rfl
     (relativeDimension_vectorBundleToBase N (m + 1 + 1)) D.relDim
     (AlgebraicGeometry.RelativeDimension.comp_of_flat _ _
@@ -286,9 +286,9 @@ theorem flatPullbackChow_injective_vectorBundleToBase_of_bundleStep (m : ℕ)
     (flatPullbackFactorsThroughRationalEquivalence_general C _ _ _ _ _ _ _)
     (hinjN _) (D.injective_pullbackChow k)
   exact flatPullbackChow_injective_of_comp_eq_of_injective C
-    (Scheme.Modules.vectorBundleToBase D.P N ≫ D.sP)
-    (Scheme.Modules.vectorBundleToBase Y E ≫ sY) sY q (Scheme.Modules.vectorBundleToBase Y E)
-    (Scheme.Modules.vectorBundleToBase D.P N ≫ D.π) hcomp.symm
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase D.P N ≫ D.sP)
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E ≫ sY) sY q (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E)
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase D.P N ≫ D.π) hcomp.symm
     (by rw [← Category.assoc, ← hcomp, Category.assoc, D.hsP]) rfl
     (by rw [Category.assoc, D.hsP]) (m + 1) (m + 1 + 1) ((m + 1 + 1) + (m + 1)) (by ring)
     hqr (relativeDimension_vectorBundleToBase E (m + 1 + 1))
@@ -305,11 +305,11 @@ finite locally free of rank `r` on `Y`, `p^* : A_k(Y) ⟶ A_{k+r}(𝐕(ℰ))` is
 injective. The injectivity half of [Stacks, Tag 02TY]. -/
 theorem flatPullbackChow_injective_vectorBundleToBase (r : ℕ) {Y : Scheme.{u}} (sY : Y ⟶ C.S)
     [LocallyOfFiniteType sY] (E : Y.Modules) [E.IsQuasicoherent]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (k : ℤ) :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (k : ℤ) :
     letI := locallyOfFiniteType_vectorBundleToBase E r
     letI := flat_vectorBundleToBase E r
     Function.Injective (flatPullbackChowOfRelativeDimension C
-      (Scheme.Modules.vectorBundleToBase Y E ≫ sY) sY (Scheme.Modules.vectorBundleToBase Y E)
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E ≫ sY) sY (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y E)
       rfl r (relativeDimension_vectorBundleToBase E r) k) := by
   induction r generalizing Y k with
   | zero =>
@@ -339,25 +339,25 @@ instance is a proposition. -/
 @[stacks 02TY]
 theorem flatPullbackChow_bijective_vectorBundleToBase {X : Scheme.{u}} (sX : X ⟶ C.S)
     [LocallyOfFiniteType sX] (E : X.Modules) [E.IsQuasicoherent] (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (k : ℤ) :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (k : ℤ) :
     letI := locallyOfFiniteType_vectorBundleToBase E r
     letI := flat_vectorBundleToBase E r
     Function.Bijective (flatPullbackChowOfRelativeDimension C
-      (Scheme.Modules.vectorBundleToBase X E ≫ sX) sX (Scheme.Modules.vectorBundleToBase X E)
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E ≫ sX) sX (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E)
       rfl r (relativeDimension_vectorBundleToBase E r) k) :=
   have := locallyOfFiniteType_vectorBundleToBase E r
   have := flat_vectorBundleToBase E r
   ⟨flatPullbackChow_injective_vectorBundleToBase C r sX E k,
-    flatPullbackChow_surjective_isAffineSpaceBundle C sX (Scheme.Modules.vectorBundleToBase X E) r
+    flatPullbackChow_surjective_isAffineSpaceBundle C sX (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E) r
       (relativeDimension_vectorBundleToBase E r) (isAffineSpaceBundle_vectorBundleToBase E r) k⟩
 
 /-- The flat pullback `p^* : A_k(X) ≃+ A_{k+r}(E)` along a vector bundle of rank `r`, as an
 isomorphism of groups ([Stacks, Tag 02TY]). -/
 def vectorBundleFlatPullbackChowEquiv {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
     (E : X.Modules) [E.IsQuasicoherent] (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (k : ℤ) :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (k : ℤ) :
     letI := locallyOfFiniteType_vectorBundleToBase E r
-    chowGroup C sX k ≃+ chowGroup C (Scheme.Modules.vectorBundleToBase X E ≫ sX) (k + (r : ℤ)) :=
+    chowGroup C sX k ≃+ chowGroup C (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E ≫ sX) (k + (r : ℤ)) :=
   have := locallyOfFiniteType_vectorBundleToBase E r
   have := flat_vectorBundleToBase E r
   AddEquiv.ofBijective _ (flatPullbackChow_bijective_vectorBundleToBase C sX E r k)

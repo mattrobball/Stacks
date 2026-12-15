@@ -26,16 +26,18 @@ morphism read from `η` on `Z_a`, since both agree after the inverse image along
 * `AlgebraicGeometry.PolarizedOverSpace.baseChangeRepresentedFunctor_full`: `F^R` is full.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pseudofunctor.CoGrothendieck
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Pseudofunctor.CoGrothendieck
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor schemeSpace
-  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete typeToGrpd Grpd.forgetToCat
+  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd Grpd.forgetToCat
   MorphismProperty
 
 -- Elaboration compares the inverse images of the pseudofunctor with the functors themselves
@@ -58,8 +60,8 @@ theorem isPairwiseCompatible_fullDescent :
       (X := ((familyPair B T).obj ξ).base)
       (fun _ : Unit => (arrowSpace B).obj ((fibreArrowFunctor ξ).obj (atlasPoint T)))
       (fun _ => fibreSpaceMap ξ (atlasPoint T))
-      (fun _ => descentFiber (fullTheta η) (fullMap η) (fullTheta_square η) (atlasPoint T)) :=
-  have H := descentFiber_compat_of_factor (fullTheta η) (fullMap η) (fullTheta_square η)
+      (fun _ => CategoryTheory.Pseudofunctor.CoGrothendieck.descentFiber (fullTheta η) (fullMap η) (fullTheta_square η) (atlasPoint T)) :=
+  have H := CategoryTheory.Pseudofunctor.CoGrothendieck.descentFiber_compat_of_factor (fullTheta η) (fullMap η) (fullTheta_square η)
     (prodPointFst (atlasPoint T) (atlasPoint T)) (prodPointSnd (atlasPoint T) (atlasPoint T))
     (atlasPairFst ξ) (atlasPairSnd ξ) (atlasPair_condition ξ) (prodPointPairMap ξ)
     (prodPointPairMap_fst ξ) (prodPointPairMap_snd ξ)
@@ -75,7 +77,7 @@ theorem exists_map_eq_descentFiber_atlasPoint :
           ((familyPair B T).obj ξ').fiber,
       ((Space.modulesPseudofunctor B integerBase (hZ B)).map
           (fibreSpaceMap ξ (atlasPoint T)).op.toLoc).toFunctor.map φ =
-        descentFiber (fullTheta η) (fullMap η) (fullTheta_square η) (atlasPoint T) := by
+        CategoryTheory.Pseudofunctor.CoGrothendieck.descentFiber (fullTheta η) (fullMap η) (fullTheta_square η) (atlasPoint T) := by
   have hf : ∀ _ : Unit, Space.IsEtale B integerBase (hZ B) (fibreSpaceMap ξ (atlasPoint T)).hom :=
     fun _ => (isEtaleCovering_fibreFst_atlasPoint ξ).etale ()
   obtain ⟨φ, hφ⟩ := Space.QuasiCoherentDescent.exists_modulePullback_map_eq B integerBase (hZ B)
@@ -97,7 +99,7 @@ def fullFiberMap : ((familyPair B T).obj ξ).fiber ⟶
 theorem map_fullFiberMap_atlasPoint :
     ((Space.modulesPseudofunctor B integerBase (hZ B)).map
         (fibreSpaceMap ξ (atlasPoint T)).op.toLoc).toFunctor.map (fullFiberMap η) =
-      descentFiber (fullTheta η) (fullMap η) (fullTheta_square η) (atlasPoint T) :=
+      CategoryTheory.Pseudofunctor.CoGrothendieck.descentFiber (fullTheta η) (fullMap η) (fullTheta_square η) (atlasPoint T) :=
   (exists_map_eq_descentFiber_atlasPoint η).choose_spec
 
 /-- **The inverse image of `φ` along every base change `Z_a ⟶ X` is the morphism read from `η`
@@ -106,8 +108,8 @@ naturality of `η` along the two projections of `a ×_T U₀`. -/
 theorem map_fullFiberMap (a : (Points T).obj) :
     ((Space.modulesPseudofunctor B integerBase (hZ B)).map
         (fibreSpaceMap ξ a).op.toLoc).toFunctor.map (fullFiberMap η) =
-      descentFiber (fullTheta η) (fullMap η) (fullTheta_square η) a :=
-  map_map_eq_descentFiber_of_span (fullTheta η) (fullMap η) (fullTheta_square η)
+      CategoryTheory.Pseudofunctor.CoGrothendieck.descentFiber (fullTheta η) (fullMap η) (fullTheta_square η) a :=
+  CategoryTheory.Pseudofunctor.CoGrothendieck.map_map_eq_descentFiber_of_span (fullTheta η) (fullMap η) (fullTheta_square η)
     (fullFiberMap η) (map_fullFiberMap_atlasPoint η) (prodPointFst a (atlasPoint T))
     (prodPointSnd a (atlasPoint T))
     (modulesPseudofunctor_map_injective _ (modulePullback_fibreMap_prodPointFst_injective ξ a))
@@ -115,8 +117,8 @@ theorem map_fullFiberMap (a : (Points T).obj) :
 /-- **Every component of `η` is the inverse image of the morphism of triples `(β_a, (f, φ))`.** -/
 theorem fullTheta_app_eq_inverseImage_map (a : (Points T).obj) :
     (fullTheta η).app a = fibreInverseImage.map
-      (descentHom (fullTheta η) (fullMap η) (fullTheta_square η) (fullFiberMap η) a) :=
-  eq_inverseImage_map_of_map_eq _ _ _ _ a (map_fullFiberMap η a)
+      (CategoryTheory.Pseudofunctor.CoGrothendieck.descentHom (fullTheta η) (fullMap η) (fullTheta_square η) (fullFiberMap η) a) :=
+  CategoryTheory.Pseudofunctor.CoGrothendieck.eq_inverseImage_map_of_map_eq _ _ _ _ a (map_fullFiberMap η a)
 
 /-- `φ` is an isomorphism: its inverse image along the étale covering `Z₀ ⟶ X` is the morphism
 read from `η` on `Z₀`, which is invertible, and being invertible descends along flat jointly
@@ -130,10 +132,10 @@ theorem isIso_fullFiberMap : IsIso (fullFiberMap η) := by
     (fullFiberMap η) fun _ => ?_
   have h : (Space.modulePullback B integerBase (hZ B) (fibreSpaceMap ξ (atlasPoint T))).map
       (fullFiberMap η) =
-        descentFiber (fullTheta η) (fullMap η) (fullTheta_square η) (atlasPoint T) :=
+        CategoryTheory.Pseudofunctor.CoGrothendieck.descentFiber (fullTheta η) (fullMap η) (fullTheta_square η) (atlasPoint T) :=
     (modulesPseudofunctor_map_map _ _).symm.trans (map_fullFiberMap_atlasPoint η)
   rw [h]
-  refine isIso_descentFiber _ _ _ _ ?_
+  refine CategoryTheory.Pseudofunctor.CoGrothendieck.isIso_descentFiber _ _ _ _ ?_
   rw [fullTheta_app]
   exact isIso_fiber (η.app (atlasPoint T))
 
@@ -143,7 +145,7 @@ abbrev fullPairHom : ξ.of.obj ⟶ ξ'.of.obj := ⟨fullBaseMap η, fullFiberMap
 
 /-- The pair `(f, φ)` is an isomorphism of the Grothendieck construction. -/
 instance isIso_fullPairHom : IsIso (fullPairHom η) := by
-  refine isIso_of_isIso_base_of_isIso_fiber _ ?_ (isIso_fullFiberMap η)
+  refine CategoryTheory.Pseudofunctor.CoGrothendieck.isIso_of_isIso_base_of_isIso_fiber _ ?_ (isIso_fullFiberMap η)
   have : IsIso ((ObjectProperty.ι _).map (fullBaseMap η)) := IsIso.of_groupoid _
   exact isIso_of_fully_faithful (ObjectProperty.ι _) _
 
@@ -172,7 +174,7 @@ theorem fibreHomMap_fullIso (a : (Points T).obj) :
 /-- **The morphism of triples of `fullIso η` at a point is `(β_a, (f, φ))`.** -/
 theorem fibreCommaNatTrans_app_fullIso (a : (Points T).obj) :
     (fibreCommaNatTrans (fullIso η)).app a =
-      descentHom (fullTheta η) (fullMap η) (fullTheta_square η) (fullFiberMap η) a :=
+      CategoryTheory.Pseudofunctor.CoGrothendieck.descentHom (fullTheta η) (fullMap η) (fullTheta_square η) (fullFiberMap η) a :=
   Comma.hom_ext _ _
     ((Arrow.hom_ext _ _ (fibreHomMap_fullIso η a) (fullTheta_app_base_right η a).symm).trans
       (congrArg (fun m => m.base) (fullTheta_app η a)).symm)
@@ -195,3 +197,4 @@ instance baseChangeRepresentedFunctor_full : (baseChangeRepresentedFunctor B T).
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

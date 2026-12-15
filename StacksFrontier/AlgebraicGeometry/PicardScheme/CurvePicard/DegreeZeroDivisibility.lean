@@ -32,9 +32,10 @@ which the Picard functor is formed is chosen inside the proofs
 * `AlgebraicGeometry.bijective_schemePicardPullbackHom_torsion` (B'').
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.Opposite _root_.CategoryTheory.MonoidalCategory
 open Stacks.PicardFunctor
 open scoped CategoryTheory.MonObj
 
@@ -53,7 +54,7 @@ theorem exists_jacobian_data (K : Type u) [Field K] [Algebra k K]
     ∃ (J : Over (Spec (.of k))) (_ : GrpObj J) (_ : IsAbelianVariety k J)
       (E : Additive (𝟙_ (Over (Spec (.of k))) ⟶ J) ≃+ picardDegreeZero k q hdim)
       (hdimK : topologicalKrullDim
-        ((pullback q (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) ≤ 1)
+        ((Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) ≤ 1)
       (_ : IsProper (pullback.snd q (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
       (_ : IsCurve K (pullback.snd q (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
       (EK : Additive (𝟙_ (Over (Spec (.of K))) ⟶
@@ -74,7 +75,7 @@ theorem exists_jacobian_data (K : Type u) [Field K] [Algebra k K]
   have : IsCurve k (B.inclusion.map f) := ‹IsCurve k q›
   have : Smooth (B.inclusion.map f) := ‹Smooth q›
   have : IsProper (B.inclusion.map f) := ‹IsProper q›
-  have : GeometricallyIrreducible (B.inclusion.map f) :=
+  have : AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f) :=
     geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k Y q
   have hprojM : IsProjectiveMorphism (B.inclusion.map f) :=
     isProjectiveMorphism_of_isProper_of_isCurve k q
@@ -131,7 +132,7 @@ theorem bijective_schemePicardPullbackHom_torsion (K : Type u) [Field K] [Algebr
     Function.Bijective (fun x : {x : schemePicard Y // n • x = 0} =>
       (⟨schemePicardPullbackHom (pullback.fst q (Spec.map (CommRingCat.ofHom (algebraMap k K))))
           x.val, by rw [← map_nsmul, x.property, map_zero]⟩ :
-        {y : schemePicard (pullback q (Spec.map (CommRingCat.ofHom (algebraMap k K)))) //
+        {y : schemePicard (Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap k K)))) //
           n • y = 0})) := by
   have hdim : topologicalKrullDim Y ≤ 1 :=
     (IsCurve.topologicalKrullDim_eq_one (k := k) (f := q)).le
@@ -168,3 +169,4 @@ theorem bijective_schemePicardPullbackHom_torsion (K : Type u) [Field K] [Algebr
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -48,12 +48,12 @@ def IsAddRightPairing (β : T ⊗ (G ⋙ forget AddCommGrpCat) ⟶ F ⋙ forget 
 abelian presheaves.** -/
 theorem isMulRight_iff_isAddRightPairing
     (β : T ⊗ (G ⋙ forget AddCommGrpCat) ⟶ F ⋙ forget AddCommGrpCat) :
-    letI := Sites.AbelianSheaf.presheafGrpObj G
-    letI := Sites.AbelianSheaf.presheafGrpObj F
-    IsMulRight β ↔ IsAddRightPairing T G F β := by
-  let := Sites.AbelianSheaf.presheafGrpObj G
-  let := Sites.AbelianSheaf.presheafGrpObj F
-  exact isMulRight_functorToTypes_iff β
+    letI := CategoryTheory.Sites.AbelianSheaf.presheafGrpObj G
+    letI := CategoryTheory.Sites.AbelianSheaf.presheafGrpObj F
+    CategoryTheory.IsMulRight β ↔ IsAddRightPairing T G F β := by
+  let := CategoryTheory.Sites.AbelianSheaf.presheafGrpObj G
+  let := CategoryTheory.Sites.AbelianSheaf.presheafGrpObj F
+  exact CategoryTheory.isMulRight_functorToTypes_iff β
 
 /-- Precomposing a pairing with a morphism in its first variable keeps it additive in the second
 variable. -/

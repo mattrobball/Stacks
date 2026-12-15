@@ -130,9 +130,10 @@ instance; each `letI` carries its declared type, because the action's own spelli
 * [Stacks Project, Tag 04BL](https://stacks.math.columbia.edu/tag/04BL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open RingedSpaceModuleAdjunction
 open Stacks.Sheaves.RingedSpaceDifferentials (moduleOfDifferentials)
 
@@ -187,7 +188,7 @@ categories of sheaves of modules holds by `rfl` but not with reducible transpare
 def derivationsHomAddEquivAux (f : X ⟶ Y) (pY : Y ⟶ baseSpec (residueFieldBase Λ k)) :
     (moduleOfDifferentials pY.toLRSHom.toShHom ⟶ schemeMorphismPushforwardStructureSheaf f) ≃+
       (Stacks.Smooth.cotangentSheaf pY ⟶
-        (Scheme.Modules.pushforward f).obj (Scheme.unitModule X)) :=
+        (Scheme.Modules.pushforward f).obj (AlgebraicGeometry.Scheme.unitModule X)) :=
   AddEquiv.refl _
 
 /-- **Stacks 0E3V, the third term as a group of maps into the conormal sheaf.** Let `f : X ⟶ Y`
@@ -211,11 +212,11 @@ def schemeMorphismDerivationsEquivHom (f : X ⟶ Y)
       SheafOfModules.unit (structureSheafRing X.toRingedSpace)) :
     schemeMorphismDerivations f pY ≃+
       (Stacks.Smooth.pullbackCotangentSheaf pY f ⟶ Stacks.Thickenings.conormalModules i) :=
-  let e' : Stacks.Thickenings.conormalModules i ≅ Scheme.unitModule X := e
+  let e' : Stacks.Thickenings.conormalModules i ≅ AlgebraicGeometry.Scheme.unitModule X := e
   (((schemeMorphismDerivationsAddEquiv f pY
           (SheafOfModules.unit (structureSheafRing X.toRingedSpace))).symm.trans
         (derivationsHomAddEquivAux f pY)).trans
-      (pullbackCotangentSheafHomAddEquiv pY f (Scheme.unitModule X)).symm).trans
+      (pullbackCotangentSheafHomAddEquiv pY f (AlgebraicGeometry.Scheme.unitModule X)).symm).trans
     (Stacks.Injectives.homCongrAddEquiv (Iso.refl _) e'.symm)
 
 /-- `Deformation.Examples.schemeMorphismDerivationsEquivHom` on an element: undo the
@@ -228,7 +229,7 @@ theorem schemeMorphismDerivationsEquivHom_apply (f : X ⟶ Y)
       SheafOfModules.unit (structureSheafRing X.toRingedSpace))
     (D : schemeMorphismDerivations f pY) :
     schemeMorphismDerivationsEquivHom f pY i e D =
-      (Stacks.Smooth.pullbackCotangentSheafHomEquiv pY f (Scheme.unitModule X)).symm
+      (Stacks.Smooth.pullbackCotangentSheafHomEquiv pY f (AlgebraicGeometry.Scheme.unitModule X)).symm
           ((schemeMorphismDerivationsAddEquiv f pY
             (SheafOfModules.unit (structureSheafRing X.toRingedSpace))).symm D) ≫ e.inv := by
   simp only [schemeMorphismDerivationsEquivHom, AddEquiv.trans_apply,
@@ -256,29 +257,29 @@ residue field through `f ≫ pY` and `Y` is one through `pY`, so `f` is a morphi
 the residue field and `AlgebraicGeometry.over_pushforward_linear` applies: the scalar is pulled
 back from the base in both spellings. -/
 theorem pushforward_linear (f : X ⟶ Y) (pY : Y ⟶ baseSpec (residueFieldBase Λ k)) :
-    letI : Linear k X.Modules := modulesLinear k (Over.mk (f ≫ pY))
-    letI : Linear k Y.Modules := modulesLinear k (Over.mk pY)
+    letI : Linear k X.Modules := AlgebraicGeometry.modulesLinear k (Over.mk (f ≫ pY))
+    letI : Linear k Y.Modules := AlgebraicGeometry.modulesLinear k (Over.mk pY)
     (Scheme.Modules.pushforward f).Linear k :=
-  let : Linear k X.Modules := modulesLinear k (Over.mk (f ≫ pY))
-  let : Linear k Y.Modules := modulesLinear k (Over.mk pY)
-  over_pushforward_linear k (Over.homMk f rfl : Over.mk (f ≫ pY) ⟶ Over.mk pY)
+  let : Linear k X.Modules := AlgebraicGeometry.modulesLinear k (Over.mk (f ≫ pY))
+  let : Linear k Y.Modules := AlgebraicGeometry.modulesLinear k (Over.mk pY)
+  AlgebraicGeometry.over_pushforward_linear k (Over.homMk f rfl : Over.mk (f ≫ pY) ⟶ Over.mk pY)
 
 /-- The `k`-linear form of `Deformation.Examples.derivationsHomAddEquivAux`: the two spellings of
 the group of `𝒪_Y`-module maps `Ω_{Y/k} ⟶ f_*𝒪_X` carry the same `k`-action, that of
 `AlgebraicGeometry.modulesLinear k (Over.mk pY)`, so the identification is the identity. -/
 def derivationsHomLinearEquivAux (f : X ⟶ Y) (pY : Y ⟶ baseSpec (residueFieldBase Λ k)) :
-    letI : Linear k Y.Modules := modulesLinear k (Over.mk pY)
+    letI : Linear k Y.Modules := AlgebraicGeometry.modulesLinear k (Over.mk pY)
     letI : Module k (moduleOfDifferentials pY.toLRSHom.toShHom ⟶
         schemeMorphismPushforwardStructureSheaf f) :=
-      (modulesLinear k (Over.mk pY)).homModule _ _
+      (AlgebraicGeometry.modulesLinear k (Over.mk pY)).homModule _ _
     (moduleOfDifferentials pY.toLRSHom.toShHom ⟶
         schemeMorphismPushforwardStructureSheaf f) ≃ₗ[k]
       (Stacks.Smooth.cotangentSheaf pY ⟶
-        (Scheme.Modules.pushforward f).obj (Scheme.unitModule X)) :=
-  letI : Linear k Y.Modules := modulesLinear k (Over.mk pY)
+        (Scheme.Modules.pushforward f).obj (AlgebraicGeometry.Scheme.unitModule X)) :=
+  letI : Linear k Y.Modules := AlgebraicGeometry.modulesLinear k (Over.mk pY)
   letI : Module k (moduleOfDifferentials pY.toLRSHom.toShHom ⟶
       schemeMorphismPushforwardStructureSheaf f) :=
-    (modulesLinear k (Over.mk pY)).homModule _ _
+    (AlgebraicGeometry.modulesLinear k (Over.mk pY)).homModule _ _
   LinearEquiv.refl k _
 
 /-- **Stacks 0E3V, the third term as a `k`-vector space of maps into the conormal sheaf.** The
@@ -298,27 +299,28 @@ def schemeMorphismDerivationsLinearEquivHom (f : X ⟶ Y)
     [IsClosedImmersion i]
     (e : Stacks.Thickenings.conormalModules i ≅
       SheafOfModules.unit (structureSheafRing X.toRingedSpace)) :
-    letI : Linear k X.Modules := modulesLinear k (Over.mk (f ≫ pY))
+    letI : Linear k X.Modules := AlgebraicGeometry.modulesLinear k (Over.mk (f ≫ pY))
     letI := schemeMorphismDerivationsModule f pY
       (SheafOfModules.unit (structureSheafRing X.toRingedSpace))
     schemeMorphismDerivations f pY ≃ₗ[k]
       (Stacks.Smooth.pullbackCotangentSheaf pY f ⟶ Stacks.Thickenings.conormalModules i) :=
-  let e' : Stacks.Thickenings.conormalModules i ≅ Scheme.unitModule X := e
-  letI : Linear k X.Modules := modulesLinear k (Over.mk (f ≫ pY))
-  letI : Linear k Y.Modules := modulesLinear k (Over.mk pY)
+  let e' : Stacks.Thickenings.conormalModules i ≅ AlgebraicGeometry.Scheme.unitModule X := e
+  letI : Linear k X.Modules := AlgebraicGeometry.modulesLinear k (Over.mk (f ≫ pY))
+  letI : Linear k Y.Modules := AlgebraicGeometry.modulesLinear k (Over.mk pY)
   letI : (Scheme.Modules.pushforward f).Linear k := pushforward_linear f pY
   letI : Module k (moduleOfDifferentials pY.toLRSHom.toShHom ⟶
       schemeMorphismPushforwardStructureSheaf f) :=
-    (modulesLinear k (Over.mk pY)).homModule _ _
+    (AlgebraicGeometry.modulesLinear k (Over.mk pY)).homModule _ _
   letI := schemeMorphismDerivationsModule f pY
     (SheafOfModules.unit (structureSheafRing X.toRingedSpace))
   ((schemeMorphismDerivationsLinearEquiv f pY
         (SheafOfModules.unit (structureSheafRing X.toRingedSpace))).trans
         (derivationsHomLinearEquivAux f pY)).trans
     ((adjunctionHomLinearEquiv k (Scheme.Modules.pullbackPushforwardAdjunction f)
-          (Stacks.Smooth.cotangentSheaf pY) (Scheme.unitModule X)).symm.trans
+          (Stacks.Smooth.cotangentSheaf pY) (AlgebraicGeometry.Scheme.unitModule X)).symm.trans
       (Linear.homCongr k (Iso.refl _) e'.symm))
 
 end Deformation.Examples
 
 end
+end Stacks

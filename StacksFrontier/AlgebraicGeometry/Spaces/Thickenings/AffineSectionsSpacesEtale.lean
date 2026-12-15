@@ -52,15 +52,17 @@ replacing Stacks 07VS.
 * [Stacks Project, Tag 07VT](https://stacks.math.columbia.edu/tag/07VT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
 
 /-- **An object of the spaces-étale site of the ambient space of a thickening whose base change
@@ -176,3 +178,4 @@ theorem surjective_globalFunctionsMap_of_isThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

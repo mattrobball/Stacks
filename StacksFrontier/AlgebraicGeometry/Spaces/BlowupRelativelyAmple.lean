@@ -82,32 +82,34 @@ relatively ample module lives on a representable morphism (Stacks 0D34).
 * [Stacks Project, Tag 04CO](https://stacks.math.columbia.edu/tag/04CO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The ideal sheaf of a closed immersion is the ideal sheaf of the closed subscheme cut out by
 its kernel.**  A closed immersion `j` factors as the isomorphism `j.toImage` onto the closed
 subscheme of its kernel followed by that closed subscheme's inclusion, and the ideal sheaf of a
 morphism is unchanged by an isomorphism of its source. -/
-def idealSheafIsoSubschemeιOfKerEq {Z Y : Scheme.{u}} (j : Z ⟶ Y) [IsClosedImmersion j]
+def idealSheafIsoSubschemeιOfKerEq {Z Y : AlgebraicGeometry.Scheme.{u}} (j : Z ⟶ Y) [AlgebraicGeometry.IsClosedImmersion j]
     {J : Y.IdealSheafData} (h : j.ker = J) :
     Stacks.ClosedImmersion.idealSheaf j.toLRSHom.toShHom ≅
       Stacks.ClosedImmersion.idealSheaf J.subschemeι.toLRSHom.toShHom :=
   Stacks.ClosedImmersion.idealSheafCongr
-      (congrArg (fun f : Z ⟶ Y => f.toLRSHom.toShHom) (Scheme.Hom.toImage_imageι j).symm) ≪≫
+      (congrArg (fun f : Z ⟶ Y => f.toLRSHom.toShHom) (AlgebraicGeometry.Scheme.Hom.toImage_imageι j).symm) ≪≫
     Stacks.ClosedImmersion.idealSheafCompIso
-      (Scheme.forgetToLocallyRingedSpace.mapIso (asIso j.toImage)) j.imageι.toLRSHom ≪≫
+      (AlgebraicGeometry.Scheme.forgetToLocallyRingedSpace.mapIso (asIso j.toImage)) j.imageι.toLRSHom ≪≫
     eqToIso (congrArg (fun I : Y.IdealSheafData =>
       Stacks.ClosedImmersion.idealSheaf I.subschemeι.toLRSHom.toShHom) h)
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The chart ideal of an inverse image is the chart ideal of the composite.**  For a closed
 subspace `D` of `X`, a morphism `φ : Y ⟶ X` and a scheme point `ψ` of `Y`, the sheaf of ideals
@@ -234,7 +236,7 @@ theorem isRelativelyAmple_idealSheafOfModules_of_isBlowupAlong
     rfl
   have hJ : ((BigFppfOver.toScheme B S hS).map
       ((preimageClosedSubspace b Z).property.2.rep.snd c)).ker =
-        _root_.AlgebraicGeometry.exceptionalIdeal K := by
+        exceptionalIdeal K := by
     have hKa : ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd a.hom)).ker = K :=
       (ker_rep_snd_preimage_id Z.property.2 a.hom
           (preimageClosedSubspace a Z).property.2).symm.trans
@@ -246,7 +248,7 @@ theorem isRelativelyAmple_idealSheafOfModules_of_isBlowupAlong
         ((schemeKer_snd_comp B S hS Z a.hom (blowUpObjHom V K)).trans
           (congrArg (fun J => J.comap ((BigFppfOver.toScheme B S hS).map (blowUpObjHom V K)))
             hKa)))
-  have hfin : K.IsFiniteType := fg_ideal_reesChartIdeal_preimage B S hS Z hfp V a
+  have hfin : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType K) := fg_ideal_reesChartIdeal_preimage B S hS Z hfp V a
   have := isInvertibleModule_baseChangeModule _ hL' (blowUpObj V K)
     ((ObjectProperty.ι fun F ↦ IsAlgebraicSpace B S hS F).mapIso e'.symm).hom
   have : Stacks.Ample.IsInvertibleModule ((BigFppfOver.toScheme B S hS).obj (blowUpObj V K))
@@ -264,8 +266,8 @@ theorem isRelativelyAmple_idealSheafOfModules_of_isBlowupAlong
       (((ObjectProperty.ι fun F ↦ IsAlgebraicSpace B S hS F).mapIso e'.symm).hom ≫
         (ObjectProperty.homMk (pullback.fst a.hom b.hom) :
           AlgebraicSpaces.fiberProduct B S hS a b ⟶ schemeSpace V).hom ≫
-        (Iso.refl (schemeSpace V).obj).hom)) = _root_.AlgebraicGeometry.blowUpToBase K := by
-    rw [show _root_.AlgebraicGeometry.blowUpToBase K =
+        (Iso.refl (schemeSpace V).obj).hom)) = AlgebraicGeometry.blowUpToBase K := by
+    rw [show AlgebraicGeometry.blowUpToBase K =
       (BigFppfOver.toScheme B S hS).map (blowUpObjHom V K) from rfl]
     congr 1
     apply yoneda.map_injective
@@ -299,3 +301,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

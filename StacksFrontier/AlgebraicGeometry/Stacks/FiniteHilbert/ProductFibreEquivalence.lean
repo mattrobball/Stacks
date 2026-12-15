@@ -72,14 +72,16 @@ sections over `U` of the relocalization of the Isom space `Isom_𝒴(y|_Z, F x)`
 * [Stacks Project, Tag 05YJ](https://stacks.math.columbia.edu/tag/05YJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 universe u w v₂ u₂
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] BasedCategory.ofFunctor absoluteHilbertTargetProduct
   absoluteHilbertTargetProductProjection finiteHilbertCategory absoluteHilbertCategory
@@ -88,8 +90,8 @@ attribute [local implicit_reducible] BasedCategory.ofFunctor absoluteHilbertTarg
   forgetToProduct forgetRelativeStructure forgetTarget
   CategoryTheory.TwoFibreProductOver.lift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳 𝒴 : StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
   [𝒴.toBasedCategory.p.IsFibered]
@@ -116,7 +118,7 @@ transition morphisms of the family of chosen restrictions. -/
 theorem coverTargetArrow_naturality {A A' : Over P.Z.left} (h : A ⟶ A') :
     (coverTargetSlice P yZ hyZ).map h ≫ coverTargetArrow P yZ hyZ A' =
       coverTargetArrow P yZ hyZ A :=
-  Functor.pullbackFiberMap_fac 𝒴.toBasedCategory.p _ ((Over.iteratedSliceBackward P.Z).map h)
+  CategoryTheory.Functor.pullbackFiberMap_fac 𝒴.toBasedCategory.p _ ((Over.iteratedSliceBackward P.Z).map h)
 
 /-- The chosen morphism out of the chosen restriction of `y|_Z` to the cover of the member of the
 universal family at a test object lies over the cover component of the chosen morphism out of
@@ -126,7 +128,7 @@ theorem coverTargetArrow_over_cover (T : Over P.U.left) :
       (coverTargetArrow P yZ hyZ ((productFamilyCover P y hy).obj T)) := by
   have h := coverTargetArrow_over P yZ hyZ ((productFamilyCover P y hy).obj T)
   refine IsHomLift.of_fac' _ _ _
-    ((CategoryTheory.Functor.congr_obj (Functor.backward_pullbackSliceFunctor_comp
+    ((CategoryTheory.Functor.congr_obj (CategoryTheory.Functor.backward_pullbackSliceFunctor_comp
         𝒴.toBasedCategory.p P.Z (Functor.Fiber.mk hyZ))
       ((productFamilyCover P y hy).obj T)).trans
       (productFamilyCover_base_obj P y hy T)) hyZ ?_
@@ -140,7 +142,7 @@ theorem coverTargetArrow_over_cover (T : Over P.U.left) :
 `𝒳`-component in the base. -/
 private theorem isHomLift_map_a_b {𝒞 𝒳' 𝒴' 𝒮 : Type*} [Category 𝒞] [Category 𝒳'] [Category 𝒴']
     [Category 𝒮] {p𝒳 : 𝒳' ⥤ 𝒞} {p𝒴 : 𝒴' ⥤ 𝒞} {p𝒮 : 𝒮 ⥤ 𝒞} {G₁ : 𝒳' ⥤ 𝒮} {G₂ : 𝒴' ⥤ 𝒮}
-    {X X' : TwoFibreProductOver p𝒳 p𝒴 p𝒮 G₁ G₂} (f : X.Hom X') :
+    {X X' : CategoryTheory.TwoFibreProductOver p𝒳 p𝒴 p𝒮 G₁ G₂} (f : X.Hom X') :
     p𝒴.IsHomLift (p𝒳.map f.a) f.b := by
   have ha := f.ha
   rw [IsHomLift.fac' p𝒳 f.hbase f.a, IsHomLift.lift_eqToHom_comp_iff]
@@ -250,7 +252,7 @@ theorem isHomLift_productFibrePresheafSource_val (T : Over P.U.left)
   refine IsHomLift.of_fac' _ _ _
     (((BasedFunctor.w_obj F ((productFamily P y hy).obj T).x.x).trans
       ((productFamily P y hy).obj T).x.x_over))
-    ((CategoryTheory.Functor.congr_obj (Functor.backward_pullbackSliceFunctor_comp
+    ((CategoryTheory.Functor.congr_obj (CategoryTheory.Functor.backward_pullbackSliceFunctor_comp
         𝒴.toBasedCategory.p P.Z (Functor.Fiber.mk hyZ))
       ((productFamilyCover P y hy).obj T)).trans
       (productFamilyCover_base_obj P y hy T)) ?_
@@ -357,7 +359,7 @@ theorem coverTargetSlice_map_over_cover {T T' : Over P.U.left} (f : T ⟶ T') :
   have h : 𝒴.toBasedCategory.p.IsHomLift
       ((Over.map P.Z.hom).map ((productFamilyCover P y hy).map f))
       ((coverTargetSlice P yZ hyZ).map ((productFamilyCover P y hy).map f)) :=
-    Functor.isHomLift_map_of_comp_eq (Functor.backward_pullbackSliceFunctor_comp
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (CategoryTheory.Functor.backward_pullbackSliceFunctor_comp
       𝒴.toBasedCategory.p P.Z (Functor.Fiber.mk hyZ)) _ _
   have hc : (Over.map P.Z.hom).map ((productFamilyCover P y hy).map f) =
       eqToHom (productFamilyCover_base_obj P y hy T) ≫
@@ -442,7 +444,7 @@ attribute [local implicit_reducible] fibreObjectIso fibreMap
 /-- The 2-fibre product of the 1-morphism `ℋ_d(𝒳/𝒴) ⟶ ℋ_d(𝒳) × 𝒴` of Equation 05WD with the
 2-Yoneda universal family of the object `(P, y)` of the product — the fibre of Stacks 05YH. -/
 noncomputable abbrev productFibre :=
-  TwoFibreProductOver (Over.map P.U.hom)
+  CategoryTheory.TwoFibreProductOver (Over.map P.U.hom)
     (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)).p
     (absoluteHilbertTargetProduct (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)).p
     (productFamily P y hy)
@@ -454,7 +456,7 @@ of the 1-morphism of Equation 05WD.** A section of the fibre presheaf over a tes
 to the object of `ℋ_d(𝒳/𝒴)` it names, together with the vertical isomorphism identifying the
 image of that object in the product with the member of the universal family. -/
 noncomputable def productFibreFunctor :
-    (presheafOfCategories
+    (CategoryTheory.presheafOfCategories
         (productFibrePresheafSource (F := F) P y hy yZ hyZ ⋙ typeToCat)).obj ⥤
       productFibre (F := F) P y hy where
   obj E :=
@@ -472,7 +474,7 @@ noncomputable def productFibreFunctor :
         simp only [Category.id_comp]
         exact (eqToHom_trans _ _).symm }
   map {E E'} u :=
-    TwoFibreProductOver.Hom.mk' u.base
+    CategoryTheory.TwoFibreProductOver.Hom.mk' u.base
       (fibreMap P y hy yZ hyZ φ hφ u.base E.fiber.as E'.fiber.as (Discrete.eq_of_hom u.fiber))
       (by
         have h1 : eqToHom (((productFamily P y hy).obj E.base).hx).symm ≫
@@ -494,7 +496,7 @@ noncomputable def productFibreFunctor :
             isFiberedInGroupoids_absoluteHilbertTargetProductProjection
             (productPoint P y hy)) u.base
         exact h1.trans h2)
-      (TwoFibreProductOver.Hom.ext'
+      (CategoryTheory.TwoFibreProductOver.Hom.ext'
         (by
           change ((productFamily P y hy).map u.base).a ≫
               𝟙 ((productFamily P y hy).obj E'.base).x =
@@ -508,7 +510,7 @@ noncomputable def productFibreFunctor :
               ((productFamily P y hy).map u.base).b
           simp))
   map_id E := by
-    refine TwoFibreProductOver.Hom.ext' rfl ?_
+    refine CategoryTheory.TwoFibreProductOver.Hom.ext' rfl ?_
     refine FiniteHilbert.Hom.ext ?_ ?_ ?_ ?_
     · change ((productFamily P y hy).map (𝟙 E.base)).a.cover.f = _
       rw [(productFamily P y hy).map_id]
@@ -523,7 +525,7 @@ noncomputable def productFibreFunctor :
       rw [(productFamily P y hy).map_id]
       rfl
   map_comp {E E' E''} u v := by
-    refine TwoFibreProductOver.Hom.ext' rfl ?_
+    refine CategoryTheory.TwoFibreProductOver.Hom.ext' rfl ?_
     refine FiniteHilbert.Hom.ext ?_ ?_ ?_ ?_
     · change ((productFamily P y hy).map (u.base ≫ v.base)).a.cover.f = _
       rw [(productFamily P y hy).map_comp]
@@ -545,14 +547,14 @@ include hφ in
 theorem productFibreFunctor_faithful :
     (productFibreFunctor (F := F) P y hy yZ hyZ φ hφ).Faithful :=
   ⟨fun {_E _E'} {u v} h =>
-    PresheafOfCategories.elements_hom_ext u v (congrArg TwoFibreProductOver.Hom.a h)⟩
+    CategoryTheory.PresheafOfCategories.elements_hom_ext u v (congrArg CategoryTheory.TwoFibreProductOver.Hom.a h)⟩
 
 include hφ in
 /-- For a morphism `χ` of the fibre between two objects in the image of the comparison
 1-morphism, the transition morphism of the universal family along `χ.a` has the components of the
 morphism of `ℋ_d(𝒳/𝒴)` carried by `χ`. -/
 theorem productFibreFunctor_hom_components {E E' :
-    (presheafOfCategories
+    (CategoryTheory.presheafOfCategories
       (productFibrePresheafSource (F := F) P y hy yZ hyZ ⋙ typeToCat)).obj}
     (χ : (productFibreFunctor (F := F) P y hy yZ hyZ φ hφ).obj E ⟶
       (productFibreFunctor (F := F) P y hy yZ hyZ φ hφ).obj E') :
@@ -565,11 +567,11 @@ theorem productFibreFunctor_hom_components {E E' :
         𝟙 ((productFamily P y hy).obj E.base).x ≫
           (forgetRelativeStructure (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)
             (F := F)).toFunctor.map χ.b :=
-      congrArg TwoFibreProductOver.Hom.a χ.w
+      congrArg CategoryTheory.TwoFibreProductOver.Hom.a χ.w
     exact (Category.comp_id _).symm.trans (h.trans (Category.id_comp _))
   · have h : ((productFamily P y hy).map χ.a).b ≫ 𝟙 ((productFamily P y hy).obj E'.base).y =
         𝟙 ((productFamily P y hy).obj E.base).y ≫ χ.b.b :=
-      congrArg TwoFibreProductOver.Hom.b χ.w
+      congrArg CategoryTheory.TwoFibreProductOver.Hom.b χ.w
     exact (Category.comp_id _).symm.trans (h.trans (Category.id_comp _))
 
 include hφ in
@@ -628,7 +630,7 @@ include hφ in
 /-- A morphism of the fibre between two objects in the image of the comparison 1-morphism
 witnesses the restriction relation between the two sections of the fibre presheaf. -/
 theorem productFibreFunctor_restrict_of_hom {E E' :
-    (presheafOfCategories
+    (CategoryTheory.presheafOfCategories
       (productFibrePresheafSource (F := F) P y hy yZ hyZ ⋙ typeToCat)).obj}
     (χ : (productFibreFunctor (F := F) P y hy yZ hyZ φ hφ).obj E ⟶
       (productFibreFunctor (F := F) P y hy yZ hyZ φ hφ).obj E') :
@@ -653,7 +655,7 @@ theorem productFibreFunctor_full : (productFibreFunctor (F := F) P y hy yZ hyZ �
   obtain ⟨hwa, hwb⟩ := productFibreFunctor_hom_components P y hy yZ hyZ φ hφ χ
   refine ⟨⟨χ.a, eqToHom (congrArg Discrete.mk
     (productFibreFunctor_restrict_of_hom P y hy yZ hyZ φ hφ χ))⟩,
-    TwoFibreProductOver.Hom.ext' rfl (FiniteHilbert.Hom.ext ?_ ?_ hwb ?_)⟩
+    CategoryTheory.TwoFibreProductOver.Hom.ext' rfl (FiniteHilbert.Hom.ext ?_ ?_ hwb ?_)⟩
   · exact congrArg (fun t => t.cover.f) hwa
   · exact congrArg (fun t => t.cover.g) hwa
   · exact congrArg (fun t => t.a) hwa
@@ -727,7 +729,7 @@ omit [𝒴.toBasedCategory.p.IsFibered] in
 /-- Its `ℋ_d(𝒳)`-component is an isomorphism. -/
 theorem isIso_fibreObjComparison_a : IsIso R.iso.inv.a := by
   have h := isIso_fibreObjComparison (F := F) P y hy R
-  exact inferInstanceAs (IsIso ((TwoFibreProductOver.fst
+  exact inferInstanceAs (IsIso ((CategoryTheory.TwoFibreProductOver.fst
     (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
     𝒴.toBasedCategory.p (𝟭 (BigFppfOver B S hS))
     (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)).p
@@ -906,16 +908,16 @@ noncomputable def fibreObjHom :
     simp only [Category.id_comp, eqToHom_trans]
     rfl
   w := by
-    refine TwoFibreProductOver.Hom.ext' ?_ ?_
+    refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_
     · have h : R.iso.hom.a ≫ R.iso.inv.a = 𝟙 ((productFamily P y hy).obj R.x).x :=
-        congrArg TwoFibreProductOver.Hom.a R.iso.hom_inv_id
+        congrArg CategoryTheory.TwoFibreProductOver.Hom.a R.iso.hom_inv_id
       change ((productFamily P y hy).map (𝟙 R.x)).a ≫ 𝟙 ((productFamily P y hy).obj R.x).x =
         R.iso.hom.a ≫ R.iso.inv.a
       rw [h, (productFamily P y hy).map_id]
       simp only [Category.comp_id]
       rfl
     · have h : R.iso.hom.b ≫ R.iso.inv.b = 𝟙 ((productFamily P y hy).obj R.x).y :=
-        congrArg TwoFibreProductOver.Hom.b R.iso.hom_inv_id
+        congrArg CategoryTheory.TwoFibreProductOver.Hom.b R.iso.hom_inv_id
       change ((productFamily P y hy).map (𝟙 R.x)).b ≫ 𝟙 ((productFamily P y hy).obj R.x).y =
         R.iso.hom.b ≫ R.iso.inv.b
       rw [h, (productFamily P y hy).map_id]
@@ -957,10 +959,10 @@ theorem isIso_fibreObjHom : IsIso (fibreObjHom (F := F) P y hy yZ hyZ φ hφ R) 
 /-- **The comparison 1-morphism admits vertical preimages**: every object of the fibre is
 vertically isomorphic to the one attached to the section of the fibre presheaf it names. -/
 theorem hasVerticalPreimages_productFibreFunctor :
-    Functor.HasVerticalPreimages
-      (presheafOfCategories
+    CategoryTheory.Functor.HasVerticalPreimages
+      (CategoryTheory.presheafOfCategories
         (productFibrePresheafSource (F := F) P y hy yZ hyZ ⋙ typeToCat)).p
-      (TwoFibreProductOver.fst (Over.map P.U.hom)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map P.U.hom)
         (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
           (d := d)).p
         (absoluteHilbertTargetProduct (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)
@@ -980,9 +982,9 @@ theorem hasVerticalPreimages_productFibreFunctor :
 `AlgebraicGeometry.Stack.productFibreFunctor`. -/
 noncomputable def fibreEquivalenceOver :
     StacksRepresentableCFG.EquivalenceOver
-      (presheafOfCategories
+      (CategoryTheory.presheafOfCategories
         (productFibrePresheafSource (F := F) P y hy yZ hyZ ⋙ typeToCat)).p
-      (TwoFibreProductOver.fst (Over.map P.U.hom)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map P.U.hom)
         (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
           (d := d)).p
         (absoluteHilbertTargetProduct (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)
@@ -1037,3 +1039,4 @@ theorem isRepresentableByAlgebraicSpacesForgetToProduct_of_diagonal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

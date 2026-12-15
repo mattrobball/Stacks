@@ -32,11 +32,13 @@ conclusion follows from it by Stacks 05FQ and 0AS7
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v uM uP uQ uN
 
 namespace Module
+open scoped _root_.Module
 
 /-- **The algebraic reduction for Stacks 05U7.** Let `A → B` be a local homomorphism of local
 rings, essentially of finite type, and let `N` be a finite `B`-module. Then there are a
@@ -189,3 +191,4 @@ theorem exists_filteredColimit_free_with_injective_reduction_and_isMittagLeffler
       (Module.Flat.of_linearEquiv eN) eN
   exact ⟨⟨I, inferInstance, inferInstance, F, c, hfree, hinj, ⟨hc⟩, ⟨e⟩⟩,
     isMittagLeffler_of_flat_finite_essFiniteType_local hB⟩
+end Stacks

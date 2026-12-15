@@ -102,7 +102,7 @@ the tag.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open AlgebraicGeometry TopologicalSpace ExtensionByZeroModules
+open AlgebraicGeometry TopologicalSpace _root_.Stacks.ExtensionByZeroModules
 
 universe w u v₁ v₂ u₁ u₂
 
@@ -126,7 +126,7 @@ private lemma mapHomotopyCategoryFactors_inv_app (K : CochainComplex C₁ ℤ) :
     (F.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).inv.app K = 𝟙 _ := rfl
 
 private lemma mapHomologicalComplex_unit (adj : F ⊣ G) :
-    (adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit =
+    ((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit =
       NatTrans.mapHomologicalComplex adj.unit (ComplexShape.up ℤ) := rfl
 
 end Components
@@ -146,7 +146,7 @@ lemma homotopyAdjunction_unit_eq (adj : F ⊣ G) :
         (NatTrans.mapHomologicalComplex adj.unit (ComplexShape.up ℤ)).app M ≫
         (Functor.mapHomologicalComplexCompIso (Iso.refl (F ⋙ G))
           (ComplexShape.up ℤ)).inv.app M =
-      (adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app M := by
+      ((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app M := by
     ext n
     simp [mapHomologicalComplex_unit]
   have e : (G.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).inv.app

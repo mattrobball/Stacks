@@ -37,9 +37,10 @@ equation is the left square of (08U7)), `ExtensionSolution.toDeformationSolution
 * [Stacks Project, Tag 08UC](https://stacks.math.columbia.edu/tag/08UC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -93,14 +94,14 @@ a solution `X'` to the class, under **Stacks 0GPZ** for `X ⟶ S'`, of `𝒪_{X'
 of `f⁻¹𝒪_{S'}`-algebras (`DeformationSolution.isomorphismClassesEquivExtFibre_mk`). -/
 @[stacks 0GQ3]
 def DeformationSolution.isomorphismClassesEquivExtFibre :
-    Quotient (DeformationSolution.isomorphicSetoid ht f G c') ≃
+    _root_.Quotient (DeformationSolution.isomorphicSetoid ht f G c') ≃
       {z : extOneNaiveCotangent (f ≫ t) G //
         restrictDerivedExtClass (derivedPullbackNaiveCotangentMap f t) z =
           pullbackExtClass f t ((modulePullback f).map (baseIdealIsoPullback ht).hom ≫ c')
             (baseClass ht)} :=
   (Quotient.congr (Equiv.refl _) fun Q₁ Q₂ => isomorphic_iff_nonempty_iso Q₁ Q₂).trans
     ((DeformationSolution.classesEquivExtensionClasses t ht f G c').trans
-      ((_root_.AlgebraicGeometry.RingedSpaceThickening.isomorphismClassesEquivExtFibre ht f G
+      ((RingedSpaceThickening.isomorphismClassesEquivExtFibre ht f G
         (prescribedFMap ht f _ c')).trans
         (Equiv.subtypeEquivRight fun z => by rw [homEquiv_symm_prescribedFMap])))
 
@@ -117,3 +118,4 @@ theorem DeformationSolution.isomorphismClassesEquivExtFibre_mk
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

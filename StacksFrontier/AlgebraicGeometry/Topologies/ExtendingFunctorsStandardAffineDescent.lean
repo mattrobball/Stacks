@@ -89,11 +89,13 @@ a member of a standard covering is locally of finite presentation.
 * [Stacks Project, Tag 00QN](https://stacks.math.columbia.edu/tag/00QN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v w u
 
@@ -102,27 +104,27 @@ universe v w u
 /-- A morphism with the property of morphisms defining one of the five topologies is locally of
 finite presentation. -/
 lemma locallyOfFinitePresentation_of_coveringMorphismProperty (τ : CoveringTopology)
-    {X Y : Scheme.{u}} {g : X ⟶ Y} (h : coveringMorphismProperty τ g) :
-    LocallyOfFinitePresentation g := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ Y} (h : coveringMorphismProperty τ g) :
+    AlgebraicGeometry.LocallyOfFinitePresentation g := by
   cases τ with
   | fppf => exact h.2
   | syntomic => exact AlgebraicGeometry.locallyOfFinitePresentation h
-  | smooth => exact @instLocallyOfFinitePresentationOfSmooth _ _ g h
-  | etale => exact @instLocallyOfFinitePresentationOfSmooth _ _ g (@Etale.instSmooth _ _ g h)
-  | zariski => exact @locallyOfFinitePresentation_of_isOpenImmersion _ _ g h
+  | smooth => exact @AlgebraicGeometry.instLocallyOfFinitePresentationOfSmooth _ _ g h
+  | etale => exact @AlgebraicGeometry.instLocallyOfFinitePresentationOfSmooth _ _ g (@AlgebraicGeometry.Etale.instSmooth _ _ g h)
+  | zariski => exact @AlgebraicGeometry.locallyOfFinitePresentation_of_isOpenImmersion _ _ g h
 
 /-- A morphism of affine schemes which is locally of finite presentation is of finite
 presentation. -/
-private lemma finitePresentation_of_isAffine {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
-    (g : X ⟶ Y) (hg : LocallyOfFinitePresentation g) : FinitePresentation g :=
-  have := isAffineHom_of_isAffine g
+private lemma finitePresentation_of_isAffine {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (g : X ⟶ Y) (hg : AlgebraicGeometry.LocallyOfFinitePresentation g) : FinitePresentation g :=
+  have := AlgebraicGeometry.isAffineHom_of_isAffine g
   ⟨hg, inferInstance, inferInstance⟩
 
 /-- **Every member of a standard `τ`-covering is of finite presentation.** The members are locally
 of finite presentation because they have the property of morphisms defining the topology, and
 quasi-compact and quasi-separated because their sources and target are affine. -/
-lemma finitePresentation_of_isStandardCovering (τ : CoveringTopology) {T : Scheme.{u}}
-    [IsAffine T] {ι : Type v} {U : ι → Scheme.{u}} {f : ∀ i, U i ⟶ T}
+lemma finitePresentation_of_isStandardCovering (τ : CoveringTopology) {T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine T] {ι : Type v} {U : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, U i ⟶ T}
     (h : IsStandardCovering τ U f) (i : ι) : FinitePresentation (f i) := by
   have := h.affine_source i
   exact finitePresentation_of_isAffine (f i)
@@ -131,12 +133,12 @@ lemma finitePresentation_of_isStandardCovering (τ : CoveringTopology) {T : Sche
 
 namespace ExtendingFunctors
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Finite presentation: the closure properties used below -/
 
 /-- Finite presentation is invariant under precomposition with an isomorphism. -/
-lemma finitePresentation_isoComp {X Y Z : Scheme.{u}} (e : X ⟶ Y) [IsIso e] {g : Y ⟶ Z}
+lemma finitePresentation_isoComp {X Y Z : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ Y) [IsIso e] {g : Y ⟶ Z}
     (hg : FinitePresentation g) : FinitePresentation (e ≫ g) :=
   have := hg.1
   have := hg.2.1
@@ -154,7 +156,7 @@ part of the subcategory. This is condition (2) of Stacks 0EUW in the form in whi
 the object produced by condition (2) is locally of finite presentation over `S` because it is
 isomorphic, over `S`, to an object which is. -/
 lemma exists_lfpPart_iso {P : ObjectProperty (Over S)} (hP : HasFinitePresentationAffines P)
-    (U : S.affineOpens) (Z : Over S) (hZaff : IsAffine Z.left) (g : Z.left ⟶ U.val.toScheme)
+    (U : S.affineOpens) (Z : Over S) (hZaff : AlgebraicGeometry.IsAffine Z.left) (g : Z.left ⟶ U.val.toScheme)
     (hg : g ≫ U.val.ι = Z.hom) (hfp : FinitePresentation g) :
     ∃ Y : Over S, lfpPart P Y ∧ Nonempty (Z ≅ Y) := by
   obtain ⟨Y, hPY, ⟨i⟩⟩ := hP U Z.left g hZaff hfp
@@ -162,9 +164,9 @@ lemma exists_lfpPart_iso {P : ObjectProperty (Over S)} (hP : HasFinitePresentati
   refine ⟨Y, ⟨hPY, ?_⟩, ⟨hZ ≪≫ i⟩⟩
   have hw : i.inv.left ≫ (Over.mk (g ≫ U.val.ι)).hom = Y.hom := Over.w i.inv
   have hiso : IsIso i.inv.left := inferInstanceAs (IsIso ((Over.forget S).map i.inv))
-  have hlfpg : LocallyOfFinitePresentation g := hfp.1
+  have hlfpg : AlgebraicGeometry.LocallyOfFinitePresentation g := hfp.1
   rw [← hw]
-  exact inferInstanceAs (LocallyOfFinitePresentation (i.inv.left ≫ g ≫ U.val.ι))
+  exact inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (i.inv.left ≫ g ≫ U.val.ι))
 
 /-! ### Presentations by objects of finite presentation over a fixed affine open -/
 
@@ -184,12 +186,12 @@ theorem exists_lfpPresentation_finitePresentation {P : ObjectProperty (Over S)}
       (D : Λᵒᵖ ⥤ (lfpPart P).FullSubcategory)
       (π : (Functor.const Λᵒᵖ).obj X ⟶ D ⋙ (lfpPart P).ι) (_ : IsLimit (Cone.mk X π))
       (U : S.affineOpens) (g : ∀ l, (D.obj l).obj.left ⟶ U.val.toScheme),
-      (∀ l, IsAffine (D.obj l).obj.left) ∧ (∀ l, g l ≫ U.val.ι = (D.obj l).obj.hom) ∧
+      (∀ l, AlgebraicGeometry.IsAffine (D.obj l).obj.left) ∧ (∀ l, g l ≫ U.val.ι = (D.obj l).obj.hom) ∧
         ∀ l, FinitePresentation (g l) := by
   classical
   obtain ⟨hXaff, U, gX, hgX⟩ := hX
-  have : IsAffine X.left := hXaff
-  have hUaff : IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.IsAffine X.left := hXaff
+  have hUaff : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
   obtain ⟨Λ, _, _, _, D₀, c₀, hc₀, e, b, hDaff, hbfp, hfac⟩ :=
     Stacks.AlgebraicGeometry.Tag05JXGeneral.exists_directedOrder_affine_limit_presentation gX
   let t : D₀ ⟶ (Functor.const Λᵒᵖ).obj S :=
@@ -226,11 +228,11 @@ theorem exists_lfpPresentation_finitePresentation {P : ObjectProperty (Over S)}
     (lfpPart P).lift ((Over.lift D₀ t).copyObj Y ei) hY, (c₁.extend ci.inv).π,
     hc₁.ofIsoLimit (Cone.ext ci fun j => (Iso.hom_inv_id_assoc ci (c₁.π.app j)).symm),
     U, fun l => (ei l).inv.left ≫ b.app l, fun l => ?_, fun l => ?_, fun l => ?_⟩
-  · have hl : IsAffine ((Over.lift D₀ t).obj l).left := hDaff l
+  · have hl : AlgebraicGeometry.IsAffine ((Over.lift D₀ t).obj l).left := hDaff l
     have eiso : (Y l).left ≅ ((Over.lift D₀ t).obj l).left :=
       ((Over.forget S).mapIso (ei l)).symm
-    change IsAffine (Y l).left
-    exact IsAffine.of_isIso eiso.hom
+    change AlgebraicGeometry.IsAffine (Y l).left
+    exact AlgebraicGeometry.IsAffine.of_isIso eiso.hom
   · exact Over.w (ei l).inv
   · have hiso : IsIso (ei l).inv.left :=
       inferInstanceAs (IsIso ((Over.forget S).map (ei l).inv))
@@ -245,12 +247,12 @@ lemma isPullback_left {A B C : Over S} (a : B ⟶ A) (b : C ⟶ A) :
   (IsPullback.of_hasPullback a b).map (Over.forget S)
 
 /-- A fibre product of affine objects of `Sch/S` over an affine object is affine. -/
-lemma isAffine_pullback_left {A B C : Over S} (a : B ⟶ A) (b : C ⟶ A) (hA : IsAffine A.left)
-    (hB : IsAffine B.left) (hC : IsAffine C.left) : IsAffine (Limits.pullback a b).left :=
+lemma isAffine_pullback_left {A B C : Over S} (a : B ⟶ A) (b : C ⟶ A) (hA : AlgebraicGeometry.IsAffine A.left)
+    (hB : AlgebraicGeometry.IsAffine B.left) (hC : AlgebraicGeometry.IsAffine C.left) : AlgebraicGeometry.IsAffine (Limits.pullback a b).left :=
   have := hA
   have := hB
   have := hC
-  IsAffine.of_isIso (isPullback_left a b).isoPullback.hom
+  AlgebraicGeometry.IsAffine.of_isIso (isPullback_left a b).isoPullback.hom
 
 /-- **Recognizing a fibre product of `Sch/S` from the underlying schemes.** An object `Z` of
 `Sch/S` over `B`, whose underlying scheme is identified with the fibre product of the underlying
@@ -289,10 +291,10 @@ structure morphism of the stage, and the identification of the base change with 
 covering is read off from the corresponding identification of schemes, the two fibre products
 agreeing because the forgetful functor preserves them. -/
 theorem exists_stage_standardCovering (τ : CoveringTopology) {P : ObjectProperty (Over S)}
-    {V : Over S} (hV : IsAffine V.left) {Λ : Type u} [PartialOrder Λ] [Nonempty Λ]
+    {V : Over S} (hV : AlgebraicGeometry.IsAffine V.left) {Λ : Type u} [PartialOrder Λ] [Nonempty Λ]
     [IsDirectedOrder Λ] {D : Λᵒᵖ ⥤ (lfpPart P).FullSubcategory}
     (π : (Functor.const Λᵒᵖ).obj V ⟶ D ⋙ (lfpPart P).ι) (hπ : IsLimit (Cone.mk V π))
-    (haff : ∀ l, IsAffine (D.obj l).obj.left) {ι : Type v} (W : ι → Over S) (f : ∀ i, W i ⟶ V)
+    (haff : ∀ l, AlgebraicGeometry.IsAffine (D.obj l).obj.left) {ι : Type v} (W : ι → Over S) (f : ∀ i, W i ⟶ V)
     (hstd : @IsStandardCovering τ V.left hV ι (fun i => (W i).left) (fun i => (f i).left)) :
     ∃ (l : Λᵒᵖ) (T : ι → Over S) (s : ∀ i, T i ⟶ (D.obj l).obj),
       (@IsStandardCovering τ (D.obj l).obj.left (haff l) ι (fun i => (T i).left)
@@ -300,8 +302,8 @@ theorem exists_stage_standardCovering (τ : CoveringTopology) {P : ObjectPropert
         ∀ i, ∃ e : W i ≅ Limits.pullback (π.app l) (s i),
           e.hom ≫ Limits.pullback.fst (π.app l) (s i) = f i := by
   classical
-  have hVpt : IsAffine ((Over.forget S).mapCone (Cone.mk V π)).pt := hV
-  have hDpt : ∀ l, IsAffine (((D ⋙ (lfpPart P).ι) ⋙ Over.forget S).obj l) := haff
+  have hVpt : AlgebraicGeometry.IsAffine ((Over.forget S).mapCone (Cone.mk V π)).pt := hV
+  have hDpt : ∀ l, AlgebraicGeometry.IsAffine (((D ⋙ (lfpPart P).ι) ⋙ Over.forget S).obj l) := haff
   have hcone : IsLimit ((Over.forget S).mapCone (Cone.mk V π)) :=
     isLimitMapConeForgetOfDirected hπ
   obtain ⟨l, Tₛ, fₛ, hfₛ, he⟩ := exists_isStandardCovering_of_isLimit τ
@@ -375,16 +377,16 @@ noncomputable def isLimitBaseChangeCone [IsDirectedOrder Λ] (E : Λᵒᵖ ⥤ O
     (t : T ⟶ E.obj (op (⊥ : Λ))) (c : Cone E) (hc : IsLimit c) :
     IsLimit (baseChangeCone E t c) :=
   have : Nonempty Λᵒᵖ := ⟨op (⊥ : Λ)⟩
-  have : IsConnected Λᵒᵖ := IsCofiltered.isConnected Λᵒᵖ
+  have : CategoryTheory.IsConnected Λᵒᵖ := IsCofiltered.isConnected Λᵒᵖ
   isLimitOfPreserves (Over.forget T) (isLimitOfPreserves (Over.pullback t)
     (Over.isLimitLiftCone E (toBottom E) c (c.π.app (op (⊥ : Λ)))
       (toBottom_app_fac E c) hc))
 
 /-- Every stage of the base change of a system of affine objects along a morphism out of an
 affine object is affine. -/
-lemma isAffine_baseChange_obj (E : Λᵒᵖ ⥤ Over S) (hE : ∀ m, IsAffine (E.obj m).left)
-    {T : Over S} (t : T ⟶ E.obj (op (⊥ : Λ))) (hT : IsAffine T.left) (m : Λᵒᵖ) :
-    IsAffine ((baseChange E t).obj m).left :=
+lemma isAffine_baseChange_obj (E : Λᵒᵖ ⥤ Over S) (hE : ∀ m, AlgebraicGeometry.IsAffine (E.obj m).left)
+    {T : Over S} (t : T ⟶ E.obj (op (⊥ : Λ))) (hT : AlgebraicGeometry.IsAffine T.left) (m : Λᵒᵖ) :
+    AlgebraicGeometry.IsAffine ((baseChange E t).obj m).left :=
   isAffine_pullback_left ((toBottom E).app m) t (hE _) (hE m) hT
 
 /-- The factorization through the affine open `U` of `S` of the structure morphism of a stage of
@@ -424,10 +426,10 @@ affine object are affine and of finite presentation over the same affine open of
 stages of the presentation, so condition (2) of Stacks 0EUW applies to each of them. -/
 theorem exists_lfpPart_iso_baseChange {P : ObjectProperty (Over S)}
     (hP : HasFinitePresentationAffines P) (E : Λᵒᵖ ⥤ Over S)
-    (hE : ∀ m, IsAffine (E.obj m).left) (U : S.affineOpens)
+    (hE : ∀ m, AlgebraicGeometry.IsAffine (E.obj m).left) (U : S.affineOpens)
     (g : ∀ m, (E.obj m).left ⟶ U.val.toScheme) (hgU : ∀ m, g m ≫ U.val.ι = (E.obj m).hom)
     (hgfp : ∀ m, FinitePresentation (g m)) {T : Over S} (t : T ⟶ E.obj (op (⊥ : Λ)))
-    (hT : IsAffine T.left) (htfp : FinitePresentation t.left) (m : Λᵒᵖ) :
+    (hT : AlgebraicGeometry.IsAffine T.left) (htfp : FinitePresentation t.left) (m : Λᵒᵖ) :
     ∃ Y : Over S, lfpPart P Y ∧ Nonempty ((baseChange E t).obj m ≅ Y) :=
   exists_lfpPart_iso hP U ((baseChange E t).obj m)
     (isAffine_baseChange_obj E hE t hT m) (baseChangeToAffineOpen E g t m)
@@ -449,8 +451,8 @@ theorem nonempty_isColimit_extension_baseChange [IsDirectedOrder Λ]
     {P : ObjectProperty (Over S)} (F : P.FullSubcategoryᵒᵖ ⥤ Type (max w (u + 1)))
     (hP1 : HasAffineOpens P) (hP2 : HasFinitePresentationAffines P)
     (haF : IsZariskiSheafOnSubcategory P F) (E : Λᵒᵖ ⥤ Over S)
-    (hE : ∀ m, IsAffine (E.obj m).left) {T : Over S} (t : T ⟶ E.obj (op (⊥ : Λ)))
-    (hT : IsAffine T.left) (c : Cone E) (hc : IsLimit c) :
+    (hE : ∀ m, AlgebraicGeometry.IsAffine (E.obj m).left) {T : Over S} (t : T ⟶ E.obj (op (⊥ : Λ)))
+    (hT : AlgebraicGeometry.IsAffine T.left) (c : Cone E) (hc : IsLimit c) :
     Nonempty (IsColimit ((extension P F).mapCocone (baseChangeCone E t c).op)) :=
   have : Nonempty Λ := ⟨⊥⟩
   preservesAffineLimits_extension F hP1 hP2 haF Λ (baseChange E t)
@@ -481,7 +483,7 @@ theorem exists_baseChangePresentation_of_isStandardCovering (τ : CoveringTopolo
     (hV : IsAffineOverAffineOpen V) {ι : Type v} (W : ι → Over S) (f : ∀ i, W i ⟶ V)
     (hstd : @IsStandardCovering τ V.left hV.1 ι (fun i => (W i).left) (fun i => (f i).left)) :
     ∃ (M : Type u) (_ : PartialOrder M) (_ : OrderBot M) (_ : IsDirectedOrder M)
-      (E : Mᵒᵖ ⥤ Over S) (haff : ∀ m, IsAffine (E.obj m).left)
+      (E : Mᵒᵖ ⥤ Over S) (haff : ∀ m, AlgebraicGeometry.IsAffine (E.obj m).left)
       (π : (Functor.const Mᵒᵖ).obj V ⟶ E) (_ : IsLimit (Cone.mk V π)) (U : S.affineOpens)
       (g : ∀ m, (E.obj m).left ⟶ U.val.toScheme) (T : ι → Over S)
       (s : ∀ i, T i ⟶ E.obj (op (⊥ : M))),
@@ -507,3 +509,4 @@ end ExtendingFunctors
 end AlgebraicGeometry
 
 end
+end Stacks

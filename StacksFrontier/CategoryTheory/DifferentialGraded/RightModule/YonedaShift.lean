@@ -60,6 +60,7 @@ proof go through at all.
 * [Stacks Project, Tag 0FQF](https://stacks.math.columbia.edu/tag/0FQF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
@@ -172,3 +173,4 @@ theorem commShiftB_yonedaDGFunctor {S : ShiftAxiomB C} (hS : S.IsStrictRepresent
 end DGCategory
 
 end
+end Stacks

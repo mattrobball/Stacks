@@ -36,21 +36,23 @@ degree zero" over `Gr_𝔪(A)`; the generators of `𝔪` act through the structu
   degree `0`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules (globalSmul)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **`Iⁿ⁺¹ N = I · (Iⁿ N)`**, the factor of the ideal split off on the left; the base
 `Stacks.Sites.idealPowSmul_succ` splits it off on the right. -/
@@ -78,7 +80,7 @@ variable (I : IdealSheaves B S hS X.obj X.property)
 /-- **Multiplication by a global function of `I`, from `N` to `I N`.** -/
 def idealSmulHom (N : M.Submodule) (P : M.Submodule)
     (hP : Stacks.Sites.idealSmul I N ≤ P) : N.toSheafOfModules ⟶ P.toSheafOfModules :=
-  P.factorThru (N.ι ≫ globalSmul _ a M) fun W x => hP W
+  (SheafOfModules.Submodule.factorThru P (N.ι ≫ globalSmul _ a M)) fun W x => hP W
     (Stacks.Sites.smul_mem_idealSmul I (ha W.unop) x.property)
 
 /-- `idealSmulHom I a ha N P hP` followed by the inclusion of `P` is the inclusion of `N` followed
@@ -86,7 +88,7 @@ by multiplication by `a`. -/
 @[reassoc (attr := simp)]
 theorem idealSmulHom_ι (N P : M.Submodule) (hP : Stacks.Sites.idealSmul I N ≤ P) :
     idealSmulHom I a ha N P hP ≫ P.ι = N.ι ≫ globalSmul _ a M :=
-  P.factorThru_ι _ _
+  (SheafOfModules.Submodule.factorThru_ι P _ _)
 
 /-- On sections, `idealSmulHom I a ha N P hP` sends `x` to `a • x`. -/
 theorem idealSmulHom_val_app (N P : M.Submodule) (hP : Stacks.Sites.idealSmul I N ≤ P)
@@ -127,7 +129,7 @@ theorem eq_zero_of_comp_idealSmulHom_eq_zero (I : IdealSheaves B S hS X.obj X.pr
         RingCat.sectionsSubring (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj)
     (ha : ∀ i (W : SmallEtale B S hS X.obj), (a i).val (op W) ∈ I.obj (op W))
     (hgen : ∀ A : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
       ∀ b ∈ I.obj (op A),
           ∃ c : Fin r → (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj
         (op A), b = ∑ i, c i * (a i).val (op A))
@@ -137,7 +139,7 @@ theorem eq_zero_of_comp_idealSmulHom_eq_zero (I : IdealSheaves B S hS X.obj X.pr
     h = 0 := by
   subst hP
   have key : ∀ (A : (smallEtaleRingedSite B S hS X.obj X.property).C),
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
       ∀ x, x ∈ (Stacks.Sites.presheafIdealSmul I N.toSubmodule).obj (op A) →
       ∀ hx : x ∈ (Stacks.Sites.idealSmul I N).obj (op A),
         h.val.app (op A) ⟨x, hx⟩ = 0 := by
@@ -294,7 +296,7 @@ theorem generatedFrom_idealPowGradedFamily {r : ℕ}
         RingCat.sectionsSubring (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj)
     (ha : ∀ i (W : SmallEtale B S hS X.obj), (a i).val (op W) ∈ I.obj (op W))
     (hgen : ∀ A : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
       ∀ b ∈ I.obj (op A),
           ∃ c : Fin r → (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj
         (op A), b = ∑ i, c i * (a i).val (op A)) :
@@ -315,3 +317,4 @@ end Graded
 end AlgebraicGeometry.Space
 
 end
+end Stacks

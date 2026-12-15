@@ -45,7 +45,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}} {Z : RingedSite.{c'', u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{c, u, u}} {Y : AlgebraicGeometry.RingedSite.{c', u, u}} {Z : AlgebraicGeometry.RingedSite.{c'', u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [Z.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -58,7 +58,7 @@ variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}} {Z : RingedSite.
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)] [HasSheafify Z.J (Type u)]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z) (h : RingedToposHom X Z)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z) (h : AlgebraicGeometry.RingedToposHom X Z)
 
 omit [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)] [HasSheafify Z.J (Type u)] in
@@ -70,14 +70,14 @@ theorem pullbackComplex_map_pullbackSingleUnitMap
     (he : (pullbackModulesObjUnitIso h.toModulesHom).hom =
       (pullbackModulesObjUnitIso f.toModulesHom).hom ≫
         (f.toModulesHom.pullbackModules).map (pullbackModulesObjUnitIso g.toModulesHom).hom ≫
-        (RingedToposHom.pullbackModulesCompIso f g).inv.app _ ≫ e.hom.app _) :
-    (Functor.mapHomologicalComplexCompIso (RingedToposHom.pullbackModulesCompIso f g).symm
+        (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).inv.app _ ≫ e.hom.app _) :
+    (Functor.mapHomologicalComplexCompIso (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).symm
           (ComplexShape.up ℤ)).hom.app ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) ≫
         (NatTrans.mapHomologicalComplex e.hom (ComplexShape.up ℤ)).app _ ≫
         pullbackSingleUnitMap h =
       (pullbackComplex f).map (pullbackSingleUnitMap g) ≫ pullbackSingleUnitMap f := by
-  have key : (RingedToposHom.pullbackModulesCompIso f g).inv.app _ ≫ e.hom.app _ ≫
+  have key : (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).inv.app _ ≫ e.hom.app _ ≫
       (pullbackModulesObjUnitIso h.toModulesHom).inv =
       (f.toModulesHom.pullbackModules).map (pullbackModulesObjUnitIso g.toModulesHom).inv ≫
         (pullbackModulesObjUnitIso f.toModulesHom).inv := by
@@ -86,7 +86,7 @@ theorem pullbackComplex_map_pullbackSingleUnitMap
     simp only [Category.assoc]
     rw [he, Iso.inv_hom_id_assoc, ← Functor.map_comp_assoc, Iso.inv_hom_id,
       CategoryTheory.Functor.map_id, Category.id_comp]
-  have n₁ := (RingedToposHom.pullbackModulesCompIso f g).inv.naturality
+  have n₁ := (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).inv.naturality
     (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))).hom
   have n₂ := e.hom.naturality
@@ -179,7 +179,7 @@ theorem derivedPullbackCompIso_hom_app_unit_comp
     (he : (pullbackModulesObjUnitIso h.toModulesHom).hom =
       (pullbackModulesObjUnitIso f.toModulesHom).hom ≫
         (f.toModulesHom.pullbackModules).map (pullbackModulesObjUnitIso g.toModulesHom).hom ≫
-        (RingedToposHom.pullbackModulesCompIso f g).inv.app _ ≫ e.hom.app _) :
+        (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).inv.app _ ≫ e.hom.app _) :
     (derivedPullbackCompIso f g).hom.app ((DerivedCategory.singleFunctor _ 0).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) ≫
         (derivedPullbackIsoOfPullbackModulesIso e).hom.app _ ≫

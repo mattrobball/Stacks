@@ -92,9 +92,9 @@ variable {Y Y' : Scheme.{u}} (j : Y' ⟶ Y)
 `AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality`. -/
 theorem pullbackSectionHom_app {M N : Y.Modules} (g : M ⟶ N) (U : Y.Opens) (V : Y'.Opens)
     (h : V ≤ j ⁻¹ᵁ U) (x : Γ(M, U)) :
-    pullbackSectionHom j N U V h (g.app U x) =
-      ((Scheme.Modules.pullback j).map g).app V (pullbackSectionHom j M U V h x) :=
-  (Scheme.Modules.pullbackSection_naturality j g U V h x).symm
+    AlgebraicGeometry.pullbackSectionHom j N U V h (g.app U x) =
+      ((Scheme.Modules.pullback j).map g).app V (AlgebraicGeometry.pullbackSectionHom j M U V h x) :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality j g U V h x).symm
 
 /-! ### The comparison at the monoidal unit -/
 
@@ -171,7 +171,7 @@ theorem unitComparison_hom_app_globalSection :
 `⊤ ≤ j^{-1}⊤` being an identity because the homomorphisms of a poset are unique. -/
 theorem pullbackSectionHom_top_eq (M : Y.Modules)
     (h : (⊤ : Y'.Opens) ≤ j ⁻¹ᵁ (⊤ : Y.Opens)) (x : Γ(M, ⊤)) :
-    pullbackSectionHom j M ⊤ ⊤ h x =
+    AlgebraicGeometry.pullbackSectionHom j M ⊤ ⊤ h x =
       Stacks.RingedSpace.pullbackUnit j.toLRSHom.toShHom M (op ⊤) x := by
   change ((Scheme.Modules.pullback j).obj M).presheaf.map _ _ = _
   rw [show (homOfLE h).op = 𝟙 _ from Subsingleton.elim _ _]
@@ -184,7 +184,7 @@ morphism of `j` being a ring map. -/
 theorem unitRingedIso_hom_app_unitOne
     (h : (⊤ : Y'.Opens) ≤ j ⁻¹ᵁ (⊤ : Y.Opens)) :
     (unitRingedIso j).hom.app ⊤
-        (pullbackSectionHom j (unitModule Y) ⊤ ⊤ h (unitOne Y)) = unitOne Y' := by
+        (AlgebraicGeometry.pullbackSectionHom j (unitModule Y) ⊤ ⊤ h (unitOne Y)) = unitOne Y' := by
   refine Eq.trans (congrArg (fun z => (unitRingedIso j).hom.app ⊤ z)
     (pullbackSectionHom_top_eq j (unitModule Y) h (unitOne Y))) ?_
   refine Eq.trans
@@ -197,7 +197,7 @@ degree zero case of the bridge, and the whole of its content: the structure-shea
 Stacks Tag 01CD carries the pullback of `1` to `1`. -/
 theorem globalSection_unitPullback :
     globalSection Y' ((Scheme.Modules.pullback j).obj (𝟙_ Y.Modules)) (unitPullback j) =
-      pullbackSectionHom j (𝟙_ Y.Modules) ⊤ ⊤ (by simp)
+      AlgebraicGeometry.pullbackSectionHom j (𝟙_ Y.Modules) ⊤ ⊤ (by simp)
         (globalSection Y (𝟙_ Y.Modules) (𝟙 (𝟙_ Y.Modules))) := by
   have hinj : Function.Injective
       (ConcreteCategory.hom (Scheme.Modules.Hom.app (unitPullbackHom j) ⊤) : _ → _) :=
@@ -222,7 +222,7 @@ of the monoidal unit, the pullback along `j` of the global section of `f` — th
 `j^* ⊣ j_*` evaluated on sections — is the global section of the morphism `j^*f` out of the
 monoidal unit, read there through the structure-sheaf comparison of Stacks Tag 01CD. -/
 theorem pullbackSectionHom_globalSection (M : Y.Modules) (f : 𝟙_ Y.Modules ⟶ M) :
-    pullbackSectionHom j M ⊤ ⊤ (by simp) (globalSection Y M f) =
+    AlgebraicGeometry.pullbackSectionHom j M ⊤ ⊤ (by simp) (globalSection Y M f) =
       globalSection Y' ((Scheme.Modules.pullback j).obj M)
         (unitPullback j ≫ (Scheme.Modules.pullback j).map f) := by
   rw [Stacks.SectionProduct.globalSection_comp _ _ (unitPullback j)

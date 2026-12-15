@@ -58,20 +58,22 @@ universe of the structure rings it poses a universe constraint instance search c
 * [Stacks Project, Tag 0D0N](https://stacks.math.columbia.edu/tag/0D0N), the case of schemes.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
 attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0D12.** A morphism `f : X ⟶ Y` of algebraic spaces over a scheme `S` is smooth if
 and only if it is locally of finite presentation, the cohomology sheaf `H⁻¹(NL_{X/Y})` of its
@@ -105,15 +107,15 @@ theorem isSmooth_iff_isZero_homology_negOne_and_isFiniteLocallyFreeOnSite
   rw [hR1, hR2]
   constructor
   · intro hf
-    have hψ : Smooth ((BigFppfOver.toScheme B S hS).map ψ) :=
+    have hψ : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map ψ) :=
       hf U V a b ψ haEtale hbEtale hdiag.symm
     obtain ⟨-, hH1, hfree⟩ :=
       (Stacks.Smooth.smooth_iff_subsingleton_h1Cotangent_stalkMap _).1 hψ
     refine ⟨fun U' V' a' b' ψ' ha' hb' hd' ↦ ?_, hH1, hfree⟩
-    have : Smooth ((BigFppfOver.toScheme B S hS).map ψ') := hf U' V' a' b' ψ' ha' hb' hd'
+    have : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map ψ') := hf U' V' a' b' ψ' ha' hb' hd'
     infer_instance
   · rintro ⟨hlfp, hH1, hfree⟩
-    have hψ : Smooth ((BigFppfOver.toScheme B S hS).map ψ) :=
+    have hψ : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map ψ) :=
       (Stacks.Smooth.smooth_iff_subsingleton_h1Cotangent_stalkMap _).2
         ⟨hlfp U V a b ψ haEtale hbEtale hdiag.symm, hH1, hfree⟩
     have htfae := (isSmooth_tfae B S hS X.property Y.property f.hom).out 1 8
@@ -122,3 +124,4 @@ theorem isSmooth_iff_isZero_homology_negOne_and_isFiniteLocallyFreeOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

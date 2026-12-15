@@ -38,15 +38,17 @@ the fibre `X_s` of an `AlgebraicGeometry.Space.ModuleMapFlatTargetSituation`.
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace Modules
 
@@ -136,7 +138,7 @@ theorem eq_zero_of_ofArrows {X : AlgebraicSpaces B S hS}
 over every étale chart with affine underlying scheme is zero. -/
 theorem eq_zero_of_forall_app_isAffine_eq_zero {X : AlgebraicSpaces B S hS}
     {M N : Modules.{u, m} B S hS X.obj X.property} (φ : M ⟶ N)
-    (h : ∀ U : SmallEtale B S hS X.obj, IsAffine (chartScheme U) → φ.val.app (op U) = 0) :
+    (h : ∀ U : SmallEtale B S hS X.obj, AlgebraicGeometry.IsAffine (chartScheme U) → φ.val.app (op U) = 0) :
     φ = 0 := by
   refine eq_zero_of_ofArrows B S hS φ fun U => ?_
   obtain ⟨I, Y, a, haff, hcov, -⟩ :=
@@ -163,7 +165,7 @@ theorem isZeroAt_iff_forall_app_eq_zero (T : D.SchemesOver) :
 on sections of the base-changed map vanishes over every étale chart of `X ×_Y T` with affine
 underlying scheme, then the base-changed map is zero. -/
 theorem isZeroAt_of_forall_app_isAffine_eq_zero (T : D.SchemesOver)
-    (h : ∀ U : SmallEtale B S hS (D.baseChangeSpace T).obj, IsAffine (chartScheme U) →
+    (h : ∀ U : SmallEtale B S hS (D.baseChangeSpace T).obj, AlgebraicGeometry.IsAffine (chartScheme U) →
       (D.baseChangeHom P T).val.app (op U) = 0) :
     D.IsZeroAt P T :=
   Modules.eq_zero_of_forall_app_isAffine_eq_zero B S hS (D.baseChangeHom P T) h
@@ -172,7 +174,7 @@ end ModuleMapSituation
 
 namespace ModuleMapFlatTargetSituation
 
-variable [IsAffine S] (D : ModuleMapFlatTargetSituation B S hS)
+variable [AlgebraicGeometry.IsAffine S] (D : ModuleMapFlatTargetSituation B S hS)
 
 /-- **`u_s = 0`, chartwise.**  For a `ModuleMapFlatTargetSituation` over an affine `S`, the
 pullback of the map of modules to the fibre over a point `s` of the base is zero exactly when its
@@ -189,7 +191,7 @@ theorem fibreMapEqZero_iff_forall_app_eq_zero (s : S) :
 `ModuleMapFlatTargetSituation` over an affine `S`, if the map on sections of `u_s` vanishes over
 the étale charts of the fibre with affine underlying scheme, then `u_s = 0`. -/
 theorem fibreMapEqZero_of_forall_app_isAffine_eq_zero (s : S)
-    (h : ∀ U : SmallEtale B S hS (D.fibreSpace B S hS s).obj, IsAffine (chartScheme U) →
+    (h : ∀ U : SmallEtale B S hS (D.fibreSpace B S hS s).obj, AlgebraicGeometry.IsAffine (chartScheme U) →
       ((D.toModuleMapSituation B S hS).baseChangeHom (modulePullbackSystem B S hS)
         (D.fibreTest B S hS s)).val.app (op U) = 0) :
     D.FibreMapEqZero B S hS s :=
@@ -201,3 +203,4 @@ end ModuleMapFlatTargetSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -70,13 +70,15 @@ over `S` by `CategoryTheory.isEquivalenceRelation_of_left`.
 * [Stacks Project, Tag 02WS](https://stacks.math.columbia.edu/tag/02WS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.InfiniteProduct
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [CommRing k]
 
@@ -85,15 +87,15 @@ variable (k : Type u) [CommRing k]
 /-- **Stacks 02Z8.** Each coordinate projection of the product ring defines an open immersion
 `S ⟶ U`: it is the localization of the product at the idempotent supported at `n`. -/
 @[stacks 02Z8 "the coordinate morphisms are open immersions"]
-instance isOpenImmersion_coordinate (n : ℕ) : IsOpenImmersion (coordinate k n) :=
-  inferInstanceAs (IsOpenImmersion
-    (Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun _ : ℕ ↦ k) n))))
+instance isOpenImmersion_coordinate (n : ℕ) : AlgebraicGeometry.IsOpenImmersion (coordinate k n) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun _ : ℕ ↦ k) n))))
 
 /-- **Stacks 02Z8.** Each coordinate projection of the product ring defines a closed immersion
 `S ⟶ U`: the projection is a surjective ring homomorphism. -/
 @[stacks 02Z8 "the coordinate morphisms are closed immersions"]
-instance isClosedImmersion_coordinate (n : ℕ) : IsClosedImmersion (coordinate k n) :=
-  IsClosedImmersion.spec_of_surjective
+instance isClosedImmersion_coordinate (n : ℕ) : AlgebraicGeometry.IsClosedImmersion (coordinate k n) :=
+  AlgebraicGeometry.IsClosedImmersion.spec_of_surjective
     (CommRingCat.ofHom (Pi.evalRingHom (fun _ : ℕ ↦ k) n)) (Function.surjective_eval n)
 
 /-- The idempotent of the product ring supported at `n`. -/
@@ -116,7 +118,7 @@ theorem coordinate_preimage_basicOpen_of_ne {n m : ℕ} (h : m ≠ n) :
 /-- **Stacks 02Z8.** Distinct coordinate morphisms are disjoint: a scheme mapping to `S` in
 two ways whose composites with `f_n` and with `f_m` agree is empty when `n ≠ m`. -/
 @[stacks 02Z8 "distinct coordinate morphisms are disjoint"]
-theorem isEmpty_of_coordinate_eq {T : Scheme.{u}} {n m : ℕ} (hnm : n ≠ m) (a b : T ⟶ base k)
+theorem isEmpty_of_coordinate_eq {T : AlgebraicGeometry.Scheme.{u}} {n m : ℕ} (hnm : n ≠ m) (a b : T ⟶ base k)
     (h : a ≫ coordinate k n = b ≫ coordinate k m) : IsEmpty T := by
   have h₁ : a ⁻¹ᵁ (coordinate k n ⁻¹ᵁ PrimeSpectrum.basicOpen (idem k n)) = ⊤ := by
     rw [coordinate_preimage_basicOpen_self]
@@ -131,10 +133,10 @@ theorem isEmpty_of_coordinate_eq {T : Scheme.{u}} {n m : ℕ} (hnm : n ≠ m) (a
 
 /-- Two morphisms out of a scheme which maps to `S` in two ways with equal composites into
 distinct coordinates agree, the source being empty. -/
-theorem hom_ext_of_coordinate_eq {T Z : Scheme.{u}} {n m : ℕ} (hnm : n ≠ m) (a b : T ⟶ base k)
+theorem hom_ext_of_coordinate_eq {T Z : AlgebraicGeometry.Scheme.{u}} {n m : ℕ} (hnm : n ≠ m) (a b : T ⟶ base k)
     (h : a ≫ coordinate k n = b ≫ coordinate k m) (x y : T ⟶ Z) : x = y :=
   have : IsEmpty T := isEmpty_of_coordinate_eq k hnm a b h
-  isInitialOfIsEmpty.hom_ext x y
+  AlgebraicGeometry.isInitialOfIsEmpty.hom_ext x y
 
 /-! ### The two projections of the relation -/
 
@@ -199,20 +201,20 @@ theorem relationMap_comp_snd :
 /-- **Stacks 02Z8.** The target projection of the relation is étale: it is the identity on
 one summand and an open immersion on each of the others. -/
 @[stacks 02Z8 "the target projection is étale"]
-theorem etale_relationTarget : Etale (relationTarget k) := by
+theorem etale_relationTarget : AlgebraicGeometry.Etale (relationTarget k) := by
   refine etale_sigmaDesc _ fun i ↦ ?_
   cases i with
-  | inl x => exact inferInstanceAs (Etale (𝟙 (space k)))
-  | inr p => exact inferInstanceAs (Etale (coordinate k p.val.1))
+  | inl x => exact inferInstanceAs (AlgebraicGeometry.Etale (𝟙 (space k)))
+  | inr p => exact inferInstanceAs (AlgebraicGeometry.Etale (coordinate k p.val.1))
 
 /-- **Stacks 02Z8.** The source projection of the relation is étale: it is the identity on
 one summand and an open immersion on each of the others. -/
 @[stacks 02Z8 "the source projection is étale"]
-theorem etale_relationSource : Etale (relationSource k) := by
+theorem etale_relationSource : AlgebraicGeometry.Etale (relationSource k) := by
   refine etale_sigmaDesc _ fun i ↦ ?_
   cases i with
-  | inl x => exact inferInstanceAs (Etale (𝟙 (space k)))
-  | inr p => exact inferInstanceAs (Etale (coordinate k p.val.2))
+  | inl x => exact inferInstanceAs (AlgebraicGeometry.Etale (𝟙 (space k)))
+  | inr p => exact inferInstanceAs (AlgebraicGeometry.Etale (coordinate k p.val.2))
 
 /-! ### The relation is an equivalence relation -/
 
@@ -310,7 +312,7 @@ theorem jointlyMono₂_relation : JointlyMono₂ (relationTarget k) (relationSou
 /-- **The two projections of the relation compose.** Given a test scheme with a pair of
 morphisms into `R` whose source and target agree, there is a third morphism into `R` whose
 target is the target of the first and whose source is the source of the second. -/
-theorem exists_lift_relation {T : Scheme.{u}} (f g : T ⟶ relation k)
+theorem exists_lift_relation {T : AlgebraicGeometry.Scheme.{u}} (f g : T ⟶ relation k)
     (h : f ≫ relationSource k = g ≫ relationTarget k) :
     ∃ l : T ⟶ relation k, l ≫ relationTarget k = f ≫ relationTarget k ∧
       l ≫ relationSource k = g ≫ relationSource k := by
@@ -360,8 +362,8 @@ theorem exists_lift_relation {T : Scheme.{u}} (f g : T ⟶ relation k)
             rw [hsrc, ← Category.assoc, hab]
       · have hempty : IsEmpty Z := isEmpty_of_coordinate_eq k hmid (q ≫ a) b
           ((Category.assoc _ _ _).trans hcomp)
-        exact ⟨isInitialOfIsEmpty.to _, isInitialOfIsEmpty.hom_ext _ _,
-          isInitialOfIsEmpty.hom_ext _ _⟩
+        exact ⟨AlgebraicGeometry.isInitialOfIsEmpty.to _, AlgebraicGeometry.isInitialOfIsEmpty.hom_ext _ _,
+          AlgebraicGeometry.isInitialOfIsEmpty.hom_ext _ _⟩
 
 /-- **Stacks 02Z8.** The two projections of `R` are an internal equivalence relation on `U`
 in the category of schemes. -/
@@ -457,7 +459,7 @@ theorem isEtaleEquivalenceRelation_preRelation :
     rw [preRelation_target, preRelation_source]
     have : IsEquivalenceRelation (targetOver k).left (sourceOver k).left :=
       isEquivalenceRelation_relation k
-    exact isEquivalenceRelation_of_left (targetOver k) (sourceOver k)
+    exact CategoryTheory.isEquivalenceRelation_of_left (targetOver k) (sourceOver k)
   etale_source := by
     rw [preRelation_source]
     exact etale_relationSource k
@@ -468,3 +470,4 @@ theorem isEtaleEquivalenceRelation_preRelation :
 end AlgebraicGeometry.Space.InfiniteProduct
 
 end
+end Stacks

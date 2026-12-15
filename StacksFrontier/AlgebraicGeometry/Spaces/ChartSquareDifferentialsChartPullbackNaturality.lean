@@ -38,15 +38,17 @@ change of the inner sheaf.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
@@ -56,26 +58,26 @@ variable {Bb Z Y : AlgebraicSpaces B S hS} {W V : BigFppfOver B S hS}
 /-- The Zariski comparison `Stacks.Smooth.pullbackCotangentCompHom` of two pullback cotangent
 sheaves commutes with the change of the inner sheaf from
 `AlgebraicGeometry.Scheme.Hom.relativeDifferentials` to `Stacks.Smooth.cotangentSheaf`. -/
-theorem pullbackCotangentCompHom_cotangentSheafIso {X₀ S₀ T₀ T₀' : Scheme.{u}} (g : X₀ ⟶ S₀)
+theorem pullbackCotangentCompHom_cotangentSheafIso {X₀ S₀ T₀ T₀' : AlgebraicGeometry.Scheme.{u}} (g : X₀ ⟶ S₀)
     (r : T₀ ⟶ X₀) (s : T₀' ⟶ T₀) (rr : T₀' ⟶ X₀) (hrr : s ≫ r = rr) :
-    (Scheme.Modules.pullback s).map
-          ((Scheme.Modules.pullback r).map (Scheme.Hom.cotangentSheafIso g).hom) ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback s).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback r).map (Scheme.Hom.cotangentSheafIso g).hom) ≫
         Stacks.Smooth.pullbackCotangentCompHom g r s rr hrr =
-      (Scheme.Modules.pullbackComp s r).hom.app (Scheme.Hom.relativeDifferentials g) ≫
-        (Scheme.Modules.pullbackCongr hrr).hom.app (Scheme.Hom.relativeDifferentials g) ≫
-        (Scheme.Modules.pullback rr).map (Scheme.Hom.cotangentSheafIso g).hom := by
-  refine (congrArg (fun z => (Scheme.Modules.pullback s).map
-      ((Scheme.Modules.pullback r).map (Scheme.Hom.cotangentSheafIso g).hom) ≫ z)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp s r).hom.app (Scheme.Hom.relativeDifferentials g) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr hrr).hom.app (Scheme.Hom.relativeDifferentials g) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback rr).map (Scheme.Hom.cotangentSheafIso g).hom := by
+  refine (congrArg (fun z => (AlgebraicGeometry.Scheme.Modules.pullback s).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback r).map (Scheme.Hom.cotangentSheafIso g).hom) ≫ z)
     (Stacks.Smooth.pullbackCotangentCompHom_eq g r s rr hrr)).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
-  refine (congrArg (fun z => z ≫ (Scheme.Modules.pullbackCongr hrr).hom.app
+  refine (congrArg (fun z => z ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hrr).hom.app
       (Stacks.Smooth.cotangentSheaf g))
-    ((Scheme.Modules.pullbackComp s r).hom.naturality
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp s r).hom.naturality
       (Scheme.Hom.cotangentSheafIso g).hom)).trans ?_
   refine (Category.assoc _ _ _).trans ?_
-  exact congrArg (fun z => (Scheme.Modules.pullbackComp s r).hom.app
+  exact congrArg (fun z => (AlgebraicGeometry.Scheme.Modules.pullbackComp s r).hom.app
       (Scheme.Hom.relativeDifferentials g) ≫ z)
-    ((Scheme.Modules.pullbackCongr hrr).hom.naturality (Scheme.Hom.cotangentSheafIso g).hom)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hrr).hom.naturality (Scheme.Hom.cotangentSheafIso g).hom)
 
 /-- The composition law for the transport of the inverse image at an associated module, with the
 inverse image of an arbitrary morphism `ξ` into the associated module on `W` in front. -/
@@ -83,7 +85,7 @@ theorem representedAssociatedModulePullbackIso_comp_map {T T' : BigFppfOver B S 
     (r : T ⟶ W) (ρ : T' ⟶ T) (𝓕 : ((BigFppfOver.toScheme B S hS).obj W).Modules)
     {M : Modules.{u, u} B S hS (schemeSpace W).obj (schemeSpace W).property}
     (ξ : M ⟶ (representedSmallEtaleModuleEquivalence B S hS W).functor.obj
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj W) W.left.property).obj 𝓕)) :
     (modulePullback B S hS (representedSpaceMap B S hS ρ)).map
           ((modulePullback B S hS (representedSpaceMap B S hS r)).map ξ ≫
@@ -91,11 +93,11 @@ theorem representedAssociatedModulePullbackIso_comp_map {T T' : BigFppfOver B S 
               (relativelyRepresentable_yoneda_map B S hS r) 𝓕).hom) ≫
         (representedAssociatedModulePullbackIso B S hS ρ
             (relativelyRepresentable_yoneda_map B S hS ρ)
-            ((Scheme.Modules.pullback (B.inclusion.map r.left)).obj 𝓕)).hom ≫
+            ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map r.left)).obj 𝓕)).hom ≫
         (representedSmallEtaleModuleEquivalence B S hS T').functor.map
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map
-            ((Scheme.Modules.pullbackComp (B.inclusion.map ρ.left)
+            ((AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map ρ.left)
               (B.inclusion.map r.left)).hom.app 𝓕)) =
       (modulePullbackCompIso B S hS (representedSpaceMap B S hS ρ)
             (representedSpaceMap B S hS r)).hom.app M ≫
@@ -115,3 +117,4 @@ theorem representedAssociatedModulePullbackIso_comp_map {T T' : BigFppfOver B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

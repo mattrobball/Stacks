@@ -74,21 +74,21 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 variable {X : Scheme.{u}}
 
 /-- A morphism whose kernel contains `K` factors through the closed subscheme cut out by `K`. -/
-def subschemeLift {W : Scheme.{u}} {K : X.IdealSheafData} (q : W ⟶ X) (hK : K ≤ q.ker) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeLift {W : Scheme.{u}} {K : X.IdealSheafData} (q : W ⟶ X) (hK : K ≤ q.ker) :
     W ⟶ K.subscheme :=
   q.toImage ≫ inclusion hK
 
 /-- The factorization `subschemeLift q hK` followed by the closed immersion of `K` is `q`. -/
 @[reassoc (attr := simp)]
-theorem subschemeLift_subschemeι {W : Scheme.{u}} {K : X.IdealSheafData} (q : W ⟶ X)
-    (hK : K ≤ q.ker) : subschemeLift q hK ≫ K.subschemeι = q := by
-  rw [subschemeLift, Category.assoc, inclusion_subschemeι]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeLift_subschemeι {W : Scheme.{u}} {K : X.IdealSheafData} (q : W ⟶ X)
+    (hK : K ≤ q.ker) : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeLift q hK ≫ K.subschemeι = q := by
+  rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeLift, Category.assoc, inclusion_subschemeι]
   exact q.toImage_imageι
 
 /-- **The scheme-theoretic intersection of two closed subschemes, read inside the first one.**
 The kernel of the inclusion `D₁ ∩ D₂ ⟶ D₁` is the inverse image of the ideal of `D₂` along the
 closed immersion of `D₁`. -/
-theorem ker_inclusion_le_sup_left (I J : X.IdealSheafData) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.ker_inclusion_le_sup_left (I J : X.IdealSheafData) :
     (inclusion (le_sup_left : I ≤ I ⊔ J)).ker = J.comap I.subschemeι := by
   have hfst : (pullback.fst I.subschemeι J.subschemeι).ker = J.comap I.subschemeι :=
     (ker_fst_of_isClosedImmersion J.subschemeι I.subschemeι).trans
@@ -100,10 +100,10 @@ theorem ker_inclusion_le_sup_left (I J : X.IdealSheafData) :
     exact J.ker_subschemeι.ge.trans (Scheme.Hom.le_ker_comp _ _)
   obtain ⟨u, hu⟩ : ∃ u : pullback I.subschemeι J.subschemeι ⟶ (I ⊔ J).subscheme,
       u ≫ inclusion (le_sup_left : I ≤ I ⊔ J) = pullback.fst I.subschemeι J.subschemeι := by
-    refine ⟨subschemeLift (pullback.fst I.subschemeι J.subschemeι ≫ I.subschemeι)
+    refine ⟨Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeLift (pullback.fst I.subschemeι J.subschemeι ≫ I.subschemeι)
       (sup_le hI hJ), ?_⟩
     refine (cancel_mono I.subschemeι).1 ?_
-    rw [Category.assoc, inclusion_subschemeι, subschemeLift_subschemeι]
+    rw [Category.assoc, inclusion_subschemeι, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subschemeLift_subschemeι]
   obtain ⟨t, ht⟩ : ∃ t : (I ⊔ J).subscheme ⟶ pullback I.subschemeι J.subschemeι,
       t ≫ pullback.fst I.subschemeι J.subschemeι = inclusion (le_sup_left : I ≤ I ⊔ J) :=
     ⟨pullback.lift (inclusion (le_sup_left : I ≤ I ⊔ J)) (inclusion (le_sup_right : J ≤ I ⊔ J))
@@ -122,7 +122,7 @@ namespace AlgebraicGeometry
 
 /-- **In a cartesian square whose right edge is a closed immersion, the kernel of the top edge
 is the inverse image of the kernel of that closed immersion** along the bottom edge. -/
-theorem Scheme.Hom.ker_eq_comap_ker_of_isPullback {P A B W : Scheme.{u}} {a : P ⟶ A} {b : P ⟶ B}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.ker_eq_comap_ker_of_isPullback {P A B W : Scheme.{u}} {a : P ⟶ A} {b : P ⟶ B}
     {c : A ⟶ W} {d : B ⟶ W} (hsq : IsPullback a b c d) [IsClosedImmersion d] :
     a.ker = d.ker.comap c := by
   rw [← Scheme.IdealSheafData.ker_fst_of_isClosedImmersion d c, ← hsq.isoPullback_hom_fst]
@@ -310,8 +310,8 @@ theorem isRegularSection_restrict_of_inf_eq_zeroSection {V : Scheme.{u}}
     (congrArg (Stacks.Divisors.zeroScheme D₁.subscheme
         ((Scheme.Modules.pullback D₁.subschemeι).obj M))
       (Stacks.SheafOfModules.sectionsOfTop_eval_top _ _)).trans
-      (hz.trans ((Scheme.IdealSheafData.ker_inclusion_le_sup_left D₁ D₂).symm.trans
-        (Scheme.Hom.ker_eq_comap_ker_of_isPullback hsq)))
+      (hz.trans ((AlgebraicGeometry.Scheme.IdealSheafData.ker_inclusion_le_sup_left D₁ D₂).symm.trans
+        (AlgebraicGeometry.Scheme.Hom.ker_eq_comap_ker_of_isPullback hsq)))
   exact Eq.mpr (congrArg Stacks.Divisors.IsEffectiveCartierDivisor hfinal)
     (Stacks.Divisors.isPullbackDefined_of_flat b.hom _
       E.isRelativeEffectiveCartierDivisor_ker_zeroSection.1)

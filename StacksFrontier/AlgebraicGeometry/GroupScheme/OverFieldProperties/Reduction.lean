@@ -30,6 +30,7 @@ perfect field is reduced.
 * [Stacks Project, Tag 047R](https://stacks.math.columbia.edu/tag/047R)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory
@@ -37,6 +38,7 @@ open CategoryTheory CategoryTheory.MonoidalCategory
   CategoryTheory.GrpObj CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -48,26 +50,26 @@ universe u
   sga "3 XII 1.0" "partial"]
 theorem exists_closedSubgroupScheme_reduction
     {k : Type u} [Field k] [PerfectField k]
-    (G : Grp (Over (Spec (.of k)))) :
-    let I := Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds G.X.left)
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) :
+    let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds G.X.left)
     ∃ H : ClosedSubgroupScheme G,
       ∃ e : Over.mk (I.subschemeι ≫ G.X.hom) ≅ H.carrier.X,
         Over.homMk I.subschemeι = e.hom ≫ H.ι.hom.hom := by
-  let I := Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds G.X.left)
-  let H : Over (Spec (.of k)) := Over.mk (I.subschemeι ≫ G.X.hom)
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds G.X.left)
+  let H : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (I.subschemeι ≫ G.X.hom)
   let j : H ⟶ G.X := Over.homMk I.subschemeι rfl
-  have : IsClosedImmersion j.left := by
-    change IsClosedImmersion I.subschemeι
+  have : AlgebraicGeometry.IsClosedImmersion j.left := by
+    change AlgebraicGeometry.IsClosedImmersion I.subschemeι
     infer_instance
-  have : IsReduced H.left :=
+  have : AlgebraicGeometry.IsReduced H.left :=
     Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (⊤ : Closeds G.X.left)
-  have : IsReduced ((𝟙_ (Over (Spec (.of k)))).left) := by
-    change IsReduced (Spec (.of k))
+  have : AlgebraicGeometry.IsReduced ((𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))).left) := by
+    change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of k))
     infer_instance
-  have : IsReduced ((H ⊗ H).left) := by
-    change IsReduced (pullback H.hom H.hom)
+  have : AlgebraicGeometry.IsReduced ((H ⊗ H).left) := by
+    change AlgebraicGeometry.IsReduced (pullback H.hom H.hom)
     exact isReduced_pullback_over_perfectField H.hom H.hom
-  have hfactor {Y : Over (Spec (.of k))} [IsReduced Y.left]
+  have hfactor {Y : Over (AlgebraicGeometry.Spec (.of k))} [AlgebraicGeometry.IsReduced Y.left]
       (f : Y ⟶ G.X) : ∃ g : Y ⟶ H, g ≫ j = f := by
     obtain ⟨g, hg⟩ :=
       (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support I f.left).2
@@ -83,3 +85,4 @@ theorem exists_closedSubgroupScheme_reduction
 end AlgebraicGeometry
 
 end
+end Stacks

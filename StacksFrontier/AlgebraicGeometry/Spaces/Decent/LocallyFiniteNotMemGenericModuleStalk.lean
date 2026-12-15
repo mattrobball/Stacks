@@ -57,17 +57,19 @@ established, and the implementation notes there say what remains.
 * [Stacks Project, Tag 0EE5](https://stacks.math.columbia.edu/tag/0EE5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
     (RR : PrimeDivisor B S hS X → Type u) [∀ Z, CommRing (RR Z)] [∀ Z, IsLocalRing (RR Z)]
@@ -80,7 +82,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
       (IsLocalRing.ResidueField
         ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
           (Z.genericChart B S hS hX hdec).point)) (RR Z)]
-    (hRR : ∀ Z : PrimeDivisor B S hS X, B.Contains (Spec (.of (RR Z))))
+    (hRR : ∀ Z : PrimeDivisor B S hS X, B.Contains (AlgebraicGeometry.Spec (.of (RR Z))))
 
 include hX hdec in
 /-- **The first collection of Stacks 0EPS, from a presentation of `s` on the generic charts.**
@@ -97,7 +99,7 @@ image of `ℒ_ξ` by
 local finiteness is then the Stacks 0EE5 step
 `AlgebraicGeometry.Space.locallyFinite_primeDivisor_of_genericPoint_notMem`. -/
 theorem locallyFinite_primeDivisor_not_memGenericModuleStalk
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hirr : IrreducibleSpace (points B S hS X)) (L : Modules.{u, u} B S hS X hX)
     (s : MeromorphicSection.{u, u} B S hS X hX L)
     [DecidablePred fun Z : PrimeDivisor B S hS X ↦
@@ -122,3 +124,4 @@ theorem locallyFinite_primeDivisor_not_memGenericModuleStalk
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -82,17 +82,19 @@ here, as in **Stacks 0784**.
 * [Stacks Project, Tag 0779](https://stacks.math.columbia.edu/tag/0779)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 variable {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜] {𝒞 : Type*} [Category 𝒞] [Abelian 𝒞]
   {𝒟 : Type*} [Category 𝒟] [h𝒟 : Abelian 𝒟]
   (ι : 𝒜 ⥤ 𝒞) [ι.Full] [ι.Faithful] [hιadd : ι.Additive] [ι.PreservesHomology]
-  [ι.essImage.IsWeakSerreClass]
-  (P : ObjectProperty 𝒜) [P.IsWeakSerreClass] (Q : 𝒜 ⥤ 𝒟) [(P.ι ⋙ Q).Additive]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass ι.essImage)]
+  (P : ObjectProperty 𝒜) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] (Q : 𝒜 ⥤ 𝒟) [(P.ι ⋙ Q).Additive]
   [(P.ι ⋙ Q).PreservesHomology] [(P.ι ⋙ Q).PreservesMonomorphisms]
 
 /-- **Descending a spectral sequence along `ι` and carrying it along `Q`.** Let `ι : 𝒜 ⥤ 𝒞` be
@@ -125,10 +127,11 @@ theorem exists_descend_map_abutsTo {r₀ : ℤ} (E : CohomologicalSpectralSequen
 end CategoryTheory.SpectralSequence
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) (g : 𝒳 ⟶ 𝒴)
 
@@ -157,7 +160,7 @@ theorem exists_quasicoherentCoveringSpectralSequence_of_inputs
         (quasicoherentHigherDirectImage B S hS (cechNerveProjection B S hS f i ≫ g) j).obj
           ((quasicoherentPullback B S hS (cechNerveProjection B S hS f i)).obj 𝓕))) ∧
       (∀ i j : ℤ, i < 0 ∨ j < 0 → IsZero ((D.page 1 le_rfl).X (i, j))) ∧
-      SpectralSequence.AbutsTo D (fun n : ℤ => if n < 0 then 0 else
+      CategoryTheory.SpectralSequence.AbutsTo D (fun n : ℤ => if n < 0 then 0 else
         (quasicoherentHigherDirectImage B S hS g n.toNat).obj 𝓕) := by
   have := preservesFiniteColimits_lqcohSheafFbc_ι_comp B E h S hS 𝒴
     (coheratorAdjunction B S hS 𝒴)
@@ -176,17 +179,17 @@ theorem exists_quasicoherentCoveringSpectralSequence_of_inputs
   have : (coherator B S hS 𝒴).Additive :=
     (coheratorAdjunction B S hS 𝒴).right_adjoint_additive
   have : PreservesFiniteLimits (L.ι ⋙ coherator B S hS 𝒴) :=
-    DeltaFunctor.preservesFiniteLimits_ι_comp (coheratorAdjunction B S hS 𝒴) L
+    CategoryTheory.DeltaFunctor.preservesFiniteLimits_ι_comp (coheratorAdjunction B S hS 𝒴) L
   have : (L.ι ⋙ coherator B S hS 𝒴).PreservesHomology := { }
   have hcover : ∀ x : 𝒳.val.val.obj,
-      ∃ (z : 𝒰.val.val.obj) (α : (CatFiberedInGroupoids.homFunctor f.hom).obj z ⟶ x),
+      ∃ (z : 𝒰.val.val.obj) (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj z ⟶ x),
         Sieve.generate (Presieve.singleton α) ∈
           BigFppfOver.associatedTopology B S hS 𝒳.val.val.p SiteKind.fppf x := fun x => by
     obtain ⟨T, m, hm, hm', hm'', z, α, hα⟩ :=
       Stack.exists_scheme_lift_of_isSurjective_isFlat_isLfp B S hS f hsurj hflat hlfp
         (𝒳.val.val.p.obj x) (Functor.Fiber.mk rfl)
     have : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
-    refine ⟨z, α, Functor.generate_singleton_mem_inheritedTopology_of_isHomLift 𝒳.val.val.p
+    refine ⟨z, α, CategoryTheory.Functor.generate_singleton_mem_inheritedTopology_of_isHomLift 𝒳.val.val.p
       (BigFppfOver.baseOverTopology B S hS .fppf) α
       (𝒳.val.isFiberedInGroupoids.isStronglyCartesian α) _ hα
       (mem_topology_of_family B S hS (I := PUnit.{u + 2}) (fun _ => T) (fun _ => m)
@@ -222,7 +225,7 @@ theorem exists_quasicoherentCoveringSpectralSequence_of_inputs
   let H' : ℤ → Stack.fppfModules B S hS 𝒴 := fun n =>
     if n < 0 then 0 else
       (fppfModulesHigherDirectImage B S hS g n.toNat).obj ((quasicoherentInclusion B S hS 𝒳).obj 𝓕)
-  obtain ⟨D, hD, habutD⟩ := SpectralSequence.exists_descend_map_abutsTo
+  obtain ⟨D, hD, habutD⟩ := CategoryTheory.SpectralSequence.exists_descend_map_abutsTo
     (𝒞 := AlgebraicStacks.fppfModules B S hS 𝒴) (hιadd := hιadd) (h𝒟 := hA) ι L
     (coherator B S hS 𝒴) Esp hE
     (Stacks.RelativeLeray.AbutsTo.spectralSequenceAbutsTo habut) H' (fun n => by
@@ -276,7 +279,7 @@ theorem exists_quasicoherentCoveringSpectralSequence
         (quasicoherentHigherDirectImage B S hS (cechNerveProjection B S hS f i ≫ g) j).obj
           ((quasicoherentPullback B S hS (cechNerveProjection B S hS f i)).obj 𝓕))) ∧
       (∀ i j : ℤ, i < 0 ∨ j < 0 → IsZero ((D.page 1 le_rfl).X (i, j))) ∧
-      SpectralSequence.AbutsTo D (fun n : ℤ => if n < 0 then 0 else
+      CategoryTheory.SpectralSequence.AbutsTo D (fun n : ℤ => if n < 0 then 0 else
         (quasicoherentHigherDirectImage B S hS g n.toNat).obj 𝓕) :=
   exists_quasicoherentCoveringSpectralSequence_of_inputs B S hS (associatedBigEtaleSite B) rfl f g
     hrep hsurj hflat hlfp hfqc hfqs hgqc hgqs
@@ -286,3 +289,4 @@ theorem exists_quasicoherentCoveringSpectralSequence
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

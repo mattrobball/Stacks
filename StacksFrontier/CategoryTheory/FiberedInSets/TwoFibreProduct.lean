@@ -37,18 +37,20 @@ Stacks `04SB` — identifies the two comparison isomorphisms.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ u₁ v u w t s
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
-variable {𝒳 : Type u} [Category.{v} 𝒳] {𝒴 : Type w} [Category.{t} 𝒴]
-variable {𝒮 : Type s} [Category.{v₁} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
+variable {𝒳 : Type u} [CategoryTheory.Category.{v} 𝒳] {𝒴 : Type w} [CategoryTheory.Category.{t} 𝒴]
+variable {𝒮 : Type s} [CategoryTheory.Category.{v₁} 𝒮]
 
 /-- A category fibred in sets is a category fibred in setoids: it is fibred in groupoids
 (Stacks `0043`) and its fibres, being discrete, are in particular thin. -/
-lemma Functor.IsFiberedInSets.isFiberedInSetoids (p : 𝒳 ⥤ 𝒞) [p.IsFiberedInSets] :
-    p.IsFiberedInSetoids where
+lemma Functor.IsFiberedInSets.isFiberedInSetoids (p : 𝒳 ⥤ 𝒞) [(IsFiberedInSets p)] :
+    (IsFiberedInSetoids p) where
   isFiberedInGroupoids := Functor.IsFiberedInSets.isFiberedInGroupoids p
   fiber_isThin _ _ _ := inferInstance
 
@@ -64,7 +66,7 @@ propositions. -/
 lemma ext_of {P Q : TwoFibreProd pX pY pS F G} (hb : P.base = Q.base) (hx : P.x = Q.x)
     (hy : P.y = Q.y)
     (hf : ∀ (h₁ : F.obj P.x = F.obj Q.x) (h₂ : G.obj P.y = G.obj Q.y),
-      P.f = eqToHom h₁ ≫ Q.f ≫ eqToHom h₂.symm) : P = Q := by
+      P.f = CategoryTheory.eqToHom h₁ ≫ Q.f ≫ CategoryTheory.eqToHom h₂.symm) : P = Q := by
   obtain ⟨b, x, y, hxb, hyb, hFb, hGb, f, hi, ho⟩ := P
   obtain ⟨b', x', y', hxb', hyb', hFb', hGb', f', hi', ho'⟩ := Q
   subst hb hx hy
@@ -74,9 +76,9 @@ lemma ext_of {P Q : TwoFibreProd pX pY pS F G} (hb : P.base = Q.base) (hx : P.x 
 
 /-- The source and target of a morphism lying over an identity are equal in a category fibred in
 sets. -/
-private lemma eq_of_isHomLift_id {𝒵 : Type*} [Category 𝒵] (p : 𝒵 ⥤ 𝒞) [p.IsFiberedInSets]
+private lemma eq_of_isHomLift_id {𝒵 : Type*} [CategoryTheory.Category 𝒵] (p : 𝒵 ⥤ 𝒞) [(Functor.IsFiberedInSets p)]
     {U : 𝒞} {a b : 𝒵} (φ : a ⟶ b) [p.IsHomLift (𝟙 U) φ] : a = b :=
-  haveI := IsHomLift.id (p := p) (IsHomLift.codomain_eq p (𝟙 U) φ)
+  haveI := CategoryTheory.IsHomLift.id (p := p) (CategoryTheory.IsHomLift.codomain_eq p (𝟙 U) φ)
   (Functor.IsFiberedInSets.eq_of_isHomLift p (𝟙 U) φ (𝟙 b)).1
 
 /-- Both components of a morphism of a fibre of the structure functor of the 2-fibre product
@@ -94,16 +96,16 @@ lemma isHomLift_of_fiber_hom {U : 𝒞} {P Q : (TwoFibreProd.proj pX pY pS F G).
   have hbP : P.val.base = U := P.property
   have hbQ : Q.val.base = U := Q.property
   have := m.property
-  have hfac : eqToHom P.val.hx.symm ≫ pX.map m.val.a ≫ eqToHom Q.val.hx
-      = eqToHom hbP ≫ 𝟙 U ≫ eqToHom hbQ.symm :=
-    IsHomLift.fac' (TwoFibreProd.proj pX pY pS F G) (𝟙 U) m.val
-  have ha : pX.map m.val.a = eqToHom hxP ≫ 𝟙 U ≫ eqToHom hxQ.symm := by
+  have hfac : CategoryTheory.eqToHom P.val.hx.symm ≫ pX.map m.val.a ≫ CategoryTheory.eqToHom Q.val.hx
+      = CategoryTheory.eqToHom hbP ≫ 𝟙 U ≫ CategoryTheory.eqToHom hbQ.symm :=
+    CategoryTheory.IsHomLift.fac' (TwoFibreProd.proj pX pY pS F G) (𝟙 U) m.val
+  have ha : pX.map m.val.a = CategoryTheory.eqToHom hxP ≫ 𝟙 U ≫ CategoryTheory.eqToHom hxQ.symm := by
     simpa using congrArg (fun c : P.val.base ⟶ Q.val.base ↦
-      eqToHom P.val.hx ≫ c ≫ eqToHom Q.val.hx.symm) hfac
-  refine ⟨IsHomLift.of_fac' pX (𝟙 U) m.val.a hxP hxQ ha,
-    IsHomLift.of_fac' pY (𝟙 U) m.val.b hyP hyQ ?_⟩
+      CategoryTheory.eqToHom P.val.hx ≫ c ≫ CategoryTheory.eqToHom Q.val.hx.symm) hfac
+  refine ⟨CategoryTheory.IsHomLift.of_fac' pX (𝟙 U) m.val.a hxP hxQ ha,
+    CategoryTheory.IsHomLift.of_fac' pY (𝟙 U) m.val.b hyP hyQ ?_⟩
   have hb := congrArg (fun c : P.val.base ⟶ Q.val.base ↦
-    eqToHom P.val.hy ≫ c ≫ eqToHom Q.val.hy.symm) m.val.base_compat.symm
+    CategoryTheory.eqToHom P.val.hy ≫ c ≫ CategoryTheory.eqToHom Q.val.hy.symm) m.val.base_compat.symm
   rw [ha] at hb
   simpa using hb
 
@@ -111,8 +113,8 @@ lemma isHomLift_of_fiber_hom {U : 𝒞} {P Q : (TwoFibreProd.proj pX pY pS F G).
 fibred in sets is discrete. Thinness is Stacks `04SB`; that a morphism of a fibre forces its
 source and target to be equal is checked componentwise, the comparison isomorphisms being
 identified by thinness of the fibres of `pS`. -/
-lemma proj_fiber_isDiscrete [pX.IsFiberedInSets] [pY.IsFiberedInSets] [pS.IsFiberedInSets]
-    (U : 𝒞) : IsDiscrete ((TwoFibreProd.proj pX pY pS F G).Fiber U) where
+lemma proj_fiber_isDiscrete [(Functor.IsFiberedInSets pX)] [(Functor.IsFiberedInSets pY)] [(Functor.IsFiberedInSets pS)]
+    (U : 𝒞) : CategoryTheory.IsDiscrete ((TwoFibreProd.proj pX pY pS F G).Fiber U) where
   subsingleton := TwoFibreProd.proj_fiber_isThin pX pY pS F G
     (Functor.IsFiberedInSets.isFiberedInSetoids pX).fiber_isThin
     (Functor.IsFiberedInSets.isFiberedInSetoids pY).fiber_isThin U
@@ -129,14 +131,14 @@ lemma proj_fiber_isDiscrete [pX.IsFiberedInSets] [pY.IsFiberedInSets] [pS.IsFibe
     have hFP : pS.obj (F.obj P.val.x) = U := P.val.hFx.trans hbP
     have hGP : pS.obj (G.obj P.val.y) = U := P.val.hGy.trans hbP
     have k₁ : pS.IsHomLift (𝟙 U) P.val.f :=
-      IsHomLift.of_fac' pS (𝟙 U) P.val.f hFP hGP (by simp [P.val.f_over])
-    have k₂ : pS.IsHomLift (𝟙 U) (eqToHom h₁ ≫ Q.val.f ≫ eqToHom h₂.symm) :=
-      IsHomLift.of_fac' pS (𝟙 U) _ hFP hGP (by
-        simp [Q.val.f_over, eqToHom_map])
+      CategoryTheory.IsHomLift.of_fac' pS (𝟙 U) P.val.f hFP hGP (by simp [P.val.f_over])
+    have k₂ : pS.IsHomLift (𝟙 U) (CategoryTheory.eqToHom h₁ ≫ Q.val.f ≫ CategoryTheory.eqToHom h₂.symm) :=
+      CategoryTheory.IsHomLift.of_fac' pS (𝟙 U) _ hFP hGP (by
+        simp [Q.val.f_over, CategoryTheory.eqToHom_map])
     have := k₁
     have := k₂
     exact congrArg Subtype.val
-      (Subsingleton.elim (Functor.Fiber.homMk pS U P.val.f) (Functor.Fiber.homMk pS U _))
+      (Subsingleton.elim (CategoryTheory.Functor.Fiber.homMk pS U P.val.f) (CategoryTheory.Functor.Fiber.homMk pS U _))
 
 end TwoFibreProd
 
@@ -146,9 +148,9 @@ are 1-morphisms over `𝒞`, then the 2-fibre product `𝒳 ×_𝒮 𝒴` of Sta
 structure functor, is again fibred in sets over `𝒞`. -/
 @[stacks 0047]
 theorem Functor.IsFiberedInSets.twoFibreProd
-    [pX.IsFiberedInSets] [pY.IsFiberedInSets] [pS.IsFiberedInSets]
+    [(IsFiberedInSets pX)] [(IsFiberedInSets pY)] [(IsFiberedInSets pS)]
     (hF : F ⋙ pS = pX) (hG : G ⋙ pS = pY) :
-    (TwoFibreProd.proj pX pY pS F G).IsFiberedInSets :=
+    (IsFiberedInSets (TwoFibreProd.proj pX pY pS F G)) :=
   (Functor.isFiberedInSets_iff _).2
     ⟨TwoFibreProd.proj_isFiberedInGroupoids pX pY pS F G
       (Functor.IsFiberedInSets.isFiberedInGroupoids pX)
@@ -158,3 +160,4 @@ theorem Functor.IsFiberedInSets.twoFibreProd
       (G := G) U⟩
 
 end CategoryTheory
+end Stacks

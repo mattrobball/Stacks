@@ -42,8 +42,8 @@ variable {A : Type u} {σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClas
 theorem coneAlgebra_sections_basicOpen (hf : f ∈ 𝒜 d) (hd : 0 < d) :
     (coneAlgebra (truncationConeData 𝒜)).right.obj.obj
         (op (Proj.basicOpen 𝒜 f)) =
-      Γ(AlgebraicGeometry.Proj (grading 𝒜), Proj.basicOpen (grading 𝒜) (psi 𝒜 f)) :=
-  congrArg (fun U => Γ(AlgebraicGeometry.Proj (grading 𝒜), U))
+      Γ(AlgebraicGeometry.Proj (Truncation.grading 𝒜), Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f)) :=
+  congrArg (fun U => Γ(AlgebraicGeometry.Proj (Truncation.grading 𝒜), U))
     (pi_preimage_basicOpen 𝒜 f d hf hd)
 
 /-- The sections of the direct image of the structure sheaf of the cone over a standard open
@@ -57,7 +57,7 @@ def coneAlgebraSectionsRingEquiv (hf : f ∈ 𝒜 d) (hd : 0 < d) :
       (⨁ m : ℕ, ↥(awayGrading 𝒜 d hf m)) :=
   letI := gradedRingAwayGrading 𝒜 d hf
   ((eqToIso (coneAlgebra_sections_basicOpen 𝒜 d hf hd)).commRingCatIsoToRingEquiv.trans
-      (Proj.basicOpenIsoAway (grading 𝒜) (psi 𝒜 f)
+      (Proj.basicOpenIsoAway (Truncation.grading 𝒜) (psi 𝒜 f)
         ((psi 𝒜).map_mem hf) hd).commRingCatIsoToRingEquiv.symm).trans
     (DirectSum.decomposeRingEquiv (awayGrading 𝒜 d hf))
 

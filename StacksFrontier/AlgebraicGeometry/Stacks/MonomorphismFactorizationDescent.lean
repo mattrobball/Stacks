@@ -31,15 +31,17 @@ through `a`, up to a 2-isomorphism.
   every monomorphism whose image meets its image.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A base change which is an equivalence gives a factorization.** Let `q : 𝒴 ⟶ 𝒱` and
 `a : 𝒦 ⟶ 𝒱` be 1-morphisms of algebraic stacks over `S`. If the first projection of the canonical
@@ -47,22 +49,22 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 with the second projection is a 1-morphism `g : 𝒴 ⟶ 𝒦` with `g ≫ a ≅ q`. -/
 theorem exists_factorization_of_isEquivalenceOver_fst
     {𝒴 𝒦 𝒱 : AlgebraicStacks.{u, w} B S hS} (q : 𝒴 ⟶ 𝒱) (a : 𝒦 ⟶ 𝒱)
-    (e : Functor.IsEquivalenceOver (twoFibreProductSquareAlgebraicStacks B S hS q a).pt.val.val.p
+    (e : CategoryTheory.Functor.IsEquivalenceOver (twoFibreProductSquareAlgebraicStacks B S hS q a).pt.val.val.p
       𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor
         (twoFibreProductSquareAlgebraicStacks B S hS q a).fst.hom)) :
     ∃ g : 𝒴 ⟶ 𝒦, Nonempty (g ≫ a ≅ q) := by
   set Q := twoFibreProductSquareAlgebraicStacks B S hS q a
-  have hcomp : (e.inv ⋙ CatFiberedInGroupoids.homFunctor Q.fst.hom) ⋙ 𝒴.val.val.p =
+  have hcomp : (e.inv ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor Q.fst.hom) ⋙ 𝒴.val.val.p =
       𝒴.val.val.p :=
-    calc (e.inv ⋙ CatFiberedInGroupoids.homFunctor Q.fst.hom) ⋙ 𝒴.val.val.p
-        = e.inv ⋙ (CatFiberedInGroupoids.homFunctor Q.fst.hom ⋙ 𝒴.val.val.p) :=
+    calc (e.inv ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor Q.fst.hom) ⋙ 𝒴.val.val.p
+        = e.inv ⋙ (CategoryTheory.CatFiberedInGroupoids.homFunctor Q.fst.hom ⋙ 𝒴.val.val.p) :=
           Functor.assoc _ _ _
       _ = e.inv ⋙ Q.pt.val.val.p :=
-          congrArg (e.inv ⋙ ·) (CatFiberedInGroupoids.homFunctor_comp_p Q.fst.hom)
+          congrArg (e.inv ⋙ ·) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p Q.fst.hom)
       _ = 𝒴.val.val.p := e.inv_over
   have hbase : ∀ y : 𝒴.val.val.obj,
-      𝒴.val.val.p.obj ((e.inv ⋙ CatFiberedInGroupoids.homFunctor Q.fst.hom).obj y) =
+      𝒴.val.val.p.obj ((e.inv ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor Q.fst.hom).obj y) =
         𝒴.val.val.p.obj y :=
     fun y => Functor.congr_obj hcomp y
   let s : 𝒴 ⟶ Q.pt := Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
@@ -94,19 +96,19 @@ theorem nonempty_isEquivalenceOver_of_isMonomorphism_of_cover
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS b)
     (hsurj : IsSurjective B S hS b)
     (c : schemeStack.{u, w} B S hS T ⟶ 𝒦) (η : c ≫ j ≅ b) :
-    Nonempty (Functor.IsEquivalenceOver 𝒦.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor j.hom)) := by
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver 𝒦.val.val.p 𝒴.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom)) := by
   have hy : T.iteratedSliceBackward ⋙ (schemeStack.{u, w} B S hS T).val.val.p =
       Over.map T.hom := Over.iteratedSliceBackward_forget T
   have hlift : ∀ a : BigFppfOver B T.left.obj T.left.property,
       ∃ (x : 𝒦.val.val.obj)
-        (i : (T.iteratedSliceBackward ⋙ CatFiberedInGroupoids.homFunctor b.hom).obj a ≅
-          (CatFiberedInGroupoids.homFunctor j.hom).obj x),
+        (i : (T.iteratedSliceBackward ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom).obj a ≅
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom).obj x),
         𝒴.val.val.p.IsHomLift (𝟙 ((Over.map T.hom).obj a)) i.hom := by
     intro a
     let t := T.iteratedSliceBackward.obj a
-    refine ⟨(CatFiberedInGroupoids.homFunctor c.hom).obj t,
-      ((CatFiberedInGroupoids.underlyingIso (Bicategory.InducedBicategory.isoHom η)).app t).symm,
+    refine ⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom).obj t,
+      ((CategoryTheory.CatFiberedInGroupoids.underlyingIso (CategoryTheory.Bicategory.InducedBicategory.isoHom η)).app t).symm,
       ?_⟩
     have ht : (schemeStack.{u, w} B S hS T).val.val.p.obj t = (Over.map T.hom).obj a :=
       Functor.congr_obj hy a
@@ -114,11 +116,11 @@ theorem nonempty_isEquivalenceOver_of_isMonomorphism_of_cover
     rwa [ht] at h
   obtain ⟨hfull, hfaith⟩ := full_and_faithful_homFunctor_of_mono_representingMaps B S hS j.hom
     hj.1 fun U z hz H hH he => (Space.mono_hom_iff_mono B S hS _).2 (hj.2 U z hz H hH he)
-  exact (Functor.isEquivalenceOver_iff_locallyEssSurjOnFibers
+  exact (CategoryTheory.Functor.isEquivalenceOver_iff_locallyEssSurjOnFibers
     (isStack_of_isAlgebraicStack.{u, w} B S hS 𝒦.property)
     (isStack_of_isAlgebraicStack.{u, w} B S hS 𝒴.property)
-    (Functor.IsFibredOneMorphism.of_isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor_comp_p j.hom))).2
+    (CategoryTheory.Functor.IsFibredOneMorphism.of_isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j.hom))).2
     (locallyEssSurjOnFibers_of_forall_vertical_iso B S hS j T b hlift hflat hlfp hsurj)
 
 /-- **Descent of a factorization through a monomorphism along a flat cover by a scheme.** Let
@@ -141,11 +143,11 @@ theorem exists_factorization_of_isMonomorphism_of_cover
     (c : schemeStack.{u, w} B S hS T ⟶ 𝒦) (η : c ≫ a ≅ b ≫ q) :
     ∃ g : 𝒴 ⟶ 𝒦, Nonempty (g ≫ a ≅ q) := by
   set P := twoFibreProductSquareAlgebraicStacks B S hS q a
-  have hPprod : Bicategory.IsTwoFibreProduct P :=
+  have hPprod : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS q a
   have hfst : AlgebraicStacks.IsMonomorphism B S hS P.fst :=
     AlgebraicStacks.isMonomorphism_fst_twoFibreProductSquareAlgebraicStacks B S hS q a ha
-  let L := Bicategory.twoFibreProductPreHom hPprod
+  let L := CategoryTheory.Bicategory.twoFibreProductPreHom hPprod
     { pt := schemeStack.{u, w} B S hS T, fst := b, snd := c, iso := η.symm }
   obtain ⟨e⟩ := nonempty_isEquivalenceOver_of_isMonomorphism_of_cover B S hS P.fst hfst T b
     hflat hlfp hsurj L.hom L.isoFst.symm
@@ -182,3 +184,4 @@ theorem exists_factorization_of_isMonomorphism_of_fieldSpectrumCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

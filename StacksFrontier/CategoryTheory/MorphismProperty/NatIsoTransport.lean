@@ -23,17 +23,19 @@ Mathlib has the corresponding statement for a single morphism being an isomorphi
   functor is usually stated.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.MorphismProperty
 
-variable {C D : Type*} [Category* C] [Category* D] {W : MorphismProperty D} [W.RespectsIso]
+variable {C D : Type*} [Category* C] [Category* D] {W : CategoryTheory.MorphismProperty D} [W.RespectsIso]
   {Φ₁ Φ₂ : C ⥤ D}
 
 /-- If `W` respects isomorphisms and `Φ₁ ≅ Φ₂`, then `W (Φ₁.map f)` implies `W (Φ₂.map f)`. -/
 theorem of_natIso_map (e : Φ₁ ≅ Φ₂) {A B : C} {f : A ⟶ B} (h : W (Φ₁.map f)) :
     W (Φ₂.map f) :=
-  (W.arrow_mk_iso_iff (Arrow.isoMk (e.app A) (e.app B) (by simp))).1 h
+  (W.arrow_mk_iso_iff (CategoryTheory.Arrow.isoMk (e.app A) (e.app B) (by simp))).1 h
 
 /-- If `W` respects isomorphisms and `Φ₁ ≅ Φ₂`, then `W (Φ₁.map f)` and `W (Φ₂.map f)` are
 equivalent. -/
@@ -42,12 +44,13 @@ theorem natIso_map_iff (e : Φ₁ ≅ Φ₂) {A B : C} (f : A ⟶ B) :
   ⟨of_natIso_map e, of_natIso_map e.symm⟩
 
 /-- A functor preserving a class of morphisms is a property of its isomorphism class. -/
-theorem le_inverseImage_of_natIso (e : Φ₁ ≅ Φ₂) {W' : MorphismProperty C}
+theorem le_inverseImage_of_natIso (e : Φ₁ ≅ Φ₂) {W' : CategoryTheory.MorphismProperty C}
     (h : W' ≤ W.inverseImage Φ₁) : W' ≤ W.inverseImage Φ₂ := by
   intro A B f hf
-  rw [MorphismProperty.inverseImage_iff]
+  rw [CategoryTheory.MorphismProperty.inverseImage_iff]
   exact of_natIso_map e (h f hf)
 
 end CategoryTheory.MorphismProperty
 
 end
+end Stacks

@@ -26,11 +26,13 @@ same sheaf viewed over `ℤ/ℓⁿ⁺²ℤ` is read on an injective resolution, 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section Quotient
 
@@ -93,8 +95,8 @@ theorem ι_map_mapDerivedCategoryPlusQIso_hom_app (K : CochainComplex.Plus A) :
       (F.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).hom.app K.obj :=
     (HomotopyCategory.Plus.ι B).map_preimage _
   simp only [mapDerivedCategoryPlusQIso, Iso.trans_hom, NatTrans.comp_app,
-    isoWhiskerLeft_hom, isoWhiskerRight_hom, whiskerLeft_app, whiskerRight_app, Iso.symm_hom,
-    associator_hom_app, associator_inv_app, Category.id_comp, Functor.map_comp]
+    Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom, Functor.whiskerLeft_app, Functor.whiskerRight_app, Iso.symm_hom,
+    Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp, Functor.map_comp]
   change F.mapDerivedCategory.map (DerivedCategory.Plus.ι.map
       ((DerivedCategory.Plus.quotientCompQhIso A).inv.app K)) ≫
     F.mapDerivedCategoryFactorsh.hom.app
@@ -112,12 +114,12 @@ factorization of `F⁺` on the bounded below homotopy category. -/
 private theorem mapDerivedCategoryPlusQIso_inv_app (K : CochainComplex.Plus A) :
     (mapDerivedCategoryPlusQIso F).inv.app K =
       ((DerivedCategory.Plus.quotientCompQhIso B).app (F.mapCochainComplexPlus.obj K)).inv ≫
-        F.mapDerivedCategoryPlusFactorsh.inv.app ((HomotopyCategory.Plus.quotient A).obj K) ≫
-          F.mapDerivedCategoryPlus.map ((DerivedCategory.Plus.quotientCompQhIso A).app K).hom := by
+        (mapDerivedCategoryPlusFactorsh F).inv.app ((HomotopyCategory.Plus.quotient A).obj K) ≫
+          (mapDerivedCategoryPlus F).map ((DerivedCategory.Plus.quotientCompQhIso A).app K).hom := by
   simp only [mapDerivedCategoryPlusQIso, Iso.trans_inv, NatTrans.comp_app,
-    isoWhiskerLeft_inv, isoWhiskerRight_inv, whiskerLeft_app,
-    whiskerRight_app, Iso.symm_inv, associator_hom_app,
-    associator_inv_app, Category.id_comp, Category.assoc,
+    Functor.isoWhiskerLeft_inv, Functor.isoWhiskerRight_inv, Functor.whiskerLeft_app,
+    Functor.whiskerRight_app, Iso.symm_inv, Functor.associator_hom_app,
+    Functor.associator_inv_app, Category.id_comp, Category.assoc,
     mapHomotopyCategoryPlusFactors_inv_app]
   exact whisker_eq _ ((eq_whisker (DerivedCategory.Plus.Qh.map_id _) _).trans
     (Category.id_comp _))
@@ -138,16 +140,16 @@ variable {A' A M' M : Type*} [Category* A'] [Category* A] [Category* M'] [Catego
 identification `Q(r_M(G'(N))) ≅ Q(G(r_A(N)))` followed by the canonical map for `G` at
 `r_A(N)`, up to the commutation of `Q` with `r_A` and `r_M`. -/
 theorem mapCochainComplexPlusDerivedUnit_comp_rightDerivedRestrictionIso_hom_app
-    (e : G' ⋙ rM ≅ rA ⋙ G) (hac : ∀ I : A', Injective I → G.rightAcyclic (rA.obj I))
+    (e : G' ⋙ rM ≅ rA ⋙ G) (hac : ∀ I : A', Injective I → (rightAcyclic G (rA.obj I)))
     (N : CochainComplex.Plus A') :
     (mapDerivedCategoryPlusQIso rM).inv.app (G'.mapCochainComplexPlus.obj N) ≫
-        rM.mapDerivedCategoryPlus.map (G'.mapCochainComplexPlusDerivedUnit.app N) ≫
+        (mapDerivedCategoryPlus rM).map ((mapCochainComplexPlusDerivedUnit G').app N) ≫
         (rightDerivedRestrictionIso G' G rA rM e hac).hom.app (DerivedCategory.Plus.Q.obj N) =
       DerivedCategory.Plus.Q.map (ObjectProperty.homMk
           (X := rM.mapCochainComplexPlus.obj (G'.mapCochainComplexPlus.obj N))
           (Y := G.mapCochainComplexPlus.obj (rA.mapCochainComplexPlus.obj N))
           ((NatTrans.mapHomologicalComplex e.hom (ComplexShape.up ℤ)).app N.obj)) ≫
-        G.mapCochainComplexPlusDerivedUnit.app (rA.mapCochainComplexPlus.obj N) ≫
+        (mapCochainComplexPlusDerivedUnit G).app (rA.mapCochainComplexPlus.obj N) ≫
         G.rightDerivedFunctorPlus.map ((mapDerivedCategoryPlusQIso rA).inv.app N) := by
   let K := (HomotopyCategory.Plus.quotient A').obj N
   let qA' := (DerivedCategory.Plus.quotientCompQhIso A').app N
@@ -162,34 +164,34 @@ theorem mapCochainComplexPlusDerivedUnit_comp_rightDerivedRestrictionIso_hom_app
       G.mapCochainComplexPlus.obj (rA.mapCochainComplexPlus.obj N) :=
     ObjectProperty.homMk ((NatTrans.mapHomologicalComplex e.hom (ComplexShape.up ℤ)).app N.obj)
   have hQM : (mapDerivedCategoryPlusQIso rM).inv.app (G'.mapCochainComplexPlus.obj N) =
-      qM.inv ≫ rM.mapDerivedCategoryPlusFactorsh.inv.app (G'.mapHomotopyCategoryPlus.obj K) ≫
-        rM.mapDerivedCategoryPlus.map qM'.hom :=
+      qM.inv ≫ (mapDerivedCategoryPlusFactorsh rM).inv.app (G'.mapHomotopyCategoryPlus.obj K) ≫
+        (mapDerivedCategoryPlus rM).map qM'.hom :=
     mapDerivedCategoryPlusQIso_inv_app rM _
   have hQA : (mapDerivedCategoryPlusQIso rA).inv.app N =
-      qA.inv ≫ rA.mapDerivedCategoryPlusFactorsh.inv.app K ≫
-        rA.mapDerivedCategoryPlus.map qA'.hom :=
+      qA.inv ≫ (mapDerivedCategoryPlusFactorsh rA).inv.app K ≫
+        (mapDerivedCategoryPlus rA).map qA'.hom :=
     mapDerivedCategoryPlusQIso_inv_app rA N
-  have hdu' : G'.mapCochainComplexPlusDerivedUnit.app N =
+  have hdu' : (mapCochainComplexPlusDerivedUnit G').app N =
       qM'.inv ≫ G'.rightDerivedFunctorPlusUnith.app K ≫ G'.rightDerivedFunctorPlus.map qA'.hom :=
     rfl
-  have hdu : G.mapCochainComplexPlusDerivedUnit.app (rA.mapCochainComplexPlus.obj N) =
+  have hdu : (mapCochainComplexPlusDerivedUnit G).app (rA.mapCochainComplexPlus.obj N) =
       qM₂.inv ≫ G.rightDerivedFunctorPlusUnith.app (rA.mapHomotopyCategoryPlus.obj K) ≫
         G.rightDerivedFunctorPlus.map qA.hom :=
     rfl
-  have s1 : rM.mapDerivedCategoryPlus.map qM'.hom ≫
-      rM.mapDerivedCategoryPlus.map (G'.mapCochainComplexPlusDerivedUnit.app N) =
-      rM.mapDerivedCategoryPlus.map (G'.rightDerivedFunctorPlusUnith.app K) ≫
-        rM.mapDerivedCategoryPlus.map (G'.rightDerivedFunctorPlus.map qA'.hom) := by
+  have s1 : (mapDerivedCategoryPlus rM).map qM'.hom ≫
+      (mapDerivedCategoryPlus rM).map ((mapCochainComplexPlusDerivedUnit G').app N) =
+      (mapDerivedCategoryPlus rM).map (G'.rightDerivedFunctorPlusUnith.app K) ≫
+        (mapDerivedCategoryPlus rM).map (G'.rightDerivedFunctorPlus.map qA'.hom) := by
     rw [hdu', ← Functor.map_comp, Iso.hom_inv_id_assoc]
-    exact rM.mapDerivedCategoryPlus.map_comp _ _
-  have s2 : rM.mapDerivedCategoryPlus.map (G'.rightDerivedFunctorPlus.map qA'.hom) ≫
+    exact (mapDerivedCategoryPlus rM).map_comp _ _
+  have s2 : (mapDerivedCategoryPlus rM).map (G'.rightDerivedFunctorPlus.map qA'.hom) ≫
       θ.hom.app (DerivedCategory.Plus.Q.obj N) =
       θ.hom.app (DerivedCategory.Plus.Qh.obj K) ≫
-        G.rightDerivedFunctorPlus.map (rA.mapDerivedCategoryPlus.map qA'.hom) :=
+        G.rightDerivedFunctorPlus.map ((mapDerivedCategoryPlus rA).map qA'.hom) :=
     θ.hom.naturality qA'.hom
-  have hE : (mapHomotopyCategoryPlusCompIso (Iso.refl (G' ⋙ rM))).hom.app K ≫
+  have hE : (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (G' ⋙ rM))).hom.app K ≫
       (mapHomotopyCategoryPlusNatIso e).hom.app K ≫
-      (mapHomotopyCategoryPlusCompIso (Iso.refl (rA ⋙ G))).inv.app K =
+      (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (rA ⋙ G))).inv.app K =
       (HomotopyCategory.Plus.quotient M).map eN := by
     rw [mapHomotopyCategoryPlusCompIso_refl_hom_app, mapHomotopyCategoryPlusCompIso_refl_inv_app]
     exact (Category.id_comp _).trans ((Category.comp_id _).trans
@@ -198,18 +200,18 @@ theorem mapCochainComplexPlusDerivedUnit_comp_rightDerivedRestrictionIso_hom_app
       qM.inv ≫ DerivedCategory.Plus.Qh.map ((HomotopyCategory.Plus.quotient M).map eN) :=
     (DerivedCategory.Plus.quotientCompQhIso M).inv.naturality eN
   rw [hQM, hQA, hdu]
-  let a := rM.mapDerivedCategoryPlusFactorsh.inv.app (G'.mapHomotopyCategoryPlus.obj K)
-  let b := rM.mapDerivedCategoryPlus.map qM'.hom
-  let c := rM.mapDerivedCategoryPlus.map (G'.mapCochainComplexPlusDerivedUnit.app N)
+  let a := (mapDerivedCategoryPlusFactorsh rM).inv.app (G'.mapHomotopyCategoryPlus.obj K)
+  let b := (mapDerivedCategoryPlus rM).map qM'.hom
+  let c := (mapDerivedCategoryPlus rM).map ((mapCochainComplexPlusDerivedUnit G').app N)
   let d := θ.hom.app (DerivedCategory.Plus.Q.obj N)
-  let u' := rM.mapDerivedCategoryPlus.map (G'.rightDerivedFunctorPlusUnith.app K)
-  let x := rM.mapDerivedCategoryPlus.map (G'.rightDerivedFunctorPlus.map qA'.hom)
+  let u' := (mapDerivedCategoryPlus rM).map (G'.rightDerivedFunctorPlusUnith.app K)
+  let x := (mapDerivedCategoryPlus rM).map (G'.rightDerivedFunctorPlus.map qA'.hom)
   let θK := θ.hom.app (DerivedCategory.Plus.Qh.obj K)
-  let y := G.rightDerivedFunctorPlus.map (rA.mapDerivedCategoryPlus.map qA'.hom)
-  let eh := rM.mapDerivedCategoryPlusFactorsh.hom.app (G'.mapHomotopyCategoryPlus.obj K)
+  let y := G.rightDerivedFunctorPlus.map ((mapDerivedCategoryPlus rA).map qA'.hom)
+  let eh := (mapDerivedCategoryPlusFactorsh rM).hom.app (G'.mapHomotopyCategoryPlus.obj K)
   let E := DerivedCategory.Plus.Qh.map ((HomotopyCategory.Plus.quotient M).map eN)
   let v := G.rightDerivedFunctorPlusUnith.app (rA.mapHomotopyCategoryPlus.obj K)
-  let w := G.rightDerivedFunctorPlus.map (rA.mapDerivedCategoryPlusFactorsh.inv.app K)
+  let w := G.rightDerivedFunctorPlus.map ((mapDerivedCategoryPlusFactorsh rA).inv.app K)
   have s3' : u' ≫ θK = eh ≫ E ≫ v ≫ w :=
     (map_unit_comp_rightDerivedRestrictionIso_hom_app G' G rA rM e hac K).trans
       (whisker_eq _ (eq_whisker (congrArg DerivedCategory.Plus.Qh.map hE) _))
@@ -230,7 +232,7 @@ theorem mapCochainComplexPlusDerivedUnit_comp_rightDerivedRestrictionIso_hom_app
       (Category.id_comp _)))))
   have R : (v ≫ G.rightDerivedFunctorPlus.map qA.hom) ≫
       G.rightDerivedFunctorPlus.map (qA.inv ≫
-          rA.mapDerivedCategoryPlusFactorsh.inv.app K ≫ rA.mapDerivedCategoryPlus.map qA'.hom) =
+          (mapDerivedCategoryPlusFactorsh rA).inv.app K ≫ (mapDerivedCategoryPlus rA).map qA'.hom) =
       v ≫ w ≫ y := by
     refine (Category.assoc _ _ _).trans (whisker_eq _ ?_)
     refine (whisker_eq _ (Functor.map_comp _ _ _)).trans ((Category.assoc _ _ _).symm.trans ?_)
@@ -241,9 +243,10 @@ theorem mapCochainComplexPlusDerivedUnit_comp_rightDerivedRestrictionIso_hom_app
     _ = (qM.inv ≫ E) ≫ v ≫ w ≫ y := (Category.assoc _ _ _).symm
     _ = (DerivedCategory.Plus.Q.map eN ≫ qM₂.inv) ≫ v ≫ w ≫ y := congrArg (· ≫ v ≫ w ≫ y) hnq.symm
     _ = DerivedCategory.Plus.Q.map eN ≫ qM₂.inv ≫ (v ≫ G.rightDerivedFunctorPlus.map qA.hom) ≫
-          G.rightDerivedFunctorPlus.map (qA.inv ≫ rA.mapDerivedCategoryPlusFactorsh.inv.app K ≫
-            rA.mapDerivedCategoryPlus.map qA'.hom) :=
+          G.rightDerivedFunctorPlus.map (qA.inv ≫ (mapDerivedCategoryPlusFactorsh rA).inv.app K ≫
+            (mapDerivedCategoryPlus rA).map qA'.hom) :=
         (Category.assoc _ _ _).trans (whisker_eq _ (whisker_eq _ R.symm))
     _ = _ := whisker_eq _ (Category.assoc _ _ _).symm
 
 end CategoryTheory.Functor
+end Stacks

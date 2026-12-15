@@ -117,7 +117,7 @@ Tag 0D69 below are registered there in their discharged form,
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.SheafOfModules (ringedSite)
 
 namespace Stacks.DerivedGlueing
@@ -164,7 +164,7 @@ followed by `Stacks.DerivedGlueing.restrictionSelf_conj_eq_map` and
 `Stacks.DerivedGlueing.restrictHomBelow_map`. -/
 theorem restrictDerivedHom_selfHomEquivOver (S : LocallyGiven X) {O : Opens X.carrier}
     (K L : OpenDerivedCategory X O) (W : Opens X.carrier) (hWO : W ≤ O) (psi : K ⟶ L) :
-    RingedSite.restrictDerivedHom (ringedSite X.sheaf) hWO.hom
+    AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) hWO.hom
         (globalObjOver O K) (globalObjOver O L) (selfHomEquivOver S K L psi) =
       homEquivSlice S K L hWO ((S.restriction W O hWO).map psi) :=
   have hchi : ((restrictionSelfIso S O le_rfl).app K).hom ≫ psi ≫
@@ -179,7 +179,7 @@ theorem restrictDerivedHom_selfHomEquivOver (S : LocallyGiven X) {O : Opens X.ca
       (S.restriction W O hWO).map psi :=
     restrictHomBelow_map S hWO (le_refl O) psi
   (congrArg
-      (RingedSite.restrictDerivedHom (ringedSite X.sheaf) hWO.hom
+      (AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) hWO.hom
         (globalObjOver O K) (globalObjOver O L)) e1).trans
     (hd.symm.trans (congrArg (homEquivSlice S K L hWO) h2))
 
@@ -245,7 +245,7 @@ private theorem exists_unique_map_of_exists_unique_restrictDerivedHom (S : Local
       (S.restriction W O hWO).obj K ⟶ (S.restriction W O hWO).obj L)
     (h : ∃! Psi : siteRestrictOver O O K ⟶ siteRestrictOver O O L,
       ∀ (U : Opens X.carrier) (hU : U ∈ ℬ) (hUO : U ≤ O),
-        RingedSite.restrictDerivedHom (ringedSite X.sheaf) hUO.hom
+        AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) hUO.hom
           (globalObjOver O K) (globalObjOver O L) Psi =
           homEquivSlice S K L hUO (phi U (hmem U hU hUO) hUO)) :
     ∃! ψ : K ⟶ L, ∀ (W : Opens X.carrier) (hW : W ∈ S.opens) (hWO : W ≤ O),
@@ -256,7 +256,7 @@ private theorem exists_unique_map_of_exists_unique_restrictDerivedHom (S : Local
     exact ((restrictDerivedHom_selfHomEquivOver S K L W hWO
       ((selfHomEquivOver S K L).symm Psi)).symm.trans
         (congrArg
-          (RingedSite.restrictDerivedHom (ringedSite X.sheaf) hWO.hom
+          (AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) hWO.hom
             (globalObjOver O K) (globalObjOver O L))
           ((selfHomEquivOver S K L).apply_symm_apply Psi))).trans
       (hPsi W (hℬ W hW hWO) hWO)

@@ -106,14 +106,14 @@ theorem preservesFiniteColimits_restrictScalars' {O₁ O₂ : Sheaf J RingCat.{u
 
 end RestrictScalarsOver
 
-variable (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+variable (X : AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- A ringed site with the structure sheaf replaced by another sheaf of rings on the same site. -/
-abbrev withStructureSheaf (O' : Sheaf X.J CommRingCat.{u}) : RingedSite.{c, u, u} :=
+abbrev withStructureSheaf (O' : Sheaf X.J CommRingCat.{u}) : AlgebraicGeometry.RingedSite.{c, u, u} :=
   ⟨X.C, X.J, O'⟩
 
 variable (O' : Sheaf X.J CommRingCat.{u})
@@ -135,19 +135,19 @@ local instance preservesFiniteColimits_restrictionB (U : X.C) :
 variable
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O) (ComplexShape.up ℤ)]
   [∀ U : X.C,
     (Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u} (X.over U).O).Additive]
   [∀ (U : X.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u} (X.over U).O).obj M).Additive]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over U).O) (ComplexShape.up ℤ)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} O').Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} O').obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{c, u, u} (withStructureSheaf X O')) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} (withStructureSheaf X O')) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} O') (ComplexShape.up ℤ)]
   [∀ U : X.C, (Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u}
@@ -156,19 +156,19 @@ variable
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u}
       ((withStructureSheaf X O').over U).O).obj M).Additive]
   [∀ (U : X.C) (K L : CochainComplex
-      (RingedSite.Modules.{max c u, u, u} ((withStructureSheaf X O').over U)) ℤ),
+      (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} ((withStructureSheaf X O').over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor ((withStructureSheaf X O').over U).O)
       (ComplexShape.up ℤ)]
 
 attribute [local instance] sliceTensorAdditive sliceTensorObjAdditive sliceHasMapBifunctor
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{c, u, u} X)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X)]
   [hSliceDerived : ∀ U : X.C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{max c u, u, u} (X.over U))]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{c, u, u} (withStructureSheaf X O'))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U))]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{c, u, u} (withStructureSheaf X O'))]
   [hSliceDerivedB : ∀ U : X.C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{max c u, u, u} ((withStructureSheaf X O').over U))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} ((withStructureSheaf X O').over U))]
 
 attribute [local instance] sliceHasDerivedCategory sliceHasDerivedCategory''
 
@@ -179,11 +179,11 @@ local instance sliceHasDerivedCategoryC (U : X.C) :
   hSliceDerivedB U
 
 /-- **Restriction of scalars commutes with derived restriction to a slice.** -/
-def derivedRestrictionRestrictScalarsIso (W : X.C) (K : RingedSite.DerivedModules.{c, u, u, d} X) :
-    (RingedSite.derivedRestriction.{c, u, u, d} (withStructureSheaf X O') W).obj
+def derivedRestrictionRestrictScalarsIso (W : X.C) (K : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X) :
+    (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} (withStructureSheaf X O') W).obj
         ((_root_.SheafOfModules.restrictScalars φ).mapDerivedCategory.obj K) ≅
       (sliceRestrictScalars φ W).mapDerivedCategory.obj
-        ((RingedSite.derivedRestriction.{c, u, u, d} X W).obj K) := by
+        ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X W).obj K) := by
   let F₁ := _root_.SheafOfModules.restrictScalars.{u} φ
   let F₂ := _root_.SheafOfModules.overFunctor.{u} (ringSheaf O') W
   let G₁ := _root_.SheafOfModules.overFunctor.{u} (ringSheaf X.O) W
@@ -231,9 +231,9 @@ theorem preservesColimitsOfShape_discrete_restrictScalars' {O₁ O₂ : Sheaf J 
   have : HasCoproducts.{u} (PresheafOfModules.{u} O₂.obj) :=
     ⟨fun _ => PresheafOfModules.hasColimitsOfShape _ _⟩
   have h₁ : PreservesColimitsOfShape (Discrete I) (_root_.SheafOfModules.toSheaf.{u} O₂) :=
-    _root_.SheafOfModules.preservesColimitsOfShape_toSheaf O₂
+    preservesColimitsOfShape_toSheaf O₂
   have h₂ : PreservesColimitsOfShape (Discrete I) (_root_.SheafOfModules.toSheaf.{u} O₁) :=
-    _root_.SheafOfModules.preservesColimitsOfShape_toSheaf O₁
+    preservesColimitsOfShape_toSheaf O₁
   have : PreservesColimitsOfShape (Discrete I)
       (_root_.SheafOfModules.restrictScalars.{u} ψ ⋙ _root_.SheafOfModules.toSheaf.{u} O₁) :=
     preservesColimitsOfShape_of_natIso (restrictScalarsCompToSheafIso' ψ).symm
@@ -278,14 +278,14 @@ abbrev sliceRestrictScalarsOver (W : X.C) :
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O) (ComplexShape.up ℤ)]
   [∀ U : X.C,
     (Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u} (X.over U).O).Additive]
   [∀ (U : X.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u} (X.over U).O).obj M).Additive]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over U).O) (ComplexShape.up ℤ)] in
 /-- **Tor amplitude over a subring from local flat models.**  If on the members `W` of a family
@@ -294,15 +294,15 @@ terms are flat over `O'|_W`, or `K|_W = 0`, then `K`, read in `D(O')`, has Tor a
 `[a, b]`. -/
 theorem hasTorAmplitude_restrictScalars_of_flatModels
     (T' : DerivedTensorProduct.{c, u, u, d} (withStructureSheaf X O'))
-    (K : RingedSite.DerivedModules.{c, u, u, d} X) (a b : ℤ)
+    (K : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X) (a b : ℤ)
     {I : Type*} (W : I → X.C) (hW : X.J.CoversTop W)
     (hmod : ∀ i, (∃ L : CochainComplex (SliceModules X (W i)) ℤ,
         (∀ n : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat (O := O'.over (W i))
           ((sliceRestrictScalarsOver X O' φ (W i)).obj (L.X n))) ∧
         (∀ n : ℤ, n < a ∨ b < n → IsZero (L.X n)) ∧
-        Nonempty ((RingedSite.derivedRestriction.{c, u, u, d} X (W i)).obj K ≅
+        Nonempty ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X (W i)).obj K ≅
           DerivedCategory.Q.obj L)) ∨
-      IsZero ((RingedSite.derivedRestriction.{c, u, u, d} X (W i)).obj K)) :
+      IsZero ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X (W i)).obj K)) :
     HasTorAmplitude T' ((_root_.SheafOfModules.restrictScalars φ).mapDerivedCategory.obj K)
       a b := by
   refine hasTorAmplitude_of_coversTop (withStructureSheaf X O') T'
@@ -321,7 +321,7 @@ theorem hasTorAmplitude_restrictScalars_of_flatModels
       ((G₂'.mapHomologicalComplex (ComplexShape.up ℤ)).obj L) hflat (fun n hn => ?_)
       ((G₂.mapDerivedCategoryFactors.app L).symm ≪≫ G₂.mapDerivedCategory.mapIso e.symm)
     exact G₂'.map_isZero (hLz n (by simp only [Set.mem_Icc, not_and_or, not_le] at hn; omega))
-  · let Z : CochainComplex (RingedSite.Modules.{max c u, u, u}
+  · let Z : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u}
         ((withStructureSheaf X O').over (W i))) ℤ := HomologicalComplex.zero
     have hZ : IsZero Z := HomologicalComplex.isZero_zero
     refine hasTorAmplitude_of_flatRepresentative _ _ _ _ Z
@@ -332,7 +332,7 @@ theorem hasTorAmplitude_restrictScalars_of_flatModels
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O) (ComplexShape.up ℤ)] in
 /-- **Tor amplitude over a subring from local tensor models.**  If on the members `W` of a family
@@ -341,8 +341,8 @@ concentrated in `[-N, N]`, or `K|_W = 0`, and if `G` is concentrated in `[g₀, 
 over `O'`, then `K`, read in `D(O')`, has Tor amplitude in `[g₀ - N, g₁ + N]`. -/
 theorem hasTorAmplitude_restrictScalars_of_models
     (T' : DerivedTensorProduct.{c, u, u, d} (withStructureSheaf X O'))
-    (K : RingedSite.DerivedModules.{c, u, u, d} X)
-    (G : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ) (N : ℕ) (g₀ g₁ : ℤ)
+    (K : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X)
+    (G : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ) (N : ℕ) (g₀ g₁ : ℤ)
     (hGb : ∀ q : ℤ, q < g₀ ∨ g₁ < q → IsZero (G.X q))
     (hGflat : ∀ q : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat (O := O')
       ((_root_.SheafOfModules.restrictScalars φ).obj (G.X q)))
@@ -351,9 +351,9 @@ theorem hasTorAmplitude_restrictScalars_of_models
           ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over (W i))) ℤ,
         IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over (W i)) P ∧
         (∀ n : ℤ, n < -N ∨ (N : ℤ) < n → IsZero (P.X n)) ∧
-        Nonempty ((RingedSite.derivedRestriction.{c, u, u, d} X (W i)).obj K ≅
+        Nonempty ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X (W i)).obj K ≅
           DerivedCategory.Q.obj (restrictTensorComplex X (W i) P G))) ∨
-      IsZero ((RingedSite.derivedRestriction.{c, u, u, d} X (W i)).obj K)) :
+      IsZero ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X (W i)).obj K)) :
     HasTorAmplitude T' ((_root_.SheafOfModules.restrictScalars φ).mapDerivedCategory.obj K)
       (-N + g₀) (N + g₁) := by
   refine hasTorAmplitude_restrictScalars_of_flatModels X O' φ T' K _ _ W hW fun i => ?_

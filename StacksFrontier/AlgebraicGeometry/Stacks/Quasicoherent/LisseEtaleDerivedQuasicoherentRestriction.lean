@@ -34,7 +34,8 @@ change property of **Stacks 0762** read with the pullback of sheaves.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite WeakSerre
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite WeakSerre
 open Stacks.Cohomology.DerivedLowerShriek
 
 universe u w t t'
@@ -151,7 +152,7 @@ abbrev lisseModules :=
 /-- The quasi-coherent modules on the lisse-étale site, `QCoh(𝒪_{𝒳_{lisse,étale}})`: the
 modules which are quasi-coherent on that ringed site in the sense of Stacks 03DL. -/
 abbrev lisseQuasicoherentModules : ObjectProperty (lisseModules B S hS 𝒳) :=
-  fun M => M.IsQuasicoherentOnSite
+  fun M => (SheafOfModules.IsQuasicoherentOnSite M)
 
 /-- Quasi-coherence on the lisse-étale site is invariant under isomorphism. -/
 instance isClosedUnderIsomorphisms_lisseQuasicoherentModules :
@@ -182,7 +183,7 @@ private theorem isZero_homology_derivedModuleRestriction_iff
       (locallyQuasicoherentSheafFlatBaseChangeEtaleModules B E h S hS 𝒳) K) (n : ℤ) :
     IsZero ((DerivedCategory.homologyFunctor _ n).obj ((derivedModuleRestriction B S hS 𝒳).obj K)) ↔
       IsParasitic.{u, w, u} B S hS 𝒳 .etale ((DerivedCategory.homologyFunctor _ n).obj K).val :=
-  (((lisseRestriction B S hS 𝒳).mapDerivedCategoryHomologyIso n).app K).isZero_iff.trans
+  (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (lisseRestriction B S hS 𝒳) n)).app K).isZero_iff.trans
     (isParasitic_iff_isZero_lisseRestriction _ (hK n)).symm
 
 /-- **Stacks 07B9** (1)(a).  For `K` in `D_{LQCoh^fbc}(𝒳_étale, 𝒪_𝒳)` (with the flat base change
@@ -199,7 +200,7 @@ theorem derivedCategoryB_derivedModuleRestriction
     DerivedCategoryB.derivedCategoryB (lisseQuasicoherentModules B S hS 𝒳)
       ((derivedModuleRestriction B S hS 𝒳).obj K) := fun n =>
   SheafOfModules.IsQuasicoherentOnSite.of_iso
-    (((lisseRestriction B S hS 𝒳).mapDerivedCategoryHomologyIso n).app K).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (lisseRestriction B S hS 𝒳) n)).app K).symm
     (isQuasicoherentOnSite_moduleRestriction _ (hK n))
 
 /-- **Stacks 07B9** (1)(b).  For `K` in `D_{LQCoh^fbc}(𝒳_étale, 𝒪_𝒳)`, `g^*K = 0` exactly when
@@ -310,3 +311,4 @@ end LowerShriek
 
 end AlgebraicGeometry.Stack.LisseEtale
 
+end Stacks

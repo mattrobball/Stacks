@@ -75,11 +75,13 @@ rather than redeclared here.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An isomorphism of sheaves of rings on a topological space is an isomorphism on the sections
 over every open set. -/
@@ -95,7 +97,7 @@ theorem isIso_hom_app_of_isIso_sheafHom {Z : TopCat.{u}} {F G : TopCat.Sheaf Rin
 sections over every open set, then the canonical map of sheaves of modules from the structure
 sheaf of the target to the direct image of the structure sheaf of the source is an
 isomorphism. -/
-theorem isIso_unitToPushforwardObjUnit_of_forall_isIso_app {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem isIso_unitToPushforwardObjUnit_of_forall_isIso_app {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : ∀ U, IsIso (f.toRingCatSheafHom.hom.app U)) :
     IsIso (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom) := by
   rw [← isIso_iff_of_reflects_iso _ (SheafOfModules.toSheaf _),
@@ -108,66 +110,66 @@ theorem isIso_unitToPushforwardObjUnit_of_forall_isIso_app {X Y : Scheme.{u}} (f
 /-- Invertibility of the canonical map of sheaves of modules attached to a morphism of schemes
 follows from invertibility of its map of sheaves of rings. -/
 theorem isIso_unitToPushforwardObjUnit_of_isIso_ringCatSheafHom
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : IsIso f.toRingCatSheafHom) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hf : IsIso f.toRingCatSheafHom) :
     IsIso (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom) :=
   isIso_unitToPushforwardObjUnit_of_forall_isIso_app f
     (isIso_hom_app_of_isIso_sheafHom hf)
 
 /-- For a quasi-compact quasi-separated scheme the canonical map of sheaves of rings to the
 direct image along `AlgebraicGeometry.Scheme.toSpecΓ` is an isomorphism. -/
-theorem isIso_toRingCatSheafHom_toSpecΓ {Z : Scheme.{u}}
+theorem isIso_toRingCatSheafHom_toSpecΓ {Z : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace Z] [QuasiSeparatedSpace Z] :
     IsIso Z.toSpecΓ.toRingCatSheafHom := by
-  let φ : (Spec Γ(Z, ⊤)).ringCatSheaf ⟶
+  let φ : (AlgebraicGeometry.Spec Γ(Z, ⊤)).ringCatSheaf ⟶
       (TopCat.Sheaf.pushforward RingCat Z.toSpecΓ.base).obj Z.ringCatSheaf :=
     Z.toSpecΓ.toRingCatSheafHom
   refine TopCat.Sheaf.isIso_iff_isIso_basis (φ := φ) PrimeSpectrum.isBasis_basic_opens
     fun a => ?_
   have : IsIso (Z.toSpecΓ.app (PrimeSpectrum.basicOpen a)) :=
-    isIso_ΓSpec_adjunction_unit_app_basicOpen a
+    AlgebraicGeometry.isIso_ΓSpec_adjunction_unit_app_basicOpen a
   change IsIso ((forget₂ CommRingCat RingCat).map
     (Z.toSpecΓ.c.app (op (PrimeSpectrum.basicOpen a))))
   infer_instance
 
 /-- For a quasi-compact quasi-separated scheme the canonical map of sheaves of modules to the
 direct image along `AlgebraicGeometry.Scheme.toSpecΓ` is an isomorphism. -/
-theorem isIso_unitToPushforwardObjUnit_toSpecΓ {Z : Scheme.{u}}
+theorem isIso_unitToPushforwardObjUnit_toSpecΓ {Z : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace Z] [QuasiSeparatedSpace Z] :
     IsIso (SheafOfModules.unitToPushforwardObjUnit Z.toSpecΓ.toRingCatSheafHom) :=
   isIso_unitToPushforwardObjUnit_of_isIso_ringCatSheafHom Z.toSpecΓ
     isIso_toRingCatSheafHom_toSpecΓ
 
 /-- The direct image of the structure sheaf of the source along a morphism of schemes. -/
-abbrev pushedForwardStructureSheaf {X P : Scheme.{u}} (f : X ⟶ P) : P.Modules :=
-  (Scheme.Modules.pushforward f).obj (structureSheafModule X)
+abbrev pushedForwardStructureSheaf {X P : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ P) : P.Modules :=
+  (AlgebraicGeometry.Scheme.Modules.pushforward f).obj (structureSheafModule X)
 
 /-- The canonical map from the structure sheaf of the target of a morphism of schemes to the
 direct image of the structure sheaf of its source. -/
-def structureSheafToPushforward {X P : Scheme.{u}} (f : X ⟶ P) :
+def structureSheafToPushforward {X P : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ P) :
     structureSheafModule P ⟶ pushedForwardStructureSheaf f :=
   SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom
 
 /-- On sections the canonical comparison map is the map on sections of the morphism of schemes,
 pushed along the forgetful functor to abelian groups. -/
-theorem structureSheafToPushforward_app {X P : Scheme.{u}} (f : X ⟶ P) (U : P.Opens) :
+theorem structureSheafToPushforward_app {X P : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ P) (U : P.Opens) :
     (structureSheafToPushforward f).app U =
       (forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddCommGrpCat).map (f.app U) := by
   ext x
   rfl
 
 /-- The canonical comparison map of a composite is the composite of the comparison maps. -/
-theorem structureSheafToPushforward_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
+theorem structureSheafToPushforward_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
     structureSheafToPushforward (f ≫ g) =
       structureSheafToPushforward g ≫
-        (Scheme.Modules.pushforward g).map (structureSheafToPushforward f) ≫
-        (Scheme.Modules.pushforwardComp f g).hom.app (structureSheafModule X) := by
+        (AlgebraicGeometry.Scheme.Modules.pushforward g).map (structureSheafToPushforward f) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforwardComp f g).hom.app (structureSheafModule X) := by
   ext U x
   rfl
 
 /-- The canonical comparison map of an isomorphism of schemes is an isomorphism. -/
-theorem isIso_structureSheafToPushforward_of_isIso {Z X : Scheme.{u}} (e : Z ⟶ X) [IsIso e] :
+theorem isIso_structureSheafToPushforward_of_isIso {Z X : AlgebraicGeometry.Scheme.{u}} (e : Z ⟶ X) [IsIso e] :
     IsIso (structureSheafToPushforward e) := by
-  refine Scheme.Modules.Hom.isIso_iff_isIso_app.mpr fun U => ?_
+  refine AlgebraicGeometry.Scheme.Modules.Hom.isIso_iff_isIso_app.mpr fun U => ?_
   change IsIso ((forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddCommGrpCat).map (e.app U))
   infer_instance
 
@@ -192,29 +194,29 @@ theorem isIso_of_isPullback_comparison {C : Type*} [Category C]
 
 /-- The direct-image functor on sheaves of modules preserves pullback squares, being a right
 adjoint. -/
-theorem pushforward_map_isPullback {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem pushforward_map_isPullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {P A B D : X.Modules} {pA : P ⟶ A} {pB : P ⟶ B} {qA : A ⟶ D} {qB : B ⟶ D}
     (hp : IsPullback pA pB qA qB) :
-    IsPullback ((Scheme.Modules.pushforward f).map pA)
-      ((Scheme.Modules.pushforward f).map pB)
-      ((Scheme.Modules.pushforward f).map qA)
-      ((Scheme.Modules.pushforward f).map qB) := by
+    IsPullback ((AlgebraicGeometry.Scheme.Modules.pushforward f).map pA)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).map pB)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).map qA)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).map qB) := by
   have : Limits.PreservesLimit (Limits.cospan qA qB)
-      (Scheme.Modules.pushforward f) :=
+      (AlgebraicGeometry.Scheme.Modules.pushforward f) :=
     (Adjunction.rightAdjoint_preservesLimits
-      (Scheme.Modules.pullbackPushforwardAdjunction f)).preservesLimitsOfShape.preservesLimit
-  exact Functor.map_isPullback (Scheme.Modules.pushforward f) hp
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f)).preservesLimitsOfShape.preservesLimit
+  exact Functor.map_isPullback (AlgebraicGeometry.Scheme.Modules.pushforward f) hp
 
 /-- The comparison map from the direct image along a morphism to the direct image along its
 precomposition with a further morphism. -/
-def pushedForwardStructureSheafToComposite {Z X P : Scheme.{u}} (i : Z ⟶ X) (a : X ⟶ P) :
+def pushedForwardStructureSheafToComposite {Z X P : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (a : X ⟶ P) :
     pushedForwardStructureSheaf a ⟶ pushedForwardStructureSheaf (i ≫ a) :=
-  (Scheme.Modules.pushforward a).map (structureSheafToPushforward i) ≫
-    (Scheme.Modules.pushforwardComp i a).hom.app _
+  (AlgebraicGeometry.Scheme.Modules.pushforward a).map (structureSheafToPushforward i) ≫
+    (AlgebraicGeometry.Scheme.Modules.pushforwardComp i a).hom.app _
 
 /-- On sections the comparison map to the direct image along a composite is the map on sections
 of the first morphism, pushed along the forgetful functor to abelian groups. -/
-theorem pushedForwardStructureSheafToComposite_app {Z X P : Scheme.{u}} (i : Z ⟶ X)
+theorem pushedForwardStructureSheafToComposite_app {Z X P : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
     (a : X ⟶ P) (U : P.Opens) :
     (pushedForwardStructureSheafToComposite i a).app U =
       (forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddCommGrpCat).map (i.app (a ⁻¹ᵁ U)) := by
@@ -224,15 +226,15 @@ theorem pushedForwardStructureSheafToComposite_app {Z X P : Scheme.{u}} (i : Z �
 /-- On sections the comparison map to the direct image along a composite, followed by the
 identification of the direct images along equal morphisms, is the map on sections of the first
 morphism followed by the transport along the equality of opens. -/
-theorem pushedForwardStructureSheafToComposite_comp_pushforwardCongr_app {Z Y P : Scheme.{u}}
+theorem pushedForwardStructureSheafToComposite_comp_pushforwardCongr_app {Z Y P : AlgebraicGeometry.Scheme.{u}}
     (j : Z ⟶ Y) (b : Y ⟶ P) {g : Z ⟶ P} (hg : g = j ≫ b) (U : P.Opens) :
     (pushedForwardStructureSheafToComposite j b ≫
-        (Scheme.Modules.pushforwardCongr hg.symm).hom.app (structureSheafModule Z)).app U =
+        (AlgebraicGeometry.Scheme.Modules.pushforwardCongr hg.symm).hom.app (structureSheafModule Z)).app U =
       (forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddCommGrpCat).map (j.app (b ⁻¹ᵁ U)) ≫
         eqToHom (by subst hg; rfl) := by
   subst hg
-  rw [Scheme.Modules.Hom.comp_app, pushedForwardStructureSheafToComposite_app,
-    Scheme.Modules.pushforwardCongr_hom_app_app]
+  rw [AlgebraicGeometry.Scheme.Modules.Hom.comp_app, pushedForwardStructureSheafToComposite_app,
+    AlgebraicGeometry.Scheme.Modules.pushforwardCongr_hom_app_app]
   congr 1
   change (forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddCommGrpCat).map
     (Z.presheaf.map (eqToHom _).op) = _
@@ -248,7 +250,7 @@ pushout of a closed immersion along an integral morphism whose map out of `X` is
 ring of sections over an open of the pushout is the fibre product of the rings of sections on
 the two sides over the ring of sections on the intersection. -/
 theorem pushoutModuleSquare_isPullback
-    {Z X Y P : Scheme.{u}} (i : Z ⟶ X) (j : Z ⟶ Y) (a : X ⟶ P) (b : Y ⟶ P)
+    {Z X Y P : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (j : Z ⟶ Y) (a : X ⟶ P) (b : Y ⟶ P)
     (h : IsPushout i j a b)
     (hsec : ∀ U : P.Opens,
       letI e : i ⁻¹ᵁ (a ⁻¹ᵁ U) = j ⁻¹ᵁ (b ⁻¹ᵁ U) :=
@@ -260,19 +262,19 @@ theorem pushoutModuleSquare_isPullback
       (structureSheafToPushforward b)
       (pushedForwardStructureSheafToComposite i a)
       (pushedForwardStructureSheafToComposite j b ≫
-        (Scheme.Modules.pushforwardCongr h.w.symm).hom.app _) := by
-  let F := Scheme.Modules.toPresheaf P
+        (AlgebraicGeometry.Scheme.Modules.pushforwardCongr h.w.symm).hom.app _) := by
+  let F := AlgebraicGeometry.Scheme.Modules.toPresheaf P
   have hF : IsPullback
       (F.map (structureSheafToPushforward a))
       (F.map (structureSheafToPushforward b))
       (F.map (pushedForwardStructureSheafToComposite i a))
       (F.map (pushedForwardStructureSheafToComposite j b ≫
-        (Scheme.Modules.pushforwardCongr h.w.symm).hom.app _)) := by
+        (AlgebraicGeometry.Scheme.Modules.pushforwardCongr h.w.symm).hom.app _)) := by
     refine IsPullback.of_forall_isPullback_app fun U => ?_
     let G := forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddCommGrpCat
     have hU' := ((hsec U.unop).map G).flip
     let e : i ⁻¹ᵁ (a ⁻¹ᵁ U.unop) = j ⁻¹ᵁ (b ⁻¹ᵁ U.unop) := by
-      simpa only [Scheme.Hom.comp_preimage] using
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_preimage] using
         congrArg (fun f : Z ⟶ P ↦ f ⁻¹ᵁ U.unop) h.w
     let eR := congrArg (fun V : Z.Opens ↦ Γ(Z, V)) e.symm
     let eΓ := congrArg G.obj eR
@@ -284,7 +286,7 @@ theorem pushoutModuleSquare_isPullback
       ((F.map (structureSheafToPushforward b)).app (op U.unop))
       ((F.map (pushedForwardStructureSheafToComposite i a)).app (op U.unop))
       ((F.map (pushedForwardStructureSheafToComposite j b ≫
-        (Scheme.Modules.pushforwardCongr h.w.symm).hom.app _)).app (op U.unop))
+        (AlgebraicGeometry.Scheme.Modules.pushforwardCongr h.w.symm).hom.app _)).app (op U.unop))
     have h₁ : ((F.map (structureSheafToPushforward a)).app (op U.unop)) =
         G.map (a.app U.unop) := rfl
     have h₂ : ((F.map (structureSheafToPushforward b)).app (op U.unop)) =
@@ -293,7 +295,7 @@ theorem pushoutModuleSquare_isPullback
         (op U.unop)) = G.map (i.app (a ⁻¹ᵁ U.unop)) :=
       pushedForwardStructureSheafToComposite_app i a U.unop
     have h₄ : ((F.map (pushedForwardStructureSheafToComposite j b ≫
-        (Scheme.Modules.pushforwardCongr h.w.symm).hom.app _)).app (op U.unop)) =
+        (AlgebraicGeometry.Scheme.Modules.pushforwardCongr h.w.symm).hom.app _)).app (op U.unop)) =
         G.map (j.app (b ⁻¹ᵁ U.unop)) ≫ eqToHom eΓ :=
       pushedForwardStructureSheafToComposite_comp_pushforwardCongr_app j b h.w U.unop
     have hU'' : IsPullback (G.map (a.app U.unop)) (G.map (b.app U.unop))
@@ -311,26 +313,26 @@ theorem pushoutModuleSquare_isPullback
 
 /-- Equal morphisms of schemes have comparison maps differing by the canonical identification
 of their direct-image functors. -/
-theorem structureSheafToPushforward_congr {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g) :
+theorem structureSheafToPushforward_congr {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y} (h : f = g) :
     structureSheafToPushforward g = structureSheafToPushforward f ≫
-      (Scheme.Modules.pushforwardCongr h).hom.app (structureSheafModule X) := by
+      (AlgebraicGeometry.Scheme.Modules.pushforwardCongr h).hom.app (structureSheafModule X) := by
   cases h
-  refine Scheme.Modules.hom_ext _ _ fun U => ?_
-  have hid : ∀ h' : f = f, ((Scheme.Modules.pushforwardCongr h').hom.app
+  refine AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun U => ?_
+  have hid : ∀ h' : f = f, ((AlgebraicGeometry.Scheme.Modules.pushforwardCongr h').hom.app
       (structureSheafModule X)).app U = 𝟙 Γ(pushedForwardStructureSheaf f, U) :=
     fun _ => by simp
-  rw [Scheme.Modules.Hom.comp_app, hid, Category.comp_id]
+  rw [AlgebraicGeometry.Scheme.Modules.Hom.comp_app, hid, Category.comp_id]
 
 /-- Restriction maps of a sheaf of modules along two inclusions of the same pair of opens
 agree, there being only one such inclusion. -/
-theorem modulePresheaf_map_eq_of_subsingleton {P : Scheme.{u}} {M : P.Modules}
+theorem modulePresheaf_map_eq_of_subsingleton {P : AlgebraicGeometry.Scheme.{u}} {M : P.Modules}
     {U V : P.Opens} (f g : U ⟶ V) : M.presheaf.map f.op = M.presheaf.map g.op := by
   congr 1
   exact Subsingleton.elim _ _
 
 /-- In the situation of a contraction, the two routes around the composite square from the
 intersection to the target agree. -/
-theorem pushout_composite_morphism_eq {Z X W C T Y : Scheme.{u}}
+theorem pushout_composite_morphism_eq {Z X W C T Y : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (j : Z ⟶ C) (a₀ : X ⟶ W) (b₀ : C ⟶ W)
     (c' : W ⟶ Y) (t : C ⟶ T) (b : T ⟶ Y) (a : X ⟶ Y)
     (hpush : IsPushout i j a₀ b₀) (hp : IsPushout i (j ≫ t) a b)
@@ -349,22 +351,22 @@ section NonVacuity
 jointly satisfiable at a square that is not the identity square. For an arbitrary morphism of
 schemes `f : X ⟶ Y`, the square with legs `𝟙 X` and `f` into `Y` is a pushout, and the
 structure-sheaf hypothesis holds on it because both of its ring squares have an identity leg. -/
-theorem pushoutModuleSquare_isPullback_nonvacuous {X Y : Scheme.{u}} (f : X ⟶ Y) :
+theorem pushoutModuleSquare_isPullback_nonvacuous {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     IsPullback (structureSheafToPushforward f) (structureSheafToPushforward (𝟙 Y))
       (pushedForwardStructureSheafToComposite (𝟙 X) f)
       (pushedForwardStructureSheafToComposite f (𝟙 Y) ≫
-        (Scheme.Modules.pushforwardCongr
+        (AlgebraicGeometry.Scheme.Modules.pushforwardCongr
           (IsPushout.of_id_fst (f := f)).w.symm).hom.app _) := by
   refine pushoutModuleSquare_isPullback (𝟙 X) f f (𝟙 Y) IsPushout.of_id_fst ?_
   intro U
-  simp only [Scheme.Hom.id_app]
+  simp only [AlgebraicGeometry.Scheme.Hom.id_app]
   exact IsPullback.of_id_fst
 
 /-- Non-vacuity of `AlgebraicGeometry.isIso_unitToPushforwardObjUnit_toSpecΓ`: its two instance
 hypotheses resolve at a concrete scheme, so the statement has an inhabited instance. -/
 theorem isIso_unitToPushforwardObjUnit_toSpecΓ_nonvacuous :
     IsIso (SheafOfModules.unitToPushforwardObjUnit
-      (Spec (CommRingCat.of ℤ)).toSpecΓ.toRingCatSheafHom) :=
+      (AlgebraicGeometry.Spec (CommRingCat.of ℤ)).toSpecΓ.toRingCatSheafHom) :=
   isIso_unitToPushforwardObjUnit_toSpecΓ
 
 /-- Non-vacuity of `AlgebraicGeometry.isIso_of_isPullback_comparison`: its nine hypotheses are
@@ -378,3 +380,4 @@ theorem isIso_of_isPullback_comparison_nonvacuous {C : Type*} [Category C] {A B 
 end NonVacuity
 
 end AlgebraicGeometry
+end Stacks

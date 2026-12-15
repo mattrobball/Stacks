@@ -101,8 +101,8 @@ a `def` is a wall for instance search and the `CommShift` and `IsTriangulated` i
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -290,16 +290,16 @@ theorem isLE_constantDerivedTensor
     (K L : DerivedCategory (Sheaf J (ModuleCat.{u} Λ))) (a b : ℤ) [K.IsLE a] [L.IsLE b] :
     (((constantDerivedTensor J Λ).obj K).obj L).IsLE (a + b) := by
   have hK : ((derivedToModuleSheaf J Λ).obj K).IsLE a :=
-    (constantModuleEquivalence J Λ).functor.isLE_mapDerivedCategory K a
+    (CategoryTheory.Functor.isLE_mapDerivedCategory (constantModuleEquivalence J Λ).functor K a)
   have hL : ((derivedToModuleSheaf J Λ).obj L).IsLE b :=
-    (constantModuleEquivalence J Λ).functor.isLE_mapDerivedCategory L b
+    (CategoryTheory.Functor.isLE_mapDerivedCategory (constantModuleEquivalence J Λ).functor L b)
   have hT : (((constantRingedSiteDerivedTensor J Λ).obj ((derivedToModuleSheaf J Λ).obj K)).obj
       ((derivedToModuleSheaf J Λ).obj L)).IsLE (a + b) :=
     Stacks.DerivedTensor.RingedSite.isLE_derivedTensorProductFunctor
       (constantStructureRingSheaf J Λ) _ _ a b
-  exact (constantModuleEquivalence J Λ).inverse.isLE_mapDerivedCategory
+  exact (CategoryTheory.Functor.isLE_mapDerivedCategory (constantModuleEquivalence J Λ).inverse
     (((constantRingedSiteDerivedTensor J Λ).obj ((derivedToModuleSheaf J Λ).obj K)).obj
-      ((derivedToModuleSheaf J Λ).obj L)) (a + b)
+      ((derivedToModuleSheaf J Λ).obj L)) (a + b))
 
 end Stacks.ConstantSheaf
 

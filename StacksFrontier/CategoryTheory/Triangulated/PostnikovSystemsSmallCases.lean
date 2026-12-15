@@ -40,13 +40,15 @@ placed in the third position violates this.
 * [Stacks project, Tag 0D81](https://stacks.math.columbia.edu/tag/0D81)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated
+open _root_.CategoryTheory Limits Pretriangulated
 
 universe v u
 
 namespace CategoryTheory.Triangulated
+open scoped _root_.CategoryTheory.Triangulated
 
 variable {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
@@ -356,3 +358,4 @@ theorem postnikovSystem_small_cases :
 end CategoryTheory.Triangulated
 
 end
+end Stacks

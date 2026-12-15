@@ -29,13 +29,15 @@ layers of a lifting problem are filled separately.
 * [Stacks Project, Tag 08Q9](https://stacks.math.columbia.edu/tag/08Q9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### Morphisms of towers out of a presented tower -/
 
@@ -509,7 +511,7 @@ theorem exists_homotopyEquivalences_towerMor
     (W : polynomialTowerSite A B C) :
     ∃ f : (towerCosimplicialObject ε eqv hP).op ⋙ yoneda.obj W ⟶
         (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1},
-      SimplicialObject.homotopyEquivalences (Type u) f := by
+      CategoryTheory.SimplicialObject.homotopyEquivalences (Type u) f := by
   let pt : (towerCosimplicialObject ε eqv hP).op ⋙ yoneda.obj W ⟶
       (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1} :=
     { app := fun _ => ↾fun _ => PUnit.unit
@@ -528,3 +530,4 @@ end PointCriterion
 end CommAlgCat
 
 end
+end Stacks

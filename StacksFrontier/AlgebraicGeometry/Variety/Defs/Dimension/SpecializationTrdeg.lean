@@ -36,27 +36,29 @@ Mathlib's `Specializes`.
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
-open CommRingCat TopologicalSpace
+open CommRingCat _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On a scheme locally of finite type over a field, residue-field transcendence degree strictly
 decreases along a nontrivial specialization. -/
 @[stacks 0A21 "specialization_trdeg"]
 theorem trdeg_residueField_lt_of_specialization
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
     {x x' : X} (hxx' : x ⤳ x') (hne : x ≠ x') :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     letI : Algebra k (X.residueField x') :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x').hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x').hom.toAlgebra
     Algebra.trdeg k (X.residueField x') < Algebra.trdeg k (X.residueField x) := by
-  let I := Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))
   let Y := I.subscheme
   let y : Y := ⟨x, subset_closure (Set.mem_singleton x)⟩
   let y' : Y := ⟨x', specializes_iff_mem_closure.mp hxx'⟩
@@ -70,19 +72,19 @@ theorem trdeg_residueField_lt_of_specialization
     intro h
     apply hne
     simpa [iy, iy'] using congrArg i h
-  let g : Y ⟶ Spec (.of k) := i ≫ f
-  have : LocallyOfFiniteType g := locallyOfFiniteType_comp i f
+  let g : Y ⟶ AlgebraicGeometry.Spec (.of k) := i ≫ f
+  have : AlgebraicGeometry.LocallyOfFiniteType g := AlgebraicGeometry.locallyOfFiniteType_comp i f
   let : Algebra k (Y.residueField y) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation y).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation y).hom.toAlgebra
   let : Algebra k (Y.residueField y') :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation y').hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation y').hom.toAlgebra
   have htoENatY : Cardinal.toENat (Algebra.trdeg k (Y.residueField y)) < ⊤ :=
     Cardinal.toENat_lt_top.mpr (finTrdeg_iff_trdeg.mp (residueField_finTrdeg k g y))
   have htrdeg : ∀ (w : X) (z : Y), i z = w →
       letI : Algebra k (X.residueField w) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation w).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation w).hom.toAlgebra
       letI : Algebra k (Y.residueField z) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation z).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ Y.Γevaluation z).hom.toAlgebra
       Algebra.trdeg k (X.residueField w) = Algebra.trdeg k (Y.residueField z) := by
     rintro w z rfl
     exact trdeg_residueField_of_surjectiveOnStalks k f i z
@@ -134,3 +136,4 @@ theorem trdeg_residueField_lt_of_specialization
 end AlgebraicGeometry
 
 end
+end Stacks

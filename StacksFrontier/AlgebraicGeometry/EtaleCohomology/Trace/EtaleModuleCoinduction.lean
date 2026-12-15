@@ -54,8 +54,8 @@ variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
   [HasDerivedCategory C] [HasDerivedCategory D] [EnoughInjectives C]
 
 /-- **Right acyclicity passes to retracts**, for a left exact functor. -/
-theorem rightAcyclic_of_retract (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] {X Y : C}
-    (i : X ⟶ Y) (r : Y ⟶ X) (h : i ≫ r = 𝟙 X) (hY : F.rightAcyclic Y) : F.rightAcyclic X := by
+theorem _root_.Stacks.CategoryTheory.Functor.rightAcyclic_of_retract (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] {X Y : C}
+    (i : X ⟶ Y) (r : Y ⟶ X) (h : i ≫ r = 𝟙 X) (hY : (Stacks.CategoryTheory.Functor.rightAcyclic F Y)) : (Stacks.CategoryTheory.Functor.rightAcyclic F X) := by
   rw [Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat] at hY ⊢
   intro n hn
   have : Mono ((F.rightDerived n).map i) :=
@@ -150,17 +150,17 @@ omit [Fintype G] in
 /-- **Coinduced sheaves are acyclic for invariants.** -/
 theorem rightAcyclic_invariants_coinduction [Finite G] (X : Scheme.{u})
     (S : EtaleModules.{u, 0} Λ X) :
-    (etaleModuleInvariants Λ G X).rightAcyclic ((etaleModuleCoinduction Λ G X).obj S) := by
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G X) ((etaleModuleCoinduction Λ G X).obj S)) := by
   have := Fintype.ofFinite G
   have hFG : ∀ I : EtaleModules.{u, 0} Λ X, Injective I →
-      (etaleModuleInvariants Λ G X).rightAcyclic ((etaleModuleCoinduction Λ G X).obj I) :=
+      (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G X) ((etaleModuleCoinduction Λ G X).obj I)) :=
     fun I hI =>
       have := (etaleModuleCoinduction Λ G X).injective_obj_of_injective hI
-      Functor.rightAcyclic_of_injective _ _
-  have hS : (etaleModuleCoinduction Λ G X).rightAcyclic S :=
+      CategoryTheory.Functor.rightAcyclic_of_injective _ _
+  have hS : (CategoryTheory.Functor.rightAcyclic (etaleModuleCoinduction Λ G X) S) :=
     Stacks.Cohomology.ModuleComparison.rightAcyclic_of_exact _ S
-  have hcomp : (etaleModuleCoinduction Λ G X ⋙ etaleModuleInvariants Λ G X).rightAcyclic S :=
-    Functor.rightAcyclic_of_iso (etaleModuleCoinductionInvariantsIso Λ G X).symm S
+  have hcomp : (CategoryTheory.Functor.rightAcyclic (etaleModuleCoinduction Λ G X ⋙ etaleModuleInvariants Λ G X) S) :=
+    CategoryTheory.Functor.rightAcyclic_of_iso (etaleModuleCoinductionInvariantsIso Λ G X).symm S
       (Stacks.Cohomology.ModuleComparison.rightAcyclic_of_exact _ S)
   rw [Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat] at hcomp ⊢
   intro n hn
@@ -196,10 +196,10 @@ include eCo in
 invariants. -/
 theorem rightAcyclic_invariants_map_injective [Finite G]
     (I : EtaleModules.{u, 0} (MonoidAlgebra Λ G) Y) (hI : Injective I) :
-    (etaleModuleInvariants Λ G X).rightAcyclic (P'.obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G X) (P'.obj I)) := by
   obtain ⟨r, hr⟩ := exists_retract_coinduction Λ G I
   let η := (etaleModuleCoextendScalarsAdj (groupRingScalars Λ G) Y).unit.app I
-  refine Functor.rightAcyclic_of_retract _ (P'.map η) (P'.map r)
+  refine CategoryTheory.Functor.rightAcyclic_of_retract _ (P'.map η) (P'.map r)
     (by rw [← Functor.map_comp, hr, CategoryTheory.Functor.map_id]) ?_
   exact ObjectProperty.prop_of_iso _ (eCo.app _).symm
     (rightAcyclic_invariants_coinduction Λ G X _)
@@ -209,9 +209,9 @@ include eInv eCo in
 /-- **An exact functor commuting with invariants and with coinduction preserves acyclicity for
 invariants** (Tag 015M). -/
 theorem rightAcyclic_invariants_map (N : EtaleModules.{u, 0} (MonoidAlgebra Λ G) Y) [Finite G]
-    (hN : (etaleModuleInvariants Λ G Y).rightAcyclic N) :
-    (etaleModuleInvariants Λ G X).rightAcyclic (P'.obj N) :=
-  Functor.rightAcyclic_obj_of_rightAcyclic _ _ P' P eInv
+    (hN : (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G Y) N)) :
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G X) (P'.obj N)) :=
+  CategoryTheory.Functor.rightAcyclic_obj_of_rightAcyclic _ _ P' P eInv
     (rightAcyclic_invariants_map_injective Λ G P' P eCo) N hN
 
 omit [Fintype G] in
@@ -220,9 +220,9 @@ include eInv eCo in
 coinduction whose `Λ`-module version reflects isomorphisms.** -/
 theorem rightAcyclic_invariants_of_map [P.ReflectsIsomorphisms] [Finite G]
     (N : EtaleModules.{u, 0} (MonoidAlgebra Λ G) Y)
-    (hN : (etaleModuleInvariants Λ G X).rightAcyclic (P'.obj N)) :
-    (etaleModuleInvariants Λ G Y).rightAcyclic N :=
-  Functor.rightAcyclic_of_rightAcyclic_obj _ _ P' P eInv
+    (hN : (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G X) (P'.obj N))) :
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G Y) N) :=
+  CategoryTheory.Functor.rightAcyclic_of_rightAcyclic_obj _ _ P' P eInv
     (rightAcyclic_invariants_map_injective Λ G P' P eCo) N hN
 
 end Transfer
@@ -267,9 +267,9 @@ omit [Fintype G] in
 /-- **Inverse image preserves acyclicity for invariants.** -/
 theorem rightAcyclic_invariants_inverseImage {X Y : Scheme.{u}} (f : X ⟶ Y) [Finite G]
     (N : EtaleModules.{u, 0} (MonoidAlgebra Λ G) Y)
-    (hN : (etaleModuleInvariants Λ G Y).rightAcyclic N) :
-    (etaleModuleInvariants Λ G X).rightAcyclic
-      ((etaleModuleInverseImage.{u, 0} (MonoidAlgebra Λ G) f).obj N) :=
+    (hN : (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G Y) N)) :
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G X)
+      ((etaleModuleInverseImage.{u, 0} (MonoidAlgebra Λ G) f).obj N)) :=
   inverseImage_exact Λ G f <|
   rightAcyclic_invariants_map Λ G _ _ (etaleModuleInverseImageInvariants Λ G f)
     (etaleModuleInverseImageCoinductionIso Λ G f) N hN
@@ -278,9 +278,9 @@ omit [Fintype G] in
 /-- **Extension by zero preserves acyclicity for invariants.** -/
 theorem rightAcyclic_invariants_extensionByZero {U X : Scheme.{u}} (j : U ⟶ X) [Etale j] [Finite G]
     (N : EtaleModules.{u, 0} (MonoidAlgebra Λ G) U)
-    (hN : (etaleModuleInvariants Λ G U).rightAcyclic N) :
-    (etaleModuleInvariants Λ G X).rightAcyclic
-      ((etaleModuleExtensionByZero.{u, 0} (MonoidAlgebra Λ G) j).obj N) :=
+    (hN : (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G U) N)) :
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G X)
+      ((etaleModuleExtensionByZero.{u, 0} (MonoidAlgebra Λ G) j).obj N)) :=
   have := Fintype.ofFinite G
   rightAcyclic_invariants_map Λ G _ _ (etaleModuleExtensionByZeroInvariants Λ G j)
     (etaleModuleExtensionByZeroCoinductionIso Λ G j) N hN
@@ -318,9 +318,9 @@ theorem isIso_of_isIso_etaleModuleRestriction (R : Type) [Ring R] {V Y : Scheme.
   have : Etale Z.hom.left :=
     MorphismProperty.of_postcomp (W' := @Etale) @Etale Z.hom.left π ‹Etale π› hZπ
   let Z' : Y.Etale := MorphismProperty.Over.mk ⊤ Z.hom.left this
-  let iso : (Scheme.Etale.smallEtaleCompose π).obj Z' ≅ Z.left :=
+  let iso : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose π).obj Z' ≅ Z.left :=
     MorphismProperty.Over.isoMk (Iso.refl _) ((Category.id_comp Z.left.hom).trans hw.symm)
-  have h' : IsIso (φ.hom.app (op ((Scheme.Etale.smallEtaleCompose π).obj Z'))) :=
+  have h' : IsIso (φ.hom.app (op ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose π).obj Z'))) :=
     (NatTrans.isIso_iff_isIso_app _).1 ((ObjectProperty.isIso_hom_iff _).2 h) (op Z')
   exact (NatTrans.isIso_app_iff_of_iso φ.hom iso.op).2 h'
 
@@ -336,9 +336,9 @@ omit [Fintype G] in
 /-- **Acyclicity for invariants descends along a surjective étale morphism.** -/
 theorem rightAcyclic_invariants_of_inverseImage {V Y : Scheme.{u}} (π : Y ⟶ V) [Etale π] [Finite G]
     [Surjective π] (N : EtaleModules.{u, 0} (MonoidAlgebra Λ G) V)
-    (hN : (etaleModuleInvariants Λ G Y).rightAcyclic
-      ((etaleModuleInverseImage.{u, 0} (MonoidAlgebra Λ G) π).obj N)) :
-    (etaleModuleInvariants Λ G V).rightAcyclic N :=
+    (hN : (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G Y)
+      ((etaleModuleInverseImage.{u, 0} (MonoidAlgebra Λ G) π).obj N))) :
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G V) N) :=
   inverseImage_exact Λ G π <|
   have := reflectsIsomorphisms_etaleModuleInverseImage Λ π
   rightAcyclic_invariants_of_map Λ G _ _ (etaleModuleInverseImageInvariants Λ G π)
@@ -351,7 +351,7 @@ theorem rightAcyclic_invariants_of_inverseImage_iso_coinduction {V Y : Scheme.{u
     (S : EtaleModules.{u, 0} Λ Y)
     (e : (etaleModuleInverseImage.{u, 0} (MonoidAlgebra Λ G) π).obj N ≅
       (etaleModuleCoinduction Λ G Y).obj S) :
-    (etaleModuleInvariants Λ G V).rightAcyclic N :=
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G V) N) :=
   rightAcyclic_invariants_of_inverseImage Λ G π N
     (ObjectProperty.prop_of_iso _ e.symm (rightAcyclic_invariants_coinduction Λ G Y S))
 
@@ -364,16 +364,16 @@ section CompactSupport
 open Stacks.Frobenius
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 omit [Fintype G] in
 /-- **The terms of `(j_! 𝒩)|_{X̄_k̄}` are acyclic for invariants** as soon as the terms of `𝒩`
 are. -/
 theorem rightAcyclic_compactSupportRestrictedComplex [Finite G]
     (K : CochainComplex.Plus (EtaleModules.{u, 0} (MonoidAlgebra Λ G) X))
-    (hK : ∀ n, (etaleModuleInvariants Λ G X).rightAcyclic (K.obj.X n)) (n : ℤ) :
-    (etaleModuleInvariants Λ G _).rightAcyclic
-      ((compactSupportRestrictedComplex f j kbar (MonoidAlgebra Λ G) K).obj.X n) :=
+    (hK : ∀ n, (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G X) (K.obj.X n))) (n : ℤ) :
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G _)
+      ((compactSupportRestrictedComplex f j kbar (MonoidAlgebra Λ G) K).obj.X n)) :=
   rightAcyclic_invariants_inverseImage Λ G _ _
     (rightAcyclic_invariants_extensionByZero Λ G j.immersion _ (hK n))
 

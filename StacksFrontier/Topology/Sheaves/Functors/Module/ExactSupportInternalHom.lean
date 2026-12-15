@@ -109,7 +109,7 @@ universe `RingedSpaceModuleAdjunction.modulePullback` is available in.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RingedSpace
 open Stacks.AffineProjectionFormula
 open Stacks.SheafOfModules.InternalHom
@@ -184,7 +184,7 @@ namespace CategoryTheory
 adjoints, is conjugation along that isomorphism.**  For adjunctions `L₁ ⊣ R₁` and `L₂ ⊣ R₂` and
 an isomorphism `e : L₁ ≅ L₂`, the forward map of the comparison of `R₁` with `R₂` obtained from
 `Adjunction.ofNatIsoLeft` and `Adjunction.rightAdjointUniq` is the conjugate of `e.inv`. -/
-theorem rightAdjointUniq_ofNatIsoLeft_hom {C : Type u₁} {D : Type u₂} [Category.{v₁} C]
+theorem _root_.Stacks.CategoryTheory.rightAdjointUniq_ofNatIsoLeft_hom {C : Type u₁} {D : Type u₂} [Category.{v₁} C]
     [Category.{v₂} D] {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C} (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
     (e : L₁ ≅ L₂) :
     (Adjunction.rightAdjointUniq adj₁ (Adjunction.ofNatIsoLeft adj₂ e.symm)).hom =
@@ -199,17 +199,17 @@ namespace RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 variable (S : ClosedQuotientMorphismOfRingedSpaces.{u})
 
 /-- The site of opens of the ambient ringed space `X`, with its open-cover topology. -/
-abbrev siteX : GrothendieckTopology (Opens S.X.carrier) :=
+abbrev _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.siteX : GrothendieckTopology (Opens S.X.carrier) :=
   _root_.Opens.grothendieckTopology S.X.carrier
 
 /-- The site of opens of the closed ringed subspace `Z`, with its open-cover topology. -/
-abbrev siteZ : GrothendieckTopology (Opens S.Z.carrier) :=
+abbrev _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.siteZ : GrothendieckTopology (Opens S.Z.carrier) :=
   _root_.Opens.grothendieckTopology S.Z.carrier
 
 /-- **The adjunction whose right adjoint is the left-hand side of Stacks 0E2I.**  Tensoring by
 the direct image `i_* N` is left adjoint to sheaf Hom out of `i_* N`.  This is the sheaf clause
 of [Stacks, Tag 03EO] on the site of opens of `X`. -/
-def tensorPushforwardAdjunction (N : SheafOfModules.{u} (structureSheafRing S.Z)) :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.tensorPushforwardAdjunction (N : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) :
     (Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf, S.X.IsSheaf⟩).obj
         ((modulePushforward S.i).obj N) ⊣
       internalHomSecondFunctor.{u, u, u, u} S.siteX ⟨S.X.presheaf, S.X.IsSheaf⟩
@@ -219,7 +219,7 @@ def tensorPushforwardAdjunction (N : SheafOfModules.{u} (structureSheafRing S.Z)
 /-- **Tensoring on `Z` and pushing forward is left adjoint to sheaf Hom with exact support
 followed by sheaf Hom out of `N`.**  This is the sheaf clause of [Stacks, Tag 03EO] on the site
 of opens of `Z` composed with the exact-support adjunction of [Stacks, Tag 0A75]. -/
-def tensorPushforwardExactSupportAdjunction (N : SheafOfModules.{u} (structureSheafRing S.Z)) :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.tensorPushforwardExactSupportAdjunction (N : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) :
     (Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.Z.presheaf, S.Z.IsSheaf⟩).obj N ⋙
         modulePushforward S.i ⊣
       S.sheafHomExactSupport ⋙
@@ -232,7 +232,7 @@ def tensorPushforwardExactSupportAdjunction (N : SheafOfModules.{u} (structureSh
 followed by `i_*`: it is the composite of the left adjoints of those three functors, namely the
 pullback-pushforward adjunction of [Stacks, Tag 0096], the sheaf clause of [Stacks, Tag 03EO]
 on the site of opens of `Z`, and the exact-support adjunction of [Stacks, Tag 0A75]. -/
-def pushforwardTensorPullbackAdjunction (N : SheafOfModules.{u} (structureSheafRing S.Z)) :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardTensorPullbackAdjunction (N : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) :
     modulePullback S.i ⋙
         (Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.Z.presheaf, S.Z.IsSheaf⟩).obj N ⋙
           modulePushforward S.i ⊣
@@ -246,7 +246,7 @@ def pushforwardTensorPullbackAdjunction (N : SheafOfModules.{u} (structureSheafR
 `C ↦ (i_* N) ⊗_{𝒪_X} C` and `C ↦ i_*(N ⊗_{𝒪_Z} i^* C)` are isomorphic, by the projection
 formula for a closed quotient morphism of ringed spaces together with its naturality in the
 module on the target. -/
-def projectionFormulaLeftAdjointIso (N : SheafOfModules.{u} (structureSheafRing S.Z)) :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.projectionFormulaLeftAdjointIso (N : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) :
     (Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf, S.X.IsSheaf⟩).obj
         ((modulePushforward S.i).obj N) ≅
       modulePullback S.i ⋙
@@ -257,16 +257,16 @@ def projectionFormulaLeftAdjointIso (N : SheafOfModules.{u} (structureSheafRing 
 
 /-- The component of the isomorphism of left adjoints is the canonical projection-formula map,
 rather than an unspecified isomorphism of objects. -/
-theorem projectionFormulaLeftAdjointIso_hom_app (N : SheafOfModules.{u} (structureSheafRing S.Z))
-    (F : SheafOfModules.{u} (structureSheafRing S.X)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.projectionFormulaLeftAdjointIso_hom_app (N : SheafOfModules.{u} (Stacks.structureSheafRing S.Z))
+    (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X)) :
     (S.projectionFormulaLeftAdjointIso N).hom.app F = projectionFormulaMap S.i N F :=
   rfl
 
 /-- **The isomorphism of left adjoints is natural in `N`.**  A morphism `ν : N ⟶ N'` of
 `𝒪_Z`-modules induces `i_* ν ⊗_{𝒪_X} -` on the one left adjoint and `i_*(ν ⊗_{𝒪_Z} i^* -)` on
 the other, and the projection formula carries the first to the second. -/
-theorem projectionFormulaLeftAdjointIso_natural
-    {N N' : SheafOfModules.{u} (structureSheafRing S.Z)} (ν : N ⟶ N') :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.projectionFormulaLeftAdjointIso_natural
+    {N N' : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)} (ν : N ⟶ N') :
     (S.projectionFormulaLeftAdjointIso N).hom ≫
         Functor.whiskerLeft (modulePullback S.i)
           (Functor.whiskerRight
@@ -285,7 +285,7 @@ isomorphism of functors of the `𝒪_X`-module variable
 whose naturality is the functoriality of the isomorphism in that variable.  Both sides are
 right adjoint to the same functor, the two left adjoints being identified by the projection
 formula for a closed quotient morphism. -/
-def sheafHomPushforwardNatIso (N : SheafOfModules.{u} (structureSheafRing S.Z)) :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.sheafHomPushforwardNatIso (N : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) :
     internalHomSecondFunctor.{u, u, u, u} S.siteX ⟨S.X.presheaf, S.X.IsSheaf⟩
         ((modulePushforward S.i).obj N) ≅
       (S.sheafHomExactSupport ⋙
@@ -299,18 +299,18 @@ def sheafHomPushforwardNatIso (N : SheafOfModules.{u} (structureSheafRing S.Z)) 
 projection formula.**  This pins the isomorphism down: it is not an unspecified comparison of
 two right adjoints but the one determined by the projection-formula isomorphism of the left
 adjoints. -/
-theorem sheafHomPushforwardNatIso_hom (N : SheafOfModules.{u} (structureSheafRing S.Z)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.sheafHomPushforwardNatIso_hom (N : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) :
     (S.sheafHomPushforwardNatIso N).hom =
       conjugateEquiv (S.tensorPushforwardAdjunction N)
         (S.pushforwardTensorPullbackAdjunction N)
         (S.projectionFormulaLeftAdjointIso N).inv :=
-  rightAdjointUniq_ofNatIsoLeft_hom _ _ _
+  Stacks.CategoryTheory.rightAdjointUniq_ofNatIsoLeft_hom _ _ _
 
 /-- **The map induced in `N` on the left-hand side of the underived Stacks 0E2I isomorphism.**
 A morphism `ν : N ⟶ N'` of `𝒪_Z`-modules induces `i_* ν ⊗_{𝒪_X} -` on the left adjoints, and
 this is the conjugate natural transformation
 `SheafHom_{𝒪_X}(i_* N', -) ⟶ SheafHom_{𝒪_X}(i_* N, -)`. -/
-def sheafHomPushforwardMap {N N' : SheafOfModules.{u} (structureSheafRing S.Z)} (ν : N ⟶ N') :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.sheafHomPushforwardMap {N N' : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)} (ν : N ⟶ N') :
     internalHomSecondFunctor.{u, u, u, u} S.siteX ⟨S.X.presheaf, S.X.IsSheaf⟩
         ((modulePushforward S.i).obj N') ⟶
       internalHomSecondFunctor.{u, u, u, u} S.siteX ⟨S.X.presheaf, S.X.IsSheaf⟩
@@ -323,7 +323,7 @@ def sheafHomPushforwardMap {N N' : SheafOfModules.{u} (structureSheafRing S.Z)} 
 isomorphism.**  A morphism `ν : N ⟶ N'` of `𝒪_Z`-modules induces `i_*(ν ⊗_{𝒪_Z} i^* -)` on the
 left adjoints, and this is the conjugate natural transformation
 `i_* SheafHom_{𝒪_Z}(N', ℰom(𝒪_Z, -)) ⟶ i_* SheafHom_{𝒪_Z}(N, ℰom(𝒪_Z, -))`. -/
-def pushforwardSheafHomExactSupportMap {N N' : SheafOfModules.{u} (structureSheafRing S.Z)}
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomExactSupportMap {N N' : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)}
     (ν : N ⟶ N') :
     (S.sheafHomExactSupport ⋙
           internalHomSecondFunctor.{u, u, u, u} S.siteZ ⟨S.Z.presheaf, S.Z.IsSheaf⟩ N') ⋙
@@ -343,7 +343,7 @@ of `𝒪_Z`-modules the square formed by the isomorphisms at `N` and at `N'` and
 induced by `ν` commutes.  It commutes because the corresponding square of left adjoints
 commutes, which is the naturality of the projection formula in the module on the source, and
 conjugation along an adjunction turns composites into composites. -/
-theorem sheafHomPushforwardNatIso_natural {N N' : SheafOfModules.{u} (structureSheafRing S.Z)}
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.sheafHomPushforwardNatIso_natural {N N' : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)}
     (ν : N ⟶ N') :
     (S.sheafHomPushforwardNatIso N').hom ≫ S.pushforwardSheafHomExactSupportMap ν =
       S.sheafHomPushforwardMap ν ≫ (S.sheafHomPushforwardNatIso N).hom := by
@@ -359,8 +359,8 @@ theorem sheafHomPushforwardNatIso_natural {N N' : SheafOfModules.{u} (structureS
       ((Category.assoc _ _ _).symm.trans
         ((Iso.comp_inv_eq (S.projectionFormulaLeftAdjointIso N')).mpr
           (S.projectionFormulaLeftAdjointIso_natural ν)))
-  rw [sheafHomPushforwardNatIso_hom, sheafHomPushforwardNatIso_hom, sheafHomPushforwardMap,
-    pushforwardSheafHomExactSupportMap]
+  rw [ClosedQuotientMorphismOfRingedSpaces.sheafHomPushforwardNatIso_hom, ClosedQuotientMorphismOfRingedSpaces.sheafHomPushforwardNatIso_hom, ClosedQuotientMorphismOfRingedSpaces.sheafHomPushforwardMap,
+    ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomExactSupportMap]
   refine (conjugateEquiv_comp (S.tensorPushforwardAdjunction N')
     (S.pushforwardTensorPullbackAdjunction N') (S.pushforwardTensorPullbackAdjunction N)
     (S.projectionFormulaLeftAdjointIso N').inv _).trans ?_

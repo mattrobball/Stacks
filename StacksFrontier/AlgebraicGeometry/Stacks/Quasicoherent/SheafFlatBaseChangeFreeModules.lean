@@ -40,7 +40,8 @@ so `𝒪_𝒳` lies in `LQCoh^fbc(𝒪_𝒳)`. With the closure of `LQCoh^fbc(�
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -48,7 +49,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- The map from the restriction of the structure sheaf of `𝒳` to the small étale site of the
@@ -249,7 +250,7 @@ theorem isLocallyQuasicoherentWithSheafFlatBaseChange_unit :
         (etaleTopology_le_topology B) x
     exact SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((SheafOfModules.fullyFaithfulForget _).preimageIso e).symm
-      (SheafOfModules.isQuasicoherentOnSite_unit _)
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
   · exact hasSheafFlatBaseChangeProperty_of_hasFlatBaseChangeProperty B E h S hS p hp _ _ _
       (fun φ _ => isIso_restrictModulePullbackComparison_unit B E h S hS p hp _ _ φ)
 
@@ -341,7 +342,7 @@ theorem isClosedUnderColimitsOfShape_locallyQuasicoherentSheafFlatBaseChangeFppf
         F.val
     have : Pe.IsClosedUnderColimitsOfShape K :=
       isClosedUnderColimitsOfShape_locallyQuasicoherentSheafFlatBaseChange B E h S hS p hp K
-    have : Pe.IsWeakSerreClass :=
+    have : (CategoryTheory.ObjectProperty.IsWeakSerreClass Pe) :=
       isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChange B E h S hS p hp
     let ff := Stacks.SheafOfModules.comparisonPushforwardFullyFaithful.{v, w, u, u}
       (BigFppfOver.associatedTopology_le_fppf B S hS p .etale) (fppfSiteRingSheaf B S hS p hp)
@@ -412,3 +413,4 @@ theorem locallyQuasicoherentSheafFlatBaseChangeFppfModules_free
 end AlgebraicStacks
 
 end AlgebraicGeometry.Stack
+end Stacks

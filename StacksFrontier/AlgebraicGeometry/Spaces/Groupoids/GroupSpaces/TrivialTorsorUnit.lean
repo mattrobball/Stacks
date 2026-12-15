@@ -38,9 +38,10 @@ the computation `1 · x = x` for the induced action on morphisms into `X` over `
 * [Stacks Project, Tag 043I](https://stacks.math.columbia.edu/tag/043I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory MonObj
 
 universe u
@@ -134,3 +135,4 @@ end EquivariantMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

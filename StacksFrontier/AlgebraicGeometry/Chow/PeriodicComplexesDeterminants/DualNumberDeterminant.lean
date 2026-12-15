@@ -41,11 +41,13 @@ field with `k` in the source.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
-open Module.FiniteLength AlgebraicGeometry
+open Module.FiniteLength _root_.AlgebraicGeometry
 
 namespace DualNumber
+open scoped _root_.DualNumber
 
 universe u v
 
@@ -254,7 +256,7 @@ symbols. -/
 private lemma periodicGamma_dual_value (k : Type u) [Field k] (a b : kˣ)
     (hba : Function.Exact (unitMulT k b) (unitMulT k a))
     (hM : IsFiniteLength (DualNumber k) (DualNumber k)) :
-    periodicGamma (unitMulT k a) (unitMulT k b) hba hM
+    AlgebraicGeometry.periodicGamma (unitMulT k a) (unitMulT k b) hba hM
       (symbol (dualRangeSequence k b) ⊗ₜ[IsLocalRing.ResidueField (DualNumber k)]
         symbol (dualRangeSequence k a)) =
       IsLocalRing.residue (DualNumber k)
@@ -275,8 +277,8 @@ private lemma periodicGamma_dual_value (k : Type u) [Field k] (a b : kˣ)
   obtain ⟨hlen, hadm, hval⟩ := determinantExactSequenceMap_spec i p
     (Submodule.injective_subtype _) (unitMulT k a).surjective_rangeRestrict
     hip hB hM hA eB eA
-    (symbol_ne_zero_of_span_top hB eB (dualRangeSequence_span_top k b))
-    (symbol_ne_zero_of_span_top hA eA (dualRangeSequence_span_top k a)) f
+    (AlgebraicGeometry.symbol_ne_zero_of_span_top hB eB (dualRangeSequence_span_top k b))
+    (AlgebraicGeometry.symbol_ne_zero_of_span_top hA eA (dualRangeSequence_span_top k a)) f
     fun _ ↦ Subtype.ext (unitMulT_preimage k a)
   let out : Fin (moduleLength R R) → R :=
     fun j ↦ Fin.append (fun q ↦ (i (eB.val q) : R)) f (Fin.cast hlen j)
@@ -319,9 +321,9 @@ private lemma periodicGamma_dual_value (k : Type u) [Field k] (a b : kˣ)
     (Units.map (algebraMap k R).toMonoidHom a⁻¹) (1 : R) (0 : R)
     (by simpa [smul_eq_mul, Units.coe_map] using hentry) (by simp)
     hupdAdm
-  change periodicGamma (unitMulT k a) (unitMulT k b) hba hM
+  change AlgebraicGeometry.periodicGamma (unitMulT k a) (unitMulT k b) hba hM
       (symbol eB ⊗ₜ[IsLocalRing.ResidueField R] symbol eA) = _
-  rw [periodicGamma, hval]
+  rw [AlgebraicGeometry.periodicGamma, hval]
   change symbol eOut = _
   rw [hchange, show (⟨Function.update eOut.val j1 1, hupdAdm⟩ : AdmissibleSequence R R) =
     dualNumberSequence k from Subtype.ext hupdate]
@@ -343,7 +345,7 @@ of the two classes of `ε` to `u⁻¹ [ε, 1]`. -/
 theorem periodicGamma_unitMulT_dualRangeSequence_first (k : Type u) [Field k] (u v : kˣ)
     (hvu : Function.Exact (unitMulT k v) (unitMulT k u))
     (hM : IsFiniteLength (DualNumber k) (DualNumber k)) :
-    periodicGamma (unitMulT k u) (unitMulT k v) hvu hM
+    AlgebraicGeometry.periodicGamma (unitMulT k u) (unitMulT k v) hvu hM
       (symbol (dualRangeSequence k v) ⊗ₜ[IsLocalRing.ResidueField (DualNumber k)]
         symbol (dualRangeSequence k u)) =
       algebraMap k (IsLocalRing.ResidueField (DualNumber k)) ((u⁻¹ : kˣ) : k) •
@@ -360,7 +362,7 @@ of the two classes of `ε` to `v⁻¹ [ε, 1]`. -/
 theorem periodicGamma_unitMulT_dualRangeSequence_second (k : Type u) [Field k] (u v : kˣ)
     (huv : Function.Exact (unitMulT k u) (unitMulT k v))
     (hM : IsFiniteLength (DualNumber k) (DualNumber k)) :
-    periodicGamma (unitMulT k v) (unitMulT k u) huv hM
+    AlgebraicGeometry.periodicGamma (unitMulT k v) (unitMulT k u) huv hM
       (symbol (dualRangeSequence k u) ⊗ₜ[IsLocalRing.ResidueField (DualNumber k)]
         symbol (dualRangeSequence k v)) =
       algebraMap k (IsLocalRing.ResidueField (DualNumber k)) ((v⁻¹ : kˣ) : k) •
@@ -374,7 +376,7 @@ theorem periodicDeterminant_unitMulT (k : Type u) [Field k] (u v : kˣ) :
     ∃ (hφψ : Function.Exact (unitMulT k u) (unitMulT k v))
       (hψφ : Function.Exact (unitMulT k v) (unitMulT k u))
       (hM : IsFiniteLength (DualNumber k) (DualNumber k)),
-      periodicDeterminant (unitMulT k u) (unitMulT k v) hφψ hψφ hM =
+      AlgebraicGeometry.periodicDeterminant (unitMulT k u) (unitMulT k v) hφψ hψφ hM =
         Units.map (algebraMap k (IsLocalRing.ResidueField (DualNumber k))) (-u / v) := by
   refine ⟨dual_unitMulT_exact k u v, dual_unitMulT_exact k v u,
     dualNumber_isFiniteLength k, ?_⟩
@@ -386,28 +388,28 @@ theorem periodicDeterminant_unitMulT (k : Type u) [Field k] (u v : kˣ) :
   let eu := dualRangeSequence k u
   let ev := dualRangeSequence k v
   let d : κˣ := Units.map (algebraMap k κ).toMonoidHom (-u / v)
-  have hd : IsPeriodicDeterminant (unitMulT k u) (unitMulT k v)
+  have hd : AlgebraicGeometry.IsPeriodicDeterminant (unitMulT k u) (unitMulT k v)
       (dual_unitMulT_exact k u v) (dual_unitMulT_exact k v u) hM d := by
-    change periodicGamma (unitMulT k v) (unitMulT k u)
+    change AlgebraicGeometry.periodicGamma (unitMulT k v) (unitMulT k u)
         (dual_unitMulT_exact k u v) hM ∘ₗ
         (TensorProduct.comm κ (determinant R (LinearMap.range (unitMulT k v)))
           (determinant R (LinearMap.range (unitMulT k u)))).toLinearMap =
       (((-1 : κ) ^ (moduleLength R (LinearMap.range (unitMulT k u)) *
         moduleLength R (LinearMap.range (unitMulT k v))) * (d : κ)) •
-        periodicGamma (unitMulT k u) (unitMulT k v)
+        AlgebraicGeometry.periodicGamma (unitMulT k u) (unitMulT k v)
           (dual_unitMulT_exact k v u) hM)
     let z := symbol ev ⊗ₜ[κ] symbol eu
     have hspanV := span_symbol_eq_top hv ev (dualRangeSequence_span_top k v)
     have hspanU := span_symbol_eq_top hu eu (dualRangeSequence_span_top k u)
     have hzspan := tensor_symbols_span (symbol ev) (symbol eu) hspanV hspanU
     apply linearMap_eq_of_span_singleton z hzspan
-    change periodicGamma (unitMulT k v) (unitMulT k u)
+    change AlgebraicGeometry.periodicGamma (unitMulT k v) (unitMulT k u)
         (dual_unitMulT_exact k u v) hM
         (TensorProduct.comm κ (determinant R (LinearMap.range (unitMulT k v)))
           (determinant R (LinearMap.range (unitMulT k u))) z) =
       (((-1 : κ) ^ (moduleLength R (LinearMap.range (unitMulT k u)) *
         moduleLength R (LinearMap.range (unitMulT k v))) * (d : κ)) •
-        periodicGamma (unitMulT k u) (unitMulT k v)
+        AlgebraicGeometry.periodicGamma (unitMulT k u) (unitMulT k v)
           (dual_unitMulT_exact k v u) hM z)
     rw [TensorProduct.comm_tmul, periodicGamma_dual_value k v u (dual_unitMulT_exact k u v) hM,
       periodicGamma_dual_value k u v (dual_unitMulT_exact k v u) hM]
@@ -433,7 +435,8 @@ theorem periodicDeterminant_unitMulT (k : Type u) [Field k] (u v : kˣ) :
       have hv0 : algebraMap k κ (v : k) ≠ 0 := by simp
       field_simp [hu0, hv0]
     rw [hcoeff]
-  exact (eq_periodicDeterminant (unitMulT k u) (unitMulT k v) (dual_unitMulT_exact k u v)
+  exact (AlgebraicGeometry.eq_periodicDeterminant (unitMulT k u) (unitMulT k v) (dual_unitMulT_exact k u v)
     (dual_unitMulT_exact k v u) hM hd).symm
 
 end DualNumber
+end Stacks

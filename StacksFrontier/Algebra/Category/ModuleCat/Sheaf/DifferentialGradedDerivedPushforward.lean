@@ -88,13 +88,15 @@ right derived extensions of one functor agree up to isomorphism at every object,
 * [Stacks Project, Tag 0FT5](https://stacks.math.columbia.edu/tag/0FT5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t t' a a' m m' s z v u v' u' d e d' e'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -337,3 +339,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

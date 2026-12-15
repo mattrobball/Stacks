@@ -95,15 +95,17 @@ compatibility of global sections with a closed immersion is used.
 * [Stacks Project, Tag 0A4P](https://stacks.math.columbia.edu/tag/0A4P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The excision isomorphism -/
 
@@ -375,7 +377,7 @@ def closedCohomologyWithSupportEtaleExcisionIso (f : X ⟶ Y) (hf : IsEtale B S 
   haveI := preservesInjectiveObjects_etaleAbelianRestriction B S hS f hf
   haveI : (etaleAbelianRestriction.{u + 1} B S hS f hf ⋙
       closedGlobalSectionsWithSupport B S hS iX).Additive := inferInstance
-  Functor.rightDerivedIsoOfNatIso
+  CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (closedGlobalSectionsWithSupportEtaleExcisionIso B S hS f hf iY hiY hk) q ≪≫
     Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso
       (etaleAbelianRestriction.{u + 1} B S hS f hf)
@@ -386,3 +388,4 @@ end EveryDegree
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -56,6 +56,7 @@ every map on sections is canonically a morphism of the divided power rings of se
 * [Stacks Project, Tag 07I3](https://stacks.math.columbia.edu/tag/07I3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
@@ -70,7 +71,7 @@ public theorem isDPMorphism_of_eq {A B : Type*} [CommSemiring A] [CommSemiring B
 
 section IdealSheaf
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe w v u
 
@@ -223,7 +224,7 @@ section Scheme
 
 noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite AlgebraicGeometry
 open scoped AlgebraicGeometry
 
 universe u
@@ -362,3 +363,4 @@ end Scheme
 end Crystalline
 
 end
+end Stacks

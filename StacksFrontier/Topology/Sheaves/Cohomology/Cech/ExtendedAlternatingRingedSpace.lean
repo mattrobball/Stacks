@@ -730,7 +730,7 @@ end Term
 
 section RingedSpace
 
-open AlgebraicGeometry StrictlyPerfect
+open _root_.AlgebraicGeometry StrictlyPerfect
 
 variable (Y : AlgebraicGeometry.RingedSpace.{u, u}) {c : ℕ}
   (g : Fin c → Y.presheaf.obj (op ⊤))

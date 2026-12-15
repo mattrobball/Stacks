@@ -100,7 +100,7 @@ and, at a single degree, `(2) ⇒ (3)` are `hasProjectiveDimensionLT_iff`; the s
 injectives is `hasProjectiveDimensionLT_of_enoughInjectives`. Projective dimension is Ext-measured
 here rather than defined by a finite projective resolution (Definition 00O4, Lemma 0CXC); see the
 module docstring."]
-public theorem CategoryTheory.hasProjectiveDimensionLT_of_enoughProjectives {C : Type u}
+public theorem _root_.Stacks.CategoryTheory.hasProjectiveDimensionLT_of_enoughProjectives {C : Type u}
     [Category.{v} C] [Abelian C] [HasExt.{w} C] [EnoughProjectives C] (X : C) (n : ℕ)
     (hX : ∀ Y : C, Subsingleton (Ext.{w} X Y n)) : HasProjectiveDimensionLT X n := by
   induction n generalizing X with

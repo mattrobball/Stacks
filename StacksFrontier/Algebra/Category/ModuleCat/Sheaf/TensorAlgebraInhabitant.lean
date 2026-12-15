@@ -199,13 +199,13 @@ variable {C : Type u} [Category.{v} C] (R : Cᵒᵖ ⥤ RingCat.{t})
 /-- The unit section of the free presheaf of modules of rank one, with its type spelled at the
 sections of `PresheafOfModules.unit`. The two types are definitionally equal, but the numeral
 `1` does not elaborate at the second. -/
-noncomputable def unitOneSection (X : Cᵒᵖ) : (PresheafOfModules.unit R).obj X := (1 : R.obj X)
+noncomputable def _root_.Stacks.PresheafOfModules.unitOneSection (X : Cᵒᵖ) : (PresheafOfModules.unit R).obj X := (1 : R.obj X)
 
 /-- Any two morphisms out of the zero presheaf of modules agree: its sections vanish. -/
-theorem hom_ext_zeroPresheaf {N : PresheafOfModules.{a} R}
-    (φ ψ : zeroPresheaf.{v, u, t, a} R ⟶ N) : φ = ψ :=
+theorem _root_.Stacks.PresheafOfModules.hom_ext_zeroPresheaf {N : PresheafOfModules.{a} R}
+    (φ ψ : Stacks.PresheafOfModules.zeroPresheaf.{v, u, t, a} R ⟶ N) : φ = ψ :=
   PresheafOfModules.hom_ext fun X => ModuleCat.hom_ext (LinearMap.ext fun x => by
-    rw [zeroPresheaf_section_eq_zero R X x, map_zero, map_zero])
+    rw [Stacks.PresheafOfModules.zeroPresheaf_section_eq_zero R X x, map_zero, map_zero])
 
 end PresheafOfModules
 
@@ -220,27 +220,27 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- The comparison of the free objects of rank one is the ring map `α` itself, read in
 `AddCommGrpCat`. -/
-theorem toPresheaf_map_unitRestrictScalarsHom :
-    (toPresheaf R₀).map (unitRestrictScalarsHom α) =
+theorem _root_.Stacks.PresheafOfModules.toPresheaf_map_unitRestrictScalarsHom :
+    (toPresheaf R₀).map (Stacks.PresheafOfModules.unitRestrictScalarsHom α) =
       Functor.whiskerRight α (forget₂ RingCat.{t} AddCommGrpCat.{t}) :=
   NatTrans.ext (funext fun X => AddCommGrpCat.hom_ext (AddMonoidHom.ext fun r =>
     mul_one ((α.app X).hom r)))
 
 /-- The comparison of the free objects of rank one, on sections: it is the ring map `α`. -/
-theorem unitRestrictScalarsHom_app (X : Cᵒᵖ) (r : R₀.obj X) :
-    PresheafOfModules.Hom.app (unitRestrictScalarsHom α) X r = (α.app X).hom r :=
+theorem _root_.Stacks.PresheafOfModules.unitRestrictScalarsHom_app (X : Cᵒᵖ) (r : R₀.obj X) :
+    PresheafOfModules.Hom.app (Stacks.PresheafOfModules.unitRestrictScalarsHom α) X r = (α.app X).hom r :=
   mul_one ((α.app X).hom r)
 
 variable [Presheaf.IsLocallyInjective J α] [Presheaf.IsLocallySurjective J α]
 
-instance isLocallyInjective_whiskerRight_forget₂ :
+instance _root_.Stacks.PresheafOfModules.isLocallyInjective_whiskerRight_forget₂ :
     Presheaf.IsLocallyInjective J
       (Functor.whiskerRight α (forget₂ RingCat.{t} AddCommGrpCat.{t})) := by
   rw [← Presheaf.isLocallyInjective_forget_iff]
   exact inferInstanceAs
     (Presheaf.IsLocallyInjective J (Functor.whiskerRight α (forget RingCat)))
 
-instance isLocallySurjective_whiskerRight_forget₂ :
+instance _root_.Stacks.PresheafOfModules.isLocallySurjective_whiskerRight_forget₂ :
     Presheaf.IsLocallySurjective J
       (Functor.whiskerRight α (forget₂ RingCat.{t} AddCommGrpCat.{t})) :=
   (Presheaf.isLocallySurjective_iff_whisker_forget J
@@ -250,27 +250,27 @@ instance isLocallySurjective_whiskerRight_forget₂ :
 
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{t}] [HasWeakSheafify J AddCommGrpCat.{t}]
 
-instance isIso_sheafification_map_unitRestrictScalarsHom :
-    IsIso ((sheafification.{t} α).map (unitRestrictScalarsHom α)) := by
-  have hW : J.W ((toPresheaf R₀).map (unitRestrictScalarsHom α)) := by
-    rw [toPresheaf_map_unitRestrictScalarsHom]
+instance _root_.Stacks.PresheafOfModules.isIso_sheafification_map_unitRestrictScalarsHom :
+    IsIso ((sheafification.{t} α).map (Stacks.PresheafOfModules.unitRestrictScalarsHom α)) := by
+  have hW : J.W ((toPresheaf R₀).map (Stacks.PresheafOfModules.unitRestrictScalarsHom α)) := by
+    rw [Stacks.PresheafOfModules.toPresheaf_map_unitRestrictScalarsHom]
     exact J.W_of_isLocallyBijective
       (Functor.whiskerRight α (forget₂ RingCat.{t} AddCommGrpCat.{t}))
   have h : (MorphismProperty.isomorphisms (SheafOfModules.{t} R)).inverseImage
-      (sheafification.{t} α) (unitRestrictScalarsHom α) := by
+      (sheafification.{t} α) (Stacks.PresheafOfModules.unitRestrictScalarsHom α) := by
     rw [← inverseImage_W_toPresheaf_eq_inverseImage_isomorphisms α]
     exact hW
   exact h
 
 /-- **The identification of the sheafified free rank-one presheaf of modules with the free
 rank-one sheaf of modules, read on the image of a local section `r`:** it is `α r`. -/
-theorem sheafificationObjUnitIso_hom_unit (X : Cᵒᵖ) (r : R₀.obj X) :
-    (sheafificationObjUnitIso α).hom.val.app X
-        (PresheafOfModules.Hom.app (sheafifyUnit α (PresheafOfModules.unit R₀)) X r) =
+theorem _root_.Stacks.PresheafOfModules.sheafificationObjUnitIso_hom_unit (X : Cᵒᵖ) (r : R₀.obj X) :
+    (Stacks.PresheafOfModules.sheafificationObjUnitIso α).hom.val.app X
+        (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit α (PresheafOfModules.unit R₀)) X r) =
       (α.app X).hom r := by
-  have h := sheafificationHomEquiv_app α (sheafificationObjUnitHom α) X r
-  rw [show sheafificationHomEquiv α (sheafificationObjUnitHom α) = unitRestrictScalarsHom α from
-    (sheafificationHomEquiv α).apply_symm_apply _, unitRestrictScalarsHom_app] at h
+  have h := Stacks.PresheafOfModules.sheafificationHomEquiv_app α (Stacks.PresheafOfModules.sheafificationObjUnitHom α) X r
+  rw [show sheafificationHomEquiv α (Stacks.PresheafOfModules.sheafificationObjUnitHom α) = Stacks.PresheafOfModules.unitRestrictScalarsHom α from
+    (sheafificationHomEquiv α).apply_symm_apply _, Stacks.PresheafOfModules.unitRestrictScalarsHom_app] at h
   exact h.symm
 
 end SheafifyUnit
@@ -280,7 +280,7 @@ end PresheafOfModules
 /-! ### Lifting out of the tensor and exterior algebras into a ring-module -/
 
 /-- An algebra map into a ring `T` with the algebra structure `Algebra.ofModule` is `R`-linear. -/
-private theorem algHom_ofModule_smul {R A T : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring T]
+private theorem _root_.Stacks.algHom_ofModule_smul {R A T : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring T]
     [Module R T] (h₁ : ∀ (r : R) (x y : T), r • x * y = r • (x * y))
     (h₂ : ∀ (r : R) (x y : T), x * r • y = r • (x * y)) :
     letI := Algebra.ofModule h₁ h₂
@@ -302,7 +302,7 @@ linear over `R`.
 ring with a compatible module structure, and `Algebra.ofModule` supplies the algebra structure
 inside the proof. The statement is existential so that that structure, which is not an instance
 and is not canonical, does not appear in it. -/
-theorem exists_liftRingHom {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
+theorem _root_.Stacks.TensorAlgebra.exists_liftRingHom {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
     {T : Type*} [Ring T] [Module R T]
     (h₁ : ∀ (r : R) (x y : T), r • x * y = r • (x * y))
     (h₂ : ∀ (r : R) (x y : T), x * r • y = r • (x * y)) (γ : M →ₗ[R] T) :
@@ -311,7 +311,7 @@ theorem exists_liftRingHom {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M]
         ∀ (r : R) (x : TensorAlgebra R M), Φ (r • x) = r • Φ x := by
   let _ : Algebra R T := Algebra.ofModule h₁ h₂
   refine ⟨(TensorAlgebra.lift R γ).toRingHom, fun m => TensorAlgebra.lift_ι_apply γ m,
-    fun r x => algHom_ofModule_smul h₁ h₂ _ r x⟩
+    fun r x => Stacks.algHom_ofModule_smul h₁ h₂ _ r x⟩
 
 end TensorAlgebra
 
@@ -320,7 +320,7 @@ namespace ExteriorAlgebra
 /-- **Lifting out of the exterior algebra into a ring carrying a compatible module structure.**
 The exterior analogue of `TensorAlgebra.exists_liftRingHom`; the extra hypothesis is that the
 image of `γ` squares to zero. -/
-theorem exists_liftRingHom {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
+theorem _root_.Stacks.ExteriorAlgebra.exists_liftRingHom {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
     {T : Type*} [Ring T] [Module R T]
     (h₁ : ∀ (r : R) (x y : T), r • x * y = r • (x * y))
     (h₂ : ∀ (r : R) (x y : T), x * r • y = r • (x * y)) (γ : M →ₗ[R] T)
@@ -331,7 +331,7 @@ theorem exists_liftRingHom {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M]
   let _ : Algebra R T := Algebra.ofModule h₁ h₂
   refine ⟨(ExteriorAlgebra.lift R ⟨γ, hγ⟩).toRingHom,
     fun m => ExteriorAlgebra.lift_ι_apply R γ hγ m,
-    fun r x => algHom_ofModule_smul h₁ h₂ _ r x⟩
+    fun r x => Stacks.algHom_ofModule_smul h₁ h₂ _ r x⟩
 
 end ExteriorAlgebra
 
@@ -702,225 +702,225 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {O : Cᵒᵖ ⥤ CommRingCat.{w}} {Osharp : Sheaf J CommRingCat.{w}} (a : O ⟶ Osharp.obj)
   (F : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat))
-  (B : GradedAlgebra.{w, w} (toRingCat J Osharp))
+  (B : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-- The two scalar laws of the ungraded realization of the restriction of scalars, in the form
 the lifts out of the three sectionwise algebras consume. -/
-theorem restrictScalars_smul_mul_eq {X : Cᵒᵖ}
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.restrictScalars_smul_mul_eq {X : Cᵒᵖ}
     (r : (O ⋙ forget₂ CommRingCat RingCat).obj X)
-    (x y : (B.restrictScalars (toRingCatMap J a)).Total X) : r • x * y = r • (x * y) :=
-  (B.restrictScalars (toRingCatMap J a)).smul_mul_eq r x y
+    (x y : (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).Total X) : r • x * y = r • (x * y) :=
+  (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).smul_mul_eq r x y
 
 /-- The companion of `SheafOfModules.GradedAlgebra.restrictScalars_smul_mul_eq` in the second
 variable. -/
-theorem restrictScalars_mul_smul_eq {X : Cᵒᵖ}
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.restrictScalars_mul_smul_eq {X : Cᵒᵖ}
     (r : (O ⋙ forget₂ CommRingCat RingCat).obj X)
-    (x y : (B.restrictScalars (toRingCatMap J a)).Total X) : x * (r • y) = r • (x * y) :=
-  (B.restrictScalars (toRingCatMap J a)).mul_smul_eq r x y
+    (x y : (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).Total X) : x * (r • y) = r • (x * y) :=
+  (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).mul_smul_eq r x y
 
-variable [Presheaf.IsLocallyInjective J (toRingCatMap J a)]
-  [Presheaf.IsLocallySurjective J (toRingCatMap J a)]
+variable [Presheaf.IsLocallyInjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
+  [Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (κ : (moduleSheafification J a).obj F ⟶ B.piece 1)
+  (κ : (Stacks.PresheafOfModules.moduleSheafification J a).obj F ⟶ B.piece 1)
 
 /-- A degree-one generator of a sheaf of graded algebras, restricted along the sheafification
 unit to a degree-one generator of the restriction of scalars. This is the generator the
 presheaf-level universal property lifts. -/
-noncomputable def restrictGen :
-    F ⟶ (SheafOfModules.forget (toRingCat J Osharp) ⋙
-      PresheafOfModules.restrictScalars (toRingCatMap J a)).obj (B.piece 1) :=
-  sheafifyUnit (toRingCatMap J a) F ≫
-    (SheafOfModules.forget (toRingCat J Osharp) ⋙
-      PresheafOfModules.restrictScalars (toRingCatMap J a)).map κ
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.restrictGen :
+    F ⟶ (SheafOfModules.forget (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ⋙
+      PresheafOfModules.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).obj (B.piece 1) :=
+  Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) F ≫
+    (SheafOfModules.forget (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ⋙
+      PresheafOfModules.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).map κ
 
-theorem restrictGen_app (X : Cᵒᵖ) (s : F.obj X) :
-    PresheafOfModules.Hom.app (restrictGen J a F B κ) X s =
-      κ.val.app X (PresheafOfModules.Hom.app (sheafifyUnit (toRingCatMap J a) F) X s) := rfl
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.restrictGen_app (X : Cᵒᵖ) (s : F.obj X) :
+    PresheafOfModules.Hom.app (Stacks.SheafOfModules.GradedAlgebra.restrictGen J a F B κ) X s =
+      κ.val.app X (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) F) X s) := rfl
 
 /-! #### The tensor algebra -/
 
 /-- The existence statement from which the properties of `tensorLift` are read. -/
-private abbrev tensorLiftEx (X : Cᵒᵖ) :=
-  TensorAlgebra.exists_liftRingHom (restrictScalars_smul_mul_eq J a B)
-    (restrictScalars_mul_smul_eq J a B)
-    ((B.restrictScalars (toRingCatMap J a)).genLin (restrictGen J a F B κ) X)
+private abbrev _root_.Stacks.SheafOfModules.GradedAlgebra.tensorLiftEx (X : Cᵒᵖ) :=
+  Stacks.TensorAlgebra.exists_liftRingHom (Stacks.SheafOfModules.GradedAlgebra.restrictScalars_smul_mul_eq J a B)
+    (Stacks.SheafOfModules.GradedAlgebra.restrictScalars_mul_smul_eq J a B)
+    ((B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).genLin (Stacks.SheafOfModules.GradedAlgebra.restrictGen J a F B κ) X)
 
 /-- The lift of a degree-one generator to a ring homomorphism out of the sectionwise tensor
 algebra, by `TensorAlgebra.lift`. -/
-noncomputable def tensorLift (X : Cᵒᵖ) :
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.tensorLift (X : Cᵒᵖ) :
     TensorAlgebra ((O ⋙ forget₂ CommRingCat RingCat).obj X) (F.obj X) →+*
-      (B.restrictScalars (toRingCatMap J a)).Total X :=
-  (TensorAlgebra.exists_liftRingHom (restrictScalars_smul_mul_eq J a B)
-    (restrictScalars_mul_smul_eq J a B)
-    ((B.restrictScalars (toRingCatMap J a)).genLin (restrictGen J a F B κ) X)).choose
+      (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).Total X :=
+  (Stacks.TensorAlgebra.exists_liftRingHom (Stacks.SheafOfModules.GradedAlgebra.restrictScalars_smul_mul_eq J a B)
+    (Stacks.SheafOfModules.GradedAlgebra.restrictScalars_mul_smul_eq J a B)
+    ((B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).genLin (Stacks.SheafOfModules.GradedAlgebra.restrictGen J a F B κ) X)).choose
 
-theorem tensorLift_ι (X : Cᵒᵖ) (m : F.obj X) :
-    tensorLift J a F B κ X (TensorAlgebra.ι _ m) =
-      (B.restrictScalars (toRingCatMap J a)).incl 1
-        (PresheafOfModules.Hom.app (restrictGen J a F B κ) X m) :=
-  (tensorLiftEx J a F B κ X).choose_spec.1 m
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.tensorLift_ι (X : Cᵒᵖ) (m : F.obj X) :
+    Stacks.SheafOfModules.GradedAlgebra.tensorLift J a F B κ X (TensorAlgebra.ι _ m) =
+      (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).incl 1
+        (PresheafOfModules.Hom.app (Stacks.SheafOfModules.GradedAlgebra.restrictGen J a F B κ) X m) :=
+  (Stacks.SheafOfModules.GradedAlgebra.tensorLiftEx J a F B κ X).choose_spec.1 m
 
-theorem tensorLift_smul (X : Cᵒᵖ) (r : (O ⋙ forget₂ CommRingCat RingCat).obj X)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.tensorLift_smul (X : Cᵒᵖ) (r : (O ⋙ forget₂ CommRingCat RingCat).obj X)
     (z : TensorAlgebra ((O ⋙ forget₂ CommRingCat RingCat).obj X) (F.obj X)) :
-    tensorLift J a F B κ X (r • z) = r • tensorLift J a F B κ X z :=
-  (tensorLiftEx J a F B κ X).choose_spec.2 r z
+    Stacks.SheafOfModules.GradedAlgebra.tensorLift J a F B κ X (r • z) = r • Stacks.SheafOfModules.GradedAlgebra.tensorLift J a F B κ X z :=
+  (Stacks.SheafOfModules.GradedAlgebra.tensorLiftEx J a F B κ X).choose_spec.2 r z
 
 /-- **The presheaf-level universal property of the sectionwise tensor algebra.** This is the
 hypothesis `huniv` of `Stacks.GradedAlgebra.isTensorAlgebra_sheafify`. -/
-theorem existsUnique_tensorUnitalHom :
-    ∃! g : Stacks.GradedAlgebra.UnitalHom (tensorPowGradedAlgebra F).extend
-      (B.restrictScalars (toRingCatMap J a)),
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.existsUnique_tensorUnitalHom :
+    ∃! g : Stacks.GradedAlgebra.UnitalHom (Stacks.PresheafOfModules.tensorPowGradedAlgebra F).extend
+      (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)),
       ∀ (X : Cᵒᵖ) (s : F.obj X),
         PresheafOfModules.Hom.app (g.app 1) X
-            (PresheafOfModules.Hom.app (tensorPowGen F) X s) =
-          κ.val.app X (PresheafOfModules.Hom.app (sheafifyUnit (toRingCatMap J a) F) X s) :=
+            (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.tensorPowGen F) X s) =
+          κ.val.app X (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) F) X s) :=
   Stacks.GradedAlgebra.existsUnique_unitalHom
-    (A := tensorPowGradedAlgebra F) (gen := tensorPowGen F)
+    (A := Stacks.PresheafOfModules.tensorPowGradedAlgebra F) (gen := Stacks.PresheafOfModules.tensorPowGen F)
     (iota := fun X => TensorAlgebra.ι ((O ⋙ forget₂ CommRingCat RingCat).obj X))
-    (lamRestrict := fun f => TensorAlgebra.mapₛₗ
+    (lamRestrict := fun f => Stacks.TensorAlgebra.mapₛₗ
       ((O ⋙ forget₂ CommRingCat RingCat).map f).hom (F.restrictₛₗ f))
-    (Φ := tensorLift J a F B κ)
-    (fun n X => tensorPowSections n F X)
-    (fun _ _ _ _ _ => rfl) (fun _ => rfl) (fun X m => tensorPowGen_coe F X m)
-    (fun n {_ _} f x => tensorPowSections_map n F f x)
-    (tensorLift_ι J a F B κ) (tensorLift_smul J a F B κ)
+    (Φ := Stacks.SheafOfModules.GradedAlgebra.tensorLift J a F B κ)
+    (fun n X => Stacks.PresheafOfModules.tensorPowSections n F X)
+    (fun _ _ _ _ _ => rfl) (fun _ => rfl) (fun X m => Stacks.PresheafOfModules.tensorPowGen_coe F X m)
+    (fun n {_ _} f x => Stacks.PresheafOfModules.tensorPowSections_map n F f x)
+    (Stacks.SheafOfModules.GradedAlgebra.tensorLift_ι J a F B κ) (Stacks.SheafOfModules.GradedAlgebra.tensorLift_smul J a F B κ)
     (fun {_ _} f z => Stacks.GradedAlgebra.lift_naturality
-      (tensorLift_ι J a F B κ) (tensorLift_smul J a F B κ)
-      (fun {_ _} f m => TensorAlgebra.mapₛₗ_ι ((O ⋙ forget₂ CommRingCat RingCat).map f).hom
+      (Stacks.SheafOfModules.GradedAlgebra.tensorLift_ι J a F B κ) (Stacks.SheafOfModules.GradedAlgebra.tensorLift_smul J a F B κ)
+      (fun {_ _} f m => Stacks.TensorAlgebra.mapₛₗ_ι ((O ⋙ forget₂ CommRingCat RingCat).map f).hom
         (F.restrictₛₗ f) m)
-      (fun {_ _} f r => TensorAlgebra.mapₛₗ_algebraMap
+      (fun {_ _} f r => Stacks.TensorAlgebra.mapₛₗ_algebraMap
         ((O ⋙ forget₂ CommRingCat RingCat).map f).hom (F.restrictₛₗ f) r)
-      (fun _ _ h₁ h₂ => TensorAlgebra.ringHom_ext h₁ h₂) f z)
+      (fun _ _ h₁ h₂ => Stacks.TensorAlgebra.ringHom_ext h₁ h₂) f z)
 
 /-! #### The exterior algebra -/
 
 /-- The degree-one generator of the restriction of scalars squares to zero as soon as the
 generator it comes from does. -/
-theorem genLin_sq_eq_zero (hκ : SquareZero κ) (X : Cᵒᵖ) (m : F.obj X) :
-    (B.restrictScalars (toRingCatMap J a)).genLin (restrictGen J a F B κ) X m *
-        (B.restrictScalars (toRingCatMap J a)).genLin (restrictGen J a F B κ) X m = 0 := by
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.genLin_sq_eq_zero (hκ : Stacks.SheafOfModules.GradedAlgebra.SquareZero κ) (X : Cᵒᵖ) (m : F.obj X) :
+    (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).genLin (Stacks.SheafOfModules.GradedAlgebra.restrictGen J a F B κ) X m *
+        (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).genLin (Stacks.SheafOfModules.GradedAlgebra.restrictGen J a F B κ) X m = 0 := by
   rw [Stacks.GradedAlgebra.genLin_apply,
-    (B.restrictScalars (toRingCatMap J a)).incl_mul_incl,
-    show ((B.restrictScalars (toRingCatMap J a)).mul 1 1).app X
-        (PresheafOfModules.Hom.app (restrictGen J a F B κ) X m)
-        (PresheafOfModules.Hom.app (restrictGen J a F B κ) X m) = 0 from
-      hκ X (PresheafOfModules.Hom.app (sheafifyUnit (toRingCatMap J a) F) X m)]
-  exact (B.restrictScalars (toRingCatMap J a)).incl_zero (1 + 1)
+    (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).incl_mul_incl,
+    show ((B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).mul 1 1).app X
+        (PresheafOfModules.Hom.app (Stacks.SheafOfModules.GradedAlgebra.restrictGen J a F B κ) X m)
+        (PresheafOfModules.Hom.app (Stacks.SheafOfModules.GradedAlgebra.restrictGen J a F B κ) X m) = 0 from
+      hκ X (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) F) X m)]
+  exact (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).incl_zero (1 + 1)
 
 /-- The existence statement from which the properties of `exteriorLift` are read. -/
-private abbrev exteriorLiftEx (hκ : SquareZero κ) (X : Cᵒᵖ) :=
-  ExteriorAlgebra.exists_liftRingHom (restrictScalars_smul_mul_eq J a B)
-    (restrictScalars_mul_smul_eq J a B)
-    ((B.restrictScalars (toRingCatMap J a)).genLin (restrictGen J a F B κ) X)
-    (genLin_sq_eq_zero J a F B κ hκ X)
+private abbrev _root_.Stacks.SheafOfModules.GradedAlgebra.exteriorLiftEx (hκ : Stacks.SheafOfModules.GradedAlgebra.SquareZero κ) (X : Cᵒᵖ) :=
+  Stacks.ExteriorAlgebra.exists_liftRingHom (Stacks.SheafOfModules.GradedAlgebra.restrictScalars_smul_mul_eq J a B)
+    (Stacks.SheafOfModules.GradedAlgebra.restrictScalars_mul_smul_eq J a B)
+    ((B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).genLin (Stacks.SheafOfModules.GradedAlgebra.restrictGen J a F B κ) X)
+    (Stacks.SheafOfModules.GradedAlgebra.genLin_sq_eq_zero J a F B κ hκ X)
 
 /-- The lift of a square-zero degree-one generator to a ring homomorphism out of the
 sectionwise exterior algebra, by `ExteriorAlgebra.lift`. -/
-noncomputable def exteriorLift (hκ : SquareZero κ) (X : Cᵒᵖ) :
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.exteriorLift (hκ : Stacks.SheafOfModules.GradedAlgebra.SquareZero κ) (X : Cᵒᵖ) :
     ExteriorAlgebra ((O ⋙ forget₂ CommRingCat RingCat).obj X) (F.obj X) →+*
-      (B.restrictScalars (toRingCatMap J a)).Total X :=
-  (ExteriorAlgebra.exists_liftRingHom (restrictScalars_smul_mul_eq J a B)
-    (restrictScalars_mul_smul_eq J a B)
-    ((B.restrictScalars (toRingCatMap J a)).genLin (restrictGen J a F B κ) X)
-    (genLin_sq_eq_zero J a F B κ hκ X)).choose
+      (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).Total X :=
+  (Stacks.ExteriorAlgebra.exists_liftRingHom (Stacks.SheafOfModules.GradedAlgebra.restrictScalars_smul_mul_eq J a B)
+    (Stacks.SheafOfModules.GradedAlgebra.restrictScalars_mul_smul_eq J a B)
+    ((B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).genLin (Stacks.SheafOfModules.GradedAlgebra.restrictGen J a F B κ) X)
+    (Stacks.SheafOfModules.GradedAlgebra.genLin_sq_eq_zero J a F B κ hκ X)).choose
 
-theorem exteriorLift_ι (hκ : SquareZero κ) (X : Cᵒᵖ) (m : F.obj X) :
-    exteriorLift J a F B κ hκ X (ExteriorAlgebra.ι _ m) =
-      (B.restrictScalars (toRingCatMap J a)).incl 1
-        (PresheafOfModules.Hom.app (restrictGen J a F B κ) X m) :=
-  (exteriorLiftEx J a F B κ hκ X).choose_spec.1 m
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.exteriorLift_ι (hκ : Stacks.SheafOfModules.GradedAlgebra.SquareZero κ) (X : Cᵒᵖ) (m : F.obj X) :
+    Stacks.SheafOfModules.GradedAlgebra.exteriorLift J a F B κ hκ X (ExteriorAlgebra.ι _ m) =
+      (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).incl 1
+        (PresheafOfModules.Hom.app (Stacks.SheafOfModules.GradedAlgebra.restrictGen J a F B κ) X m) :=
+  (Stacks.SheafOfModules.GradedAlgebra.exteriorLiftEx J a F B κ hκ X).choose_spec.1 m
 
-theorem exteriorLift_smul (hκ : SquareZero κ) (X : Cᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.exteriorLift_smul (hκ : Stacks.SheafOfModules.GradedAlgebra.SquareZero κ) (X : Cᵒᵖ)
     (r : (O ⋙ forget₂ CommRingCat RingCat).obj X)
     (z : ExteriorAlgebra ((O ⋙ forget₂ CommRingCat RingCat).obj X) (F.obj X)) :
-    exteriorLift J a F B κ hκ X (r • z) = r • exteriorLift J a F B κ hκ X z :=
-  (exteriorLiftEx J a F B κ hκ X).choose_spec.2 r z
+    Stacks.SheafOfModules.GradedAlgebra.exteriorLift J a F B κ hκ X (r • z) = r • Stacks.SheafOfModules.GradedAlgebra.exteriorLift J a F B κ hκ X z :=
+  (Stacks.SheafOfModules.GradedAlgebra.exteriorLiftEx J a F B κ hκ X).choose_spec.2 r z
 
 /-- **The presheaf-level universal property of the sectionwise exterior algebra.** This is the
 hypothesis `huniv` of `Stacks.GradedAlgebra.isExteriorAlgebra_sheafify`. -/
-theorem existsUnique_exteriorUnitalHom (hκ : SquareZero κ) :
-    ∃! g : Stacks.GradedAlgebra.UnitalHom (extPowGradedAlgebra F).extend
-      (B.restrictScalars (toRingCatMap J a)),
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.existsUnique_exteriorUnitalHom (hκ : Stacks.SheafOfModules.GradedAlgebra.SquareZero κ) :
+    ∃! g : Stacks.GradedAlgebra.UnitalHom (Stacks.PresheafOfModules.extPowGradedAlgebra F).extend
+      (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)),
       ∀ (X : Cᵒᵖ) (s : F.obj X),
         PresheafOfModules.Hom.app (g.app 1) X
-            (PresheafOfModules.Hom.app (extPowGen F) X s) =
-          κ.val.app X (PresheafOfModules.Hom.app (sheafifyUnit (toRingCatMap J a) F) X s) :=
+            (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.extPowGen F) X s) =
+          κ.val.app X (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) F) X s) :=
   Stacks.GradedAlgebra.existsUnique_unitalHom
-    (A := extPowGradedAlgebra F) (gen := extPowGen F)
+    (A := Stacks.PresheafOfModules.extPowGradedAlgebra F) (gen := Stacks.PresheafOfModules.extPowGen F)
     (iota := fun X => ExteriorAlgebra.ι ((O ⋙ forget₂ CommRingCat RingCat).obj X))
-    (lamRestrict := fun f => ExteriorAlgebra.mapₛₗ
+    (lamRestrict := fun f => Stacks.ExteriorAlgebra.mapₛₗ
       ((O ⋙ forget₂ CommRingCat RingCat).map f).hom (F.restrictₛₗ f))
-    (Φ := exteriorLift J a F B κ hκ)
-    (fun n X => extPowSections n F X)
-    (fun _ _ _ _ _ => rfl) (fun _ => rfl) (fun X m => extPowGen_coe F X m)
-    (fun n {_ _} f x => extPowSections_map n F f x)
-    (exteriorLift_ι J a F B κ hκ) (exteriorLift_smul J a F B κ hκ)
+    (Φ := Stacks.SheafOfModules.GradedAlgebra.exteriorLift J a F B κ hκ)
+    (fun n X => Stacks.PresheafOfModules.extPowSections n F X)
+    (fun _ _ _ _ _ => rfl) (fun _ => rfl) (fun X m => Stacks.PresheafOfModules.extPowGen_coe F X m)
+    (fun n {_ _} f x => Stacks.PresheafOfModules.extPowSections_map n F f x)
+    (Stacks.SheafOfModules.GradedAlgebra.exteriorLift_ι J a F B κ hκ) (Stacks.SheafOfModules.GradedAlgebra.exteriorLift_smul J a F B κ hκ)
     (fun {_ _} f z => Stacks.GradedAlgebra.lift_naturality
-      (exteriorLift_ι J a F B κ hκ) (exteriorLift_smul J a F B κ hκ)
-      (fun {_ _} f m => ExteriorAlgebra.mapₛₗ_ι
+      (Stacks.SheafOfModules.GradedAlgebra.exteriorLift_ι J a F B κ hκ) (Stacks.SheafOfModules.GradedAlgebra.exteriorLift_smul J a F B κ hκ)
+      (fun {_ _} f m => Stacks.ExteriorAlgebra.mapₛₗ_ι
         ((O ⋙ forget₂ CommRingCat RingCat).map f).hom (F.restrictₛₗ f) m)
-      (fun {_ _} f r => ExteriorAlgebra.mapₛₗ_algebraMap
+      (fun {_ _} f r => Stacks.ExteriorAlgebra.mapₛₗ_algebraMap
         ((O ⋙ forget₂ CommRingCat RingCat).map f).hom (F.restrictₛₗ f) r)
-      (fun _ _ h₁ h₂ => ExteriorAlgebra.ringHom_ext h₁ h₂) f z)
+      (fun _ _ h₁ h₂ => Stacks.ExteriorAlgebra.ringHom_ext h₁ h₂) f z)
 
 /-! #### The symmetric algebra -/
 
 /-- A pairwise-commuting degree-one generator restricts to one whose image commutes, in the
 form `Stacks.GradedAlgebra.liftTotal` consumes. -/
-theorem genCommutes_restrictGen (hκ : PairwiseCommutes κ) :
-    (B.restrictScalars (toRingCatMap J a)).GenCommutes (restrictGen J a F B κ) :=
-  fun X x y => hκ X (PresheafOfModules.Hom.app (sheafifyUnit (toRingCatMap J a) F) X x)
-    (PresheafOfModules.Hom.app (sheafifyUnit (toRingCatMap J a) F) X y)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.genCommutes_restrictGen (hκ : Stacks.SheafOfModules.GradedAlgebra.PairwiseCommutes κ) :
+    (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).GenCommutes (Stacks.SheafOfModules.GradedAlgebra.restrictGen J a F B κ) :=
+  fun X x y => hκ X (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) F) X x)
+    (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) F) X y)
 
 /-- The lift of a pairwise-commuting degree-one generator to a ring homomorphism out of the
 sectionwise symmetric algebra, by `SymmetricAlgebra.liftComm`. -/
-noncomputable def symmetricLift (hκ : PairwiseCommutes κ) (X : Cᵒᵖ) :
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.symmetricLift (hκ : Stacks.SheafOfModules.GradedAlgebra.PairwiseCommutes κ) (X : Cᵒᵖ) :
     SymmetricAlgebra ((O ⋙ forget₂ CommRingCat RingCat).obj X) (F.obj X) →+*
-      (B.restrictScalars (toRingCatMap J a)).Total X :=
-  SymmetricAlgebra.liftComm (restrictScalars_smul_mul_eq J a B)
-    (restrictScalars_mul_smul_eq J a B)
-    ((B.restrictScalars (toRingCatMap J a)).genLin (restrictGen J a F B κ) X)
-    ((B.restrictScalars (toRingCatMap J a)).genLin_mul_comm (restrictGen J a F B κ)
-      (genCommutes_restrictGen J a F B κ hκ) X)
+      (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).Total X :=
+  Stacks.SymmetricAlgebra.liftComm (Stacks.SheafOfModules.GradedAlgebra.restrictScalars_smul_mul_eq J a B)
+    (Stacks.SheafOfModules.GradedAlgebra.restrictScalars_mul_smul_eq J a B)
+    ((B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).genLin (Stacks.SheafOfModules.GradedAlgebra.restrictGen J a F B κ) X)
+    ((B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).genLin_mul_comm (Stacks.SheafOfModules.GradedAlgebra.restrictGen J a F B κ)
+      (Stacks.SheafOfModules.GradedAlgebra.genCommutes_restrictGen J a F B κ hκ) X)
 
-theorem symmetricLift_ι (hκ : PairwiseCommutes κ) (X : Cᵒᵖ) (m : F.obj X) :
-    symmetricLift J a F B κ hκ X (SymmetricAlgebra.ι _ _ m) =
-      (B.restrictScalars (toRingCatMap J a)).incl 1
-        (PresheafOfModules.Hom.app (restrictGen J a F B κ) X m) :=
-  SymmetricAlgebra.liftComm_ι m
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.symmetricLift_ι (hκ : Stacks.SheafOfModules.GradedAlgebra.PairwiseCommutes κ) (X : Cᵒᵖ) (m : F.obj X) :
+    Stacks.SheafOfModules.GradedAlgebra.symmetricLift J a F B κ hκ X (SymmetricAlgebra.ι _ _ m) =
+      (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).incl 1
+        (PresheafOfModules.Hom.app (Stacks.SheafOfModules.GradedAlgebra.restrictGen J a F B κ) X m) :=
+  Stacks.SymmetricAlgebra.liftComm_ι m
 
-theorem symmetricLift_smul (hκ : PairwiseCommutes κ) (X : Cᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.symmetricLift_smul (hκ : Stacks.SheafOfModules.GradedAlgebra.PairwiseCommutes κ) (X : Cᵒᵖ)
     (r : (O ⋙ forget₂ CommRingCat RingCat).obj X)
     (z : SymmetricAlgebra ((O ⋙ forget₂ CommRingCat RingCat).obj X) (F.obj X)) :
-    symmetricLift J a F B κ hκ X (r • z) = r • symmetricLift J a F B κ hκ X z :=
-  SymmetricAlgebra.liftComm_smul r z
+    Stacks.SheafOfModules.GradedAlgebra.symmetricLift J a F B κ hκ X (r • z) = r • Stacks.SheafOfModules.GradedAlgebra.symmetricLift J a F B κ hκ X z :=
+  Stacks.SymmetricAlgebra.liftComm_smul r z
 
 /-- **The presheaf-level universal property of the sectionwise symmetric algebra.** This is the
 hypothesis `huniv` of `Stacks.GradedAlgebra.isSymmetricAlgebra_sheafify`. -/
-theorem existsUnique_symmetricUnitalHom (hκ : PairwiseCommutes κ) :
-    ∃! g : Stacks.GradedAlgebra.UnitalHom (symPowGradedAlgebra F).extend
-      (B.restrictScalars (toRingCatMap J a)),
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.existsUnique_symmetricUnitalHom (hκ : Stacks.SheafOfModules.GradedAlgebra.PairwiseCommutes κ) :
+    ∃! g : Stacks.GradedAlgebra.UnitalHom (Stacks.PresheafOfModules.symPowGradedAlgebra F).extend
+      (B.restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)),
       ∀ (X : Cᵒᵖ) (s : F.obj X),
         PresheafOfModules.Hom.app (g.app 1) X
-            (PresheafOfModules.Hom.app (symPowGen F) X s) =
-          κ.val.app X (PresheafOfModules.Hom.app (sheafifyUnit (toRingCatMap J a) F) X s) :=
+            (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.symPowGen F) X s) =
+          κ.val.app X (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) F) X s) :=
   Stacks.GradedAlgebra.existsUnique_unitalHom
-    (A := symPowGradedAlgebra F) (gen := symPowGen F)
+    (A := Stacks.PresheafOfModules.symPowGradedAlgebra F) (gen := Stacks.PresheafOfModules.symPowGen F)
     (iota := fun X => SymmetricAlgebra.ι ((O ⋙ forget₂ CommRingCat RingCat).obj X) (F.obj X))
-    (lamRestrict := fun f => SymmetricAlgebra.mapₛₗ
+    (lamRestrict := fun f => Stacks.SymmetricAlgebra.mapₛₗ
       ((O ⋙ forget₂ CommRingCat RingCat).map f).hom (F.restrictₛₗ f))
-    (Φ := symmetricLift J a F B κ hκ)
-    (fun n X => symPowSections n F X)
-    (fun _ _ _ _ _ => rfl) (fun _ => rfl) (fun X m => symPowGen_coe F X m)
-    (fun n {_ _} f x => symPowSections_map n F f x)
-    (symmetricLift_ι J a F B κ hκ) (symmetricLift_smul J a F B κ hκ)
+    (Φ := Stacks.SheafOfModules.GradedAlgebra.symmetricLift J a F B κ hκ)
+    (fun n X => Stacks.PresheafOfModules.symPowSections n F X)
+    (fun _ _ _ _ _ => rfl) (fun _ => rfl) (fun X m => Stacks.PresheafOfModules.symPowGen_coe F X m)
+    (fun n {_ _} f x => Stacks.PresheafOfModules.symPowSections_map n F f x)
+    (Stacks.SheafOfModules.GradedAlgebra.symmetricLift_ι J a F B κ hκ) (Stacks.SheafOfModules.GradedAlgebra.symmetricLift_smul J a F B κ hκ)
     (fun {_ _} f z => Stacks.GradedAlgebra.lift_naturality
-      (symmetricLift_ι J a F B κ hκ) (symmetricLift_smul J a F B κ hκ)
-      (fun {_ _} f m => SymmetricAlgebra.mapₛₗ_ι
+      (Stacks.SheafOfModules.GradedAlgebra.symmetricLift_ι J a F B κ hκ) (Stacks.SheafOfModules.GradedAlgebra.symmetricLift_smul J a F B κ hκ)
+      (fun {_ _} f m => Stacks.SymmetricAlgebra.mapₛₗ_ι
         ((O ⋙ forget₂ CommRingCat RingCat).map f).hom (F.restrictₛₗ f) m)
-      (fun {_ _} f r => SymmetricAlgebra.mapₛₗ_algebraMap
+      (fun {_ _} f r => Stacks.SymmetricAlgebra.mapₛₗ_algebraMap
         ((O ⋙ forget₂ CommRingCat RingCat).map f).hom (F.restrictₛₗ f) r)
-      (fun _ _ h₁ h₂ => SymmetricAlgebra.ringHom_ext h₁ h₂) f z)
+      (fun _ _ h₁ h₂ => Stacks.SymmetricAlgebra.ringHom_ext h₁ h₂) f z)
 
 end Universal
 
@@ -979,7 +979,7 @@ Mathlib's `exteriorPower.zeroEquiv` is the same equivalence in the other directi
 `TensorAlgebra.gradedPieceZeroEquiv` and `SymmetricAlgebra.symmetricPowerZeroEquiv`, and is the
 one for which `PresheafOfModules.extPowZeroIso` below has a `rfl`-level characterization of its
 sections. See the implementation notes. -/
-noncomputable def exteriorPowerZeroEquiv : R ≃ₗ[R] ⋀[R]^0 M :=
+noncomputable def _root_.Stacks.ExteriorAlgebra.exteriorPowerZeroEquiv : R ≃ₗ[R] ⋀[R]^0 M :=
   (LinearEquiv.ofInjective (Algebra.linearMap R (ExteriorAlgebra R M))
       (algebraMap_leftInverse M).injective).trans
     (LinearEquiv.ofEq _ _ (by
@@ -987,8 +987,8 @@ noncomputable def exteriorPowerZeroEquiv : R ≃ₗ[R] ⋀[R]^0 M :=
       exact (Submodule.one_eq_range (R := R) (A := ExteriorAlgebra R M)).symm))
 
 @[simp]
-theorem exteriorPowerZeroEquiv_apply (r : R) :
-    (exteriorPowerZeroEquiv R M r : ExteriorAlgebra R M) = algebraMap R _ r := rfl
+theorem _root_.Stacks.ExteriorAlgebra.exteriorPowerZeroEquiv_apply (r : R) :
+    (Stacks.ExteriorAlgebra.exteriorPowerZeroEquiv R M r : ExteriorAlgebra R M) = algebraMap R _ r := rfl
 
 end ExteriorAlgebra
 
@@ -1001,47 +1001,47 @@ variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 
 /-- `ExteriorAlgebra.exteriorPowerZeroEquiv` with its type spelled at the sections of
 `PresheafOfModules.unit` and of `PresheafOfModules.extPow`. -/
-noncomputable def extPowZeroApp (X : Cᵒᵖ) :
+noncomputable def _root_.Stacks.PresheafOfModules.extPowZeroApp (X : Cᵒᵖ) :
     (PresheafOfModules.unit (O ⋙ forget₂ _ RingCat)).obj X ≃ₗ[(O ⋙ forget₂ _ RingCat).obj X]
-      (extPow 0 F).obj X :=
-  ExteriorAlgebra.exteriorPowerZeroEquiv _ _
+      (Stacks.PresheafOfModules.extPow 0 F).obj X :=
+  Stacks.ExteriorAlgebra.exteriorPowerZeroEquiv _ _
 
 /-- **The zeroth sectionwise exterior power is the free presheaf of modules of rank one.** -/
-noncomputable def extPowZeroIso :
-    PresheafOfModules.unit (O ⋙ forget₂ _ RingCat) ≅ extPow 0 F :=
-  PresheafOfModules.isoMk (fun X => (extPowZeroApp F X).toModuleIso) fun {X Y} f => by
+noncomputable def _root_.Stacks.PresheafOfModules.extPowZeroIso :
+    PresheafOfModules.unit (O ⋙ forget₂ _ RingCat) ≅ Stacks.PresheafOfModules.extPow 0 F :=
+  PresheafOfModules.isoMk (fun X => (Stacks.PresheafOfModules.extPowZeroApp F X).toModuleIso) fun {X Y} f => by
     refine ModuleCat.hom_ext (LinearMap.ext fun r => Subtype.ext ?_)
-    exact (ExteriorAlgebra.mapₛₗ_algebraMap ((O ⋙ forget₂ _ RingCat).map f).hom
+    exact (Stacks.ExteriorAlgebra.mapₛₗ_algebraMap ((O ⋙ forget₂ _ RingCat).map f).hom
       (F.restrictₛₗ f) r).symm
 
 /-- The degree-one identification of the sectionwise tensor powers *is* the degree-one
 generator of the sectionwise tensor algebra. -/
-theorem tensorPowOneIso_hom : (tensorPowOneIso F).hom = tensorPowGen F :=
+theorem _root_.Stacks.PresheafOfModules.tensorPowOneIso_hom : (Stacks.PresheafOfModules.tensorPowOneIso F).hom = Stacks.PresheafOfModules.tensorPowGen F :=
   PresheafOfModules.hom_ext fun _ =>
     ModuleCat.hom_ext (LinearMap.ext fun _ => Subtype.ext rfl)
 
 /-- The inverse of an isomorphism of presheaves of modules recovers `x` from `y = e.hom x`. -/
-private theorem hom_inv_app_eq_of_hom_app_eq {R : Cᵒᵖ ⥤ RingCat.{w}} {M N : PresheafOfModules.{w} R}
+private theorem _root_.Stacks.PresheafOfModules.hom_inv_app_eq_of_hom_app_eq {R : Cᵒᵖ ⥤ RingCat.{w}} {M N : PresheafOfModules.{w} R}
     (e : M ≅ N) {X : Cᵒᵖ} {x : M.obj X} {y : N.obj X}
     (h : PresheafOfModules.Hom.app e.hom X x = y) : PresheafOfModules.Hom.app e.inv X y = x := by
-  rw [← h, ← comp_app_apply, e.hom_inv_id]
+  rw [← h, ← Stacks.PresheafOfModules.comp_app_apply, e.hom_inv_id]
   rfl
 
 /-- The degree-zero identification of the sectionwise tensor powers carries the algebra unit
 back to `1`. -/
-theorem tensorPowZeroIso_inv_one (X : Cᵒᵖ) :
-    PresheafOfModules.Hom.app (tensorPowZeroIso F).inv X ((tensorPowOne F).eval X) =
-      unitOneSection (O ⋙ forget₂ _ RingCat) X :=
-  hom_inv_app_eq_of_hom_app_eq _
+theorem _root_.Stacks.PresheafOfModules.tensorPowZeroIso_inv_one (X : Cᵒᵖ) :
+    PresheafOfModules.Hom.app (Stacks.PresheafOfModules.tensorPowZeroIso F).inv X ((Stacks.PresheafOfModules.tensorPowOne F).eval X) =
+      Stacks.PresheafOfModules.unitOneSection (O ⋙ forget₂ _ RingCat) X :=
+  Stacks.PresheafOfModules.hom_inv_app_eq_of_hom_app_eq _
     (Subtype.ext (map_one (algebraMap ((O ⋙ forget₂ CommRingCat RingCat).obj X)
       (TensorAlgebra ((O ⋙ forget₂ CommRingCat RingCat).obj X) (F.obj X)))))
 
 /-- The degree-zero identification of the sectionwise exterior powers carries the algebra unit
 back to `1`. -/
-theorem extPowZeroIso_inv_one (X : Cᵒᵖ) :
-    PresheafOfModules.Hom.app (extPowZeroIso F).inv X ((extPowOne F).eval X) =
-      unitOneSection (O ⋙ forget₂ _ RingCat) X :=
-  hom_inv_app_eq_of_hom_app_eq _
+theorem _root_.Stacks.PresheafOfModules.extPowZeroIso_inv_one (X : Cᵒᵖ) :
+    PresheafOfModules.Hom.app (Stacks.PresheafOfModules.extPowZeroIso F).inv X ((Stacks.PresheafOfModules.extPowOne F).eval X) =
+      Stacks.PresheafOfModules.unitOneSection (O ⋙ forget₂ _ RingCat) X :=
+  Stacks.PresheafOfModules.hom_inv_app_eq_of_hom_app_eq _
     (Subtype.ext (map_one (algebraMap ((O ⋙ forget₂ CommRingCat RingCat).obj X)
       (ExteriorAlgebra ((O ⋙ forget₂ CommRingCat RingCat).obj X) (F.obj X)))))
 
@@ -1060,41 +1060,41 @@ variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 
 /-- Transport of a local section of a sectionwise tensor power along an equality of degrees does
 not change it, read in the tensor algebra. -/
-theorem eq_mp_tensorPow_coe {m k : ℕ} (hmk : m = k) {Y : Cᵒᵖ} (z : (tensorPow m F).obj Y)
-    (p : ((tensorPow m F).obj Y : Type w) = ((tensorPow k F).obj Y : Type w)) :
-    (tensorPowSections k F Y (Eq.mp p z) :
+theorem _root_.Stacks.PresheafOfModules.eq_mp_tensorPow_coe {m k : ℕ} (hmk : m = k) {Y : Cᵒᵖ} (z : (Stacks.PresheafOfModules.tensorPow m F).obj Y)
+    (p : ((Stacks.PresheafOfModules.tensorPow m F).obj Y : Type w) = ((Stacks.PresheafOfModules.tensorPow k F).obj Y : Type w)) :
+    (Stacks.PresheafOfModules.tensorPowSections k F Y (Eq.mp p z) :
         TensorAlgebra ((O ⋙ forget₂ CommRingCat RingCat).obj Y) (F.obj Y)) =
-      (tensorPowSections m F Y z :
+      (Stacks.PresheafOfModules.tensorPowSections m F Y z :
         TensorAlgebra ((O ⋙ forget₂ CommRingCat RingCat).obj Y) (F.obj Y)) := by
   subst hmk
   rfl
 
 /-- The recursion isomorphism of the sectionwise tensor powers, read on a pure tensor. The
 degrees are variables throughout; see the module docstring for why none of them is a numeral. -/
-theorem tensorPowTensorIso_hom_tmul (i j k : ℕ) (hij : i + j = k) (Y : Cᵒᵖ)
-    (u : (tensorPow i F).obj Y) (ww : (tensorPow j F).obj Y)
-    (p : ((tensorPow (i + j) F).obj Y : Type w) = ((tensorPow k F).obj Y : Type w)) :
-    PresheafOfModules.Hom.app (tensorPowTensorIso F i j k hij).hom Y (u ⊗ₜ ww) =
-      Eq.mp p (((tensorPowGradedAlgebra F).extend.mul (i : ℤ) (j : ℤ)).app Y u ww) := by
+theorem _root_.Stacks.PresheafOfModules.tensorPowTensorIso_hom_tmul (i j k : ℕ) (hij : i + j = k) (Y : Cᵒᵖ)
+    (u : (Stacks.PresheafOfModules.tensorPow i F).obj Y) (ww : (Stacks.PresheafOfModules.tensorPow j F).obj Y)
+    (p : ((Stacks.PresheafOfModules.tensorPow (i + j) F).obj Y : Type w) = ((Stacks.PresheafOfModules.tensorPow k F).obj Y : Type w)) :
+    PresheafOfModules.Hom.app (Stacks.PresheafOfModules.tensorPowTensorIso F i j k hij).hom Y (u ⊗ₜ ww) =
+      Eq.mp p (((Stacks.PresheafOfModules.tensorPowGradedAlgebra F).extend.mul (i : ℤ) (j : ℤ)).app Y u ww) := by
   refine Subtype.ext ?_
-  refine Eq.trans (TensorAlgebra.mulGradedPieceEquivOfEq_tmul i j k hij
-    (tensorPowSections i F Y u) (tensorPowSections j F Y ww)) ?_
-  exact (eq_mp_tensorPow_coe F hij
-    (((tensorPowGradedAlgebra F).extend.mul (i : ℤ) (j : ℤ)).app Y u ww) p).symm
+  refine Eq.trans (Stacks.TensorAlgebra.mulGradedPieceEquivOfEq_tmul i j k hij
+    (Stacks.PresheafOfModules.tensorPowSections i F Y u) (Stacks.PresheafOfModules.tensorPowSections j F Y ww)) ?_
+  exact (Stacks.PresheafOfModules.eq_mp_tensorPow_coe F hij
+    (((Stacks.PresheafOfModules.tensorPowGradedAlgebra F).extend.mul (i : ℤ) (j : ℤ)).app Y u ww) p).symm
 
 /-- The inverse recursion isomorphism of the sectionwise tensor powers, read on the product of
 two homogeneous local sections. -/
-theorem tensorPowIsoTensor_hom_eq_mp (i j k : ℕ) (hij : i + j = k) (Y : Cᵒᵖ)
-    (u : (tensorPow i F).obj Y) (ww : (tensorPow j F).obj Y)
-    (p : ((tensorPow (i + j) F).obj Y : Type w) = ((tensorPow k F).obj Y : Type w)) :
-    PresheafOfModules.Hom.app (tensorPowIsoTensor F i j k hij).hom Y
-        (Eq.mp p (((tensorPowGradedAlgebra F).extend.mul (i : ℤ) (j : ℤ)).app Y u ww)) =
+theorem _root_.Stacks.PresheafOfModules.tensorPowIsoTensor_hom_eq_mp (i j k : ℕ) (hij : i + j = k) (Y : Cᵒᵖ)
+    (u : (Stacks.PresheafOfModules.tensorPow i F).obj Y) (ww : (Stacks.PresheafOfModules.tensorPow j F).obj Y)
+    (p : ((Stacks.PresheafOfModules.tensorPow (i + j) F).obj Y : Type w) = ((Stacks.PresheafOfModules.tensorPow k F).obj Y : Type w)) :
+    PresheafOfModules.Hom.app (Stacks.PresheafOfModules.tensorPowIsoTensor F i j k hij).hom Y
+        (Eq.mp p (((Stacks.PresheafOfModules.tensorPowGradedAlgebra F).extend.mul (i : ℤ) (j : ℤ)).app Y u ww)) =
       u ⊗ₜ ww := by
   refine Eq.trans (congrArg (fun z => PresheafOfModules.Hom.app
-      (tensorPowIsoTensor F i j k hij).hom Y z)
-    (tensorPowTensorIso_hom_tmul F i j k hij Y u ww p).symm) ?_
-  exact PresheafOfModules.hom_congr_apply'
-    (tensorPowTensorIso F i j k hij).hom_inv_id Y (u ⊗ₜ ww)
+      (Stacks.PresheafOfModules.tensorPowIsoTensor F i j k hij).hom Y z)
+    (Stacks.PresheafOfModules.tensorPowTensorIso_hom_tmul F i j k hij Y u ww p).symm) ?_
+  exact Stacks.PresheafOfModules.hom_congr_apply'
+    (Stacks.PresheafOfModules.tensorPowTensorIso F i j k hij).hom_inv_id Y (u ⊗ₜ ww)
 
 end Recursion
 
@@ -1111,62 +1111,62 @@ open CategoryTheory.Sheaf PresheafOfModules
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {O : Cᵒᵖ ⥤ CommRingCat.{w}} {Osharp : Sheaf J CommRingCat.{w}} (a : O ⟶ Osharp.obj)
-  [Presheaf.IsLocallyInjective J (toRingCatMap J a)]
-  [Presheaf.IsLocallySurjective J (toRingCatMap J a)]
+  [Presheaf.IsLocallyInjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
+  [Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
   (F : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat))
 
 /-- **The `e0` hypothesis of `SheafOfModules.tensorPowerSheafifyIso`** for the family of
 sectionwise tensor powers: the sheafification of the zeroth tensor power is the structure
 sheaf. -/
-noncomputable def sheafifyTensorPowZeroIso :
-    (moduleSheafification J a).obj (tensorPow 0 F) ≅ SheafOfModules.unit (toRingCat J Osharp) :=
-  (moduleSheafification J a).mapIso (tensorPowZeroIso F).symm ≪≫
-    sheafificationObjUnitIso (toRingCatMap J a)
+noncomputable def _root_.Stacks.SheafOfModules.sheafifyTensorPowZeroIso :
+    (Stacks.PresheafOfModules.moduleSheafification J a).obj (Stacks.PresheafOfModules.tensorPow 0 F) ≅ SheafOfModules.unit (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) :=
+  (Stacks.PresheafOfModules.moduleSheafification J a).mapIso (Stacks.PresheafOfModules.tensorPowZeroIso F).symm ≪≫
+    Stacks.PresheafOfModules.sheafificationObjUnitIso (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)
 
 /-- The `e0` hypothesis of `SheafOfModules.tensorPowerSheafifyIso` for the family of
 sectionwise exterior powers. -/
-noncomputable def sheafifyExtPowZeroIso :
-    (moduleSheafification J a).obj (extPow 0 F) ≅ SheafOfModules.unit (toRingCat J Osharp) :=
-  (moduleSheafification J a).mapIso (extPowZeroIso F).symm ≪≫
-    sheafificationObjUnitIso (toRingCatMap J a)
+noncomputable def _root_.Stacks.SheafOfModules.sheafifyExtPowZeroIso :
+    (Stacks.PresheafOfModules.moduleSheafification J a).obj (Stacks.PresheafOfModules.extPow 0 F) ≅ SheafOfModules.unit (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) :=
+  (Stacks.PresheafOfModules.moduleSheafification J a).mapIso (Stacks.PresheafOfModules.extPowZeroIso F).symm ≪≫
+    Stacks.PresheafOfModules.sheafificationObjUnitIso (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)
 
 /-- The sheafified comparison with the structure sheaf, read on the unit image of a section of
 `P` whose image under the inverse of `e` is the unit section, is `1`. -/
-private theorem sheafifyZeroIso_hom_one
+private theorem _root_.Stacks.SheafOfModules.sheafifyZeroIso_hom_one
     {P : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat)}
     (e : PresheafOfModules.unit (O ⋙ forget₂ CommRingCat RingCat) ≅ P) (U : Cᵒᵖ) (z : P.obj U)
     (hz : PresheafOfModules.Hom.app e.inv U z =
-      unitOneSection (O ⋙ forget₂ CommRingCat RingCat) U) :
-    ((moduleSheafification J a).mapIso e.symm ≪≫
-        sheafificationObjUnitIso (toRingCatMap J a)).hom.val.app U
-      (PresheafOfModules.Hom.app (moduleSheafificationUnit J a P) U z) =
-      (1 : (toRingCat J Osharp).obj.obj U) := by
-  change (sheafificationObjUnitIso (toRingCatMap J a)).hom.val.app U
-      (((moduleSheafification J a).map e.inv).val.app U
-        (PresheafOfModules.Hom.app (moduleSheafificationUnit J a P) U z)) = _
-  rw [unit_naturality_apply, hz]
-  exact (sheafificationObjUnitIso_hom_unit (toRingCatMap J a) U
-    (unitOneSection (O ⋙ forget₂ CommRingCat RingCat) U)).trans
-      (map_one ((toRingCatMap J a).app U).hom)
+      Stacks.PresheafOfModules.unitOneSection (O ⋙ forget₂ CommRingCat RingCat) U) :
+    ((Stacks.PresheafOfModules.moduleSheafification J a).mapIso e.symm ≪≫
+        Stacks.PresheafOfModules.sheafificationObjUnitIso (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).hom.val.app U
+      (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.moduleSheafificationUnit J a P) U z) =
+      (1 : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) := by
+  change (Stacks.PresheafOfModules.sheafificationObjUnitIso (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).hom.val.app U
+      (((Stacks.PresheafOfModules.moduleSheafification J a).map e.inv).val.app U
+        (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.moduleSheafificationUnit J a P) U z)) = _
+  rw [Stacks.PresheafOfModules.unit_naturality_apply, hz]
+  exact (Stacks.PresheafOfModules.sheafificationObjUnitIso_hom_unit (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) U
+    (Stacks.PresheafOfModules.unitOneSection (O ⋙ forget₂ CommRingCat RingCat) U)).trans
+      (map_one ((Stacks.CategoryTheory.Sheaf.toRingCatMap J a).app U).hom)
 
 /-- **The degree-zero identification of the sheafified sectionwise tensor algebra takes the
 algebra unit to `1`.** This is the `tensorPieceIso_zero` field of the bundle. -/
-theorem sheafifyTensorPowZeroIso_hom_one (U : Cᵒᵖ) :
-    (sheafifyTensorPowZeroIso J a F).hom.val.app U
-        (PresheafOfModules.Hom.app (moduleSheafificationUnit J a (tensorPow 0 F)) U
-          ((tensorPowOne F).eval U)) =
-      (1 : (toRingCat J Osharp).obj.obj U) :=
-  sheafifyZeroIso_hom_one J a _ U _ (tensorPowZeroIso_inv_one F U)
+theorem _root_.Stacks.SheafOfModules.sheafifyTensorPowZeroIso_hom_one (U : Cᵒᵖ) :
+    (Stacks.SheafOfModules.sheafifyTensorPowZeroIso J a F).hom.val.app U
+        (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.moduleSheafificationUnit J a (Stacks.PresheafOfModules.tensorPow 0 F)) U
+          ((Stacks.PresheafOfModules.tensorPowOne F).eval U)) =
+      (1 : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) :=
+  Stacks.SheafOfModules.sheafifyZeroIso_hom_one J a _ U _ (Stacks.PresheafOfModules.tensorPowZeroIso_inv_one F U)
 
 /-- **The degree-zero identification of the sheafified sectionwise exterior algebra takes the
 algebra unit to `1`.** This is the `exteriorPieceIso_zero_one` field of the bundle. -/
-theorem sheafifyExtPowZeroIso_hom_one (U : Cᵒᵖ) :
-    (sheafifyExtPowZeroIso J a F).hom.val.app U
-        (PresheafOfModules.Hom.app (moduleSheafificationUnit J a (extPow 0 F)) U
-          ((extPowOne F).eval U)) =
-      (1 : (toRingCat J Osharp).obj.obj U) :=
-  sheafifyZeroIso_hom_one J a _ U _ (extPowZeroIso_inv_one F U)
+theorem _root_.Stacks.SheafOfModules.sheafifyExtPowZeroIso_hom_one (U : Cᵒᵖ) :
+    (Stacks.SheafOfModules.sheafifyExtPowZeroIso J a F).hom.val.app U
+        (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.moduleSheafificationUnit J a (Stacks.PresheafOfModules.extPow 0 F)) U
+          ((Stacks.PresheafOfModules.extPowOne F).eval U)) =
+      (1 : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) :=
+  Stacks.SheafOfModules.sheafifyZeroIso_hom_one J a _ U _ (Stacks.PresheafOfModules.extPowZeroIso_inv_one F U)
 
 end LowDegrees
 
@@ -1184,95 +1184,95 @@ open CategoryTheory.Sheaf CategoryTheory.Limits PresheafOfModules
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {O : Cᵒᵖ ⥤ CommRingCat.{w}} {Osharp : Sheaf J CommRingCat.{w}} (a : O ⟶ Osharp.obj)
-  [Presheaf.IsLocallyInjective J (toRingCatMap J a)]
-  [Presheaf.IsLocallySurjective J (toRingCatMap J a)]
+  [Presheaf.IsLocallyInjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
+  [Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
   (F : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat))
 
 /-- Countable coproducts of sheaves of modules, stated directly: instance search for
 `HasColimit (Discrete.functor _)` in `SheafOfModules` times out under Lean v4.35.0. -/
-local instance : HasColimitsOfShape (Discrete ℕ) (SheafOfModules.{w} (toRingCat J Osharp)) :=
-  haveI := PresheafOfModules.hasColimitsOfShape (toRingCat J Osharp).obj (Discrete ℕ)
+local instance _root_.Stacks.SheafOfModules.instHasColimitsOfShapeDiscreteNatToRingCat_1 : HasColimitsOfShape (Discrete ℕ) (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) :=
+  haveI := PresheafOfModules.hasColimitsOfShape (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj (Discrete ℕ)
   SheafOfModules.instHasColimitsOfShapeOfPresheafOfModulesObjFunctorOppositeRingCatIsSheaf
-    (toRingCat J Osharp) (Discrete ℕ)
+    (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) (Discrete ℕ)
 
 /-- **The tensor-algebra universal property of the sheafified sectionwise tensor algebra.** -/
-theorem isTensorAlgebra_sectionwiseTensorAlgebra :
-    GradedAlgebra.IsTensorAlgebra (sectionwiseTensorAlgebra J a F)
-      (sectionwiseTensorAlgebraGen J a F) :=
-  (tensorPowGradedAlgebra F).extend.isTensorAlgebra_sheafify (toRingCatMap J a)
-    (tensorPowGen F) fun B κ => GradedAlgebra.existsUnique_tensorUnitalHom J a F B κ
+theorem _root_.Stacks.SheafOfModules.isTensorAlgebra_sectionwiseTensorAlgebra :
+    Stacks.SheafOfModules.GradedAlgebra.IsTensorAlgebra (Stacks.SheafOfModules.sectionwiseTensorAlgebra J a F)
+      (Stacks.SheafOfModules.sectionwiseTensorAlgebraGen J a F) :=
+  (Stacks.PresheafOfModules.tensorPowGradedAlgebra F).extend.isTensorAlgebra_sheafify (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)
+    (Stacks.PresheafOfModules.tensorPowGen F) fun B κ => Stacks.SheafOfModules.GradedAlgebra.existsUnique_tensorUnitalHom J a F B κ
 
 /-- **The exterior-algebra universal property of the sheafified sectionwise exterior
 algebra.** -/
-theorem isExteriorAlgebra_sectionwiseExteriorAlgebra :
-    GradedAlgebra.IsExteriorAlgebra (sectionwiseExteriorAlgebra J a F)
-      (sectionwiseExteriorAlgebraGen J a F) :=
-  (extPowGradedAlgebra F).extend.isExteriorAlgebra_sheafify (toRingCatMap J a)
-    (extPowGen F) (fun X x => extPowGen_sq_eq_zero F X x)
-    fun B κ hκ => GradedAlgebra.existsUnique_exteriorUnitalHom J a F B κ hκ
+theorem _root_.Stacks.SheafOfModules.isExteriorAlgebra_sectionwiseExteriorAlgebra :
+    Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (Stacks.SheafOfModules.sectionwiseExteriorAlgebra J a F)
+      (Stacks.SheafOfModules.sectionwiseExteriorAlgebraGen J a F) :=
+  (Stacks.PresheafOfModules.extPowGradedAlgebra F).extend.isExteriorAlgebra_sheafify (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)
+    (Stacks.PresheafOfModules.extPowGen F) (fun X x => Stacks.PresheafOfModules.extPowGen_sq_eq_zero F X x)
+    fun B κ hκ => Stacks.SheafOfModules.GradedAlgebra.existsUnique_exteriorUnitalHom J a F B κ hκ
 
 /-- **The symmetric-algebra universal property of the sheafified sectionwise symmetric
 algebra.** -/
-theorem isSymmetricAlgebra_sectionwiseSymmetricAlgebra :
-    GradedAlgebra.IsSymmetricAlgebra (sectionwiseSymmetricAlgebra J a F)
-      (sectionwiseSymmetricAlgebraGen J a F) :=
-  (symPowGradedAlgebra F).extend.isSymmetricAlgebra_sheafify (toRingCatMap J a)
-    (symPowGen F) (fun X _ _ => symPowMul_self_comm F 1 X _ _)
-    fun B κ hκ => GradedAlgebra.existsUnique_symmetricUnitalHom J a F B κ hκ
+theorem _root_.Stacks.SheafOfModules.isSymmetricAlgebra_sectionwiseSymmetricAlgebra :
+    Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra (Stacks.SheafOfModules.sectionwiseSymmetricAlgebra J a F)
+      (Stacks.SheafOfModules.sectionwiseSymmetricAlgebraGen J a F) :=
+  (Stacks.PresheafOfModules.symPowGradedAlgebra F).extend.isSymmetricAlgebra_sheafify (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)
+    (Stacks.PresheafOfModules.symPowGen F) (fun X _ _ => Stacks.PresheafOfModules.symPowMul_self_comm F 1 X _ _)
+    fun B κ hκ => Stacks.SheafOfModules.GradedAlgebra.existsUnique_symmetricUnitalHom J a F B κ hκ
 
 /-- **The identification of the degree-`n` piece of the sheafified sectionwise tensor algebra
 with the `n`-fold tensor power.** -/
-noncomputable def sectionwiseTensorPieceIso (n : ℕ) :
-    (sectionwiseTensorAlgebra J a F).piece (n : ℤ) ≅
-      tensorPower J ((moduleSheafification J a).obj F) n :=
-  tensorPowerSheafifyIso J a (Q := fun k => tensorPow k F)
-    (sheafifyTensorPowZeroIso J a F) (sheafifyTensorPowOneIso J a F)
-    (fun k => tensorPowRecursionIso F k) n
+noncomputable def _root_.Stacks.SheafOfModules.sectionwiseTensorPieceIso (n : ℕ) :
+    (Stacks.SheafOfModules.sectionwiseTensorAlgebra J a F).piece (n : ℤ) ≅
+      Stacks.SheafOfModules.tensorPower J ((Stacks.PresheafOfModules.moduleSheafification J a).obj F) n :=
+  Stacks.SheafOfModules.tensorPowerSheafifyIso J a (Q := fun k => Stacks.PresheafOfModules.tensorPow k F)
+    (Stacks.SheafOfModules.sheafifyTensorPowZeroIso J a F) (Stacks.SheafOfModules.sheafifyTensorPowOneIso J a F)
+    (fun k => Stacks.SheafOfModules.tensorPowRecursionIso F k) n
 
 /-- The degree-one identification is inverse to the degree-one generator. -/
-theorem sectionwiseTensorPieceIso_one :
-    sectionwiseTensorAlgebraGen J a F ≫ (sectionwiseTensorPieceIso J a F 1).hom =
-      𝟙 ((moduleSheafification J a).obj F) := by
-  have h : sectionwiseTensorAlgebraGen J a F ≫ (sectionwiseTensorPieceIso J a F 1).hom =
-      (moduleSheafification J a).map ((tensorPowOneIso F).hom ≫ (tensorPowOneIso F).inv) := by
-    rw [Functor.map_comp, tensorPowOneIso_hom]
+theorem _root_.Stacks.SheafOfModules.sectionwiseTensorPieceIso_one :
+    Stacks.SheafOfModules.sectionwiseTensorAlgebraGen J a F ≫ (Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F 1).hom =
+      𝟙 ((Stacks.PresheafOfModules.moduleSheafification J a).obj F) := by
+  have h : Stacks.SheafOfModules.sectionwiseTensorAlgebraGen J a F ≫ (Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F 1).hom =
+      (Stacks.PresheafOfModules.moduleSheafification J a).map ((Stacks.PresheafOfModules.tensorPowOneIso F).hom ≫ (Stacks.PresheafOfModules.tensorPowOneIso F).inv) := by
+    rw [Functor.map_comp, Stacks.PresheafOfModules.tensorPowOneIso_hom]
     rfl
-  rw [h, (tensorPowOneIso F).hom_inv_id]
-  exact (moduleSheafification J a).map_id F
+  rw [h, (Stacks.PresheafOfModules.tensorPowOneIso F).hom_inv_id]
+  exact (Stacks.PresheafOfModules.moduleSheafification J a).map_id F
 
 /-- The degree-zero identification takes the algebra unit to `1`. -/
-theorem sectionwiseTensorPieceIso_zero (U : Cᵒᵖ) :
-    (sectionwiseTensorPieceIso J a F 0).hom.val.app U
-        ((sectionwiseTensorAlgebra J a F).one.eval U) =
-      (1 : (toRingCat J Osharp).obj.obj U) :=
-  sheafifyTensorPowZeroIso_hom_one J a F U
+theorem _root_.Stacks.SheafOfModules.sectionwiseTensorPieceIso_zero (U : Cᵒᵖ) :
+    (Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F 0).hom.val.app U
+        ((Stacks.SheafOfModules.sectionwiseTensorAlgebra J a F).one.eval U) =
+      (1 : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) :=
+  Stacks.SheafOfModules.sheafifyTensorPowZeroIso_hom_one J a F U
 
 /-- The degree-zero identification of the exterior algebra. -/
-noncomputable def sectionwiseExteriorPieceZeroIso :
-    (sectionwiseExteriorAlgebra J a F).piece 0 ≅
-      tensorPower J ((moduleSheafification J a).obj F) 0 :=
-  sheafifyExtPowZeroIso J a F
+noncomputable def _root_.Stacks.SheafOfModules.sectionwiseExteriorPieceZeroIso :
+    (Stacks.SheafOfModules.sectionwiseExteriorAlgebra J a F).piece 0 ≅
+      Stacks.SheafOfModules.tensorPower J ((Stacks.PresheafOfModules.moduleSheafification J a).obj F) 0 :=
+  Stacks.SheafOfModules.sheafifyExtPowZeroIso J a F
 
 /-- The degree-zero identification of the exterior algebra takes the algebra unit to `1`. -/
-theorem sectionwiseExteriorPieceZeroIso_one (U : Cᵒᵖ) :
-    (sectionwiseExteriorPieceZeroIso J a F).hom.val.app U
-        ((sectionwiseExteriorAlgebra J a F).one.eval U) =
-      (1 : (toRingCat J Osharp).obj.obj U) :=
-  sheafifyExtPowZeroIso_hom_one J a F U
+theorem _root_.Stacks.SheafOfModules.sectionwiseExteriorPieceZeroIso_one (U : Cᵒᵖ) :
+    (Stacks.SheafOfModules.sectionwiseExteriorPieceZeroIso J a F).hom.val.app U
+        ((Stacks.SheafOfModules.sectionwiseExteriorAlgebra J a F).one.eval U) =
+      (1 : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) :=
+  Stacks.SheafOfModules.sheafifyExtPowZeroIso_hom_one J a F U
 
 /-- The direct-sum comparison of the tensor powers with the homogeneous pieces. -/
-noncomputable def sectionwiseTensorDirectSumIso :
-    (∐ fun n : ℕ => tensorPower J ((moduleSheafification J a).obj F) n) ≅
-      (∐ fun n : ℕ => (sectionwiseTensorAlgebra J a F).piece (n : ℤ)) :=
-  Sigma.mapIso fun n => (sectionwiseTensorPieceIso J a F n).symm
+noncomputable def _root_.Stacks.SheafOfModules.sectionwiseTensorDirectSumIso :
+    (∐ fun n : ℕ => Stacks.SheafOfModules.tensorPower J ((Stacks.PresheafOfModules.moduleSheafification J a).obj F) n) ≅
+      (∐ fun n : ℕ => (Stacks.SheafOfModules.sectionwiseTensorAlgebra J a F).piece (n : ℤ)) :=
+  Sigma.mapIso fun n => (Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F n).symm
 
-theorem sectionwiseTensorDirectSumIso_ι (n : ℕ) :
-    Sigma.ι (fun m : ℕ => tensorPower J ((moduleSheafification J a).obj F) m) n ≫
-        (sectionwiseTensorDirectSumIso J a F).hom =
-      (sectionwiseTensorPieceIso J a F n).inv ≫
-        Sigma.ι (fun m : ℕ => (sectionwiseTensorAlgebra J a F).piece (m : ℤ)) n :=
-  Sigma.ι_mapIso_hom (fun m => (sectionwiseTensorPieceIso J a F m).symm) n
+theorem _root_.Stacks.SheafOfModules.sectionwiseTensorDirectSumIso_ι (n : ℕ) :
+    Sigma.ι (fun m : ℕ => Stacks.SheafOfModules.tensorPower J ((Stacks.PresheafOfModules.moduleSheafification J a).obj F) m) n ≫
+        (Stacks.SheafOfModules.sectionwiseTensorDirectSumIso J a F).hom =
+      (Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F n).inv ≫
+        Sigma.ι (fun m : ℕ => (Stacks.SheafOfModules.sectionwiseTensorAlgebra J a F).piece (m : ℤ)) n :=
+  Sigma.ι_mapIso_hom (fun m => (Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F m).symm) n
 
 
 /-- **Multiplication by a degree-one generator is tensor concatenation under the canonical
@@ -1280,124 +1280,124 @@ homogeneous identifications.** This is the `tensorPieceIso_mul_left` field of th
 is the one field whose two sides are compared on arbitrary local sections rather than on unit
 images: both lift on a covering sieve, and
 `tensorPowerSheafifyIso_add_two_unit` settles the lifts. -/
-theorem sectionwiseTensorPieceIso_mul_left_piece (n : ℕ) (U : Cᵒᵖ)
-    (s : ((moduleSheafification J a).obj F).val.obj U)
-    (x : ((sectionwiseTensorAlgebra J a F).piece ((n + 1 : ℕ) : ℤ)).val.obj U) :
-    (sectionwiseTensorPieceIso J a F (n + 2)).hom.val.app U
+theorem _root_.Stacks.SheafOfModules.sectionwiseTensorPieceIso_mul_left_piece (n : ℕ) (U : Cᵒᵖ)
+    (s : ((Stacks.PresheafOfModules.moduleSheafification J a).obj F).val.obj U)
+    (x : ((Stacks.SheafOfModules.sectionwiseTensorAlgebra J a F).piece ((n + 1 : ℕ) : ℤ)).val.obj U) :
+    (Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F (n + 2)).hom.val.app U
         (Eq.mp (congrArg (fun k : ℤ =>
-            (((sectionwiseTensorAlgebra J a F).piece k).val.obj U : Type w))
+            (((Stacks.SheafOfModules.sectionwiseTensorAlgebra J a F).piece k).val.obj U : Type w))
             (show (1 : ℤ) + ((n + 1 : ℕ) : ℤ) = ((n + 2 : ℕ) : ℤ) by omega))
-          (((sectionwiseTensorAlgebra J a F).mul 1 ((n + 1 : ℕ) : ℤ)).app U
-            ((sectionwiseTensorAlgebraGen J a F).val.app U s) x)) =
+          (((Stacks.SheafOfModules.sectionwiseTensorAlgebra J a F).mul 1 ((n + 1 : ℕ) : ℤ)).app U
+            ((Stacks.SheafOfModules.sectionwiseTensorAlgebraGen J a F).val.app U s) x)) =
       ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-      (PresheafOfModules.tensorObj ((moduleSheafification J a).obj F).val (tensorPower J
-          ((moduleSheafification J a).obj F) (n + 1)).val)).app U
+      (Stacks.PresheafOfModules.tensorObj ((Stacks.PresheafOfModules.moduleSheafification J a).obj F).val (Stacks.SheafOfModules.tensorPower J
+          ((Stacks.PresheafOfModules.moduleSheafification J a).obj F) (n + 1)).val)).app U
         (s ⊗ₜ[Osharp.obj.obj U]
-          (sectionwiseTensorPieceIso J a F (n + 1)).hom.val.app U x) := by
+          (Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F (n + 1)).hom.val.app U x) := by
   refine Stacks.eq_of_isSeparated
-    (tensorPower J ((moduleSheafification J a).obj F) (n + 2))
-    (J.intersection_covering (Stacks.liftSieve_mem (toRingCatMap J a) F s)
-      (Stacks.liftSieve_mem (toRingCatMap J a) (tensorPow (n + 1) F) x)) ?_
+    (Stacks.SheafOfModules.tensorPower J ((Stacks.PresheafOfModules.moduleSheafification J a).obj F) (n + 2))
+    (J.intersection_covering (Stacks.liftSieve_mem (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) F s)
+      (Stacks.liftSieve_mem (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) (Stacks.PresheafOfModules.tensorPow (n + 1) F) x)) ?_
   rintro Y f ⟨⟨s₁, hs₁⟩, ⟨y₁, hy₁⟩⟩
   obtain ⟨s₀, hs⟩ : ∃ s₀ : F.obj (op Y),
-      PresheafOfModules.Hom.app (sheafifyUnit (toRingCatMap J a) F) (op Y) s₀ =
-        ((moduleSheafification J a).obj F).val.map f.op s := ⟨s₁, hs₁⟩
-  obtain ⟨y₀, hy⟩ : ∃ y₀ : (tensorPow (n + 1) F).obj (op Y),
-      PresheafOfModules.Hom.app (sheafifyUnit (toRingCatMap J a) (tensorPow (n + 1) F))
+      PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) F) (op Y) s₀ =
+        ((Stacks.PresheafOfModules.moduleSheafification J a).obj F).val.map f.op s := ⟨s₁, hs₁⟩
+  obtain ⟨y₀, hy⟩ : ∃ y₀ : (Stacks.PresheafOfModules.tensorPow (n + 1) F).obj (op Y),
+      PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) (Stacks.PresheafOfModules.tensorPow (n + 1) F))
           (op Y) y₀ =
-        ((sectionwiseTensorAlgebra J a F).piece ((n + 1 : ℕ) : ℤ)).val.map f.op
+        ((Stacks.SheafOfModules.sectionwiseTensorAlgebra J a F).piece ((n + 1 : ℕ) : ℤ)).val.map f.op
           x := ⟨y₁, hy₁⟩
-  have hx1 := (tensorPowGradedAlgebra F).extend.sheafifyGen_lift (toRingCatMap J a)
-    (tensorPowGen F) f.op s s₀ hs
-  have hz := tensorPowIsoTensor_hom_eq_mp F 1 (n + 1) (n + 2) (by omega) (op Y)
-    (PresheafOfModules.Hom.app (tensorPowGen F) (op Y) s₀) y₀
+  have hx1 := (Stacks.PresheafOfModules.tensorPowGradedAlgebra F).extend.sheafifyGen_lift (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)
+    (Stacks.PresheafOfModules.tensorPowGen F) f.op s s₀ hs
+  have hz := Stacks.PresheafOfModules.tensorPowIsoTensor_hom_eq_mp F 1 (n + 1) (n + 2) (by omega) (op Y)
+    (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.tensorPowGen F) (op Y) s₀) y₀
     (congrArg (fun l : ℤ =>
-      ((Stacks.GradedAlgebra.extendFamily (fun k => tensorPow k F) l).obj (op Y) : Type w))
+      ((Stacks.GradedAlgebra.extendFamily (fun k => Stacks.PresheafOfModules.tensorPow k F) l).obj (op Y) : Type w))
       (show (1 : ℤ) + ((n + 1 : ℕ) : ℤ) = ((n + 2 : ℕ) : ℤ) by omega))
   -- the degree-one identification carries the generator back to the local lift
-  have he1 : (sheafifyTensorPowOneIso J a F).hom.val.app (op Y)
-      (PresheafOfModules.Hom.app (sheafifyUnit (toRingCatMap J a) (tensorPow 1 F)) (op Y)
-        (PresheafOfModules.Hom.app (tensorPowGen F) (op Y) s₀)) =
-      PresheafOfModules.Hom.app (sheafifyUnit (toRingCatMap J a) F) (op Y) s₀ := by
-    refine Eq.trans (unit_naturality_apply (tensorPowOneIso F).inv (op Y) _) ?_
+  have he1 : (Stacks.SheafOfModules.sheafifyTensorPowOneIso J a F).hom.val.app (op Y)
+      (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) (Stacks.PresheafOfModules.tensorPow 1 F)) (op Y)
+        (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.tensorPowGen F) (op Y) s₀)) =
+      PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) F) (op Y) s₀ := by
+    refine Eq.trans (Stacks.PresheafOfModules.unit_naturality_apply (Stacks.PresheafOfModules.tensorPowOneIso F).inv (op Y) _) ?_
     refine congrArg (fun z => PresheafOfModules.Hom.app
-      (sheafifyUnit (toRingCatMap J a) F) (op Y) z) ?_
-    rw [← tensorPowOneIso_hom, ← comp_app_apply, (tensorPowOneIso F).hom_inv_id]
+      (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) F) (op Y) z) ?_
+    rw [← Stacks.PresheafOfModules.tensorPowOneIso_hom, ← Stacks.PresheafOfModules.comp_app_apply, (Stacks.PresheafOfModules.tensorPowOneIso F).hom_inv_id]
     rfl
   -- restrict the left-hand side and read it on unit images
   refine Eq.trans (PresheafOfModules.naturality_apply
-      (sectionwiseTensorPieceIso J a F (n + 2)).hom.val f.op _).symm ?_
+      (Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F (n + 2)).hom.val f.op _).symm ?_
   refine Eq.trans (congrArg
-    (fun z => (sectionwiseTensorPieceIso J a F (n + 2)).hom.val.app (op Y) z)
-    (Stacks.GradedAlgebra.map_eq_mp_mul (toRingCatMap J a) (tensorPowGradedAlgebra F).extend
+    (fun z => (Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F (n + 2)).hom.val.app (op Y) z)
+    (Stacks.GradedAlgebra.map_eq_mp_mul (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) (Stacks.PresheafOfModules.tensorPowGradedAlgebra F).extend
       1 ((n + 1 : ℕ) : ℤ) ((n + 2 : ℕ) : ℤ) (by omega) f.op _ x
-      (PresheafOfModules.Hom.app (tensorPowGen F) (op Y) s₀) y₀ hx1 hy)) ?_
-  rw [show sectionwiseTensorPieceIso J a F (n + 2) =
-      tensorPowerSheafifyIso J a (Q := fun k => tensorPow k F)
-        (sheafifyTensorPowZeroIso J a F)
-        (sheafifyTensorPowOneIso J a F)
-        (fun k => tensorPowRecursionIso F k) (n + 2) from rfl]
-  have hkey := tensorPowerSheafifyIso_add_two_unit J a
-    (Q := fun k => tensorPow k F) (F := (moduleSheafification J a).obj F)
-    (sheafifyTensorPowZeroIso J a F) (sheafifyTensorPowOneIso J a F)
-    (fun k => tensorPowRecursionIso F k) n (op Y) _
-    (PresheafOfModules.Hom.app (tensorPowGen F) (op Y) s₀) y₀ hz
+      (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.tensorPowGen F) (op Y) s₀) y₀ hx1 hy)) ?_
+  rw [show Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F (n + 2) =
+      Stacks.SheafOfModules.tensorPowerSheafifyIso J a (Q := fun k => Stacks.PresheafOfModules.tensorPow k F)
+        (Stacks.SheafOfModules.sheafifyTensorPowZeroIso J a F)
+        (Stacks.SheafOfModules.sheafifyTensorPowOneIso J a F)
+        (fun k => Stacks.SheafOfModules.tensorPowRecursionIso F k) (n + 2) from rfl]
+  have hkey := Stacks.SheafOfModules.tensorPowerSheafifyIso_add_two_unit J a
+    (Q := fun k => Stacks.PresheafOfModules.tensorPow k F) (F := (Stacks.PresheafOfModules.moduleSheafification J a).obj F)
+    (Stacks.SheafOfModules.sheafifyTensorPowZeroIso J a F) (Stacks.SheafOfModules.sheafifyTensorPowOneIso J a F)
+    (fun k => Stacks.SheafOfModules.tensorPowRecursionIso F k) n (op Y) _
+    (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.tensorPowGen F) (op Y) s₀) y₀ hz
   refine Eq.trans hkey ?_
   -- restrict the right-hand side
   refine Eq.trans ?_ (PresheafOfModules.naturality_apply
     ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-      (PresheafOfModules.tensorObj ((moduleSheafification J a).obj F).val (tensorPower J
-          ((moduleSheafification J a).obj F) (n + 1)).val)) f.op _)
+      (Stacks.PresheafOfModules.tensorObj ((Stacks.PresheafOfModules.moduleSheafification J a).obj F).val (Stacks.SheafOfModules.tensorPower J
+          ((Stacks.PresheafOfModules.moduleSheafification J a).obj F) (n + 1)).val)) f.op _)
   refine congrArg (fun z => PresheafOfModules.Hom.app
     ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-      (PresheafOfModules.tensorObj ((moduleSheafification J a).obj F).val (tensorPower J
-          ((moduleSheafification J a).obj F) (n + 1)).val)) (op Y) z) ?_
-  change _ = (PresheafOfModules.tensorObj ((moduleSheafification J a).obj F).val
-      (tensorPower J ((moduleSheafification J a).obj F) (n + 1)).val).restrictₛₗ
-    f.op (s ⊗ₜ (sectionwiseTensorPieceIso J a F (n + 1)).hom.val.app U x)
-  rw [tensorObj_restrictₛₗ_tmul, he1]
-  have h1 : (((moduleSheafification J a).obj F).val.restrictₛₗ f.op) s =
-      PresheafOfModules.Hom.app (sheafifyUnit (toRingCatMap J a) F) (op Y) s₀ := hs.symm
-  have h2 : ((tensorPower J ((moduleSheafification J a).obj F)
+      (Stacks.PresheafOfModules.tensorObj ((Stacks.PresheafOfModules.moduleSheafification J a).obj F).val (Stacks.SheafOfModules.tensorPower J
+          ((Stacks.PresheafOfModules.moduleSheafification J a).obj F) (n + 1)).val)) (op Y) z) ?_
+  change _ = (Stacks.PresheafOfModules.tensorObj ((Stacks.PresheafOfModules.moduleSheafification J a).obj F).val
+      (Stacks.SheafOfModules.tensorPower J ((Stacks.PresheafOfModules.moduleSheafification J a).obj F) (n + 1)).val).restrictₛₗ
+    f.op (s ⊗ₜ (Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F (n + 1)).hom.val.app U x)
+  rw [Stacks.PresheafOfModules.tensorObj_restrictₛₗ_tmul, he1]
+  have h1 : (((Stacks.PresheafOfModules.moduleSheafification J a).obj F).val.restrictₛₗ f.op) s =
+      PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J a) F) (op Y) s₀ := hs.symm
+  have h2 : ((Stacks.SheafOfModules.tensorPower J ((Stacks.PresheafOfModules.moduleSheafification J a).obj F)
           (n + 1)).val.restrictₛₗ f.op)
-        ((sectionwiseTensorPieceIso J a F (n + 1)).hom.val.app U x) =
-      (tensorPowerSheafifyIso J a (Q := fun k => tensorPow k F)
-          (sheafifyTensorPowZeroIso J a F)
-          (sheafifyTensorPowOneIso J a F)
-          (fun k => tensorPowRecursionIso F k) (n + 1)).hom.val.app (op Y)
-        (PresheafOfModules.Hom.app (moduleSheafificationUnit J a (tensorPow (n + 1) F)) (op Y)
+        ((Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F (n + 1)).hom.val.app U x) =
+      (Stacks.SheafOfModules.tensorPowerSheafifyIso J a (Q := fun k => Stacks.PresheafOfModules.tensorPow k F)
+          (Stacks.SheafOfModules.sheafifyTensorPowZeroIso J a F)
+          (Stacks.SheafOfModules.sheafifyTensorPowOneIso J a F)
+          (fun k => Stacks.SheafOfModules.tensorPowRecursionIso F k) (n + 1)).hom.val.app (op Y)
+        (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.moduleSheafificationUnit J a (Stacks.PresheafOfModules.tensorPow (n + 1) F)) (op Y)
           y₀) := by
     refine Eq.trans (PresheafOfModules.naturality_apply
-      (sectionwiseTensorPieceIso J a F (n + 1)).hom.val f.op x).symm ?_
+      (Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F (n + 1)).hom.val f.op x).symm ?_
     exact congrArg (fun z =>
-      (sectionwiseTensorPieceIso J a F (n + 1)).hom.val.app (op Y) z) hy.symm
+      (Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F (n + 1)).hom.val.app (op Y) z) hy.symm
   rw [h1, h2]
 
 /-- `SheafOfModules.sectionwiseTensorPieceIso_mul_left_piece` with the second factor taken in
 the tensor power rather than in the homogeneous piece: this is the `tensorPieceIso_mul_left`
 field of the bundle verbatim. -/
-theorem sectionwiseTensorPieceIso_mul_left (n : ℕ) (U : Cᵒᵖ)
-    (s : ((moduleSheafification J a).obj F).val.obj U)
-    (x : (tensorPower J ((moduleSheafification J a).obj F) (n + 1)).val.obj U) :
-    (sectionwiseTensorPieceIso J a F (n + 2)).hom.val.app U
+theorem _root_.Stacks.SheafOfModules.sectionwiseTensorPieceIso_mul_left (n : ℕ) (U : Cᵒᵖ)
+    (s : ((Stacks.PresheafOfModules.moduleSheafification J a).obj F).val.obj U)
+    (x : (Stacks.SheafOfModules.tensorPower J ((Stacks.PresheafOfModules.moduleSheafification J a).obj F) (n + 1)).val.obj U) :
+    (Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F (n + 2)).hom.val.app U
         (Eq.mp (congrArg (fun k : ℤ =>
-            (((sectionwiseTensorAlgebra J a F).piece k).val.obj U : Type w))
+            (((Stacks.SheafOfModules.sectionwiseTensorAlgebra J a F).piece k).val.obj U : Type w))
             (show (1 : ℤ) + ((n + 1 : ℕ) : ℤ) = ((n + 2 : ℕ) : ℤ) by omega))
-          (((sectionwiseTensorAlgebra J a F).mul 1 ((n + 1 : ℕ) : ℤ)).app U
-            ((sectionwiseTensorAlgebraGen J a F).val.app U s)
-            ((sectionwiseTensorPieceIso J a F (n + 1)).inv.val.app U x))) =
+          (((Stacks.SheafOfModules.sectionwiseTensorAlgebra J a F).mul 1 ((n + 1 : ℕ) : ℤ)).app U
+            ((Stacks.SheafOfModules.sectionwiseTensorAlgebraGen J a F).val.app U s)
+            ((Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F (n + 1)).inv.val.app U x))) =
       ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-      (PresheafOfModules.tensorObj ((moduleSheafification J a).obj F).val (tensorPower J
-          ((moduleSheafification J a).obj F) (n + 1)).val)).app U
+      (Stacks.PresheafOfModules.tensorObj ((Stacks.PresheafOfModules.moduleSheafification J a).obj F).val (Stacks.SheafOfModules.tensorPower J
+          ((Stacks.PresheafOfModules.moduleSheafification J a).obj F) (n + 1)).val)).app U
         (s ⊗ₜ[Osharp.obj.obj U] x) := by
-  refine Eq.trans (sectionwiseTensorPieceIso_mul_left_piece J a F n U s
-    ((sectionwiseTensorPieceIso J a F (n + 1)).inv.val.app U x)) ?_
+  refine Eq.trans (Stacks.SheafOfModules.sectionwiseTensorPieceIso_mul_left_piece J a F n U s
+    ((Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F (n + 1)).inv.val.app U x)) ?_
   refine congrArg (fun z => PresheafOfModules.Hom.app
     ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-      (PresheafOfModules.tensorObj ((moduleSheafification J a).obj F).val (tensorPower J
-          ((moduleSheafification J a).obj F) (n + 1)).val)) U
+      (Stacks.PresheafOfModules.tensorObj ((Stacks.PresheafOfModules.moduleSheafification J a).obj F).val (Stacks.SheafOfModules.tensorPower J
+          ((Stacks.PresheafOfModules.moduleSheafification J a).obj F) (n + 1)).val)) U
     (s ⊗ₜ[Osharp.obj.obj U] z)) ?_
-  exact hom_congr_app_apply (sectionwiseTensorPieceIso J a F (n + 1)).inv_hom_id U x
+  exact Stacks.SheafOfModules.hom_congr_app_apply (Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F (n + 1)).inv_hom_id U x
 
 /-- **The tensor, exterior and symmetric algebras of a sheaf of modules exist.** The three
 algebras of Stacks Section 17.21, their three universal properties, the identification of the
@@ -1408,39 +1408,39 @@ sheafification of an arbitrary presheaf of modules.
 Each of the three algebras is the degreewise sheafification of its sectionwise counterpart; the
 two quotient maps are not extra data but the homomorphisms the tensor algebra's universal
 property produces from the exterior and symmetric generators. -/
-noncomputable def tensorExteriorSymmetricAlgebras :
-    TensorExteriorSymmetricAlgebras J ((moduleSheafification J a).obj F) where
-  tensor := sectionwiseTensorAlgebra J a F
-  tensorGenerator := sectionwiseTensorAlgebraGen J a F
-  tensor_isTensorAlgebra := isTensorAlgebra_sectionwiseTensorAlgebra J a F
-  tensorPieceIso := sectionwiseTensorPieceIso J a F
-  tensorPieceIso_one := sectionwiseTensorPieceIso_one J a F
-  tensorPieceIso_zero := sectionwiseTensorPieceIso_zero J a F
-  tensorPieceIso_mul_left := sectionwiseTensorPieceIso_mul_left J a F
-  tensorDirectSumIso := sectionwiseTensorDirectSumIso J a F
-  tensorDirectSumIso_ι := sectionwiseTensorDirectSumIso_ι J a F
+noncomputable def _root_.Stacks.SheafOfModules.tensorExteriorSymmetricAlgebras :
+    Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J ((Stacks.PresheafOfModules.moduleSheafification J a).obj F) where
+  tensor := Stacks.SheafOfModules.sectionwiseTensorAlgebra J a F
+  tensorGenerator := Stacks.SheafOfModules.sectionwiseTensorAlgebraGen J a F
+  tensor_isTensorAlgebra := Stacks.SheafOfModules.isTensorAlgebra_sectionwiseTensorAlgebra J a F
+  tensorPieceIso := Stacks.SheafOfModules.sectionwiseTensorPieceIso J a F
+  tensorPieceIso_one := Stacks.SheafOfModules.sectionwiseTensorPieceIso_one J a F
+  tensorPieceIso_zero := Stacks.SheafOfModules.sectionwiseTensorPieceIso_zero J a F
+  tensorPieceIso_mul_left := Stacks.SheafOfModules.sectionwiseTensorPieceIso_mul_left J a F
+  tensorDirectSumIso := Stacks.SheafOfModules.sectionwiseTensorDirectSumIso J a F
+  tensorDirectSumIso_ι := Stacks.SheafOfModules.sectionwiseTensorDirectSumIso_ι J a F
   tensorPiece_eq_zero_of_neg _ hn U x :=
-    sectionwiseTensorAlgebra_piece_eq_zero_of_neg J a F hn U x
-  exterior := sectionwiseExteriorAlgebra J a F
-  exteriorGenerator := sectionwiseExteriorAlgebraGen J a F
-  exterior_isExteriorAlgebra := isExteriorAlgebra_sectionwiseExteriorAlgebra J a F
-  exteriorPieceIso_zero := sectionwiseExteriorPieceZeroIso J a F
-  exteriorPieceIso_zero_one := sectionwiseExteriorPieceZeroIso_one J a F
+    Stacks.SheafOfModules.sectionwiseTensorAlgebra_piece_eq_zero_of_neg J a F hn U x
+  exterior := Stacks.SheafOfModules.sectionwiseExteriorAlgebra J a F
+  exteriorGenerator := Stacks.SheafOfModules.sectionwiseExteriorAlgebraGen J a F
+  exterior_isExteriorAlgebra := Stacks.SheafOfModules.isExteriorAlgebra_sectionwiseExteriorAlgebra J a F
+  exteriorPieceIso_zero := Stacks.SheafOfModules.sectionwiseExteriorPieceZeroIso J a F
+  exteriorPieceIso_zero_one := Stacks.SheafOfModules.sectionwiseExteriorPieceZeroIso_one J a F
   exteriorPiece_eq_zero_of_neg _ hn U x :=
-    sectionwiseExteriorAlgebra_piece_eq_zero_of_neg J a F hn U x
-  symmetric := sectionwiseSymmetricAlgebra J a F
-  symmetricGenerator := sectionwiseSymmetricAlgebraGen J a F
-  symmetric_isSymmetricAlgebra := isSymmetricAlgebra_sectionwiseSymmetricAlgebra J a F
+    Stacks.SheafOfModules.sectionwiseExteriorAlgebra_piece_eq_zero_of_neg J a F hn U x
+  symmetric := Stacks.SheafOfModules.sectionwiseSymmetricAlgebra J a F
+  symmetricGenerator := Stacks.SheafOfModules.sectionwiseSymmetricAlgebraGen J a F
+  symmetric_isSymmetricAlgebra := Stacks.SheafOfModules.isSymmetricAlgebra_sectionwiseSymmetricAlgebra J a F
   symmetricPiece_eq_zero_of_neg _ hn U x :=
-    sectionwiseSymmetricAlgebra_piece_eq_zero_of_neg J a F hn U x
-  tensorToExterior := (isTensorAlgebra_sectionwiseTensorAlgebra J a F).descAny
-    (sectionwiseExteriorAlgebra J a F) (sectionwiseExteriorAlgebraGen J a F)
-  tensorToExterior_extends := (isTensorAlgebra_sectionwiseTensorAlgebra J a F).descAny_extends
-    (sectionwiseExteriorAlgebra J a F) (sectionwiseExteriorAlgebraGen J a F)
-  tensorToSymmetric := (isTensorAlgebra_sectionwiseTensorAlgebra J a F).descAny
-    (sectionwiseSymmetricAlgebra J a F) (sectionwiseSymmetricAlgebraGen J a F)
-  tensorToSymmetric_extends := (isTensorAlgebra_sectionwiseTensorAlgebra J a F).descAny_extends
-    (sectionwiseSymmetricAlgebra J a F) (sectionwiseSymmetricAlgebraGen J a F)
+    Stacks.SheafOfModules.sectionwiseSymmetricAlgebra_piece_eq_zero_of_neg J a F hn U x
+  tensorToExterior := (Stacks.SheafOfModules.isTensorAlgebra_sectionwiseTensorAlgebra J a F).descAny
+    (Stacks.SheafOfModules.sectionwiseExteriorAlgebra J a F) (Stacks.SheafOfModules.sectionwiseExteriorAlgebraGen J a F)
+  tensorToExterior_extends := (Stacks.SheafOfModules.isTensorAlgebra_sectionwiseTensorAlgebra J a F).descAny_extends
+    (Stacks.SheafOfModules.sectionwiseExteriorAlgebra J a F) (Stacks.SheafOfModules.sectionwiseExteriorAlgebraGen J a F)
+  tensorToSymmetric := (Stacks.SheafOfModules.isTensorAlgebra_sectionwiseTensorAlgebra J a F).descAny
+    (Stacks.SheafOfModules.sectionwiseSymmetricAlgebra J a F) (Stacks.SheafOfModules.sectionwiseSymmetricAlgebraGen J a F)
+  tensorToSymmetric_extends := (Stacks.SheafOfModules.isTensorAlgebra_sectionwiseTensorAlgebra J a F).descAny_extends
+    (Stacks.SheafOfModules.sectionwiseSymmetricAlgebra J a F) (Stacks.SheafOfModules.sectionwiseSymmetricAlgebraGen J a F)
 
 /-- **The bundle of Stacks Section 17.21 is inhabited** for the sheafification of any presheaf
 of modules.
@@ -1452,9 +1452,9 @@ For a sheaf of modules `G` given in advance, take `O := Osharp.obj` and `a := �
 modules is not proved here; a consumer that needs the bundle at `G` on the nose should either
 use `SheafOfModules.TensorExteriorSymmetricAlgebras.tensorAlgebraIso` and its companions, which
 is what makes the bundle a hypothesis rather than a chosen term, or supply that transport. -/
-theorem nonempty_tensorExteriorSymmetricAlgebras :
-    Nonempty (TensorExteriorSymmetricAlgebras J ((moduleSheafification J a).obj F)) :=
-  ⟨tensorExteriorSymmetricAlgebras J a F⟩
+theorem _root_.Stacks.SheafOfModules.nonempty_tensorExteriorSymmetricAlgebras :
+    Nonempty (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J ((Stacks.PresheafOfModules.moduleSheafification J a).obj F)) :=
+  ⟨Stacks.SheafOfModules.tensorExteriorSymmetricAlgebras J a F⟩
 
 end Inhabitant
 

@@ -45,6 +45,7 @@ quasi-compactness of an empty scheme over the integers,
 * [Stacks Project, Tag 01ZA](https://stacks.math.columbia.edu/tag/01ZA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -52,30 +53,32 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **Absolute Noetherian approximation.**  A quasi-compact and quasi-separated scheme `S` is
 the inverse limit of an inverse system of schemes over a directed set whose transition
 morphisms are affine and whose every stage is of finite type over the integers. -/
 @[stacks 01ZA]
-theorem exists_isLimit_affine_locallyOfFiniteType (S : Scheme.{u}) [CompactSpace S]
+theorem exists_isLimit_affine_locallyOfFiniteType (S : AlgebraicGeometry.Scheme.{u}) [CompactSpace S]
     [QuasiSeparatedSpace S] :
     ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
-      (F : Iᵒᵈ ⥤ Scheme.{u}) (c : (Functor.const Iᵒᵈ).obj S ⟶ F),
-      (∀ {i j : Iᵒᵈ} (f : i ⟶ j), IsAffineHom (F.map f)) ∧
-      (∀ i, LocallyOfFiniteType (terminal.from (F.obj i))) ∧
-      (∀ i, QuasiCompact (terminal.from (F.obj i))) ∧
+      (F : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}) (c : (Functor.const Iᵒᵈ).obj S ⟶ F),
+      (∀ {i j : Iᵒᵈ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (F.map f)) ∧
+      (∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (F.obj i))) ∧
+      (∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (F.obj i))) ∧
       Nonempty (IsLimit (Cone.mk S c)) := by
-  have : IsEmpty ((⊥ : S.Opens) : Scheme.{u}) := inferInstanceAs (IsEmpty (∅ : Set S))
-  have : ∀ {i j : PUnit.{u + 1}ᵒᵈ} (f : i ⟶ j), IsAffineHom ((botDiagram S).map f) :=
-    fun _ ↦ inferInstanceAs (IsAffineHom (𝟙 _))
-  have : ∀ i, LocallyOfFiniteType (terminal.from ((botDiagram S).obj i)) :=
-    fun _ ↦ locallyOfFiniteType_terminal_from_of_isEmpty ((⊥ : S.Opens) : Scheme.{u})
-  have : ∀ i, QuasiCompact (terminal.from ((botDiagram S).obj i)) :=
-    fun _ ↦ quasiCompact_terminal_from_of_isEmpty ((⊥ : S.Opens) : Scheme.{u})
+  have : IsEmpty ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u}) := inferInstanceAs (IsEmpty (∅ : Set S))
+  have : ∀ {i j : PUnit.{u + 1}ᵒᵈ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom ((botDiagram S).map f) :=
+    fun _ ↦ inferInstanceAs (AlgebraicGeometry.IsAffineHom (𝟙 _))
+  have : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((botDiagram S).obj i)) :=
+    fun _ ↦ locallyOfFiniteType_terminal_from_of_isEmpty ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u})
+  have : ∀ i, AlgebraicGeometry.QuasiCompact (terminal.from ((botDiagram S).obj i)) :=
+    fun _ ↦ quasiCompact_terminal_from_of_isEmpty ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u})
   obtain ⟨Q⟩ := FiniteTypeApproximation.nonempty_of_isLimit (botDiagram S) S ⊥ (𝟙 _)
-    (isLimitConstConePUnit ((⊥ : S.Opens) : Scheme.{u}))
+    (isLimitConstConePUnit ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u}))
   exact ⟨Q.indexType, Q.indexPreorder, Q.indexNonempty, Q.indexDirected, Q.ambient,
     Q.ambientCone, Q.transition_affine, Q.locallyOfFiniteType, Q.quasiCompact,
     ⟨Q.ambientCone_isLimit⟩⟩
@@ -85,3 +88,4 @@ end Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

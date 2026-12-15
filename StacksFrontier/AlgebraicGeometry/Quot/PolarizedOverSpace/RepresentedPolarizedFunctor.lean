@@ -42,17 +42,19 @@ inside the arguments of `AlgebraicGeometry.Space.representedModulePullbackCompIs
 kernel then unfolds.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A pseudofunctor out of a locally discrete bicategory sends every invertible `2`-morphism to a
 transport. -/
-theorem _root_.CategoryTheory.map₂Iso_inv_toNatTrans_app_of_locallyDiscrete {C : Type*}
+theorem _root_.Stacks.CategoryTheory.map₂Iso_inv_toNatTrans_app_of_locallyDiscrete {C : Type*}
     [Category C] (G : Pseudofunctor (LocallyDiscrete C) Cat) {a b : LocallyDiscrete C}
     {φ ψ : a ⟶ b} (e : φ ≅ ψ) (M : G.obj a) :
     (G.map₂Iso e).inv.toNatTrans.app M =
@@ -64,7 +66,7 @@ theorem _root_.CategoryTheory.map₂Iso_inv_toNatTrans_app_of_locallyDiscrete {C
   rfl
 
 /-- The composition comparison of a composite of pseudofunctors, at an object. -/
-theorem _root_.CategoryTheory.comp_mapComp_inv_app_of_locallyDiscrete {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.comp_mapComp_inv_app_of_locallyDiscrete {C D : Type*} [Category C]
     [Category D] (F : Pseudofunctor (LocallyDiscrete C) (LocallyDiscrete D))
     (G : Pseudofunctor (LocallyDiscrete D) Cat) {a b c : LocallyDiscrete C} (φ : a ⟶ b)
     (ψ : b ⟶ c) (M : G.obj (F.obj a)) :
@@ -75,18 +77,18 @@ theorem _root_.CategoryTheory.comp_mapComp_inv_app_of_locallyDiscrete {C D : Typ
 
 /-- The inverse of the `2`-isomorphism of `Cat` attached to the inverse of a natural
 isomorphism. -/
-theorem _root_.CategoryTheory.Cat.Hom.isoMk_symm_inv_toNatTrans.{v₀, u₀} {C D : Type u₀}
+theorem _root_.Stacks.CategoryTheory.Cat.Hom.isoMk_symm_inv_toNatTrans.{v₀, u₀} {C D : Type u₀}
     [Category.{v₀} C] [Category.{v₀} D] {F G : C ⥤ D} (e : F ≅ G) :
     (Cat.Hom.isoMk (F := G) (G := F) e.symm).inv.toNatTrans = e.hom :=
   rfl
 
 /-- Two transports between the same objects agree. -/
-theorem _root_.CategoryTheory.comp_eqToHom_eq {C : Type*} [Category C] {X Y Z : C} (e : X ⟶ Y)
+theorem _root_.Stacks.CategoryTheory.comp_eqToHom_eq {C : Type*} [Category C] {X Y Z : C} (e : X ⟶ Y)
     (p q : Y = Z) : e ≫ eqToHom p = e ≫ eqToHom q :=
   rfl
 
 /-- Transports along equalities of objects with themselves cancel. -/
-theorem _root_.CategoryTheory.eqToHom_self_comp_comp_eqToHom_self {C : Type*} [Category C] {X Y : C}
+theorem _root_.Stacks.CategoryTheory.eqToHom_self_comp_comp_eqToHom_self {C : Type*} [Category C] {X Y : C}
     (p : X = X) (e : X ⟶ Y) (q : Y = Y) : eqToHom p ≫ e ≫ eqToHom q = e := by
   rw [eqToHom_refl, eqToHom_refl, Category.id_comp, Category.comp_id]
 
@@ -105,13 +107,13 @@ theorem eq_id_of_comp_self {P : PolarizedFamily B} (e : P ⟶ P) (hb : e.baseMap
   subst hb ht
   injection h2 with _ _ h3
   have h4 := congrArg Iso.hom h3
-  change ((Scheme.Modules.pullbackComp (𝟙 P.total) (𝟙 P.total)).symm.app P.lineBundle ≪≫
-      (Scheme.Modules.pullback (𝟙 P.total)).mapIso φ ≪≫ φ).hom =
-    ((Scheme.Modules.pullbackComp (𝟙 P.total) (𝟙 P.total)).symm.app P.lineBundle ≪≫
-      (Scheme.Modules.pullback (𝟙 P.total)).mapIso φ ≪≫
-        (Scheme.Modules.pullbackId P.total).app P.lineBundle).hom at h4
+  change ((AlgebraicGeometry.Scheme.Modules.pullbackComp (𝟙 P.total) (𝟙 P.total)).symm.app P.lineBundle ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (𝟙 P.total)).mapIso φ ≪≫ φ).hom =
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (𝟙 P.total) (𝟙 P.total)).symm.app P.lineBundle ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (𝟙 P.total)).mapIso φ ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackId P.total).app P.lineBundle).hom at h4
   simp only [Iso.trans_hom, Iso.cancel_iso_hom_left] at h4
-  have h5 : φ = (Scheme.Modules.pullbackId P.total).app P.lineBundle := Iso.ext h4
+  have h5 : φ = (AlgebraicGeometry.Scheme.Modules.pullbackId P.total).app P.lineBundle := Iso.ext h4
   subst h5
   rfl
 
@@ -138,11 +140,11 @@ theorem arrowModules_mapComp_inv_app_eq {X Y Z : Arrow (Site B)}
         (fun k => ((Space.modulesPseudofunctor B integerBase (hZ B)).map k).toFunctor.obj M)
         (obj_ext_of_isDiscrete
           (((arrowSpace B).op.toPseudofunctor).mapComp g.op.toLoc f.op.toLoc).hom).symm) := by
-  refine (_root_.CategoryTheory.comp_mapComp_inv_app_of_locallyDiscrete
+  refine (CategoryTheory.comp_mapComp_inv_app_of_locallyDiscrete
     ((arrowSpace B).op.toPseudofunctor) (Space.modulesPseudofunctor B integerBase (hZ B))
     g.op.toLoc f.op.toLoc M).trans ?_
   exact congrArg (fun x => _ ≫ x)
-    (_root_.CategoryTheory.map₂Iso_inv_toNatTrans_app_of_locallyDiscrete
+    (CategoryTheory.map₂Iso_inv_toNatTrans_app_of_locallyDiscrete
       (Space.modulesPseudofunctor B integerBase (hZ B))
       (((arrowSpace B).op.toPseudofunctor).mapComp g.op.toLoc f.op.toLoc) M)
 
@@ -168,7 +170,7 @@ theorem modulesPseudofunctor_mapComp_inv_app_arrowSpace {X Y Z : Arrow (Site B)}
       (Space.representedSpaceMap B integerBase (hZ B) g.left)
   refine (congrArg (fun e => NatTrans.app (Cat.Hom₂.toNatTrans (Iso.inv e)) M) h3).trans ?_
   exact congrArg (fun x => NatTrans.app x M)
-    (_root_.CategoryTheory.Cat.Hom.isoMk_symm_inv_toNatTrans
+    (CategoryTheory.Cat.Hom.isoMk_symm_inv_toNatTrans
       (Space.modulePullbackCompIso B integerBase (hZ B)
         (Space.representedSpaceMap B integerBase (hZ B) f.left)
         (Space.representedSpaceMap B integerBase (hZ B) g.left)))
@@ -205,7 +207,7 @@ theorem arrowModules_mapComp_inv_app {X Y Z : Arrow (Site B)}
   refine (arrowModules_mapComp_inv_app_eq B f g M).trans ?_
   refine (congrArg (fun x => x ≫ _)
     (modulesPseudofunctor_mapComp_inv_app_arrowSpace B f g M)).trans ?_
-  exact (_root_.CategoryTheory.comp_eqToHom_eq _ _ _).trans
+  exact (CategoryTheory.comp_eqToHom_eq _ _ _).trans
     (representedModulePullbackCompIso_hom_app_eq B f g M).symm
 
 /-- The inverse image of `arrowModules` along a morphism of arrows is the inverse image along the
@@ -223,7 +225,7 @@ theorem arrowModules_map_map {X Y : Arrow (Site B)} (a : X ⟶ Y)
       (Space.modulePullback B integerBase (hZ B)
         (Space.representedSpaceMap B integerBase (hZ B) a.left)).map x :=
   (Functor.congr_hom (arrowModules_map_toFunctor B a) x).trans
-    (_root_.CategoryTheory.eqToHom_self_comp_comp_eqToHom_self _ _ _)
+    (CategoryTheory.eqToHom_self_comp_comp_eqToHom_self _ _ _)
 
 section CompLaw
 
@@ -248,3 +250,4 @@ end PolarizedOverSpace
 end AlgebraicGeometry
 
 end
+end Stacks

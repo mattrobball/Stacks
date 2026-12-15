@@ -71,9 +71,10 @@ over the formal space.
 * [Stacks Project, Tag 0AIA](https://stacks.math.columbia.edu/tag/0AIA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ w₁ w₂ u
 
@@ -224,7 +225,7 @@ theorem isUniversalColimit_formalSpectrumDiagram
     (hR : TopologicalRing.IsWeaklyPreAdmissible R) (D : QuotientSystem 𝔅 S hS R) :
     IsUniversalColimit (colimit.cocone (formalSpectrumDiagram D)) :=
   let _ : IsFiltered (WeakIdeals R) := isFiltered_weakIdeals hR
-  sheaf_filteredColimit_isUniversalColimit (BigFppfOver.topology 𝔅 S hS)
+  CategoryTheory.Limits.sheaf_filteredColimit_isUniversalColimit (BigFppfOver.topology 𝔅 S hS)
     (formalSpectrumDiagram D)
 
 variable (D : QuotientSystem 𝔅 S hS R)
@@ -234,7 +235,7 @@ variable (D : QuotientSystem 𝔅 S hS R)
 spectrum to the quotient stages. -/
 noncomputable abbrev stageBaseChangeDiagram :
     WeakIdeals R ⥤ Sheaf (BigFppfOver.topology 𝔅 S hS) (Type (u + 1)) :=
-  baseChangeDiagram (colimit.cocone (formalSpectrumDiagram D)) v
+  CategoryTheory.Limits.baseChangeDiagram (colimit.cocone (formalSpectrumDiagram D)) v
 
 /-- The stage of `stageBaseChangeDiagram D v` at `J` is `Spec (R ⧸ J) ×_{Spf R} V`. -/
 @[simp]
@@ -247,7 +248,7 @@ definition of `R` ordered by reverse inclusion. -/
 noncomputable def isoColimitStageBaseChange
     (hR : TopologicalRing.IsWeaklyPreAdmissible R) :
     V ≅ colimit (stageBaseChangeDiagram D v) :=
-  coconePointIsoColimitBaseChange _ v (isUniversalColimit_formalSpectrumDiagram hR D)
+  CategoryTheory.Limits.coconePointIsoColimitBaseChange _ v (isUniversalColimit_formalSpectrumDiagram hR D)
 
 /-- The leg of the colimit cocone of
 `AlgebraicGeometry.FormalSpace.isoColimitStageBaseChange` at `J` is the projection
@@ -257,7 +258,7 @@ theorem ι_isoColimitStageBaseChange_inv
     colimit.ι (stageBaseChangeDiagram D v) J ≫ (isoColimitStageBaseChange D v hR).inv =
       pullback.snd (formalSpectrumInclusion D J) v :=
   IsColimit.comp_coconePointUniqueUpToIso_inv
-    (isColimitBaseChangeCocone _ v (isUniversalColimit_formalSpectrumDiagram hR D))
+    (CategoryTheory.Limits.isColimitBaseChangeCocone _ v (isUniversalColimit_formalSpectrumDiagram hR D))
     (colimit.isColimit _) J
 
 section Presentation
@@ -269,7 +270,7 @@ shape of Stacks 0AIA. -/
 noncomputable abbrev presentationDiagram :
     I ⥤ Sheaf (BigFppfOver.topology 𝔅 S hS) (Type (u + 1)) :=
   E ⋙ BigAffineFppf.inclusion 𝔅 S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)
 
 variable [Nonempty I] [IsDirected I (· ≤ ·)]
 
@@ -277,7 +278,7 @@ variable [Nonempty I] [IsDirected I (· ≤ ·)]
 the index is directed, hence filtered, and the values are sheaves of sets. -/
 theorem isUniversalColimit_presentationDiagram :
     IsUniversalColimit (colimit.cocone (presentationDiagram E)) :=
-  sheaf_filteredColimit_isUniversalColimit (BigFppfOver.topology 𝔅 S hS)
+  CategoryTheory.Limits.sheaf_filteredColimit_isUniversalColimit (BigFppfOver.topology 𝔅 S hS)
     (presentationDiagram E)
 
 /-- **A sheaf over a presented affine formal algebraic space is the colimit of its base changes
@@ -287,11 +288,12 @@ quasi-compact source, where a single stage already receives the morphism. -/
 noncomputable def isoColimitPresentationBaseChange
     {V : Sheaf (BigFppfOver.topology 𝔅 S hS) (Type (u + 1))}
     (v : V ⟶ colimit (presentationDiagram E)) :
-    V ≅ colimit (baseChangeDiagram (colimit.cocone (presentationDiagram E)) v) :=
-  coconePointIsoColimitBaseChange _ v (isUniversalColimit_presentationDiagram E)
+    V ≅ colimit (CategoryTheory.Limits.baseChangeDiagram (colimit.cocone (presentationDiagram E)) v) :=
+  CategoryTheory.Limits.coconePointIsoColimitBaseChange _ v (isUniversalColimit_presentationDiagram E)
 
 end Presentation
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

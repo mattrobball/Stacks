@@ -44,14 +44,16 @@ base-change isomorphism `g^{-1}f_!G ≅ f'_!p^{-1}G` of Stacks 0F5J, and the com
 * [Stacks Project, Tag 03Q1](https://stacks.math.columbia.edu/tag/03Q1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.DirectSum
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Transport
 
@@ -74,7 +76,7 @@ end Transport
 
 /-- Two mutually inverse morphisms of sheaves induce mutually inverse maps on a geometric
 stalk. -/
-public theorem etaleStalk_map_comp_eq_id (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public theorem etaleStalk_map_comp_eq_id (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (x : GeometricPoint S)
     {M N : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{u + 1}}
     (a : M ⟶ N) (b : N ⟶ M) (h : a ≫ b = 𝟙 M)
@@ -90,7 +92,7 @@ public theorem etaleStalk_map_comp_eq_id (B : BigEtaleSite.{u}) (S : Scheme.{u})
 
 /-- If an isomorphism of sheaves carries `z` to `z'` on a geometric stalk, its inverse carries
 `z'` back to `z`. -/
-private theorem etaleStalk_map_inv_eq_of_map_hom_eq (B : BigEtaleSite.{u}) (S : Scheme.{u})
+private theorem etaleStalk_map_inv_eq_of_map_hom_eq (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (x : GeometricPoint S)
     {M N : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{u + 1}} (e : M ≅ N)
     {z : ↑(etaleStalk B S hS x M.obj)} {z' : ↑(etaleStalk B S hS x N.obj)}
@@ -389,7 +391,7 @@ variable (B : BigEtaleSite.{u}) {X Y X' Y' : B.Scheme}
 the map induced by `f_!φ` on the stalk carries the summand indexed by a point of the geometric
 fibre to the summand indexed by the same point. -/
 public theorem fShriekStalkIso_inv_natural_apply {Z W : B.Scheme} (q : Z ⟶ W)
-    [LocallyOfFiniteType (B.inclusion.map q)] [LocallyQuasiFinite (B.inclusion.map q)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map q)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map q)]
     (t : GeometricPoint W.obj)
     {G G' : Sheaf (SmallEtale.topology B Z.obj Z.property) AddCommGrpCat.{u + 1}} (φ : G ⟶ G')
     (a : ↑(AddCommGrpCat.of (fiberStalks.{u, u + 1} B q t G))) :
@@ -407,8 +409,8 @@ public theorem fShriekStalkIso_inv_natural_apply {Z W : B.Scheme} (q : Z ⟶ W)
   exact (Iso.hom_inv_id_apply (fShriekStalkIso.{u, u + 1} B q t G') _).symm.trans
     (congrArg (fun m => (fShriekStalkIso.{u, u + 1} B q t G').inv m) h'')
 
-variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')]
 
 /-- The base change of a trace map for `(f, w)` is a trace map for `(f', w ∘ p)`: it has the
 behaviour on geometric stalks which characterises the trace map of Stacks 0GKG. -/
@@ -466,7 +468,7 @@ section Tagged
 
 variable (B : BigEtaleSite.{u}) {X Y X' Y' : B.Scheme}
   (p : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y) (sq : IsPullback p f' f g)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **Stacks 0GKH, part (2): the trace map is compatible with arbitrary base change.** Let
 `f : X ⟶ Y` be locally quasi-finite, let `w` be an integer-valued function on `X`, let `F` be an
@@ -538,3 +540,4 @@ end Tagged
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

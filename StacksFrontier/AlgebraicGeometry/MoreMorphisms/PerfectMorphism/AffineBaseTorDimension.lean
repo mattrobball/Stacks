@@ -101,14 +101,16 @@ that correspondence at one object of each side.
 * [Stacks Project, Tag 08D7](https://stacks.math.columbia.edu/tag/08D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.TorAmplitude StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -124,10 +126,10 @@ an arbitrary model of the derived categories; at the standard model that model's
 image and its unit are `AlgebraicGeometry.schemeDerivedPushforward` and
 `AlgebraicGeometry.schemeDerivedPushforwardUnit` by `rfl`, which is why the invertibility is
 transferred by a type ascription. -/
-def schemeDerivedPushforwardObjQIso {X S : Scheme.{u}} (f : X ⟶ S) [IsAffineHom f]
+def schemeDerivedPushforwardObjQIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f]
     (K : CochainComplex X.Modules ℤ) (hqc : ∀ n : ℤ, (K.X n).IsQuasicoherent) :
     (schemeDerivedPushforward f).obj (DerivedCategory.Q.obj K) ≅
-      DerivedCategory.Q.obj (((Scheme.Modules.pushforward f).mapHomologicalComplex
+      DerivedCategory.Q.obj (((AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K) :=
   haveI : IsIso ((schemeDerivedPushforwardUnit f).app
       ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj K)) :=
@@ -137,7 +139,7 @@ def schemeDerivedPushforwardObjQIso {X S : Scheme.{u}} (f : X ⟶ S) [IsAffineHo
     (asIso ((schemeDerivedPushforwardUnit f).app
       ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj K))).symm ≪≫
     (Stacks.SmallDerivedCategory.mapHomotopyCategoryCompQhFactors
-      (Scheme.Modules.pushforward f)).app K
+      (AlgebraicGeometry.Scheme.Modules.pushforward f)).app K
 
 /-! ### Tag 0A9F at a complex of modules -/
 
@@ -151,24 +153,24 @@ The sheafification of a complex of modules is a complex of quasi-coherent module
 degreewise. -/
 def affinePushforwardTildeDerivedObjIso {R S : CommRingCat.{u}} (φ : R ⟶ S)
     (M : CochainComplex (ModuleCat.{u} S) ℤ) :
-    (schemeDerivedPushforward (Spec.map φ)).obj
-        (DerivedCategory.Q.obj (((tilde.functor S).mapHomologicalComplex
+    (schemeDerivedPushforward (AlgebraicGeometry.Spec.map φ)).obj
+        (DerivedCategory.Q.obj (((AlgebraicGeometry.tilde.functor S).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj M)) ≅
-      (tilde.functor R).mapDerivedCategory.obj
+      (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj
         (DerivedCategory.Q.obj (((ModuleCat.restrictScalars φ.hom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj M)) :=
-  schemeDerivedPushforwardObjQIso (Spec.map φ)
-      (((tilde.functor S).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
-      (fun n => inferInstanceAs ((tilde.functor S).obj (M.X n)).IsQuasicoherent) ≪≫
+  schemeDerivedPushforwardObjQIso (AlgebraicGeometry.Spec.map φ)
+      (((AlgebraicGeometry.tilde.functor S).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
+      (fun n => inferInstanceAs ((AlgebraicGeometry.tilde.functor S).obj (M.X n)).IsQuasicoherent) ≪≫
     DerivedCategory.Q.mapIso
       ((Functor.mapHomologicalComplexCompIso
-          (Iso.refl (tilde.functor S ⋙ Scheme.Modules.pushforward (Spec.map φ)))
+          (Iso.refl (AlgebraicGeometry.tilde.functor S ⋙ AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map φ)))
           (ComplexShape.up ℤ)).app M ≪≫
         (NatIso.mapHomologicalComplex (pushforwardTildeIso R S φ) (ComplexShape.up ℤ)).app M ≪≫
         ((Functor.mapHomologicalComplexCompIso
-          (Iso.refl (ModuleCat.restrictScalars φ.hom ⋙ tilde.functor R))
+          (Iso.refl (ModuleCat.restrictScalars φ.hom ⋙ AlgebraicGeometry.tilde.functor R))
           (ComplexShape.up ℤ)).app M).symm) ≪≫
-    ((tilde.functor R).mapDerivedCategoryFactors.app
+    ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app
       (((ModuleCat.restrictScalars φ.hom).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)).symm
 
 /-- **[Stacks, Tag 0A9F] at a complex of modules, with restriction of scalars read on derived
@@ -176,14 +178,14 @@ categories.** This is the shape in which the Tor-amplitude statements of
 [Stacks, Tag 066K] and [Stacks, Tag 0B66] are phrased. -/
 def affinePushforwardTildeDerivedObjIso' {R S : CommRingCat.{u}} (φ : R ⟶ S)
     (M : CochainComplex (ModuleCat.{u} S) ℤ) :
-    (schemeDerivedPushforward (Spec.map φ)).obj
-        (DerivedCategory.Q.obj (((tilde.functor S).mapHomologicalComplex
+    (schemeDerivedPushforward (AlgebraicGeometry.Spec.map φ)).obj
+        (DerivedCategory.Q.obj (((AlgebraicGeometry.tilde.functor S).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj M)) ≅
-      (tilde.functor R).mapDerivedCategory.obj
+      (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj
         ((ModuleCat.restrictScalars φ.hom).mapDerivedCategory.obj
           (DerivedCategory.Q.obj M)) :=
   affinePushforwardTildeDerivedObjIso φ M ≪≫
-    (tilde.functor R).mapDerivedCategory.mapIso
+    (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.mapIso
       (((ModuleCat.restrictScalars φ.hom).mapDerivedCategoryFactors.app M).symm)
 
 /-! ### The Tor-amplitude estimate -/
@@ -204,13 +206,13 @@ theorem hasTorAmplitude_schemeDerivedPushforward_tilde {R S : CommRingCat.{u}} (
           ((ModuleCat.restrictScalars (algebraMap (R : Type u) (S : Type u))).obj
             (ModuleCat.of (S : Type u) (S : Type u)))) c d)
     (hM : HasTorAmplitudeCanonical (S : Type u) (DerivedCategory.Q.obj M) a b) :
-    HasTorAmplitude (Spec R).toRingedSpace
-      ((schemeDerivedPushforward (Spec.map φ)).obj
-        (DerivedCategory.Q.obj (((tilde.functor S).mapHomologicalComplex
+    Cohomology.TorAmplitude.HasTorAmplitude (AlgebraicGeometry.Spec R).toRingedSpace
+      ((schemeDerivedPushforward (AlgebraicGeometry.Spec.map φ)).obj
+        (DerivedCategory.Q.obj (((AlgebraicGeometry.tilde.functor S).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj M)))
       (a + c) (b + d) := by
   let : Algebra (R : Type u) (S : Type u) := φ.hom.toAlgebra
-  refine FlatOpcycles.hasTorAmplitude_of_iso (X := (Spec R).toRingedSpace)
+  refine FlatOpcycles.hasTorAmplitude_of_iso (X := (AlgebraicGeometry.Spec R).toRingedSpace)
     ((hasTorAmplitude_tilde_iff _ (a + c) (b + d)).2 ?_)
     (affinePushforwardTildeDerivedObjIso' φ M)
   exact hasTorAmplitudeCanonical_restrictScalars_of_hasTorAmplitudeCanonical
@@ -221,13 +223,13 @@ theorem hasTorAmplitude_schemeDerivedPushforward_tilde {R S : CommRingCat.{u}} (
 `AlgebraicGeometry.affinePushforwardTildeDerivedObjIso` produces. -/
 theorem hasTorAmplitudeCanonical_of_hasTorAmplitude_tildeComplex {S : CommRingCat.{u}}
     (M : CochainComplex (ModuleCat.{u} S) ℤ) (a b : ℤ)
-    (h : HasTorAmplitude (Spec S).toRingedSpace
-      (DerivedCategory.Q.obj (((tilde.functor S).mapHomologicalComplex
+    (h : Cohomology.TorAmplitude.HasTorAmplitude (AlgebraicGeometry.Spec S).toRingedSpace
+      (DerivedCategory.Q.obj (((AlgebraicGeometry.tilde.functor S).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj M)) a b) :
     HasTorAmplitudeCanonical (S : Type u) (DerivedCategory.Q.obj M) a b :=
   (hasTorAmplitude_tilde_iff (DerivedCategory.Q.obj M) a b).1
-    (FlatOpcycles.hasTorAmplitude_of_iso (X := (Spec S).toRingedSpace) h
-      ((tilde.functor S).mapDerivedCategoryFactors.app M))
+    (FlatOpcycles.hasTorAmplitude_of_iso (X := (AlgebraicGeometry.Spec S).toRingedSpace) h
+      ((AlgebraicGeometry.tilde.functor S).mapDerivedCategoryFactors.app M))
 
 /-- **The affine base case of the Tor-dimension half of [Stacks, Tag 08EV].** Let `φ : R ⟶ S` be a
 map of commutative rings along which `S` has finite Tor dimension, and let `A` be an object of
@@ -248,23 +250,24 @@ theorem hasFiniteTorDimension_schemeDerivedPushforward_specMap
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
           ((ModuleCat.restrictScalars (algebraMap (R : Type u) (S : Type u))).obj
             (ModuleCat.of (S : Type u) (S : Type u)))) c d)
-    (A : DerivedCategory (Spec S).Modules)
+    (A : DerivedCategory (AlgebraicGeometry.Spec S).Modules)
     (hA : ∃ M : CochainComplex (ModuleCat.{u} S) ℤ, Nonempty (A ≅
-      DerivedCategory.Q.obj (((tilde.functor S).mapHomologicalComplex
+      DerivedCategory.Q.obj (((AlgebraicGeometry.tilde.functor S).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj M)))
-    (hTor : HasFiniteTorDimension (Spec S).toRingedSpace A) :
-    HasFiniteTorDimension (Spec R).toRingedSpace
-      ((schemeDerivedPushforward (Spec.map φ)).obj A) := by
+    (hTor : Cohomology.TorAmplitude.HasFiniteTorDimension (AlgebraicGeometry.Spec S).toRingedSpace A) :
+    Cohomology.TorAmplitude.HasFiniteTorDimension (AlgebraicGeometry.Spec R).toRingedSpace
+      ((schemeDerivedPushforward (AlgebraicGeometry.Spec.map φ)).obj A) := by
   let : Algebra (R : Type u) (S : Type u) := φ.hom.toAlgebra
   obtain ⟨c, d, hcd⟩ := hφ
   obtain ⟨M, ⟨e⟩⟩ := hA
   obtain ⟨a, b, hab⟩ := hTor
-  refine ⟨a + c, b + d, FlatOpcycles.hasTorAmplitude_of_iso (X := (Spec R).toRingedSpace)
+  refine ⟨a + c, b + d, FlatOpcycles.hasTorAmplitude_of_iso (X := (AlgebraicGeometry.Spec R).toRingedSpace)
     (hasTorAmplitude_schemeDerivedPushforward_tilde φ M a b c d hcd ?_)
-    ((schemeDerivedPushforward (Spec.map φ)).mapIso e)⟩
+    ((schemeDerivedPushforward (AlgebraicGeometry.Spec.map φ)).mapIso e)⟩
   exact hasTorAmplitudeCanonical_of_hasTorAmplitude_tildeComplex M a b
-    (FlatOpcycles.hasTorAmplitude_of_iso (X := (Spec S).toRingedSpace) hab e.symm)
+    (FlatOpcycles.hasTorAmplitude_of_iso (X := (AlgebraicGeometry.Spec S).toRingedSpace) hab e.symm)
 
 end AlgebraicGeometry
 
 end
+end Stacks

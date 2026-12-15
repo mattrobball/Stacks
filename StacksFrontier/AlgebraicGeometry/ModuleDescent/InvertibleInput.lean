@@ -99,8 +99,8 @@ namespace Stacks.ModuleDescent
 
 /-- Rank-one local freeness over `X.ringCatSheaf` re-typed at the structure sheaf of Tag 05NA. -/
 private theorem isFiniteLocallyFreeOfRank_structureSheaf (X : Scheme.{u}) (L : X.Modules)
-    (hL : SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) L 1) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank
+    (hL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) L 1) :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank
       (R := Stacks.SheafOfModules.TensorSheafification.structureSheaf X.sheaf.obj
         X.ringCatSheaf.property) L 1 := hL
 
@@ -110,7 +110,7 @@ This is `Stacks.SheafDescent.isInvertible_of_isFiniteLocallyFreeOfRank_one`, who
 hypothesis is re-typed at the structure sheaf of Tag 05NA built from the scheme's own sheaf and
 sheaf condition. -/
 theorem isInvertible_of_isFiniteLocallyFreeOfRank_one (X : Scheme.{u}) (L : X.Modules)
-    (hL : SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) L 1) :
+    (hL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) L 1) :
     SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
   have := isFiniteLocallyFreeOfRank_structureSheaf X L hL
   Stacks.SheafDescent.isInvertible_of_isFiniteLocallyFreeOfRank_one
@@ -123,7 +123,7 @@ a scheme are local rings, so the hypothesis on the stalks that the ringed-space 
 implication carries is automatic. -/
 theorem isFiniteLocallyFreeOfRank_one_of_isInvertible (X : Scheme.{u}) (L : X.Modules)
     (hL : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) L 1 :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) L 1 :=
   have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L := hL
   Stacks.SheafRankOne.isFiniteLocallyFreeOfRank_one_of_isInvertible_scheme X L
 
@@ -131,7 +131,7 @@ theorem isFiniteLocallyFreeOfRank_one_of_isInvertible (X : Scheme.{u}) (L : X.Mo
 rank one.  No hypothesis on the stalks is needed: a scheme has local stalks. -/
 theorem isInvertible_iff_isFiniteLocallyFreeOfRank_one (X : Scheme.{u}) (L : X.Modules) :
     SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L ↔
-      SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) L 1 :=
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) L 1 :=
   ⟨isFiniteLocallyFreeOfRank_one_of_isInvertible X L,
     isInvertible_of_isFiniteLocallyFreeOfRank_one X L⟩
 
@@ -140,7 +140,7 @@ theorem isInvertible_iff_isFiniteLocallyFreeOfRank_one (X : Scheme.{u}) (L : X.M
 The rank-one class gives `Stacks.FiniteLocallyFree.IsFiniteLocallyFree`, from which finite
 presentation follows by `Stacks.FiniteLocallyFree.isFinitePresentation`. -/
 theorem isFinitePresentation_of_isFiniteLocallyFreeOfRank_one (X : Scheme.{u}) (L : X.Modules)
-    (hL : SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) L 1) :
+    (hL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) L 1) :
     SheafOfModules.IsFinitePresentation (R := X.ringCatSheaf) L :=
   have := isFiniteLocallyFreeOfRank_structureSheaf X L hL
   have : Stacks.FiniteLocallyFree.IsFiniteLocallyFree (R := X.ringCatSheaf) L :=
@@ -173,7 +173,7 @@ that tag. -/
 theorem exists_isInvertible_of_exists_isFiniteLocallyFreeOfRank_one {I : Type w} [Category.{v} I]
     (D : I ⥤ Scheme.{u}) (c : Cone D) (L : c.pt.Modules)
     (h : ∃ (i : I) (Lᵢ : (D.obj i).Modules),
-      SheafOfModules.IsFiniteLocallyFreeOfRank (R := (D.obj i).ringCatSheaf) Lᵢ 1 ∧
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := (D.obj i).ringCatSheaf) Lᵢ 1 ∧
         Nonempty (L ≅ (Scheme.Modules.pullback (c.π.app i)).obj Lᵢ)) :
     ∃ (i : I) (Lᵢ : (D.obj i).Modules),
       SheafOfModules.IsInvertible (D.obj i).sheaf.obj (D.obj i).ringCatSheaf.property Lᵢ ∧

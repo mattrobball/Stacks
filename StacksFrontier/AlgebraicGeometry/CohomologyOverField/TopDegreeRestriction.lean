@@ -281,19 +281,19 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 the `n`-th right derived functor of sections over `U` in the category of `O_X`-modules, with the
 `k`-action obtained by restricting scalars along the structure map `k ⟶ Γ(X, U)`. At `U = ⊤` this
 is `AlgebraicGeometry.cohomologyOverField`. -/
-def cohomologyOverFieldOnOpen (U : X.Opens) (F : X.Modules) (n : ℕ) : ModuleCat.{u} k :=
+def _root_.Stacks.AlgebraicGeometry.cohomologyOverFieldOnOpen (U : X.Opens) (F : X.Modules) (n : ℕ) : ModuleCat.{u} k :=
   (ModuleCat.restrictScalars
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom).obj
     (((SheafOfModules.evaluation X.ringCatSheaf (op U)).rightDerived n).obj F)
 
 /-- Over the whole scheme, `cohomologyOverFieldOnOpen` is `cohomologyOverField`. -/
-lemma cohomologyOverFieldOnOpen_top (F : X.Modules) (n : ℕ) :
-    cohomologyOverFieldOnOpen k f ⊤ F n = cohomologyOverField k f F n := rfl
+lemma _root_.Stacks.AlgebraicGeometry.cohomologyOverFieldOnOpen_top (F : X.Modules) (n : ℕ) :
+    Stacks.AlgebraicGeometry.cohomologyOverFieldOnOpen k f ⊤ F n = Stacks.AlgebraicGeometry.cohomologyOverField k f F n := rfl
 
 /-- The structure map `k ⟶ Γ(X, U)` is the structure map `k ⟶ Γ(X, ⊤)` followed by restriction
 of sections. This is `AlgebraicGeometry.Scheme.Hom.appLE_map`, and it is what makes the
 semilinear restriction map on the derived presheaf of modules `k`-linear. -/
-lemma structureRingHom_comp (U : X.Opens) :
+lemma _root_.Stacks.AlgebraicGeometry.structureRingHom_comp (U : X.Opens) :
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom =
       RingHom.comp (X.ringCatSheaf.obj.map
           (homOfLE (show U ≤ (⊤ : X.Opens) from le_top)).op).hom
@@ -313,8 +313,8 @@ map of the presheaf `R^n ι(ℱ)` of [Stacks, Tag 01ER]; the two outer isomorphi
 that presheaf on an open with the right derived functor of module-valued sections there, and the
 middle one is `ModuleCat.restrictScalarsComp'` applied to `structureRingHom_comp`, which is where
 `k`-linearity enters. -/
-def cohomologyOverFieldRestrict (U : X.Opens) (F : X.Modules) (n : ℕ) :
-    cohomologyOverField k f F n ⟶ cohomologyOverFieldOnOpen k f U F n :=
+def _root_.Stacks.AlgebraicGeometry.cohomologyOverFieldRestrict (U : X.Opens) (F : X.Modules) (n : ℕ) :
+    Stacks.AlgebraicGeometry.cohomologyOverField k f F n ⟶ Stacks.AlgebraicGeometry.cohomologyOverFieldOnOpen k f U F n :=
   ((ModuleCat.restrictScalars
           ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).mapIso
         ((Stacks.Cohomology.DerivedForget.rightDerivedForgetEvaluationIso
@@ -328,7 +328,7 @@ def cohomologyOverFieldRestrict (U : X.Opens) (F : X.Modules) (n : ℕ) :
         (X.ringCatSheaf.obj.map
           (homOfLE (show U ≤ (⊤ : X.Opens) from le_top)).op).hom
         ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom
-        (structureRingHom_comp k f U)).app
+        (Stacks.AlgebraicGeometry.structureRingHom_comp k f U)).app
       ((((SheafOfModules.forget X.ringCatSheaf).rightDerived n).obj F).obj (op U))).inv ≫
     ((ModuleCat.restrictScalars
           ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom).mapIso
@@ -336,7 +336,7 @@ def cohomologyOverFieldRestrict (U : X.Opens) (F : X.Modules) (n : ℕ) :
           X.ringCatSheaf U n).app F)).hom
 
 /-- A composite of surjective maps of `k`-modules is surjective. -/
-private theorem surjective_comp_moduleCat {A B C : ModuleCat.{u} k} (a : A ⟶ B) (b : B ⟶ C)
+private theorem _root_.Stacks.AlgebraicGeometry.surjective_comp_moduleCat {A B C : ModuleCat.{u} k} (a : A ⟶ B) (b : B ⟶ C)
     (ha : Function.Surjective a) (hb : Function.Surjective b) :
     Function.Surjective (a ≫ b) := hb.comp ha
 
@@ -345,11 +345,11 @@ presheaf of the underlying abelian sheaf of `ℱ`, then the `k`-linear restricti
 `cohomologyOverFieldRestrict` is surjective. Three of its four factors are isomorphisms, and the
 remaining one is the restriction map of the derived presheaf of [Stacks, Tag 01ER], handled by
 `Stacks.Cohomology.ExtSections.surjective_derivedForgetPresheaf_map`. -/
-theorem surjective_cohomologyOverFieldRestrict (U : X.Opens) (F : X.Modules) (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.surjective_cohomologyOverFieldRestrict (U : X.Opens) (F : X.Modules) (n : ℕ)
     (hsurj : Function.Surjective
       ((((SheafOfModules.toSheaf X.ringCatSheaf).obj F).cohomologyPresheaf n).map
         (homOfLE (show U ≤ (⊤ : X.Opens) from le_top)).op)) :
-    Function.Surjective (cohomologyOverFieldRestrict k f U F n) := by
+    Function.Surjective (Stacks.AlgebraicGeometry.cohomologyOverFieldRestrict k f U F n) := by
   have hP : Function.Surjective
       ((ModuleCat.restrictScalars
           ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).map
@@ -360,8 +360,8 @@ theorem surjective_cohomologyOverFieldRestrict (U : X.Opens) (F : X.Modules) (n 
   have hi {A B : ModuleCat.{u} k} (e : A ≅ B) :
       Function.Surjective e.hom ∧ Function.Surjective e.inv :=
     ⟨(ConcreteCategory.bijective_of_isIso e.hom).2, (ConcreteCategory.bijective_of_isIso e.inv).2⟩
-  exact surjective_comp_moduleCat k _ _ (hi _).2
-    (surjective_comp_moduleCat k _ _ hP (surjective_comp_moduleCat k _ _ (hi _).2 (hi _).1))
+  exact Stacks.AlgebraicGeometry.surjective_comp_moduleCat k _ _ (hi _).2
+    (Stacks.AlgebraicGeometry.surjective_comp_moduleCat k _ _ hP (Stacks.AlgebraicGeometry.surjective_comp_moduleCat k _ _ (hi _).2 (hi _).1))
 
 /-- **Clause (2) of [Stacks, Tag 0A3G] in the `cohomologyOverField` spelling.** Let `X` be a
 scheme over a field `k` whose underlying space is spectral of Krull dimension at most `d`, let
@@ -371,12 +371,12 @@ map `H^d(X, ℱ) → H^d(U, ℱ)` is surjective.
 The surjectivity input is
 `Stacks.CohomologyVanishing.surjective_cohomologyPresheaf_map_top_of_topologicalKrullDim_le`,
 read at the underlying abelian sheaf of `ℱ`; nothing is assumed beyond its hypotheses. -/
-theorem surjective_cohomologyOverFieldRestrict_of_topologicalKrullDim_le
+theorem _root_.Stacks.AlgebraicGeometry.surjective_cohomologyOverFieldRestrict_of_topologicalKrullDim_le
     [SpectralSpace (X : Type u)] (F : X.Modules) (d : ℕ)
     (hdim : topologicalKrullDim (X : Type u) ≤ (d : WithBot ℕ∞))
     (U : X.Opens) (hU : IsCompact (U : Set X)) :
-    Function.Surjective (cohomologyOverFieldRestrict k f U F d) :=
-  surjective_cohomologyOverFieldRestrict k f U F d
+    Function.Surjective (Stacks.AlgebraicGeometry.cohomologyOverFieldRestrict k f U F d) :=
+  Stacks.AlgebraicGeometry.surjective_cohomologyOverFieldRestrict k f U F d
     (Stacks.CohomologyVanishing.surjective_cohomologyPresheaf_map_top_of_topologicalKrullDim_le
       ((SheafOfModules.toSheaf X.ringCatSheaf).obj F) d hdim U hU)
 
@@ -385,15 +385,15 @@ hypothesis of `surjective_cohomologyOverFieldRestrict_of_topologicalKrullDim_le`
 such an `X` is locally noetherian by `AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian`,
 hence quasi-separated, it is compact because `f` is quasi-compact, and every scheme is `T0`,
 sober and prespectral. -/
-theorem surjective_cohomologyOverFieldRestrict_of_finiteType
+theorem _root_.Stacks.AlgebraicGeometry.surjective_cohomologyOverFieldRestrict_of_finiteType
     [LocallyOfFiniteType f] [QuasiCompact f] (F : X.Modules) (d : ℕ)
     (hdim : topologicalKrullDim (X : Type u) ≤ (d : WithBot ℕ∞))
     (U : X.Opens) (hU : IsCompact (U : Set X)) :
-    Function.Surjective (cohomologyOverFieldRestrict k f U F d) := by
+    Function.Surjective (Stacks.AlgebraicGeometry.cohomologyOverFieldRestrict k f U F d) := by
   have : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : SpectralSpace (X : Type u) := by constructor
-  exact surjective_cohomologyOverFieldRestrict_of_topologicalKrullDim_le k f F d hdim U hU
+  exact Stacks.AlgebraicGeometry.surjective_cohomologyOverFieldRestrict_of_topologicalKrullDim_le k f F d hdim U hU
 
 end AlgebraicGeometry
 

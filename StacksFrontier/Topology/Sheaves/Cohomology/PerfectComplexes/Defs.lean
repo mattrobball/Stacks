@@ -46,8 +46,8 @@ rather than fixing the standard one.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace StrictlyPerfect
-  AlgebraicGeometry.RingedSpace.PseudoCoherence
+open AlgebraicGeometry CategoryTheory TopologicalSpace _root_.Stacks.StrictlyPerfect
+  _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence
 
 namespace Stacks.Cohomology.PerfectComplexes
 

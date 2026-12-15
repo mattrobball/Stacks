@@ -76,6 +76,7 @@ discharged.
 * [Stacks Project, Tag 05GG](https://stacks.math.columbia.edu/tag/05GG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
@@ -184,3 +185,4 @@ end Linear
 end Crystalline
 
 end
+end Stacks

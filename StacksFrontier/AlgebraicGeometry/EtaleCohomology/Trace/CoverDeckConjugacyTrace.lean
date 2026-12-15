@@ -37,20 +37,20 @@ with `m` and `#H` (`Stacks.Trace.map_eq_zero_of_conjugacyTrace_eq_zero`).
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
+attribute [-instance] Stacks.AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 namespace Stacks.EtaleCohomology
 
 variable {k : Type u} [Field k] [Fintype k] [PerfectField k] {U : Scheme.{u}} {H : Type} [Group H]
-  [Fintype H] {pU : U ⟶ Spec (.of k)} [IsCurve k pU] [Smooth pU]
-  (J : CompactificationOf (Over.mk pU))
-  (G : EtaleGaloisCovering U H) [ConnectedSpace ((𝟭 Scheme).obj G.cover.left)]
-  (C : CoverCompactification k (Over.mk J.toBase).hom J.immersion
+  [Fintype H] {pU : U ⟶ Spec (.of k)} [AlgebraicGeometry.IsCurve k pU] [Smooth pU]
+  (J : AlgebraicGeometry.CompactificationOf (Over.mk pU))
+  (G : AlgebraicGeometry.EtaleGaloisCovering U H) [ConnectedSpace ((𝟭 Scheme).obj G.cover.left)]
+  (C : AlgebraicGeometry.CoverCompactification k (Over.mk J.toBase).hom J.immersion
     (G.cover.hom : G.cover.left ⟶ U))
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ)
   [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
@@ -62,7 +62,7 @@ private theorem comp_eq_of_comm_squares {D : Type*} [Category* D] {X Y : D} (E :
     (h₃ : r ≫ E = E ≫ π) : (θ ≫ r) ≫ E = E ≫ π ≫ Θ := by
   rw [h₁, Category.assoc, h₂, reassoc_of% h₃]
 
-omit [Fintype H] [IsCurve k pU] [Smooth pU] in
+omit [Fintype H] [AlgebraicGeometry.IsCurve k pU] [Smooth pU] in
 /-- **The conjugacy traces of `Tr_{A[H]}(π_U^* | RΓ_c(U_k̄, D(A[H])))` vanish**, for `A = ℤ/ℓⁿ`,
 `U(k) = ∅`, granted perfectness of the complexes involved. -/
 theorem conjugacyTrace_canonicalCompactSupportFrobenius_regularDescent_eq_zero [Finite H]
@@ -106,8 +106,8 @@ theorem conjugacyTrace_canonicalCompactSupportFrobenius_regularDescent_eq_zero [
   have hΦ := Stacks.Trace.preservesFiniteProjective_groupAlgebraRestriction.{0, 0, u + 1}
     (ZMod (ℓ ^ n)) H
   have hres : StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2} (DerivedCategory.Plus.ι.obj
-      ((ModuleCat.restrictScalars.{u + 1}
-        (MonoidAlgebra.singleOneRingHom (R := ZMod (ℓ ^ n)) (M := H))).mapDerivedCategoryPlus.obj
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1}
+        (MonoidAlgebra.singleOneRingHom (R := ZMod (ℓ ^ n)) (M := H)))).obj
         (compactSupportFrobeniusCohomology.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ n)) H) pU J kbar
           K'))) :=
     isPerfect_mapDerivedCategory_of_preservesFiniteProjective _ hΦ hperf
@@ -115,14 +115,14 @@ theorem conjugacyTrace_canonicalCompactSupportFrobenius_regularDescent_eq_zero [
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ n)) pU J kbar
         ((etaleModuleRestrictScalars (MonoidAlgebra.singleOneRingHom (R := ZMod (ℓ ^ n)) (M := H))
           U).mapCochainComplexPlus.obj K'))) :=
-    (Functor.isPerfect_iff_of_iso (DerivedCategory.Plus.ι.mapIso E)).1 hres
+    (CategoryTheory.Functor.isPerfect_iff_of_iso (DerivedCategory.Plus.ι.mapIso E)).1 hres
   have hθπ := (Stacks.DerivedFunctor.mapDerivedCategoryPlusNatTrans θ).naturality
     (canonicalCompactSupportFrobenius.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ n)) H) pU J kbar p q hcard
       K')
   have hθ := compactSupportFrobeniusCohomologyRestrictScalarsIso_naturality
     (MonoidAlgebra.singleOneRingHom (R := ZMod (ℓ ^ n)) (M := H)) θ pU J kbar K'
-  have hπ : (Stacks.Trace.groupAlgebraRestriction.{0, 0, u + 1} (ZMod (ℓ ^ n))
-        H).mapDerivedCategoryPlus.map
+  have hπ : (CategoryTheory.Functor.mapDerivedCategoryPlus (Stacks.Trace.groupAlgebraRestriction.{0, 0, u + 1} (ZMod (ℓ ^ n))
+        H)).map
         (canonicalCompactSupportFrobenius.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ n)) H) pU J kbar p q
           hcard K') ≫
         E.hom = E.hom ≫ canonicalCompactSupportFrobenius.{u, 0} (ZMod (ℓ ^ n)) pU J kbar p q hcard
@@ -134,9 +134,9 @@ theorem conjugacyTrace_canonicalCompactSupportFrobenius_regularDescent_eq_zero [
         ((Stacks.DerivedFunctor.mapDerivedCategoryPlusNatTrans θ).app
             (compactSupportFrobeniusCohomology.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ n)) H) pU J kbar
               K') ≫
-          (ModuleCat.restrictScalars.{u + 1}
+          (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1}
               (MonoidAlgebra.singleOneRingHom (R := ZMod (ℓ ^ n))
-                (M := H))).mapDerivedCategoryPlus.map
+                (M := H)))).map
             (canonicalCompactSupportFrobenius.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ n)) H) pU J kbar p q
               hcard K')) ≫ (DerivedCategory.Plus.ι.mapIso E).hom =
       (DerivedCategory.Plus.ι.mapIso E).hom ≫ DerivedCategory.Plus.ι.map
@@ -159,7 +159,7 @@ theorem conjugacyTrace_canonicalCompactSupportFrobenius_regularDescent_eq_zero [
     ℓ n hℓ hn hY hZ hp₂ hp₃ hΓ
 
 
-omit [IsCurve k pU] [Smooth pU] in
+omit [AlgebraicGeometry.IsCurve k pU] [Smooth pU] in
 /-- **`Tr_{A[H]}(π_U^* | RΓ_c(U_k̄, D(A[H])))` dies in every quotient killed by `ℓ^m`**, for
 `A = ℤ/ℓⁿ` with `n ≥ m + v` whenever `ℓ^v` divides `#H`, `U(k) = ∅`, granted perfectness. -/
 theorem map_perfectDerivedTrace_canonicalCompactSupportFrobenius_regularDescent_eq_zero

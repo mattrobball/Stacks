@@ -75,8 +75,8 @@ independence of dualizing complexes, `Stacks.Duality.isDualizingComplex_modelEqu
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -107,7 +107,7 @@ theorem isZero_stalk_pushforward_jShriek (M : (i ⁻¹ᵁ V).toScheme.Modules) (
       (IsClosedImmersion.isClosedEmbedding i).isInducing
       ((jShriek (i ⁻¹ᵁ V)).obj M).val.presheaf z
     exact h0.of_iso (@asIso _ _ _ _ _ hiso)
-  · have := subsingleton_stalk_pushforward_of_notMemRange' i ((jShriek (i ⁻¹ᵁ V)).obj M) x
+  · have := AlgebraicGeometry.subsingleton_stalk_pushforward_of_notMemRange' i ((jShriek (i ⁻¹ᵁ V)).obj M) x
       hrange
     exact AddCommGrpCat.isZero_of_subsingleton _
 
@@ -229,13 +229,13 @@ def derivedPushforwardSheafHomAdjunction {Z' W' : Scheme.{u}} (i' : Z' ⟶ W')
 an open subscheme. -/
 def derivedJShriekAdjunction {X : Scheme.{u}} (U : X.Opens) :
     (jShriek U).mapDerivedCategory ⊣ (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory :=
-  Adjunction.mapDerivedCategory (jShriekAdjunction U)
+  CategoryTheory.Adjunction.mapDerivedCategory (jShriekAdjunction U)
 
 /-- **Derived pushforward along a closed immersion commutes with derived extension by zero.** -/
 def derivedPushforwardJShriekIso :
     (Scheme.Modules.pushforward (i ∣_ V)).mapDerivedCategory ⋙ (jShriek V).mapDerivedCategory ≅
       (jShriek (i ⁻¹ᵁ V)).mapDerivedCategory ⋙ (Scheme.Modules.pushforward i).mapDerivedCategory :=
-  Functor.mapDerivedCategorySquareIso (pushforwardJShriekIso i V)
+  CategoryTheory.Functor.mapDerivedCategorySquareIso (pushforwardJShriekIso i V)
 
 /-- **`R ℰom(𝒪_Z, -)` commutes with restriction to an open.** For a closed immersion
 `i : Z ⟶ W` and an open `V ⊆ W` with `U = i⁻¹V`,
@@ -262,7 +262,7 @@ along its inverse. -/
 def derivedPushforwardIsoAdjunction {X Y : Scheme.{u}} (e : X ≅ Y) :
     (Scheme.Modules.pushforward e.hom).mapDerivedCategory ⊣
       (Scheme.Modules.pushforward e.inv).mapDerivedCategory :=
-  Adjunction.mapDerivedCategory (Scheme.Modules.pushforwardEquivOfIso e).toAdjunction
+  CategoryTheory.Adjunction.mapDerivedCategory (AlgebraicGeometry.Scheme.Modules.pushforwardEquivOfIso e).toAdjunction
 
 /-- **`R ℰom(𝒪, -)` is transported along isomorphisms of closed immersions.** For closed
 immersions `g : U ⟶ V`, `g' : U' ⟶ V'` and isomorphisms `eU : U ≅ U'`, `eV : V ≅ V'` with
@@ -277,7 +277,7 @@ def derivedSheafHomTransportIso {U V U' V' : Scheme.{u}} (g : U ⟶ V) [IsClosed
   conjugateIsoEquiv
     ((derivedPushforwardSheafHomAdjunction g).comp (derivedPushforwardIsoAdjunction eV))
     ((derivedPushforwardIsoAdjunction eU).comp (derivedPushforwardSheafHomAdjunction g'))
-    (Functor.mapDerivedCategorySquareIso
+    (CategoryTheory.Functor.mapDerivedCategorySquareIso
       (Scheme.Modules.pushforwardComp eU.hom g' ≪≫ Scheme.Modules.pushforwardCongr w.symm ≪≫
         (Scheme.Modules.pushforwardComp g eV.hom).symm))
 
@@ -338,7 +338,7 @@ theorem hasDualizingModelOn_derivedSheafHom [IsLocallyNoetherian W] [IsLocallyNo
   have hsurj : Function.Surjective φ := by
     rw [hφ, Scheme.Hom.appLE_eq_app]
     exact Scheme.Hom.app_surjective i V hV
-  have := isIso_affineDerivedSheafHomComparison_app_of_noetherian _ _ φ ω
+  have := AlgebraicGeometry.isIso_affineDerivedSheafHomComparison_app_of_noetherian _ _ φ ω
     (Dualizing.isBoundedBelow_of_bounded.{u, u} ω hω.bounded)
   refine ⟨(Dualizing.derivedHom.{u, u, u} φ.hom).obj ω,
     Dualizing.isDualizingComplex_derivedHom_of_finite.{u, u} φ.hom
@@ -349,7 +349,7 @@ theorem hasDualizingModelOn_derivedSheafHom [IsLocallyNoetherian W] [IsLocallyNo
     (derivedSheafHomTransportIso (i ∣_ V) (Spec.map φ) (hV.preimage i).isoSpec hV.isoSpec w).app
       ((tilde.functor Γ(W, V)).mapDerivedCategory.obj ω) ≪≫
     (Scheme.Modules.pushforward (hV.preimage i).isoSpec.inv).mapDerivedCategory.mapIso
-      (asIso ((affineDerivedSheafHomComparison _ _ φ).app ω)).symm ≪≫
+      (asIso ((AlgebraicGeometry.affineDerivedSheafHomComparison _ _ φ).app ω)).symm ≪≫
     ((tildeRestrictIsoSpecIso (hV.preimage i).isoSpec).app
       ((Dualizing.derivedHom.{u, u, u} φ.hom).obj ω)).symm
 
@@ -423,7 +423,7 @@ theorem isDualizingComplex_rightAdjoint_of_isClosedImmersion [IsLocallyNoetheria
     IsDualizingComplex (a.obj K).obj := by
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian i
   have := LocallySmall.isIso_rightAdjointToDerivedSheafHom_app i hpush a adj
-    ((pseudoCoherent_iff_locallyOfFiniteType i).2 inferInstance) ⟨K, hKb⟩
+    ((AlgebraicGeometry.pseudoCoherent_iff_locallyOfFiniteType i).2 inferInstance) ⟨K, hKb⟩
   exact isDualizingComplex_of_iso
     (asIso ((LocallySmall.rightAdjointToDerivedSheafHom i hpush a adj).app K)).symm
     (isDualizingComplex_locallySmall_derivedSheafHom i K.obj hK)
@@ -437,20 +437,20 @@ theorem isDualizingComplex_twistedInverseImage_comp_of_isClosedImmersion {X P Y 
     (i : X ⟶ P) [IsClosedImmersion i] (p : P ⟶ Y) [QuasiCompact p] [QuasiSeparated p]
     [CompactSpace P] [CompactSpace Y] [IsLocallyNoetherian P]
     (K : quasiCoherentDerivedCategory Y)
-    (hb : letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward p
+    (hb : letI := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward p
       DerivedCategoryB.IsBoundedBelow
         ((twistedInverseImage p (isQuasicoherent_homology_derivedPushforward_of_qcqs p)).obj K).obj)
-    (hK : letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward p
+    (hK : letI := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward p
       IsDualizingComplex
         ((twistedInverseImage p
           (isQuasicoherent_homology_derivedPushforward_of_qcqs p)).obj K).obj) :
-    letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (i ≫ p)
+    letI := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (i ≫ p)
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian i
     IsDualizingComplex ((twistedInverseImage (i ≫ p)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (i ≫ p))).obj K).obj := by
-  let := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward i
-  let := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward p
-  let := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (i ≫ p)
+  let := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward i
+  let := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward p
+  let := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (i ≫ p)
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian i
   refine isDualizingComplex_of_iso
     ((ObjectProperty.ι _).mapIso ((twistedInverseImageCompIsoOfQcqs i p).app K)).symm ?_

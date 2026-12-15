@@ -55,13 +55,14 @@ categories over `𝒞_Λ`.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Artin
 
 /-! ### Artinian local factorizations of a field-valued point -/
 
 section
 
-open CategoryTheory AlgebraicGeometry
+open CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -104,7 +105,7 @@ end
 
 section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry CategoryTheory IsLocalRing
 
 universe u v w
 
@@ -276,7 +277,7 @@ objects and its reversed morphisms, together with its projection to 𝒞_Λ"
 
 section Transport
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry CategoryTheory
 
 universe u v w
 
@@ -359,7 +360,7 @@ end Transport
 
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry CategoryTheory
 
 universe u v₁ v₂ w₁ w₂
 
@@ -566,3 +567,4 @@ public def mapPredeformationCategory :
 end
 
 end Deformation.Artin
+end Stacks

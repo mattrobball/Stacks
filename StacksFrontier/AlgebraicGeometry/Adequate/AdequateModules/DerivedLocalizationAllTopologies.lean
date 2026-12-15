@@ -57,7 +57,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}}
 
 /-- The inverse image of an object property closed under isomorphisms along the
 `mapHomotopyCategoryPlus` of a composite of additive functors depends on the composite only up
@@ -88,7 +88,7 @@ public theorem BigSite.plus_subcategoryAcyclic_inverseImage_associatedModuleAdeq
         B.associatedModuleAdeq.mapHomotopyCategoryPlus =
       (HomotopyCategory.Plus.subcategoryAcyclic
           (AdequateFunctor.ModuleValuedFunctorOn.{u}
-            (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)))).inverseImage
+            (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)))).inverseImage
         (B.associatedModuleQcoh ⋙
           affineSectionsFunctor.{u, u} B A (𝟙 (Spec A))).mapHomotopyCategoryPlus := by
   let := preservesHomology_affineSections B
@@ -110,19 +110,19 @@ are those computed on the big fppf site of `P`. This is
 on `(Sch/U)_τ` is the one on `(Sch/U)_fppf` read for the coarser topology — followed by the
 affine-section functor, which reads only the underlying presheaf of modules. -/
 public noncomputable def BigSite.associatedModuleQcohAffineSectionsIsoFppf
-    (P : BigFppfSite.{u}) (hP : P.Contains (Spec A)) (base_mem : schemeSizeBelow P.cutoff (Spec A))
+    (P : AlgebraicGeometry.BigFppfSite.{u}) (hP : P.Contains (Spec A)) (base_mem : AlgebraicGeometry.schemeSizeBelow P.cutoff (Spec A))
     (isSheaf) (chosen) :
-    (⟨P.cutoff, base_mem, BigFppfOver.baseOverTopology P (Spec A) hP τ.toSiteKind, isSheaf,
+    (⟨P.cutoff, base_mem, AlgebraicGeometry.BigFppfOver.baseOverTopology P (Spec A) hP τ.toSiteKind, isSheaf,
         chosen⟩ : BigSite τ (Spec A)).associatedModuleQcoh ⋙
         affineSectionsFunctor.{u, u}
-          (⟨P.cutoff, base_mem, BigFppfOver.baseOverTopology P (Spec A) hP τ.toSiteKind, isSheaf,
+          (⟨P.cutoff, base_mem, AlgebraicGeometry.BigFppfOver.baseOverTopology P (Spec A) hP τ.toSiteKind, isSheaf,
             chosen⟩ : BigSite τ (Spec A)) A (𝟙 (Spec A)) ≅
       (BigSite.ofBigFppfSite P (Spec A) hP).associatedModuleQcoh ⋙
         affineSectionsFunctor.{u, u} (BigSite.ofBigFppfSite P (Spec A) hP) A (𝟙 (Spec A)) :=
   Functor.isoWhiskerRight
-      (BigFppfOver.restrictTopologyAssociatedModuleQcohIso P (Spec A) hP τ.toSiteKind)
+      (AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleQcohIso P (Spec A) hP τ.toSiteKind)
       (affineSectionsFunctor.{u, u}
-        (⟨P.cutoff, base_mem, BigFppfOver.baseOverTopology P (Spec A) hP τ.toSiteKind, isSheaf,
+        (⟨P.cutoff, base_mem, AlgebraicGeometry.BigFppfOver.baseOverTopology P (Spec A) hP τ.toSiteKind, isSheaf,
           chosen⟩ : BigSite τ (Spec A)) A (𝟙 (Spec A))) ≪≫
     Functor.associator _ _ _
 
@@ -133,7 +133,7 @@ the right-hand side read back through
 `Stacks.Adequate.BigSite.plus_subcategoryAcyclic_inverseImage_qcohAllAlgebraSections` and
 `Stacks.Adequate.BigSite.plus_subcategoryAcyclic_inverseImage_associatedModuleAdeq`. -/
 public theorem BigSite.universallyAcyclic_eq_inverseImage_associatedModuleAdeq_ofBigFppfSite
-    (P : BigFppfSite.{u}) (hP : P.Contains (Spec A)) :
+    (P : AlgebraicGeometry.BigFppfSite.{u}) (hP : P.Contains (Spec A)) :
     universallyAcyclic (Spec A) =
       (HomotopyCategory.Plus.subcategoryAcyclic
           (adequate.{u, u} (BigSite.ofBigFppfSite P (Spec A) hP)).FullSubcategory).inverseImage
@@ -167,7 +167,7 @@ public theorem BigSite.universallyAcyclic_eq_inverseImage_associatedModuleAdeq
   have h := inverseImage_mapHomotopyCategoryPlus_comp_eq_of_iso
     (HomotopyCategory.Plus.subcategoryAcyclic
       (AdequateFunctor.ModuleValuedFunctorOn.{u}
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow P.cutoff)))) e.symm
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow P.cutoff)))) e.symm
     (hY₁ := affineSectionsFunctor_additive (BigSite.ofBigFppfSite P (Spec A) hP) A (𝟙 (Spec A)))
   rw [BigSite.plus_subcategoryAcyclic_inverseImage_associatedModuleAdeq_eq]
   exact ((BigSite.universallyAcyclic_eq_inverseImage_associatedModuleAdeq_ofBigFppfSite P hP).trans

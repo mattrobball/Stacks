@@ -31,7 +31,7 @@ namespace Stacks.Chow
 
 variable (A : Type u) [CommRing A] [IsDomain A] [IsLocalRing A] [IsNoetherianRing A]
   (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F] [Ring.DimensionLEOne A]
-  (hA : maximalIdeal A ≠ ⊥)
+  (hA : IsLocalRing.maximalIdeal A ≠ ⊥)
 
 /-- `t_𝔪` lies in `𝔪`: its image in `A'_𝔪` is not a unit. -/
 theorem normalizationUniformizer_mem (m : MaximalSpectrum ↥(integralClosure A F)) :
@@ -135,7 +135,7 @@ theorem normalizationQuotientLinearEquiv_mk (m : MaximalSpectrum ↥(integralClo
 theorem normalizationOrd_nonneg (m : MaximalSpectrum ↥(integralClosure A F))
     (s : ↥(integralClosure A F)) (hs : (s : F) ≠ 0) :
     0 ≤ normalizationOrd A F hA m (Units.mk0 _ hs) := by
-  let := localizationAlgebra A F m.asIdeal
+  let := Normalization.localizationAlgebra A F m.asIdeal
   have := isFractionRing_localization A F m.asIdeal
   have := isDiscreteValuationRing_localization A F hA m.asIdeal
   have := isScalarTower_localization A F m.asIdeal

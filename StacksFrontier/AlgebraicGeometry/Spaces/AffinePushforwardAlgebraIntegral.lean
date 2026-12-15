@@ -31,15 +31,17 @@ ring map on every affine étale chart of `X`.
 * [Stacks Project, Tag 081W](https://stacks.math.columbia.edu/tag/081W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraSheaf
 
@@ -63,16 +65,17 @@ theorem isIntegral_pushforwardAlgebra_over_of_isIntegralHom (g : Over X)
     (pushforwardAlgebra B S hS g).IsIntegral := by
   refine AlgebraSheaf.IsIntegral.of_iso (chartSharpAlgebraIso B S hS g hg).symm ?_
   intro V hV
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
   have hsnd : _root_.AlgebraicGeometry.IsIntegralHom
       ((BigFppfOver.toScheme B S hS).map (hg.snd V.obj.hom)) :=
     isIntegralHom_toScheme_map_snd B S hS g.left.property X.property hg hint V.obj.hom
   have hmap : (AlgebraSheaf.ofHom
         (smallBaseChangeSharpCommRingCat B S hS g.hom hg)).algebraMap (op V) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hg.snd V.obj.hom)).op).hom := rfl
-  rw [hmap, Scheme.Γ_map_op]
-  exact _root_.AlgebraicGeometry.IsIntegralHom.isIntegral_app _ ⊤ (isAffineOpen_top _)
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hg.snd V.obj.hom)).op).hom := rfl
+  rw [hmap, AlgebraicGeometry.Scheme.Γ_map_op]
+  exact _root_.AlgebraicGeometry.IsIntegralHom.isIntegral_app _ ⊤ (AlgebraicGeometry.isAffineOpen_top _)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

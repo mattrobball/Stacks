@@ -55,17 +55,17 @@ namespace Stacks.Chow
 
 /-- A dominant morphism of integral schemes maps the generic point to the generic point. -/
 private theorem map_genericPoint_eq_genericPoint {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] : f (genericPoint X) = genericPoint Y :=
-  ((tfae_isDominant_of_isIntegral f).out 1 2).mp ‹IsDominant f›
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsDominant f] : f (genericPoint X) = genericPoint Y :=
+  ((AlgebraicGeometry.tfae_isDominant_of_isIntegral f).out 1 2).mp ‹IsDominant f›
 
 /-- The extension of function fields of a dominant morphism is the stalk map at the generic point
 precomposed with the identification of the stalk at the generic point of the target. -/
 private theorem dominantFunctionFieldMap_eq_stalkCongr_comp_stalkMap
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] [IsDominant f] :
-    dominantFunctionFieldMap f =
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsDominant f] :
+    AlgebraicGeometry.dominantFunctionFieldMap f =
       ((Y.presheaf.stalkCongr (.of_eq (map_genericPoint_eq_genericPoint f).symm)).hom ≫
         f.stalkMap (genericPoint X)).hom := by
-  dsimp [dominantFunctionFieldMap]
+  dsimp [AlgebraicGeometry.dominantFunctionFieldMap]
   rw [stalkMap_cast_target]
   rfl
 
@@ -73,8 +73,8 @@ private theorem dominantFunctionFieldMap_eq_stalkCongr_comp_stalkMap
 extension of residue fields at the generic point of the source have the same transcendence
 degree: the residue map of a stalk which is already a field is an isomorphism. -/
 private theorem trdeg_functionField_eq_trdeg_residueField
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] [IsDominant f] :
-    letI : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap f).toAlgebra
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsDominant f] :
+    letI : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap f).toAlgebra
     letI : Algebra (Y.residueField (f (genericPoint X))) (X.residueField (genericPoint X)) :=
       (f.residueFieldMap (genericPoint X)).hom.toAlgebra
     Algebra.trdeg Y.functionField X.functionField =
@@ -90,7 +90,7 @@ private theorem trdeg_functionField_eq_trdeg_residueField
       ⟨RingHom.injective (Y.residue ξ).hom, Y.residue_surjective ξ⟩
   let eY : Y.functionField ≃+* Y.residueField (f η) :=
     eY₀.trans (Y.residueFieldCongr hgen.symm).commRingCatIsoToRingEquiv
-  let : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap f).toAlgebra
+  let : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap f).toAlgebra
   let : Algebra (Y.residueField (f η)) (X.residueField η) :=
     (f.residueFieldMap η).hom.toAlgebra
   refine Algebra.trdeg_eq_of_ringEquiv eY eX fun a => ?_
@@ -104,7 +104,7 @@ private theorem trdeg_functionField_eq_trdeg_residueField
       _ = (Y.presheaf.stalkCongr (.of_eq hgen.symm)).hom ≫
             (f.stalkMap η ≫ X.residue η) := by rw [Scheme.residue_residueFieldMap]
       _ = _ := (Category.assoc _ _ _).symm
-  change eX.toRingHom (dominantFunctionFieldMap f a) =
+  change eX.toRingHom (AlgebraicGeometry.dominantFunctionFieldMap f a) =
     (f.residueFieldMap η).hom (eY.toRingHom a)
   rw [show eX.toRingHom = (X.residue η).hom from rfl,
     dominantFunctionFieldMap_eq_stalkCongr_comp_stalkMap f,
@@ -114,8 +114,8 @@ private theorem trdeg_functionField_eq_trdeg_residueField
 /-- For a dominant morphism of integral schemes which is locally of finite type the extension
 of function fields is essentially of finite type. -/
 private theorem essFiniteType_functionField {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] [LocallyOfFiniteType f] :
-    letI : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap f).toAlgebra
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsDominant f] [LocallyOfFiniteType f] :
+    letI : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap f).toAlgebra
     Algebra.EssFiniteType Y.functionField X.functionField := by
   let η := genericPoint X
   have hgen : f η = genericPoint Y := map_genericPoint_eq_genericPoint f
@@ -124,7 +124,7 @@ private theorem essFiniteType_functionField {X Y : Scheme.{u}} (f : X ⟶ Y)
   let : Algebra (Y.presheaf.stalk (f η)) X.functionField := (f.stalkMap η).hom.toAlgebra
   let : Algebra.EssFiniteType (Y.presheaf.stalk (f η)) X.functionField :=
     LocallyOfFiniteType.stalkMap f η
-  let : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap f).toAlgebra
+  let : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap f).toAlgebra
   have : Algebra.EssFiniteType Y.functionField (Y.presheaf.stalk (f η)) :=
     Algebra.EssFiniteType.of_surjective
       (Algebra.ofId Y.functionField (Y.presheaf.stalk (f η)))
@@ -142,14 +142,14 @@ over a Chow base `(S, δ)` and let `f : X ⟶ Y` be a morphism over `S` with
 theorem exists_properClosedSubscheme_or_finiteDimensional_functionField
     (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    [IsIntegral X] [IsIntegral Y] (f : X ⟶ Y) (hf : f ≫ sY = sX)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) (hf : f ≫ sY = sX)
     (hdim : schemeDeltaDimension C sX = schemeDeltaDimension C sY) :
     (∃ (Z : Scheme.{u}) (i : Z ⟶ Y), IsClosedImmersion i ∧
         Set.range f.base ⊆ Set.range i.base ∧ Set.range i.base ≠ Set.univ) ∨
       (∃ hdom : IsDominant f,
         letI : IsDominant f := hdom
         letI : Algebra Y.functionField X.functionField :=
-          (dominantFunctionFieldMap f).toAlgebra
+          (AlgebraicGeometry.dominantFunctionFieldMap f).toAlgebra
         FiniteDimensional Y.functionField X.functionField) := by
   classical
   let : LocallyOfFiniteType (f ≫ sY) := by rw [hf]; infer_instance
@@ -177,9 +177,9 @@ theorem exists_properClosedSubscheme_or_finiteDimensional_functionField
       ((f.residueFieldMap η).hom.comp (sY.residueFieldMap (f η)).hom).toAlgebra
     let : IsScalarTower K L M := IsScalarTower.of_algebraMap_eq fun _ => rfl
     let : Algebra.EssFiniteType K L :=
-      residueField_essFiniteType_of_locallyOfFiniteType sY (f η)
+      AlgebraicGeometry.residueField_essFiniteType_of_locallyOfFiniteType sY (f η)
     let : Algebra.EssFiniteType L M :=
-      residueField_essFiniteType_of_locallyOfFiniteType f η
+      AlgebraicGeometry.residueField_essFiniteType_of_locallyOfFiniteType f η
     have hcomp : (let : Algebra (C.S.residueField ((f ≫ sY) η)) M :=
           ((f ≫ sY).residueFieldMap η).hom.toAlgebra
         Algebra.trdeg (C.S.residueField ((f ≫ sY) η)) M) = Algebra.trdeg K M := by
@@ -205,7 +205,7 @@ theorem exists_properClosedSubscheme_or_finiteDimensional_functionField
       · exact hzero
       · exact absurd hlarge (not_le_of_gt (trdeg_lt_aleph0 L M))
     -- the same holds for the extension of function fields, which is therefore finite
-    let : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap f).toAlgebra
+    let : Algebra Y.functionField X.functionField := (AlgebraicGeometry.dominantFunctionFieldMap f).toAlgebra
     have : Algebra.EssFiniteType Y.functionField X.functionField :=
       essFiniteType_functionField f
     have : Algebra.IsAlgebraic Y.functionField X.functionField :=

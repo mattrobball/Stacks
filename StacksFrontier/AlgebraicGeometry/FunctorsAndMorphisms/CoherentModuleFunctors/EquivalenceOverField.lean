@@ -64,21 +64,23 @@ statement below is more general than the source's; in particular it implies it.
 * [Stacks Project, Tag 0GPK](https://stacks.math.columbia.edu/tag/0GPK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry.SheafOfModules (CoherentModules)
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (CoherentModules)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CoherentModuleFunctors
 
 /-- A scheme of finite type over a field is Noetherian: a field is a Noetherian ring, so
 `Spec k` is a Noetherian scheme, and finite type over a Noetherian scheme is Noetherian. -/
-lemma isNoetherian_of_finiteType_over_field (k : Type u) [Field k] (X : Over (Spec (.of k)))
-    [LocallyOfFiniteType X.hom] [QuasiCompact X.hom] : IsNoetherian X.left :=
+lemma isNoetherian_of_finiteType_over_field (k : Type u) [Field k] (X : Over (AlgebraicGeometry.Spec (.of k)))
+    [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom] : AlgebraicGeometry.IsNoetherian X.left :=
   isNoetherian_of_locallyOfFiniteType X.hom
 
 /-- **Stacks Project, Tag 0FZR.** Let `k` be a field, let `X` and `Y` be schemes of finite type
@@ -105,9 +107,9 @@ so the statement is more general than the source's and implies it.  Finite type 
 of the functor is stated after the fully faithful inclusions of the coherent modules into all \
 `𝒪`-modules, where the inverse image and the tensor product live"]
 theorem exists_iso_pullbackTensor_over_field (k : Type u) [Field k]
-    (X Y : Over (Spec (.of k)))
-    [LocallyOfFiniteType X.hom] [QuasiCompact X.hom]
-    [LocallyOfFiniteType Y.hom] [QuasiCompact Y.hom]
+    (X Y : Over (AlgebraicGeometry.Spec (.of k)))
+    [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType Y.hom] [AlgebraicGeometry.QuasiCompact Y.hom]
     (F : CoherentModules X.left.ringCatSheaf ⥤ CoherentModules Y.left.ringCatSheaf)
     [F.IsEquivalence] :
     letI : Linear k (SheafOfModules.{u} X.left.ringCatSheaf) := modulesLinear k X
@@ -127,3 +129,4 @@ end CoherentModuleFunctors
 end AlgebraicGeometry
 
 end
+end Stacks

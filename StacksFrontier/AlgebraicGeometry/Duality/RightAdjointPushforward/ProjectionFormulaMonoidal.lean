@@ -47,8 +47,8 @@ at the locally small model with the transported comparison of [Stacks, Tag 079U]
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -64,11 +64,11 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- The oplax tensorator of `Lf^* : D(𝒪_Y) ⥤ D(𝒪_X)`, at the locally small model, as a
 transformation `Lf^*(- ⊗ᴸ -) ⟶ Lf^*(-) ⊗ᴸ Lf^*(-)` of functors on `D(𝒪_Y) × D(𝒪_Y)`. -/
 def tensorComparison :
-    @tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y) ⋙ derivedPullback f ⟶
+    @tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y) ⋙ derivedPullback f ⟶
       (derivedPullback f).prod (derivedPullback f) ⋙
-        @tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X) :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal X
-  letI := Scheme.Modules.canonicalDerivedMonoidal Y
+        @tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X) :=
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y
   letI : (derivedPullback f).Monoidal :=
     Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal f.toLRSHom.toShHom
   (Functor.Monoidal.μNatIso (derivedPullback f)).inv
@@ -77,8 +77,8 @@ def tensorComparison :
 `δ : Lf^*(P ⊗ᴸ Q) ⟶ Lf^*P ⊗ᴸ Lf^*Q`. -/
 theorem tensorComparison_app (P Q : DerivedCategory Y.Modules) :
     (tensorComparison f).app (P, Q) =
-      letI := Scheme.Modules.canonicalDerivedMonoidal X
-      letI := Scheme.Modules.canonicalDerivedMonoidal Y
+      letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
+      letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y
       letI : (derivedPullback f).Monoidal :=
         Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal f.toLRSHom.toShHom
       Functor.OplaxMonoidal.δ (derivedPullback f) P Q :=
@@ -88,9 +88,9 @@ theorem tensorComparison_app (P Q : DerivedCategory Y.Modules) :
 `D_QCoh(𝒪_Z) × D_QCoh(𝒪_Z)`. -/
 def swapIso (Z : Scheme.{u}) :
     (ObjectProperty.ι _).prod (ObjectProperty.ι _) ⋙
-        @tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Z) ≅
+        @tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Z) ≅
       quasiCoherentDerivedTensorSwap Z ⋙ ObjectProperty.ι _ :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal Z
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Z
   letI : SymmetricCategory (DerivedCategory Z.Modules) :=
     Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedSymmetric Z.sheaf
   NatIso.ofComponents (fun PQ => β_ PQ.1.obj PQ.2.obj) (by
@@ -118,15 +118,15 @@ private lemma tensorIso_hom_comm
         (ObjectProperty.ι _).map ((quasiCoherentDerivedPullbackTensorIso f).hom.app (P, Q)) =
       (derivedPullback f).map ((swapIso Y).inv.app (P, Q)) ≫
         (tensorComparison f).app (P.obj, Q.obj) ≫
-          (@tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+          (@tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
             ((quasiCoherentDerivedPullbackCompιIso f
                 (isQuasicoherent_homology_derivedPullback' f)).symm.hom.app P ×ₘ
               (quasiCoherentDerivedPullbackCompιIso f
                 (isQuasicoherent_homology_derivedPullback' f)).symm.hom.app Q) ≫
             (swapIso X).hom.app ((quasiCoherentDerivedPullback' f).obj P,
               (quasiCoherentDerivedPullback' f).obj Q) := by
-  let := Scheme.Modules.canonicalDerivedMonoidal X
-  let := Scheme.Modules.canonicalDerivedMonoidal Y
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y
   let : SymmetricCategory (DerivedCategory X.Modules) :=
     Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedSymmetric X.sheaf
   let : SymmetricCategory (DerivedCategory Y.Modules) :=
@@ -179,20 +179,20 @@ theorem ι_map_projectionFormulaMap
     (ObjectProperty.ι _).map
         (projectionFormulaMap f hpush (quasiCoherentDerivedPullbackTensorIso f).hom E K) =
       (swapIso Y).inv.app ((quasiCoherentDerivedPushforward f hpush).obj E, K) ≫
-        (@tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)).map
+        (@tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)).map
           ((DerivedPushforward.quasiCoherentDerivedPushforwardCompιIso f hpush).symm.inv.app E ×ₘ
             𝟙 ((ObjectProperty.ι _).obj K)) ≫
-        adjunctionTensorMap (derivedAdjunction f)
-          (@tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y))
-          (@tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)) (tensorComparison f)
+        CategoryTheory.adjunctionTensorMap (derivedAdjunction f)
+          (@tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y))
+          (@tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)) (tensorComparison f)
           ((ObjectProperty.ι _).obj E) ((ObjectProperty.ι _).obj K) ≫
-        (derivedPushforward f).map ((@tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+        (derivedPushforward f).map ((@tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
             (𝟙 ((ObjectProperty.ι _).obj E) ×ₘ (quasiCoherentDerivedPullbackCompιIso f
               (isQuasicoherent_homology_derivedPullback' f)).symm.hom.app K) ≫
           (swapIso X).hom.app (E, (quasiCoherentDerivedPullback' f).obj K)) ≫
         (DerivedPushforward.quasiCoherentDerivedPushforwardCompιIso f hpush).symm.hom.app
           ((quasiCoherentDerivedTensorSwap X).obj (E, (quasiCoherentDerivedPullback' f).obj K)) :=
-  map_adjunctionTensorMap_of_counit_comm
+  CategoryTheory.map_adjunctionTensorMap_of_counit_comm
     (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f) hpush)
     (derivedAdjunction f)
     (quasiCoherentDerivedPullbackCompιIso f (isQuasicoherent_homology_derivedPullback' f)).symm
@@ -212,11 +212,11 @@ theorem isIso_projectionFormulaMap_iff
     (E : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y) :
     IsIso (projectionFormulaMap f hpush
         (quasiCoherentDerivedPullbackTensorIso f).hom E K) ↔
-      IsIso (adjunctionTensorMap (derivedAdjunction f)
-        (@tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y))
-        (@tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)) (tensorComparison f)
+      IsIso (CategoryTheory.adjunctionTensorMap (derivedAdjunction f)
+        (@tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y))
+        (@tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)) (tensorComparison f)
         E.obj K.obj) := by
-  refine Iff.trans ?_ (isIso_map_adjunctionTensorMap_iff_of_counit_comm
+  refine Iff.trans ?_ (CategoryTheory.isIso_map_adjunctionTensorMap_iff_of_counit_comm
     (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f) hpush)
     (derivedAdjunction f)
     (quasiCoherentDerivedPullbackCompιIso f (isQuasicoherent_homology_derivedPullback' f)).symm
@@ -260,7 +260,7 @@ theorem isIso_standard [QuasiCompact f] [QuasiSeparated f]
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)))
     (hE : Stacks.DerivedQCoh.IsDQCoh (R := structureSheafRing X.toRingedSpace) E)
     (hK : Stacks.DerivedQCoh.IsDQCoh (R := structureSheafRing Y.toRingedSpace) K) :
-    IsIso (adjunctionTensorMap (standardAdjunction f) (standardTensor Y) (standardTensor X)
+    IsIso (CategoryTheory.adjunctionTensorMap (standardAdjunction f) (standardTensor Y) (standardTensor X)
       (standardComparison f) E K) :=
   Stacks.Cohomology.ProjectionFormulaQCoh.isIso_projectionFormulaMap_of_isDQCoh f E K hE hK
 
@@ -273,13 +273,13 @@ abbrev modelFunctor (Z : Scheme.{u}) := (StacksDraft.DerivedModel.schemeModulesC
 functors on pairs. -/
 def tensorModelIso (Z : Scheme.{u}) :
     (modelFunctor Z).prod (modelFunctor Z) ⋙
-        @tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Z) ≅
+        @tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Z) ≅
       standardTensor Z ⋙ modelFunctor Z :=
   NatIso.ofComponents
     (fun PQ => ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctorModelIso
       Z.sheaf).app PQ.1).app PQ.2) (by
     rintro ⟨P, Q⟩ ⟨P', Q'⟩ ⟨p, q⟩
-    let := Scheme.Modules.canonicalDerivedMonoidal Z
+    let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Z
     have h := (Functor.uncurry.map
       (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctorModelIso Z.sheaf).hom).naturality
         (X := (P, Q)) (Y := (P', Q')) (p, q)
@@ -318,8 +318,8 @@ of the standard model to that of the locally small model at `(G_X E, G_Y K)`, co
 comparisons of `Rf_*`, `Lf^*` and `⊗ᴸ`. -/
 theorem modelFunctor_map_adjunctionTensorMap
     (hB3 : ∀ K L : @DerivedCategory Y.Modules _ _ (HasDerivedCategory.standard _),
-      @Functor.OplaxMonoidal.δ _ _ (Scheme.Modules.canonicalDerivedMonoidal Y) _ _
-          (Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
+      @Functor.OplaxMonoidal.δ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y) _ _
+          (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
           (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal
             f.toLRSHom.toShHom).toOplaxMonoidal
           ((StacksDraft.DerivedModel.schemeModulesComparison Y).functor.obj K)
@@ -340,20 +340,20 @@ theorem modelFunctor_map_adjunctionTensorMap
             ((StacksDraft.DerivedModel.derivedPullbackModelIso f.toLRSHom.toShHom).hom.app L))
     (E : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard X.Modules))
     (K : @DerivedCategory Y.Modules _ _ (HasDerivedCategory.standard Y.Modules)) :
-    (modelFunctor Y).map (adjunctionTensorMap (standardAdjunction f) (standardTensor Y)
+    (modelFunctor Y).map (CategoryTheory.adjunctionTensorMap (standardAdjunction f) (standardTensor Y)
         (standardTensor X) (standardComparison f) E K) =
       (tensorModelIso Y).inv.app ((ProjectionFormulaLocallySmall.standardPushforward f).obj E, K) ≫
-        (@tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)).map
+        (@tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)).map
           ((show (modelFunctor Y).obj
                 ((ProjectionFormulaLocallySmall.standardPushforward f).obj E) ⟶
               (derivedPushforward f).obj ((modelFunctor X).obj E) from
             (StacksDraft.DerivedModel.derivedPushforwardModelIso f.toLRSHom.toShHom).hom.app E) ×ₘ
             𝟙 ((modelFunctor Y).obj K)) ≫
-        adjunctionTensorMap (derivedAdjunction f)
-          (@tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y))
-          (@tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)) (tensorComparison f)
+        CategoryTheory.adjunctionTensorMap (derivedAdjunction f)
+          (@tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y))
+          (@tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)) (tensorComparison f)
           ((modelFunctor X).obj E) ((modelFunctor Y).obj K) ≫
-        (derivedPushforward f).map ((@tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+        (derivedPushforward f).map ((@tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
             (𝟙 ((modelFunctor X).obj E) ×ₘ
               (StacksDraft.DerivedModel.derivedPullbackModelIso
                 f.toLRSHom.toShHom).symm.hom.app K) ≫
@@ -364,14 +364,14 @@ theorem modelFunctor_map_adjunctionTensorMap
               ((standardTensor X).obj (E, (standardPullback f).obj K))) from
           (StacksDraft.DerivedModel.derivedPushforwardModelIso f.toLRSHom.toShHom).inv.app
           ((standardTensor X).obj (E, (standardPullback f).obj K))) := by
-  refine map_adjunctionTensorMap_of_counit_comm (standardAdjunction f) (derivedAdjunction f)
+  refine CategoryTheory.map_adjunctionTensorMap_of_counit_comm (standardAdjunction f) (derivedAdjunction f)
     (StacksDraft.DerivedModel.derivedPullbackModelIso f.toLRSHom.toShHom).symm
     (StacksDraft.DerivedModel.derivedPushforwardModelIso f.toLRSHom.toShHom).symm
     (tensorModelIso Y) (tensorModelIso X) (standardComparison f) (tensorComparison f)
     (fun Y₀ => (StacksDraft.DerivedModel.map_derivedPushforwardModelIso_comp_counit
       f.toLRSHom.toShHom Y₀).symm) ?_ E K
   intro P Q
-  let := Scheme.Modules.canonicalDerivedMonoidal X
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
   let i := ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctorModelIso Y.sheaf).app
     P).app Q
   let p := (StacksDraft.DerivedModel.derivedPullbackModelIso f.toLRSHom.toShHom).inv.app
@@ -394,8 +394,8 @@ two models (`hB3`), then the projection-formula map at the locally small model i
 such objects whenever the one at the standard model is. -/
 theorem isIso_of_isIso_standard
     (hB3 : ∀ K L : @DerivedCategory Y.Modules _ _ (HasDerivedCategory.standard _),
-      @Functor.OplaxMonoidal.δ _ _ (Scheme.Modules.canonicalDerivedMonoidal Y) _ _
-          (Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
+      @Functor.OplaxMonoidal.δ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y) _ _
+          (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
           (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal
             f.toLRSHom.toShHom).toOplaxMonoidal
           ((StacksDraft.DerivedModel.schemeModulesComparison Y).functor.obj K)
@@ -416,13 +416,13 @@ theorem isIso_of_isIso_standard
             ((StacksDraft.DerivedModel.derivedPullbackModelIso f.toLRSHom.toShHom).hom.app L))
     (E : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard X.Modules))
     (K : @DerivedCategory Y.Modules _ _ (HasDerivedCategory.standard Y.Modules))
-    (h : IsIso (adjunctionTensorMap (standardAdjunction f) (standardTensor Y) (standardTensor X)
+    (h : IsIso (CategoryTheory.adjunctionTensorMap (standardAdjunction f) (standardTensor Y) (standardTensor X)
       (standardComparison f) E K)) :
-    IsIso (adjunctionTensorMap (derivedAdjunction f)
-        (@tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y))
-        (@tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)) (tensorComparison f)
+    IsIso (CategoryTheory.adjunctionTensorMap (derivedAdjunction f)
+        (@tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y))
+        (@tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)) (tensorComparison f)
         ((modelFunctor X).obj E) ((modelFunctor Y).obj K)) := by
-  refine (isIso_map_adjunctionTensorMap_iff_of_counit_comm (standardAdjunction f)
+  refine (CategoryTheory.isIso_map_adjunctionTensorMap_iff_of_counit_comm (standardAdjunction f)
     (derivedAdjunction f)
     (StacksDraft.DerivedModel.derivedPullbackModelIso f.toLRSHom.toShHom).symm
     (StacksDraft.DerivedModel.derivedPushforwardModelIso f.toLRSHom.toShHom).symm
@@ -430,7 +430,7 @@ theorem isIso_of_isIso_standard
     (fun Y₀ => (StacksDraft.DerivedModel.map_derivedPushforwardModelIso_comp_counit
       f.toLRSHom.toShHom Y₀).symm) ?_ E K).1 (Functor.map_isIso _ _)
   intro P Q
-  let := Scheme.Modules.canonicalDerivedMonoidal X
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
   let i := ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctorModelIso Y.sheaf).app
     P).app Q
   let p := (StacksDraft.DerivedModel.derivedPullbackModelIso f.toLRSHom.toShHom).inv.app
@@ -456,8 +456,8 @@ theorem isIso_projectionFormulaMap_of_comparison [QuasiCompact f] [QuasiSeparate
       ((DerivedCategory.homologyFunctor Y.Modules i).obj
         ((derivedPushforward f).obj K.obj)).IsQuasicoherent)
     (hB3 : ∀ K L : @DerivedCategory Y.Modules _ _ (HasDerivedCategory.standard _),
-      @Functor.OplaxMonoidal.δ _ _ (Scheme.Modules.canonicalDerivedMonoidal Y) _ _
-          (Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
+      @Functor.OplaxMonoidal.δ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y) _ _
+          (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
           (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal
             f.toLRSHom.toShHom).toOplaxMonoidal
           ((StacksDraft.DerivedModel.schemeModulesComparison Y).functor.obj K)
@@ -495,8 +495,8 @@ theorem isIso_projectionMap_of_comparison [QuasiCompact f] [QuasiSeparated f]
       ((DerivedCategory.homologyFunctor Y.Modules i).obj
         ((derivedPushforward f).obj K.obj)).IsQuasicoherent)
     (hB3 : ∀ K L : @DerivedCategory Y.Modules _ _ (HasDerivedCategory.standard _),
-      @Functor.OplaxMonoidal.δ _ _ (Scheme.Modules.canonicalDerivedMonoidal Y) _ _
-          (Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
+      @Functor.OplaxMonoidal.δ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y) _ _
+          (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
           (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal
             f.toLRSHom.toShHom).toOplaxMonoidal
           ((StacksDraft.DerivedModel.schemeModulesComparison Y).functor.obj K)
@@ -516,8 +516,8 @@ theorem isIso_projectionMap_of_comparison [QuasiCompact f] [QuasiSeparated f]
           ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf).obj _).map
             ((StacksDraft.DerivedModel.derivedPullbackModelIso f.toLRSHom.toShHom).hom.app L))
     (K : quasiCoherentDerivedCategory Y) (M : quasiCoherentDerivedCategory X) :
-    IsIso ((quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-      hpush).projectionMap K M) :=
+    IsIso ((CategoryTheory.Adjunction.projectionMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+      hpush) K M)) :=
   haveI := isIso_projectionFormulaMap_of_comparison f hpush hB3
   isIso_projectionMap_of_isIso_projectionFormulaMap f hpush _
     (quasiCoherentDerivedPullbackTensorIso_hom_app f) K M

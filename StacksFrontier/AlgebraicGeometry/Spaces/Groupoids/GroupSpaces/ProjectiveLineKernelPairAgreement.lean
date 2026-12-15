@@ -70,13 +70,15 @@ witnessed by a rational point which the orbit reaches, and at which the two legs
 * [Stacks Project, Tag 0B2U](https://stacks.math.columbia.edu/tag/0B2U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -102,17 +104,17 @@ private theorem nonempty_iInter_of_isOpen_of_preirreducible {α : Type*} [Topolo
 /-! ### The projective line is separated over the base -/
 
 variable (K : Type u) [Field K] (B : BigFppfSite.{u})
-  (hK : B.Contains (Spec (CommRingCat.of K)))
+  (hK : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of K)))
 
 /-- **The projective line, read as an object of the big fppf site, is separated over the
 base.** Its structure morphism in the site underlies the structure morphism of `ℙ¹_K` over
 `Spec K`, which is proper, hence separated. -/
 theorem isSeparated_yoneda_map_projectiveLineSiteToBase :
-    IsSeparated B (Spec (CommRingCat.of K)) hK
+    IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (yoneda.map (projectiveLineSiteToBase K B hK)) := by
   rw [isSeparated_yoneda_map_iff, toScheme_map_projectiveLineSiteToBase]
   exact inferInstanceAs (_root_.AlgebraicGeometry.IsSeparated
-    (projectiveSpaceOverRing 1 (CommRingCat.of K) ↘ Spec (CommRingCat.of K)))
+    (projectiveSpaceOverRing 1 (CommRingCat.of K) ↘ AlgebraicGeometry.Spec (CommRingCat.of K)))
 
 /-! ### A power of the projective line at a finite index type, as a represented space -/
 
@@ -128,9 +130,9 @@ noncomputable def projectiveLinePowerFiniteYonedaIso (α : Type v) [Small.{u} α
 object of the site whose underlying scheme is smooth over `Spec K`, hence reduced. -/
 theorem hasEtaleLocalProperty_isReduced_projectiveLinePowerFinite (α : Type v) [Small.{u} α]
     [Finite α] :
-    HasEtaleLocalProperty B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK α)
-      (fun W : Scheme.{u} => IsReduced W) :=
-  hasEtaleLocalProperty_of_representable B (Spec (CommRingCat.of K)) hK _ _
+    HasEtaleLocalProperty B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK α)
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W) :=
+  hasEtaleLocalProperty_of_representable B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK _ _
     (projectiveLinePowerSiteObject K B hK (Nat.card α))
     (projectiveLinePowerReindexIso K B hK (Finite.equivFin α) ≪≫
       projectiveLinePowerRepresentationIso K B hK (Nat.card α))
@@ -142,7 +144,7 @@ variable [IsAlgClosed K]
 type is irreducible. -/
 private theorem irreducibleSpace_toScheme_projectiveSpacePowerSiteObject (α : Type v)
     [Small.{u} α] [Finite α] :
-    IrreducibleSpace ((BigFppfOver.toScheme B (Spec (CommRingCat.of K)) hK).obj
+    IrreducibleSpace ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK).obj
       (projectiveSpacePowerSiteObject K B hK (Nat.card α))) :=
   irreducibleSpace_projectiveSpacePowerOver K (Nat.card α)
 
@@ -150,7 +152,7 @@ private theorem irreducibleSpace_toScheme_projectiveSpacePowerSiteObject (α : T
 preirreducible: it is homeomorphic to the point space of an irreducible power of `ℙ¹_K`. -/
 theorem preirreducibleSpace_points_projectiveLinePowerFinite (α : Type v) [Small.{u} α]
     [Finite α] :
-    PreirreducibleSpace (points B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK α)) :=
+    PreirreducibleSpace (points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK α)) :=
   have := irreducibleSpace_toScheme_projectiveSpacePowerSiteObject K B hK α
   (pointsHomeomorphSchemeOfIso B K hK _
       (projectiveLinePowerFiniteYonedaIso K B hK α)).symm.surjective.preirreducibleSpace
@@ -159,7 +161,7 @@ theorem preirreducibleSpace_points_projectiveLinePowerFinite (α : Type v) [Smal
 
 /-- The point space of a power of the projective line indexed by a finite type is nonempty. -/
 theorem nonempty_points_projectiveLinePowerFinite (α : Type v) [Small.{u} α] [Finite α] :
-    Nonempty (points B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK α)) :=
+    Nonempty (points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK α)) :=
   have := irreducibleSpace_toScheme_projectiveSpacePowerSiteObject K B hK α
   ⟨(pointsHomeomorphSchemeOfIso B K hK _
     (projectiveLinePowerFiniteYonedaIso K B hK α)).symm (Classical.arbitrary _)⟩
@@ -168,12 +170,12 @@ theorem nonempty_points_projectiveLinePowerFinite (α : Type v) [Small.{u} α] [
 a proper closed subset of its point space are dense. -/
 theorem dense_setOf_exists_rationalPoint_notMem_projectiveLinePowerFinite (α : Type v)
     [Small.{u} α] [Finite α]
-    {E : Set (points B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK α))}
+    {E : Set (points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK α))}
     (hE : IsClosed E) (hE' : ∃ p, p ∉ E) :
-    Dense {p : points B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK α) |
+    Dense {p : points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK α) |
       (∃ ξ : baseFunctor K B hK ⟶ projectiveLinePower K B hK α,
-        p ∈ Set.range (pointsMap B (Spec (CommRingCat.of K)) hK _ ξ) ∧
-          Set.range (pointsMap B (Spec (CommRingCat.of K)) hK _ ξ) ⊆ {p}) ∧ p ∉ E} :=
+        p ∈ Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK _ ξ) ∧
+          Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK _ ξ) ⊆ {p}) ∧ p ∉ E} :=
   have := irreducibleSpace_toScheme_projectiveSpacePowerSiteObject K B hK α
   let : _root_.AlgebraicGeometry.IsProper
       (B.inclusion.map (projectiveSpacePowerSiteObject K B hK (Nat.card α)).hom) :=
@@ -188,7 +190,7 @@ coincide**, as a subfunctor: the agreement locus of the two coordinate morphisms
 the functor of points of the object of the site representing `ℙ¹_K`. -/
 noncomputable def coordinateAgreementSubfunctor (α : Type v) [Small.{u} α] (a b : α) :
     Subfunctor (projectiveLinePower K B hK α) :=
-  eqSubfunctor B (Spec (CommRingCat.of K)) hK (yoneda.map (projectiveLineSiteToBase K B hK))
+  eqSubfunctor B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (yoneda.map (projectiveLineSiteToBase K B hK))
     (Pi.π (fun _ : α => projectiveLineFunctor K B hK) a ≫
       (projectiveLineRestrictedYonedaIso K B hK).hom)
     (Pi.π (fun _ : α => projectiveLineFunctor K B hK) b ≫
@@ -211,12 +213,12 @@ omit [IsAlgClosed K] in
 /-- A morphism into a power of the projective line whose two prescribed coordinates agree has
 its range inside the coincidence locus of those coordinates. -/
 theorem range_le_coordinateAgreementSubfunctor (α : Type v) [Small.{u} α] (a b : α)
-    {W : (BigFppfOver B (Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
+    {W : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
     (w : W ⟶ projectiveLinePower K B hK α)
     (hw : w ≫ Pi.π (fun _ : α => projectiveLineFunctor K B hK) a =
       w ≫ Pi.π (fun _ : α => projectiveLineFunctor K B hK) b) :
     Subfunctor.range w ≤ coordinateAgreementSubfunctor K B hK α a b := by
-  refine range_le_eqSubfunctor_of_comp_eq B (Spec (CommRingCat.of K)) hK _ _ _
+  refine range_le_eqSubfunctor_of_comp_eq B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK _ _ _
     ((base_isTerminal K B hK).hom_ext _ _) w ?_
   simp only [← Category.assoc]
   exact hw =≫ (projectiveLineRestrictedYonedaIso K B hK).hom
@@ -227,22 +229,22 @@ separated over the base, so the agreement locus of two morphisms into it is clos
 (Stacks 084N). -/
 theorem isClosedSubspace_coordinateAgreementSubfunctor (α : Type v) [Small.{u} α] [Finite α]
     (a b : α) :
-    IsClosedSubspace B (Spec (CommRingCat.of K)) hK
+    IsClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (coordinateAgreementSubfunctor K B hK α a b) :=
-  isClosedSubspace_eqSubfunctor B (Spec (CommRingCat.of K)) hK
-    (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of K)) hK _)
+  isClosedSubspace_eqSubfunctor B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK _)
     (isAlgebraicSpace_projectiveLinePower K B hK α)
-    (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of K)) hK _) _ _ _ _
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK _) _ _ _ _
     (isSeparated_yoneda_map_projectiveLineSiteToBase K B hK)
 
 omit [IsAlgClosed K] in
 /-- The point set of the coincidence locus of two coordinates is closed. -/
 theorem isClosed_range_pointsMap_coordinateAgreementSubfunctor (α : Type v) [Small.{u} α]
     [Finite α] (a b : α) :
-    IsClosed (Set.range (pointsMap B (Spec (CommRingCat.of K)) hK
+    IsClosed (Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (coordinateAgreementSubfunctor K B hK α a b).toFunctor
       (coordinateAgreementSubfunctor K B hK α a b).ι)) :=
-  isClosed_range_pointsMap_of_isClosedImmersion B (Spec (CommRingCat.of K)) hK
+  isClosed_range_pointsMap_of_isClosedImmersion B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
     (isAlgebraicSpace_projectiveLinePower K B hK α) _
     (isClosedSubspace_coordinateAgreementSubfunctor K B hK α a b).2
 
@@ -255,12 +257,12 @@ theorem range_pointsMap_coordinateAgreementSubfunctor_ne_univ (α : Type v) [Sma
     [Finite α] (a b : α) (ξ : baseFunctor K B hK ⟶ projectiveLinePower K B hK α)
     (hξ : ξ ≫ Pi.π (fun _ : α => projectiveLineFunctor K B hK) a ≠
       ξ ≫ Pi.π (fun _ : α => projectiveLineFunctor K B hK) b) :
-    Set.range (pointsMap B (Spec (CommRingCat.of K)) hK
+    Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
         (coordinateAgreementSubfunctor K B hK α a b).toFunctor
         (coordinateAgreementSubfunctor K B hK α a b).ι) ≠ Set.univ := by
   intro hfull
   obtain ⟨l, hl⟩ := (exists_lift_closedSubspace_iff_pointsMap_range_subset B
-    (Spec (CommRingCat.of K)) hK (isAlgebraicSpace_projectiveLinePower K B hK α)
+    (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (isAlgebraicSpace_projectiveLinePower K B hK α)
     (isAlgebraicSpace_projectiveLinePower K B hK α)
     (coordinateAgreementSubfunctor K B hK α a b)
     (isClosedSubspace_coordinateAgreementSubfunctor K B hK α a b)
@@ -277,7 +279,7 @@ theorem range_pointsMap_coordinateAgreementSubfunctor_ne_univ (α : Type v) [Sma
       (projectiveLineRestrictedYonedaIso K B hK).hom =
     Pi.π (fun _ : α => projectiveLineFunctor K B hK) b ≫
       (projectiveLineRestrictedYonedaIso K B hK).hom :=
-    (eqSubfunctor_eq_top_iff B (Spec (CommRingCat.of K)) hK _ _ _ _).1
+    (eqSubfunctor_eq_top_iff B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK _ _ _ _).1
       (le_antisymm le_top htop)
   exact hξ (congrArg (fun t => ξ ≫ t)
     ((Iso.cancel_iso_hom_right _ _ (projectiveLineRestrictedYonedaIso K B hK)).1 heq))
@@ -297,10 +299,10 @@ has the coincidence pattern of `(x, y)`, hence lies in the orbit of `(x, y)`, he
 at which the two legs agree after `f`; and those rational points are dense. The agreement locus
 is closed, `Z` being separated over `Spec K`, so the two legs agree outright. -/
 theorem comp_subsetKernelPair_eq_of_comp_matrixAut_eq (m : ℕ)
-    {Z : (BigFppfOver B (Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of K)) hK Z)
+    {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK Z)
     (z : Z ⟶ baseFunctor K B hK)
-    (hz_sep : IsSeparated B (Spec (CommRingCat.of K)) hK z)
+    (hz_sep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK z)
     (g : projectiveLinePower K B hK (Fin m) ⟶ Z)
     (x y : baseFunctor K B hK ⟶ projectiveLinePower K B hK (Fin m)) (hxy : x ≠ y)
     (S : Finset (Fin m))
@@ -315,12 +317,12 @@ theorem comp_subsetKernelPair_eq_of_comp_matrixAut_eq (m : ℕ)
       subsetKernelPairSnd K B hK (Finset.univ : Finset (Fin m)) S ≫
         (coordinateProjectionUnivIso K B hK m).inv ≫ g := by
   classical
-  let : PreirreducibleSpace (points B (Spec (CommRingCat.of K)) hK
+  let : PreirreducibleSpace (points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (projectiveLinePower K B hK
         (subsetComplIndex (Finset.univ : Finset (Fin m)) S ⊕
           ↥(Finset.univ : Finset (Fin m))))) :=
     preirreducibleSpace_points_projectiveLinePowerFinite K B hK _
-  let : Nonempty (points B (Spec (CommRingCat.of K)) hK
+  let : Nonempty (points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (projectiveLinePower K B hK
         (subsetComplIndex (Finset.univ : Finset (Fin m)) S ⊕
           ↥(Finset.univ : Finset (Fin m))))) :=
@@ -357,7 +359,7 @@ theorem comp_subsetKernelPair_eq_of_comp_matrixAut_eq (m : ℕ)
       fun c => Pi.lift_comp_π _ (Sum.inl c), fun i => Pi.lift_comp_π _ (Sum.inr i)⟩
   -- the point set of the coincidence locus of the paired coordinates at `c`
   let bad := fun c : subsetComplIndex (Finset.univ : Finset (Fin m)) S =>
-    Set.range (pointsMap B (Spec (CommRingCat.of K)) hK
+    Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (coordinateAgreementSubfunctor K B hK
         (subsetComplIndex (Finset.univ : Finset (Fin m)) S ⊕
           ↥(Finset.univ : Finset (Fin m))) (Sum.inl c) (Sum.inr c.val)).toFunctor
@@ -381,10 +383,10 @@ theorem comp_subsetKernelPair_eq_of_comp_matrixAut_eq (m : ℕ)
   have hdense := dense_setOf_exists_rationalPoint_notMem_projectiveLinePowerFinite K B hK
     (subsetComplIndex (Finset.univ : Finset (Fin m)) S ⊕ ↥(Finset.univ : Finset (Fin m)))
     (isClosed_iUnion_of_finite hclosed) hbadne
-  refine eq_of_eq_on_dense_witnessed_base B (Spec (CommRingCat.of K)) hK
+  refine eq_of_eq_on_dense_witnessed_base B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
     (isAlgebraicSpace_projectiveLinePower K B hK _) hZ
     (hasEtaleLocalProperty_isReduced_projectiveLinePowerFinite K B hK _)
-    (base_isTerminal K B hK) (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of K)) hK _) z hz_sep
+    (base_isTerminal K B hK) (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK _) z hz_sep
     _ _ _ hdense ?_
   rintro p ⟨⟨ξ, hξmem, hξsub⟩, hξbad⟩
   refine ⟨baseFunctor K B hK, ξ, ?_, hξmem⟩
@@ -396,7 +398,7 @@ theorem comp_subsetKernelPair_eq_of_comp_matrixAut_eq (m : ℕ)
           ↥(Finset.univ : Finset (Fin m)) => projectiveLineFunctor K B hK) (Sum.inr c.val) := by
     intro c heq
     refine hξbad (Set.mem_iUnion.2 ⟨c, ?_⟩)
-    exact mem_range_pointsMap_ι_of_range_le B (Spec (CommRingCat.of K)) hK ξ _
+    exact mem_range_pointsMap_ι_of_range_le B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK ξ _
       (range_le_coordinateAgreementSubfunctor K B hK _ (Sum.inl c) (Sum.inr c.val) ξ heq) hξmem
   -- `ξ` has the coincidence pattern of `(x, y)`, so it lies in the orbit
   have hpat : ∀ i : Fin m,
@@ -446,10 +448,10 @@ of that kernel pair agree after `f` by
 all the coordinates is an isomorphism, so the factorization through the projection onto the
 subset follows by composing the projections. -/
 theorem exists_coordinateProjection_comp_eq_of_comp_matrixAut_eq (m : ℕ)
-    {Z : (BigFppfOver B (Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of K)) hK Z)
+    {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK Z)
     (z : Z ⟶ baseFunctor K B hK)
-    (hz_sep : IsSeparated B (Spec (CommRingCat.of K)) hK z)
+    (hz_sep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK z)
     (g : projectiveLinePower K B hK (Fin m) ⟶ Z)
     (x y : baseFunctor K B hK ⟶ projectiveLinePower K B hK (Fin m)) (hxy : x ≠ y)
     (S : Finset (Fin m))
@@ -476,3 +478,4 @@ theorem exists_coordinateProjection_comp_eq_of_comp_matrixAut_eq (m : ℕ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

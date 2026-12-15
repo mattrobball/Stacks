@@ -19,22 +19,24 @@ Tag 03VK, and this isomorphism commutes in every degree with the action of every
 * `AlgebraicGeometry.compactSupportGroupHomologyTwistIsoOfNotIsoProjectiveLine_galois`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
   Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
   [IsAlgClosure k K] (Λ : Type) [Ring Λ] [Finite Λ]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) K)) (j : CompactificationOf (Over.mk f))
   (hΛ : IsUnit ((Nat.card Λ : ℕ) : k))
-  (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (Spec (.of K)),
-    e.hom ≫ (projectiveSpaceOver 1 (Spec (.of K)) ↘ Spec (.of K)) =
+  (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)),
+    e.hom ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)) ↘ AlgebraicGeometry.Spec (.of K)) =
       pullback.snd (Over.mk f).hom (specAlgebraMap k K))
 
 include hΛ hP in
@@ -54,8 +56,8 @@ def compactSupportGroupHomologyTwistIsoOfNotIsoProjectiveLine :
       geometricGroupHomologyTwist B X f K Λ y (isUnit_card_fieldBaseChange K Λ hΛ) :=
   let := connectedSpace_of_isCurve B X f
   let := connectedSpace_fieldBaseChange f K
-  let := QuasiCompact.compactSpace_of_compactSpace f
-  let := quasiSeparatedSpace_of_quasiSeparated f
+  let := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  let := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have : IsAlgClosed K := IsAlgClosure.isAlgClosed k
   have : Algebra.IsAlgebraic k K := IsAlgClosure.isAlgebraic
   let : Fintype Λ := Fintype.ofFinite Λ
@@ -76,8 +78,8 @@ H_i(π₁(X_k̄, η̄), M)(-1)` commutes with every `σ ∈ Aut_k(k̄)`"]
 theorem compactSupportGroupHomologyTwistIsoOfNotIsoProjectiveLine_galois (σ : K ≃ₐ[k] K) :
     letI := connectedSpace_of_isCurve B X f
     letI := connectedSpace_fieldBaseChange f K
-    letI := QuasiCompact.compactSpace_of_compactSpace f
-    letI := quasiSeparatedSpace_of_quasiSeparated f
+    letI := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+    letI := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
     haveI : IsAlgClosed K := IsAlgClosure.isAlgClosed k
     haveI : Algebra.IsAlgebraic k K := IsAlgClosure.isAlgebraic
     letI : Fintype Λ := Fintype.ofFinite Λ
@@ -91,8 +93,8 @@ theorem compactSupportGroupHomologyTwistIsoOfNotIsoProjectiveLine_galois (σ : K
             (isUnit_natCard_mulOpposite Λ hΛ) hP) := by
   let := connectedSpace_of_isCurve B X f
   let := connectedSpace_fieldBaseChange f K
-  let := QuasiCompact.compactSpace_of_compactSpace f
-  let := quasiSeparatedSpace_of_quasiSeparated f
+  let := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  let := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have : IsAlgClosed K := IsAlgClosure.isAlgClosed k
   have : Algebra.IsAlgebraic k K := IsAlgClosure.isAlgebraic
   let : Fintype Λ := Fintype.ofFinite Λ
@@ -105,3 +107,4 @@ theorem compactSupportGroupHomologyTwistIsoOfNotIsoProjectiveLine_galois (σ : K
 end AlgebraicGeometry
 
 end
+end Stacks

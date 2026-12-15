@@ -33,15 +33,17 @@ together with its compatibility with the identifications `h^*𝒪 ≅ 𝒪`
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
     (M : Modules.{u, u} B S hS Z.obj Z.property)
 
@@ -81,3 +83,4 @@ theorem sectionsMap_eqToHom_modulePullbackSections {a b : X ⟶ Z} (h : a = b)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

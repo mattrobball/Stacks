@@ -52,11 +52,13 @@ isomorphism is therefore the canonical one, which
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The lift of a geometric point along base change composes with the first projection to give
 back the original lift. -/
@@ -92,7 +94,7 @@ public def pullbackNeighborhoodFunctor (B : BigEtaleSite.{u}) {S T : B.Scheme} (
 
 /-- The range of a map out of the source of a geometric point lies in the range of `g` as soon as
 the point does. -/
-private theorem range_subset_range_of_default_mem {Y X Z : Scheme.{u}} (s : GeometricPoint Y)
+private theorem range_subset_range_of_default_mem {Y X Z : AlgebraicGeometry.Scheme.{u}} (s : GeometricPoint Y)
     {f : s.source ⟶ X} (g : Z ⟶ X) (h : f.base default ∈ Set.range g.base) :
     Set.range f.base ⊆ Set.range g.base := by
   rintro _ ⟨a, rfl⟩
@@ -102,7 +104,7 @@ private theorem range_subset_range_of_default_mem {Y X Z : Scheme.{u}} (s : Geom
 shrinking the neighbourhood of the image point. -/
 private theorem pullbackNeighborhoodFunctor_equalize
     (B : BigEtaleSite.{u}) {S T : B.Scheme} (i : T ⟶ S)
-    [IsClosedImmersion (B.inclusion.map i)] (s : GeometricPoint T.obj)
+    [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] (s : GeometricPoint T.obj)
     (U : (geometricPointFiber B S.obj S.property
       (s.map (B.inclusion.map i))).Elements)
     (V : (geometricPointFiber B T.obj T.property s).Elements)
@@ -114,43 +116,43 @@ private theorem pullbackNeighborhoodFunctor_equalize
   classical
   -- Two morphisms over `S` to an étale `S`-scheme which agree after composing with `q` agree on an
   -- open subscheme containing the image of `q`.
-  have exists_opens_range_subset_forall_comp_eq {S A Y Q : Scheme.{u}} (pA : A ⟶ S)
-      (pY : Y ⟶ S) [Etale pY] (f g : A ⟶ Y) (hf : f ≫ pY = pA) (hg : g ≫ pY = pA)
+  have exists_opens_range_subset_forall_comp_eq {S A Y Q : AlgebraicGeometry.Scheme.{u}} (pA : A ⟶ S)
+      (pY : Y ⟶ S) [AlgebraicGeometry.Etale pY] (f g : A ⟶ Y) (hf : f ≫ pY = pA) (hg : g ≫ pY = pA)
       (q : Q ⟶ A) (hq : q ≫ f = q ≫ g) :
       ∃ W : A.Opens, Set.range q.base ⊆ ↑W ∧
-        ∀ {Z : Scheme.{u}} (r : Z ⟶ A), Set.range r.base ⊆ ↑W → r ≫ f = r ≫ g := by
+        ∀ {Z : AlgebraicGeometry.Scheme.{u}} (r : Z ⟶ A), Set.range r.base ⊆ ↑W → r ≫ f = r ≫ g := by
     let fOver : Over.mk pA ⟶ Over.mk pY := Over.homMk f hf
     let gOver : Over.mk pA ⟶ Over.mk pY := Over.homMk g hg
     let qOver : Over.mk (q ≫ pA) ⟶ Over.mk pA := Over.homMk q
     have hqOver : qOver ≫ fOver = qOver ≫ gOver := Over.OverMorphism.ext hq
-    have : Etale (Over.mk pY).hom := ‹Etale pY›
-    have : IsOpenImmersion (Limits.equalizer.ι fOver gOver).left :=
+    have : AlgebraicGeometry.Etale (Over.mk pY).hom := ‹AlgebraicGeometry.Etale pY›
+    have : AlgebraicGeometry.IsOpenImmersion (Limits.equalizer.ι fOver gOver).left :=
       isOpenImmersion_equalizer_ι_left fOver gOver
     refine ⟨(Limits.equalizer.ι fOver gOver).left.opensRange, ?_, fun r hr => ?_⟩
     · rintro _ ⟨z, rfl⟩
       have hfac : (Limits.equalizer.lift qOver hqOver).left ≫
           (Limits.equalizer.ι fOver gOver).left = q :=
         congrArg CommaMorphism.left (Limits.equalizer.lift_ι qOver hqOver)
-      exact Scheme.Hom.mem_opensRange.2 ⟨_, by
-        simpa [Scheme.Hom.comp_base] using
-          congrArg (fun k : Scheme.Hom _ _ => k.base z) hfac⟩
+      exact AlgebraicGeometry.Scheme.Hom.mem_opensRange.2 ⟨_, by
+        simpa [AlgebraicGeometry.Scheme.Hom.comp_base] using
+          congrArg (fun k : AlgebraicGeometry.Scheme.Hom _ _ => k.base z) hfac⟩
     · have hrE : Set.range r.base ⊆ Set.range (Limits.equalizer.ι fOver gOver).left.base :=
-        fun z hz => Scheme.Hom.mem_opensRange.1 (hr hz)
+        fun z hz => AlgebraicGeometry.Scheme.Hom.mem_opensRange.1 (hr hz)
       have he : (Limits.equalizer.ι fOver gOver).left ≫ f =
           (Limits.equalizer.ι fOver gOver).left ≫ g := by
         simpa [fOver, gOver] using
           congrArg CommaMorphism.left (Limits.equalizer.condition fOver gOver)
-      rw [← IsOpenImmersion.lift_fac _ r hrE, Category.assoc, Category.assoc, he]
+      rw [← AlgebraicGeometry.IsOpenImmersion.lift_fac _ r hrE, Category.assoc, Category.assoc, he]
   -- A pointed étale neighbourhood can be shrunk into any open subscheme containing the image of the
   -- point.
-  have exists_hom_range_subset_of_mem (B : BigEtaleSite.{u}) {X : Scheme.{u}}
+  have exists_hom_range_subset_of_mem (B : BigEtaleSite.{u}) {X : AlgebraicGeometry.Scheme.{u}}
       {hX : B.Contains X} {x : GeometricPoint X} {U : (geometricPointFiber B X hX x).Elements}
       {O : ((SmallEtale.toScheme B X hX).obj U.obj).Opens} (hO : U.val.val.base default ∈ O) :
       ∃ (U' : (geometricPointFiber B X hX x).Elements) (t : U' ⟶ U),
         Set.range ((SmallEtale.toScheme B X hX).map t.hom).base ⊆ ↑O := by
     have hjRange : Set.range U.val.val.base ⊆ Set.range O.ι.base :=
       range_subset_range_of_default_mem _ _ ⟨⟨U.val.val.base default, hO⟩, rfl⟩
-    let qNew := IsOpenImmersion.lift O.ι U.val.val hjRange
+    let qNew := AlgebraicGeometry.IsOpenImmersion.lift O.ι U.val.val hjRange
     have hSize : B.Contains O.toScheme :=
       (Scheme.size_coe_opens_le ((SmallEtale.toScheme B X hX).obj U.obj) O).trans_lt
         U.obj.obj.left.property
@@ -159,14 +161,14 @@ private theorem pullbackNeighborhoodFunctor_equalize
       (show B.inclusion.obj Osite ⟶ B.inclusion.obj U.obj.obj.left from O.ι)
     let Unew : SmallEtale B X hX :=
       ⟨Over.mk (jSite ≫ U.obj.obj.hom), by
-        change Etale (B.inclusion.map (jSite ≫ U.obj.obj.hom))
+        change AlgebraicGeometry.Etale (B.inclusion.map (jSite ≫ U.obj.obj.hom))
         rw [Functor.map_comp, B.inclusion.map_preimage]
         infer_instance⟩
     have hqNew : qNew ≫ B.inclusion.map (Over.hom Unew.obj) = x.hom := by
       change qNew ≫ B.inclusion.map (jSite ≫ U.obj.obj.hom) = _
       rw [Functor.map_comp, B.inclusion.map_preimage]
       change qNew ≫ O.ι ≫ B.inclusion.map (Over.hom U.obj.obj) = _
-      rw [← Category.assoc, IsOpenImmersion.lift_fac]
+      rw [← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac]
       exact U.val.property
     let tSite : Unew ⟶ U.obj := ObjectProperty.homMk (Over.homMk jSite (by rfl))
     have hmap : (SmallEtale.toScheme B X hX).map tSite = O.ι := by
@@ -177,16 +179,16 @@ private theorem pullbackNeighborhoodFunctor_equalize
     refine ⟨Functor.elementsMk _ Unew ⟨qNew, hqNew⟩, ⟨tSite, Subtype.ext ?_⟩, ?_⟩
     · change qNew ≫ (SmallEtale.toScheme B X hX).map tSite = U.val.val
       rw [hmap]
-      exact IsOpenImmersion.lift_fac O.ι U.val.val hjRange
+      exact AlgebraicGeometry.IsOpenImmersion.lift_fac O.ι U.val.val hjRange
     · rintro _ ⟨z, rfl⟩
-      have hz : O.ι.base z ∈ O.ι.opensRange := Scheme.Hom.mem_opensRange.2 ⟨z, rfl⟩
-      rw [Scheme.Opens.opensRange_ι] at hz
+      have hz : O.ι.base z ∈ O.ι.opensRange := AlgebraicGeometry.Scheme.Hom.mem_opensRange.2 ⟨z, rfl⟩
+      rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι] at hz
       change ((SmallEtale.toScheme B X hX).map tSite).base z ∈ O
       rwa [hmap]
   -- The closed immersion from the base change of a pointed étale neighbourhood `U` to `U` restricts
   -- every open containing the point to an open of `U` containing the image point.
   have exists_opens_mem_preimage_eq (B : BigEtaleSite.{u}) {S T : B.Scheme}
-      (i : T ⟶ S) [IsClosedImmersion (B.inclusion.map i)] (s : GeometricPoint T.obj)
+      (i : T ⟶ S) [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] (s : GeometricPoint T.obj)
       (U : (geometricPointFiber B S.obj S.property (s.map (B.inclusion.map i))).Elements)
       (W : ((SmallEtale.toScheme B T.obj T.property).obj
         ((pullbackNeighborhoodFunctor B i s).obj U).obj).Opens)
@@ -196,15 +198,15 @@ private theorem pullbackNeighborhoodFunctor_equalize
           B.inclusion.map (pullback.fst U.obj.obj.hom i)) ⁻¹ᵁ O = W := by
     let x := (pullbackNeighborhoodFunctor B i s).obj U
     have hobj := smallEtaleBaseChange_toScheme_obj_eq B i U.obj
-    have hpi : IsClosedImmersion
+    have hpi : AlgebraicGeometry.IsClosedImmersion
         (B.inclusion.map (pullback.fst U.obj.obj.hom i)) :=
       MorphismProperty.of_isPullback ((IsPullback.of_hasPullback U.obj.obj.hom i).map
         B.inclusion).flip (by infer_instance)
     let π : (SmallEtale.toScheme B T.obj T.property).obj x.obj ⟶
         (SmallEtale.toScheme B S.obj S.property).obj U.obj :=
       eqToHom hobj ≫ B.inclusion.map (pullback.fst U.obj.obj.hom i)
-    have : IsClosedImmersion π :=
-      (MorphismProperty.cancel_left_of_respectsIso (P := @IsClosedImmersion)
+    have : AlgebraicGeometry.IsClosedImmersion π :=
+      (MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsClosedImmersion)
         (eqToHom hobj) (B.inclusion.map (pullback.fst U.obj.obj.hom i))).2 hpi
     obtain ⟨O, hO⟩ := exists_open_extension_of_closedImmersion π W
     refine ⟨O, ?_, hO⟩
@@ -216,7 +218,7 @@ private theorem pullbackNeighborhoodFunctor_equalize
       exact hW
     change π.base (x.val.val.base default) ∈ O at hmem
     have hbase : (x.val.val ≫ π).base default = (U.val.val).base default := by
-      simpa [Scheme.Hom.comp_base] using congrArg (fun z : Scheme.Hom _ _ =>
+      simpa [AlgebraicGeometry.Scheme.Hom.comp_base] using congrArg (fun z : AlgebraicGeometry.Scheme.Hom _ _ =>
         z.base default) hproj
     change π.base (x.val.val.base default) = (U.val.val).base default at hbase
     rwa [hbase] at hmem
@@ -254,7 +256,7 @@ private theorem pullbackNeighborhoodFunctor_equalize
       congrArg (fun z => z.hom) (Over.w c.hom.hom)⟩
   obtain ⟨hfa, hfb⟩ := hom_spec a
   obtain ⟨hgb, hgb'⟩ := hom_spec b
-  have : Etale pY := V.obj.property
+  have : AlgebraicGeometry.Etale pY := V.obj.property
   obtain ⟨W, hqW, hW⟩ :=
     exists_opens_range_subset_forall_comp_eq pA pY f g hfb hgb' x.val.val (hfa.trans hgb.symm)
   have hobj := smallEtaleBaseChange_toScheme_obj_eq B i U.obj
@@ -275,7 +277,7 @@ private theorem pullbackNeighborhoodFunctor_equalize
   rintro _ ⟨z, rfl⟩
   have hpoint : π.base (r.base z) = ((SmallEtale.toScheme B S.obj S.property).map t.hom).base
       ((B.inclusion.map (pullback.fst U'.obj.obj.hom i)).base z) :=
-    congrArg (fun k : Scheme.Hom _ _ => k.base z) (smallEtaleBaseChange_map_comp_fst B i t.hom)
+    congrArg (fun k : AlgebraicGeometry.Scheme.Hom _ _ => k.base z) (smallEtaleBaseChange_map_comp_fst B i t.hom)
   change π.base (r.base z) ∈ O
   rw [hpoint]
   exact ht ⟨_, rfl⟩
@@ -284,7 +286,7 @@ private theorem pullbackNeighborhoodFunctor_equalize
 morphism from the base change of a pointed étale neighbourhood of its image. -/
 private theorem exists_pullback_neighborhood_map
     (B : BigEtaleSite.{u}) {S T : B.Scheme} (i : T ⟶ S)
-    [IsClosedImmersion (B.inclusion.map i)] (s : GeometricPoint T.obj)
+    [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] (s : GeometricPoint T.obj)
     (V : (geometricPointFiber B T.obj T.property s).Elements) :
     ∃ U : (geometricPointFiber B S.obj S.property
         (s.map (B.inclusion.map i))).Elements,
@@ -292,22 +294,22 @@ private theorem exists_pullback_neighborhood_map
   -- A map `x` from the point of `s` to an étale `S`-scheme `X` factors through an object of the
   -- small étale site of `S` that maps to `X` over `S`.
   have exists_smallEtale_lift_of_etale (B : BigEtaleSite.{u}) {S : B.Scheme}
-      {Y X : Scheme.{u}} (s : GeometricPoint Y) (g : X ⟶ S.obj) [Etale g] (x : s.source ⟶ X) :
+      {Y X : AlgebraicGeometry.Scheme.{u}} (s : GeometricPoint Y) (g : X ⟶ S.obj) [AlgebraicGeometry.Etale g] (x : s.source ⟶ X) :
       ∃ (U : SmallEtale B S.obj S.property)
         (qX : s.source ⟶ (SmallEtale.toScheme B S.obj S.property).obj U)
         (a₀ : (SmallEtale.toScheme B S.obj S.property).obj U ⟶ X),
         qX ≫ a₀ = x ∧ B.inclusion.map U.obj.hom = a₀ ≫ g := by
-    obtain ⟨R, a₀, _, hpoint, _⟩ := Scheme.exists_affine_mem_range_and_range_subset
+    obtain ⟨R, a₀, _, hpoint, _⟩ := AlgebraicGeometry.Scheme.exists_affine_mem_range_and_range_subset
       (x := x default) (U := ⊤) (by simp)
     have hx : Set.range x.base ⊆ Set.range a₀.base :=
       range_subset_range_of_default_mem s _ (by simpa using hpoint)
-    have hUsize : B.Contains (Spec R) :=
+    have hUsize : B.Contains (AlgebraicGeometry.Spec R) :=
       (Scheme.size_le_of_locallyOfFiniteType (a₀ ≫ g)).trans_lt S.property
     refine ⟨⟨Over.mk
-        (ObjectProperty.homMk (a₀ ≫ g) : B.obj (Spec R) hUsize ⟶ B.obj S.obj S.property),
+        (ObjectProperty.homMk (a₀ ≫ g) : B.obj (AlgebraicGeometry.Spec R) hUsize ⟶ B.obj S.obj S.property),
       by
-        change Etale (a₀ ≫ g)
-        infer_instance⟩, IsOpenImmersion.lift a₀ x hx, a₀, IsOpenImmersion.lift_fac _ _ _, rfl⟩
+        change AlgebraicGeometry.Etale (a₀ ≫ g)
+        infer_instance⟩, AlgebraicGeometry.IsOpenImmersion.lift a₀ x hx, a₀, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _, rfl⟩
   -- A pointed étale neighbourhood of `s` receives a morphism from the base change of a pointed
   -- étale neighbourhood `U` of the image point as soon as the base change of `U` maps to it
   -- compatibly with the points.
@@ -371,8 +373,8 @@ private theorem exists_pullback_neighborhood_map
   obtain ⟨w, hw⟩ := W.covers (q default)
   have hq_range : Set.range q.base ⊆ Set.range (W.f j).base :=
     range_subset_range_of_default_mem s _ ⟨w, hw⟩
-  let qW : s.source ⟶ W.X j := IsOpenImmersion.lift (W.f j) q hq_range
-  have hqW : qW ≫ W.f j = q := IsOpenImmersion.lift_fac _ _ _
+  let qW : s.source ⟶ W.X j := AlgebraicGeometry.IsOpenImmersion.lift (W.f j) q hq_range
+  have hqW : qW ≫ W.f j = q := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   obtain ⟨e, heT⟩ := he j
   have := hf j
   obtain ⟨Usite, qX, a₀, hqa, hU⟩ := exists_smallEtale_lift_of_etale B s (f j)
@@ -418,7 +420,7 @@ private theorem exists_pullback_neighborhood_map
 functor, so the colimits computing the two stalks agree. -/
 public theorem pullbackNeighborhoodFunctor_initial
     (B : BigEtaleSite.{u}) {S T : B.Scheme} (i : T ⟶ S)
-    [IsClosedImmersion (B.inclusion.map i)] (s : GeometricPoint T.obj) :
+    [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] (s : GeometricPoint T.obj) :
     (pullbackNeighborhoodFunctor B i s).Initial := by
   classical
   let H := pullbackNeighborhoodFunctor B i s
@@ -442,7 +444,7 @@ public theorem pullbackNeighborhoodFunctor_initial
 reindexing along base change, the diagram computing the stalk of the sheaf itself. -/
 public noncomputable def stalkPushforwardDiagramIso
     (B : BigEtaleSite.{u}) {S T : B.Scheme} (i : T ⟶ S)
-    [IsClosedImmersion (B.inclusion.map i)] (s : GeometricPoint T.obj)
+    [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] (s : GeometricPoint T.obj)
     (F : Sheaf (SmallEtale.topology B T.obj T.property) (Type (u + 1))) :
     ((Functor.Elements.π (geometricPointFiber B S.obj S.property
       (s.map (B.inclusion.map i)))).op ⋙
@@ -486,7 +488,7 @@ public noncomputable def stalkPushforwardDiagramIso
 /-- The comparison of the two stalks, for a fixed sheaf. -/
 public noncomputable def stalkPushforwardIsoAt
     (B : BigEtaleSite.{u}) {S T : B.Scheme} (i : T ⟶ S)
-    [IsClosedImmersion (B.inclusion.map i)] (s : GeometricPoint T.obj)
+    [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] (s : GeometricPoint T.obj)
     (F : Sheaf (SmallEtale.topology B T.obj T.property) (Type (u + 1))) :
     colimit ((Functor.Elements.π (geometricPointFiber B S.obj S.property
       (s.map (B.inclusion.map i)))).op ⋙
@@ -506,7 +508,7 @@ public noncomputable def stalkPushforwardIsoAt
 étale site does not change the stalk. This is natural in the sheaf. -/
 @[stacks 04FX "stalk_pushforward_inside"]
 public noncomputable def stalkPushforwardIso (B : BigEtaleSite.{u})
-    {S T : B.Scheme} (i : T ⟶ S) [IsClosedImmersion (B.inclusion.map i)]
+    {S T : B.Scheme} (i : T ⟶ S) [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (s : GeometricPoint T.obj) :
     (smallEtaleBaseChange B i).sheafPushforwardContinuous (Type (u + 1))
         (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property) ⋙
@@ -565,7 +567,7 @@ base change. The compatibility of the two chosen lifts is expressed by the
 first pullback projection. -/
 @[stacks 04FX "stalk_pushforward_inside"]
 public theorem stalkPushforwardIso_germ (B : BigEtaleSite.{u})
-    {S T : B.Scheme} (i : T ⟶ S) [IsClosedImmersion (B.inclusion.map i)]
+    {S T : B.Scheme} (i : T ⟶ S) [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (s : GeometricPoint T.obj)
     (F : Sheaf (SmallEtale.topology B T.obj T.property) (Type (u + 1)))
     (N : (geometricPointFiber B S.obj S.property
@@ -641,3 +643,4 @@ public theorem stalkPushforwardIso_germ (B : BigEtaleSite.{u})
         (fun τ => (colimit.ι G (Opposite.op (H.obj N))).hom τ) hsection
 
 end AlgebraicGeometry
+end Stacks

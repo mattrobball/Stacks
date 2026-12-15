@@ -58,6 +58,7 @@ homotopy category of all complexes of `A`-modules.
 
 noncomputable section
 
+namespace Stacks
 open CategoryTheory
 open scoped nonZeroDivisors
 
@@ -678,3 +679,4 @@ def quotientMap (f : A) (C : Complex A) :
     (quotientMap f C).f i x = Submodule.Quotient.mk x := rfl
 
 end EtaComplex
+end Stacks

@@ -94,15 +94,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 084W](https://stacks.math.columbia.edu/tag/084W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -117,11 +119,11 @@ local instance (priority := high) hasPullback_presheaf_AffineLimitChartCartesian
 
 /-- Postcomposing the morphism to a spectrum attached to a homomorphism into global functions
 with the spectrum of a ring homomorphism restricts the homomorphism along it. -/
-theorem specMapOfGlobalHom_comp_SpecMap {Y : Scheme.{u}} (A A' : Type u) [CommRing A]
+theorem specMapOfGlobalHom_comp_SpecMap {Y : AlgebraicGeometry.Scheme.{u}} (A A' : Type u) [CommRing A]
     [CommRing A'] (ψ : A →+* Γ(Y, ⊤)) (χ : A' →+* A) :
-    specMapOfGlobalHom A ψ ≫ Spec.map (CommRingCat.ofHom χ) =
+    specMapOfGlobalHom A ψ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ) =
       specMapOfGlobalHom A' (ψ.comp χ) := by
-  rw [specMapOfGlobalHom, specMapOfGlobalHom, Category.assoc, ← Spec.map_comp,
+  rw [specMapOfGlobalHom, specMapOfGlobalHom, Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
     ← CommRingCat.ofHom_comp]
 
 /-- **The chart formula for the canonical morphism out of a representable presheaf.** For a
@@ -132,7 +134,7 @@ theorem yonedaEquiv_comp_specMapOfGlobalHom_yonedaSpace (W : BigFppfOver B S hS)
     (A : Type u) [CommRing A] (ψ : A →+* Γ((BigFppfOver.toScheme B S hS).obj W, ⊤))
     (V : SmallEtale B S hS (yoneda.obj W)) :
     yonedaEquiv (V.obj.hom ≫ (yonedaEquiv.symm (specMapOfGlobalHom A ψ) :
-        yoneda.obj W ⟶ schemePoints B S hS (Spec (CommRingCat.of A)))) =
+        yoneda.obj W ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of A)))) =
       specMapOfGlobalHom A ((globalFunctionsChartRestriction B S hS
           (yonedaSpace B S hS W) V).comp
         ((globalFunctionsAffineEquiv B S hS (yonedaSpace B S hS W) W
@@ -158,11 +160,11 @@ Over a terminal base, the morphism `yoneda W ⟶ Spec A` attached to a ring *iso
 `A ≃+* Γ(W, 𝒪_W)` is an isomorphism of presheaves, provided the scheme underlying `W` is
 affine. -/
 theorem isIso_specMapOfGlobalHom_yonedaSpace (hterminal : IsTerminal S)
-    (W : BigFppfOver B S hS) (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (W : BigFppfOver B S hS) (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (A : Type u) [CommRing A] (ψ : A →+* Γ((BigFppfOver.toScheme B S hS).obj W, ⊤))
     (hψ : Function.Bijective ψ) :
     IsIso (yonedaEquiv.symm (specMapOfGlobalHom A ψ) :
-      yoneda.obj W ⟶ schemePoints B S hS (Spec (CommRingCat.of A))) := by
+      yoneda.obj W ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of A))) := by
   refine isIso_specMapOfGlobalHom_of_isAffineSpace B S hS hterminal
     (yonedaSpace B S hS W) W hW (Iso.refl _) A
     ((RingEquiv.ofBijective ψ hψ).trans
@@ -182,7 +184,7 @@ the base change of the source. Then the base change `f` of `f₀` to the limit i
 Both base changes compare two cones over the one cospan `q`, `lim π ≫ p`, so the comparison is
 the canonical isomorphism of two limits. -/
 theorem MorphismDescentSystemOfChartsBounded.isIso_mapLimit_of_isPullback
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     (D : MorphismDescentSystemOfChartsBounded B S hS hZ I)
     {Z Z' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {r₀ : D.target₀ ⟶ Z'}
     {p : D.base.obj (op D.initial) ⟶ Z} {q : Z' ⟶ Z}
@@ -278,14 +280,14 @@ theorem yoneda_map_comp_specMapOfGlobalHom_presentation
     (hhl : ∀ k, hl k = ((BigFppfOver.toScheme B S hS).map b).appTop.hom (hi k)) :
     yoneda.map b ≫ (yonedaEquiv.symm (specMapOfGlobalHom (presentationAlgebra gi)
           (coordinateHom gi ψi hi hreli)) :
-        yoneda.obj U ⟶ schemePoints B S hS (Spec (CommRingCat.of (presentationAlgebra gi))))
+        yoneda.obj U ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of (presentationAlgebra gi))))
       = (yonedaEquiv.symm (specMapOfGlobalHom
             (presentationAlgebra (fun k => MvPolynomial.map mp (gi k)))
             (coordinateHom (fun k => MvPolynomial.map mp (gi k)) ψl hl hrell)) :
-          yoneda.obj W ⟶ schemePoints B S hS (Spec (CommRingCat.of
+          yoneda.obj W ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of
             (presentationAlgebra (fun k => MvPolynomial.map mp (gi k)))))) ≫
         schemePointsMap B S hS
-          (Spec.map (CommRingCat.ofHom (presentationBaseChangeHom mp gi))) := by
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationBaseChangeHom mp gi))) := by
   refine yonedaEquiv.injective ?_
   rw [yonedaEquiv_comp_schemePointsMap, Equiv.apply_symm_apply,
     specMapOfGlobalHom_comp_SpecMap,
@@ -296,7 +298,7 @@ theorem yoneda_map_comp_specMapOfGlobalHom_presentation
 
 /-! ### The pasting at the limit -/
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 /-- The categorical limit of the inverse system of a descent situation, as an algebraic space
 over `S`: the vertex of the chosen limiting cone is one, and the two limits are canonically
@@ -342,7 +344,7 @@ theorem isPullback_paste_of_isIso_horiz
     (hstage : IsPullback c (yoneda.map b) (limit.π D.system (op D.base)) a)
     (hcchart : IsEtaleChart B S hS (limit D.system) (CostructuredArrow.mk c))
     (hcsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     {plim : limit D.system ⟶ Zl} [IsIso plim] {qW : yoneda.obj W ⟶ Z'l} [IsIso qW]
     {vlim : Z'l ⟶ Zl} {hbot : Zl ⟶ Z} {hmid : Z'l ⟶ Z'}
@@ -371,28 +373,28 @@ restrictions along the limit chart, and `ψ` at the limit restricts to `ψ` at t
 theorem isIso_mapLimit_morphismDescentSystemOfPresentation (hterminal : IsTerminal S)
     (hI : ChartsBounded B S hS D.system)
     {Ai : Type u} [CommRing Ai] {n : ℕ} (gi : Fin n → MvPolynomial (Fin n) Ai)
-    {p : D.system.obj (op D.base) ⟶ schemePoints B S hS (Spec (CommRingCat.of Ai))}
+    {p : D.system.obj (op D.base) ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of Ai))}
     {U : BigFppfOver B S hS}
     (hUqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj U))
     (hUqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj U))
     {a : yoneda.obj U ⟶ D.system.obj (op D.base)} (ha : IsEtale B S hS a)
     (f₀ : Over.mk a ⟶ Over.mk (pullback.fst p (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom gi))))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom gi))))))
     {ψi : Ai →+* Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)}
     {hi : Fin n → Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)}
     {hreli : ∀ l, MvPolynomial.eval₂ ψi hi (gi l) = 0}
     (hf₀snd : f₀.left ≫ pullback.snd p (schemePointsMap B S hS
-          (Spec.map (CommRingCat.ofHom (presentationStructureHom gi))))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom gi))))
         = yonedaEquiv.symm (specMapOfGlobalHom (presentationAlgebra gi)
             (coordinateHom gi ψi hi hreli)))
-    {W : BigFppfOver B S hS} (hWaff : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    {W : BigFppfOver B S hS} (hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     {c : yoneda.obj W ⟶ limit D.system} {b : W ⟶ U}
     (hstage : IsPullback c (yoneda.map b) (limit.π D.system (op D.base)) a)
     (hcchart : IsEtaleChart B S hS (limit D.system) (CostructuredArrow.mk c))
     (hcsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
-    {T : BigFppfOver B S hS} (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (eT : limit D.system ≅ yoneda.obj T)
     (mp : Ai →+* Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
     {ψlim : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) →+*
@@ -418,9 +420,9 @@ theorem isIso_mapLimit_morphismDescentSystemOfPresentation (hterminal : IsTermin
       = (yonedaEquiv.symm (specMapOfGlobalHom
             (presentationAlgebra (fun k => MvPolynomial.map mp (gi k)))
             (coordinateHom (fun k => MvPolynomial.map mp (gi k)) ψlim hlim hrellim)) :
-          yoneda.obj W ⟶ schemePoints B S hS (Spec (CommRingCat.of
+          yoneda.obj W ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of
             (presentationAlgebra (fun k => MvPolynomial.map mp (gi k)))))) ≫
-        schemePointsMap B S hS (Spec.map (CommRingCat.ofHom
+        schemePointsMap B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (presentationStructureHom (fun k => MvPolynomial.map mp (gi k))))) := by
     subst hψlim
     exact commSq_chart_specOfGlobalFunctions B S hS D.limitObjSpace
@@ -429,14 +431,14 @@ theorem isIso_mapLimit_morphismDescentSystemOfPresentation (hterminal : IsTermin
       (fun k => MvPolynomial.map mp (gi k)) hlim hrellim plim
       (hplimchart ⟨CostructuredArrow.mk c, hcchart⟩)
   have halpha : yoneda.map b ≫ f₀.left ≫ pullback.snd p (schemePointsMap B S hS
-          (Spec.map (CommRingCat.ofHom (presentationStructureHom gi))))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom gi))))
       = (yonedaEquiv.symm (specMapOfGlobalHom
             (presentationAlgebra (fun k => MvPolynomial.map mp (gi k)))
             (coordinateHom (fun k => MvPolynomial.map mp (gi k)) ψlim hlim hrellim)) :
-          yoneda.obj W ⟶ schemePoints B S hS (Spec (CommRingCat.of
+          yoneda.obj W ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of
             (presentationAlgebra (fun k => MvPolynomial.map mp (gi k)))))) ≫
         schemePointsMap B S hS
-          (Spec.map (CommRingCat.ofHom (presentationBaseChangeHom mp gi))) := by
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationBaseChangeHom mp gi))) := by
     rw [hf₀snd]
     exact yoneda_map_comp_specMapOfGlobalHom_presentation b gi mp hreli hrellim hmp hhlim
   exact MorphismDescentSystemOfChartsBounded.isIso_mapLimit_of_isPullback _
@@ -450,3 +452,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -78,15 +78,17 @@ source and target, which for local finite presentation is Stacks 06FC.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Local finite presentation read between algebraic spaces and algebraic stacks -/
 
@@ -132,7 +134,7 @@ theorem isLocallyOfFinitePresentation_ι_zeroLocusOnOpen
     (Space.vanishingSubfunctor_isClosedSubspace B S hS ⟨U, hU⟩ a).1
   have hP : IsAlgebraicSpace B S hS (zeroLocusOnOpen B S hS U hU a V).toFunctor :=
     (isClosedSubspace_zeroLocusOnOpen B S hS U hU a V hV).1
-  have hsq := Subfunctor.isPullback_preimage V.ι (chartZeroLocus B S hS U hU a)
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage V.ι (chartZeroLocus B S hS U hU a)
   let U' : AlgebraicSpaces B S hS := ⟨U, hU⟩
   let V' : AlgebraicSpaces B S hS := ⟨V.toFunctor, hV.1⟩
   let Z' : AlgebraicSpaces B S hS := ⟨(chartZeroLocus B S hS U hU a).toFunctor, hZ⟩
@@ -171,12 +173,12 @@ theorem isLocallyOfFinitePresentation_zeroLocusOnOpenToStack
     (isLocallyOfFinitePresentation_ι_zeroLocusOnOpen B S hS U hU a hslice V hV)
     (Space.isLocallyOfFinitePresentation_of_isOpenImmersion B S hS hV.2)
 
-variable (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+variable (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
   (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳)
   (Fsp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hFsp : IsAlgebraicSpace B S hS Fsp)
   (eF : StacksRepresentableCFG.EquivalenceOver
     (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val.val.p
-    (presheafOfCategories (Fsp ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Fsp ⋙ typeToCat)).p)
 
 /-- **The open subspace of Stacks 06MD over which `V(f₁, …, f_r) ⟶ 𝒳` is locally of finite
 presentation.** Let `𝒳` be an algebraic stack over `S`, let `U` be an algebraic space with a
@@ -209,3 +211,4 @@ theorem exists_openSubspace_isLocallyOfFinitePresentation_zeroLocus
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

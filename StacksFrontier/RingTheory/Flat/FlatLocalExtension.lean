@@ -85,7 +85,7 @@ Concretely, generators of `M` over `T` span an `S`-submodule `N` whose inclusion
 exhibits `M` as the localization of `N`: the elements of the submonoid act invertibly on `M`
 because `M` is a `T`-module, every element of `M` has a multiple in `N` by
 `multiple_mem_span_of_mem_localization_span`, and the inclusion is injective. -/
-theorem Module.exists_fg_submodule_isLocalizedModule {S : Type u} [CommRing S] (P : Submonoid S)
+theorem _root_.Stacks.Module.exists_fg_submodule_isLocalizedModule {S : Type u} [CommRing S] (P : Submonoid S)
     (T : Type v) [CommRing T] [Algebra S T] [IsLocalization P T]
     {M : Type w} [AddCommGroup M] [Module S M] [Module T M] [IsScalarTower S T M]
     [Module.Finite T M] :
@@ -260,9 +260,9 @@ submonoid becomes a unit in `T`, hence lies outside that contraction, and conver
 element outside the contraction already becomes a unit in `T` because `T` is local, so the
 localization at the submonoid is also the localization at the prime. -/
 @[ega "IV 1.3.10" "special case"]
-theorem RingHom.EssentiallyOfFinitePresentation.exists_isLocalization_atPrime
+theorem _root_.Stacks.RingHom.EssentiallyOfFinitePresentation.exists_isLocalization_atPrime
     {R T : Type u} [CommRing R] [CommRing T] [IsLocalRing R] [IsLocalRing T] (φ : R →+* T)
-    [IsLocalHom φ] (hφ : φ.EssentiallyOfFinitePresentation) :
+    [IsLocalHom φ] (hφ : (Stacks.RingHom.EssentiallyOfFinitePresentation φ)) :
     letI := φ.toAlgebra
     ∃ (A : Type u) (_ : CommRing A) (_ : Algebra R A) (_ : Algebra A T)
       (_ : IsScalarTower R A T) (_ : Algebra.FinitePresentation R A) (q : Ideal A)
@@ -328,7 +328,7 @@ Stacks 05I5, rather than to itself. -/
 theorem exists_flatLocalExtension_finitePresentation_of_existsSpreadOut
     (H : ExistsSpreadOutFinitePresentation.{u}) :
     ∀ (R T : Type u) [CommRing R] [CommRing T] [IsLocalRing R] [IsLocalRing T]
-      (φ : R →+* T) [IsLocalHom φ], φ.EssentiallyOfFinitePresentation →
+      (φ : R →+* T) [IsLocalHom φ], (RingHom.EssentiallyOfFinitePresentation φ) →
         ∀ (M : Type u) [AddCommGroup M] [Module T M] [Module.Finite T M],
           (letI := Module.compHom M φ; Module.Flat R M) →
           ∃ (T' : Type u) (_ : CommRing T') (_ : Algebra T T'),

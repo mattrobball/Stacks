@@ -445,14 +445,14 @@ private lemma isRegularRing_sections_chart {X : Scheme.{u}} (I : X.IdealSheafDat
     (U : X.affineOpens) (a : I.ideal U)
     (h : IsRegularRing (affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.val))
       (Localization.Away (a : X.presheaf.obj (op U.val))))) :
-    IsRegularRing Γ(blowUp I, blowupChartι I U a ''ᵁ ⊤) := by
+    IsRegularRing Γ(AlgebraicGeometry.blowUp I, AlgebraicGeometry.blowupChartι I U a ''ᵁ ⊤) := by
   have := h
   have : IsRegularRing Γ(Spec (CommRingCat.of
       (affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.val))
         (Localization.Away (a : X.presheaf.obj (op U.val))))), ⊤) :=
     IsRegularRing.of_ringEquiv (Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv.symm
   exact IsRegularRing.of_ringEquiv
-    ((blowupChartι I U a).appIso ⊤).commRingCatIsoToRingEquiv.symm
+    ((AlgebraicGeometry.blowupChartι I U a).appIso ⊤).commRingCatIsoToRingEquiv.symm
 
 /-- **A blowup is regular as soon as the charts attached to a generating family of the centre
 over one affine open covering the base are regular rings.** -/
@@ -462,10 +462,10 @@ private theorem isRegular_blowUp_of_charts {X : Scheme.{u}} (I : X.IdealSheafDat
     (hspan : (I.ideal U : Ideal (X.presheaf.obj (op U.val))) ≤ Ideal.span (Set.range f))
     (hchart : ∀ j, IsRegularRing (affineBlowupAlgebra (I.ideal U) (f j)
       (Localization.Away (f j)))) :
-    IsRegular (blowUp I) := by
+    AlgebraicGeometry.IsRegular (AlgebraicGeometry.blowUp I) := by
   intro ξ
-  obtain ⟨j, w, hw⟩ := exists_mem_range_blowupChartι I U f hg hspan ξ (hUtop _)
-  exact ⟨⟨blowupChartι I U ⟨f j, hg j⟩ ''ᵁ ⊤,
+  obtain ⟨j, w, hw⟩ := AlgebraicGeometry.exists_mem_range_blowupChartι I U f hg hspan ξ (hUtop _)
+  exact ⟨⟨AlgebraicGeometry.blowupChartι I U ⟨f j, hg j⟩ ''ᵁ ⊤,
     (isAffineOpen_top _).image_of_isOpenImmersion _⟩, ⟨w, trivial, hw⟩,
     isRegularRing_sections_chart I U ⟨f j, hg j⟩ (hchart j)⟩
 
@@ -496,22 +496,22 @@ namespace AlgebraicGeometry
 /-- **Stacks Project, Tag 0AGR.** The blowup of a two-dimensional regular local ring at its
 closed point is irreducible. -/
 @[stacks 0AGR "irreducibility"]
-public theorem irreducibleSpace_blowUp_maximalIdeal (A : Type u) [CommRing A]
+public theorem _root_.Stacks.AlgebraicGeometry.irreducibleSpace_blowUp_maximalIdeal (A : Type u) [CommRing A]
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) :
-    IrreducibleSpace (blowUp (Scheme.IdealSheafData.ofIdealTop
+    IrreducibleSpace (Stacks.AlgebraicGeometry.blowUp (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A)))) := by
-  have : IsDomain A := IsRegularLocalRing.isDomain A
-  have : IsIntegral (blowUp (Scheme.IdealSheafData.ofIdealTop
+  have : IsDomain A := Stacks.IsRegularLocalRing.isDomain A
+  have : IsIntegral (Stacks.AlgebraicGeometry.blowUp (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A)))) :=
-    isIntegral_blowUp _ (Stacks.Blowup.center_ne_bot A hdim)
+    Stacks.AlgebraicGeometry.isIntegral_blowUp _ (Stacks.Blowup.center_ne_bot A hdim)
   infer_instance
 
 /-- **Stacks Project, Tag 0AGR.** The blowup of a two-dimensional regular local ring at its
 closed point is a regular scheme. -/
 @[stacks 0AGR "regularity"]
-public theorem isRegular_blowUp_maximalIdeal (A : Type u) [CommRing A] [IsRegularLocalRing A]
+public theorem _root_.Stacks.AlgebraicGeometry.isRegular_blowUp_maximalIdeal (A : Type u) [CommRing A] [IsRegularLocalRing A]
     (hdim : ringKrullDim A = 2) :
-    IsRegular (blowUp (Scheme.IdealSheafData.ofIdealTop
+    Stacks.AlgebraicGeometry.IsRegular (Stacks.AlgebraicGeometry.blowUp (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A)))) := by
   classical
   let U : (Spec (CommRingCat.of A)).affineOpens :=
@@ -544,12 +544,12 @@ public theorem isRegular_blowUp_maximalIdeal (A : Type u) [CommRing A] [IsRegula
     rw [hIU, ← hfspan]
     exact Ideal.subset_span ⟨j, rfl⟩
   have hchart : ∀ j : Fin 2, IsRegularRing
-      (affineBlowupAlgebra (I.ideal U) ((Fin.cases x (fun _ : Fin 1 => y) : Fin 2 → R) j)
+      (Stacks.affineBlowupAlgebra (I.ideal U) ((Fin.cases x (fun _ : Fin 1 => y) : Fin 2 → R) j)
         (Localization.Away ((Fin.cases x (fun _ : Fin 1 => y) : Fin 2 → R) j))) := by
-    have h0 : IsRegularRing (affineBlowupAlgebra (I.ideal U) x (Localization.Away x)) := by
+    have h0 : IsRegularRing (Stacks.affineBlowupAlgebra (I.ideal U) x (Localization.Away x)) := by
       rw [hIU]
       exact Stacks.Blowup.isRegularRing_affineBlowupAlgebra x y hdimR hxy
-    have h1 : IsRegularRing (affineBlowupAlgebra (I.ideal U) y (Localization.Away y)) := by
+    have h1 : IsRegularRing (Stacks.affineBlowupAlgebra (I.ideal U) y (Localization.Away y)) := by
       rw [hIU]
       exact Stacks.Blowup.isRegularRing_affineBlowupAlgebra y x hdimR
         (by rwa [Set.pair_comm])

@@ -47,12 +47,13 @@ statements below therefore carry no hypothesis of that kind.
 * [Stacks Project, Tag 0D9T](https://stacks.math.columbia.edu/tag/0D9T)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 
 universe u
@@ -111,3 +112,4 @@ theorem exists_isCartesianDerivedModule_of_moduleSystem
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

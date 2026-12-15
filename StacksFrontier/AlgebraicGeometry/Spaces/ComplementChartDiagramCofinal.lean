@@ -98,15 +98,17 @@ cofinality is stated in their vocabulary and that file is downstream of this one
 * [Stacks Project, Tag 0CZ4](https://stacks.math.columbia.edu/tag/0CZ4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The open complement of a closed subspace, as an algebraic space -/
 
@@ -128,7 +130,7 @@ base change, being an open immersion. -/
 theorem presheaf_etale_openComplementHom (X : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS X.obj) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (openComplementHom B S hS X Z).hom :=
   presheaf_etale_of_isOpenImmersion B S hS
     (isOpenSubspace_openComplement B S hS X.property Z.val Z.property).2
@@ -164,7 +166,7 @@ the image of any given point.**
 
 Were every member of the ideal to vanish at the image point, its image would lie in the maximal
 ideal of the local ring at the point upstairs, and so would the unit ideal it generates. -/
-theorem exists_mem_basicOpen_of_map_appTop_eq_top {W V : Scheme.{u}} (ψ : W ⟶ V)
+theorem exists_mem_basicOpen_of_map_appTop_eq_top {W V : AlgebraicGeometry.Scheme.{u}} (ψ : W ⟶ V)
     (I : Ideal Γ(V, ⊤)) (hI : Ideal.map ψ.appTop.hom I = ⊤) (w : W) :
     ∃ b ∈ I, ψ.base w ∈ V.basicOpen b := by
   by_contra hcon
@@ -175,9 +177,9 @@ theorem exists_mem_basicOpen_of_map_appTop_eq_top {W V : Scheme.{u}} (ψ : W ⟶
     intro b hb
     refine IsLocalRing.mem_maximalIdeal _ |>.2 ?_
     have hwb : w ∉ W.basicOpen (ψ.appTop b) := by
-      rw [← Scheme.preimage_basicOpen_top]
+      rw [← AlgebraicGeometry.Scheme.preimage_basicOpen_top]
       exact hcon b hb
-    rw [Scheme.mem_basicOpen_top] at hwb
+    rw [AlgebraicGeometry.Scheme.mem_basicOpen_top] at hwb
     exact hwb
   rw [← Ideal.map_map, hI, Ideal.map_top] at hle
   exact (IsLocalRing.maximalIdeal.isMaximal (W.presheaf.stalk w)).ne_top (top_le_iff.1 hle)
@@ -268,12 +270,12 @@ subspace; the three steps are described in the module docstring. -/
 theorem generate_complementChartDiagram_mem_topology (f : X ⟶ Y)
     (Z : ClosedSubspaces B S hS Y.obj) (G : Modules.{u, u} B S hS Y.obj Y.property) (k : ℕ)
     (hGcart : IsCartesianOnAffineCharts G)
-    (hGfin : ∀ W : SmallEtale B S hS Y.obj, IsAffine (chartScheme W) →
+    (hGfin : ∀ W : SmallEtale B S hS Y.obj, AlgebraicGeometry.IsAffine (chartScheme W) →
       Module.Finite (chartRing B S hS Y.obj Y.property W) (G.val.obj (op W)))
     (hdiag : IsCartesianOnAffineChartDiagrams B S hS f G)
     (hpbcart : IsCartesianOnAffineCharts ((modulePullback B S hS f).obj G))
     (hZ : definingIdealSheaf B S hS Y Z = fittingIdeal B S hS Y.obj Y.property G k)
-    (V : SmallEtale B S hS X.obj) (hVaff : IsAffine (chartScheme V))
+    (V : SmallEtale B S hS X.obj) (hVaff : AlgebraicGeometry.IsAffine (chartScheme V))
     (hfin : Module.Finite (chartRing B S hS X.obj X.property V)
       (((modulePullback B S hS f).obj G).val.obj (op V)))
     (g : chartRing B S hS X.obj X.property V)
@@ -281,7 +283,7 @@ theorem generate_complementChartDiagram_mem_topology (f : X ⟶ Y)
         k V hfin =
       Ideal.span {g})
     (Q : SmallEtale B S hS Y.obj → Prop)
-    (hQaff : ∀ W : SmallEtale B S hS Y.obj, Q W → IsAffine (chartScheme W))
+    (hQaff : ∀ W : SmallEtale B S hS Y.obj, Q W → AlgebraicGeometry.IsAffine (chartScheme W))
     (hQ : ∀ U₀ : SmallEtale B S hS (openComplementSpace B S hS Y Z).obj,
       Sieve.generate (fun (V₀ : SmallEtale B S hS (openComplementSpace B S hS Y Z).obj) _ =>
         Q ((complementChart B S hS Y Z).obj V₀)) ∈
@@ -289,15 +291,15 @@ theorem generate_complementChartDiagram_mem_topology (f : X ⟶ Y)
     Sieve.generate (fun (U : SmallEtale B S hS X.obj)
         (_ : U ⟶ openChart B S hS X.obj V ((chartScheme V).basicOpen g)) =>
       ∃ (d : ChartDiagram B S hS X.obj Y.obj f.hom) (_ : d.U = U),
-        IsAffine (chartScheme d.U) ∧ IsAffine (chartScheme d.V) ∧ Q d.V) ∈
+        AlgebraicGeometry.IsAffine (chartScheme d.U) ∧ AlgebraicGeometry.IsAffine (chartScheme d.V) ∧ Q d.V) ∈
       SmallEtale.topology B S hS X.obj
         (openChart B S hS X.obj V ((chartScheme V).basicOpen g)) := by
   classical
   have := hfin
   -- the `k`-th Fitting ideal of `f^*G` is the unit ideal on the basic open of `g`
-  have hVaff' : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) :=
+  have hVaff' : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) :=
     hVaff
-  have hVgaff : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
+  have hVgaff : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
       (openChart B S hS X.obj V ((chartScheme V).basicOpen g))) :=
     isAffine_chartScheme_openChart_basicOpen B S hS X.obj V hVaff g
   have hfinVg := module_finite_sections_of_bijective_chartBaseChange
@@ -316,9 +318,9 @@ theorem generate_complementChartDiagram_mem_topology (f : X ⟶ Y)
   refine smallEtale_sieve_of_pointwise_covering B S hS X.obj _ _ fun z => ?_
   obtain ⟨W, a, ⟨hWaff, V', q, hq, hV'aff⟩, w, hwz⟩ := exists_hasAffineChartDiagram B S hS f
     (openChart B S hS X.obj V ((chartScheme V).basicOpen g)) z
-  have hWaff' : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) :=
+  have hWaff' : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) :=
     hWaff
-  have hV'aff' : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj V') :=
+  have hV'aff' : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj V') :=
     hV'aff
   have hfinW := module_finite_sections_of_bijective_chartBaseChange
     ((modulePullback B S hS f).obj G) a (hpbcart _ W hVgaff hWaff' a)
@@ -338,7 +340,7 @@ theorem generate_complementChartDiagram_mem_topology (f : X ⟶ Y)
   -- a member of the Fitting ideal downstairs which is invertible at the image point
   obtain ⟨b, hbI, hb⟩ := exists_mem_basicOpen_of_map_appTop_eq_top
     ((BigFppfOver.toScheme B S hS).map q) _ hmap w
-  have hTaff : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj
+  have hTaff : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj
       (openChart B S hS Y.obj V' ((chartScheme V').basicOpen b))) :=
     isAffine_chartScheme_openChart_basicOpen B S hS Y.obj V' hV'aff' b
   have hGfinT := hGfin _ hTaff
@@ -358,7 +360,7 @@ theorem generate_complementChartDiagram_mem_topology (f : X ⟶ Y)
   have hwy : ((BigFppfOver.toScheme B S hS).map q) w =
       ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS Y.obj).map
         (mq ≫ openChartInclusion B S hS Y.obj V' ((chartScheme V').basicOpen b)))) t' := by
-    rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply,
+    rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply,
       show ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS Y.obj).map mq)) t' =
         chartSchemeMap mq t' from rfl, ht',
       toScheme_map_toOver_map_openChartInclusion B S hS Y.obj V' ((chartScheme V').basicOpen b)]
@@ -371,8 +373,9 @@ theorem generate_complementChartDiagram_mem_topology (f : X ⟶ Y)
       hQaff T' hQT', hQT'⟩, Category.id_comp _⟩, w₃, ?_⟩
   · rw [Functor.map_comp, Category.assoc, hp'comm, ← Category.assoc]
     exact (congrArg (fun φ => φ ≫ f.hom) (CostructuredArrow.w ι₃.hom)).symm
-  · simp only [Functor.map_comp, Scheme.Hom.comp_apply, hw₃, hw₂, hwz]
+  · simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw₃, hw₂, hwz]
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

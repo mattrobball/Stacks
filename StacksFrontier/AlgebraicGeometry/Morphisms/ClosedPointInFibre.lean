@@ -24,16 +24,18 @@ the chart, and along the shrinking of a chart to an open subscheme, where it is 
 * `AlgebraicGeometry.isClosed_singleton_asFiber_of_injective`
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A point closed in the total space is closed in its fibre.** The singleton of the point of
 the fibre is the preimage of the singleton of the point under the embedding of the fibre, which
 is injective and continuous. -/
-theorem isClosed_singleton_asFiber_of_isClosed {X Y : Scheme.{u}} (q : X ⟶ Y) (x : X)
+theorem isClosed_singleton_asFiber_of_isClosed {X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ Y) (x : X)
     (hx : IsClosed ({x} : Set X)) :
     IsClosed ({q.asFiber x} : Set (q.fiber (q x))) := by
   have hpre : ({q.asFiber x} : Set (q.fiber (q x))) =
@@ -41,9 +43,9 @@ theorem isClosed_singleton_asFiber_of_isClosed {X Y : Scheme.{u}} (q : X ⟶ Y) 
     ext z
     simp only [Set.mem_singleton_iff, Set.mem_preimage]
     refine ⟨?_, fun hz => Scheme.Hom.fiberι_injective q (q x)
-      (hz.trans (Scheme.Hom.fiberι_asFiber q x).symm)⟩
+      (hz.trans (AlgebraicGeometry.Scheme.Hom.fiberι_asFiber q x).symm)⟩
     rintro rfl
-    exact Scheme.Hom.fiberι_asFiber q x
+    exact AlgebraicGeometry.Scheme.Hom.fiberι_asFiber q x
   rw [hpre]
   exact hx.preimage (q.fiberι (q x)).base.hom.continuous
 
@@ -51,11 +53,11 @@ theorem isClosed_singleton_asFiber_of_isClosed {X Y : Scheme.{u}} (q : X ⟶ Y) 
 fibre have the same image in the total space, because both lie over the given point of the
 target and the morphism is injective; the embedding of the fibre is injective, so they are
 equal. -/
-theorem subsingleton_fiber_of_injective {X Y : Scheme.{u}} (q : X ⟶ Y)
+theorem subsingleton_fiber_of_injective {X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ Y)
     (hq : Function.Injective q.base) (y : Y) : Subsingleton (q.fiber y) := by
   have key (a : q.fiber y) : q.base (q.fiberι y a) = y := by
     have h := (q.fiberHomeo y a).property
-    rwa [Scheme.Hom.fiberHomeo_apply] at h
+    rwa [AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply] at h
   exact ⟨fun a b => Scheme.Hom.fiberι_injective q y (hq ((key a).trans (key b).symm))⟩
 
 /-- **Every point of the fibre of a morphism injective on points is closed in that fibre**, with
@@ -64,7 +66,7 @@ space.
 
 This is the case the shrinking step of Stacks 0DS9 needs, where a chart is replaced by an open
 subscheme of it and the point is only a finite type point of the chart, never a closed one. -/
-theorem isClosed_singleton_asFiber_of_injective {X Y : Scheme.{u}} (q : X ⟶ Y)
+theorem isClosed_singleton_asFiber_of_injective {X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ Y)
     (hq : Function.Injective q.base) (x : X) :
     IsClosed ({q.asFiber x} : Set (q.fiber (q x))) := by
   have := subsingleton_fiber_of_injective q hq (q x)
@@ -73,3 +75,4 @@ theorem isClosed_singleton_asFiber_of_injective {X Y : Scheme.{u}} (q : X ⟶ Y)
 end AlgebraicGeometry
 
 end
+end Stacks

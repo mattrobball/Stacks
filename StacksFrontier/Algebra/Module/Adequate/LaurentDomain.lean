@@ -60,6 +60,7 @@ reaches a tactic block downstream.
 * [Stacks Project, Tag 06V7](https://stacks.math.columbia.edu/tag/06V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -883,3 +884,4 @@ end Domain
 end AdequateFunctor.LaurentDomain
 
 end
+end Stacks

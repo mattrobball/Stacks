@@ -182,7 +182,7 @@ omit [Algebra.IsPushout R R' S S'] in
 /-- If the fibre of `Spec(S') → Spec(R')` over `p'` is nonempty, then so is the fibre of
 `Spec(S) → Spec(R)` over `p`. -/
 private theorem nontrivial_fiber [Nontrivial (p'.Fiber S')] : Nontrivial (p.Fiber S) :=
-  (fiberMap R R' S S' p p').toRingHom.domain_nontrivial
+  (Syntomic.BaseChange.fiberMap R R' S S' p p').toRingHom.domain_nontrivial
 
 /-- The fibres of a base change have the same dimension as the fibres of the original map: the
 fibre of `Spec(S') → Spec(R')` over `p'` has the dimension of the fibre of `Spec(S) → Spec(R)`
@@ -325,17 +325,17 @@ about the specific presentations `R'[x_1, …, x_n]/(f_1, …, f_c)`,
 `R[x_1, …, x_n, x_{n+1}]/(f_1, …, f_c, hx_{n+1} - 1)` and `Rₘ[x_1, …, x_n]/(f_1, …, f_c)` is
 `baseChange_and_localizationAwayComp_and_localizationBase` in the namespace
 `Algebra.Presentation.IsRelativeGlobalCompleteIntersection`. -/
-public theorem baseChange_and_localization_away_and_localization_base (R : Type u) (S : Type v)
+public theorem _root_.Stacks.Algebra.IsRelativeGlobalCompleteIntersection.baseChange_and_localization_away_and_localization_base (R : Type u) (S : Type v)
     [CommRing R] [CommRing S] [Algebra R S]
-    [Algebra.IsRelativeGlobalCompleteIntersection R S] :
+    [Stacks.Algebra.IsRelativeGlobalCompleteIntersection R S] :
     (∀ (R' : Type u') (S' : Type v') [CommRing R'] [CommRing S'] [Algebra R R'] [Algebra R S']
         [Algebra S S'] [Algebra R' S'] [IsScalarTower R R' S'] [IsScalarTower R S S']
-        [Algebra.IsPushout R S R' S'], Algebra.IsRelativeGlobalCompleteIntersection R' S') ∧
+        [Algebra.IsPushout R S R' S'], Stacks.Algebra.IsRelativeGlobalCompleteIntersection R' S') ∧
       (∀ (g : S) (S' : Type w) [CommRing S'] [Algebra S S'] [Algebra R S'] [IsScalarTower R S S']
-        [IsLocalization.Away g S'], Algebra.IsRelativeGlobalCompleteIntersection R S') ∧
+        [IsLocalization.Away g S'], Stacks.Algebra.IsRelativeGlobalCompleteIntersection R S') ∧
       (∀ (M : Submonoid R) (Rₘ : Type t) [CommRing Rₘ] [Algebra R Rₘ] [IsLocalization M Rₘ]
         [Algebra Rₘ S] [IsScalarTower R Rₘ S],
-          Algebra.IsRelativeGlobalCompleteIntersection Rₘ S) :=
+          Stacks.Algebra.IsRelativeGlobalCompleteIntersection Rₘ S) :=
   Stacks.CompleteIntersection.Stability.solution R S
 
 /-- The base change of a relative global complete intersection is a relative global complete
@@ -343,34 +343,34 @@ intersection: if `S` is one over `R` and `Algebra.IsPushout R S R' S'`, then `S'
 Nothing is assumed about `R → R'`. This is the class-level form; that the base changed presentation
 is a relative global complete intersection is
 `Algebra.Presentation.IsRelativeGlobalCompleteIntersection.baseChange`. -/
-public theorem baseChange (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
+public theorem _root_.Stacks.Algebra.IsRelativeGlobalCompleteIntersection.baseChange (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
     (R' : Type u') (S' : Type v') [CommRing R'] [CommRing S'] [Algebra R R'] [Algebra R S']
     [Algebra S S'] [Algebra R' S'] [IsScalarTower R R' S'] [IsScalarTower R S S']
-    [Algebra.IsPushout R S R' S'] [Algebra.IsRelativeGlobalCompleteIntersection R S] :
-    Algebra.IsRelativeGlobalCompleteIntersection R' S' :=
-  (baseChange_and_localization_away_and_localization_base.{u, v, u', v', v, v} R S).1 R' S'
+    [Algebra.IsPushout R S R' S'] [Stacks.Algebra.IsRelativeGlobalCompleteIntersection R S] :
+    Stacks.Algebra.IsRelativeGlobalCompleteIntersection R' S' :=
+  (Stacks.Algebra.IsRelativeGlobalCompleteIntersection.baseChange_and_localization_away_and_localization_base.{u, v, u', v', v, v} R S).1 R' S'
 
 /-- A localization of a relative global complete intersection away from an element is a relative
 global complete intersection: if `S` is one over `R` and `S'` is a localization of `S` away from
 `g ∈ S`, then `S'` is one over `R`. This is the class-level form; that the presentation
 `R[x_1, …, x_n, x_{n+1}]/(f_1, …, f_c, hx_{n+1} - 1)` of `S_g` is a relative global complete
 intersection is `Algebra.Presentation.IsRelativeGlobalCompleteIntersection.localizationAwayComp`. -/
-public theorem of_isLocalizationAway {R : Type u} {S : Type v} [CommRing R] [CommRing S]
-    [Algebra R S] [Algebra.IsRelativeGlobalCompleteIntersection R S] (g : S) {S' : Type w}
+public theorem _root_.Stacks.Algebra.IsRelativeGlobalCompleteIntersection.of_isLocalizationAway {R : Type u} {S : Type v} [CommRing R] [CommRing S]
+    [Algebra R S] [Stacks.Algebra.IsRelativeGlobalCompleteIntersection R S] (g : S) {S' : Type w}
     [CommRing S'] [Algebra S S'] [Algebra R S'] [IsScalarTower R S S'] [IsLocalization.Away g S'] :
-    Algebra.IsRelativeGlobalCompleteIntersection R S' :=
-  (baseChange_and_localization_away_and_localization_base.{u, v, u, v, w, v} R S).2.1 g S'
+    Stacks.Algebra.IsRelativeGlobalCompleteIntersection R S' :=
+  (Stacks.Algebra.IsRelativeGlobalCompleteIntersection.baseChange_and_localization_away_and_localization_base.{u, v, u, v, w, v} R S).2.1 g S'
 
 /-- A relative global complete intersection over `R` whose structure map factors through a
 localization `Rₘ` of `R` is a relative global complete intersection over `Rₘ`. This is the
 class-level form; that the presentation `Rₘ[x_1, …, x_n]/(f_1, …, f_c)` of `S` is a relative global
 complete intersection is
 `Algebra.Presentation.IsRelativeGlobalCompleteIntersection.localizationBase`. -/
-public theorem localization_base {R : Type u} [CommRing R] (M : Submonoid R) {S : Type v}
-    [CommRing S] [Algebra R S] [Algebra.IsRelativeGlobalCompleteIntersection R S] {Rₘ : Type t}
+public theorem _root_.Stacks.Algebra.IsRelativeGlobalCompleteIntersection.localization_base {R : Type u} [CommRing R] (M : Submonoid R) {S : Type v}
+    [CommRing S] [Algebra R S] [Stacks.Algebra.IsRelativeGlobalCompleteIntersection R S] {Rₘ : Type t}
     [CommRing Rₘ] [Algebra R Rₘ] [IsLocalization M Rₘ] [Algebra Rₘ S] [IsScalarTower R Rₘ S] :
-    Algebra.IsRelativeGlobalCompleteIntersection Rₘ S :=
-  (baseChange_and_localization_away_and_localization_base.{u, v, u, v, v, t} R S).2.2 M Rₘ
+    Stacks.Algebra.IsRelativeGlobalCompleteIntersection Rₘ S :=
+  (Stacks.Algebra.IsRelativeGlobalCompleteIntersection.baseChange_and_localization_away_and_localization_base.{u, v, u, v, v, t} R S).2.2 M Rₘ
 
 end Algebra.IsRelativeGlobalCompleteIntersection
 
@@ -384,7 +384,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {ι σ : Type*}
 
 /-- For a presentation `S = R[xᵢ]/(fⱼ)`, the kernel of `R[yₖ, xᵢ] → S[yₖ]`, `yₖ ↦ yₖ`,
 `xᵢ ↦ xᵢ mod (fⱼ)`, is generated by the `fⱼ`. -/
-theorem ker_aeval_sumElim (P : Algebra.Presentation R S ι σ) (ι' : Type*) :
+theorem _root_.Stacks.Algebra.Presentation.ker_aeval_sumElim (P : Algebra.Presentation R S ι σ) (ι' : Type*) :
     RingHom.ker (aeval (R := R) (S₁ := MvPolynomial ι' S) (Sum.elim X (C ∘ P.val))) =
       Ideal.span (Set.range fun j ↦ rename Sum.inr (P.relation j)) := by
   have heq : aeval (R := R) (S₁ := MvPolynomial ι' S) (Sum.elim X (C ∘ P.val)) =
@@ -408,7 +408,7 @@ variable (P : Algebra.Presentation R S ι σ) (h : P.Ring) (T : Type*) [CommRing
 /-- Given a presentation `S = R[x_1, …, x_n]/(f_1, …, f_c)` and `h ∈ R[x_1, …, x_n]` with image
 `g ∈ S`, the presentation `S_g = R[x_1, …, x_n, x_{n+1}]/(f_1, …, f_c, h x_{n+1} - 1)`, with the
 new variable indexed by `Unit`. -/
-noncomputable def localizationAwayComp : Algebra.Presentation R T (Unit ⊕ ι) (Unit ⊕ σ) where
+noncomputable def _root_.Stacks.Algebra.Presentation.localizationAwayComp : Algebra.Presentation R T (Unit ⊕ ι) (Unit ⊕ σ) where
   toGenerators := (Generators.localizationAway T (algebraMap P.Ring S h)).comp P.toGenerators
   relation := Sum.elim (fun _ ↦ rename Sum.inr h * X (Sum.inl ()) - 1)
     fun j ↦ rename Sum.inr (P.relation j)
@@ -430,7 +430,7 @@ noncomputable def localizationAwayComp : Algebra.Presentation R T (Unit ⊕ ι) 
         rw [aeval_rename, Sum.elim_comp_inr, P.algebraMap_apply, ← MvPolynomial.algebraMap_eq,
           ← IsScalarTower.toAlgHom_apply R S (MvPolynomial Unit S), comp_aeval_apply]
         rfl
-      rw [← ker_aeval_sumElim, RingHom.mem_ker, map_sub, ha, map_sub, map_mul, hC, aeval_X, map_one]
+      rw [← Stacks.Algebra.Presentation.ker_aeval_sumElim, RingHom.mem_ker, map_sub, ha, map_sub, map_mul, hC, aeval_X, map_one]
       simp
     refine le_antisymm (sup_le ?_ le_sup_right) (sup_le ?_ le_sup_right)
     · rw [Ideal.span_singleton_le_iff_mem, show rename Sum.inr h * X (Sum.inl ()) - 1 =
@@ -448,10 +448,10 @@ end Algebra.Presentation
 
 namespace Algebra.Presentation
 
-open Stacks.CompleteIntersection.Stability Syntomic.BaseChange
+open Stacks.CompleteIntersection.Stability _root_.Stacks.Syntomic.BaseChange
 
-attribute [local instance] Ideal.residueFieldAlgebra
-attribute [local instance] Ideal.isScalarTower_residueField
+attribute [local instance] Stacks.Ideal.residueFieldAlgebra
+attribute [local instance] Stacks.Ideal.isScalarTower_residueField
 attribute [local instance] isScalarTower_baseChange_fiber
 attribute [local instance] fiberAlgebra
 attribute [local instance] isScalarTower_residueField_fiber
@@ -461,7 +461,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {ι σ : Type*}
 
 /-- If `R → S` factors through a localization `Rₘ` of `R`, then `S` is the base change of `S` along
 `R → Rₘ`, that is, `Rₘ ⊗_R S ≅ S`. -/
-theorem _root_.Algebra.IsPushout.of_isLocalization_base (M : Submonoid R) (Rₘ : Type*)
+theorem _root_.Stacks.Algebra.IsPushout.of_isLocalization_base (M : Submonoid R) (Rₘ : Type*)
     [CommRing Rₘ] [Algebra R Rₘ] [IsLocalization M Rₘ] [Algebra Rₘ S] [IsScalarTower R Rₘ S] :
     Algebra.IsPushout R Rₘ S S := by
   have : IsLocalization (Algebra.algebraMapSubmonoid S M) S := by
@@ -475,45 +475,45 @@ theorem _root_.Algebra.IsPushout.of_isLocalization_base (M : Submonoid R) (Rₘ 
 which `R → S` factors, the presentation `S = Rₘ[x_1, …, x_n]/(f_1, …, f_c)` of `S` over `Rₘ`, with
 the same variables `x_i` and the images of the same relations `f_j`. It is the base change
 `Rₘ ⊗_R S = Rₘ[x_1, …, x_n]/(f_1, …, f_c)` transported along `Rₘ ⊗_R S ≅ S`. -/
-noncomputable def localizationBase (P : Algebra.Presentation R S ι σ) (M : Submonoid R)
+noncomputable def _root_.Stacks.Algebra.Presentation.localizationBase (P : Algebra.Presentation R S ι σ) (M : Submonoid R)
     (Rₘ : Type*) [CommRing Rₘ] [Algebra R Rₘ] [IsLocalization M Rₘ] [Algebra Rₘ S]
     [IsScalarTower R Rₘ S] : Algebra.Presentation Rₘ S ι σ :=
-  haveI := Algebra.IsPushout.of_isLocalization_base M Rₘ (S := S)
+  haveI := Stacks.Algebra.IsPushout.of_isLocalization_base M Rₘ (S := S)
   (P.baseChange Rₘ).ofAlgEquiv (Algebra.IsPushout.equiv R Rₘ S S)
 
 /-- The variables of `Algebra.Presentation.localizationBase` are those of the original
 presentation. -/
 @[simp]
-theorem localizationBase_val (P : Algebra.Presentation R S ι σ) (M : Submonoid R)
+theorem _root_.Stacks.Algebra.Presentation.localizationBase_val (P : Algebra.Presentation R S ι σ) (M : Submonoid R)
     (Rₘ : Type*) [CommRing Rₘ] [Algebra R Rₘ] [IsLocalization M Rₘ] [Algebra Rₘ S]
-    [IsScalarTower R Rₘ S] (i : ι) : (P.localizationBase M Rₘ).val i = P.val i := by
-  have := Algebra.IsPushout.of_isLocalization_base M Rₘ (S := S)
+    [IsScalarTower R Rₘ S] (i : ι) : ((Stacks.Algebra.Presentation.localizationBase P M Rₘ)).val i = P.val i := by
+  have := Stacks.Algebra.IsPushout.of_isLocalization_base M Rₘ (S := S)
   change Algebra.IsPushout.equiv R Rₘ S S (1 ⊗ₜ[R] P.val i) = P.val i
   rw [Algebra.IsPushout.equiv_tmul, map_one, one_mul, Algebra.algebraMap_self, RingHom.id_apply]
 
 /-- The relations of `Algebra.Presentation.localizationBase` are the images in `Rₘ[x_1, …, x_n]`
 of those of the original presentation. -/
 @[simp]
-theorem localizationBase_relation (P : Algebra.Presentation R S ι σ) (M : Submonoid R)
+theorem _root_.Stacks.Algebra.Presentation.localizationBase_relation (P : Algebra.Presentation R S ι σ) (M : Submonoid R)
     (Rₘ : Type*) [CommRing Rₘ] [Algebra R Rₘ] [IsLocalization M Rₘ] [Algebra Rₘ S]
     [IsScalarTower R Rₘ S] (j : σ) :
-    (P.localizationBase M Rₘ).relation j = MvPolynomial.map (algebraMap R Rₘ) (P.relation j) :=
+    ((Stacks.Algebra.Presentation.localizationBase P M Rₘ)).relation j = MvPolynomial.map (algebraMap R Rₘ) (P.relation j) :=
   rfl
 
 namespace IsRelativeGlobalCompleteIntersection
 
 variable [Finite ι] [Finite σ] (P : Algebra.Presentation R S ι σ)
-  [P.IsRelativeGlobalCompleteIntersection]
+  [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)]
 
 /-- Transporting a presentation which is a relative global complete intersection along an
 isomorphism of `R`-algebras gives a presentation which is a relative global complete
 intersection. -/
-theorem ofAlgEquiv {T : Type*} [CommRing T] [Algebra R T] (e : S ≃ₐ[R] T) :
-    (P.ofAlgEquiv e).IsRelativeGlobalCompleteIntersection := by
+theorem _root_.Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection.ofAlgEquiv {T : Type*} [CommRing T] [Algebra R T] (e : S ≃ₐ[R] T) :
+    (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection (P.ofAlgEquiv e)) := by
   refine ⟨fun p _ hnt ↦ ?_⟩
   let eF : p.Fiber S ≃ₐ[p.ResidueField] p.Fiber T := Algebra.TensorProduct.congr AlgEquiv.refl e
   rw [← ringKrullDim_eq_of_ringEquiv eF.toRingEquiv]
-  exact ‹P.IsRelativeGlobalCompleteIntersection›.ringKrullDim_fiber_add_card_eq_card p
+  exact ‹(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)›.ringKrullDim_fiber_add_card_eq_card p
     (eF.toEquiv.nontrivial_congr.mpr hnt)
 
 section BaseChange
@@ -524,8 +524,8 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra
 intersection, then for any ring map `R → R'` the base change
 `R' ⊗_R S = R'[x_1, …, x_n]/(f_1, …, f_c)`, presented by `P.baseChange R'` with the same `n`
 variables and `c` relations, is a relative global complete intersection over `R'`. -/
-theorem baseChange (R' : Type*) [CommRing R'] [Algebra R R'] :
-    (P.baseChange R').IsRelativeGlobalCompleteIntersection := by
+theorem _root_.Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection.baseChange (R' : Type*) [CommRing R'] [Algebra R R'] :
+    (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection (P.baseChange R')) := by
   refine ⟨fun q _ hq ↦ ?_⟩
   have : Nontrivial ((q.under R).Fiber S) :=
     nontrivial_fiber R R' S (TensorProduct R R' S) (q.under R) q
@@ -533,7 +533,7 @@ theorem baseChange (R' : Type*) [CommRing R'] [Algebra R R'] :
     (P.baseChange (q.under R).ResidueField).finitePresentation_of_isFinite
   rw [← ringKrullDim_fiber_eq R R' S (TensorProduct R R' S) (q.under R)
     q]
-  exact ‹P.IsRelativeGlobalCompleteIntersection›.ringKrullDim_fiber_add_card_eq_card (q.under R)
+  exact ‹(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)›.ringKrullDim_fiber_add_card_eq_card (q.under R)
     ‹_›
 
 end BaseChange
@@ -542,28 +542,28 @@ end BaseChange
 relative global complete intersection and `S'` is a pushout of `R → S` along `R → R'`, then the
 presentation `S' ≅ R' ⊗_R S = R'[x_1, …, x_n]/(f_1, …, f_c)` is a relative global complete
 intersection over `R'`. -/
-theorem baseChange_ofAlgEquiv_isPushoutEquiv (R' S' : Type*) [CommRing R'] [CommRing S']
+theorem _root_.Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection.baseChange_ofAlgEquiv_isPushoutEquiv (R' S' : Type*) [CommRing R'] [CommRing S']
     [Algebra R R'] [Algebra R S'] [Algebra S S'] [Algebra R' S'] [IsScalarTower R R' S']
     [IsScalarTower R S S'] [Algebra.IsPushout R R' S S'] :
-    ((P.baseChange R').ofAlgEquiv
-      (Algebra.IsPushout.equiv R R' S S')).IsRelativeGlobalCompleteIntersection :=
-  have := baseChange P R'
-  ofAlgEquiv (P.baseChange R') _
+    (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection ((P.baseChange R').ofAlgEquiv
+      (Algebra.IsPushout.equiv R R' S S'))) :=
+  have := Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection.baseChange P R'
+  Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection.ofAlgEquiv (P.baseChange R') _
 
 /-- Stacks 00SS (2): if `S = R[x_1, …, x_n]/(f_1, …, f_c)` is a relative global complete
 intersection and `g ∈ S` is the image of `h ∈ R[x_1, …, x_n]`, then the presentation
 `S_g = R[x_1, …, x_n, x_{n+1}]/(f_1, …, f_c, h x_{n+1} - 1)`, with `n + 1` variables and `c + 1`
 relations, is a relative global complete intersection over `R`. Here `S_g` is any localization `T`
 of `S` away from `g`. -/
-theorem localizationAwayComp (h : P.Ring) (T : Type*) [CommRing T] [Algebra S T] [Algebra R T]
+theorem _root_.Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection.localizationAwayComp (h : P.Ring) (T : Type*) [CommRing T] [Algebra S T] [Algebra R T]
     [IsScalarTower R S T] [IsLocalization.Away (algebraMap P.Ring S h) T] :
-    (P.localizationAwayComp h T).IsRelativeGlobalCompleteIntersection := by
+    (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection ((Stacks.Algebra.Presentation.localizationAwayComp P h T))) := by
   refine ⟨fun p _ hp ↦ ?_⟩
   have := nontrivial_localizationAway_fiber (algebraMap P.Ring S h) T p
   have := nontrivial_fiber_of_isLocalizationAway (algebraMap P.Ring S h) T p
   have hdim : ringKrullDim (p.Fiber S) + ((Nat.card σ : ℕ) : WithBot ℕ∞) =
       ((Nat.card ι : ℕ) : WithBot ℕ∞) :=
-    ‹P.IsRelativeGlobalCompleteIntersection›.ringKrullDim_fiber_add_card_eq_card p ‹_›
+    ‹(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)›.ringKrullDim_fiber_add_card_eq_card p ‹_›
   rw [ringKrullDim_eq_of_ringEquiv (fiberLocalizationAwayRingEquiv (algebraMap P.Ring S h) T p),
     ringKrullDim_localizationAway_eq ((P.baseChange p.ResidueField).reindex
       (Finite.equivFin ι).symm (Finite.equivFin σ).symm) hdim,
@@ -574,11 +574,11 @@ theorem localizationAwayComp (h : P.Ring) (T : Type*) [CommRing T] [Algebra S T]
 intersection and `R → S` factors as `R → Rₘ → S` through a localization `Rₘ` of `R`, then the
 presentation `S = Rₘ[x_1, …, x_n]/(f_1, …, f_c)` with the same `n` variables and `c` relations is a
 relative global complete intersection over `Rₘ`. -/
-theorem localizationBase (M : Submonoid R) (Rₘ : Type*) [CommRing Rₘ] [Algebra R Rₘ]
+theorem _root_.Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection.localizationBase (M : Submonoid R) (Rₘ : Type*) [CommRing Rₘ] [Algebra R Rₘ]
     [IsLocalization M Rₘ] [Algebra Rₘ S] [IsScalarTower R Rₘ S] :
-    (P.localizationBase M Rₘ).IsRelativeGlobalCompleteIntersection :=
-  have := baseChange P Rₘ
-  ofAlgEquiv (P.baseChange Rₘ) _
+    (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection ((Stacks.Algebra.Presentation.localizationBase P M Rₘ))) :=
+  have := Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection.baseChange P Rₘ
+  Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection.ofAlgEquiv (P.baseChange Rₘ) _
 
 /-- Let `S = R[x_1, …, x_n]/(f_1, …, f_c)` be a relative global complete intersection, presented
 by `P` with `n` variables and `c` relations. Then
@@ -604,17 +604,17 @@ global complete intersection. (1) is `P.baseChange R'`, the presentation
 localization `Rₘ` of `R` at an arbitrary submonoid `M`, not only at the powers of one `f ∈ R`; the
 factorization `R → Rₘ → S` is `[Algebra Rₘ S]` with `[IsScalarTower R Rₘ S]`. The auxiliary rings
 are quantified inside the statement; each part is also stated separately."]
-theorem baseChange_and_localizationAwayComp_and_localizationBase :
+theorem _root_.Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection.baseChange_and_localizationAwayComp_and_localizationBase :
     (∀ (R' : Type*) [CommRing R'] [Algebra R R'],
-        (P.baseChange R').IsRelativeGlobalCompleteIntersection) ∧
+        (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection (P.baseChange R'))) ∧
       (∀ (h : P.Ring) (T : Type*) [CommRing T] [Algebra S T] [Algebra R T] [IsScalarTower R S T]
         [IsLocalization.Away (algebraMap P.Ring S h) T],
-          (P.localizationAwayComp h T).IsRelativeGlobalCompleteIntersection) ∧
+          (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection ((Stacks.Algebra.Presentation.localizationAwayComp P h T)))) ∧
       (∀ (M : Submonoid R) (Rₘ : Type*) [CommRing Rₘ] [Algebra R Rₘ] [IsLocalization M Rₘ]
         [Algebra Rₘ S] [IsScalarTower R Rₘ S],
-          (P.localizationBase M Rₘ).IsRelativeGlobalCompleteIntersection) :=
-  ⟨fun R' _ _ ↦ baseChange P R', fun h T _ _ _ _ _ ↦ localizationAwayComp P h T,
-    fun M Rₘ _ _ _ _ _ ↦ localizationBase P M Rₘ⟩
+          (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection ((Stacks.Algebra.Presentation.localizationBase P M Rₘ)))) :=
+  ⟨fun R' _ _ ↦ Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection.baseChange P R', fun h T _ _ _ _ _ ↦ Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection.localizationAwayComp P h T,
+    fun M Rₘ _ _ _ _ _ ↦ Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection.localizationBase P M Rₘ⟩
 
 end IsRelativeGlobalCompleteIntersection
 
@@ -622,7 +622,7 @@ end Algebra.Presentation
 
 /-- A nonzero algebra presented over a field by `n` variables and `c` relations has dimension at
 least `n - c`, written additively: `n ≤ dim A + c`. -/
-theorem Algebra.Presentation.natCard_le_ringKrullDim_add_natCard {k A : Type*} [Field k]
+theorem _root_.Stacks.Algebra.Presentation.natCard_le_ringKrullDim_add_natCard {k A : Type*} [Field k]
     [CommRing A] [Algebra k A] [Nontrivial A] {ι σ : Type*} [Finite ι] [Finite σ]
     (P : Algebra.Presentation k A ι σ) :
     ((Nat.card ι : ℕ) : WithBot ℕ∞) ≤ ringKrullDim A + ((Nat.card σ : ℕ) : WithBot ℕ∞) := by
@@ -630,7 +630,7 @@ theorem Algebra.Presentation.natCard_le_ringKrullDim_add_natCard {k A : Type*} [
   let e := Stacks.CompleteIntersection.Stability.presentationQuotientEquiv P'
   have hnt : Nontrivial (MvPolynomial (Fin (Nat.card ι)) k ⧸ Ideal.span (Set.range P'.relation)) :=
     e.toEquiv.symm.nontrivial
-  have hge := mvpoly_quotient_span_range_ringKrullDim_ge k _ _ P'.relation hnt
+  have hge := Stacks.mvpoly_quotient_span_range_ringKrullDim_ge k _ _ P'.relation hnt
   rw [← ringKrullDim_eq_of_ringEquiv e.toRingEquiv] at hge
   calc ((Nat.card ι : ℕ) : WithBot ℕ∞)
       ≤ ((Nat.card ι - Nat.card σ : ℕ) : WithBot ℕ∞) + ((Nat.card σ : ℕ) : WithBot ℕ∞) := by
@@ -640,24 +640,24 @@ theorem Algebra.Presentation.natCard_le_ringKrullDim_add_natCard {k A : Type*} [
 
 /-- If the Krull dimension `d` of a ring satisfies `d + c = n` for natural numbers `c`, `n`, then
 `c ≤ n` and `d = n - c`. -/
-alias WithBot.le_and_eq_tsub_of_add_natCast_eq := natCast_le_and_eq_of_add_eq
+alias _root_.Stacks.WithBot.le_and_eq_tsub_of_add_natCast_eq := Stacks.natCast_le_and_eq_of_add_eq
 
 /-- A principal localization with fibres of dimension at most `n - c` is a relative global
 complete intersection: let `S = R[x_1, …, x_n]/(f_1, …, f_c)` with `c ≤ n`, let `h ∈ R[x_i]` have
 image `g ∈ S`, and suppose every fibre of `Spec(S_g) → Spec(R)` has dimension at most `n - c`. Then
 `S_g = R[x_1, …, x_n, x_{n+1}]/(f_1, …, f_c, h x_{n+1} - 1)` is a relative global complete
 intersection. -/
-theorem Algebra.Presentation.isRelativeGlobalCompleteIntersection_localizationAwayComp
+theorem _root_.Stacks.Algebra.Presentation.isRelativeGlobalCompleteIntersection_localizationAwayComp
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {ι σ : Type*} [Finite ι] [Finite σ]
     (P : Algebra.Presentation R S ι σ) (h : P.Ring) (hcn : Nat.card σ ≤ Nat.card ι)
     (hfib : ∀ (p : Ideal R) [p.IsPrime],
       ringKrullDim (p.Fiber (Localization.Away (algebraMap P.Ring S h))) ≤
         ((Nat.card ι - Nat.card σ : ℕ) : WithBot ℕ∞)) :
-    (P.localizationAwayComp h
-      (Localization.Away (algebraMap P.Ring S h))).IsRelativeGlobalCompleteIntersection := by
+    (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection ((Stacks.Algebra.Presentation.localizationAwayComp P h
+      (Localization.Away (algebraMap P.Ring S h))))) := by
   refine ⟨fun p _ hnt ↦ ?_⟩
-  have hge := ((P.localizationAwayComp h (Localization.Away (algebraMap P.Ring S h))).baseChange
-    p.ResidueField).natCard_le_ringKrullDim_add_natCard
+  have hge := (Stacks.Algebra.Presentation.natCard_le_ringKrullDim_add_natCard (((Stacks.Algebra.Presentation.localizationAwayComp P h (Localization.Away (algebraMap P.Ring S h)))).baseChange
+    p.ResidueField))
   simp only [Nat.card_sum, Nat.card_unique] at hge ⊢
   refine le_antisymm ?_ hge
   calc ringKrullDim (p.Fiber (Localization.Away (algebraMap P.Ring S h))) +
@@ -669,18 +669,18 @@ theorem Algebra.Presentation.isRelativeGlobalCompleteIntersection_localizationAw
         omega
 
 /-- If the fibre over `p = q ∩ R` has dimension `d`, then `dim_q(S/R) ≤ d`. -/
-private theorem relativeDimensionAt_le_of_ringKrullDim_fiber_eq {R S : Type*} [CommRing R]
+private theorem _root_.Stacks.relativeDimensionAt_le_of_ringKrullDim_fiber_eq {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] (q : Ideal S) [q.IsPrime] (p : Ideal R) [p.IsPrime]
     (hqp : q.under R = p) {d : WithBot ℕ∞} (hd : ringKrullDim (p.Fiber S) = d) :
-    Algebra.relativeDimensionAt R q ≤ d := by
-  obtain ⟨Q, hQp, hQ⟩ := Ideal.Fiber.exists_comap_includeRight_eq q p hqp
-  rw [Algebra.relativeDimensionAt_eq_localKrullDim q p hqp Q hQ, ← hd,
+    Stacks.Algebra.relativeDimensionAt R q ≤ d := by
+  obtain ⟨Q, hQp, hQ⟩ := Stacks.Ideal.Fiber.exists_comap_includeRight_eq q p hqp
+  rw [Stacks.Algebra.relativeDimensionAt_eq_localKrullDim q p hqp Q hQ, ← hd,
     ← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim,
-    TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
-  exact le_iSup (TopologicalSpace.localKrullDim (PrimeSpectrum (p.Fiber S))) ⟨Q, hQp⟩
+    Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
+  exact le_iSup (Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum (p.Fiber S))) ⟨Q, hQp⟩
 
 /-- The contraction of a prime of the fibre `p.Fiber S` to `S`, and then to `R`, is `p`. -/
-private theorem under_comap_includeRight {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+private theorem _root_.Stacks.under_comap_includeRight {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     (p : Ideal R) [p.IsPrime] (m : Ideal (p.Fiber S)) [m.IsPrime] :
     (m.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S)).under R = p := by
   refine Eq.trans ?_ (Ideal.over_def m p).symm
@@ -691,17 +691,17 @@ private theorem under_comap_includeRight {R S : Type*} [CommRing R] [CommRing S]
 /-- The fibres of a principal localization are bounded by the relative dimension: if
 `dim_𝔮(S/R) ≤ N` at every prime `𝔮` of `S` with `g ∉ 𝔮`, then every fibre of
 `Spec(S_g) → Spec(R)` has dimension at most `N`. -/
-theorem Algebra.ringKrullDim_fiber_away_le_of_relativeDimensionAt_le {R S : Type*} [CommRing R]
+theorem _root_.Stacks.Algebra.ringKrullDim_fiber_away_le_of_relativeDimensionAt_le {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] (g : S) {N : WithBot ℕ∞}
-    (hN : ∀ (q : Ideal S) [q.IsPrime], g ∉ q → Algebra.relativeDimensionAt R q ≤ N)
+    (hN : ∀ (q : Ideal S) [q.IsPrime], g ∉ q → Stacks.Algebra.relativeDimensionAt R q ≤ N)
     (p : Ideal R) [p.IsPrime] : ringKrullDim (p.Fiber (Localization.Away g)) ≤ N := by
   rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim,
-    TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
+    Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun x ↦ ?_
-  have hloc := Algebra.relativeDimensionAt_comap_eq (R := R) g (Localization.Away g)
+  have hloc := Stacks.Algebra.relativeDimensionAt_comap_eq (R := R) g (Localization.Away g)
     (x.asIdeal.comap (Algebra.TensorProduct.includeRight :
       Localization.Away g →ₐ[R] p.Fiber (Localization.Away g)))
-  rw [← Algebra.relativeDimensionAt_eq_localKrullDim _ p (under_comap_includeRight p x.asIdeal)
+  rw [← Stacks.Algebra.relativeDimensionAt_eq_localKrullDim _ p (Stacks.under_comap_includeRight p x.asIdeal)
     x.asIdeal rfl, ← hloc]
   refine hN _ fun hg ↦ ?_
   exact x.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem x.asIdeal hg
@@ -719,25 +719,25 @@ intersection with this presentation. -/
 `κ(𝔭) ⊗_R S = 𝔭.Fiber S` of `Spec(S) → Spec(R)` over `𝔭 ⊇ I`, and only nonempty fibres are
 constrained, as in Definition 00SP; `g ↦ 1 ∈ S/IS` is `g - 1 ∈ IS`. The presentation of `S_g` is
 `Algebra.Presentation.localizationAwayComp`."]
-theorem Algebra.Presentation.exists_sub_one_mem_map_isRelativeGlobalCompleteIntersection
+theorem _root_.Stacks.Algebra.Presentation.exists_sub_one_mem_map_isRelativeGlobalCompleteIntersection
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {ι σ : Type*} [Finite ι] [Finite σ]
     (P : Algebra.Presentation R S ι σ) (I : Ideal R)
     (hI : ∀ (p : Ideal R) [p.IsPrime], I ≤ p → Nontrivial (p.Fiber S) →
       ringKrullDim (p.Fiber S) + ((Nat.card σ : ℕ) : WithBot ℕ∞) =
         ((Nat.card ι : ℕ) : WithBot ℕ∞)) :
     ∃ h : P.Ring, algebraMap P.Ring S h - 1 ∈ I.map (algebraMap R S) ∧
-      (P.localizationAwayComp h
-        (Localization.Away (algebraMap P.Ring S h))).IsRelativeGlobalCompleteIntersection := by
+      (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection ((Stacks.Algebra.Presentation.localizationAwayComp P h
+        (Localization.Away (algebraMap P.Ring S h))))) := by
   have := P.finitePresentation_of_isFinite
   have hV : ∀ (q : Ideal S) [q.IsPrime], I.map (algebraMap R S) ≤ q →
-      Nat.card σ ≤ Nat.card ι ∧ Algebra.relativeDimensionAt R q ≤
+      Nat.card σ ≤ Nat.card ι ∧ Stacks.Algebra.relativeDimensionAt R q ≤
         ((Nat.card ι - Nat.card σ : ℕ) : WithBot ℕ∞) := fun q _ hq ↦ by
     have hnt : Nontrivial ((q.under R).Fiber S) :=
       PrimeSpectrum.nonempty_iff_nontrivial.1
         ⟨PrimeSpectrum.primesOverOrderIsoFiber R S (q.under R) ⟨q, ⟨‹_›, ⟨rfl⟩⟩⟩⟩
-    obtain ⟨hcn, hd⟩ := WithBot.le_and_eq_tsub_of_add_natCast_eq
+    obtain ⟨hcn, hd⟩ := Stacks.WithBot.le_and_eq_tsub_of_add_natCast_eq
       (hI (q.under R) (Ideal.map_le_iff_le_comap.1 hq) hnt)
-    exact ⟨hcn, relativeDimensionAt_le_of_ringKrullDim_fiber_eq q _ rfl hd⟩
+    exact ⟨hcn, Stacks.relativeDimensionAt_le_of_ringKrullDim_fiber_eq q _ rfl hd⟩
   by_cases hcn : Nat.card σ ≤ Nat.card ι
   swap
   · have htop : I.map (algebraMap R S) = ⊤ := by
@@ -750,7 +750,7 @@ theorem Algebra.Presentation.exists_sub_one_mem_map_isRelativeGlobalCompleteInte
       IsLocalization.subsingleton (M := Submonoid.powers (0 : S)) (Submonoid.mem_powers 0)
     infer_instance
   obtain ⟨J, hJ⟩ := (PrimeSpectrum.isClosed_iff_zeroLocus_ideal _).1
-    (Algebra.isOpen_setOf_relativeDimensionAt_le (R := R) (S := S)
+    (Stacks.Algebra.isOpen_setOf_relativeDimensionAt_le (R := R) (S := S)
       (Nat.card ι - Nat.card σ)).isClosed_compl
   have htop : J ⊔ I.map (algebraMap R S) = ⊤ := by
     by_contra hne
@@ -762,8 +762,8 @@ theorem Algebra.Presentation.exists_sub_one_mem_map_isRelativeGlobalCompleteInte
   obtain ⟨g, hg, i, hi, hgi⟩ := Submodule.mem_sup.1 (htop ▸ Submodule.mem_top : (1 : S) ∈ _)
   obtain ⟨h, rfl⟩ := P.algebraMap_surjective g
   refine ⟨h, by rw [← hgi, sub_add_cancel_left]; exact neg_mem hi,
-    P.isRelativeGlobalCompleteIntersection_localizationAwayComp h hcn
-      (Algebra.ringKrullDim_fiber_away_le_of_relativeDimensionAt_le _ fun q _ hq ↦ ?_)⟩
+    (Stacks.Algebra.Presentation.isRelativeGlobalCompleteIntersection_localizationAwayComp P h hcn
+      (Stacks.Algebra.ringKrullDim_fiber_away_le_of_relativeDimensionAt_le _ fun q _ hq ↦ ?_))⟩
   by_contra hlt
   have hqZ : (⟨q, ‹_›⟩ : PrimeSpectrum S) ∈ PrimeSpectrum.zeroLocus J := hJ ▸ hlt
   exact hq (hqZ hg)
@@ -776,23 +776,23 @@ intersection with this presentation. -/
 @[stacks 00ST "(2): the fibre `S ⊗_R κ(𝔭)` is `𝔭.Fiber S = κ(𝔭) ⊗_R S`, in which `g` is
 `1 ⊗ g`, and `dim = n - c` is written additively as in Definition 00SP. The presentation of `S_g`
 is `Algebra.Presentation.localizationAwayComp`."]
-theorem Algebra.Presentation.exists_isUnit_fiber_isRelativeGlobalCompleteIntersection
+theorem _root_.Stacks.Algebra.Presentation.exists_isUnit_fiber_isRelativeGlobalCompleteIntersection
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {ι σ : Type*} [Finite ι] [Finite σ]
     (P : Algebra.Presentation R S ι σ) (p : Ideal R) [p.IsPrime]
     (hp : ringKrullDim (p.Fiber S) + ((Nat.card σ : ℕ) : WithBot ℕ∞) =
       ((Nat.card ι : ℕ) : WithBot ℕ∞)) :
     ∃ h : P.Ring, IsUnit (Algebra.TensorProduct.includeRight (R := R) (A := p.ResidueField)
         (algebraMap P.Ring S h)) ∧
-      (P.localizationAwayComp h
-        (Localization.Away (algebraMap P.Ring S h))).IsRelativeGlobalCompleteIntersection := by
+      (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection ((Stacks.Algebra.Presentation.localizationAwayComp P h
+        (Localization.Away (algebraMap P.Ring S h))))) := by
   have := P.finitePresentation_of_isFinite
-  obtain ⟨hcn, hd⟩ := WithBot.le_and_eq_tsub_of_add_natCast_eq hp
+  obtain ⟨hcn, hd⟩ := Stacks.WithBot.le_and_eq_tsub_of_add_natCast_eq hp
   have hfib : ∀ (q : Ideal S) [q.IsPrime], q.under R = p →
-      Algebra.relativeDimensionAt R q ≤ ((Nat.card ι - Nat.card σ : ℕ) : WithBot ℕ∞) :=
+      Stacks.Algebra.relativeDimensionAt R q ≤ ((Nat.card ι - Nat.card σ : ℕ) : WithBot ℕ∞) :=
     fun q _ hqp ↦ by
-      exact relativeDimensionAt_le_of_ringKrullDim_fiber_eq q p hqp hd
+      exact Stacks.relativeDimensionAt_le_of_ringKrullDim_fiber_eq q p hqp hd
   obtain ⟨J, hJ⟩ := (PrimeSpectrum.isClosed_iff_zeroLocus_ideal _).1
-    (Algebra.isOpen_setOf_relativeDimensionAt_le (R := R) (S := S)
+    (Stacks.Algebra.isOpen_setOf_relativeDimensionAt_le (R := R) (S := S)
       (Nat.card ι - Nat.card σ)).isClosed_compl
   have htop : J.map (Algebra.TensorProduct.includeRight (R := R) (A := p.ResidueField)) = ⊤ := by
     by_contra hne
@@ -801,14 +801,14 @@ theorem Algebra.Presentation.exists_isUnit_fiber_isRelativeGlobalCompleteInterse
         inferInstance⟩ : PrimeSpectrum S) ∈ PrimeSpectrum.zeroLocus J :=
       fun x hx ↦ hle (Ideal.mem_map_of_mem _ hx)
     rw [← hJ] at hmZ
-    exact hmZ (hfib _ (under_comap_includeRight p m))
+    exact hmZ (hfib _ (Stacks.under_comap_includeRight p m))
   have h1 : (1 : p.Fiber S) ∈ J.map (Algebra.TensorProduct.includeRight (R := R)) := by
     rw [htop]
     trivial
-  obtain ⟨g, hgJ, hgu⟩ := Ideal.Fiber.exists_mem_isUnit_includeRight_of_one_mem_map p J h1
+  obtain ⟨g, hgJ, hgu⟩ := Stacks.Ideal.Fiber.exists_mem_isUnit_includeRight_of_one_mem_map p J h1
   obtain ⟨h, rfl⟩ := P.algebraMap_surjective g
-  refine ⟨h, hgu, P.isRelativeGlobalCompleteIntersection_localizationAwayComp h hcn
-    (Algebra.ringKrullDim_fiber_away_le_of_relativeDimensionAt_le _ fun q _ hq ↦ ?_)⟩
+  refine ⟨h, hgu, (Stacks.Algebra.Presentation.isRelativeGlobalCompleteIntersection_localizationAwayComp P h hcn
+    (Stacks.Algebra.ringKrullDim_fiber_away_le_of_relativeDimensionAt_le _ fun q _ hq ↦ ?_))⟩
   by_contra hlt
   have hqZ : (⟨q, ‹_›⟩ : PrimeSpectrum S) ∈ PrimeSpectrum.zeroLocus J := hJ ▸ hlt
   exact hq (hqZ hgJ)
@@ -822,30 +822,30 @@ intersection with this presentation. -/
 source's `R[x_1, …, x_n, x_{n+1}]/(f_1, …, f_c, h x_{n+1} - 1)`, and `dim_𝔮(S/R) = n - c` is
 `Algebra.relativeDimensionAt R 𝔮 + c = n` (tag 00QD), written additively as in Definition 00SP.
 The numbers of variables and relations are `Nat.card ι` and `Nat.card σ`."]
-theorem Algebra.Presentation.exists_notMem_isRelativeGlobalCompleteIntersection
+theorem _root_.Stacks.Algebra.Presentation.exists_notMem_isRelativeGlobalCompleteIntersection
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {ι σ : Type*} [Finite ι] [Finite σ]
     (P : Algebra.Presentation R S ι σ) (q : Ideal S) [q.IsPrime]
-    (hq : Algebra.relativeDimensionAt R q + ((Nat.card σ : ℕ) : WithBot ℕ∞) =
+    (hq : Stacks.Algebra.relativeDimensionAt R q + ((Nat.card σ : ℕ) : WithBot ℕ∞) =
       ((Nat.card ι : ℕ) : WithBot ℕ∞)) :
     ∃ h : P.Ring, algebraMap P.Ring S h ∉ q ∧
-      (P.localizationAwayComp h
-        (Localization.Away (algebraMap P.Ring S h))).IsRelativeGlobalCompleteIntersection := by
+      (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection ((Stacks.Algebra.Presentation.localizationAwayComp P h
+        (Localization.Away (algebraMap P.Ring S h))))) := by
   have := P.finitePresentation_of_isFinite
-  obtain ⟨hcn, hd⟩ := WithBot.le_and_eq_tsub_of_add_natCast_eq hq
-  obtain ⟨g, hg, hfib⟩ := Algebra.exists_notMem_ringKrullDim_fiber_le q hd.le
+  obtain ⟨hcn, hd⟩ := Stacks.WithBot.le_and_eq_tsub_of_add_natCast_eq hq
+  obtain ⟨g, hg, hfib⟩ := Stacks.Algebra.exists_notMem_ringKrullDim_fiber_le q hd.le
   obtain ⟨h, rfl⟩ := P.algebraMap_surjective g
-  exact ⟨h, hg, P.isRelativeGlobalCompleteIntersection_localizationAwayComp h hcn
+  exact ⟨h, hg, (Stacks.Algebra.Presentation.isRelativeGlobalCompleteIntersection_localizationAwayComp P h hcn)
     fun p _ ↦ hfib p⟩
 
 /-! ### Transport and presentations -/
 
 /-- Being a relative global complete intersection is invariant under `R`-algebra
 isomorphism. -/
-theorem Algebra.IsRelativeGlobalCompleteIntersection.of_algEquiv {R A B : Type*} [CommRing R]
+theorem _root_.Stacks.Algebra.IsRelativeGlobalCompleteIntersection.of_algEquiv {R A B : Type*} [CommRing R]
     [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
-    [Algebra.IsRelativeGlobalCompleteIntersection R A] (e : A ≃ₐ[R] B) :
-    Algebra.IsRelativeGlobalCompleteIntersection R B := by
-  obtain ⟨n, c, P, hP⟩ := ‹Algebra.IsRelativeGlobalCompleteIntersection R A›.out
+    [Stacks.Algebra.IsRelativeGlobalCompleteIntersection R A] (e : A ≃ₐ[R] B) :
+    Stacks.Algebra.IsRelativeGlobalCompleteIntersection R B := by
+  obtain ⟨n, c, P, hP⟩ := ‹Stacks.Algebra.IsRelativeGlobalCompleteIntersection R A›.out
   refine ⟨n, c, P.ofAlgEquiv e, ⟨fun p _ hnt ↦ ?_⟩⟩
   let eF : p.Fiber A ≃ₐ[p.ResidueField] p.Fiber B := Algebra.TensorProduct.congr AlgEquiv.refl e
   rw [← ringKrullDim_eq_of_ringEquiv eF.toRingEquiv]
@@ -853,10 +853,10 @@ theorem Algebra.IsRelativeGlobalCompleteIntersection.of_algEquiv {R A B : Type*}
 
 /-- A presentation with finitely many variables and relations which is a relative global complete
 intersection exhibits `S` as one. -/
-theorem Algebra.IsRelativeGlobalCompleteIntersection.of_presentation {R S : Type*} [CommRing R]
+theorem _root_.Stacks.Algebra.IsRelativeGlobalCompleteIntersection.of_presentation {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] {ι σ : Type*} [Finite ι] [Finite σ]
-    (P : Algebra.Presentation R S ι σ) [hP : P.IsRelativeGlobalCompleteIntersection] :
-    Algebra.IsRelativeGlobalCompleteIntersection R S := by
+    (P : Algebra.Presentation R S ι σ) [hP : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] :
+    Stacks.Algebra.IsRelativeGlobalCompleteIntersection R S := by
   refine ⟨Nat.card ι, Nat.card σ, P.reindex (Finite.equivFin ι).symm (Finite.equivFin σ).symm,
     ⟨fun p _ hnt ↦ ?_⟩⟩
   simpa using hP.ringKrullDim_fiber_add_card_eq_card p hnt
@@ -866,18 +866,18 @@ open MvPolynomial in
 with `h I ⊆ (f_1, …, f_c)`, the presentation
 `S_g = R[x_i, x_{n+1}]/(f_1, …, f_c, h x_{n+1} - 1)`: in `S_g` the ideal `I` is generated by the
 `f_j`. -/
-noncomputable def Algebra.Presentation.localizationAwayCompOfMulMem {R S : Type*} [CommRing R]
+noncomputable def _root_.Stacks.Algebra.Presentation.localizationAwayCompOfMulMem {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] {ι σ : Type*} (P : Algebra.Presentation R S ι σ) (h : P.Ring)
     (T : Type*) [CommRing T] [Algebra S T] [Algebra R T] [IsScalarTower R S T]
     [IsLocalization.Away (algebraMap P.Ring S h) T] {c : ℕ} (f : Fin c → P.Ring)
     (hf : ∀ j, f j ∈ P.ker) (hh : ∀ i, h * P.relation i ∈ Ideal.span (Set.range f)) :
     Algebra.Presentation R T (Unit ⊕ ι) (Unit ⊕ Fin c) where
-  toGenerators := (P.localizationAwayComp h T).toGenerators
+  toGenerators := ((Stacks.Algebra.Presentation.localizationAwayComp P h T)).toGenerators
   relation := Sum.elim (fun _ ↦ rename Sum.inr h * X (Sum.inl ()) - 1)
     fun j ↦ rename Sum.inr (f j)
   span_range_relation_eq_ker := by
-    refine Eq.trans ?_ (P.localizationAwayComp h T).span_range_relation_eq_ker
-    have hrel : (P.localizationAwayComp h T).relation =
+    refine Eq.trans ?_ ((Stacks.Algebra.Presentation.localizationAwayComp P h T)).span_range_relation_eq_ker
+    have hrel : ((Stacks.Algebra.Presentation.localizationAwayComp P h T)).relation =
         Sum.elim (fun _ ↦ rename Sum.inr h * X (Sum.inl ()) - 1)
           fun i ↦ rename Sum.inr (P.relation i) := rfl
     have hmap : ∀ x ∈ Ideal.span (Set.range f),

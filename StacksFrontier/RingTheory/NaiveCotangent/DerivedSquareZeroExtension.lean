@@ -83,8 +83,9 @@ equivalence because morphisms of extensions exist in both directions.
 
 @[expose] public section
 
-open CategoryTheory
-open ComplexShape (upIntRelNegOneZero)
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 open scoped TensorProduct
 
 universe u
@@ -420,7 +421,7 @@ end SquareZeroPushout
 
 section DerivedBaseChange
 
-open CategoryTheory.MonoidalCategory CategoryTheory.Functor
+open CategoryTheory.MonoidalCategory _root_.CategoryTheory.Functor
 
 private noncomputable def extensionUnderlyingIso
     {A k : Type u} [CommRing A] [CommRing k] [Algebra A k] :
@@ -493,7 +494,7 @@ private noncomputable def derivedTensorExtensionIso
   let U := (ModuleCat.restrictScalars.{u, u, u} (algebraMap A k)).mapDerivedCategory
   let cmp : DerivedCategory.Q ⋙ B.functor ⟶
       CochainComplex.extendScalarsLarge (algebraMap A k) ⋙ DerivedCategory.Q := B.comparison
-  let β := (Functor.associator DerivedCategory.Q B.functor U).inv ≫ whiskerRight cmp U
+  let β := (Functor.associator DerivedCategory.Q B.functor U).inv ≫ Functor.whiskerRight cmp U
   let : B.functor.IsLeftDerivedFunctor cmp
       (HomologicalComplex.quasiIso (ModuleCat.{u} A) (.up ℤ)) := B.isLeftDerived
   let : (B.functor ⋙ U).IsLeftDerivedFunctor β
@@ -627,7 +628,7 @@ private lemma exists_nonzero_ext_annihilating
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) (-1)).map
         ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           (algebraMap A k)).functor.map ξ))) :
-    ∃ α : DerivedCategory.Ext F.obj
+    ∃ α : CategoryTheory.DerivedCategory.Ext F.obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
           ((ModuleCat.restrictScalars (algebraMap A k)).obj
             (ModuleCat.of k (ULift.{u} k)))) 1,
@@ -1207,3 +1208,4 @@ public theorem exists_squareZeroExtension_killing_cotangent_morphism
       (KaehlerDifferential Λ A')).symm.bijective
 
 end Deformation.Artin
+end Stacks

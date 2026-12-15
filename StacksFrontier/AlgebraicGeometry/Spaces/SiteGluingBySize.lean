@@ -40,15 +40,17 @@ which proof is supplied.
 * [Stacks Project, Tag 01JJ](https://stacks.math.columbia.edu/tag/01JJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits Opposite
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The base change of a relatively representable open immersion along a morphism to the
 covered presheaf is again one. -/
@@ -126,8 +128,8 @@ theorem isRepresentable_of_locally_covering_of_le_power
     {X : I → BigFppfOver B S hS}
     (p : ∀ i, yoneda.obj (X i) ⟶ H.obj) (q : ∀ i, yoneda.obj (X i) ⟶ Ci i)
     (hp : ∀ i, IsPullback (p i) (q i) h (c i))
-    {T : Scheme.{u}} (hT : B.Contains T) (hIT : #I ≤ T.size ^ ℵ₀)
-    (hX : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ T.size ^ ℵ₀) :
+    {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hIT : #I ≤ (AlgebraicGeometry.Scheme.size T) ^ ℵ₀)
+    (hX : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ (AlgebraicGeometry.Scheme.size T) ^ ℵ₀) :
     H.obj.IsRepresentable :=
   isRepresentable_of_openCover_of_le_power p
     (fun i ↦ presheaf_openImmersions_of_isPullback B S hS hopen hp i) hT hIT hX
@@ -136,3 +138,4 @@ theorem isRepresentable_of_locally_covering_of_le_power
 end AlgebraicGeometry.Space
 
 end
+end Stacks

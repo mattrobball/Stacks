@@ -52,7 +52,7 @@ finitely presented module over the ring of global sections. -/
 theorem finitePresentation_sectionsTop {X : Scheme.{u}} [IsAffine X] (F : X.Modules)
     [F.IsFinitePresentation] : Module.FinitePresentation Γ(X, ⊤) ↑Γ(F, ⊤) := by
   set β := (isAffineOpen_top X).fromSpec with hβ
-  have hqF : F.IsQuasicoherent := _root_.isQuasicoherent_of_isFinitePresentation F
+  have hqF : F.IsQuasicoherent := isQuasicoherent_of_isFinitePresentation F
   have hfp : (F.restrict β).IsFinitePresentation := isFinitePresentation_restrict β F
   have hqc : (F.restrict β).IsQuasicoherent := Scheme.Modules.isQuasicoherent_restrictFunctor β F
   have hii : IsIso (Scheme.Modules.fromTildeΓ (F.restrict β)) :=
@@ -168,11 +168,11 @@ theorem canonical_eq_of_descend
     isFinitePresentation_pullback q _
   have hqcsrc : ((Scheme.Modules.pullback q).obj
       ((Scheme.Modules.pullback g).obj F)).IsQuasicoherent :=
-    _root_.isQuasicoherent_of_isFinitePresentation _
+    isQuasicoherent_of_isFinitePresentation _
   have hfptgt : ((Scheme.Modules.pullback pi).obj G).IsFinitePresentation :=
     isFinitePresentation_pullback pi G
   have hqctgt : ((Scheme.Modules.pullback pi).obj G).IsQuasicoherent :=
-    _root_.isQuasicoherent_of_isFinitePresentation _
+    isQuasicoherent_of_isFinitePresentation _
   have key : (xiTop q g F).hom ≫
         appTopHom ((Scheme.Modules.pullback q).map φj ≫ canHom q g pi hpi G)
       = (xiTop q g F).hom ≫ appTopHom (canHom q g pi hpi F ≫ φ) := by
@@ -211,8 +211,8 @@ theorem exists_map_of_pullback_canonical_of_isAffine (i : I)
         = canHom (c.π.app j) (D.map e) (c.π.app i) (c.w e) F ≫ φ := by
   classical
   have : IsAffine c.pt := Scheme.isAffine_of_isLimit c hc
-  have hqF : F.IsQuasicoherent := _root_.isQuasicoherent_of_isFinitePresentation F
-  have hqG : G.IsQuasicoherent := _root_.isQuasicoherent_of_isFinitePresentation G
+  have hqF : F.IsQuasicoherent := isQuasicoherent_of_isFinitePresentation F
+  have hqG : G.IsQuasicoherent := isQuasicoherent_of_isFinitePresentation G
   set E : (Over i)ᵒᵖ ⥤ CommRingCat.{u} := (Over.forget i ⋙ D).op ⋙ Scheme.Γ with hE
   set d : Cocone E := Scheme.Γ.mapCocone (c.whisker (Over.forget i)).op with hddef
   have hd : IsColimit d := by
@@ -263,9 +263,9 @@ theorem exists_map_of_pullback_canonical_of_isAffine (i : I)
   have hfpgG : ((Scheme.Modules.pullback g).obj G).IsFinitePresentation :=
     isFinitePresentation_pullback g G
   have hqcgF : ((Scheme.Modules.pullback g).obj F).IsQuasicoherent :=
-    _root_.isQuasicoherent_of_isFinitePresentation _
+    isQuasicoherent_of_isFinitePresentation _
   have hqcgG : ((Scheme.Modules.pullback g).obj G).IsQuasicoherent :=
-    _root_.isQuasicoherent_of_isFinitePresentation _
+    isQuasicoherent_of_isFinitePresentation _
   let ulM0 := ModuleCat.ofHom ul
   let ulM : (ModuleCat.extendScalars (Scheme.Hom.appTop g).hom).obj
         (ModuleCat.of Γ(D.obj i, ⊤) ↑Γ(F, ⊤)) ⟶
@@ -315,7 +315,7 @@ end Limit
 
 section IndexHomUniverse
 
-open CategoryTheory.Functor CategoryTheory.Functor.FullImage
+open _root_.CategoryTheory.Functor CategoryTheory.Functor.FullImage
 
 /-- The existence of a morphism `φj` at a stage `g` pulling back to `φ` through the canonical
 identifications is invariant under replacing `g` by an equal morphism `g'`. -/
@@ -348,11 +348,11 @@ theorem exists_map_of_pullback_canonical_of_isAffine' (hc : IsLimit c) (i : I)
           canHom (c.π.app j) (D.map e) (c.π.app i) (c.w e) G
         = canHom (c.π.app j) (D.map e) (c.π.app i) (c.w e) F ≫ φ := by
   obtain ⟨j, gm, hgm⟩ :=
-    @exists_map_of_pullback_canonical_of_isAffine (FullImage D) _ _ (ι D) (cone D c)
+    @exists_map_of_pullback_canonical_of_isAffine (CategoryTheory.Functor.FullImage D) _ _ (ι D) (cone D c)
       (isLimitCone D hc) (fun j => inferInstanceAs (IsAffine (D.obj j.as))) ⟨i⟩ F G ‹_› ‹_› φ
-  refine ⟨j.as, hom D gm, ?_⟩
+  refine ⟨j.as, CategoryTheory.Functor.FullImage.hom D gm, ?_⟩
   exact exists_canonical_congr (c.π.app j.as) (map_hom D gm) (c.π.app i)
-    (c.w (hom D gm)) ((cone D c).w gm) F G φ hgm
+    (c.w (CategoryTheory.Functor.FullImage.hom D gm)) ((cone D c).w gm) F G φ hgm
 
 end IndexHomUniverse
 

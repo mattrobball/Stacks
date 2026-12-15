@@ -62,16 +62,18 @@ perfectness of ring maps respects isomorphisms (`RingHom.Perfect.propertyIsLocal
 * [The Stacks Project, Lemma 29.35.5 (01VB)](https://stacks.math.columbia.edu/tag/01VB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StacksDraft.TorAmplitude
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StacksDraft.TorAmplitude
+open scoped _root_.TensorProduct
 
 universe u
 
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The affine-chart form of the interesting implication of Stacks 0FDP: for `f` flat with
 perfect diagonal, the map on sections over a compatible pair of affine opens is smooth.
@@ -81,30 +83,30 @@ On the affine chart `V ⊆ X` over `U ⊆ Y` the pullback `V ×_U V` is an affin
 diagonal of `f|_V`, whose map on sections is the multiplication map. Perfectness of the
 diagonal therefore gives perfectness of the multiplication map, and Stacks 0FCX turns that,
 with flatness, into smoothness. -/
-private theorem smooth_appLE_of_flat_of_perfect_diagonal {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [LocallyOfFiniteType f] (hflat : Flat f)
-    (hperf : Perfect (pullback.diagonal f)) (U : Y.Opens) (hU : IsAffineOpen U) (V : X.Opens)
-    (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) : (f.appLE U V hVU).hom.Smooth := by
-  let : IsAffine U.toScheme := hU
-  let : IsAffine V.toScheme := hV
+private theorem smooth_appLE_of_flat_of_perfect_diagonal {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.LocallyOfFiniteType f] (hflat : AlgebraicGeometry.Flat f)
+    (hperf : Perfect (pullback.diagonal f)) (U : Y.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : X.Opens)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) : (f.appLE U V hVU).hom.Smooth := by
+  let : AlgebraicGeometry.IsAffine U.toScheme := hU
+  let : AlgebraicGeometry.IsAffine V.toScheme := hV
   let fV : V.toScheme ⟶ U.toScheme := f.resLE U V hVU
-  let P : Scheme.{u} := pullback fV fV
-  let Q : Scheme.{u} := pullback.diagonalObj f
+  let P : AlgebraicGeometry.Scheme.{u} := pullback fV fV
+  let Q : AlgebraicGeometry.Scheme.{u} := pullback.diagonalObj f
   let q : P ⟶ Q :=
     pullback.map fV fV f f V.ι V.ι U.ι
-      (Scheme.Hom.resLE_comp_ι f hVU)
-      (Scheme.Hom.resLE_comp_ι f hVU)
-  have : IsOpenImmersion q :=
-    Scheme.pullback_map_isOpenImmersion fV fV f f V.ι V.ι U.ι
-      (Scheme.Hom.resLE_comp_ι f hVU)
-      (Scheme.Hom.resLE_comp_ι f hVU)
+      (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hVU)
+      (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hVU)
+  have : AlgebraicGeometry.IsOpenImmersion q :=
+    AlgebraicGeometry.Scheme.pullback_map_isOpenImmersion fV fV f f V.ι V.ι U.ι
+      (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hVU)
+      (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hVU)
   let W : Q.Opens := q.opensRange
-  have hP : IsAffine P := by
-    let : IsAffine U.toScheme := hU
-    let : IsAffine V.toScheme := hV
+  have hP : AlgebraicGeometry.IsAffine P := by
+    let : AlgebraicGeometry.IsAffine U.toScheme := hU
+    let : AlgebraicGeometry.IsAffine V.toScheme := hV
     infer_instance
-  let : IsAffine P := hP
-  have hW : IsAffineOpen W := isAffineOpen_opensRange q
+  let : AlgebraicGeometry.IsAffine P := hP
+  have hW : AlgebraicGeometry.IsAffineOpen W := AlgebraicGeometry.isAffineOpen_opensRange q
   let d : V.toScheme ⟶ P := pullback.diagonal fV
   have hdq : d ≫ q = V.ι ≫ pullback.diagonal f := by
     apply pullback.hom_ext <;>
@@ -127,11 +129,11 @@ private theorem smooth_appLE_of_flat_of_perfect_diagonal {X Y : Scheme.{u}} (f :
   let inr := V.topIso.inv ≫ (pullback.snd fV fV).appTop
   let hpo₀ : IsPushout fV.appTop fV.appTop (pullback.fst fV fV).appTop
       (pullback.snd fV fV).appTop :=
-    isPushout_appTop_of_isPullback (IsPullback.of_hasPullback fV fV)
+    AlgebraicGeometry.isPushout_appTop_of_isPullback (IsPullback.of_hasPullback fV fV)
   let hpo : IsPushout α α inl inr := by
     apply IsPushout.of_iso hpo₀ U.topIso V.topIso V.topIso (Iso.refl _)
-    · exact (arrowResLEAppIso f U V hVU).hom.w.symm
-    · exact (arrowResLEAppIso f U V hVU).hom.w.symm
+    · exact (AlgebraicGeometry.arrowResLEAppIso f U V hVU).hom.w.symm
+    · exact (AlgebraicGeometry.arrowResLEAppIso f U V hVU).hom.w.symm
     · change (pullback.fst fV fV).appTop =
         V.topIso.hom ≫ V.topIso.inv ≫ (pullback.fst fV fV).appTop
       exact (Iso.hom_inv_id_assoc V.topIso _).symm
@@ -148,9 +150,9 @@ private theorem smooth_appLE_of_flat_of_perfect_diagonal {X Y : Scheme.{u}} (f :
   let ePush : TensorProduct A B B ≃+* C := ePushCat.commRingCatIsoToRingEquiv
   have hIsoApp : IsIso q.isoOpensRange.hom.appTop := by
     refine ⟨⟨q.isoOpensRange.inv.appTop, ?_, ?_⟩⟩
-    · rw [← Scheme.Hom.comp_appTop]
+    · rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop]
       simp
-    · rw [← Scheme.Hom.comp_appTop]
+    · rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop]
       simp
   let eOpen : Γ(Q, W) ≃+* C :=
     W.topIso.symm.commRingCatIsoToRingEquiv.trans
@@ -176,7 +178,7 @@ private theorem smooth_appLE_of_flat_of_perfect_diagonal {X Y : Scheme.{u}} (f :
       dRing.comp (V.topIso.inv ≫ p.appTop).hom = RingHom.id B := by
     have hcat : (V.topIso.inv ≫ p.appTop) ≫ (d.appTop ≫ V.topIso.hom) = 𝟙 B := by
       change V.topIso.inv ≫ (p.appTop ≫ d.appTop) ≫ V.topIso.hom = 𝟙 B
-      rw [← Scheme.Hom.comp_appTop d p, hp, Scheme.Hom.id_appTop]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop d p, hp, AlgebraicGeometry.Scheme.Hom.id_appTop]
       simp only [Category.id_comp]
       exact Iso.inv_hom_id V.topIso
     have h := congrArg CommRingCat.Hom.hom hcat
@@ -200,13 +202,13 @@ private theorem smooth_appLE_of_flat_of_perfect_diagonal {X Y : Scheme.{u}} (f :
     have hdW : d ≫ qW = (pullback.diagonal f).resLE W V hdelta := by
       apply (cancel_mono W.ι).1
       calc
-        d ≫ qW ≫ W.ι = d ≫ q := by rw [Scheme.Hom.isoOpensRange_hom_ι]
+        d ≫ qW ≫ W.ι = d ≫ q := by rw [AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι]
         _ = V.ι ≫ pullback.diagonal f := hdq
         _ = (pullback.diagonal f).resLE W V hdelta ≫ W.ι :=
-          (Scheme.Hom.resLE_comp_ι (pullback.diagonal f) hdelta).symm
+          (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (pullback.diagonal f) hdelta).symm
     have hApp : qW.appTop ≫ d.appTop =
         ((pullback.diagonal f).resLE W V hdelta).appTop := by
-      rw [← Scheme.Hom.comp_appTop, hdW]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hdW]
     have hdiagOpen : W.topIso.symm.hom ≫ qW.appTop ≫ d.appTop ≫ V.topIso.hom =
         (pullback.diagonal f).appLE W V hdelta := by
       calc
@@ -217,7 +219,7 @@ private theorem smooth_appLE_of_flat_of_perfect_diagonal {X Y : Scheme.{u}} (f :
             ((pullback.diagonal f).resLE W V hdelta).appTop ≫ V.topIso.hom := by rw [hApp]
         _ = (pullback.diagonal f).appLE W V hdelta := by
           have hArrow :=
-            (arrowResLEAppIso (pullback.diagonal f) W V hdelta).hom.w.symm
+            (AlgebraicGeometry.arrowResLEAppIso (pullback.diagonal f) W V hdelta).hom.w.symm
           calc
             W.topIso.symm.hom ≫
                 ((pullback.diagonal f).resLE W V hdelta).appTop ≫ V.topIso.hom =
@@ -245,15 +247,15 @@ private theorem smooth_appLE_of_flat_of_perfect_diagonal {X Y : Scheme.{u}} (f :
           congr 1
       _ = ((pullback.diagonal f).appLE W V hdelta).hom :=
         congrArg CommRingCat.Hom.hom hdiagOpen
-  have : IsNoetherianRing A := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
-  have : IsNoetherianRing B := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
+  have : IsNoetherianRing A := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have : IsNoetherianRing B := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
   have : Algebra.FiniteType A B :=
     RingHom.finiteType_algebraMap.mp (f.finiteType_appLE hU hV hVU)
   let : Module.Flat A B :=
     RingHom.flat_algebraMap_iff.mp (hflat.flat_appLE hU hV hVU)
-  have hperfμ : μ.Perfect := by
+  have hperfμ : (RingHom.Perfect μ) := by
     have := RingHom.Perfect.propertyIsLocal.respectsIso.2 _ e.symm
-      (HasRingHomProperty.appLE @Perfect (pullback.diagonal f) hperf ⟨W, hW⟩ ⟨V, hV⟩ hdelta)
+      (AlgebraicGeometry.HasRingHomProperty.appLE @Perfect (pullback.diagonal f) hperf ⟨W, hW⟩ ⟨V, hV⟩ hdelta)
     rwa [← hdiag, RingHom.comp_assoc, RingEquiv.toRingHom_comp_symm_toRingHom,
       RingHom.comp_id] at this
   exact RingHom.smooth_algebraMap.mpr
@@ -264,9 +266,9 @@ Noetherian schemes which is flat and whose diagonal is perfect is smooth.
 
 Smoothness is checked on affine charts, where it is Stacks 0FCX applied to the multiplication
 map of the chart; see `AlgebraicGeometry.smooth_appLE_of_flat_of_perfect_diagonal`. -/
-theorem smooth_of_flat_of_perfect_diagonal {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [LocallyOfFiniteType f] (hflat : Flat f)
-    (hperf : Perfect (pullback.diagonal f)) : Smooth f := by
+theorem smooth_of_flat_of_perfect_diagonal {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.LocallyOfFiniteType f] (hflat : AlgebraicGeometry.Flat f)
+    (hperf : Perfect (pullback.diagonal f)) : AlgebraicGeometry.Smooth f := by
   refine ⟨?_⟩
   intro U hU V hV hVU
   exact smooth_appLE_of_flat_of_perfect_diagonal f hflat hperf U hU V hV hVU
@@ -285,14 +287,14 @@ by Stacks 069L; such a morphism is perfect by Stacks 069H; and the interesting i
 to smoothness is `AlgebraicGeometry.smooth_of_flat_of_perfect_diagonal`, which runs Stacks 0FCX
 on affine charts. -/
 @[stacks 0FDP, sga "1 II 4.18" "(1) ⇒ (2), special case", sga "6 VII 1.10" "special case"]
-theorem smooth_tfae_diagonal {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian X]
-    [IsLocallyNoetherian Y] [LocallyOfFiniteType f] [QuasiCompact f] :
+theorem smooth_tfae_diagonal {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     List.TFAE
-      [Smooth f,
-        Flat f ∧ Stacks.AlgebraicGeometry.RegularIdealSheaf.IsRegularImmersion
+      [AlgebraicGeometry.Smooth f,
+        AlgebraicGeometry.Flat f ∧ Stacks.AlgebraicGeometry.RegularIdealSheaf.IsRegularImmersion
           (pullback.diagonal f),
-        Flat f ∧ IsLocalCompleteIntersectionMorphism (pullback.diagonal f),
-        Flat f ∧ Perfect (pullback.diagonal f)] := by
+        AlgebraicGeometry.Flat f ∧ IsLocalCompleteIntersectionMorphism (pullback.diagonal f),
+        AlgebraicGeometry.Flat f ∧ Perfect (pullback.diagonal f)] := by
   tfae_have 1 → 2 := by
     intro hf
     refine ⟨inferInstance, ?_⟩
@@ -308,3 +310,4 @@ theorem smooth_tfae_diagonal {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetheri
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -58,15 +58,17 @@ them; nothing here carries an attribute.
 * [Stacks Project, Tag 0BFR](https://stacks.math.columbia.edu/tag/0BFR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.IsLocalRing
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The local rings of a scheme locally of finite type over a Noetherian ring with a dualizing
 complex have dualizing complexes.** An affine open around the point has a ring of sections of
@@ -75,20 +77,20 @@ twice). -/
 theorem exists_isDualizingComplex_stalk_of_locallyOfFiniteType (B : Type u) [CommRing B]
     [IsNoetherianRing B] (hB : ∃ K : DerivedCategory (ModuleCat.{u} B),
       Dualizing.IsDualizingComplex K)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of B)) [LocallyOfFiniteType f] (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of B)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     ∃ (h : IsNoetherianRing (X.presheaf.stalk x))
       (L : DerivedCategory (ModuleCat.{u} (X.presheaf.stalk x))),
       @Dualizing.IsDualizingComplex _ _ h _ L := by
   obtain ⟨K, hK⟩ := hB
-  obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (Opens.mem_top x)
+  obtain ⟨V, hV, hxV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (Opens.mem_top x)
   let φ : B →+* Γ(X, V) :=
-    ((Scheme.ΓSpecIso (.of B)).inv ≫ f.appLE ⊤ V le_top).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).inv ≫ f.appLE ⊤ V le_top).hom
   have hφ : φ.FiniteType := by
     have h₁ : (f.appLE ⊤ V le_top).hom.FiniteType :=
-      HasRingHomProperty.appLE @LocallyOfFiniteType f inferInstance
-        ⟨⊤, isAffineOpen_top _⟩ ⟨V, hV⟩ le_top
+      AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.LocallyOfFiniteType f inferInstance
+        ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨V, hV⟩ le_top
     exact h₁.comp (RingHom.FiniteType.of_surjective _
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of B)).inv).2)
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).inv).2)
   let : Algebra B Γ(X, V) := φ.toAlgebra
   have hft : Algebra.FiniteType B Γ(X, V) := hφ
   obtain ⟨hN, L, hL⟩ := Dualizing.exists_isDualizingComplex_of_isEssentiallyOfFiniteType
@@ -104,7 +106,7 @@ theorem exists_isDualizingComplex_stalk_of_locallyOfFiniteType (B : Type u) [Com
 
 /-- The local ring of a normal scheme at a singular point of dimension two is not the local ring
 at the generic point. -/
-theorem ne_genericPoint_of_ringKrullDim_stalk_eq_two {X : Scheme.{u}} [IsIntegral X] (x : X)
+theorem ne_genericPoint_of_ringKrullDim_stalk_eq_two {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (x : X)
     (hx : ringKrullDim (X.presheaf.stalk x) = 2) : x ≠ genericPoint X := by
   rintro rfl
   have h0 : ringKrullDim (X.presheaf.stalk (genericPoint X)) = 0 :=
@@ -121,18 +123,18 @@ theorem hasResolutionByNormalizedBlowUps_stalk_of_isGorensteinLocalRing
     (h0BGE : ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A],
       IsNagataRing A → ringKrullDim A = 2 → DefinesRationalSingularity A →
       IsNormalDomain (AdicCompletion (maximalIdeal A) A) → Dualizing.IsGorensteinLocalRing A →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        SingularPointBlowupChain IsNormal (Spec (.of A)) Y f ∧ IsRegular Y)
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        SingularPointBlowupChain IsNormal (AlgebraicGeometry.Spec (.of A)) Y f ∧ IsRegular Y)
     (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] [IsNormalDomain R]
     (hexc : IsExcellent R) (hdim : ringKrullDim R = 2) (hrat : DefinesRationalSingularity R)
-    {W : Scheme.{u}} [IsNormal W] [IsLocallyNoetherian W] (k : W ⟶ Spec (.of R))
+    {W : AlgebraicGeometry.Scheme.{u}} [IsNormal W] [AlgebraicGeometry.IsLocallyNoetherian W] (k : W ⟶ AlgebraicGeometry.Spec (.of R))
     (hk : IsModification k) (w : W)
     (hw : w ∈ singularLocus W)
     (hgor : Dualizing.IsGorensteinLocalRing (W.presheaf.stalk w)) :
-    HasResolutionByNormalizedBlowUps (Spec (W.presheaf.stalk w)) := by
-  have : IsProper k := hk.isProper
-  have : IsIntegral W := hk.source_isIntegral
-  have : IsLocallyNoetherian (Spec (.of R)) := isLocallyNoetherian_Spec.mpr inferInstance
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (W.presheaf.stalk w)) := by
+  have : AlgebraicGeometry.IsProper k := hk.isProper
+  have : AlgebraicGeometry.IsIntegral W := hk.source_isIntegral
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of R)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
   have hdimW : topologicalKrullDim W = 2 := 
     (topologicalKrullDim_eq_of_isModification_spec R k hk).trans hdim
   have hw2 := ringKrullDim_stalk_eq_two_of_mem_singularLocus W hdimW.le w hw
@@ -145,13 +147,13 @@ theorem hasResolutionByNormalizedBlowUps_stalk_of_isGorensteinLocalRing
   have hcompl := isNormalDomain_adicCompletion_of_isExcellent _ hexcw
     (IsNormalRing.of_isIntegrallyClosed _)
   obtain ⟨Y, f, hchain, hreg⟩ := h0BGE (W.presheaf.stalk w) hNagata hw2 hratw hcompl hgor
-  have : IsNormal (Spec (.of (W.presheaf.stalk w))) :=
+  have : IsNormal (AlgebraicGeometry.Spec (.of (W.presheaf.stalk w))) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed _)
   exact hasResolutionByNormalizedBlowUps_of_singularPointBlowupChain (fun _ h ↦ h)
     (isNagataScheme_spec_of_isNagataRing _ hNagata) hchain hreg
 
 /-- The local rings of a scheme isomorphic to a Gorenstein scheme are Gorenstein. -/
-private theorem isGorensteinLocalRing_stalk_of_isIso {N Y : Scheme.{u}} [IsLocallyNoetherian N]
+private theorem isGorensteinLocalRing_stalk_of_isIso {N Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian N]
     [IsGorenstein Y] (φ : N ⟶ Y) [IsIso φ] (y : N) :
     Dualizing.IsGorensteinLocalRing (N.presheaf.stalk y) :=
   (Stacks.Duality.isGorensteinLocalRing_ringEquiv_iff
@@ -165,49 +167,49 @@ theorem hasResolutionByNormalizedBlowUps_of_isExcellent
     (h0BBV : ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A],
       IsNagataRing A → ringKrullDim A = 2 → DefinesRationalSingularity A →
       (∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        SingularPointBlowupChain IsNormal (Spec (.of A)) Y f ∧ IsGorenstein Y)
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        SingularPointBlowupChain IsNormal (AlgebraicGeometry.Spec (.of A)) Y f ∧ IsGorenstein Y)
     (h0BGE : ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A],
       IsNagataRing A → ringKrullDim A = 2 → DefinesRationalSingularity A →
       IsNormalDomain (AdicCompletion (maximalIdeal A) A) → Dualizing.IsGorensteinLocalRing A →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        SingularPointBlowupChain IsNormal (Spec (.of A)) Y f ∧ IsRegular Y)
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        SingularPointBlowupChain IsNormal (AlgebraicGeometry.Spec (.of A)) Y f ∧ IsRegular Y)
     (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] [IsNormalDomain R]
     (hexc : IsExcellent R) (hdim : ringKrullDim R = 2) (hrat : DefinesRationalSingularity R)
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} R), Dualizing.IsDualizingComplex K) :
-    HasResolutionByNormalizedBlowUps (Spec (.of R)) := by
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of R)) := by
   have hNagataR : IsNagataRing R := isNagataRing_of_isQuasiExcellent hexc.1
-  have hNagataS : IsNagataScheme (Spec (.of R)) := isNagataScheme_spec_of_isNagataRing _ hNagataR
-  have : IsLocallyNoetherian (Spec (.of R)) := isLocallyNoetherian_Spec.mpr inferInstance
-  have : IsNormal (Spec (.of R)) := isNormal_spec_of_isNormalRing
+  have hNagataS : IsNagataScheme (AlgebraicGeometry.Spec (.of R)) := isNagataScheme_spec_of_isNagataRing _ hNagataR
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of R)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  have : IsNormal (AlgebraicGeometry.Spec (.of R)) := isNormal_spec_of_isNormalRing
     (IsNormalRing.of_isIntegrallyClosed R)
-  have hdimS : topologicalKrullDim (Spec (.of R)) = 2 :=
+  have hdimS : topologicalKrullDim (AlgebraicGeometry.Spec (.of R)) = 2 :=
     (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim R).trans hdim
-  have hS := SemistableReduction.finite_irreducibleComponents_of_locallyNoetherian (Spec (.of R))
+  have hS := SemistableReduction.finite_irreducibleComponents_of_locallyNoetherian (AlgebraicGeometry.Spec (.of R))
   obtain ⟨Y, f, hchain, hgor⟩ := h0BBV R hNagataR hdim hrat hdual
   obtain ⟨-, X, g, e, hseq, he⟩ :=
     exists_normalizedBlowUpSeq_of_singularPointBlowupChain (fun _ h ↦ h) hchain
   obtain ⟨W, k, e', hW, he'⟩ := exists_normalizedBlowUpChain_of_normalizedBlowUpSeq hNagataS hS hseq
   have hk : IsModification k := isModification_of_normalizedBlowUpChain hdimS hW
-  have : IsProper k := hk.isProper
-  have : IsIntegral W := hk.source_isIntegral
+  have : AlgebraicGeometry.IsProper k := hk.isProper
+  have : AlgebraicGeometry.IsIntegral W := hk.source_isIntegral
   have : IsNormal W := hW.isNormal
-  have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian k
-  have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace k
-  have : IsNoetherian W := {}
+  have : AlgebraicGeometry.IsLocallyNoetherian W := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian k
+  have : CompactSpace W := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace k
+  have : AlgebraicGeometry.IsNoetherian W := {}
   have hdimW : topologicalKrullDim W = 2 := 
     (topologicalKrullDim_eq_of_isModification_spec R k hk).trans hdim
   have hWc := SemistableReduction.finite_irreducibleComponents_of_locallyNoetherian W
-  let N := W.normalizationScheme hWc
+  let N := (AlgebraicGeometry.Scheme.normalizationScheme W hWc)
   let ν := Scheme.normalization W hWc
   have : IsIso ν := (Scheme.isIso_normalization_iff_isNormal W hWc).2 inferInstance
   have : IsNormal N := Scheme.isNormal_normalizationScheme W hWc
-  have : IsLocallyNoetherian N := isLocallyNoetherian_of_isOpenImmersion ν
-  have : CompactSpace N := QuasiCompact.compactSpace_of_compactSpace ν
-  have : IsNoetherian N := {}
+  have : AlgebraicGeometry.IsLocallyNoetherian N := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion ν
+  have : CompactSpace N := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ν
+  have : AlgebraicGeometry.IsNoetherian N := {}
   have hνk : IsModification (ν ≫ k) :=
     ⟨(isBirational_of_iso (asIso ν)).comp hk.isBirational, inferInstance,
-      IsIntegral.of_isIso (inv ν)⟩
+      AlgebraicGeometry.IsIntegral.of_isIso (inv ν)⟩
   have hdimN : topologicalKrullDim N ≤ 2 := by
     rw [topologicalKrullDim_eq_of_isModification_spec R (ν ≫ k) hνk, hdim]
   have hJ2 : Scheme.IsJ2 N := Scheme.isJ2_of_locallyOfFiniteType_of_isLocallyNoetherian
@@ -233,21 +235,21 @@ theorem hasResolutionByNormalizedBlowUps_stalk_of_definesRationalSingularity
     (h0BBV : ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A],
       IsNagataRing A → ringKrullDim A = 2 → DefinesRationalSingularity A →
       (∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        SingularPointBlowupChain IsNormal (Spec (.of A)) Y f ∧ IsGorenstein Y)
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        SingularPointBlowupChain IsNormal (AlgebraicGeometry.Spec (.of A)) Y f ∧ IsGorenstein Y)
     (h0BGE : ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A],
       IsNagataRing A → ringKrullDim A = 2 → DefinesRationalSingularity A →
       IsNormalDomain (AdicCompletion (maximalIdeal A) A) → Dualizing.IsGorensteinLocalRing A →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        SingularPointBlowupChain IsNormal (Spec (.of A)) Y f ∧ IsRegular Y)
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        SingularPointBlowupChain IsNormal (AlgebraicGeometry.Spec (.of A)) Y f ∧ IsRegular Y)
     (B : Type u) [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
     [IsNormalDomain B] [IsAdicComplete (maximalIdeal B) B] (hdimB : ringKrullDim B = 2)
-    (Z : Scheme.{u}) [IsNormal Z] (g : Z ⟶ Spec (.of B)) (hg : IsModification g) (z : Z)
+    (Z : AlgebraicGeometry.Scheme.{u}) [IsNormal Z] (g : Z ⟶ AlgebraicGeometry.Spec (.of B)) (hg : IsModification g) (z : Z)
     (hz : z ∈ singularLocus Z) (hrat : DefinesRationalSingularity (Z.presheaf.stalk z)) :
-    HasResolutionByNormalizedBlowUps (Spec (Z.presheaf.stalk z)) := by
-  have : IsProper g := hg.isProper
-  have : IsIntegral Z := hg.source_isIntegral
-  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian g
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (Z.presheaf.stalk z)) := by
+  have : AlgebraicGeometry.IsProper g := hg.isProper
+  have : AlgebraicGeometry.IsIntegral Z := hg.source_isIntegral
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
   have hdimZ : topologicalKrullDim Z = 2 := 
     (topologicalKrullDim_eq_of_isModification_spec B g hg).trans hdimB
   have : IsNormalDomain (Z.presheaf.stalk z) := ⟨IsNormal.stalk_isDomain z, IsNormal.stalk_normal z⟩
@@ -260,3 +262,4 @@ theorem hasResolutionByNormalizedBlowUps_stalk_of_definesRationalSingularity
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -56,11 +56,13 @@ ring are taken to be the chosen models `henselizationData` and `strictHenselizat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A flat local homomorphism of local rings is faithfully flat.
 
@@ -235,10 +237,10 @@ private theorem encard_minimalPrimes_of_directedColimit
   let er : Ring.DirectLimit A (fun i j h => (f i j h : A i → A j)) ≃+* (c.pt : Type u) :=
     RingEquiv.ofBijective e ⟨heinj, hesurj⟩
   rw [← Set.encard_congr (minimalPrimes_equiv_of_ringEquiv er)]
-  exact _root_.encard_minimalPrimes_directLimit A f fun i j h => hff i j (homOfLE h)
+  exact encard_minimalPrimes_directLimit A f fun i j h => hff i j (homOfLE h)
 
 private noncomputable def isColimitForget₂CommAlgCat
-    {R : Type u} [CommRing R] {J : Type v} [Category.{w} J] [IsConnected J]
+    {R : Type u} [CommRing R] {J : Type v} [Category.{w} J] [CategoryTheory.IsConnected J]
     {F : J ⥤ CommAlgCat.{u} R} {c : Cocone F} (hc : IsColimit c) :
     IsColimit ((forget₂ (CommAlgCat.{u} R) CommRingCat.{u}).mapCocone c) := by
   classical
@@ -296,7 +298,7 @@ private theorem encard_minimalPrimes_of_filteredColimit
   have hc' : IsColimit c' := (Functor.Final.isColimitWhiskerEquiv H c).symm hc
   have hff' (i j : ι) (f : i ⟶ j) : (F'.map f).hom.FaithfullyFlat :=
     hff (H.obj i) (H.obj j) (H.map f)
-  let : IsConnected ι := IsFiltered.isConnected ι
+  let : CategoryTheory.IsConnected ι := IsFiltered.isConnected ι
   have hcRing := isColimitForget₂CommAlgCat hc'
   let : PreservesFilteredColimits (forget CommRingCat.{u}) := by infer_instance
   have hcTypes : IsColimit
@@ -456,7 +458,7 @@ private theorem encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk
   classical
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, _⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (a := x) (by trivial) isOpen_univ
-  let : IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
+  let : AlgebraicGeometry.IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
   let p : PrimeSpectrum Γ(X, V) := hV.primeIdealOf ⟨x, hxV⟩
   have hp : hV.fromSpec p = x := hV.fromSpec_primeIdealOf ⟨x, hxV⟩
   let ePoint : {Z : irreducibleComponents X // x ∈ (Z : Set X)} ≃
@@ -544,11 +546,11 @@ private theorem henselization_of_base_equiv
     (eL : L ≃+* K)
     (hL : ∀ s, eL (algebraMap (ResidueField S) L (residue S s)) =
       algebraMap (ResidueField R) K (residue R (e s))) : IsLocalRing.IsHenselization S L A := by
-  obtain ⟨a, ha⟩ := IsHenselization.exists_residueFieldEquiv (R := R) (L := K) (Rh := A)
-  exact IsHenselization.of_ind_etale.{u,w} (L := L) (Rh := A)
-    (IsHenselization.henselian (R := R) (L := K) (Rh := A))
+  obtain ⟨a, ha⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := R) (L := K) (Rh := A)
+  exact Stacks.IsLocalRing.IsHenselization.of_ind_etale.{u,w} (L := L) (Rh := A)
+    (Stacks.IsLocalRing.IsHenselization.henselian (R := R) (L := K) (Rh := A))
     (ind_etale_of_base_equiv (A := A) e he
-      (IsHenselization.ind_etale_of_universe_le.{u,v} (R := R) (L := K) (Rh := A)))
+      (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le.{u,v} (R := R) (L := K) (Rh := A)))
     ⟨eL.trans a, fun s => by rw [RingEquiv.trans_apply, hL, ha, ← he]⟩
 
 /-- The number of irreducible components of `Spec B` through `z` is the number of minimal primes
@@ -557,9 +559,9 @@ private theorem encard_irreducibleComponentsThrough_spec {B : Type u} [CommRing 
     (z : PrimeSpectrum B) :
     Set.encard {Z ∈ irreducibleComponents (PrimeSpectrum B) | z ∈ Z} =
       Set.encard (minimalPrimes (Localization.AtPrime z.asIdeal)) :=
-  (encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk (Spec (CommRingCat.of B)) z).trans
+  (encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk (AlgebraicGeometry.Spec (CommRingCat.of B)) z).trans
     (Set.encard_congr (minimalPrimes_equiv_of_ringEquiv
-      (Spec.stalkIso (CommRingCat.of B) z).commRingCatIsoToRingEquiv))
+      (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of B) z).commRingCatIsoToRingEquiv))
 
 /-- **Stacks Project, Tag 0CB4.** The number of geometric branches at a point is the
 supremum, over all étale neighborhoods of that point, of the number of irreducible components
@@ -602,7 +604,7 @@ theorem numberOfGeometricBranches_eq_iSup_encard
     exact (eAlg.commutes a).symm
   let : Field K := inferInstance
   let : Algebra (ResidueField T) K := inferInstance
-  let : IsHenselization T K D := (strictHenselizationData T).isHenselization
+  let : Stacks.IsLocalRing.IsHenselization T K D := (strictHenselizationData T).isHenselization
   let : IsLocalHom e.toRingHom := IsLocalHom.of_surjective _ e.surjective
   let eRes := ResidueField.map e.toRingHom
   let : Algebra (ResidueField S) K :=
@@ -614,10 +616,10 @@ theorem numberOfGeometricBranches_eq_iSup_encard
       (ResidueField.map e.toRingHom (residue S s)) = _
     exact congrArg (algebraMap (ResidueField T) K)
       (ResidueField.map_residue e.toRingHom s)
-  have hBase : IsHenselization S K D :=
+  have hBase : Stacks.IsLocalRing.IsHenselization S K D :=
     henselization_of_base_equiv (R := T) (S := S) (A := D) e (by intro s; rfl)
       (RingEquiv.refl K) hRes
-  let : IsHenselization S K D := hBase
+  let : Stacks.IsLocalRing.IsHenselization S K D := hBase
   let eκT : p.asIdeal.ResidueField ≃+* ResidueField T := ResidueField.mapEquiv e
   let : Algebra A K :=
     ((algebraMap (p.asIdeal.ResidueField) K).comp
@@ -770,23 +772,23 @@ theorem numberOfGeometricBranches_eq_iSup_encard
     let : q.IsPrime := RingHom.ker_isPrime (G.obj j).hom.hom
     let fAB : CommRingCat.of A ⟶ CommRingCat.of B :=
       CommRingCat.ofHom (algebraMap A B)
-    let z : Spec (CommRingCat.of B) := ⟨q, inferInstance⟩
-    have hz : Spec.map fAB z = p := by
+    let z : AlgebraicGeometry.Spec (CommRingCat.of B) := ⟨q, inferInstance⟩
+    have hz : AlgebraicGeometry.Spec.map fAB z = p := by
       apply PrimeSpectrum.ext
       change Ideal.comap (algebraMap A B) q = p.asIdeal
       ext a
       change (G.obj j).hom.hom (algebraMap A B a) = 0 ↔ a ∈ p.asIdeal
       exact (congrArg (· = 0) ((G.obj j).hom.hom.commutes a)).to_iff.trans (hAK a)
-    have : Etale (Spec.map fAB) := by
-      rw [HasRingHomProperty.Spec_iff (P := @Etale)]
+    have : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map fAB) := by
+      rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)]
       change RingHom.Etale (algebraMap A B)
       exact RingHom.etale_algebraMap.mpr (hpres j)
-    let : IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
-    let : Etale hV.fromSpec := by infer_instance
+    let : AlgebraicGeometry.IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
+    let : AlgebraicGeometry.Etale hV.fromSpec := by infer_instance
     exact
-      { scheme := Spec (CommRingCat.of B)
+      { scheme := AlgebraicGeometry.Spec (CommRingCat.of B)
         point := z
-        toBase := Spec.map fAB ≫ hV.fromSpec
+        toBase := AlgebraicGeometry.Spec.map fAB ≫ hV.fromSpec
         etale_toBase := inferInstance
         map_point := by simpa [hz] using hp }
   have hstageCount (j : J) :
@@ -807,41 +809,41 @@ theorem numberOfGeometricBranches_eq_iSup_encard
     obtain ⟨_, ⟨W, hW, rfl⟩, hpointW, hWO⟩ :=
       U.scheme.isBasis_affineOpens.exists_subset_of_mem_open hpointO O.is_open'
     let B := Γ(U.scheme, W)
-    let hW' : IsAffineOpen W := hW
+    let hW' : AlgebraicGeometry.IsAffineOpen W := hW
     let iVW : W ≤ U.toBase ⁻¹ᵁ V := hWO
     let fAB : CommRingCat.of A ⟶ CommRingCat.of B := U.toBase.appLE V W iVW
-    let z : Spec (CommRingCat.of B) := hW'.primeIdealOf ⟨U.point, hpointW⟩
-    let : IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
+    let z : AlgebraicGeometry.Spec (CommRingCat.of B) := hW'.primeIdealOf ⟨U.point, hpointW⟩
+    let : AlgebraicGeometry.IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
     have hzpoint : hW'.fromSpec z = U.point :=
       hW'.fromSpec_primeIdealOf ⟨U.point, hpointW⟩
-    have hchart : Spec.map fAB ≫ hV.fromSpec = hW'.fromSpec ≫ U.toBase :=
-      IsAffineOpen.SpecMap_appLE_fromSpec U.toBase hV hW' iVW
-    have hzbase : Spec.map fAB z = p := by
+    have hchart : AlgebraicGeometry.Spec.map fAB ≫ hV.fromSpec = hW'.fromSpec ≫ U.toBase :=
+      AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec U.toBase hV hW' iVW
+    have hzbase : AlgebraicGeometry.Spec.map fAB z = p := by
       apply hV.fromSpec.isOpenEmbedding.injective
-      have heq := congrArg (fun f : Spec (CommRingCat.of B) ⟶ X => f z) hchart
-      simpa [Scheme.Hom.comp_apply, hzpoint, U.map_point, hp] using heq
+      have heq := congrArg (fun f : AlgebraicGeometry.Spec (CommRingCat.of B) ⟶ X => f z) hchart
+      simpa [AlgebraicGeometry.Scheme.Hom.comp_apply, hzpoint, U.map_point, hp] using heq
     let : Algebra A B := fAB.hom.toAlgebra
     let : Algebra.Etale A B :=
       RingHom.etale_algebraMap.mp (U.toBase.etale_appLE hV hW' iVW)
-    have : Etale (Spec.map fAB) := by
-      rw [HasRingHomProperty.Spec_iff (P := @Etale)]
+    have : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map fAB) := by
+      rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)]
       change RingHom.Etale (algebraMap A B)
       exact RingHom.etale_algebraMap.mpr inferInstance
     let Uaff : EtaleNeighborhood X x :=
-      { scheme := Spec (CommRingCat.of B)
+      { scheme := AlgebraicGeometry.Spec (CommRingCat.of B)
         point := z
-        toBase := Spec.map fAB ≫ hV.fromSpec
+        toBase := AlgebraicGeometry.Spec.map fAB ≫ hV.fromSpec
         etale_toBase := inferInstance
         map_point := by simpa [hzbase] using hp }
-    have hgeomPoint : Spec.map (CommRingCat.ofHom (algebraMap A K)) default = p := by
+    have hgeomPoint : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) default = p := by
       apply PrimeSpectrum.ext
       change Ideal.comap (algebraMap A K) (⊥ : Ideal K) = p.asIdeal
       ext a
       exact hAK a
-    let s : Spec (CommRingCat.of K) ⟶ X :=
-      Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ hV.fromSpec
+    let s : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ X :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ hV.fromSpec
     have hs : s default = x := by
-      change hV.fromSpec (Spec.map (CommRingCat.ofHom (algebraMap A K)) default) = x
+      change hV.fromSpec (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) default) = x
       rw [hgeomPoint, hp]
     let : IsSepClosed K := IsSepClosure.sep_closed (ResidueField T)
     have hpoint : U.toBase U.point = s default := by
@@ -849,34 +851,34 @@ theorem numberOfGeometricBranches_eq_iSup_encard
     obtain ⟨l, hlbase, hlpoint⟩ :=
       AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed
         U.toBase s U.point hpoint
-    let : IsOpenImmersion hW'.fromSpec := hW'.isOpenImmersion_fromSpec
+    let : AlgebraicGeometry.IsOpenImmersion hW'.fromSpec := hW'.isOpenImmersion_fromSpec
     have hrange : Set.range l.base ⊆ Set.range hW'.fromSpec.base := by
       rintro y ⟨t, rfl⟩
       have ht : t = default := Subsingleton.elim _ _
       subst t
       exact ⟨z, hzpoint.trans hlpoint.symm⟩
-    let lB : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of B) :=
-      IsOpenImmersion.lift hW'.fromSpec l hrange
-    have hlB : lB ≫ hW'.fromSpec = l := IsOpenImmersion.lift_fac hW'.fromSpec l hrange
-    obtain ⟨gBK, hgBK⟩ := Spec.map_surjective lB
-    have hgpoint : Spec.map gBK default = z := by
+    let lB : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ AlgebraicGeometry.Spec (CommRingCat.of B) :=
+      AlgebraicGeometry.IsOpenImmersion.lift hW'.fromSpec l hrange
+    have hlB : lB ≫ hW'.fromSpec = l := AlgebraicGeometry.IsOpenImmersion.lift_fac hW'.fromSpec l hrange
+    obtain ⟨gBK, hgBK⟩ := AlgebraicGeometry.Spec.map_surjective lB
+    have hgpoint : AlgebraicGeometry.Spec.map gBK default = z := by
       apply hW'.fromSpec.isOpenEmbedding.injective
-      have heq := congrArg (fun f : Spec (CommRingCat.of K) ⟶ U.scheme => f default) hlB
+      have heq := congrArg (fun f : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ U.scheme => f default) hlB
       simpa [hgBK, hlpoint, hzpoint] using heq
     have hbaseRing : fAB ≫ gBK = CommRingCat.ofHom (algebraMap A K) := by
-      apply Spec.map_injective
+      apply AlgebraicGeometry.Spec.map_injective
       apply (cancel_mono hV.fromSpec).mp
       calc
-        Spec.map (fAB ≫ gBK) ≫ hV.fromSpec =
-            (Spec.map gBK ≫ Spec.map fAB) ≫ hV.fromSpec := by rw [Spec.map_comp]
-        _ = Spec.map gBK ≫ hW'.fromSpec ≫ U.toBase := by
+        AlgebraicGeometry.Spec.map (fAB ≫ gBK) ≫ hV.fromSpec =
+            (AlgebraicGeometry.Spec.map gBK ≫ AlgebraicGeometry.Spec.map fAB) ≫ hV.fromSpec := by rw [AlgebraicGeometry.Spec.map_comp]
+        _ = AlgebraicGeometry.Spec.map gBK ≫ hW'.fromSpec ≫ U.toBase := by
           rw [Category.assoc, hchart]
         _ = (lB ≫ hW'.fromSpec) ≫ U.toBase := by
           simp only [Category.assoc]
           rw [hgBK]
         _ = l ≫ U.toBase := by rw [hlB]
         _ = s := hlbase
-        _ = Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ hV.fromSpec := rfl
+        _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ hV.fromSpec := rfl
     let augB : B →ₐ[A] K :=
       { toRingHom := gBK.hom
         commutes' := fun a => ConcreteCategory.congr_hom hbaseRing a }
@@ -907,7 +909,7 @@ theorem numberOfGeometricBranches_eq_iSup_encard
         Set.encard (minimalPrimes (Localization.AtPrime E.prime)) := by
       exact (encard_irreducibleComponentsThrough_spec z).trans
         (encard_minimalPrimes_localization_eq_of_ideal_eq z.asIdeal E.prime hEprime.symm)
-    let : HenselianLocalRing D := IsHenselization.henselian
+    let : HenselianLocalRing D := Stacks.IsLocalRing.IsHenselization.henselian
       (R := S) (L := K) (Rh := D)
     let ψ : B →ₐ[A] ResidueField D :=
       { toRingHom := eD.toRingHom.comp augB.toRingHom
@@ -1091,7 +1093,7 @@ supremum, over elementary étale neighborhoods, of the number of irreducible
 components passing through the distinguished point. -/
 @[stacks 0CB4 "branches_supremum"]
 theorem numberOfBranches_eq_iSup_encard_irreducibleComponentsThrough
-    (X : Scheme.{u}) (x : X) :
+    (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     numberOfBranches X x =
       ⨆ (U : EtaleNeighborhood X x) (_ : U.IsElementary),
         Set.encard {Z ∈ irreducibleComponents U.scheme | U.point ∈ Z} := by
@@ -1208,3 +1210,4 @@ theorem numberOfBranches_eq_iSup_encard_irreducibleComponentsThrough
   exact hmin.trans (hcomponents.symm.trans hsubtype.symm)
 
 end AlgebraicGeometry
+end Stacks

@@ -42,19 +42,21 @@ commutes with base change (Stacks 0E6N).
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Duality Stacks.Duality.DerivedPushforward
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Duality Stacks.Duality.DerivedPushforward
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism `g` landing in an open `V` with `g ≫ V.ι` the top edge of a cartesian square is
 itself the top edge of a cartesian square over the restriction of the right edge to `V`. -/
-theorem isPullback_of_comp_ι {X X₀ S T : Scheme.{u}} {g : X ⟶ X₀} {f : X ⟶ S} {f₀ : X₀ ⟶ T}
+theorem isPullback_of_comp_ι {X X₀ S T : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ X₀} {f : X ⟶ S} {f₀ : X₀ ⟶ T}
     {π : S ⟶ T} (sq : IsPullback g f f₀ π) (V : X₀.Opens) (gV : X ⟶ V.toScheme)
     (hgV : gV ≫ V.ι = g) : IsPullback gV f (V.ι ≫ f₀) π := by
   refine ⟨⟨by rw [← Category.assoc, hgV, sq.w]⟩, ⟨PullbackCone.IsLimit.mk _
@@ -72,11 +74,11 @@ theorem isPullback_of_comp_ι {X X₀ S T : Scheme.{u}} {g : X ⟶ X₀} {f : X 
 equidimensional of dimension one. There are a cartesian square `X ⟶ V` over `S ⟶ T` with `V ⟶ T`
 locally of finite presentation, and a finitely presented `𝒪_V`-module `ω_V` flat over `T`, such
 that `ω^•_{X/S} ≅ L(g_V)^*(ω_V[1])`. -/
-theorem exists_relativeDualizingComplex_iso_derivedPullback {X S : Scheme.{u}} [IsAffine S]
-    (f : X ⟶ S) [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
+theorem exists_relativeDualizingComplex_iso_derivedPullback {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
+    (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (h : HasGorensteinCurveFibres f) :
-    ∃ (T V : Scheme.{u}) (π : S ⟶ T) (fV : V ⟶ T) (gV : X ⟶ V) (M : V.Modules)
-      (_ : LocallyOfFinitePresentation fV),
+    ∃ (T V : AlgebraicGeometry.Scheme.{u}) (π : S ⟶ T) (fV : V ⟶ T) (gV : X ⟶ V) (M : V.Modules)
+      (_ : AlgebraicGeometry.LocallyOfFinitePresentation fV),
       IsPullback gV f fV π ∧ M.IsFinitePresentation ∧
         IsFlatOver fV.toLRSHom.toShHom M ∧
         Nonempty ((relativeDualizingComplex f).obj ≅
@@ -91,9 +93,9 @@ theorem exists_relativeDualizingComplex_iso_derivedPullback {X S : Scheme.{u}} [
   let j : CompactificationOf (Over.mk ĝ.left) :=
     ⟨StructuredArrow.mk (Y := Over.mk f₀)
       (Over.homMk (U := Over.mk ĝ.left) (V := Over.mk f₀) (𝟙 X₀) (Category.id_comp f₀)),
-      ⟨(inferInstance : IsOpenImmersion (𝟙 X₀)), (inferInstance : IsProper f₀)⟩⟩
-  have : Flat ĝ.left := hfl
-  have hCM : ĝ.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left ĝ) := fun x₀ =>
+      ⟨(inferInstance : AlgebraicGeometry.IsOpenImmersion (𝟙 X₀)), (inferInstance : AlgebraicGeometry.IsProper f₀)⟩⟩
+  have : AlgebraicGeometry.Flat ĝ.left := hfl
+  have hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay ĝ.left (isLocallyNoetherian_fiber_left ĝ)) := fun x₀ =>
     Scheme.Hom.isCohenMacaulayAt_of_isGorensteinAt _ _ (hG x₀)
   obtain ⟨ω₀, hcoh, hflat, hiso⟩ := exists_isCoherent_isFlatOver_iso_shift_upperShriek ĝ j hCM
   have hCMf := (isCohenMacaulay_iff_flat_and_fibers ĝ.left
@@ -102,15 +104,15 @@ theorem exists_relativeDualizingComplex_iso_derivedPullback {X S : Scheme.{u}} [
   let V : X₀.Opens := @relativeDimensionOpen _ _ f₀ hfl hfp hCMf.2 1
   have hgV : Set.range g.base ⊆ Set.range V.ι.base := by
     rintro _ ⟨x, rfl⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     have h₁ := @relativeDimensionFunction_apply _ _ f₀ hfl hfp hCMf.2 (g x)
     rw [hdim x] at h₁
     exact (@mem_relativeDimensionOpen _ _ f₀ hfl hfp hCMf.2 1 (g x)).2
       (by exact_mod_cast h₁.symm)
-  let gV : X ⟶ V.toScheme := IsOpenImmersion.lift V.ι g hgV
-  have hgVι : gV ≫ V.ι = g := IsOpenImmersion.lift_fac _ _ _
-  let M : V.toScheme.Modules := (Scheme.Modules.restrictFunctor V.ι).obj ω₀
-  have : ω₀.IsCoherent := hcoh
+  let gV : X ⟶ V.toScheme := AlgebraicGeometry.IsOpenImmersion.lift V.ι g hgV
+  have hgVι : gV ≫ V.ι = g := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  let M : V.toScheme.Modules := (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj ω₀
+  have : (Root.SheafOfModules.IsCoherent ω₀) := hcoh
   refine ⟨S₀, V.toScheme, π, V.ι ≫ f₀, gV, M, inferInstance, isPullback_of_comp_ι sq V gV hgVι,
     @Stacks.AlgebraicGeometry.CoherentTFAE.isFinitePresentation_restrict _ _ V.ι _ ω₀
       (Stacks.AlgebraicGeometry.CoherentTFAE.isFinitePresentation_of_isCoherent' ω₀),
@@ -130,3 +132,4 @@ theorem exists_relativeDualizingComplex_iso_derivedPullback {X S : Scheme.{u}} [
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

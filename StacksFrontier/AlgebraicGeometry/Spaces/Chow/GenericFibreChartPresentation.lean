@@ -93,19 +93,21 @@ over `AlgebraicGeometry.Space.isPullback_toScheme_representedFibre`.
 * [Stacks Project, Tag 0EQ4](https://stacks.math.columbia.edu/tag/0EQ4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.BigFppfSite.hasPullbacks_schemes
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The residue-field point of a scheme of the site -/
 
@@ -116,7 +118,7 @@ representing scheme of `V`, presented on `AlgebraicGeometry.Space.residueFieldOb
 Its class as a point of `|yoneda.obj V|` is `AlgebraicGeometry.Space.presheafPoint`, and its
 underlying morphism of schemes is `Scheme.fromSpecResidueField`, both by definition. -/
 def residueFieldMapPoint (V : BigFppfOver B S hS) (e : V.left.obj)
-    (hu : B.Contains (Spec (.of (V.left.obj.residueField e)))) :
+    (hu : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField e)))) :
     FieldValuedPoint B S hS (yoneda.obj V) where
   carrier := V.left.obj.residueField e
   contained := hu
@@ -126,23 +128,23 @@ def residueFieldMapPoint (V : BigFppfOver B S hS) (e : V.left.obj)
 /-- The class of `AlgebraicGeometry.Space.residueFieldMapPoint` is the point of the represented
 presheaf that `e` names. -/
 theorem class_residueFieldMapPoint (V : BigFppfOver B S hS) (e : V.left.obj)
-    (hu : B.Contains (Spec (.of (V.left.obj.residueField e)))) :
+    (hu : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField e)))) :
     (residueFieldMapPoint B S hS V e hu).class B S hS (yoneda.obj V) =
       presheafPoint B S hS V e hu := rfl
 
 /-- The point of the representing scheme underlying
 `AlgebraicGeometry.Space.residueFieldMapPoint` is the point one started from. -/
 theorem pointsToScheme_class_residueFieldMapPoint (V : BigFppfOver B S hS) (e : V.left.obj)
-    (hu : B.Contains (Spec (.of (V.left.obj.residueField e)))) :
+    (hu : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField e)))) :
     pointsToScheme B S hS V
         ((residueFieldMapPoint B S hS V e hu).class B S hS (yoneda.obj V)) = e := by
   change V.left.obj.fromSpecResidueField e (IsLocalRing.closedPoint _) = e
-  exact Scheme.fromSpecResidueField_apply e _
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply e _
 
 /-- A point of the representing scheme of an étale chart is a chart point above its image. -/
 theorem chartPoint_residueFieldMapPoint {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (V : BigFppfOver B S hS) (c : yoneda.obj V ⟶ F) (e : V.left.obj)
-    (hu : B.Contains (Spec (.of (V.left.obj.residueField e))))
+    (hu : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField e))))
     {x : points B S hS F}
     (hx : pointsMap B S hS (yoneda.obj V) c (presheafPoint B S hS V e hu) = x) :
     ChartPoint B S hS V c e x := by
@@ -163,10 +165,10 @@ underlying morphism of `AlgebraicGeometry.Space.residueFieldMapPoint` being
 `AlgebraicGeometry.isReduced_fiber_of_isField_stalk`. -/
 theorem isReduced_toScheme_obj_representedFibreObject_residueFieldMapPoint
     {W V : BigFppfOver B S hS} (α : W ⟶ V)
-    [IsReduced ((BigFppfOver.toScheme B S hS).obj W)] (e : V.left.obj)
-    (hu : B.Contains (Spec (.of (V.left.obj.residueField e))))
+    [AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj W)] (e : V.left.obj)
+    (hu : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField e))))
     (hv : IsField ((V.left.obj).presheaf.stalk e)) :
-    IsReduced ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj
       (representedFibreObject B S hS α (residueFieldMapPoint B S hS V e hu))) := by
   have hsq : IsPullback
       ((BigFppfOver.toScheme B S hS).map
@@ -176,13 +178,13 @@ theorem isReduced_toScheme_obj_representedFibreObject_residueFieldMapPoint
       ((BigFppfOver.toScheme B S hS).map α)
       ((V.left.obj).fromSpecResidueField e) :=
     isPullback_toScheme_representedFibre B S hS α (residueFieldMapPoint B S hS V e hu)
-  have key : IsReduced (((BigFppfOver.toScheme B S hS).map α).fiber e) :=
+  have key : AlgebraicGeometry.IsReduced (((BigFppfOver.toScheme B S hS).map α).fiber e) :=
     isReduced_fiber_of_isField_stalk ((BigFppfOver.toScheme B S hS).map α) e hv
   have hfib : IsPullback (((BigFppfOver.toScheme B S hS).map α).fiberι e)
       (((BigFppfOver.toScheme B S hS).map α).fiberToSpecResidueField e)
       ((BigFppfOver.toScheme B S hS).map α)
       ((V.left.obj).fromSpecResidueField e) := IsPullback.of_hasPullback _ _
-  exact @isReduced_of_isOpenImmersion _ _ (hsq.isoIsPullback _ _ hfib).hom _ key
+  exact @AlgebraicGeometry.isReduced_of_isOpenImmersion _ _ (hsq.isoIsPullback _ _ hfib).hom _ key
 
 /-! ### The two presentations of the fibre -/
 
@@ -212,7 +214,7 @@ the isomorphism `g` off that bottom edge. No commutative algebra enters. -/
 theorem isPullback_residueFieldMorphism_chartFibre {p : X ⟶ Y}
     (hrep : yoneda.relativelyRepresentable p) (hdecY : IsDecentSpace B S hS Y)
     (ξ : points B S hS Y) {V : BigFppfOver B S hS} (c : yoneda.obj V ⟶ Y) (e : V.left.obj)
-    (hu : B.Contains (Spec (.of (V.left.obj.residueField e))))
+    (hu : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField e))))
     (g : (residueFieldMapPoint B S hS V e hu).siteObject B S hS (yoneda.obj V) ⟶
       (residueFieldRepresentative B S hS Y hdecY ξ).val.siteObject B S hS Y)
     (hgiso : IsIso g)
@@ -248,7 +250,7 @@ faithful, so the isomorphism is one of the site. -/
 def chartFibreResidueFibreIso {p : X ⟶ Y} (hrep : yoneda.relativelyRepresentable p)
     (hdecY : IsDecentSpace B S hS Y) (ξ : points B S hS Y) {V : BigFppfOver B S hS}
     (c : yoneda.obj V ⟶ Y) (e : V.left.obj)
-    (hu : B.Contains (Spec (.of (V.left.obj.residueField e))))
+    (hu : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField e))))
     (g : (residueFieldMapPoint B S hS V e hu).siteObject B S hS (yoneda.obj V) ⟶
       (residueFieldRepresentative B S hS Y hdecY ξ).val.siteObject B S hS Y)
     (hgiso : IsIso g)
@@ -267,19 +269,19 @@ representing scheme of `V` at `e` is a field. -/
 theorem isReduced_toScheme_obj_pullback_residueFieldMorphism_of_chart {p : X ⟶ Y}
     (hrep : yoneda.relativelyRepresentable p) (hdecY : IsDecentSpace B S hS Y)
     (ξ : points B S hS Y) {V : BigFppfOver B S hS} (c : yoneda.obj V ⟶ Y) (e : V.left.obj)
-    (hu : B.Contains (Spec (.of (V.left.obj.residueField e))))
+    (hu : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField e))))
     (g : (residueFieldMapPoint B S hS V e hu).siteObject B S hS (yoneda.obj V) ⟶
       (residueFieldRepresentative B S hS Y hdecY ξ).val.siteObject B S hS Y)
     (hgiso : IsIso g)
     (hg : yoneda.map g ≫ residueFieldMorphism B S hS Y hdecY ξ =
       yoneda.map (residueFieldMap B S hS V e hu) ≫ c)
-    [IsReduced ((BigFppfOver.toScheme B S hS).obj (hrep.pullback c))]
+    [AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj (hrep.pullback c))]
     (hv : IsField ((V.left.obj).presheaf.stalk e)) :
-    IsReduced ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj
       (hrep.pullback (residueFieldMorphism B S hS Y hdecY ξ))) :=
   have := isReduced_toScheme_obj_representedFibreObject_residueFieldMapPoint B S hS
     (hrep.snd c) e hu hv
-  isReduced_of_isOpenImmersion
+  AlgebraicGeometry.isReduced_of_isOpenImmersion
     ((BigFppfOver.toScheme B S hS).mapIso
       (chartFibreResidueFibreIso B S hS hrep hdecY ξ c e hu g hgiso hg)).inv
 
@@ -306,10 +308,10 @@ needs and that was missing; see the implementation notes of
 theorem isReduced_toScheme_obj_pullback_residueFieldMorphism {p : X ⟶ Y}
     (hrep : yoneda.relativelyRepresentable p) (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hdecY : IsDecentSpace B S hS Y)
-    (hredX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsReduced T))
-    (hredY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T))
+    (hredX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
+    (hredY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     {ξ : points B S hS Y} (hξ : localRingDimension B S hS ξ = 0) :
-    IsReduced ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj
       (hrep.pullback (residueFieldMorphism B S hS Y hdecY ξ))) := by
   obtain ⟨E, -, -, φ, hφ, g, hgspec, hgsq⟩ :=
     exists_affine_elementaryEtaleNeighborhood' B S hS hY hdecY ξ
@@ -318,13 +320,13 @@ theorem isReduced_toScheme_obj_pullback_residueFieldMorphism {p : X ⟶ Y}
     exact hφ
   have hgi : IsIso g := by
     refine isIso_bigFppfOver_of_isIso_toScheme_map B S hS g ?_
-    have h2 : IsIso (Spec.map (CommRingCat.ofHom φ)) :=
-      inferInstanceAs (IsIso (Scheme.Spec.map (CommRingCat.ofHom φ).op))
+    have h2 : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) :=
+      inferInstanceAs (IsIso (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom φ).op))
     exact hgspec ▸ h2
   have hetfst : IsEtale B S hS (hrep.fst E.toSpace) :=
     isEtale_of_isPullback_yoneda B S hS (hrep.isPullback E.toSpace).flip E.etale_toSpace
-  have : IsReduced ((BigFppfOver.toScheme B S hS).obj (hrep.pullback E.toSpace)) :=
-    (exists_atlas_iff_forall_etale B S hS X (fun T : Scheme.{u} => IsReduced T) hX).mp hredX
+  have : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj (hrep.pullback E.toSpace)) :=
+    (exists_atlas_iff_forall_etale B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) hX).mp hredX
       (hrep.pullback E.toSpace) (hrep.fst E.toSpace)
       ((isEtale_iff_presheaf_of_yoneda B S hS _).mp hetfst)
   exact isReduced_toScheme_obj_pullback_residueFieldMorphism_of_chart B S hS hrep hdecY ξ
@@ -362,7 +364,7 @@ theorem isReduced_toScheme_obj_pullback_residueFieldMorphism_genericPoint {p : X
     (hrep : yoneda.relativelyRepresentable p) (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hintX : IsIntegralSpace B S hS X)
     (hintY : IsIntegralSpace B S hS Y) :
-    IsReduced ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj
       (hrep.pullback (residueFieldMorphism B S hS Y hintY.2.1
         (genericPoint B S hS hY hintY)))) :=
   isReduced_toScheme_obj_pullback_residueFieldMorphism B S hS hrep hX hY hintY.2.1 hintX.1
@@ -393,8 +395,8 @@ finite `κ(ξ)`-algebra it is the spectrum of is reduced. -/
 theorem isReduced_appTop_pullback_residueFieldMorphism {p : X ⟶ Y}
     (hrep : yoneda.relativelyRepresentable p) (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hdecY : IsDecentSpace B S hS Y)
-    (hredX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsReduced T))
-    (hredY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T))
+    (hredX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
+    (hredY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     {ξ : points B S hS Y} (hξ : localRingDimension B S hS ξ = 0) :
     _root_.IsReduced Γ((BigFppfOver.toScheme B S hS).obj
       (hrep.pullback (residueFieldMorphism B S hS Y hdecY ξ)), ⊤) :=
@@ -405,3 +407,4 @@ theorem isReduced_appTop_pullback_residueFieldMorphism {p : X ⟶ Y}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

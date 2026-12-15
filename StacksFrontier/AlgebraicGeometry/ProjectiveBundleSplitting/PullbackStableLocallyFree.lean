@@ -78,7 +78,7 @@ A splice for 02UJ should be built on that, not ported from the dévissage calcul
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -109,7 +109,7 @@ namespace AlgebraicGeometry
 monomorphism.** At every stalk the surjection splits, because the stalk of a locally free module
 is projective, and a module pullback keeps the kernel inclusion of a stalkwise-split surjection
 injective. -/
-theorem mono_pullback_map_kernel_ι_of_isLocallyFree {X X' : Scheme.{u}} (g : X' ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.mono_pullback_map_kernel_ι_of_isLocallyFree {X X' : Scheme.{u}} (g : X' ⟶ X)
     {S : ShortComplex X.Modules} (hS : S.ShortExact)
     (h₃ : SheafOfModules.IsLocallyFree (R := X.ringCatSheaf) S.X₃) :
     Mono ((Scheme.Modules.pullback g).map (kernel.ι S.g)) :=
@@ -122,14 +122,14 @@ theorem mono_pullback_map_kernel_ι_of_isLocallyFree {X X' : Scheme.{u}} (g : X'
 exact**, along an arbitrary morphism of schemes and with no flatness hypothesis on it. The
 cokernel half is free, pullback being a left adjoint; monicity on the left comes from the
 splitting of the sequence at every stalk. -/
-theorem shortExact_map_pullback_of_isLocallyFree {X X' : Scheme.{u}} (g : X' ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.shortExact_map_pullback_of_isLocallyFree {X X' : Scheme.{u}} (g : X' ⟶ X)
     {S : ShortComplex X.Modules} (hS : S.ShortExact)
     (h₃ : SheafOfModules.IsLocallyFree (R := X.ringCatSheaf) S.X₃) :
     (S.map (Scheme.Modules.pullback g)).ShortExact := by
   have hmk := hS.mono_f
-  refine AlgebraicGeometry.shortExact_map_pullback_of_mono g hS ?_
+  refine Stacks.AlgebraicGeometry.shortExact_map_pullback_of_mono g hS ?_
   have hk : Mono ((Scheme.Modules.pullback g).map (kernel.ι S.g)) :=
-    mono_pullback_map_kernel_ι_of_isLocallyFree g hS h₃
+    Stacks.AlgebraicGeometry.mono_pullback_map_kernel_ι_of_isLocallyFree g hS h₃
   have hfac : S.f = kernel.lift S.g S.f S.zero ≫ kernel.ι S.g := (kernel.lift_ι _ _ _).symm
   have ha : hS.fIsKernel.lift (KernelFork.ofι (kernel.ι S.g) (kernel.condition S.g)) ≫ S.f
       = kernel.ι S.g := by
@@ -147,13 +147,13 @@ theorem shortExact_map_pullback_of_isLocallyFree {X X' : Scheme.{u}} (g : X' ⟶
 /-- **The same read off an epimorphism onto a locally free module.** This is the shape
 `Stacks.ProjectiveBundleSplitting.shortExact_map_pullback_kernelSequence` is stated in, with the
 invertibility of the quotient weakened to local freeness. -/
-theorem shortExact_map_pullback_kernelSequence_of_isLocallyFree {X X' : Scheme.{u}} (g : X' ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.shortExact_map_pullback_kernelSequence_of_isLocallyFree {X X' : Scheme.{u}} (g : X' ⟶ X)
     {E L : X.Modules} (q : E ⟶ L) (hq : Epi q)
     (hL : SheafOfModules.IsLocallyFree (R := X.ringCatSheaf) L) :
     ((ShortComplex.mk (kernel.ι q) q (kernel.condition q)).map
       (Scheme.Modules.pullback g)).ShortExact :=
   have := hq
-  shortExact_map_pullback_of_isLocallyFree g { exact := ShortComplex.exact_kernel q } hL
+  Stacks.AlgebraicGeometry.shortExact_map_pullback_of_isLocallyFree g { exact := ShortComplex.exact_kernel q } hL
 
 end AlgebraicGeometry
 

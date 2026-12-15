@@ -85,7 +85,7 @@ variable {A : Type u} {σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClas
 of rings: the sheaf of rings underlying the algebra sheaf of the restricted cone projection. -/
 abbrev puncturedConePushforwardRingSheaf :
     Sheaf (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒜)) RingCat.{u} :=
-  Stacks.RelativeSpec.AlgebraSheaf.ringSheaf (pushforwardAlgebra ((openUInL 𝒜).ι ≫ pi 𝒜))
+  Stacks.RelativeSpec.AlgebraSheaf.ringSheaf (pushforwardAlgebra ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜))
 
 /-- **The degreewise inclusions as a morphism of presheaves of rings** from the ungraded
 realization of the algebra of all integral twists into `(π|_U)_* 𝒪_U`. -/
@@ -146,7 +146,7 @@ local sections: it is the pointwise product of the values in the module fibres. 
 @[stacks 0EKG "the multiplication of the integral twist algebra is commutative on homogeneous \
 local sections"]
 theorem heq_twistMul_comm (i j : ℤ) (V : (Opens (ProjectiveSpectrum.top 𝒜))ᵒᵖ)
-    (a : (twistingSheaf 𝒜 i).val.obj V) (b : (twistingSheaf 𝒜 j).val.obj V) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj V) (b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj V) :
     HEq ((twistMul 𝒜 i j).app V a b) ((twistMul 𝒜 j i).app V b a) := by
   refine twist_heq 𝒜 (add_comm i j) fun s => ?_
   change a.val s * b.val s = b.val s * a.val s
@@ -172,9 +172,9 @@ theorem puncturedTotalMap_structureMap (V : Opens (ProjectiveSpectrum.top 𝒜))
     (r : ((ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj ⋙
       forget₂ CommRingCat.{u} RingCat.{u}).obj (op V)) :
     puncturedTotalMap 𝒜 V ((integerTwistPresheafAlgebra 𝒜).structureMap (op V) r) =
-      (((openUInL 𝒜).ι ≫ pi 𝒜).c.app (op V)).hom r := by
+      (((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜).c.app (op V)).hom r := by
   have key : puncturedTotalMap 𝒜 V ((integerTwistPresheafAlgebra 𝒜).structureMap (op V) r) =
-      ((openUInL 𝒜).ι ≫ pi 𝒜).app V r * puncturedTotalMap 𝒜 V 1 :=
+      ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜).app V r * puncturedTotalMap 𝒜 V 1 :=
     map_smul (ConcreteCategory.hom ((puncturedTwistDirectSumHom 𝒜).app (op V))) r
       (1 : (integerTwistPresheafAlgebra 𝒜).Total (op V))
   rw [key, puncturedTotalMap_one, mul_one]
@@ -200,9 +200,9 @@ theorem puncturedConeUngradedSheafIso_totalUnit (V : (Opens (ProjectiveSpectrum.
 commutative algebras over the structure sheaf of P, for the punctured cone of the truncation \
 algebra"]
 def puncturedConeAlgebraSheafIso :
-    integerTwistAlgebraSheaf 𝒜 ≅ pushforwardAlgebra ((openUInL 𝒜).ι ≫ pi 𝒜) :=
+    integerTwistAlgebraSheaf 𝒜 ≅ pushforwardAlgebra ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) :=
   Under.isoMk
-    (Stacks.CommRingSheaf.isoMk (pushforwardAlgebra ((openUInL 𝒜).ι ≫ pi 𝒜)).right
+    (Stacks.CommRingSheaf.isoMk (pushforwardAlgebra ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜)).right
       ((integerTwistAlgebra 𝒜).mul_comm_ungradedSheaf (heq_twistMul_comm 𝒜))
       (puncturedConeUngradedSheafIso 𝒜))
     (by
@@ -219,23 +219,23 @@ structure sheaf of P"]
 instance isQuasicoherent_integerTwistAlgebraSheaf :
     Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent (integerTwistAlgebraSheaf 𝒜) :=
   Stacks.RelativeSpec.AlgebraSheaf.isQuasicoherent_of_iso (puncturedConeAlgebraSheafIso 𝒜).symm
-    (isQuasicoherent_pushforwardAlgebra ((openUInL 𝒜).ι ≫ pi 𝒜))
+    (isQuasicoherent_pushforwardAlgebra ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜))
 
 /-- **`U = Spec_P(⨁_{m ∈ ℤ} 𝒪_P(m))`**: the punctured cone is, over `P = Proj A`, the relative
 spectrum of the algebra of all integral twists. -/
 @[stacks 0EKG "U is, over P, the relative spectrum of the integral twist algebra, for the \
 punctured cone of the truncation algebra"]
 def puncturedConeRelativeSpecTwistAlgebraIso :
-    Over.mk ((openUInL 𝒜).ι ≫ pi 𝒜) ≅
+    Over.mk ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ≅
       Over.mk (relativeSpecToBase (integerTwistAlgebraSheaf 𝒜)) :=
-  relativeSpecIsoOfAlgebraIso ((openUInL 𝒜).ι ≫ pi 𝒜) (integerTwistAlgebraSheaf 𝒜)
+  relativeSpecIsoOfAlgebraIso ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) (integerTwistAlgebraSheaf 𝒜)
     (puncturedConeAlgebraSheafIso 𝒜).symm
 
 /-- The presentation of the punctured cone as a relative spectrum is one over `P`. -/
 theorem puncturedConeRelativeSpecTwistAlgebraIso_hom_left_comp :
     (puncturedConeRelativeSpecTwistAlgebraIso 𝒜).hom.left ≫
         relativeSpecToBase (integerTwistAlgebraSheaf 𝒜) =
-      (openUInL 𝒜).ι ≫ pi 𝒜 :=
+      (openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜 :=
   Over.w (puncturedConeRelativeSpecTwistAlgebraIso 𝒜).hom
 
 /-- **The map `U ⟶ Spec_P(⨁_{m ∈ ℤ} 𝒪_P(m))` of the diagram is exhibited**: it is the morphism
@@ -244,14 +244,14 @@ glued, over the standard opens of `P`, out of the identification
 integral twist algebra. -/
 theorem puncturedConeRelativeSpecTwistAlgebraIso_hom :
     (puncturedConeRelativeSpecTwistAlgebraIso 𝒜).hom =
-      toRelativeSpecOfAlgebraIso ((openUInL 𝒜).ι ≫ pi 𝒜) (integerTwistAlgebraSheaf 𝒜)
+      toRelativeSpecOfAlgebraIso ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) (integerTwistAlgebraSheaf 𝒜)
         (puncturedConeAlgebraSheafIso 𝒜).symm :=
   rfl
 
 /-- **The map `Spec_P(⨁_{m ∈ ℤ} 𝒪_P(m)) ⟶ U` of the diagram is exhibited** in the same way. -/
 theorem puncturedConeRelativeSpecTwistAlgebraIso_inv :
     (puncturedConeRelativeSpecTwistAlgebraIso 𝒜).inv =
-      fromRelativeSpecOfAlgebraIso ((openUInL 𝒜).ι ≫ pi 𝒜) (integerTwistAlgebraSheaf 𝒜)
+      fromRelativeSpecOfAlgebraIso ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) (integerTwistAlgebraSheaf 𝒜)
         (puncturedConeAlgebraSheafIso 𝒜).symm :=
   rfl
 

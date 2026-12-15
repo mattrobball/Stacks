@@ -81,11 +81,11 @@ variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
 
 /-- The `kᵐᵒᵖ`-module structure on `V` obtained from its `k`-module structure via
 `MulOpposite.unop`. -/
-local instance : Module kᵐᵒᵖ V :=
-  Module.oppositeOfCommSemiring k V
+local instance _root_.Stacks.Deformation.Examples.instModuleMulOpposite_stacksFrontier_10 : Module kᵐᵒᵖ V :=
+  Stacks.Module.oppositeOfCommSemiring k V
 
 /-- The actions of `k` and `kᵐᵒᵖ` on `V` agree. -/
-local instance : IsCentralScalar k V := Module.isCentralScalar_oppositeOfCommSemiring k V
+local instance _root_.Stacks.Deformation.Examples.instIsCentralScalar_stacksFrontier_10 : IsCentralScalar k V := Stacks.Module.isCentralScalar_oppositeOfCommSemiring k V
 
 /-- **The square-zero extension of `P` by `P ⊗[k] V` determined by a first-order deformation.**
 A point `x` of a fibre of the deformation category of `P` whose base is presented as `k ⊕ V` by
@@ -94,55 +94,55 @@ reduction is `P`; `Deformation.Examples.firstOrderExtension` reads that as a squ
 extension of the `k`-algebra `P` by the `P`-module `P ⊗[k] V`, with middle ring the flat algebra
 of `x` itself and reduction the structural map of the base-change square. This is that
 extension. -/
-public noncomputable def fiberFirstOrderExtension
-    (x : (ringDeformationProjection Λ k P).Fiber A)
+public noncomputable def _root_.Stacks.Deformation.Examples.fiberFirstOrderExtension
+    (x : (Examples.ringDeformationProjection Λ k P).Fiber A)
     (e : (x.val.left.base : Type w) ≃+* TrivSqZeroExt k V)
-    (hρ : ∀ r, fiberAug x r = (e r).fst) :
+    (hρ : ∀ r, Examples.fiberAug x r = (e r).fst) :
     (algebraExtensionProblem k P (P ⊗[k] V)).CompatibleExtension.{w} :=
-  letI := fiberAugAlgebra x
-  letI := fiberRedAlgebra x
-  letI := fiberBaseAlgebra x
-  letI := fiber_isScalarTower_aug x
-  letI := fiber_isScalarTower_red x
-  letI := fiber_isPushout x
-  letI := algebraOfBaseEquiv x.val.left.fiber e
-  letI := baseAlgebraOfBaseEquiv x.val.left.fiber e
-  letI := isScalarTower_baseAlgebraOfBaseEquiv x.val.left.fiber e
-  letI := flat_algebraOfBaseEquiv x.val.left.fiber e
-    (algebraMap_algebraOfBaseEquiv x.val.left.fiber e)
-  firstOrderExtension (V := V)
-    (reductionOfBaseEquiv (P := P) x.val.left.fiber e
-      (algebraMap_algebraOfBaseEquiv x.val.left.fiber e) hρ)
-    (surjective_algebraMap_of_isPushout x.val.left.fiber (fiberAug_surjective x))
-    (isFirstOrderReduction_reductionOfBaseEquiv x.val.left.fiber e
-      (algebraMap_algebraOfBaseEquiv x.val.left.fiber e) hρ)
-    (mem_kerIdeal_smul_of_algebraMap_eq_zero x.val.left.fiber e
-      (algebraMap_algebraOfBaseEquiv x.val.left.fiber e) hρ (fiberAug_surjective x))
+  letI := Examples.fiberAugAlgebra x
+  letI := Examples.fiberRedAlgebra x
+  letI := Examples.fiberBaseAlgebra x
+  letI := Examples.fiber_isScalarTower_aug x
+  letI := Examples.fiber_isScalarTower_red x
+  letI := Examples.fiber_isPushout x
+  letI := Examples.algebraOfBaseEquiv x.val.left.fiber e
+  letI := Examples.baseAlgebraOfBaseEquiv x.val.left.fiber e
+  letI := Examples.isScalarTower_baseAlgebraOfBaseEquiv x.val.left.fiber e
+  letI := Examples.flat_algebraOfBaseEquiv x.val.left.fiber e
+    (Examples.algebraMap_algebraOfBaseEquiv x.val.left.fiber e)
+  Examples.firstOrderExtension (V := V)
+    (Examples.reductionOfBaseEquiv (P := P) x.val.left.fiber e
+      (Examples.algebraMap_algebraOfBaseEquiv x.val.left.fiber e) hρ)
+    (Examples.surjective_algebraMap_of_isPushout x.val.left.fiber (Examples.fiberAug_surjective x))
+    (Examples.isFirstOrderReduction_reductionOfBaseEquiv x.val.left.fiber e
+      (Examples.algebraMap_algebraOfBaseEquiv x.val.left.fiber e) hρ)
+    (Examples.mem_kerIdeal_smul_of_algebraMap_eq_zero x.val.left.fiber e
+      (Examples.algebraMap_algebraOfBaseEquiv x.val.left.fiber e) hρ (Examples.fiberAug_surjective x))
 
 /-- **The class of a point of a fibre is the class of the extension it determines.** The class
 of `Deformation.Examples.fiberExtClass` is the class of **Stacks 0GPT** of
 `Deformation.Examples.fiberFirstOrderExtension`. -/
-public theorem fiberExtClass_eq_extClass
-    (x : (ringDeformationProjection Λ k P).Fiber A)
+public theorem _root_.Stacks.Deformation.Examples.fiberExtClass_eq_extClass
+    (x : (Examples.ringDeformationProjection Λ k P).Fiber A)
     (e : (x.val.left.base : Type w) ≃+* TrivSqZeroExt k V)
-    (hρ : ∀ r, fiberAug x r = (e r).fst) :
-    fiberExtClass x e hρ = extClass (fiberFirstOrderExtension x e hρ) := rfl
+    (hρ : ∀ r, Examples.fiberAug x r = (e r).fst) :
+    Examples.fiberExtClass x e hρ = extClass (Examples.fiberFirstOrderExtension x e hρ) := rfl
 
 /-- **The class of a point of the fibre over `k ⊕ V` is the class of the extension it
 determines**, for the canonical presentation of its base. -/
-public theorem squareZeroFiberExtClass_eq_extClass (W : FGModuleCat.{w} k)
-    (x : (ringDeformationProjection Λ k P).Fiber ((squareZeroExtensionArtinian Λ k).obj W)) :
-    squareZeroFiberExtClass W x
-      = extClass (fiberFirstOrderExtension x (fiberSquareZeroEquiv W x)
-          (fiberAug_fiberSquareZeroEquiv W x)) := rfl
+public theorem _root_.Stacks.Deformation.Examples.squareZeroFiberExtClass_eq_extClass (W : FGModuleCat.{w} k)
+    (x : (Examples.ringDeformationProjection Λ k P).Fiber ((squareZeroExtensionArtinian Λ k).obj W)) :
+    Examples.squareZeroFiberExtClass W x
+      = extClass (Examples.fiberFirstOrderExtension x (Examples.fiberSquareZeroEquiv W x)
+          (Examples.fiberAug_fiberSquareZeroEquiv W x)) := rfl
 
 /-- The middle ring of the extension determined by a point of a fibre is the flat algebra of
 that point. -/
-public theorem fiberFirstOrderExtension_B'
-    (x : (ringDeformationProjection Λ k P).Fiber A)
+public theorem _root_.Stacks.Deformation.Examples.fiberFirstOrderExtension_B'
+    (x : (Examples.ringDeformationProjection Λ k P).Fiber A)
     (e : (x.val.left.base : Type w) ≃+* TrivSqZeroExt k V)
-    (hρ : ∀ r, fiberAug x r = (e r).fst) :
-    (fiberFirstOrderExtension x e hρ).B' = x.val.left.fiber := rfl
+    (hρ : ∀ r, Examples.fiberAug x r = (e r).fst) :
+    (Examples.fiberFirstOrderExtension x e hρ).B' = x.val.left.fiber := rfl
 
 end FiberExtension
 

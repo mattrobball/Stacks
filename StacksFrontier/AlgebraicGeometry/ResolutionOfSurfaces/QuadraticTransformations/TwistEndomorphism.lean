@@ -66,8 +66,8 @@ clause of its statement.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
-open RingedSpaceModuleAdjunction (toShHomIso)
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction (toShHomIso)
 
 universe u
 
@@ -82,7 +82,7 @@ ring itself, through the structure morphism, by
 `Stacks.ProjectiveSpace.Cohomology.coeffRingEquivGlobalSections`; at `n = 1` and over a field
 that ring is the field. -/
 public theorem isField_sections_projectiveLineProj (k : Type u) [Field k] :
-    IsField Γ(projectiveLineProj k, ⊤) :=
+    IsField Γ(AlgebraicGeometry.projectiveLineProj k, ⊤) :=
   (Stacks.ProjectiveSpace.Cohomology.coeffRingEquivGlobalSections k
     1).symm.toMulEquiv.isField (Field.toIsField k)
 
@@ -96,8 +96,8 @@ nonzero element of a field is a unit. -/
 public theorem nonzeroTwistEndoIsIso (k : Type u) [Field k] : NonzeroTwistEndoIsIso k :=
   fun d ψ hψ =>
     Stacks.InvertibleEndomorphism.isIso_of_ne_zero_of_isInvertible_of_isField
-      (projectiveLineProj k) (isField_sections_projectiveLineProj k) (projectiveLineTwist k d)
-      (isInvertible_twistingSheaf_projectiveLineProj k d) ψ hψ
+      (AlgebraicGeometry.projectiveLineProj k) (isField_sections_projectiveLineProj k) (projectiveLineTwist k d)
+      (AlgebraicGeometry.isInvertible_twistingSheaf_projectiveLineProj k d) ψ hψ
 
 /-! ### The consumers, restated without the hypothesis -/
 
@@ -109,8 +109,8 @@ a morphism `f' : X' ⟶ Y'` making the square commute, the conormal comparison m
 `g^* 𝒞_{E'/Y'} ⟶ 𝒞_{E/X'}` of [Stacks, Tag 01R4] is an isomorphism as soon as it is nonzero. -/
 public theorem isIso_immersionConormalSheafMap_of_exceptionalCurvePair (k : Type u) [Field k]
     {X' Y' : Scheme.{u}} (f' : X' ⟶ Y') {D : X'.IdealSheafData} {D' : Y'.IdealSheafData}
-    {e : projectiveLineProj k ≅ D.subscheme} {e' : projectiveLineProj k ≅ D'.subscheme}
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (hE' : D'.IsExceptionalCurveOfFirstKind k e')
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme} {e' : AlgebraicGeometry.projectiveLineProj k ≅ D'.subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e)) (hE' : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D' k e'))
     (g : D.subscheme ⟶ D'.subscheme) (he : e.hom ≫ g = e'.hom)
     (comm : D.subschemeι ≫ f' = g ≫ D'.subschemeι)
     (hne : Stacks.Immersion.immersionConormalSheafMap D.subschemeι D'.subschemeι g f'
@@ -127,7 +127,7 @@ conormal modules have the same degree on `𝐏¹_k`, unconditionally.** This is
 public theorem isIso_conormalTransitivityMap_of_ne_zero_of_iso_projectiveLineTwist (k : Type u)
     [Field k] (d : ℤ) {E X' Y' : Scheme.{u}}
     (i : E ⟶ X') (j : E ⟶ Y') (f' : X' ⟶ Y') [IsImmersion i] [IsImmersion j]
-    (h : i ≫ f' = j) (ε : projectiveLineProj k ≅ E)
+    (h : i ≫ f' = j) (ε : AlgebraicGeometry.projectiveLineProj k ≅ E)
     (α : (modulePullback (toShHomIso ε).hom).obj (Stacks.Conormal.conormalSheaf j) ≅
       projectiveLineTwist k d)
     (β : (modulePullback (toShHomIso ε).hom).obj (Stacks.Conormal.conormalSheaf i) ≅
@@ -145,13 +145,13 @@ does not prove them. -/
 public theorem isZero_pullback_relativeDifferentials_of_exceptionalCurveOfFirstKind (k : Type u)
     [Field k] (hsec : ConormalSequenceSecondArrow.{u})
     {X' Y' : Scheme.{u}} (f' : X' ⟶ Y') {D : X'.IdealSheafData}
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
     (j : D.subscheme ⟶ Y') [IsImmersion j] (h : D.subschemeι ≫ f' = j)
     (α : (modulePullback (toShHomIso e).hom).obj (Stacks.Conormal.conormalSheaf j) ≅
       projectiveLineTwist k 1)
     (hne : Stacks.ConormalSequenceTwoImmersions.conormalTransitivityMap D.subschemeι j f' h ≠ 0) :
     IsZero ((Scheme.Modules.pullback D.subschemeι).obj
-      (Scheme.Hom.relativeDifferentials f')) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f')) :=
   isZero_pullback_relativeDifferentials_of_isExceptionalCurve k (nonzeroTwistEndoIsIso k) hsec
     f' hE j h α hne
 

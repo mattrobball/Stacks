@@ -67,17 +67,19 @@ cluster forces there. No constraint ties it to `u + 1`, the universe of the obje
 * [Stacks Project, Tag 03AD](https://stacks.math.columbia.edu/tag/03AD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- **The model equivalence is cocontinuous from the model to the small étale site.** It is the
@@ -107,7 +109,7 @@ model of the small étale ringed site, with
 transported structure presheaf. -/
 @[instance_reducible]
 noncomputable def hasRightDual_of_isFiniteLocallyFreeOnSite (M : Modules.{u, u} B S hS F hF)
-    (hM : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite M) :
+    (hM : SheafOfModules.IsFiniteLocallyFreeOnSite M) :
     HasRightDual M :=
   Stacks.SheafOfModules.hasRightDualOfIsFiniteLocallyFreeOnSite
     (J' := smallEtaleModelTopology B S hS F)
@@ -121,3 +123,4 @@ noncomputable def hasRightDual_of_isFiniteLocallyFreeOnSite (M : Modules.{u, u} 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

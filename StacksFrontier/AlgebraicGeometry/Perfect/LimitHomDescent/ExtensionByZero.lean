@@ -36,7 +36,7 @@ holds for the induced functors (Stacks 08BT). This file records the following co
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction ExtensionByZeroModules
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.ExtensionByZero (derivedRestriction derivedExtensionRestriction)
 open Stacks.Cohomology.PerfectComplexTriangles (mapDerivedCategoryCompIso
@@ -96,7 +96,7 @@ def restrictionExtensionIso :
       𝟭 (DerivedCategory (SheafOfModules.{u} (resRing U O))) :=
   have := isIso_jShriekAdjunction_unit U O
   (mapDerivedCategoryCompIso (jShriek U O) (jStar U O)).symm ≪≫
-    mapDerivedCategoryIsoOfNatIso _ _ (asIso (jShriekAdjunction U O).unit).symm ≪≫
+    mapDerivedCategoryIsoOfNatIso _ _ (asIso (ExtensionByZeroModules.jShriekAdjunction U O).unit).symm ≪≫
     Stacks.Homology.mapDerivedCategoryIdIso
 
 /-- Restriction to `U` is bijective on morphisms out of an extension by zero `D(j_!)N`. -/
@@ -105,7 +105,7 @@ theorem bijective_restriction_map_extension
     (F : DerivedCategory (SheafOfModules.{u} O)) :
     Function.Bijective
       (fun φ : (jShriek U O).mapDerivedCategory.obj N ⟶ F => (derivedRestriction O U).map φ) := by
-  let adj := (jShriekAdjunction U O).mapDerivedCategory
+  let adj := (CategoryTheory.Adjunction.mapDerivedCategory (ExtensionByZeroModules.jShriekAdjunction U O))
   have : IsIso adj.unit := adj.isIso_unit_of_iso (restrictionExtensionIso O U)
   have key : (fun φ : (jShriek U O).mapDerivedCategory.obj N ⟶ F =>
       (derivedRestriction O U).map φ) =

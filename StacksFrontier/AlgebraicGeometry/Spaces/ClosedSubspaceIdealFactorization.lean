@@ -83,15 +83,17 @@ closed subspace with that underlying subfunctor will do, and closedness is a pro
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The whole space as a closed subspace -/
 
@@ -110,7 +112,7 @@ theorem topClosedSubspace_coe (X : AlgebraicSpaces B S hS) :
 that subspace vanishes at the chart. -/
 private theorem definingIdealAt_eq_bot_of_mem (X : AlgebraicSpaces B S hS)
     (P : ClosedSubspaces B S hS X.obj) (U : SmallEtale B S hS X.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)]
     (h : U.obj.hom.app (op U.obj.left) (𝟙 U.obj.left) ∈ P.val.obj (op U.obj.left)) :
     definingIdealAt B S hS X P (op U) = ⊥ := by
   have h := (mem_obj_iff_definingIdealAt_le B S hS X P U (k := 𝟙 U.obj.left)).1 h
@@ -124,9 +126,9 @@ tautological point of the chart lies in it, so that ideal is killed by pullback 
 functions along the identity. -/
 theorem definingIdealAt_topClosedSubspace (X : AlgebraicSpaces B S hS)
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     definingIdealAt B S hS X (topClosedSubspace B S hS X) (op U) = ⊥ := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
   exact definingIdealAt_eq_bot_of_mem B S hS X _ U trivial
 
 /-- **A section vanishing along a covering sieve is zero.** A section of the structure sheaf
@@ -135,7 +137,7 @@ that chart vanishes is itself zero: it lies in the defining ideal of `X` as a cl
 of itself, which is the zero ideal. -/
 theorem eq_zero_of_sieve_definingIdealAt (X : AlgebraicSpaces B S hS)
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
     (s : ToType ((structureRingSheaf B S hS X).obj.obj (op U)))
     (T : Sieve U) (hT : T ∈ SmallEtale.topology B S hS X.obj U)
     (h : ∀ (W : SmallEtale B S hS X.obj) (m : W ⟶ U), T m →
@@ -159,13 +161,13 @@ right-hand side on the chart of `Y` through `Z`. -/
 theorem definingIdealAt_eq_bot_iff_le_ker_of_chartDiagram {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (Z : ClosedSubspaces B S hS Y.obj) (P : ClosedSubspaces B S hS X.obj)
     (hP : P.val = Z.val.preimage f.hom) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hdU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hdV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hdU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hdV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     definingIdealAt B S hS X P (op d.U) = ⊥ ↔
       definingIdealAt B S hS Y Z (op d.V) ≤
-        RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op).hom := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left) := hdU
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) := hdV
+        RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op).hom := by
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left) := hdU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) := hdV
   set A : BigFppfOver B S hS := (SmallEtale.toOver B S hS X.obj).obj d.U
   have hY := mem_obj_iff_definingIdealAt_le B S hS Y Z d.V (k := d.g)
   have hPiff : ∀ x : X.obj.obj (op A),
@@ -217,10 +219,10 @@ theorem exists_comp_eq_iff_forall_chartDiagram_definingIdealAt_le
     (∃ g : X ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS),
         g ≫ ObjectProperty.homMk Z.val.ι = f) ↔
       ∀ d : ChartDiagram B S hS X.obj Y.obj f.hom,
-        IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
-        IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
           definingIdealAt B S hS Y Z (op d.V) ≤
-            RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op).hom := by
+            RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op).hom := by
   constructor
   · rintro ⟨g, hg⟩ d - -
     exact definingIdealAt_le_ker_of_comp_eq B S hS Y X Z f g hg d.V d.g d.U.obj.hom d.comm.symm
@@ -231,7 +233,7 @@ theorem exists_comp_eq_iff_forall_chartDiagram_definingIdealAt_le
     have hP : P.val = Z.val.preimage f.hom := rfl
     -- the inverse image of `Z` has vanishing defining ideal on every affine chart of `X`
     have hbot : ∀ U : SmallEtale B S hS X.obj,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
         definingIdealAt B S hS X P (op U) = ⊥ := by
       intro U hUaff
       refine le_antisymm (fun s hs ↦ (Submodule.mem_bot _).2 ?_) bot_le
@@ -293,13 +295,14 @@ theorem range_le_iff_forall_chartDiagram_definingIdealAt_le
     {X Y : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS Y.obj) (f : X ⟶ Y) :
     Subfunctor.range f.hom ≤ Z.val ↔
       ∀ d : ChartDiagram B S hS X.obj Y.obj f.hom,
-        IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
-        IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
           definingIdealAt B S hS Y Z (op d.V) ≤
-            RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op).hom :=
+            RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op).hom :=
   (exists_comp_eq_iff_range_le B S hS Z f).symm.trans
     (exists_comp_eq_iff_forall_chartDiagram_definingIdealAt_le B S hS Z f)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

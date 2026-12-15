@@ -63,15 +63,17 @@ square is cartesian by construction
 * [Stacks Project, Tag 0GMK](https://stacks.math.columbia.edu/tag/0GMK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The chosen presentation `𝒳 ≃ [U/R]` of an algebraic stack by a smooth groupoid in algebraic
 spaces (Stacks 04T3) from which its normalization is built. -/
@@ -84,7 +86,7 @@ Stacks 0GMI satisfies the conditions of Stacks 0BB1.** Its atlas `U ⟶ 𝒳` is
 and condition (3) of Stacks 0GMI applies to it. -/
 theorem hasLocallyFiniteIrreducibleComponents_objects (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} =>
+      (fun X : AlgebraicGeometry.Scheme.{u} =>
         ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) 𝒳)
     (P : GroupoidPresentation B S hS 𝒳.val.val) :
     Space.HasLocallyFiniteIrreducibleComponents B S hS P.groupoid.objects.obj := by
@@ -100,7 +102,7 @@ theorem hasLocallyFiniteIrreducibleComponents_objects (𝒳 : AlgebraicStacks.{u
 /-- The normalized groupoid `(U^ν, R^ν, s^ν, t^ν, c^ν)` of the chosen presentation. -/
 noncomputable def normalizationGroupoidOf (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} =>
+      (fun X : AlgebraicGeometry.Scheme.{u} =>
         ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) 𝒳) :
     NormalizationGroupoid B S hS (normalizationPresentation 𝒳).groupoid :=
   normalizationGroupoid (normalizationPresentation 𝒳).smooth
@@ -111,7 +113,7 @@ Stacks 0GMI: the quotient stack `[U^ν/R^ν]` of the normalized groupoid of a pr
 algebraic stack by Stacks 04TK. -/
 noncomputable def normalizationStack (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} =>
+      (fun X : AlgebraicGeometry.Scheme.{u} =>
         ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) 𝒳) :
     AlgebraicStacks.{u, w} B S hS :=
   smoothQuotientAlgebraicStack.{u, w} (normalizationGroupoidOf 𝒳 h𝒳).smooth
@@ -129,7 +131,7 @@ smoothness are those of `AlgebraicGeometry.Stack.normalizationGroupoid`. -/
 @[stacks 0GMK]
 noncomputable def normalization (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} =>
+      (fun X : AlgebraicGeometry.Scheme.{u} =>
         ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) 𝒳) :
     normalizationStack 𝒳 h𝒳 ⟶ 𝒳 :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
@@ -145,3 +147,4 @@ noncomputable def normalization (𝒳 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

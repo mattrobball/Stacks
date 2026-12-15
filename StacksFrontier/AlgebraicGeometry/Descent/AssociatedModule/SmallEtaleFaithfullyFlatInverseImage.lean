@@ -41,15 +41,17 @@ Stacks 08H8, that `ε^*𝓕 = 0` forces `𝓕 = 0`.
 * [Stacks Project, Tag 08H8](https://stacks.math.columbia.edu/tag/08H8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The restriction `𝒪_S(f(V)) ⟶ Γ(V, 𝒪_V)` is faithfully flat on the affine-image
 covering.**  At a member of `AlgebraicGeometry.SmallEtale.affineImageCover` the image open is
@@ -85,3 +87,4 @@ public theorem locallyFaithfullyFlat_imageSectionsRestriction :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

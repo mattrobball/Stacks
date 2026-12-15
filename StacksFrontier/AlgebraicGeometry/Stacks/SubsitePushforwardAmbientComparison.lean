@@ -62,9 +62,10 @@ restriction of `ℱ`, and the three identifications compose with no transport.
 * [Stacks Project, Tag 07AU](https://stacks.math.columbia.edu/tag/07AU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.SubsitePushforward
 
@@ -76,7 +77,7 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.
   {𝒴 : Type u₃} [Category.{v₃} 𝒴]
 
 variable (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴) (P : ObjectProperty 𝒳)
-  (c : p𝒴.ChoiceOfPullbacks) {Q : ObjectProperty 𝒴} (y : Q.FullSubcategory)
+  (c : (Functor.ChoiceOfPullbacks p𝒴)) {Q : ObjectProperty 𝒴} (y : Q.FullSubcategory)
 
 /-- **The projection `pr : V ×_{y, 𝒴} 𝒳 ⥤ 𝒳`** of the 2-fibre product, the one of which
 `CategoryTheory.SubsitePushforward.primedProjection` is the restriction. -/
@@ -126,7 +127,7 @@ The identification is the formula of **Stacks 07AU** at `f'`, followed by the co
 global sections over the primed 2-fibre product with those over the whole 2-fibre product,
 followed by the formula of **Stacks 06W6** at `f`. -/
 def primedPushforwardAmbientEquiv {Q : ObjectProperty 𝒴}
-    (hPQ : ∀ x : P.FullSubcategory, Q (f.obj x.obj)) (h𝒴 : p𝒴.IsFiberedInGroupoids)
+    (hPQ : ∀ x : P.FullSubcategory, Q (f.obj x.obj)) (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
     (hf : f ⋙ p𝒴 = p𝒳) (y : Q.FullSubcategory) (ℱ : 𝒳ᵒᵖ ⥤ Type w)
     (J : GrothendieckTopology (ambientTwoFibreProduct p𝒳 p𝒴 f c y))
     (hℱ : Presieve.IsSheaf J ((ambientProjection p𝒳 p𝒴 f c y).op ⋙ ℱ))
@@ -146,10 +147,11 @@ def primedPushforwardAmbientEquiv {Q : ObjectProperty 𝒴}
 end CategoryTheory.SubsitePushforward
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w a
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace FlatFppf
 
@@ -159,22 +161,22 @@ variable {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 /-- The flat objects of the 2-fibre product `V ×_{y, 𝒴} 𝒳`, read as a property of its
 objects. -/
 abbrev primedObjectProperty (y : FlatFppf B S hS 𝒴) :
-    ObjectProperty (SubsitePushforward.ambientTwoFibreProduct 𝒳.val.val.p 𝒴.val.val.p
+    ObjectProperty (CategoryTheory.SubsitePushforward.ambientTwoFibreProduct 𝒳.val.val.p 𝒴.val.val.p
       f.hom.hom.toFunctor (ambientChoiceOfPullbacks B S hS 𝒴) y) :=
-  SubsitePushforward.primedProperty 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+  CategoryTheory.SubsitePushforward.primedProperty 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
     (flatObject B S hS 𝒳.val) (ambientChoiceOfPullbacks B S hS 𝒴) y
 
 /-- The 2-fibre product `V ×_{y, 𝒴} 𝒳` of which
 `AlgebraicGeometry.Stack.FlatFppf.primedTwoFibreProduct` is the full subcategory of the objects
 whose `𝒳`-component is flat. -/
 abbrev ambientTwoFibreProduct (y : FlatFppf B S hS 𝒴) :=
-  SubsitePushforward.ambientTwoFibreProduct 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+  CategoryTheory.SubsitePushforward.ambientTwoFibreProduct 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
     (ambientChoiceOfPullbacks B S hS 𝒴) y
 
 /-- The projection `pr : V ×_{y, 𝒴} 𝒳 ⥤ 𝒳` of the 2-fibre product to the objects of `𝒳`. -/
 abbrev ambientProjection (y : FlatFppf B S hS 𝒴) :
     ambientTwoFibreProduct B S hS f y ⥤ 𝒳.val.val.obj :=
-  SubsitePushforward.ambientProjection 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+  CategoryTheory.SubsitePushforward.ambientProjection 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
     (ambientChoiceOfPullbacks B S hS 𝒴) y
 
 /-- **Assertion (b) of Stacks 07AT for the flat-fppf site, at one flat object `y` of `𝒴` and for
@@ -201,7 +203,7 @@ def primedPushforwardAmbientEquiv (y : FlatFppf B S hS 𝒴)
     (((primedSiteFunctor B S hS f hf).op.ran.obj
         ((inclusion B S hS 𝒳).op ⋙ ℱ)).obj (op y)) ≃
       ((f.hom.hom.toFunctor.op.ran.obj ℱ).obj (op y.obj)) :=
-  SubsitePushforward.primedPushforwardAmbientEquiv 𝒳.val.val.p 𝒴.val.val.p
+  CategoryTheory.SubsitePushforward.primedPushforwardAmbientEquiv 𝒳.val.val.p 𝒴.val.val.p
     f.hom.hom.toFunctor (flatObject B S hS 𝒳.val) (ambientChoiceOfPullbacks B S hS 𝒴)
     (flatObject_map B S hS f hf) 𝒴.val.isFiberedInGroupoids f.hom.hom.w y ℱ J hℱ hfac hconn
 
@@ -215,22 +217,22 @@ variable {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 /-- The smooth objects of the 2-fibre product `V ×_{y, 𝒴} 𝒳`, read as a property of its
 objects. -/
 abbrev primedObjectProperty (y : LisseEtale.{u, w} B S hS 𝒴) :
-    ObjectProperty (SubsitePushforward.ambientTwoFibreProduct 𝒳.val.val.p 𝒴.val.val.p
+    ObjectProperty (CategoryTheory.SubsitePushforward.ambientTwoFibreProduct 𝒳.val.val.p 𝒴.val.val.p
       f.hom.hom.toFunctor (ambientChoiceOfPullbacks B S hS 𝒴) y) :=
-  SubsitePushforward.primedProperty 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+  CategoryTheory.SubsitePushforward.primedProperty 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
     (smoothObject.{u, w} B S hS 𝒳) (ambientChoiceOfPullbacks B S hS 𝒴) y
 
 /-- The 2-fibre product `V ×_{y, 𝒴} 𝒳` of which
 `AlgebraicGeometry.Stack.LisseEtale.primedTwoFibreProduct` is the full subcategory of the objects
 whose `𝒳`-component is smooth. -/
 abbrev ambientTwoFibreProduct (y : LisseEtale.{u, w} B S hS 𝒴) :=
-  SubsitePushforward.ambientTwoFibreProduct 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+  CategoryTheory.SubsitePushforward.ambientTwoFibreProduct 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
     (ambientChoiceOfPullbacks B S hS 𝒴) y
 
 /-- The projection `pr : V ×_{y, 𝒴} 𝒳 ⥤ 𝒳` of the 2-fibre product to the objects of `𝒳`. -/
 abbrev ambientProjection (y : LisseEtale.{u, w} B S hS 𝒴) :
     ambientTwoFibreProduct B S hS f y ⥤ 𝒳.val.val.obj :=
-  SubsitePushforward.ambientProjection 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+  CategoryTheory.SubsitePushforward.ambientProjection 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
     (ambientChoiceOfPullbacks B S hS 𝒴) y
 
 /-- **Assertion (b) of Stacks 07AT for the lisse-étale site, at one smooth object `y` of `𝒴` and
@@ -257,7 +259,7 @@ def primedPushforwardAmbientEquiv (y : LisseEtale.{u, w} B S hS 𝒴)
     (((primedSiteFunctor.{u, w} B S hS f hf).op.ran.obj
         ((inclusion.{u, w} B S hS 𝒳).op ⋙ ℱ)).obj (op y)) ≃
       ((f.hom.hom.toFunctor.op.ran.obj ℱ).obj (op y.obj)) :=
-  SubsitePushforward.primedPushforwardAmbientEquiv 𝒳.val.val.p 𝒴.val.val.p
+  CategoryTheory.SubsitePushforward.primedPushforwardAmbientEquiv 𝒳.val.val.p 𝒴.val.val.p
     f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳) (ambientChoiceOfPullbacks B S hS 𝒴)
     (smoothObject_map.{u, w} B S hS f hf) 𝒴.val.isFiberedInGroupoids f.hom.hom.w y ℱ J hℱ hfac
     hconn
@@ -267,3 +269,4 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

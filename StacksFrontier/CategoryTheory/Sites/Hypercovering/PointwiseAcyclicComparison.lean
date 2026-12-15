@@ -80,7 +80,7 @@ which applies to every bounded below complex rather than to a single sheaf.
 open CategoryTheory CategoryTheory.Limits Opposite ComplexShape Simplicial
 
 /-- A quasi-isomorphism of complexes becomes invertible in `D⁺`, viewed as a morphism of `K⁺`. -/
-private lemma isIso_plusQh_map_homMk_quotient_map {A : Type*} [Category A] [Abelian A]
+private lemma _root_.Stacks.isIso_plusQh_map_homMk_quotient_map {A : Type*} [Category A] [Abelian A]
     [HasDerivedCategory A] {X Y : CochainComplex A ℤ} (φ : X ⟶ Y)
     [QuasiIso φ]
     (hX : HomotopyCategory.plus A ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj X))
@@ -110,11 +110,11 @@ The unit `α : G ⟶ Qh ⋙ RG` of the right derived functor is invertible at `I
 injective terms, and at `M[0]`, because `M` is right acyclic; and `RG(Qh(φ))` is invertible
 because `φ` is a quasi-isomorphism.  Naturality of `α` along `φ` then makes `G(φ)` invertible in
 `D⁺(B)`, hence a quasi-isomorphism. -/
-lemma quasiIso_mapHomologicalComplex_of_rightAcyclic_resolution (G : A ⥤ B) [G.Additive]
+lemma _root_.Stacks.CategoryTheory.Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic_resolution (G : A ⥤ B) [G.Additive]
     {M : A} {I : CochainComplex A ℤ} (n : ℤ) [I.IsStrictlyGE n]
     (hinj : ∀ p : ℤ, Injective (I.X p))
     (φ : (HomologicalComplex.single A (ComplexShape.up ℤ) 0).obj M ⟶ I) [QuasiIso φ]
-    (hM : G.rightAcyclic M) :
+    (hM : (Stacks.CategoryTheory.Functor.rightAcyclic G M)) :
     QuasiIso ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) := by
   let Y : HomotopyCategory.Plus A :=
     ⟨(HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I,
@@ -127,7 +127,7 @@ lemma quasiIso_mapHomologicalComplex_of_rightAcyclic_resolution (G : A ⥤ B) [G
     ((HomotopyCategory.Plus.singleFunctor A 0).obj M)) := hM
   have h2 : IsIso (((G.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A)).app Y) := inferInstance
-  have h3 : IsIso (DerivedCategory.Plus.Qh.map a) := isIso_plusQh_map_homMk_quotient_map φ _ _
+  have h3 : IsIso (DerivedCategory.Plus.Qh.map a) := Stacks.isIso_plusQh_map_homMk_quotient_map φ _ _
   have h4 : IsIso ((DerivedCategory.Plus.Qh ⋙
       (G.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerived
         DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A)).map a) := by
@@ -171,26 +171,26 @@ quasi-isomorphism on every *row* is a quasi-isomorphism on total complexes.
 The column form is `Stacks.CategoryTheory.Hypercovering.quasiIso_total_map_of_bounded`; it is
 applied here to the flipped morphism, where the two bounds exchange roles, and transported back
 along `totalFlipIso_naturality`. -/
-lemma quasiIso_total_map_of_bounded_flip
+lemma _root_.Stacks.StacksDraft.TotalComplexQuasiIso.quasiIso_total_map_of_bounded_flip
     {Z Z' : HomologicalComplex₂ A (up ℤ) (up ℤ)} (f : Z ⟶ Z') (a b : ℤ)
     (hq : ∀ p q, q < b → IsZero ((Z.X p).X q))
     (hp : ∀ p, p < a → IsZero (Z.X p))
     (hq' : ∀ p q, q < b → IsZero ((Z'.X p).X q))
     (hp' : ∀ p, p < a → IsZero (Z'.X p))
     [Z.HasTotal (up ℤ)] [Z'.HasTotal (up ℤ)]
-    (hf : ∀ q, QuasiIso ((flipHom f).f q)) :
+    (hf : ∀ q, QuasiIso ((Stacks.StacksDraft.TotalComplexQuasiIso.flipHom f).f q)) :
     QuasiIso (HomologicalComplex₂.total.map f (up ℤ)) := by
-  have hflip : QuasiIso (HomologicalComplex₂.total.map (flipHom f) (up ℤ)) := by
-    refine Stacks.CategoryTheory.Hypercovering.quasiIso_total_map_of_bounded (flipHom f) b a
+  have hflip : QuasiIso (HomologicalComplex₂.total.map (Stacks.StacksDraft.TotalComplexQuasiIso.flipHom f) (up ℤ)) := by
+    refine Stacks.CategoryTheory.Hypercovering.quasiIso_total_map_of_bounded (Stacks.StacksDraft.TotalComplexQuasiIso.flipHom f) b a
       (fun p q hqa ↦ (HomologicalComplex.eval A (up ℤ) p).map_isZero (hp q hqa))
       (fun p hpb ↦ Stacks.CategoryTheory.Hypercovering.isZero_complex_of_components _
         (fun q ↦ hq q p hpb))
       (fun p q hqa ↦ (HomologicalComplex.eval A (up ℤ) p).map_isZero (hp' q hqa))
       (fun p hpb ↦ Stacks.CategoryTheory.Hypercovering.isZero_complex_of_components _
         (fun q ↦ hq' q p hpb)) hf
-  have h1 : QuasiIso (HomologicalComplex₂.total.map (flipHom f) (up ℤ) ≫
+  have h1 : QuasiIso (HomologicalComplex₂.total.map (Stacks.StacksDraft.TotalComplexQuasiIso.flipHom f) (up ℤ) ≫
       (Z'.totalFlipIso (up ℤ)).hom) := quasiIso_comp _ _
-  rw [totalFlipIso_naturality f] at h1
+  rw [Stacks.StacksDraft.TotalComplexQuasiIso.totalFlipIso_naturality f] at h1
   exact quasiIso_of_comp_left (Z.totalFlipIso (up ℤ)).hom _
 
 end StacksDraft.TotalComplexQuasiIso
@@ -248,7 +248,7 @@ lemma quasiIso_hypercoverRow_map (m : ℤ) [I.IsStrictlyGE m]
     (hinj : ∀ p : ℤ, Injective (I.X p))
     (φ : (HomologicalComplex.single _ (up ℤ) 0).obj F ⟶ I) [QuasiIso φ]
     (hac : ∀ (n : ℕ) (i : (K.obj (op ⦋n⦌)).I),
-      (sheafSectionsFunctor.{w} J ((K.obj (op ⦋n⦌)).obj i).left).rightAcyclic F)
+      (Functor.rightAcyclic (sheafSectionsFunctor.{w} J ((K.obj (op ⦋n⦌)).obj i).left) F))
     (n : ℤ) :
     QuasiIso (((hypercoverRowFunctor J U K n).mapHomologicalComplex (up ℤ)).map φ) := by
   by_cases hn : 0 ≤ n
@@ -295,7 +295,7 @@ lemma quasiIso_hypercoverTotalCochainFunctor_map (m : ℤ) [I.IsStrictlyGE m]
     (hinj : ∀ p : ℤ, Injective (I.X p))
     (φ : (HomologicalComplex.single _ (up ℤ) 0).obj F ⟶ I) [QuasiIso φ]
     (hac : ∀ (n : ℕ) (i : (K.obj (op ⦋n⦌)).I),
-      (sheafSectionsFunctor.{w} J ((K.obj (op ⦋n⦌)).obj i).left).rightAcyclic F) :
+      (Functor.rightAcyclic (sheafSectionsFunctor.{w} J ((K.obj (op ⦋n⦌)).obj i).left) F)) :
     QuasiIso ((hypercoverTotalCochainFunctor J U K).map φ) := by
   have hI : I.IsStrictlyGE (min 0 m) := I.isStrictlyGE_of_ge (min 0 m) m (by omega)
   have hF : CochainComplex.IsStrictlyGE ((HomologicalComplex.single
@@ -342,7 +342,7 @@ of the unit along `φ` reduces the claim to the invertibility of `Θ(φ)`, which
 lemma isIso_hypercoverRightDerivedUnit_app_single
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w})
     (hac : ∀ (n : ℕ) (i : (K.obj (op ⦋n⦌)).I),
-      (sheafSectionsFunctor.{w} J ((K.obj (op ⦋n⦌)).obj i).left).rightAcyclic F) :
+      (Functor.rightAcyclic (sheafSectionsFunctor.{w} J ((K.obj (op ⦋n⦌)).obj i).left) F)) :
     IsIso ((hypercoverRightDerivedUnit J U K).app
       ((HomotopyCategory.Plus.singleFunctor
         (Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) 0).obj F)) := by
@@ -399,7 +399,7 @@ members of the hypercovering**, with the hypothesis in the form
 lemma isIso_hypercoverComparisonMap_app_of_rightAcyclic (hK : IsHypercovering J K)
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max u v w})
     (hac : ∀ (n : ℕ) (i : (K.obj (op ⦋n⦌)).I),
-      (sheafSectionsFunctor.{w} J ((K.obj (op ⦋n⦌)).obj i).left).rightAcyclic F) :
+      (Functor.rightAcyclic (sheafSectionsFunctor.{w} J ((K.obj (op ⦋n⦌)).obj i).left) F)) :
     IsIso ((hypercoverComparisonMap J U K hK).app F) := by
   have hunit := isIso_hypercoverRightDerivedUnit_app_single J U K F hac
   have hcmp : IsIso (derivedSectionsToHypercoverRightDerived J U K hK) :=

@@ -31,9 +31,10 @@ self-equivalence of the category of finite-length modules.
 * `Dualizing.matlisDualFiniteLengthFunctor` sends `N` to `Hom_A(N, E)[0]`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
@@ -246,7 +247,7 @@ private lemma annihilator_le_ext_annihilator
     (K : DerivedCategory (ModuleCat.{max v u} A)) (i : ℤ) :
     Module.annihilator A M ≤
       Module.annihilator A
-        (DerivedCategory.Ext
+        (CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
             (ModuleCat.of A M)) K i) := by
   intro a ha
@@ -277,7 +278,7 @@ private lemma ext_support_subset
     (M : Type (max v u)) [AddCommGroup M] [Module A M] [Module.Finite A M]
     (K : DerivedCategory (ModuleCat.{max v u} A)) (i : ℤ) :
     Module.support A
-        (DerivedCategory.Ext
+        (CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
             (ModuleCat.of A M)) K i) ⊆ Module.support A M := by
   intro p hp
@@ -328,11 +329,11 @@ private lemma finiteLength_ext_of_finiteLength
     (K : DerivedCategory (ModuleCat.{max v u} A)) (i : ℤ)
     (hM : IsFiniteLength A M)
     [Module.Finite A
-      (DerivedCategory.Ext
+      (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A M)) K i)] :
     IsFiniteLength A
-      (DerivedCategory.Ext
+      (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A M)) K i) := by
   let : IsNoetherian A M := isNoetherian_of_isFiniteLength hM
@@ -347,7 +348,7 @@ private lemma finiteLength_ext_into_dualizing
     (hK : IsDualizingComplex K) (i : ℤ)
     (hM : IsFiniteLength A M) :
     IsFiniteLength A
-      (DerivedCategory.Ext
+      (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A M)) K i) := by
   let : IsNoetherian A M := isNoetherian_of_isFiniteLength hM
@@ -359,7 +360,7 @@ private lemma finiteLength_ext_into_dualizing
   have hH := dualizingDerivedHom_finiteCohomology A K hK X hX i
   let e := extIntoOmegaAtLinearEquiv A K i (ModuleCat.of A M)
   have : Module.Finite A
-      (DerivedCategory.Ext X K i) :=
+      (CategoryTheory.DerivedCategory.Ext X K i) :=
     Module.Finite.equiv e.symm
   exact finiteLength_ext_of_finiteLength A M K i hM
 
@@ -813,3 +814,4 @@ private lemma finiteLength_over_artinian_quotient
 end Dualizing
 
 end
+end Stacks

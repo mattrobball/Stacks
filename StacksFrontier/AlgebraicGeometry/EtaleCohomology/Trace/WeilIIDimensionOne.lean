@@ -39,7 +39,7 @@ On `D(g)` itself the weight bound is the curve case on opens of the affine line
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -47,16 +47,16 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable {B : BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   {k : Type u} [Field k] [Fintype k] {kbar : Type u} [Field kbar] [Algebra k kbar]
   {p q : ℕ} [Fact p.Prime] [CharP k p] {hcard : Fintype.card k = p ^ q} {ι : ℚ_[ℓ] →+* ℂ}
@@ -64,9 +64,9 @@ variable {B : BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
 /-- **The weight bound along a surjective closed immersion**: if `Z ⟶ X` is a surjective closed
 immersion (for instance the reduction of `X`), the weight bound on `Z` gives the weight bound on
 `X`, given the finite dimensionality of the cohomology of `Z`. -/
-theorem LAdicSheaf.satisfiesWeightBound_of_surjective {X : B.Scheme} [IsNoetherian X.obj]
+theorem LAdicSheaf.satisfiesWeightBound_of_surjective {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj]
     (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-    {Z : B.Scheme} [IsNoetherian Z.obj] (iZ : Z ⟶ X) [IsClosedImmersion (B.inclusion.map iZ)]
+    {Z : B.Scheme} [AlgebraicGeometry.IsNoetherian Z.obj] (iZ : Z ⟶ X) [IsClosedImmersion (B.inclusion.map iZ)]
     (hsurj : Function.Surjective (B.inclusion.map iZ).base)
     (hfinZ : LAdicSheaf.HasFiniteCompactSupportCohomology B ℓ kbar Z (B.inclusion.map iZ ≫ f))
     (hZ : LAdicSheaf.SatisfiesWeightBound B ℓ kbar p q hcard ι Z (B.inclusion.map iZ ≫ f)) :
@@ -92,25 +92,25 @@ projective compactification `Ū` of `U` with a finite `Ū ⟶ V̄` over a compac
 `isCharpolyNormMixedOfWeightLE_rationalGeometricCompactlySupportedFrobenius_iff_of_integral`),
 and on the curve `U` one compactification suffices
 (`Stacks.EtaleCohomology.LAdicSheaf.satisfiesWeightBound_of_isCurve`). -/
-theorem LAdicSheaf.satisfiesWeightBound_of_finite_etale {U V : B.Scheme} [IsNoetherian U.obj]
-    [IsNoetherian V.obj] [ConnectedSpace U.obj] (fV : V.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fV]
-    [QuasiCompact fV] [IsSeparated fV] [IsCurve k fV] [Smooth fV] (π : U ⟶ V)
+theorem LAdicSheaf.satisfiesWeightBound_of_finite_etale {U V : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj]
+    [AlgebraicGeometry.IsNoetherian V.obj] [ConnectedSpace U.obj] (fV : V.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fV]
+    [QuasiCompact fV] [IsSeparated fV] [AlgebraicGeometry.IsCurve k fV] [Smooth fV] (π : U ⟶ V)
     [IsFinite (B.inclusion.map π)] [Etale (B.inclusion.map π)]
     [LocallyOfFiniteType (B.inclusion.map π ≫ fV)] [QuasiCompact (B.inclusion.map π ≫ fV)]
-    [IsSeparated (B.inclusion.map π ≫ fV)] (jV : CompactificationOf (Over.mk fV))
+    [IsSeparated (B.inclusion.map π ≫ fV)] (jV : AlgebraicGeometry.CompactificationOf (Over.mk fV))
     (hfin : LAdicSheaf.HasFiniteCompactSupportCohomology B ℓ kbar U (B.inclusion.map π ≫ fV))
     (hV : LAdicSheaf.SatisfiesWeightBound B ℓ kbar p q hcard ι V fV) :
     LAdicSheaf.SatisfiesWeightBound B ℓ kbar p q hcard ι U (B.inclusion.map π ≫ fV) := by
   set π' := B.inclusion.map π
-  have hjV := CompactificationOf.immersion_toBase jV
+  have hjV := AlgebraicGeometry.CompactificationOf.immersion_toBase jV
   have : ConnectedSpace (B.inclusion.obj U) := ‹ConnectedSpace U.obj›
-  let C := (nonempty_coverCompactification k fV jV.toBase jV.immersion hjV π').some
+  let C := (AlgebraicGeometry.nonempty_coverCompactification k fV jV.toBase jV.immersion hjV π').some
   have hW : C.j ≫ C.q = π' ≫ fV := C.j_comp_q fV hjV
-  let j₀ : CompactificationOf (Over.mk (π' ≫ fV)) :=
+  let j₀ : AlgebraicGeometry.CompactificationOf (Over.mk (π' ≫ fV)) :=
     ⟨StructuredArrow.mk (Y := Over.mk C.q)
       (Over.homMk (U := Over.mk (π' ≫ fV)) (V := Over.mk C.q) C.j hW),
       ⟨C.isOpenImmersion, C.isProper⟩⟩
-  have : IsCurve k (π' ≫ fV) := isCurve_comp_of_isFinite_of_etale k fV π'
+  have : AlgebraicGeometry.IsCurve k (π' ≫ fV) := AlgebraicGeometry.isCurve_comp_of_isFinite_of_etale k fV π'
   refine LAdicSheaf.satisfiesWeightBound_of_isCurve U (π' ≫ fV) j₀ hfin
     fun F w hl hm hr i _ => ?_
   have hF := LAdicSheaf.isFiniteTypeLocallyConstant_level_of_isLisse F hl
@@ -131,14 +131,14 @@ theorem LAdicSheaf.satisfiesWeightBound_of_finite_etale {U V : B.Scheme} [IsNoet
 case of Weil II on such opens (`Stacks.EtaleCohomology.WeilIICurveBoundOpenAffineLine`) and the
 correspondence between lisse sheaves and representations. -/
 theorem LAdicSheaf.satisfiesWeightBound_of_weilIICurveBoundOpenAffineLine
-    (hcurve : WeilIICurveBoundOpenAffineLine.{u}) (U : B.Scheme) [IsNoetherian U.obj]
+    (hcurve : WeilIICurveBoundOpenAffineLine.{u}) (U : B.Scheme) [AlgebraicGeometry.IsNoetherian U.obj]
     [ConnectedSpace U.obj] (f : U.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f]
-    [IsSeparated f] [SmoothOfRelativeDimension 1 f] [IsAffine U.obj]
+    [IsSeparated f] [SmoothOfRelativeDimension 1 f] [AlgebraicGeometry.IsAffine U.obj]
     (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e]
     (he : e ≫ Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) = f)
     [IsAlgClosure k kbar]
     [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
-    (hℓ : ℓ ≠ p) (x : GeometricPoint U.obj) :
+    (hℓ : ℓ ≠ p) (x : AlgebraicGeometry.GeometricPoint U.obj) :
     LAdicSheaf.SatisfiesWeightBound B ℓ kbar p q hcard ι U f :=
   LAdicSheaf.satisfiesWeightBound_of_forall_representationSheaf U f x
     fun j _ ρ hρ w hm hr i _ => hcurve B U ℓ k f e he j kbar p q hcard hℓ x ρ hρ ι w hm hr i

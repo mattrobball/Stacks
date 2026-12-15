@@ -29,8 +29,8 @@ This is the second part of `StacksFrontier.RingTheory.Smoothing.InseparableResid
 
 namespace Stacks.Smoothing
 
-open IsLocalRing MvPolynomial
-open scoped TensorProduct
+open _root_.IsLocalRing _root_.MvPolynomial
+open scoped _root_.TensorProduct
 
 /-! ### Stacks 07FG -/
 
@@ -276,7 +276,7 @@ private lemma eval₂_of_add {A Λ : Type*} [CommSemiring A] [CommRing Λ] {d : 
     rw [MvPolynomial.notMem_support_iff.mp h, hD0, zero_mul]
   · simp
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-! ### The Jacobi–Zariski step -/
 
@@ -584,7 +584,7 @@ theorem exists_section_mem_coefficientStage {p : ℕ} [Fact p.Prime] {k K : Type
           rw [MvPolynomial.eval₂_comp_left π,
             show π.comp (σ.comp F.val.toRingHom) = F.val.toRingHom from
               RingHom.ext fun c => hπσ _,
-            show (⇑π ∘ x) = (fun _ : Fin d => (0 : K)) from funext fun i => by
+            show (⇑π ∘ x) = (fun _ : Fin d => (0 : K)) from _root_.funext fun i => by
               rw [Function.comp_apply, ← RingHom.mem_ker, ← hx]
               exact Ideal.subset_span ⟨i, rfl⟩,
             ← MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂Hom_zero'_apply,

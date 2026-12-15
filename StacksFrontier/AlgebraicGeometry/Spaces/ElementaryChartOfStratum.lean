@@ -27,15 +27,17 @@ into `V_p`. This is step (e) of the proof of absolute Noetherian approximation, 
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ElementaryChart
 
@@ -47,7 +49,7 @@ the open immersion `U ⟶ X`. -/
 noncomputable def ofStratum {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFppfOver B S hS}
     (f : yoneda.obj V ⟶ X)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
     (het : IsEtale B S hS f) (U T : Subfunctor X) (hU : IsOpenSubspace B S hS U)
     (hT : IsClosedSubspace B S hS T)
     (hrange : Set.range (pointsMap B S hS T.toFunctor T.ι) =
@@ -75,3 +77,4 @@ end ElementaryChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -73,7 +73,7 @@ theorem cycleAssociatedToClosedSubscheme_apply_eq_of_ideal_eq (I J : M.IdealShea
 private theorem ker_comap_subschemeι_comp_of_le {M : Scheme.{u}} (Zb K : M.IdealSheafData)
     (hZK : Zb ≤ K) : ((K.comap Zb.subschemeι).subschemeι ≫ Zb.subschemeι).ker = K := by
   rw [← Scheme.IdealSheafData.map_ker, Scheme.IdealSheafData.ker_subschemeι,
-    Scheme.IdealSheafData.map_comap_subschemeι, sup_eq_right.2 hZK]
+    AlgebraicGeometry.Scheme.IdealSheafData.map_comap_subschemeι, sup_eq_right.2 hZK]
 
 /-- The cycle of `K ∩ Z ⊆ Z ⊆ M` is the cycle of `K ⊆ M` when `K ⊆ Z`. -/
 theorem cycleAssociatedToClosedSubscheme_comap_subschemeι (Zb K : M.IdealSheafData)
@@ -122,7 +122,7 @@ theorem map_comap_of_isClosedImmersion {T M : Scheme.{u}} (i : T ⟶ M) [IsClose
         rw [i.toImage_imageι]
     _ = i.ker ⊔ J := by
         rw [Scheme.IdealSheafData.comap_comp, Scheme.IdealSheafData.map_comp,
-          Scheme.IdealSheafData.map_comap_of_isIso, Scheme.IdealSheafData.map_comap_subschemeι]
+          AlgebraicGeometry.Scheme.IdealSheafData.map_comap_of_isIso, AlgebraicGeometry.Scheme.IdealSheafData.map_comap_subschemeι]
 
 /-- Inverse image of ideal sheaves preserves binary suprema. -/
 theorem comap_sup_ideal {T M : Scheme.{u}} (f : T ⟶ M) (I J : M.IdealSheafData) :
@@ -209,7 +209,7 @@ abbrev bSection : Γ(bModule DY DZ hZY, ⊤) :=
     (Stacks.Divisors.divisorSheafGlobalSection (divisorStrict DY))
 
 /-- The parameter `t⁻¹` of `M`. -/
-abbrev aSection : Γ(Scheme.unitModule (deformationSpace (idealZX DZ)), ⊤) :=
+abbrev aSection : Γ(AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)), ⊤) :=
   paramGlobal (idealZX DZ)
 
 omit [Stacks.Divisors.IsEffectiveCartierDivisor DZ] in
@@ -273,9 +273,9 @@ theorem inv_innerLift_comp :
 
 /-! #### δ-dimensions -/
 
-variable [IsIntegral X]
+variable [AlgebraicGeometry.IsIntegral X]
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- `M = D(Z ⊆ X)` has δ-dimension at most `n + 1` when `X` has δ-dimension `n`. -/
 theorem schemeDeltaDimension_defBase {n : ℤ} (hn : schemeDeltaDimension C sX = (n : EInt)) :
     schemeDeltaDimension C (defBase C sX DZ) ≤ ((n - 1 + 1 + 1 : ℤ) : EInt) := by
@@ -311,34 +311,34 @@ theorem schemeDeltaDimension_inner {n : ℤ} (hn : schemeDeltaDimension C sX = (
         rw [← Category.assoc, nestedInnerMap_toBase, Category.assoc])]
   exact h2
 
-omit [Stacks.Divisors.IsEffectiveCartierDivisor DZ] [IsIntegral X] in
+omit [Stacks.Divisors.IsEffectiveCartierDivisor DZ] [AlgebraicGeometry.IsIntegral X] in
 /-- `D(Z ⊆ Y)` meets `Z(t⁻¹)` in an effective Cartier divisor. -/
 theorem isEffectiveCartierDivisor_inter_innerIdeal :
     Stacks.Divisors.IsEffectiveCartierDivisor
-      ((zeroSchemeInter (bModule DY DZ hZY) (Scheme.unitModule (deformationSpace (idealZX DZ)))
+      ((zeroSchemeInter (bModule DY DZ hZY) (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
         (bSection DY DZ hZY) (aSection DZ)).comap (innerIdeal DY DZ hZY).subschemeι) := by
   rw [zeroSchemeInter_eq_comap, ← Scheme.IdealSheafData.comap_comp]
-  have h1 : (Stacks.Divisors.zeroScheme _ (Scheme.unitModule (deformationSpace (idealZX DZ)))
+  have h1 : (Stacks.Divisors.zeroScheme _ (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
       (aSection DZ)).comap ((innerIdeal DY DZ hZY).subschemeι ≫
         (Stacks.Divisors.zeroScheme _ (bModule DY DZ hZY) (bSection DY DZ hZY)).subschemeι) =
-      ((Stacks.Divisors.zeroScheme _ (Scheme.unitModule (deformationSpace (idealZX DZ)))
+      ((Stacks.Divisors.zeroScheme _ (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
         (aSection DZ)).comap (nestedInnerMap DY DZ hZY)).comap (inv (innerLift DY DZ hZY)) := by
     rw [← Scheme.IdealSheafData.comap_comp, inv_innerLift_comp]
-  have h2 : (Stacks.Divisors.zeroScheme _ (Scheme.unitModule (deformationSpace (idealZX DZ)))
+  have h2 : (Stacks.Divisors.zeroScheme _ (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
       (aSection DZ)).comap (nestedInnerMap DY DZ hZY) =
-      Stacks.Divisors.zeroScheme _ (Scheme.unitModule (deformationSpace (idealZY DY DZ hZY)))
+      Stacks.Divisors.zeroScheme _ (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZY DY DZ hZY)))
         (paramGlobal (idealZY DY DZ hZY)) :=
     comap_zeroScheme_paramGlobal _ _ _ _
   rw [h1, h2]
   exact Stacks.Blowup.isEffectiveCartierDivisor_comap_of_isOpenImmersion _
     (isEffectiveCartierDivisor_zeroScheme_paramGlobal _) _
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- **`[E_Z]` and `[D(Z ⊆ Y)]` have the same coefficients away from `Z(t⁻¹)`.** -/
 theorem fundamentalCycle_apply_eq_innerIdeal (k : ℤ)
     (y : (Stacks.Divisors.zeroScheme _ (bModule DY DZ hZY) (bSection DY DZ hZY)).subscheme)
     (hy : y ∉ Set.range (zeroSchemeInter (bModule DY DZ hZY)
-      (Scheme.unitModule (deformationSpace (idealZX DZ))) (bSection DY DZ hZY)
+      (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ))) (bSection DY DZ hZY)
         (aSection DZ)).subschemeι.base) :
     (fundamentalCycle C ((Stacks.Divisors.zeroScheme _ (bModule DY DZ hZY)
         (bSection DY DZ hZY)).subschemeι ≫ defBase C sX DZ) k).val y =
@@ -367,7 +367,7 @@ theorem schemeDeltaDimension_innerIdeal {n : ℤ} (hn : schemeDeltaDimension C s
 
 /-! #### The fibre product `Y ×_{o, C_YX} C_ZX` inside `M` -/
 
-omit [IsIntegral X]
+omit [AlgebraicGeometry.IsIntegral X]
 
 /-- The morphism `C_ZX ⟶ C_YX`. -/
 abbrev gMap : normalCone DZ.subschemeι ⟶ normalCone DY.subschemeι :=
@@ -381,15 +381,15 @@ abbrev oIncl := gysinTripleInclusion (zeroSectionDivisorSheaf DY) (zeroSectionDi
 abbrev Zb := Stacks.Divisors.zeroScheme _ (bModule DY DZ hZY) (bSection DY DZ hZY)
 
 /-- The intersection `E_Z ∩ Z(t⁻¹)`, inside `E_Z`. -/
-abbrev Qb := zeroSchemeInter (bModule DY DZ hZY) (Scheme.unitModule (deformationSpace (idealZX DZ)))
+abbrev Qb := zeroSchemeInter (bModule DY DZ hZY) (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
   (bSection DY DZ hZY) (aSection DZ)
 
 /-- The divisor `Z(t⁻¹) ⊆ M`. -/
-abbrev Za := Stacks.Divisors.zeroScheme _ (Scheme.unitModule (deformationSpace (idealZX DZ)))
+abbrev Za := Stacks.Divisors.zeroScheme _ (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
   (aSection DZ)
 
 /-- The closed immersion `Y ×_{o, C_YX} C_ZX ⟶ C_ZX ⟶ M`. -/
-abbrev jF : pullback (oIncl DY) (gMap DY DZ hZY) ⟶ deformationSpace (idealZX DZ) :=
+abbrev jF : Limits.pullback (oIncl DY) (gMap DY DZ hZY) ⟶ deformationSpace (idealZX DZ) :=
   pullback.snd (oIncl DY) (gMap DY DZ hZY) ≫ normalConeToDeformation DZ.subschemeι
 
 /-- The zero-scheme presentation of `o(Y)` has the ideal of the zero section. -/
@@ -423,10 +423,10 @@ theorem ker_Qb : ((Qb DY DZ hZY).subschemeι ≫ (Zb DY DZ hZY).subschemeι).ker
     Za DZ ⊔ Zb DY DZ hZY := by
   dsimp only [Qb, Za, Zb]
   rw [← Scheme.IdealSheafData.map_ker, Scheme.IdealSheafData.ker_subschemeι,
-    zeroSchemeInter_eq_comap, Scheme.IdealSheafData.map_comap_subschemeι, sup_comm]
+    zeroSchemeInter_eq_comap, AlgebraicGeometry.Scheme.IdealSheafData.map_comap_subschemeι, sup_comm]
 
 /-- **`E_Z ∩ Z(t⁻¹) ≅ Y ×_{o, C_YX} C_ZX`** over `M`. -/
-def rho : (Qb DY DZ hZY).subscheme ⟶ pullback (oIncl DY) (gMap DY DZ hZY) :=
+def rho : (Qb DY DZ hZY).subscheme ⟶ Limits.pullback (oIncl DY) (gMap DY DZ hZY) :=
   IsClosedImmersion.lift (jF DY DZ hZY) ((Qb DY DZ hZY).subschemeι ≫ (Zb DY DZ hZY).subschemeι)
     ((ker_jF DY DZ hZY).trans (ker_Qb DY DZ hZY).symm).le
 
@@ -449,11 +449,11 @@ theorem ker_innerIdeal_inter_eq :
         nestedInnerMap DY DZ hZY).ker := by
   dsimp only [Qb, Zb, innerIdeal]
   rw [← Scheme.IdealSheafData.map_ker, Scheme.IdealSheafData.ker_subschemeι,
-    Scheme.IdealSheafData.map_comp, Scheme.IdealSheafData.map_comap_subschemeι,
-    zeroSchemeInter_eq_comap, ← comap_sup_ideal, Scheme.IdealSheafData.map_comap_subschemeι,
+    Scheme.IdealSheafData.map_comp, AlgebraicGeometry.Scheme.IdealSheafData.map_comap_subschemeι,
+    zeroSchemeInter_eq_comap, ← comap_sup_ideal, AlgebraicGeometry.Scheme.IdealSheafData.map_comap_subschemeι,
     ← Scheme.IdealSheafData.map_ker, ker_normalConeToDeformation]
   have h2 : (Za DZ).comap (nestedInnerMap DY DZ hZY) =
-      Stacks.Divisors.zeroScheme _ (Scheme.unitModule (deformationSpace (idealZY DY DZ hZY)))
+      Stacks.Divisors.zeroScheme _ (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZY DY DZ hZY)))
         (paramGlobal (idealZY DY DZ hZY)) :=
     comap_zeroScheme_paramGlobal _ _ _ _
   rw [← h2, map_comap_of_isClosedImmersion]
@@ -509,7 +509,7 @@ instance isPullbackDefined_divisorStrict :
 
 /-- **The restriction of `φ^*𝒪(E)` to `C_ZX ≅ Z(t⁻¹)` is `g^*𝒪(o(Y))`.** -/
 def moduleIso : (Scheme.Modules.pullback (eZ DZ)).obj
-      (zeroSchemeRestrictModule (Scheme.unitModule (deformationSpace (idealZX DZ)))
+      (zeroSchemeRestrictModule (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
         (bModule DY DZ hZY) (aSection DZ)) ≅
     gysinTripleModule (zeroSectionDivisorSheaf DY) (gMap DY DZ hZY) :=
   (Scheme.Modules.pullback (eZ DZ)).mapIso ((Scheme.Modules.pullbackComp (Za DZ).subschemeι
@@ -528,9 +528,9 @@ omit [Stacks.Divisors.IsEffectiveCartierDivisor DZ] in
 image of `o(Y)`. -/
 theorem zeroScheme_eZ_eq :
     pullbackZeroScheme (eZ DZ)
-        (zeroSchemeRestrictModule (Scheme.unitModule (deformationSpace (idealZX DZ)))
+        (zeroSchemeRestrictModule (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
           (bModule DY DZ hZY) (aSection DZ))
-        (restrictSectionToZeroScheme (Scheme.unitModule (deformationSpace (idealZX DZ)))
+        (restrictSectionToZeroScheme (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
           (bModule DY DZ hZY) (aSection DZ) (bSection DY DZ hZY)) =
       gysinTripleDivisor (zeroSectionDivisorSheaf DY) (zeroSectionDivisorSection DY)
         (gMap DY DZ hZY) := by
@@ -555,14 +555,14 @@ theorem jF_defBase : jF DY DZ hZY ≫ defBase C sX DZ =
 closed immersion. -/
 instance isClosedImmersion_zeroSchemePullbackHom_eZ :
     IsClosedImmersion (zeroSchemePullbackHom (eZ DZ)
-      (zeroSchemeRestrictModule (Scheme.unitModule (deformationSpace (idealZX DZ)))
+      (zeroSchemeRestrictModule (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
         (bModule DY DZ hZY) (aSection DZ))
-      (restrictSectionToZeroScheme (Scheme.unitModule (deformationSpace (idealZX DZ)))
+      (restrictSectionToZeroScheme (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
         (bModule DY DZ hZY) (aSection DZ) (bSection DY DZ hZY))) := by
   have : IsClosedImmersion (zeroSchemePullbackHom (eZ DZ)
-      (zeroSchemeRestrictModule (Scheme.unitModule (deformationSpace (idealZX DZ)))
+      (zeroSchemeRestrictModule (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
         (bModule DY DZ hZY) (aSection DZ))
-      (restrictSectionToZeroScheme (Scheme.unitModule (deformationSpace (idealZX DZ)))
+      (restrictSectionToZeroScheme (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
         (bModule DY DZ hZY) (aSection DZ) (bSection DY DZ hZY)) ≫
       (Stacks.Divisors.zeroScheme _ _ _).subschemeι) := by
     rw [zeroSchemePullbackHom_subschemeι]
@@ -587,20 +587,20 @@ abbrev qC : normalCone DZ.subschemeι ⟶ C.S :=
   gMap DY DZ hZY ≫ normalConeToBase DY.subschemeι ≫ DY.subschemeι ≫ sX
 
 /-- The structure morphism of `Y ×_{o, C_YX} C_ZX` in the statement. -/
-abbrev sP : pullback (oIncl DY) (gMap DY DZ hZY) ⟶ C.S :=
+abbrev sP : Limits.pullback (oIncl DY) (gMap DY DZ hZY) ⟶ C.S :=
   pullback.fst (oIncl DY) (gMap DY DZ hZY) ≫ oIncl DY ≫ normalConeToBase DY.subschemeι ≫
     DY.subschemeι ≫ sX
 
 /-- The intersection `Z(t⁻¹) ∩ E_Z`, inside `Z(t⁻¹)`. -/
-abbrev Qa := zeroSchemeInter (Scheme.unitModule (deformationSpace (idealZX DZ))) (bModule DY DZ hZY)
+abbrev Qa := zeroSchemeInter (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ))) (bModule DY DZ hZY)
   (aSection DZ) (bSection DY DZ hZY)
 
 /-- The restriction of `φ^*𝒪(E)` to `Z(t⁻¹)`. -/
-abbrev rModule := zeroSchemeRestrictModule (Scheme.unitModule (deformationSpace (idealZX DZ)))
+abbrev rModule := zeroSchemeRestrictModule (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
   (bModule DY DZ hZY) (aSection DZ)
 
 /-- The restriction of `φ^* 1_E` to `Z(t⁻¹)`. -/
-abbrev rSection := restrictSectionToZeroScheme (Scheme.unitModule (deformationSpace (idealZX DZ)))
+abbrev rSection := restrictSectionToZeroScheme (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
   (bModule DY DZ hZY) (aSection DZ) (bSection DY DZ hZY)
 
 /-- The zero scheme of the restricted section, on `C_ZX`. -/
@@ -611,7 +611,7 @@ abbrev zsph := zeroSchemePullbackHom (eZ DZ) (rModule DY DZ hZY) (rSection DY DZ
 
 /-- The identification of the two presentations of `Z(t⁻¹) ∩ E_Z`. -/
 def eIso : (Qa DY DZ hZY).subscheme ≅ (Qb DY DZ hZY).subscheme :=
-  Classical.choose (exists_iso_zeroSchemeInter (Scheme.unitModule (deformationSpace (idealZX DZ)))
+  Classical.choose (exists_iso_zeroSchemeInter (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
     (bModule DY DZ hZY) (aSection DZ) (bSection DY DZ hZY))
 
 omit [Stacks.Divisors.IsEffectiveCartierDivisor DZ] in
@@ -619,7 +619,7 @@ omit [Stacks.Divisors.IsEffectiveCartierDivisor DZ] in
 theorem eIso_spec : (eIso DY DZ hZY).hom ≫ (Qb DY DZ hZY).subschemeι ≫ (Zb DY DZ hZY).subschemeι =
     (Qa DY DZ hZY).subschemeι ≫ (Za DZ).subschemeι :=
   Classical.choose_spec (exists_iso_zeroSchemeInter
-    (Scheme.unitModule (deformationSpace (idealZX DZ)))
+    (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ)))
     (bModule DY DZ hZY) (aSection DZ) (bSection DY DZ hZY))
 
 omit [LocallyOfFiniteType sX] [Stacks.Divisors.IsEffectiveCartierDivisor DY]
@@ -631,7 +631,7 @@ theorem heZ : eZ DZ ≫ (Za DZ).subschemeι ≫ defBase C sX DZ = qC C sX DY DZ 
 /-- A map to the fibre product lies over the base through `M`. -/
 private theorem comp_sP_eq (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S)
     (DY DZ : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor DY] (hZY : DY ≤ DZ)
-    {T : Scheme.{u}} (f : T ⟶ pullback (oIncl DY) (gMap DY DZ hZY)) :
+    {T : Scheme.{u}} (f : T ⟶ Limits.pullback (oIncl DY) (gMap DY DZ hZY)) :
     f ≫ sP C sX DY DZ hZY = (f ≫ jF DY DZ hZY) ≫ defBase C sX DZ := by
   rw [Category.assoc, jF_defBase C sX DY DZ hZY]
 
@@ -647,7 +647,7 @@ omit [LocallyOfFiniteType sX] [Stacks.Divisors.IsEffectiveCartierDivisor DZ] in
 theorem hv : (eIso DY DZ hZY).hom ≫ ((Qb DY DZ hZY).subschemeι ≫ (Zb DY DZ hZY).subschemeι ≫
     defBase C sX DZ) = (Qa DY DZ hZY).subschemeι ≫ (Za DZ).subschemeι ≫ defBase C sX DZ :=
   iso_zeroSchemeInter_comp_structureMorphism C (defBase C sX DZ)
-    (Scheme.unitModule (deformationSpace (idealZX DZ))) (bModule DY DZ hZY) (aSection DZ)
+    (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ))) (bModule DY DZ hZY) (aSection DZ)
     (bSection DY DZ hZY) (eIso DY DZ hZY) (eIso_spec DY DZ hZY)
 
 omit [LocallyOfFiniteType sX] [Stacks.Divisors.IsEffectiveCartierDivisor DZ] in
@@ -703,7 +703,7 @@ abbrev GM : chowGroup C ((Z₁ DY DZ hZY).subschemeι ≫ qC C sX DY DZ hZY) (n 
     (fundamentalChowClass C (qC C sX DY DZ hZY) (n - 1 + 1))
 
 /-- **The deformation identity, read on `C_ZX`.** -/
-theorem key_identity [IsIntegral X] (hn : schemeDeltaDimension C sX = (n : EInt)) :
+theorem key_identity [AlgebraicGeometry.IsIntegral X] (hn : schemeDeltaDimension C sX = (n : EInt)) :
     chowPushforwardOfIso C ((Qa DY DZ hZY).subschemeι ≫ (Za DZ).subschemeι ≫ defBase C sX DZ)
         ((Qb DY DZ hZY).subschemeι ≫ (Zb DY DZ hZY).subschemeι ≫ defBase C sX DZ)
         (eIso DY DZ hZY).hom (hv C sX DY DZ hZY) (n - 1)
@@ -850,23 +850,23 @@ constructed, as `Stacks.Chow.normalConeToZeroFibre`, the unique morphism with th
 the source names (`Stacks.Chow.normalConeZeroSectionGysinRelation_hom_ext`). The proof goes \
 through the deformation to the normal cone D(Z in X) and Tags 0B73, 02TB, 02TA, 02T9 and 0C4U \
 rather than through the blowups of Tag 0FBG used by the source."]
-theorem gysinBivariantCap_fundamentalChowClass_normalCone [IsIntegral X]
+theorem gysinBivariantCap_fundamentalChowClass_normalCone [AlgebraicGeometry.IsIntegral X]
     (hn : schemeDeltaDimension C sX = (n : EInt)) :
     gysinBivariantCap C (canonicalGysinSystem C)
         (Stacks.Conormal.normalConeToBase DY.subschemeι ≫ DY.subschemeι ≫ sX)
         (zeroSectionDivisorSheaf DY) (zeroSectionDivisorSection DY)
-        (Stacks.Conormal.normalConeMapOfFactorization DZ.subschemeι DY.subschemeι (inclusion hZY)
+        (Stacks.Conormal.normalConeMapOfFactorization DZ.subschemeι DY.subschemeι (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hZY)
           (inclusion_subschemeι hZY)) n
         (fundamentalChowClass C
           (Stacks.Conormal.normalConeMapOfFactorization DZ.subschemeι DY.subschemeι
-              (inclusion hZY) (inclusion_subschemeι hZY) ≫
+              (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hZY) (inclusion_subschemeι hZY) ≫
             (Stacks.Conormal.normalConeToBase DY.subschemeι ≫ DY.subschemeι ≫ sX)) n) =
       QuotientAddGroup.mk'
         (rationalEquivalences C
           (pullback.fst
               (gysinTripleInclusion (zeroSectionDivisorSheaf DY) (zeroSectionDivisorSection DY))
               (Stacks.Conormal.normalConeMapOfFactorization DZ.subschemeι DY.subschemeι
-                (inclusion hZY) (inclusion_subschemeι hZY)) ≫
+                (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hZY) (inclusion_subschemeι hZY)) ≫
             (gysinTripleInclusion (zeroSectionDivisorSheaf DY) (zeroSectionDivisorSection DY) ≫
               (Stacks.Conormal.normalConeToBase DY.subschemeι ≫ DY.subschemeι ≫ sX)))
           (n - 1))
@@ -874,10 +874,10 @@ theorem gysinBivariantCap_fundamentalChowClass_normalCone [IsIntegral X]
           (pullback.fst
               (gysinTripleInclusion (zeroSectionDivisorSheaf DY) (zeroSectionDivisorSection DY))
               (Stacks.Conormal.normalConeMapOfFactorization DZ.subschemeι DY.subschemeι
-                (inclusion hZY) (inclusion_subschemeι hZY)) ≫
+                (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hZY) (inclusion_subschemeι hZY)) ≫
             (gysinTripleInclusion (zeroSectionDivisorSheaf DY) (zeroSectionDivisorSection DY) ≫
               (Stacks.Conormal.normalConeToBase DY.subschemeι ≫ DY.subschemeι ≫ sX)))
-          (normalConeToZeroFibre DY DZ.subschemeι (inclusion hZY) (inclusion_subschemeι hZY))
+          (normalConeToZeroFibre DY DZ.subschemeι (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hZY) (inclusion_subschemeι hZY))
           (n - 1)) := by
   rw [gysinBivariantCap_apply, canonicalGysinSystem_onChow,
     chowGroupDegreeEquiv_fundamentalChowClass]

@@ -42,9 +42,10 @@ thickenings have range of finite order, by
 * [Stacks Project, Tag 07W2](https://stacks.math.columbia.edu/tag/07W2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -59,7 +60,7 @@ exhibits `Z` both as `Z' ×_{A'} A` and as `A ×_X U`. -/
 theorem exists_isPullback_pullback_of_isPullback {X X' U U' A A' : C} {i : X ⟶ X'}
     {jU : U ⟶ U'} {pU : U ⟶ X} {u' : U' ⟶ X'} (hU : IsPullback jU pU u' i)
     {kA : A ⟶ A'} {pA : A ⟶ X} {pA' : A' ⟶ X'} (hA : IsPullback kA pA pA' i) :
-    ∃ zA : pullback jU (pullback.fst u' pA') ⟶ A,
+    ∃ zA : Limits.pullback jU (pullback.fst u' pA') ⟶ A,
       IsPullback (pullback.snd jU (pullback.fst u' pA')) zA (pullback.snd u' pA') kA ∧
       IsPullback zA (pullback.fst jU (pullback.fst u' pA')) pA pU := by
   have S1 := IsPullback.of_hasPullback u' pA'
@@ -79,10 +80,11 @@ theorem exists_isPullback_pullback_of_isPullback {X X' U U' A A' : C} {i : X ⟶
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The prescribed cubes of étale charts of the proof of [Stacks Project, Tag 07W0].**  Let
 `i : X ⟶ X'` be a thickening of algebraic spaces over `S`, `f : X ⟶ Y` an affine morphism and
@@ -119,24 +121,24 @@ theorem exists_thickeningAffineGluingChart_of_isFiniteOrderThickening
     exact h.of_iso (Iso.refl _) (Iso.refl _) (Iso.refl _) ((ObjectProperty.ι _).mapIso eI)
       (by simp) (by simp) (by simp) (by simpa using hz)
   have hbcS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hbcE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hcoS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   have hcoE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   have hisoS : ∀ {P Q : AlgebraicSpaces B S hS} (e : P ≅ Q),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) e.hom.hom := by
     intro P Q e
     refine ⟨Functor.relativelyRepresentable.of_isIso yoneda
@@ -148,7 +150,7 @@ theorem exists_thickeningAffineGluingChart_of_isFiniteOrderThickening
     infer_instance
   have hisoE : ∀ {P Q : AlgebraicSpaces B S hS} (e : P ≅ Q),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) e.hom.hom := fun e =>
     presheaf_etale_of_iso B S hS ((ObjectProperty.ι _).mapIso e)
   -- the cube 81.6.5.1: the atlas of the span and the chart of `E`
@@ -171,12 +173,12 @@ theorem exists_thickeningAffineGluingChart_of_isFiniteOrderThickening
     (isAlgebraicSpace_yoneda B S hS A.V) V.property Y.property).exists_atlas
   obtain ⟨q₁, hq₁def⟩ : ∃ q₁, q₁ = c ≫ pullback.snd A.q v.hom := ⟨_, rfl⟩
   have hq₁S : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q₁ := by
     rw [hq₁def]
     exact MorphismProperty.comp_mem _ _ _ hcS (hbcS.of_isPullback hW A.surjective_q)
   have hq₁E : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q₁ := by
     rw [hq₁def]
     exact MorphismProperty.comp_mem _ _ _ hcE (hbcE.of_isPullback hW A.etale_q)
@@ -195,7 +197,7 @@ theorem exists_thickeningAffineGluingChart_of_isFiniteOrderThickening
       (yoneda.map (pullback.snd vY A.g) ≫ A.p) ≫ f.hom := by
     rw [Category.assoc, Category.assoc, ← hvYq, A.isPullback_affine.w, ← Category.assoc,
       ← Category.assoc, hU₁y.w]
-  obtain ⟨p₁, hp₁σ, hp₁X⟩ : ∃ p₁ : yoneda.obj (pullback vY A.g) ⟶ U.obj,
+  obtain ⟨p₁, hp₁σ, hp₁X⟩ : ∃ p₁ : yoneda.obj (Limits.pullback vY A.g) ⟶ U.obj,
       p₁ ≫ σ.hom = yoneda.map (pullback.fst vY A.g) ≫ q₁ ∧
         p₁ ≫ pU.hom = yoneda.map (pullback.snd vY A.g) ≫ A.p :=
     ⟨hσ.lift _ _ hcomm₁, hσ.lift_fst _ _ _, hσ.lift_snd _ _ _⟩
@@ -204,13 +206,13 @@ theorem exists_thickeningAffineGluingChart_of_isFiniteOrderThickening
     rw [hp₁X, ← hvYq]
     exact hU₁y.flip.paste_horiz A.isPullback_affine
   have hp₁S : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p₁ := hbcS.of_isPullback hp₁.flip hq₁S
   have hp₁E : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p₁ := hbcE.of_isPullback hp₁.flip hq₁E
   -- the thickening `Z ⟶ Z'`, with `Z' = U' ×_{X'} A.U'` and `Z = U ×_{U'} Z'`
-  let Z' : AlgebraicSpaces B S hS := ⟨pullback u'.hom A.p', isAlgebraicSpace_pullback B S hS
+  let Z' : AlgebraicSpaces B S hS := ⟨Limits.pullback u'.hom A.p', isAlgebraicSpace_pullback B S hS
     u'.hom A.p' U'.property (isAlgebraicSpace_yoneda B S hS A.U') X'.property⟩
   let pr : Z' ⟶ U' := ObjectProperty.homMk (pullback.fst u'.hom A.p')
   let zt : AlgebraicSpaces.fiberProduct B S hS jU pr ⟶ Z' :=
@@ -224,13 +226,13 @@ theorem exists_thickeningAffineGluingChart_of_isFiniteOrderThickening
       (isFiniteOrderThickening_range_of_isPullback B S hS hU'.flip hn)
   have S1 := IsPullback.of_hasPullback u'.hom A.p'
   have S2 := IsPullback.of_hasPullback jU.hom (pullback.fst u'.hom A.p')
-  obtain ⟨zA, hZ1, hZA⟩ := exists_isPullback_pullback_of_isPullback hU'h A.isPullback_thickening
+  obtain ⟨zA, hZ1, hZA⟩ := CategoryTheory.Limits.exists_isPullback_pullback_of_isPullback hU'h A.isPullback_thickening
   -- `Z = (A.V ×_Y V) ×_V U`, and the chart `χ : U₁ ⟶ Z`
   have hζw : (zA ≫ yoneda.map A.g) ≫ A.q =
       (pullback.fst jU.hom (pullback.fst u'.hom A.p') ≫ σ.hom) ≫ v.hom := by
     rw [Category.assoc, ← A.isPullback_affine.w, ← Category.assoc, hZA.w, Category.assoc,
       Category.assoc, hσ.w]
-  obtain ⟨ζ, hζ₁, hζ₂⟩ : ∃ ζ : pullback jU.hom (pullback.fst u'.hom A.p') ⟶ pullback A.q v.hom,
+  obtain ⟨ζ, hζ₁, hζ₂⟩ : ∃ ζ : Limits.pullback jU.hom (pullback.fst u'.hom A.p') ⟶ Limits.pullback A.q v.hom,
       ζ ≫ pullback.fst A.q v.hom = zA ≫ yoneda.map A.g ∧
         ζ ≫ pullback.snd A.q v.hom = pullback.fst jU.hom (pullback.fst u'.hom A.p') ≫ σ.hom :=
     ⟨pullback.lift _ _ hζw, pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
@@ -241,18 +243,18 @@ theorem exists_thickeningAffineGluingChart_of_isFiniteOrderThickening
     exact hZA.paste_horiz A.isPullback_affine.flip
   have hχw : (yoneda.map (pullback.fst vY A.g) ≫ c) ≫ pullback.snd A.q v.hom = p₁ ≫ σ.hom := by
     rw [Category.assoc, hp₁σ, hq₁def]
-  obtain ⟨χ, hχζ, hχfst⟩ : ∃ χ : yoneda.obj (pullback vY A.g) ⟶
-      pullback jU.hom (pullback.fst u'.hom A.p'),
+  obtain ⟨χ, hχζ, hχfst⟩ : ∃ χ : yoneda.obj (Limits.pullback vY A.g) ⟶
+      Limits.pullback jU.hom (pullback.fst u'.hom A.p'),
       χ ≫ ζ = yoneda.map (pullback.fst vY A.g) ≫ c ∧
         χ ≫ pullback.fst jU.hom (pullback.fst u'.hom A.p') = p₁ :=
     ⟨hZ3.lift _ _ hχw, hZ3.lift_fst _ _ _, hZ3.lift_snd _ _ _⟩
   have hχ : IsPullback (yoneda.map (pullback.fst vY A.g)) χ c ζ :=
     IsPullback.of_bot (by rw [hχfst, ← hq₁def]; exact hp₁.flip) hχζ.symm hZ3
   have hχS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) χ := hbcS.of_isPullback hχ hcS
   have hχE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) χ := hbcE.of_isPullback hχ hcE
   have hχA : χ ≫ zA = yoneda.map (pullback.snd vY A.g) := by
     refine A.isPullback_affine.hom_ext ?_ ?_
@@ -275,11 +277,11 @@ theorem exists_thickeningAffineGluingChart_of_isFiniteOrderThickening
     rw [← hχfst]
     exact hL.paste_vert S2.flip
   have hcS' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (p₁' ≫ pullback.fst u'.hom A.p') :=
     MorphismProperty.comp_mem _ _ _ hp₁'S (hbcS.of_isPullback S1.flip A.surjective_p')
   have hcE' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (p₁' ≫ pullback.fst u'.hom A.p') :=
     MorphismProperty.comp_mem _ _ _ hp₁'E (hbcE.of_isPullback S1.flip A.etale_p')
   -- the cube 81.6.5.2 over the span of the triple
@@ -336,7 +338,7 @@ theorem exists_thickeningAffineGluingChart_of_isFiniteOrderThickening
           etale_chartTgt := A.etale_p'
           comm := hX'c }
       chartX := A.U
-      chartU := pullback vY A.g
+      chartU := Limits.pullback vY A.g
       i := A.k
       f := A.g
       inX' := A.a
@@ -359,3 +361,4 @@ theorem exists_thickeningAffineGluingChart_of_isFiniteOrderThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

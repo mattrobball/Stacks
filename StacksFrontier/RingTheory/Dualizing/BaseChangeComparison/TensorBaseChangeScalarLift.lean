@@ -73,9 +73,10 @@ projections separating the transported bifunctor from the fixed-universe one and
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -171,7 +172,7 @@ theorem eq_derivedTensorBaseChange_iff_scalarLift
   refine (eq_derivedTensorBaseChange_iff_tensorTranspose.{uR, uA, uM} f F comparison X Y
     g).trans ?_
   rw [hb, hmap]
-  exact E.inverse_map_comp_comp_unitIso_inv_eq_iff _ b _
+  exact (CategoryTheory.Equivalence.inverse_map_comp_comp_unitIso_inv_eq_iff E _ b _)
 
 include hF in
 /-- **The keystone in the scalar-lift world.**
@@ -269,3 +270,4 @@ theorem exists_scalarLiftPresentation
 end Dualizing
 
 end
+end Stacks

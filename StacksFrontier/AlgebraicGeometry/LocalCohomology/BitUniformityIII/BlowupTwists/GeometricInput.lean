@@ -184,13 +184,13 @@ call neither `Stacks.LocalCohomology.UniformityIII.amb_serre` nor
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGlobalSections degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGlobalSections degreeSection)
 
 universe u
 universe v w
@@ -328,7 +328,7 @@ theorem mono_twistedThickeningIdealMap (n q : ℕ) :
     Mono (twistedThickeningIdealMap I n q) :=
   mono_whiskerRight_comp_leftUnitor (thickeningIdealι I n)
     (mono_whiskerRight_blowupTwist I (thickeningIdealι I n)
-      (ShortComplex.shortExact_mk_kernel_ι (thickeningProj I n)).mono_f q)
+      (CategoryTheory.ShortComplex.shortExact_mk_kernel_ι (thickeningProj I n)).mono_f q)
 
 /-- **What is left of the exactness field `amb_shortExact` of `GeometricInput`**: the second
 sequence `0 → 𝒪_X(q+1) → 𝒪_X(q) → 𝒪_Y(q) → 0` of the proof of [Stacks, Tag 0GA7] is short exact

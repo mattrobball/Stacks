@@ -26,6 +26,7 @@ Everything is in the namespace `Crystalline.GlobalCrystallineSituation.SmallSite
   with affine ambient scheme are `N(T) ⊗_A M`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -38,8 +39,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -50,7 +51,7 @@ namespace Crystalline.GlobalCrystallineSituation.SmallSite
 open TensorConstant
 
 variable {S : GlobalCrystallineSituation.{u}}
-  (N : SheafOfModules.{u} (crystallineStructureSheaf S)) [N.IsQuasicoherentOnSite]
+  (N : SheafOfModules.{u} (crystallineStructureSheaf S)) [(SheafOfModules.IsQuasicoherentOnSite N)]
   (M : ModuleCat.{u} (BaseRing S))
 
 /-- **The restriction of `N ⊗_A M` to `Cris(X/S)` is a crystal in quasi-coherent modules.** -/
@@ -60,7 +61,7 @@ theorem isQuasiCoherentCrystal_restrictSheafOfModules_tensorConstantModule :
 
 /-- **The restriction of `N ⊗_A M` to `Cris(X/S)` is quasi-coherent.** -/
 instance isQuasicoherentOnSite_restrictSheafOfModules_tensorConstantModule :
-    (restrictSheafOfModules (tensorConstantModule N M)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (restrictSheafOfModules (tensorConstantModule N M))) :=
   (isQuasiCoherentCrystal_restrictSheafOfModules_tensorConstantModule N M).1
 
 /-- **The sections of the restriction of `N ⊗_A M` over an object `(U, T, δ)` of `Cris(X/S)` with
@@ -84,3 +85,5 @@ theorem restrictTensorConstantModuleSectionsEquiv_restrict {B B' : CrystallineTh
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

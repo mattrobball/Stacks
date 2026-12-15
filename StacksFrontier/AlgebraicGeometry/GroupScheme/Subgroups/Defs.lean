@@ -45,31 +45,33 @@ into the ambient group scheme.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A closed subgroup scheme of `G` over `S`. -/
 @[stacks 047D "part (1)"]
-structure ClosedSubgroupScheme {S : Scheme.{u}} (G : Grp (Over S)) where
+structure ClosedSubgroupScheme {S : AlgebraicGeometry.Scheme.{u}} (G : Grp (Over S)) where
   /-- The subgroup scheme as a group object over the base. -/
   carrier : Grp (Over S)
   /-- The inclusion, compatible with the group-scheme structure. -/
   ι : carrier ⟶ G
   /-- The underlying inclusion is a closed immersion of schemes. -/
-  isClosedImmersion : IsClosedImmersion ι.hom.hom.left
+  isClosedImmersion : AlgebraicGeometry.IsClosedImmersion ι.hom.hom.left
 
 /-- An open subgroup scheme of `G` over `S`. -/
 @[stacks 047D "part (2)"]
-structure OpenSubgroupScheme {S : Scheme.{u}} (G : Grp (Over S)) where
+structure OpenSubgroupScheme {S : AlgebraicGeometry.Scheme.{u}} (G : Grp (Over S)) where
   /-- The subgroup scheme as a group object over the base. -/
   carrier : Grp (Over S)
   /-- The inclusion, compatible with the group-scheme structure. -/
   ι : carrier ⟶ G
   /-- The underlying inclusion is an open immersion of schemes. -/
-  isOpenImmersion : IsOpenImmersion ι.hom.hom.left
+  isOpenImmersion : AlgebraicGeometry.IsOpenImmersion ι.hom.hom.left
 
 open CategoryTheory.MonoidalCategory CategoryTheory.CartesianMonoidalCategory
   CategoryTheory.MonObj CategoryTheory.GrpObj
@@ -150,8 +152,8 @@ private def groupObjectOfFactors {C : Type u} [Category C] [CartesianMonoidalCat
 
 /-- A monomorphism `j` into a group scheme is the inclusion of a subgroup scheme with property `P`
 of the underlying morphism iff the identity, multiplication and inverse factor through it. -/
-private theorem exists_subgroup_iff_factor {S : Scheme.{u}} (G : Grp (Over S)) {H : Over S}
-    (j : H ⟶ G.X) [Mono j] (P : ∀ {X Y : Scheme.{u}}, (X ⟶ Y) → Prop) (hP : P j.left) :
+private theorem exists_subgroup_iff_factor {S : AlgebraicGeometry.Scheme.{u}} (G : Grp (Over S)) {H : Over S}
+    (j : H ⟶ G.X) [Mono j] (P : ∀ {X Y : AlgebraicGeometry.Scheme.{u}}, (X ⟶ Y) → Prop) (hP : P j.left) :
     (∃ (K : Grp (Over S)) (f : K ⟶ G), P f.hom.hom.left ∧
       ∃ e : H ≅ K.X, j = e.hom ≫ f.hom.hom) ↔
       ((∃ e : 𝟙_ (Over S) ⟶ H, e ≫ j = η[G.X]) ∧
@@ -168,7 +170,7 @@ private theorem exists_subgroup_iff_factor {S : Scheme.{u}} (G : Grp (Over S)) {
 
 /-- The factorization criterion for a closed subscheme to be a subgroup scheme. -/
 @[stacks 0G8L "part (1)"]
-theorem isClosedSubgroupScheme_iff_factor {S : Scheme.{u}}
+theorem isClosedSubgroupScheme_iff_factor {S : AlgebraicGeometry.Scheme.{u}}
     (G : Grp (Over S)) {H : Over S} (j : H ⟶ G.X)
     [AlgebraicGeometry.IsClosedImmersion j.left] :
     (∃ K : ClosedSubgroupScheme G,
@@ -177,13 +179,13 @@ theorem isClosedSubgroupScheme_iff_factor {S : Scheme.{u}}
        (∃ m : H ⊗ H ⟶ H, m ≫ j = (j ⊗ₘ j) ≫ μ[G.X]) ∧
        (∃ i : H ⟶ H, i ≫ j = j ≫ ι[G.X])) := by
   have : Mono j := Over.mono_of_mono_left j
-  rw [← exists_subgroup_iff_factor G j @IsClosedImmersion inferInstance]
+  rw [← exists_subgroup_iff_factor G j @AlgebraicGeometry.IsClosedImmersion inferInstance]
   exact ⟨fun ⟨K, e, hj⟩ => ⟨K.carrier, K.ι, K.isClosedImmersion, e, hj⟩,
     fun ⟨K, f, hf, e, hj⟩ => ⟨⟨K, f, hf⟩, e, hj⟩⟩
 
 /-- The factorization criterion for an open subscheme to be a subgroup scheme. -/
 @[stacks 0G8L "part (2)"]
-theorem isOpenSubgroupScheme_iff_factor {S : Scheme.{u}}
+theorem isOpenSubgroupScheme_iff_factor {S : AlgebraicGeometry.Scheme.{u}}
     (G : Grp (Over S)) {H : Over S} (j : H ⟶ G.X)
     [AlgebraicGeometry.IsOpenImmersion j.left] :
     (∃ K : OpenSubgroupScheme G,
@@ -192,8 +194,9 @@ theorem isOpenSubgroupScheme_iff_factor {S : Scheme.{u}}
        (∃ m : H ⊗ H ⟶ H, m ≫ j = (j ⊗ₘ j) ≫ μ[G.X]) ∧
        (∃ i : H ⟶ H, i ≫ j = j ≫ ι[G.X])) := by
   have : Mono j := Over.mono_of_mono_left j
-  rw [← exists_subgroup_iff_factor G j @IsOpenImmersion inferInstance]
+  rw [← exists_subgroup_iff_factor G j @AlgebraicGeometry.IsOpenImmersion inferInstance]
   exact ⟨fun ⟨K, e, hj⟩ => ⟨K.carrier, K.ι, K.isOpenImmersion, e, hj⟩,
     fun ⟨K, f, hf, e, hj⟩ => ⟨⟨K, f, hf⟩, e, hj⟩⟩
 
 end AlgebraicGeometry
+end Stacks

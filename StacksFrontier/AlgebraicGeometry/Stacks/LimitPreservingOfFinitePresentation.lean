@@ -47,15 +47,17 @@ in the sense of Definition 07XL and of Stacks 0CMR.
 * [Stacks Project, Tag 0CMX](https://stacks.math.columbia.edu/tag/0CMX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A 1-morphism of algebraic stacks locally of finite presentation is limit preserving on
 objects.** Every object of `𝒳` over a cofiltered limit of affine schemes over `S`, with a
@@ -94,3 +96,4 @@ theorem isLimitPreserving_of_isLocallyOfFinitePresentation
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

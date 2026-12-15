@@ -145,13 +145,15 @@ of a direct image, which is not what this tag is about.
 * [Stacks Project, Tag 0EPD](https://stacks.math.columbia.edu/tag/0EPD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -466,3 +468,4 @@ end ClosedSubspace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

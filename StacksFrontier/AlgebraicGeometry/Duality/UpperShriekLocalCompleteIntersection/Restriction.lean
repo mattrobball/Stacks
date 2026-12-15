@@ -16,7 +16,7 @@ restricted compactification, are the restrictions of those of `f^!𝒪_Y`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -26,8 +26,8 @@ universe u
 
 namespace Stacks.Duality.ClosedOpenProperFactorization
 
-variable {S : Scheme.{u}} [IsNoetherian S] {U X Y : FTS S} (j : U ⟶ X) [IsOpenImmersion j.left]
-  (f : X ⟶ Y) (c : CompactificationOf (Over.mk f.left))
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {U X Y : AlgebraicGeometry.FTS S} (j : U ⟶ X) [IsOpenImmersion j.left]
+  (f : X ⟶ Y) (c : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **`H^k((j ≫ f)^!𝒪_Y) ≅ H^k(f^!𝒪_Y)|_U`** for an open immersion `j`, with `(j ≫ f)^!` computed
 at the compactification restricted from one of `f`. -/
@@ -52,19 +52,19 @@ theorem nontrivial_stalk_upperShriekHomology_comp_iff (k : ℤ) (x : U.left) :
 /-- **`(∧^n Ω_{X/Y})|_U ≅ ∧^n Ω_{U/Y}`** for an open immersion `j : U ⟶ X`. -/
 def exteriorPowerRestrictIso (n : ℤ) :
     (Scheme.Modules.restrictFunctor j.left).obj
-        (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials f.left) n) ≅
-      Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials (j ≫ f).left) n :=
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f.left) n) ≅
+      AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ f).left) n :=
   (Scheme.Modules.restrictFunctorIsoPullback j.left).app _ ≪≫
-    Scheme.Modules.exteriorPowerPullbackIso j.left _ n ≪≫
-    (Scheme.Modules.exteriorPowerFunctor U.left n).mapIso
-      (Scheme.Hom.etaleRelativeDifferentialsIso j.left f.left (j ≫ f).left rfl)
+    AlgebraicGeometry.Scheme.Modules.exteriorPowerPullbackIso j.left _ n ≪≫
+    (AlgebraicGeometry.Scheme.Modules.exteriorPowerFunctor U.left n).mapIso
+      (AlgebraicGeometry.Scheme.Hom.etaleRelativeDifferentialsIso j.left f.left (j ≫ f).left rfl)
 
 /-- **Transport of the map of [Stacks, Tag 0E9Z] to an open.** A map
 `∧^n Ω_{U/Y} ⟶ H^{-n}((j ≫ f)^!𝒪_Y)` whose stalks are isomorphisms exactly at the points where
 `j ≫ f` is smooth gives a map between the restrictions to `U` of `∧^n Ω_{X/Y}` and
 `H^{-n}(f^!𝒪_Y)` whose stalk at `x` is an isomorphism exactly when `f` is smooth at `j x`. -/
 theorem exists_restrict_map_isIso_stalkMap_iff (n : ℤ)
-    (φ : Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials (j ≫ f).left) n ⟶
+    (φ : AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ f).left) n ⟶
       upperShriekHomology (j ≫ f) (c.precompOpen j.left) (-n))
     (hφ : ∀ x : U.left, IsIso (AlgebraicGeometry.SheafOfModules.stalkMap
         (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology
@@ -72,7 +72,7 @@ theorem exists_restrict_map_isIso_stalkMap_iff (n : ℤ)
           U.left.toLocallyRingedSpace.toRingedSpace.sheaf) x φ) ↔
       InfinitesimalLifting.SmoothAt (j ≫ f).left x) :
     ∃ ψ : (Scheme.Modules.restrictFunctor j.left).obj
-        (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials f.left) n) ⟶
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f.left) n) ⟶
       (Scheme.Modules.restrictFunctor j.left).obj (upperShriekHomology f c (-n)),
       ∀ x : U.left, IsIso (AlgebraicGeometry.SheafOfModules.stalkMap
           (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology

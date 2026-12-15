@@ -53,13 +53,15 @@ throughout.
   [Tag 09KX](https://stacks.math.columbia.edu/tag/09KX) for the derived category.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The composite of the `n`-fold shift of a pre-triangulated category with a homological functor
 is a homological functor: the exactness it requires of a distinguished triangle `T` is the middle
@@ -69,7 +71,7 @@ theorem isHomological_shiftFunctor_comp {D : Type u} [Category.{v} D] [HasZeroOb
     [Preadditive D] [HasShift D ℤ] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive]
     [Pretriangulated D] {A : Type*} [Category* A] [Abelian A] (H : D ⥤ A) [H.IsHomological]
     (n : ℤ) : (CategoryTheory.shiftFunctor D n ⋙ H).IsHomological := by
-  let _ : H.ShiftSequence ℤ := ShiftSequence.tautological H ℤ
+  let _ : H.ShiftSequence ℤ := Functor.ShiftSequence.tautological H ℤ
   have : (CategoryTheory.shiftFunctor D n ⋙ H).PreservesZeroMorphisms := inferInstance
   exact ⟨fun T hT => H.homologySequence_exact₂ T hT n⟩
 
@@ -109,7 +111,7 @@ def cohomologyFunctor (i : ℤ) : derivedCategory.{u, u, u} A ⥤ ModuleCat.{u} 
 /-- Cohomology in degree `i` on `D(A, d)` is a homological functor, so a distinguished triangle of
 `D(A, d)` has a long exact cohomology sequence. -/
 instance cohomologyFunctor_isHomological (i : ℤ) : (cohomologyFunctor A i).IsHomological :=
-  Functor.isHomological_shiftFunctor_comp (degreeZeroCohomologyOnLocalization.{u, u, u} A) i
+  CategoryTheory.Functor.isHomological_shiftFunctor_comp (degreeZeroCohomologyOnLocalization.{u, u, u} A) i
 
 /-- On a differential graded module, cohomology in degree `i` on `D(A, d)` is cohomology of the
 underlying cochain complex in degree `i`. -/
@@ -130,3 +132,4 @@ def cohomologyFunctorIso (i : ℤ) :
 end DifferentialGradedModule
 
 end
+end Stacks

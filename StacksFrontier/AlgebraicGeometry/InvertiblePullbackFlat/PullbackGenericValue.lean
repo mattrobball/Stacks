@@ -59,16 +59,18 @@ No tag attribute: [Stacks, Tag 0BD7] makes no statement about one open of the ba
 * [Stacks Project, Tag 01X5](https://stacks.math.columbia.edu/tag/01X5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.Meromorphic
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- **A section pulled back from the base, read in the function field.** For `W ≤ φ^{-1}(A)` and
 `x ∈ W`, the germ at the generic point of `X` of `φ^#(c)` is the image in `K(X)` of its germ at
@@ -81,14 +83,14 @@ theorem germ_genericPoint_appLE [IrreducibleSpace X] {A : Y.Opens} {W : X.Opens}
       algebraMap (X.presheaf.stalk x) X.functionField
         ((f.stalkMap x).hom (Y.presheaf.germ A (f x) (e hx) c)) := by
   have : Nonempty W := ⟨⟨x, hx⟩⟩
-  rw [← Scheme.algebraMap_germ_eq_germToFunctionField X hx ((f.appLE A W e).hom c)]
+  rw [← AlgebraicGeometry.Scheme.algebraMap_germ_eq_germToFunctionField X hx ((f.appLE A W e).hom c)]
   exact congrArg _ (CategoryTheory.congr_fun (germ_stalkMap_appLE f A W e x hx) c).symm
 
 /-- **A nonzero germ on the base stays nonzero in `K(X)`.** For a flat morphism of integral
 schemes the map `𝒪_{Y, φ(x)} → K(X)` is injective
 (`AlgebraicGeometry.injective_algebraMap_functionField_of_flat`), so the generic germ of the
 pullback of a section with nonzero germ at `φ(x)` is nonzero. -/
-theorem germ_genericPoint_appLE_ne_zero [Flat f] [IsIntegral X] [IsIntegral Y]
+theorem germ_genericPoint_appLE_ne_zero [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     {A : Y.Opens} {W : X.Opens} (e : W ≤ (f ⁻¹ᵁ A : X.Opens)) {x : X} (hx : x ∈ W)
     (hξ : genericPoint X ∈ W) {c : Γ(Y, A)} (hc : Y.presheaf.germ A (f x) (e hx) c ≠ 0) :
     X.presheaf.germ W (genericPoint X) hξ ((f.appLE A W e).hom c) ≠ 0 := by
@@ -105,10 +107,10 @@ pullback of `c ∈ 𝒪_Y(A)`, restricted to an open `W` of `φ^{-1}(A)`, is the
 `φ^{\#}(c)` on `W`. This is
 `Stacks.Meromorphic.Scheme.toTotalQuotientRingSheaf_comp_ringSheafPullbackOfFlat` read on
 sections, followed by naturality of `AlgebraicGeometry.toTotalQuotientRingSheaf`. -/
-theorem restrict_ringSheafPullbackOfFlat_toTotalQuotientRingSheaf [Flat f]
+theorem restrict_ringSheafPullbackOfFlat_toTotalQuotientRingSheaf [AlgebraicGeometry.Flat f]
     {A : Y.Opens} {W : X.Opens} (e : W ≤ (f ⁻¹ᵁ A : X.Opens)) (c : Γ(Y, A)) :
     ((Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-        X.totalQuotientSheaf).obj.map (homOfLE e).op).hom
+        (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.map (homOfLE e).op).hom
         (((Scheme.ringSheafPullbackOfFlat f).hom.app (op A)).hom
           (((toTotalQuotientRingSheaf Y).hom.app (op A)).hom c))
       = ((toTotalQuotientRingSheaf X).hom.app (op W)).hom ((f.appLE A W e).hom c) := by
@@ -117,14 +119,14 @@ theorem restrict_ringSheafPullbackOfFlat_toTotalQuotientRingSheaf [Flat f]
           Y.sheaf ⟶
         (Scheme.sheafPushforward f).obj
           (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-            X.totalQuotientSheaf) =>
+            (AlgebraicGeometry.Scheme.totalQuotientSheaf X)) =>
       (m.hom.app (op A)).hom c)
     (Scheme.toTotalQuotientRingSheaf_comp_ringSheafPullbackOfFlat f)
   have h2 := congrArg (fun z : (Stacks.Sheaves.Differentials.ringSheaf
-      (J := Opens.grothendieckTopology X) X.totalQuotientSheaf).obj.obj
+      (J := Opens.grothendieckTopology X) (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.obj
         (op ((f ⁻¹ᵁ A : X.Opens))) =>
     ((Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-      X.totalQuotientSheaf).obj.map (homOfLE e).op).hom z) h1
+      (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.map (homOfLE e).op).hom z) h1
   refine h2.trans ?_
   exact (CategoryTheory.congr_fun
     ((toTotalQuotientRingSheaf X).hom.naturality (homOfLE e).op) ((f.app A).hom c)).symm
@@ -134,10 +136,10 @@ theorem restrict_ringSheafPullbackOfFlat_toTotalQuotientRingSheaf [Flat f]
 generic values of `φ^{\#}(g')` and `φ^{\#}(r')`, then on an open `W` of `φ^{-1}(A)` the section
 `φ^*(q)` of `𝒦_X` is the constant section of `ρ` — which is the form the scalar law
 `AlgebraicGeometry.meromorphicSectionSheafIsoConstant_smul` asks for. -/
-theorem totalQuotientSheafIsoConstant_restrict_ringSheafPullbackOfFlat [Flat f] [IsIntegral X]
+theorem totalQuotientSheafIsoConstant_restrict_ringSheafPullbackOfFlat [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsIntegral X]
     {A : Y.Opens} {W : X.Opens} (e : W ≤ (f ⁻¹ᵁ A : X.Opens)) (hξ : genericPoint X ∈ W)
     (q : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology Y)
-      Y.totalQuotientSheaf).obj.obj (op A)) (g' r' : Γ(Y, A))
+      (AlgebraicGeometry.Scheme.totalQuotientSheaf Y)).obj.obj (op A)) (g' r' : Γ(Y, A))
     (hq : q * ((toTotalQuotientRingSheaf Y).hom.app (op A)).hom g'
       = ((toTotalQuotientRingSheaf Y).hom.app (op A)).hom r')
     (ρ : X.functionField)
@@ -146,7 +148,7 @@ theorem totalQuotientSheafIsoConstant_restrict_ringSheafPullbackOfFlat [Flat f] 
       = X.presheaf.germ W (genericPoint X) hξ ((f.appLE A W e).hom r')) :
     ((totalQuotientSheafIsoConstant X).val.hom.hom.app (op W)).hom
         (((Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-          X.totalQuotientSheaf).obj.map (homOfLE e).op).hom
+          (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.map (homOfLE e).op).hom
             (((Scheme.ringSheafPullbackOfFlat f).hom.app (op A)).hom q))
       = ((toSheafify (Opens.grothendieckTopology X)
           ((Functor.const (Opens X)ᵒᵖ).obj X.functionField)).app (op W)).hom ρ := by
@@ -159,7 +161,7 @@ theorem totalQuotientSheafIsoConstant_restrict_ringSheafPullbackOfFlat [Flat f] 
   have hT : ∀ c : Γ(Y, A),
       ((totalQuotientSheafIsoConstant X).val.hom.hom.app (op W)).hom
           (((Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-            X.totalQuotientSheaf).obj.map (homOfLE e).op).hom
+            (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.map (homOfLE e).op).hom
               (((Scheme.ringSheafPullbackOfFlat f).hom.app (op A)).hom
                 (((toTotalQuotientRingSheaf Y).hom.app (op A)).hom c)))
         = ε (X.presheaf.germ W (genericPoint X) hξ ((f.appLE A W e).hom c)) := by
@@ -169,7 +171,7 @@ theorem totalQuotientSheafIsoConstant_restrict_ringSheafPullbackOfFlat [Flat f] 
   have hkey := congrArg
     (fun z => ((totalQuotientSheafIsoConstant X).val.hom.hom.app (op W)).hom
       (((Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-        X.totalQuotientSheaf).obj.map (homOfLE e).op).hom
+        (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.map (homOfLE e).op).hom
           (((Scheme.ringSheafPullbackOfFlat f).hom.app (op A)).hom z))) hq
   erw [map_mul, map_mul, map_mul, hT, hT] at hkey
   rw [← hε, ← ε.symm_apply_eq]
@@ -180,3 +182,4 @@ theorem totalQuotientSheafIsoConstant_restrict_ringSheafPullbackOfFlat [Flat f] 
 end AlgebraicGeometry
 
 end
+end Stacks

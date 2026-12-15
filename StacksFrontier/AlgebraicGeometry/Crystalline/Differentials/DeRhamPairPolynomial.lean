@@ -41,6 +41,7 @@ presents the divided power envelope of the diagonal as a divided power polynomia
 * [Stacks Project, Tag 07PY](https://stacks.math.columbia.edu/tag/07PY)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -50,9 +51,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 open Stacks.DeRham.DifferentialDescent
 open Crystalline.DividedPowerPolynomial
 
@@ -65,8 +66,8 @@ variable {A : Type u} [CommRing A] {B : DividedPowerRing.{u}} [Algebra A B] (W :
 variable (B) in
 /-- The divided power polynomial algebra `B⟨x_w : w ∈ W⟩` as a divided power ring. -/
 abbrev polyRing : DividedPowerRing.{u} :=
-  DividedPowerRing.of (setIndexedDividedPowerPolynomialAlgebra B W)
-    (dividedPowerPolynomialIdeal B.ideal W) (setIndexedDividedPowerPolynomialDividedPowers B W)
+  DividedPowerRing.of (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.dividedPowerPolynomialIdeal B.ideal W) (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
 
 variable {C : DividedPowerRing.{u}} [Algebra A C]
   (f : (B : Type u) →ₐ[A] C) (hf : IsDPMorphism B.dividedPowers C.dividedPowers f.toRingHom)
@@ -78,7 +79,7 @@ variable {C : DividedPowerRing.{u}} [Algebra A C]
   (hfe : ∀ b : (B : Type u), e (coefficientAlgHom A B W b) = f b)
 
 /-- The additive map underlying `polyModuleMap`. -/
-def polyModuleAdd : (setIndexedDividedPowerPolynomialAlgebra B W ⊗[(B : Type u)] M) →+ N :=
+def polyModuleAdd : (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[(B : Type u)] M) →+ N :=
   TensorProduct.liftAddHom
     (AddMonoidHom.mk' (fun q ↦ AddMonoidHom.mk' (fun m ↦ e q • μ m)
         (fun m m' ↦ by rw [map_add, smul_add]))
@@ -94,12 +95,12 @@ def polyModuleAdd : (setIndexedDividedPowerPolynomialAlgebra B W ⊗[(B : Type u
       rw [hfe])
 
 /-- `polyModuleAdd` on a pure tensor. -/
-theorem polyModuleAdd_tmul (q : setIndexedDividedPowerPolynomialAlgebra B W) (m : M) :
+theorem polyModuleAdd_tmul (q : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (m : M) :
     polyModuleAdd W f μ e hfe (q ⊗ₜ m) = e q • μ m := rfl
 
 /-- The linearisation `B⟨x_w⟩ ⊗_B M → N`, `q ⊗ m ↦ e(q) μ(m)`, semilinear over `e`. -/
 def polyModuleMap :
-    (setIndexedDividedPowerPolynomialAlgebra B W ⊗[(B : Type u)] M) →ₛₗ[e.toRingHom] N where
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[(B : Type u)] M) →ₛₗ[e.toRingHom] N where
   toFun := polyModuleAdd W f μ e hfe
   map_add' := map_add _
   map_smul' q z := by
@@ -111,7 +112,7 @@ def polyModuleMap :
     | add x y hx hy => rw [smul_add, map_add, hx, hy, map_add, smul_add]
 
 /-- `polyModuleMap` on a pure tensor. -/
-theorem polyModuleMap_tmul (q : setIndexedDividedPowerPolynomialAlgebra B W) (m : M) :
+theorem polyModuleMap_tmul (q : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (m : M) :
     polyModuleMap W f μ e hfe (q ⊗ₜ m) = e q • μ m := rfl
 
 include hfe in
@@ -129,7 +130,7 @@ theorem oneFormsMap_oneFormComparison
       change mapDifferentialsOfDPMorphism (A := A) (J := (polyRing B W).ideal)
           (delta := (polyRing B W).dividedPowers) C.dividedPowers e he
           (mapDifferentialsOfDPMorphism (A := A) (J := B.ideal) (delta := B.dividedPowers)
-            (setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
+            (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
             (coefficientAlgHom_isDPMorphism A B W)
             (dividedPowerDifferential (A := A) B.dividedPowers b)) =
         mapDifferentialsOfDPMorphism (A := A) (J := B.ideal) (delta := B.dividedPowers)
@@ -362,7 +363,7 @@ variable (e' : (C : Type u) →ₐ[A] (polyRing B W : Type u))
 include hee' hbij in
 /-- The inverse of `polyModuleMap`, semilinear over the inverse of `e`. -/
 theorem exists_polyModuleMap_inverse :
-    ∃ ν' : N →ₛₗ[e'.toRingHom] (setIndexedDividedPowerPolynomialAlgebra B W ⊗[(B : Type u)] M),
+    ∃ ν' : N →ₛₗ[e'.toRingHom] (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[(B : Type u)] M),
       (∀ n, polyModuleMap W f μ e hfe (ν' n) = n) ∧
         (∀ z, ν' (polyModuleMap W f μ e hfe z) = z) := by
   let E := Equiv.ofBijective _ hbij
@@ -406,3 +407,5 @@ theorem quasiIso_deRhamMap_of_dpPolynomial
   infer_instance
 
 end Crystalline.DeRhamPair
+end
+end Stacks

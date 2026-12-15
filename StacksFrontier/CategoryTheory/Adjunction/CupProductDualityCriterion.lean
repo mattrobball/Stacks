@@ -45,9 +45,9 @@ lemma tensor_unit_comp_adjunctionCupProduct (G : D) (H' : C) :
     (T.obj (R.obj G)).map (adj.unit.app H') ≫
         Stacks.Cohomology.RelativeCupProductOnRingedTopoi.adjunctionCupProduct adj
           (Functor.uncurry.obj T) B α G (L.obj H') =
-      adjunctionTensorMap adj (Functor.uncurry.obj T) B α G H' := by
+      CategoryTheory.adjunctionTensorMap adj (Functor.uncurry.obj T) B α G H' := by
   unfold Stacks.Cohomology.RelativeCupProductOnRingedTopoi.adjunctionCupProduct
-    adjunctionTensorMap
+    CategoryTheory.adjunctionTensorMap
   have e : (T.obj (R.obj G)).map (adj.unit.app H') =
       (Functor.uncurry.obj T).map (𝟙 (R.obj G) ×ₘ adj.unit.app H') := by
     simp
@@ -76,7 +76,7 @@ def dualityMap : R.obj E ⟶ (H.obj (Opposite.op (R.obj E))).obj M :=
 
 /-- The projection map followed by `R ν`: `R E ⊗ H' ⟶ R(E ⊗ L H') ⟶ R(L H')`. -/
 def projectionMultiplication (H' : C) : (T.obj (R.obj E)).obj H' ⟶ R.obj (L.obj H') :=
-  adjunctionTensorMap adj (Functor.uncurry.obj T) B α E H' ≫ R.map (ν (L.obj H'))
+  CategoryTheory.adjunctionTensorMap adj (Functor.uncurry.obj T) B α E H' ≫ R.map (ν (L.obj H'))
 
 variable {β ν}
 

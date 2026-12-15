@@ -69,13 +69,13 @@ universe u
 `Stacks.SheafOfModules.coefficientSheafification`. It is made a local instance of high priority
 so that the declarations below find it rather than the section variable
 `[HasSheafify X.J AddCommGrpCat.{u}]`, and so do not depend on that variable. -/
-private abbrev hasWeakSheafifyAddCommGrpCatTensorBraiding (X : RingedSite.{u, u, u}) :
+private abbrev hasWeakSheafifyAddCommGrpCatTensorBraiding (X : AlgebraicGeometry.RingedSite.{u, u, u}) :
     HasWeakSheafify X.J AddCommGrpCat.{u} :=
   inferInstance
 
 attribute [local instance high] hasWeakSheafifyAddCommGrpCatTensorBraiding
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -90,13 +90,13 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 /-! ## The four-field coherence and the naturality of the symmetry -/
 
 /-- The symmetry `sheafTensorBraiding` of the tensor product, at `A` and `B`, is the braiding
 of the monoidal structure. -/
-private lemma sheafTensorBraiding_app_eq_braiding {Z : RingedSite.{u, u, u}}
+private lemma sheafTensorBraiding_app_eq_braiding {Z : AlgebraicGeometry.RingedSite.{u, u, u}}
     [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (A B : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) :
@@ -160,15 +160,15 @@ section SiteMorphismCoherence
 
 universe u
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 /-! ## The coherence -/
 
-theorem pullbackToposTensorMap_braiding (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem pullbackToposTensorMap_braiding (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (A B : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :
     f.pullbackTopos.map (((sheafTensorBraiding Y.O).hom.app A).app B) ≫
         pullbackToposTensorMap f hmos B A =
@@ -192,7 +192,7 @@ theorem pullbackToposTensorMap_braiding (hmos : f.u.IsMorphismOfSites Y.J X.J)
 
 /-! ## The comparison is an isomorphism -/
 
-theorem isIso_pullbackToposTensorMap (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem isIso_pullbackToposTensorMap (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (A B : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :
     IsIso (pullbackToposTensorMap f hmos A B) :=
   (inferInstance : IsIso ((pullbackModulesSiteIso f hmos).inv.app
@@ -210,7 +210,7 @@ section SiteMorphismDegreewise
 
 universe u
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -225,7 +225,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 omit
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -241,7 +241,7 @@ omit
 /-- **The braided coherence of Stacks 03EL for the site-presented pullback, at the modules of a
 fixed bidegree of two cochain complexes.** Both the complexes and the degrees swap in the
 right-hand factor of the left-hand side. -/
-theorem pullbackToposTensorMapDeg_braiding (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem pullbackToposTensorMapDeg_braiding (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (p q : ℤ) :
     f.pullbackTopos.map
@@ -266,7 +266,7 @@ omit
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)] in
 /-- The degreewise comparison `pullbackToposTensorMapDeg` is an isomorphism. -/
-theorem isIso_pullbackToposTensorMapDeg (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem isIso_pullbackToposTensorMapDeg (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (p q : ℤ) :
     IsIso (pullbackToposTensorMapDeg f hmos K L p q) :=
@@ -274,7 +274,7 @@ theorem isIso_pullbackToposTensorMapDeg (hmos : f.u.IsMorphismOfSites Y.J X.J)
 
 /-- The degreewise comparison of Stacks 03EL for the site-presented pullback, as an
 isomorphism. -/
-def pullbackToposTensorMapDegIso (hmos : f.u.IsMorphismOfSites Y.J X.J)
+def pullbackToposTensorMapDegIso (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (p q : ℤ) :
     f.pullbackTopos.obj (((sheafTensor.{u, u, u, u, u} Y.O).obj (K.X p)).obj (L.X q)) ≅
@@ -296,7 +296,7 @@ omit
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)] in
 /-- The forward morphism of `pullbackToposTensorMapDegIso` is `pullbackToposTensorMapDeg`. -/
 @[simp]
-lemma pullbackToposTensorMapDegIso_hom (hmos : f.u.IsMorphismOfSites Y.J X.J)
+lemma pullbackToposTensorMapDegIso_hom (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (p q : ℤ) :
     (pullbackToposTensorMapDegIso f hmos K L p q).hom =

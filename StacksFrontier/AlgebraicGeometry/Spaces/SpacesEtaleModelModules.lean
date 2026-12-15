@@ -36,20 +36,22 @@ site.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.DenseSubsiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.DenseSubsiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The ring isomorphism at one chart: the shrunk global functions of the algebraic space
 represented by an étale chart `V` of `X` are the regular functions on `V`. -/
 def comparisonStructureRingEquiv (V : SmallEtale B S hS X.obj) :
-    (shrinkCommRingPresheaf.{u, u + 1} (SpacesEtale.structurePresheaf B S hS X)).obj
+    (CategoryTheory.shrinkCommRingPresheaf.{u, u + 1} (SpacesEtale.structurePresheaf B S hS X)).obj
         (op ((comparisonFunctor B S hS X).obj V)) ≃+*
       (structurePresheaf B S hS X.obj).obj (op V) :=
   (Shrink.ringEquiv _).trans
@@ -61,18 +63,18 @@ presheaf of the small étale site of `X`: the global functions of the algebraic 
 an étale chart are the regular functions on the chart, compatibly with pullback. -/
 def comparisonStructureIso :
     (comparisonFunctor B S hS X).op ⋙
-        shrinkCommRingPresheaf.{u, u + 1} (SpacesEtale.structurePresheaf B S hS X) ≅
+        CategoryTheory.shrinkCommRingPresheaf.{u, u + 1} (SpacesEtale.structurePresheaf B S hS X) ≅
       structurePresheaf B S hS X.obj :=
   NatIso.ofComponents (fun V => (comparisonStructureRingEquiv B S hS X V.unop).toCommRingCatIso)
     (fun {V W} g => by
       ext (σ : Shrink.{u} ((SpacesEtale.structurePresheaf B S hS X).obj
         (op ((comparisonFunctor B S hS X).obj V.unop))))
-      have h := shrinkCommRingPresheaf_map_apply.{u, u + 1}
+      have h := CategoryTheory.shrinkCommRingPresheaf_map_apply.{u, u + 1}
         (SpacesEtale.structurePresheaf B S hS X) ((comparisonFunctor B S hS X).op.map g) σ
       change globalFunctionsYonedaEquiv B S hS ((SmallEtale.toOver B S hS X.obj).obj W.unop)
           (Shrink.ringEquiv ((SpacesEtale.structurePresheaf B S hS X).obj
               (op ((comparisonFunctor B S hS X).obj W.unop))) (((comparisonFunctor B S hS X).op ⋙
-            shrinkCommRingPresheaf.{u, u + 1} (SpacesEtale.structurePresheaf B S hS X)).map g σ)) =
+            CategoryTheory.shrinkCommRingPresheaf.{u, u + 1} (SpacesEtale.structurePresheaf B S hS X)).map g σ)) =
         ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map g.unop)).appTop.hom
           (globalFunctionsYonedaEquiv B S hS ((SmallEtale.toOver B S hS X.obj).obj V.unop)
             (Shrink.ringEquiv ((SpacesEtale.structurePresheaf B S hS X).obj
@@ -99,7 +101,7 @@ def spacesEtaleModelStructureRestrictionIso :
     (Functor.isoWhiskerLeft (smallEtaleModelEquiv B S hS X).inverse.op
       (Functor.isoWhiskerLeft (comparisonFunctor B S hS X).op
           (Functor.isoWhiskerRight (NatIso.op (equivSmallModel.{u} (SpacesEtale B S hS X)).unitIso)
-            (shrinkCommRingPresheaf.{u, u + 1} (SpacesEtale.structurePresheaf B S hS X))) ≪≫
+            (CategoryTheory.shrinkCommRingPresheaf.{u, u + 1} (SpacesEtale.structurePresheaf B S hS X))) ≪≫
         comparisonStructureIso B S hS X))
 
 /-- `AlgebraicGeometry.Space.spacesEtaleModelStructureRestrictionIso` for the underlying sheaves of
@@ -129,3 +131,4 @@ def spacesEtaleModelModulesEquiv :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

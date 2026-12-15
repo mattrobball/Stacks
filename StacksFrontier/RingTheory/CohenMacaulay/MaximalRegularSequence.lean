@@ -68,6 +68,7 @@ regular sequence on `M` need not lie in `m_R` once `M` is not faithful).
 * [Stacks Project, Tag 06LC](https://stacks.math.columbia.edu/tag/06LC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
@@ -147,7 +148,7 @@ public theorem exists_list_forall_mem_maximalIdeal_isRegular_map {A B : Type*} [
   · rw [hdim] at hlen
     exact_mod_cast hlen
   · exact mem_maximalIdeal_of_map_mem_maximalIdeal φ
-      (hreg.mem_maximalIdeal (List.mem_map_of_mem ha))
+      ((RingTheory.Sequence.IsRegular.mem_maximalIdeal hreg (List.mem_map_of_mem ha)))
 
 /-- **Stacks 06LC with the sequence drawn from `m_A`.** The sequence of
 `exists_list_forall_mem_maximalIdeal_isRegular_map` repackaged as a function `f : Fin d → A`,
@@ -186,3 +187,4 @@ public theorem exists_forall_mem_maximalIdeal_isRegular_map_ringKrullDim_quotien
     ringKrullDim_quotient_ofList_eq_zero_of_isRegular hreg hdim (List.length_ofFn ..)⟩
 
 end
+end Stacks

@@ -47,19 +47,21 @@ to affine schemes
 * [Stacks Project, Tag 0DPC](https://stacks.math.columbia.edu/tag/0DPC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The Euler characteristic is unchanged by the inverse image along an isomorphism.**  For an
 isomorphism `e : X ≅ Y` of algebraic spaces, a field `k` with ring maps to the global functions
@@ -74,7 +76,7 @@ theorem eulerCharacteristicAlong_modulePullback_of_iso {X Y : AlgebraicSpaces B 
     (h : GlobalSectionRingHomsCompatible B S hS e.inv
       (relativelyRepresentable_of_isAffineHom B S hS e.inv (isAffineHom_of_isIso e.inv.hom))
       ψX ψY)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite) :
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     eulerCharacteristicAlong B S hS X.obj X.property k ψX ((modulePullback B S hS e.hom).obj M) =
       eulerCharacteristicAlong B S hS Y.obj Y.property k ψY M :=
   ((eulerCharacteristicAlong_modulePushforward_of_isAffineHom B S hS e.inv _ k ψX ψY
@@ -152,7 +154,7 @@ theorem twistedEuler_ofCanonicalBaseChanged {T : BigFppfOver B S hS}
           _).mapIso i2 ≪≫
     (modulePullbackSheafTensorIso B S hS e.hom Ft Lt).symm
   -- the ring maps from `κ(t)` are compatible with `e`
-  let α := (Scheme.ΓSpecIso (.of (A'.testScheme.residueField t))).inv.hom
+  let α := (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A'.testScheme.residueField t))).inv.hom
   have hc : GlobalSectionRingHomsCompatible B S hS e.inv
       (relativelyRepresentable_of_isAffineHom B S hS e.inv (isAffineHom_of_isIso e.inv.hom))
       ((globalSectionsRingHom B S hS _ _ (D'.projection Tt').hom).comp α)
@@ -189,3 +191,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

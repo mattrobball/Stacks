@@ -40,7 +40,7 @@ the base change map `β : g^* Rf_* ⟶ Rf'_* (g')^*` of [Stacks, Tag 02N7].
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-  RingedSpaceModuleAdjunction
+  _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -158,12 +158,12 @@ def pullbackResolutionIso (F : _root_.SheafOfModules.{u} (structureSheafRing X.t
         ((modulePullback j.toLRSHom.toShHom).mapHomotopyCategoryPlus.obj K) ≅
       (DerivedCategory.Plus.singleFunctor _ 0).obj ((modulePullback j.toLRSHom.toShHom).obj F) :=
   pullbackQhIso j K ≪≫ (modulePullback j.toLRSHom.toShHom).rightDerivedFunctorPlus.mapIso
-      (e ≪≫ (Functor.singleFunctorPlusIsoCompQh 0).app F) ≪≫
+      (e ≪≫ (CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app F) ≪≫
     (pullbackQhIso j _).symm ≪≫
     DerivedCategory.Plus.Qh.mapIso
-      ((Functor.mapHomotopyCategoryPlusSingleFunctor
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusSingleFunctor
         (modulePullback j.toLRSHom.toShHom) 0).app F) ≪≫
-    ((Functor.singleFunctorPlusIsoCompQh 0).app _).symm
+    ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app _).symm
 
 end Resolution
 

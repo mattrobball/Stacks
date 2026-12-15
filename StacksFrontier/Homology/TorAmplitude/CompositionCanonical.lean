@@ -37,7 +37,8 @@ most `d` sends a complex of Tor amplitude in `[a, b]` to one of Tor amplitude in
 * [Stacks Project, Tag 0BYI](https://stacks.math.columbia.edu/tag/0BYI)
 -/
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedTensor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedTensor
 
 namespace StacksDraft.TorAmplitude
 
@@ -181,3 +182,4 @@ public theorem hasTorAmplitudeCanonicalLift_restrictScalars_of_torDimensionLE
 end
 
 end StacksDraft.TorAmplitude
+end Stacks

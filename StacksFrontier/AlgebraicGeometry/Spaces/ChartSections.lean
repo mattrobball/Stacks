@@ -105,15 +105,17 @@ Affineness of the *smaller* chart `V` is necessary and not a convenience: for `U
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### The ring of sections over a chart -/
@@ -323,8 +325,8 @@ For a quasi-coherent module this is Stacks 03DX(2) applied to the larger chart; 
 implementation notes for why it is a hypothesis here rather than a consequence. -/
 def IsCartesianOnAffineCharts (G : Modules.{u, m} B S hS F hF) : Prop :=
   ∀ (U V : SmallEtale B S hS F),
-    IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) →
         ∀ f : V ⟶ U, Function.Bijective (sectionsBaseChange G f)
 
 /-! ### Fitting ideals of the sections over a chart -/
@@ -336,7 +338,7 @@ theorem fittingIdealOnChart_eq_fittingIdeal (G : Modules.{u, m} B S hS F hF) (r 
     (U : SmallEtale B S hS F)
     [Module.Finite (chartRing B S hS F hF U) (G.val.obj (op U))] :
     fittingIdealOnChart B S hS F hF G r U =
-      _root_.fittingIdeal (R := chartRing B S hS F hF U)
+      Stacks.fittingIdeal (R := chartRing B S hS F hF U)
         (M := G.val.obj (op U)) (r : ℤ) := rfl
 
 /-- Where the base change comparison over `f : V ⟶ U` is surjective, finiteness of the sections
@@ -367,7 +369,7 @@ private theorem map_fittingIdealOnChart_eq_fittingIdeal_tensor
     [Module.Finite (chartRing B S hS F hF U) (G.val.obj (op U))] :
     letI := chartAlgebra (hF := hF) f
     Ideal.map (chartRestrict f) (fittingIdealOnChart B S hS F hF G r U) =
-      _root_.fittingIdeal (R := chartRing B S hS F hF V)
+      Stacks.fittingIdeal (R := chartRing B S hS F hF V)
         (M := TensorProduct (chartRing B S hS F hF U) (chartRing B S hS F hF V)
           (G.val.obj (op U))) (r : ℤ) := by
   let _ := chartAlgebra (hF := hF) f
@@ -426,8 +428,8 @@ chartwise Fitting ideal onto the chartwise Fitting ideal. -/
 theorem fittingIdealOnChart_baseChange_of_isCartesianOnAffineCharts
     (G : Modules.{u, m} B S hS F hF) (hG : IsCartesianOnAffineCharts G) (r : ℕ)
     {U V : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
     (f : V ⟶ U)
     [Module.Finite (chartRing B S hS F hF U) (G.val.obj (op U))] :
     letI := module_finite_sections_of_bijective_chartBaseChange G f (hG U V hU hV f)
@@ -439,3 +441,4 @@ theorem fittingIdealOnChart_baseChange_of_isCartesianOnAffineCharts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

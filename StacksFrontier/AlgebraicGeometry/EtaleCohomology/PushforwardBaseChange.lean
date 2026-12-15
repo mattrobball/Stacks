@@ -133,7 +133,7 @@ the induced morphism `U ⟶ X ×_S V` is étale, hence flat, and `k` is that mor
 the flat projection `X ×_S V ⟶ V`. -/
 lemma flat_of_etale_over_flat {A B C D : Scheme.{u}} (x : A ⟶ B) (f : B ⟶ D) (y : C ⟶ D)
     (k : A ⟶ C) [Flat f] [Etale x] [Etale y] (hk : k ≫ y = x ≫ f) : Flat k := by
-  let q : A ⟶ pullback f y := pullback.lift x k hk.symm
+  let q : A ⟶ Limits.pullback f y := pullback.lift x k hk.symm
   have hqf : q ≫ pullback.fst f y = x := pullback.lift_fst ..
   have : Etale (q ≫ pullback.fst f y) := by
     rw [hqf]; infer_instance
@@ -153,7 +153,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 private abbrev sectionsOver (V : S.Etale) :
     Sheaf (smallEtaleTopology S) (Type (max (u + 1) v)) ⥤ Type (max (u + 1) v) :=
   sheafToPresheaf (smallEtaleTopology S) (Type (max (u + 1) v)) ⋙
-    (evaluation S.Etaleᵒᵖ (Type (max (u + 1) v))).obj (op V)
+    (CategoryTheory.evaluation S.Etaleᵒᵖ (Type (max (u + 1) v))).obj (op V)
 
 /-- Restriction of sections along a morphism of the small étale site, naturally in the
 sheaf. -/
@@ -220,9 +220,9 @@ def HasFlatConnectedFactorization {X S : Scheme.{u}} (f : X ⟶ S) : ObjectPrope
 /-- A scheme smooth over a reduced scheme is reduced: reducedness is a smooth-local property
 of schemes, and the source together with the base is a smooth covering of the base. -/
 @[sga "3 XV 6.9" "(a)"]
-private lemma isReduced_of_smooth {A B : Scheme.{u}} (p : A ⟶ B) [Smooth p] [IsReduced B] :
-    IsReduced A := by
-  let : ObjectProperty.IsLocal (fun Z : Scheme.{u} => IsReduced Z)
+private lemma isReduced_of_smooth {A B : Scheme.{u}} (p : A ⟶ B) [Smooth p] [AlgebraicGeometry.IsReduced B] :
+    AlgebraicGeometry.IsReduced A := by
+  let : ObjectProperty.IsLocal (fun Z : Scheme.{u} => AlgebraicGeometry.IsReduced Z)
       (Scheme.precoverage @Smooth.{u}) := AlgebraicGeometry.isReduced_isLocal_smooth
   let W : Bool → Scheme.{u} := fun b => match b with | true => A | false => B
   let q : ∀ b, W b ⟶ B := fun b => match b with | true => p | false => 𝟙 B
@@ -232,22 +232,22 @@ private lemma isReduced_of_smooth {A B : Scheme.{u}} (p : A ⟶ B) [Smooth p] [I
     cases b with
     | true => simpa [q, W]
     | false => infer_instance
-  exact ObjectProperty.IsLocal.component (P := fun Z : Scheme.{u} => IsReduced Z)
+  exact ObjectProperty.IsLocal.component (P := fun Z : Scheme.{u} => AlgebraicGeometry.IsReduced Z)
     (K := Scheme.precoverage @Smooth.{u}) hq p
-    (Presieve.ofArrows.mk (Y := W) (f := q) true) ‹IsReduced B›
+    (Presieve.ofArrows.mk (Y := W) (f := q) true) ‹AlgebraicGeometry.IsReduced B›
 
 /-- Precomposing a morphism with geometrically reduced fibres by a smooth morphism again has
 geometrically reduced fibres: a geometric fibre of the composite is smooth over the
 corresponding geometric fibre of the original morphism, which is reduced. -/
 private lemma geometricallyReduced_comp_smooth {A X S : Scheme.{u}} (p : A ⟶ X) (f : X ⟶ S)
-    [Smooth p] [GeometricallyReduced f] : GeometricallyReduced (p ≫ f) := by
+    [Smooth p] [AlgebraicGeometry.GeometricallyReduced f] : AlgebraicGeometry.GeometricallyReduced (p ≫ f) := by
   rw [GeometricallyReduced.eq_geometrically, geometrically_iff_of_isClosedUnderIsomorphisms]
   intro K _ y
-  let : IsReduced (pullback f y) :=
+  let : AlgebraicGeometry.IsReduced (Limits.pullback f y) :=
     GeometricallyReduced.geometrically_isReduced (f := f) y
       (pullback.fst f y) (pullback.snd f y) (.of_hasPullback _ _)
   let : Smooth (pullback.snd p (pullback.fst f y)) := inferInstance
-  exact ObjectProperty.prop_of_iso (P := fun Z : Scheme.{u} => IsReduced Z)
+  exact ObjectProperty.prop_of_iso (P := fun Z : Scheme.{u} => AlgebraicGeometry.IsReduced Z)
     (pullbackRightPullbackFstIso f y p)
     (isReduced_of_smooth (pullback.snd p (pullback.fst f y)))
 
@@ -256,14 +256,14 @@ of finite presentation and with geometrically reduced fibres, every object of `X
 étale covering by objects admitting a flat quasi-compact factorization with geometrically
 connected fibres through an étale `S`-scheme. -/
 theorem hasEnoughObjects_hasFlatConnectedFactorization {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [LocallyOfFinitePresentation f] [GeometricallyReduced f] :
-    (smallEtaleTopology X).HasEnoughObjects (HasFlatConnectedFactorization f) := by
+    [Flat f] [LocallyOfFinitePresentation f] [AlgebraicGeometry.GeometricallyReduced f] :
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects (smallEtaleTopology X) (HasFlatConnectedFactorization f)) := by
   classical
   intro U
   let : LocallyOfFinitePresentation (U.hom ≫ f) := inferInstance
   let : Flat (U.hom ≫ f) := inferInstance
-  let : GeometricallyReduced (U.hom ≫ f) := geometricallyReduced_comp_smooth U.hom f
-  obtain ⟨C, hC⟩ := exists_etaleCover_factors_geometricallyConnected (U.hom ≫ f)
+  let : AlgebraicGeometry.GeometricallyReduced (U.hom ≫ f) := geometricallyReduced_comp_smooth U.hom f
+  obtain ⟨C, hC⟩ := AlgebraicGeometry.exists_etaleCover_factors_geometricallyConnected (U.hom ≫ f)
   choose Sᵢ hᵢ gᵢ hEtale hFlat hFP hConn _hRed hFac using fun i : C.I₀ => hC i
   let U' : C.I₀ → X.Etale := fun i => by
     letI : Etale (C.f i) := C.map_prop i
@@ -328,7 +328,7 @@ theorem hasEnoughObjects_of_etaleLocalFactorization (f : X ⟶ S) [Flat f]
         Sieve.ofArrows U' a ∈ smallEtaleTopology X U ∧
           ∀ i, k i ≫ (V i).hom = (U' i).hom ≫ f ∧
             QuasiCompact (k i) ∧ GeometricallyConnected (k i)) :
-    (smallEtaleTopology X).HasEnoughObjects (HasFlatConnectedFactorization f) := by
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects (smallEtaleTopology X) (HasFlatConnectedFactorization f)) := by
   classical
   intro U
   obtain ⟨ι, U', a, V, k, hcov, hfactor⟩ := hcover U
@@ -359,17 +359,17 @@ then it is an isomorphism. -/
 theorem isIso_smallEtaleSetBaseChange_of_hasEnoughObjects (f : X ⟶ S) (h : Y ⟶ X)
     (e : Y ⟶ T) (g : T ⟶ S) (sq : IsPullback h e f g)
     (F : Sheaf (smallEtaleTopology T) (Type (max (u + 1) v)))
-    (hEnough : (smallEtaleTopology X).HasEnoughObjects (HasFlatConnectedFactorization f))
+    (hEnough : (CategoryTheory.GrothendieckTopology.HasEnoughObjects (smallEtaleTopology X) (HasFlatConnectedFactorization f)))
     (hlocal : ∀ ⦃U : X.Etale⦄, HasFlatConnectedFactorization f U →
       Function.Bijective
         (((smallEtaleSetBaseChange.{u, v} e h g f sq.w.symm).app F).hom.app (op U))) :
     IsIso ((smallEtaleSetBaseChange.{u, v} e h g f sq.w.symm).app F) := by
   let φ := (smallEtaleSetBaseChange.{u, v} e h g f sq.w.symm).app F
   have hInj : Presheaf.IsLocallyInjective (smallEtaleTopology X) φ.hom :=
-    Presheaf.isLocallyInjective_of_hasEnoughObjects_injective (smallEtaleTopology X) φ.hom
+    CategoryTheory.Presheaf.isLocallyInjective_of_hasEnoughObjects_injective (smallEtaleTopology X) φ.hom
       hEnough fun {_} hU => (hlocal hU).injective
   have hSurj : Presheaf.IsLocallySurjective (smallEtaleTopology X) φ.hom :=
-    Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective (smallEtaleTopology X) φ.hom
+    CategoryTheory.Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective (smallEtaleTopology X) φ.hom
       hEnough fun {_} hU => (hlocal hU).surjective
   exact (Sheaf.isLocallyBijective_iff_isIso φ).mp ⟨hInj, hSurj⟩
 
@@ -411,7 +411,7 @@ private lemma connectedSpace_fiber_comp_of_isOpenImmersion
     (hconn : ∀ s : S, ∀ W : (f.fiber s).Opens, W ≠ ⊥ → ConnectedSpace W.toScheme)
     {s : S} (hne : Nonempty ((j ≫ f).fiber s)) :
     ConnectedSpace ((j ≫ f).fiber s) := by
-  let m : pullback j (f.fiberι s) ⟶ f.fiber s := pullback.snd j (f.fiberι s)
+  let m : Limits.pullback j (f.fiberι s) ⟶ f.fiber s := pullback.snd j (f.fiberι s)
   let W : (f.fiber s).Opens := m.opensRange
   have hW : W ≠ ⊥ := by
     intro hw
@@ -486,7 +486,7 @@ private theorem exists_isOpenImmersion_connectedFactorization_at
     (hsplit : ∀ U : X.Etale, IsAffine U.left →
       ∃ (n : ℕ) (V : Fin n → Scheme.{u}) (j : ∀ a, V a ⟶ X)
         (_ : ∀ a, IsOpenImmersion (j a)) (i : U.left ≅ ∐ V),
-        i.hom ≫ Sigma.desc j = U.hom)
+        i.hom ≫ Limits.Sigma.desc j = U.hom)
     (hconn : ∀ s : S, ∀ W : (f.fiber s).Opens, W ≠ ⊥ → ConnectedSpace W.toScheme)
     (U : X.Etale) (x : U.left) :
     ∃ (W : Scheme.{u}) (w : W) (jW : W ⟶ X) (aW : W ⟶ U.left) (V : S.Etale)
@@ -538,8 +538,8 @@ private theorem exists_isOpenImmersion_connectedFactorization_at
   have hk : k ≫ I.ι = qW := IsOpenImmersion.lift_fac I.ι qW hrange
   let aW : W ⟶ U.left := b₃ ≫ b₁ ≫ v₀ ≫ Sigma.ι V₀ a₀ ≫ iso.inv ≫ u₀
   have hwX : aW ≫ U.hom = jW := by
-    have hfac' : iso.inv ≫ u₀ ≫ U.hom = Sigma.desc j₀ := by
-      change iso.inv ≫ U₀.hom = Sigma.desc j₀
+    have hfac' : iso.inv ≫ u₀ ≫ U.hom = Limits.Sigma.desc j₀ := by
+      change iso.inv ≫ U₀.hom = Limits.Sigma.desc j₀
       rw [← hfac]; simp
     calc
       aW ≫ U.hom = b₃ ≫ b₁ ≫ v₀ ≫ Sigma.ι V₀ a₀ ≫ (iso.inv ≫ u₀) ≫ U.hom := by
@@ -548,7 +548,7 @@ private theorem exists_isOpenImmersion_connectedFactorization_at
       _ = b₃ ≫ b₁ ≫ v₀ ≫ Sigma.ι V₀ a₀ ≫ iso.inv ≫ u₀ ≫ U.hom :=
         congrArg (fun q => b₃ ≫ b₁ ≫ v₀ ≫ Sigma.ι V₀ a₀ ≫ q)
           (Category.assoc iso.inv u₀ U.hom)
-      _ = b₃ ≫ b₁ ≫ v₀ ≫ Sigma.ι V₀ a₀ ≫ Sigma.desc j₀ := by rw [hfac']
+      _ = b₃ ≫ b₁ ≫ v₀ ≫ Sigma.ι V₀ a₀ ≫ Limits.Sigma.desc j₀ := by rw [hfac']
       _ = jW := by dsimp only [jW]; simp
   have hw0 : aW y₃ = x := by
     change u₀ (iso.inv (Sigma.ι V₀ a₀ (v₀ (b₁ (b₃ y₃))))) = x

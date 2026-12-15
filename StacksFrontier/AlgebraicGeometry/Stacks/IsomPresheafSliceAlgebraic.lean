@@ -53,15 +53,17 @@ This file records what condition (2) of Stacks 045G needs from that notion:
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w w'
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Extension along a morphism of the base -/
 
@@ -208,7 +210,7 @@ def extendAlongRestrictIso [Mono j] (F : (Over U)ᵒᵖ ⥤ Type (max v w))
 extended: a pair of `g : V ⟶ U` and a factorization `g = k ≫ j` with a section over `k` is the
 same thing as `k` with a section over it. -/
 def presheafExtendAlongIso (G : (Over Z)ᵒᵖ ⥤ Type v) :
-    OverShriek.presheaf (extendAlong.{v, v} j G) ≅ OverShriek.presheaf G :=
+    CategoryTheory.OverShriek.presheaf (extendAlong.{v, v} j G) ≅ CategoryTheory.OverShriek.presheaf G :=
   NatIso.ofComponents (fun V => Equiv.toIso
     { toFun := fun p => p.2.val
       invFun := fun p => ⟨p.1 ≫ j, ⟨p, rfl⟩⟩
@@ -237,7 +239,7 @@ local instance (priority := high) hasLimit_cospan_presheaf_IsomPresheafSliceAlge
 presheaf over `h_U` it corresponds to by Stacks 00Y1, the coproduct presheaf
 `V ↦ ∐_{φ : V ⟶ U} G(V →φ U)`, is an algebraic space over `S`. -/
 def IsAlgebraicOverSlice {U : BigFppfOver B S hS} (G : (Over U)ᵒᵖ ⥤ Type u) : Prop :=
-  IsAlgebraicSpace B S hS (OverShriek.presheaf G)
+  IsAlgebraicSpace B S hS (CategoryTheory.OverShriek.presheaf G)
 
 namespace IsAlgebraicOverSlice
 
@@ -247,22 +249,22 @@ variable {U : BigFppfOver B S hS}
 theorem of_iso {G G' : (Over U)ᵒᵖ ⥤ Type u} (e : G ≅ G') (h : IsAlgebraicOverSlice G) :
     IsAlgebraicOverSlice G' :=
   Space.isAlgebraicSpace_of_iso B S hS
-    (show OverShriek.presheaf G ≅ OverShriek.presheaf G' from OverShriek.presheafFunctor.mapIso e) h
+    (show CategoryTheory.OverShriek.presheaf G ≅ CategoryTheory.OverShriek.presheaf G' from CategoryTheory.OverShriek.presheafFunctor.mapIso e) h
 
 /-- The presheaf on the slice of an object over `h_U` is algebraic as soon as that object is an
 algebraic space: the counit of Stacks 00Y1 identifies the two. -/
 theorem of_over (T : Over (yoneda.obj U)) (hT : IsAlgebraicSpace B S hS T.left) :
-    IsAlgebraicOverSlice ((OverShriek.presheafEquivalence (U := U)).inverse.obj T) :=
+    IsAlgebraicOverSlice ((CategoryTheory.OverShriek.presheafEquivalence (U := U)).inverse.obj T) :=
   Space.isAlgebraicSpace_of_iso B S hS
-    (show T.left ≅ OverShriek.presheaf ((OverShriek.presheafEquivalence (U := U)).inverse.obj T)
-      from (Over.forget _).mapIso ((OverShriek.presheafEquivalence (U := U)).counitIso.app T).symm)
+    (show T.left ≅ CategoryTheory.OverShriek.presheaf ((CategoryTheory.OverShriek.presheafEquivalence (U := U)).inverse.obj T)
+      from (Over.forget _).mapIso ((CategoryTheory.OverShriek.presheafEquivalence (U := U)).counitIso.app T).symm)
     hT
 
 /-- A terminal presheaf on the slice is algebraic: it corresponds to `h_U` itself. -/
 theorem of_isTerminal {G : (Over U)ᵒᵖ ⥤ Type u} (hG : IsTerminal G) : IsAlgebraicOverSlice G :=
   Space.isAlgebraicSpace_of_iso B S hS
-    (show yoneda.obj U ≅ OverShriek.presheaf G from (Over.forget _).mapIso
-      ((hG.isTerminalObj (OverShriek.presheafEquivalence (U := U)).functor G).uniqueUpToIso
+    (show yoneda.obj U ≅ CategoryTheory.OverShriek.presheaf G from (Over.forget _).mapIso
+      ((hG.isTerminalObj (CategoryTheory.OverShriek.presheafEquivalence (U := U)).functor G).uniqueUpToIso
         Over.mkIdTerminal).symm)
     (isAlgebraicSpace_yoneda B S hS U)
 
@@ -272,9 +274,9 @@ Stacks 00Y1 preserves fibre products, and so does the forgetful functor from pre
 theorem pullback {G₁ G₂ G₃ : (Over U)ᵒᵖ ⥤ Type u} (f : G₁ ⟶ G₃) (g : G₂ ⟶ G₃)
     (h₁ : IsAlgebraicOverSlice G₁) (h₂ : IsAlgebraicOverSlice G₂)
     (h₃ : IsAlgebraicOverSlice G₃) : IsAlgebraicOverSlice (Limits.pullback f g) := by
-  let Φ := (OverShriek.presheafEquivalence (U := U)).functor ⋙ Over.forget (yoneda.obj U)
+  let Φ := (CategoryTheory.OverShriek.presheafEquivalence (U := U)).functor ⋙ Over.forget (yoneda.obj U)
   exact Space.isAlgebraicSpace_of_iso B S hS
-    (show Limits.pullback (Φ.map f) (Φ.map g) ≅ OverShriek.presheaf (Limits.pullback f g) from
+    (show Limits.pullback (Φ.map f) (Φ.map g) ≅ CategoryTheory.OverShriek.presheaf (Limits.pullback f g) from
       (PreservesPullback.iso Φ f g).symm)
     (isAlgebraicSpace_pullback B S hS (Φ.map f) (Φ.map g) h₁ h₂ h₃)
 
@@ -326,14 +328,14 @@ theorem of_isPullback {F₁ F₂ F₃ F₄ : (Over U)ᵒᵖ ⥤ Type (max u w)} 
     ((IsPullback.of_hasPullback r' b').map W).of_iso (Iso.refl _) e₂ e₃ e₄ (by simp) (by simp)
       (by simp [r', Functor.FullyFaithful.map_preimage])
       (by simp [b', Functor.FullyFaithful.map_preimage])
-  exact ⟨pullback r' b', IsAlgebraicOverSlice.pullback r' b' hG₂ hG₃ hG₄,
+  exact ⟨Limits.pullback r' b', IsAlgebraicOverSlice.pullback r' b' hG₂ hG₃ hG₄,
     ⟨h'.isoIsPullback _ _ h⟩⟩
 
 end IsULiftAlgebraicOverSlice
 
 /-! ### From the slice to the big fppf site of the base scheme -/
 
-variable (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
 
 /-- **An isomorphism sheaf which lifts an algebraic presheaf on the slice is an algebraic space
 over the base scheme.**  If `G` is an algebraic presheaf on the slice over `U` whose universe lift
@@ -348,19 +350,19 @@ theorem isomPresheaf_algebraic_of_isAlgebraicOverSlice {U : BigFppfOver B S hS}
     (G : (Over U)ᵒᵖ ⥤ Type u) (hG : IsAlgebraicOverSlice G)
     (e : G ⋙ uliftFunctor.{v, u} ≅
       (letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-       𝒳.val.p.isomPresheaf x y) ⋙ uliftFunctor.{u, v}) :
+       (CategoryTheory.Functor.isomPresheaf 𝒳.val.p) x y) ⋙ uliftFunctor.{u, v}) :
     letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
     ∃ F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u,
       IsAlgebraicSpace B U.left.obj U.left.property F ∧
         Nonempty (F ⋙ uliftFunctor.{v, u} ≅
-          ((Over.iteratedSliceBackward U).op ⋙ 𝒳.val.p.isomPresheaf x y) ⋙
+          ((Over.iteratedSliceBackward U).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)) ⋙
             uliftFunctor.{u, v}) := by
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-  let q := OverShriek.presheafToYoneda G
-  exact ⟨(Over.iteratedSliceBackward U).op ⋙ OverShriek.fiber (𝟙 _) q,
+  let q := CategoryTheory.OverShriek.presheafToYoneda G
+  exact ⟨(Over.iteratedSliceBackward U).op ⋙ CategoryTheory.OverShriek.fiber (𝟙 _) q,
     isAlgebraicSpace_iteratedSliceFiber B S hS U q hG, ⟨Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft (Over.iteratedSliceBackward U).op
-        (Functor.isoWhiskerRight (OverShriek.presheafUnitIsoApp G).symm uliftFunctor.{v, u} ≪≫ e)
+        (Functor.isoWhiskerRight (CategoryTheory.OverShriek.presheafUnitIsoApp G).symm uliftFunctor.{v, u} ≪≫ e)
       ≪≫ (Functor.associator _ _ _).symm⟩⟩
 
 /-- **Restriction to a monomorphism containing the support of `Isom(x, y)`.**  Let `j : Z ⟶ U`
@@ -374,27 +376,27 @@ theorem exists_isAlgebraicOverSlice_isomPresheaf_of_mono {Z U : BigFppfOver B S 
     (x y : (letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered; 𝒳.val.p.Fiber U))
     (x' y' : (letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered; 𝒳.val.p.Fiber Z))
     (ex : (letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-      x' ≅ 𝒳.val.p.pullbackFiber x j))
+      x' ≅ (CategoryTheory.Functor.pullbackFiber 𝒳.val.p x j)))
     (ey : (letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-      y' ≅ 𝒳.val.p.pullbackFiber y j))
+      y' ≅ (CategoryTheory.Functor.pullbackFiber 𝒳.val.p y j)))
     (hsupp : letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-      ∀ g : Over U, Nonempty ((𝒳.val.p.isomPresheaf x y).obj (op g)) →
+      ∀ g : Over U, Nonempty (((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)).obj (op g)) →
         ∃ k : g.left ⟶ Z, k ≫ j = g.hom)
     (G : (Over Z)ᵒᵖ ⥤ Type u) (hG : IsAlgebraicOverSlice G)
     (e : G ⋙ uliftFunctor.{v, u} ≅
       (letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-       𝒳.val.p.isomPresheaf x' y') ⋙ uliftFunctor.{u, v}) :
+       (CategoryTheory.Functor.isomPresheaf 𝒳.val.p) x' y') ⋙ uliftFunctor.{u, v}) :
     letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
     ∃ G' : (Over U)ᵒᵖ ⥤ Type u, IsAlgebraicOverSlice G' ∧
-      Nonempty (G' ⋙ uliftFunctor.{v, u} ≅ 𝒳.val.p.isomPresheaf x y ⋙ uliftFunctor.{u, v}) := by
+      Nonempty (G' ⋙ uliftFunctor.{v, u} ≅ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y) ⋙ uliftFunctor.{u, v}) := by
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   refine ⟨extendAlong.{u, u} j G, hG.extendAlong j, ⟨?_⟩⟩
-  have c : 𝒳.val.p.isomPresheaf x' y' ⋙ uliftFunctor.{u, v} ≅
-      (Over.map j).op ⋙ 𝒳.val.p.isomPresheaf x y ⋙ uliftFunctor.{u, v} :=
+  have c : (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x' y') ⋙ uliftFunctor.{u, v} ≅
+      (Over.map j).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y) ⋙ uliftFunctor.{u, v} :=
     Functor.isoWhiskerRight (isomPresheafIsoOfIso 𝒳.val.p ex ey ≪≫
       isomPresheafPullbackCompIso 𝒳.val.p x y j) uliftFunctor.{u, v} ≪≫ Functor.associator _ _ _
   have hsupp' : ∀ g : Over U,
-      Nonempty ((𝒳.val.p.isomPresheaf x y ⋙ uliftFunctor.{u, v}).obj (op g)) →
+      Nonempty (((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y) ⋙ uliftFunctor.{u, v}).obj (op g)) →
         ∃ k : g.left ⟶ Z, k ≫ j = g.hom :=
     fun g ⟨s⟩ => hsupp g ⟨s.down⟩
   exact (extendAlongULift.{u, u, v} j G).symm ≪≫ extendAlongIso j (e ≪≫ c) ≪≫
@@ -403,3 +405,4 @@ theorem exists_isAlgebraicOverSlice_isomPresheaf_of_mono {Z U : BigFppfOver B S 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

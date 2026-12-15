@@ -37,31 +37,33 @@ inverse image of its intersection with `U`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If the inclusion of an open `U ⊆ X` and the restriction of `f : Y ⟶ X` over `U` are both
 affine, then the inverse image under `f` of an affine open contained in `U` is affine. -/
-private lemma isAffineOpen_preimage_of_le {X Y : Scheme.{u}} (f : Y ⟶ X) (U : X.Opens)
-    [IsAffineHom U.ι] [IsAffineHom (f ∣_ U)] {V : X.Opens} (hV : IsAffineOpen V)
-    (hVU : V ≤ U) : IsAffineOpen (f ⁻¹ᵁ V) := by
-  have himage : IsAffineOpen ((f ⁻¹ᵁ U).ι ''ᵁ ((f ∣_ U) ⁻¹ᵁ (U.ι ⁻¹ᵁ V))) :=
+private lemma isAffineOpen_preimage_of_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (U : X.Opens)
+    [AlgebraicGeometry.IsAffineHom U.ι] [AlgebraicGeometry.IsAffineHom (f ∣_ U)] {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
+    (hVU : V ≤ U) : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ V) := by
+  have himage : AlgebraicGeometry.IsAffineOpen ((f ⁻¹ᵁ U).ι ''ᵁ ((f ∣_ U) ⁻¹ᵁ (U.ι ⁻¹ᵁ V))) :=
     ((hV.preimage U.ι).preimage (f ∣_ U)).image_of_isOpenImmersion _
   have himageV : U.ι ''ᵁ (U.ι ⁻¹ᵁ V) = V := by
-    simp [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι,
+    simp [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι,
       inf_eq_right.mpr hVU]
-  simpa only [image_morphismRestrict_preimage, himageV] using himage
+  simpa only [AlgebraicGeometry.image_morphismRestrict_preimage, himageV] using himage
 
 /-- **Stacks Project, Tag 0C3A, affineness of the immersion.** An immersion `j : Y ⟶ X` is
 affine as soon as there is an open `U ⊆ X` with affine inclusion over which `j` restricts to an
 affine morphism and whose complement meets the image of `j` in a closed set. -/
 @[stacks 0C3A "immersion is affine"]
-theorem isAffineHom_of_isAffineHom_restrict_of_isClosed {X Y : Scheme.{u}} (j : Y ⟶ X)
-    [IsImmersion j] (U : X.Opens) [IsAffineHom U.ι] [IsAffineHom (j ∣_ U)]
-    (hZ : IsClosed (Set.range (j : Y → X) ∩ (U : Set X)ᶜ)) : IsAffineHom j := by
+theorem isAffineHom_of_isAffineHom_restrict_of_isClosed {X Y : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ X)
+    [AlgebraicGeometry.IsImmersion j] (U : X.Opens) [AlgebraicGeometry.IsAffineHom U.ι] [AlgebraicGeometry.IsAffineHom (j ∣_ U)]
+    (hZ : IsClosed (Set.range (j : Y → X) ∩ (U : Set X)ᶜ)) : AlgebraicGeometry.IsAffineHom j := by
   rw [isAffineHom_iff_forall_exists_isAffineOpen]
   intro x
   by_cases hxU : x ∈ U
@@ -74,16 +76,16 @@ theorem isAffineHom_of_isAffineHom_restrict_of_isClosed {X Y : Scheme.{u}} (j : 
         (subset_coborder hxrange) j.coborderRange.isOpen
     have hVW' : (⟨V, hV⟩ : X.affineOpens) ≤ j.coborderRange.ι.opensRange := by
       intro y hy
-      rw [Scheme.Opens.opensRange_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
       exact hVW hy
     refine ⟨V, hxV, hV, ?_⟩
-    rw [← j.liftCoborder_ι, Scheme.Hom.comp_preimage]
+    rw [← j.liftCoborder_ι, AlgebraicGeometry.Scheme.Hom.comp_preimage]
     exact (hV.preimage_of_isOpenImmersion j.coborderRange.ι hVW').preimage j.liftCoborder
   · have hxT : x ∉ Set.range (j : Y → X) ∩ (U : Set X)ᶜ := fun hx => hxrange hx.1
     obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVT⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open hxT hZ.isOpen_compl
-    have hW : IsAffineOpen (V ⊓ U) := by
-      simpa [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, inf_comm]
+    have hW : AlgebraicGeometry.IsAffineOpen (V ⊓ U) := by
+      simpa [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι, inf_comm]
         using (hV.preimage U.ι).image_of_isOpenImmersion U.ι
     have hEq : j ⁻¹ᵁ V = j ⁻¹ᵁ (V ⊓ U) := by
       refine le_antisymm (fun y hy => ⟨hy, ?_⟩) (fun _ hy => hy.1)
@@ -95,10 +97,11 @@ theorem isAffineHom_of_isAffineHom_restrict_of_isClosed {X Y : Scheme.{u}} (j : 
 `AlgebraicGeometry.isAffineHom_of_isAffineHom_restrict_of_isClosed` with an affine target, the
 source of the immersion is affine. -/
 @[stacks 0C3A "source is affine"]
-theorem isAffine_of_isAffineHom_restrict_of_isClosed {X Y : Scheme.{u}} (j : Y ⟶ X)
-    [IsImmersion j] [IsAffine X] (U : X.Opens) [IsAffineHom U.ι] [IsAffineHom (j ∣_ U)]
-    (hZ : IsClosed (Set.range (j : Y → X) ∩ (U : Set X)ᶜ)) : IsAffine Y :=
+theorem isAffine_of_isAffineHom_restrict_of_isClosed {X Y : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ X)
+    [AlgebraicGeometry.IsImmersion j] [AlgebraicGeometry.IsAffine X] (U : X.Opens) [AlgebraicGeometry.IsAffineHom U.ι] [AlgebraicGeometry.IsAffineHom (j ∣_ U)]
+    (hZ : IsClosed (Set.range (j : Y → X) ∩ (U : Set X)ᶜ)) : AlgebraicGeometry.IsAffine Y :=
   have := isAffineHom_of_isAffineHom_restrict_of_isClosed j U hZ
-  isAffine_of_isAffineHom j
+  AlgebraicGeometry.isAffine_of_isAffineHom j
 
 end AlgebraicGeometry
+end Stacks

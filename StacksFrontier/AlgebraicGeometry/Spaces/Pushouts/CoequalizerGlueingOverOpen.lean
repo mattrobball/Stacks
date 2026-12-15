@@ -68,19 +68,21 @@ the universal property of the coequalizer, through scheme-theoretic images:
 * [Stacks Project, Tag 03KP](https://stacks.math.columbia.edu/tag/03KP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Scheme-theoretic dominance of the quotient morphism -/
 
 namespace KernelPairCoequalizer
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {g : Y ⟶ X} (D : KernelPairCoequalizer B S hS g)
 
 /-- The quotient morphism `π : Y ⟶ X'` of a coequalizer of the kernel pair of `g` is
@@ -180,7 +182,7 @@ theorem π_comp_toTarget : D.π.hom ≫ D.toTarget.hom = T.glueMap.hom :=
 
 /-- The section `U ⟶ X₁ ×_X U` of the projection to `U`, given on the first factor by
 `U ≅ X' ×_X U ⟶ X' ⟶ Y ⟶ X₁`. -/
-def openSection : T.U.toFunctor ⟶ pullback D.toTarget.hom T.U.ι :=
+def openSection : T.U.toFunctor ⟶ Limits.pullback D.toTarget.hom T.U.ι :=
   pullback.lift (T.sectionOverU ≫ (coprod.inl : T.modificationSpace ⟶ T.glueSource).hom ≫
       D.π.hom) (𝟙 _) (by
     rw [Category.assoc, Category.assoc, π_comp_toTarget, T.inl_comp_glueMap,
@@ -194,7 +196,7 @@ theorem openSection_snd : openSection D ≫ pullback.snd D.toTarget.hom T.U.ι =
 
 /-- The fibre product `X₁ ×_X U` is an algebraic space. -/
 private theorem isAlgebraicSpace_pullback_toTarget_U :
-    IsAlgebraicSpace T.B T.S T.hS (pullback D.toTarget.hom T.U.ι) :=
+    IsAlgebraicSpace T.B T.S T.hS (Limits.pullback D.toTarget.hom T.U.ι) :=
   isAlgebraicSpace_pullback T.B T.S T.hS _ _ D.space.property T.hU.1 T.hX
 
 /-- The base change `Y ×_{X₁} V ⟶ V` of the quotient morphism to `V = X₁ ×_X U` factors through
@@ -211,9 +213,9 @@ theorem pullback_snd_π_eq :
   set b := pullback.snd D.π.hom j
   let incl := (coprod.inl : T.modificationSpace ⟶ T.glueSource).hom
   have hV := isAlgebraicSpace_pullback_toTarget_U D
-  let Wsp : AlgebraicSpaces T.B T.S T.hS := ⟨pullback D.π.hom j,
+  let Wsp : AlgebraicSpaces T.B T.S T.hS := ⟨Limits.pullback D.π.hom j,
     isAlgebraicSpace_pullback T.B T.S T.hS _ _ T.glueSource.property hV D.space.property⟩
-  let c : pullback D.π.hom j ⟶ T.glueSource.obj := b ≫ p ≫ T.sectionOverU ≫ incl
+  let c : Limits.pullback D.π.hom j ⟶ T.glueSource.obj := b ≫ p ≫ T.sectionOverU ≫ incl
   have hab : a ≫ T.glueMap.hom = c ≫ T.glueMap.hom := by
     rw [← π_comp_toTarget D, ← Category.assoc, pullback.condition, Category.assoc,
       pullback.condition]
@@ -314,3 +316,4 @@ end CoequalizerGlueSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

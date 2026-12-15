@@ -12,6 +12,7 @@ public import StacksFrontier.Topology.Spectral.ComponentSpace
   component of a point is the intersection of all clopen subsets containing that point.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -40,3 +41,4 @@ theorem connectedComponent_eq_iInter_isClopen_of_compactSpace
       (mem_iInter_isClopen_self x))
 
 end
+end Stacks

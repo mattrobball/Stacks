@@ -76,7 +76,7 @@ for the exactness statements below to be about anything, and over a site with la
 that is not an instance. -/
 local instance sliceHasSheafify : HasSheafify (J.over U) AddCommGrpCat.{u} :=
   have := essentiallySmall_over U
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u, _, _} (J.over U)
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u, _, _} (J.over U)
 
 /-- On the slice site the maps of abelian presheaves inverted by sheafification are exactly the
 locally bijective ones, again by essential smallness of `Over U`. -/

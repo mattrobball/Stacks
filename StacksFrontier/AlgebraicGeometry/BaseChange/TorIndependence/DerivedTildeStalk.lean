@@ -45,13 +45,15 @@ stalk at `y` of `M̃` is `𝒪_{Spec A, y} ⊗_A M`, naturally in `M`.
 * [Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- Restriction of scalars along the inverse of a ring isomorphism `e` is extension of scalars
 along `e`. -/
@@ -71,32 +73,33 @@ def extendScalarsFunctorCongr {R S : Type u} [CommRing R] [CommRing S] {f g : R 
 end ModuleCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (A : CommRingCat.{u}) (y : (Spec A).carrier)
+variable (A : CommRingCat.{u}) (y : (AlgebraicGeometry.Spec A).carrier)
 
 /-- The germ map `A ⟶ 𝒪_{Spec A, y}`: the inverse of the global sections isomorphism of Stacks 01HR
 followed by the germ at `y` of the structure sheaf, read over the local ring. -/
-def specGermRingHom : A →+* ToType ((Spec A).presheaf.stalk y) :=
-  (((Spec A).presheaf.germ ⊤ y trivial).hom).comp (Scheme.ΓSpecIso A).inv.hom
+def specGermRingHom : A →+* ToType ((AlgebraicGeometry.Spec A).presheaf.stalk y) :=
+  (((AlgebraicGeometry.Spec A).presheaf.germ ⊤ y trivial).hom).comp (AlgebraicGeometry.Scheme.ΓSpecIso A).inv.hom
 
 /-- The germ into the `RingCat`-valued stalk of the sheaf of rings, followed by the identification
 `ringCatStalkRingEquiv` of that stalk with the local ring, is the germ into the local ring. -/
 theorem ringCatStalkRingEquiv_comp_specStalkRingHom :
-    letI := Stacks.RingedSpace.structureStalkCommRing (Spec A).toRingedSpace y
+    letI := Stacks.RingedSpace.structureStalkCommRing (AlgebraicGeometry.Spec A).toRingedSpace y
     ((ringCatStalkRingEquiv y).toRingHom).comp (Stacks.TildeStalk.specStalkRingHom A y) =
       specGermRingHom A y := by
   ext a
-  exact SemilinearStalk.commStalkRingEquiv_germ (Spec A).presheaf y ⊤ trivial _
+  exact SemilinearStalk.commStalkRingEquiv_germ (AlgebraicGeometry.Spec A).presheaf y ⊤ trivial _
 
 /-- Extension of scalars along the germ into the `RingCat`-valued stalk, followed by restriction of
 scalars along `ringCatStalkRingEquiv`, is extension of scalars along the germ into the local ring.
 -/
 def tildeStalkBaseChangeIso :
-    letI := Stacks.RingedSpace.structureStalkCommRing (Spec A).toRingedSpace y
+    letI := Stacks.RingedSpace.structureStalkCommRing (AlgebraicGeometry.Spec A).toRingedSpace y
     Stacks.TildeStalk.tildeStalkBaseChange A y ⋙
         ModuleCat.restrictScalars.{u, u, u} (ringCatStalkRingEquiv y).symm.toRingHom ≅
       ModuleCat.extendScalars.{u, u, u} (specGermRingHom A y) :=
-  letI := Stacks.RingedSpace.structureStalkCommRing (Spec A).toRingedSpace y
+  letI := Stacks.RingedSpace.structureStalkCommRing (AlgebraicGeometry.Spec A).toRingedSpace y
   Functor.isoWhiskerLeft _ (ModuleCat.restrictScalarsIsoExtendScalarsOfRingEquiv.{u}
       (ringCatStalkRingEquiv y)) ≪≫
     (ModuleCat.extendScalarsComp.{u, u} (Stacks.TildeStalk.specStalkRingHom A y)
@@ -108,10 +111,10 @@ along the germ map `A ⟶ 𝒪_{Spec A, y}`, naturally in the module:
 
 `~ ⋙ (-)_y ≅ 𝒪_{Spec A, y} ⊗_A -`. -/
 def tildeModulesStalkIso :
-    tilde.functor A ⋙ Stacks.ModuleSkyscraper.modulesStalkFunctor (Spec A) y ≅
+    AlgebraicGeometry.tilde.functor A ⋙ Stacks.ModuleSkyscraper.modulesStalkFunctor (AlgebraicGeometry.Spec A) y ≅
       ModuleCat.extendScalars.{u, u, u} (specGermRingHom A y) :=
-  Functor.isoWhiskerLeft (tilde.functor A)
-      (AlgebraicGeometry.restrictScalarsStalkFunctorIso (X := Spec A) y).symm ≪≫
+  Functor.isoWhiskerLeft (AlgebraicGeometry.tilde.functor A)
+      (AlgebraicGeometry.restrictScalarsStalkFunctorIso (X := AlgebraicGeometry.Spec A) y).symm ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (Stacks.TildeStalk.tildeStalkFunctorIso A y) _ ≪≫
     tildeStalkBaseChangeIso A y
@@ -120,17 +123,18 @@ def tildeModulesStalkIso :
 categories, is the total derived extension of scalars along the germ map `A ⟶ 𝒪_{Spec A, y}`:
 
 `(M^•)~_y ≅ M^• ⊗ᴸ_A 𝒪_{Spec A, y}`. -/
-def derivedTildeStalkIso [HasDerivedCategory.{w} (Spec A).Modules]
+def derivedTildeStalkIso [HasDerivedCategory.{w} (AlgebraicGeometry.Spec A).Modules]
     [HasDerivedCategory.{w} (ModuleCat.{u} A)]
-    [HasDerivedCategory.{w} (ModuleCat.{u} ((Spec A).presheaf.stalk y))] :
+    [HasDerivedCategory.{w} (ModuleCat.{u} ((AlgebraicGeometry.Spec A).presheaf.stalk y))] :
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         (specGermRingHom A y)).functor ≅
-      (tilde.functor A).mapDerivedCategory ⋙ derivedStalkFunctor y :=
+      (AlgebraicGeometry.tilde.functor A).mapDerivedCategory ⋙ derivedStalkFunctor y :=
   RingTheory.TorIndependence.totalDerivedExtensionScalarsIsoMapDerivedCategory
       (specGermRingHom A y) _ (tildeModulesStalkIso A y) ≪≫
-    (Stacks.DerivedFunctor.mapDerivedCategoryCompIso (tilde.functor A)
-      (Stacks.ModuleSkyscraper.modulesStalkFunctor (Spec A) y)).symm
+    (Stacks.DerivedFunctor.mapDerivedCategoryCompIso (AlgebraicGeometry.tilde.functor A)
+      (Stacks.ModuleSkyscraper.modulesStalkFunctor (AlgebraicGeometry.Spec A) y)).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

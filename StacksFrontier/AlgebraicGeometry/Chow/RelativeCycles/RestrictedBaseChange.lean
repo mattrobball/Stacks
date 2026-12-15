@@ -80,26 +80,26 @@ theorem baseChangeFamily_apply_of_isIso_residueFieldMap {X S S' : Scheme.{u}} (f
     (α : FamilyOfCycles f r) (x : (pullback.snd f g).fiber t) :
     (baseChangeFamily f g r α t : AlgebraicCycle ((pullback.snd f g).fiber t) ℤ) x =
       (α (g t) : AlgebraicCycle (f.fiber (g t)) ℤ)
-        (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) := by
+        (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) := by
   rw [← fiberCycleAddEquiv_apply f g t hres r (α (g t)) x]
   by_cases hdim : relativeDimension (fieldChowSituation (S'.residueField t)).dimensionFunction
       ((pullback.snd f g).fiberToSpecResidueField t) x = (r : ℤ)
-  · have hiso : IsIso (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+  · have hiso : IsIso (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
         pullback.condition t) :=
       @AlgebraicGeometry.isIso_baseChangeFiberMap _ _ _ f g t hres
     have hweight : flatPullbackWeight (fieldChowSituation (S'.residueField t))
         ((pullback.snd f g).fiberToSpecResidueField t)
-        (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
+        (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
         (r : ℤ) x = 1 :=
       flatPullbackWeight_of_isOpenImmersion (fieldChowSituation (S'.residueField t))
         ((pullback.snd f g).fiberToSpecResidueField t) _ (r : ℤ) x hdim
     have hleft : (baseChangeFamily f g r α t : AlgebraicCycle ((pullback.snd f g).fiber t) ℤ) x =
         (α (g t) : AlgebraicCycle (f.fiber (g t)) ℤ)
-            (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+            (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
               pullback.condition t x) *
           flatPullbackWeight (fieldChowSituation (S'.residueField t))
             ((pullback.snd f g).fiberToSpecResidueField t)
-            (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
+            (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
             (r : ℤ) x :=
       baseChangeFamily_apply f g r α t x
     rw [hleft, hweight, mul_one, fiberCycleAddEquiv_apply f g t hres r (α (g t)) x]
@@ -128,13 +128,13 @@ theorem restrictedFiberMap_eq_fiberRestrict_comp {W T U₁ U₂ V : Scheme.{u}} 
     (p₁ : U₁ ⟶ V) (p₂ : U₂ ⟶ V) (j₁ : U₁ ⟶ W) (j₂ : U₂ ⟶ W) (i : V ⟶ T)
     (h₁ : j₁ ≫ p = p₁ ≫ i) (h₂ : j₂ ≫ p = p₂ ≫ i) (e : U₁ ⟶ U₂) (he₁ : e ≫ j₂ = j₁)
     (he₂ : e ≫ p₂ = p₁) (t : V) :
-    restrictedFiberMap p p₁ j₁ i h₁ t =
-      fiberRestrict p₂ p₁ e he₂ t ≫ restrictedFiberMap p p₂ j₂ i h₂ t := by
+    AlgebraicGeometry.restrictedFiberMap p p₁ j₁ i h₁ t =
+      fiberRestrict p₂ p₁ e he₂ t ≫ AlgebraicGeometry.restrictedFiberMap p p₂ j₂ i h₂ t := by
   refine fiber_hom_ext p (i t) ?_ ?_
-  · rw [restrictedFiberMap_fiberι, Category.assoc, restrictedFiberMap_fiberι,
+  · rw [AlgebraicGeometry.restrictedFiberMap_fiberι, Category.assoc, AlgebraicGeometry.restrictedFiberMap_fiberι,
       fiberRestrict_fiberι_assoc, he₁]
-  · rw [restrictedFiberMap_comp_fiberToSpecResidueField, Category.assoc,
-      restrictedFiberMap_comp_fiberToSpecResidueField,
+  · rw [AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField, Category.assoc,
+      AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField,
       fiberRestrict_fiberToSpecResidueField_assoc]
 
 /-- **Restriction along two squares over the same open immersion of the base.** If the top edge
@@ -161,11 +161,11 @@ theorem restrictedFamily_id_apply {W T U : Scheme.{u}} (p : W ⟶ T) [LocallyOfF
     (p₁ : U ⟶ T) [LocallyOfFiniteType p₁] (j : U ⟶ W) [IsOpenImmersion j]
     (h : j ≫ p = p₁ ≫ 𝟙 T) (h' : j ≫ p = p₁) (r : ℕ) (β : FamilyOfCycles p r) (t : T) :
     (restrictedFamily p p₁ j (𝟙 T) h r β).val t = fiberCycleRestrict p p₁ j h' t r (β t) := by
-  have hmap : restrictedFiberMap p p₁ j (𝟙 T) h t = fiberRestrict p p₁ j h' t := by
+  have hmap : AlgebraicGeometry.restrictedFiberMap p p₁ j (𝟙 T) h t = fiberRestrict p p₁ j h' t := by
     refine fiber_hom_ext p t ?_ ?_
-    · exact (restrictedFiberMap_fiberι p p₁ j (𝟙 T) h t).trans
+    · exact (AlgebraicGeometry.restrictedFiberMap_fiberι p p₁ j (𝟙 T) h t).trans
         (fiberRestrict_fiberι p p₁ j h' t).symm
-    · refine (restrictedFiberMap_comp_fiberToSpecResidueField p p₁ j (𝟙 T) h t).trans ?_
+    · refine (AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField p p₁ j (𝟙 T) h t).trans ?_
       simp [fiberRestrict_fiberToSpecResidueField]
   refine fiberCycleGroup_ext fun x ↦ ?_
   rw [(restrictedFamily p p₁ j (𝟙 T) h r β).property t x, fiberCycleRestrict_apply, ← hmap]
@@ -246,7 +246,7 @@ The morphism `h` and the open immersion `j` are taken as data characterised by e
 than computed, so that the statement applies to any presentation of `X ×_S V`. -/
 theorem restrictedFamily_baseChangeFamily {X S T V : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (g : T ⟶ S) (i : V ⟶ T) [IsOpenImmersion i] (h : V ⟶ S)
-    (hh : i ≫ g = h) (j : pullback f h ⟶ pullback f g) [IsOpenImmersion j]
+    (hh : i ≫ g = h) (j : Limits.pullback f h ⟶ Limits.pullback f g) [IsOpenImmersion j]
     (hj₁ : j ≫ pullback.fst f g = pullback.fst f h)
     (hj₂ : j ≫ pullback.snd f g = pullback.snd f h ≫ i) (r : ℕ) (α : FamilyOfCycles f r) :
     (restrictedFamily (pullback.snd f g) (pullback.snd f h) j i hj₂ r

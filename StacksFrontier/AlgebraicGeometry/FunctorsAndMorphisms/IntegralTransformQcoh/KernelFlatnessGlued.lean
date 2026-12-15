@@ -33,17 +33,19 @@ diagonal), if the functor `F : QCoh(𝒪_X) ⥤ QCoh(𝒪_Y)` is exact, then the
 * [Stacks Project, Tag 0FZF](https://stacks.math.columbia.edu/tag/0FZF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The direct image along an affine morphism followed by an exact functor is exact. -/
-theorem exactFunctor_quasicoherentPushforward_comp {X' X Y : Scheme.{u}} (f : X' ⟶ X)
-    [IsAffineHom f] (F : Scheme.QuasicoherentModules X ⥤ Scheme.QuasicoherentModules Y)
+theorem exactFunctor_quasicoherentPushforward_comp {X' X Y : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X)
+    [AlgebraicGeometry.IsAffineHom f] (F : Scheme.QuasicoherentModules X ⥤ Scheme.QuasicoherentModules Y)
     (hF : exactFunctor _ _ F) :
     exactFunctor _ _ (quasicoherentPushforward f ⋙ F) := by
   have : PreservesFiniteLimits F := ((exactFunctor_iff F).mp hF).1
@@ -58,27 +60,27 @@ be quasi-compact with affine diagonal, let `K` be a quasi-coherent module on `X 
 `t : F ⟶ F_K` be a natural transformation such that `t ∘ f_*` is an isomorphism for every
 morphism `f : X' ⟶ X` with `X'` affine.  If `F` is exact, then `K` is flat over `X`. -/
 theorem isFlatOver_of_exactFunctor_of_isIso_whiskerLeft (R : Type u) [CommRing R]
-    (X Y : Over (Spec (.of R))) [CompactSpace X.left]
-    [IsAffineHom (pullback.diagonal (terminal.from X.left))]
+    (X Y : Over (AlgebraicGeometry.Spec (.of R))) [CompactSpace X.left]
+    [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X.left))]
     (F : Scheme.QuasicoherentModules X.left ⥤ Scheme.QuasicoherentModules Y.left)
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
     (t : F ⟶ quasicoherentIntegralTransform R X Y K)
-    (ht : ∀ (X' : Scheme.{u}) [IsAffine X'] (f : X' ⟶ X.left),
-      letI : IsAffineHom f :=
+    (ht : ∀ (X' : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X'] (f : X' ⟶ X.left),
+      letI : AlgebraicGeometry.IsAffineHom f :=
         Stacks.AlgebraicGeometry.RelativeCechComplex.isAffineHom_of_isAffine_source f
       IsIso (Functor.whiskerLeft (quasicoherentPushforward f) t))
     (hF : exactFunctor _ _ F) :
     IsFlatOver (pullback.fst X.hom Y.hom).toLRSHom.toShHom K.obj := by
-  have : QuasiSeparated (terminal.from X.left) := ⟨inferInstance⟩
+  have : AlgebraicGeometry.QuasiSeparated (terminal.from X.left) := ⟨inferInstance⟩
   have : QuasiSeparatedSpace X.left :=
-    quasiSeparatedSpace_of_quasiSeparated (terminal.from X.left)
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (terminal.from X.left)
   intro x
   obtain ⟨U, hU, hxU, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := (⊤ : X.left.Opens))
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : X.left.Opens))
       (x := (pullback.fst X.hom Y.hom).base x) (by simp)
-  have : IsAffine U.toScheme := hU
-  have : IsAffine (openSubOver R X U).left := hU
-  let : IsAffineHom (openSubOverHom R X U).left :=
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine (openSubOver R X U).left := hU
+  let : AlgebraicGeometry.IsAffineHom (openSubOverHom R X U).left :=
     Stacks.AlgebraicGeometry.RelativeCechComplex.isAffineHom_of_isAffine_source U.ι
   have hiso := ht U.toScheme U.ι
   set q := sourceChangeMap R X (openSubOver R X U) Y (openSubOverHom R X U) with hq
@@ -91,7 +93,7 @@ theorem isFlatOver_of_exactFunctor_of_isIso_whiskerLeft (R : Type u) [CommRing R
         quasicoherentIntegralTransformSourceChangeIso' R X (openSubOver R X U) Y
           (openSubOverHom R X U) K)
       (exactFunctor_quasicoherentPushforward_comp _ F hF)
-  obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := pullback.fst X.hom Y.hom)
+  obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := pullback.fst X.hom Y.hom)
     (g := U.ι) x ⟨(pullback.fst X.hom Y.hom).base x, hxU⟩ (by simp)
   have hpb := (isPullback_sourceChangeMap R X (openSubOver R X U) Y (openSubOverHom R X U)).flip
   set w := hpb.isoPullback.inv z with hw
@@ -102,18 +104,18 @@ theorem isFlatOver_of_exactFunctor_of_isIso_whiskerLeft (R : Type u) [CommRing R
     rfl
   rw [← hqw]
   refine (isFlatOverAt_iff_modulePullback_isFlatOverAt q (pullback.fst X.hom Y.hom) K.obj w
-    (Flat.stalkMap q _)).mpr ?_
+    (AlgebraicGeometry.Flat.stalkMap q _)).mpr ?_
   rw [sourceChangeMap_comp_fst R X (openSubOver R X U) Y (openSubOverHom R X U)]
   exact (show (pullback.fst (openSubOver R X U).hom Y.hom ≫ U.ι).toLRSHom.toShHom =
       (pullback.fst (openSubOver R X U).hom Y.hom).toLRSHom.toShHom ≫ U.ι.toLRSHom.toShHom
-    from rfl) ▸ IsFlatOverAt.comp _ _ _ w (hflat w) (Flat.stalkMap U.ι _)
+    from rfl) ▸ IsFlatOverAt.comp _ _ _ w (hflat w) (AlgebraicGeometry.Flat.stalkMap U.ι _)
 
 /-- **The kernel corresponding to an exact functor under the equivalence of Tag 0FZD is flat over
 `X`.**  For `X` affine and `F` an `R`-linear right exact functor commuting with arbitrary direct
 sums, the kernel `K` attached to `F` by the inverse of the equivalence
 `AlgebraicGeometry.integralTransformQcohEquivalence` is flat over `X` as soon as `F` is exact. -/
 theorem isFlatOver_integralTransformQcohEquivalence_inverse_obj (R : Type u) [CommRing R]
-    (X Y : Over (Spec (.of R))) [IsAffine X.left]
+    (X Y : Over (AlgebraicGeometry.Spec (.of R))) [AlgebraicGeometry.IsAffine X.left]
     (F : (rightExactLinearCoproductFunctor R X Y).FullSubcategory)
     (hF : exactFunctor _ _ F.obj) :
     IsFlatOver (pullback.fst X.hom Y.hom).toLRSHom.toShHom
@@ -128,8 +130,8 @@ arbitrary direct sums, the glued kernel `AlgebraicGeometry.AffineChartKernels.gl
 `AlgebraicGeometry.openKernelSystem`, which comes with the transformation
 `AlgebraicGeometry.kernelTransform`, is flat over `X` as soon as `F` is exact. -/
 theorem isFlatOver_glued_of_exactFunctor (R : Type u) [CommRing R]
-    (X Y : Over (Spec (.of R))) [CompactSpace X.left]
-    [IsAffineHom (pullback.diagonal (terminal.from X.left))]
+    (X Y : Over (AlgebraicGeometry.Spec (.of R))) [CompactSpace X.left]
+    [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X.left))]
     (F : Scheme.QuasicoherentModules X.left ⥤ Scheme.QuasicoherentModules Y.left)
     (hF : rightExactLinearCoproductFunctor R X Y F) (hE : exactFunctor _ _ F) :
     IsFlatOver (pullback.fst X.hom Y.hom).toLRSHom.toShHom
@@ -138,7 +140,7 @@ theorem isFlatOver_glued_of_exactFunctor (R : Type u) [CommRing R]
   refine isFlatOver_of_exactFunctor_of_isIso_whiskerLeft R X Y F _
     (kernelTransform R X Y F (affineOpenRightExactLinearCoproductFunctor_of_rightExact R X Y F hF))
     (fun X' hX' f => ?_) hE
-  have : IsAffine (Over.mk (f ≫ X.hom)).left := hX'
+  have : AlgebraicGeometry.IsAffine (Over.mk (f ≫ X.hom)).left := hX'
   exact isIso_whiskerLeft_kernelTransform R X Y F hF (X' := Over.mk (f ≫ X.hom))
     (Over.homMk f rfl)
 
@@ -158,29 +160,29 @@ The four conjuncts are:
 @[stacks 0FZG "the kernel corresponding to an exact functor is flat over X, both for X affine \
 and for X quasi-compact with affine diagonal"]
 theorem isFlatOver_kernel_of_exactFunctor (R : Type u) [CommRing R] :
-    (∀ (X Y : Over (Spec (.of R))) [IsAffine X.left]
-      (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    (∀ (X Y : Over (AlgebraicGeometry.Spec (.of R))) [AlgebraicGeometry.IsAffine X.left]
+      (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
       (F : Scheme.QuasicoherentModules X.left ⥤ Scheme.QuasicoherentModules Y.left),
       (F ≅ quasicoherentIntegralTransform R X Y K) → exactFunctor _ _ F →
         IsFlatOver (pullback.fst X.hom Y.hom).toLRSHom.toShHom K.obj) ∧
-    (∀ (X Y : Over (Spec (.of R))) [IsAffine X.left]
+    (∀ (X Y : Over (AlgebraicGeometry.Spec (.of R))) [AlgebraicGeometry.IsAffine X.left]
       (F : (rightExactLinearCoproductFunctor R X Y).FullSubcategory),
       exactFunctor _ _ F.obj →
         IsFlatOver (pullback.fst X.hom Y.hom).toLRSHom.toShHom
           ((integralTransformQcohEquivalence R X Y).inverse.obj F).obj) ∧
-    (∀ (X Y : Over (Spec (.of R))) [CompactSpace X.left]
-      [IsAffineHom (pullback.diagonal (terminal.from X.left))]
+    (∀ (X Y : Over (AlgebraicGeometry.Spec (.of R))) [CompactSpace X.left]
+      [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X.left))]
       (F : Scheme.QuasicoherentModules X.left ⥤ Scheme.QuasicoherentModules Y.left)
-      (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+      (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
       (t : F ⟶ quasicoherentIntegralTransform R X Y K),
-      (∀ (X' : Scheme.{u}) [IsAffine X'] (f : X' ⟶ X.left),
-        letI : IsAffineHom f :=
+      (∀ (X' : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X'] (f : X' ⟶ X.left),
+        letI : AlgebraicGeometry.IsAffineHom f :=
           Stacks.AlgebraicGeometry.RelativeCechComplex.isAffineHom_of_isAffine_source f
         IsIso (Functor.whiskerLeft (quasicoherentPushforward f) t)) →
       exactFunctor _ _ F →
         IsFlatOver (pullback.fst X.hom Y.hom).toLRSHom.toShHom K.obj) ∧
-    (∀ (X Y : Over (Spec (.of R))) [CompactSpace X.left]
-      [IsAffineHom (pullback.diagonal (terminal.from X.left))]
+    (∀ (X Y : Over (AlgebraicGeometry.Spec (.of R))) [CompactSpace X.left]
+      [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X.left))]
       (F : Scheme.QuasicoherentModules X.left ⥤ Scheme.QuasicoherentModules Y.left)
       (hF : rightExactLinearCoproductFunctor R X Y F),
       exactFunctor _ _ F →
@@ -195,3 +197,4 @@ theorem isFlatOver_kernel_of_exactFunctor (R : Type u) [CommRing R] :
 end AlgebraicGeometry
 
 end
+end Stacks

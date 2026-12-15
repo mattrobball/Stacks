@@ -49,11 +49,12 @@ compatibility on the odd part for `n = 0`, to the vanishing of the image of `z -
 
 @[expose] public section
 
+namespace Stacks
 namespace Koszul
 
 universe u
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 open DividedPowers.TateResolution
 
@@ -287,3 +288,4 @@ theorem seqDual_comp_comparisonXInclusion (f : R) (N t : ℕ) :
     seqDual_apply, Fin.sum_univ_one]
 
 end Koszul
+end Stacks

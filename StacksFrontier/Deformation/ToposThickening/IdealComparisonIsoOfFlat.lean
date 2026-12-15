@@ -32,10 +32,11 @@ condition (1) is its image under tensoring with `ℱ`.
 * [Stacks Project, Tag 08VW](https://stacks.math.columbia.edu/tag/08VW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' vS uS wS vS' uS' wS'
@@ -79,3 +80,4 @@ theorem isIdealComparisonIsoOfFlat (i : RingedToposHom X X') (t : RingedToposHom
 end Deformation.ToposThickening
 
 end
+end Stacks

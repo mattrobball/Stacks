@@ -42,7 +42,7 @@ chain-level map underlying the derived monoidality isomorphism
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory
-open CochainComplex.ExtendScalars
+open _root_.Stacks.CochainComplex.ExtendScalars
 open scoped TensorProduct
 
 universe u
@@ -128,13 +128,13 @@ theorem homComplexChangeOfRingsMap_uncurry_monoidalIso
     (s : (CochainComplex.extendScalarsLarge.{u, u, u} f).obj P ⟶
       CochainComplex.HomComplexR A
         ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J) :
-    ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).homEquiv (P ⊗ K) J
+    ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).homEquiv (P ⊗ K) J
           ((extendScalarsMonoidalIso f P K).inv ≫
             StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry s) ≫ q =
       StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry
-        (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-              (ComplexShape.up ℤ)).homEquiv P
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+              (ComplexShape.up ℤ))).homEquiv P
             (CochainComplex.HomComplexR A
               ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J) s ≫
           Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f K J I q) := by

@@ -21,15 +21,17 @@ coproduct of the representable sheaves of the `T' a`. In particular a family of 
   fppf sheaf.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {σ : Type u}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {σ : Type u}
   (T' : σ → BigFppfOver B S hS) (T : BigFppfOver B S hS) (c : ∀ a, T' a ⟶ T)
   (e : (∐ fun a ↦ (BigFppfOver.toScheme B S hS).obj (T' a)) ≅ (BigFppfOver.toScheme B S hS).obj T)
 
@@ -54,18 +56,18 @@ theorem sieve_ofArrows_mem_topology_of_iso_sigma
     { I₀ := ULift.{u + 1} σ
       X i := T' i.down
       f i := c i.down }
-  have hF : _root_.AlgebraicGeometry.IsFppfCovering
+  have hF : AlgebraicGeometry.IsFppfCovering
       ⟨T.left, E.map (Over.forget (B.obj hS))⟩ := by
     let E0 := (E.map (Over.forget (B.obj hS))).map B.inclusion
-    have hZ : E0.presieve₀ ∈ Scheme.zariskiPrecoverage ((BigFppfOver.toScheme B S hS).obj T) := by
-      change Presieve.ofArrows E0.X E0.f ∈ Scheme.zariskiPrecoverage _
-      exact (Scheme.ofArrows_mem_precoverage_iff
-        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})).2
+    have hZ : E0.presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigFppfOver.toScheme B S hS).obj T) := by
+      change Presieve.ofArrows E0.X E0.f ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage _
+      exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})).2
         ⟨fun x => (hcov x).elim fun a ha => ⟨⟨a⟩, ha⟩, fun a => hopen a.down⟩
-    unfold _root_.AlgebraicGeometry.IsFppfCovering
+    unfold AlgebraicGeometry.IsFppfCovering
     rw [Precoverage.mem_comap_iff]
     simpa [E0, PreZeroHypercover.presieve₀_map, schemeBelowInclusion, Over.forget,
-      Functor.map_comp] using Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hZ
+      Functor.map_comp] using AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hZ
   have heq : Sieve.ofArrows (fun i : ULift.{u + 1} σ => T' i.down) (fun i => c i.down) =
       (Sieve.overEquiv T).symm (Sieve.ofArrows _ (fun i : ULift.{u + 1} σ => (c i.down).left)) := by
     apply (Sieve.overEquiv T).injective
@@ -102,10 +104,10 @@ theorem exists_desc_yoneda_of_iso_sigma
         refine Set.disjoint_left.1 (hdisj (fun h => hij (ULift.ext h)))
           ⟨(BigFppfOver.toScheme B S hS).map a y, rfl⟩ ?_
         refine ⟨(BigFppfOver.toScheme B S hS).map b y, ?_⟩
-        rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply]
         exact congrArg (fun k => k y) hab'.symm
       have : IsEmpty (B.inclusion.obj Y.left) := this
-      exact ⟨Over.isInitialOfIsInitialLeft (isInitial_schemeBelow B isInitialOfIsEmpty)⟩)
+      exact ⟨CategoryTheory.Over.isInitialOfIsInitialLeft (isInitial_schemeBelow B AlgebraicGeometry.isInitialOfIsEmpty)⟩)
   let s : Cofan (fun i : ULift.{u + 1} σ => J.yoneda.obj (T' i.down)) :=
     Cofan.mk ⟨X, hX⟩ fun i => ObjectProperty.homMk (f i.down)
   exact ⟨(hc.desc s).hom, fun a => congrArg (fun φ => φ.hom) (hc.fac s ⟨⟨a⟩⟩)⟩
@@ -113,3 +115,4 @@ theorem exists_desc_yoneda_of_iso_sigma
 end AlgebraicGeometry.Space
 
 end
+end Stacks

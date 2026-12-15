@@ -119,15 +119,17 @@ coproduct of all the quotient spectra — and no step here consumes it.
 * [Stacks Project, Tag 0ANU](https://stacks.math.columbia.edu/tag/0ANU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [IsLinearTopology A A] [CommRing C] [TopologicalSpace C] [IsTopologicalRing C]
   [IsLinearTopology C C]
@@ -270,3 +272,4 @@ theorem isFiniteType_formalSpectrumMap_iff_isTaut_and_isTopologicallyOfFiniteTyp
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

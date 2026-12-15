@@ -18,7 +18,7 @@ along a separated quasi-compact morphism to an affine scheme, computed through t
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 open Stacks.Modules (toShHom_comm)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.DerivedBaseChange
 
 universe u
@@ -92,8 +92,8 @@ theorem isIso_moduleBaseChangeSquare_app_cechResolution_X (n : ℤ) :
 include hsq in
 /-- The pullback along `g'` of every term of the Čech resolution is acyclic for `f'_*`. -/
 theorem rightAcyclic_modulePullback_cechResolution_X (n : ℤ) :
-    (modulePushforward f'.toLRSHom.toShHom).rightAcyclic
-      ((modulePullback g'.toLRSHom.toShHom).obj ((cechResolution T F).X n)) := by
+    (CategoryTheory.Functor.rightAcyclic (modulePushforward f'.toLRSHom.toShHom)
+      ((modulePullback g'.toLRSHom.toShHom).obj ((cechResolution T F).X n))) := by
   by_cases h0 : 0 ≤ n
   · obtain ⟨p, rfl⟩ : ∃ p : ℕ, (p : ℤ) = n := ⟨n.toNat, by omega⟩
     exact RightAcyclicProduct.rightAcyclic_of_iso _

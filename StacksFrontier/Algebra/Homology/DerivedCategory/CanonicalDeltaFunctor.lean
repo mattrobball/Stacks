@@ -26,6 +26,7 @@ This file collects the formalizations of [Stacks, Tag 0152], [Stacks, Tag 0154],
 * [Stacks, Tag 08Q2](https://stacks.math.columbia.edu/tag/08Q2)
 -/
 
+namespace Stacks
 section
 
 /-!
@@ -96,9 +97,10 @@ equal instead of merely isomorphic, which is what allows the identification to b
 
 universe w v u
 
-open CategoryTheory Category Pretriangulated Preadditive CochainComplex.HomComplex
+open _root_.CategoryTheory Category Pretriangulated Preadditive CochainComplex.HomComplex
 
 namespace CochainComplex.mappingCone
+open scoped _root_.CochainComplex _root_.CochainComplex.mappingCone
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
   (S : ShortComplex (CochainComplex C ℤ))
@@ -110,13 +112,13 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 `CochainComplex.mappingCone.lift` asks for. -/
 private lemma δ_ofHoms_s_add_neg_cocycleOfDegreewiseSplit_comp_eq_zero :
     δ 0 1 (Cochain.ofHoms (fun p => (σ p).s)) +
-      (-cocycleOfDegreewiseSplit S σ).val.comp (Cochain.ofHom S.f) (add_zero 1) = 0 := by
+      (-_root_.CochainComplex.cocycleOfDegreewiseSplit S σ).val.comp (Cochain.ofHom S.f) (add_zero 1) = 0 := by
   ext p q hpq
   dsimp
   rw [δ_v 0 1 (by omega) _ p q hpq p q (by omega) (by omega)]
   have r_f : (σ q).r ≫ S.f.f q = 𝟙 _ - S.g.f q ≫ (σ q).s := (σ q).r_f
   have s_g : (σ p).s ≫ S.g.f p = 𝟙 (S.X₃.X p) := (σ p).s_g
-  simp only [cocycleOfDegreewiseSplit, Cocycle.mk_coe, Cochain.neg_v,
+  simp only [_root_.CochainComplex.cocycleOfDegreewiseSplit, Cocycle.mk_coe, Cochain.neg_v,
     Cochain.mk_v, Cochain.comp_v _ _ (add_zero 1) p q q hpq (add_zero q),
     Cochain.ofHom_v, Cochain.ofHoms_v, Int.negOnePow_one, Units.neg_smul, one_smul,
     neg_comp, assoc, ← sub_eq_add_neg]
@@ -130,28 +132,29 @@ complex `S` of cochain complexes, as in [StackProject 014L] (1). It satisfies tw
 complexes*, with no homotopy involved: composed with `descShortComplex S` it is the identity of
 `S.X₃`, and composed with the third morphism of the triangle of the cone of `S.f` it is
 `CochainComplex.homOfDegreewiseSplit S σ`. -/
-private noncomputable def liftOfDegreewiseSplit : S.X₃ ⟶ mappingCone S.f :=
-  lift S.f (-cocycleOfDegreewiseSplit S σ) (Cochain.ofHoms (fun p => (σ p).s))
+private noncomputable def liftOfDegreewiseSplit : S.X₃ ⟶ _root_.CochainComplex.mappingCone S.f :=
+  _root_.CochainComplex.mappingCone.lift S.f (-_root_.CochainComplex.cocycleOfDegreewiseSplit S σ) (Cochain.ofHoms (fun p => (σ p).s))
     (δ_ofHoms_s_add_neg_cocycleOfDegreewiseSplit_comp_eq_zero S σ)
 
 private lemma liftOfDegreewiseSplit_comp_descShortComplex :
-    liftOfDegreewiseSplit S σ ≫ descShortComplex S = 𝟙 S.X₃ := by
+    liftOfDegreewiseSplit S σ ≫ _root_.CochainComplex.mappingCone.descShortComplex S = 𝟙 S.X₃ := by
   ext n
   have s_g : (σ n).s ≫ S.g.f n = 𝟙 (S.X₃.X n) := (σ n).s_g
-  dsimp [liftOfDegreewiseSplit, descShortComplex]
-  rw [lift_desc_f _ _ _ _ _ _ _ n (n + 1) rfl]
+  dsimp [liftOfDegreewiseSplit, _root_.CochainComplex.mappingCone.descShortComplex]
+  rw [_root_.CochainComplex.mappingCone.lift_desc_f _ _ _ _ _ _ _ n (n + 1) rfl]
   simp [s_g]
 
 private lemma liftOfDegreewiseSplit_comp_triangle_mor₃ :
-    liftOfDegreewiseSplit S σ ≫ (triangle S.f).mor₃ = homOfDegreewiseSplit S σ := by
+    liftOfDegreewiseSplit S σ ≫ (_root_.CochainComplex.mappingCone.triangle S.f).mor₃ = _root_.CochainComplex.homOfDegreewiseSplit S σ := by
   ext n
-  dsimp [liftOfDegreewiseSplit, triangle]
+  dsimp [liftOfDegreewiseSplit, _root_.CochainComplex.mappingCone.triangle]
   simp [Cochain.rightShift_v _ 1 0 (zero_add 1) n n (add_zero n) (n + 1) rfl,
-    homOfDegreewiseSplit_f]
+    _root_.CochainComplex.homOfDegreewiseSplit_f]
 
 end CochainComplex.mappingCone
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 /-- **The canonical `δ`-functor.** Let `𝒜` be an abelian category. The localization functor
 `Q : CochainComplex 𝒜 ℤ ⥤ DerivedCategory 𝒜` has the structure of a `δ`-functor whose connecting
@@ -162,33 +165,33 @@ natural in the short exact sequence. -/
 @[stacks 0152 "the functor Comp(𝒜) ⥤ D(𝒜)", sga "4½ Etat_0 3.1.5" "partial"]
 public theorem exists_deltaFunctorStructure_δ_eq
     (C : Type u) [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C] :
-    ∃ h : Functor.DeltaFunctorStructure (CochainComplex C ℤ) (DerivedCategory C) Q,
+    ∃ h : CategoryTheory.Functor.DeltaFunctorStructure (CochainComplex C ℤ) (DerivedCategory C) _root_.DerivedCategory.Q,
       ∀ {S : ShortComplex (CochainComplex C ℤ)} (hS : S.ShortExact),
-        h.δ hS = triangleOfSESδ hS :=
-  ⟨{ δ := triangleOfSESδ
-     distinguished := triangleOfSES_distinguished
-     δ_naturality := triangleOfSESδ_naturality }, fun _ => rfl⟩
+        h.δ hS = _root_.DerivedCategory.triangleOfSESδ hS :=
+  ⟨{ δ := _root_.DerivedCategory.triangleOfSESδ
+     distinguished := _root_.DerivedCategory.triangleOfSES_distinguished
+     δ_naturality := _root_.DerivedCategory.triangleOfSESδ_naturality }, fun _ => rfl⟩
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   (S : ShortComplex (CochainComplex C ℤ))
   (σ : ∀ n, (S.map (HomologicalComplex.eval C (ComplexShape.up ℤ) n)).Splitting)
 
-open CochainComplex.mappingCone in
+open CochainComplex.mappingCone _root_.CochainComplex.mappingCone in
 /-- The connecting morphism of the canonical `δ`-functor attached to a termwise split short exact
 sequence `S` of cochain complexes is the image of `CochainComplex.homOfDegreewiseSplit S σ`. -/
 private lemma triangleOfSESδ_eq (hS : S.ShortExact) :
-    Q.map (CochainComplex.homOfDegreewiseSplit S σ) ≫ (Q.commShiftIso (1 : ℤ)).hom.app S.X₁ =
-      triangleOfSESδ hS := by
-  calc Q.map (CochainComplex.homOfDegreewiseSplit S σ) ≫ (Q.commShiftIso (1 : ℤ)).hom.app S.X₁
-      = (Q.map (liftOfDegreewiseSplit S σ) ≫ Q.map (triangle S.f).mor₃) ≫
-          (Q.commShiftIso (1 : ℤ)).hom.app S.X₁ :=
-        congrArg (· ≫ (Q.commShiftIso (1 : ℤ)).hom.app S.X₁) ((Q.map_comp _ _).symm.trans
-          (congrArg Q.map (liftOfDegreewiseSplit_comp_triangle_mor₃ S σ))).symm
-    _ = Q.map (liftOfDegreewiseSplit S σ) ≫ Q.map (descShortComplex S) ≫ triangleOfSESδ hS :=
-        (assoc _ _ _).trans (congrArg (Q.map (liftOfDegreewiseSplit S σ) ≫ ·)
-          (descShortComplex_triangleOfSESδ hS).symm)
-    _ = triangleOfSESδ hS := by
-        rw [← assoc, ← Q.map_comp, liftOfDegreewiseSplit_comp_descShortComplex, Q.map_id, id_comp]
+    _root_.DerivedCategory.Q.map (CochainComplex.homOfDegreewiseSplit S σ) ≫ (_root_.DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app S.X₁ =
+      _root_.DerivedCategory.triangleOfSESδ hS := by
+  calc _root_.DerivedCategory.Q.map (CochainComplex.homOfDegreewiseSplit S σ) ≫ (_root_.DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app S.X₁
+      = (_root_.DerivedCategory.Q.map (liftOfDegreewiseSplit S σ) ≫ _root_.DerivedCategory.Q.map (triangle S.f).mor₃) ≫
+          (_root_.DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app S.X₁ :=
+        congrArg (· ≫ (_root_.DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app S.X₁) ((_root_.DerivedCategory.Q.map_comp _ _).symm.trans
+          (congrArg _root_.DerivedCategory.Q.map (liftOfDegreewiseSplit_comp_triangle_mor₃ S σ))).symm
+    _ = _root_.DerivedCategory.Q.map (liftOfDegreewiseSplit S σ) ≫ _root_.DerivedCategory.Q.map (descShortComplex S) ≫ _root_.DerivedCategory.triangleOfSESδ hS :=
+        (assoc _ _ _).trans (congrArg (_root_.DerivedCategory.Q.map (liftOfDegreewiseSplit S σ) ≫ ·)
+          (_root_.DerivedCategory.descShortComplex_triangleOfSESδ hS).symm)
+    _ = _root_.DerivedCategory.triangleOfSESδ hS := by
+        rw [← assoc, ← _root_.DerivedCategory.Q.map_comp, liftOfDegreewiseSplit_comp_descShortComplex, _root_.DerivedCategory.Q.map_id, id_comp]
 
 /-- **The `δ`-functor on a termwise split short exact sequence.** Let `𝒜` be an abelian category
 and let `S` be a short exact sequence of cochain complexes in `𝒜` which is split in each degree,
@@ -202,9 +205,9 @@ public theorem mapTriangle_triangleOfDegreewiseSplit_eq_triangleOfSES
     {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
     {S : ShortComplex (CochainComplex C ℤ)} (hS : S.ShortExact)
     (σ : ∀ n, (S.map (HomologicalComplex.eval C (ComplexShape.up ℤ) n)).Splitting) :
-    Q.mapTriangle.obj (CochainComplex.triangleOfDegreewiseSplit S σ) = triangleOfSES hS := by
-  dsimp [triangleOfSES, Functor.mapTriangle, CochainComplex.triangleOfDegreewiseSplit]
-  exact congrArg (Triangle.mk (Q.map S.f) (Q.map S.g)) (triangleOfSESδ_eq S σ hS)
+    _root_.DerivedCategory.Q.mapTriangle.obj (CochainComplex.triangleOfDegreewiseSplit S σ) = _root_.DerivedCategory.triangleOfSES hS := by
+  dsimp [_root_.DerivedCategory.triangleOfSES, Functor.mapTriangle, CochainComplex.triangleOfDegreewiseSplit]
+  exact congrArg (Triangle.mk (_root_.DerivedCategory.Q.map S.f) (_root_.DerivedCategory.Q.map S.g)) (triangleOfSESδ_eq S σ hS)
 
 end DerivedCategory
 
@@ -230,7 +233,7 @@ triangles `tri(S₁)` and `tri(S₂)` in `D(𝒜)` are isomorphic. The isomorphi
 realized by the triple `(Q φ₁, Q φ₂, Q φ₃)`.
 -/
 
-open CategoryTheory CategoryTheory.Pretriangulated CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Pretriangulated CategoryTheory.Limits
 
 variable {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜] [HasDerivedCategory 𝒜]
 
@@ -318,7 +321,7 @@ the first (passing to the opposite category swaps `τ_{≤}` with `τ_{≥}`, re
 negates cohomological degrees); here it is proved by the dual induction.
 -/
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {A : Type*} [Category A] [Abelian A] [HasDerivedCategory A]
 
@@ -764,3 +767,4 @@ theorem main_contravariant
 end
 
 end
+end Stacks

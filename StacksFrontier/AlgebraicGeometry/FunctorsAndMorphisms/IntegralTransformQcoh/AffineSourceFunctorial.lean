@@ -35,13 +35,15 @@ a quasi-coherent module, and reads the pseudo-functoriality of the source-change
 * [Stacks Project, Tag 0FZF](https://stacks.math.columbia.edu/tag/0FZF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isOpenImmersion_over_comp_left
 
@@ -51,33 +53,33 @@ attribute [local implicit_reducible] CategoryTheory.instCategoryOver
 
 section Triangle
 
-variable (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
+variable (R : Type u) [CommRing R] (X Y : Over (AlgebraicGeometry.Spec (.of R)))
   (F : Scheme.QuasicoherentModules X.left ⥤ Scheme.QuasicoherentModules Y.left)
-  [IsAffineHom (pullback.diagonal (terminal.from X.left))]
+  [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X.left))]
   (hF : affineOpenRightExactLinearCoproductFunctor R X Y F)
 
 /-- The comparison of the direct images along a composite, on quasi-coherent modules, has
 identity components. -/
-private theorem quasicoherentPushforwardComp_hom_app {Z Z' Z'' : Scheme.{u}} (f : Z'' ⟶ Z')
-    (g : Z' ⟶ Z) [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g]
-    [QuasiCompact (f ≫ g)] [QuasiSeparated (f ≫ g)] (M : Scheme.QuasicoherentModules Z'') :
+private theorem quasicoherentPushforwardComp_hom_app {Z Z' Z'' : AlgebraicGeometry.Scheme.{u}} (f : Z'' ⟶ Z')
+    (g : Z' ⟶ Z) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g]
+    [AlgebraicGeometry.QuasiCompact (f ≫ g)] [AlgebraicGeometry.QuasiSeparated (f ≫ g)] (M : Scheme.QuasicoherentModules Z'') :
     (quasicoherentPushforwardComp f g).hom.app M = 𝟙 _ := rfl
 
-omit [IsAffineHom (pullback.diagonal (terminal.from X.left))] in
+omit [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X.left))] in
 /-- **Two morphisms of quasi-coherent kernels on an affine source with the same integral
 transform are equal.** -/
-private theorem kernel_hom_ext [IsAffine X.left]
-    {K L : Scheme.QuasicoherentModules (pullback X.hom Y.hom)} {φ ψ : K ⟶ L}
+private theorem kernel_hom_ext [AlgebraicGeometry.IsAffine X.left]
+    {K L : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)} {φ ψ : K ⟶ L}
     (h : (integralTransformQcohFunctor R X Y).map φ =
       (integralTransformQcohFunctor R X Y).map ψ) : φ = ψ :=
   have := faithful_integralTransformQcohFunctorLift R X Y
   (integralTransformQcohFunctorLift R X Y).map_injective (ObjectProperty.hom_ext _ h)
 
-omit [IsAffineHom (pullback.diagonal (terminal.from X.left))] in
+omit [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X.left))] in
 /-- **The integral transform of the isomorphism of kernels produced by an isomorphism of
 integral transforms is that isomorphism.** -/
-private theorem map_kernelIsoOfIntegralTransformIso [IsAffine X.left]
-    {K L : Scheme.QuasicoherentModules (pullback X.hom Y.hom)}
+private theorem map_kernelIsoOfIntegralTransformIso [AlgebraicGeometry.IsAffine X.left]
+    {K L : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)}
     (e : quasicoherentIntegralTransform R X Y K ≅ quasicoherentIntegralTransform R X Y L) :
     (integralTransformQcohFunctor R X Y).map
       (kernelIsoOfIntegralTransformIso R X Y e).hom = e.hom :=
@@ -88,26 +90,26 @@ private theorem map_kernelIsoOfIntegralTransformIso [IsAffine X.left]
     ((Functor.FullyFaithful.ofFullyFaithful
       (integralTransformQcohFunctorLift R X Y)).map_preimage _)
 
-variable {X₁ X₂ X₃ : Over (Spec (.of R))} [IsAffine X₁.left] [IsAffine X₂.left]
-  [IsAffine X₃.left]
+variable {X₁ X₂ X₃ : Over (AlgebraicGeometry.Spec (.of R))} [AlgebraicGeometry.IsAffine X₁.left] [AlgebraicGeometry.IsAffine X₂.left]
+  [AlgebraicGeometry.IsAffine X₃.left]
 
 /-- The comparison of the direct images along a composite, whiskered by `F`, has identity
 components. -/
 theorem whiskerRight_quasicoherentPushforwardComp_app (f : X₁ ⟶ X) (g : X₂ ⟶ X₁)
     (M : Scheme.QuasicoherentModules X₂.left) :
-    letI : IsAffineHom (Over.Hom.left f) := isAffineHom_left_of_isAffine_left R X f
+    letI : AlgebraicGeometry.IsAffineHom (Over.Hom.left f) := isAffineHom_left_of_isAffine_left R X f
     F.map ((quasicoherentPushforwardComp (Over.Hom.left g)
       (Over.Hom.left f)).hom.app M) = 𝟙 (F.obj ((quasicoherentPushforward
         (Over.Hom.left f)).obj ((quasicoherentPushforward (Over.Hom.left g)).obj M))) := by
-  let : IsAffineHom (Over.Hom.left f) := isAffineHom_left_of_isAffine_left R X f
+  let : AlgebraicGeometry.IsAffineHom (Over.Hom.left f) := isAffineHom_left_of_isAffine_left R X f
   exact F.map_id _
 
 /-- The integral transform of `AlgebraicGeometry.affineSourceKernelSourceChangeIso` is the
 isomorphism of integral transforms it was produced from. -/
 private theorem map_affineSourceKernelSourceChangeIso (f : X₁ ⟶ X) (g : X₂ ⟶ X₁)
-    [IsOpenImmersion (Over.Hom.left f)] [IsOpenImmersion (Over.Hom.left g)] :
-    letI : IsAffineHom (Over.Hom.left f) := isAffineHom_left_of_isAffine_left R X f
-    letI : IsAffineHom (Over.Hom.left (g ≫ f)) :=
+    [AlgebraicGeometry.IsOpenImmersion (Over.Hom.left f)] [AlgebraicGeometry.IsOpenImmersion (Over.Hom.left g)] :
+    letI : AlgebraicGeometry.IsAffineHom (Over.Hom.left f) := isAffineHom_left_of_isAffine_left R X f
+    letI : AlgebraicGeometry.IsAffineHom (Over.Hom.left (g ≫ f)) :=
       isAffineHom_left_of_isAffine_left R X (g ≫ f)
     (integralTransformQcohFunctor R X₂ Y).map
         (affineSourceKernelSourceChangeIso R X Y F hF f g).hom =
@@ -126,10 +128,10 @@ module:  the source-change isomorphism of Tag 0FZF, followed by the integral tra
 integral transform of the kernel of `f`, read at the direct image along `g`, followed by the
 comparison at `g ≫ f`. -/
 theorem affineSourceKernelSourceChangeIso_triangle_app (f : X₁ ⟶ X) (g : X₂ ⟶ X₁)
-    [IsOpenImmersion (Over.Hom.left f)] [IsOpenImmersion (Over.Hom.left g)]
+    [AlgebraicGeometry.IsOpenImmersion (Over.Hom.left f)] [AlgebraicGeometry.IsOpenImmersion (Over.Hom.left g)]
     (M : Scheme.QuasicoherentModules X₂.left) :
-    letI : IsAffineHom (Over.Hom.left f) := isAffineHom_left_of_isAffine_left R X f
-    letI : IsAffineHom (Over.Hom.left (g ≫ f)) :=
+    letI : AlgebraicGeometry.IsAffineHom (Over.Hom.left f) := isAffineHom_left_of_isAffine_left R X f
+    letI : AlgebraicGeometry.IsAffineHom (Over.Hom.left (g ≫ f)) :=
       isAffineHom_left_of_isAffine_left R X (g ≫ f)
     (quasicoherentIntegralTransformSourceChangeIso R X₁ X₂ Y g
           (affineSourceKernel R X Y F hF f)).hom.app M ≫
@@ -138,8 +140,8 @@ theorem affineSourceKernelSourceChangeIso_triangle_app (f : X₁ ⟶ X) (g : X�
       (affineSourceKernelIso R X Y F hF f).inv.app
           ((quasicoherentPushforward (Over.Hom.left g)).obj M) ≫
         (affineSourceKernelIso R X Y F hF (g ≫ f)).hom.app M := by
-  let : IsAffineHom (Over.Hom.left f) := isAffineHom_left_of_isAffine_left R X f
-  let : IsAffineHom (Over.Hom.left (g ≫ f)) :=
+  let : AlgebraicGeometry.IsAffineHom (Over.Hom.left f) := isAffineHom_left_of_isAffine_left R X f
+  let : AlgebraicGeometry.IsAffineHom (Over.Hom.left (g ≫ f)) :=
     isAffineHom_left_of_isAffine_left R X (g ≫ f)
   rw [map_affineSourceKernelSourceChangeIso]
   simp only [Iso.trans_hom, Iso.symm_hom, Functor.isoWhiskerLeft_hom, NatTrans.comp_app,
@@ -155,8 +157,8 @@ end Triangle
 
 section PseudoFunctorial
 
-variable (R : Type u) [CommRing R] (Y : Over (Spec (.of R)))
-  {X₁ X₂ X₃ : Over (Spec (.of R))} [IsAffine X₁.left] [IsAffine X₂.left] [IsAffine X₃.left]
+variable (R : Type u) [CommRing R] (Y : Over (AlgebraicGeometry.Spec (.of R)))
+  {X₁ X₂ X₃ : Over (AlgebraicGeometry.Spec (.of R))} [AlgebraicGeometry.IsAffine X₁.left] [AlgebraicGeometry.IsAffine X₂.left] [AlgebraicGeometry.IsAffine X₃.left]
 
 /-- **The identification of the direct image along a composite with the composite of the direct
 images has identity components.** -/
@@ -170,7 +172,7 @@ theorem eqToIso_quasicoherentPushforward_hom_app (g : X₂ ⟶ X₁) (h : X₃ �
 /-- The transport of the integral transform along the identification of the direct image along a
 composite with the composite of the direct images is the identity. -/
 private theorem map_eqToIso_quasicoherentPushforward_hom_app (g : X₂ ⟶ X₁) (h : X₃ ⟶ X₂)
-    (K : Scheme.QuasicoherentModules (pullback X₁.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X₁.hom Y.hom))
     (M : Scheme.QuasicoherentModules X₃.left) :
     (quasicoherentIntegralTransform R X₁ Y K).map
         ((eqToIso (quasicoherentPushforward_eq_comp g h rfl)).hom.app M) =
@@ -180,11 +182,11 @@ private theorem map_eqToIso_quasicoherentPushforward_hom_app (g : X₂ ⟶ X₁)
   rw [eqToIso_quasicoherentPushforward_hom_app R g h M]
   exact (quasicoherentIntegralTransform R X₁ Y K).map_id _
 
-omit [IsAffine X₁.left] [IsAffine X₂.left] in
+omit [AlgebraicGeometry.IsAffine X₁.left] [AlgebraicGeometry.IsAffine X₂.left] in
 /-- The integral transform of the comparison of the two iterated inverse images of a kernel is
 an isomorphism, at a quasi-coherent module. -/
 theorem map_sourceChangeKernelCompIso_inv_hom_app (g : X₂ ⟶ X₁) (h : X₃ ⟶ X₂)
-    (K : Scheme.QuasicoherentModules (pullback X₁.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X₁.hom Y.hom))
     (M : Scheme.QuasicoherentModules X₃.left) :
     ((integralTransformQcohFunctor R X₃ Y).map
           (sourceChangeKernelCompIso R X₁ X₂ X₃ Y g h K).inv).app M ≫
@@ -199,7 +201,7 @@ module**: the source-change isomorphism of `h ≫ g` at `M` is that of `g` at th
 comparison of the two iterated inverse images of the kernel. -/
 theorem quasicoherentIntegralTransformSourceChangeIso_comp_app
     (g : X₂ ⟶ X₁) (h : X₃ ⟶ X₂)
-    (K : Scheme.QuasicoherentModules (pullback X₁.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X₁.hom Y.hom))
     (M : Scheme.QuasicoherentModules X₃.left) :
     (quasicoherentIntegralTransformSourceChangeIso R X₁ X₃ Y (h ≫ g) K).hom.app M =
       (quasicoherentIntegralTransformSourceChangeIso R X₁ X₂ Y g K).hom.app
@@ -217,7 +219,7 @@ theorem quasicoherentIntegralTransformSourceChangeIso_comp_app
 /-- The naturality of the source-change isomorphism of Tag 0FZF in the kernel, in the form in
 which change of source is `AlgebraicGeometry.sourceChangeKernelFunctor`. -/
 theorem sourceChangeKernelFunctor_naturality (h : X₃ ⟶ X₂)
-    (K L : Scheme.QuasicoherentModules (pullback X₂.hom Y.hom)) (φ : K ⟶ L) :
+    (K L : Scheme.QuasicoherentModules (Limits.pullback X₂.hom Y.hom)) (φ : K ⟶ L) :
     (quasicoherentIntegralTransformSourceChangeIso R X₂ X₃ Y h K).hom ≫
         (integralTransformQcohFunctor R X₃ Y).map
           ((sourceChangeKernelFunctor R X₂ X₃ Y h).map φ) =
@@ -233,18 +235,18 @@ end PseudoFunctorial
 
 section Cocycle
 
-variable (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
+variable (R : Type u) [CommRing R] (X Y : Over (AlgebraicGeometry.Spec (.of R)))
   (F : Scheme.QuasicoherentModules X.left ⥤ Scheme.QuasicoherentModules Y.left)
-  [IsAffineHom (pullback.diagonal (terminal.from X.left))]
+  [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X.left))]
   (hF : affineOpenRightExactLinearCoproductFunctor R X Y F)
-  {X₁ X₂ X₃ : Over (Spec (.of R))} [IsAffine X₁.left] [IsAffine X₂.left] [IsAffine X₃.left]
+  {X₁ X₂ X₃ : Over (AlgebraicGeometry.Spec (.of R))} [AlgebraicGeometry.IsAffine X₁.left] [AlgebraicGeometry.IsAffine X₂.left] [AlgebraicGeometry.IsAffine X₃.left]
 
-omit [IsAffine X₁.left] [IsAffine X₂.left] in
+omit [AlgebraicGeometry.IsAffine X₁.left] [AlgebraicGeometry.IsAffine X₂.left] in
 /-- The two spellings of a triple composite give the same kernel, and the transport between
 them is the identity. -/
 theorem map_eqToHom_affineSourceKernel (f : X₁ ⟶ X) (g : X₂ ⟶ X₁) (h : X₃ ⟶ X₂)
-    [IsOpenImmersion (Over.Hom.left f)] [IsOpenImmersion (Over.Hom.left g)]
-    [IsOpenImmersion (Over.Hom.left h)] :
+    [AlgebraicGeometry.IsOpenImmersion (Over.Hom.left f)] [AlgebraicGeometry.IsOpenImmersion (Over.Hom.left g)]
+    [AlgebraicGeometry.IsOpenImmersion (Over.Hom.left h)] :
     (integralTransformQcohFunctor R X₃ Y).map
         (eqToHom (affineSourceKernel_congr R X Y F hF (Category.assoc h g f))) =
       𝟙 ((integralTransformQcohFunctor R X₃ Y).obj
@@ -259,3 +261,4 @@ end Cocycle
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -21,10 +21,11 @@ map of thickened structure sheaves restricts to the identity on the image of `c`
   solutions related by such a map are isomorphic.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe v u w v' u' w'
@@ -86,3 +87,4 @@ theorem isomorphic_of_hom_of_universal (hc : S.CIsUniversal)
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

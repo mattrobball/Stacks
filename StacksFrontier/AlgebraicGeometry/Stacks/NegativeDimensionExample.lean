@@ -49,40 +49,42 @@ stack represented by an algebraic space the dimension of Stacks 0AFN is that dim
 * [Stacks Project, Tag 043L](https://stacks.math.columbia.edu/tag/043L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure map of `𝐆ₐ` is the spectrum of the algebra map `ℤ → ℤ[X]`. -/
 private theorem additiveGroup_hom_eq_spec_map :
-    (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) =
-      Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ)))) := rfl
+    (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ)))) := rfl
 
 /-- **The additive group scheme is smooth over every base.** The affine line over the integers is
 smooth, a polynomial algebra being smooth, and smoothness is stable under base change. -/
 @[sga "3 I 4.4.4" "G_a,S is smooth over S"]
-theorem smooth_additiveGroupBaseChange_hom (S : Scheme.{u}) :
-    Smooth (pullback.snd (additiveGroup ↘ Spec (.of (ULift.{u} ℤ)))
-      (specULiftZIsTerminal.from S)) := by
-  have h : Smooth (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) := by
-    rw [additiveGroup_hom_eq_spec_map, HasRingHomProperty.Spec_iff (P := @Smooth)]
+theorem smooth_additiveGroupBaseChange_hom (S : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.Smooth (pullback.snd (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+      (AlgebraicGeometry.specULiftZIsTerminal.from S)) := by
+  have h : AlgebraicGeometry.Smooth (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) := by
+    rw [additiveGroup_hom_eq_spec_map, AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Smooth)]
     exact RingHom.smooth_algebraMap.mpr (by constructor <;> infer_instance)
   infer_instance
 
 /-- **The additive group scheme over a field has dimension `1`.** It is the spectrum of
 `ℤ[X] ⊗_ℤ k ≅ k[X]`, whose Krull dimension is `dim k + 1 = 1`. -/
 theorem topologicalKrullDim_additiveGroupBaseChange_field (k : Type u) [Field k] :
-    topologicalKrullDim (additiveGroupBaseChange (Spec (.of k))) = 1 := by
+    topologicalKrullDim (additiveGroupBaseChange (AlgebraicGeometry.Spec (.of k))) = 1 := by
   let : Algebra (ULift.{u} ℤ) k := ULift.algebra' ℤ k
-  have h2 : specULiftZIsTerminal.from (Spec (.of k)) =
-      Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) k)) :=
-    specULiftZIsTerminal.hom_ext _ _
+  have h2 : AlgebraicGeometry.specULiftZIsTerminal.from (AlgebraicGeometry.Spec (.of k)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) k)) :=
+    AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
   let e := (pullback.congrHom additiveGroup_hom_eq_spec_map h2).trans
-    (pullbackSpecIso (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ)) k)
+    (AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) (Polynomial (ULift.{u} ℤ)) k)
   rw [IsHomeomorph.topologicalKrullDim_eq _ e.hom.homeomorph.isHomeomorph]
   have hk1 : ringKrullDim (Polynomial k) = 1 := by
     rw [Polynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field]
@@ -92,28 +94,28 @@ theorem topologicalKrullDim_additiveGroupBaseChange_field (k : Type u) [Field k]
       (Algebra.TensorProduct.comm (ULift.{u} ℤ) k
         (Polynomial (ULift.{u} ℤ))).toRingEquiv)).symm.trans hk1)
 
-variable {k : Type u} [Field k] (C : BigFppfSite.{u}) (hk : C.Contains (Spec (.of k)))
+variable {k : Type u} [Field k] (C : BigFppfSite.{u}) (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-- The additive group algebraic space `𝐆ₐ` over the spectrum of a field. -/
 noncomputable abbrev additiveGroupOverField :
-    GroupAlgebraicSpace C (Spec (.of k)) hk (terminalSpace C (Spec (.of k)) hk).obj
-      (terminalSpace C (Spec (.of k)) hk).property :=
-  additiveGroupSpace C (Spec (.of k)) hk _ (terminalSpace C (Spec (.of k)) hk).property
+    GroupAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk (terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj
+      (terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).property :=
+  additiveGroupSpace C (AlgebraicGeometry.Spec (.of k)) hk _ (terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).property
 
 /-- The additive group algebraic space over a field is smooth. -/
 @[sga "3 I 4.4.4" "special case"]
 theorem isSmooth_additiveGroupOverField :
-    IsSmooth C (Spec (.of k)) hk (additiveGroupOverField C hk).obj.X.hom :=
+    IsSmooth C (AlgebraicGeometry.Spec (.of k)) hk (additiveGroupOverField C hk).obj.X.hom :=
   (isSmooth_hom_iff_smooth_of_iso_yoneda _ _
     (GroupAlgebraicSpace.ofGroupSchemeInSiteIsoYoneda (additiveGroupSiteObject C _ hk)
       (additiveGroupSiteObjectGrpObj C _ hk))).2
-    (smooth_additiveGroupBaseChange_hom (Spec (.of k)))
+    (smooth_additiveGroupBaseChange_hom (AlgebraicGeometry.Spec (.of k)))
 
 /-- The additive group algebraic space over a field has dimension `1`. -/
 theorem dimension_additiveGroupOverField :
-    dimension C (Spec (.of k)) hk (additiveGroupOverField C hk).obj.X.left
+    dimension C (AlgebraicGeometry.Spec (.of k)) hk (additiveGroupOverField C hk).obj.X.left
       (additiveGroupOverField C hk).property = ((1 : ℕ) : WithBot ℕ∞) :=
-  (dimension_eq_of_iso C (Spec (.of k)) hk (isAlgebraicSpace_yoneda C _ hk _) _
+  (dimension_eq_of_iso C (AlgebraicGeometry.Spec (.of k)) hk (isAlgebraicSpace_yoneda C _ hk _) _
     (GroupAlgebraicSpace.ofGroupSchemeInSiteIsoYoneda (additiveGroupSiteObject C _ hk)
       (additiveGroupSiteObjectGrpObj C _ hk))).symm.trans
     ((dimension_yoneda_eq_topologicalKrullDim C _ hk _).trans
@@ -122,8 +124,9 @@ theorem dimension_additiveGroupOverField :
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] (C : BigFppfSite.{u}) (hk : C.Contains (Spec (.of k)))
+variable {k : Type u} [Field k] (C : BigFppfSite.{u}) (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-- **Stacks 0AFR: the classifying stack of `𝐆ₐ` has dimension `-1`.** Over every field `k`, the
 classifying stack `B𝐆ₐ = [Spec k/𝐆ₐ]` has a model in the 2-category of algebraic stacks, and every
@@ -131,14 +134,14 @@ model is locally Noetherian of dimension `-1`. -/
 @[stacks 0AFR "the dimension of an algebraic stack can be a negative integer: over every field \
 the classifying stack of the additive group is constructed and has dimension `-1`"]
 theorem exists_dimension_classifyingStack_additiveGroup_eq_neg_one :
-    (∃ 𝒬 : AlgebraicStacks.{u, w} C (Spec (.of k)) hk,
+    (∃ 𝒬 : AlgebraicStacks.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk,
         Nonempty (StacksRepresentableCFG.EquivalenceOver
           (classifyingStack C hk (Space.additiveGroupOverField C hk)).val.p 𝒬.val.val.p)) ∧
-      ∀ (𝒬 : AlgebraicStacks.{u, w} C (Spec (.of k)) hk)
+      ∀ (𝒬 : AlgebraicStacks.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk)
         (_ : StacksRepresentableCFG.EquivalenceOver
           (classifyingStack C hk (Space.additiveGroupOverField C hk)).val.p 𝒬.val.val.p),
-        ∃ hN : IsLocallyNoetherianStack.{u, w} C (Spec (.of k)) hk 𝒬,
-          dimension C (Spec (.of k)) hk 𝒬 hN = ((-1 : ℤ) : EInt) := by
+        ∃ hN : IsLocallyNoetherianStack.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk 𝒬,
+          dimension C (AlgebraicGeometry.Spec (.of k)) hk 𝒬 hN = ((-1 : ℤ) : EInt) := by
   obtain ⟨m, hm, hex, hall⟩ := dimension_classifyingStack_eq_neg_of_isSmooth.{u, w} C hk
     (Space.additiveGroupOverField C hk) (Space.isSmooth_additiveGroupOverField C hk)
   obtain rfl : m = 1 := by
@@ -151,10 +154,10 @@ classifying stack of the additive group. -/
 @[stacks 0AFR "the dimension of an algebraic stack can be a negative integer: a locally \
 Noetherian algebraic stack of dimension `-1` exists over every field"]
 theorem exists_algebraicStack_dimension_lt_zero :
-    ∃ (𝒬 : AlgebraicStacks.{u, w} C (Spec (.of k)) hk)
-      (hN : IsLocallyNoetherianStack.{u, w} C (Spec (.of k)) hk 𝒬),
-      dimension C (Spec (.of k)) hk 𝒬 hN = ((-1 : ℤ) : EInt) ∧
-        dimension C (Spec (.of k)) hk 𝒬 hN < 0 := by
+    ∃ (𝒬 : AlgebraicStacks.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk)
+      (hN : IsLocallyNoetherianStack.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk 𝒬),
+      dimension C (AlgebraicGeometry.Spec (.of k)) hk 𝒬 hN = ((-1 : ℤ) : EInt) ∧
+        dimension C (AlgebraicGeometry.Spec (.of k)) hk 𝒬 hN < 0 := by
   obtain ⟨⟨𝒬, ⟨e⟩⟩, hall⟩ := exists_dimension_classifyingStack_additiveGroup_eq_neg_one.{u, w} C hk
   obtain ⟨hN, hdim⟩ := hall 𝒬 e
   refine ⟨𝒬, hN, hdim, ?_⟩
@@ -164,3 +167,4 @@ theorem exists_algebraicStack_dimension_lt_zero :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

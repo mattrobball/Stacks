@@ -96,7 +96,7 @@ equivalence below passes through the canonical representative
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -114,19 +114,19 @@ Only the pseudo-coherence conjunct of `AlgebraicGeometry.Scheme.Hom.IsPerfectRel
 so the family of derived tensor products on the inverse-image ringed space plays no role and is
 left arbitrary. -/
 @[stacks 0DI5 "the pseudo-coherence conjunct of the conclusion"]
-public theorem isPseudoCoherent_derivedPullback_of_isPerfectRelativeTo
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isPseudoCoherent_derivedPullback_of_isPerfectRelativeTo
     {X S S' X' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (g' : X' ⟶ X) (f' : X' ⟶ S')
     [Flat f] [LocallyOfFinitePresentation f] (_hpb : IsPullback g' f' f g)
     (D : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
-      RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage S.toRingedSpace f.base).restrict U.isOpenEmbedding))
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
+      Stacks.AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
+        ((Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base).restrict U.isOpenEmbedding))
     (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (hK : f.IsPerfectRelativeTo D K) :
-    RingedSpace.IsPseudoCoherent (X := X'.toRingedSpace)
+    (hK : (Stacks.AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f D K)) :
+    Stacks.AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X'.toRingedSpace)
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         g'.toLRSHom.toShHom).obj K) :=
-  isPseudoCoherent_derivedPullback g' K hK.1
+  Stacks.AlgebraicGeometry.Scheme.Hom.isPseudoCoherent_derivedPullback g' K hK.1
 
 end AlgebraicGeometry.Scheme.Hom
 
@@ -140,14 +140,14 @@ product of Stacks 0BYI is `StacksDraft.TorAmplitude.HasTorAmplitudeCanonical`.
 
 Both sides are equivalent to having a representative by flat modules concentrated in `[a, b]`,
 which is Stacks 0654. -/
-public theorem hasTorAmplitudeIn_canonicalDerivedTensorProduct_iff (R : Type u) [CommRing R]
+public theorem _root_.Stacks.StacksDraft.TorAmplitude.hasTorAmplitudeIn_canonicalDerivedTensorProduct_iff (R : Type u) [CommRing R]
     (K : DerivedCategory (ModuleCat.{u} R)) (a b : ℤ) :
-    CategoryTheory.DerivedCategory.HasTorAmplitudeIn
-        (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct R).tensor K a b ↔
-      HasTorAmplitudeCanonical R K a b := by
-  rw [hasTorAmplitudeCanonical_iff_hasFlatRepresentative]
-  exact hasTorAmplitude_iff_hasFlatRepresentative (canonicalTensorComparison R)
-    (canonicalTensorIsLeftDerived R) K a b
+    Stacks.CategoryTheory.DerivedCategory.HasTorAmplitudeIn
+        (Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct R).tensor K a b ↔
+      Stacks.StacksDraft.TorAmplitude.HasTorAmplitudeCanonical R K a b := by
+  rw [Stacks.StacksDraft.TorAmplitude.hasTorAmplitudeCanonical_iff_hasFlatRepresentative]
+  exact Stacks.StacksDraft.TorAmplitude.hasTorAmplitude_iff_hasFlatRepresentative (Stacks.StacksDraft.TorAmplitude.canonicalTensorComparison R)
+    (Stacks.StacksDraft.TorAmplitude.canonicalTensorIsLeftDerived R) K a b
 
 /-- **Tor amplitude over a ring is unchanged by lifting the module universe.** An object of
 `D(R)` has canonical Tor amplitude in `[a, b]` exactly when its image in the module category one
@@ -156,18 +156,18 @@ universe up does.
 The forward implication is `hasTorAmplitudeCanonical_moduleLift`, which holds for an arbitrary
 object; the converse is available for an object of the form `DerivedCategory.Q.obj K`, and the
 canonical representative `DerivedCategory.Q.objPreimage` supplies one. -/
-public theorem hasTorAmplitudeCanonical_iff_lift (R : Type u) [CommRing R]
+public theorem _root_.Stacks.StacksDraft.TorAmplitude.hasTorAmplitudeCanonical_iff_lift (R : Type u) [CommRing R]
     (E : DerivedCategory (ModuleCat.{u} R)) (a b : ℤ) :
-    HasTorAmplitudeCanonical R E a b ↔ HasTorAmplitudeCanonicalLift.{u, u, u} E a b := by
-  refine ⟨AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_moduleLift E a b,
+    Stacks.StacksDraft.TorAmplitude.HasTorAmplitudeCanonical R E a b ↔ Stacks.StacksDraft.TorAmplitude.HasTorAmplitudeCanonicalLift.{u, u, u} E a b := by
+  refine ⟨Stacks.AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_moduleLift E a b,
     fun h => ?_⟩
   have e := DerivedCategory.Q.objObjPreimageIso E
-  have h' : HasTorAmplitudeCanonicalLift.{u, u, u}
+  have h' : Stacks.StacksDraft.TorAmplitude.HasTorAmplitudeCanonicalLift.{u, u, u}
       (DerivedCategory.Q.obj (DerivedCategory.Q.objPreimage E)) a b :=
-    AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso
-      ((moduleLift.{u, u, u} R).mapDerivedCategory.mapIso e.symm) a b h
-  exact AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso e a b
-    (AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_moduleLift _ a b h')
+    Stacks.AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso
+      ((Stacks.StacksDraft.TorAmplitude.moduleLift.{u, u, u} R).mapDerivedCategory.mapIso e.symm) a b h
+  exact Stacks.AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso e a b
+    (Stacks.AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_moduleLift _ a b h')
 
 end StacksDraft.TorAmplitude
 
@@ -175,7 +175,7 @@ end StacksDraft.TorAmplitude
 
 namespace Stacks.SheafOfModules.DerivedTensorStalk
 
-open StacksDraft.TorAmplitude
+open _root_.StacksDraft.TorAmplitude
 
 variable {X : TopCat.{u}}
   (R : CategoryTheory.Sheaf.{u, u, u, u + 1} (Opens.grothendieckTopology X) CommRingCat.{u})
@@ -203,7 +203,7 @@ public theorem hasTorAmplitudeCanonical_forall_stalk_iff
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} R) y
     CategoryTheory.DerivedCategory.HasTorAmplitudeIn
         (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct R).tensor E a b ↔
-      ∀ y : X, HasTorAmplitudeCanonical
+      ∀ y : X, StacksDraft.TorAmplitude.HasTorAmplitudeCanonical
         (TopCat.Presheaf.stalk (C := RingCat.{u})
           (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} R).obj y)
         ((AlgebraicGeometry.SheafOfModules.stalkFunctor
@@ -218,7 +218,7 @@ public theorem hasTorAmplitudeCanonical_forall_stalk_iff
   let := fun (y : X) => AlgebraicGeometry.SheafOfModules.stalkFunctor_preservesColimits
     (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} R) y
   rw [hasTorAmplitudeIn_canonical_iff_forall_stalk R E a b]
-  exact forall_congr' fun y => hasTorAmplitudeIn_canonicalDerivedTensorProduct_iff _ _ a b
+  exact forall_congr' fun y => StacksDraft.TorAmplitude.hasTorAmplitudeIn_canonicalDerivedTensorProduct_iff _ _ a b
 
 /-- **Stacks 09U9 in the universe-lifted ring-level vocabulary.** The same equivalence with the
 stalk condition read after lifting the module universe, which is the form in which Tor amplitude
@@ -235,12 +235,12 @@ public theorem hasTorAmplitudeCanonicalLift_forall_stalk_iff
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} R) y
     CategoryTheory.DerivedCategory.HasTorAmplitudeIn
         (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct R).tensor E a b ↔
-      ∀ y : X, HasTorAmplitudeCanonicalLift.{u, u, u}
+      ∀ y : X, StacksDraft.TorAmplitude.HasTorAmplitudeCanonicalLift.{u, u, u}
         ((AlgebraicGeometry.SheafOfModules.stalkFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} R) y).mapDerivedCategory.obj E)
         a b := by
   exact (hasTorAmplitudeCanonical_forall_stalk_iff R E a b).trans
-    (forall_congr' fun y => hasTorAmplitudeCanonical_iff_lift _ _ a b)
+    (forall_congr' fun y => StacksDraft.TorAmplitude.hasTorAmplitudeCanonical_iff_lift _ _ a b)
 
 end Stacks.SheafOfModules.DerivedTensorStalk
 

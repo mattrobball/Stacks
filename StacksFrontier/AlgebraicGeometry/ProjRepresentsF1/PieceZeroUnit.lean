@@ -126,7 +126,7 @@ private theorem isIso_of_isIso_map {D E : Type*} [Category D] [Category E] (F : 
   have := h
   exact isIso_of_reflects_iso f F
 
-variable (A : SheafOfModules.GradedAlgebra.{w, w} (toRingCat J Osharp))
+variable (A : SheafOfModules.GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp))
   (hO : Presheaf.IsSheaf J
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
 
@@ -159,7 +159,7 @@ degree-`(0,0)` multiplication is the structure sheaf, by the inverse of the alge
 public def pieceZeroIsoUnit
     (hinv : Stacks.SheafOfModules.IsInvertible Osharp.obj hO (A.piece 0))
     (hmul : IsIso (SheafOfModules.GradedAlgebra.mulSheaf A 0 0)) :
-    A.piece 0 ≅ SheafOfModules.unit (toRingCat J Osharp) :=
+    A.piece 0 ≅ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   (@asIso _ _ _ _ (SheafOfModules.GradedAlgebra.oneHom A) (isIso_oneHom A hO hinv hmul)).symm
 
 /-- `pieceZeroIsoUnit` carries the algebra unit to `1`. -/
@@ -167,21 +167,21 @@ public theorem pieceZeroIsoUnit_one
     (hinv : Stacks.SheafOfModules.IsInvertible Osharp.obj hO (A.piece 0))
     (hmul : IsIso (SheafOfModules.GradedAlgebra.mulSheaf A 0 0)) (U : Cᵒᵖ) :
     (pieceZeroIsoUnit A hO hinv hmul).hom.val.app U (A.one.eval U) =
-      (1 : (toRingCat J Osharp).obj.obj U) := by
+      (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) := by
   have h1 : (SheafOfModules.GradedAlgebra.oneHom A).val.app U
-      (1 : (toRingCat J Osharp).obj.obj U) = A.one.eval U :=
+      (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) = A.one.eval U :=
     (SheafOfModules.GradedAlgebra.oneHom_val_app A U 1).trans (one_smul _ _)
   refine Eq.trans (congrArg ((pieceZeroIsoUnit A hO hinv hmul).hom.val.app U) h1.symm) ?_
   exact congrFun (congrArg (fun g => ⇑(ConcreteCategory.hom ((SheafOfModules.Hom.val g).app U)))
       (@asIso _ _ _ _ (SheafOfModules.GradedAlgebra.oneHom A)
         (isIso_oneHom A hO hinv hmul)).hom_inv_id)
-    (1 : (toRingCat J Osharp).obj.obj U)
+    (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U)
 
 end Abstract
 
 section Relative
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjTwists

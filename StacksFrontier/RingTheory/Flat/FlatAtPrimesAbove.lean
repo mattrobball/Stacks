@@ -26,15 +26,17 @@ to `Q` in `C`. This is the flatness condition of Stacks Tag 05ML for the local s
 * [Stacks Project, Tag 05PG](https://stacks.math.columbia.edu/tag/05PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w x
 
 namespace Module
+open scoped _root_.Module
 
 /-- The base change of the `C`-module `N` to the local `A`-algebra `R` is flat over `R` at every
 prime of `C ⊗[A] R` which contains the extension of the maximal ideal of `R` and contracts to the
@@ -65,3 +67,4 @@ theorem FlatAtPointSituation.conditionOn_iff_isFlatAtPrimesAbove
 end Module
 
 end
+end Stacks

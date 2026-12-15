@@ -34,23 +34,23 @@ variable (R : Type u) [CommRing R] (ι : Type) (N e : ℕ)
 
 /-- The generic polynomial `g_j = ∑_E a_{j, E} x^E` in `N` variables of total degree at most `e`,
 with coefficients the variables `a_{j, E}` over `R`. -/
-noncomputable def genPoly (j : ι) : MvPolynomial (Fin N) (MvPolynomial (ι × MultiIndex N e) R) :=
-  ∑ E : MultiIndex N e, monomial (multiIndexExponent N e E) (X (j, E))
+noncomputable def genPoly (j : ι) : MvPolynomial (Fin N) (MvPolynomial (ι × AlgebraicGeometry.MultiIndex N e) R) :=
+  ∑ E : AlgebraicGeometry.MultiIndex N e, monomial (AlgebraicGeometry.multiIndexExponent N e E) (_root_.MvPolynomial.X (j, E))
 
 variable {R ι N e}
 
 /-- The specialization of the generic coefficient `a_{j, E}` to the coefficient of `x^E` in
 `p_j`. -/
 noncomputable def genSpec {A : Type v} [CommRing A] [Algebra R A]
-    (p : ι → MvPolynomial (Fin N) A) : MvPolynomial (ι × MultiIndex N e) R →ₐ[R] A :=
-  aeval fun jE ↦ (p jE.1).coeff (multiIndexExponent N e jE.2)
+    (p : ι → MvPolynomial (Fin N) A) : MvPolynomial (ι × AlgebraicGeometry.MultiIndex N e) R →ₐ[R] A :=
+  aeval fun jE ↦ (p jE.1).coeff (AlgebraicGeometry.multiIndexExponent N e jE.2)
 
 /-- **Specializing the generic polynomials.** If every `p_j` has total degree at most `e`, the
 specialization of the generic coefficients to the coefficients of the `p_j` turns `g_j` into
 `p_j`. -/
 theorem map_genPoly {A : Type v} [CommRing A] [Algebra R A] (p : ι → MvPolynomial (Fin N) A)
     (hd : ∀ j, (p j).totalDegree ≤ e) (j : ι) :
-    MvPolynomial.map (genSpec (e := e) (R := R) p : MvPolynomial (ι × MultiIndex N e) R →+* A)
+    MvPolynomial.map (genSpec (e := e) (R := R) p : MvPolynomial (ι × AlgebraicGeometry.MultiIndex N e) R →+* A)
       (genPoly R ι N e j) = p j := by
   classical
   refine MvPolynomial.ext _ _ fun m ↦ ?_
@@ -59,17 +59,17 @@ theorem map_genPoly {A : Type v} [CommRing A] [Algebra R A] (p : ι → MvPolyno
   by_cases hcoeff : (p j).coeff m = 0
   · rw [hcoeff]
     refine Finset.sum_eq_zero fun E _ ↦ ?_
-    by_cases he : multiIndexExponent N e E = m
+    by_cases he : AlgebraicGeometry.multiIndexExponent N e E = m
     · simp [he, genSpec, hcoeff]
     · simp [he]
   · have hm : ∑ i : Fin N, m i ≤ e := by
       have h := MvPolynomial.le_totalDegree (MvPolynomial.mem_support_iff.mpr hcoeff)
       simpa [Finsupp.sum_fintype] using h.trans (hd j)
-    rw [Finset.sum_eq_single (MultiIndex.ofFinsupp m hm)]
+    rw [Finset.sum_eq_single (AlgebraicGeometry.MultiIndex.ofFinsupp m hm)]
     · simp [genSpec]
     · intro F _ hFE
-      have hFm : multiIndexExponent N e F ≠ m := fun he ↦
-        hFE (multiIndexExponent_injective N e (he.trans (by simp)))
+      have hFm : AlgebraicGeometry.multiIndexExponent N e F ≠ m := fun he ↦
+        hFE (AlgebraicGeometry.multiIndexExponent_injective N e (he.trans (by simp)))
       simp [hFm]
     · exact fun h ↦ absurd (Finset.mem_univ _) h
 

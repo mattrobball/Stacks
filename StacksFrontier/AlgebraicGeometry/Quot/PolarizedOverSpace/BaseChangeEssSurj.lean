@@ -34,16 +34,18 @@ isomorphism `G ≅ F^R(ξ)`.
   of modules read in the pseudofunctor of modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pseudofunctor.CoGrothendieck
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Pseudofunctor.CoGrothendieck
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor schemeSpace
-  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete typeToGrpd Grpd.forgetToCat
+  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd Grpd.forgetToCat
   MorphismProperty
 
 attribute [local irreducible] Space.modulePullback Space.modulePullbackCompIso
@@ -57,7 +59,7 @@ section IsoCriterion
 
 /-- A morphism of a wide subcategory whose underlying morphism is invertible, with inverse in the
 subcategory, is invertible. -/
-theorem _root_.CategoryTheory.WideSubcategory.isIso_of_isIso_hom {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.WideSubcategory.isIso_of_isIso_hom {C : Type*} [Category C]
     {P : MorphismProperty C} [P.IsMultiplicative] {X Y : WideSubcategory P} (f : X ⟶ Y)
     [IsIso f.hom] (h : P (inv f.hom)) : IsIso f :=
   ⟨⟨⟨inv f.hom, h⟩, WideSubcategory.hom_ext _ (IsIso.hom_inv_id f.hom),
@@ -74,7 +76,7 @@ theorem cartesianIso_of_isIso {X Y : RepresentedPolarizedObj B} (f : X ⟶ Y) [I
   have : IsIso f.hom.base.right := Functor.map_isIso Arrow.rightFunc f.hom.base
   have : IsIso (sch B f.hom.base.left) := Functor.map_isIso _ _
   have : IsIso (sch B f.hom.base.right) := Functor.map_isIso _ _
-  refine ⟨IsPullback.of_horiz_isIso ⟨?_⟩, isIso_fiber_of_isIso f.hom⟩
+  refine ⟨IsPullback.of_horiz_isIso ⟨?_⟩, CategoryTheory.Pseudofunctor.CoGrothendieck.isIso_fiber_of_isIso f.hom⟩
   rw [← Functor.map_comp, ← Functor.map_comp, Arrow.w]
 
 /-- A morphism of `RepresentedPolarized` whose underlying morphism of the Grothendieck
@@ -84,11 +86,11 @@ theorem isIso_of_isIso_hom_hom {X Y : RepresentedPolarized B} (f : X ⟶ Y) (hf 
   have : IsIso ((ObjectProperty.ι (IsRepresentedPolarized B)).map f.hom) := hf
   have : IsIso f.hom := isIso_of_fully_faithful (ObjectProperty.ι _) _
   have : IsIso (inv f.hom).hom := Functor.map_isIso (ObjectProperty.ι _) (inv f.hom)
-  exact WideSubcategory.isIso_of_isIso_hom f (cartesianIso_of_isIso (inv f.hom))
+  exact CategoryTheory.WideSubcategory.isIso_of_isIso_hom f (cartesianIso_of_isIso (inv f.hom))
 
 /-- An equation `α ≪≫ F.mapIso i ≪≫ γ⁻¹ = δ` of isomorphisms, read on morphisms:
 `α ≫ F.map i = δ ≫ γ`. -/
-theorem _root_.CategoryTheory.Iso.hom_comp_map_hom_eq_of_trans_mapIso_trans_symm_eq {C D : Type*}
+theorem _root_.Stacks.CategoryTheory.Iso.hom_comp_map_hom_eq_of_trans_mapIso_trans_symm_eq {C D : Type*}
     [Category C] [Category D] (F : C ⥤ D) {A A' : C} {W Z : D} (α : W ≅ F.obj A) (i : A ≅ A')
     (γ : Z ≅ F.obj A') (δ : W ≅ Z) (h : α ≪≫ F.mapIso i ≪≫ γ.symm = δ) :
     α.hom ≫ F.map i.hom = δ.hom ≫ γ.hom := by
@@ -199,14 +201,14 @@ section Comparison
 /-- The triples `(Z_a ⟶ U, (X, L), s_a)` of the families of `G` over the glued polarized
 family. -/
 abbrev glueComma : (Points T).obj ⥤
-    Comma (arrowSpace B) (forget (Space.modulesPseudofunctor B integerBase (hZ B))) :=
-  liftConstComma (glueInclusion G) ((familyPair B T).obj (gluePolarized G)) (chartMap G)
+    Comma (arrowSpace B) (Pseudofunctor.CoGrothendieck.forget (Space.modulesPseudofunctor B integerBase (hZ B))) :=
+  CategoryTheory.Pseudofunctor.CoGrothendieck.liftConstComma (glueInclusion G) ((familyPair B T).obj (gluePolarized G)) (chartMap G)
     (chartHom_comp_chartMap G)
 
 /-- The comparison of iterated inverse images only depends on its data up to equality: equal
 spellings of the spaces, morphisms and module give the same comparison. -/
-theorem _root_.AlgebraicGeometry.Space.QuasiCoherentDescent.pullbackComparison_hom_heq
-    {S : Scheme.{u}} {hS : B.Contains S} {X Y Z X' Y' Z' : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.pullbackComparison_hom_heq
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y Z X' Y' Z' : AlgebraicSpaces B S hS}
     (hX : X = X') (hY : Y = Y') (hZZ : Z = Z') {q : Z ⟶ Y} {f : Y ⟶ X} {k : Z ⟶ X}
     {q' : Z' ⟶ Y'} {f' : Y' ⟶ X'} {k' : Z' ⟶ X'} (hq : HEq q q') (hf : HEq f f') (hk : HEq k k')
     (hqk : q ≫ f = k) (hqk' : q' ≫ f' = k') {N : Space.Modules.{u, u} B S hS X.obj X.property}
@@ -265,3 +267,4 @@ end Comparison
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

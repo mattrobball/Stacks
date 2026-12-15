@@ -80,20 +80,20 @@ variable {R : Type u} {σ : Type w} [CommRing R] [SetLike σ R] [AddSubgroupClas
 sections, push into the sheafified tensor product, then apply the multiplication map
 `𝒪(i) ⊗ 𝒪(j) ⟶ 𝒪(i + j)`. -/
 public abbrev absoluteTwistProduct (i j : ℤ) (V : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (a : (twistingSheaf 𝒜 i).val.obj (op V)) (b : (twistingSheaf 𝒜 j).val.obj (op V)) :
-    (twistingSheaf 𝒜 (i + j)).val.obj (op V) :=
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj (op V)) (b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj (op V)) :
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (i + j)).val.obj (op V) :=
   (Stacks.AlgebraicGeometry.ProjInvertibleLocus.twistMultiplicationMap 𝒜 i j).val.app
     (op V) (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
       (AlgebraicGeometry.Proj 𝒜).toRingedSpace
-      (twistingSheaf 𝒜 i) (twistingSheaf 𝒜 j) (op V)
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j) (op V)
       (a ⊗ₜ[(AlgebraicGeometry.Proj 𝒜).presheaf.obj (op V)] b))
 
 /-- The unit section of the degree-zero absolute Proj twist on an open: the restriction of the
 global section attached to the homogeneous element `1` of degree `0`. -/
 public abbrev absoluteTwistUnit (V : (AlgebraicGeometry.Proj 𝒜).Opens) :
-    (twistingSheaf 𝒜 0).val.obj (op V) :=
-  (twistingSheaf 𝒜 0).val.map (homOfLE le_top).op
-    (degreeSection 𝒜 0 ⟨1, SetLike.one_mem_graded 𝒜⟩)
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 0).val.obj (op V) :=
+  (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 0).val.map (homOfLE le_top).op
+    (ProjectiveSpectrum.Proj.degreeSection 𝒜 0 ⟨1, SetLike.one_mem_graded 𝒜⟩)
 
 end Absolute
 
@@ -121,7 +121,7 @@ public structure ChartData (algebra : SchemeGradedAlgebra (relativeProj A).schem
   chartIso (U : S.Opens) (hU : IsAffineOpen U) (n : ℤ) :
     letI := chart_isOpenImmersion U hU
     Scheme.Modules.restrict (algebra.piece n) ((relativeProj A).chart U hU) ≅
-      twistingSheaf (A.grading U) n
+      ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n
 
 variable {A}
 
@@ -130,7 +130,7 @@ identified with sections on the image open. -/
 public def ChartData.mapSection {algebra : SchemeGradedAlgebra (relativeProj A).scheme}
     (D : ChartData A algebra) (U : S.Opens) (hU : IsAffineOpen U) (n : ℤ)
     (V : (AlgebraicGeometry.Proj (A.grading U)).Opens)
-    (a : (twistingSheaf (A.grading U) n).val.obj (op V)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op V)) :
     letI := D.chart_isOpenImmersion U hU
     (algebra.piece n).val.obj (op (((relativeProj A).chart U hU) ''ᵁ V)) :=
   let := D.chart_isOpenImmersion U hU
@@ -145,8 +145,8 @@ public def IsGradedChartIso {algebra : SchemeGradedAlgebra (relativeProj A).sche
     (D : ChartData A algebra) : Prop :=
   (∀ (U : S.Opens) (hU : IsAffineOpen U) (i j : ℤ)
       (V : (AlgebraicGeometry.Proj (A.grading U)).Opens)
-      (a : (twistingSheaf (A.grading U) i).val.obj (op V))
-      (b : (twistingSheaf (A.grading U) j).val.obj (op V)),
+      (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) i).val.obj (op V))
+      (b : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) j).val.obj (op V)),
     letI := D.chart_isOpenImmersion U hU
     D.mapSection U hU (i + j) V (absoluteTwistProduct (A.grading U) i j V a b) =
       (algebra.mul i j).app
@@ -196,7 +196,7 @@ public structure TwistData where
   ψ_chart (U : S.Opens) (hU : IsAffineOpen U) (n : ℕ) (a : A.sectionPieces U n) :
     letI := chartData.chart_isOpenImmersion U hU
     chartData.mapSection U hU (n : ℤ) ⊤
-      (degreeSection (A.grading U) n
+      (ProjectiveSpectrum.Proj.degreeSection (A.grading U) n
         ⟨DirectSum.of (A.sectionPieces U) n a, A.of_mem_grading U a⟩) =
       (chartData.chart_range U hU).symm ▸ ((ψ n).val.app (op U) a)
 
@@ -210,8 +210,8 @@ variable {A} (D : TwistData A)
 degrees and on every open of every chart. -/
 public theorem chartIso_mul (U : S.Opens) (hU : IsAffineOpen U) (i j : ℤ)
     (V : (AlgebraicGeometry.Proj (A.grading U)).Opens)
-    (a : (twistingSheaf (A.grading U) i).val.obj (op V))
-    (b : (twistingSheaf (A.grading U) j).val.obj (op V)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) i).val.obj (op V))
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) j).val.obj (op V)) :
     letI := D.chartData.chart_isOpenImmersion U hU
     D.chartData.mapSection U hU (i + j) V
       (absoluteTwistProduct (A.grading U) i j V a b) =

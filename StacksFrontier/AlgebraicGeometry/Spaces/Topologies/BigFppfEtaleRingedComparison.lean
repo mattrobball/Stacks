@@ -53,15 +53,17 @@ than a composite of two direct images.
 * [Stacks Project, Tag 0DGI](https://stacks.math.columbia.edu/tag/0DGI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite)
 
 /-! ### Continuity of the two comparison functors -/
@@ -139,7 +141,7 @@ def fppfToBigEtaleRingedHom (X : T.Spaces) :
     RingedSite.Hom (bigFppfRingedSite T X) (E.bigEtaleRingedSite (etaleSpace T E h X)) where
   u := (Over.postEquiv (canonicalSpaceEquivalence T E h).val (X := X)).inverse
   isMorphismOfSites :=
-    Functor.isMorphismOfSites_of_representablyFlat
+    CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat
       ((Over.postEquiv (canonicalSpaceEquivalence T E h).val (X := X)).inverse)
       (E.bigEtaleTopology (etaleSpace T E h X)) (BigFppfSpaceOver.topology T X)
   fsharp := by
@@ -157,7 +159,7 @@ def fppfToSmallEtaleRingedHom (X : T.Spaces) :
     (Over.postEquiv (canonicalSpaceEquivalence T E h).val (X := X)).inverse
   isMorphismOfSites :=
     (E.inclusion_isMorphismOfSites (etaleSpace T E h X)).comp
-      (Functor.isMorphismOfSites_of_representablyFlat
+      (CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat
         ((Over.postEquiv (canonicalSpaceEquivalence T E h).val (X := X)).inverse)
         (E.bigEtaleTopology (etaleSpace T E h X)) (BigFppfSpaceOver.topology T X))
   fsharp := by
@@ -182,3 +184,4 @@ abbrev fppfToSmallEtaleModulePushforward (X : T.Spaces) :
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

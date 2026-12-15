@@ -82,9 +82,10 @@ source, whose statement carries no typeclass hypotheses at all.
 * [Stacks Project, Tag 08FR](https://stacks.math.columbia.edu/tag/08FR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w d
 
@@ -279,3 +280,4 @@ end EqualObjectAndMorphismUniverses
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

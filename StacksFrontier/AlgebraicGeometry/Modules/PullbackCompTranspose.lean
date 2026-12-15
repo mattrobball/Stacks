@@ -21,7 +21,8 @@ composite of the transposes of `c` and `c'`.
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory Opposite AlgebraicGeometry
 
 universe u
 
@@ -38,7 +39,7 @@ theorem AlgebraicGeometry.Scheme.Modules.eq_pullbackComp_inv_comp {X X' X'' : Sc
     c'' = (Scheme.Modules.pullbackComp q g).inv.app A ≫ (Scheme.Modules.pullback q).map c ≫ c' := by
   apply ((Scheme.Modules.pullbackPushforwardAdjunction (q ≫ g)).homEquiv A C).injective
   rw [h]
-  have := Adjunction.homEquiv_leftAdjointCompIso_inv_app
+  have := CategoryTheory.Adjunction.homEquiv_leftAdjointCompIso_inv_app
     (Scheme.Modules.pullbackPushforwardAdjunction g)
     (Scheme.Modules.pullbackPushforwardAdjunction q)
     (Scheme.Modules.pullbackPushforwardAdjunction (q ≫ g)) (Scheme.Modules.pushforwardComp q g)
@@ -62,3 +63,4 @@ theorem AlgebraicGeometry.Scheme.Modules.eq_pullbackComp_inv_comp_of_sections
     (SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun O =>
       ModuleCat.hom_ext (LinearMap.ext fun x => h O.unop x)))
 
+end Stacks

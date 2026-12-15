@@ -48,6 +48,7 @@ sheafification and concrete-category side conditions does not terminate inside t
 budget.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -57,6 +58,7 @@ universe w
 noncomputable section
 
 namespace TopCat.Sheaf
+open scoped _root_.TopCat _root_.TopCat.Sheaf
 
 variable {X Y : TopCat.{w}} (f : X ⟶ Y)
 
@@ -89,3 +91,4 @@ end TopCat.Sheaf
 end
 
 end
+end Stacks

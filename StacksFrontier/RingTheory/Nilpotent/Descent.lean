@@ -43,6 +43,7 @@ Then `f : S → S'` is surjective.
 
 @[expose] public section
 
+namespace Stacks
 variable {R : Type*} [CommRing R]
 variable {S S' : Type*} [CommRing S] [CommRing S'] [Algebra R S] [Algebra R S']
 
@@ -258,7 +259,7 @@ since each `f sⱼ ∈ f.range` and `f.range` is an `R`-subalgebra. Hence
 `f.range = ⊤`, i.e. `f` is surjective. ∎ -/
 @[stacks 07RD]
 theorem surjective_of_surjective_mod_locallyNilpotent
-    (I : Ideal R) (hI : I.IsLocallyNilpotent)
+    (I : Ideal R) (hI : (Stacks.Ideal.IsLocallyNilpotent I))
     (f : S →ₐ[R] S')
     (hsurj : Function.Surjective
       ((Ideal.Quotient.mk (extendedIdeal I S')).comp f.toRingHom))
@@ -450,7 +451,7 @@ theorem finiteType_of_isNilpotent_quotient_finiteType
   have hmap : Subalgebra.map f A = ⊤ := by
     rw [AlgHom.map_adjoin, show f '' liftSet = t from
       Function.LeftInverse.image_image (Function.surjInv_eq hfsurj) t]
-    exact eq_top_iff.mpr fun x _ =>
+    exact _root_.eq_top_iff.mpr fun x _ =>
       finiteType_of_isNilpotent_quotient_finiteType.adjoin_subset_helper R I (S ⧸ IS) t
         (by simp [htgen])
   have hstep : (⊤ : Submodule R S) ≤ A.toSubmodule ⊔ I • ⊤ := by
@@ -472,3 +473,5 @@ theorem finiteType_of_isNilpotent_quotient_finiteType
   refine ⟨Subalgebra.fg_def.mpr ⟨liftSet, htfin.image g, Subalgebra.toSubmodule_injective ?_⟩⟩
   rw [hAtop]
   rfl
+end
+end Stacks

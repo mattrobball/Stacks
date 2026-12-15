@@ -31,15 +31,17 @@ of Section 0DM9, with target the category fibred in sets `𝒮_B` of the test sc
 * [Stacks Project, Tag 08LP](https://stacks.math.columbia.edu/tag/08LP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The structure functor of `𝒮_Y` is faithful. -/
 instance baseCFG_faithful (Y : AlgebraicSpaces B S hS) : (baseCFG Y).val.p.Faithful :=
@@ -65,3 +67,4 @@ theorem picardToBase_obj (hc : ModulePushforwardCoherence B S hS) (s : PicardSit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

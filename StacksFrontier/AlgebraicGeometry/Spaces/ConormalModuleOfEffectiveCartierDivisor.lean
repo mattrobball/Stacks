@@ -59,15 +59,17 @@ tensor inverse of `𝓘_D`, which is not `𝓘_D` on the nose.
 * [Stacks Project, Tag 03DO](https://stacks.math.columbia.edu/tag/03DO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The first identification of Stacks 0B4F**, `𝒞_{Z/X} = 𝓘_Z|_Z`: the conormal module of a
 closed subspace `Z` of an algebraic space `X` is the restriction to `Z` of the defining ideal
@@ -141,3 +143,4 @@ theorem conormalModuleIsoPullbackNegativeDivisorSheaf_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

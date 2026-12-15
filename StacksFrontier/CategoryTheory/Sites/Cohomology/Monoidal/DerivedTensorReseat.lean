@@ -135,7 +135,7 @@ transported along `Stacks.SheafOfModules.DerivedMonoidal.monoidalTensorCanonical
   `CategoryTheory.MonoidalCategory.reseat`. -/
 @[instance_reducible]
 def canonicalDerivedMonoidal : MonoidalCategory (DerivedModules R) :=
-  @reseat (DerivedModules R) _ (derivedMonoidal R) _ _
+  @CategoryTheory.MonoidalCategory.reseat (DerivedModules R) _ (derivedMonoidal R) _ _
     (monoidalTensorCanonicalIso R) (canonicalUnitIso R)
 
 /-- **The tensor product of `Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal` is the
@@ -145,7 +145,7 @@ morphisms as well as objects. -/
 theorem curriedTensor_canonicalDerivedMonoidal :
     @curriedTensor (DerivedModules R) _ (canonicalDerivedMonoidal R) =
       Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor R :=
-  @curriedTensor_reseat (DerivedModules R) _ (derivedMonoidal R) _ _
+  @CategoryTheory.MonoidalCategory.curriedTensor_reseat (DerivedModules R) _ (derivedMonoidal R) _ _
     (monoidalTensorCanonicalIso R) (canonicalUnitIso R)
 
 /-- **The unit of `Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal` is the structure
@@ -155,7 +155,7 @@ theorem tensorUnit_canonicalDerivedMonoidal :
     @tensorUnit (DerivedModules R) _ (canonicalDerivedMonoidal R).toMonoidalCategoryStruct =
       (DerivedCategory.singleFunctor (Mod R) 0).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} R)) :=
-  @tensorUnit_reseat (DerivedModules R) _ (derivedMonoidal R) _ _
+  @CategoryTheory.MonoidalCategory.tensorUnit_reseat (DerivedModules R) _ (derivedMonoidal R) _ _
     (monoidalTensorCanonicalIso R) (canonicalUnitIso R)
 
 /-- **`Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal` is symmetric**, with the
@@ -164,7 +164,7 @@ constraint induced by the Koszul symmetry of complexes. -/
 @[instance_reducible]
 def canonicalDerivedSymmetric :
     @SymmetricCategory (DerivedModules R) _ (canonicalDerivedMonoidal R) :=
-  @reseatSymmetric (DerivedModules R) _ (derivedMonoidal R) _ _ (derivedSymmetric R)
+  @CategoryTheory.MonoidalCategory.reseatSymmetric (DerivedModules R) _ (derivedMonoidal R) _ _ (derivedSymmetric R)
     (monoidalTensorCanonicalIso R) (canonicalUnitIso R)
 
 /-- **On K-flat complexes the tensor product of

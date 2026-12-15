@@ -27,6 +27,7 @@ that `i_{x,*} A` is a sheaf of `𝒪_X`-modules — are `Stacks.Modules.skyscrap
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite TopCat
 
 universe v u
@@ -85,3 +86,4 @@ theorem isSkyscraperSheaf_of_iso {F G : TopCat.Sheaf C X} (e : F ≅ G)
   exact ⟨x, A, ⟨e.symm ≪≫ i⟩⟩
 
 end SkyscraperSheaves
+end Stacks

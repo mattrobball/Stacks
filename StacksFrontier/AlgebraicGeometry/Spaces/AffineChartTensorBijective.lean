@@ -32,6 +32,7 @@ structures are restrictions of scalars defined elsewhere.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
@@ -85,3 +86,4 @@ theorem RingHom.bijective_liftBaseChange_of_isPushout {R S M T : Type u} [CommRi
     simp [IsBaseChange.equiv_tmul]
   rw [heq]
   exact hbc.equiv.bijective
+end Stacks

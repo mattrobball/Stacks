@@ -101,38 +101,38 @@ variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClas
 grading extended by `⊥` in negative degrees: a homogeneous scalar of degree `i` carries the
 degree-`j` piece into the degree-`i + j` piece, the negative pieces being trivial. -/
 instance integerGradingGradedSMul :
-    SetLike.GradedSMul 𝒮 (integerGrading (S := S) 𝒮) where
+    SetLike.GradedSMul 𝒮 (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮) where
   smul_mem := by
     intro i j a b ha hb
     rcases lt_or_ge j 0 with hj | hj
     · have hb0 : b ∈ (⊥ : Submodule ℤ S) := by
-        simpa [integerGrading, not_le.mpr hj] using hb
+        simpa [ProjectiveSpectrum.Proj.integerGrading, not_le.mpr hj] using hb
       have hbz : b = 0 := by simpa using hb0
       subst hbz
       rw [smul_zero]
       exact zero_mem _
     · have hb' : b ∈ 𝒮 j.toNat := by
-        simpa [integerGrading, hj, homogeneousSubmodule] using hb
+        simpa [ProjectiveSpectrum.Proj.integerGrading, hj, ProjectiveSpectrum.Proj.homogeneousSubmodule] using hb
       have hnn : (0 : ℤ) ≤ (i : ℤ) + j := by omega
       have heq : ((i : ℤ) + j).toNat = i + j.toNat := by omega
       have hmul : a * b ∈ 𝒮 (i + j.toNat) := SetLike.mul_mem_graded ha hb'
-      change a • b ∈ integerGrading (S := S) 𝒮 ((i : ℤ) + j)
-      simpa [integerGrading, hnn, heq, homogeneousSubmodule, smul_eq_mul] using hmul
+      change a • b ∈ ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮 ((i : ℤ) + j)
+      simpa [ProjectiveSpectrum.Proj.integerGrading, hnn, heq, ProjectiveSpectrum.Proj.homogeneousSubmodule, smul_eq_mul] using hmul
 
 /-- For the regular module the canonical map `S_n ⟶ Γ(Proj 𝒮, S(n)~)` of Equation 01MR is the
 canonical twisted section of [Stacks, Tag 01MP]: both are the degree-zero global-sections map of
 the shift `S(n)`, so the two vanish together. -/
 theorem degreeNToGlobalSections_eq_zero_iff (k : ℕ) (b : 𝒮 k)
-    (hb : (b : S) ∈ integerGrading (S := S) 𝒮 (k : ℤ)) :
-    degreeNToGlobalSections 𝒮 (integerGrading (S := S) 𝒮) (k : ℤ) ⟨(b : S), hb⟩ = 0 ↔
-      degreeSection 𝒮 k b = 0 := Iff.rfl
+    (hb : (b : S) ∈ ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮 (k : ℤ)) :
+    degreeNToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮) (k : ℤ) ⟨(b : S), hb⟩ = 0 ↔
+      ProjectiveSpectrum.Proj.degreeSection 𝒮 k b = 0 := Iff.rfl
 
 /-! ### The homogeneous elements of the kernel -/
 
 /-- **The homogeneous part of the kernel of `S ⟶ ⨁_{n ≥ 0} Γ(Proj 𝒮, 𝒪(n))`**: the homogeneous
 elements whose canonical twisted global section vanishes. -/
 def homogeneousVanishing : Set S :=
-  {b | ∃ (n : ℕ) (hb : b ∈ 𝒮 n), degreeSection 𝒮 n ⟨b, hb⟩ = 0}
+  {b | ∃ (n : ℕ) (hb : b ∈ 𝒮 n), ProjectiveSpectrum.Proj.degreeSection 𝒮 n ⟨b, hb⟩ = 0}
 
 /-- **Finitely many homogeneous elements of the kernel generate all of them.** The ideal they
 generate is finitely generated because `S` is Noetherian, each of its generators lies in the span
@@ -140,7 +140,7 @@ of a finite subset of the homogeneous vanishing elements, and the union of those
 the family. -/
 theorem exists_homogeneous_generators [IsNoetherianRing S] :
     ∃ (r : ℕ) (x : Fin r → S) (d : Fin r → ℕ) (hx : ∀ j, x j ∈ 𝒮 (d j)),
-      (∀ j, degreeSection 𝒮 (d j) ⟨x j, hx j⟩ = 0) ∧
+      (∀ j, ProjectiveSpectrum.Proj.degreeSection 𝒮 (d j) ⟨x j, hx j⟩ = 0) ∧
         homogeneousVanishing 𝒮 ⊆ Ideal.span (Set.range x) := by
   classical
   obtain ⟨t, ht⟩ : (Ideal.span (homogeneousVanishing 𝒮)).FG :=
@@ -220,41 +220,41 @@ degrees (`exists_homogeneous_coeffs`). -/
 theorem exists_bijective_degreeNToGlobalSections_regular [IsNoetherianRing S]
     (hgen : Algebra.adjoin (𝒮 0) (𝒮 1 : Set S) = ⊤)
     {cq : ℕ} (dy : Fin cq → ℤ) (Ny : Fin cq → ℕ)
-    (y : (k : Fin cq) → shiftedSectionsComponent 𝒮 (integerGrading (S := S) 𝒮) (dy k))
+    (y : (k : Fin cq) → shiftedSectionsComponent 𝒮 (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮) (dy k))
     (hytors : ∀ (k : Fin cq) (i : ℕ) (a : 𝒮 i),
       (a : S) ∈ (HomogeneousIdeal.irrelevant 𝒮).toIdeal ^ Ny k →
-        ∃ m : integerGrading (S := S) 𝒮 ((i : ℤ) + dy k),
-          homogeneousScalarGlobalSections 𝒮 (integerGrading (S := S) 𝒮) i (dy k) a (y k)
-            = degreeNToGlobalSections 𝒮 (integerGrading (S := S) 𝒮) ((i : ℤ) + dy k) m)
+        ∃ m : ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮 ((i : ℤ) + dy k),
+          homogeneousScalarGlobalSections 𝒮 (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮) i (dy k) a (y k)
+            = degreeNToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮) ((i : ℤ) + dy k) m)
     (hygen : ∀ (n : ℤ) (hn : ∀ k, dy k ≤ n)
-        (s : shiftedSectionsComponent 𝒮 (integerGrading (S := S) 𝒮) n),
-      ∃ (m : integerGrading (S := S) 𝒮 n) (a : (k : Fin cq) → 𝒮 (n - dy k).toNat),
-        s = degreeNToGlobalSections 𝒮 (integerGrading (S := S) 𝒮) n m +
-          ∑ k, ofDegreeEq 𝒮 (integerGrading (S := S) 𝒮)
+        (s : shiftedSectionsComponent 𝒮 (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮) n),
+      ∃ (m : ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮 n) (a : (k : Fin cq) → 𝒮 (n - dy k).toNat),
+        s = degreeNToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮) n m +
+          ∑ k, ofDegreeEq 𝒮 (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮)
             (show (((n - dy k).toNat : ℤ) + dy k) = n by have := hn k; omega)
-            (homogeneousScalarGlobalSections 𝒮 (integerGrading (S := S) 𝒮)
+            (homogeneousScalarGlobalSections 𝒮 (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮)
               ((n - dy k).toNat) (dy k) (a k) (y k))) :
     ∃ n₀ : ℤ, ∀ n : ℤ, n₀ ≤ n →
-      Function.Bijective (degreeNToGlobalSections 𝒮 (integerGrading (S := S) 𝒮) n) := by
+      Function.Bijective (degreeNToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮) n) := by
   classical
   obtain ⟨r, x, d, hx, hx0, hspan⟩ := exists_homogeneous_generators 𝒮
   choose Nx hNx using fun j : Fin r =>
-    exists_irrelevant_pow_le_annihilator_of_degreeSection_eq_zero 𝒮 hgen ⟨x j, hx j⟩ (hx0 j)
-  refine exists_bijective_degreeNToGlobalSections 𝒮 (integerGrading (S := S) 𝒮) hgen
+    ProjectiveSpectrum.Proj.exists_irrelevant_pow_le_annihilator_of_degreeSection_eq_zero 𝒮 hgen ⟨x j, hx j⟩ (hx0 j)
+  refine exists_bijective_degreeNToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮) hgen
     x (fun j => (d j : ℤ)) Nx (fun j a ha => ?_) (fun n hn m hm => ?_) dy Ny y hytors hygen
   · exact (Submodule.mem_annihilator_span_singleton (x j) a).mp (hNx j ha)
   · rcases lt_or_ge n 0 with hneg | hnn
     · refine ⟨fun j => 0, ?_⟩
       have hm0 : (m : S) = 0 := by
         have hmb : (m : S) ∈ (⊥ : Submodule ℤ S) := by
-          simpa [integerGrading, not_le.mpr hneg] using m.property
+          simpa [ProjectiveSpectrum.Proj.integerGrading, not_le.mpr hneg] using m.property
         simpa using hmb
       simp [hm0]
     · obtain ⟨k, rfl⟩ : ∃ k : ℕ, n = (k : ℤ) := ⟨n.toNat, (Int.toNat_of_nonneg hnn).symm⟩
       have hmk : (m : S) ∈ 𝒮 k := by
-        simpa [integerGrading, homogeneousSubmodule] using m.property
+        simpa [ProjectiveSpectrum.Proj.integerGrading, ProjectiveSpectrum.Proj.homogeneousSubmodule] using m.property
       have hdk : ∀ j, d j ≤ k := fun j => by have := hn j; omega
-      have hvan : degreeSection 𝒮 k ⟨(m : S), hmk⟩ = 0 :=
+      have hvan : ProjectiveSpectrum.Proj.degreeSection 𝒮 k ⟨(m : S), hmk⟩ = 0 :=
         (degreeNToGlobalSections_eq_zero_iff 𝒮 k ⟨(m : S), hmk⟩ m.property).mp hm
       have hmem : (m : S) ∈ Ideal.span (Set.range x) := hspan ⟨k, hmk, hvan⟩
       obtain ⟨a, ha⟩ := exists_homogeneous_coeffs 𝒮 x d

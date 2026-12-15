@@ -38,13 +38,15 @@ equivalence.
 * [Stacks Project, Tag 06D9](https://stacks.math.columbia.edu/tag/06D9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Stack.FiniteHilbert
+open scoped _root_.AlgebraicGeometry
 
 /-- **A deformation of the underlying schemes through an extension of the point solves the cover
 deformation problem.** Take the data of
@@ -64,18 +66,18 @@ restricts to `f`.
 
 This generalizes `AlgebraicGeometry.Stack.FiniteHilbert.exists_coverDeformation_of_siteDeformation`
 from a representable presheaf to an arbitrary one. -/
-theorem exists_coverDeformation_of_schemeDeformation (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_coverDeformation_of_schemeDeformation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (d : ℕ) {U U' : BigFppfOver B S hS} (i : U ⟶ U')
     (X' : (BigFppfOver B U'.left.obj U'.left.property)ᵒᵖ ⥤ Type u)
     {Z : BigFppfOver B S hS} (q : Z ⟶ U)
     (f : yoneda.obj (Over.mk q.left : BigFppfOver B U.left.obj U.left.property) ⟶
-      (OverShriek.relocalizeRestrict i.left).obj X')
+      (CategoryTheory.OverShriek.relocalizeRestrict i.left).obj X')
     {W : BigFppfOver B U'.left.obj U'.left.property}
     (j : (Over.map i.left).obj (Over.mk q.left : BigFppfOver B U.left.obj U.left.property) ⟶ W)
     (y : yoneda.obj W ⟶ X')
     (hjy : yoneda.map j ≫ y = (yonedaEquiv (F := X')).symm
-      ((yonedaEquiv (F := (OverShriek.relocalizeRestrict i.left).obj X')) f))
-    {Z' : Scheme.{u}}
+      ((yonedaEquiv (F := (CategoryTheory.OverShriek.relocalizeRestrict i.left).obj X')) f))
+    {Z' : AlgebraicGeometry.Scheme.{u}}
     (iZ : (BigFppfOver.toScheme B S hS).obj Z ⟶ Z')
     (k : Z' ⟶ (BigFppfOver.toScheme B U'.left.obj U'.left.property).obj W)
     (hk : iZ ≫ k = (BigFppfOver.toScheme B U'.left.obj U'.left.property).map j)
@@ -85,13 +87,13 @@ theorem exists_coverDeformation_of_schemeDeformation (B : BigFppfSite.{u}) (S : 
     ∃ (Z' : BigFppfOver B S hS) (q' : Z' ⟶ U') (g : Z ⟶ Z') (hg : IsPullback g q q' i),
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map q') d ∧
         ∃ f' : yoneda.obj (Over.mk q'.left : BigFppfOver B U'.left.obj U'.left.property) ⟶ X',
-          OverShriek.restrictYonedaHom i.left (coverComparisonOfSquare hg.w) ≫
-              (OverShriek.relocalizeRestrict i.left).map f' = f := by
+          CategoryTheory.OverShriek.restrictYonedaHom i.left (coverComparisonOfSquare hg.w) ≫
+              (CategoryTheory.OverShriek.relocalizeRestrict i.left).map f' = f := by
   -- The cover is finite over `U'`, so it belongs to the site.
   have := hflf
   have : Stacks.Morphisms.IsFiniteLocallyFree (k ≫ B.inclusion.map W.hom) :=
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ d
-  have : IsFinite (k ≫ B.inclusion.map W.hom) :=
+  have : AlgebraicGeometry.IsFinite (k ≫ B.inclusion.map W.hom) :=
     Stacks.Morphisms.IsFiniteLocallyFree.isFinite _
   obtain ⟨Z'', q', g, hg, hrank, f'₀, hf'₀⟩ :=
     exists_coverDeformation_of_siteDeformation B S hS d i q j (𝟙 _)
@@ -102,7 +104,7 @@ theorem exists_coverDeformation_of_schemeDeformation (B : BigFppfSite.{u}) (S : 
   -- The comparison of `j` followed by the restriction of `y` is `f`.
   have hs : yonedaEquiv f = X'.map j.op (yonedaEquiv y) := by
     rw [yonedaEquiv_naturality, hjy, Equiv.apply_symm_apply]
-  have hf := OverShriek.restrictYonedaHom_comp_relocalizeRestrict_map i.left j X'
+  have hf := CategoryTheory.OverShriek.restrictYonedaHom_comp_relocalizeRestrict_map i.left j X'
     (yonedaEquiv y) (yonedaEquiv f) hs
   rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply] at hf
   rw [Functor.map_comp, ← Category.assoc, hf'₀, CategoryTheory.Functor.map_id, Category.id_comp,
@@ -111,3 +113,4 @@ theorem exists_coverDeformation_of_schemeDeformation (B : BigFppfSite.{u}) (S : 
 end AlgebraicGeometry.Stack.FiniteHilbert
 
 end
+end Stacks

@@ -35,6 +35,7 @@ cohomology module `H^q(K)` is a cartesian `O`-module.
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -48,7 +49,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 
 namespace CategoryTheory
@@ -95,7 +96,7 @@ theorem isIso_liftedTransition_app_iff_forall_isIso_app_homology (K : DerivedCat
   rw [← NatTrans.isIso_app_iff_of_iso t (hH q), quasiIsoAt_iff_isIso_homologyMap]
   refine (isIso_comp_right_iff ((HomologicalComplex.homologyFunctor Cn (ComplexShape.up ℤ) q).map
       ((NatTrans.mapHomologicalComplex t (ComplexShape.up ℤ)).app X))
-      ((Q.mapHomologicalComplexCompHomologyFunctorIso q).hom.app X)).symm.trans ?_
+      (((Functor.mapHomologicalComplexCompHomologyFunctorIso Q q)).hom.app X)).symm.trans ?_
   rw [Functor.mapHomologicalComplexCompHomologyFunctorIso_hom_naturality t q X,
     isIso_comp_left_iff]
 
@@ -179,3 +180,4 @@ theorem isCartesianDerivedModule_iff_forall_isCartesianModule_homology
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

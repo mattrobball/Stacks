@@ -37,11 +37,13 @@ scheme.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.PolynomialRetract
+open scoped _root_.AlgebraicGeometry
 
 /-- The retraction undoes the canonical inclusion on each element. -/
 private lemma retraction_inclusion (k : Type u) [Field k] (a : baseRing k) :
@@ -58,29 +60,29 @@ private theorem comap_inclusionMap_projectionKernel (k : Type u) [Field k] :
 
 /-- The homeomorphism induced by the inclusion maps the generic point to the generic point. -/
 private theorem homeomorph_genericPoint (k : Type u) [Field k]
-    [IrreducibleSpace (Spec (CommRingCat.of (extensionRing k)))] :
+    [IrreducibleSpace (AlgebraicGeometry.Spec (CommRingCat.of (extensionRing k)))] :
     PrimeSpectrum.comap (inclusionMap k)
-        (genericPoint (Spec (CommRingCat.of (extensionRing k)))) =
-      genericPoint (Spec (CommRingCat.of (baseRing k))) := by
+        (genericPoint (AlgebraicGeometry.Spec (CommRingCat.of (extensionRing k)))) =
+      genericPoint (AlgebraicGeometry.Spec (CommRingCat.of (baseRing k))) := by
   let H := (isHomeomorph_comap_inclusionMap (k := k)).homeomorph
   change H _ = _
-  have h : IsGenericPoint (H (genericPoint (Spec (.of (extensionRing k))))) Set.univ := by
-    have h' := (genericPoint_spec (Spec (.of (extensionRing k)))).image H.continuous
-    change closure ({H (genericPoint (Spec (.of (extensionRing k))))} :
+  have h : IsGenericPoint (H (genericPoint (AlgebraicGeometry.Spec (.of (extensionRing k))))) Set.univ := by
+    have h' := (genericPoint_spec (AlgebraicGeometry.Spec (.of (extensionRing k)))).image H.continuous
+    change closure ({H (genericPoint (AlgebraicGeometry.Spec (.of (extensionRing k))))} :
       Set (PrimeSpectrum (baseRing k))) =
         closure (H '' (Set.univ : Set (PrimeSpectrum (extensionRing k)))) at h'
     rwa [Set.image_univ_of_surjective H.surjective, closure_univ] at h'
-  exact ((genericPoint_spec (Spec (.of (baseRing k)))).eq h).symm
+  exact ((genericPoint_spec (AlgebraicGeometry.Spec (.of (baseRing k)))).eq h).symm
 
 /-- The generic point of the spectrum of the quotient ring is the kernel of the retraction. -/
 private theorem genericPoint_eq_projectionKernel (k : Type u) [Field k]
-    [IrreducibleSpace (Spec (CommRingCat.of (extensionRing k)))] :
-    genericPoint (Spec (CommRingCat.of (extensionRing k))) =
+    [IrreducibleSpace (AlgebraicGeometry.Spec (CommRingCat.of (extensionRing k)))] :
+    genericPoint (AlgebraicGeometry.Spec (CommRingCat.of (extensionRing k))) =
       (⟨projectionKernel k,
         projectionKernel_isPrime k⟩ : PrimeSpectrum (extensionRing k)) :=
   (isHomeomorph_comap_inclusionMap k).injective <|
     (homeomorph_genericPoint k).trans <|
-      (genericPoint_eq_bot_of_affine (CommRingCat.of (baseRing k))).trans
+      (AlgebraicGeometry.genericPoint_eq_bot_of_affine (CommRingCat.of (baseRing k))).trans
         (comap_inclusionMap_projectionKernel k).symm
 
 /-- At the generic point the localization map induced by the inclusion is bijective: both
@@ -122,9 +124,9 @@ private theorem localRingHom_projection_isIso (k : Type u) [Field k]
 
 /-- The inclusion induces an isomorphism on local rings at the generic point. -/
 private theorem projection_stalkMap_isIso (k : Type u) [Field k] :
-    IsIso ((Scheme.Spec.map (CommRingCat.ofHom (inclusionMap k)).op).stalkMap
+    IsIso ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (inclusionMap k)).op).stalkMap
       (⟨projectionKernel k,
-        projectionKernel_isPrime k⟩ : Spec (.of (extensionRing k)))) := by
+        projectionKernel_isPrime k⟩ : AlgebraicGeometry.Spec (.of (extensionRing k)))) := by
   let A := baseRing k
   let J := projectionKernel k
   let q : PrimeSpectrum (extensionRing k) := ⟨J, projectionKernel_isPrime k⟩
@@ -163,20 +165,20 @@ private theorem projection_stalkMap_isIso (k : Type u) [Field k] :
     (ConcreteCategory.isIso_iff_bijective _).2 (by simpa [q, f, ℓ] using hloc)
   let := hcat
   have hA : IsIso (CommRingCat.ofHom
-      ((StructureSheaf.stalkIso (CommRingCat.of (baseRing k))
+      ((AlgebraicGeometry.StructureSheaf.stalkIso (CommRingCat.of (baseRing k))
         (PrimeSpectrum.comap (CommRingCat.ofHom (inclusionMap k)).hom
           q)).symm.toRingEquiv.toRingHom)) :=
     (ConcreteCategory.isIso_iff_bijective _).2
-      (StructureSheaf.stalkIso (CommRingCat.of (baseRing k))
+      (AlgebraicGeometry.StructureSheaf.stalkIso (CommRingCat.of (baseRing k))
         (PrimeSpectrum.comap (CommRingCat.ofHom (inclusionMap k)).hom q)).symm.bijective
   let := hA
   have hC : IsIso (CommRingCat.ofHom
-      ((StructureSheaf.stalkIso (CommRingCat.of (extensionRing k)) q).toRingEquiv.toRingHom)) :=
+      ((AlgebraicGeometry.StructureSheaf.stalkIso (CommRingCat.of (extensionRing k)) q).toRingEquiv.toRingHom)) :=
     (ConcreteCategory.isIso_iff_bijective _).2
-      (StructureSheaf.stalkIso (CommRingCat.of (extensionRing k)) q).bijective
+      (AlgebraicGeometry.StructureSheaf.stalkIso (CommRingCat.of (extensionRing k)) q).bijective
   let := hC
-  have hstalk := localRingHom_comp_stalkIso f q
-  change IsIso ((Spec.sheafedSpaceMap (CommRingCat.ofHom (inclusionMap k))).hom.stalkMap q)
+  have hstalk := AlgebraicGeometry.localRingHom_comp_stalkIso f q
+  change IsIso ((AlgebraicGeometry.Spec.sheafedSpaceMap (CommRingCat.ofHom (inclusionMap k))).hom.stalkMap q)
   rw [← hstalk]
   exact IsIso.comp_isIso' hA (IsIso.comp_isIso' hcat hC)
 
@@ -184,19 +186,19 @@ private theorem projection_stalkMap_isIso (k : Type u) [Field k] :
 @[stacks 01RQ "projection_birational"]
 theorem inclusionMap_isBirational (k : Type u) [Field k] :
     IsBirational
-      (Scheme.Spec.map (CommRingCat.ofHom (inclusionMap k)).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (inclusionMap k)).op) := by
   have : IsDomain (baseRing k) := inferInstance
-  let f := Scheme.Spec.map (CommRingCat.ofHom (inclusionMap k)).op
-  have : IrreducibleSpace (Spec (.of (extensionRing k))) :=
+  let f := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (inclusionMap k)).op
+  have : IrreducibleSpace (AlgebraicGeometry.Spec (.of (extensionRing k))) :=
     (isHomeomorph_comap_inclusionMap (k := k)).homeomorph.irreducibleSpace_iff.mpr inferInstance
-  change Set.BijOn f (genericPoints (Spec (.of (extensionRing k))))
-      (genericPoints (Spec (.of (baseRing k)))) ∧
-    ∀ x, x ∈ genericPoints (Spec (.of (extensionRing k))) → IsIso (f.stalkMap x)
+  change Set.BijOn f (genericPoints (AlgebraicGeometry.Spec (.of (extensionRing k))))
+      (genericPoints (AlgebraicGeometry.Spec (.of (baseRing k)))) ∧
+    ∀ x, x ∈ genericPoints (AlgebraicGeometry.Spec (.of (extensionRing k))) → IsIso (f.stalkMap x)
   refine ⟨?_, fun x hx ↦ ?_⟩
   · rw [genericPoints_eq_singleton, genericPoints_eq_singleton]
     apply Set.bijOn_singleton.mpr
     rw [genericPoint_eq_projectionKernel k,
-      genericPoint_eq_bot_of_affine (CommRingCat.of (baseRing k))]
+      AlgebraicGeometry.genericPoint_eq_bot_of_affine (CommRingCat.of (baseRing k))]
     exact comap_inclusionMap_projectionKernel k
   · rw [genericPoints_eq_singleton, Set.mem_singleton_iff] at hx
     subst hx
@@ -208,11 +210,11 @@ spectra: the section `Spec k[x] ⟶ Spec B` is birational. -/
 @[stacks 01RQ "section_birational"]
 theorem retraction_isBirational (k : Type u) [Field k] :
     IsBirational
-      (Scheme.Spec.map (CommRingCat.ofHom (retractionMap k)).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (retractionMap k)).op) := by
   let A := baseRing k
   let B := extensionRing k
-  let f : Spec (.of A) ⟶ Spec (.of B) :=
-    Scheme.Spec.map (CommRingCat.ofHom (retractionMap k)).op
+  let f : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of B) :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (retractionMap k)).op
   let H := (isHomeomorph_comap_inclusionMap k).homeomorph
   have hleft : (PrimeSpectrum.comap (inclusionMap k)).comp
       (PrimeSpectrum.comap (retractionMap k)) = id := by
@@ -222,7 +224,7 @@ theorem retraction_isBirational (k : Type u) [Field k] :
   have hFH : ∀ p : PrimeSpectrum A,
       H (PrimeSpectrum.comap (retractionMap k) p) = p :=
     congrFun hleft
-  let : IrreducibleSpace (Spec (.of B)) := H.irreducibleSpace_iff.mpr inferInstance
+  let : IrreducibleSpace (AlgebraicGeometry.Spec (.of B)) := H.irreducibleSpace_iff.mpr inferInstance
   change Set.BijOn f (genericPoints _) (genericPoints _) ∧
     ∀ x, x ∈ genericPoints _ → IsIso (f.stalkMap x)
   refine ⟨?_, fun x hx ↦ ?_⟩
@@ -233,15 +235,15 @@ theorem retraction_isBirational (k : Type u) [Field k] :
   · rw [genericPoints_eq_singleton, Set.mem_singleton_iff] at hx
     subst hx
     -- The stalk homomorphism is the localization homomorphism at the generic points.
-    let p : PrimeSpectrum A := genericPoint (Spec (.of A))
+    let p : PrimeSpectrum A := genericPoint (AlgebraicGeometry.Spec (.of A))
     let q : PrimeSpectrum B := PrimeSpectrum.comap (retractionMap k) p
     let : Semiring (Localization.AtPrime p.asIdeal) :=
       (inferInstance : CommRing (Localization.AtPrime p.asIdeal)).toSemiring
     let : Semiring (Localization.AtPrime q.asIdeal) :=
       (inferInstance : CommRing (Localization.AtPrime q.asIdeal)).toSemiring
     have hp : p.asIdeal = ⊥ := by
-      change (genericPoint (Spec (.of A)) : PrimeSpectrum A).asIdeal = ⊥
-      rw [genericPoint_eq_bot_of_affine]
+      change (genericPoint (AlgebraicGeometry.Spec (.of A)) : PrimeSpectrum A).asIdeal = ⊥
+      rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine]
       simp
     have hq : q.asIdeal = projectionKernel k := by
       change Ideal.comap (retractionMap k) p.asIdeal = RingHom.ker (retractionMap k)
@@ -299,14 +301,15 @@ theorem retraction_isBirational (k : Type u) [Field k] :
       rw [show ⇑eA ∘ g = eB from funext (RingHom.congr_fun hmap)]
       exact eB.bijective
     -- Transport the localized isomorphism through the canonical stalk isomorphisms.
-    let locIso := Scheme.localRingHom_comp_stalkIso
-      (CommRingCat.ofHom (retractionMap k)) (genericPoint (Spec (.of A)))
-    change IsIso ((Spec.map (CommRingCat.ofHom (retractionMap k))).stalkMap
-      (genericPoint (Spec (.of A))))
+    let locIso := AlgebraicGeometry.Scheme.localRingHom_comp_stalkIso
+      (CommRingCat.ofHom (retractionMap k)) (genericPoint (AlgebraicGeometry.Spec (.of A)))
+    change IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (retractionMap k))).stalkMap
+      (genericPoint (AlgebraicGeometry.Spec (.of A))))
     rw [← locIso]
     let : IsIso (CommRingCat.ofHom g) := (ConcreteCategory.isIso_iff_bijective _).2 hg
-    change IsIso ((Spec.stalkIso (CommRingCat.of B) q).hom ≫
-      CommRingCat.ofHom g ≫ (Spec.stalkIso (CommRingCat.of A) p).inv)
+    change IsIso ((AlgebraicGeometry.Spec.stalkIso (CommRingCat.of B) q).hom ≫
+      CommRingCat.ofHom g ≫ (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of A) p).inv)
     infer_instance
 
 end AlgebraicGeometry.PolynomialRetract
+end Stacks

@@ -33,15 +33,17 @@ the base is affine is affine.
   space over an affine base whose base change to a thickening of the base is affine is affine.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -58,7 +60,7 @@ surjective chart composed with it factors through `ψ`. -/
 theorem range_subset_range_of_factor {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Y Y' W : BigFppfOver B S hS} (φ : X ⟶ yoneda.obj Y) (ψ : Y' ⟶ Y)
     (w : yoneda.obj W ⟶ X)
-    (hw : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hw : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w)
     (β : W ⟶ Y') (hβ : w ≫ φ = yoneda.map (β ≫ ψ))
     {V : BigFppfOver B S hS} (x : yoneda.obj V ⟶ X) :
@@ -66,7 +68,7 @@ theorem range_subset_range_of_factor {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       Set.range ((BigFppfOver.toScheme B S hS).map ψ) := by
   rintro _ ⟨v, rfl⟩
   have hsq := hw.rep.isPullback x
-  have hsurj : Surjective ((BigFppfOver.toScheme B S hS).map (hw.rep.snd x)) :=
+  have hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (hw.rep.snd x)) :=
     hw.property_snd x
   obtain ⟨q, rfl⟩ := hsurj.surj v
   have heq : hw.rep.snd x ≫ yoneda.preimage (x ≫ φ) =
@@ -75,15 +77,15 @@ theorem range_subset_range_of_factor {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     simp only [Functor.map_comp, Functor.map_preimage]
     rw [← Category.assoc, ← hsq.w, Category.assoc, hβ, Functor.map_comp]
   refine ⟨(BigFppfOver.toScheme B S hS).map (yoneda.preimage (hw.rep.fst x) ≫ β) q, ?_⟩
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, Category.assoc, ← heq, Functor.map_comp,
-    Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, Category.assoc, ← heq, Functor.map_comp,
+    AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 section Factor
 
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y Y' W : BigFppfOver B S hS}
-  (φ : X ⟶ yoneda.obj Y) (ψ : Y' ⟶ Y) [Etale ((BigFppfOver.toScheme B S hS).map ψ)]
+  (φ : X ⟶ yoneda.obj Y) (ψ : Y' ⟶ Y) [AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ψ)]
   (w : yoneda.obj W ⟶ X)
-  (hw : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  (hw : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w)
   (β : W ⟶ Y') (hβ : w ≫ φ = yoneda.map (β ≫ ψ))
 
@@ -94,7 +96,7 @@ theorem etaleOpenImageι_cancel {V : BigFppfOver B S hS} {a b : V ⟶ etaleOpenI
   rw [← cancel_mono ((BigFppfOver.toScheme B S hS).map (etaleOpenImageι B S hS ψ)),
     ← Functor.map_comp, ← Functor.map_comp, h]
 
-omit [Etale ((BigFppfOver.toScheme B S hS).map ψ)] in
+omit [AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ψ)] in
 include hw hβ in
 /-- The image of `φ.app V x`, as a morphism of schemes into `Y`, lies in the image of `ψ`. -/
 theorem range_app_subset (V : (BigFppfOver B S hS)ᵒᵖ) (x : X.obj V) :
@@ -139,13 +141,13 @@ end Factor
 scheme.** -/
 theorem exists_iso_yoneda_of_etalePresentation {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) {Y Y' W : BigFppfOver B S hS}
-    (φ : X ⟶ yoneda.obj Y) (ψ : Y' ⟶ Y) [Etale ((BigFppfOver.toScheme B S hS).map ψ)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Y')]
+    (φ : X ⟶ yoneda.obj Y) (ψ : Y' ⟶ Y) [AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ψ)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y')]
     (w : yoneda.obj W ⟶ X)
-    (hw : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hw : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w)
     (β : W ⟶ Y') (hβ : w ≫ φ = yoneda.map (β ≫ ψ))
-    (hV : IsAffineSpace B S hS (pullback φ (yoneda.map ψ))) :
+    (hV : IsAffineSpace B S hS (Limits.pullback φ (yoneda.map ψ))) :
     ∃ Z : BigFppfOver B S hS, Nonempty (X ≅ yoneda.obj Z) := by
   set φ' := factorThroughEtaleOpenImage B S hS φ ψ w hw β hβ
   set ι := etaleOpenImageι B S hS ψ
@@ -175,8 +177,8 @@ theorem exists_iso_yoneda_of_etalePresentation {X : (BigFppfOver B S hS)ᵒᵖ �
       exact pullback.hom_ext (h1.trans (pullback.lift_fst _ _ _).symm)
         (h2.trans (pullback.lift_snd _ _ _).symm)
   obtain ⟨Z₀, hZ₀, ⟨e⟩⟩ := hV
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Z₀) := hZ₀
-  let e' : pullback φ' (yoneda.map ψ') ≅ yoneda.obj Z₀ := hpb.isoPullback ≪≫ e
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z₀) := hZ₀
+  let e' : Limits.pullback φ' (yoneda.map ψ') ≅ yoneda.obj Z₀ := hpb.isoPullback ≪≫ e
   have haff : IsAffineHom B S hS (pullback.snd φ' (yoneda.map ψ')) := by
     have h : pullback.snd φ' (yoneda.map ψ') =
         e'.hom ≫ yoneda.map (yoneda.preimage (e'.inv ≫ pullback.snd φ' (yoneda.map ψ'))) := by
@@ -203,7 +205,7 @@ the base is affine is affine.**  This is Stacks 06AD for the representing scheme
 theorem isAffineSpace_of_iso_yoneda_of_isThickening {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Z T₀ T : BigFppfOver B S hS} (e : X ≅ yoneda.obj Z) (ρ : X ⟶ yoneda.obj T) (k : T₀ ⟶ T)
     (hk : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k))
-    (h₀ : IsAffineSpace B S hS (pullback ρ (yoneda.map k))) :
+    (h₀ : IsAffineSpace B S hS (Limits.pullback ρ (yoneda.map k))) :
     IsAffineSpace B S hS X := by
   set r : Z ⟶ T := yoneda.preimage (e.inv ≫ ρ)
   have hr : yoneda.map r = e.inv ≫ ρ := Functor.map_preimage _ _
@@ -215,9 +217,9 @@ theorem isAffineSpace_of_iso_yoneda_of_isThickening {X : (BigFppfOver B S hS)ᵒ
     exact IsPullback.of_iso h (Iso.refl _) e.symm (Iso.refl _) (Iso.refl _) (by simp) (by simp)
       (by simp) (by simp)
   obtain ⟨O, hO, ⟨eO⟩⟩ := h₀
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj O) := hO
-  let eP : yoneda.obj (pullback r k) ≅ yoneda.obj O := hyon.isoPullback ≪≫ eO
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (pullback r k)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj O) := hO
+  let eP : yoneda.obj (Limits.pullback r k) ≅ yoneda.obj O := hyon.isoPullback ≪≫ eO
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Limits.pullback r k)) :=
     .of_isIso ((BigFppfOver.toScheme B S hS).mapIso (Yoneda.fullyFaithful.preimageIso eP)).hom
   have hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) := by
     dsimp [BigFppfOver.toScheme]
@@ -227,13 +229,14 @@ theorem isAffineSpace_of_iso_yoneda_of_isThickening {X : (BigFppfOver B S hS)ᵒ
       ((BigFppfOver.toScheme B S hS).map (pullback.fst r k)) := by
     have hci : _root_.AlgebraicGeometry.IsClosedImmersion
         ((BigFppfOver.toScheme B S hS).map k) := hk.1
-    have hsu : Surjective ((BigFppfOver.toScheme B S hS).map k) := ⟨hk.2⟩
+    have hsu : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map k) := ⟨hk.2⟩
     refine ⟨MorphismProperty.of_isPullback hsch.flip hci, ?_⟩
-    exact (MorphismProperty.of_isPullback (P := @Surjective) hsch.flip hsu).surj
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Z) :=
+    exact (MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) hsch.flip hsu).surj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) :=
     Stacks.Thickenings.isAffine_of_isThickening hthick
   exact ⟨Z, this, ⟨e⟩⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -25,18 +25,20 @@ rank `r` (Stacks 0409) to one of rank `r`, and carries the structure sheaf `𝒪
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **Rank `r` is inherited by étale restriction.** It is tested on the family of all objects of
@@ -64,3 +66,5 @@ noncomputable def etaleModulePullbackStructureSheafModuleIso (f : X ⟶ Y)
     (@PresheafOfModules.pushforwardUnitIso _ _ _ _ _ _ _ _ (inferInstanceAs (IsIso (𝟙 _))))
 
 end AlgebraicGeometry.Space
+end
+end Stacks

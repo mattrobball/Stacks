@@ -136,14 +136,14 @@ namespace CategoryTheory
 
 /-- Sections of a sheaf with values in a preadditive category, over a fixed object of the site,
 is an additive functor: addition of morphisms of sheaves is computed componentwise. -/
-instance sheafSections_obj_additive {C : Type*} [Category* C] (J : GrothendieckTopology C)
+instance _root_.Stacks.CategoryTheory.sheafSections_obj_additive {C : Type*} [Category* C] (J : GrothendieckTopology C)
     {A : Type*} [Category* A] [Preadditive A] (U : C) :
     ((sheafSections J A).obj (Opposite.op U)).Additive where
   map_add := by intro _ _ _ _; rfl
 
 /-- The pullback of abelian sheaves along a continuous functor of sites is additive: being a
 left adjoint it preserves zero morphisms and binary coproducts, hence binary biproducts. -/
-theorem sheafPullback_additive {C : Type*} [Category* C] {D : Type*} [Category* D]
+theorem _root_.Stacks.CategoryTheory.sheafPullback_additive {C : Type*} [Category* C] {D : Type*} [Category* D]
     (u : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D) [u.IsContinuous J K]
     [(u.sheafPushforwardContinuous AddCommGrpCat.{t} J K).IsRightAdjoint]
     [HasSheafify J AddCommGrpCat.{t}] [HasSheafify K AddCommGrpCat.{t}] :
@@ -160,7 +160,7 @@ theorem sheafPullback_additive {C : Type*} [Category* C] {D : Type*} [Category* 
 
 end CategoryTheory
 
-attribute [local instance] CategoryTheory.sheafPullback_additive
+attribute [local instance] Stacks.CategoryTheory.sheafPullback_additive
 
 /-! ### Right derivation of a composite -/
 
@@ -179,9 +179,9 @@ variable {A : Type*} [Category* A] {B : Type*} [Category* B] {E : Type*} [Catego
 derived functors vanish on an injective object, and that is the criterion of Stacks 015C (2). -/
 theorem rightAcyclic_of_injective [EnoughInjectives A]
     (G : A ⥤ B) [G.Additive] [PreservesFiniteLimits G] (I : A) [Injective I] :
-    G.rightAcyclic I :=
-  ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus G I).2 inferInstance).2
-    fun _ hn => Functor.isZero_rightDerivedPlus_obj_injective G _ (by omega) I
+    (CategoryTheory.Functor.rightAcyclic G I) :=
+  ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus G I).2 inferInstance).2
+    fun _ hn => CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective G _ (by omega) I
 
 /-- **Stacks 015M** when the first functor preserves injectives and the second is left exact:
 `R(G ∘ F) ≅ RG ∘ RF`. -/
@@ -204,7 +204,7 @@ def compIsoOfExact [EnoughInjectives A] [EnoughInjectives B]
     (F ⋙ G).rightDerivedFunctorPlus ≅
       F.rightDerivedFunctorPlus ⋙ G.rightDerivedFunctorPlus :=
   have _ : IsIso G.rightDerivedFunctorPlusUnith :=
-    Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology G
+    CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology G
   Stacks.Cohomology.DerivedPushforwardSections.compIso F G (by
     intro I _
     change IsIso (G.rightDerivedFunctorPlusUnith.app
@@ -216,7 +216,7 @@ def rightDerivedFunctorPlusIdIso (A : Type*) [Category* A] [Abelian A]
     [HasDerivedCategory A] [EnoughInjectives A] :
     (𝟭 A).rightDerivedFunctorPlus ≅ 𝟭 (DerivedCategory.Plus A) := by
   have _ : IsIso (𝟭 A).rightDerivedFunctorPlusUnith :=
-    Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (𝟭 A)
+    CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (𝟭 A)
   let eCx : (𝟭 A).mapHomotopyCategory (ComplexShape.up ℤ) ≅
       𝟭 (HomotopyCategory A (ComplexShape.up ℤ)) :=
     CategoryTheory.Quotient.natIsoLift _
@@ -368,7 +368,7 @@ def abelianComparisonSquareIsoOfSize (S : LocallyQuasiCompactZariskiSituation.{u
   let adjY := uY.sheafAdjunctionContinuous A JY KY
   let adjP : (Over.map f).sheafPushforwardContinuous A KX KY ⊣
       pOver.sheafPushforwardContinuous A KY KX :=
-    (Over.mapPullbackAdj f).sheafPushforwardAdjunction A
+    (CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (Over.mapPullbackAdj f)) A)
   let adjL := adjOpen.comp adjX
   let adjR := adjY.comp adjP
   let eRight := zariskiComparisonDirectImageSquareIso S f A
@@ -493,7 +493,7 @@ def relativeZariskiCohomologyIso
   let _ : R.Additive := Functor.additive_of_preserves_binary_products R
   let _ : R.PreservesInjectiveObjects := inferInstance
   -- the slice inverse image
-  let _ : H.IsLeftAdjoint := ((Over.mapPullbackAdj f).sheafPushforwardAdjunction E).isLeftAdjoint
+  let _ : H.IsLeftAdjoint := ((CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (Over.mapPullbackAdj f)) E)).isLeftAdjoint
   let _ : PreservesFiniteColimits H := inferInstance
   let _ : PreservesFiniteLimits H := by
     let _ : PreservesFiniteLimits (H ⋙ sheafToPresheaf KX E) := by

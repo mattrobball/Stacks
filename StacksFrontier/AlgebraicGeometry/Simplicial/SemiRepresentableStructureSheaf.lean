@@ -67,9 +67,10 @@ are identified with pairs `(i, U ⟶ Kₙ,ᵢ)` by `CategoryTheory.FormalCoprodu
 * [Stacks Project, Tag 0D9U](https://stacks.math.columbia.edu/tag/0D9U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe x v u w
 
@@ -296,3 +297,4 @@ lemma pulledBackStructureSheaf_component (X : AlgebraicGeometry.RingedSite.{u, u
 end CategoryTheory.SemiRepresentable.Simplicial
 
 end
+end Stacks

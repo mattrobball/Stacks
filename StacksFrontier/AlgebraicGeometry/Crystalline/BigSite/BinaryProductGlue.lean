@@ -87,10 +87,11 @@ the charts amounts to.  Nothing is claimed about morphisms *into* it.
 * [Stacks Project, Tag 07I6](https://stacks.math.columbia.edu/tag/07I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 open Stacks.Thickenings
 
 universe u
@@ -650,3 +651,4 @@ end ThickeningPresentation
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

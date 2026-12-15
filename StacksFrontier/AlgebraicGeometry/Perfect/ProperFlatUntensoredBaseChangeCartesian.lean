@@ -45,9 +45,10 @@ The proof does not pass through the tensor form at all: the stalk check of the p
 * [Stacks Project, Tag 0DJ9](https://stacks.math.columbia.edu/tag/0DJ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedPullbackTensor (derivedPullbackNatTrans pullbackComplex)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
@@ -58,15 +59,16 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open scoped _root_.AlgebraicGeometry
 
 /-- **The comparison `Lg^*Rf_*ℱ ⟶ Rf'_*(g')^*ℱ` is an isomorphism** for a cartesian square with
 `f` quasi-compact and quasi-separated and an `𝒪_X`-module `ℱ` flat over `S` such that `ℱ` and
 `(g')^*ℱ` are quasi-coherent: the composition of the derived base-change map of Stacks 08HY with
 `Rf'_*` of `L(g')^*ℱ ⟶ (g')^*ℱ`, at `ℱ` placed in degree zero. -/
-theorem isIso_derivedBaseChangeComp_singleDegree {X S X' S' : Scheme.{u}} {f : X ⟶ S}
-    {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X} (hsq : IsPullback g' f' f g) [QuasiCompact f]
-    [QuasiSeparated f] (F : X.Modules) (hFq : F.IsQuasicoherent)
-    (hF'q : ((Scheme.Modules.pullback g').obj F).IsQuasicoherent)
+theorem isIso_derivedBaseChangeComp_singleDegree {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X} (hsq : IsPullback g' f' f g) [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (F : X.Modules) (hFq : F.IsQuasicoherent)
+    (hF'q : ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F).IsQuasicoherent)
     (hFflat : IsFlatOver f.toLRSHom.toShHom F) :
     IsIso (derivedBaseChangeComp f g f' g' hsq.w (DerivedCategory.Q.obj (singleDegreeComplex F))
       (DerivedCategory.Q.obj ((pullbackComplex g'.toLRSHom.toShHom).obj (singleDegreeComplex F)))
@@ -83,13 +85,13 @@ theorem isIso_derivedBaseChangeComp_singleDegree {X S X' S' : Scheme.{u}} {f : X
 /-- **`Lg^*Rf_*ℱ ≅ Rf'_*(g')^*ℱ`** for a cartesian square with `f` quasi-compact and
 quasi-separated and an `𝒪_X`-module `ℱ` flat over `S` such that `ℱ` and `(g')^*ℱ` are
 quasi-coherent. -/
-theorem nonempty_derivedPullback_derivedPushforwardModule_iso {X S X' S' : Scheme.{u}}
+theorem nonempty_derivedPullback_derivedPushforwardModule_iso {X S X' S' : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X} (hsq : IsPullback g' f' f g)
-    [QuasiCompact f] [QuasiSeparated f] (F : X.Modules) (hFq : F.IsQuasicoherent)
-    (hF'q : ((Scheme.Modules.pullback g').obj F).IsQuasicoherent)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (F : X.Modules) (hFq : F.IsQuasicoherent)
+    (hF'q : ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F).IsQuasicoherent)
     (hFflat : IsFlatOver f.toLRSHom.toShHom F) :
     Nonempty ((derivedPullback g.toLRSHom.toShHom).obj (derivedPushforwardModule f F) ≅
-      derivedPushforwardModule f' ((Scheme.Modules.pullback g').obj F)) :=
+      derivedPushforwardModule f' ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F)) :=
   nonempty_derivedPullback_derivedPushforward_singleFunctor_iso hsq F hFq hF'q hFflat
 
 /-- **The base-change half of [Stacks, Tag 0B91], clause (2), in untensored form, holds**: for
@@ -105,6 +107,7 @@ theorem baseChangeDerivedPushforward : BaseChangeDerivedPushforward.{u} := by
 end AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 namespace AlgebraicGeometry.ProperFlatBaseChange
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0B91], clause (2), the base-change half, in tensor form**, with none of the
 three steps of the source proof of [Stacks, Tag 0A1D] granted.  For a cartesian square with `f`
@@ -112,7 +115,7 @@ proper of finite presentation and an `𝒪_X`-module `𝒢` of finite presentati
 canonical map `Lg^*Rf_*(E ⊗^L 𝒢) ⟶ Rf'_*(L(g')^*E ⊗^L (g')^*𝒢)` of
 `AlgebraicGeometry.tensorFlatBaseChangeMap` is an isomorphism, granted that the two derived
 tensor products have quasi-coherent cohomology (`hK`, `hK'`). -/
-theorem isIso_tensorFlatBaseChangeMap_module_of_isPullback {X X' S S' : Scheme.{u}}
+theorem isIso_tensorFlatBaseChangeMap_module_of_isPullback {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X) (hsq : IsPullback g' f' f g)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
@@ -135,3 +138,4 @@ theorem isIso_tensorFlatBaseChangeMap_module_of_isPullback {X X' S S' : Scheme.{
 end AlgebraicGeometry.ProperFlatBaseChange
 
 end
+end Stacks

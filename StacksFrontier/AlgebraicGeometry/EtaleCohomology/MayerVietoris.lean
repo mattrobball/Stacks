@@ -148,7 +148,7 @@ instance hasExt_sheaf_topology :
 
 /-- The lattice of open subschemes of `X`, included into the small étale site of `X`: an open
 immersion is étale. -/
-def opensToSite : X.Opens ⥤ Site X := opensToEtale X ⋙ AsSmall.up
+def opensToSite : X.Opens ⥤ Site X := AlgebraicGeometry.opensToEtale X ⋙ AsSmall.up
 
 /-- The scheme underlying an object of the small étale site, as a functor. It is faithful and
 reflects the limits that the Mayer--Vietoris square needs. -/
@@ -224,14 +224,14 @@ private theorem functorPushforward_ofTwoArrows {C D : Type*} [Category C] [Categ
 /-- The two inclusions of `U` and `V` into `U ⊔ V` generate a covering sieve of the small
 étale topology of `X`: they are étale and their images cover `U ⊔ V`. -/
 private theorem ofTwoArrows_mem_smallEtaleTopology (U V : X.Opens) :
-    Sieve.ofTwoArrows ((opensToEtale X).map (homOfLE (show U ≤ U ⊔ V from le_sup_left)))
-        ((opensToEtale X).map (homOfLE (show V ≤ U ⊔ V from le_sup_right))) ∈
-      X.smallEtaleTopology ((opensToEtale X).obj (U ⊔ V)) := by
+    Sieve.ofTwoArrows ((AlgebraicGeometry.opensToEtale X).map (homOfLE (show U ≤ U ⊔ V from le_sup_left)))
+        ((AlgebraicGeometry.opensToEtale X).map (homOfLE (show V ≤ U ⊔ V from le_sup_right))) ∈
+      X.smallEtaleTopology ((AlgebraicGeometry.opensToEtale X).obj (U ⊔ V)) := by
   rw [Sieve.ofTwoArrows, AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff]
   ext x
   simp only [Set.mem_iUnion, Set.mem_range, Set.mem_univ, iff_true]
   have key : ∀ (W : X.Opens) (hW : W ≤ U ⊔ V) (hx : x.val ∈ W),
-      ((opensToEtale X).map (homOfLE hW)).left ⟨x.val, hx⟩ = x := fun W hW hx =>
+      ((AlgebraicGeometry.opensToEtale X).map (homOfLE hW)).left ⟨x.val, hx⟩ = x := fun W hW hx =>
     Scheme.homOfLE_apply' hW x.val hx
   rcases x.property with hx | hx
   · exact ⟨WalkingPair.left, ⟨x.val, hx⟩, key U le_sup_left hx⟩
@@ -427,7 +427,7 @@ def selfIsTerminal : IsTerminal (self X) := by
 /-- The open subscheme `⊤` of `X` is `X` itself, as an object of the small étale site. -/
 def topIsoSelf : (opensToSite X).obj ⊤ ≅ self X :=
   (AsSmall.up : X.Etale ⥤ Site X).mapIso
-    ((Scheme.Etale.forget X).preimageIso (Over.isoMk X.topIso (by simp [opensToEtale])))
+    ((Scheme.Etale.forget X).preimageIso (Over.isoMk X.topIso (by simp [AlgebraicGeometry.opensToEtale])))
 
 /-- The open subscheme `⊤` of `X` is a terminal object of the small étale site of `X`. -/
 def topIsTerminal : IsTerminal ((opensToSite X).obj ⊤) :=

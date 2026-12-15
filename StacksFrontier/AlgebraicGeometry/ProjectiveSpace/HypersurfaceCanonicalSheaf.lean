@@ -38,7 +38,7 @@ and the adjunction formula (`Stacks.Conormal.pullbackExteriorPowerIsoConormalTen
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 
 universe u
@@ -72,7 +72,7 @@ def pullbackTwistTensorPullbackTwistIsoUnit
           (Stacks.AlgebraicGeometry.ProjTwistRank.degreeOneCover_polyGrading R n) a (-a) ≪≫
         eqToIso (congrArg (twistingSheaf (polyGrading R n)) (add_neg_cancel a)) ≪≫
         Stacks.AlgebraicGeometry.ProjEulerSequence.twistingSheafZeroIsoUnit (polyGrading R n)) ≪≫
-    pullbackObjUnitIsoUnit i
+    AlgebraicGeometry.pullbackObjUnitIsoUnit i
 
 /-- **A smooth hypersurface of degree `m + 3` in `ℙ^{m+2}_R` has trivial canonical sheaf.** For
 an immersion `i : Z ⟶ ℙ^{m+2}_R` with `Z` smooth of relative dimension `m + 1` over `R` and
@@ -82,15 +82,15 @@ def exteriorPowerRelativeDifferentialsIsoUnitOfConormalIso {m : ℕ}
     [SmoothOfRelativeDimension (m + 1) (i ≫ projToSpecCoeff R (m + 2))]
     (e : (Stacks.ConormalSequenceRight.conormalShortComplex i (projToSpecCoeff R (m + 2))).X₁ ≅
       (Scheme.Modules.pullback i).obj (twistingSheaf (polyGrading R (m + 2)) (-((m : ℤ) + 3)))) :
-    Scheme.Modules.exteriorPower
-        (Scheme.Hom.relativeDifferentials (i ≫ projToSpecCoeff R (m + 2))) ((m + 1 : ℕ) : ℤ) ≅
+    AlgebraicGeometry.Scheme.Modules.exteriorPower
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ projToSpecCoeff R (m + 2))) ((m + 1 : ℕ) : ℤ) ≅
       SheafOfModules.unit Z.ringCatSheaf :=
   have := Stacks.AlgebraicGeometry.ProjPolyChart.smoothOfRelativeDimension_projToSpecCoeff R
     (m + 2)
   let A := (Scheme.Modules.pullback i).obj (twistingSheaf (polyGrading R (m + 2)) (-((m : ℤ) + 3)))
   let A' := (Scheme.Modules.pullback i).obj (twistingSheaf (polyGrading R (m + 2)) ((m : ℤ) + 3))
-  let B := Scheme.Modules.exteriorPower
-    (Scheme.Hom.relativeDifferentials (i ≫ projToSpecCoeff R (m + 2))) ((m + 1 : ℕ) : ℤ)
+  let B := AlgebraicGeometry.Scheme.Modules.exteriorPower
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ projToSpecCoeff R (m + 2))) ((m + 1 : ℕ) : ℤ)
   let h : A ≅ A ⊗ B :=
     (Scheme.Modules.pullback i).mapIso
         (eqToIso (congrArg (twistingSheaf (polyGrading R (m + 2))) (by push_cast; ring)) ≪≫

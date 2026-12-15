@@ -63,15 +63,17 @@ algebra statement `Stacks.RingTheory.SyntomicDescent.ringHom_syntomic_of_faithfu
 * [Stacks Project, Tag 09Q7](https://stacks.math.columbia.edu/tag/09Q7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S : Scheme.{u}}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}}
 
 /-- Syntomic morphisms contain the identities: an identity is an open immersion. -/
 instance syntomic_containsIdentities :
@@ -81,85 +83,87 @@ instance syntomic_containsIdentities :
 /-- A surjective flat morphism locally of finite presentation onto an affine scheme is dominated
 by an affine scheme through a syntomic morphism: the image of a quasi-compact open `W ⊆ X` is
 already all of `Y`, and `W` is covered by finitely many affine opens. -/
-private theorem exists_affine_syntomic_cover (f : X ⟶ Y) [IsAffine Y] [Surjective f] [Flat f]
-    [LocallyOfFinitePresentation f] :
-    ∃ (T : Scheme.{u}) (h : T ⟶ X), IsAffine T ∧ Syntomic h ∧ Surjective (h ≫ f) := by
+private theorem exists_affine_syntomic_cover (f : X ⟶ Y) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] :
+    ∃ (T : AlgebraicGeometry.Scheme.{u}) (h : T ⟶ X), AlgebraicGeometry.IsAffine T ∧ Syntomic h ∧ AlgebraicGeometry.Surjective (h ≫ f) := by
   obtain ⟨W : X.Opens, hW, hWsurj⟩ :=
     f.isOpenMap.exists_opens_image_eq_of_prespectralSpace f.continuous (by simp) isOpen_univ
       isCompact_univ
-  have : CompactSpace (Scheme.Opens.toScheme W) := isCompact_iff_compactSpace.mp hW
+  have : CompactSpace (AlgebraicGeometry.Scheme.Opens.toScheme W) := isCompact_iff_compactSpace.mp hW
   obtain ⟨T, hT, hTsurj, hTsyn, hTaff⟩ :=
     AlgebraicGeometry.Scheme.exists_hom_isAffine_of_isZariskiLocalAtSource
-      @Syntomic.{u} (Scheme.Opens.toScheme W)
+      @Syntomic.{u} (AlgebraicGeometry.Scheme.Opens.toScheme W)
   have : Syntomic hT := hTsyn
-  have : Surjective hT := hTsurj
-  have hWf : Surjective (Scheme.Opens.ι W ≫ f) := by
+  have : AlgebraicGeometry.Surjective hT := hTsurj
+  have hWf : AlgebraicGeometry.Surjective (AlgebraicGeometry.Scheme.Opens.ι W ≫ f) := by
     refine ⟨fun y ↦ ?_⟩
     obtain ⟨x, hxW, hxy⟩ : y ∈ f.base '' W := by rw [hWsurj]; trivial
     exact ⟨⟨x, hxW⟩, hxy⟩
-  refine ⟨T, hT ≫ Scheme.Opens.ι W, hTaff,
+  refine ⟨T, hT ≫ AlgebraicGeometry.Scheme.Opens.ι W, hTaff,
     MorphismProperty.comp_mem _ _ _ hTsyn (syntomic_of_isOpenImmersion _), ?_⟩
   simpa only [Category.assoc] using
-    (show Surjective (hT ≫ (Scheme.Opens.ι W ≫ f)) from inferInstance)
+    (show AlgebraicGeometry.Surjective (hT ≫ (AlgebraicGeometry.Scheme.Opens.ι W ≫ f)) from inferInstance)
 
 /-- The affine case of the descent: with `Y` and `S` affine, the statement is the algebra
 statement for the global sections of an affine cover of `X`. -/
-private theorem syntomic_of_comp_of_fppf_affine (f : X ⟶ Y) (q : Y ⟶ S) [IsAffine Y] [IsAffine S]
-    [Surjective f] [Flat f] [LocallyOfFinitePresentation f] (hp : Syntomic (f ≫ q)) :
+private theorem syntomic_of_comp_of_fppf_affine (f : X ⟶ Y) (q : Y ⟶ S) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] (hp : Syntomic (f ≫ q)) :
     Syntomic q := by
   obtain ⟨T, h, hT, hh, hs⟩ := exists_affine_syntomic_cover f
-  have : IsAffine T := hT
-  have : Surjective (h ≫ f) := hs
+  have : AlgebraicGeometry.IsAffine T := hT
+  have : AlgebraicGeometry.Surjective (h ≫ f) := hs
   have hsyn : Syntomic ((h ≫ f) ≫ q) := by
     rw [Category.assoc]
     exact MorphismProperty.comp_mem _ _ _ hh hp
-  have : Flat h := AlgebraicGeometry.flat hh
-  have : LocallyOfFinitePresentation h := AlgebraicGeometry.locallyOfFinitePresentation hh
-  rw [HasRingHomProperty.iff_of_isAffine (P := @Syntomic)]
+  have : AlgebraicGeometry.Flat h := AlgebraicGeometry.flat hh
+  have : AlgebraicGeometry.LocallyOfFinitePresentation h := AlgebraicGeometry.locallyOfFinitePresentation hh
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @Syntomic)]
   refine Stacks.RingTheory.SyntomicDescent.ringHom_syntomic_of_faithfullyFlat q.appTop.hom
     (h ≫ f).appTop.hom ?_
-    ((Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine (h ≫ f)).mp ⟨inferInstance, hs⟩)
-    (HasRingHomProperty.appTop (P := @LocallyOfFinitePresentation) (h ≫ f) inferInstance)
-  simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
-    HasRingHomProperty.appTop (P := @Syntomic) ((h ≫ f) ≫ q) hsyn
+    ((AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine (h ≫ f)).mp ⟨inferInstance, hs⟩)
+    (AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.LocallyOfFinitePresentation) (h ≫ f) inferInstance)
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
+    AlgebraicGeometry.HasRingHomProperty.appTop (P := @Syntomic) ((h ≫ f) ≫ q) hsyn
 
 /-- **Stacks Project, Tag 05B7.** Syntomicity descends along a surjective flat morphism which is
 locally of finite presentation: if `f : X ⟶ Y` is surjective, flat and locally of finite
 presentation and `f ≫ q` is syntomic, then `q : Y ⟶ S` is syntomic. -/
 @[stacks 05B7 "q_syntomic"]
-theorem syntomic_of_comp_of_fppf (f : X ⟶ Y) (q : Y ⟶ S) [Surjective f] [Flat f]
-    [LocallyOfFinitePresentation f] (hp : Syntomic (f ≫ q)) : Syntomic q := by
-  refine (IsZariskiLocalAtSource.iff_exists_resLE (P := @Syntomic)).2 fun y ↦ ?_
+theorem syntomic_of_comp_of_fppf (f : X ⟶ Y) (q : Y ⟶ S) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (hp : Syntomic (f ≫ q)) : Syntomic q := by
+  refine (AlgebraicGeometry.IsZariskiLocalAtSource.iff_exists_resLE (P := @Syntomic)).2 fun y ↦ ?_
   obtain ⟨V, hV, hyV, -⟩ := Opens.isBasis_iff_nbhd.mp S.isBasis_affineOpens
     (Opens.mem_top (q y))
   obtain ⟨U, hU, hyU, hUV⟩ := Opens.isBasis_iff_nbhd.mp Y.isBasis_affineOpens
     (show y ∈ q ⁻¹ᵁ V from hyV)
   refine ⟨V, U, hyU, hUV, ?_⟩
   let f' := f.resLE U (f ⁻¹ᵁ U) le_rfl
-  have : IsAffine (U : Scheme.{u}) := hU
-  have : IsAffine (V : Scheme.{u}) := hV
-  have : Surjective f' := surjective_resLE f U
-  have : Flat f' := by dsimp only [f']; infer_instance
-  have : LocallyOfFinitePresentation f' := by dsimp only [f']; infer_instance
+  have : AlgebraicGeometry.IsAffine (U : AlgebraicGeometry.Scheme.{u}) := hU
+  have : AlgebraicGeometry.IsAffine (V : AlgebraicGeometry.Scheme.{u}) := hV
+  have : AlgebraicGeometry.Surjective f' := surjective_resLE f U
+  have : AlgebraicGeometry.Flat f' := by dsimp only [f']; infer_instance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f' := by dsimp only [f']; infer_instance
   refine syntomic_of_comp_of_fppf_affine f' (q.resLE V U hUV) ?_
   change Syntomic (f.resLE U (f ⁻¹ᵁ U) le_rfl ≫ q.resLE V U hUV)
-  rw [Scheme.Hom.resLE_comp_resLE]
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE]
   exact syntomic_resLE hp _ _ _
 
 /-- **Stacks Project, Tag 02KM (syntomic case).** If `f` is surjective and syntomic and `f ≫ q`
 is syntomic, then `q` is syntomic. -/
-theorem syntomic_of_comp_surjective_syntomic (f : X ⟶ Y) (q : Y ⟶ S) [Surjective f]
+theorem syntomic_of_comp_surjective_syntomic (f : X ⟶ Y) (q : Y ⟶ S) [AlgebraicGeometry.Surjective f]
     (hf : Syntomic f) (hp : Syntomic (f ≫ q)) : Syntomic q := by
-  have : Flat f := AlgebraicGeometry.flat hf
-  have : LocallyOfFinitePresentation f := AlgebraicGeometry.locallyOfFinitePresentation hf
+  have : AlgebraicGeometry.Flat f := AlgebraicGeometry.flat hf
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := AlgebraicGeometry.locallyOfFinitePresentation hf
   exact syntomic_of_comp_of_fppf f q hp
 
 end AlgebraicGeometry
 
 namespace Stacks.Syntomic
+open scoped _root_.Stacks.Syntomic
 
 export AlgebraicGeometry (syntomic_of_comp_of_fppf syntomic_of_comp_surjective_syntomic)
 
 end Stacks.Syntomic
 
 end
+end Stacks

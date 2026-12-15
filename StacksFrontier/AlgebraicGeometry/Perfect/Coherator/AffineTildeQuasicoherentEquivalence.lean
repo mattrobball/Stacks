@@ -46,15 +46,17 @@ global instance beats a default-priority local one.
 * [Stacks Project, Tag 06Z0](https://stacks.math.columbia.edu/tag/06Z0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 06Z0.** Derived affine sheafification, read as taking values in the quasi-coherent
 derived category, is an equivalence `D(R) ≌ D_QCoh(𝒪_{Spec R})`.
@@ -69,3 +71,4 @@ instance affineTildeQuasicoherent_isEquivalence (R : CommRingCat.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

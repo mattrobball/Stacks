@@ -400,7 +400,7 @@ end Stacks.PresheafOfModules
 
 namespace Stacks.SheafOfModules
 
-open CategoryTheory.Sheaf Stacks.PresheafOfModules
+open _root_.CategoryTheory.Sheaf Stacks.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -410,27 +410,27 @@ variable {C : Type u₁} [Category.{v} C] (J : GrothendieckTopology C)
 /-- Sheafifying the unit presheaf of modules gives the unit sheaf of modules. -/
 noncomputable def sheafifyUnitPresheafIso :
     (PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).obj
-        (PresheafOfModules.unit (toRingCat J Osharp).obj) ≅
-      _root_.SheafOfModules.unit (toRingCat J Osharp) :=
-  _root_.SheafOfModules.sheafifyValIso J (_root_.SheafOfModules.unit (toRingCat J Osharp))
+        (PresheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp).obj) ≅
+      _root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp) :=
+  Root.SheafOfModules.sheafifyValIso J (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-- **Sheafifying the free presheaf of modules on a type gives the free sheaf of modules on that
 type**, for an arbitrary index type. -/
 noncomputable def sheafifyFreeConstIso (γ : Type u) :
     (PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).obj
-        (freeConst (R := (toRingCat J Osharp).obj) γ) ≅
-      _root_.SheafOfModules.free (R := toRingCat J Osharp) γ :=
+        (freeConst (R := (CategoryTheory.Sheaf.toRingCat J Osharp).obj) γ) ≅
+      _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) γ :=
   let F := PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)
   have _ : PreservesColimitsOfSize.{u, u} F :=
     (PresheafOfModules.sheafificationAdjunction
-      (toRingCatMap J (𝟙 Osharp.obj))).leftAdjoint_preservesColimits
-  have _ : HasColimitsOfShape (Discrete γ) (PresheafOfModules.{u} (toRingCat J Osharp).obj) :=
+      (CategoryTheory.Sheaf.toRingCatMap J (𝟙 Osharp.obj))).leftAdjoint_preservesColimits
+  have _ : HasColimitsOfShape (Discrete γ) (PresheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp).obj) :=
     PresheafOfModules.hasColimitsOfShape _ _
-  have _ : HasColimitsOfShape (Discrete γ) (_root_.SheafOfModules.{u} (toRingCat J Osharp)) :=
+  have _ : HasColimitsOfShape (Discrete γ) (_root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)) :=
     _root_.SheafOfModules.instHasColimitsOfShapeOfPresheafOfModulesObjFunctorOppositeRingCatIsSheaf
       _ _
   (F.mapIso (freeConstCoprodIso γ)).trans
-    ((PreservesCoproduct.iso F fun _ : γ => PresheafOfModules.unit (toRingCat J Osharp).obj).trans
+    ((PreservesCoproduct.iso F fun _ : γ => PresheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp).obj).trans
       (Sigma.mapIso fun _ : γ => sheafifyUnitPresheafIso J))
 
 /-! ### The symmetric and exterior powers of a free sheaf of modules -/
@@ -438,35 +438,35 @@ noncomputable def sheafifyFreeConstIso (γ : Type u) :
 /-- The degree-`n` symmetric power of a package of algebras over `free γ`, identified with the
 sheafification of the presheaf of sectionwise symmetric powers of `freeConst γ`. -/
 noncomputable def symmetricPowerSheafifyFreeConstIso (γ : Type u) (n : ℕ)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J
-      (_root_.SheafOfModules.free (R := toRingCat J Osharp) γ)) :
+    (A : TensorExteriorSymmetricAlgebras J
+      (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) γ)) :
     A.symmetricPower n ≅ (PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).obj
-      (PresheafOfModules.symPow n (freeConst (R := (toRingCat J Osharp).obj) γ)) :=
-  _root_.SheafOfModules.TensorExteriorSymmetricAlgebras.symmetricAlgebraIso
-    (_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.ofIso J
+      (PresheafOfModules.symPow n (freeConst (R := (CategoryTheory.Sheaf.toRingCat J Osharp).obj) γ)) :=
+  TensorExteriorSymmetricAlgebras.symmetricAlgebraIso
+    (TensorExteriorSymmetricAlgebras.ofIso J
       (sheafifyFreeConstIso J γ).symm A)
-    (_root_.SheafOfModules.tensorExteriorSymmetricAlgebras J (𝟙 Osharp.obj)
-      (freeConst (R := (toRingCat J Osharp).obj) γ)) (n : ℤ)
+    (tensorExteriorSymmetricAlgebras J (𝟙 Osharp.obj)
+      (freeConst (R := (CategoryTheory.Sheaf.toRingCat J Osharp).obj) γ)) (n : ℤ)
 
 /-- The exterior analogue of `Stacks.SheafOfModules.symmetricPowerSheafifyFreeConstIso`. -/
 noncomputable def exteriorPowerSheafifyFreeConstIso (γ : Type u) (n : ℕ)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J
-      (_root_.SheafOfModules.free (R := toRingCat J Osharp) γ)) :
+    (A : TensorExteriorSymmetricAlgebras J
+      (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) γ)) :
     A.exteriorPower n ≅ (PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).obj
-      (PresheafOfModules.extPow n (freeConst (R := (toRingCat J Osharp).obj) γ)) :=
-  _root_.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorAlgebraIso
-    (_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.ofIso J
+      (PresheafOfModules.extPow n (freeConst (R := (CategoryTheory.Sheaf.toRingCat J Osharp).obj) γ)) :=
+  TensorExteriorSymmetricAlgebras.exteriorAlgebraIso
+    (TensorExteriorSymmetricAlgebras.ofIso J
       (sheafifyFreeConstIso J γ).symm A)
-    (_root_.SheafOfModules.tensorExteriorSymmetricAlgebras J (𝟙 Osharp.obj)
-      (freeConst (R := (toRingCat J Osharp).obj) γ)) (n : ℤ)
+    (tensorExteriorSymmetricAlgebras J (𝟙 Osharp.obj)
+      (freeConst (R := (CategoryTheory.Sheaf.toRingCat J Osharp).obj) γ)) (n : ℤ)
 
 /-- **The degree-`n` symmetric power of a free sheaf of modules on an arbitrary index type is
 free on the degree-`n` multidegrees.** -/
 noncomputable def symmetricPowerFreeIsoAnyIndex (γ : Type u) [DecidableEq γ] (n : ℕ)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J
-      (_root_.SheafOfModules.free (R := toRingCat J Osharp) γ)) :
+    (A : TensorExteriorSymmetricAlgebras J
+      (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) γ)) :
     A.symmetricPower n ≅
-      _root_.SheafOfModules.free (R := toRingCat J Osharp) {d : γ →₀ ℕ | d.degree = n} :=
+      _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) {d : γ →₀ ℕ | d.degree = n} :=
   (symmetricPowerSheafifyFreeConstIso J γ n A).trans
     (((PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).mapIso
       (symPowFreeConstIso (O := Osharp.obj) γ n)).trans
@@ -475,44 +475,44 @@ noncomputable def symmetricPowerFreeIsoAnyIndex (γ : Type u) [DecidableEq γ] (
 /-- **The degree-`n` exterior power of a free sheaf of modules on an arbitrary index type is
 free on the `n`-element subsets of the index type.** -/
 noncomputable def exteriorPowerFreeIsoAnyIndex (γ : Type u) [LinearOrder γ] (n : ℕ)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J
-      (_root_.SheafOfModules.free (R := toRingCat J Osharp) γ)) :
+    (A : TensorExteriorSymmetricAlgebras J
+      (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) γ)) :
     A.exteriorPower n ≅
-      _root_.SheafOfModules.free (R := toRingCat J Osharp) ↥(Set.powersetCard γ n) :=
+      _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ↥(Set.powersetCard γ n) :=
   (exteriorPowerSheafifyFreeConstIso J γ n A).trans
     (((PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).mapIso
       (extPowFreeConstIso (O := Osharp.obj) γ n)).trans
         (sheafifyFreeConstIso J ↥(Set.powersetCard γ n)))
 
-variable {F : _root_.SheafOfModules.{u} (toRingCat J Osharp)}
+variable {F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- `Stacks.SheafOfModules.symmetricPowerFreeIsoAnyIndex` for a sheaf of modules merely
 *isomorphic* to a free one. -/
 noncomputable def symmetricPowerFreeIsoOfIsoAnyIndex (γ : Type u) [DecidableEq γ] (n : ℕ)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F)
-    (e : F ≅ _root_.SheafOfModules.free (R := toRingCat J Osharp) γ) :
+    (A : TensorExteriorSymmetricAlgebras J F)
+    (e : F ≅ _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) γ) :
     A.symmetricPower n ≅
-      _root_.SheafOfModules.free (R := toRingCat J Osharp) {d : γ →₀ ℕ | d.degree = n} :=
+      _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) {d : γ →₀ ℕ | d.degree = n} :=
   symmetricPowerFreeIsoAnyIndex J γ n
-    (_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.ofIso J e A)
+    (TensorExteriorSymmetricAlgebras.ofIso J e A)
 
 /-- `Stacks.SheafOfModules.exteriorPowerFreeIsoAnyIndex` for a sheaf of modules merely
 *isomorphic* to a free one. -/
 noncomputable def exteriorPowerFreeIsoOfIsoAnyIndex (γ : Type u) [LinearOrder γ] (n : ℕ)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F)
-    (e : F ≅ _root_.SheafOfModules.free (R := toRingCat J Osharp) γ) :
+    (A : TensorExteriorSymmetricAlgebras J F)
+    (e : F ≅ _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) γ) :
     A.exteriorPower n ≅
-      _root_.SheafOfModules.free (R := toRingCat J Osharp) ↥(Set.powersetCard γ n) :=
+      _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ↥(Set.powersetCard γ n) :=
   exteriorPowerFreeIsoAnyIndex J γ n
-    (_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.ofIso J e A)
+    (TensorExteriorSymmetricAlgebras.ofIso J e A)
 
 /-- **Every symmetric power of a sheaf of modules isomorphic to a free one is free**, with no
 finiteness hypothesis on the index type. -/
 theorem exists_nonempty_iso_free_symmetricPower (n : ℕ)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (γ : Type u)
-    (e : F ≅ _root_.SheafOfModules.free (R := toRingCat J Osharp) γ) :
+    (A : TensorExteriorSymmetricAlgebras J F) (γ : Type u)
+    (e : F ≅ _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) γ) :
     ∃ K : Type u, Nonempty (A.symmetricPower n ≅
-      _root_.SheafOfModules.free (R := toRingCat J Osharp) K) := by
+      _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) K) := by
   classical
   exact ⟨{d : γ →₀ ℕ | d.degree = n}, ⟨symmetricPowerFreeIsoOfIsoAnyIndex J γ n A e⟩⟩
 
@@ -520,10 +520,10 @@ theorem exists_nonempty_iso_free_symmetricPower (n : ℕ)
 finiteness hypothesis on the index type. The linear order Mathlib's exterior basis needs is
 supplied by well-ordering the index type, so it does not appear in the statement. -/
 theorem exists_nonempty_iso_free_exteriorPower (n : ℕ)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (γ : Type u)
-    (e : F ≅ _root_.SheafOfModules.free (R := toRingCat J Osharp) γ) :
+    (A : TensorExteriorSymmetricAlgebras J F) (γ : Type u)
+    (e : F ≅ _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) γ) :
     ∃ K : Type u, Nonempty (A.exteriorPower n ≅
-      _root_.SheafOfModules.free (R := toRingCat J Osharp) K) := by
+      _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) K) := by
   let _ : LinearOrder γ := IsWellOrder.linearOrder WellOrderingRel
   exact ⟨Set.powersetCard γ n, ⟨exteriorPowerFreeIsoOfIsoAnyIndex J γ n A e⟩⟩
 

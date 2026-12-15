@@ -64,13 +64,15 @@ gives for this statement and because Stacks 0APK is proved from it.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentData
 
@@ -82,14 +84,14 @@ isomorphic to the canonical descent datum of a scheme over `S`. -/
   sga "3 IX 2.3" "partial",
   sga "3 VIII 1.7.2" "(ii), special case",
   sga "3 XXIV 3.11.2" "special case"]
-theorem isFamilyEffective_of_forall_isAffineHom {ι : Type u} {S : Scheme.{u}} [IsAffine S]
-    {X : ι → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage S)
-    (D : DescentData f) (hP : ∀ i, IsAffineHom (D.obj i).hom) :
+theorem isFamilyEffective_of_forall_isAffineHom {ι : Type u} {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
+    {X : ι → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
+    (D : DescentData f) (hP : ∀ i, AlgebraicGeometry.IsAffineHom (D.obj i).hom) :
     D.IsFamilyEffective :=
-  have : IsZariskiLocalAtTarget (@IsAffineHom.{u}) :=
-    @HasAffineProperty.instIsZariskiLocalAtTarget _ _ instHasAffinePropertyIsAffineHomIsAffine
-  isFamilyEffective_of_isAffine (P := @IsAffineHom)
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.IsAffineHom.{u}) :=
+    @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _ AlgebraicGeometry.instHasAffinePropertyIsAffineHomIsAffine
+  isFamilyEffective_of_isAffine (P := @AlgebraicGeometry.IsAffineHom)
     (fun a ha ↦ IsZariskiLocalAtTarget.sigmaMap a ha)
     (fun a hsurj hflat E hPE ↦
       DescentDatum.isEffective_of_isAffineHom_of_surjective_of_flat (a := a) hsurj hflat E hPE)
@@ -100,3 +102,4 @@ end DescentData
 end AlgebraicGeometry
 
 end
+end Stacks

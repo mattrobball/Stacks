@@ -81,8 +81,8 @@ include h₁ h₂ in
 integral.** It is the whole subscheme, and the closed immersion of the trivial ideal sheaf is an
 isomorphism. -/
 theorem isIntegral_zeroIdeal_pullbackTensorSection_subscheme_of_le
-    (hW : zeroIdeal Y L₁ L₂ s ≤ W) [IsIntegral W.subscheme] :
-    IsIntegral (zeroIdeal W.subscheme ((Scheme.Modules.pullback W.subschemeι).obj L₁)
+    (hW : zeroIdeal Y L₁ L₂ s ≤ W) [AlgebraicGeometry.IsIntegral W.subscheme] :
+    AlgebraicGeometry.IsIntegral (zeroIdeal W.subscheme ((Scheme.Modules.pullback W.subschemeι).obj L₁)
       ((Scheme.Modules.pullback W.subschemeι).obj L₂)
       (pullbackTensorSection W.subschemeι L₁ L₂ s)).subscheme := by
   rw [zeroIdeal_pullbackTensorSection_subschemeι_eq_bot L₁ L₂ s W hW]
@@ -101,8 +101,8 @@ closed subscheme of `D` is integral. This is
 spelling `Stacks.Chow.TensorZeroScheme.branchSituation_X`, which is where the line-bundle results
 read their base. -/
 theorem isIntegral_branchSituation_X_of_le (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    [IsIntegral W.subscheme] :
-    IsIntegral (branchSituation W.subscheme ((Scheme.Modules.pullback W.subschemeι).obj L₁)
+    [AlgebraicGeometry.IsIntegral W.subscheme] :
+    AlgebraicGeometry.IsIntegral (branchSituation W.subscheme ((Scheme.Modules.pullback W.subschemeι).obj L₁)
       ((Scheme.Modules.pullback W.subschemeι).obj L₂)
       (pullbackTensorSection W.subschemeι L₁ L₂ s) N).X :=
   isIntegral_zeroIdeal_pullbackTensorSection_subscheme_of_le L₁ L₂ s W hW
@@ -111,7 +111,7 @@ include h₁ h₂ hN in
 /-- **A branch of the base-changed diagram over an integral closed subscheme of `D` is
 irreducible**, being the total space of a line bundle over an integral base. -/
 theorem irreducibleSpace_branchSituation_totalSpace_of_le (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    [IsIntegral W.subscheme] :
+    [AlgebraicGeometry.IsIntegral W.subscheme] :
     IrreducibleSpace (branchSituation W.subscheme
       ((Scheme.Modules.pullback W.subschemeι).obj L₁)
       ((Scheme.Modules.pullback W.subschemeι).obj L₂)
@@ -125,8 +125,8 @@ integral**, being the total space of a line bundle over an integral base. This i
 the case `W ⊆ D` of [Stacks, Tag 0F98] needs in order to read the branch as a prime cycle:
 irreducibility alone does not suffice, and the reducedness comes from reducedness of the base. -/
 theorem isIntegral_branchSituation_totalSpace_of_le (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    [IsIntegral W.subscheme] :
-    IsIntegral (branchSituation W.subscheme
+    [AlgebraicGeometry.IsIntegral W.subscheme] :
+    AlgebraicGeometry.IsIntegral (branchSituation W.subscheme
       ((Scheme.Modules.pullback W.subschemeι).obj L₁)
       ((Scheme.Modules.pullback W.subschemeι).obj L₂)
       (pullbackTensorSection W.subschemeι L₁ L₂ s) N).totalSpace :=
@@ -140,12 +140,12 @@ isomorphism — as the field `Stacks.Chow.TensorZeroScheme.Decomposition.branch�
 change as `Stacks.Chow.TensorZeroScheme.BranchTransport.bcBranchIso` — so this is the form in
 which the branches of the dévissage are integral. -/
 theorem isIntegral_of_iso_branchSituation_totalSpace_of_le (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    [IsIntegral W.subscheme] {Z : Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral W.subscheme] {Z : Scheme.{u}}
     (e : Z ≅ (branchSituation W.subscheme
       ((Scheme.Modules.pullback W.subschemeι).obj L₁)
       ((Scheme.Modules.pullback W.subschemeι).obj L₂)
       (pullbackTensorSection W.subschemeι L₁ L₂ s) N).totalSpace) :
-    IsIntegral Z :=
+    AlgebraicGeometry.IsIntegral Z :=
   have := isIntegral_branchSituation_totalSpace_of_le L₁ L₂ s W N hW
   IsIntegral.of_isIso e.inv
 
@@ -154,11 +154,11 @@ include h₁ h₂ in
 closed subscheme of its total space.** This is the cycle `[W₁]` of the case `W ⊆ D` of
 [Stacks, Tag 0F98]. -/
 theorem Decomposition.isIntegral_D₁_subscheme_of_zeroIdeal_le (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    [IsIntegral W.subscheme]
+    [AlgebraicGeometry.IsIntegral W.subscheme]
     (R : Decomposition W.subscheme ((Scheme.Modules.pullback W.subschemeι).obj L₁)
       ((Scheme.Modules.pullback W.subschemeι).obj L₂)
       (pullbackTensorSection W.subschemeι L₁ L₂ s)) :
-    IsIntegral R.D₁.subscheme :=
+    AlgebraicGeometry.IsIntegral R.D₁.subscheme :=
   isIntegral_of_iso_branchSituation_totalSpace_of_le L₁ L₂ s W _ hW R.branch₁
 
 include h₁ h₂ in
@@ -166,11 +166,11 @@ include h₁ h₂ in
 closed subscheme of its total space.** This is the cycle `[W₂]` of the case `W ⊆ D` of
 [Stacks, Tag 0F98]. -/
 theorem Decomposition.isIntegral_D₂_subscheme_of_zeroIdeal_le (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    [IsIntegral W.subscheme]
+    [AlgebraicGeometry.IsIntegral W.subscheme]
     (R : Decomposition W.subscheme ((Scheme.Modules.pullback W.subschemeι).obj L₁)
       ((Scheme.Modules.pullback W.subschemeι).obj L₂)
       (pullbackTensorSection W.subschemeι L₁ L₂ s)) :
-    IsIntegral R.D₂.subscheme :=
+    AlgebraicGeometry.IsIntegral R.D₂.subscheme :=
   isIntegral_of_iso_branchSituation_totalSpace_of_le L₁ L₂ s W _ hW R.branch₂
 
 include h₁ h₂ hN in
@@ -183,7 +183,7 @@ theorem schemeDeltaDimension_branchSituation_of_le (C : Stacks.Chow.ChowSituatio
     (sD : (branchSituation W.subscheme ((Scheme.Modules.pullback W.subschemeι).obj L₁)
       ((Scheme.Modules.pullback W.subschemeι).obj L₂)
       (pullbackTensorSection W.subschemeι L₁ L₂ s) N).X ⟶ C.S)
-    [LocallyOfFiniteType sD] (hW : zeroIdeal Y L₁ L₂ s ≤ W) [IsIntegral W.subscheme] {n : ℤ}
+    [LocallyOfFiniteType sD] (hW : zeroIdeal Y L₁ L₂ s ≤ W) [AlgebraicGeometry.IsIntegral W.subscheme] {n : ℤ}
     (hn : Stacks.Chow.schemeDeltaDimension C sD = (n : EInt)) :
     Stacks.Chow.schemeDeltaDimension C
         ((branchSituation W.subscheme ((Scheme.Modules.pullback W.subschemeι).obj L₁)

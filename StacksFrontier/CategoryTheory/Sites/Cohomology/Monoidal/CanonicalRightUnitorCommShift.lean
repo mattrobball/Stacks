@@ -43,7 +43,7 @@ right unitor of complexes (`CochainComplex.mapBifunctorShift₁Iso_hom_comp_shif
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe d u
 
@@ -230,7 +230,7 @@ theorem commShift_canonicalRightUnitor :
     (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct R).commShift_left _
   have := kFlatComplexQLeft_essSurj R
   have hc := commShift_comparisonRightFirst R (kFlat_tensorUnit_complexes R)
-  apply NatTrans.commShift_of_whiskerLeft
+  apply CategoryTheory.NatTrans.commShift_of_whiskerLeft
     (kFlatComplexQLeft (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} R))
   have key : Functor.whiskerLeft
       (kFlatComplexQLeft (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} R))

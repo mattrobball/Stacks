@@ -48,17 +48,19 @@ presentation along a 2-fibre product is
 `AlgebraicGeometry.Stack.AlgebraicStacks.isLocallyOfFinitePresentation_baseChange` (Stacks 06Q4).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 section SchemeStack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure morphism of the algebraic stack of an object `V` of the site is the 1-morphism
 induced by the morphism `V ⟶ S/S` of the site. -/
@@ -71,7 +73,7 @@ theorem structureMorphism_schemeStack_eq (V : BigFppfOver B S hS) :
 
 /-- **The structure morphism of the algebraic stack of a flat object of the site is flat.** -/
 theorem isFlat_structureMorphism_schemeStack (V : BigFppfOver B S hS)
-    (hV : Flat (B.inclusion.map V.hom)) :
+    (hV : AlgebraicGeometry.Flat (B.inclusion.map V.hom)) :
     AlgebraicStacks.IsFlat B S hS (structureMorphism B S hS (schemeStack.{u, w} B S hS V)) := by
   rw [structureMorphism_schemeStack_eq]
   exact isFlat_schemeFibredCategoryMap B S hS _ hV
@@ -79,7 +81,7 @@ theorem isFlat_structureMorphism_schemeStack (V : BigFppfOver B S hS)
 /-- **The structure morphism of the algebraic stack of an object of the site locally of finite
 presentation over `S` is locally of finite presentation.** -/
 theorem isLocallyOfFinitePresentation_structureMorphism_schemeStack (V : BigFppfOver B S hS)
-    (hV : LocallyOfFinitePresentation (B.inclusion.map V.hom)) :
+    (hV : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V.hom)) :
     AlgebraicStacks.IsLocallyOfFinitePresentation B S hS
       (structureMorphism B S hS (schemeStack.{u, w} B S hS V)) := by
   rw [structureMorphism_schemeStack_eq]
@@ -88,7 +90,7 @@ theorem isLocallyOfFinitePresentation_structureMorphism_schemeStack (V : BigFppf
 /-- **The structure morphism of the algebraic stack of an object of the site locally of finite
 type over `S` is locally of finite type.** -/
 theorem isLocallyOfFiniteType_structureMorphism_schemeStack (V : BigFppfOver B S hS)
-    (hV : LocallyOfFiniteType (B.inclusion.map V.hom)) :
+    (hV : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map V.hom)) :
     AlgebraicStacks.IsLocallyOfFiniteType B S hS
       (structureMorphism B S hS (schemeStack.{u, w} B S hS V)) := by
   rw [structureMorphism_schemeStack_eq]
@@ -105,7 +107,7 @@ private theorem isLocallyOfFiniteType_structureMorphism_of_smooth_surjective_cha
       (Bicategory.InducedBicategory.mkHom f₀ : schemeFibredCategory B S hS V ⟶ 𝒳.val) hrep)
     (hsmooth : HasRelativeProperty.{u, u, u + 1, u} B S hS (Space.smoothMorphismProperty B S hS)
       (Bicategory.InducedBicategory.mkHom f₀ : schemeFibredCategory B S hS V ⟶ 𝒳.val) hrep)
-    (hV : LocallyOfFiniteType (B.inclusion.map V.hom)) :
+    (hV : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map V.hom)) :
     AlgebraicStacks.IsLocallyOfFiniteType B S hS (structureMorphism B S hS 𝒳) := by
   let c : schemeStack.{u, w} B S hS V ⟶ 𝒳 :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom f₀)
@@ -124,7 +126,7 @@ end SchemeStack
 
 section ConstructionB
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- Relocalizing along `U' ⟶ Spec S'` and then postcomposing with a morphism `ψ : U' ⟶ S/S'`
@@ -187,7 +189,7 @@ private theorem exists_smooth_surjective_chart_of_changeBase (𝒳 : AlgebraicSt
             (Over.map ψ ⋙ Over.iteratedSliceForward (Over.mk g))) =
               Over.forget (Over.mk ψ.left) := by
           rw [iteratedSliceBackward_comp_map_comp_iteratedSliceForward]
-          exact Over.iteratedSliceForward_comp_map (Over.mk ψ.left)
+          exact CategoryTheory.Over.iteratedSliceForward_comp_map (Over.mk ψ.left)
         rwa [← hp] at h3 }
   have hrep : IsRepresentableByAlgebraicSpaces B S hS f₀ :=
     (isRepresentableByAlgebraicSpaces_changeBaseFunctor_iff B S S' hS hS' g f₀).1
@@ -249,7 +251,7 @@ theorem isLocallyOfFiniteType_structureMorphism_of_changeBaseStructureHom
       Over.forget (Over.mk g))) = Over.forget U'
     rw [Over.iteratedSliceBackward_forget]
     exact f'.w
-  obtain ⟨ψ, hψ⟩ := Over.exists_eq_map_of_comp_forget _ hw'
+  obtain ⟨ψ, hψ⟩ := CategoryTheory.Over.exists_eq_map_of_comp_forget _ hw'
   let c' : schemeStack.{u, w} B S' hS' U' ⟶ changeBaseAlgebraicStack B S S' hS hS' g 𝒳 :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom f')
   have hc' : AlgebraicStacks.IsSmooth B S' hS' c' :=
@@ -264,9 +266,9 @@ theorem isLocallyOfFiniteType_structureMorphism_of_changeBaseStructureHom
         changeBaseAlgebraicStack B S S' hS hS' g 𝒳 ⟶ schemeStack.{u, w} B S' hS' (Over.mk g)) =
       schemeStackMap.{u, w} B S' hS' ψ :=
     Bicategory.InducedBicategory.hom_ext (Bicategory.InducedBicategory.hom_ext
-      (BasedCategory.BasedFunctor.ext' hψ))
+      (CategoryTheory.BasedCategory.BasedFunctor.ext' hψ))
   rw [heq] at hcft
-  have hψft : LocallyOfFiniteType (B.inclusion.map ψ.left) := by
+  have hψft : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map ψ.left) := by
     have h1 := locallyOfFiniteType_siteMap_of_isLocallyOfFiniteType B S' hS' _ hcft
     have h2 : siteMap B S' hS' (schemeStackMap.{u, w} B S' hS' ψ) = ψ :=
       schemeMapOfFunctor_overMapBased B S' hS' ψ
@@ -303,3 +305,4 @@ end ConstructionB
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

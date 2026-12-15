@@ -103,9 +103,10 @@ coefficient sheaf.
 * [Stacks Project, Tag 0CK2](https://stacks.math.columbia.edu/tag/0CK2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.Thickenings (immersionConormalSheaf IsBaseCompatibleConormalMap
   eq_of_isBaseCompatibleConormalMap)
@@ -391,3 +392,4 @@ end BaseChange
 end Deformation.Examples
 
 end
+end Stacks

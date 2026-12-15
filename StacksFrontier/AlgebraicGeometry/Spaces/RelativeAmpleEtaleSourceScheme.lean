@@ -70,17 +70,19 @@ and then ampleness descends along `V ⟶ U`
 * [Stacks Project, Tag 01VJ](https://stacks.math.columbia.edu/tag/01VJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U V X Y : AlgebraicSpaces B S hS} {f : X ⟶ U} {g : V ⟶ U} {f' : Y ⟶ V} {pr : Y ⟶ X}
 
 /-- Discrete limits of presheaves on the big fppf site over `S` (instance search times out
@@ -108,12 +110,12 @@ theorem isRepresentable_of_isRelativelyAmple_baseChange_etale (hsq : IsPullback 
     (hLinv : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O)).property L)
-    (U₀ V₀ : BigFppfOver B S hS) (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
+    (U₀ V₀ : BigFppfOver B S hS) (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
     (eU : U.obj ≅ yoneda.obj U₀) (eV : V.obj ≅ yoneda.obj V₀)
     (h₀ : V₀ ⟶ U₀) (hg : g.hom ≫ eU.hom = eV.hom ≫ yoneda.map h₀)
-    (hsurj : Surjective ((BigFppfOver.toScheme B S hS).map h₀))
-    (hetale : Etale ((BigFppfOver.toScheme B S hS).map h₀))
+    (hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map h₀))
+    (hetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h₀))
     (hN : IsRelativelyAmple B S hS f' ((modulePullback B S hS pr).obj L)) :
     X.obj.IsRepresentable := by
   classical
@@ -123,7 +125,7 @@ theorem isRepresentable_of_isRelativelyAmple_baseChange_etale (hsq : IsPullback 
     isQuasiSeparated_of_isRelativelyAmple_baseChange_etale hsq eU eV h₀ hg hsurj hetale hN
   have hetP := isMultiplicative_presheaf_etale B S hS
   have hetBC : MorphismProperty.IsStableUnderBaseChange (MorphismProperty.presheaf
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) :=
     MorphismProperty.relative_isStableUnderBaseChange _
   /- The chart `Y₀ ⟶ X` and its cartesian square. -/
@@ -149,7 +151,7 @@ theorem isRepresentable_of_isRelativelyAmple_baseChange_etale (hsq : IsPullback 
   set π₁ : D ⟶ Y₀ := hgrep.snd gX
   set π₂ : D ⟶ Y₀ := hgrep.fst' gX
   have sqD : IsPullback (yoneda.map π₁) (yoneda.map π₂) gX gX := (hgrep.isPullback' gX).flip
-  have hπ₁ : QuasiCompact ((BigFppfOver.toScheme B S hS).map π₁) := by
+  have hπ₁ : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map π₁) := by
     have hp := (hgrep.isPullback' gX).paste_horiz sqg.flip
     have hrep : yoneda.map (π₂ ≫ q₀) = yoneda.map (hgrep.fst' gX) ≫ ρ := by
       rw [Functor.map_comp, hmq₀]
@@ -157,7 +159,7 @@ theorem isRepresentable_of_isRelativelyAmple_baseChange_etale (hsq : IsPullback 
     have hp' := IsPullback.of_map yoneda (yoneda.map_injective (by simpa using hp.w)) hp
     have := hU₀
     have := hV₀
-    exact MorphismProperty.of_isPullback (P := @QuasiCompact)
+    exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact)
       (hp'.map (BigFppfOver.toScheme B S hS)) inferInstance
   /- The charts of `U` and the cartesian chart diagram `Y₀ ⟶ V₀`. -/
   let cU : SmallEtale B S hS U.obj :=
@@ -169,12 +171,12 @@ theorem isRepresentable_of_isRelativelyAmple_baseChange_etale (hsq : IsPullback 
   have hbq : cX.obj.hom ≫ f.hom = yoneda.map q₀ ≫ cV.obj.hom := sqc.w
   have hcart : IsPullback cX.obj.hom (yoneda.map q₀) f.hom cV.obj.hom := sqc
   /- The tensor powers of `L` and their direct images. -/
-  have hLqc : L.IsQuasicoherentOnSite :=
+  have hLqc : (SheafOfModules.IsQuasicoherentOnSite L) :=
     isQuasicoherentOnSite_of_isInvertible B S hS X L (hLinv.toAlgebraicGeometry _ _ _)
   let P : ℕ → Modules.{u, u} B S hS X.obj X.property :=
     fun k => Stacks.TensorPowers.natTensorPow L k
-  have hPqc : ∀ k, (P k).IsQuasicoherentOnSite := isQuasicoherentOnSite_natTensorPow B S hS X L
-  have hfP : ∀ k, ((modulePushforward B S hS f).obj (P k)).IsQuasicoherentOnSite := fun k =>
+  have hPqc : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (P k)) := isQuasicoherentOnSite_natTensorPow B S hS X L
+  have hfP : ∀ k, (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj (P k))) := fun k =>
     isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS f hfqc hfqs (P k) (hPqc k)
   let bX : (SmallEtale.toOver B S hS X.obj).obj cX ⟶ (SmallEtale.toOver B S hS U.obj).obj cU :=
     q₀ ≫ (SmallEtale.toOver B S hS U.obj).map j
@@ -221,7 +223,7 @@ theorem isRepresentable_of_isRelativelyAmple_baseChange_etale (hsq : IsPullback 
     exact Stacks.AmpleAffineAvoidance.isQuasiAffine_nvOpen _ hN₀amp hk a
   -- stable
   have hπE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       (yoneda.map π₁) :=
     MorphismProperty.of_isPullback sqD.flip hgE
   let cD : SmallEtale B S hS X.obj :=
@@ -294,12 +296,12 @@ theorem isRelativelyAmple_of_isRelativelyAmple_baseChange_etale (hsq : IsPullbac
     (hLinv : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O)).property L)
-    (U₀ V₀ : BigFppfOver B S hS) (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
+    (U₀ V₀ : BigFppfOver B S hS) (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
     (eU : U.obj ≅ yoneda.obj U₀) (eV : V.obj ≅ yoneda.obj V₀)
     (h₀ : V₀ ⟶ U₀) (hg : g.hom ≫ eU.hom = eV.hom ≫ yoneda.map h₀)
-    (hsurj : Surjective ((BigFppfOver.toScheme B S hS).map h₀))
-    (hetale : Etale ((BigFppfOver.toScheme B S hS).map h₀))
+    (hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map h₀))
+    (hetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h₀))
     (hN : IsRelativelyAmple B S hS f' ((modulePullback B S hS pr).obj L)) :
     IsRelativelyAmple B S hS f L :=
   isRelativelyAmple_of_baseChange_etale_of_isRepresentable hsq L hLinv U₀ V₀ hU₀ hV₀ eU eV h₀ hg
@@ -324,12 +326,12 @@ theorem isRelativelyAmple_iff_isRelativelyAmple_baseChange_etale (hsq : IsPullba
     (hLinv : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O)).property L)
-    (U₀ V₀ : BigFppfOver B S hS) (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
+    (U₀ V₀ : BigFppfOver B S hS) (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
     (eU : U.obj ≅ yoneda.obj U₀) (eV : V.obj ≅ yoneda.obj V₀)
     (h₀ : V₀ ⟶ U₀) (hg : g.hom ≫ eU.hom = eV.hom ≫ yoneda.map h₀)
-    (hsurj : Surjective ((BigFppfOver.toScheme B S hS).map h₀))
-    (hetale : Etale ((BigFppfOver.toScheme B S hS).map h₀)) :
+    (hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map h₀))
+    (hetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h₀)) :
     IsRelativelyAmple B S hS f L ↔
       IsRelativelyAmple B S hS f' ((modulePullback B S hS pr).obj L) :=
   ⟨fun hL => isRelativelyAmple_baseChange hsq L hL,
@@ -339,3 +341,4 @@ theorem isRelativelyAmple_iff_isRelativelyAmple_baseChange_etale (hsq : IsPullba
 end AlgebraicGeometry.Space
 
 end
+end Stacks

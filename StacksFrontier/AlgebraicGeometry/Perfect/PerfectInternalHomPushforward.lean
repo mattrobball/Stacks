@@ -77,7 +77,7 @@ sheaf of rings that meet in [Stacks, Tag 0DJQ] are identified here by the same
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction StrictlyPerfect
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.PerfectPushforward
 open Stacks.Cohomology.ProperSupportPerfection (derivedPushforwardOX)
 
@@ -131,7 +131,7 @@ structure DualTensorData
   /-- The dual `E^∨` of `E`. -/
   dual : DerivedCategory (OXMod.{u, u} X.toRingedSpace)
   /-- `E^∨` is perfect: the first assertion of [Stacks, Tag 08DQ]. -/
-  isPerfect : RingedSpace.IsPerfect (X := X.toRingedSpace) dual
+  isPerfect : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) dual
   /-- `E^∨ ⊗^L_{𝒪_X} 𝒢 ≅ RSheafHom(E, 𝒢)`: the second assertion of [Stacks, Tag 08DQ]. -/
   iso : (T.tensor.obj dual).obj (DerivedCategory.Q.obj G) ≅ derivedSheafHomObj E G
 

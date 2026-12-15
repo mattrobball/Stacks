@@ -97,9 +97,10 @@ covers a tag.
 * [Stacks Project, Tag 0BZM](https://stacks.math.columbia.edu/tag/0BZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
@@ -335,3 +336,4 @@ end Square
 end Dualizing
 
 end
+end Stacks

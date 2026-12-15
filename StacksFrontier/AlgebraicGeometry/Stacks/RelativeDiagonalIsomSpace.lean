@@ -30,17 +30,19 @@ exactly when the structure morphism of `Isom_𝒳(x₁, x₂)` has it.
 * [Stacks Project, Tag 0CL0](https://stacks.math.columbia.edu/tag/0CL0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The base change of a relative diagonal is the isomorphism space of the two components, for
 any property respecting isomorphisms.** Let `f : 𝒳 ⟶ 𝒴` be a 1-morphism of algebraic stacks whose
@@ -61,35 +63,36 @@ theorem prop_algebraicSpaceMap_relativeDiagonal_iff_isomSpace
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (hE : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
         (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p y
         (relativeDiagonalBasedFunctor B S hS 𝒳.val 𝒴.val f.hom.hom).toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p)) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)) :
     letI : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
     P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom ↔
-      P (OverShriek.relocalizeToYoneda U.hom (isomSpace B S hS 𝒳.val U
-          (Functor.sliceValue 𝒳.val.val.p U (Y₁' y) (h1' hy))
-          (Functor.sliceValue 𝒳.val.val.p U (Y₂' y) (h2' hy)))) := by
+      P (CategoryTheory.OverShriek.relocalizeToYoneda U.hom (isomSpace B S hS 𝒳.val U
+          (CategoryTheory.Functor.sliceValue 𝒳.val.val.p U (Y₁' y) (h1' hy))
+          (CategoryTheory.Functor.sliceValue 𝒳.val.val.p U (Y₂' y) (h2' hy)))) := by
   have : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   obtain ⟨e⟩ := (nonempty_equivalenceOver_fst_iff 𝒴.val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids hy f.hom.hom.w F).mp hE
   have _ := isIso_relVertHomInclusion_of_faithful 𝒴.val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids hy f.hom.hom.w
   let iI : F ≅ isomSpace B S hS 𝒳.val U
-      (Functor.sliceValue 𝒳.val.val.p U (Y₁' y) (h1' hy))
-      (Functor.sliceValue 𝒳.val.val.p U (Y₂' y) (h2' hy)) :=
+      (CategoryTheory.Functor.sliceValue 𝒳.val.val.p U (Y₁' y) (h1' hy))
+      (CategoryTheory.Functor.sliceValue 𝒳.val.val.p U (Y₂' y) (h2' hy)) :=
     (((Functor.whiskeringRight _ _ _).obj uliftFunctor.{u, u}).preimageIso e).symm ≪≫
       asIso (relVertHomInclusion _ _ hy f.hom.hom.w) ≪≫
-      Functor.vertHomPresheafIsoIsomPresheafOfFunctors 𝒳.val.val.p
+      CategoryTheory.Functor.vertHomPresheafIsoIsomPresheafOfFunctors 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids U (Y₁' y) (Y₂' y) (h1' hy) (h2' hy)
   let Q : MorphismProperty (AlgebraicSpaces B S hS) := P.inverseImage (ObjectProperty.ι _)
   have _ : Q.RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   refine (prop_algebraicSpaceMap_iff B S hS Q U F hF).trans ?_
-  change P (OverShriek.relocalizeToYoneda U.hom F) ↔ _
-  rw [← OverShriek.relocalizePresheafFunctor_map_comp_relocalizeToYoneda U.hom iI.hom]
+  change P (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F) ↔ _
+  rw [← CategoryTheory.OverShriek.relocalizePresheafFunctor_map_comp_relocalizeToYoneda U.hom iI.hom]
   exact P.cancel_left_of_respectsIso _ _
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

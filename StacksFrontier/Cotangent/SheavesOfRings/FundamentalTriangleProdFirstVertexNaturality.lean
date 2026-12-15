@@ -31,15 +31,17 @@ is natural in the base ring.
 * [Stacks Project, Tag 08SY](https://stacks.math.columbia.edu/tag/08SY)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat
   CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite Simplicial
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe t u v w
 
@@ -135,3 +137,5 @@ theorem towerConnecting_naturality_baseChange
     (towerProdFirstVertexNatural J k g h)
 
 end CategoryTheory.Sheaf
+end
+end Stacks

@@ -53,7 +53,7 @@ theorem appLE_comp_appTop {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (U : 
   rw [appTop_eq_appLE f, Scheme.Hom.appLE_comp_appLE]
 
 /-- The open immersion `(S ×_S X) ×_X V ⟶ X`. -/
-abbrev openFibreIncl (V : X.Opens) : pullback (pullback.snd (𝟙 S) f) V.ι ⟶ X :=
+abbrev openFibreIncl (V : X.Opens) : Limits.pullback (pullback.snd (𝟙 S) f) V.ι ⟶ X :=
   pullback.snd (pullback.snd (𝟙 S) f) V.ι ≫ V.ι
 
 /-- For `V ≤ W`, the preimage of `W` under `(S ×_S X) ×_X V ⟶ X` is everything. -/
@@ -66,7 +66,7 @@ theorem le_preimage_openFibreIncl {V W : X.Opens} (h : V ≤ W) :
 
 /-- **Restriction of a function on `W ⊇ V` to `(S ×_S X) ×_X V`.** -/
 def fibreSections {V W : X.Opens} (h : V ≤ W) :
-    Γ(X, W) ⟶ Γ(pullback (pullback.snd (𝟙 S) f) V.ι, ⊤) :=
+    Γ(X, W) ⟶ Γ(Limits.pullback (pullback.snd (𝟙 S) f) V.ι, ⊤) :=
   (openFibreIncl f V).appLE W ⊤ (le_preimage_openFibreIncl f h)
 
 /-- Equal morphisms of schemes have equal `appLE` maps. -/

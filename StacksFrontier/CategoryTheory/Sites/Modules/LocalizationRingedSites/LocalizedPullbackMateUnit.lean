@@ -30,9 +30,11 @@ restricted unit is an isomorphism exactly when the localized unit is.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ u₁ u₂
 
@@ -46,14 +48,14 @@ theorem isIso_unit_app_iff_of_iso_right {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤
     IsIso (adj₁.unit.app c) ↔ IsIso (adj₂.unit.app c) := by
   have h₁ : (adj₁.ofNatIsoRight e).unit.app c = adj₁.unit.app c ≫ e.hom.app (L₁.obj c) := by
     simp
-  have h₂ := unit_leftAdjointUniq_hom_app (adj₁.ofNatIsoRight e) adj₂ c
+  have h₂ := Adjunction.unit_leftAdjointUniq_hom_app (adj₁.ofNatIsoRight e) adj₂ c
   rw [← h₂, h₁, Category.assoc]
   constructor
   · intro _
     infer_instance
   · intro _
     exact IsIso.of_isIso_comp_right (adj₁.unit.app c)
-      (e.hom.app (L₁.obj c) ≫ R₂.map ((leftAdjointUniq (adj₁.ofNatIsoRight e) adj₂).hom.app c))
+      (e.hom.app (L₁.obj c) ≫ R₂.map ((Adjunction.leftAdjointUniq (adj₁.ofNatIsoRight e) adj₂).hom.app c))
 
 /-- **A unit is invertible on sections when both sides have fully faithful section adjoints.**
 Let `P ⊣ Q`, let `L_s ⊣ E_s` and `L_b ⊣ E_b` with `L_s`, `L_b` fully faithful, and suppose
@@ -149,6 +151,7 @@ theorem Hom.isIso_pullbackPushforwardAdjunctionTopos_unit_app_iff
     IsIso ((RingedToposHom.pullbackAdjPushforwardModules.{u, u, u, u, u, u}
         f.ringedToposHom).unit.app G) ↔
       IsIso (f.toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos.unit.app G) :=
-  Adjunction.isIso_unit_app_iff_of_iso_right _ _ f.pushforwardToposIso G
+  CategoryTheory.Adjunction.isIso_unit_app_iff_of_iso_right _ _ f.pushforwardToposIso G
 
 end AlgebraicGeometry.RingedSite
+end Stacks

@@ -40,17 +40,19 @@ Stacks 04K5, and an injective zero map forces every section to vanish.
 * [Stacks Project, Tag 0CU0](https://stacks.math.columbia.edu/tag/0CU0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- An `𝒪_X`-module all of whose set-valued geometric stalks are subsingletons is zero: the zero
 endomorphism of the underlying sheaf of sets is then injective on stalks, hence on sections. -/
-theorem isZero_of_stalkSet_subsingleton (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isZero_of_stalkSet_subsingleton (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : AlgebraicSpaces B S hS) (F : Modules.{u, m} B S hS X.obj X.property)
     (hstalk : ∀ x : GeometricPoint B S hS X.obj,
       Subsingleton (stalkSet x (F.val.presheaf ⋙ forget AddCommGrpCat.{m}))) :
@@ -69,7 +71,7 @@ theorem isZero_of_stalkSet_subsingleton (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 /-- An `𝒪_X`-module on an algebraic space whose underlying abelian sheaf has empty support is
 the zero module. -/
-theorem isZero_of_supportOfSheaf_eq_empty (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isZero_of_supportOfSheaf_eq_empty (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : AlgebraicSpaces B S hS) (F : Modules.{u, m} B S hS X.obj X.property)
     (h : supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F) = ∅) :
     IsZero F := by
@@ -79,7 +81,7 @@ theorem isZero_of_supportOfSheaf_eq_empty (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 /-- The support of the abelian sheaf underlying an `𝒪_X`-module on an algebraic space is empty
 exactly when the module is zero. -/
-theorem supportOfSheaf_eq_empty_iff_isZero (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem supportOfSheaf_eq_empty_iff_isZero (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : AlgebraicSpaces B S hS) (F : Modules.{u, m} B S hS X.obj X.property) :
     supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F) = ∅ ↔ IsZero F := by
   refine ⟨isZero_of_supportOfSheaf_eq_empty B S hS X F, fun hF => ?_⟩
@@ -99,3 +101,4 @@ theorem supportOfSheaf_eq_empty_iff_isZero (B : BigFppfSite.{u}) (S : Scheme.{u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

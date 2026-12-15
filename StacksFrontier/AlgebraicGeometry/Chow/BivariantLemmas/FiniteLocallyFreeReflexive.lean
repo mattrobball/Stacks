@@ -36,10 +36,10 @@ theorem isIso_toDoubleDual_of_isFiniteLocallyFree {W : Scheme.{u}} [IsLocallyNoe
     (hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F) :
     IsIso (toDoubleDual F) := by
   have := hF
-  have : F.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent F) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isFiniteLocallyFree W F
   exact Stacks.FundamentalGroup.ExtendedEtale.isReflexive_of_isFiniteLocallyFree F
-    ((Scheme.Modules.isFiniteLocallyFree_iff F).2 hF)
+    ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff F).2 hF)
 
 end Stacks.Chow
 

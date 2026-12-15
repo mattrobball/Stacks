@@ -137,24 +137,24 @@ variable {X Y S : Scheme.{u}} {a : X ⟶ S} {b : Y ⟶ S} (c : Chart a b)
   (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent]
 
 /-- **The chart identification, read over an open equal to the chart's image, is bijective.** -/
-theorem bijective_boxSectionOfTensor_restrict {W : (pullback a b).Opens}
+theorem bijective_boxSectionOfTensor_restrict {W : (Limits.pullback a b).Opens}
     (hWi : W ≤ ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤)
     (hiW : ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤ ≤ W) :
-    Function.Bijective (fun y => (externalTensorProduct a b F G).presheaf.map (homOfLE hWi).op
+    Function.Bijective (fun y => (AlgebraicGeometry.externalTensorProduct a b F G).presheaf.map (homOfLE hWi).op
       (c.boxSectionOfTensor hl hr F G y)) :=
   have hrestr : Function.Bijective
-      (fun y : Γ(externalTensorProduct a b F G, ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤) =>
-        (externalTensorProduct a b F G).presheaf.map (homOfLE hWi).op y) :=
-    ⟨Function.LeftInverse.injective (g := (externalTensorProduct a b F G).presheaf.map
+      (fun y : Γ(AlgebraicGeometry.externalTensorProduct a b F G, ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤) =>
+        (AlgebraicGeometry.externalTensorProduct a b F G).presheaf.map (homOfLE hWi).op y) :=
+    ⟨Function.LeftInverse.injective (g := (AlgebraicGeometry.externalTensorProduct a b F G).presheaf.map
         (homOfLE hiW).op) (presheaf_map_map_self _ (homOfLE hWi) (homOfLE hiW)),
-      Function.RightInverse.surjective (g := (externalTensorProduct a b F G).presheaf.map
+      Function.RightInverse.surjective (g := (AlgebraicGeometry.externalTensorProduct a b F G).presheaf.map
         (homOfLE hiW).op) (presheaf_map_map_self _ (homOfLE hiW) (homOfLE hWi))⟩
   hrestr.comp ⟨c.boxSectionOfTensor_injective hl hr F G,
     c.boxSectionOfTensor_surjective hl hr F G⟩
 
 /-- The chart identification of a pure tensor of unit images, read over an open contained in the
 chart's image, is the box section of the pair. -/
-theorem presheaf_map_boxSectionOfTensor_tmul {W : (pullback a b).Opens}
+theorem presheaf_map_boxSectionOfTensor_tmul {W : (Limits.pullback a b).Opens}
     (hWi : W ≤ ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤)
     (h₁ : ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ (⊤ : (Spec (.of (Γ(X, c.left) ⊗[Γ(S, c.base)]
         Γ(Y, c.right)))).Opens) ≤ pullback.fst a b ⁻¹ᵁ c.left)
@@ -162,13 +162,13 @@ theorem presheaf_map_boxSectionOfTensor_tmul {W : (pullback a b).Opens}
         Γ(Y, c.right)))).Opens) ≤ pullback.snd a b ⁻¹ᵁ c.right)
     (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ c.left) (hW₂ : W ≤ pullback.snd a b ⁻¹ᵁ c.right)
     (s : Γ(F, c.left)) (t : Γ(G, c.right)) :
-    (externalTensorProduct a b F G).presheaf.map (homOfLE hWi).op
+    (AlgebraicGeometry.externalTensorProduct a b F G).presheaf.map (homOfLE hWi).op
         (c.boxSectionOfTensor hl hr F G
           (modulesPullbackUnitTop c.fromSpecLeft F c.left c.preimage_fromSpecLeft_left s
             ⊗ₜ[Γ(S, c.base)]
             modulesPullbackUnitTop c.fromSpecRight G c.right c.preimage_fromSpecRight_right t))
       = externalTensorSection a b F G s t W hW₁ hW₂ :=
-  (congrArg (fun y => (externalTensorProduct a b F G).presheaf.map (homOfLE hWi).op y)
+  (congrArg (fun y => (AlgebraicGeometry.externalTensorProduct a b F G).presheaf.map (homOfLE hWi).op y)
       (c.boxSectionOfTensor_tmul hl hr F G h₁ h₂ s t)).trans
     (externalTensorSection_presheaf_map a b F G s t h₁ h₂ hW₁ hW₂ (homOfLE hWi))
 
@@ -190,13 +190,13 @@ attribute [local instance] Chart.boxModuleAlg Chart.boxModuleBase Chart.boxTower
 /-- **The box-section comparison over a pair of affine opens is bijective.** For `U` an affine
 open of `X` and `V` an affine open of `Y`, the sections of `P ⊠ Q` over `pr₁⁻¹U ⊓ pr₂⁻¹V` are
 exactly `Γ(P, U) ⊗_k Γ(Q, V)`. -/
-theorem bijective_boxSectionMapOpens_of_isAffineOpen (k : Type u) [Field k] {X Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.bijective_boxSectionMapOpens_of_isAffineOpen (k : Type u) [Field k] {X Y : Scheme.{u}}
     (a : X ⟶ Spec (.of k)) (b : Y ⟶ Spec (.of k)) (P : X.Modules) (Q : Y.Modules)
     [P.IsQuasicoherent] [Q.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U) {V : Y.Opens}
     (hV : IsAffineOpen V) {W : (pullback a b).Opens}
     (hW : W = pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V)
     (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U) (hW₂ : W ≤ pullback.snd a b ⁻¹ᵁ V) :
-    Function.Bijective (boxSectionMapOpens k a b P Q U V W hW₁ hW₂) := by
+    Function.Bijective (Stacks.AlgebraicGeometry.boxSectionMapOpens k a b P Q U V W hW₁ hW₂) := by
   let c : Chart a b := Chart.ofAffineOpens hU hV
   let instL : Algebra ↑Γ(Spec (.of k), c.base) ↑Γ(X, c.left) := (c.leftHom).hom.toAlgebra
   let instR : Algebra ↑Γ(Spec (.of k), c.base) ↑Γ(Y, c.right) := (c.rightHom).hom.toAlgebra
@@ -204,32 +204,32 @@ theorem bijective_boxSectionMapOpens_of_isAffineOpen (k : Type u) [Field k] {X Y
   have hr : ofHom (algebraMap ↑Γ(Spec (.of k), c.base) ↑Γ(Y, c.right)) = c.rightHom := rfl
   let rho : k ≃+* ↑Γ(Spec (.of k), c.base) :=
     (Scheme.ΓSpecIso (CommRingCat.of k)).symm.commRingCatIsoToRingEquiv
-  let eN : ↑(sectionsOverField k a P U) ≃+
+  let eN : ↑(Stacks.AlgebraicGeometry.sectionsOverField k a P U) ≃+
       Γ((Scheme.Modules.pullback c.fromSpecLeft).obj P, ⊤) :=
     modulesPullbackUnitTopAddEquiv _ P c.left c.preimage_fromSpecLeft_left
       (c.bijective_modulesPullbackUnitTop_left P)
-  let eM : ↑(sectionsOverField k b Q V) ≃+
+  let eM : ↑(Stacks.AlgebraicGeometry.sectionsOverField k b Q V) ≃+
       Γ((Scheme.Modules.pullback c.fromSpecRight).obj Q, ⊤) :=
     modulesPullbackUnitTopAddEquiv _ Q c.right c.preimage_fromSpecRight_right
       (c.bijective_modulesPullbackUnitTop_right Q)
-  have hN : ∀ (r : k) (n : ↑(sectionsOverField k a P U)), eN (r • n) = rho r • eN n :=
-    fun r => modulesPullbackUnitTop_fromSpec_smul hU P (sectionsScalars k a U r)
-  have hM : ∀ (r : k) (m : ↑(sectionsOverField k b Q V)), eM (r • m) = rho r • eM m :=
-    fun r => modulesPullbackUnitTop_fromSpec_smul hV Q (sectionsScalars k b V r)
-  let e := TensorProduct.addEquivOfRingEquiv rho eN eM hN hM
+  have hN : ∀ (r : k) (n : ↑(Stacks.AlgebraicGeometry.sectionsOverField k a P U)), eN (r • n) = rho r • eN n :=
+    fun r => modulesPullbackUnitTop_fromSpec_smul hU P (Stacks.AlgebraicGeometry.sectionsScalars k a U r)
+  have hM : ∀ (r : k) (m : ↑(Stacks.AlgebraicGeometry.sectionsOverField k b Q V)), eM (r • m) = rho r • eM m :=
+    fun r => modulesPullbackUnitTop_fromSpec_smul hV Q (Stacks.AlgebraicGeometry.sectionsScalars k b V r)
+  let e := Stacks.TensorProduct.addEquivOfRingEquiv rho eN eM hN hM
   have himg : ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ (⊤ :
       (Spec (.of (Γ(X, c.left) ⊗[Γ(Spec (.of k), c.base)] Γ(Y, c.right)))).Opens) = W := by
     rw [Scheme.Hom.image_top_eq_opensRange,
       Scheme.Hom.opensRange_comp_of_isIso (c.specIso hl hr).inv c.ι, Chart.opensRange_ι, hW]
     rfl
-  let gh : (↑(sectionsOverField k a P U) ⊗[k] ↑(sectionsOverField k b Q V)) →+
-      Γ(externalTensorProduct a b P Q, W) :=
+  let gh : (↑(Stacks.AlgebraicGeometry.sectionsOverField k a P U) ⊗[k] ↑(Stacks.AlgebraicGeometry.sectionsOverField k b Q V)) →+
+      Γ(Stacks.AlgebraicGeometry.externalTensorProduct a b P Q, W) :=
     AddMonoidHom.mk'
-      (fun z => (externalTensorProduct a b P Q).presheaf.map (homOfLE himg.ge).op
+      (fun z => (Stacks.AlgebraicGeometry.externalTensorProduct a b P Q).presheaf.map (homOfLE himg.ge).op
         (c.boxSectionOfTensor hl hr P Q (e z)))
       (fun z z' => by
         rw [map_add e, c.boxSectionOfTensor_add hl hr P Q, map_add])
-  have hval : ∀ z, boxSectionMapOpens k a b P Q U V W hW₁ hW₂ z = gh z := by
+  have hval : ∀ z, Stacks.AlgebraicGeometry.boxSectionMapOpens k a b P Q U V W hW₁ hW₂ z = gh z := by
     intro z
     induction z using TensorProduct.inductionOn with
     | tmul s t =>

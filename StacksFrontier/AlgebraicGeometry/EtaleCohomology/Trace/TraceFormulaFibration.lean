@@ -45,7 +45,7 @@ then give the formula on `U`, the rational points of `U` being the disjoint unio
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CategoryTheory.FilteredDerived Stacks.Frobenius
+open _root_.Stacks.CategoryTheory.FilteredDerived Stacks.Frobenius
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -55,7 +55,7 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize etaleModules_ab5OfSize
 
-variable (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ] (k : Type u) [Field k] [Fintype k]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ] (k : Type u) [Field k] [Fintype k]
 
 /-- **Proper direct images of extensions by zero of `D_ctf` from curve fibrations lie in
 `D_ctf`.** For proper `h : X ⟶ Y` over `k` (in the big étale site), an open immersion
@@ -103,7 +103,7 @@ theorem exists_canonicalTraceFormula_fibre (h₁ : TraceFormulaUpToDim B Λ kbar
           (pullback.fst j' (pullback.fst gb y))).mapCochainComplexPlus.obj K) := by
   have : IsClosedImmersion y := isClosedImmersion_of_comp_eq_id πP y hy
   have hUy : B.Contains (fibreScheme j' gb y) :=
-    Scheme.size_lt_of_isClosedImmersion (pullback.fst j' (pullback.fst gb y)) U.property
+    AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion (pullback.fst j' (pullback.fst gb y)) U.property
   have : LocallyOfFiniteType (pullback.fst j' (pullback.fst gb y)) :=
     ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType
       (pullback.fst j' (pullback.fst gb y))).mp inferInstance).2
@@ -127,7 +127,7 @@ theorem stalkTrace_directImage_eq_sum_fibre {U : Scheme.{u}} {W P : Over (Spec (
     (ψ : (etaleModuleExtensionByZero.{u, 0} Λ j').mapCochainComplexPlus.obj K ⟶ J)
     [QuasiIso ψ.hom] (hJ : ∀ n, Injective (J.obj.X n)) (y : Spec (.of k) ⟶ P.left)
     (hy : y ≫ P.hom = 𝟙 _)
-    (hstalk : ∀ s : GeometricPoint (Spec (.of k)), StacksDraft.Perfect.IsPerfect
+    (hstalk : ∀ s : AlgebraicGeometry.GeometricPoint (Spec (.of k)), StacksDraft.Perfect.IsPerfect
       (DerivedCategory.Q.obj (geometricStalkComplex.{u, 0} Λ s
         ((etaleModuleInverseImage.{u, 0} Λ y).mapCochainComplexPlus.obj
           ((etaleModuleDirectImage.{u, 0} Λ gb.left).mapCochainComplexPlus.obj J)).obj)))
@@ -169,7 +169,7 @@ injective on points and all fibres of `g` of dimension at most one, and let `J` 
 `ḡ_* J` on `P`, it holds for `K` through `c`. -/
 theorem canonicalTraceFormula_of_fibration (h₁ : TraceFormulaUpToDim B Λ kbar p q hcard 1)
     {U : B.Scheme} {fU : U.obj ⟶ Spec (.of k)} [QuasiCompact fU] [LocallyOfFiniteType fU]
-    [IsSeparated fU] (c : CompactificationOf (Over.mk fU)) {P S : Scheme.{u}}
+    [IsSeparated fU] (c : AlgebraicGeometry.CompactificationOf (Over.mk fU)) {P S : Scheme.{u}}
     {πP : P ⟶ Spec (.of k)} [IsProper πP] (gbs : c.space ⟶ P) [IsProper gbs]
     (hgbs : gbs ≫ πP = c.toBase) (hfU : c.immersion ≫ gbs ≫ πP = fU) (g : U.obj ⟶ S)
     (ι : S ⟶ P) (hι : Function.Injective ι.base) (hj'g : c.immersion ≫ gbs = g ≫ ι)
@@ -181,7 +181,7 @@ theorem canonicalTraceFormula_of_fibration (h₁ : TraceFormulaUpToDim B Λ kbar
     [QuasiIso ψ.hom] (hJ : ∀ n, Injective (J.obj.X n)) (hSpec : B.Contains (Spec (.of k)))
     (hPB : B.Contains P) (hctf : IsCtf B ⟨P, hPB⟩ Λ (DerivedCategory.Q.obj
       ((etaleModuleDirectImage.{u, 0} Λ gbs).mapCochainComplexPlus.obj J).obj))
-    (hP : CanonicalTraceFormula Λ kbar p q hcard πP (CompactificationOf.ofProper πP)
+    (hP : CanonicalTraceFormula Λ kbar p q hcard πP (AlgebraicGeometry.CompactificationOf.ofProper πP)
       ((etaleModuleDirectImage.{u, 0} Λ gbs).mapCochainComplexPlus.obj J)) :
     CanonicalTraceFormula Λ kbar p q hcard fU c K := by
   classical
@@ -198,7 +198,7 @@ theorem canonicalTraceFormula_of_fibration (h₁ : TraceFormulaUpToDim B Λ kbar
   have hWJ := hiffD.1 hPo
   have hX := (isPerfect_frobeniusRestriction_iff_of_quasiIso Λ (Over.mk c.toBase) kbar ψ).2 hWJ
   have hLHS : canonicalCompactSupportLefschetzNumber.{u, 0} Λ fU c kbar p q hcard K hX =
-      canonicalCompactSupportLefschetzNumber.{u, 0} Λ πP (CompactificationOf.ofProper πP) kbar p q
+      canonicalCompactSupportLefschetzNumber.{u, 0} Λ πP (AlgebraicGeometry.CompactificationOf.ofProper πP) kbar p q
         hcard C hXP :=
     (perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_eq_of_quasiIso_of_isPerfect Λ
       (Over.mk c.toBase) kbar p q hcard ψ hX hWJ).trans ((htrD hPo hWJ).symm.trans
@@ -241,40 +241,40 @@ theorem fibredTraceFormula (hCTF : DirectImagePreservesCtf B Λ k) (n : ℕ)
     (h₁ : TraceFormulaUpToDim B Λ kbar p q hcard 1) :
     FibredTraceFormula B Λ kbar p q hcard n := by
   intro U fU _ _ _ g hg hfib j K hK
-  let P := projectiveSpaceOverRing n (.of k)
+  let P := AlgebraicGeometry.projectiveSpaceOverRing n (.of k)
   let πP : P ⟶ Spec (.of k) := P ↘ Spec (.of k)
-  let ι := mvPolynomialChart k n
+  let ι := AlgebraicGeometry.mvPolynomialChart k n
   have hψ : (g ≫ ι) ≫ πP = fU := by
-    rw [Category.assoc, mvPolynomialChart_over, hg]
+    rw [Category.assoc, AlgebraicGeometry.mvPolynomialChart_over, hg]
   let c := j.graph πP (g ≫ ι) hψ
   rw [canonicalTraceFormula_iff_of_compactifications Λ
     (fun _ E => torsionCohomologyProperty_etaleModuleForgetDerived_of_finite Λ E) kbar p q hcard fU
     j c K]
-  let gbs := CompactificationOf.graphSnd j πP (g ≫ ι) hψ
-  have hj'g : c.immersion ≫ gbs = g ≫ ι := CompactificationOf.immersion_graphSnd j πP (g ≫ ι) hψ
+  let gbs := AlgebraicGeometry.CompactificationOf.graphSnd j πP (g ≫ ι) hψ
+  have hj'g : c.immersion ≫ gbs = g ≫ ι := AlgebraicGeometry.CompactificationOf.immersion_graphSnd j πP (g ≫ ι) hψ
   have : EnoughInjectives (EtaleModules.{u, 0} Λ c.space) :=
     etaleModules_enoughInjectives.{u, 0} Λ c.space
-  obtain ⟨J, ψJ, hψJ, hJ, -, -⟩ := Functor.exists_twist_lift_of_injectiveResolution
+  obtain ⟨J, ψJ, hψJ, hJ, -, -⟩ := CategoryTheory.Functor.exists_twist_lift_of_injectiveResolution
     (𝟭 (EtaleModules.{u, 0} Λ c.space))
     ((etaleModuleExtensionByZero.{u, 0} Λ c.immersion).mapCochainComplexPlus.obj K) (𝟙 _)
   have hSpec : B.Contains (Spec (.of k)) :=
-    Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit (.of k) U.property
-      ((Cardinal.mk_le_aleph0).trans (U.obj.aleph0_le_size.trans (Cardinal.self_le_power _
+    AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit (.of k) U.property
+      ((Cardinal.mk_le_aleph0).trans ((AlgebraicGeometry.Scheme.aleph0_le_size U.obj).trans (Cardinal.self_le_power _
         Cardinal.one_le_aleph0)))
-  have hPB : B.Contains P := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact πP hSpec
+  have hPB : B.Contains P := AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact πP hSpec
   have : IsProper (gbs ≫ πP) := by
-    rw [CompactificationOf.graphSnd_toBase]
+    rw [AlgebraicGeometry.CompactificationOf.graphSnd_toBase]
     infer_instance
-  have hctf := hCTF ⟨c.space, Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact c.toBase hSpec⟩
+  have hctf := hCTF ⟨c.space, AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact c.toBase hSpec⟩
     ⟨P, hPB⟩ U πP gbs c.immersion (by
       rw [hj'g]
       exact topologicalKrullDim_comp_fiber_le_one g ι ι.isOpenEmbedding.injective hfib)
     K hK J ψJ hψJ hJ
   exact canonicalTraceFormula_of_fibration kbar p q hcard h₁ c gbs
-    (CompactificationOf.graphSnd_toBase j πP (g ≫ ι) hψ) (by rw [← Category.assoc, hj'g, hψ]) g ι
+    (AlgebraicGeometry.CompactificationOf.graphSnd_toBase j πP (g ≫ ι) hψ) (by rw [← Category.assoc, hj'g, hψ]) g ι
     ι.isOpenEmbedding.injective hj'g hfib hK ψJ hJ hSpec hPB hctf
-    (hn ⟨P, hPB⟩ πP (topologicalKrullDim_projectiveSpaceOverRing k n).le
-      (CompactificationOf.ofProper πP)
+    (hn ⟨P, hPB⟩ πP (AlgebraicGeometry.topologicalKrullDim_projectiveSpaceOverRing k n).le
+      (AlgebraicGeometry.CompactificationOf.ofProper πP)
       ((etaleModuleDirectImage.{u, 0} Λ gbs).mapCochainComplexPlus.obj J) hctf)
 
 /-- **The trace formula in any dimension, from the curve case.** If proper direct images of
@@ -284,7 +284,7 @@ compactification, for every `K ∈ D_ctf(X, Λ)`. -/
 theorem canonicalTraceFormula_of_curves (hCTF : DirectImagePreservesCtf B Λ k)
     (h₁ : TraceFormulaUpToDim B Λ kbar p q hcard 1) (X : B.Scheme) (f : X.obj ⟶ Spec (.of k))
     [QuasiCompact f] [LocallyOfFiniteType f] [IsSeparated f]
-    (j : CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj))
     (hK : IsCtf B X Λ (DerivedCategory.Q.obj K.obj)) :
     CanonicalTraceFormula Λ kbar p q hcard f j K :=
   canonicalTraceFormula_of_forall_traceFormulaUpToDim

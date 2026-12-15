@@ -28,26 +28,28 @@ because the `Xₙ` are pinched between the thickenings `Cₙ ⊆ Xₙ ⊆ C_{M n
 * [Stacks Project, Tag 0D5E](https://stacks.math.columbia.edu/tag/0D5E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Krull
 
 open Stacks.Cohomology.FormalFunctions
 
-variable {A : Type u} [CommRing A] [IsLocalRing A] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] [IsLocalRing A] {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of A))
   (J : Ideal A)
 
 /-- **Functions vanishing on all the thickenings `Y ×_A A ⧸ Jⁿ⁺¹` have zero germ along the closed
 fibre** (Krull's intersection theorem). Let `J ⊆ 𝔪` and `Y` locally Noetherian. If a global
 function `s` on `Y` vanishes on every `Y ×_{Spec A} Spec (A ⧸ Jⁿ⁺¹)`, its germ at every point over
 the closed point of `Spec A` vanishes. -/
-theorem germ_eq_zero_of_forall_pullbackFst_appTop_eq_zero [IsLocallyNoetherian Y]
+theorem germ_eq_zero_of_forall_pullbackFst_appTop_eq_zero [AlgebraicGeometry.IsLocallyNoetherian Y]
     (hJ : J ≤ maximalIdeal A) (s : Γ(Y, ⊤))
     (hs : ∀ n, (pullback.fst f (adicThickeningι A J n)).appTop s = 0)
     (y : Y) (hy : f y = closedPoint A) : Y.presheaf.germ ⊤ y trivial s = 0 := by
@@ -56,16 +58,16 @@ theorem germ_eq_zero_of_forall_pullbackFst_appTop_eq_zero [IsLocallyNoetherian Y
   let U : Y.affineOpens := ⟨U', hU'⟩
   change y ∈ U.val at hyU
   let res : Γ(Y, ⊤) ⟶ Γ(Y, U.val) := Y.presheaf.map (homOfLE le_top).op
-  let ψ : A →+* Γ(Y, U.val) := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ res).hom
+  let ψ : A →+* Γ(Y, U.val) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ res).hom
   set b := res s with hb
   -- `b` lies in every power of `J Γ(Y, U)`
   have hpow : ∀ n, b ∈ Ideal.map ψ J ^ (n + 1) := by
     intro n
-    let := IsClosedImmersion.spec_of_quotient_mk (R := .of A) (J ^ (n + 1))
-    have hker : b ∈ (pullback.fst f (Spec.map (CommRingCat.ofHom
+    let := AlgebraicGeometry.IsClosedImmersion.spec_of_quotient_mk (R := .of A) (J ^ (n + 1))
+    have hker : b ∈ (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk (J ^ (n + 1)))))).ker.ideal U := by
-      rw [Scheme.Hom.ker_apply, RingHom.mem_ker, hb]
-      rw [← CommRingCat.comp_apply, Scheme.Hom.naturality, CommRingCat.comp_apply]
+      rw [AlgebraicGeometry.Scheme.Hom.ker_apply, RingHom.mem_ker, hb]
+      rw [← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.naturality, CommRingCat.comp_apply]
       change (Limits.pullback f _).presheaf.map _
         ((pullback.fst f (adicThickeningι A J n)).appTop s) = 0
       rw [hs n, map_zero]
@@ -78,7 +80,7 @@ theorem germ_eq_zero_of_forall_pullbackFst_appTop_eq_zero [IsLocallyNoetherian Y
     cases i with
     | zero => simp
     | succ i => exact hpow i
-  have : IsNoetherianRing Γ(Y, U.val) := IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherianRing Γ(Y, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   obtain ⟨⟨r, hr⟩, hrb⟩ := (Ideal.mem_iInf_smul_pow_eq_bot_iff _ b).mp hinf
   -- the germ of `r` is not a unit, `y` lying over the closed point
   have hmax : Ideal.map ψ J ≤
@@ -86,16 +88,16 @@ theorem germ_eq_zero_of_forall_pullbackFst_appTop_eq_zero [IsLocallyNoetherian Y
     rw [Ideal.map_le_iff_le_comap]
     intro a ha
     rw [Ideal.mem_comap, Ideal.mem_comap, mem_maximalIdeal, mem_nonunits_iff,
-      ← Scheme.mem_basicOpen _ _ y hyU]
+      ← AlgebraicGeometry.Scheme.mem_basicOpen _ _ y hyU]
     intro hmem
-    have h1 : y ∈ Y.basicOpen (f.appTop ((Scheme.ΓSpecIso (.of A)).inv a)) := by
-      have h2 : ψ a = res (f.appTop ((Scheme.ΓSpecIso (.of A)).inv a)) := rfl
-      rw [h2, Scheme.basicOpen_res] at hmem
+    have h1 : y ∈ Y.basicOpen (f.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv a)) := by
+      have h2 : ψ a = res (f.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv a)) := rfl
+      rw [h2, AlgebraicGeometry.Scheme.basicOpen_res] at hmem
       exact hmem.2
-    have h3 : y ∈ f ⁻¹ᵁ (Spec (.of A)).basicOpen ((Scheme.ΓSpecIso (.of A)).inv a) := by
-      rw [Scheme.preimage_basicOpen]
+    have h3 : y ∈ f ⁻¹ᵁ (AlgebraicGeometry.Spec (.of A)).basicOpen ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv a) := by
+      rw [AlgebraicGeometry.Scheme.preimage_basicOpen]
       exact h1
-    rw [basicOpen_eq_of_affine] at h3
+    rw [AlgebraicGeometry.basicOpen_eq_of_affine] at h3
     have h4 : a ∉ (f y).asIdeal := h3
     rw [hy] at h4
     exact h4 (hJ ha)
@@ -113,7 +115,7 @@ theorem germ_eq_zero_of_forall_pullbackFst_appTop_eq_zero [IsLocallyNoetherian Y
 locally Noetherian and universally closed over the local ring `A` and `J ⊆ 𝔪`: every point of `Y`
 specialises to a point of the closed fibre, where the germ vanishes by
 `AlgebraicGeometry.germ_eq_zero_of_forall_pullbackFst_appTop_eq_zero`. -/
-theorem eq_zero_of_forall_pullbackFst_appTop_eq_zero [IsLocallyNoetherian Y] [UniversallyClosed f]
+theorem eq_zero_of_forall_pullbackFst_appTop_eq_zero [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.UniversallyClosed f]
     (hJ : J ≤ maximalIdeal A) (s : Γ(Y, ⊤))
     (hs : ∀ n, (pullback.fst f (adicThickeningι A J n)).appTop s = 0) : s = 0 := by
   refine TopCat.Presheaf.section_ext Y.sheaf ⊤ s 0 fun y _ => ?_
@@ -133,15 +135,16 @@ theorem eq_zero_of_forall_pullbackFst_appTop_eq_zero [IsLocallyNoetherian Y] [Un
 end Krull
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData) (I : Ideal (formalNeighborhoodRing D))
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (I : Ideal (formalNeighborhoodRing D))
   {M : ℕ → ℕ}
 
 /-! ### Morphisms into the adic tower -/
 
 /-- Morphisms into `Xₙ = C_{M n} ×_{Spec A} Spec (A ⧸ Iⁿ⁺¹)` are determined by their components in
 `C_{M n}`, `Spec (A ⧸ Iⁿ⁺¹) ⟶ Spec A` being a monomorphism. -/
-theorem adicTower_hom_ext {T : Scheme.{u}} {n : ℕ} {u v : T ⟶ adicTower D I M n}
+theorem adicTower_hom_ext {T : AlgebraicGeometry.Scheme.{u}} {n : ℕ} {u v : T ⟶ adicTower D I M n}
     (h : u ≫ adicTowerToThickeningOfD D I M n = v ≫ adicTowerToThickeningOfD D I M n) :
     u = v := by
   refine pullback.hom_ext h ?_
@@ -152,12 +155,12 @@ theorem adicTower_hom_ext {T : Scheme.{u}} {n : ℕ} {u v : T ⟶ adicTower D I 
 @[reassoc]
 theorem thickeningInclusion_comp {i j k : ℕ} (h₁ : i ≤ j) (h₂ : j ≤ k) :
     thickeningInclusion D h₁ ≫ thickeningInclusion D h₂ = thickeningInclusion D (h₁.trans h₂) := by
-  rw [thickeningInclusion, thickeningInclusion, inclusion_comp]
+  rw [thickeningInclusion, thickeningInclusion, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_comp]
   rfl
 
 /-- The inclusion of a thickening into itself is the identity. -/
 theorem thickeningInclusion_refl (i : ℕ) : thickeningInclusion D (le_refl i) = 𝟙 _ :=
-  inclusion_id _
+  AlgebraicGeometry.Scheme.IdealSheafData.inclusion_id _
 
 /-- The thickening `Cₘ` inside `Xₙ`, for `m ≤ M n` and `Iⁿ⁺¹` vanishing on `Cₘ`. -/
 def thickeningToAdicTower {m n : ℕ} (hmn : m ≤ M n)
@@ -193,8 +196,8 @@ theorem adicTowerSucc_appTop_fst_appTop (n : ℕ) (a : formalNeighborhoodRing D)
     (adicTowerSucc D I hM n).appTop ((adicTowerToThickeningOfD D I M (n + 1)).appTop
       (formalNeighborhoodProjection D (M (n + 1)) a)) =
       (adicTowerToThickeningOfD D I M n).appTop (formalNeighborhoodProjection D (M n) a) := by
-  rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop,
-    adicTowerSucc_adicTowerToThickeningOfD, Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
+  rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
+    adicTowerSucc_adicTowerToThickeningOfD, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
   congr 1
   exact thickeningRestrictionLE_formalNeighborhoodProjection D (hM (Nat.le_succ n)) a
 
@@ -228,7 +231,7 @@ theorem exists_adicTower_hom (x : adicTowerFunctions D I hM) {n m : ℕ} (hnm : 
     refine ⟨g ≫ adicTowerSucc D I hM m, ?_, ?_⟩
     · rw [Category.assoc, adicTowerSucc_adicTowerToThickeningOfD, reassoc_of% hg,
         thickeningInclusion_comp]
-    · rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, x.property m, hgx]
+    · rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, x.property m, hgx]
 
 variable (D I hM)
 
@@ -245,7 +248,7 @@ theorem bijective_toAdicTowerFunctions
       ((toAdicTowerFunctions D I hM a : ∀ n, Γ(adicTower D I M n, ⊤)) m) =
         formalNeighborhoodProjection D m a := by
     intro m a
-    rw [toAdicTowerFunctions_apply, ← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop,
+    rw [toAdicTowerFunctions_apply, ← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
       thickeningToAdicTower_fst]
     exact thickeningRestrictionLE_formalNeighborhoodProjection D (hMle m) a
   refine ⟨(injective_iff_map_eq_zero _).mpr fun a ha => ?_, fun x => ?_⟩
@@ -264,7 +267,7 @@ theorem bijective_toAdicTowerFunctions
         ((x : ∀ n, Γ(adicTower D I M n, ⊤)) m), fun m => by
       rw [thickeningRestriction_eq_inclusion_appTop D m (pow_succ_le_pow_succ D (Nat.le_succ m))]
       change (thickeningInclusion D (Nat.le_succ m)).appTop ((ι (m + 1)).appTop _) = _
-      rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, hcomp, Scheme.Hom.comp_appTop,
+      rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hcomp, AlgebraicGeometry.Scheme.Hom.comp_appTop,
         CommRingCat.comp_apply, x.property m]⟩
     refine ⟨a, Subtype.ext (funext fun n => ?_)⟩
     obtain ⟨g, hg, hgx⟩ := exists_adicTower_hom x (hMle n)
@@ -272,7 +275,7 @@ theorem bijective_toAdicTowerFunctions
       adicTower_hom_ext D I (by rw [hg, Category.assoc, thickeningToAdicTower_fst])
     rw [toAdicTowerFunctions_apply]
     change (adicTowerToThickeningOfD D I M n).appTop ((ι (M n)).appTop _) = _
-    rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, ← hgι, hgx]
+    rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← hgι, hgx]
 
 /-! ### Global functions on the algebraization -/
 
@@ -288,25 +291,25 @@ theorem bijective_appTop_of_isPullback [IsLocalRing (formalNeighborhoodRing D)]
     [IsNoetherianRing (formalNeighborhoodRing D)]
     (hImax : I ≤ maximalIdeal (formalNeighborhoodRing D))
     (hIF : ∀ n, I ^ (n + 1) ≤ RingHom.ker (formalNeighborhoodProjection D n))
-    (hMle : ∀ n, n ≤ M n) {Y : Scheme.{u}} (fY : Y ⟶ Spec (.of (formalNeighborhoodRing D)))
-    [IsProper fY] (k : ∀ n, adicTower D I M n ⟶ Y)
+    (hMle : ∀ n, n ≤ M n) {Y : AlgebraicGeometry.Scheme.{u}} (fY : Y ⟶ AlgebraicGeometry.Spec (.of (formalNeighborhoodRing D)))
+    [AlgebraicGeometry.IsProper fY] (k : ∀ n, adicTower D I M n ⟶ Y)
     (hk : ∀ n, adicTowerSucc D I hM n ≫ k (n + 1) = k n)
     (hcart : ∀ n, IsPullback (k n) (adicTowerToThickening D I M n) fY
       (adicThickeningι (formalNeighborhoodRing D) I n)) :
     Function.Bijective
-      ((Scheme.ΓSpecIso (.of (formalNeighborhoodRing D))).inv ≫ fY.appTop).hom := by
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian fY
-  let φ := ((Scheme.ΓSpecIso (.of (formalNeighborhoodRing D))).inv ≫ fY.appTop).hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (formalNeighborhoodRing D))).inv ≫ fY.appTop).hom := by
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian fY
+  let φ := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (formalNeighborhoodRing D))).inv ≫ fY.appTop).hom
   let ρ : Γ(Y, ⊤) →+* adicTowerFunctions D I hM :=
     (RingHom.pi fun n => (k n).appTop.hom).codRestrict _ fun s n => by
       change (adicTowerSucc D I hM n).appTop ((k (n + 1)).appTop s) = (k n).appTop s
-      rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, hk]
+      rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hk]
   have hρφ : ∀ a, ρ (φ a) = toAdicTowerFunctions D I hM a := by
     intro a
     refine Subtype.ext (funext fun n => ?_)
     change (k n).appTop (fY.appTop _) = _
-    rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, (hcart n).w,
-      ← pullback.condition, Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
+    rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, (hcart n).w,
+      ← pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
     exact congrArg _ (thickeningToSpec_appTop_ΓSpecIso_inv D (M n) a)
   have hρ : Function.Injective ρ := by
     refine (injective_iff_map_eq_zero ρ).mpr fun s hs => ?_
@@ -336,10 +339,10 @@ theorem IsPositiveConormal.exists_isProper_algebraization_bijective_appTop
     [IsEffectiveCartierDivisor D] {c : ℕ} (hD : IsPositiveConormal D c) {N : ℕ}
     (hgg : ∀ V : X.affineOpens, D.ideal V ^ (N + 1) ≤
       Ideal.span (chartGlobalSymbols D V N) ⊔ D.ideal V ^ (N + 2))
-    {R : CommRingCat.{u}} (f : X ⟶ Spec R) [IsProper f]
+    {R : CommRingCat.{u}} (f : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.IsProper f]
     (hC : IsAmple D.subscheme (conormalModule D)) :
     letI := hD.isLocalRing
-    ∃ (Y : Scheme.{u}) (fY : Y ⟶ Spec (.of (formalNeighborhoodRing D))), IsProper fY ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (fY : Y ⟶ AlgebraicGeometry.Spec (.of (formalNeighborhoodRing D))), AlgebraicGeometry.IsProper fY ∧
       (∃ (𝒩 : Y.Modules) (h𝒩 : IsInvertibleModule Y 𝒩), @IsAmple Y 𝒩 h𝒩) ∧
       (∃ (k : ∀ n, adicTower D (maximalIdeal _) (positiveConormalTowerIndex N) n ⟶ Y),
         (∀ n, adicTowerSucc D _ (monotone_positiveConormalTowerIndex N) n ≫ k (n + 1) = k n) ∧
@@ -347,7 +350,7 @@ theorem IsPositiveConormal.exists_isProper_algebraization_bijective_appTop
           (adicTowerToThickening D (maximalIdeal _) (positiveConormalTowerIndex N) n)
           fY (adicThickeningι (formalNeighborhoodRing D) (maximalIdeal _) n)) ∧
       Function.Bijective
-        ((Scheme.ΓSpecIso (.of (formalNeighborhoodRing D))).inv ≫ fY.appTop).hom := by
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (formalNeighborhoodRing D))).inv ≫ fY.appTop).hom := by
   let _ := hD.isLocalRing
   have : IsNoetherianRing (formalNeighborhoodRing D) :=
     hD.isNoetherianCompleteLocalRing.isNoetherian
@@ -364,3 +367,4 @@ end Scheme.IdealSheafData
 end AlgebraicGeometry
 
 end
+end Stacks

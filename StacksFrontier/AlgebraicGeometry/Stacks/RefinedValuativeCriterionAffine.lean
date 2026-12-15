@@ -82,15 +82,17 @@ the source or target of a factor whose representing map is taken.
 * [Stacks Project, Tag 0E95](https://stacks.math.columbia.edu/tag/0E95)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The morphism of representing presheaves of a 1-morphism of slices with a canonical
 functor.** A 1-morphism `k` between the categories fibred in groupoids represented by two
@@ -99,10 +101,10 @@ theorem representingMap_eq_yoneda_map_of_toFunctor_eq {T T' : BigFppfOver B S hS
     (k : schemeFibredCategory B S hS T ⟶ schemeFibredCategory B S hS T')
     (hk : k.hom.toFunctor = Over.map m) :
     representingMap B S hS (schemeFibredCategory B S hS T) (schemeFibredCategory B S hS T')
-      (yoneda.obj T) (yoneda.obj T') (PresheafOfCategories.sliceElementsEquivalenceOver T)
-      (PresheafOfCategories.sliceElementsEquivalenceOver T') k = yoneda.map m := by
+      (CategoryTheory.yoneda.obj T) (CategoryTheory.yoneda.obj T') (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver T)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver T') k = CategoryTheory.yoneda.map m := by
   have hkm : k = schemeFibredCategoryMap B S hS m :=
-    Bicategory.InducedBicategory.hom_ext (BasedCategory.BasedFunctor.ext' hk)
+    Bicategory.InducedBicategory.hom_ext (CategoryTheory.BasedCategory.BasedFunctor.ext' hk)
   subst hkm
   exact representingMap_schemeFibredCategoryMap B S hS m
 
@@ -121,7 +123,7 @@ theorem representingMap_fst_comp_eq {U : BigFppfOver B S hS} {𝒳 : AlgebraicSt
     (k : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS G hG) (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eW : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS h a).pt.val.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) :
     representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS h a).pt.val
       (algebraicSpaceStack.{u, w} B S hS G hG).val W G eW
       (StacksRepresentableCFG.EquivalenceOver.refl
@@ -141,7 +143,7 @@ theorem representingMap_fst_comp_eq {U : BigFppfOver B S hS} {𝒳 : AlgebraicSt
   have η : (twoFibreProductSquareAlgebraicStacks B S hS h a).fst.hom ≫ h.hom ≫ k.hom ≅
       (twoFibreProductSquareAlgebraicStacks B S hS h a).snd.hom ≫ a.hom ≫ k.hom :=
     (α_ _ _ _).symm ≪≫ whiskerRightIso
-      (InducedBicategory.isoHom (twoFibreProductSquareAlgebraicStacks B S hS h a).iso) k.hom ≪≫
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom (twoFibreProductSquareAlgebraicStacks B S hS h a).iso) k.hom ≪≫
         α_ _ _ _
   refine (representingMap_congr_twoIso B S hS W G eW
     (StacksRepresentableCFG.EquivalenceOver.refl
@@ -157,25 +159,25 @@ theorem representingMap_fst_comp_eq {U : BigFppfOver B S hS} {𝒳 : AlgebraicSt
 representing map. -/
 private theorem representingMap_comp_comparison_eq {V : BigFppfOver B S hS}
     (e : schemeStack.{u, w} B S hS V ⟶
-      algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V))
+      algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V))
     (he : representingMap B S hS (schemeStack.{u, w} B S hS V).val
-      (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)).val
-      (yoneda.obj V) (yoneda.obj V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver V)
+      (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)).val
+      (CategoryTheory.yoneda.obj V) (CategoryTheory.yoneda.obj V)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
       (StacksRepresentableCFG.EquivalenceOver.refl _) e.hom = 𝟙 _)
-    {𝒜 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (eF : StacksRepresentableCFG.EquivalenceOver 𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+    (eF : StacksRepresentableCFG.EquivalenceOver 𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (m : 𝒜 ⟶ (schemeStack.{u, w} B S hS V).val) :
     representingMap B S hS 𝒜
-      (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)).val
-      F (yoneda.obj V) eF (StacksRepresentableCFG.EquivalenceOver.refl _) (m ≫ e.hom) =
-    representingMap B S hS 𝒜 (schemeStack.{u, w} B S hS V).val F (yoneda.obj V) eF
-      (PresheafOfCategories.sliceElementsEquivalenceOver V) m :=
+      (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)).val
+      F (CategoryTheory.yoneda.obj V) eF (StacksRepresentableCFG.EquivalenceOver.refl _) (m ≫ e.hom) =
+    representingMap B S hS 𝒜 (schemeStack.{u, w} B S hS V).val F (CategoryTheory.yoneda.obj V) eF
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) m :=
   (representingMap_comp B S hS (𝒜 := 𝒜) (ℬ := (schemeStack.{u, w} B S hS V).val)
-    (𝒞 := (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V)
-      (isAlgebraicSpace_yoneda B S hS V)).val) F (yoneda.obj V) (yoneda.obj V) eF
-    (PresheafOfCategories.sliceElementsEquivalenceOver V)
+    (𝒞 := (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V)
+      (isAlgebraicSpace_yoneda B S hS V)).val) F (CategoryTheory.yoneda.obj V) (CategoryTheory.yoneda.obj V) eF
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
     (StacksRepresentableCFG.EquivalenceOver.refl _) m e.hom).trans
     (by rw [he, Category.comp_id])
 
@@ -198,27 +200,27 @@ theorem exists_dominatingExtension_lift_of_discreteExistenceAlong
     (f : 𝒳 ⟶ schemeStack.{u, w} B S hS V) (h : schemeStack.{u, w} B S hS U ⟶ 𝒳)
     (hlift : ValuativeCriterion.DiscreteExistenceAlong B S hS h f)
     (e : schemeStack.{u, w} B S hS V ⟶
-      algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V))
+      algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V))
     (he : representingMap B S hS (schemeStack.{u, w} B S hS V).val
-      (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)).val
-      (yoneda.obj V) (yoneda.obj V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver V)
+      (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)).val
+      (CategoryTheory.yoneda.obj V) (CategoryTheory.yoneda.obj V)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
       (StacksRepresentableCFG.EquivalenceOver.refl _) e.hom = 𝟙 _)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (a : algebraicSpaceStack.{u, w} B S hS X hX ⟶ 𝒳) (ha : IsProper B S hS a)
-    (g : X ⟶ yoneda.obj V)
+    (g : X ⟶ CategoryTheory.yoneda.obj V)
     (hg : representingMap B S hS (algebraicSpaceStack.{u, w} B S hS X hX).val
-      (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)).val
-      X (yoneda.obj V)
+      (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)).val
+      X (CategoryTheory.yoneda.obj V)
       (StacksRepresentableCFG.EquivalenceOver.refl _)
       (StacksRepresentableCFG.EquivalenceOver.refl _) (a.hom ≫ f.hom ≫ e.hom) = g)
     (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eW : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS h a).pt.val.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (q : Space.ValuativeSquare g) (hq : IsDiscreteValuationRing q.R)
-    (t : yoneda.obj (siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ W)
+    (t : CategoryTheory.yoneda.obj (siteObject B S hS q.field_mem
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ W)
     (ht : t ≫ representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS h a).pt.val
       (algebraicSpaceStack.{u, w} B S hS X hX).val W X eW
       (StacksRepresentableCFG.EquivalenceOver.refl _)
@@ -231,71 +233,71 @@ theorem exists_dominatingExtension_lift_of_discreteExistenceAlong
   rw [show (f ≫ e).hom = f.hom ≫ e.hom from rfl, hg] at hF1
   -- the canonical map of the square, and its bottom edge as a morphism of the site
   let cm : siteObject B S hS q.field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) ⟶
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) ⟶
       siteObject B S hS q.ring_mem q.base :=
-    Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K))) :
+    Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K))) :
       B.obj q.field_mem ⟶ B.obj q.ring_mem)
-  have hcomm : q.generic ≫ g = yoneda.map cm ≫ q.special := q.comm
-  obtain ⟨s, hs⟩ : ∃ s, yoneda.map s = q.special :=
-    ⟨yoneda.preimage q.special, yoneda.map_preimage _⟩
+  have hcomm : q.generic ≫ g = CategoryTheory.yoneda.map cm ≫ q.special := q.comm
+  obtain ⟨s, hs⟩ : ∃ s, CategoryTheory.yoneda.map s = q.special :=
+    ⟨CategoryTheory.yoneda.preimage q.special, CategoryTheory.yoneda.map_preimage _⟩
   -- the generic point of `W`, read as a 1-morphism into the 2-fibre product
   obtain ⟨c, hc⟩ := exists_oneMorphism_representingMap_eq B S hS
     (𝒳 := schemeStack.{u, w} B S hS (siteObject B S hS q.field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
     (𝒴 := (twoFibreProductSquareAlgebraicStacks B S hS h a).pt) _ W
-    (PresheafOfCategories.sliceElementsEquivalenceOver _) eW t
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _) eW t
   -- the valuative square for `f` with generic point through `h`
   have hγ : representingMap B S hS
       (schemeFibredCategory B S hS (siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
-      (schemeStack.{u, w} B S hS V).val (yoneda.obj _) (yoneda.obj V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver _)
-      (PresheafOfCategories.sliceElementsEquivalenceOver V)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
+      (schemeStack.{u, w} B S hS V).val (CategoryTheory.yoneda.obj _) (CategoryTheory.yoneda.obj V)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
       (schemeMorphism B cm ≫ (schemeStackMap.{u, w} B S hS s).hom) =
     representingMap B S hS
       (schemeFibredCategory B S hS (siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
-      (schemeStack.{u, w} B S hS V).val (yoneda.obj _) (yoneda.obj V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver _)
-      (PresheafOfCategories.sliceElementsEquivalenceOver V)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
+      (schemeStack.{u, w} B S hS V).val (CategoryTheory.yoneda.obj _) (CategoryTheory.yoneda.obj V)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
       (((c.hom ≫ (twoFibreProductSquareAlgebraicStacks B S hS h a).fst.hom) ≫ h.hom) ≫
         f.hom) := by
     refine (representingMap_comp B S hS
       (𝒜 := schemeFibredCategory B S hS (siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
       (ℬ := schemeFibredCategory B S hS (siteObject B S hS q.ring_mem q.base))
-      (𝒞 := (schemeStack.{u, w} B S hS V).val) (yoneda.obj _) (yoneda.obj _) (yoneda.obj V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver _)
-      (PresheafOfCategories.sliceElementsEquivalenceOver _)
-      (PresheafOfCategories.sliceElementsEquivalenceOver V) (schemeMorphism B cm)
+      (𝒞 := (schemeStack.{u, w} B S hS V).val) (CategoryTheory.yoneda.obj _) (CategoryTheory.yoneda.obj _) (CategoryTheory.yoneda.obj V)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) (schemeMorphism B cm)
       (schemeStackMap.{u, w} B S hS s).hom).trans ?_
     rw [representingMap_eq_yoneda_map_of_toFunctor_eq B S hS cm _ rfl,
       representingMap_eq_yoneda_map_of_toFunctor_eq B S hS s _ rfl, hs, ← hcomm, ← ht,
       ← representingMap_comp_comparison_eq B S hS e he
         (𝒜 := schemeFibredCategory B S hS _) _
-        (PresheafOfCategories.sliceElementsEquivalenceOver _)]
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)]
     have η : (((c.hom ≫ (twoFibreProductSquareAlgebraicStacks B S hS h a).fst.hom) ≫ h.hom) ≫
         f.hom) ≫ e.hom ≅
         c.hom ≫ (twoFibreProductSquareAlgebraicStacks B S hS h a).fst.hom ≫ h.hom ≫ f.hom ≫ e.hom :=
       α_ _ _ _ ≪≫ α_ _ _ _ ≪≫ α_ _ _ _
     rw [representingMap_congr_twoIso B S hS
       (𝒜 := schemeFibredCategory B S hS (siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
-      (𝒞 := (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
+      (𝒞 := (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V)
         (isAlgebraicSpace_yoneda B S hS V)).val) _ _
-      (PresheafOfCategories.sliceElementsEquivalenceOver _)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
       (StacksRepresentableCFG.EquivalenceOver.refl
-        (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V)
+        (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V)
           (isAlgebraicSpace_yoneda B S hS V)).val.val.p) η,
       representingMap_comp B S hS
         (𝒜 := schemeFibredCategory B S hS (siteObject B S hS q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
         (ℬ := (twoFibreProductSquareAlgebraicStacks B S hS h a).pt.val)
-        (𝒞 := (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V)
+        (𝒞 := (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V)
           (isAlgebraicSpace_yoneda B S hS V)).val) _ W _
-        (PresheafOfCategories.sliceElementsEquivalenceOver _) eW
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _) eW
         (StacksRepresentableCFG.EquivalenceOver.refl
-          (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V)
+          (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V)
             (isAlgebraicSpace_yoneda B S hS V)).val.val.p) c.hom _, hc, hF1, Category.assoc]
   obtain ⟨γu⟩ := nonempty_unique_twoIso_of_representingMap_eq B S hS _ _ _ _ _ _ hγ
   let Q₁ : ValuativeSquare B S hS f :=
@@ -307,66 +309,66 @@ theorem exists_dominatingExtension_lift_of_discreteExistenceAlong
   -- the extended generic point of `X`
   obtain ⟨c₂, hc₂⟩ := exists_oneMorphism_representingMap_eq B S hS
     (𝒳 := schemeStack.{u, w} B S hS (siteObject B S hS E.field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap E.R' E.K')) ≫
-        Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E.R' E.K')) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base)))
     (𝒴 := algebraicSpaceStack.{u, w} B S hS X hX) _ X
-    (PresheafOfCategories.sliceElementsEquivalenceOver _)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
     (StacksRepresentableCFG.EquivalenceOver.refl
       (algebraicSpaceStack.{u, w} B S hS X hX).val.val.p)
-    (yoneda.map E.genericOver ≫ t ≫ representingMap B S hS
+    (CategoryTheory.yoneda.map E.genericOver ≫ t ≫ representingMap B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS h a).pt.val
       (algebraicSpaceStack.{u, w} B S hS X hX).val W X eW
       (StacksRepresentableCFG.EquivalenceOver.refl _)
       (twoFibreProductSquareAlgebraicStacks B S hS h a).snd.hom)
   have h₃ : representingMap B S hS
       (schemeFibredCategory B S hS (siteObject B S hS E.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap E.R' E.K')) ≫
-          Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E.R' E.K')) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base)))
       (algebraicSpaceStack.{u, w} B S hS X hX).val _ X
-      (PresheafOfCategories.sliceElementsEquivalenceOver _)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
       (StacksRepresentableCFG.EquivalenceOver.refl
         (algebraicSpaceStack.{u, w} B S hS X hX).val.val.p)
       (E.k ≫ c.hom ≫ (twoFibreProductSquareAlgebraicStacks B S hS h a).snd.hom) =
     representingMap B S hS
       (schemeFibredCategory B S hS (siteObject B S hS E.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap E.R' E.K')) ≫
-          Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E.R' E.K')) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base)))
       (algebraicSpaceStack.{u, w} B S hS X hX).val _ X
-      (PresheafOfCategories.sliceElementsEquivalenceOver _)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
       (StacksRepresentableCFG.EquivalenceOver.refl
         (algebraicSpaceStack.{u, w} B S hS X hX).val.val.p) c₂.hom := by
     rw [hc₂, representingMap_comp B S hS
         (𝒜 := schemeFibredCategory B S hS (siteObject B S hS E.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap E.R' E.K')) ≫
-            Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E.R' E.K')) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base)))
         (ℬ := schemeFibredCategory B S hS (siteObject B S hS q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
         (𝒞 := (algebraicSpaceStack.{u, w} B S hS X hX).val) _ _ X
-        (PresheafOfCategories.sliceElementsEquivalenceOver _)
-        (PresheafOfCategories.sliceElementsEquivalenceOver _)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
         (StacksRepresentableCFG.EquivalenceOver.refl
           (algebraicSpaceStack.{u, w} B S hS X hX).val.val.p) E.k _,
       representingMap_eq_yoneda_map_of_toFunctor_eq B S hS E.genericOver _ E.k_canonical,
       representingMap_comp B S hS
         (𝒜 := schemeFibredCategory B S hS (siteObject B S hS q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
         (ℬ := (twoFibreProductSquareAlgebraicStacks B S hS h a).pt.val)
         (𝒞 := (algebraicSpaceStack.{u, w} B S hS X hX).val) _ W X
-        (PresheafOfCategories.sliceElementsEquivalenceOver _) eW
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _) eW
         (StacksRepresentableCFG.EquivalenceOver.refl
           (algebraicSpaceStack.{u, w} B S hS X hX).val.val.p) c.hom _, hc]
   obtain ⟨u₃⟩ := nonempty_unique_twoIso_of_representingMap_eq B S hS _ _ _ _ _ _ h₃
   let ι₂ : E.k ≫ Q₁.x ≅ c₂.hom ≫ a.hom :=
     whiskerLeftIso E.k (α_ c.hom (twoFibreProductSquareAlgebraicStacks B S hS h a).fst.hom h.hom ≪≫
       whiskerLeftIso c.hom
-        (InducedBicategory.isoHom (twoFibreProductSquareAlgebraicStacks B S hS h a).iso) ≪≫
+        (CategoryTheory.Bicategory.InducedBicategory.isoHom (twoFibreProductSquareAlgebraicStacks B S hS h a).iso) ≪≫
       (α_ c.hom (twoFibreProductSquareAlgebraicStacks B S hS h a).snd.hom a.hom).symm) ≪≫
     (α_ E.k (c.hom ≫ (twoFibreProductSquareAlgebraicStacks B S hS h a).snd.hom) a.hom).symm ≪≫
     whiskerRightIso u₃.default a.hom
   -- the valuative square for `a`
   let Q₂ : ValuativeSquare B S hS a :=
     { R := E.R', K := E.K', ring_mem := E.ring_mem, field_mem := E.field_mem,
-      base := Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base,
+      base := AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base,
       genericMap := E.genericMap, genericMap_left := E.genericMap_left, j := E.j,
       j_canonical := E.j_canonical, x := c₂.hom, y := d.a, γ := d.α ≫ ι₂.hom }
   obtain ⟨E₂, ⟨d₂⟩⟩ :=
@@ -374,48 +376,48 @@ theorem exists_dominatingExtension_lift_of_discreteExistenceAlong
   -- the dotted arrow `Spec A'' ⟶ X`, as a morphism of presheaves
   let ℓ := representingMap B S hS
     (schemeFibredCategory B S hS (siteObject B S hS E₂.ring_mem
-      (Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base)))
     (algebraicSpaceStack.{u, w} B S hS X hX).val _ X
-    (PresheafOfCategories.sliceElementsEquivalenceOver _)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
     (StacksRepresentableCFG.EquivalenceOver.refl
       (algebraicSpaceStack.{u, w} B S hS X hX).val.val.p) d₂.a
   -- its upper triangle
-  have hR₁ : yoneda.map E₂.genericMap ≫ ℓ =
-      yoneda.map E₂.genericOver ≫ yoneda.map E.genericOver ≫ q.generic := by
+  have hR₁ : CategoryTheory.yoneda.map E₂.genericMap ≫ ℓ =
+      CategoryTheory.yoneda.map E₂.genericOver ≫ CategoryTheory.yoneda.map E.genericOver ≫ q.generic := by
     have hd := representingMap_congr_twoIso B S hS
       (𝒜 := schemeFibredCategory B S hS (siteObject B S hS E₂.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap E₂.R' E₂.K')) ≫
-          Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ Spec.map (CommRingCat.ofHom E.ringMap) ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E₂.R' E₂.K')) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫
             q.base)))
       (𝒞 := (algebraicSpaceStack.{u, w} B S hS X hX).val) _ X
-      (PresheafOfCategories.sliceElementsEquivalenceOver _)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
       (StacksRepresentableCFG.EquivalenceOver.refl
         (algebraicSpaceStack.{u, w} B S hS X hX).val.val.p)
-      (@asIso _ _ _ _ d₂.α ((CatFiberedInGroupoids.homGroupoid _ _).all_isIso _))
+      (@asIso _ _ _ _ d₂.α ((CategoryTheory.CatFiberedInGroupoids.homGroupoid _ _).all_isIso _))
     rw [representingMap_comp B S hS
         (𝒜 := schemeFibredCategory B S hS (siteObject B S hS E₂.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap E₂.R' E₂.K')) ≫
-            Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ Spec.map (CommRingCat.ofHom E.ringMap) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E₂.R' E₂.K')) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫
               q.base)))
         (ℬ := schemeFibredCategory B S hS (siteObject B S hS E₂.ring_mem
-          (Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ Spec.map (CommRingCat.ofHom E.ringMap) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫
             q.base)))
         (𝒞 := (algebraicSpaceStack.{u, w} B S hS X hX).val) _ _ X
-        (PresheafOfCategories.sliceElementsEquivalenceOver _)
-        (PresheafOfCategories.sliceElementsEquivalenceOver _)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
         (StacksRepresentableCFG.EquivalenceOver.refl
           (algebraicSpaceStack.{u, w} B S hS X hX).val.val.p) E₂.j d₂.a,
       representingMap_comp B S hS
         (𝒜 := schemeFibredCategory B S hS (siteObject B S hS E₂.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap E₂.R' E₂.K')) ≫
-            Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ Spec.map (CommRingCat.ofHom E.ringMap) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E₂.R' E₂.K')) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫
               q.base)))
         (ℬ := schemeFibredCategory B S hS (siteObject B S hS E.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap E.R' E.K')) ≫
-            Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E.R' E.K')) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base)))
         (𝒞 := (algebraicSpaceStack.{u, w} B S hS X hX).val) _ _ X
-        (PresheafOfCategories.sliceElementsEquivalenceOver _)
-        (PresheafOfCategories.sliceElementsEquivalenceOver _)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
         (StacksRepresentableCFG.EquivalenceOver.refl
           (algebraicSpaceStack.{u, w} B S hS X hX).val.val.p) E₂.k c₂.hom,
       representingMap_eq_yoneda_map_of_toFunctor_eq B S hS E₂.genericMap _ E₂.j_canonical,
@@ -423,84 +425,84 @@ theorem exists_dominatingExtension_lift_of_discreteExistenceAlong
       hc₂, ht] at hd
     exact hd
   -- its lower triangle
-  have hR₂ : ℓ ≫ g = yoneda.map E₂.specialOver ≫ yoneda.map E.specialOver ≫ q.special := by
+  have hR₂ : ℓ ≫ g = CategoryTheory.yoneda.map E₂.specialOver ≫ CategoryTheory.yoneda.map E.specialOver ≫ q.special := by
     let ι₄ : d₂.a ≫ a.hom ≫ f.hom ≫ e.hom ≅ E₂.a ≫ E.a ≫ Q₁.y ≫ e.hom :=
       (α_ d₂.a a.hom (f.hom ≫ e.hom)).symm ≪≫
         whiskerRightIso
-          (@asIso _ _ _ _ d₂.β ((CatFiberedInGroupoids.homGroupoid _ _).all_isIso _)).symm
+          (@asIso _ _ _ _ d₂.β ((CategoryTheory.CatFiberedInGroupoids.homGroupoid _ _).all_isIso _)).symm
           (f.hom ≫ e.hom) ≪≫ α_ E₂.a d.a (f.hom ≫ e.hom) ≪≫
         whiskerLeftIso E₂.a ((α_ d.a f.hom e.hom).symm ≪≫
           whiskerRightIso
-            (@asIso _ _ _ _ d.β ((CatFiberedInGroupoids.homGroupoid _ _).all_isIso _)).symm
+            (@asIso _ _ _ _ d.β ((CategoryTheory.CatFiberedInGroupoids.homGroupoid _ _).all_isIso _)).symm
             e.hom ≪≫ α_ E.a Q₁.y e.hom)
     have hd := representingMap_congr_twoIso B S hS
       (𝒜 := schemeFibredCategory B S hS (siteObject B S hS E₂.ring_mem
-        (Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ Spec.map (CommRingCat.ofHom E.ringMap) ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫
           q.base)))
-      (𝒞 := (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V)
-        (isAlgebraicSpace_yoneda B S hS V)).val) _ (yoneda.obj V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver _)
+      (𝒞 := (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V)
+        (isAlgebraicSpace_yoneda B S hS V)).val) _ (CategoryTheory.yoneda.obj V)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
       (StacksRepresentableCFG.EquivalenceOver.refl
-        (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V)
+        (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V)
           (isAlgebraicSpace_yoneda B S hS V)).val.val.p) ι₄
     rw [representingMap_comp B S hS
         (𝒜 := schemeFibredCategory B S hS (siteObject B S hS E₂.ring_mem
-          (Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ Spec.map (CommRingCat.ofHom E.ringMap) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫
             q.base)))
         (ℬ := (algebraicSpaceStack.{u, w} B S hS X hX).val)
-        (𝒞 := (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V)
-          (isAlgebraicSpace_yoneda B S hS V)).val) _ X (yoneda.obj V)
-        (PresheafOfCategories.sliceElementsEquivalenceOver _)
+        (𝒞 := (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V)
+          (isAlgebraicSpace_yoneda B S hS V)).val) _ X (CategoryTheory.yoneda.obj V)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
         (StacksRepresentableCFG.EquivalenceOver.refl
           (algebraicSpaceStack.{u, w} B S hS X hX).val.val.p)
         (StacksRepresentableCFG.EquivalenceOver.refl
-          (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V)
+          (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V)
             (isAlgebraicSpace_yoneda B S hS V)).val.val.p) d₂.a _,
       hg,
       representingMap_comp B S hS
         (𝒜 := schemeFibredCategory B S hS (siteObject B S hS E₂.ring_mem
-          (Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ Spec.map (CommRingCat.ofHom E.ringMap) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫
             q.base)))
         (ℬ := schemeFibredCategory B S hS (siteObject B S hS E.ring_mem
-          (Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base)))
-        (𝒞 := (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V)
-          (isAlgebraicSpace_yoneda B S hS V)).val) _ _ (yoneda.obj V)
-        (PresheafOfCategories.sliceElementsEquivalenceOver _)
-        (PresheafOfCategories.sliceElementsEquivalenceOver _)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base)))
+        (𝒞 := (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V)
+          (isAlgebraicSpace_yoneda B S hS V)).val) _ _ (CategoryTheory.yoneda.obj V)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
         (StacksRepresentableCFG.EquivalenceOver.refl
-          (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V)
+          (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V)
             (isAlgebraicSpace_yoneda B S hS V)).val.val.p) E₂.a _,
       representingMap_comp B S hS
         (𝒜 := schemeFibredCategory B S hS (siteObject B S hS E.ring_mem
-          (Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base)))
         (ℬ := schemeFibredCategory B S hS (siteObject B S hS q.ring_mem q.base))
-        (𝒞 := (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V)
-          (isAlgebraicSpace_yoneda B S hS V)).val) _ _ (yoneda.obj V)
-        (PresheafOfCategories.sliceElementsEquivalenceOver _)
-        (PresheafOfCategories.sliceElementsEquivalenceOver _)
+        (𝒞 := (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V)
+          (isAlgebraicSpace_yoneda B S hS V)).val) _ _ (CategoryTheory.yoneda.obj V)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
         (StacksRepresentableCFG.EquivalenceOver.refl
-          (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V)
+          (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V)
             (isAlgebraicSpace_yoneda B S hS V)).val.val.p) E.a _,
       representingMap_comp_comparison_eq B S hS e he
         (𝒜 := schemeFibredCategory B S hS _) _
-        (PresheafOfCategories.sliceElementsEquivalenceOver _),
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _),
       representingMap_eq_yoneda_map_of_toFunctor_eq B S hS E₂.specialOver _ E₂.a_canonical,
       representingMap_eq_yoneda_map_of_toFunctor_eq B S hS E.specialOver _ E.a_canonical,
       representingMap_eq_yoneda_map_of_toFunctor_eq B S hS s _ rfl, hs] at hd
     exact hd
   -- the composite dominating extension, and the dotted arrow over it
   have hgm : E₂.genericMap = Over.homMk (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom (algebraMap E₂.R' E₂.K'))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E₂.R' E₂.K'))) :
         B.obj E₂.field_mem ⟶ B.obj E₂.ring_mem) :=
     Over.OverMorphism.ext (B.inclusion.map_injective E₂.genericMap_left)
   rw [hgm] at hR₁
   let E₀ : q.DominatingExtension := {
     square :=
       { R := E₂.R', K := E₂.K', ring_mem := E₂.ring_mem, field_mem := E₂.field_mem
-        base := Spec.map (CommRingCat.ofHom E₂.ringMap) ≫
-          Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base
-        generic := yoneda.map E₂.genericOver ≫ yoneda.map E.genericOver ≫ q.generic
-        special := yoneda.map E₂.specialOver ≫ yoneda.map E.specialOver ≫ q.special
+        base := AlgebraicGeometry.Spec.map (CommRingCat.ofHom E₂.ringMap) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫ q.base
+        generic := CategoryTheory.yoneda.map E₂.genericOver ≫ CategoryTheory.yoneda.map E.genericOver ≫ q.generic
+        special := CategoryTheory.yoneda.map E₂.specialOver ≫ CategoryTheory.yoneda.map E.specialOver ≫ q.special
         comm := by rw [← hR₁, Category.assoc, hR₂] }
     ringMap := E₂.ringMap.comp E.ringMap
     fieldMap := E₂.fieldMap.comp E.fieldMap
@@ -513,28 +515,28 @@ theorem exists_dominatingExtension_lift_of_discreteExistenceAlong
       rw [← RingHom.comp_assoc, E₂.fraction_comm, RingHom.comp_assoc, E.fraction_comm,
         RingHom.comp_assoc]
     base_comm := by
-      change Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ Spec.map (CommRingCat.ofHom E.ringMap) ≫
-        q.base = Spec.map (CommRingCat.ofHom (E₂.ringMap.comp E.ringMap)) ≫ q.base
-      rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom E₂.ringMap) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.ringMap) ≫
+        q.base = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (E₂.ringMap.comp E.ringMap)) ≫ q.base
+      rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc]
     genericOver := E₂.genericOver ≫ E.genericOver
     genericOver_left := by
       change (B.inclusion).map (E₂.genericOver.left ≫ E.genericOver.left) =
-        Spec.map (CommRingCat.ofHom (E₂.fieldMap.comp E.fieldMap))
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (E₂.fieldMap.comp E.fieldMap))
       rw [Functor.map_comp, E₂.genericOver_left, E.genericOver_left, CommRingCat.ofHom_comp,
-        Spec.map_comp]
+        AlgebraicGeometry.Spec.map_comp]
     specialOver := E₂.specialOver ≫ E.specialOver
     specialOver_left := by
       change (B.inclusion).map (E₂.specialOver.left ≫ E.specialOver.left) =
-        Spec.map (CommRingCat.ofHom (E₂.ringMap.comp E.ringMap))
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (E₂.ringMap.comp E.ringMap))
       rw [Functor.map_comp, E₂.specialOver_left, E.specialOver_left, CommRingCat.ofHom_comp,
-        Spec.map_comp]
+        AlgebraicGeometry.Spec.map_comp]
     generic_comm := by
-      change yoneda.map E₂.genericOver ≫ yoneda.map E.genericOver ≫ q.generic =
-        yoneda.map (E₂.genericOver ≫ E.genericOver) ≫ q.generic
+      change CategoryTheory.yoneda.map E₂.genericOver ≫ CategoryTheory.yoneda.map E.genericOver ≫ q.generic =
+        CategoryTheory.yoneda.map (E₂.genericOver ≫ E.genericOver) ≫ q.generic
       rw [Functor.map_comp, Category.assoc]
     special_comm := by
-      change yoneda.map E₂.specialOver ≫ yoneda.map E.specialOver ≫ q.special =
-        yoneda.map (E₂.specialOver ≫ E.specialOver) ≫ q.special
+      change CategoryTheory.yoneda.map E₂.specialOver ≫ CategoryTheory.yoneda.map E.specialOver ≫ q.special =
+        CategoryTheory.yoneda.map (E₂.specialOver ≫ E.specialOver) ≫ q.special
       rw [Functor.map_comp, Category.assoc] }
   exact ⟨E₀, ⟨{ map := ℓ, generic_comm := hR₁, special_comm := hR₂ }⟩⟩
 
@@ -565,11 +567,11 @@ theorem universallyClosed_of_discreteExistenceAlong_of_chow
           IsProper B S hS a ∧ IsSurjective B S hS a ∧ Space.IsOpenImmersion B S hS i ∧
             Space.IsProper B S hS p ∧
             Nonempty (a ≫ f ≅ algebraicSpaceStackMap.{u, w} B S hS hX hY (i ≫ p)))
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (hVN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hVN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
     (𝒳 : AlgebraicStacks.{u, w} B S hS) (f : 𝒳 ⟶ schemeStack.{u, w} B S hS V)
     (hf : IsFiniteType B S hS f) (hsep : IsSeparated B S hS f)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (h : schemeStack.{u, w} B S hS U ⟶ 𝒳) (hh : IsLocallyOfFiniteType B S hS h)
     (hdense : @Dense _ (pointTopology B S hS 𝒳.val) (Set.range (pointsMap B S hS h)))
     (hlift : ValuativeCriterion.DiscreteExistenceAlong B S hS h f) :
@@ -578,43 +580,43 @@ theorem universallyClosed_of_discreteExistenceAlong_of_chow
   have hY := isAlgebraicSpace_yoneda B S hS V
   -- the algebraic stack of `V` against that of the algebraic space `h_V`
   obtain ⟨e, he⟩ := exists_oneMorphism_representingMap_eq B S hS
-    (𝒳 := schemeStack.{u, w} B S hS V) (𝒴 := algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY)
-    (yoneda.obj V) (yoneda.obj V) (PresheafOfCategories.sliceElementsEquivalenceOver V)
+    (𝒳 := schemeStack.{u, w} B S hS V) (𝒴 := algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY)
+    (CategoryTheory.yoneda.obj V) (CategoryTheory.yoneda.obj V) (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
     (StacksRepresentableCFG.EquivalenceOver.refl
-      (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p) (𝟙 _)
+      (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p) (𝟙 _)
   have heP : IsProper B S hS e := by
-    refine (isProper_iff_isProper_representingMap B S hS (yoneda.obj V) (yoneda.obj V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver V)
+    refine (isProper_iff_isProper_representingMap B S hS (CategoryTheory.yoneda.obj V) (CategoryTheory.yoneda.obj V)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
       (StacksRepresentableCFG.EquivalenceOver.refl
-        (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p) e hY hY).2 ?_
+        (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p) e hY hY).2 ?_
     rw [he]
     exact Space.isProper_of_isIso B S hS _
   -- Chow's lemma for `𝒳 ⟶ h_V`
-  obtain ⟨X, Xbar, hX, -, a, i, p, ha, hasurj, -, -, ⟨θ⟩⟩ := h0CQ8 (yoneda.obj V) hY
+  obtain ⟨X, Xbar, hX, -, a, i, p, ha, hasurj, -, -, ⟨θ⟩⟩ := h0CQ8 (CategoryTheory.yoneda.obj V) hY
     (Space.isQuasiCompactSpace_yoneda_of_isAffine B S hS V hV)
     (Space.isAbsolutelyQuasiSeparated_of_isAffineSpace B S hS _
       (Space.isAffineSpace_yoneda B S hS V hV)) 𝒳 (f ≫ e)
     (isSeparated_comp B S hS f e hsep heP.1) (isFiniteType_comp B S hS f e hf heP.2.1)
   have hg : representingMap B S hS (algebraicSpaceStack.{u, w} B S hS X hX).val
-      (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val X (yoneda.obj V)
+      (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val X (CategoryTheory.yoneda.obj V)
       (StacksRepresentableCFG.EquivalenceOver.refl
         (algebraicSpaceStack.{u, w} B S hS X hX).val.val.p)
       (StacksRepresentableCFG.EquivalenceOver.refl
-        (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p)
+        (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p)
       (a.hom ≫ f.hom ≫ e.hom) = i ≫ p :=
-    (representingMap_congr_twoIso B S hS X (yoneda.obj V)
+    (representingMap_congr_twoIso B S hS X (CategoryTheory.yoneda.obj V)
       (StacksRepresentableCFG.EquivalenceOver.refl
         (algebraicSpaceStack.{u, w} B S hS X hX).val.val.p)
       (StacksRepresentableCFG.EquivalenceOver.refl
-        (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p)
-      (InducedBicategory.isoHom θ)).trans (representingMap_associatedMap B S hS X (yoneda.obj V) _)
+        (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p)
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom θ)).trans (representingMap_associatedMap B S hS X (CategoryTheory.yoneda.obj V) _)
   have hgsep : Space.IsSeparated B S hS (i ≫ p) := by
     rw [← hg]
-    exact (isSeparated_iff_isSeparated_representingMap B S hS X (yoneda.obj V) _ _ (a ≫ f ≫ e)
+    exact (isSeparated_iff_isSeparated_representingMap B S hS X (CategoryTheory.yoneda.obj V) _ _ (a ≫ f ≫ e)
       hX hY).1 (isSeparated_comp B S hS a (f ≫ e) ha.1 (isSeparated_comp B S hS f e hsep heP.1))
   have hgft : Space.IsFiniteType B S hS (i ≫ p) := by
     rw [← hg]
-    exact (isFiniteType_iff_isFiniteType_representingMap B S hS X (yoneda.obj V) _ _ (a ≫ f ≫ e)
+    exact (isFiniteType_iff_isFiniteType_representingMap B S hS X (CategoryTheory.yoneda.obj V) _ _ (a ≫ f ≫ e)
       hX hY).1 (isFiniteType_comp B S hS a (f ≫ e) ha.2.1 (isFiniteType_comp B S hS f e hf heP.2.1))
   -- `W = X ×_𝒳 U` is an algebraic space (Stacks 0300)
   obtain ⟨W, hW, ⟨eW⟩⟩ := Stack.isRepresentableByAlgebraicSpace_twoFibreProduct B S hS 𝒳.val
@@ -625,7 +627,7 @@ theorem universallyClosed_of_discreteExistenceAlong_of_chow
     (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS U)
   have eW' : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS h a).pt.val.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p := eW
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p := eW
   clear eW
   have hP := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS h a
   -- the projection `W ⟶ X` is of finite type
@@ -639,41 +641,41 @@ theorem universallyClosed_of_discreteExistenceAlong_of_chow
       (twoFibreProductSquareAlgebraicStacks B S hS h a).snd hW hX).1
         (isLocallyOfFiniteType_baseChange B S hS h a
           (twoFibreProductSquareAlgebraicStacks B S hS h a).swap
-          (Bicategory.isTwoFibreProduct_swap hP) hh), ?_⟩
+          (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hh), ?_⟩
     have hU' : Space.IsProper B S hS (representingMap B S hS
         (twoFibreProductSquareAlgebraicStacks B S hS h a).pt.val
-        (schemeStack.{u, w} B S hS U).val W (yoneda.obj U) eW'
-        (PresheafOfCategories.sliceElementsEquivalenceOver U)
+        (schemeStack.{u, w} B S hS U).val W (CategoryTheory.yoneda.obj U) eW'
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
         (twoFibreProductSquareAlgebraicStacks B S hS h a).fst.hom) :=
-      (isProper_iff_isProper_representingMap B S hS W (yoneda.obj U) eW' _
+      (isProper_iff_isProper_representingMap B S hS W (CategoryTheory.yoneda.obj U) eW' _
         (twoFibreProductSquareAlgebraicStacks B S hS h a).fst hW
         (isAlgebraicSpace_yoneda B S hS U)).1 (isProper_baseChange B S hS a h _ hP ha)
     have hcomp := representingMap_fst_comp_eq B S hS h hX a hY (f ≫ e) W eW'
     rw [show (f ≫ e).hom = f.hom ≫ e.hom from rfl, hg] at hcomp
     have hUV : representingMap B S hS (schemeStack.{u, w} B S hS U).val
-        (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val (yoneda.obj U) (yoneda.obj V)
-        (PresheafOfCategories.sliceElementsEquivalenceOver U)
+        (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val (CategoryTheory.yoneda.obj U) (CategoryTheory.yoneda.obj V)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
         (StacksRepresentableCFG.EquivalenceOver.refl
-          (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p)
-        (h.hom ≫ f.hom ≫ e.hom) = yoneda.map (siteMap B S hS (h ≫ f)) := by
+          (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p)
+        (h.hom ≫ f.hom ≫ e.hom) = CategoryTheory.yoneda.map (siteMap B S hS (h ≫ f)) := by
       rw [representingMap_congr_twoIso B S hS (𝒜 := (schemeStack.{u, w} B S hS U).val)
-        (𝒞 := (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val) _ _
-        (PresheafOfCategories.sliceElementsEquivalenceOver U)
+        (𝒞 := (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val) _ _
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
         (StacksRepresentableCFG.EquivalenceOver.refl
-          (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p)
+          (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p)
         (α_ h.hom f.hom e.hom).symm,
         representingMap_comp_comparison_eq B S hS e he
           (𝒜 := (schemeStack.{u, w} B S hS U).val) _
-          (PresheafOfCategories.sliceElementsEquivalenceOver U)]
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)]
       exact representingMap_eq_yoneda_map_siteMap B S hS (h ≫ f)
     rw [representingMap_comp B S hS (𝒜 := (twoFibreProductSquareAlgebraicStacks B S hS h a).pt.val)
       (ℬ := (schemeStack.{u, w} B S hS U).val)
-      (𝒞 := (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val) W _ _ eW'
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (𝒞 := (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val) W _ _ eW'
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
       (StacksRepresentableCFG.EquivalenceOver.refl
-        (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p) _ _, hUV] at hcomp
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
+        (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p) _ _, hUV] at hcomp
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
     refine Space.isQuasiCompact_of_comp_of_isQuasiSeparated B S hS _ (i ≫ p) hW hY ?_
       (Space.isQuasiSeparated_of_isSeparated B S hS hgsep)
     rw [← hcomp]
@@ -716,8 +718,8 @@ theorem universallyClosed_of_discreteExistenceAlong_of_chow
       exact ⟨Space.isLocallyOfFiniteType_of_comp B S hS hWr hX' hX _ _ hcomp.1,
         Space.isQuasiCompact_of_comp_mono B S hS _ _ hcomp.2⟩
     refine Space.isProper_of_denseRange_of_exists_discreteLift hX' hY hWr _ k
-      ((Space.exists_atlas_iff_of_representable B S hS (yoneda.obj V)
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) V (Iso.refl _)).2 hVN)
+      ((Space.exists_atlas_iff_of_representable B S hS (CategoryTheory.yoneda.obj V)
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) V (Iso.refl _)).2 hVN)
       (Space.isFiniteType_comp B S hS hX' hX hY _ _
         (Space.isFiniteType_of_isClosedImmersion B S hS _ hι) hgft) hkft
       (Space.isSeparated_comp B S hS _ _ (Space.isSeparated_of_isClosedImmersion B S hS _ hι)
@@ -750,12 +752,12 @@ theorem universallyClosed_of_discreteExistenceAlong_of_chow
         (t ≫ (Space.reducedClosedSubspace B S hS W hW Set.univ isClosed_univ).ι)
         (by
           rw [hwX, Category.assoc, ← hk, ← Category.assoc, ht])
-      have hgc : E₀.square.generic = yoneda.map E₀.genericOver ≫ q.generic ≫
+      have hgc : E₀.square.generic = CategoryTheory.yoneda.map E₀.genericOver ≫ q.generic ≫
           (Space.reducedClosedSubspace B S hS X hX _ hZ).ι := E₀.generic_comm
       let qι : Space.ValuativeSquare (Space.reducedClosedSubspace B S hS X hX _ hZ).ι :=
         { R := E₀.square.R, K := E₀.square.K, ring_mem := E₀.square.ring_mem,
           field_mem := E₀.square.field_mem, base := E₀.square.base
-          generic := yoneda.map E₀.genericOver ≫ q.generic
+          generic := CategoryTheory.yoneda.map E₀.genericOver ≫ q.generic
           special := ℓ₀.map
           comm := by rw [Category.assoc, ← hgc, ℓ₀.generic_comm] }
       obtain ⟨ℓι⟩ := Space.nonempty_valuativeSquareLift_of_isClosedImmersion B S hS _ hι qι
@@ -763,7 +765,7 @@ theorem universallyClosed_of_discreteExistenceAlong_of_chow
         { square :=
             { R := E₀.square.R, K := E₀.square.K, ring_mem := E₀.square.ring_mem,
               field_mem := E₀.square.field_mem, base := E₀.square.base
-              generic := yoneda.map E₀.genericOver ≫ q.generic
+              generic := CategoryTheory.yoneda.map E₀.genericOver ≫ q.generic
               special := E₀.square.special
               comm := by
                 rw [← E₀.square.comm, hgc]
@@ -786,36 +788,36 @@ theorem universallyClosed_of_discreteExistenceAlong_of_chow
   -- `X' ⟶ 𝒳 ⟶ h_V` is universally closed
   have hUC : UniversallyClosed B S hS ((algebraicSpaceStackMap.{u, w} B S hS hX' hX
       (Space.reducedClosedSubspace B S hS X hX _ hZ).ι ≫ a) ≫ f ≫ e) := by
-    refine (universallyClosed_iff_universallyClosed_representingMap B S hS _ (yoneda.obj V)
+    refine (universallyClosed_iff_universallyClosed_representingMap B S hS _ (CategoryTheory.yoneda.obj V)
       (StacksRepresentableCFG.EquivalenceOver.refl
         (algebraicSpaceStack.{u, w} B S hS _ hX').val.val.p)
       (StacksRepresentableCFG.EquivalenceOver.refl
-        (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p) _ hX' hY).2 ?_
+        (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p) _ hX' hY).2 ?_
     have hrm : representingMap B S hS (algebraicSpaceStack.{u, w} B S hS _ hX').val
-        (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val _ (yoneda.obj V)
+        (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val _ (CategoryTheory.yoneda.obj V)
         (StacksRepresentableCFG.EquivalenceOver.refl
           (algebraicSpaceStack.{u, w} B S hS _ hX').val.val.p)
         (StacksRepresentableCFG.EquivalenceOver.refl
-          (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p)
+          (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p)
         (((algebraicSpaceStackMap.{u, w} B S hS hX' hX
           (Space.reducedClosedSubspace B S hS X hX _ hZ).ι).hom ≫ a.hom) ≫ f.hom ≫ e.hom) =
         (Space.reducedClosedSubspace B S hS X hX _ hZ).ι ≫ i ≫ p := by
       rw [representingMap_congr_twoIso B S hS
         (𝒜 := (algebraicSpaceStack.{u, w} B S hS _ hX').val)
-        (𝒞 := (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val) _ _
+        (𝒞 := (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val) _ _
         (StacksRepresentableCFG.EquivalenceOver.refl
           (algebraicSpaceStack.{u, w} B S hS _ hX').val.val.p)
         (StacksRepresentableCFG.EquivalenceOver.refl
-          (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p) (α_ _ _ _),
+          (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p) (α_ _ _ _),
         representingMap_comp B S hS (𝒜 := (algebraicSpaceStack.{u, w} B S hS _ hX').val)
           (ℬ := (algebraicSpaceStack.{u, w} B S hS X hX).val)
-          (𝒞 := (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val) _ X (yoneda.obj V)
+          (𝒞 := (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val) _ X (CategoryTheory.yoneda.obj V)
           (StacksRepresentableCFG.EquivalenceOver.refl
             (algebraicSpaceStack.{u, w} B S hS _ hX').val.val.p)
           (StacksRepresentableCFG.EquivalenceOver.refl
             (algebraicSpaceStack.{u, w} B S hS X hX).val.val.p)
           (StacksRepresentableCFG.EquivalenceOver.refl
-            (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p) _
+            (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p) _
           (a.hom ≫ f.hom ≫ e.hom), hg]
       exact congrArg (· ≫ i ≫ p) (representingMap_associatedMap B S hS _ X _)
     exact hrm ▸ hprop.2.2
@@ -898,7 +900,7 @@ theorem isProper_of_discreteExistenceAlong_of_chow
             Space.IsProper B S hS p ∧
             Nonempty (a ≫ f ≅ algebraicSpaceStackMap.{u, w} B S hS hX hY (i ≫ p)))
     {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (h : 𝒰 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
-    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hf : IsFiniteType B S hS f) (hh : IsFiniteType B S hS h) (hsep : IsSeparated B S hS f)
     (hdense : @Dense _ (pointTopology B S hS 𝒳.val) (Set.range (pointsMap B S hS h)))
     (hlift : ValuativeCriterion.DiscreteExistenceAlong B S hS h f) :
@@ -930,7 +932,7 @@ theorem isSeparated_of_discreteUniquenessAlong_of_chow
             Space.IsProper B S hS p ∧
             Nonempty (a ≫ f ≅ algebraicSpaceStackMap.{u, w} B S hS hX hY (i ≫ p)))
     {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (h : 𝒰 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
-    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hf : IsLocallyOfFiniteType B S hS f) (hqs : IsQuasiSeparated B S hS f)
     (hh : IsFiniteType B S hS h)
     (hdense : @Dense _ (pointTopology B S hS 𝒳.val) (Set.range (pointsMap B S hS h)))
@@ -947,3 +949,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

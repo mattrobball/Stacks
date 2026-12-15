@@ -71,11 +71,12 @@ instance.
   supplies the hypothesis of the reduction on a Noetherian scheme.
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.IdealPower
 open Stacks.AlgebraicGeometry.IdealPowerHomColimit
 
@@ -265,3 +266,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

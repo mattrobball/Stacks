@@ -33,6 +33,7 @@ granted the affine case; the hypercohomology `H^i(U, K)` is read on a K-injectiv
   granted the affine case.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_spaceQuasicoherentProp
 attribute [local instance] AlgebraicGeometry.Space.isRightDerivedFunctor_spaceDerivedPushforward
@@ -45,18 +46,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open CategoryTheory.PushforwardMayerVietoris
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isGrothendieckAbelian_modules enoughInjectives_modules
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The cohomology sheaves `H^i(K)` vanish for `i > c`. -/
 abbrev SpaceCohomologyVanishesAbove (X : AlgebraicSpaces B S hS) (c : ℤ)
@@ -295,7 +297,7 @@ theorem coheratorBound_of_isElementaryDistinguishedSquare {W : AlgebraicSpaces B
     (hsq : IsElementaryDistinguishedSquare B S hS W.property U f)
     (hU : CoheratorBoundPushforward DQ U.toFunctor (U.ι ≫ jW.hom))
     (hV : CoheratorBoundPushforward DQ V (f ≫ jW.hom))
-    (hP : CoheratorBoundPushforward DQ (pullback U.ι f) ((pullback.fst U.ι f ≫ U.ι) ≫ jW.hom)) :
+    (hP : CoheratorBoundPushforward DQ (Limits.pullback U.ι f) ((pullback.fst U.ι f ≫ U.ι) ≫ jW.hom)) :
     ∃ N : ℤ, ∀ (b : ℤ) (I : CochainComplex (Modules.{u, u} B S hS W.obj W.property)
         ℤ), I.IsKInjective →
       SectionsAmplitudeLE B S hS W b I →
@@ -336,7 +338,7 @@ theorem coheratorBound_of_isElementaryDistinguishedSquare {W : AlgebraicSpaces B
       (SpaceCohomologyVanishesAbove.biprod
         ((hUc.mono (by omega)) : SpaceCohomologyVanishesAbove B S hS X _ (G.obj A))
         ((hVc.mono (by omega)) : SpaceCohomologyVanishesAbove B S hS X _ (G.obj C)))
-      (G.biprodIsoOfAdditive A C).symm
+      ((CategoryTheory.Functor.biprodIsoOfAdditive G A C)).symm
   have hthd : SpaceCohomologyVanishesAbove B S hS X (b + (max (max NU NV) NP + 1) - 1)
       (G.obj (DerivedCategory.Q.obj ((edsRestrictPushInter B S hS hsq).mapHomologicalComplex
         (ComplexShape.up ℤ) |>.obj I))) :=
@@ -363,7 +365,7 @@ theorem coheratorBound_of_isAffineHom {V : AlgebraicSpaces B S hS} (j : V ⟶ X)
     (hj : IsEtale B S hS j.hom) (haff : IsAffineHom B S hS j.hom)
     (hrep : ∀ E, spaceQuasicoherentProp B S hS V E →
       ∃ (C : CochainComplex (Modules.{u, u} B S hS V.obj V.property) ℤ)
-        (_ : ∀ n, (C.X n).IsQuasicoherentOnSite), Nonempty ((spaceDerivedQ B S hS V).obj C ≅ E))
+        (_ : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (C.X n))), Nonempty ((spaceDerivedQ B S hS V).obj C ≅ E))
     (hB : ∀ (b : ℤ) (I : CochainComplex (Modules.{u, u} B S hS V.obj V.property) ℤ),
         I.IsKInjective →
       SectionsAmplitudeLE B S hS V b I →
@@ -400,7 +402,7 @@ include adj in
 algebraic space `X` whose affine étale objects map to it by affine morphisms there is an integer
 `N` such that `ι(DQ_X(I))` has no cohomology sheaves above degree `b + N` for every K-injective
 `I` of affine amplitude at most `b`. This is the one-sided form of [Stacks, Tag 0CSS]. -/
-theorem exists_coheratorBound_of_affineCase (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_coheratorBound_of_affineCase (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hdiag : ∀ V : SpacesEtale B S hS X, IsAffineSpace B S hS V.obj.left.obj →
@@ -408,7 +410,7 @@ theorem exists_coheratorBound_of_affineCase (hZ : B.Contains (⊤_ Scheme.{u}))
     (haffine : ∀ Y : AlgebraicSpaces B S hS, IsAffineSpace B S hS Y.obj →
       (∀ E, spaceQuasicoherentProp B S hS Y E →
         ∃ (C : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ)
-          (_ : ∀ n, (C.X n).IsQuasicoherentOnSite),
+          (_ : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (C.X n))),
             Nonempty ((spaceDerivedQ B S hS Y).obj C ≅ E)) ∧
       ∀ (b : ℤ) (I : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ), I.IsKInjective →
         SectionsAmplitudeLE B S hS Y b I →
@@ -435,7 +437,7 @@ theorem exists_coheratorBound_of_affineCase (hZ : B.Contains (⊤_ Scheme.{u}))
     · intro W V U f hf hsq _ _ _ _ hU hV hP
       have hV' : CoheratorBoundPushforward DQ V.obj.left.obj (f ≫ W.obj.hom.hom) := by
         rw [hf]; exact hV
-      have hP' : CoheratorBoundPushforward DQ (pullback U.ι f)
+      have hP' : CoheratorBoundPushforward DQ (Limits.pullback U.ι f)
           ((pullback.fst U.ι f ≫ U.ι) ≫ W.obj.hom.hom) := by
         rw [Category.assoc]; exact hP
       obtain ⟨N, hN⟩ := coheratorBound_of_isElementaryDistinguishedSquare adj (W := W.obj.left)
@@ -497,7 +499,7 @@ inclusion has a right adjoint. -/
 theorem isLeftAdjoint_spaceQuasicoherentι_of_forall {X : AlgebraicSpaces B S hS}
     (h : ∀ K, spaceCoreflective B S hS X K) :
     (spaceQuasicoherentProp B S hS X).ι.IsLeftAdjoint :=
-  ((ObjectProperty.isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated
+  ((CategoryTheory.ObjectProperty.isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated
     (spaceQuasicoherentProp B S hS X)).1).2 (eq_top_iff.2 fun K _ => h K)
 
 section TwoSided
@@ -511,7 +513,7 @@ include adj in
 for every object `K` of `D(𝒪_X)` with no cohomology sheaves below degree `a` and represented by a
 K-injective complex of affine amplitude at most `b`, the cohomology sheaves of `ι(DQ_X K)` vanish
 outside `[a, b + N]`. -/
-theorem exists_coheratorBound_twoSided_of_affineCase (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_coheratorBound_twoSided_of_affineCase (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hdiag : ∀ V : SpacesEtale B S hS X, IsAffineSpace B S hS V.obj.left.obj →
@@ -519,7 +521,7 @@ theorem exists_coheratorBound_twoSided_of_affineCase (hZ : B.Contains (⊤_ Sche
     (haffine : ∀ Y : AlgebraicSpaces B S hS, IsAffineSpace B S hS Y.obj →
       (∀ E, spaceQuasicoherentProp B S hS Y E →
         ∃ (C : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ)
-          (_ : ∀ n, (C.X n).IsQuasicoherentOnSite),
+          (_ : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (C.X n))),
             Nonempty ((spaceDerivedQ B S hS Y).obj C ≅ E)) ∧
       ∀ (b : ℤ) (I : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ), I.IsKInjective →
         SectionsAmplitudeLE B S hS Y b I →
@@ -545,3 +547,4 @@ end TwoSided
 end AlgebraicGeometry.Space
 
 end
+end Stacks

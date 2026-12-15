@@ -69,6 +69,7 @@ of the space and ring universes is therefore not available here.  Every `TopCat`
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Limits Opposite Stacks.PresheafOfModules.Pullback
   SemilinearStalk
   Stacks.Sheafify.ModuleStalkTensor InverseImageModules
@@ -394,3 +395,4 @@ end Semilinear
 
 
 end PullbackStalkTensor
+end Stacks

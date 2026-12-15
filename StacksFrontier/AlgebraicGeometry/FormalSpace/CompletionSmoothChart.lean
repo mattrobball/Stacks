@@ -29,13 +29,15 @@ Stacks 0GI9.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] instTopologicalSpaceAdicCompletion'
 
@@ -50,8 +52,8 @@ local instance instIsLinearTopologyAdicCompletion'' {A : Type u} [CommRing A]
     IsLinearTopology (AdicCompletion I A) (AdicCompletion I A) :=
   adicCompletion_isLinearTopology I
 
-variable {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (Spec (.of R)))
-  (s : Spec (.of R) ⟶ S) (I : Ideal R)
+variable {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+  (s : AlgebraicGeometry.Spec (.of R) ⟶ S) (I : Ideal R)
   {C₀ : Type u} [CommRing C₀] [TopologicalSpace C₀] [IsTopologicalRing C₀]
   [IsLinearTopology C₀ C₀]
 
@@ -70,7 +72,7 @@ theorem exists_isPullback_stage_pow (hC₀ : TopologicalRing.IsWeaklyAdmissible 
         (colimit.ι (formalSpectrumDiagram
           (adicQuotientSystem B S hS hR s I I.fg_of_isNoetherianRing))
           (OrderDual.toDual ⟨_, hw⟩))
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map (φ.stageMap
             ⟨b ^ (n + 1), isWeakIdealOfDefinition_pow_of_isAdic hb n.succ_ne_zero⟩ ⟨_, hw⟩ hJK)))
         (formalSpectrumMap hC₀ φ)
@@ -129,33 +131,33 @@ theorem exists_prime_adicCompletion (p : Ideal R) [p.IsPrime] (hp : I ≤ p) :
 omit [IsTopologicalRing C₀] [IsLinearTopology C₀ C₀] in
 /-- The stage maps of a continuous homomorphism into the adic quotient system of `R` are locally
 of finite type, `Spec R ⟶ S` being so. -/
-theorem locallyOfFiniteType_quotientMap_stage [LocallyOfFiniteType s] (E : QuotientSystem B S hS C₀)
+theorem locallyOfFiniteType_quotientMap_stage [AlgebraicGeometry.LocallyOfFiniteType s] (E : QuotientSystem B S hS C₀)
     (φ : ContinuousHom E (adicQuotientSystem B S hS hR s I I.fg_of_isNoetherianRing))
     (J : {J : Ideal C₀ // TopologicalRing.IsWeakIdealOfDefinition J})
     (K : {K : Ideal (AdicCompletion I R) // TopologicalRing.IsWeakIdealOfDefinition K})
     (hJK : J.val ≤ Ideal.comap φ.toRingHom K.val) :
-    LocallyOfFiniteType (Spec.map
+    AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (Ideal.quotientMap K.val φ.toRingHom hJK))) := by
   let ρ : R →+* AdicCompletion I R ⧸ K.val :=
     (Ideal.Quotient.mk K.val).comp (algebraMap R (AdicCompletion I R))
-  let q := Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ.toRingHom hJK))
-  have hover : q ≫ E.overS J = Spec.map (CommRingCat.ofHom ρ) ≫ s := φ.overS J K hJK
-  have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom ρ) ≫ s) := by
-    have : AlgebraicGeometry.IsClosedImmersion (Spec.map (CommRingCat.ofHom ρ)) :=
+  let q := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ.toRingHom hJK))
+  have hover : q ≫ E.overS J = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ s := φ.overS J K hJK
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ s) := by
+    have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ)) :=
       AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
         (adicCompletion_quotient_surjective I I.fg_of_isNoetherianRing ⟨K.val, K.property.1⟩)
     infer_instance
-  have : LocallyOfFiniteType (q ≫ E.overS J) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (q ≫ E.overS J) := by
     rw [hover]
     infer_instance
-  exact locallyOfFiniteType_of_comp q (E.overS J)
+  exact AlgebraicGeometry.locallyOfFiniteType_of_comp q (E.overS J)
 
 omit [IsNoetherianRing R] in
 /-- The image in `R^∧/𝔨` of a prime `q ⊇ 𝔨` of `R^∧` lies over `q ∩ R`. -/
 theorem specMap_quotient_map_eq {K : Ideal (AdicCompletion I R)} (q : Ideal (AdicCompletion I R))
     (hK : K ≤ q) (hq' : (q.map (Ideal.Quotient.mk K)).IsPrime) (v : PrimeSpectrum R)
     (hqv : q.comap (algebraMap R (AdicCompletion I R)) = v.asIdeal) :
-    Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K).comp (algebraMap R (AdicCompletion I R))))
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K).comp (algebraMap R (AdicCompletion I R))))
       (⟨q.map (Ideal.Quotient.mk K), hq'⟩ : PrimeSpectrum _) = v := by
   apply PrimeSpectrum.ext
   change Ideal.comap ((Ideal.Quotient.mk K).comp (algebraMap R (AdicCompletion I R)))
@@ -196,7 +198,7 @@ lifting property at a closed point `v` of `V(I)`, there is `f₀ ∈ R` with `f�
 stage map `Spec (R^∧/bⁿ⁺¹R^∧) ⟶ Spec (C₀/bⁿ⁺¹)` is smooth at every point lying over a point of
 `D(f₀)`. The stage maps are smooth over `v` by the lifting criterion, and the key step
 `Algebra.exists_notMem_forall_smoothAt_quotient_pow` spreads this out. -/
-theorem exists_notMem_forall_smoothAt_stage [LocallyOfFiniteType s] [IsNoetherianRing C₀]
+theorem exists_notMem_forall_smoothAt_stage [AlgebraicGeometry.LocallyOfFiniteType s] [IsNoetherianRing C₀]
     (hC₀ : TopologicalRing.IsWeaklyAdmissible C₀) (E : QuotientSystem B S hS C₀)
     (G : Space.completionSheaf B S hS (yoneda.obj (affineOver B S hS hR s))
       (zeroLocusPoints B S hS hR s I) ⟶ formalSpectrum E)
@@ -215,7 +217,7 @@ theorem exists_notMem_forall_smoothAt_stage [LocallyOfFiniteType s] [IsNoetheria
       (x : PrimeSpectrum (AdicCompletion I R ⧸ (b ^ (n + 1)).map φ.toRingHom)),
       f₀ ∉ (PrimeSpectrum.comap ((Ideal.Quotient.mk _).comp
         (algebraMap R (AdicCompletion I R))) x).asIdeal →
-      InfinitesimalLifting.SmoothAt (Spec.map (CommRingCat.ofHom
+      InfinitesimalLifting.SmoothAt (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.quotientMap ((b ^ (n + 1)).map φ.toRingHom) φ.toRingHom Ideal.le_comap_map))) x := by
   classical
   let : Algebra C₀ (AdicCompletion I R) := φ.toRingHom.toAlgebra
@@ -227,7 +229,7 @@ theorem exists_notMem_forall_smoothAt_stage [LocallyOfFiniteType s] [IsNoetheria
     rw [Ideal.map_le_iff_le_comap]
     intro x hx
     exact hqn _ (hw₀.2 _ (Ideal.mem_map_of_mem _ (by simpa using hx)))
-  have hstage : ∀ n : ℕ, LocallyOfFiniteType (Spec.map (CommRingCat.ofHom
+  have hstage : ∀ n : ℕ, AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.quotientMap ((b ^ (n + 1)).map φ.toRingHom) φ.toRingHom Ideal.le_comap_map))) :=
     fun n => locallyOfFiniteType_quotientMap_stage B S hS hR s I E φ
       ⟨b ^ (n + 1), isWeakIdealOfDefinition_pow_of_isAdic hb n.succ_ne_zero⟩
@@ -235,7 +237,7 @@ theorem exists_notMem_forall_smoothAt_stage [LocallyOfFiniteType s] [IsNoetheria
   have hft : ∀ n : ℕ, Algebra.FiniteType (C₀ ⧸ b ^ (n + 1))
       (AdicCompletion I R ⧸ (b ^ (n + 1)).map (algebraMap C₀ (AdicCompletion I R))) := fun n =>
     RingHom.finiteType_algebraMap.mp
-      ((HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mp (hstage n))
+      ((AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mp (hstage n))
   have hsm : ∀ n : ℕ, have := Algebra.isPrime_map_quotient (Algebra.map_pow_succ_le hq n)
       Algebra.SmoothAt (C₀ ⧸ b ^ (n + 1))
         (AdicCompletion I R ⧸ (b ^ (n + 1)).map (algebraMap C₀ (AdicCompletion I R)))
@@ -292,7 +294,7 @@ private theorem isPullback_comp_of_isIso {C : Type*} [Category C] {P X Y Z W : C
 `Spec (R^∧/bⁿ⁺¹R^∧) ⟶ Spec (C₀/bⁿ⁺¹)` is smooth at every point over `u`, then `G = Spf φ` has the
 lifting property at `u`: a section of `Spf C₀` over an Artinian `Spec D'` factors through a stage
 (Tag 0AIA), hence through some `Spec (C₀/bⁿ⁺¹)`, and the base change over it is the stage map. -/
-theorem liftsAtCompletion_of_forall_smoothAt_stage [LocallyOfFiniteType s] [IsNoetherianRing C₀]
+theorem liftsAtCompletion_of_forall_smoothAt_stage [AlgebraicGeometry.LocallyOfFiniteType s] [IsNoetherianRing C₀]
     (hC₀ : TopologicalRing.IsWeaklyAdmissible C₀) (E : QuotientSystem B S hS C₀)
     (G : Space.completionSheaf B S hS (yoneda.obj (affineOver B S hS hR s))
       (zeroLocusPoints B S hS hR s I) ⟶ formalSpectrum E)
@@ -307,7 +309,7 @@ theorem liftsAtCompletion_of_forall_smoothAt_stage [LocallyOfFiniteType s] [IsNo
     (u : PrimeSpectrum R)
     (hsm : ∀ (n : ℕ) (x : PrimeSpectrum (AdicCompletion I R ⧸ (b ^ (n + 1)).map φ.toRingHom)),
       PrimeSpectrum.comap ((Ideal.Quotient.mk _).comp (algebraMap R (AdicCompletion I R))) x = u →
-      InfinitesimalLifting.SmoothAt (Spec.map (CommRingCat.ofHom
+      InfinitesimalLifting.SmoothAt (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.quotientMap ((b ^ (n + 1)).map φ.toRingHom) φ.toRingHom Ideal.le_comap_map))) x) :
     LiftsAtCompletion B S hS (affineOver B S hS hR s) (zeroLocusPoints B S hS hR s I)
       (formalSpectrum E) G u := by
@@ -315,27 +317,27 @@ theorem liftsAtCompletion_of_forall_smoothAt_stage [LocallyOfFiniteType s] [IsNo
   intro D' D φ' hφ' hloc hD hD' t α hα hpt _ ha z hz
   have := hloc
   let 𝒥 := BigFppfOver.topology B S hS
-  let sY := Sheaf.sheafifiedYoneda 𝒥
+  let sY := CategoryTheory.Sheaf.sheafifiedYoneda 𝒥
   let incl := BigAffineFppf.inclusion B S hS
   -- the section `z` factors through a stage `Spec (C₀/bⁿ⁺¹)`
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj (affineOver B S hS hD' t)) :=
-    inferInstanceAs (CompactSpace (Spec (.of D')))
+    inferInstanceAs (CompactSpace (AlgebraicGeometry.Spec (.of D')))
   obtain ⟨I₀, p, hp⟩ := exists_factorsThroughStage_of_compactSpace hC₀.1 E
-    (affineOver B S hS hD' t) inferInstance ((Sheaf.sectionEquiv 𝒥).symm z)
+    (affineOver B S hS hD' t) inferInstance ((CategoryTheory.Sheaf.sectionEquiv 𝒥).symm z)
   obtain ⟨n, hn⟩ := exists_pow_succ_le_of_isAdic hb I₀
   let J : { J : Ideal C₀ // TopologicalRing.IsWeakIdealOfDefinition J } :=
     ⟨b ^ (n + 1), isWeakIdealOfDefinition_pow_of_isAdic hb n.succ_ne_zero⟩
   have hJI : OrderDual.toDual I₀ ⟶ OrderDual.toDual J := homOfLE hn
   let tY : affineOver B S hS hD' t ⟶ incl.obj (E.stage J) := p ≫ incl.map (E.diagram.map hJI)
-  have hzt : z = Sheaf.sectionEquiv 𝒥 (sY.map tY ≫
+  have hzt : z = CategoryTheory.Sheaf.sectionEquiv 𝒥 (sY.map tY ≫
       colimit.ι (formalSpectrumDiagram E) (OrderDual.toDual J)) := by
     have hw := colimit.w (formalSpectrumDiagram E) hJI
     have e : sY.map tY ≫ colimit.ι (formalSpectrumDiagram E) (OrderDual.toDual J) =
-        (Sheaf.sectionEquiv 𝒥).symm z := by
+        (CategoryTheory.Sheaf.sectionEquiv 𝒥).symm z := by
       refine ((congrArg (· ≫ _) (sY.map_comp _ _)).trans (Category.assoc _ _ _)).trans ?_
       exact (congrArg (sY.map p ≫ ·) hw).trans hp
     rw [e]
-    exact (Equiv.apply_symm_apply (Sheaf.sectionEquiv 𝒥) z).symm
+    exact (Equiv.apply_symm_apply (CategoryTheory.Sheaf.sectionEquiv 𝒥) z).symm
   -- the base change of `G` over that stage
   obtain ⟨hw, hJK, hsq⟩ := exists_isPullback_stage_pow B S hS hR s I hC₀ E φ hwA htaut hb n
   let Dq := adicQuotientSystem B S hS hR s I I.fg_of_isNoetherianRing
@@ -353,8 +355,8 @@ theorem liftsAtCompletion_of_forall_smoothAt_stage [LocallyOfFiniteType s] [IsNo
     exact isPullback_comp_of_isIso cmp hsq
   have : AlgebraicGeometry.IsLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj (incl.obj (E.stage J))) :=
-    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (Spec (.of (C₀ ⧸ J.val))))
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (incl.map (φ.stageMap J K hJK))) :=
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (C₀ ⧸ J.val))))
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (incl.map (φ.stageMap J K hJK))) :=
     locallyOfFiniteType_quotientMap_stage B S hS hR s I E φ J K hJK
   exact exists_lift_of_isPullback_of_smoothAt B S hS (c := quotientStageToAffine B S hS hR s I Dq
     hDq K) hpb (fun αs => exists_presheafSection_eq_stage B S hS hR s I K αs) u
@@ -386,7 +388,7 @@ theorem le_asIdeal_comap_of_isOpen (K : Ideal (AdicCompletion I R))
 /-- **The lifting property everywhere gives smoothness (affine case).** If `G : V_{/V(I)} ⟶ Spf C₀`
 is representable by algebraic spaces and has the lifting property at every point of
 `V(I) ⊆ Spec R`, then `G` is smooth. -/
-theorem hasPropertyULift_isSmoothULift_of_forall_liftsAtCompletion [LocallyOfFiniteType s]
+theorem hasPropertyULift_isSmoothULift_of_forall_liftsAtCompletion [AlgebraicGeometry.LocallyOfFiniteType s]
     [IsNoetherianRing C₀] (hC₀ : TopologicalRing.IsAdic C₀) (E : QuotientSystem B S hS C₀)
     {Z : Set (Space.points B S hS (yoneda.obj (affineOver B S hS hR s)))}
     (hZ : Z = zeroLocusPoints B S hS hR s I)
@@ -406,7 +408,7 @@ theorem hasPropertyULift_isSmoothULift_of_forall_liftsAtCompletion [LocallyOfFin
   obtain ⟨hw, hJK, hsq⟩ := exists_isPullback_stage_pow B S hS hR s I hC₀.isWeaklyAdmissible E φ hwA
     htaut hb n
   let 𝒥 := BigFppfOver.topology B S hS
-  let sY := Sheaf.sheafifiedYoneda 𝒥
+  let sY := CategoryTheory.Sheaf.sheafifiedYoneda 𝒥
   let incl := BigAffineFppf.inclusion B S hS
   let J' : { J : Ideal C₀ // TopologicalRing.IsWeakIdealOfDefinition J } :=
     ⟨b ^ (n + 1), isWeakIdealOfDefinition_pow_of_isAdic hb n.succ_ne_zero⟩
@@ -431,23 +433,23 @@ omit [IsNoetherianRing R] in
 /-- The preimage of `V(I)` under the map of represented presheaves induced by `R → R'` is
 `V(IR')`. -/
 private theorem preimage_zeroLocusPoints_affineOverHom {R' : Type u} [CommRing R']
-    [Algebra R R'] (hR' : B.Contains (Spec (.of R'))) :
+    [Algebra R R'] (hR' : B.Contains (AlgebraicGeometry.Spec (.of R'))) :
     Space.pointsMap B S hS
-        (yoneda.obj (affineOver B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ s)))
-        (yoneda.map (affineOverHom B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ s)
-          (V := affineOver B S hS hR s) (Spec.map (CommRingCat.ofHom (algebraMap R R'))) rfl)) ⁻¹'
+        (yoneda.obj (affineOver B S hS hR' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ s)))
+        (yoneda.map (affineOverHom B S hS hR' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ s)
+          (V := affineOver B S hS hR s) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R'))) rfl)) ⁻¹'
       zeroLocusPoints B S hS hR s I =
       zeroLocusPoints B S hS hR' _ (I.map (algebraMap R R')) := by
   rw [zeroLocusPoints_eq_preimage_pointsToScheme, zeroLocusPoints_eq_preimage_pointsToScheme]
   ext x
   change Space.pointsToScheme B S hS (affineOver B S hS hR s)
       (Space.pointsMap B S hS
-        (yoneda.obj (affineOver B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ s)))
-        (yoneda.map (affineOverHom B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ s)
-          (V := affineOver B S hS hR s) (Spec.map (CommRingCat.ofHom (algebraMap R R'))) rfl)) x)
+        (yoneda.obj (affineOver B S hS hR' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ s)))
+        (yoneda.map (affineOverHom B S hS hR' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ s)
+          (V := affineOver B S hS hR s) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R'))) rfl)) x)
       ∈ PrimeSpectrum.zeroLocus (I : Set R) ↔
     Space.pointsToScheme B S hS
-        (affineOver B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ s)) x ∈
+        (affineOver B S hS hR' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ s)) x ∈
       PrimeSpectrum.zeroLocus (I.map (algebraMap R R') : Set R')
   rw [Space.pointsToScheme_pointsMap]
   change I ≤ Ideal.comap (algebraMap R R') _ ↔ I.map (algebraMap R R') ≤ _
@@ -459,7 +461,7 @@ algebraic spaces with the lifting property at a point `v ∈ V(I)`. Then there i
 neighbourhood `D(f₀)` of `v` such that `G` restricted to the completion of `D(f₀)` is smooth: the
 stage maps are smooth over `D(f₀)` (`exists_notMem_forall_smoothAt_stage`), so `G` has the lifting
 property at every point of `D(f₀)`, hence so has its restriction, which is therefore smooth. -/
-theorem exists_isOpenImmersion_smooth_of_liftsAtCompletion_affine [LocallyOfFiniteType s]
+theorem exists_isOpenImmersion_smooth_of_liftsAtCompletion_affine [AlgebraicGeometry.LocallyOfFiniteType s]
     [IsNoetherianRing C₀] (hC₀ : TopologicalRing.IsAdic C₀) (E : QuotientSystem B S hS C₀)
     (G : Space.completionSheaf B S hS (yoneda.obj (affineOver B S hS hR s))
       (zeroLocusPoints B S hS hR s I) ⟶ formalSpectrum E)
@@ -468,7 +470,7 @@ theorem exists_isOpenImmersion_smooth_of_liftsAtCompletion_affine [LocallyOfFini
     (hlift : I ≤ v.asIdeal → LiftsAtCompletion B S hS (affineOver B S hS hR s)
       (zeroLocusPoints B S hS hR s I) (formalSpectrum E) G v) :
     ∃ (U : BigFppfOver B S hS) (j : U ⟶ affineOver B S hS hR s),
-      IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) ∧
       v ∈ Set.range ((BigFppfOver.toScheme B S hS).map j) ∧
       ∃ hrep, Space.HasPropertyULift.{u + 1} B S hS
         (fun _ _ a ↦ Space.IsSmoothULift.{u + 1} B S hS a.hom)
@@ -491,15 +493,15 @@ theorem exists_isOpenImmersion_smooth_of_liftsAtCompletion_affine [LocallyOfFini
   let Rf := Localization.Away f₀
   have : IsNoetherianRing Rf := IsLocalization.isNoetherianRing (Submonoid.powers f₀) Rf
     inferInstance
-  let ι : Spec (.of Rf) ⟶ Spec (.of R) := Spec.map (CommRingCat.ofHom (algebraMap R Rf))
-  have : IsOpenImmersion ι := Scheme.isOpenImmersion_SpecMap_localizationAway (R := .of R) f₀
-  have hRf : B.Contains (Spec (.of Rf)) :=
+  let ι : AlgebraicGeometry.Spec (.of Rf) ⟶ AlgebraicGeometry.Spec (.of R) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Rf))
+  have : AlgebraicGeometry.IsOpenImmersion ι := AlgebraicGeometry.Scheme.isOpenImmersion_SpecMap_localizationAway (R := .of R) f₀
+  have hRf : B.Contains (AlgebraicGeometry.Spec (.of Rf)) :=
     lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact ι) hR
   let s' := ι ≫ s
   let j : affineOver B S hS hRf s' ⟶ affineOver B S hS hR s :=
     affineOverHom B S hS hRf s' (V := affineOver B S hS hR s) ι rfl
-  have : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) :=
-    inferInstanceAs (IsOpenImmersion ι)
+  have : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) :=
+    inferInstanceAs (AlgebraicGeometry.IsOpenImmersion ι)
   let I' := I.map (algebraMap R Rf)
   have hT' : Space.pointsMap B S hS (yoneda.obj (affineOver B S hS hRf s')) (yoneda.map j) ⁻¹'
       zeroLocusPoints B S hS hR s I = zeroLocusPoints B S hS hRf s' I' :=
@@ -523,3 +525,4 @@ theorem exists_isOpenImmersion_smooth_of_liftsAtCompletion_affine [LocallyOfFini
       exact hIu (Ideal.mem_map_of_mem _ hi)
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

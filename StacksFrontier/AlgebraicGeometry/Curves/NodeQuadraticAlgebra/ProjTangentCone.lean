@@ -527,7 +527,7 @@ theorem normalizationFibreEquivChart
     intro hz
     apply e.ne_zero ⟨1⟩
     rw [hy, show y = 0 from Subtype.ext hz, map_zero]
-  have : IsReduced A := hA.2.1
+  have : _root_.IsReduced A := hA.2.1
   have hyr := mem_nonZeroDivisors_of_maximalIdeal_sq_eq_span_mul y.val hy0 hm
   let Q := FractionRing A
   let u : Qˣ := (IsLocalization.map_units Q (⟨y.val, hyr⟩ : nonZeroDivisors A)).unit
@@ -540,7 +540,7 @@ theorem normalizationFibreEquivChart
   let : Algebra (ResidueField A) (B ⧸ J) := residueFieldAlgebraQuotient
   obtain ⟨eB⟩ := stableIdealQuotient_fibre_equiv_adjoinRoot x y u hu hm' hinj
     e hx hy a b c ha hrelation
-  have : IsReduced (AdjoinRoot (Polynomial.C (residue A a) * Polynomial.X ^ 2 +
+  have : _root_.IsReduced (AdjoinRoot (Polynomial.C (residue A a) * Polynomial.X ^ 2 +
     Polynomial.C (residue A b) * Polynomial.X + Polynomial.C (residue A c))) :=
     isReduced_adjoinRoot_quadratic _ _ _
       (by simpa only [map_sub, map_mul, map_pow, map_ofNat] using hdisc)

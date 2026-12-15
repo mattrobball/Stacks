@@ -64,7 +64,7 @@ statements below carry no instance hypothesis beyond the ringed site itself.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open AlgebraicGeometry Stacks.Cohomology.SiteModules
+open _root_.Stacks.AlgebraicGeometry Stacks.Cohomology.SiteModules
 
 namespace Stacks.Cohomology.DerivedGlobalSections
 
@@ -127,9 +127,9 @@ public theorem isDerivedLimit_map_derivedGlobalSections :
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
     (L : DerivedCategory
       (SheafOfModules.{max u v w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (_ : IsDerivedLimit K L),
+    (_ : CategoryTheory.Pretriangulated.IsDerivedLimit K L),
     ∃ h : HasProduct (fun n : ℕ ↦ (derivedGlobalSections.{u, v, w, z} X).obj (K.obj ⟨n⟩)),
-      @IsDerivedLimit
+      @CategoryTheory.Pretriangulated.IsDerivedLimit
         (DerivedCategory (ModuleCat.{max u v w z}
           (RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)))
         _ _ _ _ _ _ (K ⋙ derivedGlobalSections.{u, v, w, z} X) h
@@ -270,9 +270,9 @@ public theorem isDerivedLimit_map_derivedSections :
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
     (L : DerivedCategory
       (SheafOfModules.{max u v w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (_ : IsDerivedLimit K L),
+    (_ : CategoryTheory.Pretriangulated.IsDerivedLimit K L),
     ∃ h : HasProduct (fun n : ℕ ↦ (derivedSections.{u, v, w, z} X U).obj (K.obj ⟨n⟩)),
-      @IsDerivedLimit
+      @CategoryTheory.Pretriangulated.IsDerivedLimit
         (DerivedCategory
           (ModuleCat.{max u v w z} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U)))
         _ _ _ _ _ _ (K ⋙ derivedSections.{u, v, w, z} X U) h

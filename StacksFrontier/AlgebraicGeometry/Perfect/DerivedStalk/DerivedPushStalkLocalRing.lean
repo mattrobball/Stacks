@@ -90,34 +90,36 @@ further spelling change.
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.PerfectComplexTriangles
 
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {Z X : Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (z : Z)
+variable {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (z : Z)
 
 /-- Pushforward of sheaves of modules along a morphism of schemes is additive.  This is
 `Stacks.ClosedImmersion.additive_modulePushforward` re-seated at the `Scheme.Modules` spelling;
 see the implementation notes. -/
 local instance additive_schemeModulesPushforward :
-    (Scheme.Modules.pushforward i).Additive :=
+    (AlgebraicGeometry.Scheme.Modules.pushforward i).Additive :=
   inferInstanceAs (modulePushforward i.toLRSHom.toShHom).Additive
 
 /-- Pushforward of sheaves of modules along a morphism of schemes is left exact.  This is
 `Stacks.ClosedImmersion.preservesFiniteLimits_modulePushforward` re-seated at the
 `Scheme.Modules` spelling. -/
 local instance preservesFiniteLimits_schemeModulesPushforward :
-    PreservesFiniteLimits (Scheme.Modules.pushforward i) :=
+    PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pushforward i) :=
   inferInstanceAs (PreservesFiniteLimits (modulePushforward i.toLRSHom.toShHom))
 
 /-- **The derived stalk of `Ri_*` on the image, over the local rings.**  For a closed immersion
@@ -137,7 +139,7 @@ def derivedPushStalkFunctorIso :
           (i.toLRSHom.toShHom.hom.stalkMap z).hom).mapDerivedCategory :=
   Functor.isoWhiskerRight
       (Stacks.ClosedImmersion.derivedPushforwardIsoMapDerivedCategoryOfSchemes i) _ ≪≫
-    (mapDerivedCategoryCompIso (Scheme.Modules.pushforward i)
+    (mapDerivedCategoryCompIso (AlgebraicGeometry.Scheme.Modules.pushforward i)
       (Stacks.ModuleSkyscraper.modulesStalkFunctor X (i.base z))).symm ≪≫
     mapDerivedCategoryIsoOfNatIso _ _
       (AlgebraicGeometry.pushStalkFunctorIso i z
@@ -154,10 +156,10 @@ theorem derivedPushStalkFunctorIso_eq :
       Functor.isoWhiskerRight
           (Stacks.ClosedImmersion.derivedPushforwardIsoMapDerivedCategoryOfSchemes i)
           (derivedStalkFunctor (i.toLRSHom.toShHom.hom.base z)) ≪≫
-        (mapDerivedCategoryCompIso (Scheme.Modules.pushforward i)
+        (mapDerivedCategoryCompIso (AlgebraicGeometry.Scheme.Modules.pushforward i)
           (Stacks.ModuleSkyscraper.modulesStalkFunctor X (i.base z))).symm ≪≫
         mapDerivedCategoryIsoOfNatIso
-            (Scheme.Modules.pushforward i ⋙
+            (AlgebraicGeometry.Scheme.Modules.pushforward i ⋙
               Stacks.ModuleSkyscraper.modulesStalkFunctor X (i.base z))
             (Stacks.ModuleSkyscraper.modulesStalkFunctor Z z ⋙
               ModuleCat.restrictScalars.{u, u, u} (i.stalkMap z).hom)
@@ -175,10 +177,10 @@ theorem derivedPushStalkFunctorIso_hom_app (K : DerivedCategory Z.Modules) :
       (derivedStalkFunctor (i.toLRSHom.toShHom.hom.base z)).map
           ((Stacks.ClosedImmersion.derivedPushforwardIsoMapDerivedCategoryOfSchemes i).hom.app
             K) ≫
-        (mapDerivedCategoryCompIso (Scheme.Modules.pushforward i)
+        (mapDerivedCategoryCompIso (AlgebraicGeometry.Scheme.Modules.pushforward i)
             (Stacks.ModuleSkyscraper.modulesStalkFunctor X (i.base z))).inv.app K ≫
         (mapDerivedCategoryIsoOfNatIso
-            (Scheme.Modules.pushforward i ⋙
+            (AlgebraicGeometry.Scheme.Modules.pushforward i ⋙
               Stacks.ModuleSkyscraper.modulesStalkFunctor X (i.base z))
             (Stacks.ModuleSkyscraper.modulesStalkFunctor Z z ⋙
               ModuleCat.restrictScalars.{u, u, u} (i.stalkMap z).hom)
@@ -196,13 +198,13 @@ theorem derivedPushStalkFunctorIso_hom_app_Q (P : CochainComplex Z.Modules ℤ) 
           ((Stacks.ClosedImmersion.derivedPushforwardIsoMapDerivedCategoryOfSchemes i).hom.app
             (DerivedCategory.Q.obj P)) ≫
         ((Stacks.ModuleSkyscraper.modulesStalkFunctor X (i.base z)).mapDerivedCategory.map
-              ((Scheme.Modules.pushforward i).mapDerivedCategoryFactors.hom.app P) ≫
+              ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategoryFactors.hom.app P) ≫
             (Stacks.ModuleSkyscraper.modulesStalkFunctor X
                 (i.base z)).mapDerivedCategoryFactors.hom.app
-              (((Scheme.Modules.pushforward i).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
-            (Scheme.Modules.pushforward i ⋙ Stacks.ModuleSkyscraper.modulesStalkFunctor X
+              (((AlgebraicGeometry.Scheme.Modules.pushforward i).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
+            (AlgebraicGeometry.Scheme.Modules.pushforward i ⋙ Stacks.ModuleSkyscraper.modulesStalkFunctor X
                 (i.base z)).mapDerivedCategoryFactors.inv.app P) ≫
-          ((Scheme.Modules.pushforward i ⋙ Stacks.ModuleSkyscraper.modulesStalkFunctor X
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i ⋙ Stacks.ModuleSkyscraper.modulesStalkFunctor X
                 (i.base z)).mapDerivedCategoryFactors.hom.app P ≫
               DerivedCategory.Q.map
                 ((NatIso.mapHomologicalComplex
@@ -232,3 +234,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

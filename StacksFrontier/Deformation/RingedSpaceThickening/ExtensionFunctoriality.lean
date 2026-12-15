@@ -88,9 +88,10 @@ hypotheses dropped.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.Thickenings
@@ -149,8 +150,8 @@ noncomputable def pushoutExtension (i : X ⟶ X₂)
       ((modulePushforward i).obj K₂) 0) :
     CategoryTheory.Abelian.YonedaExtension ((modulePushforward i).obj F)
       ((modulePushforward i).obj K₁) 0 :=
-  Abelian.shortExactYonedaExtension
-    (Abelian.pushoutShortComplex_shortExact (Abelian.YonedaExtension.shortExact E)
+  CategoryTheory.Abelian.shortExactYonedaExtension
+    (CategoryTheory.Abelian.pushoutShortComplex_shortExact (CategoryTheory.Abelian.YonedaExtension.shortExact E)
       ((modulePushforward i).map k))
 
 /-- The injection of the middle term of an extension into the middle term of its pushout along
@@ -178,8 +179,8 @@ theorem pushoutExtensionInl_comp_g (i : X ⟶ X₂)
     (E : CategoryTheory.Abelian.YonedaExtension ((modulePushforward i).obj F)
       ((modulePushforward i).obj K₂) 0) :
     pushoutExtensionInl i F K₁ K₂ k E ≫ (pushoutExtension i F K₁ K₂ k E).g = E.g :=
-  Abelian.inl_pushoutShortComplex_g
-    (ShortComplex.mk E.f E.g (Abelian.YonedaExtension.comp_eq_zero E))
+  CategoryTheory.Abelian.inl_pushoutShortComplex_g
+    (ShortComplex.mk E.f E.g (CategoryTheory.Abelian.YonedaExtension.comp_eq_zero E))
     ((modulePushforward i).map k)
 
 /-- The data of Tag 08L5 relating an extension to its pushout along `k : 𝒦₂ ⟶ 𝒦₁`: the same
@@ -213,12 +214,12 @@ noncomputable def pushoutCompatibleMap (i : X ⟶ X₂)
       ((modulePushforward i).obj K₂) 0) :
     ExtensionPair.CompatibleMap (pushoutExtensionPair i F K₁ K₂ hi k E) where
   hom := pushout.inl E.f ((modulePushforward i).map k)
-  kernel_commutes := Abelian.f_comp_pushout_inl
-    (ShortComplex.mk E.f E.g (Abelian.YonedaExtension.comp_eq_zero E))
+  kernel_commutes := CategoryTheory.Abelian.f_comp_pushout_inl
+    (ShortComplex.mk E.f E.g (CategoryTheory.Abelian.YonedaExtension.comp_eq_zero E))
     ((modulePushforward i).map k)
   quotient_commutes :=
-    (Abelian.inl_pushoutShortComplex_g
-        (ShortComplex.mk E.f E.g (Abelian.YonedaExtension.comp_eq_zero E))
+    (CategoryTheory.Abelian.inl_pushoutShortComplex_g
+        (ShortComplex.mk E.f E.g (CategoryTheory.Abelian.YonedaExtension.comp_eq_zero E))
         ((modulePushforward i).map k)).trans
       (show E.g = E.g ≫ (modulePushforward i).map (𝟙 F) by
         rw [(modulePushforward i).map_id, Category.comp_id])
@@ -232,8 +233,8 @@ theorem isPushout_pushoutExtension (i : X ⟶ X₂)
       ((modulePushforward i).obj K₂) 0) :
     IsPushout E.f ((modulePushforward i).map k)
       (pushoutCompatibleMap i F K₁ K₂ hi k E).hom (pushoutExtension i F K₁ K₂ k E).f :=
-  Abelian.isPushout_pushoutShortComplex
-    (ShortComplex.mk E.f E.g (Abelian.YonedaExtension.comp_eq_zero E))
+  CategoryTheory.Abelian.isPushout_pushoutShortComplex
+    (ShortComplex.mk E.f E.g (CategoryTheory.Abelian.YonedaExtension.comp_eq_zero E))
     ((modulePushforward i).map k)
 
 /-- The canonical map of Tag 08L4 of the pushout extension is the canonical map of the given
@@ -282,3 +283,4 @@ theorem firstOrderExtensionAction_pushoutExtension_eq_of_compatible
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

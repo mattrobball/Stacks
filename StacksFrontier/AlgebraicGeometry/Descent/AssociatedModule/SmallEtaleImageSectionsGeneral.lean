@@ -59,15 +59,17 @@ coefficient sheaf without transport.
 * [Stacks Project, Tag 03WT](https://stacks.math.columbia.edu/tag/03WT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The presheaf of commutative rings `(h : V → S) ↦ 𝒢(h(V))` on the small étale site of
 `S`**, for `𝒢` a sheaf of commutative rings on the small Zariski site of `S`: the sections of
@@ -87,7 +89,7 @@ public theorem imageSectionsPresheafOf_obj
 
 /-- At the structure sheaf the general image-sections presheaf is `imageSectionsPresheaf`. -/
 public theorem imageSectionsPresheafOf_zariskiCommRingSheaf :
-    imageSectionsPresheafOf B S hS S.zariskiCommRingSheaf = imageSectionsPresheaf B S hS := rfl
+    imageSectionsPresheafOf B S hS (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S) = imageSectionsPresheaf B S hS := rfl
 
 /-- The functoriality of `(h : V → S) ↦ 𝒢(h(V))` in the coefficient sheaf `𝒢`. -/
 public def imageSectionsPresheafMapOf
@@ -130,7 +132,7 @@ public noncomputable def imageSectionsToInverseImageOf
 
 /-- At the structure sheaf the general comparison map is `imageSectionsToInverseImage`. -/
 public theorem imageSectionsToInverseImageOf_zariskiCommRingSheaf :
-    imageSectionsToInverseImageOf B S hS S.zariskiCommRingSheaf
+    imageSectionsToInverseImageOf B S hS (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)
       = imageSectionsToInverseImage B S hS := rfl
 
 /-- **`ε⁻¹𝒢` is a sheafification of `(h : V → S) ↦ 𝒢(h(V))`, injective half:** the comparison
@@ -190,3 +192,4 @@ public theorem imageSectionsToInverseImageOf_app_apply_naturality
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

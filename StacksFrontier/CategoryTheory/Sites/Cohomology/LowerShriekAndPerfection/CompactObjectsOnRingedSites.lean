@@ -98,8 +98,8 @@ private lemma bijective_directSumDesc {ι : Type u} [DecidableEq ι]
 quasi-compact: morphisms out of it are the sections over `U`, and those commute with direct
 sums by Stacks 0935. -/
 private lemma isCompactObject_extensionByZeroUnit (U : X.C)
-    (hU : X.J.IsQuasiCompactObject U) :
-    IsCompactObject.{max u v w m}
+    (hU : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J U)) :
+    CategoryTheory.IsCompactObject.{max u v w m}
       (extensionByZeroUnit.{v, u, w, m} X.J (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U) := by
   constructor
   intro I _ E _
@@ -145,16 +145,16 @@ quasi-compact `U` and a section of `M` over `U` surjects onto `M`, because the c
 hypothesis lets any two maps out of the sum that agree after composition be compared locally. -/
 private lemma exists_epi_sigma_extensionByZeroUnit
     (hqc : ∀ U : X.C, ∃ 𝒰 : PreZeroHypercover.{max u v} U,
-      𝒰.sieve₀ ∈ X.J U ∧ ∀ i, X.J.IsQuasiCompactObject (𝒰.X i))
+      𝒰.sieve₀ ∈ X.J U ∧ ∀ i, (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J (𝒰.X i)))
     (M : SheafOfModules.{max u v w m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     ∃ (I : Type (max u v w m))
       (E : I → SheafOfModules.{max u v w m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)),
-      (∀ i, E i ∈ Set.range fun U : {U : X.C // X.J.IsQuasiCompactObject U} =>
+      (∀ i, E i ∈ Set.range fun U : {U : X.C // (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J) U} =>
         extensionByZeroUnit.{v, u, w, m} X.J (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U.val) ∧
       ∃ f : (∐ E) ⟶ M, Epi f := by
   classical
   let I : Type (max u v w m) :=
-    Σ U : {U : X.C // X.J.IsQuasiCompactObject U}, M.val.obj (op U.val)
+    Σ U : {U : X.C // (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J) U}, M.val.obj (op U.val)
   let U : I → X.C := fun i => i.1.val
   let E : I → SheafOfModules.{max u v w m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
     fun i => extensionByZeroUnit.{v, u, w, m} X.J (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (U i)
@@ -206,25 +206,25 @@ complex whose terms are finite direct sums of the modules `j_{U!} O_U` for quasi
 @[stacks 094C]
 public theorem exists_retract_finiteComplex_extensionByZero_of_isCompactObject
     (hqc : ∀ U : X.C, ∃ 𝒰 : PreZeroHypercover.{max u v} U,
-      𝒰.sieve₀ ∈ X.J U ∧ ∀ i, X.J.IsQuasiCompactObject (𝒰.X i))
+      𝒰.sieve₀ ∈ X.J U ∧ ∀ i, (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J (𝒰.X i)))
     (K : DerivedCategory
       (SheafOfModules.{max u v w m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    [IsCompactObject.{max u v w m} K] :
+    [CategoryTheory.IsCompactObject.{max u v w m} K] :
     ∃ (L : CochainComplex
         (SheafOfModules.{max u v w m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
       (a b : ℤ),
       L.IsStrictlyGE a ∧ L.IsStrictlyLE b ∧
       (∀ i : ℤ, ∃ (n : ℕ) (U : Fin n → X.C),
-        (∀ j, X.J.IsQuasiCompactObject (U j)) ∧
+        (∀ j, (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J (U j))) ∧
         Nonempty (L.X i ≅ ∐ fun j : Fin n ↦
           extensionByZeroUnit.{v, u, w, m} X.J
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (U j))) ∧
       Nonempty (Retract K (DerivedCategory.Q.obj L)) := by
   let generators :
       Set (SheafOfModules.{max u v w m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
-    Set.range fun U : {U : X.C // X.J.IsQuasiCompactObject U} =>
+    Set.range fun U : {U : X.C // (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J) U} =>
       extensionByZeroUnit.{v, u, w, m} X.J (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U.val
-  have hcompact : ∀ E ∈ generators, IsCompactObject.{max u v w m} E := by
+  have hcompact : ∀ E ∈ generators, CategoryTheory.IsCompactObject.{max u v w m} E := by
     rintro E ⟨⟨U, hU⟩, rfl⟩
     exact isCompactObject_extensionByZeroUnit.{u, v, w, m} X U hU
   let _ : IsGrothendieckAbelian.{max u v w m}

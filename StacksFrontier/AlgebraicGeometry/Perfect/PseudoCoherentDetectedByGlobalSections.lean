@@ -52,9 +52,10 @@ spelling that criterion uses.
 * [Stacks Project, Tag 064Q](https://stacks.math.columbia.edu/tag/064Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Cohomology.ModuleSections
 open Stacks.SheafOfModules
 
@@ -85,12 +86,13 @@ public theorem isZero_homology_of_isPseudoCoherent {R : Type u} [Ring R]
 end StacksDraft.PseudoCoherence
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Vanishing of the Ext groups against a perfect generator -/
 
 section Objective
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}}
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
   [HasSheafify (Opens.grothendieckTopology X.toPresheafedSpace.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology X.toPresheafedSpace.carrier).WEqualsLocallyBijective
     AddCommGrpCat.{u}]
@@ -104,8 +106,8 @@ private theorem isZero_homology_mapDerivedCategory_of_isPseudoCoherent
       ((forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).mapDerivedCategory.obj M)) := by
   obtain ⟨b, hb⟩ := StacksDraft.PseudoCoherence.isZero_homology_of_isPseudoCoherent hM
   refine ⟨b, fun i hi => ?_⟩
-  have hiso := ((forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).mapDerivedCategoryHomologyIso
-    i).app M
+  have hiso := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u})
+    i)).app M
   exact hiso.isZero_iff.2
     (Functor.map_isZero (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}) (hb i hi))
 
@@ -140,7 +142,7 @@ sufficiently large degrees and the forgetful functor to abelian groups is exact,
 `H^i(X, G^∨ ⊗^L_{𝒪_X} K)` vanishes for `i ≫ 0`; that is condition (5) of Stacks 0GEN, whose
 equivalence with conditions (3) and (2) gives the two assertions. -/
 public theorem eventually_subsingleton_ext_of_derivedGlobalSections_isPseudoCoherent
-    (f : X ⟶ Spec (CommRingCat.of A))
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
     (hqc : CompactSpace X) (hqs : QuasiSeparatedSpace X)
     (G K : DerivedCategory (StructureSheafModules X.sheaf))
     (hG : (ringedSite X.sheaf).IsPerfect G)
@@ -154,11 +156,11 @@ public theorem eventually_subsingleton_ext_of_derivedGlobalSections_isPseudoCohe
       (ringedSite X.sheaf).IsPerfect E →
         StacksDraft.PseudoCoherence.IsPseudoCoherent
           ((derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj K).obj E))) :
-    (∃ N : ℤ, ∀ i, N ≤ i → Subsingleton (DerivedCategory.Ext G K i)) ∧
+    (∃ N : ℤ, ∀ i, N ≤ i → Subsingleton (CategoryTheory.DerivedCategory.Ext G K i)) ∧
       ∃ N : ℤ, ∀ i, N ≤ i → Subsingleton (G⟦-i⟧ ⟶ K) := by
   obtain ⟨b, hb⟩ := isZero_homology_mapDerivedCategory_of_isPseudoCoherent (A := A)
     (hpc (derivedDual X.sheaf G) (isPerfect_derivedDual X.sheaf G hG))
-  have hext : ∃ N : ℤ, ∀ i, N ≤ i → Subsingleton (DerivedCategory.Ext G K i) :=
+  have hext : ∃ N : ℤ, ∀ i, N ≤ i → Subsingleton (CategoryTheory.DerivedCategory.Ext G K i) :=
     (eventually_subsingleton_ext_iff_isZero_homology_atTop hqc hqs G K hG hgen hK).2
       ⟨b + 1, fun n hn => (hb n (by omega)).of_iso
         (((DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).mapIso
@@ -172,3 +174,4 @@ end Objective
 end AlgebraicGeometry
 
 end
+end Stacks

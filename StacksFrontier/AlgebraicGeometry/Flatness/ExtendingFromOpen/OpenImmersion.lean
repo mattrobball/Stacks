@@ -66,35 +66,37 @@ the inclusion of `U` itself.
 * [The Stacks Project, Tag 081M](https://stacks.math.columbia.edu/tag/081M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Scheme-theoretic density and retrocompactness -/
 
 /-- The inclusion of a scheme-theoretically dense open subscheme is scheme-theoretically
 dominant. -/
-private theorem isSchemeTheoreticallyDominant_of_isSchemeTheoreticallyDense {S : Scheme.{u}}
+private theorem isSchemeTheoreticallyDominant_of_isSchemeTheoreticallyDense {S : AlgebraicGeometry.Scheme.{u}}
     (U : S.Opens) (hU : Scheme.Opens.IsSchemeTheoreticallyDense U) :
-    IsSchemeTheoreticallyDominant U.ι := by
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant U.ι := by
   let topInclusion : (⊤ : S.Opens).toScheme ⟶ S := (⊤ : S.Opens).ι
-  have : IsIso topInclusion := by change IsIso (Scheme.topIso S).hom; infer_instance
-  have hq : IsSchemeTheoreticallyDominant ((⊤ : S.Opens).ι ⁻¹ᵁ U).ι := hU ⊤
-  apply IsSchemeTheoreticallyDominant.mk
-  rw [← Scheme.Hom.ker_comp_of_isIso (topInclusion.preimageIso U).hom U.ι,
-    Scheme.Hom.preimageIso_hom_ι, Scheme.Hom.ker_comp, hq.ker_eq_bot,
-    Scheme.IdealSheafData.map_bot]
+  have : IsIso topInclusion := by change IsIso (AlgebraicGeometry.Scheme.topIso S).hom; infer_instance
+  have hq : AlgebraicGeometry.IsSchemeTheoreticallyDominant ((⊤ : S.Opens).ι ⁻¹ᵁ U).ι := hU ⊤
+  apply AlgebraicGeometry.IsSchemeTheoreticallyDominant.mk
+  rw [← AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso (topInclusion.preimageIso U).hom U.ι,
+    AlgebraicGeometry.Scheme.Hom.preimageIso_hom_ι, AlgebraicGeometry.Scheme.Hom.ker_comp, hq.ker_eq_bot,
+    AlgebraicGeometry.Scheme.IdealSheafData.map_bot]
   exact topInclusion.ker_eq_bot
 
 /-- The inclusion of a retrocompact open subscheme is quasi-compact. -/
 @[ega "IV 1.2.7" "partial"]
-private theorem quasiCompact_ι_of_isRetrocompact {S : Scheme.{u}} (U : S.Opens)
-    (hU : IsRetrocompact (U : Set S)) : QuasiCompact U.ι := by
-  rw [quasiCompact_iff_isSpectralMap]
+private theorem quasiCompact_ι_of_isRetrocompact {S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens)
+    (hU : IsRetrocompact (U : Set S)) : AlgebraicGeometry.QuasiCompact U.ι := by
+  rw [AlgebraicGeometry.quasiCompact_iff_isSpectralMap]
   change IsSpectralMap (Subtype.val : ↑U → S)
   exact IsRetrocompact_iff_isSpectralMap_subtypeVal.mp hU
 
@@ -102,30 +104,30 @@ private theorem quasiCompact_ι_of_isRetrocompact {S : Scheme.{u}} (U : S.Opens)
 
 /-- A flat morphism of schemes is flat over the target in the stalkwise sense of Tag 08KT, with
 the structure sheaf of the source as coefficients. -/
-public theorem isFlatOver_unit_of_flat {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] :
+public theorem isFlatOver_unit_of_flat {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] :
     IsFlatOver f.toLRSHom.toShHom (SheafOfModules.unit X.ringCatSheaf) :=
-  fun x => (isFlatOverAt_unit_iff_isFlatAt f x).2 (Flat.stalkMap f x)
+  fun x => (isFlatOverAt_unit_iff_isFlatAt f x).2 (AlgebraicGeometry.Flat.stalkMap f x)
 
 
 /-! ### Open immersions from a dense open -/
 
 /-- A separated flat morphism which is an isomorphism over a retrocompact
 scheme-theoretically dense open subscheme of the target is a monomorphism. -/
-private theorem mono_of_isIso_morphismRestrict {X S : Scheme.{u}} (f : X ⟶ S) [IsSeparated f]
-    [Flat f] (U : S.Opens) (hUretro : IsRetrocompact (U : Set S))
+private theorem mono_of_isIso_morphismRestrict {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.Flat f] (U : S.Opens) (hUretro : IsRetrocompact (U : Set S))
     (hUdense : Scheme.Opens.IsSchemeTheoreticallyDense U)
     [IsIso (f ∣_ U)] : Mono f := by
-  have : IsSchemeTheoreticallyDominant U.ι :=
+  have : AlgebraicGeometry.IsSchemeTheoreticallyDominant U.ι :=
     isSchemeTheoreticallyDominant_of_isSchemeTheoreticallyDense U hUdense
-  have : QuasiCompact U.ι := quasiCompact_ι_of_isRetrocompact U hUretro
-  let selfProduct : Scheme := pullback f f
+  have : AlgebraicGeometry.QuasiCompact U.ι := quasiCompact_ι_of_isRetrocompact U hUretro
+  let selfProduct : AlgebraicGeometry.Scheme := Limits.pullback f f
   let toBase : selfProduct ⟶ S := pullback.fst f f ≫ f
-  let base : pullback toBase U.ι ⟶ selfProduct := pullback.fst toBase U.ι
-  let toOpen : pullback toBase U.ι ⟶ U.toScheme := pullback.snd toBase U.ι
-  let left : pullback toBase U.ι ⟶ X := base ≫ pullback.fst f f
-  let right : pullback toBase U.ι ⟶ X := base ≫ pullback.snd f f
+  let base : Limits.pullback toBase U.ι ⟶ selfProduct := pullback.fst toBase U.ι
+  let toOpen : Limits.pullback toBase U.ι ⟶ U.toScheme := pullback.snd toBase U.ι
+  let left : Limits.pullback toBase U.ι ⟶ X := base ≫ pullback.fst f f
+  let right : Limits.pullback toBase U.ι ⟶ X := base ≫ pullback.snd f f
   let diag : X ⟶ selfProduct := pullback.diagonal f
-  have : IsSchemeTheoreticallyDominant base := inferInstance
+  have : AlgebraicGeometry.IsSchemeTheoreticallyDominant base := inferInstance
   have hleft : toOpen ≫ U.ι = left ≫ f := by
     dsimp [left, base, toOpen, toBase]
     rw [Category.assoc, ← pullback.condition (f := toBase) (g := U.ι)]
@@ -133,8 +135,8 @@ private theorem mono_of_isIso_morphismRestrict {X S : Scheme.{u}} (f : X ⟶ S) 
     rw [hleft]; dsimp [left, right, base]
     rw [Category.assoc, pullback.condition (f := f) (g := f)]; simp only [Category.assoc]
   have hagree : left = right := by
-    let restriction := isPullback_morphismRestrict f U
-    have key (g : pullback toBase U.ι ⟶ X) (h : toOpen ≫ U.ι = g ≫ f) :
+    let restriction := AlgebraicGeometry.isPullback_morphismRestrict f U
+    have key (g : Limits.pullback toBase U.ι ⟶ X) (h : toOpen ≫ U.ι = g ≫ f) :
         g = toOpen ≫ inv (f ∣_ U) ≫ (f ⁻¹ᵁ U).ι := by
       rw [← restriction.lift_snd toOpen g h, ← Category.assoc]
       congr 1
@@ -142,26 +144,27 @@ private theorem mono_of_isIso_morphismRestrict {X S : Scheme.{u}} (f : X ⟶ S) 
     exact (key left hleft).trans (key right hright).symm
   have hfactor : base = left ≫ diag := by
     apply pullback.hom_ext <;> simp [left, right, diag, hagree]
-  have : IsIso diag := IsClosedImmersion.isIso_iff_ker_eq_bot.mpr
-    (bot_unique (by simpa only [← hfactor, IsSchemeTheoreticallyDominant.ker_eq_bot]
-      using Scheme.Hom.le_ker_comp left diag))
+  have : IsIso diag := AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot.mpr
+    (bot_unique (by simpa only [← hfactor, AlgebraicGeometry.IsSchemeTheoreticallyDominant.ker_eq_bot]
+      using AlgebraicGeometry.Scheme.Hom.le_ker_comp left diag))
   exact (pullback.isIso_diagonal_iff f).mp inferInstance
 
 /-- **Stacks Project, Tag 081M.** A separated flat morphism locally of finite type which is an
 isomorphism over a retrocompact scheme-theoretically dense open subscheme of the target is an
 open immersion. -/
 @[stacks 081M]
-theorem isOpenImmersion_of_isIso_morphismRestrict {X S : Scheme.{u}} (f : X ⟶ S) [IsSeparated f]
-    [LocallyOfFiniteType f] [Flat f] (U : S.Opens) (hUretro : IsRetrocompact (U : Set S))
+theorem isOpenImmersion_of_isIso_morphismRestrict {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.Flat f] (U : S.Opens) (hUretro : IsRetrocompact (U : Set S))
     (hUdense : Scheme.Opens.IsSchemeTheoreticallyDense U)
-    [IsIso (f ∣_ U)] : IsOpenImmersion f := by
-  have : LocallyOfFinitePresentation (f ∣_ U) := inferInstance
-  have : LocallyOfFinitePresentation f :=
+    [IsIso (f ∣_ U)] : AlgebraicGeometry.IsOpenImmersion f := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (f ∣_ U) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f :=
     FinitePresentationFromDenseOpen.locallyOfFinitePresentation_of_flat_of_retrocompact_dense_open
       f U hUretro hUdense
   have : Mono f := mono_of_isIso_morphismRestrict f U hUretro hUdense
-  exact IsOpenImmersion.of_flat_of_mono f
+  exact AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono f
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -53,15 +53,17 @@ conditions on the sections are not hypotheses here: they are what
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- The `𝒪_F(U)`-module structure on the sections over a smaller chart of a *presheaf* of modules,
@@ -144,3 +146,4 @@ theorem exists_baseChangeEquiv_sections_of_isPresheafCokernel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

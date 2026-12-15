@@ -102,15 +102,15 @@ theorem faceSection_comp_faceRetraction (h : i ≫ π = 𝟙 X) :
 
 /-- **On cohomology, `faceSection` is injective.** -/
 theorem injective_H_faceSection (h : i ≫ π = 𝟙 X) (n : ℕ) :
-    Function.Injective (((moduleGlobalSections X).rightDerived n).map (faceSection π i)).hom := by
-  have e : ((moduleGlobalSections X).rightDerived n).map (faceSection π i) ≫
-      ((moduleGlobalSections X).rightDerived n).map (faceRetraction i π h) = 𝟙 _ :=
-    (((moduleGlobalSections X).rightDerived n).map_comp _ _).symm.trans
-      ((congrArg ((moduleGlobalSections X).rightDerived n).map
+    Function.Injective (((AlgebraicGeometry.moduleGlobalSections X).rightDerived n).map (faceSection π i)).hom := by
+  have e : ((AlgebraicGeometry.moduleGlobalSections X).rightDerived n).map (faceSection π i) ≫
+      ((AlgebraicGeometry.moduleGlobalSections X).rightDerived n).map (faceRetraction i π h) = 𝟙 _ :=
+    (((AlgebraicGeometry.moduleGlobalSections X).rightDerived n).map_comp _ _).symm.trans
+      ((congrArg ((AlgebraicGeometry.moduleGlobalSections X).rightDerived n).map
         (faceSection_comp_faceRetraction i π h)).trans
-        (((moduleGlobalSections X).rightDerived n).map_id _))
+        (((AlgebraicGeometry.moduleGlobalSections X).rightDerived n).map_id _))
   intro a b hab
-  have := congrArg (((moduleGlobalSections X).rightDerived n).map (faceRetraction i π h)).hom hab
+  have := congrArg (((AlgebraicGeometry.moduleGlobalSections X).rightDerived n).map (faceRetraction i π h)).hom hab
   rwa [← ModuleCat.comp_apply, ← ModuleCat.comp_apply, e, ModuleCat.id_apply,
     ModuleCat.id_apply] at this
 

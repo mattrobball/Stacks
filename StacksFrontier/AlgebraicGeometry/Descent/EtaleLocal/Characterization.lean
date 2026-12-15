@@ -43,7 +43,9 @@ oriented so that its first projection maps to the target cover member.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -54,15 +56,15 @@ namespace IsEtaleLocalOnSourceAndTarget
 add_to_stacks 04R1 "part (b)"
   AlgebraicGeometry.IsEtaleLocalOnSourceAndTarget.iff_forall_exists_etale_neighborhood
 
-variable {P : MorphismProperty Scheme.{u}} {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- A property étale local on source and target holds iff it holds in every commuting square
 whose vertical maps are étale. -/
 @[stacks 04R1 "part (c)"]
 theorem iff_forall_etale_diagrams (hP : IsEtaleLocalOnSourceAndTarget P) :
     P f ↔
-      ∀ {U V : Scheme.{u}} (a : U ⟶ X) (b : V ⟶ Y) (h : U ⟶ V),
-        Etale a → Etale b → h ≫ b = a ≫ f → P h := by
+      ∀ {U V : AlgebraicGeometry.Scheme.{u}} (a : U ⟶ X) (b : V ⟶ Y) (h : U ⟶ V),
+        AlgebraicGeometry.Etale a → AlgebraicGeometry.Etale b → h ≫ b = a ≫ f → P h := by
   constructor
   · intro hf U V a b h ha hb hcomm
     apply of_comp_etale hP h b hb
@@ -73,8 +75,8 @@ theorem iff_forall_etale_diagrams (hP : IsEtaleLocalOnSourceAndTarget P) :
 @[stacks 04R1 "part (d)"]
 theorem iff_exists_surjective_etale_diagram (hP : IsEtaleLocalOnSourceAndTarget P) :
     P f ↔
-      ∃ (U V : Scheme.{u}) (a : U ⟶ X) (b : V ⟶ Y) (h : U ⟶ V),
-        Etale a ∧ Etale b ∧ Function.Surjective a.base ∧
+      ∃ (U V : AlgebraicGeometry.Scheme.{u}) (a : U ⟶ X) (b : V ⟶ Y) (h : U ⟶ V),
+        AlgebraicGeometry.Etale a ∧ AlgebraicGeometry.Etale b ∧ Function.Surjective a.base ∧
           h ≫ b = a ≫ f ∧ P h := by
   constructor
   · intro hf
@@ -84,15 +86,15 @@ theorem iff_exists_surjective_etale_diagram (hP : IsEtaleLocalOnSourceAndTarget 
     have hfa : P (a ≫ f) := by
       rw [← hcomm]
       exact postcomp_of_etale P hP h hh b hb
-    let 𝒰 : X.Cover.{u} Scheme.etalePrecoverage :=
-      Scheme.Cover.mkOfCovers PUnit.{u + 1} (fun _ => U) (fun _ => a)
+    let 𝒰 : X.Cover.{u} AlgebraicGeometry.Scheme.etalePrecoverage :=
+      AlgebraicGeometry.Scheme.Cover.mkOfCovers PUnit.{u + 1} (fun _ => U) (fun _ => a)
         (fun x => ⟨PUnit.unit, hsurj x⟩)
     exact (isLocalAtSource_etalePrecoverage P hP).of_zeroHypercover 𝒰 fun _ => hfa
 
 /-- For an isomorphism-invariant property, the two projections of a pullback satisfy it
 simultaneously. -/
-private theorem fst_iff_snd_pullback (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) :
+private theorem fst_iff_snd_pullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) :
     P (pullback.fst g f) ↔ P (pullback.snd f g) := by
   rw [← pullbackSymmetry_hom_comp_fst, P.cancel_left_of_respectsIso]
 
@@ -100,14 +102,14 @@ private theorem fst_iff_snd_pullback (P : MorphismProperty Scheme.{u}) [P.Respec
 @[stacks 04R1 "part (e)"]
 theorem iff_exists_etale_target_cover (hP : IsEtaleLocalOnSourceAndTarget P) :
     P f ↔
-      ∃ 𝒰 : Y.Cover.{u} Scheme.etalePrecoverage,
+      ∃ 𝒰 : Y.Cover.{u} AlgebraicGeometry.Scheme.etalePrecoverage,
       ∀ i : 𝒰.I₀, P (pullback.fst (𝒰.f i) f) := by
   let hlocal := isLocalAtTarget P hP
-  let : P.IsLocalAtTarget Scheme.etalePrecoverage := hlocal
+  let : P.IsLocalAtTarget AlgebraicGeometry.Scheme.etalePrecoverage := hlocal
   constructor
   · intro hf
-    let 𝒰 : Y.Cover.{u} Scheme.etalePrecoverage :=
-      Scheme.Cover.mkOfCovers PUnit (fun _ => Y) (fun _ => 𝟙 Y)
+    let 𝒰 : Y.Cover.{u} AlgebraicGeometry.Scheme.etalePrecoverage :=
+      AlgebraicGeometry.Scheme.Cover.mkOfCovers PUnit (fun _ => Y) (fun _ => 𝟙 Y)
         (fun y => ⟨PUnit.unit, y, rfl⟩)
     exact ⟨𝒰, fun i => (fst_iff_snd_pullback P f (𝒰.f i)).mpr (hlocal.pullbackSnd 𝒰.mem₀ ⟨i⟩ hf)⟩
   · rintro ⟨𝒰, h𝒰⟩
@@ -117,12 +119,12 @@ theorem iff_exists_etale_target_cover (hP : IsEtaleLocalOnSourceAndTarget P) :
 @[stacks 04R1 "part (f)"]
 theorem iff_exists_etale_source_cover (hP : IsEtaleLocalOnSourceAndTarget P) :
     P f ↔
-      ∃ 𝒰 : X.Cover.{u} Scheme.etalePrecoverage,
+      ∃ 𝒰 : X.Cover.{u} AlgebraicGeometry.Scheme.etalePrecoverage,
       ∀ i : 𝒰.I₀, P (𝒰.f i ≫ f) := by
   constructor
   · intro hf
-    let 𝒰 : X.Cover.{u} Scheme.etalePrecoverage :=
-      Scheme.Cover.mkOfCovers PUnit (fun _ => X) (fun _ => 𝟙 X)
+    let 𝒰 : X.Cover.{u} AlgebraicGeometry.Scheme.etalePrecoverage :=
+      AlgebraicGeometry.Scheme.Cover.mkOfCovers PUnit (fun _ => X) (fun _ => 𝟙 X)
         (fun x => ⟨PUnit.unit, x, rfl⟩)
     exact ⟨𝒰, fun _ => show P (𝟙 X ≫ f) by simpa using hf⟩
   · rintro ⟨𝒰, h𝒰⟩
@@ -133,9 +135,9 @@ source by étale morphisms. -/
 @[stacks 04R1 "part (g)"]
 theorem iff_exists_bi_etale_covers (hP : IsEtaleLocalOnSourceAndTarget P) :
     P f ↔
-      ∃ 𝒰 : Y.Cover.{u} Scheme.etalePrecoverage,
+      ∃ 𝒰 : Y.Cover.{u} AlgebraicGeometry.Scheme.etalePrecoverage,
         ∀ i : 𝒰.I₀,
-          ∃ 𝒱 : (pullback (𝒰.f i) f).Cover.{u} Scheme.etalePrecoverage,
+          ∃ 𝒱 : (pullback (𝒰.f i) f).Cover.{u} AlgebraicGeometry.Scheme.etalePrecoverage,
             ∀ j : 𝒱.I₀, P (𝒱.f j ≫ pullback.fst (𝒰.f i) f) :=
   (iff_exists_etale_target_cover f hP).trans <| exists_congr fun 𝒰 => forall_congr' fun i =>
     iff_exists_etale_source_cover (pullback.fst (𝒰.f i) f) hP
@@ -143,3 +145,4 @@ theorem iff_exists_bi_etale_covers (hP : IsEtaleLocalOnSourceAndTarget P) :
 end IsEtaleLocalOnSourceAndTarget
 
 end AlgebraicGeometry
+end Stacks

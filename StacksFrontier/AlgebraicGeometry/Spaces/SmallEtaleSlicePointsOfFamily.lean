@@ -33,15 +33,17 @@ covering, and cannot be taken to be all geometric points.
 * [Stacks Project, Tag 04H2](https://stacks.math.columbia.edu/tag/04H2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every point of the scheme underlying an object `T` of the big fppf site is hit by a geometric
 point of `yoneda.obj T`; its image under any `η : yoneda.obj T ⟶ F` is a geometric point of `F`
@@ -76,21 +78,21 @@ theorem exists_geometricFiber_lift_of_chartHom {F : (BigFppfOver B S hS)ᵒᵖ �
   let G := BigFppfOver.toScheme B S hS
   let γ := G.map g.hom.left
   let P := G.map p.val
-  obtain ⟨w, hw₁, hw₂⟩ := Scheme.Pullback.exists_preimage_pullback (f := γ) (g := P) z ζ hz
+  obtain ⟨w, hw₁, hw₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := γ) (g := P) z ζ hz
   have : IsAlgClosed x.val.carrier := x.property
   obtain ⟨l, hl, hq⟩ := etale_field_map_factors x.val.carrier (pullback.snd γ P) inferInstance
-    ((pullback γ P).residueField w) ((pullback γ P).fromSpecResidueField w)
+    ((Limits.pullback γ P).residueField w) ((Limits.pullback γ P).fromSpecResidueField w)
   let qs : G.obj x.val.siteObject ⟶ G.obj W.obj.left := l ≫ pullback.fst γ P
   have hqs : qs ≫ γ = P := by
     simp only [qs, Category.assoc, pullback.condition]
     rw [← Category.assoc, hl]
     exact Category.id_comp _
-  let s₀ : Spec ((pullback γ P).residueField w) := default
-  let ζ₀ : G.obj x.val.siteObject := ((pullback γ P).fromSpecResidueField w ≫ pullback.snd γ P) s₀
+  let s₀ : AlgebraicGeometry.Spec ((Limits.pullback γ P).residueField w) := default
+  let ζ₀ : G.obj x.val.siteObject := ((Limits.pullback γ P).fromSpecResidueField w ≫ pullback.snd γ P) s₀
   have hls : l ζ₀ = w := by
-    have h := congrArg (fun h : Spec ((pullback γ P).residueField w) ⟶ pullback γ P => h s₀) hq
-    refine Eq.trans ?_ (h.symm.trans ((pullback γ P).fromSpecResidueField_apply w s₀))
-    exact (Scheme.Hom.comp_apply _ _ _).symm
+    have h := congrArg (fun h : AlgebraicGeometry.Spec ((Limits.pullback γ P).residueField w) ⟶ Limits.pullback γ P => h s₀) hq
+    refine Eq.trans ?_ (h.symm.trans ((Limits.pullback γ P).fromSpecResidueField_apply w s₀))
+    exact (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm
   have hbase : qs ≫ B.inclusion.map W.obj.left.hom =
       B.inclusion.map x.val.siteObject.hom := by
     calc qs ≫ B.inclusion.map W.obj.left.hom
@@ -114,7 +116,7 @@ theorem exists_geometricFiber_lift_of_chartHom {F : (BigFppfOver B S hS)ᵒᵖ �
   · change G.map qSite ζ₀ = z
     rw [hqMap]
     change (l ≫ pullback.fst γ P) ζ₀ = z
-    rw [Scheme.Hom.comp_apply, hls]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hls]
     exact hw₁
 
 /-- **A family of lifts of geometric points meeting every point of a chart is a conservative
@@ -151,9 +153,10 @@ theorem isConservativeFamilyOfPoints_etaleSitePointOver_of_family
     (BigFppfOver.toScheme B S hS).map w.val.val ζ', ?_⟩
   have hm : w.val.val ≫ (SmallEtale.toOver B S hS F).map h.left = q.val :=
     congrArg Subtype.val (congrArg Subtype.val hw)
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hm]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hm]
   exact hζ'
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

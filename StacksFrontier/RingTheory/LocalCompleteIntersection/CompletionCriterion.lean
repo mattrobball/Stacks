@@ -47,14 +47,15 @@ hypotheses describing the displayed diagram are packaged by `IsGoodFactorization
 * [Stacks Project, Tag 09QD](https://stacks.math.columbia.edu/tag/09QD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace LocalCompleteIntersection
 
 universe u v w
 
-open AdicCompletion IsLocalRing RingTheory.Sequence
-open scoped TensorProduct
+open _root_.AdicCompletion _root_.IsLocalRing _root_.RingTheory.Sequence
+open scoped _root_.TensorProduct
 
 /-- The maximal ideal of `A^` extends along the completed map to the extension of `𝔪_A S`. -/
 private lemma map_maximalIdeal_adicCompletionMap {A B : Type*} [CommRing A] [CommRing B]
@@ -150,10 +151,10 @@ private theorem faithfullyFlat_adicCompletion_maximalIdeal {R : Type u} [CommRin
 
 private theorem isRegular_adicCompletion_iff {R : Type u} [CommRing R]
     [IsNoetherianRing R] [IsLocalRing R] (rs : List R) :
-    IsRegular (AdicCompletion (maximalIdeal R) R)
-        (rs.map (algebraMap R (AdicCompletion (maximalIdeal R) R))) ↔ IsRegular R rs := by
+    RingTheory.Sequence.IsRegular (AdicCompletion (maximalIdeal R) R)
+        (rs.map (algebraMap R (AdicCompletion (maximalIdeal R) R))) ↔ RingTheory.Sequence.IsRegular R rs := by
   have := faithfullyFlat_adicCompletion_maximalIdeal (R := R)
-  exact isRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange
+  exact RingTheory.Sequence.isRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange
     (IsBaseChange.linearMap R (AdicCompletion (maximalIdeal R) R)) rs
 
 private theorem range_map_ideal_subtype {R : Type u} [CommRing R] [IsNoetherianRing R]
@@ -219,7 +220,7 @@ attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEqu
 private theorem exists_regular_generators_of_koszulRegularIdeal_local
     {R : Type u} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     (I : Ideal R) (hI : Ideal.IsKoszulRegular I) (hIm : I ≤ maximalIdeal R) :
-    ∃ rs : List R, IsRegular R rs ∧ Ideal.ofList rs = I := by
+    ∃ rs : List R, RingTheory.Sequence.IsRegular R rs ∧ Ideal.ofList rs = I := by
   obtain ⟨g, hgp, r, f, hf, hspan⟩ := hI ⟨maximalIdeal R, inferInstance⟩ hIm
   have hgunit : IsUnit g := IsLocalRing.notMem_maximalIdeal.mp hgp
   let : IsLocalization.Away g R :=
@@ -239,7 +240,7 @@ private theorem exists_regular_generators_of_koszulRegularIdeal_local
   have halg : (algebraMap R (Localization.Away g)) = e.toRingHom := by
     ext x
     exact (e.commutes x).symm
-  have hregularAway : IsRegular (Localization.Away g) (List.ofFn f) := by
+  have hregularAway : RingTheory.Sequence.IsRegular (Localization.Away g) (List.ofFn f) := by
     have hmemAway : ∀ i, f i ∈ maximalIdeal (Localization.Away g) := by
       have hmax : (maximalIdeal R).map (algebraMap R (Localization.Away g)) =
           maximalIdeal (Localization.Away g) := by
@@ -256,7 +257,7 @@ private theorem exists_regular_generators_of_koszulRegularIdeal_local
       exact hmap hi
     exact ((Koszul.regular_koszulRegular_h1Regular_quasiRegular_tfae
       (M := Localization.Away g) f hmemAway).2.out 2 1).mp hf
-  have hreg : IsRegular R (List.ofFn fs) := by
+  have hreg : RingTheory.Sequence.IsRegular R (List.ofFn fs) := by
     have := (e.symm.toRingEquiv.toSemilinearEquiv.isRegular_congr' (List.ofFn f)).mp hregularAway
     rwa [List.map_ofFn] at this
   refine ⟨List.ofFn fs, hreg, ?_⟩
@@ -460,8 +461,8 @@ private lemma goodFactorization_equiv {A B S T : Type*}
 
 private lemma regularGenerators_equiv {S T B : Type*}
     [CommRing S] [CommRing T] [CommRing B] (g : S →+* B) (e : T ≃+* S) :
-    (∃ rs : List T, IsRegular T rs ∧ Ideal.ofList rs = RingHom.ker (g.comp e.toRingHom)) ↔
-      ∃ rs : List S, IsRegular S rs ∧ Ideal.ofList rs = RingHom.ker g := by
+    (∃ rs : List T, RingTheory.Sequence.IsRegular T rs ∧ Ideal.ofList rs = RingHom.ker (g.comp e.toRingHom)) ↔
+      ∃ rs : List S, RingTheory.Sequence.IsRegular S rs ∧ Ideal.ofList rs = RingHom.ker g := by
   constructor
   · rintro ⟨rs, hr, hi⟩
     refine ⟨rs.map e, (e.toSemilinearEquiv.isRegular_congr' rs).mp hr, ?_⟩
@@ -475,14 +476,14 @@ private lemma regularGenerators_equiv {S T B : Type*}
     exact Ideal.map_symm e
 
 private lemma isRegularIdeal_of_regular_generators {R : Type*} [CommRing R]
-    (rs : List R) (hrs : IsRegular R rs) : Ideal.IsRegular (Ideal.ofList rs) := by
+    (rs : List R) (hrs : RingTheory.Sequence.IsRegular R rs) : Ideal.IsRegular (Ideal.ofList rs) := by
   let e : R ≃ₐ[R] Localization.Away (1 : R) :=
     IsLocalization.atUnit R (Localization.Away (1 : R)) 1 isUnit_one
   have hreg := (e.toRingEquiv.toSemilinearEquiv.isRegular_congr' rs).mp hrs
   intro p hp
   refine ⟨1, p.asIdeal.ne_top_iff_one.mp p.isPrime.ne_top, rs.length,
     fun i => e (rs.get i), ?_, ?_⟩
-  · change IsRegular _ (List.ofFn (e ∘ rs.get))
+  · change RingTheory.Sequence.IsRegular _ (List.ofFn (e ∘ rs.get))
     rw [← List.map_ofFn, List.ofFn_get]
     exact hreg
   · rw [Ideal.ofList, Ideal.map_span]
@@ -506,7 +507,7 @@ public theorem isGeneratedByRegularSequence_ker_iff_isCompleteIntersectionHom
     [IsLocalRing A] [IsLocalRing B] [IsLocalRing S]
     (h : A →+* B) (f : A →+* S) (g : S →+* B)
     [IsLocalHom h] (hgood : IsGoodFactorization h f g) :
-    (RingHom.ker g).IsGeneratedByRegularSequence ↔
+    (Stacks.Ideal.IsGeneratedByRegularSequence (RingHom.ker g)) ↔
       IsCompleteIntersectionHom
         (adicCompletionMap h (maximalIdeal A) (maximalIdeal B)
           (IsLocalRing.map_maximalIdeal_le h)) := by
@@ -540,13 +541,13 @@ public theorem isGeneratedByRegularSequence_ker_iff_isCompleteIntersectionHom
   have hgoodT : IsGoodFactorization hc fT gT :=
     goodFactorization_equiv hc fc gc e hgoodc
   have hcriterion :
-      (∃ rs : List T, IsRegular T rs ∧ Ideal.ofList rs = RingHom.ker gT) ↔
+      (∃ rs : List T, RingTheory.Sequence.IsRegular T rs ∧ Ideal.ofList rs = RingHom.ker gT) ↔
         IsCompleteIntersectionHom hc :=
     ⟨fun hr => ⟨T, inferInstance, inferInstance, inferInstance, fT, gT, hgoodT, hr⟩,
       fun hci => (isCompleteIntersectionHom_iff_forall_goodFactorization.{u, v, 0}
         hc).mp hci T fT gT hgoodT⟩
   have hregularc :
-      (∃ rs : List Sc, IsRegular Sc rs ∧ Ideal.ofList rs = RingHom.ker gc) ↔
+      (∃ rs : List Sc, RingTheory.Sequence.IsRegular Sc rs ∧ Ideal.ofList rs = RingHom.ker gc) ↔
         IsCompleteIntersectionHom hc :=
     (regularGenerators_equiv gc e).symm.trans hcriterion
   change _ ↔ IsCompleteIntersectionHom hc
@@ -569,3 +570,4 @@ public theorem isGeneratedByRegularSequence_ker_iff_isCompleteIntersectionHom
 end LocalCompleteIntersection
 
 end
+end Stacks

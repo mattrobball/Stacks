@@ -91,23 +91,23 @@ variable {X : Scheme.{u}}
 
 /-- Membership in the preimage subsheaf `AlgebraicGeometry.sheafSubmoduleComap f Q` is
 membership of the image in `Q`. -/
-public lemma mem_sheafSubmoduleComap {M N : X.Modules} (f : M ⟶ N) (Q : N.Submodule)
+public lemma _root_.Stacks.AlgebraicGeometry.mem_sheafSubmoduleComap {M N : X.Modules} (f : M ⟶ N) (Q : N.Submodule)
     (V : (Opens X)ᵒᵖ) {x : M.val.obj V}
     (hx : (f.val.app V).hom x ∈ Q.toSubmodule.obj V) :
-    x ∈ (sheafSubmoduleComap f Q).toSubmodule.obj V := hx
+    x ∈ (Stacks.AlgebraicGeometry.sheafSubmoduleComap f Q).toSubmodule.obj V := hx
 
 /-- **A morphism whose image lies in a subsheaf `Q` of its target factors through `Q`.** The
 hypothesis is that the preimage of `Q` is everything, and the factorisation is the induced
 morphism of subsheaves out of the top subsheaf of the source. -/
-public def sheafSubmoduleLift {M N : X.Modules} (f : M ⟶ N) (Q : N.Submodule)
-    (h : (⊤ : M.Submodule) ≤ sheafSubmoduleComap f Q) : M ⟶ Q.toSheafOfModules :=
-  (sheafTopIso M).inv ≫ sheafSubmoduleMap f ⊤ Q h
+public def _root_.Stacks.AlgebraicGeometry.sheafSubmoduleLift {M N : X.Modules} (f : M ⟶ N) (Q : N.Submodule)
+    (h : (⊤ : M.Submodule) ≤ Stacks.AlgebraicGeometry.sheafSubmoduleComap f Q) : M ⟶ Q.toSheafOfModules :=
+  (Stacks.AlgebraicGeometry.sheafTopIso M).inv ≫ Stacks.AlgebraicGeometry.sheafSubmoduleMap f ⊤ Q h
 
 /-- The factorisation of `AlgebraicGeometry.sheafSubmoduleLift` recovers the morphism: composed
 with the inclusion of the subsheaf into the ambient sheaf it is the original morphism. -/
-public lemma sheafSubmoduleLift_comp_ι {M N : X.Modules} (f : M ⟶ N) (Q : N.Submodule)
-    (h : (⊤ : M.Submodule) ≤ sheafSubmoduleComap f Q) :
-    sheafSubmoduleLift f Q h ≫ Q.ι = f := by
+public lemma _root_.Stacks.AlgebraicGeometry.sheafSubmoduleLift_comp_ι {M N : X.Modules} (f : M ⟶ N) (Q : N.Submodule)
+    (h : (⊤ : M.Submodule) ≤ Stacks.AlgebraicGeometry.sheafSubmoduleComap f Q) :
+    Stacks.AlgebraicGeometry.sheafSubmoduleLift f Q h ≫ Q.ι = f := by
   apply SheafOfModules.hom_ext
   apply PresheafOfModules.Hom.ext
   funext U
@@ -120,7 +120,7 @@ public lemma sheafSubmoduleLift_comp_ι {M N : X.Modules} (f : M ⟶ N) (Q : N.S
 /-- A section of `A'` which is given as a section of the ambient module and lies in `J ^ m A'`
 there, lies in `J ^ m` times the whole of `A'` when read inside `A'`. The inclusion
 `A' ⟶ M` carries `J ^ m • ⊤` onto `J ^ m • secs A' V` and is injective. -/
-public lemma mem_smul_top_secs {R : Type*} [CommSemiring R] {M : Type*}
+public lemma _root_.Stacks.AlgebraicGeometry.mem_smul_top_secs {R : Type*} [CommSemiring R] {M : Type*}
     [AddCommMonoid M] [Module R M] (N : Submodule R M) (J : Ideal R) (m : ℕ) (y : N)
     (hy : (y : M) ∈ J ^ m • N) : y ∈ J ^ m • (⊤ : Submodule R N) := by
   have hmap : (J ^ m • (⊤ : Submodule R N)).map N.subtype = J ^ m • N := by
@@ -137,14 +137,14 @@ Both the conversion from a section of `M` to a section of `A'` and the defining 
 `𝓘^m A'` are applied here, once and for all: at a concrete `A'` the first conversion asks the
 kernel to unfold the infimum defining
 `Stacks.AlgebraicGeometry.IdealPower.idealPowerMultiple` and does not terminate. -/
-public lemma mem_idealPowerMultiple_of_subInclusion (I : X.IdealSheafData) (m : ℕ)
+public lemma _root_.Stacks.AlgebraicGeometry.mem_idealPowerMultiple_of_subInclusion (I : X.IdealSheafData) (m : ℕ)
     {M : X.Modules} {A A' : M.Submodule} (hle : A ≤ A') (U : X.affineOpens)
-    (z : Γ(subMod A, U.val)) (hz : (z.val : Γ(M, U.val)) ∈ I.ideal U ^ m • secs A' U.val) :
-    z ∈ (sheafSubmoduleComap (subInclusion hle)
+    (z : Γ(subMod A, U.val)) (hz : (z.val : Γ(M, U.val)) ∈ I.ideal U ^ m • Stacks.AlgebraicGeometry.secs A' U.val) :
+    z ∈ (Stacks.AlgebraicGeometry.sheafSubmoduleComap (subInclusion hle)
       (idealPowerMultiple I m (subMod A'))).toSubmodule.obj (op U.val) :=
-  mem_sheafSubmoduleComap _ _ _
+  Stacks.AlgebraicGeometry.mem_sheafSubmoduleComap _ _ _
     (le_idealPowerMultiple_obj I m (subMod A') U
-      (mem_smul_top_secs (secs A' U.val) (I.ideal U) m _ hz))
+      (Stacks.AlgebraicGeometry.mem_smul_top_secs (Stacks.AlgebraicGeometry.secs A' U.val) (I.ideal U) m _ hz))
 
 end AlgebraicGeometry
 

@@ -182,9 +182,9 @@ open Stacks.Perfect.SupportedDerivedBaseChange (supportedPullbackRoute
   equationsClosedSet_pullback_subset)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.DerivedPullback.Composition (derivedPullbackComparisonOnComplex)
-open AlgebraicGeometry.RingedSpaceThickening (derivedPullbackSingleObj)
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening (derivedPullbackSingleObj)
 open scoped AlgebraicGeometry
-open ComplexShape (embeddingUpNat_f)
+open _root_.ComplexShape (embeddingUpNat_f)
 
 universe u
 

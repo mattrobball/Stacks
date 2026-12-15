@@ -64,12 +64,12 @@ theorem app_pushforwardAdicProj_smul (g : U ⟶ V) (I : Ideal A) (n : ℕ) (a : 
     letI := sectionsAlgebra pV O
     (pushforwardAdicProj p g I n).app O (a • s) =
       (sectionSmul (baseScalarMap pV a) ((Scheme.Modules.pushforward g).obj
-        (adicQuotient p I n (Scheme.unitModule U)))).app O
+        (adicQuotient p I n (AlgebraicGeometry.Scheme.unitModule U)))).app O
           ((pushforwardAdicProj p g I n).app O s) := by
   let := sectionsAlgebra pV O
-  exact congrArg (fun φ : Scheme.unitModule V ⟶ (Scheme.Modules.pushforward g).obj
-        (adicQuotient p I n (Scheme.unitModule U)) =>
-      Scheme.Modules.Hom.app φ O (s : Γ(Scheme.unitModule V, O)))
+  exact congrArg (fun φ : AlgebraicGeometry.Scheme.unitModule V ⟶ (Scheme.Modules.pushforward g).obj
+        (adicQuotient p I n (AlgebraicGeometry.Scheme.unitModule U)) =>
+      Scheme.Modules.Hom.app φ O (s : Γ(AlgebraicGeometry.Scheme.unitModule V, O)))
     (sectionSmul_naturality (baseScalarMap pV a) (pushforwardAdicProj p g I n))
 
 /-- **The kernel of the comparison on the sections over an open, as an `A`-submodule.**  Additive
@@ -117,11 +117,11 @@ private theorem isIso_gradedDesc_specialFibreIso [IsArtinianRing A] [IsLocalRing
     (x : Fin k → ↥(IsLocalRing.maximalIdeal A ^ n))
     (hxs : ∀ i, e₀.symm (Pi.single i (1 : A ⧸ IsLocalRing.maximalIdeal A)) =
       Submodule.Quotient.mk (x i)) :
-    IsIso (C := U.Modules) (gradedDesc p (IsLocalRing.maximalIdeal A) n (Scheme.unitModule U)
+    IsIso (C := U.Modules) (gradedDesc p (IsLocalRing.maximalIdeal A) n (AlgebraicGeometry.Scheme.unitModule U)
       (fun i => (x i : A)) (fun i => (x i).property)
-      (specialFibreIso p (IsLocalRing.maximalIdeal A) n (Scheme.unitModule U)).val) :=
-  isIso_gradedDesc p _ n (Scheme.unitModule U) (flatStalks_unit p) e₀ x hxs _
-    (specialFibreIso p _ n (Scheme.unitModule U)).property
+      (specialFibreIso p (IsLocalRing.maximalIdeal A) n (AlgebraicGeometry.Scheme.unitModule U)).val) :=
+  isIso_gradedDesc p _ n (AlgebraicGeometry.Scheme.unitModule U) (flatStalks_unit p) e₀ x hxs _
+    (specialFibreIso p _ n (AlgebraicGeometry.Scheme.unitModule U)).property
 
 /-- **The decomposition step of the ladder.**  A section of `𝒪_V` killed by the comparison at `n`
 is the sum of a section in `𝔪ⁿ Γ(V, 𝒪)` and a section killed by the comparison at `n + 1`.
@@ -134,7 +134,7 @@ identification of the graded piece is `Stacks.BaseAdicFiltration.isIso_gradedDes
 private theorem pushforwardAdicProjKer_le_sup_smul_top [IsArtinianRing A] [IsLocalRing A]
     [AlgebraicGeometry.Flat p] {g : U ⟶ V} (hg : g ≫ pV = p)
     (hSE : ∀ n, ((gradedShortComplex p (IsLocalRing.maximalIdeal A) n
-      (Scheme.unitModule U)).map (Scheme.Modules.pushforward g)).ShortExact)
+      (AlgebraicGeometry.Scheme.unitModule U)).map (Scheme.Modules.pushforward g)).ShortExact)
     (O : V.Opens)
     (hsurj : Function.Surjective
       ((pushforwardAdicProj p g (IsLocalRing.maximalIdeal A) 1).app O)) (n : ℕ) :
@@ -155,8 +155,8 @@ private theorem pushforwardAdicProjKer_le_sup_smul_top [IsArtinianRing A] [IsLoc
     fun i => (hx i).symm
   obtain ⟨m, hm⟩ := exists_sum_smul_app_pushforwardAdicProj_succ_eq_zero p pV hg 𝔪 n
     (fun i => (x i : A)) (fun i => (x i).property)
-    (specialFibreIso p 𝔪 n (Scheme.unitModule U)).val
-    (specialFibreIso p 𝔪 n (Scheme.unitModule U)).property
+    (specialFibreIso p 𝔪 n (AlgebraicGeometry.Scheme.unitModule U)).val
+    (specialFibreIso p 𝔪 n (AlgebraicGeometry.Scheme.unitModule U)).property
     (isIso_gradedDesc_specialFibreIso p n e₀ x hxs)
     (hSE n) O hsurj s hs'
   refine Submodule.mem_sup.2 ⟨∑ i, (x i : A) • m i, ?_, s - ∑ i, (x i : A) • m i, hm, ?_⟩
@@ -175,12 +175,12 @@ The identification of the graded piece that the ladder's `hgr` needs is
 `Stacks.BaseAdicFiltration.flatStalks_unit`. -/
 theorem flat_sections_and_app_pushforwardAdicProj_one_eq_zero_iff [IsArtinianRing A]
     [IsLocalRing A] [AlgebraicGeometry.Flat p] {g : U ⟶ V} (hg : g ≫ pV = p)
-    (hc : IsIso (C := V.Modules) (Scheme.Modules.unitToPushforwardUnit g))
+    (hc : IsIso (C := V.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit g))
     (N : ℕ) (hN : IsLocalRing.maximalIdeal A ^ (N + 1) = ⊥)
     (hSE : ∀ n, ((gradedShortComplex p (IsLocalRing.maximalIdeal A) n
-      (Scheme.unitModule U)).map (Scheme.Modules.pushforward g)).ShortExact)
+      (AlgebraicGeometry.Scheme.unitModule U)).map (Scheme.Modules.pushforward g)).ShortExact)
     (hqc : ((Scheme.Modules.pushforward g).obj
-      (adicQuotient p (IsLocalRing.maximalIdeal A) 1 (Scheme.unitModule U))).IsQuasicoherent)
+      (adicQuotient p (IsLocalRing.maximalIdeal A) 1 (AlgebraicGeometry.Scheme.unitModule U))).IsQuasicoherent)
     (O : V.Opens) (hO : IsAffineOpen O) :
     letI := sectionsAlgebra pV O
     Module.Flat A Γ(V, O) ∧
@@ -216,8 +216,8 @@ theorem flat_sections_and_app_pushforwardAdicProj_one_eq_zero_iff [IsArtinianRin
     intro n _ _ k e₀ x hxs m hm i
     exact app_pushforwardAdicProj_one_eq_zero_of_sum_smul p pV hg 𝔪 n
       (fun i => (x i : A)) (fun i => (x i).property)
-      (specialFibreIso p 𝔪 n (Scheme.unitModule U)).val
-      (specialFibreIso p 𝔪 n (Scheme.unitModule U)).property
+      (specialFibreIso p 𝔪 n (AlgebraicGeometry.Scheme.unitModule U)).val
+      (specialFibreIso p 𝔪 n (AlgebraicGeometry.Scheme.unitModule U)).property
       (isIso_gradedDesc_specialFibreIso p n e₀ x hxs)
       O m hm i
   obtain ⟨hflat, hone⟩ :=
@@ -234,12 +234,12 @@ applied to the flatness half of
 `Stacks.BaseAdicFiltration.flat_sections_and_app_pushforwardAdicProj_one_eq_zero_iff`. -/
 theorem flat_of_pushforwardAdicProj [IsArtinianRing A] [IsLocalRing A]
     [AlgebraicGeometry.Flat p] {g : U ⟶ V} (hg : g ≫ pV = p)
-    (hc : IsIso (C := V.Modules) (Scheme.Modules.unitToPushforwardUnit g))
+    (hc : IsIso (C := V.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit g))
     (N : ℕ) (hN : IsLocalRing.maximalIdeal A ^ (N + 1) = ⊥)
     (hSE : ∀ n, ((gradedShortComplex p (IsLocalRing.maximalIdeal A) n
-      (Scheme.unitModule U)).map (Scheme.Modules.pushforward g)).ShortExact)
+      (AlgebraicGeometry.Scheme.unitModule U)).map (Scheme.Modules.pushforward g)).ShortExact)
     (hqc : ((Scheme.Modules.pushforward g).obj
-      (adicQuotient p (IsLocalRing.maximalIdeal A) 1 (Scheme.unitModule U))).IsQuasicoherent) :
+      (adicQuotient p (IsLocalRing.maximalIdeal A) 1 (AlgebraicGeometry.Scheme.unitModule U))).IsQuasicoherent) :
     AlgebraicGeometry.Flat pV :=
   flat_of_flat_sections pV fun W =>
     (flat_sections_and_app_pushforwardAdicProj_one_eq_zero_iff p pV hg hc N hN hSE hqc

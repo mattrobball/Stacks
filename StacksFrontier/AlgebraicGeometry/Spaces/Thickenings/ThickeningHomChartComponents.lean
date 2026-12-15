@@ -35,22 +35,24 @@ of Stacks 03G8 for chart components computes them on the structure maps.
 * [Stacks Project, Tag 0D3X](https://stacks.math.columbia.edu/tag/0D3X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`𝒪_T(V) ≅ (i⁻¹𝒪_T)(Z ×_T V)` is the chart component of the identity** of `i⁻¹𝒪_T` at
 the cartesian chart `Z ×_T V`: both are the unit of `i⁻¹ ⊣ i_*` read at the base-changed chart. -/
 theorem inverseImageRingChartIso_hom_app_eq_inverseImageHomChartRingHom
     {Z T : AlgebraicSpaces B S hS} (i : Z ⟶ T) (hci : IsClosedImmersion B S hS i.hom)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf i.hom)
     (V : SmallEtale B S hS T.obj) (x : (smallEtaleRingedTopos B S hS T).O.obj.obj (op V)) :
     (inverseImageRingChartIso B S hS i hci hsurj (smallEtaleRingedTopos B S hS T).O).hom.app
@@ -99,7 +101,7 @@ function back from `W` to `V` and reading it in `(u⁻¹𝒪_T)(Z ×_T V)` is th
 theorem inverseImageRingChartIso_hom_app_chartPullback {Z T D : AlgebraicSpaces B S hS}
     (u : Z ⟶ T) (hci : IsClosedImmersion B S hS u.hom)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u.hom)
     (p : T ⟶ D) (W : SmallEtale B S hS D.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS p W)) (comparisonFunctor B S hS T).op)
@@ -378,3 +380,4 @@ theorem thickeningChartRingHom_base_of_inverseImageStructureSheafMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

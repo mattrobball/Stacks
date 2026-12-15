@@ -74,17 +74,19 @@ the inequality above with `AlgebraicGeometry.Stack.mem_componentDimensionsAt_of_
 * [Stacks Project, Tag 0DS0](https://stacks.math.columbia.edu/tag/0DS0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The subtraction of Stacks 0AFN is antitone in the relative dimension: a smaller relative
 dimension leaves a larger difference. -/
@@ -173,3 +175,4 @@ theorem mem_componentDimensionsAt_of_isSmooth_chart (𝒳 : AlgebraicStacks.{u, 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

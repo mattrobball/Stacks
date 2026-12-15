@@ -86,13 +86,15 @@ carries sheafification for abelian groups there as an instance.
 * [Stacks Project, Tag 0AEH](https://stacks.math.columbia.edu/tag/0AEH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An integral morphism to the spectrum of an algebraically closed field with nonempty source
 has a section.** Such a morphism is affine, so its source is the spectrum of a ring integral over
@@ -100,11 +102,11 @@ the field; that ring is nonzero, and the residue field at any of its maximal ide
 algebraic extension of an algebraically closed field, hence the field itself. The resulting
 retraction of rings is the section. -/
 theorem exists_section_of_isIntegralHom_spec (k : Type u) [Field k] [IsAlgClosed k]
-    {W : Scheme.{u}} (p : W ⟶ Spec (.of k)) [IsIntegralHom p] [Nonempty W] :
-    ∃ s : Spec (.of k) ⟶ W, s ≫ p = 𝟙 _ := by
-  have _ : IsAffine W := isAffine_of_isAffineHom p
-  have hint : (Scheme.Hom.appTop p).hom.IsIntegral :=
-    IsIntegralHom.isIntegral_app p ⊤ (isAffineOpen_top _)
+    {W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsIntegralHom p] [Nonempty W] :
+    ∃ s : AlgebraicGeometry.Spec (.of k) ⟶ W, s ≫ p = 𝟙 _ := by
+  have _ : AlgebraicGeometry.IsAffine W := AlgebraicGeometry.isAffine_of_isAffineHom p
+  have hint : (AlgebraicGeometry.Scheme.Hom.appTop p).hom.IsIntegral :=
+    AlgebraicGeometry.IsIntegralHom.isIntegral_app p ⊤ (AlgebraicGeometry.isAffineOpen_top _)
   have hne : Nonempty (PrimeSpectrum Γ(W, ⊤)) :=
     ⟨W.isoSpec.hom.base (Classical.arbitrary W)⟩
   have hnt : Nontrivial Γ(W, ⊤) := by
@@ -112,30 +114,30 @@ theorem exists_section_of_isIntegralHom_spec (k : Type u) [Field k] [IsAlgClosed
     · exact absurd hne (not_nonempty_iff.2 (PrimeSpectrum.isEmpty_iff_subsingleton.2 h))
     · exact h
   set φ : CommRingCat.of k ⟶ Γ(W, ⊤) :=
-    (Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ Scheme.Hom.appTop p with hφ
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ AlgebraicGeometry.Scheme.Hom.appTop p with hφ
   have hφint : φ.hom.IsIntegral :=
     (RingHom.isIntegral_respectsIso.cancel_left_isIso
-      (Scheme.ΓSpecIso (CommRingCat.of k)).inv (Scheme.Hom.appTop p)).2 hint
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv (AlgebraicGeometry.Scheme.Hom.appTop p)).2 hint
   obtain ⟨ψ, hψ⟩ := exists_ringHom_comp_eq_of_isIntegral φ.hom hφint
     (RingHom.injective (φ.hom : k →+* Γ(W, ⊤))) (RingHom.id k)
   have hret : φ ≫ CommRingCat.ofHom ψ = 𝟙 (CommRingCat.of k) := by
     apply CommRingCat.hom_ext
     simpa using hψ
-  have happ : Scheme.Hom.appTop p ≫ CommRingCat.ofHom ψ =
-      (Scheme.ΓSpecIso (CommRingCat.of k)).hom := by
+  have happ : AlgebraicGeometry.Scheme.Hom.appTop p ≫ CommRingCat.ofHom ψ =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).hom := by
     rw [hφ, Category.assoc, Iso.inv_comp_eq] at hret
     simpa using hret
-  have hkey : Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map (Scheme.Hom.appTop p) =
-      (Spec (CommRingCat.of k)).toSpecΓ :=
-    (Spec.map_comp (Scheme.Hom.appTop p) (CommRingCat.ofHom ψ)).symm.trans
-      ((congrArg Spec.map happ).trans (SpecMap_ΓSpecIso_hom _))
-  refine ⟨Spec.map (CommRingCat.ofHom ψ) ≫ W.isoSpec.inv, ?_⟩
-  rw [Category.assoc, ← Scheme.isoSpec_inv_naturality p, ← Category.assoc, hkey,
-    Scheme.toSpecΓ_isoSpec_inv]
+  have hkey : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Hom.appTop p) =
+      (AlgebraicGeometry.Spec (CommRingCat.of k)).toSpecΓ :=
+    (AlgebraicGeometry.Spec.map_comp (AlgebraicGeometry.Scheme.Hom.appTop p) (CommRingCat.ofHom ψ)).symm.trans
+      ((congrArg AlgebraicGeometry.Spec.map happ).trans (AlgebraicGeometry.SpecMap_ΓSpecIso_hom _))
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ W.isoSpec.inv, ?_⟩
+  rw [Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality p, ← Category.assoc, hkey,
+    AlgebraicGeometry.Scheme.toSpecΓ_isoSpec_inv]
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : AlgebraicSpaces B S hS}
 
 /-- **The represented base change of a morphism along a geometric point lying on its image is
@@ -169,7 +171,7 @@ theorem nonempty_pullback_of_mem_range_pointsMap (f : Y ⟶ X)
     rwa [Category.assoc, ← yonedaEquiv_naturality, ← yonedaEquiv_naturality, yonedaEquiv_comp,
       hps, hgval, hh]
   have hsrc : Nonempty ((BigFppfOver.toScheme B S hS).obj r.siteObject) :=
-    ⟨(default : Spec (CommRingCat.of r.carrier))⟩
+    ⟨(default : AlgebraicGeometry.Spec (CommRingCat.of r.carrier))⟩
   exact ⟨(BigFppfOver.toScheme B S hS).map
     (yoneda.preimage ((hr.isPullback g).lift _ (yoneda.map h) hsq)) hsrc.some⟩
 
@@ -367,3 +369,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

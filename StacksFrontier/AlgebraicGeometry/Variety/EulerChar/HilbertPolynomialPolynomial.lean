@@ -104,11 +104,13 @@ argument for unification to fix.
 * [Stacks Project, Tag 0EGK](https://stacks.math.columbia.edu/tag/0EGK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -118,16 +120,16 @@ attribute [local instance] isCoherent_projectiveTwist
 equal morphisms `X ⟶ Spec k` give the same Euler characteristic of the same module, the
 properness arguments being propositions. -/
 public theorem eulerCharacteristic_congr_structureMorphism (k : Type u) [Field k]
-    {X : Scheme.{u}} {f g : X ⟶ Spec (CommRingCat.of k)} (hfg : f = g)
-    (hf : IsProper f) (hg : IsProper g) (F : X.Modules) (hF : F.IsCoherent) :
+    {X : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)} (hfg : f = g)
+    (hf : AlgebraicGeometry.IsProper f) (hg : AlgebraicGeometry.IsProper g) (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
     @eulerCharacteristic k _ X f hf F hF = @eulerCharacteristic k _ X g hg F hF := by
   subst hfg
   rfl
 
 /-- Projective space over a field is locally Noetherian. -/
 private theorem isLocallyNoetherian_projectiveSpaceOverRing (k : Type u) [Field k] (n : ℕ) :
-    IsLocallyNoetherian (projectiveSpaceOverRing n (CommRingCat.of k)) :=
-  projectiveSpaceOver_isLocallyNoetherian n (Spec (CommRingCat.of k))
+    AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOverRing n (CommRingCat.of k)) :=
+  projectiveSpaceOver_isLocallyNoetherian n (AlgebraicGeometry.Spec (CommRingCat.of k))
 
 /-- **The hyperplane difference formula over an infinite field**, the hypothesis `hstep` of
 `AlgebraicGeometry.isNumericalPolynomial_hilbertPolynomial`: for a coherent sheaf `𝒢` on
@@ -141,8 +143,8 @@ is [Stacks, Tag 08AA] with [Stacks, Tag 02O6] discharged, and the passage from `
 `ℙᵐ_k` is [Stacks, Tag 089W] along the affine morphism `j`, which lies over `Spec k`. -/
 public theorem exists_coherent_hilbertPolynomial_sub_eq (k : Type u) [Field k] [Infinite k] :
     ∀ (m : ℕ) (G : (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)).Modules)
-      (_ : G.IsCoherent), ∃ (H : (projectiveSpaceOverRing m (CommRingCat.of k)).Modules)
-        (hH : H.IsCoherent), ∀ d : ℤ,
+      (_ : (Root.SheafOfModules.IsCoherent G)), ∃ (H : (projectiveSpaceOverRing m (CommRingCat.of k)).Modules)
+        (hH : (Root.SheafOfModules.IsCoherent H)), ∀ d : ℤ,
           hilbertPolynomial k (m + 1) G d - hilbertPolynomial k (m + 1) G (d - 1) =
             @hilbertPolynomial k _ m H hH d := by
   intro m G hG
@@ -151,29 +153,29 @@ public theorem exists_coherent_hilbertPolynomial_sub_eq (k : Type u) [Field k] [
   obtain ⟨H, hH, j, hjaff, hjover, -, -, -, hseq⟩ := exists_restrictionSequences k m G hG
   have := hH
   have := hjaff
-  have hcomp : IsProper (j ≫ (projectiveSpaceOverRing (m + 1) (CommRingCat.of k) ↘
-      Spec (CommRingCat.of k))) := by
+  have hcomp : AlgebraicGeometry.IsProper (j ≫ (projectiveSpaceOverRing (m + 1) (CommRingCat.of k) ↘
+      AlgebraicGeometry.Spec (CommRingCat.of k))) := by
     rw [hjover]
     infer_instance
-  have : IsProper j :=
-    IsProper.of_comp j (projectiveSpaceOverRing (m + 1) (CommRingCat.of k) ↘
-      Spec (CommRingCat.of k))
-  have hpm : IsProper (projectiveSpaceOverRing m (CommRingCat.of k) ↘
-    Spec (CommRingCat.of k)) := inferInstance
+  have : AlgebraicGeometry.IsProper j :=
+    AlgebraicGeometry.IsProper.of_comp j (projectiveSpaceOverRing (m + 1) (CommRingCat.of k) ↘
+      AlgebraicGeometry.Spec (CommRingCat.of k))
+  have hpm : AlgebraicGeometry.IsProper (projectiveSpaceOverRing m (CommRingCat.of k) ↘
+    AlgebraicGeometry.Spec (CommRingCat.of k)) := inferInstance
   refine ⟨H, hH, fun d => ?_⟩
   obtain ⟨a, b, w, hS⟩ := hseq d
-  have h3 : (projectiveTwist m H d).IsCoherent := isCoherent_projectiveTwist m H d
+  have h3 : (Root.SheafOfModules.IsCoherent (projectiveTwist m H d)) := isCoherent_projectiveTwist m H d
   have : (projectiveTwist m H d).IsQuasicoherent := isQuasicoherent_of_isCoherent _
-  have h4 : ((Scheme.Modules.pushforward j).obj (projectiveTwist m H d)).IsCoherent :=
+  have h4 : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj (projectiveTwist m H d))) :=
     ProperCoherenceWitness.isCoherent_pushforward j (projectiveTwist m H d)
   have := h4
   have hdiff := hilbertPolynomial_sub_eq_eulerCharacteristic_of_shortExact' k (m + 1)
     G d hS (Iso.refl _) (Iso.refl _)
   have heq : eulerCharacteristic k (projectiveSpaceOverRing (m + 1) (CommRingCat.of k) ↘
-        Spec (CommRingCat.of k)) ((Scheme.Modules.pushforward j).obj (projectiveTwist m H d))
+        AlgebraicGeometry.Spec (CommRingCat.of k)) ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj (projectiveTwist m H d))
       = @hilbertPolynomial k _ m H hH d := by
     rw [eulerCharacteristic_pushforward_of_isAffineHom k j
-      (projectiveSpaceOverRing (m + 1) (CommRingCat.of k) ↘ Spec (CommRingCat.of k))
+      (projectiveSpaceOverRing (m + 1) (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k))
       (projectiveTwist m H d) h3 h4]
     exact eulerCharacteristic_congr_structureMorphism k hjover hcomp hpm
       (projectiveTwist m H d) h3
@@ -188,7 +190,7 @@ The source's induction on `n` is
 `AlgebraicGeometry.exists_coherent_hilbertPolynomial_sub_eq`. -/
 public theorem isNumericalPolynomial_hilbertPolynomial_of_infinite (k : Type u) [Field k]
     [Infinite k] (n : ℕ) (F : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules)
-    [F.IsCoherent] : IsNumericalPolynomial (hilbertPolynomial k n F) :=
+    [(Root.SheafOfModules.IsCoherent F)] : IsNumericalPolynomial (hilbertPolynomial k n F) :=
   isNumericalPolynomial_hilbertPolynomial k n (exists_coherent_hilbertPolynomial_sub_eq k) F
 
 /-- **The Hilbert polynomial is unchanged by extension of the ground field.** For a field
@@ -201,29 +203,29 @@ field does not change under extension of that field, which is [Stacks, Tag 08AB]
 @[ega "III 7.9.12" "7.9.12.3", ega "III 7.9.7" "special case"]
 public theorem hilbertPolynomial_pullback_fieldExtension (k K : Type u) [Field k] [Field K]
     [Algebra k K] (n : ℕ) (F : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules)
-    [F.IsCoherent]
-    (hFK : ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj F).IsCoherent)
+    [(Root.SheafOfModules.IsCoherent F)]
+    (hFK : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj F)))
     (d : ℤ) :
-    @hilbertPolynomial K _ n ((Scheme.Modules.pullback
+    @hilbertPolynomial K _ n ((AlgebraicGeometry.Scheme.Modules.pullback
           (projectiveSpaceFieldExtensionMap k K n)).obj F) hFK d =
       hilbertPolynomial k n F d := by
   have := isLocallyNoetherian_projectiveSpaceOverRing K n
   have := hFK
-  have : ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
-      (projectiveTwist n F d)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
+      (projectiveTwist n F d))) :=
     isCoherent_pullback (projectiveSpaceFieldExtensionMap k K n) (projectiveTwist n F d)
-  have etw : (Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
+  have etw : (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj
         (projectiveTwist n F d)
-      ≅ projectiveTwist n ((Scheme.Modules.pullback
+      ≅ projectiveTwist n ((AlgebraicGeometry.Scheme.Modules.pullback
         (projectiveSpaceFieldExtensionMap k K n)).obj F) d :=
     (projectiveTwistPullbackIso (CommRingCat.ofHom (algebraMap k K)) n d F).symm
   have hbc := eulerCharacteristic_baseChange_field k K
     (projectiveSpaceFieldExtensionMap k K n)
-    (projectiveSpaceOverRing n (CommRingCat.of K) ↘ Spec (CommRingCat.of K))
-    (projectiveSpaceOverRing n (CommRingCat.of k) ↘ Spec (CommRingCat.of k))
+    (projectiveSpaceOverRing n (CommRingCat.of K) ↘ AlgebraicGeometry.Spec (CommRingCat.of K))
+    (projectiveSpaceOverRing n (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k))
     (isPullback_projectiveSpaceFieldExtensionMap k K n) (projectiveTwist n F d)
   have hiso := eulerCharacteristic_eq_of_iso K
-    (projectiveSpaceOverRing n (CommRingCat.of K) ↘ Spec (CommRingCat.of K)) etw
+    (projectiveSpaceOverRing n (CommRingCat.of K) ↘ AlgebraicGeometry.Spec (CommRingCat.of K)) etw
   exact hiso.symm.trans hbc.symm
 
 /-- **The Hilbert polynomial is a numerical polynomial.** For a field `k`, an integer `n ≥ 0` and a
@@ -239,19 +241,20 @@ statement is `AlgebraicGeometry.isNumericalPolynomial_hilbertPolynomial_of_infin
 `d ≫ 0`. The tag as stated — a polynomial identity at every `d ∈ ℤ` — is
 `AlgebraicGeometry.exists_polynomial_eval_eq_hilbertPolynomial`, which carries the tag. -/
 public theorem isNumericalPolynomial_hilbertPolynomial' (k : Type u) [Field k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules) [F.IsCoherent] :
+    (F : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     IsNumericalPolynomial (hilbertPolynomial k n F) := by
   have : Infinite (RatFunc k) := infinite_ratFunc k
   have := isLocallyNoetherian_projectiveSpaceOverRing (RatFunc k) n
-  have hFK : ((Scheme.Modules.pullback
-      (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj F).IsCoherent :=
+  have hFK : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback
+      (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj F)) :=
     isCoherent_pullback (projectiveSpaceFieldExtensionMap k (RatFunc k) n) F
   have := hFK
   exact (isNumericalPolynomial_hilbertPolynomial_of_infinite (RatFunc k) n
-    ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj F)).congr
+    ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj F)).congr
     (Filter.Eventually.of_forall
       (hilbertPolynomial_pullback_fieldExtension k (RatFunc k) n F hFK))
 
 end AlgebraicGeometry
 
 end
+end Stacks

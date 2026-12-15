@@ -60,9 +60,10 @@ transported along `M ↦ M̃`. Hence they are a pro-isomorphism on `X`.
 * [Stacks Project, Tag 0G3N](https://stacks.math.columbia.edu/tag/0G3N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.IdealPower
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -71,14 +72,15 @@ attribute [local instance 20000] _root_.Stacks.Cohomology.TorAmplitude.hasDerive
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {U X : Scheme.{u}}
+variable {U X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The canonical maps `𝓕^• ⊗^L 𝓘^n ⟶ 𝓘^n 𝓕^•` are a pro-isomorphism** in `D(𝒪_X)`, for a
 bounded complex `𝓕^•` of coherent modules on a Noetherian scheme and any quasi-coherent ideal
 sheaf `𝓘`: every stage admits an inverse after passing to a later stage. -/
-public theorem proInverse_derivedTensorIdealPowerNatTrans [IsNoetherian X] (I : X.IdealSheafData)
-    (F : CochainComplex X.Modules ℤ) (hcoh : ∀ i, (F.X i).IsCoherent)
+public theorem proInverse_derivedTensorIdealPowerNatTrans [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
+    (F : CochainComplex X.Modules ℤ) (hcoh : ∀ i, (Root.SheafOfModules.IsCoherent (F.X i)))
     (hge : ∃ a, F.IsStrictlyGE a) (hle : ∃ b, F.IsStrictlyLE b) :
     ∀ n : ℕ, ∃ (m : ℕ) (h : n ≤ m)
       (s : (Functor.ofOpSequence (idealPowerComplexSystem I F).transition ⋙
@@ -92,7 +94,7 @@ public theorem proInverse_derivedTensorIdealPowerNatTrans [IsNoetherian X] (I : 
   obtain ⟨P, π, hP, hπ⟩ := Stacks.DerivedTensor.RingedSite.exists_kFlat_quasiIso X.sheaf
     (show Stacks.Duality.TensorComplex X from F)
   have : QuasiIso π := hπ
-  refine ProSeq.proInverse_of_natIso (derivedTensorIdealPowerNatTrans I F)
+  refine CategoryTheory.ProSeq.proInverse_of_natIso (derivedTensorIdealPowerNatTrans I F)
     (Functor.whiskerRight (idealPowerResolutionNatTrans I π) DerivedCategory.Q)
     (derivedTensorResolutionIso I hP π) (Iso.refl _) ?_ ?_
   · exact (Category.comp_id _).trans (derivedTensorResolutionIso_hom_comp I hP π)
@@ -100,41 +102,41 @@ public theorem proInverse_derivedTensorIdealPowerNatTrans [IsNoetherian X] (I : 
   refine proInverse_whiskerRight_Q_of_cover (idealPowerResolutionNatTrans I π) fun x => ?_
   let 𝒰 := X.affineOpenCover
   let R := 𝒰.X (𝒰.idx x)
-  let g : Spec R ⟶ X := 𝒰.f (𝒰.idx x)
-  refine ⟨Spec R, g, inferInstance, 𝒰.covers x, ?_⟩
-  have : IsLocallyNoetherian (Spec R) := isLocallyNoetherian_of_isOpenImmersion g
-  have : IsNoetherianRing R := isLocallyNoetherian_Spec.mp inferInstance
+  let g : AlgebraicGeometry.Spec R ⟶ X := 𝒰.f (𝒰.idx x)
+  refine ⟨AlgebraicGeometry.Spec R, g, inferInstance, 𝒰.covers x, ?_⟩
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec R) := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion g
+  have : IsNoetherianRing R := AlgebraicGeometry.isLocallyNoetherian_Spec.mp inferInstance
   have hFq : ∀ i, (F.X i).IsQuasicoherent := fun i =>
     have := hcoh i; isQuasicoherent_of_isCoherent _
   let F' := restrictComplex g F
-  have hcoh' : ∀ i, (F'.X i).IsCoherent := fun i =>
+  have hcoh' : ∀ i, (Root.SheafOfModules.IsCoherent (F'.X i)) := fun i =>
     have := hcoh i; Stacks.Algebraization.isCoherent_restrict_of_isOpenImmersion g (F.X i)
   have hge' : ∃ a, F'.IsStrictlyGE a := by
     obtain ⟨a, ha⟩ := hge
     exact ⟨a, (CochainComplex.isStrictlyGE_iff _ _).2 fun i hi =>
-      (Scheme.Modules.restrictFunctor g).map_isZero (F.isZero_of_isStrictlyGE a i hi)⟩
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor g).map_isZero (F.isZero_of_isStrictlyGE a i hi)⟩
   have hle' : ∃ b, F'.IsStrictlyLE b := by
     obtain ⟨b, hb⟩ := hle
     exact ⟨b, (CochainComplex.isStrictlyLE_iff _ _).2 fun i hi =>
-      (Scheme.Modules.restrictFunctor g).map_isZero (F.isZero_of_isStrictlyLE b i hi)⟩
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor g).map_isZero (F.isZero_of_isStrictlyLE b i hi)⟩
   let π' := restrictResolution g π
   have := AlgebraicGeometry.Modules.preservesFiniteLimits_restrictFunctor g
-  have : (Scheme.Modules.restrictFunctor g).PreservesHomology :=
+  have : (AlgebraicGeometry.Scheme.Modules.restrictFunctor g).PreservesHomology :=
     Functor.preservesHomology_of_preservesEpis_and_kernels _
   have hπX : QuasiIso (show (show CochainComplex X.Modules ℤ from P) ⟶ F from π) := hπ
   have : QuasiIso π' :=
-    HomologicalComplex.quasiIso_map_of_preservesHomology (F := Scheme.Modules.restrictFunctor g)
+    HomologicalComplex.quasiIso_map_of_preservesHomology (F := AlgebraicGeometry.Scheme.Modules.restrictFunctor g)
       (φ := show (show CochainComplex X.Modules ℤ from P) ⟶ F from π) (hφ := hπX)
   have hP' := kFlatComplex_restrict g hP
   have Hspec := proInverse_derivedTensorIdealPowerNatTrans_spec R (I.comap g) F' hcoh' hge' hle'
-  have H1 := ProSeq.proInverse_of_natIso
+  have H1 := CategoryTheory.ProSeq.proInverse_of_natIso
     (Functor.whiskerRight (idealPowerResolutionNatTrans (I.comap g) π')
       DerivedCategory.Q) (derivedTensorIdealPowerNatTrans (I.comap g) F')
     (derivedTensorResolutionIso (I.comap g) hP' π').symm (Iso.refl _)
     (by
       rw [derivedTensorResolutionIso_hom_comp (I.comap g) hP' π']
       exact (Category.comp_id _).trans (Iso.inv_hom_id_assoc _ _).symm) Hspec
-  refine ProSeq.proInverse_of_natIso _ _ (Functor.isoWhiskerRight
+  refine CategoryTheory.ProSeq.proInverse_of_natIso _ _ (Functor.isoWhiskerRight
       (restrictIdealPowerResolutionSystemIso g I P) DerivedCategory.Q)
     (Functor.isoWhiskerRight (restrictIdealPowerTensorComplexSystemIso g I F hFq)
       DerivedCategory.Q) ?_ H1
@@ -157,17 +159,17 @@ produced is `(𝓘^n 𝓕^•)` for a bounded complex `𝓕^•` of coherent mod
 given ideal sheaf `𝓘`. -/
 @[stacks 0G4U]
 public theorem exists_deligneSystem_proIso_derivedTensorIdealPowerSystem (j : U ⟶ X)
-    [IsOpenImmersion j] [IsNoetherian X] (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (hI : (I.support : Set X) = (Set.range j.base)ᶜ) (K : BoundedCoherentDerived X) :
     ∃ D : DeligneSystem j,
       Nonempty (D.system ⋙ restrictBoundedCoherent j ≅
         (Functor.const ℕᵒᵖ).obj ((restrictBoundedCoherent j).obj K)) ∧
-      Nonempty (ProSeq.of (derivedTensorIdealPowerSystem I K.obj) ≅
-        ProSeq.of (D.system ⋙ (boundedCoherentDerived X).ι)) := by
+      Nonempty (CategoryTheory.ProSeq.of (derivedTensorIdealPowerSystem I K.obj) ≅
+        CategoryTheory.ProSeq.of (D.system ⋙ (boundedCoherentDerived X).ι)) := by
   obtain ⟨F, a, b, hcoh, hGE, hLE, ⟨eF⟩⟩ := exists_isCoherent_complex_iso_Q_obj X K
   let D := DeligneTriangle.deligneSystemOfComplex j I hI F ⟨a, hGE⟩ ⟨b, hLE⟩ hcoh
   refine ⟨D, ⟨D.restrictIsoConst ≪≫ (Functor.const ℕᵒᵖ).mapIso
-    ((Scheme.Modules.restrictFunctor j).mapDerivedCategory.mapIso eF)⟩, ⟨?_⟩⟩
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.mapIso eF)⟩, ⟨?_⟩⟩
   let T := Stacks.Cohomology.TorAmplitude.derTensor X.toRingedSpace
   let Y : ℕ → DerivedCategory X.Modules := fun k =>
     (DerivedCategory.singleFunctor X.Modules 0).obj (idealPowerSheaf I k)
@@ -178,10 +180,11 @@ public theorem exists_deligneSystem_proIso_derivedTensorIdealPowerSystem (j : U 
     (Stacks.Duality.ofOpSequenceCompIso t (T.tensor.obj K.obj)).symm ≪≫
       Functor.isoWhiskerLeft (Functor.ofOpSequence t) (T.tensor.mapIso eF.symm) ≪≫
       Stacks.Duality.ofOpSequenceCompIso t (T.tensor.obj (DerivedCategory.Q.obj F))
-  exact ProSeq.ofIsoOfNatIso eSys ≪≫
-    ProSeq.isoOfProInverse (derivedTensorIdealPowerNatTrans I F)
+  exact CategoryTheory.ProSeq.ofIsoOfNatIso eSys ≪≫
+    CategoryTheory.ProSeq.isoOfProInverse (derivedTensorIdealPowerNatTrans I F)
       (proInverse_derivedTensorIdealPowerNatTrans I F hcoh ⟨a, hGE⟩ ⟨b, hLE⟩)
 
 end AlgebraicGeometry
 
 end
+end Stacks

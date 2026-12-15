@@ -60,12 +60,12 @@ objects; existence of adjoints is transported along it.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite Stacks.Cohomology.PerfectComplexes
 open Stacks.AlgebraicGeometry.DerivedVarieties.Representability
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
@@ -133,7 +133,7 @@ Noetherian scheme being in `D^b_Coh`. -/
 theorem cardinalSum_rank_hom_shift_lt_aleph0_standard {A B : DerivedCategory Y.left.Modules}
     (hA : IsPerfect (X := Y.left.toRingedSpace) A) (hB : IsPerfect (X := Y.left.toRingedSpace) B) :
     Cardinal.sum (fun n : ℤ => Module.rank k (A ⟶ B⟦n⟧)) < Cardinal.aleph0 := by
-  have : IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
+  have : AlgebraicGeometry.IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
   exact CoherentCharacterization.cardinalSum_rank_ext_lt_aleph0_of_derivedCategoryBBounded' Y B
     (Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect Y.left B hB) A hA
 

@@ -26,17 +26,19 @@ at a point of the site lying over `T` as the solutions in the stalk ring
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Coeff
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : S.Opens)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : S.Opens)
 
 /-- The object of the small étale site of `S` given by an open `T`. -/
 abbrev openObj : SmallEtale B S hS := (opensToBoundedEtale B S hS).obj T
@@ -60,7 +62,7 @@ end Coeff
 
 /-- **A sheaf on the small étale site presented, relative to an open `T`, as the solution sheaf
 of a polynomial system.** -/
-structure RelSolutionPresentation (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure RelSolutionPresentation (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T : S.Opens) {R : Type u} [CommRing R]
     (ψ : R →+* ↥Γ((SmallEtale.toScheme B S hS).obj (openObj B S hS T), ⊤)) {n : ℕ}
     (P : Fin n → MvPolynomial (Fin n) R) where
@@ -80,7 +82,7 @@ structure RelSolutionPresentation (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : 
 
 namespace RelSolutionPresentation
 
-variable {B : BigEtaleSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T : S.Opens}
+variable {B : BigEtaleSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T : S.Opens}
   {R : Type u} [CommRing R] {ψ : R →+* ↥Γ((SmallEtale.toScheme B S hS).obj (openObj B S hS T), ⊤)}
   {n : ℕ} {P : Fin n → MvPolynomial (Fin n) R} (pres : RelSolutionPresentation B S hS T ψ P)
 
@@ -205,7 +207,7 @@ end RelSolutionPresentation
 
 section StalkCoeff
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : S.Opens)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : S.Opens)
   {R : Type u} [CommRing R] (ψ : R →+* ↥Γ((SmallEtale.toScheme B S hS).obj (openObj B S hS T), ⊤))
   (p : (SmallEtale.topology B S hS).Point.{u})
 
@@ -243,7 +245,7 @@ end StalkCoeff
 
 namespace RelSolutionPresentation
 
-variable {B : BigEtaleSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T : S.Opens}
+variable {B : BigEtaleSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T : S.Opens}
   {R : Type u} [CommRing R] {ψ : R →+* ↥Γ((SmallEtale.toScheme B S hS).obj (openObj B S hS T), ⊤)}
   {n : ℕ} {P : Fin n → MvPolynomial (Fin n) R} (pres : RelSolutionPresentation B S hS T ψ P)
   (p : (SmallEtale.topology B S hS).Point.{u}) {U₀ : SmallEtale B S hS} (x₀ : p.fiber.obj U₀)
@@ -377,3 +379,4 @@ end RelSolutionPresentation
 end AlgebraicGeometry
 
 end
+end Stacks

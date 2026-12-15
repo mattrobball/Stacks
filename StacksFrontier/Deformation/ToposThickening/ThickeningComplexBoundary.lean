@@ -63,10 +63,11 @@ map `χ` into the restriction of `F'₁` — as hypotheses.
 * [Stacks Project, Tag 08MB](https://stacks.math.columbia.edu/tag/08MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w' e
@@ -210,15 +211,15 @@ theorem boundary_underlyingExtensionClass (_hS : S.IsComplex) (π : Trivializati
       (baseRing i)).map S.idealMap₂₁).app F ≫ c₁)
     (hc₃₂ : c₃ ≫ k₃₂ = ((Stacks.SheafOfModules.Tensor.sheafTensor.{u', v', w', w', w'}
       (baseRing i)).map S.idealMap₃₂).app F ≫ c₂)
-    (E₂ : Abelian.YonedaExtension ((structureRestrict (reshapeHom i S.lower.O₂
+    (E₂ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict (reshapeHom i S.lower.O₂
         S.lower.fSharp₂)).obj F)
       ((structureRestrict (reshapeHom i S.lower.O₂ S.lower.fSharp₂)).obj K₂) 0)
     (_hE₂ : (extensionActionMap S.lower.second E₂).val = c₂)
-    (E₁ : Abelian.YonedaExtension ((structureRestrict i).obj F)
+    (E₁ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj K₁) 0)
     (_hE₁ : (extensionActionMap S.lower.first E₁).val = c₁)
     {Q₃ : SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i))}
-    {E₃ : Abelian.YonedaExtension ((structureRestrict S.thirdHom).obj F)
+    {E₃ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict S.thirdHom).obj F)
       ((structureRestrict S.thirdHom).obj Q₃) 0}
     (presentation : MonoActionPresentation S.third E₃) (w : Q₃ ⟶ K₂)
     (hw : (extensionActionMap S.third E₃).val ≫ w =
@@ -248,8 +249,8 @@ theorem boundary_underlyingExtensionClass (_hS : S.IsComplex) (π : Trivializati
   have hξ : underlyingExtensionClass i S.lower.first π F K₁ E₁ =
       (yonedaExtension_shortExact presentation.descent).extClass.comp
         (Abelian.Ext.mk₀ v) (add_zero 1) := by
-    apply (structureRestrict S.thirdHom).extMap_injective_of_fullyFaithful F K₁
-    rw [Functor.mapExtAddHom_comp_mk₀,
+    apply (CategoryTheory.Functor.extMap_injective_of_fullyFaithful (structureRestrict S.thirdHom) F K₁)
+    rw [CategoryTheory.Functor.mapExtAddHom_comp_mk₀,
       mapExtAddHom_descent_extClass (Y := reshape Y S.O₃) (i := S.thirdHom)
         presentation.proj presentation.descent presentation.comparison
         presentation.comparison_left presentation.comparison_right,
@@ -268,7 +269,7 @@ theorem boundary_underlyingExtensionClass (_hS : S.IsComplex) (π : Trivializati
       (splitExtension_shortExact i S.lower.first π F K₁ E₁)).trans
       (hnat.trans (Abelian.Ext.mk₀_id_comp _)).symm
   rw [existenceObstructionClass_eq_obstruction S.third F K₃ c₃ presentation]
-  exact Abelian.comp_extClass_naturality hK presentation.shortExact
+  exact CategoryTheory.Abelian.comp_extClass_naturality hK presentation.shortExact
     { τ₁ := c₃
       τ₂ := w
       τ₃ := v
@@ -284,3 +285,4 @@ end FirstOrderThickeningComplex
 end Deformation.ToposThickening
 
 end
+end Stacks

@@ -66,9 +66,10 @@ of a `CategoryTheory.TwoFibreProductOver`.
 * [Stacks Project, Tag 05XK](https://stacks.math.columbia.edu/tag/05XK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits CategoryTheory.OverShriek
+open _root_.CategoryTheory Opposite CategoryTheory.Limits CategoryTheory.OverShriek
 
 namespace CategoryTheory.PresheafOfCategories
 
@@ -117,8 +118,8 @@ statement takes both the point and a section restricting to the family the point
 the form to use when a section is already in hand. -/
 theorem exists_section_isPullback_baseChangeNatTrans_of_point
     (hFg : Fg ⋙ p𝒵 = p𝒴) (hz : zz ⋙ p𝒵 = Over.map uu)
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids)
-    (h𝒵 : p𝒵.IsFiberedInGroupoids) {A : C} (t : A ⟶ X)
+    (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
+    (h𝒵 : (Functor.IsFiberedInGroupoids p𝒵)) {A : C} (t : A ⟶ X)
     (w : Over A ⥤ TwoFibreProductOver (Over.map uu) p𝒴 p𝒵 zz Fg)
     (hw : w ⋙ TwoFibreProductOver.structureFunctor (Over.map uu) p𝒴 p𝒵 zz Fg = Over.map t) :
     ∃ (fib : (Over A)ᵒᵖ ⥤ Type v)
@@ -240,3 +241,4 @@ theorem exists_section_isPullback_baseChangeNatTrans_of_point
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

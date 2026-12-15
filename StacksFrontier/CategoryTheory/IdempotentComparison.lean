@@ -25,13 +25,15 @@ is shown to be compatible with identities.
 * `CategoryTheory.comparison_hom_comp_map_eq_of_comp_law`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-variable {D : Type u₁} [Category.{v₁} D] {E : Type u₂} [Category.{v₂} E]
+variable {D : Type u₁} [CategoryTheory.Category.{v₁} D] {E : Type u₂} [CategoryTheory.Category.{v₂} E]
 
 /-- **A comparison satisfying the composition law at identities is the canonical one.** -/
 theorem comparison_hom_comp_map_eq_of_comp_law (P : D ⥤ D) (Q : E ⥤ E) (R : E ⥤ D)
@@ -41,13 +43,14 @@ theorem comparison_hom_comp_map_eq_of_comp_law (P : D ⥤ D) (Q : E ⥤ E) (R : 
     (hlaw : ∀ M : E, P.map (c M).hom ≫ (c (Q.obj M)).hom ≫ R.map (εQ.hom.app (Q.obj M)) =
       P.map (εP.hom.app (R.obj M)) ≫ (c M).hom)
     (M : E) : (c M).hom ≫ R.map (εQ.hom.app M) = εP.hom.app (R.obj M) := by
-  have hP : P.Faithful := Functor.Faithful.of_iso εP.symm
+  have hP : P.Faithful := CategoryTheory.Functor.Faithful.of_iso εP.symm
   apply P.map_injective
   have h1 := hlaw M
-  rw [hQ M, ← hc (εQ.hom.app M), ← Category.assoc, ← P.map_comp] at h1
+  rw [hQ M, ← hc (εQ.hom.app M), ← CategoryTheory.Category.assoc, ← P.map_comp] at h1
   rw [P.map_comp]
-  exact (cancel_mono (c M).hom).1 (by rw [Category.assoc, ← P.map_comp_assoc]; exact h1)
+  exact (CategoryTheory.cancel_mono (c M).hom).1 (by rw [CategoryTheory.Category.assoc, ← P.map_comp_assoc]; exact h1)
 
 end CategoryTheory
 
 end
+end Stacks

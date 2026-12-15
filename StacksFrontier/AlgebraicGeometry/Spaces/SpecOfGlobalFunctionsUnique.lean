@@ -39,15 +39,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism from an algebraic space into a sheaf is determined on the étale charts.** -/
 theorem hom_ext_of_charts (X : AlgebraicSpaces B S hS)
@@ -72,7 +74,7 @@ formula.** This is the uniqueness half of
 `AlgebraicGeometry.Space.exists_specMap_of_globalHom`. -/
 theorem specMapOfGlobalHom_unique (X : AlgebraicSpaces B S hS) (A : Type u) [CommRing A]
     (φ : A →+* globalFunctions B S hS X.obj)
-    {p p' : X.obj ⟶ schemePoints B S hS (Spec (CommRingCat.of A))}
+    {p p' : X.obj ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of A))}
     (hp : ∀ V : SmallEtale B S hS X.obj, yonedaEquiv (V.obj.hom ≫ p) =
       specMapOfGlobalHom A ((globalFunctionsChartRestriction B S hS X V).comp φ))
     (hp' : ∀ V : SmallEtale B S hS X.obj, yonedaEquiv (V.obj.hom ≫ p') =
@@ -84,3 +86,4 @@ theorem specMapOfGlobalHom_unique (X : AlgebraicSpaces B S hS) (A : Type u) [Com
 end AlgebraicGeometry.Space
 
 end
+end Stacks

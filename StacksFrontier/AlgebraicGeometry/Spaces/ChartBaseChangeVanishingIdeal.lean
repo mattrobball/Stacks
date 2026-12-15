@@ -37,37 +37,39 @@ kernel of `𝒪(W) ⟶ 𝒪(W)/I 𝒪(W)` is `I 𝒪(W)`.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The closed subscheme cut out by an ideal of an affine object -/
 
 /-- For an affine scheme `X` and an ideal `J ⊆ Γ(X)`, the kernel of
 `Γ(X) ⟶ Γ(Spec(Γ(X)/J))` is `J`. -/
-theorem _root_.AlgebraicGeometry.Scheme.ker_appTop_spec_quotient_comp_isoSpec_inv (Xs : Scheme.{u})
-    [IsAffine Xs] (J : Ideal Γ(Xs, ⊤)) :
-    RingHom.ker (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ Xs.isoSpec.inv).appTop.hom =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ker_appTop_spec_quotient_comp_isoSpec_inv (Xs : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffine Xs] (J : Ideal Γ(Xs, ⊤)) :
+    RingHom.ker (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ Xs.isoSpec.inv).appTop.hom =
       J := by
-  have h1 : (Xs.isoSpec.inv).appTop = (Scheme.ΓSpecIso Γ(Xs, ⊤)).inv := by
-    rw [← cancel_mono (Scheme.ΓSpecIso Γ(Xs, ⊤)).hom, Iso.inv_hom_id, ← Scheme.toSpecΓ_appTop,
-      ← Scheme.isoSpec_hom, ← Scheme.Hom.comp_appTop, Iso.hom_inv_id, Scheme.Hom.id_appTop]
-  have h2 : (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))).appTop =
-      (Scheme.ΓSpecIso Γ(Xs, ⊤)).hom ≫ CommRingCat.ofHom (Ideal.Quotient.mk J) ≫
-        (Scheme.ΓSpecIso (CommRingCat.of (Γ(Xs, ⊤) ⧸ J))).inv := by
-    rw [← Category.assoc, ← Scheme.ΓSpecIso_naturality, Category.assoc, Iso.hom_inv_id,
+  have h1 : (Xs.isoSpec.inv).appTop = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Xs, ⊤)).inv := by
+    rw [← cancel_mono (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Xs, ⊤)).hom, Iso.inv_hom_id, ← AlgebraicGeometry.Scheme.toSpecΓ_appTop,
+      ← AlgebraicGeometry.Scheme.isoSpec_hom, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, Iso.hom_inv_id, AlgebraicGeometry.Scheme.Hom.id_appTop]
+  have h2 : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))).appTop =
+      (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Xs, ⊤)).hom ≫ CommRingCat.ofHom (Ideal.Quotient.mk J) ≫
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Γ(Xs, ⊤) ⧸ J))).inv := by
+    rw [← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_naturality, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
-  rw [Scheme.Hom.comp_appTop, h1, h2, Iso.inv_hom_id_assoc]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, h1, h2, Iso.inv_hom_id_assoc]
   ext r
   simp only [RingHom.mem_ker, CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom]
   refine ⟨fun h => ?_, fun h => by rw [Ideal.Quotient.eq_zero_iff_mem.2 h, map_zero]⟩
-  have := congrArg (Scheme.ΓSpecIso (CommRingCat.of (Γ(Xs, ⊤) ⧸ J))).hom.hom h
+  have := congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Γ(Xs, ⊤) ⧸ J))).hom.hom h
   simp only [map_zero] at this
   rw [← CommRingCat.comp_apply, Iso.inv_hom_id, CommRingCat.id_apply] at this
   exact Ideal.Quotient.eq_zero_iff_mem.1 this
@@ -75,20 +77,20 @@ theorem _root_.AlgebraicGeometry.Scheme.ker_appTop_spec_quotient_comp_isoSpec_in
 
 section Quotient
 
-variable (Wo : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj Wo)]
+variable (Wo : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Wo)]
   (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj Wo, ⊤))
 
 /-- The closed immersion `Spec(Γ(W)/J) ⟶ W`. -/
 abbrev quotientSchemeι :
-    Spec (CommRingCat.of (Γ((BigFppfOver.toScheme B S hS).obj Wo, ⊤) ⧸ J)) ⟶
+    AlgebraicGeometry.Spec (CommRingCat.of (Γ((BigFppfOver.toScheme B S hS).obj Wo, ⊤) ⧸ J)) ⟶
       (BigFppfOver.toScheme B S hS).obj Wo :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫
     ((BigFppfOver.toScheme B S hS).obj Wo).isoSpec.inv
 
 /-- The morphism `Spec(Γ(W)/J) ⟶ W` is a monomorphism. -/
 instance : Mono (quotientSchemeι Wo J) := by
   have : _root_.AlgebraicGeometry.IsClosedImmersion
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) :=
     _root_.AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   infer_instance
 
@@ -113,7 +115,7 @@ theorem ker_quotientSchemeι :
 
 /-- The kernel of the map on global sections induced by `quotientSiteHom Wo J` is `J`. -/
 theorem ker_quotientSiteHom :
-    RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (quotientSiteHom Wo J)).op).hom = J :=
   ker_quotientSchemeι Wo J
 
@@ -147,31 +149,31 @@ regular function on all scheme charts of `P = Y ×_X U` vanishing at every point
 image in `X` lies in the closed subspace `Z`. On every affine étale chart `W` of `P` the value
 of `x` lies in the ideal generated by the pullback of the defining ideal of `Z` at `U`. -/
 theorem mem_map_definingIdealAt_of_forall_eq_zero (Z : ClosedSubspaces B S hS X.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)]
     (W : SmallEtale B S hS (chartBaseChangeSpace B S hS g U).obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)]
     (x : chartFunctions B S hS (chartBaseChangeSpace B S hS g U).obj)
     (hx : ∀ (a : BigFppfOver B S hS) (y : yoneda.obj a ⟶ (chartBaseChangeSpace B S hS g U).obj)
       (z : yoneda.obj a ⟶ Z.val.toFunctor),
       z ≫ Z.val.ι = y ≫ (chartBaseChangeInclusion B S hS g U).hom ≫ g.hom →
         x.val (op (CostructuredArrow.mk y)) = 0) :
     x.val (op (CostructuredArrow.mk W.obj.hom)) ∈
-      Ideal.map (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      Ideal.map (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (chartBaseChangeChartMap g U W)).op).hom (definingIdealAt B S hS X Z (op U)) := by
-  set ψ := (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  set ψ := (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
     (chartBaseChangeChartMap g U W)).op).hom
   set J := Ideal.map ψ (definingIdealAt B S hS X Z (op U))
   let πo := quotientSiteHom W.obj.left J
   let T := quotientSiteObj W.obj.left J
-  have hker : RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map πo).op).hom = J :=
+  have hker : RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map πo).op).hom = J :=
     ker_quotientSiteHom W.obj.left J
   have hT : U.obj.hom.app (op T) (πo ≫ chartBaseChangeChartMap g U W) ∈ Z.val.obj (op T) := by
     refine (mem_obj_iff_definingIdealAt_le B S hS X Z U (πo ≫ chartBaseChangeChartMap g U W)).2
       fun r hr => ?_
-    change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (πo ≫ chartBaseChangeChartMap g U W)).op).hom r = 0
     simp only [Functor.map_comp, op_comp, CommRingCat.hom_comp]
-    change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map πo).op).hom (ψ r) = 0
+    change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map πo).op).hom (ψ r) = 0
     rw [← RingHom.mem_ker, hker]
     exact Ideal.mem_map_of_mem ψ hr
   let z : yoneda.obj T ⟶ Z.val.toFunctor := yonedaEquiv.symm ⟨_, hT⟩
@@ -195,3 +197,4 @@ end Vanishing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

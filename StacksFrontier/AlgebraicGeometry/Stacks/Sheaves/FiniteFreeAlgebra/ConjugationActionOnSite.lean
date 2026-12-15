@@ -44,9 +44,10 @@ structure constants, on the big fppf site over `S`.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
@@ -215,10 +216,11 @@ noncomputable abbrev structureConstantsQuotientStack (B : AlgebraicSpaces 𝒞 S
 /-- **Part of Stacks Project, Tag 05YQ.** The quotient stack `[X/G]` is a stack in groupoids
 over the big fppf site. -/
 theorem isStackInGroupoids_structureConstantsQuotientStack (B : AlgebraicSpaces 𝒞 S hS) :
-    Functor.IsStackInGroupoids (structureConstantsQuotientStack 𝒞 S hS d B).p
+    CategoryTheory.Functor.IsStackInGroupoids (structureConstantsQuotientStack 𝒞 S hS d B).p
       (BigFppfOver.topology 𝒞 S hS) :=
   isStackInGroupoids_quotientStackOfPointsAction 𝒞 S hS B _ _ _ _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

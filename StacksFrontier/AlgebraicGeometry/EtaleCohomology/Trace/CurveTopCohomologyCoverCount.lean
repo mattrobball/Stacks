@@ -89,16 +89,16 @@ section Surjective
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   [IsAlgClosed kbar] (m : ℕ) [NeZero m]
 
 /-- **`P ↦ H²_c(X_k̄, ℱ_P)` preserves surjections** on a curve. -/
 theorem surjective_compactSupportSheafCohomology_two_lisseEtaleSheaf_map
     (hdim : topologicalKrullDim X.obj ≤ 1)
-    {P₀ P : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (EtaleFundamentalGroup X.obj x)}
+    {P₀ P : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)}
     (b : P₀ ⟶ P) (hb : Function.Surjective b.hom.hom.hom.hom.hom) :
     Function.Surjective ((compactSupportSheafCohomology (ZMod m) f j kbar 2).map
       ((lisseEtaleSheaf B X x (ZMod m)).map b)).hom := by
@@ -116,10 +116,10 @@ section Count
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
-  [LocallyOfFiniteType f] [QuasiCompact f] [IsCurve k f] [Smooth f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  [LocallyOfFiniteType f] [QuasiCompact f] [AlgebraicGeometry.IsCurve k f] [Smooth f]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   [IsAlgClosed kbar] (m : ℕ) [NeZero m] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -128,18 +128,18 @@ include hcard in
 connected Galois finite étale cover `g : V ⟶ X` with `V` geometrically irreducible over `k`; in
 particular `H²_c(X_k̄, ℱ_M)` is finite. -/
 theorem finite_and_natCard_compactSupportSheafCohomology_two_lisseEtaleSheaf_le_of_cover
-    (hm : IsUnit (m : kbar)) (hXgi : GeometricallyIrreducible f)
+    (hm : IsUnit (m : kbar)) (hXgi : AlgebraicGeometry.GeometricallyIrreducible f)
     {V : B.Scheme} [ConnectedSpace V.obj] (g : V ⟶ X) [IsFinite (B.inclusion.map g)]
-    [Etale (B.inclusion.map g)] (y : GeometricPoint V.obj)
-    (hgi : GeometricallyIrreducible (g.hom ≫ f))
-    (hg : finiteEtale g.hom)
-    (hN : (MulAction.stabilizer (EtaleFundamentalGroup X.obj (y.map g.hom))
-      (finiteEtaleOverSourcePoint hg y)).Normal)
-    [CompactSpace (EtaleFundamentalGroup X.obj (y.map g.hom))]
+    [Etale (B.inclusion.map g)] (y : AlgebraicGeometry.GeometricPoint V.obj)
+    (hgi : AlgebraicGeometry.GeometricallyIrreducible (g.hom ≫ f))
+    (hg : AlgebraicGeometry.finiteEtale g.hom)
+    (hN : (MulAction.stabilizer (AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map g.hom))
+      (AlgebraicGeometry.finiteEtaleOverSourcePoint hg y)).Normal)
+    [CompactSpace (AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map g.hom))]
     (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m)
-      (EtaleFundamentalGroup X.obj (y.map g.hom)))
-    (hM : ∀ s ∈ MulAction.stabilizer (EtaleFundamentalGroup X.obj (y.map g.hom))
-      (finiteEtaleOverSourcePoint hg y), ∀ v, (M.obj.obj.obj.ρ s).asHom.hom v = v) :
+      (AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map g.hom)))
+    (hM : ∀ s ∈ MulAction.stabilizer (AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map g.hom))
+      (AlgebraicGeometry.finiteEtaleOverSourcePoint hg y), ∀ v, (M.obj.obj.obj.ρ s).asHom.hom v = v) :
     Finite ((compactSupportSheafCohomology (ZMod m) f j kbar 2).obj
         ((lisseEtaleSheaf B X (y.map g.hom) (ZMod m)).obj M)) ∧
     Nat.card ((compactSupportSheafCohomology (ZMod m) f j kbar 2).obj
@@ -149,11 +149,11 @@ theorem finite_and_natCard_compactSupportSheafCohomology_two_lisseEtaleSheaf_le_
   let Λ := ZMod m
   let T := lisseEtaleSheaf B X (y.map g.hom) Λ ⋙ compactSupportSheafCohomology Λ f j kbar 2
   have : (lisseEtaleSheaf B X (y.map g.hom) Λ).Additive := by
-    have : (finiteTypeLocallyConstantModuleSheafEquivalence B X (y.map g.hom) Λ).inverse.Additive :=
+    have : (AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X (y.map g.hom) Λ).inverse.Additive :=
       Equivalence.additive_functor'
-        (finiteTypeLocallyConstantModuleSheafEquivalence B X (y.map g.hom) Λ).symm
+        (AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X (y.map g.hom) Λ).symm
     have := Equivalence.additive_functor'
-      (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ))
+      (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ))
     dsimp only [lisseEtaleSheaf, lisseSheaf]
     infer_instance
   have : (compactSupportSheafCohomology Λ f j kbar 2).Additive := by
@@ -162,44 +162,44 @@ theorem finite_and_natCard_compactSupportSheafCohomology_two_lisseEtaleSheaf_le_
     infer_instance
   have : T.Additive := inferInstanceAs (Functor.Additive (_ ⋙ _))
   have hdim : topologicalKrullDim X.obj ≤ 1 :=
-    (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
   have hT : ∀ {P Q : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ
-      (EtaleFundamentalGroup X.obj (y.map g.hom))} (b : P ⟶ Q),
+      (AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map g.hom))} (b : P ⟶ Q),
       Function.Surjective b.hom.hom.hom.hom.hom → Function.Surjective (T.map b).hom :=
     fun b hb => surjective_compactSupportSheafCohomology_two_lisseEtaleSheaf_map B X
       (y.map g.hom) f j kbar m hdim b hb
-  have : Finite ((finiteEtaleFiberFunctor (y.map g.hom)).obj (finiteEtaleOverSource hg)) :=
-    finite_finiteEtaleFiber _ _
-  let : Fintype ((finiteEtaleFiberFunctor (y.map g.hom)).obj (finiteEtaleOverSource hg)) :=
+  have : Finite ((AlgebraicGeometry.finiteEtaleFiberFunctor (y.map g.hom)).obj (AlgebraicGeometry.finiteEtaleOverSource hg)) :=
+    AlgebraicGeometry.finite_finiteEtaleFiber _ _
+  let : Fintype ((AlgebraicGeometry.finiteEtaleFiberFunctor (y.map g.hom)).obj (AlgebraicGeometry.finiteEtaleOverSource hg)) :=
     Fintype.ofFinite _
-  have hY : ∀ z : (finiteEtaleFiberFunctor (y.map g.hom)).obj (finiteEtaleOverSource hg),
-      IsOpen (MulAction.stabilizer (EtaleFundamentalGroup X.obj (y.map g.hom)) z :
-        Set (EtaleFundamentalGroup X.obj (y.map g.hom))) :=
-    fun z => EtaleFundamentalGroup.isOpen_coe_of_isOpenSubgroup ⟨_, z, rfl⟩
-  have : ConnectedSpace (finiteEtaleOverSource hg).left := inferInstanceAs (ConnectedSpace V.obj)
-  have htrans : ∀ z, ∃ σ : EtaleFundamentalGroup X.obj (y.map g.hom),
-      σ • finiteEtaleOverSourcePoint hg y = z :=
+  have hY : ∀ z : (AlgebraicGeometry.finiteEtaleFiberFunctor (y.map g.hom)).obj (AlgebraicGeometry.finiteEtaleOverSource hg),
+      IsOpen (MulAction.stabilizer (AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map g.hom)) z :
+        Set (AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map g.hom))) :=
+    fun z => AlgebraicGeometry.EtaleFundamentalGroup.isOpen_coe_of_isOpenSubgroup ⟨_, z, rfl⟩
+  have : ConnectedSpace (AlgebraicGeometry.finiteEtaleOverSource hg).left := inferInstanceAs (ConnectedSpace V.obj)
+  have htrans : ∀ z, ∃ σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map g.hom),
+      σ • AlgebraicGeometry.finiteEtaleOverSourcePoint hg y = z :=
     exists_smul_eq_of_connectedSpace_left _ _
   have : IsFinite g.hom := inferInstanceAs (IsFinite (B.inclusion.map g))
   have : Etale g.hom := inferInstanceAs (Etale (B.inclusion.map g))
   -- `T` on the permutation module of the fibre
   obtain ⟨i₁⟩ := nonempty_lisseEtaleSheaf_permModule_iso B g y m hg hY
   obtain ⟨i₂⟩ := nonempty_lisseEtaleSheaf_trivialContinuousModule_iso B V y m
-  obtain ⟨C⟩ := nonempty_coverCompactification k f j.toBase j.immersion
-    (CompactificationOf.immersion_toBase j) g.hom
+  obtain ⟨C⟩ := AlgebraicGeometry.nonempty_coverCompactification k f j.toBase j.immersion
+    (AlgebraicGeometry.CompactificationOf.immersion_toBase j) g.hom
   obtain ⟨e₃⟩ := nonempty_linearEquiv_compactSupportSheafCohomology_two_directImage_constant f j
     kbar m p q hcard C hm
-    (C.geometricallyIrreducible_j_comp_q (CompactificationOf.immersion_toBase j) hgi)
+    (C.geometricallyIrreducible_j_comp_q (AlgebraicGeometry.CompactificationOf.immersion_toBase j) hgi)
   let eY : T.obj (permModule m PUnit.{u + 2} hY) ≃ₗ[Λ] Λ :=
     ((compactSupportSheafCohomology Λ f j kbar 2).mapIso
       (i₁ ≪≫ (etaleModuleDirectImage.{u, 0} Λ g.hom).mapIso i₂)).toLinearEquiv.trans e₃
   -- `T` on `ℤ/m`
   obtain ⟨i₃⟩ := nonempty_lisseEtaleSheaf_trivialContinuousModule_iso B X (y.map g.hom) m
-  obtain ⟨C₁⟩ := nonempty_coverCompactification k f j.toBase j.immersion
-    (CompactificationOf.immersion_toBase j) (𝟙 X.obj)
+  obtain ⟨C₁⟩ := AlgebraicGeometry.nonempty_coverCompactification k f j.toBase j.immersion
+    (AlgebraicGeometry.CompactificationOf.immersion_toBase j) (𝟙 X.obj)
   obtain ⟨e₄⟩ := nonempty_linearEquiv_compactSupportSheafCohomology_two_directImage_constant f j
     kbar m p q hcard C₁ hm
-    (C₁.geometricallyIrreducible_j_comp_q (CompactificationOf.immersion_toBase j)
+    (C₁.geometricallyIrreducible_j_comp_q (AlgebraicGeometry.CompactificationOf.immersion_toBase j)
       (by rwa [Category.id_comp]))
   let e₁ : T.obj (trivialContinuousModule m) ≃ₗ[Λ] Λ :=
     ((compactSupportSheafCohomology Λ f j kbar 2).mapIso

@@ -42,7 +42,8 @@ the factorization of the composite source map, rather than assuming this factori
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
@@ -140,3 +141,4 @@ public theorem descent_to_open_image {S : Scheme.{u}} (G : GroupoidScheme S)
   exact mem_pullback_snd_of_isPullback P hright hPx
 
 end AlgebraicGeometry
+end Stacks

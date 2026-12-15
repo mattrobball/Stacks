@@ -101,7 +101,7 @@ morphism `u : 𝒜₁ ⟶ 𝒜₂` of coefficient sheaves: on sections it is `Mv
 that is, `u` on coefficients and the identity on the variables. Sheafifying it gives
 `Stacks.Sites.FreeAlgebra.baseChange`. -/
 noncomputable def polynomialBaseChange {A₁ A₂ : Sheaf J CommRingCat.{w}} (u : A₁ ⟶ A₂)
-    (E : Functor Cᵒᵖ (Type w)) :
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) :
     polynomialPresheaf J A₁ E ⟶ polynomialPresheaf J A₂ E where
   app U := CommRingCat.ofHom (MvPolynomial.map (u.hom.app U).hom)
   naturality := by
@@ -131,7 +131,7 @@ noncomputable def polynomialBaseChange {A₁ A₂ : Sheaf J CommRingCat.{w}} (u 
 
 /-- The base change morphism of presheaves, read on sections. -/
 theorem polynomialBaseChange_app {A₁ A₂ : Sheaf J CommRingCat.{w}} (u : A₁ ⟶ A₂)
-    (E : Functor Cᵒᵖ (Type w)) (U : Cᵒᵖ)
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) (U : Cᵒᵖ)
     (p : MvPolynomial (E.obj U) (A₁.obj.obj U)) :
     (polynomialBaseChange J u E).app U p = MvPolynomial.map (u.hom.app U).hom p :=
   rfl
@@ -140,7 +140,7 @@ theorem polynomialBaseChange_app {A₁ A₂ : Sheaf J CommRingCat.{w}} (u : A₁
 evaluation, sending a coefficient along the restriction of the coefficient sheaf and a variable
 to the restriction of that variable. -/
 theorem polynomialPresheaf_map_apply (A : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) {U V : Cᵒᵖ} (f : U ⟶ V)
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) {U V : Cᵒᵖ} (f : U ⟶ V)
     (p : MvPolynomial (E.obj U) (A.obj.obj U)) :
     (polynomialPresheaf J A E).map f p =
       MvPolynomial.eval₂Hom (MvPolynomial.C.comp (A.obj.map f).hom)
@@ -154,7 +154,7 @@ spelled as a polynomial ring rather than as the sections of the presheaf: a morp
 site belongs to the image sieve of `p` exactly when the restriction of `p` along `f` is
 `MvPolynomial.map` of `u` applied to some polynomial over `𝒜₁`. -/
 theorem imageSieve_polynomialBaseChange_iff {A₁ A₂ : Sheaf J CommRingCat.{w}} (u : A₁ ⟶ A₂)
-    (E : Functor Cᵒᵖ (Type w)) {U V : C} (f : V ⟶ U)
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) {U V : C} (f : V ⟶ U)
     (p : MvPolynomial (E.obj (op U)) (A₂.obj.obj (op U))) :
     Presheaf.imageSieve (polynomialBaseChange J u E) p f ↔
       ∃ s : MvPolynomial (E.obj (op V)) (A₁.obj.obj (op V)),
@@ -172,7 +172,7 @@ constant `C a` contains the image sieve of `a` under `u`, which is covering by h
 Since that subring contains the coefficients and the variables it is everything, and no
 finiteness of the support is used. -/
 theorem imageSieve_polynomialBaseChange_mem {A₁ A₂ : Sheaf J CommRingCat.{w}} (u : A₁ ⟶ A₂)
-    (E : Functor Cᵒᵖ (Type w)) [Presheaf.IsLocallySurjective J u.hom] {U : C}
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) [Presheaf.IsLocallySurjective J u.hom] {U : C}
     (p : MvPolynomial (E.obj (op U)) (A₂.obj.obj (op U))) :
     Presheaf.imageSieve (polynomialBaseChange J u E) p ∈ J U := by
   induction p using MvPolynomial.induction_on with
@@ -201,7 +201,7 @@ theorem imageSieve_polynomialBaseChange_mem {A₁ A₂ : Sheaf J CommRingCat.{w}
 /-- **The base change morphism of presheaves is locally surjective when `u` is.** -/
 instance isLocallySurjective_polynomialBaseChange {A₁ A₂ : Sheaf J CommRingCat.{w}}
     (u : A₁ ⟶ A₂)
-    (E : Functor Cᵒᵖ (Type w)) [Presheaf.IsLocallySurjective J u.hom] :
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) [Presheaf.IsLocallySurjective J u.hom] :
     Presheaf.IsLocallySurjective J (polynomialBaseChange J u E) where
   imageSieve_mem p := imageSieve_polynomialBaseChange_mem J u E p
 
@@ -209,7 +209,7 @@ instance isLocallySurjective_polynomialBaseChange {A₁ A₂ : Sheaf J CommRingC
 change composed with the sheafification unit of the target. Both sides are morphisms out of
 `𝒜₁(-)[ℰ(-)]` which agree on the coefficients and on the variables. -/
 theorem toSheafification_comp_baseChange [HasWeakSheafify J CommRingCat.{w}]
-    {A₁ A₂ : Sheaf J CommRingCat.{w}} (u : A₁ ⟶ A₂) (E : Functor Cᵒᵖ (Type w)) :
+    {A₁ A₂ : Sheaf J CommRingCat.{w}} (u : A₁ ⟶ A₂) (E : CategoryTheory.Functor Cᵒᵖ (Type w)) :
     (toSheafification J CommRingCat.{w}).app (polynomialPresheaf J A₁ E) ≫
         (sheafToPresheaf J CommRingCat.{w}).map (baseChange J u E) =
       polynomialBaseChange J u E ≫
@@ -239,7 +239,7 @@ surjective, and base change factors their composite through the sheafification u
 source. -/
 instance isLocallySurjective_baseChange [HasWeakSheafify J CommRingCat.{w}]
     [J.WEqualsLocallyBijective CommRingCat.{w}]
-    {A₁ A₂ : Sheaf J CommRingCat.{w}} (u : A₁ ⟶ A₂) (E : Functor Cᵒᵖ (Type w))
+    {A₁ A₂ : Sheaf J CommRingCat.{w}} (u : A₁ ⟶ A₂) (E : CategoryTheory.Functor Cᵒᵖ (Type w))
     [Presheaf.IsLocallySurjective J u.hom] :
     Presheaf.IsLocallySurjective J (baseChange J u E).hom := by
   have h₁ : Presheaf.IsLocallySurjective J (polynomialBaseChange J u E) :=
@@ -264,7 +264,7 @@ open Stacks.Sites.FreeAlgebra
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}] [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-  {A₁ A₂ B : Sheaf J CommRingCat.{w}} (u : A₁ ⟶ A₂) (E : Functor Cᵒᵖ (Type w))
+  {A₁ A₂ B : Sheaf J CommRingCat.{w}} (u : A₁ ⟶ A₂) (E : CategoryTheory.Functor Cᵒᵖ (Type w))
   (a₂ : A₂ ⟶ B) (e : E ⟶ underlyingPresheaf J B)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in

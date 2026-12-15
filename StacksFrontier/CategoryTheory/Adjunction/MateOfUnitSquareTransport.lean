@@ -34,9 +34,10 @@ transported units and the naturality of `β` at `e₁.hom` to move the conjugati
 Nothing here carries a Stacks attribute: this is a general fact about adjunctions.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Category Functor
+open _root_.CategoryTheory Category Functor
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -77,3 +78,4 @@ theorem mateEquiv_symm_whisker_eq_of_unit (α₀ : G ⋙ L₂' ⟶ L₁' ⋙ H) 
 end CategoryTheory
 
 end
+end Stacks

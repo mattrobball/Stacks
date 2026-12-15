@@ -58,9 +58,9 @@ namespace TopologicalSpace
 variable {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
 
 /-- A closed embedding preserves immediateness of a specialization. -/
-theorem IsImmediateSpecialization.map_of_isClosedEmbedding {f : Z → Y}
-    (hf : Topology.IsClosedEmbedding f) {z z' : Z} (h : IsImmediateSpecialization z z') :
-    IsImmediateSpecialization (f z) (f z') := by
+theorem _root_.Stacks.TopologicalSpace.IsImmediateSpecialization.map_of_isClosedEmbedding {f : Z → Y}
+    (hf : Topology.IsClosedEmbedding f) {z z' : Z} (h : Stacks.TopologicalSpace.IsImmediateSpecialization z z') :
+    Stacks.TopologicalSpace.IsImmediateSpecialization (f z) (f z') := by
   obtain ⟨hspec, hne, hmid⟩ := h
   refine ⟨hspec.map hf.continuous, fun he ↦ hne (hf.injective he), fun w hw hw' ↦ ?_⟩
   obtain ⟨z'', rfl⟩ := hw.mem_closed hf.isClosed_range ⟨z, rfl⟩
@@ -68,8 +68,8 @@ theorem IsImmediateSpecialization.map_of_isClosedEmbedding {f : Z → Y}
     (congrArg f) (congrArg f)
 
 /-- The pullback `d ∘ f` of a dimension function `d` along a closed embedding `f`. -/
-def DimensionFunction.compClosedEmbedding {f : Z → Y} (hf : Topology.IsClosedEmbedding f)
-    (d : DimensionFunction Y) : DimensionFunction Z where
+def _root_.Stacks.TopologicalSpace.DimensionFunction.compClosedEmbedding {f : Z → Y} (hf : Topology.IsClosedEmbedding f)
+    (d : Stacks.TopologicalSpace.DimensionFunction Y) : Stacks.TopologicalSpace.DimensionFunction Z where
   toFun := d ∘ f
   strictAnti_specializes := by
     intro _ _ h hne
@@ -80,8 +80,8 @@ def DimensionFunction.compClosedEmbedding {f : Z → Y} (hf : Topology.IsClosedE
 
 /-- The pullback of `d` along `f` takes the value `d (f z)` at `z`. -/
 @[simp]
-theorem DimensionFunction.compClosedEmbedding_apply {f : Z → Y}
-    (hf : Topology.IsClosedEmbedding f) (d : DimensionFunction Y) (z : Z) :
+theorem _root_.Stacks.TopologicalSpace.DimensionFunction.compClosedEmbedding_apply {f : Z → Y}
+    (hf : Topology.IsClosedEmbedding f) (d : Stacks.TopologicalSpace.DimensionFunction Y) (z : Z) :
     d.compClosedEmbedding hf z = d (f z) := rfl
 
 end TopologicalSpace
@@ -167,7 +167,7 @@ theorem support_closedSubschemeCyclePushforward_subset (W : X.IdealSheafData)
 /-- The pushforward of the principal divisor of a rational function on an integral closed
 subscheme is the pushforward of the principal cycle of that function. -/
 theorem principalDivisorPushforward_eq [LocallyOfFiniteType p] (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (g : (rationalFunctions W.subscheme)ˣ) :
     principalDivisorPushforward C p W hW g =
       letI := hW
@@ -184,8 +184,8 @@ theorem principalDivisorPushforward_eq [LocallyOfFiniteType p] (W : X.IdealSheaf
 attached to a point of codimension one has delta-dimension `n - 1`, given a dimension function
 `d` on `X` agreeing with `Stacks.Chow.relativeDimension`. -/
 theorem schemeDeltaDimension_integralComponentAt_of_coheight_one [LocallyOfFiniteType p]
-    [IsIntegral X] {n : ℤ}
-    (hn : schemeDeltaDimension C p = (n : EInt)) {d : DimensionFunction X}
+    [AlgebraicGeometry.IsIntegral X] {n : ℤ}
+    (hn : schemeDeltaDimension C p = (n : EInt)) {d : Stacks.TopologicalSpace.DimensionFunction X}
     (hd : ∀ y, d y = relativeDimension C.dimensionFunction p y) {x : X}
     (hx : Order.coheight x = 1) :
     schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫ p) = ((n - 1 : ℤ) : EInt) := by

@@ -60,13 +60,15 @@ produce whichever stage the subsystem offers.
   `AlgebraicGeometry.IsClosedImmersion.liftOfDominant` is.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 01ZC, surjective half, for an affine dominant system at a free index universe.**
 Let `D` be an inverse system of schemes affine over `S`, indexed by the opposite of a directed
@@ -80,14 +82,14 @@ This is Mathlib's
 universes freed and *no* smallness hypothesis on the index. -/
 public theorem Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation_of_dominant_over
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    {S : Scheme.{u}} (D : Iᵒᵖ ⥤ Over S) (c : Cone D) (hc : IsLimit c)
-    [∀ i, IsAffineHom (D.obj i).hom] [IsAffineHom c.pt.hom]
-    [∀ i, QuasiCompact (c.π.app i).left]
-    [∀ i, IsSchemeTheoreticallyDominant (c.π.app i).left]
+    {S : AlgebraicGeometry.Scheme.{u}} (D : Iᵒᵖ ⥤ Over S) (c : Cone D) (hc : IsLimit c)
+    [∀ i, AlgebraicGeometry.IsAffineHom (D.obj i).hom] [AlgebraicGeometry.IsAffineHom c.pt.hom]
+    [∀ i, AlgebraicGeometry.QuasiCompact (c.π.app i).left]
+    [∀ i, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app i).left]
     [∀ i, CompactSpace (D.obj i).left]
     [∀ i, QuasiSeparatedSpace (D.obj i).left]
-    {T W : Scheme.{u}} (τ : D ⋙ Over.forget S ⟶ (Functor.const Iᵒᵖ).obj T)
-    (g : W ⟶ T) [LocallyOfFinitePresentation g]
+    {T W : AlgebraicGeometry.Scheme.{u}} (τ : D ⋙ Over.forget S ⟶ (Functor.const Iᵒᵖ).obj T)
+    (g : W ⟶ T) [AlgebraicGeometry.LocallyOfFinitePresentation g]
     (a : c.pt.left ⟶ W) (ha : ∀ x, (c.π.app x).left ≫ τ.app x = a ≫ g) :
     ∃ (i : I) (h : (D.obj (op i)).left ⟶ W),
       (c.π.app (op i)).left ≫ h = a ∧ h ≫ g = τ.app (op i) := by
@@ -99,16 +101,16 @@ public theorem Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation_of_do
   let := hne
   let := hd
   let E := e.monotone.functor.op
-  let A : Jᵒᵖ ⥤ Scheme.{u} := (E ⋙ D) ⋙ Over.forget S
+  let A : Jᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := (E ⋙ D) ⋙ Over.forget S
   let c' : Cone A := (Over.forget S).mapCone (c.whisker E)
   have hc' : IsLimit c' := isLimitOfPreserves (Over.forget S) hlim
-  have hAff : ∀ {x y : Jᵒᵖ} (b : x ⟶ y), IsAffineHom (A.map b) := by
+  have hAff : ∀ {x y : Jᵒᵖ} (b : x ⟶ y), AlgebraicGeometry.IsAffineHom (A.map b) := by
     intro x y b
-    change IsAffineHom ((D.map (E.map b)).left)
-    have : IsAffineHom ((D.map (E.map b)).left ≫ (D.obj (E.obj y)).hom) := by
+    change AlgebraicGeometry.IsAffineHom ((D.map (E.map b)).left)
+    have : AlgebraicGeometry.IsAffineHom ((D.map (E.map b)).left ≫ (D.obj (E.obj y)).hom) := by
       rw [(D.map (E.map b)).w]
       infer_instance
-    exact IsAffineHom.of_comp _ (D.obj (E.obj y)).hom
+    exact AlgebraicGeometry.IsAffineHom.of_comp _ (D.obj (E.obj y)).hom
   have hCpt : ∀ x : Jᵒᵖ, CompactSpace (A.obj x) := fun x =>
     inferInstanceAs (CompactSpace (D.obj (E.obj x)).left)
   have hQS : ∀ x : Jᵒᵖ, QuasiSeparatedSpace (A.obj x) := fun x =>
@@ -116,7 +118,7 @@ public theorem Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation_of_do
   let τ' : A ⟶ (Functor.const Jᵒᵖ).obj T :=
     { app x := τ.app (E.obj x)
       naturality := fun x y b => τ.naturality (E.map b) }
-  obtain ⟨m, h, hm₁, hm₂⟩ := Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
+  obtain ⟨m, h, hm₁, hm₂⟩ := AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
     A τ' g c' hc' a (by ext x; exact ha (E.obj x))
   exact ⟨e (unop m), h, hm₁, hm₂⟩
 
@@ -136,16 +138,16 @@ consumer: here the system arrives as a whiskered diagram, through which instance
 not reduce, which is why every hypothesis below is an explicit argument. -/
 public theorem Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation_of_dominant'
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    {S : Scheme.{u}} (D : Iᵒᵖ ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    {S : AlgebraicGeometry.Scheme.{u}} (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
     (ρ : D ⟶ (Functor.const Iᵒᵖ).obj S) (ρc : c.pt ⟶ S)
     (hρc : ∀ x, c.π.app x ≫ ρ.app x = ρc)
-    (hAff : ∀ x, IsAffineHom (ρ.app x)) (hAffc : IsAffineHom ρc)
-    (hqc : ∀ x, QuasiCompact (c.π.app x))
-    (hdom : ∀ x, IsSchemeTheoreticallyDominant (c.π.app x))
+    (hAff : ∀ x, AlgebraicGeometry.IsAffineHom (ρ.app x)) (hAffc : AlgebraicGeometry.IsAffineHom ρc)
+    (hqc : ∀ x, AlgebraicGeometry.QuasiCompact (c.π.app x))
+    (hdom : ∀ x, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app x))
     (hcpt : ∀ x, CompactSpace (D.obj x))
     (hqs : ∀ x, QuasiSeparatedSpace (D.obj x))
-    {T W : Scheme.{u}} (τ : D ⟶ (Functor.const Iᵒᵖ).obj T)
-    (g : W ⟶ T) (hg : LocallyOfFinitePresentation g)
+    {T W : AlgebraicGeometry.Scheme.{u}} (τ : D ⟶ (Functor.const Iᵒᵖ).obj T)
+    (g : W ⟶ T) (hg : AlgebraicGeometry.LocallyOfFinitePresentation g)
     (a : c.pt ⟶ W) (ha : ∀ x, c.π.app x ≫ τ.app x = a ≫ g) :
     ∃ (i : I) (h : D.obj (op i) ⟶ W),
       c.π.app (op i) ≫ h = a ∧ h ≫ g = τ.app (op i) := by
@@ -162,10 +164,10 @@ public theorem Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation_of_do
         { app x := Over.homMk (c.π.app x) (hρc x)
           naturality := fun x y a => Over.OverMorphism.ext (c.w a).symm } }
   have hc' : IsLimit c' := isLimitOfReflects (Over.forget S) hc
-  have h₁ : ∀ x, IsAffineHom (D'.obj x).hom := hAff
-  have h₂ : IsAffineHom c'.pt.hom := hAffc
-  have h₃ : ∀ x, QuasiCompact (c'.π.app x).left := hqc
-  have h₄ : ∀ x, IsSchemeTheoreticallyDominant (c'.π.app x).left := hdom
+  have h₁ : ∀ x, AlgebraicGeometry.IsAffineHom (D'.obj x).hom := hAff
+  have h₂ : AlgebraicGeometry.IsAffineHom c'.pt.hom := hAffc
+  have h₃ : ∀ x, AlgebraicGeometry.QuasiCompact (c'.π.app x).left := hqc
+  have h₄ : ∀ x, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c'.π.app x).left := hdom
   have h₅ : ∀ x, CompactSpace (D'.obj x).left := hcpt
   have h₆ : ∀ x, QuasiSeparatedSpace (D'.obj x).left := hqs
   let τ' : D' ⋙ Over.forget S ⟶ (Functor.const Iᵒᵖ).obj T :=
@@ -178,31 +180,32 @@ public theorem Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation_of_do
 
 /-- Precomposition with a scheme-theoretically dominant morphism does not change the kernel
 ideal sheaf. -/
-public lemma Scheme.Hom.ker_comp_of_isSchemeTheoreticallyDominant {A B C : Scheme.{u}}
-    (p : A ⟶ B) (u : B ⟶ C) [IsSchemeTheoreticallyDominant p] :
+public lemma Scheme.Hom.ker_comp_of_isSchemeTheoreticallyDominant {A B C : AlgebraicGeometry.Scheme.{u}}
+    (p : A ⟶ B) (u : B ⟶ C) [AlgebraicGeometry.IsSchemeTheoreticallyDominant p] :
     (p ≫ u).ker = u.ker := by
-  rw [Scheme.Hom.ker_comp, p.ker_eq_bot, Scheme.IdealSheafData.map_bot]
+  rw [AlgebraicGeometry.Scheme.Hom.ker_comp, p.ker_eq_bot, AlgebraicGeometry.Scheme.IdealSheafData.map_bot]
 
 /-- **Factoring across a dominant morphism.** Let `p : A ⟶ B` be scheme-theoretically dominant,
 `u : B ⟶ C` arbitrary and `i : Z ⟶ C` a closed immersion. If `p ≫ u` factors through `i`, then
 so does `u`. -/
-public noncomputable def IsClosedImmersion.liftOfDominant {A B C Z : Scheme.{u}}
-    (i : Z ⟶ C) [IsClosedImmersion i] (u : B ⟶ C) (p : A ⟶ B)
-    [IsSchemeTheoreticallyDominant p] (w : A ⟶ Z) (hw : p ≫ u = w ≫ i) :
+public noncomputable def IsClosedImmersion.liftOfDominant {A B C Z : AlgebraicGeometry.Scheme.{u}}
+    (i : Z ⟶ C) [AlgebraicGeometry.IsClosedImmersion i] (u : B ⟶ C) (p : A ⟶ B)
+    [AlgebraicGeometry.IsSchemeTheoreticallyDominant p] (w : A ⟶ Z) (hw : p ≫ u = w ≫ i) :
     B ⟶ Z :=
-  IsClosedImmersion.lift i u (by
+  AlgebraicGeometry.IsClosedImmersion.lift i u (by
     have h : i.ker ≤ (w ≫ i).ker := w.le_ker_comp i
     rw [← hw, Scheme.Hom.ker_comp_of_isSchemeTheoreticallyDominant] at h
     exact h)
 
 /-- The factorization `IsClosedImmersion.liftOfDominant i u p w hw` composed with `i` is `u`. -/
 @[reassoc (attr := simp)]
-public lemma IsClosedImmersion.liftOfDominant_fac {A B C Z : Scheme.{u}}
-    (i : Z ⟶ C) [IsClosedImmersion i] (u : B ⟶ C) (p : A ⟶ B)
-    [IsSchemeTheoreticallyDominant p] (w : A ⟶ Z) (hw : p ≫ u = w ≫ i) :
+public lemma IsClosedImmersion.liftOfDominant_fac {A B C Z : AlgebraicGeometry.Scheme.{u}}
+    (i : Z ⟶ C) [AlgebraicGeometry.IsClosedImmersion i] (u : B ⟶ C) (p : A ⟶ B)
+    [AlgebraicGeometry.IsSchemeTheoreticallyDominant p] (w : A ⟶ Z) (hw : p ≫ u = w ≫ i) :
     IsClosedImmersion.liftOfDominant i u p w hw ≫ i = u :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

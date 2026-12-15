@@ -151,7 +151,7 @@ zero scheme.** On an integral scheme the zero scheme `Z(t)` is an effective Cart
 the canonical section generates `𝒪_Y(Z(t))` exactly off `Z(t)`, by
 `Stacks.Divisors.nonvanishingLocus_canonicalSections`, and a stalk basis is carried to a stalk
 basis by the stalk map of an isomorphism. -/
-theorem isStalkBasis_germ_of_notMem_support_zeroScheme {Y : Scheme.{u}} [IsIntegral Y]
+theorem isStalkBasis_germ_of_notMem_support_zeroScheme {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
     [IsLocallyNoetherian Y] (M : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M]
     (t : Γ(M, ⊤)) (ht : t ≠ 0) {ξ : Y}
@@ -162,8 +162,8 @@ theorem isStalkBasis_germ_of_notMem_support_zeroScheme {Y : Scheme.{u}} [IsInteg
   have hne : (Stacks.Divisors.sectionsOfTop M t).eval (op ⊤) ≠ 0 := by rw [hst]; exact ht
   have hreg : ∀ U : Y.Opens, Function.Injective fun r : Γ(Y, U) =>
       r • M.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op t := by
-    have h := injective_smul_res_of_isRegularSection M (Stacks.Divisors.sectionsOfTop M t)
-      (isRegularSection_of_eval_top_ne_zero M (Stacks.Divisors.sectionsOfTop M t) hne)
+    have h := AlgebraicGeometry.injective_smul_res_of_isRegularSection M (Stacks.Divisors.sectionsOfTop M t)
+      (AlgebraicGeometry.isRegularSection_of_eval_top_ne_zero M (Stacks.Divisors.sectionsOfTop M t) hne)
     rwa [hst] at h
   have hE : IsEffectiveCartierDivisor (Stacks.Divisors.zeroScheme Y M t) := by
     have h := isEffectiveCartierDivisor_zeroScheme_of_eval_top_ne_zero Y M
@@ -172,7 +172,7 @@ theorem isStalkBasis_germ_of_notMem_support_zeroScheme {Y : Scheme.{u}} [IsInteg
   obtain ⟨φ, hsec⟩ : ∃ φ : M ≅ divisorSheaf (Stacks.Divisors.zeroScheme Y M t),
       φ.hom.val.app (op ⊤) t =
         divisorSheafGlobalSection (Stacks.Divisors.zeroScheme Y M t) :=
-    ⟨invertibleSheafIsoZeroScheme M t hreg, invertibleSheafIsoZeroScheme_section M t hreg⟩
+    ⟨AlgebraicGeometry.invertibleSheafIsoZeroScheme M t hreg, AlgebraicGeometry.invertibleSheafIsoZeroScheme_section M t hreg⟩
   have happ : φ.inv.val.app (op ⊤)
       (divisorSheafGlobalSection (Stacks.Divisors.zeroScheme Y M t)) = t := by
     rw [← hsec]
@@ -188,11 +188,11 @@ theorem isStalkBasis_germ_of_notMem_support_zeroScheme {Y : Scheme.{u}} [IsInteg
     isStalkBasis_germ_top_of_mem_nonvanishingLocus
       (divisorSheaf (Stacks.Divisors.zeroScheme Y M t))
       (canonicalSections (Stacks.Divisors.zeroScheme Y M t)) hmem
-  have hgerm : stalkLinearMap (divisorSheaf (Stacks.Divisors.zeroScheme Y M t)) M φ.inv ξ
+  have hgerm : Root.AlgebraicGeometry.stalkLinearMap (divisorSheaf (Stacks.Divisors.zeroScheme Y M t)) M φ.inv ξ
         ((divisorSheaf (Stacks.Divisors.zeroScheme Y M t)).presheaf.germ ⊤ ξ trivial
           (divisorSheafGlobalSection (Stacks.Divisors.zeroScheme Y M t))) =
       M.presheaf.germ ⊤ ξ trivial t :=
-    (stalkLinearMap_germ _ M φ.inv ⊤ ξ trivial _).trans
+    (AlgebraicGeometry.stalkLinearMap_germ _ M φ.inv ⊤ ξ trivial _).trans
       (congrArg (fun z : Γ(M, ⊤) => M.presheaf.germ ⊤ ξ trivial z) happ)
   rw [← hgerm]
   exact h1.mapStalkLinearMap (divisorSheaf (Stacks.Divisors.zeroScheme Y M t)) M φ.inv ξ
@@ -268,7 +268,7 @@ include C q in
 pushforward of the chosen representative.** The Gysin rule takes the contained branch
 `Stacks.Chow.gysinComponentCycle_of_le`, and the two pushforwards compose. -/
 theorem properPushforward_gysinComponentCycle_eq_of_le (W : Y.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ q) = ((k + 1 : ℤ) : EInt))
     (h : Stacks.Divisors.zeroScheme Y M t ≤ W) :
     properPushforward C ((Stacks.Divisors.zeroScheme Y M t).subschemeι ≫ q) q
@@ -293,7 +293,7 @@ scheme-theoretic intersection `W ∩ Z(t)` formed inside `Z(t)`; forming it insi
 the same closed subscheme of `Y`, by `Stacks.ChernCap42.exists_iso_comap_sup` twice and
 `sup_comm`. -/
 theorem properPushforward_gysinComponentCycle_eq_of_not_le (W : Y.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ q) = ((k + 1 : ℤ) : EInt))
     (h : ¬ Stacks.Divisors.zeroScheme Y M t ≤ W) :
     properPushforward C ((Stacks.Divisors.zeroScheme Y M t).subschemeι ≫ q) q
@@ -398,7 +398,7 @@ section Situation
 
 open Stacks.Ample (unitModule unitStalkEquiv)
 
-variable [IsIntegral Y] [IsLocallyNoetherian Y]
+variable [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y]
 
 omit [IsLocallyNoetherian Y] in
 /-- **A nonzero global section of an invertible module on an integral scheme is a nonzero
@@ -418,7 +418,7 @@ def gysinGenerator (ξ : Y) : M.presheaf.stalk ξ :=
   if _ : IsStalkBasis M ξ (M.presheaf.germ ⊤ ξ trivial t) then M.presheaf.germ ⊤ ξ trivial t
   else (exists_isStalkBasis (isTrivializedNear_of_isInvertible M ξ)).choose
 
-omit [IsIntegral Y] [IsLocallyNoetherian Y] in
+omit [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y] in
 /-- The prescribed generator generates. -/
 theorem isStalkBasis_gysinGenerator (ξ : Y) : IsStalkBasis M ξ (gysinGenerator M t ξ) := by
   classical

@@ -52,16 +52,18 @@ space. A scheme does, so this definition is one level shorter.
   complex of a morphism of ringed spaces.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf inverseImageStructureMap)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- **Stacks 0D0H.** The naive cotangent complex `NL_f = NL_{X/Y}` of a morphism of schemes
 `f : X ⟶ Y`: the naive cotangent complex of Stacks 08TN of the underlying morphism of ringed
@@ -117,3 +119,4 @@ theorem naiveCotangentComplex_d_negOne_zero :
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

@@ -72,9 +72,10 @@ on a weakly admissible ring; the comparison is given in full on
 * [Stacks Project, Tag 04D1](https://stacks.math.columbia.edu/tag/04D1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -183,3 +184,4 @@ theorem isEssentiallySurjectiveSpf : IsEssentiallySurjectiveSpf' 𝔅 S hS :=
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

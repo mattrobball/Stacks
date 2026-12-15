@@ -103,7 +103,7 @@ namespace AlgebraicGeometry
 `AlgebraicGeometry.mem_supportedSectionsSubmodule_iff_exists_pow_smul_eq_zero` in zero-locus
 form: a subset meets an affine open in the zero locus of a section `a` exactly when the basic
 open of `a` is the part of that open outside the subset. -/
-theorem basicOpen_eq_inter_compl_iff_inter_eq_zeroLocus {X : Scheme.{u}} (Z : Set X)
+theorem _root_.Stacks.AlgebraicGeometry.basicOpen_eq_inter_compl_iff_inter_eq_zeroLocus {X : Scheme.{u}} (Z : Set X)
     {U : X.Opens} (a : Γ(X, U)) :
     (X.basicOpen a : Set X) = (U : Set X) ∩ Zᶜ ↔
       Z ∩ (U : Set X) = X.zeroLocus (U := U) ({a} : Set Γ(X, U)) ∩ (U : Set X) := by
@@ -127,15 +127,15 @@ quasi-coherent module supported on that subset form the submodule of `a`-power t
 This is the submodule form of
 `AlgebraicGeometry.mem_supportedSectionsSubmodule_iff_exists_pow_smul_eq_zero`, and it is the
 submodule that the ring-level strict transform of [Stacks, Tag 053H] divides out. -/
-theorem supportedSectionsSubmodule_eq_torsion' {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.supportedSectionsSubmodule_eq_torsion' {X : Scheme.{u}}
     (Z : Set X) (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U)
     (a : Γ(X, U))
     (hZ : Z ∩ (U : Set X) = X.zeroLocus (U := U) ({a} : Set Γ(X, U)) ∩ (U : Set X)) :
-    (supportedSectionsSubmodule Z F).toSubmodule.obj (op U) =
+    (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z F).toSubmodule.obj (op U) =
       Submodule.torsion' Γ(X, U) Γ(F, U) (Submonoid.powers a) :=
   SetLike.ext fun s ↦
-    (mem_supportedSectionsSubmodule_iff_exists_pow_smul_eq_zero F hU a
-        ((basicOpen_eq_inter_compl_iff_inter_eq_zeroLocus Z a).mpr hZ) s).trans
+    (Stacks.AlgebraicGeometry.mem_supportedSectionsSubmodule_iff_exists_pow_smul_eq_zero F hU a
+        ((Stacks.AlgebraicGeometry.basicOpen_eq_inter_compl_iff_inter_eq_zeroLocus Z a).mpr hZ) s).trans
       (Iff.trans ⟨fun ⟨n, hn⟩ ↦ ⟨⟨a ^ n, n, rfl⟩, hn⟩, fun ⟨c, hc⟩ ↦ by
         obtain ⟨n, hn⟩ := c.property
         exact ⟨n, by rw [show (a : Γ(X, U)) ^ n = (c : Γ(X, U)) from hn]; exact hc⟩⟩
@@ -143,10 +143,10 @@ theorem supportedSectionsSubmodule_eq_torsion' {X : Scheme.{u}}
 
 /-- The range on sections of the inclusion of the supported-sections submodule sheaf is that
 submodule. -/
-theorem range_sectionsLinearMap_supportedSectionsι {X : Scheme.{u}} (Z : Set X) (F : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.range_sectionsLinearMap_supportedSectionsι {X : Scheme.{u}} (Z : Set X) (F : X.Modules)
     (U : X.Opens) :
-    LinearMap.range (Scheme.Modules.sectionsLinearMap (supportedSectionsι Z F) U) =
-      (supportedSectionsSubmodule Z F).toSubmodule.obj (op U) :=
+    LinearMap.range (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι Z F) U) =
+      (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z F).toSubmodule.obj (op U) :=
   Submodule.ext fun s ↦
     ⟨fun ⟨t, ht⟩ ↦ ht ▸ t.property, fun hs ↦ ⟨⟨s, hs⟩, rfl⟩⟩
 
@@ -157,17 +157,17 @@ than over an affine scheme: the quotient map is surjective on sections over an a
 because evaluation there preserves epimorphisms of quasi-coherent modules
 (`Stacks.SectionEpiAffine.surjective_app_of_isAffineOpen`), and its kernel is the range because
 evaluation there is exact (`Stacks.Algebraization.affine_sections_cokernel_exact`). -/
-def sectionsCokernelEquivOfAffineOpen {X : Scheme.{u}} {M N : X.Modules}
+def _root_.Stacks.AlgebraicGeometry.sectionsCokernelEquivOfAffineOpen {X : Scheme.{u}} {M N : X.Modules}
     [M.IsQuasicoherent] [N.IsQuasicoherent] (φ : M ⟶ N) (U : X.affineOpens) :
-    (Γ(N, U.val) ⧸ LinearMap.range (Scheme.Modules.sectionsLinearMap φ U.val))
+    (Γ(N, U.val) ⧸ LinearMap.range (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsLinearMap φ U.val))
       ≃ₗ[Γ(X, U.val)] Γ(cokernel φ, U.val) := by
   have hqc : (cokernel φ).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel φ
   have hsurj : Function.Surjective
-      (Scheme.Modules.sectionsLinearMap (cokernel.π φ) U.val) :=
+      (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (cokernel.π φ) U.val) :=
     Stacks.SectionEpiAffine.surjective_app_of_isAffineOpen X (cokernel.π φ) U.val U.property
-  have hex : Function.Exact (Scheme.Modules.sectionsLinearMap φ U.val)
-      (Scheme.Modules.sectionsLinearMap (cokernel.π φ) U.val) :=
+  have hex : Function.Exact (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsLinearMap φ U.val)
+      (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (cokernel.π φ) U.val) :=
     Stacks.Algebraization.affine_sections_cokernel_exact φ U
   rw [← hex.linearMap_ker_eq]
   exact LinearMap.quotKerEquivOfSurjective _ hsurj
@@ -216,10 +216,10 @@ theorem supportedSectionsSubmodule_exceptionalPreimage_eq_torsion'
     (G : (baseChange f b).Modules) [G.IsQuasicoherent]
     (V : (baseChange f b).affineOpens) (a : Γ(baseChange f b, V.val))
     (ha : (E.comap (pullback.snd f b)).ideal V = Ideal.span {a}) :
-    (Scheme.Modules.supportedSectionsSubmodule (exceptionalPreimage f b E)
+    (AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (exceptionalPreimage f b E)
         G).toSubmodule.obj (op V.val) =
       Submodule.torsion' Γ(baseChange f b, V.val) Γ(G, V.val) (Submonoid.powers a) :=
-  supportedSectionsSubmodule_eq_torsion' _ G V.property a
+  AlgebraicGeometry.supportedSectionsSubmodule_eq_torsion' _ G V.property a
     (exceptionalPreimage_inter_eq_zeroLocus_singleton f b E V a ha)
 
 /-- **The sheaf-level strict transform is the ring-level one on a chart.** Suppose the base
@@ -242,16 +242,16 @@ def sectionsSheafEquivQuotientTorsion (F : X.Modules) [F.IsQuasicoherent]
             Γ((Scheme.Modules.pullback (pullback.fst f b)).obj F, V.val)
             (Submonoid.powers a))
         ≃ₗ[Γ(baseChange f b, V.val)] Γ(sheaf f b E F, V.val) := by
-  have hrange : LinearMap.range (Scheme.Modules.sectionsLinearMap
-        (Scheme.Modules.supportedSectionsι (exceptionalPreimage f b E)
+  have hrange : LinearMap.range (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap
+        (AlgebraicGeometry.Scheme.Modules.supportedSectionsι (exceptionalPreimage f b E)
           ((Scheme.Modules.pullback (pullback.fst f b)).obj F)) V.val) =
       Submodule.torsion' Γ(baseChange f b, V.val)
         Γ((Scheme.Modules.pullback (pullback.fst f b)).obj F, V.val)
         (Submonoid.powers a) :=
-    (range_sectionsLinearMap_supportedSectionsι _ _ _).trans
+    (AlgebraicGeometry.range_sectionsLinearMap_supportedSectionsι _ _ _).trans
       (supportedSectionsSubmodule_exceptionalPreimage_eq_torsion' f b E _ V a ha)
   rw [← hrange]
-  exact sectionsCokernelEquivOfAffineOpen _ V
+  exact AlgebraicGeometry.sectionsCokernelEquivOfAffineOpen _ V
 
 end Stacks.StrictTransform
 

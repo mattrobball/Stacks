@@ -55,13 +55,15 @@ that a local-to-global argument through a chain of presentations of one graded a
 * [Stacks Project, Tag 0FQW](https://stacks.math.columbia.edu/tag/0FQW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u w a
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
   {A B : GradedAlgebra.{w, a} R}
@@ -117,3 +119,4 @@ theorem IsExteriorAlgebra.id_of_degreewiseIso (h : IsExteriorAlgebra B (𝟙 (B.
 end SheafOfModules.GradedAlgebra
 
 end
+end Stacks

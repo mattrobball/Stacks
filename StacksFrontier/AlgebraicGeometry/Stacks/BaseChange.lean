@@ -23,11 +23,13 @@ algebraic spaces.
 * [Stacks Project, Tag 0302](https://stacks.math.columbia.edu/tag/0302)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -40,57 +42,58 @@ theorem cancel_inner_id {D : Type*} [Category D] {A₀ B₀ C₀ : D} (u : A₀ 
 in groupoids over the big fppf site of `S`, the projection to `𝒵` is representable by algebraic
 spaces as soon as `f` is. -/
 theorem isRepresentableByAlgebraicSpaces_baseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom) :
     IsRepresentableByAlgebraicSpaces B S hS P.fst.hom := by
   classical
-  let Q : Bicategory.TwoCommSq g f :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, v, u + 1, w} g f
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, v, u + 1, w} g f
-  let a : Bicategory.TwoCommSq.PreHom P Q := Quotient.out (hQ.from P)
-  let b : Bicategory.TwoCommSq.PreHom Q P := Quotient.out (hP.from Q)
+  let Q : CategoryTheory.Bicategory.TwoCommSq g f :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, v, u + 1, w} g f
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, v, u + 1, w} g f
+  let a : CategoryTheory.Bicategory.TwoCommSq.PreHom P Q := Quotient.out (hQ.from P)
+  let b : CategoryTheory.Bicategory.TwoCommSq.PreHom Q P := Quotient.out (hP.from Q)
   obtain ⟨e₁, h11, -⟩ :=
     Quotient.exact (hP.hom_ext (Quotient.mk _ (a.comp b)) (𝟙 P))
   obtain ⟨e₂, h21, -⟩ :=
     Quotient.exact (hQ.hom_ext (Quotient.mk _ (b.comp a)) (𝟙 Q))
-  have hcomp₁ : ∀ x, ((CatFiberedInGroupoids.underlyingIso a.isoFst).hom.app x ≫
-      (CatFiberedInGroupoids.underlyingIso b.isoFst).hom.app (a.hom.hom.toFunctor.obj x)) ≫
+  have hcomp₁ : ∀ x, ((CategoryTheory.CatFiberedInGroupoids.underlyingIso a.isoFst).hom.app x ≫
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso b.isoFst).hom.app (a.hom.hom.toFunctor.obj x)) ≫
       P.fst.hom.toFunctor.map
-        ((CatFiberedInGroupoids.underlyingIso e₁).hom.app x) = 𝟙 _ := fun x =>
+        ((CategoryTheory.CatFiberedInGroupoids.underlyingIso e₁).hom.app x) = 𝟙 _ := fun x =>
     cancel_inner_id _ _ _ (congrArg (fun t => t.hom.toNatTrans.app x) h11)
-  have hcomp₂ : ∀ x, ((CatFiberedInGroupoids.underlyingIso b.isoFst).hom.app x ≫
-      (CatFiberedInGroupoids.underlyingIso a.isoFst).hom.app (b.hom.hom.toFunctor.obj x)) ≫
+  have hcomp₂ : ∀ x, ((CategoryTheory.CatFiberedInGroupoids.underlyingIso b.isoFst).hom.app x ≫
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso a.isoFst).hom.app (b.hom.hom.toFunctor.obj x)) ≫
       Q.fst.hom.toFunctor.map
-        ((CatFiberedInGroupoids.underlyingIso e₂).hom.app x) = 𝟙 _ := fun x =>
+        ((CategoryTheory.CatFiberedInGroupoids.underlyingIso e₂).hom.app x) = 𝟙 _ := fun x =>
     cancel_inner_id _ _ _ (congrArg (fun t => t.hom.toNatTrans.app x) h21)
   intro U
   dsimp only
   intro z hz
   obtain ⟨F, hF, ⟨e⟩⟩ := hf U (z ⋙ g.hom.toFunctor) (by rw [Functor.assoc, g.hom.w, hz])
   have E1 : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) P.pt.val.p 𝒵.val.p z P.fst.hom.toFunctor)
-      (TwoFibreProductOver.fst (Over.map U.hom) Q.pt.val.p 𝒵.val.p z Q.fst.hom.toFunctor) :=
-    TwoFibreProductOver.mapSndEquivalenceOver (Over.map U.hom) P.pt.val.p Q.pt.val.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) P.pt.val.p 𝒵.val.p z P.fst.hom.toFunctor)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) Q.pt.val.p 𝒵.val.p z Q.fst.hom.toFunctor) :=
+    CategoryTheory.TwoFibreProductOver.mapSndEquivalenceOver (Over.map U.hom) P.pt.val.p Q.pt.val.p
       𝒵.val.p z P.fst.hom.toFunctor Q.fst.hom.toFunctor a.hom.hom.toFunctor a.hom.hom.w
-      (CatFiberedInGroupoids.underlyingIso a.isoFst) (fun x => a.isoFst.hom.hom.isHomLift' x)
-      b.hom.hom.toFunctor b.hom.hom.w (CatFiberedInGroupoids.underlyingIso b.isoFst)
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso a.isoFst) (fun x => a.isoFst.hom.hom.isHomLift' x)
+      b.hom.hom.toFunctor b.hom.hom.w (CategoryTheory.CatFiberedInGroupoids.underlyingIso b.isoFst)
       (fun x => b.isoFst.hom.hom.isHomLift' x)
-      (CatFiberedInGroupoids.underlyingIso e₁) (CatFiberedInGroupoids.underlyingIso e₂)
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso e₁) (CategoryTheory.CatFiberedInGroupoids.underlyingIso e₂)
       (fun x => e₁.hom.hom.isHomLift' x) (fun x => e₂.hom.hom.isHomLift' x) hcomp₁ hcomp₂
   have E2 : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) Q.pt.val.p 𝒵.val.p z Q.fst.hom.toFunctor)
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p (z ⋙ g.hom.toFunctor)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) Q.pt.val.p 𝒵.val.p z Q.fst.hom.toFunctor)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p (z ⋙ g.hom.toFunctor)
         f.hom.toFunctor) :=
-    TwoFibreProductOver.cancelMiddleEquivalenceOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p
+    CategoryTheory.TwoFibreProductOver.cancelMiddleEquivalenceOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p
       𝒵.val.p z f.hom.toFunctor g.hom.toFunctor hz g.hom.w
   exact ⟨F, hF, ⟨E1.trans (E2.trans e)⟩⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

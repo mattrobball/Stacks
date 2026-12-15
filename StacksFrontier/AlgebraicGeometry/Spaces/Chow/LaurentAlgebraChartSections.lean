@@ -151,13 +151,15 @@ triviality enters one step later, in exhibiting a Laurent coordinate inside
 * [Stacks Project, Tag 090H](https://stacks.math.columbia.edu/tag/090H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
@@ -181,7 +183,7 @@ larger: a section is only locally a finite sum of homogeneous ones.  Quasi-compa
 chart is what makes one covering of it by finitely many members suffice, so that the local
 decompositions can be added up to a global one. -/
 theorem bijective_laurentDirectSumHom_app (V : SmallEtale D.site D.base D.base_mem X)
-    (hV : (SmallEtale.topology D.site D.base D.base_mem X).IsQuasiCompactObject V) :
+    (hV : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (SmallEtale.topology D.site D.base D.base_mem X) V)) :
     Function.Bijective
       (PresheafOfModules.Hom.app (laurentDirectSumHom D p hp L hL) (op V)) :=
   (Stacks.PresheafOfModules.bijective_sheafifyUnit_app_iff
@@ -201,7 +203,7 @@ theorem bijective_laurentDirectSumHom_app (V : SmallEtale D.site D.base D.base_m
 site. -/
 theorem bijective_laurentDirectSumHom_app_of_isAffine
     (V : SmallEtale D.site D.base D.base_mem X)
-    (hV : IsAffine ((SmallEtale.toOver D.site D.base D.base_mem X ⋙
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver D.site D.base D.base_mem X ⋙
       BigFppfOver.toScheme D.site D.base D.base_mem).obj V)) :
     Function.Bijective
       (PresheafOfModules.Hom.app (laurentDirectSumHom D p hp L hL) (op V)) :=
@@ -268,3 +270,4 @@ theorem exists_trivializing_cover_laurent :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

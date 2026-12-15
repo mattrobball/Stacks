@@ -133,14 +133,14 @@ pulls back to the corresponding constant function
 def baseChangePullbackSections :
     ↥(globalSections D.k D.toBase D.L) →ₗ[D.k] ↥(D.baseChangeGlobalSections K) :=
   LinearMap.mk
-    { toFun := fun s => pullbackGlobalSections (D.baseChangeToX K) D.L s
+    { toFun := fun s => AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToX K) D.L s
       map_add' := fun s t =>
-        (ConcreteCategory.hom (pullbackGlobalSections (D.baseChangeToX K) D.L)).map_add s t }
+        (ConcreteCategory.hom (AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToX K) D.L)).map_add s t }
     fun t s =>
       (AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_smul (D.baseChangeToX K) D.L
           (D.constSection t) (show Γ(D.L, ⊤) from s)).trans
         (congrArg (fun r => r • (show Γ(D.baseChangeModule K, ⊤) from
-            pullbackGlobalSections (D.baseChangeToX K) D.L (show Γ(D.L, ⊤) from s)))
+            AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToX K) D.L (show Γ(D.L, ⊤) from s)))
           (D.appTop_baseChangeToX_constSection K t))
 
 /-- The `k`-linear map `Stacks.Bertini.FamilyDivisors.baseChangePullbackSections` is the pullback
@@ -148,7 +148,7 @@ of global sections on the nose, no transport being needed between the two readin
 `Γ(X_K, L_K)`. -/
 theorem baseChangePullbackSections_apply (s : ↥(globalSections D.k D.toBase D.L)) :
     (show Γ(D.baseChangeModule K, ⊤) from D.baseChangePullbackSections K s) =
-      pullbackGlobalSections (D.baseChangeToX K) D.L (show Γ(D.L, ⊤) from s) :=
+      AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToX K) D.L (show Γ(D.L, ⊤) from s) :=
   rfl
 
 /-- **The `K`-linear map `ψ_K : K ⊗_k V → Γ(X_K, L_K)`** of the base-changed situation: the
@@ -165,7 +165,7 @@ theorem baseChangeψ_tmul (a : K) (v : D.V) :
 /-- **`ψ_K` agrees with `ψ` on the image of `V`**: on `1 ⊗ v` it is the pullback of `ψ(v)`. -/
 theorem baseChangeψ_one_tmul (v : D.V) :
     (show Γ(D.baseChangeModule K, ⊤) from D.baseChangeψ K (1 ⊗ₜ v)) =
-      pullbackGlobalSections (D.baseChangeToX K) D.L (D.sectionOf v) := by
+      AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToX K) D.L (D.sectionOf v) := by
   rw [baseChangeψ, LinearMap.liftBaseChange_one_tmul]
   rfl
 
@@ -238,7 +238,7 @@ def baseChangeFamilyBasisIndexEquiv : (D.baseChangeFamily K).basisIndex ≃ D.ba
 `v`.** -/
 theorem sectionOf_baseChangeFamily_one_tmul (v : D.V) :
     (D.baseChangeFamily K).sectionOf (1 ⊗ₜ v) =
-      pullbackGlobalSections (D.baseChangeToX K) D.L (D.sectionOf v) :=
+      AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToX K) D.L (D.sectionOf v) :=
   D.baseChangeψ_one_tmul K v
 
 /-- **The sections of the base-changed basis are the pullbacks of the sections of the basis.**
@@ -246,7 +246,7 @@ The universal section of the base-changed situation is assembled from these, so 
 identity that lets the base-changed family of divisors be compared with the original one. -/
 theorem sectionOf_baseChangeFamily_basis (j : Fin (Module.finrank K (K ⊗[D.k] D.V))) :
     (D.baseChangeFamily K).sectionOf (D.baseChangeBasis K j) =
-      pullbackGlobalSections (D.baseChangeToX K) D.L
+      AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToX K) D.L
         (D.sectionOf (D.basis ((finCongr Module.finrank_baseChange.symm).symm j))) := by
   rw [baseChangeBasis_apply]
   exact D.sectionOf_baseChangeFamily_one_tmul K _
@@ -270,7 +270,7 @@ family of global sections of an invertible module pulls back to a generating fam
 span every stalk, already on that part of the image. -/
 theorem generates_baseChangeFamily (hgen : D.Generates) : (D.baseChangeFamily K).Generates := by
   have hpb : Stacks.ProjectiveFromSections.GeneratesStalks
-      (fun v : D.V => pullbackGlobalSections (D.baseChangeToX K) D.L (D.sectionOf v)) :=
+      (fun v : D.V => AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToX K) D.L (D.sectionOf v)) :=
     AlgebraicGeometry.generatesStalks_pullbackGlobalSections (D.baseChangeToX K) D.L
       D.sectionOf hgen
   change Stacks.ProjectiveFromSections.GeneratesStalks (D.baseChangeFamily K).sectionOf

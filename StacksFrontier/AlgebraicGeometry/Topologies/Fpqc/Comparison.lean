@@ -75,11 +75,13 @@ every covering family of the ambient site to a covering family.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u u' v w v₁ v₂
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A fully faithful functor preserving pullbacks creates them. -/
 private noncomputable instance createsPullbacks_of_fullyFaithful
@@ -101,7 +103,7 @@ pullbacks creates them. -/
 @[instance_reducible]
 private noncomputable def createsPullbacks_of_comp_overForget {C : Type*} [Category C]
     [HasPullbacks C]
-    {S : Scheme.{u}} (F : C ⥤ Over S) [F.Full] [F.Faithful]
+    {S : AlgebraicGeometry.Scheme.{u}} (F : C ⥤ Over S) [F.Full] [F.Faithful]
     (_ : PreservesLimitsOfShape WalkingCospan (F ⋙ Over.forget S)) :
     CreatesLimitsOfShape WalkingCospan F := by
   have := preservesLimitsOfShape_of_reflects_of_preserves (J := WalkingCospan) F (Over.forget S)
@@ -147,22 +149,22 @@ private lemma isContinuous_of_precoverage_le {C : Type u} [CategoryTheory.Catego
 /-- A family over `S` whose image in schemes is an fpqc covering family generates a covering
 sieve for the fpqc topology induced on the schemes over `S`. -/
 private lemma over_mem_toPrecoverage_of_mapped_hypercover
-    {C : Type w} [CategoryTheory.Category.{v, w} C] {S : Scheme.{u}}
-    (F : C ⥤ Over S) (G : C ⥤ Scheme.{u})
+    {C : Type w} [CategoryTheory.Category.{v, w} C] {S : AlgebraicGeometry.Scheme.{u}}
+    (F : C ⥤ Over S) (G : C ⥤ AlgebraicGeometry.Scheme.{u})
     (hFG : F ⋙ Over.forget S = G) {X : C}
     (E : PreZeroHypercover.{u + 1} X)
-    (hE : (E.map G).presieve₀ ∈ Scheme.fpqcPrecoverage (G.obj X)) :
+    (hE : (E.map G).presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (G.obj X)) :
     (E.presieve₀.map F) ∈
-      (Scheme.fpqcTopology.over S).toPrecoverage (F.obj X) := by
+      (AlgebraicGeometry.Scheme.fpqcTopology.over S).toPrecoverage (F.obj X) := by
   rw [GrothendieckTopology.mem_toPrecoverage_iff, GrothendieckTopology.mem_over_iff,
     Sieve.overEquiv_generate]
   change Sieve.generate (Presieve.functorPushforward (Over.forget S)
-      (E.presieve₀.map F)) ∈ Scheme.fpqcTopology (F.obj X).left
+      (E.presieve₀.map F)) ∈ AlgebraicGeometry.Scheme.fpqcTopology (F.obj X).left
   rw [← Sieve.arrows_generate_map_eq_functorPushforward]
   simp only [Sieve.generate_sieve]
   have hmem : Sieve.generate ((E.map G).presieve₀) ∈
-      Scheme.fpqcTopology (G.obj X) :=
-    Scheme.fpqcPrecoverage.generate_mem_toGrothendieck hE
+      AlgebraicGeometry.Scheme.fpqcTopology (G.obj X) :=
+    AlgebraicGeometry.Scheme.fpqcPrecoverage.generate_mem_toGrothendieck hE
   rw [Sieve.generate_map_eq_functorPushforward,
     Sieve.generate_map_eq_functorPushforward,
     ← Sieve.functorPushforward_comp]
@@ -172,19 +174,19 @@ private lemma over_mem_toPrecoverage_of_mapped_hypercover
 is continuous for the induced fpqc topology as soon as every covering family has fpqc image in
 schemes. -/
 private lemma over_isContinuous_of_precoverage
-    {C : Type w} [CategoryTheory.Category.{v, w} C] [HasPullbacks C] {S : Scheme.{u}}
-    (P : Precoverage C) (F : C ⥤ Over S) [F.Full] [F.Faithful] (G : C ⥤ Scheme.{u})
+    {C : Type w} [CategoryTheory.Category.{v, w} C] [HasPullbacks C] {S : AlgebraicGeometry.Scheme.{u}}
+    (P : Precoverage C) (F : C ⥤ Over S) [F.Full] [F.Faithful] (G : C ⥤ AlgebraicGeometry.Scheme.{u})
     [PreservesLimitsOfShape WalkingCospan G]
     (hFG : F ⋙ Over.forget S = G)
     (Cover : {X : C} → PreZeroHypercover.{u + 1} X → Prop)
     (hrepr : ∀ {X : C} {R : Presieve X}, R ∈ P X →
       ∃ E : PreZeroHypercover.{u + 1} X, R = E.presieve₀ ∧ Cover E)
     (hbase : ∀ {X : C} (E : PreZeroHypercover.{u + 1} X), Cover E →
-      (E.map G).presieve₀ ∈ Scheme.fpqcPrecoverage (G.obj X)) :
-    F.IsContinuous P.toGrothendieck (Scheme.fpqcTopology.over S) := by
+      (E.map G).presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (G.obj X)) :
+    F.IsContinuous P.toGrothendieck (AlgebraicGeometry.Scheme.fpqcTopology.over S) := by
   subst hFG
   have := createsPullbacks_of_comp_overForget F inferInstance
-  apply isContinuous_of_precoverage_le P (Scheme.fpqcTopology.over S) F
+  apply isContinuous_of_precoverage_le P (AlgebraicGeometry.Scheme.fpqcTopology.over S) F
   intro X R hR
   obtain ⟨E, rfl, hE⟩ := hrepr hR
   exact over_mem_toPrecoverage_of_mapped_hypercover F _ rfl E (hbase E hE)
@@ -192,28 +194,28 @@ private lemma over_isContinuous_of_precoverage
 /-- A functor to schemes sends a family to an fpqc covering family exactly when the family lies
 in the pullback of the fpqc precoverage. -/
 private lemma mem_comap_fpqcTopology_of_mem {C : Type w} [CategoryTheory.Category.{v, w} C]
-    (I : C ⥤ Scheme.{u}) {X : C} (E : PreZeroHypercover.{u + 1} X)
-    (h : (E.map I).presieve₀ ∈ Scheme.fpqcPrecoverage (I.obj X)) :
-    E.presieve₀ ∈ (Scheme.fpqcTopology.toPrecoverage.comap I) X := by
+    (I : C ⥤ AlgebraicGeometry.Scheme.{u}) {X : C} (E : PreZeroHypercover.{u + 1} X)
+    (h : (E.map I).presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (I.obj X)) :
+    E.presieve₀ ∈ (AlgebraicGeometry.Scheme.fpqcTopology.toPrecoverage.comap I) X := by
   rw [Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map,
     GrothendieckTopology.mem_toPrecoverage_iff]
-  exact Scheme.fpqcPrecoverage.generate_mem_toGrothendieck h
+  exact AlgebraicGeometry.Scheme.fpqcPrecoverage.generate_mem_toGrothendieck h
 
 /-- A size cutoff on schemes is stable under pullback. -/
 private theorem schemeSizeCutoff_closedUnderPullbacks (κ : Cardinal.{u}) :
     ObjectProperty.IsClosedUnderLimitsOfShape
-      (fun X : Scheme.{u} => X.size < κ) WalkingCospan := by
+      (fun X : AlgebraicGeometry.Scheme.{u} => (AlgebraicGeometry.Scheme.size X) < κ) WalkingCospan := by
   apply ObjectProperty.IsClosedUnderLimitsOfShape.mk'
   rintro _ ⟨F, hF⟩
   rw [Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan F))]
   exact Scheme.size_pullback_lt _ _ (hF .left) (hF .right)
 
-add_to_stacks 03O4 "Zariski topology" Scheme.zariskiTopology_le_fpqcTopology
+add_to_stacks 03O4 "Zariski topology" AlgebraicGeometry.Scheme.zariskiTopology_le_fpqcTopology
 add_to_sga "3 IV 6.3" "(fpqc) ≥ (Zar)" AlgebraicGeometry.Scheme.zariskiTopology_le_fpqcTopology
 add_to_sga "3 IV 6.6" "Diagram 6.6.1" AlgebraicGeometry.Scheme.zariskiTopology_le_fpqcTopology
 add_to_sga "3 XI 3.4" "special case" AlgebraicGeometry.Scheme.zariskiTopology_le_fpqcTopology
 add_to_sga "4 VII 4.2" "partial" AlgebraicGeometry.Scheme.zariskiTopology_le_fpqcTopology
-add_to_stacks 03O4 "fppf topology" Scheme.fppfTopology_le_fpqcTopology
+add_to_stacks 03O4 "fppf topology" AlgebraicGeometry.Scheme.fppfTopology_le_fpqcTopology
 add_to_sga "3 IV 6.3" "(fpqc) ≥ (fppf)" AlgebraicGeometry.Scheme.fppfTopology_le_fpqcTopology
 add_to_sga "3 IV 6.6" "Diagram 6.6.1" AlgebraicGeometry.Scheme.fppfTopology_le_fpqcTopology
 add_to_sga "3 VIIA 8.1.4" "Parenthetical clause"
@@ -223,9 +225,9 @@ add_to_sga "3 X 5.4" "more general" AlgebraicGeometry.Scheme.fppfTopology_le_fpq
 /-- The inclusion of a chosen big étale site into the schemes over `S` is continuous for the
 induced fpqc topology. -/
 private theorem bigEtaleOver_isContinuous (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (Over.post (X := B.obj S hS) B.inclusion).IsContinuous
-      (BigEtaleOver.topology B S hS) (Scheme.fpqcTopology.over S) := by
+      (BigEtaleOver.topology B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.over S) := by
   let P := BigEtaleOver.precoverage B S hS
   let F := Over.post (X := B.obj S hS) B.inclusion
   let G := BigEtaleOver.toScheme B S hS
@@ -245,17 +247,17 @@ private theorem bigEtaleOver_isContinuous (B : BigEtaleSite.{u})
     have hEtale' := BigEtaleSite.IsCovering.etale hB
     dsimp [IsEtaleCovering] at hEtale'
     change (E.map (Over.forget (B.obj S hS) ⋙ B.inclusion)).presieve₀ ∈
-      Scheme.etalePrecoverage (G.obj X) at hEtale'
-    have hEtale : (E.map G).presieve₀ ∈ Scheme.etalePrecoverage (G.obj X) := by
+      AlgebraicGeometry.Scheme.etalePrecoverage (G.obj X) at hEtale'
+    have hEtale : (E.map G).presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage (G.obj X) := by
       simpa [G, BigEtaleOver.toScheme, BigEtaleOver.forget] using hEtale'
     exact Scheme.etalePrecoverage_le_fpqcPrecoverage _ hEtale
 
 /-- Restriction of an fpqc sheaf to a chosen big étale site of `S` is a sheaf. -/
 @[stacks 03O4 "chosen big étale sheaves"]
 public theorem isSheaf_chosenBigEtale_of_isSheaf_fpqc
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (Over S)ᵒᵖ ⥤ Type v)
-    (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
+    (hF : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over S) F) :
     Presheaf.IsSheaf (BigEtaleOver.topology B S hS)
       ((Over.post (X := B.obj S hS) B.inclusion).op ⋙ F) :=
   isSheaf_restrict _ _ _ F (bigEtaleOver_isContinuous B S hS) hF
@@ -263,9 +265,9 @@ public theorem isSheaf_chosenBigEtale_of_isSheaf_fpqc
 /-- The inclusion of a chosen big Zariski site into the schemes over `S` is continuous for the
 induced fpqc topology. -/
 private theorem bigZariskiOver_isContinuous (B : BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion).IsContinuous
-      (BigZariskiOver.topology B S hS) (Scheme.fpqcTopology.over S) := by
+      (BigZariskiOver.topology B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.over S) := by
   let P := BigZariskiOver.precoverage B S hS
   let F := Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion
   let G := BigZariskiOver.toScheme B S hS
@@ -279,15 +281,15 @@ private theorem bigZariskiOver_isContinuous (B : BigZariskiSite.{u})
   · intro X R hR
     exact (BigZariskiOver.mem_precoverage_iff B S hS).mp hR
   · intro X E hE
-    have hZariski : (E.map G).presieve₀ ∈ Scheme.zariskiPretopology (G.obj X) := hE.1
-    exact Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ hZariski
+    have hZariski : (E.map G).presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPretopology (G.obj X) := hE.1
+    exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ hZariski
 
 /-- Restriction of an fpqc sheaf to a chosen big Zariski site of `S` is a sheaf. -/
 @[stacks 03O4 "chosen big Zariski sheaves"]
 public theorem isSheaf_bigZariski_of_isSheaf_fpqc
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (Over S)ᵒᵖ ⥤ Type v)
-    (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
+    (hF : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over S) F) :
     Presheaf.IsSheaf (BigZariskiOver.topology B S hS)
       ((Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion).op ⋙ F) :=
   isSheaf_restrict _ _ _ F (bigZariskiOver_isContinuous B S hS) hF
@@ -295,10 +297,10 @@ public theorem isSheaf_bigZariski_of_isSheaf_fpqc
 /-- The inclusion of a chosen small Zariski site into the schemes over `S` is continuous for
 the induced fpqc topology. -/
 private theorem smallZariski_isContinuous (B : BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (SmallZariski.inclusion B S hS ⋙
       Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion).IsContinuous
-      (SmallZariski.topology B S hS) (Scheme.fpqcTopology.over S) := by
+      (SmallZariski.topology B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.over S) := by
   let P := SmallZariski.precoverage B S hS
   let I := SmallZariski.inclusion B S hS
   let F := I ⋙ Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion
@@ -315,15 +317,15 @@ private theorem smallZariski_isContinuous (B : BigZariskiSite.{u})
     have hBig : BigZariskiOver.IsCovering B S hS
         ⟨(SmallZariski.inclusion B S hS).obj X,
           E.map (SmallZariski.inclusion B S hS)⟩ := hE
-    have hZariski : (E.map G).presieve₀ ∈ Scheme.zariskiPretopology (G.obj X) := hBig.1
-    exact Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ hZariski
+    have hZariski : (E.map G).presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPretopology (G.obj X) := hBig.1
+    exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ hZariski
 
 /-- Restriction of an fpqc sheaf to a chosen small Zariski site of `S` is a sheaf. -/
 @[stacks 03O4 "chosen small Zariski sheaves"]
 public theorem isSheaf_smallZariski_of_isSheaf_fpqc
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (Over S)ᵒᵖ ⥤ Type v)
-    (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
+    (hF : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over S) F) :
     Presheaf.IsSheaf (SmallZariski.topology B S hS)
       ((SmallZariski.inclusion B S hS ⋙
         Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion).op ⋙ F) :=
@@ -332,10 +334,10 @@ public theorem isSheaf_smallZariski_of_isSheaf_fpqc
 /-- The inclusion of a chosen big affine étale site into the schemes over `S` is continuous
 for the induced fpqc topology. -/
 private theorem bigAffineEtale_isContinuous (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (BigAffineEtale.inclusion B S hS ⋙
       Over.post (X := B.obj S hS) B.inclusion).IsContinuous
-      (BigAffineEtale.topology B S hS) (Scheme.fpqcTopology.over S) := by
+      (BigAffineEtale.topology B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.over S) := by
   let P := BigAffineEtale.precoverage B S hS
   let I := BigAffineEtale.inclusion B S hS
   let F := I ⋙ Over.post (X := B.obj S hS) B.inclusion
@@ -357,7 +359,7 @@ private theorem bigAffineEtale_isContinuous (B : BigEtaleSite.{u})
           (E.map I).map (BigEtaleOver.forget B S hS)⟩ := hBig
     have hEtale' := BigEtaleSite.IsCovering.etale hB
     dsimp [IsEtaleCovering] at hEtale'
-    have hEtale : (E.map G).presieve₀ ∈ Scheme.etalePrecoverage (G.obj X) := by
+    have hEtale : (E.map G).presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage (G.obj X) := by
       simpa [G, I, BigAffineEtale.toScheme, BigAffineEtale.inclusion,
         BigEtaleOver.toScheme, BigEtaleOver.forget,
         BigEtaleSite.inclusion, PreZeroHypercover.map] using hEtale'
@@ -366,10 +368,10 @@ private theorem bigAffineEtale_isContinuous (B : BigEtaleSite.{u})
 /-- The inclusion of a chosen small affine étale site into the schemes over `S` is continuous
 for the induced fpqc topology. -/
 private theorem smallAffineEtale_isContinuous (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (SmallAffineEtale.inclusion B S hS ⋙ SmallEtale.inclusion B S hS ⋙
       Over.post (X := B.obj S hS) B.inclusion).IsContinuous
-      (SmallAffineEtale.topology B S hS) (Scheme.fpqcTopology.over S) := by
+      (SmallAffineEtale.topology B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.over S) := by
   let P := SmallAffineEtale.precoverage B S hS
   let I := SmallAffineEtale.inclusion B S hS ⋙ SmallEtale.inclusion B S hS
   let F := I ⋙ Over.post (X := B.obj S hS) B.inclusion
@@ -400,7 +402,7 @@ private theorem smallAffineEtale_isContinuous (B : BigEtaleSite.{u})
             (BigEtaleOver.forget B S hS)⟩ := hBig
     have hEtale' := BigEtaleSite.IsCovering.etale hB
     dsimp [IsEtaleCovering] at hEtale'
-    have hEtale : (E.map G).presieve₀ ∈ Scheme.etalePrecoverage (G.obj X) := by
+    have hEtale : (E.map G).presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage (G.obj X) := by
       simpa [G, SmallAffineEtale.toScheme, SmallAffineEtale.inclusion,
         SmallEtale.inclusion, SmallEtale.toScheme,
         BigEtaleOver.toScheme, BigEtaleOver.forget,
@@ -410,9 +412,9 @@ private theorem smallAffineEtale_isContinuous (B : BigEtaleSite.{u})
 /-- Restriction of an fpqc sheaf to a chosen big affine étale site is a sheaf. -/
 @[stacks 03O4 "chosen big affine étale sheaves"]
 public theorem isSheaf_bigAffineEtale_of_isSheaf_fpqc
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (Over S)ᵒᵖ ⥤ Type v)
-    (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
+    (hF : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over S) F) :
     Presheaf.IsSheaf (BigAffineEtale.topology B S hS)
       ((BigAffineEtale.inclusion B S hS ⋙
         Over.post (X := B.obj S hS) B.inclusion).op ⋙ F) :=
@@ -421,9 +423,9 @@ public theorem isSheaf_bigAffineEtale_of_isSheaf_fpqc
 /-- Restriction of an fpqc sheaf to a chosen small affine étale site is a sheaf. -/
 @[stacks 03O4 "chosen small affine étale sheaves"]
 public theorem isSheaf_smallAffineEtale_of_isSheaf_fpqc
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (Over S)ᵒᵖ ⥤ Type v)
-    (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
+    (hF : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over S) F) :
     Presheaf.IsSheaf (SmallAffineEtale.topology B S hS)
       ((SmallAffineEtale.inclusion B S hS ⋙ SmallEtale.inclusion B S hS ⋙
         Over.post (X := B.obj S hS) B.inclusion).op ⋙ F) :=
@@ -432,14 +434,14 @@ public theorem isSheaf_smallAffineEtale_of_isSheaf_fpqc
 /-- The inclusion of a big fppf site into schemes is continuous for the fpqc topology. -/
 @[sga "3 IV 6.3" "partial"]
 private theorem bigFppfSite_inclusion_isContinuous (B : BigFppfSite.{u}) :
-    B.inclusion.IsContinuous B.topology Scheme.fpqcTopology := by
-  apply isContinuous_of_precoverage_le B.precoverage Scheme.fpqcTopology B.inclusion
+    B.inclusion.IsContinuous B.topology AlgebraicGeometry.Scheme.fpqcTopology := by
+  apply isContinuous_of_precoverage_le B.precoverage AlgebraicGeometry.Scheme.fpqcTopology B.inclusion
   intro X R hR
   obtain ⟨E, rfl, hCover⟩ := hR
   have hfppf := B.isFppfCovering_of_isCovering hCover
   dsimp [IsFppfCovering] at hfppf
   rw [Precoverage.mem_comap_iff] at hfppf
-  have hfpqc := Scheme.fppfPrecoverage_le_fpqcPrecoverage _ hfppf
+  have hfpqc := AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ hfppf
   rw [← PreZeroHypercover.presieve₀_map] at hfpqc
   exact mem_comap_fpqcTopology_of_mem B.inclusion E hfpqc
 
@@ -447,23 +449,23 @@ private theorem bigFppfSite_inclusion_isContinuous (B : BigFppfSite.{u}) :
 for the induced fpqc topology. -/
 @[sga "3 IV 6.3" "partial"]
 private theorem bigFppfOver_isContinuous (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (Over.post (X := B.obj hS) B.inclusion).IsContinuous
-      (BigFppfOver.topology B S hS) (Scheme.fpqcTopology.over S) := by
-  let : B.inclusion.IsContinuous B.topology Scheme.fpqcTopology :=
+      (BigFppfOver.topology B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.over S) := by
+  let : B.inclusion.IsContinuous B.topology AlgebraicGeometry.Scheme.fpqcTopology :=
     bigFppfSite_inclusion_isContinuous B
   simpa [BigFppfOver.topology, BigFppfSite.obj,
     schemeBelowInclusion] using
-    (Functor.isContinuous_overPost_of_preservesPullbacks B.topology
-      Scheme.fpqcTopology B.inclusion (B.obj hS))
+    (CategoryTheory.Functor.isContinuous_overPost_of_preservesPullbacks B.topology
+      AlgebraicGeometry.Scheme.fpqcTopology B.inclusion (B.obj hS))
 
 /-- The inclusion of a chosen big affine fppf site into the schemes over `S` is continuous for
 the induced fpqc topology. -/
 private theorem bigAffineFppf_isContinuous (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (BigAffineFppf.inclusion B S hS ⋙
       Over.post (X := B.obj hS) B.inclusion).IsContinuous
-      (BigAffineFppf.topology B S hS) (Scheme.fpqcTopology.over S) := by
+      (BigAffineFppf.topology B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.over S) := by
   let P := BigAffineFppf.precoverage B S hS
   let I := BigAffineFppf.inclusion B S hS
   let F := I ⋙ Over.post (X := B.obj hS) B.inclusion
@@ -485,7 +487,7 @@ private theorem bigAffineFppf_isContinuous (B : BigFppfSite.{u})
     have hfppf := B.isFppfCovering_of_isCovering hB
     dsimp [IsFppfCovering] at hfppf
     rw [Precoverage.mem_comap_iff] at hfppf
-    have hfpqc := Scheme.fppfPrecoverage_le_fpqcPrecoverage _ hfppf
+    have hfpqc := AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ hfppf
     simpa [G, I, BigAffineFppf.toScheme, BigAffineFppf.inclusion,
       BigFppfOver.toScheme, BigFppfOver.forget, BigFppfSite.inclusion,
       schemeBelowInclusion, PreZeroHypercover.map] using hfpqc
@@ -493,10 +495,10 @@ private theorem bigAffineFppf_isContinuous (B : BigFppfSite.{u})
 /-- The inclusion of a chosen big affine smooth site into the schemes over `S` is continuous
 for the induced fpqc topology. -/
 private theorem bigAffineSmooth_isContinuous (B : BigSmoothSite.{u})
-    (S : Scheme.{u}) (hS : S.size < B.cutoff) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) :
     (BigAffineSmooth.inclusion B S hS ⋙
       Over.post (X := (⟨S, hS⟩ : B.category)) (ObjectProperty.ι _)).IsContinuous
-      (BigAffineSmooth.topology B S hS) (Scheme.fpqcTopology.over S) := by
+      (BigAffineSmooth.topology B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.over S) := by
   let P := BigAffineSmooth.precoverage B S hS
   let I := BigAffineSmooth.inclusion B S hS
   let F := I ⋙ Over.post (X := (⟨S, hS⟩ : B.category)) (ObjectProperty.ι _)
@@ -505,17 +507,17 @@ private theorem bigAffineSmooth_isContinuous (B : BigSmoothSite.{u})
       PreZeroHypercover.{u + 1} X → Prop := fun E =>
         BigAffineSmooth.IsCovering B S hS ⟨_, E⟩
   have hFG : F ⋙ Over.forget S = G :=
-    comp_overPost_forget (ObjectProperty.ι (fun X : Scheme.{u} => X.size < B.cutoff))
+    comp_overPost_forget (ObjectProperty.ι (fun X : AlgebraicGeometry.Scheme.{u} => (AlgebraicGeometry.Scheme.size X) < B.cutoff))
       (⟨S, hS⟩ : B.category) I
   let : HasPullbacks B.category := inferInstance
   let : PreservesLimitsOfShape WalkingCospan
-      (ObjectProperty.ι (fun X : Scheme.{u} => X.size < B.cutoff)) := inferInstance
+      (ObjectProperty.ι (fun X : AlgebraicGeometry.Scheme.{u} => (AlgebraicGeometry.Scheme.size X) < B.cutoff)) := inferInstance
   let : PreservesLimitsOfShape WalkingCospan
       (BigSmoothOver.toScheme B S hS) := inferInstance
   let : CreatesLimitsOfShape WalkingCospan (BigAffineSmooth.inclusion B S hS) := by
     change CreatesLimitsOfShape WalkingCospan
       (ObjectProperty.ι (fun X : BigSmoothOver B S hS =>
-        IsAffine ((BigSmoothOver.toScheme B S hS).obj X)))
+        AlgebraicGeometry.IsAffine ((BigSmoothOver.toScheme B S hS).obj X)))
     exact affineCreatesPullbacks (C := BigSmoothOver B S hS)
       (BigSmoothOver.toScheme B S hS)
   let : HasPullbacks (BigSmoothOver B S hS) := inferInstance
@@ -536,7 +538,7 @@ private theorem bigAffineSmooth_isContinuous (B : BigSmoothSite.{u})
       ⟨(BigSmoothOver.forget B S hS).obj (I.obj X),
         (E.map I).map (BigSmoothOver.forget B S hS)⟩ at hs
     have hSmooth : (E.map G).presieve₀ ∈
-        Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u}) (G.obj X) := by
+        AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}) (G.obj X) := by
       simpa [SmoothCovering, G, I, BigAffineSmooth.toScheme,
         BigAffineSmooth.inclusion, BigSmoothOver.toScheme,
         BigSmoothOver.forget, SchemeBelow,
@@ -546,9 +548,9 @@ private theorem bigAffineSmooth_isContinuous (B : BigSmoothSite.{u})
 /-- Restriction of an fpqc sheaf to a chosen big fppf site is a sheaf. -/
 @[stacks 03O4 "chosen big fppf sheaves"]
 public theorem isSheaf_bigFppf_of_isSheaf_fpqc
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (Over S)ᵒᵖ ⥤ Type v)
-    (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
+    (hF : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over S) F) :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS)
       ((Over.post (X := B.obj hS) B.inclusion).op ⋙ F) :=
   isSheaf_restrict _ _ _ F (bigFppfOver_isContinuous B S hS) hF
@@ -557,16 +559,16 @@ public theorem isSheaf_bigFppf_of_isSheaf_fpqc
 the fpqc topology. -/
 private theorem bigSmoothSite_inclusion_isContinuous
     (B : BigSmoothSite.{u}) :
-    (ObjectProperty.ι (fun X : Scheme.{u} => X.size < B.cutoff)).IsContinuous
-      B.grothendieckTopology Scheme.fpqcTopology := by
-  let I : B.category ⥤ Scheme.{u} := ObjectProperty.ι _
-  apply isContinuous_of_precoverage_le B.precoverage Scheme.fpqcTopology I
+    (ObjectProperty.ι (fun X : AlgebraicGeometry.Scheme.{u} => (AlgebraicGeometry.Scheme.size X) < B.cutoff)).IsContinuous
+      B.grothendieckTopology AlgebraicGeometry.Scheme.fpqcTopology := by
+  let I : B.category ⥤ AlgebraicGeometry.Scheme.{u} := ObjectProperty.ι _
+  apply isContinuous_of_precoverage_le B.precoverage AlgebraicGeometry.Scheme.fpqcTopology I
   intro X R hR
   obtain ⟨E, hCover, rfl⟩ := hR
   have hs := hCover.1
   change SmoothCovering B.cutoff ⟨X, E⟩ at hs
   have hSmooth : (E.map I).presieve₀ ∈
-      Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (I.obj X) := by
     simpa [SmoothCovering, SchemeBelow, I,
       PreZeroHypercover.map] using hs
@@ -576,21 +578,21 @@ private theorem bigSmoothSite_inclusion_isContinuous
 /-- The inclusion of a chosen big smooth site over `S` into the schemes over `S` is continuous
 for the induced fpqc topology. -/
 private theorem bigSmoothOver_isContinuous (B : BigSmoothSite.{u})
-    (S : Scheme.{u}) (hS : S.size < B.cutoff) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) :
     (Over.post (X := (⟨S, hS⟩ : B.category)) (ObjectProperty.ι _)).IsContinuous
-      (BigSmoothOver.topology B S hS) (Scheme.fpqcTopology.over S) := by
-  let : (ObjectProperty.ι (fun X : Scheme.{u} => X.size < B.cutoff)).IsContinuous
-      B.grothendieckTopology Scheme.fpqcTopology :=
+      (BigSmoothOver.topology B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.over S) := by
+  let : (ObjectProperty.ι (fun X : AlgebraicGeometry.Scheme.{u} => (AlgebraicGeometry.Scheme.size X) < B.cutoff)).IsContinuous
+      B.grothendieckTopology AlgebraicGeometry.Scheme.fpqcTopology :=
     bigSmoothSite_inclusion_isContinuous B
   simpa [BigSmoothOver.topology] using
-    (Functor.isContinuous_overPost_of_preservesPullbacks B.grothendieckTopology
-      Scheme.fpqcTopology (ObjectProperty.ι _) (⟨S, hS⟩ : B.category))
+    (CategoryTheory.Functor.isContinuous_overPost_of_preservesPullbacks B.grothendieckTopology
+      AlgebraicGeometry.Scheme.fpqcTopology (ObjectProperty.ι _) (⟨S, hS⟩ : B.category))
 
 /-- The inclusion of a big syntomic site into schemes is continuous for the fpqc topology. -/
 private theorem bigSyntomicSite_inclusion_isContinuous
     (B : BigSyntomicSite.{u}) :
-    B.inclusion.IsContinuous B.topology Scheme.fpqcTopology := by
-  apply isContinuous_of_precoverage_le B.precoverage Scheme.fpqcTopology B.inclusion
+    B.inclusion.IsContinuous B.topology AlgebraicGeometry.Scheme.fpqcTopology := by
+  apply isContinuous_of_precoverage_le B.precoverage AlgebraicGeometry.Scheme.fpqcTopology B.inclusion
   intro X R hR
   obtain ⟨E, rfl, hCover⟩ := hR
   have hsyn := hCover.1
@@ -605,22 +607,22 @@ private theorem bigSyntomicSite_inclusion_isContinuous
 /-- The inclusion of a chosen big syntomic site over `S` into the schemes over `S` is
 continuous for the induced fpqc topology. -/
 private theorem bigSyntomicOver_isContinuous (B : BigSyntomicSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (Over.post (X := B.obj S hS) B.inclusion).IsContinuous
-      (BigSyntomicOver.topology B S hS) (Scheme.fpqcTopology.over S) := by
-  let : B.inclusion.IsContinuous B.topology Scheme.fpqcTopology :=
+      (BigSyntomicOver.topology B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.over S) := by
+  let : B.inclusion.IsContinuous B.topology AlgebraicGeometry.Scheme.fpqcTopology :=
     bigSyntomicSite_inclusion_isContinuous B
   simpa [BigSyntomicOver.topology] using
-    (Functor.isContinuous_overPost_of_preservesPullbacks B.topology
-      Scheme.fpqcTopology B.inclusion (B.obj S hS))
+    (CategoryTheory.Functor.isContinuous_overPost_of_preservesPullbacks B.topology
+      AlgebraicGeometry.Scheme.fpqcTopology B.inclusion (B.obj S hS))
 
 /-- The inclusion of a chosen big affine syntomic site into the schemes over `S` is continuous
 for the induced fpqc topology. -/
 private theorem bigAffineSyntomic_isContinuous
-    (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (BigAffineSyntomic.inclusion B S hS ⋙
       Over.post (X := B.obj S hS) B.inclusion).IsContinuous
-      (BigAffineSyntomic.topology B S hS) (Scheme.fpqcTopology.over S) := by
+      (BigAffineSyntomic.topology B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.over S) := by
   let P := BigAffineSyntomic.precoverage B S hS
   let I := BigAffineSyntomic.inclusion B S hS
   let F := I ⋙ Over.post (X := B.obj S hS) B.inclusion
@@ -638,7 +640,7 @@ private theorem bigAffineSyntomic_isContinuous
     change CreatesLimitsOfShape WalkingCospan
       (ObjectProperty.ι
         (fun X : BigSyntomicOver B S hS =>
-          IsAffine ((BigSyntomicOver.toScheme B S hS).obj X)))
+          AlgebraicGeometry.IsAffine ((BigSyntomicOver.toScheme B S hS).obj X)))
     exact affineCreatesPullbacks (C := BigSyntomicOver B S hS)
       (BigSyntomicOver.toScheme B S hS)
   let : HasPullbacks (BigSyntomicOver B S hS) := inferInstance
@@ -667,9 +669,9 @@ private theorem bigAffineSyntomic_isContinuous
 /-- Restriction of an fpqc sheaf to a chosen big affine fppf site is a sheaf. -/
 @[stacks 03O4 "chosen big affine fppf sheaves"]
 public theorem isSheaf_bigAffineFppf_of_isSheaf_fpqc
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (Over S)ᵒᵖ ⥤ Type v)
-    (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
+    (hF : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over S) F) :
     Presheaf.IsSheaf (BigAffineFppf.topology B S hS)
       ((BigAffineFppf.inclusion B S hS ⋙
         Over.post (X := B.obj hS) B.inclusion).op ⋙ F) :=
@@ -678,9 +680,9 @@ public theorem isSheaf_bigAffineFppf_of_isSheaf_fpqc
 /-- Restriction of an fpqc sheaf to a chosen big smooth site is a sheaf. -/
 @[stacks 03O4 "chosen big smooth sheaves"]
 public theorem isSheaf_bigSmooth_of_isSheaf_fpqc
-    (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+    (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff)
     (F : (Over S)ᵒᵖ ⥤ Type v)
-    (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
+    (hF : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over S) F) :
     Presheaf.IsSheaf (BigSmoothOver.topology B S hS)
       ((Over.post (X := (⟨S, hS⟩ : B.category))
         (ObjectProperty.ι _)).op ⋙ F) :=
@@ -689,9 +691,9 @@ public theorem isSheaf_bigSmooth_of_isSheaf_fpqc
 /-- Restriction of an fpqc sheaf to a chosen big affine smooth site is a sheaf. -/
 @[stacks 03O4 "chosen big affine smooth sheaves"]
 public theorem isSheaf_bigAffineSmooth_of_isSheaf_fpqc
-    (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+    (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff)
     (F : (Over S)ᵒᵖ ⥤ Type v)
-    (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
+    (hF : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over S) F) :
     Presheaf.IsSheaf (BigAffineSmooth.topology B S hS)
       ((BigAffineSmooth.inclusion B S hS ⋙
         Over.post (X := (⟨S, hS⟩ : B.category))
@@ -701,9 +703,9 @@ public theorem isSheaf_bigAffineSmooth_of_isSheaf_fpqc
 /-- Restriction of an fpqc sheaf to a chosen big syntomic site is a sheaf. -/
 @[stacks 03O4 "chosen big syntomic sheaves"]
 public theorem isSheaf_bigSyntomic_of_isSheaf_fpqc
-    (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (Over S)ᵒᵖ ⥤ Type v)
-    (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
+    (hF : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over S) F) :
     Presheaf.IsSheaf (BigSyntomicOver.topology B S hS)
       ((Over.post (X := B.obj S hS) B.inclusion).op ⋙ F) :=
   isSheaf_restrict _ _ _ F (bigSyntomicOver_isContinuous B S hS) hF
@@ -711,12 +713,13 @@ public theorem isSheaf_bigSyntomic_of_isSheaf_fpqc
 /-- Restriction of an fpqc sheaf to a chosen big affine syntomic site is a sheaf. -/
 @[stacks 03O4 "chosen big affine syntomic sheaves"]
 public theorem isSheaf_bigAffineSyntomic_of_isSheaf_fpqc
-    (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (Over S)ᵒᵖ ⥤ Type v)
-    (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
+    (hF : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over S) F) :
     Presheaf.IsSheaf (BigAffineSyntomic.topology B S hS)
       ((BigAffineSyntomic.inclusion B S hS ⋙
         Over.post (X := B.obj S hS) B.inclusion).op ⋙ F) :=
   isSheaf_restrict _ _ _ F (bigAffineSyntomic_isContinuous B S hS) hF
 
 end AlgebraicGeometry
+end Stacks

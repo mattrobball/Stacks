@@ -31,11 +31,13 @@ the inclusion, hence the equivalence of topoi in the source.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u u₁ v₁
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Every index of the deduplication of a covering family comes from an index of the family,
 with the same source object and the same morphism. -/
@@ -58,7 +60,7 @@ private theorem finite_shrink {C : Type*} [Category C] {T : C} (E : PreZeroHyper
 combinatorially equivalent to it. -/
 private theorem mk_shrink_I₀_le {C : Type u₁} [Category.{v₁} C] {T : C}
     {E F : PreZeroHypercover.{max u₁ v₁} T}
-    (h : PreZeroHypercover.CombinatoriallyEquivalent E F) :
+    (h : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent E F) :
     Cardinal.mk E.shrink.I₀ ≤ Cardinal.mk F.I₀ := by
   classical
   obtain ⟨α, hX, hf⟩ := h.1
@@ -91,98 +93,98 @@ private theorem map_inclusion_mk_preimage (B : BigProetaleSite.{u}) {T : B.Schem
 covering with finitely many affine members, each mapping to a member of the given covering by
 an open immersion. -/
 private theorem finite_affine_refinement_proetaleCover
-    {T : Scheme.{u}} [IsAffine T]
-    (U : Scheme.Cover (Scheme.propQCPrecoverage @WeaklyEtale) T) :
-    ∃ (V : Scheme.AffineCover @WeaklyEtale T)
-      (f : V.cover ⟶ U.weaken Scheme.propQCPrecoverage_le_precoverage),
-      Finite V.I₀ ∧ ∀ i, IsOpenImmersion (f.h₀ i) := by
-  let : MorphismProperty.RespectsLeft @WeaklyEtale @IsOpenImmersion := by
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    (U : AlgebraicGeometry.Scheme.Cover (AlgebraicGeometry.Scheme.propQCPrecoverage @AlgebraicGeometry.WeaklyEtale) T) :
+    ∃ (V : AlgebraicGeometry.Scheme.AffineCover @AlgebraicGeometry.WeaklyEtale T)
+      (f : V.cover ⟶ U.weaken AlgebraicGeometry.Scheme.propQCPrecoverage_le_precoverage),
+      Finite V.I₀ ∧ ∀ i, AlgebraicGeometry.IsOpenImmersion (f.h₀ i) := by
+  let : MorphismProperty.RespectsLeft @AlgebraicGeometry.WeaklyEtale @AlgebraicGeometry.IsOpenImmersion := by
     constructor
     intro A C D i hi f hf
     exact inferInstance
-  let U' : Scheme.Cover (Scheme.precoverage @WeaklyEtale) T :=
-    U.weaken Scheme.propQCPrecoverage_le_precoverage
-  let : QuasiCompactCover U.toPreZeroHypercover := by
-    rw [← Scheme.presieve₀_mem_qcPrecoverage_iff]
+  let U' : AlgebraicGeometry.Scheme.Cover (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.WeaklyEtale) T :=
+    U.weaken AlgebraicGeometry.Scheme.propQCPrecoverage_le_precoverage
+  let : AlgebraicGeometry.QuasiCompactCover U.toPreZeroHypercover := by
+    rw [← AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff]
     exact U.mem₀.1
-  let : QuasiCompactCover U'.toPreZeroHypercover := by
-    simpa [U'] using (inferInstance : QuasiCompactCover U.toPreZeroHypercover)
-  exact QuasiCompactCover.exists_hom U'
+  let : AlgebraicGeometry.QuasiCompactCover U'.toPreZeroHypercover := by
+    simpa [U'] using (inferInstance : AlgebraicGeometry.QuasiCompactCover U.toPreZeroHypercover)
+  exact AlgebraicGeometry.QuasiCompactCover.exists_hom U'
 
 /-- A pro-étale covering of an affine object of the big category is refined by a chosen
 covering family with finitely many indices, all of whose source schemes are affine. -/
 theorem finite_standard_refinement
     (B : BigProetaleSite.{u}) (T : B.Scheme)
-    [IsAffine (B.inclusion.obj T)]
+    [AlgebraicGeometry.IsAffine (B.inclusion.obj T)]
     (E : PreZeroHypercover T) (hE : B.IsProetaleCovering ⟨T, E⟩) :
     ∃ F : PreZeroHypercover T,
       B.covering ⟨T, F⟩ ∧ Finite F.I₀ ∧
-        (∀ i, IsAffine (B.inclusion.obj (F.X i))) ∧
+        (∀ i, AlgebraicGeometry.IsAffine (B.inclusion.obj (F.X i))) ∧
         ∀ i, ∃ j, ∃ g : F.X i ⟶ E.X j, g ≫ E.f j = F.f i := by
   let T' := B.inclusion.obj T
-  let U : Scheme.Cover (Scheme.propQCPrecoverage @WeaklyEtale) T' := {
+  let U : AlgebraicGeometry.Scheme.Cover (AlgebraicGeometry.Scheme.propQCPrecoverage @AlgebraicGeometry.WeaklyEtale) T' := {
     I₀ := E.I₀
     X i := B.inclusion.obj (E.X i)
     f i := B.inclusion.map (E.f i)
     mem₀ := by
-      change (E.map B.inclusion).presieve₀ ∈ Scheme.proetalePrecoverage T'
+      change (E.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage T'
       exact hE }
   obtain ⟨V, q, hfin, hopen⟩ := finite_affine_refinement_proetaleCover U
-  let : Scheme.JointlySurjective (Scheme.precoverage @WeaklyEtale) := by
+  let : AlgebraicGeometry.Scheme.JointlySurjective (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.WeaklyEtale) := by
     constructor
     intro X R hR x
-    change R ∈ Scheme.jointlySurjectivePrecoverage X ∧ _ at hR
-    rw [Scheme.jointlySurjectivePrecoverage,
+    change R ∈ AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage X ∧ _ at hR
+    rw [AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage,
       Presieve.mem_comap_jointlySurjectivePrecoverage_iff] at hR
     exact hR.1 x
   let Q : PreZeroHypercover T := {
     I₀ := V.cover.I₀
-    X i := ⟨Spec (V.X i),
-      @Scheme.size_lt_of_isOpenImmersion B.cutoff (Spec (V.X i))
+    X i := ⟨AlgebraicGeometry.Spec (V.X i),
+      @Scheme.size_lt_of_isOpenImmersion B.cutoff (AlgebraicGeometry.Spec (V.X i))
         (B.inclusion.obj (E.X (q.s₀ i))) (q.h₀ i) (hopen i)
         (E.X (q.s₀ i)).property⟩
     f i := B.inclusion.preimage (show
-      B.inclusion.obj (⟨Spec (V.X i),
-        @Scheme.size_lt_of_isOpenImmersion B.cutoff (Spec (V.X i))
+      B.inclusion.obj (⟨AlgebraicGeometry.Spec (V.X i),
+        @Scheme.size_lt_of_isOpenImmersion B.cutoff (AlgebraicGeometry.Spec (V.X i))
           (B.inclusion.obj (E.X (q.s₀ i))) (q.h₀ i) (hopen i)
           (E.X (q.s₀ i)).property⟩ : B.Scheme) ⟶
         B.inclusion.obj T from V.f i) }
   have hQ : B.IsProetaleCovering ⟨T, Q⟩ := by
-    change (Q.map B.inclusion).presieve₀ ∈ Scheme.proetalePrecoverage (B.inclusion.obj T)
+    change (Q.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage (B.inclusion.obj T)
     rw [show Q.map B.inclusion = V.cover.toPreZeroHypercover from
       map_inclusion_mk_preimage B _ _]
-    change V.cover.presieve₀ ∈ Scheme.propQCPrecoverage @WeaklyEtale (B.inclusion.obj T)
+    change V.cover.presieve₀ ∈ AlgebraicGeometry.Scheme.propQCPrecoverage @AlgebraicGeometry.WeaklyEtale (B.inclusion.obj T)
     change V.cover.presieve₀ ∈
-      ((Scheme.qcPrecoverage ⊓ Scheme.precoverage @WeaklyEtale) (B.inclusion.obj T))
+      ((AlgebraicGeometry.Scheme.qcPrecoverage ⊓ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.WeaklyEtale) (B.inclusion.obj T))
     refine ⟨?_, V.cover.mem₀⟩
-    let : Finite V.cover.I₀ := by simpa [Scheme.AffineCover.cover] using hfin
-    let : ∀ i, IsAffine (V.cover.X i) := fun i => isAffine_Spec (V.X i)
-    let : ∀ i, IsAffineHom (V.cover.f i) := by
+    let : Finite V.cover.I₀ := by simpa [AlgebraicGeometry.Scheme.AffineCover.cover] using hfin
+    let : ∀ i, AlgebraicGeometry.IsAffine (V.cover.X i) := fun i => AlgebraicGeometry.isAffine_Spec (V.X i)
+    let : ∀ i, AlgebraicGeometry.IsAffineHom (V.cover.f i) := by
       intro i
       infer_instance
-    exact Scheme.presieve₀_mem_qcPrecoverage_iff.mpr QuasiCompactCover.of_finite
+    exact AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mpr AlgebraicGeometry.QuasiCompactCover.of_finite
   obtain ⟨R, hR, hcomb⟩ := B.covering_representatives ⟨T, Q⟩ hQ
   rcases R with ⟨Rtarget, Rfam⟩
   have htarget : T = Rtarget := hcomb.1
   cases htarget
-  have hcomb' : PreZeroHypercover.CombinatoriallyEquivalent Q Rfam := hcomb.2
+  have hcomb' : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent Q Rfam := hcomb.2
   have hFpro : B.IsProetaleCovering ⟨T, Q.shrink⟩ := by
     change (Q.shrink.map B.inclusion).presieve₀ ∈
-      Scheme.proetalePrecoverage (B.inclusion.obj T)
+      AlgebraicGeometry.Scheme.proetalePrecoverage (B.inclusion.obj T)
     rw [PreZeroHypercover.presieve₀_map, PreZeroHypercover.presieve₀_shrink,
       ← PreZeroHypercover.presieve₀_map]
     exact hQ
-  let : Finite Q.I₀ := by simpa [Q, Scheme.AffineCover.cover] using hfin
-  have hFdata : ∀ i, IsAffine (B.inclusion.obj (Q.shrink.X i)) ∧
+  let : Finite Q.I₀ := by simpa [Q, AlgebraicGeometry.Scheme.AffineCover.cover] using hfin
+  have hFdata : ∀ i, AlgebraicGeometry.IsAffine (B.inclusion.obj (Q.shrink.X i)) ∧
       ∃ j, ∃ g : Q.shrink.X i ⟶ E.X j, g ≫ E.f j = Q.shrink.f i := by
     intro i
     obtain ⟨k, hk⟩ := exists_eq_of_mem_shrink Q i
     have hi : i = Q.toShrink.s₀ k := Subtype.ext hk.symm
     subst i
     constructor
-    · change IsAffine (B.inclusion.obj (Q.X k))
-      change IsAffine (Spec (V.X k))
-      exact isAffine_Spec (V.X k)
+    · change AlgebraicGeometry.IsAffine (B.inclusion.obj (Q.X k))
+      change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (V.X k))
+      exact AlgebraicGeometry.isAffine_Spec (V.X k)
     let g := B.inclusion.preimage (show
       B.inclusion.obj (Q.X k) ⟶ B.inclusion.obj (E.X (q.s₀ k)) from q.h₀ k)
     have htri : g ≫ E.f (q.s₀ k) = Q.f k := by
@@ -201,7 +203,7 @@ theorem finite_standard_refinement
 `U` from an affine object `X`, to a standard affine covering of `X` each of whose members
 factors through the given covering. -/
 private theorem finite_affine_pullback_refinement
-    (B : BigProetaleSite.{u}) (S : Scheme.{u})
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : BigAffineProetale B S hS)
     {U : BigProetaleOver B S hS}
     (a : (BigAffineProetale.inclusion B S hS).obj X ⟶ U)
@@ -226,7 +228,7 @@ private theorem finite_affine_pullback_refinement
   have hcov₀ : B.IsProetaleCovering ⟨(G.obj X).left, P₀⟩ := by
     apply (B.isProetaleCovering_iff ⟨(G.obj X).left, P₀⟩).2
     simpa [P₀, E₀, PreZeroHypercover.map] using hcov.1
-  let : IsAffine (B.inclusion.obj (G.obj X).left) := X.property
+  let : AlgebraicGeometry.IsAffine (B.inclusion.obj (G.obj X).left) := X.property
   obtain ⟨F, hF, hfinite, hFaff, hrefine⟩ :=
     finite_standard_refinement B (G.obj X).left P₀ hcov₀
   let F' : PreZeroHypercover.{u + 1} X := {
@@ -267,7 +269,7 @@ private theorem finite_affine_pullback_refinement
 /-- The inclusion of the affine objects over `S` into the big pro-étale category over `S` is
 cocontinuous. -/
 private theorem affine_inclusion_isCocontinuous
-    (B : BigProetaleSite.{u}) (S : Scheme.{u})
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (BigAffineProetale.inclusion B S hS).IsCocontinuous
       (BigAffineProetale.topology B S hS)
@@ -312,7 +314,7 @@ private theorem affine_inclusion_isCocontinuous
 /-- The affine objects over `S` are cover-dense in the big pro-étale category over `S`: every
 object of the latter is covered by affine ones. -/
 private theorem affine_inclusion_isCoverDense
-    (B : BigProetaleSite.{u}) (S : Scheme.{u})
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (BigAffineProetale.inclusion B S hS).IsCoverDense
       (BigProetaleOver.topology B S hS) := by
@@ -326,7 +328,7 @@ private theorem affine_inclusion_isCoverDense
     X i := A.openCover.X i.down
     f i := A.openCover.f i.down
     mem₀ := by
-      rw [Scheme.presieve₀_mem_precoverage_iff]
+      rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
       refine ⟨?_, ?_⟩
       · intro x
         obtain ⟨i, y, hy⟩ := A.openCover.exists_eq x
@@ -344,8 +346,8 @@ private theorem affine_inclusion_isCoverDense
   have hpre : E.presieve₀ ∈ B.precoverage.coverings X.left := by
     rw [B.precoverage_eq_comap, Precoverage.mem_comap_iff,
       ← PreZeroHypercover.presieve₀_map]
-    apply Scheme.etalePrecoverage_le_proetalePrecoverage _
-    apply Scheme.precoverage_mono (P := @IsOpenImmersion) (Q := @Etale)
+    apply AlgebraicGeometry.Scheme.etalePrecoverage_le_proetalePrecoverage _
+    apply AlgebraicGeometry.Scheme.precoverage_mono (P := @AlgebraicGeometry.IsOpenImmersion) (Q := @AlgebraicGeometry.Etale)
       (fun _ _ _ _ ↦ inferInstance)
     rw [hmap]
     exact U.mem₀
@@ -362,10 +364,10 @@ private theorem affine_inclusion_isCoverDense
     let Ai : BigAffineProetale B S hS :=
       ⟨Over.mk (vi ≫ X.hom), by
         dsimp [Ti, E]
-        change IsAffine (B.inclusion.obj (⟨U.X i,
+        change AlgebraicGeometry.IsAffine (B.inclusion.obj (⟨U.X i,
           Scheme.size_lt_of_isOpenImmersion (U.f i) X.left.property⟩ : B.Scheme))
-        change IsAffine (Spec (A.X i.down))
-        exact isAffine_Spec _⟩
+        change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (A.X i.down))
+        exact AlgebraicGeometry.isAffine_Spec _⟩
     let ai : G.obj Ai ⟶ X := Over.homMk
       (X := (⟨S, hS⟩ : B.Scheme)) (U := G.obj Ai) (V := X) (f := vi) (by rfl)
     exact (Sieve.overEquiv_iff (Sieve.coverByImage G X) vi).2 (Presieve.in_coverByImage G ai)
@@ -375,7 +377,7 @@ private theorem affine_inclusion_isCoverDense
 /-- The affine objects over `S`, with their standard coverings, form a dense subsite of the
 big pro-étale site over `S`. -/
 private theorem affine_inclusion_isDenseSubsite
-    (B : BigProetaleSite.{u}) (S : Scheme.{u})
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (BigAffineProetale.inclusion B S hS).IsDenseSubsite
       (BigAffineProetale.topology B S hS)
@@ -430,7 +432,7 @@ scheme into its big pro-étale site is special cocontinuous, and induces the
 canonical equivalence of their topoi of sheaves. -/
 @[stacks 098N]
 theorem inclusion_isSpecialCocontinuous
-    (B : BigProetaleSite.{u}) (S : Scheme.{u})
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     IsSpecialCocontinuous
       (BigAffineProetale.topology B S hS)
@@ -446,3 +448,4 @@ theorem inclusion_isSpecialCocontinuous
     affine_inclusion_isDenseSubsite B S hS⟩
 
 end AlgebraicGeometry.ProEtale
+end Stacks

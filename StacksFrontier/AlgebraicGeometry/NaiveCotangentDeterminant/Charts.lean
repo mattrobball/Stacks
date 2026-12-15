@@ -34,37 +34,40 @@ the algebra structures of these squares and the facts about them that the gluing
   refinement of charts is good.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- The restriction `Γ(X, U) → Γ(X, U')` along `U' ≤ U`, as an algebra structure. -/
-abbrev restrictAlgebra (X : Scheme.{u}) {U U' : X.Opens} (h : U' ≤ U) :
+abbrev restrictAlgebra (X : AlgebraicGeometry.Scheme.{u}) {U U' : X.Opens} (h : U' ≤ U) :
     Algebra Γ(X, U) Γ(X, U') :=
   (X.presheaf.map (homOfLE h).op).hom.toAlgebra
 
 /-- Restricting along `U'' ≤ U' ≤ U` is restricting along `U'' ≤ U`. -/
-theorem isScalarTower_restrictAlgebra (X : Scheme.{u}) {U U' U'' : X.Opens} (h : U' ≤ U)
+theorem isScalarTower_restrictAlgebra (X : AlgebraicGeometry.Scheme.{u}) {U U' U'' : X.Opens} (h : U' ≤ U)
     (h' : U'' ≤ U') :
-    letI := X.restrictAlgebra h
-    letI := X.restrictAlgebra h'
-    letI := X.restrictAlgebra (h'.trans h)
+    letI := (AlgebraicGeometry.Scheme.restrictAlgebra X h)
+    letI := (AlgebraicGeometry.Scheme.restrictAlgebra X h')
+    letI := (AlgebraicGeometry.Scheme.restrictAlgebra X (h'.trans h))
     IsScalarTower Γ(X, U) Γ(X, U') Γ(X, U'') := by
-  let := X.restrictAlgebra h
-  let := X.restrictAlgebra h'
-  let := X.restrictAlgebra (h'.trans h)
+  let := (AlgebraicGeometry.Scheme.restrictAlgebra X h)
+  let := (AlgebraicGeometry.Scheme.restrictAlgebra X h')
+  let := (AlgebraicGeometry.Scheme.restrictAlgebra X (h'.trans h))
   refine .of_algebraMap_eq fun x => ?_
   simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.comp_apply, ← Functor.map_comp]
   rfl
 
 /-- Restricting along `U ≤ U` is bijective. -/
-theorem bijective_restrict_self (X : Scheme.{u}) (U : X.Opens) (h : U ≤ U) :
+theorem bijective_restrict_self (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) (h : U ≤ U) :
     Function.Bijective (X.presheaf.map (homOfLE h).op).hom := by
   have : homOfLE h = 𝟙 U := rfl
   rw [this, op_id, X.presheaf.map_id]
@@ -73,8 +76,9 @@ theorem bijective_restrict_self (X : Scheme.{u}) (U : X.Opens) (h : U ≤ U) :
 end Scheme
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}} (f : Y ⟶ X)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
 
 /-- The algebra `Γ(Y, V)` over `Γ(X, U)` attached to opens with `f(V) ⊆ U`. -/
 abbrev chartAlgebra {U : X.Opens} {V : Y.Opens} (e : V ≤ f ⁻¹ᵁ U) : Algebra Γ(X, U) Γ(Y, V) :=
@@ -83,16 +87,16 @@ abbrev chartAlgebra {U : X.Opens} {V : Y.Opens} (e : V ≤ f ⁻¹ᵁ U) : Algeb
 /-- The ring map of a chart of a syntomic morphism is syntomic. -/
 theorem syntomic_chartAlgebra (hf : Syntomic f) (U : X.affineOpens) (V : Y.affineOpens)
     (e : V.val ≤ f ⁻¹ᵁ U.val) :
-    letI := f.chartAlgebra e
+    letI := (Hom.chartAlgebra f e)
     Algebra.Syntomic Γ(X, U.val) Γ(Y, V.val) :=
-  HasRingHomProperty.appLE (P := @Syntomic) f hf U V e
+  AlgebraicGeometry.HasRingHomProperty.appLE (P := @Syntomic) f hf U V e
 
 /-- The ring map of a chart of a locally quasi-finite morphism is quasi-finite. -/
-theorem quasiFinite_chartAlgebra (hf : LocallyQuasiFinite f) (U : X.affineOpens)
+theorem quasiFinite_chartAlgebra (hf : AlgebraicGeometry.LocallyQuasiFinite f) (U : X.affineOpens)
     (V : Y.affineOpens) (e : V.val ≤ f ⁻¹ᵁ U.val) :
-    letI := f.chartAlgebra e
+    letI := (Hom.chartAlgebra f e)
     Algebra.QuasiFinite Γ(X, U.val) Γ(Y, V.val) :=
-  HasRingHomProperty.appLE (P := @LocallyQuasiFinite) f hf U V e
+  AlgebraicGeometry.HasRingHomProperty.appLE (P := @AlgebraicGeometry.LocallyQuasiFinite) f hf U V e
 
 /-! ### The square of rings of two nested charts -/
 
@@ -103,27 +107,27 @@ variable {U U' : X.Opens} {V V' : Y.Opens} (e : V ≤ f ⁻¹ᵁ U) (e' : V' ≤
 
 /-- In the square of two nested charts, `Γ(X, U) → Γ(X, U') → Γ(Y, V')` is the diagonal. -/
 theorem isScalarTower_chartAlgebra_restrict :
-    letI := f.chartAlgebra e'
-    letI := X.restrictAlgebra hU
-    letI := f.chartAlgebra (hV.trans e)
+    letI := (Hom.chartAlgebra f e')
+    letI := (AlgebraicGeometry.Scheme.restrictAlgebra X hU)
+    letI := (Hom.chartAlgebra f (hV.trans e))
     IsScalarTower Γ(X, U) Γ(X, U') Γ(Y, V') := by
-  let := f.chartAlgebra e'
-  let := X.restrictAlgebra hU
-  let := f.chartAlgebra (hV.trans e)
+  let := (Hom.chartAlgebra f e')
+  let := (AlgebraicGeometry.Scheme.restrictAlgebra X hU)
+  let := (Hom.chartAlgebra f (hV.trans e))
   refine .of_algebraMap_eq fun x => ?_
-  simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.comp_apply, Scheme.Hom.map_appLE]
+  simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.map_appLE]
 
 /-- In the square of two nested charts, `Γ(X, U) → Γ(Y, V) → Γ(Y, V')` is the diagonal. -/
 theorem isScalarTower_restrict_chartAlgebra :
-    letI := f.chartAlgebra e
-    letI := Y.restrictAlgebra hV
-    letI := f.chartAlgebra (hV.trans e)
+    letI := (Hom.chartAlgebra f e)
+    letI := (AlgebraicGeometry.Scheme.restrictAlgebra Y hV)
+    letI := (Hom.chartAlgebra f (hV.trans e))
     IsScalarTower Γ(X, U) Γ(Y, V) Γ(Y, V') := by
-  let := f.chartAlgebra e
-  let := Y.restrictAlgebra hV
-  let := f.chartAlgebra (hV.trans e)
+  let := (Hom.chartAlgebra f e)
+  let := (AlgebraicGeometry.Scheme.restrictAlgebra Y hV)
+  let := (Hom.chartAlgebra f (hV.trans e))
   refine .of_algebraMap_eq fun x => ?_
-  simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
+  simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_map]
 
 end Square
 
@@ -132,23 +136,23 @@ if `U'` is a basic open of `U` and `V'` a basic open of `V`, the comparison
 `NL_{Γ(V)/Γ(U)} ⊗ Γ(V') ⟶ NL_{Γ(V')/Γ(U')}` is a quasi-isomorphism, both restrictions being
 localizations (Stacks 00S7 and 07BS). -/
 theorem isGoodSquare_of_isBasicOpenOf {U U' : X.affineOpens} {V V' : Y.affineOpens}
-    (e : V.val ≤ f ⁻¹ᵁ U.val) (e' : V'.val ≤ f ⁻¹ᵁ U'.val) (hU : X.IsBasicOpenOf U.val U'.val)
-    (hV : Y.IsBasicOpenOf V.val V'.val) :
-    letI := f.chartAlgebra e
-    letI := f.chartAlgebra e'
-    letI := X.restrictAlgebra hU.le
-    letI := Y.restrictAlgebra hV.le
-    letI := f.chartAlgebra (hV.le.trans e)
-    haveI := f.isScalarTower_chartAlgebra_restrict e e' hU.le hV.le
-    haveI := f.isScalarTower_restrict_chartAlgebra e hV.le
+    (e : V.val ≤ f ⁻¹ᵁ U.val) (e' : V'.val ≤ f ⁻¹ᵁ U'.val) (hU : (IsBasicOpenOf (X := X) U.val U'.val))
+    (hV : (IsBasicOpenOf (X := Y) V.val V'.val)) :
+    letI := (Hom.chartAlgebra f e)
+    letI := (Hom.chartAlgebra f e')
+    letI := (AlgebraicGeometry.Scheme.restrictAlgebra X hU.le)
+    letI := (AlgebraicGeometry.Scheme.restrictAlgebra Y hV.le)
+    letI := (Hom.chartAlgebra f (hV.le.trans e))
+    haveI := (Hom.isScalarTower_chartAlgebra_restrict f e e' hU.le hV.le)
+    haveI := (Hom.isScalarTower_restrict_chartAlgebra f e hV.le)
     NaiveCotangent.IsGoodSquare Γ(X, U.val) Γ(Y, V.val) Γ(X, U'.val) Γ(Y, V'.val) := by
-  let := f.chartAlgebra e
-  let := f.chartAlgebra e'
-  let := X.restrictAlgebra hU.le
-  let := Y.restrictAlgebra hV.le
-  let := f.chartAlgebra (hV.le.trans e)
-  have := f.isScalarTower_chartAlgebra_restrict e e' hU.le hV.le
-  have := f.isScalarTower_restrict_chartAlgebra e hV.le
+  let := (Hom.chartAlgebra f e)
+  let := (Hom.chartAlgebra f e')
+  let := (AlgebraicGeometry.Scheme.restrictAlgebra X hU.le)
+  let := (AlgebraicGeometry.Scheme.restrictAlgebra Y hV.le)
+  let := (Hom.chartAlgebra f (hV.le.trans e))
+  have := (Hom.isScalarTower_chartAlgebra_restrict f e e' hU.le hV.le)
+  have := (Hom.isScalarTower_restrict_chartAlgebra f e hV.le)
   obtain ⟨a, ha⟩ := hU
   obtain ⟨g, hg⟩ := hV
   have : IsLocalization.Away a Γ(X, U'.val) :=
@@ -164,7 +168,7 @@ theorem isGoodSquare_of_isBasicOpenOf {U U' : X.affineOpens} {V V' : Y.affineOpe
 
 section BaseChangeSquare
 
-variable {X' Y' : Scheme.{u}} {f' : Y' ⟶ X'} {a : X' ⟶ X} {b : Y' ⟶ Y}
+variable {X' Y' : AlgebraicGeometry.Scheme.{u}} {f' : Y' ⟶ X'} {a : X' ⟶ X} {b : Y' ⟶ Y}
   {U : X.Opens} {V : Y.Opens} {U' : X'.Opens} {V' : Y'.Opens}
 
 /-- The ring map `Γ(X, U) → Γ(Y', V')` of a chart `(U', V')` of `f'` lying over a chart `(U, V)`
@@ -176,12 +180,12 @@ abbrev squareAlgebra (f' : Y' ⟶ X') (a : X' ⟶ X) (hU : U' ≤ a ⁻¹ᵁ U) 
 /-- In the square of rings of charts over a commutative square, `Γ(X, U) → Γ(X', U') → Γ(Y', V')`
 is the diagonal. -/
 theorem isScalarTower_squareAlgebra_left (hU : U' ≤ a ⁻¹ᵁ U) (e' : V' ≤ f' ⁻¹ᵁ U') :
-    letI := a.chartAlgebra hU
-    letI := f'.chartAlgebra e'
+    letI := (Hom.chartAlgebra a hU)
+    letI := (Hom.chartAlgebra f' e')
     letI := squareAlgebra f' a hU e'
     IsScalarTower Γ(X, U) Γ(X', U') Γ(Y', V') := by
-  let := a.chartAlgebra hU
-  let := f'.chartAlgebra e'
+  let := (Hom.chartAlgebra a hU)
+  let := (Hom.chartAlgebra f' e')
   let := squareAlgebra f' a hU e'
   exact .of_algebraMap_eq fun _ => rfl
 
@@ -189,16 +193,16 @@ theorem isScalarTower_squareAlgebra_left (hU : U' ≤ a ⁻¹ᵁ U) (e' : V' ≤
 `Γ(X, U) → Γ(Y, V) → Γ(Y', V')` is the diagonal. -/
 theorem isScalarTower_squareAlgebra_right (w : b ≫ f = f' ≫ a) (e : V ≤ f ⁻¹ᵁ U)
     (hU : U' ≤ a ⁻¹ᵁ U) (hV : V' ≤ b ⁻¹ᵁ V) (e' : V' ≤ f' ⁻¹ᵁ U') :
-    letI := f.chartAlgebra e
-    letI := b.chartAlgebra hV
+    letI := (Hom.chartAlgebra f e)
+    letI := (Hom.chartAlgebra b hV)
     letI := squareAlgebra f' a hU e'
     IsScalarTower Γ(X, U) Γ(Y, V) Γ(Y', V') := by
-  let := f.chartAlgebra e
-  let := b.chartAlgebra hV
+  let := (Hom.chartAlgebra f e)
+  let := (Hom.chartAlgebra b hV)
   let := squareAlgebra f' a hU e'
   refine .of_algebraMap_eq fun x => ?_
   simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.comp_apply,
-    Scheme.Hom.appLE_comp_appLE]
+    AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
   have key : ∀ (g h : Y' ⟶ X) (_ : g = h) (e₁ : V' ≤ g ⁻¹ᵁ U) (e₂ : V' ≤ h ⁻¹ᵁ U),
       g.appLE U V' e₁ = h.appLE U V' e₂ := by
     rintro g _ rfl _ _
@@ -210,13 +214,13 @@ for the naive cotangent complex, along a commutative square `b ≫ f = f' ≫ a`
 `NL_{Γ(V)/Γ(U)} ⊗ Γ(V') ⟶ NL_{Γ(V')/Γ(U')}` is a quasi-isomorphism. -/
 def IsGoodChartSquare (w : b ≫ f = f' ≫ a) (e : V ≤ f ⁻¹ᵁ U) (e' : V' ≤ f' ⁻¹ᵁ U')
     (hU : U' ≤ a ⁻¹ᵁ U) (hV : V' ≤ b ⁻¹ᵁ V) : Prop :=
-  letI := f.chartAlgebra e
-  letI := f'.chartAlgebra e'
-  letI := a.chartAlgebra hU
-  letI := b.chartAlgebra hV
+  letI := (Hom.chartAlgebra f e)
+  letI := (Hom.chartAlgebra f' e')
+  letI := (Hom.chartAlgebra a hU)
+  letI := (Hom.chartAlgebra b hV)
   letI := squareAlgebra f' a hU e'
   haveI := isScalarTower_squareAlgebra_left hU e'
-  haveI := f.isScalarTower_squareAlgebra_right w e hU hV e'
+  haveI := (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_squareAlgebra_right f) w e hU hV e'
   NaiveCotangent.IsGoodSquare Γ(X, U) Γ(Y, V) Γ(X', U') Γ(Y', V')
 
 end BaseChangeSquare
@@ -226,3 +230,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

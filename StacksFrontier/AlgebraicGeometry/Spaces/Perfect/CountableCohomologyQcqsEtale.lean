@@ -67,6 +67,7 @@ All names are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0BKZ](https://stacks.math.columbia.edu/tag/0BKZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
@@ -75,17 +76,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AddCommGrpCat (HasCountableCohomology)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AddCommGrpCat (HasCountableCohomology)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The `𝒪_Y`-modules of an algebraic space are Grothendieck abelian at the universe of the
 schemes; restated as an instance for the spelling `Y.1`, `Y.2`. -/
@@ -101,7 +103,7 @@ abbrev derivedGlobalSectionsAb (Y : AlgebraicSpaces B S hS) :
   Stacks.DerivedFunctor.totalRightDerived (globalSectionsAb B S hS Y)
 
 /-- Having countable cohomology is invariant under isomorphism in `D(Ab)`. -/
-theorem _root_.AddCommGrpCat.HasCountableCohomology.of_iso
+theorem _root_.Stacks.AddCommGrpCat.HasCountableCohomology.of_iso
     {E F : DerivedCategory AddCommGrpCat.{u + 1}} (e : E ≅ F) (hE : HasCountableCohomology E) :
     HasCountableCohomology F := fun i =>
   have := hE i
@@ -273,7 +275,7 @@ object `V` of the spaces-étale site of `X`, then it is countable for every quas
 quasi-separated object.  This is the induction principle of Stacks 08GP, whose step is the
 Mayer–Vietoris triangle of Stacks 0CRS
 (`AlgebraicGeometry.Space.hasCountableCohomology_derivedGlobalSectionsAb_of_eds`). -/
-theorem hasCountableRestrictedCohomology_of_affine (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasCountableRestrictedCohomology_of_affine (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (haff : ∀ V : SpacesEtale B S hS X, IsAffineSpace B S hS V.obj.left.obj →
       HasCountableRestrictedCohomology B S hS X L V.obj.left.obj V.obj.hom.hom) :
     ∀ Y : SpacesEtale B S hS X, IsQuasiCompactSpace B S hS Y.obj.left.obj →
@@ -314,7 +316,7 @@ with `g`. -/
 def etaleModulePullbackGlobalSectionsAbIsoOfIso {Y : AlgebraicSpaces B S hS}
     {T : BigFppfOver B S hS} (e : yoneda.obj T ≅ Y.obj) (g : Y ⟶ X) (hg : IsEtale B S hS g.hom) :
     etaleModulePullback.{u, u} B S hS g hg ⋙ globalSectionsAb B S hS Y ≅
-      SheafOfModules.evaluation _
+      _root_.SheafOfModules.evaluation _
           (Opposite.op ((smallEtalePostcomp B S hS g hg).obj (isoChart B S hS e))) ⋙
         forget₂ _ AddCommGrpCat.{u} ⋙ AddCommGrpCat.uliftFunctor.{u + 1, u} :=
   Functor.isoWhiskerLeft (etaleModulePullback.{u, u} B S hS g hg)
@@ -340,7 +342,7 @@ local instance preservesFiniteLimits_uliftFunctor :
 abbrev derivedSectionsAbAt (v : SmallEtale B S hS X.obj) :
     DerivedCategory (Modules.{u, u} B S hS X.obj X.property) ⥤ DerivedCategory AddCommGrpCat.{u} :=
   Stacks.DerivedFunctor.totalRightDerived
-    (SheafOfModules.evaluation
+    (_root_.SheafOfModules.evaluation
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)
         (Opposite.op v) ⋙
       forget₂ _ AddCommGrpCat.{u})
@@ -355,7 +357,7 @@ def derivedGlobalSectionsAbRestrictIsoOfIso {Y : AlgebraicSpaces B S hS}
       derivedSectionsAbAt B S hS ((smallEtalePostcomp B S hS g hg).obj (isoChart B S hS e)) ⋙
         AddCommGrpCat.uliftFunctor.{u + 1, u}.mapDerivedCategory :=
   let v := (smallEtalePostcomp B S hS g hg).obj (isoChart B S hS e)
-  let ev := SheafOfModules.evaluation
+  let ev := _root_.SheafOfModules.evaluation
     (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS X.obj X.property).O) (Opposite.op v)
   let G := ev ⋙ forget₂ _ AddCommGrpCat.{u}
@@ -380,8 +382,8 @@ cohomology on the affine charts, and the affine charts cover the small étale si
 theorem hasCountableCohomology_derivedSectionsAbAt (v : SmallEtale B S hS X.obj)
     (hv : IsAffineChart B S hS X.obj v) (L : DerivedCategory
         (Modules.{u, u} B S hS X.obj X.property))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) q).obj L).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) q).obj L)))
     (hcount : ∀ q : ℤ, Countable (((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS X.obj X.property) q).obj L).val.obj (Opposite.op v))) :
     HasCountableCohomology ((derivedSectionsAbAt B S hS v).obj L) := by
@@ -392,7 +394,7 @@ theorem hasCountableCohomology_derivedSectionsAbAt (v : SmallEtale B S hS X.obj)
     (fun V hV p hp m => isZero_rightDerived_evaluation_of_isAffineChart B S hS X.obj X.property _
       (hqc m) V hV p hp) hv q
   let e₁ := (Stacks.Cohomology.SiteCohomologyPresheaf.totalRightDerivedMapDerivedCategoryIso
-    (SheafOfModules.evaluation O (Opposite.op v)) (forget₂ _ AddCommGrpCat.{u})).app L
+    (_root_.SheafOfModules.evaluation O (Opposite.op v)) (forget₂ _ AddCommGrpCat.{u})).app L
   let e₂ := (StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso
     (forget₂ (ModuleCat.{u} (O.obj.obj (Opposite.op v))) AddCommGrpCat.{u}) q).app
       ((Stacks.Cohomology.HypercohomologyEdge.derivedSections O v).obj L)
@@ -401,7 +403,7 @@ theorem hasCountableCohomology_derivedSectionsAbAt (v : SmallEtale B S hS X.obj)
   let e := (DerivedCategory.homologyFunctor AddCommGrpCat.{u} q).mapIso e₁.symm ≪≫ e₂ ≪≫ e₃
   have : Countable ((forget₂ (ModuleCat.{u} (O.obj.obj (Opposite.op v))) AddCommGrpCat.{u}).obj
       ((DerivedCategory.homologyFunctor (SheafOfModules O) q ⋙
-        SheafOfModules.evaluation O (Opposite.op v)).obj L)) := hcount q
+        _root_.SheafOfModules.evaluation O (Opposite.op v)).obj L)) := hcount q
   exact Countable.of_equiv _ e.addCommGroupIsoToAddEquiv.toEquiv.symm
 
 /-- Countable cohomology survives the universe lift of abelian groups. -/
@@ -419,8 +421,8 @@ whose sections over the affine étale charts of `X` are countable, then the coho
 is countable for every affine object `V` of the spaces-étale site of `X`. -/
 theorem hasCountableRestrictedCohomology_of_isAffineSpace
     (L : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) q).obj L).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) q).obj L)))
     (hcount : ∀ v : SmallEtale B S hS X.obj, IsAffineChart B S hS X.obj v → ∀ q : ℤ,
       Countable (((DerivedCategory.homologyFunctor
         (Modules.{u, u} B S hS X.obj X.property) q).obj L).val.obj (Opposite.op v)))
@@ -451,11 +453,11 @@ This is the argument of Stacks 0CRU for the groups `H^i(U, -)`: the affine case 
 principle of Stacks 08GP, with the Mayer–Vietoris triangle of Stacks 0CRS as its step, spreads
 it to every quasi-compact quasi-separated étale object
 (`AlgebraicGeometry.Space.hasCountableRestrictedCohomology_of_affine`). -/
-theorem hasCountableCohomology_derivedGlobalSectionsAb_restrict (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasCountableCohomology_derivedGlobalSectionsAb_restrict (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS)
     (L : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.obj X.property) q).obj L).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X.obj X.property) q).obj L)))
     (hcount : ∀ v : SmallEtale B S hS X.obj, IsAffineChart B S hS X.obj v → ∀ q : ℤ,
       Countable (((DerivedCategory.homologyFunctor
         (Modules.{u, u} B S hS X.obj X.property) q).obj L).val.obj (Opposite.op v)))
@@ -470,3 +472,4 @@ theorem hasCountableCohomology_derivedGlobalSectionsAb_restrict (hZ : B.Contains
 end AlgebraicGeometry.Space
 
 end
+end Stacks

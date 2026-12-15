@@ -36,6 +36,7 @@ By the projection formula (Stacks 08IN) and flatness of `f`,
   `H^q(X, f^*K) = 0` for `q ≥ 2`.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.instIsClosedUnderExtensionsQuasicoherentSheavesSchemeUniverse
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves'
@@ -50,13 +51,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Tor amplitude of `Rf_*𝒪_X` against quasi-coherent modules kills the higher direct images of
 pullbacks.**  For a quasi-compact, quasi-separated, flat `f : X ⟶ Y` such that
@@ -70,13 +72,13 @@ theorem isZero_rightDerived_modulePushforward_modulePullback_of_torAmplitude
       letI := HasDerivedCategory.standard (Modules.{u, u} B S hS Y.obj Y.property)
       letI := HasDerivedCategory.standard
         (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
-      ∀ (K : Modules.{u, u} B S hS Y.obj Y.property), K.IsQuasicoherentOnSite → ∀ i : ℤ, 2 ≤ i →
+      ∀ (K : Modules.{u, u} B S hS Y.obj Y.property), (SheafOfModules.IsQuasicoherentOnSite K) → ∀ i : ℤ, 2 ≤ i →
         IsZero ((DerivedCategory.homologyFunctor _ i).obj
           (((smallEtaleDerivedTensor B S hS Y).obj ((derivedModulePushforward B S hS f).obj
             ((DerivedCategory.singleFunctor _ 0).obj (structureModule X)))).obj
               ((DerivedCategory.singleFunctor _ 0).obj K))))
     (K : Modules.{u, u} B S hS Y.obj
-        Y.property) (hK : K.IsQuasicoherentOnSite) (q : ℕ) (hq : 2 ≤ q) :
+        Y.property) (hK : (SheafOfModules.IsQuasicoherentOnSite K)) (q : ℕ) (hq : 2 ≤ q) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     IsZero (((modulePushforward B S hS f).rightDerived q).obj
       ((modulePullback B S hS f).obj K)) := by
@@ -120,13 +122,13 @@ theorem isZero_rightDerived_globalSections_modulePullback_of_isAffineSpace_of_to
       letI := HasDerivedCategory.standard (Modules.{u, u} B S hS Y.obj Y.property)
       letI := HasDerivedCategory.standard
         (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
-      ∀ (K : Modules.{u, u} B S hS Y.obj Y.property), K.IsQuasicoherentOnSite → ∀ i : ℤ, 2 ≤ i →
+      ∀ (K : Modules.{u, u} B S hS Y.obj Y.property), (SheafOfModules.IsQuasicoherentOnSite K) → ∀ i : ℤ, 2 ≤ i →
         IsZero ((DerivedCategory.homologyFunctor _ i).obj
           (((smallEtaleDerivedTensor B S hS Y).obj ((derivedModulePushforward B S hS f).obj
             ((DerivedCategory.singleFunctor _ 0).obj (structureModule X)))).obj
               ((DerivedCategory.singleFunctor _ 0).obj K))))
     (K : Modules.{u, u} B S hS Y.obj
-        Y.property) (hK : K.IsQuasicoherentOnSite) (q : ℕ) (hq : 2 ≤ q) :
+        Y.property) (hK : (SheafOfModules.IsQuasicoherentOnSite K)) (q : ℕ) (hq : 2 ≤ q) :
     have : HasInjectiveResolutions (SheafOfModules.{u} (structureRingSheaf B S hS X)) :=
       hasInjectiveResolutions_modules B S hS X.obj X.property
     IsZero (((Stacks.Cohomology.SiteModules.globalSectionsFunctor.{u + 1, u, u, u}
@@ -134,7 +136,7 @@ theorem isZero_rightDerived_globalSections_modulePullback_of_isAffineSpace_of_to
   have : HasInjectiveResolutions (SheafOfModules.{u} (structureRingSheaf B S hS X)) :=
     hasInjectiveResolutions_modules B S hS X.obj X.property
   have := enoughInjectives_modules B S hS Y.obj Y.property
-  have : ((modulePullback B S hS f).obj K).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj K)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f K hK
   have h₁ := isZero_rightDerived_modulePushforward_modulePullback_of_torAmplitude B S hS f hfqc
     hfqs hfl hT K hK q hq
@@ -155,7 +157,7 @@ quasi-separated, flat `f : X ⟶ U` such that `Rf_*𝒪_X ⊗^L K[0]` has no coh
 `≥ 2` for quasi-coherent `K` on `U`, `H^q(X, f^*K) = 0` for every quasi-coherent `K` and every
 `q ≥ 2`.  A step of the proof of Stacks 0DPJ. -/
 theorem isZero_rightDerived_globalSections_modulePullback_of_torAmplitude
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace U)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hfl : IsFlat B S hS f.hom)
@@ -165,14 +167,14 @@ theorem isZero_rightDerived_globalSections_modulePullback_of_torAmplitude
       letI := HasDerivedCategory.standard (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
         (schemeSpace U)))
       ∀ (K : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)),
-        K.IsQuasicoherentOnSite → ∀ i : ℤ, 2 ≤ i →
+        (SheafOfModules.IsQuasicoherentOnSite K) → ∀ i : ℤ, 2 ≤ i →
         IsZero ((DerivedCategory.homologyFunctor _ i).obj
           (((smallEtaleDerivedTensor B S hS (schemeSpace U)).obj
             ((derivedModulePushforward B S hS f).obj
               ((DerivedCategory.singleFunctor _ 0).obj (structureModule X)))).obj
                 ((DerivedCategory.singleFunctor _ 0).obj K))))
     (K : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hK : K.IsQuasicoherentOnSite) (q : ℕ) (hq : 2 ≤ q) :
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K)) (q : ℕ) (hq : 2 ≤ q) :
     have : HasInjectiveResolutions (SheafOfModules.{u} (structureRingSheaf B S hS X)) :=
       hasInjectiveResolutions_modules B S hS X.obj X.property
     IsZero (((Stacks.Cohomology.SiteModules.globalSectionsFunctor.{u + 1, u, u, u}
@@ -183,3 +185,4 @@ theorem isZero_rightDerived_globalSections_modulePullback_of_torAmplitude
 end AlgebraicGeometry.Space
 
 end
+end Stacks

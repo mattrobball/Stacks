@@ -40,14 +40,16 @@ subscheme `I.subscheme`, and its image in `S` is its image under the closed imme
 * [Stacks Project, Tag 056N](https://stacks.math.columbia.edu/tag/056N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Divisors
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private lemma ringKrullDim_away_quotient_succ_le {A : Type*} [CommRing A]
     (f g : A) (hf : f ∈ nonZeroDivisors A) :
@@ -85,7 +87,7 @@ private lemma topologicalKrullDim_basicOpen_eq_ringKrullDim_away
 /-- An effective Cartier divisor has smaller local dimension at every point where the ambient
 local dimension is finite. -/
 @[stacks 056N]
-theorem topologicalKrullDimAt_subscheme_lt {X : Scheme.{u}}
+theorem topologicalKrullDimAt_subscheme_lt {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (hI : IsEffectiveCartierDivisor I)
     (x : I.subscheme)
     (hfin : topologicalKrullDimAt X (I.subschemeι x) < ⊤) :
@@ -94,7 +96,7 @@ theorem topologicalKrullDimAt_subscheme_lt {X : Scheme.{u}}
   classical
   let s : X := I.subschemeι x
   have hs : s ∈ I.supportSet := by
-    rw [Scheme.IdealSheafData.mem_supportSet_iff_mem_support]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support]
     change s ∈ (I.support : Set X)
     rw [← I.range_subschemeι]
     exact Set.mem_range_self x
@@ -120,7 +122,7 @@ theorem topologicalKrullDimAt_subscheme_lt {X : Scheme.{u}}
   let Q : Type u := A ⧸ J
   let m : A →+* Q := Ideal.Quotient.mk J
   let P := pullback I.subschemeι V.ι
-  let hpull := Scheme.Pullback.exists_preimage_pullback
+  let hpull := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
     (f := I.subschemeι) (g := V.ι) x ⟨s, hsV⟩ (by rfl)
   let z : P := Classical.choose hpull
   have hzfst : pullback.fst I.subschemeι V.ι z = x :=
@@ -129,9 +131,9 @@ theorem topologicalKrullDimAt_subscheme_lt {X : Scheme.{u}}
     (Classical.choose_spec hpull).2
   let q : PrimeSpectrum Q := e.hom z
   have hpq : hV.isoSpec.hom ⟨s, hsV⟩ = PrimeSpectrum.comap m q := by
-    have heval := congrArg (fun k : P ⟶ Spec (.of A) => k z) he
+    have heval := congrArg (fun k : P ⟶ AlgebraicGeometry.Spec (.of A) => k z) he
     change hV.isoSpec.hom (pullback.snd I.subschemeι V.ι z) =
-      Spec.map (CommRingCat.ofHom m) (show Spec (.of Q) from e.hom z) at heval
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom m) (show AlgebraicGeometry.Spec (.of Q) from e.hom z) at heval
     rw [hzsnd] at heval
     change hV.isoSpec.hom ⟨s, hsV⟩ = PrimeSpectrum.comap m q at heval
     exact heval
@@ -153,7 +155,7 @@ theorem topologicalKrullDimAt_subscheme_lt {X : Scheme.{u}}
     exact Ideal.mem_comap.mpr hmem
   have hqbasic : q ∈ PrimeSpectrum.basicOpen (m g) :=
     (PrimeSpectrum.mem_basicOpen (m g) q).mpr hqg
-  have hQlocal : topologicalKrullDimAt (Spec (.of Q)) q ≤
+  have hQlocal : topologicalKrullDimAt (AlgebraicGeometry.Spec (.of Q)) q ≤
       topologicalKrullDim (PrimeSpectrum.basicOpen (m g) : Set (PrimeSpectrum Q)) := by
     exact (topologicalKrullDimAt_isLeast _ q).2
       ⟨_, hqbasic, PrimeSpectrum.isOpen_basicOpen, rfl⟩
@@ -179,15 +181,15 @@ theorem topologicalKrullDimAt_subscheme_lt {X : Scheme.{u}}
       _ = ringKrullDim R := ringKrullDim_eq_of_ringEquiv eR.toRingEquiv
   have hdiv : topologicalKrullDimAt I.subscheme x ≤ ringKrullDim T := by
     let j := pullback.fst I.subschemeι V.ι
-    have _ : IsOpenImmersion j := inferInstance
+    have _ : AlgebraicGeometry.IsOpenImmersion j := inferInstance
     have hopen : Topology.IsOpenEmbedding j.base := j.isOpenEmbedding
     have hlocal : topologicalKrullDimAt I.subscheme x =
         topologicalKrullDimAt P z := by
       rw [← hzfst]
-      exact hopen.topologicalKrullDimAt_eq z
+      exact (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hopen z)
     calc
       topologicalKrullDimAt I.subscheme x = topologicalKrullDimAt P z := hlocal
-      _ = topologicalKrullDimAt (Spec (.of Q)) q :=
+      _ = topologicalKrullDimAt (AlgebraicGeometry.Spec (.of Q)) q :=
         topologicalKrullDimAt_eq_of_homeomorph e.hom.homeomorph z
       _ ≤ topologicalKrullDim (PrimeSpectrum.basicOpen (m g) : Set (PrimeSpectrum Q)) :=
         hQlocal
@@ -220,3 +222,4 @@ theorem topologicalKrullDimAt_subscheme_lt {X : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

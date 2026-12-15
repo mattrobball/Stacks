@@ -63,11 +63,13 @@ With both discharged, Stacks 0867 — part (1), and part (2) on strict transform
 * [Stacks Project, Tag 083C](https://stacks.math.columbia.edu/tag/083C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 universe v u
 
@@ -79,21 +81,22 @@ def isTerminal_of_le {C : Type u} [Category.{v} C] {P Q : ObjectProperty C}
     (h : IsTerminal (⟨X, hPX⟩ : P.FullSubcategory)) :
     IsTerminal (⟨X, hQX⟩ : Q.FullSubcategory) :=
   IsTerminal.ofUniqueHom
-    (fun Y => homMk (h.from ⟨Y.obj, hQP Y.obj Y.property⟩).hom)
+    (fun Y => ObjectProperty.homMk (h.from ⟨Y.obj, hQP Y.obj Y.property⟩).hom)
     fun Y m => by
       have key : m.hom = (h.from ⟨Y.obj, hQP Y.obj Y.property⟩).hom :=
         congrArg InducedCategory.Hom.hom (h.hom_ext
-          (homMk (X := (⟨Y.obj, hQP Y.obj Y.property⟩ : P.FullSubcategory)) m.hom)
+          (ObjectProperty.homMk (X := (⟨Y.obj, hQP Y.obj Y.property⟩ : P.FullSubcategory)) m.hom)
           (h.from ⟨Y.obj, hQP Y.obj Y.property⟩))
-      exact hom_ext Q key
+      exact ObjectProperty.hom_ext Q key
 
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0867, part (1).** Let `Z ⊆ 𝔅` and `D ⊆ 𝔅` be closed subspaces of an algebraic
 space over `S` with `D` an effective Cartier divisor, and let `Z + D` be the closed subspace cut
@@ -118,7 +121,7 @@ theorem isBlowupAlong_sumClosedSubspaces {𝔅 B' : AlgebraicSpaces B S hS}
     IsBlowupAlong B S hS (sumClosedSubspaces B S hS 𝔅 Z D) b := by
   obtain ⟨hcart, ⟨ht⟩⟩ := hb
   exact ⟨(h083V b).2 ⟨hcart, h0809⟩,
-    ⟨ObjectProperty.isTerminal_of_le (fun Y hY => ((h083V Y.hom).1 hY).1) hcart _ ht⟩⟩
+    ⟨CategoryTheory.ObjectProperty.isTerminal_of_le (fun Y hY => ((h083V Y.hom).1 hY).1) hcart _ ht⟩⟩
 
 /-- **Stacks 0867, part (1), in the source's phrasing.**  Every blowup of `𝔅` in `Z + D` is
 isomorphic over `𝔅` to a blowup `b : B' ⟶ 𝔅` of `𝔅` in `Z`.
@@ -143,3 +146,4 @@ theorem exists_iso_blowup_sumClosedSubspaces {𝔅 B' : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

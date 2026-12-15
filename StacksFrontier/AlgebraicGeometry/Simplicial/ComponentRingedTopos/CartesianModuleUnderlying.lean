@@ -61,9 +61,10 @@ by the comparisons of Stacks 09WG, which are isomorphisms.
 * [Stacks Project, Tag 03D8](https://stacks.math.columbia.edu/tag/03D8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -136,23 +137,23 @@ theorem isIso_componentInverseImageTransition_moduleSheaf
   have hmate : IsIso ((S.componentRingedTwoMorphism O φ).pullbackModulesMap.app F) := by
     have h0 : IsIso ((S.moduleFiberTransition O φ).app F) := hF φ
     have hfun : S.moduleFiberTransition O φ =
-        (RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
+        (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
             (componentRingedToposHom S O m)).inv ≫
           (S.componentRingedTwoMorphism O φ).pullbackModulesMap := rfl
     have happ : (S.moduleFiberTransition O φ).app F =
-        (RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
+        (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
             (componentRingedToposHom S O m)).inv.app F ≫
           (S.componentRingedTwoMorphism O φ).pullbackModulesMap.app F :=
       (congrArg (fun α ↦ NatTrans.app α F) hfun).trans (NatTrans.comp_app _ _ F)
     rw [happ] at h0
-    have : IsIso ((RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
+    have : IsIso ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
         (componentRingedToposHom S O m)).inv.app F) :=
-      ((RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
+      ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
         (componentRingedToposHom S O m)).app F).isIso_inv
-    exact IsIso.of_isIso_comp_left ((RingedToposHom.pullbackModulesCompIso
+    exact IsIso.of_isIso_comp_left ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso
       (S.transitionRingedToposHom O φ) (componentRingedToposHom S O m)).inv.app F) _
   have hconj : ((conjugateEquiv (componentRingedToposHom S O n).toToposHom.adj
-          (RingedToposHom.comp (X := S.componentRingedTopos O n)
+          (AlgebraicGeometry.RingedToposHom.comp (X := S.componentRingedTopos O n)
             (Y := S.componentRingedTopos O m) (Z := S.totalRingedTopos O)
             (componentRingedToposHom S O m)
             (S.transitionRingedToposHom O φ)).toToposHom.adj).symm
@@ -187,3 +188,4 @@ end Modules
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

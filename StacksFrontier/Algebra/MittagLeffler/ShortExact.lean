@@ -75,17 +75,17 @@ variable {R : Type*} [CommSemiring R] {M M' : Type*} [AddCommMonoid M] [Module R
 /-- The comparison map `M ⊗[R] (∀ α, Q α) → ∀ α, M ⊗[R] Q α` is natural in `M`: for `R`-linear
 `f : M → M'` the square with vertical maps `TensorProduct.piRightHom` and horizontal maps induced
 by `f` commutes. -/
-private lemma piRightHom_comp_rTensor (f : M →ₗ[R] M') :
+private lemma _root_.Stacks.piRightHom_comp_rTensor (f : M →ₗ[R] M') :
     piRightHom R R M' Q ∘ₗ LinearMap.rTensor (∀ α, Q α) f =
       (LinearMap.piMap fun α ↦ LinearMap.rTensor (Q α) f) ∘ₗ piRightHom R R M Q := by
   ext x q
   simp
 
 /-- Naturality of `TensorProduct.piRightHom` in its module argument, componentwise. -/
-private lemma piRightHom_rTensor_apply (f : M →ₗ[R] M') (x : M ⊗[R] (∀ α, Q α)) (α : A) :
+private lemma _root_.Stacks.piRightHom_rTensor_apply (f : M →ₗ[R] M') (x : M ⊗[R] (∀ α, Q α)) (α : A) :
     piRightHom R R M' Q (LinearMap.rTensor (∀ α, Q α) f x) α
       = LinearMap.rTensor (Q α) f (piRightHom R R M Q x α) :=
-  congr_fun (LinearMap.congr_fun (piRightHom_comp_rTensor Q f) x) α
+  congr_fun (LinearMap.congr_fun (Stacks.piRightHom_comp_rTensor Q f) x) α
 
 end Naturality
 
@@ -308,7 +308,7 @@ presented module, domination meaning `Ker(f ⊗ id_N) = Ker(g ⊗ id_N)` for eve
 @[stacks 059N "Mittag-Leffler is spelled out inline as condition (1) of 059E, as in 059M and
 05CQ; universal exactness is `h`, `h₂` and injectivity of `f₁ ⊗ id_T` for every `T`, as in
 058K (1). The two items are the two conjuncts."]
-public theorem Function.Exact.mittagLeffler_M₁_and_mittagLeffler_M₂_of_forall_rTensor_injective
+public theorem _root_.Stacks.Function.Exact.mittagLeffler_M₁_and_mittagLeffler_M₂_of_forall_rTensor_injective
     {R : Type u} [CommRing R] [Small.{v} R] {M₁ M₂ M₃ : Type v} [AddCommGroup M₁] [Module R M₁]
     [AddCommGroup M₂] [Module R M₂] [AddCommGroup M₃] [Module R M₃] {f₁ : M₁ →ₗ[R] M₂}
     {f₂ : M₂ →ₗ[R] M₃} (h : Function.Exact f₁ f₂) (h₂ : Function.Surjective f₂)
@@ -549,7 +549,7 @@ whose kernel is finitely generated. Then `M'` is Mittag-Leffler. -/
 surjection with finitely generated kernel, as in `Module.finitePresentation_of_surjective`;
 Mittag-Leffler is spelled out inline as condition (1) of 059E, as in 059M, 05CQ and 0AS6, with test
 data in the universe of `M`, whence `Small.{v} R`. See the module docstring."]
-public theorem Module.mittagLeffler_of_surjective {R : Type u} [CommRing R] [Small.{v} R]
+public theorem _root_.Stacks.Module.mittagLeffler_of_surjective {R : Type u} [CommRing R] [Small.{v} R]
     {M : Type v} [AddCommGroup M] [Module R M] {M' : Type v} [AddCommGroup M'] [Module R M']
     (hML : ∀ (P : Type v) [AddCommGroup P] [Module R P] [Module.FinitePresentation R P]
       (f : P →ₗ[R] M), ∃ (Q : Type v) (_ : AddCommGroup Q) (_ : Module R Q)

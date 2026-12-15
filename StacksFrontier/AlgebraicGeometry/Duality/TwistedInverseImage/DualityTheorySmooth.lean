@@ -30,7 +30,7 @@ proper, `f^!𝒪_Y = a(𝒪_Y)` (clause (2)), and `a(𝒪_Y) ≅ ∧^d Ω_{X/Y}[
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -40,16 +40,16 @@ universe u
 
 namespace Stacks.Duality
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y) (d : ℕ)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y) (d : ℕ)
   [SmoothOfRelativeDimension d f.left] [IsProper f.left]
-  (j : CompactificationOf (Over.mk f.left))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **`f^!𝒪_Y ≅ Ω^d_{X/Y}[d]`** for a smooth proper morphism `f` of relative dimension `d` of
 `FTS S`, at any compactification: clause (2) and [Stacks, Tag 0BRT]. -/
 def upperShriekStructureSheafIsoOfSmoothOfIsProper :
     ((upperShriek f j).obj (DerivedPushforward.derivedStructureSheaf Y.left)).obj ≅
       (DerivedCategory.singleFunctor X.left.Modules (-(d : ℤ))).obj
-        (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials f.left) d) :=
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f.left) d) :=
   (ObjectProperty.ι _).mapIso ((upperShriekPlusIsoRightAdjointOfIsProper f j _
       (twistedInverseImageAdjunction f.left
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f.left))).app
@@ -63,7 +63,7 @@ def upperShriekIsoPullbackTensorOfSmoothOfIsProper :
         quasiCoherentDerivedPullback' f.left ⋙ ObjectProperty.ι _) ⋙
       (derivedTensor X.left).flip.obj
         ((DerivedCategory.singleFunctor X.left.Modules (-(d : ℤ))).obj
-          (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials f.left) d)) ≅
+          (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f.left) d)) ≅
       (ObjectProperty.ι _ : quasiCoherentDerivedCategoryPlusOfModel Y.left ⥤ _) ⋙
         upperShriek f j ⋙ ObjectProperty.ι _ :=
   haveI : Smooth f.left := SmoothOfRelativeDimension.smooth d f.left
@@ -89,7 +89,7 @@ theorem nonempty_upperShriekIsoPullbackTensorOfSmoothOfIsProper :
         quasiCoherentDerivedPullback' f.left ⋙ ObjectProperty.ι _) ⋙
       (derivedTensor X.left).flip.obj
         ((DerivedCategory.singleFunctor X.left.Modules (-(d : ℤ))).obj
-          (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials f.left) d)) ≅
+          (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f.left) d)) ≅
       (ObjectProperty.ι _ : quasiCoherentDerivedCategoryPlusOfModel Y.left ⥤ _) ⋙
         upperShriek f j ⋙ ObjectProperty.ι _) :=
   ⟨upperShriekIsoPullbackTensorOfSmoothOfIsProper f d j⟩

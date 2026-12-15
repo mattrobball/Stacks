@@ -38,15 +38,17 @@ chart components agree on the charts `T` in the image of a cover-dense functor a
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- The projections of the limit computing the sections of a direct image over an étale chart
@@ -115,3 +117,4 @@ theorem inverseImageHomChartRingHom_ext_of_isCoverDense {C : Type*} [Category* C
 end AlgebraicGeometry.Space
 
 end
+end Stacks

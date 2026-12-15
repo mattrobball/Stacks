@@ -30,9 +30,10 @@ projective modules, and for an endomorphism of a perfect object of the derived c
   an endomorphism `f` of a perfect object `K` of the derived category, with `Tr(f ^ m | K)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory PowerSeries
+open _root_.CategoryTheory _root_.PowerSeries
 
 universe u v
 
@@ -47,22 +48,22 @@ variable {Λ : Type u} [CommRing Λ] {M : Type v} [AddCommGroup M] [Module Λ M]
 its matrix. -/
 theorem eval_freeModuleTrace {n : ℕ} (g : Module.End Λ (Fin n → Λ)) :
     Stacks.Trace.commutativeAdditiveCommutatorQuotientEval Λ
-        (FilteredDerived.freeModuleTrace Λ (Fin n) g) =
+        (CategoryTheory.FilteredDerived.freeModuleTrace Λ (Fin n) g) =
       (LinearMap.toMatrix (Pi.basisFun Λ (Fin n)) (Pi.basisFun Λ (Fin n)) g).trace := by
-  change (∑ i, g (FilteredDerived.standardBasisVector Λ (Fin n) i) i) = _
+  change (∑ i, g (CategoryTheory.FilteredDerived.standardBasisVector Λ (Fin n) i) i) = _
   simp only [Matrix.trace, Matrix.diag, LinearMap.toMatrix_apply, Pi.basisFun_apply,
     Pi.basisFun_repr]
   refine Finset.sum_congr rfl fun j _ => ?_
-  have hj : FilteredDerived.standardBasisVector Λ (Fin n) j = Pi.single j 1 := by
+  have hj : CategoryTheory.FilteredDerived.standardBasisVector Λ (Fin n) j = Pi.single j 1 := by
     funext x
-    simp [FilteredDerived.standardBasisVector, Pi.single_apply]
+    simp [CategoryTheory.FilteredDerived.standardBasisVector, Pi.single_apply]
   rw [hj]
 
 /-- **The logarithmic derivative of `det(1 - φ T)`.** For an endomorphism `φ` of a finite
 projective module and `m ≥ 1`, the coefficient of `T ^ m` of `T d/dT log det(1 - φ T)` is
 `-Tr(φ ^ m)`. -/
 theorem coeff_logDerivative_charSeries (φ : M →ₗ[Λ] M) {m : ℕ} (hm : m ≠ 0) :
-    coeff m (logDerivative (charSeries φ 1)) =
+    coeff m (PowerSeries.logDerivative (charSeries φ 1)) =
       -Stacks.Trace.commutativeAdditiveCommutatorQuotientEval Λ
         (Stacks.Trace.projectiveModuleTrace Λ M (φ ^ m)) := by
   classical
@@ -72,7 +73,7 @@ theorem coeff_logDerivative_charSeries (φ : M →ₗ[Λ] M) {m : ℕ} (hm : m �
   let i : M →ₗ[Λ] (Fin n → Λ) := h.choose_spec.choose_spec.choose
   have hpi : p.comp i = LinearMap.id := h.choose_spec.choose_spec.choose_spec.2.2
   have htr : Stacks.Trace.projectiveModuleTrace Λ M (φ ^ m) =
-      FilteredDerived.freeModuleTrace Λ (Fin n) (i.comp ((φ ^ m).comp p)) := rfl
+      CategoryTheory.FilteredDerived.freeModuleTrace Λ (Fin n) (i.comp ((φ ^ m).comp p)) := rfl
   have hpow : ∀ k : ℕ, (i.comp (φ.comp p)) ^ (k + 1) = i.comp ((φ ^ (k + 1)).comp p) := by
     intro k
     induction k with
@@ -171,7 +172,7 @@ complex of finite projective modules and `m ≥ 1`, the coefficient of `T ^ m` o
 `T d/dT log det(1 - g T | P)⁻¹` is `Tr(g ^ m | P) = ∑ᵢ (-1)ⁱ Tr(gᵢ ^ m | Pⁱ)`. -/
 theorem coeff_logDerivative_inv_alternatingCharSeries (P : CochainComplex (ModuleCat.{v} R) ℤ)
     (hP : finiteProjectiveComplex R P) (g : P ⟶ P) {m : ℕ} (hm : m ≠ 0) :
-    coeff m (logDerivative (((alternatingCharSeries R P hP g)⁻¹ : (R⟦X⟧)ˣ) : R⟦X⟧)) =
+    coeff m (PowerSeries.logDerivative (((alternatingCharSeries R P hP g)⁻¹ : (R⟦X⟧)ˣ) : R⟦X⟧)) =
       Stacks.Trace.commutativeAdditiveCommutatorQuotientEval R
         (alternatingTrace R P hP (End.asHom (End.of g ^ m))) := by
   classical
@@ -249,7 +250,7 @@ endomorphism `f` of a perfect object of `D(S)` and `m ≥ 1`, the coefficient of
 `T d/dT log det(1 - f T | K)⁻¹` is `Tr(f ^ m | K)`. -/
 theorem coeff_logDerivative_inv_perfectDerivedCharSeries (K : DerivedCategory (ModuleCat.{v} S))
     (hK : StacksDraft.Perfect.IsPerfect K) (f : K ⟶ K) {m : ℕ} (hm : m ≠ 0) :
-    coeff m (logDerivative (((perfectDerivedCharSeries S K hK f)⁻¹ : (S⟦X⟧)ˣ) : S⟦X⟧)) =
+    coeff m (PowerSeries.logDerivative (((perfectDerivedCharSeries S K hK f)⁻¹ : (S⟦X⟧)ˣ) : S⟦X⟧)) =
       Stacks.Trace.commutativeAdditiveCommutatorQuotientEval S
         (perfectDerivedTrace S ⟨K, hK⟩ (End.asHom (End.of f ^ m))) := by
   obtain ⟨P, hP, ⟨e⟩⟩ := (isPerfect_iff S K).1 hK
@@ -284,3 +285,4 @@ end Derived
 end CategoryTheory.FilteredDerived
 
 end
+end Stacks

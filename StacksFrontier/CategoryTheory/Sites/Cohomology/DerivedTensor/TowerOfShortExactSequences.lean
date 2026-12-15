@@ -65,7 +65,7 @@ filtration `0 ⊂ Iᵐ⁻¹F ⊂ … ⊂ IF ⊂ F` is traversed in.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated _root_.Stacks.AlgebraicGeometry
 
 universe u v w d
 
@@ -206,7 +206,7 @@ theorem isZero_homology_tensor_single_of_filtration (i : ℤ) (m : ℕ)
         rw [h₂]
         have := hu (m - k - 1)
         exact isZero_homology_tensor_single_X₂ T K i
-          (ShortComplex.shortExact_mk_cokernel_π (u (m - k - 1))) ih (hgr (m - k - 1))
+          (CategoryTheory.ShortComplex.shortExact_mk_cokernel_π (u (m - k - 1))) ih (hgr (m - k - 1))
       · have h : m - (k + 1) = m - k := by omega
         rw [h]
         exact ih

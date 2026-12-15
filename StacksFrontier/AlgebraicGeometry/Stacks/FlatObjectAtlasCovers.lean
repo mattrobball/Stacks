@@ -31,13 +31,15 @@ quasi-coherence of a module on `𝒳` is read on the flat objects alone.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **Every object of the fppf site of an algebraic stack is covered by objects admitting a
@@ -50,7 +52,7 @@ theorem exists_flatObject_cover_nonempty_hom :
         ∀ ⦃y : 𝒳.val.val.obj⦄ (g : y ⟶ z), T.arrows g → Nonempty (y ⟶ x) := by
   classical
   obtain ⟨U₀, f, hsm, hsurj⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS 𝒳
-  let F := CatFiberedInGroupoids.homFunctor f.hom
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom
   refine ⟨F.obj (Over.mk (𝟙 U₀)), flatObject_of_smoothObject B S hS 𝒳
     (smoothObject_atlas_obj B S hS f hsm), fun z => ?_⟩
   obtain ⟨R, hR, hlift⟩ := exists_fppfCovering_fibre_lift B S hS f hsurj
@@ -62,9 +64,9 @@ theorem exists_flatObject_cover_nonempty_hom :
         𝒳.val.val.p.IsHomLift i.2.val φ := fun i => hlift i.2.property
   choose a φ hφ using hch
   refine ⟨Sieve.ofArrows (fun i => F.obj (a i)) φ, ?_, ?_⟩
-  · rw [fppfTopology, associatedTopology, Functor.inheritedTopology_eq]
+  · rw [fppfTopology, associatedTopology, CategoryTheory.Functor.inheritedTopology_eq]
     refine Precoverage.generate_mem_toGrothendieck
-      ⟨fun _ q _ => Functor.IsFiberedInGroupoids.isStronglyCartesian
+      ⟨fun _ q _ => CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian
         𝒳.val.isFiberedInGroupoids q, ?_⟩
     rw [GrothendieckTopology.mem_toPrecoverage_iff, Presieve.map_ofArrows]
     refine (B.topology.over (B.obj hS)).superset_covering ?_ hR
@@ -109,9 +111,9 @@ variable {R : Sheaf (fppfTopology B S hS 𝒳.val) RingCat.{u}}
 /-- A covering sieve of a flat object contains a covering family of flat objects over each of
 which a quasi-coherent module has a global presentation. -/
 theorem exists_flatObject_covering_hasGlobalPresentation (M : SheafOfModules.{u + 1} R)
-    (hM : M.IsQuasicoherentOnSite) {x : 𝒳.val.val.obj} (hx : flatObject B S hS 𝒳.val x) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {x : 𝒳.val.val.obj} (hx : flatObject B S hS 𝒳.val x) :
     ∃ E : PreZeroHypercover.{u + 1} x,
-      (∀ i, flatObject B S hS 𝒳.val (E.X i) ∧ (M.over (E.X i)).HasGlobalPresentation) ∧
+      (∀ i, flatObject B S hS 𝒳.val (E.X i) ∧ (SheafOfModules.HasGlobalPresentation (M.over (E.X i)))) ∧
         Sieve.generate E.presieve₀ ∈ fppfTopology B S hS 𝒳.val x := by
   obtain ⟨I, V, f, hcov, hpres⟩ := hM.locally_hasGlobalPresentation x
   obtain ⟨E, hflat, hE, hle⟩ := exists_flatObject_covering_le_of_mem_associatedTopology
@@ -123,10 +125,10 @@ theorem exists_flatObject_covering_hasGlobalPresentation (M : SheafOfModules.{u 
 /-- **The flat objects over which two quasi-coherent modules both have a global presentation
 cover the site.** -/
 theorem coversTop_flatObject_hasGlobalPresentation (M N : SheafOfModules.{u + 1} R)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     (fppfTopology B S hS 𝒳.val).CoversTop
       (fun z : {z // flatObject B S hS 𝒳.val z ∧
-        ((M.over z).HasGlobalPresentation ∧ (N.over z).HasGlobalPresentation)} => z.val) := by
+        ((SheafOfModules.HasGlobalPresentation (M.over z)) ∧ (SheafOfModules.HasGlobalPresentation (N.over z)))} => z.val) := by
   refine coversTop_flatObject_of_local B S hS 𝒳 _ fun x hx => ?_
   obtain ⟨E, hE, hcov⟩ := exists_flatObject_covering_hasGlobalPresentation B S hS 𝒳 M hM hx
   refine (fppfTopology B S hS 𝒳.val).transitive hcov _ fun W g hg => ?_
@@ -143,3 +145,4 @@ theorem coversTop_flatObject_hasGlobalPresentation (M N : SheafOfModules.{u + 1}
 end Quasicoherent
 
 end AlgebraicGeometry.Stack
+end Stacks

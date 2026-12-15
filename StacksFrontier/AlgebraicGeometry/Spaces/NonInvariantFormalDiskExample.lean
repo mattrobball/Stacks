@@ -102,9 +102,10 @@ sheafification is left exact.  That square is
 * [Stacks Project, Tag 048Z](https://stacks.math.columbia.edu/tag/048Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 
 universe u v w
 
@@ -644,7 +645,7 @@ theorem exists_algebraicSpaces_setTheoreticallyInvariant_not_invariant (hchar : 
         IsAlgebraicSpace B (Spec (.of k)) hS U.left ∧
         IsAlgebraicSpace B (Spec (.of k)) hS X.left ∧
         IsSetTheoreticallyInvariant j φ.left ∧
-        HasEtaleLocalProperty B (Spec (.of k)) hS R.left (fun T : Scheme.{u} ↦ IsReduced T) ∧
+        HasEtaleLocalProperty B (Spec (.of k)) hS R.left (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) ∧
         IsQuasiSeparated B (Spec (.of k)) hS X.hom ∧
         Presheaf.IsSheaf (BigFppfOver.topology B (Spec (.of k)) hS) X.left ∧
         ¬ IsInvariant j φ.left := by
@@ -705,7 +706,7 @@ theorem not_forall_isInvariant_of_isQuasiSeparated (hchar : (2 : k) ≠ 0)
         IsAlgebraicSpace B (Spec (.of k)) hS U.left →
         IsAlgebraicSpace B (Spec (.of k)) hS X.left →
         IsSetTheoreticallyInvariant j φ.left →
-        HasEtaleLocalProperty B (Spec (.of k)) hS R.left (fun T : Scheme.{u} ↦ IsReduced T) →
+        HasEtaleLocalProperty B (Spec (.of k)) hS R.left (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) →
         IsQuasiSeparated B (Spec (.of k)) hS X.hom →
         Presheaf.IsSheaf (BigFppfOver.topology B (Spec (.of k)) hS) X.left →
         IsInvariant j φ.left := by
@@ -727,7 +728,7 @@ theorem exists_setTheoreticallyInvariant_not_invariant (hchar : (2 : k) ≠ 0)
     [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
     ∃ (Z : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u) (R U X : Over Z)
       (j : PreRelation R U) (φ : U ⟶ X),
-      HasEtaleLocalProperty B (Spec (.of k)) hS R.left (fun T : Scheme.{u} ↦ IsReduced T) ∧
+      HasEtaleLocalProperty B (Spec (.of k)) hS R.left (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) ∧
         IsQuasiSeparated B (Spec (.of k)) hS X.hom ∧
         IsSetTheoreticallyInvariant j φ.left ∧ ¬ IsInvariant j φ.left := by
   obtain ⟨Z, R, U, X, j, φ, -, -, -, -, h₅, h₆, h₇, -, h₉⟩ :=
@@ -792,20 +793,20 @@ algebraic space: it is smooth over `Spec k`, which is reduced. -/
 theorem hasEtaleLocalProperty_isReduced_involutionQuotient (hchar : (2 : k) ≠ 0)
     [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
     HasEtaleLocalProperty B (Spec (.of k)) hS (involutionQuotient k B hS).obj
-      (fun T : Scheme.{u} ↦ IsReduced T) := by
+      (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) := by
   let V : BigFppfOver B (Spec (.of k)) hS := Over.mk (𝟙 (B.obj hS))
   have hVterminal : IsTerminal (yoneda.obj V) :=
     (Over.mkIdTerminal : IsTerminal V).isTerminalObj yoneda _
   let eV : yoneda.obj V ≅ ⊤_ ((BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u) :=
     hVterminal.uniqueUpToIso terminalIsTerminal
-  have hV : IsReduced ((BigFppfOver.toScheme B (Spec (.of k)) hS).obj V) := by
-    change IsReduced (Spec (.of k))
+  have hV : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B (Spec (.of k)) hS).obj V) := by
+    change AlgebraicGeometry.IsReduced (Spec (.of k))
     exact (affine_isReduced_iff _).2 inferInstance
   have hTermRed : HasEtaleLocalProperty B (Spec (.of k)) hS
       (⊤_ ((BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u))
-      (fun T : Scheme.{u} ↦ IsReduced T) :=
+      (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) :=
     hasEtaleLocalProperty_of_representable B (Spec (.of k)) hS _
-      (fun T : Scheme.{u} ↦ IsReduced T) V eV.symm hV
+      (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) V eV.symm hV
   exact isReduced_source_of_isSmooth B (Spec (.of k)) hS
     (isAlgebraicSpace_involutionQuotient k hchar B hS) (isAlgebraicSpace_terminal k B hS) _
     (isSmooth_involutionQuotient k hchar B hS) hTermRed
@@ -824,8 +825,8 @@ theorem exists_agree_on_fieldPoints_ne_and_not_invariant (hchar : (2 : k) ≠ 0)
     (∃ (X Y : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u) (a b : Y ⟶ X),
         IsAlgebraicSpace B (Spec (.of k)) hS X ∧
         IsAlgebraicSpace B (Spec (.of k)) hS Y ∧
-        HasEtaleLocalProperty B (Spec (.of k)) hS X (fun T : Scheme.{u} ↦ IsReduced T) ∧
-        HasEtaleLocalProperty B (Spec (.of k)) hS Y (fun T : Scheme.{u} ↦ IsReduced T) ∧
+        HasEtaleLocalProperty B (Spec (.of k)) hS X (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) ∧
+        HasEtaleLocalProperty B (Spec (.of k)) hS Y (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) ∧
         IsAbsolutelyQuasiSeparated B (Spec (.of k)) hS hZ X ∧
         IsAbsolutelyQuasiSeparated B (Spec (.of k)) hS hZ Y ∧
         (∀ (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
@@ -837,7 +838,7 @@ theorem exists_agree_on_fieldPoints_ne_and_not_invariant (hchar : (2 : k) ≠ 0)
       ∃ (Z : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u) (R U X : Over Z)
         (j : PreRelation R U) (φ : U ⟶ X),
         HasEtaleLocalProperty B (Spec (.of k)) hS R.left
-            (fun T : Scheme.{u} ↦ IsReduced T) ∧
+            (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) ∧
           IsQuasiSeparated B (Spec (.of k)) hS X.hom ∧
           IsSetTheoreticallyInvariant j φ.left ∧ ¬ IsInvariant j φ.left := by
   refine ⟨⟨(involutionQuotient k B hS).obj, yoneda.obj (siteFormalDisk k B hS hD),
@@ -875,8 +876,8 @@ theorem exists_agree_on_fieldPoints_ne_and_algebraicSpaces_not_invariant
     (∃ (X Y : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u) (a b : Y ⟶ X),
         IsAlgebraicSpace B (Spec (.of k)) hS X ∧
         IsAlgebraicSpace B (Spec (.of k)) hS Y ∧
-        HasEtaleLocalProperty B (Spec (.of k)) hS X (fun T : Scheme.{u} ↦ IsReduced T) ∧
-        HasEtaleLocalProperty B (Spec (.of k)) hS Y (fun T : Scheme.{u} ↦ IsReduced T) ∧
+        HasEtaleLocalProperty B (Spec (.of k)) hS X (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) ∧
+        HasEtaleLocalProperty B (Spec (.of k)) hS Y (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) ∧
         IsAbsolutelyQuasiSeparated B (Spec (.of k)) hS hZ X ∧
         IsAbsolutelyQuasiSeparated B (Spec (.of k)) hS hZ Y ∧
         (∀ (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
@@ -893,7 +894,7 @@ theorem exists_agree_on_fieldPoints_ne_and_algebraicSpaces_not_invariant
           IsAlgebraicSpace B (Spec (.of k)) hS X.left ∧
           IsSetTheoreticallyInvariant j φ.left ∧
           HasEtaleLocalProperty B (Spec (.of k)) hS R.left
-            (fun T : Scheme.{u} ↦ IsReduced T) ∧
+            (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) ∧
           IsQuasiSeparated B (Spec (.of k)) hS X.hom ∧
           Presheaf.IsSheaf (BigFppfOver.topology B (Spec (.of k)) hS) X.left ∧
           ¬ IsInvariant j φ.left :=
@@ -903,3 +904,4 @@ theorem exists_agree_on_fieldPoints_ne_and_algebraicSpaces_not_invariant
 end AlgebraicGeometry.Space
 
 end
+end Stacks

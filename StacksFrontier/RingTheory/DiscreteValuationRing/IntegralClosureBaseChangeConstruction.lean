@@ -80,11 +80,13 @@ here so that nothing leaks to consumers, are
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe uA uB uK uL uK₁
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -217,3 +219,4 @@ theorem nonempty_integralClosureBaseChange :
 end
 
 end IsDiscreteValuationRing
+end Stacks

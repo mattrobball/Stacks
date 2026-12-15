@@ -16,6 +16,7 @@ public import StacksFrontier.RingTheory.Koszul.FlatBaseChange
 public import StacksFrontier.RingTheory.Koszul.Regular
 public import StacksFrontier.RingTheory.Regular.Ideal
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -83,6 +84,7 @@ depends on the 00S9 notion, and that module is not imported.
 -/
 
 namespace RingHom
+open scoped _root_.RingHom
 
 universe u v
 
@@ -103,7 +105,7 @@ public def IsLocalCompleteIntersection {A : Type u} {B : Type v}
 
 universe w x
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 set_option backward.isDefEq.respectTransparency false in
@@ -725,3 +727,4 @@ public theorem isKoszulRegularIdeal_ker_of_surjective_mvPolynomial
 end RingHom
 
 end
+end Stacks

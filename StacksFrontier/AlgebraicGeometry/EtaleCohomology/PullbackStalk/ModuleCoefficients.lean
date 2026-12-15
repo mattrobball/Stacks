@@ -56,19 +56,21 @@ depends only on that image point (Stacks 04FN). This is why the descent step goe
 * [Stacks Project, Tag 04FN](https://stacks.math.columbia.edu/tag/04FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w uA vA u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Local surjectivity from surjectivity on the stalks, for arbitrary coefficients -/
 
 section Coefficients
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A sieve through which every lift of every geometric point factors is a covering sieve: the
 geometric point attached to a point of an étale neighbourhood lifts tautologically to it, so the
@@ -190,7 +192,7 @@ neighbourhoods and the colimit is taken there.
 
 The ring universe `r` is free: the coefficient universe `max (u + 1) r` is the smallest one
 containing both the site and the ring. -/
-public abbrev etaleStalkFunctorModule (S : Scheme.{u}) (hS : B.Contains S)
+public abbrev etaleStalkFunctorModule (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Λ : Type r) [CommRing Λ] (s : GeometricPoint S) :
     Sheaf (SmallEtale.topology B S hS) (ModuleCat.{max (u + 1) r} Λ) ⥤
       ModuleCat.{max (u + 1) r} Λ :=
@@ -223,7 +225,7 @@ the point of the site attached to the geometric point, and a point of a site tur
 surjectivity into surjectivity. -/
 @[stacks 03PU "surjectivity on geometric stalks, module coefficients"]
 public theorem surjective_etaleStalkMap_of_isLocallySurjective_module
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)} (α : F ⟶ G)
     [Presheaf.IsLocallySurjective (SmallEtale.topology B S hS) α.hom]
     (s : GeometricPoint S) :
@@ -236,7 +238,7 @@ site of `S` which is surjective on the stalk at every geometric point of `S` is 
 surjective. -/
 @[stacks 03PU "local surjectivity from surjectivity on geometric stalks, module coefficients"]
 public theorem isLocallySurjective_of_surjective_etaleStalkMap_module
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)} (α : F ⟶ G)
     (h : ∀ s : GeometricPoint S, Function.Surjective
       ((etaleStalkPresheafFunctor B S hS s (ModuleCat.{u + 1} Λ)).map α.hom)) :
@@ -260,7 +262,7 @@ A geometric point of `Y` need not lift along a surjective `f`, but it has the sa
 one of the form `f ∘ x̄`, and the stalk functors at two geometric points with the same image point
 are isomorphic, naturally in the presheaf. -/
 public theorem isLocallySurjective_of_surjective_pullback_etaleStalkMap_module
-    {X Y : Scheme.{u}} (hY : B.Contains Y) (f : X ⟶ Y) (hf : Function.Surjective f.base)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) (f : X ⟶ Y) (hf : Function.Surjective f.base)
     {F G : Sheaf (SmallEtale.topology B Y hY) (ModuleCat.{u + 1} Λ)} (α : F ⟶ G)
     (h : ∀ x : GeometricPoint X, Function.Surjective
       ((etaleStalkPresheafFunctor B Y hY (x.map f) (ModuleCat.{u + 1} Λ)).map α.hom)) :
@@ -351,3 +353,4 @@ end Descent
 end AlgebraicGeometry
 
 end
+end Stacks

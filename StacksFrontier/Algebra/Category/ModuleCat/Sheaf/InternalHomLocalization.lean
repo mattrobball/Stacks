@@ -39,9 +39,10 @@ structure sheaf.
 * [Stacks Project, Tag 04M1](https://stacks.math.columbia.edu/tag/04M1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w m
 
@@ -76,3 +77,4 @@ theorem internalHomSheaf_localizationAtObject_val (X : RingedSite.{u, v, w}) (V 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

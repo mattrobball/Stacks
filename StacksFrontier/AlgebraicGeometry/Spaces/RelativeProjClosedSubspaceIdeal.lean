@@ -149,13 +149,15 @@ quasi-coherent by Stacks 03M1(3),
 * [Stacks Project, Tag 0801](https://stacks.math.columbia.edu/tag/0801)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -174,7 +176,7 @@ structure ClosedSubspaceTwistSections (s : RelativeProjSituation.{u, u})
   /-- The degree-`d` twist `𝒪_P(d)` on the relative Proj. -/
   twist (d : ℕ) : Modules.{u, u} s.site s.base s.containsBase P.obj P.property
   /-- Every twist is quasi-coherent. -/
-  isQuasicoherent (d : ℕ) : (twist d).IsQuasicoherentOnSite
+  isQuasicoherent (d : ℕ) : (SheafOfModules.IsQuasicoherentOnSite (twist d))
   /-- The homogeneous section map `𝒜_d ⟶ π_*(𝒪_P(d))` of Stacks 01MP. -/
   sectionMap (d : ℕ) : s.algebra.piece (d : ℤ) ⟶
     (modulePushforward s.site s.base s.containsBase π).obj (twist d)
@@ -185,7 +187,7 @@ attribute [instance] ClosedSubspaceTwistSections.isQuasicoherent
 
 section ClosedSubspace
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {P Z : AlgebraicSpaces B S hS}
 
 /-- The direct image `i_*𝒪_Z` of the structure sheaf of `Z` along a morphism `i : Z ⟶ P` of
@@ -312,13 +314,13 @@ theorem isQuasicoherentOnSite_closedSubspaceGradedIdealObj {s : RelativeProjSitu
     {Z : AlgebraicSpaces s.site s.base s.containsBase} (i : Z ⟶ s.Proj)
     (hπ : IsQuasiCompact s.site s.base s.containsBase s.π.hom)
     (hi : IsClosedImmersion s.site s.base s.containsBase i.hom) (d : ℕ) :
-    (closedSubspaceGradedIdealObj T i d).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (closedSubspaceGradedIdealObj T i d)) :=
   let : CategoryTheory.ObjectProperty.IsClosedUnderKernels
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (structureRingSheaf s.site s.base s.containsBase s.space)) :=
     AlgebraicGeometry.Space.isClosedUnderKernels_quasicoherentSheaves_smallEtale
       s.site s.base s.containsBase s.space.obj s.space.property
-  have : (closedSubspacePushforwardStructure i).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite (closedSubspacePushforwardStructure i)) :=
     isQuasicoherentOnSite_structureSheafPushforward s.site s.base s.containsBase i hi
   CategoryTheory.ObjectProperty.prop_kernel _
     (closedSubspaceSectionMap T i d) (s.isQuasicoherent (d : ℤ))
@@ -370,3 +372,4 @@ structure ClosedSubspaceQuotientPresentation {s : RelativeProjSituation.{u, u}}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

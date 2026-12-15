@@ -73,7 +73,7 @@ universe v u v' u' v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ w
 
 section Pullback
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -110,8 +110,8 @@ end Pullback
 
 section Square
 
-variable {C : RingedSite.{u₁, v₁, w}} {C' : RingedSite.{u₂, v₂, w}}
-  {D : RingedSite.{u₃, v₃, w}} {D' : RingedSite.{u₄, v₄, w}}
+variable {C : AlgebraicGeometry.RingedSite.{u₁, v₁, w}} {C' : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
+  {D : AlgebraicGeometry.RingedSite.{u₃, v₃, w}} {D' : AlgebraicGeometry.RingedSite.{u₄, v₄, w}}
   [C.J.HasSheafCompose (forget RingCat.{w})] [C'.J.HasSheafCompose (forget RingCat.{w})]
   [D.J.HasSheafCompose (forget RingCat.{w})] [D'.J.HasSheafCompose (forget RingCat.{w})]
   [C.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

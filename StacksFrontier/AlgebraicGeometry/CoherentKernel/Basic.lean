@@ -274,7 +274,7 @@ theorem finite_moduleSpecΓ_kernel (N : (Spec A).Modules)
   have hfin : Module.Finite A
       (moduleSpecΓFunctor.obj (SheafOfModules.free.{u} (R := (Spec A).ringCatSheaf) I)) :=
     Module.Finite.equiv (freeSectionsIso (A := A) (I := I)).toLinearEquiv
-  have hnoeth : IsNoetherian A
+  have hnoeth : _root_.IsNoetherian A
       (moduleSpecΓFunctor.obj (SheafOfModules.free.{u} (R := (Spec A).ringCatSheaf) I)) :=
     inferInstance
   have hinj : Function.Injective (moduleSpecΓFunctor.map (kernel.ι ζ)).hom :=
@@ -540,7 +540,7 @@ theorem isFiniteType_kernel [IsLocallyNoetherian X] [F.IsQuasicoherent] (U : X.O
 /-- **[Stacks, Tag 01XZ], the implication (2) ⇒ (1): a quasi-coherent module of finite type on a
 locally Noetherian scheme is coherent.** -/
 theorem isCoherent_of_isQuasicoherent_isFiniteType [IsLocallyNoetherian X] [F.IsQuasicoherent]
-    [F.IsFiniteType] : F.IsCoherent where
+    [F.IsFiniteType] : (Root.SheafOfModules.IsCoherent F) where
   isFiniteType := ‹F.IsFiniteType›
   kernel_isFiniteType U I hI φ := isFiniteType_kernel F U I hI φ
 
@@ -617,7 +617,7 @@ Every implication but the two into (1) was available beforehand; the new one is
 @[stacks 01XZ "five equivalent conditions"]
 theorem coherent_tfae (F : X.Modules) :
     List.TFAE [
-      F.IsCoherent,
+      (Root.SheafOfModules.IsCoherent F),
       F.IsQuasicoherent ∧ F.IsFiniteType,
       F.IsFinitePresentation,
       ∀ (U : X.Opens) (hU : IsAffineOpen U), IsFiniteTildeOn F U hU,
@@ -637,7 +637,7 @@ theorem coherent_tfae (F : X.Modules) :
 
 /-- **On a locally Noetherian scheme the structure sheaf is coherent.** -/
 @[stacks 01XZ "the structure sheaf is coherent"]
-theorem structureSheaf_isCoherent : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+theorem structureSheaf_isCoherent : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
   have : HasWeakSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u} := inferInstance
   have : (Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{u} := inferInstance
   have : ∀ Y : X.Opens, HasSheafify ((Opens.grothendieckTopology X).over Y) AddCommGrpCat.{u} :=
@@ -652,7 +652,7 @@ theorem structureSheaf_isCoherent : (SheafOfModules.unit X.ringCatSheaf).IsCoher
 @[stacks 01XZ "finite locally free modules are coherent"]
 theorem isCoherent_of_isFiniteLocallyFree (F : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) F] :
-    F.IsCoherent :=
+    (Root.SheafOfModules.IsCoherent F) :=
   have h := isQuasicoherent_isFiniteType_of_isFiniteLocallyFree F
   @isCoherent_of_isQuasicoherent_isFiniteType _ F _ h.1 h.2
 
@@ -662,7 +662,7 @@ a scheme is finite locally free of rank one, by
 @[stacks 01XZ "invertible modules are coherent"]
 theorem isCoherent_of_isInvertible (F : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property F] :
-    F.IsCoherent :=
+    (Root.SheafOfModules.IsCoherent F) :=
   have _h0 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank
       (R := X.ringCatSheaf) F 1 :=
     Stacks.SheafRankOne.isFiniteLocallyFreeOfRank_one_of_isInvertible_scheme X F

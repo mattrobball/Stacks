@@ -94,13 +94,13 @@ descent datum of `U ×_X (X ×_Y W)` relative to `X ×_Y W ⟶ X` into a descent
 relative to `W ⟶ Y`, which is effective by effectivity of affine descent along an fpqc covering,
 Stacks Project, Tag 0245. -/
 def EtaleDescentAlongAffineEtaleSurjection : Prop :=
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), UniversalHomeomorphism f →
+  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), AlgebraicGeometry.UniversalHomeomorphism f →
     ∀ (W : Scheme.{u}) (w : W ⟶ Y), Etale w → IsAffine W → Surjective w →
       ∀ (U : Scheme.{u}) (p : U ⟶ X), Etale p → IsAffine U →
         ∀ (V : Scheme.{u}) (q : V ⟶ W), Etale q → IsAffine V →
-          ∀ e : pullback q (pullback.snd f w) ≅ pullback p (pullback.fst f w),
+          ∀ e : Limits.pullback q (pullback.snd f w) ≅ Limits.pullback p (pullback.fst f w),
             e.hom ≫ pullback.snd p (pullback.fst f w) = pullback.snd q (pullback.snd f w) →
-              ∃ (V₀ : Scheme.{u}) (q₀ : V₀ ⟶ Y) (_ : Etale q₀) (e₀ : pullback q₀ f ≅ U),
+              ∃ (V₀ : Scheme.{u}) (q₀ : V₀ ⟶ Y) (_ : Etale q₀) (e₀ : Limits.pullback q₀ f ≅ U),
                 e₀.hom ≫ p = pullback.snd q₀ f
 
 /-- **The inductive step, in its surjective form.** Granted the descent step and the affine case
@@ -116,7 +116,7 @@ theorem essSurjEtalePullbackSurjectiveBounded_succ_of_bounded
     EssSurjEtalePullbackSurjectiveBounded.{u} (n + 1) := by
   intro X Y f hf U p hp hU hpaff hpsurj hdeg
   have : Surjective f :=
-    ((universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp hf).2.2
+    ((AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp hf).2.2
   obtain ⟨W, w, hw, hWaff, h, hhsurj, hh, V, q, hq, hVaff, e, he⟩ :=
     exists_isAffine_etale_over_of_boundsFiberDegrees_succ n hn f p hp hU hpaff hdeg
   have : Surjective (pullback.snd f w ≫ w) := by

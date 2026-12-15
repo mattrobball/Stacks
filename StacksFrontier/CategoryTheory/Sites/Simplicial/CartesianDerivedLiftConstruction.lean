@@ -73,9 +73,10 @@ isomorphism — the identity may be cancelled down to `ε_K ≫ γ = f₀`-trans
 * [Stacks Project, Tag 0D9L](https://stacks.math.columbia.edu/tag/0D9L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.DerivedTensor.AbelianSheaves
 open StacksDraft.BrutalPostnikov
 open scoped Simplicial
@@ -257,7 +258,7 @@ theorem derivedTensorAugmentation_eq_counit (hK : S.IsCartesianDerived K) :
         (S.componentLowerShriekDerivedAdjunction ⦋0⦌).counit.app K := by
   have hq : (integerDerivedTensorRight S K).map ((integerResolutionTermIso S 0).inv) ≫
       (integerDerivedTensorRight S K).map ((integerResolutionTermIso S 0).hom) = 𝟙 _ := by
-    rw [← Functor.map_comp, Iso.inv_hom_id, Functor.map_id]
+    rw [← Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id]
   refine (Iso.inv_comp_eq _).1 (Eq.trans
     (cancel_middle (S.integerProjection K ⦋0⦌) _ _ _ hq) ?_)
   exact integerProjection_comp_derivedTensorAugmentation S K
@@ -349,3 +350,4 @@ theorem exists_hom_derivedComponent_zero_eq (hK : S.IsCartesianDerived K)
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

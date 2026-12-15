@@ -63,7 +63,7 @@ namespace CategoryTheory.Functor
 /-- Every functor `F : C ⥤ H` has a left Kan extension along an equivalence `L : C ⥤ D`: the
 composite of a quasi-inverse of `L` with `F`, with the unit of the equivalence as the unit of
 the extension. -/
-public lemma hasLeftKanExtension_of_isEquivalence {C : Type u₁} {D : Type u₂} {H : Type u₃}
+public lemma _root_.Stacks.CategoryTheory.Functor.hasLeftKanExtension_of_isEquivalence {C : Type u₁} {D : Type u₂} {H : Type u₃}
     [Category.{v₁} C] [Category.{v₂} D] [Category.{v₃} H] (L : C ⥤ D) [L.IsEquivalence]
     (F : C ⥤ H) : L.HasLeftKanExtension F :=
   let α : F ≅ L.asEquivalence.functor ⋙ L.asEquivalence.inverse ⋙ F :=
@@ -93,7 +93,7 @@ public instance hasLeftKanExtension_smallEtaleBaseChange_geometricFrobenius_op
     {A : Type*} [Category* A] (F : X.left.Etaleᵒᵖ ⥤ A) :
     (smallEtaleBaseChange
       (Stacks.Frobenius.geometricFrobenius X p f hcard).left).op.HasLeftKanExtension F :=
-  Functor.hasLeftKanExtension_of_isEquivalence _ F
+  CategoryTheory.Functor.hasLeftKanExtension_of_isEquivalence _ F
 
 /-- Direct image of sheaves along the geometric Frobenius `π_X` is an equivalence, for sheaves
 with values in any category: it is isomorphic to the identity functor

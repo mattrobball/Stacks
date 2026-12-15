@@ -26,18 +26,20 @@ product is flat over the other projection.
 * [Stacks Project, Tag 01U8](https://stacks.math.columbia.edu/tag/01U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A module with free stalk is flat over a flat base morphism there.** Freeness makes the
 stalk flat over the local ring of the source; flatness of the morphism makes that local ring
 flat over the local ring of the target; and flatness composes. -/
-theorem isFlatOverAt_of_free_stalk {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] (F : X.Modules)
+theorem isFlatOverAt_of_free_stalk {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] (F : X.Modules)
     (x : X) (hF : Module.Free (X.presheaf.stalk x) (F.presheaf.stalk x)) :
     IsFlatOverAt f.toLRSHom.toShHom F x := by
   let : Algebra (S.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
@@ -46,7 +48,7 @@ theorem isFlatOverAt_of_free_stalk {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] (F 
     Module.compHom _ (f.stalkMap x).hom
   have : IsScalarTower (S.presheaf.stalk (f x)) (X.presheaf.stalk x) (F.presheaf.stalk x) :=
     IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
-  have : Module.Flat (S.presheaf.stalk (f x)) (X.presheaf.stalk x) := Flat.stalkMap f x
+  have : Module.Flat (S.presheaf.stalk (f x)) (X.presheaf.stalk x) := AlgebraicGeometry.Flat.stalkMap f x
   have : Module.Flat (X.presheaf.stalk x) (F.presheaf.stalk x) :=
     have := hF
     inferInstance
@@ -56,12 +58,12 @@ theorem isFlatOverAt_of_free_stalk {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] (F 
 /-- **A finite coproduct of copies of the structure sheaf, pulled back to a fibre product, is
 flat over the other projection.** Its stalks are free, and the other projection is flat, being
 a base change of a flat morphism. -/
-theorem isFlatOver_pullback_coproductUnit {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
-    [Flat f] (r : ℕ) :
+theorem isFlatOver_pullback_coproductUnit {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
+    [AlgebraicGeometry.Flat f] (r : ℕ) :
     IsFlatOver (pullback.snd f g).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst f g)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj
         (∐ fun _ : Fin r => SheafOfModules.unit X.ringCatSheaf : X.Modules)) := by
-  have : Flat (pullback.snd f g) := inferInstance
+  have : AlgebraicGeometry.Flat (pullback.snd f g) := inferInstance
   exact fun y ↦ isFlatOverAt_of_free_stalk (pullback.snd f g) _ y
     (Stacks.StalkFreeBridge.free_stalk_pullback (pullback.fst f g) _ y
       (Stacks.StalkFreeBridge.free_stalk_coproductUnit r (pullback.fst f g y)))
@@ -69,3 +71,4 @@ theorem isFlatOver_pullback_coproductUnit {X S T : Scheme.{u}} (f : X ⟶ S) (g 
 end AlgebraicGeometry
 
 end
+end Stacks

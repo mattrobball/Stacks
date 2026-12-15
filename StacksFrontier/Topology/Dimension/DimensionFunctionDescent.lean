@@ -26,9 +26,11 @@ chart above the same point, one specializing to the other, are equal).
 * [Stacks Project, Tag 02I8](https://stacks.math.columbia.edu/tag/02I8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 /-- A dimension function descends along a continuous surjection `π` which is constant on the
 fibres, admits no specialization inside a fibre, and along which generalizations lift. The
@@ -73,3 +75,4 @@ theorem exists_dimensionFunction_of_descends {A C : Type*} [TopologicalSpace A]
 end TopologicalSpace
 
 end
+end Stacks

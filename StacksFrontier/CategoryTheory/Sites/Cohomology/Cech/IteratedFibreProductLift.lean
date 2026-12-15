@@ -32,7 +32,7 @@ universe w w' v u
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C] {U : C} (E : PreZeroHypercover.{w} U) (n : ℕ)
   (t : Fin (n + 1) → E.I₀) [HasProduct (fun a ↦ Over.mk (E.f (t a)))]
@@ -81,7 +81,7 @@ omit [HasProduct fun a ↦ Over.mk (E.f (t a))] in
 /-- The map of iterated fibre products induced by a morphism of families, composed with a lift,
 is the lift of the composites. -/
 theorem cechProductLift_comp_cechProductMap {V : C} (G : PreZeroHypercover.{w} V) {f : U ⟶ V}
-    (φ : E.HomOver G f)
+    (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f))
     [∀ i : Fin (n + 1) → E.I₀, HasProduct (fun a ↦ Over.mk (E.f (i a)))]
     [∀ i : Fin (n + 1) → G.I₀, HasProduct (fun a ↦ Over.mk (G.f (i a)))]
     {W : C} (w : W ⟶ U) (y : ∀ a, W ⟶ E.X (t a)) (hy : ∀ a, y a ≫ E.f (t a) = w) :

@@ -53,15 +53,17 @@ local rings.
 * [Stacks Project, Tag 0BGS](https://stacks.math.columbia.edu/tag/0BGS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0BBL, the local ring of an algebraic space.** A property `P` of local rings which
 is invariant under étale localization holds for the local ring of an algebraic space `F` at a
@@ -78,7 +80,7 @@ abbrev HasLocalRingPropertyAtPoint (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
         (P (Localization.AtPrime p) ↔ P (Localization.AtPrime q))) : Prop :=
   ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F),
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a ∧
     ∃ p : FieldValuedPoint B S hS (yoneda.obj U),
       pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x ∧
@@ -99,16 +101,16 @@ theorem isReduced_localization_etale_invariant :
 points selected by the field-valued points of its represented presheaf. Every point of the
 scheme is such a point, by `AlgebraicGeometry.Space.exists_fieldValuedPoint_schemePoint_eq`. -/
 theorem isReduced_iff_fieldPoints (U : BigFppfOver B S hS) :
-    IsReduced ((BigFppfOver.toScheme B S hS).obj U) ↔
+    AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj U) ↔
       ∀ p : FieldValuedPoint B S hS (yoneda.obj U),
         _root_.IsReduced (((BigFppfOver.toScheme B S hS).obj U).presheaf.stalk
           (schemePoint B S hS U p)) := by
   constructor
   · intro h p
-    have : IsReduced ((BigFppfOver.toScheme B S hS).obj U) := h
-    exact isReduced_stalk_of_isReduced _ (schemePoint B S hS U p)
+    have : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj U) := h
+    exact AlgebraicGeometry.isReduced_stalk_of_isReduced _ (schemePoint B S hS U p)
   · intro h
-    refine @isReduced_of_isReduced_stalk ((BigFppfOver.toScheme B S hS).obj U) fun y => ?_
+    refine @AlgebraicGeometry.isReduced_of_isReduced_stalk ((BigFppfOver.toScheme B S hS).obj U) fun y => ?_
     obtain ⟨p, rfl⟩ := exists_fieldValuedPoint_schemePoint_eq B S hS U y
     exact h p
 
@@ -119,7 +121,7 @@ chart condition of `AlgebraicGeometry.Space.HasLocalRingPropertyAtPoint`. -/
 @[stacks 0BGS "reduced_iff_local_rings_reduced"]
 theorem isReduced_iff_forall_localRing_isReduced (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) :
-    HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsReduced X) ↔
+    HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) ↔
       ∀ x : points B S hS F,
         HasLocalRingPropertyAtPoint B S hS F hF x
           (fun (R : Type u) => fun [CommRing R] => _root_.IsReduced R)
@@ -139,7 +141,7 @@ theorem isReduced_iff_forall_localRing_isReduced (F : (BigFppfOver B S hS)ᵒᵖ
           isReduced_localization_etale_invariant) ↔
       (∀ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) a →
         ∀ p : FieldValuedPoint B S hS (yoneda.obj U),
           _root_.IsReduced (((BigFppfOver.toScheme B S hS).obj U).presheaf.stalk
@@ -149,10 +151,11 @@ theorem isReduced_iff_forall_localRing_isReduced (F : (BigFppfOver B S hS)ᵒᵖ
         hQEtale).2 (h _) U a ha p rfl
     · exact fun h x => (forall_etale_chart_iff_exists_etale_chart B S hS F hF x _
         hQEtale).1 fun U a ha p _ => h U a ha p
-  exact (exists_atlas_iff_forall_etale B S hS F (fun X : Scheme.{u} => IsReduced X) hF).trans
+  exact (exists_atlas_iff_forall_etale B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) hF).trans
     (by simpa only [isReduced_iff_fieldPoints] using hPointChart.symm)
 
 end AlgebraicGeometry.Space
 
 end
 
+end Stacks

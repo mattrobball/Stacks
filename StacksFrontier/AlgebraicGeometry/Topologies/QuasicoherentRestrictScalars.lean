@@ -105,10 +105,10 @@ of rings.**  Restriction of scalars is the pushforward along the identity functo
 which is continuous and cocontinuous, so the restriction functor preserves the coproducts and the
 cokernel of the presentation and carries the structure sheaf to the structure sheaf. -/
 theorem hasGlobalPresentation_restrictScalars_of_isIso (e : R' ⟶ R) [IsIso e]
-    (M : SheafOfModules.{m} R) (hM : M.HasGlobalPresentation) :
-    ((SheafOfModules.restrictScalars.{m} e).obj M).HasGlobalPresentation := by
+    (M : SheafOfModules.{m} R) (hM : (HasGlobalPresentation M)) :
+    (HasGlobalPresentation ((SheafOfModules.restrictScalars.{m} e).obj M)) := by
   have _ : HasSheafify J AddCommGrpCat.{max u v r m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, u} J
   have _ : J.WEqualsLocallyBijective AddCommGrpCat.{max u v r m} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r m, u, v} J
   have _ := isIso_pushforwardId_hom e
@@ -122,14 +122,14 @@ rings.**  This is the invariance of Stacks 03DL (6) under a change of presentati
 rings: the two categories of modules are not the same category, and the restriction of scalars
 functor between them is the pushforward along the identity functor of the site. -/
 theorem isQuasicoherentOnSite_restrictScalars_of_isIso (e : R' ⟶ R) [IsIso e]
-    (M : SheafOfModules.{m} R) (hM : M.IsQuasicoherentOnSite) :
-    ((SheafOfModules.restrictScalars.{m} e).obj M).IsQuasicoherentOnSite := by
+    (M : SheafOfModules.{m} R) (hM : (IsQuasicoherentOnSite M)) :
+    (IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{m} e).obj M)) := by
   have _ := isIso_pushforwardId_hom e
   refine isQuasicoherentOnSite_pushforward (𝟭 C) e ?_ M hM
   intro X Y f
   have h (W : C) : HasSheafify (J.over W) AddCommGrpCat.{max u v r m} ∧
       (J.over W).WEqualsLocallyBijective AddCommGrpCat.{max u v r m} :=
-    ⟨GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, max u v} (J.over W),
+    ⟨CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, max u v} (J.over W),
       AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r m,
         max u v, v} (J.over W)⟩
   have _ := (h X).1
@@ -199,8 +199,8 @@ rings.  The covering of the hypothesis is kept, and on each of its members the f
 sections exhibiting the restricted module as a coproduct of copies of the structure sheaf is
 carried across by restriction of scalars on that slice. -/
 theorem isLocallyFreeOnSite_restrictScalars_of_isIso (e : R' ⟶ R) [IsIso e]
-    (M : SheafOfModules.{r} R) (hM : M.IsLocallyFreeOnSite) :
-    ((SheafOfModules.restrictScalars.{r} e).obj M).IsLocallyFreeOnSite := by
+    (M : SheafOfModules.{r} R) (hM : (IsLocallyFreeOnSite M)) :
+    (IsLocallyFreeOnSite ((SheafOfModules.restrictScalars.{r} e).obj M)) := by
   intro U
   obtain ⟨I, V, f, hf, hV⟩ := hM U
   refine ⟨I, V, f, hf, fun i ↦ ?_⟩
@@ -213,8 +213,8 @@ of rings.**  This is the invariance of Stacks 03DL (2) under a change of present
 of rings; the index type of the cofan is unchanged, so the rank on each member of the covering is
 unchanged as well. -/
 theorem isFiniteLocallyFreeOnSite_restrictScalars_of_isIso (e : R' ⟶ R) [IsIso e]
-    (M : SheafOfModules.{r} R) (hM : M.IsFiniteLocallyFreeOnSite) :
-    ((SheafOfModules.restrictScalars.{r} e).obj M).IsFiniteLocallyFreeOnSite := by
+    (M : SheafOfModules.{r} R) (hM : (IsFiniteLocallyFreeOnSite M)) :
+    (IsFiniteLocallyFreeOnSite ((SheafOfModules.restrictScalars.{r} e).obj M)) := by
   intro U
   obtain ⟨I, V, f, hf, hV⟩ := hM U
   refine ⟨I, V, f, hf, fun i ↦ ?_⟩
@@ -231,8 +231,8 @@ theorem isLocallyGeneratedBySectionsOnSite_restrictScalars_of_isIso
     [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{r}]
     [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{r}]
     (e : R' ⟶ R) [IsIso e]
-    (M : SheafOfModules.{r} R) (hM : M.IsLocallyGeneratedBySectionsOnSite) :
-    ((SheafOfModules.restrictScalars.{r} e).obj M).IsLocallyGeneratedBySectionsOnSite := by
+    (M : SheafOfModules.{r} R) (hM : (IsLocallyGeneratedBySectionsOnSite M)) :
+    (IsLocallyGeneratedBySectionsOnSite ((SheafOfModules.restrictScalars.{r} e).obj M)) := by
   let _ : ∀ U : C, HasSheafify (J.over U) AddCommGrpCat.{r} :=
     fun _ ↦ AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
   intro U

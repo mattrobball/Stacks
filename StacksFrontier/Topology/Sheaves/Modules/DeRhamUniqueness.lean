@@ -114,27 +114,30 @@ modules and which is needed here for a presheaf that is not of that form.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace PresheafOfModules PresheafOfModulesOfCommRing
+open _root_.CategoryTheory Opposite TopologicalSpace _root_.PresheafOfModules PresheafOfModulesOfCommRing
 
 universe u
 
 namespace CommRingCat.KaehlerDifferential
+open scoped _root_.CommRingCat _root_.CommRingCat.KaehlerDifferential
 
 /-- **The exact differentials span the module of Kähler differentials** of a morphism of
 commutative rings. This is `KaehlerDifferential.span_range_derivation` read through the algebra
 structure that `CommRingCat.KaehlerDifferential` installs on its target. -/
 theorem span_range_d {R S : CommRingCat.{u}} (f : R ⟶ S) :
-    Submodule.span S (Set.range (fun b : S => KaehlerDifferential.d (f := f) b)) = ⊤ := by
+    Submodule.span S (Set.range (fun b : S => _root_.CommRingCat.KaehlerDifferential.d (f := f) b)) = ⊤ := by
   let := f.hom.toAlgebra
   exact _root_.KaehlerDifferential.span_range_derivation R S
 
 end CommRingCat.KaehlerDifferential
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
 
 /-! ### From the sectionwise Kähler differentials to the sheaf of relative differentials -/
 
@@ -154,7 +157,7 @@ theorem toModuleOfDifferentials_d (U : (Opens X.carrier)ᵒᵖ) (b : X.sheaf.obj
         ((DifferentialsConstruction.derivation' φ.hom).d b) =
       (universalDerivation.{u, u, u} φ).d b := by
   have h := moduleOfDifferentialsIsoSectionwise_hom_app_d.{u, u} φ U b
-  have h2 := _root_.SheafOfModules.iso_inv_hom_app_apply
+  have h2 := SheafOfModules.iso_inv_hom_app_apply
     (moduleOfDifferentialsIsoSectionwise.{u, u} φ) U ((universalDerivation.{u, u, u} φ).d b)
   change (moduleOfDifferentialsIsoSectionwise.{u, u} φ).inv.val.app U
     ((toSectionwiseDifferentialsSheaf.{u, u} φ).app U
@@ -166,7 +169,7 @@ theorem toModuleOfDifferentials_d (U : (Opens X.carrier)ᵒᵖ) (b : X.sheaf.obj
 private theorem exists_hom_app_eq {C : Type*} [Category C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat} {M N : _root_.SheafOfModules R} (e : M ≅ N) (V : Cᵒᵖ) (y : N.val.obj V) :
     ∃ z, e.hom.val.app V z = y :=
-  ⟨e.inv.val.app V y, _root_.SheafOfModules.hom_congr_app_apply e.inv_hom_id V y⟩
+  ⟨e.inv.val.app V y, SheafOfModules.hom_congr_app_apply e.inv_hom_id V y⟩
 
 /-- The comparison is locally surjective: it is a sheafification unit followed by an
 isomorphism. -/
@@ -174,11 +177,11 @@ theorem mem_imageSieve_toModuleOfDifferentials (U : (Opens X.carrier)ᵒᵖ)
     (y : (moduleOfDifferentials.{u, u, u} φ).val.obj U) :
     Presheaf.imageSieve ((toPresheaf _).map (toModuleOfDifferentials φ)) y ∈
       Opens.grothendieckTopology X.carrier U.unop := by
-  refine mem_imageSieve_comp _ _ _ ?_ ?_ U y
+  refine PresheafOfModules.mem_imageSieve_comp _ _ _ ?_ ?_ U y
   · exact fun V z => Stacks.liftSieve_mem
       (α := 𝟙 (underlyingRingSheaf.{u, u} X.sheaf).obj)
       (DifferentialsConstruction.relativeDifferentials' φ.hom) z
-  · exact mem_imageSieve_of_surjective _ _ fun V z =>
+  · exact PresheafOfModules.mem_imageSieve_of_surjective _ _ fun V z =>
       exists_hom_app_eq (moduleOfDifferentialsIsoSectionwise.{u, u} φ).symm V z
 
 /-- The exact sectionwise differentials span the sectionwise Kähler differentials, with the ring
@@ -191,7 +194,7 @@ theorem span_range_derivation_sectionwise (U : (Opens X.carrier)ᵒᵖ) :
 
 /-! ### The comparison with the exterior powers -/
 
-variable (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-- The comparison morphism of Tag 01CG at the exterior algebra of the chosen package: the
@@ -216,9 +219,9 @@ theorem extPowComparison_eq (p : ℕ) :
         (_root_.SheafOfModules.forget
             (CategoryTheory.Sheaf.toRingCat
               (Opens.grothendieckTopology X.carrier) X.sheaf)).map
-          (_root_.SheafOfModules.exteriorPieceIso (moduleOfDifferentials.{u, u, u} φ) B.exterior
+          (SheafOfModules.exteriorPieceIso (moduleOfDifferentials.{u, u, u} φ) B.exterior
             B.exteriorGenerator B.exterior_isExteriorAlgebra (p : ℤ)).hom :=
-  _root_.SheafOfModules.extPowCmp_eq_sheafifyUnit_comp _ _ _ B.squareZero_exteriorGenerator
+  SheafOfModules.extPowCmp_eq_sheafifyUnit_comp _ _ _ B.squareZero_exteriorGenerator
     B.exterior_isExteriorAlgebra p
 
 /-- The comparison morphism of Tag 01CG is locally surjective. -/
@@ -227,13 +230,13 @@ theorem mem_imageSieve_extPowComparison (p : ℕ) (U : (Opens X.carrier)ᵒᵖ)
     Presheaf.imageSieve ((toPresheaf _).map (extPowComparison B p)) ξ ∈
       Opens.grothendieckTopology X.carrier U.unop := by
   rw [extPowComparison_eq]
-  refine mem_imageSieve_comp _ _ _ ?_ ?_ U ξ
+  refine PresheafOfModules.mem_imageSieve_comp _ _ _ ?_ ?_ U ξ
   · exact fun V z => Stacks.liftSieve_mem
       (α := CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology X.carrier)
         (𝟙 X.sheaf.obj))
       (PresheafOfModules.extPow.{u, u, u, u} p (moduleOfDifferentials.{u, u, u} φ).val) z
-  · exact mem_imageSieve_of_surjective _ _ fun V z =>
-      exists_hom_app_eq (_root_.SheafOfModules.exteriorPieceIso
+  · exact PresheafOfModules.mem_imageSieve_of_surjective _ _ fun V z =>
+      exists_hom_app_eq (SheafOfModules.exteriorPieceIso
         (moduleOfDifferentials.{u, u, u} φ) B.exterior B.exteriorGenerator
         B.exterior_isExteriorAlgebra (p : ℤ)) V z
 
@@ -251,8 +254,8 @@ theorem mem_imageSieve_exactWedgeComparison (p : ℕ) (U : (Opens X.carrier)ᵒ�
     (ξ : (B.exteriorPower p).val.obj U) :
     Presheaf.imageSieve ((toPresheaf _).map (exactWedgeComparison B p)) ξ ∈
       Opens.grothendieckTopology X.carrier U.unop :=
-  mem_imageSieve_comp _ _ _
-    (imageSieve_extPowMap_mem _ (toModuleOfDifferentials φ) p
+  PresheafOfModules.mem_imageSieve_comp _ _ _
+    (PresheafOfModules.imageSieve_extPowMap_mem _ (toModuleOfDifferentials φ) p
       mem_imageSieve_toModuleOfDifferentials)
     (mem_imageSieve_extPowComparison B p) U ξ
 
@@ -320,7 +323,7 @@ theorem locallyGeneratedByExactWedges (p : ℕ) : LocallyGeneratedByExactWedges 
   intro U ξ
   refine ⟨Presheaf.imageSieve ((toPresheaf _).map (exactWedgeComparison B p)) ξ,
     mem_imageSieve_exactWedgeComparison B p U ξ, fun V f hf => ?_⟩
-  obtain ⟨z, hz⟩ := exists_app_eq_of_mem_imageSieve (exactWedgeComparison B p) ξ f hf
+  obtain ⟨z, hz⟩ := PresheafOfModules.exists_app_eq_of_mem_imageSieve (exactWedgeComparison B p) ξ f hf
   rw [← hz]
   have hspan : ∀ t ∈ Submodule.span ((X.sheaf.obj ⋙ forget₂ CommRingCat RingCat).obj (op V))
       (Set.range fun c : Fin p → (X.sheaf.obj ⋙ forget₂ CommRingCat RingCat).obj (op V) =>
@@ -339,7 +342,7 @@ theorem locallyGeneratedByExactWedges (p : ℕ) : LocallyGeneratedByExactWedges 
     | zero => rw [map_zero, map_zero]; exact zero_mem _
     | add a b _ _ ha hb => rw [map_add, map_add]; exact add_mem ha hb
     | smul r a _ ha =>
-        rw [LinearEquiv.map_smul, app_smul]
+        rw [LinearEquiv.map_smul, PresheafOfModules.app_smul]
         exact smul_mem_exactWedgeSubgroup B r ha
   have htop := Crystalline.span_range_ιMulti_eq_top
     (fun b : (X.sheaf.obj ⋙ forget₂ CommRingCat RingCat).obj (op V) =>
@@ -368,3 +371,4 @@ theorem deRhamComplex_eq (D D' : DeRhamDifferential B) : deRhamComplex B D = deR
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

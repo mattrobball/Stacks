@@ -47,13 +47,15 @@ used, and a geometric point meets one affine open.
 * [Stacks Project, Tag 04FN](https://stacks.math.columbia.edu/tag/04FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
 
@@ -86,7 +88,7 @@ public theorem isFG_etaleStalk_of_isConstructibleModuleSheaf
     ModuleCat.isFG Λ (etaleStalk B X.obj X.property t F.obj) := by
   obtain ⟨U, hU⟩ : ∃ U : X.obj.affineOpens, t.hom default ∈ (U.val : Set X.obj) := by
     have h : t.hom default ∈ (⊤ : X.obj.Opens) := trivial
-    rw [← iSup_affineOpens_eq_top X.obj] at h
+    rw [← AlgebraicGeometry.iSup_affineOpens_eq_top X.obj] at h
     obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.mp h
     exact ⟨U, hU⟩
   obtain ⟨s, hs⟩ := hF U
@@ -113,3 +115,4 @@ public theorem isFG_etaleStalk_of_isConstructibleModuleSheaf
 end AlgebraicGeometry
 
 end
+end Stacks

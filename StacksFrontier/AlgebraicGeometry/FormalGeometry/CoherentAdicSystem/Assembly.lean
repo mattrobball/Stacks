@@ -45,7 +45,7 @@ open Stacks.Algebraization
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -84,7 +84,7 @@ with the transition map.
 This is the constructor the library was missing: every other producer of
 `IsCoherentAdicSystem` transports a system that already exists. -/
 public theorem isCoherentAdicSystem_succQuotientSystem
-    (hcoh : ∀ n : ℕ, _root_.SheafOfModules.IsCoherent.{u} (G n))
+    (hcoh : ∀ n : ℕ, Root.SheafOfModules.IsCoherent.{u} (G n))
     (hann : ∀ n : ℕ, idealPowerMultiple K (n + 1) (G n) = ⊥) :
     IsCoherentAdicSystem K (succQuotientSystem K G e) :=
   ⟨hcoh, hann, fun n => ⟨e n, (succQuotientSystem_map_succ K G e n).symm⟩⟩
@@ -92,14 +92,14 @@ public theorem isCoherentAdicSystem_succQuotientSystem
 /-- The object of `Coh(X, 𝒦)` assembled from a sequence of coherent modules with successive
 quotient identifications. -/
 public def coherentAdicOfSuccQuotientIso
-    (hcoh : ∀ n : ℕ, _root_.SheafOfModules.IsCoherent.{u} (G n))
+    (hcoh : ∀ n : ℕ, Root.SheafOfModules.IsCoherent.{u} (G n))
     (hann : ∀ n : ℕ, idealPowerMultiple K (n + 1) (G n) = ⊥) :
     CoherentAdicSystems K :=
   ⟨succQuotientSystem K G e, isCoherentAdicSystem_succQuotientSystem K G e hcoh hann⟩
 
 /-- The terms of the assembled object of `Coh(X, 𝒦)` are the given modules. -/
 public theorem coherentAdicOfSuccQuotientIso_obj_obj
-    (hcoh : ∀ n : ℕ, _root_.SheafOfModules.IsCoherent.{u} (G n))
+    (hcoh : ∀ n : ℕ, Root.SheafOfModules.IsCoherent.{u} (G n))
     (hann : ∀ n : ℕ, idealPowerMultiple K (n + 1) (G n) = ⊥) (n : ℕᵒᵖ) :
     (coherentAdicOfSuccQuotientIso K G e hcoh hann).obj.obj n = G n.unop := rfl
 
@@ -114,7 +114,7 @@ variable {X : Scheme.{u}}
 essential-surjectivity argument delivers them — still produce an object of `Coh(X, 𝒦)` whose
 terms are the `G_n`. -/
 public theorem exists_coherentAdicSystem_of_succQuotientIso (K : X.IdealSheafData)
-    (G : ℕ → X.Modules) (hcoh : ∀ n : ℕ, _root_.SheafOfModules.IsCoherent.{u} (G n))
+    (G : ℕ → X.Modules) (hcoh : ∀ n : ℕ, Root.SheafOfModules.IsCoherent.{u} (G n))
     (hann : ∀ n : ℕ, idealPowerMultiple K (n + 1) (G n) = ⊥)
     (he : ∀ n : ℕ, Nonempty (idealPowerQuotient K (n + 1) (G (n + 1)) ≅ G n)) :
     ∃ F : CoherentAdicSystems K, ∀ n : ℕᵒᵖ, F.obj.obj n = G n.unop :=

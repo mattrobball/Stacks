@@ -39,13 +39,15 @@ an isomorphism. The input triangle is `Triplet.Spec_ofPointTensor_SpecTensorTo`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Pullback
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Pullback
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 add_to_stacks 01JT "points" AlgebraicGeometry.Scheme.Pullback.carrierEquiv
 add_to_sga "3 V 7.3" "partial" AlgebraicGeometry.Scheme.Pullback.carrierEquiv
@@ -85,3 +87,4 @@ public theorem isIso_residueFieldMap_specTensorTo_comp_residueFieldIso
   infer_instance
 
 end AlgebraicGeometry.Scheme.Pullback
+end Stacks

@@ -146,15 +146,17 @@ object-level dictionary and not its compatibility with composition.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The topology of the small étale site of the presheaf represented by the source of an étale
@@ -178,7 +180,7 @@ theorem chartLocalization_inducedTopology (X : SmallEtale B S hS F) :
   let K := Psrc.toGrothendieck
   let L := Q.toGrothendieck
   have hΦcov : CoverPreserving K L Φ := by
-    refine coverPreserving_of_generators Φ Psrc L ?_
+    refine CategoryTheory.coverPreserving_of_generators Φ Psrc L ?_
     intro A R hR
     obtain ⟨E, rfl, hE⟩ := (mem_precoverage_iff B S hS (yoneda.obj U)).mp hR
     rw [← Sieve.generate_map_eq_functorPushforward]
@@ -189,7 +191,7 @@ theorem chartLocalization_inducedTopology (X : SmallEtale B S hS F) :
     · simp [PreZeroHypercover.presieve₀_map]
     · exact hE
   have hΨcov : CoverPreserving L K Ψ := by
-    refine coverPreserving_of_generators Ψ Q K ?_
+    refine CategoryTheory.coverPreserving_of_generators Ψ Q K ?_
     intro A R hR
     change R.map (Over.forget X) ∈ PF ((Over.forget X).obj A) at hR
     obtain ⟨E, hEeq, hE⟩ := (mem_precoverage_iff B S hS F
@@ -299,7 +301,7 @@ theorem chartLocalization_op_comp_structurePresheaf (X : SmallEtale B S hS F) :
     (chartLocalization B S hS F X).op ⋙ (Over.forget X).op ⋙ structurePresheaf B S hS F =
       structurePresheaf B S hS (yoneda.obj ((toOver B S hS F).obj X)) :=
   congrArg (fun H : SmallEtale B S hS (yoneda.obj ((toOver B S hS F).obj X)) ⥤
-      BigFppfOver B S hS => (H ⋙ BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ)
+      BigFppfOver B S hS => (H ⋙ BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ)
     (chartLocalization_comp_forget_comp_toOver B S hS F X)
 
 /-- **The comparison of Stacks 04M0 matches the structure sheaves of commutative rings.** The
@@ -340,8 +342,9 @@ theorem ringSheaf_eq_chartLocalization_pushforward (hF : IsAlgebraicSpace B S hS
 end AlgebraicGeometry.Space.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- `AlgebraicGeometry.Space.SmallEtale.isDenseSubsite_chartLocalization` phrased for the
@@ -573,3 +576,4 @@ noncomputable def chartInverseImage_overMapPullbackIso {V U : SmallEtale B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

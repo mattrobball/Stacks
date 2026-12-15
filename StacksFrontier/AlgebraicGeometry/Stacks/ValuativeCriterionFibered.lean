@@ -68,9 +68,10 @@ object in the other.
 * [Stacks Project, Tag 004B](https://stacks.math.columbia.edu/tag/004B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
   CategoryTheory.BasedFunctor.comp CategoryTheory.Bicategory.InducedBicategory
@@ -88,7 +89,7 @@ canonical map `Spec K ⟶ Spec R` as a morphism of the site, an object `x` of `�
 point), an object `y` of `𝒴` (the special point), and a morphism `f(x) ⟶ y` of `𝒴` lying over the
 canonical map (the 2-morphism filling the square). -/
 structure FiberedValuativeSquare
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) where
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) where
   /-- The valuation ring. -/
   R : Type u
   [commRing : CommRing R]
@@ -126,7 +127,7 @@ namespace FiberedValuativeSquare
 
 attribute [instance] commRing domain valuationRing field algebra isFractionRing
 
-variable {B S hS} {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable {B S hS} {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
   {f : 𝒳 ⟶ 𝒴}
 
 /-- An extension `K'/K` of fields together with a valuation ring `R' ⊂ K'` dominating `R`, and the
@@ -214,12 +215,12 @@ end FiberedValuativeSquare
 fibred in groupoids.** Every valuative square admits a dotted arrow after an extension of the
 fraction field and passage to a dominating valuation ring. -/
 def FiberedValuativeExistence
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) : Prop :=
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) : Prop :=
   ∀ q : FiberedValuativeSquare B S hS f, ∃ e : q.Extension, Nonempty (FiberedValuativeSquare.Lift e)
 
 namespace FiberedValuativeSquare
 
-variable {B S hS} {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable {B S hS} {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
   {f : 𝒳 ⟶ 𝒴}
 
 /-- The trivial extension of a valuative square, along the identities of the valuation ring and
@@ -333,7 +334,7 @@ rings. -/
 theorem ValuativeSquare.exists_of_toFibered {f : 𝒳 ⟶ 𝒴} (q : ValuativeSquare B S hS f)
     (e : q.toFibered.Extension) (l : FiberedValuativeSquare.Lift e) :
     ∃ e' : q.DominatingExtension,
-      Nonempty (DottedArrow (e'.k ≫ q.x) e'.j f.hom (e'.a ≫ q.y) e'.inducedGamma) := by
+      Nonempty (CategoryTheory.DottedArrow (e'.k ≫ q.x) e'.j f.hom (e'.a ≫ q.y) e'.inducedGamma) := by
   let e' := dominatingExtensionOfRingMaps B q e.R' e.K' e.ringMap e.fieldMap e.isLocalHom
     e.fraction_comm e.ring_mem e.field_mem
   have hgo : e'.genericOver = e.genericOver :=
@@ -358,7 +359,7 @@ lemma, and the filling 2-morphism is the 2-Yoneda extension of the link. -/
 theorem FiberedValuativeSquare.exists_of_valuativeSquare {f : 𝒳 ⟶ 𝒴}
     (q : FiberedValuativeSquare B S hS f.hom)
     (H : ∀ Q : ValuativeSquare B S hS f, ∃ e : Q.DominatingExtension,
-      Nonempty (DottedArrow (e.k ≫ Q.x) e.j f.hom (e.a ≫ Q.y) e.inducedGamma)) :
+      Nonempty (CategoryTheory.DottedArrow (e.k ≫ Q.x) e.j f.hom (e.a ≫ Q.y) e.inducedGamma)) :
     ∃ e : q.Extension, Nonempty (FiberedValuativeSquare.Lift e) := by
   classical
   let KS := siteObject B S hS q.field_mem
@@ -369,12 +370,12 @@ theorem FiberedValuativeSquare.exists_of_valuativeSquare {f : 𝒳 ⟶ 𝒴}
     (Functor.congr_obj f.hom.hom.w q.x).symm.trans
       (IsHomLift.domain_eq 𝒴.val.val.p q.genericMap q.link)
   have hY : 𝒴.val.val.p.obj q.y = RS := IsHomLift.codomain_eq 𝒴.val.val.p q.genericMap q.link
-  obtain ⟨G, cG, hcG⟩ := Functor.TwoYoneda.exists_basedFunctor_unitHom 𝒳.val.val.p
+  obtain ⟨G, cG, hcG⟩ := CategoryTheory.Functor.TwoYoneda.exists_basedFunctor_unitHom 𝒳.val.val.p
     𝒳.val.isFiberedInGroupoids q.x hX
-  obtain ⟨L, cL, hcL⟩ := Functor.TwoYoneda.exists_basedFunctor_unitHom 𝒴.val.val.p
+  obtain ⟨L, cL, hcL⟩ := CategoryTheory.Functor.TwoYoneda.exists_basedFunctor_unitHom 𝒴.val.val.p
     𝒴.val.isFiberedInGroupoids q.y hY
   have hcLiso : IsIso cL :=
-    Functor.isIso_of_fiber_isGroupoid
+    CategoryTheory.Functor.isIso_of_fiber_isGroupoid
       (𝒴.val.isFiberedInGroupoids.fiber_isGroupoid RS) cL hcL
   have hfcG : 𝒴.val.val.p.IsHomLift (𝟙 KS) (f.hom.hom.map cG) := map_isHomLift f.hom hcG
   have hcLinv : 𝒴.val.val.p.IsHomLift (𝟙 RS) (inv cL) :=
@@ -388,10 +389,10 @@ theorem FiberedValuativeSquare.exists_of_valuativeSquare {f : 𝒳 ⟶ 𝒴}
   have hc₁ : 𝒴.val.val.p.IsHomLift q.genericMap c := by
     have hc₂ := comp_isHomLift_id hc₀ hcLinv
     simpa only [c, Category.assoc] using hc₂
-  let δ := Functor.TwoYoneda.homOverBase 𝒴.val.val.p q.genericMap 𝒴.val.isFiberedInGroupoids
+  let δ := CategoryTheory.Functor.TwoYoneda.homOverBase 𝒴.val.val.p q.genericMap 𝒴.val.isFiberedInGroupoids
     (G := BasedFunctor.comp G f.hom.hom) (H := L) c hc₁
   have hδiso : IsIso δ :=
-    Functor.TwoYoneda.isIso_hom 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids δ
+    CategoryTheory.Functor.TwoYoneda.isIso_hom 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids δ
   let γQ := @inv _ _ _ _ δ hδiso
   let Q : ValuativeSquare B S hS f :=
     { R := q.R, K := q.K, ring_mem := q.ring_mem, field_mem := q.field_mem
@@ -404,10 +405,10 @@ theorem FiberedValuativeSquare.exists_of_valuativeSquare {f : 𝒳 ⟶ 𝒴}
       y := Bicategory.InducedBicategory.mkHom L
       γ := ⟨γQ⟩ }
   have hcQ : pointLink B Q = c := by
-    have hδfac := Functor.TwoYoneda.homOverBase_fac 𝒴.val.val.p q.genericMap
+    have hδfac := CategoryTheory.Functor.TwoYoneda.homOverBase_fac 𝒴.val.val.p q.genericMap
       𝒴.val.isFiberedInGroupoids (G := BasedFunctor.comp G f.hom.hom) (H := L) c hc₁
     have hisoγ : IsIso (γQ.app (Over.mk (𝟙 KS))) :=
-      Functor.isIso_of_fiber_isGroupoid
+      CategoryTheory.Functor.isIso_of_fiber_isGroupoid
         (𝒴.val.isFiberedInGroupoids.fiber_isGroupoid KS) _
         (γQ.isHomLift' (Over.mk (𝟙 KS)))
     have := hisoγ
@@ -451,3 +452,4 @@ end Comparison
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

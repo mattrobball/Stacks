@@ -46,18 +46,21 @@ by a further 1-morphism on the left is computed by `unit_whiskerLeft_whiskerLeft
 in the bicategory `E`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Bicategory Category
+open _root_.CategoryTheory.Bicategory _root_.CategoryTheory.Category
 
 universe w₁ w₂ w₃ v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
-variable {C : Type u₁} [Bicategory.{w₁, v₁} C] {D : Type u₂} [Bicategory.{w₂, v₂} D]
-  {E : Type u₃} [Bicategory.{w₃, v₃} E]
+variable {C : Type u₁} [CategoryTheory.Bicategory.{w₁, v₁} C] {D : Type u₂} [CategoryTheory.Bicategory.{w₂, v₂} D]
+  {E : Type u₃} [CategoryTheory.Bicategory.{w₃, v₃} E]
 
 /-- **A family of arrows from a pseudofunctor `I` to a pseudofunctor `K`**: an object `obj X` of
 `D` for every object `X` of `C`, and a 1-morphism `unit X : I X ⟶ K (obj X)`. It is a family of
@@ -209,8 +212,8 @@ lemma map₂_id {X X' : C} (f : X ⟶ X') : A.map₂ (𝟙 f) = 𝟙 (A.map f) :
 lemma map₂_comp {X X' : C} {f g h : X ⟶ X'} (θ : f ⟶ g) (θ' : g ⟶ h) :
     A.map₂ (θ ≫ θ') = A.map₂ θ ≫ A.map₂ θ' := by
   apply (A.homFunctor X (A.obj X')).map_injective
-  simp only [homFunctor_map, PrelaxFunctor.map₂_comp, whiskerLeft_comp, unit_whiskerLeft_map₂,
-    comp_whiskerRight, assoc, Iso.inv_hom_id_assoc]
+  simp only [homFunctor_map, CategoryTheory.PrelaxFunctor.map₂_comp, whiskerLeft_comp, unit_whiskerLeft_map₂,
+    comp_whiskerRight, assoc, CategoryTheory.Iso.inv_hom_id_assoc]
   rfl
 
 /-- Naturality of `UniversalArrows.mapCompAux` in the second 1-morphism, under the universal
@@ -220,9 +223,9 @@ lemma mapCompAux_hom_whiskerLeft_map₂ {X X' X'' : C} (f : X ⟶ X') {g h : X' 
     (θ : g ⟶ h) :
     (A.mapCompAux f g).hom ≫ A.unit X ◁ K.map₂ (A.map f ◁ A.map₂ θ) =
       A.unit X ◁ K.map₂ (A.map₂ (f ◁ θ)) ≫ (A.mapCompAux f h).hom := by
-  rw [Pseudofunctor.map₂_whisker_left, whiskerLeft_comp, whiskerLeft_comp,
-    unit_whiskerLeft_whiskerLeft_map₂, unit_whiskerLeft_map₂, Pseudofunctor.map₂_whisker_left]
-  simp only [mapCompAux, Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
+  rw [CategoryTheory.Pseudofunctor.map₂_whisker_left, whiskerLeft_comp, whiskerLeft_comp,
+    unit_whiskerLeft_whiskerLeft_map₂, unit_whiskerLeft_map₂, CategoryTheory.Pseudofunctor.map₂_whisker_left]
+  simp only [mapCompAux, CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
     assoc]
   simp
 
@@ -234,9 +237,9 @@ private lemma eq_mapComp_hom_comp_of_mapCompAux {X X' X'' : C} {f f' : X ⟶ X'}
       A.unit X ◁ K.map₂ ψ ≫ (A.mapCompAux f' g').hom) :
     ψ = (A.mapComp f g).hom ≫ φ ≫ (A.mapComp f' g').inv := by
   apply (A.homFunctor X (A.obj X'')).map_injective
-  simp only [homFunctor_map, PrelaxFunctor.map₂_comp, whiskerLeft_comp,
+  simp only [homFunctor_map, CategoryTheory.PrelaxFunctor.map₂_comp, whiskerLeft_comp,
     unit_whiskerLeft_mapComp_hom, unit_whiskerLeft_mapComp_inv]
-  rw [← assoc, h, assoc, Iso.hom_inv_id, comp_id]
+  rw [← assoc, h, assoc, CategoryTheory.Iso.hom_inv_id, comp_id]
 
 /-- `map₂ (f ◁ θ)` is `map f ◁ map₂ θ`, conjugated by `UniversalArrows.mapComp`. -/
 lemma map₂_whisker_left {X X' X'' : C} (f : X ⟶ X') {g h : X' ⟶ X''} (θ : g ⟶ h) :
@@ -250,12 +253,12 @@ lemma mapCompAux_hom_whiskerRight_map₂ {X X' X'' : C} {f g : X ⟶ X'} (θ : f
     (h : X' ⟶ X'') :
     (A.mapCompAux f h).hom ≫ A.unit X ◁ K.map₂ (A.map₂ θ ▷ A.map h) =
       A.unit X ◁ K.map₂ (A.map₂ (θ ▷ h)) ≫ (A.mapCompAux g h).hom := by
-  rw [Pseudofunctor.map₂_whisker_right, whiskerLeft_comp, whiskerLeft_comp,
+  rw [CategoryTheory.Pseudofunctor.map₂_whisker_right, whiskerLeft_comp, whiskerLeft_comp,
     unit_whiskerLeft_whiskerRight,
-    unit_whiskerLeft_map₂, unit_whiskerLeft_map₂, Pseudofunctor.map₂_whisker_right]
-  simp only [mapCompAux, Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
+    unit_whiskerLeft_map₂, unit_whiskerLeft_map₂, CategoryTheory.Pseudofunctor.map₂_whisker_right]
+  simp only [mapCompAux, CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
     assoc]
-  simp only [comp_whiskerRight, assoc, Iso.hom_inv_id_assoc, Iso.inv_hom_id_assoc,
+  simp only [comp_whiskerRight, assoc, CategoryTheory.Iso.hom_inv_id_assoc, CategoryTheory.Iso.inv_hom_id_assoc,
     inv_hom_whiskerRight_assoc, whiskerLeft_inv_hom_assoc]
   rw [← associator_inv_naturality_left_assoc, whisker_exchange_assoc]
   bicategory
@@ -275,7 +278,7 @@ lemma whiskerLeft_mapIso_inv_whiskerRight {X X' : C} (f : X ⟶ X') {W : E}
         (α_ _ _ _).inv := by
   have hx := whisker_exchange η (A.mapIso f).inv
   simp only [whiskerRight_comp] at hx
-  simp only [← assoc, Iso.eq_comp_inv]
+  simp only [← assoc, CategoryTheory.Iso.eq_comp_inv]
   simp only [assoc]
   simpa using hx
 
@@ -284,15 +287,15 @@ lemma map₂_left_unitor {X X' : C} (f : X ⟶ X') :
     A.map₂ (λ_ f).hom = (A.mapComp (𝟙 X) f).hom ≫ (A.mapId X).hom ▷ A.map f ≫
       (λ_ (A.map f)).hom := by
   apply (A.homFunctor X (A.obj X')).map_injective
-  simp only [homFunctor_map, PrelaxFunctor.map₂_comp, whiskerLeft_comp,
-    unit_whiskerLeft_mapComp_hom, unit_whiskerLeft_map₂, Pseudofunctor.map₂_whisker_right,
-    unit_whiskerLeft_whiskerRight, unit_whiskerLeft_mapId_hom, Pseudofunctor.map₂_left_unitor]
-  simp only [mapCompAux, mapIdAux, Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom,
+  simp only [homFunctor_map, CategoryTheory.PrelaxFunctor.map₂_comp, whiskerLeft_comp,
+    unit_whiskerLeft_mapComp_hom, unit_whiskerLeft_map₂, CategoryTheory.Pseudofunctor.map₂_whisker_right,
+    unit_whiskerLeft_whiskerRight, unit_whiskerLeft_mapId_hom, CategoryTheory.Pseudofunctor.map₂_left_unitor]
+  simp only [mapCompAux, mapIdAux, CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, whiskerLeftIso_hom,
     whiskerRightIso_hom, assoc]
   simp only [homFunctor_obj, comp_whiskerRight, leftUnitor_whiskerRight, assoc, whisker_assoc,
-    triangle_assoc_comp_right_inv_assoc, whiskerLeft_inv_hom_assoc, Iso.inv_hom_id_assoc,
-    whiskerLeft_inv_hom_whiskerRight_assoc, whiskerLeft_inv_hom, comp_id, Iso.hom_inv_id_assoc,
-    inv_hom_whiskerRight_assoc, Iso.cancel_iso_hom_left]
+    triangle_assoc_comp_right_inv_assoc, whiskerLeft_inv_hom_assoc, CategoryTheory.Iso.inv_hom_id_assoc,
+    whiskerLeft_inv_hom_whiskerRight_assoc, whiskerLeft_inv_hom, comp_id, CategoryTheory.Iso.hom_inv_id_assoc,
+    inv_hom_whiskerRight_assoc, CategoryTheory.Iso.cancel_iso_hom_left]
   rw [whiskerLeft_mapIso_inv_whiskerRight_assoc]
   simp
 
@@ -301,11 +304,11 @@ lemma map₂_right_unitor {X X' : C} (f : X ⟶ X') :
     A.map₂ (ρ_ f).hom = (A.mapComp f (𝟙 X')).hom ≫ A.map f ◁ (A.mapId X').hom ≫
       (ρ_ (A.map f)).hom := by
   apply (A.homFunctor X (A.obj X')).map_injective
-  simp only [homFunctor_map, PrelaxFunctor.map₂_comp, whiskerLeft_comp,
-    unit_whiskerLeft_mapComp_hom, unit_whiskerLeft_map₂, Pseudofunctor.map₂_whisker_left,
-    Pseudofunctor.map₂_right_unitor]
+  simp only [homFunctor_map, CategoryTheory.PrelaxFunctor.map₂_comp, whiskerLeft_comp,
+    unit_whiskerLeft_mapComp_hom, unit_whiskerLeft_map₂, CategoryTheory.Pseudofunctor.map₂_whisker_left,
+    CategoryTheory.Pseudofunctor.map₂_right_unitor]
   simp only [unit_whiskerLeft_whiskerLeft, unit_whiskerLeft_mapId_hom, mapCompAux, mapIdAux,
-    Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom, assoc]
+    CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom, assoc]
   simp
 
 /-- Compatibility of `UniversalArrows.map₂` with associators. -/
@@ -314,19 +317,19 @@ lemma map₂_associator {X₀ X₁ X₂ X₃ : C} (f : X₀ ⟶ X₁) (g : X₁ 
       (α_ (A.map f) (A.map g) (A.map h)).hom ≫ A.map f ◁ (A.mapComp g h).inv ≫
         (A.mapComp f (g ≫ h)).inv := by
   apply (A.homFunctor X₀ (A.obj X₃)).map_injective
-  simp only [homFunctor_map, PrelaxFunctor.map₂_comp, whiskerLeft_comp,
+  simp only [homFunctor_map, CategoryTheory.PrelaxFunctor.map₂_comp, whiskerLeft_comp,
     unit_whiskerLeft_mapComp_hom, unit_whiskerLeft_mapComp_inv, unit_whiskerLeft_map₂,
-    Pseudofunctor.map₂_whisker_right, Pseudofunctor.map₂_whisker_left,
-    unit_whiskerLeft_whiskerRight, Pseudofunctor.map₂_associator]
+    CategoryTheory.Pseudofunctor.map₂_whisker_right, CategoryTheory.Pseudofunctor.map₂_whisker_left,
+    unit_whiskerLeft_whiskerRight, CategoryTheory.Pseudofunctor.map₂_associator]
   simp only [unit_whiskerLeft_whiskerLeft, unit_whiskerLeft_mapComp_inv, mapCompAux,
-    Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv, whiskerLeftIso_hom,
+    CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.trans_inv, CategoryTheory.Iso.symm_hom, CategoryTheory.Iso.symm_inv, whiskerLeftIso_hom,
     whiskerLeftIso_inv, whiskerRightIso_hom, whiskerRightIso_inv, assoc]
   simp only [homFunctor_obj, comp_whiskerRight, whisker_assoc, assoc, whiskerRight_comp,
-    whiskerLeft_comp, whiskerLeft_inv_hom_assoc, Iso.hom_inv_id_assoc, inv_hom_whiskerRight_assoc,
-    Iso.inv_hom_id_assoc, whiskerLeft_whiskerLeft_inv_hom_assoc, pentagon_hom_hom_inv_hom_hom_assoc,
+    whiskerLeft_comp, whiskerLeft_inv_hom_assoc, CategoryTheory.Iso.hom_inv_id_assoc, inv_hom_whiskerRight_assoc,
+    CategoryTheory.Iso.inv_hom_id_assoc, whiskerLeft_whiskerLeft_inv_hom_assoc, pentagon_hom_hom_inv_hom_hom_assoc,
     pentagon_hom_inv_inv_inv_inv_assoc, whiskerLeft_inv_hom_whiskerRight_assoc,
     hom_inv_whiskerRight_assoc, inv_hom_whiskerRight_whiskerRight_assoc, pentagon_assoc,
-    Iso.cancel_iso_hom_left]
+    CategoryTheory.Iso.cancel_iso_hom_left]
   rw [whiskerLeft_mapIso_inv_whiskerRight_assoc]
   simp
 
@@ -359,7 +362,7 @@ is `f ↦ I f ≫ unit X'`.** -/
 noncomputable def mapFunctorCompHomFunctorIso (X X' : C) :
     A.pseudofunctor.mapFunctor X X' ⋙ A.homFunctor X (A.obj X') ≅
       I.mapFunctor X X' ⋙ postcomp (I.obj X) (A.unit X') :=
-  NatIso.ofComponents (fun f => A.mapIso f) fun θ =>
+  CategoryTheory.NatIso.ofComponents (fun f => A.mapIso f) fun θ =>
     A.unit_whiskerLeft_map₂_comp_mapIso_hom θ
 
 /-- **The functors of hom-categories of the pseudofunctor are equivalences** as soon as the
@@ -369,8 +372,8 @@ theorem isEquivalence_mapFunctor (X X' : C)
     (A.pseudofunctor.mapFunctor X X').IsEquivalence := by
   have h₁ : (A.homFunctor X (A.obj X')).IsEquivalence := hA X X'
   have h₂ : (A.pseudofunctor.mapFunctor X X' ⋙ A.homFunctor X (A.obj X')).IsEquivalence :=
-    Functor.isEquivalence_of_iso (A.mapFunctorCompHomFunctorIso X X').symm
-  exact @Functor.isEquivalence_of_comp_right _ _ _ _ _ _ _ _ h₁ h₂
+    CategoryTheory.Functor.isEquivalence_of_iso (A.mapFunctorCompHomFunctorIso X X').symm
+  exact @CategoryTheory.Functor.isEquivalence_of_comp_right _ _ _ _ _ _ _ _ h₁ h₂
 
 end UniversalArrows
 
@@ -379,3 +382,4 @@ end Pseudofunctor
 end CategoryTheory
 
 end
+end Stacks

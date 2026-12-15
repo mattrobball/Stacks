@@ -22,13 +22,15 @@ generators). This is the equality `𝔪' = (x₁, z₂, z₃)` of Section 54.12 
   `A'` at `𝔪'` has embedding dimension at most three.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] {x : Fin 3 → A}
   (S : Type u) [CommRing S] [Algebra A S] [IsLocalization.Away (x 0) S]
@@ -122,3 +124,4 @@ theorem spanFinrank_maximalIdeal_eq_of_ringEquiv {R R' : Type*} [CommRing R] [Co
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -210,7 +210,7 @@ of Stacks 0693 as the argument `hcompSmooth`; that case is proved in the reposit
 discharged. -/
 theorem SmoothFactorization.isKoszulRegularImmersion
     (hcompSmooth : AlgebraicGeometry.KoszulRegularCompSmooth.{u}) (F : SmoothFactorization f)
-    (hf : IsLocalCompleteIntersectionMorphism f) : IsKoszulRegularImmersion F.imm := by
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) : IsKoszulRegularImmersion F.imm := by
   have htop : IsKoszulRegularImmersion ((⊤ : X.Opens).ι ≫ F.imm) :=
     AlgebraicGeometry.isKoszulRegularImmersion_of_isLocalCompleteIntersectionMorphism
       hcompSmooth f F.proj ⊤ ((⊤ : X.Opens).ι ≫ F.imm) hf (by rw [Category.assoc, F.imm_proj])
@@ -252,7 +252,7 @@ variable (F F' : SmoothFactorization f)
 the morphism `(i, i')` induced by the two immersions, and its smooth morphism is the projection to
 `P` followed by `g`, which agrees with the projection to `P'` followed by `g'`. -/
 def SmoothFactorization.commonRefinement : SmoothFactorization f where
-  ambient := pullback F.proj F'.proj
+  ambient := Limits.pullback F.proj F'.proj
   imm := pullback.lift F.imm F'.imm (by rw [F.imm_proj, F'.imm_proj])
   proj := pullback.fst F.proj F'.proj ≫ F.proj
   isImmersion := by
@@ -318,7 +318,7 @@ variable (F : SmoothFactorization f) {F' : SmoothFactorization f}
 
 /-- The scheme `X ×_P P'` of the second step of the proof of Stacks 0FF2, the fibre product of the
 immersion `i : X ⟶ P` of `F` along a refinement `p : P' ⟶ P`. -/
-abbrev SmoothFactorization.refinementAmbient : Scheme.{u} := pullback F.imm p
+abbrev SmoothFactorization.refinementAmbient : Scheme.{u} := Limits.pullback F.imm p
 
 /-- The retraction `p̄ : X ×_P P' ⟶ X`, the base change of the refinement `p` along the immersion
 `i : X ⟶ P`. It is smooth because `p` is. -/

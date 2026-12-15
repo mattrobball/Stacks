@@ -18,7 +18,8 @@ localization and surjective base change, and the totally ramified Galois orbit e
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 open nonZeroDivisors
 open WithZero
 
@@ -30,6 +31,7 @@ attribute [local instance] Ideal.Quotient.field
 universe uA uB uC uK uL uM uK₁
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- Ramification indices over a base are unchanged by replacing the base with a quotient ring
 through which the structure map factors. -/
@@ -444,3 +446,4 @@ theorem exists_isGalois_totallyRamified_orbitExtension_forall_depth
   exact Ideal.span_singleton_le_span_singleton.mpr (pow_dvd_pow π hN) (hV v)
 
 end IsDiscreteValuationRing
+end Stacks

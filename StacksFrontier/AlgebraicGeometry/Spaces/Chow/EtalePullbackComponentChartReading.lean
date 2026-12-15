@@ -57,13 +57,15 @@ also imports.
 * [Stacks Project, Tag 0ENM](https://stacks.math.columbia.edu/tag/0ENM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -74,13 +76,13 @@ attribute [local instance] pointTopology
 primes carries nonzerodivisors to nonzerodivisors.** If `φ(a)` were a zerodivisor it would lie in
 a minimal prime `𝔮` of the reduced target, so `a` would lie in `φ^{-1}(𝔮)`, a minimal prime of the
 source, and an element of a minimal prime is a zerodivisor. -/
-theorem _root_.Ring.nonZeroDivisors_le_comap_of_comap_mem_minimalPrimes {A C : Type*}
+theorem _root_.Stacks.Ring.nonZeroDivisors_le_comap_of_comap_mem_minimalPrimes {A C : Type*}
     [CommRing A] [CommRing C] [_root_.IsReduced C] (φ : A →+* C)
     (h : ∀ q ∈ minimalPrimes C, Ideal.comap φ q ∈ minimalPrimes A) :
     nonZeroDivisors A ≤ (nonZeroDivisors C).comap φ := by
   intro a ha
   by_contra hcon
-  obtain ⟨q, hq, haq⟩ := _root_.exists_mem_minimalPrimes_of_notMem_nonZeroDivisors C
+  obtain ⟨q, hq, haq⟩ := Stacks.exists_mem_minimalPrimes_of_notMem_nonZeroDivisors C
     (a := φ a) (fun hmem => hcon (Submonoid.mem_comap.2 hmem))
   exact notMem_nonZeroDivisors_of_mem_mem_minimalPrimes (Ideal.mem_comap.2 haq) (h q hq) ha
 
@@ -94,29 +96,29 @@ point moves by contraction along restriction of sections
 (`AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE`). So the hypothesis says exactly that
 the minimal primes of `Γ(T, 𝒪_T)` contract to minimal primes of `Γ(V, 𝒪_V)`, and
 `Ring.nonZeroDivisors_le_comap_of_comap_mem_minimalPrimes` applies. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.nonZeroDivisors_le_comap_appTop
-    {T V : Scheme.{u}} [IsAffine T] [IsAffine V] [IsReduced T] (π : T ⟶ V)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.nonZeroDivisors_le_comap_appTop
+    {T V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsReduced T] (π : T ⟶ V)
     (hπ : Set.MapsTo π (genericPoints T) (genericPoints V)) :
     nonZeroDivisors Γ(V, ⊤) ≤ (nonZeroDivisors Γ(T, ⊤)).comap π.appTop.hom := by
   refine Ring.nonZeroDivisors_le_comap_of_comap_mem_minimalPrimes _ fun q hq => ?_
   have hqp : q.IsPrime := hq.isPrime
-  have hprime : (isAffineOpen_top T).primeIdealOf
-      ⟨(isAffineOpen_top T).fromSpec ⟨q, hqp⟩, trivial⟩ = ⟨q, hqp⟩ :=
-    primeIdealOf_fromSpec (isAffineOpen_top T) ⟨q, hqp⟩
-  have hnat := IsAffineOpen.comap_primeIdealOf_appLE (f := π)
-    (x := (isAffineOpen_top T).fromSpec ⟨q, hqp⟩) (⊤ : V.Opens) (isAffineOpen_top V)
-    (⊤ : T.Opens) (isAffineOpen_top T) le_top trivial
-  rw [hprime, show π.appLE ⊤ ⊤ le_top = π.appTop from Scheme.Hom.appLE_eq_app π] at hnat
+  have hprime : (AlgebraicGeometry.isAffineOpen_top T).primeIdealOf
+      ⟨(AlgebraicGeometry.isAffineOpen_top T).fromSpec ⟨q, hqp⟩, trivial⟩ = ⟨q, hqp⟩ :=
+    primeIdealOf_fromSpec (AlgebraicGeometry.isAffineOpen_top T) ⟨q, hqp⟩
+  have hnat := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE (f := π)
+    (x := (AlgebraicGeometry.isAffineOpen_top T).fromSpec ⟨q, hqp⟩) (⊤ : V.Opens) (AlgebraicGeometry.isAffineOpen_top V)
+    (⊤ : T.Opens) (AlgebraicGeometry.isAffineOpen_top T) le_top trivial
+  rw [hprime, show π.appLE ⊤ ⊤ le_top = π.appTop from AlgebraicGeometry.Scheme.Hom.appLE_eq_app π] at hnat
   rw [show Ideal.comap π.appTop.hom q =
-    ((isAffineOpen_top V).primeIdealOf
-      ⟨π ((isAffineOpen_top T).fromSpec ⟨q, hqp⟩), trivial⟩).asIdeal from
+    ((AlgebraicGeometry.isAffineOpen_top V).primeIdealOf
+      ⟨π ((AlgebraicGeometry.isAffineOpen_top T).fromSpec ⟨q, hqp⟩), trivial⟩).asIdeal from
     congrArg PrimeSpectrum.asIdeal hnat]
-  exact primeIdealOf_mem_minimalPrimes_of_mem_genericPoints ⊤ (isAffineOpen_top V) _ trivial
-    (hπ (mem_genericPoints_fromSpec_of_mem_minimalPrimes (isAffineOpen_top T) q hq))
+  exact primeIdealOf_mem_minimalPrimes_of_mem_genericPoints ⊤ (AlgebraicGeometry.isAffineOpen_top V) _ trivial
+    (hπ (mem_genericPoints_fromSpec_of_mem_minimalPrimes (AlgebraicGeometry.isAffineOpen_top T) q hq))
 
 section ChartPreimageComponents
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
 
@@ -263,21 +265,21 @@ nonzerodivisor — `AlgebraicGeometry.Scheme.Hom.nonZeroDivisors_le_comap_appTop
 theorem nonZeroDivisors_le_comap_chartGlobalSectionsRestrict
     (Y : Subfunctor X) (hY : IsClosedSubspace B S hS Y)
     (hYcomp : subspacePointSet B S hS X Y ∈ irreducibleComponents (points B S hS X))
-    (W : SmallEtale B S hS X) [IsAffine W.obj.left.left.obj]
-    [IsAffine (closedSubspaceBaseChangeChart B S hS hX Y hY W).obj.left.left.obj]
-    [IsReduced (closedSubspaceBaseChangeChart B S hS hX Y hY W).obj.left.left.obj] :
+    (W : SmallEtale B S hS X) [AlgebraicGeometry.IsAffine W.obj.left.left.obj]
+    [AlgebraicGeometry.IsAffine (closedSubspaceBaseChangeChart B S hS hX Y hY W).obj.left.left.obj]
+    [AlgebraicGeometry.IsReduced (closedSubspaceBaseChangeChart B S hS hX Y hY W).obj.left.left.obj] :
     nonZeroDivisors Γ(((SmallEtale.toOver B S hS X).obj W).left.obj, ⊤) ≤
       (nonZeroDivisors Γ(((SmallEtale.toOver B S hS Y.toFunctor).obj
           (closedSubspaceBaseChangeChart B S hS hX Y hY W)).left.obj, ⊤)).comap
         (chartGlobalSectionsRestrict B S hS
           (closedSubspaceBaseChangeChartDiagram B S hS hX Y hY W).g) := by
-  have : IsAffine (chartScheme W) := inferInstanceAs (IsAffine W.obj.left.left.obj)
-  have : IsAffine (chartScheme (closedSubspaceBaseChangeChart B S hS hX Y hY W)) :=
+  have : AlgebraicGeometry.IsAffine (chartScheme W) := inferInstanceAs (AlgebraicGeometry.IsAffine W.obj.left.left.obj)
+  have : AlgebraicGeometry.IsAffine (chartScheme (closedSubspaceBaseChangeChart B S hS hX Y hY W)) :=
     inferInstanceAs
-      (IsAffine (closedSubspaceBaseChangeChart B S hS hX Y hY W).obj.left.left.obj)
-  have : IsReduced (chartScheme (closedSubspaceBaseChangeChart B S hS hX Y hY W)) :=
+      (AlgebraicGeometry.IsAffine (closedSubspaceBaseChangeChart B S hS hX Y hY W).obj.left.left.obj)
+  have : AlgebraicGeometry.IsReduced (chartScheme (closedSubspaceBaseChangeChart B S hS hX Y hY W)) :=
     inferInstanceAs
-      (IsReduced (closedSubspaceBaseChangeChart B S hS hX Y hY W).obj.left.left.obj)
+      (AlgebraicGeometry.IsReduced (closedSubspaceBaseChangeChart B S hS hX Y hY W).obj.left.left.obj)
   exact Scheme.Hom.nonZeroDivisors_le_comap_appTop
     (closedSubspaceBaseChangeChartProj B S hS hX Y hY W)
     (mapsTo_genericPoints_closedSubspaceBaseChangeChartProj B S hS hX hdec Y hY hYcomp W)
@@ -288,7 +290,7 @@ end ChartPreimageComponents
 
 section ComponentChartReading
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hdec : IsDecentSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hintY : IsIntegralSpace B S hS Y)
@@ -317,11 +319,11 @@ carries nonzerodivisors to nonzerodivisors, which is
 theorem rationalFunctionsToTotalFractionRing_rationalFunctionMap_componentChart
     (hgen : pointsMap B S hS X'.toFunctor (X'.ι ≫ f)
         (genericPoint B S hS hX'alg hintX') = genericPoint B S hS hY hintY)
-    (W : SmallEtale B S hS X) [IsAffine W.obj.left.left.obj] [IsReduced W.obj.left.left.obj]
-    [IsLocallyNoetherian W.obj.left.left.obj]
-    [IsAffine (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
-    [IsReduced (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
-    [IsLocallyNoetherian
+    (W : SmallEtale B S hS X) [AlgebraicGeometry.IsAffine W.obj.left.left.obj] [AlgebraicGeometry.IsReduced W.obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian W.obj.left.left.obj]
+    [AlgebraicGeometry.IsAffine (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
+    [AlgebraicGeometry.IsReduced (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian
       (closedSubspaceBaseChangeChart B S hS hX X' hX'cl W).obj.left.left.obj]
     (g : rationalFunctions B S hS hY) :
     rationalFunctionsToTotalFractionRing B S hS hX'alg
@@ -405,3 +407,4 @@ theorem pointsMap_genericPoint_eq_genericPoint_irreducibleComponentSubspace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

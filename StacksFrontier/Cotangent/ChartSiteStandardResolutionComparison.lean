@@ -56,14 +56,16 @@ written as additive maps, semilinear along `ULift 𝒪_X(U) ≃ 𝒪_X(U)`, rath
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
-open scoped ChangeOfRings TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
+open scoped ChangeOfRings _root_.TensorProduct
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Sites.FibredCategory.FibredCategorySituation
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {A : Type u} [CommRing A] {B : CommAlgCat.{u} A}
 
@@ -142,9 +144,10 @@ theorem cotangentTerm_addMonoidHom_ext (n : SimplexCategoryᵒᵖ) {R : Type*} [
 end CommAlgCat
 
 namespace AlgebraicGeometry.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
-variable (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
-  (structureMap : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] (X : AlgebraicGeometry.Scheme.{u})
+  (structureMap : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 /-- The structure map `Λ → Λ̲(U) → 𝒪_X(U)` of `U ↦ L_{𝒪_X(U)/Λ}` is `Λ → Γ(X, 𝒪_X) → 𝒪_X(U)`. -/
 theorem constantBasePresheafToSheaf_comp_constantStructureMap_app (U : X.Opens) :
@@ -219,7 +222,7 @@ def chartResolutionIso (U : X.Opens) (n : SimplexCategory) :
       (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).obj
         ((CommAlgCat.standardResolution.{u, u} Λ
           (sectionCotangentAlgebra Λ X structureMap U)).left.obj (op n)) :=
-  Scheme.ΓSpecIso _ ≪≫ (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).mapIso
+  AlgebraicGeometry.Scheme.ΓSpecIso _ ≪≫ (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).mapIso
     ((SimplicialObject.Augmented.drop.mapIso
       ((CommAlgCat.standardResolutionFunctor.{u, u} Λ).mapIso
         (openAlgebraIso Λ X structureMap U))).app (op n))
@@ -242,15 +245,15 @@ theorem chartResolutionIso_hom_augmentation (U : X.Opens) (n : SimplexCategory) 
       (openAlgebraIso Λ X structureMap U).hom).w (op n)
   have hw' := congrArg (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map hw
   rw [Functor.map_comp, Functor.map_comp] at hw'
-  change (Scheme.ΓSpecIso _).hom ≫ ((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map
+  change (AlgebraicGeometry.Scheme.ΓSpecIso _).hom ≫ ((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map
     (((CommAlgCat.standardResolutionFunctor.{u, u} Λ).map
       (openAlgebraIso Λ X structureMap U).hom).left.app (op n)) ≫
     (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map
       ((CommAlgCat.standardResolution.{u, u} Λ
           (sectionCotangentAlgebra Λ X structureMap U)).hom.app (op n))) = _
-  rw [hw', ← Category.assoc, ← Scheme.ΓSpecIso_naturality, Category.assoc]
-  change _ = Scheme.Γ.map (Spec.map _).op ≫ Scheme.Γ.map ((U : Scheme.{u}).toSpecΓ).op ≫ _
-  rw [Scheme.Γ_map_op, Scheme.Γ_map_op, Scheme.toSpecΓ_appTop]
+  rw [hw', ← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_naturality, Category.assoc]
+  change _ = AlgebraicGeometry.Scheme.Γ.map (AlgebraicGeometry.Spec.map _).op ≫ AlgebraicGeometry.Scheme.Γ.map ((U : AlgebraicGeometry.Scheme.{u}).toSpecΓ).op ≫ _
+  rw [AlgebraicGeometry.Scheme.Γ_map_op, AlgebraicGeometry.Scheme.Γ_map_op, AlgebraicGeometry.Scheme.toSpecΓ_appTop]
   rfl
 
 /-- The comparison of `chartResolutionIso` is compatible with the structure maps from `Λ`: on the
@@ -261,21 +264,21 @@ theorem baseSectionsMap_comp_chartResolutionIso_hom (U : X.Opens) (n : SimplexCa
         (chartResolutionIso Λ X structureMap U n).hom =
       CommRingCat.ofHom (algebraMap Λ ((CommAlgCat.standardResolution.{u, u} Λ
           (sectionCotangentAlgebra Λ X structureMap U)).left.obj (op n))) := by
-  change (Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
     (ofAugmentation (resolutionPresentation Λ X structureMap U n)
       (((openStandardResolution Λ X structureMap).obj (op U)).hom.app (op n))).toBase.appTop ≫
-    (Scheme.ΓSpecIso _).hom ≫ (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map
+    (AlgebraicGeometry.Scheme.ΓSpecIso _).hom ≫ (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map
       (((CommAlgCat.standardResolutionFunctor.{u, u} Λ).map
         (openAlgebraIso Λ X structureMap U).hom).left.app (op n)) = _
-  rw [ofAugmentation_toBase, ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality, Category.assoc]
-  exact (congrArg (_ ≫ ·) (Iso.inv_hom_id_assoc (Scheme.ΓSpecIso _) _)).trans
+  rw [ofAugmentation_toBase, ← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc]
+  exact (congrArg (_ ≫ ·) (Iso.inv_hom_id_assoc (AlgebraicGeometry.Scheme.ΓSpecIso _) _)).trans
     (algebraMap_comp Λ _)
 
 /-- The comparison of `chartResolutionIso` is compatible with the simplicial structure: the
 cosimplicial structure maps of `A_{•,U}` correspond to the simplicial structure maps of the
 standard resolution of `𝒪_X(U)`. -/
 theorem chartResolutionIso_hom_naturality (U : X.Opens) {m n : SimplexCategory} (θ : m ⟶ n) :
-    Scheme.Γ.map (((standardResolutionChart Λ X structureMap).obj U).map θ).affine.op ≫
+    AlgebraicGeometry.Scheme.Γ.map (((standardResolutionChart Λ X structureMap).obj U).map θ).affine.op ≫
         (chartResolutionIso Λ X structureMap U m).hom =
       (chartResolutionIso Λ X structureMap U n).hom ≫
         (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map
@@ -286,7 +289,7 @@ theorem chartResolutionIso_hom_naturality (U : X.Opens) {m n : SimplexCategory} 
       (openAlgebraIso Λ X structureMap U).hom).left.naturality θ.op)
   rw [Functor.map_comp, Functor.map_comp] at hnat
   refine (Category.assoc _ _ _).symm.trans ?_
-  refine (congrArg (· ≫ _) (Scheme.ΓSpecIso_naturality _)).trans ?_
+  refine (congrArg (· ≫ _) (AlgebraicGeometry.Scheme.ΓSpecIso_naturality _)).trans ?_
   refine (Category.assoc _ _ _).trans ?_
   exact (congrArg (_ ≫ ·) hnat).trans (Category.assoc _ _ _).symm
 
@@ -329,7 +332,7 @@ theorem openAlgebraIso_naturality {U V : X.Opens} (h : V ⟶ U) :
 `A_{n,V} ⟶ A_{n,U}` over `V ⊆ U` correspond to the maps of standard resolutions induced by the
 restriction `𝒪_X(U) ⟶ 𝒪_X(V)`. -/
 theorem chartResolutionIso_hom_restriction {U V : X.Opens} (h : V ⟶ U) (n : SimplexCategory) :
-    Scheme.Γ.map (((standardResolutionChart Λ X structureMap).map h).app n).affine.op ≫
+    AlgebraicGeometry.Scheme.Γ.map (((standardResolutionChart Λ X structureMap).map h).app n).affine.op ≫
         (chartResolutionIso Λ X structureMap V n).hom =
       (chartResolutionIso Λ X structureMap U n).hom ≫
         (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map
@@ -352,7 +355,7 @@ theorem chartResolutionIso_hom_restriction {U V : X.Opens} (h : V ⟶ U) (n : Si
     rw [← Functor.map_comp, ← Functor.map_comp]
     exact congrArg _ h2
   refine (Category.assoc _ _ _).symm.trans ?_
-  refine (congrArg (· ≫ _) (Scheme.ΓSpecIso_naturality _)).trans ?_
+  refine (congrArg (· ≫ _) (AlgebraicGeometry.Scheme.ΓSpecIso_naturality _)).trans ?_
   refine (Category.assoc _ _ _).trans ?_
   exact (congrArg (_ ≫ ·) hnat).trans (Category.assoc _ _ _).symm
 
@@ -901,3 +904,4 @@ theorem cotangentToChart_chartToCotangent (U : X.Opens) (n : SimplexCategory)
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
 
 end AlgebraicGeometry.PolynomialChart
+end Stacks

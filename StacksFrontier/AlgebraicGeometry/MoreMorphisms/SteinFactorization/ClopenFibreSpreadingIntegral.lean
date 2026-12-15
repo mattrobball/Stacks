@@ -58,14 +58,14 @@ namespace Stacks.SteinFactorization
 
 /-- A point of a base change over the base point of an étale neighbourhood maps to the point `s`. -/
 private theorem apply_fst_eq_of_snd_eq_point {X S : Scheme.{u}} (f : X ⟶ S) {s : S}
-    (U : AlgebraicGeometry.EtaleNeighborhood S s) (w : (pullback f U.toBase : Scheme.{u}))
+    (U : AlgebraicGeometry.EtaleNeighborhood S s) (w : (Limits.pullback f U.toBase : Scheme.{u}))
     (hw : pullback.snd f U.toBase w = U.point) : f (pullback.fst f U.toBase w) = s := by
   rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply, hw, U.map_point]
 
 /-- A map `g : X ⟶ Y` over `S` induces a map of base changes compatible with both projections. -/
 private theorem exists_pullback_map {X Y S T : Scheme.{u}} (f : X ⟶ S) (π : Y ⟶ S) (b : T ⟶ S)
     (g : X ⟶ Y) (h : g ≫ π = f) :
-    ∃ ψ : (pullback f b : Scheme.{u}) ⟶ pullback π b,
+    ∃ ψ : (Limits.pullback f b : Scheme.{u}) ⟶ Limits.pullback π b,
       (∀ w, pullback.fst π b (ψ w) = g (pullback.fst f b w)) ∧
         ∀ w, pullback.snd π b (ψ w) = pullback.snd f b w :=
   ⟨pullback.map f b π b g (𝟙 _) (𝟙 _) (by simp [h]) (by simp),
@@ -84,8 +84,8 @@ union of the pieces of the points of `P₀`. -/
 theorem exists_etaleNeighborhood_isClopen_of_isFinite {T S : Scheme.{u}} (π₀ : T ⟶ S)
     [IsFinite π₀] (s : S) (P₀ : Set T) :
     ∃ (U : AlgebraicGeometry.EtaleNeighborhood S s) (_ : U.IsElementary)
-      (Z : Set (pullback π₀ U.toBase : Scheme.{u})), IsClopen Z ∧
-        ∀ w : (pullback π₀ U.toBase : Scheme.{u}), pullback.snd π₀ U.toBase w = U.point →
+      (Z : Set (Limits.pullback π₀ U.toBase : Scheme.{u})), IsClopen Z ∧
+        ∀ w : (Limits.pullback π₀ U.toBase : Scheme.{u}), pullback.snd π₀ U.toBase w = U.point →
           (w ∈ Z ↔ pullback.fst π₀ U.toBase w ∈ P₀) := by
   classical
   -- the fibre of `π₀` over `s` is finite; enumerate it
@@ -97,16 +97,16 @@ theorem exists_etaleNeighborhood_isClopen_of_isFinite {T S : Scheme.{u}} (π₀ 
   obtain ⟨U, hU, R, j, hjo, hjc, hiso, v, hfin, hjx, hjv, -, hnone⟩ :=
     Stacks.Flatness.exists_etaleNeighborhood_decomposition π₀ s _ x hx hxinj hxiso
   let I₁ : Finset (Fin n) := Finset.univ.filter fun i => x i ∈ P₀
-  let Z : Set (pullback π₀ U.toBase : Scheme.{u}) := ⋃ i ∈ I₁, Set.range (j (some i)).base
+  let Z : Set (Limits.pullback π₀ U.toBase : Scheme.{u}) := ⋃ i ∈ I₁, Set.range (j (some i)).base
   have hZ : IsClopen Z := Set.Finite.isClopen_biUnion I₁.finite_toSet fun i _ =>
     ⟨(j (some i)).isClosedEmbedding.isClosed_range, (j (some i)).isOpenEmbedding.isOpen_range⟩
   -- every point of the base change lies in one of the pieces
-  have hcov : ∀ w : (pullback π₀ U.toBase : Scheme.{u}), ∃ a y, j a y = w := by
+  have hcov : ∀ w : (Limits.pullback π₀ U.toBase : Scheme.{u}), ∃ a y, j a y = w := by
     intro w
-    obtain ⟨y, hy⟩ := (ConcreteCategory.bijective_of_isIso (Sigma.desc j).base).2 w
+    obtain ⟨y, hy⟩ := (ConcreteCategory.bijective_of_isIso (Limits.Sigma.desc j).base).2 w
     obtain ⟨⟨a⟩, y, rfl⟩ := Scheme.IsLocallyDirected.ι_jointly_surjective (Discrete.functor R) y
     refine ⟨a, y, ?_⟩
-    change (Sigma.desc j) ((Sigma.ι R a) y) = _ at hy
+    change (Limits.Sigma.desc j) ((Sigma.ι R a) y) = _ at hy
     rw [← hy, ← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
   -- points over `u` of the piece of `x i` map to `x i`
   have hpiece : ∀ (i : Fin n) (y : R (some i)),
@@ -122,11 +122,11 @@ theorem exists_etaleNeighborhood_isClopen_of_isFinite {T S : Scheme.{u}} (π₀ 
   have hjinj : ∀ (b c : Option (Fin n)) (p : R b) (q : R c),
       j b p = j c q → b = c := by
     intro b c p q hpq
-    have : (Sigma.ι R b ≫ Sigma.desc j) p = (Sigma.ι R c ≫ Sigma.desc j) q := by
+    have : (Sigma.ι R b ≫ Limits.Sigma.desc j) p = (Sigma.ι R c ≫ Limits.Sigma.desc j) q := by
       simpa only [Sigma.ι_comp_desc] using hpq
     rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply] at this
     exact congrArg Sigma.fst ((sigmaι_eq_iff R b c p q).mp
-      ((ConcreteCategory.bijective_of_isIso (Sigma.desc j).base).1 this))
+      ((ConcreteCategory.bijective_of_isIso (Limits.Sigma.desc j).base).1 this))
   refine ⟨U, hU, Z, hZ, fun w hw => ?_⟩
   have hπw := apply_fst_eq_of_snd_eq_point π₀ U w hw
   obtain ⟨a, y, hy⟩ := hcov w
@@ -226,8 +226,8 @@ theorem exists_etaleNeighborhood_isClopen_of_isIntegralHom {S' S : Scheme.{u}} (
     [IsIntegralHom π] [IsAffine S] (s : S) (P Q : Set S') (hP : IsClosed P) (hQ : IsClosed Q)
     (hcover : π ⁻¹' {s} ⊆ P ∪ Q) (hdisj : π ⁻¹' {s} ∩ (P ∩ Q) = ∅) :
     ∃ (U : AlgebraicGeometry.EtaleNeighborhood S s) (_ : U.IsElementary)
-      (Z : Set (pullback π U.toBase : Scheme.{u})), IsClopen Z ∧
-        ∀ w : (pullback π U.toBase : Scheme.{u}), pullback.snd π U.toBase w = U.point →
+      (Z : Set (Limits.pullback π U.toBase : Scheme.{u})), IsClopen Z ∧
+        ∀ w : (Limits.pullback π U.toBase : Scheme.{u}), pullback.snd π U.toBase w = U.point →
           (w ∈ Z ↔ pullback.fst π U.toBase w ∈ P) := by
   classical
   have : IsAffine S' := isAffine_of_isAffineHom π
@@ -347,8 +347,8 @@ theorem exists_etaleNeighborhood_isClopen_of_isProper_of_isAffine {X S : Scheme.
     (f : X ⟶ S) [IsProper f] [IsAffine S] (s : S) (P Q : Set X) (hP : IsClosed P)
     (hQ : IsClosed Q) (hcover : f ⁻¹' {s} ⊆ P ∪ Q) (hdisj : f ⁻¹' {s} ∩ (P ∩ Q) = ∅) :
     ∃ (U : AlgebraicGeometry.EtaleNeighborhood S s) (_ : U.IsElementary)
-      (A : Set (pullback f U.toBase : Scheme.{u})), IsClopen A ∧
-        ∀ z : (pullback f U.toBase : Scheme.{u}), pullback.snd f U.toBase z = U.point →
+      (A : Set (Limits.pullback f U.toBase : Scheme.{u})), IsClopen A ∧
+        ∀ z : (Limits.pullback f U.toBase : Scheme.{u}), pullback.snd f U.toBase z = U.point →
           (z ∈ A ↔ pullback.fst f U.toBase z ∈ P) := by
   classical
   let g := f.toNormalization

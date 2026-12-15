@@ -48,19 +48,21 @@ hypotheses of anything here.
 * [Stacks Project, Tag 04X5](https://stacks.math.columbia.edu/tag/04X5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v₁ w₁ v₂ w₂
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
-  (𝒯₁ : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS))
-  (𝒯₂ : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+  (𝒯₁ : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS))
+  (𝒯₂ : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
 
 /-- **Construction A of a 2-fibre product is the 2-fibre product of Construction A of its data**,
 forward direction, for two independent legs `x` and `y` into the common target `𝒳`. The functor is
@@ -74,8 +76,8 @@ def changeBaseTwoFibreProductHom (x : 𝒯₁.val ⥤ᵇ 𝒳.val) (y : 𝒯₂.
         (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒯₂)
         (changeBaseFunctor B S S' hS hS' g x)
         (changeBaseFunctor B S S' hS hS' g y)).val where
-  toFunctor := TwoFibreProductOver.relocalizeBase g
-  w := TwoFibreProductOver.relocalizeBase_comp_structureFunctor g
+  toFunctor := CategoryTheory.TwoFibreProductOver.relocalizeBase g
+  w := CategoryTheory.TwoFibreProductOver.relocalizeBase_comp_structureFunctor g
 
 /-- The comparison of `AlgebraicGeometry.Stack.changeBaseTwoFibreProductHom` in the other
 direction, `CategoryTheory.TwoFibreProductOver.unrelocalizeBase`. The two hypotheses it needs are
@@ -88,8 +90,8 @@ def changeBaseTwoFibreProductInv (x : 𝒯₁.val ⥤ᵇ 𝒳.val) (y : 𝒯₂.
         (changeBaseFunctor B S S' hS hS' g y)).val ⥤ᵇ
       (changeBaseFiberedInGroupoids B S S' hS hS' g
         (twoFibreProduct B S hS 𝒳 𝒯₁ 𝒯₂ x y)).val where
-  toFunctor := TwoFibreProductOver.unrelocalizeBase g x.w y.w
-  w := TwoFibreProductOver.unrelocalizeBase_comp_structureFunctor g x.w y.w
+  toFunctor := CategoryTheory.TwoFibreProductOver.unrelocalizeBase g x.w y.w
+  w := CategoryTheory.TwoFibreProductOver.unrelocalizeBase_comp_structureFunctor g x.w y.w
 
 /-- The comparison `AlgebraicGeometry.Stack.changeBaseTwoFibreProductHom` is an equivalence of
 categories. -/
@@ -97,7 +99,7 @@ instance isEquivalence_changeBaseTwoFibreProductHom (x : 𝒯₁.val ⥤ᵇ 𝒳
     (y : 𝒯₂.val ⥤ᵇ 𝒳.val) :
     Functor.IsEquivalence
       (changeBaseTwoFibreProductHom B S S' hS hS' g 𝒳 𝒯₁ 𝒯₂ x y).toFunctor :=
-  (TwoFibreProductOver.relocalizeBaseEquivalence g x.w y.w).isEquivalence_functor
+  (CategoryTheory.TwoFibreProductOver.relocalizeBaseEquivalence g x.w y.w).isEquivalence_functor
 
 /-- The comparison `AlgebraicGeometry.Stack.changeBaseTwoFibreProductInv` is an equivalence of
 categories. -/
@@ -105,8 +107,9 @@ instance isEquivalence_changeBaseTwoFibreProductInv (x : 𝒯₁.val ⥤ᵇ 𝒳
     (y : 𝒯₂.val ⥤ᵇ 𝒳.val) :
     Functor.IsEquivalence
       (changeBaseTwoFibreProductInv B S S' hS hS' g 𝒳 𝒯₁ 𝒯₂ x y).toFunctor :=
-  (TwoFibreProductOver.relocalizeBaseEquivalence g x.w y.w).isEquivalence_inverse
+  (CategoryTheory.TwoFibreProductOver.relocalizeBaseEquivalence g x.w y.w).isEquivalence_inverse
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -369,12 +369,12 @@ theorem conjugateEquiv_iso_inv {A B : Type*} [Category* A] [Category* B]
 
 section Transport
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  {m₁ m₂ : RingedToposSiteHom X Y}
+  {m₁ m₂ : AlgebraicGeometry.RingedToposSiteHom X Y}
   [(pullbackOnHomotopy m₁).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
@@ -413,7 +413,7 @@ end Transport
 
 section Congr
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -425,8 +425,8 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **Compatibility of the Stacks 0D6D comparison with an equality of the inner morphism.** -/
-theorem derivedPullbackCompComparison_congr_left (f f' : RingedToposSiteHom X Y) (e : f = f')
-    (g : RingedToposSiteHom Y Z)
+theorem derivedPullbackCompComparison_congr_left (f f' : AlgebraicGeometry.RingedToposSiteHom X Y) (e : f = f')
+    (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
     [(pullbackOnHomotopy f).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
@@ -447,7 +447,7 @@ theorem derivedPullbackCompComparison_congr_left (f f' : RingedToposSiteHom X Y)
         (derivedPullbackCompComparison f' g).app K =
       (derivedPullbackCompComparison f g).app K ≫
         (transportNatTrans (derivedPullback_eq
-          (congrArg (fun t : RingedToposSiteHom X Y => g.comp t) e))).app K := by
+          (congrArg (fun t : AlgebraicGeometry.RingedToposSiteHom X Y => g.comp t) e))).app K := by
   subst e
   simp
 
@@ -455,8 +455,8 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **Compatibility of the Stacks 0D6D comparison with an equality of the outer morphism.** -/
-theorem derivedPullbackCompComparison_congr_right (f : RingedToposSiteHom X Y)
-    (g g' : RingedToposSiteHom Y Z) (e : g = g')
+theorem derivedPullbackCompComparison_congr_right (f : AlgebraicGeometry.RingedToposSiteHom X Y)
+    (g g' : AlgebraicGeometry.RingedToposSiteHom Y Z) (e : g = g')
     [(pullbackOnHomotopy f).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
@@ -477,7 +477,7 @@ theorem derivedPullbackCompComparison_congr_right (f : RingedToposSiteHom X Y)
         (derivedPullbackCompComparison f g').app K =
       (derivedPullbackCompComparison f g).app K ≫
         (transportNatTrans (derivedPullback_eq
-          (congrArg (fun t : RingedToposSiteHom Y Z => t.comp f) e))).app K := by
+          (congrArg (fun t : AlgebraicGeometry.RingedToposSiteHom Y Z => t.comp f) e))).app K := by
   subst e
   simp
 
@@ -487,7 +487,7 @@ end Congr
 
 section Square
 
-variable {X' X Y' Y : RingedSite.{u, u, u}}
+variable {X' X Y' Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -496,8 +496,8 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y'.J AddCommGrpCat.{u}] [Y'.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y) (g' : RingedToposSiteHom X' X)
-  (f' : RingedToposSiteHom X' Y') (g : RingedToposSiteHom Y' Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g' : AlgebraicGeometry.RingedToposSiteHom X' X)
+  (f' : AlgebraicGeometry.RingedToposSiteHom X' Y') (g : AlgebraicGeometry.RingedToposSiteHom Y' Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
@@ -526,9 +526,9 @@ isomorphism along the top and down the right.
 This is `Stacks.Cohomology.DerivedBaseChangeOnTopoi.derivedBaseChangeMap_adjoint` with the
 transport of `derivedPullbackCongr` traded for `transportNatTrans`, which is the form the pasting
 argument consumes. -/
-theorem derivedBaseChangeMap_adjoint_split (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosg' : g'.u.IsMorphismOfSites X.J X'.J) (hmosf' : f'.u.IsMorphismOfSites Y'.J X'.J)
-    (hmosg : g.u.IsMorphismOfSites Y.J Y'.J) (hsq : g.comp f' = f.comp g')
+theorem derivedBaseChangeMap_adjoint_split (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u X.J X'.J)) (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Y'.J X'.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J Y'.J)) (hsq : g.comp f' = f.comp g')
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     ((derivedAdjunction f' hmosf').homEquiv
         ((derivedPullback g).obj ((derivedPushforward f).obj K))
@@ -545,9 +545,9 @@ theorem derivedBaseChangeMap_adjoint_split (hmosf : f.u.IsMorphismOfSites Y.J X.
 
 /-- The derived base change 2-square is the mate of the comparison of the two iterated derived
 pullbacks around the square, written out as its three factors. -/
-theorem derivedBaseChangeSquare_eq_mateEquiv (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosg' : g'.u.IsMorphismOfSites X.J X'.J) (hmosf' : f'.u.IsMorphismOfSites Y'.J X'.J)
-    (hmosg : g.u.IsMorphismOfSites Y.J Y'.J) (hsq : g.comp f' = f.comp g') :
+theorem derivedBaseChangeSquare_eq_mateEquiv (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u X.J X'.J)) (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Y'.J X'.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J Y'.J)) (hsq : g.comp f' = f.comp g') :
     derivedBaseChangeSquare f g' f' g hmosf hmosg' hmosf' hmosg hsq =
       mateEquiv (derivedAdjunction f hmosf) (derivedAdjunction f' hmosf')
         (TwoSquare.mk (derivedPullback g) (derivedPullback f) (derivedPullback f')
@@ -558,9 +558,9 @@ theorem derivedBaseChangeSquare_eq_mateEquiv (hmosf : f.u.IsMorphismOfSites Y.J 
   rfl
 
 /-- The derived base change map is the component of the derived base change 2-square. -/
-theorem derivedBaseChangeMap_eq_app (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosg' : g'.u.IsMorphismOfSites X.J X'.J) (hmosf' : f'.u.IsMorphismOfSites Y'.J X'.J)
-    (hmosg : g.u.IsMorphismOfSites Y.J Y'.J) (hsq : g.comp f' = f.comp g')
+theorem derivedBaseChangeMap_eq_app (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u X.J X'.J)) (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Y'.J X'.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J Y'.J)) (hsq : g.comp f' = f.comp g')
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     derivedBaseChangeMap f g' f' g hmosf hmosg' hmosf' hmosg hsq K =
       (derivedBaseChangeSquare f g' f' g hmosf hmosg' hmosf' hmosg hsq).app K :=
@@ -572,14 +572,14 @@ end Square
 
 section Pushforward
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
@@ -599,40 +599,40 @@ adjunction of Stacks 07A6, the first by the composite of the two derived adjunct
 along the composition isomorphism of Stacks 0D6D.  The isomorphism is the canonical comparison of
 two right adjoints of one functor, so it is by construction the adjoint of the Stacks 0D6D
 isomorphism; that is the content of `conjugateEquiv_derivedPullbackCompIso_inv`. -/
-def derivedPushforwardCompIso (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosg : g.u.IsMorphismOfSites Z.J Y.J) :
+def derivedPushforwardCompIso (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Z.J Y.J)) :
     derivedPushforward f ⋙ derivedPushforward g ≅ derivedPushforward (g.comp f) :=
   Adjunction.rightAdjointUniq
     (((derivedAdjunction g hmosg).comp (derivedAdjunction f hmosf)).ofNatIsoLeft
       (derivedPullbackCompIso f g hmosf hmosg))
-    (derivedAdjunction (g.comp f) (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
+    (derivedAdjunction (g.comp f) (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
 
 /-- **The composition isomorphism for derived pushforward is the adjoint of the one for derived
 pullback.**  The conjugate, with respect to the composite of the two derived adjunctions and the
 derived adjunction for the composite, of the inverse of the Stacks 0D6D isomorphism is
 `derivedPushforwardCompIso`. -/
-theorem conjugateEquiv_derivedPullbackCompIso_inv (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosg : g.u.IsMorphismOfSites Z.J Y.J) :
+theorem conjugateEquiv_derivedPullbackCompIso_inv (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Z.J Y.J)) :
     conjugateEquiv ((derivedAdjunction g hmosg).comp (derivedAdjunction f hmosf))
         (derivedAdjunction (g.comp f)
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
         (derivedPullbackCompIso f g hmosf hmosg).inv =
       (derivedPushforwardCompIso f g hmosf hmosg).hom :=
   conjugateEquiv_iso_inv _ _ _
 
 /-- The conjugate of the Stacks 0D6D isomorphism itself, in the direction that replaces the
 derived adjunction for `g ∘ f` by the composite of the two derived adjunctions. -/
-theorem conjugateEquiv_derivedPullbackCompIso_hom (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosg : g.u.IsMorphismOfSites Z.J Y.J) :
+theorem conjugateEquiv_derivedPullbackCompIso_hom (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Z.J Y.J)) :
     conjugateEquiv
         (derivedAdjunction (g.comp f)
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
         ((derivedAdjunction g hmosg).comp (derivedAdjunction f hmosf))
         (derivedPullbackCompIso f g hmosf hmosg).hom =
       (derivedPushforwardCompIso f g hmosf hmosg).inv := by
   have h := conjugateEquiv_comm
     (derivedAdjunction (g.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
     ((derivedAdjunction g hmosg).comp (derivedAdjunction f hmosf))
     (α := (derivedPullbackCompIso f g hmosf hmosg).hom)
     (β := (derivedPullbackCompIso f g hmosf hmosg).inv) (Iso.inv_hom_id _)
@@ -645,11 +645,11 @@ end Pushforward
 
 section Horizontal
 
-variable {X X' X'' Y Y' Y'' : RingedSite.{u, u, u}}
-  (f : RingedToposSiteHom X Y) (f' : RingedToposSiteHom X' Y')
-  (f'' : RingedToposSiteHom X'' Y'') (g' : RingedToposSiteHom X' X)
-  (g'' : RingedToposSiteHom X'' X') (g : RingedToposSiteHom Y' Y)
-  (h : RingedToposSiteHom Y'' Y')
+variable {X X' X'' Y Y' Y'' : AlgebraicGeometry.RingedSite.{u, u, u}}
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (f' : AlgebraicGeometry.RingedToposSiteHom X' Y')
+  (f'' : AlgebraicGeometry.RingedToposSiteHom X'' Y'') (g' : AlgebraicGeometry.RingedToposSiteHom X' X)
+  (g'' : AlgebraicGeometry.RingedToposSiteHom X'' X') (g : AlgebraicGeometry.RingedToposSiteHom Y' Y)
+  (h : AlgebraicGeometry.RingedToposSiteHom Y'' Y')
 
 /-- **The outer rectangle of two horizontally composable commutative squares commutes.**  No
 associativity isomorphism intervenes: composition of morphisms of ringed topoi is strictly
@@ -744,10 +744,10 @@ This is the geometric input to Stacks 0E47 and, applied to the transposed diagra
 `Stacks.Cohomology.DerivedBaseChangeComposition.derivedPullbackCompComparison_assoc` of Stacks
 0D6D, applied to the three ways the rectangle's threefold composite can be bracketed, together
 with the compatibility of the composition isomorphism with the two commutativity equalities. -/
-theorem derivedSquareComparison_horizontal (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosf' : f'.u.IsMorphismOfSites Y'.J X'.J) (hmosf'' : f''.u.IsMorphismOfSites Y''.J X''.J)
-    (hmosg' : g'.u.IsMorphismOfSites X.J X'.J) (hmosg'' : g''.u.IsMorphismOfSites X'.J X''.J)
-    (hmosg : g.u.IsMorphismOfSites Y.J Y'.J) (hmosh : h.u.IsMorphismOfSites Y'.J Y''.J)
+theorem derivedSquareComparison_horizontal (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Y'.J X'.J)) (hmosf'' : (CategoryTheory.Functor.IsMorphismOfSites f''.u Y''.J X''.J))
+    (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u X.J X'.J)) (hmosg'' : (CategoryTheory.Functor.IsMorphismOfSites g''.u X'.J X''.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J Y'.J)) (hmosh : (CategoryTheory.Functor.IsMorphismOfSites h.u Y'.J Y''.J))
     (sq : g.comp f' = f.comp g') (sq' : h.comp f'' = f'.comp g'')
     (M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
     (derivedPullback f'').map ((derivedPullbackCompIso h g hmosh hmosg).inv.app M) ≫
@@ -760,32 +760,32 @@ theorem derivedSquareComparison_horizontal (hmosf : f.u.IsMorphismOfSites Y.J X.
             (derivedPullbackCompIso g' f hmosg' hmosf).inv.app M) ≫
         (derivedPullbackCompIso g'' g' hmosg'' hmosg').hom.app ((derivedPullback f).obj M) =
       (derivedPullbackCompIso f'' (g.comp h) hmosf''
-            (RingedToposSiteHom.isMorphismOfSites_comp_u h g hmosh hmosg)).hom.app M ≫
+            (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u h g hmosh hmosg)).hom.app M ≫
         (transportNatTrans (derivedPullback_eq (comp_rectangle f f' f'' g' g'' g h sq sq'))).app
           M ≫
         (derivedPullbackCompIso (g'.comp g'') f
-            (RingedToposSiteHom.isMorphismOfSites_comp_u g'' g' hmosg'' hmosg') hmosf).inv.app
+            (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u g'' g' hmosg'' hmosg') hmosf).inv.app
           M := by
   refine squareComparison_horizontal (derivedPullbackCompIso h g hmosh hmosg)
     (derivedPullbackCompIso g'' g' hmosg'' hmosg')
     (derivedPullbackCompIso f' g hmosf' hmosg) (derivedPullbackCompIso g' f hmosg' hmosf)
     (derivedPullbackCompIso f'' h hmosf'' hmosh) (derivedPullbackCompIso g'' f' hmosg'' hmosf')
     (derivedPullbackCompIso f'' (g.comp h) hmosf''
-      (RingedToposSiteHom.isMorphismOfSites_comp_u h g hmosh hmosg))
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u h g hmosh hmosg))
     (derivedPullbackCompIso (g'.comp g'') f
-      (RingedToposSiteHom.isMorphismOfSites_comp_u g'' g' hmosg'' hmosg') hmosf)
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u g'' g' hmosg'' hmosg') hmosf)
     (derivedPullbackCompIso (h.comp f'') g
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f'' h hmosf'' hmosh) hmosg)
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f'' h hmosf'' hmosh) hmosg)
     (derivedPullbackCompIso g'' (f.comp g') hmosg''
-      (RingedToposSiteHom.isMorphismOfSites_comp_u g' f hmosg' hmosf))
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u g' f hmosg' hmosf))
     (derivedPullbackCompIso g'' (g.comp f') hmosg''
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f' g hmosf' hmosg))
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f' g hmosf' hmosg))
     (derivedPullbackCompIso (f'.comp g'') g
-      (RingedToposSiteHom.isMorphismOfSites_comp_u g'' f' hmosg'' hmosf') hmosg)
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u g'' f' hmosg'' hmosf') hmosg)
     (derivedPullback_eq sq) (derivedPullback_eq sq')
     (derivedPullback_eq (comp_rectangle f f' f'' g' g'' g h sq sq'))
-    (derivedPullback_eq (congrArg (fun t : RingedToposSiteHom X' Y => t.comp g'') sq))
-    (derivedPullback_eq (congrArg (fun t : RingedToposSiteHom X'' Y' => g.comp t) sq'))
+    (derivedPullback_eq (congrArg (fun t : AlgebraicGeometry.RingedToposSiteHom X' Y => t.comp g'') sq))
+    (derivedPullback_eq (congrArg (fun t : AlgebraicGeometry.RingedToposSiteHom X'' Y' => g.comp t) sq'))
     ?_ ?_ ?_ ?_ ?_ M
   all_goals intro N
   · exact app_of_whiskered_assoc (derivedPullbackCompComparison_assoc f'' h g) N
@@ -799,10 +799,10 @@ composite of the derived base change maps of the two squares, read through the c
 isomorphisms of Stacks 0D6D for the two composite horizontal legs, is the derived base change map
 of the outer rectangle. -/
 @[stacks 0E47]
-theorem derivedBaseChangeMap_horizontal (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosf' : f'.u.IsMorphismOfSites Y'.J X'.J) (hmosf'' : f''.u.IsMorphismOfSites Y''.J X''.J)
-    (hmosg' : g'.u.IsMorphismOfSites X.J X'.J) (hmosg'' : g''.u.IsMorphismOfSites X'.J X''.J)
-    (hmosg : g.u.IsMorphismOfSites Y.J Y'.J) (hmosh : h.u.IsMorphismOfSites Y'.J Y''.J)
+theorem derivedBaseChangeMap_horizontal (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Y'.J X'.J)) (hmosf'' : (CategoryTheory.Functor.IsMorphismOfSites f''.u Y''.J X''.J))
+    (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u X.J X'.J)) (hmosg'' : (CategoryTheory.Functor.IsMorphismOfSites g''.u X'.J X''.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J Y'.J)) (hmosh : (CategoryTheory.Functor.IsMorphismOfSites h.u Y'.J Y''.J))
     (sq : g.comp f' = f.comp g') (sq' : h.comp f'' = f'.comp g'')
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     (derivedPullbackCompIso h g hmosh hmosg).inv.app ((derivedPushforward f).obj K) ≫
@@ -813,8 +813,8 @@ theorem derivedBaseChangeMap_horizontal (hmosf : f.u.IsMorphismOfSites Y.J X.J)
         (derivedPushforward f'').map
           ((derivedPullbackCompIso g'' g' hmosg'' hmosg').hom.app K) =
       derivedBaseChangeMap f (g'.comp g'') f'' (g.comp h) hmosf
-        (RingedToposSiteHom.isMorphismOfSites_comp_u g'' g' hmosg'' hmosg') hmosf''
-        (RingedToposSiteHom.isMorphismOfSites_comp_u h g hmosh hmosg)
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u g'' g' hmosg'' hmosg') hmosf''
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u h g hmosh hmosg)
         (comp_rectangle f f' f'' g' g'' g h sq sq') K :=
   baseChangeMate_horizontal (derivedAdjunction f hmosf) (derivedAdjunction f' hmosf')
     (derivedAdjunction f'' hmosf'') (derivedPullbackCompIso g'' g' hmosg'' hmosg')
@@ -826,11 +826,11 @@ theorem derivedBaseChangeMap_horizontal (hmosf : f.u.IsMorphismOfSites Y.J X.J)
     (transportNatTrans (derivedPullback_eq sq'))
     (derivedPullbackCompIso g'' f' hmosg'' hmosf').inv
     (fun N => (derivedPullbackCompIso f'' (g.comp h) hmosf''
-          (RingedToposSiteHom.isMorphismOfSites_comp_u h g hmosh hmosg)).hom.app N ≫
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u h g hmosh hmosg)).hom.app N ≫
       (transportNatTrans (derivedPullback_eq
         (comp_rectangle f f' f'' g' g'' g h sq sq'))).app N ≫
       (derivedPullbackCompIso (g'.comp g'') f
-        (RingedToposSiteHom.isMorphismOfSites_comp_u g'' g' hmosg'' hmosg') hmosf).inv.app N)
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u g'' g' hmosg'' hmosg') hmosf).inv.app N)
     (derivedSquareComparison_horizontal f f' f'' g' g'' g h hmosf hmosf' hmosf'' hmosg' hmosg''
       hmosg hmosh sq sq')
     K _ _ _
@@ -838,8 +838,8 @@ theorem derivedBaseChangeMap_horizontal (hmosf : f.u.IsMorphismOfSites Y.J X.J)
     (derivedBaseChangeMap_adjoint_split f' g'' f'' h hmosf' hmosg'' hmosf'' hmosh sq'
       ((derivedPullback g').obj K))
     (derivedBaseChangeMap_adjoint_split f (g'.comp g'') f'' (g.comp h) hmosf
-      (RingedToposSiteHom.isMorphismOfSites_comp_u g'' g' hmosg'' hmosg') hmosf''
-      (RingedToposSiteHom.isMorphismOfSites_comp_u h g hmosh hmosg)
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u g'' g' hmosg'' hmosg') hmosf''
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u h g hmosh hmosg)
       (comp_rectangle f f' f'' g' g'' g h sq sq') K)
 
 end Horizontal
@@ -848,11 +848,11 @@ end Horizontal
 
 section Stacked
 
-variable {B B' C C' D D' : RingedSite.{u, u, u}}
-  (f : RingedToposSiteHom B C) (g : RingedToposSiteHom C D)
-  (f' : RingedToposSiteHom B' C') (g' : RingedToposSiteHom C' D')
-  (k : RingedToposSiteHom B' B) (l : RingedToposSiteHom C' C)
-  (m : RingedToposSiteHom D' D)
+variable {B B' C C' D D' : AlgebraicGeometry.RingedSite.{u, u, u}}
+  (f : AlgebraicGeometry.RingedToposSiteHom B C) (g : AlgebraicGeometry.RingedToposSiteHom C D)
+  (f' : AlgebraicGeometry.RingedToposSiteHom B' C') (g' : AlgebraicGeometry.RingedToposSiteHom C' D')
+  (k : AlgebraicGeometry.RingedToposSiteHom B' B) (l : AlgebraicGeometry.RingedToposSiteHom C' C)
+  (m : AlgebraicGeometry.RingedToposSiteHom D' D)
 
 /-- **The outer rectangle of two vertically composable commutative squares commutes.** -/
 theorem comp_stack (htop : l.comp f' = f.comp k) (hbot : m.comp g' = g.comp l) :
@@ -929,10 +929,10 @@ variable
   [(pullbackOnHomotopy ((g.comp l).comp f')).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf D.O)) (ComplexShape.up ℤ))]
-  (hmosf : f.u.IsMorphismOfSites C.J B.J) (hmosg : g.u.IsMorphismOfSites D.J C.J)
-  (hmosf' : f'.u.IsMorphismOfSites C'.J B'.J) (hmosg' : g'.u.IsMorphismOfSites D'.J C'.J)
-  (hmosk : k.u.IsMorphismOfSites B.J B'.J) (hmosl : l.u.IsMorphismOfSites C.J C'.J)
-  (hmosm : m.u.IsMorphismOfSites D.J D'.J)
+  (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u C.J B.J)) (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u D.J C.J))
+  (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u C'.J B'.J)) (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u D'.J C'.J))
+  (hmosk : (CategoryTheory.Functor.IsMorphismOfSites k.u B.J B'.J)) (hmosl : (CategoryTheory.Functor.IsMorphismOfSites l.u C.J C'.J))
+  (hmosm : (CategoryTheory.Functor.IsMorphismOfSites m.u D.J D'.J))
 
 /-- **The component identity behind the vertical pasting of two derived pullback squares.**
 
@@ -943,11 +943,11 @@ theorem derivedPullbackSquare_paste_app (htop : l.comp f' = f.comp k)
     (hbot : m.comp g' = g.comp l)
     (M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf D.O))) :
     (derivedPullbackCompIso (g'.comp f') m
-            (RingedToposSiteHom.isMorphismOfSites_comp_u f' g' hmosf' hmosg') hmosm).hom.app M ≫
+            (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f' g' hmosf' hmosg') hmosm).hom.app M ≫
         (transportNatTrans
           (derivedPullback_eq (comp_stack f g f' g' k l m htop hbot))).app M ≫
         (derivedPullbackCompIso k (g.comp f) hmosk
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).inv.app M =
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).inv.app M =
       (derivedPullbackCompIso f' g' hmosf' hmosg').inv.app ((derivedPullback m).obj M) ≫
         (derivedPullback f').map
           ((derivedPullbackCompIso g' m hmosg' hmosm).hom.app M ≫
@@ -981,9 +981,9 @@ theorem derivedPullbackSquare_paste_app (htop : l.comp f' = f.comp k)
         ((derivedPullback m).obj M))
       (squareComparison_comp_symm
         (derivedPullbackCompIso k (g.comp f) hmosk
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
         (derivedPullbackCompIso (g'.comp f') m
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f' g' hmosf' hmosg') hmosm)
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f' g' hmosf' hmosg') hmosm)
         (derivedPullback_eq (comp_rectangle m l k g' f' g f hbot.symm htop.symm))
         (derivedPullback_eq (comp_stack f g f' g' k l m htop hbot)) M)
       (derivedSquareComparison_horizontal m l k g' f' g f hmosm hmosl hmosk hmosg' hmosf' hmosg
@@ -998,10 +998,10 @@ theorem derivedPullbackSquare_paste (htop : l.comp f' = f.comp k) (hbot : m.comp
     TwoSquare.mk (derivedPullback m) (derivedPullback (g.comp f)) (derivedPullback (g'.comp f'))
         (derivedPullback k)
         ((derivedPullbackCompIso (g'.comp f') m
-              (RingedToposSiteHom.isMorphismOfSites_comp_u f' g' hmosf' hmosg') hmosm).hom ≫
+              (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f' g' hmosf' hmosg') hmosm).hom ≫
           (derivedPullbackCongr (comp_stack f g f' g' k l m htop hbot).symm).inv ≫
           (derivedPullbackCompIso k (g.comp f) hmosk
-            (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).inv) =
+            (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).inv) =
       ((TwoSquare.mk (derivedPullback m) (derivedPullback g) (derivedPullback g')
             (derivedPullback l)
             ((derivedPullbackCompIso g' m hmosg' hmosm).hom ≫
@@ -1016,10 +1016,10 @@ theorem derivedPullbackSquare_paste (htop : l.comp f' = f.comp k) (hbot : m.comp
         (derivedPullbackCompIso f' g' hmosf' hmosg').inv :=
   twoSquare_paste_of_app
     (derivedPullbackCompIso (g'.comp f') m
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f' g' hmosf' hmosg') hmosm).hom
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f' g' hmosf' hmosg') hmosm).hom
     (derivedPullbackCongr (comp_stack f g f' g' k l m htop hbot).symm).inv
     (derivedPullbackCompIso k (g.comp f) hmosk
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).inv
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).inv
     (derivedPullbackCompIso g' m hmosg' hmosm).hom
     (derivedPullbackCongr hbot.symm).inv
     (derivedPullbackCompIso l g hmosl hmosg).inv
@@ -1040,8 +1040,8 @@ composition isomorphisms for the derived pushforward along the two composite ver
 theorem derivedBaseChangeSquare_paste (htop : l.comp f' = f.comp k)
     (hbot : m.comp g' = g.comp l) :
     derivedBaseChangeSquare (g.comp f) k (g'.comp f') m
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) hmosk
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f' g' hmosf' hmosg') hmosm
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) hmosk
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f' g' hmosf' hmosg') hmosm
         (comp_stack f g f' g' k l m htop hbot) =
       ((derivedBaseChangeSquare f k f' l hmosf hmosk hmosf' hmosl htop ≫ₕ
           derivedBaseChangeSquare g l g' m hmosg hmosl hmosg' hmosm hbot).whiskerTop
@@ -1051,9 +1051,9 @@ theorem derivedBaseChangeSquare_paste (htop : l.comp f' = f.comp k)
   exact mate_twoSquare_paste (derivedAdjunction g hmosg) (derivedAdjunction g' hmosg')
     (derivedAdjunction f hmosf) (derivedAdjunction f' hmosf')
     (derivedAdjunction (g.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
     (derivedAdjunction (g'.comp f')
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f' g' hmosf' hmosg'))
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f' g' hmosf' hmosg'))
     _ _ _ _ _ _ _
     (derivedPullbackSquare_paste f g f' g' k l m hmosf hmosg hmosf' hmosg' hmosk hmosl hmosm
       htop hbot)
@@ -1080,8 +1080,8 @@ theorem derivedBaseChangeMap_comp (htop : l.comp f' = f.comp k) (hbot : m.comp g
           (derivedBaseChangeMap f k f' l hmosf hmosk hmosf' hmosl htop K) ≫
         (derivedPushforwardCompIso f' g' hmosf' hmosg').hom.app ((derivedPullback k).obj K) =
       derivedBaseChangeMap (g.comp f) k (g'.comp f') m
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) hmosk
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f' g' hmosf' hmosg') hmosm
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) hmosk
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f' g' hmosf' hmosg') hmosm
         (comp_stack f g f' g' k l m htop hbot) K := by
   have hpaste := congr_app
     (derivedBaseChangeSquare_paste f g f' g' k l m hmosf hmosg hmosf' hmosg' hmosk hmosl hmosm

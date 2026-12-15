@@ -60,14 +60,16 @@ coverings are coverings.
 * [Stacks Project, Tag 0DAZ](https://stacks.math.columbia.edu/tag/0DAZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u' u
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open Stacks.CategoryTheory.Hypercovering
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u'} [Category.{v} C] [FinitaryExtensive C] {T : GrothendieckTopology C}
 
@@ -77,9 +79,9 @@ and two distinct summands meet only in an initial object, which is covered by th
 being the disjoint union of the empty family. -/
 theorem isWeaklyContractible_of_isColimit (hT : CoveredByFiniteCoproducts.{w} T)
     {ι : Type w} [Finite ι] {Y : ι → C} (c : Cofan Y) (hc : IsColimit c)
-    (hY : ∀ i, T.IsWeaklyContractible (Y i)) : T.IsWeaklyContractible c.pt := by
-  refine T.isWeaklyContractible_of_disjointCover Y c.inj (hT c hc)
-    (fun i ↦ FinitaryExtensive.mono_ι hc ⟨i⟩) (fun i j hij Z a b hab ↦ ?_) hY
+    (hY : ∀ i, (IsWeaklyContractible T (Y i))) : (IsWeaklyContractible T c.pt) := by
+  refine (isWeaklyContractible_of_disjointCover T Y c.inj (hT c hc)
+    (fun i ↦ FinitaryExtensive.mono_ι hc ⟨i⟩) (fun i j hij Z a b hab ↦ ?_) hY)
   have hZ : IsInitial Z := IsInitial.ofStrict
     ((FinitaryExtensive.isPullback_initial_to hc ⟨i⟩ ⟨j⟩ (by simpa using hij)).lift a b hab)
     initialIsInitial
@@ -92,8 +94,9 @@ theorem isWeaklyContractible_of_isColimit (hT : CoveredByFiniteCoproducts.{w} T)
 end CategoryTheory.GrothendieckTopology
 
 namespace AlgebraicGeometry.ProEtale.SmallProetale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Finite coproducts in a slice of the small pro-étale site are van Kampen, because they are in
 the small pro-étale site and the forgetful functor preserves them, preserves fibre products and
@@ -115,14 +118,14 @@ theorem exists_weaklyContractible_hypercovering (U : SmallProetale B S hS) :
       IsHypercovering (topology B S hS).toPretopology K ∧
         ∀ n : ℕ, ∃ i : (K.obj (op ⦋n⦌)).I,
           (∀ j : (K.obj (op ⦋n⦌)).I, j = i) ∧
-            (topology B S hS).IsWeaklyContractible ((K.obj (op ⦋n⦌)).obj i).left ∧
+            (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (topology B S hS) ((K.obj (op ⦋n⦌)).obj i).left) ∧
             Presieve.singleton ((K.obj (op ⦋n⦌)).obj i).hom ∈
               (topology B S hS).toPretopology U := by
   refine exists_singleton_hypercovering_objects_in_finiteDisjointUnions (topology B S hS)
-    {V | (topology B S hS).IsWeaklyContractible V} U
+    {V | (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (topology B S hS) V)} U
     (takeUnionsFinPreservesCoverings_of_coveredByFiniteCoproducts
       (coveredByFiniteCoproducts B S hS) U)
-    (fun A _ hA ↦ GrothendieckTopology.isWeaklyContractible_of_isColimit
+    (fun A _ hA ↦ CategoryTheory.GrothendieckTopology.isWeaklyContractible_of_isColimit
       (coveredByFiniteCoproducts B S hS) _
       (isColimitOfHasCoproductOfPreservesColimit (Over.forget U) A.obj) hA)
     (fun Y ↦ ?_)
@@ -143,7 +146,7 @@ small pro-étale site. -/
 abbrev Qcqs := (IsQcqs B S hS).FullSubcategory
 
 /-- An affine object of the small pro-étale site is quasi-compact and quasi-separated. -/
-theorem isQcqs_of_isAffine {V : SmallProetale B S hS} (hV : IsAffine ((toScheme B S hS).obj V)) :
+theorem isQcqs_of_isAffine {V : SmallProetale B S hS} (hV : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj V)) :
     IsQcqs B S hS V :=
   ⟨inferInstance, inferInstance⟩
 
@@ -164,8 +167,8 @@ instance : (IsQcqs B S hS).IsClosedUnderLimitsOfShape WalkingCospan where
       ((PullbackCone.isLimitMapConeEquiv _ F).toFun
           (isLimitOfPreserves F hc)).conePointUniqueUpToIso
         (pullback.isLimit _ _)
-    have : QuasiSeparatedSpace ↥(Limits.pullback (C := Scheme.{u}) (F.map f) (F.map g)) :=
-      quasiSeparatedSpace_of_quasiSeparated (pullback.snd (F.map f) (F.map g))
+    have : QuasiSeparatedSpace ↥(Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) (F.map f) (F.map g)) :=
+      AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.snd (F.map f) (F.map g))
     exact ⟨e.inv.homeomorph.compactSpace, (quasiSeparatedSpace_congr e.hom.homeomorph).2 ‹_›⟩
 
 /-- The quasi-compact and quasi-separated objects cover every object of the small pro-étale site:
@@ -205,12 +208,12 @@ theorem exists_affine_weaklyContractible_hypercovering (U : SmallProetale B S hS
       IsHypercovering (topology B S hS).toPretopology K ∧
         ∀ n : ℕ, ∃ i : (K.obj (op ⦋n⦌)).I,
           (∀ j : (K.obj (op ⦋n⦌)).I, j = i) ∧
-            IsAffine ((toScheme B S hS).obj ((K.obj (op ⦋n⦌)).obj i).left) ∧
-            (topology B S hS).IsWeaklyContractible ((K.obj (op ⦋n⦌)).obj i).left ∧
+            AlgebraicGeometry.IsAffine ((toScheme B S hS).obj ((K.obj (op ⦋n⦌)).obj i).left) ∧
+            (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (topology B S hS) ((K.obj (op ⦋n⦌)).obj i).left) ∧
             Presieve.singleton ((K.obj (op ⦋n⦌)).obj i).hom ∈
               (topology B S hS).toPretopology U := by
   let P : Set (SmallProetale B S hS) :=
-    {V | IsAffine ((toScheme B S hS).obj V) ∧ (topology B S hS).IsWeaklyContractible V}
+    {V | AlgebraicGeometry.IsAffine ((toScheme B S hS).obj V) ∧ (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (topology B S hS) V)}
   let U' : Qcqs B S hS := ⟨U, inferInstance, inferInstance⟩
   -- a hypercovering of `U` in `S_{qcqs, proétale}` by finite families of affine weakly
   -- contractible objects (Stacks 094K)
@@ -234,11 +237,11 @@ theorem exists_affine_weaklyContractible_hypercovering (U : SmallProetale B S hS
   -- and its terms may be replaced by their disjoint unions (Stacks 0DB2)
   have hsum : SumMemFin.{w} P U := by
     intro A _ hA
-    have : ∀ k, IsAffine ((Over.forget U ⋙ toScheme B S hS).obj (A.obj k)) :=
+    have : ∀ k, AlgebraicGeometry.IsAffine ((Over.forget U ⋙ toScheme B S hS).obj (A.obj k)) :=
       fun k ↦ (hA k).1
-    refine ⟨IsAffine.of_isIso
+    refine ⟨AlgebraicGeometry.IsAffine.of_isIso
       (PreservesCoproduct.iso (Over.forget U ⋙ toScheme B S hS) A.obj).hom, ?_⟩
-    exact GrothendieckTopology.isWeaklyContractible_of_isColimit
+    exact CategoryTheory.GrothendieckTopology.isWeaklyContractible_of_isColimit
       (coveredByFiniteCoproducts B S hS) _
       (isColimitOfHasCoproductOfPreservesColimit (Over.forget U) A.obj) (fun k ↦ (hA k).2)
   obtain ⟨L, hL, hLn⟩ := exists_singleton_hypercovering_of_finite (topology B S hS) P
@@ -252,3 +255,4 @@ theorem exists_affine_weaklyContractible_hypercovering (U : SmallProetale B S hS
 end AlgebraicGeometry.ProEtale.SmallProetale
 
 end
+end Stacks

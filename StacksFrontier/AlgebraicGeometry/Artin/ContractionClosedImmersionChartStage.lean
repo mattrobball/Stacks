@@ -27,7 +27,8 @@ stages are the closed subschemes cut out by the ideal `ker φ` of the chart.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -58,35 +59,36 @@ private theorem Ideal.ker_quotientMap_le_of_eq_map {A C R : Type u} [CommRing A]
   exact h k (by simpa using hk)
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-- If `f : X ⟶ Spec R` factors through `Spec.map q`, the induced map `R → Γ(X)` kills
 `ker q`. -/
-private theorem appTop_ΓSpecIso_inv_eq_zero_of_comp_specMap_eq {X : Scheme.{u}} {R R' : Type u}
-    [CommRing R] [CommRing R'] (q : R →+* R') (g : X ⟶ Spec (CommRingCat.of R'))
-    {f : X ⟶ Spec (CommRingCat.of R)} (hf : g ≫ Spec.map (CommRingCat.ofHom q) = f) {x : R}
-    (hx : x ∈ RingHom.ker q) : f.appTop ((Scheme.ΓSpecIso (CommRingCat.of R)).inv x) = 0 := by
+private theorem appTop_ΓSpecIso_inv_eq_zero_of_comp_specMap_eq {X : AlgebraicGeometry.Scheme.{u}} {R R' : Type u}
+    [CommRing R] [CommRing R'] (q : R →+* R') (g : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R'))
+    {f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)} (hf : g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom q) = f) {x : R}
+    (hx : x ∈ RingHom.ker q) : f.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv x) = 0 := by
   subst hf
-  have key : (Spec.map (CommRingCat.ofHom q)).appTop
-      ((Scheme.ΓSpecIso (CommRingCat.of R)).inv x) =
-        (Scheme.ΓSpecIso (CommRingCat.of R')).inv (q x) :=
-    (congrArg (fun f => f.hom x) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom q))).symm
-  change g.appTop ((Spec.map (CommRingCat.ofHom q)).appTop
-    ((Scheme.ΓSpecIso (CommRingCat.of R)).inv x)) = 0
+  have key : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom q)).appTop
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv x) =
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R')).inv (q x) :=
+    (congrArg (fun f => f.hom x) (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom q))).symm
+  change g.appTop ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom q)).appTop
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv x)) = 0
   rw [key, RingHom.mem_ker.1 hx, map_zero]
   exact g.appTop.hom.map_zero
 
 /-- A morphism `f : X ⟶ Spec R` factors through `Spec.map q` for a surjection `q : R → R'` whose
 kernel the induced map `R → Γ(X)` kills. -/
-private theorem exists_comp_specMap_eq_of_ker_le {X : Scheme.{u}} {R R' : Type u} [CommRing R]
-    [CommRing R'] (q : R →+* R') (hq : Function.Surjective q) (f : X ⟶ Spec (CommRingCat.of R))
-    (h : RingHom.ker q ≤ RingHom.ker ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appTop).hom) :
-    ∃ g : X ⟶ Spec (CommRingCat.of R'), g ≫ Spec.map (CommRingCat.ofHom q) = f :=
-  ⟨X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (q.liftOfSurjective hq ⟨_, h⟩)), by
-    rw [Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+private theorem exists_comp_specMap_eq_of_ker_le {X : AlgebraicGeometry.Scheme.{u}} {R R' : Type u} [CommRing R]
+    [CommRing R'] (q : R →+* R') (hq : Function.Surjective q) (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
+    (h : RingHom.ker q ≤ RingHom.ker ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appTop).hom) :
+    ∃ g : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R'), g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom q) = f :=
+  ⟨X.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (q.liftOfSurjective hq ⟨_, h⟩)), by
+    rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
       q.liftOfSurjective_comp hq ⟨_, h⟩]
     exact Space.toSpecΓ_comp_specMap_appTop f⟩
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] bigFppfOver_subcanonical
 
@@ -115,13 +117,13 @@ theorem exists_lift_iff_ker_le_of_stage {F Q V : FppfSheaf B S hS} {ι : F ⟶ Q
     (hφ : t = eU.hom ≫ formalSpectrumMap hAw φ ≫ eV.inv)
     {T : BigFppfOver B S hS} (J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
     (v : T ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage J)) :
-    (∃ m : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ F,
-      m ≫ ι = (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map v ≫
+    (∃ m : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ F,
+      m ≫ ι = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map v ≫
         formalSpectrumStageInclusion D J ≫ eV.inv ≫ b) ↔
       ∀ x ∈ RingHom.ker φ.toRingHom,
         ((BigFppfOver.toScheme B S hS).map v).appTop
-          ((Scheme.ΓSpecIso (CommRingCat.of (A ⧸ J.val))).inv (Ideal.Quotient.mk J.val x)) = 0 := by
-  let Y := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (A ⧸ J.val))).inv (Ideal.Quotient.mk J.val x)) = 0 := by
+  let Y := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   have hsurj : Function.Surjective φ.toRingHom :=
     surjective_of_isClosedImmersion_chart B S hS hι hsq hAa hCa hAw eU eV φ hφ
   obtain ⟨K, hK, hJK, sqst⟩ := isPullback_formalSpectrumMap_stage_of_isTaut B S hS hAw
@@ -142,9 +144,9 @@ theorem exists_lift_iff_ker_le_of_stage {F Q V : FppfSheaf B S hS} {ι : F ⟶ Q
       rw [Category.assoc, hU, ← Category.assoc, hsq.lift_snd, Category.assoc, Category.assoc,
         Iso.inv_hom_id, Category.comp_id]
     obtain ⟨n₀, hn₀'⟩ : ∃ n₀, Y.map n₀ = sqst.lift (m' ≫ eU.hom) (Y.map v) hm'' :=
-      ⟨_, (Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).map_preimage _⟩
+      ⟨_, (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).map_preimage _⟩
     have hn₀ : n₀ ≫ (BigAffineFppf.inclusion B S hS).map st = v :=
-      (Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).map_injective (by
+      (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).map_injective (by
         rw [Functor.map_comp]
         change Y.map n₀ ≫ _ = _
         rw [hn₀']
@@ -174,3 +176,4 @@ theorem exists_lift_iff_ker_le_of_stage {F Q V : FppfSheaf B S hS} {ι : F ⟶ Q
       hn₀]
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

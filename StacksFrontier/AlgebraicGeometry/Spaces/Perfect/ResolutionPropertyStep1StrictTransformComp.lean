@@ -66,15 +66,17 @@ which is what makes both sides blowing ups at all.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A X W A' : AlgebraicSpaces B S hS} (g : W ⟶ X) (f : X ⟶ A) (b : A' ⟶ A)
   (Z : ClosedSubspaces B S hS A.obj)
 
@@ -134,3 +136,4 @@ theorem exists_iso_strictTransformSpace_comp_iterated (hb : IsBlowupAlong B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

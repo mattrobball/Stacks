@@ -92,9 +92,10 @@ as a generator over `⊤`, which is all the frame calculus asks for.
 * [Stacks Project, Tag 0AYR](https://stacks.math.columbia.edu/tag/0AYR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace (ringGerm)
 open Stacks.SheafOfModules (nonvanishingLocus GeneratorSections
   generatorSectionsOfNonvanishing unitSections nonvanishingLocus_unitSections
@@ -104,25 +105,26 @@ open Stacks.SheafOfModules.Invertible (tensorPower)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The structure sheaf of a scheme as a module over itself, at the spelling that
 `AlgebraicGeometry.Scheme.Modules.IsAmple` and the nonvanishing locus use. -/
-public abbrev unitModules (X : Scheme.{u}) : X.Modules :=
+public abbrev unitModules (X : AlgebraicGeometry.Scheme.{u}) : X.Modules :=
   SheafOfModules.unit (structureSheafRing X.toRingedSpace)
 
 /-- The unit section, as a generator of the structure sheaf over the whole space. It vanishes
 nowhere (`Stacks.SheafOfModules.nonvanishingLocus_unitSections`), and a global section vanishing
 nowhere generates over every open. -/
-public def unitGeneratorTop (X : Scheme.{u}) :
+public def unitGeneratorTop (X : AlgebraicGeometry.Scheme.{u}) :
     GeneratorSections X.toRingedSpace (unitModules X) ⊤ :=
   generatorSectionsOfNonvanishing (unitModules X) (unitSections X.toRingedSpace)
     (fun x => (nonvanishingLocus_unitSections X.toRingedSpace).ge (Set.mem_univ x)) ⊤
 
 /-- The frame of the `n`-th tensor power of the structure sheaf over the whole space, obtained
 from `AlgebraicGeometry.unitGeneratorTop` by `Stacks.SheafOfModules.tensorPowerGenerator`. -/
-public def unitTensorPowerGeneratorTop (X : Scheme.{u}) (n : ℕ) :
+public def unitTensorPowerGeneratorTop (X : AlgebraicGeometry.Scheme.{u}) (n : ℕ) :
     GeneratorSections X.toRingedSpace
       (tensorPower X.toRingedSpace.presheaf
         (structureSheafRing X.toRingedSpace).property (unitModules X) (n : ℤ)) ⊤ :=
@@ -134,13 +136,13 @@ field, so the coefficient of the section against the global frame
 `AlgebraicGeometry.unitTensorPowerGeneratorTop` is zero or a unit; in the first case its germ is
 zero at every point and in the second a unit at every point. -/
 public theorem nonvanishingLocus_tensorPower_unit_eq_empty_or_univ
-    [IsIntegral X] [UniversallyClosed f] (n : ℕ)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.UniversallyClosed f] (n : ℕ)
     (s : (tensorPower X.toRingedSpace.presheaf
       (structureSheafRing X.toRingedSpace).property (unitModules X) (n : ℤ)).sections) :
     nonvanishingLocus (X := X.toRingedSpace) _ s = ∅ ∨
       nonvanishingLocus (X := X.toRingedSpace) _ s = Set.univ := by
   classical
-  have hF : IsField (Γ(X, ⊤)) := isField_of_universallyClosed k f
+  have hF : IsField (Γ(X, ⊤)) := AlgebraicGeometry.isField_of_universallyClosed k f
   obtain ⟨a, ha⟩ := ((unitTensorPowerGeneratorTop X n).property ⊤ le_rfl).2 (s.eval (op ⊤))
   rw [generator_restrict_self _ _ (unitTensorPowerGeneratorTop X n)] at ha
   have hiff := fun (x : X) => mem_nonvanishingLocus_iff_isUnit_ringGerm
@@ -164,28 +166,28 @@ global section of some positive tensor power whose nonvanishing locus is nonempt
 `AlgebraicGeometry.nonvanishingLocus_tensorPower_unit_eq_empty_or_univ` that locus is the whole
 space, and an affine open of a proper curve is a proper subset
 (`AlgebraicGeometry.IsAffineOpen.ne_top_of_isCurve`). -/
-public theorem not_isAmple_unit_of_isCurve [IsProper f] [IsCurve k f] :
+public theorem not_isAmple_unit_of_isCurve [AlgebraicGeometry.IsProper f] [IsCurve k f] :
     ¬ Scheme.Modules.IsAmple X (unitModules X) := by
   rintro ⟨-, hpt⟩
   obtain ⟨x⟩ : Nonempty X := inferInstance
   obtain ⟨n, -, s, hxs, haff⟩ := hpt x
   rcases nonvanishingLocus_tensorPower_unit_eq_empty_or_univ k f n s with h | h
   · exact (Set.eq_empty_iff_forall_notMem.1 h x) hxs
-  · exact haff.ne_top_of_isCurve k f (Opens.ext (h.trans Opens.coe_top.symm))
+  · exact (IsAffineOpen.ne_top_of_isCurve (hU := haff) k f (Opens.ext (h.trans Opens.coe_top.symm)))
 
 /-! ### At the projective line over a field -/
 
 /-- `ℙ¹_k` is a proper curve over `k`, made an instance for the declarations below. -/
-private instance : IsCurve k (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) :=
+private instance : IsCurve k (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) :=
   isCurve_projectiveSpaceOver_one k
 
 /-- The dimension bound that `AlgebraicGeometry.invertibleCurveDegree` takes as an argument, at
 the projective line over a field. It is `AlgebraicGeometry.isCurve_projectiveSpaceOver_one`
 read through `AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one`. -/
 public theorem topologicalKrullDim_le_one_projectiveSpaceOver_one :
-    topologicalKrullDim (projectiveSpaceOver 1 (Spec (.of k))) ≤ 1 :=
+    topologicalKrullDim (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k))) ≤ 1 :=
   le_of_eq (IsCurve.topologicalKrullDim_eq_one
-    (f := projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)))
+    (f := projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)))
 
 /-- **The degree of the structure sheaf of the projective line over a field is zero.** This is
 `AlgebraicGeometry.invertibleCurveDegree_unit_eq_zero` at
@@ -193,12 +195,12 @@ public theorem topologicalKrullDim_le_one_projectiveSpaceOver_one :
 `AlgebraicGeometry.invertibleCurveDegree` in this development at an object that is a proper
 curve. -/
 public theorem invertibleCurveDegree_unit_projectiveSpaceOver_one_eq_zero :
-    @invertibleCurveDegree k _ (projectiveSpaceOver 1 (Spec (.of k)))
-        (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) inferInstance
+    @invertibleCurveDegree k _ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)))
+        (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) inferInstance
         (topologicalKrullDim_le_one_projectiveSpaceOver_one k)
-        (SheafOfModules.unit (projectiveSpaceOver 1 (Spec (.of k))).ringCatSheaf)
-        (Scheme.Modules.isInvertible_unit (projectiveSpaceOver 1 (Spec (.of k)))) = 0 :=
-  invertibleCurveDegree_unit_eq_zero k (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))
+        (SheafOfModules.unit (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k))).ringCatSheaf)
+        (Scheme.Modules.isInvertible_unit (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)))) = 0 :=
+  invertibleCurveDegree_unit_eq_zero k (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))
     (topologicalKrullDim_le_one_projectiveSpaceOver_one k)
 
 /-- **The structure sheaf of the projective line over a field is not ample.**
@@ -206,9 +208,9 @@ public theorem invertibleCurveDegree_unit_projectiveSpaceOver_one_eq_zero :
 `AlgebraicGeometry.isCurve_projectiveSpaceOver_one`, whose properness is the registered instance
 `AlgebraicGeometry.projectiveSpaceOver_isProper`. -/
 public theorem not_isAmple_unit_projectiveSpaceOver_one :
-    ¬ Scheme.Modules.IsAmple (projectiveSpaceOver 1 (Spec (.of k)))
-      (unitModules (projectiveSpaceOver 1 (Spec (.of k)))) :=
-  not_isAmple_unit_of_isCurve k (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))
+    ¬ Scheme.Modules.IsAmple (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)))
+      (unitModules (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)))) :=
+  not_isAmple_unit_of_isCurve k (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))
 
 /-- **The biconditional of [Stacks, Tag 0B5X] at the projective line over a field and its
 structure sheaf, with no hypotheses.** Both sides are false and each is established on its own:
@@ -222,14 +224,14 @@ typeclass hypotheses, an invertible module on it, and a computed degree — on t
 degree is not positive. It supplies nothing on the side where it is: no invertible module of
 nonzero degree is exhibited anywhere in this development. -/
 public theorem isAmple_unit_iff_invertibleCurveDegree_pos_projectiveSpaceOver_one :
-    @Scheme.Modules.IsAmple (projectiveSpaceOver 1 (Spec (.of k)))
-        (SheafOfModules.unit (projectiveSpaceOver 1 (Spec (.of k))).ringCatSheaf)
-        (Scheme.Modules.isInvertible_unit (projectiveSpaceOver 1 (Spec (.of k)))) ↔
-      0 < @invertibleCurveDegree k _ (projectiveSpaceOver 1 (Spec (.of k)))
-        (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) inferInstance
+    @Scheme.Modules.IsAmple (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)))
+        (SheafOfModules.unit (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k))).ringCatSheaf)
+        (Scheme.Modules.isInvertible_unit (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)))) ↔
+      0 < @invertibleCurveDegree k _ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)))
+        (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) inferInstance
         (topologicalKrullDim_le_one_projectiveSpaceOver_one k)
-        (SheafOfModules.unit (projectiveSpaceOver 1 (Spec (.of k))).ringCatSheaf)
-        (Scheme.Modules.isInvertible_unit (projectiveSpaceOver 1 (Spec (.of k)))) := by
+        (SheafOfModules.unit (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k))).ringCatSheaf)
+        (Scheme.Modules.isInvertible_unit (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)))) := by
   rw [invertibleCurveDegree_unit_projectiveSpaceOver_one_eq_zero k]
   exact ⟨fun h => absurd h (not_isAmple_unit_projectiveSpaceOver_one k),
     fun h => absurd h (lt_irrefl 0)⟩
@@ -237,3 +239,4 @@ public theorem isAmple_unit_iff_invertibleCurveDegree_pos_projectiveSpaceOver_on
 end AlgebraicGeometry
 
 end
+end Stacks

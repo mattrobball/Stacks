@@ -38,6 +38,7 @@ coordinates `Crystalline.CompletedCoordinateDualData` of
 * [Stacks Project, Remark 60.17.6, Tag 07L6](https://stacks.math.columbia.edu/tag/07L6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -47,12 +48,13 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Crystalline
+open scoped _root_.Crystalline
 
 attribute [local instance] dpMorphismRingHomClass
 
@@ -65,7 +67,7 @@ variable (p : ℕ) {D : Type u} [CommRing D] {Omega : Type u} [AddCommGroup Omeg
 
 /-- A `D`-linear functional carries `pⁿ Ω` into `pⁿ D`. -/
 theorem functional_mem_pAdicIdeal_pow (c : Omega →ₗ[D] D) {n : ℕ} {ω : Omega}
-    (hω : ω ∈ pPowSmul p D Omega n) : c ω ∈ pAdicIdeal (A := D) p ^ n := by
+    (hω : ω ∈ pPowSmul p D Omega n) : c ω ∈ DividedPowers.pAdicIdeal (A := D) p ^ n := by
   obtain ⟨y, hy⟩ := (mem_pPowSmul_iff p D Omega).mp hω
   rw [← hy, map_smul, smul_eq_mul]
   exact Ideal.mul_mem_right _ _ (CompletedDeRham.pow_mem_pAdicIdeal_pow p D n)
@@ -76,7 +78,7 @@ its own coordinates as coefficients, and its other coordinates lie in `pⁿ D`. 
 theorem approx_of_dense (hc : IsCoordinateDual dx cf)
     (hdense : ∀ (ω : Omega) (n : ℕ), ∃ (T : Finset ι) (c : ι → D),
       ω - ∑ i ∈ T, c i • dx i ∈ pPowSmul p D Omega n) (ω : Omega) (n : ℕ) :
-    ∃ T : Finset ι, (∀ i ∉ T, cf i ω ∈ pAdicIdeal (A := D) p ^ n) ∧
+    ∃ T : Finset ι, (∀ i ∉ T, cf i ω ∈ DividedPowers.pAdicIdeal (A := D) p ^ n) ∧
       ω - ∑ i ∈ T, cf i ω • dx i ∈ pPowSmul p D Omega n := by
   classical
   obtain ⟨T, c, hr⟩ := hdense ω n
@@ -94,7 +96,7 @@ theorem approx_of_dense (hc : IsCoordinateDual dx cf)
       · subst hik; rw [hc.self, mul_one]
       · rw [hc.of_ne hik, mul_zero]
     rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq']
-  have hcfr : ∀ k, cf k r ∈ pAdicIdeal (A := D) p ^ n :=
+  have hcfr : ∀ k, cf k r ∈ DividedPowers.pAdicIdeal (A := D) p ^ n :=
     fun k ↦ functional_mem_pAdicIdeal_pow p (cf k) hr
   refine ⟨T, fun i hi ↦ ?_, ?_⟩
   · rw [hcf]
@@ -123,14 +125,14 @@ variable {A : Type u} {B : Type u} [CommRing A] [CommRing B] [Algebra A B] (J : 
 /-- **The completed one-forms `Ω̂¹_{B̂/A,γ̂}` of the completion are the completion of
 `Ω_{B/A,δ}`**, `B̂`-linearly, by the comparison of [Stacks, Lemma 60.20.1, Tag 07KK]. -/
 def completedFormsCompletionEquiv :
-    completedDividedPowerForms p A (completedDividedPowers J delta p hp).val 1 ≃ₗ[
-        AdicCompletion (pAdicIdeal (A := B) p) B]
-      AdicCompletion (pAdicIdeal (A := B) p) (dividedPowerDifferentials (A := A) delta) :=
-  letI : IsAdicComplete (pAdicIdeal (A := AdicCompletion (pAdicIdeal (A := B) p) B) p)
-      (AdicCompletion (pAdicIdeal (A := B) p) (dividedPowerDifferentials (A := A) delta)) :=
+    completedDividedPowerForms p A (DividedPowers.completedDividedPowers J delta p hp).val 1 ≃ₗ[
+        AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B]
+      AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) (dividedPowerDifferentials (A := A) delta) :=
+  letI : IsAdicComplete (DividedPowers.pAdicIdeal (A := AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B) p)
+      (AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) (dividedPowerDifferentials (A := A) delta)) :=
     isAdicComplete_adicCompletion_completion p _
-  (adicCompletionCongrBase _ (exteriorPower.oneEquiv (AdicCompletion (pAdicIdeal (A := B) p) B)
-      (dividedPowerDifferentials (A := A) (completedDividedPowers J delta p hp).val))).trans
+  (adicCompletionCongrBase _ (exteriorPower.oneEquiv (AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B)
+      (dividedPowerDifferentials (A := A) (DividedPowers.completedDividedPowers J delta p hp).val))).trans
     ((completedDifferentialsCompletionEquiv J delta p hp).trans
       (AdicCompletion.ofLinearEquiv _ _).symm)
 
@@ -138,10 +140,10 @@ def completedFormsCompletionEquiv :
 the completion of `d x`. -/
 theorem completedFormsCompletionEquiv_differential (x : B) :
     completedFormsCompletionEquiv J delta p hp
-        (AdicCompletion.of (pAdicIdeal (A := AdicCompletion (pAdicIdeal (A := B) p) B) p) _
-          (dividedPowerOneForm A (completedDividedPowers J delta p hp).val
-            (AdicCompletion.of (pAdicIdeal (A := B) p) B x))) =
-      AdicCompletion.of (pAdicIdeal (A := B) p) _ (dividedPowerDifferential (A := A) delta x) := by
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B) p) _
+          (dividedPowerOneForm A (DividedPowers.completedDividedPowers J delta p hp).val
+            (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) B x))) =
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) _ (dividedPowerDifferential (A := A) delta x) := by
   rw [dividedPowerOneForm_apply, completedFormsCompletionEquiv, LinearEquiv.trans_apply,
     LinearEquiv.trans_apply, adicCompletionCongrBase_of, LinearEquiv.apply_symm_apply,
     completedDifferentialsCompletionEquiv_of, AdicCompletion.ofLinearEquiv_symm_of]
@@ -150,9 +152,9 @@ theorem completedFormsCompletionEquiv_differential (x : B) :
 the completion of `d x`, stated with the differential of the completed ring. -/
 theorem completedFormsCompletionEquiv_differentialOnRing (x : B) :
     completedFormsCompletionEquiv J delta p hp
-        (completedDividedPowerDifferentialOnRing p A (completedDividedPowers J delta p hp).val
-          (AdicCompletion.of (pAdicIdeal (A := B) p) B x)) =
-      AdicCompletion.of (pAdicIdeal (A := B) p) _ (dividedPowerDifferential (A := A) delta x) :=
+        (completedDividedPowerDifferentialOnRing p A (DividedPowers.completedDividedPowers J delta p hp).val
+          (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) B x)) =
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) _ (dividedPowerDifferential (A := A) delta x) :=
   (congrArg (completedFormsCompletionEquiv J delta p hp)
     (completedDividedPowerDifferentialOnRing_eq p A _ _)).trans
     (completedFormsCompletionEquiv_differential J delta p hp x)
@@ -173,9 +175,9 @@ completion of `E`. -/
 @[instance_reducible]
 def moduleEnvelopeCompletionAdicCompletion (M : Type u) [AddCommGroup M] [Module E.object M] :
     Module (envelopeCompletion E p hp : Type u)
-      (AdicCompletion (pAdicIdeal (A := (E.object : Type u)) p) M) :=
-  inferInstanceAs (Module (AdicCompletion (pAdicIdeal (A := (E.object : Type u)) p) E.object)
-    (AdicCompletion (pAdicIdeal (A := (E.object : Type u)) p) M))
+      (AdicCompletion (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p) M) :=
+  inferInstanceAs (Module (AdicCompletion (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p) E.object)
+    (AdicCompletion (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p) M))
 
 attribute [local instance] moduleEnvelopeCompletionAdicCompletion
 
@@ -185,21 +187,21 @@ of the divided power differentials. -/
 def envelopeCompletionFormsEquivCompletion :
     letI : Algebra (A : Type u) E.object := E.structureMap.toRingHom.toAlgebra
     envelopeCompletionForms E p hp 1 ≃ₗ[envelopeCompletion E p hp]
-      AdicCompletion (pAdicIdeal (A := (E.object : Type u)) p)
+      AdicCompletion (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p)
         (dividedPowerDifferentials (A := (A : Type u)) E.object.dividedPowers) :=
   letI : Algebra (A : Type u) E.object := E.structureMap.toRingHom.toAlgebra
   ((completedDividedPowerFormsAlgebraCongr p (A : Type u)
-      (B := AdicCompletion (pAdicIdeal (A := (E.object : Type u)) p) E.object)
-      (completedDividedPowers E.object.ideal E.object.dividedPowers p hp).val 1 inferInstance
+      (B := AdicCompletion (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p) E.object)
+      (DividedPowers.completedDividedPowers E.object.ideal E.object.dividedPowers p hp).val 1 inferInstance
       (algebraBaseEnvelopeCompletion E p hp) (Algebra.algebra_ext _ _ fun _ ↦ rfl)).symm.trans
     (completedFormsCompletionEquiv E.object.ideal E.object.dividedPowers p hp) :
-    _ ≃ₗ[AdicCompletion (pAdicIdeal (A := (E.object : Type u)) p) E.object] _)
+    _ ≃ₗ[AdicCompletion (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p) E.object] _)
 
 /-- The comparison `Ω̂¹_D → Ω̂_{E/A,δ}`. -/
 def envelopeCompletionFormsToCompletion :
     letI : Algebra (A : Type u) E.object := E.structureMap.toRingHom.toAlgebra
     envelopeCompletionForms E p hp 1 →ₗ[envelopeCompletion E p hp]
-      AdicCompletion (pAdicIdeal (A := (E.object : Type u)) p)
+      AdicCompletion (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p)
         (dividedPowerDifferentials (A := (A : Type u)) E.object.dividedPowers) :=
   (envelopeCompletionFormsEquivCompletion E p hp).toLinearMap
 
@@ -207,7 +209,7 @@ def envelopeCompletionFormsToCompletion :
 `Crystalline.envelopeCompletionFormsToCompletion`. -/
 def envelopeCompletionFormsFromCompletion :
     letI : Algebra (A : Type u) E.object := E.structureMap.toRingHom.toAlgebra
-    AdicCompletion (pAdicIdeal (A := (E.object : Type u)) p)
+    AdicCompletion (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p)
         (dividedPowerDifferentials (A := (A : Type u)) E.object.dividedPowers)
             →ₗ[envelopeCompletion E p hp]
       envelopeCompletionForms E p hp 1 :=
@@ -224,15 +226,15 @@ theorem envelopeCompletionFormsToCompletion_differential (i : ι) :
     letI : Algebra (A : Type u) E.object := E.structureMap.toRingHom.toAlgebra
     envelopeCompletionFormsToCompletion E p hp
         (envelopeCompletionFormsDifferential E p hp (envelopeCompletionCoord E p hp i)) =
-      AdicCompletion.of (pAdicIdeal (A := (E.object : Type u)) p)
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p)
         (dividedPowerDifferentials (A := (A : Type u)) E.object.dividedPowers)
         (envelopeDifferentialsBasis E i) := by
   let : Algebra (A : Type u) E.object := E.structureMap.toRingHom.toAlgebra
   have h1 := completedDividedPowerFormsAlgebraCongr_differentialOnRing p (A : Type u)
-    (B := AdicCompletion (pAdicIdeal (A := (E.object : Type u)) p) E.object)
-    (completedDividedPowers E.object.ideal E.object.dividedPowers p hp).val inferInstance
+    (B := AdicCompletion (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p) E.object)
+    (DividedPowers.completedDividedPowers E.object.ideal E.object.dividedPowers p hp).val inferInstance
     (algebraBaseEnvelopeCompletion E p hp) (Algebra.algebra_ext _ _ fun _ ↦ rfl)
-    (AdicCompletion.of (pAdicIdeal (A := (E.object : Type u)) p) _
+    (AdicCompletion.of (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p) _
       (E.algebraMap.toRingHom (MvPolynomial.X i)))
   have ha := (LinearEquiv.symm_apply_eq _).mpr h1.symm
   exact (congrArg (completedFormsCompletionEquiv E.object.ideal E.object.dividedPowers p hp)
@@ -246,12 +248,12 @@ theorem envelopeCompletionFormsToCompletion_differential (i : ι) :
 def envelopeCompletionCoordFun (j : ι) :
     envelopeCompletionForms E p hp 1 →ₗ[envelopeCompletion E p hp] envelopeCompletion E p hp :=
   letI : Algebra (A : Type u) E.object := E.structureMap.toRingHom.toAlgebra
-  { toFun := fun ω ↦ adicDualFamily (pAdicIdeal (A := (E.object : Type u)) p)
+  { toFun := fun ω ↦ adicDualFamily (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p)
       (envelopeDifferentialsBasis E) j (envelopeCompletionFormsToCompletion E p hp ω)
     map_add' := fun ω η ↦ by simp only [map_add]; rfl
     map_smul' := fun r ω ↦ by
       rw [map_smul]
-      exact (adicDualFamily (pAdicIdeal (A := (E.object : Type u)) p)
+      exact (adicDualFamily (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p)
         (envelopeDifferentialsBasis E) j).map_smul r _ }
 
 /-- **The coordinate functionals are dual to the `d x_i`.** -/
@@ -259,7 +261,7 @@ theorem isCoordinateDual_envelopeCompletionCoordFun :
     IsCoordinateDual (fun i ↦ envelopeCompletionFormsDifferential E p hp
       (envelopeCompletionCoord E p hp i)) (envelopeCompletionCoordFun E p hp) := by
   let : Algebra (A : Type u) E.object := E.structureMap.toRingHom.toAlgebra
-  have hdual := isCoordinateDual_adicDualFamily (pAdicIdeal (A := (E.object : Type u)) p)
+  have hdual := isCoordinateDual_adicDualFamily (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p)
     (envelopeDifferentialsBasis E) (dx := fun i ↦ AdicCompletion.of _ _
         (envelopeDifferentialsBasis E i))
     fun _ ↦ rfl
@@ -285,7 +287,7 @@ theorem envelopeCompletionForms_dense (ω : envelopeCompletionForms E p hp 1) (n
   have hz := sub_of_mem_pow_smul_top p (envelopeCompletionFormsToCompletion E p hp ω) n x hx.symm
   refine ⟨((envelopeDifferentialsBasis E).repr x).support, fun i ↦ AdicCompletion.of _ _
       ((envelopeDifferentialsBasis E).repr x i), ?_⟩
-  have hΨ : ∀ i, envelopeCompletionFormsFromCompletion E p hp (AdicCompletion.of (pAdicIdeal (A :=
+  have hΨ : ∀ i, envelopeCompletionFormsFromCompletion E p hp (AdicCompletion.of (DividedPowers.pAdicIdeal (A :=
       (E.object : Type u)) p) _ (envelopeDifferentialsBasis E i)) =
       envelopeCompletionFormsDifferential E p hp (envelopeCompletionCoord E p hp i) := by
     intro i
@@ -295,33 +297,33 @@ theorem envelopeCompletionForms_dense (ω : envelopeCompletionForms E p hp 1) (n
       (envelopeDifferentialsBasis E).repr x i • envelopeDifferentialsBasis E i := by
     conv_lhs => rw [← (envelopeDifferentialsBasis E).linearCombination_repr x]
     rw [Finsupp.linearCombination_apply, Finsupp.sum]
-  have hofx : AdicCompletion.of (pAdicIdeal (A := (E.object : Type u)) p) _ x =
+  have hofx : AdicCompletion.of (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p) _ x =
       ∑ i ∈ ((envelopeDifferentialsBasis E).repr x).support,
-        (show envelopeCompletion E p hp from AdicCompletion.of (pAdicIdeal (A := (E.object : Type
+        (show envelopeCompletion E p hp from AdicCompletion.of (DividedPowers.pAdicIdeal (A := (E.object : Type
             u)) p) _
           ((envelopeDifferentialsBasis E).repr x i)) •
-          AdicCompletion.of (pAdicIdeal (A := (E.object : Type u)) p) _
+          AdicCompletion.of (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p) _
             (envelopeDifferentialsBasis E i) := by
     conv_lhs => rw [hx']
     rw [map_sum]
     refine Finset.sum_congr rfl fun i _ ↦ ?_
-    rw [map_smul, ← algebraMap_smul (AdicCompletion (pAdicIdeal (A := (E.object : Type u)) p)
+    rw [map_smul, ← algebraMap_smul (AdicCompletion (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p)
       E.object) ((envelopeDifferentialsBasis E).repr x i), AdicCompletion.algebraMap_apply]
     rfl
   have hsum : ∑ i ∈ ((envelopeDifferentialsBasis E).repr x).support,
-      (show envelopeCompletion E p hp from AdicCompletion.of (pAdicIdeal (A := (E.object : Type
+      (show envelopeCompletion E p hp from AdicCompletion.of (DividedPowers.pAdicIdeal (A := (E.object : Type
           u)) p) _
         ((envelopeDifferentialsBasis E).repr x i)) •
         envelopeCompletionFormsDifferential E p hp (envelopeCompletionCoord E p hp i) =
-      envelopeCompletionFormsFromCompletion E p hp (AdicCompletion.of (pAdicIdeal (A := (E.object
+      envelopeCompletionFormsFromCompletion E p hp (AdicCompletion.of (DividedPowers.pAdicIdeal (A := (E.object
           : Type u)) p) _ x) := by
     rw [hofx, map_sum]
     refine Finset.sum_congr rfl fun i _ ↦ ?_
     rw [map_smul, hΨ]
-  rw [hsum, show ω - envelopeCompletionFormsFromCompletion E p hp (AdicCompletion.of (pAdicIdeal
+  rw [hsum, show ω - envelopeCompletionFormsFromCompletion E p hp (AdicCompletion.of (DividedPowers.pAdicIdeal
       (A := (E.object : Type u)) p) _ x) =
       envelopeCompletionFormsFromCompletion E p hp (envelopeCompletionFormsToCompletion E p hp ω -
-          AdicCompletion.of (pAdicIdeal (A := (E.object : Type u)) p) _ x) by
+          AdicCompletion.of (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p) _ x) by
     rw [map_sub, envelopeCompletionFormsFromCompletion_toCompletion]]
   exact PAdicCompletion.map_mem_pow_smul_top p (E.object : Type u) (envelopeCompletion E p hp :
       Type u)
@@ -333,7 +335,7 @@ theorem envelopeCompletionForms_dense (ω : envelopeCompletionForms E p hp 1) (n
 the `d x_i` with its own coordinates as coefficients, its other coordinates lying in `pⁿ D`. -/
 theorem envelopeCompletionForms_approx (ω : envelopeCompletionForms E p hp 1) (n : ℕ) :
     ∃ T : Finset ι, (∀ i ∉ T, envelopeCompletionCoordFun E p hp i ω ∈
-        pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p ^ n) ∧
+        DividedPowers.pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p ^ n) ∧
       ω - ∑ i ∈ T, envelopeCompletionCoordFun E p hp i ω •
           envelopeCompletionFormsDifferential E p hp (envelopeCompletionCoord E p hp i) ∈
         pPowSmul p (envelopeCompletion E p hp : Type u) (envelopeCompletionForms E p hp 1) n :=
@@ -348,7 +350,7 @@ def envelopeCompletionOneFormFun (a : ι) :
     Module.Dual (envelopeCompletion E p hp : Type u)
       (dividedPowerDifferentials (A := (A : Type u)) (envelopeCompletion E p hp).dividedPowers) :=
   envelopeCompletionCoordFun E p hp a ∘ₗ
-    AdicCompletion.of (pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p) _ ∘ₗ
+    AdicCompletion.of (DividedPowers.pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p) _ ∘ₗ
       (exteriorPower.oneEquiv _ _).symm.toLinearMap
 
 /-- The `a`-th coordinate of `d x_k` is `δ_{ka}`. -/
@@ -356,7 +358,7 @@ theorem envelopeCompletionOneFormFun_differential [DecidableEq ι] (a k : ι) :
     envelopeCompletionOneFormFun E p hp a
       (dividedPowerDifferential (A := (A : Type u)) (envelopeCompletion E p hp).dividedPowers
         (envelopeCompletionCoord E p hp k)) = if k = a then 1 else 0 := by
-  have hd : AdicCompletion.of (pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p) _
+  have hd : AdicCompletion.of (DividedPowers.pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p) _
       ((exteriorPower.oneEquiv _ _).symm (dividedPowerDifferential (A := (A : Type u))
         (envelopeCompletion E p hp).dividedPowers (envelopeCompletionCoord E p hp k))) =
       envelopeCompletionFormsDifferential E p hp (envelopeCompletionCoord E p hp k) := by
@@ -373,9 +375,9 @@ the wedge of the coordinates `a` and `c`, extended to the `p`-adic completion. -
 def envelopeCompletionTwoFormFun (a c : ι) :
     envelopeCompletionForms E p hp (1 + 1) →ₗ[(envelopeCompletion E p hp : Type u)]
       (envelopeCompletion E p hp : Type u) :=
-  (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p)
+  (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p)
       (envelopeCompletion E p hp : Type u)).symm.toLinearMap ∘ₗ
-    (AdicCompletion.map (pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p)
+    (AdicCompletion.map (DividedPowers.pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p)
       (exteriorPower.pairingDual (envelopeCompletion E p hp : Type u) _ 2
         (exteriorPower.ιMulti _ 2 ![envelopeCompletionOneFormFun E p hp a,
           envelopeCompletionOneFormFun E p hp c]))).restrictScalars _
@@ -521,19 +523,19 @@ theorem envelopeCompletion_coordDual_taylor_levels
     (n : ℕ) :
     ∃ S : Finset (ι →₀ ℕ),
       (∀ K ∉ S, envelopeCompletionCoordDeltaPow E p hp K a ∈
-        pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p ^ n) ∧
+        DividedPowers.pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p ^ n) ∧
       a - ∑ K ∈ S, ρ (envelopeCompletionCoordDeltaPow E p hp K a) *
           taylorMonomial (envelopeCompletion E p hp)
             (fun i => envelopeCompletionCoord E p hp i - ρ (envelopeCompletionCoord E p hp i)) K ∈
-        pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p ^ n ∧
+        DividedPowers.pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p ^ n ∧
       ρ a - ∑ K ∈ S, envelopeCompletionCoordDeltaPow E p hp K a *
           taylorMonomial (envelopeCompletion E p hp)
             (-fun i => envelopeCompletionCoord E p hp i - ρ (envelopeCompletionCoord E p hp i)) K ∈
-        pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p ^ n := by
+        DividedPowers.pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p ^ n := by
   classical
   set ιD := envelopeCompletionInclusion E p hp
   set δK := envelopeCompletionCoordDeltaPow E p hp
-  set 𝔭 := pAdicIdeal (A := DividedPowerRing.carrier (envelopeCompletion E p hp)) p
+  set 𝔭 := DividedPowers.pAdicIdeal (A := DividedPowerRing.carrier (envelopeCompletion E p hp)) p
   obtain ⟨a₀, ha₀⟩ := exists_sub_envelopeCompletionInclusion_mem E p hp a n
   set z := a - ιD a₀ with hz
   have hδ : ∀ K, δK K a = ιD (presentationTaylorCoeff E K a₀) + δK K z := fun K => by
@@ -674,3 +676,4 @@ end Envelope
 end Crystalline
 
 end
+end Stacks

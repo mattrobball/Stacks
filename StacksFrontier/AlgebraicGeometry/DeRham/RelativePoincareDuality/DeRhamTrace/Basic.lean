@@ -19,13 +19,14 @@ multiplication by a global function on `Ω^p_{X/S}`, and the inclusion
 * [Stacks Project, Tag 0G8K](https://stacks.math.columbia.edu/tag/0G8K)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.StandardDerivedModel
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.DerivedTensor.RingedSite (DerivedModules derivedTensorProductFunctor
@@ -35,6 +36,7 @@ open Stacks.DeRhamDirectImage (inverseImageBase inverseImageBaseProjection)
 universe u
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : RelativeDualitySituation.{u})
 
@@ -46,7 +48,7 @@ abbrev deRhamDirectImageTop :=
 
 /-- `R^{2n} f_* Ω^•_{X/S}`. -/
 abbrev deRhamTopCohomology : D.S.Modules :=
-  (DerivedCategory.homologyFunctor D.S.Modules (2 * D.n : ℤ)).obj D.f.deRhamDirectImage
+  (DerivedCategory.homologyFunctor D.S.Modules (2 * D.n : ℤ)).obj (Scheme.Hom.deRhamDirectImage D.f)
 
 /-- The relative de Rham complex `Ω^•_{X/S}`, as a complex of `f⁻¹𝒪_S`-modules. -/
 abbrev deRhamCx :=
@@ -87,7 +89,7 @@ def topFormsToDeRham :
 
 /-- `Rf_*(Ω^n[n])`, along `f`, is `Rf_*(Ω^n[-n][2n])` along `(X, f⁻¹𝒪_S) ⟶ (S, 𝒪_S)`. -/
 def topPieceIso : (Stacks.Duality.derivedPushforward D.f).obj
-    ((D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧) ≅
+    (((Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧) ≅
       (derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection D.f)).obj
         ((shiftFunctor (DerivedModules.{u + 1, u} (inverseImageBase D.f).sheaf) (2 * D.n : ℤ)).obj
           (DerivedCategory.Q.obj
@@ -97,7 +99,7 @@ def topPieceIso : (Stacks.Duality.derivedPushforward D.f).obj
   letI := Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardCommShift
     (inverseImageBaseProjection D.f)
   ((derivedPushforward D.f.toLRSHom.toShHom).commShiftIso (D.n : ℤ)).app _ ≪≫
-    (shiftFunctor _ (D.n : ℤ)).mapIso (D.f.formsDirectImageIso D.n) ≪≫
+    (shiftFunctor _ (D.n : ℤ)).mapIso ((Scheme.Hom.formsDirectImageIso D.f D.n)) ≪≫
     (((derivedPushforward (inverseImageBaseProjection D.f)).commShiftIso (D.n : ℤ)).app _).symm ≪≫
     (derivedPushforward (inverseImageBaseProjection D.f)).mapIso
       (((DerivedCategory.singleFunctors _).shiftIso (D.n : ℤ) (-(D.n : ℤ)) 0 (by omega)).app _ ≪≫
@@ -108,7 +110,7 @@ def topPieceIso : (Stacks.Duality.derivedPushforward D.f).obj
 
 /-- (A5) the inclusion of the top piece `Rf_*Ω^n[n] ⟶ Rf_*(Ω^•[2n])`. -/
 def topInclusion : (Stacks.Duality.derivedPushforward D.f).obj
-    ((D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧) ⟶ D.deRhamDirectImageTop :=
+    (((Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧) ⟶ D.deRhamDirectImageTop :=
   D.topPieceIso.hom ≫ (derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection D.f)).map
     ((shiftFunctor (DerivedModules.{u + 1, u} (inverseImageBase D.f).sheaf) (2 * D.n : ℤ)).map
       (DerivedCategory.Q.map D.topFormsToDeRham))
@@ -117,3 +119,4 @@ def topInclusion : (Stacks.Duality.derivedPushforward D.f).obj
 end AlgebraicGeometry.RelativeDualitySituation
 
 end
+end Stacks

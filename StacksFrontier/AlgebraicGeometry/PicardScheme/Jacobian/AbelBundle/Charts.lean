@@ -42,13 +42,13 @@ namespace Stacks.RigidifiedPicard
 open Stacks.Picard
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
+  [SmoothOfRelativeDimension 1 f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f]
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
   (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {n : ℕ} (es : Fin n → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ es V)
   [LocallyOfFiniteType f] (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   {d : ℕ}
-  (hdeg₀ : ∀ b : B₀.left, relativeInvertibleDegreeHomAt (bcProj f B₀)
+  (hdeg₀ : ∀ b : B₀.left, AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f B₀)
     (topologicalKrullDim_fiber_bcProj_le f hdim B₀) b
     (Stacks.SheafOfModules.picardClass (bc f B₀).presheaf
       (Stacks.RingedSpace.structureIsSheaf (bc f B₀).toRingedSpace) L₀ hL₀) = d)
@@ -96,7 +96,7 @@ noncomputable def abelFamily {T : Over (Spec (.of k))} (v : T ⟶ B₀) (hv : Se
       Stacks.RingedSpace.modulePullback_isInvertible_of (bcMap f v).toLRSHom.toShHom L₀ hL₀
     have hdimT : ∀ t : T.left, topologicalKrullDim ↥((bcProj f T).fiber t) ≤ 1 :=
       topologicalKrullDim_fiber_bcProj_le f hdim T
-    refine (isFiniteLocallyFreeOfRank_zeroScheme_of_ne_zero (bcProj f T)
+    refine (AlgebraicGeometry.isFiniteLocallyFreeOfRank_zeroScheme_of_ne_zero (bcProj f T)
       (isIntegral_curveFibre f T) hdimT ((Scheme.Modules.pullback (bcMap f v)).obj L₀) hM _
       (pullbackGlobalSections_fiberι_abelSection_ne_zero f L₀ es hbasis v hv c
         (forall_exists_mem_basicOpen_of_span_eq_top c hc)) d fun t => ?_).2
@@ -106,7 +106,7 @@ noncomputable def abelFamily {T : Over (Spec (.of k))} (v : T ⟶ B₀) (hv : Se
         schemePullbackClass (bcMap f v) (Stacks.SheafOfModules.picardClass (bc f B₀).presheaf
           (Stacks.RingedSpace.structureIsSheaf (bc f B₀).toRingedSpace) L₀ hL₀) :=
       (pullbackClass_classOf (bcMap f v).toLRSHom.toShHom L₀ hL₀).symm
-    rw [hcl, relativeInvertibleDegreeHomAt_schemePullbackClass_of_isPullback
+    rw [hcl, AlgebraicGeometry.relativeInvertibleDegreeHomAt_schemePullbackClass_of_isPullback
       (bcMap_isPullback_proj f v) (topologicalKrullDim_fiber_bcProj_le f hdim B₀) hdimT t]
     exact hdeg₀ _
 
@@ -117,13 +117,13 @@ namespace Stacks.RigidifiedPicard
 open Stacks.Picard
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
+  [SmoothOfRelativeDimension 1 f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f]
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
   (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {n : ℕ} (es : Fin n → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ es V)
   [LocallyOfFiniteType f] (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   {d : ℕ}
-  (hdeg₀ : ∀ b : B₀.left, relativeInvertibleDegreeHomAt (bcProj f B₀)
+  (hdeg₀ : ∀ b : B₀.left, AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f B₀)
     (topologicalKrullDim_fiber_bcProj_le f hdim B₀) b
     (Stacks.SheafOfModules.picardClass (bc f B₀).presheaf
       (Stacks.RingedSpace.structureIsSheaf (bc f B₀).toRingedSpace) L₀ hL₀) = d)
@@ -149,7 +149,7 @@ theorem abelClass_abelFamily {T : Over (Spec (.of k))} (v : T ⟶ B₀) (hv : Se
   have : Stacks.Divisors.IsEffectiveCartierDivisor (Stacks.Divisors.zeroScheme (bc f T) _
       (abelSection f L₀ es v c)) :=
     (abelFamily f L₀ hL₀ es hbasis hdim hdeg₀ v hv c hc).isRelativeEffectiveCartierDivisor.1
-  exact (picardClass_zeroScheme _ hM _).trans
+  exact (AlgebraicGeometry.picardClass_zeroScheme _ hM _).trans
     (pullbackClass_classOf (bcMap f v).toLRSHom.toShHom L₀ hL₀).symm
 
 end Stacks.RigidifiedPicard
@@ -159,13 +159,13 @@ namespace Stacks.RigidifiedPicard
 open Stacks.Picard Stacks.ProjectiveSpaceModuli
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
+  [SmoothOfRelativeDimension 1 f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f]
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
   (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {m : ℕ} (es : Fin (m + 1) → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ es V)
   [LocallyOfFiniteType f] (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   {d : ℕ}
-  (hdeg₀ : ∀ b : B₀.left, relativeInvertibleDegreeHomAt (bcProj f B₀)
+  (hdeg₀ : ∀ b : B₀.left, AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f B₀)
     (topologicalKrullDim_fiber_bcProj_le f hdim B₀) b
     (Stacks.SheafOfModules.picardClass (bc f B₀).presheaf
       (Stacks.RingedSpace.structureIsSheaf (bc f B₀).toRingedSpace) L₀ hL₀) = d)
@@ -211,13 +211,13 @@ namespace Stacks.RigidifiedPicard
 open Stacks.Picard Stacks.ProjectiveSpaceModuli
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
+  [SmoothOfRelativeDimension 1 f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f]
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
   (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {m : ℕ} (es : Fin (m + 1) → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ es V)
   [LocallyOfFiniteType f] (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   {d : ℕ}
-  (hdeg₀ : ∀ b : B₀.left, relativeInvertibleDegreeHomAt (bcProj f B₀)
+  (hdeg₀ : ∀ b : B₀.left, AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f B₀)
     (topologicalKrullDim_fiber_bcProj_le f hdim B₀) b
     (Stacks.SheafOfModules.picardClass (bc f B₀).presheaf
       (Stacks.RingedSpace.structureIsSheaf (bc f B₀).toRingedSpace) L₀ hL₀) = d)
@@ -241,7 +241,7 @@ theorem exists_famHom_eq {T : Over (Spec (.of k))} [IsAffine T.left] (v : T ⟶ 
       Stacks.Divisors.IsEffectiveCartierDivisor (D.comap ((bcProj f T).fiberι t)) := fun t => by
     have hW := Z.isRelativeEffectiveCartierDivisor
     have : Flat (Z.ideal.subschemeι ≫ bcProj f T) := hW.2
-    exact isEffectiveCartierDivisor_comap_of_isPullback (bcProj f T) (T.left.fromSpecResidueField t)
+    exact AlgebraicGeometry.isEffectiveCartierDivisor_comap_of_isPullback (bcProj f T) (T.left.fromSpecResidueField t)
       (IsPullback.of_hasPullback (bcProj f T) (T.left.fromSpecResidueField t)).flip Z.ideal hW.1
   have hne : ∀ t : T.left, Nonempty ((bcProj f T).fiber t) := fun t =>
     have := isIntegral_curveFibre f T t
@@ -273,13 +273,13 @@ namespace Stacks.RigidifiedPicard
 open Stacks.Picard Stacks.ProjectiveSpaceModuli
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
+  [SmoothOfRelativeDimension 1 f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f]
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
   (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {m : ℕ} (es : Fin (m + 1) → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ es V)
   [LocallyOfFiniteType f] (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   {d : ℕ}
-  (hdeg₀ : ∀ b : B₀.left, relativeInvertibleDegreeHomAt (bcProj f B₀)
+  (hdeg₀ : ∀ b : B₀.left, AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f B₀)
     (topologicalKrullDim_fiber_bcProj_le f hdim B₀) b
     (Stacks.SheafOfModules.picardClass (bc f B₀).presheaf
       (Stacks.RingedSpace.structureIsSheaf (bc f B₀).toRingedSpace) L₀ hL₀) = d)
@@ -287,7 +287,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
   (A : Grp (Over (Spec (.of k)))) (eA : yonedaGrp.obj A ≅ functorZero f hdim σ hσ)
   (θ : Stacks.Picard.ofScheme X)
-  (hθ : ∀ s : Spec (.of k), relativeInvertibleDegreeHomAt f hdim s θ = d)
+  (hθ : ∀ s : Spec (.of k), AlgebraicGeometry.relativeInvertibleDegreeHomAt f hdim s θ = d)
   (ι₀ : B₀ ⟶ A.X)
   (hclass : Stacks.SheafOfModules.picardClass (bc f B₀).presheaf
       (Stacks.RingedSpace.structureIsSheaf (bc f B₀).toRingedSpace) L₀ hL₀ =

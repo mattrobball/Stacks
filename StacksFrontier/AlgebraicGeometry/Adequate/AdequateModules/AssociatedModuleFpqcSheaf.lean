@@ -93,7 +93,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-- **The fpqc sheaf condition of the final paragraph of [Stacks, Tag 06VL], for an associated
 module.** The presheaf of sections of the pullbacks of a quasi-coherent `𝒪_S`-module to the
@@ -109,8 +109,8 @@ public theorem isSheaf_fpqc_associatedPresheaf (B : BigSite τ S) (G : S.Modules
     [G.IsQuasicoherent] :
     Presheaf.IsSheaf (fpqcPrecoverageOn B).toGrothendieck
       (Stacks.Sites.associatedPresheaf S G B.toOver) :=
-  isSheaf_fpqc_restriction B (quasiCoherentPresheafFunctor S G)
-    (quasiCoherentPresheaf_isSheaf_fpqc' S G)
+  isSheaf_fpqc_restriction B (AlgebraicGeometry.quasiCoherentPresheafFunctor S G)
+    (AlgebraicGeometry.quasiCoherentPresheaf_isSheaf_fpqc' S G)
 
 /-- **The fppf sheaf conclusion of the final paragraph of [Stacks, Tag 06VL], for an associated
 module.** The source states the two conclusions side by side; this is the second, obtained from
@@ -239,21 +239,21 @@ faithfully flat but are read off the coproduct hypothesis and are still carried 
 public theorem cechExactOn_affineSectionFunctor_of_isAssociatedKernel
     (F : SheafOfModules.{u} B.structureSheaf) (h : IsAssociatedKernel B F)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S)
-    (A' : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))
-    (hflat : ∀ {C₀ C₁ : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)}
+    (A' : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
+    (hflat : ∀ {C₀ C₁ : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)}
       (iB : C₀ ⟶ C₁) (iA : A' ⟶ C₁),
       IsColimit (BinaryCofan.mk
-        ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map iB)
-        ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map iA)) →
+        ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map iB)
+        ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map iA)) →
       Flat ((B.toOver.map ((affineSpecOver B A f).map iB.op)).left))
-    (hsurj : ∀ {C₀ C₁ : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)}
+    (hsurj : ∀ {C₀ C₁ : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)}
       (iB : C₀ ⟶ C₁) (iA : A' ⟶ C₁),
       IsColimit (BinaryCofan.mk
-        ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map iB)
-        ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map iA)) →
+        ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map iB)
+        ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map iA)) →
       Surjective ((B.toOver.map ((affineSpecOver B A f).map iB.op)).left)) :
     AdequateFunctor.CechExactOn
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (affineSectionFunctor B F A f) A' :=
   cechExactOn_affineSectionFunctor_of_isAffineSingletonSheaf B F A f A'
     (isAffineSingletonSheaf_of_isAssociatedKernel B F h) hflat hsurj

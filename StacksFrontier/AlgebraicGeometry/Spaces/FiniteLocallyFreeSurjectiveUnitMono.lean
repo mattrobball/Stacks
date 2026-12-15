@@ -36,15 +36,17 @@ ring map `𝒪_Y(V) ⟶ 𝒪_X(V ×_Y X)`.
 * [Stacks Project, Tag 0GUV](https://stacks.math.columbia.edu/tag/0GUV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The underlying morphism of schemes of a chart diagram `W ⟶ V` over a surjective `f` whose
@@ -55,7 +57,7 @@ theorem surjective_toScheme_map_of_isIso_chartLift (f : X ⟶ Y)
     (b : (SmallEtale.toOver B S hS X.obj).obj W ⟶ (SmallEtale.toOver B S hS Y.obj).obj V)
     (hb : W.obj.hom ≫ f.hom = yoneda.map b ≫ V.obj.hom)
     (hiso : IsIso (chartLift B S hS f ⟨W, V, b, hb⟩)) :
-    Surjective ((BigFppfOver.toScheme B S hS).map b) := by
+    AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map b) := by
   refine surjective_of_surjective_pointsMap_yoneda_map B S hS b ?_
   have h1 : IsSurjective B S hS ((SpacesEtale.toSpaces B S hS X).map
       (chartLift B S hS f ⟨W, V, b, hb⟩)).hom :=
@@ -85,7 +87,7 @@ theorem exists_mono_unit_pushforwardStructureModule (f : X ⟶ Y)
       (smallEtaleRingedSite B S hS Y.obj
           Y.property).O) ⟶ pushforwardStructureModule B S hS f, Mono m := by
   let m := (modulePushforwardHomEquiv B S hS f _ _).symm (structureModuleFMap B S hS f)
-  have hinj : ∀ V : SmallEtale B S hS Y.obj, IsAffine (chartScheme V) →
+  have hinj : ∀ V : SmallEtale B S hS Y.obj, AlgebraicGeometry.IsAffine (chartScheme V) →
       Function.Injective (m.val.app (op V)) := by
     intro V hV
     obtain ⟨W, b, hb, hWa, hiso, hbij⟩ :=
@@ -102,10 +104,10 @@ theorem exists_mono_unit_pushforwardStructureModule (f : X ⟶ Y)
         X.property W) :=
       Module.Flat.of_projective
     have := surjective_toScheme_map_of_isIso_chartLift B S hS f hsurj V W b hb hiso
-    have : IsAffine (chartScheme W) := hWa
-    have hspec : Surjective (Spec.map ((BigFppfOver.toScheme B S hS).map b).appTop) :=
-      (MorphismProperty.arrow_mk_iso_iff @Surjective
-        (arrowIsoSpecΓOfIsAffine ((BigFppfOver.toScheme B S hS).map b))).mp inferInstance
+    have : AlgebraicGeometry.IsAffine (chartScheme W) := hWa
+    have hspec : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map ((BigFppfOver.toScheme B S hS).map b).appTop) :=
+      (MorphismProperty.arrow_mk_iso_iff @AlgebraicGeometry.Surjective
+        (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine ((BigFppfOver.toScheme B S hS).map b))).mp inferInstance
     have : Module.FaithfullyFlat (chartRing B S hS Y.obj Y.property V) (chartRing B S hS X.obj
         X.property W) :=
       Module.FaithfullyFlat.of_comap_surjective hspec.surj
@@ -123,3 +125,4 @@ theorem exists_mono_unit_pushforwardStructureModule (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,6 +36,7 @@ supplies them in.
   `r ≫ f + g ≫ t = 1` then `f` is a kernel of `g`, with no exactness hypothesis of any kind.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory.Limits
@@ -43,12 +44,13 @@ open CategoryTheory.Limits
 universe v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 section HasZeroMorphisms
 
-variable [Limits.HasZeroMorphisms C]
+variable [HasZeroMorphisms C]
 
 /-- **The comparison of two kernels of isomorphic maps is an isomorphism.** If `i` is a kernel of
 `g`, `i'` is a kernel of `g'`, the pairs `(g, g')` are identified by isomorphisms `β` and `γ` and
@@ -57,27 +59,27 @@ theorem isIso_of_isKernel_of_isKernel {A B D A' B' D' : C}
     {i : A ⟶ B} {g : B ⟶ D} {w : i ≫ g = 0} (hi : IsLimit (KernelFork.ofι i w))
     {i' : A' ⟶ B'} {g' : B' ⟶ D'} {w' : i' ≫ g' = 0} (hi' : IsLimit (KernelFork.ofι i' w'))
     (β : B ≅ B') (γ : D ≅ D') (hsq : g ≫ γ.hom = β.hom ≫ g')
-    (φ : A ⟶ A') (hφ : φ ≫ i' = i ≫ β.hom) : IsIso φ := by
-  have hmono : Mono i := mono_of_isLimit_fork hi
-  have hmono' : Mono i' := mono_of_isLimit_fork hi'
+    (φ : A ⟶ A') (hφ : φ ≫ i' = i ≫ β.hom) : CategoryTheory.IsIso φ := by
+  have hmono : CategoryTheory.Mono i := mono_of_isLimit_fork hi
+  have hmono' : CategoryTheory.Mono i' := mono_of_isLimit_fork hi'
   have hsq' : β.inv ≫ g = g' ≫ γ.inv := by
-    rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv]
+    rw [CategoryTheory.Iso.inv_comp_eq, ← CategoryTheory.Category.assoc, CategoryTheory.Iso.eq_comp_inv]
     exact hsq
   have w2 : (i' ≫ β.inv) ≫ g = 0 := by
-    rw [Category.assoc, hsq', ← Category.assoc, w', zero_comp]
+    rw [CategoryTheory.Category.assoc, hsq', ← CategoryTheory.Category.assoc, w', zero_comp]
   have hψ : hi.lift (KernelFork.ofι (i' ≫ β.inv) w2) ≫ i = i' ≫ β.inv :=
     Fork.IsLimit.lift_ι hi
   refine ⟨hi.lift (KernelFork.ofι (i' ≫ β.inv) w2), ?_, ?_⟩
-  · rw [← cancel_mono i, Category.assoc, hψ, ← Category.assoc, hφ, Category.assoc,
-      β.hom_inv_id, Category.comp_id, Category.id_comp]
-  · rw [← cancel_mono i', Category.assoc, hφ, ← Category.assoc, hψ, Category.assoc,
-      β.inv_hom_id, Category.comp_id, Category.id_comp]
+  · rw [← CategoryTheory.cancel_mono i, CategoryTheory.Category.assoc, hψ, ← CategoryTheory.Category.assoc, hφ, CategoryTheory.Category.assoc,
+      β.hom_inv_id, CategoryTheory.Category.comp_id, CategoryTheory.Category.id_comp]
+  · rw [← CategoryTheory.cancel_mono i', CategoryTheory.Category.assoc, hφ, ← CategoryTheory.Category.assoc, hψ, CategoryTheory.Category.assoc,
+      β.inv_hom_id, CategoryTheory.Category.comp_id, CategoryTheory.Category.id_comp]
 
 end HasZeroMorphisms
 
 section Preadditive
 
-variable [Preadditive C]
+variable [CategoryTheory.Preadditive C]
 
 /-- **A split pair is a kernel.** If `f : X ⟶ Y` and `g : Y ⟶ Z` compose to zero and there are
 `r : Y ⟶ X` and `t : Z ⟶ Y` with
@@ -93,28 +95,29 @@ def isLimit_kernelFork_of_split {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z)
   have hrf : r ≫ f = 𝟙 Y - g ≫ t := by rw [eq_sub_iff_add_eq]; exact ht
   refine Fork.IsLimit.mk _ (fun s => Fork.ι s ≫ r) (fun s => ?_) (fun s l hl => ?_)
   · change (Fork.ι s ≫ r) ≫ f = Fork.ι s
-    rw [Category.assoc, hrf, Preadditive.comp_sub, Category.comp_id, ← Category.assoc,
-      KernelFork.condition s, Limits.zero_comp, sub_zero]
+    rw [CategoryTheory.Category.assoc, hrf, CategoryTheory.Preadditive.comp_sub, CategoryTheory.Category.comp_id, ← CategoryTheory.Category.assoc,
+      KernelFork.condition s, zero_comp, sub_zero]
   · change l = Fork.ι s ≫ r
     rw [← hl]
     change l = (l ≫ f) ≫ r
-    rw [Category.assoc, hr]
+    rw [CategoryTheory.Category.assoc, hr]
     simp
 
 end Preadditive
 
 namespace ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
-variable [Abelian C]
+variable [CategoryTheory.Abelian C]
 
 /-- **Two exact short complexes with monomorphic first map and isomorphic last two terms have
 isomorphic first terms.** An exact short complex whose first map is a monomorphism presents its
 first term as a kernel of its second map, so this is
 `CategoryTheory.isIso_of_isKernel_of_isKernel`. -/
-theorem isIso_of_exact_ladder {S S' : ShortComplex C} (hS : S.Exact) (hS' : S'.Exact)
-    [Mono S.f] [Mono S'.f] (β : S.X₂ ≅ S'.X₂) (γ : S.X₃ ≅ S'.X₃)
+theorem isIso_of_exact_ladder {S S' : CategoryTheory.ShortComplex C} (hS : S.Exact) (hS' : S'.Exact)
+    [CategoryTheory.Mono S.f] [CategoryTheory.Mono S'.f] (β : S.X₂ ≅ S'.X₂) (γ : S.X₃ ≅ S'.X₃)
     (hsq : S.g ≫ γ.hom = β.hom ≫ S'.g) (φ : S.X₁ ⟶ S'.X₁)
-    (hφ : φ ≫ S'.f = S.f ≫ β.hom) : IsIso φ := by
+    (hφ : φ ≫ S'.f = S.f ≫ β.hom) : CategoryTheory.IsIso φ := by
   have h : IsLimit (KernelFork.ofι S.f S.zero) := hS.fIsKernel
   have h' : IsLimit (KernelFork.ofι S'.f S'.zero) := hS'.fIsKernel
   exact isIso_of_isKernel_of_isKernel h h' β γ hsq φ hφ
@@ -124,3 +127,4 @@ end ShortComplex
 end CategoryTheory
 
 end
+end Stacks

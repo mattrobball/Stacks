@@ -118,13 +118,15 @@ statement is [Stacks Project, Tag 04KL], which this file neither proves nor uses
   faithfulness is an input of.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v₁ u₁ u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism which lands in a subfunctor after a second morphism agrees with another morphism
 as soon as the two agree on the preimage of that subfunctor.  Stated over an abstract site, as
@@ -143,7 +145,7 @@ private theorem comp_eq_of_mem_preimage {Cc : Type u₁} [Category.{v₁} Cc]
     exact hmem U y
   rw [← Subfunctor.lift_ι p hle, Category.assoc, hab, ← Category.assoc, Subfunctor.lift_ι]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-! ### The comorphism read at the index attached to a chart of the thickening -/
@@ -502,14 +504,14 @@ theorem chartHom_eq_of_chartPullback_eq (c c' : X ⟶ W)
     (ε ε' : (SmallEtale.toOver B S hS X.obj).obj P ⟶ (SmallEtale.toOver B S hS W.obj).obj Q)
     (hε : P.obj.hom ≫ c.hom = yoneda.map ε ≫ Q.obj.hom)
     (hε' : P.obj.hom ≫ c'.hom = yoneda.map ε' ≫ Q.obj.hom)
-    (hQ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hQ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS W.obj).obj Q)))
     (hpull : ∀ b : ToType ((structureRingSheaf B S hS W).obj.obj (op Q)),
       chartPullback B S hS c Q (indexOfChartDiagram B S hS c ⟨P, Q, ε, hε⟩) b =
         chartPullback B S hS c' Q (indexOfChartDiagram B S hS c' ⟨P, Q, ε', hε'⟩) b) :
     ε = ε' := by
   have := hQ
-  refine (BigFppfOver.toScheme B S hS).map_injective (ext_of_isAffine
+  refine (BigFppfOver.toScheme B S hS).map_injective (AlgebraicGeometry.ext_of_isAffine
     (CommRingCat.hom_ext (RingHom.ext fun b => ?_)))
   have h1 := chartPullback_apply_appTop B S hS c Q
     (indexOfChartDiagram B S hS c ⟨P, Q, ε, hε⟩) b
@@ -631,3 +633,4 @@ theorem eq_of_restrictedSharpThroughThickening_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

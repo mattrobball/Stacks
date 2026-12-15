@@ -63,7 +63,7 @@ local injectivity of a morphism of sheaves of `Type (max w v)` for an arbitrary 
 Local injectivity is a condition on germs, so the `Type w`-valued fibre functors see it even at
 these coefficients, where the conclusion of
 `ObjectProperty.IsConservativeFamilyOfPoints.jointlyReflectMonomorphisms` is unavailable. -/
-public lemma isLocallyInjective_of_injective_sheafFiber_map
+public lemma _root_.Stacks.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.isLocallyInjective_of_injective_sheafFiber_map
     {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
     (P : ObjectProperty (GrothendieckTopology.Point.{w} J))
     [LocallySmall.{w} C] [ObjectProperty.Small.{w} P]
@@ -99,7 +99,7 @@ public lemma isLocallyInjective_of_injective_sheafFiber_map
 /-- A `w`-small conservative family of points of a site detects monomorphisms of sheaves of
 `Type (max w v)`, a locally injective morphism of sheaves being a monomorphism. -/
 @[sga "4 IV 6.4.3" "Monomorphism clause"]
-public lemma mono_of_injective_sheafFiber_map
+public lemma _root_.Stacks.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.mono_of_injective_sheafFiber_map
     {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
     (P : ObjectProperty (GrothendieckTopology.Point.{w} J))
     [LocallySmall.{w} C] [ObjectProperty.Small.{w} P]
@@ -107,7 +107,7 @@ public lemma mono_of_injective_sheafFiber_map
     (hP : P.IsConservativeFamilyOfPoints)
     {F G : Sheaf J (Type (max w v))} (f : F ⟶ G)
     (hf : ∀ Φ : P.FullSubcategory, Function.Injective (Φ.obj.sheafFiber.map f)) : Mono f :=
-  have := isLocallyInjective_of_injective_sheafFiber_map P hP f hf
+  have := Stacks.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.isLocallyInjective_of_injective_sheafFiber_map P hP f hf
   Sheaf.mono_of_isLocallyInjective f
 
 end CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints
@@ -140,7 +140,7 @@ end Stacks.Sites
 
 namespace Stacks.EtaleCohomology
 
-open CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints
+open _root_.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
@@ -178,7 +178,7 @@ is injective. -/
 public theorem isLocallyInjective_smallEtaleUnit_of_surjective [Surjective f]
     (G : Sheaf (smallEtaleTopology Y) (Type (max (u + 1) v))) :
     Sheaf.IsLocallyInjective ((smallEtaleInverseImageAdjunction.{u, v} f).unit.app G) := by
-  refine isLocallyInjective_of_injective_sheafFiber_map.{u, u, u + 1, max (u + 1) v}
+  refine CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.isLocallyInjective_of_injective_sheafFiber_map.{u, u, u + 1, max (u + 1) v}
     (ObjectProperty.ofObj fun x : X => pointSmallEtale (residueGeometricPoint X x ≫ f))
     (Scheme.isConservative_pointSmallEtale _ ?_) _ ?_
   · ext y

@@ -53,7 +53,7 @@ variable (X : Scheme.{u}) [HasDerivedCategory.{w} X.Modules]
 
 /-- Coherence of a sheaf of modules on a scheme, as an object property of `𝒪_X`-modules. -/
 def isCoherentSheaf : ObjectProperty X.Modules :=
-  fun F => _root_.SheafOfModules.IsCoherent F
+  fun F => Root.SheafOfModules.IsCoherent F
 
 /-- `D_Coh(𝒪_X)`: the full subcategory of the unbounded derived category of `𝒪_X`-modules on the
 objects whose cohomology sheaf is coherent in every degree. -/

@@ -25,17 +25,19 @@ needed on either side.
 * [Stacks Project, Tag 06RV](https://stacks.math.columbia.edu/tag/06RV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The map on points of an open immersion of presheaves on the big fppf site of `S` is an
 open embedding. -/
@@ -50,3 +52,4 @@ theorem isOpenEmbedding_pointsMap {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

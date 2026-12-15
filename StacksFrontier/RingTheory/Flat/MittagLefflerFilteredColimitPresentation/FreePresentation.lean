@@ -93,11 +93,12 @@ those sections at the elements of the prime complement of `x`, whose colimit is 
 section of the closed fibre supported away from `x`, which the shrinking step has excluded.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing AlgebraicGeometry
-open scoped AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe u v uM uP uQ uN w
 private lemma mem_ideal_smul_top_congr
@@ -206,13 +207,13 @@ private theorem exists_filteredColimit_free_of_isFlatOverAt
   have : IsOpenImmersion i₁ := inferInstance
   let G₁s := (Scheme.Modules.pullback (f₁.fiberι xA)).obj F₁
   have hAssoc₁s : Stacks.Divisors.associatedPoints G₁s ⊆
-      {z | (fiberMapOfSourceHom i₁ f xA z) ∈
+      {z | (AlgebraicGeometry.fiberMapOfSourceHom i₁ f xA z) ∈
         Stacks.Divisors.associatedPoints G₀} := by
     intro z hz
-    let m := fiberMapOfSourceHom i₁ f xA
+    let m := AlgebraicGeometry.fiberMapOfSourceHom i₁ f xA
     let e := fiberModuleIso i₁ f F xA
     have : Etale m := MorphismProperty.of_isPullback
-      (fiberMapOfSourceHom_isPullback i₁ f xA).flip inferInstance
+      (AlgebraicGeometry.fiberMapOfSourceHom_isPullback i₁ f xA).flip inferInstance
     have hz' : z ∈ Stacks.Divisors.associatedPoints
         ((Scheme.Modules.pullback m).obj G₀) :=
       (associatedPoints_eq_of_iso e).symm ▸ hz
@@ -223,11 +224,11 @@ private theorem exists_filteredColimit_free_of_isFlatOverAt
   have hgenFiber₁ (z : f₁.fiber xA)
       (hz : z ∈ Stacks.Divisors.associatedPoints G₁s) :
       (f₁.fiberι xA z) ⤳ x₁ := by
-    let m := fiberMapOfSourceHom i₁ f xA
+    let m := AlgebraicGeometry.fiberMapOfSourceHom i₁ f xA
     have hmAssoc : m z ∈ Stacks.Divisors.associatedPoints G₀ := hAssoc₁s hz
     have hmPoint : f.fiberι xA (m z) = i₁ (f₁.fiberι xA z) := by
       have h := congrArg (fun k : f₁.fiber xA ⟶ X => k z)
-        (fiberMapOfSourceHom_fiberι i₁ f xA)
+        (AlgebraicGeometry.fiberMapOfSourceHom_fiberι i₁ f xA)
       simpa [Scheme.Hom.comp_apply] using h
     have hInO : f.fiberι xA (m z) ∈ O := by
       rw [hmPoint]
@@ -245,7 +246,7 @@ private theorem exists_filteredColimit_free_of_isFlatOverAt
     AlgebraicGeometry.exists_elementaryEtaleNeighborhood_free_sections_of_finiteType f₁ F₁ x₁
       hflatAt₁
   let a := Ue.scheme.fromSpecStalk Ue.point ≫ Ue.toBase
-  let P := pullback f₁ a
+  let P := Limits.pullback f₁ a
   let Z := Spec Γ(P, W)
   let p : Z ⟶ P := hWaff.fromSpec
   let xZ : Z := hWaff.primeIdealOf ⟨x', hxW⟩
@@ -315,7 +316,7 @@ private theorem exists_filteredColimit_free_of_isFlatOverAt
       (p.appIso ⊤).hom (φ'.hom r) =
           (p.appIso ⊤).hom
             (P.presheaf.map (homOfLE (le_top : p ''ᵁ ⊤ ≤ ⊤)).op s₀) := by rw [hrestr]
-      _ = p.appTop.hom s₀ := (open_appTop_eq_restrict p s₀).symm
+      _ = p.appTop.hom s₀ := (AlgebraicGeometry.open_appTop_eq_restrict p s₀).symm
       _ = ψ.hom r := by rfl
   have hfreeRestr := free_sections_of_open_restriction
     (CommRingCat.of (Ue.scheme.presheaf.stalk Ue.point)) p M φ' ψ hφ hfreeImg
@@ -349,7 +350,7 @@ private theorem exists_filteredColimit_free_of_isFlatOverAt
     change IsIso (((Spec (.of A')).residueFieldCongr Ue.map_point).inv ≫
       Ue.toBase.residueFieldMap Ue.point) at hres
     exact (isIso_comp_left_iff _ _).mp hres
-  have : IsIso a := isIso_fromSpecStalk_comp_of_henselian Ue.toBase Ue.point
+  have : IsIso a := AlgebraicGeometry.isIso_fromSpecStalk_comp_of_henselian Ue.toBase Ue.point
   let α : CommRingCat.of A' ⟶ R :=
     (Scheme.ΓSpecIso (.of A')).inv ≫ a.appTop ≫ (Scheme.ΓSpecIso R).hom
   have : IsIso a.appTop := by
@@ -389,10 +390,10 @@ private theorem exists_filteredColimit_free_of_isFlatOverAt
     fiber_sections_smul_injective fZ xA Hs xZ hbaseZ hgenZ r hr
   have hZ : IsAffineOpen (⊤ : Z.Opens) := isAffineOpen_top Z
   let PZ := (hZ.primeIdealOf ⟨xZ, by simp⟩).asIdeal
-  let := affineStalkModule H ⊤ xZ trivial
+  let := AlgebraicGeometry.affineStalkModule H ⊤ xZ trivial
   have hlocH : IsLocalizedModule PZ.primeCompl
-      (affineGerm H ⊤ xZ (show xZ ∈ (⊤ : Z.Opens) from trivial)) :=
-    affineGerm_isLocalized H ⊤ hZ xZ trivial
+      (AlgebraicGeometry.affineGerm H ⊤ xZ (show xZ ∈ (⊤ : Z.Opens) from trivial)) :=
+    AlgebraicGeometry.affineGerm_isLocalized H ⊤ hZ xZ trivial
   have hbaseComp : (p ≫ q) ≫ a = fZ := by
     dsimp [fZ, j, q, g]
     rw [Category.assoc, ← pullback.condition, ← Category.assoc]
@@ -436,10 +437,10 @@ private theorem exists_filteredColimit_free_of_isFlatOverAt
       change IsLocalHom eA.toRingHom
       exact isLocalHom_of_leftInverse eA.symm eA.left_inv
     have : IsLocalizedModule PZ.primeCompl
-        (affineGerm H ⊤ xZ (show xZ ∈ (⊤ : Z.Opens) from trivial)) := hlocH
+        (AlgebraicGeometry.affineGerm H ⊤ xZ (show xZ ∈ (⊤ : Z.Opens) from trivial)) := hlocH
     obtain ⟨I, hI, hIf, D, c, hD, hredD, hc, ⟨ec⟩⟩ :=
       exists_filteredColimit_of_isLocalizedModule (A := A)
-        PZ.primeCompl (affineGerm H ⊤ xZ (show xZ ∈ (⊤ : Z.Opens) from trivial)) hfreeA
+        PZ.primeCompl (AlgebraicGeometry.affineGerm H ⊤ xZ (show xZ ∈ (⊤ : Z.Opens) from trivial)) hfreeA
         (fun r => @injective_mapQ_restrictScalars_of_surjective A A' _ _ _ _ _ _ _ _
           instModAS _ hstAA'S eA.surjective
           (localizedScalarMapOver (A := A') (R := Γ(Z, ⊤)) (M := S) r) (hred r))
@@ -813,3 +814,4 @@ public theorem exists_filteredColimit_free_with_injective_reduction
       (ULift.moduleEquiv : ULift.{u} N ≃ₗ[A] N).symm) hfx
 
 end
+end Stacks

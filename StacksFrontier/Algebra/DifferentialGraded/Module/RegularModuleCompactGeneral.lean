@@ -72,10 +72,11 @@ compactness is available below is `v`, not `u`.
   module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.DirectSum
 
 universe u v
 
@@ -165,7 +166,7 @@ because the regular module is orthogonal on the left to the acyclic modules, hen
 homomorphism of differential graded modules, which is a finite sum by
 `DifferentialGradedModule.General.exists_eq_sum_comp_directSumInj`. -/
 private theorem surjective_cofanMap_directSumInj :
-    Function.Surjective (cofanMap ((toDerived A).obj (regularModule A))
+    Function.Surjective (CategoryTheory.cofanMap ((toDerived A).obj (regularModule A))
       fun i => (toDerived A).map (directSumInj N i)) := by
   classical
   intro Ψ
@@ -179,7 +180,7 @@ private theorem surjective_cofanMap_directSumInj :
   obtain ⟨s, h, hsum⟩ := exists_eq_sum_comp_directSumInj N g
   refine ⟨∑ i ∈ s, DirectSum.of _ i ((toDerived A).map (h i)), ?_⟩
   rw [map_sum]
-  simp only [cofanMap_of, ← Functor.map_comp]
+  simp only [CategoryTheory.cofanMap_of, ← Functor.map_comp]
   rw [← Functor.map_sum, ← hsum]
   exact hψ
 
@@ -187,9 +188,9 @@ private theorem surjective_cofanMap_directSumInj :
 the test map of any colimit cofan, and surjectivity is
 `DifferentialGradedModule.General.surjective_cofanMap_directSumInj`. -/
 private theorem bijective_cofanMap_directSumInj :
-    Function.Bijective (cofanMap ((toDerived A).obj (regularModule A))
+    Function.Bijective (CategoryTheory.cofanMap ((toDerived A).obj (regularModule A))
       fun i => (toDerived A).map (directSumInj N i)) :=
-  ⟨injective_cofanMap _ _ (isColimitCofanDerived A N), surjective_cofanMap_directSumInj A N⟩
+  ⟨CategoryTheory.injective_cofanMap _ _ (isColimitCofanDerived A N), surjective_cofanMap_directSumInj A N⟩
 
 /-- The canonical map `⨁ᵢ Hom(A, Fᵢ) → Hom(A, ∐ᵢ Fᵢ)` is bijective for a family of objects of
 `D(A, d)` presented as the images of a family of differential graded modules. The two cofans have
@@ -199,8 +200,8 @@ a direct sum of that family, so bijectivity transfers from
 private theorem bijective_cofanMap_sigmaι_of_iso (F : ι → derivedCategory.{u, v, v} A)
     [HasCoproduct F] (e : ∀ i, (toDerived A).obj (N i) ≅ F i) :
     Function.Bijective
-      (cofanMap ((toDerived A).obj (regularModule A)) (Limits.Sigma.ι F)) :=
-  bijective_cofanMap_of_iso _ (fun i => (toDerived A).map (directSumInj N i))
+      (CategoryTheory.cofanMap ((toDerived A).obj (regularModule A)) (Limits.Sigma.ι F)) :=
+  CategoryTheory.bijective_cofanMap_of_iso _ (fun i => (toDerived A).map (directSumInj N i))
     (Limits.Sigma.ι F) e
     ((isColimitCofanDerived A N).coconePointsIsoOfNatIso (coproductIsCoproduct F)
       (Discrete.natIso fun i => e i.as))
@@ -218,7 +219,7 @@ This is `DifferentialGradedModule.isCompactObject_q_regularModule` with the univ
 ring and the universe of the carrier of `A` independent of one another, and read in the
 pretriangulated structure whose distinguished triangles are the cone triangles. -/
 instance isCompactObject_q_regularModule :
-    IsCompactObject.{v}
+    CategoryTheory.IsCompactObject.{v}
       ((toHomotopyCategory A ⋙ (quasiIsomorphisms A).Q).obj (regularModule A)) where
   bijective_toAddMonoid_rightComp_sigmaι F :=
     bijective_cofanMap_sigmaι_of_iso A
@@ -254,3 +255,4 @@ end General
 end DifferentialGradedModule
 
 end
+end Stacks

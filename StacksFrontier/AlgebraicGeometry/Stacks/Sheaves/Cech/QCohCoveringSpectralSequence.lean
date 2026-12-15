@@ -88,9 +88,10 @@ correct page and is what is stated here, exactly as for Tag 0784.
 * [Stacks Project, Tag 077A](https://stacks.math.columbia.edu/tag/077A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
@@ -111,15 +112,15 @@ variable {𝒰 𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ �
     AddCommGrpCat.{max (u + 1) a}]
   [∀ n : ℕ, HasSheafify (BigFppfOver.associatedTopology B S hS
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.fppf)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.fppf)
     AddCommGrpCat.{max (u + 1) a}]
   [∀ P : 𝒳.val.val.objᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) a},
-    (CatFiberedInGroupoids.homFunctor g.hom).op.HasPointwiseRightKanExtension P]
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op.HasPointwiseRightKanExtension P]
   [∀ (n : ℕ) (P : (Stacks.RelativeCech.Tuple 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) n)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) a}),
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) a}),
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) n ⋙
-      CatFiberedInGroupoids.homFunctor g.hom).op.HasPointwiseRightKanExtension P]
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙
+      CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op.HasPointwiseRightKanExtension P]
 
 /-- The sheaf of `𝒪_𝒳`-modules on the fppf site of `𝒳` underlying a quasi-coherent module, the
 image of `𝓕 ∈ QCoh(𝒪_𝒳)` under the inclusion of Tag 06WG. -/
@@ -142,49 +143,49 @@ def pushforwardPageOneIsoQuasicoherent
     (𝓕 : FibredSite.quasicoherentModules.{u, u + 1, u, max (u + 1) a} B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids)
     (data : Stacks.RelativeCech.PushforwardSpectralSequenceData B S hS 𝒳.val.val.p
-      𝒴.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor g.hom) SiteKind.fppf
+      𝒴.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) SiteKind.fppf
       (fppfAbelianSheaf B S hS (fppfQuasicoherentSiteModule B S hS 𝓕))) (i j : ℕ) :
     letI := data.continuous i
     letI := data.cocontinuous i
     letI := data.gCocontinuous
     letI := data.enoughInjectives i
     letI : (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) i ⋙
-        CatFiberedInGroupoids.homFunctor g.hom).IsCocontinuous
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) i ⋙
+        CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).IsCocontinuous
         (BigFppfOver.associatedTopology B S hS
           (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-            (CatFiberedInGroupoids.homFunctor f.hom) i ⋙ 𝒳.val.val.p) SiteKind.fppf)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) i ⋙ 𝒳.val.val.p) SiteKind.fppf)
         (BigFppfOver.associatedTopology B S hS 𝒴.val.val.p SiteKind.fppf) :=
       isCocontinuous_comp (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-          (CatFiberedInGroupoids.homFunctor f.hom) i)
-        (CatFiberedInGroupoids.homFunctor g.hom)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) i)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
         (BigFppfOver.associatedTopology B S hS
           (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-            (CatFiberedInGroupoids.homFunctor f.hom) i ⋙ 𝒳.val.val.p) SiteKind.fppf)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) i ⋙ 𝒳.val.val.p) SiteKind.fppf)
         (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p SiteKind.fppf)
     letI := Stacks.RelativeCech.additive_pushforwardCocontinuous AddCommGrpCat.{max (u + 1) a}
       (BigFppfOver.associatedTopology B S hS
         (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-          (CatFiberedInGroupoids.homFunctor f.hom) i ⋙ 𝒳.val.val.p) SiteKind.fppf)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) i ⋙ 𝒳.val.val.p) SiteKind.fppf)
       (BigFppfOver.associatedTopology B S hS 𝒴.val.val.p SiteKind.fppf)
       (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) i ⋙
-        CatFiberedInGroupoids.homFunctor g.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) i ⋙
+        CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
     (data.sequence.page 1).X ((i : ℤ), (j : ℤ)) ≅
       (((Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-            (CatFiberedInGroupoids.homFunctor f.hom) i ⋙
-          CatFiberedInGroupoids.homFunctor g.hom).sheafPushforwardCocontinuous
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) i ⋙
+          CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).sheafPushforwardCocontinuous
             AddCommGrpCat.{max (u + 1) a}
             (BigFppfOver.associatedTopology B S hS
               (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-                (CatFiberedInGroupoids.homFunctor f.hom) i ⋙ 𝒳.val.val.p) SiteKind.fppf)
+                (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) i ⋙ 𝒳.val.val.p) SiteKind.fppf)
             (BigFppfOver.associatedTopology B S hS 𝒴.val.val.p SiteKind.fppf)).rightDerived
           j).obj
         ((SheafOfModules.toSheaf _).obj
           ((SheafOfModules.restrictAlongContinuous
             (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-              (CatFiberedInGroupoids.homFunctor f.hom) i)
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) i)
             (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
               𝒳.val.isFiberedInGroupoids SiteKind.fppf)).obj
             (fppfQuasicoherentSiteModule B S hS 𝓕))) :=
@@ -195,3 +196,4 @@ end Fppf
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

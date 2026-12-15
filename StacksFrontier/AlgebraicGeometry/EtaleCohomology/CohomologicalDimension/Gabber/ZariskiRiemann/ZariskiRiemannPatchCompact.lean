@@ -31,9 +31,11 @@ maximal ideal consists of non-units.
   quasi-excellents, Exposé XVIII-A (L. Illusie), last remark of §2, Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace ValuationSubring
+open scoped _root_.ValuationSubring
 
 variable {K : Type*} [Field K]
 
@@ -109,3 +111,4 @@ theorem exists_finset_subcover_of_forall_subset (R P : Set K) {I : Type*} (S : I
 end ValuationSubring
 
 end
+end Stacks

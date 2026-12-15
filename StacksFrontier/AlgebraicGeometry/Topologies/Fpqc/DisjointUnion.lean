@@ -32,10 +32,11 @@ underlying spaces.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 open TopologicalSpace
 
 namespace AlgebraicGeometry
@@ -182,3 +183,4 @@ public lemma ofArrows_mem_fpqcPrecoverage_iff_singleton_sigmaDesc_mem
           ⟨V default, hV default, himage⟩))
 
 end AlgebraicGeometry
+end Stacks

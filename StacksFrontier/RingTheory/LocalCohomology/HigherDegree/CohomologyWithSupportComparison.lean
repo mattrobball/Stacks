@@ -301,8 +301,8 @@ Leray comparison of Stacks 0A6T which the principal case of that tag obtained fr
 the complement. -/
 theorem rightAcyclic_sectionsWithSupport_tilde_of_injective [IsNoetherianRing A]
     (I : Ideal A) (hI : I.FG) (E : ModuleCat.{u} A) [CategoryTheory.Injective E] :
-    (sectionsWithSupport (Spec A).toRingedSpace (zeroLocusSubset I)
-      (isClosed_zeroLocusSubset _)).rightAcyclic ((tildeSheafFunctor A).obj E) := by
+    (CategoryTheory.Functor.rightAcyclic (sectionsWithSupport (Spec A).toRingedSpace (zeroLocusSubset I)
+      (isClosed_zeroLocusSubset _)) ((tildeSheafFunctor A).obj E)) := by
   rw [Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived]
   intro p hp
   exact isZero_cohomologyWithSupport_tilde_of_injective I hI E p hp

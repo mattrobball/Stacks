@@ -135,7 +135,7 @@ theorem isFiniteType_of_iso {M N : _root_.SheafOfModules.{w} R} (e : M ≅ N)
 The same covering works, and the generating sections are carried across by the restriction of
 the isomorphism, which is an epimorphism and does not change the index type. -/
 theorem isLocallyGeneratedByOnSite_of_iso {M N : _root_.SheafOfModules.{w} R} (e : M ≅ N)
-    (r : ℕ) (hM : M.IsLocallyGeneratedByOnSite r) : N.IsLocallyGeneratedByOnSite r := by
+    (r : ℕ) (hM : (IsLocallyGeneratedByOnSite M r)) : (IsLocallyGeneratedByOnSite N r) := by
   intro U
   obtain ⟨S, hS⟩ := hM U
   refine ⟨S, fun V g hg ↦ ?_⟩
@@ -148,7 +148,7 @@ namespace AlgebraicGeometry.RingedToposHom
 
 universe v u v' u' w
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})]
@@ -165,13 +165,13 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
 /-- **Pulling a sheaf of modules back along an equivalence of ringed topoi and then back along
 its inverse returns it.**  The two steps are the comparison of Stacks 03D8 for the composite
 `Y ⟶ X ⟶ Y` and the identification of that composite's pullback with the identity functor. -/
-noncomputable def pullbackModulesInverseObjIso [HasWeakSheafify Y.J AddCommGrpCat.{w}]
-    [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] (f : RingedToposHom X Y)
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesInverseObjIso [HasWeakSheafify Y.J AddCommGrpCat.{w}]
+    [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     [f.toToposHom.pushforward.IsEquivalence] [IsIso f.fSharp]
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :
-    ((inverse f).toModulesHom.pullbackModules).obj ((f.toModulesHom.pullbackModules).obj F) ≅ F :=
-  ((pullbackModulesCompIso (inverse f) f).app F).symm ≪≫
-    (pullbackModulesCompInverseIso f).app F
+    ((Stacks.AlgebraicGeometry.RingedToposHom.inverse f).toModulesHom.pullbackModules).obj ((f.toModulesHom.pullbackModules).obj F) ≅ F :=
+  ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (Stacks.AlgebraicGeometry.RingedToposHom.inverse f) f).app F).symm ≪≫
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompInverseIso f).app F
 
 /-- **Stacks 03DM for the clause 03DL (7): finite presentation is intrinsic.**  A sheaf of
 modules on the target of an equivalence of ringed topoi is of finite presentation if and only
@@ -191,20 +191,20 @@ section at the end of
 `StacksFrontier/Algebra/Category/ModuleCat/Sheaf/LocalTypesUnderComparison.lean`, where an
 `add_to_stacks 05VG` against this declaration was retracted. -/
 @[stacks 03DM "finite_presentation"]
-theorem isFinitePresentation_iff_pullbackModules (f : RingedToposHom X Y)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isFinitePresentation_iff_pullbackModules (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     [f.toToposHom.pushforward.IsEquivalence] [IsIso f.fSharp]
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :
     F.IsFinitePresentation ↔ ((f.toModulesHom.pullbackModules).obj F).IsFinitePresentation := by
   have : HasWeakSheafify Y.J AddCommGrpCat.{w} :=
-    GrothendieckTopology.hasWeakSheafify_addCommGrpCat_of_over Y.J
+    Stacks.CategoryTheory.GrothendieckTopology.hasWeakSheafify_addCommGrpCat_of_over Y.J
   have : Y.J.WEqualsLocallyBijective AddCommGrpCat.{w} :=
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_over Y.J
+    Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_over Y.J
   exact ⟨fun _ ↦ Stacks.Sheaves.FinitePresentation.isFinitePresentation_pullbackModules
       f.toModulesHom F,
     fun _ ↦ Stacks.SheafOfModules.Intrinsic.isFinitePresentation_of_iso
-      (pullbackModulesInverseObjIso f F)
+      (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesInverseObjIso f F)
       (Stacks.Sheaves.FinitePresentation.isFinitePresentation_pullbackModules
-        (inverse f).toModulesHom ((f.toModulesHom.pullbackModules).obj F))⟩
+        (Stacks.AlgebraicGeometry.RingedToposHom.inverse f).toModulesHom ((f.toModulesHom.pullbackModules).obj F))⟩
 
 /-- **Stacks 03DM for the clause 03DL (5): being of finite type is intrinsic.**  A sheaf of
 modules on the target of an equivalence of ringed topoi is of finite type if and only if its
@@ -218,19 +218,19 @@ to satisfy this declaration's two instance hypotheses.  Instantiating it would n
 morphism of ringed topoi presenting the small Zariski comparison together with proofs of
 those two facts about it. -/
 @[stacks 03DM "finite_type"]
-theorem isFiniteType_iff_pullbackModules (f : RingedToposHom X Y)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isFiniteType_iff_pullbackModules (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     [f.toToposHom.pushforward.IsEquivalence] [IsIso f.fSharp]
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :
     F.IsFiniteType ↔ ((f.toModulesHom.pullbackModules).obj F).IsFiniteType := by
   have : HasWeakSheafify Y.J AddCommGrpCat.{w} :=
-    GrothendieckTopology.hasWeakSheafify_addCommGrpCat_of_over Y.J
+    Stacks.CategoryTheory.GrothendieckTopology.hasWeakSheafify_addCommGrpCat_of_over Y.J
   have : Y.J.WEqualsLocallyBijective AddCommGrpCat.{w} :=
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_over Y.J
+    Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_over Y.J
   refine ⟨fun hF ↦ ?_, fun hP ↦ ?_⟩
   · exact Stacks.Sheaves.FiniteType.pullbackModules_isFiniteType f.toModulesHom F hF
   · exact Stacks.SheafOfModules.Intrinsic.isFiniteType_of_iso
-      (pullbackModulesInverseObjIso f F)
-      (Stacks.Sheaves.FiniteType.pullbackModules_isFiniteType (inverse f).toModulesHom
+      (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesInverseObjIso f F)
+      (Stacks.Sheaves.FiniteType.pullbackModules_isFiniteType (Stacks.AlgebraicGeometry.RingedToposHom.inverse f).toModulesHom
         ((f.toModulesHom.pullbackModules).obj F) hP)
 
 /-- **Stacks 03DM for the clause 03DL (4): local generation by `r` sections is intrinsic.**  A
@@ -245,22 +245,22 @@ to satisfy this declaration's two instance hypotheses.  Instantiating it would n
 morphism of ringed topoi presenting the small Zariski comparison together with proofs of
 those two facts about it. -/
 @[stacks 03DM "locally_generated_r"]
-theorem isLocallyGeneratedByOnSite_iff_pullbackModules (f : RingedToposHom X Y)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isLocallyGeneratedByOnSite_iff_pullbackModules (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     [f.toToposHom.pushforward.IsEquivalence] [IsIso f.fSharp]
     (F : SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) (r : ℕ) :
-    F.IsLocallyGeneratedByOnSite r ↔
-      ((f.toModulesHom.pullbackModules).obj F).IsLocallyGeneratedByOnSite r := by
+    (Stacks.SheafOfModules.IsLocallyGeneratedByOnSite F r) ↔
+      (Stacks.SheafOfModules.IsLocallyGeneratedByOnSite ((f.toModulesHom.pullbackModules).obj F) r) := by
   have : HasWeakSheafify Y.J AddCommGrpCat.{w} :=
-    GrothendieckTopology.hasWeakSheafify_addCommGrpCat_of_over Y.J
+    Stacks.CategoryTheory.GrothendieckTopology.hasWeakSheafify_addCommGrpCat_of_over Y.J
   have : Y.J.WEqualsLocallyBijective AddCommGrpCat.{w} :=
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_over Y.J
+    Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_over Y.J
   refine ⟨fun hF ↦ ?_, fun hP ↦ ?_⟩
   · exact Stacks.Sheaves.LocalGeneration.pullbackModules_isLocallyGeneratedByOnSite
       f.toModulesHom F r hF
   · exact Stacks.SheafOfModules.Intrinsic.isLocallyGeneratedByOnSite_of_iso
-      (pullbackModulesInverseObjIso f F) r
+      (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesInverseObjIso f F) r
       (Stacks.Sheaves.LocalGeneration.pullbackModules_isLocallyGeneratedByOnSite
-        (inverse f).toModulesHom ((f.toModulesHom.pullbackModules).obj F) r hP)
+        (Stacks.AlgebraicGeometry.RingedToposHom.inverse f).toModulesHom ((f.toModulesHom.pullbackModules).obj F) r hP)
 
 end AlgebraicGeometry.RingedToposHom
 

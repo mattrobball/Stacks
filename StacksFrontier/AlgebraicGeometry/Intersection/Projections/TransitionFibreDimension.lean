@@ -101,9 +101,10 @@ Tag 0B1S enters, since proper intersection bounds `dim (X ∩ Y)` above by
 * [Stacks Project, Tag 0B2M](https://stacks.math.columbia.edu/tag/0B2M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -124,7 +125,7 @@ private theorem range_eq_preimage_of_isPullback {k : Type u} [Field k] {P X S : 
     obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback
       (f := f) (g := g) t cp (by rw [hpt]; exact ht)
     refine ⟨h.isoPullback.inv.base z, ?_⟩
-    have := congrArg (fun m : pullback f g ⟶ X => m.base z) h.isoPullback_inv_fst
+    have := congrArg (fun m : Limits.pullback f g ⟶ X => m.base z) h.isoPullback_inv_fst
     simp only [Scheme.Hom.comp_apply] at this
     exact this.trans hz
 
@@ -484,9 +485,9 @@ public theorem topologicalKrullDim_transitionVariety_le {n m : ℕ}
   set q := transitionVarietyToBase k V f with hq
   have : LocallyOfFiniteType q := by rw [hq]; infer_instance
   have hrel := relativeDimensionLE_transitionVarietyToBase k V X Y hXc hYc hV hm
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun x => ?_
-  rw [← topologicalKrullDimAt_eq_localKrullDim]
+  rw [← Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
   refine le_trans (topologicalKrullDimAt_le_fiber_add_topologicalKrullDimAt_target k
     (q ≫ pB) pB q rfl x) ?_
   have h1 : topologicalKrullDimAt (q.fiber (q.base x)) (q.asFiber x) ≤ (m : WithBot ℕ∞) := by
@@ -503,3 +504,4 @@ public theorem topologicalKrullDim_transitionVariety_le {n m : ℕ}
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

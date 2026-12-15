@@ -54,10 +54,11 @@ hence lives in the universe of `C`; it is lifted into the universe of the statem
 * [Stacks Project, Tag 0AKJ](https://stacks.math.columbia.edu/tag/0AKJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -353,3 +354,4 @@ public lemma exists_etale_factorization_algHom_henselization
 end Rig
 
 end
+end Stacks

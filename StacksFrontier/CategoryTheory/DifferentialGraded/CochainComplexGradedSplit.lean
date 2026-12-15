@@ -52,11 +52,13 @@ with `π`, again by `π ∘ s = 0`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open CochainComplex.HomComplex HomologicalComplex
 
@@ -162,7 +164,7 @@ commutator `s ≫ d - d ≫ s`, and its second term dies against `π` because `�
 @[stacks 09P6 "the connecting morphism of a degreewise split sequence of complexes"]
 theorem connectingHom_gradedSplitOfDegreewiseSplit :
     DGCategory.GradedSplitShortExact.connectingHom (gradedSplitOfDegreewiseSplit S σ) =
-      (cocycleOfDegreewiseSplit S σ).val := by
+      (CochainComplex.cocycleOfDegreewiseSplit S σ).val := by
   ext p q hpq
   obtain rfl : q = p + 1 := by omega
   have hsr : (σ (p + 1)).s ≫ (σ (p + 1)).r = 0 := (σ (p + 1)).s_r
@@ -174,7 +176,7 @@ theorem connectingHom_gradedSplitOfDegreewiseSplit :
     dgCategory_d_v (B := B) (gradedSectionOfSplit S σ) p (p + 1) (by omega) p (p + 1)
       (by omega) rfl]
   simp only [gradedRetractionOfSplit, gradedSectionOfSplit, Cochain.ofHoms_v,
-    cocycleOfDegreewiseSplit, Cocycle.mk_coe, Cochain.mk_v, Preadditive.add_comp,
+    CochainComplex.cocycleOfDegreewiseSplit, Cocycle.mk_coe, Cochain.mk_v, Preadditive.add_comp,
     Category.assoc, Int.reduceAdd, Int.negOnePow_one, Units.neg_smul,
     one_smul, Preadditive.neg_comp]
   rw [hsr, comp_zero, neg_zero, add_zero]
@@ -182,3 +184,4 @@ theorem connectingHom_gradedSplitOfDegreewiseSplit :
 end
 
 end CochainComplex
+end Stacks

@@ -109,15 +109,17 @@ moved across the equivalence of conditions (1) and (2) of Stacks 06FM. Those two
 * [Stacks Project, Tag 06Q4](https://stacks.math.columbia.edu/tag/06Q4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 𝒵 𝒯 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- Cancelling the four identity morphisms a strict 2-category's unitors and associators leave in
@@ -138,10 +140,10 @@ noncomputable def mapCospanMiddleComparison :
     twoFibreProduct B S hS h (g ≫ h) ⟶
       twoFibreProduct B S hS (twoFibreProductSquare B S hS h h).snd g :=
   Bicategory.InducedBicategory.mkHom
-    (Bicategory.twoFibreProductPreHom
-      (CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.twoFibreProductPreHom
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1}
         h.hom h.hom g.hom (g.hom ≫ h.hom) (Iso.refl _))
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         h.hom (g.hom ≫ h.hom))).hom
 
 /-- **The comparison of `𝒳 ×_𝒯 𝒴` with the iterated 2-fibre product `(𝒵 ×_𝒯 𝒴) ×_𝒵 𝒳`.** The
@@ -152,10 +154,10 @@ noncomputable def mapCospanSourceComparison :
     twoFibreProduct B S hS (f ≫ h) (g ≫ h) ⟶
       twoFibreProduct B S hS (twoFibreProductSquare B S hS h (g ≫ h)).fst f :=
   Bicategory.InducedBicategory.mkHom
-    (Bicategory.twoFibreProductPreHom
-      (CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.twoFibreProductPreHom
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1}
         h.hom (g.hom ≫ h.hom) f.hom (f.hom ≫ h.hom) (Iso.refl _))
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (f.hom ≫ h.hom) (g.hom ≫ h.hom)).swap).hom
 
 /-- **`f × g` factored into two base changes and two comparison equivalences.** Reading
@@ -176,11 +178,11 @@ and with `g`, maps to the canonical 2-fibre product `𝒵 ×_𝒯 𝒵` by `f ×
 2-cells of Stacks 003O identities: `f × g` composed with either projection of `𝒵 ×_𝒯 𝒵` is the
 corresponding projection of `𝒳 ×_𝒯 𝒴` followed by `f` or `g` on the nose. -/
 noncomputable def mapCospanPreHom :
-    Bicategory.TwoCommSq.PreHom
-      (((CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.TwoCommSq.PreHom
+      (((CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
             (f.hom ≫ h.hom) (g.hom ≫ h.hom)).swap.postcomposeSnd f.hom
           (Iso.refl _)).swap.postcomposeSnd g.hom (Iso.refl _))
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} h.hom h.hom) where
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} h.hom h.hom) where
   hom := (mapCospan B S hS f g h).hom
   isoFst := Iso.refl _
   isoSnd := Iso.refl _
@@ -188,7 +190,7 @@ noncomputable def mapCospanPreHom :
     apply Bicategory.InducedBicategory.hom₂_ext
     apply BasedNatTrans.ext
     ext P
-    refine CatFiberedInGroupoids.map_id_comp_id_eq_of_eq h.hom.hom.toFunctor
+    refine CategoryTheory.CatFiberedInGroupoids.map_id_comp_id_eq_of_eq h.hom.hom.toFunctor
       h.hom.hom.toFunctor ?_
     exact id_sandwich_eq _
 
@@ -200,29 +202,29 @@ theorem nonempty_twoIso_mapCospanRoute :
     Nonempty (mapCospanRoute B S hS f g h ≅ mapCospan B S hS f g h) := by
   classical
   -- the canonical squares of the three cospans, and the two cancellations
-  set J := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} h.hom h.hom
-  set M := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  set J := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} h.hom h.hom
+  set M := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     h.hom (g.hom ≫ h.hom)
-  set C := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  set C := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (f.hom ≫ h.hom) (g.hom ≫ h.hom)
-  have hJ : Bicategory.IsTwoFibreProduct J :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hJ : CategoryTheory.Bicategory.IsTwoFibreProduct J :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       h.hom h.hom
   -- the four legs of the route, each a pre-morphism of 2-commutative squares
-  set w₀ := CatFiberedInGroupoids.cancelSndPostcomposeSndPreHom.{u, u, u + 1, u + 1} h.hom h.hom
+  set w₀ := CategoryTheory.CatFiberedInGroupoids.cancelSndPostcomposeSndPreHom.{u, u, u + 1, u + 1} h.hom h.hom
     g.hom (g.hom ≫ h.hom) (Iso.refl _)
-  set w₁ := (Bicategory.twoFibreProductPreHom
-      (CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1}
+  set w₁ := (CategoryTheory.Bicategory.twoFibreProductPreHom
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1}
         h.hom h.hom g.hom (g.hom ≫ h.hom) (Iso.refl _))
       M).postcomposeSnd g.hom (Iso.refl _)
-  set w₂ := (CatFiberedInGroupoids.cancelFstPostcomposeSndPreHom.{u, u, u + 1, u + 1} h.hom
+  set w₂ := (CategoryTheory.CatFiberedInGroupoids.cancelFstPostcomposeSndPreHom.{u, u, u + 1, u + 1} h.hom
       (g.hom ≫ h.hom) f.hom (f.hom ≫ h.hom) (Iso.refl _)).postcomposeSnd g.hom (Iso.refl _)
-  set w₃ := (((Bicategory.twoFibreProductPreHom
-        (CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1}
+  set w₃ := (((CategoryTheory.Bicategory.twoFibreProductPreHom
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1}
           h.hom (g.hom ≫ h.hom) f.hom (f.hom ≫ h.hom) (Iso.refl _))
         C.swap).postcomposeSnd f.hom (Iso.refl _)).swap).postcomposeSnd g.hom (Iso.refl _)
   set route := w₃.comp (w₂.comp (w₁.comp w₀))
-  obtain ⟨θ, -, -⟩ := Bicategory.twoFibreProduct_twoIso_of_preHom hJ route
+  obtain ⟨θ, -, -⟩ := CategoryTheory.Bicategory.twoFibreProduct_twoIso_of_preHom hJ route
     (mapCospanPreHom B S hS f g h)
   refine ⟨Bicategory.InducedBicategory.isoMk ?_⟩
   exact θ
@@ -232,11 +234,11 @@ underlying categories: it compares two 2-fibre products of the cospan `(h, g ≫
 one and the second-factor cancellation of **Stacks 02XD**. -/
 theorem isEquivalence_mapCospanMiddleComparison :
     Functor.IsEquivalence
-      (CatFiberedInGroupoids.homFunctor (mapCospanMiddleComparison B S hS g h).hom) :=
-  Bicategory.isEquivalence_of_isTwoFibreProduct
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (mapCospanMiddleComparison B S hS g h).hom) :=
+  CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       h.hom (g.hom ≫ h.hom))
-    (CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1}
       h.hom h.hom g.hom (g.hom ≫ h.hom) (Iso.refl _))
     _
 
@@ -244,12 +246,12 @@ theorem isEquivalence_mapCospanMiddleComparison :
 underlying categories: it compares two 2-fibre products of the cospan `(g ≫ h, f ≫ h)`. -/
 theorem isEquivalence_mapCospanSourceComparison :
     Functor.IsEquivalence
-      (CatFiberedInGroupoids.homFunctor (mapCospanSourceComparison B S hS f g h).hom) :=
-  Bicategory.isEquivalence_of_isTwoFibreProduct
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (mapCospanSourceComparison B S hS f g h).hom) :=
+  CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         (f.hom ≫ h.hom) (g.hom ≫ h.hom)))
-    (CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1}
       h.hom (g.hom ≫ h.hom) f.hom (f.hom ≫ h.hom) (Iso.refl _))
     _
 
@@ -265,14 +267,14 @@ theorem isSurjective_mapCospan (hf : Stack.IsSurjective B S hS f)
       (twoFibreProductSquare B S hS (twoFibreProductSquare B S hS h h).snd g).fst :=
     Stack.isSurjective_of_isTwoFibreProduct B S hS
       (twoFibreProductSquare B S hS (twoFibreProductSquare B S hS h h).snd g).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_twoFibreProductSquare B S hS
           (twoFibreProductSquare B S hS h h).snd g)) hg
   have h₂ : Stack.IsSurjective B S hS
       (twoFibreProductSquare B S hS (twoFibreProductSquare B S hS h (g ≫ h)).fst f).fst :=
     Stack.isSurjective_of_isTwoFibreProduct B S hS
       (twoFibreProductSquare B S hS (twoFibreProductSquare B S hS h (g ≫ h)).fst f).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_twoFibreProductSquare B S hS
           (twoFibreProductSquare B S hS h (g ≫ h)).fst f)) hf
   have hroute : Stack.IsSurjective B S hS (mapCospanRoute B S hS f g h) :=
@@ -311,7 +313,7 @@ theorem isFlat_mapCospan (hf : IsFlat B S hS f) (hg : IsFlat B S hS g) :
           (isEquivalence_mapCospanMiddleComparison B S hS g h) h₁))
   obtain ⟨Θ⟩ := nonempty_twoIso_mapCospanRoute B S hS f g h
   exact (isFlat_iff_of_twoIso B S hS (mapCospanRoute B S hS f g h) (mapCospan B S hS f g h)
-    (Bicategory.InducedBicategory.isoHom (f := mapCospanRoute B S hS f g h)
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := mapCospanRoute B S hS f g h)
       (g := mapCospan B S hS f g h) Θ)).1 hroute
 
 /-- **Stacks 06Q4 for `f × g`.** If `f` and `g` are locally of finite presentation then so is
@@ -345,7 +347,7 @@ theorem isLocallyOfFinitePresentation_mapCospan
   obtain ⟨Θ⟩ := nonempty_twoIso_mapCospanRoute B S hS f g h
   exact (isLocallyOfFinitePresentation_iff_of_twoIso B S hS (mapCospanRoute B S hS f g h)
     (mapCospan B S hS f g h)
-    (Bicategory.InducedBicategory.isoHom (f := mapCospanRoute B S hS f g h)
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := mapCospanRoute B S hS f g h)
       (g := mapCospan B S hS f g h) Θ)).1 hroute
 
 end Route
@@ -353,3 +355,4 @@ end Route
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

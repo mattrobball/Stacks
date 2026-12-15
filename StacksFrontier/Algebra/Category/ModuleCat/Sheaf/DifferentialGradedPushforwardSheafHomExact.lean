@@ -55,11 +55,13 @@ for a morphism of ringed sites given by a continuous functor of the underlying s
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.HomComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.HomComplex
 
 universe u v v' v'' w w' w'' a a' z s
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- The rings of sections of the sheaf of rings of a ringed site are commutative. -/
 instance instIsMulCommutativeRingSheafObj (X : RingedSite.{u, u, u}) (U : X.Cᵒᵖ) :
@@ -69,6 +71,7 @@ instance instIsMulCommutativeRingSheafObj (X : RingedSite.{u, u, u}) (U : X.Cᵒ
 end AlgebraicGeometry.RingedSite
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-! ### Linear cochains -/
 
@@ -88,11 +91,11 @@ variable {K : DifferentialGradedModule.{u, v, z} A}
 
 /-- Morphisms between the pieces of internal homs are equal if they agree on local sections. -/
 private theorem hom_ext_local {L L' : DifferentialGradedModule.{u, v, s} A} {p q : ℤ}
-    {F G : (sheafHomComplex K L).X p ⟶ (sheafHomComplex K L').X q}
-    (h : ∀ (U : X.C) (f : ↑(((sheafHomComplex K L).X p).val.obj (Opposite.op U))) (i j : ℤ)
+    {F G : (Root.SheafOfModules.sheafHomComplex K L).X p ⟶ (Root.SheafOfModules.sheafHomComplex K L').X q}
+    (h : ∀ (U : X.C) (f : ↑(((Root.SheafOfModules.sheafHomComplex K L).X p).val.obj (Opposite.op U))) (i j : ℤ)
       (hij : i + q = j) (V : Over U) (x : ↑((K.complex.X i).val.obj (Opposite.op V.left))),
-      (((homSections F (Opposite.op U)) f).app i j hij V) x =
-        (((homSections G (Opposite.op U)) f).app i j hij V) x) :
+      (((Root.SheafOfModules.homSections F (Opposite.op U)) f).app i j hij V) x =
+        (((Root.SheafOfModules.homSections G (Opposite.op U)) f).app i j hij V) x) :
     F = G := by
   refine hom_ext_sections fun U f => ?_
   induction U using Opposite.rec with | op U => exact LocalHom.ext (h U f)
@@ -286,3 +289,4 @@ theorem exists_rightDerived_homotopyPushforwardSheafHom
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

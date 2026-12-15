@@ -40,7 +40,7 @@ universe v u
 
 namespace Stacks.ExtCup
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian MonoidalCategory
   ModuleSheafCohomology Stacks.Cohomology.ModuleComparison
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [MonoidalCategory C] [HasExt.{v} C]
@@ -56,7 +56,7 @@ theorem extDeltaFunctorMapComp_comp_adjunctionExtDeltaHom :
       extDeltaFunctorPrecomp (𝟭 C) (Functor.LaxMonoidal.ε Φ) := by
   have : (extDeltaFunctor (𝟭 C) (Φ.obj (𝟙_ C))).IsUniversal :=
     extDeltaFunctor_isUniversal (𝟭 C) _ (fun I _ n e => Ext.eq_zero_of_injective e)
-  refine DeltaFunctor.IsUniversal.hom_ext_zero _ ?_
+  refine CategoryTheory.DeltaFunctor.IsUniversal.hom_ext_zero _ ?_
   refine NatTrans.ext (funext fun N => ?_)
   ext c
   obtain ⟨f, rfl⟩ := (Ext.mk₀_bijective (X := Φ.obj (𝟙_ C)) (Y := N)).2 c

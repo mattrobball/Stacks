@@ -40,7 +40,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -107,7 +107,7 @@ public theorem idealQuotientSystem_map_π (J : ℕ → X.IdealSheafData) (hJ : A
 system.** If `𝓘 ^ (n + 1) ⊆ Jₙ` and `Jₙ = 𝓘 ^ (n + 1) ⊔ J_{n+1}` for every `n`, then on a locally
 Noetherian scheme `n ↦ 𝒪_X / Jₙ` is a coherent adic system along `𝓘`. -/
 public theorem isCoherentAdicSystem_idealQuotientSystem [IsLocallyNoetherian X]
-    [(SheafOfModules.unit X.ringCatSheaf : X.Modules).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf : X.Modules))]
     [(SheafOfModules.unit X.ringCatSheaf : X.Modules).IsQuasicoherent]
     (𝓘 : X.IdealSheafData) (J : ℕ → X.IdealSheafData) (hJ : Antitone J)
     (hle : ∀ n, 𝓘 ^ (n + 1) ≤ J n) (hsup : ∀ n, J n = 𝓘 ^ (n + 1) ⊔ J (n + 1)) :

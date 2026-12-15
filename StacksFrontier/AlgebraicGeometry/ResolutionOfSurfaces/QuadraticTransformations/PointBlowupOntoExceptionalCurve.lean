@@ -79,12 +79,12 @@ public theorem subschemeι_pointExceptionalCurve_ne_genericPoint {A : Scheme.{u}
   intro hp
   have h1 : pointBlowUpToBase ha ((pointExceptionalCurve ha).subschemeι.base p) = a :=
     blowUpToBase_subschemeι_pointExceptionalCurve ha p
-  have hbir : IsBirational (pointBlowUpToBase ha) :=
-    isBirational_blowUpToBase _ (vanishingIdeal_singleton_ne_bot hA.topologicalKrullDim_eq a ha)
+  have hbir : AlgebraicGeometry.IsBirational (pointBlowUpToBase ha) :=
+    AlgebraicGeometry.isBirational_blowUpToBase _ (vanishingIdeal_singleton_ne_bot hA.topologicalKrullDim_eq a ha)
   have h2 : pointBlowUpToBase ha (genericPoint (pointBlowUp ha)) = genericPoint A := by
     simpa [genericPoints_eq_singleton, Set.bijOn_singleton] using hbir.bijOn
   rw [hp, h2] at h1
-  have h3 := ringKrullDim_stalk_genericPoint_eq_zero A
+  have h3 := AlgebraicGeometry.ringKrullDim_stalk_genericPoint_eq_zero A
   rw [h1, hdim] at h3
   norm_num at h3
 
@@ -103,7 +103,7 @@ dichotomy itself is
 `Stacks.ResolutionOfSurfaces.exists_isIso_subschemeMap_or_const`. -/
 public theorem exists_isIso_pointExceptionalCurveMap_or_const {A W : Scheme.{u}}
     (hA : IsIntegralRegularSurface A) (hW : IsIntegralRegularSurface W) (f : W ⟶ A)
-    (hf : IsProper f) (hbf : IsBirational f) {a : A} (ha : IsClosed ({a} : Set A))
+    (hf : IsProper f) (hbf : AlgebraicGeometry.IsBirational f) {a : A} (ha : IsClosed ({a} : Set A))
     (hdima : ringKrullDim (A.presheaf.stalk a) = 2) {w : W} (hw : IsClosed ({w} : Set W))
     (hdimw : ringKrullDim (W.presheaf.stalk w) = 2) (hwa : f.base w = a)
     (g' : pointBlowUp hw ⟶ pointBlowUp ha)
@@ -136,11 +136,11 @@ public theorem exists_isIso_pointExceptionalCurveMap_or_const {A W : Scheme.{u}}
   -- properness and birationality of `g'`
   have hcompprop : IsProper (pointBlowUpToBase hw ≫ f) :=
     MorphismProperty.comp_mem _ _ _ inferInstance hf
-  have hcompbir : IsBirational (pointBlowUpToBase hw ≫ f) :=
-    (isBirational_blowUpToBase _
+  have hcompbir : AlgebraicGeometry.IsBirational (pointBlowUpToBase hw ≫ f) :=
+    (AlgebraicGeometry.isBirational_blowUpToBase _
       (vanishingIdeal_singleton_ne_bot hW.topologicalKrullDim_eq w hw)).comp hbf
   have hg'prop : IsProper g' := isProper_of_comp_pointBlowUpToBase ha hcompprop g' hsq
-  have hg'bir : IsBirational g' :=
+  have hg'bir : AlgebraicGeometry.IsBirational g' :=
     isBirational_of_comp_pointBlowUpToBase hA.topologicalKrullDim_eq ha hcompbir g' hsq
   obtain ⟨U', hU'⟩ := exists_maximal_isomorphism_open g'
   exact exists_isIso_subschemeMap_or_const _ _ e e' hA'.isRegular hA'.topologicalKrullDim_eq.le

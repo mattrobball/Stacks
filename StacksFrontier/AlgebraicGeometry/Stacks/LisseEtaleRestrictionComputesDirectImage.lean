@@ -46,13 +46,15 @@ Sections of `f'_*` over a smooth object `y` of `𝒴` are corepresented by the f
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Sites.CoverDescent CategoryTheory.Abelian
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Sites.CoverDescent _root_.CategoryTheory.Abelian
 
 namespace AlgebraicGeometry.Stack.LisseEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
   (hf : AlgebraicStacks.IsSmooth B S hS f)
 
@@ -63,19 +65,19 @@ abbrev directImageCorep (y : LisseEtale.{u, w} B S hS 𝒴) :
     Sheaf (inclusionTopology.{u, w} B S hS 𝒳) AddCommGrpCat.{u + 1} :=
   Stacks.Cohomology.CocontinuousPushforwardCorep.pushforwardCorep.{u}
     (inclusionTopology.{u, w} B S hS 𝒳)
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
       (smoothObject_map.{u, w} B S hS f hf)) y
 
 /-- `directImageCorep` is the free abelian sheaf on the restriction to the lisse-étale site of the
 presheaf `x ↦ Hom_𝒴(f(x), y)` on `𝒳`. -/
 def directImageCorepIso (y : LisseEtale.{u, w} B S hS 𝒴) :
     directImageCorep B S hS f hf y ≅
-      (Presheaf.freeAbelianSheaf.{u + 1} (inclusionTopology.{u, w} B S hS 𝒳)).obj
+      (CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1} (inclusionTopology.{u, w} B S hS 𝒳)).obj
         ((smoothObject.{u, w} B S hS 𝒳).ι.op ⋙
           (f.hom.hom.toFunctor.op ⋙ uliftYoneda.{u + 1}.obj y.obj)) :=
-  (Presheaf.freeAbelianSheaf.{u + 1} (inclusionTopology.{u, w} B S hS 𝒳)).mapIso
+  (CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1} (inclusionTopology.{u, w} B S hS 𝒳)).mapIso
     (Functor.isoWhiskerLeft
-      (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
+      (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
         (smoothObject_map.{u, w} B S hS f hf)).op
       (uliftYonedaRestrictIso (u := (smoothObject.{u, w} B S hS 𝒴).ι) y).symm)
 
@@ -87,7 +89,7 @@ theorem ext_pushforwardCorep_restriction_eq_zero (y : LisseEtale.{u, w} B S hS �
     (E : Sheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) AddCommGrpCat.{u + 1})
     (hE : Injective E) (n : ℕ) :
     haveI := isContinuous_inclusion.{u, w} B S hS 𝒳 (closedUnderSmoothMorphisms.{u, w} B S hS 𝒳)
-    ∀ a : Ext (directImageCorep B S hS f hf y)
+    ∀ a : Abelian.Ext (directImageCorep B S hS f hf y)
       ((subsiteRestriction B S hS 𝒳.val.val.p (etaleTopology B)
         (smoothObject.{u, w} B S hS 𝒳)).obj E) (n + 1), a = 0 := by
   have hcl := isClosedUnderSitePullback_smoothObject 𝒳
@@ -117,13 +119,13 @@ theorem isIso_derivedPushforwardUnit_restriction
     (Rf' : DerivedCategory (Sheaf (inclusionTopology.{u, w} B S hS 𝒳) AddCommGrpCat.{u + 1}) ⥤
       DerivedCategory (Sheaf (inclusionTopology.{u, w} B S hS 𝒴) AddCommGrpCat.{u + 1}))
     (αf' : haveI := isCocontinuous_subsiteFunctor.{u, w} B S hS f hf
-      haveI : ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+      haveI : ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
           (smoothObject.{u, w} B S hS 𝒳)
           (smoothObject_map.{u, w} B S hS f hf)).sheafPushforwardCocontinuous
         AddCommGrpCat.{u + 1} (inclusionTopology.{u, w} B S hS 𝒳)
         (inclusionTopology.{u, w} B S hS 𝒴)).Additive :=
-        Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
-      ((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
+        CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1} _ _ _
+      ((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
           (smoothObject_map.{u, w} B S hS f hf)).sheafPushforwardCocontinuous
         AddCommGrpCat.{u + 1} (inclusionTopology.{u, w} B S hS 𝒳)
         (inclusionTopology.{u, w} B S hS 𝒴)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
@@ -144,7 +146,7 @@ theorem isIso_derivedPushforwardUnit_restriction
   have := isLeftDerivedFunctor_derivedAbelianLowerShriek_comp.{u, w} B S hS 𝒳
   refine Stacks.Cohomology.CocontinuousPushforwardCorep.isIso_rightDerivedUnit_of_qh_bijective.{u}
     (inclusionTopology.{u, w} B S hS 𝒳) (inclusionTopology.{u, w} B S hS 𝒴)
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
       (smoothObject_map.{u, w} B S hS f hf)) Rf' αf' _ (fun y n => ?_)
   have h := Stacks.Cohomology.DerivedLowerShriek.qh_map_bijective_single_restriction.{u + 1, u + 1}
     (inclusionTopology.{u, w} B S hS 𝒳) (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
@@ -165,7 +167,7 @@ def lowerShriekDirectImageCorepIso (y : LisseEtale.{u, w} B S hS 𝒴) :
         (inclusionTopology.{u, w} B S hS 𝒳)
         (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).obj
         (directImageCorep B S hS f hf y) ≅
-      (Presheaf.freeAbelianSheaf.{u + 1} (associatedTopology B S hS 𝒳.val.val.p
+      (CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1} (associatedTopology B S hS 𝒳.val.val.p
         (etaleTopology B))).obj (f.hom.hom.toFunctor.op ⋙ uliftYoneda.{u + 1}.obj y.obj) :=
   haveI := isContinuous_inclusion.{u, w} B S hS 𝒳 (closedUnderSmoothMorphisms.{u, w} B S hS 𝒳)
   haveI := isCocontinuous_inclusion.{u, w} B S hS 𝒳 (closedUnderSmoothMorphisms.{u, w} B S hS 𝒳)
@@ -175,12 +177,12 @@ def lowerShriekDirectImageCorepIso (y : LisseEtale.{u, w} B S hS 𝒴) :
     𝒳.val.val.p (smoothObject.{u, w} B S hS 𝒳) .etale 𝒳.val.isFiberedInGroupoids hcl
   have hiso := isIso_freeComparison.{u + 1, u, u + 1, u + 1}
     (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale)
-    ((smoothObject.{u, w} B S hS 𝒳).ι.inheritedTopology
-      (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale))
+    ((CategoryTheory.Functor.inheritedTopology (smoothObject.{u, w} B S hS 𝒳).ι
+      (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale)))
     (smoothObject.{u, w} B S hS 𝒳).ι (f.hom.hom.toFunctor.op ⋙ uliftYoneda.{u + 1}.obj y.obj)
     (fun F hF => restrictHom_bijective_of_mem.{u + 1, u, u + 1, u + 1}
-      ((smoothObject.{u, w} B S hS 𝒳).ι.inheritedTopology
-        (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale))
+      ((CategoryTheory.Functor.inheritedTopology (smoothObject.{u, w} B S hS 𝒳).ι
+        (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale)))
       (isClosedUnderRepresentableCovers_smoothRepresented 𝒳)
       (smoothRepresented_homPresheaf f y) F hF)
   ((smoothObject.{u, w} B S hS 𝒳).ι.sheafPullback AddCommGrpCat.{u + 1}
@@ -188,8 +190,8 @@ def lowerShriekDirectImageCorepIso (y : LisseEtale.{u, w} B S hS 𝒴) :
       (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).mapIso
       (directImageCorepIso B S hS f hf y) ≪≫
     @asIso _ _ _ _ (freeComparison (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale)
-      ((smoothObject.{u, w} B S hS 𝒳).ι.inheritedTopology
-        (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale))
+      ((CategoryTheory.Functor.inheritedTopology (smoothObject.{u, w} B S hS 𝒳).ι
+        (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale)))
       (smoothObject.{u, w} B S hS 𝒳).ι
       (f.hom.hom.toFunctor.op ⋙ uliftYoneda.{u + 1}.obj y.obj)) hiso
 
@@ -219,7 +221,7 @@ theorem qh_map_bijective_directImageCorep_restriction
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           ((CochainComplex.singleFunctor _ 0).obj
             (Stacks.Cohomology.CocontinuousPushforwardCorep.pushforwardCorep.{u} K'
-              (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+              (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
                 (smoothObject.{u, w} B S hS 𝒳) (smoothObject_map.{u, w} B S hS f hf)) y)) ⟶
         (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           ((((smoothObject.{u, w} B S hS 𝒳).ι.sheafPushforwardContinuous AddCommGrpCat.{u + 1}
@@ -283,3 +285,4 @@ theorem qh_map_bijective_directImageCorep_restriction
 end Derived
 
 end AlgebraicGeometry.Stack.LisseEtale
+end Stacks

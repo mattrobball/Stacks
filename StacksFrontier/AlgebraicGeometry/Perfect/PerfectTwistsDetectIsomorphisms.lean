@@ -49,13 +49,14 @@ are switched off locally, so that every derived category below resolves to the s
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
 open Stacks.SheafOfModules Stacks.Cohomology.ModuleSections
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.AlgebraicGeometry.AffinePushforwardTExactness
@@ -68,6 +69,7 @@ attribute [-instance] SheafOfModules.hasDerivedCategory
   AlgebraicGeometry.Scheme.Modules.hasDerivedCategory ModuleCat.hasDerivedCategory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An object of `D(R)` whose underlying complex of abelian groups is zero is zero. -/
 theorem isZero_of_isZero_forget₂_mapDerivedCategory_obj {R : Type u} [CommRing R]
@@ -78,17 +80,17 @@ theorem isZero_of_isZero_forget₂_mapDerivedCategory_obj {R : Type u} [CommRing
     have h₁ : IsZero ((forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u}).obj
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj M)) :=
       (Stacks.SmallDerivedCategory.isZero_homologyFunctor_obj_of_isZero h n).of_iso
-        (((forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u}).mapDerivedCategoryHomologyIso n).app
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u}) n)).app
           M).symm
     rw [AddCommGrpCat.isZero_iff_subsingleton] at h₁
     exact (ModuleCat.isZero_iff_subsingleton).2 h₁
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Over a base ring, vanishing of the derived global sections is vanishing of the
 abelian-group-valued derived global sections of the ringed site. -/
 theorem isZero_derivedGlobalSectionsOver_obj_iff {A : Type u} [CommRing A]
-    (f : X ⟶ Spec (CommRingCat.of A)) (M : DerivedCategory X.Modules) :
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (M : DerivedCategory X.Modules) :
     IsZero ((derivedGlobalSectionsOver f).obj M) ↔
       IsZero ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj M) := by
   let e := (Stacks.AlgebraicGeometry.ProperSupportCoherent.derivedGlobalSectionsOverForgetIso
@@ -114,7 +116,7 @@ theorem isZero_of_isZero_derivedModuleGlobalSections_derivedTensor [CompactSpace
     IsZero N := by
   obtain ⟨G, hG, hgen⟩ := exists_isPerfect_generator (X := X) inferInstance inferInstance
   refine hgen N hN fun n g => ?_
-  have hext : Subsingleton (DerivedCategory.Ext G N (-n)) :=
+  have hext : Subsingleton (CategoryTheory.DerivedCategory.Ext G N (-n)) :=
     (subsingleton_ext_iff_isZero_homology_derivedTensorDual_of_isPerfect G N hG (-n)).2
       (Stacks.SmallDerivedCategory.isZero_homologyFunctor_obj_of_isZero
         (h _ (isPerfect_derivedDual X.sheaf G hG)) (-n))
@@ -149,8 +151,8 @@ theorem isQuasicoherent_homology_obj₃_of_distinguished
 
 /-- In a distinguished triangle `T₁ ⟶ T₂ ⟶ T₃ ⟶ T₁[1]` of `D(𝒪_Y)`, if `RΓ(Y, - ⊗^𝐋 P)` inverts
 the first map then it kills the third vertex. -/
-theorem isZero_derivedGlobalSectionsOver_derivedTensor_obj₃ {Y : Scheme.{u}} {B : Type u}
-    [CommRing B] (g : Y ⟶ Spec (CommRingCat.of B))
+theorem isZero_derivedGlobalSectionsOver_derivedTensor_obj₃ {Y : AlgebraicGeometry.Scheme.{u}} {B : Type u}
+    [CommRing B] (g : Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of B))
     (T : Triangle (DerivedCategory (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))))
     (hT : T ∈ distTriang _)
     (P : DerivedCategory (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)))
@@ -181,8 +183,8 @@ The cone `C` of `c` has `RΓ(Y, C ⊗^𝐋 Li^*E) = 0`, which is `RΓ(X, Ri_*C �
 `isZero_of_isZero_derivedModuleGlobalSections_derivedTensor`, and `C = 0` because `i` is
 affine. -/
 theorem isIso_of_isIso_derivedGlobalSectionsOver_map_derivedTensor [CompactSpace X]
-    [QuasiSeparatedSpace X] {Y : Scheme.{u}} (i : Y ⟶ X) [IsClosedImmersion i]
-    {B : Type u} [CommRing B] (g : Y ⟶ Spec (CommRingCat.of B))
+    [QuasiSeparatedSpace X] {Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    {B : Type u} [CommRing B] (g : Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of B))
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) n).obj K).IsQuasicoherent)
@@ -243,3 +245,4 @@ theorem isIso_of_isIso_derivedGlobalSectionsOver_map_derivedTensor [CompactSpace
 end AlgebraicGeometry
 
 end
+end Stacks

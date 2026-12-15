@@ -91,20 +91,22 @@ universes independent, and a `BasedNatTrans` supplies it directly through `toNat
 * [Stacks Project, Tag 044S](https://stacks.math.columbia.edu/tag/044S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w m v' w'
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   {f g : 𝒳 ⥤ 𝒴} (hf : f ⋙ q = p) (hg : g ⋙ q = p)
   (t : f ⟶ g) (ht : ∀ x, q.IsHomLift (𝟙 (p.obj x)) (t.app x))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
@@ -206,7 +208,7 @@ end General
 
 section QuotientStack
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {A : AlgebraicSpaces C S hS}
 
 /-- **The module-level comparison of Stacks 06TM at the canonical 2-morphism of Stacks 044S.**
@@ -263,3 +265,4 @@ end QuotientStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

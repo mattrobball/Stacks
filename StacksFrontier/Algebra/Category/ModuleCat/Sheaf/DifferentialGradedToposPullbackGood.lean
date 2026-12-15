@@ -77,18 +77,18 @@ omit [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
 sets: `ψ♯` followed by `ψ_*φ♯`. -/
 theorem fSharpSetComp_comp (ψ : RingedToposHom Y Z) (φ : RingedToposHom X Y) :
     fSharpSetComp φ ψ ≫ (Iso.refl (φ.toToposHom.pushforward ⋙ ψ.toToposHom.pushforward)).hom.app
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet (comp ψ φ) := by
+        (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet (comp ψ φ) := by
   let u : ψ.toToposHom.inverseImage.obj
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) ⟶
-      Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) :=
+        (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) ⟶
+      CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) :=
     (sheafCompose Y.J (CategoryTheory.forget RingCat.{w})).map ψ.fSharpInverseImage
   let v : φ.toToposHom.inverseImage.obj
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ⟶
-      Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
+        (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ⟶
+      CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
     (sheafCompose X.J (CategoryTheory.forget RingCat.{w})).map φ.fSharpInverseImage
   have key : (sheafCompose X.J (CategoryTheory.forget RingCat.{w})).map
       (comp ψ φ).fSharpInverseImage = φ.toToposHom.inverseImage.map u ≫ v :=
-    Sheaf.hom_ext_sections fun _ _ ↦ rfl
+    CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
   have h₁ : fSharpSet (comp ψ φ) = (ψ.toToposHom.adj.comp φ.toToposHom.adj).homEquiv _ _
       (φ.toToposHom.inverseImage.map u ≫ v) :=
     (comp ψ φ).fSharp_adjunct.trans (congrArg _ key)
@@ -111,7 +111,7 @@ variable {C₁ : Type c₁} [Category.{d₁} C₁] {C₂ : Type c₂} [Category.
 /-- **A pullback of a pullback is a pullback along the composite.** If `T` corepresents
 `Y ↦ Hom(P, G₂ Y)` and `H ≅ G₁ ⋙ G₂`, then an object corepresenting `Y ↦ Hom(T, G₁ Y)`
 corepresents `Y ↦ Hom(P, H Y)`. -/
-def ofComp (eT : (G₂ ⋙ coyoneda.obj (Opposite.op P)).CorepresentableBy T)
+def _root_.Stacks.CategoryTheory.Functor.CorepresentableBy.ofComp (eT : (G₂ ⋙ coyoneda.obj (Opposite.op P)).CorepresentableBy T)
     (α : H ≅ G₁ ⋙ G₂) {T' : C₁} (e : (G₁ ⋙ coyoneda.obj (Opposite.op T)).CorepresentableBy T') :
     (H ⋙ coyoneda.obj (Opposite.op P)).CorepresentableBy T' where
   homEquiv {Y} := e.homEquiv.trans (eT.homEquiv.trans
@@ -130,7 +130,7 @@ def ofComp (eT : (G₂ ⋙ coyoneda.obj (Opposite.op P)).CorepresentableBy T)
 /-- **A pullback along the composite is a pullback of a pullback.** If `T` corepresents
 `Y ↦ Hom(P, G₂ Y)` and `H ≅ G₁ ⋙ G₂`, then an object corepresenting `Y ↦ Hom(P, H Y)`
 corepresents `Y ↦ Hom(T, G₁ Y)`. -/
-def ofCompSymm (eT : (G₂ ⋙ coyoneda.obj (Opposite.op P)).CorepresentableBy T)
+def _root_.Stacks.CategoryTheory.Functor.CorepresentableBy.ofCompSymm (eT : (G₂ ⋙ coyoneda.obj (Opposite.op P)).CorepresentableBy T)
     (α : H ≅ G₁ ⋙ G₂) {T' : C₁} (e : (H ⋙ coyoneda.obj (Opposite.op P)).CorepresentableBy T') :
     (G₁ ⋙ coyoneda.obj (Opposite.op T)).CorepresentableBy T' where
   homEquiv {Y} := e.homEquiv.trans
@@ -152,38 +152,38 @@ end CategoryTheory.Functor.CorepresentableBy
 
 namespace SheafOfModules
 
-open DifferentialGradedModule
+open _root_.Stacks.SheafOfModules.DifferentialGradedModule
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
+variable {Y : Stacks.AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
   [HasSheafify Y.J (Type w)]
-  {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}}
+  {X : Stacks.AlgebraicGeometry.RingedSite.{u₁, v₁, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
   [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify X.J AddCommGrpCat.{w}]
   [HasSheafify X.J (Type w)]
   (f : RingedToposHom X Y)
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat Y.J Y.O)}
-  {B : DifferentialGradedAlgebra.{w, w} (toRingCat X.J X.O)}
-  (ψ : A ⟶ toposPushforwardAlgebra (toposDirectImageModules f) B) (hψ : ψ.IsUnital)
+  {A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
+  {B : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat X.J X.O)}
+  (ψ : A ⟶ toposPushforwardAlgebra (Stacks.SheafOfModules.toposDirectImageModules f) B) (hψ : ψ.IsUnital)
 
 omit [HasSheafify Y.J (Type w)] in
 /-- **The pullback of a good module is good, across universes.** Every pullback `T` of a right
 differential graded module `P` along a base change `(f, B, ψ)` is good at the base changes of
 universe level `(v₃, u₃)`, as soon as `P` is good at those of level `(v₁, u₁)` (the level of `f`)
 and at those of level `(v₃, u₃)`. -/
-theorem isGoodToposBaseChange_of_toposCorepresentableBy_of_univ
-    {P : DifferentialGradedModule.{w, w, w} A} (hP₁ : IsGoodToposBaseChange.{w, v₁, u₁} P)
-    (hP₃ : IsGoodToposBaseChange.{w, v₃, u₃} P) {T : DifferentialGradedModule.{w, w, w} B}
-    (eT : (toposPushforward (toposDirectImageModules f) ψ hψ ⋙
+theorem _root_.Stacks.SheafOfModules.isGoodToposBaseChange_of_toposCorepresentableBy_of_univ
+    {P : Stacks.SheafOfModules.DifferentialGradedModule.{w, w, w} A} (hP₁ : Stacks.SheafOfModules.IsGoodToposBaseChange.{w, v₁, u₁} P)
+    (hP₃ : Stacks.SheafOfModules.IsGoodToposBaseChange.{w, v₃, u₃} P) {T : Stacks.SheafOfModules.DifferentialGradedModule.{w, w, w} B}
+    (eT : (toposPushforward (Stacks.SheafOfModules.toposDirectImageModules f) ψ hψ ⋙
       coyoneda.obj (Opposite.op P)).CorepresentableBy T) :
-    IsGoodToposBaseChange.{w, v₃, u₃} T := by
+    Stacks.SheafOfModules.IsGoodToposBaseChange.{w, v₃, u₃} T := by
   obtain ⟨h₁, h₂⟩ := (hP₁.baseChange f B ψ hψ).2 T eT
   refine ⟨h₁, h₂, ?_⟩
   intro X' _ _ _ _ _ _ g B' ψ' hψ'
@@ -193,8 +193,8 @@ theorem isGoodToposBaseChange_of_toposCorepresentableBy_of_univ
   obtain ⟨⟨T', ⟨e'⟩⟩, hT'⟩ := hP₃.baseChange (RingedToposHom.comp f g) B'
     (toposPushforwardCompAlgebraHom g f (RingedToposHom.comp f g) τ hτ B' ψ' ψ)
     (isUnital_toposPushforwardCompAlgebraHom g f (RingedToposHom.comp f g) τ hτ B' ψ' ψ hψ' hψ)
-  exact ⟨⟨T', ⟨Functor.CorepresentableBy.ofCompSymm eT α e'⟩⟩,
-    fun T'' e'' => hT' T'' (Functor.CorepresentableBy.ofComp eT α e'')⟩
+  exact ⟨⟨T', ⟨Stacks.CategoryTheory.Functor.CorepresentableBy.ofCompSymm eT α e'⟩⟩,
+    fun T'' e'' => hT' T'' (Stacks.CategoryTheory.Functor.CorepresentableBy.ofComp eT α e'')⟩
 
 omit [HasSheafify Y.J (Type w)] in
 /-- **The goodness half of Tag 0FSI (2).** Let `f : (Sh(C'), O') ⟶ (Sh(C), O)` be a morphism of
@@ -202,21 +202,21 @@ ringed topoi, `B` a sheaf of differential graded `O'`-algebras and `ψ : A ⟶ f
 homomorphism. Every pullback `T` of a good right differential graded `A`-module `P` along
 `(f, B, ψ)` — every object corepresenting `Q ↦ Hom_A(P, f_{*,ψ}Q)` — is a good right
 differential graded `B`-module. -/
-theorem isGoodToposBaseChange_of_toposCorepresentableBy
-    {P : DifferentialGradedModule.{w, w, w} A} (hP : IsGoodToposBaseChange.{w, v₁, u₁} P)
-    {T : DifferentialGradedModule.{w, w, w} B}
-    (eT : (toposPushforward (toposDirectImageModules f) ψ hψ ⋙
+theorem _root_.Stacks.SheafOfModules.isGoodToposBaseChange_of_toposCorepresentableBy
+    {P : Stacks.SheafOfModules.DifferentialGradedModule.{w, w, w} A} (hP : Stacks.SheafOfModules.IsGoodToposBaseChange.{w, v₁, u₁} P)
+    {T : Stacks.SheafOfModules.DifferentialGradedModule.{w, w, w} B}
+    (eT : (toposPushforward (Stacks.SheafOfModules.toposDirectImageModules f) ψ hψ ⋙
       coyoneda.obj (Opposite.op P)).CorepresentableBy T) :
-    IsGoodToposBaseChange.{w, v₁, u₁} T :=
-  isGoodToposBaseChange_of_toposCorepresentableBy_of_univ f ψ hψ hP hP eT
+    Stacks.SheafOfModules.IsGoodToposBaseChange.{w, v₁, u₁} T :=
+  Stacks.SheafOfModules.isGoodToposBaseChange_of_toposCorepresentableBy_of_univ f ψ hψ hP hP eT
 
 omit [HasSheafify Y.J (Type w)] in
 /-- **The pullback `f^*P` of a good right differential graded module is good**, as a right
 differential graded `f^*A`-module. -/
-theorem isGoodToposBaseChange_toposPullbackModule
-    {P : DifferentialGradedModule.{w, w, w} A} (hP : IsGoodToposBaseChange.{w, v₁, u₁} P) :
-    IsGoodToposBaseChange.{w, v₁, u₁} (toposPullbackModule f P) :=
-  isGoodToposBaseChange_of_toposCorepresentableBy f _ (isUnital_toposPullbackUnit f A) hP
+theorem _root_.Stacks.SheafOfModules.isGoodToposBaseChange_toposPullbackModule
+    {P : Stacks.SheafOfModules.DifferentialGradedModule.{w, w, w} A} (hP : Stacks.SheafOfModules.IsGoodToposBaseChange.{w, v₁, u₁} P) :
+    Stacks.SheafOfModules.IsGoodToposBaseChange.{w, v₁, u₁} (toposPullbackModule f P) :=
+  Stacks.SheafOfModules.isGoodToposBaseChange_of_toposCorepresentableBy f _ (isUnital_toposPullbackUnit f A) hP
     (toposPullbackCorepresentableBy f P)
 
 end SheafOfModules

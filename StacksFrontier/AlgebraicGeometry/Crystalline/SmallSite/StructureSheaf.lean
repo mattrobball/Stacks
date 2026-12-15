@@ -116,10 +116,11 @@ the small crystalline site in both directions.
 * [Stacks Project, Tag 07IQ](https://stacks.math.columbia.edu/tag/07IQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe w v t u
 
@@ -155,7 +156,7 @@ theorem structureSheaf_map_restrictOpenHom (A : Thickening S)
     (GlobalCrystallineSituation.structureSheaf S).map (A.restrictOpenHom W).op ≫
         (Thickening.restrictionStructureIso A).hom.app (op W) =
       A.thickening.target.scheme.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op :=
-  Scheme.Opens.ι_appTop_topIso_hom W
+  AlgebraicGeometry.Scheme.Opens.ι_appTop_topIso_hom W
 
 end Thickening
 
@@ -538,7 +539,7 @@ theorem restrictOpenFunctor_isCocontinuous (A : CrystallineThickening S) :
     (restrictOpenFunctor A).IsCocontinuous
       (Opens.grothendieckTopology A.obj.thickening.target.scheme)
       (smallTopology S) := by
-  refine Functor.isCocontinuous_toGrothendieck _ _ _ ?_
+  refine CategoryTheory.Functor.isCocontinuous_toGrothendieck _ _ _ ?_
   rintro W B p R ⟨E, rfl, hE⟩
   obtain ⟨p, rfl⟩ : ∃ q : A.restrictOpen W ⟶ B, q = p := ⟨p, rfl⟩
   have hE2 := hE.2
@@ -575,3 +576,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

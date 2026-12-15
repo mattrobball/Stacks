@@ -124,17 +124,19 @@ fail to elaborate.  The abelian structure actually used is Mathlib's, at the pin
 * [Stacks Project, Tag 0DII](https://stacks.math.columbia.edu/tag/0DII)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasDerivedCategory_smallEtaleRingedSite
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u d d'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two model-independent steps -/
 
@@ -142,9 +144,9 @@ section Generic
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (Y : Scheme.{u}) (hY : B.Contains Y)
+variable (B : BigEtaleSite.{u}) (Y : AlgebraicGeometry.Scheme.{u}) (hY : B.Contains Y)
   [HasDerivedCategory.{d}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O))]
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O))]
   [HasDerivedCategory.{d'} (SheafOfModules.{u} (structureSheaf B Y hY))]
 
 /-- **Finite type of the cohomology of `E` in the degree the induction is at.**  Let `ε^*E` be
@@ -159,29 +161,29 @@ ringed site then makes `Hⁿ(ε^*E)` of finite type, and the converse of Stacks 
 quasi-coherent module brings that back across `ε`. -/
 public theorem isFiniteType_homology_of_isPseudoCoherentFromSmallEtale
     (F : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O))) (m n : ℤ)
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O))) (m n : ℤ)
     (hmn : m ≤ n)
     (hE : IsPseudoCoherentFromSmallEtale B Y hY F m)
     (_hqc : SheafOfModules.IsQuasicoherent ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)) n).obj F))
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O)) n).obj F))
     (hvan : ∀ j : ℤ, n < j →
       IsZero ((DerivedCategory.homologyFunctor
         (SheafOfModules.{u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)) j).obj F)) :
+          (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O)) j).obj F)) :
     SheafOfModules.IsFiniteType ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)) n).obj F) := by
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O)) n).obj F) := by
   have hEn : IsPseudoCoherentFromSmallEtale B Y hY F n :=
     RingedSite.isPseudoCoherentFrom_mono_general (X := smallEtaleRingedSite B Y hY) _ hE hmn
   exact @isFiniteType_homology_of_isFiniteType_homology_associatedModule.{d, d', u} B Y hY
     (inferInstance : HasDerivedCategory.{d}
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O)))
     inferInstance F n
     (isFiniteType_homology_smallEtaleRingedSite B Y hY _ n hEn
       (fun j hj => (@isZero_homology_associatedModule_iff.{u, d, d'} B Y hY
         (inferInstance : HasDerivedCategory.{d}
-          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)))
+          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O)))
         inferInstance F j).2 (hvan j hj)))
 
 /-- **On an affine scheme, `m`-pseudo-coherence of `ε^*E` bounds `E` above.**  This is the
@@ -197,19 +199,19 @@ Affineness is used only through quasi-compactness; no quasi-coherence is needed.
 public theorem exists_isZero_homology_gt_of_isPseudoCoherentFromSmallEtale
     [_root_.AlgebraicGeometry.IsAffine Y]
     (F : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O))) (m : ℤ)
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O))) (m : ℤ)
     (hE : IsPseudoCoherentFromSmallEtale B Y hY F m) :
     ∃ b : ℤ, ∀ j : ℤ, b < j →
       IsZero ((DerivedCategory.homologyFunctor
         (SheafOfModules.{u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)) j).obj F) := by
+          (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O)) j).obj F) := by
   obtain ⟨K, hK, ⟨e⟩⟩ := hE
   obtain ⟨b, hb⟩ :=
     exists_isLE_Q_obj_of_isPseudoCoherentComplexFrom_of_isAffine B Y hY K m hK
   refine ⟨b, fun j hj => ?_⟩
   refine (@isZero_homology_associatedModule_iff.{u, d, d'} B Y hY
     (inferInstance : HasDerivedCategory.{d}
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O)))
     inferInstance F j).1 ?_
   exact IsZero.of_iso ((DerivedCategory.isLE_iff _ b).1 hb j hj)
     ((DerivedCategory.homologyFunctor
@@ -217,9 +219,9 @@ public theorem exists_isZero_homology_gt_of_isPseudoCoherentFromSmallEtale
 
 end SmallEtale
 
-variable (Y : Scheme.{u})
+variable (Y : AlgebraicGeometry.Scheme.{u})
   [HasDerivedCategory.{d}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O))]
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O))]
 
 /-- **Quasi-coherence of the cohomology sheaves survives a shift.**  `Hᵠ(E⟦n⟧)` is `Hⁿ⁺ᵠ(E)` by
 `CategoryTheory.Functor.shiftIso` at the degree-zero homology functor, so it is quasi-coherent
@@ -229,19 +231,19 @@ This is what the affine-chart lifting step asks of `E⟦n⟧`, the induction hav
 of the cohomology of `E` itself. -/
 public theorem Scheme.isQuasicoherent_homology_shift
     (F : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O))) (n : ℤ)
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite Y).O))) (n : ℤ)
     (hQ : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)) j).obj F).IsQuasicoherent)
+        (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite Y).O)) j).obj F).IsQuasicoherent)
     (q : ℤ) :
     ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)) q).obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite Y).O)) q).obj
         (F⟦n⟧)).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent Y.ringCatSheaf).prop_of_iso
     (((DerivedCategory.homologyFunctor
       (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)) 0).shiftIso
+        (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite Y).O)) 0).shiftIso
         n q (n + q) rfl).app F).symm
     (hQ (n + q))
 
@@ -259,20 +261,20 @@ that consume it have to use the same one.  `AlgebraicGeometry.Scheme.Modules` is
 and does not reduce at instance transparency, which is why the value is taken there and the type
 is written at the `AlgebraicGeometry.RingedSite.ringSheaf` spelling the pseudo-coherence
 predicate of Stacks 08FT uses. -/
-@[instance_reducible] public def Scheme.standardZariskiHasDerivedCategory (Y : Scheme.{u}) :
+@[instance_reducible] public def Scheme.standardZariskiHasDerivedCategory (Y : AlgebraicGeometry.Scheme.{u}) :
     HasDerivedCategory.{u + 1}
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)) :=
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite Y).O)) :=
   HasDerivedCategory.standard Y.Modules
 
 /-- **The standard model of `D(𝒪_Y|_W)` on a Zariski slice.**  The recursion
 `AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_descentStep` asks for a model on every
 slice of the ambient site, at the same universe as the ambient one; this supplies it at the
 universe `AlgebraicGeometry.Scheme.standardZariskiHasDerivedCategory` lives in. -/
-@[instance_reducible] public def Scheme.standardZariskiOverHasDerivedCategory (Y : Scheme.{u})
+@[instance_reducible] public def Scheme.standardZariskiOverHasDerivedCategory (Y : AlgebraicGeometry.Scheme.{u})
     (W : Y.Opens) :
     HasDerivedCategory.{u + 1}
       (SheafOfModules.{u}
-        ((Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O).over W)) :=
+        ((Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite Y).O).over W)) :=
   HasDerivedCategory.standard _
 
 attribute [local instance 100000] Scheme.standardZariskiHasDerivedCategory
@@ -282,7 +284,7 @@ attribute [local instance 100000] Scheme.standardZariskiHasDerivedCategory
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (Y : Scheme.{u}) (hY : B.Contains Y)
+variable (B : BigEtaleSite.{u}) (Y : AlgebraicGeometry.Scheme.{u}) (hY : B.Contains Y)
   [HasDerivedCategory.{d'} (SheafOfModules.{u} (structureSheaf B Y hY))]
   [_root_.AlgebraicGeometry.IsAffine Y]
 
@@ -302,29 +304,29 @@ itself is
 `AlgebraicGeometry.SmallEtale.exists_distTriang_free_of_lift_smallEtale_quasicoherent`. -/
 public theorem exists_distTriang_affine_of_isPseudoCoherentFromSmallEtale (m n : ℤ) (hmn : m ≤ n)
     (F : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O)))
     (hE : IsPseudoCoherentFromSmallEtale B Y hY F m)
     (hQ : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)) j).obj F).IsQuasicoherent)
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O)) j).obj F).IsQuasicoherent)
     (hvan : ∀ j : ℤ, n < j →
       IsZero ((DerivedCategory.homologyFunctor
         (SheafOfModules.{u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)) j).obj F)) :
+          (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O)) j).obj F)) :
     ∃ T : Triangle (DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O))),
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O))),
       T ∈ distTriang (DerivedCategory
-        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O))) ∧
-        Nonempty (T.obj₂ ≅ F) ∧ Y.zariskiRingedSite.IsPseudoCoherentFrom T.obj₁ m ∧
+        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O))) ∧
+        Nonempty (T.obj₂ ≅ F) ∧ (AlgebraicGeometry.Scheme.zariskiRingedSite Y).IsPseudoCoherentFrom T.obj₁ m ∧
           (IsPseudoCoherentFromSmallEtale B Y hY T.obj₃ m ∧
             ∀ j : ℤ, ((DerivedCategory.homologyFunctor
               (SheafOfModules.{u}
-                (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)) j).obj
+                (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O)) j).obj
                 T.obj₃).IsQuasicoherent) ∧
             ∀ j : ℤ, n ≤ j →
               IsZero ((DerivedCategory.homologyFunctor
                 (SheafOfModules.{u}
-                  (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)) j).obj
+                  (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O)) j).obj
                   T.obj₃) := by
   have : DerivedCategory.IsLE F n := (DerivedCategory.isLE_iff F n).2 hvan
   have hft := isFiniteType_homology_of_isPseudoCoherentFromSmallEtale B Y hY F m n hmn hE
@@ -333,7 +335,7 @@ public theorem exists_distTriang_affine_of_isPseudoCoherentFromSmallEtale (m n :
     Stacks.AmpleEventualGeneration.isFinGen_of_isAffine (X := Y) _ (hQ n) hft
   have : Finite σ.I := hσ
   obtain ⟨f, hf⟩ := exists_lift_truncGEπ_zero_single_free_of_isAffineOpen_top Y (F⟦n⟧)
-    (Scheme.isQuasicoherent_homology_shift Y F n hQ) (isAffineOpen_top Y) σ.I
+    (Scheme.isQuasicoherent_homology_shift Y F n hQ) (AlgebraicGeometry.isAffineOpen_top Y) σ.I
     (DerivedCategory.singleMapTruncGEZeroShift F n σ.π)
   obtain ⟨T, hT, h2, h1, h3e, h3q, h3z⟩ :=
     exists_distTriang_free_of_lift_smallEtale_quasicoherent B Y hY m n F σ.I σ.π σ.epi f hf hE hQ
@@ -352,18 +354,18 @@ and the degree the recursion starts from is the bound of
 `AlgebraicGeometry.SmallEtale.exists_isZero_homology_gt_of_isPseudoCoherentFromSmallEtale`. -/
 public theorem isPseudoCoherentFrom_of_isPseudoCoherentFromSmallEtale_of_isAffine (m : ℤ)
     (F : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O)))
     (hE : IsPseudoCoherentFromSmallEtale B Y hY F m)
     (hQ : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)) j).obj F).IsQuasicoherent) :
-    Y.zariskiRingedSite.IsPseudoCoherentFrom F m := by
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O)) j).obj F).IsQuasicoherent) :
+    (AlgebraicGeometry.Scheme.zariskiRingedSite Y).IsPseudoCoherentFrom F m := by
   obtain ⟨b, hb⟩ := exists_isZero_homology_gt_of_isPseudoCoherentFromSmallEtale B Y hY F m hE
-  refine RingedSite.isPseudoCoherentFrom_of_descentStep Y.zariskiRingedSite m
+  refine RingedSite.isPseudoCoherentFrom_of_descentStep (AlgebraicGeometry.Scheme.zariskiRingedSite Y) m
     (fun G => IsPseudoCoherentFromSmallEtale B Y hY G m ∧
       ∀ j : ℤ, ((DerivedCategory.homologyFunctor
         (SheafOfModules.{u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.O)) j).obj G).IsQuasicoherent)
+          (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite Y).O)) j).obj G).IsQuasicoherent)
     (fun G n hmn hPG hvan => ?_) F b hb ⟨hE, hQ⟩
   obtain ⟨T, hT, h2, h1, hP3, h3z⟩ :=
     exists_distTriang_affine_of_isPseudoCoherentFromSmallEtale B Y hY m n hmn G hPG.1 hPG.2 hvan
@@ -374,3 +376,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

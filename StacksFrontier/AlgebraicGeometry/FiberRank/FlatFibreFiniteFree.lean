@@ -51,9 +51,10 @@ stalk; a zero stalk is free of rank `0`, which is what the trivialisation consum
 * [Stacks Project, Tag 0B8J](https://stacks.math.columbia.edu/tag/0B8J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -85,6 +86,7 @@ theorem isFlatOverAt_id_iff {X : RingedSpace.{u}} (F : SheafOfModules.{u} (struc
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The morphism `X_{f(x)} ⟶ X_{f(x)}` comparing the fibre of `𝟙 X ≫ f` with the fibre of `f` is
 an isomorphism: it is the base change of `𝟙 X` along the inclusion of the fibre of `f`. -/
@@ -197,7 +199,7 @@ theorem exists_iso_free_over_of_flat_over_at_of_flat_fiber_stalk {X S : Scheme.{
     _root_.SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F
   have hfin : Module.Finite (ToType (X.presheaf.stalk x))
       (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) F.val.presheaf x)) :=
-    _root_.SheafOfModules.finite_stalk X.sheaf F x
+    SheafOfModules.finite_stalk X.sheaf F x
   have : IsLocalRing (ToType (X.presheaf.stalk x)) := X.isLocalRing x
   have hfree : Module.Free (ToType (X.presheaf.stalk x))
       (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) F.val.presheaf x)) := by
@@ -223,3 +225,4 @@ theorem exists_iso_free_over_of_flat_over_at_of_flat_fiber_stalk {X S : Scheme.{
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

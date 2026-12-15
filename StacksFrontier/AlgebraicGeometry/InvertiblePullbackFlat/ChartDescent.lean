@@ -99,7 +99,7 @@ theorem injective_appUnits
 theorem appUnits_restrict {A A' : Y.Opens} (h : A' ≤ A) (v : (Γ(Y, A))ˣ) :
     Stacks.LiftInvertible.appUnits f A'
         (Units.map (Y.presheaf.map (homOfLE h).op).hom v) =
-      Units.map ((_root_.structureSheaf X.toRingedSpace.sheaf).obj.map
+      Units.map ((structureSheaf X.toRingedSpace.sheaf).obj.map
           ((Opens.map f.base).map (homOfLE h)).op).hom
         (Stacks.LiftInvertible.appUnits f A v) :=
   Units.ext (Stacks.PicFinite.pull_restrict f h v.val).symm
@@ -127,7 +127,7 @@ theorem chartGen_restrict (i : Y) {W W' : Y.Opens} (hW : W ≤ chart i) (h : W' 
 /-- **The transition unit of two chart generators**, over an open inside both charts: the unit
 carrying the `j`-th chart generator to the `i`-th. -/
 def chartRatio (i j : Y) (A : Y.Opens) (hi : A ≤ chart i) (hj : A ≤ chart j) :
-    ((_root_.structureSheaf X.toRingedSpace.sheaf).obj.obj (op (f ⁻¹ᵁ A)))ˣ :=
+    ((structureSheaf X.toRingedSpace.sheaf).obj.obj (op (f ⁻¹ᵁ A)))ˣ :=
   generatorRatioUnit (X := X.toRingedSpace) L (f ⁻¹ᵁ A)
     (chartGen gen j hj) (chartGen gen i hi)
 
@@ -141,7 +141,7 @@ theorem chartRatio_val (i j : Y) (A : Y.Opens) (hi : A ≤ chart i) (hj : A ≤ 
 /-- The transition scalar of two chart generators commutes with restriction. -/
 theorem chartRatio_restrict_val (i j : Y) {A A' : Y.Opens} (hi : A ≤ chart i)
     (hj : A ≤ chart j) (h : A' ≤ A) :
-    (_root_.structureSheaf X.toRingedSpace.sheaf).obj.map
+    (structureSheaf X.toRingedSpace.sheaf).obj.map
           ((Opens.map f.base).map (homOfLE h)).op
         (generatorRatio (X := X.toRingedSpace) L (f ⁻¹ᵁ A)
           (chartGen gen j hj) (chartGen gen i hi)) =
@@ -155,7 +155,7 @@ theorem chartRatio_restrict_val (i j : Y) {A A' : Y.Opens} (hi : A ≤ chart i)
 /-- The transition unit of two chart generators commutes with restriction. -/
 theorem chartRatio_restrict (i j : Y) {A A' : Y.Opens} (hi : A ≤ chart i) (hj : A ≤ chart j)
     (h : A' ≤ A) :
-    Units.map ((_root_.structureSheaf X.toRingedSpace.sheaf).obj.map
+    Units.map ((structureSheaf X.toRingedSpace.sheaf).obj.map
           ((Opens.map f.base).map (homOfLE h)).op).hom (chartRatio gen i j A hi hj) =
       chartRatio gen i j A' (h.trans hi) (h.trans hj) :=
   Units.ext <| by
@@ -278,7 +278,7 @@ theorem exists_isInvertible_pullback_iso_of_flat [Flat f]
           ((Presheaf.isSheaf_iff_isSheaf_comp _ Y.presheaf
             (forget₂ CommRingCat RingCat)).mp Y.IsSheaf) N ∧
         Nonempty ((Scheme.Modules.pullback f).obj N ≅ L) :=
-  have : Surjective f := Surjective.of_nonempty_fiber f hfiber
+  have : Surjective f := AlgebraicGeometry.Surjective.of_nonempty_fiber f hfiber
   exists_isInvertible_pullback_iso_of_targetUnits gen
     (fun A => Stacks.AlgebraicGeometry.ProperFlatFamilyUnit.injective_app_of_flat_of_surjective f A)
       hmem hu

@@ -88,7 +88,7 @@ imports this file, and [Stacks, Tag 0A9E] with no hypothesis is stated there.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -107,7 +107,7 @@ private theorem isIso_sigmaComparison_comp_of_isIso {C D E : Type*} [Category* C
     [HasCoproduct fun j ↦ R.obj (X j)] [HasCoproduct fun j ↦ S.obj (R.obj (X j))]
     [IsIso (sigmaComparison R X)] [IsIso (sigmaComparison S fun j ↦ R.obj (X j))] :
     IsIso (sigmaComparison (R ⋙ S) X) := by
-  rw [sigmaComparison_comp]
+  rw [CategoryTheory.Limits.sigmaComparison_comp]
   infer_instance
 
 /-! ### Pullback to an open of the target -/
@@ -153,7 +153,7 @@ small model. -/
 private theorem isIso_sigmaComparison_pullbackOpen {α : Type u}
     (F : α → DerivedCategory S.Modules) :
     IsIso (sigmaComparison ((Scheme.Modules.pullback j).mapDerivedCategory) F) :=
-  isIso_sigmaComparison_of_preservesColimit _ _
+  CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ _
     (preservesColimitsOfShape_discrete_derivedPullbackOpen j α).preservesColimit
 
 end Pullback
@@ -334,7 +334,7 @@ theorem isIso_sigmaComparison_of_isQuasicoherent {α : Type u}
   have hstep : IsIso ((DerivedCategory.homologyFunctor (U : S.Opens).toScheme.Modules q).map
       ((Scheme.Modules.pullback (U : S.Opens).ι).mapDerivedCategory.map
         (sigmaComparison (Stacks.Duality.derivedPushforward f) E))) := by
-    rw [sigmaComparison_comp, Functor.map_comp] at hloc
+    rw [CategoryTheory.Limits.sigmaComparison_comp, Functor.map_comp] at hloc
     exact IsIso.of_isIso_comp_left
       ((DerivedCategory.homologyFunctor (U : S.Opens).toScheme.Modules q).map
         (sigmaComparison ((Scheme.Modules.pullback (U : S.Opens).ι).mapDerivedCategory)
@@ -367,7 +367,7 @@ theorem preservesColimitsOfShape_discrete_quasiCoherentDerivedPushforward
       (Stacks.Duality.quasiCoherentDerivedPushforward f hpush) := by
   have hclX := Stacks.Duality.DerivedPushforward.derivedQuasicoherent_isClosedUnderCoproducts X α
   have hclS := Stacks.Duality.DerivedPushforward.derivedQuasicoherent_isClosedUnderCoproducts S α
-  refine preservesColimitsOfShape_discrete_of_isIso_sigmaComparison _ fun Ê ↦ ?_
+  refine CategoryTheory.Limits.preservesColimitsOfShape_discrete_of_isIso_sigmaComparison _ fun Ê ↦ ?_
   have hiX : PreservesColimitsOfShape (Discrete α)
       (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB (A := X.Modules)
         (SheafOfModules.isQuasicoherent X.ringCatSheaf))) := inferInstance
@@ -381,7 +381,7 @@ theorem preservesColimitsOfShape_discrete_quasiCoherentDerivedPushforward
   have hiXc : IsIso (sigmaComparison (ObjectProperty.ι
       (DerivedCategoryB.derivedCategoryB (A := X.Modules)
         (SheafOfModules.isQuasicoherent X.ringCatSheaf))) Ê) :=
-    isIso_sigmaComparison_of_preservesColimit _ Ê hiX.preservesColimit
+    CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ Ê hiX.preservesColimit
   have hcomp := isIso_sigmaComparison_comp_of_isIso (ObjectProperty.ι
     (DerivedCategoryB.derivedCategoryB (A := X.Modules)
       (SheafOfModules.isQuasicoherent X.ringCatSheaf))) (Stacks.Duality.derivedPushforward f) Ê
@@ -389,8 +389,8 @@ theorem preservesColimitsOfShape_discrete_quasiCoherentDerivedPushforward
       (DerivedCategoryB.derivedCategoryB (A := S.Modules)
         (SheafOfModules.isQuasicoherent S.ringCatSheaf)))
       (fun k ↦ (Stacks.Duality.quasiCoherentDerivedPushforward f hpush).obj (Ê k))) :=
-    isIso_sigmaComparison_of_preservesColimit _ _ hiS.preservesColimit
-  exact isIso_sigmaComparison_of_isIso_comp
+    CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ _ hiS.preservesColimit
+  exact CategoryTheory.Limits.isIso_sigmaComparison_of_isIso_comp
     (Stacks.Duality.quasiCoherentDerivedPushforward f hpush)
     (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB (A := S.Modules)
       (SheafOfModules.isQuasicoherent S.ringCatSheaf))) Ê inferInstance hcomp hiSc
@@ -427,7 +427,7 @@ its direct-sum hypothesis discharged by [Stacks, Tag 08DZ] at the locally small 
 for a morphism of quasi-compact quasi-separated schemes and with compact generation discharged,
 is `Stacks.Duality.DerivedPushforward.isLeftAdjoint_qcqsRestrictedDerivedPushforward_of_qcqs`. -/
 theorem isLeftAdjoint_qcqsRestrictedDerivedPushforward_of_isCompactlyGenerated
-    (hX : IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X)) :
+    (hX : CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X)) :
     (qcqsRestrictedDerivedPushforward f).IsLeftAdjoint :=
   isLeftAdjoint_qcqsRestrictedDerivedPushforward f hX
 
@@ -436,7 +436,7 @@ generation of `D_QCoh(𝒪_X)` as its only hypothesis.
 This is the extra information Brown representability returns and that the
 source records alongside existence. -/
 theorem exists_isTriangulated_rightAdjoint_qcqsRestrictedDerivedPushforward_of_isCompactlyGenerated
-    (hX : IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X)) :
+    (hX : CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X)) :
     ∃ (a : _) (adj : qcqsRestrictedDerivedPushforward f ⊣ a) (_ : a.CommShift ℤ),
       adj.IsTriangulated :=
   exists_isTriangulated_rightAdjoint_qcqsRestrictedDerivedPushforward f hX

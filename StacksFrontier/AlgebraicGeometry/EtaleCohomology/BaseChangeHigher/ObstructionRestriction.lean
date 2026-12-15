@@ -380,7 +380,7 @@ class `ξ` under the pullback map followed by `R^{q+1} h'_* e'⁻¹` of the adjo
 `k` is nonzero, then `P(W', v ≫ π)` holds. -/
 theorem obstructionSurvives_of_stalk_ne_zero {V X_V T₀ Y₀ W Y' W' Y'' : Scheme.{u}}
     {fV : X_V ⟶ V} {g₀ : T₀ ⟶ V} {h₀ : Y₀ ⟶ X_V} {e₀ : Y₀ ⟶ T₀}
-    {F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}} {q : ℕ} {x : GeometricPoint X_V}
+    {F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}} {q : ℕ} {x : AlgebraicGeometry.GeometricPoint X_V}
     {ξ : obstructionStalk h₀ e₀ F₀ (q + 1) x} {π : W ⟶ T₀} {h' : Y' ⟶ X_V} {e' : Y' ⟶ W}
     {g' : W ⟶ V} (hg : g' = π ≫ g₀) (sq' : IsPullback h' e' fV g') {y : Y' ⟶ Y₀}
     (hy : y ≫ e₀ = e' ≫ π) (hyh : h' ≫ 𝟙 X_V = y ≫ h₀) (v : W' ⟶ W) (v' : Y'' ⟶ Y')
@@ -512,8 +512,8 @@ instance (t : O.toScheme ⊕ J.subscheme) : IsSepClosed (openClosedPointField O 
 /-- The geometric points of `W` above the points of `O` and of the subscheme of `J`. -/
 def openClosedPoint : ∀ t : O.toScheme ⊕ J.subscheme,
     Spec (.of (openClosedPointField O J t)) ⟶ W
-  | .inl y => O.toScheme.algClosedPointHom y ≫ O.ι
-  | .inr z => J.subscheme.algClosedPointHom z ≫ J.subschemeι
+  | .inl y => (AlgebraicGeometry.Scheme.algClosedPointHom O.toScheme y) ≫ O.ι
+  | .inr z => (AlgebraicGeometry.Scheme.algClosedPointHom J.subscheme z) ≫ J.subschemeι
 
 include hO in
 /-- When `O` is the complement of the support of `J`, every point of `W` lies in the image of
@@ -524,7 +524,7 @@ theorem iUnion_range_openClosedPoint :
   by_cases hw : w ∈ (O : Set W)
   · refine ⟨.inl ⟨w, hw⟩, Classical.arbitrary _, ?_⟩
     simp only [openClosedPoint, Scheme.Hom.comp_apply]
-    rw [Scheme.algClosedPointHom_apply O.toScheme ⟨w, hw⟩]
+    rw [AlgebraicGeometry.Scheme.algClosedPointHom_apply O.toScheme ⟨w, hw⟩]
     rfl
   · have : w ∈ (J.support : Set W) := by
       by_contra h
@@ -552,7 +552,7 @@ theorem mono_biprodLift_homEquiv {F : Sheaf (smallEtaleTopology W) Ab.{u + 1}}
   | inl y =>
     have : Mono ((smallEtaleStalkAb (openClosedPoint O J (.inl y))).map
         ((smallEtaleAdjunctionAb O.ι).homEquiv _ _ φ₁)) :=
-      mono_smallEtaleStalkAb_map_homEquiv O.ι (O.toScheme.algClosedPointHom y) φ₁
+      mono_smallEtaleStalkAb_map_homEquiv O.ι ((AlgebraicGeometry.Scheme.algClosedPointHom O.toScheme y)) φ₁
     have h : (smallEtaleStalkAb (openClosedPoint O J (.inl y))).map (biprod.lift
         ((smallEtaleAdjunctionAb O.ι).homEquiv _ _ φ₁)
         ((smallEtaleAdjunctionAb J.subschemeι).homEquiv _ _ φ₂)) ≫
@@ -564,7 +564,7 @@ theorem mono_biprodLift_homEquiv {F : Sheaf (smallEtaleTopology W) Ab.{u + 1}}
   | inr z =>
     have : Mono ((smallEtaleStalkAb (openClosedPoint O J (.inr z))).map
         ((smallEtaleAdjunctionAb J.subschemeι).homEquiv _ _ φ₂)) :=
-      mono_smallEtaleStalkAb_map_homEquiv J.subschemeι (J.subscheme.algClosedPointHom z) φ₂
+      mono_smallEtaleStalkAb_map_homEquiv J.subschemeι ((AlgebraicGeometry.Scheme.algClosedPointHom J.subscheme z)) φ₂
     have h : (smallEtaleStalkAb (openClosedPoint O J (.inr z))).map (biprod.lift
         ((smallEtaleAdjunctionAb O.ι).homEquiv _ _ φ₁)
         ((smallEtaleAdjunctionAb J.subschemeι).homEquiv _ _ φ₂)) ≫
@@ -642,7 +642,7 @@ theorem obstructionSurvives_of_stalk_ne_zero_of_baseChangeHolds
     {X S V X_V T₀ Y₀ W Y' W' : Scheme.{u}}
     {f : X ⟶ S} {n : ℤ} {q : ℕ} (hbc : BaseChangeHolds f n (q : ℤ)) {sv : V ⟶ S} {pv : X_V ⟶ X}
     {fV : X_V ⟶ V} (hpv : IsPullback pv fV f sv) {g₀ : T₀ ⟶ V} {h₀ : Y₀ ⟶ X_V} {e₀ : Y₀ ⟶ T₀}
-    {F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}} {x : GeometricPoint X_V}
+    {F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}} {x : AlgebraicGeometry.GeometricPoint X_V}
     {ξ : obstructionStalk h₀ e₀ F₀ (q + 1) x} {π : W ⟶ T₀} {h' : Y' ⟶ X_V} {e' : Y' ⟶ W}
     {g' : W ⟶ V} (hg : g' = π ≫ g₀) (sq' : IsPullback h' e' fV g') {y : Y' ⟶ Y₀}
     (hy : y ≫ e₀ = e' ≫ π) (hyh : h' ≫ 𝟙 X_V = y ≫ h₀) (v : W' ⟶ W) [QuasiCompact v]
@@ -683,7 +683,7 @@ theorem obstructionSurvives_of_stalk_ne_zero_of_baseChangeHolds
 /-- The image of the obstruction class in `R^{q+1} h'_* e'⁻¹` of a map out of `π⁻¹ F₀`. -/
 private theorem stalk_pullbackClass_map_eq {X_V T₀ Y₀ W Y' : Scheme.{u}} {h₀ : Y₀ ⟶ X_V}
     {e₀ : Y₀ ⟶ T₀} {F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}} {r : ℕ}
-    {x : GeometricPoint X_V} (ξ : obstructionStalk h₀ e₀ F₀ r x) {π : W ⟶ T₀}
+    {x : AlgebraicGeometry.GeometricPoint X_V} (ξ : obstructionStalk h₀ e₀ F₀ r x) {π : W ⟶ T₀}
     {h' : Y' ⟶ X_V} {e' : Y' ⟶ W} {y : Y' ⟶ Y₀} (hy : y ≫ e₀ = e' ≫ π)
     (hyh : h' ≫ 𝟙 X_V = y ≫ h₀) {G : Sheaf (smallEtaleTopology W) Ab.{u + 1}}
     (a : (smallEtalePullbackAb π).obj F₀ ⟶ G) :
@@ -722,7 +722,7 @@ theorem obstructionSurvives_open_or_closed {X S : Scheme.{u}} {f : X ⟶ S} {n :
     [QuasiCompact g₀] [QuasiSeparated g₀] [QuasiSeparatedSpace T₀]
     {F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}}
     (hF : ∀ (U : T₀.Etale) (z : F₀.obj.obj (Opposite.op U)), n • z = 0)
-    {x : GeometricPoint X_V} {ξ : obstructionStalk h₀ e₀ F₀ (q + 1) x}
+    {x : AlgebraicGeometry.GeometricPoint X_V} {ξ : obstructionStalk h₀ e₀ F₀ (q + 1) x}
     {W : Scheme.{u}} [CompactSpace W] [QuasiSeparatedSpace W] (π : W ⟶ T₀)
     (J : W.IdealSheafData) [CompactSpace J.subscheme] [QuasiSeparatedSpace J.subscheme]
     (O : W.Opens) (hO : (O : Set W) = (J.support : Set W)ᶜ)

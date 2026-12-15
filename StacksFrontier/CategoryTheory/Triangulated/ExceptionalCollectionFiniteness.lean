@@ -41,6 +41,7 @@ It is the abstract part of the projective-space case of [Stacks, Tag 0FYB] (with
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Pretriangulated
@@ -218,7 +219,7 @@ include hG0 in
 lemma exists_smul_id_shift (m : ℤ) (e : G⟦m⟧ ⟶ G⟦m⟧) : ∃ c : k, e = c • 𝟙 _ := by
   obtain ⟨c, hc⟩ := hG0 ((shiftFunctor C m).preimage e)
   refine ⟨c, ?_⟩
-  rw [← (shiftFunctor C m).map_preimage e, hc, Functor.map_smul, Functor.map_id]
+  rw [← (shiftFunctor C m).map_preimage e, hc, Functor.map_smul, CategoryTheory.Functor.map_id]
 
 omit [HasZeroObject C] [Pretriangulated C] in
 variable (k) in
@@ -409,3 +410,4 @@ theorem prop_of_hasFiniteTotalHom_of_exceptional {r : ℕ} (G : Fin r → C)
   exact hPX (P.prop_of_isZero (hgen X hQX fun a n => (orth_iff k _ _).1 (hOX a (by omega)) n))
 
 end CategoryTheory.Pretriangulated
+end Stacks

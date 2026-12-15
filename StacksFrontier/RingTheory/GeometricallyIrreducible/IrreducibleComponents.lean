@@ -188,9 +188,9 @@ induces a bijection on irreducible components: taking images along it is a bijec
 irreducible components of `Spec (R ⊗[k] S)` onto the irreducible components of `Spec R`. -/
 @[stacks 037O]
 public theorem
-    Algebra.IsGeometricallyIrreducible.bijOn_irreducibleComponents_primeSpectrum_tensorProduct
+    _root_.Stacks.Algebra.IsGeometricallyIrreducible.bijOn_irreducibleComponents_primeSpectrum_tensorProduct
     (k R S : Type u) [Field k] [CommRing R] [Algebra k R] [CommRing S] [Algebra k S]
-    [Algebra.IsGeometricallyIrreducible k S] :
+    [Stacks.Algebra.IsGeometricallyIrreducible k S] :
     Set.BijOn (fun Z ↦ PrimeSpectrum.comap (algebraMap R (R ⊗[k] S)) '' Z)
       (irreducibleComponents (PrimeSpectrum (R ⊗[k] S)))
       (irreducibleComponents (PrimeSpectrum R)) := by apply

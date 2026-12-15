@@ -66,7 +66,7 @@ public def IsResolvable {W : Scheme.{u}} (Y : W.IdealSheafData) : Prop :=
 /-- A **configuration curve** on a scheme: an integral effective Cartier divisor which is either
 regular or a resolvable one-dimensional scheme. -/
 public structure IsConfigCurve {W : Scheme.{u}} (Y : W.IdealSheafData) : Prop where
-  isIntegral : IsIntegral Y.subscheme
+  isIntegral : AlgebraicGeometry.IsIntegral Y.subscheme
   isEffectiveCartierDivisor : IsEffectiveCartierDivisor Y
   isRegular_or : AlgebraicGeometry.IsRegular Y.subscheme ∨
     (topologicalKrullDim Y.subscheme = 1 ∧ IsResolvable Y)
@@ -75,21 +75,21 @@ public structure IsConfigCurve {W : Scheme.{u}} (Y : W.IdealSheafData) : Prop wh
 a regular Noetherian scheme of dimension two**: one step is the global form of [Stacks, Tag 0AGR],
 `AlgebraicGeometry.isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton`. -/
 public theorem PointBlowupChain.isRegular_and_topologicalKrullDim {X V : Scheme.{u}}
-    [IsNoetherian X] {T : Set X} {f : V ⟶ X} (h : PointBlowupChain X T V f)
+    [AlgebraicGeometry.IsNoetherian X] {T : Set X} {f : V ⟶ X} (h : PointBlowupChain X T V f)
     (hX : AlgebraicGeometry.IsRegular X) (hdim : topologicalKrullDim X = 2) :
     AlgebraicGeometry.IsRegular V ∧ topologicalKrullDim V = 2 := by
   induction h with
   | refl => exact ⟨hX, hdim⟩
   | step hh w hw hwT ih =>
-      exact @isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton
+      exact @AlgebraicGeometry.isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton
         _ (isNoetherian_of_pointBlowupChain hh) ih.1 ih.2 w hw
 
 open scoped Classical in
 /-- The family obtained from a finite family of closed subschemes by one blowup at a closed point
 `p`: the strict transforms of its members together with the exceptional divisor. -/
 public def blowupFamily {W : Scheme.{u}} (F : Finset W.IdealSheafData) (p : W)
-    (hp : IsClosed ({p} : Set W)) : Finset (blowUp (centerIdeal p hp)).IdealSheafData :=
-  insert (exceptionalIdeal (centerIdeal p hp)) (F.image fun Y => transformIdeal Y p hp)
+    (hp : IsClosed ({p} : Set W)) : Finset (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)).IdealSheafData :=
+  insert (AlgebraicGeometry.exceptionalIdeal (AlgebraicGeometry.centerIdeal p hp)) (F.image fun Y => AlgebraicGeometry.transformIdeal Y p hp)
 
 section Generic
 
@@ -106,7 +106,7 @@ public theorem ringKrullDim_stalk_genericPoint_of_isConfigCurve [IsLocallyNoethe
     letI := hY.isIntegral
     ringKrullDim (W.presheaf.stalk (gen Y)) = 1 := by
   have := hY.isIntegral
-  refine ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor Y hY.isEffectiveCartierDivisor
+  refine AlgebraicGeometry.ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor Y hY.isEffectiveCartierDivisor
     _ ⟨⟨Set.univ, ?_⟩, ?_⟩
   · simpa using (irreducibleComponents_eq_singleton (X := Y.subscheme)).symm ▸
       Set.mem_singleton _
@@ -117,28 +117,28 @@ public theorem ringKrullDim_stalk_genericPoint_of_isConfigCurve [IsLocallyNoethe
 /-- The support of the exceptional divisor of the blowup at a closed point is the fibre over that
 point. -/
 public theorem coe_support_exceptionalIdeal_centerIdeal (p : W) (hp : IsClosed ({p} : Set W)) :
-    ((exceptionalIdeal (centerIdeal p hp)).support : Set (blowUp (centerIdeal p hp))) =
-      (blowUpToBase (centerIdeal p hp)).base ⁻¹' {p} :=
-  Set.ext (mem_exceptionalIdeal_support_iff p hp)
+    ((AlgebraicGeometry.exceptionalIdeal (AlgebraicGeometry.centerIdeal p hp)).support : Set (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp))) =
+      (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base ⁻¹' {p} :=
+  Set.ext (AlgebraicGeometry.mem_exceptionalIdeal_support_iff p hp)
 
 /-- **The exceptional divisor of the blowup of a regular Noetherian surface at a closed point with
 two-dimensional local ring is a configuration curve**: it is an effective Cartier divisor, it is
 regular, and it is irreducible. -/
-public theorem isConfigCurve_exceptionalIdeal [IsNoetherian W] (hW : AlgebraicGeometry.IsRegular W)
+public theorem isConfigCurve_exceptionalIdeal [AlgebraicGeometry.IsNoetherian W] (hW : AlgebraicGeometry.IsRegular W)
     (hdim : topologicalKrullDim W = 2) (p : W) (hp : IsClosed ({p} : Set W))
     (hpdim : ringKrullDim (W.presheaf.stalk p) = 2) :
-    IsConfigCurve (exceptionalIdeal (centerIdeal p hp)) := by
-  have hreg : AlgebraicGeometry.IsRegular (exceptionalIdeal (centerIdeal p hp)).subscheme :=
+    IsConfigCurve (AlgebraicGeometry.exceptionalIdeal (AlgebraicGeometry.centerIdeal p hp)) := by
+  have hreg : AlgebraicGeometry.IsRegular (AlgebraicGeometry.exceptionalIdeal (AlgebraicGeometry.centerIdeal p hp)).subscheme :=
     isRegular_exceptionalDivisor_vanishingIdeal_singleton hW hdim p hp hpdim
-  have : IsReduced (exceptionalIdeal (centerIdeal p hp)).subscheme :=
+  have : AlgebraicGeometry.IsReduced (AlgebraicGeometry.exceptionalIdeal (AlgebraicGeometry.centerIdeal p hp)).subscheme :=
     AlgebraicGeometry.isReduced_of_isRegular hreg
-  have hirr : IsIrreducible (Set.range (exceptionalIdeal (centerIdeal p hp)).subschemeι) := by
-    rw [(exceptionalIdeal (centerIdeal p hp)).range_subschemeι,
+  have hirr : IsIrreducible (Set.range (AlgebraicGeometry.exceptionalIdeal (AlgebraicGeometry.centerIdeal p hp)).subschemeι) := by
+    rw [(AlgebraicGeometry.exceptionalIdeal (AlgebraicGeometry.centerIdeal p hp)).range_subschemeι,
       coe_support_exceptionalIdeal_centerIdeal]
     exact isIrreducible_preimage_singleton_blowUpToBase_vanishingIdeal_singleton p hp
       (AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hW p) hpdim
-  have : IrreducibleSpace (exceptionalIdeal (centerIdeal p hp)).subscheme :=
-    Scheme.IdealSheafData.irreducibleSpace_subscheme _ _ hirr
+  have : IrreducibleSpace (AlgebraicGeometry.exceptionalIdeal (AlgebraicGeometry.centerIdeal p hp)).subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme _ _ hirr
   exact ⟨isIntegral_of_irreducibleSpace_of_isReduced _,
     Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal _, Or.inl hreg⟩
 
@@ -146,12 +146,12 @@ public theorem isConfigCurve_exceptionalIdeal [IsNoetherian W] (hW : AlgebraicGe
 
 /-- Off the exceptional fibre, a point lies on the strict transform exactly when its image lies
 on the subscheme. -/
-public theorem mem_support_transformIdeal_iff_of_ne [IsNoetherian W] (Y : W.IdealSheafData)
-    (p : W) (hp : IsClosed ({p} : Set W)) (q : blowUp (centerIdeal p hp))
-    (hq : (blowUpToBase (centerIdeal p hp)).base q ≠ p) :
-    q ∈ ((transformIdeal Y p hp).support : Set _) ↔
-      (blowUpToBase (centerIdeal p hp)).base q ∈ (Y.support : Set W) := by
-  refine ⟨fun h => transformIdeal_support_subset Y p hp h, fun h => ?_⟩
+public theorem mem_support_transformIdeal_iff_of_ne [AlgebraicGeometry.IsNoetherian W] (Y : W.IdealSheafData)
+    (p : W) (hp : IsClosed ({p} : Set W)) (q : AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp))
+    (hq : (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base q ≠ p) :
+    q ∈ ((AlgebraicGeometry.transformIdeal Y p hp).support : Set _) ↔
+      (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base q ∈ (Y.support : Set W) := by
+  refine ⟨fun h => AlgebraicGeometry.transformIdeal_support_subset Y p hp h, fun h => ?_⟩
   rw [coe_support_transformIdeal]
   exact subset_closure ⟨h, hq⟩
 
@@ -159,16 +159,16 @@ public theorem mem_support_transformIdeal_iff_of_ne [IsNoetherian W] (Y : W.Idea
 fibre. -/
 public theorem notMem_support_transformIdeal_of_notMem (Y : W.IdealSheafData)
     (p : W) (hp : IsClosed ({p} : Set W)) (hpY : p ∉ (Y.support : Set W))
-    (q : blowUp (centerIdeal p hp)) (hq : (blowUpToBase (centerIdeal p hp)).base q = p) :
-    q ∉ ((transformIdeal Y p hp).support : Set _) := fun h =>
-  hpY (hq ▸ transformIdeal_support_subset Y p hp h)
+    (q : AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)) (hq : (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base q = p) :
+    q ∉ ((AlgebraicGeometry.transformIdeal Y p hp).support : Set _) := fun h =>
+  hpY (hq ▸ AlgebraicGeometry.transformIdeal_support_subset Y p hp h)
 
 /-- **The union of the blown-up family is the inverse image of the union of the family**, as soon
 as the centre lies on a member. -/
-public theorem iUnion_support_blowupFamily [IsNoetherian W] (F : Finset W.IdealSheafData)
+public theorem iUnion_support_blowupFamily [AlgebraicGeometry.IsNoetherian W] (F : Finset W.IdealSheafData)
     (p : W) (hp : IsClosed ({p} : Set W)) (hpF : ∃ Y ∈ F, p ∈ (Y.support : Set W)) :
-    ⋃ A ∈ blowupFamily F p hp, (A.support : Set (blowUp (centerIdeal p hp))) =
-      (blowUpToBase (centerIdeal p hp)).base ⁻¹' ⋃ Y ∈ F, (Y.support : Set W) := by
+    ⋃ A ∈ blowupFamily F p hp, (A.support : Set (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp))) =
+      (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base ⁻¹' ⋃ Y ∈ F, (Y.support : Set W) := by
   classical
   ext q
   simp only [blowupFamily, Finset.mem_insert, Finset.mem_image, Set.mem_iUnion, Set.mem_preimage,
@@ -179,9 +179,9 @@ public theorem iUnion_support_blowupFamily [IsNoetherian W] (F : Finset W.IdealS
       rw [coe_support_exceptionalIdeal_centerIdeal, Set.mem_preimage,
         Set.mem_singleton_iff] at hqA
       exact ⟨Y, hY, by rwa [hqA]⟩
-    · exact ⟨Y, hY, transformIdeal_support_subset Y p hp hqA⟩
+    · exact ⟨Y, hY, AlgebraicGeometry.transformIdeal_support_subset Y p hp hqA⟩
   · rintro ⟨Y, hY, hqY⟩
-    by_cases hq : (blowUpToBase (centerIdeal p hp)).base q = p
+    by_cases hq : (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base q = p
     · refine ⟨_, Or.inl rfl, ?_⟩
       rwa [coe_support_exceptionalIdeal_centerIdeal]
     · exact ⟨_, Or.inr ⟨Y, hY, rfl⟩, (mem_support_transformIdeal_iff_of_ne Y p hp q hq).mpr hqY⟩
@@ -189,14 +189,14 @@ public theorem iUnion_support_blowupFamily [IsNoetherian W] (F : Finset W.IdealS
 /-! ### The generic point of a strict transform -/
 
 /-- The generic point of an integral closed subscheme lies in its support. -/
-private theorem genericPoint_mem_support (Y : W.IdealSheafData) [IsIntegral Y.subscheme] :
+private theorem genericPoint_mem_support (Y : W.IdealSheafData) [AlgebraicGeometry.IsIntegral Y.subscheme] :
     gen Y ∈ (Y.support : Set W) := by
   rw [← Y.range_subschemeι]
   exact ⟨_, rfl⟩
 
 /-- The generic point of an integral closed subscheme specializes to every point of its support. -/
 private theorem genericPoint_specializes_of_mem_support (Y : W.IdealSheafData)
-    [IsIntegral Y.subscheme] {x : W} (hx : x ∈ (Y.support : Set W)) : gen Y ⤳ x := by
+    [AlgebraicGeometry.IsIntegral Y.subscheme] {x : W} (hx : x ∈ (Y.support : Set W)) : gen Y ⤳ x := by
   rw [← Y.range_subschemeι] at hx
   obtain ⟨t, rfl⟩ := hx
   exact ((genericPoint_spec Y.subscheme).specializes (Set.mem_univ t)).map
@@ -204,49 +204,49 @@ private theorem genericPoint_specializes_of_mem_support (Y : W.IdealSheafData)
 
 /-- **The generic point of a strict transform lies over the generic point of the curve**, when
 the curve's generic point is not the centre. -/
-public theorem blowUpToBase_genericPoint_transformIdeal [IsNoetherian W] (Y : W.IdealSheafData)
-    [IsIntegral Y.subscheme] (p : W) (hp : IsClosed ({p} : Set W))
-    [IsIntegral (transformIdeal Y p hp).subscheme] (hgen : gen Y ≠ p) :
-    (blowUpToBase (centerIdeal p hp)).base (gen (transformIdeal Y p hp)) = gen Y := by
-  set b := blowUpToBase (centerIdeal p hp)
-  have hηsupp : gen Y ∉ ((centerIdeal p hp).support : Set W) := by
-    rwa [show ((centerIdeal p hp).support : Set W) = {p} from
+public theorem blowUpToBase_genericPoint_transformIdeal [AlgebraicGeometry.IsNoetherian W] (Y : W.IdealSheafData)
+    [AlgebraicGeometry.IsIntegral Y.subscheme] (p : W) (hp : IsClosed ({p} : Set W))
+    [AlgebraicGeometry.IsIntegral (AlgebraicGeometry.transformIdeal Y p hp).subscheme] (hgen : gen Y ≠ p) :
+    (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base (gen (AlgebraicGeometry.transformIdeal Y p hp)) = gen Y := by
+  set b := AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)
+  have hηsupp : gen Y ∉ ((AlgebraicGeometry.centerIdeal p hp).support : Set W) := by
+    rwa [show ((AlgebraicGeometry.centerIdeal p hp).support : Set W) = {p} from
       Scheme.IdealSheafData.coe_support_vanishingIdeal _]
-  obtain ⟨q₀, hq₀⟩ := exists_blowUpToBase_eq_of_notMem_support (centerIdeal p hp) hηsupp
-  have hq₀T : q₀ ∈ ((transformIdeal Y p hp).support : Set _) := by
+  obtain ⟨q₀, hq₀⟩ := AlgebraicGeometry.exists_blowUpToBase_eq_of_notMem_support (AlgebraicGeometry.centerIdeal p hp) hηsupp
+  have hq₀T : q₀ ∈ ((AlgebraicGeometry.transformIdeal Y p hp).support : Set _) := by
     refine (mem_support_transformIdeal_iff_of_ne Y p hp q₀ (by rwa [hq₀])).mpr ?_
     rw [hq₀]
     exact genericPoint_mem_support Y
-  have hspec₂ : b.base (gen (transformIdeal Y p hp)) ⤳ gen Y := by
+  have hspec₂ : b.base (gen (AlgebraicGeometry.transformIdeal Y p hp)) ⤳ gen Y := by
     rw [← hq₀]
     exact (genericPoint_specializes_of_mem_support _ hq₀T).map b.continuous
   exact (hspec₂.antisymm (genericPoint_specializes_of_mem_support Y
-    (transformIdeal_support_subset Y p hp (genericPoint_mem_support _)))).eq
+    (AlgebraicGeometry.transformIdeal_support_subset Y p hp (genericPoint_mem_support _)))).eq
 
 /-- **The strict transform of an integral effective Cartier divisor on a regular Noetherian
 surface is an effective Cartier divisor**, when it is integral and the centre is not the generic
 point of the divisor: its generic point lies off the exceptional fibre, over the generic point of
 the divisor, so has a one-dimensional local ring, and the local rings of the blowup are regular,
 hence factorial. -/
-public theorem isEffectiveCartierDivisor_transformIdeal [IsNoetherian W]
+public theorem isEffectiveCartierDivisor_transformIdeal [AlgebraicGeometry.IsNoetherian W]
     (hW : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2)
     {Y : W.IdealSheafData} (hY : IsConfigCurve Y) (p : W) (hp : IsClosed ({p} : Set W))
-    [IsIntegral (transformIdeal Y p hp).subscheme] (hgen : (letI := hY.isIntegral; gen Y) ≠ p) :
-    IsEffectiveCartierDivisor (transformIdeal Y p hp) := by
+    [AlgebraicGeometry.IsIntegral (AlgebraicGeometry.transformIdeal Y p hp).subscheme] (hgen : (letI := hY.isIntegral; gen Y) ≠ p) :
+    IsEffectiveCartierDivisor (AlgebraicGeometry.transformIdeal Y p hp) := by
   have := hY.isIntegral
-  have : IsNoetherian (blowUp (centerIdeal p hp)) := isNoetherian_blowUp _
-  have hreg : AlgebraicGeometry.IsRegular (blowUp (centerIdeal p hp)) :=
-    (isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton W hW hdim p hp).1
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)) := isNoetherian_blowUp _
+  have hreg : AlgebraicGeometry.IsRegular (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)) :=
+    (AlgebraicGeometry.isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton W hW hdim p hp).1
   have hbase := blowUpToBase_genericPoint_transformIdeal Y p hp hgen
-  have : IsIso ((blowUpToBase (centerIdeal p hp)).stalkMap (gen (transformIdeal Y p hp))) :=
-    isIso_stalkMap_blowUpToBase_of_ne (centerIdeal p hp) p (coe_support_centerIdeal p hp) _
+  have : IsIso ((AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).stalkMap (gen (AlgebraicGeometry.transformIdeal Y p hp))) :=
+    isIso_stalkMap_blowUpToBase_of_ne (AlgebraicGeometry.centerIdeal p hp) p (coe_support_centerIdeal p hp) _
       (by rwa [hbase])
-  have hstalk : ringKrullDim ((blowUp (centerIdeal p hp)).presheaf.stalk
-      (gen (transformIdeal Y p hp))) = 1 := by
-    rw [← ringKrullDim_eq_of_ringEquiv (asIso ((blowUpToBase (centerIdeal p hp)).stalkMap
-      (gen (transformIdeal Y p hp)))).commRingCatIsoToRingEquiv, hbase]
+  have hstalk : ringKrullDim ((AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)).presheaf.stalk
+      (gen (AlgebraicGeometry.transformIdeal Y p hp))) = 1 := by
+    rw [← ringKrullDim_eq_of_ringEquiv (asIso ((AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).stalkMap
+      (gen (AlgebraicGeometry.transformIdeal Y p hp)))).commRingCatIsoToRingEquiv, hbase]
     exact ringKrullDim_stalk_genericPoint_of_isConfigCurve hY
-  refine isEffectiveCartierDivisor_of_codimension_one_of_uniqueFactorizationMonoid _ ?_
+  refine AlgebraicGeometry.isEffectiveCartierDivisor_of_codimension_one_of_uniqueFactorizationMonoid _ ?_
     fun x _ => by
       have := AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hreg x
       exact IsRegularLocalRing.uniqueFactorizationMonoid _
@@ -261,69 +261,69 @@ centre, a curve is one-dimensional and its strict transform is the blowup of it 
 which is regular if the curve is ([Stacks, Tag 0BI7] part (1)) and resolvable if the curve is
 (condition (3) of [Stacks, Tag 0BI4] passes to a blowup); off the centre the strict transform is
 isomorphic to the curve. -/
-public theorem isConfigCurve_transformIdeal [IsNoetherian W] (hW : AlgebraicGeometry.IsRegular W)
+public theorem isConfigCurve_transformIdeal [AlgebraicGeometry.IsNoetherian W] (hW : AlgebraicGeometry.IsRegular W)
     (hdim : topologicalKrullDim W = 2) {Y : W.IdealSheafData} (hY : IsConfigCurve Y) (p : W)
     (hp : IsClosed ({p} : Set W)) (hgen : (letI := hY.isIntegral; gen Y) ≠ p)
     (hdimY : p ∈ (Y.support : Set W) → topologicalKrullDim Y.subscheme = 1) :
-    IsConfigCurve (transformIdeal Y p hp) := by
+    IsConfigCurve (AlgebraicGeometry.transformIdeal Y p hp) := by
   have := hY.isIntegral
-  have key : IsIntegral (transformIdeal Y p hp).subscheme ∧
-      (AlgebraicGeometry.IsRegular (transformIdeal Y p hp).subscheme ∨
-        (topologicalKrullDim (transformIdeal Y p hp).subscheme = 1 ∧
-          IsResolvable (transformIdeal Y p hp))) := by
+  have key : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.transformIdeal Y p hp).subscheme ∧
+      (AlgebraicGeometry.IsRegular (AlgebraicGeometry.transformIdeal Y p hp).subscheme ∨
+        (topologicalKrullDim (AlgebraicGeometry.transformIdeal Y p hp).subscheme = 1 ∧
+          IsResolvable (AlgebraicGeometry.transformIdeal Y p hp))) := by
     by_cases hpY : p ∈ (Y.support : Set W)
     · have hd := hdimY hpY
-      obtain ⟨hint, hd₁⟩ := transformIdeal_integral_curve Y hd p hp
+      obtain ⟨hint, hd₁⟩ := AlgebraicGeometry.transformIdeal_integral_curve Y hd p hp
       refine ⟨hint, ?_⟩
       rcases hY.isRegular_or with hr | ⟨-, hres⟩
-      · exact Or.inl (transformIdeal_regular_curve Y hd hr p hp).2.2
+      · exact Or.inl (AlgebraicGeometry.transformIdeal_regular_curve Y hd hr p hp).2.2
       · exact Or.inr ⟨hd₁,
-          exists_pointBlowupChain_isRegular_transformIdeal Y inferInstance hd hres p hp⟩
-    · have hiso := transformToCurve_isIso_of_notMem_support Y p hp hpY
-      obtain ⟨e⟩ := nonempty_transformIdeal_subscheme_iso_self Y p hp hiso
+          AlgebraicGeometry.exists_pointBlowupChain_isRegular_transformIdeal Y inferInstance hd hres p hp⟩
+    · have hiso := AlgebraicGeometry.transformToCurve_isIso_of_notMem_support Y p hp hpY
+      obtain ⟨e⟩ := AlgebraicGeometry.nonempty_transformIdeal_subscheme_iso_self Y p hp hiso
       refine ⟨IsIntegral.of_isIso e.inv, ?_⟩
       rcases hY.isRegular_or with hr | ⟨hd, hres⟩
-      · exact Or.inl (isRegular_of_isIso e.hom hr)
-      · exact Or.inr ⟨(topologicalKrullDim_eq_of_iso e).trans hd,
-          exists_pointBlowupChain_isRegular_transformIdeal Y inferInstance hd hres p hp⟩
+      · exact Or.inl (AlgebraicGeometry.isRegular_of_isIso e.hom hr)
+      · exact Or.inr ⟨(AlgebraicGeometry.topologicalKrullDim_eq_of_iso e).trans hd,
+          AlgebraicGeometry.exists_pointBlowupChain_isRegular_transformIdeal Y inferInstance hd hres p hp⟩
   have := key.1
   exact ⟨key.1, isEffectiveCartierDivisor_transformIdeal hW hdim hY p hp hgen, key.2⟩
 
 /-- The image under the blowup of the support of the strict transform of a configuration curve is
 the support of the curve. -/
-public theorem image_support_transformIdeal [IsNoetherian W] {Y : W.IdealSheafData}
+public theorem image_support_transformIdeal [AlgebraicGeometry.IsNoetherian W] {Y : W.IdealSheafData}
     (hY : IsConfigCurve Y) (p : W) (hp : IsClosed ({p} : Set W))
     (hdimY : p ∈ (Y.support : Set W) → topologicalKrullDim Y.subscheme = 1) :
-    (blowUpToBase (centerIdeal p hp)).base '' ((transformIdeal Y p hp).support : Set _) =
+    (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base '' ((AlgebraicGeometry.transformIdeal Y p hp).support : Set _) =
       (Y.support : Set W) := by
   have := hY.isIntegral
-  refine image_transformIdeal_support_eq Y p hp ?_
+  refine AlgebraicGeometry.image_transformIdeal_support_eq Y p hp ?_
   by_cases hpY : p ∈ (Y.support : Set W)
-  · exact surjective_transformToCurve Y (hdimY hpY) p hp
-  · have := transformToCurve_isIso_of_notMem_support Y p hp hpY
-    exact (transformToCurve Y p hp).homeomorph.surjective
+  · exact AlgebraicGeometry.surjective_transformToCurve Y (hdimY hpY) p hp
+  · have := AlgebraicGeometry.transformToCurve_isIso_of_notMem_support Y p hp hpY
+    exact (AlgebraicGeometry.transformToCurve Y p hp).homeomorph.surjective
 
 /-- **Distinct configuration curves have distinct strict transforms.** -/
-public theorem injOn_transformIdeal [IsNoetherian W] (F : Finset W.IdealSheafData)
+public theorem injOn_transformIdeal [AlgebraicGeometry.IsNoetherian W] (F : Finset W.IdealSheafData)
     (hF : ∀ Y ∈ F, IsConfigCurve Y) (p : W) (hp : IsClosed ({p} : Set W))
     (hdimF : ∀ Y ∈ F, p ∈ (Y.support : Set W) → topologicalKrullDim Y.subscheme = 1) :
-    Set.InjOn (fun Y => transformIdeal Y p hp) (F : Set W.IdealSheafData) := by
+    Set.InjOn (fun Y => AlgebraicGeometry.transformIdeal Y p hp) (F : Set W.IdealSheafData) := by
   intro Y hY Y' hY' heq
   have := (hF Y hY).isIntegral
   have := (hF Y' hY').isIntegral
-  refine eq_of_support_eq Y Y' (SetLike.coe_injective ?_)
+  refine AlgebraicGeometry.eq_of_support_eq Y Y' (SetLike.coe_injective ?_)
   rw [← image_support_transformIdeal (hF Y hY) p hp (hdimF Y hY),
     ← image_support_transformIdeal (hF Y' hY') p hp (hdimF Y' hY')]
-  exact congrArg (fun A : (blowUp (centerIdeal p hp)).IdealSheafData =>
-    (blowUpToBase (centerIdeal p hp)).base '' (A.support : Set _)) heq
+  exact congrArg (fun A : (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)).IdealSheafData =>
+    (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base '' (A.support : Set _)) heq
 
 /-- **No strict transform of a configuration curve is the exceptional divisor**, as long as the
 centre is not the generic point of the curve. -/
-public theorem transformIdeal_ne_exceptionalIdeal [IsNoetherian W] {Y : W.IdealSheafData}
+public theorem transformIdeal_ne_exceptionalIdeal [AlgebraicGeometry.IsNoetherian W] {Y : W.IdealSheafData}
     (hY : IsConfigCurve Y) (p : W) (hp : IsClosed ({p} : Set W))
     (hgen : (letI := hY.isIntegral; gen Y) ≠ p)
     (hdimY : p ∈ (Y.support : Set W) → topologicalKrullDim Y.subscheme = 1) :
-    transformIdeal Y p hp ≠ exceptionalIdeal (centerIdeal p hp) := by
+    AlgebraicGeometry.transformIdeal Y p hp ≠ AlgebraicGeometry.exceptionalIdeal (AlgebraicGeometry.centerIdeal p hp) := by
   have := hY.isIntegral
   intro h
   have himage := image_support_transformIdeal hY p hp hdimY
@@ -335,7 +335,7 @@ public theorem transformIdeal_ne_exceptionalIdeal [IsNoetherian W] {Y : W.IdealS
 
 open scoped Classical in
 /-- The blown-up family has one more member than the family. -/
-public theorem card_blowupFamily [IsNoetherian W] (F : Finset W.IdealSheafData)
+public theorem card_blowupFamily [AlgebraicGeometry.IsNoetherian W] (F : Finset W.IdealSheafData)
     (hF : ∀ Y ∈ F, IsConfigCurve Y) (p : W) (hp : IsClosed ({p} : Set W))
     (hgenF : ∀ Y (hY : Y ∈ F), (letI := (hF Y hY).isIntegral; gen Y) ≠ p)
     (hdimF : ∀ Y ∈ F, p ∈ (Y.support : Set W) → topologicalKrullDim Y.subscheme = 1) :
@@ -346,17 +346,17 @@ public theorem card_blowupFamily [IsNoetherian W] (F : Finset W.IdealSheafData)
   exact fun Y hY => transformIdeal_ne_exceptionalIdeal (hF Y hY) p hp (hgenF Y hY) (hdimF Y hY)
 
 /-- The strict transform of a regular configuration curve is regular. -/
-public theorem isRegular_transformIdeal [IsNoetherian W] {Y : W.IdealSheafData}
+public theorem isRegular_transformIdeal [AlgebraicGeometry.IsNoetherian W] {Y : W.IdealSheafData}
     (hY : IsConfigCurve Y) (hreg : AlgebraicGeometry.IsRegular Y.subscheme) (p : W)
     (hp : IsClosed ({p} : Set W))
     (hdimY : p ∈ (Y.support : Set W) → topologicalKrullDim Y.subscheme = 1) :
-    AlgebraicGeometry.IsRegular (transformIdeal Y p hp).subscheme := by
+    AlgebraicGeometry.IsRegular (AlgebraicGeometry.transformIdeal Y p hp).subscheme := by
   have := hY.isIntegral
   by_cases hpY : p ∈ (Y.support : Set W)
-  · exact (transformIdeal_regular_curve Y (hdimY hpY) hreg p hp).2.2
-  · have hiso := transformToCurve_isIso_of_notMem_support Y p hp hpY
-    obtain ⟨e⟩ := nonempty_transformIdeal_subscheme_iso_self Y p hp hiso
-    exact isRegular_of_isIso e.hom hreg
+  · exact (AlgebraicGeometry.transformIdeal_regular_curve Y (hdimY hpY) hreg p hp).2.2
+  · have hiso := AlgebraicGeometry.transformToCurve_isIso_of_notMem_support Y p hp hpY
+    obtain ⟨e⟩ := AlgebraicGeometry.nonempty_transformIdeal_subscheme_iso_self Y p hp hiso
+    exact AlgebraicGeometry.isRegular_of_isIso e.hom hreg
 
 /-- The generic point of a configuration curve is not a point with two-dimensional local ring. -/
 public theorem genericPoint_ne_of_ringKrullDim_eq_two [IsLocallyNoetherian W]
@@ -371,12 +371,12 @@ public theorem genericPoint_ne_of_ringKrullDim_eq_two [IsLocallyNoetherian W]
 /-- **One blowup at a closed point with two-dimensional local ring carries a family of
 configuration curves to a family of configuration curves**: the strict transforms of the members
 together with the exceptional divisor. -/
-public theorem isConfigCurve_of_mem_blowupFamily [IsNoetherian W]
+public theorem isConfigCurve_of_mem_blowupFamily [AlgebraicGeometry.IsNoetherian W]
     (hW : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2)
     (F : Finset W.IdealSheafData) (hF : ∀ Y ∈ F, IsConfigCurve Y) (p : W)
     (hp : IsClosed ({p} : Set W)) (hpdim : ringKrullDim (W.presheaf.stalk p) = 2)
     (hdimF : ∀ Y ∈ F, p ∈ (Y.support : Set W) → topologicalKrullDim Y.subscheme = 1)
-    (A : (blowUp (centerIdeal p hp)).IdealSheafData) (hA : A ∈ blowupFamily F p hp) :
+    (A : (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)).IdealSheafData) (hA : A ∈ blowupFamily F p hp) :
     IsConfigCurve A := by
   classical
   rw [blowupFamily, Finset.mem_insert, Finset.mem_image] at hA
@@ -387,14 +387,14 @@ public theorem isConfigCurve_of_mem_blowupFamily [IsNoetherian W]
 
 /-- After one blowup at a closed point with two-dimensional local ring, every member of the
 blown-up family which is not regular is the strict transform of a member which is not regular. -/
-public theorem mem_image_of_not_isRegular_of_mem_blowupFamily [IsNoetherian W]
+public theorem mem_image_of_not_isRegular_of_mem_blowupFamily [AlgebraicGeometry.IsNoetherian W]
     (hW : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2)
     (F : Finset W.IdealSheafData) (hF : ∀ Y ∈ F, IsConfigCurve Y) (p : W)
     (hp : IsClosed ({p} : Set W)) (hpdim : ringKrullDim (W.presheaf.stalk p) = 2)
     (hdimF : ∀ Y ∈ F, p ∈ (Y.support : Set W) → topologicalKrullDim Y.subscheme = 1)
-    (A : (blowUp (centerIdeal p hp)).IdealSheafData) (hA : A ∈ blowupFamily F p hp)
+    (A : (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)).IdealSheafData) (hA : A ∈ blowupFamily F p hp)
     (hAreg : ¬ AlgebraicGeometry.IsRegular A.subscheme) :
-    ∃ Y ∈ F, ¬ AlgebraicGeometry.IsRegular Y.subscheme ∧ transformIdeal Y p hp = A := by
+    ∃ Y ∈ F, ¬ AlgebraicGeometry.IsRegular Y.subscheme ∧ AlgebraicGeometry.transformIdeal Y p hp = A := by
   classical
   rw [blowupFamily, Finset.mem_insert, Finset.mem_image] at hA
   rcases hA with rfl | ⟨Y, hY, rfl⟩

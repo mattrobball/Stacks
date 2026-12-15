@@ -27,15 +27,17 @@ Let `F` be an algebraic space over the spectrum of a field `k` in the big fppf s
 * [Stacks Project, Lemma 06LW](https://stacks.math.columbia.edu/tag/06LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -50,16 +52,16 @@ local instance (priority := high) hasPullback_presheaf_fibreBaseChangeFlat
 
 /-- A morphism of the big fppf site whose target is the spectrum of a field is flat as a morphism
 of schemes. -/
-theorem flat_map_of_field_target {k : Type u} [Field k] (hk : B.Contains (Spec (.of k)))
-    (b : Spec (.of k) ⟶ S) {T' : BigFppfOver B S hS}
+theorem flat_map_of_field_target {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (b : AlgebraicGeometry.Spec (.of k) ⟶ S) {T' : BigFppfOver B S hS}
     (c : T' ⟶ (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS) : BigFppfOver B S hS)) :
     _root_.AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map c) := by
   have : Subsingleton ((BigFppfOver.toScheme B S hS).obj
       (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS) : BigFppfOver B S hS)) :=
-    inferInstanceAs (Subsingleton (Spec (.of k)))
-  have : IsIntegral ((BigFppfOver.toScheme B S hS).obj
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (.of k)))
+  have : AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj
       (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS) : BigFppfOver B S hS)) :=
-    inferInstanceAs (IsIntegral (Spec (.of k)))
+    inferInstanceAs (AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (.of k)))
   infer_instance
 
 /-- Let `F` be an algebraic space over the spectrum of a field `k` in the site, by a morphism `π`,
@@ -67,14 +69,14 @@ and let `c : T' ⟶ Spec k` be any morphism of the site. Then the projection
 `F ×_{Spec k} T' ⟶ F` is flat. -/
 theorem isFlat_pullback_fst_yoneda_map_of_field
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (π : F ⟶ yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)))
     {T' : BigFppfOver B S hS}
     (c : T' ⟶ (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS) : BigFppfOver B S hS)) :
     IsFlat B S hS (pullback.fst π (yoneda.map c)) := by
   have hc : IsFlat B S hS (yoneda.map c) :=
     (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
-      _root_.AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget c).mpr
+      Flat.isEtaleLocalOnSourceAndTarget c).mpr
       (flat_map_of_field_target B S hS hk b c)
   let Fs : AlgebraicSpaces B S hS := ⟨F, hF⟩
   let Ts : AlgebraicSpaces B S hS :=
@@ -92,11 +94,11 @@ and let `c : T' ⟶ Spec k` be any morphism of the site. Then the projection
 `F ×_{Spec k} T' ⟶ F` is flat at every point of its source. -/
 theorem isFlatAt_pullback_fst_yoneda_map_of_field
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (π : F ⟶ yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)))
     {T' : BigFppfOver B S hS}
     (c : T' ⟶ (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS) : BigFppfOver B S hS))
-    (w : points B S hS (pullback π (yoneda.map c))) :
+    (w : points B S hS (Limits.pullback π (yoneda.map c))) :
     IsFlatAt B S hS (pullback.fst π (yoneda.map c)) w :=
   (isFlat_iff_forall_isFlatAt B S hS (pullback.fst π (yoneda.map c))).mp
     (isFlat_pullback_fst_yoneda_map_of_field B S hS hF hk b π c) w
@@ -104,3 +106,4 @@ theorem isFlatAt_pullback_fst_yoneda_map_of_field
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -23,10 +23,11 @@ pairing of Tag 03VM represents `RΓ^Gal(X, ℋom_ℤ(ℱ_M, ℱ_μ))`.
   `AlgebraicGeometry.etaleHomOpRepresentationFunctor` at the point below `y`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
 open Stacks.AbelianInternalHom Stacks.ConstantSheaf
 
 universe w₁ w₂ w₃ w₄ u
@@ -141,3 +142,4 @@ def galoisHomOpECyclotomicDerivedIso [ConnectedSpace X.obj]
 end AlgebraicGeometry
 
 end
+end Stacks

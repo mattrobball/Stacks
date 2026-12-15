@@ -36,9 +36,11 @@ form an ℓ-adic sheaf.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Abelian
 
-open CategoryTheory Limits Preadditive
+open CategoryTheory _root_.CategoryTheory Limits Preadditive
 
 variable {C : Type*} [Category* C] [Abelian C] {ℓ : ℕ}
 
@@ -240,3 +242,4 @@ theorem PowExact.of_map {D : Type*} [Category* D] [Abelian D] (G : C ⥤ D) [G.A
     (by simp [G.map_nsmul]) (by simp [G.map_nsmul])
 
 end CategoryTheory.Abelian
+end Stacks

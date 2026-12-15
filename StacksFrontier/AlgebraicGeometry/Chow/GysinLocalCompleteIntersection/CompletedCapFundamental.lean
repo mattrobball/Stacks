@@ -107,16 +107,16 @@ preserve "capping the fundamental class to a fundamental class" at the identity 
 theorem bivariantClassComponentCongr_cap_fundamentalChowClass (C : ChowSituation.{u})
     {W Z : Scheme.{u}} [LocallyConnectedSpace Z] (sW : W ⟶ C.S) [LocallyOfFiniteType sW]
     (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] {j₁ j₂ : _root_.ConnectedComponents Z}
-    (hj : j₁ = j₂) (u₁ : W ⟶ (Z.connectedComponentOpens j₁ : Scheme.{u})) [LocallyOfFiniteType u₁]
-    (u₂ : W ⟶ (Z.connectedComponentOpens j₂ : Scheme.{u})) [LocallyOfFiniteType u₂]
-    (hu : u₁ ≍ u₂) (h₁ : u₁ ≫ ((Z.connectedComponentOpens j₁).ι ≫ sZ) = sW)
-    (h₂ : u₂ ≫ ((Z.connectedComponentOpens j₂).ι ≫ sZ) = sW) (n : ℤ)
-    (c : BivariantClass C (gysinSystemOfInvertible C) sW ((Z.connectedComponentOpens j₁).ι ≫ sZ)
+    (hj : j₁ = j₂) (u₁ : W ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₁) : Scheme.{u})) [LocallyOfFiniteType u₁]
+    (u₂ : W ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₂) : Scheme.{u})) [LocallyOfFiniteType u₂]
+    (hu : u₁ ≍ u₂) (h₁ : u₁ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₁)).ι ≫ sZ) = sW)
+    (h₂ : u₂ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₂)).ι ≫ sZ) = sW) (n : ℤ)
+    (c : BivariantClass C (gysinSystemOfInvertible C) sW (((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₁)).ι ≫ sZ)
       u₁ h₁ n) (m : ℤ)
-    (h : c.cap (𝟙 _) m (fundamentalChowClass C (𝟙 _ ≫ ((Z.connectedComponentOpens j₁).ι ≫ sZ)) m) =
+    (h : c.cap (𝟙 _) m (fundamentalChowClass C (𝟙 _ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₁)).ι ≫ sZ)) m) =
       fundamentalChowClass C (pullback.fst u₁ (𝟙 _) ≫ sW) (m - n)) :
     (bivariantClassComponentCongr C (gysinSystemOfInvertible C) sW sZ hj u₁ u₂ hu h₁ h₂ n c).cap
-        (𝟙 _) m (fundamentalChowClass C (𝟙 _ ≫ ((Z.connectedComponentOpens j₂).ι ≫ sZ)) m) =
+        (𝟙 _) m (fundamentalChowClass C (𝟙 _ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₂)).ι ≫ sZ)) m) =
       fundamentalChowClass C (pullback.fst u₂ (𝟙 _) ≫ sW) (m - n) := by
   subst hj
   obtain rfl := eq_of_heq hu

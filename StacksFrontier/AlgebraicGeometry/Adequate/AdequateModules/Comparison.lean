@@ -45,41 +45,41 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-! ### The small Zariski site inside the size-bounded schemes over the base -/
 
 /-- An open subscheme of a size-bounded scheme is size bounded, its open immersion being a
 monomorphism which is locally of finite presentation. -/
-public theorem opensBelow_mem {κ : Cardinal.{u}} (hS : schemeSizeBelow κ S) (U : S.Opens) :
-    schemeSizeBelow κ (U : Scheme.{u}) :=
-  Scheme.size_lt_of_isOpenImmersion U.ι hS
+public theorem opensBelow_mem {κ : Cardinal.{u}} (hS : AlgebraicGeometry.schemeSizeBelow κ S) (U : S.Opens) :
+    AlgebraicGeometry.schemeSizeBelow κ (U : Scheme.{u}) :=
+  AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion U.ι hS
 
 /-- An open of `S` as a size-bounded scheme over `S`, via its open immersion. -/
 @[implicit_reducible]
-public def opensBelowObj {κ : Cardinal.{u}} (hS : schemeSizeBelow κ S) (U : S.Opens) :
-    Over (⟨S, hS⟩ : SchemeBelow κ) :=
+public def opensBelowObj {κ : Cardinal.{u}} (hS : AlgebraicGeometry.schemeSizeBelow κ S) (U : S.Opens) :
+    Over (⟨S, hS⟩ : AlgebraicGeometry.SchemeBelow κ) :=
   Over.mk (ObjectProperty.homMk
-    (X := (⟨(U : Scheme.{u}), opensBelow_mem hS U⟩ : SchemeBelow κ)) U.ι)
+    (X := (⟨(U : Scheme.{u}), opensBelow_mem hS U⟩ : AlgebraicGeometry.SchemeBelow κ)) U.ι)
 
 /-- The inclusion of one open of `S` into a larger one, as a morphism of size-bounded schemes
 over `S`. -/
 @[implicit_reducible]
-public noncomputable def opensBelowHom {κ : Cardinal.{u}} (hS : schemeSizeBelow κ S)
+public noncomputable def opensBelowHom {κ : Cardinal.{u}} (hS : AlgebraicGeometry.schemeSizeBelow κ S)
     {U V : S.Opens} (h : U ≤ V) : opensBelowObj hS U ⟶ opensBelowObj hS V :=
   Over.homMk (ObjectProperty.homMk
-      (X := (⟨(U : Scheme.{u}), opensBelow_mem hS U⟩ : SchemeBelow κ))
-      (Y := (⟨(V : Scheme.{u}), opensBelow_mem hS V⟩ : SchemeBelow κ)) (S.homOfLE h))
+      (X := (⟨(U : Scheme.{u}), opensBelow_mem hS U⟩ : AlgebraicGeometry.SchemeBelow κ))
+      (Y := (⟨(V : Scheme.{u}), opensBelow_mem hS V⟩ : AlgebraicGeometry.SchemeBelow κ)) (S.homOfLE h))
     (ObjectProperty.hom_ext _ (S.homOfLE_ι h))
 
 /-- The underlying morphism of schemes of `opensBelowHom` is the inclusion of opens. -/
 @[simp]
-public theorem opensBelowHom_left_hom {κ : Cardinal.{u}} (hS : schemeSizeBelow κ S)
+public theorem opensBelowHom_left_hom {κ : Cardinal.{u}} (hS : AlgebraicGeometry.schemeSizeBelow κ S)
     {U V : S.Opens} (h : U ≤ V) : (opensBelowHom hS h).left.hom = S.homOfLE h := rfl
 
 /-- The small Zariski site of `S` inside the size-bounded schemes over `S`. -/
-public noncomputable def opensBelowToOver {κ : Cardinal.{u}} (hS : schemeSizeBelow κ S) :
-    S.Opens ⥤ Over (⟨S, hS⟩ : SchemeBelow κ) where
+public noncomputable def opensBelowToOver {κ : Cardinal.{u}} (hS : AlgebraicGeometry.schemeSizeBelow κ S) :
+    S.Opens ⥤ Over (⟨S, hS⟩ : AlgebraicGeometry.SchemeBelow κ) where
   obj U := opensBelowObj hS U
   map {_ _} h := opensBelowHom hS (leOfHom h)
   map_id U := by
@@ -103,20 +103,20 @@ public noncomputable abbrev BigSite.opensToBig (B : BigSite τ S) : S.Opens ⥤ 
 is the constructor of [Stacks, Tag 06VG] for `τ = fppf`, with no hypothesis: the sheaf
 condition of [Stacks, Tag 03DU] for the localized fppf topology is
 `AlgebraicGeometry.BigFppfOver.structure_isSheaf`. -/
-public noncomputable def BigSite.ofBigFppfSite (B : BigFppfSite.{u}) (S : Scheme.{u})
+public noncomputable def BigSite.ofBigFppfSite (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) : BigSite .fppf S :=
-  BigSite.ofFppf B S hS (BigFppfOver.structure_isSheaf B S hS)
+  BigSite.ofFppf B S hS (AlgebraicGeometry.BigFppfOver.structure_isSheaf B S hS)
 
 /-- The cutoff of `BigSite.ofBigFppfSite` is that of the chosen big fppf site of schemes. -/
 @[simp]
-public theorem BigSite.ofBigFppfSite_cutoff (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem BigSite.ofBigFppfSite_cutoff (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) : (BigSite.ofBigFppfSite B S hS).cutoff = B.cutoff := rfl
 
 /-- The topology of `BigSite.ofBigFppfSite` is the localized fppf topology. -/
 @[simp]
-public theorem BigSite.ofBigFppfSite_topology (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem BigSite.ofBigFppfSite_topology (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) :
-    (BigSite.ofBigFppfSite B S hS).topology = BigFppfOver.topology B S hS := rfl
+    (BigSite.ofBigFppfSite B S hS).topology = AlgebraicGeometry.BigFppfOver.topology B S hS := rfl
 
 end Stacks.Adequate
 

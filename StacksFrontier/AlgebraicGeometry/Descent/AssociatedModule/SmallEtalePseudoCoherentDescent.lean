@@ -71,6 +71,7 @@ the implication from the étale side to the Zariski side and assembles the equiv
 * [Stacks Project, Tag 09VA](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasDerivedCategory_smallEtaleRingedSite
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
@@ -86,13 +87,14 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
 
 universe u d d' dz de
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Sheafification on the slices of the small étale ringed site -/
 
@@ -226,7 +228,7 @@ public noncomputable def opensExtendComplex (V : S.Opens)
 to `K`. -/
 public noncomputable def opensExtendComplexIso (V : S.Opens)
     (K : CochainComplex (SheafOfModules.{u} (S.ringCatSheaf.over V)) ℤ) :
-    S.zariskiRingedSite.restrictComplex (opensExtendComplex S V K) V ≅ K :=
+    (AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex (opensExtendComplex S V K) V ≅ K :=
   (Functor.mapHomologicalComplexCompIso (opensRestrictionSectionIso S V)
       (ComplexShape.up ℤ) ≪≫
     Functor.mapHomologicalComplexIdIso _ (ComplexShape.up ℤ)).app K
@@ -237,7 +239,7 @@ public noncomputable def opensExtendComplexIso (V : S.Opens)
 its cohomology. -/
 public noncomputable def restrictComplexHomologyIso (V : S.Opens)
     (𝒦 : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ) (j : ℤ) :
-    (S.zariskiRingedSite.restrictComplex 𝒦 V).homology j ≅ (𝒦.homology j).over V :=
+    ((AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒦 V).homology j ≅ (𝒦.homology j).over V :=
   have : PreservesFiniteLimits (SheafOfModules.overFunctor.{u} S.ringCatSheaf V) :=
     Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits V
   have : PreservesFiniteColimits (SheafOfModules.overFunctor.{u} S.ringCatSheaf V) :=
@@ -272,7 +274,7 @@ variable [HasDerivedCategory.{d} (SheafOfModules.{u} S.ringCatSheaf)]
 `AlgebraicGeometry.RingedSite.ringSheaf` spelling of the localized ringed site. -/
 local instance zariskiOverHasDerivedCategory (W : S.Opens) :
     HasDerivedCategory.{dz} (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (S.zariskiRingedSite.over W).O)) :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf ((AlgebraicGeometry.Scheme.zariskiRingedSite S).over W).O)) :=
   hZar W
 
 /-- The derived-category model of an étale slice, at the
@@ -294,9 +296,9 @@ local instance smallEtaleRingSheafOverHasDerivedCategory :
 /-- The derived-category models of the slices of the small Zariski ringed site, at the
 `AlgebraicGeometry.RingedSite.ringSheaf` spelling of its structure sheaf. -/
 local instance zariskiRingSheafOverHasDerivedCategory :
-    ∀ V : S.zariskiRingedSite.C, HasDerivedCategory.{dz}
+    ∀ V : (AlgebraicGeometry.Scheme.zariskiRingedSite S).C, HasDerivedCategory.{dz}
       (SheafOfModules.{u}
-        ((Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O).over V)) :=
+        ((Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O).over V)) :=
   fun V => hZar V
 
 /-- The complex `ε_V^*K` of
@@ -315,22 +317,22 @@ omit [HasDerivedCategory.{d} (SheafOfModules.{u} S.ringCatSheaf)]
 vanishes on `V` above `b`, then `H^b(𝒦)|_V` is of finite type. -/
 public theorem isFiniteType_homology_over_of_sliceEtaleClause (V : S.Opens)
     (𝒦 : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ) (m b : ℤ) (hmb : m ≤ b)
-    (hét : SliceEtaleClause B S hS V (S.zariskiRingedSite.restrictComplex 𝒦 V) m)
+    (hét : SliceEtaleClause B S hS V ((AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒦 V) m)
     (hvanish : ∀ j : ℤ, b < j → IsZero ((𝒦.homology j).over V)) :
     SheafOfModules.IsFiniteType ((𝒦.homology b).over V) := by
   set F := sliceAssociatedModule B S hS V
   set L := (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-    (S.zariskiRingedSite.restrictComplex 𝒦 V)
+    ((AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒦 V)
   have : F.PreservesHomology := Functor.preservesHomologyOfExact F
   have hLhom : ∀ j : ℤ, L.homology j ≅ F.obj ((𝒦.homology j).over V) := fun j =>
     @ShortComplex.mapHomologyIso _ _ _ _ _ _
-      ((S.zariskiRingedSite.restrictComplex 𝒦 V :
+      (((AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒦 V :
         CochainComplex (SheafOfModules.{u} (S.ringCatSheaf.over V)) ℤ).sc j) F
       (Functor.preservesZeroMorphisms_of_additive F)
       inferInstance inferInstance
       (@Functor.PreservesHomology.preservesLeftHomologyOf _ _ _ _ _ _ F
         (Functor.preservesZeroMorphisms_of_additive F)
-        ((S.zariskiRingedSite.restrictComplex 𝒦 V :
+        (((AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒦 V :
           CochainComplex (SheafOfModules.{u} (S.ringCatSheaf.over V)) ℤ).sc j)
         ‹F.PreservesHomology›) ≪≫
       F.mapIso (restrictComplexHomologyIso S V 𝒦 j)
@@ -363,22 +365,22 @@ site of `W`, and that the cohomology of `𝒦` vanishes on `V` above `m + k`. Th
 public theorem isPseudoCoherentFrom_over_of_gap (k : ℕ) :
     ∀ (m : ℤ) (V : S.Opens) (𝒦 : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ),
       (∀ W : S.Opens, W ≤ V →
-        SliceEtaleClause B S hS W (S.zariskiRingedSite.restrictComplex 𝒦 W) m) →
+        SliceEtaleClause B S hS W ((AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒦 W) m) →
       (∀ j : ℤ, m + (k : ℤ) < j → IsZero ((𝒦.homology j).over V)) →
-      (S.zariskiRingedSite.over V).IsPseudoCoherentFrom
-        (DerivedCategory.Q.obj (S.zariskiRingedSite.restrictComplex 𝒦 V)) m := by
+      ((AlgebraicGeometry.Scheme.zariskiRingedSite S).over V).IsPseudoCoherentFrom
+        (DerivedCategory.Q.obj ((AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒦 V)) m := by
   have : ∀ {C : Type u} [Category.{u} C] (J : GrothendieckTopology C),
-      HasSheafify J AddCommGrpCat.{u} := fun J => J.hasSheafify_addCommGrpCat_diagonal
+      HasSheafify J AddCommGrpCat.{u} := fun J => (CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal J)
   have : ∀ {C : Type u} [Category.{u} C] (J : GrothendieckTopology C),
       J.WEqualsLocallyBijective AddCommGrpCat.{u} := fun J =>
-    J.wEqualsLocallyBijective_addCommGrpCat_diagonal
+    (CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal J)
   have hpc : ∀ (V : S.Opens) (𝒦 : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ) (m b : ℤ),
-      m ≤ b → SliceEtaleClause B S hS V (S.zariskiRingedSite.restrictComplex 𝒦 V) m →
+      m ≤ b → SliceEtaleClause B S hS V ((AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒦 V) m →
       (∀ j : ℤ, b < j → IsZero ((𝒦.homology j).over V)) →
-      (S.zariskiRingedSite.over V).IsPseudoCoherentComplexFrom
-        (S.zariskiRingedSite.restrictComplex 𝒦 V) b := fun V 𝒦 m b hmb hét hv =>
+      ((AlgebraicGeometry.Scheme.zariskiRingedSite S).over V).IsPseudoCoherentComplexFrom
+        ((AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒦 V) b := fun V 𝒦 m b hmb hét hv =>
     RingedSite.isPseudoCoherentComplexFrom_of_isFiniteType_homology_general
-      (S.zariskiRingedSite.over V) (S.zariskiRingedSite.restrictComplex 𝒦 V) b
+      ((AlgebraicGeometry.Scheme.zariskiRingedSite S).over V) ((AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒦 V) b
       (fun j hj => IsZero.of_iso (hv j hj) (restrictComplexHomologyIso S V 𝒦 j))
       (Stacks.SheafOfModules.Intrinsic.isFiniteType_of_iso
         (restrictComplexHomologyIso S V 𝒦 b).symm
@@ -394,23 +396,23 @@ public theorem isPseudoCoherentFrom_over_of_gap (k : ℕ) :
       fun j hj => hvan j (by push_cast; omega)
     have hsieve :=
       RingedSite.approximationSieve_mem_of_isPseudoCoherentComplexFrom_over
-        S.zariskiRingedSite 𝒦 (m + (k : ℤ) + 1) V hpcb
+        (AlgebraicGeometry.Scheme.zariskiRingedSite S) 𝒦 (m + (k : ℤ) + 1) V hpcb
     refine RingedSite.isPseudoCoherentFrom_over_restrictComplex_of_locally
-      S.zariskiRingedSite 𝒦 m V _ hsieve ?_
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S) 𝒦 m V _ hsieve ?_
     intro W g hW
     obtain ⟨P, hP, α, hαiso, hαepi⟩ := hW
     obtain ⟨Cn, β, γ, hT⟩ := distinguished_cocone_triangle (DerivedCategory.Q.map α)
     have hCvan : ∀ j : ℤ, m + (k : ℤ) + 1 ≤ j →
         IsZero ((DerivedCategory.homologyFunctor
           (SheafOfModules.{u}
-            (Stacks.SheafOfModules.Tensor.ringSheaf (S.zariskiRingedSite.over W).O)) j).obj Cn) :=
-      isZero_homology_obj₃_of_distinguished (m + (k : ℤ) + 1) _ hT
-        (fun j hj => isIso_homologyFunctor_map_Q_map α j (hαiso j hj))
-        (epi_homologyFunctor_map_Q_map α (m + (k : ℤ) + 1) hαepi)
+            (Stacks.SheafOfModules.Tensor.ringSheaf ((AlgebraicGeometry.Scheme.zariskiRingedSite S).over W).O)) j).obj Cn) :=
+      CategoryTheory.isZero_homology_obj₃_of_distinguished (m + (k : ℤ) + 1) _ hT
+        (fun j hj => CategoryTheory.isIso_homologyFunctor_map_Q_map α j (hαiso j hj))
+        (CategoryTheory.epi_homologyFunctor_map_Q_map α (m + (k : ℤ) + 1) hαepi)
     set Ccpx := DerivedCategory.Q.objPreimage Cn
     have eC : DerivedCategory.Q.obj Ccpx ≅ Cn := DerivedCategory.Q.objObjPreimageIso Cn
     set 𝒞 := opensExtendComplex S W Ccpx
-    have e𝒞 : S.zariskiRingedSite.restrictComplex 𝒞 W ≅ Ccpx := opensExtendComplexIso S W Ccpx
+    have e𝒞 : (AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒞 W ≅ Ccpx := opensExtendComplexIso S W Ccpx
     have hvanC : ∀ j : ℤ, m + (k : ℤ) < j → IsZero ((𝒞.homology j).over W) := by
       intro j hj
       refine IsZero.of_iso (hCvan j (by omega)) ?_
@@ -421,7 +423,7 @@ public theorem isPseudoCoherentFrom_over_of_gap (k : ℕ) :
         (SheafOfModules.{u} (S.ringCatSheaf.over W)) j).app Ccpx).symm ≪≫
           (DerivedCategory.homologyFunctor (SheafOfModules.{u} (S.ringCatSheaf.over W)) j).mapIso eC
     have hétC : ∀ W' : S.Opens, W' ≤ W →
-        SliceEtaleClause B S hS W' (S.zariskiRingedSite.restrictComplex 𝒞 W') m := by
+        SliceEtaleClause B S hS W' ((AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒞 W') m := by
       intro W' hW'
       set h : W' ⟶ W := homOfLE hW'
       set R := SheafOfModules.overMap.{u} S.ringCatSheaf h
@@ -449,7 +451,7 @@ public theorem isPseudoCoherentFrom_over_of_gap (k : ℕ) :
       have h₂ : ((smallEtaleRingedSite B S hS).over
           ((opensToSmallEtale B S hS).obj W')).IsPseudoCoherentFrom
           (G.mapDerivedCategory.obj (R.mapDerivedCategory.obj
-            (DerivedCategory.Q.obj (S.zariskiRingedSite.restrictComplex 𝒦 W)))) m := by
+            (DerivedCategory.Q.obj ((AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒦 W)))) m := by
         refine RingedSite.isPseudoCoherentFrom_of_iso
           ((smallEtaleRingedSite B S hS).over ((opensToSmallEtale B S hS).obj W')) m
           (hét W' (hW'.trans (leOfHom g))) ?_
@@ -465,13 +467,13 @@ public theorem isPseudoCoherentFrom_over_of_gap (k : ℕ) :
           (((Stacks.SheafOfModules.overFunctorMapComplexIso.{u} S.ringCatSheaf h).app 𝒞).symm ≪≫
             (R.mapHomologicalComplex (ComplexShape.up ℤ)).mapIso e𝒞)) ≪≫
         mapDerivedCategoryIso G (mapDerivedCategoryIso R eC)
-    have hCm : (S.zariskiRingedSite.over W).IsPseudoCoherentFrom
-        (DerivedCategory.Q.obj (S.zariskiRingedSite.restrictComplex 𝒞 W)) m :=
+    have hCm : ((AlgebraicGeometry.Scheme.zariskiRingedSite S).over W).IsPseudoCoherentFrom
+        (DerivedCategory.Q.obj ((AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒞 W)) m :=
       ih m W 𝒞 hétC hvanC
     refine RingedSite.isPseudoCoherentFrom_of_distinguished_two_general
-      (S.zariskiRingedSite.over W) m _ hT
+      ((AlgebraicGeometry.Scheme.zariskiRingedSite S).over W) m _ hT
       (RingedSite.isPseudoCoherentFrom_Q_of_isStrictlyPerfect_general
-        (S.zariskiRingedSite.over W) P hP m)
+        ((AlgebraicGeometry.Scheme.zariskiRingedSite S).over W) P hP m)
       ?_
     exact RingedSite.isPseudoCoherentFrom_of_iso _ m hCm
       (eC.symm ≪≫ DerivedCategory.Q.mapIso e𝒞.symm)
@@ -489,7 +491,7 @@ public theorem sliceEtaleClause_of_isPseudoCoherentFromSmallEtale
       ((associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E) m)
     (𝒦 : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ)
     (eK : DerivedCategory.Q.obj 𝒦 ≅ E) (W : S.Opens) :
-    SliceEtaleClause B S hS W (S.zariskiRingedSite.restrictComplex 𝒦 W) m := by
+    SliceEtaleClause B S hS W ((AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒦 W) m := by
   have : PreservesFiniteLimits (SheafOfModules.overFunctor.{u} (structureSheaf B S hS)
       ((opensToSmallEtale B S hS).obj W)) :=
     Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits _
@@ -514,20 +516,20 @@ public theorem associatedModuleToPseudoCoherent_of_slices
     (E : DerivedCategory (SheafOfModules.{u} S.ringCatSheaf)) (m : ℤ)
     (hE : (smallEtaleRingedSite B S hS).IsPseudoCoherentFrom
       ((associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E) m) :
-    @RingedSite.IsPseudoCoherentFrom.{_, _, _, u, d} S.zariskiRingedSite
+    @RingedSite.IsPseudoCoherentFrom.{_, _, _, u, d} (AlgebraicGeometry.Scheme.zariskiRingedSite S)
       inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
       (inferInstance : HasDerivedCategory.{d} (SheafOfModules.{u} S.ringCatSheaf)) E m := by
   have : ∀ {C : Type u} [Category.{u} C] (J : GrothendieckTopology C),
-      HasSheafify J AddCommGrpCat.{u} := fun J => J.hasSheafify_addCommGrpCat_diagonal
+      HasSheafify J AddCommGrpCat.{u} := fun J => (CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal J)
   have : ∀ {C : Type u} [Category.{u} C] (J : GrothendieckTopology C),
       J.WEqualsLocallyBijective AddCommGrpCat.{u} := fun J =>
-    J.wEqualsLocallyBijective_addCommGrpCat_diagonal
+    (CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal J)
   classical
   obtain ⟨𝒦, eK⟩ : Σ' 𝒦 : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ,
       DerivedCategory.Q.obj 𝒦 ≅ E :=
     ⟨DerivedCategory.Q.objPreimage E, DerivedCategory.Q.objObjPreimageIso E⟩
   have hétAll : ∀ W : S.Opens,
-      SliceEtaleClause B S hS W (S.zariskiRingedSite.restrictComplex 𝒦 W) m := fun W =>
+      SliceEtaleClause B S hS W ((AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒦 W) m := fun W =>
     sliceEtaleClause_of_isPseudoCoherentFromSmallEtale B S hS E m hE 𝒦 eK W
   have hhom : ∀ (j : ℤ) (V : S.Opens), ((𝒦.homology j).over V) ≅
       (((DerivedCategory.homologyFunctor (SheafOfModules.{u} S.ringCatSheaf) j).obj E).over V) :=
@@ -538,8 +540,8 @@ public theorem associatedModuleToPseudoCoherent_of_slices
   have key : ∀ (V : S.Opens) (b : ℤ), (∀ j : ℤ, b < j →
         IsZero ((((DerivedCategory.homologyFunctor
           (SheafOfModules.{u} S.ringCatSheaf) j).obj E)).over V)) →
-      (S.zariskiRingedSite.over V).IsPseudoCoherentFrom
-        (DerivedCategory.Q.obj (S.zariskiRingedSite.restrictComplex 𝒦 V)) m := by
+      ((AlgebraicGeometry.Scheme.zariskiRingedSite S).over V).IsPseudoCoherentFrom
+        (DerivedCategory.Q.obj ((AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex 𝒦 V)) m := by
     intro V b hb
     refine isPseudoCoherentFrom_over_of_gap B S hS (b - m).toNat m V 𝒦
       (fun W _ => hétAll W) fun j hj => ?_
@@ -547,7 +549,7 @@ public theorem associatedModuleToPseudoCoherent_of_slices
     have := Int.self_le_toNat (b - m)
     omega
   refine @RingedSite.isPseudoCoherentFrom_of_locally_general.{_, _, _, d, dz}
-    S.zariskiRingedSite inferInstance inferInstance inferInstance inferInstance
+    (AlgebraicGeometry.Scheme.zariskiRingedSite S) inferInstance inferInstance inferInstance inferInstance
     (inferInstance : HasDerivedCategory.{d} (SheafOfModules.{u} S.ringCatSheaf))
     (fun openSet => hZar openSet) E m fun U => ?_
   refine ⟨(Sieve.ofObjects
@@ -575,7 +577,7 @@ variable [HasDerivedCategory.{d} (SheafOfModules.{u} S.ringCatSheaf)]
 pseudo-coherence predicate asks for one. -/
 local instance hasDerivedCategory_zariskiRingedSite :
     HasDerivedCategory.{d}
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) :=
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)) :=
   inferInstanceAs (HasDerivedCategory.{d} (SheafOfModules.{u} S.ringCatSheaf))
 
 /-- If `ε^*E` is `m`-pseudo-coherent on the small étale site of `S` then `E` is
@@ -589,10 +591,10 @@ public theorem associatedModuleToPseudoCoherent
     (E : DerivedCategory (SheafOfModules.{u} S.ringCatSheaf)) (m : ℤ) :
     AssociatedModuleToPseudoCoherent B S hS E m := by
   have : ∀ {C : Type u} [Category.{u} C] (J : GrothendieckTopology C),
-      HasSheafify J AddCommGrpCat.{u} := fun J => J.hasSheafify_addCommGrpCat_diagonal
+      HasSheafify J AddCommGrpCat.{u} := fun J => (CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal J)
   have : ∀ {C : Type u} [Category.{u} C] (J : GrothendieckTopology C),
       J.WEqualsLocallyBijective AddCommGrpCat.{u} := fun J =>
-    J.wEqualsLocallyBijective_addCommGrpCat_diagonal
+    (CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal J)
   intro hE
   have hZar : ∀ W : S.Opens, HasDerivedCategory (SheafOfModules.{u} (S.ringCatSheaf.over W)) :=
     fun _ => HasDerivedCategory.standard _
@@ -610,10 +612,10 @@ public theorem pseudoCoherentIffAssociatedModule
     (E : DerivedCategory (SheafOfModules.{u} S.ringCatSheaf)) (m : ℤ) :
     PseudoCoherentIffAssociatedModule B S hS E m :=
   haveI : ∀ {C : Type u} [Category.{u} C] (J : GrothendieckTopology C),
-      HasSheafify J AddCommGrpCat.{u} := fun J => J.hasSheafify_addCommGrpCat_diagonal
+      HasSheafify J AddCommGrpCat.{u} := fun J => (CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal J)
   haveI : ∀ {C : Type u} [Category.{u} C] (J : GrothendieckTopology C),
       J.WEqualsLocallyBijective AddCommGrpCat.{u} := fun J =>
-    J.wEqualsLocallyBijective_addCommGrpCat_diagonal
+    (CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal J)
   pseudoCoherentIff_of_imp B S hS E m
     (pseudoCoherentToAssociatedModule_of_slice_exact B S hS E m)
     (associatedModuleToPseudoCoherent B S hS E m)
@@ -623,15 +625,15 @@ the small Zariski site of `S` if and only if `ε^*E` is pseudo-coherent on the s
 `S`. -/
 public theorem pseudoCoherentIffAssociatedModule_allDegrees
     (E : DerivedCategory (SheafOfModules.{u} S.ringCatSheaf)) :
-    S.zariskiRingedSite.IsPseudoCoherent E ↔
+    (AlgebraicGeometry.Scheme.zariskiRingedSite S).IsPseudoCoherent E ↔
       (smallEtaleRingedSite B S hS).IsPseudoCoherent
         ((associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E) :=
   haveI : ∀ {C : Type u} [Category.{u} C] (J : GrothendieckTopology C),
-      HasSheafify J AddCommGrpCat.{u} := fun J => J.hasSheafify_addCommGrpCat_diagonal
+      HasSheafify J AddCommGrpCat.{u} := fun J => (CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal J)
   haveI : ∀ {C : Type u} [Category.{u} C] (J : GrothendieckTopology C),
       J.WEqualsLocallyBijective AddCommGrpCat.{u} := fun J =>
-    J.wEqualsLocallyBijective_addCommGrpCat_diagonal
-  (RingedSite.isPseudoCoherent_iff_forall_isPseudoCoherentFrom S.zariskiRingedSite E).trans
+    (CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal J)
+  (RingedSite.isPseudoCoherent_iff_forall_isPseudoCoherentFrom (AlgebraicGeometry.Scheme.zariskiRingedSite S) E).trans
     ((forall_congr' fun m => pseudoCoherentIffAssociatedModule B S hS E m).trans
       (RingedSite.isPseudoCoherent_iff_forall_isPseudoCoherentFrom
         (smallEtaleRingedSite B S hS) _).symm)
@@ -641,3 +643,4 @@ end Main
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

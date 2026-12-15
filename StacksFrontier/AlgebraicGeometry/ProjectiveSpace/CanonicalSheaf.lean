@@ -39,7 +39,7 @@ sequences `0 ⟶ 𝒪(-1) ⟶ 𝒪(-1)^{⊕ (m+2)} ⟶ 𝒪(-1)^{⊕ (m+1)} ⟶ 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 
 universe u

@@ -63,7 +63,7 @@ Conditional on `Statement063I` and `Statement063W`. -/
 theorem exists_open_relativeQuasiRegular_ofIdealTop (h063I : Statement063I.{u})
     (h063W : Statement063W.{u}) {X S : Scheme.{u}} [IsAffine X] (f : X ⟶ S) [Flat f]
     [LocallyOfFinitePresentation f] (x : X) {r : ℕ} (a : Fin r → Γ(X, ⊤))
-    (hr : IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
+    (hr : RingTheory.Sequence.IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
       (List.ofFn fun j => ((f.fiberι (f x)).stalkMap (f.asFiber x)).hom
         ((f.fiberι_asFiber x).symm ▸ X.presheaf.germ ⊤ x trivial (a j)))) :
     x ∈ (Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn a))).support ∧
@@ -80,7 +80,7 @@ theorem exists_open_relativeQuasiRegular_ofIdealTop (h063I : Statement063I.{u})
     (Flat.stalkMap f x) (fun j => X.presheaf.germ ⊤ x trivial (a j)) hr
   have hlmap : (List.ofFn a).map (X.presheaf.germ ⊤ x trivial) = l := by
     rw [hl, List.map_ofFn]; rfl
-  have hreg' : IsRegular (X.presheaf.stalk x)
+  have hreg' : RingTheory.Sequence.IsRegular (X.presheaf.stalk x)
       ((List.ofFn a).map (X.presheaf.germ ⊤ x trivial)) := by rwa [hlmap]
   have hx := mem_support_ofIdealTop_of_isRegular_germ x (List.ofFn a) hreg'
   have hsmul : Ideal.ofList (l.take r) •
@@ -96,11 +96,11 @@ theorem exists_open_relativeQuasiRegular_ofIdealTop (h063I : Statement063I.{u})
   have hflat := flat_stalkMap_subschemeι_comp_of_flat_quotient f (List.ofFn a) x hx hq'
   have hNoeth : IsLocallyNoetherian (f.fiber (f x)) := isLocallyNoetherian_fiber f (f x)
   set b : List Γ(f.fiber (f x), ⊤) := (List.ofFn a).map (f.fiberι (f x)).appTop.hom with hb
-  have hregFib : IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
+  have hregFib : RingTheory.Sequence.IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
       ((List.ofFn a).map ((f.fiberι (f x)).appTop ≫
         (f.fiber (f x)).presheaf.germ ⊤ (f.asFiber x) trivial)) := by
     simpa only [List.map_ofFn, Function.comp_def, germ_fiberι_appTop_apply] using hr
-  have hregFib' : IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
+  have hregFib' : RingTheory.Sequence.IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
       (b.map ((f.fiber (f x)).presheaf.germ ⊤ (f.asFiber x) trivial)) := by
     rwa [hb, List.map_map]
   obtain ⟨V, hxV, hqr⟩ := h063I hNoeth b (f.asFiber x) hregFib'
@@ -148,7 +148,7 @@ theorem exists_affineOpen_regularImmersion_of_isRegular_fiber (h063I : Statement
   have hfUflat : Flat (U.val.ι ≫ f) := hUf
   have hrU := isRegular_fiber_comp_of_isOpenImmersion U.val.ι f (⟨x,
       hxU⟩ : U.val.toScheme) h hregular
-  have hrUa : IsRegular
+  have hrUa : RingTheory.Sequence.IsRegular
       (((U.val.ι ≫ f).fiber ((U.val.ι ≫ f) (⟨x, hxU⟩ : U.val.toScheme))).presheaf.stalk
         ((U.val.ι ≫ f).asFiber (⟨x, hxU⟩ : U.val.toScheme)))
       (List.ofFn fun j => (((U.val.ι ≫ f).fiberι

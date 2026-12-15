@@ -56,11 +56,13 @@ universe, which is the point of the toolkit in
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Filter Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace EventualLimit
 
@@ -188,45 +190,45 @@ The two hypotheses on `g` are explicit arguments rather than instances because t
 with the legs of a cone on a diagram of open subschemes are not syntactically recognised by
 instance search. -/
 lemma exists_isClosedImmersion_comp_π_app_of_isAffine {K : Type w} [Category.{v} K]
-    [IsCofiltered K] (E : K ⥤ Scheme.{u}) [∀ k, IsAffine (E.obj k)]
-    (e : Cone E) (he : IsLimit e) {Z : Scheme.{u}} (g : Z ⟶ e.pt)
-    (hg : IsClosedImmersion g) (k₀ : K) (hgft : LocallyOfFiniteType (g ≫ e.π.app k₀)) :
-    ∃ k₁ : K, ∀ (k : K) (_ : k ⟶ k₁), IsClosedImmersion (g ≫ e.π.app k) := by
+    [IsCofiltered K] (E : K ⥤ AlgebraicGeometry.Scheme.{u}) [∀ k, AlgebraicGeometry.IsAffine (E.obj k)]
+    (e : Cone E) (he : IsLimit e) {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ e.pt)
+    (hg : AlgebraicGeometry.IsClosedImmersion g) (k₀ : K) (hgft : AlgebraicGeometry.LocallyOfFiniteType (g ≫ e.π.app k₀)) :
+    ∃ k₁ : K, ∀ (k : K) (_ : k ⟶ k₁), AlgebraicGeometry.IsClosedImmersion (g ≫ e.π.app k) := by
   have := hg
   have := hgft
-  have hpt : IsAffine e.pt := Scheme.isAffine_of_isLimit e he
-  obtain ⟨hZaff, hsurj⟩ := IsClosedImmersion.isAffine_surjective_of_isAffine g
+  have hpt : AlgebraicGeometry.IsAffine e.pt := AlgebraicGeometry.Scheme.isAffine_of_isLimit e he
+  obtain ⟨hZaff, hsurj⟩ := AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine g
   have := hZaff
   have hft : RingHom.FiniteType ((g ≫ e.π.app k₀).appTop).hom := by
-    simpa [Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE] using
-      (g ≫ e.π.app k₀).finiteType_appLE (isAffineOpen_top _) (isAffineOpen_top _) (by simp)
-  have : ∀ k : Kᵒᵖ, IsAffine ((E.op.obj k).unop) := fun k =>
-    inferInstanceAs (IsAffine (E.obj k.unop))
-  have : PreservesColimit E.op Scheme.Γ := preservesColimit_Γ E.op
-  have hΓ : IsColimit (Scheme.Γ.mapCocone e.op) := isColimitOfPreserves Scheme.Γ he.op
-  have hι : ∀ k : K, (Scheme.Γ.mapCocone e.op).ι.app (op k) ≫ g.appTop =
-      (g ≫ e.π.app k).appTop := fun k => (Scheme.Hom.comp_appTop _ _).symm
+    simpa [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using
+      (g ≫ e.π.app k₀).finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) (AlgebraicGeometry.isAffineOpen_top _) (by simp)
+  have : ∀ k : Kᵒᵖ, AlgebraicGeometry.IsAffine ((E.op.obj k).unop) := fun k =>
+    inferInstanceAs (AlgebraicGeometry.IsAffine (E.obj k.unop))
+  have : PreservesColimit E.op AlgebraicGeometry.Scheme.Γ := AlgebraicGeometry.preservesColimit_Γ E.op
+  have hΓ : IsColimit (AlgebraicGeometry.Scheme.Γ.mapCocone e.op) := isColimitOfPreserves AlgebraicGeometry.Scheme.Γ he.op
+  have hι : ∀ k : K, (AlgebraicGeometry.Scheme.Γ.mapCocone e.op).ι.app (op k) ≫ g.appTop =
+      (g ≫ e.π.app k).appTop := fun k => (AlgebraicGeometry.Scheme.Hom.comp_appTop _ _).symm
   have hftι : RingHom.FiniteType
-      ((Scheme.Γ.mapCocone e.op).ι.app (op k₀) ≫ g.appTop).hom := by
+      ((AlgebraicGeometry.Scheme.Γ.mapCocone e.op).ι.app (op k₀) ≫ g.appTop).hom := by
     rwa [hι k₀]
   obtain ⟨j₁, hj₁⟩ := exists_surjective_comp_ι hΓ (op k₀) g.appTop hsurj hftι
   refine ⟨j₁.unop, fun k hk => ?_⟩
   have hs := hj₁ (op k) hk.op
   rw [hι k] at hs
-  exact IsClosedImmersion.of_surjective_of_isAffine _ hs
+  exact AlgebraicGeometry.IsClosedImmersion.of_surjective_of_isAffine _ hs
 
 /-! ### The setting -/
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  {S Y : Scheme.{u}} (D : Iᵒᵖ ⥤ Scheme.{u}) (t : D ⟶ (Functor.const Iᵒᵖ).obj S)
+  {S Y : AlgebraicGeometry.Scheme.{u}} (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const Iᵒᵖ).obj S)
   (c : Cone D) (hc : IsLimit c) (s : c.pt ⟶ S) (f : Y ⟶ c.pt)
 
 omit [Nonempty I] [IsDirected I (· ≤ ·)] in
 /-- In a directed inverse system of schemes indexed by the opposite of a preorder, if the
 transition morphisms coming from the order relation are affine then so is every transition
 morphism. -/
-lemma isAffineHom_map [∀ ⦃i j : I⦄ (h : i ≤ j), IsAffineHom (D.map (homOfLE h).op)]
-    {a b : Iᵒᵖ} (g : a ⟶ b) : IsAffineHom (D.map g) := by
+lemma isAffineHom_map [∀ ⦃i j : I⦄ (h : i ≤ j), AlgebraicGeometry.IsAffineHom (D.map (homOfLE h).op)]
+    {a b : Iᵒᵖ} (g : a ⟶ b) : AlgebraicGeometry.IsAffineHom (D.map g) := by
   have h : b.unop ≤ a.unop := leOfHom g.unop
   have hg : g = (homOfLE h).op := Quiver.Hom.unop_inj (Subsingleton.elim _ _)
   rw [hg]
@@ -239,64 +241,64 @@ include hc in
 of `Y ⟶ Xⱼ` over the preimage of `V` is a closed immersion for all sufficiently late stages
 `j`. -/
 private lemma exists_isClosedImmersion_morphismRestrict
-    [∀ ⦃i j : I⦄ (h : i ≤ j), IsAffineHom (D.map (homOfLE h).op)]
+    [∀ ⦃i j : I⦄ (h : i ≤ j), AlgebraicGeometry.IsAffineHom (D.map (homOfLE h).op)]
     (hcomm : c.π ≫ t = (Functor.const Iᵒᵖ).map s)
-    [LocallyOfFiniteType (f ≫ s)] [IsClosedImmersion f]
-    (i₀ : I) {V : (D.obj (op i₀)).Opens} (hV : IsAffineOpen V) :
+    [AlgebraicGeometry.LocallyOfFiniteType (f ≫ s)] [AlgebraicGeometry.IsClosedImmersion f]
+    (i₀ : I) {V : (D.obj (op i₀)).Opens} (hV : AlgebraicGeometry.IsAffineOpen V) :
     ∃ k₁ : Over (op i₀), ∀ (k : Over (op i₀)) (_ : k ⟶ k₁),
-      IsClosedImmersion ((f ≫ c.π.app k.left) ∣_ (D.map k.hom ⁻¹ᵁ V)) := by
-  have hah : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), IsAffineHom (D.map g) := fun g => isAffineHom_map D g
+      AlgebraicGeometry.IsClosedImmersion ((f ≫ c.π.app k.left) ∣_ (D.map k.hom ⁻¹ᵁ V)) := by
+  have hah : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map g) := fun g => isAffineHom_map D g
   have hd : IsLimit (preimageCone D c (op i₀) V) := isLimitPreimageCone D c hc (op i₀) V
-  have hEaff : ∀ k, IsAffine ((preimageDiagram D (op i₀) V).obj k) :=
+  have hEaff : ∀ k, AlgebraicGeometry.IsAffine ((preimageDiagram D (op i₀) V).obj k) :=
     isAffine_preimageDiagram_obj D (op i₀) hV
   -- the restriction of `f` over the chart in the limit
-  have hφ : IsClosedImmersion (f.resLE (c.π.app (op i₀) ⁻¹ᵁ V)
+  have hφ : AlgebraicGeometry.IsClosedImmersion (f.resLE (c.π.app (op i₀) ⁻¹ᵁ V)
       (f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V)) le_rfl) := by
-    rw [Scheme.Hom.resLE_eq_morphismRestrict]
-    exact IsZariskiLocalAtTarget.restrict (P := @IsClosedImmersion) inferInstance _
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
+    exact AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := @AlgebraicGeometry.IsClosedImmersion) inferInstance _
   -- the preimages of `V` in the limit and at the distinguished stage agree
   have hpre : ∀ k : Over (op i₀),
       c.π.app k.left ⁻¹ᵁ (D.map k.hom ⁻¹ᵁ V) = c.π.app (op i₀) ⁻¹ᵁ V := fun k => by
-    rw [← Scheme.Hom.comp_preimage, c.w]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w]
   -- the restriction of `f` is locally of finite type over the chart at the distinguished stage
   have h1 : c.π.app (op i₀) ≫ t.app (op i₀) = s := NatTrans.congr_app hcomm (op i₀)
   have hid : D.map (𝟙 (op i₀)) ⁻¹ᵁ V = V := by simp
   have hle₀ : f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V) ≤
       (f ≫ c.π.app (op i₀)) ⁻¹ᵁ (D.map (𝟙 (op i₀)) ⁻¹ᵁ V) := by
-    rw [Scheme.Hom.comp_preimage, hid]
-  have hχ : LocallyOfFiniteType ((f ≫ c.π.app (op i₀)).resLE (D.map (𝟙 (op i₀)) ⁻¹ᵁ V)
+    rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, hid]
+  have hχ : AlgebraicGeometry.LocallyOfFiniteType ((f ≫ c.π.app (op i₀)).resLE (D.map (𝟙 (op i₀)) ⁻¹ᵁ V)
       (f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V)) hle₀) := by
     have hfac : ((f ≫ c.π.app (op i₀)).resLE (D.map (𝟙 (op i₀)) ⁻¹ᵁ V)
         (f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V)) hle₀) ≫
         ((D.map (𝟙 (op i₀)) ⁻¹ᵁ V).ι ≫ t.app (op i₀)) =
         (f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V)).ι ≫ (f ≫ s) := by
-      rw [← Category.assoc, Scheme.Hom.resLE_comp_ι]
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
       simp only [Category.assoc, h1]
-    have hsrc : LocallyOfFiniteType
+    have hsrc : AlgebraicGeometry.LocallyOfFiniteType
         ((f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V)).ι ≫ (f ≫ s)) := inferInstance
     rw [← hfac] at hsrc
     have := hsrc
-    exact locallyOfFiniteType_of_comp _ ((D.map (𝟙 (op i₀)) ⁻¹ᵁ V).ι ≫ t.app (op i₀))
-  have hψ : LocallyOfFiniteType (f.resLE (c.π.app (op i₀) ⁻¹ᵁ V)
+    exact AlgebraicGeometry.locallyOfFiniteType_of_comp _ ((D.map (𝟙 (op i₀)) ⁻¹ᵁ V).ι ≫ t.app (op i₀))
+  have hψ : AlgebraicGeometry.LocallyOfFiniteType (f.resLE (c.π.app (op i₀) ⁻¹ᵁ V)
       (f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V)) le_rfl ≫
       (c.π.app (op i₀)).resLE (D.map (𝟙 (op i₀)) ⁻¹ᵁ V) (c.π.app (op i₀) ⁻¹ᵁ V)
         (le_of_eq (hpre (Over.mk (𝟙 (op i₀)))).symm)) := by
-    rwa [Scheme.Hom.resLE_comp_resLE]
+    rwa [AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE]
   obtain ⟨k₁, hk₁⟩ := exists_isClosedImmersion_comp_π_app_of_isAffine
     (preimageDiagram D (op i₀) V) (preimageCone D c (op i₀) V) hd
     (f.resLE (c.π.app (op i₀) ⁻¹ᵁ V) (f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V)) le_rfl) hφ
     (Over.mk (𝟙 (op i₀))) hψ
   refine ⟨k₁, fun k hk => ?_⟩
-  have hcl : IsClosedImmersion (f.resLE (c.π.app (op i₀) ⁻¹ᵁ V)
+  have hcl : AlgebraicGeometry.IsClosedImmersion (f.resLE (c.π.app (op i₀) ⁻¹ᵁ V)
       (f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V)) le_rfl ≫
       (c.π.app k.left).resLE (D.map k.hom ⁻¹ᵁ V) (c.π.app (op i₀) ⁻¹ᵁ V)
         (le_of_eq (hpre k).symm)) := hk₁ k hk
-  rw [Scheme.Hom.resLE_comp_resLE] at hcl
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE] at hcl
   have heq : (f ≫ c.π.app k.left) ⁻¹ᵁ (D.map k.hom ⁻¹ᵁ V)
       = f ⁻¹ᵁ (c.π.app (op i₀) ⁻¹ᵁ V) := by
-    rw [Scheme.Hom.comp_preimage, hpre k]
-  rwa [← Scheme.Hom.resLE_eq_morphismRestrict,
-    Scheme.Hom.resLE_congr (f ≫ c.π.app k.left) _ rfl heq (@IsClosedImmersion)]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, hpre k]
+  rwa [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict,
+    AlgebraicGeometry.Scheme.Hom.resLE_congr (f ≫ c.π.app k.left) _ rfl heq (@AlgebraicGeometry.IsClosedImmersion)]
 
 /-! ### The eventual closed immersion -/
 
@@ -309,13 +311,13 @@ immersion for all sufficiently large `i`. -/
 theorem eventually_isClosedImmersion_comp_π_app
     (hcomm : c.π ≫ t = (Functor.const Iᵒᵖ).map s)
     [∀ i : I, CompactSpace (D.obj (op i))]
-    [∀ ⦃i j : I⦄ (h : i ≤ j), IsAffineHom (D.map (homOfLE h).op)]
-    [LocallyOfFiniteType (f ≫ s)] [IsClosedImmersion f] :
-    ∀ᶠ i in atTop, IsClosedImmersion (f ≫ c.π.app (op i)) := by
+    [∀ ⦃i j : I⦄ (h : i ≤ j), AlgebraicGeometry.IsAffineHom (D.map (homOfLE h).op)]
+    [AlgebraicGeometry.LocallyOfFiniteType (f ≫ s)] [AlgebraicGeometry.IsClosedImmersion f] :
+    ∀ᶠ i in atTop, AlgebraicGeometry.IsClosedImmersion (f ≫ c.π.app (op i)) := by
   classical
   obtain ⟨i₀⟩ := ‹Nonempty I›
   -- cover the stage `i₀` by affine opens
-  have hcov : ∀ x : D.obj (op i₀), ∃ V : (D.obj (op i₀)).Opens, IsAffineOpen V ∧ x ∈ V := by
+  have hcov : ∀ x : D.obj (op i₀), ∃ V : (D.obj (op i₀)).Opens, AlgebraicGeometry.IsAffineOpen V ∧ x ∈ V := by
     intro x
     obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
       (D.obj (op i₀)).isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
@@ -332,12 +334,12 @@ theorem eventually_isClosedImmersion_comp_π_app
   refine ⟨i₁, fun i hi => ?_⟩
   have hi₀i : i₀ ≤ i := (hi₁ i₀ (Finset.mem_insert_self _ _)).trans hi
   have hcover : (⨆ x : {x // x ∈ σ}, D.map (homOfLE hi₀i).op ⁻¹ᵁ V x.val) = ⊤ := by
-    rw [← Scheme.Hom.preimage_iSup]
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup]
     refine top_le_iff.mp fun y _ => ?_
     obtain ⟨x, hx, hy⟩ :=
       Set.mem_iUnion₂.mp (hσ (Set.mem_univ ((D.map (homOfLE hi₀i).op).base y)))
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨x, hx⟩, hy⟩
-  refine IsZariskiLocalAtTarget.of_iSup_eq_top (P := @IsClosedImmersion) _ hcover fun x => ?_
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (P := @AlgebraicGeometry.IsClosedImmersion) _ hcover fun x => ?_
   have hle : (k₁ x.val).left.unop ≤ i :=
     (hi₁ _ (Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ x.property))).trans hi
   have hk : (Over.mk (homOfLE hi₀i).op : Over (op i₀)) ⟶ k₁ x.val :=
@@ -347,3 +349,4 @@ theorem eventually_isClosedImmersion_comp_π_app
 end EventualLimit
 
 end AlgebraicGeometry
+end Stacks

@@ -47,7 +47,7 @@ the unrestricted Stacks 0D6H.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry
 open Stacks.Cohomology.Localization
 
 universe v u₁ u₂ u
@@ -62,7 +62,7 @@ Mathlib's `CategoryTheory.Adjunction.homEquiv` is the bijection and
 `CategoryTheory.Adjunction.homEquiv_naturality_right` its naturality; what is added here is
 additivity, which holds because transposition is composition with the unit followed by the
 additive `G`. -/
-noncomputable def coyonedaAddIso {A : Type u₁} [Category.{v} A] [Preadditive A] {B : Type u₂}
+noncomputable def _root_.Stacks.CategoryTheory.Adjunction.coyonedaAddIso {A : Type u₁} [Category.{v} A] [Preadditive A] {B : Type u₂}
     [Category.{v} B] [Preadditive B] {L : A ⥤ B} {G : B ⥤ A} (adj : L ⊣ G) [G.Additive]
     (X : A) :
     preadditiveCoyoneda.obj (Opposite.op (L.obj X)) ≅ G ⋙ preadditiveCoyoneda.obj (Opposite.op X) :=
@@ -95,8 +95,8 @@ noncomputable def coyonedaPullbackToposExtensionByZeroUnitIso :
         (op (f.toRingedToposSiteHom.pullbackTopos.obj
           (extensionByZeroUnitObj Y.J (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) V))) ≅
       sectionsOverObject X (f.u.obj V) :=
-  (RingedToposSiteHom.pullbackPushforwardAdjunctionTopos
-      f.toRingedToposSiteHom).coyonedaAddIso _ ≪≫
+  (CategoryTheory.Adjunction.coyonedaAddIso (RingedToposSiteHom.pullbackPushforwardAdjunctionTopos
+      f.toRingedToposSiteHom) _) ≪≫
     Functor.isoWhiskerLeft f.toRingedToposSiteHom.pushforwardTopos
       (coyonedaExtensionByZeroUnitIso Y.J (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) V) ≪≫
     eqToIso rfl

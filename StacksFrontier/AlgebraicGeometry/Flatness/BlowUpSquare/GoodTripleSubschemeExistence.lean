@@ -73,13 +73,15 @@ about `Li^*Lη_I M` at a point of `T`, the closed immersion `i` being an isomorp
 * [Stacks Project, Tag 0GTA](https://stacks.math.columbia.edu/tag/0GTA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory StrictlyPerfect Stacks.Decalage.DirectSumIdeal
+open _root_.CategoryTheory StrictlyPerfect Stacks.Decalage.DirectSumIdeal
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 namespace AffineChart
 
@@ -163,9 +165,9 @@ theorem map_obstructionIdeal_eq (C C' : AffineChart S)
     (h : S.D.subschemeι ⁻¹ᵁ (C'.U : S.X.Opens) ≤ S.D.subschemeι ⁻¹ᵁ (C.U : S.X.Opens)) :
     C.obstructionIdeal.map (S.D.subscheme.presheaf.map (homOfLE h).op).hom =
       C'.obstructionIdeal := by
-  refine (S.D.isAffineOpen_preimage_subschemeι C'.U).ideal_ext_iff.mpr fun z hz ↦ ?_
+  refine ((Scheme.IdealSheafData.isAffineOpen_preimage_subschemeι S.D C'.U)).ideal_ext_iff.mpr fun z hz ↦ ?_
   obtain ⟨g', g, he, hzg'⟩ :=
-    exists_basicOpen_le_affine_inter C'.U.property C.U.property (S.D.subschemeι z) ⟨hz, h hz⟩
+    AlgebraicGeometry.exists_basicOpen_le_affine_inter C'.U.property C.U.property (S.D.subschemeι z) ⟨hz, h hz⟩
   set C₁ := C'.restrictBasicOpen g'
   have hle₁ : (C₁.U : S.X.Opens) ≤ (C'.U : S.X.Opens) := S.X.basicOpen_le g'
   have hle₂ : (C₁.U : S.X.Opens) ≤ (C.U : S.X.Opens) := he.le.trans (S.X.basicOpen_le g)
@@ -304,7 +306,7 @@ theorem exists_isGoodChartOpen_ideal_eq_obstructionIdeal (hS : S.IsGoodTriple) :
     ∃ T : S.D.subscheme.IdealSheafData,
       (∀ C : AffineChart S, (∀ i : ℤ, (C.determinantalIdeal i).IsPrincipal) →
           T.ideal C.divisorAffineOpen = C.obstructionIdeal) ∧
-        LocallyOfFinitePresentation T.subschemeι ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation T.subschemeι ∧
           T.comap (S.D.subschemeι ⁻¹ᵁ S.locallyFreeLocus).ι = ⊥ :=
   ⟨S.goodChartSubscheme hS, fun C hI ↦ S.ideal_goodChartSubscheme hS C hI,
     S.locallyOfFinitePresentation_and_comap_eq_bot_of_ideal_eq_obstructionIdeal hS _
@@ -313,3 +315,4 @@ theorem exists_isGoodChartOpen_ideal_eq_obstructionIdeal (hS : S.IsGoodTriple) :
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

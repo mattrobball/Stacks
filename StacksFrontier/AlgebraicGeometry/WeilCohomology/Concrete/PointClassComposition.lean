@@ -156,8 +156,8 @@ dimension `d` and a point `x : P ⟶ X` with `P ≅ Spec k`, compose the class
 `a' = [x] ∈ CH_0(P × X)` with the fundamental class `b' = [X] ∈ CH_d(X × P)`. The result is the
 class of the diagonal of `P`, that is the identity correspondence of `P`. -/
 theorem DiagonalClassFamily.ProperIntersectionFormula.compositionInt_pointSection_unitSection
-    [IsProper sX] (hΔ : Δ.ProperIntersectionFormula) {d : ℕ} (hX : RelativeDimension sX d)
-    (hP : RelativeDimension sP 0) :
+    [IsProper sX] (hΔ : Δ.ProperIntersectionFormula) {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hP : AlgebraicGeometry.RelativeDimension sP 0) :
     compositionInt k sP sX sP Δ hP hX hP d (-d)
         (QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k)
           (prodBase sP sX) (pointSectionEmbedding k sX sP x hx) ((d : ℤ) - d)))
@@ -201,8 +201,8 @@ point `x : P ⟶ X` with `P ≅ Spec k`, compose the fundamental class `b' = [X]
 with the class `a' = [x] ∈ CH_0(P × X)`. The result is the class of the fibre `X × x` in
 `CH_d(X × X)`. -/
 theorem DiagonalClassFamily.ProperIntersectionFormula.compositionInt_unitSection_pointSection
-    (hΔ : Δ.ProperIntersectionFormula) {d : ℕ} (hX : RelativeDimension sX d)
-    (hP : RelativeDimension sP 0) :
+    (hΔ : Δ.ProperIntersectionFormula) {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hP : AlgebraicGeometry.RelativeDimension sP 0) :
     compositionInt k sX sP sX Δ hX hP hX (-d) d
         (QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k)
           (prodBase sX sP) (unitSectionEmbedding k sX sP) (((0 : ℕ) : ℤ) - -d)))

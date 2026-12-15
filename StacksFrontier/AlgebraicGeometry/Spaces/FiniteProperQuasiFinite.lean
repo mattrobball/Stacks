@@ -117,17 +117,19 @@ point passes between a morphism and its base change by part (2) of Stacks 0ABM.
 * [Stacks Project, Tag 0ACK](https://stacks.math.columbia.edu/tag/0ACK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -221,9 +223,9 @@ set-theoretic fibre `f^{-1}({y}) ⊂ |X|`, onto which it surjects by Stacks 03H4
 theorem finite_setFibre_of_universallyClosed_of_discrete_fibre
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (huc : UniversallyClosed B S hS f) (p : FieldValuedPoint B S hS Y)
-    (hd : DiscreteTopology (points B S hS (pullback (yonedaEquiv.symm p.value) f))) :
+    (hd : DiscreteTopology (points B S hS (Limits.pullback (yonedaEquiv.symm p.value) f))) :
     (setFibre B S hS f p).Finite := by
-  have hcpt : CompactSpace (points B S hS (pullback (yonedaEquiv.symm p.value) f)) :=
+  have hcpt : CompactSpace (points B S hS (Limits.pullback (yonedaEquiv.symm p.value) f)) :=
     compactSpace_points_of_universallyClosed_of_subsingleton_base B S hS
       (p.siteObject B S hS Y) p.carrier p.contained (𝟙 _)
       (subsingleton_points_yoneda_siteObject B S hS p)
@@ -232,7 +234,7 @@ theorem finite_setFibre_of_universallyClosed_of_discrete_fibre
       (isAlgebraicSpace_yoneda B S hS (p.siteObject B S hS Y))
       (pullback.fst (yonedaEquiv.symm p.value) f)
       (universallyClosed_pullback B S hS f (yonedaEquiv.symm p.value) huc)
-  have : Finite (points B S hS (pullback (yonedaEquiv.symm p.value) f)) :=
+  have : Finite (points B S hS (Limits.pullback (yonedaEquiv.symm p.value) f)) :=
     @finite_of_compact_of_discrete _ _ hcpt hd
   have hfin : Finite (points B S hS (fieldFibre B S hS f p)) :=
     Finite.of_injective _
@@ -253,7 +255,7 @@ theorem isProper_and_isLocallyQuasiFinite_iff_isProper_and_discreteFibres
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     (IsProper B S hS f ∧ IsLocallyQuasiFinite B S hS f) ↔
       (IsProper B S hS f ∧ ∀ p : FieldValuedPoint B S hS Y,
-        DiscreteTopology (points B S hS (pullback (yonedaEquiv.symm p.value) f))) :=
+        DiscreteTopology (points B S hS (Limits.pullback (yonedaEquiv.symm p.value) f))) :=
   and_congr_right fun hp ↦
     isLocallyQuasiFinite_iff_forall_discreteTopology_fibre B S hS hX hY f hp.2.1.1
 
@@ -322,7 +324,7 @@ private theorem exists_etale_isFinite_pullback_snd_of_isProper
     exists_etale_decomposition_isFinite_of_isQuasiFiniteAt B S hS hX hY f (p.class B S hS Y)
       (fun i : Fin n ↦ ((enum.symm i : points B S hS X))) hx hp.2.1.1 hp.1
       (fun i ↦ isQuasiFiniteAt_of_isLocallyQuasiFinite B S hS hX hqf _) (Or.inl hp.2.1.2)
-  have hPalg : IsAlgebraicSpace B S hS (pullback g f) :=
+  have hPalg : IsAlgebraicSpace B S hS (Limits.pullback g f) :=
     isAlgebraicSpace_pullback B S hS g f (isAlgebraicSpace_yoneda B S hS U) hX hY
   -- no point of `|W|` lies over `u`
   have hWu : ∀ t : points B S hS W.toFunctor,
@@ -368,31 +370,31 @@ private theorem exists_etale_isFinite_pullback_snd_of_isProper
     isPullback_pullbackRightPullbackFstIso_inv g f (yoneda.map j)
   -- every point of the restricted base change lies in `V`
   have hcov := union_range_pointsMap_ι_of_sheafify_sup_eq_top B S hS hPalg W V hsup
-  have hrange : Set.range (pointsMap B S hS (pullback (yoneda.map j ≫ g) f)
+  have hrange : Set.range (pointsMap B S hS (Limits.pullback (yoneda.map j ≫ g) f)
       ((pullbackRightPullbackFstIso g f (yoneda.map j)).inv ≫
         pullback.snd (yoneda.map j) (pullback.fst g f))) ⊆
       Set.range (pointsMap B S hS V.toFunctor V.ι) := by
     rintro _ ⟨q, rfl⟩
-    rcases hcov.ge (Set.mem_univ (pointsMap B S hS (pullback (yoneda.map j ≫ g) f)
+    rcases hcov.ge (Set.mem_univ (pointsMap B S hS (Limits.pullback (yoneda.map j ≫ g) f)
       ((pullbackRightPullbackFstIso g f (yoneda.map j)).inv ≫
         pullback.snd (yoneda.map j) (pullback.fst g f)) q)) with ⟨t, ht⟩ | hv
     · exfalso
       have heq : pointsMap B S hS W.toFunctor (W.ι ≫ pullback.fst g f) t =
           pointsMap B S hS (yoneda.obj U') (yoneda.map j)
-            (pointsMap B S hS (pullback (yoneda.map j ≫ g) f)
+            (pointsMap B S hS (Limits.pullback (yoneda.map j ≫ g) f)
               (pullback.fst (yoneda.map j ≫ g) f) q) := by
         rw [pointsMap_comp_apply, ht]
         exact pointsMap_apply_comm B S hS hsq.w q
       have hnot : pointsToScheme B S hS U
           (pointsMap B S hS (yoneda.obj U') (yoneda.map j)
-            (pointsMap B S hS (pullback (yoneda.map j ≫ g) f)
+            (pointsMap B S hS (Limits.pullback (yoneda.map j ≫ g) f)
               (pullback.fst (yoneda.map j ≫ g) f) q)) ∉
           pointsToScheme B S hS U ''
             Set.range (pointsMap B S hS W.toFunctor (W.ι ≫ pullback.fst g f)) := by
         rw [pointsToScheme_pointsMap_yoneda]
         have hr : (BigFppfOver.toScheme B S hS).map j
             (pointsToScheme B S hS U' (pointsMap B S hS
-              (pullback (yoneda.map j ≫ g) f) (pullback.fst (yoneda.map j ≫ g) f) q)) ∈
+              (Limits.pullback (yoneda.map j ≫ g) f) (pullback.fst (yoneda.map j ≫ g) f) q)) ∈
             Set.range ((BigFppfOver.toScheme B S hS).map j) := ⟨_, rfl⟩
         rwa [hjrange] at hr
       exact hnot (heq ▸ Set.mem_image_of_mem _ ⟨t, rfl⟩)
@@ -490,7 +492,7 @@ theorem isProper_and_discreteFibres_of_isFinite
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : IsFinite B S hS f) :
     IsProper B S hS f ∧ ∀ p : FieldValuedPoint B S hS Y,
-      DiscreteTopology (points B S hS (pullback (yonedaEquiv.symm p.value) f)) :=
+      DiscreteTopology (points B S hS (Limits.pullback (yonedaEquiv.symm p.value) f)) :=
   (isProper_and_isLocallyQuasiFinite_iff_isProper_and_discreteFibres B S hS hX hY f).mp
     (isProper_and_isLocallyQuasiFinite_of_isFinite B S hS hX hY f hf)
 
@@ -503,7 +505,7 @@ theorem universallyClosed_isSeparated_isLocallyOfFiniteType_and_discreteFibres_o
     (hf : IsFinite B S hS f) :
     UniversallyClosed B S hS f ∧ IsSeparated B S hS f ∧ IsLocallyOfFiniteType B S hS f ∧
       ∀ p : FieldValuedPoint B S hS Y,
-        DiscreteTopology (points B S hS (pullback (yonedaEquiv.symm p.value) f)) := by
+        DiscreteTopology (points B S hS (Limits.pullback (yonedaEquiv.symm p.value) f)) := by
   obtain ⟨hp, hdisc⟩ := isProper_and_discreteFibres_of_isFinite B S hS hX hY f hf
   obtain ⟨huc, hsep, hlft⟩ :=
     (isProper_iff_universallyClosed_isSeparated_isLocallyOfFiniteType B S hS hX hY f).mp hp
@@ -548,7 +550,7 @@ theorem exists_isOpenSubspace_isFinite_pullback_snd_of_isProper
   have hVa : IsAlgebraicSpace B S hS V.toFunctor := hVopen.1
   have hVrange : Set.range (pointsMap B S hS V.toFunctor V.ι) = Tᶜ :=
     range_pointsMap_ι_openSubspaceOfPoints B S hS Tᶜ
-  have hP : IsAlgebraicSpace B S hS (pullback f V.ι) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback f V.ι) :=
     isAlgebraicSpace_pullback B S hS f V.ι hX hVa hY
   have hsq : IsPullback (pullback.snd f V.ι) (pullback.fst f V.ι) V.ι f :=
     (IsPullback.of_hasPullback f V.ι).flip
@@ -563,7 +565,7 @@ theorem exists_isOpenSubspace_isFinite_pullback_snd_of_isProper
     refine (isQuasiFiniteAt_iff_of_isPullback B S hS hsq hX hY hVa hft.1 w).2 ?_
     by_contra hcon
     have hnot : pointsMap B S hS V.toFunctor V.ι
-        (pointsMap B S hS (pullback f V.ι) (pullback.snd f V.ι) w) ∈ Tᶜ := by
+        (pointsMap B S hS (Limits.pullback f V.ι) (pullback.snd f V.ι) w) ∈ Tᶜ := by
       rw [← hVrange]
       exact Set.mem_range_self _
     exact hnot ⟨_, hcon, pointsMap_apply_comm B S hS pullback.condition w⟩
@@ -573,3 +575,4 @@ theorem exists_isOpenSubspace_isFinite_pullback_snd_of_isProper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

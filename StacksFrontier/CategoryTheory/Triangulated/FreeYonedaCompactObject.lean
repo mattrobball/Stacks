@@ -50,13 +50,15 @@ against the evaluated cofan, through the corepresentation bijection.
 * [Stacks project, Tag 07LS](https://stacks.math.columbia.edu/tag/07LS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w uD vD v u
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C] {D : Type uD} [Category.{vD} D]
   [Preadditive D] [HasCoproducts.{v} D]
@@ -65,15 +67,15 @@ variable {C : Type u} [Category.{v} C] {D : Type uD} [Category.{vD} D]
 composition with a fixed coprojection followed by evaluation at `X`, and both operations are
 additive. -/
 lemma freeYonedaHomEquiv_add {X : C} {P : D} {F : Cᵒᵖ ⥤ D}
-    (f g : freeYoneda X P ⟶ F) :
-    freeYonedaHomEquiv (f + g) = freeYonedaHomEquiv f + freeYonedaHomEquiv g :=
+    (f g : CategoryTheory.Presheaf.freeYoneda X P ⟶ F) :
+    CategoryTheory.Presheaf.freeYonedaHomEquiv (f + g) = CategoryTheory.Presheaf.freeYonedaHomEquiv f + CategoryTheory.Presheaf.freeYonedaHomEquiv g :=
   Preadditive.comp_add _ _ _ _ _ _
 
 /-- **`CategoryTheory.Presheaf.freeYonedaHomEquiv` as an additive equivalence**,
 `(freeYoneda X P ⟶ F) ≃+ (P ⟶ F(X))`. -/
 def freeYonedaHomAddEquiv {X : C} {P : D} {F : Cᵒᵖ ⥤ D} :
-    (freeYoneda X P ⟶ F) ≃+ (P ⟶ F.obj (op X)) :=
-  ⟨freeYonedaHomEquiv, freeYonedaHomEquiv_add⟩
+    (CategoryTheory.Presheaf.freeYoneda X P ⟶ F) ≃+ (P ⟶ F.obj (op X)) :=
+  ⟨CategoryTheory.Presheaf.freeYonedaHomEquiv, freeYonedaHomEquiv_add⟩
 
 /-- **A free diagram on a representable is a compact object when its coefficient object is.**
 Morphisms out of `freeYoneda X P` are morphisms out of `P` into the value at `X`, and the value at
@@ -81,10 +83,10 @@ Morphisms out of `freeYoneda X P` are morphisms out of `P` into the value at `X`
 `freeYoneda X P` against a family of diagrams is the compactness map of `P` against the family of
 values at `X`, read through the corepresentation bijections. -/
 theorem isCompactObject_freeYoneda [HasCoproducts.{w} D] (X : C) (P : D)
-    (hP : IsCompactObject.{w} P) : IsCompactObject.{w} (freeYoneda X P) := by
+    (hP : IsCompactObject.{w} P) : IsCompactObject.{w} (CategoryTheory.Presheaf.freeYoneda X P) := by
   classical
   refine ⟨fun E _ ↦ ?_⟩
-  change Function.Bijective (cofanMap (freeYoneda X P) (Limits.Sigma.ι E))
+  change Function.Bijective (cofanMap (CategoryTheory.Presheaf.freeYoneda X P) (Limits.Sigma.ι E))
   have hc : IsColimit (Cofan.mk ((∐ E).obj (op X))
       (fun i ↦ (Limits.Sigma.ι E i).app (op X))) :=
     isColimitMapCoconeCofanMkEquiv ((evaluation Cᵒᵖ D).obj (op X)) E (Limits.Sigma.ι E)
@@ -93,14 +95,14 @@ theorem isCompactObject_freeYoneda [HasCoproducts.{w} D] (X : C) (P : D)
       (freeYonedaHomAddEquiv (X := X) (P := P) (F := E i)).toAddMonoidHom) :=
     bijective_directSumMap _ fun i ↦ (freeYonedaHomAddEquiv (F := E i)).bijective
   have hEq : ((freeYonedaHomAddEquiv (X := X) (P := P) (F := ∐ E)).toAddMonoidHom.comp
-        (cofanMap (freeYoneda X P) (Limits.Sigma.ι E))) =
+        (cofanMap (CategoryTheory.Presheaf.freeYoneda X P) (Limits.Sigma.ι E))) =
       (cofanMap P fun i ↦ (Limits.Sigma.ι E i).app (op X)).comp
         (DirectSum.map fun i ↦
           (freeYonedaHomAddEquiv (X := X) (P := P) (F := E i)).toAddMonoidHom) := by
     refine DirectSum.addHom_ext fun i y ↦ ?_
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, cofanMap_of, DirectSum.map_of,
       AddEquiv.coe_toAddMonoidHom]
-    exact freeYonedaHomEquiv_comp y (Limits.Sigma.ι E i)
+    exact CategoryTheory.Presheaf.freeYonedaHomEquiv_comp y (Limits.Sigma.ι E i)
   refine ((freeYonedaHomAddEquiv (X := X) (P := P) (F := ∐ E)).bijective.of_comp_iff' _).mp ?_
   rw [← AddEquiv.coe_toAddMonoidHom, ← AddMonoidHom.coe_comp, hEq, AddMonoidHom.coe_comp]
   exact (bijective_cofanMap P hP (fun i ↦ (Limits.Sigma.ι E i).app (op X)) hc).comp hds
@@ -108,3 +110,4 @@ theorem isCompactObject_freeYoneda [HasCoproducts.{w} D] (X : C) (P : D)
 end CategoryTheory.Presheaf
 
 end
+end Stacks

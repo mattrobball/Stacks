@@ -48,18 +48,19 @@ witnessing that the chosen restriction arrow `η` lies over
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
 universe u v
 
 variable (Λ A k : Type u) [CommRing Λ] [CommRing A] [Field k] [Algebra Λ A] [Algebra A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (hAk : B.Contains (Spec (.of k)))
-variable {X : Type v} [Category X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hΩ : B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))))
   (hk : B.Contains (Spec (squareZeroRing A (ModuleCat.of A k))))
   (hkk : B.Contains (Spec (squareZeroRing k (ModuleCat.of k k))))
@@ -88,18 +89,18 @@ public theorem canonicalFieldBaseChangeEquiv_canonicalTangentMap_of_fac
       (canonicalDualNumbersArrow Λ A k B S hS toS hA p x hx hp hRS hΩ hkk baseMap
         baseFactorization θ) φ) :
     letI : p.IsFibered := hp.isFibered
-    ∀ (χ : (((Functor.chosenPullbacks p).pullbackFunctor
+    ∀ (χ : (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
             (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
           ⟨x, hx⟩).val ⟶ y),
       p.IsHomLift
           (squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk
             (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B)) χ →
-        χ ≫ φ = (Functor.chosenPullbacks p).map
+        χ ≫ φ = (CategoryTheory.Functor.chosenPullbacks p).map
             (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
               (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩ →
           ∀ hmem : (Under.post p).obj (Under.mk χ) =
-            Under.mk (eqToHom (((Functor.chosenPullbacks p).pullbackFunctor
+            Under.mk (eqToHom (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
                 (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
                   (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
                 ⟨x, hx⟩).property ≫
@@ -136,3 +137,4 @@ public theorem canonicalFieldBaseChangeEquiv_canonicalTangentMap_of_fac
     hΩ hk hkk baseMap baseFactorization θ y φ hφ
 
 end Deformation.Artin
+end Stacks

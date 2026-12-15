@@ -22,15 +22,17 @@ point), the identity chart of `V` lies over the structure morphism, and for a pr
 field the module of the identity chart is the dualizing sheaf of Stacks 0BS2.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
-open StrictlyPerfect (OXMod)
+open _root_.Stacks.StrictlyPerfect (OXMod)
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase} (F : CurveFamily B hZ)
 
@@ -40,13 +42,13 @@ abbrev chartMorphism (U : Space.SmallEtale B integerBase hZ F.total.obj) :
   (BigFppfOver.toScheme B integerBase hZ).map (F.chartToBase U)
 
 /-- The morphism `U ⟶ S` of an étale chart `U` of the total space is flat. -/
-instance (U : Space.SmallEtale B integerBase hZ F.total.obj) : Flat (F.chartMorphism U) :=
+instance (U : Space.SmallEtale B integerBase hZ F.total.obj) : AlgebraicGeometry.Flat (F.chartMorphism U) :=
   F.flat_chartToBase U
 
 /-- The morphism `U ⟶ S` of an étale chart `U` of the total space is locally of finite
 presentation. -/
 instance (U : Space.SmallEtale B integerBase hZ F.total.obj) :
-    LocallyOfFinitePresentation (F.chartMorphism U) :=
+    AlgebraicGeometry.LocallyOfFinitePresentation (F.chartMorphism U) :=
   F.locallyOfFinitePresentation_chartToBase U
 
 /-- **The relative dualizing complex of an étale chart** `ω^•_{U/S}`. -/
@@ -77,8 +79,8 @@ theorem chartDualizingComplex_shape (hF : Space.IsAtWorstNodalOfRelativeDimensio
       Nonempty (F.chartDualizingComplex U ≅
         (DerivedCategory.singleFunctor (Space.chartScheme U).Modules (-1)).obj
           (F.chartDualizingSheaf U)) :=
-  let (T : RingedSpace.{u, u}) := HasDerivedCategory.standard (OXMod.{u, u} T)
-  let (T : Scheme.{u}) := HasDerivedCategory.standard T.Modules
+  let (T : AlgebraicGeometry.RingedSpace.{u, u}) := HasDerivedCategory.standard (OXMod.{u, u} T)
+  let (T : AlgebraicGeometry.Scheme.{u}) := HasDerivedCategory.standard T.Modules
   Stacks.Duality.NodalShape.isRelativeDualizingComplex_shape_of_isAtWorstNodal
     (F.chartMorphism U) (F.holds_chartToBase hF U) _ _ _
     (Scheme.Hom.isRelativeDualizingComplex_relDualizing (F.chartMorphism U))
@@ -106,8 +108,8 @@ theorem chartToBase_fibreFamily_idEtaleChart
     ((yoneda_map_chartToBase _ _).trans (Category.id_comp (yoneda.map v)))
 
 /-- The dualizing sheaf of a proper scheme over a field depends only on the structure morphism. -/
-def dualizingSheafOverFieldCongr {k : Type u} [Field k] {Y : Scheme.{u}}
-    {φ ψ : Y ⟶ Spec (CommRingCat.of k)} [IsProper φ] [IsProper ψ] (h : φ = ψ) :
+def dualizingSheafOverFieldCongr {k : Type u} [Field k] {Y : AlgebraicGeometry.Scheme.{u}}
+    {φ ψ : Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)} [AlgebraicGeometry.IsProper φ] [AlgebraicGeometry.IsProper ψ] (h : φ = ψ) :
     Stacks.Duality.dualizingSheafOverField φ ≅ Stacks.Duality.dualizingSheafOverField ψ := by
   subst h
   exact Iso.refl _
@@ -115,26 +117,26 @@ def dualizingSheafOverFieldCongr {k : Type u} [Field k] {Y : Scheme.{u}}
 /-- The structure morphism of the fibre over a field-valued point, with target written as the
 spectrum of the field. -/
 abbrev fibreStructureMorphism (v : V ⟶ p.siteObject) :
-    (BigFppfOver.toScheme B integerBase hZ).obj V ⟶ Spec (CommRingCat.of p.carrier) :=
+    (BigFppfOver.toScheme B integerBase hZ).obj V ⟶ AlgebraicGeometry.Spec (CommRingCat.of p.carrier) :=
   (BigFppfOver.toScheme B integerBase hZ).map v
 
 /-- **On the fibre over a field-valued point, the relative dualizing sheaf of the identity chart is
 the dualizing sheaf of the fibre** (Stacks 0BS2, through Stacks 0E2Z). -/
 theorem nonempty_chartDualizingSheaf_fibre_iso
     (hsq : IsPullback q (yoneda.map v) F.toBase.hom (yonedaEquiv.symm p.value))
-    [hv : IsProper (F.fibreStructureMorphism v)] :
+    [hv : AlgebraicGeometry.IsProper (F.fibreStructureMorphism v)] :
     Nonempty ((F.fibreFamily hsq).chartDualizingSheaf (Space.idEtaleChart B integerBase hZ V) ≅
       @Stacks.Duality.dualizingSheafOverField p.carrier _ _ (F.fibreStructureMorphism v) hv) := by
-  let (T : RingedSpace.{u, u}) := HasDerivedCategory.standard (OXMod.{u, u} T)
-  let (T : Scheme.{u}) := HasDerivedCategory.standard T.Modules
-  let φ : (BigFppfOver.toScheme B integerBase hZ).obj V ⟶ Spec (CommRingCat.of p.carrier) :=
+  let (T : AlgebraicGeometry.RingedSpace.{u, u}) := HasDerivedCategory.standard (OXMod.{u, u} T)
+  let (T : AlgebraicGeometry.Scheme.{u}) := HasDerivedCategory.standard T.Modules
+  let φ : (BigFppfOver.toScheme B integerBase hZ).obj V ⟶ AlgebraicGeometry.Spec (CommRingCat.of p.carrier) :=
     (F.fibreFamily hsq).chartMorphism (Space.idEtaleChart B integerBase hZ V)
   have e : φ = F.fibreStructureMorphism v :=
     congrArg (BigFppfOver.toScheme B integerBase hZ).map
       (F.chartToBase_fibreFamily_idEtaleChart hsq)
-  have : IsProper φ := e ▸ hv
-  have : Flat φ := (F.fibreFamily hsq).flat_chartToBase (Space.idEtaleChart B integerBase hZ V)
-  have : LocallyOfFinitePresentation φ :=
+  have : AlgebraicGeometry.IsProper φ := e ▸ hv
+  have : AlgebraicGeometry.Flat φ := (F.fibreFamily hsq).flat_chartToBase (Space.idEtaleChart B integerBase hZ V)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation φ :=
     (F.fibreFamily hsq).locallyOfFinitePresentation_chartToBase
       (Space.idEtaleChart B integerBase hZ V)
   open Stacks.Duality.CurveFamilyDualizing in
@@ -148,3 +150,4 @@ end Fibre
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

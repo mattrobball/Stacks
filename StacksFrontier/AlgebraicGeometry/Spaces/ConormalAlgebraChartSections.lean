@@ -40,15 +40,17 @@ the cutoff absorbs, being a strong limit.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The sections of a power of the kernel ideal sheaf over an étale chart are fewer than the
 cutoff**: they are regular functions on the chart. -/
@@ -95,9 +97,9 @@ theorem hasBoundedChartSections_conormalAlgebraSheafOfImmersion
         Cardinal.mk (ULift.{u} ℕ) ≤ Cardinal.aleph0).trans_lt B.aleph0_lt_cutoff_cof)
       fun n => hc n.down
   refine ⟨(⨆ n : ULift.{u} ℕ, c n.down) ^ ℵ₀,
-    power_lt_of_isStrongPrelimit B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hsup
+    Cardinal.power_lt_of_isStrongPrelimit B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hsup
       B.aleph0_lt_cutoff, fun O => ?_⟩
-  have hO : IsAffine ((SmallEtale.toOver B S hS Z₀ ⋙ BigFppfOver.toScheme B S hS).obj
+  have hO : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Z₀ ⋙ BigFppfOver.toScheme B S hS).obj
       (openChart B S hS Z₀ V (O : (chartScheme V).Opens))) := O.property
   exact mk_gradedAlgebraSheaf_sections_le B S hS _ _ _
     (fun _ hn => isZero_conormalAlgebraOfImmersion_piece_of_neg B S hS hX hZ i hi hn) _ hO
@@ -106,3 +108,4 @@ theorem hasBoundedChartSections_conormalAlgebraSheafOfImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -38,17 +38,19 @@ module that introduces it.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- **The local ring at a maximal point of a reduced scheme is a field.** -/
-theorem isField_stalk_of_isMax {X : Scheme.{u}} [IsReduced X] {x : X} (hx : IsMax x) :
+theorem isField_stalk_of_isMax {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X] {x : X} (hx : IsMax x) :
     IsField (X.presheaf.stalk x) := by
   have hdim : ringKrullDim (X.presheaf.stalk x) = 0 := by
-    rw [ringKrullDim_stalk_eq_coheight]
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
     simpa only [WithBot.coe_zero] using
       congrArg (fun d : ℕ∞ => (d : WithBot ℕ∞)) (Order.coheight_eq_zero.mpr hx)
   have : Ring.KrullDimLE 0 (X.presheaf.stalk x) :=
@@ -58,7 +60,7 @@ theorem isField_stalk_of_isMax {X : Scheme.{u}} [IsReduced X] {x : X} (hx : IsMa
 /-- **The local ring at a maximal point of a reduced scheme has length one over itself.** The
 multiplicity of a one-dimensional irreducible component, in the sense of Stacks Tag 0AYW, is
 therefore one on a reduced scheme. -/
-theorem length_stalk_eq_one_of_isMax {X : Scheme.{u}} [IsReduced X] {x : X} (hx : IsMax x) :
+theorem length_stalk_eq_one_of_isMax {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X] {x : X} (hx : IsMax x) :
     Module.length (X.presheaf.stalk x) (X.presheaf.stalk x) = 1 := by
   have hfield := isField_stalk_of_isMax hx
   have : IsSimpleModule (X.presheaf.stalk x) (X.presheaf.stalk x) :=
@@ -67,3 +69,4 @@ theorem length_stalk_eq_one_of_isMax {X : Scheme.{u}} [IsReduced X] {x : X} (hx 
   exact Module.length_eq_one _ _
 
 end AlgebraicGeometry
+end Stacks

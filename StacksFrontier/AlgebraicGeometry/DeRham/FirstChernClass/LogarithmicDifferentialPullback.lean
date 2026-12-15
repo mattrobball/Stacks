@@ -91,13 +91,14 @@ differential is the product of the two.
 * [Stacks Project, Tag 07HX](https://stacks.math.columbia.edu/tag/07HX)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.LerayLowDegree (abelianPushforward)
 open Stacks.GlueSquishUnits (unitsPushforwardMap unitsPushforwardMap_app)
@@ -105,8 +106,9 @@ open Stacks.GlueSquishUnits (unitsPushforwardMap unitsPushforwardMap_app)
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X' X S' S : Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S)
+variable {X' X S' S : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S)
   (hcomm : f ≫ p = p' ≫ g)
 
 /-- **Logarithmic differentiation commutes with the canonical homomorphism of de Rham
@@ -246,3 +248,4 @@ theorem unitsComplexPushforwardMapPlus_logarithmicDifferentialComplexMapPlus :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

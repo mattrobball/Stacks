@@ -71,7 +71,7 @@ it, not a new reading.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -121,7 +121,7 @@ theorem isLeftAdjoint_quasiCoherentDerivedPushforward_projToSpecCoeff :
     (quasiCoherentDerivedPushforwardProjToSpec R n).IsLeftAdjoint :=
   have := quasiCompact_projToSpecCoeff R n
   have := quasiSeparated_projToSpecCoeff R n
-  isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (projToSpecCoeff R n)
+  AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward (projToSpecCoeff R n)
 
 /-- **`a = f^×`, the twisted inverse image of the structure morphism `f : ℙⁿ_R ⟶ Spec R`**: the
 right adjoint of `Rf_*` on the quasi-coherent derived categories. This is the functor

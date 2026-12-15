@@ -83,11 +83,11 @@ private structure Patch (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuat
   /-- The chart lies over `S` by the structure morphism of the model. -/
   chart_comp : chart ≫ f = nodalModelHom R π m
   /-- `X ⟶ S` is at-worst-nodal of relative dimension one. -/
-  nodal : IsAtWorstNodalOfRelativeDimensionOne f
+  nodal : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f
   /-- The regular open. -/
   reg : X.Opens
   /-- It is regular. -/
-  isRegular_reg : IsRegular reg.toScheme
+  isRegular_reg : AlgebraicGeometry.IsRegular reg.toScheme
   /-- The chart and the regular open cover `X`. -/
   cover : chart.opensRange ⊔ reg = ⊤
   /-- When the chart is singular its origin lies outside the regular open. -/
@@ -95,7 +95,7 @@ private structure Patch (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuat
     chart.base (nodalModelOriginPoint (isMaximal_span_singleton_of_irreducible hπ) h1) ∉ reg
 
 /-- The empty open of a scheme is regular: it has no points. -/
-private theorem isRegular_bot (X : Scheme.{u}) : IsRegular (⊥ : X.Opens).toScheme :=
+private theorem isRegular_bot (X : Scheme.{u}) : AlgebraicGeometry.IsRegular (⊥ : X.Opens).toScheme :=
   fun x ↦ absurd x.property (by simp)
 
 /-- **The induction of [Stacks, Tag 0CDC].** A patch of exponent `m` is resolved by `⌊m/2⌋`
@@ -104,7 +104,7 @@ private theorem exists_chain_of_patch {π : R} (hπ : Irreducible π) (m : ℕ) 
     ∀ (X : Scheme.{u}) (f : X ⟶ Spec (CommRingCat.of R)), Patch R hπ m X f →
       ∃ (Y : Scheme.{u}) (g : Y ⟶ X),
         PointBlowupChainOfLength X Set.univ (m / 2) Y g ∧
-        IsAtWorstNodalOfRelativeDimensionOne (g ≫ f) ∧ IsRegular Y := by
+        AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (g ≫ f) ∧ AlgebraicGeometry.IsRegular Y := by
   induction m using Nat.strong_induction_on with
   | _ m ih =>
   intro X f P
@@ -115,8 +115,8 @@ private theorem exists_chain_of_patch {π : R} (hπ : Irreducible π) (m : ℕ) 
       exact .refl
     · rw [Category.id_comp]
       exact P.nodal
-    · refine isRegular_of_sup_eq_top P.chart.opensRange P.reg
-        (isRegular_opensRange P.chart ?_) P.isRegular_reg P.cover
+    · refine AlgebraicGeometry.isRegular_of_sup_eq_top P.chart.opensRange P.reg
+        (AlgebraicGeometry.isRegular_opensRange P.chart ?_) P.isRegular_reg P.cover
       interval_cases m
       · exact isRegular_nodalModel_zero R π
       · exact isRegular_nodalModel_one hπ
@@ -162,8 +162,8 @@ private theorem exists_chain_of_patch {π : R} (hπ : Irreducible π) (m : ℕ) 
         AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
             (⟨{o}, hoC⟩ : Closeds (nodalModel R π m))) ≫ ι = hj ≫ b ∧
         Set.range hj.base = b ⁻¹' Set.range ι.base := by
-    rw [← pointIdeal_comap_isOpenImmersion ι o hoC hpC]
-    exact exists_isOpenImmersion_blowUp_comap M ι
+    rw [← AlgebraicGeometry.pointIdeal_comap_isOpenImmersion ι o hoC hpC]
+    exact AlgebraicGeometry.exists_isOpenImmersion_blowUp_comap M ι
   have := hcmpoi
   obtain ⟨κ⟩ := nonempty_over_iso_blowUpToBase_nodalModelOriginPoint hmax h1
   set e := (Over.forget (nodalModel R π m)).mapIso κ with hedef
@@ -178,7 +178,7 @@ private theorem exists_chain_of_patch {π : R} (hπ : Irreducible π) (m : ℕ) 
   have hj1range : Set.range j₁.base = Set.range hcmp.base := by
     rw [hj1def]
     simp only [Scheme.Hom.comp_base, TopCat.hom_comp, ContinuousMap.coe_comp, Set.range_comp]
-    rw [(surjective_base_of_isIso e.hom).range_eq, Set.image_univ]
+    rw [(AlgebraicGeometry.surjective_base_of_isIso e.hom).range_eq, Set.image_univ]
   -- The new chart: the central chart of the blowup, the model of exponent `m - 2`.
   obtain ⟨jc, hjcoi, hjcw, hjcrange⟩ := exists_isOpenImmersion_nodalModel_sub_two hπ.ne_zero hm
   have := hjcoi
@@ -193,11 +193,11 @@ private theorem exists_chain_of_patch {π : R} (hπ : Irreducible π) (m : ℕ) 
     intro z hz hz'
     exact hpW (by rw [← Set.mem_singleton_iff.mp hz']; exact hz)
   have hbiso : IsIso (b ∣_ P.reg) :=
-    isIso_blowUpToBase_restrict_of_subset_compl_support M P.reg hregsub
-  have hregpre : IsRegular (b ⁻¹ᵁ P.reg).toScheme :=
-    IsRegular.of_iso (asIso (b ∣_ P.reg)) P.isRegular_reg
+    AlgebraicGeometry.isIso_blowUpToBase_restrict_of_subset_compl_support M P.reg hregsub
+  have hregpre : AlgebraicGeometry.IsRegular (b ⁻¹ᵁ P.reg).toScheme :=
+    AlgebraicGeometry.IsRegular.of_iso (asIso (b ∣_ P.reg)) P.isRegular_reg
   have houter : ∀ i : Fin 3, i ≠ 0 →
-      IsRegular (Spec (CommRingCat.of
+      AlgebraicGeometry.IsRegular (Spec (CommRingCat.of
         (affineBlowup (nodalCenter R π (π ^ m)) (nodalCenterGen R π m i)))) := by
     intro i hi
     have hring : IsRegularRing
@@ -213,15 +213,15 @@ private theorem exists_chain_of_patch {π : R} (hπ : Irreducible π) (m : ℕ) 
     if k.down = 0 then b ⁻¹ᵁ P.reg
     else (nodalModelBlowupChart R π m k.down ≫ j₁).opensRange with hΩdef
   set W₁ := ⨆ k, Ω k with hW1def
-  have hΩreg : ∀ k, IsRegular (Ω k).toScheme := by
+  have hΩreg : ∀ k, AlgebraicGeometry.IsRegular (Ω k).toScheme := by
     intro k
     by_cases hk : k.down = 0
     · simpa [hΩdef, hk] using hregpre
     · have : Ω k = (nodalModelBlowupChart R π m k.down ≫ j₁).opensRange := by
         simp [hΩdef, hk]
       rw [this]
-      exact isRegular_opensRange _ (houter k.down hk)
-  have hW1reg : IsRegular W₁.toScheme := isRegular_iSup_opens Ω hΩreg
+      exact AlgebraicGeometry.isRegular_opensRange _ (houter k.down hk)
+  have hW1reg : AlgebraicGeometry.IsRegular W₁.toScheme := AlgebraicGeometry.isRegular_iSup_opens Ω hΩreg
   -- The new chart and the new regular open cover the blowup.
   have hj1cover : j₁.opensRange ⊔ (b ⁻¹ᵁ P.reg) = ⊤ := by
     refine le_antisymm le_top fun z _ ↦ ?_
@@ -250,7 +250,7 @@ private theorem exists_chain_of_patch {π : R} (hπ : Irreducible π) (m : ℕ) 
         exact Scheme.Hom.mem_opensRange.mpr ⟨u, by rw [← hv, ← hu]; rfl⟩
     · exact Or.inr (TopologicalSpace.Opens.mem_iSup.mpr ⟨ULift.up 0, by simpa [hΩdef] using hz⟩)
   -- The blowup is again at-worst-nodal over `S`.
-  have hnodal₁ : IsAtWorstNodalOfRelativeDimensionOne (b ≫ f) := by
+  have hnodal₁ : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (b ≫ f) := by
     set Λ : ULift.{u} Bool → (AlgebraicGeometry.blowUp M).Opens := fun c =>
       if c.down then j₁.opensRange else b ⁻¹ᵁ P.reg with hΛdef
     have hΛcover : ⨆ c, Λ c = ⊤ := by
@@ -265,7 +265,7 @@ private theorem exists_chain_of_patch {π : R} (hπ : Irreducible π) (m : ℕ) 
           (show z ∈ ⨆ c, Λ c from by rw [hΛcover]; trivial)
         exact ⟨c, ⟨z, hc⟩, rfl⟩
       · infer_instance
-    refine (isAtWorstNodalOfRelativeDimensionOne_iff_of_etaleCovering _ _ hcov).mpr fun c => ?_
+    refine (AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_iff_of_etaleCovering _ _ hcov).mpr fun c => ?_
     by_cases hc : c.down
     · have hΛc : Λ c = j₁.opensRange := by simp [hΛdef, hc]
       rw [hΛc]
@@ -277,15 +277,15 @@ private theorem exists_chain_of_patch {π : R} (hπ : Irreducible π) (m : ℕ) 
           = j₁.opensRange.ι ≫ (b ≫ f) := by
         rw [← h0, Iso.inv_hom_id_assoc]
       rw [← hfac]
-      exact isAtWorstNodalOfRelativeDimensionOne_comp_etale _ _
+      exact AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_comp_etale _ _
         (isAtWorstNodalOfRelativeDimensionOne_nodalModelBlowupToBase hπ.ne_zero hm)
     · have hΛc : Λ c = b ⁻¹ᵁ P.reg := by simp [hΛdef, hc]
       rw [hΛc]
       have hfac : (b ⁻¹ᵁ P.reg).ι ≫ (b ≫ f) = (b ∣_ P.reg) ≫ (P.reg.ι ≫ f) := by
         rw [← Category.assoc, ← morphismRestrict_ι b P.reg, Category.assoc]
       rw [hfac]
-      exact isAtWorstNodalOfRelativeDimensionOne_comp_etale _ (b ∣_ P.reg)
-        (isAtWorstNodalOfRelativeDimensionOne_comp_etale f P.reg.ι P.nodal)
+      exact AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_comp_etale _ (b ∣_ P.reg)
+        (AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_comp_etale f P.reg.ι P.nodal)
   -- The new origin is outside the new regular open.
   have horigin₁ : ∀ h1' : 1 ≤ m - 2, 2 ≤ m - 2 →
       ι₁.base (nodalModelOriginPoint hmax h1') ∉ W₁ := by
@@ -293,12 +293,12 @@ private theorem exists_chain_of_patch {π : R} (hπ : Irreducible π) (m : ℕ) 
     have hst : IsRegularLocalRing
         ((AlgebraicGeometry.blowUp M).presheaf.stalk
           (ι₁.base (nodalModelOriginPoint hmax h1'))) :=
-      (isRegularLocalRing_stalk_iff_of_isOpenImmersion W₁.ι
+      (AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion W₁.ι
         ⟨ι₁.base (nodalModelOriginPoint hmax h1'), hmem⟩).mp
         (hW1reg.isRegularLocalRing_stalk _)
     exact not_isRegularLocalRing_stalk_of_asIdeal_eq_nodalModelOrigin hπ hm'
       (nodalModelOriginPoint hmax h1') rfl
-      ((isRegularLocalRing_stalk_iff_of_isOpenImmersion ι₁ _).mpr hst)
+      ((AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion ι₁ _).mpr hst)
   -- Apply the inductive hypothesis to the blowup.
   obtain ⟨Y, g, hchain, hnodalY, hregY⟩ := ih (m - 2) (by omega)
     (AlgebraicGeometry.blowUp M) (b ≫ f)
@@ -330,7 +330,7 @@ dimension 1 and X_{⌊n/2⌋} is regular"]
 public theorem exists_pointBlowupChainOfLength_nodalModel {π : R} (hπ : Irreducible π) (n : ℕ) :
     ∃ (Y : Scheme.{u}) (g : Y ⟶ nodalModel R π n),
       PointBlowupChainOfLength (nodalModel R π n) Set.univ (n / 2) Y g ∧
-      IsAtWorstNodalOfRelativeDimensionOne (g ≫ nodalModelHom R π n) ∧ IsRegular Y :=
+      AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (g ≫ nodalModelHom R π n) ∧ AlgebraicGeometry.IsRegular Y :=
   exists_chain_of_patch hπ n (nodalModel R π n) (nodalModelHom R π n)
     { chart := 𝟙 _
       isOpenImmersion_chart := inferInstance

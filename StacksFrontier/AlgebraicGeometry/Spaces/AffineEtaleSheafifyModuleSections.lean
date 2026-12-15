@@ -48,19 +48,21 @@ bijective morphisms by `AlgebraicGeometry.Space.moduleWEqualsLocallyBijective`.
 * [Stacks Project, Tag 0EN6](https://stacks.math.columbia.edu/tag/0EN6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u z
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- **Sheafification of a presheaf of modules on the small étale site does not change the
@@ -83,7 +85,7 @@ theorem isIso_sheafificationUnit_app_affineEtale (hF : IsAlgebraicSpace B S hS F
   obtain ⟨h₁, h₂⟩ := AffineEtale.inclusion_isSpecialCocontinuous B S hS F hF
   have : IsIso ((toSheafify (SmallEtale.topology B S hS F) P.presheaf).app
       (op ((AffineEtale.inclusion B S hS F).obj U))) :=
-    Presheaf.isIso_toSheafify_app_of_isDenseSubsite _ _ _ P.presheaf hP U
+    CategoryTheory.Presheaf.isIso_toSheafify_app_of_isDenseSubsite _ _ _ P.presheaf hP U
   rw [ConcreteCategory.isIso_iff_bijective]
   exact ConcreteCategory.bijective_of_isIso
     ((toSheafify (SmallEtale.topology B S hS F) P.presheaf).app
@@ -97,7 +99,7 @@ theorem isIso_sheafificationUnit_app_of_isAffine (hF : IsAlgebraicSpace B S hS F
     (P : PresheafOfModules.{max (u + 1) z} R.obj)
     (hP : Presheaf.IsSheaf (AffineEtale.topology B S hS F)
       ((AffineEtale.inclusion B S hS F).op ⋙ P.presheaf))
-    (U : SmallEtale B S hS F) (hU : IsAffine (smallEtaleScheme B S hS F U)) :
+    (U : SmallEtale B S hS F) (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS F U)) :
     haveI := moduleHasWeakSheafify.{u, z} B S hS F
     haveI := moduleWEqualsLocallyBijective.{u, z} B S hS F
     IsIso (((PresheafOfModules.sheafificationAdjunction.{max (u + 1) z}
@@ -113,12 +115,12 @@ theorem bijective_toMeromorphicSectionSheaf_of_isAffine (hF : IsAlgebraicSpace B
     (M : Modules.{u} B S hS F hF)
     (hM : Presheaf.IsSheaf (AffineEtale.topology B S hS F)
       ((AffineEtale.inclusion B S hS F).op ⋙ meromorphicSectionModuleUp B S hS F hF M))
-    (U : SmallEtale B S hS F) (hU : IsAffine (smallEtaleScheme B S hS F U)) :
+    (U : SmallEtale B S hS F) (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS F U)) :
     Function.Bijective (toMeromorphicSectionSheaf B S hS F hF M U) := by
   obtain ⟨h₁, h₂⟩ := AffineEtale.inclusion_isSpecialCocontinuous B S hS F hF
   have : IsIso ((toSheafify (SmallEtale.topology B S hS F)
       (meromorphicSectionModuleUp B S hS F hF M)).app (op U)) :=
-    Presheaf.isIso_toSheafify_app_of_isDenseSubsite _ _ _
+    CategoryTheory.Presheaf.isIso_toSheafify_app_of_isDenseSubsite _ _ _
       (meromorphicSectionModuleUp B S hS F hF M) hM ⟨U, hU⟩
   exact (ConcreteCategory.bijective_of_isIso
     ((toSheafify (SmallEtale.topology B S hS F)
@@ -128,3 +130,4 @@ theorem bijective_toMeromorphicSectionSheaf_of_isAffine (hF : IsAlgebraicSpace B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

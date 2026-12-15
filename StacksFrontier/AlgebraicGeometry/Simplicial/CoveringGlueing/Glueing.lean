@@ -50,6 +50,7 @@ site, as in Situation 0DC9 (`AlgebraicGeometry.RingedSite.LocalDerivedCategory`)
 * [Stacks Project, Tag 0D7S](https://stacks.math.columbia.edu/tag/0D7S)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.RingedSite.CoveringGlueing.cechTotalRestriction_additive
 attribute [local instance]
@@ -74,7 +75,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry Simplicial
 
 universe u
 
@@ -202,7 +203,7 @@ variable (P OC f E ρ) in
 theorem nonempty_glueing_of_mem (hf : Presieve.ofArrows U f ∈ P X)
     (hρ : IsCocycle (X := pretopologyRingedSite P OC) f ρ)
     (hExt : ∀ (i : ι) {V : C} (a : V ⟶ U i) (n : ℤ), n < 0 →
-      Subsingleton (DerivedCategory.Ext ((derivedOverMap.{0} (pretopologyRingedSite P OC) a).obj
+      Subsingleton (CategoryTheory.DerivedCategory.Ext ((derivedOverMap.{0} (pretopologyRingedSite P OC) a).obj
         (E i)) ((derivedOverMap.{0} (pretopologyRingedSite P OC) a).obj (E i)) n))
     (hBound : ∃ t : ℤ, ∀ (i : ι) (n : ℤ), n < t →
       IsZero ((DerivedCategory.homologyFunctor _ n).obj (E i))) :
@@ -263,7 +264,7 @@ theorem Glueing.summandIdentification_iff (hρ : IsCocycle (X := pretopologyRing
         (cechLift (X := pretopologyRingedSite P OC) f) n t).map
         (((situation (overRingedSite P OC (X := X)).J ((coveringLocallyGiven P OC f E ρ hρ).image
           (cechLift (X := pretopologyRingedSite P OC) f))).derivedComponentModuleRestriction
-          (structureSheaf (overRingedSite P OC (X := X)) ((coveringLocallyGiven P OC f E ρ hρ).image
+          (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) ((coveringLocallyGiven P OC f E ρ hρ).image
             (cechLift (X := pretopologyRingedSite P OC) f))) n).map ε) ≫
         ((B.summandIdentification hρ).iso n t).hom = ((A.summandIdentification hρ).iso n t).hom ↔
       ((pretopologyRingedSite P OC).derivedIteratedSliceTransport X
@@ -282,7 +283,7 @@ theorem Glueing.summandIdentification_iff (hρ : IsCocycle (X := pretopologyRing
             (((cechLift (X := pretopologyRingedSite P OC) f).obj (op n)).obj t).a).map
               (A.iso (t 0)).hom) := by
   subst he
-  exact comp_iff_of_naturality _ ((cechSummandIso P OC f n t).app A.obj) _ _ _ _
+  exact CategoryTheory.comp_iff_of_naturality _ ((cechSummandIso P OC f n t).app A.obj) _ _ _ _
     ((cechSummandIso P OC f n t).hom.naturality e)
 
 variable (P OC f E ρ) in
@@ -291,7 +292,7 @@ isomorphic by exactly one isomorphism compatible with the identifications `ρ_i`
 theorem existsUnique_glueing_iso_of_mem (hf : Presieve.ofArrows U f ∈ P X)
     (hρ : IsCocycle (X := pretopologyRingedSite P OC) f ρ)
     (hExt : ∀ (i : ι) {V : C} (a : V ⟶ U i) (n : ℤ), n < 0 →
-      Subsingleton (DerivedCategory.Ext ((derivedOverMap.{0} (pretopologyRingedSite P OC) a).obj
+      Subsingleton (CategoryTheory.DerivedCategory.Ext ((derivedOverMap.{0} (pretopologyRingedSite P OC) a).obj
         (E i)) ((derivedOverMap.{0} (pretopologyRingedSite P OC) a).obj (E i)) n))
     (A B : Glueing (X := pretopologyRingedSite P OC) f E ρ) :
     ∃! e : A.obj ≅ B.obj, ∀ i : ι,
@@ -309,14 +310,14 @@ theorem existsUnique_glueing_iso_of_mem (hf : Presieve.ofArrows U f ∈ P X)
   · have := RingedSite.derivedIteratedSliceTransport_isEquivalence (pretopologyRingedSite P OC) X
       (((cechLift (X := pretopologyRingedSite P OC) f).obj (op ⦋0⦌)).obj
         (cechVertex (X := pretopologyRingedSite P OC) f i)).V
-    exact comp_eq_of_map_comp_eq _ _
+    exact CategoryTheory.comp_eq_of_map_comp_eq _ _
       (fun _ _ h => derivedOverMap_cechVertex_map_injective (X := pretopologyRingedSite P OC) f h)
       _ _ _ ((Glueing.summandIdentification_iff hρ A B (FF.preimage ε.hom) (FF.map_preimage _)
         ⦋0⦌ (cechVertex (X := pretopologyRingedSite P OC) f i)).1
           (hε ⦋0⦌ (cechVertex (X := pretopologyRingedSite P OC) f i)))
   · have h : (cechTotalRestriction P OC f).mapDerivedCategory.mapIso e = ε :=
       hεu _ fun n t => (Glueing.summandIdentification_iff hρ A B e.hom rfl n t).2
-        (map_comp_eq_of_comp_eq _ _ _ _ _ (he _))
+        (CategoryTheory.map_comp_eq_of_comp_eq _ _ _ _ _ (he _))
     ext
     exact FF.map_injective ((congrArg Iso.hom h).trans (FF.map_preimage ε.hom).symm)
 
@@ -341,7 +342,7 @@ theorem existsUnique_glueing {X : RingedSite.{u, u, u}} [hX : HasPullbacks X.C] 
     (hf : Sieve.generate (Presieve.ofArrows U f) ∈ X.J X₀)
     (hρ : IsCocycle f ρ)
     (hExt : ∀ (i : ι) {V : X.C} (a : V ⟶ U i) (n : ℤ), n < 0 →
-      Subsingleton (DerivedCategory.Ext ((derivedOverMap.{0} X a).obj (E i))
+      Subsingleton (CategoryTheory.DerivedCategory.Ext ((derivedOverMap.{0} X a).obj (E i))
         ((derivedOverMap.{0} X a).obj (E i)) n))
     (hBound : ∃ t : ℤ, ∀ (i : ι) (n : ℤ), n < t →
       IsZero ((DerivedCategory.homologyFunctor _ n).obj (E i))) :
@@ -363,3 +364,4 @@ theorem existsUnique_glueing {X : RingedSite.{u, u, u}} [hX : HasPullbacks X.C] 
 end AlgebraicGeometry.RingedSite.CoveringGlueing
 
 end
+end Stacks

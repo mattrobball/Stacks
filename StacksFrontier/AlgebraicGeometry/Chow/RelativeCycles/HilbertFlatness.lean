@@ -71,17 +71,17 @@ At a point `i z` of the closed subscheme the stalk of `i_* 𝒪_Z` is the local 
 assertion is flatness of `i ≫ f` at `z`, which is part of the data of the member. At a point
 outside the closed subscheme the stalk vanishes (Tag 00AE), and the zero module is flat. -/
 theorem isFlatOverAt_structureModule (Z : HilbertCycleDatum f r) (x : X) :
-    IsFlatOverAt f.toLRSHom.toShHom Z.structureModule x := by
+    AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom Z.structureModule x := by
   by_cases hx : x ∈ Set.range (ConcreteCategory.hom Z.ideal.subschemeι.base)
   · obtain ⟨z, hz⟩ := hx
     have := Z.flat
-    refine hz ▸ (isFlatOverAt_pushforward_finite_iff Z.ideal.subschemeι f
+    refine hz ▸ (AlgebraicGeometry.isFlatOverAt_pushforward_finite_iff Z.ideal.subschemeι f
       (SheafOfModules.unit Z.ideal.subscheme.ringCatSheaf) z
-      (preimage_singleton_of_isClosedImmersion Z.ideal.subschemeι z)).mp ?_
-    exact (isFlatOverAt_unit_iff_isFlatAt (Z.ideal.subschemeι ≫ f) z).mpr
+      (AlgebraicGeometry.preimage_singleton_of_isClosedImmersion Z.ideal.subschemeι z)).mp ?_
+    exact (AlgebraicGeometry.isFlatOverAt_unit_iff_isFlatAt (Z.ideal.subschemeι ≫ f) z).mpr
       (Flat.stalkMap (Z.ideal.subschemeι ≫ f) z)
-  · exact isFlatOverAt_of_subsingleton_stalk f Z.structureModule x
-      (subsingleton_stalk_pushforward_of_notMemRange' Z.ideal.subschemeι
+  · exact AlgebraicGeometry.isFlatOverAt_of_subsingleton_stalk f Z.structureModule x
+      (AlgebraicGeometry.subsingleton_stalk_pushforward_of_notMemRange' Z.ideal.subschemeι
         (SheafOfModules.unit Z.ideal.subscheme.ringCatSheaf) x hx)
 
 /-- **Stacks Project, Tag 0CWG for a member of `Hilb(X/S, r)`.** The pushed-forward structure
@@ -92,10 +92,10 @@ The non-flat locus of a fibre is empty by
 is less than every natural number. -/
 theorem isFlatOverInDimensionsGE_structureModule [LocallyOfFiniteType f]
     (Z : HilbertCycleDatum f r) (n : ℕ) :
-    IsFlatOverInDimensionsGE f Z.structureModule n := by
+    AlgebraicGeometry.IsFlatOverInDimensionsGE f Z.structureModule n := by
   intro s
   have hempty : IsEmpty
-      ↥{y : f.fiber s | ¬ IsFlatOverAt f.toLRSHom.toShHom Z.structureModule (f.fiberι s y)} :=
+      ↥{y : f.fiber s | ¬ AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom Z.structureModule (f.fiberι s y)} :=
     ⟨fun y => y.property (Z.isFlatOverAt_structureModule (f.fiberι s y.val))⟩
   rw [(topologicalKrullDim_eq_bot_iff_isEmpty _).mpr hempty]
   exact bot_lt_iff_ne_bot.mpr (WithBot.natCast_ne_bot n)

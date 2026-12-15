@@ -41,17 +41,19 @@ the substack.
 * [Stacks Project, Tag 04YM](https://stacks.math.columbia.edu/tag/04YM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism of presheaves on the big fppf site of `S` which is representable by immersions of
 schemes and surjective on points is representable by closed immersions. -/
@@ -69,7 +71,7 @@ end Space
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism of algebraic stacks which is an immersion and surjective on points is a closed
 immersion. -/
@@ -92,7 +94,7 @@ theorem isImmersion_fullSubcategoryInclusion_inverseImage
       (fullSubcategoryInclusion 𝒴 (P.inverseImage f.hom.hom.toFunctor)
         (isAlgebraicStack_inverseImage f P hA)) :=
   AlgebraicStacks.isImmersion_snd_of_isTwoFibreProduct B S hS (inverseImageSquare f P hA).swap
-    (Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_inverseImageSquare f P hA)) hi
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_inverseImageSquare f P hA)) hi
 
 /-- Let `f : 𝒴 ⟶ 𝒳` be a 1-morphism of algebraic stacks over `S` and let `P` cut out a locally
 closed substack of `𝒳`. If the image of `|f|` lies in the points of the substack, then `f`
@@ -103,7 +105,7 @@ theorem prop_obj_of_range_pointsMap_subset {𝒳 𝒴 : AlgebraicStacks.{u, w} B
     (hA : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P))
     (hsub : Set.range (AlgebraicStacks.pointsMap B S hS f) ⊆
       Set.range (AlgebraicStacks.pointsMap B S hS (fullSubcategoryInclusion 𝒳 P hA)))
-    {U : BigFppfOver B S hS} (hU : IsReduced ((BigFppfOver.toScheme B S hS).obj U))
+    {U : BigFppfOver B S hS} (hU : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj U))
     (x : 𝒴.val.val.p.Fiber U) :
     P (f.hom.hom.obj x.val) := by
   have := hP.1
@@ -119,7 +121,7 @@ theorem prop_obj_of_forall_pointsMap_mem {𝒳 𝒴 : AlgebraicStacks.{u, w} B S
     {P : ObjectProperty 𝒳.val.val.obj} (hP : IsLocallyClosedSubstack 𝒳 P)
     (hsub : ∀ q : AlgebraicStacks.points B S hS 𝒴, AlgebraicStacks.pointsMap B S hS f q ∈
       Set.range (AlgebraicStacks.pointsMap B S hS (fullSubcategoryInclusion 𝒳 P hP.2.choose)))
-    {U : BigFppfOver B S hS} (hU : IsReduced ((BigFppfOver.toScheme B S hS).obj U))
+    {U : BigFppfOver B S hS} (hU : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj U))
     (x : 𝒴.val.val.p.Fiber U) :
     P (f.hom.hom.obj x.val) :=
   prop_obj_of_range_pointsMap_subset B S hS f hP hP.2.choose (Set.range_subset_iff.mpr hsub) hU x
@@ -131,7 +133,7 @@ substack, then `P y`. -/
 theorem prop_of_range_pointsMap_subset {𝒳 : AlgebraicStacks.{u, w} B S hS}
     {P : ObjectProperty 𝒳.val.val.obj} (hP : IsLocallyClosedSubstack 𝒳 P)
     (hA : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P))
-    {T : BigFppfOver B S hS} (hT : IsReduced ((BigFppfOver.toScheme B S hS).obj T))
+    {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T))
     (y : 𝒳.val.val.p.Fiber T)
     (hsub : Set.range (AlgebraicStacks.pointsMap B S hS
         (Bicategory.InducedBicategory.mkHom (X := schemeStack.{u, w} B S hS T) (Y := 𝒳)
@@ -139,7 +141,7 @@ theorem prop_of_range_pointsMap_subset {𝒳 : AlgebraicStacks.{u, w} B S hS}
       Set.range (AlgebraicStacks.pointsMap B S hS (fullSubcategoryInclusion 𝒳 P hA))) :
     P y.val := by
   have := hP.1
-  let L := Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids T y (Over.mk (𝟙 T))
+  let L := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids T y (Over.mk (𝟙 T))
   exact prop_of_isHomLift_isIso B S hS (𝟙 T) inferInstance L.φ L.isStronglyCartesian.toIsHomLift
     (prop_obj_of_range_pointsMap_subset B S hS _ hP hA hsub hT ⟨Over.mk (𝟙 T), rfl⟩)
 
@@ -147,7 +149,7 @@ theorem prop_of_range_pointsMap_subset {𝒳 : AlgebraicStacks.{u, w} B S hS}
 stated pointwise, for the algebraicity proof carried by the locally closed substack condition. -/
 theorem prop_of_forall_pointsMap_mem {𝒳 : AlgebraicStacks.{u, w} B S hS}
     {P : ObjectProperty 𝒳.val.val.obj} (hP : IsLocallyClosedSubstack 𝒳 P)
-    {T : BigFppfOver B S hS} (hT : IsReduced ((BigFppfOver.toScheme B S hS).obj T))
+    {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T))
     (y : 𝒳.val.val.p.Fiber T)
     (hsub : ∀ q : AlgebraicStacks.points B S hS (schemeStack.{u, w} B S hS T),
       AlgebraicStacks.pointsMap B S hS
@@ -163,3 +165,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

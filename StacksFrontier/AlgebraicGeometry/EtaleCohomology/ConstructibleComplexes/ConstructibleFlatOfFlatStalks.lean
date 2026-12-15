@@ -47,11 +47,13 @@ empty sieve covers an object with empty underlying scheme.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
   SmallEtale.hasWeakSheafify_over_moduleCat_ring
@@ -102,9 +104,9 @@ theorem exists_iso_etaleModuleStalk_of_constant {Y : B.Scheme} (g : Y ⟶ X)
   let q := geometricPointSitePoint B Y.obj Y.property t
   let y : q.fiber.obj V := ⟨t₀.hom, rfl⟩
   exact ⟨t.map (B.inclusion.map g),
-    ⟨(GrothendieckTopology.Point.constantFiberIso _ _ (q.over y) E).symm ≪≫
+    ⟨(CategoryTheory.GrothendieckTopology.Point.constantFiberIso _ _ (q.over y) E).symm ≪≫
       (q.over y).sheafFiber.mapIso e ≪≫
-      (GrothendieckTopology.Point.sheafFiberOverIso q y (ModuleCat.{max (u + 1) r} Λ)).app _ ≪≫
+      (CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso q y (ModuleCat.{max (u + 1) r} Λ)).app _ ≪≫
       (smallEtalePullbackSheafFiberIso B g t (ModuleCat.{max (u + 1) r} Λ)).app F⟩⟩
 
 /-- **A constructible sheaf of `Λ`-modules with flat étale stalks is constructible flat**, for a
@@ -133,3 +135,4 @@ public theorem isConstructibleFlatModuleSheaf_of_flat_etaleModuleStalk [IsNoethe
   exact ⟨E, inferInstance, Module.Flat.projective_of_finitePresentation, ⟨e⟩⟩
 
 end AlgebraicGeometry
+end Stacks

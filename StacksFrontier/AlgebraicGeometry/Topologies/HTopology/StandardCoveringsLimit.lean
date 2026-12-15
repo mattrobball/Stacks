@@ -77,7 +77,8 @@ functor defining it blocks instance synthesis on the unreduced form.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v w w'
 
@@ -163,7 +164,7 @@ private noncomputable def baseChangeStageDiagram (i : I) (X : Over (D.obj i)) :
   Over.post D ⋙ Over.pullback X.hom ⋙ Over.forget X.left
 
 private lemma baseChangeStageDiagram_obj (i : I) (X : Over (D.obj i)) (j : Over i) :
-    (baseChangeStageDiagram D i X).obj j = pullback (D.map j.hom) X.hom := rfl
+    (baseChangeStageDiagram D i X).obj j = Limits.pullback (D.map j.hom) X.hom := rfl
 
 private lemma baseChangeStageDiagram_map_fst (i : I) (X : Over (D.obj i)) {j k : Over i}
     (e : j ⟶ k) :
@@ -197,7 +198,7 @@ private noncomputable def baseChangeStageCone (c : Cone D) (i : I) (X : Over (D.
   (Over.pullback X.hom ⋙ Over.forget X.left).mapCone ((Over.conePost D i).obj c)
 
 private lemma baseChangeStageCone_pt (c : Cone D) (i : I) (X : Over (D.obj i)) :
-    (baseChangeStageCone D c i X).pt = pullback (c.π.app i) X.hom := rfl
+    (baseChangeStageCone D c i X).pt = Limits.pullback (c.π.app i) X.hom := rfl
 
 private lemma baseChangeStageCone_π_fst (c : Cone D) (i : I) (X : Over (D.obj i))
     (k : Over i) :
@@ -360,7 +361,7 @@ private lemma exists_isAffine_finitePresentation_models (hc : IsLimit c) {K : Ty
   refine ⟨i, fun k ↦ (Over.pullback (D.map (maps k))).obj (models k), fun k ↦ ?_,
     fun k ↦ LimitFPObjectDescent.finitePresentation_overPullback _ _ (hfp k), ?_⟩
   · have : IsAffine (models k).left := haff k
-    change IsAffine (pullback (models k).hom (D.map (maps k)))
+    change IsAffine (Limits.pullback (models k).hom (D.map (maps k)))
     exact isAffine_of_isAffineHom (pullback.fst _ _)
   · exact ⟨fun k ↦ overPullbackCompIso _ _ _ (c.w (maps k)) (models k) ≪≫ (iso k).some⟩
 
@@ -615,7 +616,7 @@ private lemma exists_standardPHCovering_model (hc : IsLimit c) {K : Type*} [Fini
     have square := (isPullback_morphismRestrict
       ((baseChangeStageCone D c i Z).π.app k) (U t)).paste_vert
       (isPullback_baseChangeStageCone D c i Z k)
-    let δ : pullback (W.f t) (c.π.app k.left) ≅ V t := square.isoPullback.symm ≪≫ ε
+    let δ : Limits.pullback (W.f t) (c.π.app k.left) ≅ V t := square.isoPullback.symm ≪≫ ε
     refine Over.isoMk δ ?_
     change δ.hom ≫ j t ≫ Y.hom = pullback.snd (W.f t) (c.π.app k.left)
     have hγ : γ.hom ≫ Y.hom = pullback.fst (c.π.app i) Z.hom := by
@@ -698,9 +699,9 @@ private lemma exists_isStandardHCovering_model_of_isLimit_small (hc : IsLimit c)
     · intro t
       have : IsAffine (X t).left := haX t
       have : IsAffine (F.X t) := by
-        change IsAffine (pullback (X t).hom (D.map ei))
+        change IsAffine (Limits.pullback (X t).hom (D.map ei))
         exact isAffine_of_isAffineHom (pullback.fst (X t).hom (D.map ei))
-      change IsAffine (pullback (F.f t) (D.map e))
+      change IsAffine (Limits.pullback (F.f t) (D.map e))
       exact isAffine_of_isAffineHom (pullback.fst (F.f t) (D.map e))
     · intro t
       exact LimitFPObjectDescent.finitePresentation_overPullback _ _
@@ -746,7 +747,7 @@ public theorem exists_hom_isStandardHCovering_model_of_isLimit {I : Type v} [Cat
     (f : (E.pullback₂ (c.π.app i)).Hom (F.pullback₂ (c.π.app i))) :
     ∃ (j : I) (e : j ⟶ i) (g : (E.pullback₂ (D.map e)).Hom (F.pullback₂ (D.map e))),
       (pullback₂CompIso (D.map e) (c.π.app j) (c.π.app i) (c.w e) E).hom ≫ f =
-        g.pullback₂ (c.π.app j) ≫
+        (CategoryTheory.PreZeroHypercover.Hom.pullback₂ (φ := g) (c.π.app j)) ≫
           (pullback₂CompIso (D.map e) (c.π.app j) (c.π.app i) (c.w e) F).hom := by
   classical
   have hfinE : Finite E.I₀ := hE.1
@@ -799,8 +800,8 @@ public theorem eventually_eq_hom_isStandardHCovering_of_isLimit {I : Type v} [Ca
     [IsCofiltered I] [EssentiallySmall.{u} I] (D : I ⥤ Scheme.{u}) [∀ i, IsAffine (D.obj i)]
     (c : Cone D) (hc : IsLimit c) (i : I) (E F : PreZeroHypercover.{v} (D.obj i))
     (hE : IsStandardHCovering E.f) (hF : IsStandardHCovering F.f) (f g : E.Hom F)
-    (hfg : f.pullback₂ (c.π.app i) = g.pullback₂ (c.π.app i)) :
-    ∃ (j : I) (e : j ⟶ i), f.pullback₂ (D.map e) = g.pullback₂ (D.map e) := by
+    (hfg : (CategoryTheory.PreZeroHypercover.Hom.pullback₂ (φ := f) (c.π.app i)) = (CategoryTheory.PreZeroHypercover.Hom.pullback₂ (φ := g) (c.π.app i))) :
+    ∃ (j : I) (e : j ⟶ i), (CategoryTheory.PreZeroHypercover.Hom.pullback₂ (φ := f) (D.map e)) = (CategoryTheory.PreZeroHypercover.Hom.pullback₂ (φ := g) (D.map e)) := by
   classical
   have : ∀ k, CompactSpace (D.obj k) := fun k ↦ inferInstance
   have : ∀ k, QuasiSeparatedSpace (D.obj k) := fun k ↦ inferInstance
@@ -826,8 +827,8 @@ public theorem eventually_eq_hom_isStandardHCovering_of_isLimit {I : Type v} [Ca
       cases hidxF
       have hX := PreZeroHypercover.pullback₂_X (c.π.app i) E k
       have hY := PreZeroHypercover.pullback₂_X (c.π.app i) F (f.s₀ k)
-      have hh₀ : HEq ((f.pullback₂ (c.π.app i)).h₀ k)
-          (((⟨f.s₀, gh, gw⟩ : E.Hom F).pullback₂ (c.π.app i)).h₀ k) :=
+      have hh₀ : HEq (((CategoryTheory.PreZeroHypercover.Hom.pullback₂ (φ := f) (c.π.app i))).h₀ k)
+          (((CategoryTheory.PreZeroHypercover.Hom.pullback₂ (φ := (⟨f.s₀, gh, gw⟩ : E.Hom F)) (c.π.app i))).h₀ k) :=
         Quiver.heq_of_homOfEq_ext rfl
           (congrArg (fun t ↦ (F.pullback₂ (c.π.app i)).X t) (congrFun hs' k)) (hcompfg k)
       have hover : HEq (Over.Hom.left ((Over.pullback (c.π.app i)).map (φ k)))
@@ -835,7 +836,7 @@ public theorem eventually_eq_hom_isStandardHCovering_of_isLimit {I : Type v} [Ca
         apply Quiver.heq_of_homOfEq_ext hX.symm hY.symm
         cases hX
         cases hY
-        simpa [PreZeroHypercover.Hom.pullback₂, PreZeroHypercover.Hom.pullback₂Map, φ, ψ, X,
+        simpa [CategoryTheory.PreZeroHypercover.Hom.pullback₂, CategoryTheory.PreZeroHypercover.Hom.pullback₂Map, φ, ψ, X,
           Y, Over.pullback, Quiver.homOfEq] using eq_of_heq hh₀
       exact eq_of_heq hover
     exact eventually_eq_of_baseChange_eq D c hc i (X k) (Y k) (hE.2.2.1 k)
@@ -850,8 +851,8 @@ public theorem eventually_eq_hom_isStandardHCovering_of_isLimit {I : Type v} [Ca
     PreZeroHypercover.pullback₂_I₀ (D.map e) F
   cases hidxE
   cases hidxF
-  refine hom_eq_of_s₀_eq_of_heq (a := f.pullback₂ (D.map e))
-    (b := (⟨f.s₀, gh, gw⟩ : E.Hom F).pullback₂ (D.map e)) rfl ?_
+  refine hom_eq_of_s₀_eq_of_heq (a := (CategoryTheory.PreZeroHypercover.Hom.pullback₂ (φ := f) (D.map e)))
+    (b := (CategoryTheory.PreZeroHypercover.Hom.pullback₂ (φ := (⟨f.s₀, gh, gw⟩ : E.Hom F)) (D.map e))) rfl ?_
   intro k
   have hcomp : (Over.pullback (D.map e)).map (φ k) = (Over.pullback (D.map e)).map (ψ k) := by
     have hde : D.map (b k) ≫ D.map (arr k) = D.map e := by rw [← D.map_comp, hb k]
@@ -866,7 +867,8 @@ public theorem eventually_eq_hom_isStandardHCovering_of_isLimit {I : Type v} [Ca
   apply Quiver.heq_of_homOfEq_ext hX hY
   cases hX
   cases hY
-  simpa [PreZeroHypercover.Hom.pullback₂, PreZeroHypercover.Hom.pullback₂Map, φ, ψ, X, Y,
+  simpa [CategoryTheory.PreZeroHypercover.Hom.pullback₂, CategoryTheory.PreZeroHypercover.Hom.pullback₂Map, φ, ψ, X, Y,
     Over.pullback, Quiver.homOfEq] using hh
 
 end AlgebraicGeometry
+end Stacks

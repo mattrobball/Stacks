@@ -69,10 +69,11 @@ reused rather than restated.
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open CategoryTheory.Pseudofunctor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
+open _root_.CategoryTheory.Pseudofunctor Opposite
 
 universe u
 
@@ -98,8 +99,8 @@ noncomputable def transitionInverseImageType (φ : n ⟶ m) :
       sheafPullbackConstruction.sheafPullback ((C.underlying.map φ).toFunctor) (Type u)
         (C.coverage n).toGrothendieck (C.coverage m).toGrothendieck
   | ⟨Sum.inr C⟩ =>
-      ((C.underlying.map φ.op).toFunctor).sheafPullbackCocontinuous (Type u)
-        (topologyOfCoverings (C.coverage (op m))) (topologyOfCoverings (C.coverage (op n)))
+      (Functor.sheafPullbackCocontinuous ((C.underlying.map φ.op).toFunctor) (Type u)
+        (topologyOfCoverings (C.coverage (op m))) (topologyOfCoverings (C.coverage (op n))))
 
 /-- Inverse image along the component inclusion is restriction: **Stacks 00XR (1)** at the
 component inclusion, the inverse image of `componentMorphism` being `CategoryTheory.gInv` and
@@ -108,8 +109,8 @@ noncomputable def componentInverseImageIsoPushforward (m : SimplexCategory) :
     (componentMorphism S m).inverseImage ≅
       (componentFunctor S m).sheafPushforwardContinuous (Type u)
         (S.componentTopology m) S.totalTopology :=
-  (componentFunctor S m).sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type u)
-    (S.componentTopology m) S.totalTopology
+  (Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (componentFunctor S m) (Type u)
+    (S.componentTopology m) S.totalTopology)
 
 end CategoryTheory.SimplicialSiteSituation
 
@@ -251,3 +252,4 @@ noncomputable def componentLowerShriek_restrictIsoCoproduct (n m : SimplexCatego
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

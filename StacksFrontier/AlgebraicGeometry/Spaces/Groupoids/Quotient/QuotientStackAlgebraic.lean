@@ -95,15 +95,17 @@ reduces it to Stacks 04M9 together with the three properties of `s`, which is wh
 * [Stacks Project, Tag 06FI](https://stacks.math.columbia.edu/tag/06FI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 /-- Flatness of a morphism of algebraic spaces over `S` (**Stacks 03ML**, part (1)), as a
 property of morphisms of the category of algebraic spaces over `S`. -/
@@ -123,14 +125,14 @@ finite presentation, from a stack in groupoids represented by an algebraic space
 
 This is a general criterion about an arbitrary 1-morphism of stacks in groupoids; it mentions no
 groupoid and no quotient stack. -/
-abbrev Theorem06DC.{u', w'} (C' : BigFppfSite.{u'}) (S' : Scheme.{u'}) (hS' : C'.Contains S') :
+abbrev Theorem06DC.{u', w'} (C' : BigFppfSite.{u'}) (S' : AlgebraicGeometry.Scheme.{u'}) (hS' : C'.Contains S') :
     Prop :=
-  ∀ (𝒳 𝒴 : CatFiberedInGroupoids.{u', u' + 1, u' + 1, u' + 1} (BigFppfOver C' S' hS'))
+  ∀ (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u', u' + 1, u' + 1, u' + 1} (BigFppfOver C' S' hS'))
     (F : 𝒳 ⟶ 𝒴), IsRepresentableByAlgebraicSpace C' S' hS' 𝒳 →
-      𝒳.val.p.IsStack (BigFppfOver.topology C' S' hS') →
-      𝒳.val.p.IsStackInGroupoids.{w'} (BigFppfOver.topology C' S' hS') →
-      𝒴.val.p.IsStack (BigFppfOver.topology C' S' hS') →
-      𝒴.val.p.IsStackInGroupoids.{w'} (BigFppfOver.topology C' S' hS') →
+      (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology C' S' hS')) →
+      (CategoryTheory.Functor.IsStackInGroupoids.{w'} 𝒳.val.p (BigFppfOver.topology C' S' hS')) →
+      (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology C' S' hS')) →
+      (CategoryTheory.Functor.IsStackInGroupoids.{w'} 𝒴.val.p (BigFppfOver.topology C' S' hS')) →
       ∀ hF : IsRepresentableByAlgebraicSpaces C' S' hS' F.hom,
         HasRelativeProperty.{u', u' + 1, u' + 1, u'} C' S' hS'
           (Space.surjectiveMorphismProperty C' S' hS') F hF →
@@ -173,11 +175,11 @@ abbrev QuotientStackIsomSheavesAlgebraic {A : AlgebraicSpaces C S hS}
     ∃ F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u,
       IsAlgebraicSpace C T.left.obj T.left.property F ∧
         ∃ e : ∀ V, ((Over.iteratedSliceBackward T).op ⋙
-            (quotientStack G).p.isomPresheaf x y).obj V ≃ F.obj V,
+            (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)).obj V ≃ F.obj V,
           ∀ ⦃V₁ V₂⦄ (f : V₁ ⟶ V₂) (z : ((Over.iteratedSliceBackward T).op ⋙
-              (quotientStack G).p.isomPresheaf x y).obj V₁),
+              (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)).obj V₁),
             e V₂ (((Over.iteratedSliceBackward T).op ⋙
-              (quotientStack G).p.isomPresheaf x y).map f z) = F.map f (e V₁ z)
+              (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)).map f z) = F.map f (e V₁ z)
 
 /-- **The presentation clause of `AlgebraicGeometry.Stack.IsAlgebraicStack` for a quotient
 stack**: a 1-morphism to `[U/R]` from the category represented by a scheme over `S`,
@@ -194,9 +196,9 @@ abbrev QuotientStackHasSmoothPresentation {A : AlgebraicSpaces C S hS}
         (F : (BigFppfOver C V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace C V.left.obj V.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map V.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
             (schemeFibredCategory C S hS U).val.p (quotientStack G).p y f.toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
           (let g := (algebraicSpaceMap C S hS V
             ((spacesOverSmallerBaseFunctor C V.left.obj S V.left.property hS V.hom).obj
                 ⟨F, hF⟩)).hom
@@ -270,7 +272,7 @@ theorem isAlgebraicStack_quotientStack {A : AlgebraicSpaces C S hS}
     representable_quotientStackProjectionHom_of_isomPresheafAlgebraic G h04TB
   obtain ⟨hsurj, hflat, hlfp⟩ := h06FH A G hsflat htflat hslfp htlfp hπ
   exact h06DC (liftedObjectSpace G)
-    (CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
+    (CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
     (quotientStackProjectionHom G) (isRepresentableByAlgebraicSpace_liftedObjectSpace G)
     (liftedFibredCategory_isStack G.objects)
     (isStackInGroupoids_liftedFibredCategory G.objects) (isStack_quotientStack G)
@@ -298,3 +300,4 @@ theorem forall_isAlgebraicStack_quotientStack (A : AlgebraicSpaces C S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

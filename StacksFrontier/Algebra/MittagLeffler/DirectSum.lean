@@ -334,7 +334,7 @@ domination meaning `Ker(f ⊗ id_N) = Ker(g ⊗ id_N)` for every `R`-module `N`.
 @[stacks 059P "Mittag-Leffler is spelled out inline as condition (1) of 059E, as in 059M, 059N and
 05CQ; the module is `Mathlib`'s `DirectSum`, as in `Module.Flat.directSum_iff`. No smallness of `R`
 is assumed, neither direction using it. See the module docstring."]
-public theorem Module.mittagLeffler_directSum_iff (R : Type u) [CommRing R] {ι : Type v}
+public theorem _root_.Stacks.Module.mittagLeffler_directSum_iff (R : Type u) [CommRing R] {ι : Type v}
     (M : ι → Type v) [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)] :
     (∀ (P : Type v) [AddCommGroup P] [Module R P] [Module.FinitePresentation R P]
         (f : P →ₗ[R] (⨁ i, M i)), ∃ (Q : Type v) (_ : AddCommGroup Q) (_ : Module R Q)

@@ -72,21 +72,23 @@ on the stages is needed.
 * [Stacks Project, Tag 081F](https://stacks.math.columbia.edu/tag/081F)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Filter Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Descending the structure morphism of an object over a stage -/
 
 /-- Base changing a scheme over a stage to the limit is base changing it along a transition
 morphism and then to the limit. -/
-def overPullbackObjTransitionIso {I : Type v} [Category.{v} I] (D : I ⥤ Scheme.{u})
+def overPullbackObjTransitionIso {I : Type v} [Category.{v} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (c : Cone D) {i j : I} (a : j ⟶ i) (Z : Over (D.obj i)) :
     (Over.pullback (c.π.app i)).obj Z ≅
       (Over.pullback (c.π.app j)).obj ((Over.pullback (D.map a)).obj Z) :=
@@ -96,12 +98,12 @@ def overPullbackObjTransitionIso {I : Type v} [Category.{v} I] (D : I ⥤ Scheme
 
 /-- The source of a morphism of finite presentation over a quasi-compact quasi-separated scheme is
 quasi-compact and quasi-separated. -/
-private theorem compactSpace_and_quasiSeparatedSpace_left_of_finitePresentation {X : Scheme.{u}}
+private theorem compactSpace_and_quasiSeparatedSpace_left_of_finitePresentation {X : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace X] [QuasiSeparatedSpace X] (Z : Over X) (hZ : FinitePresentation Z.hom) :
     CompactSpace Z.left ∧ QuasiSeparatedSpace Z.left :=
-  have : QuasiCompact Z.hom := hZ.2.1
-  have : QuasiSeparated Z.hom := hZ.2.2
-  ⟨QuasiCompact.compactSpace_of_compactSpace Z.hom, quasiSeparatedSpace_of_quasiSeparated Z.hom⟩
+  have : AlgebraicGeometry.QuasiCompact Z.hom := hZ.2.1
+  have : AlgebraicGeometry.QuasiSeparated Z.hom := hZ.2.2
+  ⟨AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace Z.hom, AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated Z.hom⟩
 
 /-- **[Stacks, Tag 01ZQ] for the structure morphism of an object over a stage.** Let `D` be a
 cofiltered inverse system of quasi-compact quasi-separated schemes with affine transition
@@ -110,22 +112,22 @@ morphisms and limit cone `c`, and let `Z` be a quasi-compact quasi-separated sch
 change of `Z` to `D.obj i` is separated over `D.obj i` for some later stage `i`. -/
 theorem exists_isSeparated_overPullbackObj_of_isLimit
     {I : Type v} [Category.{v} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     (c : Cone D) (hc : IsLimit c) (i₀ : I) (Z : Over (D.obj i₀))
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
     [CompactSpace Z.left] [QuasiSeparatedSpace Z.left]
-    [IsSeparated ((Over.pullback (c.π.app i₀)).obj Z).hom] :
-    ∃ (i : I) (g : i ⟶ i₀), IsSeparated ((Over.pullback (D.map g)).obj Z).hom := by
+    [AlgebraicGeometry.IsSeparated ((Over.pullback (c.π.app i₀)).obj Z).hom] :
+    ∃ (i : I) (g : i ⟶ i₀), AlgebraicGeometry.IsSeparated ((Over.pullback (D.map g)).obj Z).hom := by
   let τ : Z ⟶ Over.mk (𝟙 (D.obj i₀)) := Over.homMk Z.hom
   have : CompactSpace (Over.mk (𝟙 (D.obj i₀))).left :=
     inferInstanceAs (CompactSpace (D.obj i₀))
   have : QuasiSeparatedSpace (Over.mk (𝟙 (D.obj i₀))).left :=
     inferInstanceAs (QuasiSeparatedSpace (D.obj i₀))
-  have : IsSeparated ((Over.pullback (c.π.app i₀)).map τ).left :=
-    (overPullback_map_terminal_iff (@IsSeparated) _ Z).mpr ‹_›
+  have : AlgebraicGeometry.IsSeparated ((Over.pullback (c.π.app i₀)).map τ).left :=
+    (overPullback_map_terminal_iff (@AlgebraicGeometry.IsSeparated) _ Z).mpr ‹_›
   obtain ⟨i, g, hsep⟩ :=
     exists_isSeparated_baseChange_of_isLimit D c i₀ Z (Over.mk (𝟙 (D.obj i₀))) τ hc
-  exact ⟨i, g, (overPullback_map_terminal_iff (@IsSeparated) _ Z).mp hsep⟩
+  exact ⟨i, g, (overPullback_map_terminal_iff (@AlgebraicGeometry.IsSeparated) _ Z).mp hsep⟩
 
 /-- **[Stacks, Tag 081F] for the structure morphism of an object over a stage.** Let `D` be a
 cofiltered inverse system with affine transition morphisms and limit cone `c`, let the stage
@@ -138,28 +140,28 @@ that `AlgebraicGeometry.exists_isProper_overPullbackObj_of_isLimit_of_isNoetheri
 @[sga "4 VII 5.4" "partial"]
 theorem exists_isProper_overPullbackObj_of_isLimit
     {I : Type v} [Category.{v} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     (c : Cone D) (hc : IsLimit c) (i₀ : I) (Z : Over (D.obj i₀))
-    (hZ : FinitePresentation Z.hom) [IsSeparated Z.hom]
+    (hZ : FinitePresentation Z.hom) [AlgebraicGeometry.IsSeparated Z.hom]
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
-    [IsProper ((Over.pullback (c.π.app i₀)).obj Z).hom] :
-    ∃ (i : I) (g : i ⟶ i₀), IsProper ((Over.pullback (D.map g)).obj Z).hom := by
-  have : LocallyOfFinitePresentation Z.hom := hZ.1
+    [AlgebraicGeometry.IsProper ((Over.pullback (c.π.app i₀)).obj Z).hom] :
+    ∃ (i : I) (g : i ⟶ i₀), AlgebraicGeometry.IsProper ((Over.pullback (D.map g)).obj Z).hom := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Z.hom := hZ.1
   obtain ⟨_, _⟩ := compactSpace_and_quasiSeparatedSpace_left_of_finitePresentation Z hZ
   let τ : Z ⟶ Over.mk (𝟙 (D.obj i₀)) := Over.homMk Z.hom
   have : CompactSpace (Over.mk (𝟙 (D.obj i₀))).left :=
     inferInstanceAs (CompactSpace (D.obj i₀))
   have : QuasiSeparatedSpace (Over.mk (𝟙 (D.obj i₀))).left :=
     inferInstanceAs (QuasiSeparatedSpace (D.obj i₀))
-  have : LocallyOfFiniteType τ.left := inferInstanceAs (LocallyOfFiniteType Z.hom)
-  have : IsSeparated τ.left := inferInstanceAs (IsSeparated Z.hom)
-  have : IsProper ((Over.pullback (c.π.app i₀)).map τ).left :=
-    (overPullback_map_terminal_iff (@IsProper) _ Z).mpr ‹_›
+  have : AlgebraicGeometry.LocallyOfFiniteType τ.left := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType Z.hom)
+  have : AlgebraicGeometry.IsSeparated τ.left := inferInstanceAs (AlgebraicGeometry.IsSeparated Z.hom)
+  have : AlgebraicGeometry.IsProper ((Over.pullback (c.π.app i₀)).map τ).left :=
+    (overPullback_map_terminal_iff (@AlgebraicGeometry.IsProper) _ Z).mpr ‹_›
   obtain ⟨i, g, hproper⟩ :=
     exists_isProper_baseChange_of_isLimit_of_isOneAffineOpenStep
       Scheme.FiniteTypeApproximation.isOneAffineOpenStep D c hc i₀ Z
       (Over.mk (𝟙 (D.obj i₀))) τ
-  exact ⟨i, g, (overPullback_map_terminal_iff (@IsProper) _ Z).mp hproper⟩
+  exact ⟨i, g, (overPullback_map_terminal_iff (@AlgebraicGeometry.IsProper) _ Z).mp hproper⟩
 
 /-- **A proper morphism of finite presentation over a cofiltered limit of quasi-compact
 quasi-separated schemes has a proper model of finite presentation over a stage, and the source is
@@ -177,25 +179,25 @@ finite presentation and keeps the isomorphism with `X`. -/
 @[ega "IV 8.8.3" "essential surjectivity"]
 theorem exists_isProper_finitePresentation_overPullbackObj_of_isLimit
     {I : Type v} [Category.{v} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    (c : Cone D) (hc : IsLimit c) (X : Over c.pt) [IsProper X.hom]
+    (c : Cone D) (hc : IsLimit c) (X : Over c.pt) [AlgebraicGeometry.IsProper X.hom]
     (hX : FinitePresentation X.hom) :
-    ∃ (j : I) (Xⱼ : Over (D.obj j)), FinitePresentation Xⱼ.hom ∧ IsProper Xⱼ.hom ∧
+    ∃ (j : I) (Xⱼ : Over (D.obj j)), FinitePresentation Xⱼ.hom ∧ AlgebraicGeometry.IsProper Xⱼ.hom ∧
       Nonempty (X ≅ (Over.pullback (c.π.app j)).obj Xⱼ) := by
   obtain ⟨i, Xᵢ, hXᵢ, ⟨e⟩⟩ :=
     LimitDescent.exists_model_of_finitePresentation_of_essentiallySmall D c hc X hX
-  have : LocallyOfFinitePresentation Xᵢ.hom := hXᵢ.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Xᵢ.hom := hXᵢ.1
   obtain ⟨_, _⟩ := compactSpace_and_quasiSeparatedSpace_left_of_finitePresentation Xᵢ hXᵢ
-  have : IsSeparated ((Over.pullback (c.π.app i)).obj Xᵢ).hom :=
-    prop_of_overIso (@IsSeparated) e inferInstance
+  have : AlgebraicGeometry.IsSeparated ((Over.pullback (c.π.app i)).obj Xᵢ).hom :=
+    prop_of_overIso (@AlgebraicGeometry.IsSeparated) e inferInstance
   obtain ⟨j₁, a, hsep₁⟩ := exists_isSeparated_overPullbackObj_of_isLimit D c hc i Xᵢ
   have hfp₁ : FinitePresentation ((Over.pullback (D.map a)).obj Xᵢ).hom :=
     finitePresentation_overPullbackObj _ Xᵢ hXᵢ
   let e₁ : X ≅ (Over.pullback (c.π.app j₁)).obj ((Over.pullback (D.map a)).obj Xᵢ) :=
     e ≪≫ overPullbackObjTransitionIso D c a Xᵢ
-  have : IsSeparated ((Over.pullback (D.map a)).obj Xᵢ).hom := hsep₁
-  have : IsProper ((Over.pullback (c.π.app j₁)).obj
+  have : AlgebraicGeometry.IsSeparated ((Over.pullback (D.map a)).obj Xᵢ).hom := hsep₁
+  have : AlgebraicGeometry.IsProper ((Over.pullback (c.π.app j₁)).obj
       ((Over.pullback (D.map a)).obj Xᵢ)).hom := isProper_hom_of_overIso e₁
   obtain ⟨j₂, b, hproper₂⟩ :=
     exists_isProper_overPullbackObj_of_isLimit D c hc j₁ ((Over.pullback (D.map a)).obj Xᵢ) hfp₁
@@ -215,22 +217,22 @@ Tag 081B is stated for an inverse system indexed by the opposite of a directed p
 `AlgebraicGeometry.exists_directed_cofinal_over` reindexes the over category of `i₀` by one. -/
 theorem exists_isClosedImmersion_comp_baseChangeCone_π_app
     {I : Type v} [Category.{v} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    {S : Scheme.{u}} (D : I ⥤ Scheme.{u}) (t : D ⟶ (Functor.const I).obj S)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    {S : AlgebraicGeometry.Scheme.{u}} (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const I).obj S)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     (c : Cone D) (hc : IsLimit c) (i₀ : I) (Z : Over (D.obj i₀))
     [CompactSpace (D.obj i₀)] [CompactSpace Z.left]
-    {Y : Scheme.{u}} (h : Y ⟶ (baseChangeCone D c i₀ Z).pt) (hh : IsClosedImmersion h)
+    {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ (baseChangeCone D c i₀ Z).pt) (hh : AlgebraicGeometry.IsClosedImmersion h)
     (p : (baseChangeCone D c i₀ Z).pt ⟶ S)
     (hp : ∀ a : Over i₀, (baseChangeCone D c i₀ Z).π.app a ≫
       (baseChangeStructureMap D i₀ Z).app a ≫ t.app i₀ = p)
-    (hlft : LocallyOfFiniteType (h ≫ p)) :
-    ∃ a : Over i₀, IsClosedImmersion (h ≫ (baseChangeCone D c i₀ Z).π.app a) := by
+    (hlft : AlgebraicGeometry.LocallyOfFiniteType (h ≫ p)) :
+    ∃ a : Over i₀, AlgebraicGeometry.IsClosedImmersion (h ≫ (baseChangeCone D c i₀ Z).π.app a) := by
   classical
   obtain ⟨α, _, _, _, ε, hε⟩ := exists_directed_cofinal_over (I := I) i₀
   let G : αᵒᵖ ⥤ Over i₀ := ε.op ⋙ (opOpEquivalence (Over i₀)).functor
-  let E : Over i₀ ⥤ Scheme.{u} := baseChangeDiagram D i₀ Z
+  let E : Over i₀ ⥤ AlgebraicGeometry.Scheme.{u} := baseChangeDiagram D i₀ Z
   let d : Cone E := baseChangeCone D c i₀ Z
-  let D' : αᵒᵖ ⥤ Scheme.{u} := G ⋙ E
+  let D' : αᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := G ⋙ E
   let c' : Cone D' := d.whisker G
   have hc' : IsLimit c' := (Functor.Initial.isLimitWhiskerEquiv G d).symm
     (baseChangeConeIsLimit D hc i₀ Z)
@@ -245,7 +247,7 @@ theorem exists_isClosedImmersion_comp_baseChangeCone_π_app
     exact hp (G.obj b)
   have hcpt : ∀ b : α, CompactSpace (D'.obj (op b)) := fun b =>
     compactSpace_baseChangeDiagram_obj D i₀ Z (G.obj (op b))
-  have haff : ∀ ⦃b b' : α⦄ (hbb' : b ≤ b'), IsAffineHom (D'.map (homOfLE hbb').op) :=
+  have haff : ∀ ⦃b b' : α⦄ (hbb' : b ≤ b'), AlgebraicGeometry.IsAffineHom (D'.map (homOfLE hbb').op) :=
     fun _ _ hbb' => isAffineHom_baseChangeDiagram_map D i₀ Z (G.map (homOfLE hbb').op)
   obtain ⟨k, hk⟩ := Filter.eventually_atTop.1
     (EventualLimit.eventually_isClosedImmersion_comp_π_app D' t' c' hc' p h hcomm')
@@ -256,8 +258,8 @@ theorem exists_isClosedImmersion_comp_baseChangeCone_π_app
 /-- The leg of the base-change cone followed by the structure morphism of the base-change
 diagram is the first projection followed by the leg of `c`. -/
 private theorem baseChangeCone_π_app_comp_baseChangeStructureMap_app_assoc {I : Type v}
-    [Category.{v} I] (D : I ⥤ Scheme.{u}) (c : Cone D) {i : I} (Z : Over (D.obj i)) (a : Over i)
-    {W : Scheme.{u}} (k : D.obj i ⟶ W) :
+    [Category.{v} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) {i : I} (Z : Over (D.obj i)) (a : Over i)
+    {W : AlgebraicGeometry.Scheme.{u}} (k : D.obj i ⟶ W) :
     (baseChangeCone D c i Z).π.app a ≫ (baseChangeStructureMap D i Z).app a ≫ k =
       pullback.fst (c.π.app i) Z.hom ≫ c.π.app i ≫ k :=
   (congrArg (fun l => (baseChangeCone D c i Z).π.app a ≫ l)
@@ -269,14 +271,14 @@ private theorem baseChangeCone_π_app_comp_baseChangeStructureMap_app_assoc {I :
 `a`, and `f : Y ⟶ c.pt` factors through the base change of `Z` to the limit, then `f` is proper
 over `a.left`. -/
 private theorem isProper_comp_π_app_of_isClosedImmersion {I : Type v} [Category.{v} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) {i : I} (Z : Over (D.obj i)) [IsProper Z.hom]
-    {Y : Scheme.{u}} (f : Y ⟶ c.pt) (h : Y ⟶ pullback (c.π.app i) Z.hom)
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) {i : I} (Z : Over (D.obj i)) [AlgebraicGeometry.IsProper Z.hom]
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ c.pt) (h : Y ⟶ Limits.pullback (c.π.app i) Z.hom)
     (hf : h ≫ pullback.fst (c.π.app i) Z.hom = f) (a : Over i)
-    (ha : IsClosedImmersion (h ≫ (baseChangeCone D c i Z).π.app a)) :
-    IsProper (f ≫ c.π.app a.left) := by
-  have _hfst : IsProper (pullback.fst (D.map a.hom) Z.hom) := inferInstance
-  have _hfin : IsFinite (h ≫ (baseChangeCone D c i Z).π.app a) := inferInstance
-  have _hh : IsProper (h ≫ (baseChangeCone D c i Z).π.app a) := inferInstance
+    (ha : AlgebraicGeometry.IsClosedImmersion (h ≫ (baseChangeCone D c i Z).π.app a)) :
+    AlgebraicGeometry.IsProper (f ≫ c.π.app a.left) := by
+  have _hfst : AlgebraicGeometry.IsProper (pullback.fst (D.map a.hom) Z.hom) := inferInstance
+  have _hfin : AlgebraicGeometry.IsFinite (h ≫ (baseChangeCone D c i Z).π.app a) := inferInstance
+  have _hh : AlgebraicGeometry.IsProper (h ≫ (baseChangeCone D c i Z).π.app a) := inferInstance
   have hcomp : (h ≫ (baseChangeCone D c i Z).π.app a) ≫
       pullback.fst (D.map a.hom) Z.hom = f ≫ c.π.app a.left :=
     (Category.assoc h ((baseChangeCone D c i Z).π.app a)
@@ -286,18 +288,18 @@ private theorem isProper_comp_π_app_of_isClosedImmersion {I : Type v} [Category
         ((Category.assoc h (pullback.fst (c.π.app i) Z.hom) (c.π.app a.left)).symm.trans
           (congrArg (fun k => k ≫ c.π.app a.left) hf)))
   rw [← hcomp]
-  exact MorphismProperty.comp_mem @IsProper (h ≫ (baseChangeCone D c i Z).π.app a)
+  exact MorphismProperty.comp_mem @AlgebraicGeometry.IsProper (h ≫ (baseChangeCone D c i Z).π.app a)
     (pullback.fst (D.map a.hom) Z.hom) _hh _hfst
 
 /-- If a morphism to the limit of an inverse system with affine transition morphisms is proper
 over a stage, then it is proper over every later stage. -/
-private theorem isProper_comp_π_app_of_hom {I : Type v} [Category.{v} I] {D : I ⥤ Scheme.{u}}
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] (c : Cone D) {Y : Scheme.{u}}
-    (f : Y ⟶ c.pt) {i j : I} (hj : j ⟶ i) (hi : IsProper (f ≫ c.π.app i)) :
-    IsProper (f ≫ c.π.app j) := by
-  have : IsProper ((f ≫ c.π.app j) ≫ D.map hj) := by rwa [Category.assoc, c.w hj]
-  have := IsSeparated.of_isAffineHom (D.map hj)
-  exact IsProper.of_comp (f ≫ c.π.app j) (D.map hj)
+private theorem isProper_comp_π_app_of_hom {I : Type v} [Category.{v} I] {D : I ⥤ AlgebraicGeometry.Scheme.{u}}
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] (c : Cone D) {Y : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ c.pt) {i j : I} (hj : j ⟶ i) (hi : AlgebraicGeometry.IsProper (f ≫ c.π.app i)) :
+    AlgebraicGeometry.IsProper (f ≫ c.π.app j) := by
+  have : AlgebraicGeometry.IsProper ((f ≫ c.π.app j) ≫ D.map hj) := by rwa [Category.assoc, c.w hj]
+  have := AlgebraicGeometry.IsSeparated.of_isAffineHom (D.map hj)
+  exact AlgebraicGeometry.IsProper.of_comp (f ≫ c.π.app j) (D.map hj)
 
 /-- **Stacks 0EX1.** Let `X = lim Xᵢ` be the limit of a cofiltered inverse system of quasi-compact
 and quasi-separated schemes over `S` with affine transition morphisms. A proper morphism
@@ -306,38 +308,38 @@ system and over every later stage. -/
 @[stacks 0EX1]
 theorem eventually_isProper_comp_π_app_of_isLimit
     {I : Type v} [Category.{v} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    {S : Scheme.{u}} (D : I ⥤ Scheme.{u}) (t : D ⟶ (Functor.const I).obj S)
+    {S : AlgebraicGeometry.Scheme.{u}} (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const I).obj S)
     (c : Cone D) (hc : IsLimit c) (pX : c.pt ⟶ S)
     (hpX : c.π ≫ t = (Functor.const I).map pX)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    {Y : Scheme.{u}} (pY : Y ⟶ S) (f : Y ⟶ c.pt) (hf : f ≫ pX = pY)
-    [LocallyOfFiniteType pY] [IsProper f] :
-    ∃ i : I, ∀ (j : I) (_ : j ⟶ i), IsProper (f ≫ c.π.app j) := by
+    {Y : AlgebraicGeometry.Scheme.{u}} (pY : Y ⟶ S) (f : Y ⟶ c.pt) (hf : f ≫ pX = pY)
+    [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.IsProper f] :
+    ∃ i : I, ∀ (j : I) (_ : j ⟶ i), AlgebraicGeometry.IsProper (f ≫ c.π.app j) := by
   classical
   obtain ⟨i₀⟩ : Nonempty I := IsCofiltered.nonempty
   have : InitiallySmall.{u} I := initiallySmall_of_essentiallySmall I
-  have _hπ : IsAffineHom (c.π.app i₀) := isAffineHom_π_app_of_initiallySmall D c hc i₀
-  have _hπsep : IsSeparated (c.π.app i₀) := IsSeparated.of_isAffineHom (c.π.app i₀)
-  have : CompactSpace c.pt := QuasiCompact.compactSpace_of_compactSpace (c.π.app i₀)
-  have : QuasiSeparatedSpace c.pt := quasiSeparatedSpace_of_quasiSeparated (c.π.app i₀)
+  have _hπ : AlgebraicGeometry.IsAffineHom (c.π.app i₀) := isAffineHom_π_app_of_initiallySmall D c hc i₀
+  have _hπsep : AlgebraicGeometry.IsSeparated (c.π.app i₀) := AlgebraicGeometry.IsSeparated.of_isAffineHom (c.π.app i₀)
+  have : CompactSpace c.pt := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (c.π.app i₀)
+  have : QuasiSeparatedSpace c.pt := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (c.π.app i₀)
   -- **Step 1** ([Stacks, Tag 09ZR]): factor `f` as a closed immersion into a proper morphism of
   -- finite presentation over the limit.
   obtain ⟨Y', g, ι, hι, hfac, hgproper, hgfp⟩ :=
     exists_isClosedImmersion_isProper_finitePresentation f
-  have _hg : IsProper (Over.mk g).hom := hgproper
+  have _hg : AlgebraicGeometry.IsProper (Over.mk g).hom := hgproper
   -- **Step 2** (part (1) of [Stacks, Tag 01ZM], then Tags 01ZQ and 081F): a proper model of
   -- finite presentation over a stage.
   obtain ⟨i, Zi, hZifp, hZiproper, ⟨e⟩⟩ :=
     exists_isProper_finitePresentation_overPullbackObj_of_isLimit D c hc (Over.mk g) hgfp
-  have _hZilfp : LocallyOfFinitePresentation Zi.hom := hZifp.1
+  have _hZilfp : AlgebraicGeometry.LocallyOfFinitePresentation Zi.hom := hZifp.1
   obtain ⟨_hZicpt, -⟩ := compactSpace_and_quasiSeparatedSpace_left_of_finitePresentation Zi hZifp
   have _heiso : IsIso e.hom.left := isIso_left_of_overIso e
   -- The closed immersion of `Y` into the base change of the model to the limit.
-  let h : Y ⟶ pullback (c.π.app i) Zi.hom :=
+  let h : Y ⟶ Limits.pullback (c.π.app i) Zi.hom :=
     ι ≫ e.hom.left ≫ (pullbackSymmetry Zi.hom (c.π.app i)).hom
   have hdef : h = ι ≫ e.hom.left ≫ (pullbackSymmetry Zi.hom (c.π.app i)).hom := rfl
-  have _hhclosed : IsClosedImmersion h := by rw [hdef]; infer_instance
+  have _hhclosed : AlgebraicGeometry.IsClosedImmersion h := by rw [hdef]; infer_instance
   -- The first projection is the structure morphism of the base change of the model to the limit,
   -- read into the base `S` through `pX`.
   have hπt : c.π.app i ≫ t.app i = pX := by
@@ -350,7 +352,7 @@ theorem eventually_isProper_comp_π_app_of_isLimit
   have hbase : e.hom.left ≫ pullback.snd Zi.hom (c.π.app i) = g := Over.w e.hom
   have eqA : h ≫ pullback.fst (c.π.app i) Zi.hom = f := by
     rw [hdef, Category.assoc, Category.assoc, pullbackSymmetry_hom_comp_fst, hbase, hfac]
-  have _hlft : LocallyOfFiniteType (h ≫ pullback.fst (c.π.app i) Zi.hom ≫ pX) := by
+  have _hlft : AlgebraicGeometry.LocallyOfFiniteType (h ≫ pullback.fst (c.π.app i) Zi.hom ≫ pX) := by
     rw [← Category.assoc, eqA, hf]
     infer_instance
   -- **Step 3** (part (1) of [Stacks, Tag 081B]): `Y` is a closed subscheme of the base change of
@@ -367,3 +369,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

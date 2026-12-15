@@ -45,19 +45,21 @@ of the vertex.
 * [Stacks Project, Tag 04P2](https://stacks.math.columbia.edu/tag/04P2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w t
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Two morphisms out of the target of an fpqc covering agree as soon as they agree after
 composing with every member of the covering. This is the uniqueness half of [Stacks, Tag 04P2]
 applied to the common composite. -/
 private theorem eq_of_fpqcCovering_precomp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {A : Type t}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {A : Type t}
     {X : A → AlgebraicSpaces B S hS} {Y Z : AlgebraicSpaces B S hS}
     (f : ∀ a, X a ⟶ Y)
     (hf : IsFpqcCovering B S hS fun a => (f a).hom)
@@ -90,7 +92,7 @@ The base algebraic space is the source's `B`; it is called `T` here because `B` 
 fppf site throughout this library. -/
 @[stacks 0GFQ]
 theorem isColimit_of_fpqc_local
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T : AlgebraicSpaces B S hS}
     {I : Type v} [Category.{w} I] (D : I ⥤ Over T) (c : Cocone D)
     {A : Type t}
@@ -240,3 +242,4 @@ theorem isColimit_of_fpqc_local
 end AlgebraicGeometry.Space
 
 end
+end Stacks

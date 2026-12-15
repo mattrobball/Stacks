@@ -32,18 +32,20 @@ comparison and is what the sheaf axioms see.
 * [Stacks Project, Tag 0BEF](https://stacks.math.columbia.edu/tag/0BEF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The comparison morphism `⊤_ (Opens X) ⟶ ⊤` given by `le_top`. -/
-abbrev topFromTerminal (X : Scheme.{u}) : (⊤_ (Opens X)) ⟶ (⊤ : X.Opens) := homOfLE le_top
+abbrev topFromTerminal (X : AlgebraicGeometry.Scheme.{u}) : (⊤_ (Opens X)) ⟶ (⊤ : X.Opens) := homOfLE le_top
 
 /-- **Restriction from the terminal open to the whole space is an isomorphism on sections.** -/
 def restrictTerminalTopEquiv (M : X.Modules) : Γ(M, ⊤_ (Opens X)) ≃+ Γ(M, ⊤) where
@@ -68,3 +70,4 @@ def restrictTerminalTopEquiv (M : X.Modules) : Γ(M, ⊤_ (Opens X)) ≃+ Γ(M, 
 end AlgebraicGeometry
 
 end
+end Stacks

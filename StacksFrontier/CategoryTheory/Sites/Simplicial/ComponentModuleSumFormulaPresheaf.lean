@@ -122,7 +122,7 @@ end Evaluation
 
 section Legs
 
-variable (C : CocontinuousSimplicialSite.{u}) {n m : SimplexCategory}
+variable (C : CategoryTheory.CocontinuousSimplicialSite.{u}) {n m : SimplexCategory}
   (R : (Grothendieck C.underlying)ᵒᵖ ⥤ CommRingCat.{u})
   (A : PresheafOfModules.{u}
     (((Grothendieck.ι C.underlying (op n)).op ⋙ R) ⋙ forget₂ CommRingCat RingCat))
@@ -140,14 +140,14 @@ noncomputable def sumFormulaLeg (φ : n ⟶ m) :
     (transitionPullbackPresheafModules C R φ).obj A ⟶ componentRestrictedPullback C R A m where
   app W := colimit.ι (Stacks.PullbackColimit.diagram (Grothendieck.ι C.underlying (op n)) R A
       (op ((Grothendieck.ι C.underlying (op m)).obj W.unop)))
-    (CocontinuousSimplicialSite.componentCostructuredArrow C W.unop φ)
+    (CategoryTheory.CocontinuousSimplicialSite.componentCostructuredArrow C W.unop φ)
   naturality {W W'} g := by
     refine Stacks.PullbackModel.extendScalars_hom_ext
       ((ringTransition C R φ).app W).hom fun a => ?_
     refine (Stacks.PullbackColimit.germ_restrict (Grothendieck.ι C.underlying (op n)) R A
       ((Grothendieck.ι C.underlying (op m)).op.map g)
-      (T := CocontinuousSimplicialSite.componentCostructuredArrow C W.unop φ)
-      (T' := CocontinuousSimplicialSite.componentCostructuredArrow C W'.unop φ)
+      (T := CategoryTheory.CocontinuousSimplicialSite.componentCostructuredArrow C W.unop φ)
+      (T' := CategoryTheory.CocontinuousSimplicialSite.componentCostructuredArrow C W'.unop φ)
       ((C.underlying.map φ.op).toFunctor.op.map g) ?_ 1 a).symm
     exact congrArg Quiver.Hom.op
       ((Grothendieck.ιNatTrans (F := C.underlying) φ.op).naturality g.unop).symm
@@ -158,7 +158,7 @@ theorem sumFormulaLeg_app (φ : n ⟶ m) (W : (C.underlying.obj (op m))ᵒᵖ) :
     PresheafOfModules.Hom.app (sumFormulaLeg C R A φ) W =
       colimit.ι (Stacks.PullbackColimit.diagram (Grothendieck.ι C.underlying (op n)) R A
           (op ((Grothendieck.ι C.underlying (op m)).obj W.unop)))
-        (CocontinuousSimplicialSite.componentCostructuredArrow C W.unop φ) :=
+        (CategoryTheory.CocontinuousSimplicialSite.componentCostructuredArrow C W.unop φ) :=
   rfl
 
 /-- The restriction to degree `m` of the presheaf-level module lower shriek from degree `n` is the
@@ -182,7 +182,7 @@ end Legs
 
 section Functorial
 
-variable (C : CocontinuousSimplicialSite.{u}) (n m : SimplexCategory)
+variable (C : CategoryTheory.CocontinuousSimplicialSite.{u}) (n m : SimplexCategory)
   (R : (Grothendieck C.underlying)ᵒᵖ ⥤ CommRingCat.{u})
 
 /-- The summand inclusion attached to a simplex map `φ : [n] ⟶ [m]`, as a morphism of functors:
@@ -200,7 +200,7 @@ noncomputable def sumFormulaLegNatTrans (φ : n ⟶ m) :
       ((ringTransition C R φ).app W).hom fun a => ?_
     exact (Stacks.PullbackTensor.colimitPullback_map_germ_one
       (Grothendieck.ι C.underlying (op n)) R f
-      (CocontinuousSimplicialSite.componentCostructuredArrow C W.unop φ) a).symm
+      (CategoryTheory.CocontinuousSimplicialSite.componentCostructuredArrow C W.unop φ) a).symm
 
 /-- The restriction to degree `m` of the presheaf-level module lower shriek from degree `n` is,
 as a functor, the direct sum over the simplex maps `φ : [n] ⟶ [m]` of the presheaf-level
@@ -210,7 +210,7 @@ noncomputable def isColimitCofanSumFormulaLegNatTrans :
       (Stacks.PullbackColimit.colimitPullback (Grothendieck.ι C.underlying (op n)) R ⋙
         PresheafOfModules.pushforward₀OfCommRingCat (Grothendieck.ι C.underlying (op m)) R)
       fun φ : n ⟶ m => sumFormulaLegNatTrans C n m R φ) :=
-  isColimitCofanOfEvaluation _ fun A => isColimitCofanSumFormulaLegs C R A m
+  CategoryTheory.Limits.isColimitCofanOfEvaluation _ fun A => isColimitCofanSumFormulaLegs C R A m
 
 /-- The restriction to simplicial degree `m` of the presheaf-level module lower shriek from degree
 `n` is, as a functor, the direct sum over the simplex maps `φ : [n] ⟶ [m]` of the presheaf-level

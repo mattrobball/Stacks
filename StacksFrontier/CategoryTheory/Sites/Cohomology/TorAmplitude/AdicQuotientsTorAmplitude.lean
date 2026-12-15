@@ -80,7 +80,7 @@ attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget�
 -- `Stacks.Sites.adicDerivedTensorProduct` does for the same reason at its own definition.
 attribute [local instance_reducible] quotientRingedSite adicQuotientRingedSite
 
-variable {X : RingedSite.{u, u, u}} [HasWeakSheafify X.J CommRingCat.{u}]
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}} [HasWeakSheafify X.J CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   (I : IdealSubsheaf.{u, u, u} X.O)
 
@@ -97,10 +97,10 @@ theorem isZero_homologyTensorSingle_of_hasTorAmplitude_adicQuotientOne
     (T : Stacks.SheafOfModules.DerivedTensorProduct.{u, u, u, _} X)
     (T₁ : Stacks.SheafOfModules.DerivedTensorProduct.{u, u, u, _}
       (adicQuotientRingedSite X I 1))
-    (K : RingedSite.DerivedModules.{u, u, u, _} X) (a b i : ℤ) (hi : i ∉ Set.Icc a b)
+    (K : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, _} X) (a b i : ℤ) (hi : i ∉ Set.Icc a b)
     (h : HasTorAmplitude T₁
       ((Stacks.Cohomology.derivedCoefficientChange (toAdicQuotient I 1)).obj K) a b)
-    (G : RingedSite.Modules.{u, u, u} X)
+    (G : AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)
     (hG : ∀ (U : X.Cᵒᵖ) (c : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U),
       c ∈ I.obj U → ∀ g : G.val.obj U, c • g = 0) :
     IsZero (homologyTensorSingle T K i G) := by
@@ -112,11 +112,11 @@ theorem isZero_homologyTensorSingle_of_hasTorAmplitude_adicQuotientOne
   obtain ⟨G', ⟨e⟩⟩ := essImage_restrictScalars_adicQuotientRingHom I 1 G
     (key _ (idealPow_one I))
   refine IsZero.of_iso ?_
-    ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u, u, u} X) i).mapIso
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) i).mapIso
       ((T.tensor.obj K).mapIso
-        ((DerivedCategory.singleFunctor (RingedSite.Modules.{u, u, u} X) 0).mapIso e.symm)))
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) 0).mapIso e.symm)))
   refine IsZero.of_iso ?_
-    ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u, u, u} X) i).mapIso
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) i).mapIso
       (Stacks.Cohomology.CoefficientChange.projectionFormulaIso (toAdicQuotient I 1)
         T.toRingedSiteDerivedTensorProduct T₁.toRingedSiteDerivedTensorProduct K G'))
   rw [isZero_homology_mapDerivedCategory_restrictScalars_iff]
@@ -139,7 +139,7 @@ theorem hasTorAmplitude_adicQuotient_of_hasTorAmplitude_adicQuotientOne
     (n : ℕ)
     (Tₙ : Stacks.SheafOfModules.DerivedTensorProduct.{u, u, u, _}
       (adicQuotientRingedSite X I n))
-    (K : RingedSite.DerivedModules.{u, u, u, _} X) (a b : ℤ)
+    (K : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, _} X) (a b : ℤ)
     (h : HasTorAmplitude T₁
       ((Stacks.Cohomology.derivedCoefficientChange (toAdicQuotient I 1)).obj K) a b) :
     HasTorAmplitude Tₙ
@@ -148,7 +148,7 @@ theorem hasTorAmplitude_adicQuotient_of_hasTorAmplitude_adicQuotientOne
   refine (isZero_homology_mapDerivedCategory_restrictScalars_iff
     (adicQuotientRingHom I n) _ i).mp ?_
   refine IsZero.of_iso ?_
-    ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u, u, u} X) i).mapIso
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) i).mapIso
       (Stacks.Cohomology.CoefficientChange.projectionFormulaIso (toAdicQuotient I n)
         T.toRingedSiteDerivedTensorProduct Tₙ.toRingedSiteDerivedTensorProduct K F).symm)
   exact isZero_homologyTensorSingle_restrictScalars_adicQuotient I n F T K i

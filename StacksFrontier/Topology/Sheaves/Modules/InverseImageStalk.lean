@@ -135,19 +135,19 @@ an open `U` are `A` when `x ∈ U` and zero otherwise.
 This is `Stacks.Modules.skyscraper`, named here at the spelling of the underlying sheaf of
 rings that the rest of this file uses. -/
 def skyscraperObj (A : ModuleCat.{u} ↑(O.presheaf.stalk x)) :
-    SheafOfModules.{u} (SheafOfModules.underlyingRingSheaf O) :=
+    SheafOfModules.{u} (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf O) :=
   Stacks.Modules.skyscraper O x A
 
 /-- The skyscraper at `x`, as a functor from `O_x`-modules to sheaves of `O`-modules. -/
 def skyscraperFunctor :
     ModuleCat.{u} ↑(O.presheaf.stalk x) ⥤
-      SheafOfModules.{u} (SheafOfModules.underlyingRingSheaf O) :=
+      SheafOfModules.{u} (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf O) :=
   Stacks.Modules.skyscraperFunctor O x
 
 /-- The stalk at `x`, as a functor from sheaves of `O`-modules to modules over the stalk of
 `O` at `x`. -/
 def stalkFunctor :
-    SheafOfModules.{u} (SheafOfModules.underlyingRingSheaf O) ⥤
+    SheafOfModules.{u} (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf O) ⥤
       ModuleCat.{u} ↑(O.presheaf.stalk x) :=
   Stacks.Modules.stalkSheafFunctor O x
 
@@ -329,7 +329,7 @@ def inverseImageStalkIso :
   Adjunction.leftAdjointUniq (pullbackStalkAdjunction f O y)
     (stalkRestrictScalarsAdjunction f O y)
 
-variable (M : SheafOfModules.{u} (SheafOfModules.underlyingRingSheaf O))
+variable (M : SheafOfModules.{u} (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf O))
 
 /-- **The stalk of the inverse image of a sheaf of modules**, at a single sheaf of modules:
 `(f⁻¹M)_y ≅ M_{f y}`, as an isomorphism of `(f⁻¹O)_y`-modules, the right-hand side read over
@@ -384,7 +384,7 @@ end
 /-- **Naturality in the sheaf of modules.** For a morphism `g : M ⟶ N` the square relating the
 maps induced on stalks by `f⁻¹g` and by `g` commutes. -/
 theorem inverseImageStalkIso_hom_naturality
-    {M N : SheafOfModules.{u} (SheafOfModules.underlyingRingSheaf O)} (g : M ⟶ N) :
+    {M N : SheafOfModules.{u} (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf O)} (g : M ⟶ N) :
     (stalkFunctor ((TopCat.Sheaf.pullback CommRingCat.{u} f).obj O) y).map
           ((SheafOfModules.pullback
             (AlgebraicGeometry.SheafOfModules.inverseImageRingHom f O)).map g) ≫
@@ -418,7 +418,7 @@ def semilinearEquivOfRestrictScalarsIso {R S : Type u} [Ring R] [Ring S] (e : R 
   right_inv b := ConcreteCategory.congr_hom i.inv_hom_id b
 
 variable {X Y : TopCat.{u}} (f : Y ⟶ X) (O : TopCat.Sheaf CommRingCat.{u} X) (y : Y)
-  (M : SheafOfModules.{u} (SheafOfModules.underlyingRingSheaf O))
+  (M : SheafOfModules.{u} (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf O))
 
 /-- **The stalk of the inverse image of a sheaf of modules is the stalk at the image point**,
 as a bijection semilinear over the isomorphism `O_{f y} ≅ (f⁻¹O)_y` of ring stalks:

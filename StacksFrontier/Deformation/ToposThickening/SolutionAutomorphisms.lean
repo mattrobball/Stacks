@@ -95,10 +95,11 @@ is killed by the reduction of the target, hence is the inclusion of a unique sec
 * [Stacks Project, Tag 08V2](https://stacks.math.columbia.edu/tag/08V2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe v u w v' u' w'
@@ -178,7 +179,7 @@ the object of the site, satisfying the Leibniz rule with scalars acting through 
 thickened base. This is the group acting on the morphisms of solutions out of `P`, and its
 additive group is the one of `Deformation.ToposThickening.Derivation`. -/
 public abbrev Derivation (P : S.CompatibleFirstOrderThickening) :=
-  _root_.Deformation.ToposThickening.Derivation P.toSituation
+  ToposThickening.Derivation P.toSituation
 
 namespace Derivation
 
@@ -466,3 +467,4 @@ end CompatibleFirstOrderThickening
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

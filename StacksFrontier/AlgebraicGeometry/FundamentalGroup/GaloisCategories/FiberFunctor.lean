@@ -45,7 +45,8 @@ the source category, and the corresponding statement in `Type` is then elementar
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w x y
 
@@ -176,3 +177,4 @@ public theorem exists_component_maps {C : Type u} [Category.{v, u} C]
   exact ⟨α, g, hg⟩
 
 end CategoryTheory
+end Stacks

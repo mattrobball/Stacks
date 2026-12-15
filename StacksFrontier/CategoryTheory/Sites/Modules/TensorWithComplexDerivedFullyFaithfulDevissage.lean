@@ -17,12 +17,14 @@ Declarations extending
 own
 module. -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open DifferentialGradedModule
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe w v₁ v₂ u₁ u₂
 
@@ -30,8 +32,8 @@ section Devissage
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   [HasZeroObject C] [HasZeroObject D] [Preadditive C] [Preadditive D]
-  [HasShift C ℤ] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated C] [Pretriangulated D]
+  [HasShift C ℤ] [HasShift D ℤ] [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [Pretriangulated C] [Pretriangulated D]
   [HasCoproducts.{w} D] {F : D ⥤ C} {G : C ⥤ D}
 
 /-- **The unit of an adjunction is invertible when the source admits a dévissage to the shifts of
@@ -56,7 +58,7 @@ invertible at this object". -/
 theorem isIso_unit_of_devissage_of_preservesColimit (adj : F ⊣ G)
     [F.CommShift ℤ] [G.CommShift ℤ] [adj.CommShift ℤ] [F.IsTriangulated] [G.IsTriangulated]
     (hG : ∀ {ι : Type w} (Z : ι → D), PreservesColimit (Discrete.functor fun i => F.obj (Z i)) G)
-    {E : D} (hgen : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator)
+    {E : D} (hgen : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)))
     (hbij : ∀ n : ℤ, Function.Bijective (fun f : E ⟶ E⟦n⟧ => F.map f))
     (hdev : ∀ T : D → Prop,
       (∀ {ι : Type w} (Z : ι → D), (∀ i, T (Z i)) → T (∐ Z)) →
@@ -67,9 +69,9 @@ theorem isIso_unit_of_devissage_of_preservesColimit (adj : F ⊣ G)
     IsIso adj.unit := by
   have key : ∀ M : D, IsIso (adj.unit.app M) :=
     hdev (fun M => IsIso (adj.unit.app M)) (fun {_} Z hZ => have := hG Z
-      adj.isIso_unit_app_sigma_of_preservesColimit Z hZ)
-      (fun Δ hΔ => adj.isIso_unit_app_of_mem_distTriang Δ hΔ)
-      (fun k => adj.isIso_unit_app_shift_of_bijective_map hgen hbij k)
+      (isIso_unit_app_sigma_of_preservesColimit adj) Z hZ)
+      (fun Δ hΔ => (isIso_unit_app_of_mem_distTriang adj Δ hΔ))
+      (fun k => (isIso_unit_app_shift_of_bijective_map adj hgen hbij k))
   exact NatIso.isIso_of_isIso_app _
 
 /-- **A left adjoint is fully faithful when the source admits a dévissage to the shifts of a weak
@@ -80,7 +82,7 @@ data, a chosen inverse to the action on morphism groups, so this is a definition
 def fullyFaithfulL_of_devissage_of_preservesColimit (adj : F ⊣ G)
     [F.CommShift ℤ] [G.CommShift ℤ] [adj.CommShift ℤ] [F.IsTriangulated] [G.IsTriangulated]
     (hG : ∀ {ι : Type w} (Z : ι → D), PreservesColimit (Discrete.functor fun i => F.obj (Z i)) G)
-    {E : D} (hgen : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator)
+    {E : D} (hgen : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)))
     (hbij : ∀ n : ℤ, Function.Bijective (fun f : E ⟶ E⟦n⟧ => F.map f))
     (hdev : ∀ T : D → Prop,
       (∀ {ι : Type w} (Z : ι → D), (∀ i, T (Z i)) → T (∐ Z)) →
@@ -89,7 +91,7 @@ def fullyFaithfulL_of_devissage_of_preservesColimit (adj : F ⊣ G)
           (T Δ.obj₂ → T Δ.obj₃ → T Δ.obj₁)) →
       (∀ k : ℤ, T (E⟦k⟧)) → ∀ M : D, T M) :
     F.FullyFaithful :=
-  haveI := adj.isIso_unit_of_devissage_of_preservesColimit hG hgen hbij hdev
+  haveI := (Adjunction.isIso_unit_of_devissage_of_preservesColimit adj hG hgen hbij hdev)
   adj.fullyFaithfulLOfIsIsoUnit
 
 end Devissage
@@ -109,3 +111,4 @@ variable (X : AlgebraicGeometry.RingedSite.{u, v, w})
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

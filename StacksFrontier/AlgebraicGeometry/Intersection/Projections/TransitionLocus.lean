@@ -128,9 +128,10 @@ correspondence to the parameter space being proper over a base proper over the g
 * [Stacks Project, Tag 004Z](https://stacks.math.columbia.edu/tag/004Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry TopologicalSpace
+open _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -268,3 +269,4 @@ public theorem topologicalKrullDim_linearSubspace_transitionEquations_of_finrank
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

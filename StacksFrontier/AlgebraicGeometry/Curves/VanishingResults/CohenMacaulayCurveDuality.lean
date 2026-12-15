@@ -52,13 +52,13 @@ isomorphism.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open CochainComplex.HomBicomplex (postcompAddEquiv)
+open _root_.Stacks.CochainComplex.HomBicomplex (postcompAddEquiv)
 
 universe u
 
@@ -105,9 +105,9 @@ Cohen–Macaulay `𝒪_X`-module ([Stacks, Tag 0343]) whose support is `X`. -/
 theorem dualizingSheafOverField_isCoherent_isCohenMacaulay_supp_eq_univ
     (hcm : AlgebraicGeometry.IsCohenMacaulay X) (hequi : TopologicalSpace.Equidimensional X)
     (hdim : topologicalKrullDim X = 1) :
-    _root_.SheafOfModules.IsCoherent (dualizingSheafOverField f) ∧
+    Root.SheafOfModules.IsCoherent (dualizingSheafOverField f) ∧
       AlgebraicGeometry.SheafIsCohenMacaulay X (dualizingSheafOverField f) ∧
-      _root_.SheafOfModules.supp (dualizingSheafOverField f) = Set.univ := by
+      SheafOfModules.supp (dualizingSheafOverField f) = Set.univ := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have hK := isDualizingComplex_dualizingComplexOverField_of_topologicalKrullDim_le_one f hdim.le
   refine ⟨isCoherent_homology_of_isDualizingComplex hK (-1),
@@ -124,7 +124,7 @@ theorem dualizingSheafOverField_isCoherent_isCohenMacaulay_supp_eq_univ
 def extDualityShiftOneAddEquiv
     (hcm : AlgebraicGeometry.IsCohenMacaulay X) (hequi : TopologicalSpace.Equidimensional X)
     (hdim : topologicalKrullDim X = 1) (K : quasiCoherentDerivedCategory X) (i : ℤ) :
-    DerivedCategory.Ext K.obj (dualizingSheafShiftOne f) i ≃+
+    CategoryTheory.DerivedCategory.Ext K.obj (dualizingSheafShiftOne f) i ≃+
       (derivedCohomologyOverField f K.obj (-i) ⟶ ModuleCat.of k k) :=
   (postcompAddEquiv ((shiftFunctor (DerivedCategory X.Modules) i).mapIso
     (dualizingSheafShiftOneIsoOfIsCohenMacaulay f hcm hequi hdim))).trans
@@ -135,7 +135,7 @@ def extDualityShiftOneAddEquiv
 theorem extDualityShiftOneAddEquiv_apply
     (hcm : AlgebraicGeometry.IsCohenMacaulay X) (hequi : TopologicalSpace.Equidimensional X)
     (hdim : topologicalKrullDim X = 1) (K : quasiCoherentDerivedCategory X) (i : ℤ)
-    (α : DerivedCategory.Ext K.obj (dualizingSheafShiftOne f) i) :
+    (α : CategoryTheory.DerivedCategory.Ext K.obj (dualizingSheafShiftOne f) i) :
     extDualityShiftOneAddEquiv f hcm hequi hdim K i α =
       extDualityAddEquiv f K i (show K.obj ⟶ _ from (show K.obj ⟶ _ from α) ≫
         (shiftFunctor (DerivedCategory X.Modules) i).map
@@ -155,10 +155,10 @@ def homDualityShiftOneAddEquiv
 theorem extDualityShiftOneAddEquiv_naturality
     (hcm : AlgebraicGeometry.IsCohenMacaulay X) (hequi : TopologicalSpace.Equidimensional X)
     (hdim : topologicalKrullDim X = 1) (K L : quasiCoherentDerivedCategory X) (i : ℤ)
-    (g : K.obj ⟶ L.obj) (α : DerivedCategory.Ext L.obj (dualizingSheafShiftOne f) i) :
+    (g : K.obj ⟶ L.obj) (α : CategoryTheory.DerivedCategory.Ext L.obj (dualizingSheafShiftOne f) i) :
     extDualityShiftOneAddEquiv f hcm hequi hdim K i (g ≫ α) =
       (DerivedCategory.homologyFunctor (ModuleCat.{u} k) (-i)).map
-          ((derivedGlobalSectionsOver f).map g) ≫
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g) ≫
         extDualityShiftOneAddEquiv f hcm hequi hdim L i α := by
   rw [extDualityShiftOneAddEquiv_apply, extDualityShiftOneAddEquiv_apply,
     ← extDualityAddEquiv_naturality]
@@ -172,7 +172,7 @@ theorem homDualityShiftOneAddEquiv_naturality
     (g : K.obj ⟶ L.obj) (β : L.obj ⟶ dualizingSheafShiftOne f) :
     homDualityShiftOneAddEquiv f hcm hequi hdim K (g ≫ β) =
       (DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
-          ((derivedGlobalSectionsOver f).map g) ≫
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g) ≫
         homDualityShiftOneAddEquiv f hcm hequi hdim L β := by
   change dualityAddEquivZero f K ((g ≫ β) ≫ _) = _ ≫ dualityAddEquivZero f L (β ≫ _)
   rw [← dualityAddEquivZero_naturality, Category.assoc]
@@ -185,7 +185,7 @@ degree-`i` identification at `K` is the degree-zero identification
 theorem extDualityShiftOneAddEquiv_shift
     (hcm : AlgebraicGeometry.IsCohenMacaulay X) (hequi : TopologicalSpace.Equidimensional X)
     (hdim : topologicalKrullDim X = 1) (K : quasiCoherentDerivedCategory X) (i : ℤ)
-    (α : DerivedCategory.Ext K.obj (dualizingSheafShiftOne f) i) :
+    (α : CategoryTheory.DerivedCategory.Ext K.obj (dualizingSheafShiftOne f) i) :
     extDualityShiftOneAddEquiv f hcm hequi hdim K i α =
       (derivedCohomologyShiftIso f K.obj (-i)).inv ≫
         homDualityShiftOneAddEquiv f hcm hequi hdim (shiftQuasiCoherent K (-i))
@@ -218,23 +218,23 @@ theorem exists_extDualityShiftOne
     (hcm : AlgebraicGeometry.IsCohenMacaulay X) (hequi : TopologicalSpace.Equidimensional X)
     (hdim : topologicalKrullDim X = 1) :
     ∃ (e : ∀ (K : quasiCoherentDerivedCategory X) (i : ℤ),
-        DerivedCategory.Ext K.obj (dualizingSheafShiftOne f) i ≃+
+        CategoryTheory.DerivedCategory.Ext K.obj (dualizingSheafShiftOne f) i ≃+
           (derivedCohomologyOverField f K.obj (-i) ⟶ ModuleCat.of k k))
       (e₀ : ∀ K : quasiCoherentDerivedCategory X,
         (K.obj ⟶ dualizingSheafShiftOne f) ≃+
           (derivedCohomologyOverField f K.obj 0 ⟶ ModuleCat.of k k)),
       (∀ (K L : quasiCoherentDerivedCategory X) (i : ℤ) (g : K.obj ⟶ L.obj)
-          (α : DerivedCategory.Ext L.obj (dualizingSheafShiftOne f) i),
+          (α : CategoryTheory.DerivedCategory.Ext L.obj (dualizingSheafShiftOne f) i),
         e K i (g ≫ α) =
           (DerivedCategory.homologyFunctor (ModuleCat.{u} k) (-i)).map
-            ((derivedGlobalSectionsOver f).map g) ≫ e L i α) ∧
+            ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g) ≫ e L i α) ∧
       (∀ (K L : quasiCoherentDerivedCategory X) (g : K.obj ⟶ L.obj)
           (β : L.obj ⟶ dualizingSheafShiftOne f),
         e₀ K (g ≫ β) =
           (DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
-            ((derivedGlobalSectionsOver f).map g) ≫ e₀ L β) ∧
+            ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g) ≫ e₀ L β) ∧
       (∀ (K : quasiCoherentDerivedCategory X) (i : ℤ)
-          (α : DerivedCategory.Ext K.obj (dualizingSheafShiftOne f) i),
+          (α : CategoryTheory.DerivedCategory.Ext K.obj (dualizingSheafShiftOne f) i),
         e K i α = (derivedCohomologyShiftIso f K.obj (-i)).inv ≫
           e₀ (shiftQuasiCoherent K (-i))
             (((shiftEquiv' (DerivedCategory X.Modules) (-i) i (by omega)).toAdjunction.homEquiv
@@ -249,9 +249,9 @@ theorem exists_extDualityShiftOne
 /-- `Ext^{1+i}(ℱ, ω_X) = Ext^i(ℱ, ω_X[1])`: the shift `⟦1 + i⟧` is the shift `⟦1⟧` followed by
 the shift `⟦i⟧`. -/
 def extSuccAddEquivExtShift (F : X.Modules) (i : ℤ) :
-    DerivedCategory.Ext ((DerivedCategory.singleFunctor X.Modules 0).obj F)
+    CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor X.Modules 0).obj F)
         ((DerivedCategory.singleFunctor X.Modules 0).obj (dualizingSheafOverField f)) (1 + i) ≃+
-      DerivedCategory.Ext ((DerivedCategory.singleFunctor X.Modules 0).obj F)
+      CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor X.Modules 0).obj F)
         (dualizingSheafShiftOne f) i :=
   postcompAddEquiv ((shiftFunctorAdd' (DerivedCategory X.Modules) 1 i (1 + i) rfl).app
     ((DerivedCategory.singleFunctor X.Modules 0).obj (dualizingSheafOverField f)))
@@ -260,7 +260,7 @@ def extSuccAddEquivExtShift (F : X.Modules) (i : ℤ) :
 def extSuccDualityAddEquiv
     (hcm : AlgebraicGeometry.IsCohenMacaulay X) (hequi : TopologicalSpace.Equidimensional X)
     (hdim : topologicalKrullDim X = 1) (F : X.Modules) (hF : F.IsQuasicoherent) (i : ℤ) :
-    DerivedCategory.Ext ((DerivedCategory.singleFunctor X.Modules 0).obj F)
+    CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor X.Modules 0).obj F)
         ((DerivedCategory.singleFunctor X.Modules 0).obj (dualizingSheafOverField f)) (1 + i) ≃+
       (derivedCohomologyOverField f ((DerivedCategory.singleFunctor X.Modules 0).obj F) (-i) ⟶
         ModuleCat.of k k) :=
@@ -272,12 +272,12 @@ theorem extSuccDualityAddEquiv_naturality
     (hcm : AlgebraicGeometry.IsCohenMacaulay X) (hequi : TopologicalSpace.Equidimensional X)
     (hdim : topologicalKrullDim X = 1) (F G : X.Modules) (hF : F.IsQuasicoherent)
     (hG : G.IsQuasicoherent) (i : ℤ) (u : F ⟶ G)
-    (α : DerivedCategory.Ext ((DerivedCategory.singleFunctor X.Modules 0).obj G)
+    (α : CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor X.Modules 0).obj G)
         ((DerivedCategory.singleFunctor X.Modules 0).obj (dualizingSheafOverField f)) (1 + i)) :
     extSuccDualityAddEquiv f hcm hequi hdim F hF i
         ((DerivedCategory.singleFunctor X.Modules 0).map u ≫ α) =
       (DerivedCategory.homologyFunctor (ModuleCat.{u} k) (-i)).map
-          ((derivedGlobalSectionsOver f).map ((DerivedCategory.singleFunctor X.Modules 0).map u)) ≫
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map ((DerivedCategory.singleFunctor X.Modules 0).map u)) ≫
         extSuccDualityAddEquiv f hcm hequi hdim G hG i α := by
   have h := extDualityShiftOneAddEquiv_naturality f hcm hequi hdim (singleQuasiCoherent F hF 0)
     (singleQuasiCoherent G hG 0) i ((DerivedCategory.singleFunctor X.Modules 0).map u)
@@ -298,17 +298,17 @@ theorem exists_extSuccDuality
     (hcm : AlgebraicGeometry.IsCohenMacaulay X) (hequi : TopologicalSpace.Equidimensional X)
     (hdim : topologicalKrullDim X = 1) :
     ∃ e : ∀ (F : X.Modules) (_ : F.IsQuasicoherent) (i : ℤ),
-        DerivedCategory.Ext ((DerivedCategory.singleFunctor X.Modules 0).obj F)
+        CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor X.Modules 0).obj F)
             ((DerivedCategory.singleFunctor X.Modules 0).obj (dualizingSheafOverField f))
             (1 + i) ≃+
           (derivedCohomologyOverField f ((DerivedCategory.singleFunctor X.Modules 0).obj F) (-i) ⟶
             ModuleCat.of k k),
       ∀ (F G : X.Modules) (hF : F.IsQuasicoherent) (hG : G.IsQuasicoherent) (i : ℤ) (u : F ⟶ G)
-        (α : DerivedCategory.Ext ((DerivedCategory.singleFunctor X.Modules 0).obj G)
+        (α : CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor X.Modules 0).obj G)
           ((DerivedCategory.singleFunctor X.Modules 0).obj (dualizingSheafOverField f)) (1 + i)),
         e F hF i ((DerivedCategory.singleFunctor X.Modules 0).map u ≫ α) =
           (DerivedCategory.homologyFunctor (ModuleCat.{u} k) (-i)).map
-              ((derivedGlobalSectionsOver f).map
+              ((AlgebraicGeometry.derivedGlobalSectionsOver f).map
                 ((DerivedCategory.singleFunctor X.Modules 0).map u)) ≫
             e G hG i α :=
   ⟨extSuccDualityAddEquiv f hcm hequi hdim, extSuccDualityAddEquiv_naturality f hcm hequi hdim⟩

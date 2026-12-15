@@ -60,9 +60,10 @@ gives Stacks 0DG0 there).
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 -- The slice-category smallness instances `CategoryTheory.small_over` and
 -- `CategoryTheory.locallySmall_over` send the searches for the sheaf pullback's left Kan
@@ -72,8 +73,9 @@ attribute [-instance] CategoryTheory.small_over CategoryTheory.locallySmall_over
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The field spectrum of a geometric point as an algebraic space -/
 
@@ -201,12 +203,12 @@ def spacesEtaleSheafFiberInverseImageIso :
     spacesBaseChangeFiberIso B S hS f x
   haveI : InitiallySmall.{u} (g ⋙ Px.fiber).Elements :=
     initiallySmall_of_initial_of_initiallySmall
-      (CategoryOfElements.equivalenceOfNatIso efib).inverse
+      (CategoryTheory.CategoryOfElements.equivalenceOfNatIso efib).inverse
   haveI : HasColimitsOfShape (g ⋙ Px.fiber).Elementsᵒᵖ A :=
     inferInstanceAs (HasColimitsOfShape (Px.comap g hcover).fiber.Elementsᵒᵖ A)
   (Px.sheafFiberComapIso g hcover A).symm ≪≫
     Functor.isoWhiskerLeft (sheafToPresheaf (SpacesEtale.topology B S hS Y) A)
-      (CategoryOfElements.presheafColimIsoOfNatIsoOfCoefficients efib)
+      (CategoryTheory.CategoryOfElements.presheafColimIsoOfNatIsoOfCoefficients efib)
 
 end InverseImage
 
@@ -289,7 +291,7 @@ def spacesProperGeometricFibreComparison :
         (spacesEtaleSitePoint x).sheafFiber ⟶
       ((spacesBaseChange_isMorphismOfSites B S hS
           (pullback.fst f (geometricPointHom x))).morphismOfTopoi).inverseImage ⋙
-        Sheaf.Γ (SpacesEtale.topology B S hS (pullback f (geometricPointHom x)))
+        Sheaf.Γ (SpacesEtale.topology B S hS (Limits.pullback f (geometricPointHom x)))
           (Type (u + 1)) :=
   (Functor.isoWhiskerLeft _
       (spacesEtaleSheafFiberIsoInverseImageGamma x (Type (u + 1)))).hom ≫
@@ -327,7 +329,7 @@ spaces over `S` and `x̄` a geometric point of `X`. For every sheaf `F` on `Y_é
 map `(f_* F)_x̄ ⟶ Γ(Y_x̄, F_x̄)` is bijective. Stacks 0A3U is the hypothesis `h0A3U`. -/
 theorem bijective_spacesProperGeometricFibreComparison_app_of_isIso
     (hf : IsProper B S hS f.hom)
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w))
     (F : Sheaf (SpacesEtale.topology B S hS Y) (Type (u + 1))) :
@@ -342,3 +344,4 @@ end Comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

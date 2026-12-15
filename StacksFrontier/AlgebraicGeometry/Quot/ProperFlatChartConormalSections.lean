@@ -34,15 +34,17 @@ In the namespace `AlgebraicGeometry.Space.ProperFlatLift`:
 * [Stacks Project, Remark 0D1P](https://stacks.math.columbia.edu/tag/0D1P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) in
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) in
 /-- Pulling back twice, read on the pullback along a morphism equal to the composite. -/
 theorem modulePullbackGlobalSection_comp_modulePullbackCompIsoOfEq_app_hom
     {X Y W : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ W) {h : X ⟶ W} (w : f ≫ g = h)
@@ -58,10 +60,10 @@ theorem modulePullbackGlobalSection_comp_modulePullbackCompIsoOfEq_app_hom
 
 section RangePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} {T T' : BigFppfOver B S hS} (f : X ⟶ schemeSpace T) (j : T ⟶ T')
   (hj : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j))
-  (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+  (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
   {h : X ⟶ closedSubspaceRangeSpace B S hS j hj} (w : f ≫ (rangeSchemeSpaceIso B S hS j hj).hom = h)
 
 /-- **The sections `1 ⊗ c` of `𝒪_X ⊗_{Γ(T')} I` are the pulled-back conormal classes**: for
@@ -104,10 +106,10 @@ end RangePullback
 
 section SquareZero
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} {T T' : BigFppfOver B S hS} (f : X ⟶ schemeSpace T) (j : T ⟶ T')
   (hj : IsSquareZeroClosedImmersion B S hS j)
-  (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+  (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
 
 /-- The section `c` of the ideal sheaf of `T ⊆ T'`, with the closed subspace spelled as the
 square-zero subspace `AlgebraicGeometry.Space.squareZeroSubspace`. -/
@@ -181,13 +183,13 @@ namespace ProperFlatLift
 
 open Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
   {T' : BigFppfOver B S hS} (i : algebraOver A B S hS toS hA ⟶ T')
   (hi : IsSquareZeroClosedImmersion B S hS i)
-  (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+  (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
 
 /-- `chartPulledBackConormalIdealIso`, with the spaces spelled as
 `AlgebraicGeometry.Space.rangeSchemeSpaceIso` spells them. -/
@@ -269,3 +271,4 @@ end ProperFlatLift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

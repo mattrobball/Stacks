@@ -45,8 +45,8 @@ module has few imports.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -78,36 +78,36 @@ inverse images without the kernel comparing the two constructions. -/
 theorem isIso_etaleAbelianDerivedBaseChange_app_of_isIso_Q_map_conj_comp
     (Ps : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⥤
       Sheaf Y'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
       Ps.Additive]
     (Px : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⥤
       Sheaf X'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
       Px.Additive]
-    (ιs : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
+    (ιs : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
       Ps ≅ etaleAbelianInverseImage.{u, v} g)
-    (ιx : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+    (ιx : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
       Px ≅ etaleAbelianInverseImage.{u, v} g')
     (β : etaleAbelianDirectImage.{u, v} f ⋙ Ps ⟶ Px ⋙ etaleAbelianDirectImage.{u, v} f')
     (hβ : β = Functor.whiskerLeft _ ιs.hom ≫ etaleAbelianBaseChange.{u, v} f g g' f' h ≫
       Functor.whiskerRight ιx.inv _)
-    (K : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (K : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       CochainComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) ℤ)
-    (hK : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hK : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       CochainComplex.plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) K)
-    (hac : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-      ∀ n : ℤ, (etaleAbelianDirectImage.{u, v} f).rightAcyclic (K.X n))
-    (K' : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+    (hac : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+      ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f) (K.X n)))
+    (K' : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
       CochainComplex (Sheaf X'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) ℤ)
-    (hK' : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+    (hK' : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
       CochainComplex.plus (Sheaf X'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) K')
-    (hac' : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
-      ∀ n : ℤ, (etaleAbelianDirectImage.{u, v} f').rightAcyclic (K'.X n))
-    (q : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hac' : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+      ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f') (K'.X n)))
+    (q : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       (Px.mapHomologicalComplex (ComplexShape.up ℤ)).obj K ⟶ K')
-    (hq : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+    (hq : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
       QuasiIso q)
-    (hy : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hy : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       IsIso (DerivedCategory.Q.map
       ((NatTrans.mapHomologicalComplex β (ComplexShape.up ℤ)).app K ≫
         ((etaleAbelianDirectImage.{u, v} f').mapHomologicalComplex (ComplexShape.up ℤ)).map q))) :

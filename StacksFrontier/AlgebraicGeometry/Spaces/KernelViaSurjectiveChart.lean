@@ -40,16 +40,18 @@ on points, the kernel of the structure map over `V` is already the kernel of the
 * [Stacks Project, Tag 03H7](https://stacks.math.columbia.edu/tag/03H7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] comparisonFunctor_full comparisonFunctor_faithful
 
@@ -79,7 +81,7 @@ theorem injective_ran_map_of_isSurjective (X : AlgebraicSpaces B S hS)
     (isLimitForkOfSurjectiveSingleton B S hS
       ((comparisonFunctor B S hS X).op.ran.obj (structureSetSheaf B S hS X).obj)
       (isSheaf_ran_structureSetSheaf B S hS X) hg hpb
-      (Presheaf.fork_condition_of_isPullback _ hpb)))
+      (CategoryTheory.Presheaf.fork_condition_of_isPullback _ hpb)))
 
 /-- The counit of the right Kan extension along the comparison functor of Stacks 03G1 is
 injective on sections over every étale scheme chart. -/
@@ -147,3 +149,4 @@ end ChartKernel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

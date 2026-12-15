@@ -42,36 +42,38 @@ filtered colimits is determined by its restriction to the coherent modules.
 * [Stacks Project, Tag 0FZN](https://stacks.math.columbia.edu/tag/0FZN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (CoherentModules)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (CoherentModules)
 open AlgebraicGeometry.CoherentModuleFunctors
 
 universe u
 
 namespace AlgebraicGeometry.CoherentKernels
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] (X Y : Over (Spec (.of k)))
+variable (k : Type u) [Field k] (X Y : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- The source of a quasi-compact morphism to an affine scheme is compact. -/
-private instance compactSpace_left_of_quasiCompact [QuasiCompact X.hom] :
+private instance compactSpace_left_of_quasiCompact [AlgebraicGeometry.QuasiCompact X.hom] :
     CompactSpace X.left :=
-  QuasiCompact.compactSpace_of_compactSpace X.hom
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
 
 /-- A scheme separated over a field is separated. -/
-theorem isSeparated_terminal_from [IsSeparated X.hom] : IsSeparated (terminal.from X.left) := by
+theorem isSeparated_terminal_from [AlgebraicGeometry.IsSeparated X.hom] : AlgebraicGeometry.IsSeparated (terminal.from X.left) := by
   rw [show terminal.from X.left = X.hom ≫ terminal.from _ from terminal.hom_ext _ _]
   infer_instance
 
 /-- A scheme separated over a field has affine diagonal. -/
-theorem isAffineHom_diagonal [IsSeparated X.hom] :
-    IsAffineHom (pullback.diagonal (terminal.from X.left)) :=
+theorem isAffineHom_diagonal [AlgebraicGeometry.IsSeparated X.hom] :
+    AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X.left)) :=
   have := isSeparated_terminal_from k X
   inferInstance
 
 /-- A scheme separated over a field is quasi-separated. -/
-theorem quasiSeparatedSpace_left [IsSeparated X.hom] : QuasiSeparatedSpace X.left :=
+theorem quasiSeparatedSpace_left [AlgebraicGeometry.IsSeparated X.hom] : QuasiSeparatedSpace X.left :=
   have := isAffineHom_diagonal k X
   inferInstance
 
@@ -79,11 +81,11 @@ theorem quasiSeparatedSpace_left [IsSeparated X.hom] : QuasiSeparatedSpace X.lef
 coherence**, by [Stacks, Tag 08DS] in the form of
 `isCoherent_integralTransformFormula_of_hasFiniteSupportOver`. -/
 theorem preservesCoherent_quasicoherentIntegralTransform
-    [LocallyOfFiniteType X.hom] [QuasiCompact X.hom] [IsSeparated X.hom]
-    [LocallyOfFiniteType Y.hom]
-    (K : (SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+    [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom] [AlgebraicGeometry.IsSeparated X.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType Y.hom]
+    (K : (SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     (hK : finiteFlatCoherentKernel k X Y K) :
-    letI : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
+    letI : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
     letI := quasiSeparatedSpace_left k X
     PreservesCoherent (quasicoherentIntegralTransform k X Y K) := by
   let := quasiSeparatedSpace_left k X
@@ -99,36 +101,36 @@ theorem preservesCoherent_quasicoherentIntegralTransform
 
 section Functor
 
-variable [LocallyOfFiniteType X.hom] [QuasiCompact X.hom] [IsSeparated X.hom]
-  [LocallyOfFiniteType Y.hom] [QuasiCompact Y.hom]
+variable [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom] [AlgebraicGeometry.IsSeparated X.hom]
+  [AlgebraicGeometry.LocallyOfFiniteType Y.hom] [AlgebraicGeometry.QuasiCompact Y.hom]
 
 attribute [local instance] quasiSeparatedSpace_left
 
 /-- Preserving coherence is invariant under isomorphism of functors. -/
-theorem PreservesCoherent.of_iso {Z W : Scheme.{u}}
+theorem PreservesCoherent.of_iso {Z W : AlgebraicGeometry.Scheme.{u}}
     {G G' : (SheafOfModules.isQuasicoherent Z.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent W.ringCatSheaf).FullSubcategory}
     (e : G ≅ G') (hG : PreservesCoherent G) : PreservesCoherent G' := fun M =>
-  ObjectProperty.prop_of_iso (P := fun N : SheafOfModules.{u} W.ringCatSheaf => N.IsCoherent)
+  ObjectProperty.prop_of_iso (P := fun N : SheafOfModules.{u} W.ringCatSheaf => (Root.SheafOfModules.IsCoherent N))
     ((SheafOfModules.isQuasicoherent W.ringCatSheaf).ι.mapIso (e.app _)) (hG M)
 
 /-- **A kernel of [Stacks, Tag 0FZH] whose integral transform preserves coherence lies in
 category (2) of [Stacks, Tag 0FZN].** It is coherent by [Stacks, Tag 0FZJ], its support is
 quasi-finite over `Y` by the fibre count of the source, hence finite by [Stacks, Tag 0FZM]. -/
 theorem finiteFlatCoherentKernel_of_preservesCoherent
-    (K : (SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+    (K : (SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     (hK : integralTransformExactKernel k X Y K)
-    (hc : letI : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
+    (hc : letI : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
       PreservesCoherent (quasicoherentIntegralTransform k X Y K)) :
     finiteFlatCoherentKernel k X Y K := by
-  have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
-  have hO : ((quasicoherentIntegralTransform k X Y K).obj
+  have : AlgebraicGeometry.IsLocallyNoetherian X.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian X.hom
+  have hO : (Root.SheafOfModules.IsCoherent ((quasicoherentIntegralTransform k X Y K).obj
       (⟨SheafOfModules.unit X.left.ringCatSheaf,
         Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X.left⟩ :
-        (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory)).obj.IsCoherent :=
+        (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory)).obj) :=
     hc ⟨SheafOfModules.unit X.left.ringCatSheaf,
       Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit⟩
-  have hcoh : K.obj.IsCoherent := isCoherent_of_integralTransformExactKernel k X Y K hK hO
+  have hcoh : (Root.SheafOfModules.IsCoherent K.obj) := isCoherent_of_integralTransformExactKernel k X Y K hK hO
   have := isAffineHom_diagonal k X
   have hcolim : PreservesFiniteColimits (quasicoherentIntegralTransform k X Y K) :=
     ((exactFunctor_iff _).mp
@@ -143,7 +145,7 @@ support finite over `Y`, is sent to the restriction of its integral transform
 def coherentIntegralTransformFunctor :
     (finiteFlatCoherentKernel k X Y).FullSubcategory ⥤
       (exactLinearCoherentFunctor k X Y).FullSubcategory :=
-  letI : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
+  letI : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
   ObjectProperty.lift (exactLinearCoproductCoherentFunctor k X Y)
     ((finiteFlatCoherentKernel k X Y).ι ⋙ integralTransformQcohFunctor k X Y)
     (fun K => ⟨have := isAffineHom_diagonal k X
@@ -152,19 +154,19 @@ def coherentIntegralTransformFunctor :
       preservesCoherent_quasicoherentIntegralTransform k X Y K.obj K.property⟩) ⋙
     coherentRestrictionFunctor k X Y
 
-omit [QuasiCompact Y.hom] in
+omit [AlgebraicGeometry.QuasiCompact Y.hom] in
 /-- The functor of [Stacks, Tag 0FZN] sends a kernel to the restriction of its integral
 transform to the coherent modules. -/
 theorem coherentIntegralTransformFunctor_obj_obj_comp
     (K : (finiteFlatCoherentKernel k X Y).FullSubcategory) :
-    letI : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
+    letI : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
     ((coherentIntegralTransformFunctor k X Y).obj K).obj ⋙ coherentToQuasicoherent Y.left =
       coherentToQuasicoherent X.left ⋙ quasicoherentIntegralTransform k X Y K.obj :=
   rfl
 
 /-- The functor `coherentIntegralTransformFunctor` is faithful. -/
 instance : (coherentIntegralTransformFunctor k X Y).Faithful := by
-  let : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
+  let : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
   have := isAffineHom_diagonal k X
   have := faithful_integralTransformQcohFunctor k X Y
   have := isNoetherian_of_finiteType_over_field k X
@@ -174,7 +176,7 @@ instance : (coherentIntegralTransformFunctor k X Y).Faithful := by
 
 /-- The functor `coherentIntegralTransformFunctor` is full. -/
 instance : (coherentIntegralTransformFunctor k X Y).Full := by
-  let : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
+  let : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
   have := isAffineHom_diagonal k X
   have := full_integralTransformQcohFunctor k X Y
   have := isNoetherian_of_finiteType_over_field k X
@@ -186,7 +188,7 @@ instance : (coherentIntegralTransformFunctor k X Y).Full := by
 exact functor `Coh(𝒪_X) ⥤ Coh(𝒪_Y)` is isomorphic to the restriction of the integral transform
 of a kernel. -/
 instance : (coherentIntegralTransformFunctor k X Y).EssSurj := by
-  let : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
+  let : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
   have := isNoetherian_of_finiteType_over_field k X
   have := isNoetherian_of_finiteType_over_field k Y
   refine ⟨fun F => ?_⟩
@@ -228,7 +230,7 @@ def coherentIntegralTransformEquivalence :
 transform of a coherent kernel flat over `X` with support finite over `Y`.** -/
 theorem exists_finiteFlatCoherentKernel_iso
     (F : (exactLinearCoherentFunctor k X Y).FullSubcategory) :
-    letI : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
+    letI : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
     ∃ K : (finiteFlatCoherentKernel k X Y).FullSubcategory,
       Nonempty (coherentToQuasicoherent X.left ⋙ quasicoherentIntegralTransform k X Y K.obj ≅
         F.obj ⋙ coherentToQuasicoherent Y.left) := by
@@ -241,3 +243,4 @@ end Functor
 end AlgebraicGeometry.CoherentKernels
 
 end
+end Stacks

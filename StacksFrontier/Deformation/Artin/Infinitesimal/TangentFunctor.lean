@@ -89,7 +89,8 @@ because the lift classes are small in that universe.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 /- The goals below are stated in terms of fibres of structure functors, their inclusions and
 their induced functors, and of chosen pullback functors; those spellings are built from
@@ -157,7 +158,7 @@ variable {C : Type u} [Category C] {X : Type v} [Category X]
 
 /-- Slices under an object, over slices under its image: the lifts of `x` along the arrows of
 the base out of `p x` form a fibred category over those arrows. -/
-public theorem underPost_isFibered (p : X ⥤ C) (hp : p.IsFiberedInGroupoids) (x : X) :
+public theorem underPost_isFibered (p : X ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : X) :
     (Under.post p : Under x ⥤ Under (p.obj x)).IsFibered := by
   let q : Under x ⥤ Under (p.obj x) := Under.post p
   let : p.IsFibered := hp.isFibered
@@ -234,7 +235,7 @@ public theorem underPost_isHomLift_right (p : X ⥤ C) {x : X} {a b : Under x}
     {U V : Under (p.obj x)} (f : U ⟶ V) (φ : a ⟶ b)
     (h : (Under.post p).IsHomLift f φ) : p.IsHomLift f.right φ.right := by
   cases h
-  exact IsHomLift.map p φ.right
+  exact CategoryTheory.IsHomLift.map p φ.right
 
 /-- A morphism of slices lies over a morphism of base slices as soon as its right-hand component
 lies over the right-hand component. -/
@@ -254,10 +255,10 @@ private theorem isIso_of_isIso_right {Y : Type*} [Category Y] {y : Y} {a b : Und
 
 /-- The lifts of `x` along the arrows of the base out of `p x` form a category fibred in
 groupoids over those arrows. -/
-public theorem underPost_isFiberedInGroupoids (p : X ⥤ C) (hp : p.IsFiberedInGroupoids)
-    (x : X) : (Under.post p : Under x ⥤ Under (p.obj x)).IsFiberedInGroupoids := by
+public theorem underPost_isFiberedInGroupoids (p : X ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (x : X) : (CategoryTheory.Functor.IsFiberedInGroupoids (Under.post p : Under x ⥤ Under (p.obj x))) := by
   have : (Under.post p : Under x ⥤ Under (p.obj x)).IsFibered := underPost_isFibered p hp x
-  apply Functor.IsFiberedInGroupoids.mk'
+  apply CategoryTheory.Functor.IsFiberedInGroupoids.mk'
   intro U
   refine ⟨?_⟩
   intro a b m
@@ -265,7 +266,7 @@ public theorem underPost_isFiberedInGroupoids (p : X ⥤ C) (hp : p.IsFiberedInG
   have : p.IsStronglyCartesian (𝟙 U.right) m.val.right := hp.isStronglyCartesian_homLift _ _
   have : IsIso m.val.right := Functor.IsStronglyCartesian.isIso_of_base_isIso p (𝟙 U.right) _
   have : IsIso m.val := isIso_of_isIso_right m.val
-  have he : (Functor.Fiber.isoMk (asIso m.val) m.property).hom = m := rfl
+  have he : (CategoryTheory.Functor.Fiber.isoMk (asIso m.val) m.property).hom = m := rfl
   rw [← he]
   infer_instance
 
@@ -284,24 +285,24 @@ section LiftComparison
 open Functor
 
 variable {C : Type u} [Category C] {D : Type v} [Category D]
-  (p : D ⥤ C) (hp : p.IsFiberedInGroupoids) (c : p.ChoiceOfPullbacks)
+  (p : D ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
   {U V : C} (f : U ⟶ V) (x : p.Fiber U)
 
 /-- The arrow of `D` over `f` attached to an object of the iso-fibre of `f^*` over `x`. -/
-public def isoFiberArrow (t : Functor.IsoFiber (c.pullbackFunctor f) x) : x.val ⟶ t.obj.left.val :=
+public def isoFiberArrow (t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor f) x) : x.val ⟶ t.obj.left.val :=
   have : IsIso t.obj.hom := t.property
-  Fiber.fiberInclusion.map (inv t.obj.hom) ≫ c.map f t.obj.left
+  Fiber.fiberInclusion.map (CategoryTheory.inv t.obj.hom) ≫ c.map f t.obj.left
 
 /-- The arrow attached to an object of the iso-fibre lies over `f`. -/
-public theorem isoFiberArrow_isHomLift (t : Functor.IsoFiber (c.pullbackFunctor f) x) :
+public theorem isoFiberArrow_isHomLift (t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor f) x) :
     p.IsHomLift f (isoFiberArrow p c f x t) := by
   have : IsIso t.obj.hom := t.property
   have h : p.IsHomLift (𝟙 U ≫ f)
-      (Fiber.fiberInclusion.map (inv t.obj.hom) ≫ c.map f t.obj.left) := inferInstance
+      (Fiber.fiberInclusion.map (CategoryTheory.inv t.obj.hom) ≫ c.map f t.obj.left) := inferInstance
   simpa only [Category.id_comp, isoFiberArrow] using h
 
 /-- The lift of `x` along `f` attached to an object of the iso-fibre of `f^*` at `x`. -/
-public def isoFiberToUnderObj (t : Functor.IsoFiber (c.pullbackFunctor f) x) :
+public def isoFiberToUnderObj (t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor f) x) :
     (Under.post p).Fiber (Under.mk (eqToHom x.property ≫ f)) := by
   have : p.IsHomLift f (isoFiberArrow p c f x t) := isoFiberArrow_isHomLift p c f x t
   refine ⟨Under.mk (isoFiberArrow p c f x t), ?_⟩
@@ -312,22 +313,22 @@ public def isoFiberToUnderObj (t : Functor.IsoFiber (c.pullbackFunctor f) x) :
 
 /-- The arrows attached to the objects of the iso-fibre are compatible with its morphisms. -/
 public theorem isoFiberArrow_naturality
-    {s t : Functor.IsoFiber (c.pullbackFunctor f) x} (m : s ⟶ t) :
+    {s t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor f) x} (m : s ⟶ t) :
     isoFiberArrow p c f x s ≫ m.hom.left.val = isoFiberArrow p c f x t := by
   have : IsIso s.obj.hom := s.property
   have : IsIso t.obj.hom := t.property
-  have hm : inv s.obj.hom ≫ c.homMap f m.hom.left = inv t.obj.hom := by
+  have hm : CategoryTheory.inv s.obj.hom ≫ c.homMap f m.hom.left = CategoryTheory.inv t.obj.hom := by
     apply (cancel_mono t.obj.hom).1
     simp only [Category.assoc, IsIso.inv_hom_id]
-    change inv s.obj.hom ≫ (c.pullbackFunctor f).map m.hom.left ≫ t.obj.hom = _
+    change CategoryTheory.inv s.obj.hom ≫ (c.pullbackFunctor f).map m.hom.left ≫ t.obj.hom = _
     rw [CostructuredArrow.w m.hom, IsIso.inv_hom_id]
-  change (Fiber.fiberInclusion.map (inv s.obj.hom) ≫ c.map f s.obj.left) ≫
+  change (Fiber.fiberInclusion.map (CategoryTheory.inv s.obj.hom) ≫ c.map f s.obj.left) ≫
     Fiber.fiberInclusion.map m.hom.left = _
   rw [Category.assoc, ← c.homMap_fac, ← Category.assoc, ← Functor.map_comp, hm]
   rfl
 
 /-- The morphism of lifts attached to a morphism of the iso-fibre. -/
-public def isoFiberToUnderMap {s t : Functor.IsoFiber (c.pullbackFunctor f) x} (m : s ⟶ t) :
+public def isoFiberToUnderMap {s t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor f) x} (m : s ⟶ t) :
     isoFiberToUnderObj p c f x s ⟶ isoFiberToUnderObj p c f x t := by
   refine ⟨Under.homMk m.hom.left.val (isoFiberArrow_naturality p c f x m),
     IsHomLift.of_fac' _ _ _ (isoFiberToUnderObj p c f x s).property
@@ -341,7 +342,7 @@ public def isoFiberToUnderMap {s t : Functor.IsoFiber (c.pullbackFunctor f) x} (
 
 /-- The comparison from the iso-fibre of the pullback functor along `f` at `x` to the fibre
 of lifts of `x` along `f`. -/
-public def isoFiberToUnder : Functor.IsoFiber (c.pullbackFunctor f) x ⥤
+public def isoFiberToUnder : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor f) x ⥤
     (Under.post p).Fiber (Under.mk (eqToHom x.property ≫ f)) where
   obj := isoFiberToUnderObj p c f x
   map := isoFiberToUnderMap p c f x
@@ -362,14 +363,14 @@ public theorem isoFiberToUnder_full : (isoFiberToUnder p c f x).Full where
     have : IsIso s.obj.hom := s.property
     have : IsIso t.obj.hom := t.property
     let m : s.obj.left ⟶ t.obj.left := ⟨φ.val.right, underPost_isHomLift_right p _ _ φ.property⟩
-    have he : inv s.obj.hom ≫ c.homMap f m = inv t.obj.hom := by
-      apply fiber_hom_ext_of_cartesian f (c.map f t.obj.left) inferInstance
+    have he : CategoryTheory.inv s.obj.hom ≫ c.homMap f m = CategoryTheory.inv t.obj.hom := by
+      apply CategoryTheory.Functor.fiber_hom_ext_of_cartesian f (c.map f t.obj.left) inferInstance
       rw [Functor.map_comp, Category.assoc, c.homMap_fac, ← Category.assoc]
       exact Under.w φ.val
     have hm : (c.pullbackFunctor f).map m ≫ t.obj.hom = s.obj.hom := by
       calc
         (c.pullbackFunctor f).map m ≫ t.obj.hom =
-            s.obj.hom ≫ (inv s.obj.hom ≫ c.homMap f m) ≫ t.obj.hom := by simp
+            s.obj.hom ≫ (CategoryTheory.inv s.obj.hom ≫ c.homMap f m) ≫ t.obj.hom := by simp
         _ = s.obj.hom := by rw [he]; simp
     refine ⟨ObjectProperty.homMk (CostructuredArrow.homMk m hm), ?_⟩
     apply Fiber.hom_ext
@@ -396,8 +397,8 @@ public theorem isoFiberToUnder_surjective :
   have ha : p.IsHomLift f a.val.hom := underFiber_isHomLift p f x a
   have hc : p.IsCartesian f a.val.hom :=
     (hp.isStronglyCartesian_homLift f a.val.hom).isCartesian_of_isStronglyCartesian
-  let e : c.obj f y ≅ x := fiberIsoOfCartesian f (c.map f y) a.val.hom inferInstance hc
-  let t₀ : Functor.IsoFiber (c.pullbackFunctor f) x :=
+  let e : c.obj f y ≅ x := CategoryTheory.Functor.fiberIsoOfCartesian f (c.map f y) a.val.hom inferInstance hc
+  let t₀ : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor f) x :=
     ⟨CostructuredArrow.mk e.hom, show IsIso e.hom from inferInstance⟩
   refine ⟨t₀, ?_⟩
   apply Subtype.ext
@@ -405,12 +406,12 @@ public theorem isoFiberToUnder_surjective :
   change isoFiberArrow p c f x t₀ ≫ 𝟙 _ = a.val.hom
   dsimp [t₀, isoFiberArrow]
   simp only [Category.comp_id]
-  rw [show inv e.hom = e.inv from IsIso.inv_eq_of_hom_inv_id e.hom_inv_id]
-  exact fiberIsoOfCartesian_inv_fac f (c.map f y) a.val.hom inferInstance hc
+  rw [show CategoryTheory.inv e.hom = e.inv from IsIso.inv_eq_of_hom_inv_id e.hom_inv_id]
+  exact CategoryTheory.Functor.fiberIsoOfCartesian_inv_fac f (c.map f y) a.val.hom inferInstance hc
 
 /-- The map on isomorphism classes induced by a functor. -/
 public def isoClassMap {E : Type*} [Category E] {F : Type*} [Category F] (G : E ⥤ F) :
-    Quotient (isIsomorphicSetoid E) → Quotient (isIsomorphicSetoid F) :=
+    _root_.Quotient (isIsomorphicSetoid E) → _root_.Quotient (isIsomorphicSetoid F) :=
   Quotient.map G.obj (fun _ _ ⟨e⟩ => ⟨G.mapIso e⟩)
 
 /-- A fully faithful functor which is surjective on objects induces a bijection on
@@ -437,8 +438,8 @@ include hp in
 /-- Isomorphism classes of lifts of `x` along `f` are the isomorphism classes of the
 iso-fibre of the pullback functor along `f`. -/
 public def isoFiberUnderClassesEquiv :
-    Quotient (isIsomorphicSetoid (Functor.IsoFiber (c.pullbackFunctor f) x)) ≃
-      Quotient (isIsomorphicSetoid
+    _root_.Quotient (isIsomorphicSetoid (CategoryTheory.Functor.IsoFiber (c.pullbackFunctor f) x)) ≃
+      _root_.Quotient (isIsomorphicSetoid
         ((Under.post p).Fiber (Under.mk (eqToHom x.property ≫ f)))) := by
   have := isoFiberToUnder_full p c f x
   have := isoFiberToUnder_faithful p c f x
@@ -447,8 +448,8 @@ public def isoFiberUnderClassesEquiv :
 
 /-- Restriction of an object of the iso-fibre along a factorization of the base arrow. -/
 public def isoFiberRestrict {W : C} (i : V ⟶ W) (k : U ⟶ W) (h : f ≫ i = k)
-    (t : Functor.IsoFiber (c.pullbackFunctor k) x) :
-    Functor.IsoFiber (c.pullbackFunctor f) x :=
+    (t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor k) x) :
+    CategoryTheory.Functor.IsoFiber (c.pullbackFunctor f) x :=
   have : IsIso t.obj.hom := t.property
   ⟨CostructuredArrow.mk ((c.objCompIso f i t.obj.left).inv ≫
       eqToHom (congrArg (fun l => c.obj l t.obj.left) h) ≫ t.obj.hom),
@@ -463,16 +464,16 @@ public def underBaseMap {W : C} (i : V ⟶ W) (k : U ⟶ W) (h : f ≫ i = k) :
 /-- Restriction is compatible with the arrows out of `x`: the arrow of the restricted lift,
 followed by the chosen pullback of `i`, is the arrow of the original lift. -/
 public theorem isoFiberRestrict_fac {W : C} (i : V ⟶ W) (k : U ⟶ W) (h : f ≫ i = k)
-    (t : Functor.IsoFiber (c.pullbackFunctor k) x) :
+    (t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor k) x) :
     isoFiberArrow p c f x (isoFiberRestrict p c f x i k h t) ≫ c.map i t.obj.left =
       isoFiberArrow p c k x t := by
   subst k
   have : IsIso t.obj.hom := t.property
   change (Fiber.fiberInclusion.map
-    (inv ((c.objCompIso f i t.obj.left).inv ≫ 𝟙 _ ≫ t.obj.hom)) ≫
+    (CategoryTheory.inv ((c.objCompIso f i t.obj.left).inv ≫ 𝟙 _ ≫ t.obj.hom)) ≫
       c.map f (c.obj i t.obj.left)) ≫ c.map i t.obj.left =
-    Fiber.fiberInclusion.map (inv t.obj.hom) ≫ c.map (f ≫ i) t.obj.left
-  have hi : inv (c.objCompIso f i t.obj.left).inv = (c.objCompIso f i t.obj.left).hom := by
+    Fiber.fiberInclusion.map (CategoryTheory.inv t.obj.hom) ≫ c.map (f ≫ i) t.obj.left
+  have hi : CategoryTheory.inv (c.objCompIso f i t.obj.left).inv = (c.objCompIso f i t.obj.left).hom := by
     apply IsIso.inv_eq_of_hom_inv_id
     simp
   simp only [Category.id_comp, IsIso.inv_comp, hi, Functor.map_comp, Category.assoc,
@@ -482,10 +483,10 @@ include hp in
 /-- On isomorphism classes of lifts, restriction along `i` is the map induced by the base
 arrow `underBaseMap`. -/
 public theorem isoFiberRestrict_class {W : C} (i : V ⟶ W) (k : U ⟶ W) (h : f ≫ i = k)
-    (t : Functor.IsoFiber (c.pullbackFunctor k) x) :
+    (t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor k) x) :
     letI : (Under.post p : Under x.val ⥤ Under (p.obj x.val)).IsFibered :=
       underPost_isFibered p hp x.val
-    (Under.post p).isoClassPresheaf.map (underBaseMap p f x i k h).op
+    (CategoryTheory.Functor.isoClassPresheaf (Under.post p)).map (underBaseMap p f x i k h).op
       (Quotient.mk _ (isoFiberToUnderObj p c k x t)) =
         Quotient.mk _ (isoFiberToUnderObj p c f x (isoFiberRestrict p c f x i k h t)) := by
   let : (Under.post p : Under x.val ⥤ Under
@@ -499,11 +500,11 @@ public theorem isoFiberRestrict_class {W : C} (i : V ⟶ W) (k : U ⟶ W) (h : f
         (by change p.IsHomLift i (c.map i t.obj.left); infer_instance)
   have hc := (underPost_isFiberedInGroupoids p hp x.val).isStronglyCartesian_homLift
     (underBaseMap p f x i k h) φ
-  exact (Functor.isoClassMk_eq_pullbackFiber_of_isCartesian _ _ _ φ hφ
+  exact (CategoryTheory.Functor.isoClassMk_eq_pullbackFiber_of_isCartesian _ _ _ φ hφ
     hc.isCartesian_of_isStronglyCartesian).symm
 
 private def isoClassesEquiv {E F : Type*} [Category E] [Category F] (e : E ≌ F) :
-    Quotient (isIsomorphicSetoid E) ≃ Quotient (isIsomorphicSetoid F) where
+    _root_.Quotient (isIsomorphicSetoid E) ≃ _root_.Quotient (isIsomorphicSetoid F) where
   toFun := isoClassMap e.functor
   invFun := isoClassMap e.inverse
   left_inv a := by
@@ -514,8 +515,8 @@ private def isoClassesEquiv {E F : Type*} [Category E] [Category F] (e : E ≌ F
     | _ a => exact Quotient.sound ⟨e.counitIso.app a⟩
 
 private def isoClassesProdEquiv (E F : Type*) [Category E] [Category F] :
-    Quotient (isIsomorphicSetoid (E × F)) ≃
-      Quotient (isIsomorphicSetoid E) × Quotient (isIsomorphicSetoid F) where
+    _root_.Quotient (isIsomorphicSetoid (E × F)) ≃
+      _root_.Quotient (isIsomorphicSetoid E) × _root_.Quotient (isIsomorphicSetoid F) where
   toFun := Quotient.lift (fun a => (Quotient.mk _ a.1, Quotient.mk _ a.2)) (by
     intro a b ⟨e⟩
     exact Prod.ext (Quotient.sound ⟨(CategoryTheory.Prod.fst E F).mapIso e⟩)
@@ -539,17 +540,17 @@ include hp in
 is a bijection from the lift classes over the fourth corner to pairs of lift classes. -/
 public theorem underClassPair_bijective {W Z : C}
     (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j) (k : U ⟶ Z) (hk : f ≫ i = k)
-    (e : Functor.IsoFiber (c.pullbackFunctor (f ≫ i)) x ≌
-      (Functor.IsoFiber (c.pullbackFunctor f) x ×
-        Functor.IsoFiber (c.pullbackFunctor g) x))
+    (e : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor (f ≫ i)) x ≌
+      (CategoryTheory.Functor.IsoFiber (c.pullbackFunctor f) x ×
+        CategoryTheory.Functor.IsoFiber (c.pullbackFunctor g) x))
     (he : ∀ t,
       (e.functor.obj t).1 = isoFiberRestrict p c f x i (f ≫ i) rfl t ∧
       (e.functor.obj t).2 = isoFiberRestrict p c g x j (f ≫ i) h.symm t) :
     letI : (Under.post p : Under x.val ⥤ Under (p.obj x.val)).IsFibered :=
       underPost_isFibered p hp x.val
     Function.Bijective (fun a =>
-      ((Under.post p).isoClassPresheaf.map (underBaseMap p f x i k hk).op a,
-       (Under.post p).isoClassPresheaf.map
+      ((CategoryTheory.Functor.isoClassPresheaf (Under.post p)).map (underBaseMap p f x i k hk).op a,
+       (CategoryTheory.Functor.isoClassPresheaf (Under.post p)).map
          (underBaseMap p g x j k (h.symm.trans hk)).op a)) := by
   subst k
   let : (Under.post p : Under x.val ⥤ Under
@@ -560,8 +561,8 @@ public theorem underClassPair_bijective {W Z : C}
   let e' := (isoClassesEquiv e).trans
     ((isoClassesProdEquiv _ _).trans (Equiv.prodCongr e₁ e₂))
   have hh : (fun a =>
-      ((Under.post p).isoClassPresheaf.map (underBaseMap p f x i (f ≫ i) rfl).op a,
-       (Under.post p).isoClassPresheaf.map
+      ((CategoryTheory.Functor.isoClassPresheaf (Under.post p)).map (underBaseMap p f x i (f ≫ i) rfl).op a,
+       (CategoryTheory.Functor.isoClassPresheaf (Under.post p)).map
          (underBaseMap p g x j (f ≫ i) h.symm).op a)) ∘ e₀ = e' := by
     funext a
     induction a using Quotient.ind with
@@ -575,23 +576,23 @@ public theorem underClassPair_bijective {W Z : C}
 
 include c in
 private theorem underClasses_nonempty [IsIso f] :
-    Nonempty (Quotient (isIsomorphicSetoid
+    Nonempty (_root_.Quotient (isIsomorphicSetoid
       ((Under.post p).Fiber (Under.mk (eqToHom x.property ≫ f))))) := by
-  let y := c.obj (inv f) x
-  let ψ := c.map (inv f) x
-  have : IsIso ψ := IsStronglyCartesian.isIso_of_base_isIso p (inv f) ψ
-  have hi : p.IsHomLift f (inv ψ) := by
-    simpa using (IsHomLift.inv (p := p) (f := inv f) (φ := ψ))
-  have hy : (Under.post p).obj (Under.mk (inv ψ)) = Under.mk (eqToHom x.property ≫ f) := by
+  let y := c.obj (CategoryTheory.inv f) x
+  let ψ := c.map (CategoryTheory.inv f) x
+  have : IsIso ψ := IsStronglyCartesian.isIso_of_base_isIso p (CategoryTheory.inv f) ψ
+  have hi : p.IsHomLift f (CategoryTheory.inv ψ) := by
+    simpa using (IsHomLift.inv (p := p) (f := CategoryTheory.inv f) (φ := ψ))
+  have hy : (Under.post p).obj (Under.mk (CategoryTheory.inv ψ)) = Under.mk (eqToHom x.property ≫ f) := by
     apply StructuredArrow.obj_ext _ _ y.property
-    change p.map (inv ψ) ≫ eqToHom y.property = eqToHom x.property ≫ f
-    rw [IsHomLift.fac' p f (inv ψ)]
+    change p.map (CategoryTheory.inv ψ) ≫ eqToHom y.property = eqToHom x.property ≫ f
+    rw [IsHomLift.fac' p f (CategoryTheory.inv ψ)]
     simp
-  exact ⟨Quotient.mk _ ⟨Under.mk (inv ψ), hy⟩⟩
+  exact ⟨Quotient.mk _ ⟨Under.mk (CategoryTheory.inv ψ), hy⟩⟩
 
 include hp in
 private theorem underClasses_subsingleton [IsIso f] :
-    Subsingleton (Quotient (isIsomorphicSetoid
+    Subsingleton (_root_.Quotient (isIsomorphicSetoid
       ((Under.post p).Fiber (Under.mk (eqToHom x.property ≫ f))))) := by
   constructor
   intro a b
@@ -605,17 +606,17 @@ private theorem underClasses_subsingleton [IsIso f] :
       have : p.IsStronglyCartesian f b.val.hom := hp.isStronglyCartesian_homLift _ _
       have : IsIso a.val.hom := IsStronglyCartesian.isIso_of_base_isIso p f _
       have : IsIso b.val.hom := IsStronglyCartesian.isIso_of_base_isIso p f _
-      let φ : a.val ⟶ b.val := Under.homMk (inv a.val.hom ≫ b.val.hom) (by simp)
+      let φ : a.val ⟶ b.val := Under.homMk (CategoryTheory.inv a.val.hom ≫ b.val.hom) (by simp)
       have hφ : (Under.post p).IsHomLift (𝟙 (Under.mk (eqToHom x.property ≫ f))) φ := by
         have hi : p.IsHomLift (𝟙 V) φ.right := by
-          have hh : p.IsHomLift (inv f ≫ f) (inv a.val.hom ≫ b.val.hom) := inferInstance
+          have hh : p.IsHomLift (CategoryTheory.inv f ≫ f) (CategoryTheory.inv a.val.hom ≫ b.val.hom) := inferInstance
           simpa only [IsIso.inv_hom_id, φ, Under.homMk_right] using hh
         exact underPost_isHomLift_of_right p _ _ a.property b.property hi
       have : IsIso φ.right := by
-        change IsIso (inv a.val.hom ≫ b.val.hom)
+        change IsIso (CategoryTheory.inv a.val.hom ≫ b.val.hom)
         infer_instance
       have : IsIso φ := isIso_of_isIso_right φ
-      exact Quotient.sound ⟨Fiber.isoMk (asIso φ) hφ⟩
+      exact Quotient.sound ⟨CategoryTheory.Functor.Fiber.isoMk (asIso φ) hφ⟩
 
 end LiftComparison
 
@@ -662,7 +663,7 @@ private theorem mk_squareZeroProduct_le (M N : Type u) :
     _ = max Cardinal.aleph0 (max (Cardinal.mk A)
         (max (Cardinal.mk M) (Cardinal.mk N))) := by ac_rfl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (toS : Spec (.of A) ⟶ S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (toS : Spec (.of A) ⟶ S)
   (hA : B.Contains (Spec (.of A)))
 
 /-- The `A`-modules whose trivial square-zero extension occurs in the chosen big site. -/
@@ -674,16 +675,16 @@ public abbrev SiteModule := (IsSiteModule A B).FullSubcategory
 
 private theorem module_card_lt_cutoff (M : SiteModule A B) :
     Cardinal.mk (M.obj : Type u) < B.cutoff := by
-  have hM : (Spec (squareZeroRing A M.obj)).size < B.cutoff := M.property
-  rw [Scheme.size_Spec] at hM
+  have hM : (AlgebraicGeometry.Scheme.size (Spec (squareZeroRing A M.obj))) < B.cutoff := M.property
+  rw [AlgebraicGeometry.Scheme.size_Spec] at hM
   exact lt_of_le_of_lt (mk_le_squareZeroRing A M.obj)
     (lt_of_le_of_lt (le_max_right Cardinal.aleph0
       (Cardinal.mk (squareZeroRing A M.obj))) hM)
 
 include hA in
 private theorem card_lt_cutoff_of_contains : Cardinal.mk A < B.cutoff := by
-  have h : (Spec (.of A)).size < B.cutoff := hA
-  rw [Scheme.size_Spec] at h
+  have h : (AlgebraicGeometry.Scheme.size (Spec (.of A))) < B.cutoff := hA
+  rw [AlgebraicGeometry.Scheme.size_Spec] at h
   exact lt_of_le_of_lt (le_max_right Cardinal.aleph0 (Cardinal.mk A)) h
 
 include hA in
@@ -696,7 +697,7 @@ public theorem product_isSiteModule (M N : SiteModule A B) :
       (max_lt (module_card_lt_cutoff A B M) (module_card_lt_cutoff A B N)))
   have hring : Cardinal.mk (squareZeroRing A (ModuleCat.of A (M.obj × N.obj))) < B.cutoff :=
     lt_of_le_of_lt (mk_squareZeroProduct_le A (M.obj : Type u) (N.obj : Type u)) hbound
-  simpa [IsSiteModule, Scheme.size_Spec] using ⟨B.aleph0_lt_cutoff, hring⟩
+  simpa [IsSiteModule, AlgebraicGeometry.Scheme.size_Spec] using ⟨B.aleph0_lt_cutoff, hring⟩
 
 include hA in
 /-- The zero module is a site module. -/
@@ -705,14 +706,14 @@ public theorem zero_isSiteModule : IsSiteModule A B (ModuleCat.of A PUnit.{u + 1
     change Cardinal.mk (A × PUnit) < B.cutoff
     rw [Cardinal.mk_congr (Equiv.prodPUnit A)]
     exact card_lt_cutoff_of_contains A B hA
-  simpa [IsSiteModule, Scheme.size_Spec] using ⟨B.aleph0_lt_cutoff, hring⟩
+  simpa [IsSiteModule, AlgebraicGeometry.Scheme.size_Spec] using ⟨B.aleph0_lt_cutoff, hring⟩
 
 /-- `Spec A`, as an object over `S` in the site. -/
-public def algebraOver : BigFppfOver B S hS :=
+public def algebraOver : AlgebraicGeometry.BigFppfOver B S hS :=
   Over.mk (ObjectProperty.homMk toS : B.obj hA ⟶ B.obj hS)
 
 /-- `Spec A[M]`, as an object over `S` in the site. -/
-public def squareZeroOver (M : SiteModule A B) : BigFppfOver B S hS :=
+public def squareZeroOver (M : SiteModule A B) : AlgebraicGeometry.BigFppfOver B S hS :=
   Over.mk (ObjectProperty.homMk
     (Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom A M.obj)) ≫ toS) :
       B.obj M.property ⟶ B.obj hS)
@@ -818,7 +819,7 @@ end SiteModules
 
 section ProductSquare
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u})
 
 /-- The projection `A[M] ⟶ A` of a trivial square-zero extension onto its base ring. -/
 @[ega "0 18.2.3" "special case"]
@@ -916,16 +917,16 @@ end ProductSquare
 
 section LiftClasses
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
 
 /-- Isomorphism classes of lifts of `x` to `Spec A[M]`, together with their identification
 with `x` after restriction to `Spec A`. -/
 @[stacks 07WZ "lift classes at the dual numbers"]
 public abbrev squareZeroLiftClasses (M : SiteModule A B) : Type _ :=
-  Quotient (isIsomorphicSetoid ((Under.post p).Fiber
+  _root_.Quotient (isIsomorphicSetoid ((Under.post p).Fiber
     (Under.mk (eqToHom hx ≫ squareZeroArrow A B S hS toS hA M))))
 
 /-- A pair of lift classes related by the canonical pullback along the ring map induced by a
@@ -940,7 +941,7 @@ public def IsCanonicalLiftTransition {M N : SiteModule A B} (f : M ⟶ N)
     Quotient.mk _ yM = a ∧ Quotient.mk _ yN = b ∧
     ∃ φ : yN.val ⟶ yM.val,
       (Under.post p).IsCartesian ((Under.post p).map φ) φ ∧
-      (BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (eqToHom (congrArg (fun t : Under (p.obj x) => t.right) yN.property).symm ≫
           ((Under.post p).map φ).right ≫
           eqToHom (congrArg (fun t : Under (p.obj x) => t.right) yM.property)) =
@@ -984,11 +985,11 @@ private def liftBaseFunctor : SiteModule A B ⥤ (Under (p.obj x))ᵒᵖ where
 
 /-- The set-valued functor sending a site module to the isomorphism classes of lifts of `x`
 to its trivial square-zero extension. -/
-private def liftClassFunctor (hp : p.IsFiberedInGroupoids) : SiteModule A B ⥤ Type _ := by
+private def liftClassFunctor (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) : SiteModule A B ⥤ Type _ := by
   letI : (Under.post p).IsFibered := underPost_isFibered p hp x
-  exact liftBaseFunctor A B S hS toS hA p x hx ⋙ (Under.post p).isoClassPresheaf
+  exact liftBaseFunctor A B S hS toS hA p x hx ⋙ (CategoryTheory.Functor.isoClassPresheaf (Under.post p))
 
-private theorem liftClassFunctor_naturality (hp : p.IsFiberedInGroupoids)
+private theorem liftClassFunctor_naturality (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {M N : SiteModule A B} (f : M ⟶ N)
     (a : squareZeroLiftClasses A B S hS toS hA p x hx M) :
     IsCanonicalLiftTransition A B S hS toS hA p x hx f a
@@ -1000,7 +1001,7 @@ private theorem liftClassFunctor_naturality (hp : p.IsFiberedInGroupoids)
   induction a using Quotient.ind with
   | _ a =>
     let g := liftBaseMap A B S hS toS hA p x hx f
-    let b := Functor.pullbackFiber q a g
+    let b := CategoryTheory.Functor.pullbackFiber q a g
     let φ : b.val ⟶ a.val := Functor.IsPreFibered.pullbackMap a.property g
     have hc : q.IsCartesian g φ := Functor.IsPreFibered.pullbackMap.IsCartesian a.property g
     have hφ : q.IsHomLift g φ := hc.toIsHomLift
@@ -1012,10 +1013,10 @@ private theorem liftClassFunctor_naturality (hp : p.IsFiberedInGroupoids)
     · have hh := congrArg Under.Hom.right (IsHomLift.fac q g φ)
       simp only [Under.comp_right, Under.eqToHom_right (IsHomLift.domain_eq q g φ),
         Under.eqToHom_right (IsHomLift.codomain_eq q g φ).symm] at hh
-      change (BigFppfOver.toScheme B S hS).map _ = _
-      have hmap : (BigFppfOver.toScheme B S hS).map (Under.Hom.right g) =
+      change (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map _ = _
+      have hmap : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Under.Hom.right g) =
           Spec.map (squareZeroRingMap A B f) := rfl
-      exact (congrArg (fun k => (BigFppfOver.toScheme B S hS).map k) hh).symm.trans hmap
+      exact (congrArg (fun k => (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k) hh).symm.trans hmap
     · have : p.IsHomLift (squareZeroOverMap A B S hS toS f) φ.right :=
         underPost_isHomLift_right p g φ hφ
       exact hp.isStronglyCartesian_homLift _ _
@@ -1024,7 +1025,7 @@ private theorem liftClassFunctor_naturality (hp : p.IsFiberedInGroupoids)
 over `A[M]` has, along each map of site modules `f : M ⟶ N`, a class over `A[N]` which is at once
 its canonical transition and its pullback along `Spec A[N] ⟶ Spec A[M]`. -/
 public theorem exists_isCanonicalLiftTransition_isPullbackOfSquareZeroLift
-    (hp : p.IsFiberedInGroupoids) {M N : SiteModule A B} (f : M ⟶ N)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {M N : SiteModule A B} (f : M ⟶ N)
     (a : squareZeroLiftClasses A B S hS toS hA p x hx M) :
     ∃ b, IsCanonicalLiftTransition A B S hS toS hA p x hx f a b ∧
       IsPullbackOfSquareZeroLift A B S hS toS hA p x hx f a b :=
@@ -1036,15 +1037,15 @@ end LiftClasses
 
 section Tangent
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
 
-private abbrev algebraAffine : BigAffineFppf B S hS :=
+private abbrev algebraAffine : AlgebraicGeometry.BigAffineFppf B S hS :=
   ⟨algebraOver A B S hS toS hA, show IsAffine (Spec (.of A)) from inferInstance⟩
 
-private abbrev squareZeroAffine (M : SiteModule A B) : BigAffineFppf B S hS :=
+private abbrev squareZeroAffine (M : SiteModule A B) : AlgebraicGeometry.BigAffineFppf B S hS :=
   ⟨squareZeroOver A B S hS toS M,
     show IsAffine (Spec (squareZeroRing A M.obj)) from inferInstance⟩
 
@@ -1079,12 +1080,12 @@ private theorem squareZeroProd_rsStar_hyps (M N : SiteModule A B) :
     let j : W ⟶ Z :=
       ObjectProperty.homMk (squareZeroOverMap A B S hS toS (siteModuleSnd A B hA M N))
     f ≫ i = g ≫ j ∧
-    IsPullback ((BigAffineFppf.toScheme B S hS).map i).appTop
-      ((BigAffineFppf.toScheme B S hS).map j).appTop
-      ((BigAffineFppf.toScheme B S hS).map f).appTop
-      ((BigAffineFppf.toScheme B S hS).map g).appTop ∧
-    Function.Surjective ((BigAffineFppf.toScheme B S hS).map g).appTop.hom ∧
-    RingHom.ker ((BigAffineFppf.toScheme B S hS).map g).appTop.hom ^ 2 = ⊥ := by
+    IsPullback ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map i).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map j).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop ∧
+    Function.Surjective ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop.hom ∧
+    RingHom.ker ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop.hom ^ 2 = ⊥ := by
   intro U V W Z f g i j
   refine ⟨squareZeroArrow_prod_comm A B S hS toS hA M N, ?_,
     specMap_appTop_surjective (squareZeroProjection A N.obj) (fun a => ⟨⟨a, 0⟩, rfl⟩),
@@ -1096,10 +1097,10 @@ private theorem squareZeroProd_rsStar_hyps (M N : SiteModule A B) :
 /-- **(RS*) at the square `A[M × N] = A[M] ×_A A[N]`.** Restriction along the two
 projections is an equivalence from the fibre over `Spec A[M × N]` to the two-fibre product
 of the fibres over `Spec A[M]`, `Spec A[N]` and `Spec A`. -/
-public theorem squareZeroProd_isEquivalence (hp : p.IsFiberedInGroupoids)
+public theorem squareZeroProd_isEquivalence (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp) (M N : SiteModule A B) :
     letI : p.IsFibered := hp.isFibered
-    (fiberSquareComparison p (Functor.chosenPullbacks p)
+    (fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p)
       (squareZeroArrow A B S hS toS hA M) (squareZeroArrow A B S hS toS hA N)
       (squareZeroOverMap A B S hS toS (siteModuleFst A B hA M N))
       (squareZeroOverMap A B S hS toS (siteModuleSnd A B hA M N))
@@ -1121,15 +1122,15 @@ public theorem squareZeroProd_isEquivalence (hp : p.IsFiberedInGroupoids)
 
 /-- Restriction to the two factors is a bijection from the lift classes over the product
 module to pairs of lift classes. This is where (RS*) enters. -/
-private theorem liftClassFunctor_product_bijective (hp : p.IsFiberedInGroupoids)
+private theorem liftClassFunctor_product_bijective (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp) (M N : SiteModule A B) :
     Function.Bijective (fun a : (liftClassFunctor A B S hS toS hA p x hx hp).obj
         (siteModuleProd A B hA M N) =>
       ((liftClassFunctor A B S hS toS hA p x hx hp).map (siteModuleFst A B hA M N) a,
        (liftClassFunctor A B S hS toS hA p x hx hp).map (siteModuleSnd A B hA M N) a)) := by
   let : p.IsFibered := hp.isFibered
-  let c := Functor.chosenPullbacks p
-  let ι := BigAffineFppf.inclusion B S hS
+  let c := CategoryTheory.Functor.chosenPullbacks p
+  let ι := AlgebraicGeometry.BigAffineFppf.inclusion B S hS
   let U := algebraAffine A B S hS toS hA
   let V := squareZeroAffine A B S hS toS M
   let W := squareZeroAffine A B S hS toS N
@@ -1151,7 +1152,7 @@ private theorem liftClassFunctor_product_bijective (hp : p.IsFiberedInGroupoids)
       (e.functor.obj t).2 = isoFiberRestrict p c (ι.map g) x₀ (ι.map j)
         (ι.map f ≫ ι.map i) h'.symm t := by
     intro t
-    refine ⟨Functor.IsoFiber.ext (he₁ t).1 ?_, Functor.IsoFiber.ext (he₁ t).2 ?_⟩
+    refine ⟨CategoryTheory.Functor.IsoFiber.ext (he₁ t).1 ?_, CategoryTheory.Functor.IsoFiber.ext (he₁ t).2 ?_⟩
     · refine (he₃ t).1.trans (heq_of_eq ?_)
       change ((c.pullbackFunctorCompIso (ι.map f) (ι.map i)).symm.app t.obj.left).hom ≫
           t.obj.hom =
@@ -1259,18 +1260,18 @@ public theorem preservesFiniteProducts_of_product_bijective (F : SiteModule A B 
   exact PreservesFiniteProducts.of_preserves_binary_and_terminal F
 
 @[instance_reducible]
-private def liftClassFunctorZeroUnique (hp : p.IsFiberedInGroupoids) :
+private def liftClassFunctorZeroUnique (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     Unique ((liftClassFunctor A B S hS toS hA p x hx hp).obj (siteModuleZero A B hA)) := by
   haveI : p.IsFibered := hp.isFibered
   haveI := squareZeroArrow_zero_isIso A B S hS toS hA
   let x₀ : p.Fiber (algebraOver A B S hS toS hA) := ⟨x, hx⟩
-  have hn := underClasses_nonempty p (Functor.chosenPullbacks p)
+  have hn := underClasses_nonempty p (CategoryTheory.Functor.chosenPullbacks p)
     (squareZeroArrow A B S hS toS hA (siteModuleZero A B hA)) x₀
   have hs := underClasses_subsingleton p hp
     (squareZeroArrow A B S hS toS hA (siteModuleZero A B hA)) x₀
   exact { default := Classical.choice hn, uniq := fun a => hs.elim _ _ }
 
-private theorem liftClassFunctor_preservesFiniteProducts (hp : p.IsFiberedInGroupoids)
+private theorem liftClassFunctor_preservesFiniteProducts (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp) :
     PreservesFiniteProducts (liftClassFunctor A B S hS toS hA p x hx hp) :=
   preservesFiniteProducts_of_product_bijective A B hA _
@@ -1302,7 +1303,7 @@ attribute [instance] TangentFunctorData.additive TangentFunctorData.linear
 /-- A tangent functor exists as soon as the lift classes are small and the set-valued functor
 of lift classes preserves finite products. -/
 private theorem nonempty_tangentFunctorData_of_preservesFiniteProducts
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hF : PreservesFiniteProducts (liftClassFunctor A B S hS toS hA p x hx hp))
     (hsmall : ∀ M, Small.{max (u + 1) v w} (squareZeroLiftClasses A B S hS toS hA p x hx M)) :
     Nonempty (TangentFunctorData A B S hS toS hA p x hx) := by
@@ -1343,7 +1344,7 @@ private theorem nonempty_tangentFunctorData_of_preservesFiniteProducts
     rw [he']
     exact (liftClassFunctor_naturality A B S hS toS hA p x hx hp f _).2
 
-private theorem nonempty_tangentFunctorData_iff_small (hp : p.IsFiberedInGroupoids)
+private theorem nonempty_tangentFunctorData_iff_small (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp) :
     Nonempty (TangentFunctorData A B S hS toS hA p x hx) ↔
       ∀ M, Small.{max (u + 1) v w} (squareZeroLiftClasses A B S hS toS hA p x hx M) := by
@@ -1358,7 +1359,7 @@ private theorem nonempty_tangentFunctorData_iff_small (hp : p.IsFiberedInGroupoi
 isomorphism classes of lifts of `x` over the trivial square-zero extensions `A[M]` are the
 underlying sets of an `A`-linear functor of `M`. -/
 @[stacks 07Y9 "part (2)(a), the A-linear tangent functor T_x"]
-public theorem exists_tangentFunctor (hp : p.IsFiberedInGroupoids)
+public theorem exists_tangentFunctor (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp) :
     Nonempty (TangentFunctorData A B S hS toS hA p x hx) := by
   apply (nonempty_tangentFunctorData_iff_small A B S hS toS hA p x hx hp hRS).mpr
@@ -1366,7 +1367,7 @@ public theorem exists_tangentFunctor (hp : p.IsFiberedInGroupoids)
   infer_instance
 
 /-- The chosen tangent functor `T_x`, for use in further deformation constructions. -/
-public def tangentFunctor (hp : p.IsFiberedInGroupoids)
+public def tangentFunctor (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp) : TangentFunctorData A B S hS toS hA p x hx :=
   Classical.choice (exists_tangentFunctor A B S hS toS hA p x hx hp hRS)
 
@@ -1376,18 +1377,18 @@ modules `M` and `N`, restriction along the two projections `A[M × N] ⟶ A[M]` 
 to pairs of isomorphism classes of lifts over `A[M]` and `A[N]`. Then these classes are the
 underlying sets of an `A`-linear functor of `M`. This is the part of (RS*) that the
 construction of `T_x` uses: the value at the zero module is a single class in any case. -/
-public theorem nonempty_tangentFunctorData_of_bijective (hp : p.IsFiberedInGroupoids)
+public theorem nonempty_tangentFunctorData_of_bijective (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hprod : ∀ M N : SiteModule A B,
       letI := underPost_isFibered p hp x
       Function.Bijective (fun a : squareZeroLiftClasses A B S hS toS hA p x hx
           (siteModuleProd A B hA M N) =>
-        ((Under.post p).isoClassPresheaf.map
+        ((CategoryTheory.Functor.isoClassPresheaf (Under.post p)).map
             (Under.homMk (U := Under.mk (eqToHom hx ≫ squareZeroArrow A B S hS toS hA M))
               (V := Under.mk (eqToHom hx ≫
                 squareZeroArrow A B S hS toS hA (siteModuleProd A B hA M N)))
               (squareZeroOverMap A B S hS toS (siteModuleFst A B hA M N))
               (by simp [squareZeroArrow_naturality])).op a,
-          (Under.post p).isoClassPresheaf.map
+          (CategoryTheory.Functor.isoClassPresheaf (Under.post p)).map
             (Under.homMk (U := Under.mk (eqToHom hx ≫ squareZeroArrow A B S hS toS hA N))
               (V := Under.mk (eqToHom hx ≫
                 squareZeroArrow A B S hS toS hA (siteModuleProd A B hA M N)))
@@ -1402,3 +1403,4 @@ public theorem nonempty_tangentFunctorData_of_bijective (hp : p.IsFiberedInGroup
 end Tangent
 
 end Deformation.Artin
+end Stacks

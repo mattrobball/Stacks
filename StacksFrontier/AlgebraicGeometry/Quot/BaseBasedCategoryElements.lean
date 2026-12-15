@@ -46,15 +46,17 @@ atlas of `Y` it is therefore surjective and étale.
 * [Stacks Project, Tag 0DLI](https://stacks.math.columbia.edu/tag/0DLI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Elements
 
@@ -106,7 +108,7 @@ theorem schemeSpaceMap_id_comp_elementSchemesOver_hom (A : SchemesOver Y) :
 /-- A test scheme `(T, g)` over `Y`, read as the element of `Y(T)` that `g` names by the Yoneda
 lemma. -/
 def baseObjectsToElements :
-    BaseObjects Y ⥤ (presheafOfCategories (Y.obj ⋙ typeToCat)).obj where
+    BaseObjects Y ⥤ (CategoryTheory.presheafOfCategories (Y.obj ⋙ typeToCat)).obj where
   obj A := ⟨A.objDown.left, Discrete.mk (schemesOverElement Y A.objDown)⟩
   map h := ⟨h.down.left, Discrete.eqToHom (schemesOverElement_eq_map Y h.down)⟩
   map_id _ := elements_hom_ext _ _ rfl
@@ -115,7 +117,7 @@ def baseObjectsToElements :
 /-- An element of `Y(T)`, read as the test scheme `(T, g)` over `Y` with `g` the morphism it names
 by the Yoneda lemma. -/
 def elementsToBaseObjects :
-    (presheafOfCategories (Y.obj ⋙ typeToCat)).obj ⥤ BaseObjects Y where
+    (CategoryTheory.presheafOfCategories (Y.obj ⋙ typeToCat)).obj ⥤ BaseObjects Y where
   obj Z := ULiftHom.objUp (elementSchemesOver Y Z.base Z.fiber.as)
   map u := ULift.up (elementSchemesOverHom Y u.base (Discrete.eq_of_hom u.fiber))
   map_id _ := ULift.ext (CostructuredArrow.hom_ext _ _ rfl)
@@ -134,7 +136,7 @@ equivalence over the big fppf site of `S` between `AlgebraicGeometry.Space.baseB
 the category of elements of the presheaf `Y`. -/
 def baseBasedElementsEquivalenceOver :
     StacksRepresentableCFG.EquivalenceOver (baseBasedCategory Y).p
-      (presheafOfCategories (Y.obj ⋙ typeToCat)).p where
+      (CategoryTheory.presheafOfCategories (Y.obj ⋙ typeToCat)).p where
   hom := ⟨baseObjectsToElements Y, rfl⟩
   inv := ⟨elementsToBaseObjects Y, rfl⟩
   unitIso := NatIso.ofComponents
@@ -166,14 +168,14 @@ def baseBasedElementsEquivalenceOver :
 /-- `𝒮_Y` is fibred in groupoids over the big fppf site of `S`: it is equivalent over the site to
 the category of elements of `Y`. -/
 theorem baseBasedCategory_isFiberedInGroupoids :
-    (baseBasedCategory Y).p.IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (baseBasedCategory Y).p) :=
   StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver
     (baseBasedElementsEquivalenceOver Y)
     (Stack.fibredCategory B S hS Y.obj).isFiberedInGroupoids
 
 /-- `𝒮_Y` as a category fibred in groupoids over the big fppf site of `S`. -/
-abbrev baseFibredCategory : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (baseBasedCategory Y) (baseBasedCategory_isFiberedInGroupoids Y)
+abbrev baseFibredCategory : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (baseBasedCategory Y) (baseBasedCategory_isFiberedInGroupoids Y)
 
 /-- The 1-morphism `𝒮_{Y'} ⟶ 𝒮_Y` of categories fibred in groupoids attached to a morphism of
 algebraic spaces. -/
@@ -256,10 +258,10 @@ theorem prop_baseBasedMap_schemeSpace (P : MorphismProperty (AlgebraicSpaces B S
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
           (baseBasedCategory ((schemeSpaceFunctor B S hS).obj T)).p (baseBasedCategory Y).p y
           (baseBasedMap g).toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)) :=
   Stack.relativeProperty_of_equivalences B S hS P
@@ -275,3 +277,4 @@ end SchemePoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -13,9 +13,11 @@ standard ramification tower (Tag 0BU6).
 
 @[expose] public section
 
+namespace Stacks
 open scoped Pointwise
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section DecompositionTower
 
@@ -912,3 +914,4 @@ theorem decomposition_inertia_wildInertia_tower
     Algebra.IsSeparable.trans (A ⧸ mD.under A) (BD ⧸ mD) (BP ⧸ mP)⟩
 
 end IsDiscreteValuationRing
+end Stacks

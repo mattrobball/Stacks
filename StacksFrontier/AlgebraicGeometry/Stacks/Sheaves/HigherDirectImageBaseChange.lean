@@ -199,11 +199,13 @@ resolutions are size conditions on the sites, not mathematical content; they app
 * [Stacks Project, Tag 06NW](https://stacks.math.columbia.edu/tag/06NW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u u₀ w₀ v₁ v₂ v₃ w₁ w₂ w₃ a
 universe va wa vb wb mo
@@ -230,17 +232,17 @@ of categories over `𝒞`, read as a `CategoryTheory.TwoSquare`: its two upper e
 projections `g' = TwoFibreProductOver.fst` and `f' = TwoFibreProductOver.snd` of the 2-fibre
 product and its 2-cell is the comparison isomorphism `ψ` of Stacks 0040. -/
 abbrev baseChangeTwoSquare :
-    TwoSquare (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g)
-      (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) f g :=
-  TwoSquare.mk _ _ _ _ (TwoFibreProductOver.psiIso p𝒳 p𝒴' p𝒴 f g).hom
+    TwoSquare (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g)
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) f g :=
+  TwoSquare.mk _ _ _ _ (CategoryTheory.TwoFibreProductOver.psiIso p𝒳 p𝒴' p𝒴 f g).hom
 
 /-- The structure functor of the apex of the canonical square is a fibred category over `𝒞`:
 the apex is fibred in groupoids by Stacks 0041. -/
 theorem isFibered_twoFibreProductStructureFunctor
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴' : p𝒴'.IsFiberedInGroupoids)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴') :
-    (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g).IsFibered :=
-  (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc).isFibered
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴' : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴'))
+    (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴)) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴') :
+    (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g).IsFibered :=
+  (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc).isFibered
 
 /-- **Stacks 075B at abelian coefficients.** For the canonical 2-cartesian square of categories
 fibred in groupoids over `𝒞`, the base-change transformation `g⁻¹f_* ⟶ f'_*(g')⁻¹` of
@@ -254,17 +256,17 @@ coefficients in `Type t`; both are instances of the one coefficient-free input
 `CategoryTheory.TwoFibreProductOver.guitartExact_twoFibreProductSquare`. -/
 @[stacks 075B "abelian coefficients"]
 noncomputable def abelianPresheafBaseChangeIso
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴' : p𝒴'.IsFiberedInGroupoids)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴')
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴' : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴'))
+    (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴)) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴')
     [∀ G : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{a}, f.op.HasPointwiseRightKanExtension G]
-    [∀ G : (TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)ᵒᵖ ⥤ AddCommGrpCat.{a},
-      (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.HasPointwiseRightKanExtension G] :
+    [∀ G : (CategoryTheory.TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)ᵒᵖ ⥤ AddCommGrpCat.{a},
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.HasPointwiseRightKanExtension G] :
     f.op.ran ⋙ (Functor.whiskeringLeft _ _ AddCommGrpCat.{a}).obj g.op ≅
       (Functor.whiskeringLeft _ _ AddCommGrpCat.{a}).obj
-          (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g).op ⋙
-        (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.ran :=
+          (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g).op ⋙
+        (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.ran :=
   have : (baseChangeTwoSquare p𝒳 p𝒴' p𝒴 f g).GuitartExact :=
-    TwoFibreProductOver.guitartExact_twoFibreProductSquare p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc
+    CategoryTheory.TwoFibreProductOver.guitartExact_twoFibreProductSquare p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc
   have : (baseChangeTwoSquare p𝒳 p𝒴' p𝒴 f g).op.GuitartExact := inferInstance
   asIso ((baseChangeTwoSquare p𝒳 p𝒴' p𝒴 f g).op.ranBaseChange (D := AddCommGrpCat.{a}))
 
@@ -274,7 +276,7 @@ end Square
 
 section Sites
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v₁} [Category.{w₁} 𝒳] {𝒴' : Type v₂} [Category.{w₂} 𝒴']
   {𝒴 : Type v₃} [Category.{w₃} 𝒴]
   (p𝒳 : 𝒳 ⥤ BigFppfOver B S hS) (p𝒴' : 𝒴' ⥤ BigFppfOver B S hS)
@@ -284,14 +286,14 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- A 1-morphism of categories fibred in groupoids over the big fppf category of `S` is
 continuous for the associated topologies: the first conjunct of Stacks 06NW. -/
 theorem isContinuous_of_isFiberedInGroupoids [p𝒳.IsFibered] [p𝒴.IsFibered]
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hfc : f ⋙ p𝒴 = p𝒳) :
+    (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴)) (hfc : f ⋙ p𝒴 = p𝒳) :
     f.IsContinuous (associatedTopology B S hS p𝒳 τ) (associatedTopology B S hS p𝒴 τ) :=
   ((h𝒴.isFibredOneMorphism hfc).isContinuous_and_isCocontinuous_inheritedTopology _).1
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf category of `S` is
 cocontinuous for the associated topologies: the second conjunct of Stacks 06NW. -/
 theorem isCocontinuous_of_isFiberedInGroupoids [p𝒳.IsFibered] [p𝒴.IsFibered]
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hfc : f ⋙ p𝒴 = p𝒳) :
+    (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴)) (hfc : f ⋙ p𝒴 = p𝒳) :
     f.IsCocontinuous (associatedTopology B S hS p𝒳 τ) (associatedTopology B S hS p𝒴 τ) :=
   ((h𝒴.isFibredOneMorphism hfc).isContinuous_and_isCocontinuous_inheritedTopology _).2
 
@@ -299,7 +301,7 @@ theorem isCocontinuous_of_isFiberedInGroupoids [p𝒳.IsFibered] [p𝒴.IsFibere
 restriction along the 1-morphism, which is additive on underlying presheaves, and the inclusion
 of sheaves into presheaves is faithful. -/
 theorem additive_sheafPushforwardContinuous [p𝒳.IsFibered] [p𝒴.IsFibered]
-    (hf : p𝒳.IsFibredOneMorphism p𝒴 f)
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p𝒳 p𝒴 f))
     [HasSheafify (associatedTopology B S hS p𝒳 τ) AddCommGrpCat.{a}]
     [HasSheafify (associatedTopology B S hS p𝒴 τ) AddCommGrpCat.{a}] :
     letI := (hf.isContinuous_and_isCocontinuous_inheritedTopology (τ.over (B.obj hS))).1
@@ -314,7 +316,7 @@ theorem additive_sheafPushforwardContinuous [p𝒳.IsFibered] [p𝒴.IsFibered]
 /-- Inverse image of abelian sheaves along a 1-morphism of fibred categories is exact: it is
 left exact by Stacks 06NW and right exact as a left adjoint. -/
 theorem preservesHomology_sheafPushforwardContinuous [p𝒳.IsFibered] [p𝒴.IsFibered]
-    (hf : p𝒳.IsFibredOneMorphism p𝒴 f)
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p𝒳 p𝒴 f))
     [∀ G : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{a}, f.op.HasPointwiseRightKanExtension G]
     [HasSheafify (associatedTopology B S hS p𝒳 τ) AddCommGrpCat.{a}]
     [HasSheafify (associatedTopology B S hS p𝒴 τ) AddCommGrpCat.{a}] :
@@ -337,7 +339,7 @@ end Sites
 
 section BaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v₁} [Category.{w₁} 𝒳] {𝒴' : Type v₂} [Category.{w₂} 𝒴']
   {𝒴 : Type v₃} [Category.{w₃} 𝒴]
   (p𝒳 : 𝒳 ⥤ BigFppfOver B S hS) (p𝒴' : 𝒴' ⥤ BigFppfOver B S hS)
@@ -357,41 +359,41 @@ faithfulness of `sheafToPresheaf`. -/
 @[stacks 075H "degree zero, abelian sheaves: g⁻¹f_*ℱ ≅ f'_*(g')⁻¹ℱ"]
 noncomputable def abelianDirectImageBaseChangeIso
     [p𝒳.IsFibered] [p𝒴'.IsFibered] [p𝒴.IsFibered]
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴' : p𝒴'.IsFiberedInGroupoids)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴')
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴' : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴'))
+    (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴)) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴')
     [∀ G : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{a}, f.op.HasPointwiseRightKanExtension G]
-    [∀ G : (TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)ᵒᵖ ⥤ AddCommGrpCat.{a},
-      (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.HasPointwiseRightKanExtension G] :
-    letI : (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g).IsFibered :=
+    [∀ G : (CategoryTheory.TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)ᵒᵖ ⥤ AddCommGrpCat.{a},
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.HasPointwiseRightKanExtension G] :
+    letI : (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g).IsFibered :=
       isFibered_twoFibreProductStructureFunctor p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc
     letI := isCocontinuous_of_isFiberedInGroupoids B S hS p𝒳 p𝒴 f τ h𝒴 hfc
     letI := isContinuous_of_isFiberedInGroupoids B S hS p𝒴' p𝒴 g τ h𝒴 hgc
     letI := isContinuous_of_isFiberedInGroupoids B S hS
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
-      (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) τ h𝒳 TwoFibreProductOver.fst_comp_eq
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
+      (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) τ h𝒳 CategoryTheory.TwoFibreProductOver.fst_comp_eq
     letI := isCocontinuous_of_isFiberedInGroupoids B S hS
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
-      (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) τ h𝒴' TwoFibreProductOver.snd_comp_eq
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) τ h𝒴' CategoryTheory.TwoFibreProductOver.snd_comp_eq
     f.sheafPushforwardCocontinuous AddCommGrpCat.{a}
           (associatedTopology B S hS p𝒳 τ) (associatedTopology B S hS p𝒴 τ) ⋙
         g.sheafPushforwardContinuous AddCommGrpCat.{a}
           (associatedTopology B S hS p𝒴' τ) (associatedTopology B S hS p𝒴 τ) ≅
-      (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g).sheafPushforwardContinuous AddCommGrpCat.{a}
+      (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g).sheafPushforwardContinuous AddCommGrpCat.{a}
           (associatedTopology B S hS
-            (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ)
+            (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ)
           (associatedTopology B S hS p𝒳 τ) ⋙
-        (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).sheafPushforwardCocontinuous
+        (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).sheafPushforwardCocontinuous
           AddCommGrpCat.{a}
           (associatedTopology B S hS
-            (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ)
+            (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ)
           (associatedTopology B S hS p𝒴' τ) := by
   let := isFibered_twoFibreProductStructureFunctor p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc
   let hf := h𝒴.isFibredOneMorphism hfc
   let hg := h𝒴.isFibredOneMorphism hgc
   let hprX := h𝒳.isFibredOneMorphism
-    (TwoFibreProductOver.fst_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒴') (p𝒮 := p𝒴) (F := f) (G := g))
+    (CategoryTheory.TwoFibreProductOver.fst_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒴') (p𝒮 := p𝒴) (F := f) (G := g))
   let hprY := h𝒴'.isFibredOneMorphism
-    (TwoFibreProductOver.snd_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒴') (p𝒮 := p𝒴) (F := f) (G := g))
+    (CategoryTheory.TwoFibreProductOver.snd_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒴') (p𝒮 := p𝒴) (F := f) (G := g))
   let := (hf.isContinuous_and_isCocontinuous_inheritedTopology (τ.over (B.obj hS))).2
   let := (hg.isContinuous_and_isCocontinuous_inheritedTopology (τ.over (B.obj hS))).1
   let := (hprX.isContinuous_and_isCocontinuous_inheritedTopology (τ.over (B.obj hS))).1
@@ -437,71 +439,71 @@ rewrites the left-hand side. -/
 composite f'_* ∘ (g')⁻¹"]
 noncomputable def abelianHigherDirectImageBaseChangeIso
     [p𝒳.IsFibered] [p𝒴'.IsFibered] [p𝒴.IsFibered]
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴' : p𝒴'.IsFiberedInGroupoids)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴') (n : ℕ)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴' : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴'))
+    (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴)) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴') (n : ℕ)
     [∀ G : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{a}, f.op.HasPointwiseRightKanExtension G]
     [∀ G : 𝒴'ᵒᵖ ⥤ AddCommGrpCat.{a}, g.op.HasPointwiseRightKanExtension G]
-    [∀ G : (TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)ᵒᵖ ⥤ AddCommGrpCat.{a},
-      (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.HasPointwiseRightKanExtension G]
+    [∀ G : (CategoryTheory.TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)ᵒᵖ ⥤ AddCommGrpCat.{a},
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.HasPointwiseRightKanExtension G]
     [HasSheafify (associatedTopology B S hS p𝒳 τ) AddCommGrpCat.{a}]
     [HasSheafify (associatedTopology B S hS p𝒴' τ) AddCommGrpCat.{a}]
     [HasSheafify (associatedTopology B S hS p𝒴 τ) AddCommGrpCat.{a}]
     [HasSheafify (associatedTopology B S hS
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ) AddCommGrpCat.{a}]
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ) AddCommGrpCat.{a}]
     [HasInjectiveResolutions
       (Sheaf (associatedTopology B S hS p𝒳 τ) AddCommGrpCat.{a})] :
-    letI : (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g).IsFibered :=
+    letI : (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g).IsFibered :=
       isFibered_twoFibreProductStructureFunctor p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc
     letI := isCocontinuous_of_isFiberedInGroupoids B S hS p𝒳 p𝒴 f τ h𝒴 hfc
     letI := isContinuous_of_isFiberedInGroupoids B S hS p𝒴' p𝒴 g τ h𝒴 hgc
     letI := isContinuous_of_isFiberedInGroupoids B S hS
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
-      (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) τ h𝒳 TwoFibreProductOver.fst_comp_eq
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
+      (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) τ h𝒳 CategoryTheory.TwoFibreProductOver.fst_comp_eq
     letI := isCocontinuous_of_isFiberedInGroupoids B S hS
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
-      (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) τ h𝒴' TwoFibreProductOver.snd_comp_eq
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) τ h𝒴' CategoryTheory.TwoFibreProductOver.snd_comp_eq
     letI : (f.sheafPushforwardCocontinuous AddCommGrpCat.{a}
         (associatedTopology B S hS p𝒳 τ) (associatedTopology B S hS p𝒴 τ)).Additive :=
       additive_sheafPushforwardCocontinuous B S hS p𝒳 p𝒴 f τ (h𝒴.isFibredOneMorphism hfc)
-    letI : ((TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g).sheafPushforwardContinuous
+    letI : ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g).sheafPushforwardContinuous
         AddCommGrpCat.{a}
         (associatedTopology B S hS
-          (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ)
+          (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ)
         (associatedTopology B S hS p𝒳 τ)).Additive :=
       additive_sheafPushforwardContinuous B S hS
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
-        (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) τ
-        (h𝒳.isFibredOneMorphism TwoFibreProductOver.fst_comp_eq)
-    letI : ((TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).sheafPushforwardCocontinuous
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
+        (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) τ
+        (h𝒳.isFibredOneMorphism CategoryTheory.TwoFibreProductOver.fst_comp_eq)
+    letI : ((CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).sheafPushforwardCocontinuous
         AddCommGrpCat.{a}
         (associatedTopology B S hS
-          (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ)
+          (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ)
         (associatedTopology B S hS p𝒴' τ)).Additive :=
       additive_sheafPushforwardCocontinuous B S hS
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
-        (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) τ
-        (h𝒴'.isFibredOneMorphism TwoFibreProductOver.snd_comp_eq)
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
+        (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) τ
+        (h𝒴'.isFibredOneMorphism CategoryTheory.TwoFibreProductOver.snd_comp_eq)
     (f.sheafPushforwardCocontinuous AddCommGrpCat.{a}
             (associatedTopology B S hS p𝒳 τ)
             (associatedTopology B S hS p𝒴 τ)).rightDerived n ⋙
         g.sheafPushforwardContinuous AddCommGrpCat.{a}
           (associatedTopology B S hS p𝒴' τ) (associatedTopology B S hS p𝒴 τ) ≅
-      ((TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g).sheafPushforwardContinuous AddCommGrpCat.{a}
+      ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g).sheafPushforwardContinuous AddCommGrpCat.{a}
             (associatedTopology B S hS
-              (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ)
+              (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ)
             (associatedTopology B S hS p𝒳 τ) ⋙
-          (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).sheafPushforwardCocontinuous
+          (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).sheafPushforwardCocontinuous
             AddCommGrpCat.{a}
             (associatedTopology B S hS
-              (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ)
+              (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ)
             (associatedTopology B S hS p𝒴' τ)).rightDerived n := by
   let := isFibered_twoFibreProductStructureFunctor p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc
   let hf := h𝒴.isFibredOneMorphism hfc
   let hg := h𝒴.isFibredOneMorphism hgc
   let hprX := h𝒳.isFibredOneMorphism
-    (TwoFibreProductOver.fst_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒴') (p𝒮 := p𝒴) (F := f) (G := g))
+    (CategoryTheory.TwoFibreProductOver.fst_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒴') (p𝒮 := p𝒴) (F := f) (G := g))
   let hprY := h𝒴'.isFibredOneMorphism
-    (TwoFibreProductOver.snd_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒴') (p𝒮 := p𝒴) (F := f) (G := g))
+    (CategoryTheory.TwoFibreProductOver.snd_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒴') (p𝒮 := p𝒴) (F := f) (G := g))
   let := (hf.isContinuous_and_isCocontinuous_inheritedTopology (τ.over (B.obj hS))).2
   let := (hg.isContinuous_and_isCocontinuous_inheritedTopology (τ.over (B.obj hS))).1
   let := (hprX.isContinuous_and_isCocontinuous_inheritedTopology (τ.over (B.obj hS))).1
@@ -516,28 +518,28 @@ noncomputable def abelianHigherDirectImageBaseChangeIso
       (associatedTopology B S hS p𝒴' τ)
       (associatedTopology B S hS p𝒴 τ)).PreservesHomology :=
     preservesHomology_sheafPushforwardContinuous B S hS p𝒴' p𝒴 g τ hg
-  let : ((TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g).sheafPushforwardContinuous
+  let : ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g).sheafPushforwardContinuous
       AddCommGrpCat.{a}
       (associatedTopology B S hS
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ)
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ)
       (associatedTopology B S hS p𝒳 τ)).Additive :=
     additive_sheafPushforwardContinuous B S hS
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
-      (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) τ hprX
-  let : ((TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).sheafPushforwardCocontinuous
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
+      (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) τ hprX
+  let : ((CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).sheafPushforwardCocontinuous
       AddCommGrpCat.{a}
       (associatedTopology B S hS
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ)
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) τ)
       (associatedTopology B S hS p𝒴' τ)).Additive :=
     additive_sheafPushforwardCocontinuous B S hS
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
-      (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) τ hprY
-  exact (Functor.rightDerivedCompIso
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) τ hprY
+  exact (CategoryTheory.Functor.rightDerivedCompIso
       (f.sheafPushforwardCocontinuous AddCommGrpCat.{a}
         (associatedTopology B S hS p𝒳 τ) (associatedTopology B S hS p𝒴 τ))
       (g.sheafPushforwardContinuous AddCommGrpCat.{a}
         (associatedTopology B S hS p𝒴' τ) (associatedTopology B S hS p𝒴 τ)) n).symm ≪≫
-    Functor.rightDerivedIsoOfNatIso
+    CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (abelianDirectImageBaseChangeIso B S hS p𝒳 p𝒴' p𝒴 f g τ h𝒳 h𝒴' h𝒴 hfc hgc) n
 
 end BaseChange
@@ -546,10 +548,10 @@ end BaseChange
 
 section ModuleComparison
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒜 : Type va} [Category.{wa} 𝒜] {ℬ : Type vb} [Category.{wb} ℬ]
   (p : 𝒜 ⥤ BigFppfOver B S hS) (q : ℬ ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (F : 𝒜 ⥤ ℬ) (hF : F ⋙ q = p)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
@@ -636,7 +638,7 @@ end ModuleComparison
 
 section ModuleBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v₁} [Category.{w₁} 𝒳] {𝒴' : Type v₂} [Category.{w₂} 𝒴']
   {𝒴 : Type v₃} [Category.{w₃} 𝒴]
   (p𝒳 : 𝒳 ⥤ BigFppfOver B S hS) (p𝒴' : 𝒴' ⥤ BigFppfOver B S hS)
@@ -657,12 +659,12 @@ identified by `AlgebraicGeometry.Stack.abelianPresheafBaseChangeIso`. Nothing he
 modules: the Guitart exactness that identification rests on is coefficient-free. -/
 @[stacks 075B "module coefficients, on underlying abelian presheaves"]
 noncomputable def modulePresheafBaseChangeIso
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴' : p𝒴'.IsFiberedInGroupoids)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴')
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴' : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴'))
+    (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴)) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴')
     [∀ G : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a},
       f.op.HasPointwiseRightKanExtension G]
-    [∀ G : (TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a},
-      (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.HasPointwiseRightKanExtension G] :
+    [∀ G : (CategoryTheory.TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a},
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.HasPointwiseRightKanExtension G] :
     ((moduleSheafPushforward.{u, v₁, w₁, max (u + 1) v₂ w₂ a, v₃, w₃}
           B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hfc τ hτ) ⋙
         (modulePullback.{u, v₂, w₂, max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a, v₃, w₃}
@@ -671,16 +673,16 @@ noncomputable def modulePresheafBaseChangeIso
         PresheafOfModules.toPresheaf (ringStructureSheafCore B S hS p𝒴' h𝒴' τ hτ).obj) ≅
       ((modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂,
               max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a, v₁, w₁}
-          B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
-          (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
-            h𝒳 (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g)
-            TwoFibreProductOver.fst_comp_eq τ hτ) ⋙
+          B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
+          (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
+            h𝒳 (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g)
+            CategoryTheory.TwoFibreProductOver.fst_comp_eq τ hτ) ⋙
         (moduleSheafPushforward.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂,
               max v₃ a, v₂, w₂}
-          B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
-          (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
-            h𝒴' (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
-            TwoFibreProductOver.snd_comp_eq τ hτ)) ⋙
+          B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
+          (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
+            h𝒴' (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
+            CategoryTheory.TwoFibreProductOver.snd_comp_eq τ hτ)) ⋙
       (SheafOfModules.forget (ringStructureSheafCore B S hS p𝒴' h𝒴' τ hτ) ⋙
         PresheafOfModules.toPresheaf (ringStructureSheafCore B S hS p𝒴' h𝒴' τ hτ).obj) :=
   Functor.associator _ _ _ ≪≫
@@ -698,16 +700,16 @@ noncomputable def modulePresheafBaseChangeIso
   Functor.isoWhiskerRight
     (modulePullbackCompToPresheafIso.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂,
         v₁, w₁, max v₃ a}
-      B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
-      (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒳
-      (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) TwoFibreProductOver.fst_comp_eq τ hτ).symm _ ≪≫
+      B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
+      (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒳
+      (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) CategoryTheory.TwoFibreProductOver.fst_comp_eq τ hτ).symm _ ≪≫
   Functor.associator _ _ _ ≪≫
   Functor.isoWhiskerLeft _
     (moduleSheafPushforwardCompToPresheafIso.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂,
         v₂, w₂, max v₃ a}
-      B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
-      (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒴'
-      (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) TwoFibreProductOver.snd_comp_eq τ hτ).symm ≪≫
+      B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
+      (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒴'
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) CategoryTheory.TwoFibreProductOver.snd_comp_eq τ hτ).symm ≪≫
   (Functor.associator _ _ _).symm
 
 /-- **Stacks 075H in degree zero at module coefficients.** For the canonical 2-cartesian square
@@ -727,12 +729,12 @@ module-level isomorphism that Stacks 075H asserts at module coefficients, so tag
 name as a hypothesis the thing the tag asserts. The implementation notes of this file record
 what would discharge `hlinear` and what stands in the way. -/
 theorem nonempty_moduleDirectImageBaseChangeIso
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴' : p𝒴'.IsFiberedInGroupoids)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴')
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴' : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴'))
+    (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴)) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴')
     [∀ G : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a},
       f.op.HasPointwiseRightKanExtension G]
-    [∀ G : (TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a},
-      (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.HasPointwiseRightKanExtension G]
+    [∀ G : (CategoryTheory.TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a},
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.HasPointwiseRightKanExtension G]
     (hlinear : ∃ θ :
         moduleSheafPushforward.{u, v₁, w₁, max (u + 1) v₂ w₂ a, v₃, w₃}
           B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hfc τ hτ ⋙
@@ -740,16 +742,16 @@ theorem nonempty_moduleDirectImageBaseChangeIso
             B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ ⟶
         modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂,
               max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a, v₁, w₁}
-          B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
-          (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
-            h𝒳 (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g)
-            TwoFibreProductOver.fst_comp_eq τ hτ ⋙
+          B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
+          (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
+            h𝒳 (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g)
+            CategoryTheory.TwoFibreProductOver.fst_comp_eq τ hτ ⋙
           moduleSheafPushforward.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂,
                 max v₃ a, v₂, w₂}
-            B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
-            (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
-              h𝒴' (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
-              TwoFibreProductOver.snd_comp_eq τ hτ,
+            B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
+            (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
+              h𝒴' (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
+              CategoryTheory.TwoFibreProductOver.snd_comp_eq τ hτ,
       Functor.whiskerRight θ
           (SheafOfModules.forget (ringStructureSheafCore B S hS p𝒴' h𝒴' τ hτ) ⋙
             PresheafOfModules.toPresheaf (ringStructureSheafCore B S hS p𝒴' h𝒴' τ hτ).obj) =
@@ -762,16 +764,16 @@ theorem nonempty_moduleDirectImageBaseChangeIso
             B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ) ≅
         (modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂,
               max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a, v₁, w₁}
-          B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
-          (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
-            h𝒳 (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g)
-            TwoFibreProductOver.fst_comp_eq τ hτ) ⋙
+          B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
+          (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
+            h𝒳 (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g)
+            CategoryTheory.TwoFibreProductOver.fst_comp_eq τ hτ) ⋙
           (moduleSheafPushforward.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂,
                 max v₃ a, v₂, w₂}
-            B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
-            (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
-              h𝒴' (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
-              TwoFibreProductOver.snd_comp_eq τ hτ)) := by
+            B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
+            (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
+              h𝒴' (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
+              CategoryTheory.TwoFibreProductOver.snd_comp_eq τ hτ)) := by
   obtain ⟨θ, hθ⟩ := hlinear
   have hw : IsIso (Functor.whiskerRight θ
       (SheafOfModules.forget (ringStructureSheafCore B S hS p𝒴' h𝒴' τ hτ) ⋙
@@ -810,12 +812,12 @@ may be pulled out of a right derived functor.
 
 Like the degree-zero statement this carries no Stacks tag, and for the same reason. -/
 theorem nonempty_moduleHigherDirectImageBaseChangeIso
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴' : p𝒴'.IsFiberedInGroupoids)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴') (n : ℕ)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴' : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴'))
+    (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴)) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴') (n : ℕ)
     [∀ G : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a},
       f.op.HasPointwiseRightKanExtension G]
-    [∀ G : (TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a},
-      (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.HasPointwiseRightKanExtension G]
+    [∀ G : (CategoryTheory.TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a},
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.HasPointwiseRightKanExtension G]
     [HasSheafify (associatedTopology B S hS p𝒳 τ) AddCommGrpCat.{max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a}]
     [(associatedTopology B S hS p𝒳 τ).WEqualsLocallyBijective
       AddCommGrpCat.{max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a}]
@@ -834,16 +836,16 @@ theorem nonempty_moduleHigherDirectImageBaseChangeIso
             B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ ⟶
         modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂,
               max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a, v₁, w₁}
-          B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
-          (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
-            h𝒳 (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g)
-            TwoFibreProductOver.fst_comp_eq τ hτ ⋙
+          B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
+          (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
+            h𝒳 (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g)
+            CategoryTheory.TwoFibreProductOver.fst_comp_eq τ hτ ⋙
           moduleSheafPushforward.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂,
                 max v₃ a, v₂, w₂}
-            B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
-            (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
-              h𝒴' (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
-              TwoFibreProductOver.snd_comp_eq τ hτ,
+            B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
+            (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
+              h𝒴' (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
+              CategoryTheory.TwoFibreProductOver.snd_comp_eq τ hτ,
       Functor.whiskerRight θ
           (SheafOfModules.forget (ringStructureSheafCore B S hS p𝒴' h𝒴' τ hτ) ⋙
             PresheafOfModules.toPresheaf (ringStructureSheafCore B S hS p𝒴' h𝒴' τ hτ).obj) =
@@ -861,30 +863,30 @@ theorem nonempty_moduleHigherDirectImageBaseChangeIso
       { map_add := by intros; rfl }
     letI : (modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂,
                 max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a, v₁, w₁}
-            B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
-            (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
-              h𝒳 (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g)
-              TwoFibreProductOver.fst_comp_eq τ hτ).Additive :=
+            B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
+            (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
+              h𝒳 (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g)
+              CategoryTheory.TwoFibreProductOver.fst_comp_eq τ hτ).Additive :=
       { map_add := by intros; rfl }
     letI : (modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂,
                 max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a, v₂, w₂}
-            B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
-            (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
-              h𝒴' (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
-              TwoFibreProductOver.snd_comp_eq τ hτ).Additive :=
+            B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
+            (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
+              h𝒴' (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
+              CategoryTheory.TwoFibreProductOver.snd_comp_eq τ hτ).Additive :=
       { map_add := by intros; rfl }
     letI : (moduleSheafPushforward.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂,
                 max v₃ a, v₂, w₂}
-            B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
-            (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
-              h𝒴' (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
-              TwoFibreProductOver.snd_comp_eq τ hτ).Additive :=
+            B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
+            (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
+              h𝒴' (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
+              CategoryTheory.TwoFibreProductOver.snd_comp_eq τ hτ).Additive :=
       (moduleSheafAdjunction.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂,
                 max v₃ a, v₂, w₂}
-            B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
-            (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
-              h𝒴' (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
-              TwoFibreProductOver.snd_comp_eq τ hτ).right_adjoint_additive
+            B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
+            (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
+              h𝒴' (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
+              CategoryTheory.TwoFibreProductOver.snd_comp_eq τ hτ).right_adjoint_additive
     letI : PreservesFiniteLimits
         (modulePullback.{u, v₂, w₂, max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a, v₃, w₃}
                B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ) :=
@@ -901,16 +903,16 @@ theorem nonempty_moduleHigherDirectImageBaseChangeIso
             B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ) ≅
         ((modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂,
               max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a, v₁, w₁}
-          B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
-          (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
-            h𝒳 (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g)
-            TwoFibreProductOver.fst_comp_eq τ hτ) ⋙
+          B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
+          (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
+            h𝒳 (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g)
+            CategoryTheory.TwoFibreProductOver.fst_comp_eq τ hτ) ⋙
             (moduleSheafPushforward.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂,
                   max v₃ a, v₂, w₂}
-              B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
-              (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
-                h𝒴' (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
-                TwoFibreProductOver.snd_comp_eq τ hτ)).rightDerived n) := by
+              B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
+              (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc)
+                h𝒴' (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
+                CategoryTheory.TwoFibreProductOver.snd_comp_eq τ hτ)).rightDerived n) := by
   obtain ⟨e⟩ := nonempty_moduleDirectImageBaseChangeIso B S hS p𝒳 p𝒴' p𝒴 f g τ hτ
     h𝒳 h𝒴' h𝒴 hfc hgc hlinear
   have := additive_moduleSheafPushforward'.{u, v₁, w₁, v₃, w₃, max (u + 1) v₂ w₂ a}
@@ -918,23 +920,23 @@ theorem nonempty_moduleHigherDirectImageBaseChangeIso
   have := additive_modulePullback'.{u, v₂, w₂, v₃, w₃, max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a}
     B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ
   have := additive_modulePullback'.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, v₁, w₁,
-    max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a} B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g)
-    p𝒳 (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒳
-    (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) TwoFibreProductOver.fst_comp_eq τ hτ
+    max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a} B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g)
+    p𝒳 (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒳
+    (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) CategoryTheory.TwoFibreProductOver.fst_comp_eq τ hτ
   have := additive_moduleSheafPushforward'.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, v₂, w₂,
-    max v₃ a} B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
-    (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒴'
-    (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) TwoFibreProductOver.snd_comp_eq τ hτ
+    max v₃ a} B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
+    (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒴'
+    (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) CategoryTheory.TwoFibreProductOver.snd_comp_eq τ hτ
   have := preservesFiniteLimits_modulePullback'.{u, v₂, w₂, v₃, w₃,
     max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a} B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ
   have := (moduleSheafAdjunction.{u, v₂, w₂, max (u + 1) v₁ w₁ a, v₃, w₃}
     B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ).leftAdjoint_preservesColimits
-  exact (Functor.rightDerivedCompIso
+  exact (CategoryTheory.Functor.rightDerivedCompIso
       (moduleSheafPushforward.{u, v₁, w₁, max (u + 1) v₂ w₂ a, v₃, w₃}
         B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hfc τ hτ)
       (modulePullback.{u, v₂, w₂, max (u + 1) v₁ w₁ v₂ w₂ v₃ w₃ a, v₃, w₃}
         B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ) n).symm ≪≫
-    Functor.rightDerivedIsoOfNatIso e n |> Nonempty.intro
+    CategoryTheory.Functor.rightDerivedIsoOfNatIso e n |> Nonempty.intro
 
 end ModuleBaseChange
 
@@ -988,3 +990,4 @@ end SectionsRan
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

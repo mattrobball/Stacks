@@ -55,9 +55,10 @@ of `StacksFrontier/Cotangent/LocalCompleteIntersectionPerfect.lean` proves this 
 * [Stacks Project, Tag 08QH](https://stacks.math.columbia.edu/tag/08QH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open CochainComplex.HomComplex
 
 universe u v
@@ -65,38 +66,39 @@ universe u v
 /-! ### Two presentations have homotopy equivalent naive complexes -/
 
 namespace Algebra.Extension
+open scoped _root_.Algebra _root_.Algebra.Extension
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 
 section Homotopy
 
-variable {P P' : Extension.{v} R S} (s t : P.Hom P')
+variable {P P' : Algebra.Extension.{v} R S} (s t : P.Hom P')
 
 /-- The difference of the maps `J/J² ⟶ J'/J'²` induced by `s` and `t` is `Hom.sub s t`
 precomposed with the differential of `NL(P)`. -/
 theorem ofHom_cotangentMap_eq_add :
-    ModuleCat.ofHom (Cotangent.map s) =
+    ModuleCat.ofHom (Algebra.Extension.Cotangent.map s) =
       ModuleCat.ofHom (Y := ModuleCat.of S P.CotangentSpace) P.cotangentComplex ≫
           ModuleCat.ofHom (Y := ModuleCat.of S P'.Cotangent) (s.sub t) +
-        ModuleCat.ofHom (Cotangent.map t) := by
+        ModuleCat.ofHom (Algebra.Extension.Cotangent.map t) := by
   refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
-  have h := LinearMap.congr_fun (Cotangent.map_sub_map s t) x
+  have h := LinearMap.congr_fun (Algebra.Extension.Cotangent.map_sub_map s t) x
   simp only [LinearMap.sub_apply, LinearMap.coe_comp, Function.comp_apply] at h
-  change Cotangent.map s x = (s.sub t) (P.cotangentComplex x) + Cotangent.map t x
+  change Algebra.Extension.Cotangent.map s x = (s.sub t) (P.cotangentComplex x) + Algebra.Extension.Cotangent.map t x
   rw [← h, sub_add_cancel]
 
 /-- The difference of the maps of cotangent spaces induced by `s` and `t` is `Hom.sub s t`
 followed by the differential of `NL(P')`. -/
 theorem ofHom_cotangentSpaceMap_eq_add :
-    ModuleCat.ofHom (CotangentSpace.map s) =
+    ModuleCat.ofHom (Algebra.Extension.CotangentSpace.map s) =
       ModuleCat.ofHom (Y := ModuleCat.of S P'.Cotangent) (s.sub t) ≫
           ModuleCat.ofHom (Y := ModuleCat.of S P'.CotangentSpace) P'.cotangentComplex +
-        ModuleCat.ofHom (CotangentSpace.map t) := by
+        ModuleCat.ofHom (Algebra.Extension.CotangentSpace.map t) := by
   refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
-  have h := LinearMap.congr_fun (CotangentSpace.map_sub_map s t) x
+  have h := LinearMap.congr_fun (Algebra.Extension.CotangentSpace.map_sub_map s t) x
   simp only [LinearMap.sub_apply, LinearMap.coe_comp, LinearMap.coe_restrictScalars,
     Function.comp_apply] at h
-  change CotangentSpace.map s x = P'.cotangentComplex ((s.sub t) x) + CotangentSpace.map t x
+  change Algebra.Extension.CotangentSpace.map s x = P'.cotangentComplex ((s.sub t) x) + Algebra.Extension.CotangentSpace.map t x
   rw [← h, sub_add_cancel]
 
 /-- The nonzero component of the homotopy, from degree `0` to degree `-1`:
@@ -170,22 +172,22 @@ variable [HasDerivedCategory (ModuleCat.{v} S)]
 
 /-- Two morphisms of extensions induce the same map of naive cotangent complexes in the derived
 category. -/
-theorem Q_map_naiveComplexMap_eq {P P' : Extension.{v} R S} (s t : P.Hom P') :
+theorem Q_map_naiveComplexMap_eq {P P' : Algebra.Extension.{v} R S} (s t : P.Hom P') :
     DerivedCategory.Q.map (naiveComplexMap s) = DerivedCategory.Q.map (naiveComplexMap t) :=
   DerivedCategory.Q_map_eq_of_homotopy _ (naiveComplexHomotopy s t)
 
 /-- **Two extensions with morphisms both ways have isomorphic naive cotangent complexes** in the
 derived category; the isomorphism is induced by either morphism. -/
 @[sga "6 0 4.3" "partial"]
-def naiveComplexQIso {P P' : Extension.{v} R S} (θ : P.Hom P') (θ' : P'.Hom P) :
+def naiveComplexQIso {P P' : Algebra.Extension.{v} R S} (θ : P.Hom P') (θ' : P'.Hom P) :
     DerivedCategory.Q.obj (naiveComplex P) ≅ DerivedCategory.Q.obj (naiveComplex P') where
   hom := DerivedCategory.Q.map (naiveComplexMap θ)
   inv := DerivedCategory.Q.map (naiveComplexMap θ')
   hom_inv_id := by
-    rw [← Functor.map_comp, ← naiveComplexMap_comp, Q_map_naiveComplexMap_eq _ (Hom.id P),
+    rw [← Functor.map_comp, ← naiveComplexMap_comp, Q_map_naiveComplexMap_eq _ (Algebra.Extension.Hom.id P),
       naiveComplexMap_id, CategoryTheory.Functor.map_id]
   inv_hom_id := by
-    rw [← Functor.map_comp, ← naiveComplexMap_comp, Q_map_naiveComplexMap_eq _ (Hom.id P'),
+    rw [← Functor.map_comp, ← naiveComplexMap_comp, Q_map_naiveComplexMap_eq _ (Algebra.Extension.Hom.id P'),
       naiveComplexMap_id, CategoryTheory.Functor.map_id]
 
 end DerivedIso
@@ -193,6 +195,7 @@ end DerivedIso
 end Algebra.Extension
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -321,3 +324,4 @@ theorem isPerfect_and_hasTorAmplitude_cotangentComplexDerived_of_isLCI
 end CommAlgCat
 
 end
+end Stacks

@@ -94,6 +94,7 @@ bimodule `N` are independent; a ringed site `X` is the case `R := X.ringSheaf`.
 * [Stacks Project, Tag 0FRI](https://stacks.math.columbia.edu/tag/0FRI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -101,6 +102,7 @@ open CategoryTheory
 universe t a w z s v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {A B : DifferentialGradedAlgebra.{t, a} R}
@@ -589,10 +591,10 @@ homomorphism. -/
 noncomputable def descendDiff (hT : IsTensorProduct M N T) (hT' : IsTensorProduct M N T')
     (U : C) : LocalHom T T' 1 U where
   app i j hij V :=
-    (homSections (T'.complex.d i j) (Opposite.op V.left)).comp
+    (Root.SheafOfModules.homSections (T'.complex.d i j) (Opposite.op V.left)).comp
         ((hT.descend hT' U).app i i (add_zero i) V) -
       ((hT.descend hT' U).app j j (add_zero j) V).comp
-        (homSections (T.complex.d i j) (Opposite.op V.left))
+        (Root.SheafOfModules.homSections (T.complex.d i j) (Opposite.op V.left))
   map_smul i j hij V r x := by
     simp only [AddMonoidHom.sub_apply, AddMonoidHom.coe_comp, Function.comp_apply,
       (hT.descend hT' U).map_smul, homSections_smul, smul_sub]
@@ -742,3 +744,4 @@ noncomputable def TensorFunctorData.uniqueIso
 end SheafOfModules
 
 end
+end Stacks

@@ -50,11 +50,11 @@ namespace Stacks.Sites.ComponentSumFormula
 simplicial component into the total site preserves monomorphisms, when the simplicial-site
 situation is the one whose transitions are morphisms of sites. -/
 theorem preservesMonomorphisms_sheafPullback_componentFunctor_simplicialSite
-    (Cs : SimplicialSite.{u}) (n : SimplexCategory) :
-    ((SimplicialSiteSituation.componentFunctor
-        (⟨Sum.inl Cs⟩ : SimplicialSiteSituation.{u}) n).sheafPullback AddCommGrpCat.{u}
-      ((⟨Sum.inl Cs⟩ : SimplicialSiteSituation.{u}).componentTopology n)
-      (⟨Sum.inl Cs⟩ : SimplicialSiteSituation.{u}).totalTopology).PreservesMonomorphisms :=
+    (Cs : CategoryTheory.SimplicialSite.{u}) (n : SimplexCategory) :
+    ((CategoryTheory.SimplicialSiteSituation.componentFunctor
+        (⟨Sum.inl Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}) n).sheafPullback AddCommGrpCat.{u}
+      ((⟨Sum.inl Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}).componentTopology n)
+      (⟨Sum.inl Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}).totalTopology).PreservesMonomorphisms :=
   ComponentLowerShriek.preservesMonomorphisms_sheafPullback_componentFunctor_of_lanSum Cs n
     (fun m ψ => lanSumInclusion (A := AddCommGrpCat.{u}) (Cs := Cs) (m := m) (n := n) ψ)
     fun m P => isIso_sigmaDesc_lanSumInclusion (A := AddCommGrpCat.{u}) (Cs := Cs) (m := m)
@@ -64,8 +64,8 @@ theorem preservesMonomorphisms_sheafPullback_componentFunctor_simplicialSite
 simplicial component into the total site preserves monomorphisms, for a simplicial-site situation
 of Stacks 09WE held abstractly. -/
 instance preservesMonomorphisms_sheafPullback_componentFunctor
-    (S : SimplicialSiteSituation.{u}) (n : SimplexCategory) :
-    ((SimplicialSiteSituation.componentFunctor S n).sheafPullback AddCommGrpCat.{u}
+    (S : CategoryTheory.SimplicialSiteSituation.{u}) (n : SimplexCategory) :
+    ((CategoryTheory.SimplicialSiteSituation.componentFunctor S n).sheafPullback AddCommGrpCat.{u}
       (S.componentTopology n) S.totalTopology).PreservesMonomorphisms := by
   obtain ⟨Cs | Cs⟩ := S
   · exact preservesMonomorphisms_sheafPullback_componentFunctor_simplicialSite Cs n

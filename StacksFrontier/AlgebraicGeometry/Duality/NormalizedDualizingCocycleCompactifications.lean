@@ -25,7 +25,7 @@ compactification of every shriekable morphism: the functors `f^! = j^* ∘ ā` o
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -45,7 +45,7 @@ functors `f^! = j^* ∘ ā` of [Stacks, Tag 0A9Y] on `D⁺_QCoh`, the comparison
 separated over `S`, the canonical comparisons of the local models `p_i^!ω_S^•` satisfy
 `φ_{ik}|_{U_i ∩ U_j ∩ U_k} = φ_{jk}|_{U_i ∩ U_j ∩ U_k} ∘ φ_{ij}|_{U_i ∩ U_j ∩ U_k}`. -/
 theorem overlapCompareRestrict_cocycle_ofCompactifications
-    (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+    (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
     {X S : Scheme.{u}} {p : X ⟶ S} (hp : IsFiniteTypeOverNoetherian p)
     (ωS : quasiCoherentDerivedCategoryPlusOfModel S) {ι : Type w} (𝒰 : SeparatedCovering p ι)
     (i j k : ι) :

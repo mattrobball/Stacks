@@ -25,9 +25,11 @@ Stacks 000J.
 
 @[expose] public section
 
+namespace Stacks
 universe w v
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- A category whose set of objects is a subset of `ℕ` and whose morphism sets are subsets
 of `ℕ`. -/
@@ -50,7 +52,7 @@ namespace CountableCategoryCode
 /-- The objects of the category of a code. -/
 def Obj (c : CountableCategoryCode) : Type := c.obj
 
-instance (c : CountableCategoryCode) : SmallCategory c.Obj where
+instance (c : CountableCategoryCode) : CategoryTheory.SmallCategory c.Obj where
   Hom a b := c.hom a b
   id a := c.id a
   comp f g := c.comp f g
@@ -63,11 +65,11 @@ instance (c : CountableCategoryCode) : Countable c.Obj := inferInstanceAs (Count
 instance (c : CountableCategoryCode) (a b : c.Obj) : Countable (a ⟶ b) :=
   inferInstanceAs (Countable (c.hom a b))
 
-instance (c : CountableCategoryCode) : CountableCategory c.Obj where
+instance (c : CountableCategoryCode) : CategoryTheory.CountableCategory c.Obj where
 
 section ofCountable
 
-variable (J : Type v) [Category.{w} J] [CountableCategory J]
+variable (J : Type v) [CategoryTheory.Category.{w} J] [CategoryTheory.CountableCategory J]
 
 /-- An injection of the objects of a countable category into `ℕ`. -/
 noncomputable def objEnc : J → ℕ := (Countable.exists_injective_nat J).choose
@@ -123,7 +125,7 @@ instance : (toOfCountable J).Faithful := (fullyFaithfulToOfCountable J).faithful
 
 instance : (toOfCountable J).EssSurj where
   mem_essImage a := ⟨(objEquiv J a : Set.range (objEnc J)),
-    ⟨eqToIso ((objEquiv J).symm_apply_apply a)⟩⟩
+    ⟨CategoryTheory.eqToIso ((objEquiv J).symm_apply_apply a)⟩⟩
 
 instance : (toOfCountable J).IsEquivalence where
 
@@ -136,3 +138,4 @@ end ofCountable
 end CountableCategoryCode
 
 end CategoryTheory
+end Stacks

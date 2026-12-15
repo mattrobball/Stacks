@@ -45,18 +45,20 @@ and a vertical 2-isomorphism `x ⋙ F ≅ g`, the restriction `x^*(F^*ℱ)|_{U_�
 * [Stacks Project, Tag 03A0](https://stacks.math.columbia.edu/tag/03A0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w w' v₀ w₀
 
 namespace AlgebraicGeometry.Stack.FibredEquivalence
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒜 : Type v} [Category.{w} 𝒜] {ℬ : Type v} [Category.{w'} ℬ]
   (p : 𝒜 ⥤ BigFppfOver B S hS) (q : ℬ ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (F : 𝒜 ⥤ ℬ)
 
 private theorem eqToHom_comp_eqToHom_eq_id {C : Type*} [Category C] {X Y : C} (h₁ : X = Y)
@@ -100,7 +102,7 @@ theorem isDenseSubsite (hF : F ⋙ q = p) :
     F.IsDenseSubsite (BigFppfOver.associatedTopology B S hS p .fppf)
       (BigFppfOver.associatedTopology B S hS q .fppf) := by
   subst hF
-  exact Functor.isDenseSubsite_inheritedTopology (F ⋙ q) (𝟭 _) F q
+  exact CategoryTheory.Functor.isDenseSubsite_inheritedTopology (F ⋙ q) (𝟭 _) F q
     (BigFppfOver.baseOverTopology B S hS .fppf) (BigFppfOver.baseOverTopology B S hS .fppf)
     hp hq
     { functorPushforward_mem_iff := fun {_ R} => by
@@ -126,8 +128,8 @@ theorem isEquivalence_moduleInverseImage (hF : F ⋙ q = p) :
 inverse image is restriction to a dense subsite, along which quasi-coherence descends. -/
 theorem isQuasicoherentOnSite_of_moduleInverseImage_obj (hF : F ⋙ q = p)
     (M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS q hq .fppf))
-    (h : ((Stacks.RelativeCech.moduleInverseImage.{u, v, v, w, w', u} B S hS p q hp hq F hF
-      .fppf).obj M).IsQuasicoherentOnSite) : M.IsQuasicoherentOnSite := by
+    (h : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.RelativeCech.moduleInverseImage.{u, v, v, w, w', u} B S hS p q hp hq F hF
+      .fppf).obj M))) : (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
   subst hF
   have := isDenseSubsite (F ⋙ q) q hp hq F rfl
   exact FibredDenseSubsite.isQuasicoherentOnSite_of_moduleRestriction (F ⋙ q) q hp hq F
@@ -144,9 +146,9 @@ theorem isQuasicoherentOnSite_moduleInverseImage_obj (hF : F ⋙ q = p)
     (G : ℬ ⥤ 𝒜) [G.IsEquivalence] (hG : G ⋙ p = q) (ε : G ⋙ F ≅ 𝟭 ℬ)
     (hε : ∀ y, q.IsHomLift (𝟙 (q.obj ((G ⋙ F).obj y))) (ε.hom.app y))
     (M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS q hq .fppf))
-    (hM : M.IsQuasicoherentOnSite) :
-    ((Stacks.RelativeCech.moduleInverseImage.{u, v, v, w, w', u} B S hS p q hp hq F hF
-      .fppf).obj M).IsQuasicoherentOnSite := by
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.RelativeCech.moduleInverseImage.{u, v, v, w, w', u} B S hS p q hp hq F hF
+      .fppf).obj M)) := by
   subst hG
   let : p.IsFibered := hp.isFibered
   let : (G ⋙ p).IsFibered := hq.isFibered
@@ -209,15 +211,15 @@ end Equivalence
 section Restriction
 
 variable {U : AlgebraicSpaces B S hS} {𝒰 : Type v₀} [Category.{w₀} 𝒰]
-  (p𝒰 : 𝒰 ⥤ BigFppfOver B S hS) (hp𝒰 : p𝒰.IsFiberedInGroupoids)
-  (eU : StacksRepresentableCFG.EquivalenceOver p𝒰 (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+  (p𝒰 : 𝒰 ⥤ BigFppfOver B S hS) (hp𝒰 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒰))
+  (eU : StacksRepresentableCFG.EquivalenceOver p𝒰 (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
 
 /-- **Restriction of an inverse image to the small étale site of an algebraic space.**  Let
 `x : 𝒰 ⥤ 𝒜` be a 1-morphism from a category representable by an algebraic space `U`, and let
 `α : x ⋙ F ≅ g` be a vertical 2-isomorphism.  Then `x^*(F^*ℱ)|_{U_étale} ≅ g^*ℱ|_{U_étale}`. -/
 theorem nonempty_iso_etaleRestrictedModuleInverseImage (hF : F ⋙ q = p)
-    (x : 𝒰 ⥤ 𝒜) (hx : p𝒰.IsFibredOneMorphism p x) (g : 𝒰 ⥤ ℬ)
-    (hg : p𝒰.IsFibredOneMorphism q g) (α : x ⋙ F ≅ g)
+    (x : 𝒰 ⥤ 𝒜) (hx : (CategoryTheory.Functor.IsFibredOneMorphism p𝒰 p x)) (g : 𝒰 ⥤ ℬ)
+    (hg : (CategoryTheory.Functor.IsFibredOneMorphism p𝒰 q g)) (α : x ⋙ F ≅ g)
     (hα : ∀ X, q.IsHomLift (𝟙 (p𝒰.obj X)) (α.hom.app X))
     (M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS q hq .fppf)) :
     Nonempty (Space.etaleRestrictedModuleInverseImage B S hS p𝒰 p hp𝒰 hp eU x hx
@@ -288,3 +290,4 @@ end Restriction
 end AlgebraicGeometry.Stack.FibredEquivalence
 
 end
+end Stacks

@@ -23,33 +23,35 @@ through this ideal.
 * [Stacks Project, Tag 0GHM](https://stacks.math.columbia.edu/tag/0GHM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism `h : T' ⟶ T` into an affine scheme factors through a closed immersion `c : Z ⟶ T`
 exactly when the kernel of `c` on global sections lies in the kernel of `h`. -/
-theorem Scheme.exists_factor_iff_ker_appTop_le {Z T T' : Scheme.{u}} [IsAffine T]
-    (c : Z ⟶ T) [IsClosedImmersion c] (h : T' ⟶ T) :
+theorem Scheme.exists_factor_iff_ker_appTop_le {Z T T' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    (c : Z ⟶ T) [AlgebraicGeometry.IsClosedImmersion c] (h : T' ⟶ T) :
     (∃ l : T' ⟶ Z, l ≫ c = h) ↔ RingHom.ker c.appTop.hom ≤ RingHom.ker h.appTop.hom := by
   constructor
   · rintro ⟨l, rfl⟩ x hx
-    simp only [RingHom.mem_ker, Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
+    simp only [RingHom.mem_ker, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
       RingHom.comp_apply] at hx ⊢
     rw [hx, map_zero]
   · intro hle
     have hker : c.ker ≤ h.ker := by
-      rw [Scheme.ker_of_isAffine c, Scheme.ker_of_isAffine h]
-      exact (Scheme.IdealSheafData.equivOfIsAffine (X := T)).symm.toOrderIso.monotone hle
-    exact ⟨IsClosedImmersion.lift c h hker, IsClosedImmersion.lift_fac c h hker⟩
+      rw [AlgebraicGeometry.Scheme.ker_of_isAffine c, AlgebraicGeometry.Scheme.ker_of_isAffine h]
+      exact (AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine (X := T)).symm.toOrderIso.monotone hle
+    exact ⟨AlgebraicGeometry.IsClosedImmersion.lift c h hker, AlgebraicGeometry.IsClosedImmersion.lift_fac c h hker⟩
 
 namespace FormalSpace
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism of the underlying schemes of objects of the site over a morphism of the site
 lifts to the site. -/
@@ -69,7 +71,7 @@ site carries `t` into `X_red` exactly when `h` kills `K`: it is the ideal of the
 `T ×_X X_red ⟶ T`. -/
 theorem IsReduction.exists_reductionIdeal {X Xred : FppfSheaf B S hS} {i : Xred ⟶ X}
     (hred : IsReduction B S hS X Xred i) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (t : X.obj.obj (op T)) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (t : X.obj.obj (op T)) :
     ∃ K : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤),
       ∀ (T' : BigFppfOver B S hS) (h : T' ⟶ T),
         (∃ r : Xred.obj.obj (op T'), i.hom.app (op T') r = X.obj.map h.op t) ↔
@@ -77,7 +79,7 @@ theorem IsReduction.exists_reductionIdeal {X Xred : FppfSheaf B S hS} {i : Xred 
   classical
   let g : uliftYoneda.{u + 1}.obj T ⟶ X.obj := uliftYonedaEquiv.symm t
   obtain ⟨b, snd, fst, hsq⟩ := hred.representable g
-  have : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd) :=
+  have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd) :=
     (hred.thickening g fst snd hsq).1
   refine ⟨RingHom.ker ((BigFppfOver.toScheme B S hS).map snd).appTop.hom, fun T' h => ?_⟩
   rw [← Scheme.exists_factor_iff_ker_appTop_le]
@@ -108,3 +110,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

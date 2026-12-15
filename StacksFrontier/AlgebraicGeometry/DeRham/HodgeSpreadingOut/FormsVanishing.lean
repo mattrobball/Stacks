@@ -28,15 +28,17 @@ the hypothesis "`dim X₀ < p`" of Deligne–Illusie in the form that proof uses
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.HodgeSpreadingOut
+open scoped _root_.AlgebraicGeometry
 
 /-- **The relative differential forms of a smooth morphism from a quasi-compact scheme vanish in
 high degree.** -/
-theorem exists_isZero_relativeDifferentialForms {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f]
+theorem exists_isZero_relativeDifferentialForms {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Smooth f]
     [CompactSpace X] :
     ∃ N : ℕ, ∀ p : ℕ, N < p → IsZero (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) := by
   obtain ⟨N, hN⟩ := ProperSmoothDeRham.exists_forall_subsingleton_relativeDifferentialForms f ⊤
@@ -47,12 +49,13 @@ theorem exists_isZero_relativeDifferentialForms {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- **Vanishing of `Ω^n_{X/S}` passes to a base change**: in a cartesian square, `Ω^n_{X'/S'}` is
 the pullback of `Ω^n_{X/S}` ([Stacks, Tag 0FL5]). -/
-theorem isZero_relativeDifferentialForms_of_isPullback {X' X S' S : Scheme.{u}} {g' : X' ⟶ X}
+theorem isZero_relativeDifferentialForms_of_isPullback {X' X S' S : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X}
     {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S} (H : IsPullback g' f' f g) (n : ℤ)
     (h : IsZero (Scheme.Hom.relativeDifferentialForms f n)) :
     IsZero (Scheme.Hom.relativeDifferentialForms f' n) := by
   have := Scheme.Hom.isIso_relativeDifferentialFormsMap_of_isPullback g' f f' g H n
-  exact IsZero.of_iso ((Scheme.Modules.pullback g').map_isZero h)
+  exact IsZero.of_iso ((AlgebraicGeometry.Scheme.Modules.pullback g').map_isZero h)
     (asIso (Scheme.Hom.relativeDifferentialFormsMap g' f f' g H.w n)).symm
 
 end AlgebraicGeometry.HodgeSpreadingOut
+end Stacks

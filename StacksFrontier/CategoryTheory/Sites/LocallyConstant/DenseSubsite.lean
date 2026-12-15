@@ -138,40 +138,40 @@ namespace AlgebraicGeometry.SmallEtale
 /-- **Finite local constancy is the same on the two small étale sites.** A sheaf of sets on
 Mathlib's small étale site of `S` is finite locally constant exactly when its restriction to the
 size-bounded small étale site of Stacks 021B is. -/
-theorem isFiniteLocallyConstant_iff_toEtaleSite (B : BigEtaleSite.{u}) (S : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyConstant_iff_toEtaleSite (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) (F : Sheaf S.smallEtaleTopology (Type (u + 1))) :
     Stacks.ConstantSheaf.IsFiniteLocallyConstant S.smallEtaleTopology F ↔
-      Stacks.ConstantSheaf.IsFiniteLocallyConstant (SmallEtale.topology B S hS)
-        (((SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous (Type (u + 1))
-          (SmallEtale.topology B S hS) S.smallEtaleTopology).obj F) :=
+      Stacks.ConstantSheaf.IsFiniteLocallyConstant (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+        (((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous (Type (u + 1))
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) S.smallEtaleTopology).obj F) :=
   Stacks.ConstantSheaf.isFiniteLocallyConstant_iff_sheafPushforwardContinuous.{u + 1}
-    (SmallEtale.toEtaleSite B S hS) F
+    (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S hS) F
 
 /-- **Finite local constancy of abelian sheaves is the same on the two small étale sites.** An
 abelian sheaf on Mathlib's small étale site of `S` is finite locally constant exactly when its
 restriction to the size-bounded small étale site of Stacks 021B is. -/
-theorem isFiniteLocallyConstant_abelian_iff_toEtaleSite (B : BigEtaleSite.{u}) (S : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyConstant_abelian_iff_toEtaleSite (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) (F : Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1}) :
     Stacks.ConstantSheaf.IsFiniteLocallyConstant S.smallEtaleTopology F ↔
-      Stacks.ConstantSheaf.IsFiniteLocallyConstant (SmallEtale.topology B S hS)
-        (((SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-          (SmallEtale.topology B S hS) S.smallEtaleTopology).obj F) :=
+      Stacks.ConstantSheaf.IsFiniteLocallyConstant (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+        (((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) S.smallEtaleTopology).obj F) :=
   Stacks.ConstantSheaf.isFiniteLocallyConstant_abelian_iff_sheafPushforwardContinuous
-    (SmallEtale.toEtaleSite B S hS) F
+    (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S hS) F
 
 /-- **Finite local constancy across the equivalence of the two small étale sites.** A sheaf on
 the size-bounded small étale site of Stacks 021B is finite locally constant exactly when the
 corresponding sheaf on Mathlib's small étale site is. -/
-theorem isFiniteLocallyConstant_abelian_sheafEquiv_functor_iff (B : BigEtaleSite.{u})
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyConstant_abelian_sheafEquiv_functor_iff (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{u + 1}) :
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) AddCommGrpCat.{u + 1}) :
     Stacks.ConstantSheaf.IsFiniteLocallyConstant S.smallEtaleTopology
-        ((SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).functor.obj F) ↔
-      Stacks.ConstantSheaf.IsFiniteLocallyConstant (SmallEtale.topology B S hS) F := by
-  rw [isFiniteLocallyConstant_abelian_iff_toEtaleSite B S hS]
+        ((Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).functor.obj F) ↔
+      Stacks.ConstantSheaf.IsFiniteLocallyConstant (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) F := by
+  rw [Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyConstant_abelian_iff_toEtaleSite B S hS]
   exact ⟨fun h ↦ Stacks.ConstantSheaf.isFiniteLocallyConstant_congr _
-      ((SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).unitIso.app F).symm (hF := h),
+      ((Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).unitIso.app F).symm (hF := h),
     fun h ↦ Stacks.ConstantSheaf.isFiniteLocallyConstant_congr _
-      ((SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).unitIso.app F) (hF := h)⟩
+      ((Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).unitIso.app F) (hF := h)⟩
 
 end AlgebraicGeometry.SmallEtale

@@ -69,13 +69,15 @@ because `A^h` is a domain (Stacks 06DI) algebraic over `A` (Stacks 0A1W).
 decomposition group, fixed field, henselization, fraction field, Galois action
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 namespace IsIntegralClosure
+open scoped _root_.IsIntegralClosure
 
 section Base
 
@@ -478,3 +480,4 @@ end Decomposition
 end IsIntegralClosure
 
 end
+end Stacks

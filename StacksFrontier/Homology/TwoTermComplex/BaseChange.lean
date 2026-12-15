@@ -54,7 +54,8 @@ one that accommodates extension of scalars.
 * [The Stacks Project, Lemma 15.86.6 (0G9G)](https://stacks.math.columbia.edu/tag/0G9G)
 -/
 
-open CategoryTheory Limits Functor ZeroObject
+namespace Stacks
+open _root_.CategoryTheory Limits Functor ZeroObject
 open scoped TensorProduct
 
 namespace TwoTermComplex
@@ -108,7 +109,7 @@ private lemma hasPointwiseLeftDerivedFunctor_of_enoughProjectives
       (HomotopyCategory.quasiIso A (.up ℤ)) := by
   let P := isProjective A
   let : P.ContainsZero := ⟨0, isZero_zero A, inferInstance⟩
-  apply F.hasPointwiseLeftDerivedFunctor_of_acyclic_mapHomologicalComplex P
+  apply (CategoryTheory.Functor.hasPointwiseLeftDerivedFunctor_of_acyclic_mapHomologicalComplex F P)
   · exact fun X Y (_ : Projective X) (_ : Projective Y) => inferInstanceAs (Projective (X ⊞ Y))
   · exact fun X => ⟨Projective.over X, inferInstance, Projective.π X, inferInstance⟩
   · intro a L hL hP hacyc
@@ -324,7 +325,7 @@ private lemma exists_iso_truncGE_factorization
     [IsIso ((t.truncGE n).map g)] :
     ∃ f : (t.truncGE n).obj X ⟶ Y,
       (t.truncGEπ n).app X ≫ f = g ∧ IsIso f := by
-  refine ⟨(t.truncGE n).map g ≫ inv ((t.truncGEπ n).app Y), ?_, inferInstance⟩
+  refine ⟨(t.truncGE n).map g ≫ CategoryTheory.inv ((t.truncGEπ n).app Y), ?_, inferInstance⟩
   rw [← Category.assoc, t.truncGEπ_naturality]
   simp
 
@@ -405,3 +406,4 @@ public theorem twoTermBaseChange_iso_truncGE
   exact exists_iso_truncGE_factorization (hY := hGE) t (LF.map e.inv ≫ α.app L) (-1)
 
 end TwoTermComplex
+end Stacks

@@ -41,6 +41,7 @@ branches on the ambient chart (Stacks 0EQ2).
 * [Stacks Project, Tag 0EQ2](https://stacks.math.columbia.edu/tag/0EQ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped nonZeroDivisors
@@ -48,6 +49,7 @@ open scoped nonZeroDivisors
 universe u
 
 namespace Ring
+open scoped _root_.Ring
 
 /-! ### The isomorphism of quotients induced by a surjection -/
 
@@ -215,3 +217,4 @@ end Sum
 end Ring
 
 end
+end Stacks

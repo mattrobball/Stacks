@@ -38,9 +38,10 @@ to `x` over a morphism `Spec l ⟶ U` through `u₀`, it produces the complete l
 * [Stacks Project, Tag 06FM](https://stacks.math.columbia.edu/tag/06FM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace AlgebraicGeometry.Stack
 
@@ -519,9 +520,9 @@ theorem exists_chartPoint_closedFibre_completedLocalRing (D : VersalSituation.{u
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
     exact IsOpenImmersion.lift_fac _ _ _
-  let x' := (CatFiberedInGroupoids.homFunctor g.hom).obj (Over.mk j)
-  let τ : (CatFiberedInGroupoids.homFunctor g.hom).obj u₀ ⟶ x' :=
-    (CatFiberedInGroupoids.homFunctor g.hom).map (Over.homMk t₀ ht₀)
+  let x' := (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj (Over.mk j)
+  let τ : (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj u₀ ⟶ x' :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).map (Over.homMk t₀ ht₀)
   have hx'sm : smoothObject.{u, w} D.B D.S D.hS D.𝒳 x' := by
     have hj : smoothObject.{u, w} D.B D.S D.hS (schemeStack.{u, w} D.B D.S D.hS V) (Over.mk j) := by
       rw [smoothObject_schemeStack_iff]
@@ -544,7 +545,7 @@ theorem exists_chartPoint_closedFibre_completedLocalRing (D : VersalSituation.{u
   have : TopologicalSpace.NoetherianSpace U.left := by rwa [hUeq]
   have : QuasiCompact U.hom := inferInstance
   have : IsLocallyNoetherian U.left := LocallyOfFiniteType.isLocallyNoetherian U.hom
-  have : IsNoetherian U.left := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian U.left := ⟨⟩
   -- the point `u₀'` of `U` through which `τ` factors
   set a := Deformation.Artin.schemeMap q hxₗ (rfl : q.obj x' = U) τ with ha
   have ha_lft : LocallyOfFiniteType a :=
@@ -557,7 +558,7 @@ theorem exists_chartPoint_closedFibre_completedLocalRing (D : VersalSituation.{u
         (IsLocalRing.isClosed_singleton_closedPoint (CommRingCat.of l))
     exact mapsTo_finiteTypePoints a hcl
   have hC : D.B.Contains (Spec (.of (AlgebraicGeometry.Scheme.completedLocalRing U.left u₀'))) := by
-    have : IsNoetherian (D.𝒳.val.val.p.obj x').left.obj := ‹IsNoetherian U.left›
+    have : AlgebraicGeometry.IsNoetherian (D.𝒳.val.val.p.obj x').left.obj := ‹AlgebraicGeometry.IsNoetherian U.left›
     exact D.B.contains_spec_completedLocalRing (D.𝒳.val.val.p.obj x').left.property u₀'
   have H : Set.range (U.left.fromSpecResidueField u₀' ≫ U.hom).base ⊆ Set.range iΛ.base := by
     rintro _ ⟨z, rfl⟩
@@ -682,3 +683,4 @@ theorem exists_chartPoint_closedFibre (D : VersalSituation.{u, w})
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

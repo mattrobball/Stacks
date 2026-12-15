@@ -52,6 +52,7 @@ multiplicity of a repeated index is set to zero.
 * [Stacks Project, Tag 04HM](https://stacks.math.columbia.edu/tag/04HM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -79,78 +80,79 @@ private lemma TopologicalSpace.Opens.isClosed_sSup_range {T : Type*} [Topologica
   exact isClosed_iUnion_of_finite h
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The section of `p : T ⟶ U` determined by an open subscheme `V` of `T` which maps
 isomorphically onto `U`: the inverse of `V.ι ≫ p`, followed by the inclusion of `V`. -/
-public def Scheme.Opens.sectionOfIsIso {T U : Scheme.{u}} (V : T.Opens) (p : T ⟶ U)
+public def Scheme.Opens.sectionOfIsIso {T U : AlgebraicGeometry.Scheme.{u}} (V : T.Opens) (p : T ⟶ U)
     [IsIso (V.ι ≫ p)] : U ⟶ T :=
   (asIso (V.ι ≫ p)).inv ≫ V.ι
 
 /-- The section attached to an open subscheme mapping isomorphically onto the base is indeed a
 section of the morphism. -/
 @[simp]
-public lemma Scheme.Opens.sectionOfIsIso_comp {T U : Scheme.{u}} (V : T.Opens) (p : T ⟶ U)
-    [IsIso (V.ι ≫ p)] : V.sectionOfIsIso p ≫ p = 𝟙 U := by
+public lemma Scheme.Opens.sectionOfIsIso_comp {T U : AlgebraicGeometry.Scheme.{u}} (V : T.Opens) (p : T ⟶ U)
+    [IsIso (V.ι ≫ p)] : (AlgebraicGeometry.Scheme.Opens.sectionOfIsIso V p) ≫ p = 𝟙 U := by
   simp [Scheme.Opens.sectionOfIsIso]
 
 /-- A point of an open subscheme which maps isomorphically onto the base is the value of the
 corresponding section at its image. -/
-public lemma Scheme.Opens.sectionOfIsIso_apply {T U : Scheme.{u}} (V : T.Opens) (p : T ⟶ U)
-    [IsIso (V.ι ≫ p)] {z : T} (hz : z ∈ V) : V.sectionOfIsIso p (p z) = z := by
-  obtain ⟨v, rfl⟩ : z ∈ Set.range V.ι := by rwa [Scheme.Opens.range_ι]
-  have hcomp : V.ι ≫ p ≫ V.sectionOfIsIso p = V.ι := by
+public lemma Scheme.Opens.sectionOfIsIso_apply {T U : AlgebraicGeometry.Scheme.{u}} (V : T.Opens) (p : T ⟶ U)
+    [IsIso (V.ι ≫ p)] {z : T} (hz : z ∈ V) : (AlgebraicGeometry.Scheme.Opens.sectionOfIsIso V p (p z)) = z := by
+  obtain ⟨v, rfl⟩ : z ∈ Set.range V.ι := by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
+  have hcomp : V.ι ≫ p ≫ (AlgebraicGeometry.Scheme.Opens.sectionOfIsIso V p) = V.ι := by
     dsimp only [Scheme.Opens.sectionOfIsIso]
     rw [asIso_inv, ← Category.assoc V.ι p, IsIso.hom_inv_id_assoc]
-  have hfac : V.sectionOfIsIso p (p (V.ι v)) = (V.ι ≫ p ≫ V.sectionOfIsIso p) v := by
-    rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply]
+  have hfac : (AlgebraicGeometry.Scheme.Opens.sectionOfIsIso V p (p (V.ι v))) = (V.ι ≫ p ≫ (AlgebraicGeometry.Scheme.Opens.sectionOfIsIso V p)) v := by
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply]
   rw [hfac, hcomp]
 
 /-- The image of the section attached to an open subscheme mapping isomorphically onto the base
 is that open subscheme. -/
-public lemma Scheme.Opens.range_sectionOfIsIso {T U : Scheme.{u}} (V : T.Opens) (p : T ⟶ U)
-    [IsIso (V.ι ≫ p)] : Set.range (V.sectionOfIsIso p).base = (V : Set T) := by
-  refine Set.Subset.antisymm ?_ fun z hz ↦ ⟨p z, V.sectionOfIsIso_apply p hz⟩
+public lemma Scheme.Opens.range_sectionOfIsIso {T U : AlgebraicGeometry.Scheme.{u}} (V : T.Opens) (p : T ⟶ U)
+    [IsIso (V.ι ≫ p)] : Set.range ((AlgebraicGeometry.Scheme.Opens.sectionOfIsIso V p)).base = (V : Set T) := by
+  refine Set.Subset.antisymm ?_ fun z hz ↦ ⟨p z, (sectionOfIsIso_apply V p hz)⟩
   rintro _ ⟨w, rfl⟩
-  have hmem : V.sectionOfIsIso p w ∈ Set.range V.ι.base := ⟨(asIso (V.ι ≫ p)).inv w, rfl⟩
-  rwa [Scheme.Opens.range_ι] at hmem
+  have hmem : (AlgebraicGeometry.Scheme.Opens.sectionOfIsIso V p w) ∈ Set.range V.ι.base := ⟨(asIso (V.ι ≫ p)).inv w, rfl⟩
+  rwa [AlgebraicGeometry.Scheme.Opens.range_ι] at hmem
 
 /-- An open subscheme which maps isomorphically onto the target of a separated morphism is
 closed: it is the image of a section, and a section of a separated morphism is a closed
 immersion. -/
 @[sga "1 II 4.17" "special case"]
-public lemma Scheme.Opens.isClosed_of_isIso_ι_comp {T U : Scheme.{u}} (V : T.Opens) (p : T ⟶ U)
-    [IsSeparated p] [IsIso (V.ι ≫ p)] : IsClosed (V : Set T) := by
-  have hcomp : IsClosedImmersion (V.sectionOfIsIso p ≫ p) := by
-    rw [V.sectionOfIsIso_comp p]
+public lemma Scheme.Opens.isClosed_of_isIso_ι_comp {T U : AlgebraicGeometry.Scheme.{u}} (V : T.Opens) (p : T ⟶ U)
+    [AlgebraicGeometry.IsSeparated p] [IsIso (V.ι ≫ p)] : IsClosed (V : Set T) := by
+  have hcomp : AlgebraicGeometry.IsClosedImmersion ((AlgebraicGeometry.Scheme.Opens.sectionOfIsIso V p) ≫ p) := by
+    rw [(sectionOfIsIso_comp V p)]
     infer_instance
-  rw [← V.range_sectionOfIsIso p]
-  exact (IsClosedImmersion.of_comp (V.sectionOfIsIso p) p).isClosedEmbedding.isClosed_range
+  rw [← (range_sectionOfIsIso V p)]
+  exact (AlgebraicGeometry.IsClosedImmersion.of_comp ((AlgebraicGeometry.Scheme.Opens.sectionOfIsIso V p)) p).isClosedEmbedding.isClosed_range
 
 /-- Finitely many open subschemes which map isomorphically onto the target of a separated
 morphism and which pairwise avoid one another over a given point also pairwise avoid one another
 over an open neighbourhood of that point. -/
-private theorem exists_open_avoiding_section_images {T U : Scheme.{u}} {A : Type*} [Finite A]
-    (p : T ⟶ U) [IsSeparated p] (V : A → T.Opens) (u : U)
+private theorem exists_open_avoiding_section_images {T U : AlgebraicGeometry.Scheme.{u}} {A : Type*} [Finite A]
+    (p : T ⟶ U) [AlgebraicGeometry.IsSeparated p] (V : A → T.Opens) (u : U)
     (hIso : ∀ a, IsIso ((V a).ι ≫ p))
     (hsep : ∀ a b, a ≠ b → ∀ z : T, z ∈ (V a).carrier → z ∈ (V b).carrier → p z ≠ u) :
     ∃ Q : U.Opens, u ∈ Q.carrier ∧
-      ∀ a b, a ≠ b → ∀ v : U, v ∈ Q.carrier → (V a).sectionOfIsIso p v ∉ (V b).carrier := by
+      ∀ a b, a ≠ b → ∀ v : U, v ∈ Q.carrier → (AlgebraicGeometry.Scheme.Opens.sectionOfIsIso (V a) p v) ∉ (V b).carrier := by
   classical
-  let bad (a b : A) : Set U := {v | a ≠ b ∧ (V a).sectionOfIsIso p v ∈ (V b).carrier}
+  let bad (a b : A) : Set U := {v | a ≠ b ∧ (AlgebraicGeometry.Scheme.Opens.sectionOfIsIso (V a) p v) ∈ (V b).carrier}
   have hbadClosed (a b : A) : IsClosed (bad a b) := by
     by_cases hab : a = b
     · subst hab
       simp [bad]
-    · have hpre : IsClosed {v : U | (V a).sectionOfIsIso p v ∈ (V b).carrier} :=
-        ((V b).isClosed_of_isIso_ι_comp p).preimage ((V a).sectionOfIsIso p).continuous
+    · have hpre : IsClosed {v : U | (AlgebraicGeometry.Scheme.Opens.sectionOfIsIso (V a) p v) ∈ (V b).carrier} :=
+        ((AlgebraicGeometry.Scheme.Opens.isClosed_of_isIso_ι_comp (V b) p)).preimage ((AlgebraicGeometry.Scheme.Opens.sectionOfIsIso (V a) p)).continuous
       simpa [bad, hab] using hpre
   have hnot (a b : A) : u ∉ bad a b := by
     rintro ⟨hab, hb⟩
-    have ha : (V a).sectionOfIsIso p u ∈ ((V a) : Set T) := by
-      rw [← (V a).range_sectionOfIsIso p]
+    have ha : (AlgebraicGeometry.Scheme.Opens.sectionOfIsIso (V a) p u) ∈ ((V a) : Set T) := by
+      rw [← (AlgebraicGeometry.Scheme.Opens.range_sectionOfIsIso (V a) p)]
       exact ⟨u, rfl⟩
-    refine hsep a b hab ((V a).sectionOfIsIso p u) ha hb ?_
-    rw [← Scheme.Hom.comp_apply, (V a).sectionOfIsIso_comp p]
+    refine hsep a b hab ((AlgebraicGeometry.Scheme.Opens.sectionOfIsIso (V a) p u)) ha hb ?_
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, (AlgebraicGeometry.Scheme.Opens.sectionOfIsIso_comp (V a) p)]
     simp
   refine ⟨⟨(⋃ a : A, ⋃ b : A, bad a b)ᶜ, (isClosed_iUnion_of_finite fun a ↦
     isClosed_iUnion_of_finite (hbadClosed a)).isOpen_compl⟩, fun hm ↦ ?_,
@@ -159,52 +161,52 @@ private theorem exists_open_avoiding_section_images {T U : Scheme.{u}} {A : Type
   exact hnot a b hm
 
 /-- The morphism of base changes induced by the inclusion of an open subscheme of the base. -/
-private def baseChangeRestrict {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Q : Y.Opens) :
+private def baseChangeRestrict {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Q : Y.Opens) :
     pullback f (Q.ι ≫ g) ⟶ pullback f g :=
   (pullbackLeftPullbackSndIso f g Q.ι).inv ≫ pullback.fst (pullback.snd f g) Q.ι
 
-private theorem baseChangeRestrict_fst {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+private theorem baseChangeRestrict_fst {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (Q : Y.Opens) :
     baseChangeRestrict f g Q ≫ pullback.fst f g = pullback.fst f (Q.ι ≫ g) :=
   pullbackLeftPullbackSndIso_inv_fst f g Q.ι
 
-private theorem baseChangeRestrict_snd {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+private theorem baseChangeRestrict_snd {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (Q : Y.Opens) :
     baseChangeRestrict f g Q ≫ pullback.snd f g = pullback.snd f (Q.ι ≫ g) ≫ Q.ι := by
   dsimp only [baseChangeRestrict]
   rw [Category.assoc, pullbackLeftPullbackSndIso_inv_fst_snd]
 
-private theorem baseChangeRestrict_snd_apply {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (Q : Y.Opens) (z : (pullback f (Q.ι ≫ g) : Scheme.{u})) :
+private theorem baseChangeRestrict_snd_apply {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+    (Q : Y.Opens) (z : (pullback f (Q.ι ≫ g) : AlgebraicGeometry.Scheme.{u})) :
     pullback.snd f g (baseChangeRestrict f g Q z) = Q.ι (pullback.snd f (Q.ι ≫ g) z) := by
-  simpa [Scheme.Hom.comp_apply] using congrArg (fun k ↦ k z) (baseChangeRestrict_snd f g Q)
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k ↦ k z) (baseChangeRestrict_snd f g Q)
 
-private theorem baseChangeRestrict_fst_apply {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (Q : Y.Opens) (z : (pullback f (Q.ι ≫ g) : Scheme.{u})) :
+private theorem baseChangeRestrict_fst_apply {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+    (Q : Y.Opens) (z : (pullback f (Q.ι ≫ g) : AlgebraicGeometry.Scheme.{u})) :
     pullback.fst f g (baseChangeRestrict f g Q z) = pullback.fst f (Q.ι ≫ g) z := by
-  rw [← Scheme.Hom.comp_apply, baseChangeRestrict_fst]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, baseChangeRestrict_fst]
 
 /-- Preimages, in the base change over an open subscheme `Q` of the base, of open subschemes
 mapping isomorphically onto the base whose sections over `Q` avoid one another, are pairwise
 disjoint. -/
-private theorem pairwise_disjoint_baseChangeRestrict_preimage {X Y S : Scheme.{u}} (f : X ⟶ S)
+private theorem pairwise_disjoint_baseChangeRestrict_preimage {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (g : Y ⟶ S) (Q : Y.Opens) {A : Type*} (V : A → (pullback f g).Opens)
     (hIso : ∀ a, IsIso ((V a).ι ≫ pullback.snd f g))
     (hQsep : ∀ a b, a ≠ b → ∀ v : Y, v ∈ Q.carrier →
-      (V a).sectionOfIsIso (pullback.snd f g) v ∉ (V b).carrier) :
-    Pairwise (Disjoint on fun a ↦ baseChangeRestrict f g Q ⁻¹ᵁ V a) := by
+      (AlgebraicGeometry.Scheme.Opens.sectionOfIsIso (V a) (pullback.snd f g) v) ∉ (V b).carrier) :
+    _root_.Pairwise (Disjoint on fun a ↦ baseChangeRestrict f g Q ⁻¹ᵁ V a) := by
   intro a b hab
   change Disjoint (baseChangeRestrict f g Q ⁻¹ᵁ V a) (baseChangeRestrict f g Q ⁻¹ᵁ V b)
   rw [← TopologicalSpace.Opens.coe_disjoint]
   refine Set.disjoint_left.mpr fun z haz hbz ↦ ?_
   refine hQsep a b hab (Q.ι (pullback.snd f (Q.ι ≫ g) z)) (pullback.snd f (Q.ι ≫ g) z).property ?_
-  rw [← baseChangeRestrict_snd_apply, (V a).sectionOfIsIso_apply (pullback.snd f g)
-    (TopologicalSpace.Opens.mem_comap.1 haz)]
+  rw [← baseChangeRestrict_snd_apply, (AlgebraicGeometry.Scheme.Opens.sectionOfIsIso_apply (V a) (pullback.snd f g)
+    (TopologicalSpace.Opens.mem_comap.1 haz))]
   exact TopologicalSpace.Opens.mem_comap.1 hbz
 
 /-- An open subscheme of a base change which maps isomorphically onto the base stays isomorphic
 to the base after restricting the base to an open subscheme. -/
-private def copyIso {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Q : Y.Opens)
+private def copyIso {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Q : Y.Opens)
     (V : (pullback f g).Opens) (hV : IsIso (V.ι ≫ pullback.snd f g)) :
     pullback V.ι (pullback.fst (pullback.snd f g) Q.ι) ≅ Q.toScheme :=
   have : IsIso (pullback.snd (V.ι ≫ pullback.snd f g) Q.ι) :=
@@ -212,7 +214,7 @@ private def copyIso {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Q : Y.Open
   pullbackRightPullbackFstIso (pullback.snd f g) Q.ι V.ι ≪≫
     asIso (pullback.snd (V.ι ≫ pullback.snd f g) Q.ι)
 
-private theorem copyIso_hom {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Q : Y.Opens)
+private theorem copyIso_hom {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Q : Y.Opens)
     (V : (pullback f g).Opens) (hV : IsIso (V.ι ≫ pullback.snd f g)) :
     (copyIso f g Q V hV).hom =
       pullback.snd V.ι (pullback.fst (pullback.snd f g) Q.ι) ≫
@@ -221,7 +223,7 @@ private theorem copyIso_hom {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Q 
 
 /-- The comparison morphism between the two descriptions of the preimage of an open subscheme of
 a base change inside the base change over an open subscheme of the base. -/
-private def copyPreimageCompare {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Q : Y.Opens)
+private def copyPreimageCompare {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Q : Y.Opens)
     (V : (pullback f g).Opens) :
     pullback V.ι (baseChangeRestrict f g Q) ⟶
       pullback V.ι (pullback.fst (pullback.snd f g) Q.ι) :=
@@ -230,19 +232,19 @@ private def copyPreimageCompare {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (by rw [Category.comp_id, Category.id_comp])
     (by dsimp only [baseChangeRestrict]; rw [Category.comp_id])
 
-private instance isIso_copyPreimageCompare {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+private instance isIso_copyPreimageCompare {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (Q : Y.Opens) (V : (pullback f g).Opens) : IsIso (copyPreimageCompare f g Q V) := by
   dsimp only [copyPreimageCompare]
   infer_instance
 
 /-- The preimage, in the base change over an open subscheme of the base, of an open subscheme
 mapping isomorphically onto the base is isomorphic to that open subscheme of the base. -/
-private def copyPreimageIso {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Q : Y.Opens)
+private def copyPreimageIso {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Q : Y.Opens)
     (V : (pullback f g).Opens) (hV : IsIso (V.ι ≫ pullback.snd f g)) :
     pullback V.ι (baseChangeRestrict f g Q) ≅ Q.toScheme :=
   asIso (copyPreimageCompare f g Q V) ≪≫ copyIso f g Q V hV
 
-private theorem copyPreimageIso_hom {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Q : Y.Opens)
+private theorem copyPreimageIso_hom {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Q : Y.Opens)
     (V : (pullback f g).Opens) (hV : IsIso (V.ι ≫ pullback.snd f g)) :
     (copyPreimageIso f g Q V hV).hom =
       pullback.snd V.ι (baseChangeRestrict f g Q) ≫ pullback.snd f (Q.ι ≫ g) := by
@@ -258,42 +260,42 @@ private theorem copyPreimageIso_hom {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y �
 
 /-- After restricting the base to an open subscheme, the preimage of an open subscheme of a base
 change which maps isomorphically onto the base again maps isomorphically onto the new base. -/
-private theorem isIso_copyPreimage {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Q : Y.Opens)
+private theorem isIso_copyPreimage {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Q : Y.Opens)
     (V : (pullback f g).Opens) (hV : IsIso (V.ι ≫ pullback.snd f g)) :
     IsIso ((baseChangeRestrict f g Q ⁻¹ᵁ V).ι ≫ pullback.snd f (Q.ι ≫ g)) := by
   have hrange : Set.range (pullback.snd V.ι (baseChangeRestrict f g Q)) =
       Set.range (baseChangeRestrict f g Q ⁻¹ᵁ V).ι := by
-    rw [Scheme.Opens.range_ι]
-    simpa using IsOpenImmersion.range_pullbackSnd V.ι (baseChangeRestrict f g Q)
-  have hfac : (IsOpenImmersion.isoOfRangeEq (pullback.snd V.ι (baseChangeRestrict f g Q))
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
+    simpa using AlgebraicGeometry.IsOpenImmersion.range_pullbackSnd V.ι (baseChangeRestrict f g Q)
+  have hfac : (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (pullback.snd V.ι (baseChangeRestrict f g Q))
       (baseChangeRestrict f g Q ⁻¹ᵁ V).ι hrange).inv ≫
       pullback.snd V.ι (baseChangeRestrict f g Q) = (baseChangeRestrict f g Q ⁻¹ᵁ V).ι :=
-    IsOpenImmersion.isoOfRangeEq_inv_fac _ _ hrange
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_inv_fac _ _ hrange
   rw [← hfac, Category.assoc, ← copyPreimageIso_hom f g Q V hV]
   infer_instance
 
 /-- A point of the fibre of the remainder `W` of a base change lies over the chosen point. -/
-private theorem snd_fiberι_comp_apply {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+private theorem snd_fiberι_comp_apply {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (W : (pullback f g).Opens) (u : Y) (z : (W.ι ≫ pullback.snd f g).fiber u) :
     pullback.snd f g (((W.ι ≫ pullback.snd f g).fiberι u ≫ W.ι) z) = u := by
-  simpa [Scheme.Hom.comp_apply] using (W.ι ≫ pullback.snd f g).apply_fiberι u z
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using (AlgebraicGeometry.Scheme.Hom.apply_fiberι (W.ι ≫ pullback.snd f g) u z)
 
 /-- Shrinking the étale neighbourhood turns open subschemes of the base change which are copies
 of the base and meet nowhere over the distinguished point into genuinely disjoint ones, whose
 complement has a fibre over the distinguished point containing none of the given points. -/
 private theorem exists_etaleNeighborhood_disjointOpenCopies_of_openCopies
-    {X S : Scheme.{u}} {s : S} (f : X ⟶ S) [IsSeparated f] (U : EtaleNeighborhood S s)
+    {X S : AlgebraicGeometry.Scheme.{u}} {s : S} (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f] (U : EtaleNeighborhood S s)
     {ι : Type*} [Finite ι] (x : ι → X) (m : ι → ℕ)
     (V : (Σ i, Fin (m i)) → (pullback f U.toBase).Opens)
     (hIso : ∀ a, IsIso ((V a).ι ≫ pullback.snd f U.toBase))
-    (hsep : ∀ a b, a ≠ b → ∀ z : (pullback f U.toBase : Scheme.{u}),
+    (hsep : ∀ a b, a ≠ b → ∀ z : (pullback f U.toBase : AlgebraicGeometry.Scheme.{u}),
       z ∈ (V a).carrier → z ∈ (V b).carrier → pullback.snd f U.toBase z ≠ U.point)
-    (hcover : ∀ i (z : (pullback f U.toBase : Scheme.{u})),
+    (hcover : ∀ i (z : (pullback f U.toBase : AlgebraicGeometry.Scheme.{u})),
       pullback.snd f U.toBase z = U.point → pullback.fst f U.toBase z = x i →
         ∃ j : Fin (m i), z ∈ (V ⟨i, j⟩).carrier) :
     ∃ (U' : EtaleNeighborhood S s) (W : (pullback f U'.toBase).Opens)
       (V' : (Σ i, Fin (m i)) → (pullback f U'.toBase).Opens),
-      sSup (Set.range V') ⊔ W = ⊤ ∧ Pairwise (Disjoint on V') ∧ (∀ a, Disjoint (V' a) W) ∧
+      sSup (Set.range V') ⊔ W = ⊤ ∧ _root_.Pairwise (Disjoint on V') ∧ (∀ a, Disjoint (V' a) W) ∧
         (∀ a, IsIso ((V' a).ι ≫ pullback.snd f U'.toBase)) ∧
         ∀ (z : (W.ι ≫ pullback.snd f U'.toBase).fiber U'.point) (i : ι),
           ((W.ι ≫ pullback.snd f U'.toBase).fiberι U'.point ≫ W.ι ≫
@@ -305,14 +307,14 @@ private theorem exists_etaleNeighborhood_disjointOpenCopies_of_openCopies
   let g := baseChangeRestrict f U.toBase Q
   let V' : (Σ i, Fin (m i)) → (pullback f (Q.ι ≫ U.toBase)).Opens := fun a ↦ g ⁻¹ᵁ V a
   let W : (pullback f (Q.ι ≫ U.toBase)).Opens := (sSup (Set.range V'))ᶜ
-  have hpairs : Pairwise (Disjoint on V') :=
+  have hpairs : _root_.Pairwise (Disjoint on V') :=
     pairwise_disjoint_baseChangeRestrict_preimage f U.toBase Q V hIso hQsep
   have hdisjoint (a : Σ i, Fin (m i)) : Disjoint (V' a) W :=
     (le_sSup (show V' a ∈ Set.range V' from ⟨a, rfl⟩)).disjoint_compl_right
   have hIso' (a : Σ i, Fin (m i)) :
       IsIso ((V' a).ι ≫ pullback.snd f (Q.ι ≫ U.toBase)) :=
     isIso_copyPreimage f U.toBase Q (V a) (hIso a)
-  have hcover' (i : ι) (z : (pullback f (Q.ι ≫ U.toBase) : Scheme.{u}))
+  have hcover' (i : ι) (z : (pullback f (Q.ι ≫ U.toBase) : AlgebraicGeometry.Scheme.{u}))
       (hz : pullback.snd f (Q.ι ≫ U.toBase) z = u)
       (hzx : pullback.fst f (Q.ι ≫ U.toBase) z = x i) :
       ∃ j : Fin (m i), z ∈ (V' ⟨i, j⟩).carrier := by
@@ -328,25 +330,25 @@ private theorem exists_etaleNeighborhood_disjointOpenCopies_of_openCopies
     exact (Set.disjoint_left.mp (TopologicalSpace.Opens.coe_disjoint.mpr (hdisjoint ⟨i, j⟩)))
       hj ((W.ι ≫ pullback.snd f (Q.ι ≫ U.toBase)).fiberι u z).property
   have hclosedEach (a : Σ i, Fin (m i)) :
-      IsClosed ((V' a) : Set (pullback f (Q.ι ≫ U.toBase) : Scheme.{u})) :=
+      IsClosed ((V' a) : Set (pullback f (Q.ι ≫ U.toBase) : AlgebraicGeometry.Scheme.{u})) :=
     have := hIso' a
-    (V' a).isClosed_of_isIso_ι_comp (pullback.snd f (Q.ι ≫ U.toBase))
+    (AlgebraicGeometry.Scheme.Opens.isClosed_of_isIso_ι_comp (V' a)) (pullback.snd f (Q.ι ≫ U.toBase))
   have htop : sSup (Set.range V') ⊔ W = ⊤ :=
-    (sSup (Set.range V')).sup_compl_eq_top_of_isClosed
-      (TopologicalSpace.Opens.isClosed_sSup_range V' hclosedEach)
+    (TopologicalSpace.Opens.sup_compl_eq_top_of_isClosed (sSup (Set.range V'))
+      (TopologicalSpace.Opens.isClosed_sSup_range V' hclosedEach))
   exact ⟨U.restrict Q hQ, W, V', htop, hpairs, hdisjoint, hIso', hno⟩
 
 /-- The copies produced for a family of points of a single fibre, indexed by the set of values of
 that family rather than by its index type. -/
-private theorem exists_etaleNeighborhood_openCopies_cover_range {X S : Scheme.{u}} (f : X ⟶ S)
+private theorem exists_etaleNeighborhood_openCopies_cover_range {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (n : ℕ) (x : Fin n → X) (s : S) (hx : ∀ i, f (x i) = s)
     (hetale : ∀ i, EtaleAt f (x i)) :
     ∃ (U : EtaleNeighborhood S s) (m : Set.range x → ℕ)
       (V : (Σ i, Fin (m i)) → (pullback f U.toBase).Opens),
       (∀ a, IsIso ((V a).ι ≫ pullback.snd f U.toBase)) ∧
-        (∀ a b, a ≠ b → ∀ z : (pullback f U.toBase : Scheme.{u}),
+        (∀ a b, a ≠ b → ∀ z : (pullback f U.toBase : AlgebraicGeometry.Scheme.{u}),
           z ∈ (V a).carrier → z ∈ (V b).carrier → pullback.snd f U.toBase z ≠ U.point) ∧
-        ∀ i (z : (pullback f U.toBase : Scheme.{u})),
+        ∀ i (z : (pullback f U.toBase : AlgebraicGeometry.Scheme.{u})),
           pullback.snd f U.toBase z = U.point → pullback.fst f U.toBase z = x i →
             ∃ j : Fin (m ⟨x i, ⟨i, rfl⟩⟩), z ∈ (V ⟨⟨x i, ⟨i, rfl⟩⟩, j⟩).carrier := by
   classical
@@ -379,7 +381,7 @@ private lemma heq_fin_cast {n m : ℕ} (h : n = m) (i : Fin n) : Fin.cast h i �
 
 /-- If no point of the fibre of the remainder `W` of a base change maps to one of the points
 `x i`, and these points exhaust the fibre of `f` over `s`, then the fibre of `W` is empty. -/
-private theorem isEmpty_fiber_of_forall_fst_ne {X S : Scheme.{u}} {s : S} (f : X ⟶ S)
+private theorem isEmpty_fiber_of_forall_fst_ne {X S : AlgebraicGeometry.Scheme.{u}} {s : S} (f : X ⟶ S)
     (U : EtaleNeighborhood S s) (W : (pullback f U.toBase).Opens) {ι : Type*} (x : ι → X)
     (hno : ∀ (z : (W.ι ≫ pullback.snd f U.toBase).fiber U.point) (i : ι),
       ((W.ι ≫ pullback.snd f U.toBase).fiberι U.point ≫ W.ι ≫
@@ -387,16 +389,16 @@ private theorem isEmpty_fiber_of_forall_fst_ne {X S : Scheme.{u}} {s : S} (f : X
     (hex : ∀ y : X, f y = s → ∃ i, y = x i) :
     IsEmpty ((W.ι ≫ pullback.snd f U.toBase).fiber U.point) := by
   refine ⟨fun z ↦ ?_⟩
-  let z' : (pullback f U.toBase : Scheme.{u}) :=
+  let z' : (pullback f U.toBase : AlgebraicGeometry.Scheme.{u}) :=
     ((W.ι ≫ pullback.snd f U.toBase).fiberι U.point ≫ W.ι) z
   have hbase : pullback.snd f U.toBase z' = U.point :=
     snd_fiberι_comp_apply f U.toBase W U.point z
   have hpull : f (pullback.fst f U.toBase z') = U.toBase (pullback.snd f U.toBase z') := by
-    simpa only [Scheme.Hom.comp_apply] using
-      congrArg (fun k : (pullback f U.toBase : Scheme.{u}) ⟶ S ↦ k z') pullback.condition
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
+      congrArg (fun k : (pullback f U.toBase : AlgebraicGeometry.Scheme.{u}) ⟶ S ↦ k z') pullback.condition
   rw [hbase] at hpull
   obtain ⟨i, hy⟩ := hex _ (hpull.trans U.map_point)
-  exact hno z i (by simpa [z', Scheme.Hom.comp_apply] using hy)
+  exact hno z i (by simpa [z', AlgebraicGeometry.Scheme.Hom.comp_apply] using hy)
 
 /-- **Stacks Project, Tag 04HM.** After an étale base change, a separated morphism which is étale
 at finitely many points over one point of the base is the disjoint union of copies of the new
@@ -404,11 +406,11 @@ base together with a remainder whose distinguished fibre contains none of those 
 given points exhaust the original fibre, that remaining fibre is empty. -/
 @[stacks 04HM]
 public theorem exists_etaleNeighborhood_disjoint_openCopies_decomposition
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsSeparated f] (n : ℕ) (x : Fin n → X) (s : S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f] (n : ℕ) (x : Fin n → X) (s : S)
     (hx : ∀ i, f (x i) = s) (hetale : ∀ i, EtaleAt f (x i)) :
     ∃ (U : EtaleNeighborhood S s) (W : (pullback f U.toBase).Opens) (m : Fin n → ℕ)
       (V : (Σ i, Fin (m i)) → (pullback f U.toBase).Opens),
-      sSup (Set.range V) ⊔ W = ⊤ ∧ Pairwise (Disjoint on V) ∧ (∀ a, Disjoint (V a) W) ∧
+      sSup (Set.range V) ⊔ W = ⊤ ∧ _root_.Pairwise (Disjoint on V) ∧ (∀ a, Disjoint (V a) W) ∧
         (∀ a, IsIso ((V a).ι ≫ pullback.snd f U.toBase)) ∧
         (∀ (z : (W.ι ≫ pullback.snd f U.toBase).fiber U.point) (i : Fin n),
           ((W.ι ≫ pullback.snd f U.toBase).fiberι U.point ≫ W.ι ≫
@@ -423,7 +425,7 @@ public theorem exists_etaleNeighborhood_disjoint_openCopies_decomposition
   have hptrep (a : α) : pt (rep a) = a := Subtype.ext (hrep a)
   obtain ⟨U₀, m₀, V₀, hIso₀, hsep₀, hcover₀⟩ :=
     exists_etaleNeighborhood_openCopies_cover_range f n x s hx hetale
-  have hcoverα (a : α) (z : (pullback f U₀.toBase : Scheme.{u}))
+  have hcoverα (a : α) (z : (pullback f U₀.toBase : AlgebraicGeometry.Scheme.{u}))
       (hz : pullback.snd f U₀.toBase z = U₀.point)
       (hzx : pullback.fst f U₀.toBase z = a.val) :
       ∃ j : Fin (m₀ a), z ∈ (V₀ ⟨a, j⟩).carrier := by
@@ -468,3 +470,4 @@ public theorem exists_etaleNeighborhood_disjoint_openCopies_decomposition
 end AlgebraicGeometry
 
 end
+end Stacks

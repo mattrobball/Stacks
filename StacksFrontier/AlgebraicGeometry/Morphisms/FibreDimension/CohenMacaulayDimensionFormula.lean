@@ -57,13 +57,15 @@ stalks is identified with the stalk of the scheme-theoretic fibre by
 * [Stacks Project, Tag 04MU](https://stacks.math.columbia.edu/tag/04MU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Adding a fixed value to a supremum of values that are not `⊥` may be done termwise.
 
@@ -98,8 +100,8 @@ private lemma ringKrullDim_ne_bot_of_isLocalRing (R : Type*) [CommRing R] [IsLoc
 local ring of the source is that of the local ring of the target plus that of the local ring of
 the fibre. -/
 @[ega "IV 6.1.2" "more general"]
-private lemma ringKrullDim_stalk_eq_add {X Y : Scheme.{u}} [IsLocallyNoetherian X]
-    [IsLocallyNoetherian Y] (f : X ⟶ Y) [Flat f] (x : X) :
+private lemma ringKrullDim_stalk_eq_add {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] (f : X ⟶ Y) [AlgebraicGeometry.Flat f] (x : X) :
     ringKrullDim (X.presheaf.stalk x) =
       ringKrullDim (Y.presheaf.stalk (f x)) +
         ringKrullDim ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) := by
@@ -107,14 +109,14 @@ private lemma ringKrullDim_stalk_eq_add {X Y : Scheme.{u}} [IsLocallyNoetherian 
   let S := X.presheaf.stalk x
   let : Algebra R S := (f.stalkMap x).hom.toAlgebra
   have : IsLocalHom (algebraMap R S) := inferInstanceAs (IsLocalHom (f.stalkMap x).hom)
-  have h := ringKrullDim_eq_add_ringKrullDim_closedFibre R S (Flat.stalkMap f x)
+  have h := ringKrullDim_eq_add_ringKrullDim_closedFibre R S (AlgebraicGeometry.Flat.stalkMap f x)
   have he := ringKrullDim_eq_of_ringEquiv (quotientStalkEquivFiberStalk f x)
   simpa only [R, S] using
     h.trans (congrArg (fun n : WithBot ℕ∞ ↦ ringKrullDim R + n) he)
 
 /-- The Krull dimension of the local ring of a fibre is unchanged by transporting the base point
 along an equality. -/
-private lemma ringKrullDim_fiber_stalk_cast {X Y : Scheme.{u}} (f : X ⟶ Y) {y y' : Y} (h : y = y')
+private lemma ringKrullDim_fiber_stalk_cast {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {y y' : Y} (h : y = y')
     (z : f.fiber y) :
     ringKrullDim ((f.fiber y).presheaf.stalk z) =
       ringKrullDim ((f.fiber y').presheaf.stalk (h ▸ z)) := by cases h; rfl
@@ -131,8 +133,8 @@ private lemma topologicalKrullDim_eq_topologicalKrullDimAt_of_subset {T : Type*}
 /-- For a surjective flat morphism of relative dimension `d` between nonempty locally Noetherian
 schemes, the dimension of the source is the dimension of the target plus `d`: both are suprema of
 Krull dimensions of local rings, and the local dimension formula compares them termwise. -/
-private theorem topologicalKrullDim_eq_add_of_surjective {X Y : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : X ⟶ Y) [Flat f] [LocallyOfFiniteType f]
+private theorem topologicalKrullDim_eq_add_of_surjective {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f]
     {d : ℕ} (hf : RelativeDimension f d) (hsurj : Function.Surjective f) (hne : Nonempty X) :
     topologicalKrullDim X = topologicalKrullDim Y + (d : WithBot ℕ∞) := by
   have : Nonempty Y := ⟨f hne.some⟩
@@ -184,8 +186,8 @@ private theorem topologicalKrullDim_eq_add_of_surjective {X Y : Scheme.{u}}
 
 This is also the input to the dimension formula for a Cohen-Macaulay morphism. -/
 @[stacks 0AFE]
-public theorem topologicalKrullDimAt_eq_add_of_relativeDimension {X Y : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : X ⟶ Y) [Flat f] [LocallyOfFiniteType f]
+public theorem topologicalKrullDimAt_eq_add_of_relativeDimension {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f]
     {d : ℕ} (hf : RelativeDimension f d) (x : X) :
     topologicalKrullDimAt X x = topologicalKrullDimAt Y (f x) + (d : WithBot ℕ∞) := by
   obtain ⟨⟨Ux, hxUx, hUx, hdimUx⟩, -⟩ := topologicalKrullDimAt_isLeast X x
@@ -196,7 +198,7 @@ public theorem topologicalKrullDimAt_eq_add_of_relativeDimension {X Y : Scheme.{
     exact topologicalKrullDim_eq_topologicalKrullDimAt_of_subset W.is_open' hxW (fun _ hz ↦
         hz.1) hdimUx
   have hopen : IsOpenMap (W.ι ≫ f) :=
-    IsOpenMap.comp (f := W.ι) (g := f) (Scheme.Hom.isOpenMap f) W.ι.isOpenEmbedding.isOpenMap
+    IsOpenMap.comp (f := W.ι) (g := f) (AlgebraicGeometry.Scheme.Hom.isOpenMap f) W.ι.isOpenEmbedding.isOpenMap
   let V : Y.Opens := ⟨Set.range (W.ι ≫ f), hopen.isOpen_range⟩
   have hyV : f x ∈ V := ⟨⟨x, hxW⟩, rfl⟩
   have hdimV : topologicalKrullDim V.toScheme = topologicalKrullDimAt Y (f x) := by
@@ -204,13 +206,13 @@ public theorem topologicalKrullDimAt_eq_add_of_relativeDimension {X Y : Scheme.{
     rintro y ⟨w, rfl⟩
     exact w.property.2
   have hWV : W ≤ f ⁻¹ᵁ V := fun w hw ↦ ⟨⟨w, hw⟩, rfl⟩
-  have hcomp : f.resLE V W hWV ≫ V.ι = W.ι ≫ f := Scheme.Hom.resLE_comp_ι f hWV
+  have hcomp : f.resLE V W hWV ≫ V.ι = W.ι ≫ f := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hWV
   have hsurj : Function.Surjective (f.resLE V W hWV) := by
     intro v
     obtain ⟨w, hw⟩ := v.property
     refine ⟨w, Subtype.ext ?_⟩
     calc V.ι (f.resLE V W hWV w) = (f.resLE V W hWV ≫ V.ι) w :=
-          (Scheme.Hom.comp_apply _ _ w).symm
+          (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ w).symm
       _ = (W.ι ≫ f) w := congrArg (fun k : W.toScheme ⟶ Y ↦ k w) hcomp
       _ = V.ι v := hw
   have hrel : RelativeDimension (f.resLE V W hWV) d :=
@@ -223,16 +225,16 @@ public theorem topologicalKrullDimAt_eq_add_of_relativeDimension {X Y : Scheme.{
 locally Noetherian schemes, the dimension of the source at a point is the dimension of the target
 at its image plus the dimension of the fibre at that point. -/
 @[stacks 0AFG]
-public theorem topologicalKrullDimAt_eq_add_topologicalKrullDimAt_fiber {X Y : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : X ⟶ Y) [LocallyOfFiniteType f]
-    (hfib : ∀ y : Y, IsLocallyNoetherian (f.fiber y))
+public theorem topologicalKrullDimAt_eq_add_topologicalKrullDimAt_fiber {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
+    (hfib : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y))
     (hcm : Scheme.Hom.IsCohenMacaulay f hfib) (x : X) :
     topologicalKrullDimAt X x =
       topologicalKrullDimAt Y (f x) +
         topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) := by
   obtain ⟨hflat, hfibCM⟩ := (isCohenMacaulay_iff_flat_and_fibers f hfib).mp hcm
-  have : Flat f := hflat
-  have : LocallyOfFinitePresentation f := inferInstance
+  have : AlgebraicGeometry.Flat f := hflat
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := inferInstance
   obtain ⟨d, hxU⟩ : ∃ d : ℕ, x ∈ relativeDimensionOpen f hfibCM d :=
     Opens.mem_iSup.mp (by rw [iSup_relativeDimensionOpen f hfibCM]; trivial)
   let U : X.Opens := relativeDimensionOpen f hfibCM d
@@ -247,3 +249,4 @@ public theorem topologicalKrullDimAt_eq_add_topologicalKrullDimAt_fiber {X Y : S
 end AlgebraicGeometry
 
 end
+end Stacks

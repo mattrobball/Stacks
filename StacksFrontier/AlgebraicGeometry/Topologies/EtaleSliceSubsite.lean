@@ -84,7 +84,7 @@ theorem IsEtaleCofinal.isFlatCofinal {J : GrothendieckTopology C} (hJ : IsEtaleC
 /-- Under an étale cofinal topology, every covering sieve is refined by a covering family of
 morphisms lying over étale morphisms of schemes. -/
 theorem IsEtaleCofinal.isRefinableBy {J : GrothendieckTopology C} (hJ : IsEtaleCofinal L J)
-    ⦃U : C⦄ (S : Sieve U) (hS : S ∈ J U) : J.IsRefinableBy (etaleMorphisms.inverseImage L) S := by
+    ⦃U : C⦄ (S : Sieve U) (hS : S ∈ J U) : (CategoryTheory.GrothendieckTopology.IsRefinableBy J (etaleMorphisms.inverseImage L) S) := by
   obtain ⟨E, -, hE, hES, hEJ⟩ := hJ U S hS
   refine ⟨E.presieve₀, fun _ f hf => hES f (Sieve.le_generate _ _ _ hf), ?_, hEJ⟩
   rintro _ _ ⟨i⟩
@@ -162,7 +162,7 @@ theorem exists_isPullback ⦃U V W : EtaleSlice L x⦄ (g : V ⟶ U) (f : W ⟶ 
     ∃ (P : EtaleSlice L x) (a : P ⟶ V) (b : P ⟶ W),
       IsPullback a b g f ∧ IsPullback ((etaleOver L x).ι.map a) ((etaleOver L x).ι.map b)
         ((etaleOver L x).ι.map g) ((etaleOver L x).ι.map f) :=
-  ObjectProperty.exists_isPullback_ι (fun _ _ _ _ _ _ ↦ inferInstance) etaleOver_of_etaleMap g f
+  CategoryTheory.ObjectProperty.exists_isPullback_ι (fun _ _ _ _ _ _ ↦ inferInstance) etaleOver_of_etaleMap g f
     (etaleMap_ι_map g)
 
 variable (L x) in
@@ -200,7 +200,7 @@ section Topology
 `(C/x, J_x)`, in which a family of morphisms covers exactly when its image covers in `C/x`. -/
 abbrev topology (L : C ⥤ Scheme.{u}) (J : GrothendieckTopology C) (x : C) :
     GrothendieckTopology (EtaleSlice L x) :=
-  (etaleOver L x).ι.inheritedTopology (J.over x)
+  (CategoryTheory.Functor.inheritedTopology (etaleOver L x).ι (J.over x))
 
 variable {L} {J : GrothendieckTopology C} (hJ : IsEtaleCofinal L J)
 
@@ -209,17 +209,17 @@ include hJ
 /-- Every covering sieve of the slice is refined by a covering family of morphisms lying over
 étale morphisms. -/
 theorem isRefinableBy_over ⦃V : Over x⦄ (T : Sieve V) (hT : T ∈ (J.over x) V) :
-    (J.over x).IsRefinableBy (etaleMap L x) T :=
-  GrothendieckTopology.isRefinableBy_over J (etaleMorphisms.inverseImage L) x hJ.isRefinableBy T hT
+    (CategoryTheory.GrothendieckTopology.IsRefinableBy (J.over x) (etaleMap L x) T) :=
+  CategoryTheory.GrothendieckTopology.isRefinableBy_over J (etaleMorphisms.inverseImage L) x hJ.isRefinableBy T hT
 
 /-- The inclusion of the small étale site into the slice is cocontinuous. -/
 theorem isCocontinuous_ι : (etaleOver L x).ι.IsCocontinuous (topology L J x) (J.over x) :=
-  ObjectProperty.isCocontinuous_ι_inheritedTopology etaleOver_of_etaleMap (isRefinableBy_over x hJ)
+  CategoryTheory.ObjectProperty.isCocontinuous_ι_inheritedTopology etaleOver_of_etaleMap (isRefinableBy_over x hJ)
 
 /-- The inclusion of the small étale site into the slice is continuous. -/
 theorem isContinuous_ι [HasPullbacks C] [PreservesLimitsOfShape WalkingCospan L] :
     (etaleOver L x).ι.IsContinuous (topology L J x) (J.over x) :=
-  ObjectProperty.isContinuous_ι_inheritedTopology (fun _ _ _ _ _ _ ↦ inferInstance)
+  CategoryTheory.ObjectProperty.isContinuous_ι_inheritedTopology (fun _ _ _ _ _ _ ↦ inferInstance)
     etaleOver_of_etaleMap (isRefinableBy_over x hJ)
 
 /-- A finite family of morphisms of the small étale site covers as soon as its image covers the
@@ -229,8 +229,8 @@ theorem ofArrows_mem_topology {U : EtaleSlice L x} {I : Type*} (V : I → EtaleS
     (hf : Sieve.ofArrows (fun i => (V i).obj) (fun i => (etaleOver L x).ι.map (f i)) ∈
       (J.over x) U.obj) :
     Sieve.ofArrows V f ∈ topology L J x U := by
-  change Sieve.ofArrows V f ∈ (etaleOver L x).ι.inheritedTopology (J.over x) U
-  rw [← ObjectProperty.subcategoryCoverage_toGrothendieck etaleOver_of_etaleMap
+  change Sieve.ofArrows V f ∈ (CategoryTheory.Functor.inheritedTopology (etaleOver L x).ι (J.over x) U)
+  rw [← CategoryTheory.ObjectProperty.subcategoryCoverage_toGrothendieck etaleOver_of_etaleMap
     (isRefinableBy_over x hJ)]
   refine Coverage.Saturate.of U _ ⟨fun _ g ⟨i⟩ => etaleMap_ι_map (f i), ?_⟩
   rwa [Presieve.map_ofArrows]

@@ -62,7 +62,7 @@ the mate calculus that supplies the underived one.
 universe u
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.AlgebraicGeometry.ModuleBaseChange
 

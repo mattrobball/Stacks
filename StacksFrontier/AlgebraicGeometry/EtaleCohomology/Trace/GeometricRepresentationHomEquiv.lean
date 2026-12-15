@@ -76,17 +76,19 @@ and time out.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.EtaleCohomology Stacks.GroupCohomology Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Local
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace
-    X.obj] {Y : Scheme.{u}} (g : Y ⟶ X.obj)
+    X.obj] {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X.obj)
   (y : GeometricPoint Y) (Λ : Type) [Ring Λ] [Finite Λ]
 
 /-- **The morphism to the pulled back representing cover classifying a section of `g⁻¹ℱ_ρ`**:
@@ -277,7 +279,7 @@ theorem pullbackRepresentationEval_add
   have : (finiteTypeContinuousModuleι Λ (EtaleFundamentalGroup X.obj (y.map g)) ⋙
       continuousModuleToModuleCat Λ (EtaleFundamentalGroup X.obj (y.map g))).Additive :=
     ⟨fun {_ _ _ _} => rfl⟩
-  exact Functor.map_add_of_naturality
+  exact CategoryTheory.Functor.map_add_of_naturality
     (representationSheaf B X (y.map g) Λ ⋙ etaleModuleInverseImage.{u, 0} Λ g ⋙
       sheafToPresheaf _ _ ⋙ (evaluation _ _).obj (op U))
     (finiteTypeContinuousModuleι Λ _ ⋙ continuousModuleToModuleCat Λ _)
@@ -350,7 +352,7 @@ end Local
 section Hom
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace
-    X.obj] {Y : Scheme.{u}} (g : Y ⟶ X.obj)
+    X.obj] {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X.obj)
   (y : GeometricPoint Y) (Λ : Type) [Ring Λ] [Finite Λ] (n : ℕ) [NeZero n] [Algebra (ZMod n) Λ]
   (W : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod n)
       (EtaleFundamentalGroup X.obj (y.map g)))
@@ -850,7 +852,7 @@ end Hom
 
 section Count
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (Y : Scheme.{u})
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (Y : AlgebraicGeometry.Scheme.{u})
   (hY : B.Contains Y) [ConnectedSpace Y] (g : Y ⟶ X.obj) (y : GeometricPoint Y) (Λ : Type) [Ring Λ]
   [Finite Λ]
   (n : ℕ) [NeZero n] [Algebra (ZMod n) Λ]
@@ -1012,7 +1014,7 @@ end Count
 
 section GlobalSections
 
-variable {R Λ : Type} [Ring R] [Ring Λ] (ψ : R →+* Λ) (Y : Scheme.{u})
+variable {R Λ : Type} [Ring R] [Ring Λ] (ψ : R →+* Λ) (Y : AlgebraicGeometry.Scheme.{u})
 
 /-- `Γ(res_ψ G) = res_ψ Γ(G)` read at a terminal object `T` is the identity of `G(T)`. -/
 theorem etaleModuleGlobalSectionsRestrictScalars_hom_ΓRes (G : EtaleModules.{u, 0} Λ Y)
@@ -1023,9 +1025,9 @@ theorem etaleModuleGlobalSectionsRestrictScalars_hom_ΓRes (G : EtaleModules.{u,
   have h1 : ((etaleModuleGlobalSectionsRestrictScalars ψ Y).app G).hom ≫
       Sheaf.ΓRes ((etaleModuleRestrictScalars ψ Y).obj G) (op (⊤_ Y.Etale)) =
       (ModuleCat.restrictScalars.{u + 1} ψ).map (Sheaf.ΓRes G (op (⊤_ Y.Etale))) := by
-    rw [← Sheaf.ΓNatIsoSheafSections_hom_app_general terminalIsTerminal
+    rw [← CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general terminalIsTerminal
       ((etaleModuleRestrictScalars ψ Y).obj G),
-      ← Sheaf.ΓNatIsoSheafSections_hom_app_general terminalIsTerminal G]
+      ← CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general terminalIsTerminal G]
     change ((ModuleCat.restrictScalars.{u + 1} ψ).map
         ((Sheaf.ΓNatIsoSheafSections Y.smallEtaleTopology (ModuleCat.{u + 1} Λ)
           terminalIsTerminal).hom.app G) ≫
@@ -1075,13 +1077,13 @@ end GlobalSections
 
 section Geometric
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar))
 
-omit [IsAlgClosed kbar] [Smooth f] [GeometricallyConnected f] in
+omit [IsAlgClosed kbar] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] in
 /-- **The evaluation at `η̄` of a global section of `pr⁻¹ℱ_ρ` on `X_k̄` is its value at `η̄` over
 the final object** (`AlgebraicGeometry.pullbackRepresentationEval`). -/
 theorem geometricGlobalSectionsEval_eq_pullbackRepresentationEval
@@ -1097,14 +1099,14 @@ theorem geometricGlobalSectionsEval_eq_pullbackRepresentationEval
       pullbackRepresentationEval B X (Y := fieldBaseChange (Over.mk f) kbar)
         (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y Λ ρ
-        (U := Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar))) y.hom (Category.comp_id _)
+        (U := AlgebraicGeometry.Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar))) y.hom (Category.comp_id _)
         ((geometricRepresentationRestriction B X f kbar Λ y ρ).ΓRes
-          (op (Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar)))) z) := by
+          (op (AlgebraicGeometry.Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar)))) z) := by
   let := connectedSpace_of_isCurve B X f
   have ht : pullbackRepresentationCoverHom B X (Y := fieldBaseChange (Over.mk f) kbar)
       (fieldBaseChangeObjProj B X f kbar (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y Λ ρ
       ((geometricRepresentationRestriction B X f kbar Λ y ρ).ΓRes
-        (op (Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar)))) z) =
+        (op (AlgebraicGeometry.Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar)))) z) =
       geometricGlobalSectionsCoverEquiv B X f kbar Λ y ρ z :=
     (pullbackRepresentationCoverHom_eq_iff B X
       (Y := fieldBaseChange (Over.mk f) kbar) _ y Λ ρ _ _).2
@@ -1117,16 +1119,16 @@ theorem geometricGlobalSectionsEval_eq_pullbackRepresentationEval
     Subtype.ext (congrArg (y.hom ≫ ·) (Category.id_comp _)).symm
   refine Eq.trans ?_ (pullbackRepresentationEval_def B X (Y := fieldBaseChange (Over.mk f) kbar)
     (fieldBaseChangeObjProj B X f kbar (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y Λ ρ
-    (U := (Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar)))) y.hom
+    (U := (AlgebraicGeometry.Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar)))) y.hom
     (Category.comp_id _) ((geometricRepresentationRestriction B X f kbar Λ y ρ).ΓRes
-      (op (Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar)))) z)).symm
+      (op (AlgebraicGeometry.Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar)))) z)).symm
   rw [ht, hp]
   unfold geometricGlobalSectionsEval
   rfl
 
 variable (n : ℕ) [NeZero n] [Algebra (ZMod n) Λ]
 
-omit [IsAlgClosed kbar] [Smooth f] in
+omit [IsAlgClosed kbar] [AlgebraicGeometry.Smooth f] in
 /-- **`Φ_ρ` on global sections**: for `φ : res_ψ(pr⁻¹ℱ_ρ) ⟶ pr⁻¹ℱ_W` on `X_k̄`, `Φ_ρ(φ)` carries
 the evaluation at `η̄` of a global section `z` to the evaluation at `η̄` of `Γ(φ)(z)`
 (`Stacks.EtaleCohomology.globalSectionsRestrictScalarsAddHom`). -/
@@ -1140,7 +1142,7 @@ theorem pullbackRepresentationHomEquiv_geometricGlobalSectionsEval
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (φ : letI := connectedSpace_of_isCurve B X f
-      ((etaleModuleRestrictScalars (algebraMap (ZMod n) Λ) (pullback f (specAlgebraMap k kbar))).obj
+      ((etaleModuleRestrictScalars (algebraMap (ZMod n) Λ) (Limits.pullback f (specAlgebraMap k kbar))).obj
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj
             ((representationSheaf B X
               (y.map (fieldBaseChangeObjProj B X f kbar
@@ -1174,19 +1176,19 @@ theorem pullbackRepresentationHomEquiv_geometricGlobalSectionsEval
   refine (pullbackRepresentationHomFun_eval B X (Y := fieldBaseChange (Over.mk f) kbar)
     (fieldBaseChangeObjProj B X f kbar
       (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y Λ n W ρ φ
-    (U := (Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar)))) y.hom
+    (U := (AlgebraicGeometry.Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar)))) y.hom
     (Category.comp_id _) ((geometricRepresentationRestriction B X f kbar Λ y ρ).ΓRes
-      (op (Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar)))) z)).trans ?_
+      (op (AlgebraicGeometry.Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar)))) z)).trans ?_
   refine Eq.trans ?_ (geometricGlobalSectionsEval_eq_pullbackRepresentationEval B X f kbar
     (ZMod n) y W
     (globalSectionsRestrictScalarsAddHom (algebraMap (ZMod n) Λ) _ _ _ φ z)).symm
   exact congrArg (pullbackRepresentationEval B X (Y := fieldBaseChange (Over.mk f) kbar)
     (fieldBaseChangeObjProj B X f kbar (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y
-    (ZMod n) W (U := (Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar)))) y.hom
+    (ZMod n) W (U := (AlgebraicGeometry.Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar)))) y.hom
     (Category.comp_id _)) (ΓRes_globalSectionsRestrictScalarsAddHom (algebraMap (ZMod n) Λ) _ _ _ φ
-      (Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar))) z).symm
+      (AlgebraicGeometry.Scheme.Etale.mk (𝟙 (fieldBaseChange (Over.mk f) kbar))) z).symm
 
-omit [IsAlgClosed kbar] [Smooth f] in
+omit [IsAlgClosed kbar] [AlgebraicGeometry.Smooth f] in
 /-- **`Φ_ρ` for geometrically trivial `ρ` and `W`**: `Φ_ρ(φ)(m) = ev_W(Γ(φ)(ev_ρ⁻¹ m))`, where
 `ev : Γ(X_k̄, pr⁻¹ℱ_ρ) ≃ M` is `AlgebraicGeometry.geometricGlobalSectionsTrivialEquivPullback`. -/
 theorem pullbackRepresentationHomEquiv_apply_of_trivial
@@ -1211,7 +1213,7 @@ theorem pullbackRepresentationHomEquiv_apply_of_trivial
           (fieldBaseChangeObjProj B X f kbar
             (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
     (φ : letI := connectedSpace_of_isCurve B X f
-      ((etaleModuleRestrictScalars (algebraMap (ZMod n) Λ) (pullback f (specAlgebraMap k kbar))).obj
+      ((etaleModuleRestrictScalars (algebraMap (ZMod n) Λ) (Limits.pullback f (specAlgebraMap k kbar))).obj
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj
             ((representationSheaf B X
               (y.map (fieldBaseChangeObjProj B X f kbar
@@ -1257,8 +1259,8 @@ end Geometric
 
 section Cyclotomic
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ] [Algebra (ZMod (Fintype.card Λ)) Λ]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar))
@@ -1274,7 +1276,7 @@ def geometricCyclotomicDualHomEquiv (ρ : letI := connectedSpace_of_isCurve B X 
     letI := connectedSpace_fieldBaseChange f kbar
     haveI : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
     ((etaleModuleRestrictScalars (algebraMap (ZMod (Fintype.card Λ)) Λ)
-          (pullback f (specAlgebraMap k kbar))).obj
+          (Limits.pullback f (specAlgebraMap k kbar))).obj
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj
             ((representationSheaf B X
               (y.map (fieldBaseChangeObjProj B X f kbar
@@ -1295,7 +1297,7 @@ def geometricCyclotomicDualHomEquiv (ρ : letI := connectedSpace_of_isCurve B X 
       (Fintype.card Λ)
     (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ)) ρ
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- `AlgebraicGeometry.geometricCyclotomicDualHomEquiv` is
 `AlgebraicGeometry.pullbackRepresentationHomEquiv`. -/
 theorem geometricCyclotomicDualHomEquiv_eq (ρ : letI := connectedSpace_of_isCurve B X f
@@ -1305,7 +1307,7 @@ theorem geometricCyclotomicDualHomEquiv_eq (ρ : letI := connectedSpace_of_isCur
     (φ : letI := connectedSpace_of_isCurve B X f
       haveI : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
       ((etaleModuleRestrictScalars (algebraMap (ZMod (Fintype.card Λ)) Λ)
-          (pullback f (specAlgebraMap k kbar))).obj
+          (Limits.pullback f (specAlgebraMap k kbar))).obj
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj
             ((representationSheaf B X
               (y.map (fieldBaseChangeObjProj B X f kbar
@@ -1327,7 +1329,7 @@ theorem geometricCyclotomicDualHomEquiv_eq (ρ : letI := connectedSpace_of_isCur
         (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ)) ρ φ :=
   rfl
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- **`Φ_ρ` with values in `Hom_{π₁(X_k̄)}(M, μ_n)` is natural in `ρ`.** -/
 theorem geometricCyclotomicDualHomEquiv_naturality
     {ρ ρ' : letI := connectedSpace_of_isCurve B X f
@@ -1337,7 +1339,7 @@ theorem geometricCyclotomicDualHomEquiv_naturality
     (φ' : letI := connectedSpace_of_isCurve B X f
       haveI : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
       ((etaleModuleRestrictScalars (algebraMap (ZMod (Fintype.card Λ)) Λ)
-          (pullback f (specAlgebraMap k kbar))).obj
+          (Limits.pullback f (specAlgebraMap k kbar))).obj
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj
             ((representationSheaf B X
               (y.map (fieldBaseChangeObjProj B X f kbar
@@ -1353,7 +1355,7 @@ theorem geometricCyclotomicDualHomEquiv_naturality
     haveI : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
     geometricCyclotomicDualHomEquiv B X f kbar Λ y ρ
         ((etaleModuleRestrictScalars (algebraMap (ZMod (Fintype.card Λ)) Λ)
-          (pullback f (specAlgebraMap k kbar))).map
+          (Limits.pullback f (specAlgebraMap k kbar))).map
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).map
             ((representationSheaf B X
               (y.map (fieldBaseChangeObjProj B X f kbar
@@ -1372,3 +1374,4 @@ theorem geometricCyclotomicDualHomEquiv_naturality
 end Cyclotomic
 
 end AlgebraicGeometry
+end Stacks

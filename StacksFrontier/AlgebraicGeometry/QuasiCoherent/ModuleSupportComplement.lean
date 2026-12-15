@@ -36,19 +36,21 @@ sheaf of ideals on a quasi-compact scheme is quasi-compact ([Stacks, Tag 01PH], 
 * [Stacks Project, Lemma 28.25.1 (Tag 01PH)](https://stacks.math.columbia.edu/tag/01PH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The support of a sheaf of modules and its complement -/
 
 section Support
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The support of a sheaf of modules**, as the set of points at which the stalk of the
 underlying sheaf of abelian groups is nonzero.  This is the subset
@@ -56,7 +58,7 @@ underlying sheaf of abelian groups is nonzero.  This is the subset
 `E` in `supportSet F`, and `AlgebraicGeometry.quasicoherentSupportedOn X (supportSet F)` is the
 Serre subcategory of quasi-coherent modules supported there. -/
 def supportSet (M : X.Modules) : Set X :=
-  {x : X | ∃ a : ((Scheme.Modules.toPresheaf X).obj M).stalk x, a ≠ 0}
+  {x : X | ∃ a : ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).obj M).stalk x, a ≠ 0}
 
 /-- Support containment in the support of `F` is membership in the Serre subcategory of modules
 supported on `AlgebraicGeometry.supportSet F`.  Both sides are the same term. -/
@@ -107,3 +109,4 @@ end Support
 end AlgebraicGeometry
 
 end
+end Stacks

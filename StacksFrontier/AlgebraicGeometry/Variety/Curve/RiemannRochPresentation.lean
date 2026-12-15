@@ -45,21 +45,23 @@ class component rule assigns to `C(ξ)`.
 * [Stacks Project, Tag 02QU](https://stacks.math.columbia.edu/tag/02QU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Stacks.Chow Stacks.AlgebraicGeometry.ComponentDegrees
+open _root_.CategoryTheory _root_.TopologicalSpace Stacks.Chow Stacks.AlgebraicGeometry.ComponentDegrees
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
 
 /-- The reduced closed subscheme on the closure of a one-dimensional generic point of `X` has
 delta-dimension one over `Stacks.Chow.fieldChowSituation k`. -/
 theorem schemeDeltaDimension_vanishingIdeal_closure_eq_one {x : X} (hx : x ∈ genericPointsOne X) :
     schemeDeltaDimension (fieldChowSituation k)
-      ((Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subschemeι ≫ p) =
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subschemeι ≫ p) =
       ((1 : ℤ) : EInt) := by
   have := Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
   rw [schemeDeltaDimension_eq_genericPoint, relativeDimension_comp_closedImmersion,
@@ -75,12 +77,12 @@ indicator of `z`. -/
 theorem cycleAssociatedToClosedSubscheme_vanishingIdeal_closure_apply
     {z : X} (hz : z ∈ genericPointsOne X) (y : X) :
     (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
-        (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({z} : Set X))).subschemeι 1).val
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({z} : Set X))).subschemeι 1).val
         y =
       if y = z then 1 else 0 := by
   classical
   have := Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure z
-  set I := Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({z} : Set X))
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({z} : Set X))
   have hgen : genericPoint I.subscheme ∈ genericPoints I.subscheme :=
     Stacks.Chow.genericPoint_mem_genericPoints I.subscheme
   have hzgen : I.subschemeι (genericPoint I.subscheme) = z :=
@@ -108,9 +110,9 @@ the one-cycles of the reduced closed subschemes on the closures of the points of
 theorem cycleAssociatedToClosedSubscheme_id_eq_finsum
     [Finite (genericPointsOne X)] (x : X) :
     (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p (𝟙 X) 1).val x =
-      ∑ᶠ ξ : genericPointsOne X, (componentMultiplicity X ξ : ℤ) *
+      ∑ᶠ ξ : genericPointsOne X, (ComponentDegrees.componentMultiplicity X ξ : ℤ) *
         (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
-          (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.val} : Set X))).subschemeι
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.val} : Set X))).subschemeι
           1).val x := by
   classical
   have := Fintype.ofFinite (genericPointsOne X)
@@ -135,11 +137,11 @@ theorem curveDegree_eq_curveChernDegree_of_genericPointsOne (hdim : topologicalK
     (chern : FirstChernComponentCycleRule (fieldChowSituation k) p 0)
     (d : genericPointsOne X → ℤ)
     (hcomponents : curveDegree k p hdim E r =
-      ∑ᶠ ξ : genericPointsOne X, (componentMultiplicity X ξ : ℤ) * d ξ)
+      ∑ᶠ ξ : genericPointsOne X, (ComponentDegrees.componentMultiplicity X ξ : ℤ) * d ξ)
     (hintegral : ∀ ξ : genericPointsOne X, d ξ =
       cycleDegree (fieldChowSituation k) p (IsLocalRing.closedPoint k)
         (firstChernComponentCycle (fieldChowSituation k) p 0 chern
-          (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.val} : Set X)))
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.val} : Set X)))
           (Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure ξ.val)
           (schemeDeltaDimension_vanishingIdeal_closure_eq_one k p ξ.property))) :
     curveDegree k p hdim E r = curveChernDegree k p hdim chern := by
@@ -147,10 +149,10 @@ theorem curveDegree_eq_curveChernDegree_of_genericPointsOne (hdim : topologicalK
     (finite_genericPointsOne_of_isProper k p).fintype
   refine curveDegree_eq_curveChernDegree k p hdim E r chern
     (fun ξ : genericPointsOne X =>
-      Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.val} : Set X)))
+      AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.val} : Set X)))
     (fun ξ => Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure ξ.val)
     (fun ξ => schemeDeltaDimension_vanishingIdeal_closure_eq_one k p ξ.property)
-    (fun ξ => (componentMultiplicity X ξ : ℤ))
+    (fun ξ => (ComponentDegrees.componentMultiplicity X ξ : ℤ))
     (cycleAssociatedToClosedSubscheme_id_eq_finsum k p) d ?_ hintegral
   rwa [finsum_eq_sum_of_fintype] at hcomponents
 
@@ -162,11 +164,11 @@ theorem curveDegree_eq_curveChernDegreeOfModule_of_genericPointsOne
     (chern : ChernClassCycleRule (fieldChowSituation k) r)
     (d : genericPointsOne X → ℤ)
     (hcomponents : curveDegree k p hdim E r =
-      ∑ᶠ ξ : genericPointsOne X, (componentMultiplicity X ξ : ℤ) * d ξ)
+      ∑ᶠ ξ : genericPointsOne X, (ComponentDegrees.componentMultiplicity X ξ : ℤ) * d ξ)
     (hintegral : ∀ ξ : genericPointsOne X, d ξ =
       cycleDegree (fieldChowSituation k) p (IsLocalRing.closedPoint k)
         (firstChernComponentCycle (fieldChowSituation k) p 0 (curveFirstChernRule k p E r chern)
-          (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.val} : Set X)))
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.val} : Set X)))
           (Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure ξ.val)
           (schemeDeltaDimension_vanishingIdeal_closure_eq_one k p ξ.property))) :
     curveDegree k p hdim E r = curveChernDegreeOfModule k p hdim E r chern :=
@@ -185,7 +187,7 @@ theorem curveDegree_eq_curveChernDegree_of_componentDegree (hdim : topologicalKr
     (hintegral : ∀ ξ : genericPointsOne X, componentDegree k p hdim E r ξ =
       cycleDegree (fieldChowSituation k) p (IsLocalRing.closedPoint k)
         (firstChernComponentCycle (fieldChowSituation k) p 0 chern
-          (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.val} : Set X)))
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.val} : Set X)))
           (Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure ξ.val)
           (schemeDeltaDimension_vanishingIdeal_closure_eq_one k p ξ.property))) :
     curveDegree k p hdim E r = curveChernDegree k p hdim chern :=
@@ -203,7 +205,7 @@ theorem curveDegree_eq_curveChernDegreeOfModule_of_componentDegree
     (hintegral : ∀ ξ : genericPointsOne X, componentDegree k p hdim E r ξ =
       cycleDegree (fieldChowSituation k) p (IsLocalRing.closedPoint k)
         (firstChernComponentCycle (fieldChowSituation k) p 0 (curveFirstChernRule k p E r chern)
-          (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.val} : Set X)))
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.val} : Set X)))
           (Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure ξ.val)
           (schemeDeltaDimension_vanishingIdeal_closure_eq_one k p ξ.property))) :
     curveDegree k p hdim E r = curveChernDegreeOfModule k p hdim E r chern :=
@@ -213,3 +215,4 @@ theorem curveDegree_eq_curveChernDegreeOfModule_of_componentDegree
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -138,13 +138,14 @@ still supply it.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 open Stacks.Cohomology.AffineBase
 open Stacks.AlgebraicGeometry.ProperCohomologyFinite
 
@@ -229,21 +230,21 @@ isomorphism as a weak Serre class ([Stacks, Tag 01BY] (5)); `A`-finiteness of it
 `moduleFinite_cohomology_ringBase_coproduct` above, in place of the field-base
 `AlgebraicGeometry.finiteDimensional_cohomologyOverField_coproduct`. -/
 theorem exists_isCoherent_and_forall_moduleFinite_and_epi_of_epi_coproduct
-    (hTcoh : ∀ a : ι, SheafOfModules.IsCoherent (T a))
+    (hTcoh : ∀ a : ι, Root.SheafOfModules.IsCoherent (T a))
     (hTfin : ∀ (a : ι) (n : ℕ), Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj (T a))))
     (G : X.Modules)
     (hG : ∃ (r : ℕ) (d : Fin r → ι), ∃ φ : (∐ fun j => T (d j)) ⟶ G, Epi φ) :
-    ∃ E : X.Modules, SheafOfModules.IsCoherent E ∧
+    ∃ E : X.Modules, Root.SheafOfModules.IsCoherent E ∧
       (∀ n : ℕ, Module.Finite A
         ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
           (((moduleGlobalSections X).rightDerived n).obj E))) ∧ ∃ φ : E ⟶ G, Epi φ := by
   obtain ⟨r, d, φ, hφ⟩ := hG
   refine ⟨∐ fun j => T (d j), ?_, ?_, φ, hφ⟩
   · have hb := SheafOfModules.isCoherent_biproduct (fun j => T (d j)) fun j => hTcoh (d j)
-    let P : ObjectProperty X.Modules := fun M => SheafOfModules.IsCoherent M
-    let _ : P.IsWeakSerreClass := _root_.SheafOfModules.coherentModules_isWeakSerreClass
+    let P : ObjectProperty X.Modules := fun M => Root.SheafOfModules.IsCoherent M
+    let _ : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) := Root.SheafOfModules.coherentModules_isWeakSerreClass
     exact P.prop_of_iso (biproduct.isoCoproduct (fun j => T (d j))) hb
   · exact fun n => moduleFinite_cohomology_ringBase_coproduct A f (fun j => T (d j)) n
       fun j => hTfin (d j) n
@@ -251,14 +252,14 @@ theorem exists_isCoherent_and_forall_moduleFinite_and_epi_of_epi_coproduct
 /-- The resolving-module hypothesis, for every coherent `𝒢`, from a generating family of
 coproducts. -/
 private theorem forall_exists_isCoherent_and_forall_moduleFinite_and_epi_of_epi_coproduct
-    (hTcoh : ∀ a : ι, SheafOfModules.IsCoherent (T a))
+    (hTcoh : ∀ a : ι, Root.SheafOfModules.IsCoherent (T a))
     (hTfin : ∀ (a : ι) (n : ℕ), Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj (T a))))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∃ (r : ℕ) (d : Fin r → ι), ∃ φ : (∐ fun j => T (d j)) ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ E : X.Modules, SheafOfModules.IsCoherent E ∧
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ E : X.Modules, Root.SheafOfModules.IsCoherent E ∧
         (∀ n : ℕ, Module.Finite A
           ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
             (((moduleGlobalSections X).rightDerived n).obj E))) ∧ ∃ φ : E ⟶ G, Epi φ :=
@@ -273,16 +274,16 @@ ring-base analogue of
 `AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_of_epi_coproduct_of_le`. -/
 theorem forall_moduleFinite_cohomology_ringBase_of_epi_coproduct_of_le [IsNoetherianRing A]
     (N : ℕ)
-    (hN : ∀ G : X.Modules, SheafOfModules.IsCoherent G → ∀ n : ℕ, N ≤ n → Module.Finite A
+    (hN : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, N ≤ n → Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj G)))
-    (hTcoh : ∀ a : ι, SheafOfModules.IsCoherent (T a))
+    (hTcoh : ∀ a : ι, Root.SheafOfModules.IsCoherent (T a))
     (hTfin : ∀ (a : ι) (n : ℕ), Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj (T a))))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∃ (r : ℕ) (d : Fin r → ι), ∃ φ : (∐ fun j => T (d j)) ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj G)) :=
   forall_moduleFinite_cohomology_ringBase_of_exists_epi_of_le A f N hN
@@ -307,13 +308,13 @@ The vanishing degree is supplied by
 only properness, and a coherent module is quasi-coherent by [Stacks, Tag 01BW]. -/
 theorem forall_moduleFinite_cohomology_ringBase_of_epi_coproduct [IsNoetherianRing A]
     [IsProper f]
-    (hTcoh : ∀ a : ι, SheafOfModules.IsCoherent (T a))
+    (hTcoh : ∀ a : ι, Root.SheafOfModules.IsCoherent (T a))
     (hTfin : ∀ (a : ι) (n : ℕ), Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj (T a))))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∃ (r : ℕ) (d : Fin r → ι), ∃ φ : (∐ fun j => T (d j)) ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj G)) :=
   forall_moduleFinite_cohomology_ringBase_of_exists_epi A f
@@ -328,15 +329,15 @@ that the tagged statements and the dévissage development use; the crossing is
 `AlgebraicGeometry.moduleFinitePlus_cohomology_ringBase_iff`. -/
 theorem forall_moduleFinitePlus_cohomology_ringBase_of_epi_coproduct [IsNoetherianRing A]
     [IsProper f]
-    (hTcoh : ∀ a : ι, SheafOfModules.IsCoherent (T a))
+    (hTcoh : ∀ a : ι, Root.SheafOfModules.IsCoherent (T a))
     (hTfin : ∀ (a : ι) (n : ℕ), Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-        (((moduleGlobalSections X).rightDerivedPlus (n : ℤ)).obj (T a))))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+        (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections X) (n : ℤ))).obj (T a))))
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∃ (r : ℕ) (d : Fin r → ι), ∃ φ : (∐ fun j => T (d j)) ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-        (((moduleGlobalSections X).rightDerivedPlus (n : ℤ)).obj G)) := by
+        (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections X) (n : ℤ))).obj G)) := by
   intro G hG n
   refine (moduleFinitePlus_cohomology_ringBase_iff A f G n).2 ?_
   exact forall_moduleFinite_cohomology_ringBase_of_epi_coproduct A f T hTcoh
@@ -350,14 +351,14 @@ Coherence of `Rⁿ f_* ℱ` for every coherent `ℱ`, because over a Noetherian 
 (`Stacks.AlgebraicGeometry.ProperCohomologyFinite.moduleFinite_cohomology_ringBase_iff_isCoherent`)
 so the two tags are one obligation over an affine base and the family of twists discharges it. -/
 theorem forall_isCoherent_rightDerived_of_epi_coproduct [IsNoetherianRing A] [IsProper f]
-    (hTcoh : ∀ a : ι, SheafOfModules.IsCoherent (T a))
+    (hTcoh : ∀ a : ι, Root.SheafOfModules.IsCoherent (T a))
     (hTfin : ∀ (a : ι) (n : ℕ), Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj (T a))))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∃ (r : ℕ) (d : Fin r → ι), ∃ φ : (∐ fun j => T (d j)) ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∀ n : ℕ, (((Scheme.Modules.pushforward f).rightDerived n).obj G).IsCoherent :=
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∀ n : ℕ, (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived n).obj G)) :=
   forall_isCoherent_rightDerived_of_exists_epi A f
     (forall_exists_isCoherent_and_forall_moduleFinite_and_epi_of_epi_coproduct
       A f T hTcoh hTfin hgen)
@@ -366,14 +367,14 @@ theorem forall_isCoherent_rightDerived_of_epi_coproduct [IsNoetherianRing A] [Is
 the `ℤ`-indexed spelling.** The previous theorem transported along
 `Stacks.DerivedIndexing.rightDerivedIso` for the pushforward functor. -/
 theorem forall_isCoherent_rightDerivedPlus_of_epi_coproduct [IsNoetherianRing A] [IsProper f]
-    (hTcoh : ∀ a : ι, SheafOfModules.IsCoherent (T a))
+    (hTcoh : ∀ a : ι, Root.SheafOfModules.IsCoherent (T a))
     (hTfin : ∀ (a : ι) (n : ℕ), Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj (T a))))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∃ (r : ℕ) (d : Fin r → ι), ∃ φ : (∐ fun j => T (d j)) ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∀ n : ℕ, (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj G).IsCoherent := by
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∀ n : ℕ, (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj G)) := by
   intro G hG n
   have := forall_isCoherent_rightDerived_of_epi_coproduct A f T hTcoh hTfin hgen G hG n
   exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
@@ -394,20 +395,20 @@ of their cohomology is [Stacks, Tag 01XT], which is absent. What it establishes 
 consistent, and that it holds wherever the conclusion does. The ring-base analogue of
 `AlgebraicGeometry.exists_coproduct_family_of_forall_finiteDimensional`. -/
 theorem exists_coproduct_family_of_forall_moduleFinite
-    (h : ∀ G : X.Modules, SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
+    (h : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj G))) :
     ∃ (J : Type (u + 1)) (S : J → X.Modules),
-      (∀ a : J, SheafOfModules.IsCoherent (S a)) ∧
+      (∀ a : J, Root.SheafOfModules.IsCoherent (S a)) ∧
       (∀ (a : J) (n : ℕ), Module.Finite A
         ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
           (((moduleGlobalSections X).rightDerived n).obj (S a)))) ∧
-      ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+      ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
         ∃ (r : ℕ) (d : Fin r → J), ∃ φ : (∐ fun j => S (d j)) ⟶ G, Epi φ := by
-  refine ⟨{G : X.Modules // SheafOfModules.IsCoherent G}, Subtype.val, fun a => a.property,
+  refine ⟨{G : X.Modules // Root.SheafOfModules.IsCoherent G}, Subtype.val, fun a => a.property,
     fun a n => h a.val a.property n, fun G hG => ⟨1, fun _ => ⟨G, hG⟩,
-      Sigma.desc fun _ => 𝟙 G, ?_⟩⟩
-  have : IsSplitEpi (Sigma.desc fun _ : Fin 1 => 𝟙 G) :=
+      Limits.Sigma.desc fun _ => 𝟙 G, ?_⟩⟩
+  have : IsSplitEpi (Limits.Sigma.desc fun _ : Fin 1 => 𝟙 G) :=
     IsSplitEpi.mk' ⟨Sigma.ι (fun _ : Fin 1 => G) 0, by simp⟩
   infer_instance
 
@@ -439,11 +440,11 @@ theorem isFiniteType_rightDerived_of_forall_epi_coproduct_ringBase {Y Z : Scheme
     (hfam : ∀ (B : Type u) [CommRing B], IsNoetherianRing B → ∀ (X₀ : Scheme.{u})
       (g₀ : X₀ ⟶ Spec (.of B)), IsProper g₀ →
       ∃ (κ : Type u) (S : κ → X₀.Modules),
-        (∀ a : κ, SheafOfModules.IsCoherent (S a)) ∧
+        (∀ a : κ, Root.SheafOfModules.IsCoherent (S a)) ∧
         (∀ (a : κ) (n : ℕ), Module.Finite B
           ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of B)).inv ≫ g₀.appTop).hom).obj
             (((moduleGlobalSections X₀).rightDerived n).obj (S a)))) ∧
-        ∀ G : X₀.Modules, SheafOfModules.IsCoherent G →
+        ∀ G : X₀.Modules, Root.SheafOfModules.IsCoherent G →
           ∃ (r : ℕ) (c : Fin r → κ), ∃ φ : (∐ fun j => S (c j)) ⟶ G, Epi φ) :
     (((Scheme.Modules.pushforward g).rightDerived e).obj F).IsFiniteType :=
   isFiniteType_rightDerived_of_forall_exists_epi_ringBase g F e (by
@@ -457,3 +458,4 @@ theorem isFiniteType_rightDerived_of_forall_epi_coproduct_ringBase {Y Z : Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

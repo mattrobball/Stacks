@@ -109,9 +109,10 @@ consumes it directly.
 * [Stacks Project, Tag 05W6](https://stacks.math.columbia.edu/tag/05W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -176,8 +177,9 @@ theorem isPullback_kernelPair_diagonal {C : Type u} [Category.{v} C] [HasPullbac
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Stacks 03HK: the relative diagonal is a representable monomorphism -/
@@ -191,7 +193,7 @@ It is the base change of the absolute diagonal of the source along `X ×_Y X ⟶
 part (2) of [Stacks Project, Tag 02X4]. Algebraicity of the target is not needed. -/
 @[stacks 03HK "representable and a monomorphism"]
 theorem monomorphisms_diagonal (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y) :
-    (MorphismProperty.inverseImage (MorphismProperty.monomorphisms Scheme.{u})
+    (MorphismProperty.inverseImage (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.diagonal f) :=
   presheaf_of_isPullback B S hS (isPullback_pullbackDiagonal_diag B S hS f)
     (monomorphisms_diag_of_representable B S hS hX.diagonal_representable)
@@ -203,7 +205,7 @@ type. This is part (1) of [Stacks Project, Tag 02X4] transported along
 @[stacks 03HK "locally of finite type"]
 theorem locallyOfFiniteType_diagonal (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.diagonal f) :=
   presheaf_of_isPullback B S hS (isPullback_pullbackDiagonal_diag B S hS f)
     (presheaf_locallyOfFiniteType_diag B S hS X hX)
@@ -215,7 +217,7 @@ morphism of algebraic spaces over `S` is a separated morphism of schemes. This i
 @[stacks 03HK "separated"]
 theorem isSeparated_diagonal (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.diagonal f) :=
   presheaf_of_isPullback B S hS (isPullback_pullbackDiagonal_diag B S hS f)
     (isSeparated_diag_of_representable B S hS hX.diagonal_representable)
@@ -227,8 +229,8 @@ transported along `AlgebraicGeometry.isPullback_pullbackDiagonal_diag`. -/
 @[stacks 03HK "locally quasi-finite"]
 theorem locallyQuasiFinite_diagonal (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y) :
     (MorphismProperty.inverseImage
-      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.diagonal f) :=
   presheaf_of_isPullback B S hS (isPullback_pullbackDiagonal_diag B S hS f)
     (presheaf_locallyQuasiFinite_diag B S hS X hX)
@@ -250,20 +252,20 @@ private theorem exists_etale_chart_over_target
     ∃ (V U : BigFppfOver B S hS) (ψ : yoneda.obj V ⟶ Y) (m : U ⟶ V)
       (p : yoneda.obj U ⟶ pullback f ψ),
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf ψ ∧
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf ψ ∧
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (p ≫ pullback.fst f ψ) ∧
       p ≫ pullback.snd f ψ = yoneda.map m ∧
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p ∧
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p := by
   obtain ⟨V, ψ, hψs, hψe⟩ := hY.exists_atlas
   obtain ⟨U₀, q₀, hq₀s, hq₀e⟩ := hX.exists_atlas
@@ -287,7 +289,7 @@ private theorem exists_etale_chart_over_target
   exact etale_comp_of_scheme B S hS _ q₀ (hψe.property (q₀ ≫ f) _ _ sqU) hq₀e
 
 /-- A morphism of schemes which is a monomorphism and étale is an open immersion. -/
-private theorem isOpenImmersion_of_mono_of_etale {M N : Scheme.{u}} (g : M ⟶ N) [Mono g]
+private theorem isOpenImmersion_of_mono_of_etale {M N : AlgebraicGeometry.Scheme.{u}} (g : M ⟶ N) [Mono g]
     [AlgebraicGeometry.Etale g] : AlgebraicGeometry.IsOpenImmersion g := by
   have : AlgebraicGeometry.UniversallyInjective g ∧ AlgebraicGeometry.Etale g :=
     ⟨inferInstance, inferInstance⟩
@@ -328,7 +330,7 @@ private theorem exists_isPullback_kernelPair_diagonal_yoneda
       = (yoneda.map (pullback.snd m m) ≫ p ≫ pullback.fst f ψ) ≫ f := by
     rw [hside, hside, hpsnd, ← Functor.map_comp, ← Functor.map_comp,
       pullback.condition (f := m) (g := m)]
-  refine ⟨hkm, hθ, isPullback_kernelPair_diagonal (f := f) (ψ := ψ) (p := p) rfl hpsnd sqR
+  refine ⟨hkm, hθ, CategoryTheory.Limits.isPullback_kernelPair_diagonal (f := f) (ψ := ψ) (p := p) rfl hpsnd sqR
     (yoneda.map_isPullback (IsPullback.of_hasPullback m m)) ?_ ?_
     (pullback.lift_fst _ _ hθ) (pullback.lift_snd _ _ hθ)⟩
   · rw [← Functor.map_comp, pullback.lift_fst]
@@ -349,7 +351,7 @@ theorem presheaf_etale_diagonal_of_isUnramified
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : IsUnramified B S hS f) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.diagonal f) := by
   obtain ⟨V, U, ψ, m, p, hψs, hψe, hqe, hpsnd, hps, hpe⟩ :=
     exists_etale_chart_over_target B S hS hX hY f
@@ -461,9 +463,9 @@ theorem presheaf_etale_diagonal_of_isUnramified
     rw [Functor.map_comp, Functor.map_comp]
     infer_instance
   · have hri : MorphismProperty.RespectsIso
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
-        (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}))
+        (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     refine property_of_isPullback_of_isPullback B S hS
       (hrepΔ.isPullback (yoneda.map (c₂ ≫ c₁ ≫ c₀) ≫ g)) sqL ?_
     exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Etale.{u})
@@ -490,7 +492,7 @@ theorem isOpenImmersion_diagonal_of_isUnramified
     (hf : IsUnramified B S hS f) :
     IsOpenImmersion B S hS (pullback.diagonal f) := by
   have hmono : (MorphismProperty.inverseImage
-      (MorphismProperty.monomorphisms Scheme.{u})
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.diagonal f) :=
     monomorphisms_diagonal B S hS hX f
   have hetale := presheaf_etale_diagonal_of_isUnramified B S hS hX hY f hf
@@ -555,8 +557,8 @@ theorem isUnramified_of_isOpenImmersion_diagonal (f : X ⟶ Y)
         (BigFppfOver.toScheme B S hS).map α₁) := by
       rw [← Functor.map_comp, hd₁, CategoryTheory.Functor.map_id]; infer_instance
     exact MorphismProperty.of_postcomp
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (W' := (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (W' := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       ((BigFppfOver.toScheme B S hS).map d) ((BigFppfOver.toScheme B S hS).map α₁) hα₁E h₁
   have hdOI : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map d) := by
     have : Mono ((BigFppfOver.toScheme B S hS).map d) :=
@@ -595,7 +597,7 @@ theorem isUnramified_of_isOpenImmersion_diagonal (f : X ⟶ Y)
     IsPullback.of_horiz_isIso_mono ⟨by rw [Category.id_comp, ← Functor.map_comp, hσe]⟩
   have hσOI : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map σ) :=
     MorphismProperty.of_isPullback
-      (P := (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})) sqσ hdOI
+      (P := (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) sqσ hdOI
   -- Assemble, and transport to the diagonal of the scheme morphism.
   have hσk : σ ≫ Limits.pullback.lift ρ₁ ρ₂ hρh = Limits.pullback.diagonal h := by
     refine Limits.pullback.hom_ext ?_ ?_
@@ -629,7 +631,7 @@ This instantiates the universally quantified condition
 so that the two comparisons between a diagonal and the image of a diagonal — under
 `CategoryTheory.yoneda` and under `AlgebraicGeometry.BigFppfOver.toScheme` — are made once. -/
 theorem map_pullbackDiagonal_of_presheaf_pullbackDiagonal
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
     (hf : yoneda.relativelyRepresentable f)
     (hΔ : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf
@@ -674,3 +676,4 @@ theorem map_pullbackDiagonal_of_presheaf_pullbackDiagonal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

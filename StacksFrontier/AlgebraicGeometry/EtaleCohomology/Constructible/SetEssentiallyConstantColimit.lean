@@ -30,13 +30,15 @@ sheaves of quasi-compact quasi-separated schemes, and discharges that hypothesis
 * [Stacks Project, Tag 09Z4](https://stacks.math.columbia.edu/tag/09Z4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v' v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `X` be a quasi-compact quasi-separated scheme and let `F = colim_{i ∈ I} F_i` be a
 filtered colimit of sheaves of sets on `X_étale`. If `F` and all the `F_i` are constructible, then
@@ -50,7 +52,7 @@ public theorem exists_isEssentiallyConstantWith_of_isConstructibleSetSheaf_colim
     (hF : ∀ i, IsConstructibleSetSheaf B X (F.obj i))
     (hcolim : IsConstructibleSetSheaf B X t.pt) :
     ∃ (i : I) (r : t.pt ⟶ F.obj i),
-      EssentiallyConstantInd.IsEssentiallyConstantWith F t i r :=
+      CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith F t i r :=
   isEssentiallyConstantWith_of_isConstructibleSetSheaf_colimit B X
     (fun G =>
       (isConstructibleSetSheaf_iff_hasFiniteQCSRepresentableCoequalizerPresentation_unconditional
@@ -60,3 +62,4 @@ public theorem exists_isEssentiallyConstantWith_of_isConstructibleSetSheaf_colim
 end AlgebraicGeometry
 
 end
+end Stacks

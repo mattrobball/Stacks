@@ -127,16 +127,18 @@ pure base change, the restricted morphism being a base change of the ambient one
 * [Stacks Project, Tag 0CGX](https://stacks.math.columbia.edu/tag/0CGX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -263,7 +265,7 @@ private theorem isSurjective_of_isPullback_of_presheaf
 /-- The comparison morphism `X ×_Y X ⟶ X' ×_{Y'} X'` between the sources of the two relative
 diagonals of a flat deformation diagram. -/
 private noncomputable def diagonalComparison (D : FlatDeformationDiagram B S hS) :
-    pullback D.f.hom D.f.hom ⟶ pullback D.f'.hom D.f'.hom :=
+    Limits.pullback D.f.hom D.f.hom ⟶ Limits.pullback D.f'.hom D.f'.hom :=
   pullback.lift (pullback.fst D.f.hom D.f.hom ≫ D.iX.hom)
     (pullback.snd D.f.hom D.f.hom ≫ D.iX.hom)
     (by
@@ -318,7 +320,7 @@ private theorem mono_diagonalComparison (D : FlatDeformationDiagram B S hS) :
   · rw [Category.assoc, Category.assoc, ← diagonalComparison_snd, reassoc_of% hab]
 
 private theorem bijective_pointsMap_diagonalComparison (D : FlatDeformationDiagram B S hS) :
-    Function.Bijective (pointsMap B S hS (pullback D.f.hom D.f.hom)
+    Function.Bijective (pointsMap B S hS (Limits.pullback D.f.hom D.f.hom)
       (diagonalComparison B S hS D)) := by
   have := D.iX_mono
   have := mono_diagonalComparison B S hS D
@@ -361,3 +363,4 @@ theorem isIso_iff_of_flatDeformationDiagram (D : FlatDeformationDiagram B S hS) 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

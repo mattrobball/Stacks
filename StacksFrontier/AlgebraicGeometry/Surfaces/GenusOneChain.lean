@@ -62,9 +62,11 @@ of them through the reversed ordering of a case already treated.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-- A window of consecutive components of a chain consists of distinct components which meet
 exactly when their positions in the window are adjacent. -/
@@ -1259,3 +1261,4 @@ public theorem isMinimal_and_genus_eq_one_iff_of_neighborCount_le_two (T : Numer
   exact isGenusOneConfiguration_of_path T (by omega) hminus v hvinj hchar
 
 end AlgebraicGeometry.NumericalType
+end Stacks

@@ -125,15 +125,17 @@ assembles.
 * [Stacks Project, Tag 023T](https://stacks.math.columbia.edu/tag/023T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison isomorphism along a morphism of the big site -/
 
@@ -160,7 +162,7 @@ public noncomputable def localAssociatedModuleComparison
     (e : (associatedModule B (objScheme B S hS T) (contains_objScheme B S hS T)).obj F ≅
       (objRestrict B S hS T).obj G) :
     (associatedModule B (objScheme B S hS T') (contains_objScheme B S hS T')).obj
-        ((Scheme.Modules.pullback (objHom B (objScheme B S hS T)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (objHom B (objScheme B S hS T)
           (contains_objScheme B S hS T) (Over.mk g.left))).obj F) ≅
       (objRestrict B S hS T').obj G :=
   (associatedModuleObjRestrictNatIso B (objScheme B S hS T) (contains_objScheme B S hS T)
@@ -195,9 +197,9 @@ public noncomputable def transitionIso
     {F₂ : (objScheme B S hS T₂).Modules} (hF₂ : F₂.IsQuasicoherent)
     (e₂ : (associatedModule B (objScheme B S hS T₂) (contains_objScheme B S hS T₂)).obj F₂ ≅
       (objRestrict B S hS T₂).obj G) :
-    (Scheme.Modules.pullback (objHom B (objScheme B S hS T₁)
+    (AlgebraicGeometry.Scheme.Modules.pullback (objHom B (objScheme B S hS T₁)
           (contains_objScheme B S hS T₁) (Over.mk g₁.left))).obj F₁ ≅
-      (Scheme.Modules.pullback (objHom B (objScheme B S hS T₂)
+      (AlgebraicGeometry.Scheme.Modules.pullback (objHom B (objScheme B S hS T₂)
         (contains_objScheme B S hS T₂) (Over.mk g₂.left))).obj F₂ :=
   (ObjectProperty.ι (SheafOfModules.isQuasicoherent
       (objScheme B S hS Z).ringCatSheaf)).mapIso
@@ -213,7 +215,7 @@ associated modules**, the faithfulness half of Stacks 0GN7 read on morphisms of 
 than of the full subcategory of quasi-coherent ones.  The inclusion of that subcategory is fully
 faithful, so a morphism of quasi-coherent modules is a morphism of the subcategory in exactly
 one way. -/
-public theorem hom_ext_of_associatedModule_map (T : Scheme.{u}) (hT : B.Contains T)
+public theorem hom_ext_of_associatedModule_map (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T)
     {M N : T.Modules} (hM : M.IsQuasicoherent) (hN : N.IsQuasicoherent) {a b : M ⟶ N}
     (h : (associatedModule B T hT).map a = (associatedModule B T hT).map b) : a = b :=
   congrArg InducedCategory.Hom.hom ((fullyFaithfulAssociatedModuleQcoh' B T hT).map_injective
@@ -303,9 +305,9 @@ that this is an equivalent hypothesis and not a stronger one. -/
 public abbrev AssociatedModuleRefinedDatum : Prop :=
   ∀ (G : SheafOfModules.{u} (structureSheaf B S hS)) (J : Type (u + 1))
       (Y : J → BigFppfOver B S hS), (topology B S hS).CoversTop Y →
-      (objHypercover B S hS Y).presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S →
+      (objHypercover B S hS Y).presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S →
       (∀ j, HasLocalAssociatedModule B S hS G (Y j)) →
-    ∃ (𝒰 : PreZeroHypercover.{u + 1} S) (_ : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S)
+    ∃ (𝒰 : PreZeroHypercover.{u + 1} S) (_ : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S)
       (D : QuasicoherentDescentData 𝒰.f), D.IsEffective →
         (associatedModuleQcoh B S hS).essImage G
 
@@ -357,3 +359,4 @@ public theorem associatedModuleRefinedDatum_iff_datumOfRefinement :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

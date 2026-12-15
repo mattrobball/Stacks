@@ -298,7 +298,7 @@ reduced over `R`. -/
   `Algebra.IsGeometricallyReduced.of_forall_fg`, part (4) is
   `IsLocalization.isGeometricallyReduced`. Geometric reducedness is Mathlib's
   `Algebra.IsGeometricallyReduced`, equivalent over a field to Definition 030S by Lemma 030V."]
-public instance instIsGeometricallyReduced
+public instance _root_.Stacks.DirectLimit.instIsGeometricallyReduced
     {R : Type*} [CommRing R] {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     {G : ι → Type*} [∀ i, Ring (G i)] [∀ i, Algebra R (G i)]
     {T : ∀ ⦃i j : ι⦄, i ≤ j → Type*} {f : ∀ i j (h : i ≤ j), T h}

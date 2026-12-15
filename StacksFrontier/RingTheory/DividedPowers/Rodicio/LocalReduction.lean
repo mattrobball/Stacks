@@ -50,6 +50,7 @@ the plain ring quotient and `span_range_mk_eq_ker_factor` identifies the ideal b
 * [Stacks Project, Tag 09PV](https://stacks.math.columbia.edu/tag/09PV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace StacksDraft.Rodicio
@@ -294,3 +295,4 @@ public theorem span_range_mk_eq_ker_factor
 end StacksDraft.Rodicio
 
 end
+end Stacks

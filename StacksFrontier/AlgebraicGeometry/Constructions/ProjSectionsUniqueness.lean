@@ -47,7 +47,7 @@ morphism `φ : Y ⟶ U_d` and an isomorphism `α : φ⁎𝒪_{U_d}(d) ≅ L` com
 
 open CategoryTheory Opposite TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open HomogeneousLocalization
 
 namespace Stacks.AlgebraicGeometry.ProjSectionsUnique

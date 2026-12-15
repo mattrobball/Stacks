@@ -32,6 +32,7 @@ on modules the two pullbacks are intertwined by `ι`
   `ι(Lf^*K) ≅ Lf^*(ιK)` for `f` étale.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_toSpacesEtaleModules_2
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
@@ -42,11 +43,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance low] HasDerivedCategory.standard
 attribute [local instance 5000] Space.SmallEtale.instHasSheafify
@@ -54,7 +56,7 @@ attribute [local instance 5000] Space.SmallEtale.instHasSheafify
 attribute [local instance] Space.etaleModulePullback_additive
   Space.preservesFiniteLimits_etaleModulePullback Space.preservesFiniteColimits_etaleModulePullback
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y : T.Spaces} (f : Y ⟶ X)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y : T.Spaces} (f : Y ⟶ X)
 
 open Space.SimplicialSpacesEtaleSite Stacks.Cohomology.DerivedPullbackOfToposHom
 
@@ -100,7 +102,7 @@ def smallEtaleDerivedModulePullbackCompToSpacesEtaleDerivedModulesIso
     Stacks.Sheaves.DerivedPullback.pullbackModules_additive
       (spacesEtaleRingedToposHom f).toModulesHom
   haveI := open Space in
-  preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
+  Space.preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
     f (Space.isFlat_of_isEtale T.fppfSite S T.fppf_mem hf)
   haveI : PreservesFiniteColimits (spacesEtaleRingedToposHom f).toModulesHom.pullbackModules :=
     Stacks.Sheaves.DerivedPullback.pullbackModules_preservesFiniteColimits
@@ -127,3 +129,4 @@ def smallEtaleDerivedModulePullbackCompToSpacesEtaleDerivedModulesIso
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

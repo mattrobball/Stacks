@@ -154,11 +154,11 @@ omit [IsGrothendieckAbelian.{w} A] [IsGrothendieckAbelian.{w} B] [PreservesFinit
 terms are right acyclic.** This is [Stacks, Tag 015E], Leray's acyclicity lemma, read on the
 derived-functor unit of bounded below cochain complexes. -/
 lemma isIso_mapCochainComplexPlusDerivedUnit_app (K : CochainComplex.Plus A)
-    (hK : ∀ n, F.rightAcyclic (K.obj.X n)) :
-    IsIso ((Functor.mapCochainComplexPlusDerivedUnit F).app K) := by
+    (hK : ∀ n, (CategoryTheory.Functor.rightAcyclic F (K.obj.X n))) :
+    IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app K) := by
   have hu : IsIso (F.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.quotient A).obj K)) := by
-    have hβ := F.isIso_totalRightDerivedUnit_app_of_rightAcyclic K.obj K.property hK
+    have hβ := (CategoryTheory.Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic F K.obj K.property hK)
     have hd := (Functor.isRightDerivedFunctor_iff_isIso_rightDerivedDesc
       F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith
       (HomotopyCategory.Plus.quasiIso A) _
@@ -171,7 +171,7 @@ lemma isIso_mapCochainComplexPlusDerivedUnit_app (K : CochainComplex.Plus A)
       (F.mapCochainComplexPlus.obj K)) := inferInstance
   have h3 : IsIso (F.rightDerivedFunctorPlus.map
       ((DerivedCategory.Plus.quotientCompQhIso A).hom.app K)) := inferInstance
-  rw [Functor.mapCochainComplexPlusDerivedUnit_app]
+  rw [CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app]
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ h1 (@IsIso.comp_isIso _ _ _ _ _ _ _ hu h3)
 
 /-- **The bounded below right derived functor commutes with a direct sum of complexes of
@@ -211,10 +211,10 @@ lemma preservesColimit_ofIsGE_of_injective
   let G := F.mapCochainComplexPlus ⋙ DerivedCategory.Plus.Q (C := B)
   let H := DerivedCategory.Plus.Q (C := A) ⋙ F.rightDerivedFunctorPlus
   -- every term of every member of the family, and of their direct sum, is right acyclic
-  have hac (i : I) (n : ℤ) : F.rightAcyclic ((M i).X n) :=
+  have hac (i : I) (n : ℤ) : (CategoryTheory.Functor.rightAcyclic F ((M i).X n)) :=
     have := hinj i n
-    F.rightAcyclic_of_injective ((M i).X n)
-  have hacsum (n : ℤ) : F.rightAcyclic ((∐ M).X n) := by
+    (CategoryTheory.Functor.rightAcyclic_of_injective F) ((M i).X n)
+  have hacsum (n : ℤ) : (CategoryTheory.Functor.rightAcyclic F ((∐ M).X n)) := by
     have hev := isColimitOfPreserves (HomologicalComplex.eval A (ComplexShape.up ℤ) n)
       (coproductIsCoproduct M)
     let e : (∐ M).X n ≅ ∐ (fun i ↦ (M i).X n) :=
@@ -225,9 +225,9 @@ lemma preservesColimit_ofIsGE_of_injective
         (fun i ↦ (M i).X n) (fun i ↦ hinj i n) hsums)
   -- the comparison is invertible at the family and at its direct sum
   have hlegs (j : Discrete I) :
-      IsIso ((Functor.mapCochainComplexPlusDerivedUnit F).app ((Discrete.functor P).obj j)) :=
+      IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app ((Discrete.functor P).obj j)) :=
     isIso_mapCochainComplexPlusDerivedUnit_app F (P j.as) (hac j.as)
-  have hapex : IsIso ((Functor.mapCochainComplexPlusDerivedUnit F).app S) :=
+  have hapex : IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app S) :=
     isIso_mapCochainComplexPlusDerivedUnit_app F S hacsum
   -- the termwise image of the cofan is a coproduct cofan
   have hFcofan : IsColimit (Cofan.mk
@@ -243,7 +243,7 @@ lemma preservesColimit_ofIsGE_of_injective
     (isColimitMapCoconeCofanMkEquiv _ _ _).symm hGcofan
   have hH : IsColimit (H.mapCocone (Cofan.mk S leg)) :=
     isColimitMapCoconeOfIsIso (Discrete.functor P) (Cofan.mk S leg) G H
-      (Functor.mapCochainComplexPlusDerivedUnit F) hlegs hapex hG
+      (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F) hlegs hapex hG
   have hHcofan : IsColimit (Cofan.mk (H.obj S) (fun i ↦ H.map (leg i))) :=
     isColimitMapCoconeCofanMkEquiv _ _ _ hH
   refine DerivedCategory.Plus.preservesColimit_termwiseDirectSum M a

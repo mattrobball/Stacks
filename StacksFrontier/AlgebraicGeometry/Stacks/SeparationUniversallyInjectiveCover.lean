@@ -147,12 +147,14 @@ morphisms of algebraic spaces, and the square of Stacks 050H is tagged where it 
 * [Stacks Project, Tag 0CPT](https://stacks.math.columbia.edu/tag/0CPT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.OverShriek
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.OverShriek
 open CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -167,10 +169,10 @@ Locality of `P` on the target reduces the claim to a scheme atlas of `Λ Gq`, an
 of the comparison morphism to a member of that atlas is an algebraic space representing a base
 change of `f` along a scheme-valued point of `𝒴`. -/
 theorem prop_baseChangeNatTrans_of_relative
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsLocalAtTarget (Space.Topology.precoverage.{u, u} .fppf B S hS)]
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hPf : ∀ (U : BigFppfOver B S hS)
@@ -179,9 +181,9 @@ theorem prop_baseChangeNatTrans_of_relative
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-            (CatFiberedInGroupoids.homFunctor f))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)))
     (U : BigFppfOver B S hS)
@@ -191,13 +193,13 @@ theorem prop_baseChangeNatTrans_of_relative
     (hFp : IsAlgebraicSpace B U.left.obj U.left.property Fp)
     (hGq : IsAlgebraicSpace B U.left.obj U.left.property Gq)
     (E : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒵.val.p zz
-        (CatFiberedInGroupoids.homFunctor (f ≫ g)))
-      (presheafOfCategories (Fp ⋙ typeToCat)).p)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒵.val.p zz
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (f ≫ g)))
+      (CategoryTheory.presheafOfCategories (Fp ⋙ typeToCat)).p)
     (EG : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒴.val.p 𝒵.val.p zz
-        (CatFiberedInGroupoids.homFunctor g))
-      (presheafOfCategories (Gq ⋙ typeToCat)).p) :
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒴.val.p 𝒵.val.p zz
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor g))
+      (CategoryTheory.presheafOfCategories (Gq ⋙ typeToCat)).p) :
     P (ObjectProperty.homMk (baseChangeNatTrans U.hom zz f.hom.w E EG) :
       (⟨(relocalizePresheafFunctor U.hom).obj Fp,
           Space.isAlgebraicSpace_relocalizePresheaf B S hS U Fp hFp⟩ :
@@ -250,8 +252,8 @@ morphism which is surjective and universally closed, by
 quasi-compactness of the target then come from Stacks 08AJ and Stacks 040W and separatedness
 from part (4) of Stacks 05Z2. -/
 theorem isProper_of_isSurjective_universallyClosed_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hfg : IsRepresentableByAlgebraicSpaces B S hS (f ≫ g).hom)
@@ -261,9 +263,9 @@ theorem isProper_of_isSurjective_universallyClosed_comp
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-            (CatFiberedInGroupoids.homFunctor f))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.IsSurjective B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom)
     (hfUC : UniversallyClosed B S hS f)
@@ -274,9 +276,9 @@ theorem isProper_of_isSurjective_universallyClosed_comp
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒴.val.p 𝒵.val.p z
-            (CatFiberedInGroupoids.homFunctor g))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒴.val.p 𝒵.val.p z
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor g))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.IsLocallyOfFiniteType B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨F, hF⟩)).hom) :
@@ -342,10 +344,10 @@ namespace AlgebraicStacks
 read in the 2-category of algebraic stacks of Stacks 03YP rather than in the 2-category of
 categories fibred in groupoids, which is the form `AlgebraicGeometry.Stack`
 `.hasRelativeProperty_iff_of_fppfCoverStack` consumes. -/
-noncomputable def mapBaseSquareStacks (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def mapBaseSquareStacks (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵) :
-    Bicategory.TwoCommSq (mapCospan B S hS f f g) (relativeDiagonal B S hS g) where
+    CategoryTheory.Bicategory.TwoCommSq (mapCospan B S hS f f g) (relativeDiagonal B S hS g) where
   pt := twoFibreProduct B S hS f f
   fst := mapBase B S hS f f g
   snd := (twoFibreProductSquare B S hS f f).fst ≫ f
@@ -354,10 +356,10 @@ noncomputable def mapBaseSquareStacks (B : BigFppfSite.{u}) (S : Scheme.{u})
 /-- **Stacks 050H in the 2-category of algebraic stacks: `i` is a base change of `Δ_g`.** The
 underlying square of categories fibred in groupoids is a 2-fibre product, and the 2-category of
 algebraic stacks is a full sub-2-category. -/
-noncomputable def isTwoFibreProduct_mapBaseSquareStacks (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def isTwoFibreProduct_mapBaseSquareStacks (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵) :
-    Bicategory.IsTwoFibreProduct (mapBaseSquareStacks B S hS f g) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (mapBaseSquareStacks B S hS f g) :=
   isTwoFibreProduct_of_toCatFiberedInGroupoids B S hS _
     (isTwoFibreProduct_mapBaseSquare B S hS f f g)
 
@@ -383,7 +385,7 @@ last two assumptions, and the registration of Stacks 0CPQ sits on the corrected 
 written is false, see
 `Stacks.Examples.not_forall_isSeparated_of_isSeparated_comp_of_universallyInjective`. -/
 theorem isSeparated_of_isSeparated_comp_of_universallyInjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hfSurj : Stack.IsSurjective B S hS f)
     (hfFlat : IsFlat B S hS f)
@@ -398,10 +400,10 @@ theorem isSeparated_of_isSeparated_comp_of_universallyInjective
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒰.val.val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒰.val.val.p
             (twoFibreProduct B S hS k k).val.val.p y
-            (CatFiberedInGroupoids.homFunctor (relativeDiagonal B S hS k).hom))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (relativeDiagonal B S hS k).hom))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.IsLocallyOfFiniteType B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom)
     (hCospan : ∀ {𝒰 𝒱 𝒲 : Stack.AlgebraicStacks.{u, w} B S hS} (k : 𝒰 ⟶ 𝒱) (l : 𝒱 ⟶ 𝒲),
@@ -456,3 +458,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

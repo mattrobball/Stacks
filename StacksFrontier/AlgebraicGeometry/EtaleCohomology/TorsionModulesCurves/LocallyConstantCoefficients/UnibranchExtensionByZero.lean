@@ -139,7 +139,7 @@ theorem module_finite_cohomology_extensionByZero_of_isFinite_of_relSeries
   refine module_finite_cohomology_extensionByZero_of_relSeries Λ i K Xs h0 hl (ℓ ^ n) hK q
     fun M _ hMn => ?_
   have hY : topologicalKrullDim Y ≤ 1 :=
-    le_trans (topologicalKrullDim_le_of_isIntegralHom πY) hX
+    le_trans (AlgebraicGeometry.topologicalKrullDim_le_of_isIntegralHom πY) hX
   have hpos : 0 < ℓ ^ n := Nat.pow_pos hℓ.pos
   have : IsSeparated (πY ≫ π) := inferInstance
   have : LocallyOfFiniteType πY :=
@@ -163,7 +163,7 @@ omit [IsNoetherianRing Λ] in
 finite, for `p : U ×_X Y ⟶ Y` the projection, then so is `H^q(X, j_! f_* K)`. -/
 theorem module_finite_cohomology_extensionByZero_directImage_of_pullback_lift
     {X Y U T : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] (πY : Y ⟶ X) [IsFinite πY]
-    (f : T ⟶ U) (c : T ⟶ pullback j πY) [IsOpenImmersion c] [IsClosedImmersion c]
+    (f : T ⟶ U) (c : T ⟶ Limits.pullback j πY) [IsOpenImmersion c] [IsClosedImmersion c]
     (hc : c ≫ pullback.fst j πY = f) (K : EtaleModules.{u, r} Λ T) (q : ℕ)
     (hK : Module.Finite Λ (((etaleModuleGlobalSections.{u, r} Λ Y).rightDerived q).obj
       ((etaleModuleExtensionByZero.{u, r} Λ (c ≫ pullback.snd j πY)).obj K))) :
@@ -214,7 +214,7 @@ theorem module_finite_cohomology_extensionByZero_of_isGeometricallyUnibranch
     {X : Scheme.{u}} (π : X ⟶ Spec (.of k)) [IsSeparated π] [LocallyOfFiniteType π]
     [QuasiCompact π] (hX : topologicalKrullDim X ≤ 1)
     {U : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] [IrreducibleSpace U]
-    (hU : IsGeometricallyUnibranch U) (G : EtaleModules.{u, r} Λ U)
+    (hU : AlgebraicGeometry.IsGeometricallyUnibranch U) (G : EtaleModules.{u, r} Λ U)
     (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ U.smallEtaleTopology G)
     {ℓ n : ℕ} (hℓ : ℓ.Prime) (hn : 0 < n) (hGn : ℓ ^ n • 𝟙 G = 0)
     (h : ℓ.Coprime (ringExpChar k) ∨ IsProper π) (q : ℕ) :
@@ -227,7 +227,7 @@ theorem module_finite_cohomology_extensionByZero_of_isGeometricallyUnibranch
   set HX := (etaleModuleGlobalSections.{u, r} Λ X).rightDerived q
   -- Lemma 0GJ0 on `U`
   obtain ⟨x⟩ : Nonempty U := IrreducibleSpace.toNonempty
-  let s : GeometricPoint U :=
+  let s : AlgebraicGeometry.GeometricPoint U :=
     ⟨AlgebraicClosure (U.residueField x), Spec.map (CommRingCat.ofHom
       (algebraMap (U.residueField x) (AlgebraicClosure (U.residueField x)))) ≫
         U.fromSpecResidueField x⟩

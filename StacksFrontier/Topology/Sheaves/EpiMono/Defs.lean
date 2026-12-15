@@ -30,6 +30,7 @@ covering formulation.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite TopCat
 open scoped AlgebraicGeometry
 
@@ -69,7 +70,7 @@ monomorphisms of types are the injections. -/
 theorem presheaf_mono_iff_injective {F G : TopCat.Presheaf (Type u) X} (φ : F ⟶ G) :
     Mono φ ↔ ∀ U : (Opens X)ᵒᵖ, Function.Injective (φ.app U) :=
   (NatTrans.mono_iff_mono_app' (Type u) φ).trans
-    (forall_congr' fun U => mono_iff_injective (φ.app U))
+    (forall_congr' fun U => CategoryTheory.mono_iff_injective (φ.app U))
 
 /-- **Stacks 007U (3).** A morphism of presheaves of sets is surjective in the sense of the
 tag — surjective on sections over every open — exactly when it is an epimorphism of
@@ -82,7 +83,7 @@ an epimorphism. -/
 theorem presheaf_epi_iff_surjective {F G : TopCat.Presheaf (Type u) X} (φ : F ⟶ G) :
     Epi φ ↔ ∀ U : (Opens X)ᵒᵖ, Function.Surjective (φ.app U) :=
   (NatTrans.epi_iff_epi_app' (Type u) φ).trans
-    (forall_congr' fun U => epi_iff_surjective (φ.app U))
+    (forall_congr' fun U => CategoryTheory.epi_iff_surjective (φ.app U))
 
 /-! ### (4) Injective morphisms of sheaves -/
 
@@ -131,3 +132,4 @@ theorem isLocallySurjective_iff_exists_cover {F G : TopCat.Presheaf (Type u) X} 
     exact ⟨V i, hVU i, hsec i, hi⟩
 
 end SheafInjectiveSurjective
+end Stacks

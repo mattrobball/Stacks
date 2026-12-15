@@ -46,13 +46,15 @@ to the one produced by the universal property of `L` — a two-line calculation 
 * [Stacks Project, Tag 03I4](https://stacks.math.columbia.edu/tag/03I4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The sections of the coproduct presheaf of Stacks 03CD for the twice-localized site
 `(Sch/S')/(S → S')` over an `S'`-scheme `A` are the pairs of a factorization `A.left ⟶ S` of the
@@ -64,13 +66,13 @@ private def relocalizeCoproductEquiv
     [hcont : ((Over.mk g).iteratedSliceForward).IsContinuous
       ((B.topology.over S').over (Over.mk g)) (B.topology.over S)]
     (A : Over S') :
-    (OverShriek.presheaf (U := Over.mk g)
+    (CategoryTheory.OverShriek.presheaf (U := Over.mk g)
       (((Over.mk g).iteratedSliceForward.sheafPushforwardContinuous (Type u)
         ((B.topology.over S').over (Over.mk g)) (B.topology.over S)).obj F).obj).obj (op A) ≃
-      ((OverShriek.relocalizePresheafFunctor g).obj F.obj).obj (op A) := by
-  dsimp [OverShriek.presheaf, OverShriek.relocalizePresheafFunctor,
-    OverShriek.fiberFunctor, OverShriek.fiber, OverShriek.presheafFunctorToOver,
-    OverShriek.presheafToYoneda]
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F.obj).obj (op A) := by
+  dsimp [CategoryTheory.OverShriek.presheaf, CategoryTheory.OverShriek.relocalizePresheafFunctor,
+    CategoryTheory.OverShriek.fiberFunctor, CategoryTheory.OverShriek.fiber, CategoryTheory.OverShriek.presheafFunctorToOver,
+    CategoryTheory.OverShriek.presheafToYoneda]
   change (Σ φ : A ⟶ Over.mk g, F.obj.obj (op (Over.mk φ.left))) ≃
     {p : Σ ψ : A.left ⟶ S, F.obj.obj (op (Over.mk ψ)) // p.1 ≫ g = A.hom}
   exact {
@@ -91,10 +93,10 @@ private def relocalizeCoproductIso
     (F : Sheaf (B.topology.over S) (Type u))
     [hcont : ((Over.mk g).iteratedSliceForward).IsContinuous
       ((B.topology.over S').over (Over.mk g)) (B.topology.over S)] :
-    OverShriek.presheaf (U := Over.mk g)
+    CategoryTheory.OverShriek.presheaf (U := Over.mk g)
       (((Over.mk g).iteratedSliceForward.sheafPushforwardContinuous (Type u)
         ((B.topology.over S').over (Over.mk g)) (B.topology.over S)).obj F).obj ≅
-      (OverShriek.relocalizePresheafFunctor g).obj F.obj :=
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F.obj :=
   NatIso.ofComponents (fun A => (relocalizeCoproductEquiv B S S' g F A.unop).toIso)
     (by
       intro A A' f
@@ -113,7 +115,7 @@ theorem isIso_relocalizeOfRestricted
     (adj : L ⊣ (Over.map g).sheafPushforwardContinuous (Type u)
       (B.topology.over S) (B.topology.over S'))
     (F : Sheaf (B.topology.over S) (Type u)) :
-    IsIso (OverShriek.relocalizeOfRestricted g (adj.unit.app F).hom) := by
+    IsIso (CategoryTheory.OverShriek.relocalizeOfRestricted g (adj.unit.app F).hom) := by
   classical
   let U : Over S' := Over.mk g
   let J := B.topology.over S'
@@ -128,37 +130,37 @@ theorem isIso_relocalizeOfRestricted
     let _ : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
     let _ : J.Subcanonical := inferInstance
     exact GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable (yoneda.obj U)
-  let P := (OverShriek.relocalizePresheafFunctor g).obj F.obj
+  let P := (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F.obj
   have hP : Presheaf.IsSheaf J P :=
     (isSheaf_iff_isSheaf_of_type J P).2 <|
       Presieve.isSheaf_iso J (relocalizeCoproductIso B S S' g F) <|
-        OverShriek.isSheaf_presheaf J G.obj hU ((isSheaf_iff_isSheaf_of_type K G.obj).1 G.property)
+        CategoryTheory.OverShriek.isSheaf_presheaf J G.obj hU ((isSheaf_iff_isSheaf_of_type K G.obj).1 G.property)
   let ShP : Sheaf J (Type u) := ⟨P, hP⟩
   let R := (Over.map g).sheafPushforwardContinuous (Type u)
     (B.topology.over S) (B.topology.over S')
-  let β : F.obj ⟶ (OverShriek.relocalizeRestrict g).obj ((L.obj F).obj) := (adj.unit.app F).hom
+  let β : F.obj ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj ((L.obj F).obj) := (adj.unit.app F).hom
   let a : ShP ⟶ L.obj F :=
-    ObjectProperty.homMk (OverShriek.relocalizeOfRestricted g β)
+    ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeOfRestricted g β)
   let u' : F ⟶ R.obj ShP :=
-    ObjectProperty.homMk ((OverShriek.relocalizeAdjunction g).unit.app F.obj)
+    ObjectProperty.homMk ((CategoryTheory.OverShriek.relocalizeAdjunction g).unit.app F.obj)
   let b : L.obj F ⟶ ShP := (adj.homEquiv F ShP).symm u'
   have hbdef : (adj.homEquiv F ShP) b = u' := (adj.homEquiv F ShP).apply_symm_apply u'
   have hb : β ≫ Functor.whiskerLeft (Over.map g).op b.hom =
-      (OverShriek.relocalizeAdjunction g).unit.app F.obj := by
+      (CategoryTheory.OverShriek.relocalizeAdjunction g).unit.app F.obj := by
     have h := hbdef
     rw [Adjunction.homEquiv_unit] at h
     exact Sheaf.hom_ext_iff.1 h
-  have hβ : OverShriek.relocalizeToRestricted g (OverShriek.relocalizeOfRestricted g β) = β :=
-    OverShriek.relocalizeToRestricted_relocalizeOfRestricted g _
+  have hβ : CategoryTheory.OverShriek.relocalizeToRestricted g (CategoryTheory.OverShriek.relocalizeOfRestricted g β) = β :=
+    CategoryTheory.OverShriek.relocalizeToRestricted_relocalizeOfRestricted g _
   have hu : u' ≫ R.map a = adj.unit.app F := Sheaf.hom_ext hβ
   refine (ObjectProperty.isIso_hom_iff a).2 ⟨b, ?_, ?_⟩
   · refine Sheaf.hom_ext ?_
     rw [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.id_hom]
-    refine (OverShriek.relocalizeAdjunction g).homEquiv F.obj ShP.obj |>.injective ?_
-    rw [(OverShriek.relocalizeAdjunction g).homEquiv_naturality_right,
-      (OverShriek.relocalizeAdjunction g).homEquiv_id]
-    change OverShriek.relocalizeToRestricted g
-        (OverShriek.relocalizeOfRestricted g β) ≫
+    refine (CategoryTheory.OverShriek.relocalizeAdjunction g).homEquiv F.obj ShP.obj |>.injective ?_
+    rw [(CategoryTheory.OverShriek.relocalizeAdjunction g).homEquiv_naturality_right,
+      (CategoryTheory.OverShriek.relocalizeAdjunction g).homEquiv_id]
+    change CategoryTheory.OverShriek.relocalizeToRestricted g
+        (CategoryTheory.OverShriek.relocalizeOfRestricted g β) ≫
           Functor.whiskerLeft (Over.map g).op b.hom = _
     rw [hβ]
     exact hb
@@ -169,3 +171,4 @@ theorem isIso_relocalizeOfRestricted
 end AlgebraicGeometry
 
 end
+end Stacks

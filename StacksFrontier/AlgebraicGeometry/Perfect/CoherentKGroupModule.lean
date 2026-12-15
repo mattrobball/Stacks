@@ -90,25 +90,27 @@ perfect object `K` is sent to the class of `K ⊗^𝐋 ℱ[0]`.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) [IsNoetherian X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
 
 /-! ### The two coherence classes -/
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- **Membership in `D^b_Coh(𝒪_X)` does not depend on which of the two coherence classes of the
 library is used.** The two have the same objects. -/
 theorem derivedCategoryBBounded_coherentModules_iff
@@ -116,7 +118,7 @@ theorem derivedCategoryBBounded_coherentModules_iff
     DerivedCategoryB.derivedCategoryBBounded
         (Stacks.SheafOfModules.coherentModules X.ringCatSheaf) K ↔
       DerivedCategoryB.derivedCategoryBBounded
-        (fun F : SheafOfModules.{u} X.ringCatSheaf => F.IsCoherent) K := by
+        (fun F : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent F)) K := by
   constructor
   · exact fun h => ⟨h.1, fun n => (h.2 n).rootIsCoherent⟩
   · exact fun h => ⟨h.1, fun n => (h.2 n).stacksIsCoherent⟩
@@ -164,16 +166,16 @@ abbrev boundedCoherentAtScheme :
 [Stacks, Tag 06YU]**, read at the spelling `SheafOfModules.{u} X.ringCatSheaf` of the category of
 `𝒪_X`-modules. -/
 def derivedTensorStructureAtScheme :
-    K0.TensorStructure (DerivedCategory (SheafOfModules.{u} X.ringCatSheaf)) :=
+    CategoryTheory.Pretriangulated.K0.TensorStructure (DerivedCategory (SheafOfModules.{u} X.ringCatSheaf)) :=
   RingedSpace.derivedTensorStructure X.toRingedSpace
     (Stacks.Cohomology.TorAmplitude.derTensor X.toRingedSpace)
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- The bifunctor of that tensor structure is the derived tensor product. -/
 theorem derivedTensorStructureAtScheme_tensor :
     (derivedTensorStructureAtScheme X).tensor = TorFormula.derivedTensor X := rfl
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- **The derived tensor product of two perfect objects is perfect**, Tag 09J5, in the shape the
 restriction of a tensor structure consumes. -/
 theorem perfectAtScheme_derivedTensor
@@ -188,12 +190,12 @@ theorem perfectAtScheme_derivedTensor
 stated at. Its Grothendieck ring is the ring `K₀(X)` of
 `AlgebraicGeometry.RingedSpace.exists_derivedTensorProduct_commRing`. -/
 def perfectTensorStructureRingedSpace :
-    K0.TensorStructure (ObjectProperty.FullSubcategory
+    CategoryTheory.Pretriangulated.K0.TensorStructure (ObjectProperty.FullSubcategory
       (Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace))) :=
   RingedSpace.perfectTensorStructure X.toRingedSpace
     (Stacks.Cohomology.TorAmplitude.derTensor X.toRingedSpace)
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- **The unit of the tensor structure, the structure sheaf in degree zero, is perfect**: it is
 strictly perfect, the structure sheaf being a direct summand of a finite free module. This is the
 `one` field of `AlgebraicGeometry.RingedSpace.perfectTensorStructure`. -/
@@ -203,11 +205,11 @@ theorem perfectAtScheme_one : perfectAtScheme X (derivedTensorStructureAtScheme 
 /-- **The tensor structure on `D_perf(𝒪_X)`**, whose Grothendieck ring is `K₀(X)`. It is a
 reducible abbreviation, so that the commutative ring structure it induces on `K₀` is the one
 instance search sees through the restriction it is built by. -/
-abbrev perfectTensorStructureScheme : K0.TensorStructure (perfectAtScheme X).FullSubcategory :=
+abbrev perfectTensorStructureScheme : CategoryTheory.Pretriangulated.K0.TensorStructure (perfectAtScheme X).FullSubcategory :=
   (derivedTensorStructureAtScheme X).restrict (perfectAtScheme X)
     (perfectAtScheme_derivedTensor X) (perfectAtScheme_one X)
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- The tensor structure above *is*
 `AlgebraicGeometry.RingedSpace.perfectTensorStructure`, so its Grothendieck ring is the ring
 `K₀(X)` of `AlgebraicGeometry.RingedSpace.exists_derivedTensorProduct_commRing`. -/
@@ -230,17 +232,17 @@ The ring acting is the commutative ring of
 @[stacks 0FDK "K₀(D^b_Coh(𝒪_X)) is a module over the Grothendieck ring K₀(D_perf(𝒪_X))"]
 theorem exists_derivedTensorProduct_module :
     letI := (perfectTensorStructureScheme X).commRing
-    ∃ m : Module (K0 (perfectAtScheme X).FullSubcategory)
-        (K0 (boundedCoherentAtScheme X).FullSubcategory),
+    ∃ m : Module (CategoryTheory.Pretriangulated.K0 (perfectAtScheme X).FullSubcategory)
+        (CategoryTheory.Pretriangulated.K0 (boundedCoherentAtScheme X).FullSubcategory),
       ∀ (K L : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf))
         (hK : perfectAtScheme X K) (hL : boundedCoherentAtScheme X L)
         (h : boundedCoherentAtScheme X (((TorFormula.derivedTensor X).obj K).obj L)),
         letI := m
-        K0.cls (⟨K, hK⟩ : (perfectAtScheme X).FullSubcategory) •
-            K0.cls (⟨L, hL⟩ : (boundedCoherentAtScheme X).FullSubcategory) =
-          K0.cls (⟨((TorFormula.derivedTensor X).obj K).obj L, h⟩ :
+        CategoryTheory.Pretriangulated.K0.cls (⟨K, hK⟩ : (perfectAtScheme X).FullSubcategory) •
+            CategoryTheory.Pretriangulated.K0.cls (⟨L, hL⟩ : (boundedCoherentAtScheme X).FullSubcategory) =
+          CategoryTheory.Pretriangulated.K0.cls (⟨((TorFormula.derivedTensor X).obj K).obj L, h⟩ :
             (boundedCoherentAtScheme X).FullSubcategory) :=
-  (K0.TensorAction.exists_module_restrictPair
+  (CategoryTheory.Pretriangulated.K0.TensorAction.exists_module_restrictPair
     (perfectAtScheme X) (boundedCoherentAtScheme X) (derivedTensorStructureAtScheme X)
     (perfectAtScheme_derivedTensor X) (perfectAtScheme_one X)
     fun K L hK hL =>
@@ -257,8 +259,8 @@ class of their derived tensor product `K ⊗^𝐋_{𝒪_X} ℱ[0]`. -/
 @[stacks 0FDK "K'₀(X) is a module over the Grothendieck ring K₀(X)", sga "6 IV 3.2.3"]
 theorem exists_module_coherentKZero :
     letI := (perfectTensorStructureScheme X).commRing
-    ∃ (m : Module (K0 (perfectAtScheme X).FullSubcategory) (CoherentKZero X))
-      (e : CoherentKZero X ≃+ K0 (boundedCoherentAtScheme X).FullSubcategory),
+    ∃ (m : Module (CategoryTheory.Pretriangulated.K0 (perfectAtScheme X).FullSubcategory) (CoherentKZero X))
+      (e : CoherentKZero X ≃+ CategoryTheory.Pretriangulated.K0 (boundedCoherentAtScheme X).FullSubcategory),
       (∀ F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf,
           ∃ K : (boundedCoherentAtScheme X).FullSubcategory,
             Nonempty (K.obj ≅ (DerivedCategory.singleFunctor
@@ -267,7 +269,7 @@ theorem exists_module_coherentKZero :
           (K : (boundedCoherentAtScheme X).FullSubcategory),
           (K.obj ≅ (DerivedCategory.singleFunctor
               (SheafOfModules.{u} X.ringCatSheaf) 0).obj F.obj) →
-            e (KZero.mk _ F) = K0.cls K) ∧
+            e (KZero.mk _ F) = CategoryTheory.Pretriangulated.K0.cls K) ∧
       ∀ (K : (perfectAtScheme X).FullSubcategory)
         (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)
         (L : (boundedCoherentAtScheme X).FullSubcategory)
@@ -275,11 +277,11 @@ theorem exists_module_coherentKZero :
           (SheafOfModules.{u} X.ringCatSheaf) 0).obj F.obj)
         (h : boundedCoherentAtScheme X (((TorFormula.derivedTensor X).obj K.obj).obj L.obj)),
         letI := m
-        e (K0.cls K • KZero.mk _ F) =
-          K0.cls (⟨((TorFormula.derivedTensor X).obj K.obj).obj L.obj, h⟩ :
+        e (CategoryTheory.Pretriangulated.K0.cls K • KZero.mk _ F) =
+          CategoryTheory.Pretriangulated.K0.cls (⟨((TorFormula.derivedTensor X).obj K.obj).obj L.obj, h⟩ :
             (boundedCoherentAtScheme X).FullSubcategory) := by
   let := (perfectTensorStructureScheme X).commRing
-  refine (K0.TensorAction.exists_module_restrictPair
+  refine (CategoryTheory.Pretriangulated.K0.TensorAction.exists_module_restrictPair
     (perfectAtScheme X) (boundedCoherentAtScheme X) (derivedTensorStructureAtScheme X)
     (perfectAtScheme_derivedTensor X) (perfectAtScheme_one X)
     fun K L hK hL =>
@@ -290,7 +292,7 @@ theorem exists_module_coherentKZero :
   refine ⟨{ smul := fun a w => e.symm (a • e w)
             one_smul := fun w =>
               (congrArg e.symm
-                (one_smul (K0 (perfectAtScheme X).FullSubcategory) (e w))).trans
+                (one_smul (CategoryTheory.Pretriangulated.K0 (perfectAtScheme X).FullSubcategory) (e w))).trans
                   (e.symm_apply_apply w)
             mul_smul := fun a b w =>
               congrArg e.symm ((mul_smul a b (e w)).trans
@@ -305,13 +307,14 @@ theorem exists_module_coherentKZero :
               (congrArg e.symm (add_smul a b (e w))).trans (map_add e.symm _ _)
             zero_smul := fun w =>
               (congrArg e.symm
-                (zero_smul (K0 (perfectAtScheme X).FullSubcategory) (e w))).trans
+                (zero_smul (CategoryTheory.Pretriangulated.K0 (perfectAtScheme X).FullSubcategory) (e w))).trans
                   (map_zero e.symm) },
     e, he.1, fun F K h => he.2 F K h, fun K F L hL h => ?_⟩
-  exact (e.apply_symm_apply (K0.cls K • e (KZero.mk _ F))).trans
-    ((congrArg (fun x => K0.cls K • x) (he.2 F L hL)).trans
+  exact (e.apply_symm_apply (CategoryTheory.Pretriangulated.K0.cls K • e (KZero.mk _ F))).trans
+    ((congrArg (fun x => CategoryTheory.Pretriangulated.K0.cls K • x) (he.2 F L hL)).trans
       (hm K.obj L.obj K.property L.property h))
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -108,7 +108,7 @@ end Stacks.SheafOfModules
 
 namespace Stacks.Sites
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {S : Scheme.{u}}
 
@@ -124,7 +124,7 @@ public noncomputable def affineAssociatedBaseChangeIsoOfEq (F : S.Modules) [F.Is
         (ModuleCat.of Γ(Y.left, ⊤) Γ((Scheme.Modules.pullback Y.hom).obj F, ⊤)) ≅
       ModuleCat.of Γ(X.left, ⊤) Γ((Scheme.Modules.pullback X.hom).obj F, ⊤) :=
   affineBaseChangeIsoOfEq ((Scheme.Modules.pullback Y.hom).obj F) g.left φ hφ ≪≫
-    (sectionsLinearEquivOfIso (pullbackSectionsComparison F g) ⊤).toModuleIso
+    (AlgebraicGeometry.sectionsLinearEquivOfIso (pullbackSectionsComparison F g) ⊤).toModuleIso
 
 /-- **The normalisation.** `Stacks.Sites.affineAssociatedBaseChangeIsoOfEq` sends the generator
 `1 ⊗ m` to the restriction map of `𝒢ᵃ` applied to `m`; together with linearity this pins it down
@@ -188,146 +188,146 @@ open Stacks.Sites
 /-! ### The five big affine sites of Stacks 0GZV -/
 
 /-- The presenting functor of the big affine Zariski site of `S`. -/
-public noncomputable abbrev bigAffineZariskiToOver (B : BigZariskiSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : BigAffineZariski B S hS ⥤ Over S :=
-  BigAffineZariski.inclusion B S hS ⋙ Over.post B.inclusion
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.bigAffineZariskiToOver (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Stacks.AlgebraicGeometry.BigAffineZariski B S hS ⥤ Over S :=
+  Stacks.AlgebraicGeometry.BigAffineZariski.inclusion B S hS ⋙ Over.post B.inclusion
 
 /-- The structure presheaf of `AlgebraicGeometry.bigAffineZariskiRingedSite` is the presheaf of
 global functions of its presenting functor. -/
-public theorem bigAffineZariskiRingedSite_O_obj (B : BigZariskiSite.{u}) (S : Scheme.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineZariskiRingedSite_O_obj (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) :
-    (bigAffineZariskiRingedSite B S hS).O.obj =
-      commStructurePresheaf S (bigAffineZariskiToOver B S hS) := rfl
+    (Stacks.AlgebraicGeometry.bigAffineZariskiRingedSite B S hS).O.obj =
+      commStructurePresheaf S (Stacks.AlgebraicGeometry.bigAffineZariskiToOver B S hS) := rfl
 
 /-- Every object of the big affine Zariski site of `S` is sent by its presenting functor to an
 affine scheme over `S`. -/
-public instance isAffine_bigAffineZariskiToOver (B : BigZariskiSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (X : BigAffineZariski B S hS) :
-    IsAffine ((bigAffineZariskiToOver B S hS).obj X).left := X.property
+public instance _root_.Stacks.AlgebraicGeometry.isAffine_bigAffineZariskiToOver (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) (X : Stacks.AlgebraicGeometry.BigAffineZariski B S hS) :
+    IsAffine ((Stacks.AlgebraicGeometry.bigAffineZariskiToOver B S hS).obj X).left := X.property
 
 /-- **Stacks 0GZV, condition (8) implies condition (1), on `(Aff/S)_Zar`.** -/
 @[stacks 0GZV "(8) ⇒ (1) on the big affine Zariski category"]
-public theorem bigAffineZariski_isIso_restrictionBaseChange_associatedModule
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (G : S.Modules) [G.IsQuasicoherent] {X Y : (BigAffineZariski B S hS)ᵒᵖ} (f : X ⟶ Y) :
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineZariski_isIso_restrictionBaseChange_associatedModule
+    (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (G : S.Modules) [G.IsQuasicoherent] {X Y : (Stacks.AlgebraicGeometry.BigAffineZariski B S hS)ᵒᵖ} (f : X ⟶ Y) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
-      (R := (bigAffineZariskiRingedSite B S hS).O.obj)
-      (associatedModulePresheaf S G (bigAffineZariskiToOver B S hS)) f) :=
+      (R := (Stacks.AlgebraicGeometry.bigAffineZariskiRingedSite B S hS).O.obj)
+      (associatedModulePresheaf S G (Stacks.AlgebraicGeometry.bigAffineZariskiToOver B S hS)) f) :=
   isIso_restrictionBaseChange_associatedModulePresheaf G _ f
 
 /-- The presenting functor of the big affine étale site of `S`. -/
-public noncomputable abbrev bigAffineEtaleToOver (B : BigEtaleSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : BigAffineEtale B S hS ⥤ Over S :=
-  BigAffineEtale.inclusion B S hS ⋙ Over.post B.inclusion
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.bigAffineEtaleToOver (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Stacks.AlgebraicGeometry.BigAffineEtale B S hS ⥤ Over S :=
+  Stacks.AlgebraicGeometry.BigAffineEtale.inclusion B S hS ⋙ Over.post B.inclusion
 
 /-- The structure presheaf of `AlgebraicGeometry.bigAffineEtaleRingedSite` is the presheaf of
 global functions of its presenting functor. -/
-public theorem bigAffineEtaleRingedSite_O_obj (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineEtaleRingedSite_O_obj (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) :
-    (bigAffineEtaleRingedSite B S hS).O.obj =
-      commStructurePresheaf S (bigAffineEtaleToOver B S hS) := rfl
+    (Stacks.AlgebraicGeometry.bigAffineEtaleRingedSite B S hS).O.obj =
+      commStructurePresheaf S (Stacks.AlgebraicGeometry.bigAffineEtaleToOver B S hS) := rfl
 
 /-- Every object of the big affine étale site of `S` is sent by its presenting functor to an
 affine scheme over `S`. -/
-public instance isAffine_bigAffineEtaleToOver (B : BigEtaleSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (X : BigAffineEtale B S hS) :
-    IsAffine ((bigAffineEtaleToOver B S hS).obj X).left := X.property
+public instance _root_.Stacks.AlgebraicGeometry.isAffine_bigAffineEtaleToOver (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) (X : Stacks.AlgebraicGeometry.BigAffineEtale B S hS) :
+    IsAffine ((Stacks.AlgebraicGeometry.bigAffineEtaleToOver B S hS).obj X).left := X.property
 
 /-- **Stacks 0GZV, condition (8) implies condition (1), on `(Aff/S)_étale`.** -/
 @[stacks 0GZV "(8) ⇒ (1) on the big affine étale category"]
-public theorem bigAffineEtale_isIso_restrictionBaseChange_associatedModule
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (G : S.Modules) [G.IsQuasicoherent] {X Y : (BigAffineEtale B S hS)ᵒᵖ} (f : X ⟶ Y) :
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineEtale_isIso_restrictionBaseChange_associatedModule
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (G : S.Modules) [G.IsQuasicoherent] {X Y : (Stacks.AlgebraicGeometry.BigAffineEtale B S hS)ᵒᵖ} (f : X ⟶ Y) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
-      (R := (bigAffineEtaleRingedSite B S hS).O.obj)
-      (associatedModulePresheaf S G (bigAffineEtaleToOver B S hS)) f) :=
+      (R := (Stacks.AlgebraicGeometry.bigAffineEtaleRingedSite B S hS).O.obj)
+      (associatedModulePresheaf S G (Stacks.AlgebraicGeometry.bigAffineEtaleToOver B S hS)) f) :=
   isIso_restrictionBaseChange_associatedModulePresheaf G _ f
 
 /-- The presenting functor of the big affine smooth site of `S`. -/
-public noncomputable abbrev bigAffineSmoothToOver (B : BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) : BigAffineSmooth B S hS ⥤ Over S :=
-  BigAffineSmooth.inclusion B S hS ⋙ Over.post (ObjectProperty.ι _)
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.bigAffineSmoothToOver (B : Stacks.AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u})
+    (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < B.cutoff) : Stacks.AlgebraicGeometry.BigAffineSmooth B S hS ⥤ Over S :=
+  Stacks.AlgebraicGeometry.BigAffineSmooth.inclusion B S hS ⋙ Over.post (ObjectProperty.ι _)
 
 /-- The structure presheaf of `AlgebraicGeometry.bigAffineSmoothRingedSite` is the presheaf of
 global functions of its presenting functor. -/
-public theorem bigAffineSmoothRingedSite_O_obj (B : BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) :
-    (bigAffineSmoothRingedSite B S hS).O.obj =
-      commStructurePresheaf S (bigAffineSmoothToOver B S hS) := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineSmoothRingedSite_O_obj (B : Stacks.AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u})
+    (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < B.cutoff) :
+    (Stacks.AlgebraicGeometry.bigAffineSmoothRingedSite B S hS).O.obj =
+      commStructurePresheaf S (Stacks.AlgebraicGeometry.bigAffineSmoothToOver B S hS) := rfl
 
 /-- Every object of the big affine smooth site of `S` is sent by its presenting functor to an
 affine scheme over `S`. -/
-public instance isAffine_bigAffineSmoothToOver (B : BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) (X : BigAffineSmooth B S hS) :
-    IsAffine ((bigAffineSmoothToOver B S hS).obj X).left := X.property
+public instance _root_.Stacks.AlgebraicGeometry.isAffine_bigAffineSmoothToOver (B : Stacks.AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u})
+    (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < B.cutoff) (X : Stacks.AlgebraicGeometry.BigAffineSmooth B S hS) :
+    IsAffine ((Stacks.AlgebraicGeometry.bigAffineSmoothToOver B S hS).obj X).left := X.property
 
 /-- **Stacks 0GZV, condition (8) implies condition (1), on `(Aff/S)_smooth`.** -/
 @[stacks 0GZV "(8) ⇒ (1) on the big affine smooth category"]
-public theorem bigAffineSmooth_isIso_restrictionBaseChange_associatedModule
-    (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
-    (G : S.Modules) [G.IsQuasicoherent] {X Y : (BigAffineSmooth B S hS)ᵒᵖ} (f : X ⟶ Y) :
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineSmooth_isIso_restrictionBaseChange_associatedModule
+    (B : Stacks.AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u}) (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < B.cutoff)
+    (G : S.Modules) [G.IsQuasicoherent] {X Y : (Stacks.AlgebraicGeometry.BigAffineSmooth B S hS)ᵒᵖ} (f : X ⟶ Y) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
-      (R := (bigAffineSmoothRingedSite B S hS).O.obj)
-      (associatedModulePresheaf S G (bigAffineSmoothToOver B S hS)) f) :=
+      (R := (Stacks.AlgebraicGeometry.bigAffineSmoothRingedSite B S hS).O.obj)
+      (associatedModulePresheaf S G (Stacks.AlgebraicGeometry.bigAffineSmoothToOver B S hS)) f) :=
   isIso_restrictionBaseChange_associatedModulePresheaf G _ f
 
 /-- The presenting functor of the big affine syntomic site of `S`. -/
-public noncomputable abbrev bigAffineSyntomicToOver (B : BigSyntomicSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : BigAffineSyntomic B S hS ⥤ Over S :=
-  BigAffineSyntomic.inclusion B S hS ⋙ Over.post B.inclusion
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.bigAffineSyntomicToOver (B : Stacks.AlgebraicGeometry.BigSyntomicSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Stacks.AlgebraicGeometry.BigAffineSyntomic B S hS ⥤ Over S :=
+  Stacks.AlgebraicGeometry.BigAffineSyntomic.inclusion B S hS ⋙ Over.post B.inclusion
 
 /-- The structure presheaf of `AlgebraicGeometry.bigAffineSyntomicRingedSite` is the presheaf of
 global functions of its presenting functor. -/
-public theorem bigAffineSyntomicRingedSite_O_obj (B : BigSyntomicSite.{u}) (S : Scheme.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineSyntomicRingedSite_O_obj (B : Stacks.AlgebraicGeometry.BigSyntomicSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) :
-    (bigAffineSyntomicRingedSite B S hS).O.obj =
-      commStructurePresheaf S (bigAffineSyntomicToOver B S hS) := rfl
+    (Stacks.AlgebraicGeometry.bigAffineSyntomicRingedSite B S hS).O.obj =
+      commStructurePresheaf S (Stacks.AlgebraicGeometry.bigAffineSyntomicToOver B S hS) := rfl
 
 /-- Every object of the big affine syntomic site of `S` is sent by its presenting functor to an
 affine scheme over `S`. -/
-public instance isAffine_bigAffineSyntomicToOver (B : BigSyntomicSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (X : BigAffineSyntomic B S hS) :
-    IsAffine ((bigAffineSyntomicToOver B S hS).obj X).left := X.property
+public instance _root_.Stacks.AlgebraicGeometry.isAffine_bigAffineSyntomicToOver (B : Stacks.AlgebraicGeometry.BigSyntomicSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) (X : Stacks.AlgebraicGeometry.BigAffineSyntomic B S hS) :
+    IsAffine ((Stacks.AlgebraicGeometry.bigAffineSyntomicToOver B S hS).obj X).left := X.property
 
 /-- **Stacks 0GZV, condition (8) implies condition (1), on `(Aff/S)_syntomic`.** -/
 @[stacks 0GZV "(8) ⇒ (1) on the big affine syntomic category"]
-public theorem bigAffineSyntomic_isIso_restrictionBaseChange_associatedModule
-    (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (G : S.Modules) [G.IsQuasicoherent] {X Y : (BigAffineSyntomic B S hS)ᵒᵖ} (f : X ⟶ Y) :
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineSyntomic_isIso_restrictionBaseChange_associatedModule
+    (B : Stacks.AlgebraicGeometry.BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (G : S.Modules) [G.IsQuasicoherent] {X Y : (Stacks.AlgebraicGeometry.BigAffineSyntomic B S hS)ᵒᵖ} (f : X ⟶ Y) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
-      (R := (bigAffineSyntomicRingedSite B S hS).O.obj)
-      (associatedModulePresheaf S G (bigAffineSyntomicToOver B S hS)) f) :=
+      (R := (Stacks.AlgebraicGeometry.bigAffineSyntomicRingedSite B S hS).O.obj)
+      (associatedModulePresheaf S G (Stacks.AlgebraicGeometry.bigAffineSyntomicToOver B S hS)) f) :=
   isIso_restrictionBaseChange_associatedModulePresheaf G _ f
 
 /-- The presenting functor of the big affine fppf site of `S`. -/
-public noncomputable abbrev bigAffineFppfToOver (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : BigAffineFppf B S hS ⥤ Over S :=
-  BigAffineFppf.inclusion B S hS ⋙ Over.post B.inclusion
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.bigAffineFppfToOver (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Stacks.AlgebraicGeometry.BigAffineFppf B S hS ⥤ Over S :=
+  Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙ Over.post B.inclusion
 
 /-- The structure presheaf of `AlgebraicGeometry.bigAffineFppfRingedSite` is the presheaf of
 global functions of its presenting functor. -/
-public theorem bigAffineFppfRingedSite_O_obj (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineFppfRingedSite_O_obj (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) :
-    (bigAffineFppfRingedSite B S hS).O.obj =
-      commStructurePresheaf S (bigAffineFppfToOver B S hS) := rfl
+    (Stacks.AlgebraicGeometry.bigAffineFppfRingedSite B S hS).O.obj =
+      commStructurePresheaf S (Stacks.AlgebraicGeometry.bigAffineFppfToOver B S hS) := rfl
 
 /-- Every object of the big affine fppf site of `S` is sent by its presenting functor to an
 affine scheme over `S`. -/
-public instance isAffine_bigAffineFppfToOver (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (X : BigAffineFppf B S hS) :
-    IsAffine ((bigAffineFppfToOver B S hS).obj X).left := X.property
+public instance _root_.Stacks.AlgebraicGeometry.isAffine_bigAffineFppfToOver (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) (X : Stacks.AlgebraicGeometry.BigAffineFppf B S hS) :
+    IsAffine ((Stacks.AlgebraicGeometry.bigAffineFppfToOver B S hS).obj X).left := X.property
 
 /-- **Stacks 0GZV, condition (8) implies condition (1).** The presheaf `𝒢ᵃ` of Section 35.8
 attached to a quasi-coherent `𝒪_S`-module `𝒢` has all its base-change comparisons
 `𝒢ᵃ(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝒢ᵃ(U)` isomorphisms on `(Aff/S)_fppf`, the category the source states
 the lemma for. -/
 @[stacks 0GZV "(8) ⇒ (1) on the big affine fppf category"]
-public theorem bigAffineFppf_isIso_restrictionBaseChange_associatedModule
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (G : S.Modules) [G.IsQuasicoherent] {X Y : (BigAffineFppf B S hS)ᵒᵖ} (f : X ⟶ Y) :
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineFppf_isIso_restrictionBaseChange_associatedModule
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (G : S.Modules) [G.IsQuasicoherent] {X Y : (Stacks.AlgebraicGeometry.BigAffineFppf B S hS)ᵒᵖ} (f : X ⟶ Y) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
-      (R := (bigAffineFppfRingedSite B S hS).O.obj)
-      (associatedModulePresheaf S G (bigAffineFppfToOver B S hS)) f) :=
+      (R := (Stacks.AlgebraicGeometry.bigAffineFppfRingedSite B S hS).O.obj)
+      (associatedModulePresheaf S G (Stacks.AlgebraicGeometry.bigAffineFppfToOver B S hS)) f) :=
   isIso_restrictionBaseChange_associatedModulePresheaf G _ f
 
 end AlgebraicGeometry

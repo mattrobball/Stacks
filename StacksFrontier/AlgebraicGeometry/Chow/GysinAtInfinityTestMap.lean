@@ -146,8 +146,8 @@ theorem isPullback_modificationAffineChartProjection_map :
 /-- The base change of `h` carries the fibre at infinity of `W ×_X T'` into that of `W ×_X T`: any
 morphism of the two fibres over `h` and over `W_∞` is compatible with the two inclusions. -/
 theorem modificationInfinityBaseChange_comp_map
-    (h' : pullback (modificationProjectionAtInfinity f b) (h ≫ g) ⟶
-      pullback (modificationProjectionAtInfinity f b) g)
+    (h' : Limits.pullback (modificationProjectionAtInfinity f b) (h ≫ g) ⟶
+      Limits.pullback (modificationProjectionAtInfinity f b) g)
     (hsnd : h' ≫ pullback.snd (modificationProjectionAtInfinity f b) g =
       pullback.snd (modificationProjectionAtInfinity f b) (h ≫ g) ≫ h)
     (hfst : h' ≫ pullback.fst (modificationProjectionAtInfinity f b) g =
@@ -190,9 +190,9 @@ instance flat_bivariantBaseChangeMap {X Y T T' : Scheme.{u}} (f : X ⟶ Y) (g : 
 /-- The base change of a morphism of relative dimension `r` between two base changes has relative
 dimension `r` (Stacks 02NK). -/
 theorem bivariantBaseChangeMap_relativeDimension {X Y T T' : Scheme.{u}} (f : X ⟶ Y)
-    (g : T ⟶ Y) (h : T' ⟶ T) [LocallyOfFiniteType h] {r : ℕ} (hr : RelativeDimension h r) :
-    RelativeDimension (bivariantBaseChangeMap f g h) r :=
-  RelativeDimension.of_isPullback (isPullback_bivariantBaseChangeMap f g h) hr
+    (g : T ⟶ Y) (h : T' ⟶ T) [LocallyOfFiniteType h] {r : ℕ} (hr : AlgebraicGeometry.RelativeDimension h r) :
+    AlgebraicGeometry.RelativeDimension (bivariantBaseChangeMap f g h) r :=
+  AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_bivariantBaseChangeMap f g h) hr
 
 /-- If `h` is locally of finite type, then so is the map of the charts induced by `h`. -/
 instance locallyOfFiniteType_modificationAffineChartMap [LocallyOfFiniteType h] :
@@ -207,8 +207,8 @@ instance flat_modificationAffineChartMap [Flat h] : Flat (modificationAffineChar
 
 /-- If `h` has relative dimension `r`, then so does the map of the charts induced by `h`. -/
 theorem relativeDimension_modificationAffineChartMap [LocallyOfFiniteType h] {r : ℕ}
-    (hr : RelativeDimension h r) : RelativeDimension (modificationAffineChartMap f b g h) r :=
-  RelativeDimension.of_isPullback (isPullback_modificationAffineChartMap f b g h)
+    (hr : AlgebraicGeometry.RelativeDimension h r) : AlgebraicGeometry.RelativeDimension (modificationAffineChartMap f b g h) r :=
+  AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_modificationAffineChartMap f b g h)
     (bivariantBaseChangeMap_relativeDimension _ g h hr)
 
 end Geometry
@@ -226,8 +226,8 @@ variable {S X₁ X₂ W₁ W₂ T₁ T₂ : Scheme.{u}} {f₁ : X₁ ⟶ S} {f�
 modifications over the base is a morphism over the base. -/
 theorem comp_modificationInfinityBaseChangeOver_of_comp
     (hφover : φ ≫ modificationBaseChangeOver f₂ b₂ g₂ = modificationBaseChangeOver f₁ b₁ g₁)
-    (φInf : pullback (modificationProjectionAtInfinity f₁ b₁) g₁ ⟶
-      pullback (modificationProjectionAtInfinity f₂ b₂) g₂)
+    (φInf : Limits.pullback (modificationProjectionAtInfinity f₁ b₁) g₁ ⟶
+      Limits.pullback (modificationProjectionAtInfinity f₂ b₂) g₂)
     (hφInf : φInf ≫ modificationInfinityBaseChange f₂ b₂ g₂ =
       modificationInfinityBaseChange f₁ b₁ g₁ ≫ φ) :
     φInf ≫ modificationInfinityBaseChangeOver f₂ b₂ g₂ =
@@ -241,8 +241,8 @@ canonical sections, which is the base change of `φ` and is compatible with `φ_
 private theorem exists_isPullback_zeroScheme_infinity
     (hφ : φ ≫ modificationBaseChangeToRelativeLine f₂ b₂ g₂ =
       modificationBaseChangeToRelativeLine f₁ b₁ g₁)
-    (φInf : pullback (modificationProjectionAtInfinity f₁ b₁) g₁ ⟶
-      pullback (modificationProjectionAtInfinity f₂ b₂) g₂)
+    (φInf : Limits.pullback (modificationProjectionAtInfinity f₁ b₁) g₁ ⟶
+      Limits.pullback (modificationProjectionAtInfinity f₂ b₂) g₂)
     (hφInf : φInf ≫ modificationInfinityBaseChange f₂ b₂ g₂ =
       modificationInfinityBaseChange f₁ b₁ g₁ ≫ φ) :
     ∃ J : (Stacks.Divisors.zeroScheme (modificationBaseChange f₁ b₁ g₁)
@@ -279,8 +279,8 @@ variable (C : ChowSituation.{u}) {X₁ X₂ W₁ W₂ T₁ T₂ : Scheme.{u}} {f
   {b₁ : W₁ ⟶ projectiveLineProduct f₁} [IsProper b₁] {b₂ : W₂ ⟶ projectiveLineProduct f₂}
   [IsProper b₂] {g₁ : T₁ ⟶ X₁} [LocallyOfFiniteType g₁] {g₂ : T₂ ⟶ X₂} [LocallyOfFiniteType g₂]
   (φ : modificationBaseChange f₁ b₁ g₁ ⟶ modificationBaseChange f₂ b₂ g₂) [IsProper φ]
-  (φInf : pullback (modificationProjectionAtInfinity f₁ b₁) g₁ ⟶
-    pullback (modificationProjectionAtInfinity f₂ b₂) g₂) [IsProper φInf]
+  (φInf : Limits.pullback (modificationProjectionAtInfinity f₁ b₁) g₁ ⟶
+    Limits.pullback (modificationProjectionAtInfinity f₂ b₂) g₂) [IsProper φInf]
 
 /-- **The Gysin map at infinity commutes with pushforward along a comparison** (Stacks 02TA). For
 `φ : W_1 ×_{X_1} T_1 ⟶ W_2 ×_{X_2} T_2` proper, over the base and over `𝐏¹_S`, and `φ_∞` a morphism
@@ -386,8 +386,8 @@ proper and `h'` the induced morphism of base-changed fibres at infinity, pushing
 base change of `h` and then applying `i_∞^*` on `W ×_X T` is applying `i_∞^*` on `W ×_X T'` and
 then pushing forward along `h'`. -/
 theorem modificationInfinityGysin_properChowPushforward (k : ℤ)
-    (h' : pullback (modificationProjectionAtInfinity f b) (h ≫ g) ⟶
-      pullback (modificationProjectionAtInfinity f b) g) [IsProper h']
+    (h' : Limits.pullback (modificationProjectionAtInfinity f b) (h ≫ g) ⟶
+      Limits.pullback (modificationProjectionAtInfinity f b) g) [IsProper h']
     (hsnd : h' ≫ pullback.snd (modificationProjectionAtInfinity f b) g =
       pullback.snd (modificationProjectionAtInfinity f b) (h ≫ g) ≫ h)
     (hfst : h' ≫ pullback.fst (modificationProjectionAtInfinity f b) g =
@@ -412,8 +412,8 @@ theorem modificationInfinityGysin_properChowPushforward (k : ℤ)
 /-- **The cap operation at infinity commutes with proper pushforward** (Stacks 0B76 (1)). -/
 theorem gysinCapOfLift_properChowPushforward
     (hA : IsIso (pullback.snd b (projectiveLineAffineChart f))) (k : ℤ)
-    (h' : pullback (modificationProjectionAtInfinity f b) (h ≫ g) ⟶
-      pullback (modificationProjectionAtInfinity f b) g) [IsProper h']
+    (h' : Limits.pullback (modificationProjectionAtInfinity f b) (h ≫ g) ⟶
+      Limits.pullback (modificationProjectionAtInfinity f b) g) [IsProper h']
     (hsnd : h' ≫ pullback.snd (modificationProjectionAtInfinity f b) g =
       pullback.snd (modificationProjectionAtInfinity f b) (h ≫ g) ≫ h)
     (hfst : h' ≫ pullback.fst (modificationProjectionAtInfinity f b) g =
@@ -441,7 +441,7 @@ section Flat
 
 variable (C : ChowSituation.{u}) {X W T T' : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
   (b : W ⟶ projectiveLineProduct f) [IsProper b] (g : T ⟶ X) [LocallyOfFiniteType g]
-  (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (r : ℕ) (hr : RelativeDimension h r)
+  (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension h r)
 
 /-- Restriction of Chow classes along an open immersion commutes with transport of degrees. -/
 theorem chowGroupRestrict_chowGroupDegreeEquiv {A B : Scheme.{u}} (sA : A ⟶ C.S)
@@ -495,13 +495,13 @@ theorem IsModificationLift.flatPullback
 
 /-- **The Gysin map at infinity commutes with flat pullback** (Stacks 0B71). -/
 theorem modificationInfinityGysin_flatPullbackChow (k : ℤ)
-    (h' : pullback (modificationProjectionAtInfinity f b) (h ≫ g) ⟶
-      pullback (modificationProjectionAtInfinity f b) g) [LocallyOfFiniteType h'] [Flat h']
+    (h' : Limits.pullback (modificationProjectionAtInfinity f b) (h ≫ g) ⟶
+      Limits.pullback (modificationProjectionAtInfinity f b) g) [LocallyOfFiniteType h'] [Flat h']
     (hsnd : h' ≫ pullback.snd (modificationProjectionAtInfinity f b) g =
       pullback.snd (modificationProjectionAtInfinity f b) (h ≫ g) ≫ h)
     (hfst : h' ≫ pullback.fst (modificationProjectionAtInfinity f b) g =
       pullback.fst (modificationProjectionAtInfinity f b) (h ≫ g))
-    (hr' : RelativeDimension h' r)
+    (hr' : AlgebraicGeometry.RelativeDimension h' r)
     (β : chowGroup C (modificationBaseChangeOver f b g) (k + 1)) :
     modificationInfinityGysin C f b (h ≫ g) (k + (r : ℤ))
         (chowGroupDegreeEquiv C _ (by ring : k + 1 + (r : ℤ) = k + (r : ℤ) + 1)
@@ -523,8 +523,8 @@ theorem modificationInfinityGysin_flatPullbackChow (k : ℤ)
   have : LocallyOfFiniteType J :=
     MorphismProperty.of_isPullback (P := @LocallyOfFiniteType) hpb inferInstance
   have : Flat J := MorphismProperty.of_isPullback (P := @Flat) hpb inferInstance
-  have hJr : RelativeDimension J r :=
-    RelativeDimension.of_isPullback hpb (bivariantBaseChangeMap_relativeDimension _ g h hr)
+  have hJr : AlgebraicGeometry.RelativeDimension J r :=
+    AlgebraicGeometry.RelativeDimension.of_isPullback hpb (bivariantBaseChangeMap_relativeDimension _ g h hr)
   have hJ : J ≫ modificationZeroSchemeOver C f b g (modificationInfinityModule f b g)
       (modificationInfinitySection f b g) =
       modificationZeroSchemeOver C f b (h ≫ g) (modificationInfinityModule f b (h ≫ g))
@@ -550,13 +550,13 @@ theorem modificationInfinityGysin_flatPullbackChow (k : ℤ)
 /-- **The cap operation at infinity commutes with flat pullback** (Stacks 0B76 (2)). -/
 theorem gysinCapOfLift_flatPullbackChow
     (hA : IsIso (pullback.snd b (projectiveLineAffineChart f))) (k : ℤ)
-    (h' : pullback (modificationProjectionAtInfinity f b) (h ≫ g) ⟶
-      pullback (modificationProjectionAtInfinity f b) g) [LocallyOfFiniteType h'] [Flat h']
+    (h' : Limits.pullback (modificationProjectionAtInfinity f b) (h ≫ g) ⟶
+      Limits.pullback (modificationProjectionAtInfinity f b) g) [LocallyOfFiniteType h'] [Flat h']
     (hsnd : h' ≫ pullback.snd (modificationProjectionAtInfinity f b) g =
       pullback.snd (modificationProjectionAtInfinity f b) (h ≫ g) ≫ h)
     (hfst : h' ≫ pullback.fst (modificationProjectionAtInfinity f b) g =
       pullback.fst (modificationProjectionAtInfinity f b) (h ≫ g))
-    (hr' : RelativeDimension h' r) (α : chowGroup C (g ≫ f) k) :
+    (hr' : AlgebraicGeometry.RelativeDimension h' r) (α : chowGroup C (g ≫ f) k) :
     gysinCapAtInfinity C f b hA (h ≫ g) (k + (r : ℤ))
         (flatPullbackChow C ((h ≫ g) ≫ f) (g ≫ f) h (by rw [Category.assoc]) r hr k
           (flatPullbackDescends C _ _ _ _ _ _ _) α) =

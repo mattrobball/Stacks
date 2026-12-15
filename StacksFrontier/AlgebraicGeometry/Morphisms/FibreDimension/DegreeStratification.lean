@@ -111,9 +111,10 @@ the degree is `r`; the fixed-degree refinement of Tag 06AC is not needed.
 * [Stacks Project, Tag 07RZ](https://stacks.math.columbia.edu/tag/07RZ)
 -/
 
+namespace Stacks
 public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Morphisms AlgebraicGeometry.ConnectedComponentSection
 
 universe u
@@ -907,7 +908,7 @@ private lemma prop_overPullback_comp_iff (P : MorphismProperty Scheme.{u}) [P.Re
 to the limit of a cofiltered system which is finite locally free is already so at a stage. -/
 private lemma exists_isFiniteLocallyFree_later_stage
     {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : Functor I Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    (D : CategoryTheory.Functor I Scheme.{u}) (c : Cone D) (hc : IsLimit c)
     [∀ {i j : I} (h : i ⟶ j), IsAffineHom (D.map h)]
     (i₀ : I) [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
     {X S : Scheme.{u}} (f : X ⟶ S)
@@ -1217,3 +1218,4 @@ end Strata
 end AlgebraicGeometry
 
 end
+end Stacks

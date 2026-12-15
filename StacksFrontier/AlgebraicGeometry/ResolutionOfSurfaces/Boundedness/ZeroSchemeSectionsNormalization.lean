@@ -37,12 +37,14 @@ an injection of `H⁰(Z, 𝒪_Z) / A` into `R̄ / R`. Hence the length of the co
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace IsLocalRing Order
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.IsLocalRing _root_.Order
 open Stacks.LocalCohomology (puncturedSpectrum)
 
 universe u
 
 namespace AlgebraicGeometry.ZeroScheme
+open scoped _root_.AlgebraicGeometry
 
 section Algebra
 
@@ -50,7 +52,7 @@ variable {A : Type u} [CommRing A]
 
 /-- In a ring whose quotient by `I` is reduced, an element of a minimal prime `𝔭` of `I` is
 multiplied into `I` by an element outside `𝔭`. -/
-theorem exists_mul_mem_of_mem_minimalPrimes_of_isReduced {I P : Ideal A}
+theorem exists_mul_mem_of_mem_minimalPrimes_of_isReduced {I P : _root_.Ideal A}
     (hred : _root_.IsReduced (A ⧸ I)) (hP : P ∈ I.minimalPrimes) {x : A} (hx : x ∈ P) :
     ∃ s ∉ P, s * x ∈ I := by
   have : P.IsPrime := hP.1.1
@@ -94,7 +96,7 @@ omit [IsNoetherianRing A] in
 /-- In a two-dimensional local domain, a prime containing a nonzero `c` other than the maximal
 ideal is a minimal prime of `cA`. -/
 theorem mem_minimalPrimes_span_of_ne_maximalIdeal (hdim : ringKrullDim A = 2) {c : A}
-    (hc : c ≠ 0) {Q : Ideal A} [hQ : Q.IsPrime] (hcQ : c ∈ Q) (hQm : Q ≠ maximalIdeal A) :
+    (hc : c ≠ 0) {Q : _root_.Ideal A} [hQ : Q.IsPrime] (hcQ : c ∈ Q) (hQm : Q ≠ maximalIdeal A) :
     Q ∈ (Ideal.span {c}).minimalPrimes := by
   obtain ⟨P, hP, hPQ⟩ := Ideal.exists_minimalPrimes_le
     ((Ideal.span_singleton_le_iff_mem Q).mpr hcQ)
@@ -117,8 +119,8 @@ theorem mem_minimalPrimes_span_of_ne_maximalIdeal (hdim : ringKrullDim A = 2) {c
 omit [IsLocalRing A] [IsNoetherianRing A] [IsDomain A] in
 /-- Among finitely many minimal primes of an ideal, each one is avoided by an element of all
 the others. -/
-theorem exists_notMem_forall_mem_of_minimalPrimes {I : Ideal A} (S : Finset (Ideal A))
-    (hS : ∀ P ∈ S, P ∈ I.minimalPrimes) {P : Ideal A} (hP : P ∈ S) :
+theorem exists_notMem_forall_mem_of_minimalPrimes {I : _root_.Ideal A} (S : Finset (_root_.Ideal A))
+    (hS : ∀ P ∈ S, P ∈ I.minimalPrimes) {P : _root_.Ideal A} (hP : P ∈ S) :
     ∃ e ∉ P, ∀ P' ∈ S, P' ≠ P → e ∈ P' := by
   classical
   have hPp : P.IsPrime := (hS P hP).1.1
@@ -138,20 +140,20 @@ end Algebra
 
 section Stalks
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- An element of the base lies in the maximal ideal of `𝒪_{X, y}` exactly when it lies in the
 prime of `A` under `y`. -/
 theorem baseRingToStalk_mem_maximalIdeal_iff (y : X) (a : A) :
     baseRingToStalk f y a ∈ maximalIdeal (X.presheaf.stalk y) ↔ a ∈ (f y).asIdeal := by
   have : (f y).asIdeal.IsPrime := (f y).isPrime
-  let : Algebra A ((Spec (.of A)).presheaf.stalk (f y)) :=
-    StructureSheaf.stalkAlgebra A (f y)
-  have : IsLocalization.AtPrime ((Spec (.of A)).presheaf.stalk (f y)) (f y).asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk A (f y)
-  change (f.stalkMap y).hom (StructureSheaf.toStalk A (f y) a) ∈ _ ↔ _
+  let : Algebra A ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f y)) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra A (f y)
+  have : IsLocalization.AtPrime ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f y)) (f y).asIdeal :=
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A (f y)
+  change (f.stalkMap y).hom (AlgebraicGeometry.StructureSheaf.toStalk A (f y) a) ∈ _ ↔ _
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff,
-    ← IsLocalization.AtPrime.to_map_mem_maximal_iff ((Spec (.of A)).presheaf.stalk (f y))
+    ← IsLocalization.AtPrime.to_map_mem_maximal_iff ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f y))
       (f y).asIdeal a, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
   exact not_congr (isUnit_map_iff (f.stalkMap y).hom _)
 
@@ -161,10 +163,10 @@ theorem exists_mul_baseRingToStalk_eq (y : X) [IsIso (f.stalkMap y)]
     (g : X.presheaf.stalk y) :
     ∃ a b : A, b ∉ (f y).asIdeal ∧ g * baseRingToStalk f y b = baseRingToStalk f y a := by
   have : (f y).asIdeal.IsPrime := (f y).isPrime
-  let : Algebra A ((Spec (.of A)).presheaf.stalk (f y)) :=
-    StructureSheaf.stalkAlgebra A (f y)
-  have : IsLocalization.AtPrime ((Spec (.of A)).presheaf.stalk (f y)) (f y).asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk A (f y)
+  let : Algebra A ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f y)) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra A (f y)
+  have : IsLocalization.AtPrime ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f y)) (f y).asIdeal :=
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A (f y)
   obtain ⟨⟨a, ⟨b, hb⟩⟩, hz⟩ := IsLocalization.surj (f y).asIdeal.primeCompl
     ((inv (f.stalkMap y)).hom g)
   refine ⟨a, b, hb, ?_⟩
@@ -180,44 +182,44 @@ private theorem ne_closedPoint_of_mem_minimalPrimes [IsLocalRing A] [IsNoetheria
     (by rwa [show (f y).asIdeal = _ by rw [h]] at hy)
 
 variable [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] (hdim : ringKrullDim A = 2)
-  [IsIntegral X] (hf : IsModification f)
+  [AlgebraicGeometry.IsIntegral X] (hf : IsModification f)
 
 include hdim hf
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- The restriction of the modification over the punctured spectrum is an isomorphism. -/
-lemma isIso_restrict_punctured : IsIso (f ∣_ (puncturedSpectrum (.of A))) :=
+lemma isIso_restrict_punctured : IsIso (f ∣_ (LocalCohomology.puncturedSpectrum (.of A))) :=
   isIso_morphismRestrict_of_isModification (.of A) hdim.le f hf _ (fun h => h rfl)
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- Every point of the punctured spectrum is the image of a point of `X`. -/
 theorem exists_apply_eq (P : PrimeSpectrum A) (hP : P ≠ closedPoint A) : ∃ y : X, f y = P := by
   have := isIso_restrict_punctured f hdim hf
-  obtain ⟨⟨y, hy⟩, h⟩ := (f ∣_ (puncturedSpectrum (.of A))).homeomorph.surjective
-    (⟨P, hP⟩ : (puncturedSpectrum (.of A)))
-  exact ⟨y, (morphismRestrict_base_coe f (puncturedSpectrum (.of A)) ⟨y, hy⟩).symm.trans
+  obtain ⟨⟨y, hy⟩, h⟩ := (f ∣_ (LocalCohomology.puncturedSpectrum (.of A))).homeomorph.surjective
+    (⟨P, hP⟩ : (LocalCohomology.puncturedSpectrum (.of A)))
+  exact ⟨y, (AlgebraicGeometry.morphismRestrict_base_coe f (LocalCohomology.puncturedSpectrum (.of A)) ⟨y, hy⟩).symm.trans
     (congrArg Subtype.val h)⟩
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- Points of `X` off the closed fibre are determined by their images. -/
 theorem eq_of_apply_eq {y y' : X} (hy : f y ≠ closedPoint A) (h : f y = f y') : y = y' := by
   have := isIso_restrict_punctured f hdim hf
-  have hinj := (f ∣_ (puncturedSpectrum (.of A))).homeomorph.injective
+  have hinj := (f ∣_ (LocalCohomology.puncturedSpectrum (.of A))).homeomorph.injective
   have hy' : f y' ≠ closedPoint A := h ▸ hy
-  have hyV : y ∈ f ⁻¹ᵁ (puncturedSpectrum (.of A)) := hy
-  have hyV' : y' ∈ f ⁻¹ᵁ (puncturedSpectrum (.of A)) := hy'
+  have hyV : y ∈ f ⁻¹ᵁ (LocalCohomology.puncturedSpectrum (.of A)) := hy
+  have hyV' : y' ∈ f ⁻¹ᵁ (LocalCohomology.puncturedSpectrum (.of A)) := hy'
   have := @hinj ⟨y, hyV⟩ ⟨y', hyV'⟩ (Subtype.ext
-    ((morphismRestrict_base_coe f _ ⟨y, hyV⟩).trans
-      (h.trans (morphismRestrict_base_coe f _ ⟨y', hyV'⟩).symm)))
+    ((AlgebraicGeometry.morphismRestrict_base_coe f _ ⟨y, hyV⟩).trans
+      (h.trans (AlgebraicGeometry.morphismRestrict_base_coe f _ ⟨y', hyV'⟩).symm)))
   exact congrArg Subtype.val this
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- Off the closed fibre the modification is an isomorphism on stalks. -/
 theorem isIso_stalkMap_of_ne_closedPoint {y : X} (hy : f y ≠ closedPoint A) :
     IsIso (f.stalkMap y) :=
   isIso_stalkMap_of_isIso_morphismRestrict f (isIso_restrict_punctured f hdim hf) (x := y) hy
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- At a point over a minimal prime of `cA`, with `A ⧸ cA` reduced, the maximal ideal of the local
 ring is generated by `c`. -/
 theorem exists_eq_mul_of_mem_maximalIdeal {c : A} (hred : _root_.IsReduced (A ⧸ Ideal.span {c}))
@@ -250,7 +252,7 @@ section Sections
 
 attribute [local instance] Scheme.commRingRingCatSheafObj
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (c : A)
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (c : A)
 
 /-- The global sections of `𝒪_Z` as an `A`-module. -/
 abbrev Glob : Type u := globalSectionsAsBaseModule X f (zeroSchemeStructureSheaf X f c)
@@ -294,26 +296,26 @@ section Residues
 attribute [local instance] Scheme.commRingRingCatSheafObj
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A]
-  {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ Spec (.of A)) (c : A)
+  {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (c : A)
 
 /-- A point of `X` over a minimal prime of `cA`. -/
 abbrev OverMin (y : X) : Prop := (f y).asIdeal ∈ (Ideal.span {c}).minimalPrimes
 
 variable {f c}
-omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [IsIntegral X] in
+omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [AlgebraicGeometry.IsIntegral X] in
 /-- At a point over a minimal prime of `cA`, `c` vanishes. -/
 lemma baseRingToStalk_mem_of_overMin {y : X} (hy : OverMin f c y) :
     baseRingToStalk f y c ∈ maximalIdeal (X.presheaf.stalk y) :=
   (baseRingToStalk_mem_maximalIdeal_iff f y c).mpr (hy.1.2 (Ideal.mem_span_singleton_self c))
 
-omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [IsIntegral X] in
+omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [AlgebraicGeometry.IsIntegral X] in
 /-- The kernel of `A ⟶ κ(y)` is the prime under `y`. -/
 lemma residueAlgebraMap_eq_zero_iff (y : X) (a : A) :
     residueAlgebraMap f y a = 0 ↔ a ∈ (f y).asIdeal := by
   rw [residueAlgebraMap_eq_residue_baseRingToStalk, ← baseRingToStalk_mem_maximalIdeal_iff]
   exact IsLocalRing.residue_eq_zero_iff _
 
-omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [IsIntegral X] in
+omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [AlgebraicGeometry.IsIntegral X] in
 /-- The residue at a point over a minimal prime of `cA` is additive. -/
 lemma residue_add {y : X} (hy : OverMin f c y) (s s' : Sec f c ⊤) :
     residue f c (s + s') y = residue f c s y + residue f c s' y := by
@@ -331,7 +333,7 @@ lemma residue_add {y : X} (hy : OverMin f c y) (s s' : Sec f c ⊤) :
     TopCat.Presheaf.germ_res_apply, TopCat.Presheaf.germ_res_apply]
   rfl
 
-omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [IsIntegral X] in
+omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [AlgebraicGeometry.IsIntegral X] in
 /-- The residue at a point over a minimal prime of `cA` is `A`-linear. -/
 lemma residue_smul {y : X} (hy : OverMin f c y) (a : A) (s : Glob f c) :
     residue f c (a • s) y = residueAlgebraMap f y a * residue f c s y := by
@@ -339,7 +341,7 @@ lemma residue_smul {y : X} (hy : OverMin f c y) (a : A) (s : Glob f c) :
     (proj_baseRes_mul_eq f c (proj_lift f c s y) a), map_mul, germ_baseRes, map_mul]
   rfl
 
-omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [IsIntegral X] in
+omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [AlgebraicGeometry.IsIntegral X] in
 /-- The residue of the section `a` is the image of `a`. -/
 lemma residue_base {y : X} (hy : OverMin f c y) (a : A) :
     residue f c (baseToZeroSchemeSections X f c a) y = residueAlgebraMap f y a := by
@@ -373,12 +375,12 @@ theorem eq_zero_of_forall_residue_eq_zero [IsNormal X] (hc : c ≠ 0)
     rw [← mul_assoc, hu.mul_val_inv, one_mul]
 
 omit hdim in
-omit [IsLocalRing A] [IsNoetherianRing A] [IsIntegral X] in
+omit [IsLocalRing A] [IsNoetherianRing A] [AlgebraicGeometry.IsIntegral X] in
 /-- **Integrality.** The residue of a section of `𝒪_Z` at a point over a minimal prime of `cA`
 is integral over `A`. -/
 theorem isIntegralElem_residue (s : Glob f c) {y : X} (hy : OverMin f c y) :
     (residueAlgebraMap f y).hom.IsIntegralElem (residue f c s y) := by
-  have : IsProper f := hf.isProper
+  have : AlgebraicGeometry.IsProper f := hf.isProper
   refine isIntegralElem_residue_of_forall_specializes f y _ fun x hyx => ?_
   refine ⟨liftGerm f c s x, ?_⟩
   change X.residue y (X.presheaf.stalkSpecializes hyx
@@ -387,7 +389,7 @@ theorem isIntegralElem_residue (s : Glob f c) {y : X} (hy : OverMin f c y) :
   exact (residue_eq (baseRingToStalk_mem_of_overMin hy) _ _ (proj_lift f c s x)).symm
 
 omit hdim hf in
-omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [IsIntegral X] in
+omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [AlgebraicGeometry.IsIntegral X] in
 /-- The residue at a point over a minimal prime of `cA` commutes with subtraction. -/
 lemma residue_sub {y : X} (hy : OverMin f c y) (s s' : Sec f c ⊤) :
     residue f c (s - s') y = residue f c s y - residue f c s' y := by
@@ -398,7 +400,7 @@ end Residues
 section Psi
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A]
-  {X : Scheme.{u}} [IsIntegral X] {f : X ⟶ Spec (.of A)} {c : A}
+  {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {f : X ⟶ AlgebraicGeometry.Spec (.of A)} {c : A}
 
 /-- A pair `(d, r)` presenting a section of `𝒪_Z` as the fraction `r / d` of `A ⧸ cA`: `d` lies in
 no minimal prime of `cA`, and `d s` and `r` have the same residue at every point over one. -/
@@ -443,14 +445,14 @@ variable (hdim : ringKrullDim A = 2) (hf : IsModification f)
 include hdim hf
 
 omit hf in
-omit [IsNormalDomain A] [IsIntegral X] in
+omit [IsNormalDomain A] [AlgebraicGeometry.IsIntegral X] in
 /-- A point over a minimal prime of `cA` is not over the closed point. -/
 lemma ne_closedPoint_of_overMin {y : X} (hy : OverMin f c y) : f y ≠ closedPoint A :=
   ne_closedPoint_of_mem_minimalPrimes f hdim hy
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- Over every minimal prime of `cA` there is a point of `X`. -/
-theorem exists_overMin {P : Ideal A} (hP : P ∈ (Ideal.span {c}).minimalPrimes) :
+theorem exists_overMin {P : _root_.Ideal A} (hP : P ∈ (Ideal.span {c}).minimalPrimes) :
     ∃ y : X, OverMin f c y ∧ (f y).asIdeal = P := by
   have := hP.1.1
   have hPm : P ≠ maximalIdeal A := fun h => maximalIdeal_notMem_minimalPrimes_span hdim c (h ▸ hP)
@@ -460,7 +462,7 @@ theorem exists_overMin {P : Ideal A} (hP : P ∈ (Ideal.span {c}).minimalPrimes)
   change (f y).asIdeal ∈ _
   rwa [hy]
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- Two presentations of the same section give fractions that agree modulo `cA`. -/
 theorem sub_mem_span_of_isGood {s : Glob f c} {d r d' r' : A} (hg : IsGood s d r)
     (hg' : IsGood s d' r') (hred : _root_.IsReduced (A ⧸ Ideal.span {c})) :
@@ -470,7 +472,7 @@ theorem sub_mem_span_of_isGood {s : Glob f c} {d r d' r' : A} (hg : IsGood s d r
   rw [← residueAlgebraMap_eq_zero_iff, map_sub, map_mul, map_mul, ← hg.2 y hy, ← hg'.2 y hy]
   ring
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- The fraction attached to a presentation does not depend on the presentation. -/
 theorem frac_eq_of_isGood {s : Glob f c} {d r d' r' : A} (hg : IsGood s d r)
     (hg' : IsGood s d' r') (hred : _root_.IsReduced (A ⧸ Ideal.span {c})) :
@@ -529,7 +531,7 @@ theorem exists_isGood (s : Glob f c) : ∃ d r : A, IsGood s d r := by
       rw [(residueAlgebraMap_eq_zero_iff y (e P)).mpr hmem, zero_mul]
 
 omit hdim hf in
-omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [IsIntegral X] in
+omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [AlgebraicGeometry.IsIntegral X] in
 /-- Presentations add. -/
 theorem isGood_add {s s' : Glob f c} {d r d' r' : A} (hg : IsGood s d r) (hg' : IsGood s' d' r') :
     IsGood (s + s') (d * d') (d' * r + d * r') := by
@@ -543,14 +545,14 @@ theorem isGood_add {s s' : Glob f c} {d r d' r' : A} (hg : IsGood s d r) (hg' : 
     ring
 
 omit hdim hf in
-omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [IsIntegral X] in
+omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [AlgebraicGeometry.IsIntegral X] in
 /-- Presentations are `A`-linear. -/
 theorem isGood_smul {s : Glob f c} {d r : A} (hg : IsGood s d r) (a : A) :
     IsGood (a • s) d (a * r) :=
   ⟨hg.1, fun y hy => by rw [residue_smul hy, map_mul, ← hg.2 y hy]; ring⟩
 
 omit hdim hf in
-omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [IsIntegral X] in
+omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [AlgebraicGeometry.IsIntegral X] in
 /-- The section `a` is presented by `(1, a)`. -/
 theorem isGood_base (a : A) : IsGood (baseToZeroSchemeSections X f c a) 1 a :=
   ⟨fun P hP h => hP.1.1.ne_top ((Ideal.eq_top_iff_one _).mpr h),
@@ -672,6 +674,7 @@ end Psi
 end AlgebraicGeometry.ZeroScheme
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open ZeroScheme
 
@@ -681,12 +684,12 @@ modification with `X` normal. The cokernel of `A ⟶ H⁰(Z, 𝒪_Z)`, for `Z` c
 length at most that of the cokernel of `A ⧸ cA` in its normalization. -/
 theorem length_quotient_baseToZeroSchemeSections_le_of_isReduced {A : Type u} [CommRing A]
     [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] (hdim : ringKrullDim A = 2) {c : A}
-    (hc : c ≠ 0) (hred : _root_.IsReduced (A ⧸ Ideal.span {c})) (X : Scheme.{u}) [IsNormal X]
-    (f : X ⟶ Spec (.of A)) (hf : IsModification f) :
+    (hc : c ≠ 0) (hred : _root_.IsReduced (A ⧸ Ideal.span {c})) (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsModification f) :
     Module.length A (globalSectionsAsBaseModule X f (zeroSchemeStructureSheaf X f c) ⧸
         LinearMap.range (baseToZeroSchemeSections X f c)) ≤
       Module.length (A ⧸ Ideal.span {c}) (normalizationCokernel (A ⧸ Ideal.span {c})) := by
-  have : IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
   set R := A ⧸ Ideal.span {c}
   set K := FractionRing R
   let Φ₀ : Glob f c →ₗ[A] integralClosure R K :=
@@ -725,7 +728,7 @@ for `Z ⊂ X` the closed subscheme cut out by `a`, has length at most `N`. -/
 theorem exists_uniform_bound_length_quotient_baseToZeroSchemeSections {A : Type u} [CommRing A]
     [IsLocalRing A] [IsNormalDomain A] [IsNagataRing A] (hdim : ringKrullDim A = 2) {a : A}
     (ha : a ≠ 0) :
-    ∃ N : ℕ, ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+    ∃ N : ℕ, ∀ (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsModification f →
       Module.length A (globalSectionsAsBaseModule X f (zeroSchemeStructureSheaf X f a) ⧸
         LinearMap.range (baseToZeroSchemeSections X f a)) ≤ N :=
   exists_bound_length_quotient_baseToZeroSchemeSections hdim ha
@@ -733,3 +736,4 @@ theorem exists_uniform_bound_length_quotient_baseToZeroSchemeSections {A : Type 
       (length_quotient_baseToZeroSchemeSections_le_of_isReduced hdim hc hred X f hf).trans hN
 
 end AlgebraicGeometry
+end Stacks

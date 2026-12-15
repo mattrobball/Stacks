@@ -250,10 +250,10 @@ private theorem twistSheafScalarMap_mulTrivSection_of_trivializingSection
     (twistSheafScalarMap 𝒮 F i (n * d) (m * e) hdeg a).val.app (op W)
         (mulTrivSection 𝒮 hf n F hWf t) = mulTrivSection 𝒮 hg m F hWg t := by
   refine Eq.trans (tensorSheafMap_app_toTensorSheafSection
-      (AlgebraicGeometry.Proj 𝒮).toRingedSpace F (twistingSheaf 𝒮 (n * d)) F
-      (twistingSheaf 𝒮 (m * e)) (𝟙 F) _ W t (trivializingSection 𝒮 hf n hWf)) ?_
+      (AlgebraicGeometry.Proj 𝒮).toRingedSpace F (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d)) F
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (m * e)) (𝟙 F) _ W t (trivializingSection 𝒮 hf n hWf)) ?_
   exact congrArg (fun y => toTensorSheafSection (AlgebraicGeometry.Proj 𝒮).toRingedSpace F
-      (twistingSheaf 𝒮 (m * e)) (op W)
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (m * e)) (op W)
       (t ⊗ₜ[(AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf.obj (op W)] y)) h
 
 /-- A map `g` with `g (φ x) = ψ x` for bijections `φ`, `ψ` is bijective. -/
@@ -317,7 +317,7 @@ theorem eq_of_mulTrivSection_twistSheafScalarMap
     {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hWf : W ≤ ProjectiveSpectrum.basicOpen 𝒮 f)
     (hWg : W ≤ ProjectiveSpectrum.basicOpen 𝒮 g)
-    {y : (twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.obj (op W)}
+    {y : (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.obj (op W)}
     {t t' : F.val.obj (op W)}
     (ht : mulTrivSection 𝒮 hf (n : ℤ) F hWf t = y)
     (ht' : mulTrivSection 𝒮 hg (m : ℤ) F hWg t' =

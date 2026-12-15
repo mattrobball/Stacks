@@ -104,15 +104,17 @@ sheaves consumes.
 * [Stacks Project, Tag 07AJ](https://stacks.math.columbia.edu/tag/07AJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe t
 
@@ -142,7 +144,7 @@ theorem baseTopology_toSiteKind_eq (τ : CoveringTopology) :
 theorem mem_precoverage_of_chosenCovering (τ : CoveringTopology) {X : B.Schemes}
     {E : PreZeroHypercover.{t + 1} X} (hE : B.chosenCovering τ ⟨X, E⟩) :
     (E.map B.inclusion).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty τ) (B.inclusion.obj X) := by
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) (B.inclusion.obj X) := by
   cases τ <;> exact B.mem_precoverage_of_mem_baseTopology_precoverage _ E hE
 
 /-- **Every `τ`-covering family of `Sch_κ` has the presieve of a chosen `τ`-covering family.** A
@@ -151,14 +153,14 @@ equivalent representative; it has the same presieve, so it is again a `τ`-cover
 theorem exists_chosenCovering_presieve₀_eq (τ : CoveringTopology) {X : B.Schemes}
     (E : PreZeroHypercover.{t + 1} X)
     (hE : (E.map B.inclusion).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty τ) (B.inclusion.obj X)) :
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) (B.inclusion.obj X)) :
     ∃ F : PreZeroHypercover.{t + 1} X,
       B.chosenCovering τ ⟨X, F⟩ ∧ F.presieve₀ = E.presieve₀ := by
-  have hEs := (Scheme.presieve₀_mem_precoverage_iff _).1 hE
+  have hEs := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).1 hE
   have hfppf : IsFppfCovering (κ := B.cutoff) ⟨X, E⟩ := by
-    change Presieve.map B.inclusion E.presieve₀ ∈ Scheme.fppfPrecoverage.coverings _
+    change Presieve.map B.inclusion E.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.coverings _
     rw [← PreZeroHypercover.presieve₀_map]
-    exact (Scheme.presieve₀_mem_precoverage_iff _).2 ⟨hEs.1, fun i =>
+    exact (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).2 ⟨hEs.1, fun i =>
       coveringMorphismProperty_le_flat_inf_locallyOfFinitePresentation τ _ (hEs.2 i)⟩
   obtain ⟨E', hE', hcomb⟩ := B.fppf_has_representative ⟨X, E⟩ hfppf
   obtain ⟨W, F⟩ := E'
@@ -166,9 +168,9 @@ theorem exists_chosenCovering_presieve₀_eq (τ : CoveringTopology) {X : B.Sche
   cases hobj
   dsimp only at hce
   have hpre : F.presieve₀ = E.presieve₀ :=
-    (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hce).symm
+    (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hce).symm
   have hF : (F.map B.inclusion).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty τ) (B.inclusion.obj X) := by
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) (B.inclusion.obj X) := by
     rw [PreZeroHypercover.presieve₀_map, hpre, ← PreZeroHypercover.presieve₀_map]
     exact hE
   refine ⟨F, ?_, hpre⟩
@@ -178,7 +180,7 @@ theorem exists_chosenCovering_presieve₀_eq (τ : CoveringTopology) {X : B.Sche
   | etale => exact ⟨hE', hF⟩
   | smooth => exact ⟨hE', hF⟩
   | syntomic =>
-      have h := (Scheme.presieve₀_mem_precoverage_iff (F.map B.inclusion)).1 hF
+      have h := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (F.map B.inclusion)).1 hF
       exact ⟨hE', h.2, Set.eq_univ_iff_forall.2 fun x => Set.mem_iUnion.2 (h.1 x)⟩
 
 end BigFppfSite
@@ -199,7 +201,7 @@ theorem coveringMorphismProperty_instances (τ : CoveringTopology) :
   | fppf =>
       exact ⟨MorphismProperty.comp_mem _ _ _ hf.1 hg.1, MorphismProperty.comp_mem _ _ _ hf.2 hg.2⟩
 
-variable {B : BigFppfSite.{t}} {X : Scheme.{t}} {hX : B.Contains X}
+variable {B : BigFppfSite.{t}} {X : AlgebraicGeometry.Scheme.{t}} {hX : B.Contains X}
 
 /-! ### Essential smallness, sheafification and lower shriek -/
 
@@ -280,8 +282,8 @@ theorem IsClosedUnderCoverings.of_coveringMorphismProperty {τ : CoveringTopolog
         | .inl _ => 𝟙 _
         | .inr _ => f.left }
   have hE : (E.map B.inclusion).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty τ) (B.inclusion.obj U.left) := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) (B.inclusion.obj U.left) := by
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun x ↦ ⟨.inl PUnit.unit, x, ?_⟩, fun i ↦ ?_⟩
     · change (B.inclusion.map (𝟙 U.left)) x = x
       simp
@@ -307,7 +309,7 @@ theorem IsClosedUnderCoverings.of_coveringMorphismProperty {τ : CoveringTopolog
 schemes is a `τ`-morphism: étale, smooth, syntomic, an open immersion, or flat and locally of
 finite presentation, according to `τ`. -/
 abbrev bigFppfOverCoveringMorphismProperty (τ : CoveringTopology) (B : BigFppfSite.{t})
-    (X : Scheme.{t}) (hX : B.Contains X) : MorphismProperty (BigFppfOver B X hX) :=
+    (X : AlgebraicGeometry.Scheme.{t}) (hX : B.Contains X) : MorphismProperty (BigFppfOver B X hX) :=
   ((coveringMorphismProperty.{t} τ).inverseImage B.inclusion).inverseImage
     (BigFppfOver.forget B X hX)
 
@@ -317,10 +319,10 @@ from the generating families of a precoverage to all covering sieves of the topo
 and then to the localization at `X`. -/
 theorem isRefinableBy_baseOverTopology (τ : CoveringTopology) ⦃V : BigFppfOver B X hX⦄
     (S : Sieve V) (hS : S ∈ BigFppfOver.baseOverTopology B X hX τ.toSiteKind V) :
-    (BigFppfOver.baseOverTopology B X hX τ.toSiteKind).IsRefinableBy
-      (bigFppfOverCoveringMorphismProperty τ B X hX) S := by
+    (CategoryTheory.GrothendieckTopology.IsRefinableBy (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)
+      (bigFppfOverCoveringMorphismProperty τ B X hX) S) := by
   obtain ⟨h₁, h₂, h₃⟩ := coveringMorphismProperty_instances.{t} τ
-  refine (B.baseTopology τ.toSiteKind).isRefinableBy_over _ (B.obj hX) (fun W T hT ↦ ?_) S hS
+  refine (CategoryTheory.GrothendieckTopology.isRefinableBy_over (B.baseTopology τ.toSiteKind) _ (B.obj hX) (fun W T hT ↦ ?_) S hS)
   rw [B.baseTopology_toSiteKind_eq τ] at hT ⊢
   refine Stack.isRefinableBy_toGrothendieck_of_members B _ _ (fun Y R hR Z g hg ↦ ?_) T hT
   obtain ⟨E, rfl, hE⟩ := hR
@@ -342,10 +344,10 @@ theorem isContinuous_ιOfLE_baseOverTopology (τ : CoveringTopology)
     {P₁ P₂ : ObjectProperty (BigFppfOver B X hX)} (h₁₂ : P₁ ≤ P₂)
     (hcov₁ : IsClosedUnderCoverings τ P₁) :
     (ObjectProperty.ιOfLE h₁₂).IsContinuous
-      (P₁.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
-      (P₂.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)) := by
+      ((CategoryTheory.Functor.inheritedTopology P₁.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)))
+      ((CategoryTheory.Functor.inheritedTopology P₂.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))) := by
   obtain ⟨h₁, h₂, h₃⟩ := coveringMorphismProperty_instances.{t} τ
-  exact ObjectProperty.isContinuous_ιOfLE_inheritedTopology
+  exact CategoryTheory.ObjectProperty.isContinuous_ιOfLE_inheritedTopology
     (Q := bigFppfOverCoveringMorphismProperty τ B X hX) (fun _ _ _ g f _ ↦ inferInstance)
     (fun _ _ f hf hU ↦ hcov₁.of_coveringMorphismProperty f hf hU)
     (isRefinableBy_baseOverTopology τ) h₁₂
@@ -361,10 +363,10 @@ theorem isCocontinuous_ιOfLE_baseOverTopology (τ : CoveringTopology)
     {P₁ P₂ : ObjectProperty (BigFppfOver B X hX)} (h₁₂ : P₁ ≤ P₂)
     (hcov₁ : IsClosedUnderCoverings τ P₁) (hcov₂ : IsClosedUnderCoverings τ P₂) :
     (ObjectProperty.ιOfLE h₁₂).IsCocontinuous
-      (P₁.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
-      (P₂.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)) := by
+      ((CategoryTheory.Functor.inheritedTopology P₁.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)))
+      ((CategoryTheory.Functor.inheritedTopology P₂.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))) := by
   obtain ⟨h₁, h₂, h₃⟩ := coveringMorphismProperty_instances.{t} τ
-  exact ObjectProperty.isCocontinuous_ιOfLE_inheritedTopology
+  exact CategoryTheory.ObjectProperty.isCocontinuous_ιOfLE_inheritedTopology
     (Q := bigFppfOverCoveringMorphismProperty τ B X hX) (fun _ _ _ g f _ ↦ inferInstance)
     (fun _ _ f hf hU ↦ hcov₁.of_coveringMorphismProperty f hf hU)
     (fun _ _ f hf hU ↦ hcov₂.of_coveringMorphismProperty f hf hU)
@@ -384,11 +386,11 @@ theorem fullyFaithful_isContinuous_isCocontinuous_ιOfLE_baseOverTopology (τ : 
     (hcov₁ : IsClosedUnderCoverings τ P₁) (hcov₂ : IsClosedUnderCoverings τ P₂) :
     (ObjectProperty.ιOfLE h₁₂).Full ∧ (ObjectProperty.ιOfLE h₁₂).Faithful ∧
       (ObjectProperty.ιOfLE h₁₂).IsContinuous
-        (P₁.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
-        (P₂.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)) ∧
+        ((CategoryTheory.Functor.inheritedTopology P₁.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)))
+        ((CategoryTheory.Functor.inheritedTopology P₂.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))) ∧
       (ObjectProperty.ιOfLE h₁₂).IsCocontinuous
-        (P₁.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
-        (P₂.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)) :=
+        ((CategoryTheory.Functor.inheritedTopology P₁.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)))
+        ((CategoryTheory.Functor.inheritedTopology P₂.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))) :=
   ⟨(ObjectProperty.fullyFaithfulιOfLE h₁₂).full, (ObjectProperty.fullyFaithfulιOfLE h₁₂).faithful,
     isContinuous_ιOfLE_baseOverTopology τ h₁₂ hcov₁,
     isCocontinuous_ιOfLE_baseOverTopology τ h₁₂ hcov₁ hcov₂⟩
@@ -402,18 +404,18 @@ is continuous, so restriction along it carries sheaves to sheaves. -/
 theorem isSheaf_inheritedTopology_bigOverPresheafAb (τ : CoveringTopology)
     {P : ObjectProperty (BigFppfOver B X hX)} (hcov : IsClosedUnderCoverings τ P) :
     Presheaf.IsSheaf
-      (P.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
+      ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)))
       (P.ι.op ⋙ bigOverPresheafAb B X hX) := by
   obtain ⟨h₁, h₂, h₃⟩ := coveringMorphismProperty_instances.{t} τ
   have : P.ι.IsContinuous
-      (P.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
+      ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)))
       (BigFppfOver.baseOverTopology B X hX τ.toSiteKind) :=
-    ObjectProperty.isContinuous_ι_inheritedTopology
+    CategoryTheory.ObjectProperty.isContinuous_ι_inheritedTopology
       (Q := bigFppfOverCoveringMorphismProperty τ B X hX) (fun _ _ _ g f _ ↦ inferInstance)
       (fun _ _ f hf hU ↦ hcov.of_coveringMorphismProperty f hf hU)
       (isRefinableBy_baseOverTopology τ)
   refine P.ι.op_comp_isSheaf
-    (P.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
+    ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)))
     (BigFppfOver.baseOverTopology B X hX τ.toSiteKind) ⟨bigOverPresheafAb B X hX, ?_⟩
   have hfppf := GrothendieckTopology.HasSheafCompose.isSheaf
     (F := forget₂ RingCat AddCommGrpCat) _ (BigFppfOver.structure_isSheaf B X hX)
@@ -478,18 +480,18 @@ theorem isIso_lowerShriekStructureSheafHom_baseOverTopology (τ : CoveringTopolo
     (hcov₁ : IsClosedUnderCoverings τ P₁) (hcov₂ : IsClosedUnderCoverings τ P₂)
     (hbase : P₁ (Over.mk (𝟙 (B.obj hX)))) (hline : IsClosedUnderAffineLine P₁) :
     letI : (ObjectProperty.ιOfLE h₁₂).IsContinuous
-        (P₁.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
-        (P₂.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)) :=
+        ((CategoryTheory.Functor.inheritedTopology P₁.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)))
+        ((CategoryTheory.Functor.inheritedTopology P₂.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))) :=
       isContinuous_ιOfLE_baseOverTopology τ h₁₂ hcov₁
     haveI := hasSheafify_fullSubcategory_bigFppfOver
-      (P₂.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
+      ((CategoryTheory.Functor.inheritedTopology P₂.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)))
     IsIso (lowerShriekStructureSheafHom h₁₂
-      (P₁.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
-      (P₂.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
+      ((CategoryTheory.Functor.inheritedTopology P₁.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)))
+      ((CategoryTheory.Functor.inheritedTopology P₂.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)))
       (isSheaf_inheritedTopology_bigOverPresheafAb τ hcov₂)) :=
   let := isContinuous_ιOfLE_baseOverTopology τ h₁₂ hcov₁
   haveI := hasSheafify_fullSubcategory_bigFppfOver
-    (P₂.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
+    ((CategoryTheory.Functor.inheritedTopology P₂.ι (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)))
   isIso_lowerShriekStructureSheafHom_of_isClosedUnderAffineLine h₁₂ _ _ _ hbase hline
 
 /-- **Stacks 07AJ (b) for the whole big category over `X`.** The three conditions of the source
@@ -497,19 +499,19 @@ hold for `C₁ = C₂ =` the big category over `X` itself, so the theorem above 
 records that its conditions are satisfiable, for every `τ`. -/
 theorem isIso_lowerShriekStructureSheafHom_baseOverTopology_top (τ : CoveringTopology) :
     letI : (ObjectProperty.ιOfLE (le_refl (⊤ : ObjectProperty (BigFppfOver B X hX)))).IsContinuous
-        ((⊤ : ObjectProperty (BigFppfOver B X hX)).ι.inheritedTopology
-          (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
-        ((⊤ : ObjectProperty (BigFppfOver B X hX)).ι.inheritedTopology
-          (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)) :=
+        ((CategoryTheory.Functor.inheritedTopology (⊤ : ObjectProperty (BigFppfOver B X hX)).ι
+          (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)))
+        ((CategoryTheory.Functor.inheritedTopology (⊤ : ObjectProperty (BigFppfOver B X hX)).ι
+          (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))) :=
       isContinuous_ιOfLE_baseOverTopology τ _ (isClosedUnderCoverings_top τ)
     haveI := hasSheafify_fullSubcategory_bigFppfOver
-      ((⊤ : ObjectProperty (BigFppfOver B X hX)).ι.inheritedTopology
-        (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
+      ((CategoryTheory.Functor.inheritedTopology (⊤ : ObjectProperty (BigFppfOver B X hX)).ι
+        (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)))
     IsIso (lowerShriekStructureSheafHom (le_refl (⊤ : ObjectProperty (BigFppfOver B X hX)))
-      ((⊤ : ObjectProperty (BigFppfOver B X hX)).ι.inheritedTopology
-        (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
-      ((⊤ : ObjectProperty (BigFppfOver B X hX)).ι.inheritedTopology
-        (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
+      ((CategoryTheory.Functor.inheritedTopology (⊤ : ObjectProperty (BigFppfOver B X hX)).ι
+        (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)))
+      ((CategoryTheory.Functor.inheritedTopology (⊤ : ObjectProperty (BigFppfOver B X hX)).ι
+        (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)))
       (isSheaf_inheritedTopology_bigOverPresheafAb τ (isClosedUnderCoverings_top τ))) :=
   isIso_lowerShriekStructureSheafHom_baseOverTopology τ _ (isClosedUnderCoverings_top τ)
     (isClosedUnderCoverings_top τ) top_base_obj isClosedUnderAffineLine_top
@@ -517,3 +519,4 @@ theorem isIso_lowerShriekStructureSheafHom_baseOverTopology_top (τ : CoveringTo
 end AlgebraicGeometry
 
 end
+end Stacks

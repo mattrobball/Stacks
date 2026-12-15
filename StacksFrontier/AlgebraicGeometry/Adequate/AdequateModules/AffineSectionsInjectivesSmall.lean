@@ -68,7 +68,7 @@ end Stacks.DenseSubsiteModules
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- Restriction of sheaves of modules to the affine subsite of a chosen big site, along the scalar
 identification, is an equivalence, at every module universe `max u m` above the universe `u`

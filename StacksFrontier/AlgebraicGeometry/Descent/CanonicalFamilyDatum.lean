@@ -75,17 +75,19 @@ product only.
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
 /-- The functor sending a scheme over `S` to its trivial descent datum relative to the constant
 family of identities of `S` indexed by `ι`: the member over each index is the scheme itself, and
 the gluing isomorphism is the symmetry of the product. -/
 @[implicit_reducible]
-def trivialFamilyFunctor (S : Scheme.{u}) (ι : Type v) :
+def trivialFamilyFunctor (S : AlgebraicGeometry.Scheme.{u}) (ι : Type v) :
     Over S ⥤ DescentData (S := S) (X := fun _ : ι ↦ S) (fun _ ↦ 𝟙 S) where
   obj U :=
     { obj := fun _ ↦ U
@@ -95,7 +97,7 @@ def trivialFamilyFunctor (S : Scheme.{u}) (ι : Type v) :
         intros
         apply prod.hom_ext
         · apply prod.hom_ext <;> apply Over.mkIdTerminal.hom_ext
-        · simp [prodMapLastTwo, prodMapFirstThird] }
+        · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird] }
   map g :=
     { hom := fun _ ↦ g
       comm := by intros; simp }
@@ -104,10 +106,10 @@ def trivialFamilyFunctor (S : Scheme.{u}) (ι : Type v) :
 
 /-- The trivial-datum functor `trivialFunctor S` is the trivial-datum functor of the one-member
 family of identities of `S`. -/
-lemma trivialFunctor_eq_trivialFamilyFunctor (S : Scheme.{u}) :
+lemma trivialFunctor_eq_trivialFamilyFunctor (S : AlgebraicGeometry.Scheme.{u}) :
     trivialFunctor S = trivialFamilyFunctor S Unit := rfl
 
-variable {ι : Type u} {S : Scheme.{u}} {X : ι → Scheme.{u}}
+variable {ι : Type u} {S : AlgebraicGeometry.Scheme.{u}} {X : ι → AlgebraicGeometry.Scheme.{u}}
 
 /-- The morphism of families from `{X i ⟶ S}` to the family of identities of `S` indexed by the
 same type: the index map is the identity, and the component at `i` is the morphism `X i ⟶ S`
@@ -146,3 +148,4 @@ lemma isEffectiveFamily_canonicalFamilyFunctor (f : ∀ i, X i ⟶ S) (U : Over 
   (canonicalFamilyFunctor f).obj_mem_essImage U
 
 end AlgebraicGeometry.DescentData
+end Stacks

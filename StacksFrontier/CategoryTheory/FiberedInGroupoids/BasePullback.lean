@@ -26,17 +26,19 @@ of `𝒵` over `F T`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.BasedCategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.BasedCategory
 
 open _root_.CategoryTheory.Functor
 
 universe v₁ u₁ v₂ u₂ v₃ u₃
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒮' : Type u₃} [Category.{v₃} 𝒮']
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒮' : Type u₃} [CategoryTheory.Category.{v₃} 𝒮']
 
 /-- An object of the pullback `F^* 𝒵`: an object `T` of `𝒮'` and an object of `𝒵` over
 `F T`. -/
-structure BasePullbackObj (F : 𝒮' ⥤ 𝒮) (𝒵 : BasedCategory.{v₂, u₂} 𝒮) where
+structure BasePullbackObj (F : 𝒮' ⥤ 𝒮) (𝒵 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮) where
   /-- The object of `𝒮'`. -/
   base : 𝒮'
   /-- The object of `𝒵`. -/
@@ -46,7 +48,7 @@ structure BasePullbackObj (F : 𝒮' ⥤ 𝒮) (𝒵 : BasedCategory.{v₂, u₂
 
 namespace BasePullbackObj
 
-variable {F : 𝒮' ⥤ 𝒮} {𝒵 : BasedCategory.{v₂, u₂} 𝒮}
+variable {F : 𝒮' ⥤ 𝒮} {𝒵 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮}
 
 /-- A morphism of the pullback `F^* 𝒵`: a morphism `g` of `𝒮'` and a morphism of `𝒵` lying over
 `F g`. -/
@@ -61,10 +63,10 @@ structure Hom (x y : BasePullbackObj F 𝒵) where
 
 attribute [instance] Hom.isHomLift
 
-instance category : Category.{max v₃ v₂} (BasePullbackObj F 𝒵) where
+instance category : CategoryTheory.Category.{max v₃ v₂} (BasePullbackObj F 𝒵) where
   Hom := Hom
   id x := ⟨𝟙 x.base, 𝟙 x.obj, by
-    rw [F.map_id]; exact IsHomLift.id x.over⟩
+    rw [F.map_id]; exact CategoryTheory.IsHomLift.id x.over⟩
   comp f g := ⟨f.base ≫ g.base, f.hom ≫ g.hom, by rw [F.map_comp]; infer_instance⟩
 
 @[ext]
@@ -92,7 +94,7 @@ instance {x y : BasePullbackObj F 𝒵} (f : x ⟶ y) : 𝒵.p.IsHomLift (F.map 
 end BasePullbackObj
 
 /-- The projection of the pullback `F^* 𝒵` to `𝒮'`. -/
-def BasePullbackObj.proj (F : 𝒮' ⥤ 𝒮) (𝒵 : BasedCategory.{v₂, u₂} 𝒮) :
+def BasePullbackObj.proj (F : 𝒮' ⥤ 𝒮) (𝒵 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮) :
     BasePullbackObj F 𝒵 ⥤ 𝒮' where
   obj x := x.base
   map f := BasePullbackObj.Hom.base f
@@ -102,12 +104,12 @@ def BasePullbackObj.proj (F : 𝒮' ⥤ 𝒮) (𝒵 : BasedCategory.{v₂, u₂}
 /-- The pullback `F^* 𝒵` of a based category `𝒵` over `𝒮` along a functor `F : 𝒮' ⥤ 𝒮`: the
 objects over `T` are the objects of `𝒵` over `F T`, and the morphisms over `g` are the morphisms
 of `𝒵` over `F g`. -/
-abbrev basePullback (F : 𝒮' ⥤ 𝒮) (𝒵 : BasedCategory.{v₂, u₂} 𝒮) :
-    BasedCategory.{max v₃ v₂, max u₃ u₂} 𝒮' where
+abbrev basePullback (F : 𝒮' ⥤ 𝒮) (𝒵 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮) :
+    CategoryTheory.BasedCategory.{max v₃ v₂, max u₃ u₂} 𝒮' where
   obj := BasePullbackObj F 𝒵
   p := BasePullbackObj.proj F 𝒵
 
-variable (F : 𝒮' ⥤ 𝒮) (𝒵 : BasedCategory.{v₂, u₂} 𝒮)
+variable (F : 𝒮' ⥤ 𝒮) (𝒵 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮)
 
 @[simp]
 lemma basePullback_p_obj (x : BasePullbackObj F 𝒵) :
@@ -123,25 +125,25 @@ lemma basePullback_isHomLift_iff {T T' : 𝒮'} (g : T' ⟶ T) {x y : BasePullba
     (f : x ⟶ y) :
     (basePullback F 𝒵).p.IsHomLift g f ↔
       ∃ (hx : x.base = T') (hy : y.base = T),
-        BasePullbackObj.Hom.base f = eqToHom hx ≫ g ≫ eqToHom hy.symm := by
+        BasePullbackObj.Hom.base f = CategoryTheory.eqToHom hx ≫ g ≫ CategoryTheory.eqToHom hy.symm := by
   constructor
   · intro h
-    exact ⟨IsHomLift.domain_eq (basePullback F 𝒵).p g f,
-      IsHomLift.codomain_eq (basePullback F 𝒵).p g f, IsHomLift.fac' (basePullback F 𝒵).p g f⟩
+    exact ⟨CategoryTheory.IsHomLift.domain_eq (basePullback F 𝒵).p g f,
+      CategoryTheory.IsHomLift.codomain_eq (basePullback F 𝒵).p g f, CategoryTheory.IsHomLift.fac' (basePullback F 𝒵).p g f⟩
   · rintro ⟨hx, hy, h⟩
-    exact IsHomLift.of_fac' (basePullback F 𝒵).p g f hx hy h
+    exact CategoryTheory.IsHomLift.of_fac' (basePullback F 𝒵).p g f hx hy h
 
 /-- **The pullback of a category fibred in groupoids is fibred in groupoids.** If `𝒵` is fibred
 in groupoids over `𝒮`, then so is its pullback `F^* 𝒵` over `𝒮'`, for any functor
 `F : 𝒮' ⥤ 𝒮`. -/
-theorem isFiberedInGroupoids_basePullback (h𝒵 : 𝒵.p.IsFiberedInGroupoids) :
-    (basePullback F 𝒵).p.IsFiberedInGroupoids where
+theorem isFiberedInGroupoids_basePullback (h𝒵 : (Functor.IsFiberedInGroupoids 𝒵.p)) :
+    (Functor.IsFiberedInGroupoids (basePullback F 𝒵).p) where
   exists_lift := by
     intro V U f (x : BasePullbackObj F 𝒵) hx
     change x.base = U at hx
     subst hx
     obtain ⟨y, φ, hφ⟩ := h𝒵.exists_lift (F.map f) x.obj x.over
-    let y' : BasePullbackObj F 𝒵 := ⟨V, y, IsHomLift.domain_eq 𝒵.p (F.map f) φ⟩
+    let y' : BasePullbackObj F 𝒵 := ⟨V, y, CategoryTheory.IsHomLift.domain_eq 𝒵.p (F.map f) φ⟩
     let φ' : BasePullbackObj.Hom y' x := ⟨f, φ, hφ⟩
     refine ⟨y', φ', ?_⟩
     change (basePullback F 𝒵).p.IsHomLift ((basePullback F 𝒵).p.map φ') φ'
@@ -153,16 +155,16 @@ theorem isFiberedInGroupoids_basePullback (h𝒵 : 𝒵.p.IsFiberedInGroupoids) 
     change f ≫ BasePullbackObj.Hom.base φ = BasePullbackObj.Hom.base ψ at hf
     have hfz : 𝒵.p.obj z.obj = F.obj z.base := z.over
     have hfy : 𝒵.p.obj y.obj = F.obj y.base := y.over
-    let f' : 𝒵.p.obj z.obj ⟶ 𝒵.p.obj y.obj := eqToHom hfz ≫ F.map f ≫ eqToHom hfy.symm
+    let f' : 𝒵.p.obj z.obj ⟶ 𝒵.p.obj y.obj := CategoryTheory.eqToHom hfz ≫ F.map f ≫ CategoryTheory.eqToHom hfy.symm
     have hf' : f' ≫ 𝒵.p.map (BasePullbackObj.Hom.hom φ) =
         𝒵.p.map (BasePullbackObj.Hom.hom ψ) := by
-      rw [IsHomLift.fac' 𝒵.p (F.map (BasePullbackObj.Hom.base φ)) (BasePullbackObj.Hom.hom φ),
-        IsHomLift.fac' 𝒵.p (F.map (BasePullbackObj.Hom.base ψ)) (BasePullbackObj.Hom.hom ψ)]
-      simp only [f', Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
+      rw [CategoryTheory.IsHomLift.fac' 𝒵.p (F.map (BasePullbackObj.Hom.base φ)) (BasePullbackObj.Hom.hom φ),
+        CategoryTheory.IsHomLift.fac' 𝒵.p (F.map (BasePullbackObj.Hom.base ψ)) (BasePullbackObj.Hom.hom ψ)]
+      simp only [f', CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans_assoc, CategoryTheory.eqToHom_refl, CategoryTheory.Category.id_comp]
       rw [← F.map_comp_assoc, hf]
     obtain ⟨χ, ⟨hχ₁, hχ₂⟩, huniq⟩ := h𝒵.unique_lift (BasePullbackObj.Hom.hom φ)
       (BasePullbackObj.Hom.hom ψ) f' hf'
-    have hχ : 𝒵.p.IsHomLift (F.map f) χ := IsHomLift.of_fac' 𝒵.p _ _ hfz hfy (by rw [hχ₁])
+    have hχ : 𝒵.p.IsHomLift (F.map f) χ := CategoryTheory.IsHomLift.of_fac' 𝒵.p _ _ hfz hfy (by rw [hχ₁])
     refine ⟨(⟨f, χ, hχ⟩ : BasePullbackObj.Hom z y), ⟨rfl, BasePullbackObj.hom_ext hf hχ₂⟩, ?_⟩
     intro ω ⟨hg₁, hg₂⟩
     change BasePullbackObj.Hom.base ω = f at hg₁
@@ -171,7 +173,8 @@ theorem isFiberedInGroupoids_basePullback (h𝒵 : 𝒵.p.IsFiberedInGroupoids) 
     have hl : 𝒵.p.IsHomLift (F.map f) (BasePullbackObj.Hom.hom ω) :=
       hg₁ ▸ BasePullbackObj.Hom.isHomLift ω
     have := huniq (BasePullbackObj.Hom.hom ω)
-      ⟨by rw [IsHomLift.fac' 𝒵.p (F.map f) (BasePullbackObj.Hom.hom ω)], hω₂⟩
+      ⟨by rw [CategoryTheory.IsHomLift.fac' 𝒵.p (F.map f) (BasePullbackObj.Hom.hom ω)], hω₂⟩
     exact BasePullbackObj.hom_ext hg₁ this
 
 end CategoryTheory.BasedCategory
+end Stacks

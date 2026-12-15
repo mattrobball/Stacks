@@ -35,14 +35,16 @@ universe of the schemes.
 * [Stacks Project, Tag 0DD7](https://stacks.math.columbia.edu/tag/0DD7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Torsion
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Torsion
+open scoped _root_.DirectSum
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section DirectSums
 
@@ -65,7 +67,7 @@ end DirectSums
 
 section Stalks
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The germ at a geometric point of a multiple of a section is that multiple of its germ. -/
 public theorem etaleGerm_nsmul (t : GeometricPoint S)
@@ -123,7 +125,7 @@ end Stalks
 section FShriek
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The direct image with compact support `f_!` of a locally quasi-finite morphism sends a torsion
 abelian sheaf on the small étale site of `X` to a torsion abelian sheaf on the small étale site of
@@ -146,3 +148,4 @@ end FShriek
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

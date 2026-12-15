@@ -62,7 +62,7 @@ of 01Y9, 01J3, 01YE, 01YF and 01YG.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules TopologicalSpace
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules TopologicalSpace
 
 universe u
 
@@ -76,7 +76,7 @@ irreducible because the closed immersion is a homeomorphism onto its range, whic
 set. -/
 theorem isIntegral_subscheme_vanishingIdeal_of_isIrreducible (Z : Closeds X)
     (hZ : IsIrreducible (Z : Set X)) :
-    IsIntegral (Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by
+    AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by
   have hirr : IrreducibleSpace (Scheme.IdealSheafData.vanishingIdeal Z).subscheme :=
     Scheme.IdealSheafData.irreducibleSpace_subscheme X _
       (by rw [Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]; exact hZ)
@@ -87,7 +87,7 @@ integral scheme.** This is the shape in which the quotient class of [Stacks, Tag
 `Stacks.AlgebraicGeometry.DevissageBounded.IsIdealPushforward`, asks for its subscheme. -/
 theorem exists_isIntegral_isClosedImmersion_range_eq (Z : Closeds X)
     (hZ : IsIrreducible (Z : Set X)) :
-    ∃ (W : Scheme.{u}) (i : W ⟶ X) (_ : IsClosedImmersion i) (_ : IsIntegral W),
+    ∃ (W : Scheme.{u}) (i : W ⟶ X) (_ : IsClosedImmersion i) (_ : AlgebraicGeometry.IsIntegral W),
       Set.range i.base = (Z : Set X) :=
   ⟨(Scheme.IdealSheafData.vanishingIdeal Z).subscheme,
     (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι, inferInstance,
@@ -99,8 +99,8 @@ support is contained in a closed set `Z`, some power of the ideal sheaf of the r
 structure on `Z` cuts the module down to the zero module. This is step 3 of the proof of
 [Stacks, Tag 01YF] in the form that step consumes it: it is what makes the `I`-adic filtration
 of the module finite. -/
-theorem exists_isZero_idealPowSmul [IsNoetherian X] (F : X.Modules) [F.IsQuasicoherent]
-    [F.IsCoherent] (Z : Closeds X) (hZ : SheafOfModules.supp F ⊆ (Z : Set X)) :
+theorem exists_isZero_idealPowSmul [AlgebraicGeometry.IsNoetherian X] (F : X.Modules) [F.IsQuasicoherent]
+    [(Root.SheafOfModules.IsCoherent F)] (Z : Closeds X) (hZ : SheafOfModules.supp F ⊆ (Z : Set X)) :
     ∃ n : ℕ, IsZero
       (IdealPowerSmul.idealPowSmul (IdealPowerSmul.closedIdeal Z) n F).toSheafOfModules := by
   obtain ⟨n, hn⟩ := IdealPowerSmul.exists_supp_idealPowSmul_subset F ⊥ Z (by simpa using hZ)

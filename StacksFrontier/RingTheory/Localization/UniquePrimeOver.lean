@@ -57,6 +57,7 @@ expressed by saying that `S_p`, the localization of `S` at the image of `R ∖ p
 
 @[expose] public section
 
+namespace Stacks
 open scoped Pointwise
 
 /-- If `p` is a prime of `R` with a unique prime `q` of `S` lying over it, and `R → S`
@@ -122,3 +123,4 @@ theorem localization_eq_of_unique_prime_over
   exact IsLocalization.of_le (M := Algebra.algebraMapSubmonoid S p.primeCompl)
     q.primeCompl h_le h_units
 
+end Stacks

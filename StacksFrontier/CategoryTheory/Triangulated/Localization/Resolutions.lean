@@ -28,6 +28,7 @@ inclusion induces an equivalence `(W ∩ Arrows(P))⁻¹P ≌ W⁻¹C`.
 * [Stacks, Tag 0GSL](https://stacks.math.columbia.edu/tag/0GSL).
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ v u₁ u₂ u
@@ -36,7 +37,7 @@ universe v₁ v₂ v u₁ u₂ u
 
 section Resolutions
 
-open CategoryTheory Limits MorphismProperty Pretriangulated
+open _root_.CategoryTheory Limits MorphismProperty Pretriangulated
 
 /-- A morphism of localizers `Φ` with fully faithful functor, whose source class is the
 inverse image of the target class, and which has left resolutions, is a localized
@@ -124,6 +125,7 @@ private lemma isTriangulated_localizedFunctor_of_isTriangulated
     (CatCommSq.iso Φ.functor W₁.Q W₂.Q (Φ.localizedFunctor W₁.Q W₂.Q)).symm
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -139,8 +141,8 @@ including the exactness of this equivalence, is
 `isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isTriangulated`. -/
 @[sga "4½ Etat_0 2.4.2" "(a)"]
 theorem isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence
-    (hW : W.IsSaturated) [W.IsCompatibleWithTriangulation] :
-    (W.inverseImage P.ι).IsSaturated ∧
+    (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) [W.IsCompatibleWithTriangulation] :
+    (CategoryTheory.MorphismProperty.IsSaturated (W.inverseImage P.ι)) ∧
       (W.inverseImage P.ι).IsCompatibleWithTriangulation ∧
       (({ functor := P.ι, map := le_rfl } :
             LocalizerMorphism (W.inverseImage P.ι) W).HasLeftResolutions →
@@ -174,8 +176,8 @@ functor is an equivalence. Together: `W'⁻¹P ⥤ W⁻¹C` is an equivalence of
 categories. -/
 @[stacks 0GSL]
 theorem isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isTriangulated
-    (hW : W.IsSaturated) [W.IsCompatibleWithTriangulation] :
-    ∃ (hS : (W.inverseImage P.ι).IsSaturated)
+    (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) [W.IsCompatibleWithTriangulation] :
+    ∃ (hS : (CategoryTheory.MorphismProperty.IsSaturated (W.inverseImage P.ι)))
       (hT : (W.inverseImage P.ι).IsCompatibleWithTriangulation),
       letI := hW.hasLeftCalculusOfFractions
       letI := hS.hasLeftCalculusOfFractions
@@ -205,3 +207,4 @@ end CategoryTheory.ObjectProperty
 end Resolutions
 
 end
+end Stacks

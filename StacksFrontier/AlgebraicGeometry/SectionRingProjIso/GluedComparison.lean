@@ -80,7 +80,7 @@ variable {Y : Scheme.{u}} (M : Y.Modules) [Stacks.Ample.IsInvertibleModule Y M]
 /-- **The identity of `Γ_*(Y, M)`, as a datum of [Stacks, Tag 01NK].** In degree `n` it reads a
 homogeneous element of `Γ_*(Y, M)`, a morphism `𝒪_Y ⟶ M^{⊗ n}`, as a global section of
 `M^{⊗ n}`. -/
-def canonicalSections : GradedSections (grading M) M where
+def canonicalSections : GradedSections (AmpleFiniteAvoidance.grading M) M where
   toFun n := (Stacks.SectionRingGeometric.schemeGlobalSectionsAddEquiv Y
       (natTensorPow M n)).toAddMonoidHom.comp
     (Stacks.ExternalGrading.summandEquiv (powSections M) n).symm.toAddMonoidHom
@@ -96,19 +96,19 @@ def canonicalSections : GradedSections (grading M) M where
       Stacks.AlgebraicGeometry.ProjChartFromRatios.mulSections_globalSection]
 
 /-- The value of `canonicalSections M` on a homogeneous element. -/
-theorem canonicalSections_toFun (n : ℕ) (x : grading M n) :
+theorem canonicalSections_toFun (n : ℕ) (x : AmpleFiniteAvoidance.grading M n) :
     (canonicalSections M).toFun n x = globalSection Y _ ((x : sectionRing M) n) := rfl
 
 /-- The value of `canonicalSections M` on the homogeneous element named by a section. -/
 theorem canonicalSections_toFun_of (n : ℕ) (s : powSections M n)
-    (h : DirectSum.of (powSections M) n s ∈ grading M n) :
+    (h : DirectSum.of (powSections M) n s ∈ AmpleFiniteAvoidance.grading M n) :
     (canonicalSections M).toFun n ⟨_, h⟩ = globalSection Y _ s := by
   rw [canonicalSections_toFun, DirectSum.of_eq_same]
 
 /-- The nonvanishing open of a value of `canonicalSections M` is the open `Y_s` of
 [Stacks, Tag 01PZ]. -/
 theorem nonvanishingOpen_canonicalSections_of (n : ℕ) (s : powSections M n)
-    (h : DirectSum.of (powSections M) n s ∈ grading M n) :
+    (h : DirectSum.of (powSections M) n s ∈ AmpleFiniteAvoidance.grading M n) :
     nonvanishingOpen Y (natTensorPow M n) ((canonicalSections M).toFun n ⟨_, h⟩) = nvOpen M s := by
   rw [canonicalSections_toFun_of]
   rfl
@@ -130,7 +130,7 @@ theorem coveringOpen_canonicalSections :
 
 omit [Ample.IsInvertibleModule Y M] in
 /-- A homogeneous element of the section ring is the inclusion of its own component. -/
-theorem of_apply_of_mem {i : ℕ} {z : sectionRing M} (hz : z ∈ grading M i) :
+theorem of_apply_of_mem {i : ℕ} {z : sectionRing M} (hz : z ∈ AmpleFiniteAvoidance.grading M i) :
     DirectSum.of (powSections M) i (z i) = z := by
   obtain ⟨z', rfl⟩ := hz
   rw [DirectSum.of_eq_same]
@@ -140,13 +140,13 @@ degree `e` and on an open `V ⊆ Y_s`, the ring map `Γ_*(Y, M)_{(s)} ⟶ Γ(Y, 
 [Stacks, Tag 01NK] for `canonicalSections M`, `x / sⁿ ↦ x / sⁿ`, is
 `Stacks.SectionRingChartMap.chartRingMap`, which is `x / sⁿ ↦ (s x) / s^{n+1}`. -/
 theorem lift_eq_chartRingMap {e : ℕ} (s : powSections M e) (he : 0 < e)
-    (hf : DirectSum.of (powSections M) e s ∈ grading M e) {V : Y.Opens}
+    (hf : DirectSum.of (powSections M) e s ∈ AmpleFiniteAvoidance.grading M e) {V : Y.Opens}
     (hV : V ≤ nonvanishingOpen Y (natTensorPow M e) ((canonicalSections M).toFun e ⟨_, hf⟩))
     (hV' : V ≤ nvOpen M s) :
     ((canonicalSections M).homogeneousRatios hf hV).lift he
       = Stacks.SectionRingChartMap.chartRingMap M s hV' := by
-  refine Stacks.ProjGlobalSectionsAppTop.away_ringHom_ext (grading M) hf fun n x hx => ?_
-  have hx' : x ∈ grading M (n * e) := hx
+  refine Stacks.ProjGlobalSectionsAppTop.away_ringHom_ext (AmpleFiniteAvoidance.grading M) hf fun n x hx => ?_
+  have hx' : x ∈ AmpleFiniteAvoidance.grading M (n * e) := hx
   rw [(canonicalSections M).lift_mk hf hV he n x hx ⟨x, hx'⟩ rfl,
     Stacks.SectionRingChartMap.chartRingMap_mk, Stacks.SectionRingChartMap.chartFamily_apply,
     Stacks.SectionRingChartMap.numMapR_def]
@@ -159,7 +159,7 @@ theorem lift_eq_chartRingMap {e : ℕ} (s : powSections M e) (he : 0 < e)
   rw [Stacks.SectionRingChartMap.ratioR_of_self, mul_one] at key
   have hgg : DirectSum.of (powSections M) (n * e + e) (mul g s)
       = DirectSum.of (powSections M) (e * (n + 1)) (powSec M s (n + 1)) := by
-    have hpow : (DirectSum.of (powSections M) e s ^ n : sectionRing M) ∈ grading M (n * e) :=
+    have hpow : (DirectSum.of (powSections M) e s ^ n : sectionRing M) ∈ AmpleFiniteAvoidance.grading M (n * e) :=
       SetLike.pow_mem_graded n hf
     have hgdef : DirectSum.of (powSections M) (n * e) g = DirectSum.of (powSections M) e s ^ n :=
       of_apply_of_mem M hpow
@@ -177,7 +177,7 @@ theorem lift_eq_chartRingMap {e : ℕ} (s : powSections M e) (he : 0 < e)
 /-- **On an open inside `Y_s` the morphism of [Stacks, Tag 01PZ] is the chart of
 [Stacks, Tag 01NK] at `s`.** -/
 theorem ι_comp_projHomOfIsAmple_eq_chartToProj (hM : Stacks.Ample.IsAmple Y M) {e : ℕ}
-    (s : powSections M e) (he : 0 < e) (hf : DirectSum.of (powSections M) e s ∈ grading M e)
+    (s : powSections M e) (he : 0 < e) (hf : DirectSum.of (powSections M) e s ∈ AmpleFiniteAvoidance.grading M e)
     {V : Y.Opens}
     (hV : V ≤ nonvanishingOpen Y (natTensorPow M e) ((canonicalSections M).toFun e ⟨_, hf⟩)) :
     V.ι ≫ Stacks.SectionRingProjMorphism.projHomOfIsAmple M hM
@@ -190,7 +190,7 @@ theorem ι_comp_projHomOfIsAmple_eq_chartToProj (hM : Stacks.Ample.IsAmple Y M) 
     Stacks.SectionRingChartOpen.chartHomOn_val M s he hV']
   change _ = V.toSpecΓ ≫ Spec.map (CommRingCat.ofHom
       (((canonicalSections M).homogeneousRatios hf hV).lift he)) ≫
-    AlgebraicGeometry.Proj.awayι (grading M) _ hf he
+    AlgebraicGeometry.Proj.awayι (AmpleFiniteAvoidance.grading M) _ hf he
   rw [lift_eq_chartRingMap M s he hf hV hV']
 
 /-- **The morphism of [Stacks, Tag 01NK] for `canonicalSections M` is the morphism of

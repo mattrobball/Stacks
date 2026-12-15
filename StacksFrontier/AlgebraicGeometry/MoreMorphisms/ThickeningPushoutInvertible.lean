@@ -79,7 +79,7 @@ theorem isIso_fiberHom_pullback_snd {S P V' : Scheme.{u}} (j : S ⟶ P) [IsClose
     (hj : Function.Surjective j) (g : V' ⟶ P) (s' : P) :
     IsIso (Stacks.Flatness.fiberHom (pullback.snd j g) g s') := by
   obtain ⟨l, hl⟩ := exists_comp_eq_fromSpecResidueField j hj s'
-  let σ : g.fiber s' ⟶ pullback j g :=
+  let σ : g.fiber s' ⟶ Limits.pullback j g :=
     pullback.lift (g.fiberToSpecResidueField s' ≫ l) (g.fiberι s')
       (by rw [Category.assoc, hl, Scheme.Hom.fiber_fac])
   have hσ : σ ≫ pullback.snd j g = g.fiberι s' := pullback.lift_snd _ _ _
@@ -119,8 +119,8 @@ subscheme of the base is.** For a surjective closed immersion `j : S ⟶ P`, a m
 restriction of `M` to every fibre of `g` is invertible. -/
 theorem isInvertible_pullback_fiberι {S P V' : Scheme.{u}} (j : S ⟶ P) [IsClosedImmersion j]
     (hj : Function.Surjective j) (g : V' ⟶ P) (s' : P) (M : V'.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback j g).presheaf
-      (pullback j g).ringCatSheaf.property ((Scheme.Modules.pullback (pullback.snd j g)).obj M)] :
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback j g).presheaf
+      (Limits.pullback j g).ringCatSheaf.property ((Scheme.Modules.pullback (pullback.snd j g)).obj M)] :
     AlgebraicGeometry.SheafOfModules.IsInvertible (g.fiber s').presheaf
       (g.fiber s').ringCatSheaf.property ((Scheme.Modules.pullback (g.fiberι s')).obj M) := by
   have := isIso_fiberHom_pullback_snd j hj g s'
@@ -155,9 +155,9 @@ presentation, flat over `P`, whose pullback to `S ×_P V'` is invertible. Then `
 theorem isInvertible_of_isInvertible_pullback_snd {S P V' : Scheme.{u}} (j : S ⟶ P)
     [IsClosedImmersion j] (hj : Function.Surjective j) (g : V' ⟶ P)
     [LocallyOfFinitePresentation g] (M : V'.Modules) [M.IsFinitePresentation]
-    (hflat : IsFlatOver g.toLRSHom.toShHom M)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback j g).presheaf
-      (pullback j g).ringCatSheaf.property ((Scheme.Modules.pullback (pullback.snd j g)).obj M)] :
+    (hflat : AlgebraicGeometry.IsFlatOver g.toLRSHom.toShHom M)
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback j g).presheaf
+      (Limits.pullback j g).ringCatSheaf.property ((Scheme.Modules.pullback (pullback.snd j g)).obj M)] :
     AlgebraicGeometry.SheafOfModules.IsInvertible V'.presheaf V'.ringCatSheaf.property M := by
   have hfp : _root_.SheafOfModules.IsFinitePresentation
       (R := structureSheafRing V'.toRingedSpace) M := ‹M.IsFinitePresentation›
@@ -169,25 +169,25 @@ theorem isInvertible_of_isInvertible_pullback_snd {S P V' : Scheme.{u}} (j : S �
   obtain ⟨x, hx⟩ := (pullback.snd j g).surjective x'
   -- the stalk of the restriction to `S ×_P V'` is a base change of `M_{x'}`, and is free of rank
   -- one
-  let : Algebra (V'.presheaf.stalk x') ((pullback j g).presheaf.stalk x) :=
+  let : Algebra (V'.presheaf.stalk x') ((Limits.pullback j g).presheaf.stalk x) :=
     (((pullback.snd j g).stalkMap x).hom.comp
       (V'.presheaf.stalkCongr (.of_eq hx.symm)).hom.hom).toAlgebra
   obtain ⟨e₁⟩ := Stacks.Divisors.exists_modulePullbackStalkLinearEquiv_of_eq
     (pullback.snd j g) M x x' hx
-  have : AlgebraicGeometry.SheafOfModules.IsInvertible (pullback j g).sheaf.obj
-      (pullback j g).ringCatSheaf.property
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback j g).sheaf.obj
+      (Limits.pullback j g).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd j g)).obj M) := ‹_›
   obtain ⟨e₂⟩ := Stacks.Divisors.nonempty_stalk_linearEquiv_of_isInvertible
     ((Scheme.Modules.pullback (pullback.snd j g)).obj M) x
   let e := e₂.symm.trans e₁
   have : IsLocalRing (V'.presheaf.stalk x') := V'.isLocalRing x'
-  have : IsLocalRing ((pullback j g).presheaf.stalk x) := (pullback j g).isLocalRing x
+  have : IsLocalRing ((Limits.pullback j g).presheaf.stalk x) := (Limits.pullback j g).isLocalRing x
   have hnz : ∃ a : TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) M.val.presheaf x', a ≠ 0 := by
     by_contra hn
     push Not at hn
     have : Subsingleton (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) M.val.presheaf x') :=
       ⟨fun a b ↦ by rw [hn a, hn b]⟩
-    exact (not_subsingleton ((pullback j g).presheaf.stalk x)) e.toEquiv.subsingleton
+    exact (not_subsingleton ((Limits.pullback j g).presheaf.stalk x)) e.toEquiv.subsingleton
   have := isInvertible_pullback_fiberι j hj g (g x') M
   have hF := (flatQuasicoherent_of_isInvertible (𝟙 (g.fiber (g x')))
     ((Scheme.Modules.pullback (g.fiberι (g x'))).obj M)).2
@@ -199,7 +199,7 @@ theorem isInvertible_of_isInvertible_pullback_snd {S P V' : Scheme.{u}} (j : S �
     _root_.SheafOfModules.instIsFiniteTypeOfIsFinitePresentation M
   have hfin : Module.Finite (V'.presheaf.stalk x')
       (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) M.val.presheaf x') :=
-    _root_.SheafOfModules.finite_stalk V'.sheaf M x'
+    SheafOfModules.finite_stalk V'.sheaf M x'
   have : Module.Free (V'.presheaf.stalk x')
       (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) M.val.presheaf x') :=
     Module.free_of_flat_of_isLocalRing

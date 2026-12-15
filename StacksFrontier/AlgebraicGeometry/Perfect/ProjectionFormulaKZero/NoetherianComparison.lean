@@ -28,21 +28,23 @@ tensor product `D_perf(𝒪_X) × D^b_Coh(𝒪_X) ⟶ D^b_Coh(𝒪_X)`
 * [Stacks Project, Tag 0FDK](https://stacks.math.columbia.edu/tag/0FDK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.ParityEulerClass
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The parity Euler class of a coherent module placed in degree `0` is its class.** -/
 theorem parityEulerClass_single (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
@@ -83,8 +85,8 @@ theorem isLocallyBoundedCoherent_of_boundedCoherent (K : DerivedCategory X.Modul
 isomorphism `e` sending the class of a coherent module to the class of that module placed in
 degree `0` — the identification of [Stacks, Tag 0FDF] — and every `K ∈ D^b_Coh(𝒪_X)`,
 `e (χ K) = [K]`. -/
-theorem addEquiv_parityEulerClass_eq_cls [IsLocallyNoetherian X]
-    (e : CoherentKZero X ≃+ K0 (boundedCoherentAtScheme X).FullSubcategory)
+theorem addEquiv_parityEulerClass_eq_cls [AlgebraicGeometry.IsLocallyNoetherian X]
+    (e : CoherentKZero X ≃+ CategoryTheory.Pretriangulated.K0 (boundedCoherentAtScheme X).FullSubcategory)
     (hexists : ∀ G : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf,
       ∃ D : (boundedCoherentAtScheme X).FullSubcategory,
         Nonempty (D.obj ≅ (DerivedCategory.singleFunctor
@@ -92,10 +94,10 @@ theorem addEquiv_parityEulerClass_eq_cls [IsLocallyNoetherian X]
     (hchar : ∀ (G : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)
       (D : (boundedCoherentAtScheme X).FullSubcategory),
         (D.obj ≅ (DerivedCategory.singleFunctor (SheafOfModules.{u} X.ringCatSheaf) 0).obj G.obj) →
-          e (KZero.mk _ G) = K0.cls D)
+          e (KZero.mk _ G) = CategoryTheory.Pretriangulated.K0.cls D)
     (K : (boundedCoherentAtScheme X).FullSubcategory) :
-    e (parityEulerClass K.obj) = K0.cls K := by
-  let ψ : K0 (boundedCoherentAtScheme X).FullSubcategory →+ CoherentKZero X :=
+    e (parityEulerClass K.obj) = CategoryTheory.Pretriangulated.K0.cls K := by
+  let ψ : CategoryTheory.Pretriangulated.K0 (boundedCoherentAtScheme X).FullSubcategory →+ CoherentKZero X :=
     QuotientAddGroup.lift _ (FreeAddCommGroup.lift fun D => parityEulerClass D.obj) fun a ha => by
       refine (AddSubgroup.closure_le (K := (FreeAddCommGroup.lift fun D :
         (boundedCoherentAtScheme X).FullSubcategory => parityEulerClass D.obj).ker)).2 ?_ ha
@@ -109,8 +111,8 @@ theorem addEquiv_parityEulerClass_eq_cls [IsLocallyNoetherian X]
       simp only [SetLike.mem_coe, AddMonoidHom.mem_ker, map_sub, FreeAddCommGroup.lift_apply_of, h₂]
       abel
   have hψ : ∀ D : (boundedCoherentAtScheme X).FullSubcategory,
-      ψ (K0.cls D) = parityEulerClass D.obj := fun D => by
-    simp only [ψ, K0.cls]
+      ψ (CategoryTheory.Pretriangulated.K0.cls D) = parityEulerClass D.obj := fun D => by
+    simp only [ψ, CategoryTheory.Pretriangulated.K0.cls]
     rw [QuotientAddGroup.lift_mk, FreeAddCommGroup.lift_apply_of]
   have hcomp : ψ.comp e.toAddMonoidHom = AddMonoidHom.id _ := by
     refine KZero.hom_ext fun G => ?_
@@ -118,7 +120,7 @@ theorem addEquiv_parityEulerClass_eq_cls [IsLocallyNoetherian X]
     change ψ (e (KZero.mk _ G)) = KZero.mk _ G
     rw [hchar G D i, hψ D, parityEulerClass_congr i]
     exact parityEulerClass_single G
-  obtain ⟨y, hy⟩ := e.surjective (K0.cls K)
+  obtain ⟨y, hy⟩ := e.surjective (CategoryTheory.Pretriangulated.K0.cls K)
   have h : ψ (e y) = y := DFunLike.congr_fun hcomp y
   rw [hy, hψ K] at h
   rw [h, hy]
@@ -129,10 +131,10 @@ theorem addEquiv_parityEulerClass_eq_cls [IsLocallyNoetherian X]
 `AlgebraicGeometry.exists_module_coherentKZero` — `e` sends the class of a coherent module to the
 class of that module in degree `0`, and `e([P] • [ℱ]) = [P ⊗^𝐋 ℱ]` — the scalar multiplication of
 `m` on classes is `perfectCoherentSMul`. -/
-theorem perfectCoherentSMul_eq_smul [IsNoetherian X] :
+theorem perfectCoherentSMul_eq_smul [AlgebraicGeometry.IsNoetherian X] :
     letI := (perfectTensorStructureScheme X).commRing
-    ∀ (m : Module (K0 (perfectAtScheme X).FullSubcategory) (CoherentKZero X))
-      (e : CoherentKZero X ≃+ K0 (boundedCoherentAtScheme X).FullSubcategory),
+    ∀ (m : Module (CategoryTheory.Pretriangulated.K0 (perfectAtScheme X).FullSubcategory) (CoherentKZero X))
+      (e : CoherentKZero X ≃+ CategoryTheory.Pretriangulated.K0 (boundedCoherentAtScheme X).FullSubcategory),
       (∀ G : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf,
         ∃ D : (boundedCoherentAtScheme X).FullSubcategory,
           Nonempty (D.obj ≅ (DerivedCategory.singleFunctor
@@ -141,7 +143,7 @@ theorem perfectCoherentSMul_eq_smul [IsNoetherian X] :
         (D : (boundedCoherentAtScheme X).FullSubcategory),
           (D.obj ≅ (DerivedCategory.singleFunctor
             (SheafOfModules.{u} X.ringCatSheaf) 0).obj G.obj) →
-            e (KZero.mk _ G) = K0.cls D) →
+            e (KZero.mk _ G) = CategoryTheory.Pretriangulated.K0.cls D) →
       (∀ (K : (perfectAtScheme X).FullSubcategory)
         (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)
         (L : (boundedCoherentAtScheme X).FullSubcategory)
@@ -149,14 +151,14 @@ theorem perfectCoherentSMul_eq_smul [IsNoetherian X] :
           (SheafOfModules.{u} X.ringCatSheaf) 0).obj F.obj)
         (h : boundedCoherentAtScheme X (((TorFormula.derivedTensor X).obj K.obj).obj L.obj)),
           letI := m
-          e (K0.cls K • KZero.mk _ F) =
-            K0.cls (⟨((TorFormula.derivedTensor X).obj K.obj).obj L.obj, h⟩ :
+          e (CategoryTheory.Pretriangulated.K0.cls K • KZero.mk _ F) =
+            CategoryTheory.Pretriangulated.K0.cls (⟨((TorFormula.derivedTensor X).obj K.obj).obj L.obj, h⟩ :
               (boundedCoherentAtScheme X).FullSubcategory)) →
       ∀ (P : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory X)
         (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf),
         letI := m
-        perfectCoherentSMul X (K0.cls P) (KZero.mk _ F) =
-          K0.cls (⟨P.obj, P.property⟩ : (perfectAtScheme X).FullSubcategory) •
+        perfectCoherentSMul X (CategoryTheory.Pretriangulated.K0.cls P) (KZero.mk _ F) =
+          CategoryTheory.Pretriangulated.K0.cls (⟨P.obj, P.property⟩ : (perfectAtScheme X).FullSubcategory) •
             KZero.mk _ F := by
   intro m e hexists hchar hsmul P F
   obtain ⟨L, ⟨i⟩⟩ := hexists F
@@ -171,16 +173,18 @@ theorem perfectCoherentSMul_eq_smul [IsNoetherian X] :
 /-- **On a Noetherian scheme the product `perfectCoherentSMul` is the scalar multiplication of a
 module structure of `K'₀(X)` over the Grothendieck ring `K₀(X)` of [Stacks, Tag 0FDK]**, namely the
 one of `AlgebraicGeometry.exists_module_coherentKZero`. -/
-theorem exists_module_perfectCoherentSMul_eq_smul [IsNoetherian X] :
+theorem exists_module_perfectCoherentSMul_eq_smul [AlgebraicGeometry.IsNoetherian X] :
     letI := (perfectTensorStructureScheme X).commRing
-    ∃ m : Module (K0 (perfectAtScheme X).FullSubcategory) (CoherentKZero X),
+    ∃ m : Module (CategoryTheory.Pretriangulated.K0 (perfectAtScheme X).FullSubcategory) (CoherentKZero X),
       ∀ (P : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory X)
         (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf),
         letI := m
-        perfectCoherentSMul X (K0.cls P) (KZero.mk _ F) =
-          K0.cls (⟨P.obj, P.property⟩ : (perfectAtScheme X).FullSubcategory) •
+        perfectCoherentSMul X (CategoryTheory.Pretriangulated.K0.cls P) (KZero.mk _ F) =
+          CategoryTheory.Pretriangulated.K0.cls (⟨P.obj, P.property⟩ : (perfectAtScheme X).FullSubcategory) •
             KZero.mk _ F := by
   obtain ⟨m, e, h₁, h₂, h₃⟩ := exists_module_coherentKZero X
   exact ⟨m, perfectCoherentSMul_eq_smul m e h₁ h₂ h₃⟩
 
 end AlgebraicGeometry.ParityEulerClass
+end
+end Stacks

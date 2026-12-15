@@ -94,43 +94,45 @@ Tag 0A27 rather than a clause of either tag.
 * [Stacks Project, Tag 0B8M](https://stacks.math.columbia.edu/tag/0B8M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.IsLocalRing
 open Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry.MultiplePointLength
+open scoped _root_.AlgebraicGeometry
 
 section Point
 
-variable {Y : Scheme.{u}} [IsLocallyNoetherian Y] [IsIntegral Y]
+variable {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsIntegral Y]
   {y : Y} (hy : IsClosed ({y} : Set Y))
 
-omit [IsLocallyNoetherian Y] [IsIntegral Y] in
+omit [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsIntegral Y] in
 /-- **The subscheme cut out by a positive power of the ideal sheaf of a closed point sits at
 that point.** The space of the subscheme is the support of the ideal sheaf, a positive power
 does not move a support, and the support of the reduced structure on `{y}` is `{y}`. -/
 theorem range_subschemeι_vanishingIdeal_pow (n : ℕ) (hn : 0 < n) :
-    Set.range ((Scheme.IdealSheafData.vanishingIdeal
+    Set.range ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{y}, hy⟩ : Closeds Y) ^ n).subschemeι).base = ({y} : Set Y) := by
-  rw [Scheme.IdealSheafData.range_subschemeι]
-  change ((Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ^ n).supportSet) = _
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
+  change ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ^ n).supportSet) = _
   rw [Stacks.Divisors.supportSet_pow _ hn]
   exact supportSet_vanishingIdeal_singleton hy
 
-omit [IsLocallyNoetherian Y] [IsIntegral Y] in
+omit [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsIntegral Y] in
 /-- **The subscheme cut out by `ℐ_y^n`, for `n ≥ 1`, has at most one point**: its image is the
 single point `y`, and a closed immersion is injective. -/
 theorem subsingleton_subscheme_vanishingIdeal_pow (n : ℕ) (hn : 0 < n) :
     Subsingleton
-      ((Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ^ n).subscheme) := by
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ^ n).subscheme) := by
   refine ⟨fun a b => ?_⟩
   have h := fun c => Set.mem_singleton_iff.mp
     ((Set.ext_iff.mp (range_subschemeι_vanishingIdeal_pow hy n hn) _).mp ⟨c, rfl⟩)
-  exact (IsClosedImmersion.isClosedEmbedding
-    (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ^ n).subschemeι).injective
+  exact (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ^ n).subschemeι).injective
     ((h a).trans (h b).symm)
 
 end Point
@@ -147,27 +149,27 @@ theorem topologicalKrullDim_le_zero_of_subsingleton (Z : Type*) [TopologicalSpac
 
 section Chain
 
-variable (k : Type u) [Field k] {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **On a one-point scheme proper over a field, a module that is finite locally free of rank
 one has the same `H⁰`-dimension as the structure sheaf.** Every module on such a scheme has
 support of dimension at most zero, so clause (5) of [Stacks, Tag 0AYT] at rank one gives
 `χ(Z, 𝒪_Z ⊗ ℒ) = χ(Z, 𝒪_Z)`, tensoring by the structure sheaf leaves an Euler characteristic
 unchanged, and clause (4) turns each Euler characteristic into the dimension of `H⁰`. -/
-theorem finrank_cohomologyOverField_zero_eq_of_subsingleton [IsProper g] [Subsingleton Z]
+theorem finrank_cohomologyOverField_zero_eq_of_subsingleton [AlgebraicGeometry.IsProper g] [Subsingleton Z]
     (L : Z.Modules) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1] :
     Module.finrank k (cohomologyOverField k g L 0) =
       Module.finrank k (cohomologyOverField k g (SheafOfModules.unit Z.ringCatSheaf) 0) := by
-  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian g
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
   have := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
-  have hLcoh : L.IsCoherent :=
+  have hLcoh : (Root.SheafOfModules.IsCoherent L) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isFiniteLocallyFree (X := Z) L
-  have hucoh : (SheafOfModules.unit Z.ringCatSheaf).IsCoherent :=
+  have hucoh : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
-  have hdimL : topologicalKrullDim (_root_.SheafOfModules.supp L) ≤ 0 :=
+  have hdimL : topologicalKrullDim (SheafOfModules.supp L) ≤ 0 :=
     topologicalKrullDim_le_zero_of_subsingleton _
   have hdimu : topologicalKrullDim
-      (_root_.SheafOfModules.supp (SheafOfModules.unit Z.ringCatSheaf)) ≤ 0 :=
+      (SheafOfModules.supp (SheafOfModules.unit Z.ringCatSheaf)) ≤ 0 :=
     topologicalKrullDim_le_zero_of_subsingleton _
   obtain ⟨hT, hχ⟩ := exists_eulerCharacteristic_tensorSheaf_eq_rank_mul k g
     (SheafOfModules.unit Z.ringCatSheaf) hdimu L 1
@@ -194,15 +196,15 @@ ring at that point, `k`-linearly.** The whole space is the only open neighbourho
 so the colimit computing the stalk is attained at `⊤`; the germ map is a ring homomorphism, and
 the `k`-algebra structure on the stalk is the one it transports. -/
 def globalSectionsStalkLinearEquiv [Subsingleton Z] (z : Z) :
-    letI : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+    letI : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
     letI : Algebra k (Z.presheaf.stalk z) :=
       ((Z.presheaf.germ ⊤ z trivial).hom.comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toAlgebra
     Γ(Z, ⊤) ≃ₗ[k] Z.presheaf.stalk z :=
-  letI : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+  letI : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
   letI : Algebra k (Z.presheaf.stalk z) :=
     ((Z.presheaf.germ ⊤ z trivial).hom.comp
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toAlgebra
   haveI : IsIso (Z.presheaf.Γgerm z) :=
     TopCat.Presheaf.isIso_Γgerm_of_forall_eq_top Z.presheaf z (eq_top_of_mem_of_subsingleton z)
   LinearEquiv.ofBijective
@@ -220,7 +222,7 @@ end Chain
 clause of [Stacks, Tag 0B8M] states its conclusion with
 `Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank`; the two classes carry the same
 field, so the passage between them rebuilds one structure from the other. -/
-theorem isFiniteLocallyFreeOfRank_one_of_isInvertible {X : Scheme.{u}} (L : X.Modules)
+theorem isFiniteLocallyFreeOfRank_one_of_isInvertible {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules)
     (h : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L) :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
   ((Stacks.SheafOfModules.isInvertible_iff_isFiniteLocallyFreeOfRank_one_algebraicGeometry
@@ -259,7 +261,7 @@ end Length
 
 section Quotient
 
-variable (k : Type u) [Field k] {W : Scheme.{u}} (q : W ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {W : AlgebraicGeometry.Scheme.{u}} (q : W ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The germ map and the map on local rings commute with the map on global functions**, at
 `⊤`. This is the naturality of `AlgebraicGeometry.Scheme.Hom.stalkMap` read at the whole
@@ -267,7 +269,7 @@ space. -/
 theorem germ_comp_stalkMap_subschemeι (D : W.IdealSheafData) (z : D.subscheme) :
     W.presheaf.germ ⊤ (D.subschemeι z) trivial ≫ D.subschemeι.stalkMap z
       = D.subschemeι.appTop ≫ D.subscheme.presheaf.germ ⊤ z trivial := by
-  simpa using Scheme.Hom.germ_stalkMap D.subschemeι ⊤ z trivial
+  simpa using AlgebraicGeometry.Scheme.Hom.germ_stalkMap D.subschemeι ⊤ z trivial
 
 /-- **The map on local rings along a closed subscheme respects the `k`-algebra structures** the
 two structure morphisms induce. The structure morphism of the subscheme is the closed immersion
@@ -276,14 +278,14 @@ followed by that of the ambient scheme, so both composites `k ⟶ 𝒪_{Z,z}` ru
 theorem stalkMap_algebraMap_eq (D : W.IdealSheafData) (z : D.subscheme) (a : k) :
     (D.subschemeι.stalkMap z).hom
         ((W.presheaf.germ ⊤ (D.subschemeι z) trivial).hom
-          (((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom a))
+          (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom a))
       = (D.subscheme.presheaf.germ ⊤ z trivial).hom
-          (((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom a) := by
-  have hc : ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop) ≫
+          (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom a) := by
+  have hc : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop) ≫
         (W.presheaf.germ ⊤ (D.subschemeι z) trivial ≫ D.subschemeι.stalkMap z)
-      = ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop) ≫
+      = ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop) ≫
         D.subscheme.presheaf.germ ⊤ z trivial := by
-    rw [germ_comp_stalkMap_subschemeι, Scheme.Hom.comp_appTop]
+    rw [germ_comp_stalkMap_subschemeι, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     simp only [Category.assoc]
   exact DFunLike.congr_fun (CommRingCat.hom_ext_iff.mp hc) a
 
@@ -296,18 +298,18 @@ respects the two `k`-algebra structures is
 def subschemeStalkQuotAlgEquiv (D : W.IdealSheafData) (z : D.subscheme) :
     letI : Algebra k (W.presheaf.stalk (D.subschemeι z)) :=
       ((W.presheaf.germ ⊤ (D.subschemeι z) trivial).hom.comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom).toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom).toAlgebra
     letI : Algebra k (D.subscheme.presheaf.stalk z) :=
       ((D.subscheme.presheaf.germ ⊤ z trivial).hom.comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom).toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom).toAlgebra
     (W.presheaf.stalk (D.subschemeι z) ⧸ IdealSheafData.stalk D (D.subschemeι z))
       ≃ₐ[k] D.subscheme.presheaf.stalk z :=
   letI : Algebra k (W.presheaf.stalk (D.subschemeι z)) :=
     ((W.presheaf.germ ⊤ (D.subschemeι z) trivial).hom.comp
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom).toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom).toAlgebra
   letI : Algebra k (D.subscheme.presheaf.stalk z) :=
     ((D.subscheme.presheaf.germ ⊤ z trivial).hom.comp
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom).toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom).toAlgebra
   AlgEquiv.ofCommutes (IdealSheafData.subschemeStalkQuotEquiv D z) fun a => by
     rw [show (algebraMap k (W.presheaf.stalk (D.subschemeι z) ⧸
         IdealSheafData.stalk D (D.subschemeι z))) a
@@ -321,26 +323,26 @@ a closed immersion does not change cohomology, so the count passes to the subsch
 restriction of an invertible module is finite locally free of rank one, so on a one-point space
 it has the `H⁰`-dimension of the structure sheaf; and degree-zero cohomology of the structure
 sheaf is global functions, which on a one-point space is the local ring there. -/
-theorem finrank_cohomologyOverField_pushforward_pullback_eq_finrank_stalk [IsProper q]
+theorem finrank_cohomologyOverField_pushforward_pullback_eq_finrank_stalk [AlgebraicGeometry.IsProper q]
     (D : W.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D]
     [Subsingleton D.subscheme] (z : D.subscheme) :
     letI : Algebra k (D.subscheme.presheaf.stalk z) :=
       ((D.subscheme.presheaf.germ ⊤ z trivial).hom.comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom).toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom).toAlgebra
     Module.finrank k (cohomologyOverField k q
-        ((Scheme.Modules.pushforward D.subschemeι).obj
-          ((Scheme.Modules.pullback D.subschemeι).obj (modulesInvertibleSheaf D))) 0)
+        ((AlgebraicGeometry.Scheme.Modules.pushforward D.subschemeι).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (modulesInvertibleSheaf D))) 0)
       = Module.finrank k (D.subscheme.presheaf.stalk z) := by
   have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (modulesInvertibleSheaf D) 1 :=
     isFiniteLocallyFreeOfRank_one_of_isInvertible _ inferInstance
   have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback D.subschemeι).obj (modulesInvertibleSheaf D)) 1 :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (modulesInvertibleSheaf D)) 1 :=
     isFiniteLocallyFreeOfRank_pullback D.subschemeι (modulesInvertibleSheaf D) 1
   let : Algebra k Γ(D.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom.toAlgebra
   let : Algebra k (D.subscheme.presheaf.stalk z) :=
     ((D.subscheme.presheaf.germ ⊤ z trivial).hom.comp
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom).toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom).toAlgebra
   have hΓ : Module.finrank k (cohomologyOverField k (D.subschemeι ≫ q)
       (SheafOfModules.unit D.subscheme.ringCatSheaf) 0) = Module.finrank k Γ(D.subscheme, ⊤) :=
     finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections k (D.subschemeι ≫ q)
@@ -353,10 +355,11 @@ end Quotient
 end AlgebraicGeometry.MultiplePointLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open MultiplePointLength
 
-variable (k : Type u) [Field k] {Y : Scheme.{u}} (q : Y ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **Clause (2) of [Stacks, Tag 0AYT] at a multiple point of a curve.** Let `Y` be a locally
 Noetherian integral scheme proper over a field `k`, and let `y` be a closed point at which
@@ -377,35 +380,35 @@ dimension at most zero and its higher cohomology vanishes; the count is therefor
 `k`-dimension of a space of global functions, namely `𝒪_{Y,y}/𝔪_y^{N+1}`, whose length over
 `𝒪_{Y,y}` is `N + 1`. -/
 theorem finrank_cohomologyOverField_multiplePoint_ge
-    [IsLocallyNoetherian Y] [IsIntegral Y] (hq : IsProper q) (_hc : IsCurve k q)
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsIntegral Y] (hq : AlgebraicGeometry.IsProper q) (_hc : IsCurve k q)
     {y : Y} (hy : IsClosed ({y} : Set Y))
     [IsDiscreteValuationRing (Y.presheaf.stalk y)] (N : ℕ) :
     N + 1 ≤ Module.finrank k (cohomologyOverField k q
-      ((Scheme.Modules.pushforward
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ^ (N + 1)).subschemeι).obj
-        ((Scheme.Modules.pullback
-            (Scheme.IdealSheafData.vanishingIdeal
+      ((AlgebraicGeometry.Scheme.Modules.pushforward
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ^ (N + 1)).subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               (⟨{y}, hy⟩ : Closeds Y) ^ (N + 1)).subschemeι).obj
           (modulesInvertibleSheaf
-            (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ^ (N + 1))))) 0) := by
-  have : IsProper q := hq
-  set D := Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ^ (N + 1) with hD
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ^ (N + 1))))) 0) := by
+  have : AlgebraicGeometry.IsProper q := hq
+  set D := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ^ (N + 1) with hD
   have : Subsingleton D.subscheme :=
     subsingleton_subscheme_vanishingIdeal_pow hy (N + 1) N.succ_pos
   have hyD : y ∈ D.support := by
-    rw [hD, Scheme.IdealSheafData.support_pow_succ,
-      ← Scheme.IdealSheafData.mem_supportSet_iff_mem_support,
+    rw [hD, AlgebraicGeometry.Scheme.IdealSheafData.support_pow_succ,
+      ← AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support,
       supportSet_vanishingIdeal_singleton hy]
     rfl
   let z : D.subscheme := IdealSheafData.subschemePoint _ y hyD
   let algΓ : Algebra k Γ(D.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom.toAlgebra
   let algS : Algebra k (D.subscheme.presheaf.stalk z) :=
     ((D.subscheme.presheaf.germ ⊤ z trivial).hom.comp
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom).toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom).toAlgebra
   let algR : Algebra k (Y.presheaf.stalk y) :=
     ((Y.presheaf.germ ⊤ y trivial).hom.comp
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom).toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop).hom).toAlgebra
   have hst : IdealSheafData.stalk D y = maximalIdeal (Y.presheaf.stalk y) ^ (N + 1) := by
     rw [hD, IdealSheafData.stalk_pow, IdealSheafData.stalk_vanishingIdeal_singleton y hy]
   have e : (Y.presheaf.stalk y ⧸ maximalIdeal (Y.presheaf.stalk y) ^ (N + 1)) ≃ₐ[k]
@@ -425,3 +428,4 @@ theorem finrank_cohomologyOverField_multiplePoint_ge
 end AlgebraicGeometry
 
 end
+end Stacks

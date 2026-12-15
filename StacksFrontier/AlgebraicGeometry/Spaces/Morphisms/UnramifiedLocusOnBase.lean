@@ -106,13 +106,15 @@ the first projection.
 * [Stacks Project, Tag 05X9](https://stacks.math.columbia.edu/tag/05X9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Unramifiedness at a point of a scheme -/
 
@@ -123,17 +125,17 @@ An affine open `A` of the open subscheme witnessing unramifiedness of the restri
 point has affine open image in the source, the image lies over the same affine open of the
 target, and the map on sections over the image agrees with the one over `A` up to the
 isomorphism the open immersion induces on sections. -/
-private theorem unramifiedAt_of_unramified_ι_comp {X Y : Scheme.{u}} (f : X ⟶ Y) (W : X.Opens)
+private theorem unramifiedAt_of_unramified_ι_comp {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (W : X.Opens)
     (hW : Unramified (W.ι ≫ f)) (x : X) (hxW : x ∈ W) : UnramifiedAt f x := by
   obtain ⟨A, hA, hxA, V, hV, e, -⟩ := hW.unramifiedAt ⟨x, hxW⟩
   have he : W.ι ''ᵁ A ≤ f ⁻¹ᵁ V := Set.image_subset_iff.mpr e
   have hiso : IsIso (W.ι.appLE (W.ι ''ᵁ A) A (W.ι.preimage_image_eq A).ge) :=
     inferInstanceAs (IsIso (W.ι.app _ ≫
       W.toScheme.presheaf.map (eqToHom (W.ι.preimage_image_eq A).symm).op))
-  have key := HasRingHomProperty.appLE (@Unramified.{u}) (W.ι ≫ f) hW ⟨V, hV⟩ ⟨A, hA⟩ e
-  rw [← Scheme.Hom.appLE_comp_appLE W.ι f V (W.ι ''ᵁ A) A he
+  have key := AlgebraicGeometry.HasRingHomProperty.appLE (@Unramified.{u}) (W.ι ≫ f) hW ⟨V, hV⟩ ⟨A, hA⟩ e
+  rw [← AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE W.ι f V (W.ι ''ᵁ A) A he
       (W.ι.preimage_image_eq A).ge, CommRingCat.hom_comp,
-    (HasRingHomProperty.isLocal_ringHomProperty
+    (AlgebraicGeometry.HasRingHomProperty.isLocal_ringHomProperty
       (@Unramified.{u})).respectsIso.cancel_right_isIso] at key
   refine ⟨W.ι ''ᵁ A, hA.image_of_isOpenImmersion W.ι, ⟨⟨x, hxW⟩, hxA, rfl⟩, V, hV, he, ?_⟩
   let : Algebra Γ(Y, V) Γ(X, W.ι ''ᵁ A) := (f.appLE V (W.ι ''ᵁ A) he).hom.toAlgebra
@@ -146,7 +148,7 @@ on some open neighbourhood of that point.
 The unramified locus is open by Stacks 0475, and a morphism all of whose points are points of
 unramifiedness is unramified on the corresponding open subscheme. -/
 @[sga "3 XI 1.3"]
-private theorem unramifiedAt_iff_exists_opens {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+private theorem unramifiedAt_iff_exists_opens {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
     UnramifiedAt f x ↔ ∃ U : X.Opens, x ∈ U ∧ Unramified (U.ι ≫ f) := by
   refine ⟨fun hx => ⟨⟨{z | UnramifiedAt f z}, isOpen_setOf_unramifiedAt f⟩, hx,
     unramified_ι_comp_of_forall_unramifiedAt f _ fun _ hz => hz⟩, ?_⟩
@@ -166,10 +168,10 @@ unramified.
 under the additional hypothesis that `f` is locally of finite type; no finiteness is needed
 here. -/
 @[sga "3 XI 1.3"]
-theorem unramifiedAt_iff_hasRepresentativeWithProperty' {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+theorem unramifiedAt_iff_hasRepresentativeWithProperty' {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
     UnramifiedAt f x ↔
       MorphismOfGerms.HasRepresentativeWithProperty
-        (@Unramified.{u} : MorphismProperty Scheme.{u}) (MorphismOfGerms.ofSchemeHom f x) := by
+        (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (MorphismOfGerms.ofSchemeHom f x) := by
   rw [unramifiedAt_iff_exists_opens]
   constructor
   · rintro ⟨U, hxU, hU⟩
@@ -184,14 +186,14 @@ theorem unramifiedAt_iff_hasRepresentativeWithProperty' {X Y : Scheme.{u}} (f : 
     have hrestrict : W.ι ≫ f = X.homOfLE hWr ≫ r.hom := by
       rw [heq, ← Category.assoc]
       exact (congrArg (fun k => k ≫ f) (by simp : X.homOfLE hWtop ≫ X.topIso.hom = W.ι)).symm
-    have : IsZariskiLocalAtSource (@Unramified.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (Q := _)
+    have : AlgebraicGeometry.IsZariskiLocalAtSource (@Unramified.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := _)
     rw [hrestrict]
-    exact IsZariskiLocalAtSource.comp hP _
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.comp hP _
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The unramified locus under base change -/
 
@@ -217,19 +219,19 @@ theorem isUnramifiedAt_iff_of_isPullback {X' X Y' Y : (BigFppfOver B S hS)ᵒᵖ
     IsUnramifiedAt B S hS f (pointsMap B S hS X' g' x') ↔ IsUnramifiedAt B S hS f' x' := by
   obtain ⟨c, c', pU, q, hsq, hft, hpoint, -⟩ :=
     exists_etaleChartAtPoint_pair_of_isPullback B S hS sq hX hY' hY hf x'
-  have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) := hft
+  have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) := hft
   have hQ : MorphismOfGerms.IsEtaleLocalOnSourceAndTarget
       (MorphismOfGerms.HasRepresentativeWithProperty
-        (@_root_.AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})) :=
+        (@AlgebraicGeometry.Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     MorphismOfGerms.hasRepresentativeWithProperty_isEtaleLocalOnSourceAndTarget _
-      _root_.AlgebraicGeometry.unramified_isEtaleLocalOnSourceAndTarget
+      unramified_isEtaleLocalOnSourceAndTarget
   rw [isUnramifiedAt_iff_holdsOnEveryEtaleChartAtPoint B S hS hX hY f _,
     isUnramifiedAt_iff_holdsOnEveryEtaleChartAtPoint B S hS hX' hY' f' x',
     holdsOnEveryEtaleChartAtPoint_iff_of_chart B S hS _ hQ f _ c,
     holdsOnEveryEtaleChartAtPoint_iff_of_chart B S hS _ hQ f' x' c',
-    ← _root_.AlgebraicGeometry.unramifiedAt_iff_hasRepresentativeWithProperty',
-    ← _root_.AlgebraicGeometry.unramifiedAt_iff_hasRepresentativeWithProperty', hpoint]
-  exact _root_.AlgebraicGeometry.unramifiedAt_iff_of_isPullback hsq (c'.sourcePoint B S hS)
+    ← AlgebraicGeometry.unramifiedAt_iff_hasRepresentativeWithProperty',
+    ← AlgebraicGeometry.unramifiedAt_iff_hasRepresentativeWithProperty', hpoint]
+  exact unramifiedAt_iff_of_isPullback hsq (c'.sourcePoint B S hS)
 
 /-! ### The open locus on the base, Stacks 05X8 -/
 
@@ -254,7 +256,7 @@ variable {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 over `Z` by morphisms `p` and `q` with `f ≫ q = p`: a morphism `X ×_Z Z' ⟶ Y ×_Z Z'` between
 the canonical fibre products. -/
 noncomputable def baseChangeOverBase (f : X ⟶ Y) (p : X ⟶ Z) (q : Y ⟶ Z) (hfq : f ≫ q = p)
-    {Z' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : Z' ⟶ Z) : pullback p g ⟶ pullback q g :=
+    {Z' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : Z' ⟶ Z) : Limits.pullback p g ⟶ Limits.pullback q g :=
   pullback.lift (pullback.fst p g ≫ f) (pullback.snd p g)
     (by rw [Category.assoc, hfq, pullback.condition])
 
@@ -304,17 +306,17 @@ theorem exists_isOpenSubspace_forall_factorsThrough_iff_isUnramified_baseChange
     (pointsMap B S hS X p '' {x : points B S hS X | IsUnramifiedAt B S hS f x}ᶜ)ᶜ
     (hpc _ hclosed).isOpen_compl
   refine ⟨W, hWopen, fun Z' hZ' g => ?_⟩
-  have hPX : IsAlgebraicSpace B S hS (pullback p g) :=
+  have hPX : IsAlgebraicSpace B S hS (Limits.pullback p g) :=
     isAlgebraicSpace_pullback B S hS p g hX hZ' hZ
-  have hPY : IsAlgebraicSpace B S hS (pullback q g) :=
+  have hPY : IsAlgebraicSpace B S hS (Limits.pullback q g) :=
     isAlgebraicSpace_pullback B S hS q g hY hZ' hZ
-  have hfibre : Set.range (pointsMap B S hS (pullback p g) (pullback.fst p g)) =
+  have hfibre : Set.range (pointsMap B S hS (Limits.pullback p g) (pullback.fst p g)) =
       pointsMap B S hS X p ⁻¹' Set.range (pointsMap B S hS Z' g) := by
     rw [← Set.image_univ, ← Set.image_univ,
       preimage_image_pointsMap_of_isPullback B S hS (IsPullback.of_hasPullback p g).flip Set.univ,
       Set.preimage_univ]
   have htfae : IsUnramified B S hS (baseChangeOverBase B S hS f p q hfq g) ↔
-      ∀ x' : points B S hS (pullback p g),
+      ∀ x' : points B S hS (Limits.pullback p g),
         IsUnramifiedAt B S hS (baseChangeOverBase B S hS f p q hfq g) x' :=
     (isUnramified_tfae B S hS hPX hPY (baseChangeOverBase B S hS f p q hfq g)).out 1 2
   have hat := fun x' => isUnramifiedAt_iff_of_isPullback B S hS
@@ -327,7 +329,7 @@ theorem exists_isOpenSubspace_forall_factorsThrough_iff_isUnramified_baseChange
     exact hsub ⟨_, rfl⟩ ⟨_, hbad, (pointsMap_apply_comm B S hS
       (IsPullback.of_hasPullback p g).flip.w x').symm⟩
   · rintro hall _ ⟨z', rfl⟩ ⟨x, hxbad, hx⟩
-    obtain ⟨x', hx'⟩ : x ∈ Set.range (pointsMap B S hS (pullback p g) (pullback.fst p g)) := by
+    obtain ⟨x', hx'⟩ : x ∈ Set.range (pointsMap B S hS (Limits.pullback p g) (pullback.fst p g)) := by
       rw [hfibre]
       exact ⟨z', hx.symm⟩
     exact hxbad (hx' ▸ (hat x').mpr (hall x'))
@@ -353,8 +355,8 @@ private theorem baseChangeOverBase_comp_snd :
 /-- The morphism `(X ×_Z Z') ×_{Y ×_Z Z'} (X ×_Z Z') ⟶ X ×_Y X` whose two components are the
 two projections of the fibre product followed by the projection `X ×_Z Z' ⟶ X`. -/
 noncomputable def selfPullbackBaseChange :
-    pullback (baseChangeOverBase B S hS f p q hfq g)
-        (baseChangeOverBase B S hS f p q hfq g) ⟶ pullback f f :=
+    Limits.pullback (baseChangeOverBase B S hS f p q hfq g)
+        (baseChangeOverBase B S hS f p q hfq g) ⟶ Limits.pullback f f :=
   pullback.lift
     (pullback.fst (baseChangeOverBase B S hS f p q hfq g)
       (baseChangeOverBase B S hS f p q hfq g) ≫ pullback.fst p g)
@@ -427,7 +429,7 @@ end SelfPullback
 /-- On points, the relative diagonal is a section of the first projection. -/
 private theorem pointsMap_diagonal_comp_fst {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : F ⟶ G)
     (x : points B S hS F) :
-    pointsMap B S hS (pullback k k) (pullback.fst k k)
+    pointsMap B S hS (Limits.pullback k k) (pullback.fst k k)
         (pointsMap B S hS F (pullback.diagonal k) x) = x := by
   rw [← pointsMap_comp_apply, pullback.diagonal_fst, pointsMap_id, id_eq]
 
@@ -441,37 +443,37 @@ private theorem universallyInjective_iff_forall_points_mem_range
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (p : X ⟶ Z) (q : Y ⟶ Z)
     (W₀ : Subfunctor Z) (hW₀ : IsOpenSubspace B S hS W₀)
-    (d : pullback p W₀.ι ⟶ pullback f f) (hdOpen : IsOpenImmersion B S hS d)
+    (d : Limits.pullback p W₀.ι ⟶ Limits.pullback f f) (hdOpen : IsOpenImmersion B S hS d)
     (hdfst : d ≫ pullback.fst f f = pullback.fst p W₀.ι)
     (hdsnd : d ≫ pullback.snd f f = pullback.fst p W₀.ι)
     {Z' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hZ' : IsAlgebraicSpace B S hS Z') (g : Z' ⟶ Z)
     (k : Z' ⟶ W₀.toFunctor) (hk : k ≫ W₀.ι = g)
-    (f' : pullback p g ⟶ pullback q g)
+    (f' : Limits.pullback p g ⟶ Limits.pullback q g)
     (hf'snd : f' ≫ pullback.snd q g = pullback.snd p g)
-    (e' : pullback f' f' ⟶ pullback f f)
+    (e' : Limits.pullback f' f' ⟶ Limits.pullback f f)
     (hsq' : IsPullback e' (pullback.fst f' f' ≫ pullback.snd p g) (pullback.fst f f ≫ p) g)
     (he'fst : e' ≫ pullback.fst f f = pullback.fst f' f' ≫ pullback.fst p g)
     (he'snd : e' ≫ pullback.snd f f = pullback.snd f' f' ≫ pullback.fst p g) :
-    (∀ (z' : points B S hS Z') (x : points B S hS (pullback f f)),
-        pointsMap B S hS (pullback f f) (pullback.fst f f ≫ p) x =
+    (∀ (z' : points B S hS Z') (x : points B S hS (Limits.pullback f f)),
+        pointsMap B S hS (Limits.pullback f f) (pullback.fst f f ≫ p) x =
             pointsMap B S hS Z' g z' →
           x ∈ Set.range (pointsMap B S hS (Subfunctor.range d).toFunctor
             (Subfunctor.range d).ι)) ↔
       UniversallyInjective B S hS f' := by
-  have hX₀ : IsAlgebraicSpace B S hS (pullback p W₀.ι) :=
+  have hX₀ : IsAlgebraicSpace B S hS (Limits.pullback p W₀.ι) :=
     isAlgebraicSpace_pullback B S hS p W₀.ι hX hW₀.1 hZ
-  have hP : IsAlgebraicSpace B S hS (pullback f f) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback f f) :=
     isAlgebraicSpace_pullback B S hS f f hX hX hY
-  have hPX : IsAlgebraicSpace B S hS (pullback p g) :=
+  have hPX : IsAlgebraicSpace B S hS (Limits.pullback p g) :=
     isAlgebraicSpace_pullback B S hS p g hX hZ' hZ
-  have hPY : IsAlgebraicSpace B S hS (pullback q g) :=
+  have hPY : IsAlgebraicSpace B S hS (Limits.pullback q g) :=
     isAlgebraicSpace_pullback B S hS q g hY hZ' hZ
-  have hP' : IsAlgebraicSpace B S hS (pullback f' f') :=
+  have hP' : IsAlgebraicSpace B S hS (Limits.pullback f' f') :=
     isAlgebraicSpace_pullback B S hS f' f' hPX hPX hPY
   have hD : IsOpenSubspace B S hS (Subfunctor.range d) :=
     isOpenSubspace_range_of_isAlgebraicSpace B S hS hX₀ d hdOpen
   have : Mono d := mono_of_presheaf_isOpenImmersion hdOpen
-  obtain ⟨j, hjfst⟩ : ∃ j : pullback p g ⟶ pullback p W₀.ι,
+  obtain ⟨j, hjfst⟩ : ∃ j : Limits.pullback p g ⟶ Limits.pullback p W₀.ι,
       j ≫ pullback.fst p W₀.ι = pullback.fst p g :=
     ⟨pullback.lift (pullback.fst p g) (pullback.snd p g ≫ k)
       (by rw [Category.assoc, hk, pullback.condition]), pullback.lift_fst _ _ _⟩
@@ -482,14 +484,14 @@ private theorem universallyInjective_iff_forall_points_mem_range
     · rw [Category.assoc, Category.assoc, hdsnd, hjfst, he'snd, ← Category.assoc,
         pullback.diagonal_snd, Category.id_comp]
   have hfp := factorsThrough_openSubspace_iff_points B S hS hP hP' (Subfunctor.range d) hD e'
-  refine Iff.trans (b := ∃ l : pullback f' f' ⟶ (Subfunctor.range d).toFunctor,
+  refine Iff.trans (b := ∃ l : Limits.pullback f' f' ⟶ (Subfunctor.range d).toFunctor,
     l ≫ (Subfunctor.range d).ι = e') ?_ ?_
   · rw [hfp]
     constructor
     · rintro hall x ⟨w, rfl⟩
-      refine hall (pointsMap B S hS (pullback f' f')
+      refine hall (pointsMap B S hS (Limits.pullback f' f')
         (pullback.fst f' f' ≫ pullback.snd p g) w) _ ?_
-      have h := congrFun (congrArg (pointsMap B S hS (pullback f' f') ·) hsq'.w) w
+      have h := congrFun (congrArg (pointsMap B S hS (Limits.pullback f' f') ·) hsq'.w) w
       simpa only [pointsMap_comp, Function.comp_apply] using h
     · rintro hsub z' x hx
       obtain ⟨w, hwe, -⟩ := exists_point_of_isPullback_presheaf B S hS hsq' x z' hx
@@ -516,12 +518,12 @@ private theorem universallyInjective_iff_forall_points_mem_range
   · intro hui
     rw [hfp]
     rintro x ⟨w, rfl⟩
-    have hw : pointsMap B S hS (pullback p g) (pullback.diagonal f')
-        (pointsMap B S hS (pullback f' f') (pullback.fst f' f') w) = w :=
-      hui (pullback p g) hPX f' (pointsMap_diagonal_comp_fst B S hS f'
-        (pointsMap B S hS (pullback f' f') (pullback.fst f' f') w))
-    refine ⟨pointsMap B S hS (pullback p g) (j ≫ Subfunctor.toRange d)
-      (pointsMap B S hS (pullback f' f') (pullback.fst f' f') w), ?_⟩
+    have hw : pointsMap B S hS (Limits.pullback p g) (pullback.diagonal f')
+        (pointsMap B S hS (Limits.pullback f' f') (pullback.fst f' f') w) = w :=
+      hui (Limits.pullback p g) hPX f' (pointsMap_diagonal_comp_fst B S hS f'
+        (pointsMap B S hS (Limits.pullback f' f') (pullback.fst f' f') w))
+    refine ⟨pointsMap B S hS (Limits.pullback p g) (j ≫ Subfunctor.toRange d)
+      (pointsMap B S hS (Limits.pullback f' f') (pullback.fst f' f') w), ?_⟩
     rw [← pointsMap_comp_apply, Category.assoc, Subfunctor.toRange_ι, ← hdiagFactor,
       pointsMap_comp_apply, hw]
 
@@ -555,11 +557,11 @@ theorem exists_isOpenSubspace_iff_isUnramified_universallyInjective_baseChange
   obtain ⟨W₀, hW₀, hW₀unram⟩ :=
     exists_isOpenSubspace_forall_factorsThrough_iff_isUnramified_baseChange B S hS hX hY hZ
       f p q hfq hp hpc
-  have hX₀ : IsAlgebraicSpace B S hS (pullback p W₀.ι) :=
+  have hX₀ : IsAlgebraicSpace B S hS (Limits.pullback p W₀.ι) :=
     isAlgebraicSpace_pullback B S hS p W₀.ι hX hW₀.1 hZ
-  have hY₀ : IsAlgebraicSpace B S hS (pullback q W₀.ι) :=
+  have hY₀ : IsAlgebraicSpace B S hS (Limits.pullback q W₀.ι) :=
     isAlgebraicSpace_pullback B S hS q W₀.ι hY hW₀.1 hZ
-  obtain ⟨d, hdOpen, hdfst, hdsnd⟩ : ∃ d : pullback p W₀.ι ⟶ pullback f f,
+  obtain ⟨d, hdOpen, hdfst, hdsnd⟩ : ∃ d : Limits.pullback p W₀.ι ⟶ Limits.pullback f f,
       IsOpenImmersion B S hS d ∧ d ≫ pullback.fst f f = pullback.fst p W₀.ι ∧
         d ≫ pullback.snd f f = pullback.fst p W₀.ι := by
     refine ⟨pullback.diagonal (baseChangeOverBase B S hS f p q hfq W₀.ι) ≫
@@ -568,10 +570,10 @@ theorem exists_isOpenSubspace_iff_isUnramified_universallyInjective_baseChange
       diagonal_comp_selfPullbackBaseChange_comp_snd B S hS f p q hfq W₀.ι⟩
     have hQbc := MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
     have hQcomp := MorphismProperty.relative_isStableUnderComposition
       (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
     exact MorphismProperty.comp_mem _ _ _
       (isOpenImmersion_diagonal_of_isUnramified B S hS hX₀ hY₀ _
         ((hW₀unram W₀.toFunctor hW₀.1 W₀.ι).mp ⟨𝟙 _, Category.id_comp _⟩))
@@ -580,7 +582,7 @@ theorem exists_isOpenSubspace_iff_isUnramified_universallyInjective_baseChange
     isOpenSubspace_range_of_isAlgebraicSpace B S hS hX₀ d hdOpen
   obtain ⟨W, hWopen, hWrange⟩ := exists_isOpenSubspace_range_pointsMap_eq B S hS hZ
     (Set.range (pointsMap B S hS W₀.toFunctor W₀.ι) ∩
-      (pointsMap B S hS (pullback f f) (pullback.fst f f ≫ p) ''
+      (pointsMap B S hS (Limits.pullback f f) (pullback.fst f f ≫ p) ''
         (Set.range (pointsMap B S hS (Subfunctor.range d).toFunctor
           (Subfunctor.range d).ι))ᶜ)ᶜ)
     ((isOpen_range_pointsMap_of_isOpenImmersion B S hS W₀.ι hW₀.2).inter
@@ -618,3 +620,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

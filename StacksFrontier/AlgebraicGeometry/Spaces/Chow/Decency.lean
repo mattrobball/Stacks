@@ -54,13 +54,15 @@ available for a decent algebraic space, the first by Stacks 03K3 and the second 
 * [Stacks Project, Tag 0EDU](https://stacks.math.columbia.edu/tag/0EDU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -112,3 +114,4 @@ theorem BaseSpaceDimensionSituation.t0Space_and_quasiSober_points_of_isGood (f :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

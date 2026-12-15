@@ -29,17 +29,19 @@ a pointed Galois cover, which is a finite type locally constant sheaf.
 * [Stacks Project, Tag 0GIY](https://stacks.math.columbia.edu/tag/0GIY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.PreGaloisCategory Opposite
 
 universe u r w v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace EtaleGaloisCovering
 
-variable {X : Scheme.{u}} {H : Type w} [Group H] (G : EtaleGaloisCovering X H)
+variable {X : AlgebraicGeometry.Scheme.{u}} {H : Type w} [Group H] (G : EtaleGaloisCovering X H)
 
 /-- The covering, as the final object of the slice at itself. -/
 abbrev topOver : Over G.cover := Over.mk (𝟙 G.cover)
@@ -75,7 +77,7 @@ theorem restrictGraph_top_map_actHom (h : H) (f : (G.descentPresheaf Λ N ρ).ob
   rw [hfst] at key
   have hL : G.restrictGraph Λ N ρ G.topOver
       (((G.descentPresheaf Λ N ρ).map (G.actHom h).op).hom f) y = f.val (g.base y) := by
-    rw [hg, Scheme.Hom.comp_apply]
+    rw [hg, AlgebraicGeometry.Scheme.Hom.comp_apply]
     rfl
   have hR : G.restrictGraph Λ N ρ G.topOver f ((G.act h).base y) =
       f.val ((G.graph G.topOver).base ((G.act h).base y)) := rfl
@@ -125,7 +127,7 @@ def constLinearEquiv (Y : Type*) [TopologicalSpace Y] [ConnectedSpace Y] (V : Ty
 
 namespace EtaleGaloisCovering
 
-variable {X : Scheme.{u}} {H : Type w} [Group H] (G : EtaleGaloisCovering X H)
+variable {X : AlgebraicGeometry.Scheme.{u}} {H : Type w} [Group H] (G : EtaleGaloisCovering X H)
   [ConnectedSpace G.cover.left] (N : Type v) [AddCommGroup N] [Module Λ N]
   (ρ : H →* Module.End Λ N)
 
@@ -161,7 +163,7 @@ end DescentSections
 
 section Galois
 
-variable {X : Scheme.{u}} [ConnectedSpace X] {x : GeometricPoint X}
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] {x : GeometricPoint X}
 
 /-- **Every automorphism of a pointed Galois cover is `τ_A(σ)` for some `σ ∈ π₁`.** -/
 theorem surjective_galoisAut (A : PointedGaloisCover x) :
@@ -185,7 +187,7 @@ end Galois
 
 section AutRepresentation
 
-variable {X : Scheme.{u}} [ConnectedSpace X] {x : GeometricPoint X} {M : Type*} [Monoid M]
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] {x : GeometricPoint X} {M : Type*} [Monoid M]
   (A : PointedGaloisCover x) (ρ : EtaleFundamentalGroup X x →* M)
   (hρ : ∀ σ, galoisAut x σ A = 1 → ρ σ = 1)
 
@@ -233,7 +235,7 @@ end AutRepresentation
 
 section Trivialization
 
-variable {X : Scheme.{u}} [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
+variable {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
   {x : GeometricPoint X} {Λ : Type r} [Ring Λ]
 
 /-- A trivialization of a sheaf of `Λ`-modules `F`, with value `M`, over a pointed Galois cover
@@ -363,7 +365,7 @@ open Stacks.GroupCohomology
 attribute [local instance] Stacks.DiscreteModuleTopology.hasForget₂ModuleCatTopCat
   Stacks.DiscreteModuleTopology.actionDiscreteTopology
 
-variable {X : Scheme.{u}} [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
+variable {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
   {x : GeometricPoint X} {Λ : Type r} [Ring Λ]
 
 /-- The representation of `π₁` on a `Λ`-module with a `π₁`-action, by linear endomorphisms. -/
@@ -415,7 +417,7 @@ open Stacks.GroupCohomology
 attribute [local instance] Stacks.DiscreteModuleTopology.hasForget₂ModuleCatTopCat
   Stacks.DiscreteModuleTopology.actionDiscreteTopology
 
-variable (X : Scheme.{u}) [IrreducibleSpace X] (x : GeometricPoint X) (Λ : Type r) [Ring Λ]
+variable (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X] (x : GeometricPoint X) (Λ : Type r) [Ring Λ]
 
 /-- Finite type local constancy, as a property of sheaves of `Λ`-modules on the small étale
 site of `X`. -/
@@ -524,3 +526,4 @@ end Equivalence
 end AlgebraicGeometry
 
 end
+end Stacks

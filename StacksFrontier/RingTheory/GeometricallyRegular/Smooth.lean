@@ -86,10 +86,10 @@ namespace Algebra
   is `Algebra.IsGeometricallyRegular` (Definition 0382), which already implies the Noetherianness \
   Definition 0382 assumes. Named after the sibling 07NH, \
   `IsGeometricallyRegular.of_faithfullyFlat`. See the module docstring."]
-public theorem IsGeometricallyRegular.of_smooth {k : Type u} (A : Type v) {B : Type w}
+public theorem _root_.Stacks.Algebra.IsGeometricallyRegular.of_smooth {k : Type u} (A : Type v) {B : Type w}
     [Field k] [CommRing A] [CommRing B] [Algebra k A] [Algebra k B] [Algebra A B]
-    [IsScalarTower k A B] [Algebra.Smooth A B] [IsGeometricallyRegular k A] :
-    IsGeometricallyRegular k B :=
+    [IsScalarTower k A B] [Algebra.Smooth A B] [Stacks.Algebra.IsGeometricallyRegular k A] :
+    Stacks.Algebra.IsGeometricallyRegular k B :=
   Stacks.GeometricallyRegular.SmoothAscent.solution A
 
 end Algebra

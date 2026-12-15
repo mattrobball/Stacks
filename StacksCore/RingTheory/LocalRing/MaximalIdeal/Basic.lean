@@ -23,6 +23,7 @@ maximal ideal is produced and uniqueness is a consequence rather than a hypothes
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 07BI "`∃! I, I.IsMaximal` — the Stacks project's own phrasing of the definition
   of a local ring, which Mathlib derives from its `a + b = 1` formulation."
   IsLocalRing.maximal_ideal_unique
@@ -41,5 +42,6 @@ and `m` is closed under addition. Nontriviality comes from `m ≠ ⊤`. -/
 theorem isLocalRing_iff_exists_maximal_isUnit {R : Type*} [CommSemiring R] :
     IsLocalRing R ↔ ∃ m : Ideal R, m.IsMaximal ∧ ∀ x : R, x ∉ m → IsUnit x := by
   refine ⟨fun _ ↦ ⟨maximalIdeal R, maximalIdeal.isMaximal R, fun _ h ↦ notMem_maximalIdeal.1 h⟩,
-    fun ⟨m, hm, h⟩ ↦ have := hm.nontrivial; of_nonunits_add fun a b ha hb hu => ?_⟩
+    fun ⟨m, hm, h⟩ ↦ have := (Stacks.Ideal.IsMaximal.nontrivial hm); of_nonunits_add fun a b ha hb hu => ?_⟩
   refine hm.ne_top (m.eq_top_of_isUnit_mem (m.add_mem ?_ ?_) hu) <;> by_contra hc <;> simp_all
+end Stacks

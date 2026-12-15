@@ -125,13 +125,15 @@ recorded by an isomorphism over the ambient pullback, as in
 * [Stacks Project, Tag 0ER1](https://stacks.math.columbia.edu/tag/0ER1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
 
@@ -161,13 +163,13 @@ variable {X Y Y' : D.Ambient} (sX : X ⟶ D.space) (sY : Y ⟶ D.space) (f : X �
 `g : Y' ⟶ Y`, as a morphism of algebraic spaces over the base.  This is the morphism along
 which Stacks 0ERJ (3) pulls the triple `(ℒ', s', i' : D' → Y')` back to `X'`. -/
 abbrev bivariantTestProjection :
-    (⟨pullback f g, hX'.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶ ⟨Y', hY'.1⟩ :=
+    (⟨Limits.pullback f g, hX'.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶ ⟨Y', hY'.1⟩ :=
   ObjectProperty.homMk (pullback.snd f g)
 
 /-- The sheaf `𝒩' = (X' → Y')^*ℒ'` of Stacks 0ERJ (3): the inverse image to `X' = Y' ×_Y X` of
 an invertible sheaf on the test space `Y'`, by Stacks 0ER3. -/
 abbrev bivariantPullbackSheaf :
-    Modules.{u, u} D.site D.base D.base_mem (pullback f g) hX'.1 :=
+    Modules.{u, u} D.site D.base D.base_mem (Limits.pullback f g) hX'.1 :=
   pullbackSheaf D (g ≫ sY) hY' (pullback.fst f g ≫ sX) hX'
     (bivariantTestProjection D sX sY f g hY' hX') L
 
@@ -188,7 +190,7 @@ theorem isInvertibleSheaf_bivariantPullbackSheaf (hL : IsInvertibleSheaf D (g �
 /-- The vanishing locus `E' = Z(t') ⊆ X'` of the pulled-back section, which Stacks 0ER3
 identifies with the base change `X' ×_{Y'} D'` of the vanishing locus `D' = Z(s') ⊆ Y'`. -/
 abbrev bivariantPullbackVanishingLocus :
-    ClosedSubspaces D.site D.base D.base_mem (pullback f g) :=
+    ClosedSubspaces D.site D.base D.base_mem (Limits.pullback f g) :=
   vanishingLocus D (pullback.fst f g ≫ sX) hX' (bivariantPullbackSheaf D sX sY f g hY' hX' L)
     (bivariantPullbackSection D sX sY f g hY' hX' L t)
 
@@ -224,7 +226,7 @@ structure BivariantClassCanonical {X Y : D.Ambient} (sX : X ⟶ D.space) (hX : D
   proper_naturality : ∀ {Y' Y'' : D.Ambient} (g : Y' ⟶ Y) (hY' : D.IsGood (g ≫ sY))
     (hX' : D.IsGood (pullback.fst f g ≫ sX)) (h : Y'' ⟶ Y')
     (hY'' : D.IsGood ((h ≫ g) ≫ sY)) (hX'' : D.IsGood (pullback.fst f (h ≫ g) ≫ sX))
-    (hh : IsProper D.site D.base D.base_mem h) (h' : pullback f (h ≫ g) ⟶ pullback f g)
+    (hh : IsProper D.site D.base D.base_mem h) (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g)
     (_sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
     (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g))
     (hh' : IsProper D.site D.base D.base_mem h') (k : ℤ)
@@ -244,7 +246,7 @@ structure BivariantClassCanonical {X Y : D.Ambient} (sX : X ⟶ D.space) (hX : D
     (hY'' : D.IsGood ((h ≫ g) ≫ sY)) (hX'' : D.IsGood (pullback.fst f (h ≫ g) ≫ sX))
     (hh : IsFlat D.site D.base D.base_mem h) (r : ℕ)
     (hr : HasRelativeDimension r D.site D.base D.base_mem h)
-    (h' : pullback f (h ≫ g) ⟶ pullback f g)
+    (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g)
     (_sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
     (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g))
     (hh' : IsFlat D.site D.base D.base_mem h')
@@ -269,7 +271,7 @@ structure BivariantClassCanonical {X Y : D.Ambient} (sX : X ⟶ D.space) (hX : D
     (L : Modules.{u, u} D.site D.base D.base_mem Y' hY'.1) (t : L.sections)
     (hL : IsInvertibleSheaf D (g ≫ sY) hY' L)
     (hXd : D.IsGood (pullback.fst f ((vanishingLocus D (g ≫ sY) hY' L t).val.ι ≫ g) ≫ sX))
-    (iso : pullback f ((vanishingLocus D (g ≫ sY) hY' L t).val.ι ≫ g) ≅
+    (iso : Limits.pullback f ((vanishingLocus D (g ≫ sY) hY' L t).val.ι ≫ g) ≅
       (bivariantPullbackVanishingLocus D sX sY f g hY' hX' L t).val.toFunctor)
     (_hiso : iso.hom ≫ (bivariantPullbackVanishingLocus D sX sY f g hY' hX' L t).val.ι =
       bivariantBaseChangeMap D f g (vanishingLocus D (g ≫ sY) hY' L t).val.ι)
@@ -490,3 +492,4 @@ theorem subsingleton_chow_trivialChowGroupSystem {X : D.Ambient} (sX : X ⟶ D.s
 end AlgebraicGeometry.Space
 
 end
+end Stacks

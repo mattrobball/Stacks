@@ -42,15 +42,17 @@ property `(γ)` of Stacks 03JX passing from the target of a representable morphi
 * [Stacks Project, Tag 0ABT](https://stacks.math.columbia.edu/tag/0ABT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A field-valued point of a presheaf represented by an object of the big fppf site over `S`
 presents it by a quasi-compact morphism. -/
@@ -60,7 +62,7 @@ theorem isQuasiCompact_fieldMorphism_yoneda (U : BigFppfOver B S hS)
   rw [fieldMorphism_yoneda]
   refine quasiCompact_schemeMap_isQuasiCompact B S hS p.siteHom ?_
   have := finite_toScheme_siteObject B S hS (yoneda.obj U) p
-  rw [quasiCompact_iff_forall_isAffineOpen]
+  rw [AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen]
   exact fun V _ ↦ (Set.toFinite _).isCompact
 
 /-- A presheaf represented by an object of the big fppf site over `S` is a decent algebraic
@@ -129,3 +131,4 @@ add_to_stacks 0ABT "decent"
   AlgebraicGeometry.Space.isDecentSpace_of_relativelyRepresentable
 
 end
+end Stacks

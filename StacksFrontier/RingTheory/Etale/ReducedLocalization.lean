@@ -44,6 +44,7 @@ without producing an instance first.
 * [Stacks Project, Tag 0BBL](https://stacks.math.columbia.edu/tag/0BBL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -104,3 +105,4 @@ theorem isReduced_localizationAtPrime_iff_of_etale {A : Type u} {B : Type v} [Co
     (FaithfulSMul.algebraMap_injective _ _)
 
 end
+end Stacks

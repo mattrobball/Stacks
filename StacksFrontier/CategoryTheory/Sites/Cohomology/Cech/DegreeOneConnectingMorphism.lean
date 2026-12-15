@@ -71,7 +71,7 @@ omit [EnoughInjectives A] in
 the inverse of `DerivedCategory.Plus.qhQIso` on the resolution. -/
 theorem resolutionDerivedIso_hom_eq {M : A} (I : InjectiveResolution M) :
     (resolutionDerivedIso I).hom =
-      I.plusQIso.hom ≫ (DerivedCategory.Plus.qhQIso I.plusObj).inv := by
+      (CategoryTheory.InjectiveResolution.plusQIso I).hom ≫ (DerivedCategory.Plus.qhQIso (CategoryTheory.InjectiveResolution.plusObj I)).inv := by
   apply ObjectProperty.hom_ext
   have h1 := Stacks.DerivedIndexing.ι_map_singleFunctorPlusIsoCompQh_hom_app (C := A) 0 M
   rw [Stacks.DerivedIndexing.singleFunctorIsoCompQh_hom_app] at h1
@@ -80,25 +80,25 @@ theorem resolutionDerivedIso_hom_eq {M : A} (I : InjectiveResolution M) :
     change DerivedCategory.Qh.map ((HomotopyCategory.Plus.ι A).map _) = _
     rw [ι_map_singlePlusToCochainQuotientIso_hom_app]
     exact DerivedCategory.Qh.map_id _
-  have h1' : ((Functor.singleFunctorPlusIsoCompQh 0).hom.app M).hom =
+  have h1' : ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).hom.app M).hom =
       (DerivedCategory.quotientCompQhIso A).inv.app ((CochainComplex.singleFunctor A 0).obj M) :=
     h1
   simp only [resolutionDerivedIso, Iso.trans_hom, Functor.mapIso_hom, asIso_hom, Iso.app_hom,
     ObjectProperty.FullSubcategory.comp_hom]
-  rw [h1', h3, InjectiveResolution.plusQIso_hom_hom]
+  rw [h1', h3, CategoryTheory.InjectiveResolution.plusQIso_hom_hom]
   exact (whisker_eq _ (Category.id_comp _)).trans h2.symm
 
 /-- The comparison `I.toRightDerived F : F(I) ⟶ RF(M[0])` of an injective resolution, followed by
 `resolutionDerivedComparison F I`, is the identity. -/
 theorem toRightDerived_comp_resolutionDerivedComparison_hom {M : A} (I : InjectiveResolution M) :
-    I.toRightDerived F ≫ (resolutionDerivedComparison F I).hom = 𝟙 _ := by
-  have hr : ((DerivedCategory.Plus.qhQIso I.plusObj).hom ≫ I.plusQIso.inv) ≫
+    (CategoryTheory.InjectiveResolution.toRightDerived (J := I) F) ≫ (resolutionDerivedComparison F I).hom = 𝟙 _ := by
+  have hr : ((DerivedCategory.Plus.qhQIso (CategoryTheory.InjectiveResolution.plusObj I)).hom ≫ (CategoryTheory.InjectiveResolution.plusQIso I).inv) ≫
       (resolutionDerivedIso I).hom = 𝟙 _ := by
     rw [Category.assoc, resolutionDerivedIso_hom_eq]
-    exact (whisker_eq _ (Iso.inv_hom_id_assoc I.plusQIso _)).trans (Iso.hom_inv_id _)
-  have hX : F.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.quotient A).obj I.plusObj) ≫
-      F.rightDerivedFunctorPlus.map (DerivedCategory.Plus.qhQIso I.plusObj).hom ≫
-        F.rightDerivedFunctorPlus.map I.plusQIso.inv ≫ (derivedPlusResolutionIso F I).hom =
+    exact (whisker_eq _ (Iso.inv_hom_id_assoc (CategoryTheory.InjectiveResolution.plusQIso I) _)).trans (Iso.hom_inv_id _)
+  have hX : F.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.quotient A).obj (CategoryTheory.InjectiveResolution.plusObj I)) ≫
+      F.rightDerivedFunctorPlus.map (DerivedCategory.Plus.qhQIso (CategoryTheory.InjectiveResolution.plusObj I)).hom ≫
+        F.rightDerivedFunctorPlus.map (CategoryTheory.InjectiveResolution.plusQIso I).inv ≫ (derivedPlusResolutionIso F I).hom =
       𝟙 _ := by
     rw [derivedPlusResolutionIso_hom, ← F.rightDerivedFunctorPlus.map_comp_assoc,
       ← F.rightDerivedFunctorPlus.map_comp_assoc]
@@ -106,10 +106,10 @@ theorem toRightDerived_comp_resolutionDerivedComparison_hom {M : A} (I : Injecti
       (F.rightDerivedFunctorPlus.map_id _)) _).trans (Category.id_comp _))).trans
         (IsIso.hom_inv_id _)
   have e : (F.rightDerivedFunctorPlusUnith.app
-        ((HomotopyCategory.Plus.quotient A).obj I.plusObj)).hom ≫
+        ((HomotopyCategory.Plus.quotient A).obj (CategoryTheory.InjectiveResolution.plusObj I))).hom ≫
       (F.rightDerivedFunctorPlus.map (ObjectProperty.homMk
         ((DerivedCategory.quotientCompQhIso A).hom.app I.cochainComplex))).hom ≫
-      (F.rightDerivedFunctorPlus.mapIso I.plusQIso).inv.hom ≫
+      (F.rightDerivedFunctorPlus.mapIso (CategoryTheory.InjectiveResolution.plusQIso I)).inv.hom ≫
       DerivedCategory.Plus.ι.map (derivedPlusResolutionIso F I).hom = 𝟙 _ := by
     change DerivedCategory.Plus.ι.map _ ≫ DerivedCategory.Plus.ι.map _ ≫
       DerivedCategory.Plus.ι.map _ ≫ DerivedCategory.Plus.ι.map _ = _
@@ -121,7 +121,7 @@ theorem toRightDerived_comp_resolutionDerivedComparison_hom {M : A} (I : Injecti
       (x ≫ U ≫ R₁ ≫ R₂) ≫ E ≫ y = x ≫ (U ≫ R₁ ≫ R₂ ≫ E) ≫ y := by
     intros
     simp only [Category.assoc]
-  rw [InjectiveResolution.toRightDerived_eq, resolutionDerivedComparison_hom]
+  rw [CategoryTheory.InjectiveResolution.toRightDerived_eq, resolutionDerivedComparison_hom]
   exact (reassoc _ _ _ _ _ _).trans ((whisker_eq _ ((eq_whisker e _).trans
     (Category.id_comp _))).trans (Iso.inv_hom_id_app _ _))
 
@@ -131,11 +131,11 @@ theorem toRightDerived_comp_resolutionDerivedComparison_hom {M : A} (I : Injecti
 derived category with its cohomology as a complex. -/
 theorem homologyMap_toRightDerived_comp_resolutionHomologyIso_hom {M : A}
     (I : InjectiveResolution M) (n : ℕ) :
-    (DerivedCategory.homologyFunctor B (n : ℤ)).map (I.toRightDerived F) ≫
+    (DerivedCategory.homologyFunctor B (n : ℤ)).map ((CategoryTheory.InjectiveResolution.toRightDerived (J := I) F)) ≫
         (resolutionHomologyIso F I n).hom =
       (DerivedCategory.homologyFunctorFactors B (n : ℤ)).hom.app _ ≫
         (homologyFunctorObjIso _ (n : ℤ)).hom ≫ (extendedHomologyTailIso F I.cocomplex n).hom := by
-  have h : (DerivedCategory.homologyFunctor B (n : ℤ)).map (I.toRightDerived F) ≫
+  have h : (DerivedCategory.homologyFunctor B (n : ℤ)).map ((CategoryTheory.InjectiveResolution.toRightDerived (J := I) F)) ≫
       (DerivedCategory.homologyFunctor B (n : ℤ)).map
         (DerivedCategory.Plus.ι.map (derivedPlusResolutionIso F I).hom) ≫
       (DerivedCategory.homologyFunctor B (n : ℤ)).map
@@ -608,7 +608,7 @@ theorem resolutionHomologyIso_cechCohomologyToCohomology_one_cls
       (ComplexShape.up ℤ)).obj I.cochainComplex).d 1 2 = 0)
     (h₁ : a ≫ ((cechBicomplex.{a} K E I.cochainComplex).X 0).d 0 1 =
       (cocycleHom.{a} E G.obj z ≫ (cechIntXIsoPre.{a} E G.obj 1 1 (by simp)).inv) ≫
-        ((cechComplexIntFunctor.{a} K E).map I.inclusionZero).f 1)
+        ((cechComplexIntFunctor.{a} K E).map (CategoryTheory.InjectiveResolution.inclusionZero I)).f 1)
     (h₂ : a ≫ ((cechBicomplex.{a} K E I.cochainComplex).d 0 1).f 0 =
       x ≫ cechAugmentationInt.{a} K E (I.cochainComplex.X 1)) :
     (resolutionHomologyIso ((sheafSections K Ab.{max a u v w}).obj (op U)) I 1).hom
@@ -623,7 +623,7 @@ theorem resolutionHomologyIso_cechCohomologyToCohomology_one_cls
           I.cocomplex 1).hom) ⟨1⟩ := by
   have hC1 := liftCycles_homologyπ_homologyMap_eq_neg (cechBicomplex.{a} K E I.cochainComplex)
     (cechToTotal.{a} K E G I) (totalAugmentation.{a} K E hE I.cochainComplex)
-    (((cechComplexIntFunctor.{a} K E).map I.inclusionZero).f 1) rfl
+    (((cechComplexIntFunctor.{a} K E).map (CategoryTheory.InjectiveResolution.inclusionZero I)).f 1) rfl
     (cechAugmentationInt.{a} K E (I.cochainComplex.X 1))
     (totalAugmentation_f.{a} K E hE I.cochainComplex 1)
     (cocycleHom.{a} E G.obj z ≫ (cechIntXIsoPre.{a} E G.obj 1 1 (by simp)).inv)
@@ -844,8 +844,8 @@ theorem cechCohomologyToCohomology_one_cls_eq_rightDerivedPlusδ
     exact R1.trans ((congrArg (ConcreteCategory.hom (hFR.δ 0 (0 + 1) rfl)) R2).trans
       (R5.trans R4))
   -- the left-hand side, through the integer-graded resolution
-  have hincl : H.J₁.inclusionZero = ι₁ ≫ (H.J₁.cochainComplexXIso 0 0 (by simp)).inv := by
-    rw [InjectiveResolution.inclusionZero, InjectiveResolution.ι'_f_zero, hι₁, Iso.inv_hom_id_assoc]
+  have hincl : (CategoryTheory.InjectiveResolution.inclusionZero H.J₁) = ι₁ ≫ (H.J₁.cochainComplexXIso 0 0 (by simp)).inv := by
+    rw [CategoryTheory.InjectiveResolution.inclusionZero, InjectiveResolution.ι'_f_zero, hι₁, Iso.inv_hom_id_assoc]
   have hd01 : H.J₁.cochainComplex.d 0 1 = (H.J₁.cochainComplexXIso 0 0 (by simp)).hom ≫
       H.J₁.cocomplex.d 0 1 ≫ (H.J₁.cochainComplexXIso 1 1 (by simp)).inv :=
     InjectiveResolution.cochainComplex_d _ _ _ _ _ (by simp) (by simp)
@@ -855,7 +855,7 @@ theorem cechCohomologyToCohomology_one_cls_eq_rightDerivedPlusδ
   let a' : cechCochain E (H.J₁.cochainComplex.X 0).obj 0 :=
     pushCochain E (H.J₁.cochainComplexXIso 0 0 (by simp)).inv.hom 0 (-w)
   have Z1 : cechDifferential E (H.J₁.cochainComplex.X 0).obj 0 a' =
-      pushCochain E H.J₁.inclusionZero.hom 1 z := by
+      pushCochain E (CategoryTheory.InjectiveResolution.inclusionZero H.J₁).hom 1 z := by
     rw [cechDifferential_pushCochain, N1, pushCochain_comp, hincl]
     rfl
   have Z2 : pushCochain E (H.J₁.cochainComplex.d 0 1).hom 0 a' =
@@ -899,9 +899,9 @@ theorem cechCohomologyToCohomology_one_cls_eq_rightDerivedPlusδ
         (cechComplex E (H.J₁.cochainComplex.X 0).obj).d 0 1 ≫
         (cechIntXIsoPre.{a} E (H.J₁.cochainComplex.X 0).obj 1 1 (by simp)).inv :=
     cechComplexIntFunctorPre_d.{a} E _ 0 0 1 (by simp) (by simp)
-  have hincl1 : ((cechComplexIntFunctor.{a} K E).map H.J₁.inclusionZero).f 1 =
+  have hincl1 : ((cechComplexIntFunctor.{a} K E).map (CategoryTheory.InjectiveResolution.inclusionZero H.J₁)).f 1 =
       (cechIntXIsoPre.{a} E S.X₁.obj 1 1 (by simp)).hom ≫
-        ((cechComplexFunctor E).map H.J₁.inclusionZero.hom).f 1 ≫
+        ((cechComplexFunctor E).map (CategoryTheory.InjectiveResolution.inclusionZero H.J₁).hom).f 1 ≫
         (cechIntXIsoPre.{a} E (H.J₁.cochainComplex.X 0).obj 1 1 (by simp)).inv :=
     HomologicalComplex.extendMap_f _ _ (by simp)
   have hLd0 : ((cechBicomplex.{a} K E H.J₁.cochainComplex).d 0 1).f 0 =
@@ -911,7 +911,7 @@ theorem cechCohomologyToCohomology_one_cls_eq_rightDerivedPlusδ
     HomologicalComplex.extendMap_f _ _ (by simp)
   have h₁ : a₀ ≫ ((cechBicomplex.{a} K E H.J₁.cochainComplex).X 0).d 0 1 =
       (cocycleHom.{a} E S.X₁.obj z ≫ (cechIntXIsoPre.{a} E S.X₁.obj 1 1 (by simp)).inv) ≫
-        ((cechComplexIntFunctor.{a} K E).map H.J₁.inclusionZero).f 1 := by
+        ((cechComplexIntFunctor.{a} K E).map (CategoryTheory.InjectiveResolution.inclusionZero H.J₁)).f 1 := by
     rw [hL0d, hincl1]
     simp only [a₀, Category.assoc, Iso.inv_hom_id_assoc]
     rw [reassoc_of% cochainHom_comp_d.{a}, Z1, ← reassoc_of% cochainHom_comp_map.{a}]

@@ -45,7 +45,8 @@ and no further input is needed.
 -/
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -61,12 +62,12 @@ definition the restriction of `BeauvilleLaszlo.Space.beauvilleLaszloGlueingSpace
 functor of Stacks 0F9N, to those two full subcategories. -/
 @[stacks 0F9Q]
 theorem canonicalAffineGlueableRestriction_isEquivalence {R R' : Type u} [CommRing R] [CommRing R']
-    (g : R →+* R') (f : R) (B : BigFppfSite.{u})
+    (g : R →+* R') (f : R) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
     (hcomm : canGU g f B hU' hU ≫ canJU f B hU hX = canGX' g f B hU' hX' ≫ canJX' g B hX' hX)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) :
+    (hglue : IsGlueingPair g f) :
     (canonicalAffineGlueableRestriction g f B hU' hU hX' hX hcomm).IsEquivalence :=
   ⟨canonicalAffineGlueableRestriction_faithful g f B hU' hU hX' hX hcomm hglue,
     canonicalAffineGlueableRestriction_full g f B hU' hU hX' hX hcomm hglue,
@@ -76,12 +77,12 @@ theorem canonicalAffineGlueableRestriction_isEquivalence {R R' : Type u} [CommRi
 together with the identification of its forward functor with the glueing functor of
 Stacks 0F9N. -/
 noncomputable def affineGlueingEquivalence {R R' : Type u} [CommRing R] [CommRing R']
-    (g : R →+* R') (f : R) (B : BigFppfSite.{u})
+    (g : R →+* R') (f : R) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
     (hcomm : canGU g f B hU' hU ≫ canJU f B hU hX = canGX' g f B hU' hX' ≫ canJX' g B hX' hX)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) :
+    (hglue : IsGlueingPair g f) :
     AffineGlueingEquivalenceSpec g f B _ _ _ hU' hU hX' hX _ _
       (beauvilleLaszloGlueingSpaces B _ _ _ _ hU' hU hX' hX _ _ _ _ hcomm).functor :=
   affineGlueingEquivalenceOfParts g f B hU' hU hX' hX hcomm
@@ -90,3 +91,4 @@ noncomputable def affineGlueingEquivalence {R R' : Type u} [CommRing R] [CommRin
     (canonicalAffineGlueableRestriction_essSurj g f B hU' hU hX' hX hcomm hglue)
 
 end BeauvilleLaszlo.Space
+end Stacks

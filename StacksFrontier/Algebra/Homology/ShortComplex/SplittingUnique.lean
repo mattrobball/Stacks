@@ -31,11 +31,14 @@ Existence is `CategoryTheory.ShortComplex.Splitting.ofExactOfSection` and
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ShortComplex
 
-variable {𝒜 : Type*} [Category* 𝒜] [Abelian 𝒜] {S : ShortComplex 𝒜}
+variable {𝒜 : Type*} [Category* 𝒜] [CategoryTheory.Abelian 𝒜] {S : CategoryTheory.ShortComplex 𝒜}
 
 namespace ShortExact
+open scoped _root_.CategoryTheory.ShortComplex.ShortExact
 
 /-- In an abelian category, a section `s` of the second map of a short exact sequence is the
 section of exactly one splitting of the sequence. -/
@@ -43,8 +46,8 @@ section of exactly one splitting of the sequence. -/
 theorem existsUnique_splitting_s_eq (hS : S.ShortExact) (s : S.X₃ ⟶ S.X₂)
     (s_g : s ≫ S.g = 𝟙 S.X₃) : ∃! σ : S.Splitting, σ.s = s :=
   have := hS.mono_f
-  ⟨Splitting.ofExactOfSection S hS.exact s s_g this, rfl,
-    fun _ hσ => Splitting.ext_s _ _ hσ⟩
+  ⟨CategoryTheory.ShortComplex.Splitting.ofExactOfSection S hS.exact s s_g this, rfl,
+    fun _ hσ => CategoryTheory.ShortComplex.Splitting.ext_s _ _ hσ⟩
 
 /-- In an abelian category, a retraction `π` of the first map of a short exact sequence is the
 retraction of exactly one splitting of the sequence. -/
@@ -52,8 +55,8 @@ retraction of exactly one splitting of the sequence. -/
 theorem existsUnique_splitting_r_eq (hS : S.ShortExact) (π : S.X₂ ⟶ S.X₁)
     (f_π : S.f ≫ π = 𝟙 S.X₁) : ∃! σ : S.Splitting, σ.r = π :=
   have := hS.epi_g
-  ⟨Splitting.ofExactOfRetraction S hS.exact π f_π this, rfl,
-    fun _ hσ => Splitting.ext_r _ _ hσ⟩
+  ⟨CategoryTheory.ShortComplex.Splitting.ofExactOfRetraction S hS.exact π f_π this, rfl,
+    fun _ hσ => CategoryTheory.ShortComplex.Splitting.ext_r _ _ hσ⟩
 
 /-- In an abelian category, given a section `s` of the second map of a short exact sequence,
 there is a unique `π` such that `(s, π)` splits the sequence: `π` is a retraction of the first
@@ -62,7 +65,7 @@ map and `π ≫ S.f + S.g ≫ s = 𝟙`. -/
 theorem existsUnique_retraction_of_section (hS : S.ShortExact) (s : S.X₃ ⟶ S.X₂)
     (s_g : s ≫ S.g = 𝟙 S.X₃) :
     ∃! π : S.X₂ ⟶ S.X₁, S.f ≫ π = 𝟙 S.X₁ ∧ π ≫ S.f + S.g ≫ s = 𝟙 S.X₂ := by
-  obtain ⟨σ, hσ, huniq⟩ := hS.existsUnique_splitting_s_eq s s_g
+  obtain ⟨σ, hσ, huniq⟩ := (ShortExact.existsUnique_splitting_s_eq hS s s_g)
   refine ⟨σ.r, ⟨σ.f_r, hσ ▸ σ.id⟩, fun π ⟨f_π, hid⟩ => ?_⟩
   have := huniq ⟨π, s, f_π, s_g, hid⟩ rfl
   rw [← this]
@@ -74,7 +77,7 @@ and `π ≫ S.f + S.g ≫ s = 𝟙`. -/
 theorem existsUnique_section_of_retraction (hS : S.ShortExact) (π : S.X₂ ⟶ S.X₁)
     (f_π : S.f ≫ π = 𝟙 S.X₁) :
     ∃! s : S.X₃ ⟶ S.X₂, s ≫ S.g = 𝟙 S.X₃ ∧ π ≫ S.f + S.g ≫ s = 𝟙 S.X₂ := by
-  obtain ⟨σ, hσ, huniq⟩ := hS.existsUnique_splitting_r_eq π f_π
+  obtain ⟨σ, hσ, huniq⟩ := (ShortExact.existsUnique_splitting_r_eq hS π f_π)
   refine ⟨σ.s, ⟨σ.s_g, hσ ▸ σ.id⟩, fun s ⟨s_g, hid⟩ => ?_⟩
   have := huniq ⟨π, s, f_π, s_g, hid⟩ rfl
   rw [← this]
@@ -87,3 +90,4 @@ add_to_stacks 010G "(1), uniqueness: a splitting is determined by its section"
   CategoryTheory.ShortComplex.Splitting.ext_s
 add_to_stacks 010G "(2), uniqueness: a splitting is determined by its retraction"
   CategoryTheory.ShortComplex.Splitting.ext_r
+end Stacks

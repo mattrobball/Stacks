@@ -34,13 +34,15 @@ the diagonal and composes by the cocycle condition.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -54,11 +56,11 @@ section FamilyDescent
 
 variable {U : Space.SpacesEtale B S hS W} {L : Type u} {N : L → Space.SpacesEtale B S hS W}
   {f : ∀ l, N l ⟶ U}
-  (D : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).SieveDescentDatum (Sieve.ofArrows N f))
+  (D : (CategoryTheory.Functor.SieveDescentDatum (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) (Sieve.ofArrows N f)))
 
 /-- The object of the descent datum at a generator. -/
 abbrev famObj (l : L) : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber (N l) :=
-  D.obj (f l) (SieveDescentDatum.ofArrows_gen l)
+  D.obj (f l) (CategoryTheory.Functor.SieveDescentDatum.ofArrows_gen l)
 
 /-- The chosen pullback morphism of the object at `f k` along the first projection of
 `N k ×_U N l`. -/
@@ -70,7 +72,7 @@ abbrev famPr (k l : L) :
 theorem isHomLift_famPr (k l : L) :
     (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift (pullback.fst (f k) (f l))
       (famPr D k l) :=
-  isHomLift_pullbackMap_of_fiber _ _
+  CategoryTheory.Functor.isHomLift_pullbackMap_of_fiber _ _
 
 /-- Composites of morphisms lifting `f` and `g` lift `f ≫ g`. -/
 private theorem isHomLift_proj_comp {a b c : EtaleSmoothLift B S hS ι hι W x hx}
@@ -91,7 +93,7 @@ theorem famJ_w (k l : L) :
   rw [Category.assoc, Category.assoc, hε, hε, pullback.condition]
 
 /-- The morphism `N k ×_U N l ⟶ ζ.base ×_U ζ.base`. -/
-def famJ (k l : L) : pullback (f k) (f l) ⟶ η.base :=
+def famJ (k l : L) : Limits.pullback (f k) (f l) ⟶ η.base :=
   hP.lift (pullback.fst (f k) (f l) ≫ ιX k) (pullback.snd (f k) (f l) ≫ ιX l) (famJ_w hε k l)
 
 /-- The composite of `famJ` with the first projection is `N k ×_U N l ⟶ N k ⟶ ζ.base`. -/
@@ -110,10 +112,10 @@ theorem exists_point_famJ
       (y : Space.points B S hS (N l).obj.left.obj),
         Space.pointsMap B S hS _ (ιX l).hom.left.hom y = q)
     (q : Space.points B S hS η.base.obj.left.obj) :
-    ∃ (k l : L) (r : Space.points B S hS (pullback (f k) (f l)).obj.left.obj),
+    ∃ (k l : L) (r : Space.points B S hS (Limits.pullback (f k) (f l)).obj.left.obj),
       Space.pointsMap B S hS _ (famJ hε hP k l).hom.left.hom r = q := by
   obtain ⟨k, y, hy⟩ := hcov (Space.pointsMap B S hS _ (Hom.base σ₁).hom.left.hom q)
-  let a : pullback (f k) ε ⟶ η.base := hP.lift (pullback.fst (f k) ε ≫ ιX k)
+  let a : Limits.pullback (f k) ε ⟶ η.base := hP.lift (pullback.fst (f k) ε ≫ ιX k)
     (pullback.snd (f k) ε) (by rw [Category.assoc, hε, pullback.condition])
   have ha₁ : a ≫ Hom.base σ₁ = pullback.fst (f k) ε ≫ ιX k := hP.lift_fst _ _ _
   have ha₂ : a ≫ pr₂ = pullback.snd (f k) ε := hP.lift_snd _ _ _
@@ -123,7 +125,7 @@ theorem exists_point_famJ
     exact (IsPullback.of_hasPullback (f k) ε).flip
   obtain ⟨w₁, hw₁, -⟩ := Space.SpacesEtale.exists_point_of_isPullback_toSpaces sqA q y hy.symm
   obtain ⟨l, y', hy'⟩ := hcov (Space.pointsMap B S hS _ (pullback.snd (f k) ε).hom.left.hom w₁)
-  let b : pullback (f k) (f l) ⟶ pullback (f k) ε :=
+  let b : Limits.pullback (f k) (f l) ⟶ Limits.pullback (f k) ε :=
     pullback.lift (pullback.fst (f k) (f l)) (pullback.snd (f k) (f l) ≫ ιX l)
       (by rw [Category.assoc, hε, pullback.condition])
   have hb₁ : b ≫ pullback.fst (f k) ε = pullback.fst (f k) (f l) := pullback.lift_fst _ _ _
@@ -152,7 +154,7 @@ include hm in
 theorem isHomLift_famPr_comp (k l : L) :
     (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift
       (famJ hε hP k l ≫ Hom.base σ₁) (famPr D k l ≫ m k) :=
-  isHomLift_of_eq_base (famJ_fst hε hP k l).symm
+  CategoryTheory.Functor.isHomLift_of_eq_base (famJ_fst hε hP k l).symm
     (isHomLift_proj_comp (isHomLift_famPr D k l) (hm k))
 
 /-- The morphism from the chosen pullback of the object at `f k` along `N k ×_U N l ⟶ N k` to
@@ -176,7 +178,7 @@ theorem famM_comp (k l : L) : famM D hε hP m hm k l ≫ σ₁ = famPr D k l ≫
 gluing isomorphism of `D`, followed by `m l`. -/
 def famN (k l : L) :
     IsPreFibered.pullbackObj (famObj D k).property (pullback.fst (f k) (f l)) ⟶ ζ :=
-  D.transferHom (SieveDescentDatum.ofArrows_gen k) (SieveDescentDatum.ofArrows_gen l)
+  D.transferHom (CategoryTheory.Functor.SieveDescentDatum.ofArrows_gen k) (CategoryTheory.Functor.SieveDescentDatum.ofArrows_gen l)
     (pullback.fst (f k) (f l)) (pullback.snd (f k) (f l)) pullback.condition (famPr D k l)
     (isHomLift_famPr D k l) ≫ m l
 
@@ -237,7 +239,7 @@ theorem exists_sigma₂_of_family
       have hB := isHomLift_proj_comp hgb
         (isHomLift_famM D hε hP m hm k' l')
       rw [← hab] at hB
-      have hj : ga ≫ famJ hε hP k l = gb ≫ famJ hε hP k' l' := isHomLift_base_unique hA hB
+      have hj : ga ≫ famJ hε hP k l = gb ≫ famJ hε hP k' l' := CategoryTheory.Functor.isHomLift_base_unique hA hB
       have h₁ : ga ≫ pullback.fst (f k) (f l) ≫ ιX k =
           gb ≫ pullback.fst (f k') (f l') ≫ ιX k' := by
         simpa only [Category.assoc, famJ_fst] using congrArg (· ≫ Hom.base σ₁) hj
@@ -264,10 +266,10 @@ theorem exists_sigma₂_of_family
           have hα : a ≫ famPr D k l = b ≫ famPr D k l :=
             hom_eq_of_comp_eq_of_isHomLift (m k) (hm k)
               (isHomLift_proj_comp hga (isHomLift_famPr D k l))
-              (isHomLift_of_eq_base hu.symm
+              (CategoryTheory.Functor.isHomLift_of_eq_base hu.symm
                 (isHomLift_proj_comp hgb (isHomLift_famPr D k l)))
               hσ
-          have hw : ∀ (g : ω.base ⟶ pullback (f k) (f l)),
+          have hw : ∀ (g : ω.base ⟶ Limits.pullback (f k) (f l)),
               (g ≫ pullback.fst (f k) (f l)) ≫ f k = (g ≫ pullback.snd (f k) (f l)) ≫ f l :=
             fun g => by rw [Category.assoc, Category.assoc, pullback.condition]
           unfold famN
@@ -289,7 +291,7 @@ theorem exists_factor_famObj {ω : EtaleSmoothLift B S hS ι hι W x hx} (t : ω
     (v : ω.base ⟶ N k) (h : Hom.base t = v ≫ ιX k) :
     ∃ α : ω ⟶ (famObj D k).val,
       (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift v α ∧ α ≫ m k = t :=
-  exists_lift_of_isHomLift (m k) (hm k) v t (isHomLift_of_eq_base h (isHomLift_base t))
+  exists_lift_of_isHomLift (m k) (hm k) v t (CategoryTheory.Functor.isHomLift_of_eq_base h (isHomLift_base t))
 
 include hε hP in
 /-- The two bases of a morphism into `η` agree over `U`. -/
@@ -311,12 +313,12 @@ theorem eq_transferHom_of_comp_eq {ω : EtaleSmoothLift B S hS ι hι W x hx} (d
     (hα : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift u α)
     (hβ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift v β)
     (h₁ : d ≫ σ₁ = α ≫ m k) (h₂ : d ≫ σ₂ = β ≫ m l) :
-    β = D.transferHom (SieveDescentDatum.ofArrows_gen k) (SieveDescentDatum.ofArrows_gen l)
+    β = D.transferHom (CategoryTheory.Functor.SieveDescentDatum.ofArrows_gen k) (CategoryTheory.Functor.SieveDescentDatum.ofArrows_gen l)
       u v huv α hα := by
   have hbase : ∀ {j : L} {w : ω.base ⟶ N j} {γ : ω ⟶ (famObj D j).val} {t : ω ⟶ ζ},
       (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift w γ → t = γ ≫ m j →
         Hom.base t = w ≫ ιX j := fun hγ ht =>
-    isHomLift_base_unique (isHomLift_base _) (ht ▸ isHomLift_proj_comp hγ (hm _))
+    CategoryTheory.Functor.isHomLift_base_unique (isHomLift_base _) (ht ▸ isHomLift_proj_comp hγ (hm _))
   have hd₁ : Hom.base d ≫ Hom.base σ₁ = u ≫ ιX k := hbase hα h₁
   have hd₂ : Hom.base d ≫ pr₂ = v ≫ ιX l := by
     rw [← hσ₂b]
@@ -327,17 +329,17 @@ theorem eq_transferHom_of_comp_eq {ω : EtaleSmoothLift B S hS ι hι W x hx} (d
     · rw [Category.assoc, famJ_snd, pullback.lift_snd_assoc, hd₂]
   obtain ⟨e, he, hed⟩ := exists_lift_of_isHomLift (famM D hε hP m hm k l)
     (isHomLift_famM D hε hP m hm k l) (pullback.lift u v huv) d
-    (isHomLift_of_eq_base hw (isHomLift_base d))
+    (CategoryTheory.Functor.isHomLift_of_eq_base hw (isHomLift_base d))
   have hα' : α = e ≫ famPr D k l :=
     hom_eq_of_comp_eq_of_isHomLift (m k) (hm k) hα
-      (isHomLift_of_eq_base (pullback.lift_fst _ _ _)
+      (CategoryTheory.Functor.isHomLift_of_eq_base (pullback.lift_fst _ _ _)
         (isHomLift_proj_comp he (isHomLift_famPr D k l)))
       (by rw [← h₁, ← hed, Category.assoc, Category.assoc, famM_comp])
-  have hβ' : β = e ≫ D.transferHom (SieveDescentDatum.ofArrows_gen k)
-      (SieveDescentDatum.ofArrows_gen l) (pullback.fst (f k) (f l)) (pullback.snd (f k) (f l))
+  have hβ' : β = e ≫ D.transferHom (CategoryTheory.Functor.SieveDescentDatum.ofArrows_gen k)
+      (CategoryTheory.Functor.SieveDescentDatum.ofArrows_gen l) (pullback.fst (f k) (f l)) (pullback.snd (f k) (f l))
       pullback.condition (famPr D k l) (isHomLift_famPr D k l) :=
     hom_eq_of_comp_eq_of_isHomLift (m l) (hm l) hβ
-      (isHomLift_of_eq_base (pullback.lift_snd _ _ _)
+      (CategoryTheory.Functor.isHomLift_of_eq_base (pullback.lift_snd _ _ _)
         (isHomLift_proj_comp he
           (D.isHomLift_transferHom _ _ _ _ _ _ _)))
       (by rw [← h₂, ← hed, Category.assoc, Category.assoc, hσ₂]; rfl)
@@ -367,7 +369,7 @@ section of `σ₂` too, since the transfer along a pair `(u, u)` is the identity
 theorem refl_of_family : ∃ r : ζ ⟶ η, r ≫ σ₁ = 𝟙 ζ ∧ r ≫ σ₂ = 𝟙 ζ := by
   obtain ⟨r, hr, hr₁⟩ := exists_lift_of_isHomLift σ₁ (isHomLift_base σ₁)
     (hP.lift (𝟙 _) (𝟙 _) rfl) (𝟙 ζ)
-    (isHomLift_of_eq_base (hP.lift_fst _ _ _).symm
+    (CategoryTheory.Functor.isHomLift_of_eq_base (hP.lift_fst _ _ _).symm
       (IsHomLift.id (p := (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)) rfl))
   have hrb : Hom.base r = hP.lift (𝟙 _) (𝟙 _) rfl := base_eq_of_isHomLift r hr
   refine ⟨r, hr₁, hom_eq_of_forall_comp_eq ιX hcov (𝟙 ζ.base) ?_ fun l ω' t v hv => ?_⟩
@@ -389,7 +391,7 @@ include hσ₂b hσ₂ hcov in
 theorem symm_of_family : ∃ v : η ⟶ η, v ≫ σ₁ = σ₂ ∧ v ≫ σ₂ = σ₁ := by
   obtain ⟨v, hv, hv₁⟩ := exists_lift_of_isHomLift σ₁ (isHomLift_base σ₁)
     (hP.lift pr₂ (Hom.base σ₁) hP.w.symm) σ₂
-    (isHomLift_of_eq_base (by rw [hP.lift_fst, hσ₂b]) (isHomLift_base σ₂))
+    (CategoryTheory.Functor.isHomLift_of_eq_base (by rw [hP.lift_fst, hσ₂b]) (isHomLift_base σ₂))
   have hvb : Hom.base v = hP.lift pr₂ (Hom.base σ₁) hP.w.symm := base_eq_of_isHomLift v hv
   have hb : Hom.base (v ≫ σ₂) = Hom.base σ₁ := by
     change Hom.base v ≫ Hom.base σ₂ = _
@@ -434,7 +436,7 @@ theorem trans_of_family (ω : EtaleSmoothLift B S hS ι hι W x hx) (a b : ω �
     rw [Category.assoc, hP.w, ← Category.assoc, hab', Category.assoc, hP.w, Category.assoc]
   obtain ⟨c, hc, hc₁⟩ := exists_lift_of_isHomLift σ₁ (isHomLift_base σ₁)
     (hP.lift _ _ hw) (a ≫ σ₁)
-    (isHomLift_of_eq_base (hP.lift_fst _ _ _).symm (isHomLift_base (a ≫ σ₁)))
+    (CategoryTheory.Functor.isHomLift_of_eq_base (hP.lift_fst _ _ _).symm (isHomLift_base (a ≫ σ₁)))
   have hcb : Hom.base c = hP.lift _ _ hw := base_eq_of_isHomLift c hc
   have hb : Hom.base (c ≫ σ₂) = Hom.base (b ≫ σ₂) := by
     change Hom.base c ≫ Hom.base σ₂ = Hom.base b ≫ Hom.base σ₂
@@ -529,16 +531,16 @@ theorem isEffective_of_family (ζ : EtaleSmoothLift B S hS ι hι W x hx)
   obtain ⟨Z, M, hM, hMσ⟩ := exists_descent_single σ₁ σ₂ hrep hsurj hpb
     (refl_of_family D hε hP m hm hσ₂b hσ₂ hcov) (symm_of_family D hε hP m hm hσ₂b hσ₂ hcov)
     (fun ω a b _ hab => trans_of_family D hε hP m hm hσ₂b hσ₂ hcov ω a b hab)
-  refine SieveDescentDatum.isEffective_of_generators D Z (fun l => m l ≫ M) (fun l => ?_)
+  refine CategoryTheory.Functor.SieveDescentDatum.isEffective_of_generators D Z (fun l => m l ≫ M) (fun l => ?_)
     (fun l n => ?_)
-  · have hl := isHomLift_of_eq_base (hε l)
+  · have hl := CategoryTheory.Functor.isHomLift_of_eq_base (hε l)
       (isHomLift_proj_comp (hm l) hM)
-    have hs := @Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ proj
+    have hs := @CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ proj
       isFiberedInGroupoids_proj _ _ _ _ (f l) (m l ≫ M) hl
     exact @Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian _ _ _ _ proj _ _ _ _
       (f l) (m l ≫ M) hs
-  · have t := D.transferHom_pullbackMap (SieveDescentDatum.ofArrows_gen l)
-      (SieveDescentDatum.ofArrows_gen n) (pullback.fst (f l) (f n)) (pullback.snd (f l) (f n))
+  · have t := D.transferHom_pullbackMap (CategoryTheory.Functor.SieveDescentDatum.ofArrows_gen l)
+      (CategoryTheory.Functor.SieveDescentDatum.ofArrows_gen n) (pullback.fst (f l) (f n)) (pullback.snd (f l) (f n))
       pullback.condition
     refine Eq.trans (Category.assoc _ _ _).symm ?_
     refine Eq.trans (congrArg (· ≫ m n ≫ M) t.symm) ?_
@@ -551,3 +553,4 @@ end FamilyDescent
 end EtaleSmoothLift
 
 end AlgebraicGeometry.Stack
+end Stacks

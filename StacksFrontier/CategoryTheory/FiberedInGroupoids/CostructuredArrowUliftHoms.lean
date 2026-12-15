@@ -47,9 +47,10 @@ and those laws are then stuck on metavariables.
 * [Stacks Project, Tag 03YP](https://stacks.math.columbia.edu/tag/03YP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace StacksRepresentableCFG
 
@@ -152,3 +153,4 @@ def costructuredArrowUliftHoms :
 end StacksRepresentableCFG
 
 end
+end Stacks

@@ -74,17 +74,19 @@ are instance arguments.
 * [Stacks Project, Tag 08DI](https://stacks.math.columbia.edu/tag/08DI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe d' u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
   [HasDerivedCategory.{d'} (OXMod.{u, u} (RingedSpace.inverseImage S.toRingedSpace f.base))]
   [∀ U : TopologicalSpace.Opens (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
     HasDerivedCategory.{d'}
@@ -98,22 +100,22 @@ factors as a closed immersion `Δ : X ⟶ W`: a pair `(K, ξ)` consisting of an 
 (Stacks 0DI0) and `ξ` defines an isomorphism of `Δ_*𝒪_X` with
 `R SheafHom_{𝒪_W}(Δ_*𝒪_X, L pr₁^*K|_W)`. -/
 @[stacks 0E2T]
-structure IsRelativeDualizingPair [Flat f] [LocallyOfFinitePresentation f]
+structure IsRelativeDualizingPair [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (D : DiagonalOpen f) (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K) : Prop where
   /-- Condition (1): `K` is `S`-perfect. -/
-  isRelativelyPerfect : f.IsRelativelyPerfect K
+  isRelativelyPerfect : (IsRelativelyPerfect f K)
   /-- Condition (2): `ξ` defines an isomorphism of `Δ_*𝒪_X` with
   `R SheafHom_{𝒪_W}(Δ_*𝒪_X, L pr₁^*K|_W)`. -/
   isIso_diagonalAction : IsIso (D.diagonalAction K ξ)
 
 /-- A pair `(K, ξ)` is a relative dualizing complex exactly when `K` is `S`-perfect and the map
 that `ξ` defines is an isomorphism. -/
-theorem isRelativeDualizingPair_iff [Flat f] [LocallyOfFinitePresentation f]
+theorem isRelativeDualizingPair_iff [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (D : DiagonalOpen f) (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K) :
     IsRelativeDualizingPair f D K ξ ↔
-      f.IsRelativelyPerfect K ∧ IsIso (D.diagonalAction K ξ) :=
+      (IsRelativelyPerfect f K) ∧ IsIso (D.diagonalAction K ξ) :=
   ⟨fun h => ⟨h.isRelativelyPerfect, h.isIso_diagonalAction⟩, fun ⟨h₁, h₂⟩ => ⟨h₁, h₂⟩⟩
 
 /-- **At a family of genuine tensor certificates the parameterised predicate is Stacks 0E2T.**
@@ -121,8 +123,8 @@ When the underived tensor product of every member of `Dten` is that of sheaves o
 `f^{-1}𝒪_S`, relative perfectness read against `Dten` is relative perfectness, by
 `AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_iff_isRelativelyPerfect`, and the second
 condition is the same in both predicates. -/
-theorem isRelativeDualizingComplex_iff_isRelativeDualizingPair [Flat f]
-    [LocallyOfFinitePresentation f]
+theorem isRelativeDualizingComplex_iff_isRelativeDualizingPair [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (Dten : ∀ U : TopologicalSpace.Opens
         (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{d', u}
@@ -137,3 +139,4 @@ theorem isRelativeDualizingComplex_iff_isRelativeDualizingPair [Flat f]
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

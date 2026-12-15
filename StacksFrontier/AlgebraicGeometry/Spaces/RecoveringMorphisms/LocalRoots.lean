@@ -35,13 +35,15 @@ at which `g` is invertible.  So roots of such polynomials exist étale locally; 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Polynomial
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The restriction of global functions along a morphism of étale charts. -/
@@ -70,24 +72,24 @@ def rootSieve (U : SmallEtale B S hS F)
 
 section StandardEtale
 
-variable (U : SmallEtale B S hS F) [IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)]
+variable (U : SmallEtale B S hS F) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)]
   (P : StandardEtalePair Γ((BigFppfOver.toScheme B S hS).obj U.obj.left, ⊤))
 
 /-- The morphism of schemes `Spec A' ⟶ U` of the standard étale algebra of `P`. -/
 abbrev standardEtaleSchemeHom :
-    Spec (CommRingCat.of P.Ring) ⟶ (BigFppfOver.toScheme B S hS).obj U.obj.left :=
-  Spec.map (CommRingCat.ofHom (algebraMap _ P.Ring)) ≫
+    AlgebraicGeometry.Spec (CommRingCat.of P.Ring) ⟶ (BigFppfOver.toScheme B S hS).obj U.obj.left :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap _ P.Ring)) ≫
     ((BigFppfOver.toScheme B S hS).obj U.obj.left).isoSpec.inv
 
 /-- The morphism `Spec A' ⟶ U` of the standard étale algebra of `P` is étale. -/
-instance etale_standardEtaleSchemeHom : Etale (standardEtaleSchemeHom B S hS U P) := by
-  have : Etale (Spec.map (CommRingCat.ofHom (algebraMap
+instance etale_standardEtaleSchemeHom : AlgebraicGeometry.Etale (standardEtaleSchemeHom B S hS U P) := by
+  have : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
       Γ((BigFppfOver.toScheme B S hS).obj U.obj.left, ⊤) P.Ring))) :=
-    (HasRingHomProperty.Spec_iff (P := @Etale)).2 (RingHom.etale_algebraMap.mpr inferInstance)
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).2 (RingHom.etale_algebraMap.mpr inferInstance)
   infer_instance
 
 /-- The spectrum of the standard étale algebra is an object of the site. -/
-theorem contains_spec_standardEtale : B.Contains (Spec (CommRingCat.of P.Ring)) :=
+theorem contains_spec_standardEtale : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of P.Ring)) :=
   (Scheme.size_le_of_locallyOfFiniteType (standardEtaleSchemeHom B S hS U P)).trans_lt
     U.obj.left.left.property
 
@@ -106,39 +108,39 @@ abbrev standardEtaleChartMap : standardEtaleChart B S hS U P ⟶ U :=
 the standard étale algebra, read through `Γ(Spec A', ⊤) ≅ A'`. -/
 theorem chartFunctionRes_standardEtaleChartMap :
     chartFunctionRes B S hS (standardEtaleChartMap B S hS U P) =
-      CommRingCat.ofHom (algebraMap _ P.Ring) ≫ (Scheme.ΓSpecIso (CommRingCat.of P.Ring)).inv := by
+      CommRingCat.ofHom (algebraMap _ P.Ring) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of P.Ring)).inv := by
   change (standardEtaleSchemeHom B S hS U P).appTop = _
   have h : ((BigFppfOver.toScheme B S hS).obj U.obj.left).isoSpec.inv.appTop ≫
-      (Scheme.ΓSpecIso Γ((BigFppfOver.toScheme B S hS).obj U.obj.left, ⊤)).hom =
+      (AlgebraicGeometry.Scheme.ΓSpecIso Γ((BigFppfOver.toScheme B S hS).obj U.obj.left, ⊤)).hom =
         CategoryStruct.id _ := by
-    simp only [Scheme.isoSpec, asIso_inv, Scheme.Hom.inv_appTop, Scheme.toSpecΓ_appTop,
+    simp only [AlgebraicGeometry.Scheme.isoSpec, asIso_inv, AlgebraicGeometry.Scheme.Hom.inv_appTop, AlgebraicGeometry.Scheme.toSpecΓ_appTop,
       IsIso.inv_hom_id]
-  rw [Scheme.Hom.comp_appTop, Scheme.ΓSpecIso_inv_naturality]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
   exact congrArg (· ≫ _) ((Iso.comp_hom_eq_id _).1 h)
 
 /-- The underlying scheme of the standard étale chart is `Spec A'`. -/
 theorem toScheme_standardEtaleChart :
     (BigFppfOver.toScheme B S hS).obj (standardEtaleChart B S hS U P).obj.left =
-      Spec (CommRingCat.of P.Ring) := rfl
+      AlgebraicGeometry.Spec (CommRingCat.of P.Ring) := rfl
 
 /-- The root of `f` on the standard étale chart: the image of the variable `X` of `A'`. -/
 def standardEtaleRoot :
     Γ((BigFppfOver.toScheme B S hS).obj (standardEtaleChart B S hS U P).obj.left, ⊤) :=
-  (Scheme.ΓSpecIso (CommRingCat.of P.Ring)).inv.hom P.X
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of P.Ring)).inv.hom P.X
 
 /-- Evaluating at `standardEtaleRoot` the restriction of a polynomial `q` over `A` to the
 standard étale chart gives the image of `q(X)` in `A'`, read through `Γ(Spec A', ⊤) ≅ A'`. -/
 theorem eval_standardEtaleRoot (q : Γ((BigFppfOver.toScheme B S hS).obj U.obj.left, ⊤)[X]) :
     (q.map (chartFunctionRes B S hS (standardEtaleChartMap B S hS U P)).hom).eval
       (standardEtaleRoot B S hS U P) =
-      (Scheme.ΓSpecIso (CommRingCat.of P.Ring)).inv.hom (Polynomial.aeval P.X q) := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of P.Ring)).inv.hom (Polynomial.aeval P.X q) := by
   have hρ : (chartFunctionRes B S hS (standardEtaleChartMap B S hS U P)).hom =
-      (Scheme.ΓSpecIso (CommRingCat.of P.Ring)).inv.hom.comp (algebraMap _ P.Ring) :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of P.Ring)).inv.hom.comp (algebraMap _ P.Ring) :=
     congrArg CommRingCat.Hom.hom (chartFunctionRes_standardEtaleChartMap B S hS U P)
   rw [Polynomial.eval_map]
   exact (congrArg (fun φ ↦ Polynomial.eval₂ φ (standardEtaleRoot B S hS U P) q) hρ).trans
     (Polynomial.hom_eval₂ q (algebraMap _ P.Ring)
-      (Scheme.ΓSpecIso (CommRingCat.of P.Ring)).inv.hom P.X).symm
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of P.Ring)).inv.hom P.X).symm
 
 /-- The standard étale chart lies in the root sieve of `(f, g)`: the image of the variable `X`
 of `A'` is a root of `f` at which `g` is invertible. -/
@@ -161,3 +163,4 @@ theorem rootSieve_mem_topology
 end StandardEtale
 
 end AlgebraicGeometry.Space
+end Stacks

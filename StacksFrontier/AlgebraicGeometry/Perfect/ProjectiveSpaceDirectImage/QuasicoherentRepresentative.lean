@@ -42,20 +42,22 @@ finite type off coherence; it is stated here with those two hypotheses directly.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A complex with quasi-coherent cohomology is quasi-isomorphic to one with quasi-coherent
 terms**, at the locally small model, on a quasi-compact scheme with affine diagonal. -/
-theorem exists_quasicoherent_representative_locallySmall (X : Scheme.{u}) [CompactSpace X]
-    [IsAffineHom (Limits.pullback.diagonal (terminal.from X))]
+theorem exists_quasicoherent_representative_locallySmall (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
+    [AlgebraicGeometry.IsAffineHom (Limits.pullback.diagonal (terminal.from X))]
     (L : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ)
     (hL : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) i).obj
       (DerivedCategory.Q.obj L)).IsQuasicoherent) :
@@ -77,8 +79,8 @@ theorem exists_quasicoherent_representative_locallySmall (X : Scheme.{u}) [Compa
 scheme with affine diagonal, an object of a chosen derived category of `𝒪_X`-modules whose
 cohomology sheaves are quasi-coherent is isomorphic to the class of a complex with quasi-coherent
 terms. -/
-theorem exists_quasicoherent_representative (X : Scheme.{u}) [CompactSpace X]
-    [IsAffineHom (Limits.pullback.diagonal (terminal.from X))]
+theorem exists_quasicoherent_representative (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
+    [AlgebraicGeometry.IsAffineHom (Limits.pullback.diagonal (terminal.from X))]
     (h : HasDerivedCategory.{w} (SheafOfModules.{u} X.ringCatSheaf))
     (F : @DerivedCategory (SheafOfModules.{u} X.ringCatSheaf) _ _ h)
     (hF : ∀ i : ℤ, ((@DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) _ _ h
@@ -108,8 +110,8 @@ theorem exists_quasicoherent_representative (X : Scheme.{u}) [CompactSpace X]
 
 /-- `AlgebraicGeometry.exists_quasicoherent_representative` in the `Scheme.Modules` spelling of
 the category of `𝒪_X`-modules. -/
-theorem exists_quasicoherent_representative' (X : Scheme.{u}) [CompactSpace X]
-    [IsAffineHom (Limits.pullback.diagonal (terminal.from X))]
+theorem exists_quasicoherent_representative' (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
+    [AlgebraicGeometry.IsAffineHom (Limits.pullback.diagonal (terminal.from X))]
     (h : HasDerivedCategory.{w} X.Modules) (F : @DerivedCategory X.Modules _ _ h)
     (hF : ∀ i : ℤ, ((@DerivedCategory.homologyFunctor X.Modules _ _ h i).obj F).IsQuasicoherent) :
     ∃ K : CochainComplex X.Modules ℤ, (∀ i, (K.X i).IsQuasicoherent) ∧
@@ -122,7 +124,7 @@ colimit of its quasi-coherent submodules of finite type ([Stacks, Tag 01PG]), so
 the target have supremum the whole target, and one stage of that filtered system already
 surjects onto a target of finite type ([Stacks, Tag 01BB]). -/
 @[sga "6 II 2.1.1" "a)"]
-theorem exists_finiteTypeQuasicoherentSubobject_epi_comp_of_qcqs {X : Scheme.{u}}
+theorem exists_finiteTypeQuasicoherentSubobject_epi_comp_of_qcqs {X : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace X] [QuasiSeparatedSpace X]
     {G F : X.Modules} [G.IsQuasicoherent] (hF : F.IsFiniteType) (f : G ⟶ F) [Epi f] :
     ∃ S : FiniteTypeQuasicoherentSubobject G, Epi (S.obj.arrow ≫ f) := by
@@ -268,3 +270,4 @@ theorem exists_finiteTypeQuasicoherentSubobject_epi_comp_of_qcqs {X : Scheme.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

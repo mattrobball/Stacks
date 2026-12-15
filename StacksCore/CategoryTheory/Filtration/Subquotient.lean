@@ -79,22 +79,25 @@ any category with pullbacks, resp. with images and image maps.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] {I : Type*} [Category* I]
 
 namespace FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
 section Subquotient
 
-variable [Abelian C] (A : FilteredObject C I) {X Y : C} (k : X ⟶ Y) (n : Y ⟶ A.X)
+variable [CategoryTheory.Abelian C] (A : CategoryTheory.FilteredObject C I) {X Y : C} (k : X ⟶ Y) (n : Y ⟶ A.X)
 
 /-- The subquotient `Y/X = Coker k` with the quotient filtration of the induced filtration on
 `Y`, `F^i(Y/X) = π(Y ∩ F^iA)`; definitionally `cokernelObj (pullbackObjHom A k n)`, the explicit
 model of the cokernel of `X → Y` in `Fil(𝒜)`. -/
-noncomputable abbrev subquotientObj : FilteredObject C I :=
+noncomputable abbrev subquotientObj : CategoryTheory.FilteredObject C I :=
   pushforwardObj (pullbackObj A n) (cokernel.π k)
 
 /-- `Y/X` with its quotient filtration is the cokernel of `X → Y` in `Fil(𝒜)` (as an explicit
@@ -104,8 +107,8 @@ theorem subquotientObj_eq_cokernelObj :
 
 /-- The steps of `Y/X`: the images in `Y/X` of the steps `Y ∩ F^iA` of `Y`. -/
 lemma subquotientObj_subobject (i : I) :
-    (subquotientObj A k n).subobject i =
-      (Subobject.exists (cokernel.π k)).obj ((Subobject.pullback n).obj (A.subobject i)) := by
+    (subobject (subquotientObj A k n) i) =
+      (CategoryTheory.Subobject.«exists» (cokernel.π k)).obj ((CategoryTheory.Subobject.pullback n).obj ((subobject A i))) := by
   rw [pushforwardObj_subobject, pullbackObj_subobject]
 
 /-- `Y/X ⟶ A/X` as a morphism of filtered objects, `Y/X` with the quotient filtration of the
@@ -124,8 +127,8 @@ noncomputable def subquotientHom : subquotientObj A k n ⟶ pushforwardObj A (co
 /-- `Y/X ⟶ A/X` is a monomorphism on the underlying objects when `n` is. (An instance:
 `subquotientHom` is a `def`, so type class search cannot derive this from
 `Abelian.mono_cokernel_map_comp`; `Mono (subquotientHom A k n)` itself is `mono_of_mono_hom _`.) -/
-instance mono_subquotientHom_hom [Mono n] : Mono (subquotientHom A k n).hom :=
-  inferInstanceAs (Mono (cokernel.map k (k ≫ n) (𝟙 X) n (by simp)))
+instance mono_subquotientHom_hom [CategoryTheory.Mono n] : CategoryTheory.Mono (subquotientHom A k n).hom :=
+  inferInstanceAs (CategoryTheory.Mono (cokernel.map k (k ≫ n) (𝟙 X) n (by simp)))
 
 /-- `Y → Y/X → A/X` is `Y → A → A/X`. -/
 @[reassoc (attr := simp)]
@@ -151,12 +154,12 @@ noncomputable def quotientHom :
 @[reassoc (attr := simp)]
 lemma pushforwardHom_comp_quotientHom :
     pushforwardHom A (cokernel.π (k ≫ n)) ≫ quotientHom A k n = pushforwardHom A (cokernel.π n) :=
-  hom_ext (by simp)
+  CategoryTheory.FilteredObject.hom_ext (by simp)
 
 /-- `Y/X → A/X → A/Y` is zero. -/
 @[reassoc (attr := simp)]
 lemma subquotientHom_comp_quotientHom : subquotientHom A k n ≫ quotientHom A k n = 0 :=
-  hom_ext (by simp)
+  CategoryTheory.FilteredObject.hom_ext (by simp)
 
 /-- Stacks 0129: the two filtrations on `Y/X` agree, i.e. `Y/X ⟶ A/X` is cartesian: the quotient
 filtration on `Y/X` (from the induced filtration on `Y`) is the filtration induced along
@@ -167,7 +170,7 @@ this is the statement of 0129; in general "induced" means pulled back along `Y/X
 `Mono n` enters only for `Y/X = Ker(A/X → A/Y)`. -/
 @[stacks 0129 "`Y/X`'s quotient filtration is the one induced from `A/X`, so `Y/X → A/X` is
   strict; any `k`, `n`, any `I`"]
-instance isStrictHom_subquotientHom : IsStrictHom (subquotientHom A k n) :=
+instance isStrictHom_subquotientHom : CategoryTheory.FilteredObject.IsStrictHom (subquotientHom A k n) :=
   (isStrictHom_iff _).2 fun i => by
     rw [subquotientHom_hom, pushforwardObj_subobject, subquotientObj_subobject,
       Abelian.Subobject.exists_pullback_eq_pullback_exists]
@@ -175,9 +178,9 @@ instance isStrictHom_subquotientHom : IsStrictHom (subquotientHom A k n) :=
 /-- Stacks 0129 on the steps: `F^i(Y/X) = q⁻¹(F^i(A/X))`, the quotient filtration on `Y/X` is
 the one induced from the quotient filtration on `A/X` along `q : Y/X ⟶ A/X`. -/
 theorem subquotientObj_subobject_eq_pullback (i : I) :
-    (subquotientObj A k n).subobject i =
-      (Subobject.pullback (cokernel.map k (k ≫ n) (𝟙 X) n (by simp))).obj
-        ((pushforwardObj A (cokernel.π (k ≫ n))).subobject i) :=
+    (subobject (subquotientObj A k n) i) =
+      (CategoryTheory.Subobject.pullback (cokernel.map k (k ≫ n) (𝟙 X) n (by simp))).obj
+        ((subobject (pushforwardObj A (cokernel.π (k ≫ n))) i)) :=
   ((isStrictHom_iff (subquotientHom A k n)).1 inferInstance i).symm
 
 /-- Stacks 0129, literally: `Y/X` with the quotient filtration is `q⁻¹(A/X)`, the pullback along
@@ -212,20 +215,20 @@ lemma subquotientIsoPullbackObj_hom_pullbackHom :
 induced filtration, as filtered objects over `A/X` (`subquotientIsoKernelObj_hom_kernelι`); the
 underlying isomorphism is the third isomorphism theorem `Abelian.cokernelIsoKernelCokernelMap`. -/
 @[stacks 0129 "`Y/X` with the quotient filtration is `Ker(A/X → A/Y)` with the induced filtration"]
-noncomputable def subquotientIsoKernelObj [Mono n] :
+noncomputable def subquotientIsoKernelObj [CategoryTheory.Mono n] :
     subquotientObj A k n ≅ kernelObj (quotientHom A k n) :=
   subquotientIsoPullbackObj A k n ≪≫
-    pullbackMapIso (Iso.refl _) (cokernel.map k (k ≫ n) (𝟙 X) n (by simp))
+    pullbackMapIso (CategoryTheory.Iso.refl _) (cokernel.map k (k ≫ n) (𝟙 X) n (by simp))
       (kernel.ι (quotientHom A k n).hom) (Abelian.cokernelIsoKernelCokernelMap k n) (by simp)
 
 /-- `subquotientIsoKernelObj` is an isomorphism over `A/X`: followed by the kernel inclusion
 `Ker(A/X → A/Y) ⟶ A/X` it is `Y/X ⟶ A/X`. -/
 @[reassoc (attr := simp)]
-lemma subquotientIsoKernelObj_hom_kernelι [Mono n] :
+lemma subquotientIsoKernelObj_hom_kernelι [CategoryTheory.Mono n] :
     (subquotientIsoKernelObj A k n).hom ≫ kernelι (quotientHom A k n) = subquotientHom A k n :=
-  hom_ext (by
-    simp only [subquotientIsoKernelObj, Iso.trans_hom, comp_hom,
-      subquotientIsoPullbackObj_hom_hom, Category.id_comp]
+  CategoryTheory.FilteredObject.hom_ext (by
+    simp only [subquotientIsoKernelObj, CategoryTheory.Iso.trans_hom, CategoryTheory.FilteredObject.comp_hom,
+      subquotientIsoPullbackObj_hom_hom, CategoryTheory.Category.id_comp]
     exact Abelian.cokernelIsoKernelCokernelMap_hom_comp_ι k n)
 
 /-- Stacks 0129: `Y → A/X` is strict. This is the one claim with content: `Y → A/X` is the strict
@@ -237,8 +240,8 @@ which Stacks 05SJ (3) applies (for a monomorphism `n` the latter is a strict mon
 @[stacks 0129 "`Y → A/X` is strict; the case that is not formal from 05SJ"]
 theorem isStrict_pullbackHom_comp_pushforwardHom :
     IsStrict (pullbackHom A n ≫ pushforwardHom A (cokernel.π (k ≫ n))) := by
-  have : Epi (pushforwardHom (pullbackObj A n) (cokernel.π k)).hom :=
-    inferInstanceAs (Epi (cokernel.π k))
+  have : CategoryTheory.Epi (pushforwardHom (pullbackObj A n) (cokernel.π k)).hom :=
+    inferInstanceAs (CategoryTheory.Epi (cokernel.π k))
   rw [← pushforwardHom_comp_subquotientHom]
   infer_instance
 
@@ -246,7 +249,7 @@ theorem isStrict_pullbackHom_comp_pushforwardHom :
 `A → A/Y`, and `A → A/X` is a strict epimorphism (Stacks 05SJ (3)). An instance: `quotientHom` is
 a `def` and is not cartesian, so type class search cannot derive it. -/
 instance isStrict_quotientHom : IsStrict (quotientHom A k n) := by
-  have : Epi (pushforwardHom A (cokernel.π (k ≫ n))).hom := inferInstanceAs (Epi (cokernel.π _))
+  have : CategoryTheory.Epi (pushforwardHom A (cokernel.π (k ≫ n))).hom := inferInstanceAs (CategoryTheory.Epi (cokernel.π _))
   rw [← isStrict_comp_iff_of_epi (pushforwardHom A (cokernel.π (k ≫ n))),
     pushforwardHom_comp_quotientHom]
   infer_instance
@@ -256,3 +259,4 @@ end Subquotient
 end FilteredObject
 
 end CategoryTheory
+end Stacks

@@ -32,15 +32,17 @@ reduces Stacks 0AF4; that is proved, from Stacks 0AF0, as
 * [Stacks Project, Tag 0AF6](https://stacks.math.columbia.edu/tag/0AF6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The bijection of Stacks 0AF6, from the affine case of Stacks 0AF4.** For `X'₂ ⟶ X`
 separated, the restriction functor of Stacks 0AF3 induces a bijection
@@ -65,3 +67,4 @@ theorem bijective_formalGlueingFunctor_map_of_isSeparated (D : FormalGlueingSitu
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

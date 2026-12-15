@@ -223,7 +223,7 @@ add_to_ega "I 1.1.1" PrimeSpectrum
 add_to_ega "I 1.1.1" PrimeSpectrum.asIdeal
 add_to_ega "I 1.1.1" PrimeSpectrum.basicOpen
 add_to_ega "I 1.1.1" "more general" PrimeSpectrum.basicOpen_eq_zeroLocus_compl
-add_to_ega "I 1.1.1" "more general" PrimeSpectrum.iUnion_basicOpen_eq_compl_zeroLocus
+add_to_ega "I 1.1.1" "more general" Stacks.PrimeSpectrum.iUnion_basicOpen_eq_compl_zeroLocus
 add_to_ega "I 1.1.1" PrimeSpectrum.instCoeIdeal
 add_to_ega "I 1.1.1" "partial" PrimeSpectrum.instIsEmptyOfSubsingleton
 add_to_ega "I 1.1.1" "partial" PrimeSpectrum.instNonemptyOfNontrivial

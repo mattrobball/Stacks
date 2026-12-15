@@ -25,16 +25,18 @@ its cartesian square, the invertibility of its conormal map and the covering its
 form.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 /-! ### Restriction stability of the conormal condition (3) -/
 
@@ -84,7 +86,7 @@ theorem modulePullbackTriangle_hom_app_comp
         (modulePullback C S hS r).map ((modulePullbackTriangle C S hS hpa).hom.app M) =
       (modulePullbackTriangle C S hS hQA).hom.app M ≫
         (modulePullbackTriangle C S hS hr).hom.app ((modulePullback C S hS α).obj M) :=
-  Iso.inv_comp_inv_eq
+  CategoryTheory.Iso.inv_comp_inv_eq
     ((modulePullback C S hS r).mapIso ((modulePullbackTriangle C S hS hpa).app M)).symm
     ((modulePullbackTriangle C S hS hqa).app M).symm
     ((modulePullbackTriangle C S hS hr).app ((modulePullback C S hS α).obj M)).symm
@@ -264,7 +266,7 @@ theorem isPullback_preimageProjection (ψ : V ⟶ U) (Z : ClosedSubspaces C S hS
       (subspaceInclusion C S hS U Z) ψ :=
   IsPullback.of_map_of_faithful
     (F := ObjectProperty.ι fun F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u => IsAlgebraicSpace C S hS F)
-    (Subfunctor.isPullback_preimage ψ.hom Z.val)
+    (CategoryTheory.Subfunctor.isPullback_preimage ψ.hom Z.val)
 
 /-- **The projection of an inverse image along an étale morphism is étale.** -/
 theorem isEtale_preimageProjection (ψ : V ⟶ U) (hψ : IsEtale C S hS ψ.hom)
@@ -690,3 +692,4 @@ end RestrictionDischarge
 end AlgebraicGeometry.Space
 
 end
+end Stacks

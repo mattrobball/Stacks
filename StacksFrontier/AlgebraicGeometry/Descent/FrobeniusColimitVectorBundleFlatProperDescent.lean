@@ -38,19 +38,21 @@ The passage to the maximal subgroupoids and to the Grothendieck construction is
 * [Stacks Project, Tag 05B2](https://stacks.math.columbia.edu/tag/05B2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The compatibility of the stage bridge with the comparison of consecutive stages, in the form
 of inverses. -/
-lemma frobeniusStageFunctorPullbackIso_compat_inv {X Y : Scheme.{u}} (p : ℕ) [Fact p.Prime]
+lemma frobeniusStageFunctorPullbackIso_compat_inv {X Y : AlgebraicGeometry.Scheme.{u}} (p : ℕ) [Fact p.Prime]
     (f : X ⟶ Y) (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (n : ℕ)
-    (E : Y.Vect) :
+    (E : (AlgebraicGeometry.Scheme.Vect Y)) :
     (frobeniusStageFunctor X p hX (n + 1)).map ((frobeniusVectPullbackIso f p hX hY).inv.app E) ≫
         (frobeniusStageFunctorPullbackIso p f hX hY (n + 1)).inv.app
           ((frobeniusPullback Y p hY).obj E) ≫
@@ -66,15 +68,15 @@ lemma frobeniusStageFunctorPullbackIso_compat_inv {X Y : Scheme.{u}} (p : ℕ) [
     Category.id_comp]
   exact (Category.comp_id _).symm
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
   (hpS : IsInCharacteristic S p)
 
 include hpS in
 /-- **The stage data of Stacks Tag 0EXB on the big h site**: the Frobenius pullback on
 `U ↦ Vect(U)`, the stage-`n` extensions of scalars to the pseudofunctor of Stacks Tag 0EXE, and the
 comparisons `F^* ⋙ S_{n + 1} ≅ S_n`. -/
-def bigHStageColimitData : (bigHVectPseudofunctor B S hS).StageColimitData
-    (frobeniusVectorBundlePseudofunctor B S hS p hpS) where
+def bigHStageColimitData : (CategoryTheory.Pseudofunctor.StageColimitData (bigHVectPseudofunctor B S hS)
+    (frobeniusVectorBundlePseudofunctor B S hS p hpS)) where
   Φ := bigHFrobeniusVectTrans B S hS p hpS
   σ n := bigHStageTrans B S hS p hpS n
   μ n U := frobeniusStageFunctorIso ((BigHOver.toScheme B S hS).obj U) p
@@ -105,13 +107,13 @@ include hpS in
 /-- **Effective descent of finite locally free `colim_F 𝒪`-modules along a surjective flat proper
 morphism of finite presentation onto an affine object of `(Sch/S)_h`.** -/
 theorem isStackFor_frobeniusVectorBundlePseudofunctor_singleton {X Y : BigHOver B S hS}
-    (f : X ⟶ Y) (hY : IsAffine ((BigHOver.toScheme B S hS).obj Y))
-    (hfl : Flat ((BigHOver.toScheme B S hS).map f))
-    (hpr : IsProper ((BigHOver.toScheme B S hS).map f))
-    (hsu : Surjective ((BigHOver.toScheme B S hS).map f)) :
+    (f : X ⟶ Y) (hY : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj Y))
+    (hfl : AlgebraicGeometry.Flat ((BigHOver.toScheme B S hS).map f))
+    (hpr : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f))
+    (hsu : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f)) :
     (frobeniusVectorBundlePseudofunctor B S hS p hpS).IsStackFor (Presieve.singleton f) := by
-  let sq := ChosenPullback.ofHasPullback f f
-  let sq₃ := ChosenPullback₃.ofHasPullbacks sq sq sq
+  let sq := CategoryTheory.Limits.ChosenPullback.ofHasPullback f f
+  let sq₃ := CategoryTheory.Limits.ChosenPullback₃.ofHasPullbacks sq sq sq
   have := BigHOver.compactSpace_source_of_isProper f hY hpr
   have := BigHOver.quasiSeparatedSpace_source_of_isProper f hY hpr
   have := BigHOver.compactSpace_chosenPullback f hY hpr
@@ -140,3 +142,4 @@ theorem isAffineFlatProperFinitePresentationDescent_frobeniusVectorBundleGroupoi
 end AlgebraicGeometry
 
 end
+end Stacks

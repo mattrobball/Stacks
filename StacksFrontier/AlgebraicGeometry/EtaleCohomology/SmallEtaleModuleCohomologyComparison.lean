@@ -37,15 +37,17 @@ but not a `CategoryTheory.SmallCategory`.
 * [Stacks Project, Tag 072W](https://stacks.math.columbia.edu/tag/072W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Deriving sections over an object `V` of the small étale site of `S` in sheaves of `𝒪`-modules
 and then forgetting the module structure agrees, in every degree and naturally in the module
@@ -86,9 +88,9 @@ groups, is the étale cohomology of the underlying abelian sheaf.** -/
 public def rightDerivedEvaluationIsoSheafCohomology (V : SmallEtale B S hS) (n : ℕ)
     (F : SheafOfModules.{u} (structureSheaf B S hS)) :
     (forget₂ (ModuleCat.{u} ((structureSheaf B S hS).obj.obj (op V))) AddCommGrpCat.{u}).obj
-        (((SheafOfModules.evaluation (structureSheaf B S hS) (op V)).rightDerived n).obj F) ≅
+        (((_root_.SheafOfModules.evaluation (structureSheaf B S hS) (op V)).rightDerived n).obj F) ≅
       Sheaf.H'.{u} ((SheafOfModules.toSheaf.{u} (structureSheaf B S hS)).obj F) n V :=
-  ((Functor.rightDerivedCompIso (SheafOfModules.evaluation (structureSheaf B S hS) (op V))
+  ((CategoryTheory.Functor.rightDerivedCompIso (_root_.SheafOfModules.evaluation (structureSheaf B S hS) (op V))
           (forget₂ (ModuleCat.{u} ((structureSheaf B S hS).obj.obj (op V)))
             AddCommGrpCat.{u}) n).app F).symm ≪≫
     rightDerivedSectionsIsoSheafCohomology B S hS V n F
@@ -96,3 +98,4 @@ public def rightDerivedEvaluationIsoSheafCohomology (V : SmallEtale B S hS) (n :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

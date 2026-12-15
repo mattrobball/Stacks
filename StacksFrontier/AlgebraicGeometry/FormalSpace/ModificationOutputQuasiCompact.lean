@@ -63,15 +63,17 @@ isomorphic to `f_{/T}` is a formal modification.
 * [Stacks Project, Tag 0GDM](https://stacks.math.columbia.edu/tag/0GDM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The base change of `f` along a point over `T` is a base change of `f_{/T}`.** Let
 `f : X' ⟶ X` be a morphism of algebraic spaces and `T` a set of points of `X`. A morphism
@@ -85,8 +87,8 @@ theorem exists_iso_pullback_completionSheafMap
     (V : BigFppfOver B S hS) (v : yoneda.obj V ⟶ X)
     (hv : Space.HasImageIn B S hS X T V (yonedaEquiv v)) :
     ∃ (ξ : (uliftYoneda.{u + 1}).obj V ⟶ (Space.completionSheaf B S hS X T).obj)
-      (e : pullback ξ (Space.completionSheafMap B S hS f T).hom ≅
-        pullback f v ⋙ uliftFunctor.{u + 1}),
+      (e : Limits.pullback ξ (Space.completionSheafMap B S hS f T).hom ≅
+        Limits.pullback f v ⋙ uliftFunctor.{u + 1}),
       e.hom ≫ Functor.whiskerRight (pullback.snd f v) uliftFunctor.{u + 1} =
         pullback.fst ξ (Space.completionSheafMap B S hS f T).hom := by
   let C := BigFppfOver B S hS
@@ -159,9 +161,9 @@ theorem isProper_pullback_snd_of_isProper_completionSheafMap
     Space.IsProper B S hS (pullback.snd f v) := by
   obtain ⟨hrep, hprop⟩ := hg
   obtain ⟨ξ, e, he⟩ := exists_iso_pullback_completionSheafMap hX' hX f T V v hv
-  have hpbX : IsAlgebraicSpace B S hS (pullback f v) :=
+  have hpbX : IsAlgebraicSpace B S hS (Limits.pullback f v) :=
     isAlgebraicSpace_pullback B S hS f v hX' (isAlgebraicSpace_yoneda B S hS V) hX
-  have hPbs : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback f v ⋙ uliftFunctor.{u + 1}) :=
+  have hPbs : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback f v ⋙ uliftFunctor.{u + 1}) :=
     (Space.isAlgebraicSpaceULift_comp_uliftFunctor_iff B S hS _).mpr hpbX
   have hfinal : Space.IsProperULift.{u + 1} B S hS
       (Functor.whiskerRight (pullback.snd f v) uliftFunctor.{u + 1}) := by
@@ -177,8 +179,9 @@ theorem isProper_pullback_snd_of_isProper_completionSheafMap
 end AlgebraicGeometry.FormalSpace
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -187,9 +190,9 @@ attribute [local instance] pointTopology
 over `T`. -/
 theorem exists_affine_cover_preimage {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (T : Set (points B S hS Y)) (hT : IsClosed T) (W : BigFppfOver B S hS)
-    (w : yoneda.obj W ⟶ Y) (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)) :
+    (w : yoneda.obj W ⟶ Y) (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)) :
     ∃ (V : BigFppfOver B S hS) (j : V ⟶ W),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       Set.range (pointsMap B S hS (yoneda.obj V) (yoneda.map j ≫ w)) ⊆ T ∧
       pointsMap B S hS (yoneda.obj W) w ⁻¹' T ⊆
         Set.range (pointsMap B S hS (yoneda.obj V) (yoneda.map j)) := by
@@ -230,23 +233,23 @@ theorem isQuasiCompact_of_openPart_of_closedPart {Y' Y : (BigFppfOver B S hS)ᵒ
     (hkcov : ∀ y, y ∉ T → y ∈ Set.range (pointsMap B S hS YU k))
     (a : Y'U ⟶ Y') (b : Y'U ⟶ YU) (sq : IsPullback a b φ k) (hb : IsQuasiCompact B S hS b)
     (hclosed : ∀ (V : BigFppfOver B S hS) (v : yoneda.obj V ⟶ Y),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       Set.range (pointsMap B S hS (yoneda.obj V) v) ⊆ T →
-      IsQuasiCompactSpace B S hS (pullback φ v)) :
+      IsQuasiCompactSpace B S hS (Limits.pullback φ v)) :
     IsQuasiCompact B S hS φ := by
   refine isQuasiCompact_of_isQuasiCompactSpace_pullback_affine' B S hS φ hY' hY
     fun W g hW => ?_
   have hWsp := isAlgebraicSpace_yoneda B S hS W
   have hWqc : IsQuasiCompactSpace B S hS (yoneda.obj W) :=
     isQuasiCompactSpace_yoneda_of_isAffine B S hS W hW
-  have hP : IsAlgebraicSpace B S hS (pullback φ g) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback φ g) :=
     isAlgebraicSpace_pullback B S hS φ g hY' hWsp hY
   have hY'U : IsAlgebraicSpace B S hS Y'U :=
     (isAlgebraicSpace_pullback B S hS φ k hY' hYU hY).of_iso sq.isoPullback.symm
-  let Q := pullback g k
+  let Q := Limits.pullback g k
   have hQ : IsAlgebraicSpace B S hS Q := isAlgebraicSpace_pullback B S hS g k hWsp hYU hY
   have hQqc : IsQuasiCompactSpace B S hS Q := hk _ hWsp hWqc g
-  let A₁ := pullback (pullback.fst φ g) a
+  let A₁ := Limits.pullback (pullback.fst φ g) a
   have hA₁ : IsAlgebraicSpace B S hS A₁ :=
     isAlgebraicSpace_pullback B S hS _ a hP hY'U hY'
   have hA₁sq : IsPullback (pullback.snd (pullback.fst φ g) a)
@@ -266,14 +269,14 @@ theorem isQuasiCompact_of_openPart_of_closedPart {Y' Y : (BigFppfOver B S hS)ᵒ
     isQuasiCompactSpace_of_iso B S hS hA₁sq.flip.isoPullback.symm
       (hb Q hQ hQqc (pullback.snd g k))
   obtain ⟨V, j, hV, hVT, hVcov⟩ := exists_affine_cover_preimage T hT W g hW
-  let A₂ := pullback (pullback.snd φ g) (yoneda.map j)
+  let A₂ := Limits.pullback (pullback.snd φ g) (yoneda.map j)
   have hA₂qc : IsQuasiCompactSpace B S hS A₂ :=
     isQuasiCompactSpace_of_iso B S hS (pullbackLeftPullbackSndIso φ g (yoneda.map j)).symm
       (hclosed V (yoneda.map j ≫ g) hV hVT)
   have hA₂ : IsAlgebraicSpace B S hS A₂ :=
     isAlgebraicSpace_pullback B S hS _ _ hP (isAlgebraicSpace_yoneda B S hS V) hWsp
   refine (isQuasiCompactSpace_iff_compactSpace_points B S hS _ hP).2 ⟨?_⟩
-  have hcov : (Set.univ : Set (points B S hS (pullback φ g))) =
+  have hcov : (Set.univ : Set (points B S hS (Limits.pullback φ g))) =
       Set.range (pointsMap B S hS A₁ (pullback.fst _ a)) ∪
         Set.range (pointsMap B S hS A₂ (pullback.fst _ _)) := by
     refine (Set.eq_univ_of_forall fun p => ?_).symm
@@ -302,7 +305,7 @@ theorem isQuasiCompact_of_openPart_of_closedPart {Y' Y : (BigFppfOver B S hS)ᵒ
 /-- A morphism from a quasi-compact algebraic space to an affine scheme is quasi-compact. -/
 theorem isQuasiCompact_of_isQuasiCompactSpace_of_isAffine {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hFqc : IsQuasiCompactSpace B S hS F)
-    (W : BigFppfOver B S hS) (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (W : BigFppfOver B S hS) (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (k : F ⟶ yoneda.obj W) : IsQuasiCompact B S hS k := by
   obtain ⟨U, a, hU, has, -⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS F hF).1 hFqc
@@ -318,7 +321,7 @@ quasi-compact. -/
 theorem isQuasiCompact_ι_openSubspaceOfPoints_of_hasEtaleLocalProperty
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hN : HasEtaleLocalProperty B S hS X
-      (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T))
     (W : Set (points B S hS X)) (hW : IsOpen W) :
     IsQuasiCompact B S hS (openSubspaceOfPoints B S hS X W).ι := by
   obtain ⟨I, A, hA, a, φ, hAN, -, hφe, hcov⟩ :=
@@ -332,24 +335,24 @@ theorem isQuasiCompact_ι_openSubspaceOfPoints_of_hasEtaleLocalProperty
         exact Set.mem_iUnion.2 ⟨i, hi⟩⟩ fun i ↦ ?_
   let V := siteObject B S hS (hA i) (a i)
   have hVsp := isAlgebraicSpace_yoneda B S hS V
-  have hP : IsAlgebraicSpace B S hS (pullback (φ i) (openSubspaceOfPoints B S hS X W).ι) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback (φ i) (openSubspaceOfPoints B S hS X W).ι) :=
     isAlgebraicSpace_pullback B S hS _ _ hVsp hO.1 hX
   have himm : IsImmersion B S hS (pullback.fst (φ i) (openSubspaceOfPoints B S hS X W).ι) :=
     isImmersion_of_isOpenImmersion B S hS
       ((MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
         (IsPullback.of_hasPullback (φ i) (openSubspaceOfPoints B S hS X W).ι).flip hO.2)
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := by
-    change IsAffine (Spec (A i)); infer_instance
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (A i)); infer_instance
   have : IsNoetherianRing (A i) := hAN i
   have hSN : TopologicalSpace.NoetherianSpace ((BigFppfOver.toScheme B S hS).obj V) := by
-    change TopologicalSpace.NoetherianSpace (Spec (A i)); infer_instance
+    change TopologicalSpace.NoetherianSpace (AlgebraicGeometry.Spec (A i)); infer_instance
   have hVN : TopologicalSpace.NoetherianSpace (points B S hS (yoneda.obj V)) :=
     (schemePointsHomeomorph B S hS V).isEmbedding.isInducing.noetherianSpace
   have hPN : TopologicalSpace.NoetherianSpace (points B S hS
-      (pullback (φ i) (openSubspaceOfPoints B S hS X W).ι)) :=
+      (Limits.pullback (φ i) (openSubspaceOfPoints B S hS X W).ι)) :=
     (isEmbedding_pointsMap_of_isImmersion B S hS hVsp _ himm).isInducing.noetherianSpace
   have hPqc : IsQuasiCompactSpace B S hS
-      (pullback (φ i) (openSubspaceOfPoints B S hS X W).ι) :=
+      (Limits.pullback (φ i) (openSubspaceOfPoints B S hS X W).ι) :=
     (isQuasiCompactSpace_iff_compactSpace_points B S hS _ hP).2
         (TopologicalSpace.NoetherianSpace.compactSpace _)
   exact isQuasiCompact_of_isQuasiCompactSpace_of_isAffine hP hPqc V hVaff _
@@ -357,8 +360,9 @@ theorem isQuasiCompact_ι_openSubspaceOfPoints_of_hasEtaleLocalProperty
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.pointTopology
 
@@ -388,9 +392,9 @@ theorem isQuasiCompactSpace_pullback_of_isProper_completionSheafMap
     (f : X' ⟶ X) (T : Set (Space.points B S hS X))
     (hg : IsProper B S hS (Space.completionSheafMap B S hS f T))
     (V : BigFppfOver B S hS) (v : yoneda.obj V ⟶ X)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (hvT : Set.range (Space.pointsMap B S hS (yoneda.obj V) v) ⊆ T) :
-    Space.IsQuasiCompactSpace B S hS (pullback f v) := by
+    Space.IsQuasiCompactSpace B S hS (Limits.pullback f v) := by
   have hprop := isProper_pullback_snd_of_isProper_completionSheafMap hX' hX f T hg V v
     (hasImageIn_of_range_subset v hvT)
   exact Space.isQuasiCompactSpace_source_of_isQuasiCompact B S hS
@@ -404,7 +408,7 @@ theorem isQuasiCompact_of_isProper_completionSheafMap
     {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX' : IsAlgebraicSpace B S hS X') (hX : IsAlgebraicSpace B S hS X)
     (hN : Space.HasEtaleLocalProperty B S hS X
-      (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T))
     (f : X' ⟶ X) (T : Set (Space.points B S hS X)) (hT : IsClosed T)
     (hfU : IsIso (pullback.snd f (Space.openSubspaceOfPoints B S hS X Tᶜ).ι))
     (hg : IsProper B S hS (Space.completionSheafMap B S hS f T)) :
@@ -424,9 +428,9 @@ theorem hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType
     {Z X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hZ : IsAlgebraicSpace B S hS Z)
     (hX : IsAlgebraicSpace B S hS X) (h : Z ⟶ X) (hh : Space.IsLocallyOfFiniteType B S hS h)
     (hN : Space.HasEtaleLocalProperty B S hS X
-      (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T)) :
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T)) :
     Space.HasEtaleLocalProperty B S hS Z
-      (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T) := by
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T) := by
   have hXN : Space.IsLocallyNoetherian B S hS X := fun W q hq ↦
     (Space.exists_atlas_iff_forall_etale B S hS X _ hX).mp hN W q
       ((Space.isEtale_iff_presheaf_of_yoneda B S hS q).1 hq)
@@ -442,16 +446,16 @@ theorem isQuasiSeparated_of_isSeparated_pullback_snd
     {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX' : IsAlgebraicSpace B S hS X') (hX : IsAlgebraicSpace B S hS X)
     (hN : Space.HasEtaleLocalProperty B S hS X
-      (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T))
     (f : X' ⟶ X) (hf : Space.IsLocallyOfFiniteType B S hS f)
     (T : Set (Space.points B S hS X)) (hT : IsClosed T)
     (hfU : IsIso (pullback.snd f (Space.openSubspaceOfPoints B S hS X Tᶜ).ι))
     (hsepT : ∀ (V : BigFppfOver B S hS) (w : yoneda.obj V ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       Set.range (Space.pointsMap B S hS (yoneda.obj V) w) ⊆ T →
       Space.IsSeparated B S hS (pullback.snd f w)) :
     Space.IsQuasiSeparated B S hS f := by
-  let P := pullback f f
+  let P := Limits.pullback f f
   have hP : IsAlgebraicSpace B S hS P := isAlgebraicSpace_pullback B S hS f f hX' hX' hX
   let π : P ⟶ X := pullback.fst f f ≫ f
   have hπ : pullback.snd f f ≫ f = π := pullback.condition.symm
@@ -487,13 +491,13 @@ theorem isQuasiSeparated_of_isSeparated_pullback_snd
     rw [Space.pointsMap_comp_apply]
     exact hvT ⟨x, rfl⟩
   have hsep : Space.IsSeparated B S hS (pullback.snd f w) := hsepT V w hV hwT
-  let σ₁ : yoneda.obj V ⟶ pullback f w :=
+  let σ₁ : yoneda.obj V ⟶ Limits.pullback f w :=
     pullback.lift (v ≫ pullback.fst f f) (𝟙 _) (by simp [w, π])
-  let σ₂ : yoneda.obj V ⟶ pullback f w :=
+  let σ₂ : yoneda.obj V ⟶ Limits.pullback f w :=
     pullback.lift (v ≫ pullback.snd f f) (𝟙 _) (by simp [w, ← hπ])
-  let σ : yoneda.obj V ⟶ pullback (pullback.snd f w) (pullback.snd f w) :=
+  let σ : yoneda.obj V ⟶ Limits.pullback (pullback.snd f w) (pullback.snd f w) :=
     pullback.lift σ₁ σ₂ (by simp only [σ₁, σ₂, pullback.lift_snd])
-  have hsq0 := isPullback_diagonal_pullback_snd f w
+  have hsq0 := CategoryTheory.Limits.isPullback_diagonal_pullback_snd f w
   have hσ : σ ≫ pullback.map (pullback.snd f w) (pullback.snd f w) f f
       (pullback.fst f w) (pullback.fst f w) w pullback.condition.symm
       pullback.condition.symm = v := by
@@ -520,7 +524,7 @@ theorem isQuasiSeparated_of_isProper_completionSheafMap
     {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX' : IsAlgebraicSpace B S hS X') (hX : IsAlgebraicSpace B S hS X)
     (hN : Space.HasEtaleLocalProperty B S hS X
-      (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T))
     (f : X' ⟶ X) (hf : Space.IsLocallyOfFiniteType B S hS f)
     (T : Set (Space.points B S hS X)) (hT : IsClosed T)
     (hfU : IsIso (pullback.snd f (Space.openSubspaceOfPoints B S hS X Tᶜ).ι))
@@ -573,7 +577,7 @@ private theorem isIso_fromPreimage_openSubspaceOfPoints {X' X : (BigFppfOver B S
     (f : X' ⟶ X) (T : Set (Space.points B S hS X))
     (hfU : IsIso (pullback.snd f (Space.openSubspaceOfPoints B S hS X Tᶜ).ι)) :
     IsIso ((Space.openSubspaceOfPoints B S hS X Tᶜ).fromPreimage f) := by
-  rw [← (Subfunctor.isPullback_fromPreimage (Space.openSubspaceOfPoints B S hS X Tᶜ)
+  rw [← (CategoryTheory.Subfunctor.isPullback_fromPreimage (Space.openSubspaceOfPoints B S hS X Tᶜ)
     f).flip.flip.flip.isoPullback_hom_snd]
   infer_instance
 
@@ -657,9 +661,9 @@ theorem unique_lift_of_range_subset_compl {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤
   let O := Space.openSubspaceOfPoints B S hS X Tᶜ
   obtain ⟨k, hk⟩ := (Space.exists_factor_openSubspaceOfPoints_iff B S hS Tᶜ q.special).2 hq
   let jK := yoneda.map (Over.homMk
-    (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K))) :
+    (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K))) :
       B.obj q.field_mem ⟶ B.obj q.ring_mem) :
-    siteObject B S hS q.field_mem (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) ⟶
+    siteObject B S hS q.field_mem (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) ⟶
     siteObject B S hS q.ring_mem q.base)
   let m := k ≫ inv (pullback.snd f O.ι) ≫ pullback.fst f O.ι
   have hm : m ≫ f = k ≫ O.ι := by
@@ -686,12 +690,12 @@ theorem unique_lift_of_range_subset {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
   let V := siteObject B S hS q.ring_mem q.base
   have hprop := isProper_pullback_snd_of_isProper_completionSheafMap hX' hX f T hg V
     q.special (hasImageIn_of_range_subset q.special hq)
-  have hPsp : IsAlgebraicSpace B S hS (pullback f q.special) :=
+  have hPsp : IsAlgebraicSpace B S hS (Limits.pullback f q.special) :=
     isAlgebraicSpace_pullback B S hS f q.special hX' (isAlgebraicSpace_yoneda B S hS V) hX
   let jK := yoneda.map (Over.homMk
-    (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K))) :
+    (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K))) :
       B.obj q.field_mem ⟶ B.obj q.ring_mem) :
-    siteObject B S hS q.field_mem (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) ⟶
+    siteObject B S hS q.field_mem (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) ⟶
     siteObject B S hS q.ring_mem q.base)
   let q' : Space.ValuativeSquare (pullback.snd f q.special) :=
     { R := q.R, K := q.K, ring_mem := q.ring_mem, field_mem := q.field_mem, base := q.base
@@ -728,3 +732,4 @@ theorem unique_lift_of_range_subset {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

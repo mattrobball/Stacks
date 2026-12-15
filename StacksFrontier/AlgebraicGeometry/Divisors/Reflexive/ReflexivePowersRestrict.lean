@@ -247,8 +247,8 @@ theorem isInvertible_tensorPower (L : X.Modules)
 
 /-- The tensor product of two coherent modules is coherent, [Stacks, Tag 01CE]. -/
 private theorem isCoherent_sheafTensor_obj_obj (F G : X.Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) (hG : _root_.SheafOfModules.IsCoherent G) :
-    _root_.SheafOfModules.IsCoherent
+    (hF : Root.SheafOfModules.IsCoherent F) (hG : Root.SheafOfModules.IsCoherent G) :
+    Root.SheafOfModules.IsCoherent
       (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj G : X.Modules) :=
   @AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace F G hF hG
@@ -256,8 +256,8 @@ private theorem isCoherent_sheafTensor_obj_obj (F G : X.Modules)
 /-- **Every positive ordinary tensor power of a coherent module is coherent**, by
 [Stacks, Tag 01CE] along the recursion.  The index `0` is excluded because the structure sheaf of
 a scheme is coherent only under a further hypothesis, which this statement does not need. -/
-theorem isCoherent_tensorPower (L : X.Modules) (hL : _root_.SheafOfModules.IsCoherent L)
-    (n : ℕ) : _root_.SheafOfModules.IsCoherent (tensorPower L (n + 1)) := by
+theorem isCoherent_tensorPower (L : X.Modules) (hL : Root.SheafOfModules.IsCoherent L)
+    (n : ℕ) : Root.SheafOfModules.IsCoherent (tensorPower L (n + 1)) := by
   induction n with
   | zero => exact hL
   | succ k ih =>
@@ -270,8 +270,8 @@ theorem isCoherent_tensorPower (L : X.Modules) (hL : _root_.SheafOfModules.IsCoh
 preserves coherence on a locally Noetherian scheme: the first by [Stacks, Tag 01CE], the second
 by the hull clause of [Stacks, Tag 0EBH]. -/
 theorem isCoherent_reflexivePower [IsLocallyNoetherian X] (F : X.Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) (n : ℕ) :
-    _root_.SheafOfModules.IsCoherent (reflexivePower F (n + 1)) := by
+    (hF : Root.SheafOfModules.IsCoherent F) (n : ℕ) :
+    Root.SheafOfModules.IsCoherent (reflexivePower F (n + 1)) := by
   induction n with
   | zero => exact hF
   | succ k ih =>
@@ -292,24 +292,24 @@ In the step from `n` to `n + 1` the restriction of `ℱ ⊗ ℱ^{[n]}` is, by th
 and `tensorSheafRestrictIso`, the invertible module `(ℱ|_V)^{⊗ (n + 1)}`; an invertible module on
 an integral locally Noetherian scheme is reflexive, so the restriction to `V` of the canonical
 map of `ℱ ⊗ ℱ^{[n]}` into its reflexive hull is an isomorphism, and that hull is `ℱ^{[n + 1]}`. -/
-theorem nonempty_restrictReflexivePowerSuccIso [IsIntegral X] [IsLocallyNoetherian X]
-    (hF : _root_.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
+theorem nonempty_restrictReflexivePowerSuccIso [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    (hF : Root.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
     (hV : Stacks.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property ((Scheme.Modules.restrictFunctor V.ι).obj F))
     (n : ℕ) :
     Nonempty ((Scheme.Modules.restrictFunctor V.ι).obj (reflexivePower F (n + 1)) ≅
       tensorPower ((Scheme.Modules.restrictFunctor V.ι).obj F) (n + 1)) := by
-  have hVint : IsIntegral V.toScheme := isIntegral_of_isOpenImmersion V.ι
+  have hVint : AlgebraicGeometry.IsIntegral V.toScheme := isIntegral_of_isOpenImmersion V.ι
   have hVnoeth : IsLocallyNoetherian V.toScheme := isLocallyNoetherian_of_isOpenImmersion V.ι
-  have hFV : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor V.ι).obj F) :=
+  have hFV : Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor V.ι).obj F) :=
     @isCoherent_restrict X ‹_› V F hF
   induction n with
   | zero => exact ⟨Iso.refl _⟩
   | succ k ih =>
       obtain ⟨e⟩ := ih
-      have hPcoh : _root_.SheafOfModules.IsCoherent (reflexivePower F (k + 1)) :=
+      have hPcoh : Root.SheafOfModules.IsCoherent (reflexivePower F (k + 1)) :=
         isCoherent_reflexivePower F hF k
-      have hGcoh : _root_.SheafOfModules.IsCoherent
+      have hGcoh : Root.SheafOfModules.IsCoherent
           (((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj
             (reflexivePower F (k + 1)) : X.Modules) :=
@@ -346,7 +346,7 @@ theorem nonempty_restrictReflexivePowerSuccIso [IsIntegral X] [IsLocallyNoetheri
       -- That module is the ordinary power `(ℱ|_V)^{⊗ (k + 2)}`, which is invertible, hence
       -- reflexive.
       have hinv := isInvertible_tensorPower ((Scheme.Modules.restrictFunctor V.ι).obj F) hV (k + 2)
-      have hpowcoh : _root_.SheafOfModules.IsCoherent
+      have hpowcoh : Root.SheafOfModules.IsCoherent
           (tensorPower ((Scheme.Modules.restrictFunctor V.ι).obj F) (k + 2)) :=
         isCoherent_tensorPower ((Scheme.Modules.restrictFunctor V.ι).obj F) hFV (k + 1)
       have hpow := tensorPower_succ_succ ((Scheme.Modules.restrictFunctor V.ι).obj F) k
@@ -359,7 +359,7 @@ theorem nonempty_restrictReflexivePowerSuccIso [IsIntegral X] [IsLocallyNoetheri
             V.toScheme.Modules) :=
         @AlgebraicGeometry.isReflexive_of_isInvertible V.toScheme hVint hVnoeth _
           hinv.toAlgebraicGeometry
-      have hGrescoh : _root_.SheafOfModules.IsCoherent
+      have hGrescoh : Root.SheafOfModules.IsCoherent
           ((Scheme.Modules.restrictFunctor V.ι).obj
             (((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj
@@ -395,8 +395,8 @@ quoting [Stacks, Tag 01PW] for `ℱ|_V`.  The clause itself is
 `…nonempty_isColimit_reflexivePowerSystemPushforwardCocone` of
 `SectionLocusColimitSections.lean`, whose argument reads the divisibility off on sections instead;
 see the module documentation. -/
-theorem nonempty_restrictReflexivePowerIso [IsIntegral X] [IsLocallyNoetherian X]
-    [_root_.SheafOfModules.IsCoherent F] [Nonempty V.toScheme]
+theorem nonempty_restrictReflexivePowerIso [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    [Root.SheafOfModules.IsCoherent F] [Nonempty V.toScheme]
     (hV : Stacks.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property ((Scheme.Modules.restrictFunctor V.ι).obj F))
     (n : ℕ) :
@@ -406,12 +406,12 @@ theorem nonempty_restrictReflexivePowerIso [IsIntegral X] [IsLocallyNoetherian X
   | zero => exact ⟨Scheme.Modules.restrictUnitIso V.ι⟩
   | succ m =>
       exact nonempty_restrictReflexivePowerSuccIso F V
-        ‹_root_.SheafOfModules.IsCoherent F› hV m
+        ‹Root.SheafOfModules.IsCoherent F› hV m
 
 /-- **The comparison `ℱ^{[n]}|_V ≅ (ℱ|_V)^{⊗ n}`**, as a chosen isomorphism.  Its compatibility
 with the transition maps of the system of [Stacks, Tag 0EBN] is not claimed. -/
-def restrictReflexivePowerIso [IsIntegral X] [IsLocallyNoetherian X]
-    [_root_.SheafOfModules.IsCoherent F] [Nonempty V.toScheme]
+def restrictReflexivePowerIso [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    [Root.SheafOfModules.IsCoherent F] [Nonempty V.toScheme]
     (hV : Stacks.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property ((Scheme.Modules.restrictFunctor V.ι).obj F))
     (n : ℕ) :

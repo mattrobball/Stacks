@@ -21,6 +21,7 @@ the stalk.
   `Spec 𝒪_{Y,y}`, as an `𝒪_{Y,y}`-module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -28,6 +29,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The global sections of a sheaf of modules on `Spec 𝒪_{Y,y}`, as an `𝒪_{Y,y}`-module: scalars
 act through the identification of `𝒪_{Y,y}` with the global functions on its spectrum.
@@ -36,10 +38,11 @@ act through the identification of `𝒪_{Y,y}` with the global functions on its 
 `AlgebraicGeometry.Scheme.fromSpecStalk`;  the action does not use that the module is a pullback,
 and the base-change comparison over a local base needs it for a direct image. -/
 @[instance_reducible]
-def specStalkAppTopModule {Y : Scheme.{u}} (y : Y) (M : (Spec (Y.presheaf.stalk y)).Modules) :
+def specStalkAppTopModule {Y : AlgebraicGeometry.Scheme.{u}} (y : Y) (M : (AlgebraicGeometry.Spec (Y.presheaf.stalk y)).Modules) :
     Module (Y.presheaf.stalk y) Γ(M, ⊤) :=
-  Module.compHom _ (Scheme.ΓSpecIso (Y.presheaf.stalk y)).inv.hom
+  Module.compHom _ (AlgebraicGeometry.Scheme.ΓSpecIso (Y.presheaf.stalk y)).inv.hom
 
 end AlgebraicGeometry
 
 end
+end Stacks

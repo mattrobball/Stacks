@@ -26,6 +26,7 @@ This is the first part of
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 universe w v u u₁ v₁
 
@@ -683,3 +684,4 @@ private noncomputable def moduleProductEquivalence (n : ℕ) (A : Fin n → Type
       (by intros M N f; funext i; exact piModuleFamilyFactorIso_natural.{v, u} n A M N f i))
 
 end AdequateFunctor
+end Stacks

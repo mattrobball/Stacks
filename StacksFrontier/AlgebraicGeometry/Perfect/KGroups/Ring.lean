@@ -114,10 +114,11 @@ The remaining assertion of the source, that `K₀(D_{Z, perf}(𝒪_X))` has no u
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry StrictlyPerfect
 open Stacks.DerivedTensor.RingedSite
 
 universe u d
@@ -125,6 +126,7 @@ universe u d
 /-! ### The support of a sheaf of modules, as vanishing of stalks -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- **The support of a sheaf of modules is contained in a subset exactly when its stalks vanish
 off that subset.** Membership in the support is nontriviality of the stalk, and an object of the
@@ -146,6 +148,7 @@ end SheafOfModules
 /-! ### The two names for perfectness -/
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-- The two fully-qualified names for perfectness of an object of `D(𝒪_X)` are the same
 predicate. `AlgebraicGeometry.RingedSpace.IsPerfect` is the one `D_{Z, perf}(𝒪_X)` is defined
@@ -224,8 +227,8 @@ objects: they form a triangulated subcategory
 No unit object is asked for and none is produced: `𝒪_X` in degree zero has support all of `X`,
 so it is a supported perfect object only when the closed subset underlying `Z` is all of `X`. -/
 def supportedPerfectNonUnitalTensorStructure :
-    K0.NonUnitalTensorStructure (supportedPerfectDerivedCategory i) :=
-  @K0.NonUnitalTensorStructure.restrict _ _ _ _ _ _ _
+    CategoryTheory.Pretriangulated.K0.NonUnitalTensorStructure (supportedPerfectDerivedCategory i) :=
+  @CategoryTheory.Pretriangulated.K0.NonUnitalTensorStructure.restrict _ _ _ _ _ _ _
     (RingedSpace.derivedTensorStructure X.toRingedSpace
       (canonicalDerivedTensorProduct X.toRingedSpace.sheaf)).toNonUnitalTensorStructure
     (supportedPerfectProperty i) (isTriangulated_supportedPerfect i)
@@ -271,10 +274,10 @@ subcategory and its three adjectives are in \
 `StacksFrontier/AlgebraicGeometry/Perfect/KGroups/Basic.lean` and \
 `StacksFrontier/AlgebraicGeometry/Perfect/KGroups/Saturation.lean`"]
 theorem exists_supportedPerfect_nonUnitalCommRing :
-    ∃ r : NonUnitalCommRing (K0 (supportedPerfectDerivedCategory i)),
-      r.toAddCommGroup = (inferInstance : AddCommGroup (K0 (supportedPerfectDerivedCategory i))) ∧
+    ∃ r : NonUnitalCommRing (CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i)),
+      r.toAddCommGroup = (inferInstance : AddCommGroup (CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i))) ∧
         ∀ K L : supportedPerfectDerivedCategory i,
-          r.mul (K0.cls K) (K0.cls L) = K0.cls (supportedPerfectTensorObj i K L) :=
+          r.mul (CategoryTheory.Pretriangulated.K0.cls K) (CategoryTheory.Pretriangulated.K0.cls L) = CategoryTheory.Pretriangulated.K0.cls (supportedPerfectTensorObj i K L) :=
   ⟨(supportedPerfectNonUnitalTensorStructure i).nonUnitalCommRing,
     (supportedPerfectNonUnitalTensorStructure i).nonUnitalCommRing_toAddCommGroup,
     fun K L => (supportedPerfectNonUnitalTensorStructure i).mul_cls K L⟩
@@ -282,3 +285,4 @@ theorem exists_supportedPerfect_nonUnitalCommRing :
 end AlgebraicGeometry
 
 end
+end Stacks

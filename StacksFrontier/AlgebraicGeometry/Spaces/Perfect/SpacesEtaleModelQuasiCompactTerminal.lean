@@ -37,17 +37,19 @@ Tor amplitude in a fixed interval.
 * [Stacks Project, Tag 0CTM](https://stacks.math.columbia.edu/tag/0CTM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **Finitely many arrows of a covering sieve of the spaces-étale model cover.** Let `W` be an
 object of the small model of `X_{spaces,étale}` whose underlying algebraic space has quasi-compact
@@ -100,7 +102,7 @@ theorem isQuasiCompactObject_smallModelTopology
     (W : SmallModel.{u} (SpacesEtale B S hS X))
     (hW : CompactSpace (points B S hS ((SpacesEtale.toSpaces B S hS X).obj
       ((equivSmallModel.{u} (SpacesEtale B S hS X)).inverse.obj W)).obj)) :
-    (smallModelTopology B S hS X).IsQuasiCompactObject W := by
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (smallModelTopology B S hS X) W) := by
   intro 𝒰 h𝒰
   obtain ⟨ι, hι, V, f, hf, hcov⟩ :=
     exists_finite_ofArrows_mem_smallModelTopology B S hS X W hW _ h𝒰
@@ -110,7 +112,7 @@ theorem isQuasiCompactObject_smallModelTopology
 /-- **The terminal object of the spaces-étale model of a quasi-compact algebraic space is
 quasi-compact** ([Stacks, Tag 090H], [Stacks, Tag 03E4]). -/
 theorem isQuasiCompactObject_spacesEtaleModelTerminal (hX : IsQuasiCompactSpace B S hS X.obj) :
-    (smallModelTopology B S hS X).IsQuasiCompactObject (spacesEtaleModelTerminal B S hS X) := by
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (smallModelTopology B S hS X) (spacesEtaleModelTerminal B S hS X)) := by
   let e := equivSmallModel.{u} (SpacesEtale B S hS X)
   let F := SpacesEtale.toSpaces B S hS X
   have : CompactSpace (points B S hS (F.obj (SpacesEtale.idObj B S hS X)).obj) :=
@@ -127,3 +129,4 @@ theorem isQuasiCompactObject_spacesEtaleModelTerminal (hX : IsQuasiCompactSpace 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,10 +34,11 @@ the subtype of the product cut out by the defining equality, are those of
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w t
 
@@ -153,3 +154,4 @@ theorem satisfiesRS_elementsProjection_iff_bijective
 end
 
 end Deformation
+end Stacks

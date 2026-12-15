@@ -65,15 +65,17 @@ which is its base change.
 * [Stacks Project, Tag 04ZU](https://stacks.math.columbia.edu/tag/04ZU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -84,7 +86,7 @@ variable {𝒵 𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 is an algebraic stack over `S`. -/
 theorem isAlgebraicStack_twoFibreProductSquare_pt (g : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴) :
     IsAlgebraicStack.{u, w} B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         g.hom f.hom).pt.val := by
   obtain ⟨h𝒴fib, h𝒴stack, h𝒴diag, -⟩ := 𝒴.property
   exact isAlgebraicStack_twoFibreProduct B S hS 𝒵.val.val 𝒳.val.val 𝒴.val.val
@@ -93,20 +95,20 @@ theorem isAlgebraicStack_twoFibreProductSquare_pt (g : 𝒵 ⟶ 𝒴) (f : 𝒳 
 /-- The canonical 2-fibre product square of a cospan of algebraic stacks over `S`: the square of
 `CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare`, whose apex is an algebraic stack by
 Stacks 04TF, read in the 2-category of algebraic stacks. -/
-def twoFibreProductSquare (g : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴) : Bicategory.TwoCommSq g f where
-  pt := ⟨(CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom).pt,
+def twoFibreProductSquare (g : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴) : CategoryTheory.Bicategory.TwoCommSq g f where
+  pt := ⟨(CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom).pt,
     isAlgebraicStack_twoFibreProductSquare_pt B S hS g f⟩
   fst := Bicategory.InducedBicategory.mkHom
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom).fst
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom).fst
   snd := Bicategory.InducedBicategory.mkHom
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom).snd
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom).snd
   iso := Bicategory.InducedBicategory.isoMk
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom).iso
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom).iso
 
 /-- The 2-commutative square of categories fibred in groupoids underlying a 2-commutative square
 of algebraic stacks. -/
-def toCatFiberedInGroupoids {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P : Bicategory.TwoCommSq g f) :
-    Bicategory.TwoCommSq g.hom f.hom where
+def toCatFiberedInGroupoids {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P : CategoryTheory.Bicategory.TwoCommSq g f) :
+    CategoryTheory.Bicategory.TwoCommSq g.hom f.hom where
   pt := P.pt.val
   fst := P.fst.hom
   snd := P.snd.hom
@@ -127,7 +129,7 @@ points and the maps on points in longhand instead of through the abbreviations
 `AlgebraicGeometry.Stack.AlgebraicStacks.pointsMap`. -/
 @[stacks 04XH]
 theorem exists_point_of_isTwoFibreProduct {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (z : points B S hS 𝒵) (x : points B S hS 𝒳)
     (h : pointsMap B S hS g z = pointsMap B S hS f x) :
     ∃ p : points B S hS P.pt,
@@ -145,7 +147,7 @@ the projection to the source of `f`. -/
 @[stacks 04ZU]
 theorem isSurjective_of_isTwoFibreProduct
     {𝒵 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hg : IsSurjective B S hS g) : IsSurjective B S hS P.snd := by
   intro x
   obtain ⟨z, hz⟩ := hg (AlgebraicStacks.pointsMap B S hS f x)
@@ -157,13 +159,13 @@ theorem isSurjective_of_isTwoFibreProduct
 is surjective on points.** By **Stacks 003Z**, part (2) it has a quasi-inverse over the site, and
 the induced map on points is a right inverse of the given one. -/
 theorem surjective_pointsMap_of_isEquivalence {𝒵 𝒳 : AlgebraicStacks.{u, w} B S hS} (k : 𝒵 ⟶ 𝒳)
-    (hk : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor k.hom)) :
+    (hk : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom)) :
     Function.Surjective (AlgebraicStacks.pointsMap B S hS k) := by
   obtain ⟨F, hF, η, ε, -, hε⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over 𝒵.val.val.p 𝒳.val.val.p
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒵.val.val.p 𝒳.val.val.p
       𝒵.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor k.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p k.hom) hk
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p k.hom) hk
   have hiso : (Bicategory.InducedBicategory.mkHom
       (Bicategory.InducedBicategory.mkHom ⟨F, hF⟩) : 𝒳 ⟶ 𝒵) ≫ k ≅ 𝟙 𝒳 :=
     Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk
@@ -181,7 +183,7 @@ equivalence.** If the functor underlying `k : 𝒵 ⟶ 𝒳` is an equivalence o
 `f : 𝒳 ⟶ 𝒴` is surjective, then so is `k ≫ f`. -/
 theorem isSurjective_comp_of_isEquivalence {𝒵 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (k : 𝒵 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
-    (hk : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor k.hom))
+    (hk : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom))
     (hf : IsSurjective B S hS f) :
     IsSurjective B S hS (k ≫ f) := by
   rw [IsSurjective, AlgebraicStacks.pointsMap_comp]
@@ -190,3 +192,4 @@ theorem isSurjective_comp_of_isEquivalence {𝒵 𝒳 𝒴 : AlgebraicStacks.{u,
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

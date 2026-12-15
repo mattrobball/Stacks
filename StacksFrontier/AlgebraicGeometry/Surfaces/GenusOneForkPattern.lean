@@ -48,9 +48,11 @@ choice of the ordering and the arithmetic of its entries.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The weight factors of a Dynkin shape are positive. -/
 public lemma DynkinShape.weightFactor_pos {t : ℕ} (d : DynkinShape) (r : Fin t) :
@@ -341,3 +343,4 @@ end GenusOne
 end NumericalType
 
 end AlgebraicGeometry
+end Stacks

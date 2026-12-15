@@ -43,9 +43,10 @@ Let `R` be a valuation ring and let `f : X ⟶ Spec R` be proper and flat. If th
 * [Stacks Project, Tag 053E](https://stacks.math.columbia.edu/tag/053E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -101,8 +102,8 @@ private theorem isReduced_of_isReduced_quotient_map_maximalIdeal
     {R B : Type u} [CommRing R] [IsDomain R] [ValuationRing R]
     [CommRing B] [IsLocalRing B] [Algebra R B] [IsLocalHom (algebraMap R B)]
     [Algebra.EssFiniteType R B] [Module.Flat R B]
-    (hred : IsReduced (B ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R B))) :
-    IsReduced B := by
+    (hred : _root_.IsReduced (B ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R B))) :
+    _root_.IsReduced B := by
   have : Module.IsTorsionFree R B := Module.Flat.isTorsionFree
   have : Module.Flat R (B ⧸ nilradical B) := Module.Flat.of_isTorsionFree_of_valuationRing
   have : Module.Finite B (B ⧸ nilradical B) :=
@@ -152,9 +153,9 @@ private theorem exists_specializes_closedPoint_of_closedMap
 
 private theorem isReduced_tensorProduct_localization
     {R S : Type u} {A : Type v} [CommRing R] [CommRing A]
-    [Algebra R A] [IsReduced A] [CommRing S] [Algebra R S]
+    [Algebra R A] [_root_.IsReduced A] [CommRing S] [Algebra R S]
     (M : Submonoid R) [IsLocalization M S] :
-    IsReduced (TensorProduct R S A) := by
+    _root_.IsReduced (TensorProduct R S A) := by
   let B := TensorProduct R R A
   let T := TensorProduct R S A
   let : Algebra B T :=
@@ -175,7 +176,7 @@ private theorem isReduced_tensorProduct_localization
     simp
   have hloc : IsLocalization (Algebra.algebraMapSubmonoid B M) T :=
     IsLocalization.tensorProduct_tensorProduct R A M S hcomp
-  let : IsReduced B := by
+  let : _root_.IsReduced B := by
     let e : B ≃ₐ[R] A := Algebra.TensorProduct.lid R A
     exact isReduced_of_injective e.toRingHom e.injective
   let : IsLocalization (Algebra.algebraMapSubmonoid B M) T := hloc
@@ -184,8 +185,8 @@ private theorem isReduced_tensorProduct_localization
 /-- The fibre of `Spec φ` at `y` is reduced iff the tensor product `κ(y) ⊗ A` is. -/
 private theorem isReduced_fiber_spec_map_iff {R A : Type u} [CommRing R] [CommRing A]
     [Algebra R A] (y : PrimeSpectrum R) :
-    IsReduced ((Spec.map (CommRingCat.ofHom (algebraMap R A))).fiber (y : Spec (.of R))) ↔
-      IsReduced (y.asIdeal.Fiber A) := by
+    AlgebraicGeometry.IsReduced ((Spec.map (CommRingCat.ofHom (algebraMap R A))).fiber (y : Spec (.of R))) ↔
+      _root_.IsReduced (y.asIdeal.Fiber A) := by
   rw [← affine_isReduced_iff (.of (y.asIdeal.Fiber A))]
   let e := Spec.fiberToSpecResidueFieldIso R A y
   exact ⟨fun h => @isReduced_of_isOpenImmersion _ _ e.inv.left _ h,
@@ -193,8 +194,8 @@ private theorem isReduced_fiber_spec_map_iff {R A : Type u} [CommRing R] [CommRi
 
 private theorem isReduced_genericFiber_of_isReduced
     {R : Type u} [CommRing R] [IsDomain R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [IsReduced X] :
-    IsReduced (f.fiber (⟨⊥, inferInstance⟩ : Spec (.of R))) := by
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [AlgebraicGeometry.IsReduced X] :
+    AlgebraicGeometry.IsReduced (f.fiber (⟨⊥, inferInstance⟩ : Spec (.of R))) := by
   let η : Spec (.of R) := ⟨⊥, inferInstance⟩
   let K := η.asIdeal.ResidueField
   let : Algebra R K :=
@@ -203,7 +204,7 @@ private theorem isReduced_genericFiber_of_isReduced
     change IsFractionRing R ((⊥ : Ideal R).ResidueField)
     infer_instance
   let 𝒰 := X.affineOpenCover.openCover.pullback₁ (f.fiberι η)
-  let : ∀ i : 𝒰.I₀, IsReduced (𝒰.X i) := by
+  let : ∀ i : 𝒰.I₀, AlgebraicGeometry.IsReduced (𝒰.X i) := by
     intro i
     let A := ↑(X.affineOpenCover.X i)
     let U := Spec (.of A)
@@ -213,13 +214,13 @@ private theorem isReduced_genericFiber_of_isReduced
     have he : u ≫ f = Spec.map (CommRingCat.ofHom φ) := by
       simp [φ]
     let : Algebra R A := RingHom.toAlgebra φ
-    have hredA : IsReduced A := by
-      have : IsReduced U := isReduced_of_isOpenImmersion u
-      exact (affine_isReduced_iff (.of A)).mp ‹IsReduced U›
-    have hredT : IsReduced (η.asIdeal.Fiber A) := by
+    have hredA : _root_.IsReduced A := by
+      have : AlgebraicGeometry.IsReduced U := isReduced_of_isOpenImmersion u
+      exact (affine_isReduced_iff (.of A)).mp ‹AlgebraicGeometry.IsReduced U›
+    have hredT : _root_.IsReduced (η.asIdeal.Fiber A) := by
       simpa [η, Ideal.Fiber] using
         (isReduced_tensorProduct_localization (R := R) (A := A) (S := K) (nonZeroDivisors R))
-    have : IsReduced ((Spec.map (CommRingCat.ofHom φ)).fiber η) :=
+    have : AlgebraicGeometry.IsReduced ((Spec.map (CommRingCat.ofHom φ)).fiber η) :=
       (isReduced_fiber_spec_map_iff (R := R) (A := A) η).2 hredT
     let e1 : 𝒰.X i ≅ pullback (u ≫ f) ((Spec (.of R)).fromSpecResidueField η) :=
       pullbackSymmetry _ _ ≪≫
@@ -248,8 +249,8 @@ private theorem isReduced_quotient_localization_of_isReduced_fiber
     {R A : Type u} [CommRing R] [CommRing A]
     (φ : R →+* A) (y : PrimeSpectrum R) (q : PrimeSpectrum A)
     (hq : PrimeSpectrum.comap φ q = y)
-    [IsReduced ((Spec.map (CommRingCat.ofHom φ)).fiber (y : Spec (.of R)))] :
-    IsReduced (Localization.AtPrime q.asIdeal ⧸
+    [AlgebraicGeometry.IsReduced ((Spec.map (CommRingCat.ofHom φ)).fiber (y : Spec (.of R)))] :
+    _root_.IsReduced (Localization.AtPrime q.asIdeal ⧸
       Ideal.map (algebraMap A (Localization.AtPrime q.asIdeal))
         (Ideal.map φ y.asIdeal)) := by
   let : Algebra R A := RingHom.toAlgebra φ
@@ -262,8 +263,8 @@ private theorem isReduced_quotient_localization_of_isReduced_fiber
     simpa [qbar, α, PrimeSpectrum.preimageEquivFiber] using
       congrArg (fun z : {r // PrimeSpectrum.comap (algebraMap R A) r = y} => z.val.asIdeal)
         (α.left_inv ⟨q, hq'⟩)
-  have : IsReduced (y.asIdeal.Fiber A) := (isReduced_fiber_spec_map_iff (R := R) (A := A) y).1 ‹_›
-  have : IsReduced (Localization.AtPrime qbar.asIdeal) :=
+  have : _root_.IsReduced (y.asIdeal.Fiber A) := (isReduced_fiber_spec_map_iff (R := R) (A := A) y).1 ‹_›
+  have : _root_.IsReduced (Localization.AtPrime qbar.asIdeal) :=
     isReduced_localizationPreserves qbar.asIdeal.primeCompl
       (Localization.AtPrime qbar.asIdeal) inferInstance
   let eFiber := Ideal.Fiber.algEquivAux₂ y.asIdeal qbar.asIdeal
@@ -274,11 +275,11 @@ private theorem isReduced_quotient_localization_of_isReduced_fiber
   let : Algebra R Sr := inferInstance
   let Jbar : Ideal Sr :=
     Ideal.map (algebraMap A Sr) (Ideal.map φ y.asIdeal)
-  have hredJbar : IsReduced (Sr ⧸ Jbar) :=
+  have hredJbar : _root_.IsReduced (Sr ⧸ Jbar) :=
     isReduced_of_injective eFiber.symm.toRingHom eFiber.symm.injective
   let p : PrimeSpectrum A := ⟨r, inferInstance⟩
   have hpq : p = q := PrimeSpectrum.ext hunder
-  have hred : IsReduced (Localization.AtPrime p.asIdeal ⧸
+  have hred : _root_.IsReduced (Localization.AtPrime p.asIdeal ⧸
       Ideal.map (algebraMap A (Localization.AtPrime p.asIdeal))
         (Ideal.map φ y.asIdeal)) := hredJbar
   exact hpq ▸ hred
@@ -287,9 +288,9 @@ private theorem isReduced_stalk_of_closedFiber
     {R : Type u} [CommRing R] [IsDomain R] [ValuationRing R]
     {X : Scheme.{u}}
     (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] [Flat f]
-    [IsReduced (f.fiber (IsLocalRing.closedPoint R))] (x : X)
+    [AlgebraicGeometry.IsReduced (f.fiber (IsLocalRing.closedPoint R))] (x : X)
     (hfx : f x = IsLocalRing.closedPoint (CommRingCat.of R)) :
-    IsReduced (X.presheaf.stalk x) := by
+    _root_.IsReduced (X.presheaf.stalk x) := by
   obtain ⟨U, hU, hxU, _⟩ :=
     exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
   let A := Γ(X, U)
@@ -309,11 +310,11 @@ private theorem isReduced_stalk_of_closedFiber
     PrimeSpectrum.ext (congrArg (fun z : Spec (.of R) => z.asIdeal) heval).symm
   have hy : y = IsLocalRing.closedPoint (CommRingCat.of R) :=
     congrArg (fun z : Spec (.of R) => (z : PrimeSpectrum R)) hfx
-  have : IsReduced ((Spec.map (CommRingCat.ofHom φ)).fiber (y : Spec (.of R))) := by
-    have : IsReduced (f.fiber (y : Spec (.of R))) := by
+  have : AlgebraicGeometry.IsReduced ((Spec.map (CommRingCat.ofHom φ)).fiber (y : Spec (.of R))) := by
+    have : AlgebraicGeometry.IsReduced (f.fiber (y : Spec (.of R))) := by
       rw [hy]
       infer_instance
-    exact isReduced_fiber_of_isOpenImmersion_comp hU.fromSpec f
+    exact AlgebraicGeometry.isReduced_fiber_of_isOpenImmersion_comp hU.fromSpec f
       (Spec.map (CommRingCat.ofHom φ)) he (y : Spec (.of R))
   let : Algebra R A := RingHom.toAlgebra φ
   have hredQuot := isReduced_quotient_localization_of_isReduced_fiber φ y q hq
@@ -322,7 +323,7 @@ private theorem isReduced_stalk_of_closedFiber
   let : IsLocalization.AtPrime B q.asIdeal := Localization.isLocalization
   let : IsScalarTower R A B := inferInstance
   let : Algebra R B := inferInstance
-  have hredQuot' : IsReduced (B ⧸
+  have hredQuot' : _root_.IsReduced (B ⧸
       (IsLocalRing.maximalIdeal R).map (algebraMap R B)) := by
     have hIeq : Ideal.map (algebraMap A B) (Ideal.map φ y.asIdeal) =
         Ideal.map (algebraMap R B) y.asIdeal := by
@@ -362,7 +363,7 @@ private theorem isReduced_stalk_of_closedFiber
   have : Algebra.EssFiniteType A B := Algebra.EssFiniteType.of_isLocalization
     (R := ↑A) (S := B) q.asIdeal.primeCompl
   have : Algebra.EssFiniteType R B := Algebra.EssFiniteType.comp R A B
-  have : IsReduced B := isReduced_of_isReduced_quotient_map_maximalIdeal hredQuot'
+  have : _root_.IsReduced B := isReduced_of_isReduced_quotient_map_maximalIdeal hredQuot'
   let : Algebra A (X.presheaf.stalk x) := (X.presheaf.germ U x hxU).hom.toAlgebra
   let : IsLocalization.AtPrime (X.presheaf.stalk x) q.asIdeal :=
     hU.isLocalization_stalk ⟨x, hxU⟩
@@ -376,13 +377,13 @@ public theorem isReduced_of_isProper_over_valuationRing_of_isReduced_specialFibe
     {R : Type u} [CommRing R] [IsDomain R] [ValuationRing R]
     {X : Scheme.{u}}
     (f : X ⟶ Spec (.of R)) [IsProper f] [Flat f]
-    [IsReduced (f.fiber (IsLocalRing.closedPoint R))] :
-    IsReduced X := by
+    [AlgebraicGeometry.IsReduced (f.fiber (IsLocalRing.closedPoint R))] :
+    AlgebraicGeometry.IsReduced X := by
   apply +allowSynthFailures isReduced_of_isReduced_stalk
   intro x
   obtain ⟨x', hx'm, hxx'⟩ := exists_specializes_closedPoint_of_closedMap f x f.isClosedMap
-  have : IsReduced (X.presheaf.stalk x') := isReduced_stalk_of_closedFiber f x' hx'm
-  exact isReduced_stalk_of_specializes_of_isReduced hxx' inferInstance
+  have : _root_.IsReduced (X.presheaf.stalk x') := isReduced_stalk_of_closedFiber f x' hx'm
+  exact AlgebraicGeometry.isReduced_stalk_of_specializes_of_isReduced hxx' inferInstance
 
 /-- Let `R` be a valuation ring and let `f : X ⟶ Spec R` be proper and flat with reduced special
 fibre. Then every fibre of `f` is reduced. -/
@@ -390,9 +391,9 @@ public theorem isReduced_fiber_of_isProper_over_valuationRing_of_isReduced_speci
     {R : Type u} [CommRing R] [IsDomain R] [ValuationRing R]
     {X : Scheme.{u}}
     (f : X ⟶ Spec (.of R)) [IsProper f] [Flat f]
-    [IsReduced (f.fiber (IsLocalRing.closedPoint R))]
+    [AlgebraicGeometry.IsReduced (f.fiber (IsLocalRing.closedPoint R))]
     (s : Spec (.of R)) :
-    IsReduced (f.fiber s) := by
+    AlgebraicGeometry.IsReduced (f.fiber s) := by
   let p := s.asIdeal
   have : p.IsPrime := s.isPrime
   let R' := R ⧸ p
@@ -405,7 +406,7 @@ public theorem isReduced_fiber_of_isProper_over_valuationRing_of_isReduced_speci
     IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom φ) Ideal.Quotient.mk_surjective
   have : IsPreimmersion j := inferInstance
   have hres (y : Spec (.of R')) : IsIso (j.residueFieldMap y) :=
-    isIso_residueFieldMap_of_isPreimmersion j y
+    AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion j y
   let y₀ : Spec (.of R') := IsLocalRing.closedPoint (CommRingCat.of R')
   have hj₀ : j y₀ = IsLocalRing.closedPoint (CommRingCat.of R) := by
     change Spec.map (CommRingCat.ofHom φ) (IsLocalRing.closedPoint (CommRingCat.of R')) = _
@@ -413,11 +414,11 @@ public theorem isReduced_fiber_of_isProper_over_valuationRing_of_isReduced_speci
   let P := pullback f j
   let g : P ⟶ Spec (.of R') := pullback.snd f j
   have hPB : IsPullback (pullback.fst f j) g f j := IsPullback.of_hasPullback f j
-  let : IsReduced (g.fiber y₀) := by
+  let : AlgebraicGeometry.IsReduced (g.fiber y₀) := by
     let := hres y₀
-    have : IsReduced (f.fiber (j y₀)) := by rw [hj₀]; infer_instance
+    have : AlgebraicGeometry.IsReduced (f.fiber (j y₀)) := by rw [hj₀]; infer_instance
     exact isReduced_of_isOpenImmersion (fiberIsoFiberOfIsPullback hPB y₀).hom
-  let : IsReduced P :=
+  let : AlgebraicGeometry.IsReduced P :=
     isReduced_of_isProper_over_valuationRing_of_isReduced_specialFiber g
   let η₀ : PrimeSpectrum R' := ⟨⊥, inferInstance⟩
   have hη : j η₀ = s := by
@@ -425,11 +426,11 @@ public theorem isReduced_fiber_of_isProper_over_valuationRing_of_isReduced_speci
     change Ideal.comap φ η₀.asIdeal = s.asIdeal
     rw [show η₀.asIdeal = (⊥ : Ideal R') by rfl,
       ← RingHom.ker_eq_comap_bot, Ideal.mk_ker]
-  have : IsReduced (g.fiber (η₀ : Spec (.of R'))) := isReduced_genericFiber_of_isReduced g
+  have : AlgebraicGeometry.IsReduced (g.fiber (η₀ : Spec (.of R'))) := isReduced_genericFiber_of_isReduced g
   let := hres (η₀ : Spec (.of R'))
   let e := fiberIsoFiberOfIsPullback hPB (η₀ : Spec (.of R'))
   simpa [hη] using (isReduced_of_isOpenImmersion e.inv :
-    IsReduced (f.fiber (j (η₀ : Spec (.of R')))))
+    AlgebraicGeometry.IsReduced (f.fiber (j (η₀ : Spec (.of R')))))
 
 /-- Let `f : X ⟶ Spec R` be a proper flat morphism where `R` is a valuation ring. If the special
 fibre is reduced, then `X` and every fibre of `X ⟶ Spec R` are reduced. -/
@@ -437,9 +438,10 @@ fibre is reduced, then `X` and every fibre of `X ⟶ Spec R` are reduced. -/
 public theorem isReduced_and_isReduced_fiber_of_isProper_over_valuationRing
     {R : Type u} [CommRing R] [IsDomain R] [ValuationRing R]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [IsProper f] [Flat f]
-    (hspecial : IsReduced (f.fiber (IsLocalRing.closedPoint R))) :
-    IsReduced X ∧ ∀ s : Spec (.of R), IsReduced (f.fiber s) :=
+    (hspecial : AlgebraicGeometry.IsReduced (f.fiber (IsLocalRing.closedPoint R))) :
+    AlgebraicGeometry.IsReduced X ∧ ∀ s : Spec (.of R), AlgebraicGeometry.IsReduced (f.fiber s) :=
   ⟨isReduced_of_isProper_over_valuationRing_of_isReduced_specialFiber f,
     isReduced_fiber_of_isProper_over_valuationRing_of_isReduced_specialFiber f⟩
 
 end
+end Stacks

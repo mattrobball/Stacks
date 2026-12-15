@@ -41,16 +41,18 @@ constraint is an identity: Mathlib's `CategoryTheory.Functor.coreCompInclusionIs
 * [Stacks Project, Tag 026F](https://stacks.math.columbia.edu/tag/026F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pseudofunctor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor Opposite
 open Stacks.Frobenius
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
   (hpS : IsInCharacteristic S p)
 
 include hpS
@@ -147,7 +149,7 @@ strong naturality constraint is `CategoryTheory.Functor.coreCompInclusionIso`, a
 def frobeniusColimitModuleCoreInclusion :
     (frobeniusColimitModuleCorePseudofunctor B S hS p hpS).StrongTrans
       (frobeniusColimitModulePseudofunctor B S hS p hpS) :=
-  catStrongTransOfIsLocallyDiscrete _ _
+  CategoryTheory.Pseudofunctor.catStrongTransOfIsLocallyDiscrete _ _
     (fun U ↦ Core.inclusion (_root_.SheafOfModules.{u}
       (bigHFrobeniusColimitRingSheaf B S hS p hpS U.as.unop)))
     (fun {_ _} f ↦
@@ -156,17 +158,17 @@ def frobeniusColimitModuleCoreInclusion :
       dsimp only [frobeniusColimitModulePseudofunctor_obj,
         frobeniusColimitModuleCorePseudofunctor_obj, frobeniusColimitModulePseudofunctor_mapId,
         frobeniusColimitModuleCorePseudofunctor_mapId, LocallyDiscrete.id_as,
-        Cat.Hom.isoMk_hom_toNatTrans_app, Functor.toCatHom_toFunctor]
-      apply Core.inclusion_naturality_id)
+        CategoryTheory.Cat.Hom.isoMk_hom_toNatTrans_app, Functor.toCatHom_toFunctor]
+      apply CategoryTheory.Core.inclusion_naturality_id)
     (fun _ _ _ ↦ by
       dsimp only [frobeniusColimitModulePseudofunctor_obj,
         frobeniusColimitModuleCorePseudofunctor_obj, frobeniusColimitModulePseudofunctor_map,
         frobeniusColimitModuleCorePseudofunctor_map,
         frobeniusColimitModulePseudofunctor_mapComp,
         frobeniusColimitModuleCorePseudofunctor_mapComp_hom_toNatTrans_app, Iso.symm_hom,
-        LocallyDiscrete.comp_as, Cat.Hom.isoMk_hom_toNatTrans_app,
+        LocallyDiscrete.comp_as, CategoryTheory.Cat.Hom.isoMk_hom_toNatTrans_app,
         Functor.toCatHom_toFunctor]
-      apply Core.inclusion_naturality_comp)
+      apply CategoryTheory.Core.inclusion_naturality_comp)
 
 /-- The component of `AlgebraicGeometry.frobeniusColimitModuleCoreInclusion` at an object is the
 inclusion of the maximal subgroupoid. -/
@@ -183,9 +185,9 @@ the coring as the maximal subgroupoid of the corresponding fibre of the pseudofu
 Frobenius-colimit modules.  This is `CategoryTheory.Core.isCoreInclusion_inclusion`. -/
 lemma isCoreInclusion_frobeniusColimitModuleCoreInclusion_app
     (a : LocallyDiscrete (BigHOver B S hS)ᵒᵖ) :
-    ((frobeniusColimitModuleCoreInclusion B S hS p hpS).app a).toFunctor.IsCoreInclusion := by
+    (CategoryTheory.Functor.IsCoreInclusion ((frobeniusColimitModuleCoreInclusion B S hS p hpS).app a).toFunctor) := by
   rw [frobeniusColimitModuleCoreInclusion_app_toFunctor]
-  exact Core.isCoreInclusion_inclusion _
+  exact CategoryTheory.Core.isCoreInclusion_inclusion _
 
 /-- **The maximal-subgroupoid pseudofunctor of Frobenius-colimit modules is a stack for a
 presieve as soon as the pseudofunctor of all Frobenius-colimit modules is.** -/
@@ -193,8 +195,8 @@ theorem isStackFor_frobeniusColimitModuleCorePseudofunctor {U : BigHOver B S hS}
     (R : Presieve U)
     (hR : (frobeniusColimitModulePseudofunctor B S hS p hpS).IsStackFor R) :
     (frobeniusColimitModuleCorePseudofunctor B S hS p hpS).IsStackFor R :=
-  (frobeniusColimitModuleCoreInclusion B S hS p hpS).isStackFor_of_isCoreInclusion
-    (isCoreInclusion_frobeniusColimitModuleCoreInclusion_app B S hS p hpS) R hR
+  (CategoryTheory.Pseudofunctor.StrongTrans.isStackFor_of_isCoreInclusion (frobeniusColimitModuleCoreInclusion B S hS p hpS)
+    (isCoreInclusion_frobeniusColimitModuleCoreInclusion_app B S hS p hpS) R hR)
 
 /-- **The maximal-subgroupoid pseudofunctor of Frobenius-colimit modules is a stack as soon as
 the pseudofunctor of all Frobenius-colimit modules is.** -/
@@ -202,9 +204,10 @@ theorem isStack_frobeniusColimitModuleCorePseudofunctor
     (J : GrothendieckTopology (BigHOver B S hS))
     [(frobeniusColimitModulePseudofunctor B S hS p hpS).IsStack J] :
     (frobeniusColimitModuleCorePseudofunctor B S hS p hpS).IsStack J :=
-  (frobeniusColimitModuleCoreInclusion B S hS p hpS).isStack_of_isCoreInclusion
-    (isCoreInclusion_frobeniusColimitModuleCoreInclusion_app B S hS p hpS) J
+  (CategoryTheory.Pseudofunctor.StrongTrans.isStack_of_isCoreInclusion (frobeniusColimitModuleCoreInclusion B S hS p hpS)
+    (isCoreInclusion_frobeniusColimitModuleCoreInclusion_app B S hS p hpS) J)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -37,11 +37,13 @@ restriction to `T`, are the restrictions of a unique morphism out of `x` over th
 * [Stacks Project, Tag 0D44](https://stacks.math.columbia.edu/tag/0D44)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Pushout Stacks.Thickenings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Pushout Stacks.Thickenings
 
 namespace AlgebraicGeometry.PolarizedFamily
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -189,8 +191,8 @@ theorem cubeCommonToAmbient_totalMap :
 isomorphism. -/
 theorem comp_lineBundleIso {z y w : PolarizedFamily B} (φ : z ⟶ y) (ψ : y ⟶ w) :
     (φ ≫ ψ).lineBundleIso =
-      (Scheme.Modules.pullbackComp φ.totalMap ψ.totalMap).symm.app w.lineBundle ≪≫
-        (Scheme.Modules.pullback φ.totalMap).mapIso ψ.lineBundleIso ≪≫ φ.lineBundleIso :=
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp φ.totalMap ψ.totalMap).symm.app w.lineBundle ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullback φ.totalMap).mapIso ψ.lineBundleIso ≪≫ φ.lineBundleIso :=
   rfl
 
 /-- Two morphisms of polarized families with the same base map and the same map of total spaces
@@ -199,7 +201,7 @@ transport between the two pullbacks of the polarization. -/
 theorem Hom.ext_of_lineBundleIso {z y : PolarizedFamily B} {φ ψ : z ⟶ y}
     (hb : φ.baseMap = ψ.baseMap) (ht : φ.totalMap = ψ.totalMap)
     (hl : φ.lineBundleIso = eqToIso (congrArg (fun k : z.total ⟶ y.total ↦
-      (Scheme.Modules.pullback k).obj y.lineBundle) ht) ≪≫ ψ.lineBundleIso) : φ = ψ :=
+      (AlgebraicGeometry.Scheme.Modules.pullback k).obj y.lineBundle) ht) ≪≫ ψ.lineBundleIso) : φ = ψ :=
   Hom.ext_of_lineBundleIso_hom hb ht (by rw [hl, Iso.trans_hom, eqToIso.hom])
 
 /-- **The cube commutes.** -/
@@ -217,13 +219,13 @@ theorem cubeCommonToTarget_comp_cubeTargetHom :
 
 /-- An isomorphism `l` of modules restricts along `a` to the comparison `m` as soon as the
 comparison of polarizations of a composite through `a` is `m` up to a transport. -/
-theorem map_hom_eq_of_iso_eq {A₀ B₀ C₀ : Scheme.{u}} (a : A₀ ⟶ B₀) (t : B₀ ⟶ C₀)
-    (M : C₀.Modules) {N : B₀.Modules} (l : (Scheme.Modules.pullback t).obj M ≅ N)
-    (m : (Scheme.Modules.pullback (a ≫ t)).obj M ≅ (Scheme.Modules.pullback a).obj N)
-    (e : (Scheme.Modules.pullback (a ≫ t)).obj M = (Scheme.Modules.pullback (a ≫ t)).obj M)
-    (h : (Scheme.Modules.pullbackComp a t).symm.app M ≪≫ (Scheme.Modules.pullback a).mapIso l ≪≫
+theorem map_hom_eq_of_iso_eq {A₀ B₀ C₀ : AlgebraicGeometry.Scheme.{u}} (a : A₀ ⟶ B₀) (t : B₀ ⟶ C₀)
+    (M : C₀.Modules) {N : B₀.Modules} (l : (AlgebraicGeometry.Scheme.Modules.pullback t).obj M ≅ N)
+    (m : (AlgebraicGeometry.Scheme.Modules.pullback (a ≫ t)).obj M ≅ (AlgebraicGeometry.Scheme.Modules.pullback a).obj N)
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback (a ≫ t)).obj M = (AlgebraicGeometry.Scheme.Modules.pullback (a ≫ t)).obj M)
+    (h : (AlgebraicGeometry.Scheme.Modules.pullbackComp a t).symm.app M ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback a).mapIso l ≪≫
       Iso.refl _ = eqToIso e ≪≫ m) :
-    (Scheme.Modules.pullback a).map l.hom = ((Scheme.Modules.pullbackComp a t).app M ≪≫ m).hom := by
+    (AlgebraicGeometry.Scheme.Modules.pullback a).map l.hom = ((AlgebraicGeometry.Scheme.Modules.pullbackComp a t).app M ≪≫ m).hom := by
   rw [eqToIso_refl, Iso.refl_trans] at h
   rw [← h]
   simp
@@ -232,7 +234,7 @@ theorem map_hom_eq_of_iso_eq {A₀ B₀ C₀ : Scheme.{u}} (a : A₀ ⟶ B₀) (
 transport between the two pullbacks of the polarization. -/
 theorem Hom.lineBundleIso_eq_of_eq {z y : PolarizedFamily B} {φ ψ : z ⟶ y} (hφψ : φ = ψ) :
     φ.lineBundleIso = eqToIso (congrArg (fun k : z ⟶ y ↦
-      (Scheme.Modules.pullback k.totalMap).obj y.lineBundle) hφψ) ≪≫ ψ.lineBundleIso := by
+      (AlgebraicGeometry.Scheme.Modules.pullback k.totalMap).obj y.lineBundle) hφψ) ≪≫ ψ.lineBundleIso := by
   subst hφψ
   simp
 
@@ -243,7 +245,7 @@ restrictions of `x` to `S` and to `T'`, lying over `S ⟶ S'` and `T' ⟶ S'` an
 restriction to `T`. Then there is a unique morphism `x ⟶ y` over the identity of the base whose
 restrictions are `α` and `β`. -/
 theorem existsUnique_glue_hom (hi : IsThickening (B.inclusion.map i))
-    [IsAffineHom (B.inclusion.map f)] {y : PolarizedFamily B} (hy : y.base = x.base)
+    [AlgebraicGeometry.IsAffineHom (B.inclusion.map f)] {y : PolarizedFamily B} (hy : y.base = x.base)
     (α : cubeTarget i f x h e q hh hq ⟶ y) (β : cubeAmbient i f x g e q hg hq ⟶ y)
     (hα : α.baseMap = h ≫ eqToHom hy.symm) (hβ : β.baseMap = g ≫ eqToHom hy.symm)
     (hαβ : cubeCommonToTarget i f x g h e q hsq hg hh hq ≫ α =
@@ -261,9 +263,9 @@ theorem existsUnique_glue_hom (hi : IsThickening (B.inclusion.map i))
   subst ab bb
   have hqe : q = x.toBase ≫ e.inv := by
     rw [← hq, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  have : Flat x.toBase := x.flat
-  have hqf : Flat q := by rw [hqe]; infer_instance
-  have hyf : Flat (ytb ≫ e.inv) := by have : Flat ytb := yfl; infer_instance
+  have : AlgebraicGeometry.Flat x.toBase := x.flat
+  have hqf : AlgebraicGeometry.Flat q := by rw [hqe]; infer_instance
+  have hyf : AlgebraicGeometry.Flat (ytb ≫ e.inv) := by have : AlgebraicGeometry.Flat ytb := yfl; infer_instance
   have hcy : IsPullback αt (targetBase (B.inclusion.map i) (B.inclusion.map f) q) (ytb ≫ e.inv)
       (pushout.inr (B.inclusion.map i) (B.inclusion.map f)) :=
     isPullback_comp_inv_of_hom_eq ac e hh
@@ -310,9 +312,9 @@ theorem existsUnique_glue_hom (hi : IsThickening (B.inclusion.map i))
     have : IsIso (B.inclusion.map (𝟙 x.base)) := by
       rw [CategoryTheory.Functor.map_id]; infer_instance
     exact IsPullback.of_horiz_isIso ⟨by rw [htb, CategoryTheory.Functor.map_id, Category.comp_id]⟩
-  have hobj : (Scheme.Modules.pullback (commonToTarget (B.inclusion.map i) (B.inclusion.map f) q ≫
+  have hobj : (AlgebraicGeometry.Scheme.Modules.pullback (commonToTarget (B.inclusion.map i) (B.inclusion.map f) q ≫
       targetRestriction (B.inclusion.map i) (B.inclusion.map f) q ≫ t)).obj yl =
-      (Scheme.Modules.pullback (commonToAmbient (B.inclusion.map i) (B.inclusion.map f) q ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (commonToAmbient (B.inclusion.map i) (B.inclusion.map f) q ≫
         ambientRestriction (B.inclusion.map i) (B.inclusion.map f) q ≫ t)).obj yl := by
     rw [huvt]
   have keyIso := Hom.lineBundleIso_eq_of_eq hαβ
@@ -321,15 +323,15 @@ theorem existsUnique_glue_hom (hi : IsThickening (B.inclusion.map i))
     x.lineBundle al bl hobj keyIso
   have := x.invertible
   have : AlgebraicGeometry.SheafOfModules.IsInvertible yt.presheaf yt.ringCatSheaf.property yl := yi
-  have hM : FlatQuasicoherent q ((Scheme.Modules.pullback t).obj yl) := by
+  have hM : FlatQuasicoherent q ((AlgebraicGeometry.Scheme.Modules.pullback t).obj yl) := by
     have : AlgebraicGeometry.SheafOfModules.IsInvertible x.total.presheaf
-        x.total.ringCatSheaf.property ((Scheme.Modules.pullback t).obj yl) :=
+        x.total.ringCatSheaf.property ((AlgebraicGeometry.Scheme.Modules.pullback t).obj yl) :=
       Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback t.toLRSHom.toShHom yl
     exact flatQuasicoherent_of_isInvertible q _
   have hN : FlatQuasicoherent q x.lineBundle := flatQuasicoherent_of_isInvertible q x.lineBundle
   obtain ⟨ℓ, hℓ₁, hℓ₂⟩ := exists_iso_of_compatible (B.inclusion.map i) (B.inclusion.map f) hi q
-    hM hN ((Scheme.Modules.pullbackComp _ t).app yl ≪≫ al)
-    ((Scheme.Modules.pullbackComp _ t).app yl ≪≫ bl)
+    hM hN ((AlgebraicGeometry.Scheme.Modules.pullbackComp _ t).app yl ≪≫ al)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp _ t).app yl ≪≫ bl)
     (by simpa only [Iso.trans_hom, Iso.app_hom] using hστ)
   refine ⟨⟨𝟙 x.base, t, hcart, ℓ⟩, ⟨rfl, ?_, ?_⟩, ?_⟩
   on_goal 3 =>
@@ -341,19 +343,19 @@ theorem existsUnique_glue_hom (hi : IsThickening (B.inclusion.map i))
     have e₁ := Hom.lineBundleIso_eq_of_eq h₁
     have e₂ := Hom.lineBundleIso_eq_of_eq h₂
     rw [comp_lineBundleIso] at e₁ e₂
-    have hl₁ : (Scheme.Modules.pullback (targetRestriction (B.inclusion.map i)
-        (B.inclusion.map f) q)).map l'.hom = (Scheme.Modules.pullback _).map ℓ.hom := by
+    have hl₁ : (AlgebraicGeometry.Scheme.Modules.pullback (targetRestriction (B.inclusion.map i)
+        (B.inclusion.map f) q)).map l'.hom = (AlgebraicGeometry.Scheme.Modules.pullback _).map ℓ.hom := by
       rw [hℓ₁]
       exact map_hom_eq_of_iso_eq _ _ _ l' al _ e₁
-    have hl₂ : (Scheme.Modules.pullback (ambientRestriction (B.inclusion.map i)
-        (B.inclusion.map f) q)).map l'.hom = (Scheme.Modules.pullback _).map ℓ.hom := by
+    have hl₂ : (AlgebraicGeometry.Scheme.Modules.pullback (ambientRestriction (B.inclusion.map i)
+        (B.inclusion.map f) q)).map l'.hom = (AlgebraicGeometry.Scheme.Modules.pullback _).map ℓ.hom := by
       rw [hℓ₂]
       exact map_hom_eq_of_iso_eq _ _ _ l' bl _ e₂
     obtain ⟨_, -, huniq⟩ := existsUnique_hom_of_compatible (B.inclusion.map i)
       (B.inclusion.map f) hi q hM hN
-      ((Scheme.Modules.pullback (targetRestriction (B.inclusion.map i) (B.inclusion.map f) q)).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback (targetRestriction (B.inclusion.map i) (B.inclusion.map f) q)).map
         ℓ.hom)
-      ((Scheme.Modules.pullback (ambientRestriction (B.inclusion.map i) (B.inclusion.map f) q)).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback (ambientRestriction (B.inclusion.map i) (B.inclusion.map f) q)).map
         ℓ.hom)
       (by simpa only [Iso.app_hom, Functor.comp_map] using
         (overlapComparison (B.inclusion.map i) (B.inclusion.map f) q).hom.naturality ℓ.hom)
@@ -372,3 +374,4 @@ end Cube
 end AlgebraicGeometry.PolarizedFamily
 
 end
+end Stacks

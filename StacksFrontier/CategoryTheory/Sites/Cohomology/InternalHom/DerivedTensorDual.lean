@@ -116,9 +116,10 @@ derived category the standard one, as it must be for Stacks 08JA to apply.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 namespace AlgebraicGeometry.RingedSite
@@ -325,3 +326,4 @@ theorem derivedTensorDualGlobalSectionsMap_apply
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -325,7 +325,7 @@ theorem isCohomologyReesFiniteOfGradedModule_of_isLocallySurjective [IsNoetheria
     (hft : M.IsFiniteType)
     (hneg : ∀ n : ℤ, n < 0 → IsZero (M.piece n : X.left.Modules))
     (hψ : CategoryTheory.Sheaf.IsLocallySurjective (baseReesComapPullbackHom I X).right)
-    (F' : (reesRelativeSpec I X).left.Modules) [F'.IsCoherent]
+    (F' : (reesRelativeSpec I X).left.Modules) [(Root.SheafOfModules.IsCoherent F')]
     (cmp :
       letI := gradedCohomologySumModuleRees I X M p hneg
       gradedCohomologySum M p ≃ₗ[↥(reesAlgebra I)]

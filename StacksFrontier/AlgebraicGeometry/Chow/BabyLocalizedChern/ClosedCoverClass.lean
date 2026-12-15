@@ -236,7 +236,7 @@ theorem closedCoverLocalizedCap_apply {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfF
 /-- The cap operation kills a class pushed forward along any proper morphism to the test scheme
 factoring through `X'_1`. -/
 theorem closedCoverLocalizedCap_chowPush_left {T V : Scheme.{u}} (g : T ⟶ X)
-    [LocallyOfFiniteType g] (sV : V ⟶ C.S) [LocallyOfFiniteType sV] (v : V ⟶ pullback i₁ g)
+    [LocallyOfFiniteType g] (sV : V ⟶ C.S) [LocallyOfFiniteType sV] (v : V ⟶ Limits.pullback i₁ g)
     [IsProper v] (hv : v ≫ pullback.fst i₁ g ≫ sX₁ = sV) (w : V ⟶ T) [IsProper w]
     (hw : v ≫ pullback.snd i₁ g = w) (hwT : w ≫ g ≫ sX = sV) (k : ℤ) (z : chowGroup C sV k) :
     closedCoverLocalizedCap C sX sX₁ sX₂ i₁ hi₁ i₂ hi₂ hcover κ hκ g k
@@ -250,7 +250,7 @@ theorem closedCoverLocalizedCap_chowPush_left {T V : Scheme.{u}} (g : T ⟶ X)
 /-- The cap operation of a class pushed forward along any proper morphism to the test scheme
 factoring through `X'_2` is the operation of `κ` on its pushforward to `X'_2`. -/
 theorem closedCoverLocalizedCap_chowPush_right {T V : Scheme.{u}} (g : T ⟶ X)
-    [LocallyOfFiniteType g] (sV : V ⟶ C.S) [LocallyOfFiniteType sV] (v : V ⟶ pullback i₂ g)
+    [LocallyOfFiniteType g] (sV : V ⟶ C.S) [LocallyOfFiniteType sV] (v : V ⟶ Limits.pullback i₂ g)
     [IsProper v] (hv : v ≫ pullback.fst i₂ g ≫ sX₂ = sV) (w : V ⟶ T) [IsProper w]
     (hw : v ≫ pullback.snd i₂ g = w) (hwT : w ≫ g ≫ sX = sV) (k : ℤ) (z : chowGroup C sV k) :
     closedCoverLocalizedCap C sX sX₁ sX₂ i₁ hi₁ i₂ hi₂ hcover κ hκ g k
@@ -280,7 +280,7 @@ private theorem exists_chowPush_add_chowPush_eq_pullback
 
 /-- **Axiom (1) of Stacks 0B76 for the localized class.** -/
 theorem closedCoverLocalizedCap_proper {T T' : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g]
-    (h : T' ⟶ T) [IsProper h] (h' : pullback i₂ (h ≫ g) ⟶ pullback i₂ g) [IsProper h']
+    (h : T' ⟶ T) [IsProper h] (h' : Limits.pullback i₂ (h ≫ g) ⟶ Limits.pullback i₂ g) [IsProper h']
     (sq : IsPullback (pullback.snd i₂ (h ≫ g)) h' h (pullback.snd i₂ g))
     (hfst : h' ≫ pullback.fst i₂ g = pullback.fst i₂ (h ≫ g)) (k : ℤ)
     (α : chowGroup C ((h ≫ g) ≫ sX) k) :
@@ -309,7 +309,7 @@ theorem closedCoverLocalizedCap_proper {T T' : Scheme.{u}} (g : T ⟶ X) [Locall
 theorem closedCoverLocalizedCap_flat {T T' : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g]
     (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (r : ℕ)
     (hr : AlgebraicGeometry.RelativeDimension h r)
-    (h' : pullback i₂ (h ≫ g) ⟶ pullback i₂ g) [LocallyOfFiniteType h'] [Flat h']
+    (h' : Limits.pullback i₂ (h ≫ g) ⟶ Limits.pullback i₂ g) [LocallyOfFiniteType h'] [Flat h']
     (sq : IsPullback (pullback.snd i₂ (h ≫ g)) h' h (pullback.snd i₂ g))
     (hfst : h' ≫ pullback.fst i₂ g = pullback.fst i₂ (h ≫ g)) (k : ℤ)
     (α : chowGroup C (g ≫ sX) k) :
@@ -344,19 +344,19 @@ theorem closedCoverLocalizedCap_gysin {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfF
     (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) (k : ℤ)
-    (e : pullback i₂ ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≅
-        (Stacks.Divisors.zeroScheme (pullback i₂ g) ((Scheme.Modules.pullback (pullback.snd i₂
+    (e : Limits.pullback i₂ ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≅
+        (Stacks.Divisors.zeroScheme (Limits.pullback i₂ g) ((Scheme.Modules.pullback (pullback.snd i₂
         g)).obj L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd i₂ g) L s)).subscheme)
-    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (pullback i₂ g) ((Scheme.Modules.pullback
+    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (Limits.pullback i₂ g) ((Scheme.Modules.pullback
         (pullback.snd i₂ g)).obj L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd i₂ g) L
         s)).subschemeι = bivariantBaseChangeMap i₂ g (Stacks.Divisors.zeroScheme T L s).subschemeι)
-    (hbase : e.hom ≫ ((Stacks.Divisors.zeroScheme (pullback i₂ g) ((Scheme.Modules.pullback
+    (hbase : e.hom ≫ ((Stacks.Divisors.zeroScheme (Limits.pullback i₂ g) ((Scheme.Modules.pullback
         (pullback.snd i₂ g)).obj L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd i₂ g) L
         s)).subschemeι ≫ pullback.fst i₂ g ≫ sX₂) =
       pullback.fst i₂ ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX₂)
     (α : chowGroup C (g ≫ sX) (k + 1)) :
     chowPush C (pullback.fst i₂ ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX₂)
-        ((Stacks.Divisors.zeroScheme (pullback i₂ g) ((Scheme.Modules.pullback (pullback.snd i₂
+        ((Stacks.Divisors.zeroScheme (Limits.pullback i₂ g) ((Scheme.Modules.pullback (pullback.snd i₂
             g)).obj L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd i₂ g) L
             s)).subschemeι ≫ pullback.fst i₂ g ≫ sX₂) e.hom hbase (k - p)
         (closedCoverLocalizedCap C sX sX₁ sX₂ i₁ hi₁ i₂ hi₂ hcover κ hκ
@@ -373,7 +373,7 @@ theorem closedCoverLocalizedCap_gysin {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfF
     hcover g (k + 1) α
   rw [closedCoverLocalizedCap_apply]
   -- the second piece: the morphism of zero schemes is `e⁻¹` followed by the base change of `D`
-  have hEι : (Stacks.Divisors.zeroScheme (pullback i₂ g) ((Scheme.Modules.pullback (pullback.snd i₂
+  have hEι : (Stacks.Divisors.zeroScheme (Limits.pullback i₂ g) ((Scheme.Modules.pullback (pullback.snd i₂
       g)).obj L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd i₂ g) L s)).subschemeι =
       e.inv ≫ bivariantBaseChangeMap i₂ g (Stacks.Divisors.zeroScheme T L s).subschemeι := by
     rw [Iso.eq_inv_comp, he]
@@ -384,12 +384,12 @@ theorem closedCoverLocalizedCap_gysin {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfF
     simp [bivariantBaseChangeMap]
   have hj₂ : (e.inv ≫ pullback.snd i₂ ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g)) ≫
       (Stacks.Divisors.zeroScheme T L s).subschemeι =
-      (Stacks.Divisors.zeroScheme (pullback i₂ g) ((Scheme.Modules.pullback (pullback.snd i₂
+      (Stacks.Divisors.zeroScheme (Limits.pullback i₂ g) ((Scheme.Modules.pullback (pullback.snd i₂
           g)).obj L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd i₂ g) L s)).subschemeι
           ≫ pullback.snd i₂ g := by
     rw [hEι, Category.assoc, Category.assoc, hb₂]
   have hfstD : e.inv ≫ pullback.fst i₂ ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) =
-      (Stacks.Divisors.zeroScheme (pullback i₂ g) ((Scheme.Modules.pullback (pullback.snd i₂
+      (Stacks.Divisors.zeroScheme (Limits.pullback i₂ g) ((Scheme.Modules.pullback (pullback.snd i₂
           g)).obj L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd i₂ g) L s)).subschemeι
           ≫ pullback.fst i₂ g := by
     rw [hEι, Category.assoc, bivariantBaseChangeMap_fst]
@@ -408,7 +408,7 @@ theorem closedCoverLocalizedCap_gysin {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfF
   have hφ : ((pullbackZeroScheme (pullback.snd i₁ g) L s).subschemeι ≫ pullback.fst i₁ g) ≫ i₁ = j₁
       ≫ (Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g := by
     rw [Category.assoc, pullback.condition, ← Category.assoc, ← hj₁, Category.assoc]
-  obtain ⟨φ₁, hφ₁, hφf⟩ : ∃ φ : (pullbackZeroScheme (pullback.snd i₁ g) L s).subscheme ⟶ pullback
+  obtain ⟨φ₁, hφ₁, hφf⟩ : ∃ φ : (pullbackZeroScheme (pullback.snd i₁ g) L s).subscheme ⟶ Limits.pullback
       i₁ ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g),
       φ ≫ pullback.snd i₁ ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) = j₁ ∧
         φ ≫ pullback.fst i₁ ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) =
@@ -425,7 +425,7 @@ theorem closedCoverLocalizedCap_gysin {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfF
       (pullbackZeroScheme (pullback.snd i₁ g) L s).subschemeι ≫ pullback.fst i₁ g ≫ sX₁ := by
     rw [← Category.assoc, hφf, Category.assoc]
   have hes : e.inv ≫ pullback.fst i₂ ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX₂ =
-      (Stacks.Divisors.zeroScheme (pullback i₂ g) ((Scheme.Modules.pullback (pullback.snd i₂
+      (Stacks.Divisors.zeroScheme (Limits.pullback i₂ g) ((Scheme.Modules.pullback (pullback.snd i₂
           g)).obj L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd i₂ g) L s)).subschemeι
           ≫ pullback.fst i₂ g ≫ sX₂ := by
     rw [← Category.assoc, hfstD, Category.assoc]
@@ -439,7 +439,7 @@ theorem closedCoverLocalizedCap_gysin {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfF
           s).subschemeι ≫ g), hφs]
   have hB₂ : (e.inv ≫ pullback.snd i₂ ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g)) ≫
       ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX =
-      (Stacks.Divisors.zeroScheme (pullback i₂ g) ((Scheme.Modules.pullback (pullback.snd i₂
+      (Stacks.Divisors.zeroScheme (Limits.pullback i₂ g) ((Scheme.Modules.pullback (pullback.snd i₂
           g)).obj L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd i₂ g) L s)).subschemeι
           ≫ pullback.fst i₂ g ≫ sX₂ := by
     rw [Category.assoc e.inv,
@@ -453,7 +453,7 @@ theorem closedCoverLocalizedCap_gysin {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfF
           ((gysinSystemOfInvertible C).onChow (pullback.fst i₁ g ≫ sX₁) ((Scheme.Modules.pullback
           (pullback.snd i₁ g)).obj L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd i₁ g)
           L s) k x)
-  have e₂ := chowGroupCongr_chowPush C ((Stacks.Divisors.zeroScheme (pullback i₂ g)
+  have e₂ := chowGroupCongr_chowPush C ((Stacks.Divisors.zeroScheme (Limits.pullback i₂ g)
       ((Scheme.Modules.pullback (pullback.snd i₂ g)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd i₂ g) L s)).subschemeι ≫ pullback.fst
       i₂ g ≫ sX₂)
@@ -476,7 +476,7 @@ theorem closedCoverLocalizedCap_gysin {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfF
         s) k y)
   have hκe := idRule_chowPush_of_eq C sX₂ κ (pullback.fst i₂ ((Stacks.Divisors.zeroScheme T L
       s).subschemeι ≫ g))
-    ((Stacks.Divisors.zeroScheme (pullback i₂ g) ((Scheme.Modules.pullback (pullback.snd i₂ g)).obj
+    ((Stacks.Divisors.zeroScheme (Limits.pullback i₂ g) ((Scheme.Modules.pullback (pullback.snd i₂ g)).obj
         L) (AlgebraicGeometry.pullbackGlobalSections (pullback.snd i₂ g) L s)).subschemeι ≫
         pullback.fst i₂ g) e.inv hfstD _ (Category.assoc _ _ _) hes k ((gysinSystemOfInvertible
         C).onChow (pullback.fst i₂ g ≫ sX₂) ((Scheme.Modules.pullback (pullback.snd i₂ g)).obj L)

@@ -76,15 +76,17 @@ the existential form of `AlgebraicGeometry.Stack.IsDecent` is used, in both dire
 * [Stacks Project, Tag 0GW4](https://stacks.math.columbia.edu/tag/0GW4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The image of a field-valued point under a 1-morphism of algebraic stacks is quasi-compact
 as soon as the composite is.** If `p` is a field-valued point of `𝒳` and the composite of the
@@ -143,3 +145,4 @@ theorem isDecent_of_isQuasiCompactMorphism_of_isSurjective
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

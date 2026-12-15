@@ -25,7 +25,8 @@ are isomorphic, not equal.
 * [Stacks Project, Tag 064T](https://stacks.math.columbia.edu/tag/064T)
 -/
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -49,3 +50,4 @@ public theorem isModulePseudoCoherent_restrictScalars_of_ringEquiv
 end StacksDraft.PseudoCoherence
 
 end
+end Stacks

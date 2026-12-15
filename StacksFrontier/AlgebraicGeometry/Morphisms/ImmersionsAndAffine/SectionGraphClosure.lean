@@ -72,6 +72,7 @@ it holds for a quasi-compact open of a quasi-separated scheme, which is the case
 * [Stacks Project, Tag 0CSJ](https://stacks.math.columbia.edu/tag/0CSJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -79,21 +80,22 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism is an isomorphism over an open subset of its target exactly when the second
 projection from the pullback along that open subset is an isomorphism. This is
 `AlgebraicGeometry.prop_morphismRestrict_iff_pullback_snd` at the property of being an
 isomorphism. -/
-public theorem isIso_morphismRestrict_iff_isIso_pullback_snd {X Y : Scheme.{u}} (g : X ⟶ Y)
+public theorem isIso_morphismRestrict_iff_isIso_pullback_snd {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
     (U : Y.Opens) : IsIso (g ∣_ U) ↔ IsIso (pullback.snd g U.ι) :=
-  prop_morphismRestrict_iff_pullback_snd (MorphismProperty.isomorphisms Scheme.{u}) g U
+  prop_morphismRestrict_iff_pullback_snd (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u}) g U
 
 /-- **Stacks 0CNG, in the restriction spelling.** The scheme-theoretic image of a section of a
 separated morphism, defined over a retrocompact open subset of the target, maps isomorphically
 onto that open subset. -/
 @[ega "IV 20.4.1" "For Y separated over S"]
-public theorem isIso_morphismRestrict_imageι_comp_of_section {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsSeparated f] (V : Y.Opens) (hV : IsRetrocompact (V : Set Y))
+public theorem isIso_morphismRestrict_imageι_comp_of_section {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsSeparated f] (V : Y.Opens) (hV : IsRetrocompact (V : Set Y))
     (s : V.toScheme ⟶ X) (hs : s ≫ f = V.ι) :
     IsIso ((s.imageι ≫ f) ∣_ V) :=
   (isIso_morphismRestrict_iff_isIso_pullback_snd (s.imageι ≫ f) V).2
@@ -108,8 +110,8 @@ The closure is the scheme-theoretic image of `pullback.lift U.ι j h`, and its i
 `X ×_S P` is a closed immersion by Mathlib's instance for
 `AlgebraicGeometry.Scheme.Hom.imageι`. -/
 @[ega "IV 20.4.1" "For Y separated over S"]
-public theorem isIso_morphismRestrict_imageι_comp_fst_of_isSeparated {X S P : Scheme.{u}}
-    (f : X ⟶ S) (g : P ⟶ S) [IsSeparated g] (U : X.Opens) (hU : IsRetrocompact (U : Set X))
+public theorem isIso_morphismRestrict_imageι_comp_fst_of_isSeparated {X S P : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (g : P ⟶ S) [AlgebraicGeometry.IsSeparated g] (U : X.Opens) (hU : IsRetrocompact (U : Set X))
     (j : U.toScheme ⟶ P) (h : U.ι ≫ f = j ≫ g) :
     IsIso (((pullback.lift U.ι j h).imageι ≫ pullback.fst f g) ∣_ U) :=
   isIso_morphismRestrict_imageι_comp_of_section (pullback.fst f g) U hU
@@ -120,47 +122,48 @@ into the part of `X ×_S P` lying over `U`, is a closed immersion when `g : P �
 it is a section of the separated morphism `pullback.fst f g ∣_ U`. -/
 @[sga "3 VIB 5.6.3" "(i) ⇒ (ii)"]
 public theorem isClosedImmersion_morphismRestrict_pullbackLift_of_isSeparated
-    {X S P : Scheme.{u}} (f : X ⟶ S) (g : P ⟶ S) [IsSeparated g] (U : X.Opens)
+    {X S P : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : P ⟶ S) [AlgebraicGeometry.IsSeparated g] (U : X.Opens)
     (j : U.toScheme ⟶ P) (h : U.ι ≫ f = j ≫ g) :
-    IsClosedImmersion (pullback.lift U.ι j h ∣_ pullback.fst f g ⁻¹ᵁ U) := by
+    AlgebraicGeometry.IsClosedImmersion (pullback.lift U.ι j h ∣_ pullback.fst f g ⁻¹ᵁ U) := by
   have e : (pullback.lift U.ι j h ∣_ pullback.fst f g ⁻¹ᵁ U) ≫ (pullback.fst f g ∣_ U) =
       (pullback.lift U.ι j h ⁻¹ᵁ (pullback.fst f g ⁻¹ᵁ U)).ι := by
-    rw [← cancel_mono U.ι, Category.assoc, morphismRestrict_ι, morphismRestrict_ι_assoc,
+    rw [← cancel_mono U.ι, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.morphismRestrict_ι_assoc,
       pullback.lift_fst]
   have hdom : pullback.lift U.ι j h ⁻¹ᵁ (pullback.fst f g ⁻¹ᵁ U) = ⊤ := by
-    rw [← Scheme.Hom.comp_preimage, pullback.lift_fst]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, pullback.lift_fst]
     exact U.ι_preimage_self
   have : IsIso (pullback.lift U.ι j h ⁻¹ᵁ (pullback.fst f g ⁻¹ᵁ U)).ι := by
     rw [hdom]
-    change IsIso (Scheme.topIso U.toScheme).hom
+    change IsIso (AlgebraicGeometry.Scheme.topIso U.toScheme).hom
     infer_instance
-  have : IsClosedImmersion ((pullback.lift U.ι j h ∣_ pullback.fst f g ⁻¹ᵁ U) ≫
+  have : AlgebraicGeometry.IsClosedImmersion ((pullback.lift U.ι j h ∣_ pullback.fst f g ⁻¹ᵁ U) ≫
       (pullback.fst f g ∣_ U)) := by
     rw [e]; infer_instance
-  exact IsClosedImmersion.of_comp _ (pullback.fst f g ∣_ U)
+  exact AlgebraicGeometry.IsClosedImmersion.of_comp _ (pullback.fst f g ∣_ U)
 
 /-- If `j : U ⟶ P` is itself a closed immersion and `f : X ⟶ S` is separated, then the graph
 `(U.ι, j) : U ⟶ X ×_S P` is a closed immersion into the whole of `X ×_S P`, not merely into the
 part lying over `U`: composing it with the separated projection to `P` recovers `j`. -/
-public theorem isClosedImmersion_pullbackLift_of_isClosedImmersion {X S P : Scheme.{u}}
-    (f : X ⟶ S) [IsSeparated f] (g : P ⟶ S) (U : X.Opens) (j : U.toScheme ⟶ P)
-    [IsClosedImmersion j] (h : U.ι ≫ f = j ≫ g) :
-    IsClosedImmersion (pullback.lift U.ι j h) := by
-  have : IsClosedImmersion (pullback.lift U.ι j h ≫ pullback.snd f g) := by
+public theorem isClosedImmersion_pullbackLift_of_isClosedImmersion {X S P : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f] (g : P ⟶ S) (U : X.Opens) (j : U.toScheme ⟶ P)
+    [AlgebraicGeometry.IsClosedImmersion j] (h : U.ι ≫ f = j ≫ g) :
+    AlgebraicGeometry.IsClosedImmersion (pullback.lift U.ι j h) := by
+  have : AlgebraicGeometry.IsClosedImmersion (pullback.lift U.ι j h ≫ pullback.snd f g) := by
     rw [pullback.lift_snd]; infer_instance
-  exact IsClosedImmersion.of_comp _ (pullback.snd f g)
+  exact AlgebraicGeometry.IsClosedImmersion.of_comp _ (pullback.snd f g)
 
 /-- A morphism that is an isomorphism over an open subset of its target hits every point of that
 open subset. -/
-public theorem exists_base_eq_of_isIso_morphismRestrict {Y Z : Scheme.{u}} (p : Z ⟶ Y)
+public theorem exists_base_eq_of_isIso_morphismRestrict {Y Z : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ Y)
     (V : Y.Opens) [IsIso (p ∣_ V)] {y : Y} (hy : y ∈ V) :
     ∃ z : Z, p.base z = y := by
   obtain ⟨w, hw⟩ := (p ∣_ V).surjective (⟨y, hy⟩ : V.toScheme)
   refine ⟨w.val, ?_⟩
-  have h : ((p ∣_ V) w).val = p.base w.val := morphismRestrict_base_coe p V w
+  have h : ((p ∣_ V) w).val = p.base w.val := AlgebraicGeometry.morphismRestrict_base_coe p V w
   rw [hw] at h
   exact h.symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

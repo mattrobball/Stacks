@@ -22,7 +22,8 @@ category, a retract of the bounded above complex `σ^{≤N}C`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex ComplexShape
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits _root_.HomologicalComplex ComplexShape
 
 namespace StacksDraft.StupidTruncation
 
@@ -97,3 +98,4 @@ def retractOfHomotopy (H : Homotopy e (𝟙 C)) :
 end
 
 end StacksDraft.StupidTruncation
+end Stacks

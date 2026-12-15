@@ -26,17 +26,19 @@ and `𝒪_X` are the direct images of their restrictions to `U`, so the isomorph
 * [Stacks Project, Tag 0E9I](https://stacks.math.columbia.edu/tag/0E9I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On a normal locally Noetherian scheme the stalks of an invertible module have depth at least
 two at every point whose local ring has dimension at least two. -/
-theorem two_le_depth_stalk_of_isInvertible {X : Scheme.{u}} [IsLocallyNoetherian X] [IsNormal X]
+theorem two_le_depth_stalk_of_isInvertible {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X]
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (x : X)
     (hx : (2 : ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x)) :
     let M := TopCat.Presheaf.stalk (C := Ab.{u}) L.val.presheaf x
@@ -51,12 +53,12 @@ theorem two_le_depth_stalk_of_isInvertible {X : Scheme.{u}} [IsLocallyNoetherian
 
 /-- **An invertible module on a normal scheme that is trivial over an open containing all points
 of codimension at most one is trivial**, by [Stacks, Tag 0E9I]. -/
-theorem nonempty_iso_unit_of_pullback_iso {X : Scheme.{u}} [IsLocallyNoetherian X] [IsNormal X]
+theorem nonempty_iso_unit_of_pullback_iso {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X]
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
-        L] [L.IsCoherent]
+        L] [(Root.SheafOfModules.IsCoherent L)]
     (U : X.Opens) (hU : ∀ x : X, ringKrullDim (X.presheaf.stalk x) ≤ 1 → x ∈ U)
-    (e : (Scheme.Modules.pullback U.ι).obj L ≅
-      (Scheme.Modules.pullback U.ι).obj (SheafOfModules.unit X.ringCatSheaf)) :
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj L ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj (SheafOfModules.unit X.ringCatSheaf)) :
     Nonempty (L ≅ SheafOfModules.unit X.ringCatSheaf) := by
   have h2 : ∀ x : X, x ∉ (U : Set X) → (2 : ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x) := by
     intro x hx
@@ -68,7 +70,7 @@ theorem nonempty_iso_unit_of_pullback_iso {X : Scheme.{u}} [IsLocallyNoetherian 
       have hn : ¬ (2 : ℕ∞) ≤ n := fun h' => h (WithBot.coe_le_coe.2 h')
       have : n ≤ 1 := Order.le_of_lt_add_one (by simpa [one_add_one_eq_two] using not_le.1 hn)
       exact WithBot.coe_le_coe.2 this
-  have : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (SheafOfModules.unit X.ringCatSheaf) :=
@@ -78,10 +80,11 @@ theorem nonempty_iso_unit_of_pullback_iso {X : Scheme.{u}} [IsLocallyNoetherian 
   have hO := isIso_unit_restrict_pushforward_of_depth_ge_two
     X (SheafOfModules.unit X.ringCatSheaf) U fun x hx =>
       two_le_depth_stalk_of_isInvertible _ x (h2 x hx)
-  exact ⟨asIso ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app L) ≪≫
-    (Scheme.Modules.pushforward U.ι).mapIso e ≪≫
-    (asIso ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app _)).symm⟩
+  exact ⟨asIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app L) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pushforward U.ι).mapIso e ≪≫
+    (asIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app _)).symm⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

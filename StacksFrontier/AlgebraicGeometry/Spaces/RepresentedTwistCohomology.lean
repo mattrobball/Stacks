@@ -38,18 +38,20 @@ degree in which the Zariski cohomology of `𝓕` on `T` vanishes, and that `𝓕
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The `𝒪`-modules on the small étale site of an algebraic space, at the universe of the
 structure rings, have enough injectives. -/
@@ -83,13 +85,13 @@ theorem nonempty_chartZariskiPushforward_idEtaleChart_iso (U : BigFppfOver B S h
           (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS)
           (idEtaleChart B S hS U))).obj
         ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj ⟨F, hF⟩).obj ≅ F) := by
-  have hunit := _root_.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent
+  have hunit := AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⟨F, hF⟩
   exact ⟨(restrictToChartSchemeIsoChartComparisonPushforward B S hS
     (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS)
       (idEtaleChart B S hS U) _).symm ≪≫
     restrictToChartSchemeIdEtaleChartIso B S hS U _ ≪≫
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).mapIso
       ((representedSmallEtaleModuleEquivalence B S hS U).unitIso.app _).symm ≪≫
     (@asIso _ _ _ _ _ hunit).symm⟩
@@ -103,7 +105,7 @@ theorem isZero_rightDerived_evaluation_idEtaleChart_of_isZero_hgroup (U : BigFpp
     (F : ((BigFppfOver.toScheme B S hS).obj U).Modules) (hF : SheafOfModules.IsQuasicoherent F)
     (q : ℕ) (hq : 0 < q)
     (h : IsZero (Hgroup ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf ⊤ q F)) :
-    IsZero (((SheafOfModules.evaluation
+    IsZero (((_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS (yoneda.obj U)
         (isAlgebraicSpace_yoneda B S hS U)).O)) (op (idEtaleChart B S hS U))).rightDerived q).obj
       ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj ⟨F, hF⟩).obj) := by
@@ -129,9 +131,9 @@ theorem isZero_rightDerived_evaluation_etaleModulePullback_of_isZero_hgroup
     (hF : SheafOfModules.IsQuasicoherent F)
     (A : SmallEtale B S hS (yoneda.obj U)) (q : ℕ) (hq : 0 < q)
     (h : IsZero (Hgroup (chartScheme A).ringCatSheaf ⊤ q
-      ((Scheme.Modules.pullback (chartSchemeMap ((isTerminalIdEtaleChart B S hS U).from A))).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap ((isTerminalIdEtaleChart B S hS U).from A))).obj
         F))) :
-    IsZero (((SheafOfModules.evaluation
+    IsZero (((_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
         (chartSpace B S hS (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ :
           AlgebraicSpaces B S hS) A).obj
@@ -147,8 +149,8 @@ theorem isZero_rightDerived_evaluation_etaleModulePullback_of_isZero_hgroup
         (isEtale_chartToSpace B S hS (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ :
           AlgebraicSpaces B S hS) A)).obj
         ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj ⟨F, hF⟩).obj)) := by
-  have hN : (((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj
-      ⟨F, hF⟩).obj).IsQuasicoherentOnSite :=
+  have hN : (SheafOfModules.IsQuasicoherentOnSite (((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj
+      ⟨F, hF⟩).obj)) :=
     ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj ⟨F, hF⟩).property
   have hN' := isQuasicoherentOnSite_etaleModulePullback_chartToSpace B S hS
     (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) _ hN A
@@ -177,7 +179,7 @@ theorem isZero_rightDerived_evaluation_etaleModulePullback_of_isZero_hgroup
   refine isZero_rightDerived_evaluation_of_isZero_hgroup B S hS _ _ _ hN' q hq
     (h.of_iso ((Hfunctor (chartScheme A).ringCatSheaf ⊤ q).mapIso
       (i₁ ≪≫ eqToIso i₂ ≪≫ e₂.symm ≪≫
-        (Scheme.Modules.pullback (chartSchemeMap ((isTerminalIdEtaleChart B S hS U).from A))).mapIso
+        (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap ((isTerminalIdEtaleChart B S hS U).from A))).mapIso
           i₃)))
 
 /-- **An associated module of finite type is coherent** on the algebraic space represented by a
@@ -185,13 +187,13 @@ locally Noetherian scheme: it is quasi-coherent, of finite type by Stacks 03DM
 (`AlgebraicGeometry.Space.isFiniteTypeOnSite_representedQuasicoherentSchemeEquivalence`), and on a
 locally Noetherian algebraic space those two make it coherent, by Stacks 07UB. -/
 theorem isCoherent_representedQuasicoherentSchemeEquivalence (U : BigFppfOver B S hS)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)]
     (F : ((BigFppfOver.toScheme B S hS).obj U).Modules) (hF : SheafOfModules.IsQuasicoherent F)
     (hft : SheafOfModules.IsFiniteType F) :
     IsCoherent B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
       ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj ⟨F, hF⟩).obj := by
   have : Fact (HasEtaleLocalProperty B S hS (yoneda.obj U)
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hasEtaleLocalProperty_of_representable B S hS _ _ U (Iso.refl _) inferInstance⟩
   exact (isCoherent_iff_isQuasicoherentOnSite_and_isFiniteType B S hS (yoneda.obj U)
     (isAlgebraicSpace_yoneda B S hS U) _).2
@@ -208,7 +210,7 @@ Over every affine chart `V` the sections are `𝒪(V) ⊗ 𝓜(W)`, by Descent, 
 affine charts cover every chart, and a sheaf is separated. -/
 theorem isZero_of_isQuasicoherentOnSite_of_subsingleton_terminal (X : AlgebraicSpaces B S hS)
     {W : SmallEtale B S hS X.obj} (hW : IsTerminal W) (hWa : IsAffineChart B S hS X.obj W)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (h : Subsingleton (M.val.obj (op W))) : IsZero M := by
   have haff : ∀ V : SmallEtale B S hS X.obj, IsAffineChart B S hS X.obj V →
       Subsingleton (M.val.obj (op V)) := fun V hV => by
@@ -235,3 +237,4 @@ theorem isZero_of_isQuasicoherentOnSite_of_subsingleton_terminal (X : AlgebraicS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

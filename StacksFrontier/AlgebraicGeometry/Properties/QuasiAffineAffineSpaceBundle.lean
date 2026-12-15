@@ -44,6 +44,7 @@ the original ones by `some i`.
 * [Stacks Project, Tag 0F82](https://stacks.math.columbia.edu/tag/0F82)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TensorProduct
@@ -51,6 +52,7 @@ open CategoryTheory CategoryTheory.Limits TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- In the quotient of a polynomial ring by the relation `∑ f i * X (some i) = 1`, the images of
 the variables `X (some i)` are coefficients of a representation of `1` by the `f i`. -/
@@ -260,7 +262,7 @@ private noncomputable def baseChangeHyperplaneEquivULift
 
 /-- A quasi-affine scheme is covered by finitely many standard opens of the spectrum of its ring
 of global sections which are contained in its image there. -/
-private lemma exists_basicOpen_finite_cover_range_toSpecΓ (X : Scheme) [X.IsQuasiAffine] :
+private lemma exists_basicOpen_finite_cover_range_toSpecΓ (X : AlgebraicGeometry.Scheme) [X.IsQuasiAffine] :
     ∃ (n : ℕ) (f : Fin n → Γ(X, ⊤)),
       (∀ i, (PrimeSpectrum.basicOpen (f i) : Set (PrimeSpectrum ↑Γ(X, ⊤))) ⊆
         (Set.range X.toSpecΓ : Set (PrimeSpectrum ↑Γ(X, ⊤)))) ∧
@@ -288,7 +290,7 @@ images of the `f i` in `B` generate the unit ideal, so `1 = ∑ f i * a i` for s
 private lemma exists_unit_coefficients_of_specMap_range
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     {n : ℕ} (f : Fin n → A)
-    (h : Set.range (Spec.map (CommRingCat.ofHom (algebraMap A B))) ⊆
+    (h : Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) ⊆
       ⋃ i, (PrimeSpectrum.basicOpen (f i) : Set (PrimeSpectrum A))) :
     ∃ a : Fin n → B, ∑ i, algebraMap A B (f i) * a i = 1 := by
   classical
@@ -310,42 +312,42 @@ spectra over an affine base, an isomorphism of the base-changed algebra with a p
 and the comparison of affine space over `X'` with affine space over the spectrum of its global
 sections, the fibre product is affine space over `X'` compatibly with the projections. -/
 private lemma exists_iso_affineSpace_of_baseChange
-    {X X' : Scheme.{u}} [IsAffine X']
+    {X X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X']
     {A Q : Type u} [CommRing A] [CommRing Q] [Algebra A Q]
     [Algebra A Γ(X', ⊤)] (idx : Type u)
-    (f : Spec (.of Q) ⟶ X) (g : X' ⟶ X)
-    (g₀ : X' ⟶ Spec (.of A))
+    (f : AlgebraicGeometry.Spec (.of Q) ⟶ X) (g : X' ⟶ X)
+    (g₀ : X' ⟶ AlgebraicGeometry.Spec (.of A))
     (ePoly : Γ(X', ⊤) ⊗[A] Q ≃ₐ[Γ(X', ⊤)]
       MvPolynomial idx Γ(X', ⊤))
     (eOpen : pullback g f ≅ pullback g₀
-      (Spec.map (CommRingCat.ofHom (algebraMap A Q))))
-    (eAffineBase : AffineSpace idx (Spec (.of Γ(X', ⊤))) ≅ AffineSpace idx X')
-    (gmap : pullback g₀ (Spec.map (CommRingCat.ofHom (algebraMap A Q))) ⟶ pullback
-      (Spec.map (CommRingCat.ofHom (algebraMap A Γ(X', ⊤))) :
-        Spec (.of Γ(X', ⊤)) ⟶ Spec (.of A))
-      (Spec.map (CommRingCat.ofHom (algebraMap A Q))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Q))))
+    (eAffineBase : AlgebraicGeometry.AffineSpace idx (AlgebraicGeometry.Spec (.of Γ(X', ⊤))) ≅ AlgebraicGeometry.AffineSpace idx X')
+    (gmap : pullback g₀ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Q))) ⟶ pullback
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Γ(X', ⊤))) :
+        AlgebraicGeometry.Spec (.of Γ(X', ⊤)) ⟶ AlgebraicGeometry.Spec (.of A))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Q))))
     (hgmapIso : IsIso gmap)
     (hgmapfst : gmap ≫ pullback.fst
-        (Spec.map (CommRingCat.ofHom (algebraMap A Γ(X', ⊤))))
-        (Spec.map (CommRingCat.ofHom (algebraMap A Q))) =
-      pullback.fst g₀ (Spec.map (CommRingCat.ofHom (algebraMap A Q))) ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Γ(X', ⊤))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Q))) =
+      pullback.fst g₀ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Q))) ≫
         X'.isoSpec.hom)
-    (hAffineBaseOver : eAffineBase.hom ≫ (AffineSpace idx X' ↘ X') =
-      (AffineSpace idx (Spec (.of Γ(X', ⊤))) ↘ Spec (.of Γ(X', ⊤))) ≫
+    (hAffineBaseOver : eAffineBase.hom ≫ (AlgebraicGeometry.AffineSpace idx X' ↘ X') =
+      (AlgebraicGeometry.AffineSpace idx (AlgebraicGeometry.Spec (.of Γ(X', ⊤))) ↘ AlgebraicGeometry.Spec (.of Γ(X', ⊤))) ≫
         X'.isoSpec.inv)
     (heOpen : eOpen.hom ≫
-      pullback.fst g₀ (Spec.map (CommRingCat.ofHom (algebraMap A Q))) =
+      pullback.fst g₀ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Q))) =
         pullback.fst g f) :
-    ∃ e : pullback g f ≅ AffineSpace idx X',
-      e.hom ≫ (AffineSpace idx X' ↘ X') = pullback.fst g f := by
-  let q : Spec (.of Q) ⟶ Spec (.of A) :=
-    Spec.map (CommRingCat.ofHom (algebraMap A Q))
-  let eSpec : pullback g₀ q ≅ Spec (.of (Γ(X', ⊤) ⊗[A] Q)) :=
-    asIso gmap ≪≫ pullbackSpecIso A Γ(X', ⊤) Q
-  let eTotal : pullback g f ≅ AffineSpace idx X' :=
+    ∃ e : pullback g f ≅ AlgebraicGeometry.AffineSpace idx X',
+      e.hom ≫ (AlgebraicGeometry.AffineSpace idx X' ↘ X') = pullback.fst g f := by
+  let q : AlgebraicGeometry.Spec (.of Q) ⟶ AlgebraicGeometry.Spec (.of A) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Q))
+  let eSpec : pullback g₀ q ≅ AlgebraicGeometry.Spec (.of (Γ(X', ⊤) ⊗[A] Q)) :=
+    asIso gmap ≪≫ AlgebraicGeometry.pullbackSpecIso A Γ(X', ⊤) Q
+  let eTotal : pullback g f ≅ AlgebraicGeometry.AffineSpace idx X' :=
     eOpen ≪≫ eSpec ≪≫
-      Scheme.Spec.mapIso ePoly.symm.toRingEquiv.toCommRingCatIso.op ≪≫
-      (AffineSpace.SpecIso idx (.of Γ(X', ⊤))).symm ≪≫ eAffineBase
+      AlgebraicGeometry.Scheme.Spec.mapIso ePoly.symm.toRingEquiv.toCommRingCatIso.op ≪≫
+      (AlgebraicGeometry.AffineSpace.SpecIso idx (.of Γ(X', ⊤))).symm ≪≫ eAffineBase
   have hcoeff' :
       CommRingCat.ofHom
           (MvPolynomial.C : Γ(X', ⊤) →+* MvPolynomial idx Γ(X', ⊤)) ≫
@@ -357,30 +359,30 @@ private lemma exists_iso_affineSpace_of_baseChange
     rw [AlgEquiv.commutes]
     rfl
   have hSpecBase :
-      (AffineSpace.SpecIso idx (CommRingCat.of Γ(X', ⊤))).inv ≫
-        (AffineSpace idx (Spec (.of Γ(X', ⊤))) ↘ Spec (.of Γ(X', ⊤))) =
-      Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.AffineSpace.SpecIso idx (CommRingCat.of Γ(X', ⊤))).inv ≫
+        (AlgebraicGeometry.AffineSpace idx (AlgebraicGeometry.Spec (.of Γ(X', ⊤))) ↘ AlgebraicGeometry.Spec (.of Γ(X', ⊤))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (MvPolynomial.C : Γ(X', ⊤) →+* MvPolynomial idx Γ(X', ⊤))) :=
-    AffineSpace.SpecIso_inv_over (CommRingCat.of Γ(X', ⊤))
+    AlgebraicGeometry.AffineSpace.SpecIso_inv_over (CommRingCat.of Γ(X', ⊤))
   have hSpecBase' := hSpecBase =≫ X'.isoSpec.inv
   have hPolyCoeff :
-      Spec.map ePoly.symm.toRingEquiv.toCommRingCatIso.hom.op.unop ≫
-        Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map ePoly.symm.toRingEquiv.toCommRingCatIso.hom.op.unop ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (MvPolynomial.C : Γ(X', ⊤) →+* MvPolynomial idx Γ(X', ⊤))) =
-      Spec.map (CommRingCat.ofHom (algebraMap Γ(X', ⊤)
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X', ⊤)
         (Γ(X', ⊤) ⊗[A] Q))) := by
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     simpa only [Quiver.Hom.unop_op] using
-      congrArg (fun f : CommRingCat.Hom _ _ => Spec.map f) hcoeff'
+      congrArg (fun f : CommRingCat.Hom _ _ => AlgebraicGeometry.Spec.map f) hcoeff'
   have hPolyCoeff'' := hPolyCoeff =≫ X'.isoSpec.inv
-  have hPBBase := pullbackSpecIso_hom_fst' A Γ(X', ⊤) Q =≫ X'.isoSpec.inv
+  have hPBBase := AlgebraicGeometry.pullbackSpecIso_hom_fst' A Γ(X', ⊤) Q =≫ X'.isoSpec.inv
   have hgmapfst' := hgmapfst =≫ X'.isoSpec.inv
   simp only [RingEquiv.toCommRingCatIso_hom, Category.assoc]
     at hSpecBase' hPolyCoeff'' hPBBase hgmapfst'
   refine ⟨eTotal, ?_⟩
   simp only [eTotal, eSpec, Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom,
     RingEquiv.toCommRingCatIso_hom,
-    Iso.symm_hom, Scheme.Spec_map, asIso_hom, Category.assoc]
+    Iso.symm_hom, AlgebraicGeometry.Scheme.Spec_map, asIso_hom, Category.assoc]
   rw [hAffineBaseOver, hSpecBase', hPolyCoeff'', hPBBase, hgmapfst']
   simpa only [X'.isoSpec.hom_inv_id, Category.comp_id] using heOpen
 
@@ -388,19 +390,19 @@ private lemma exists_iso_affineSpace_of_baseChange
 scheme `T` and a morphism `T ⟶ X` such that for every morphism `X' ⟶ X` with `X'` affine the
 fibre product `X' ×_X T` is isomorphic to affine `n`-space over `X'`, as a scheme over `X'`. -/
 @[stacks 0F82]
-theorem exists_affine_pullback_iso_affineSpace (X : Scheme.{u}) [X.IsQuasiAffine] :
-    ∃ (n : ℕ) (T : Scheme.{u}), IsAffine T ∧
-      ∃ f : T ⟶ X, ∀ (X' : Scheme.{u}) (_ : IsAffine X') (g : X' ⟶ X),
+theorem exists_affine_pullback_iso_affineSpace (X : AlgebraicGeometry.Scheme.{u}) [X.IsQuasiAffine] :
+    ∃ (n : ℕ) (T : AlgebraicGeometry.Scheme.{u}), AlgebraicGeometry.IsAffine T ∧
+      ∃ f : T ⟶ X, ∀ (X' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine X') (g : X' ⟶ X),
         Nonempty (Over.mk (pullback.fst g f) ≅
-          Over.mk (AffineSpace.over (ULift.{u} (Fin n)) X').hom) := by
+          Over.mk (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) X').hom) := by
   classical
   obtain ⟨n, s, hs, hcover⟩ := exists_basicOpen_finite_cover_range_toSpecΓ X
   let A : Type u := ↑(Γ(X, ⊤))
   let P := MvPolynomial (Option (Fin n)) A
   let I : Ideal P := Ideal.span {∑ i, MvPolynomial.C (s i) * MvPolynomial.X (some i) - 1}
   let Q := P ⧸ I
-  let T : Scheme.{u} := Spec (.of Q)
-  let q : T ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom (algebraMap A Q))
+  let T : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of Q)
+  let q : T ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Q))
   have hqsum : ∑ i, algebraMap A Q (s i) *
       Ideal.Quotient.mk I (MvPolynomial.X (some i)) = 1 :=
     quotient_hyperplane_eq_one s
@@ -419,27 +421,27 @@ theorem exists_affine_pullback_iso_affineSpace (X : Scheme.{u}) [X.IsQuasiAffine
     change PrimeSpectrum.comap (algebraMap A Q) x' ∈ PrimeSpectrum.basicOpen (s i)
     rwa [PrimeSpectrum.mem_basicOpen, PrimeSpectrum.comap_asIdeal, Ideal.mem_comap]
   have hqrange : Set.range q ⊆ Set.range X.toSpecΓ := hqopens.trans (Set.iUnion_subset hs)
-  let f : T ⟶ X := IsOpenImmersion.lift X.toSpecΓ q hqrange
+  let f : T ⟶ X := AlgebraicGeometry.IsOpenImmersion.lift X.toSpecΓ q hqrange
   refine ⟨n, T, inferInstance, f, fun X' _ g => ?_⟩
-  let g₀ : X' ⟶ Spec (.of A) := g ≫ X.toSpecΓ
+  let g₀ : X' ⟶ AlgebraicGeometry.Spec (.of A) := g ≫ X.toSpecΓ
   let β : CommRingCat.of A ⟶ CommRingCat.of Γ(X', ⊤) :=
-    (Scheme.ΓSpecIso (.of A)).inv ≫ g₀.appTop
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ g₀.appTop
   let : Algebra A Γ(X', ⊤) := β.hom.toAlgebra
-  have hβspec : Spec.map β = X'.isoSpec.inv ≫ g₀ := by
+  have hβspec : AlgebraicGeometry.Spec.map β = X'.isoSpec.inv ≫ g₀ := by
     calc
-      Spec.map β = Spec.map g₀.appTop ≫
-          Spec.map (Scheme.ΓSpecIso (.of A)).inv := by
-        simp [β, ← Spec.map_comp]
-      _ = Spec.map g₀.appTop ≫ (Spec (.of A)).isoSpec.inv := by
-        rw [Scheme.isoSpec_Spec_inv]
-      _ = X'.isoSpec.inv ≫ g₀ := Scheme.isoSpec_inv_naturality g₀
-  have hβrange : Set.range (Spec.map β) ⊆
+      AlgebraicGeometry.Spec.map β = AlgebraicGeometry.Spec.map g₀.appTop ≫
+          AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv := by
+        simp [β, ← AlgebraicGeometry.Spec.map_comp]
+      _ = AlgebraicGeometry.Spec.map g₀.appTop ≫ (AlgebraicGeometry.Spec (.of A)).isoSpec.inv := by
+        rw [AlgebraicGeometry.Scheme.isoSpec_Spec_inv]
+      _ = X'.isoSpec.inv ≫ g₀ := AlgebraicGeometry.Scheme.isoSpec_inv_naturality g₀
+  have hβrange : Set.range (AlgebraicGeometry.Spec.map β) ⊆
       (Set.range X.toSpecΓ : Set (PrimeSpectrum A)) := by
     rw [hβspec]
     rintro y ⟨z, rfl⟩
     exact ⟨g (X'.isoSpec.inv z), rfl⟩
   obtain ⟨a, ha⟩ := exists_unit_coefficients_of_specMap_range s (hβrange.trans hcover)
-  have hfq : f ≫ X.toSpecΓ = q := IsOpenImmersion.lift_fac X.toSpecΓ q hqrange
+  have hfq : f ≫ X.toSpecΓ = q := AlgebraicGeometry.IsOpenImmersion.lift_fac X.toSpecΓ q hqrange
   have hopen : pullback.fst g f ≫ g₀ = pullback.snd g f ≫ q := by
     calc
       pullback.fst g f ≫ g₀ = (pullback.fst g f ≫ g) ≫ X.toSpecΓ := by
@@ -466,24 +468,25 @@ theorem exists_affine_pullback_iso_affineSpace (X : Scheme.{u}) [X.IsQuasiAffine
       inv_hom_id := by apply pullback.hom_ext <;>
         simp only [Category.assoc, gcomp, gcompInv, pullback.lift_fst,
           pullback.lift_snd, Category.id_comp] }
-  let gspec : Spec (.of Γ(X', ⊤)) ⟶ Spec (.of A) :=
-    Spec.map (CommRingCat.ofHom (algebraMap A Γ(X', ⊤)))
+  let gspec : AlgebraicGeometry.Spec (.of Γ(X', ⊤)) ⟶ AlgebraicGeometry.Spec (.of A) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Γ(X', ⊤)))
   have hgspec : g₀ = X'.isoSpec.hom ≫ gspec := by
-    rw [show gspec = Spec.map β from rfl, hβspec, Iso.hom_inv_id_assoc]
+    rw [show gspec = AlgebraicGeometry.Spec.map β from rfl, hβspec, Iso.hom_inv_id_assoc]
   let gmap : pullback g₀ q ⟶ pullback gspec q :=
-    pullback.map g₀ q gspec q X'.isoSpec.hom (𝟙 T) (𝟙 (Spec (.of A))) hgspec (by simp)
+    pullback.map g₀ q gspec q X'.isoSpec.hom (𝟙 T) (𝟙 (AlgebraicGeometry.Spec (.of A))) hgspec (by simp)
   have hgmapIso : IsIso gmap :=
     pullback.map_isIso g₀ q gspec q X'.isoSpec.hom
-      (𝟙 T) (𝟙 (Spec (.of A))) hgspec (by simp)
+      (𝟙 T) (𝟙 (AlgebraicGeometry.Spec (.of A))) hgspec (by simp)
   let idx := ULift.{u} (Fin n)
-  let eAffineBase : AffineSpace idx (Spec (.of Γ(X', ⊤))) ≅ AffineSpace idx X' :=
-    (AffineSpace.functor.obj (.op idx)).mapIso X'.isoSpec.symm
+  let eAffineBase : AlgebraicGeometry.AffineSpace idx (AlgebraicGeometry.Spec (.of Γ(X', ⊤))) ≅ AlgebraicGeometry.AffineSpace idx X' :=
+    (AlgebraicGeometry.AffineSpace.functor.obj (.op idx)).mapIso X'.isoSpec.symm
   obtain ⟨eTotal, hOver⟩ := exists_iso_affineSpace_of_baseChange idx f g g₀
     (baseChangeHyperplaneEquivULift s a ha) eOpen eAffineBase gmap hgmapIso
     (by dsimp [gmap, pullback.map]; exact pullback.lift_fst _ _ _)
-    (AffineSpace.map_over X'.isoSpec.inv) (pullback.lift_fst _ _ _)
+    (AlgebraicGeometry.AffineSpace.map_over X'.isoSpec.inv) (pullback.lift_fst _ _ _)
   exact ⟨Over.isoMk eTotal hOver⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

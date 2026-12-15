@@ -26,24 +26,26 @@ Stacks 073M, whose direct image is restriction along the functor `u_F : F_étale
 * [Stacks Project, Tag 075N](https://stacks.math.columbia.edu/tag/075N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 attribute [local instance] hasSheafCompose_forget_ringCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (hp : p.IsFiberedInGroupoids) (hF : IsAlgebraicSpace B S hS F)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hF : IsAlgebraicSpace B S hS F)
   (e : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 /-- The direct image of `π_F`, restriction of sheaves of sets to the small étale site of `F`,
 preserves epimorphisms. -/
@@ -96,3 +98,4 @@ theorem exactFunctor_pushforwardModules_projectionRingedToposHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

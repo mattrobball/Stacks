@@ -50,15 +50,17 @@ coins no notion, and it is stated over this library's own vocabulary.
 * [Stacks Project, Tag 05W0](https://stacks.math.columbia.edu/tag/05W0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 05W0, the global consequence.** An unramified morphism of algebraic spaces over `S`
 is locally quasi-finite: on every commuting square of étale scheme charts the induced scheme
@@ -77,3 +79,4 @@ theorem isLocallyQuasiFinite_of_isUnramified {X Y : (BigFppfOver B S hS)ᵒᵖ �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

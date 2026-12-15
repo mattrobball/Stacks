@@ -38,16 +38,18 @@ the section `gradedSymbol a` of `Lⁿ⁺¹` vanishes at `x'`**, i.e. when its ge
 * `AlgebraicGeometry.Scheme.IdealSheafData.germ_gradedSymbol_mem_maximalSmul_iff`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite Stacks.Divisors
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite Stacks.Divisors
 open scoped Stacks.ModuleStalk
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The stalk of an ideal sheaf with a local generator -/
 
@@ -177,14 +179,14 @@ open RingedSpaceModuleAdjunction Stacks.NonvanishingPullback in
 /-- **[Stacks, Tag 0H78] over an open.** For a morphism of schemes `i : X' ⟶ X`, an
 `𝒪_X`-module `M`, a section `y` of `M` over an open `V` and a point `x'` of `X'` over `V`, the
 pullback-unit section `i^* y` vanishes at `x'` exactly when `y` vanishes at `i x'`. -/
-public theorem germ_pullbackUnit_mem_maximalSmul_iff {X' : Scheme.{u}} (i : X' ⟶ X)
+public theorem germ_pullbackUnit_mem_maximalSmul_iff {X' : AlgebraicGeometry.Scheme.{u}} (i : X' ⟶ X)
     (M : X.Modules) (V : X.Opens) (y : M.val.obj (op V)) (x' : X') (hx : i.base x' ∈ V) :
-    (((Scheme.Modules.pullback i).obj M).presheaf.germ (i ⁻¹ᵁ V) x' hx).hom
+    (((AlgebraicGeometry.Scheme.Modules.pullback i).obj M).presheaf.germ (i ⁻¹ᵁ V) x' hx).hom
         (Stacks.RingedSpace.pullbackUnit i.toLRSHom.toShHom M (op V) y) ∈
-        Stacks.ModuleStalk.maximalSmul ((Scheme.Modules.pullback i).obj M) x' ↔
+        Stacks.ModuleStalk.maximalSmul ((AlgebraicGeometry.Scheme.Modules.pullback i).obj M) x' ↔
       (M.presheaf.germ V (i.base x') hx).hom y ∈ Stacks.ModuleStalk.maximalSmul M (i.base x') := by
   refine (Iff.trans ?_ (mem_maximalSmul_iff M (i.base x') _).symm)
-  refine Iff.trans (mem_maximalSmul_iff ((Scheme.Modules.pullback i).obj M) x' _) ?_
+  refine Iff.trans (mem_maximalSmul_iff ((AlgebraicGeometry.Scheme.Modules.pullback i).obj M) x' _) ?_
   refine Iff.trans ?_ (mem_maximalIdeal_smul_iff_one_tmul
       (instAlg := Stacks.PullbackTensorIso.commStalkAlgebra i.toLRSHom.toShHom x')
       (instLoc := isLocalHom_commStalkRingMap i x')
@@ -211,10 +213,10 @@ public instance (V : X.Opens) (x : X) (hx : x ∈ V) : (chartPrime V x hx).IsPri
 public theorem ideal_le_chartPrime (D : X.IdealSheafData) (V : X.affineOpens) {x : X}
     (hx : x ∈ V.val) (hxD : x ∈ D.support) : D.ideal V ≤ chartPrime V.val x hx := by
   intro f hf
-  have hz := (mem_support_iff_of_mem hx).1 hxD
-  rw [Scheme.mem_zeroLocus_iff] at hz
+  have hz := (AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem hx).1 hxD
+  rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at hz
   have hnu := hz f hf
-  rw [Scheme.mem_basicOpen _ _ _ hx] at hnu
+  rw [AlgebraicGeometry.Scheme.mem_basicOpen _ _ _ hx] at hnu
   exact (IsLocalRing.mem_maximalIdeal _).2 hnu
 
 variable {D : X.IdealSheafData} {V : X.affineOpens} {t : Γ(X, V.val)}
@@ -222,7 +224,7 @@ variable {D : X.IdealSheafData} {V : X.affineOpens} {t : Γ(X, V.val)}
 /-- A point of `C = V(D)` maps into the support of `D`. -/
 public theorem subschemeι_mem_support (x' : D.subscheme) : D.subschemeι.base x' ∈ D.support := by
   have h : D.subschemeι.base x' ∈ Set.range D.subschemeι.base := ⟨x', rfl⟩
-  rwa [range_subschemeι] at h
+  rwa [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι] at h
 
 /-- **The value at a point of `C` of an element of `Fₙ₊₁` vanishes exactly when the section of
 `Lⁿ⁺¹` it represents vanishes there.** For `a` (necessarily in `Fₙ₊₁`) with symbol
@@ -234,12 +236,12 @@ public theorem germ_mem_maximalSmul_iff_chartPointValue_eq_zero [IsEffectiveCart
     (hx : D.subschemeι.base x' ∈ V.val) (n : ℕ) {a : formalNeighborhoodRing D}
     (σ : conormalPowSections D n)
     (hσ : gradedSectionsHom D n σ = formalNeighborhoodProjection D (n + 1) a) :
-    (((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))).presheaf.Γgerm
+    (((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))).presheaf.Γgerm
         x').hom σ ∈ Stacks.ModuleStalk.maximalSmul
-          ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))) x' ↔
+          ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))) x' ↔
       chartPointValue D V t (ideal_le_chartPrime D V hx (subschemeι_mem_support x')) (n + 1) a =
         0 := by
-  set L := (Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))
+  set L := (AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))
   obtain ⟨y, hy⟩ := exists_pullbackUnit_eq D (D ^ (n + 1)) V.val V.property
     (L.val.map (homOfLE le_top).op σ)
   have hJ : (D ^ (n + 1)).ideal V = Ideal.span {t ^ (n + 1)} := by
@@ -272,3 +274,4 @@ public theorem germ_mem_maximalSmul_iff_chartPointValue_eq_zero [IsEffectiveCart
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

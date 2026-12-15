@@ -43,8 +43,8 @@ The proof is the source's. `X` is quasi-compact (it carries an ample invertible 
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -69,7 +69,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w})
   (h𝒪 : Presheaf.IsSheaf J (structureRingPresheaf 𝒪))
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {F F' : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)} (G : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+  {F F' : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)} (G : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
 
 end Site
 
@@ -114,11 +114,11 @@ theorem homTensorPowModuleNegOfUnitHom_comp {F F' : X.Modules} (p : ℤ)
     homTensorPowModuleNegOfUnitHom L F p g ≫ π =
       homTensorPowModuleNegOfUnitHom L F' p (g ≫ π ▷ tensorPowModule X L p) := by
   have key : (α_ F (tensorPowModule X L p) (tensorPowModule X L (-p))).hom ≫
-      F ◁ (SheafOfModules.tensorPowMulNegIso X.presheaf
+      F ◁ (AlgebraicGeometry.SheafOfModules.tensorPowMulNegIso X.presheaf
         (Stacks.AmpleGlobalGeneration.sheafCondition X) L p).hom ≫ (ρ_ F).hom ≫ π =
       (π ▷ tensorPowModule X L p) ▷ tensorPowModule X L (-p) ≫
         (α_ F' (tensorPowModule X L p) (tensorPowModule X L (-p))).hom ≫
-          F' ◁ (SheafOfModules.tensorPowMulNegIso X.presheaf
+          F' ◁ (AlgebraicGeometry.SheafOfModules.tensorPowMulNegIso X.presheaf
             (Stacks.AmpleGlobalGeneration.sheafCondition X) L p).hom ≫ (ρ_ F').hom := by
     rw [associator_naturality_left_assoc]
     exact whisker_eq _ (whiskerLeft_comp_rightUnitor_hom_comp _ π)

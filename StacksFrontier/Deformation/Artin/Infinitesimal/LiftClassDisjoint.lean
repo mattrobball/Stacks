@@ -17,28 +17,29 @@ two distinct members are void.
 * `Deformation.Artin.LiftClassSheaf.LiftClassPresheaf.existsUnique_of_isDisjointCover`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Functor Opposite
 
 namespace Deformation.Artin.LiftClassSheaf
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
-  {U U' : BigAffineFppf B S hS} {i : U ⟶ U'} {x : 𝒳.val.val.obj}
-  {hx : 𝒳.val.val.p.obj x = (BigAffineFppf.inclusion B S hS).obj U}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS}
+  {U U' : AlgebraicGeometry.BigAffineFppf B S hS} {i : U ⟶ U'} {x : 𝒳.val.val.obj}
+  {hx : 𝒳.val.val.p.obj x = (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj U}
 
 open InfinitesimalLift
 
 /-- The square comparing two restrictions along a morphism of `Over U'` is cartesian. -/
 theorem isPullback_baseMap {W₁ W₂ : Over U'} (r₁ : Restriction B S hS 𝒳 i x hx W₁)
     (r₂ : Restriction B S hS 𝒳 i x hx W₂) (g : W₂ ⟶ W₁) :
-    IsPullback ((BigAffineFppf.inclusion B S hS).map (baseMap r₁ r₂ g))
-      ((BigAffineFppf.inclusion B S hS).map r₂.toCover)
-      ((BigAffineFppf.inclusion B S hS).map r₁.toCover)
-      ((BigAffineFppf.inclusion B S hS).map g.left) := by
+    IsPullback ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map (baseMap r₁ r₂ g))
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map r₂.toCover)
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map r₁.toCover)
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map g.left) := by
   refine IsPullback.of_right ?_ (by rw [← Functor.map_comp, ← Functor.map_comp, baseMap_toCover])
     r₁.isPullback
   rw [← Functor.map_comp, ← Functor.map_comp, baseMap_toDef, Over.w g]
@@ -52,9 +53,9 @@ variable (P : LiftClassPresheaf B S hS 𝒳 i x hx)
 `F(W) ⟶ ∏ F(W_j)` is bijective. -/
 theorem existsUnique_of_isDisjointCover {E : Over U'} {I : Type w} (E' : I → Over U')
     (ε : ∀ j, E' j ⟶ E)
-    (hdc : IsDisjointCover (BigFppfOver.topology B S hS)
-      (fun j ↦ (BigAffineFppf.inclusion B S hS).obj (E' j).left)
-      (fun j ↦ (BigAffineFppf.inclusion B S hS).map (ε j).left))
+    (hdc : CategoryTheory.Functor.IsDisjointCover (AlgebraicGeometry.BigFppfOver.topology B S hS)
+      (fun j ↦ (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj (E' j).left)
+      (fun j ↦ (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map (ε j).left))
     (s : ∀ j, P.presheaf.obj (op (E' j))) :
     ∃! t : P.presheaf.obj (op E), ∀ j, P.presheaf.map (ε j).op t = s j := by
   obtain ⟨_, ⟨_, hst⟩, _⟩ := 𝒳.property
@@ -62,32 +63,32 @@ theorem existsUnique_of_isDisjointCover {E : Over U'} {I : Type w} (E' : I → O
   let r := Classical.choice (P.nonempty_restriction E)
   let r' : ∀ j, Restriction B S hS 𝒳 i x hx (E' j) := fun j ↦
     Classical.choice (P.nonempty_restriction (E' j))
-  have hdcT := hdc.of_isPullback ((BigAffineFppf.inclusion B S hS).map r.toCover)
-    (fun j ↦ (BigAffineFppf.inclusion B S hS).map (baseMap r (r' j) (ε j)))
-    (fun j ↦ (BigAffineFppf.inclusion B S hS).map (r' j).toCover)
+  have hdcT := hdc.of_isPullback ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map r.toCover)
+    (fun j ↦ (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map (baseMap r (r' j) (ε j)))
+    (fun j ↦ (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map (r' j).toCover)
     (fun j ↦ isPullback_baseMap r (r' j) (ε j))
   have hdisj := fun j j' (hjj' : j ≠ j') ↦ hdc.2.2 j j' hjj' _ _ pullback.condition
-  have hrobj : 𝒳.val.val.p.obj r.obj = (BigAffineFppf.inclusion B S hS).obj r.base :=
-    IsHomLift.domain_eq _ ((BigAffineFppf.inclusion B S hS).map r.toDef) r.hom
+  have hrobj : 𝒳.val.val.p.obj r.obj = (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj r.base :=
+    IsHomLift.domain_eq _ ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map r.toDef) r.hom
   refine existsUnique_of_exists_of_unique ?_ ?_
   · -- existence: glue the lifted objects, then the arrows from the restriction of `x`
     choose l hl using fun j ↦ P.cls_surjective (r' j) (s j)
     obtain ⟨z, hz, ζ, hζ⟩ := hst.exists_glue_obj hdc.1 hdc.2.1 hdisj (fun j ↦ (l j).obj)
       (fun j ↦ obj_proj (l j))
     have hh : ∀ j, 𝒳.val.val.p.IsHomLift
-        ((BigAffineFppf.inclusion B S hS).map (baseMap r (r' j) (ε j)) ≫
-          (BigAffineFppf.inclusion B S hS).map r.toCover) ((l j).hom ≫ ζ j) := fun j ↦ by
+        ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map (baseMap r (r' j) (ε j)) ≫
+          (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map r.toCover) ((l j).hom ≫ ζ j) := fun j ↦ by
       have := hζ j
-      have : 𝒳.val.val.p.IsHomLift ((BigAffineFppf.inclusion B S hS).map (r' j).toCover ≫
-          (BigAffineFppf.inclusion B S hS).map (ε j).left) ((l j).hom ≫ ζ j) := inferInstance
-      have e : (BigAffineFppf.inclusion B S hS).map (r' j).toCover ≫
-          (BigAffineFppf.inclusion B S hS).map (ε j).left =
-          (BigAffineFppf.inclusion B S hS).map (baseMap r (r' j) (ε j)) ≫
-            (BigAffineFppf.inclusion B S hS).map r.toCover := by
+      have : 𝒳.val.val.p.IsHomLift ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map (r' j).toCover ≫
+          (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map (ε j).left) ((l j).hom ≫ ζ j) := inferInstance
+      have e : (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map (r' j).toCover ≫
+          (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map (ε j).left =
+          (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map (baseMap r (r' j) (ε j)) ≫
+            (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map r.toCover := by
         rw [← Functor.map_comp, ← Functor.map_comp, baseMap_toCover]
       exact isHomLift_of_eq' e ((l j).hom ≫ ζ j)
     obtain ⟨v, ⟨hvl, hvw⟩, -⟩ := hst.existsUnique_glue_hom_over hdcT hrobj hz
-      ((BigAffineFppf.inclusion B S hS).map r.toCover) (fun j ↦ (r' j).obj)
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map r.toCover) (fun j ↦ (r' j).obj)
       (fun j ↦ restrictionMap r (r' j) (ε j)) (fun j ↦ inferInstance)
       (fun j ↦ (l j).hom ≫ ζ j) hh
     have := hvl
@@ -113,15 +114,15 @@ theorem existsUnique_of_isDisjointCover {E : Over U'} {I : Type w} (E' : I → O
       rw [← P.cls_eq_iff, hcls, hcls, ht₁, ht₂]
     choose θ hθI hθl hθw using hiso
     have hα : ∀ (L : InfinitesimalLift B S hS 𝒳 i x hx r) j,
-        𝒳.val.val.p.IsHomLift ((BigAffineFppf.inclusion B S hS).map (ε j).left)
+        𝒳.val.val.p.IsHomLift ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map (ε j).left)
           (IsPreFibered.pullbackMap (obj_proj L)
-            ((BigAffineFppf.inclusion B S hS).map (ε j).left)) := fun L j ↦ inferInstance
+            ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map (ε j).left)) := fun L j ↦ inferInstance
     obtain ⟨Θ, ⟨hΘl, hΘw⟩, -⟩ := hst.existsUnique_glue_hom hdc.1 hdc.2.1 hdisj (obj_proj L₁)
       (obj_proj L₂) (fun j ↦ (baseChange (r' j) (ε j) L₁).obj)
       (fun j ↦ (baseChange (r' j) (ε j) L₂).obj) _ _ (hα L₁) (hα L₂) θ hθl
     have := hΘl
     obtain ⟨_, -, huniq⟩ := hst.existsUnique_glue_hom_over hdcT hrobj (obj_proj L₂)
-      ((BigAffineFppf.inclusion B S hS).map r.toCover) (fun j ↦ (r' j).obj)
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map r.toCover) (fun j ↦ (r' j).obj)
       (fun j ↦ restrictionMap r (r' j) (ε j)) (fun j ↦ inferInstance)
       (fun j ↦ restrictionMap r (r' j) (ε j) ≫ L₂.hom) fun j ↦ inferInstance
     have hw : L₁.hom ≫ Θ = L₂.hom := by
@@ -130,13 +131,14 @@ theorem existsUnique_of_isDisjointCover {E : Over U'} {I : Type w} (E' : I → O
         (Category.assoc _ _ _)).trans
           (congrArg (fun t ↦ (baseChange (r' j) (ε j) L₁).hom ≫ t) (hΘw j))).trans
         ((reassoc_of% (hθw j)) _ |>.trans (baseChange_hom_comp _ _ _))
-    have := hp.isStronglyCartesian_homLift (𝟙 ((BigAffineFppf.inclusion B S hS).obj E.left)) Θ
+    have := hp.isStronglyCartesian_homLift (𝟙 ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj E.left)) Θ
     exact (P.cls_eq_iff r L₁ L₂).2
       ⟨Θ, IsStronglyCartesian.isIso_of_base_isIso (p := 𝒳.val.val.p)
-        (f := 𝟙 ((BigAffineFppf.inclusion B S hS).obj E.left)) Θ, hΘl, hw⟩
+        (f := 𝟙 ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj E.left)) Θ, hΘl, hw⟩
 
 end LiftClassPresheaf
 
 end Deformation.Artin.LiftClassSheaf
 
 end
+end Stacks

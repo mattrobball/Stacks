@@ -69,15 +69,17 @@ The module universe is the universe `u` of the structure rings, which is the onl
 * [Stacks Project, Tag 02KG](https://stacks.math.columbia.edu/tag/02KG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The first assertion of Stacks 07U8 for a target represented by a scheme of the site**, as
 a proposition: for every affine morphism `f : X ⟶ V` of algebraic spaces whose target is the
@@ -89,8 +91,8 @@ Stacks 02KG. -/
 def SchemeTargetAffinePushforwardQuasicoherent : Prop :=
   ∀ (V : BigFppfOver B S hS) {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace V),
     IsAffineHom B S hS f.hom →
-      ∀ F : Modules.{u, u} B S hS X.obj X.property, F.IsQuasicoherentOnSite →
-        ((modulePushforward B S hS f).obj F).IsQuasicoherentOnSite
+      ∀ F : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite F) →
+        (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj F))
 
 /-- **Stacks 07U8, the quasi-coherence of the direct image.** Let `f : X ⟶ Y` be an affine
 morphism of algebraic spaces over `S` and let `F` be a quasi-coherent `𝒪_X`-module. Then the
@@ -105,8 +107,8 @@ represented by a scheme of the site, which is the hypothesis h"]
 theorem isQuasicoherentOnSite_modulePushforward_of_isAffineHom
     (h : SchemeTargetAffinePushforwardQuasicoherent B S hS)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
-    ((modulePushforward B S hS f).obj F).IsQuasicoherentOnSite := by
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj F)) := by
   rw [isQuasicoherentOnSite_iff_forall_chartModuleRestriction]
   intro U
   let c : schemeSpace ((SmallEtale.toOver B S hS Y.obj).obj U) ⟶ Y :=
@@ -120,12 +122,12 @@ theorem isQuasicoherentOnSite_modulePushforward_of_isAffineHom
   have hiEt : IsEtale B S hS i.hom := isEtale_of_isPullback B S hS f' i c f sq.flip hc
   have hf' : IsAffineHom B S hS f'.hom :=
     isAffineHom_of_isPullback ((IsPullback.of_hasPullback c.hom f.hom).flip) hf
-  have h1 : ((modulePushforward B S hS f').obj
-      ((etaleModulePullback B S hS i hiEt).obj F)).IsQuasicoherentOnSite :=
+  have h1 : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f').obj
+      ((etaleModulePullback B S hS i hiEt).obj F))) :=
     h ((SmallEtale.toOver B S hS Y.obj).obj U) f' hf' _
       (isQuasicoherentOnSite_etaleModulePullback B S hS i hiEt F hF)
-  have h2 : ((etaleModulePullback B S hS c hc).obj
-      ((modulePushforward B S hS f).obj F)).IsQuasicoherentOnSite :=
+  have h2 : (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS c hc).obj
+      ((modulePushforward B S hS f).obj F))) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((modulePushforwardEtaleBaseChangeIso B S hS i f' f c sq hc).app F) h1
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -138,11 +140,12 @@ the general one, so the hypothesis of
 strong as its conclusion. -/
 theorem schemeTargetAffinePushforwardQuasicoherent_of_isAffineHom
     (h : ∀ {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y), IsAffineHom B S hS f.hom →
-      ∀ F : Modules.{u, u} B S hS X.obj X.property, F.IsQuasicoherentOnSite →
-        ((modulePushforward B S hS f).obj F).IsQuasicoherentOnSite) :
+      ∀ F : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite F) →
+        (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj F))) :
     SchemeTargetAffinePushforwardQuasicoherent B S hS :=
   fun _ _ f hf F hF ↦ h f hf F hF
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

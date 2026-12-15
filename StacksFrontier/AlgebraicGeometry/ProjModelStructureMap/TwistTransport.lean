@@ -103,7 +103,7 @@ def pullbackProjModelIsoHomProjectiveTwistingSheafIso (d : ℤ) :
     (Scheme.Modules.pullback (projModelIso S n).hom).obj
         (Stacks.AlgebraicGeometry.ProjTwistFunctor.projectiveTwistingSheaf (R := S) n d) ≅
       (Scheme.Modules.pullback (projModelMap n (fromULiftInt S))).obj
-        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading (ULift.{u} ℤ) n) d) :=
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading (ULift.{u} ℤ) n) d) :=
   (Scheme.Modules.pullbackComp (projModelIso S n).hom
       (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n
         (Spec (CommRingCat.of S)))).app _ ≪≫
@@ -131,8 +131,8 @@ This is weaker than clause (3) of [Stacks, Tag 01N2], which asserts that the can
 is an isomorphism: it asks only that the two sheaves be isomorphic. -/
 def HasPolyTwistTransport : Prop :=
   ∀ d : ℤ, Nonempty ((Scheme.Modules.pullback (projModelMap n (fromULiftInt S))).obj
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading (ULift.{u} ℤ) n) d) ≅
-    ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading (ULift.{u} ℤ) n) d) ≅
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
 
 /-- **The two models' `𝒪(d)` correspond under the comparison of models**, given the transport
 along `Stacks.ProjectiveCohomology.projModelMap` in the degree concerned.
@@ -142,11 +142,11 @@ conclusion is the statement that the base-change model's twisting sheaf is the i
 the `Proj`-model one along `Stacks.ProjectiveCohomology.projModelIso`. -/
 theorem nonempty_projectiveTwistingSheaf_iso_pullback_projModelIso_inv (d : ℤ)
     (h : Nonempty ((Scheme.Modules.pullback (projModelMap n (fromULiftInt S))).obj
-        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading (ULift.{u} ℤ) n) d) ≅
-      ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)) :
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading (ULift.{u} ℤ) n) d) ≅
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)) :
     Nonempty (Stacks.AlgebraicGeometry.ProjTwistFunctor.projectiveTwistingSheaf (R := S) n d ≅
       (Scheme.Modules.pullback (projModelIso S n).inv).obj
-        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)) := by
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)) := by
   obtain ⟨e⟩ := h
   refine ⟨Iso.symm (((Scheme.Modules.pullback (projModelIso S n).inv).mapIso e.symm) ≪≫ ?_)⟩
   exact (Scheme.Modules.pullbackComp (projModelIso S n).inv

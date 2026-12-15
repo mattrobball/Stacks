@@ -66,11 +66,13 @@ families (`HasSchemeChartAt.of_hom`) and pulled back along arbitrary morphisms o
 * [Stacks Project, Tag 0D55](https://stacks.math.columbia.edu/tag/0D55)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -83,7 +85,7 @@ def HasSchemeChartAt (X : CurveFamily B hZ)
     (s : (BigFppfOver.toScheme B integerBase hZ).obj X.base) : Prop :=
   ∃ (U Z : BigFppfOver B integerBase hZ) (φ : U ⟶ X.base) (q : Z ⟶ U)
     (p : schemeSpace Z ⟶ X.total),
-    Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
       s ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
       IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap φ)
 
@@ -98,14 +100,14 @@ theorem HasSchemeChartAt.of_specializes {X : CurveFamily B hZ}
 /-- **Charts push forward along étale morphisms of families**: a chart of `Y` composed with an
 étale morphism of families `Y ⟶ X` is a chart of `X`. -/
 theorem HasSchemeChartAt.of_hom {X Y : CurveFamily B hZ} (g : Y ⟶ X)
-    (hg : Etale ((BigFppfOver.toScheme B integerBase hZ).map g.baseMap))
+    (hg : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map g.baseMap))
     {y : (BigFppfOver.toScheme B integerBase hZ).obj Y.base} (h : HasSchemeChartAt Y y) :
     HasSchemeChartAt X ((BigFppfOver.toScheme B integerBase hZ).map g.baseMap y) := by
   obtain ⟨U, Z, φ, q, p, het, ⟨u, rfl⟩, hpb⟩ := h
   refine ⟨U, Z, φ ≫ g.baseMap, q, p ≫ g.totalMap, ?_, ⟨u, ?_⟩, ?_⟩
   · rw [Functor.map_comp]
     infer_instance
-  · rw [Functor.map_comp, Scheme.Hom.comp_apply]
+  · rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
   · rw [schemeSpaceMap_comp]
     exact hpb.paste_horiz g.cartesian
 
@@ -127,12 +129,12 @@ theorem HasSchemeChartAt.of_hom_target {X X' : CurveFamily B hZ} (g : X ⟶ X')
       schemeSpaceMap (pullback.fst g.baseMap φ') ≫ schemeSpaceMap g.baseMap := by
     rw [← schemeSpaceMap_comp, ← schemeSpaceMap_comp, pullback.condition]
   have houter := (isPullback_schemeSpaceMap hpbZ).paste_horiz hpb
-  let p : schemeSpace (pullback q' (pullback.snd g.baseMap φ')) ⟶ X.total :=
+  let p : schemeSpace (Limits.pullback q' (pullback.snd g.baseMap φ')) ⟶ X.total :=
     g.cartesian.lift (schemeSpaceMap (pullback.fst q' (pullback.snd g.baseMap φ')) ≫ p')
       (schemeSpaceMap (pullback.snd q' (pullback.snd g.baseMap φ')) ≫
         schemeSpaceMap (pullback.fst g.baseMap φ'))
       (by rw [houter.w, hbot, Category.assoc])
-  refine ⟨pullback g.baseMap φ', pullback q' (pullback.snd g.baseMap φ'),
+  refine ⟨Limits.pullback g.baseMap φ', Limits.pullback q' (pullback.snd g.baseMap φ'),
     pullback.fst g.baseMap φ', pullback.snd q' (pullback.snd g.baseMap φ'), p, ?_, ⟨w, hw⟩, ?_⟩
   · exact MorphismProperty.of_isPullback (hpbU.map T).flip het
   · refine IsPullback.of_right ?_ (g.cartesian.lift_snd _ _ _) g.cartesian
@@ -162,7 +164,7 @@ theorem hasSchemeChartAt_of_isRepresentable (X : CurveFamily B hZ)
 points, so does every family: restrict to an affine open neighbourhood of the point, an open
 immersion being étale. -/
 theorem hasSchemeChartAt_of_isAffine
-    (h : ∀ X : CurveFamily B hZ, IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base) →
+    (h : ∀ X : CurveFamily B hZ, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base) →
       ∀ s, HasSchemeChartAt X s)
     (X : CurveFamily B hZ) (s : (BigFppfOver.toScheme B integerBase hZ).obj X.base) :
     HasSchemeChartAt X s := by
@@ -170,22 +172,22 @@ theorem hasSchemeChartAt_of_isAffine
     ((BigFppfOver.toScheme B integerBase hZ).obj X.base).isBasis_affineOpens
       |>.exists_subset_of_mem_open (Set.mem_univ s) isOpen_univ
   let Wo : BigFppfOver B integerBase hZ :=
-    Over.mk (⟨Scheme.Opens.ι W ≫ X.base.hom.hom⟩ :
-      B.obj (Scheme.size_lt_of_isOpenImmersion (Scheme.Opens.ι W) X.base.left.property) ⟶ B.obj hZ)
-  let j : Wo ⟶ X.base := Over.homMk ⟨Scheme.Opens.ι W⟩ rfl
+    Over.mk (⟨AlgebraicGeometry.Scheme.Opens.ι W ≫ X.base.hom.hom⟩ :
+      B.obj (Scheme.size_lt_of_isOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι W) X.base.left.property) ⟶ B.obj hZ)
+  let j : Wo ⟶ X.base := Over.homMk ⟨AlgebraicGeometry.Scheme.Opens.ι W⟩ rfl
   have hsq := IsPullback.of_hasPullback X.toBase (schemeSpaceMap j)
   exact (h (curveFamilyOfIsPullback X j _ _ hsq) hW ⟨s, hsW⟩).of_hom
-    (curveFamilyOfIsPullbackHom X j _ _ hsq) (inferInstanceAs (Etale (Scheme.Opens.ι W)))
+    (curveFamilyOfIsPullbackHom X j _ _ hsq) (inferInstanceAs (AlgebraicGeometry.Etale (AlgebraicGeometry.Scheme.Opens.ι W)))
 
 /-- **Reduction to a Noetherian affine base** (Stacks 0D55). A family of curves over an affine
 base is the base change of a family over a stage of the Noetherian approximation of the base,
 whose charts pull back. -/
 theorem hasSchemeChartAt_of_isNoetherian
     (h : ∀ X : CurveFamily B hZ,
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base) →
-      IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base) → ∀ s,
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base) →
+      AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base) → ∀ s,
       HasSchemeChartAt X s)
-    (X : CurveFamily B hZ) [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base)]
+    (X : CurveFamily B hZ) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base)]
     (s : (BigFppfOver.toScheme B integerBase hZ).obj X.base) : HasSchemeChartAt X s := by
   obtain ⟨i, ⟨Y, hY⟩, δ, -⟩ := descentObj_curvesProjectionOver
     (affineSiteStageDiagram B hZ X.base) (isLimit_affineSiteStageCone B hZ X.base)
@@ -213,14 +215,14 @@ family `Y₂`, over an affine base which is locally Noetherian being étale over
 an open neighbourhood `U'` of the point (P3). -/
 theorem hasSchemeChartAt_of_isClosed (hP2 : DivisorLiftAtClosedFibre B hZ)
     (hP3 : SchemeNearFibreOfGoodDivisors B hZ (IsGoodFibreDivisor B hZ))
-    (X : CurveFamily B hZ) (hX : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
-    (hXn : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
+    (X : CurveFamily B hZ) (hX : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
+    (hXn : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
     (s : (BigFppfOver.toScheme B integerBase hZ).obj X.base) (hs : IsClosed {s}) :
     HasSchemeChartAt X s := by
   let T := BigFppfOver.toScheme B integerBase hZ
   let P := X.residueFieldPoint s
-  have hPci : IsClosedImmersion (T.map P.value) :=
-    isClosed_singleton_iff_isClosedImmersion.1 hs
+  have hPci : AlgebraicGeometry.IsClosedImmersion (T.map P.value) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.1 hs
   obtain ⟨V, v, q, hq⟩ := exists_presentation_of_fieldValuedPoint X P
   obtain ⟨E₁, E₂, hE₁, hE₂, hf₁, hf₂, hdisj, hg₁, hg₂⟩ :=
     fibreGoodDivisorPair B hZ X P hPci V v q hq
@@ -244,8 +246,8 @@ theorem hasSchemeChartAt_of_isClosed (hP2 : DivisorLiftAtClosedFibre B hZ)
     change (D₁.val.preimage φ₂.totalMap.hom).preimage q₂ = _
     rw [← Subfunctor.preimage_comp, hq₂, hpre₁]
   -- the base of `Y₂` is locally Noetherian
-  have hn₂ : IsLocallyNoetherian (T.obj Y₂.base) :=
-    LocallyOfFiniteType.isLocallyNoetherian (T.map φ₂.baseMap ≫ T.map φ₁.baseMap)
+  have hn₂ : AlgebraicGeometry.IsLocallyNoetherian (T.obj Y₂.base) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (T.map φ₂.baseMap ≫ T.map φ₁.baseMap)
   obtain ⟨U', j, hj, ⟨t, ht⟩, hrep⟩ := hP3 Y₂ haff₂ hn₂ P₂ hci₂ V v q₂ hpb₂ D₁' D₂ E₁ E₂
     hrel₁' hrel₂ hpre₁' hpre₂ hdisj hg₁ hg₂
   have htj : t ≫ j = t₂ := by
@@ -257,14 +259,14 @@ theorem hasSchemeChartAt_of_isClosed (hP2 : DivisorLiftAtClosedFibre B hZ)
     (𝟙 _) (Category.id_comp _)
   let x : T.obj P.siteObject := (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum P.carrier)
   have hc := (((hasSchemeChartAt_of_isRepresentable _ h₃ (T.map t x)).of_hom
-    (curveFamilyOfIsPullbackHom Y₂ j _ _ hsq) (inferInstanceAs (Etale (T.map j)))).of_hom φ₂
+    (curveFamilyOfIsPullbackHom Y₂ j _ _ hsq) (inferInstanceAs (AlgebraicGeometry.Etale (T.map j)))).of_hom φ₂
     het₂).of_hom φ₁ het₁
   have hx : T.map (((t ≫ j) ≫ φ₂.baseMap) ≫ φ₁.baseMap) x = s := by
     have ht₂' : t₂ ≫ φ₂.baseMap = t₁ := ht₂
     rw [htj, ht₂', ht₁]
-    exact Scheme.fromSpecResidueField_apply _ _
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
   rw [← hx]
-  simp only [Functor.map_comp, Scheme.Hom.comp_apply]
+  simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact hc
 
 variable (B hZ) in
@@ -294,3 +296,4 @@ theorem hasEtaleLocalSchemeCharts : HasEtaleLocalSchemeCharts B hZ :=
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

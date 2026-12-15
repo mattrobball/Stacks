@@ -55,10 +55,11 @@ discrepancy invisible on flat objects, here concentrated over `𝔽₂`.  No `@[
 placed here.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.AssociatedModuleNotExact
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry.AssociatedModuleNotExact
   (specInt contains_specInt contains_specFTwo intToFTwo)
 
 universe u v w
@@ -69,7 +70,7 @@ section General
 
 /-- If `π ≫ ι` is multiplication by `2`, then `ι (π t) = t + t` on sections. -/
 private theorem app_comp_eq_add_self {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} {hp : p.IsFiberedInGroupoids}
+    {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
     {I : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp B.topology le_rfl)}
     {π : SheafOfModules.unit _ ⟶ I} {ι : I ⟶ SheafOfModules.unit _} (hπι : π ≫ ι = 𝟙 _ + 𝟙 _)
     (z : 𝒳ᵒᵖ) (t : (SheafOfModules.unit _).val.obj z) :
@@ -82,7 +83,7 @@ private theorem app_comp_eq_add_self {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS 
   exact this
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   [HasSheafify (associatedTopology B S hS p B.topology) AddCommGrpCat.{u}]
   [(associatedTopology B S hS p B.topology).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -128,7 +129,7 @@ theorem not_isQuasicoherentOnSite_of_factor_two
     (h2 : (2 : fibredSectionRing B S hS p y) = 0) (h10 : (1 : fibredSectionRing B S hS p y) ≠ 0)
     (hker : ∀ a : fibredSectionRing B S hS p x, fibredSectionRestrict g a = 0 → ∃ c, a = 2 * c)
     (hnzd : ∀ c : fibredSectionRing B S hS p x, 2 * c = 0 → c = 0) :
-    ¬ I.IsQuasicoherentOnSite := by
+    ¬ (SheafOfModules.IsQuasicoherentOnSite I) := by
   intro hI
   have hcart := isCartesianBetweenAffines_of_isQuasicoherentOnSite hp I hI g hx hy
   let := fibredSectionAlgebra (B := B) (S := S) (hS := hS) (p := p) g
@@ -312,7 +313,7 @@ theorem isAffine_specFTwoPt : IsAffine (((specIntStack.{u, u} B).val.val.p ⋙
 /-- **The image of `2 : 𝒪 ⟶ 𝒪` on the stack of `Spec ℤ`, formed as in an abelian category, is not
 quasi-coherent.** -/
 theorem not_isQuasicoherentOnSite_abelianImage_two :
-    ¬ (Abelian.image (twoMap B)).IsQuasicoherentOnSite :=
+    ¬ (SheafOfModules.IsQuasicoherentOnSite (Abelian.image (twoMap B))) :=
   have h := specInt_sideConditions B
   not_isQuasicoherentOnSite_of_factor_two (specIntStack.{u, u} B).val.isFiberedInGroupoids
     (Abelian.factorThruImage _) (Abelian.image.ι _) (Abelian.image.fac _) (specFTwoToTop B)
@@ -321,7 +322,7 @@ theorem not_isQuasicoherentOnSite_abelianImage_two :
 /-- **The image of `2 : 𝒪 ⟶ 𝒪` on the stack of `Spec ℤ`, formed as
 `CategoryTheory.Limits.image`, is not quasi-coherent.** -/
 theorem not_isQuasicoherentOnSite_image_two :
-    ¬ (Limits.image (twoMap B)).IsQuasicoherentOnSite :=
+    ¬ (SheafOfModules.IsQuasicoherentOnSite (Limits.image (twoMap B))) :=
   have h := specInt_sideConditions B
   not_isQuasicoherentOnSite_of_factor_two (specIntStack.{u, u} B).val.isFiberedInGroupoids
     (factorThruImage _) (Limits.image.ι _) (image.fac _) (specFTwoToTop B)
@@ -360,3 +361,4 @@ end Counterexample
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

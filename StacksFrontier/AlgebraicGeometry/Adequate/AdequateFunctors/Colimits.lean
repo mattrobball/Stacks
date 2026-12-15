@@ -43,9 +43,10 @@ corresponding axiom for abelian groups.
 * [Stacks Project, Tag 06V4](https://stacks.math.columbia.edu/tag/06V4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AdequateFunctor
 
@@ -127,7 +128,7 @@ private lemma isAdequate_coproduct_small {ι : Type (max u v w)}
   let g : (∐ fun a => E.obj (M a)) ⟶ ∐ (fun a => E.obj (N a)) :=
     CategoryTheory.Limits.Sigma.map f
   refine (isAdequate_iff _).mpr ⟨∐ M, ∐ N, eM.hom ≫ g ≫ eN.inv, ⟨?_⟩⟩
-  exact CategoryTheory.Limits.Sigma.mapIso (fun a => (he a).some) ≪≫ kernelSigmaMapIso f ≪≫
+  exact CategoryTheory.Limits.Sigma.mapIso (fun a => (he a).some) ≪≫ CategoryTheory.Limits.kernelSigmaMapIso f ≪≫
     (CategoryTheory.Limits.kernelCompMono g eN.inv).symm ≪≫
       (CategoryTheory.Limits.kernelIsIsoComp eM.hom (g ≫ eN.inv)).symm
 
@@ -178,3 +179,4 @@ end Main
 end AdequateFunctor
 
 end
+end Stacks

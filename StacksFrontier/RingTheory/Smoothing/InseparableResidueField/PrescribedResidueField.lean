@@ -20,8 +20,8 @@ This is the fifth part of `StacksFrontier.RingTheory.Smoothing.InseparableResidu
 
 namespace Stacks.Smoothing
 
-open IsLocalRing MvPolynomial
-open scoped TensorProduct
+open _root_.IsLocalRing _root_.MvPolynomial
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -247,7 +247,7 @@ private theorem exists_mvPolynomial_flat_localization_of_basis {k Λ : Type u} [
               (maximalIdeal (Localization.AtPrime 𝔮))))
           (algebraMap (MvPolynomial (Fin (t + r)) k) (Localization.AtPrime 𝔮)
             (MvPolynomial.X (Fin.natAdd t j)))) :=
-    hspanmu.trans (congrArg Ideal.span (congrArg Set.range (funext fun j => by rw [hXmem j])))
+    hspanmu.trans (congrArg Ideal.span (congrArg Set.range (_root_.funext fun j => by rw [hXmem j])))
   have hregA : IsRegularLocalRing (Localization.AtPrime 𝔭) := inferInstance
   obtain ⟨hmapeq, hflatA⟩ := map_eq_and_flat_of_fibre
     (L := Localization.AtPrime 𝔮) (P' := MvPolynomial (Fin t) k)
@@ -477,9 +477,9 @@ theorem exists_mvPolynomial_flat_localization_of_intermediateField
           (algebraMap (ResidueField (Localization.AtPrime 𝔭)) F
             (residue (Localization.AtPrime 𝔭) (a j))))
         = fun j => KaehlerDifferential.D k F (yF j) :=
-      funext fun j => by rw [hcι j]
+      _root_.funext fun j => by rw [hcι j]
     rw [hfun, show (fun j => KaehlerDifferential.D k F (yF j)) = bas from
-      (funext fun j => (hbas j).symm)]
+      (_root_.funext fun j => (hbas j).symm)]
     exact bas.span_eq
   exact finite_and_isSeparable_of_subsingleton_kaehlerDifferential
     (ResidueField (Localization.AtPrime 𝔭)) F hsubΩ
@@ -575,7 +575,7 @@ theorem exists_mvPolynomial_isEssentiallySmooth_primePowerQuotient
               (Ideal.comap φ.toRingHom 𝔮 ^ n)) y)
           = Ideal.Quotient.mk (Ideal.map (algebraMap Λ (Localization.AtPrime 𝔮)) (𝔮 ^ n))
             (g y)) ∧
-      u.IsEssentiallySmooth := by
+      (RingHom.IsEssentiallySmooth u) := by
   classical
   -- the first block of variables: a basis of `Ω[κ(𝔮)⁄k]` among residues of `Λ`
   obtain ⟨t, lam, bas, hbas⟩ := exists_basis_kaehlerDifferential_top (k := k)
@@ -616,7 +616,7 @@ theorem exists_mvPolynomial_isEssentiallySmooth_primePowerQuotient
         = fun j => KaehlerDifferential.D k (ResidueField (Localization.AtPrime 𝔮))
           (residue (Localization.AtPrime 𝔮)
             (algebraMap Λ (Localization.AtPrime 𝔮) (lam j))) :=
-      funext fun j => by rw [ResidueField.map_residue]; congr 2; exact ha j
+      _root_.funext fun j => by rw [ResidueField.map_residue]; congr 2; exact ha j
     rw [hfun]
     exact span_derivation_eq_top_of_basis_top _ bas hbas
   -- the closing step

@@ -69,29 +69,32 @@ that happens, pass the 1-morphisms explicitly, as `rel_underlying_iff` does.
 * [Stacks Project, Tag 003Q](https://stacks.math.columbia.edu/tag/003Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe w v u₁ u₂
 
-variable {B : Type u₂} {C : Type u₁} [Bicategory.{w, v} C] {F : B → C}
+variable {B : Type u₂} {C : Type u₁} [CategoryTheory.Bicategory.{w, v} C] {F : B → C}
 
 namespace InducedBicategory
+open scoped _root_.CategoryTheory.Bicategory.InducedBicategory
 
 /-- The 2-isomorphism of `C` underlying a 2-isomorphism of an induced bicategory; the inverse
 of `CategoryTheory.Bicategory.InducedBicategory.isoMk`. -/
-def isoHom {X Y : InducedBicategory C F} {f g : X ⟶ Y} (e : f ≅ g) : f.hom ≅ g.hom where
+def isoHom {X Y : CategoryTheory.Bicategory.InducedBicategory C F} {f g : X ⟶ Y} (e : f ≅ g) : f.hom ≅ g.hom where
   hom := e.hom.hom
   inv := e.inv.hom
-  hom_inv_id := congrArg Hom₂.hom e.hom_inv_id
-  inv_hom_id := congrArg Hom₂.hom e.inv_hom_id
+  hom_inv_id := congrArg CategoryTheory.Bicategory.InducedBicategory.Hom₂.hom e.hom_inv_id
+  inv_hom_id := congrArg CategoryTheory.Bicategory.InducedBicategory.Hom₂.hom e.inv_hom_id
 
 end InducedBicategory
 
-variable {x y z : InducedBicategory C F} {f : x ⟶ z} {g : y ⟶ z}
+variable {x y z : CategoryTheory.Bicategory.InducedBicategory C F} {f : x ⟶ z} {g : y ⟶ z}
 
 /-- The 2-commutative square of `C` underlying a 2-commutative square of an induced bicategory:
 the apex is its image and the two legs and the filler are its own, since the induced bicategory
@@ -109,17 +112,17 @@ def TwoCommSq.PreHom.underlying {T S : TwoCommSq f g} (a : TwoCommSq.PreHom T S)
   hom := a.hom.hom
   isoFst := InducedBicategory.isoHom a.isoFst
   isoSnd := InducedBicategory.isoHom a.isoSnd
-  compat := congrArg InducedBicategory.Hom₂.hom a.compat
+  compat := congrArg CategoryTheory.Bicategory.InducedBicategory.Hom₂.hom a.compat
 
 /-- A pre-morphism of the underlying squares, read back as a pre-morphism of the squares of the
 induced bicategory. This is where fullness is used: no condition on the 1-morphism or on the
 two comparison 2-morphisms has to be checked. -/
 def TwoCommSq.PreHom.ofUnderlying {T S : TwoCommSq f g}
     (a : TwoCommSq.PreHom T.underlying S.underlying) : TwoCommSq.PreHom T S where
-  hom := InducedBicategory.mkHom a.hom
-  isoFst := InducedBicategory.isoMk a.isoFst
-  isoSnd := InducedBicategory.isoMk a.isoSnd
-  compat := InducedBicategory.hom₂_ext a.compat
+  hom := CategoryTheory.Bicategory.InducedBicategory.mkHom a.hom
+  isoFst := CategoryTheory.Bicategory.InducedBicategory.isoMk a.isoFst
+  isoSnd := CategoryTheory.Bicategory.InducedBicategory.isoMk a.isoSnd
+  compat := CategoryTheory.Bicategory.InducedBicategory.hom₂_ext a.compat
 
 /-- Reading a pre-morphism of squares downstairs and then back up returns it unchanged. -/
 theorem TwoCommSq.PreHom.ofUnderlying_underlying {T S : TwoCommSq f g}
@@ -137,12 +140,12 @@ theorem TwoCommSq.PreHom.rel_underlying_iff {T S : TwoCommSq f g}
     TwoCommSq.PreHom.Rel a.underlying b.underlying ↔ TwoCommSq.PreHom.Rel a b := by
   constructor
   · rintro ⟨θ, h₁, h₂⟩
-    exact ⟨InducedBicategory.isoMk θ, InducedBicategory.hom₂_ext h₁,
-      InducedBicategory.hom₂_ext h₂⟩
+    exact ⟨CategoryTheory.Bicategory.InducedBicategory.isoMk θ, CategoryTheory.Bicategory.InducedBicategory.hom₂_ext h₁,
+      CategoryTheory.Bicategory.InducedBicategory.hom₂_ext h₂⟩
   · rintro ⟨θ, h₁, h₂⟩
     exact ⟨InducedBicategory.isoHom (f := a.hom) (g := b.hom) θ,
-      congrArg InducedBicategory.Hom₂.hom h₁,
-      congrArg InducedBicategory.Hom₂.hom h₂⟩
+      congrArg CategoryTheory.Bicategory.InducedBicategory.Hom₂.hom h₁,
+      congrArg CategoryTheory.Bicategory.InducedBicategory.Hom₂.hom h₂⟩
 
 /-- A morphism of the category of 2-commutative squares of an induced bicategory, read as one of
 the underlying squares. -/
@@ -199,12 +202,12 @@ def TwoCommSq.PreHom.hom₂UnderlyingEquiv {T S : TwoCommSq f g} (a b : TwoCommS
     a.Hom₂ b ≃ a.underlying.Hom₂ b.underlying where
   toFun δ :=
     { hom := δ.hom.hom
-      isoFst_hom_comp := congrArg InducedBicategory.Hom₂.hom δ.isoFst_hom_comp
-      isoSnd_hom_comp := congrArg InducedBicategory.Hom₂.hom δ.isoSnd_hom_comp }
+      isoFst_hom_comp := congrArg CategoryTheory.Bicategory.InducedBicategory.Hom₂.hom δ.isoFst_hom_comp
+      isoSnd_hom_comp := congrArg CategoryTheory.Bicategory.InducedBicategory.Hom₂.hom δ.isoSnd_hom_comp }
   invFun δ :=
-    { hom := InducedBicategory.mkHom₂ δ.hom
-      isoFst_hom_comp := InducedBicategory.hom₂_ext δ.isoFst_hom_comp
-      isoSnd_hom_comp := InducedBicategory.hom₂_ext δ.isoSnd_hom_comp }
+    { hom := CategoryTheory.Bicategory.InducedBicategory.mkHom₂ δ.hom
+      isoFst_hom_comp := CategoryTheory.Bicategory.InducedBicategory.hom₂_ext δ.isoFst_hom_comp
+      isoSnd_hom_comp := CategoryTheory.Bicategory.InducedBicategory.hom₂_ext δ.isoSnd_hom_comp }
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -223,9 +226,9 @@ noncomputable def isFinalTwoCommSq_of_underlying {P : TwoCommSq f g}
 an induced bicategory to the square itself. -/
 theorem legsDetectTwoCells_of_underlying {P : TwoCommSq f g}
     (hd : P.underlying.LegsDetectTwoCells) : P.LegsDetectTwoCells :=
-  fun _ a b η θ hfst hsnd => InducedBicategory.hom₂_ext
-    (hd (a := a.hom) (b := b.hom) η.hom θ.hom (congrArg InducedBicategory.Hom₂.hom hfst)
-      (congrArg InducedBicategory.Hom₂.hom hsnd))
+  fun _ a b η θ hfst hsnd => CategoryTheory.Bicategory.InducedBicategory.hom₂_ext
+    (hd (a := a.hom) (b := b.hom) η.hom θ.hom (congrArg CategoryTheory.Bicategory.InducedBicategory.Hom₂.hom hfst)
+      (congrArg CategoryTheory.Bicategory.InducedBicategory.Hom₂.hom hsnd))
 
 /-- **A 2-fibre product in a full sub-2-category closed under the construction has a 2-fibre
 product underneath it.** Let `P` be a 2-fibre product of a cospan of an induced bicategory and
@@ -252,3 +255,4 @@ noncomputable def isTwoFibreProduct_underlying {P : TwoCommSq f g} (R : TwoCommS
 end CategoryTheory.Bicategory
 
 end
+end Stacks

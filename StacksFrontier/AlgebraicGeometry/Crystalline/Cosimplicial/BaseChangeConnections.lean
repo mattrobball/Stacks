@@ -41,6 +41,7 @@ connection on `M(b)` for which `β_b` is horizontal.
 * [Stacks Project, Remark 60.17.6, Tag 07KJ](https://stacks.math.columbia.edu/tag/07KJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -52,7 +53,7 @@ attribute [local instance high]
 
 universe u v w
 
-open CategoryTheory Simplicial
+open _root_.CategoryTheory Simplicial
 
 namespace Crystalline
 
@@ -139,3 +140,4 @@ end CosimplicialCompletedModule
 end Crystalline
 
 end
+end Stacks

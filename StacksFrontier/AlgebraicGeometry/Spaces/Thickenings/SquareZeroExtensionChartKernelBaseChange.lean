@@ -69,15 +69,17 @@ about a given map; in that form it is the last hypothesis of
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The naturality square of the reduction of a square-zero extension, read on sections**:
 restricting a section of `𝒜` along `h` and then reducing is reducing and then restricting. -/
@@ -118,8 +120,8 @@ comparison together with the surjectivity of the reduction on an affine object
 theorem SquareZeroExtension.isBaseChange_ker_app_of_isAffine
     {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
     {U V : SmallEtale B S hS X.obj} (h : U ⟶ V)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)))
     [Algebra (E.A.obj.obj (op V)) (E.A.obj.obj (op U))]
     (halg : algebraMap (E.A.obj.obj (op V)) (E.A.obj.obj (op U)) = (E.A.obj.map h.op).hom)
     (g : RingHom.ker (E.π.hom.app (op V)).hom →ₗ[E.A.obj.obj (op V)]
@@ -245,8 +247,8 @@ comparison carrying a section of the kernel ideal over `V` to its image in `𝒜
 theorem SquareZeroExtension.algebraEtale_app_of_isAffine
     {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
     {U V : SmallEtale B S hS X.obj} (h : U ⟶ V)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)))
     [Algebra (E.A.obj.obj (op V)) (E.A.obj.obj (op U))]
     (halg : algebraMap (E.A.obj.obj (op V)) (E.A.obj.obj (op U)) = (E.A.obj.map h.op).hom) :
     Algebra.Etale (E.A.obj.obj (op V)) (E.A.obj.obj (op U)) := by
@@ -269,3 +271,4 @@ theorem SquareZeroExtension.algebraEtale_app_of_isAffine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

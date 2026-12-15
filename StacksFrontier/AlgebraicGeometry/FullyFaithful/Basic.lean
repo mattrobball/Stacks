@@ -49,27 +49,29 @@ its own.
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory CategoryTheory.Limits Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LocalSchemesCover
 
-variable {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
   (hs : ∀ i, s i ∈ closedPoints S)
-  (hqc : QuasiCompact (complementOfClosedPoints s hs).ι)
+  (hqc : AlgebraicGeometry.QuasiCompact (complementOfClosedPoints s hs).ι)
 
 include hs hqc in
 /-- **The base change of the covering family to any scheme over `S` is again an fpqc covering
 family.**  The fpqc precoverage is stable under base change, so the family of first projections
 `T ×_S T_a ⟶ T` covers `T` as soon as the family `T_a ⟶ S` covers `S`. -/
-theorem presieve_pullback_mem_fpqcPrecoverage {T : Scheme.{u}} (g : T ⟶ S) :
+theorem presieve_pullback_mem_fpqcPrecoverage {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) :
     Presieve.ofArrows (fun a ↦ pullback g (map s hs a))
-        (fun a ↦ pullback.fst g (map s hs a)) ∈ Scheme.fpqcPrecoverage T :=
+        (fun a ↦ pullback.fst g (map s hs a)) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T :=
   Precoverage.mem_coverings_of_isPullback (map s hs)
     (presieve₀_mem_fpqcPrecoverage s hs hqc) g _ _
     fun _ ↦ IsPullback.of_hasPullback _ _
@@ -79,7 +81,7 @@ include hs hqc in
 changes of the open complement and of the local schemes at the points of the family.**  This is
 the faithfulness half of fpqc descent of morphisms for the covering family, over an arbitrary
 base `T ⟶ S` rather than over `S` itself. -/
-theorem hom_ext_of_baseChange {T : Scheme.{u}} (g : T ⟶ S) {Y : Scheme.{u}} (f₁ f₂ : T ⟶ Y)
+theorem hom_ext_of_baseChange {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) {Y : AlgebraicGeometry.Scheme.{u}} (f₁ f₂ : T ⟶ Y)
     (h : ∀ a, pullback.fst g (map s hs a) ≫ f₁ = pullback.fst g (map s hs a) ≫ f₂) :
     f₁ = f₂ := by
   have hsf : Presieve.IsSheafFor (yoneda.obj Y)
@@ -115,9 +117,9 @@ open complement and to the local schemes at the points.
 The source of Tag 0E8Q omits the proof of full faithfulness; this is its faithful half, and it is
 fpqc descent for the covering family of
 `AlgebraicGeometry.LocalSchemesCover.presieve₀_mem_fpqcPrecoverage`. -/
-theorem faithful_canonicalRestrictionFunctor {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+theorem faithful_canonicalRestrictionFunctor {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
     (hs : ∀ i, s i ∈ closedPoints S)
-    (hqc : QuasiCompact (complementOfClosedPoints s hs).ι) :
+    (hqc : AlgebraicGeometry.QuasiCompact (complementOfClosedPoints s hs).ι) :
     (canonicalRestrictionFunctor s hs).Faithful where
   map_injective := by
     intro X Y f₁ f₂ h
@@ -140,3 +142,4 @@ theorem faithful_canonicalRestrictionFunctor {S : Scheme.{u}} {I : Type u} [Fini
 end AlgebraicGeometry
 
 end
+end Stacks

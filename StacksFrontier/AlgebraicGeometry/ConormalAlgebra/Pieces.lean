@@ -145,9 +145,9 @@ variable {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent]
 vanishes; this is the content-free half of the two statements below. -/
 private theorem pullbackSection_eq_zero_iff_tmul
     (hU : IsAffineOpen U) (hV : IsAffineOpen V) (a : Γ(F, U)) :
-    Scheme.Modules.pullbackSection f F U V hVU a = 0 ↔
+    AlgebraicGeometry.Scheme.Modules.pullbackSection f F U V hVU a = 0 ↔
       (1 : Γ(Y, V)) ⊗ₜ[Γ(X, U), (f.appLE U V hVU).hom] a = 0 := by
-  rw [← affinePullbackSectionsBaseChangeIso_one_tmul f F hU hV hVU a]
+  rw [← AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul f F hU hV hVU a]
   exact iso_hom_eq_zero_iff _ _
 
 /-- **The sections of a pullback over a chart on which the functions surject.** A section of
@@ -155,7 +155,7 @@ private theorem pullbackSection_eq_zero_iff_tmul
 theorem pullbackSection_eq_zero_iff
     (hU : IsAffineOpen U) (hV : IsAffineOpen V)
     (hsurj : Function.Surjective (f.appLE U V hVU).hom) (a : Γ(F, U)) :
-    Scheme.Modules.pullbackSection f F U V hVU a = 0 ↔
+    AlgebraicGeometry.Scheme.Modules.pullbackSection f F U V hVU a = 0 ↔
       a ∈ RingHom.ker (f.appLE U V hVU).hom •
         (⊤ : Submodule Γ(X, U) Γ(F, U)) := by
   let inst : Algebra Γ(X, U) Γ(Y, V) := (f.appLE U V hVU).hom.toAlgebra
@@ -167,12 +167,12 @@ theorem pullbackSection_eq_zero_iff
 theorem pullbackSection_surjective
     (hU : IsAffineOpen U) (hV : IsAffineOpen V)
     (hsurj : Function.Surjective (f.appLE U V hVU).hom) :
-    Function.Surjective (Scheme.Modules.pullbackSection f F U V hVU) := by
+    Function.Surjective (AlgebraicGeometry.Scheme.Modules.pullbackSection f F U V hVU) := by
   let inst : Algebra Γ(X, U) Γ(Y, V) := (f.appLE U V hVU).hom.toAlgebra
   refine Eq.mpr (congrArg Function.Surjective (funext fun a =>
-    (affinePullbackSectionsBaseChangeIso_one_tmul f F hU hV hVU a).symm)) ?_
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul f F hU hV hVU a).symm)) ?_
   exact (ConcreteCategory.bijective_of_isIso
-    (affinePullbackSectionsBaseChangeIso f F hU hV hVU).hom).surjective.comp
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso f F hU hV hVU).hom).surjective.comp
     (surjective_one_tmul_surjective_module (M := Γ(F, U)) hsurj)
 
 end Geometric
@@ -237,11 +237,11 @@ theorem reesPullbackSection_eq_zero_iff
     (a : ↥(I.ideal U ^ n)) :
     haveI : (reesModule I (n : ℤ)).IsQuasicoherent :=
       Stacks.Blowup.reesPiece_isQuasicoherent I (n : ℤ)
-    Scheme.Modules.pullbackSection i (reesModule I (n : ℤ)) U.val (i ⁻¹ᵁ U.val) le_rfl
+    AlgebraicGeometry.Scheme.Modules.pullbackSection i (reesModule I (n : ℤ)) U.val (i ⁻¹ᵁ U.val) le_rfl
         ((reesAffineLinearEquiv I n U).symm a) = 0 ↔
       (a : Γ(X, U)) ∈ I.ideal U ^ (n + 1) := by
   have := Stacks.Blowup.reesPiece_isQuasicoherent I (n : ℤ)
-  rw [← Scheme.Hom.appLE_preimage_self i U.val] at hker hsurj
+  rw [← AlgebraicGeometry.Scheme.Hom.appLE_preimage_self i U.val] at hker hsurj
   rw [pullbackSection_eq_zero_iff i (reesModule I (n : ℤ)) le_rfl U.property hV hsurj,
     mem_smul_top_congr (reesAffineLinearEquiv I n U) _ _,
     LinearEquiv.apply_symm_apply, hker, smul_top_eq_comap, Submodule.mem_comap,
@@ -255,10 +255,10 @@ theorem reesPullbackSection_surjective
     haveI : (reesModule I (n : ℤ)).IsQuasicoherent :=
       Stacks.Blowup.reesPiece_isQuasicoherent I (n : ℤ)
     Function.Surjective fun a : ↥(I.ideal U ^ n) =>
-      Scheme.Modules.pullbackSection i (reesModule I (n : ℤ)) U.val (i ⁻¹ᵁ U.val) le_rfl
+      AlgebraicGeometry.Scheme.Modules.pullbackSection i (reesModule I (n : ℤ)) U.val (i ⁻¹ᵁ U.val) le_rfl
         ((reesAffineLinearEquiv I n U).symm a) := by
   have := Stacks.Blowup.reesPiece_isQuasicoherent I (n : ℤ)
-  rw [← Scheme.Hom.appLE_preimage_self i U.val] at hsurj
+  rw [← AlgebraicGeometry.Scheme.Hom.appLE_preimage_self i U.val] at hsurj
   exact (pullbackSection_surjective i (reesModule I (n : ℤ)) le_rfl U.property hV hsurj).comp
     (reesAffineLinearEquiv I n U).symm.surjective
 

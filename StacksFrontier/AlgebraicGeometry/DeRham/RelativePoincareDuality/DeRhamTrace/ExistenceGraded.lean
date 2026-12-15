@@ -24,13 +24,14 @@ derived category of `f⁻¹𝒪_S`-modules, and they are perfect at every shift 
 * [Stacks Project, Tag 0G8I](https://stacks.math.columbia.edu/tag/0G8I)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.StandardDerivedModel
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.DerivedTensor.RingedSite (DerivedModules derivedTensorProductFunctor
@@ -38,11 +39,12 @@ open Stacks.DerivedTensor.RingedSite (DerivedModules derivedTensorProductFunctor
 open Stacks.DeRhamDirectImage (inverseImageBase inverseImageBaseProjection toInverseImageBase)
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces (pushforwardComplex)
 open Stacks.Cohomology.DerivedPullbackTensor (tensorComplexBifunctorOn)
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
 
 universe u
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : RelativeDualitySituation.{u})
 
@@ -67,7 +69,7 @@ theorem isZero_deRhamCx_extend_X (k : ℤ) (hk : (D.n : ℤ) < k) :
 `deRhamPushData f (2n)` with a trace `t` restricting on the top piece to the trace of
 [Stacks, Tag 0G8I], is perfect at every shift. -/
 theorem allPerf_gradedMul
-    (ψ : (D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧ ≅ (Stacks.Duality.relativeDualizingComplex D.f
+    (ψ : ((Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧ ≅ (Stacks.Duality.relativeDualizingComplex D.f
       (Stacks.Duality.StandardModel.isQuasicoherent_homology_derivedPushforward D.f)
       (Stacks.Duality.derivedStructureSheafInDegree D.S 0)).obj)
     (s : D.deRhamDirectImageTop ⟶ (Stacks.Duality.derivedStructureSheafInDegree D.S 0).obj)
@@ -77,7 +79,7 @@ theorem allPerf_gradedMul
         (Stacks.Duality.derivedStructureSheafInDegree D.S 0)))
     (p q : ℤ) (hpq : p + q = D.n) (hp : 0 ≤ p) (hq : 0 ≤ q) :
     letI := (canonicalDerivedTensorProduct (inverseImageBase D.f).sheaf).commShift₂
-    (D.f.deRhamPushData (2 * D.n)).AllPerf s
+    ((Scheme.Hom.deRhamPushData D.f (2 * D.n))).AllPerf s
       ((canonicalDerivedTensorProduct (inverseImageBase D.f).sheaf).toTensor
           ((HomologicalComplex.single _ (ComplexShape.up ℤ) p).obj
             ((D.deRhamCx.extend ComplexShape.embeddingUpNat).X p))
@@ -92,34 +94,34 @@ theorem allPerf_gradedMul
   let := (canonicalDerivedTensorProduct (inverseImageBase D.f).sheaf).commShift₂
   obtain ⟨p, rfl⟩ := Int.eq_ofNat_of_zero_le hp
   obtain ⟨q, rfl⟩ := Int.eq_ofNat_of_zero_le hq
-  refine Functor.PairingPushData.allPerf_of_shiftStable (D.f.deRhamPushData (2 * D.n)) s
+  refine CategoryTheory.Functor.PairingPushData.allPerf_of_shiftStable ((Scheme.Hom.deRhamPushData D.f (2 * D.n))) s
     (fun {K L} β => ∃ (A B : CochainComplex (ModulesOn D.X.toRingedSpace) ℤ)
       (h : ((tensorComplexBifunctorOn D.X.toRingedSpace).obj A).obj B ⟶ D.topComplexX)
       (_ : D.IsPerfectFormsPairing h)
       (e : K ⟶ DerivedCategory.Q.obj ((pushforwardComplex (toInverseImageBase D.f)).obj A))
       (e' : DerivedCategory.Q.obj ((pushforwardComplex (toInverseImageBase D.f)).obj B) ⟶ L)
       (_ : IsIso e) (_ : IsIso e'),
-      (derivedTensorProductFunctor (inverseImageBase D.f).sheaf).PairingCompatible β
-        (D.inducedDeRhamPairing h) e e') ?_ ?_ _ ?_
+      (CategoryTheory.Functor.PairingCompatible (derivedTensorProductFunctor (inverseImageBase D.f).sheaf) β
+        (D.inducedDeRhamPairing h) e e')) ?_ ?_ _ ?_
   · rintro K L β ⟨A, B, h, hh, e, e', he, he', hc⟩ a b hab
     obtain ⟨e₂, e₂', he₂, he₂', hc₂⟩ :=
       D.pairingCompatible_shiftedPairing_inducedDeRhamPairing h a b hab
     exact ⟨_, _, _, IsPerfectFormsPairing.shiftedPairing D hh a b hab, e⟦a⟧' ≫ e₂,
       e₂' ≫ e'⟦b⟧', inferInstance, inferInstance, (hc.shiftedPairing a b hab).trans hc₂⟩
   · rintro K L β ⟨A, B, h, hh, e, e', he, he', hc⟩
-    refine ((D.f.deRhamPushData (2 * D.n)).perf_iff_of_pairingCompatible s e e' hc).2 ?_
+    refine (((Scheme.Hom.deRhamPushData D.f (2 * D.n))).perf_iff_of_pairingCompatible s e e' hc).2 ?_
     obtain ⟨e₃, he₃, hc₃⟩ := D.pairingCompatible_commShift_inducedDeRhamPairing h
     obtain ⟨u, v, θ, hθ, heq⟩ := D.exists_pushedPairing_eq_relativeCupProduct ψ s hs h
     have hθψ : IsIso (θ ≫ ψ.hom) := @IsIso.comp_isIso _ _ _ _ _ θ ψ.hom hθ (Iso.isIso_hom ψ)
     have hb : (Scheme.Hom.deRhamPushDataBase D.f).Perf s (D.inducedShiftedDeRhamPairing h) := by
       intro Z
       rw [heq]
-      exact (Functor.bijective_pairingPrecomp_iff_of_pairingCompatible_iso u v
-        (Functor.pairingCompatible_of_eq_iso u.hom v.symm rfl) Z).2
+      exact (CategoryTheory.Functor.bijective_pairingPrecomp_iff_of_pairingCompatible_iso u v
+        (CategoryTheory.Functor.pairingCompatible_of_eq_iso u.hom v.symm rfl) Z).2
           (@IsPerfectFormsPairing.bijective_relativeCupProduct D _ _ _ hh (θ ≫ ψ.hom) hθψ Z)
     have hb' := ((Scheme.Hom.deRhamPushDataBase D.f).perf_iff_of_pairingCompatible s (𝟙 _) e₃
       hc₃).1 hb
-    exact (Functor.PairingPushData.perf_shiftTarget_iff (Scheme.Hom.deRhamPushDataBase D.f)
+    exact (CategoryTheory.Functor.PairingPushData.perf_shiftTarget_iff (Scheme.Hom.deRhamPushDataBase D.f)
       (2 * D.n) s (D.inducedDeRhamPairing h)).2 hb'
   · exact ⟨_, _, _, D.isPerfectFormsPairing_gradedWedgeX p q hpq,
       D.pairingCompatible_gradedMul_inducedDeRhamPairing D.isZero_deRhamCx_extend_X p q hpq⟩
@@ -127,3 +129,4 @@ theorem allPerf_gradedMul
 end AlgebraicGeometry.RelativeDualitySituation
 
 end
+end Stacks

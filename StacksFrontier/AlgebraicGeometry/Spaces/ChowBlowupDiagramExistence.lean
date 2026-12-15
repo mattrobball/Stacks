@@ -38,15 +38,17 @@ whose arrows out of `U` are open immersions, in which `X' ⟶ X` is a `U`-admiss
 * [Stacks Project, Tag 07VR](https://stacks.math.columbia.edu/tag/07VR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A separated morphism of finite type `f : X ⟶ Y` of algebraic spaces over `S`, with `Y`
 quasi-compact and quasi-separated, factors as a closed immersion `i : X ⟶ X'` followed by a
@@ -110,3 +112,4 @@ theorem hasChowBlowupDiagram_of_isFiniteType_of_isSeparated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

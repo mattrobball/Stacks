@@ -57,15 +57,15 @@ namespace MilnorKShift
 variable {k : Type u} [Field k]
 
 /-- The `ξ`-coefficient of `a · y` for `a` without `ξ`-part is `a` times that of `y`. -/
-theorem shift_ofMilnorK_mul (a : MilnorKRing k) (y : MilnorKShift k) :
-    shift (ofMilnorK k a * y) = a * shift y := by
-  rw [shift_mul, main_ofMilnorK, shift_ofMilnorK]
+theorem _root_.Stacks.MilnorKShift.shift_ofMilnorK_mul (a : Stacks.MilnorKRing k) (y : Stacks.MilnorKShift k) :
+    Stacks.MilnorKShift.shift (Stacks.MilnorKShift.ofMilnorK k a * y) = a * Stacks.MilnorKShift.shift y := by
+  rw [Stacks.MilnorKShift.shift_mul, Stacks.MilnorKShift.main_ofMilnorK, Stacks.MilnorKShift.shift_ofMilnorK]
   simp
 
 /-- The `ξ`-coefficient of `y · a` for `a` without `ξ`-part is that of `y` times `σ(a)`. -/
-theorem shift_mul_ofMilnorK (y : MilnorKShift k) (a : MilnorKRing k) :
-    shift (y * ofMilnorK k a) = shift y * milnorKInvolution k a := by
-  rw [shift_mul, main_ofMilnorK, shift_ofMilnorK]
+theorem _root_.Stacks.MilnorKShift.shift_mul_ofMilnorK (y : Stacks.MilnorKShift k) (a : Stacks.MilnorKRing k) :
+    Stacks.MilnorKShift.shift (y * Stacks.MilnorKShift.ofMilnorK k a) = Stacks.MilnorKShift.shift y * Stacks.milnorKInvolution k a := by
+  rw [Stacks.MilnorKShift.shift_mul, Stacks.MilnorKShift.main_ofMilnorK, Stacks.MilnorKShift.shift_ofMilnorK]
   simp
 
 end MilnorKShift
@@ -226,7 +226,7 @@ theorem projectiveLineChartInversion_comp_constantsHom :
 theorem residueFieldAtOriginEquiv_symm_comp :
     ((residueFieldAtOriginEquiv k).symm : ResidueField (localRingAtOrigin k) →+* k).comp
       ((residue (localRingAtOrigin k)).comp
-        (constantsToLocalization (Ideal.span {(X : Polynomial k)}))) = RingHom.id k :=
+        (constantsToLocalization (Ideal.span {(_root_.Polynomial.X : Polynomial k)}))) = RingHom.id k :=
   RingHom.ext fun c ↦ (residueFieldAtOriginEquiv k).symm_apply_apply c
 
 /-- The residue `∂_∞` at infinity is the residue at the origin, read back in `k`, of the pullback
@@ -246,7 +246,7 @@ theorem infinityResidueRing_constants_mul (z : MilnorKRing k) (y : MilnorKRing (
       z * infinityResidueRing k y := by
   rw [infinityResidueRing_apply, infinityResidueRing_apply, map_mul, milnorKRingMap_comp_apply,
     projectiveLineChartInversion_comp_constantsHom, map_mul,
-    constantsHom_eq_comp (Ideal.span {(X : Polynomial k)}),
+    constantsHom_eq_comp (Ideal.span {(_root_.Polynomial.X : Polynomial k)}),
     dvrMilnorShiftMap_milnorKRingMap_units, MilnorKShift.shift_ofMilnorK_mul, map_mul,
     milnorKRingMap_comp_apply, residueFieldAtOriginEquiv_symm_comp, milnorKRingMap_id_apply]
 
@@ -256,7 +256,7 @@ theorem infinityResidueRing_mul_constants (y : MilnorKRing (RatFunc k)) (z : Mil
       infinityResidueRing k y * milnorKInvolution k z := by
   rw [infinityResidueRing_apply, infinityResidueRing_apply, map_mul, milnorKRingMap_comp_apply,
     projectiveLineChartInversion_comp_constantsHom, map_mul,
-    constantsHom_eq_comp (Ideal.span {(X : Polynomial k)}),
+    constantsHom_eq_comp (Ideal.span {(_root_.Polynomial.X : Polynomial k)}),
     dvrMilnorShiftMap_milnorKRingMap_units, MilnorKShift.shift_mul_ofMilnorK, map_mul,
     milnorKInvolution_milnorKRingMap, milnorKRingMap_comp_apply,
     residueFieldAtOriginEquiv_symm_comp, milnorKRingMap_id_apply]

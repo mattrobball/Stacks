@@ -45,9 +45,10 @@ cyclic Kummer extension of degree `ℓ`).
 * J.-P. Serre, *Cohomologie galoisienne*, I §3.3 Proposition 15, I §4.1, II §3.3.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IntermediateField
+open _root_.CategoryTheory _root_.IntermediateField
 
 universe u
 
@@ -81,6 +82,7 @@ theorem subgroup (hG : IsProPGroup p G) (H : Subgroup G) : IsProPGroup p H := by
 end IsProPGroup
 
 namespace AlgebraicGeometry.KummerTower
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -298,8 +300,8 @@ of `ℓ`-power roots of `π`. If `H^q_ét(Spec F(α_k : k), 𝓖) = 0` for every
 `𝓖` killed by `ℓ`, then `H^q_ét(Spec F, 𝓕) = 0` for every `q > t + 1` and every sheaf `𝓕`
 killed by `ℓ`. -/
 theorem isTorsionVanishingBound_succ (hpro : IsProPGroup ℓ Gal(Ω/F)) {t : ℕ}
-    (h' : Scheme.IsTorsionVanishingBound (Spec (.of (adjoin F (Set.range α)))) ℓ (t : ℕ)) :
-    Scheme.IsTorsionVanishingBound (Spec (.of F)) ℓ ((t + 1 : ℕ) : WithBot ℕ∞) := by
+    (h' : Scheme.IsTorsionVanishingBound (AlgebraicGeometry.Spec (.of (adjoin F (Set.range α)))) ℓ (t : ℕ)) :
+    Scheme.IsTorsionVanishingBound (AlgebraicGeometry.Spec (.of F)) ℓ ((t + 1 : ℕ) : WithBot ℕ∞) := by
   have : Fact ℓ.Prime := ⟨hℓ⟩
   set F' := adjoin F (Set.range α) with hF'
   set N := F'.fixingSubgroup with hN
@@ -317,14 +319,14 @@ theorem isTorsionVanishingBound_succ (hpro : IsProPGroup ℓ Gal(Ω/F)) {t : ℕ
     Stacks.ContinuousCohomology.hasExt_continuousModule.{0, u, u + 1} ℤ _
   let : HasExt.{u + 1} (ContinuousGModule.{u, u + 1} (⊥ : Subgroup N)) :=
     Stacks.ContinuousCohomology.hasExt_continuousModule.{0, u, u + 1} ℤ _
-  have h'' : Scheme.IsTorsionVanishingBound (Spec (.of (fixedField N))) ℓ (t : ℕ) := by
+  have h'' : Scheme.IsTorsionVanishingBound (AlgebraicGeometry.Spec (.of (fixedField N))) ℓ (t : ℕ) := by
     rw [hfix]
     exact h'
-  set Z : Sheaf (Spec (.of (fixedField N))).smallEtaleTopology AddCommGrpCat.{u + 1} :=
-    (constantSheaf (Spec (.of (fixedField N))).smallEtaleTopology AddCommGrpCat.{u + 1}).obj
+  set Z : Sheaf (AlgebraicGeometry.Spec (.of (fixedField N))).smallEtaleTopology AddCommGrpCat.{u + 1} :=
+    (constantSheaf (AlgebraicGeometry.Spec (.of (fixedField N))).smallEtaleTopology AddCommGrpCat.{u + 1}).obj
       (AddCommGrpCat.of (ULift.{u + 1} (ZMod ℓ))) with hZ
   have hZℓ : ℓ • 𝟙 Z = 0 := by
-    have : (constantSheaf (Spec (.of (fixedField N))).smallEtaleTopology
+    have : (constantSheaf (AlgebraicGeometry.Spec (.of (fixedField N))).smallEtaleTopology
         AddCommGrpCat.{u + 1}).Additive :=
       Functor.additive_of_preserves_binary_products _
     refine Scheme.nsmul_id_obj_eq_zero _ ?_
@@ -425,3 +427,4 @@ end Step
 end AlgebraicGeometry.KummerTower
 
 end
+end Stacks

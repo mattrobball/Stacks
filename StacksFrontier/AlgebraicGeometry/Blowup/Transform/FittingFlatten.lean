@@ -61,33 +61,35 @@ morphism, `AlgebraicGeometry.blowUpToBase (fittingIdeal ℱ r)`.
 * [Stacks Project, Tag 0CZQ](https://stacks.math.columbia.edu/tag/0CZQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.StrictTransformFittingRank (ideal_eq_bot_of_comap_eq_bot)
 
-variable {X : Scheme.{u}} (F : X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
 
 /-- On an open `U`, the pullback of a finite type quasi-coherent module is finite locally free of
 rank `r` iff its Fitting ideals have the expected shape. -/
 private theorem isFiniteLocallyFreeOfRank_pullback_iff_fittingIdeal [F.IsFiniteType]
     [F.IsQuasicoherent] (U : X.Opens) (r : ℕ) :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) r ↔
-    (r = 0 ∨ fittingIdeal ((Scheme.Modules.pullback U.ι).obj F) ((r : ℤ) - 1) = ⊥) ∧
-      fittingIdeal ((Scheme.Modules.pullback U.ι).obj F) (r : ℤ) = ⊤ := by
-  have hft : ((Scheme.Modules.pullback U.ι).obj F).IsFiniteType :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r ↔
+    (r = 0 ∨ fittingIdeal ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) ((r : ℤ) - 1) = ⊥) ∧
+      fittingIdeal ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) (r : ℤ) = ⊤ := by
+  have hft : ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType U.ι.toLRSHom.toShHom F
-  have hqc : ((Scheme.Modules.pullback U.ι).obj F).IsQuasicoherent :=
+  have hqc : ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent _ _ U.ι.toLRSHom.toShHom F
       (show F.IsQuasicoherent from inferInstance)
   exact (finiteLocallyFreeOfRank_tfae_fittingIdeal
-    ((Scheme.Modules.pullback U.ι).obj F) r).out 1 2
+    ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r).out 1 2
 
 /-- For a module which is finite locally free of constant rank `r` on a scheme-theoretically
 dense open, the Fitting ideal immediately below `r` vanishes. For `r = 0` this records the
@@ -95,9 +97,9 @@ convention that the Fitting ideal at index `-1` is zero. -/
 theorem rank_eq_zero_or_fittingIdeal_pred_eq_bot [F.IsFiniteType] [F.IsQuasicoherent]
     (U : X.Opens) (r : ℕ) (hU : Scheme.Opens.IsSchemeTheoreticallyDense U)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) r) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r) :
     r = 0 ∨ fittingIdeal F ((r : ℤ) - 1) = ⊥ := by
-  have hdom : IsSchemeTheoreticallyDominant U.ι :=
+  have hdom : AlgebraicGeometry.IsSchemeTheoreticallyDominant U.ι :=
     Stacks.SchemeTheoreticImage.isSchemeTheoreticallyDominant_of_dense U hU
   have hcrit := (isFiniteLocallyFreeOfRank_pullback_iff_fittingIdeal F U r).mp hrank
   rcases hcrit.1 with hr | hfit
@@ -110,19 +112,19 @@ theorem rank_eq_zero_or_fittingIdeal_pred_eq_bot [F.IsFiniteType] [F.IsQuasicohe
 module is finite locally free of that rank, so its support avoids that open. -/
 theorem disjoint_support_fittingIdeal [F.IsFiniteType] [F.IsQuasicoherent] (U : X.Opens)
     (r : ℕ) (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) r) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r) :
     Disjoint (U : Set X) ((fittingIdeal F (r : ℤ)).support : Set X) := by
   have hcrit := (isFiniteLocallyFreeOfRank_pullback_iff_fittingIdeal F U r).mp hrank
   have hcomap : (fittingIdeal F (r : ℤ)).comap U.ι = ⊤ := by
     rw [fittingIdeal_comap U.ι F (r : ℤ)]
     exact hcrit.2
   have hsupp : ((fittingIdeal F (r : ℤ)).comap U.ι).support = ⊥ :=
-    (Scheme.IdealSheafData.support_eq_bot_iff (I := (fittingIdeal F (r : ℤ)).comap U.ι)).mpr
+    (AlgebraicGeometry.Scheme.IdealSheafData.support_eq_bot_iff (I := (fittingIdeal F (r : ℤ)).comap U.ι)).mpr
       hcomap
   rw [Set.disjoint_left]
   intro x hxU hxI
   have hx : (⟨x, hxU⟩ : U.toScheme) ∈ ((fittingIdeal F (r : ℤ)).comap U.ι).support := by
-    rw [Scheme.IdealSheafData.support_comap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     exact hxI
   rw [hsupp] at hx
   exact hx
@@ -133,7 +135,7 @@ of rank `r`. Scheme-theoretic density of `U` is not needed. -/
 @[stacks 0ESN "admissible"]
 theorem isAdmissibleBlowup_fittingIdeal [F.IsFinitePresentation] (U : X.Opens) (r : ℕ)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) r) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r) :
     Stacks.Blowup.IsAdmissibleBlowup U (blowUpToBase (fittingIdeal F (r : ℤ))) := by
   have : F.IsFiniteType := SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F
   have : F.IsQuasicoherent := SheafOfModules.instIsQuasicoherentOfIsFinitePresentation F
@@ -150,7 +152,7 @@ module has rank `r` on a scheme-theoretically dense open. -/
 theorem isFiniteLocallyFreeOfRank_strictTransform_of_dense [F.IsFiniteType] [F.IsQuasicoherent]
     (U : X.Opens) (r : ℕ) (hU : Scheme.Opens.IsSchemeTheoreticallyDense U)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) r) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r) :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (Stacks.StrictTransform.sheaf (𝟙 X) (blowUpToBase (fittingIdeal F (r : ℤ)))
         (exceptionalIdeal (fittingIdeal F (r : ℤ))) F) r := by
@@ -161,14 +163,15 @@ theorem isFiniteLocallyFreeOfRank_strictTransform_of_dense [F.IsFiniteType] [F.I
   · rcases rank_eq_zero_or_fittingIdeal_pred_eq_bot F U r hU hrank with hr | hlow
     · exact Or.inl hr
     · refine Or.inr ?_
-      rw [← fittingIdeal_comap V.ι F ((r : ℤ) - 1), hlow, Scheme.IdealSheafData.comap_bot]
+      rw [← fittingIdeal_comap V.ι F ((r : ℤ) - 1), hlow, AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]
   · rw [← fittingIdeal_comap V.ι F (r : ℤ)]
-    refine (Scheme.IdealSheafData.support_eq_bot_iff
+    refine (AlgebraicGeometry.Scheme.IdealSheafData.support_eq_bot_iff
       (I := (fittingIdeal F (r : ℤ)).comap V.ι)).mp ?_
-    rw [Scheme.IdealSheafData.support_comap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     exact TopologicalSpace.Closeds.ext
       (Set.eq_empty_iff_forall_notMem.mpr fun x hx ↦ x.property hx)
 
 end AlgebraicGeometry
 
 end
+end Stacks

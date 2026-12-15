@@ -36,18 +36,20 @@ which is defined for an arbitrary module, and a linear equivalence equates `Modu
 unconditionally.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 open Stacks.SheafOfModules.FlatShortExact (abStalk stalkModule stalkLinearMap stalkF)
 
-variable {X : Scheme.{u}} {F G : X.Modules}
+variable {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules}
 
 /-- **The stalk at `x` of an isomorphism of `𝒪_X`-modules, as a linear equivalence** over the
 local ring at `x`.  The underlying map of abelian groups is the image of the isomorphism under
@@ -79,3 +81,4 @@ public theorem fiberRank_eq_of_iso (e : F ≅ G) (x : X) : fiberRank F x = fiber
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

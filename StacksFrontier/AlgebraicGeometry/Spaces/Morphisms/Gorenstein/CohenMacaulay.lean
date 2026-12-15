@@ -38,13 +38,15 @@ morphism is needed.
 * [Stacks Project, Tag 0E0V](https://stacks.math.columbia.edu/tag/0E0V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The fibre local ring of a morphism of germs is Cohen–Macaulay when it is Noetherian and
 Gorenstein: the germ condition of Tag 0E13 implies that of Tag 0E0U. -/
@@ -56,7 +58,7 @@ theorem hasCohenMacaulayFiberLocalRing_of_hasGorensteinFiberLocalRing
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of algebraic spaces over `S` which is Gorenstein at a point of its source is
 Cohen–Macaulay at that point: the space-level form of Tag 0C06. -/
@@ -76,3 +78,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

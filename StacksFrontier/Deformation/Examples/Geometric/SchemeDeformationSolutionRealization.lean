@@ -35,9 +35,10 @@ kernel `f^* 𝒥`, and such an extension is realized by a scheme.
 * [Stacks Project, Tag 0DY7](https://stacks.math.columbia.edu/tag/0DY7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction AlgebraicGeometry.RingedSpaceThickening
 
 universe u
@@ -61,7 +62,7 @@ private theorem opens_op_hom_ext {T : TopCat.{u}} {U V : (Opens T)ᵒᵖ} (p q :
 
 /-- The reduction of a solution read on the opens of `X`, as a composite of morphisms. -/
 theorem
-    _root_.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.thickenedReduction_eq_comp
+    _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.thickenedReduction_eq_comp
     {X S S' : RingedSpace.{u, u}} {t : S ⟶ S'} {ht : IsFirstOrderThickening t} {f : X ⟶ S}
     {G : SheafOfModules.{u} (structureSheafRing X)}
     {c : (modulePullback f).obj
@@ -159,7 +160,7 @@ theorem solutionKernelInclusion_square_zero (U : (Opens X.left.carrier)ᵒᵖ)
 
 /-- Restricting a section of a presheaf of modules on a space to a smaller open and back to the
 original one returns it: the opens form a poset. -/
-theorem _root_.PresheafOfModules.map_map_eq_self_of_opens {T : TopCat.{u}}
+theorem _root_.Stacks.PresheafOfModules.map_map_eq_self_of_opens {T : TopCat.{u}}
     {R : (Opens T)ᵒᵖ ⥤ RingCat.{u}} (M : PresheafOfModules.{u} R) {U V : (Opens T)ᵒᵖ}
     (p : U ⟶ V) (q : V ⟶ U) (x : M.obj U) : M.map q (M.map p x) = x := by
   rw [← M.map_comp_apply, M.congr_map_apply
@@ -350,7 +351,7 @@ theorem exists_isomorphic_fiberSolution :
       X.hom R.toBase commRS) := by
     rw [Stacks.Immersion.immersionConormalSheafMap]
     exact IsIso.comp_isIso' inferInstance (IsIso.comp_isIso' hc inferInstance)
-  have : Flat X.hom := flat_of_isField_stalk X.hom fun _ => isField_stalk_Spec_field k _
+  have : Flat X.hom := AlgebraicGeometry.flat_of_isField_stalk X.hom fun _ => AlgebraicGeometry.isField_stalk_Spec_field k _
   obtain ⟨hflat, hpb⟩ := Stacks.Thickenings.flat_and_isPullback_of_isIso_immersionConormalSheafMap
     R.immersion (residueSpecMap A) X.hom R.toBase comm hiS.2 (residueSpecMap_ker_sq_eq_bot A hA)
     hiso
@@ -375,8 +376,8 @@ noncomputable def fiberClassesEquivSolutionClasses
       (residueSpecMap_isFirstOrderThickening A hA) X.hom.toLRSHom.toShHom
       (SchemeDeformationCategory.pulledIdeal A X) (𝟙 _)))
     (hr : ∀ Q₁ Q₂, r Q₁ Q₂ ↔ Isomorphic Q₁ Q₂) :
-    Quotient (isIsomorphicSetoid ((schemeDeformationCategoryProjection (Λ := Λ) (k := k) X).Fiber
-      A)) ≃ Quotient r :=
+    _root_.Quotient (isIsomorphicSetoid ((schemeDeformationCategoryProjection (Λ := Λ) (k := k) X).Fiber
+      A)) ≃ _root_.Quotient r :=
   Equiv.ofBijective
     (Quotient.lift (fun x => Quotient.mk r (fiberSolution hA x)) fun _ _ ⟨e⟩ =>
       Quotient.sound ((hr _ _).2 (isomorphic_fiberSolution_of_hom hA e.inv)))
@@ -390,3 +391,4 @@ noncomputable def fiberClassesEquivSolutionClasses
 end Deformation.Examples
 
 end
+end Stacks

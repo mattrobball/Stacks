@@ -100,11 +100,13 @@ tag's proof is the proof below.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe m w a t v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-! ### Exactness of filtered colimits of sheaves of modules -/
 
@@ -245,3 +247,4 @@ end Separator
 end GradedModule
 
 end SheafOfModules
+end Stacks

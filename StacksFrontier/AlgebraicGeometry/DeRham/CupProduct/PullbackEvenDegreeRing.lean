@@ -46,13 +46,13 @@ embedding `𝟙` — and idempotent, by functoriality.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage AlgebraicGeometry.ProperSmoothDeRham
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage _root_.Stacks.AlgebraicGeometry.ProperSmoothDeRham
 open scoped Stacks.StandardDerivedModel
 open Stacks.Cohomology.GlobalKunneth (baseSections baseRing)
 open Stacks.Cohomology.DerivedGlobalCupProduct (sectionsComplex globalSections globalClass)
 
-attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
-  StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.StacksDraft.KFlat.modulePullback
+  Stacks.StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
 
 universe u
 
@@ -63,17 +63,17 @@ variable {X X' S S' : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S)
 
 /-- The pullback of a commutative square, written out. -/
 theorem deRhamPullbackSquare_apply (m : ℤ)
-    (z : AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) m) :
+    (z : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) m) :
     deRhamPullbackSquare g' f' f g w m z =
       ((AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-        (Scheme.Hom.deRhamAlgebras f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) m).inv ≫
-      Scheme.Hom.deRhamCohomologyPullback g' f f' g w m ≫
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) m).inv ≫
+      AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback g' f f' g w m ≫
       (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-        (Scheme.Hom.deRhamAlgebras f')
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
         (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-          (Scheme.Hom.deRhamAlgebras f')) m).hom).hom z :=
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) m).hom).hom z :=
   rfl
 
 /-- **The pullback of the class of a global cocycle** is the class of the pulled-back cocycle:
@@ -105,14 +105,14 @@ theorem deRhamPushforwardInt_one (U : (Opens X.carrier)ᵒᵖ) :
   have h1 := congrArg (fun φ => φ.val.app U ((deRhamDGA f).one.eval U))
     (deRhamPushforwardInt_f g' f' f g w 0)
   have hz : ((deRhamComplexNat f).extendXIso ComplexShape.embeddingUpNat (i := 0) rfl).hom.val.app U
-      ((deRhamDGA f).one.eval U) = (Scheme.Hom.deRhamAlgebras f).exterior.one.eval U :=
+      ((deRhamDGA f).one.eval U) = (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f).exterior.one.eval U :=
     eq_of_heq ((extendXIso_hom_val_app_heq _ 0 U _).trans
       (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra_one _ _ U))
   have h2 : (formsPushforward g' f' f g w 0).val.app U
-      ((Scheme.Hom.deRhamAlgebras f).exterior.one.eval U) =
-        (Scheme.Hom.deRhamAlgebras f').exterior.one.eval ((Opens.map g'.base).op.obj U) :=
+      ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f).exterior.one.eval U) =
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f').exterior.one.eval ((Opens.map g'.base).op.obj U) :=
     (formsPushforward_val_app g' f' f g w 0 U _).trans
-      ((Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).map_one U)
+      ((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).map_one U)
   have h3 := h1.trans (congrArg (fun t => ((deRhamComplexNat f').extendXIso
       ComplexShape.embeddingUpNat (i := 0) rfl).inv.val.app ((Opens.map g'.base).op.obj U) t)
     ((congrArg (fun t => (formsPushforward g' f' f g w 0).val.app U t) hz).trans h2))
@@ -122,24 +122,24 @@ theorem deRhamPushforwardInt_one (U : (Opens X.carrier)ᵒᵖ) :
 /-- **Pullback preserves the unit**: `g'^*1 = 1` in `H^0_{dR}`. -/
 theorem deRhamPullbackSquare_one :
     deRhamPullbackSquare g' f' f g w 0
-        (AlgebraicGeometry.SheafOfModules.deRhamOneClass (Scheme.Hom.deRhamAlgebras f)
-          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))) =
-      AlgebraicGeometry.SheafOfModules.deRhamOneClass (Scheme.Hom.deRhamAlgebras f')
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')) := by
+        (AlgebraicGeometry.SheafOfModules.deRhamOneClass (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))) =
+      AlgebraicGeometry.SheafOfModules.deRhamOneClass (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')) := by
   have e := AlgebraicGeometry.SheafOfModules.deRhamOneClass_eq_globalClass_one
-    (Scheme.Hom.deRhamAlgebras f)
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))
   have e' := AlgebraicGeometry.SheafOfModules.deRhamOneClass_eq_globalClass_one
-    (Scheme.Hom.deRhamAlgebras f')
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))
   have hs := (AlgebraicGeometry.SheafOfModules.iCycles_deRhamOneCycle
-    (Scheme.Hom.deRhamAlgebras f')
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))).trans
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).trans
     ((deRhamPushforwardInt_one g' f' f g w (op ⊤)).symm.trans (congrArg
       (fun t => ((deRhamPushforwardInt g' f' f g w).f 0).val.app (op ⊤) t)
-      (AlgebraicGeometry.SheafOfModules.iCycles_deRhamOneCycle (Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.iCycles_deRhamOneCycle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
         (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-          (Scheme.Hom.deRhamAlgebras f))).symm))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))).symm))
   exact (congrArg (deRhamPullbackSquare g' f' f g w 0) e).trans
     ((deRhamPullbackSquare_globalClass g' f' f g w 0 _ _ hs).trans e'.symm)
 
@@ -148,19 +148,19 @@ theorem deRhamPullbackSquare_one :
 along the composite square. -/
 theorem deRhamPullbackSquare_comp {X'' S'' : Scheme.{u}} (g'' : X'' ⟶ X') (f'' : X'' ⟶ S'')
     (k : S'' ⟶ S') (w' : g'' ≫ f' = f'' ≫ k) (w'' : (g'' ≫ g') ≫ f = f'' ≫ (k ≫ g)) (m : ℤ)
-    (z : AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) m) :
+    (z : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) m) :
     deRhamPullbackSquare g'' f'' f' k w' m (deRhamPullbackSquare g' f' f g w m z) =
       deRhamPullbackSquare (g'' ≫ g') f'' f (k ≫ g) w'' m z := by
   rw [deRhamPullbackSquare_apply, deRhamPullbackSquare_apply, deRhamPullbackSquare_apply,
-    ← Scheme.Hom.deRhamCohomologyPullback_comp g'' g' f f' f'' g k w w' w'' m]
+    ← AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback_comp g'' g' f f' f'' g k w w' w'' m]
   simp
 
 /-- Pullback along equal squares agrees. -/
 theorem deRhamPullbackSquare_congr {g'₁ g'₂ : X' ⟶ X} {g₁ g₂ : S' ⟶ S} (hg' : g'₁ = g'₂)
     (hg : g₁ = g₂) (w₁ : g'₁ ≫ f = f' ≫ g₁) (w₂ : g'₂ ≫ f = f' ≫ g₂) (m : ℤ)
-    (z : AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) m) :
+    (z : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) m) :
     deRhamPullbackSquare g'₁ f' f g₁ w₁ m z = deRhamPullbackSquare g'₂ f' f g₂ w₂ m z := by
   subst hg' hg
   rfl
@@ -171,13 +171,13 @@ instance isIso_formsAdjoint_id (w₀ : 𝟙 X ≫ f = f ≫ 𝟙 S) (p : ℕ) :
     IsIso (formsAdjoint (𝟙 X) f f (𝟙 S) w₀ p) :=
   AlgebraicGeometry.SheafOfModules.isIso_of_bijective_app_of_iSup_eq_top
     (ι := Unit) (fun _ => ⊤) (by simp) _ fun _ V _ =>
-      Scheme.Hom.bijective_relativeDifferentialFormsPullback_of_isIso (𝟙 X) f f w₀ (p : ℤ) V
+      AlgebraicGeometry.Scheme.Hom.bijective_relativeDifferentialFormsPullback_of_isIso (𝟙 X) f f w₀ (p : ℤ) V
 
 /-- Along the identity square, the degreewise canonical map of de Rham complexes is an
 isomorphism. -/
 instance isIso_formsPushforward_id (w₀ : 𝟙 X ≫ f = f ≫ 𝟙 S) (p : ℕ) :
     IsIso (formsPushforward (𝟙 X) f f (𝟙 S) w₀ p) := by
-  have h1 : IsIso ((_root_.pushforward (toInverseImageBase f)).map
+  have h1 : IsIso ((pushforward (toInverseImageBase f)).map
       (formsAdjoint (𝟙 X) f f (𝟙 S) w₀ p)) :=
     @Functor.map_isIso _ _ _ _ _ _ _ _ (isIso_formsAdjoint_id f w₀ p)
   unfold formsPushforward
@@ -224,8 +224,8 @@ theorem isIso_deRhamComparisonQ_id (w₀ : 𝟙 X ≫ f = f ≫ 𝟙 S) :
 /-- **Pullback along the identity square is the identity.** It is bijective, the canonical map
 being an isomorphism, and idempotent, by functoriality. -/
 theorem deRhamPullbackSquare_id (w₀ : 𝟙 X ≫ f = f ≫ 𝟙 S) (m : ℤ)
-    (z : AlgebraicGeometry.SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) m) :
+    (z : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) m) :
     deRhamPullbackSquare (𝟙 X) f f (𝟙 S) w₀ m z = z := by
   have hc := isIso_deRhamComparisonQ_id f w₀
   have hH : Function.Bijective ((DerivedCategory.homologyFunctor
@@ -252,8 +252,8 @@ theorem deRhamPullbackSquare_id (w₀ : 𝟙 X ≫ f = f ≫ 𝟙 S) (m : ℤ)
 /-- The ring `⨁_{i ≥ 0} H^{2i}_{dR}(X/S)` of even-degree relative de Rham cohomology of a morphism
 of schemes. -/
 abbrev evenDeRhamRing (p : X ⟶ S) : Type u :=
-  AlgebraicGeometry.SheafOfModules.evenDeRhamRing (Scheme.Hom.deRhamAlgebras p)
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p))
+  AlgebraicGeometry.SheafOfModules.evenDeRhamRing (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p))
 
 /-- **The pullback `⨁ H^{2i}_{dR}(X/S) ⟶ ⨁ H^{2i}_{dR}(X'/S')` of a commutative square**, a ring
 homomorphism: pullback preserves the unit and the cup product. -/
@@ -265,8 +265,8 @@ def evenDeRhamPullback : evenDeRhamRing f →+* evenDeRhamRing f' :=
 `deRhamPullbackSquare`. -/
 @[simp]
 theorem evenDeRhamPullback_of (i : ℕ)
-    (a : AlgebraicGeometry.SheafOfModules.evenDeRhamCohomology (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) i) :
+    (a : AlgebraicGeometry.SheafOfModules.evenDeRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) i) :
     evenDeRhamPullback g' f' f g w (DirectSum.of _ i a) =
       DirectSum.of _ i (deRhamPullbackSquare g' f' f g w _ a) :=
   AlgebraicGeometry.SheafOfModules.evenDeRhamRingHom_of _ _ _ _ _ _ _ i a

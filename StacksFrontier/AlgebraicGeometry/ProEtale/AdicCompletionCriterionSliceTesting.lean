@@ -62,9 +62,10 @@ only on sections over the members of the family, which is where it is used.
 * [Stacks Project, Tag 09BY](https://stacks.math.columbia.edu/tag/09BY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.RingedSite Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry AlgebraicGeometry.RingedSite Opposite
 open scoped IsMulCommutative
 
 attribute [local instance] HasDerivedCategory.standard
@@ -858,3 +859,4 @@ theorem isZero_of_isDerivedComplete_of_idealProduct_eq_top_of_sliceTestingFamily
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

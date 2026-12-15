@@ -32,9 +32,10 @@ with that of a point of an étale scheme chart of the algebraic space `R`.
 * `Deformation.Artin.predeformationEquivalenceOfFormallyEtale`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -117,11 +118,11 @@ end AlgebraicGeometry.Space
 
 namespace Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- An object of the site over `S` is determined by its image in `Over S`. -/
 theorem post_obj_injective :
-    Function.Injective (Over.post B.inclusion : BigFppfOver B S hS ⥤ Over S).obj := by
+    Function.Injective (Over.post B.inclusion : AlgebraicGeometry.BigFppfOver B S hS ⥤ Over S).obj := by
   intro U V h
   have hl : U.left = V.left := ObjectProperty.FullSubcategory.ext (congrArg Over.left h)
   apply CostructuredArrow.obj_ext U V hl
@@ -135,7 +136,7 @@ variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of
 
 /-- The spectrum of an object of `𝒞_Λ` underlying an object of the site lies in the site. -/
 theorem contains_spec_of_post_eq_site {A : Type u} [CommRing A] [Algebra Λ A]
-    {T : BigFppfOver B S hS}
+    {T : AlgebraicGeometry.BigFppfOver B S hS}
     (hT : (Over.post B.inclusion).obj T =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ)) :
     B.Contains (Spec (.of A)) :=
@@ -143,10 +144,10 @@ theorem contains_spec_of_post_eq_site {A : Type u} [CommRing A] [Algebra Λ A]
 
 /-- An object of the site whose image in `Over S` is `Spec A ⟶ Spec Λ ⟶ S` equals
 `Space.specOver B S hS iΛ A`. -/
-theorem eq_specOver_of_post_eq {A : Type u} [CommRing A] [Algebra Λ A] {T : BigFppfOver B S hS}
+theorem eq_specOver_of_post_eq {A : Type u} [CommRing A] [Algebra Λ A] {T : AlgebraicGeometry.BigFppfOver B S hS}
     (hT : (Over.post B.inclusion).obj T =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ)) :
-    T = Space.specOver B S hS iΛ A (contains_spec_of_post_eq_site iΛ hT) :=
+    T = AlgebraicGeometry.Space.specOver B S hS iΛ A (contains_spec_of_post_eq_site iΛ hT) :=
   post_obj_injective (hT.trans rfl)
 
 /-- **Deformations along a formally étale transformation.** Let `a : F ⟶ G` be formally étale,
@@ -155,9 +156,9 @@ morphism of the site lying over the closed point `Spec k ⟶ Spec A`. Then every
 over `T'` restricting to `a(x₀)` is `a(x)` for exactly one section `x` of `F` over `T'` restricting
 to `x₀`. -/
 @[sga "3 XI 1.8" "étale clause"]
-theorem existsUnique_lift_of_formallyEtale {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
-    (a : F ⟶ G) (ha : Space.FormallyEtale a) (A : ArtinianLocalAlgCat.{u, u, u} Λ k)
-    {T T' : BigFppfOver B S hS}
+theorem existsUnique_lift_of_formallyEtale {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
+    (a : F ⟶ G) (ha : AlgebraicGeometry.Space.FormallyEtale a) (A : ArtinianLocalAlgCat.{u, u, u} Λ k)
+    {T T' : AlgebraicGeometry.BigFppfOver B S hS}
     (hT : (Over.post B.inclusion).obj T =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hT' : (Over.post B.inclusion).obj T' =
@@ -177,9 +178,9 @@ theorem existsUnique_lift_of_formallyEtale {F G : (BigFppfOver B S hS)ᵒᵖ ⥤
     change algebraMap Λ k r = A.residueEquiv (IsLocalRing.residue A (algebraMap Λ A r))
     rw [← IsLocalRing.ResidueField.algebraMap_eq, ← IsScalarTower.algebraMap_apply,
       AlgEquiv.commutes]
-  have hii : i = Space.specOverHom B S hS iΛ hA hk (IsScalarTower.toAlgHom Λ A k) := by
-    apply (BigFppfOver.toScheme B S hS).map_injective
-    rw [Space.toScheme_map_specOverHom]
+  have hii : i = AlgebraicGeometry.Space.specOverHom B S hS iΛ hA hk (IsScalarTower.toAlgHom Λ A k) := by
+    apply (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
+    rw [AlgebraicGeometry.Space.toScheme_map_specOverHom]
     change ((Over.post B.inclusion).map i).left = Spec.map (CommRingCat.ofHom (residueMap A))
     rw [← hi]
     rfl
@@ -196,14 +197,14 @@ theorem existsUnique_lift_of_formallyEtale {F G : (BigFppfOver B S hS)ᵒᵖ ⥤
   obtain ⟨n, hn⟩ : IsNilpotent (IsLocalRing.maximalIdeal A) := by
     rw [← IsLocalRing.ringJacobson_eq_maximalIdeal]
     exact IsArtinianRing.isNilpotent_jacobson A
-  exact Space.existsUnique_lift_specOverHom_of_isNilpotent a ha iΛ n hπ
+  exact AlgebraicGeometry.Space.existsUnique_lift_specOverHom_of_isNilpotent a ha iΛ n hπ
     (by rwa [hker]) hA hk x₀ y hy
 
 section Chart
 
-variable (W : BigFppfOver B S hS) {𝒲 : Type v} [Category.{w} 𝒲]
-  (p𝒲 : 𝒲 ⥤ BigFppfOver B S hS) (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-  (eQ : StacksRepresentableCFG.EquivalenceOver p𝒲 (presheafOfCategories (Q ⋙ typeToCat)).p)
+variable (W : AlgebraicGeometry.BigFppfOver B S hS) {𝒲 : Type v} [Category.{w} 𝒲]
+  (p𝒲 : 𝒲 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (Q : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+  (eQ : StacksRepresentableCFG.EquivalenceOver p𝒲 (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
   (K : Over W ⥤ 𝒲) (hK : K ⋙ p𝒲 = Over.forget W) (a : yoneda.obj W ⟶ Q)
 
 variable {W p𝒲 K} in
@@ -214,18 +215,18 @@ theorem map_map_eq_of_comp_eq_forget {u u' : Over W} (f : u ⟶ u') : p𝒲.map 
 
 /-- If the representing map of `K` is formally étale, then a morphism `K(y) ⟶ K(x)` compatible
 with two deformations `x`, `y` of `w₀` is the image of a morphism `y ⟶ x`. -/
-theorem exists_map_eq_of_formallyEtale (ha : Space.FormallyEtale a)
+theorem exists_map_eq_of_formallyEtale (ha : AlgebraicGeometry.Space.FormallyEtale a)
     (hKa : ∀ u : Over W, a.app (op u.left) u.hom =
-      PresheafOfCategories.sectionOfObj eQ (K.obj u) (Functor.congr_obj hK u))
+      CategoryTheory.PresheafOfCategories.sectionOfObj eQ (K.obj u) (Functor.congr_obj hK u))
     (w₀ : Over W)
     (hw₀ : (Over.forget W ⋙ Over.post B.inclusion).obj w₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (x y : DeformationObject iΛ (Over.forget W ⋙ Over.post B.inclusion) w₀ hw₀)
     (β : K.obj y.point ⟶ K.obj x.point) (hβ : K.map y.arrow ≫ β = K.map x.arrow) :
     ∃ α : y.point ⟶ x.point, K.map α = β := by
-  have hset : p𝒲.IsFiberedInSetoids :=
+  have hset : (CategoryTheory.Functor.IsFiberedInSetoids p𝒲) :=
     StacksRepresentableCFG.isFiberedInSetoids_of_equivalenceOver eQ
-      (PresheafOfCategories.isFiberedInSetoids_discreteProjection Q)
+      (CategoryTheory.PresheafOfCategories.isFiberedInSetoids_discreteProjection Q)
   let f : y.point.left ⟶ x.point.left := eqToHom (Functor.congr_obj hK y.point).symm ≫
     p𝒲.map β ≫ eqToHom (Functor.congr_obj hK x.point)
   have hβf : p𝒲.IsHomLift f β :=
@@ -255,7 +256,7 @@ theorem exists_map_eq_of_formallyEtale (ha : Space.FormallyEtale a)
           Q.map f.op (a.app (op x.point.left) x.point.hom) :=
         NatTrans.naturality_apply a f.op x.point.hom
       rw [h₃, hKa, hKa]
-      exact (PresheafOfCategories.sectionOfObj_map eQ _ _ f β hβf).symm
+      exact (CategoryTheory.PresheafOfCategories.sectionOfObj_map eQ _ _ f β hβf).symm
     exact (hz _ ⟨Over.w y.arrow, rfl⟩).trans (hz _ ⟨h₁, h₂⟩).symm
   refine ⟨Over.homMk f key.symm, ?_⟩
   have : p𝒲.IsHomLift f β := hβf
@@ -266,9 +267,9 @@ theorem exists_map_eq_of_formallyEtale (ha : Space.FormallyEtale a)
 
 /-- If the representing map of `K` is formally étale, then every deformation of `r₀` is
 isomorphic, compatibly with `ψ : r₀ ⟶ K(w₀)`, to the image under `K` of a deformation of `w₀`. -/
-theorem exists_deformationObject_of_formallyEtale (ha : Space.FormallyEtale a)
+theorem exists_deformationObject_of_formallyEtale (ha : AlgebraicGeometry.Space.FormallyEtale a)
     (hKa : ∀ u : Over W, a.app (op u.left) u.hom =
-      PresheafOfCategories.sectionOfObj eQ (K.obj u) (Functor.congr_obj hK u))
+      CategoryTheory.PresheafOfCategories.sectionOfObj eQ (K.obj u) (Functor.congr_obj hK u))
     (w₀ : Over W)
     (hw₀ : (Over.forget W ⋙ Over.post B.inclusion).obj w₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) (r₀ : 𝒲)
@@ -283,9 +284,9 @@ theorem exists_deformationObject_of_formallyEtale (ha : Space.FormallyEtale a)
       (H : (p𝒲 ⋙ Over.post B.inclusion).obj c.point =
         (p𝒲 ⋙ Over.post B.inclusion).obj (K.obj d.point)),
       c.arrow ≫ ψ' = ψ ≫ K.map d.arrow ∧ (p𝒲 ⋙ Over.post B.inclusion).map ψ' = eqToHom H := by
-  have hset : p𝒲.IsFiberedInSetoids :=
+  have hset : (CategoryTheory.Functor.IsFiberedInSetoids p𝒲) :=
     StacksRepresentableCFG.isFiberedInSetoids_of_equivalenceOver eQ
-      (PresheafOfCategories.isFiberedInSetoids_discreteProjection Q)
+      (CategoryTheory.PresheafOfCategories.isFiberedInSetoids_discreteProjection Q)
   have hwK : p𝒲.obj (K.obj w₀) = w₀.left := Functor.congr_obj hK w₀
   let i : w₀.left ⟶ p𝒲.obj c.point := eqToHom hwK.symm ≫ p𝒲.map (inv ψ ≫ c.arrow)
   have hψinv : p𝒲.map (inv ψ) = eqToHom (post_obj_injective (hr₀.trans
@@ -304,19 +305,19 @@ theorem exists_deformationObject_of_formallyEtale (ha : Space.FormallyEtale a)
   have hiL : p𝒲.IsHomLift i (inv ψ ≫ c.arrow) :=
     IsHomLift.of_fac' p𝒲 i _ hwK rfl (by simp [i])
   obtain ⟨x, ⟨hx, hax⟩, -⟩ := existsUnique_lift_of_formallyEtale iΛ a ha c.algebra hw₀ c.base
-    i hi w₀.hom (PresheafOfCategories.sectionOfObj eQ c.point rfl)
-    ((PresheafOfCategories.sectionOfObj_map eQ rfl _ i _ hiL).symm.trans (hKa w₀).symm)
+    i hi w₀.hom (CategoryTheory.PresheafOfCategories.sectionOfObj eQ c.point rfl)
+    ((CategoryTheory.PresheafOfCategories.sectionOfObj_map eQ rfl _ i _ hiL).symm.trans (hKa w₀).symm)
   let d : DeformationObject iΛ (Over.forget W ⋙ Over.post B.inclusion) w₀ hw₀ :=
     { algebra := c.algebra
       point := Over.mk x
       arrow := Over.homMk i hx
       base := c.base
       arrow_base := hi }
-  have hs : PresheafOfCategories.sectionOfObj eQ c.point rfl =
-      PresheafOfCategories.sectionOfObj eQ (K.obj d.point) (Functor.congr_obj hK d.point) := by
+  have hs : CategoryTheory.PresheafOfCategories.sectionOfObj eQ c.point rfl =
+      CategoryTheory.PresheafOfCategories.sectionOfObj eQ (K.obj d.point) (Functor.congr_obj hK d.point) := by
     rw [← hKa]
     exact hax.symm
-  let e := PresheafOfCategories.fiberIsoOfSectionOfObj_eq eQ rfl
+  let e := CategoryTheory.PresheafOfCategories.fiberIsoOfSectionOfObj_eq eQ rfl
     (Functor.congr_obj hK d.point) hs
   let ψ' : c.point ⟶ K.obj d.point := e.hom.val
   have hψ'L : p𝒲.IsHomLift (𝟙 (p𝒲.obj c.point)) ψ' := e.hom.property
@@ -343,9 +344,9 @@ representing map `a : W ⟶ Q` is formally étale, let `w₀` be a point of `W` 
 The representing map is recorded by `hKa`: it sends the section `u` of `W` to the section of `Q`
 named by `K(u)`. -/
 noncomputable def predeformationEquivalenceOfFormallyEtale
-    (h𝒲 : p𝒲.IsFiberedInGroupoids) (ha : Space.FormallyEtale a)
+    (h𝒲 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒲)) (ha : AlgebraicGeometry.Space.FormallyEtale a)
     (hKa : ∀ u : Over W, a.app (op u.left) u.hom =
-      PresheafOfCategories.sectionOfObj eQ (K.obj u) (Functor.congr_obj hK u))
+      CategoryTheory.PresheafOfCategories.sectionOfObj eQ (K.obj u) (Functor.congr_obj hK u))
     (w₀ : Over W)
     (hw₀ : (Over.forget W ⋙ Over.post B.inclusion).obj w₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) (r₀ : 𝒲)
@@ -361,7 +362,7 @@ noncomputable def predeformationEquivalenceOfFormallyEtale
       (predeformationCategory iΛ (p𝒲 ⋙ Over.post B.inclusion) r₀ hr₀).projection := by
   haveI : K.Faithful := Functor.Faithful.of_comp_eq hK
   exact transportPredeformationEquivalence B hS iΛ (Over.forget W) p𝒲 K hK w₀ hw₀ r₀ hr₀ ψ
-    (Functor.IsFiberedInGroupoids.over_forget W) h𝒲 hψ
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget W) h𝒲 hψ
     (fun x y β hβ => exists_map_eq_of_formallyEtale iΛ W p𝒲 Q eQ K hK a ha hKa w₀ hw₀ x y β hβ)
     (exists_deformationObject_of_formallyEtale iΛ W p𝒲 Q eQ K hK a ha hKa w₀ hw₀ r₀ hr₀ ψ hψ)
 
@@ -370,3 +371,4 @@ end Chart
 end Deformation.Artin
 
 end
+end Stacks

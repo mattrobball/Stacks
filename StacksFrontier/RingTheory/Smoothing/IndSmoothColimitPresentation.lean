@@ -107,7 +107,7 @@ namespace CommRingCat
 /-- **Base change preserves colimits.** The functor `A ↦ S ⊗[R] A` from `R`-algebras to
 `S`-algebras preserves colimits, being naturally isomorphic to the pushout functor along
 `R → S`, which is a left adjoint. -/
-noncomputable instance preservesColimitsOfShape_tensorProd {R S : CommRingCat.{u}} [Algebra R S]
+noncomputable instance _root_.Stacks.CommRingCat.preservesColimitsOfShape_tensorProd {R S : CommRingCat.{u}} [Algebra R S]
     {J : Type w} [Category.{t} J] : PreservesColimitsOfShape J (tensorProd R S) :=
   preservesColimitsOfShape_of_natIso (tensorProdIsoPushout R S).symm
 
@@ -119,7 +119,7 @@ namespace CategoryTheory.Limits.ColimitPresentation
 `R`-algebras, then `S ⊗[R] X` is the colimit of the diagram `S ⊗[R] Xⱼ` of `S`-algebras, via the
 base changed cocone. In particular this holds for filtered diagrams, which is the case used to
 turn a presentation of `Λ` as a filtered colimit of smooth algebras into one of `B ⊗[C] Λ`. -/
-noncomputable def tensorProd {R S : CommRingCat.{u}} [Algebra R S] {J : Type w} [Category.{t} J]
+noncomputable def _root_.Stacks.CategoryTheory.Limits.ColimitPresentation.tensorProd {R S : CommRingCat.{u}} [Algebra R S] {J : Type w} [Category.{t} J]
     {X : Under R} (pres : ColimitPresentation J X) :
     ColimitPresentation J (CommRingCat.mkUnder S (S ⊗[R] X)) :=
   pres.map (CommRingCat.tensorProd R S)
@@ -127,9 +127,9 @@ noncomputable def tensorProd {R S : CommRingCat.{u}} [Algebra R S] {J : Type w} 
 /-- The diagram of `pres.tensorProd` is the diagram of `pres` followed by the base change functor
 `A ↦ S ⊗[R] A`. -/
 @[simp]
-lemma tensorProd_diag {R S : CommRingCat.{u}} [Algebra R S] {J : Type w} [Category.{t} J]
+lemma _root_.Stacks.CategoryTheory.Limits.ColimitPresentation.tensorProd_diag {R S : CommRingCat.{u}} [Algebra R S] {J : Type w} [Category.{t} J]
     {X : Under R} (pres : ColimitPresentation J X) :
-    pres.tensorProd.diag = pres.diag ⋙ CommRingCat.tensorProd R S :=
+    (Stacks.CategoryTheory.Limits.ColimitPresentation.tensorProd pres).diag = pres.diag ⋙ CommRingCat.tensorProd R S :=
   rfl
 
 end CategoryTheory.Limits.ColimitPresentation
@@ -228,7 +228,7 @@ theorem exists_colimitPresentation_tensorProduct_of_indSmooth (R C Λ : Type u) 
   obtain ⟨J, instJ, instFiltered, pres, hsmooth⟩ :=
     exists_colimitPresentation_smooth_of_indSmooth R C Λ h
   exact ⟨J, instJ, instFiltered, pres.diag, hsmooth,
-    pres.tensorProd.map (Under.forget (CommRingCat.of B)), rfl⟩
+    (CategoryTheory.Limits.ColimitPresentation.tensorProd pres).map (Under.forget (CommRingCat.of B)), rfl⟩
 
 end Stacks.Smoothing
 

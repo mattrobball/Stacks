@@ -46,7 +46,8 @@ that one has not been merged here.
 
 @[expose] public section
 
-open TopologicalSpace IrreducibleClosedsCodim
+namespace Stacks
+open _root_.TopologicalSpace IrreducibleClosedsCodim
 
 namespace CatenaryTopologicalSpace
 
@@ -411,3 +412,4 @@ theorem isCatenary_of_isLocallyClosed (X : Type*) [TopologicalSpace X] (hX : IsC
       hZ.isOpen_preimage_val_closure
 
 end CatenaryTopologicalSpace
+end Stacks

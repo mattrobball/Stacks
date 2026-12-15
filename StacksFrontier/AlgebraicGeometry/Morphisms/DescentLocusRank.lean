@@ -25,17 +25,19 @@ that `H⁰(X_s, 𝒪_{X_s}) = κ(s)`" ([Stacks, Tag 0BDP], first step of the pro
 
 * [Stacks Project, Tag 0BDP](https://stacks.math.columbia.edu/tag/0BDP)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `𝒪_Y ⟶ g_*𝒪_X` is an isomorphism, then so is `Γ(Y, 𝒪) ⟶ Γ(X, 𝒪)`. -/
-theorem bijective_appTop_of_isIso_structureSheafHom {X Y : Scheme.{u}} (g : X ⟶ Y)
+theorem bijective_appTop_of_isIso_structureSheafHom {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
     (h : IsIso (structureSheafHom g.toLRSHom.toShHom)) : Function.Bijective g.appTop.hom := by
   have : IsIso ((sheafToPresheaf _ _).map (structureSheafHom g.toLRSHom.toShHom)) :=
     inferInstance
@@ -45,7 +47,7 @@ theorem bijective_appTop_of_isIso_structureSheafHom {X Y : Scheme.{u}} (g : X �
 /-- **The fibres are connected** when `κ(s) ⟶ Γ(X_s, 𝒪)` is bijective, as it is when
 `𝒪 ⟶ p_*𝒪_{X_s}` is an isomorphism for the base change `p : X_s ⟶ Spec κ(s)`: a disconnected
 `X_s` would carry a nontrivial idempotent function, and a field has none. -/
-theorem connectedSpace_fiber_of_isIso_structureSheafHom {X S : Scheme.{u}} (f : X ⟶ S) (s : S)
+theorem connectedSpace_fiber_of_isIso_structureSheafHom {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S)
     (h : IsIso (structureSheafHom (pullback.snd f (S.fromSpecResidueField s)).toLRSHom.toShHom)) :
     ConnectedSpace (f.fiber s) :=
   Stacks.AmpleSectionConnected.connectedSpace_of_bijective_appTop
@@ -53,7 +55,7 @@ theorem connectedSpace_fiber_of_isIso_structureSheafHom {X S : Scheme.{u}} (f : 
     (bijective_appTop_of_isIso_structureSheafHom _ h)
 
 /-- The fibre of `f` over `s` is connected and nonempty, as a subset of `X`. -/
-theorem isConnected_preimage_singleton_of_isIso_structureSheafHom {X S : Scheme.{u}}
+theorem isConnected_preimage_singleton_of_isIso_structureSheafHom {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (s : S)
     (h : IsIso (structureSheafHom (pullback.snd f (S.fromSpecResidueField s)).toLRSHom.toShHom)) :
     _root_.IsConnected (f ⁻¹' {s}) := by
@@ -65,3 +67,4 @@ theorem isConnected_preimage_singleton_of_isIso_structureSheafHom {X S : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -90,14 +90,16 @@ is already available as
 * [Stacks Project, Tag 0DV5](https://stacks.math.columbia.edu/tag/0DV5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf Stacks.GroupCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ConstantSheaf Stacks.GroupCohomology
 open scoped FintypeCatDiscrete
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
@@ -130,7 +132,7 @@ public theorem rho_eq_one_finiteLocallyConstantSetsEquivalence_of_constant
     (σ : EtaleFundamentalGroup X.obj x) :
     ((finiteLocallyConstantSetsEquivalence B X x).functor.obj F).obj.ρ σ = 1 := by
   obtain ⟨n, ⟨e₀⟩⟩ := Finite.exists_equiv_fin E
-  refine contAction_rho_eq_one_of_iso
+  refine CategoryTheory.contAction_rho_eq_one_of_iso
     ((finiteLocallyConstantSetsEquivalence B X x).functor.mapIso
       (ObjectProperty.isoMk
         (P := fun G : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)) ↦
@@ -147,7 +149,7 @@ public def finiteLocallyConstantSetsEquivalenceEquivOfConstant
     (F : FiniteLocallyConstantSheaf B X) (E : Type (u + 1)) [Finite E]
     (e : (constantSheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))).obj E ≅ F.obj) :
     ToType ((finiteLocallyConstantSetsEquivalence B X x).functor.obj F).obj.V ≃ E :=
-  (FintypeCat.equivEquivIso.symm (contActionIsoV
+  (FintypeCat.equivEquivIso.symm (CategoryTheory.contActionIsoV
       ((finiteLocallyConstantSetsEquivalence B X x).functor.mapIso
         (ObjectProperty.isoMk
           (P := fun G : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)) ↦
@@ -288,3 +290,4 @@ end Modules
 end AlgebraicGeometry
 
 end
+end Stacks

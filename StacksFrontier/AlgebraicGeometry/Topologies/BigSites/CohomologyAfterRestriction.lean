@@ -45,18 +45,20 @@ the generic instances.
 * [Stacks Project, Tag 022K](https://stacks.math.columbia.edu/tag/022K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A localized big site is essentially small at the universe of its morphisms.** It is a slice
 of the category of schemes below a cardinal, which is essentially small by Stacks 000J. -/
 public lemma essentiallySmall_overBase {τ : CoveringTopology} (B : BigSite.{u} τ)
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) :
     EssentiallySmall.{u} (Over (base B S hS)) := by
   change EssentiallySmall.{u} (CostructuredArrow (𝟭 (siteCategory B)) (base B S hS))
   infer_instance
@@ -71,8 +73,8 @@ a localized big site is essentially small, so this is
 `Stacks.Cohomology.BiggerSite.cohomologyPresheafFunctorIso`. -/
 @[stacks 03YY "cohomology_after_restriction"]
 public noncomputable def cohomologyRestrictionIso {τ : CoveringTopology}
-    (B B' : BigSite.{u} τ) (h : IsContained B B') (S : Scheme.{u})
-    (hS : S.size < cutoff τ B)
+    (B B' : BigSite.{u} τ) (h : IsContained B B') (S : AlgebraicGeometry.Scheme.{u})
+    (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B)
     [HasSheafify (overTopology τ B S hS) Ab.{u}]
     [HasSheafify (overTopology τ B' S (largerContains h hS)) Ab.{u}]
     [HasExt.{w} (Sheaf (overTopology τ B S hS) Ab.{u})]
@@ -100,3 +102,4 @@ public noncomputable def cohomologyRestrictionIso {τ : CoveringTopology}
 end AlgebraicGeometry
 
 end
+end Stacks

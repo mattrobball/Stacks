@@ -65,17 +65,19 @@ The scalars are finally transported from the regular functions on `Spec(𝒪^h_{
 * [Stacks Project, Tag 0EPS](https://stacks.math.columbia.edu/tag/0EPS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
 
@@ -90,7 +92,7 @@ variable (R : Type u) [CommRing R] [IsLocalRing R]
     (IsLocalRing.ResidueField
       ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
         (Z.genericChart B S hS hX hdec).point)) R]
-  (hR : B.Contains (Spec (.of R)))
+  (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 /-- **`s` generates `ℒ_ξ`**: the germ at the generic point `ξ` of a prime divisor of a
 meromorphic section `s` of `ℒ` is the image, under the comparison `ℒ_ξ ⟶ 𝒦_X(ℒ)_ξ`, of a *free
@@ -251,15 +253,15 @@ theorem PrimeDivisor.generatesGenericModuleStalk_of_eval_eq_of_mem_range
       (Z.pullbacksMeromorphicSections_genericHenselianMorphism B S hS hX hdec R hR) s)
     (Z.genericHenselianChart B S hS hX hdec R hR)
     (Z.honestFreeSieve_genericHenselianChart_mem B S hS hX hdec R hR L hL s W e he hfree hmem)
-  have hsec1 : ∀ x : R, (Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom
-      ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom x) = x := fun x => by
+  have hsec1 : ∀ x : R, (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom x) = x := fun x => by
     simp
-  have hsec2 : ∀ a, (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
-      ((Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom a) = a := fun a =>
-    ConcreteCategory.congr_hom (Scheme.ΓSpecIso (CommRingCat.of R)).hom_inv_id a
-  have hbijΓ : Function.Bijective (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom :=
+  have hsec2 : ∀ a, (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom a) = a := fun a =>
+    ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).hom_inv_id a
+  have hbijΓ : Function.Bijective (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom :=
     Function.bijective_iff_has_inverse.2
-      ⟨(Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom, hsec1, hsec2⟩
+      ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom, hsec1, hsec2⟩
   exact ⟨n, hnfree.comp hbijΓ, hn.symm⟩
 
 end Generic
@@ -267,3 +269,4 @@ end Generic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

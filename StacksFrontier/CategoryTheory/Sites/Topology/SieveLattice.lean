@@ -34,6 +34,7 @@ Tags covered: 00YZ.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe w v u
@@ -51,6 +52,7 @@ def sieveSetEmbedding (U : C) : Sieve U ↪ ∀ V : C, Set (V ⟶ U) where
   inj' _ _ h := Sieve.ext fun V f => Set.ext_iff.mp (congrFun h V) f
 
 namespace Sieve
+open scoped _root_.CategoryTheory.Sieve
 
 /-- **Stacks 00YZ (2).** The partial order on sieves on `U` is inclusion: `S ≤ T` holds exactly
 when the subset of `Hom(V, U)` cut out by `S` is contained in the one cut out by `T`, for every
@@ -80,8 +82,8 @@ smallest sieve on `U` containing every `f i`. -/
 @[stacks 00YZ "(4)"]
 theorem isLeast_ofArrows {I : Type w} (Y : I → C) (f : ∀ i, Y i ⟶ U) :
     IsLeast {S : Sieve U | ∀ i, S (f i)} (Sieve.ofArrows Y f) :=
-  ⟨ofArrows_mk Y f, fun _ hT => by
-    rw [Sieve.ofArrows, generate_le_iff]
+  ⟨CategoryTheory.Sieve.ofArrows_mk Y f, fun _ hT => by
+    rw [Sieve.ofArrows, CategoryTheory.Sieve.generate_le_iff]
     rintro V g ⟨i⟩
     exact hT i⟩
 
@@ -115,3 +117,4 @@ with target `U`, and clause (6) that the minimal one is the empty subpresheaf. B
 Mathlib. -/
 add_to_stacks 00YZ "(5)" CategoryTheory.Sieve.top_apply
 add_to_stacks 00YZ "(6)" CategoryTheory.Sieve.bot_apply
+end Stacks

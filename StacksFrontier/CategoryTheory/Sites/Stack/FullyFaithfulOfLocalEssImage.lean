@@ -58,9 +58,11 @@ Stacks 046N in
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe u v w u' v' w'
 
@@ -136,8 +138,8 @@ theorem fullyFaithful_of_locallyBijective_of_isMorSheaf
     {𝒞 : Type u} [Category.{v} 𝒞]
     {A : Type u'} {B : Type v'} [Category.{w} A] [Category.{w} B]
     {p : A ⥤ 𝒞} {q : B ⥤ 𝒞} [p.IsFibered] [q.IsFibered]
-    {F : A ⥤ B} (hF : p.IsFibredOneMorphism q F)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    {F : A ⥤ B} (hF : (IsFibredOneMorphism p q F))
+    (hp : (IsFiberedInGroupoids p)) (hq : (IsFiberedInGroupoids q))
     (J : GrothendieckTopology 𝒞)
     (hp' : ∀ (U : 𝒞) (a b : p.Fiber U), IsMorSheaf p J U a b)
     (hq' : ∀ (U : 𝒞) (a b : q.Fiber U), IsMorSheaf q J U a b)
@@ -149,11 +151,11 @@ theorem fullyFaithful_of_locallyBijective_of_isMorSheaf
       (Fiber.mapOfComp p q F hF.comp_eq U).Faithful by
     obtain ⟨hfull, hfaith⟩ :=
       (IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber p q hp hq F hF.comp_eq).2 hh
-    exact ⟨FullyFaithful.ofFullyFaithful F⟩
+    exact ⟨Functor.FullyFaithful.ofFullyFaithful F⟩
   intro U
   suffices hh : Nonempty (fiberFunctorOfCompEq hF.comp_eq U).FullyFaithful from
     ⟨hh.some.full, hh.some.faithful⟩
-  rw [FullyFaithful.nonempty_iff_map_bijective]
+  rw [Functor.FullyFaithful.nonempty_iff_map_bijective]
   intro x y
   obtain ⟨R, hR, hl⟩ := hlocal U x y
   have hiso : IsIso (hF.morPresheafMap x y) :=
@@ -185,8 +187,8 @@ theorem fullyFaithful_of_locallyEssImage_of_isMorSheaf
     [Category.{w} A₀] [Category.{w} A] [Category.{w} B]
     {p₀ : A₀ ⥤ 𝒞} {p : A ⥤ 𝒞} {q : B ⥤ 𝒞} [p.IsFibered] [q.IsFibered]
     (I : A₀ ⥤ A) (hI : I ⋙ p = p₀) (hi : I.FullyFaithful)
-    {F : A ⥤ B} (hF : p.IsFibredOneMorphism q F) (hIF : (I ⋙ F).FullyFaithful)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    {F : A ⥤ B} (hF : (IsFibredOneMorphism p q F)) (hIF : (I ⋙ F).FullyFaithful)
+    (hp : (IsFiberedInGroupoids p)) (hq : (IsFiberedInGroupoids q))
     (J : GrothendieckTopology 𝒞)
     (hp' : ∀ (U : 𝒞) (a b : p.Fiber U), IsMorSheaf p J U a b)
     (hq' : ∀ (U : 𝒞) (a b : q.Fiber U), IsMorSheaf q J U a b)
@@ -214,7 +216,8 @@ theorem fullyFaithful_of_locallyEssImage_of_isMorSheaf
   have : (If ⋙ Ff).Faithful := Fiber.faithful_mapOfComp hw V
   apply bijective_map_of_isoPair Ff ea.symm eb.symm
   exact (Function.Bijective.of_comp_iff _
-    ((FullyFaithful.ofFullyFaithful If).map_bijective a b)).1
-    ((FullyFaithful.ofFullyFaithful (If ⋙ Ff)).map_bijective a b)
+    ((Functor.FullyFaithful.ofFullyFaithful If).map_bijective a b)).1
+    ((Functor.FullyFaithful.ofFullyFaithful (If ⋙ Ff)).map_bijective a b)
 
 end CategoryTheory.Functor
+end Stacks

@@ -31,6 +31,7 @@ two equations are the componentwise form of equality of morphisms of groupoid sc
 * [Stacks Project, Tag 0APD](https://stacks.math.columbia.edu/tag/0APD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -39,16 +40,17 @@ open Stacks.Groupoids
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of groupoid schemes is cartesian if its square of source maps is a pullback. -/
 @[stacks 0APD "the cartesian condition"]
-abbrev IsCartesian {S : Scheme.{u}} {G H : GroupoidScheme S}
+abbrev IsCartesian {S : AlgebraicGeometry.Scheme.{u}} {G H : GroupoidScheme S}
     (F : GroupoidScheme.Hom G H) : Prop :=
   IsPullback F.mapArrows.left G.source.left H.source.left F.mapObjects.left
 
 /-- A groupoid scheme cartesian over a fixed groupoid scheme `H`. -/
 @[stacks 0APD "groupoid schemes cartesian over a fixed groupoid scheme"]
-structure CartesianOver {S : Scheme.{u}} (H : GroupoidScheme S) where
+structure CartesianOver {S : AlgebraicGeometry.Scheme.{u}} (H : GroupoidScheme S) where
   /-- The groupoid scheme lying over `H`. -/
   left : GroupoidScheme S
   /-- Its structure morphism to `H`. -/
@@ -59,7 +61,7 @@ structure CartesianOver {S : Scheme.{u}} (H : GroupoidScheme S) where
 /-- A morphism of groupoid schemes cartesian over `H` is a morphism compatible with both
 components of the structure morphisms to `H`. -/
 @[stacks 0APD "morphisms cartesian over a fixed groupoid scheme"]
-structure CartesianOver.Hom {S : Scheme.{u}} {H : GroupoidScheme S}
+structure CartesianOver.Hom {S : AlgebraicGeometry.Scheme.{u}} {H : GroupoidScheme S}
     (X Y : CartesianOver H) where
   /-- The underlying morphism of groupoid schemes. -/
   hom : GroupoidScheme.Hom X.left Y.left
@@ -71,3 +73,4 @@ structure CartesianOver.Hom {S : Scheme.{u}} {H : GroupoidScheme S}
 end AlgebraicGeometry
 
 end
+end Stacks

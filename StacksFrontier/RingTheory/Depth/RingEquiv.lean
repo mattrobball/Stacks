@@ -31,6 +31,7 @@ The proof needs nothing but the definition of `Module.depth` and Mathlib's
 * [Stacks Project, Tag 00LI](https://stacks.math.columbia.edu/tag/00LI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- A ring isomorphism matches the regular sequences in an ideal with those in its image, so the
@@ -76,3 +77,4 @@ public theorem Module.depth_self_eq_of_ringEquiv {A B : Type*} [CommRing A] [Com
   exact IsLocalRing.map_ringEquiv_maximalIdeal e
 
 end
+end Stacks

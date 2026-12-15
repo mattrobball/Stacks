@@ -18,6 +18,7 @@ its target, agreeing with the original divided powers on homogeneous cycles (Tag
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
 
 universe u v w t
@@ -689,3 +690,4 @@ public theorem dividedPowerStructureOnHomology_of_surjective
   exact hrepr
 
 end DividedPowers.TateResolution
+end Stacks

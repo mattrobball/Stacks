@@ -42,11 +42,13 @@ charts at `s` (the pointwise conclusion of Stacks 0E6F), from
 * [Stacks Project, Tag 0E6F](https://stacks.math.columbia.edu/tag/0E6F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -117,3 +119,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

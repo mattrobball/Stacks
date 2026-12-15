@@ -100,46 +100,48 @@ local finite presentation comes from that of `f ∣_ U` by base change
 * [Stacks Project, Tag 02OS](https://stacks.math.columbia.edu/tag/02OS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A kernel ideal restricts to zero on any open inside the open it is the kernel of.** A
 section of `𝒪_T` vanishing on `V` vanishes on the smaller `W`, so the closed subscheme cut out
 by `V.ι.ker` meets `W` in all of `W`. -/
-theorem comap_ker_ι_eq_bot_of_le {T : Scheme.{u}} {V W : T.Opens} (h : W ≤ V) :
+theorem comap_ker_ι_eq_bot_of_le {T : AlgebraicGeometry.Scheme.{u}} {V W : T.Opens} (h : W ≤ V) :
     (V.ι.ker).comap W.ι = ⊥ := by
-  rw [← T.homOfLE_ι h, Scheme.IdealSheafData.comap_comp, ker_comap_self,
-    Scheme.IdealSheafData.comap_bot]
+  rw [← T.homOfLE_ι h, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, ker_comap_self,
+    AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]
 
 /-- **A property stable under base change passes from `f` over `U` to a base change of `f` over
 the inverse image of `U`.** Both morphisms are base changes of `f` along `U' ⟶ U ⟶ S`, so
 `AlgebraicGeometry.prop_iff_of_isPullback` identifies them. -/
 theorem morphismRestrict_pullback_snd_preimage_of_isStableUnderBaseChange
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] {X S T : Scheme.{u}}
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] {X S T : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (b : T ⟶ S) (U : S.Opens) (h : P (f ∣_ U)) :
     P (pullback.snd f b ∣_ (b ⁻¹ᵁ U)) := by
   have _ : P.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
   refine (prop_iff_of_isPullback P
     (isPullback_pullback_snd_morphismRestrict f U (b ∣_ U) ((b ⁻¹ᵁ U).ι ≫ b)
-      (morphismRestrict_ι b U))
+      (AlgebraicGeometry.morphismRestrict_ι b U))
     (isPullback_morphismRestrict_pullback_snd f b (b ⁻¹ᵁ U))).mp ?_
   exact MorphismProperty.of_isPullback (IsPullback.of_hasPullback (f ∣_ U) (b ∣_ U)) h
 
 /-- The support of the inverse image of an ideal sheaf is the preimage of its support. -/
-private theorem coe_support_comap {X Y : Scheme.{u}} (g : X ⟶ Y) (I : Y.IdealSheafData) :
+private theorem coe_support_comap {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (I : Y.IdealSheafData) :
     ((I.comap g).support : Set X) = g.base ⁻¹' (I.support : Set Y) := by
-  rw [Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage]
 
 /-- **Over an open of the blowup lying over `U`, the strict transform of `X` is the whole base
 change.** The defining ideal of the strict transform is the kernel ideal of the inclusion of the
 complement of the exceptional divisor's inverse image, and that complement contains the inverse
 image of `U` because the centre is supported away from `U`. -/
-theorem isIso_strictTransformι_morphismRestrict_of_disjoint {X S : Scheme.{u}} (f : X ⟶ S)
+theorem isIso_strictTransformι_morphismRestrict_of_disjoint {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (I : S.IdealSheafData) (U : S.Opens) (hdisj : Disjoint (U : Set S) (I.support : Set S)) :
     IsIso ((Stacks.StrictTransform.ideal f (blowUpToBase I) (exceptionalIdeal I)).subschemeι ∣_
       (pullback.snd f (blowUpToBase I) ⁻¹ᵁ (blowUpToBase I ⁻¹ᵁ U))) := by
@@ -158,31 +160,31 @@ theorem isIso_strictTransformι_morphismRestrict_of_disjoint {X S : Scheme.{u}} 
 that open the strict transform is the base change, by
 `AlgebraicGeometry.isIso_strictTransformι_morphismRestrict_of_disjoint`, and the base change of
 `f ∣_ U` is locally of finite presentation. -/
-theorem locallyOfFinitePresentation_strictTransformToBlowUp_morphismRestrict {X S : Scheme.{u}}
+theorem locallyOfFinitePresentation_strictTransformToBlowUp_morphismRestrict {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (I : S.IdealSheafData) (U : S.Opens)
     (hdisj : Disjoint (U : Set S) (I.support : Set S))
-    (h : LocallyOfFinitePresentation (f ∣_ U)) :
-    LocallyOfFinitePresentation (strictTransformToBlowUp f I ∣_ (blowUpToBase I ⁻¹ᵁ U)) := by
+    (h : AlgebraicGeometry.LocallyOfFinitePresentation (f ∣_ U)) :
+    AlgebraicGeometry.LocallyOfFinitePresentation (strictTransformToBlowUp f I ∣_ (blowUpToBase I ⁻¹ᵁ U)) := by
   have _ := isIso_strictTransformι_morphismRestrict_of_disjoint f I U hdisj
-  have _ : MorphismProperty.RespectsIso (@LocallyOfFinitePresentation) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFinitePresentation) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have _ : MorphismProperty.ContainsIdentities (@LocallyOfFinitePresentation) :=
-    ⟨fun T ↦ inferInstanceAs (LocallyOfFinitePresentation (𝟙 T))⟩
-  have hA : LocallyOfFinitePresentation
+  have _ : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.LocallyOfFinitePresentation) :=
+    ⟨fun T ↦ inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (𝟙 T))⟩
+  have hA : AlgebraicGeometry.LocallyOfFinitePresentation
       ((Stacks.StrictTransform.ideal f (blowUpToBase I) (exceptionalIdeal I)).subschemeι ∣_
         (pullback.snd f (blowUpToBase I) ⁻¹ᵁ (blowUpToBase I ⁻¹ᵁ U))) :=
     MorphismProperty.of_isIso _ _
-  have hB : LocallyOfFinitePresentation
+  have hB : AlgebraicGeometry.LocallyOfFinitePresentation
       (pullback.snd f (blowUpToBase I) ∣_ (blowUpToBase I ⁻¹ᵁ U)) :=
     morphismRestrict_pullback_snd_preimage_of_isStableUnderBaseChange
-      (@LocallyOfFinitePresentation) f (blowUpToBase I) U h
+      (@AlgebraicGeometry.LocallyOfFinitePresentation) f (blowUpToBase I) U h
   rw [show strictTransformToBlowUp f I =
     (Stacks.StrictTransform.ideal f (blowUpToBase I)
         (exceptionalIdeal I)).subschemeι ≫ pullback.snd f (blowUpToBase I) from rfl,
-    morphismRestrict_comp]
-  exact MorphismProperty.comp_mem (W := @LocallyOfFinitePresentation) _ _ hA hB
+    AlgebraicGeometry.morphismRestrict_comp]
+  exact MorphismProperty.comp_mem (W := @AlgebraicGeometry.LocallyOfFinitePresentation) _ _ hA hB
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **Stacks Project, Tag 081R, with the support of the centre pinned down.** Let `S` be a
 quasi-compact and quasi-separated scheme, let `f : X ⟶ S` be of finite type and quasi-separated
@@ -200,16 +202,16 @@ supports; `I` being supported away from `U`, that union is the complement of `U`
 This is the clause [Stacks, Tag 081S] needs beyond tag 081R: it makes the inverse image of `U`
 in the blowup the complement of the exceptional divisor. -/
 theorem exists_isAdmissibleBlowup_flat_finitePresentation_support_eq_compl_of_flatteningCentre
-    [CompactSpace S] [QuasiSeparatedSpace S] [LocallyOfFiniteType f] [QuasiCompact f]
-    [QuasiSeparated f] (U : S.Opens) (hU : IsCompact (U : Set S))
-    [LocallyOfFinitePresentation (f ∣_ U)]
+    [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (U : S.Opens) (hU : IsCompact (U : Set S))
+    [AlgebraicGeometry.LocallyOfFinitePresentation (f ∣_ U)]
     (hflat : ∃ I : S.IdealSheafData, FinitePresentation I.subschemeι ∧
-      Disjoint (U : Set S) (I.support : Set S) ∧ Flat (strictTransformToBlowUp f I)) :
+      Disjoint (U : Set S) (I.support : Set S) ∧ AlgebraicGeometry.Flat (strictTransformToBlowUp f I)) :
     ∃ ℐ : S.IdealSheafData,
       FinitePresentation ℐ.subschemeι ∧
         (ℐ.support : Set S) = (U : Set S)ᶜ ∧
           Stacks.Blowup.IsAdmissibleBlowup U (blowUpToBase ℐ) ∧
-            Flat (strictTransformToBlowUp f ℐ) ∧
+            AlgebraicGeometry.Flat (strictTransformToBlowUp f ℐ) ∧
               FinitePresentation (strictTransformToBlowUp f ℐ) := by
   obtain ⟨I, hIfp, hIdisj, hIflat⟩ := hflat
   have _ := hIflat
@@ -229,7 +231,7 @@ theorem exists_isAdmissibleBlowup_flat_finitePresentation_support_eq_compl_of_fl
   have hKsuppJ : (I * J).supportSet = J.supportSet := by
     have hmul : (I * J).supportSet = I.supportSet ∪ J.supportSet :=
       congrArg (fun C : Closeds S ↦ (C : Set S))
-        (Scheme.IdealSheafData.support_mul (I := I) (J := J)) |>.trans
+        (AlgebraicGeometry.Scheme.IdealSheafData.support_mul (I := I) (J := J)) |>.trans
         (Closeds.coe_sup _ _)
     rw [hmul, Set.union_eq_right.mpr hIsubJ]
   have hKsupp : (((I * J).support : Set S)) = (U : Set S)ᶜ := hKsuppJ.trans hJsupp
@@ -254,23 +256,23 @@ theorem exists_isAdmissibleBlowup_flat_finitePresentation_support_eq_compl_of_fl
     exact Stacks.Divisors.isSchemeTheoreticallyDense_compl_of_isEffectiveCartierDivisor
       (exceptionalIdeal Z) inferInstance
   have hretro : IsRetrocompact (U₂ : Set (blowUp Z)) := by
-    have hqc : QuasiCompact U₂.ι := by
+    have hqc : AlgebraicGeometry.QuasiCompact U₂.ι := by
       rw [hEV]
       infer_instance
     rw [IsRetrocompact_iff_isSpectralMap_subtypeVal]
-    exact quasiCompact_iff_isSpectralMap.mp hqc
+    exact AlgebraicGeometry.quasiCompact_iff_isSpectralMap.mp hqc
   -- the strict transform of a flat scheme is the whole base change
   have hbot : Stacks.StrictTransform.ideal f₁ (blowUpToBase Z) (exceptionalIdeal Z) = ⊥ :=
-    strictTransformIdeal_eq_bot_of_flat_at_exceptional f₁ Z fun x _ ↦ Flat.stalkMap f₁ x
+    strictTransformIdeal_eq_bot_of_flat_at_exceptional f₁ Z fun x _ ↦ AlgebraicGeometry.Flat.stalkMap f₁ x
   have _ : IsIso (Stacks.StrictTransform.ideal f₁ (blowUpToBase Z)
       (exceptionalIdeal Z)).subschemeι := by
     rw [hbot]
     infer_instance
   set f₂ := strictTransformToBlowUp f₁ Z with hf₂
-  have _ : Flat f₂ := inferInstance
-  have _ : LocallyOfFiniteType f₂ := inferInstance
+  have _ : AlgebraicGeometry.Flat f₂ := inferInstance
+  have _ : AlgebraicGeometry.LocallyOfFiniteType f₂ := inferInstance
   -- local finite presentation over the inverse image of `U`, in two steps
-  have hlfp₁ : LocallyOfFinitePresentation (f₁ ∣_ U₁) :=
+  have hlfp₁ : AlgebraicGeometry.LocallyOfFinitePresentation (f₁ ∣_ U₁) :=
     locallyOfFinitePresentation_strictTransformToBlowUp_morphismRestrict f I U hIdisj
       inferInstance
   have hZdisj : Disjoint (U₁ : Set (blowUp I)) (Z.support : Set (blowUp I)) := by
@@ -278,10 +280,10 @@ theorem exists_isAdmissibleBlowup_flat_finitePresentation_support_eq_compl_of_fl
       rw [hZ, coe_support_comap, hJsupp, Set.preimage_compl]
       rfl
     exact disjoint_compl_right.mono_right hZs.le
-  have hlfp₂ : LocallyOfFinitePresentation (f₂ ∣_ U₂) :=
+  have hlfp₂ : AlgebraicGeometry.LocallyOfFinitePresentation (f₂ ∣_ U₂) :=
     locallyOfFinitePresentation_strictTransformToBlowUp_morphismRestrict f₁ Z U₁ hZdisj hlfp₁
   have _ := hlfp₂
-  have hlfp : LocallyOfFinitePresentation f₂ :=
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation f₂ :=
     FinitePresentationFromDenseOpen.locallyOfFinitePresentation_of_flat_of_retrocompact_dense_open
       f₂ U₂ hretro hdense
   -- transport along the identification of the composite blowup with the blowup in `I * J`
@@ -291,7 +293,7 @@ theorem exists_isAdmissibleBlowup_flat_finitePresentation_support_eq_compl_of_fl
     ⟨e.inv.left, Over.hom_left_inv_left e, Over.inv_left_hom_left e⟩
   have hg' : g.hom ≫ strictTransformToBlowUp f (I * J) = f₂ ≫ e.hom.left :=
     hg.trans (Category.assoc _ _ _).symm
-  have key : ∀ P : MorphismProperty Scheme.{u}, P.RespectsIso → P f₂ →
+  have key : ∀ P : MorphismProperty AlgebraicGeometry.Scheme.{u}, P.RespectsIso → P f₂ →
       P (strictTransformToBlowUp f (I * J)) := by
     intro P hresp hP
     rw [← P.cancel_left_of_respectsIso g.hom, hg', P.cancel_right_of_respectsIso]
@@ -299,9 +301,9 @@ theorem exists_isAdmissibleBlowup_flat_finitePresentation_support_eq_compl_of_fl
   refine ⟨I * J, hKfp, hKsupp,
     (Stacks.Blowup.isAdmissibleBlowup_iff U (blowUpToBase (I * J))).mpr
       ⟨I * J, hKfp, disjoint_compl_right.mono_right hKsupp.le, Iso.refl _, Category.id_comp _⟩,
-    key @Flat MorphismProperty.IsStableUnderBaseChange.respectsIso inferInstance, ?_⟩
+    key @AlgebraicGeometry.Flat MorphismProperty.IsStableUnderBaseChange.respectsIso inferInstance, ?_⟩
   exact (finitePresentation_strictTransformToBlowUp_iff f (I * J)).mpr
-    (key @LocallyOfFinitePresentation MorphismProperty.IsStableUnderBaseChange.respectsIso
+    (key @AlgebraicGeometry.LocallyOfFinitePresentation MorphismProperty.IsStableUnderBaseChange.respectsIso
       hlfp)
 
 /-- **Stacks Project, Tag 081R.** Let `S` be a quasi-compact and quasi-separated scheme, let
@@ -327,15 +329,15 @@ finite TYPE to one of finite PRESENTATION is what applies it (tag 04II immerses 
 affine space over the base and tag 080G transports the conclusion back).
 -/
 theorem exists_isAdmissibleBlowup_flat_finitePresentation_of_flatteningCentre [CompactSpace S]
-    [QuasiSeparatedSpace S] [LocallyOfFiniteType f] [QuasiCompact f] [QuasiSeparated f]
-    (U : S.Opens) (hU : IsCompact (U : Set S)) [LocallyOfFinitePresentation (f ∣_ U)]
+    [QuasiSeparatedSpace S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    (U : S.Opens) (hU : IsCompact (U : Set S)) [AlgebraicGeometry.LocallyOfFinitePresentation (f ∣_ U)]
     (hflat : ∃ I : S.IdealSheafData, FinitePresentation I.subschemeι ∧
-      Disjoint (U : Set S) (I.support : Set S) ∧ Flat (strictTransformToBlowUp f I)) :
+      Disjoint (U : Set S) (I.support : Set S) ∧ AlgebraicGeometry.Flat (strictTransformToBlowUp f I)) :
     ∃ ℐ : S.IdealSheafData,
       FinitePresentation ℐ.subschemeι ∧
         Disjoint (U : Set S) (ℐ.support : Set S) ∧
           Stacks.Blowup.IsAdmissibleBlowup U (blowUpToBase ℐ) ∧
-            Flat (strictTransformToBlowUp f ℐ) ∧
+            AlgebraicGeometry.Flat (strictTransformToBlowUp f ℐ) ∧
               FinitePresentation (strictTransformToBlowUp f ℐ) := by
   obtain ⟨ℐ, hfp, hsupp, hadm, hflat', hfpst⟩ :=
     exists_isAdmissibleBlowup_flat_finitePresentation_support_eq_compl_of_flatteningCentre f U hU
@@ -366,15 +368,15 @@ finite TYPE to one of finite PRESENTATION is what applies it (tag 04II immerses 
 affine space over the base and tag 080G transports the conclusion back).
 -/
 theorem exists_isAdmissibleBlowup_flat_finitePresentation_strictTransform_of_affineCharts
-    [CompactSpace S] [QuasiSeparatedSpace S] [LocallyOfFiniteType f] [QuasiCompact f]
-    [QuasiSeparated f] (U : S.Opens) (hU : IsCompact (U : Set S))
-    [LocallyOfFinitePresentation (f ∣_ U)]
-    (H : AffineChartFlatteningCentre f X.unitModule U) :
+    [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (U : S.Opens) (hU : IsCompact (U : Set S))
+    [AlgebraicGeometry.LocallyOfFinitePresentation (f ∣_ U)]
+    (H : AffineChartFlatteningCentre f (AlgebraicGeometry.Scheme.unitModule X) U) :
     ∃ ℐ : S.IdealSheafData,
       FinitePresentation ℐ.subschemeι ∧
         Disjoint (U : Set S) (ℐ.support : Set S) ∧
           Stacks.Blowup.IsAdmissibleBlowup U (blowUpToBase ℐ) ∧
-            Flat (strictTransformToBlowUp f ℐ) ∧
+            AlgebraicGeometry.Flat (strictTransformToBlowUp f ℐ) ∧
               FinitePresentation (strictTransformToBlowUp f ℐ) :=
   exists_isAdmissibleBlowup_flat_finitePresentation_of_flatteningCentre f U hU
     (let ⟨I, hIfp, hIdisj, _, hIflat⟩ :=
@@ -408,19 +410,20 @@ space of [Stacks, Tag 04II] and \
 [Stacks, Tag 0811]); the finite-presentation clause comes from the flatness clause by \
 [Stacks, Tag 081N]"]
 theorem exists_isAdmissibleBlowup_flat_finitePresentation_strictTransform_of_affineCase
-    [CompactSpace S] [QuasiSeparatedSpace S] [LocallyOfFiniteType f] [QuasiCompact f]
-    [QuasiSeparated f] (U : S.Opens) (hU : IsCompact (U : Set S)) (hflat : Flat (f ∣_ U))
-    (hfp : LocallyOfFinitePresentation (f ∣_ U)) :
+    [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (U : S.Opens) (hU : IsCompact (U : Set S)) (hflat : AlgebraicGeometry.Flat (f ∣_ U))
+    (hfp : AlgebraicGeometry.LocallyOfFinitePresentation (f ∣_ U)) :
     ∃ ℐ : S.IdealSheafData,
       FinitePresentation ℐ.subschemeι ∧
         Disjoint (U : Set S) (ℐ.support : Set S) ∧
           Stacks.Blowup.IsAdmissibleBlowup U (blowUpToBase ℐ) ∧
-            Flat (strictTransformToBlowUp f ℐ) ∧
+            AlgebraicGeometry.Flat (strictTransformToBlowUp f ℐ) ∧
               FinitePresentation (strictTransformToBlowUp f ℐ) := by
-  have _ : LocallyOfFinitePresentation (f ∣_ U) := hfp
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation (f ∣_ U) := hfp
   exact exists_isAdmissibleBlowup_flat_finitePresentation_strictTransform_of_affineCharts f U hU
     (AffineChartFlatteningCentre.of_affineCase f U hU hflat hfp)
 
 end AlgebraicGeometry
 
 end
+end Stacks

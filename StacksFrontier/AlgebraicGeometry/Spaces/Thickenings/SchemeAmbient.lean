@@ -57,15 +57,17 @@ Stacks 07VT as hypotheses; the statements here carry none of them.
 * [Stacks Project, Tag 03KE](https://stacks.math.columbia.edu/tag/03KE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A thickening of an affine algebraic space is affine**, in the morphism form. -/
 theorem isAffineSpace_of_isThickeningHom {X X' : AlgebraicSpaces B S hS} (i : X ⟶ X')
@@ -90,8 +92,8 @@ theorem exists_isOpenSubspace_isAffineSpace_of_isThickening {X : AlgebraicSpaces
   have hT : IsThickening B S hS U'sp (G.preimage U'.ι) :=
     isThickening_preimage B S hS G (ObjectProperty.homMk U'.ι : U'sp ⟶ X) hG
   subst hUeq
-  have h₁ := Subfunctor.isPullback_preimage G.ι U'
-  have h₂ := Subfunctor.isPullback_preimage U'.ι G
+  have h₁ := CategoryTheory.Subfunctor.isPullback_preimage G.ι U'
+  have h₂ := CategoryTheory.Subfunctor.isPullback_preimage U'.ι G
   exact C1573.isAffineSpace_of_isThickening B S hS hT
     (hUa.of_iso (h₁.flip.isoIsPullback _ _ h₂))
 
@@ -106,3 +108,4 @@ theorem isThickening_reduction (X : AlgebraicSpaces B S hS) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -52,9 +52,10 @@ of its structure morphism, and they agree over `V`. None of it uses more than su
 * [Stacks Project, Tag 0E91](https://stacks.math.columbia.edu/tag/0E91)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -195,7 +196,7 @@ presheaves glued: a section of the glued presheaf over an object `X` lying over 
 component over `U ⨯ X`, and the graph of `X ⟶ U` carries it back to a section over `X`. This is
 `CategoryTheory.SubterminalGlueing.gluedRestrictLeftHom` over a subterminal base. -/
 noncomputable def gluedRestrictLeftHomSub (jU : U ⟶ Z) :
-    pullback (gluedOverToBase hU hW hV φ Z) (yoneda.map jU) ⟶ A.left where
+    Limits.pullback (gluedOverToBase hU hW hV φ Z) (yoneda.map jU) ⟶ A.left where
   app X := ↾fun z => A.left.map (prod.lift
       ((pullback.snd (gluedOverToBase hU hW hV φ Z) (yoneda.map jU)).app X z) (𝟙 X.unop)).op
     (((pullback.fst (gluedOverToBase hU hW hV φ Z) (yoneda.map jU)).app X z).1.val.1)
@@ -226,7 +227,7 @@ noncomputable def gluedRestrictLeftHomSub (jU : U ⟶ Z) :
 
 /-- The comparison from the restriction to `U` of the glued presheaf, read on sections. -/
 theorem gluedRestrictLeftHomSub_app_apply (jU : U ⟶ Z) (X : Cᵒᵖ)
-    (z : (pullback (gluedOverToBase hU hW hV φ Z) (yoneda.map jU)).obj X) :
+    (z : (Limits.pullback (gluedOverToBase hU hW hV φ Z) (yoneda.map jU)).obj X) :
     (gluedRestrictLeftHomSub hU hW hV φ jU).app X z =
       A.left.map (prod.lift
           ((pullback.snd (gluedOverToBase hU hW hV φ Z) (yoneda.map jU)).app X z)
@@ -331,7 +332,7 @@ include hZ in
 off the second component of the compatible pair and carries it back along the graph. -/
 theorem gluedRestrictRightIsoSub_hom_left_app {jU : U ⟶ Z} {jW : W ⟶ Z}
     (hVp : IsPullback iU iW jU jW) (X : Cᵒᵖ)
-    (z : (pullback (gluedOverToBase hU hW hV φ Z) (yoneda.map jW)).obj X) :
+    (z : (Limits.pullback (gluedOverToBase hU hW hV φ Z) (yoneda.map jW)).obj X) :
     (gluedRestrictRightIsoSub hU hW hV φ hZ hVp).hom.left.app X z =
       Bb.left.map (prod.lift
           ((pullback.snd (gluedOverToBase hU hW hV φ Z) (yoneda.map jW)).app X z)
@@ -511,8 +512,8 @@ theorem IsSubterminal.isPullback_prod {T : C} (hT : IsSubterminal T) {X Y : C} (
 the chosen fibre product. This generalises
 `CategoryTheory.prodIsoPullbackOfIsTerminal`. -/
 noncomputable def prodIsoPullbackOfIsSubterminal {T : C} (hT : IsSubterminal T) {X Y : C}
-    (f : X ⟶ T) (g : Y ⟶ T) [HasBinaryProduct X Y] [HasPullback g f] : X ⨯ Y ≅ pullback g f :=
-  (hT.isPullback_prod f g).flip.isoPullback
+    (f : X ⟶ T) (g : Y ⟶ T) [HasBinaryProduct X Y] [HasPullback g f] : X ⨯ Y ≅ Limits.pullback g f :=
+  ((CategoryTheory.IsSubterminal.isPullback_prod hT f g)).flip.isoPullback
 
 namespace SubterminalGlueing
 
@@ -531,7 +532,7 @@ the identification of the product with the fibre product being
 noncomputable def prodGluedRestrictLeftIsoSub {jU : U ⟶ Z} {jW : W ⟶ Z}
     (hVp : IsPullback iU iW jU jW) :
     (yoneda.obj U : Cᵒᵖ ⥤ Type v) ⨯ gluedPresheafOver hU hW hV φ Z ≅ A.left :=
-  prodIsoPullbackOfIsSubterminal hZ.yonedaObj (yoneda.map jU) (gluedOverToBase hU hW hV φ Z) ≪≫
+  prodIsoPullbackOfIsSubterminal (CategoryTheory.IsSubterminal.yonedaObj hZ) (yoneda.map jU) (gluedOverToBase hU hW hV φ Z) ≪≫
     (Over.forget (yoneda.obj U)).mapIso (gluedRestrictLeftIsoSub hU hW hV φ hZ hVp)
 
 include hZ in
@@ -539,7 +540,7 @@ include hZ in
 noncomputable def prodGluedRestrictRightIsoSub {jU : U ⟶ Z} {jW : W ⟶ Z}
     (hVp : IsPullback iU iW jU jW) :
     (yoneda.obj W : Cᵒᵖ ⥤ Type v) ⨯ gluedPresheafOver hU hW hV φ Z ≅ Bb.left :=
-  prodIsoPullbackOfIsSubterminal hZ.yonedaObj (yoneda.map jW) (gluedOverToBase hU hW hV φ Z) ≪≫
+  prodIsoPullbackOfIsSubterminal (CategoryTheory.IsSubterminal.yonedaObj hZ) (yoneda.map jW) (gluedOverToBase hU hW hV φ Z) ≪≫
     (Over.forget (yoneda.obj W)).mapIso (gluedRestrictRightIsoSub hU hW hV φ hZ hVp)
 
 end SubterminalGlueing
@@ -547,10 +548,11 @@ end SubterminalGlueing
 end CategoryTheory
 
 namespace AlgebraicGeometry.FinitePresentationSpacesOver
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.SubterminalGlueing
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z U W V : BigFppfOver B S hS} (hZ : IsSubterminal Z) (hU : IsSubterminal U)
   (hW : IsSubterminal W) {jU : U ⟶ Z} {jW : W ⟶ Z} {iU : V ⟶ U} {iW : V ⟶ W}
   (hV : IsPullback iU iW jU jW)
@@ -575,8 +577,8 @@ which detects algebraicity on an open covering of the base *scheme* and so does 
 `Z` is a proper open of it. -/
 theorem isAlgebraicSpace_of_prod_pair_of_hom
     (hcov : Sieve.ofTwoArrows jU jW ∈ BigFppfOver.topology B S hS Z)
-    (hUopen : IsOpenImmersion (B.inclusion.map U.hom))
-    (hWopen : IsOpenImmersion (B.inclusion.map W.hom))
+    (hUopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.hom))
+    (hWopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map W.hom))
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F) (ζ : F ⟶ yoneda.obj Z)
     (hFU : IsAlgebraicSpace B S hS (yoneda.obj U ⨯ F))
@@ -599,7 +601,7 @@ theorem isAlgebraicSpace_of_prod_pair_of_hom
   have hEf : ∀ i, (BigFppfOver.toScheme B S hS).map (E.f i) =
       B.inclusion.map (E.X i).hom := fun i =>
     toScheme_map_mkIdTerminal_from B S hS (E.X i)
-  have hEopen : ∀ i, IsOpenImmersion (B.inclusion.map (E.X i).hom) := by
+  have hEopen : ∀ i, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (E.X i).hom) := by
     rintro ⟨b⟩; cases b; exacts [hWopen, hUopen]
   have hFi : ∀ i, IsAlgebraicSpace B S hS (yoneda.obj (E.X i) ⨯ F) := by
     rintro ⟨b⟩; cases b; exacts [hFW, hFU]
@@ -610,8 +612,8 @@ theorem isAlgebraicSpace_of_prod_pair_of_hom
     constructor
     intro X x
     refine (BigFppfOver.topology B S hS).superset_covering ?_
-      ((BigFppfOver.topology B S hS).ofTwoArrows_prod_snd_mem_of_hom hcov
-        (ζ.app (op X) x : X ⟶ Z))
+      ((CategoryTheory.GrothendieckTopology.ofTwoArrows_prod_snd_mem_of_hom (BigFppfOver.topology B S hS) hcov
+        (ζ.app (op X) x : X ⟶ Z)))
     rintro Y g hg
     obtain ⟨(_ | _), q, -⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hg
     · refine ⟨yonedaEquiv (prod.lift (yoneda.map (q ≫ (prod.fst : U ⨯ X ⟶ U)))
@@ -648,18 +650,18 @@ presheaf are the two presheaves glued, by
 applies. -/
 theorem isAlgebraicSpace_gluedPresheafOver
     (hcov : Sieve.ofTwoArrows jU jW ∈ BigFppfOver.topology B S hS Z)
-    (hUopen : IsOpenImmersion (B.inclusion.map U.hom))
-    (hWopen : IsOpenImmersion (B.inclusion.map W.hom))
+    (hUopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.hom))
+    (hWopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map W.hom))
     (hA : IsAlgebraicSpace B S hS A.left) (hBb : IsAlgebraicSpace B S hS Bb.left) :
     IsAlgebraicSpace B S hS
-      (gluedPresheafOver hU hW (hV.isSubterminal hU hW) φ Z) :=
+      (gluedPresheafOver hU hW ((CategoryTheory.IsPullback.isSubterminal hV hU hW)) φ Z) :=
   isAlgebraicSpace_of_prod_pair_of_hom B S hS hcov hUopen hWopen _
-    (isSheaf_gluedPresheafOver hU hW (hV.isSubterminal hU hW) φ Z
+    (isSheaf_gluedPresheafOver hU hW ((CategoryTheory.IsPullback.isSubterminal hV hU hW)) φ Z
       (BigFppfOver.topology B S hS) hA.isSheaf hBb.isSheaf
       (isAlgebraicSpace_yoneda B S hS Z).isSheaf)
-    (gluedOverToBase hU hW (hV.isSubterminal hU hW) φ Z)
-    (hA.of_iso (prodGluedRestrictLeftIsoSub hU hW (hV.isSubterminal hU hW) φ hZ hV).symm)
-    (hBb.of_iso (prodGluedRestrictRightIsoSub hU hW (hV.isSubterminal hU hW) φ hZ hV).symm)
+    (gluedOverToBase hU hW ((CategoryTheory.IsPullback.isSubterminal hV hU hW)) φ Z)
+    (hA.of_iso (prodGluedRestrictLeftIsoSub hU hW ((CategoryTheory.IsPullback.isSubterminal hV hU hW)) φ hZ hV).symm)
+    (hBb.of_iso (prodGluedRestrictRightIsoSub hU hW ((CategoryTheory.IsPullback.isSubterminal hV hU hW)) φ hZ hV).symm)
 
 include hZ hU hW hV in
 /-- **The structure morphism of the glued presheaf over a subterminal base is of finite
@@ -673,21 +675,21 @@ This is `AlgebraicGeometry.FinitePresentationSpacesOver.isFinitePresentation_glu
 base which need not be terminal. Unlike algebraicity, this step was never about the base scheme:
 the Zariski covering is of `yoneda.obj Z`, and `U`, `W` cover `Z` by hypothesis. -/
 theorem isFinitePresentation_gluedOverSub
-    (hjU : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jU))
-    (hjW : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jW))
+    (hjU : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jU))
+    (hjW : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jW))
     (hsurj : ∀ x : (BigFppfOver.toScheme B S hS).obj Z,
       x ∈ Set.range ((BigFppfOver.toScheme B S hS).map jU) ∨
         x ∈ Set.range ((BigFppfOver.toScheme B S hS).map jW))
-    (hUopen : IsOpenImmersion (B.inclusion.map U.hom))
-    (hWopen : IsOpenImmersion (B.inclusion.map W.hom))
+    (hUopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.hom))
+    (hWopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map W.hom))
     (hA : IsAlgebraicSpace B S hS A.left) (hBb : IsAlgebraicSpace B S hS Bb.left)
     (hAfp : Space.IsFinitePresentation B S hS A.hom)
     (hBfp : Space.IsFinitePresentation B S hS Bb.hom) :
     Space.IsFinitePresentation B S hS
-      (gluedOverSub hU hW (hV.isSubterminal hU hW) φ Z).hom := by
+      (gluedOverSub hU hW ((CategoryTheory.IsPullback.isSubterminal hV hU hW)) φ Z).hom := by
   have hcov := ofTwoArrows_mem_topology B S hS jU jW hjU hjW hsurj
-  have : Mono (yoneda.map jU) := hU.yonedaObj.mono_from _
-  have : Mono (yoneda.map jW) := hW.yonedaObj.mono_from _
+  have : Mono (yoneda.map jU) := (CategoryTheory.IsSubterminal.mono_from (CategoryTheory.IsSubterminal.yonedaObj hU) _)
+  have : Mono (yoneda.map jW) := (CategoryTheory.IsSubterminal.mono_from (CategoryTheory.IsSubterminal.yonedaObj hW) _)
   refine (Space.isFinitePresentation_iff_forall_zariskiCover B S hS
     (isAlgebraicSpace_gluedPresheafOver B S hS hZ hU hW hV φ hcov hUopen hWopen hA hBb)
     (isAlgebraicSpace_yoneda B S hS Z) _
@@ -695,10 +697,10 @@ theorem isFinitePresentation_gluedOverSub
   rintro ⟨_ | _⟩
   · rw [Space.rangePair_false]
     exact Space.isFinitePresentation_pullback_snd_range B S hS
-      (isPullback_gluedRestrictRightSub hU hW (hV.isSubterminal hU hW) φ hZ hV) hBfp
+      (isPullback_gluedRestrictRightSub hU hW ((CategoryTheory.IsPullback.isSubterminal hV hU hW)) φ hZ hV) hBfp
   · rw [Space.rangePair_true]
     exact Space.isFinitePresentation_pullback_snd_range B S hS
-      (isPullback_gluedRestrictLeftSub hU hW (hV.isSubterminal hU hW) φ hZ hV) hAfp
+      (isPullback_gluedRestrictLeftSub hU hW ((CategoryTheory.IsPullback.isSubterminal hV hU hW)) φ hZ hV) hAfp
 
 /-! ### Subterminality of an open of the base scheme -/
 
@@ -718,19 +720,19 @@ theorem isSubterminal_of_mono_inclusion_map_hom (T : BigFppfOver B S hS)
       (f := Over.mkIdTerminal.from T) ?_
     rw [toScheme_map_mkIdTerminal_from]
     exact h
-  exact (isSubterminal_of_isTerminal Over.mkIdTerminal).of_mono (Over.mkIdTerminal.from T)
+  exact (CategoryTheory.IsSubterminal.of_mono (isSubterminal_of_isTerminal Over.mkIdTerminal) (Over.mkIdTerminal.from T))
 
 /-! ### Essential surjectivity and the equivalence -/
 
 section EssSurj
 
-variable (hjU : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jU))
-  (hjW : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jW))
+variable (hjU : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jU))
+  (hjW : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jW))
   (hsurj : ∀ x : (BigFppfOver.toScheme B S hS).obj Z,
     x ∈ Set.range ((BigFppfOver.toScheme B S hS).map jU) ∨
       x ∈ Set.range ((BigFppfOver.toScheme B S hS).map jW))
-  (hUopen : IsOpenImmersion (B.inclusion.map U.hom))
-  (hWopen : IsOpenImmersion (B.inclusion.map W.hom))
+  (hUopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.hom))
+  (hWopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map W.hom))
 
 include hZ hU hW hV hjU hjW hsurj hUopen hWopen in
 /-- **The algebraic space of finite presentation over a subterminal base glued from a glueing
@@ -738,9 +740,9 @@ datum.** This is the object `AlgebraicGeometry.FinitePresentationSpacesOver.glue
 produces over a terminal base; only its value at a single datum is needed for essential
 surjectivity, so no functoriality is proved. -/
 noncomputable def gluedFinitePresentationSpaceOver
-    (T : IsoComma (baseChange B S hS iU) (baseChange B S hS iW)) :
+    (T : CategoryTheory.IsoComma (baseChange B S hS iU) (baseChange B S hS iW)) :
     FinitePresentationSpacesOver B S hS Z :=
-  ⟨gluedOverSub hU hW (hV.isSubterminal hU hW) (isoCommaIso B S hS T) Z,
+  ⟨gluedOverSub hU hW ((CategoryTheory.IsPullback.isSubterminal hV hU hW)) (isoCommaIso B S hS T) Z,
     isAlgebraicSpace_gluedPresheafOver B S hS hZ hU hW hV (isoCommaIso B S hS T)
       (ofTwoArrows_mem_topology B S hS jU jW hjU hjW hsurj) hUopen hWopen
       T.obj.left.property.1 T.obj.right.property.1,
@@ -752,31 +754,31 @@ include hZ hU hW hV hjU hjW hsurj hUopen hWopen in
 /-- The compatibility over `V` of the two restriction comparisons of the glued space, read in
 the slice of presheaves on the big fppf site. This is
 `AlgebraicGeometry.FinitePresentationSpacesOver.counitSquare` over a subterminal base. -/
-theorem counitSquareSub (T : IsoComma (baseChange B S hS iU) (baseChange B S hS iW)) :
+theorem counitSquareSub (T : CategoryTheory.IsoComma (baseChange B S hS iU) (baseChange B S hS iW)) :
     (Over.pullback (yoneda.map iU)).map (gluedRestrictLeftIsoSub hU hW
-          (hV.isSubterminal hU hW) (isoCommaIso B S hS T) hZ hV).hom ≫
+          ((CategoryTheory.IsPullback.isSubterminal hV hU hW)) (isoCommaIso B S hS T) hZ hV).hom ≫
         (isoCommaIso B S hS T).hom =
       (ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS V)).map
           ((baseChangeSquareIso B S hS hV.w).hom.app
             (gluedFinitePresentationSpaceOver B S hS hZ hU hW hV hjU hjW hsurj hUopen hWopen
               T)) ≫
         (Over.pullback (yoneda.map iW)).map (gluedRestrictRightIsoSub hU hW
-          (hV.isSubterminal hU hW) (isoCommaIso B S hS T) hZ hV).hom := by
+          ((CategoryTheory.IsPullback.isSubterminal hV hU hW)) (isoCommaIso B S hS T) hZ hV).hom := by
   rw [baseChangeSquareIso_hom_app_left]
-  exact gluedRestrictSub_comm hU hW (hV.isSubterminal hU hW) (isoCommaIso B S hS T) hZ hV
+  exact gluedRestrictSub_comm hU hW ((CategoryTheory.IsPullback.isSubterminal hV hU hW)) (isoCommaIso B S hS T) hZ hV
 
 include hZ hU hW hV hjU hjW hsurj hUopen hWopen in
 /-- **The two restrictions of the glued space are the two spaces glued.** This is the counit of
 the equivalence of Stacks 0E8Z at a single glueing datum, over a subterminal base. -/
 noncomputable def counitObjIsoSub
-    (T : IsoComma (baseChange B S hS iU) (baseChange B S hS iW)) :
+    (T : CategoryTheory.IsoComma (baseChange B S hS iU) (baseChange B S hS iW)) :
     (glueingFunctor B S hS hV.w).obj
         (gluedFinitePresentationSpaceOver B S hS hZ hU hW hV hjU hjW hsurj hUopen hWopen T) ≅
       T :=
   ObjectProperty.isoMk _ (Comma.isoMk
-    (ObjectProperty.isoMk _ (gluedRestrictLeftIsoSub hU hW (hV.isSubterminal hU hW)
+    (ObjectProperty.isoMk _ (gluedRestrictLeftIsoSub hU hW ((CategoryTheory.IsPullback.isSubterminal hV hU hW))
       (isoCommaIso B S hS T) hZ hV))
-    (ObjectProperty.isoMk _ (gluedRestrictRightIsoSub hU hW (hV.isSubterminal hU hW)
+    (ObjectProperty.isoMk _ (gluedRestrictRightIsoSub hU hW ((CategoryTheory.IsPullback.isSubterminal hV hU hW))
       (isoCommaIso B S hS T) hZ hV))
     (ObjectProperty.hom_ext _
       (counitSquareSub B S hS hZ hU hW hV hjU hjW hsurj hUopen hWopen T)))
@@ -849,16 +851,16 @@ are implied by those of
 hypothesis `hScov` on the base scheme is not even needed. So the generalisation weakens
 nothing. -/
 example (hZt : IsTerminal Z) [Mono jU] [Mono jW]
-    (hjU : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jU))
-    (hjW : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jW))
+    (hjU : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jU))
+    (hjW : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jW))
     (hsurj : ∀ x : (BigFppfOver.toScheme B S hS).obj Z,
       x ∈ Set.range ((BigFppfOver.toScheme B S hS).map jU) ∨
         x ∈ Set.range ((BigFppfOver.toScheme B S hS).map jW))
-    (hUopen : IsOpenImmersion (B.inclusion.map U.hom))
-    (hWopen : IsOpenImmersion (B.inclusion.map W.hom)) :
+    (hUopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.hom))
+    (hWopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map W.hom)) :
     (glueingFunctor B S hS hV.w).IsEquivalence :=
   isEquivalence_glueingFunctor_of_isSubterminal B S hS (isSubterminal_of_isTerminal hZt)
-    (isSubterminal_of_mono_isTerminal hZt jU) (isSubterminal_of_mono_isTerminal hZt jW) hV
+    (CategoryTheory.isSubterminal_of_mono_isTerminal hZt jU) (CategoryTheory.isSubterminal_of_mono_isTerminal hZt jW) hV
     hjU hjW hsurj hUopen hWopen
 
 end EssSurj
@@ -866,3 +868,4 @@ end EssSurj
 end AlgebraicGeometry.FinitePresentationSpacesOver
 
 end
+end Stacks

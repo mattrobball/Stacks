@@ -29,13 +29,15 @@ let `f : X ⟶ Y` be a morphism of algebraic spaces compatible with the charts o
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Sites
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Sites
 
 universe u
 
 namespace AlgebraicGeometry.Space.OverBase
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 attribute [local instance] smallEtaleTopology_subcanonical
@@ -46,8 +48,8 @@ variable {g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedT
 variable {f : X ⟶ Y} (hfb : IsChartCompatible hb f)
 
 /-- The comparison `g⁻¹h_V ⟶ chartFiber f V` is natural in the affine chart `V`. -/
-theorem invRepComparison_naturality {V V' : SmallEtale B S hS Y.obj} [IsAffine (chartSch V)]
-    [IsAffine (chartSch V')] (j : V' ⟶ V) :
+theorem invRepComparison_naturality {V V' : SmallEtale B S hS Y.obj} [AlgebraicGeometry.IsAffine (chartSch V)]
+    [AlgebraicGeometry.IsAffine (chartSch V')] (j : V' ⟶ V) :
     (g.toToposHom.inverseImage.map ((SmallEtale.topology B S hS Y.obj).yoneda.map j)).hom ≫
         invRepComparison hfb V =
       invRepComparison hfb V' ≫ chartFiberMap f j := by
@@ -56,21 +58,21 @@ theorem invRepComparison_naturality {V V' : SmallEtale B S hS Y.obj} [IsAffine (
 
 /-- The coordinate of `b` along the comparison is the coordinate map attached to `b` by `g`. -/
 theorem invRepComparison_comp_chartFiberCoordinate (V : SmallEtale B S hS Y.obj)
-    [IsAffine (chartSch V)] (b : (structureSetSheaf B S hS Y).obj.obj (op V)) :
+    [AlgebraicGeometry.IsAffine (chartSch V)] (b : (structureSetSheaf B S hS Y).obj.obj (op V)) :
     invRepComparison hfb V ≫ chartFiberCoordinate B S hS f V b = (invCoord g V b).hom := by
   ext U s
-  change (forget CommRingCat.{u}).map (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change (forget CommRingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
     (chartOverHom hb V U.unop s)).op) b = _
-  rw [toScheme_map_chartOverHom, Scheme.Γ_map_op, chartSchemeHom_appTop]
+  rw [toScheme_map_chartOverHom, AlgebraicGeometry.Scheme.Γ_map_op, chartSchemeHom_appTop]
   exact chartRingHom_apply g V U.unop s b
 
-variable (hWb : ∀ (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)],
+variable (hWb : ∀ (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)],
   (SmallEtale.topology B S hS X.obj).W (invRepComparison hfb V))
 
 /-- **The bijection `(g_*F)(V) ≃ (f_*F)(V)`** over an affine étale chart `V` of `Y`: both sets
 are sets of maps of presheaves, out of `g⁻¹h_V` and out of `chartFiber f V`, and the comparison
 `g⁻¹h_V ⟶ chartFiber f V` is a local isomorphism. -/
-def chartSectionEquiv (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)]
+def chartSectionEquiv (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)]
     (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)) :
     (g.toToposHom.pushforward.obj F).obj.obj (op V) ≃ ((fPush f).obj F).obj.obj (op V) :=
   (invSectionEquiv g V F).trans (((hWb V).homEquiv F.obj F.property).symm.trans
@@ -78,7 +80,7 @@ def chartSectionEquiv (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)]
 
 /-- The defining property of `AlgebraicGeometry.Space.OverBase.chartSectionEquiv`. -/
 theorem invRepComparison_comp_chartSectionEquiv (V : SmallEtale B S hS Y.obj)
-    [IsAffine (chartSch V)] (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
+    [AlgebraicGeometry.IsAffine (chartSch V)] (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
     (x : (g.toToposHom.pushforward.obj F).obj.obj (op V)) :
     invRepComparison hfb V ≫
         sectionEquivChartFiberHom B S hS f V F (chartSectionEquiv hfb hWb V F x) =
@@ -88,7 +90,7 @@ theorem invRepComparison_comp_chartSectionEquiv (V : SmallEtale B S hS Y.obj)
 
 /-- `AlgebraicGeometry.Space.OverBase.chartSectionEquiv` is characterized by its defining
 property. -/
-theorem chartSectionEquiv_eq_iff (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)]
+theorem chartSectionEquiv_eq_iff (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)]
     (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
     (x : (g.toToposHom.pushforward.obj F).obj.obj (op V))
     (y : ((fPush f).obj F).obj.obj (op V)) :
@@ -102,7 +104,7 @@ theorem chartSectionEquiv_eq_iff (V : SmallEtale B S hS Y.obj) [IsAffine (chartS
   rw [invRepComparison_comp_chartSectionEquiv, h]
 
 /-- `AlgebraicGeometry.Space.OverBase.chartSectionEquiv` is natural in the sheaf. -/
-theorem chartSectionEquiv_naturality (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)]
+theorem chartSectionEquiv_naturality (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)]
     {F G : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)} (q : F ⟶ G)
     (x : (g.toToposHom.pushforward.obj F).obj.obj (op V)) :
     chartSectionEquiv hfb hWb V G ((g.toToposHom.pushforward.map q).hom.app (op V) x) =
@@ -111,8 +113,8 @@ theorem chartSectionEquiv_naturality (V : SmallEtale B S hS Y.obj) [IsAffine (ch
     invRepComparison_comp_chartSectionEquiv, invSectionEquiv_naturality]
 
 /-- `AlgebraicGeometry.Space.OverBase.chartSectionEquiv` is natural in the affine chart. -/
-theorem chartSectionEquiv_restrict {V V' : SmallEtale B S hS Y.obj} [IsAffine (chartSch V)]
-    [IsAffine (chartSch V')] (j : V' ⟶ V) (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
+theorem chartSectionEquiv_restrict {V V' : SmallEtale B S hS Y.obj} [AlgebraicGeometry.IsAffine (chartSch V)]
+    [AlgebraicGeometry.IsAffine (chartSch V')] (j : V' ⟶ V) (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
     (x : (g.toToposHom.pushforward.obj F).obj.obj (op V)) :
     chartSectionEquiv hfb hWb V' F ((g.toToposHom.pushforward.obj F).obj.map j.op x) =
       ((fPush f).obj F).obj.map j.op (chartSectionEquiv hfb hWb V F x) := by
@@ -121,7 +123,7 @@ theorem chartSectionEquiv_restrict {V V' : SmallEtale B S hS Y.obj} [IsAffine (c
     invSectionEquiv_restrict]
 
 /-- The structure map of `g` corresponds to the structure map of `f`. -/
-theorem chartSectionEquiv_forgetFSharp (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)]
+theorem chartSectionEquiv_forgetFSharp (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)]
     (b : (structureSetSheaf B S hS Y).obj.obj (op V)) :
     chartSectionEquiv hfb hWb V (structureSetSheaf B S hS X)
         ((RingedToposHom.forgetFSharp g).hom.app (op V) b) =
@@ -147,12 +149,12 @@ def affinePushforwardIso (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
           (SmallEtale.topology B S hS Y.obj)).obj ((fPush f).obj F) :=
   (fullyFaithfulSheafToPresheaf _ _).preimageIso (NatIso.ofComponents
     (fun W ↦
-      haveI : IsAffine (chartSch W.unop.obj) := W.unop.property
+      haveI : AlgebraicGeometry.IsAffine (chartSch W.unop.obj) := W.unop.property
       (chartSectionEquiv hfb hWb W.unop.obj F).toIso)
     (by
       intro W W' k
-      have : IsAffine (chartSch W.unop.obj) := W.unop.property
-      have : IsAffine (chartSch W'.unop.obj) := W'.unop.property
+      have : AlgebraicGeometry.IsAffine (chartSch W.unop.obj) := W.unop.property
+      have : AlgebraicGeometry.IsAffine (chartSch W'.unop.obj) := W'.unop.property
       ext x
       exact chartSectionEquiv_restrict hfb hWb k.unop.hom F x))
 
@@ -160,7 +162,7 @@ def affinePushforwardIso (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
 `AlgebraicGeometry.Space.OverBase.chartSectionEquiv`. -/
 theorem affinePushforwardIso_hom_app (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
     (W : AffineEtale B S hS Y.obj) (x : (g.toToposHom.pushforward.obj F).obj.obj (op W.obj)) :
-    haveI : IsAffine (chartSch W.obj) := W.property
+    haveI : AlgebraicGeometry.IsAffine (chartSch W.obj) := W.property
     (affinePushforwardIso hfb hWb F).hom.hom.app (op W) x = chartSectionEquiv hfb hWb W.obj F x :=
   rfl
 
@@ -177,7 +179,7 @@ def pushforwardIsoOfChartComparison :
       intro F G q
       apply Sheaf.hom_ext
       ext W x
-      have : IsAffine (chartSch W.unop.obj) := W.unop.property
+      have : AlgebraicGeometry.IsAffine (chartSch W.unop.obj) := W.unop.property
       exact chartSectionEquiv_naturality hfb hWb W.unop.obj q x))
 
 /-- Restricted to the affine étale charts of `Y`, the isomorphism of direct images is
@@ -209,7 +211,8 @@ def twoIsoOfChartComparison :
     rw [Functor.map_comp, affineRestriction_map_pushforwardIsoOfChartComparison_hom_app]
     apply Sheaf.hom_ext
     ext W b
-    have : IsAffine (chartSch W.unop.obj) := W.unop.property
+    have : AlgebraicGeometry.IsAffine (chartSch W.unop.obj) := W.unop.property
     exact chartSectionEquiv_forgetFSharp hfb hWb W.unop.obj b
 
 end AlgebraicGeometry.Space.OverBase
+end Stacks

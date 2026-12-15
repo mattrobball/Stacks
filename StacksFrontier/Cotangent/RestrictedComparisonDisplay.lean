@@ -57,13 +57,15 @@ concrete simplex is what makes the unifier diverge here, so nothing below mentio
 * [Stacks Project, Tag 08SC](https://stacks.math.columbia.edu/tag/08SC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicTopology
+open _root_.CategoryTheory Opposite _root_.AlgebraicTopology
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : Type u) [CommRing B] [Algebra A B]
   (C : Type u) [CommRing C] [Algebra B C]
@@ -92,3 +94,4 @@ theorem restrictedResolutionComparison_toRelative (n : SimplexCategoryᵒᵖ) :
 end CommAlgCat
 
 end
+end Stacks

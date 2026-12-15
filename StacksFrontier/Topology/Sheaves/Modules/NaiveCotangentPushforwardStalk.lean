@@ -40,7 +40,7 @@ universe u
 namespace Stacks.SheafOfModules
 
 open Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (inverseImageRingHom inverseImageAdjunction
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (inverseImageRingHom inverseImageAdjunction
   underlyingRingSheaf)
 
 variable {X Y : TopCat.{u}} (f : Y ⟶ X) (B : TopCat.Sheaf CommRingCat.{u} X)

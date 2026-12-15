@@ -32,9 +32,11 @@ admissible sequence is produced from the finite-length hypothesis alone, by
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v
 
@@ -64,3 +66,4 @@ public theorem rank_determinant_le_one
 end Module.FiniteLength
 
 end
+end Stacks

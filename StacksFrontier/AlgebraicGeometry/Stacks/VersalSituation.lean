@@ -44,11 +44,13 @@ what makes that work for a field of a structure.
 * [Stacks Project, Tag 0DQU](https://stacks.math.columbia.edu/tag/0DQU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -59,13 +61,13 @@ structure VersalSituation where
   /-- The big fppf site in which the stack is represented. -/
   B : BigFppfSite.{u}
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The base belongs to the big site. -/
   hS : B.Contains S
   /-- The algebraic stack over the base. -/
   𝒳 : AlgebraicStacks.{u, w} B S hS
   /-- The base is locally Noetherian. -/
-  [locallyNoetherian : IsLocallyNoetherian S]
+  [locallyNoetherian : AlgebraicGeometry.IsLocallyNoetherian S]
   /-- The structure morphism of the stack to the base is locally of finite type. -/
   locallyFiniteType : AlgebraicStacks.IsLocallyOfFiniteType B S hS (structureMorphism B S hS 𝒳)
 
@@ -74,3 +76,4 @@ attribute [instance] VersalSituation.locallyNoetherian
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

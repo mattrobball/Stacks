@@ -92,24 +92,26 @@ unwound them into an open immersion together with the computation of its image.
 * [Stacks Project, Tag 0CP0](https://stacks.math.columbia.edu/tag/0CP0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism whose range lies in the range of an open immersion factors through it. -/
-private theorem exists_comp_eq_of_range_subset {X Y Z : Scheme.{u}} (f : X ⟶ Z)
-    [IsOpenImmersion f] (g : Y ⟶ Z) (hg : Set.range g.base ⊆ Set.range f.base) :
+private theorem exists_comp_eq_of_range_subset {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z)
+    [AlgebraicGeometry.IsOpenImmersion f] (g : Y ⟶ Z) (hg : Set.range g.base ⊆ Set.range f.base) :
     ∃ l : Y ⟶ X, l ≫ f = g :=
-  ⟨IsOpenImmersion.lift f g hg, IsOpenImmersion.lift_fac _ _ _⟩
+  ⟨AlgebraicGeometry.IsOpenImmersion.lift f g hg, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- A finite surjective morphism has a finite surjective base change along any morphism. -/
-private theorem exists_finite_surjective_comm {X Y Z : Scheme.{u}} (g : X ⟶ Z) (k : Y ⟶ Z)
-    [IsFinite g] [Surjective g] :
-    ∃ (P : Scheme.{u}) (e : P ⟶ X) (m : P ⟶ Y), e ≫ g = m ≫ k ∧ IsFinite m ∧ Surjective m :=
+private theorem exists_finite_surjective_comm {X Y Z : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Z) (k : Y ⟶ Z)
+    [AlgebraicGeometry.IsFinite g] [AlgebraicGeometry.Surjective g] :
+    ∃ (P : AlgebraicGeometry.Scheme.{u}) (e : P ⟶ X) (m : P ⟶ Y), e ≫ g = m ≫ k ∧ AlgebraicGeometry.IsFinite m ∧ AlgebraicGeometry.Surjective m :=
   ⟨pullback g k, pullback.fst _ _, pullback.snd _ _, pullback.condition, inferInstance,
     inferInstance⟩
 
@@ -132,21 +134,21 @@ Both bullets come from [Stacks, Tag 0CNX] in the form
 `S` and then over `A`. The quasi-compactness of the opens it requires is what forces the
 charts to be shrunk to affine neighbourhoods, and hence the base to be quasi-separated. -/
 theorem exists_integralChart_of_finiteLocallyFreeRefinement
-    {I : Type v} {S : Scheme.{u}} [QuasiSeparatedSpace S]
-    {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ S}
-    {𝒰 : S.OpenCover.{w}} {W : 𝒰.I₀ → Scheme.{u}} {g₁ : ∀ j, W j ⟶ 𝒰.X j}
-    {𝒲 : ∀ j, (W j).OpenCover.{w}} {T : ∀ j, (𝒲 j).I₀ → Scheme.{u}}
+    {I : Type v} {S : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace S]
+    {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
+    {𝒰 : S.OpenCover.{w}} {W : 𝒰.I₀ → AlgebraicGeometry.Scheme.{u}} {g₁ : ∀ j, W j ⟶ 𝒰.X j}
+    {𝒲 : ∀ j, (W j).OpenCover.{w}} {T : ∀ j, (𝒲 j).I₀ → AlgebraicGeometry.Scheme.{u}}
     {h : ∀ j k, T j k ⟶ (𝒲 j).X k}
-    (hg₁ : ∀ j, Surjective (g₁ j)) (hg₂ : ∀ j, IsFinite (g₁ j))
-    (hh₁ : ∀ j k, Surjective (h j k)) (hh₂ : ∀ j k, IsFinite (h j k))
+    (hg₁ : ∀ j, AlgebraicGeometry.Surjective (g₁ j)) (hg₂ : ∀ j, AlgebraicGeometry.IsFinite (g₁ j))
+    (hh₁ : ∀ j k, AlgebraicGeometry.Surjective (h j k)) (hh₂ : ∀ j k, AlgebraicGeometry.IsFinite (h j k))
     (hfac : ∀ j k, ∃ i, ∃ l : T j k ⟶ X i,
       l ≫ f i = h j k ≫ (𝒲 j).f k ≫ g₁ j ≫ 𝒰.f j)
     (x : S) :
-    ∃ (A : Scheme.{u}) (a : A ⟶ S), IsIntegralHom a ∧ Surjective a ∧
-      ∃ (Z : Scheme.{u}) (d : Z ⟶ A), IsOpenImmersion d ∧
+    ∃ (A : AlgebraicGeometry.Scheme.{u}) (a : A ⟶ S), AlgebraicGeometry.IsIntegralHom a ∧ AlgebraicGeometry.Surjective a ∧
+      ∃ (Z : AlgebraicGeometry.Scheme.{u}) (d : Z ⟶ A), AlgebraicGeometry.IsOpenImmersion d ∧
         (∀ p : A, a.base p = x → p ∈ Set.range d.base) ∧
-        ∀ ζ : Z, ∃ V : A.Opens, d.base ζ ∈ V ∧ QuasiCompact V.ι ∧
-          ∃ (T' : Scheme.{u}) (q : T' ⟶ V.toScheme), IsIntegralHom q ∧ Surjective q ∧
+        ∀ ζ : Z, ∃ V : A.Opens, d.base ζ ∈ V ∧ AlgebraicGeometry.QuasiCompact V.ι ∧
+          ∃ (T' : AlgebraicGeometry.Scheme.{u}) (q : T' ⟶ V.toScheme), AlgebraicGeometry.IsIntegralHom q ∧ AlgebraicGeometry.Surjective q ∧
             ∃ i, ∃ l : T' ⟶ X i, l ≫ f i = q ≫ V.ι ≫ a := by
   classical
   set j := 𝒰.idx x
@@ -154,18 +156,18 @@ theorem exists_integralChart_of_finiteLocallyFreeRefinement
   obtain ⟨Ω, hΩaff, hxΩ, hΩle, hΩqc⟩ :=
     exists_isAffineOpen_quasiCompact_ι_mem_le (𝒰.f j).opensRange hxU
   obtain ⟨ι', hι'⟩ := exists_comp_eq_of_range_subset (𝒰.f j) Ω.ι
-    (by rw [Scheme.Opens.range_ι]; exact hΩle)
-  have : IsFinite (g₁ j) := hg₂ j
-  have : Surjective (g₁ j) := hg₁ j
+    (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact hΩle)
+  have : AlgebraicGeometry.IsFinite (g₁ j) := hg₂ j
+  have : AlgebraicGeometry.Surjective (g₁ j) := hg₁ j
   obtain ⟨Z, e, m, hZcomm, hmfin, hmsurj⟩ := exists_finite_surjective_comm (g₁ j) ι'
-  have : QuasiCompact Ω.ι := hΩqc
-  have : IsFinite m := hmfin
-  have : Surjective m := hmsurj
+  have : AlgebraicGeometry.QuasiCompact Ω.ι := hΩqc
+  have : AlgebraicGeometry.IsFinite m := hmfin
+  have : AlgebraicGeometry.Surjective m := hmsurj
   obtain ⟨A, a, haint, hasurj, d, hdopen, hdcomp, hdrange⟩ :=
     exists_integral_surjective_extension_isOpenImmersion Ω m
-  have : IsIntegralHom a := haint
-  have : IsOpenImmersion d := hdopen
-  have : QuasiSeparatedSpace A := quasiSeparatedSpace_of_quasiSeparated a
+  have : AlgebraicGeometry.IsIntegralHom a := haint
+  have : AlgebraicGeometry.IsOpenImmersion d := hdopen
+  have : QuasiSeparatedSpace A := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated a
   -- The composite `Z ⟶ S` through the shrunken chart is the one the extension records.
   have hed : e ≫ g₁ j ≫ 𝒰.f j = d ≫ a := by
     rw [← Category.assoc, hZcomm, Category.assoc, hι', hdcomp]
@@ -178,7 +180,7 @@ theorem exists_integralChart_of_finiteLocallyFreeRefinement
   · intro ζ
     set k := (𝒲 j).idx (e.base ζ)
     have hζopen : ζ ∈ (e ⁻¹ᵁ ((𝒲 j).f k).opensRange : Set Z) := (𝒲 j).covers (e.base ζ)
-    obtain ⟨Θ, hΘaff, hζΘ, hΘle⟩ : ∃ Θ : Z.Opens, IsAffineOpen Θ ∧ ζ ∈ Θ ∧
+    obtain ⟨Θ, hΘaff, hζΘ, hΘle⟩ : ∃ Θ : Z.Opens, AlgebraicGeometry.IsAffineOpen Θ ∧ ζ ∈ Θ ∧
         (Θ : Set Z) ⊆ (e ⁻¹ᵁ ((𝒲 j).f k).opensRange : Set Z) := by
       obtain ⟨_, ⟨Θ₀, hΘ₀, rfl⟩, h₁, h₂⟩ :=
         Z.isBasis_affineOpens.exists_subset_of_mem_open hζopen
@@ -187,19 +189,19 @@ theorem exists_integralChart_of_finiteLocallyFreeRefinement
     obtain ⟨θk, hθk⟩ := exists_comp_eq_of_range_subset ((𝒲 j).f k) (Θ.ι ≫ e) (by
       rintro _ ⟨p, rfl⟩
       exact hΘle p.property)
-    have hΘaffine : IsAffine Θ.toScheme := hΘaff
+    have hΘaffine : AlgebraicGeometry.IsAffine Θ.toScheme := hΘaff
     refine ⟨(Θ.ι ≫ d).opensRange, ⟨⟨ζ, hζΘ⟩, rfl⟩,
       quasiCompact_ι_of_isCompact (Θ.ι ≫ d).opensRange
-        (isAffineOpen_opensRange (Θ.ι ≫ d)).isCompact, ?_⟩
-    have : IsFinite (h j k) := hh₂ j k
-    have : Surjective (h j k) := hh₁ j k
+        (AlgebraicGeometry.isAffineOpen_opensRange (Θ.ι ≫ d)).isCompact, ?_⟩
+    have : AlgebraicGeometry.IsFinite (h j k) := hh₂ j k
+    have : AlgebraicGeometry.Surjective (h j k) := hh₁ j k
     obtain ⟨T', pr, q₀, hprcomm, hq₀fin, hq₀surj⟩ := exists_finite_surjective_comm (h j k) θk
-    have : IsFinite q₀ := hq₀fin
-    have : Surjective q₀ := hq₀surj
+    have : AlgebraicGeometry.IsFinite q₀ := hq₀fin
+    have : AlgebraicGeometry.Surjective q₀ := hq₀surj
     refine ⟨T', q₀ ≫ (Θ.ι ≫ d).isoOpensRange.hom, inferInstance, inferInstance, ?_⟩
     obtain ⟨i, l, hl⟩ := hfac j k
     refine ⟨i, pr ≫ l, ?_⟩
-    simp only [Category.assoc, Scheme.Hom.isoOpensRange_hom_ι_assoc]
+    simp only [Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι_assoc]
     rw [hl, reassoc_of% hprcomm, reassoc_of% hθk, hed]
 
 /-- The factorization step of the quasi-separated case of [Stacks, Tag 0CNZ], with every object
@@ -213,10 +215,10 @@ and that `T'` maps to a member `X i` of a covering of `S`, compatibly over `S`. 
 
 The morphism is produced by `AlgebraicGeometry.IsOpenImmersion.lift`: the chart `pA ⁻¹ᵁ V` maps
 into the part of `B` lying over `V`, which is exactly the image of the open immersion. -/
-theorem exists_factorization_of_integralChart {I : Type v} {S : Scheme.{u}}
-    {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ S}
-    {A B T' S' : Scheme.{u}} {a : A ⟶ S} {b : B ⟶ A} {V : A.Opens}
-    {q : T' ⟶ V.toScheme} {dd : T' ⟶ B} [IsOpenImmersion dd]
+theorem exists_factorization_of_integralChart {I : Type v} {S : AlgebraicGeometry.Scheme.{u}}
+    {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
+    {A B T' S' : AlgebraicGeometry.Scheme.{u}} {a : A ⟶ S} {b : B ⟶ A} {V : A.Opens}
+    {q : T' ⟶ V.toScheme} {dd : T' ⟶ B} [AlgebraicGeometry.IsOpenImmersion dd]
     (hddcomp : dd ≫ b = q ≫ V.ι) (hddrange : Set.range dd.base = (b ⁻¹ᵁ V : Set B))
     {pA : S' ⟶ A} {pB : S' ⟶ B} {g : S' ⟶ S}
     (hpA : pA ≫ a = g) (hpB : pB ≫ b = pA)
@@ -226,7 +228,7 @@ theorem exists_factorization_of_integralChart {I : Type v} {S : Scheme.{u}}
     rw [hddrange]
     rintro _ ⟨p, rfl⟩
     have hb : b (((pA ⁻¹ᵁ V).ι ≫ pB) p) = pA ((pA ⁻¹ᵁ V).ι p) := by
-      rw [← Scheme.Hom.comp_apply, Category.assoc, hpB, Scheme.Hom.comp_apply]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Category.assoc, hpB, AlgebraicGeometry.Scheme.Hom.comp_apply]
     change b (((pA ⁻¹ᵁ V).ι ≫ pB) p) ∈ V
     rw [hb]
     exact p.property
@@ -249,21 +251,21 @@ because the construction takes no coproduct over it. The Zariski covering produc
 by the points of the dominating scheme, hence by a type in the scheme universe. -/
 theorem exists_integral_surjective_refinement_of_mem_fppfPrecoverage
     (h0570 : HasQuasiFiniteSlices.{u})
-    {I : Type v} {S : Scheme.{u}} [QuasiSeparatedSpace S]
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage S) :
-    ∃ (S' : Scheme.{u}) (g : S' ⟶ S), IsIntegralHom g ∧ Surjective g ∧
-      ∃ (J : Type u) (U : J → Scheme.{u}) (ι : ∀ c, U c ⟶ S'),
-        Presieve.ofArrows U ι ∈ Scheme.zariskiPrecoverage S' ∧
+    {I : Type v} {S : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace S]
+    (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage S) :
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S), AlgebraicGeometry.IsIntegralHom g ∧ AlgebraicGeometry.Surjective g ∧
+      ∃ (J : Type u) (U : J → AlgebraicGeometry.Scheme.{u}) (ι : ∀ c, U c ⟶ S'),
+        Presieve.ofArrows U ι ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage S' ∧
           ∀ c, ∃ i, ∃ t : U c ⟶ X i, ι c ≫ g = t ≫ f i := by
   classical
   obtain ⟨𝒰, W, g₁, 𝒲, T, h, hg, hh, -, hfac⟩ :=
     Stacks.Topologies.Fppf.exists_openCover_finiteLocallyFree_refinement_of_hasQuasiFiniteSlices
       h0570 S { I₀ := I, X := X, f := f, mem₀ := hf }
-  have hg₂ : ∀ j, IsFinite (g₁ j) := fun j =>
+  have hg₂ : ∀ j, AlgebraicGeometry.IsFinite (g₁ j) := fun j =>
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       (g₁ j)).mp (hg j).2).1
-  have hh₂ : ∀ j k, IsFinite (h j k) := fun j k =>
+  have hh₂ : ∀ j k, AlgebraicGeometry.IsFinite (h j k) := fun j k =>
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       (h j k)).mp (hh j k).2).1
   choose A a haint hasurj Z d hdopen hdover hV using
@@ -271,18 +273,18 @@ theorem exists_integral_surjective_refinement_of_mem_fppfPrecoverage
       (fun j => (hg j).1) hg₂ (fun j k => (hh j k).1) hh₂ hfac
   choose V hVmem hVqc T' q hqint hqsurj iIdx lMap hlMap using hV
   -- Extend each of the quasi-compact charts of `A x` to the whole of `A x`, by Tag 0CNX again.
-  have hBex : ∀ (x : S) (ζ : Z x), ∃ (B : Scheme.{u}) (b : B ⟶ A x),
-      IsIntegralHom b ∧ Surjective b ∧ ∃ dd : T' x ζ ⟶ B, IsOpenImmersion dd ∧
+  have hBex : ∀ (x : S) (ζ : Z x), ∃ (B : AlgebraicGeometry.Scheme.{u}) (b : B ⟶ A x),
+      AlgebraicGeometry.IsIntegralHom b ∧ AlgebraicGeometry.Surjective b ∧ ∃ dd : T' x ζ ⟶ B, AlgebraicGeometry.IsOpenImmersion dd ∧
         dd ≫ b = q x ζ ≫ (V x ζ).ι ∧ Set.range dd.base = (b ⁻¹ᵁ V x ζ : Set B) := by
     intro x ζ
-    have : QuasiCompact (V x ζ).ι := hVqc x ζ
-    have : IsIntegralHom (q x ζ) := hqint x ζ
-    have : Surjective (q x ζ) := hqsurj x ζ
+    have : AlgebraicGeometry.QuasiCompact (V x ζ).ι := hVqc x ζ
+    have : AlgebraicGeometry.IsIntegralHom (q x ζ) := hqint x ζ
+    have : AlgebraicGeometry.Surjective (q x ζ) := hqsurj x ζ
     exact exists_integral_surjective_extension_isOpenImmersion (V x ζ) (q x ζ)
   choose B b hbint hbsurj dd hddopen hddcomp hddrange using hBex
-  have hprod : ∀ {J : Type u} {A : Scheme.{u}} {B : J → Scheme.{u}} (b : ∀ j, B j ⟶ A)
-      [∀ j, IsIntegralHom (b j)] [∀ j, Surjective (b j)],
-      ∃ (C : Scheme.{u}) (c : C ⟶ A), IsIntegralHom c ∧ Surjective c ∧
+  have hprod : ∀ {J : Type u} {A : AlgebraicGeometry.Scheme.{u}} {B : J → AlgebraicGeometry.Scheme.{u}} (b : ∀ j, B j ⟶ A)
+      [∀ j, AlgebraicGeometry.IsIntegralHom (b j)] [∀ j, AlgebraicGeometry.Surjective (b j)],
+      ∃ (C : AlgebraicGeometry.Scheme.{u}) (c : C ⟶ A), AlgebraicGeometry.IsIntegralHom c ∧ AlgebraicGeometry.Surjective c ∧
         ∃ p : ∀ j, C ⟶ B j, ∀ j, p j ≫ b j = c := by
     intro J A B b _ _
     have := hasProduct_of_isAffineHom A B b
@@ -292,12 +294,12 @@ theorem exists_integral_surjective_refinement_of_mem_fppfPrecoverage
       fun j => by simpa using Over.w (Pi.π (fun j => Over.mk (b j)) j)⟩
   choose C c hcint hcsurj pB hpB using fun x : S => @hprod _ _ _ (b x) (hbint x) (hbsurj x)
   obtain ⟨S', g, hgint, hgsurj, pC, hpC⟩ :
-      ∃ (S' : Scheme.{u}) (g : S' ⟶ S), IsIntegralHom g ∧ Surjective g ∧
+      ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S), AlgebraicGeometry.IsIntegralHom g ∧ AlgebraicGeometry.Surjective g ∧
         ∃ pC : ∀ x : S, S' ⟶ C x, ∀ x, pC x ≫ c x ≫ a x = g := by
     have := hcint
     have := hcsurj
     have := haint
-    have : ∀ x : S, IsIntegralHom (c x ≫ a x) := fun _ => inferInstance
+    have : ∀ x : S, AlgebraicGeometry.IsIntegralHom (c x ≫ a x) := fun _ => inferInstance
     exact hprod (fun x => c x ≫ a x)
   have hpA : ∀ x : S, (pC x ≫ c x) ≫ a x = g := fun x => (Category.assoc _ _ _).trans (hpC x)
   have hpB' : ∀ (x : S) (ζ : Z x), (pC x ≫ pB x ζ) ≫ b x ζ = pC x ≫ c x := fun x ζ => by
@@ -307,19 +309,19 @@ theorem exists_integral_surjective_refinement_of_mem_fppfPrecoverage
       (d (g.base z)).base ζ = (pC (g.base z) ≫ c (g.base z)).base z := by
     intro z
     refine hdover (g.base z) _ ?_
-    rw [← Scheme.Hom.comp_apply, hpA (g.base z)]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hpA (g.base z)]
   choose ζPick hζPick using hζex
   refine ⟨S', g, hgint, hgsurj, S',
     fun z => ((pC (g.base z) ≫ c (g.base z)) ⁻¹ᵁ V (g.base z) (ζPick z)).toScheme,
     fun z => ((pC (g.base z) ≫ c (g.base z)) ⁻¹ᵁ V (g.base z) (ζPick z)).ι, ?_, ?_⟩
-  · rw [Scheme.ofArrows_mem_precoverage_iff (P := @IsOpenImmersion)]
+  · rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.IsOpenImmersion)]
     refine ⟨fun z => ⟨z, ?_⟩, fun z => inferInstance⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     change (pC (g.base z) ≫ c (g.base z)) z ∈ V (g.base z) (ζPick z)
     rw [← hζPick z]
     exact hVmem _ _
   · intro z
-    have : IsOpenImmersion (dd (g.base z) (ζPick z)) := hddopen _ _
+    have : AlgebraicGeometry.IsOpenImmersion (dd (g.base z) (ζPick z)) := hddopen _ _
     obtain ⟨t, ht⟩ := exists_factorization_of_integralChart (f := f)
       (hddcomp (g.base z) (ζPick z)) (hddrange (g.base z) (ζPick z))
       (hpA (g.base z)) (hpB' (g.base z) (ζPick z)) (hlMap (g.base z) (ζPick z))
@@ -339,17 +341,17 @@ the base is quasi-separated here.
 No tag is attached, since the result is conditional on the two hypotheses. -/
 theorem exists_finite_surjective_refinement_of_hasQuasiFiniteSlices
     (h0570 : HasQuasiFiniteSlices.{u}) (H₂ : IntegralHasFinitePresentationLimit.{u})
-    {I : Type v} {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage S) :
-    ∃ (S' : Scheme.{u}) (g : S' ⟶ S),
-      IsFinite g ∧ Surjective g ∧ FinitePresentation g ∧
-        ∃ (J : Type u) (U : J → Scheme.{u}) (ι : ∀ c, U c ⟶ S'),
-          Presieve.ofArrows U ι ∈ Scheme.zariskiPrecoverage S' ∧
+    {I : Type v} {S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
+    (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage S) :
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S),
+      AlgebraicGeometry.IsFinite g ∧ AlgebraicGeometry.Surjective g ∧ FinitePresentation g ∧
+        ∃ (J : Type u) (U : J → AlgebraicGeometry.Scheme.{u}) (ι : ∀ c, U c ⟶ S'),
+          Presieve.ofArrows U ι ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage S' ∧
             ∀ c, ∃ i, ∃ t : U c ⟶ X i, ι c ≫ g = t ≫ f i := by
-  have hfp : ∀ i, LocallyOfFinitePresentation (f i) := fun i =>
-    (((Scheme.ofArrows_mem_precoverage_iff
-      (P := @Flat ⊓ @LocallyOfFinitePresentation)).mp hf).2 i).2
+  have hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i) := fun i =>
+    (((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mp hf).2 i).2
   obtain ⟨Y, g, hgint, hgsurj, J, U, ι, hιcover, hιfac⟩ :=
     exists_integral_surjective_refinement_of_mem_fppfPrecoverage h0570 X f hf
   obtain ⟨p⟩ := H₂ Y S g hgint inferInstance inferInstance
@@ -378,3 +380,4 @@ theorem fppfHasFiniteDomination_of_hasQuasiFiniteSlices
 end AlgebraicGeometry
 
 end
+end Stacks

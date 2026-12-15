@@ -78,17 +78,19 @@ site of `𝒳` and is the dimension-shifting argument behind Cohomology on Sites
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FlatFppf.hasSheafify_fppf_addCommGrpCat
   FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Instances
 
@@ -107,10 +109,10 @@ an object lying over an affine scheme. -/
 theorem isZero_rightDerived_evaluation_of_isAffine_algebraicStack
     (F : fppfModules B S hS 𝒳)
     (hF : FibredSite.IsCartesianAlongFlatAffines B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F)
-    {x : 𝒳.val.val.obj} (hx : IsAffine (FibredSite.schemeOf B S hS 𝒳.val.val.p x)) (n : ℕ)
+    {x : 𝒳.val.val.obj} (hx : AlgebraicGeometry.IsAffine (FibredSite.schemeOf B S hS 𝒳.val.val.p x)) (n : ℕ)
     (hn : 0 < n) :
     letI := enoughInjectives_fppfModules B S hS 𝒳
-    IsZero (((SheafOfModules.evaluation (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
+    IsZero (((_root_.SheafOfModules.evaluation (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids .fppf) (op x)).rightDerived n).obj F) := by
   let := enoughInjectives_fppfModules B S hS 𝒳
   let := isGrothendieckAbelian_fppfSheaves B S hS 𝒳
@@ -140,7 +142,7 @@ def toSheafSectionsIsoEvaluation {𝒵 : AlgebraicStacks.{u, w} B S hS} (z : �
 
 /-- The sections formula of an affine 1-morphism, in the shape consumed below. -/
 def pushforwardSectionsIsoOfIsTerminal {y : 𝒴.val.val.obj}
-    {t : CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y} (ht : IsTerminal t) :
+    {t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y} (ht : IsTerminal t) :
     fppfModulesPushforward B S hS f ⋙
       SheafOfModules.toSheaf (FibredSite.ringStructureSheafCore B S hS 𝒴.val.val.p
         𝒴.val.isFiberedInGroupoids .fppf) ⋙
@@ -161,9 +163,9 @@ section Assembly
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
   (hcart : ∀ F : fppfModules B S hS 𝒳, lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳 F →
     FibredSite.IsCartesianAlongFlatAffines B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F)
-  (x₀ : ∀ y : 𝒴.val.val.obj, IsAffine (FibredSite.schemeOf B S hS 𝒴.val.val.p y) →
+  (x₀ : ∀ y : 𝒴.val.val.obj, AlgebraicGeometry.IsAffine (FibredSite.schemeOf B S hS 𝒴.val.val.p y) →
     𝒳.val.val.obj)
-  (hx₀ : ∀ y hy, IsAffine (FibredSite.schemeOf B S hS 𝒳.val.val.p (x₀ y hy)))
+  (hx₀ : ∀ y hy, AlgebraicGeometry.IsAffine (FibredSite.schemeOf B S hS 𝒳.val.val.p (x₀ y hy)))
   (e : ∀ y hy, fppfModulesPushforward B S hS f ⋙
       SheafOfModules.toSheaf (FibredSite.ringStructureSheafCore B S hS 𝒴.val.val.p
         𝒴.val.isFiberedInGroupoids .fppf) ⋙
@@ -187,7 +189,7 @@ theorem isZero_fppfModulesHigherDirectImage_of_sectionsFormula (i : ℕ) (hi : 0
     IsZero ((fppfModulesHigherDirectImage B S hS f i).obj F) := by
   let := enoughInjectives_fppfModules B S hS 𝒳
   exact SheafOfModules.isZero_rightDerived_of_sectionsFormula (fppfModulesPushforward B S hS f)
-    (fun y => IsAffine (FibredSite.schemeOf B S hS 𝒴.val.val.p y))
+    (fun y => AlgebraicGeometry.IsAffine (FibredSite.schemeOf B S hS 𝒴.val.val.p y))
     (FibredSite.mem_of_forall_isAffine B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids) x₀ e F
     (fun y hy n hn => isZero_rightDerived_evaluation_of_isAffine_algebraicStack B S hS 𝒳 F
       (hcart F hF) (hx₀ y hy) n hn) i hi
@@ -205,7 +207,7 @@ theorem shortExact_map_fppfModulesPushforward_of_sectionsFormula
 
 /-- Sections over an object lying over an affine scheme commute with direct sums. -/
 private theorem preservesColimitsOfShape_sections_of_isAffine {𝒵 : AlgebraicStacks.{u, w} B S hS}
-    (z : 𝒵.val.val.obj) (hz : IsAffine (FibredSite.schemeOf B S hS 𝒵.val.val.p z)) (ι : Type u) :
+    (z : 𝒵.val.val.obj) (hz : AlgebraicGeometry.IsAffine (FibredSite.schemeOf B S hS 𝒵.val.val.p z)) (ι : Type u) :
     PreservesColimitsOfShape (Discrete ι)
       (SheafOfModules.toSheaf (FibredSite.ringStructureSheafCore B S hS 𝒵.val.val.p
         𝒵.val.isFiberedInGroupoids .fppf) ⋙
@@ -226,7 +228,7 @@ theorem preservesColimit_fppfModulesPushforward_of_sectionsFormula {ι : Type u}
   let := isGrothendieckAbelian_fppfModules B S hS 𝒴
   exact SheafOfModules.preservesColimit_discrete_of_sectionsFormula
     (fppfModulesPushforward B S hS f)
-    (fun y => IsAffine (FibredSite.schemeOf B S hS 𝒴.val.val.p y))
+    (fun y => AlgebraicGeometry.IsAffine (FibredSite.schemeOf B S hS 𝒴.val.val.p y))
     (FibredSite.mem_of_forall_isAffine B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids) x₀ e F
     (fun y hy => (preservesColimitsOfShape_sections_of_isAffine B S hS y hy ι).preservesColimit)
     (fun y hy => (preservesColimitsOfShape_sections_of_isAffine B S hS (x₀ y hy) (hx₀ y hy)
@@ -243,21 +245,21 @@ variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 /-- The terminal arrow of an affine 1-morphism into an object lying over an affine scheme. -/
 def affineTerminalArrow (y : 𝒴.val.val.obj)
-    (hy : IsAffine (FibredSite.schemeOf B S hS 𝒴.val.val.p y)) :
-    CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y :=
+    (hy : AlgebraicGeometry.IsAffine (FibredSite.schemeOf B S hS 𝒴.val.val.p y)) :
+    CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y :=
   (AlgebraicStacks.exists_isTerminal_costructuredArrow_of_isAffineHom B S hS f hf y hy).choose
 
 /-- `AlgebraicGeometry.Stack.affineTerminalArrow` is terminal. -/
 def isTerminal_affineTerminalArrow (y : 𝒴.val.val.obj)
-    (hy : IsAffine (FibredSite.schemeOf B S hS 𝒴.val.val.p y)) :
+    (hy : AlgebraicGeometry.IsAffine (FibredSite.schemeOf B S hS 𝒴.val.val.p y)) :
     IsTerminal (affineTerminalArrow B S hS f hf y hy) :=
   (AlgebraicStacks.exists_isTerminal_costructuredArrow_of_isAffineHom B S hS f hf y
     hy).choose_spec.1.some
 
 /-- The source of `AlgebraicGeometry.Stack.affineTerminalArrow` lies over an affine scheme. -/
 theorem isAffine_affineTerminalArrow_left (y : 𝒴.val.val.obj)
-    (hy : IsAffine (FibredSite.schemeOf B S hS 𝒴.val.val.p y)) :
-    IsAffine (FibredSite.schemeOf B S hS 𝒳.val.val.p (affineTerminalArrow B S hS f hf y hy).left) :=
+    (hy : AlgebraicGeometry.IsAffine (FibredSite.schemeOf B S hS 𝒴.val.val.p y)) :
+    AlgebraicGeometry.IsAffine (FibredSite.schemeOf B S hS 𝒳.val.val.p (affineTerminalArrow B S hS f hf y hy).left) :=
   (AlgebraicStacks.exists_isTerminal_costructuredArrow_of_isAffineHom B S hS f hf y
     hy).choose_spec.2
 
@@ -270,7 +272,7 @@ theorem isCartesianAlongFlatAffine_fppfModulesPushforward (F : fppfModules B S h
     (hF : IsCartesianAlongFlatAffine B S hS 𝒳 F) :
     IsCartesianAlongFlatAffine B S hS 𝒴 ((fppfModulesPushforward B S hS f).obj F) :=
   fun _ _ φ hfl hy hy' => isIso_restrictionBaseChange_stackModuleDirectImage_of_isAffineHom B S hS
-    @Flat .fppf f hf F (fun _ _ ψ hx hx' hψ => hF ψ hψ hx hx') φ hy hy' hfl
+    @AlgebraicGeometry.Flat .fppf f hf F (fun _ _ ψ hx hx' hψ => hF ψ hψ hx hx') φ hy hy' hfl
 
 include hf in
 /-- **The direct image along an affine 1-morphism of a module cartesian along flat arrows between
@@ -286,7 +288,7 @@ theorem isLocallyQuasicoherent_fppfModulesPushforward (F : fppfModules B S hS �
       ((fppfModulesPushforward B S hS f).obj F).isSheaf.of_le
         (BigFppfOver.associatedTopology_le_fppf B S hS 𝒴.val.val.p .etale)⟩).2
     fun _ _ φ hy hy' het => by
-      have : Etale (B.inclusion.map (𝒴.val.val.p.map φ).left) := het
+      have : AlgebraicGeometry.Etale (B.inclusion.map (𝒴.val.val.p.map φ).left) := het
       exact isCartesianAlongFlatAffine_fppfModulesPushforward B S hS f hf F hF φ inferInstance hy
         hy'
 
@@ -435,3 +437,4 @@ theorem stacks0GQI :
 end Affine
 
 end AlgebraicGeometry.Stack
+end Stacks

@@ -31,9 +31,11 @@ target and the cancellation condition is one about the source.
 No declaration here carries a `stacks` attribute: this is substrate, not the content of a tag.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace IsLocalizedModule
+open scoped _root_.IsLocalizedModule
 
 variable {A : Type*} [CommRing A] {X Y : Type*} [AddCommGroup X] [Module A X]
   [AddCommGroup Y] [Module A Y]
@@ -70,3 +72,4 @@ public theorem of_le_of_smul_eq (T T₀ : Submonoid A) (g : X →ₗ[A] Y) [IsLo
 end IsLocalizedModule
 
 end
+end Stacks

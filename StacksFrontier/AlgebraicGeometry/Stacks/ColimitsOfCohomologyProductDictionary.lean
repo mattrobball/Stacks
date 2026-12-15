@@ -214,9 +214,10 @@ needed.
 * [Stacks Project, Tag 0GQV](https://stacks.math.columbia.edu/tag/0GQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₀ u₀
 
@@ -238,6 +239,7 @@ local instance sheafOfTypes_hasCoproduct_join {C : Type u₀} [Category.{v₀} C
   inferInstance
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ u₁ v₂ u₂
 
@@ -257,16 +259,16 @@ def IsStronglyCartesian.homEquivBase (p : 𝒳 ⥤ 𝒮) {V x y : 𝒳} (k : V �
     [hk : p.IsStronglyCartesian (p.map k) k] (α : y ⟶ x) :
     {r : y ⟶ V // r ≫ k = α} ≃ {c : p.obj y ⟶ p.obj V // c ≫ p.map k = p.map α} where
   toFun r := ⟨p.map r.val, by rw [← p.map_comp, r.property]⟩
-  invFun c := ⟨IsStronglyCartesian.map p (p.map k) k (f' := p.map α) (g := c.val) c.property.symm α,
-    IsStronglyCartesian.fac p (p.map k) k c.property.symm α⟩
+  invFun c := ⟨Functor.IsStronglyCartesian.map p (p.map k) k (f' := p.map α) (g := c.val) c.property.symm α,
+    Functor.IsStronglyCartesian.fac p (p.map k) k c.property.symm α⟩
   left_inv r := by
     ext
-    exact (IsStronglyCartesian.map_uniq p (p.map k) k (g := p.map r.val)
+    exact (Functor.IsStronglyCartesian.map_uniq p (p.map k) k (g := p.map r.val)
       (by rw [← p.map_comp, r.property]) α r.val r.property).symm
   right_inv c := by
     ext
     have : p.IsHomLift c.val
-        (IsStronglyCartesian.map p (p.map k) k (f' := p.map α) (g := c.val) c.property.symm α) :=
+        (Functor.IsStronglyCartesian.map p (p.map k) k (f' := p.map α) (g := c.val) c.property.symm α) :=
       inferInstance
     exact (IsHomLift.eq_of_isHomLift p c.val _).symm
 
@@ -304,11 +306,12 @@ theorem IsStronglyCartesian.eq_of_map_eq (p : 𝒳 ⥤ 𝒮) {V x y : 𝒳} (k :
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- **A pair of morphisms of the fppf site is a base morphism together with one condition.** Fix
 objects `x`, `x'` and `V` of the fppf site of `𝒳` with morphisms `p_V : V ⟶ x` and `q_V : V ⟶ x'`,
@@ -338,27 +341,27 @@ def homPairEquivBase {x x' V y : 𝒳.val.obj} (pV : V ⟶ x) (qV : V ⟶ x')
     𝒳.isFiberedInGroupoids.isStronglyCartesian pV
   { toFun := fun r =>
       ⟨𝒳.val.p.map r.val, by rw [← Functor.map_comp, r.property.1], fun r' hmap hr' => by
-        rw [Functor.IsStronglyCartesian.eq_of_map_eq 𝒳.val.p pV r.property.1 hr' hmap]
+        rw [CategoryTheory.Functor.IsStronglyCartesian.eq_of_map_eq 𝒳.val.p pV r.property.1 hr' hmap]
         exact r.property.2⟩
     invFun := fun c =>
-      ⟨((Functor.IsStronglyCartesian.homEquivBase 𝒳.val.p pV α).symm ⟨c.val, c.property.1⟩).val,
-        ((Functor.IsStronglyCartesian.homEquivBase 𝒳.val.p pV α).symm
+      ⟨((CategoryTheory.Functor.IsStronglyCartesian.homEquivBase 𝒳.val.p pV α).symm ⟨c.val, c.property.1⟩).val,
+        ((CategoryTheory.Functor.IsStronglyCartesian.homEquivBase 𝒳.val.p pV α).symm
           ⟨c.val, c.property.1⟩).property,
         c.property.2 _
-          (Functor.IsStronglyCartesian.map_homEquivBase_symm_coe 𝒳.val.p pV α ⟨c.val, c.property.1⟩)
-          ((Functor.IsStronglyCartesian.homEquivBase 𝒳.val.p pV α).symm
+          (CategoryTheory.Functor.IsStronglyCartesian.map_homEquivBase_symm_coe 𝒳.val.p pV α ⟨c.val, c.property.1⟩)
+          ((CategoryTheory.Functor.IsStronglyCartesian.homEquivBase 𝒳.val.p pV α).symm
             ⟨c.val, c.property.1⟩).property⟩
     left_inv := fun r => by
-      have h : ((Functor.IsStronglyCartesian.homEquivBase 𝒳.val.p pV α).symm
-          ((Functor.IsStronglyCartesian.homEquivBase 𝒳.val.p pV α)
+      have h : ((CategoryTheory.Functor.IsStronglyCartesian.homEquivBase 𝒳.val.p pV α).symm
+          ((CategoryTheory.Functor.IsStronglyCartesian.homEquivBase 𝒳.val.p pV α)
             ⟨r.val, r.property.1⟩)).val = r.val :=
         congrArg Subtype.val
-          ((Functor.IsStronglyCartesian.homEquivBase 𝒳.val.p pV α).symm_apply_apply
+          ((CategoryTheory.Functor.IsStronglyCartesian.homEquivBase 𝒳.val.p pV α).symm_apply_apply
             ⟨r.val, r.property.1⟩)
       exact Subtype.ext h
     right_inv := fun c =>
       Subtype.ext
-        (Functor.IsStronglyCartesian.map_homEquivBase_symm_coe 𝒳.val.p pV α ⟨c.val, c.property.1⟩) }
+        (CategoryTheory.Functor.IsStronglyCartesian.map_homEquivBase_symm_coe 𝒳.val.p pV α ⟨c.val, c.property.1⟩) }
 
 /-- **Condition (2)(c) of Stacks 0GMS for the fppf site, from a factorisation over a single
 morphism.** Let `V_i` be a finite family of objects of the fppf site of `𝒳` with morphisms
@@ -379,8 +382,8 @@ theorem isLocallySurjective_prodLift_fppfTopology_of_exists_singleton_lift
         Sieve.generate (Presieve.singleton g) ∈ fppfTopology B S hS 𝒳 y ∧
           ∃ (i : Fin m) (r : w ⟶ V i), r ≫ p i = g ≫ α ∧ r ≫ q i = g ≫ β) :
     Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
-      prod.lift ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i))
-        ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (q i))) := by
+      prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i))
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (q i))) := by
   refine isLocallySurjective_prodLift_fppfTopology_of_exists_covering B S hS 𝒳 V p q ?_
   intro y α β
   obtain ⟨w, g, hcov, i, r, hr, hr'⟩ := h y α β
@@ -411,14 +414,14 @@ theorem isLocallySurjective_prodLift_fppfTopology_of_exists_base_covering
             ∃ v : T ⟶ 𝒳.val.p.obj w, v ≫ 𝒳.val.p.map g = u) ∧
           ∃ (i : Fin m) (r : w ⟶ V i), r ≫ p i = g ≫ α ∧ r ≫ q i = g ≫ β) :
     Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
-      prod.lift ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i))
-        ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (q i))) := by
+      prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i))
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (q i))) := by
   have : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   refine isLocallySurjective_prodLift_fppfTopology_of_exists_singleton_lift B S hS 𝒳 V p q ?_
   intro y α β
   obtain ⟨w, g, R, hR, hfac, hrest⟩ := h y α β
-  exact ⟨w, g, 𝒳.val.p.generate_singleton_mem_inheritedTopology
-    (BigFppfOver.topology B S hS) g (𝒳.isFiberedInGroupoids.isStronglyCartesian g) hR hfac,
+  exact ⟨w, g, (CategoryTheory.Functor.generate_singleton_mem_inheritedTopology 𝒳.val.p
+    (BigFppfOver.topology B S hS) g (𝒳.isFiberedInGroupoids.isStronglyCartesian g) hR hfac),
     hrest⟩
 
 /-- **Condition (2)(c) of Stacks 0GMS for the fppf site, from base data alone.** The hypothesis of
@@ -447,8 +450,8 @@ theorem isLocallySurjective_prodLift_fppfTopology_of_exists_base_hom
             c ≫ 𝒳.val.p.map (p i) = 𝒳.val.p.map (g ≫ α) ∧
               ∀ r : w ⟶ V i, 𝒳.val.p.map r = c → r ≫ p i = g ≫ α → r ≫ q i = g ≫ β) :
     Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
-      prod.lift ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i))
-        ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (q i))) := by
+      prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i))
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (q i))) := by
   refine isLocallySurjective_prodLift_fppfTopology_of_exists_base_covering B S hS 𝒳 V p q ?_
   intro y α β
   obtain ⟨w, g, R, hR, hfac, i, c, hc, hmatch⟩ := h y α β
@@ -474,26 +477,26 @@ of the fppf site of `𝒳` through the 2-Yoneda lemma, `U` and `U'` being the sc
 over. Its objects are the quadruples of Stacks 0040; see
 `CategoryTheory.TwoFibreProductOver.twoYonedaPair`. -/
 abbrev twoFibreProductObjects (x x' : 𝒳.val.obj) : Type (u + 1) :=
-  TwoFibreProductOver.twoYonedaPair 𝒳.isFiberedInGroupoids (fibreObj B S hS 𝒳 x)
+  CategoryTheory.TwoFibreProductOver.twoYonedaPair 𝒳.isFiberedInGroupoids (fibreObj B S hS 𝒳 x)
     (fibreObj B S hS 𝒳 x')
 
 variable {x x' : 𝒳.val.obj}
 
 /-- The object of the fppf site a quadruple of `U ×_{x, 𝒳, x'} U'` classifies. -/
 abbrev quadObj (P : twoFibreProductObjects B S hS 𝒳 x x') : 𝒳.val.obj :=
-  TwoFibreProductOver.TwoYonedaPair.objOf 𝒳.isFiberedInGroupoids (fibreObj B S hS 𝒳 x)
+  CategoryTheory.TwoFibreProductOver.TwoYonedaPair.objOf 𝒳.isFiberedInGroupoids (fibreObj B S hS 𝒳 x)
     (fibreObj B S hS 𝒳 x') P
 
 /-- The first of the two morphisms of the fppf site a quadruple of `U ×_{x, 𝒳, x'} U'`
 classifies. -/
 abbrev quadFst (P : twoFibreProductObjects B S hS 𝒳 x x') : quadObj B S hS 𝒳 P ⟶ x :=
-  TwoFibreProductOver.TwoYonedaPair.fstHom 𝒳.isFiberedInGroupoids (fibreObj B S hS 𝒳 x)
+  CategoryTheory.TwoFibreProductOver.TwoYonedaPair.fstHom 𝒳.isFiberedInGroupoids (fibreObj B S hS 𝒳 x)
     (fibreObj B S hS 𝒳 x') P
 
 /-- The second of the two morphisms of the fppf site a quadruple of `U ×_{x, 𝒳, x'} U'`
 classifies. -/
 abbrev quadSnd (P : twoFibreProductObjects B S hS 𝒳 x x') : quadObj B S hS 𝒳 P ⟶ x' :=
-  TwoFibreProductOver.TwoYonedaPair.sndHom 𝒳.isFiberedInGroupoids (fibreObj B S hS 𝒳 x)
+  CategoryTheory.TwoFibreProductOver.TwoYonedaPair.sndHom 𝒳.isFiberedInGroupoids (fibreObj B S hS 𝒳 x)
     (fibreObj B S hS 𝒳 x') P
 
 /-- The morphism of the fppf site a morphism of quadruples of `U ×_{x, 𝒳, x'} U'` induces
@@ -501,7 +504,7 @@ between the objects they classify: the image under the 2-Yoneda functor of `x` o
 component of the morphism of quadruples. -/
 abbrev quadMap {P P' : twoFibreProductObjects B S hS 𝒳 x x'} (ψ : P ⟶ P') :
     quadObj B S hS 𝒳 P ⟶ quadObj B S hS 𝒳 P' :=
-  (Functor.TwoYoneda.liftFunctor 𝒳.val.p 𝒳.isFiberedInGroupoids (𝒳.val.p.obj x)
+  (CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒳.val.p 𝒳.isFiberedInGroupoids (𝒳.val.p.obj x)
     (fibreObj B S hS 𝒳 x)).map ψ.a
 
 /-- A morphism of quadruples carries the first classified morphism of its source to the first
@@ -509,7 +512,7 @@ classified morphism of its target. This is
 `CategoryTheory.TwoFibreProductOver.TwoYonedaPair.map_comp_fstHom` at the fppf site. -/
 theorem quadMap_comp_quadFst {P P' : twoFibreProductObjects B S hS 𝒳 x x'} (ψ : P ⟶ P') :
     quadMap B S hS 𝒳 ψ ≫ quadFst B S hS 𝒳 P' = quadFst B S hS 𝒳 P :=
-  TwoFibreProductOver.TwoYonedaPair.map_comp_fstHom 𝒳.isFiberedInGroupoids
+  CategoryTheory.TwoFibreProductOver.TwoYonedaPair.map_comp_fstHom 𝒳.isFiberedInGroupoids
     (fibreObj B S hS 𝒳 x) (fibreObj B S hS 𝒳 x') ψ
 
 /-- A morphism of quadruples carries the second classified morphism of its source to the second
@@ -517,7 +520,7 @@ classified morphism of its target. This is
 `CategoryTheory.TwoFibreProductOver.TwoYonedaPair.map_comp_sndHom` at the fppf site. -/
 theorem quadMap_comp_quadSnd {P P' : twoFibreProductObjects B S hS 𝒳 x x'} (ψ : P ⟶ P') :
     quadMap B S hS 𝒳 ψ ≫ quadSnd B S hS 𝒳 P' = quadSnd B S hS 𝒳 P :=
-  TwoFibreProductOver.TwoYonedaPair.map_comp_sndHom 𝒳.isFiberedInGroupoids
+  CategoryTheory.TwoFibreProductOver.TwoYonedaPair.map_comp_sndHom 𝒳.isFiberedInGroupoids
     (fibreObj B S hS 𝒳 x) (fibreObj B S hS 𝒳 x') ψ
 
 /-- **Every pair of morphisms of the fppf site out of one object is classified by a quadruple of
@@ -530,7 +533,7 @@ theorem exists_quadruple_of_hom_pair (y : 𝒳.val.obj) (α : y ⟶ x) (β : y �
     ∃ (P : twoFibreProductObjects B S hS 𝒳 x x') (e : y ≅ quadObj B S hS 𝒳 P),
       P.base = 𝒳.val.p.obj y ∧ e.hom ≫ quadFst B S hS 𝒳 P = α ∧
         e.hom ≫ quadSnd B S hS 𝒳 P = β :=
-  TwoFibreProductOver.TwoYonedaPair.exists_quadruple_of_hom_pair 𝒳.isFiberedInGroupoids
+  CategoryTheory.TwoFibreProductOver.TwoYonedaPair.exists_quadruple_of_hom_pair 𝒳.isFiberedInGroupoids
     (fibreObj B S hS 𝒳 x) (fibreObj B S hS 𝒳 x') α β
 
 /-- **The hom-set form of condition (2)(c) of Stacks 0GMS for the fppf site, from one quadruple
@@ -610,8 +613,8 @@ theorem isLocallySurjective_prodLift_fppfTopology_of_exists_quadruple_dominating
           ∃ (P' : twoFibreProductObjects B S hS 𝒳 x x') (ψ : P' ⟶ P) (_ : P' ⟶ Q)
             (c : z ⟶ quadObj B S hS 𝒳 P'), c ≫ quadMap B S hS 𝒳 ψ = g) :
     Sheaf.IsLocallySurjective (Limits.Sigma.desc fun _ : Fin 1 =>
-      prod.lift ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (quadFst B S hS 𝒳 Q))
-        ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (quadSnd B S hS 𝒳 Q))) :=
+      prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (quadFst B S hS 𝒳 Q))
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (quadSnd B S hS 𝒳 Q))) :=
   isLocallySurjective_prodLift_fppfTopology_of_exists_covering B S hS 𝒳
     (fun _ : Fin 1 => quadObj B S hS 𝒳 Q) (fun _ => quadFst B S hS 𝒳 Q)
     (fun _ => quadSnd B S hS 𝒳 Q)
@@ -655,9 +658,9 @@ theorem exists_covering_quadMap_of_exists_quadruple_dominating_base
   choose P' ψ χ hψ using hch
   refine ⟨Sieve.ofArrows (fun i => quadObj B S hS 𝒳 (P' i))
     (fun i => quadMap B S hS 𝒳 (ψ i)), ?_, ?_⟩
-  · rw [fppfTopology, associatedTopology, Functor.inheritedTopology_eq]
+  · rw [fppfTopology, associatedTopology, CategoryTheory.Functor.inheritedTopology_eq]
     refine Precoverage.generate_mem_toGrothendieck
-      ⟨fun _ q _ => Functor.IsFiberedInGroupoids.isStronglyCartesian
+      ⟨fun _ q _ => CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian
         𝒳.isFiberedInGroupoids q, ?_⟩
     rw [GrothendieckTopology.mem_toPrecoverage_iff, Presieve.map_ofArrows]
     refine (BigFppfOver.topology B S hS).superset_covering ?_ hR
@@ -705,8 +708,8 @@ theorem isLocallySurjective_prodLift_fppfTopology_of_exists_quadruple_dominating
           ∃ (P' : twoFibreProductObjects B S hS 𝒳 x x') (ψ : P' ⟶ P) (_ : P' ⟶ Q),
             𝒳.val.p.IsHomLift k (quadMap B S hS 𝒳 ψ)) :
     Sheaf.IsLocallySurjective (Limits.Sigma.desc fun _ : Fin 1 =>
-      prod.lift ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (quadFst B S hS 𝒳 Q))
-        ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (quadSnd B S hS 𝒳 Q))) :=
+      prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (quadFst B S hS 𝒳 Q))
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (quadSnd B S hS 𝒳 Q))) :=
   isLocallySurjective_prodLift_fppfTopology_of_exists_quadruple_dominating B S hS 𝒳 Q
     (exists_covering_quadMap_of_exists_quadruple_dominating_base B S hS 𝒳 Q h)
 
@@ -754,3 +757,4 @@ end Quadruples
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

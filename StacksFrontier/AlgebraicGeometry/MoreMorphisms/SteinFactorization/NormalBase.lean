@@ -112,7 +112,7 @@ private theorem isIso_c_comp {A B C : Scheme.{u}} (g : A ⟶ B) (h : B ⟶ C)
     (TopCat.Presheaf.pushforward CommRingCat h.base).mapIso (asIso g.c)).isIso_hom
 
 /-- The morphism `Spec κ(ξ) ⟶ S` from the generic point of an integral scheme is flat. -/
-private theorem flat_fromSpecResidueField_genericPoint (S : Scheme.{u}) [IsIntegral S] :
+private theorem flat_fromSpecResidueField_genericPoint (S : Scheme.{u}) [AlgebraicGeometry.IsIntegral S] :
     Flat (S.fromSpecResidueField (genericPoint S)) :=
   have : IsIso (S.residue (genericPoint S)) := AlgebraicGeometry.isIso_residue_genericPoint S
   flat_fromSpecResidueField_of_isIso_residue (genericPoint S)
@@ -144,7 +144,7 @@ forming the Stein factorization commutes with base change along it
 the intermediate scheme of the factorization of `X_ξ ⟶ Spec κ(ξ)`, which is
 `Spec H⁰(X_ξ, 𝒪) = Spec κ(ξ)`. -/
 public theorem isIso_fiberToSpecResidueField_fromNormalization_genericPoint (f : X ⟶ S)
-    [IsProper f] [IsIntegral S]
+    [IsProper f] [AlgebraicGeometry.IsIntegral S]
     (hΓ : IsIso (f.fiberToSpecResidueField (genericPoint S)).appTop) :
     IsIso (f.fromNormalization.fiberToSpecResidueField (genericPoint S)) := by
   rw [fiberToSpecResidueField_eq_pullback_snd] at hΓ ⊢
@@ -170,8 +170,8 @@ The intermediate scheme `S'` is reduced, its generic points all lie over `ξ`, a
 point over `ξ`; so `S'` is integral with the same generic point data as `S`, hence `π` is
 birational, and an integral birational morphism onto a normal integral scheme is an
 isomorphism. -/
-public theorem isIso_fromNormalization_of_isNormal (f : X ⟶ S) [IsProper f] [IsIntegral S]
-    [AlgebraicGeometry.IsNormal S] [IsReduced X]
+public theorem isIso_fromNormalization_of_isNormal (f : X ⟶ S) [IsProper f] [AlgebraicGeometry.IsIntegral S]
+    [AlgebraicGeometry.IsNormal S] [AlgebraicGeometry.IsReduced X]
     (hgen : ∀ x : X, x ∈ genericPoints X → f x = genericPoint S)
     (hΓ : IsIso (f.fiberToSpecResidueField (genericPoint S)).appTop) :
     IsIso f.fromNormalization := by
@@ -223,7 +223,7 @@ public theorem isIso_fromNormalization_of_isNormal (f : X ⟶ S) [IsProper f] [I
       exact genericPoints.closure
     rw [irreducibleSpace_def, Set.top_eq_univ, ← hcl]
     exact isIrreducible_singleton.closure
-  have : IsIntegral f.normalization :=
+  have : AlgebraicGeometry.IsIntegral f.normalization :=
     isIntegral_of_irreducibleSpace_of_isReduced f.normalization
   have hz₀eq : z₀ = genericPoint f.normalization := by
     have hsingle' := hsingle
@@ -267,7 +267,7 @@ public theorem isIso_fromNormalization_of_isNormal (f : X ⟶ S) [IsProper f] [I
 /-- Under the hypotheses of Tag 0AY8, with the hypothesis on the generic fibre phrased through
 `Scheme.ΓSpecIso`, the second factor of the Stein factorization is an isomorphism. -/
 private theorem isIso_fromNormalization_of_isNormal_of_isIso_inv_comp
-    (f : X ⟶ S) [IsProper f] [IsIntegral S] [AlgebraicGeometry.IsNormal S] [IsReduced X]
+    (f : X ⟶ S) [IsProper f] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsNormal S] [AlgebraicGeometry.IsReduced X]
     (hgen : ∀ x : X, x ∈ genericPoints X → f x = genericPoint S)
     (hΓ : IsIso ((Scheme.ΓSpecIso (S.residueField (genericPoint S))).inv ≫
       (f.fiberToSpecResidueField (genericPoint S)).appTop)) :
@@ -294,8 +294,8 @@ an irreducible component of `X` maps to `ξ` and `H⁰(X_ξ, 𝒪) = κ(ξ)`, th
 The second factor of the Stein factorization is an isomorphism, and the first already satisfies
 `f'_*𝒪_X = 𝒪_{S'}` by clause (3) of [Stacks, Tag 03H2]. -/
 @[stacks 0AY8 "pushforward of the structure sheaf"]
-public theorem isIso_c_of_isNormal (f : X ⟶ S) [IsProper f] [IsIntegral S]
-    [AlgebraicGeometry.IsNormal S] [IsReduced X]
+public theorem isIso_c_of_isNormal (f : X ⟶ S) [IsProper f] [AlgebraicGeometry.IsIntegral S]
+    [AlgebraicGeometry.IsNormal S] [AlgebraicGeometry.IsReduced X]
     (hgen : ∀ x : X, x ∈ genericPoints X → f x = genericPoint S)
     (hΓ : IsIso ((Scheme.ΓSpecIso (S.residueField (genericPoint S))).inv ≫
       (f.fiberToSpecResidueField (genericPoint S)).appTop)) :
@@ -311,8 +311,8 @@ hypotheses of Tag 0AY8 every fibre of `f` is nonempty, that is, `f` is surjectiv
 
 Once `f_*𝒪_X = 𝒪_S` is known this is immediate: over a point outside the image of the
 universally closed `f` the sections of `𝒪_S` would have to vanish on a nonempty open. -/
-public theorem surjective_of_isNormal (f : X ⟶ S) [IsProper f] [IsIntegral S]
-    [AlgebraicGeometry.IsNormal S] [IsReduced X]
+public theorem surjective_of_isNormal (f : X ⟶ S) [IsProper f] [AlgebraicGeometry.IsIntegral S]
+    [AlgebraicGeometry.IsNormal S] [AlgebraicGeometry.IsReduced X]
     (hgen : ∀ x : X, x ∈ genericPoints X → f x = genericPoint S)
     (hΓ : IsIso ((Scheme.ΓSpecIso (S.residueField (genericPoint S))).inv ≫
       (f.fiberToSpecResidueField (genericPoint S)).appTop)) :
@@ -327,7 +327,7 @@ connected.
 Once `f_*𝒪_X = 𝒪_S` is known, this is flat base change along the flat morphism
 `Spec κ(ξ) ⟶ S` followed by [Stacks, Tag 0FD1]; no form of [Stacks, Tag 0G7X] is needed. -/
 public theorem geometricallyConnected_fiberToSpecResidueField_genericPoint_of_isNormal
-    (f : X ⟶ S) [IsProper f] [IsIntegral S] [AlgebraicGeometry.IsNormal S] [IsReduced X]
+    (f : X ⟶ S) [IsProper f] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsNormal S] [AlgebraicGeometry.IsReduced X]
     (hgen : ∀ x : X, x ∈ genericPoints X → f x = genericPoint S)
     (hΓ : IsIso ((Scheme.ΓSpecIso (S.residueField (genericPoint S))).inv ≫
       (f.fiberToSpecResidueField (genericPoint S)).appTop)) :
@@ -345,7 +345,7 @@ The second factor of the Stein factorization is an isomorphism, so the fibres of
 the first factor, whose geometric connectedness is clause (1) of [Stacks, Tag 03H2]; here that
 clause is deduced from the extension hypothesis `he`. -/
 public theorem geometricallyConnected_of_isNormal_of_extendsOverNeighbourhood
-    (f : X ⟶ S) [IsProper f] [IsIntegral S] [AlgebraicGeometry.IsNormal S] [IsReduced X]
+    (f : X ⟶ S) [IsProper f] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsNormal S] [AlgebraicGeometry.IsReduced X]
     (hgen : ∀ x : X, x ∈ genericPoints X → f x = genericPoint S)
     (hΓ : IsIso ((Scheme.ΓSpecIso (S.residueField (genericPoint S))).inv ≫
       (f.fiberToSpecResidueField (genericPoint S)).appTop))
@@ -371,7 +371,7 @@ The first conclusion, `f_*𝒪_X = 𝒪_S`, is `Stacks.SteinFactorization.isIso_
 @[stacks 0AY8 "the second conclusion, that f has geometrically connected fibres.  The first \
   conclusion, f_*𝒪_X = 𝒪_S, is isIso_c_of_isNormal", ega "III 4.3.8" "special case"]
 public theorem geometricallyConnected_of_isNormal
-    (f : X ⟶ S) [IsProper f] [IsIntegral S] [AlgebraicGeometry.IsNormal S] [IsReduced X]
+    (f : X ⟶ S) [IsProper f] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsNormal S] [AlgebraicGeometry.IsReduced X]
     (hgen : ∀ x : X, x ∈ genericPoints X → f x = genericPoint S)
     (hΓ : IsIso ((Scheme.ΓSpecIso (S.residueField (genericPoint S))).inv ≫
       (f.fiberToSpecResidueField (genericPoint S)).appTop)) :

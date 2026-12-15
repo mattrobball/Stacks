@@ -28,40 +28,42 @@ form used by [Stacks, Tag 0BF4](https://stacks.math.columbia.edu/tag/0BF4)):
   two face maps.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 noncomputable section
 
 namespace AlgebraicGeometry.Cube.Openness
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-  (x : Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) (y : Spec (.of k) ⟶ Y) (hy : y ≫ g = 𝟙 _)
+variable {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+  (x : AlgebraicGeometry.Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) (y : AlgebraicGeometry.Spec (.of k) ⟶ Y) (hy : y ≫ g = 𝟙 _)
   (R : Type u) [CommRing R] [Algebra k R]
 
 /-- The morphism `Spec R ⟶ Spec k` of the `k`-algebra `R`. -/
-abbrev φR : Spec (.of R) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k R))
+abbrev φR : AlgebraicGeometry.Spec (.of R) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))
 
 /-- `Q = (X ×_k Y) ×_k Spec R`. -/
-abbrev Q : Scheme.{u} := pullback (pullback.fst f g ≫ f) (φR R)
+abbrev Q : AlgebraicGeometry.Scheme.{u} := Limits.pullback (pullback.fst f g ≫ f) (φR R)
 
 /-- The structure morphism `Q ⟶ Spec R`. -/
-abbrev qR : Q f g R ⟶ Spec (.of R) := pullback.snd _ _
+abbrev qR : Q f g R ⟶ AlgebraicGeometry.Spec (.of R) := pullback.snd _ _
 
 /-- `X_R = X ×_k Spec R`. -/
-abbrev XR : Scheme.{u} := pullback f (φR R)
+abbrev XR : AlgebraicGeometry.Scheme.{u} := Limits.pullback f (φR R)
 
 /-- The structure morphism `X_R ⟶ Spec R`. -/
-abbrev qX : XR f R ⟶ Spec (.of R) := pullback.snd _ _
+abbrev qX : XR f R ⟶ AlgebraicGeometry.Spec (.of R) := pullback.snd _ _
 
 /-- `Y_R = Y ×_k Spec R`. -/
-abbrev YR : Scheme.{u} := pullback g (φR R)
+abbrev YR : AlgebraicGeometry.Scheme.{u} := Limits.pullback g (φR R)
 
 /-- The structure morphism `Y_R ⟶ Spec R`. -/
-abbrev qY : YR g R ⟶ Spec (.of R) := pullback.snd _ _
+abbrev qY : YR g R ⟶ AlgebraicGeometry.Spec (.of R) := pullback.snd _ _
 
 include hy in
 /-- The composite `X ⟶ X ×_k Y ⟶ Spec k` of `x' ↦ (x', y)` with the structure morphism is
@@ -113,12 +115,12 @@ abbrev C : CochainComplex (ModuleCat.{u} R) ℕ :=
 /-- The alternating Čech complex of the restriction of `L` to the face `X_R`. -/
 abbrev DX : CochainComplex (ModuleCat.{u} R) ℕ :=
   Stacks.Cech.alternatingCechModuleComplex (qX f R) (fun s => jX f g y hy R ⁻¹ᵁ W f g R UX UY s)
-    ((Scheme.Modules.pullback (jX f g y hy R)).obj L)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (jX f g y hy R)).obj L)
 
 /-- The alternating Čech complex of the restriction of `L` to the face `Y_R`. -/
 abbrev DY : CochainComplex (ModuleCat.{u} R) ℕ :=
   Stacks.Cech.alternatingCechModuleComplex (qY g R) (fun s => jY f g x hx R ⁻¹ᵁ W f g R UX UY s)
-    ((Scheme.Modules.pullback (jY f g x hx R)).obj L)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (jY f g x hx R)).obj L)
 
 /-- Restriction of Čech cochains to the face `X_R`. -/
 def ΦX : C f g R UX UY L ⟶ DX f g y hy R UX UY L :=
@@ -135,3 +137,4 @@ end AlgebraicGeometry.Cube.Openness
 end
 
 end
+end Stacks

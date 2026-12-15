@@ -50,7 +50,7 @@ module is, so neither choice changes the content of a hypothesis.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SpaceInverseSystems (ringedSiteOfSpace basis_hasEnoughObjects)
 
 namespace Stacks.Cohomology.DerivedLimits

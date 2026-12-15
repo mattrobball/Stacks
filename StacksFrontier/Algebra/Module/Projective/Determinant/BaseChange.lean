@@ -41,6 +41,7 @@ base-change equivalence of exterior algebras carries the degree-`n` rank-stratum
 * [Stacks Project, Tag 0C6F](https://stacks.math.columbia.edu/tag/0C6F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -242,3 +243,4 @@ theorem coe_baseChangeEquiv_tmul {R : Type u} {A : Type u} {M : Type v}
 end ProjectiveDeterminant
 
 end
+end Stacks

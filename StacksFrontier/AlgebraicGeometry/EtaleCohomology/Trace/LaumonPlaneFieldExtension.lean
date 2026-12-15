@@ -127,24 +127,24 @@ public theorem range_comp_laumonLineFieldExtension_subset {X : Scheme.{u}}
 /-- A ring injecting into a ring whose spectrum is below the cutoff has its spectrum below it. -/
 private theorem schemeSizeBelow_spec_of_injective {κ : Cardinal.{u}} {R S : Type u} [CommRing R]
     [CommRing S] (f : R →+* S) (hf : Function.Injective f)
-    (hS : schemeSizeBelow κ (Spec (.of S))) : schemeSizeBelow κ (Spec (.of R)) := by
-  change (Spec (.of R)).size < κ
-  change (Spec (.of S)).size < κ at hS
-  rw [Scheme.size_Spec] at hS ⊢
+    (hS : AlgebraicGeometry.schemeSizeBelow κ (Spec (.of S))) : AlgebraicGeometry.schemeSizeBelow κ (Spec (.of R)) := by
+  change (AlgebraicGeometry.Scheme.size (Spec (.of R))) < κ
+  change (AlgebraicGeometry.Scheme.size (Spec (.of S))) < κ at hS
+  rw [AlgebraicGeometry.Scheme.size_Spec] at hS ⊢
   exact lt_of_le_of_lt (max_le_max le_rfl (Cardinal.mk_le_of_injective hf)) hS
 
 /-- **The plane over `k` is below the cutoff when the plane over `k'` is**: `k[x][t]` injects
 into `k'[x][t]`. -/
 public theorem schemeSizeBelow_laumonPlane_of_fieldExtension {κ : Cardinal.{u}}
-    (hS : schemeSizeBelow κ (Spec (.of (Polynomial (Polynomial k'))))) :
-    schemeSizeBelow κ (Spec (.of (Polynomial (Polynomial k)))) :=
+    (hS : AlgebraicGeometry.schemeSizeBelow κ (Spec (.of (Polynomial (Polynomial k'))))) :
+    AlgebraicGeometry.schemeSizeBelow κ (Spec (.of (Polynomial (Polynomial k)))) :=
   schemeSizeBelow_spec_of_injective (mapRingHom (mapRingHom (algebraMap k k')))
     (Polynomial.map_injective _ (Polynomial.map_injective _ (algebraMap k k').injective)) hS
 
 /-- **The line over `k` is below the cutoff when the plane over `k` is.** -/
 public theorem schemeSizeBelow_laumonLine_of_laumonPlane {κ : Cardinal.{u}}
-    (hS : schemeSizeBelow κ (Spec (.of (Polynomial (Polynomial k))))) :
-    schemeSizeBelow κ (Spec (.of (Polynomial k))) :=
+    (hS : AlgebraicGeometry.schemeSizeBelow κ (Spec (.of (Polynomial (Polynomial k))))) :
+    AlgebraicGeometry.schemeSizeBelow κ (Spec (.of (Polynomial k))) :=
   schemeSizeBelow_spec_of_injective (Polynomial.C : Polynomial k →+* Polynomial (Polynomial k))
     Polynomial.C_injective hS
 

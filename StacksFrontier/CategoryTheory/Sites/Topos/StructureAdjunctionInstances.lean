@@ -66,22 +66,22 @@ noncomputable local instance inverseImageBraidedGrp : f.inverseImage.Braided :=
 /-- The direct image of sheaves of groups along a morphism of topoi: internalize the group
 operations, push them forward along `f_*`, and read the resulting operations off on sections. -/
 noncomputable def grpPushforward : Sheaf J GrpCat.{w} ⥤ Sheaf K GrpCat.{w} :=
-  Sites.GrpSheaf.internalSheaf J ⋙ f.pushforward.mapGrp ⋙ Sites.GrpSheaf.externalSheaf K
+  CategoryTheory.Sites.GrpSheaf.internalSheaf J ⋙ f.pushforward.mapGrp ⋙ CategoryTheory.Sites.GrpSheaf.externalSheaf K
 
 /-- The inverse image of sheaves of groups is left adjoint to the direct image: both are the
 functors induced on group objects by `f⁻¹ ⊣ f_*`, read through the identification of sheaves of
 groups with group objects in sheaves of sets. -/
 noncomputable def grpInverseImageAdjPushforward :
-    Sites.grpInverseImage f ⊣ grpPushforward f :=
-  ((Sites.GrpSheaf.equivalence K).toAdjunction.comp f.adj.mapGrp).comp
-    (Sites.GrpSheaf.equivalence J).symm.toAdjunction
+    CategoryTheory.Sites.grpInverseImage f ⊣ grpPushforward f :=
+  ((CategoryTheory.Sites.GrpSheaf.equivalence K).toAdjunction.comp f.adj.mapGrp).comp
+    (CategoryTheory.Sites.GrpSheaf.equivalence J).symm.toAdjunction
 
 /-- **Stacks 00YV for groups.** A morphism of topoi gives an adjoint pair `(f⁻¹, f_*)` on sheaves
 of groups compatible with taking the underlying sheaves of sets. -/
 noncomputable def grpStructureAdjunction [J.HasSheafCompose (forget GrpCat.{w})]
     [K.HasSheafCompose (forget GrpCat.{w})] :
     StructureAdjunction f (forget GrpCat.{w}) where
-  inverseImage := Sites.grpInverseImage f
+  inverseImage := CategoryTheory.Sites.grpInverseImage f
   pushforward := grpPushforward f
   adj := grpInverseImageAdjPushforward f
   inverseImageForgetIso := Iso.refl _
@@ -102,10 +102,10 @@ sheaves of abelian groups compatible with taking the underlying sheaves of sets.
 noncomputable def addCommGrpStructureAdjunction [J.HasSheafCompose (forget AddCommGrpCat.{w})]
     [K.HasSheafCompose (forget AddCommGrpCat.{w})] :
     StructureAdjunction f (forget AddCommGrpCat.{w}) where
-  inverseImage := Sites.abelianInverseImage f
+  inverseImage := CategoryTheory.Sites.abelianInverseImage f
   pushforward := AbelianPushforward.abelianPushforward J f
   adj := AbelianPushforward.abelianInverseImageAdjPushforward J f
-  inverseImageForgetIso := Sites.abelianInverseImage_forgetIso f
+  inverseImageForgetIso := CategoryTheory.Sites.abelianInverseImage_forgetIso f
   pushforwardForgetIso := AbelianPushforward.abelianPushforward_forgetIso J f
   forget_map_unit_app F :=
     (congrArg (fun t => _ ≫ t) ((Category.id_comp _).trans (f.pushforward.map_id _))).trans <|
@@ -162,7 +162,7 @@ noncomputable def modulePushforward : Sheaf J (ModuleCat.{w} Λ) ⥤ Sheaf K (Mo
 /-- The inverse image of sheaves of `Λ`-modules is left adjoint to the direct image: the lift to
 sheaves of `Λ`-modules of the adjunction on abelian sheaves. -/
 noncomputable def moduleInverseImageAdjPushforward :
-    ModuleCatLift.moduleLift Λ K J (Sites.abelianInverseImage f) ⊣ modulePushforward f Λ :=
+    ModuleCatLift.moduleLift Λ K J (CategoryTheory.Sites.abelianInverseImage f) ⊣ modulePushforward f Λ :=
   ModuleCatLift.moduleLiftAdjunction Λ K J _ _
     (AbelianPushforward.abelianInverseImageAdjPushforward J f)
 
@@ -170,7 +170,7 @@ noncomputable def moduleInverseImageAdjPushforward :
 `(f⁻¹, f_*)` on sheaves of `Λ`-modules compatible with taking the underlying sheaves of sets. -/
 noncomputable def moduleStructureAdjunction :
     StructureAdjunction f (forget (ModuleCat.{w} Λ)) where
-  inverseImage := ModuleCatLift.moduleLift Λ K J (Sites.abelianInverseImage f)
+  inverseImage := ModuleCatLift.moduleLift Λ K J (CategoryTheory.Sites.abelianInverseImage f)
   pushforward := modulePushforward f Λ
   adj := moduleInverseImageAdjPushforward f Λ
   inverseImageForgetIso := Iso.refl _

@@ -67,15 +67,17 @@ not an instance.
 * [Stacks Project, Tag 0H20](https://stacks.math.columbia.edu/tag/0H20)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A 1-morphism factoring through a substack has its image on points inside it.** A
 factorization over the big fppf site of `S` and up to a 2-isomorphism makes the point map of the
@@ -200,3 +202,4 @@ theorem range_pointsMap_eq_closure_of_isSchemeTheoreticImage
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

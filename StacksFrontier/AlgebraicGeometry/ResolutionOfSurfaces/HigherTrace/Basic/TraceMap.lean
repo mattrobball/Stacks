@@ -22,13 +22,15 @@ the trace from a presentation, and the higher trace `KaehlerDifferential.higherT
 values, its vanishing on forms from the base, and its independence of the presentation.
 -/
 
+namespace Stacks
 public noncomputable section
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 open Polynomial
 open scoped TensorProduct
-open scoped KaehlerDifferential
+open scoped KaehlerDifferential _root_.KaehlerDifferential
 
 variable {p t : ℕ} {Λ R S : Type*} [CommRing Λ] [CommRing R] [CommRing S]
   [Algebra Λ R] [Algebra Λ S] [Algebra R S] [IsScalarTower Λ R S]
@@ -784,3 +786,4 @@ public theorem higherTrace_eq_of_presentations (hp : p.Prime) [CharP Λ p]
 end KaehlerDifferential
 
 end
+end Stacks

@@ -19,12 +19,12 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 open Stacks.DeRham.CohomologicalGysin
 open Stacks.Cohomology.GlobalKunneth (baseSections baseRing)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule)
-open AlgebraicGeometry.SheafOfModules (baseRingedSpace)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (baseRingedSpace)
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
-  AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.structureSheafRing
+  baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.DeRham.GysinCupHodge
 

@@ -21,16 +21,18 @@ change of `A` to the residue field `κ(w)`, which is an abelian variety over `κ
 * `AlgebraicGeometry.isAbelianScheme_groupSchemeBaseChange`: `A_W` is an abelian scheme.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] (A : Over (Spec (.of k))) [GrpObj A] {W : Scheme.{u}}
-  (f : W ⟶ Spec (.of k))
+variable {k : Type u} [Field k] (A : Over (AlgebraicGeometry.Spec (.of k))) [GrpObj A] {W : AlgebraicGeometry.Scheme.{u}}
+  (f : W ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The base change of a group scheme over `Spec k` to a scheme `W` over `Spec k`. -/
 noncomputable abbrev groupSchemeBaseChange : Over W := (Over.pullback f).obj A
@@ -63,25 +65,26 @@ theorem isAbelianVariety_groupSchemeBaseChange_fibre (x : W) :
     (IsPullback.of_hasPullback _ _).paste_horiz (IsPullback.of_hasPullback _ _)
   let P := ((Over.pullback (W.fromSpecResidueField x)).mapGrp.obj
     (.mk (groupSchemeBaseChange A f))).X
-  have : IsIntegral P.left :=
-    GeometricallyIntegral.geometrically_isIntegral (f := A.hom) _ _ _ hsq
-  have : IsProper P.hom :=
-    MorphismProperty.of_isPullback (P := @IsProper) hsq inferInstance
-  have : GeometricallyIntegral P.hom :=
-    MorphismProperty.of_isPullback (P := @GeometricallyIntegral) hsq inferInstance
+  have : AlgebraicGeometry.IsIntegral P.left :=
+    AlgebraicGeometry.GeometricallyIntegral.geometrically_isIntegral (f := A.hom) _ _ _ hsq
+  have : AlgebraicGeometry.IsProper P.hom :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) hsq inferInstance
+  have : AlgebraicGeometry.GeometricallyIntegral P.hom :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.GeometricallyIntegral) hsq inferInstance
   exact .mk (toIsProperVariety := .mk (toIsVariety := .mk))
 
 /-- **The constant abelian scheme.** The base change `A_W` of an abelian variety `A` over a field
 `k` to a scheme `W` over `Spec k` is an abelian scheme over `W`. -/
 instance isAbelianScheme_groupSchemeBaseChange : IsAbelianScheme (groupSchemeBaseChange A f) := by
-  have : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
-  have : IsProper (groupSchemeBaseChange A f).hom :=
-    inferInstanceAs (IsProper (pullback.snd A.hom f))
-  have : Flat (groupSchemeBaseChange A f).hom := inferInstanceAs (Flat (pullback.snd A.hom f))
-  have : LocallyOfFinitePresentation (groupSchemeBaseChange A f).hom :=
-    inferInstanceAs (LocallyOfFinitePresentation (pullback.snd A.hom f))
+  have : IsCommMonObj A := AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral A
+  have : AlgebraicGeometry.IsProper (groupSchemeBaseChange A f).hom :=
+    inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd A.hom f))
+  have : AlgebraicGeometry.Flat (groupSchemeBaseChange A f).hom := inferInstanceAs (AlgebraicGeometry.Flat (pullback.snd A.hom f))
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (groupSchemeBaseChange A f).hom :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd A.hom f))
   exact .mk (fibre_isAbelianVariety := isAbelianVariety_groupSchemeBaseChange_fibre A f)
 
 end AlgebraicGeometry
 
 end
+end Stacks

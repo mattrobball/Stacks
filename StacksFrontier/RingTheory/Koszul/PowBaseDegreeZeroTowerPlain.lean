@@ -56,9 +56,10 @@ degree (`Koszul.gradedCellDataBaseModule`).
   `1 ⊗ f` of derived tensor functors.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -149,7 +150,7 @@ theorem derivedTensorNatTrans_app_comp_derivedTensorObjIsoPlain_hom {N N' : Bimo
   have h := derivedTensorNatTrans_app_comp_counit g ((toHomotopyCategory A).obj X)
   rw [ordinaryTensorNatTrans_app, tensorHomotopyNatTrans_app, Functor.map_comp,
     Functor.map_comp] at h
-  exact comp_comp_eq_of_eq_comp _ _ _ _ _ _ _ h
+  exact CategoryTheory.comp_comp_eq_of_eq_comp _ _ _ _ _ _ _ h
     (((quasiIsomorphisms' B).Q.map_comp _ _).symm.trans
       ((congrArg (quasiIsomorphisms' B).Q.map
         ((tensorCompFunctor_quotient N').hom_inv_id_app X)).trans
@@ -235,7 +236,7 @@ end DifferentialGraded
 namespace Koszul
 
 open DifferentialGraded DifferentialGradedAlgebra DifferentialGradedModule
-  DifferentialGraded.Bimodule TriangulatedTower
+  DifferentialGraded.Bimodule _root_.Stacks.CategoryTheory.Pretriangulated.TriangulatedTower
 
 variable {R : Type u} [CommRing R] {r : ℕ} {B : DifferentialGradedAlgebra.{u, u} R}
   (f : Fin r → R) (t : ℕ) {b : ℕ} (hb : 1 ≤ b)
@@ -317,7 +318,7 @@ variable [HasProductsOfShape ℕ (derivedCategory' B)]
 /-- **`R` lies in the subcategory**: the tower `n ↦ R ⊗_R^𝐋 P_n` is the tower `n ↦ P_n`, so if the
 difference map of the latter is invertible, so is that of the former. -/
 theorem rlimZero_powBaseDegreeZeroTensor_regularModule
-    (hP : IsIso (familyDifference
+    (hP : IsIso (CategoryTheory.Pretriangulated.familyDifference
       (fun n => (quasiIsomorphisms' B).Q.obj
         ((toHomotopyCategory B).obj (powBaseBimod f bimod n).rightModule))
       fun n => (quasiIsomorphisms' B).Q.map ((toHomotopyCategory B).map
@@ -326,12 +327,12 @@ theorem rlimZero_powBaseDegreeZeroTensor_regularModule
       (powBaseDegreeZeroTensorNatTrans f hb bimod bimodTrans)
       ((quasiIsomorphisms' (degreeZero R R)).Q.obj
         ((toHomotopyCategory (degreeZero R R)).obj (regularModule (degreeZero R R)))) :=
-  isIso_familyDifference_of_iso (fun n => derivedTensorRegularIso' (powBaseBimod f bimod n))
+  CategoryTheory.Pretriangulated.isIso_familyDifference_of_iso (fun n => derivedTensorRegularIso' (powBaseBimod f bimod n))
     (fun n => powBaseDegreeZeroTensorNatTrans_app_regularModule f hb bimod bimodTrans n) hP
 
 /-- **`K_t` lies in the subcategory**, by dévissage along its filtration by exterior degree. -/
 theorem rlimZero_powBaseDegreeZeroTensor_baseModule
-    (hP : IsIso (familyDifference
+    (hP : IsIso (CategoryTheory.Pretriangulated.familyDifference
       (fun n => (quasiIsomorphisms' B).Q.obj
         ((toHomotopyCategory B).obj (powBaseBimod f bimod n).rightModule))
       fun n => (quasiIsomorphisms' B).Q.map ((toHomotopyCategory B).map
@@ -353,7 +354,7 @@ theorem rlimZero_powBaseDegreeZeroTensor_baseModule
 invertible exactly when that tower has derived limit zero
 (`CategoryTheory.Pretriangulated.IsDerivedLimit.isZero_iff_isIso_difference`). -/
 theorem isZero_of_isDerivedLimit_powBaseDegreeZeroDerivedTensorTower
-    (hP : IsIso (familyDifference
+    (hP : IsIso (CategoryTheory.Pretriangulated.familyDifference
       (fun n => (quasiIsomorphisms' B).Q.obj
         ((toHomotopyCategory B).obj (powBaseBimod f bimod n).rightModule))
       fun n => (quasiIsomorphisms' B).Q.map ((toHomotopyCategory B).map
@@ -361,19 +362,19 @@ theorem isZero_of_isDerivedLimit_powBaseDegreeZeroDerivedTensorTower
     [HasProduct fun n : ℕ =>
       (powBaseDegreeZeroDerivedTensorTower f t hb bimod bimodTrans).tower.obj (op n)]
     {K : derivedCategory' B}
-    (hK : IsDerivedLimit (powBaseDegreeZeroDerivedTensorTower f t hb bimod bimodTrans).tower K) :
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit (powBaseDegreeZeroDerivedTensorTower f t hb bimod bimodTrans).tower K) :
     IsZero K := by
   refine hK.isZero_of_isIso_difference ?_
-  have heq : familyDifference
+  have heq : CategoryTheory.Pretriangulated.familyDifference
       (fun n : ℕ => (powBaseDegreeZeroDerivedTensorTower f t hb bimod bimodTrans).tower.obj ⟨n⟩)
       (fun n => (powBaseDegreeZeroDerivedTensorTower f t hb bimod bimodTrans).tower.map
         (homOfLE (Nat.le_succ n)).op) =
-      familyDifference
+      CategoryTheory.Pretriangulated.familyDifference
         (fun n => (powBaseDegreeZeroTensorFunctor f bimod n).obj
           ((quasiIsomorphisms' (degreeZero R R)).Q.obj
             ((toHomotopyCategory (degreeZero R R)).obj (baseModule (seqDual fun i => f i ^ t)))))
         fun n => (powBaseDegreeZeroTensorNatTrans f hb bimod bimodTrans n).app _ :=
-    congrArg (familyDifference (fun n : ℕ =>
+    congrArg (CategoryTheory.Pretriangulated.familyDifference (fun n : ℕ =>
       (powBaseDegreeZeroDerivedTensorTower f t hb bimod bimodTrans).tower.obj ⟨n⟩))
       (funext fun n => ((powBaseDegreeZeroDerivedTensorTower f t hb bimod bimodTrans).tower_map_succ
         n).trans (powBaseDegreeZeroDerivedTensorTower_towerMap f t hb bimod bimodTrans n))
@@ -385,3 +386,4 @@ end Devissage
 end Koszul
 
 end
+end Stacks

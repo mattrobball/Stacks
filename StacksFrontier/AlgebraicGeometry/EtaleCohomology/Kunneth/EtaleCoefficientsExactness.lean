@@ -155,7 +155,7 @@ structure map is an isomorphism, hence flat, and base change is a morphism of si
 theorem preservesFiniteLimits_pullbackTopos :
     PreservesFiniteLimits (ringedToposHom Λ f).pullbackTopos :=
   (ringedToposHom Λ f).pullbackTopos_preservesFiniteLimits (isMorphismOfSites_ringedToposHom Λ f)
-    (SheafOfModules.isFlatMapULift_of_isIso _ (isIso_inverseImageStructureMap Λ f))
+    (AlgebraicGeometry.SheafOfModules.isFlatMapULift_of_isIso _ (isIso_inverseImageStructureMap Λ f))
 
 attribute [local instance]
   Stacks.EtaleCohomology.EtaleCoefficients.preservesFiniteLimits_pullbackTopos

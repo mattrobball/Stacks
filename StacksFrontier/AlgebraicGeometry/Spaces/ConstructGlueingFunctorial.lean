@@ -49,13 +49,15 @@ is cartesian and `P_V ⟶ P_{V'}` is étale.
 * [Stacks Project, Tag 0ECL](https://stacks.math.columbia.edu/tag/0ECL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two cartesian squares attached to a morphism of cospans -/
 
@@ -98,7 +100,7 @@ end PullbackMap
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Chart
 
@@ -363,18 +365,18 @@ theorem glueingChartPushoutMap_id (hv : yoneda.map (𝟙 V) ≫ v = v) :
 include ha in
 /-- The cartesian diagram over the chart situation of `V'` attached to an étale separated
 morphism of charts, whose span is the chart-level span over `V`. -/
-def glueingChartDiagram (het : Etale ((BigFppfOver.toScheme B S hS).map a))
+def glueingChartDiagram (het : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a))
     (hsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map a)) :
     CartesianDiagram (glueingChartSituation B S hS f hf hy v') := by
-  haveI hetf : Etale
+  haveI hetf : AlgebraicGeometry.Etale
       ((BigFppfOver.toScheme B S hS).map (glueingChartSourceMap B S hS f hf a ha)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (isPullback_glueingChartSourceMap B S hS f hf a ha).flip het
-  haveI hetg : Etale
+  haveI hetg : AlgebraicGeometry.Etale
       ((BigFppfOver.toScheme B S hS).map (glueingChartFibreMap B S hS hy a ha)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (isPullback_glueingChartFibreMap B S hS hy a ha).flip het
-  haveI heth : Etale (glueingChartMiddleMap B S hS f hf hy a ha) :=
+  haveI heth : AlgebraicGeometry.Etale (glueingChartMiddleMap B S hS f hf hy a ha) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (isPullback_glueingChartMiddleMap_fst B S hS f hf hy a ha) hetf
   exact
@@ -407,7 +409,7 @@ include ha in
 /-- The induced morphism of pushouts is the morphism of [Stacks Project, Tag 0ECK] attached to
 the induced cartesian diagram. -/
 theorem glueingChartPushoutMap_eq_pushoutMap
-    (het : Etale ((BigFppfOver.toScheme B S hS).map a))
+    (het : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a))
     (hsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map a)) :
     glueingChartPushoutMap B S hS f hf hy a ha =
       pushoutMap (glueingChartSituation B S hS f hf hy v')
@@ -422,16 +424,16 @@ include ha in
 /-- For an étale separated morphism of charts over `Y`, the square relating the two pushouts to
 the two charts is cartesian: the pushout over `V` is the base change of the pushout over `V'`. -/
 theorem isPullback_glueingChartPushoutMap
-    (het : Etale ((BigFppfOver.toScheme B S hS).map a))
+    (het : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a))
     (hsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map a)) :
     IsPullback (glueingChartPushoutMap B S hS f hf hy a ha)
       (glueingChartPushoutToBase B S hS f hf hy v)
       (glueingChartPushoutToBase B S hS f hf hy v') ((BigFppfOver.toScheme B S hS).map a) := by
-  have : Flat ((BigFppfOver.toScheme B S hS).map a) :=
-    (Etale.iff_flat_and_formallyUnramified.mp het).1
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map a) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map a) :=
+    (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.mp het).1
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map a) :=
     (locallyQuasiFinite_of_etale _).1
-  have : LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map a) :=
+  have : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map a) :=
     (locallyQuasiFinite_of_etale _).2
   rw [glueingChartPushoutMap_eq_pushoutMap B S hS f hf hy a ha het hsep]
   exact isPullback_pushoutMap_of_isPullback (glueingChartSituation B S hS f hf hy v')
@@ -446,9 +448,9 @@ theorem isPullback_glueingChartPushoutMap
 include ha in
 /-- The induced morphism of pushouts is étale over an étale separated morphism of charts. -/
 theorem etale_glueingChartPushoutMap
-    (het : Etale ((BigFppfOver.toScheme B S hS).map a))
+    (het : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a))
     (hsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map a)) :
-    Etale (glueingChartPushoutMap B S hS f hf hy a ha) :=
+    AlgebraicGeometry.Etale (glueingChartPushoutMap B S hS f hf hy a ha) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (isPullback_glueingChartPushoutMap B S hS f hf hy a ha het hsep).flip het
 
@@ -505,3 +507,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

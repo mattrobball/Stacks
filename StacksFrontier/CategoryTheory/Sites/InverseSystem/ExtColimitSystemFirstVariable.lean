@@ -20,13 +20,12 @@ inverse images of one sheaf along the projections of a cocone.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
-open CategoryTheory.Sites.InverseSystem
 
 universe v u w
 
 namespace Stacks.WeakSites.ExtColimit
 
-open InverseSystemOfFiniteSites Stacks.Homology Stacks.WeakSites.ColimitSiteCohomology
+open InverseSystemOfFiniteSites _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites Stacks.Homology Stacks.WeakSites.ColimitSiteCohomology
 
 variable {D : InverseSystemOfFiniteSites.{v, u, max u v w}}
   {C : Type (max u v w)} [SmallCategory C]
@@ -63,7 +62,7 @@ theorem pushforwardTransition_comp' {i j k : D.I} (a : i ⟶ j) (b : j ⟶ k) :
     (P.map (a ≫ b)) = _
   rw [← P.map_comp a b]
   dsimp only [abelianSheafPullbackCompIso]
-  rw [Adjunction.homEquiv_leftAdjointUniq_inv_app_comp, Adjunction.homEquiv_ofNatIsoRight_apply,
+  rw [CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_inv_app_comp, Adjunction.homEquiv_ofNatIsoRight_apply,
     Adjunction.comp_homEquiv]
   change ((abelianSheafAdjunction.{v, u, max u v w, max u v w} D b).homEquiv _ _)
     (((abelianSheafAdjunction.{v, u, max u v w, max u v w} D a).homEquiv _ _)
@@ -94,7 +93,7 @@ theorem lg_comp_of_isCompatible {k j : D.I} (a : k ⟶ j) :
   rw [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.comp_hom,
     NatTrans.comp_app, NatTrans.comp_app]
   change (κ j).app V = _
-  rw [hc, colimitPushforwardCompIso, sheafPushforwardContinuousComp'_hom_app_app, eqToHom_map]
+  rw [hc, colimitPushforwardCompIso, CategoryTheory.sheafPushforwardContinuousComp'_hom_app_app, eqToHom_map]
   rfl
 
 include hP hκ hκiso in

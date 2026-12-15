@@ -27,11 +27,12 @@ stresses that this includes `⋂ₙ 𝔪ⁿ = (0)`.
   `IsLocalRing.isAdicComplete_maximalIdeal_iff_forall_compatible_existsUnique_mk_eq`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- **Complete local ring.** A local ring `(R, 𝔪)` is a *complete local ring* when the canonical
 ring map `R ⟶ lim_n R / 𝔪ⁿ` to its `𝔪`-adic completion is an isomorphism. The completion is
@@ -95,3 +96,4 @@ theorem isCompleteLocalRing_iff_forall_compatible_existsUnique_mk_eq
     (IsLocalRing.isAdicComplete_maximalIdeal_iff_forall_compatible_existsUnique_mk_eq R)
 
 end
+end Stacks

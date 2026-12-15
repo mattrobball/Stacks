@@ -27,7 +27,9 @@ successor stage with the one-variable extension of its predecessor, and proves t
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w z
 
@@ -572,3 +574,4 @@ public theorem exists_setVariableDividedPowerExtension
       rwa [hFK] at h
 
 end DividedPowers.TateResolution
+end Stacks

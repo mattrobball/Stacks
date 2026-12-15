@@ -32,16 +32,18 @@ presentation.
 * [Stacks Project, Tag 01PG](https://stacks.math.columbia.edu/tag/01PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- Let `Y` be a quasi-compact and quasi-separated algebraic space over `S` and let `X ⊆ Y` be a
 closed subspace. Then there are a directed index with a chosen element and an antitone family of
@@ -55,11 +57,11 @@ theorem hasClosedSubspaceApproximation_of_isQuasiCompactSpace (Y : AlgebraicSpac
   obtain ⟨V, φ, hVaff, hφs, hφe⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Y.obj Y.property).1 hYqc
   have he := (isEtale_iff_presheaf_of_yoneda B S hS φ).1 hφe
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
   set U : SmallEtale B S hS Y.obj := chartOfSurjectiveEtale B S hS Y he
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hVaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hVaff
   set K := etaleChartKer B S hS Y X U with hK
-  let G := {J : ((BigFppfOver.toScheme B S hS).obj V).IdealSheafData // J.IsFiniteType ∧ J ≤ K}
+  let G := {J : ((BigFppfOver.toScheme B S hS).obj V).IdealSheafData // (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J) ∧ J ≤ K}
   have hT : ∀ g : G, ∃ T : ClosedSubspaces B S hS Y.obj, IsFinitePresentation B S hS T.val.ι ∧
       X.val ≤ T.val ∧ g.val ≤ chartKer B S hS Y T φ := fun g ↦
     exists_isFinitePresentation_le_chartKer B S hS hZ Y hYqc hYqs X φ he g.val g.property.1
@@ -136,3 +138,4 @@ theorem exists_isLimit_closedSubspaces_of_isClosedImmersion (Y : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

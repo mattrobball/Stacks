@@ -39,16 +39,18 @@ Both statements are also proved for the big étale site over a scheme `S`.
 * [Stacks Project, Tag 09XN](https://stacks.math.columbia.edu/tag/09XN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Étaleness of morphisms of schemes, as a morphism property. -/
-private abbrev etaleMorphisms : MorphismProperty Scheme.{u} := @Etale
+private abbrev etaleMorphisms : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.Etale
 
 /-! ### Covering sieves of a big étale site are jointly surjective -/
 
@@ -57,7 +59,7 @@ public theorem BigEtaleSite.exists_mem_range_of_mem_precoverage (B : BigEtaleSit
     {X : B.Scheme} {R : Presieve X} (hR : R ∈ B.precoverage X) (x : B.inclusion.obj X) :
     ∃ (Y : B.Scheme) (f : Y ⟶ X), R f ∧ x ∈ Set.range (B.inclusion.map f) := by
   obtain ⟨E, rfl, hE⟩ := hR
-  obtain ⟨i, hi⟩ := ((Scheme.ofArrows_mem_precoverage_iff
+  obtain ⟨i, hi⟩ := ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
     (P := etaleMorphisms.{u})).mp hE.etale).1 x
   exact ⟨E.X i, E.f i, ⟨i⟩, hi⟩
 
@@ -77,7 +79,7 @@ public theorem BigEtaleSite.exists_mem_arrows_mem_range (B : BigEtaleSite.{u}) {
   | pullback X T _ Y f ih =>
       intro y
       obtain ⟨Z, g, hg, z, hz⟩ := ih (B.inclusion.map f y)
-      obtain ⟨p, hp₁, -⟩ := Scheme.exists_preimage_of_isPullback
+      obtain ⟨p, hp₁, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
         ((IsPullback.of_hasPullback f g).map B.inclusion) y z hz.symm
       exact ⟨Limits.pullback f g, Limits.pullback.fst f g,
         by simpa [Limits.pullback.condition] using T.downward_closed hg (pullback.snd f g),
@@ -87,11 +89,11 @@ public theorem BigEtaleSite.exists_mem_arrows_mem_range (B : BigEtaleSite.{u}) {
       obtain ⟨Z, g, hg, z, hz⟩ := ih₁ x
       obtain ⟨W, h, hh, w, hw⟩ := ih₂ hg z
       refine ⟨W, h ≫ g, hh, w, ?_⟩
-      rw [B.inclusion.map_comp, Scheme.Hom.comp_apply, hw, hz]
+      rw [B.inclusion.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw, hz]
 
 /-- **Every covering sieve of the big étale site over `S` is jointly surjective on points.**
 Each point of the target is in the image of one of the members of the sieve. -/
-public theorem BigEtaleOver.exists_mem_arrows_mem_range (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public theorem BigEtaleOver.exists_mem_arrows_mem_range (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X : BigEtaleOver B S hS} {R : Sieve X}
     (hR : R ∈ BigEtaleOver.topology B S hS X) (x : B.inclusion.obj X.left) :
     ∃ (Y : BigEtaleOver B S hS) (f : Y ⟶ X), R.arrows f ∧
@@ -107,21 +109,21 @@ of `B` whose underlying morphisms of schemes are jointly surjective admits a *se
 covering family — one of the families the site has chosen, so in particular one whose index
 type obeys `B.coveringBound` — all of whose arrows belong to the presieve of the given family. -/
 public theorem BigEtaleSite.exists_isCovering_le (B : BigEtaleSite.{u}) {X : B.Scheme}
-    (E : PreZeroHypercover.{u + 1} X) (hetale : ∀ i, Etale (B.inclusion.map (E.f i)))
+    (E : PreZeroHypercover.{u + 1} X) (hetale : ∀ i, AlgebraicGeometry.Etale (B.inclusion.map (E.f i)))
     (hE : ∀ x : B.inclusion.obj X, ∃ i, x ∈ Set.range (B.inclusion.map (E.f i))) :
     ∃ E' : PreZeroHypercover.{u + 1} X, B.IsCovering ⟨X, E'⟩ ∧ E'.presieve₀ ≤ E.presieve₀ := by
   obtain ⟨⟨V, F⟩, hF, hV, hce⟩ := B.exists_covering_rep ⟨X, E⟩
-    ((Scheme.ofArrows_mem_precoverage_iff
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
       (P := etaleMorphisms.{u})).2 ⟨hE, hetale⟩)
   dsimp only at hV hce
   subst hV
-  replace hce : PreZeroHypercover.CombinatoriallyEquivalent E F := hce
+  replace hce : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent E F := hce
   obtain ⟨β, hX, hf⟩ := hce.2
   refine ⟨⟨F.I₀, fun j ↦ E.X (β j), fun j ↦ E.f (β j)⟩, ⟨?_, hF.2⟩, ?_⟩
-  · refine (Scheme.ofArrows_mem_precoverage_iff
+  · refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
       (P := etaleMorphisms.{u})).2
       ⟨fun x ↦ ?_, fun j ↦ hetale (β j)⟩
-    obtain ⟨j, hj⟩ := ((Scheme.ofArrows_mem_precoverage_iff
+    obtain ⟨j, hj⟩ := ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
       (P := etaleMorphisms.{u})).1 hF.1).1 x
     refine ⟨j, ?_⟩
     have hrange : Set.range (B.inclusion.map (F.f j)) ⊆
@@ -138,7 +140,7 @@ covering sieve.** -/
 public theorem BigEtaleSite.mem_topology_of_jointlySurjective (B : BigEtaleSite.{u})
     {X : B.Scheme} {R : Sieve X}
     (hR : ∀ x : B.inclusion.obj X, ∃ (Y : B.Scheme) (g : Y ⟶ X), R g ∧
-      Etale (B.inclusion.map g) ∧ x ∈ Set.range (B.inclusion.map g)) :
+      AlgebraicGeometry.Etale (B.inclusion.map g) ∧ x ∈ Set.range (B.inclusion.map g)) :
     R ∈ B.topology X := by
   choose Y g hg hge hx using hR
   obtain ⟨E', hE', hle⟩ := B.exists_isCovering_le
@@ -154,9 +156,9 @@ public theorem BigEtaleSite.mem_topology_of_jointlySurjective (B : BigEtaleSite.
 /-- **The sieve generated by a jointly surjective family of étale morphisms over `S` is a
 covering sieve of the big étale site over `S`.** -/
 public theorem BigEtaleOver.generate_ofArrows_mem_topology (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X : BigEtaleOver B S hS} {K : Type*}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : BigEtaleOver B S hS} {K : Type*}
     (V : K → BigEtaleOver B S hS) (v : ∀ k, V k ⟶ X)
-    (hetale : ∀ k, Etale (B.inclusion.map (v k).left))
+    (hetale : ∀ k, AlgebraicGeometry.Etale (B.inclusion.map (v k).left))
     (hsurj : ∀ x : B.inclusion.obj X.left, ∃ k, x ∈ Set.range (B.inclusion.map (v k).left)) :
     Sieve.generate (Presieve.ofArrows V v) ∈ BigEtaleOver.topology B S hS X := by
   rw [bigEtaleOver_topology_eq, GrothendieckTopology.mem_over_iff,
@@ -170,3 +172,4 @@ public theorem BigEtaleOver.generate_ofArrows_mem_topology (B : BigEtaleSite.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

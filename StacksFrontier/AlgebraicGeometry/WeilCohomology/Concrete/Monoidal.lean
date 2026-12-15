@@ -65,7 +65,7 @@ variable (k : Type u) [Field k]
 
 /-- The identity of `Spec k` is H-projective: a section `Spec k ⟶ ℙ⁰_k` of the projection is a
 closed immersion, because `Spec k` has a single point. -/
-theorem isProjectiveMorphism_id_spec : IsProjectiveMorphism (𝟙 (Spec (.of k))) := by
+theorem isProjectiveMorphism_id_spec : AlgebraicGeometry.IsProjectiveMorphism (𝟙 (Spec (.of k))) := by
   obtain ⟨s, hs⟩ := Stacks.ProjectiveBundleSplitting.exists_section_projectiveSpaceOver 0
     (Spec (.of k))
   exact ⟨0, s, isClosedImmersion_of_comp_eq_id _ s hs, hs⟩
@@ -73,8 +73,8 @@ theorem isProjectiveMorphism_id_spec : IsProjectiveMorphism (𝟙 (Spec (.of k))
 /-- An H-projective morphism stays H-projective after base change, read on the *first*
 projection: `pullback.fst f g` is projective when `g` is. -/
 theorem isProjectiveMorphism_pullback_fst {X Y S : Scheme.{u}} (f : X ⟶ S) {g : Y ⟶ S}
-    (hg : IsProjectiveMorphism g) : IsProjectiveMorphism (Limits.pullback.fst f g) :=
-  IsProjectiveMorphism.of_iso (pullbackSymmetry g f) (Iso.refl X)
+    (hg : AlgebraicGeometry.IsProjectiveMorphism g) : AlgebraicGeometry.IsProjectiveMorphism (Limits.pullback.fst f g) :=
+  AlgebraicGeometry.IsProjectiveMorphism.of_iso (pullbackSymmetry g f) (Iso.refl X)
     (by simp) (hg.baseChange f)
 
 attribute [local instance] Over.cartesianMonoidalCategory Over.braidedCategory

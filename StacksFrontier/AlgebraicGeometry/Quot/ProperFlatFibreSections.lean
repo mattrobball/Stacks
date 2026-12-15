@@ -59,20 +59,22 @@ isomorphism presheaf of a fibre and the concrete isomorphism functor `Isom_U(Z, 
 * [Stacks Project, Tag 05Y1](https://stacks.math.columbia.edu/tag/05Y1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u w₁ w₂
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
 /-- **The comparison isomorphism of two fibre products along identical data is the identity.**
 This is the step `AlgebraicGeometry.Space.RelativeMorphism.ext_of_base_eq` leaves to its caller
 when the two relative morphisms compared have literally the same first component. -/
 theorem pullback_congrHom_hom_rfl {C : Type w₁} [Category.{w₂} C] {X Y Z : C} (f : X ⟶ Z)
     (g : Y ⟶ Z) [HasPullback f g] :
-    (pullback.congrHom (rfl : f = f) (rfl : g = g)).hom = 𝟙 (pullback f g) := by
+    (pullback.congrHom (rfl : f = f) (rfl : g = g)).hom = 𝟙 (Limits.pullback f g) := by
   refine pullback.hom_ext ?_ ?_ <;> simp [pullback.congrHom]
 
 /-- **Reassociating a composite through an isomorphism inserted in the middle.** The two sides
@@ -88,7 +90,7 @@ theorem comp_conj {C : Type w₁} [Category.{w₂} C] {X₀ X₁ X₂ X₂' X₃
 /-- The finitely presented, flat and proper families of Stacks 0D1E, read in the comma category
 of Stacks 04U8: forget the cartesianness of the morphisms and the three conditions on the
 objects. -/
-abbrev comma (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :=
+abbrev comma (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :=
   wideSubcategoryInclusion
       ((stronglyCartesianOver (spacesProjection B S hS)).inverseImage
         (isProperFlatSpace B S hS).ι) ⋙
@@ -96,11 +98,11 @@ abbrev comma (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :=
 
 /-- The algebraic space carrying a finitely presented, flat and proper family, as a presheaf on
 the big fppf site of `S`. -/
-abbrev underlying (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :=
+abbrev underlying (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :=
   comma B S hS ⋙ Comma.fst _ _ ⋙
     ObjectProperty.ι (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u => IsAlgebraicSpace B S hS F)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The algebraic space carrying an object of the fibre of the proper flat families over `U`. -/
 abbrev space {U : BigFppfOver B S hS}
@@ -203,7 +205,7 @@ def isoOfUnderlying {U : BigFppfOver B S hS}
       change (spacesProjection B S hS).IsStronglyCartesian
         ((spacesProjection B S hS).map exy.inv) exy.inv
       infer_instance)
-  exact Functor.Fiber.isoMk ef (by
+  exact CategoryTheory.Functor.Fiber.isoMk ef (by
     apply IsHomLift.of_fac' (cartesianProperFlatProjection B S hS) (𝟙 U) ef.hom
       x.property y.property
     change eqToHom (x.property.trans y.property.symm) = _
@@ -252,7 +254,7 @@ theorem isPullback_map {U V : BigFppfOver B S hS}
     rfl
 
 /-- The projection of the proper flat families is a fibred category, by Stacks 0D1E. -/
-theorem isFibered (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+theorem isFibered (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (cartesianProperFlatProjection B S hS).IsFibered :=
   (cartesianProperFlatProjection_isFiberedInGroupoids B S hS).isFibered
 
@@ -261,7 +263,7 @@ attribute [local instance] isFibered
 /-- The chosen pullback of an object of the fibre over `U` along `b : V ⟶ U`. -/
 abbrev pull {U : BigFppfOver B S hS}
     (x : (cartesianProperFlatProjection B S hS).Fiber U) (b : Over U) :=
-  Functor.pullbackFiber (cartesianProperFlatProjection B S hS) x b.hom
+  CategoryTheory.Functor.pullbackFiber (cartesianProperFlatProjection B S hS) x b.hom
 
 /-- The chosen cartesian lift of `b : V ⟶ U` at an object of the fibre over `U`. -/
 abbrev pullMap {U : BigFppfOver B S hS}
@@ -274,7 +276,7 @@ abbrev pullMap {U : BigFppfOver B S hS}
 space carrying it is the fibre product `h_V ×_{h_U} Z`. -/
 def pullIso {U : BigFppfOver B S hS}
     (x : (cartesianProperFlatProjection B S hS).Fiber U) (b : Over U) :
-    space (pull x b) ≅ pullback (yoneda.map b.hom) (str x) :=
+    space (pull x b) ≅ Limits.pullback (yoneda.map b.hom) (str x) :=
   (isPullback_map (pullMap x b) b.hom).isoPullback
 
 /-- `pullIso x b` followed by the first projection is the structure morphism of `pull x b`. -/
@@ -362,7 +364,7 @@ theorem relativeSection_baseChangeMap {U : BigFppfOver B S hS}
     (x y : (cartesianProperFlatProjection B S hS).Fiber U) (b : Over U)
     (m : pull x b ⟶ pull y b) :
     ((relativeSection x y b m).baseChangeMap :
-        pullback (yoneda.map b.hom) (str x) ⟶ pullback (yoneda.map b.hom) (str y)) =
+        Limits.pullback (yoneda.map b.hom) (str x) ⟶ Limits.pullback (yoneda.map b.hom) (str y)) =
       (pullIso x b).inv ≫ map m.val ≫ (pullIso y b).hom :=
   relativeSection_lift_eq x y b m _
 
@@ -372,7 +374,7 @@ theorem relativeSection_isRelativeIso {U : BigFppfOver B S hS}
     (m : pull x b ⟶ pull y b) [IsIso m] :
     (relativeSection x y b m).IsRelativeIso := by
   change IsIso ((relativeSection x y b m).baseChangeMap :
-    pullback (yoneda.map b.hom) (str x) ⟶ pullback (yoneda.map b.hom) (str y))
+    Limits.pullback (yoneda.map b.hom) (str x) ⟶ Limits.pullback (yoneda.map b.hom) (str y))
   rw [relativeSection_baseChangeMap]
   have : IsIso m.val := Functor.map_isIso Functor.Fiber.fiberInclusion m
   infer_instance
@@ -488,21 +490,21 @@ theorem pullIso_restrict {U : BigFppfOver B S hS}
     (x : (cartesianProperFlatProjection B S hS).Fiber U) {b c : Over U} (h : b ⟶ c)
     (hb : yoneda.map b.hom = yoneda.map h.left ≫ yoneda.map c.hom) :
     (pullIso x b).inv ≫
-        map (Functor.pullbackFiberMap (cartesianProperFlatProjection B S hS) x h) =
+        map (CategoryTheory.Functor.pullbackFiberMap (cartesianProperFlatProjection B S hS) x h) =
       (pullback.congrHom hb (rfl : str x = str x)).hom ≫
-        pullback.mapFst (yoneda.map h.left) (yoneda.map c.hom) (str x) ≫ (pullIso x c).inv := by
-  have hfac : map (Functor.pullbackFiberMap (cartesianProperFlatProjection B S hS) x h) ≫
+        CategoryTheory.Limits.pullback.mapFst (yoneda.map h.left) (yoneda.map c.hom) (str x) ≫ (pullIso x c).inv := by
+  have hfac : map (CategoryTheory.Functor.pullbackFiberMap (cartesianProperFlatProjection B S hS) x h) ≫
       map (pullMap x c) = map (pullMap x b) := by
     simpa only [Functor.map_comp] using (underlying B S hS).congr_map
-      (Functor.pullbackFiberMap_fac (cartesianProperFlatProjection B S hS) x h)
+      (CategoryTheory.Functor.pullbackFiberMap_fac (cartesianProperFlatProjection B S hS) x h)
   refine (Iso.cancel_iso_hom_right _ _ (pullIso x c)).mp ?_
   rw [Category.assoc, Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
   refine pullback.hom_ext ?_ ?_
   · simp only [Category.assoc, pullIso_hom_fst]
-    rw [map_str (Functor.pullbackFiberMap (cartesianProperFlatProjection B S hS) x h) h.left,
-      pullIso_inv_fst_assoc, pullback.mapFst_fst, congrHom_hom_fst_assoc]
+    rw [map_str (CategoryTheory.Functor.pullbackFiberMap (cartesianProperFlatProjection B S hS) x h) h.left,
+      pullIso_inv_fst_assoc, CategoryTheory.Limits.pullback.mapFst_fst, congrHom_hom_fst_assoc]
   · simp only [Category.assoc, pullIso_hom_snd]
-    rw [hfac, pullIso_inv_snd, pullback.mapFst_snd, congrHom_hom_snd]
+    rw [hfac, pullIso_inv_snd, CategoryTheory.Limits.pullback.mapFst_snd, congrHom_hom_snd]
 
 /-- **Attaching a relative morphism to a morphism of the fibre is compatible with restriction
 along a morphism of the slice.** This is what makes the attachment a morphism of presheaves on
@@ -511,22 +513,22 @@ theorem relativeSection_restrict {U : BigFppfOver B S hS}
     (x y : (cartesianProperFlatProjection B S hS).Fiber U) {b c : Over U} (h : b ⟶ c)
     (m : pull x c ⟶ pull y c) :
     relativeSection x y b
-        (Functor.morRestrict (cartesianProperFlatProjection B S hS) x y h m) =
+        (CategoryTheory.Functor.morRestrict (cartesianProperFlatProjection B S hS) x y h m) =
       Space.RelativeMorphism.restrict (yoneda.map h.left) (relativeSection x y c m) := by
   have hb : yoneda.map b.hom = yoneda.map h.left ≫ yoneda.map c.hom := by
     rw [← yoneda.map_comp, Over.w h]
-  have hm : map (Functor.morRestrict (cartesianProperFlatProjection B S hS) x y h m).val ≫
+  have hm : map (CategoryTheory.Functor.morRestrict (cartesianProperFlatProjection B S hS) x y h m).val ≫
       map (pullMap y b) =
-      map (Functor.pullbackFiberMap (cartesianProperFlatProjection B S hS) x h) ≫
+      map (CategoryTheory.Functor.pullbackFiberMap (cartesianProperFlatProjection B S hS) x h) ≫
         map m.val ≫ map (pullMap y c) := by
     have := (underlying B S hS).congr_map
-      (Functor.morRestrict_fac (cartesianProperFlatProjection B S hS) x y h m)
+      (CategoryTheory.Functor.morRestrict_fac (cartesianProperFlatProjection B S hS) x y h m)
     simp only [Functor.map_comp] at this
     exact this
   refine Space.RelativeMorphism.ext_of_base_eq hb ?_
-  rw [Space.RelativeMorphism.restrict_morphism, pullback.map_id_eq_mapFst]
+  rw [Space.RelativeMorphism.restrict_morphism, CategoryTheory.Limits.pullback.map_id_eq_mapFst]
   change (pullIso x b).inv ≫
-      map (Functor.morRestrict (cartesianProperFlatProjection B S hS) x y h m).val ≫
+      map (CategoryTheory.Functor.morRestrict (cartesianProperFlatProjection B S hS) x y h m).val ≫
         map (pullMap y b) = _
   rw [hm, ← Category.assoc, pullIso_restrict x h hb]
   simp only [Category.assoc]
@@ -535,3 +537,4 @@ theorem relativeSection_restrict {U : BigFppfOver B S hS}
 end AlgebraicGeometry.ProperFlatFibre
 
 end
+end Stacks

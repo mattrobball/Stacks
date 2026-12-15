@@ -71,7 +71,7 @@ under binary products: the shift is an equivalence, so it preserves binary produ
 private lemma isClosedUnderBinaryProducts_shift (R : ObjectProperty C)
     [R.IsClosedUnderBinaryProducts] [R.IsClosedUnderIsomorphisms] (j : ℤ) :
     (R.shift j).IsClosedUnderBinaryProducts := by
-  refine isClosedUnderBinaryProducts_of_prop_prod _ ?_
+  refine CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_of_prop_prod _ ?_
   intro A B hA hB
   exact R.prop_of_iso (PreservesLimitPair.iso (shiftFunctor C j) A B).symm
     (R.prop_prod _ _ hA hB)
@@ -89,7 +89,7 @@ private lemma shift_le_retractClosure_binaryProductsClosure (E : ObjectProperty 
     (((⨆ i ∈ Set.Icc c d, E.isoClosure.shift i).binaryProductsClosure).retractClosure).shift j ≤
       (⨆ i ∈ Set.Icc (c + c') (d + d'),
         E.isoClosure.shift i).binaryProductsClosure.retractClosure := by
-  have hprod := isClosedUnderBinaryProducts_retractClosure
+  have hprod := CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_retractClosure
     (⨆ i ∈ Set.Icc (c + c') (d + d'), E.isoClosure.shift i).binaryProductsClosure
   have h1 := isStableUnderRetracts_shift
     ((⨆ i ∈ Set.Icc (c + c') (d + d'),
@@ -117,7 +117,7 @@ private lemma retractClosure_extensionProductIter_le_of_le_retractClosure {P Q :
     (h : P ≤ Q.binaryProductsClosure.retractClosure) (n : ℕ) :
     (P.binaryProductsClosure.extensionProductIter n).retractClosure ≤
       (Q.binaryProductsClosure.extensionProductIter n).retractClosure := by
-  have := isClosedUnderBinaryProducts_retractClosure Q.binaryProductsClosure
+  have := CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_retractClosure Q.binaryProductsClosure
   refine (monotone_retractClosure (monotone_extensionProductIter
     (limitsClosure_le h) n)).trans ?_
   rw [retractClosure_extensionProductIter_retractClosure]

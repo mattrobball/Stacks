@@ -58,6 +58,7 @@ The successive finite free approximations of an object are assembled into a sequ
 in every fixed degree, which is what makes the colimit termwise finite free.
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open StacksDraft.PseudoCoherence
 open scoped ZeroObject
@@ -72,7 +73,7 @@ universe u v u' w
 
 The results below concern `StacksDraft.PseudoCoherence.IsBoundedAboveFiniteFree` and
 `StacksDraft.PseudoCoherence.IsPseudoCoherent`. -/
-export StacksDraft.PseudoCoherence (IsBoundedAboveFiniteFree IsPseudoCoherent
+export _root_.Stacks.StacksDraft.PseudoCoherence (IsBoundedAboveFiniteFree IsPseudoCoherent
   mapDerivedCategoryHomologyIso
   pseudoCoherent_iff_of_ringEquiv
   pseudoCoherent_of_isZero
@@ -187,3 +188,4 @@ theorem isPseudoCoherentFrom_and_pseudoCoherent_of_biproduct
       L).2 (fun n ↦ (fixed n (hall n)).2)
 
 end PseudoCoherence
+end Stacks

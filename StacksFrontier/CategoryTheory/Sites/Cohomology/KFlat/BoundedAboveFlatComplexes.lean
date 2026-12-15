@@ -183,35 +183,35 @@ private lemma total_acyclic_of_columns
     [K.HasTotal (ComplexShape.up ℤ)] (h : ∀ p, (K.X p).Acyclic) :
     (K.total (ComplexShape.up ℤ)).Acyclic := by
   classical
-  let Fil : ∀ (_p n : ℤ), Subobject (K.totalFiltration₁.X.X n) := fun p n =>
-    Subobject.mk ((K.totalFiltration₁.filtration.ι.app (Opposite.op p)).f n)
-  let Zc : ∀ (_r _p n : ℤ), Subobject (K.totalFiltration₁.X.X n) := fun r p n =>
-    Fil p n ⊓ (Subobject.pullback (K.totalFiltration₁.X.d n (n + 1))).obj
+  let Fil : ∀ (_p n : ℤ), Subobject ((HomologicalComplex₂.totalFiltration₁ K).X.X n) := fun p n =>
+    Subobject.mk (((HomologicalComplex₂.totalFiltration₁ K).filtration.ι.app (Opposite.op p)).f n)
+  let Zc : ∀ (_r _p n : ℤ), Subobject ((HomologicalComplex₂.totalFiltration₁ K).X.X n) := fun r p n =>
+    Fil p n ⊓ (Subobject.pullback ((HomologicalComplex₂.totalFiltration₁ K).X.d n (n + 1))).obj
       (Fil (p + r) (n + 1))
-  let Dc : ∀ (_r _p n : ℤ), Subobject (K.totalFiltration₁.X.X n) := fun r p n =>
+  let Dc : ∀ (_r _p n : ℤ), Subobject ((HomologicalComplex₂.totalFiltration₁ K).X.X n) := fun r p n =>
     Zc (r - 1) (p + 1) n ⊔
-      (Subobject.«exists» (K.totalFiltration₁.X.d (n - 1) n)).obj
+      (Subobject.«exists» ((HomologicalComplex₂.totalFiltration₁ K).X.d (n - 1) n)).obj
         (Zc (r - 1) (p - r + 1) (n - 1))
-  let FH : ∀ (n _p : ℤ), Subobject (K.totalFiltration₁.X.homology n) := fun n p =>
+  let FH : ∀ (n _p : ℤ), Subobject ((HomologicalComplex₂.totalFiltration₁ K).X.homology n) := fun n p =>
     imageSubobject
-      (HomologicalComplex.homologyMap (K.totalFiltration₁.filtration.ι.app (Opposite.op p)) n)
+      (HomologicalComplex.homologyMap ((HomologicalComplex₂.totalFiltration₁ K).filtration.ι.app (Opposite.op p)) n)
   have hFil : ∀ p n : ℤ, Fil p n =
-      Subobject.mk ((K.totalFiltration₁.filtration.ι.app (Opposite.op p)).f n) := fun _ _ => rfl
+      Subobject.mk (((HomologicalComplex₂.totalFiltration₁ K).filtration.ι.app (Opposite.op p)).f n) := fun _ _ => rfl
   have hZc : ∀ r p n : ℤ, Zc r p n = Fil p n ⊓
-      (Subobject.pullback (K.totalFiltration₁.X.d n (n + 1))).obj (Fil (p + r) (n + 1)) :=
+      (Subobject.pullback ((HomologicalComplex₂.totalFiltration₁ K).X.d n (n + 1))).obj (Fil (p + r) (n + 1)) :=
     fun _ _ _ => rfl
   have hDc : ∀ r p n : ℤ, Dc r p n = Zc (r - 1) (p + 1) n ⊔
-      (Subobject.«exists» (K.totalFiltration₁.X.d (n - 1) n)).obj
+      (Subobject.«exists» ((HomologicalComplex₂.totalFiltration₁ K).X.d (n - 1) n)).obj
         (Zc (r - 1) (p - r + 1) (n - 1)) := fun _ _ _ => rfl
   have hFH : ∀ n p : ℤ, FH n p = imageSubobject
       (HomologicalComplex.homologyMap
-        (K.totalFiltration₁.filtration.ι.app (Opposite.op p)) n) := fun _ _ => rfl
+        ((HomologicalComplex₂.totalFiltration₁ K).filtration.ι.app (Opposite.op p)) n) := fun _ _ => rfl
   obtain ⟨E, e, -, hδ, -, -, -⟩ :=
-    CochainComplex.exists_cohomologicalSpectralSequence K.totalFiltration₁ Fil hFil Zc hZc Dc hDc
+    CochainComplex.exists_cohomologicalSpectralSequence (HomologicalComplex₂.totalFiltration₁ K) Fil hFil Zc hZc Dc hDc
   obtain ⟨-, ⟨β, -⟩, -⟩ :=
-    K.exists_iso_pages_totalFiltration₁ Fil hFil Zc hZc Dc hDc E e hδ
+    (HomologicalComplex₂.exists_iso_pages_totalFiltration₁ K Fil hFil Zc hZc Dc hDc E e hδ)
   obtain ⟨-, -, -, -, hweak⟩ :=
-    K.isBounded_and_converges_totalFiltration₁ hK Fil hFil Zc hZc Dc hDc FH hFH E e
+    (HomologicalComplex₂.isBounded_and_converges_totalFiltration₁ K hK Fil hFil Zc hZc Dc hDc FH hFH E e)
   intro n
   rw [HomologicalComplex.exactAt_iff_isZero_homology]
   exact hweak (IsZero (C := A)) 1 zero_le_one

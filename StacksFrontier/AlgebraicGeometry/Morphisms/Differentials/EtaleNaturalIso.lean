@@ -37,20 +37,22 @@ maps, `AlgebraicGeometry.relativeDifferentialsMap_id_overBase` and
   commutative square and its uniqueness.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {T X S : Scheme.{u}}
+variable {T X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- For an étale `h : T ⟶ X` and a `q : T ⟶ S` with `h ≫ p = q`, the canonical map
 `h^*Ω_{X/S} ⟶ Ω_{T/S}` is an isomorphism. -/
 theorem isIso_relativeDifferentialsMap_of_etale_eq (h : T ⟶ X) (p : X ⟶ S) (q : T ⟶ S)
-    (hq : h ≫ p = q) [Etale h] :
+    (hq : h ≫ p = q) [AlgebraicGeometry.Etale h] :
     IsIso (relativeDifferentialsMap h p q (𝟙 S) (hq.trans (Category.comp_id q).symm)) := by
   subst hq
   exact isIso_relativeDifferentialsMap_of_comp h p
@@ -58,15 +60,15 @@ theorem isIso_relativeDifferentialsMap_of_etale_eq (h : T ⟶ X) (p : X ⟶ S) (
 /-- The étale localization isomorphism `h^*Ω_{X/S} ≅ Ω_{T/S}` for an étale `h : T ⟶ X` and any
 `q : T ⟶ S` with `h ≫ p = q`, whose forward map is the canonical map `relativeDifferentialsMap`. -/
 noncomputable def etaleRelativeDifferentialsIso (h : T ⟶ X) (p : X ⟶ S) (q : T ⟶ S)
-    (hq : h ≫ p = q) [Etale h] :
-    (Scheme.Modules.pullback h).obj (relativeDifferentials p) ≅ relativeDifferentials q :=
+    (hq : h ≫ p = q) [AlgebraicGeometry.Etale h] :
+    (AlgebraicGeometry.Scheme.Modules.pullback h).obj (relativeDifferentials p) ≅ relativeDifferentials q :=
   @asIso _ _ _ _ _ (isIso_relativeDifferentialsMap_of_etale_eq h p q hq)
 
 /-- The forward map of `etaleRelativeDifferentialsIso h p q hq` is the canonical map
 `h^*Ω_{X/S} ⟶ Ω_{T/S}`. -/
 @[simp]
 theorem etaleRelativeDifferentialsIso_hom (h : T ⟶ X) (p : X ⟶ S) (q : T ⟶ S)
-    (hq : h ≫ p = q) [Etale h] :
+    (hq : h ≫ p = q) [AlgebraicGeometry.Etale h] :
     (etaleRelativeDifferentialsIso h p q hq).hom =
       relativeDifferentialsMap h p q (𝟙 S) (hq.trans (Category.comp_id q).symm) :=
   rfl
@@ -74,10 +76,11 @@ theorem etaleRelativeDifferentialsIso_hom (h : T ⟶ X) (p : X ⟶ S) (q : T ⟶
 /-- The forward map of `etaleRelativeDifferentialsIso h p q hq` carries the pulled-back universal
 differential of a local section to the universal differential of its pullback. -/
 theorem isRelativeDifferentialsMap_etaleRelativeDifferentialsIso (h : T ⟶ X) (p : X ⟶ S)
-    (q : T ⟶ S) (hq : h ≫ p = q) [Etale h] :
+    (q : T ⟶ S) (hq : h ≫ p = q) [AlgebraicGeometry.Etale h] :
     IsRelativeDifferentialsMap h p q (etaleRelativeDifferentialsIso h p q hq).hom :=
   (isRelativeDifferentialsMap_iff_eq h p q (𝟙 S) (hq.trans (Category.comp_id q).symm) _).mpr rfl
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

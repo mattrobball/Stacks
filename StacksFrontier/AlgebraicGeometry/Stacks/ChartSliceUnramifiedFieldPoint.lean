@@ -70,15 +70,17 @@ composite: the chart of the closed subspace is a closed immersion into the chart
 * [Stacks Project, Tag 06N3](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Opposite
+open _root_.CategoryTheory _root_.IsLocalRing Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The criterion of Stacks 02GF at an étale chart of a zero locus, in the site spelling.**
 Let `g : X ⟶ Y` be a morphism of algebraic spaces, let `f₁, …, f_r` be global sections of the
@@ -95,26 +97,26 @@ theorem forall_unramifiedAt_toScheme_map_rep_snd_comp_of_eq_vanishingSubfunctor
     (f : Fin r → (SheafOfModules.unit (Space.structureRingSheaf B S hS Y)).sections)
     (U : Space.SmallEtale B S hS Y.obj) (W : Space.SmallEtale B S hS X.obj)
     (p : W.obj.left ⟶ U.obj.left) (hp : yoneda.map p ≫ U.obj.hom = W.obj.hom ≫ g.hom)
-    (hW : IsAffine (Space.chartScheme W))
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (hW : AlgebraicGeometry.IsAffine (Space.chartScheme W))
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : W.obj.left ⟶ fieldPointObject B S hS k hk toBase)
-    (π : Space.chartScheme W ⟶ Spec (.of k)) (hπ : (BigFppfOver.toScheme B S hS).map β = π)
+    (π : Space.chartScheme W ⟶ AlgebraicGeometry.Spec (.of k)) (hπ : (BigFppfOver.toScheme B S hS).map β = π)
     (Z : Space.ClosedSubspaces B S hS X.obj)
     (hZ : Z.val = Space.vanishingSubfunctor B S hS X fun i =>
       Space.globalFunctionsMap B S hS g (f i))
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map β)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map β)]
     (w : Space.chartScheme W)
     (hgen : Ideal.ofList (List.ofFn fun i => (Space.chartScheme W).presheaf.germ ⊤ w trivial
           (((BigFppfOver.toScheme B S hS).map p).appTop.hom ((f i).eval (op U)))) =
       maximalIdeal ((Space.chartScheme W).presheaf.stalk w))
     (hsep : letI := (π.residueFieldMap w).hom.toAlgebra
-      Module.Finite ((Spec (.of k)).residueField (π w))
+      Module.Finite ((AlgebraicGeometry.Spec (.of k)).residueField (π w))
           ((Space.chartScheme W).residueField w) ∧
-        Algebra.IsSeparable ((Spec (.of k)).residueField (π w))
+        Algebra.IsSeparable ((AlgebraicGeometry.Spec (.of k)).residueField (π w))
           ((Space.chartScheme W).residueField w)) :
     ∀ z : (BigFppfOver.toScheme B S hS).obj (Z.property.2.rep.pullback W.obj.hom),
       Space.chartBaseChangeHom B S hS X Z W z = w →
-        _root_.AlgebraicGeometry.UnramifiedAt
+        UnramifiedAt
           ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd W.obj.hom ≫ β)) z := by
   subst hπ
   have hZ' : Z = Space.vanishingSubspace B S hS X fun i =>
@@ -122,7 +124,7 @@ theorem forall_unramifiedAt_toScheme_map_rep_snd_comp_of_eq_vanishingSubfunctor
   subst hZ'
   intro z hzw
   subst hzw
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       ((Space.vanishingSubspace B S hS X fun i =>
         Space.globalFunctionsMap B S hS g (f i)).property.2.rep.snd W.obj.hom ≫ β)) := by
     rw [Functor.map_comp]
@@ -133,3 +135,4 @@ theorem forall_unramifiedAt_toScheme_map_rep_snd_comp_of_eq_vanishingSubfunctor
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -103,15 +103,17 @@ The forward direction produces `V` from
 * [Stacks Project, Tag 0503](https://stacks.math.columbia.edu/tag/0503)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The hypothesis Stacks 04XD and Stacks 0503 make on the cover `g : 𝒲 ⟶ 𝒴`: every algebraic
 space representing its base change along a scheme-valued point of `𝒴` has surjective, flat and
@@ -119,7 +121,7 @@ locally finitely presented structural morphism, read as a morphism of algebraic 
 `S`. This is the notion of Stacks 03YK at those three properties, written out as in
 `AlgebraicGeometry.Stack.IsImmersion`. -/
 abbrev IsSurjectiveFlatLocallyOfFinitePresentation
-    {𝒴 𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒴 𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (g : 𝒲 ⟶ 𝒴) : Prop :=
   ∀ (V : BigFppfOver B S hS)
     (yv : BigFppfOver B V.left.obj V.left.property ⥤ 𝒴.val.obj)
@@ -127,9 +129,9 @@ abbrev IsSurjectiveFlatLocallyOfFinitePresentation
     (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom) 𝒲.val.p 𝒴.val.p yv
-        (CatFiberedInGroupoids.homFunctor g))
-      (presheafOfCategories (F ⋙ typeToCat)).p) →
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒲.val.p 𝒴.val.p yv
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor g))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
     (let h := (algebraicSpaceMap B S hS V
       ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
      Space.IsSurjective B S hS h ∧ Space.IsFlat B S hS h ∧
@@ -137,7 +139,7 @@ abbrev IsSurjectiveFlatLocallyOfFinitePresentation
 
 section FiberedInGroupoids
 
-variable (𝒳 𝒴 𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒳 𝒴 𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- **The apex of the square is represented by an algebraic space.** This is Stacks 0300, in the
 form the forward implication of Stacks 0503 uses it: if `f` is representable by algebraic spaces
@@ -147,13 +149,13 @@ over the cospan `(g, f)` is represented by an algebraic space. It is the implica
 theorem exists_isAlgebraicSpace_pt
     (f : 𝒳 ⟶ 𝒴) (g : 𝒲 ⟶ 𝒴)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
-    (Q : Bicategory.TwoCommSq g f) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hW : IsAlgebraicSpace B S hS W)
     (eW : StacksRepresentableCFG.EquivalenceOver
-      𝒲.val.p (presheafOfCategories (W ⋙ typeToCat)).p) :
+      𝒲.val.p (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) :
     ∃ (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS V ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        Q.pt.val.p (presheafOfCategories (V ⋙ typeToCat)).p) :=
+        Q.pt.val.p (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p) :=
   isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS 𝒳 𝒴 𝒲 f g Q hQ hf
     ⟨W, hW, ⟨eW⟩⟩
 
@@ -161,10 +163,10 @@ variable (f : 𝒳 ⟶ 𝒴) (g : 𝒲 ⟶ 𝒴)
   (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
   (hgr : IsRepresentableByAlgebraicSpaces B S hS g.hom)
   (hg : IsSurjectiveFlatLocallyOfFinitePresentation B S hS g)
-  (Q : Bicategory.TwoCommSq g f) (hQ : Bicategory.IsTwoFibreProduct Q)
+  (Q : CategoryTheory.Bicategory.TwoCommSq g f) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
   (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hW : IsAlgebraicSpace B S hS W)
   (eW : StacksRepresentableCFG.EquivalenceOver
-    𝒲.val.p (presheafOfCategories (W ⋙ typeToCat)).p)
+    𝒲.val.p (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
 
 include hf hgr hg hQ hW
 
@@ -176,7 +178,7 @@ private theorem hasRelativeProperty_iff_exists_prop_representingMap
     HasRelativeProperty.{u, u, u + 1, u} B S hS P f hf ↔
       ∃ (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hV : IsAlgebraicSpace B S hS V)
         (eV : StacksRepresentableCFG.EquivalenceOver
-          Q.pt.val.p (presheafOfCategories (V ⋙ typeToCat)).p),
+          Q.pt.val.p (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p),
         P (ObjectProperty.homMk (representingMap B S hS Q.pt 𝒲 V W eV eW Q.fst) :
           (⟨V, hV⟩ : AlgebraicSpaces B S hS) ⟶ (⟨W, hW⟩ : AlgebraicSpaces B S hS)) := by
   constructor
@@ -201,7 +203,7 @@ theorem isImmersion_iff_exists_isImmersion_representingMap :
     Stack.IsImmersion B S hS f ↔
       ∃ (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hV : IsAlgebraicSpace B S hS V)
         (eV : StacksRepresentableCFG.EquivalenceOver
-          Q.pt.val.p (presheafOfCategories (V ⋙ typeToCat)).p),
+          Q.pt.val.p (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p),
         Space.IsImmersion B S hS (representingMap B S hS Q.pt 𝒲 V W eV eW Q.fst) := by
   have _hloc := Space.isImmersion_isLocalAtTarget_fppf.{u, u} B S hS
   exact hasRelativeProperty_iff_exists_prop_representingMap B S hS 𝒳 𝒴 𝒲 f g hf hgr hg Q hQ
@@ -218,7 +220,7 @@ theorem isClosedImmersion_iff_exists_isClosedImmersion_representingMap :
     Stack.IsClosedImmersion B S hS f ↔
       ∃ (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hV : IsAlgebraicSpace B S hS V)
         (eV : StacksRepresentableCFG.EquivalenceOver
-          Q.pt.val.p (presheafOfCategories (V ⋙ typeToCat)).p),
+          Q.pt.val.p (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p),
         Space.IsClosedImmersion B S hS (representingMap B S hS Q.pt 𝒲 V W eV eW Q.fst) := by
   have _hloc : (Space.closedImmersionProperty B S hS).IsLocalAtTarget
       (Space.Topology.fppf.precoverage.{u, u} B S hS) :=
@@ -238,7 +240,7 @@ theorem isOpenImmersion_iff_exists_isOpenImmersion_representingMap :
     Stack.IsOpenImmersion B S hS f ↔
       ∃ (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hV : IsAlgebraicSpace B S hS V)
         (eV : StacksRepresentableCFG.EquivalenceOver
-          Q.pt.val.p (presheafOfCategories (V ⋙ typeToCat)).p),
+          Q.pt.val.p (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p),
         Space.IsOpenImmersion B S hS (representingMap B S hS Q.pt 𝒲 V W eV eW Q.fst) := by
   have := Space.openImmersion_isLocalAtTarget_fppf.{u, u} B S hS
   exact hasRelativeProperty_iff_exists_prop_representingMap B S hS 𝒳 𝒴 𝒲 f g hf hgr hg Q hQ
@@ -251,13 +253,13 @@ end FiberedInGroupoids
 namespace AlgebraicStacks
 
 variable {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
-  (𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+  (𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   (f : 𝒳 ⟶ 𝒴) (g : 𝒲 ⟶ 𝒴.val)
   (hg : IsSurjectiveFlatLocallyOfFinitePresentation B S hS g)
-  (Q : Bicategory.TwoCommSq g f.hom) (hQ : Bicategory.IsTwoFibreProduct Q)
+  (Q : CategoryTheory.Bicategory.TwoCommSq g f.hom) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
   (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hW : IsAlgebraicSpace B S hS W)
   (eW : StacksRepresentableCFG.EquivalenceOver
-    𝒲.val.p (presheafOfCategories (W ⋙ typeToCat)).p)
+    𝒲.val.p (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
 
 include hg hQ hW
 
@@ -265,19 +267,19 @@ include hg hQ hW
 representability of `f` follows from the existence of `V` (Stacks 04ZP). -/
 private theorem isRepresentable_and_iff_exists
     (eW : StacksRepresentableCFG.EquivalenceOver
-      𝒲.val.p (presheafOfCategories (W ⋙ typeToCat)).p) {P : Prop}
+      𝒲.val.p (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) {P : Prop}
     {T : ∀ (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS V →
       StacksRepresentableCFG.EquivalenceOver
-        Q.pt.val.p (presheafOfCategories (V ⋙ typeToCat)).p → Prop}
+        Q.pt.val.p (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p → Prop}
     (h : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom →
       IsRepresentableByAlgebraicSpaces B S hS g.hom →
       (P ↔ ∃ (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hV : IsAlgebraicSpace B S hS V)
         (eV : StacksRepresentableCFG.EquivalenceOver
-          Q.pt.val.p (presheafOfCategories (V ⋙ typeToCat)).p), T V hV eV)) :
+          Q.pt.val.p (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p), T V hV eV)) :
     IsRepresentableByAlgebraicSpaces B S hS f.hom.hom ∧ P ↔
       ∃ (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hV : IsAlgebraicSpace B S hS V)
         (eV : StacksRepresentableCFG.EquivalenceOver
-          Q.pt.val.p (presheafOfCategories (V ⋙ typeToCat)).p), T V hV eV :=
+          Q.pt.val.p (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p), T V hV eV :=
   have hgr := isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B S hS 𝒴.property
     ⟨W, hW, ⟨eW⟩⟩ g
   ⟨fun hP => (h hP.1 hgr).mp hP.2, fun hV =>
@@ -298,7 +300,7 @@ theorem isImmersion_iff_exists_isImmersion_representingMap :
     IsImmersion B S hS f ↔
       ∃ (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hV : IsAlgebraicSpace B S hS V)
         (eV : StacksRepresentableCFG.EquivalenceOver
-          Q.pt.val.p (presheafOfCategories (V ⋙ typeToCat)).p),
+          Q.pt.val.p (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p),
         Space.IsImmersion B S hS (representingMap B S hS Q.pt 𝒲 V W eV eW Q.fst) :=
   isRepresentable_and_iff_exists B S hS 𝒲 f g hg Q hQ W hW eW fun hf hgr =>
     Stack.isImmersion_iff_exists_isImmersion_representingMap B S hS
@@ -313,7 +315,7 @@ theorem isClosedImmersion_iff_exists_isClosedImmersion_representingMap :
     IsClosedImmersion B S hS f ↔
       ∃ (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hV : IsAlgebraicSpace B S hS V)
         (eV : StacksRepresentableCFG.EquivalenceOver
-          Q.pt.val.p (presheafOfCategories (V ⋙ typeToCat)).p),
+          Q.pt.val.p (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p),
         Space.IsClosedImmersion B S hS (representingMap B S hS Q.pt 𝒲 V W eV eW Q.fst) :=
   isRepresentable_and_iff_exists B S hS 𝒲 f g hg Q hQ W hW eW fun hf hgr =>
     Stack.isClosedImmersion_iff_exists_isClosedImmersion_representingMap B S hS
@@ -328,7 +330,7 @@ theorem isOpenImmersion_iff_exists_isOpenImmersion_representingMap :
     IsOpenImmersion B S hS f ↔
       ∃ (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hV : IsAlgebraicSpace B S hS V)
         (eV : StacksRepresentableCFG.EquivalenceOver
-          Q.pt.val.p (presheafOfCategories (V ⋙ typeToCat)).p),
+          Q.pt.val.p (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p),
         Space.IsOpenImmersion B S hS (representingMap B S hS Q.pt 𝒲 V W eV eW Q.fst) :=
   isRepresentable_and_iff_exists B S hS 𝒲 f g hg Q hQ W hW eW fun hf hgr =>
     Stack.isOpenImmersion_iff_exists_isOpenImmersion_representingMap B S hS
@@ -339,3 +341,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

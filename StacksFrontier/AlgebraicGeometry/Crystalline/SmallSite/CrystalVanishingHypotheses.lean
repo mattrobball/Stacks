@@ -35,6 +35,7 @@ satisfies both; for a crystal the comparison morphisms are in fact locally surje
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -45,7 +46,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -59,7 +60,7 @@ variable {S : GlobalCrystallineSituation.{u}} (F : SheafOfModules.{u} (structure
 The first conjunct is local quasi-coherence and the second is local surjectivity of the
 comparison morphisms along a morphism of `Cris(X/S)` whose map on ambient schemes is a closed
 immersion. -/
-theorem satisfiesVanishingHypotheses_of_isQuasicoherentOnSite (hF : F.IsQuasicoherentOnSite) :
+theorem satisfiesVanishingHypotheses_of_isQuasicoherentOnSite (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsLocallyQuasiCoherent F ∧ CohomologyRestriction.IsSurjectiveComparison F.val :=
   ⟨isLocallyQuasiCoherent_of_isQuasicoherentOnSite F hF,
     isSurjectiveComparison_of_isSheafCrystal (isSheafCrystal_of_isQuasicoherentOnSite F hF)⟩
@@ -67,3 +68,4 @@ theorem satisfiesVanishingHypotheses_of_isQuasicoherentOnSite (hF : F.IsQuasicoh
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

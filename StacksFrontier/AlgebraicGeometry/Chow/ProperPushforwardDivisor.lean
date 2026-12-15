@@ -254,7 +254,7 @@ variable {X Y : Scheme.{u}} {R : Type*} [Semiring R]
 /-- If the weight function drops at every point of the fibre of `f` over `y`, then the
 coefficient of the pushforward cycle at `y` vanishes. This is the branch of Stacks 02R4 in
 which the image of every component above `y` has strictly smaller `δ`-dimension. -/
-theorem map_apply_eq_zero_of_forall_weight_ne (f : X ⟶ Y) [QuasiCompact f]
+theorem _root_.Stacks.AlgebraicGeometry.AlgebraicCycle.map_apply_eq_zero_of_forall_weight_ne (f : X ⟶ Y) [QuasiCompact f]
     {N : Type*} [DecidableEq N] (wx : X → N) (wy : Y → N) (c : AlgebraicCycle X R) (y : Y)
     (h : ∀ x : X, f.base x = y → wx x ≠ wy (f.base x)) :
     map f wx wy c y = 0 := by
@@ -266,7 +266,7 @@ theorem map_apply_eq_zero_of_forall_weight_ne (f : X ⟶ Y) [QuasiCompact f]
 /-- The pushforward of a cycle to a one-point scheme — for instance the spectrum of a field —
 has a single coefficient, namely the total weighted degree of the cycle. This is the reduction
 of `c_*div(f) = 0` in Stacks 02RU to the vanishing of a degree. -/
-theorem map_apply_of_subsingleton (f : X ⟶ Y) [QuasiCompact f] [Subsingleton Y]
+theorem _root_.Stacks.AlgebraicGeometry.AlgebraicCycle.map_apply_of_subsingleton (f : X ⟶ Y) [QuasiCompact f] [Subsingleton Y]
     {N : Type*} [DecidableEq N] (wx : X → N) (wy : Y → N) (c : AlgebraicCycle X R) (y : Y) :
     map f wx wy c y = ∑ᶠ x : X, c x * (mapCoeff f wx wy x : R) := by
   rw [map, Function.locallyFinsupp.map_apply,

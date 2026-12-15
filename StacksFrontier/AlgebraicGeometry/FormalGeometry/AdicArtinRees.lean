@@ -57,11 +57,11 @@ the two separately declared category instances, as elsewhere in this subtree.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry.Scheme.Modules (sectionsLinearMap)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (sectionsLinearMap)
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -109,7 +109,7 @@ theorem app_injective_of_mono {M N : X.Modules} (f : M ⟶ N) (hf : Mono (C := X
 constant `c` such that a section of a coherent `M` whose image in a coherent `N` lies in
 `I ^ (n + c) N` already lies in `I ^ n M`, for every `n`. -/
 theorem exists_artinRees_affine (I : X.IdealSheafData) [IsLocallyNoetherian X]
-    {M N : X.Modules} [M.IsCoherent] [N.IsCoherent] (f : M ⟶ N)
+    {M N : X.Modules} [(Root.SheafOfModules.IsCoherent M)] [(Root.SheafOfModules.IsCoherent N)] (f : M ⟶ N)
     (hf : Mono (C := X.Modules) f) (W : X.affineOpens) :
     ∃ c : ℕ, ∀ (n : ℕ) (t : Γ(M, W.val)),
       f.app W.val t ∈ (idealPowerMultiple I (n + c) N).toSubmodule.obj (op W.val) →
@@ -120,9 +120,9 @@ theorem exists_artinRees_affine (I : X.IdealSheafData) [IsLocallyNoetherian X]
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent N
   have hnoeth : IsNoetherianRing Γ(X, W.val) := IsLocallyNoetherian.component_noetherian W
   have hfinM : Module.Finite Γ(X, W.val) Γ(M,
-      W.val) := moduleFinite_sections_on_affine M W.val W.property
+      W.val) := AlgebraicGeometry.moduleFinite_sections_on_affine M W.val W.property
   have hfinN : Module.Finite Γ(X, W.val) Γ(N,
-      W.val) := moduleFinite_sections_on_affine N W.val W.property
+      W.val) := AlgebraicGeometry.moduleFinite_sections_on_affine N W.val W.property
   obtain ⟨c, hc⟩ :=
     Ideal.exists_pow_inf_eq_pow_smul (I.ideal W) (LinearMap.range (sectionsLinearMap f W.val))
   refine ⟨c, fun n t ht => ?_⟩
@@ -147,7 +147,7 @@ theorem exists_artinRees_affine (I : X.IdealSheafData) [IsLocallyNoetherian X]
 constant `c` and a finite cover by affine opens on each of which a section of the coherent `M`
 whose image in the coherent `N` lies in `I ^ (n + c) N` already lies in `I ^ n M`. -/
 theorem exists_artinRees_affineCover (I : X.IdealSheafData) [IsLocallyNoetherian X]
-    [CompactSpace X] {M N : X.Modules} [M.IsCoherent] [N.IsCoherent] (f : M ⟶ N)
+    [CompactSpace X] {M N : X.Modules} [(Root.SheafOfModules.IsCoherent M)] [(Root.SheafOfModules.IsCoherent N)] (f : M ⟶ N)
     (hf : Mono (C := X.Modules) f) :
     ∃ (c : ℕ) (s : Finset X.affineOpens), (∀ x : X, ∃ W ∈ s, x ∈ W.val) ∧
       ∀ W ∈ s, ∀ (n : ℕ) (t : Γ(M, W.val)),
@@ -182,7 +182,7 @@ theorem app_comp_apply {M N P : X.Modules} (α : M ⟶ N) (β : N ⟶ P) (U : X.
 /-- On an affine open carrying the Artin–Rees bound, a section of `M / I ^ (n + c) M` whose
 image in `N / I ^ (n + c) N` vanishes already vanishes in `M / I ⁿ M`. -/
 theorem quotientMapOfLE_app_eq_zero_of_affine (I : X.IdealSheafData)
-    {M N : X.Modules} [M.IsCoherent] [N.IsCoherent] (f : M ⟶ N) (W : X.affineOpens) {c n : ℕ}
+    {M N : X.Modules} [(Root.SheafOfModules.IsCoherent M)] [(Root.SheafOfModules.IsCoherent N)] (f : M ⟶ N) (W : X.affineOpens) {c n : ℕ}
     (hAR : ∀ t : Γ(M, W.val),
       f.app W.val t ∈ (idealPowerMultiple I (n + c) N).toSubmodule.obj (op W.val) →
       t ∈ (idealPowerMultiple I n M).toSubmodule.obj (op W.val))
@@ -213,7 +213,7 @@ theorem quotientMapOfLE_app_eq_zero_of_affine (I : X.IdealSheafData)
 there is a `c` such that, for every `n`, a section of `M / I ^ (n + c) M` on all of `X` whose
 image in `N / I ^ (n + c) N` vanishes already vanishes in `M / I ⁿ M`. -/
 theorem exists_forall_quotientMapOfLE_app_top_eq_zero (I : X.IdealSheafData)
-    [IsLocallyNoetherian X] [CompactSpace X] {M N : X.Modules} [M.IsCoherent] [N.IsCoherent]
+    [IsLocallyNoetherian X] [CompactSpace X] {M N : X.Modules} [(Root.SheafOfModules.IsCoherent M)] [(Root.SheafOfModules.IsCoherent N)]
     (f : M ⟶ N) (hf : Mono (C := X.Modules) f) :
     ∃ c : ℕ, ∀ (n : ℕ) (s : Γ(idealPowerQuotient I (n + c) M, ⊤)),
       (idealPowerQuotientMap I I (n + c) (n + c) le_rfl f).app ⊤ s = 0 →
@@ -285,7 +285,7 @@ coherent modules on `U = Spec(A) ∖ V(𝔞)` with `A` Noetherian, the induced m
 `lim Γ(U, F / Iⁿ F) ⟶ lim Γ(U, G / Iⁿ G)` is injective. -/
 theorem injective_limMap_formalSectionsMap (A : Type u) [CommRing A] [IsNoetherianRing A]
     (I a : Ideal A) {F G : (complementZeroLocus A a : Scheme).Modules}
-    [F.IsCoherent] [G.IsCoherent] (f : F ⟶ G)
+    [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)] (f : F ⟶ G)
     (hf : Mono (C := (complementZeroLocus A a : Scheme).Modules) f) :
     Function.Injective (ConcreteCategory.hom (limMap (formalSectionsMap A I a f))) := by
   obtain ⟨c, hc⟩ :=
@@ -313,7 +313,7 @@ theorem injective_limMap_formalSectionsMap (A : Type u) [CommRing A] [IsNoetheri
 modules is a monomorphism. -/
 theorem mono_limMap_formalSectionsMap (A : Type u) [CommRing A] [IsNoetherianRing A]
     (I a : Ideal A) {F G : (complementZeroLocus A a : Scheme).Modules}
-    [F.IsCoherent] [G.IsCoherent] (f : F ⟶ G)
+    [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)] (f : F ⟶ G)
     (hf : Mono (C := (complementZeroLocus A a : Scheme).Modules) f) :
     Mono (limMap (formalSectionsMap A I a f)) :=
   ConcreteCategory.mono_of_injective _ (injective_limMap_formalSectionsMap A I a f hf)

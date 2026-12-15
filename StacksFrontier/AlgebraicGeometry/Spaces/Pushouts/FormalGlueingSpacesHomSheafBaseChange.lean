@@ -30,13 +30,15 @@ glueing-data morphisms base changes along `q` to the corresponding sheaf for `D'
 * [Stacks Project, Tag 0AF4](https://stacks.math.columbia.edu/tag/0AF4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Generalities on morphisms into a base change -/
 
@@ -93,7 +95,7 @@ theorem overPullback_pullback_hom_ext {C : Type w} [Category.{v} C] [HasPullback
 
 /-! ### The bijection of glueing-data morphisms -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -118,12 +120,12 @@ theorem CartesianMap.isPullbackY (A : Over D'.X) :
 
 /-- The identification of the `U`-leg of `Φ_{D'}(A)` with that of `Φ_D(A)`. -/
 noncomputable abbrev CartesianMap.isoU (A : Over D'.X) :
-    pullback A.hom D'.U.ι ≅ pullback (A.hom ≫ c.q) D.U.ι :=
+    Limits.pullback A.hom D'.U.ι ≅ Limits.pullback (A.hom ≫ c.q) D.U.ι :=
   (c.isPullbackU A).isoPullback
 
 /-- The identification of the `Y`-leg of `Φ_{D'}(A)` with that of `Φ_D(A)`. -/
 noncomputable abbrev CartesianMap.isoY (A : Over D'.X) :
-    pullback A.hom D'.f ≅ pullback (A.hom ≫ c.q) D.f :=
+    Limits.pullback A.hom D'.f ≅ Limits.pullback (A.hom ≫ c.q) D.f :=
   (c.isPullbackY A).isoPullback
 
 /-- Morphisms into the `U`-leg of `G'`, read as morphisms into the `U`-leg of `G`. -/
@@ -155,8 +157,8 @@ theorem CartesianMap.isPullbackOverlap (A : Over D'.X) :
 
 /-- The identification of the overlaps of `Φ_{D'}(A)` and `Φ_D(A)`. -/
 noncomputable abbrev CartesianMap.isoOverlap (A : Over D'.X) :
-    pullback (pullback.snd A.hom D'.U.ι) (D'.U.fromPreimage D'.f) ≅
-      pullback (pullback.snd (A.hom ≫ c.q) D.U.ι) (D.U.fromPreimage D.f) :=
+    Limits.pullback (pullback.snd A.hom D'.U.ι) (D'.U.fromPreimage D'.f) ≅
+      Limits.pullback (pullback.snd (A.hom ≫ c.q) D.U.ι) (D.U.fromPreimage D.f) :=
   (c.isPullbackOverlap A).isoPullback
 
 /-- The identification of the overlaps commutes with the first projections, via `isoU`. -/
@@ -199,8 +201,8 @@ theorem CartesianMap.isoOverlap_comparison (A : Over D'.X) :
 
 /-- The map `(G_U ×_U U') ×_{U'} V' ⟶ G_U ×_U V` underlying the overlap of `G'`. -/
 noncomputable abbrev CartesianMap.overlapLeftMap :
-    pullback (pullback.snd G.obj.left.hom c.gU) (D'.U.fromPreimage D'.f) ⟶
-      pullback G.obj.left.hom (D.U.fromPreimage D.f) :=
+    Limits.pullback (pullback.snd G.obj.left.hom c.gU) (D'.U.fromPreimage D'.f) ⟶
+      Limits.pullback G.obj.left.hom (D.U.fromPreimage D.f) :=
   pullback.lift (pullback.fst (pullback.snd G.obj.left.hom c.gU) (D'.U.fromPreimage D'.f) ≫
       pullback.fst G.obj.left.hom c.gU)
     (pullback.snd (pullback.snd G.obj.left.hom c.gU) (D'.U.fromPreimage D'.f) ≫ c.gV) (by
@@ -524,3 +526,4 @@ theorem isAffineHom_homPresheafProjection (hA : AffineBaseEssSurj B S hS)
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

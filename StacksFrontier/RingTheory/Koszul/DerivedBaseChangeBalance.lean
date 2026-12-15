@@ -53,9 +53,10 @@ compatibility; identifying two *towers* would need that, and it is not available
   is used.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -103,3 +104,4 @@ def derivedTensorObjIso_powAlgebra (f : Fin r → R) (n t : ℕ)
 end Koszul
 
 end
+end Stacks

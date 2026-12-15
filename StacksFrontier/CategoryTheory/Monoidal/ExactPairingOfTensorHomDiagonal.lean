@@ -34,7 +34,8 @@ evaluation is `ε_𝟙 : E^∨ ⊗ E ⟶ 𝟙` and the coevaluation is `t⁻¹` 
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Opposite
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Opposite
 
 namespace CategoryTheory.PullbackInternalHom
 
@@ -232,3 +233,4 @@ theorem map_exactPairingTensorHomMap_comp_pullbackHomMap (X Y K : C) [ExactPairi
 end Functor
 
 end CategoryTheory.PullbackInternalHom
+end Stacks

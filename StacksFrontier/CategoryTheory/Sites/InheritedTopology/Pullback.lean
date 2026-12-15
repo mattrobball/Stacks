@@ -48,17 +48,19 @@ inherited topology be pushed down to genuine fibre products in the base site.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} {𝒴 : Type u₃} [Category.{v₁} 𝒞] [Category.{v₃} 𝒴]
 
 /-- Every arrow `m : T ⟶ q.obj W` is the image of an arrow `μ` of `𝒴`, up to an `eqToHom`. -/
 private lemma IsFiberedInGroupoids.exists_map_eq_eqToHom_comp {q : 𝒴 ⥤ 𝒞}
-    (hq : q.IsFiberedInGroupoids) {W : 𝒴} {T : 𝒞} (m : T ⟶ q.obj W) :
+    (hq : (IsFiberedInGroupoids q)) {W : 𝒴} {T : 𝒞} (m : T ⟶ q.obj W) :
     ∃ (Z : 𝒴) (μ : Z ⟶ W) (h : q.obj Z = T), q.map μ = eqToHom h ≫ m := by
   obtain ⟨Z, μ, hμ⟩ := hq.exists_lift m W rfl
   exact ⟨Z, μ, IsHomLift.domain_eq q m μ, by simpa using IsHomLift.fac' q m μ⟩
@@ -72,7 +74,7 @@ private lemma isHomLift_eqToHom_comp_map {q : 𝒴 ⥤ 𝒞} {Z W V : 𝒴} {T :
 
 /-- For a functor fibred in groupoids, arrows into the image of a pullback apex agree once
 they agree after the images of both projections. -/
-private theorem IsFiberedInGroupoids.map_hom_ext {q : 𝒴 ⥤ 𝒞} (hq : q.IsFiberedInGroupoids)
+private theorem IsFiberedInGroupoids.map_hom_ext {q : 𝒴 ⥤ 𝒞} (hq : (IsFiberedInGroupoids q))
     {U Vi Vj W : 𝒴} {fi : Vi ⟶ U} {fj : Vj ⟶ U} {pi : W ⟶ Vi} {pj : W ⟶ Vj}
     (hpb : IsPullback pi pj fi fj) {T : 𝒞} {m m' : T ⟶ q.obj W}
     (hi : m ≫ q.map pi = m' ≫ q.map pi) (hj : m ≫ q.map pj = m' ≫ q.map pj) : m = m' := by
@@ -89,7 +91,7 @@ private theorem IsFiberedInGroupoids.map_hom_ext {q : 𝒴 ⥤ 𝒞} (hq : q.IsF
     have hcj := hq.isStronglyCartesian fj
     have hμpj := isHomLift_eqToHom_comp_map hZ hmμ pj hj
     have hμ'pj := isHomLift_eqToHom_comp_map hZ hmμ' pj rfl
-    apply IsStronglyCartesian.ext q (q.map fj) fj (g := eqToHom hZ ≫ m' ≫ q.map pj)
+    apply Functor.IsStronglyCartesian.ext q (q.map fj) fj (g := eqToHom hZ ≫ m' ≫ q.map pj)
     rw [Category.assoc, Category.assoc, ← hpb.w, ← Category.assoc, ← Category.assoc, hpi_eq]
   have hqeq := congrArg q.map (hpb.hom_ext hpi_eq hpj_eq)
   rw [hmμ, hmμ'] at hqeq
@@ -97,7 +99,7 @@ private theorem IsFiberedInGroupoids.map_hom_ext {q : 𝒴 ⥤ 𝒞} (hq : q.IsF
 
 /-- For a functor fibred in groupoids, a cone over the image of a pullback cospan factors
 through the image of the pullback apex. -/
-private theorem IsFiberedInGroupoids.exists_map_lift {q : 𝒴 ⥤ 𝒞} (hq : q.IsFiberedInGroupoids)
+private theorem IsFiberedInGroupoids.exists_map_lift {q : 𝒴 ⥤ 𝒞} (hq : (IsFiberedInGroupoids q))
     {U Vi Vj W : 𝒴} {fi : Vi ⟶ U} {fj : Vj ⟶ U} {pi : W ⟶ Vi} {pj : W ⟶ Vj}
     (hpb : IsPullback pi pj fi fj) {T : 𝒞} (a : T ⟶ q.obj Vi) (b : T ⟶ q.obj Vj)
     (hab : a ≫ q.map fi = b ≫ q.map fj) :
@@ -122,7 +124,7 @@ The universal property must be checked at an arbitrary apex `T : 𝒞`, not nece
 the image of `q`: the test cone is lifted into `𝒴` using that `q` is fibred in
 groupoids, factored through the `𝒴`-pullback by the universal property of the strongly
 cartesian `fi` and `fj`, and pushed back down. -/
-theorem IsFiberedInGroupoids.isPullback_map {q : 𝒴 ⥤ 𝒞} (hq : q.IsFiberedInGroupoids)
+theorem IsFiberedInGroupoids.isPullback_map {q : 𝒴 ⥤ 𝒞} (hq : (IsFiberedInGroupoids q))
     {U Vi Vj W : 𝒴} (fi : Vi ⟶ U) (fj : Vj ⟶ U)
     (pi : W ⟶ Vi) (pj : W ⟶ Vj)
     (hpb : IsPullback pi pj fi fj) :
@@ -138,3 +140,4 @@ theorem IsFiberedInGroupoids.isPullback_map {q : 𝒴 ⥤ 𝒞} (hq : q.IsFibere
       (h₂.trans (hq.exists_map_lift hpb s.fst s.snd s.condition).choose_spec.2.symm))
 
 end CategoryTheory.Functor
+end Stacks

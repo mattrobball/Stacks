@@ -223,7 +223,7 @@ theorem exists_resolution_colimit
       omega
     have h1 : Epi ((L.toTruncation i.toNat).f i) := L.epi_f i.toNat i
     have h2 : Epi ((G.ιTruncLE ((i.toNat + 1 : ℕ) : ℤ)).f i) :=
-      G.epi_ιTruncLE_f_of_lt _ i hlt
+      (CochainComplex.epi_ιTruncLE_f_of_lt G _ i hlt)
     have hfac : (colimit.ι L.system i.toNat).f i ≫ L.colimitComparison.f i
         = (L.toTruncation i.toNat).f i ≫ (G.ιTruncLE ((i.toNat + 1 : ℕ) : ℤ)).f i :=
       congrArg (fun φ ↦ φ.f i) (L.colimitComparison_fac i.toNat)

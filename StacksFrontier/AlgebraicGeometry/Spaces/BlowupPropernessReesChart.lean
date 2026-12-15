@@ -50,15 +50,17 @@ finitely generated on affine opens by Stacks 084Q, so the scheme-level blowup is
 * [Stacks Project, Tag 085U](https://stacks.math.columbia.edu/tag/085U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Properness
 
@@ -206,11 +208,11 @@ theorem isProper_of_isBlowupAlong_of_hasReesProjChartInSite (Z : ClosedSubspaces
         (reesChartIdeal (centreIdeal (preimageClosedSubspace a Z))
           (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V))]
     exact MorphismProperty.RespectsIso.precomp
-      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (Stacks.Blowup.reesSituationBlowUpIso
         (reesChartIdeal (centreIdeal (preimageClosedSubspace a Z))
           (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V))).hom _
-      (_root_.AlgebraicGeometry.isProper_blowUpToBase_of_fg
+      (isProper_blowUpToBase_of_fg
         (reesChartIdeal (centreIdeal (preimageClosedSubspace a Z))
           (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V))
         (fg_ideal_reesChartIdeal_preimage B S hS Z hfp V a))
@@ -277,3 +279,4 @@ end Properness
 end AlgebraicGeometry.Space
 
 end
+end Stacks

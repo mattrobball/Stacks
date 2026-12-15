@@ -53,41 +53,43 @@ covering.  Invertibility of `L` is never used.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Cube
+open scoped _root_.AlgebraicGeometry
 
 /-- **Regular functions on `P ×_k W` are the regular functions on `W`**, for `P` proper and
 geometrically integral over a field `k` and `W` an affine open of a scheme `Z` over `k`.  Global
 sections commute with the flat base change `k → Γ(W)` (Stacks Tag 02KH in degree `0`), and those
 of `P` are the constants (Stacks Tag 0BUG, part (8)). -/
 @[sga "3 VIB 12.2" "special case"]
-theorem isIso_snd_app_of_isAffineOpen {k : Type u} [Field k] {P Z : Scheme.{u}}
-    (π : P ⟶ Spec (.of k)) [IsProper π] [GeometricallyIntegral π] (h : Z ⟶ Spec (.of k))
-    {W : Z.Opens} (hW : IsAffineOpen W) :
+theorem isIso_snd_app_of_isAffineOpen {k : Type u} [Field k] {P Z : AlgebraicGeometry.Scheme.{u}}
+    (π : P ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper π] [AlgebraicGeometry.GeometricallyIntegral π] (h : Z ⟶ AlgebraicGeometry.Spec (.of k))
+    {W : Z.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) :
     IsIso ((pullback.snd π h).app W) := by
   have H := IsPullback.of_hasPullback π h
-  have : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace π
-  have : QuasiSeparatedSpace P := quasiSeparatedSpace_of_quasiSeparated π
-  have hiso := isIso_pushoutSection_of_isQuasiSeparated_of_flat_right H
+  have : CompactSpace P := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace π
+  have : QuasiSeparatedSpace P := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated π
+  have hiso := AlgebraicGeometry.isIso_pushoutSection_of_isQuasiSeparated_of_flat_right H
     (US := ⊤) (UT := W) (UX := ⊤) (UY := (pullback.snd π h) ⁻¹ᵁ W) (by simp) (by simp)
-    (by simp) (isAffineOpen_top _) hW (by simpa using isCompact_univ) isQuasiSeparated_univ
-  replace hiso := (isIso_pushoutSection_iff H _ _ _).mp hiso
+    (by simp) (AlgebraicGeometry.isAffineOpen_top _) hW (by simpa using isCompact_univ) isQuasiSeparated_univ
+  replace hiso := (AlgebraicGeometry.isIso_pushoutSection_iff H _ _ _).mp hiso
   have : IsIso (π.appLE ⊤ ⊤ (by simp)) := by
     have := isIso_globalSections_of_geometricallyIntegral k π
-    have : IsIso π.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of k)).inv π.appTop
-    have h0 : IsIso (π.appLE ⊤ (π ⁻¹ᵁ ⊤) le_rfl) := by rwa [Scheme.Hom.appLE_eq_app]
-    exact (Scheme.Hom.appLE_congr π le_rfl rfl (Scheme.Hom.preimage_top π) (IsIso ·)).mp h0
-  rw [← Scheme.Hom.appLE_eq_app]
+    have : IsIso π.appTop := IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv π.appTop
+    have h0 : IsIso (π.appLE ⊤ (π ⁻¹ᵁ ⊤) le_rfl) := by rwa [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
+    exact (AlgebraicGeometry.Scheme.Hom.appLE_congr π le_rfl rfl (AlgebraicGeometry.Scheme.Hom.preimage_top π) (IsIso ·)).mp h0
+  rw [← AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
   exact hiso.isIso_inr_of_isIso
 
 section Eval
 
 open Stacks.SchemeCohomology RingedSpaceModuleAdjunction
 
-variable {X Y : Scheme.{u}} (L : SheafOfModules.{u} (structureSheafRing (ringedSpace X)))
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (L : SheafOfModules.{u} (structureSheafRing (ringedSpace X)))
   (δ : Y ⟶ X) (θ : (modulePullback (hom δ)).obj L ≅
     SheafOfModules.unit (structureSheafRing (ringedSpace Y)))
 
@@ -211,12 +213,12 @@ end Eval
 
 section Section
 
-variable {X Y : Scheme.{u}} (q : X ⟶ Y) (δ : Y ⟶ X) (hδ : δ ≫ q = 𝟙 Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ Y) (δ : Y ⟶ X) (hδ : δ ≫ q = 𝟙 Y)
 
 include hδ in
 /-- The inverse image of `W` under `q` and then under its section `δ` is `W`. -/
 theorem preimage_preimage_eq (W : Y.Opens) : δ ⁻¹ᵁ (q ⁻¹ᵁ W) = W := by
-  rw [← Scheme.Hom.comp_preimage, hδ]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hδ]
   rfl
 
 include hδ in
@@ -226,7 +228,7 @@ theorem app_comp_app (W : Y.Opens) (v : Y.presheaf.obj (op W)) :
       Y.presheaf.map (homOfLE (preimage_preimage_eq q δ hδ W).le).op v := by
   have h3 : q.app W ≫ δ.app (q ⁻¹ᵁ W) =
       Y.presheaf.map (homOfLE (preimage_preimage_eq q δ hδ W).le).op := by
-    rw [← Scheme.Hom.comp_app δ q W, Scheme.Hom.congr_app hδ W, Scheme.Hom.id_app]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_app δ q W, AlgebraicGeometry.Scheme.Hom.congr_app hδ W, AlgebraicGeometry.Scheme.Hom.id_app]
     exact Category.id_comp _
   rw [← CategoryTheory.comp_apply, h3]
 
@@ -235,7 +237,7 @@ end Section
 open Stacks.SchemeCohomology RingedSpaceModuleAdjunction Stacks.SheafOfModules
 
 /-- Restriction of a trivializing section is trivializing. -/
-theorem triv_resL {X : Scheme.{u}} (L : SheafOfModules.{u} (structureSheafRing (ringedSpace X)))
+theorem triv_resL {X : AlgebraicGeometry.Scheme.{u}} (L : SheafOfModules.{u} (structureSheafRing (ringedSpace X)))
     {V V₀ : X.Opens} (hV₀ : V₀ ≤ V) (a : L.val.obj (op V))
     (ha : ∀ (V' : X.Opens) (hV' : V' ≤ V),
       Function.Bijective fun c : X.presheaf.obj (op V') => c • resL L hV' a)
@@ -246,19 +248,19 @@ theorem triv_resL {X : Scheme.{u}} (L : SheafOfModules.{u} (structureSheafRing (
   exact ha V' (hV'.trans hV₀)
 
 /-- Restriction of local sections of `L` from an open to itself is the identity. -/
-theorem resL_self {X : Scheme.{u}} (L : SheafOfModules.{u} (structureSheafRing (ringedSpace X)))
+theorem resL_self {X : AlgebraicGeometry.Scheme.{u}} (L : SheafOfModules.{u} (structureSheafRing (ringedSpace X)))
     {V : X.Opens} (hVV : V ≤ V) (m : L.val.obj (op V)) : resL L hVV m = m := by
   simp [resL]
 
 /-- Restriction in `Y` from an open to itself is the identity. -/
-theorem map_self {Y : Scheme.{u}} {A : Y.Opens} (hAA : A ≤ A) (x : Y.presheaf.obj (op A)) :
+theorem map_self {Y : AlgebraicGeometry.Scheme.{u}} {A : Y.Opens} (hAA : A ≤ A) (x : Y.presheaf.obj (op A)) :
     Y.presheaf.map (homOfLE hAA).op x = x := by
   simp
 
 /-- **Normalizing a trivialization.** Dividing a trivializing section of `L` over `q⁻¹ U` by
 its value along the section `δ` of `q` gives a trivializing section whose value along `δ` is
 `1`. -/
-theorem exists_normalized_trivialization {X Z : Scheme.{u}} (q : X ⟶ Z) (δ : Z ⟶ X)
+theorem exists_normalized_trivialization {X Z : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ Z) (δ : Z ⟶ X)
     (hδ : δ ≫ q = 𝟙 Z) (L : SheafOfModules.{u} (structureSheafRing (ringedSpace X)))
     (θ : (modulePullback (hom δ)).obj L ≅
       SheafOfModules.unit (structureSheafRing (ringedSpace Z)))
@@ -282,7 +284,7 @@ theorem exists_normalized_trivialization {X Z : Scheme.{u}} (q : X ⟶ Z) (δ : 
 /-- **Normalized trivializations agree.** If `q^♯` is an isomorphism over `A`, two
 trivializing sections of `L` over opens containing `q⁻¹ A`, both with value `1` along the
 section `δ` of `q`, agree on `q⁻¹ A`. -/
-theorem resL_eq_of_ev_eq_one {X Z : Scheme.{u}} (q : X ⟶ Z) (δ : Z ⟶ X)
+theorem resL_eq_of_ev_eq_one {X Z : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ Z) (δ : Z ⟶ X)
     (hδ : δ ≫ q = 𝟙 Z) (L : SheafOfModules.{u} (structureSheafRing (ringedSpace X)))
     (θ : (modulePullback (hom δ)).obj L ≅
       SheafOfModules.unit (structureSheafRing (ringedSpace Z)))
@@ -315,11 +317,11 @@ theorem resL_eq_of_ev_eq_one {X Z : Scheme.{u}} (q : X ⟶ Z) (δ : Z ⟶ X)
 /-- **Normalized trivializations are compatible.** If `q^♯` is an isomorphism over every affine
 open of `Z`, a family of trivializing sections of `L` over the inverse images `q⁻¹ W i`, each with
 value `1` along the section `δ` of `q`, is compatible. -/
-theorem isCompatible_of_ev_eq_one {X Z : Scheme.{u}} (q : X ⟶ Z) (δ : Z ⟶ X)
+theorem isCompatible_of_ev_eq_one {X Z : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ Z) (δ : Z ⟶ X)
     (hδ : δ ≫ q = 𝟙 Z) (L : SheafOfModules.{u} (structureSheafRing (ringedSpace X)))
     (θ : (modulePullback (hom δ)).obj L ≅
       SheafOfModules.unit (structureSheafRing (ringedSpace Z)))
-    (hq : ∀ B : Z.Opens, IsAffineOpen B → IsIso (q.app B))
+    (hq : ∀ B : Z.Opens, AlgebraicGeometry.IsAffineOpen B → IsIso (q.app B))
     {ι : Type u} (W : ι → Z.Opens) (s : ∀ i, L.val.obj (op (q ⁻¹ᵁ W i)))
     (hs : ∀ i (V' : X.Opens) (hV' : V' ≤ q ⁻¹ᵁ W i),
       Function.Bijective fun c : X.presheaf.obj (op V') => c • resL L hV' (s i))
@@ -327,7 +329,7 @@ theorem isCompatible_of_ev_eq_one {X Z : Scheme.{u}} (q : X ⟶ Z) (δ : Z ⟶ X
     TopCat.Presheaf.IsCompatible L.val.presheaf (fun i => q ⁻¹ᵁ W i) s := by
   let F : TopCat.Sheaf AddCommGrpCat X.carrier := ⟨L.val.presheaf, SheafOfModules.isSheaf L⟩
   intro z₁ z₂
-  refine F.eq_of_locally_eq' (fun B : {B : Z.Opens // IsAffineOpen B ∧ B ≤ W z₁ ⊓ W z₂} =>
+  refine F.eq_of_locally_eq' (fun B : {B : Z.Opens // AlgebraicGeometry.IsAffineOpen B ∧ B ≤ W z₁ ⊓ W z₂} =>
     q ⁻¹ᵁ B.val) _ (fun B => homOfLE (q.preimage_mono B.property.2)) ?_ _ _ fun B => ?_
   · intro x hx
     obtain ⟨_, ⟨B, hB, rfl⟩, hxB, hBU⟩ := Z.isBasis_affineOpens.exists_subset_of_mem_open
@@ -353,13 +355,13 @@ functions on `P ×_k W`, for `W ⊆ Z` affine, are the regular functions on `W`,
 change `k → Γ(W)`.  So a local trivialization of `L` is unique up to a unit pulled back from `Z`;
 normalising it by its value along `δ` makes it unique, and the normalised local trivializations
 glue.  Invertibility of `L` is not needed. -/
-theorem nonempty_iso_unit_of_locally {k : Type u} [Field k] {P Z : Scheme.{u}}
-    (π : P ⟶ Spec (.of k)) [IsProper π] [GeometricallyIntegral π] (h : Z ⟶ Spec (.of k))
+theorem nonempty_iso_unit_of_locally {k : Type u} [Field k] {P Z : AlgebraicGeometry.Scheme.{u}}
+    (π : P ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper π] [AlgebraicGeometry.GeometricallyIntegral π] (h : Z ⟶ AlgebraicGeometry.Spec (.of k))
     (L : (pullback π h).Modules)
     (δ : Z ⟶ pullback π h) (hδ : δ ≫ pullback.snd π h = 𝟙 Z)
-    (hδL : Nonempty ((Scheme.Modules.pullback δ).obj L ≅ SheafOfModules.unit _))
+    (hδL : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback δ).obj L ≅ SheafOfModules.unit _))
     (hloc : ∀ z : Z, ∃ U : Z.Opens, z ∈ U ∧
-      Nonempty ((Scheme.Modules.pullback ((pullback.snd π h) ⁻¹ᵁ U).ι).obj L ≅
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback ((pullback.snd π h) ⁻¹ᵁ U).ι).obj L ≅
         SheafOfModules.unit _)) :
     Nonempty (L ≅ SheafOfModules.unit _) := by
   obtain ⟨θ⟩ := hδL
@@ -375,7 +377,7 @@ theorem nonempty_iso_unit_of_locally {k : Type u} [Field k] {P Z : Scheme.{u}}
     obtain ⟨U, hzU, ⟨e⟩⟩ := hloc z
     obtain ⟨a, ha⟩ := exists_bijective_smul_of_over_iso_unit (X := ringedSpace (pullback π h)) L'
       (q ⁻¹ᵁ U) (Stacks.Modules.overIsoUnitOfRestrictIsoUnit L (q ⁻¹ᵁ U)
-        ((Scheme.Modules.restrictFunctorIsoPullback _).app L ≪≫ e))
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback _).app L ≪≫ e))
     exact ⟨U, hzU, exists_normalized_trivialization q δ hδ L' θ' U (resL L' le_rfl a)
       (triv_resL L' le_rfl a ha)⟩
   choose W hzW s hs hs1 using hnorm
@@ -401,3 +403,4 @@ theorem nonempty_iso_unit_of_locally {k : Type u} [Field k] {P Z : Scheme.{u}}
   exact hsec ▸ hs z V hV
 
 end AlgebraicGeometry.Cube
+end Stacks

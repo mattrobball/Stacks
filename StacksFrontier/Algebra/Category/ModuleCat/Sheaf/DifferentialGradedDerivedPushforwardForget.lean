@@ -76,11 +76,13 @@ modules preserves it.
 * [Stacks Project, Tag 0FTP](https://stacks.math.columbia.edu/tag/0FTP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -157,3 +159,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

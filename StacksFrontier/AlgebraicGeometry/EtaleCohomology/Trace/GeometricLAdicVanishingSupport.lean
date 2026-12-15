@@ -79,8 +79,8 @@ theorem subsingleton_sheafH_of_isZero_etaleRestriction_of_inverseImage {Z V Y : 
     Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
       (etaleAbelianInverseImageDirectImageAdj.{u, 0} i)
   have hac : ∀ I : Sheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1}, Injective I →
-      (Sheaf.Γ Y.smallEtaleTopology AddCommGrpCat.{u + 1}).rightAcyclic
-        ((etaleAbelianDirectImage.{u, 0} i).obj I) := fun I _ ↦
+      (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ Y.smallEtaleTopology AddCommGrpCat.{u + 1})
+        ((etaleAbelianDirectImage.{u, 0} i).obj I)) := fun I _ ↦
     Stacks.RightAcyclicProduct.rightAcyclic_of_injective _ _
   rw [Stacks.Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{0, u, u + 1}]
     at hZ ⊢
@@ -88,7 +88,7 @@ theorem subsingleton_sheafH_of_isZero_etaleRestriction_of_inverseImage {Z V Y : 
     q).mapIso (asIso ((etaleAbelianInverseImageDirectImageAdj.{u, 0} i).unit.app G)))
   exact hZ.of_iso (((Stacks.Cohomology.AcyclicCollapse.rightDerivedCompIsoOfAcyclic
     (etaleAbelianDirectImage.{u, 0} i) (Sheaf.Γ Y.smallEtaleTopology AddCommGrpCat.{u + 1})
-    hac q).app _).symm ≪≫ (Functor.rightDerivedIsoOfNatIso
+    hac q).app _).symm ≪≫ (CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (etaleAbelianDirectImageCompΓIso.{u, 0} i) q).app _)
 
 /-- If a sheaf restricts to zero on every open disjoint from `o(U)`, its cohomology vanishes as
@@ -107,7 +107,7 @@ private theorem subsingleton_sheafH_of_isZero_etaleRestriction_of_imageι {Y U :
   refine subsingleton_sheafH_of_isZero_etaleRestriction_of_inverseImage o.imageι Vo.ι hrange G
     (hV Vo.ι ?_) q hZ
   rw [hrange, Set.disjoint_compl_left_iff_subset]
-  exact subset_closure.trans (Scheme.Hom.range_imageι o).ge
+  exact subset_closure.trans (AlgebraicGeometry.Scheme.Hom.range_imageι o).ge
 
 /-- **Vanishing above twice the dimension of an open carrying the sheaf.** Let `Y` be proper
 over a separably closed field, `o : U ⟶ Y` a quasi-compact open immersion with `dim U ≤ n`, and
@@ -133,7 +133,7 @@ theorem subsingleton_sheafH_of_isZero_etaleRestriction_of_disjoint
   have : CompactSpace o.image := QuasiCompact.compactSpace_of_compactSpace (b ≫ g)
   have : AlgebraicGeometry.IsNoetherian o.image := ⟨⟩
   have hdim : topologicalKrullDim o.image ≤ n := by
-    refine (topologicalKrullDim_le_of_isOpen_of_dense K o.image (b ≫ g)
+    refine (AlgebraicGeometry.topologicalKrullDim_le_of_isOpen_of_dense K o.image (b ≫ g)
       (Set.range o.toImage) o.toImage.isOpenEmbedding.isOpen_range
       o.toImage.denseRange).trans ?_
     rwa [← IsHomeomorph.topologicalKrullDim_eq _
@@ -161,7 +161,7 @@ theorem subsingleton_sheafH_of_isZero_etaleRestriction_of_isEmpty {Y U : Scheme.
   have : IsEmpty o.image := by
     refine ⟨fun z ↦ ?_⟩
     have hz : o.imageι z ∈ closure (Set.range o) := by
-      rw [← Scheme.Hom.range_imageι]
+      rw [← AlgebraicGeometry.Scheme.Hom.range_imageι]
       exact ⟨z, rfl⟩
     rwa [Set.range_eq_empty o, closure_empty] at hz
   exact subsingleton_sheafH_of_isEmpty_sheafUniverse.{u, 0} _ q

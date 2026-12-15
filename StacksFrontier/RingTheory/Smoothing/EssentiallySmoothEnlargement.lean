@@ -122,7 +122,7 @@ universe u
 
 namespace Stacks.Smoothing
 
-open IntermediateField IsLocalRing TensorProduct
+open _root_.IntermediateField _root_.IsLocalRing _root_.TensorProduct
 
 /-! ### Powers in the image of a map to an Artinian local ring of characteristic `p` -/
 

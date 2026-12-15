@@ -47,13 +47,13 @@ instance evaluation_additive_of_universe (X : Cᵒᵖ) :
   map_add := rfl
 
 /-- **Exactness of a short complex of sheaves of modules is tested on enough objects.** -/
-theorem exact_of_hasEnoughObjects (hB : J.HasEnoughObjects B)
+theorem exact_of_hasEnoughObjects (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     (S : ShortComplex (_root_.SheafOfModules.{t} R))
     (h : ∀ ⦃V : C⦄, B V → (S.map (_root_.SheafOfModules.evaluation R (op V))).Exact) :
     S.Exact := by
   rw [S.exact_iff_epi_kernel_lift]
   apply EpiMono.epi_of_isLocallySurjective
-  apply Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective J _ hB
+  apply CategoryTheory.Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective J _ hB
   intro V hV y
   let ev := _root_.SheafOfModules.evaluation R (op V)
   let ι := kernel.ι S.g
@@ -70,7 +70,7 @@ theorem exact_of_hasEnoughObjects (hB : J.HasEnoughObjects B)
 /-- **Quasi-isomorphy of a morphism of complexes of sheaves of modules is tested on enough
 objects.** If the complexes of sections of `φ` over the members of a class `B` of objects
 covering every object of the site are quasi-isomorphic, then `φ` is a quasi-isomorphism. -/
-theorem quasiIso_of_hasEnoughObjects (hB : J.HasEnoughObjects B)
+theorem quasiIso_of_hasEnoughObjects (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     {K L : CochainComplex (_root_.SheafOfModules.{t} R) ℤ} (φ : K ⟶ L)
     (h : ∀ ⦃V : C⦄, B V → QuasiIso
       (((_root_.SheafOfModules.evaluation R (op V)).mapHomologicalComplex

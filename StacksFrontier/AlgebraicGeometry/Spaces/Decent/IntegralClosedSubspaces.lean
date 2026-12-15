@@ -80,17 +80,19 @@ The topology on points is the local instance `AlgebraicGeometry.Space.pointTopol
 * [Stacks Project, Tag 0ENF](https://stacks.math.columbia.edu/tag/0ENF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Points and irreducible closed subsets -/
@@ -100,7 +102,7 @@ from (1) to (2) is injective. -/
 @[stacks 0ENF "the map from (1) to (2) is injective, unconditionally"]
 theorem injective_closureSingleton_points (hX : IsAlgebraicSpace B S hS X)
     (hdecent : IsDecentSpace B S hS X) :
-    Function.Injective (IrreducibleCloseds.closureSingleton (X := points B S hS X)) := by
+    Function.Injective (TopologicalSpace.IrreducibleCloseds.closureSingleton (X := points B S hS X)) := by
   have : T0Space (points B S hS X) := t0Space_points_of_isDecentSpace B S hS hX hdecent
   intro x y h
   have hc : closure ({x} : Set (points B S hS X)) = closure {y} := by
@@ -113,7 +115,7 @@ theorem injective_closureSingleton_points (hX : IsAlgebraicSpace B S hS X)
 @[stacks 0ENF "the bijection from (1) to (2)"]
 theorem bijective_closureSingleton_points (hX : IsAlgebraicSpace B S hS X)
     (hdecent : IsDecentSpace B S hS X) :
-    Function.Bijective (IrreducibleCloseds.closureSingleton (X := points B S hS X)) := by
+    Function.Bijective (TopologicalSpace.IrreducibleCloseds.closureSingleton (X := points B S hS X)) := by
   have : QuasiSober (points B S hS X) := quasiSober_points_of_isDecentSpace B S hS hX hdecent
   refine ⟨injective_closureSingleton_points B S hS hX hdecent, fun T => ?_⟩
   obtain ⟨x, hx⟩ := QuasiSober.sober T.isIrreducible T.isClosed
@@ -222,3 +224,4 @@ theorem bijective_integralClosedSubspaceSupport (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

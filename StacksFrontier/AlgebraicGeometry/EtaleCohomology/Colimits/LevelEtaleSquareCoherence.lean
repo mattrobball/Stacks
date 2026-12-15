@@ -104,7 +104,7 @@ namespace Stacks.EtaleCohomology.TransitionBaseChange
 
 universe v' u' v u
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I]
   {D : Iᵒᵖ ⥤ Scheme.{max u v}} {c : Cone D}
@@ -287,7 +287,7 @@ theorem levelPushIdIso_hom_app_hom_app (i : E.system.I) (N : Sheaf (E.system.J i
   have h : (levelPushIdIso E A i).hom = (Functor.sheafPushforwardContinuousIso
       (eqToIso (E.system.id_map i)) A (E.system.J i) (E.system.J i)).inv :=
     Category.id_comp _
-  rw [h, Functor.sheafPushforwardContinuousIso_inv_app_hom_app]
+  rw [h, CategoryTheory.Functor.sheafPushforwardContinuousIso_inv_app_hom_app]
   exact congrArg (fun z => N.obj.map (Quiver.Hom.op z))
     (eqToHom_app (E.system.id_map i) (Opposite.unop Y))
 
@@ -301,7 +301,7 @@ theorem stagePushIdIso_hom_app_hom_app (i : E.system.I) (M : Sheaf (stageTopolog
   have h : (stagePushIdIso E A i).hom = (Functor.sheafPushforwardContinuousIso
       (stageIdIso E i) A (stageTopology E i) (stageTopology E i)).inv :=
     Category.id_comp _
-  rw [h, Functor.sheafPushforwardContinuousIso_inv_app_hom_app]
+  rw [h, CategoryTheory.Functor.sheafPushforwardContinuousIso_inv_app_hom_app]
 
 omit hcont in
 /-- The presheaf component of the composition comparison of the direct images along the
@@ -313,8 +313,8 @@ theorem levelPushCompIso_hom_app_hom_app {i j k : E.system.I} (a : i ⟶ j) (b :
   have h : (levelPushCompIso E A a b).hom =
       (Functor.sheafPushforwardContinuousIso (eqToIso (E.system.comp a b).symm) A
         (E.system.J k) (E.system.J i)).hom :=
-    Functor.sheafPushforwardContinuousComp'_hom_eq _ _ _ _ _
-  rw [h, Functor.sheafPushforwardContinuousIso_hom_app_hom_app]
+    CategoryTheory.Functor.sheafPushforwardContinuousComp'_hom_eq _ _ _ _ _
+  rw [h, CategoryTheory.Functor.sheafPushforwardContinuousIso_hom_app_hom_app]
   refine congrArg (fun z => N.obj.map (Quiver.Hom.op z)) ?_
   rw [eqToIso.inv]
   exact eqToHom_app _ (Opposite.unop Y)
@@ -330,8 +330,8 @@ theorem stagePushCompIso_hom_app_hom_app {i j k : E.system.I} (a : i ⟶ j) (b :
   have h : (stagePushCompIso E A a b).hom =
       (Functor.sheafPushforwardContinuousIso (stageCompIso E a b) A
         (stageTopology E k) (stageTopology E i)).hom :=
-    Functor.sheafPushforwardContinuousComp'_hom_eq _ _ _ _ _
-  rw [h, Functor.sheafPushforwardContinuousIso_hom_app_hom_app]
+    CategoryTheory.Functor.sheafPushforwardContinuousComp'_hom_eq _ _ _ _ _
+  rw [h, CategoryTheory.Functor.sheafPushforwardContinuousIso_hom_app_hom_app]
 
 /-- **The identity law of the pasted square of Stacks 0EYL's levels.** At an identity arrow of the
 index category the square is, read across the identity comparisons of the two direct images, the
@@ -399,7 +399,7 @@ namespace Stacks.EtaleCohomology.AffineLimitCohomology
 
 universe v u
 
-open AlgebraicGeometry CategoryTheory.Sites.InverseSystem
+open _root_.AlgebraicGeometry CategoryTheory.Sites.InverseSystem
 open Stacks.EtaleCohomology.BaseChangeAlgebraSystem
 open Stacks.EtaleCohomology.TransitionBaseChange
 

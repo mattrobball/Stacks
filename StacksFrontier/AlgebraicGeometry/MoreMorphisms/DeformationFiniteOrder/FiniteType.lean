@@ -54,7 +54,7 @@ theorem locallyOfFiniteType_f' : LocallyOfFiniteType D.f' :=
 theorem locallyOfFinitePresentation_f' : LocallyOfFinitePresentation D.f' :=
   have : LocallyOfFiniteType D.g' := D.finiteType_Y'
   have : LocallyOfFinitePresentation (D.f' ≫ D.g') := D.finitePresentation_X'
-  locallyOfFinitePresentation_of_comp D.f' D.g'
+  AlgebraicGeometry.locallyOfFinitePresentation_of_comp D.f' D.g'
 
 /-- The special-fibre morphism of a flat deformation diagram is locally of finite type. -/
 theorem locallyOfFiniteType_f : LocallyOfFiniteType D.f :=

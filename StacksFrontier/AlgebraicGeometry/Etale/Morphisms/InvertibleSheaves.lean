@@ -46,6 +46,7 @@ plain names in `AlgebraicGeometry.SheafOfModules`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u v
@@ -96,3 +97,4 @@ instance unit_isInvertible {X : TopCat.{u}}
     IsInvertible (_root_.SheafOfModules.unit R) := isTrivial_unit R |>.isInvertible
 
 end AlgebraicGeometry.SheafOfModules.OnSpace
+end Stacks

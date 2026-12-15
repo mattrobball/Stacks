@@ -47,16 +47,17 @@ the map of naive cotangent complexes of **Stacks 08TX** attached to the square
 * [Stacks Project, Tag 08TZ](https://stacks.math.columbia.edu/tag/08TZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sheaves.RingedToposModules (inverseImageModules extendScalarsFSharp fSharpCommRing)
 open Stacks.Cohomology.DerivedPullbackOfToposHom
-open Deformation.ToposThickening.InverseImageExtension (invImage baseIso
+open _root_.Stacks.Deformation.ToposThickening.InverseImageExtension (invImage baseIso
   comp_fSharpInverseImage_eq)
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 universe u v' u' w'
 
@@ -179,9 +180,9 @@ derived pullback `Lg^*`, commute it past the shift, and push the coefficients al
 `Lg^*ℱ ⟶ g^*ℱ ⟶ 𝒢`. -/
 def pullbackExtClass
     {K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-    (ξ : DerivedCategory.Ext K ((DerivedCategory.singleFunctor
+    (ξ : CategoryTheory.DerivedCategory.Ext K ((DerivedCategory.singleFunctor
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj F) 1) :
-    DerivedCategory.Ext ((derivedPullback g).obj K) ((DerivedCategory.singleFunctor
+    CategoryTheory.DerivedCategory.Ext ((derivedPullback g).obj K) ((DerivedCategory.singleFunctor
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj G) 1 :=
   (derivedPullback g).map ξ ≫
     ((derivedPullback g).commShiftIso (1 : ℤ)).hom.app
@@ -207,7 +208,7 @@ omit [Y.J.HasSheafCompose (forget AddCommGrpCat)] [X.J.HasSheafCompose (forget A
 /-- The square `g⁻¹f⁻¹𝒪_ℬ ⟶ g⁻¹𝒪_𝒞 ⟶ 𝒪_𝒟`, `g⁻¹f⁻¹𝒪_ℬ ≅ (f ∘ g)⁻¹𝒪_ℬ ⟶ 𝒪_𝒟` along which the
 naive cotangent complex of `g⁻¹𝒪_𝒞` maps to that of `𝒪_𝒟`. -/
 theorem invImage_fSharp_comp_fSharp :
-    (invImage g).map f.fSharpInverseImage ≫ g.fSharpInverseImage =
+    (InverseImageExtension.invImage g).map f.fSharpInverseImage ≫ g.fSharpInverseImage =
       (baseIso f g).hom ≫ (f.comp g).fSharpInverseImage := by
   rw [comp_fSharpInverseImage_eq, Iso.hom_inv_id_assoc]
 
@@ -317,8 +318,8 @@ end Transpose
 section Square
 
 variable {A : Sheaf X.J CommRingCat.{u}} (a : A ⟶ X.O) {A' : Sheaf Y.J CommRingCat.{u}}
-  (a' : A' ⟶ Y.O) (φ : (invImage g).obj A ⟶ A')
-  (hφ : (invImage g).map a ≫ g.fSharpInverseImage = φ ≫ a')
+  (a' : A' ⟶ Y.O) (φ : (InverseImageExtension.invImage g).obj A ⟶ A')
+  (hφ : (InverseImageExtension.invImage g).map a ≫ g.fSharpInverseImage = φ ≫ a')
 
 /-- The chain map `g⁻¹NL_{𝒪_𝒞/A} ⟶ NL_{𝒪_𝒟/A'}`, linear over `g^♯`, attached to a square
 `φ : g⁻¹A ⟶ A'` over `g^♯ : g⁻¹𝒪_𝒞 ⟶ 𝒪_𝒟`: the inverse image identification
@@ -334,7 +335,7 @@ def inverseImageNaiveCotangentMapOfSquare :
   (Stacks.SheafOfModules.inverseImageNaiveCotangentComplexIso.{u, u, u, u, u, u} Y.J X.J
       g.toToposHom (A := A) (B := X.O) a).hom ≫
     Stacks.SheafOfModules.naiveCotangentComplexMapOfSquare.{u, u, u, u} Y.J
-      ((invImage g).obj A) ((invImage g).obj X.O) ((invImage g).map a) A' Y.O a' φ
+      ((InverseImageExtension.invImage g).obj A) ((InverseImageExtension.invImage g).obj X.O) ((InverseImageExtension.invImage g).map a) A' Y.O a' φ
       g.fSharpInverseImage hφ
 
 /-- **The chain map `g^*NL_{𝒪_𝒞/A} ⟶ NL_{𝒪_𝒟/A'}` of a square** `φ : g⁻¹A ⟶ A'` over `g^♯`:
@@ -381,7 +382,7 @@ def restrictExtClass
     (ζ : Stacks.SheafOfModules.naiveCotangentExt.{u, u, u, u, u + 1} Y.J
       ((inverseImageCommRingFunctor (f.comp g).toToposHom).obj B.O) Y.O
       (f.comp g).fSharpInverseImage G 1) :
-    DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj
+    CategoryTheory.DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj
         (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u} X.J
           ((inverseImageCommRingFunctor f.toToposHom).obj B.O) X.O f.fSharpInverseImage)))
       ((DerivedCategory.singleFunctor
@@ -393,3 +394,4 @@ end Canonical
 end Deformation.ToposThickening.LiftingMorphismDerived
 
 end
+end Stacks

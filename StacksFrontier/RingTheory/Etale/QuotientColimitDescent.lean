@@ -29,13 +29,15 @@ surjection on spectra, then so does `R ⧸ J → (R ⧸ J) ⊗_R C` for some fin
 * [Stacks Project, Tag 07RI](https://stacks.math.columbia.edu/tag/07RI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct
 
 universe u
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R : Type u} [CommRing R] (K : Ideal R)
 
@@ -291,3 +293,4 @@ end Monotone
 end Ideal
 
 end
+end Stacks

@@ -87,8 +87,8 @@ but not syntactically equal, and congruence closure fails. These helpers are app
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopCat TopologicalSpace
-open AlgebraicGeometry.SheafOfModules (supportedSectionsSheafι supportedSectionsPresheafι)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (supportedSectionsSheafι supportedSectionsPresheafι)
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.OpenSubspace
 open Stacks.Cohomology.Localization (derivedUnit_isIsoOnKInjective
   enoughKInjectives natTrans_isIso_of_kInjectives)
@@ -126,7 +126,7 @@ into presheaves, so the morphism is isomorphic, as an arrow, to the sheafificati
 presheaf-level counterpart. -/
 lemma sheafQuasiIso_of_presheafQuasiIso
     {C : Type u} [Category.{u} C] (J : GrothendieckTopology C)
-    {K L : CochainComplex (Sheaf J AddCommGrpCat.{u}) ℤ} (f : K ⟶ L)
+    {K L : CochainComplex (CategoryTheory.Sheaf J AddCommGrpCat.{u}) ℤ} (f : K ⟶ L)
     [HasSheafify J AddCommGrpCat.{u}]
     (hf : QuasiIso (((sheafToPresheaf J AddCommGrpCat.{u}).mapHomologicalComplex
       (ComplexShape.up ℤ)).map f)) : QuasiIso f := by
@@ -135,7 +135,7 @@ lemma sheafQuasiIso_of_presheafQuasiIso
   let c := ComplexShape.up ℤ
   let _ : G.Additive := Functor.additive_of_preserves_binary_products G
   let e : F.mapHomologicalComplex c ⋙ G.mapHomologicalComplex c ≅
-      𝟭 (CochainComplex (Sheaf J AddCommGrpCat.{u}) ℤ) :=
+      𝟭 (CochainComplex (CategoryTheory.Sheaf J AddCommGrpCat.{u}) ℤ) :=
     Functor.mapHomologicalComplexCompIso (Iso.refl (F ⋙ G)) c ≪≫
       NatIso.mapHomologicalComplex (sheafificationNatIso J AddCommGrpCat.{u}).symm c ≪≫
       Functor.mapHomologicalComplexIdIso _ c
@@ -225,9 +225,9 @@ sheaves on a space are Grothendieck abelian, so every complex admits a quasi-iso
 K-injective one. -/
 instance hasRightDerivedFunctor_abelianSectionsOnOpen (W : Opens X) :
     (homotopyAbelianSectionsOnOpen X W).HasRightDerivedFunctor
-      (HomotopyCategory.quasiIso (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
+      (HomotopyCategory.quasiIso (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
         (ComplexShape.up ℤ)) := by
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
     u + 1, u + 1, u + 1, u + 1, u + 1}
     (homotopyAbelianSectionsOnOpen X W) Stacks.Cohomology.Localization.enoughKInjectives).1
   infer_instance
@@ -235,10 +235,10 @@ instance hasRightDerivedFunctor_abelianSectionsOnOpen (W : Opens X) :
 /-- Sections of sheaves of modules over an open have a total right derived functor, sheaves of
 modules on a space being Grothendieck abelian. -/
 instance hasRightDerivedFunctor_sectionsOnOpen
-    (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (W : Opens X) :
+    (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (W : Opens X) :
     (homotopySectionsOnOpen O W).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} O) (ComplexShape.up ℤ)) := by
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
     u + 1, u + 1, u + 1, u + 1, u + 1}
     (homotopySectionsOnOpen O W) Stacks.Cohomology.Localization.enoughKInjectives).1
   infer_instance
@@ -250,7 +250,7 @@ is invertible at a K-injective complex of modules. This is Stacks 0D5Y part (1)
 (`Stacks.Cohomology.UnderlyingAbelianSheaf.sectionsForgetComparison_isIso`) read at a single
 K-injective complex. -/
 lemma sectionsForgetUnit_isIso_at_kInjective
-    (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (W : Opens X)
+    (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (W : Opens X)
     (I : CochainComplex (SheafOfModules.{u} O) ℤ) [I.IsKInjective] :
     IsIso ((sectionsForgetUnit O W).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) := by
@@ -275,12 +275,12 @@ complex need not itself be K-injective. This is the content of Stacks 0D5Y part 
 the isomorphisms that
 `Stacks.Cohomology.UnderlyingAbelianSheaf.sectionsForgetUnit` composes it with. -/
 lemma abelianSectionsUnit_isIso_at_underlying_kInjective
-    (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (W : Opens X)
+    (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (W : Opens X)
     (I : CochainComplex (SheafOfModules.{u} O) ℤ) [I.IsKInjective] :
     IsIso (((homotopyAbelianSectionsOnOpen X W).totalRightDerivedUnit
       DerivedCategory.Qh
       (HomotopyCategory.quasiIso
-        (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (ComplexShape.up ℤ))).app
+        (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (ComplexShape.up ℤ))).app
       (((SheafOfModules.toSheaf O).mapHomotopyCategory (ComplexShape.up ℤ)).obj
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))) := by
   have h := sectionsForgetUnit_isIso_at_kInjective O W I
@@ -296,15 +296,15 @@ quasi-isomorphism after taking sections over any open `W`.
 This is the key consequence of Stacks 0D5Y part (1): the underlying abelian complex `I_ab` of a
 K-injective complex of modules, while not K-injective, computes derived sections. -/
 lemma abelianSections_map_quasiIso_of_kInjectiveModule
-    (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (W : Opens X)
+    (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (W : Opens X)
     (I : CochainComplex (SheafOfModules.{u} O) ℤ) [I.IsKInjective]
-    (J : CochainComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ℤ)
+    (J : CochainComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ℤ)
     [J.IsKInjective]
     (q : ((SheafOfModules.toSheaf O).mapHomologicalComplex (ComplexShape.up ℤ)).obj I ⟶ J)
     [QuasiIso q] :
     QuasiIso (((abelianSectionsOnOpen X W).mapHomologicalComplex
       (ComplexShape.up ℤ)).map q) := by
-  let A := Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}
+  let A := CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}
   let HA := homotopyAbelianSectionsOnOpen X W
   let RA := derivedAbelianSectionsOnOpen X W
   let α := HA.totalRightDerivedUnit DerivedCategory.Qh
@@ -334,8 +334,8 @@ sheaves for the Grothendieck topology of opens. This is
 `ClosedImmersionSheaves.supportedSectionsFunctor` verbatim; only the spelling of the two sheaf
 categories differs, as for `abelianSupportedSectionsOnClosed`. -/
 abbrev abelianSupportedSections (Z : Set X) :
-    Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} ⥤
-      Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
+    CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} ⥤
+      CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
   ClosedImmersionSheaves.supportedSectionsFunctor Z
 
 /-- The supported-sections endofunctor is additive: supported sections are a subgroup of the
@@ -355,7 +355,7 @@ instance abelianSupportedSections_additive (Z : Set X) :
 
 /-- Sections over the open `W` of the subsheaf of sections supported on `Z`. -/
 abbrev supportedSectionsEvaluation (Z : Set X) (W : Opens X) :
-    Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u} :=
+    CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u} :=
   abelianSupportedSections Z ⋙ abelianSectionsOnOpen X W
 
 /-- Supported sections over an open are additive: they are a subgroup of the ambient sections,
@@ -373,7 +373,7 @@ instance supportedSectionsEvaluation_additive (Z : Set X) (W : Opens X) :
 /-- The inclusion of the sections supported on `Z` into all sections over `W`. -/
 def supportedSectionsEvaluationInclusion (Z : Set X) (W : Opens X) :
     supportedSectionsEvaluation Z W ⟶ abelianSectionsOnOpen X W where
-  app F := (supportedSectionsSheafι Z F).hom.app (op W)
+  app F := (AlgebraicGeometry.SheafOfModules.supportedSectionsSheafι Z F).hom.app (op W)
   naturality F G f := by
     apply AddCommGrpCat.hom_ext
     apply AddMonoidHom.ext
@@ -388,7 +388,7 @@ abbrev restrictionToSupportComplement (Z : Set X) (hZ : IsClosed Z) (W : Opens X
 
 /-- A supported section restricts to zero outside `Z`, naturally in the sheaf. -/
 lemma supportedSectionsEvaluation_comp_zero (Z : Set X) (hZ : IsClosed Z) (W : Opens X)
-    (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
     (supportedSectionsEvaluationInclusion Z W).app F ≫
       (restrictionToSupportComplement Z hZ W).app F = 0 :=
   ClosedImmersionSheaves.supportedSections_restriction_zero Z hZ F W
@@ -405,11 +405,11 @@ injective, so in both cases that kernel sits in a short exact sequence of comple
 two terms of the resulting map of short exact sequences are quasi-isomorphisms by
 `abelianSections_map_quasiIso_of_kInjectiveModule`, hence so is the first. -/
 lemma supportedSectionsEvaluation_map_quasiIso_of_kInjectiveModule
-    (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u})
+    (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u})
     (Z : Set X) (hZ : IsClosed Z) (W : Opens X)
     (I : CochainComplex (SheafOfModules.{u} O) ℤ) [I.IsKInjective]
     (hI : ∀ n, Injective (I.X n))
-    (J : CochainComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ℤ)
+    (J : CochainComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ℤ)
     [J.IsKInjective] (hJ : ∀ n, Injective (J.X n))
     (q : ((SheafOfModules.toSheaf O).mapHomologicalComplex (ComplexShape.up ℤ)).obj I ⟶ J)
     [QuasiIso q] :
@@ -424,14 +424,14 @@ lemma supportedSectionsEvaluation_map_quasiIso_of_kInjectiveModule
   let fc := f.mapHomologicalComplex (ComplexShape.up ℤ)
   let gc := g.mapHomologicalComplex (ComplexShape.up ℤ)
   let M := ((SheafOfModules.toSheaf O).mapHomologicalComplex (ComplexShape.up ℤ)).obj I
-  have hz (K : CochainComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ℤ) :
+  have hz (K : CochainComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ℤ) :
       fc.app K ≫ gc.app K = 0 := by
     apply HomologicalComplex.hom_ext
     intro n
     exact supportedSectionsEvaluation_comp_zero Z hZ W (K.X n)
-  let S (K : CochainComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ℤ) :=
+  let S (K : CochainComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ℤ) :=
     ShortComplex.mk (fc.app K) (gc.app K) (hz K)
-  have hS (K : CochainComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ℤ)
+  have hS (K : CochainComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ℤ)
       (hK : ∀ n, TopCat.Presheaf.IsFlasque (K.X n).obj) : (S K).ShortExact := by
     rw [HomologicalComplex.shortExact_iff_degreewise_shortExact]
     exact fun n => ClosedImmersionSheaves.supportedSections_restriction_shortExact Z hZ (K.X n)
@@ -456,10 +456,10 @@ quasi-isomorphism.** The sheaf-level form of
 complexes of sheaves is detected on the underlying complexes of presheaves, hence open by
 open. -/
 lemma supportedSections_map_quasiIso_of_kInjectiveModule
-    (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (Z : Set X) (hZ : IsClosed Z)
+    (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (Z : Set X) (hZ : IsClosed Z)
     (I : CochainComplex (SheafOfModules.{u} O) ℤ) [I.IsKInjective]
     (hI : ∀ n, Injective (I.X n))
-    (J : CochainComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ℤ)
+    (J : CochainComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ℤ)
     [J.IsKInjective] (hJ : ∀ n, Injective (J.X n))
     (q : ((SheafOfModules.toSheaf O).mapHomologicalComplex (ComplexShape.up ℤ)).obj I ⟶ J)
     [QuasiIso q] :
@@ -477,15 +477,15 @@ lemma supportedSections_map_quasiIso_of_kInjectiveModule
 /-- Pushforward of abelian sheaves along the inclusion of the closed subset `Z`, with source and
 target spelled as sheaves for the Grothendieck topology of opens. -/
 abbrev abelianClosedPushforward (Z : Set X) :
-    Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u} ⥤
-      Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
+    CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u} ⥤
+      CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
   closedInclusionPushforward (TopCat.of Z) X (ClosedImmersionSheaves.closedSubsetInclusion Z)
 
 /-- `H_Z : Ab(X) ⥤ Ab(Z)`, with source and target spelled as sheaves for the Grothendieck
 topology of opens. This is `abelianSupportedSectionsOnClosed` for a bare topological space. -/
 abbrev abelianSupportedSectionsRealized (Z : Set X) (hZ : IsClosed Z) :
-    Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} ⥤
-      Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u} :=
+    CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} ⥤
+      CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u} :=
   ClosedImmersionSheaves.supportedSectionsOnClosedFunctor Z hZ
 
 /-- `H_Z : Ab(X) ⥤ Ab(Z)` is additive, in the sheaf spelling. -/
@@ -518,10 +518,10 @@ complex to a quasi-isomorphism.** This is
 `supportedSections_map_quasiIso_of_kInjectiveModule` reflected along pushforward from `Z`, which
 is exact and fully faithful, hence reflects quasi-isomorphy. -/
 lemma abelianSupportedSectionsRealized_map_quasiIso_of_kInjectiveModule
-    (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (Z : Set X) (hZ : IsClosed Z)
+    (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (Z : Set X) (hZ : IsClosed Z)
     (I : CochainComplex (SheafOfModules.{u} O) ℤ) [I.IsKInjective]
     (hI : ∀ n, Injective (I.X n))
-    (J : CochainComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ℤ)
+    (J : CochainComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ℤ)
     [J.IsKInjective] (hJ : ∀ n, Injective (J.X n))
     (q : ((SheafOfModules.toSheaf O).mapHomologicalComplex (ComplexShape.up ℤ)).obj I ⟶ J)
     [QuasiIso q] :
@@ -530,8 +530,8 @@ lemma abelianSupportedSectionsRealized_map_quasiIso_of_kInjectiveModule
   let A := abelianSupportedSectionsRealized Z hZ
   let P := abelianClosedPushforward Z
   let c := ComplexShape.up ℤ
-  have hP : exactFunctor (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u})
-      (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) P :=
+  have hP : exactFunctor (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u})
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) P :=
     Stacks.ClosedImmersion.exactFunctor_closedInclusionPushforward
       (ClosedImmersionSheaves.closedSubsetInclusion Z) hZ.isClosedEmbedding_subtypeVal
   have : PreservesFiniteLimits P := hP.1
@@ -559,20 +559,20 @@ quasi-isomorphism after applying `H_Z`
 (`abelianSupportedSectionsRealized_map_quasiIso_of_kInjectiveModule`), and the unit is invertible
 at the K-injective `J`, so naturality transports invertibility back to `I_ab`. -/
 lemma abelianSupportedUnit_isIso_at_underlying_kInjective
-    (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (Z : Set X) (hZ : IsClosed Z)
-    (RHab : DerivedCategory (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ⥤
-      DerivedCategory (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u}))
+    (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (Z : Set X) (hZ : IsClosed Z)
+    (RHab : DerivedCategory (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ⥤
+      DerivedCategory (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u}))
     (aHab : (abelianSupportedSectionsRealized Z hZ).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ RHab)
     [RHab.IsRightDerivedFunctor aHab
-      (HomotopyCategory.quasiIso (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
+      (HomotopyCategory.quasiIso (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
         (ComplexShape.up ℤ))]
     (I : CochainComplex (SheafOfModules.{u} O) ℤ) [I.IsKInjective]
     (hI : ∀ n, Injective (I.X n)) :
     IsIso (aHab.app
       (((SheafOfModules.toSheaf O).mapHomotopyCategory (ComplexShape.up ℤ)).obj
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))) := by
-  let Ab := Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}
+  let Ab := CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}
   let A := abelianSupportedSectionsRealized Z hZ
   let M : CochainComplex Ab ℤ :=
     ((SheafOfModules.toSheaf O).mapHomologicalComplex (ComplexShape.up ℤ)).obj I
@@ -623,13 +623,13 @@ invertible. -/
 @[stacks 0G74 "part (2), invertibility of the canonical map"]
 theorem isIso_localCohomologySheafForgetComparison_of_isRightDerivedFunctor
     (X : RingedSpace.{u, u}) (Z : Set X.carrier) (hZ : IsClosed Z)
-    (RHab : DerivedCategory (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}) ⥤
-      DerivedCategory (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u}))
+    (RHab : DerivedCategory (CategoryTheory.Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}) ⥤
+      DerivedCategory (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u}))
     (aHab : (abelianSupportedSectionsOnClosed X Z hZ).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ RHab)
     [RHab.IsRightDerivedFunctor aHab
       (HomotopyCategory.quasiIso
-        (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}) (ComplexShape.up ℤ))]
+        (CategoryTheory.Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}) (ComplexShape.up ℤ))]
     (RH : DerivedCategory (_root_.SheafOfModules.{u} (structureSheafRing X)) ⥤
       DerivedCategory
         (_root_.SheafOfModules.{u} (structureSheafRing (closedSubsetRingedSpace X Z))))

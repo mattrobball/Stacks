@@ -25,6 +25,7 @@ variety.
 * [Stacks Project, Tag 0BXN](https://stacks.math.columbia.edu/tag/0BXN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -32,6 +33,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An affine model of a finitely generated field extension `K/k`: the spectrum of a finite type
 `k`-subalgebra `A ⊆ K` with `K` the fraction field of `A`, which is a variety over `k`. -/
@@ -43,20 +45,20 @@ noncomputable def affineModelOfFieldExtension {k : Type u} [Field k]
   let A : Subalgebra k L := Algebra.EssFiniteType.subalgebra k L
   letI : Algebra.FiniteType k A := inferInstance
   letI : IsDomain A := inferInstance
-  let f : Spec (.of A) ⟶ Spec (.of k) :=
-    Spec.map (CommRingCat.ofHom (algebraMap k A))
-  have hLocallyOfFiniteType : LocallyOfFiniteType f := by
+  let f : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of k) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))
+  have hLocallyOfFiniteType : AlgebraicGeometry.LocallyOfFiniteType f := by
     let : Algebra (.of k : CommRingCat) (.of A : CommRingCat) := inferInstance
     let : Algebra.FiniteType (↑(.of k : CommRingCat)) (↑(.of A : CommRingCat)) :=
       inferInstance
-    have h : LocallyOfFiniteType ((Spec (.of A)) ↘ (Spec (.of k))) := inferInstance
-    rwa [specOverSpec_over] at h
+    have h : AlgebraicGeometry.LocallyOfFiniteType ((AlgebraicGeometry.Spec (.of A)) ↘ (AlgebraicGeometry.Spec (.of k))) := inferInstance
+    rwa [AlgebraicGeometry.specOverSpec_over] at h
   letI : IsVariety k f :=
     { toIsIntegral := inferInstance
       toIsSeparated := inferInstance
       toLocallyOfFiniteType := hLocallyOfFiniteType
       toQuasiCompact := inferInstance }
-  exact ⟨Spec (.of A), f⟩
+  exact ⟨AlgebraicGeometry.Spec (.of A), f⟩
 
 /-- The function field of the affine model `Spec A` of `K/k` is `K`, as an `A`-algebra: both are
 localizations of the domain `A` at its nonzero divisors. -/
@@ -70,9 +72,9 @@ noncomputable def affineModelFunctionFieldAlgEquiv {k : Type u} [Field k]
     let R : CommRingCat := .of A
     letI : IsDomain R := inferInstance
     letI : Algebra R L := (algebraMap A L).toAlgebra
-    letI : Algebra R (Spec R).functionField :=
-      RingHom.toAlgebra ((StructureSheaf.toStalk R (genericPoint (Spec R))).hom)
-    (Spec R).functionField ≃ₐ[R] L := by
+    letI : Algebra R (AlgebraicGeometry.Spec R).functionField :=
+      RingHom.toAlgebra ((AlgebraicGeometry.StructureSheaf.toStalk R (genericPoint (AlgebraicGeometry.Spec R))).hom)
+    (AlgebraicGeometry.Spec R).functionField ≃ₐ[R] L := by
   let L : Type u := K.obj
   letI : Algebra.EssFiniteType k L := K.property.2
   letI : Field L := K.property.1.toField
@@ -90,13 +92,13 @@ noncomputable def affineModelFunctionFieldAlgEquiv {k : Type u} [Field k]
   letI : IsLocalization M L := Algebra.EssFiniteType.isLocalization k L
   letI : IsDomain R := inferInstance
   have hMR : M = nonZeroDivisors R := hM
-  letI : Algebra R (Spec R).functionField :=
-    RingHom.toAlgebra ((StructureSheaf.toStalk R (genericPoint (Spec R))).hom)
-  letI : IsFractionRing R (Spec R).functionField := functionField_isFractionRing_of_affine R
-  letI : IsLocalization M (Spec R).functionField := by
+  letI : Algebra R (AlgebraicGeometry.Spec R).functionField :=
+    RingHom.toAlgebra ((AlgebraicGeometry.StructureSheaf.toStalk R (genericPoint (AlgebraicGeometry.Spec R))).hom)
+  letI : IsFractionRing R (AlgebraicGeometry.Spec R).functionField := AlgebraicGeometry.functionField_isFractionRing_of_affine R
+  letI : IsLocalization M (AlgebraicGeometry.Spec R).functionField := by
     rw [hMR]
-    exact functionField_isFractionRing_of_affine R
-  exact IsLocalization.algEquiv M (Spec R).functionField L
+    exact AlgebraicGeometry.functionField_isFractionRing_of_affine R
+  exact IsLocalization.algEquiv M (AlgebraicGeometry.Spec R).functionField L
 
 /-- The `k`-algebra structure map of the function field of an affine model is the composition of
 the inclusion `k → A` with the canonical map from `A` to the generic stalk of `Spec A`.
@@ -111,7 +113,7 @@ lemma affineModel_functionFieldAlgebraMap {k : Type u} [Field k]
     let A : Subalgebra k L := Algebra.EssFiniteType.subalgebra k L
     let X : Variety k := affineModelOfFieldExtension K
     functionFieldAlgebraMap X =
-      (StructureSheaf.toStalk A (genericPoint (Spec (.of A)))).hom.comp
+      (AlgebraicGeometry.StructureSheaf.toStalk A (genericPoint (AlgebraicGeometry.Spec (.of A)))).hom.comp
         (algebraMap k A) := by
   let L : Type u := K.obj
   let : Field L := K.property.1.toField
@@ -120,9 +122,9 @@ lemma affineModel_functionFieldAlgebraMap {k : Type u} [Field k]
   let X : Variety k := affineModelOfFieldExtension K
   let η := genericPoint X.toScheme
   let g : CommRingCat.of k ⟶ CommRingCat.of A := CommRingCat.ofHom (algebraMap k A)
-  have hp : X.structureMap η = PrimeSpectrum.comap g.hom (genericPoint (Spec (.of A))) := rfl
+  have hp : X.structureMap η = PrimeSpectrum.comap g.hom (genericPoint (AlgebraicGeometry.Spec (.of A))) := rfl
   cases hp
-  exact congrArg CommRingCat.Hom.hom (stalkMap_toStalk g (genericPoint (Spec (.of A))))
+  exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.stalkMap_toStalk g (genericPoint (AlgebraicGeometry.Spec (.of A))))
 
 /-- The function field of the affine model of a finitely generated field extension `K/k` is `K`,
 as a `k`-algebra.
@@ -145,13 +147,13 @@ noncomputable def affineModelFunctionFieldAlgEquivOver {k : Type u} [Field k]
   letI : IsDomain R := inferInstance
   letI : Algebra k R := RingHom.toAlgebra (algebraMap k A)
   letI : Algebra R L := (algebraMap A L).toAlgebra
-  letI : Algebra R (Spec R).functionField :=
-    RingHom.toAlgebra ((StructureSheaf.toStalk R (genericPoint (Spec R))).hom)
-  letI : Algebra k (Spec R).functionField := varietyFunctionFieldAlgebra X
-  let e : (Spec R).functionField ≃ₐ[R] L := affineModelFunctionFieldAlgEquiv K
-  change (Spec R).functionField ≃ₐ[k] L
-  have hsource : algebraMap k (Spec R).functionField =
-      (StructureSheaf.toStalk A (genericPoint (Spec R))).hom.comp (algebraMap k A) := by
+  letI : Algebra R (AlgebraicGeometry.Spec R).functionField :=
+    RingHom.toAlgebra ((AlgebraicGeometry.StructureSheaf.toStalk R (genericPoint (AlgebraicGeometry.Spec R))).hom)
+  letI : Algebra k (AlgebraicGeometry.Spec R).functionField := varietyFunctionFieldAlgebra X
+  let e : (AlgebraicGeometry.Spec R).functionField ≃ₐ[R] L := affineModelFunctionFieldAlgEquiv K
+  change (AlgebraicGeometry.Spec R).functionField ≃ₐ[k] L
+  have hsource : algebraMap k (AlgebraicGeometry.Spec R).functionField =
+      (AlgebraicGeometry.StructureSheaf.toStalk A (genericPoint (AlgebraicGeometry.Spec R))).hom.comp (algebraMap k A) := by
     change functionFieldAlgebraMap X = _
     exact affineModel_functionFieldAlgebraMap K
   have htarget : algebraMap k L = (algebraMap A L).comp (algebraMap k A) := rfl
@@ -173,3 +175,4 @@ noncomputable def affineModelFunctionFieldObjectIso {k : Type u} [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

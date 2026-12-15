@@ -48,6 +48,7 @@ sum of pure tensors.
 * [Stacks Project, Tag 01AP](https://stacks.math.columbia.edu/tag/01AP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace
@@ -57,8 +58,9 @@ open Stacks.AlgebraicGeometry.IdealPowerColimit
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Factoring through a subsheaf, checked locally.** A morphism of `𝒪_X`-modules factors
 through a subsheaf `Q` of its target as soon as every value of the morphism lies in `Q` after
@@ -68,7 +70,7 @@ noncomputable def factorThruOfLocalMem {P M : X.Modules} (Q : M.Submodule) (f : 
       ∃ (V : X.Opens) (hV : V ≤ W), p ∈ V ∧
         f.app V (P.presheaf.map (homOfLE hV).op x) ∈ Q.toSubmodule.obj (op V)) :
     P ⟶ subMod Q :=
-  Q.factorThru f (by
+  (SheafOfModules.Submodule.factorThru Q f (by
     intro W x
     obtain ⟨W, rfl⟩ : ∃ W' : X.Opens, op W' = W := ⟨W.unop, rfl⟩
     refine Q.isSheaf (X := op W) (f.app W x) fun p hp ↦ ?_
@@ -76,7 +78,7 @@ noncomputable def factorThruOfLocalMem {P M : X.Modules} (Q : M.Submodule) (f : 
     have hres : M.presheaf.map (homOfLE hVW).op (f.app W x) ∈ Q.toSubmodule.obj (op V) := by
       rw [app_naturality f hVW x]
       exact hmem
-    exact ⟨V, homOfLE hVW, hres, hpV⟩)
+    exact ⟨V, homOfLE hVW, hres, hpV⟩))
 
 /-- The factorization obtained from the local hypothesis, composed with the inclusion of `Q`
 into the ambient sheaf, is the original morphism. -/
@@ -86,7 +88,7 @@ theorem factorThruOfLocalMem_ι {P M : X.Modules} (Q : M.Submodule) (f : P ⟶ M
       ∃ (V : X.Opens) (hV : V ≤ W), p ∈ V ∧
         f.app V (P.presheaf.map (homOfLE hV).op x) ∈ Q.toSubmodule.obj (op V)) :
     factorThruOfLocalMem Q f hf ≫ Q.ι = f :=
-  Q.factorThru_ι f _
+  (SheafOfModules.Submodule.factorThru_ι Q f _)
 
 /-- **Factoring through a subsheaf, checked on the affine opens.** A morphism of `𝒪_X`-modules
 whose values over the affine opens of `X` lie in a subsheaf `Q` of its target factors through
@@ -96,11 +98,11 @@ noncomputable def factorThruOfForallAffineOpens {P M : X.Modules} (Q : M.Submodu
     (hf : ∀ (V : X.affineOpens) (x : Γ(P, V.val)),
       f.app V.val x ∈ Q.toSubmodule.obj (op V.val)) :
     P ⟶ subMod Q :=
-  Q.factorThru f (by
+  (SheafOfModules.Submodule.factorThru Q f (by
     intro W x
     obtain ⟨W, rfl⟩ : ∃ W' : X.Opens, op W' = W := ⟨W.unop, rfl⟩
     exact mem_of_forall_affineOpens Q (f.app W x) fun V hV ↦
-      (app_naturality f hV x).symm ▸ hf V _)
+      (app_naturality f hV x).symm ▸ hf V _))
 
 /-- The factorization through `Q` composed with the inclusion of `Q` into the ambient sheaf is
 the original morphism. -/
@@ -109,7 +111,7 @@ theorem factorThruOfForallAffineOpens_ι {P M : X.Modules} (Q : M.Submodule) (f 
     (hf : ∀ (V : X.affineOpens) (x : Γ(P, V.val)),
       f.app V.val x ∈ Q.toSubmodule.obj (op V.val)) :
     factorThruOfForallAffineOpens Q f hf ≫ Q.ι = f :=
-  Q.factorThru_ι f _
+  (SheafOfModules.Submodule.factorThru_ι Q f _)
 
 /-- The factorization through `Q` does not change the value of a section. -/
 theorem val_factorThruOfForallAffineOpens_app {P M : X.Modules} (Q : M.Submodule) (f : P ⟶ M)
@@ -121,3 +123,4 @@ theorem val_factorThruOfForallAffineOpens_app {P M : X.Modules} (Q : M.Submodule
 end AlgebraicGeometry
 
 end
+end Stacks

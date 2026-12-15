@@ -111,9 +111,10 @@ for the scalar transport is `derivedHomAdjunctionOverRingIso`.
 * [Stacks Project, Tag 0795](https://stacks.math.columbia.edu/tag/0795)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 
 namespace StacksDraft.DerivedHom
 
@@ -676,7 +677,7 @@ end DerivedHomAdjunction
 
 section Models
 
-open CochainComplex
+open _root_.CochainComplex
 
 variable {R : Type u} [CommRing R] [HasDerivedCategory.{w} (ModuleCat.{u} R)]
 
@@ -685,7 +686,7 @@ K-flat cochain complex: take any representative and apply the K-flat resolution 
 [stacks 06Y4]. -/
 public theorem exists_kFlat_representative (X : DerivedCategory (ModuleCat.{u} R)) :
     ∃ P : CochainComplex (ModuleCat.{u} R) ℤ,
-      P.KFlat ∧ Nonempty (DerivedCategory.Q.obj P ≅ X) := by
+      (CochainComplex.KFlat P) ∧ Nonempty (DerivedCategory.Q.obj P ≅ X) := by
   obtain ⟨P, f, hP, -, hf, -⟩ :=
     CochainComplex.KFlat.exists_kFlat_resolution.{u, u} (DerivedCategory.Q.objPreimage X)
   have : IsIso (DerivedCategory.Q.map f) :=
@@ -704,15 +705,15 @@ public theorem derivedHomAdjunction_isUnitorNatural :
 triangle `leftUnitor_tensor_hom` of the monoidal category of cochain complexes, transported
 through the K-flat tensor comparisons. -/
 private theorem unitorTriangle_models (P X : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hP : P.KFlat) (hX : X.KFlat) :
+    (hP : (CochainComplex.KFlat P)) (hX : (CochainComplex.KFlat X)) :
     DerivedHomAdjunction.IsUnitorTriangleAt
       (derivedHomAdjunction (R := R)).toDerivedHomAdjunction
       (DerivedCategory.Q.obj (𝟙_ (Model.Complex R)))
       (derivedHomAdjunction (R := R)).tensorUnitLeft
       (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj X) := by
   set d := derivedHomAdjunction (R := R)
-  have h1 : (𝟙_ (Model.Complex R)).KFlat := DerivedHomData.unit_kFlat (R := R)
-  have hPX : (P ⊗ X).KFlat := CochainComplex.KFlat.tensor R P X hP hX
+  have h1 : (CochainComplex.KFlat (𝟙_ (Model.Complex R))) := DerivedHomData.unit_kFlat (R := R)
+  have hPX : (CochainComplex.KFlat (P ⊗ X)) := CochainComplex.KFlat.tensor R P X hP hX
   have hcomp := derivedHomAdjunction_tensorAssoc_comparison
     (R := R) (𝟙_ (Model.Complex R)) P X h1 hP hX hPX
   have hsplit := d.tensor_map_fst_comp (d.tensorIso (𝟙_ (Model.Complex R)) P hP).hom
@@ -750,14 +751,14 @@ public theorem derivedHomAdjunction_unitorTriangle
 `BraidedCategory.hexagon_forward` of the Koszul symmetric monoidal structure on cochain
 complexes, transported through the K-flat tensor comparisons. -/
 private theorem tensorHexagon_models (A B C : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hA : A.KFlat) (hB : B.KFlat) (hC : C.KFlat) :
+    (hA : (CochainComplex.KFlat A)) (hB : (CochainComplex.KFlat B)) (hC : (CochainComplex.KFlat C)) :
     DerivedHomAdjunction.IsTensorHexagonAt
       (derivedHomAdjunction (R := R)).toDerivedHomAdjunction
       (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj B) (DerivedCategory.Q.obj C) := by
   set d := derivedHomAdjunction (R := R)
-  have hBC : (B ⊗ C).KFlat := CochainComplex.KFlat.tensor R B C hB hC
-  have hAC : (A ⊗ C).KFlat := CochainComplex.KFlat.tensor R A C hA hC
-  have hCA : (C ⊗ A).KFlat := CochainComplex.KFlat.tensor R C A hC hA
+  have hBC : (CochainComplex.KFlat (B ⊗ C)) := CochainComplex.KFlat.tensor R B C hB hC
+  have hAC : (CochainComplex.KFlat (A ⊗ C)) := CochainComplex.KFlat.tensor R A C hA hC
+  have hCA : (CochainComplex.KFlat (C ⊗ A)) := CochainComplex.KFlat.tensor R C A hC hA
   have hα₁ := derivedHomAdjunction_tensorAssoc_comparison (R := R) A B C hA hB hC hBC
   have hα₂ := derivedHomAdjunction_tensorAssoc_comparison (R := R) B C A hB hC hA hCA
   have hα₃ := derivedHomAdjunction_tensorAssoc_comparison (R := R) B A C hB hA hC hAC
@@ -1016,3 +1017,4 @@ end OverRing
 end StacksDraft.DerivedHom
 
 end
+end Stacks

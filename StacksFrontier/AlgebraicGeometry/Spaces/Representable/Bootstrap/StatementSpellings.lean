@@ -45,11 +45,13 @@ These are not definitionally equal, but they are equal.
 * [Stacks Project, Tag 03FF](https://stacks.math.columbia.edu/tag/03FF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.Groupoids
+open _root_.CategoryTheory Stacks.Groupoids
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -70,7 +72,7 @@ theorem etaleTopology_eq_associatedBigEtaleSite_topology (B : BigFppfSite.{u}) :
 The localization at `S` of the étale topology chosen inside a big fppf site equals the topology
 `AlgebraicGeometry.BigEtaleOver.topology` of the slice over `S` of the associated big étale
 site. -/
-theorem etaleTopology_over_eq_bigEtaleOverTopology (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem etaleTopology_over_eq_bigEtaleOverTopology (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (etaleTopology B).over (B.obj hS) =
       BigEtaleOver.topology (associatedBigEtaleSite B) S hS := by
@@ -79,7 +81,7 @@ theorem etaleTopology_over_eq_bigEtaleOverTopology (B : BigFppfSite.{u}) (S : Sc
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The two statements of the flat-surjection form of Stacks 04S6 part (3) are the same.**
 
@@ -120,3 +122,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

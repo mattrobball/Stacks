@@ -40,7 +40,8 @@ extensions by `ℳ`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -283,3 +284,4 @@ structure IsPushoutFunctor (φ : M ⟶ N) (F : AlgebraExtension a M ⥤ AlgebraE
 end AlgebraExtension
 
 end Deformation
+end Stacks

@@ -48,9 +48,11 @@ No declaration here carries a `stacks` attribute: this is the substrate on which
 adic completions of modules are phrased, not the content of a tag.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 section Quotients
 
@@ -60,7 +62,7 @@ variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 
 variable (e : ∀ n : ℕ, (M ⧸ (I ^ n • ⊤ : Submodule R M)) ≃+ (N ⧸ (J ^ n • ⊤ : Submodule S N)))
   (he : ∀ {m n : ℕ} (h : m ≤ n) (x : M ⧸ (I ^ n • ⊤ : Submodule R M)),
-    transitionMap J N h (e n x) = e m (transitionMap I M h x))
+    _root_.AdicCompletion.transitionMap J N h (e n x) = e m (_root_.AdicCompletion.transitionMap I M h x))
 
 /-- Compatible additive equivalences of all the infinitesimal neighbourhoods induce an additive
 equivalence of the adic completions. The two modules need not live over the same ring. -/
@@ -101,7 +103,7 @@ under the level maps, whenever those are induced by a single map on representati
 theorem addEquivOfQuotientEquiv_of (f : M → N)
     (hf : ∀ (n : ℕ) (m : M), e n (Submodule.Quotient.mk m) = Submodule.Quotient.mk (f m))
     (m : M) :
-    addEquivOfQuotientEquiv I J e he (of I M m) = of J N (f m) :=
+    addEquivOfQuotientEquiv I J e he (_root_.AdicCompletion.of I M m) = _root_.AdicCompletion.of J N (f m) :=
   AdicCompletion.ext fun n => hf n m
 
 end Quotients
@@ -113,7 +115,7 @@ variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
   (I : Ideal R) (J : Ideal S)
   (e : ∀ n : ℕ, (M ⧸ (I ^ n • ⊤ : Submodule R M)) ≃+ (N ⧸ (J ^ n • ⊤ : Submodule S N)))
   (he : ∀ {m n : ℕ} (h : m ≤ n) (x : M ⧸ (I ^ n • ⊤ : Submodule R M)),
-    transitionMap J N h (e n x) = e m (transitionMap I M h x))
+    _root_.AdicCompletion.transitionMap J N h (e n x) = e m (_root_.AdicCompletion.transitionMap I M h x))
 
 /-- **Semilinearity over a ring equivalence.** If a ring equivalence `σ` of the two adic
 completions matches the level-`n` equivalences, in the sense that `e n` is semilinear for the
@@ -128,7 +130,7 @@ theorem addEquivOfQuotientEquiv_smul (σ : AdicCompletion I R → AdicCompletion
     (r : AdicCompletion I R) (x : AdicCompletion I M) :
     addEquivOfQuotientEquiv I J e he (r • x) = σ r • addEquivOfQuotientEquiv I J e he x :=
   AdicCompletion.ext fun n => by
-    rw [val_addEquivOfQuotientEquiv, smul_eval, smul_eval, val_addEquivOfQuotientEquiv,
+    rw [val_addEquivOfQuotientEquiv, _root_.AdicCompletion.smul_eval, _root_.AdicCompletion.smul_eval, val_addEquivOfQuotientEquiv,
       hσ n r (x.val n)]
 
 end Semilinear
@@ -143,12 +145,12 @@ variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 def linearEquivOfQuotientEquiv
     (e : ∀ n : ℕ, (M ⧸ (I ^ n • ⊤ : Submodule R M)) ≃ₗ[R] (N ⧸ (J ^ n • ⊤ : Submodule R N)))
     (he : ∀ {m n : ℕ} (h : m ≤ n) (x : M ⧸ (I ^ n • ⊤ : Submodule R M)),
-      transitionMap J N h (e n x) = e m (transitionMap I M h x)) :
+      _root_.AdicCompletion.transitionMap J N h (e n x) = e m (_root_.AdicCompletion.transitionMap I M h x)) :
     AdicCompletion I M ≃ₗ[R] AdicCompletion J N :=
   { addEquivOfQuotientEquiv I J (fun n => (e n).toAddEquiv) he with
     map_smul' r x := AdicCompletion.ext fun n => by
       change (e n) ((r • x).val n) = (r • addEquivOfQuotientEquiv I J _ he x).val n
-      rw [val_smul_apply, val_smul_apply, val_addEquivOfQuotientEquiv]
+      rw [_root_.AdicCompletion.val_smul_apply, _root_.AdicCompletion.val_smul_apply, val_addEquivOfQuotientEquiv]
       exact (e n).map_smul r (x.val n) }
 
 /-- **The defining clause** of the `R`-linear version. -/
@@ -156,7 +158,7 @@ def linearEquivOfQuotientEquiv
 theorem val_linearEquivOfQuotientEquiv
     (e : ∀ n : ℕ, (M ⧸ (I ^ n • ⊤ : Submodule R M)) ≃ₗ[R] (N ⧸ (J ^ n • ⊤ : Submodule R N)))
     (he : ∀ {m n : ℕ} (h : m ≤ n) (x : M ⧸ (I ^ n • ⊤ : Submodule R M)),
-      transitionMap J N h (e n x) = e m (transitionMap I M h x))
+      _root_.AdicCompletion.transitionMap J N h (e n x) = e m (_root_.AdicCompletion.transitionMap I M h x))
     (x : AdicCompletion I M) (n : ℕ) :
     (linearEquivOfQuotientEquiv I J e he x).val n = e n (x.val n) :=
   rfl
@@ -165,7 +167,7 @@ theorem val_linearEquivOfQuotientEquiv
 theorem eq_linearEquivOfQuotientEquiv_of_val
     (e : ∀ n : ℕ, (M ⧸ (I ^ n • ⊤ : Submodule R M)) ≃ₗ[R] (N ⧸ (J ^ n • ⊤ : Submodule R N)))
     (he : ∀ {m n : ℕ} (h : m ≤ n) (x : M ⧸ (I ^ n • ⊤ : Submodule R M)),
-      transitionMap J N h (e n x) = e m (transitionMap I M h x))
+      _root_.AdicCompletion.transitionMap J N h (e n x) = e m (_root_.AdicCompletion.transitionMap I M h x))
     (F : AdicCompletion I M → AdicCompletion J N)
     (hF : ∀ (n : ℕ) (x : AdicCompletion I M), (F x).val n = e n (x.val n))
     (x : AdicCompletion I M) :
@@ -177,3 +179,4 @@ end OneRing
 end AdicCompletion
 
 end
+end Stacks

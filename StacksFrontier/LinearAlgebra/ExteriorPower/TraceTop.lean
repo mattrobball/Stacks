@@ -13,9 +13,11 @@ For a square matrix `A` of size `n` over a commutative ring `R`, the trace of th
 
 @[expose] public section
 
+namespace Stacks
 open Module
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 /-- The trace of the `n`-th exterior power of the endomorphism of `Rⁿ` given by an `n × n`
 matrix `A` is the determinant of `A`. -/
@@ -29,8 +31,8 @@ theorem trace_map_toLin'_eq_det {R : Type*} [CommRing R] {n : ℕ}
   have hs : ∀ t : Set.powersetCard (Fin n) n, t = s := fun t =>
     Subtype.ext (Finset.eq_univ_of_card _ (by simp [Set.powersetCard.mem_iff.1 t.prop]))
   rw [Fintype.sum_eq_single s (fun t ht => (ht (hs t)).elim), Matrix.diag_apply,
-    LinearMap.toMatrix_apply, basis_repr_apply, basis_apply, ιMulti_family, map_apply_ιMulti,
-    ιMultiDual_apply_ιMulti]
+    LinearMap.toMatrix_apply, exteriorPower.basis_repr_apply, exteriorPower.basis_apply, exteriorPower.ιMulti_family, exteriorPower.map_apply_ιMulti,
+    exteriorPower.ιMultiDual_apply_ιMulti]
   let e : Fin n ≃ Fin n := Equiv.ofBijective _
     ((Set.powersetCard.ofFinEmbEquiv.symm s).injective.bijective_of_finite)
   have hmat : (Matrix.of fun i j => b.coord (Set.powersetCard.ofFinEmbEquiv.symm s j)
@@ -41,3 +43,4 @@ theorem trace_map_toLin'_eq_det {R : Type*} [CommRing R] {n : ℕ}
   rw [hmat, Matrix.det_transpose, Matrix.det_submatrix_equiv_self]
 
 end exteriorPower
+end Stacks

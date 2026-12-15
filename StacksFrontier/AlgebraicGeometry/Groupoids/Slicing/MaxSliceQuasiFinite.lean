@@ -51,17 +51,19 @@ properties from it.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism locally of finite type is quasi-finite at a point whose fibre has local dimension
 at most zero there: local dimensions are nonnegative, so the bound makes the dimension zero. -/
 @[stacks 0397 "a zero-dimensional fibre point is a quasi-finite point"]
-public theorem quasiFiniteAt_of_fiberDimensionAt_le_zero {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] (x : X)
+public theorem quasiFiniteAt_of_fiberDimensionAt_le_zero {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hx : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ 0) :
     f.QuasiFiniteAt x :=
   ((quasiFiniteAt_iff_fiberDimensionAt_eq_zero f x).mpr
@@ -70,20 +72,20 @@ public theorem quasiFiniteAt_of_fiberDimensionAt_le_zero {X S : Scheme.{u}}
 /-- A morphism locally of finite type of relative dimension at most zero is locally
 quasi-finite. -/
 @[stacks 0397 "relative dimension at most zero implies locally quasi-finite"]
-public theorem locallyQuasiFinite_of_relativeDimensionLE_zero {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] (hf : RelativeDimensionLE f 0) :
-    LocallyQuasiFinite f := by
-  rw [← Scheme.Hom.quasiFiniteLocus_eq_top_iff]
+public theorem locallyQuasiFinite_of_relativeDimensionLE_zero {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (hf : RelativeDimensionLE f 0) :
+    AlgebraicGeometry.LocallyQuasiFinite f := by
+  rw [← AlgebraicGeometry.Scheme.Hom.quasiFiniteLocus_eq_top_iff]
   refine top_le_iff.mp fun x _ => ?_
-  rw [Scheme.Hom.mem_quasiFiniteLocus]
+  rw [AlgebraicGeometry.Scheme.Hom.mem_quasiFiniteLocus]
   exact quasiFiniteAt_of_fiberDimensionAt_le_zero f x (by simpa using hf x)
 
 /-- A property of morphisms of schemes which respects isomorphisms and holds for the morphism
 `h : U' ×_{g, U, t} R ⟶ U` formed with the fibre product of schemes also holds for the one
 formed with the fibre product in `Over S`, the two being canonically isomorphic. -/
-private lemma slice_sourceMap_mem {P : MorphismProperty Scheme.{u}}
+private lemma slice_sourceMap_mem {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     [P.IsStableUnderBaseChange]
-    {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Scheme.{u}} (g : U' ⟶ G.objects.left)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {U' : AlgebraicGeometry.Scheme.{u}} (g : U' ⟶ G.objects.left)
     (hP : P (pullback.snd g G.target.left ≫ G.source.left)) :
     P ((pullback.snd (Over.homMk g : Over.mk (g ≫ G.objects.hom) ⟶ G.objects)
       G.target ≫ G.source).left) := by
@@ -95,9 +97,9 @@ private lemma slice_sourceMap_mem {P : MorphismProperty Scheme.{u}}
 /-- A property stable under base change which holds for `h : U' ×_{g, U, t} R ⟶ U` formed in
 `Over S` holds for `h` formed with schemes and for the source and target maps of the restricted
 groupoid. -/
-private lemma slice_mem_of_over {P : MorphismProperty Scheme.{u}}
+private lemma slice_mem_of_over {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     [P.IsStableUnderBaseChange]
-    {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects)
     (hP : P ((pullback.snd g G.target ≫ G.source).left)) :
     P (pullback.snd g.left G.target.left ≫ G.source.left) ∧
       P (GroupoidScheme.restrict G (Over.homMk g.left : Over.mk (g.left ≫ G.objects.hom) ⟶
@@ -118,39 +120,40 @@ presentation, for which `h : U' ×_{g, U, t} R ⟶ U` and the source and target 
 restricted groupoid are flat, locally of finite presentation and locally quasi-finite. -/
 @[stacks 04N0 "conclusions (1)-(5) with the fibre products of schemes: `g` an affine immersion \
 locally of finite presentation, `h`, `s'`, `t'` flat, locally finitely presented, quasi-finite"]
-public theorem exists_affine_slice_locallyQuasiFinite {S : Scheme.{u}}
+public theorem exists_affine_slice_locallyQuasiFinite {S : AlgebraicGeometry.Scheme.{u}}
     (G : GroupoidScheme S) (u : G.objects.left)
     (hu : AlgebraicGeometry.IsFiniteTypePoint u)
-    [LocallyOfFinitePresentation G.source.left]
-    [LocallyOfFinitePresentation G.target.left]
-    (hs : ∃ hf : ∀ y : G.objects.left, IsLocallyNoetherian (G.source.left.fiber y),
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.source.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.target.left]
+    (hs : ∃ hf : ∀ y : G.objects.left, AlgebraicGeometry.IsLocallyNoetherian (G.source.left.fiber y),
       Scheme.Hom.IsCohenMacaulay G.source.left hf)
-    (ht : ∃ hf : ∀ y : G.objects.left, IsLocallyNoetherian (G.target.left.fiber y),
+    (ht : ∃ hf : ∀ y : G.objects.left, AlgebraicGeometry.IsLocallyNoetherian (G.target.left.fiber y),
       Scheme.Hom.IsCohenMacaulay G.target.left hf)
-    [LocallyQuasiFinite (stabilizer G).hom] :
-    ∃ (U' : Scheme.{u}) (g : U' ⟶ G.objects.left) (u' : U'),
-      g u' = u ∧ IsAffine U' ∧ IsImmersion g ∧ LocallyOfFinitePresentation g ∧
-      Flat (pullback.snd g G.target.left ≫ G.source.left) ∧
-      LocallyOfFinitePresentation (pullback.snd g G.target.left ≫ G.source.left) ∧
-      LocallyQuasiFinite (pullback.snd g G.target.left ≫ G.source.left) ∧
-      Flat (GroupoidScheme.restrict G
+    [AlgebraicGeometry.LocallyQuasiFinite (stabilizer G).hom] :
+    ∃ (U' : AlgebraicGeometry.Scheme.{u}) (g : U' ⟶ G.objects.left) (u' : U'),
+      g u' = u ∧ AlgebraicGeometry.IsAffine U' ∧ AlgebraicGeometry.IsImmersion g ∧ AlgebraicGeometry.LocallyOfFinitePresentation g ∧
+      AlgebraicGeometry.Flat (pullback.snd g G.target.left ≫ G.source.left) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd g G.target.left ≫ G.source.left) ∧
+      AlgebraicGeometry.LocallyQuasiFinite (pullback.snd g G.target.left ≫ G.source.left) ∧
+      AlgebraicGeometry.Flat (GroupoidScheme.restrict G
         (Over.homMk g : Over.mk (g ≫ G.objects.hom) ⟶ G.objects)).groupoid.source.left ∧
-      LocallyOfFinitePresentation (GroupoidScheme.restrict G
+      AlgebraicGeometry.LocallyOfFinitePresentation (GroupoidScheme.restrict G
         (Over.homMk g : Over.mk (g ≫ G.objects.hom) ⟶ G.objects)).groupoid.source.left ∧
-      LocallyQuasiFinite (GroupoidScheme.restrict G
+      AlgebraicGeometry.LocallyQuasiFinite (GroupoidScheme.restrict G
         (Over.homMk g : Over.mk (g ≫ G.objects.hom) ⟶ G.objects)).groupoid.source.left ∧
-      Flat (GroupoidScheme.restrict G
+      AlgebraicGeometry.Flat (GroupoidScheme.restrict G
         (Over.homMk g : Over.mk (g ≫ G.objects.hom) ⟶ G.objects)).groupoid.target.left ∧
-      LocallyOfFinitePresentation (GroupoidScheme.restrict G
+      AlgebraicGeometry.LocallyOfFinitePresentation (GroupoidScheme.restrict G
         (Over.homMk g : Over.mk (g ≫ G.objects.hom) ⟶ G.objects)).groupoid.target.left ∧
-      LocallyQuasiFinite (GroupoidScheme.restrict G
+      AlgebraicGeometry.LocallyQuasiFinite (GroupoidScheme.restrict G
         (Over.homMk g : Over.mk (g ≫ G.objects.hom) ⟶ G.objects)).groupoid.target.left := by
   obtain ⟨U', g, u', hgu, hAffine, hImm, hgLFP, ⟨hflatO, hlfpO, hqfO⟩, -, -⟩ :=
     exists_affine_slice_locallyQuasiFinite_of_isFiniteTypePoint G u hu hs ht
-  obtain ⟨hflat, hflatS, hflatT⟩ := slice_mem_of_over (P := @Flat) G g hflatO
-  obtain ⟨hfp, hfpS, hfpT⟩ := slice_mem_of_over (P := @LocallyOfFinitePresentation) G g hlfpO
-  obtain ⟨hqf, hqfS, hqfT⟩ := slice_mem_of_over (P := @LocallyQuasiFinite) G g hqfO
+  obtain ⟨hflat, hflatS, hflatT⟩ := slice_mem_of_over (P := @AlgebraicGeometry.Flat) G g hflatO
+  obtain ⟨hfp, hfpS, hfpT⟩ := slice_mem_of_over (P := @AlgebraicGeometry.LocallyOfFinitePresentation) G g hlfpO
+  obtain ⟨hqf, hqfS, hqfT⟩ := slice_mem_of_over (P := @AlgebraicGeometry.LocallyQuasiFinite) G g hqfO
   exact ⟨U'.left, g.left, u', hgu, hAffine, hImm, hgLFP, hflat, hfp, hqf, hflatS, hfpS, hqfS,
     hflatT, hfpT, hqfT⟩
 
 end AlgebraicGeometry
+end Stacks

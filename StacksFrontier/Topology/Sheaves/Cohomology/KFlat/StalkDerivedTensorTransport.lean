@@ -98,7 +98,7 @@ seated for exactly this purpose.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace MonoidalCategory Opposite
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe u
 

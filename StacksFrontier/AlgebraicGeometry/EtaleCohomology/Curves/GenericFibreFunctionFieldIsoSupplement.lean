@@ -65,8 +65,8 @@ variable {X V : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.
 comparison to the function field is a bijection of rings, so it carries the inverse of a given
 invertible rational function to an inverse of the section produced for it. -/
 theorem exists_units_genericFibreToFunctionField_eq (c : (↥V.functionField)ˣ) :
-    ∃ a : (Γ(pullback g (genericPointInclusion X), ⊤))ˣ,
-      genericFibreToFunctionField g (a : Γ(pullback g (genericPointInclusion X), ⊤)) = c := by
+    ∃ a : (Γ(Limits.pullback g (genericPointInclusion X), ⊤))ˣ,
+      genericFibreToFunctionField g (a : Γ(Limits.pullback g (genericPointInclusion X), ⊤)) = c := by
   obtain ⟨a, ha⟩ := surjective_genericFibreToFunctionField g (c : ↥V.functionField)
   obtain ⟨b, hb⟩ := surjective_genericFibreToFunctionField g ((c⁻¹ : (↥V.functionField)ˣ) :
     ↥V.functionField)

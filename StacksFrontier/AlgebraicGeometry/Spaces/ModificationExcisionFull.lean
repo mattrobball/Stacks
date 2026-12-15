@@ -63,15 +63,17 @@ give.
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Separation over a subfunctor -/
 
@@ -140,7 +142,7 @@ modifications of `W`. -/
 theorem full_baseChangeFunctor_of_diagonalComplement (f : V ⟶ W') (T : Subfunctor W'.obj)
     (hT : IsClosedSubspace B S hS T) (hfT : IsIso (T.fromPreimage f.hom))
     (hf : IsEtale B S hS f.hom)
-    (C : Subfunctor (pullback f.hom f.hom))
+    (C : Subfunctor (Limits.pullback f.hom f.hom))
     (hC : C ≤ (openComplement B S hS T).preimage (pullback.fst f.hom f.hom ≫ f.hom))
     (hcov : (C ⊔ Subfunctor.range (pullback.diagonal f.hom)).sheafify
       (BigFppfOver.topology B S hS) = ⊤) :
@@ -158,7 +160,7 @@ theorem full_baseChangeFunctor_of_diagonalComplement (f : V ⟶ W') (T : Subfunc
     isIso_fromPreimage_of_isIso_pullback_snd g' W₀ X'.property.2
   -- Read the given morphism as a morphism of the fibre products, with that syntactic type.
   obtain ⟨βleft, hβleft⟩ :
-      ∃ b : pullback g f.hom ⟶ pullback g' f.hom, b = β.hom.left := ⟨β.hom.left, rfl⟩
+      ∃ b : Limits.pullback g f.hom ⟶ Limits.pullback g' f.hom, b = β.hom.left := ⟨β.hom.left, rfl⟩
   have hβw : βleft ≫ pullback.snd g' f.hom = pullback.snd g f.hom := by
     rw [hβleft]; exact Over.w β.hom
   -- The two members of the glueing family.
@@ -178,11 +180,11 @@ theorem full_baseChangeFunctor_of_diagonalComplement (f : V ⟶ W') (T : Subfunc
   have htrue_app : ∀ (A : (BigFppfOver B S hS)ᵒᵖ) (x : (W₀.preimage g).toFunctor.obj A),
       g'.app A (φtrue.app A x) = g.app A x.val := fun A x =>
     ConcreteCategory.congr_hom (NatTrans.congr_app htrue_w A) x
-  have hfalse_app : ∀ (A : (BigFppfOver B S hS)ᵒᵖ) (x : (pullback g f.hom).obj A),
+  have hfalse_app : ∀ (A : (BigFppfOver B S hS)ᵒᵖ) (x : (Limits.pullback g f.hom).obj A),
       g'.app A (φfalse.app A x) = g.app A ((pullback.fst g f.hom).app A x) := fun A x =>
     ConcreteCategory.congr_hom (NatTrans.congr_app hfalse_w A) x
   -- Separation on the second member, from invertibility over the open complement.
-  have hsep_false : ∀ (A : (BigFppfOver B S hS)ᵒᵖ) (x y : (pullback g f.hom).obj A),
+  have hsep_false : ∀ (A : (BigFppfOver B S hS)ᵒᵖ) (x y : (Limits.pullback g f.hom).obj A),
       (pullback.fst g f.hom).app A x = (pullback.fst g f.hom).app A y →
       g.app A ((pullback.fst g f.hom).app A x) ∈ W₀.obj A →
       φfalse.app A x = φfalse.app A y := by
@@ -199,14 +201,14 @@ theorem full_baseChangeFunctor_of_diagonalComplement (f : V ⟶ W') (T : Subfunc
       IsPullback ((pullback.fst g f.hom).app A) ((pullback.snd g f.hom).app A)
         (g.app A) (f.hom.app A) := fun A =>
     (IsPullback.of_hasPullback g f.hom).map ((evaluation _ (Type u)).obj A)
-  have hXw : ∀ (A : (BigFppfOver B S hS)ᵒᵖ) (x : (pullback g f.hom).obj A),
+  have hXw : ∀ (A : (BigFppfOver B S hS)ᵒᵖ) (x : (Limits.pullback g f.hom).obj A),
       g.app A ((pullback.fst g f.hom).app A x)
         = f.hom.app A ((pullback.snd g f.hom).app A x) := by
     intro A x
     have h := ConcreteCategory.congr_hom (hXsq A).w x
     simpa only [ConcreteCategory.comp_apply, types_comp_apply] using h
   -- The hard case: one section of `X` with two lifts of its base point to `V`.
-  have hhard : ∀ (Z : BigFppfOver B S hS) (x y : (pullback g f.hom).obj (op Z)),
+  have hhard : ∀ (Z : BigFppfOver B S hS) (x y : (Limits.pullback g f.hom).obj (op Z)),
       (pullback.fst g f.hom).app (op Z) x = (pullback.fst g f.hom).app (op Z) y →
       φfalse.app (op Z) x = φfalse.app (op Z) y := by
     intro Z x y hxy
@@ -223,41 +225,41 @@ theorem full_baseChangeFunctor_of_diagonalComplement (f : V ⟶ W') (T : Subfunc
       ((C ⊔ Subfunctor.range (pullback.diagonal f.hom)).sieveOfSection s) hmem ?_
     intro Y k hk
     rw [← NatTrans.naturality_apply, ← NatTrans.naturality_apply]
-    have hfst' : (pullback.fst g f.hom).app (op Y) ((pullback g f.hom).map k.op x)
-        = (pullback.fst g f.hom).app (op Y) ((pullback g f.hom).map k.op y) := by
+    have hfst' : (pullback.fst g f.hom).app (op Y) ((Limits.pullback g f.hom).map k.op x)
+        = (pullback.fst g f.hom).app (op Y) ((Limits.pullback g f.hom).map k.op y) := by
       rw [NatTrans.naturality_apply, NatTrans.naturality_apply, hxy]
-    have hsnd' : ∀ z : (pullback g f.hom).obj (op Z),
-        (pullback.snd g f.hom).app (op Y) ((pullback g f.hom).map k.op z)
+    have hsnd' : ∀ z : (Limits.pullback g f.hom).obj (op Z),
+        (pullback.snd g f.hom).app (op Y) ((Limits.pullback g f.hom).map k.op z)
           = V.obj.map k.op ((pullback.snd g f.hom).app (op Z) z) := fun z =>
       NatTrans.naturality_apply (pullback.snd g f.hom) k.op z
-    have hsfst : (pullback.fst f.hom f.hom).app (op Y) ((pullback f.hom f.hom).map k.op s)
+    have hsfst : (pullback.fst f.hom f.hom).app (op Y) ((Limits.pullback f.hom f.hom).map k.op s)
         = V.obj.map k.op ((pullback.snd g f.hom).app (op Z) x) := by
       rw [NatTrans.naturality_apply, hs₁]
-    have hssnd : (pullback.snd f.hom f.hom).app (op Y) ((pullback f.hom f.hom).map k.op s)
+    have hssnd : (pullback.snd f.hom f.hom).app (op Y) ((Limits.pullback f.hom f.hom).map k.op s)
         = V.obj.map k.op ((pullback.snd g f.hom).app (op Z) y) := by
       rw [NatTrans.naturality_apply, hs₂]
     rcases hk with hkC | hkD
     · -- In `C`: the base point of the pair lies in the open complement.
       have hmem₀ := hC _ hkC
       change (pullback.fst f.hom f.hom ≫ f.hom).app (op Y)
-        ((pullback f.hom f.hom).map k.op s) ∈ W₀.obj (op Y) at hmem₀
+        ((Limits.pullback f.hom f.hom).map k.op s) ∈ W₀.obj (op Y) at hmem₀
       rw [NatTrans.comp_app, ConcreteCategory.comp_apply, hsfst] at hmem₀
       refine hsep_false (op Y) _ _ hfst' ?_
       rw [hXw, hsnd']
       exact hmem₀
     · -- In the range of the diagonal: the two lifts coincide, so the sections coincide.
       obtain ⟨t, ht⟩ := hkD
-      have hd : ∀ m : pullback f.hom f.hom ⟶ V.obj, pullback.diagonal f.hom ≫ m = 𝟙 _ →
-          m.app (op Y) ((pullback f.hom f.hom).map k.op s) = t := fun m hm => by
+      have hd : ∀ m : Limits.pullback f.hom f.hom ⟶ V.obj, pullback.diagonal f.hom ≫ m = 𝟙 _ →
+          m.app (op Y) ((Limits.pullback f.hom f.hom).map k.op s) = t := fun m hm => by
         rw [← ht]
         exact ConcreteCategory.congr_hom (NatTrans.congr_app hm (op Y)) t
-      have hvv : (pullback.snd g f.hom).app (op Y) ((pullback g f.hom).map k.op x)
-          = (pullback.snd g f.hom).app (op Y) ((pullback g f.hom).map k.op y) := by
+      have hvv : (pullback.snd g f.hom).app (op Y) ((Limits.pullback g f.hom).map k.op x)
+          = (pullback.snd g f.hom).app (op Y) ((Limits.pullback g f.hom).map k.op y) := by
         rw [hsnd', hsnd', ← hsfst, ← hssnd, hd _ (pullback.diagonal_fst f.hom),
           hd _ (pullback.diagonal_snd f.hom)]
       rw [Types.ext_of_isPullback (hXsq (op Y)) hfst' hvv]
   -- The two members agree where a section of `X ×_W V` and one over `W⁰` have the same image.
-  have hcross : ∀ (A : (BigFppfOver B S hS)ᵒᵖ) (x : (pullback g f.hom).obj A)
+  have hcross : ∀ (A : (BigFppfOver B S hS)ᵒᵖ) (x : (Limits.pullback g f.hom).obj A)
       (y : (W₀.preimage g).toFunctor.obj A),
       (pullback.fst g f.hom).app A x = y.val → φfalse.app A x = φtrue.app A y :=
     fun A x y hxy =>
@@ -334,3 +336,4 @@ noncomputable def fullyFaithful_baseChangeFunctor (f : V ⟶ W') (T : Subfunctor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

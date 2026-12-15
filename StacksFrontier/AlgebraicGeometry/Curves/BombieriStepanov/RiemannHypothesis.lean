@@ -38,7 +38,7 @@ namespace Stacks.BombieriStepanov
 /-- **The Riemann hypothesis for curves over finite fields, in the form of Tag 03V8.** -/
 theorem norm_curveEigenvalue_eq_sqrt {k : Type u} [Field k] [Fintype k] (pr : ℕ)
     [Fact pr.Prime] [CharP k pr] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p] [Smooth p]
-    [GeometricallyIntegral p] [IsCurve k p] (N : ℕ → ℕ)
+    [AlgebraicGeometry.GeometricallyIntegral p] [AlgebraicGeometry.IsCurve k p] (N : ℕ → ℕ)
     (hNcard : ∀ m : ℕ, m ≠ 0 → ∀ (K : Type u) [Field K] [Algebra k K] [Finite K],
       Module.finrank k K = m → Nat.card (Stacks.EtaleCohomology.fieldValuedPoints p K) = N m)
     {Λ : Type v} [CommRing Λ] {g : ℕ} (A J : Matrix (Fin (2 * g)) (Fin (2 * g)) Λ)

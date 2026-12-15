@@ -67,14 +67,14 @@ variable {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S] [AddCommGroup M
   {f : R}
 
 /-- If `f` satisfies the condition of Stacks 051U then `S_f` is flat over `R_f`. -/
-theorem IsFinitePresentationFreeAway.flat (h : IsFinitePresentationFreeAway R S M f) :
+theorem _root_.Stacks.Algebra.IsFinitePresentationFreeAway.flat (h : Stacks.Algebra.IsFinitePresentationFreeAway R S M f) :
     Module.Flat (Localization.Away f)
       (Localization (algebraMapSubmonoid S (Submonoid.powers f))) :=
   have := h.2.2.1
   Module.Flat.of_free
 
 /-- If `f` satisfies the condition of Stacks 051U then `M_f = S_f ⊗[S] M` is flat over `R_f`. -/
-theorem IsFinitePresentationFreeAway.flat_tensor (h : IsFinitePresentationFreeAway R S M f) :
+theorem _root_.Stacks.Algebra.IsFinitePresentationFreeAway.flat_tensor (h : Stacks.Algebra.IsFinitePresentationFreeAway R S M f) :
     Module.Flat (Localization.Away f)
       (Localization (algebraMapSubmonoid S (Submonoid.powers f)) ⊗[S] M) :=
   have := h.2.2.2
@@ -87,7 +87,7 @@ has a standard open neighbourhood `D(f) ⊆ U` over which both `S` and `M` becom
 This is the input that Stacks 052B globalizes; `Algebra.exists_isOpen_dense_flat` discards the
 finite presentation half of `Algebra.exists_isOpen_dense_isFinitePresentationFreeAway` and
 weakens its freeness half to flatness. -/
-theorem exists_isOpen_dense_flat [IsReduced R] [Algebra.FiniteType R S] [Module.Finite S M] :
+theorem _root_.Stacks.Algebra.exists_isOpen_dense_flat [IsReduced R] [Algebra.FiniteType R S] [Module.Finite S M] :
     ∃ U : Set (PrimeSpectrum R), IsOpen U ∧ Dense U ∧
       ∀ u ∈ U, ∃ f : R, u ∈ PrimeSpectrum.basicOpen f ∧
         (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum R)) ⊆ U ∧
@@ -96,7 +96,7 @@ theorem exists_isOpen_dense_flat [IsReduced R] [Algebra.FiniteType R S] [Module.
         Module.Flat (Localization.Away f)
           (Localization (algebraMapSubmonoid S (Submonoid.powers f)) ⊗[S] M) := by
   obtain ⟨U, hUopen, hUdense, hU⟩ :=
-    exists_isOpen_dense_isFinitePresentationFreeAway (R := R) (S := S) (M := M)
+    Stacks.Algebra.exists_isOpen_dense_isFinitePresentationFreeAway (R := R) (S := S) (M := M)
   refine ⟨U, hUopen, hUdense, fun u hu => ?_⟩
   obtain ⟨f, hfu, hfU, hf⟩ := hU u hu
   exact ⟨f, hfu, hfU, hf.flat, hf.flat_tensor⟩

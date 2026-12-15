@@ -37,13 +37,15 @@ for 0DIR in `errata.md`), where `j` is the immersion of a Chow cover into a proj
 * [Stacks Project, Tag 0DIR](https://stacks.math.columbia.edu/tag/0DIR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Specializations of an immersed closed set over a henselian pair lift.** Let `(A, I)` be a
 henselian pair, `π : P ⟶ Spec A` proper and `j : X ⟶ P` an immersion. Let `V ⊆ X` be closed,
@@ -51,8 +53,8 @@ with part `F = V ∩ (j ≫ π)⁻¹ V(I)` over the closed fibre such that `j(F)
 every point of `V` specializes to a point of `F`. Then for `t ∈ V`, every specialization `b` of
 `j t` in `P` is `j x` for a specialization `x` of `t`. -/
 theorem exists_specializes_eq_of_henselianPair (A : Type u) [CommRing A] (I : Ideal A)
-    (hI : HenselianPair A I) {P X : Scheme.{u}} (π : P ⟶ Spec (.of A)) [IsProper π]
-    (j : X ⟶ P) [IsImmersion j] {V : Set X} (hV : IsClosed V)
+    (hI : HenselianPair A I) {P X : AlgebraicGeometry.Scheme.{u}} (π : P ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper π]
+    (j : X ⟶ P) [AlgebraicGeometry.IsImmersion j] {V : Set X} (hV : IsClosed V)
     (hF : IsClosed (j '' (V ∩ (j ≫ π) ⁻¹' PrimeSpectrum.zeroLocus (I : Set A))))
     (hspec : ∀ t ∈ V, ∃ v ∈ V ∩ (j ≫ π) ⁻¹' PrimeSpectrum.zeroLocus (I : Set A), t ⤳ v)
     {t : X} (ht : t ∈ V) {b : P} (hb : j t ⤳ b) : ∃ x, t ⤳ x ∧ j x = b := by
@@ -108,8 +110,8 @@ point of `V` specializes to a point of `F`, then `j(V)` is closed in `P`: the qu
 `ι ≫ j` lifts specializations (`AlgebraicGeometry.exists_specializes_eq_of_henselianPair`),
 hence is closed (Stacks 01K9). -/
 theorem isClosed_range_comp_of_henselianPair (A : Type u) [CommRing A] (I : Ideal A)
-    (hI : HenselianPair A I) {P X Y : Scheme.{u}} (π : P ⟶ Spec (.of A)) [IsProper π]
-    (j : X ⟶ P) [IsImmersion j] [QuasiCompact j] (ι : Y ⟶ X) [IsClosedImmersion ι]
+    (hI : HenselianPair A I) {P X Y : AlgebraicGeometry.Scheme.{u}} (π : P ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper π]
+    (j : X ⟶ P) [AlgebraicGeometry.IsImmersion j] [AlgebraicGeometry.QuasiCompact j] (ι : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion ι]
     (hF : IsClosed (j '' (Set.range ι ∩ (j ≫ π) ⁻¹' PrimeSpectrum.zeroLocus (I : Set A))))
     (hspec : ∀ t ∈ Set.range ι,
       ∃ v ∈ Set.range ι ∩ (j ≫ π) ⁻¹' PrimeSpectrum.zeroLocus (I : Set A), t ⤳ v) :
@@ -121,8 +123,9 @@ theorem isClosed_range_comp_of_henselianPair (A : Type u) [CommRing A] (I : Idea
     obtain ⟨y', rfl⟩ := ι.isClosedEmbedding.isClosed_range.stableUnderSpecialization hyx
       (Set.mem_range_self y)
     exact ⟨y', ι.isClosedEmbedding.isEmbedding.specializes_iff.1 hyx, hxb⟩
-  exact ((isClosedMap_iff_specializingMap (ι ≫ j)).2 hsp).isClosed_range
+  exact ((AlgebraicGeometry.isClosedMap_iff_specializingMap (ι ≫ j)).2 hsp).isClosed_range
 
 end AlgebraicGeometry
 
 end
+end Stacks

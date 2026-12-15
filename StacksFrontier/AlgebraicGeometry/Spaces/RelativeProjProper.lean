@@ -104,20 +104,20 @@ namespace AlgebraicGeometry.Space
 
 section Main
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- For a morphism `π : P ⟶ X` of algebraic spaces presented on a surjective étale chart as the
 relative Proj of a situation `t`, if the degree-zero part of `t` is a finite type module over the
 structure sheaf and `t` is of finite type over its degree-zero part, then `π` is proper. -/
-theorem isProper_relativeProj {X P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hP : IsAlgebraicSpace B S hS P) (hX : IsAlgebraicSpace B S hS X) (π : P ⟶ X)
-    {t : Stacks.RelativeProj.Situation.{u}} (d : RelativeProjChart B S hS π t)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isProper_relativeProj {X P : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hP : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS P) (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (π : P ⟶ X)
+    {t : Stacks.RelativeProj.Situation.{u}} (d : Stacks.AlgebraicGeometry.Space.RelativeProjChart B S hS π t)
     (hzero : t.IsDegreeZeroFiniteType) (hft : t.IsFiniteTypeOverDegreeZero) :
-    IsProper B S hS π :=
-  ⟨isSeparated_relativeProj B S hS hP π d,
-    isFiniteType_relativeProj B S hS hP hX π d
+    Stacks.AlgebraicGeometry.Space.IsProper B S hS π :=
+  ⟨Stacks.AlgebraicGeometry.Space.isSeparated_relativeProj B S hS hP π d,
+    Stacks.AlgebraicGeometry.Space.isFiniteType_relativeProj B S hS hP hX π d
       (t.isFiniteType_of_isDegreeZeroFiniteType hzero hft),
-    universallyClosed_relativeProj B S hS hX π d
+    Stacks.AlgebraicGeometry.Space.universallyClosed_relativeProj B S hS hX π d
       (t.isIntegralInDegreeZero_of_isDegreeZeroFiniteType hzero) hft⟩
 
 /-- The properness assertion of Stacks 084I read under the second of its two equivalent
@@ -125,14 +125,14 @@ conditions: the degree-zero part is a finite type module over the structure shea
 algebra is of finite type over the structure sheaf. The two conditions are interchanged by
 `Stacks.RelativeProj.Situation.properFiniteType_tfae`, the equivalence assertion of the same
 tag. -/
-theorem isProper_relativeProj_of_isFiniteTypeOverBase
-    {X P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hP : IsAlgebraicSpace B S hS P) (hX : IsAlgebraicSpace B S hS X) (π : P ⟶ X)
-    {t : Stacks.RelativeProj.Situation.{u}} (d : RelativeProjChart B S hS π t)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isProper_relativeProj_of_isFiniteTypeOverBase
+    {X P : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hP : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS P) (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (π : P ⟶ X)
+    {t : Stacks.RelativeProj.Situation.{u}} (d : Stacks.AlgebraicGeometry.Space.RelativeProjChart B S hS π t)
     (hzero : t.IsDegreeZeroFiniteType) (hft : t.IsFiniteTypeOverBase) :
-    IsProper B S hS π := by
+    Stacks.AlgebraicGeometry.Space.IsProper B S hS π := by
   have hiff := (Stacks.RelativeProj.Situation.properFiniteType_tfae t).out 2 1
-  exact isProper_relativeProj B S hS hP hX π d hzero (hiff.mp ⟨hzero, hft⟩).2
+  exact Stacks.AlgebraicGeometry.Space.isProper_relativeProj B S hS hP hX π d hzero (hiff.mp ⟨hzero, hft⟩).2
 
 end Main
 

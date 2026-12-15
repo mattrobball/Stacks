@@ -19,22 +19,24 @@ adjoints, its direct image is then `AlgebraicGeometry.Stack.moduleDirectImage`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
 attribute [local instance] hasSheafCompose_forget_ringCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : Type v} [Category.{w} X] {Y : Type v'} [Category.{w'} Y]
   (p : X ⥤ BigFppfOver B S hS) (q : Y ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-  (F : X ⥤ Y) (hF : p.IsFibredOneMorphism q F) (τ : SiteKind)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+  (F : X ⥤ Y) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F)) (τ : SiteKind)
   [∀ (G : Xᵒᵖ ⥤ Type u), F.op.HasPointwiseRightKanExtension G]
 
 variable [(associatedRingedTopos B S hS p hp τ).J.HasSheafCompose (forget AddCommGrpCat.{u})]
@@ -143,3 +145,4 @@ def pushforwardModulesIsoModuleDirectImage :
       (B.baseTopology τ) (B.baseTopology_le_topology τ))
 
 end AlgebraicGeometry.FibredSite
+end Stacks

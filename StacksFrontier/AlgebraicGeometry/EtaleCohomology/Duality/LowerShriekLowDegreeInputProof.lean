@@ -64,7 +64,7 @@ theorem lowerShriekLowDegreeInput : LowerShriekLowDegreeInput ℓ k := by
   have : NeZero ℓ := ⟨hp.ne_zero⟩
   have : Smooth q := SmoothOfRelativeDimension.smooth e q
   have : IsLocallyNoetherian S := LocallyOfFiniteType.isLocallyNoetherian q
-  have : IsNoetherian S := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian S := ⟨⟩
   obtain ⟨Xbar, Z, j, fbar, i, hj, hjf, hsm, hproj, hgi, hi, -, hrange, hfin, het, hsurj⟩ :=
     hf.exists_compactification
   have := hj
@@ -74,7 +74,7 @@ theorem lowerShriekLowDegreeInput : LowerShriekLowDegreeInput ℓ k := by
   have := hfin
   have := het
   have := hsurj
-  have : IsProper fbar := isProper_of_isProjectiveMorphism fbar hproj
+  have : IsProper fbar := AlgebraicGeometry.isProper_of_isProjectiveMorphism fbar hproj
   have : Smooth fbar := SmoothOfRelativeDimension.smooth 1 fbar
   have : GeometricallyConnected fbar :=
     TopTrace.geometricallyConnected_of_geometricallyIrreducible fbar
@@ -84,14 +84,14 @@ theorem lowerShriekLowDegreeInput : LowerShriekLowDegreeInput ℓ k := by
     have : CompactSpace Xbar := ⟨by
       simpa using QuasiCompact.isCompact_preimage (f := fbar) Set.univ isOpen_univ isCompact_univ⟩
     have : IsLocallyNoetherian Xbar := LocallyOfFiniteType.isLocallyNoetherian fbar
-    have : IsNoetherian Xbar := ⟨⟩
+    have : AlgebraicGeometry.IsNoetherian Xbar := ⟨⟩
     have : TopologicalSpace.NoetherianSpace U := j.isOpenEmbedding.isInducing.noetherianSpace
     rw [← hjf]
     infer_instance
   have hij : Set.range j.base = (Set.range i.base)ᶜ := by rw [hrange, compl_compl]
   have hℓS : IsUnit ((ℓ : ℕ) : Γ(S, ⊤)) := isUnit_natCast_sections k q hℓ
   have hdim : ∀ s : S, topologicalKrullDim (fbar.fiber s) ≤ 1 := fun s =>
-    topologicalKrullDim_fiber_le_of_smoothOfRelativeDimension 1 fbar s
+    AlgebraicGeometry.topologicalKrullDim_fiber_le_of_smoothOfRelativeDimension 1 fbar s
   have hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod ℓ) S.smallEtaleTopology
       (unitSheaf (X := S) ℓ) := by
     have : Finite (ULift.{u + 1} (ZMod ℓ)) := inferInstance

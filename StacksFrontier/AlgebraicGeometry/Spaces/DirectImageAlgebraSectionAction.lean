@@ -45,7 +45,7 @@ That is, `c` is already surjective on the part of `Coext ℱ` cut out by the sec
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.instEssentiallySmallSmallEtaleRingedSite
+attribute [local instance] Stacks.AlgebraicGeometry.Space.instEssentiallySmallSmallEtaleRingedSite
 
 @[expose] public noncomputable section
 
@@ -97,192 +97,192 @@ theorem Stacks.SheafOfModules.InternalHom.sliceEquivSectionEquiv_symm_app_overId
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {Y X U : AlgebraicSpaces B S hS} (π : Y ⟶ X) (g : U ⟶ X) (hg : IsEtale B S hS g.hom)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {Y X U : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (π : Y ⟶ X) (g : U ⟶ X) (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS g.hom)
 
 /-- `𝒜 = π_*𝒪_Y` as an `𝒪_X`-module, in the spelling of restriction of scalars of the free
 rank-one `𝒜`-module.  It is `AlgebraicGeometry.Space.pushforwardStructureModule` on the nose
 (`AlgebraicGeometry.Space.restrictScalars_unit_structureRingSheafDirectImage`). -/
-abbrev directImageAlgebraUnitModule : Modules.{u, u} B S hS X.obj X.property :=
-  (directImageAlgebraRestrictScalars B S hS π).obj
-    (SheafOfModules.unit (structureRingSheafDirectImage B S hS π))
+abbrev _root_.Stacks.AlgebraicGeometry.Space.directImageAlgebraUnitModule : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property :=
+  (Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π).obj
+    (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS π))
 
-variable (ε : SheafOfModules.unit (structureRingSheaf B S hS U) ⟶
-      (etaleModulePullback B S hS g hg).obj (directImageAlgebraUnitModule B S hS π))
+variable (ε : SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U) ⟶
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).obj (Stacks.AlgebraicGeometry.Space.directImageAlgebraUnitModule B S hS π))
 
 /-- The value `ε(1)` of the global section `ε` over an étale chart `T` of `U`, as a section of
 `𝒜 = π_*𝒪_Y` over the composite chart of `X`. -/
-abbrev etaleSectionValue (T : (SmallEtale B S hS U.obj)ᵒᵖ) :
-    (structureRingSheafDirectImage B S hS π).obj.obj
-      (op ((smallEtalePostcomp B S hS g hg).obj T.unop)) :=
-  (ε.val.app T).hom (show (structureRingSheaf B S hS U).obj.obj T from 1)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.etaleSectionValue (T : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS U.obj)ᵒᵖ) :
+    (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS π).obj.obj
+      (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS g hg).obj T.unop)) :=
+  (ε.val.app T).hom (show (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U).obj.obj T from 1)
 
 /-- The values `ε(1)` are compatible with restriction along morphisms of étale charts of `U`. -/
-theorem etaleSectionValue_map {T T' : (SmallEtale B S hS U.obj)ᵒᵖ} (f : T ⟶ T') :
-    ((structureRingSheafDirectImage B S hS π).obj.map
-        ((smallEtalePostcomp B S hS g hg).map f.unop).op).hom
-      (etaleSectionValue B S hS π g hg ε T) = etaleSectionValue B S hS π g hg ε T' := by
-  have h := congrArg (fun φ => φ.hom (show (structureRingSheaf B S hS U).obj.obj T from 1))
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleSectionValue_map {T T' : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS U.obj)ᵒᵖ} (f : T ⟶ T') :
+    ((Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS π).obj.map
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS g hg).map f.unop).op).hom
+      (Stacks.AlgebraicGeometry.Space.etaleSectionValue B S hS π g hg ε T) = Stacks.AlgebraicGeometry.Space.etaleSectionValue B S hS π g hg ε T' := by
+  have h := congrArg (fun φ => φ.hom (show (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U).obj.obj T from 1))
     (ε.val.naturality f)
-  have h1 : ((SheafOfModules.unit (structureRingSheaf B S hS U)).val.map f).hom
-      (show (structureRingSheaf B S hS U).obj.obj T from 1) =
-        (show (structureRingSheaf B S hS U).obj.obj T' from 1) :=
-    map_one ((structureRingSheaf B S hS U).obj.map f).hom
-  change (ε.val.app T').hom (((SheafOfModules.unit (structureRingSheaf B S hS U)).val.map f).hom
-      (show (structureRingSheaf B S hS U).obj.obj T from 1)) =
-    (((etaleModulePullback B S hS g hg).obj (directImageAlgebraUnitModule B S hS π)).val.map f).hom
-      ((ε.val.app T).hom (show (structureRingSheaf B S hS U).obj.obj T from 1)) at h
+  have h1 : ((SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U)).val.map f).hom
+      (show (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U).obj.obj T from 1) =
+        (show (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U).obj.obj T' from 1) :=
+    map_one ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U).obj.map f).hom
+  change (ε.val.app T').hom (((SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U)).val.map f).hom
+      (show (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U).obj.obj T from 1)) =
+    (((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).obj (Stacks.AlgebraicGeometry.Space.directImageAlgebraUnitModule B S hS π)).val.map f).hom
+      ((ε.val.app T).hom (show (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U).obj.obj T from 1)) at h
   rw [h1] at h
   exact h.symm
 
-variable (M : SheafOfModules.{u} (structureRingSheafDirectImage B S hS π))
+variable (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS π))
 
 /-- **Multiplication by the section `ε(1)`** on the restriction to `U` of an `𝒜`-module, as an
 endomorphism of `𝒪_U`-modules. -/
-def etaleSectionAction :
-    (etaleModulePullback B S hS g hg).obj ((directImageAlgebraRestrictScalars B S hS π).obj M) ⟶
-      (etaleModulePullback B S hS g hg).obj ((directImageAlgebraRestrictScalars B S hS π).obj M) :=
-  Stacks.SheafOfModules.pushforwardSectionAction (J := SmallEtale.topology B S hS U.obj)
-    (K := SmallEtale.topology B S hS X.obj)
-    (𝒮 := Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS U.obj U.property).O)
-    (ℛ := structureRingSheaf B S hS X) (𝒜 := structureRingSheafDirectImage B S hS π)
-    (smallEtalePostcomp B S hS g hg)
-    (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS U.obj U.property).O))
-    (structureSharp B S hS π) (mul_comm_structureRingSheafDirectImage B S hS π)
-    (etaleSectionValue B S hS π g hg ε) (etaleSectionValue_map B S hS π g hg ε) M
+def _root_.Stacks.AlgebraicGeometry.Space.etaleSectionAction :
+    (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).obj ((Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π).obj M) ⟶
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).obj ((Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π).obj M) :=
+  Stacks.SheafOfModules.pushforwardSectionAction (J := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)
+    (K := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+    (𝒮 := Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS U.obj U.property).O)
+    (ℛ := Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) (𝒜 := Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS π)
+    (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS g hg)
+    (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS U.obj U.property).O))
+    (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π) (Stacks.AlgebraicGeometry.Space.mul_comm_structureRingSheafDirectImage B S hS π)
+    (Stacks.AlgebraicGeometry.Space.etaleSectionValue B S hS π g hg ε) (Stacks.AlgebraicGeometry.Space.etaleSectionValue_map B S hS π g hg ε) M
 
 /-- On sections over an étale chart `T` of `U`, `μ_ε` is multiplication by `ε(1)`. -/
-theorem etaleSectionAction_app_apply (T : (SmallEtale B S hS U.obj)ᵒᵖ)
-    (m : M.val.obj (op ((smallEtalePostcomp B S hS g hg).obj T.unop))) :
-    ((etaleSectionAction B S hS π g hg ε M).val.app T).hom m =
-      (etaleSectionValue B S hS π g hg ε T • m :
-        M.val.obj (op ((smallEtalePostcomp B S hS g hg).obj T.unop))) := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleSectionAction_app_apply (T : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS U.obj)ᵒᵖ)
+    (m : M.val.obj (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS g hg).obj T.unop))) :
+    ((Stacks.AlgebraicGeometry.Space.etaleSectionAction B S hS π g hg ε M).val.app T).hom m =
+      (Stacks.AlgebraicGeometry.Space.etaleSectionValue B S hS π g hg ε T • m :
+        M.val.obj (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS g hg).obj T.unop))) := rfl
 
 variable {M} in
 /-- **`μ_ε` is natural** along morphisms of `𝒜`-modules. -/
-theorem etaleSectionAction_naturality
-    {M' : SheafOfModules.{u} (structureRingSheafDirectImage B S hS π)} (φ : M ⟶ M') :
-    (etaleModulePullback B S hS g hg).map ((directImageAlgebraRestrictScalars B S hS π).map φ) ≫
-        etaleSectionAction B S hS π g hg ε M' =
-      etaleSectionAction B S hS π g hg ε M ≫
-        (etaleModulePullback B S hS g hg).map
-          ((directImageAlgebraRestrictScalars B S hS π).map φ) :=
-  Stacks.SheafOfModules.pushforwardSectionAction_naturality (J := SmallEtale.topology B S hS U.obj)
-    (K := SmallEtale.topology B S hS X.obj)
-    (𝒮 := Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS U.obj U.property).O)
-    (ℛ := structureRingSheaf B S hS X) (𝒜 := structureRingSheafDirectImage B S hS π)
-    (smallEtalePostcomp B S hS g hg)
-    (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS U.obj U.property).O))
-    (structureSharp B S hS π) (mul_comm_structureRingSheafDirectImage B S hS π)
-    (etaleSectionValue B S hS π g hg ε) (etaleSectionValue_map B S hS π g hg ε) φ
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleSectionAction_naturality
+    {M' : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS π)} (φ : M ⟶ M') :
+    (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).map ((Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π).map φ) ≫
+        Stacks.AlgebraicGeometry.Space.etaleSectionAction B S hS π g hg ε M' =
+      Stacks.AlgebraicGeometry.Space.etaleSectionAction B S hS π g hg ε M ≫
+        (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).map
+          ((Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π).map φ) :=
+  Stacks.SheafOfModules.pushforwardSectionAction_naturality (J := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)
+    (K := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+    (𝒮 := Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS U.obj U.property).O)
+    (ℛ := Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) (𝒜 := Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS π)
+    (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS g hg)
+    (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS U.obj U.property).O))
+    (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π) (Stacks.AlgebraicGeometry.Space.mul_comm_structureRingSheafDirectImage B S hS π)
+    (Stacks.AlgebraicGeometry.Space.etaleSectionValue B S hS π g hg ε) (Stacks.AlgebraicGeometry.Space.etaleSectionValue_map B S hS π g hg ε) φ
 
 /-! ### The sectionwise model of the coextension, and the counit -/
 
-variable (F : Modules.{u, u} B S hS X.obj X.property)
+variable (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
 
 /-- **The sectionwise model `𝓗om_{𝒪_X}(π_*𝒪_Y, ℱ)` of the coextension of scalars along `π♯`**,
 as a `π_*𝒪_Y`-module with sections in the universe of the schemes: an instance of
 `AlgebraicGeometry.RingedSite.coextensionModel`. -/
-abbrev directImageCoextensionModel : SheafOfModules.{u} (structureRingSheafDirectImage B S hS π) :=
-  RingedSite.coextensionModel (smallEtaleRingedSite B S hS X.obj X.property) (structureSharp
+abbrev _root_.Stacks.AlgebraicGeometry.Space.directImageCoextensionModel : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS π) :=
+  Stacks.AlgebraicGeometry.RingedSite.coextensionModel (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property) (Stacks.AlgebraicGeometry.Space.structureSharp
       B S hS π)
-    (mul_comm_structureRingSheafDirectImage B S hS π) F
+    (Stacks.AlgebraicGeometry.Space.mul_comm_structureRingSheafDirectImage B S hS π) F
 
 /-- The evaluation `h ↦ h(1)` on the sectionwise model. -/
-abbrev directImageCoextensionModelEval :
-    (directImageAlgebraRestrictScalars B S hS π).obj (directImageCoextensionModel B S hS π F) ⟶
+abbrev _root_.Stacks.AlgebraicGeometry.Space.directImageCoextensionModelEval :
+    (Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π).obj (Stacks.AlgebraicGeometry.Space.directImageCoextensionModel B S hS π F) ⟶
       F :=
-  RingedSite.coextensionModelEval (smallEtaleRingedSite B S hS X.obj X.property) (structureSharp
+  Stacks.AlgebraicGeometry.RingedSite.coextensionModelEval (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property) (Stacks.AlgebraicGeometry.Space.structureSharp
       B S hS π)
-    (mul_comm_structureRingSheafDirectImage B S hS π) F
+    (Stacks.AlgebraicGeometry.Space.mul_comm_structureRingSheafDirectImage B S hS π) F
 
 /-- **The counit is surjective on the part cut out by `ε(1)` as soon as some `𝒜`-module is.**  If
 `μ_ε ≫ g^*τ` is an epimorphism for an `𝒜`-module `𝒫` and an `𝒪_X`-linear map `τ : Res 𝒫 ⟶ ℱ`,
 then so is `μ_ε ≫ g^*c`, for the counit `c` of restriction and coextension of scalars. -/
-theorem epi_etaleSectionAction_comp_map_counit_of_epi
-    (P : SheafOfModules.{u} (structureRingSheafDirectImage B S hS π))
-    (τ : (directImageAlgebraRestrictScalars B S hS π).obj P ⟶ F)
-    (hτ : Epi (etaleSectionAction B S hS π g hg ε P ≫ (etaleModulePullback B S hS g hg).map τ)) :
-    Epi (etaleSectionAction B S hS π g hg ε ((directImageAlgebraCoextendScalars B S hS π).obj F) ≫
-      (etaleModulePullback B S hS g hg).map
-        ((directImageAlgebraRestrictCoextendAdjunction B S hS π).counit.app F)) := by
-  set adj := directImageAlgebraRestrictCoextendAdjunction B S hS π
-  have hfac : τ = (directImageAlgebraRestrictScalars B S hS π).map (adj.homEquiv P F τ) ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.epi_etaleSectionAction_comp_map_counit_of_epi
+    (P : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS π))
+    (τ : (Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π).obj P ⟶ F)
+    (hτ : Epi (Stacks.AlgebraicGeometry.Space.etaleSectionAction B S hS π g hg ε P ≫ (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).map τ)) :
+    Epi (Stacks.AlgebraicGeometry.Space.etaleSectionAction B S hS π g hg ε ((Stacks.AlgebraicGeometry.Space.directImageAlgebraCoextendScalars B S hS π).obj F) ≫
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).map
+        ((Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictCoextendAdjunction B S hS π).counit.app F)) := by
+  set adj := Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictCoextendAdjunction B S hS π
+  have hfac : τ = (Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π).map (adj.homEquiv P F τ) ≫
       adj.counit.app F := by
     have h := adj.homEquiv_counit (X := P) (Y := F) (g := adj.homEquiv P F τ)
     rwa [Equiv.symm_apply_apply] at h
-  rw [hfac, Functor.map_comp, ← Category.assoc, ← etaleSectionAction_naturality,
+  rw [hfac, Functor.map_comp, ← Category.assoc, ← Stacks.AlgebraicGeometry.Space.etaleSectionAction_naturality,
     Category.assoc] at hτ
-  exact epi_of_epi ((etaleModulePullback B S hS g hg).map
-    ((directImageAlgebraRestrictScalars B S hS π).map (adj.homEquiv P F τ))) _
+  exact epi_of_epi ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).map
+    ((Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictScalars B S hS π).map (adj.homEquiv P F τ))) _
 
 /-- **On the sectionwise model, `μ_ε` followed by the evaluation is an epimorphism**, for a split
 section `ε`. -/
-theorem epi_etaleSectionAction_comp_map_coextensionModelEval
-    (pr : (etaleModulePullback B S hS g hg).obj (directImageAlgebraUnitModule B S hS π) ⟶
-      SheafOfModules.unit (structureRingSheaf B S hS U))
+theorem _root_.Stacks.AlgebraicGeometry.Space.epi_etaleSectionAction_comp_map_coextensionModelEval
+    (pr : (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).obj (Stacks.AlgebraicGeometry.Space.directImageAlgebraUnitModule B S hS π) ⟶
+      SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U))
     (hε : ε ≫ pr = 𝟙 _) :
-    Epi (etaleSectionAction B S hS π g hg ε (directImageCoextensionModel B S hS π F) ≫
-      (etaleModulePullback B S hS g hg).map (directImageCoextensionModelEval B S hS π F)) := by
-  rw [modules_epi_iff_exists_covering B S hS U.obj U.property]
+    Epi (Stacks.AlgebraicGeometry.Space.etaleSectionAction B S hS π g hg ε (Stacks.AlgebraicGeometry.Space.directImageCoextensionModel B S hS π F) ≫
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).map (Stacks.AlgebraicGeometry.Space.directImageCoextensionModelEval B S hS π F)) := by
+  rw [Stacks.AlgebraicGeometry.Space.modules_epi_iff_exists_covering B S hS U.obj U.property]
   intro T s
-  refine ⟨⊤, (SmallEtale.topology B S hS U.obj).top_mem T, fun V k _ => ?_⟩
-  obtain ⟨f, hf⟩ : ∃ f : F.val.obj (op ((smallEtalePostcomp B S hS g hg).obj V)),
-      f = (((etaleModulePullback B S hS g hg).obj F).val.map k.op).hom s := ⟨_, rfl⟩
+  refine ⟨⊤, (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj).top_mem T, fun V k _ => ?_⟩
+  obtain ⟨f, hf⟩ : ∃ f : F.val.obj (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS g hg).obj V)),
+      f = (((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).obj F).val.map k.op).hom s := ⟨_, rfl⟩
   rw [← hf]
-  let hV : (restrFun (smallEtaleRingedSite B S hS U.obj U.property).O.obj V).obj
-        (RingedSite.valOf _ ((etaleModulePullback B S hS g hg).obj
-          (directImageAlgebraUnitModule B S hS π))) ⟶
-      (restrFun (smallEtaleRingedSite B S hS U.obj U.property).O.obj V).obj
-        (RingedSite.valOf _ ((etaleModulePullback B S hS g hg).obj F)) :=
-    (restrFun (smallEtaleRingedSite B S hS U.obj U.property).O.obj V).map (RingedSite.homOf _ pr) ≫
-      RingedSite.restrFunSectionHom (smallEtaleRingedSite B S hS U.obj U.property)
-        (N := (etaleModulePullback B S hS g hg).obj F) (U := V) f
+  let hV : (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS U.obj U.property).O.obj V).obj
+        (Stacks.AlgebraicGeometry.RingedSite.valOf _ ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).obj
+          (Stacks.AlgebraicGeometry.Space.directImageAlgebraUnitModule B S hS π))) ⟶
+      (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS U.obj U.property).O.obj V).obj
+        (Stacks.AlgebraicGeometry.RingedSite.valOf _ ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).obj F)) :=
+    (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS U.obj U.property).O.obj V).map (Stacks.AlgebraicGeometry.RingedSite.homOf _ pr) ≫
+      Stacks.AlgebraicGeometry.RingedSite.restrFunSectionHom (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS U.obj U.property)
+        (N := (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).obj F) (U := V) f
   let e := @Stacks.SheafOfModules.InternalHom.sliceEquivSectionEquiv.{u + 1, u, u, u}
-    (smallEtaleRingedSite B S hS X.obj X.property) (smallEtaleRingedSite B S hS U.obj U.property)
-    (smallEtalePostcomp B S hS g hg)
-    (smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS g hg)
-    (smallEtalePostcomp_isCocontinuous B S hS g hg)
-    (fun W => SmallEtale.isEquivalence_overPostcomp B S hS g hg W)
-    (𝟙 ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS U.obj U.property).O)))
-    (IsIso.id _) (directImageAlgebraUnitModule B S hS π) F V
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS U.obj U.property)
+    (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp_isCocontinuous B S hS g hg)
+    (fun W => Stacks.AlgebraicGeometry.Space.SmallEtale.isEquivalence_overPostcomp B S hS g hg W)
+    (𝟙 ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS U.obj U.property).O)))
+    (IsIso.id _) (Stacks.AlgebraicGeometry.Space.directImageAlgebraUnitModule B S hS π) F V
   let h := e.symm hV
-  refine ⟨RingedSite.coextensionModelMk (smallEtaleRingedSite B S hS X.obj X.property)
-    (structureSharp B S hS π) (mul_comm_structureRingSheafDirectImage B S hS π) F h, ?_⟩
-  have key := RingedSite.coextensionModelEval_app_smul_mk (smallEtaleRingedSite B S hS X.obj
+  refine ⟨Stacks.AlgebraicGeometry.RingedSite.coextensionModelMk (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property)
+    (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π) (Stacks.AlgebraicGeometry.Space.mul_comm_structureRingSheafDirectImage B S hS π) F h, ?_⟩
+  have key := Stacks.AlgebraicGeometry.RingedSite.coextensionModelEval_app_smul_mk (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj
       X.property)
-    (structureSharp B S hS π) (mul_comm_structureRingSheafDirectImage B S hS π) F
-    ((smallEtalePostcomp B S hS g hg).obj V) (etaleSectionValue B S hS π g hg ε (op V)) h
-  have h1 : ((pr.val.app (op V)).hom (etaleSectionValue B S hS π g hg ε (op V))) =
-      (show (structureRingSheaf B S hS U).obj.obj (op V) from 1) :=
+    (Stacks.AlgebraicGeometry.Space.structureSharp B S hS π) (Stacks.AlgebraicGeometry.Space.mul_comm_structureRingSheafDirectImage B S hS π) F
+    ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS g hg).obj V) (Stacks.AlgebraicGeometry.Space.etaleSectionValue B S hS π g hg ε (op V)) h
+  have h1 : ((pr.val.app (op V)).hom (Stacks.AlgebraicGeometry.Space.etaleSectionValue B S hS π g hg ε (op V))) =
+      (show (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U).obj.obj (op V) from 1) :=
     congrArg (fun φ => (φ.val.app (op V)).hom
-      (show (structureRingSheaf B S hS U).obj.obj (op V) from 1)) hε
+      (show (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U).obj.obj (op V) from 1)) hε
   refine key.trans
     ((@Stacks.SheafOfModules.InternalHom.sliceEquivSectionEquiv_symm_app_overId _ _ _
-      (smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS g hg)
-      (smallEtalePostcomp_isCocontinuous B S hS g hg)
-      (fun W => SmallEtale.isEquivalence_overPostcomp B S hS g hg W) _ (IsIso.id _) _ _ _ hV
-      (etaleSectionValue B S hS π g hg ε (op V))).trans ?_)
-  exact RingedSite.restrFun_map_comp_restrFunSectionHom_app_overId
-    (smallEtaleRingedSite B S hS U.obj U.property) (U := V)
-    (A := (etaleModulePullback B S hS g hg).obj (directImageAlgebraUnitModule B S hS π))
-    (N := (etaleModulePullback B S hS g hg).obj F) pr f
-    (etaleSectionValue B S hS π g hg ε (op V)) h1
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp B S hS g hg)
+      (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp_isCocontinuous B S hS g hg)
+      (fun W => Stacks.AlgebraicGeometry.Space.SmallEtale.isEquivalence_overPostcomp B S hS g hg W) _ (IsIso.id _) _ _ _ hV
+      (Stacks.AlgebraicGeometry.Space.etaleSectionValue B S hS π g hg ε (op V))).trans ?_)
+  exact Stacks.AlgebraicGeometry.RingedSite.restrFun_map_comp_restrFunSectionHom_app_overId
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS U.obj U.property) (U := V)
+    (A := (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).obj (Stacks.AlgebraicGeometry.Space.directImageAlgebraUnitModule B S hS π))
+    (N := (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).obj F) pr f
+    (Stacks.AlgebraicGeometry.Space.etaleSectionValue B S hS π g hg ε (op V)) h1
 
 /-- **The counit of restriction and coextension of scalars is surjective on the part cut out by a
 split section.**  For a split monomorphism `ε : 𝒪_U ⟶ g^*𝒜`, multiplication by `ε(1)` on the
 restriction of `Coext ℱ` followed by the restriction of the counit `c : Res(Coext ℱ) ⟶ ℱ` is an
 epimorphism onto `g^*ℱ`. -/
-theorem epi_etaleSectionAction_comp_map_counit
-    (pr : (etaleModulePullback B S hS g hg).obj (directImageAlgebraUnitModule B S hS π) ⟶
-      SheafOfModules.unit (structureRingSheaf B S hS U))
+theorem _root_.Stacks.AlgebraicGeometry.Space.epi_etaleSectionAction_comp_map_counit
+    (pr : (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).obj (Stacks.AlgebraicGeometry.Space.directImageAlgebraUnitModule B S hS π) ⟶
+      SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U))
     (hε : ε ≫ pr = 𝟙 _) :
-    Epi (etaleSectionAction B S hS π g hg ε ((directImageAlgebraCoextendScalars B S hS π).obj F) ≫
-      (etaleModulePullback B S hS g hg).map
-        ((directImageAlgebraRestrictCoextendAdjunction B S hS π).counit.app F)) :=
-  epi_etaleSectionAction_comp_map_counit_of_epi B S hS π g hg ε F
-    (directImageCoextensionModel B S hS π F) (directImageCoextensionModelEval B S hS π F)
-    (epi_etaleSectionAction_comp_map_coextensionModelEval B S hS π g hg ε F pr hε)
+    Epi (Stacks.AlgebraicGeometry.Space.etaleSectionAction B S hS π g hg ε ((Stacks.AlgebraicGeometry.Space.directImageAlgebraCoextendScalars B S hS π).obj F) ≫
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).map
+        ((Stacks.AlgebraicGeometry.Space.directImageAlgebraRestrictCoextendAdjunction B S hS π).counit.app F)) :=
+  Stacks.AlgebraicGeometry.Space.epi_etaleSectionAction_comp_map_counit_of_epi B S hS π g hg ε F
+    (Stacks.AlgebraicGeometry.Space.directImageCoextensionModel B S hS π F) (Stacks.AlgebraicGeometry.Space.directImageCoextensionModelEval B S hS π F)
+    (Stacks.AlgebraicGeometry.Space.epi_etaleSectionAction_comp_map_coextensionModelEval B S hS π g hg ε F pr hε)
 
 end AlgebraicGeometry.Space
 
@@ -290,33 +290,33 @@ end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {Y X U : AlgebraicSpaces B S hS} (π : Y ⟶ X) (g : U ⟶ X) (hg : IsEtale B S hS g.hom)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {Y X U : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (π : Y ⟶ X) (g : U ⟶ X) (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS g.hom)
 
 /-- **A section of `π_*ℐ` acts by zero on `π_*𝒬` when `ℐ · 𝒬 = 0`**: if `ε` factors through the
 restriction of `π_*ℐ ⟶ π_*𝒪_Y` for a sheaf of ideals `ℐ` killing `𝒬` sectionwise, then
 multiplication by `ε(1)` on the restriction of `π_*𝒬` vanishes. -/
-theorem etaleSectionAction_moduleDirectImage_eq_zero (Q : Modules.{u, u} B S hS Y.obj Y.property)
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleSectionAction_moduleDirectImage_eq_zero (Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property)
     (K : (SheafOfModules.unit
       (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS Y.obj Y.property).O)).Submodule)
-    (hK : ∀ (W : (smallEtaleRingedSite B S hS Y.obj Y.property).Cᵒᵖ)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O)).Submodule)
+    (hK : ∀ (W : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).Cᵒᵖ)
       (r : (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS Y.obj Y.property).O).obj.obj W),
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O).obj.obj W),
       r ∈ K.obj W → ∀ q : Q.val.obj W, r • q = 0)
-    (εK : SheafOfModules.unit (structureRingSheaf B S hS U) ⟶
-      (etaleModulePullback B S hS g hg).obj ((modulePushforward B S hS π).obj K.toSheafOfModules)) :
-    etaleSectionAction B S hS π g hg
-        (εK ≫ (etaleModulePullback B S hS g hg).map ((modulePushforward B S hS π).map K.ι) :
-          SheafOfModules.unit (structureRingSheaf B S hS U) ⟶
-            (etaleModulePullback B S hS g hg).obj (pushforwardStructureModule B S hS π))
-        ((moduleDirectImage B S hS π).obj Q) = 0 := by
+    (εK : SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U) ⟶
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).obj ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS π).obj K.toSheafOfModules)) :
+    Stacks.AlgebraicGeometry.Space.etaleSectionAction B S hS π g hg
+        (εK ≫ (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).map ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS π).map K.ι) :
+          SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U) ⟶
+            (Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).obj (Stacks.AlgebraicGeometry.Space.pushforwardStructureModule B S hS π))
+        ((Stacks.AlgebraicGeometry.Space.moduleDirectImage B S hS π).obj Q) = 0 := by
   ext T x
-  exact CategoryTheory.Sheaf.moduleSMulObj_map_idealSetInclusion_of_smul_eq_zero
-    (structureRingSheaf B S hS Y) Q K
-    (smallEtaleDirectImage B S hS π ⋙
-      CategoryTheory.Sheaf.sectionsFunctor _ (op ((smallEtalePostcomp B S hS g hg).obj T.unop))) hK
-    ((εK.val.app T).hom (show (structureRingSheaf B S hS U).obj.obj T from 1)) x
+  exact Stacks.CategoryTheory.Sheaf.moduleSMulObj_map_idealSetInclusion_of_smul_eq_zero
+    (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y) Q K
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS π ⋙
+      Stacks.CategoryTheory.Sheaf.sectionsFunctor _ (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS g hg).obj T.unop))) hK
+    ((εK.val.app T).hom (show (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U).obj.obj T from 1)) x
 
 end AlgebraicGeometry.Space
 
@@ -324,7 +324,7 @@ end AlgebraicGeometry.Space
 
 /-- **Surjectivity from a surjective part lying in the image.**  If `μ ≫ c` is an epimorphism and
 `μ` kills every morphism that kills `ψ`, then `ψ ≫ c` is an epimorphism. -/
-theorem CategoryTheory.epi_comp_of_epi_comp_of_forall_comp_eq_zero {𝒞 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.epi_comp_of_epi_comp_of_forall_comp_eq_zero {𝒞 : Type*} [Category 𝒞]
     [Preadditive 𝒞] {P G F : 𝒞} (ψ : P ⟶ G) (μ : G ⟶ G) (c : G ⟶ F)
     (hμc : Epi (μ ≫ c)) (hμ : ∀ ⦃Z : 𝒞⦄ (d : G ⟶ Z), ψ ≫ d = 0 → μ ≫ d = 0) :
     Epi (ψ ≫ c) := by

@@ -72,11 +72,13 @@ together with its algebraic and topological instances.
 * [Stacks Project, Tag 0GCF](https://stacks.math.columbia.edu/tag/0GCF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -84,7 +86,7 @@ universe u
 morphism between affine, representable, étale charts of its source and target is induced by a
 flat continuous homomorphism of adic Noetherian topological rings. -/
 @[stacks 0GCC]
-abbrev IsFlat (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsFlat (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
   ∀ (U V : FppfSheaf B S hS)
     (_hU : IsAffineFormalAlgebraicSpace B S hS U)
@@ -112,7 +114,7 @@ abbrev IsFlat (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 algebraic spaces and étale and whose source is the formal spectrum of an adic Noetherian
 topological ring over `S`. These are the charts on which the conditions of Stacks 0GCC are
 tested. -/
-structure PresentedEtaleChart (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure PresentedEtaleChart (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Y : FppfSheaf B S hS) where
   /-- The topological ring presenting the chart. -/
   ring : Type u
@@ -153,7 +155,7 @@ representable étale chart of `X` to one of `Z` over `g ∘ f` factors through a
 representable étale chart of `Y` presented by an adic Noetherian topological ring, the
 factorization being compatible with the presentations on both sides. The condition asserts a
 factorization only; it says nothing about any of the three morphisms being flat. -/
-abbrev HasIntermediateCharts (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev HasIntermediateCharts (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Y ⟶ Z) : Prop :=
   ∀ (U W : FppfSheaf B S hS)
     (_hU : IsAffineFormalAlgebraicSpace B S hS U)
@@ -181,8 +183,9 @@ abbrev HasIntermediateCharts (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Cont
                 P.chart ≫ g = (formalSpectrumMap hA ρ ≫ eW.inv) ≫ c ∧
                 φ.toRingHom = σ.toRingHom.comp ρ.toRingHom
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

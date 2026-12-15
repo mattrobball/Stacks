@@ -49,15 +49,17 @@ products.
 * [Stacks Project, Tag 0DPP](https://stacks.math.columbia.edu/tag/0DPP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -80,33 +82,33 @@ variable {Z X Q Q' T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {z : Z ⟶ Q} {x :
 the morphism of base changes of the given pair, read through the identifications
 `T ×_{Q'} (Q' ×_Q Z) = T ×_Q Z` and `T ×_{Q'} (Q' ×_Q X) = T ×_Q X`. -/
 theorem RelativeMorphism.baseChangeMap_ofBaseChange (q : Q' ⟶ Q)
-    (p : RelativeMorphism B S hS (pullback q z) (pullback q x) Q'
+    (p : RelativeMorphism B S hS (Limits.pullback q z) (Limits.pullback q x) Q'
       (pullback.fst q z) (pullback.fst q x) T) :
     (RelativeMorphism.ofBaseChange q p).baseChangeMap =
-      (pullbackBaseChangeIso q z p.base).inv ≫ p.baseChangeMap ≫
-        (pullbackBaseChangeIso q x p.base).hom := by
+      (CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).inv ≫ p.baseChangeMap ≫
+        (CategoryTheory.Limits.pullbackBaseChangeIso q x p.base).hom := by
   refine pullback.hom_ext ?_ ?_
   · refine (RelativeMorphism.baseChangeMap_comp_fst (RelativeMorphism.ofBaseChange q p)).trans ?_
-    change pullback.fst (p.base ≫ q) z = ((pullbackBaseChangeIso q z p.base).inv ≫
-      p.baseChangeMap ≫ (pullbackBaseChangeIso q x p.base).hom) ≫ pullback.fst (p.base ≫ q) x
-    rw [Category.assoc, Category.assoc, pullbackBaseChangeIso_hom_fst,
-      RelativeMorphism.baseChangeMap_comp_fst, pullbackBaseChangeIso_inv_fst]
+    change pullback.fst (p.base ≫ q) z = ((CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).inv ≫
+      p.baseChangeMap ≫ (CategoryTheory.Limits.pullbackBaseChangeIso q x p.base).hom) ≫ pullback.fst (p.base ≫ q) x
+    rw [Category.assoc, Category.assoc, CategoryTheory.Limits.pullbackBaseChangeIso_hom_fst,
+      RelativeMorphism.baseChangeMap_comp_fst, CategoryTheory.Limits.pullbackBaseChangeIso_inv_fst]
   · refine (RelativeMorphism.baseChangeMap_comp_snd (RelativeMorphism.ofBaseChange q p)).trans ?_
-    change (pullbackBaseChangeIso q z p.base).inv ≫ p.morphism ≫ pullback.snd q x =
-      ((pullbackBaseChangeIso q z p.base).inv ≫ p.baseChangeMap ≫
-        (pullbackBaseChangeIso q x p.base).hom) ≫ pullback.snd (p.base ≫ q) x
-    rw [Category.assoc, Category.assoc, pullbackBaseChangeIso_hom_snd,
+    change (CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).inv ≫ p.morphism ≫ pullback.snd q x =
+      ((CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).inv ≫ p.baseChangeMap ≫
+        (CategoryTheory.Limits.pullbackBaseChangeIso q x p.base).hom) ≫ pullback.snd (p.base ≫ q) x
+    rw [Category.assoc, Category.assoc, CategoryTheory.Limits.pullbackBaseChangeIso_hom_snd,
       RelativeMorphism.baseChangeMap_comp_snd_assoc]
 
 /-- **A pair over the base changes is a relative isomorphism iff the pair it induces over `Q`
 is.** The two morphisms of base changes differ by the canonical identifications of fibre
 products (`AlgebraicGeometry.Space.RelativeMorphism.baseChangeMap_ofBaseChange`). -/
 theorem RelativeMorphism.isRelativeIso_ofBaseChange_iff (q : Q' ⟶ Q)
-    (p : RelativeMorphism B S hS (pullback q z) (pullback q x) Q'
+    (p : RelativeMorphism B S hS (Limits.pullback q z) (Limits.pullback q x) Q'
       (pullback.fst q z) (pullback.fst q x) T) :
     (RelativeMorphism.ofBaseChange q p).IsRelativeIso ↔ p.IsRelativeIso := by
-  have key : IsIso ((pullbackBaseChangeIso q z p.base).inv ≫ p.baseChangeMap ≫
-      (pullbackBaseChangeIso q x p.base).hom) ↔ IsIso p.baseChangeMap := by
+  have key : IsIso ((CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).inv ≫ p.baseChangeMap ≫
+      (CategoryTheory.Limits.pullbackBaseChangeIso q x p.base).hom) ↔ IsIso p.baseChangeMap := by
     rw [isIso_comp_left_iff, isIso_comp_right_iff]
   exact (iff_of_eq (congrArg IsIso (RelativeMorphism.baseChangeMap_ofBaseChange q p))).trans key
 
@@ -121,7 +123,7 @@ variable {Z₁ Z₂ X₁ X₂ Q T T' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {z
 
 /-- The comparison `T ×_{a, Q} Z₂ ⟶ T ×_{a, Q} Z₁` along an isomorphism `e : Z₁ ≅ Z₂` over `Q`. -/
 noncomputable abbrev transportSourceMap (e : Z₁ ≅ Z₂) (he : e.hom ≫ z₂ = z₁) (a : T ⟶ Q) :
-    pullback a z₂ ⟶ pullback a z₁ :=
+    Limits.pullback a z₂ ⟶ Limits.pullback a z₁ :=
   pullback.map a z₂ a z₁ (𝟙 T) e.inv (𝟙 Q) (by simp)
     (by rw [Category.comp_id, ← he, Iso.inv_hom_id_assoc])
 
@@ -193,14 +195,14 @@ theorem RelativeMorphism.baseChangeMap_transport (e : Z₁ ≅ Z₂) (he : e.hom
       (RelativeMorphism.transport e he ε hε p)).trans ?_
     change pullback.fst p.base z₂ = (transportSourceMap e he p.base ≫ p.baseChangeMap ≫
       pullback.map p.base x₁ p.base x₂ (𝟙 T) ε.hom (𝟙 Q) _ _) ≫ pullback.fst p.base x₂
-    rw [Category.assoc, Category.assoc, pullback.map_fst, Category.comp_id,
-      RelativeMorphism.baseChangeMap_comp_fst, pullback.map_fst, Category.comp_id]
+    rw [Category.assoc, Category.assoc, CategoryTheory.Limits.pullback.map_fst, Category.comp_id,
+      RelativeMorphism.baseChangeMap_comp_fst, CategoryTheory.Limits.pullback.map_fst, Category.comp_id]
   · refine (RelativeMorphism.baseChangeMap_comp_snd
       (RelativeMorphism.transport e he ε hε p)).trans ?_
     change transportSourceMap e he p.base ≫ p.morphism ≫ ε.hom =
       (transportSourceMap e he p.base ≫ p.baseChangeMap ≫
         pullback.map p.base x₁ p.base x₂ (𝟙 T) ε.hom (𝟙 Q) _ _) ≫ pullback.snd p.base x₂
-    rw [Category.assoc, Category.assoc, pullback.map_snd,
+    rw [Category.assoc, Category.assoc, CategoryTheory.Limits.pullback.map_snd,
       RelativeMorphism.baseChangeMap_comp_snd_assoc]
 
 /-- **Transport preserves relative isomorphisms.** -/
@@ -255,12 +257,12 @@ theorem exists_isPullback_isomSubfunctor_of_isPullback (z : Z ⟶ Q) (x : X ⟶ 
           relativeHomProjection B S hS Z' X' Q' z' x' hZ' hX' hQ')
         ((isomSubfunctor B S hS Z X Q z x hZ hX hQ).ι ≫
           relativeHomProjection B S hS Z X Q z x hZ hX hQ) q := by
-  let e : Z' ≅ pullback q z := ha.flip.isoPullback
+  let e : Z' ≅ Limits.pullback q z := ha.flip.isoPullback
   have he : e.hom ≫ pullback.fst q z = z' := ha.flip.isoPullback_hom_fst
-  let ε : X' ≅ pullback q x := hc.flip.isoPullback
+  let ε : X' ≅ Limits.pullback q x := hc.flip.isoPullback
   have hε : ε.hom ≫ pullback.fst q x = x' := hc.flip.isoPullback_hom_fst
   let H := relativeHomData B S hS Z X Q z x hZ hX hQ
-  let H' : RelativeHomConstruction B S hS (pullback q z) (pullback q x) Q'
+  let H' : RelativeHomConstruction B S hS (Limits.pullback q z) (Limits.pullback q x) Q'
       (pullback.fst q z) (pullback.fst q x) :=
     { functor := relativeHom B S hS Z' X' Q' z' x' hZ' hX' hQ'
       projection := relativeHomProjection B S hS Z' X' Q' z' x' hZ' hX' hQ'
@@ -300,3 +302,4 @@ end IsomBaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

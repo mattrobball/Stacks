@@ -35,9 +35,11 @@ Stacks 0E0E for stable families of curves from three inputs, supplied here:
 * [Stacks Project, Tag 0E0E](https://stacks.math.columbia.edu/tag/0E0E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -59,3 +61,4 @@ theorem isOpenCurvesLocus_isStableCurveFamily :
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

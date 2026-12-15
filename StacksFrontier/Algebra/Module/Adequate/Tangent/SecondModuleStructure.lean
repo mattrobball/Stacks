@@ -29,6 +29,7 @@ module over the algebra, natural in the pair, and the multiplication map is line
 * [Stacks Project, Tag 06ZC](https://stacks.math.columbia.edu/tag/06ZC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AdequateFunctor
@@ -485,3 +486,4 @@ end
 end AdequateFunctor
 
 end
+end Stacks

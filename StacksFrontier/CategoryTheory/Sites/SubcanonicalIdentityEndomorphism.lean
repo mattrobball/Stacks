@@ -29,11 +29,13 @@ small étale site of an algebraic space and the `V` are the affine étale charts
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe v u
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) [J.Subcanonical]
   (τ : 𝟭 (Sheaf J (Type v)) ⟶ 𝟭 (Sheaf J (Type v)))
@@ -46,15 +48,15 @@ def identityEndRepresenting (U : C) : U ⟶ U :=
 /-- **A natural endomorphism of the identity of a subcanonical topos is restriction along the
 endomorphisms `α_U`**: `τ_F(x) = F(α_U)(x)` for every sheaf `F` and `x ∈ F(U)`. -/
 theorem identityEnd_app_apply (F : Sheaf J (Type v)) (U : C) (x : F.obj.obj (op U)) :
-    (τ.app F).hom.app (op U) x = F.obj.map (J.identityEndRepresenting τ U).op x := by
+    (τ.app F).hom.app (op U) x = F.obj.map ((GrothendieckTopology.identityEndRepresenting J τ U)).op x := by
   have h := congrArg J.yonedaEquiv (τ.naturality (J.yonedaEquiv.symm x))
-  simp only [Functor.id_map, yonedaEquiv_comp, Equiv.apply_symm_apply] at h
+  simp only [Functor.id_map, GrothendieckTopology.yonedaEquiv_comp, Equiv.apply_symm_apply] at h
   exact h
 
 /-- **The endomorphisms `α_U` are natural**: `g ≫ α_U = α_V ≫ g` for `g : V ⟶ U`. -/
 theorem comp_identityEndRepresenting {U V : C} (g : V ⟶ U) :
-    g ≫ J.identityEndRepresenting τ U = J.identityEndRepresenting τ V ≫ g := by
-  have h₁ := J.identityEnd_app_apply τ (J.yoneda.obj U) V g
+    g ≫ (GrothendieckTopology.identityEndRepresenting J τ U) = (GrothendieckTopology.identityEndRepresenting J τ V) ≫ g := by
+  have h₁ := (GrothendieckTopology.identityEnd_app_apply J τ (J.yoneda.obj U) V g)
   have h₂ := NatTrans.naturality_apply (τ.app (J.yoneda.obj U)).hom g.op (𝟙 U)
   exact h₂.symm.trans ((congrArg _ (Category.comp_id g)).trans h₁)
 
@@ -63,14 +65,14 @@ identity of the sheaves of types is the identity once `α_V = 𝟙` for the sour
 arrow of a family `R U` generating a covering sieve of each object `U`. -/
 theorem identityEnd_eq_id_of_generate (R : ∀ U : C, Presieve U)
     (hR : ∀ U, Sieve.generate (R U) ∈ J U)
-    (h : ∀ ⦃U V : C⦄ (g : V ⟶ U), R U g → J.identityEndRepresenting τ V = 𝟙 V) :
+    (h : ∀ ⦃U V : C⦄ (g : V ⟶ U), R U g → (GrothendieckTopology.identityEndRepresenting J τ V) = 𝟙 V) :
     τ = 𝟙 _ := by
-  have hα : ∀ U, J.identityEndRepresenting τ U = 𝟙 U := by
+  have hα : ∀ U, (GrothendieckTopology.identityEndRepresenting J τ U) = 𝟙 U := by
     intro U
     have hsh := (isSheaf_iff_isSheaf_of_type J _).1 (J.yoneda.obj U).property
     refine (hsh.isSeparated _ (hR U)).ext fun W f hf => ?_
     obtain ⟨V, f', g, hg, rfl⟩ := hf
-    change (f' ≫ g) ≫ J.identityEndRepresenting τ U = (f' ≫ g) ≫ 𝟙 U
+    change (f' ≫ g) ≫ (GrothendieckTopology.identityEndRepresenting J τ U) = (f' ≫ g) ≫ 𝟙 U
     rw [Category.assoc, comp_identityEndRepresenting, h g hg, Category.id_comp,
       Category.comp_id]
   ext F U x
@@ -79,3 +81,4 @@ theorem identityEnd_eq_id_of_generate (R : ∀ U : C, Presieve U)
   rfl
 
 end CategoryTheory.GrothendieckTopology
+end Stacks

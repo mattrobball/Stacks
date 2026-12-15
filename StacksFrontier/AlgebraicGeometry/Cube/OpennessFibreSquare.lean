@@ -48,7 +48,7 @@ variable {C : Type u} [Category.{v} C] [HasPullbacks C]
 
 /-- **Base change of a fibre product.** If `P = A ×_S B` and `S' ⟶ S`, then the base change
 `P ×_S S'` is `(A ×_S S') ×_{S'} (B ×_S S')`, through the base changes of the projections. -/
-theorem isPullback_map_of_isPullback {A B P S S' : C} {a : A ⟶ S} {b : B ⟶ S}
+theorem _root_.Stacks.CategoryTheory.Limits.isPullback_map_of_isPullback {A B P S S' : C} {a : A ⟶ S} {b : B ⟶ S}
     {pA : P ⟶ A} {pB : P ⟶ B} (hsq : IsPullback pA pB a b) (c : P ⟶ S) (hc : pA ≫ a = c)
     (σ : S' ⟶ S) :
     IsPullback (pullback.map c σ a σ pA (𝟙 _) (𝟙 _) (by simp [hc]) (by simp))
@@ -230,19 +230,19 @@ end Stacks.Cech
 
 namespace AlgebraicGeometry.Cube.Openness
 
-open Stacks.Cech Stacks.SchemeCohomology RingedSpaceModuleAdjunction
+open Stacks.Cech Stacks.SchemeCohomology _root_.Stacks.RingedSpaceModuleAdjunction
 
 /-- The trivialization of the pullback of a trivialized module. -/
-noncomputable def pullbackTriv {Z Z' : Scheme.{u}} (j : Z' ⟶ Z) (M : Z.Modules)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Cube.Openness.pullbackTriv {Z Z' : Scheme.{u}} (j : Z' ⟶ Z) (M : Z.Modules)
     (θ : M ≅ SheafOfModules.unit _) :
     (Scheme.Modules.pullback j).obj M ≅ SheafOfModules.unit Z'.ringCatSheaf :=
   (Scheme.Modules.pullback j).mapIso θ ≪≫ Stacks.PullbackAlgebra.pullbackUnitIso (hom j)
 
 /-- **The pullback of a section, read through the trivializations, is the pullback of the
 function.** -/
-theorem pullbackTriv_pullbackSections {Z Z' : Scheme.{u}} (j : Z' ⟶ Z) (M : Z.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.pullbackTriv_pullbackSections {Z Z' : Scheme.{u}} (j : Z' ⟶ Z) (M : Z.Modules)
     (θ : M ≅ SheafOfModules.unit _) (V : Z.Opens) (m : Γ(M, V)) :
-    (pullbackTriv j M θ).hom.val.app (Opposite.op (j ⁻¹ᵁ V)) (pullbackSections j M V m) =
+    (Stacks.AlgebraicGeometry.Cube.Openness.pullbackTriv j M θ).hom.val.app (Opposite.op (j ⁻¹ᵁ V)) (pullbackSections j M V m) =
       j.app V (θ.hom.val.app (Opposite.op V) m) :=
   (congrArg ((Stacks.PullbackAlgebra.pullbackUnitIso (hom j)).hom.val.app _)
     (Stacks.RingedSpace.pullbackUnit_naturality (hom j) θ.hom (Opposite.op V) m)).trans
@@ -250,14 +250,14 @@ theorem pullbackTriv_pullbackSections {Z Z' : Scheme.{u}} (j : Z' ⟶ Z) (M : Z.
       (θ.hom.val.app (Opposite.op V) m))
 
 /-- A morphism of sheaves of modules commutes with restriction of sections. -/
-theorem app_restr {Z : Scheme.{u}} {M N : Z.Modules} (φ : M ⟶ N) {A B : Z.Opens} (h : B ≤ A)
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.app_restr {Z : Scheme.{u}} {M N : Z.Modules} (φ : M ⟶ N) {A B : Z.Opens} (h : B ≤ A)
     (m : Γ(M, A)) :
-    φ.val.app (Opposite.op B) (CechCochains.restr M.presheaf h m) =
-      CechCochains.restr N.presheaf h (φ.val.app (Opposite.op A) m) :=
+    φ.val.app (Opposite.op B) (Stacks.CechCochains.restr M.presheaf h m) =
+      Stacks.CechCochains.restr N.presheaf h (φ.val.app (Opposite.op A) m) :=
   PresheafOfModules.naturality_apply φ.val _ m
 
 /-- A `K`-rational point lands in some member of an open cover. -/
-theorem exists_range_subset {K : Type u} [Field K] {T : Scheme.{u}} (x : Spec (.of K) ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.exists_range_subset {K : Type u} [Field K] {T : Scheme.{u}} (x : Spec (.of K) ⟶ T)
     {ι : Type*} (U : ι → T.Opens) (hU : (⊤ : T.Opens) = ⨆ i, U i) :
     ∃ i, Set.range x ⊆ U i := by
   have : x (IsLocalRing.closedPoint K) ∈ ⨆ i, U i := hU ▸ trivial
@@ -267,61 +267,61 @@ theorem exists_range_subset {K : Type u} [Field K] {T : Scheme.{u}} (x : Spec (.
   rwa [Subsingleton.elim p (IsLocalRing.closedPoint K)]
 
 /-- The Čech differential at a tuple is the alternating sum of restrictions of the faces. -/
-private theorem cechD_apply_eq_sum {Z : Scheme.{u}} (M : Z.Modules) {ι : Type u} (U : ι → Z.Opens)
-    {n : ℕ} (z : CechCochains.Cochain U M.presheaf n) (i : Fin (n + 2) → ι) :
-    CechCochains.cechD U M.presheaf n z i = ∑ j : Fin (n + 2), ((-1 : ℤ) ^ (j : ℕ)) •
-      CechCochains.restr M.presheaf (CechCochains.inter_le_omit U i j) (z (i ∘ j.succAbove)) :=
+private theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.cechD_apply_eq_sum {Z : Scheme.{u}} (M : Z.Modules) {ι : Type u} (U : ι → Z.Opens)
+    {n : ℕ} (z : Stacks.CechCochains.Cochain U M.presheaf n) (i : Fin (n + 2) → ι) :
+    Stacks.CechCochains.cechD U M.presheaf n z i = ∑ j : Fin (n + 2), ((-1 : ℤ) ^ (j : ℕ)) •
+      Stacks.CechCochains.restr M.presheaf (Stacks.CechCochains.inter_le_omit U i j) (z (i ∘ j.succAbove)) :=
   rfl
 
 /-- The face of a Čech cochain omitting `j` restricts to the cochain at any equal tuple. -/
-private theorem restr_inter_le_omit_eq {Z : Scheme.{u}} (M : Z.Modules) {ι : Type u}
-    (U : ι → Z.Opens) {n : ℕ} (z : CechCochains.Cochain U M.presheaf n) (i : Fin (n + 2) → ι)
+private theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.restr_inter_le_omit_eq {Z : Scheme.{u}} (M : Z.Modules) {ι : Type u}
+    (U : ι → Z.Opens) {n : ℕ} (z : Stacks.CechCochains.Cochain U M.presheaf n) (i : Fin (n + 2) → ι)
     (j : Fin (n + 2)) (i' : Fin (n + 1) → ι) (hi : ∀ k, i (j.succAbove k) = i' k)
-    (h : CechCochains.inter U i ≤ CechCochains.inter U i') :
-    CechCochains.restr M.presheaf (CechCochains.inter_le_omit U i j) (z (i ∘ j.succAbove)) =
-      CechCochains.restr M.presheaf h (z i') :=
+    (h : Stacks.CechCochains.inter U i ≤ Stacks.CechCochains.inter U i') :
+    Stacks.CechCochains.restr M.presheaf (Stacks.CechCochains.inter_le_omit U i j) (z (i ∘ j.succAbove)) =
+      Stacks.CechCochains.restr M.presheaf h (z i') :=
   restr_cochain_congr U M z (funext hi) _ h
 
 /-- The Čech differential of a `0`-cochain at a pair. -/
-theorem cechD_zero_apply {Z : Scheme.{u}} (M : Z.Modules) {ι : Type u} (U : ι → Z.Opens)
-    (z : CechCochains.Cochain U M.presheaf 0) (i : Fin 2 → ι)
-    (h₁ : CechCochains.inter U i ≤ CechCochains.inter U (fun _ : Fin 1 => i 1))
-    (h₀ : CechCochains.inter U i ≤ CechCochains.inter U (fun _ : Fin 1 => i 0)) :
-    CechCochains.cechD U M.presheaf 0 z i =
-      CechCochains.restr M.presheaf h₁ (z fun _ => i 1) -
-        CechCochains.restr M.presheaf h₀ (z fun _ => i 0) := by
-  rw [cechD_apply_eq_sum, Fin.sum_univ_two, restr_inter_le_omit_eq M U z i 0 _ (fun k => by
-    fin_cases k; rfl) h₁, restr_inter_le_omit_eq M U z i 1 _ (fun k => by fin_cases k; rfl) h₀]
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.cechD_zero_apply {Z : Scheme.{u}} (M : Z.Modules) {ι : Type u} (U : ι → Z.Opens)
+    (z : Stacks.CechCochains.Cochain U M.presheaf 0) (i : Fin 2 → ι)
+    (h₁ : Stacks.CechCochains.inter U i ≤ Stacks.CechCochains.inter U (fun _ : Fin 1 => i 1))
+    (h₀ : Stacks.CechCochains.inter U i ≤ Stacks.CechCochains.inter U (fun _ : Fin 1 => i 0)) :
+    Stacks.CechCochains.cechD U M.presheaf 0 z i =
+      Stacks.CechCochains.restr M.presheaf h₁ (z fun _ => i 1) -
+        Stacks.CechCochains.restr M.presheaf h₀ (z fun _ => i 0) := by
+  rw [Stacks.AlgebraicGeometry.Cube.Openness.cechD_apply_eq_sum, Fin.sum_univ_two, Stacks.AlgebraicGeometry.Cube.Openness.restr_inter_le_omit_eq M U z i 0 _ (fun k => by
+    fin_cases k; rfl) h₁, Stacks.AlgebraicGeometry.Cube.Openness.restr_inter_le_omit_eq M U z i 1 _ (fun k => by fin_cases k; rfl) h₀]
   simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one, neg_smul, ← sub_eq_add_neg]
 
 /-- The Čech differential of a `1`-cochain at a triple. -/
-theorem cechD_one_apply {Z : Scheme.{u}} (M : Z.Modules) {ι : Type u} (U : ι → Z.Opens)
-    (z : CechCochains.Cochain U M.presheaf 1) (i : Fin 3 → ι)
-    (h₀ : CechCochains.inter U i ≤ CechCochains.inter U ![i 1, i 2])
-    (h₁ : CechCochains.inter U i ≤ CechCochains.inter U ![i 0, i 2])
-    (h₂ : CechCochains.inter U i ≤ CechCochains.inter U ![i 0, i 1]) :
-    CechCochains.cechD U M.presheaf 1 z i =
-      CechCochains.restr M.presheaf h₀ (z ![i 1, i 2]) -
-        CechCochains.restr M.presheaf h₁ (z ![i 0, i 2]) +
-          CechCochains.restr M.presheaf h₂ (z ![i 0, i 1]) := by
-  rw [cechD_apply_eq_sum, Fin.sum_univ_three,
-    restr_inter_le_omit_eq M U z i 0 _ (fun k => by fin_cases k <;> rfl) h₀,
-    restr_inter_le_omit_eq M U z i 1 _ (fun k => by fin_cases k <;> rfl) h₁,
-    restr_inter_le_omit_eq M U z i 2 _ (fun k => by fin_cases k <;> rfl) h₂]
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.cechD_one_apply {Z : Scheme.{u}} (M : Z.Modules) {ι : Type u} (U : ι → Z.Opens)
+    (z : Stacks.CechCochains.Cochain U M.presheaf 1) (i : Fin 3 → ι)
+    (h₀ : Stacks.CechCochains.inter U i ≤ Stacks.CechCochains.inter U ![i 1, i 2])
+    (h₁ : Stacks.CechCochains.inter U i ≤ Stacks.CechCochains.inter U ![i 0, i 2])
+    (h₂ : Stacks.CechCochains.inter U i ≤ Stacks.CechCochains.inter U ![i 0, i 1]) :
+    Stacks.CechCochains.cechD U M.presheaf 1 z i =
+      Stacks.CechCochains.restr M.presheaf h₀ (z ![i 1, i 2]) -
+        Stacks.CechCochains.restr M.presheaf h₁ (z ![i 0, i 2]) +
+          Stacks.CechCochains.restr M.presheaf h₂ (z ![i 0, i 1]) := by
+  rw [Stacks.AlgebraicGeometry.Cube.Openness.cechD_apply_eq_sum, Fin.sum_univ_three,
+    Stacks.AlgebraicGeometry.Cube.Openness.restr_inter_le_omit_eq M U z i 0 _ (fun k => by fin_cases k <;> rfl) h₀,
+    Stacks.AlgebraicGeometry.Cube.Openness.restr_inter_le_omit_eq M U z i 1 _ (fun k => by fin_cases k <;> rfl) h₁,
+    Stacks.AlgebraicGeometry.Cube.Openness.restr_inter_le_omit_eq M U z i 2 _ (fun k => by fin_cases k <;> rfl) h₂]
   simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one, neg_smul, Fin.val_two,
     ← sub_eq_add_neg]
   norm_num
 
 /-- Restriction in the structure sheaf, read as a sheaf of modules, is restriction of
 functions. -/
-theorem restr_unit {Z : Scheme.{u}} {A B : Z.Opens} (h : B ≤ A) (x : Γ(Z, A)) :
-    CechCochains.restr (Scheme.Modules.presheaf (SheafOfModules.unit Z.ringCatSheaf)) h x =
-      res h x := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.restr_unit {Z : Scheme.{u}} {A B : Z.Opens} (h : B ≤ A) (x : Γ(Z, A)) :
+    Stacks.CechCochains.restr (Scheme.Modules.presheaf (SheafOfModules.unit Z.ringCatSheaf)) h x =
+      Stacks.AlgebraicGeometry.Cube.res h x := rfl
 
 /-- The intersection of a pair of members of a family of opens. -/
-theorem inter_pair_eq {Z : Scheme.{u}} {ι : Type u} (W : ι → Z.Opens) (s t : ι) :
-    CechCochains.inter W ![s, t] = W s ⊓ W t := by
-  simp only [CechCochains.inter]
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq {Z : Scheme.{u}} {ι : Type u} (W : ι → Z.Opens) (s t : ι) :
+    Stacks.CechCochains.inter W ![s, t] = W s ⊓ W t := by
+  simp only [Stacks.CechCochains.inter]
   apply le_antisymm
   · exact le_inf (iInf_le _ 0) (iInf_le _ 1)
   · refine le_iInf fun k => ?_
@@ -330,9 +330,9 @@ theorem inter_pair_eq {Z : Scheme.{u}} {ι : Type u} (W : ι → Z.Opens) (s t :
     · exact inf_le_right
 
 /-- The intersection of a triple of members of a family of opens. -/
-theorem inter_triple_eq {Z : Scheme.{u}} {ι : Type u} (W : ι → Z.Opens) (s t r : ι) :
-    CechCochains.inter W ![s, t, r] = W s ⊓ W t ⊓ W r := by
-  simp only [CechCochains.inter]
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.inter_triple_eq {Z : Scheme.{u}} {ι : Type u} (W : ι → Z.Opens) (s t r : ι) :
+    Stacks.CechCochains.inter W ![s, t, r] = W s ⊓ W t ⊓ W r := by
+  simp only [Stacks.CechCochains.inter]
   apply le_antisymm
   · exact le_inf (le_inf (iInf_le _ 0) (iInf_le _ 1)) (iInf_le _ 2)
   · refine le_iInf fun k => ?_
@@ -343,15 +343,15 @@ theorem inter_triple_eq {Z : Scheme.{u}} {ι : Type u} (W : ι → Z.Opens) (s t
 
 /-- **A cocycle read through a trivialization.** A Čech `1`-cocycle of a trivialized module,
 read as functions on the pairwise intersections, satisfies the cocycle identity. -/
-theorem res_app_cocycle_of_cechD_eq_zero {Z : Scheme.{u}} {ι : Type u} (W : ι → Z.Opens)
-    (M : Z.Modules) (θ : M ≅ SheafOfModules.unit _) (c : CechCochains.Cochain W M.presheaf 1)
-    (hc : CechCochains.cechD W M.presheaf 1 c = 0) (s t r : ι) :
-    res (B := W s ⊓ W t ⊓ W r) inf_le_left
-        (res (inter_pair_eq W s t).ge (θ.hom.val.app (Opposite.op _) (c ![s, t]))) +
-      res (le_inf (inf_le_left.trans inf_le_right) inf_le_right)
-        (res (inter_pair_eq W t r).ge (θ.hom.val.app (Opposite.op _) (c ![t, r]))) =
-    res (le_inf (inf_le_left.trans inf_le_left) inf_le_right)
-      (res (inter_pair_eq W s r).ge (θ.hom.val.app (Opposite.op _) (c ![s, r]))) := by
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.res_app_cocycle_of_cechD_eq_zero {Z : Scheme.{u}} {ι : Type u} (W : ι → Z.Opens)
+    (M : Z.Modules) (θ : M ≅ SheafOfModules.unit _) (c : Stacks.CechCochains.Cochain W M.presheaf 1)
+    (hc : Stacks.CechCochains.cechD W M.presheaf 1 c = 0) (s t r : ι) :
+    Stacks.AlgebraicGeometry.Cube.res (B := W s ⊓ W t ⊓ W r) inf_le_left
+        (Stacks.AlgebraicGeometry.Cube.res (Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq W s t).ge (θ.hom.val.app (Opposite.op _) (c ![s, t]))) +
+      Stacks.AlgebraicGeometry.Cube.res (le_inf (inf_le_left.trans inf_le_right) inf_le_right)
+        (Stacks.AlgebraicGeometry.Cube.res (Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq W t r).ge (θ.hom.val.app (Opposite.op _) (c ![t, r]))) =
+    Stacks.AlgebraicGeometry.Cube.res (le_inf (inf_le_left.trans inf_le_left) inf_le_right)
+      (Stacks.AlgebraicGeometry.Cube.res (Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq W s r).ge (θ.hom.val.app (Opposite.op _) (c ![s, r]))) := by
   let Θ : ∀ V : Z.Opens, Γ(M, V) → Γ(Z, V) := fun V m => θ.hom.val.app (Opposite.op V) m
   have hΘadd : ∀ V (m m' : Γ(M, V)), Θ V (m + m') = Θ V m + Θ V m' := fun V m m' =>
     map_add (θ.hom.val.app (Opposite.op V)).hom m m'
@@ -359,112 +359,112 @@ theorem res_app_cocycle_of_cechD_eq_zero {Z : Scheme.{u}} {ι : Type u} (W : ι 
     map_sub (θ.hom.val.app (Opposite.op V)).hom m m'
   have hΘzero : ∀ V, Θ V 0 = 0 := fun V => map_zero (θ.hom.val.app (Opposite.op V)).hom
   have hΘres : ∀ {A B : Z.Opens} (h : B ≤ A) (m : Γ(M, A)),
-      Θ B (CechCochains.restr M.presheaf h m) = res h (Θ A m) := fun h m =>
-    app_restr θ.hom h m
-  have hWWW := inter_triple_eq W s t r
+      Θ B (Stacks.CechCochains.restr M.presheaf h m) = Stacks.AlgebraicGeometry.Cube.res h (Θ A m) := fun h m =>
+    Stacks.AlgebraicGeometry.Cube.Openness.app_restr θ.hom h m
+  have hWWW := Stacks.AlgebraicGeometry.Cube.Openness.inter_triple_eq W s t r
   have h := congrFun hc ![s, t, r]
-  rw [CechCochains.Cochain.zero_apply, cechD_one_apply M W c ![s, t, r]
-    (hWWW.le.trans ((inter_pair_eq W t r).ge.trans'
+  rw [Stacks.CechCochains.Cochain.zero_apply, Stacks.AlgebraicGeometry.Cube.Openness.cechD_one_apply M W c ![s, t, r]
+    (hWWW.le.trans ((Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq W t r).ge.trans'
       (le_inf (inf_le_left.trans inf_le_right) inf_le_right)))
-    (hWWW.le.trans ((inter_pair_eq W s r).ge.trans'
+    (hWWW.le.trans ((Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq W s r).ge.trans'
       (le_inf (inf_le_left.trans inf_le_left) inf_le_right)))
-    (hWWW.le.trans ((inter_pair_eq W s t).ge.trans' inf_le_left))] at h
-  have h2 := congrArg (fun m => res hWWW.ge (Θ _ m)) h
-  simp only [hΘadd, hΘsub, hΘzero, hΘres, res_res, map_add, map_sub, map_zero] at h2
-  change res _ (res _ (Θ _ (c ![s, t]))) + res _ (res _ (Θ _ (c ![t, r]))) =
-    res _ (res _ (Θ _ (c ![s, r])))
-  simp only [res_res]
-  have h3 : res ((le_inf (inf_le_left.trans inf_le_right) inf_le_right).trans
-          (inter_pair_eq W t r).ge) (Θ (CechCochains.inter W ![t, r]) (c ![t, r])) -
-      res ((le_inf (inf_le_left.trans inf_le_left) inf_le_right).trans (inter_pair_eq W s r).ge)
-        (Θ (CechCochains.inter W ![s, r]) (c ![s, r])) +
-      res (inf_le_left.trans (inter_pair_eq W s t).ge)
-        (Θ (CechCochains.inter W ![s, t]) (c ![s, t])) = 0 := h2
+    (hWWW.le.trans ((Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq W s t).ge.trans' inf_le_left))] at h
+  have h2 := congrArg (fun m => Stacks.AlgebraicGeometry.Cube.res hWWW.ge (Θ _ m)) h
+  simp only [hΘadd, hΘsub, hΘzero, hΘres, Stacks.AlgebraicGeometry.Cube.res_res, map_add, map_sub, map_zero] at h2
+  change Stacks.AlgebraicGeometry.Cube.res _ (Stacks.AlgebraicGeometry.Cube.res _ (Θ _ (c ![s, t]))) + Stacks.AlgebraicGeometry.Cube.res _ (Stacks.AlgebraicGeometry.Cube.res _ (Θ _ (c ![t, r]))) =
+    Stacks.AlgebraicGeometry.Cube.res _ (Stacks.AlgebraicGeometry.Cube.res _ (Θ _ (c ![s, r])))
+  simp only [Stacks.AlgebraicGeometry.Cube.res_res]
+  have h3 : Stacks.AlgebraicGeometry.Cube.res ((le_inf (inf_le_left.trans inf_le_right) inf_le_right).trans
+          (Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq W t r).ge) (Θ (Stacks.CechCochains.inter W ![t, r]) (c ![t, r])) -
+      Stacks.AlgebraicGeometry.Cube.res ((le_inf (inf_le_left.trans inf_le_left) inf_le_right).trans (Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq W s r).ge)
+        (Θ (Stacks.CechCochains.inter W ![s, r]) (c ![s, r])) +
+      Stacks.AlgebraicGeometry.Cube.res (inf_le_left.trans (Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq W s t).ge)
+        (Θ (Stacks.CechCochains.inter W ![s, t]) (c ![s, t])) = 0 := h2
   linear_combination h3
 
 /-- **A face coboundary read through a trivialization.** If the base change along `j` of a Čech
 `1`-cochain `c` of a trivialized module is a coboundary, then the pulled-back functions of `c`
 on opens `O k` lying over the members `W' (s k)` are a coboundary. -/
-theorem exists_res_app_eq_sub_of_cochainBaseChange {Z Q : Scheme.{u}} (j : Z ⟶ Q)
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.exists_res_app_eq_sub_of_cochainBaseChange {Z Q : Scheme.{u}} (j : Z ⟶ Q)
     {ι : Type u} (W' : ι → Q.Opens) (VZ : ι → Z.Opens) (hVZ : ∀ s, VZ s = j ⁻¹ᵁ W' s)
-    (M : Q.Modules) (θ : M ≅ SheafOfModules.unit _) (c : CechCochains.Cochain W' M.presheaf 1)
-    (eZ : CechCochains.Cochain VZ ((Scheme.Modules.pullback j).obj M).presheaf 0)
+    (M : Q.Modules) (θ : M ≅ SheafOfModules.unit _) (c : Stacks.CechCochains.Cochain W' M.presheaf 1)
+    (eZ : Stacks.CechCochains.Cochain VZ ((Scheme.Modules.pullback j).obj M).presheaf 0)
     (hZ : cochainBaseChange j W' VZ (Equiv.refl _) M hVZ 1 c =
-      CechCochains.cechD VZ ((Scheme.Modules.pullback j).obj M).presheaf 0 eZ)
+      Stacks.CechCochains.cechD VZ ((Scheme.Modules.pullback j).obj M).presheaf 0 eZ)
     {κ : Type*} (s : κ → ι) (O : κ → Z.Opens) (hO : ∀ k, O k ≤ VZ (s k)) :
-    ∃ e : ∀ k, Γ(Z, O k), ∀ k k', ∀ h : O k ⊓ O k' ≤ j ⁻¹ᵁ CechCochains.inter W' ![s k, s k'],
-      res h (j.app _ (θ.hom.val.app (Opposite.op _) (c ![s k, s k']))) =
-        res inf_le_right (e k') - res inf_le_left (e k) := by
-  let Ψ := pullbackTriv j M θ
-  have hUle : ∀ k, O k ≤ CechCochains.inter VZ (fun _ => s k) := fun k => by
+    ∃ e : ∀ k, Γ(Z, O k), ∀ k k', ∀ h : O k ⊓ O k' ≤ j ⁻¹ᵁ Stacks.CechCochains.inter W' ![s k, s k'],
+      Stacks.AlgebraicGeometry.Cube.res h (j.app _ (θ.hom.val.app (Opposite.op _) (c ![s k, s k']))) =
+        Stacks.AlgebraicGeometry.Cube.res inf_le_right (e k') - Stacks.AlgebraicGeometry.Cube.res inf_le_left (e k) := by
+  let Ψ := Stacks.AlgebraicGeometry.Cube.Openness.pullbackTriv j M θ
+  have hUle : ∀ k, O k ≤ Stacks.CechCochains.inter VZ (fun _ => s k) := fun k => by
     rw [inter_const]
     exact hO k
-  refine ⟨fun k => res (hUle k) (Ψ.hom.val.app _ (eZ fun _ => s k)), fun k k' hO' => ?_⟩
-  have hle : O k ⊓ O k' ≤ CechCochains.inter VZ ![s k, s k'] :=
-    (inf_le_inf (hO k) (hO k')).trans (inter_pair_eq VZ _ _).ge
+  refine ⟨fun k => Stacks.AlgebraicGeometry.Cube.res (hUle k) (Ψ.hom.val.app _ (eZ fun _ => s k)), fun k k' hO' => ?_⟩
+  have hle : O k ⊓ O k' ≤ Stacks.CechCochains.inter VZ ![s k, s k'] :=
+    (inf_le_inf (hO k) (hO k')).trans (Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq VZ _ _).ge
   have h := congrFun hZ ![s k, s k']
-  rw [cechD_zero_apply _ VZ eZ ![s k, s k'] (le_iInf fun _ => iInf_le _ 1)
+  rw [Stacks.AlgebraicGeometry.Cube.Openness.cechD_zero_apply _ VZ eZ ![s k, s k'] (le_iInf fun _ => iInf_le _ 1)
     (le_iInf fun _ => iInf_le _ 0)] at h
   have hΨres : ∀ {A B : Z.Opens} (h : B ≤ A) (m : Γ((Scheme.Modules.pullback j).obj M, A)),
-      Ψ.hom.val.app (Opposite.op B) (CechCochains.restr _ h m) =
-        res h (Ψ.hom.val.app (Opposite.op A) m) := fun h m => app_restr Ψ.hom h m
+      Ψ.hom.val.app (Opposite.op B) (Stacks.CechCochains.restr _ h m) =
+        Stacks.AlgebraicGeometry.Cube.res h (Ψ.hom.val.app (Opposite.op A) m) := fun h m => Stacks.AlgebraicGeometry.Cube.Openness.app_restr Ψ.hom h m
   have hΨsub : ∀ V' (m m' : Γ((Scheme.Modules.pullback j).obj M, V')),
       Ψ.hom.val.app (Opposite.op V') (m - m') =
         Ψ.hom.val.app (Opposite.op V') m - Ψ.hom.val.app (Opposite.op V') m' := fun V' m m' =>
     map_sub (Ψ.hom.val.app (Opposite.op V')).hom m m'
-  rw [← pullbackTriv_pullbackSections j M θ, ← hΨres hO']
+  rw [← Stacks.AlgebraicGeometry.Cube.Openness.pullbackTriv_pullbackSections j M θ, ← hΨres hO']
   have hcb : cochainBaseChange j W' VZ (Equiv.refl _) M hVZ 1 c ![s k, s k'] =
-      CechCochains.restr _ (inter_eq_preimage _ W' VZ (Equiv.refl _) hVZ ![s k, s k']).le
+      Stacks.CechCochains.restr _ (inter_eq_preimage _ W' VZ (Equiv.refl _) hVZ ![s k, s k']).le
         (pullbackSections j M _ (c ![s k, s k'])) := rfl
-  rw [show CechCochains.restr _ hO' (pullbackSections j M _ (c ![s k, s k'])) =
-      CechCochains.restr _ hle
+  rw [show Stacks.CechCochains.restr _ hO' (pullbackSections j M _ (c ![s k, s k'])) =
+      Stacks.CechCochains.restr _ hle
         (cochainBaseChange j W' VZ (Equiv.refl _) M hVZ 1 c ![s k, s k']) by
-      rw [hcb, CechCochains.restr_restr]
+      rw [hcb, Stacks.CechCochains.restr_restr]
       rfl, h, map_sub, hΨsub]
   congr 1 <;>
-  · refine (app_restr Ψ.hom hle _).trans ?_
-    refine (congrArg (res hle) (app_restr Ψ.hom _ _)).trans ?_
-    exact (res_res _ _ _).trans (res_res _ _ _).symm
+  · refine (Stacks.AlgebraicGeometry.Cube.Openness.app_restr Ψ.hom hle _).trans ?_
+    refine (congrArg (Stacks.AlgebraicGeometry.Cube.res hle) (Stacks.AlgebraicGeometry.Cube.Openness.app_restr Ψ.hom _ _)).trans ?_
+    exact (Stacks.AlgebraicGeometry.Cube.res_res _ _ _).trans (Stacks.AlgebraicGeometry.Cube.res_res _ _ _).symm
 
 /-- **A face coboundary through `appLE`.** If the base change along `j` of a Čech `1`-cochain
 `c` of a trivialized module is a coboundary, then the images under `j.appLE` of the functions of
 `c` on the pairwise intersections of the `W' (s k)` are a coboundary on the opens `O k`. -/
-theorem exists_appLE_eq_sub_of_cochainBaseChange {Z Q : Scheme.{u}} (j : Z ⟶ Q)
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.exists_appLE_eq_sub_of_cochainBaseChange {Z Q : Scheme.{u}} (j : Z ⟶ Q)
     {ι : Type u} (W' : ι → Q.Opens) (VZ : ι → Z.Opens) (hVZ : ∀ s, VZ s = j ⁻¹ᵁ W' s)
-    (M : Q.Modules) (θ : M ≅ SheafOfModules.unit _) (c : CechCochains.Cochain W' M.presheaf 1)
-    (eZ : CechCochains.Cochain VZ ((Scheme.Modules.pullback j).obj M).presheaf 0)
+    (M : Q.Modules) (θ : M ≅ SheafOfModules.unit _) (c : Stacks.CechCochains.Cochain W' M.presheaf 1)
+    (eZ : Stacks.CechCochains.Cochain VZ ((Scheme.Modules.pullback j).obj M).presheaf 0)
     (hZ : cochainBaseChange j W' VZ (Equiv.refl _) M hVZ 1 c =
-      CechCochains.cechD VZ ((Scheme.Modules.pullback j).obj M).presheaf 0 eZ)
+      Stacks.CechCochains.cechD VZ ((Scheme.Modules.pullback j).obj M).presheaf 0 eZ)
     {κ : Type*} (s : κ → ι) (O : κ → Z.Opens) (hO : ∀ k, O k ≤ VZ (s k))
     (hle : ∀ k k', O k ⊓ O k' ≤ j ⁻¹ᵁ (W' (s k) ⊓ W' (s k'))) :
     ∃ e : ∀ k, Γ(Z, O k), ∀ k k',
       (j.appLE _ (O k ⊓ O k') (hle k k')).hom
-          (res (inter_pair_eq W' (s k) (s k')).ge
+          (Stacks.AlgebraicGeometry.Cube.res (Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq W' (s k) (s k')).ge
             (θ.hom.val.app (Opposite.op _) (c ![s k, s k']))) =
-        res inf_le_right (e k') - res inf_le_left (e k) := by
-  obtain ⟨e, he⟩ := exists_res_app_eq_sub_of_cochainBaseChange j W' VZ hVZ M θ c eZ hZ s O hO
+        Stacks.AlgebraicGeometry.Cube.res inf_le_right (e k') - Stacks.AlgebraicGeometry.Cube.res inf_le_left (e k) := by
+  obtain ⟨e, he⟩ := Stacks.AlgebraicGeometry.Cube.Openness.exists_res_app_eq_sub_of_cochainBaseChange j W' VZ hVZ M θ c eZ hZ s O hO
   refine ⟨e, fun k k' => Eq.trans ?_ (he k k' (by
-    rw [inter_pair_eq]
+    rw [Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq]
     exact hle k k'))⟩
-  change (Q.presheaf.map (homOfLE (inter_pair_eq W' (s k) (s k')).ge).op ≫
+  change (Q.presheaf.map (homOfLE (Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq W' (s k) (s k')).ge).op ≫
     j.appLE _ (O k ⊓ O k') (hle k k')).hom (θ.hom.val.app (Opposite.op _) (c ![s k, s k'])) = _
   rw [Scheme.Hom.map_appLE]
   rfl
 
 /-- **A coboundary read through a trivialization.** A Čech `1`-cochain of a trivialized module
 whose functions on the pairwise intersections are a coboundary is a coboundary. -/
-theorem exists_cechD_eq_of_res_app_eq_sub {Z : Scheme.{u}} {ι : Type u} (W : ι → Z.Opens)
-    (M : Z.Modules) (θ : M ≅ SheafOfModules.unit _) (c : CechCochains.Cochain W M.presheaf 1)
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.exists_cechD_eq_of_res_app_eq_sub {Z : Scheme.{u}} {ι : Type u} (W : ι → Z.Opens)
+    (M : Z.Modules) (θ : M ≅ SheafOfModules.unit _) (c : Stacks.CechCochains.Cochain W M.presheaf 1)
     (e : ∀ s, Γ(Z, W s))
-    (he : ∀ s t, res (inter_pair_eq W s t).ge (θ.hom.val.app (Opposite.op _) (c ![s, t])) =
-      res inf_le_right (e t) - res inf_le_left (e s)) :
-    ∃ c' : CechCochains.Cochain W M.presheaf 0, CechCochains.cechD W M.presheaf 0 c' = c := by
+    (he : ∀ s t, Stacks.AlgebraicGeometry.Cube.res (Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq W s t).ge (θ.hom.val.app (Opposite.op _) (c ![s, t])) =
+      Stacks.AlgebraicGeometry.Cube.res inf_le_right (e t) - Stacks.AlgebraicGeometry.Cube.res inf_le_left (e s)) :
+    ∃ c' : Stacks.CechCochains.Cochain W M.presheaf 0, Stacks.CechCochains.cechD W M.presheaf 0 c' = c := by
   let Θ : ∀ V : Z.Opens, Γ(M, V) → Γ(Z, V) := fun V m => θ.hom.val.app (Opposite.op V) m
   have hΘsub : ∀ V (m m' : Γ(M, V)), Θ V (m - m') = Θ V m - Θ V m' := fun V m m' =>
     map_sub (θ.hom.val.app (Opposite.op V)).hom m m'
   have hΘres : ∀ {A B : Z.Opens} (h : B ≤ A) (m : Γ(M, A)),
-      Θ B (CechCochains.restr M.presheaf h m) = res h (Θ A m) := fun h m =>
-    app_restr θ.hom h m
+      Θ B (Stacks.CechCochains.restr M.presheaf h m) = Stacks.AlgebraicGeometry.Cube.res h (Θ A m) := fun h m =>
+    Stacks.AlgebraicGeometry.Cube.Openness.app_restr θ.hom h m
   have hΘinj : ∀ V' (m m' : Γ(M, V')), Θ V' m = Θ V' m' → m = m' := fun V' m m' h =>
     (Stacks.SheafOfModules.inv_val_app_hom_val_app θ _ m).symm.trans
       ((congrArg (θ.inv.val.app (Opposite.op V')) h).trans
@@ -472,26 +472,26 @@ theorem exists_cechD_eq_of_res_app_eq_sub {Z : Scheme.{u}} {ι : Type u} (W : ι
   let Θinv : ∀ V : Z.Opens, Γ(Z, V) → Γ(M, V) := fun V x' => θ.inv.val.app (Opposite.op V) x'
   have hinv : ∀ V' (x' : Γ(Z, V')), Θ V' (Θinv V' x') = x' :=
     fun V' x' => Stacks.SheafOfModules.hom_val_app_inv_val_app θ _ x'
-  have hle0 : ∀ i : Fin 1 → ι, CechCochains.inter W i ≤ W (i 0) := fun i => iInf_le _ 0
-  let c₀ : CechCochains.Cochain W M.presheaf 0 := fun i => Θinv _ (res (hle0 i) (e (i 0)))
+  have hle0 : ∀ i : Fin 1 → ι, Stacks.CechCochains.inter W i ≤ W (i 0) := fun i => iInf_le _ 0
+  let c₀ : Stacks.CechCochains.Cochain W M.presheaf 0 := fun i => Θinv _ (Stacks.AlgebraicGeometry.Cube.res (hle0 i) (e (i 0)))
   refine ⟨c₀, funext fun i => ?_⟩
   obtain ⟨s, t, rfl⟩ : ∃ s t, i = ![s, t] :=
     ⟨i 0, i 1, funext fun k => by fin_cases k <;> rfl⟩
   apply hΘinj
-  have h₁ : CechCochains.inter W ![s, t] ≤ CechCochains.inter W (fun _ : Fin 1 => t) :=
+  have h₁ : Stacks.CechCochains.inter W ![s, t] ≤ Stacks.CechCochains.inter W (fun _ : Fin 1 => t) :=
     le_iInf fun _ => iInf_le (fun k => W (![s, t] k)) 1
-  have h₀ : CechCochains.inter W ![s, t] ≤ CechCochains.inter W (fun _ : Fin 1 => s) :=
+  have h₀ : Stacks.CechCochains.inter W ![s, t] ≤ Stacks.CechCochains.inter W (fun _ : Fin 1 => s) :=
     le_iInf fun _ => iInf_le (fun k => W (![s, t] k)) 0
-  rw [cechD_zero_apply M W c₀ ![s, t] h₁ h₀, hΘsub]
-  change Θ _ (CechCochains.restr M.presheaf h₁ (c₀ fun _ => t)) -
-    Θ _ (CechCochains.restr M.presheaf h₀ (c₀ fun _ => s)) = _
+  rw [Stacks.AlgebraicGeometry.Cube.Openness.cechD_zero_apply M W c₀ ![s, t] h₁ h₀, hΘsub]
+  change Θ _ (Stacks.CechCochains.restr M.presheaf h₁ (c₀ fun _ => t)) -
+    Θ _ (Stacks.CechCochains.restr M.presheaf h₀ (c₀ fun _ => s)) = _
   rw [hΘres h₁, hΘres h₀]
   simp only [c₀]
-  rw [hinv, hinv, res_res, res_res]
-  refine res_injective_of_eq (inter_pair_eq W s t).ge (inter_pair_eq W s t) ?_
-  have hsub : ∀ {A B : Z.Opens} (h : B ≤ A) (u v : Γ(Z, A)), res h (u - v) = res h u - res h v :=
+  rw [hinv, hinv, Stacks.AlgebraicGeometry.Cube.res_res, Stacks.AlgebraicGeometry.Cube.res_res]
+  refine Stacks.AlgebraicGeometry.Cube.res_injective_of_eq (Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq W s t).ge (Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq W s t) ?_
+  have hsub : ∀ {A B : Z.Opens} (h : B ≤ A) (u v : Γ(Z, A)), Stacks.AlgebraicGeometry.Cube.res h (u - v) = Stacks.AlgebraicGeometry.Cube.res h u - Stacks.AlgebraicGeometry.Cube.res h v :=
     fun h u v => map_sub (Z.presheaf.map (homOfLE h).op).hom u v
-  rw [hsub, res_res, res_res]
+  rw [hsub, Stacks.AlgebraicGeometry.Cube.res_res, Stacks.AlgebraicGeometry.Cube.res_res]
   exact (he s t).symm
 
 /-- **Degree one on a product of proper geometrically integral schemes.** Let `Q = X ×_K Y`
@@ -500,7 +500,7 @@ let `M` be a trivial module on `Q`. A Čech `1`-cocycle of `M` on the cover by b
 affine covers, whose pullbacks to the two faces through `y` and through `x` are coboundaries, is a
 coboundary. This is the Künneth lemma `AlgebraicGeometry.Cube.exists_coboundary_of_faces` read
 through the trivialization. -/
-theorem exists_cechD_eq_of_faces {K : Type u} [Field K] {X Y Q : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.exists_cechD_eq_of_faces {K : Type u} [Field K] {X Y Q : Scheme.{u}}
     {f : X ⟶ Spec (.of K)} {g : Y ⟶ Spec (.of K)}
     [IsProper f] [GeometricallyIntegral f] [IsProper g] [GeometricallyIntegral g]
     {pX : Q ⟶ X} {pY : Q ⟶ Y} (hsq : IsPullback pX pY f g)
@@ -508,37 +508,37 @@ theorem exists_cechD_eq_of_faces {K : Type u} [Field K] {X Y Q : Scheme.{u}}
     {I J : Type u} [Finite I] [Finite J] (U : I → X.Opens) (V : J → Y.Opens)
     (hUa : ∀ a, IsAffineOpen (U a)) (hVa : ∀ b, IsAffineOpen (V b))
     (hU : (⊤ : X.Opens) = ⨆ a, U a) (hV : (⊤ : Y.Opens) = ⨆ b, V b)
-    (W' : I × J → Q.Opens) (hW' : ∀ s, W' s = Cube.W pX pY U V s)
+    (W' : I × J → Q.Opens) (hW' : ∀ s, W' s = Stacks.AlgebraicGeometry.Cube.W pX pY U V s)
     (M : Q.Modules) (θ : M ≅ SheafOfModules.unit _)
-    (jX : X ⟶ Q) (hjX : jX = faceX hsq y hy) (VX : I × J → X.Opens)
+    (jX : X ⟶ Q) (hjX : jX = Stacks.AlgebraicGeometry.Cube.faceX hsq y hy) (VX : I × J → X.Opens)
     (hVX : ∀ s, VX s = jX ⁻¹ᵁ W' s)
-    (jY : Y ⟶ Q) (hjY : jY = faceY hsq x hx) (VY : I × J → Y.Opens)
+    (jY : Y ⟶ Q) (hjY : jY = Stacks.AlgebraicGeometry.Cube.faceY hsq x hx) (VY : I × J → Y.Opens)
     (hVY : ∀ s, VY s = jY ⁻¹ᵁ W' s)
-    (c : CechCochains.Cochain W' M.presheaf 1) (hc : CechCochains.cechD W' M.presheaf 1 c = 0)
-    (eX : CechCochains.Cochain VX ((Scheme.Modules.pullback jX).obj M).presheaf 0)
+    (c : Stacks.CechCochains.Cochain W' M.presheaf 1) (hc : Stacks.CechCochains.cechD W' M.presheaf 1 c = 0)
+    (eX : Stacks.CechCochains.Cochain VX ((Scheme.Modules.pullback jX).obj M).presheaf 0)
     (hX : cochainBaseChange jX W' VX (Equiv.refl _) M hVX 1 c =
-      CechCochains.cechD VX ((Scheme.Modules.pullback jX).obj M).presheaf 0 eX)
-    (eY : CechCochains.Cochain VY ((Scheme.Modules.pullback jY).obj M).presheaf 0)
+      Stacks.CechCochains.cechD VX ((Scheme.Modules.pullback jX).obj M).presheaf 0 eX)
+    (eY : Stacks.CechCochains.Cochain VY ((Scheme.Modules.pullback jY).obj M).presheaf 0)
     (hY : cochainBaseChange jY W' VY (Equiv.refl _) M hVY 1 c =
-      CechCochains.cechD VY ((Scheme.Modules.pullback jY).obj M).presheaf 0 eY) :
-    ∃ c' : CechCochains.Cochain W' M.presheaf 0, CechCochains.cechD W' M.presheaf 0 c' = c := by
-  obtain rfl : W' = Cube.W pX pY U V := funext hW'
+      Stacks.CechCochains.cechD VY ((Scheme.Modules.pullback jY).obj M).presheaf 0 eY) :
+    ∃ c' : Stacks.CechCochains.Cochain W' M.presheaf 0, Stacks.CechCochains.cechD W' M.presheaf 0 c' = c := by
+  obtain rfl : W' = Stacks.AlgebraicGeometry.Cube.W pX pY U V := funext hW'
   subst hjX hjY
-  let cs : ∀ s t : I × J, Γ(Q, Cube.W pX pY U V s ⊓ Cube.W pX pY U V t) := fun s t =>
-    res (inter_pair_eq _ s t).ge (θ.hom.val.app (Opposite.op _) (c ![s, t]))
-  obtain ⟨a₀, hxa⟩ := exists_range_subset x U hU
-  obtain ⟨b₀, hyb⟩ := exists_range_subset y V hV
-  have hXK := exists_appLE_eq_sub_of_cochainBaseChange (faceX hsq y hy) _ VX hVX M θ c eX hX
+  let cs : ∀ s t : I × J, Γ(Q, Stacks.AlgebraicGeometry.Cube.W pX pY U V s ⊓ Stacks.AlgebraicGeometry.Cube.W pX pY U V t) := fun s t =>
+    Stacks.AlgebraicGeometry.Cube.res (Stacks.AlgebraicGeometry.Cube.Openness.inter_pair_eq _ s t).ge (θ.hom.val.app (Opposite.op _) (c ![s, t]))
+  obtain ⟨a₀, hxa⟩ := Stacks.AlgebraicGeometry.Cube.Openness.exists_range_subset x U hU
+  obtain ⟨b₀, hyb⟩ := Stacks.AlgebraicGeometry.Cube.Openness.exists_range_subset y V hV
+  have hXK := Stacks.AlgebraicGeometry.Cube.Openness.exists_appLE_eq_sub_of_cochainBaseChange (Stacks.AlgebraicGeometry.Cube.faceX hsq y hy) _ VX hVX M θ c eX hX
     (fun a => (a, b₀)) U (fun a => by
       rw [hVX]
-      exact le_faceX_preimage hsq y hy hyb) (le_faceX_preimage_W hsq hy U V hyb)
-  have hYK := exists_appLE_eq_sub_of_cochainBaseChange (faceY hsq x hx) _ VY hVY M θ c eY hY
+      exact Stacks.AlgebraicGeometry.Cube.le_faceX_preimage hsq y hy hyb) (Stacks.AlgebraicGeometry.Cube.le_faceX_preimage_W hsq hy U V hyb)
+  have hYK := Stacks.AlgebraicGeometry.Cube.Openness.exists_appLE_eq_sub_of_cochainBaseChange (Stacks.AlgebraicGeometry.Cube.faceY hsq x hx) _ VY hVY M θ c eY hY
     (fun b => (a₀, b)) V (fun b => by
       rw [hVY]
-      exact le_faceY_preimage hsq x hx hxa) (le_faceY_preimage_W hsq hx U V hxa)
-  obtain ⟨e, he⟩ := exists_coboundary_of_faces hsq x hx y hy U V hUa hVa hU hV a₀ hxa b₀ hyb
-    cs (res_app_cocycle_of_cechD_eq_zero _ M θ c hc) hXK hYK
-  exact exists_cechD_eq_of_res_app_eq_sub _ M θ c e he
+      exact Stacks.AlgebraicGeometry.Cube.le_faceY_preimage hsq x hx hxa) (Stacks.AlgebraicGeometry.Cube.le_faceY_preimage_W hsq hx U V hxa)
+  obtain ⟨e, he⟩ := Stacks.AlgebraicGeometry.Cube.exists_coboundary_of_faces hsq x hx y hy U V hUa hVa hU hV a₀ hxa b₀ hyb
+    cs (Stacks.AlgebraicGeometry.Cube.Openness.res_app_cocycle_of_cechD_eq_zero _ M θ c hc) hXK hYK
+  exact Stacks.AlgebraicGeometry.Cube.Openness.exists_cechD_eq_of_res_app_eq_sub _ M θ c e he
 
 section Fibre
 
@@ -547,157 +547,157 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g :
   (R : Type u) [CommRing R] [Algebra k R] (𝔮 : Ideal R) [𝔮.IsPrime]
 
 /-- `Q = X_R ×_R Y_R`. -/
-theorem isPullback_Q : IsPullback
-    (pullback.map (pullback.fst f g ≫ f) (φR R) f (φR R) (pullback.fst f g) (𝟙 _) (𝟙 _)
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.isPullback_Q : IsPullback
+    (pullback.map (pullback.fst f g ≫ f) (Stacks.AlgebraicGeometry.Cube.Openness.φR R) f (Stacks.AlgebraicGeometry.Cube.Openness.φR R) (pullback.fst f g) (𝟙 _) (𝟙 _)
       (by simp) (by simp))
-    (pullback.map (pullback.fst f g ≫ f) (φR R) g (φR R) (pullback.snd f g) (𝟙 _) (𝟙 _)
+    (pullback.map (pullback.fst f g ≫ f) (Stacks.AlgebraicGeometry.Cube.Openness.φR R) g (Stacks.AlgebraicGeometry.Cube.Openness.φR R) (pullback.snd f g) (𝟙 _) (𝟙 _)
       (by simp [pullback.condition]) (by simp))
-    (qX f R) (qY g R) :=
-  isPullback_map_of_isPullback (IsPullback.of_hasPullback f g) _ rfl (φR R)
+    (Stacks.AlgebraicGeometry.Cube.Openness.qX f R) (Stacks.AlgebraicGeometry.Cube.Openness.qY g R) :=
+  Stacks.CategoryTheory.Limits.isPullback_map_of_isPullback (IsPullback.of_hasPullback f g) _ rfl (Stacks.AlgebraicGeometry.Cube.Openness.φR R)
 
 /-- The projection `Q ⟶ X_R`. -/
-noncomputable abbrev prX : Q f g R ⟶ XR f R :=
-  pullback.map (pullback.fst f g ≫ f) (φR R) f (φR R) (pullback.fst f g) (𝟙 _) (𝟙 _)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.prX : Stacks.AlgebraicGeometry.Cube.Openness.Q f g R ⟶ Stacks.AlgebraicGeometry.Cube.Openness.XR f R :=
+  pullback.map (pullback.fst f g ≫ f) (Stacks.AlgebraicGeometry.Cube.Openness.φR R) f (Stacks.AlgebraicGeometry.Cube.Openness.φR R) (pullback.fst f g) (𝟙 _) (𝟙 _)
     (by simp) (by simp)
 
 /-- The projection `Q ⟶ Y_R`. -/
-noncomputable abbrev prY : Q f g R ⟶ YR g R :=
-  pullback.map (pullback.fst f g ≫ f) (φR R) g (φR R) (pullback.snd f g) (𝟙 _) (𝟙 _)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.prY : Stacks.AlgebraicGeometry.Cube.Openness.Q f g R ⟶ Stacks.AlgebraicGeometry.Cube.Openness.YR g R :=
+  pullback.map (pullback.fst f g ≫ f) (Stacks.AlgebraicGeometry.Cube.Openness.φR R) g (Stacks.AlgebraicGeometry.Cube.Openness.φR R) (pullback.snd f g) (𝟙 _) (𝟙 _)
     (by simp [pullback.condition]) (by simp)
 
 /-- The projection `Q ⟶ X_R` lies over `Spec R`. -/
-theorem prX_qX : prX f g R ≫ qX f R = qR f g R :=
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.prX_qX : Stacks.AlgebraicGeometry.Cube.Openness.prX f g R ≫ Stacks.AlgebraicGeometry.Cube.Openness.qX f R = Stacks.AlgebraicGeometry.Cube.Openness.qR f g R :=
   (pullback.lift_snd _ _ _).trans (Category.comp_id _)
 
 /-- The projection `Q ⟶ Y_R` lies over `Spec R`. -/
-theorem prY_qY : prY f g R ≫ qY g R = qR f g R :=
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.prY_qY : Stacks.AlgebraicGeometry.Cube.Openness.prY f g R ≫ Stacks.AlgebraicGeometry.Cube.Openness.qY g R = Stacks.AlgebraicGeometry.Cube.Openness.qR f g R :=
   (pullback.lift_snd _ _ _).trans (Category.comp_id _)
 
 /-- The fibre of `Y_R` over `𝔮`. -/
-abbrev YRκ : Scheme.{u} := pullback (qY g R) (σR R 𝔮)
+abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.YRκ : Scheme.{u} := pullback (Stacks.AlgebraicGeometry.Cube.Openness.qY g R) (Stacks.AlgebraicGeometry.Cube.Openness.σR R 𝔮)
 
 /-- The projection `Y_{R,κ} ⟶ Y_R`. -/
-abbrev gY : YRκ g R 𝔮 ⟶ YR g R := pullback.fst _ _
+abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.gY : Stacks.AlgebraicGeometry.Cube.Openness.YRκ g R 𝔮 ⟶ Stacks.AlgebraicGeometry.Cube.Openness.YR g R := pullback.fst _ _
 
 /-- The structure morphism `Y_{R,κ} ⟶ Spec κ`. -/
-abbrev qYκ : YRκ g R 𝔮 ⟶ Spec (.of 𝔮.ResidueField) := pullback.snd _ _
+abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.qYκ : Stacks.AlgebraicGeometry.Cube.Openness.YRκ g R 𝔮 ⟶ Spec (.of 𝔮.ResidueField) := pullback.snd _ _
 
 /-- The face of the fibre, `Y_{R,κ} ⟶ Q_κ`. -/
-noncomputable def jYκ : YRκ g R 𝔮 ⟶ Qκ f g R 𝔮 :=
-  pullback.map _ _ _ _ (jY f g x hx R) (𝟙 _) (𝟙 _)
-    (by rw [jY_qR, Category.comp_id]) (by simp)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Cube.Openness.jYκ : Stacks.AlgebraicGeometry.Cube.Openness.YRκ g R 𝔮 ⟶ Stacks.AlgebraicGeometry.Cube.Openness.Qκ f g R 𝔮 :=
+  pullback.map _ _ _ _ (Stacks.AlgebraicGeometry.Cube.Openness.jY f g x hx R) (𝟙 _) (𝟙 _)
+    (by rw [Stacks.AlgebraicGeometry.Cube.Openness.jY_qR, Category.comp_id]) (by simp)
 
 /-- The face `Y_{R,κ} ⟶ Q_κ` lies over `Spec κ`. -/
-theorem jYκ_qκ : jYκ f g x hx R 𝔮 ≫ qκ f g R 𝔮 = qYκ g R 𝔮 := by
-  rw [jYκ, pullback.lift_snd, Category.comp_id]
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.jYκ_qκ : Stacks.AlgebraicGeometry.Cube.Openness.jYκ f g x hx R 𝔮 ≫ Stacks.AlgebraicGeometry.Cube.Openness.qκ f g R 𝔮 = Stacks.AlgebraicGeometry.Cube.Openness.qYκ g R 𝔮 := by
+  rw [Stacks.AlgebraicGeometry.Cube.Openness.jYκ, pullback.lift_snd, Category.comp_id]
 
 /-- The face `Y_{R,κ} ⟶ Q_κ` is the base change of the face `Y_R ⟶ Q`. -/
-theorem jYκ_gQ : jYκ f g x hx R 𝔮 ≫ gQ f g R 𝔮 = gY g R 𝔮 ≫ jY f g x hx R := by
-  rw [jYκ, pullback.lift_fst]
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.jYκ_gQ : Stacks.AlgebraicGeometry.Cube.Openness.jYκ f g x hx R 𝔮 ≫ Stacks.AlgebraicGeometry.Cube.Openness.gQ f g R 𝔮 = Stacks.AlgebraicGeometry.Cube.Openness.gY g R 𝔮 ≫ Stacks.AlgebraicGeometry.Cube.Openness.jY f g x hx R := by
+  rw [Stacks.AlgebraicGeometry.Cube.Openness.jYκ, pullback.lift_fst]
 
 /-- The projection `Q_κ ⟶ X_{R,κ}`. -/
-noncomputable abbrev pXκ : Qκ f g R 𝔮 ⟶ XRκ f R 𝔮 :=
-  pullback.map (qR f g R) (σR R 𝔮) (qX f R) (σR R 𝔮) (prX f g R) (𝟙 _) (𝟙 _)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.pXκ : Stacks.AlgebraicGeometry.Cube.Openness.Qκ f g R 𝔮 ⟶ Stacks.AlgebraicGeometry.Cube.Openness.XRκ f R 𝔮 :=
+  pullback.map (Stacks.AlgebraicGeometry.Cube.Openness.qR f g R) (Stacks.AlgebraicGeometry.Cube.Openness.σR R 𝔮) (Stacks.AlgebraicGeometry.Cube.Openness.qX f R) (Stacks.AlgebraicGeometry.Cube.Openness.σR R 𝔮) (Stacks.AlgebraicGeometry.Cube.Openness.prX f g R) (𝟙 _) (𝟙 _)
     (by simp) (by simp)
 
 /-- The projection `Q_κ ⟶ Y_{R,κ}`. -/
-noncomputable abbrev pYκ : Qκ f g R 𝔮 ⟶ YRκ g R 𝔮 :=
-  pullback.map (qR f g R) (σR R 𝔮) (qY g R) (σR R 𝔮) (prY f g R) (𝟙 _) (𝟙 _)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.pYκ : Stacks.AlgebraicGeometry.Cube.Openness.Qκ f g R 𝔮 ⟶ Stacks.AlgebraicGeometry.Cube.Openness.YRκ g R 𝔮 :=
+  pullback.map (Stacks.AlgebraicGeometry.Cube.Openness.qR f g R) (Stacks.AlgebraicGeometry.Cube.Openness.σR R 𝔮) (Stacks.AlgebraicGeometry.Cube.Openness.qY g R) (Stacks.AlgebraicGeometry.Cube.Openness.σR R 𝔮) (Stacks.AlgebraicGeometry.Cube.Openness.prY f g R) (𝟙 _) (𝟙 _)
     (by simp) (by simp)
 
 /-- **`Q_κ = X_{R,κ} ×_κ Y_{R,κ}`.** -/
-theorem isPullback_Qκ : IsPullback (pXκ f g R 𝔮) (pYκ f g R 𝔮) (qXκ f R 𝔮) (qYκ g R 𝔮) :=
-  isPullback_map_of_isPullback (isPullback_Q f g R) (qR f g R) (prX_qX f g R) (σR R 𝔮)
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.isPullback_Qκ : IsPullback (Stacks.AlgebraicGeometry.Cube.Openness.pXκ f g R 𝔮) (Stacks.AlgebraicGeometry.Cube.Openness.pYκ f g R 𝔮) (Stacks.AlgebraicGeometry.Cube.Openness.qXκ f R 𝔮) (Stacks.AlgebraicGeometry.Cube.Openness.qYκ g R 𝔮) :=
+  Stacks.CategoryTheory.Limits.isPullback_map_of_isPullback (Stacks.AlgebraicGeometry.Cube.Openness.isPullback_Q f g R) (Stacks.AlgebraicGeometry.Cube.Openness.qR f g R) (Stacks.AlgebraicGeometry.Cube.Openness.prX_qX f g R) (Stacks.AlgebraicGeometry.Cube.Openness.σR R 𝔮)
 
 /-- The `R`-point of `Y_R` through `y`. -/
-noncomputable def yR : Spec (.of R) ⟶ YR g R :=
-  pullback.lift (φR R ≫ y) (𝟙 _) (by rw [Category.assoc, hy, Category.comp_id, Category.id_comp])
+noncomputable def _root_.Stacks.AlgebraicGeometry.Cube.Openness.yR : Spec (.of R) ⟶ Stacks.AlgebraicGeometry.Cube.Openness.YR g R :=
+  pullback.lift (Stacks.AlgebraicGeometry.Cube.Openness.φR R ≫ y) (𝟙 _) (by rw [Category.assoc, hy, Category.comp_id, Category.id_comp])
 
 /-- The `κ`-point of `Y_{R,κ}` through `y`. -/
-noncomputable def yκ : Spec (.of 𝔮.ResidueField) ⟶ YRκ g R 𝔮 :=
-  pullback.lift (σR R 𝔮 ≫ yR g y hy R) (𝟙 _) (by
-    rw [Category.assoc, yR, pullback.lift_snd, Category.comp_id, Category.id_comp])
+noncomputable def _root_.Stacks.AlgebraicGeometry.Cube.Openness.yκ : Spec (.of 𝔮.ResidueField) ⟶ Stacks.AlgebraicGeometry.Cube.Openness.YRκ g R 𝔮 :=
+  pullback.lift (Stacks.AlgebraicGeometry.Cube.Openness.σR R 𝔮 ≫ Stacks.AlgebraicGeometry.Cube.Openness.yR g y hy R) (𝟙 _) (by
+    rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.yR, pullback.lift_snd, Category.comp_id, Category.id_comp])
 
 /-- The point `y_κ` is a section of `Y_{R,κ} ⟶ Spec κ`. -/
-theorem yκ_qYκ : yκ g y hy R 𝔮 ≫ qYκ g R 𝔮 = 𝟙 _ := by rw [yκ, pullback.lift_snd]
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.yκ_qYκ : Stacks.AlgebraicGeometry.Cube.Openness.yκ g y hy R 𝔮 ≫ Stacks.AlgebraicGeometry.Cube.Openness.qYκ g R 𝔮 = 𝟙 _ := by rw [Stacks.AlgebraicGeometry.Cube.Openness.yκ, pullback.lift_snd]
 
 /-- The `R`-point of `X_R` through `x`. -/
-noncomputable def xR : Spec (.of R) ⟶ XR f R :=
-  pullback.lift (φR R ≫ x) (𝟙 _) (by rw [Category.assoc, hx, Category.comp_id, Category.id_comp])
+noncomputable def _root_.Stacks.AlgebraicGeometry.Cube.Openness.xR : Spec (.of R) ⟶ Stacks.AlgebraicGeometry.Cube.Openness.XR f R :=
+  pullback.lift (Stacks.AlgebraicGeometry.Cube.Openness.φR R ≫ x) (𝟙 _) (by rw [Category.assoc, hx, Category.comp_id, Category.id_comp])
 
 /-- The `κ`-point of `X_{R,κ}` through `x`. -/
-noncomputable def xκ : Spec (.of 𝔮.ResidueField) ⟶ XRκ f R 𝔮 :=
-  pullback.lift (σR R 𝔮 ≫ xR f x hx R) (𝟙 _) (by
-    rw [Category.assoc, xR, pullback.lift_snd, Category.comp_id, Category.id_comp])
+noncomputable def _root_.Stacks.AlgebraicGeometry.Cube.Openness.xκ : Spec (.of 𝔮.ResidueField) ⟶ Stacks.AlgebraicGeometry.Cube.Openness.XRκ f R 𝔮 :=
+  pullback.lift (Stacks.AlgebraicGeometry.Cube.Openness.σR R 𝔮 ≫ Stacks.AlgebraicGeometry.Cube.Openness.xR f x hx R) (𝟙 _) (by
+    rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.xR, pullback.lift_snd, Category.comp_id, Category.id_comp])
 
 /-- The point `x_κ` is a section of `X_{R,κ} ⟶ Spec κ`. -/
-theorem xκ_qXκ : xκ f x hx R 𝔮 ≫ qXκ f R 𝔮 = 𝟙 _ := by rw [xκ, pullback.lift_snd]
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.xκ_qXκ : Stacks.AlgebraicGeometry.Cube.Openness.xκ f x hx R 𝔮 ≫ Stacks.AlgebraicGeometry.Cube.Openness.qXκ f R 𝔮 = 𝟙 _ := by rw [Stacks.AlgebraicGeometry.Cube.Openness.xκ, pullback.lift_snd]
 
 /-- The face `X_R ⟶ Q` is a section of the projection `Q ⟶ X_R`. -/
-theorem jX_prX : jX f g y hy R ≫ prX f g R = 𝟙 _ := by
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.jX_prX : Stacks.AlgebraicGeometry.Cube.Openness.jX f g y hy R ≫ Stacks.AlgebraicGeometry.Cube.Openness.prX f g R = 𝟙 _ := by
   apply pullback.hom_ext
-  · rw [Category.assoc, prX, pullback.lift_fst, jX, ← Category.assoc, pullback.lift_fst,
+  · rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.prX, pullback.lift_fst, Stacks.AlgebraicGeometry.Cube.Openness.jX, ← Category.assoc, pullback.lift_fst,
       Category.assoc, pullback.lift_fst, Category.comp_id, Category.id_comp]
-  · rw [Category.assoc, prX_qX, jX_qR, Category.id_comp]
+  · rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.prX_qX, Stacks.AlgebraicGeometry.Cube.Openness.jX_qR, Category.id_comp]
 
 /-- The face `X_R ⟶ Q` followed by `Q ⟶ Y_R` is `X_R ⟶ Spec R` followed by `y_R`. -/
-theorem jX_prY : jX f g y hy R ≫ prY f g R = qX f R ≫ yR g y hy R := by
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.jX_prY : Stacks.AlgebraicGeometry.Cube.Openness.jX f g y hy R ≫ Stacks.AlgebraicGeometry.Cube.Openness.prY f g R = Stacks.AlgebraicGeometry.Cube.Openness.qX f R ≫ Stacks.AlgebraicGeometry.Cube.Openness.yR g y hy R := by
   apply pullback.hom_ext
-  · rw [Category.assoc, prY, pullback.lift_fst, jX, ← Category.assoc, pullback.lift_fst,
-      Category.assoc, pullback.lift_snd, Category.assoc, yR, pullback.lift_fst,
+  · rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.prY, pullback.lift_fst, Stacks.AlgebraicGeometry.Cube.Openness.jX, ← Category.assoc, pullback.lift_fst,
+      Category.assoc, pullback.lift_snd, Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.yR, pullback.lift_fst,
       ← Category.assoc, ← Category.assoc, pullback.condition]
-  · rw [Category.assoc, prY_qY, jX_qR, Category.assoc, yR, pullback.lift_snd,
+  · rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.prY_qY, Stacks.AlgebraicGeometry.Cube.Openness.jX_qR, Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.yR, pullback.lift_snd,
       Category.comp_id]
 
 /-- The face `Y_R ⟶ Q` is a section of the projection `Q ⟶ Y_R`. -/
-theorem jY_prY : jY f g x hx R ≫ prY f g R = 𝟙 _ := by
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.jY_prY : Stacks.AlgebraicGeometry.Cube.Openness.jY f g x hx R ≫ Stacks.AlgebraicGeometry.Cube.Openness.prY f g R = 𝟙 _ := by
   apply pullback.hom_ext
-  · rw [Category.assoc, prY, pullback.lift_fst, jY, ← Category.assoc, pullback.lift_fst,
+  · rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.prY, pullback.lift_fst, Stacks.AlgebraicGeometry.Cube.Openness.jY, ← Category.assoc, pullback.lift_fst,
       Category.assoc, pullback.lift_snd, Category.comp_id, Category.id_comp]
-  · rw [Category.assoc, prY_qY, jY_qR, Category.id_comp]
+  · rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.prY_qY, Stacks.AlgebraicGeometry.Cube.Openness.jY_qR, Category.id_comp]
 
 /-- The face `Y_R ⟶ Q` followed by `Q ⟶ X_R` is `Y_R ⟶ Spec R` followed by `x_R`. -/
-theorem jY_prX : jY f g x hx R ≫ prX f g R = qY g R ≫ xR f x hx R := by
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.jY_prX : Stacks.AlgebraicGeometry.Cube.Openness.jY f g x hx R ≫ Stacks.AlgebraicGeometry.Cube.Openness.prX f g R = Stacks.AlgebraicGeometry.Cube.Openness.qY g R ≫ Stacks.AlgebraicGeometry.Cube.Openness.xR f x hx R := by
   apply pullback.hom_ext
-  · rw [Category.assoc, prX, pullback.lift_fst, jY, ← Category.assoc, pullback.lift_fst,
-      Category.assoc, pullback.lift_fst, Category.assoc, xR, pullback.lift_fst,
+  · rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.prX, pullback.lift_fst, Stacks.AlgebraicGeometry.Cube.Openness.jY, ← Category.assoc, pullback.lift_fst,
+      Category.assoc, pullback.lift_fst, Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.xR, pullback.lift_fst,
       ← Category.assoc, ← Category.assoc, pullback.condition]
-  · rw [Category.assoc, prX_qX, jY_qR, Category.assoc, xR, pullback.lift_snd,
+  · rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.prX_qX, Stacks.AlgebraicGeometry.Cube.Openness.jY_qR, Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.xR, pullback.lift_snd,
       Category.comp_id]
 
 /-- The face of the fibre through `y` is the face of the fibre product through `y_κ`. -/
-theorem jXκ_eq_faceX : jXκ f g y hy R 𝔮 =
-    faceX (isPullback_Qκ f g R 𝔮) (yκ g y hy R 𝔮) (yκ_qYκ g y hy R 𝔮) := by
-  apply (isPullback_Qκ f g R 𝔮).hom_ext
-  · rw [faceX_fst]
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.jXκ_eq_faceX : Stacks.AlgebraicGeometry.Cube.Openness.jXκ f g y hy R 𝔮 =
+    Stacks.AlgebraicGeometry.Cube.faceX (Stacks.AlgebraicGeometry.Cube.Openness.isPullback_Qκ f g R 𝔮) (Stacks.AlgebraicGeometry.Cube.Openness.yκ g y hy R 𝔮) (Stacks.AlgebraicGeometry.Cube.Openness.yκ_qYκ g y hy R 𝔮) := by
+  apply (Stacks.AlgebraicGeometry.Cube.Openness.isPullback_Qκ f g R 𝔮).hom_ext
+  · rw [Stacks.AlgebraicGeometry.Cube.faceX_fst]
     apply pullback.hom_ext
-    · rw [Category.assoc, pXκ, pullback.lift_fst, ← Category.assoc, jXκ_gQ, Category.assoc,
-        jX_prX, Category.comp_id, Category.id_comp]
-    · rw [Category.assoc, pXκ, pullback.lift_snd, Category.comp_id, jXκ_qκ, Category.id_comp]
-  · rw [faceX_snd]
+    · rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.pXκ, pullback.lift_fst, ← Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.jXκ_gQ, Category.assoc,
+        Stacks.AlgebraicGeometry.Cube.Openness.jX_prX, Category.comp_id, Category.id_comp]
+    · rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.pXκ, pullback.lift_snd, Category.comp_id, Stacks.AlgebraicGeometry.Cube.Openness.jXκ_qκ, Category.id_comp]
+  · rw [Stacks.AlgebraicGeometry.Cube.faceX_snd]
     apply pullback.hom_ext
-    · rw [Category.assoc, pYκ, pullback.lift_fst, ← Category.assoc, jXκ_gQ, Category.assoc,
-        jX_prY, Category.assoc, yκ, pullback.lift_fst, ← Category.assoc, ← Category.assoc,
+    · rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.pYκ, pullback.lift_fst, ← Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.jXκ_gQ, Category.assoc,
+        Stacks.AlgebraicGeometry.Cube.Openness.jX_prY, Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.yκ, pullback.lift_fst, ← Category.assoc, ← Category.assoc,
         pullback.condition]
-    · rw [Category.assoc, pYκ, pullback.lift_snd, Category.comp_id, jXκ_qκ, Category.assoc, yκ,
+    · rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.pYκ, pullback.lift_snd, Category.comp_id, Stacks.AlgebraicGeometry.Cube.Openness.jXκ_qκ, Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.yκ,
         pullback.lift_snd, Category.comp_id]
 
 /-- The face of the fibre through `x` is the face of the fibre product through `x_κ`. -/
-theorem jYκ_eq_faceY : jYκ f g x hx R 𝔮 =
-    faceY (isPullback_Qκ f g R 𝔮) (xκ f x hx R 𝔮) (xκ_qXκ f x hx R 𝔮) := by
-  apply (isPullback_Qκ f g R 𝔮).hom_ext
-  · rw [faceY_fst]
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.jYκ_eq_faceY : Stacks.AlgebraicGeometry.Cube.Openness.jYκ f g x hx R 𝔮 =
+    Stacks.AlgebraicGeometry.Cube.faceY (Stacks.AlgebraicGeometry.Cube.Openness.isPullback_Qκ f g R 𝔮) (Stacks.AlgebraicGeometry.Cube.Openness.xκ f x hx R 𝔮) (Stacks.AlgebraicGeometry.Cube.Openness.xκ_qXκ f x hx R 𝔮) := by
+  apply (Stacks.AlgebraicGeometry.Cube.Openness.isPullback_Qκ f g R 𝔮).hom_ext
+  · rw [Stacks.AlgebraicGeometry.Cube.faceY_fst]
     apply pullback.hom_ext
-    · rw [Category.assoc, pXκ, pullback.lift_fst, ← Category.assoc, jYκ_gQ, Category.assoc,
-        jY_prX, Category.assoc, xκ, pullback.lift_fst, ← Category.assoc, ← Category.assoc,
+    · rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.pXκ, pullback.lift_fst, ← Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.jYκ_gQ, Category.assoc,
+        Stacks.AlgebraicGeometry.Cube.Openness.jY_prX, Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.xκ, pullback.lift_fst, ← Category.assoc, ← Category.assoc,
         pullback.condition]
-    · rw [Category.assoc, pXκ, pullback.lift_snd, Category.comp_id, jYκ_qκ, Category.assoc, xκ,
+    · rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.pXκ, pullback.lift_snd, Category.comp_id, Stacks.AlgebraicGeometry.Cube.Openness.jYκ_qκ, Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.xκ,
         pullback.lift_snd, Category.comp_id]
-  · rw [faceY_snd]
+  · rw [Stacks.AlgebraicGeometry.Cube.faceY_snd]
     apply pullback.hom_ext
-    · rw [Category.assoc, pYκ, pullback.lift_fst, ← Category.assoc, jYκ_gQ, Category.assoc,
-        jY_prY, Category.comp_id, Category.id_comp]
-    · rw [Category.assoc, pYκ, pullback.lift_snd, Category.comp_id, jYκ_qκ, Category.id_comp]
+    · rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.pYκ, pullback.lift_fst, ← Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.jYκ_gQ, Category.assoc,
+        Stacks.AlgebraicGeometry.Cube.Openness.jY_prY, Category.comp_id, Category.id_comp]
+    · rw [Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.pYκ, pullback.lift_snd, Category.comp_id, Stacks.AlgebraicGeometry.Cube.Openness.jYκ_qκ, Category.id_comp]
 
 end Fibre
 
@@ -708,62 +708,62 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g :
   {I J : Type u} (UX : I → X.Opens) (UY : J → Y.Opens)
 
 /-- The cover of `X_{R,κ}` induced by `UX`. -/
-abbrev UXκ (a : I) : (XRκ f R 𝔮).Opens := gX f R 𝔮 ⁻¹ᵁ (pullback.fst f (φR R) ⁻¹ᵁ UX a)
+abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.UXκ (a : I) : (Stacks.AlgebraicGeometry.Cube.Openness.XRκ f R 𝔮).Opens := Stacks.AlgebraicGeometry.Cube.Openness.gX f R 𝔮 ⁻¹ᵁ (pullback.fst f (Stacks.AlgebraicGeometry.Cube.Openness.φR R) ⁻¹ᵁ UX a)
 
 /-- The cover of `Y_{R,κ}` induced by `UY`. -/
-abbrev UYκ (b : J) : (YRκ g R 𝔮).Opens := gY g R 𝔮 ⁻¹ᵁ (pullback.fst g (φR R) ⁻¹ᵁ UY b)
+abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.UYκ (b : J) : (Stacks.AlgebraicGeometry.Cube.Openness.YRκ g R 𝔮).Opens := Stacks.AlgebraicGeometry.Cube.Openness.gY g R 𝔮 ⁻¹ᵁ (pullback.fst g (Stacks.AlgebraicGeometry.Cube.Openness.φR R) ⁻¹ᵁ UY b)
 
 /-- The composite `Q_κ ⟶ X_{R,κ} ⟶ X_R ⟶ X` equals `Q_κ ⟶ Q ⟶ X ×_k Y ⟶ X`. -/
-theorem pXκ_comp : pXκ f g R 𝔮 ≫ gX f R 𝔮 ≫ pullback.fst f (φR R) =
-    gQ f g R 𝔮 ≫ pullback.fst (pullback.fst f g ≫ f) (φR R) ≫ pullback.fst f g := by
-  rw [← Category.assoc, pXκ, pullback.lift_fst, Category.assoc, prX, pullback.lift_fst]
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.pXκ_comp : Stacks.AlgebraicGeometry.Cube.Openness.pXκ f g R 𝔮 ≫ Stacks.AlgebraicGeometry.Cube.Openness.gX f R 𝔮 ≫ pullback.fst f (Stacks.AlgebraicGeometry.Cube.Openness.φR R) =
+    Stacks.AlgebraicGeometry.Cube.Openness.gQ f g R 𝔮 ≫ pullback.fst (pullback.fst f g ≫ f) (Stacks.AlgebraicGeometry.Cube.Openness.φR R) ≫ pullback.fst f g := by
+  rw [← Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.pXκ, pullback.lift_fst, Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.prX, pullback.lift_fst]
 
 /-- The composite `Q_κ ⟶ Y_{R,κ} ⟶ Y_R ⟶ Y` equals `Q_κ ⟶ Q ⟶ X ×_k Y ⟶ Y`. -/
-theorem pYκ_comp : pYκ f g R 𝔮 ≫ gY g R 𝔮 ≫ pullback.fst g (φR R) =
-    gQ f g R 𝔮 ≫ pullback.fst (pullback.fst f g ≫ f) (φR R) ≫ pullback.snd f g := by
-  rw [← Category.assoc, pYκ, pullback.lift_fst, Category.assoc, prY, pullback.lift_fst]
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.pYκ_comp : Stacks.AlgebraicGeometry.Cube.Openness.pYκ f g R 𝔮 ≫ Stacks.AlgebraicGeometry.Cube.Openness.gY g R 𝔮 ≫ pullback.fst g (Stacks.AlgebraicGeometry.Cube.Openness.φR R) =
+    Stacks.AlgebraicGeometry.Cube.Openness.gQ f g R 𝔮 ≫ pullback.fst (pullback.fst f g ≫ f) (Stacks.AlgebraicGeometry.Cube.Openness.φR R) ≫ pullback.snd f g := by
+  rw [← Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.pYκ, pullback.lift_fst, Category.assoc, Stacks.AlgebraicGeometry.Cube.Openness.prY, pullback.lift_fst]
 
 /-- The preimage in `Q_κ` of the product open `W s` of `Q` is the product open of the induced
 covers of `X_{R,κ}` and `Y_{R,κ}`. -/
-theorem Wκ_eq_W (s : I × J) :
-    gQ f g R 𝔮 ⁻¹ᵁ W f g R UX UY s =
-      Cube.W (pXκ f g R 𝔮) (pYκ f g R 𝔮) (UXκ f R 𝔮 UX) (UYκ g R 𝔮 UY) s := by
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.Wκ_eq_W (s : I × J) :
+    Stacks.AlgebraicGeometry.Cube.Openness.gQ f g R 𝔮 ⁻¹ᵁ Stacks.AlgebraicGeometry.Cube.Openness.W f g R UX UY s =
+      Stacks.AlgebraicGeometry.Cube.W (Stacks.AlgebraicGeometry.Cube.Openness.pXκ f g R 𝔮) (Stacks.AlgebraicGeometry.Cube.Openness.pYκ f g R 𝔮) (Stacks.AlgebraicGeometry.Cube.Openness.UXκ f R 𝔮 UX) (Stacks.AlgebraicGeometry.Cube.Openness.UYκ g R 𝔮 UY) s := by
   ext p
-  simp only [W, Cube.W, Cube.box, Scheme.Hom.preimage_inf, TopologicalSpace.Opens.coe_inf,
+  simp only [Stacks.AlgebraicGeometry.Cube.Openness.W, Stacks.AlgebraicGeometry.Cube.W, Stacks.AlgebraicGeometry.Cube.box, Scheme.Hom.preimage_inf, TopologicalSpace.Opens.coe_inf,
     Set.mem_inter_iff, SetLike.mem_coe, Scheme.Hom.mem_preimage]
   rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply,
     ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply,
     ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply]
-  simp only [pXκ_comp, pYκ_comp]
+  simp only [Stacks.AlgebraicGeometry.Cube.Openness.pXκ_comp, Stacks.AlgebraicGeometry.Cube.Openness.pYκ_comp]
 
 /-- If every `UX a` is affine, so is every `UXκ a`. -/
-theorem isAffineOpen_UXκ (hUXa : ∀ a, IsAffineOpen (UX a)) (a : I) :
-    IsAffineOpen (UXκ f R 𝔮 UX a) := by
-  have : IsAffineHom (pullback.fst f (φR R)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.isAffineOpen_UXκ (hUXa : ∀ a, IsAffineOpen (UX a)) (a : I) :
+    IsAffineOpen (Stacks.AlgebraicGeometry.Cube.Openness.UXκ f R 𝔮 UX a) := by
+  have : IsAffineHom (pullback.fst f (Stacks.AlgebraicGeometry.Cube.Openness.φR R)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (IsPullback.of_hasPullback f (φR R)).flip inferInstance
-  have : IsAffineHom (gX f R 𝔮) :=
+      (IsPullback.of_hasPullback f (Stacks.AlgebraicGeometry.Cube.Openness.φR R)).flip inferInstance
+  have : IsAffineHom (Stacks.AlgebraicGeometry.Cube.Openness.gX f R 𝔮) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (IsPullback.of_hasPullback (qX f R) (σR R 𝔮)).flip inferInstance
+      (IsPullback.of_hasPullback (Stacks.AlgebraicGeometry.Cube.Openness.qX f R) (Stacks.AlgebraicGeometry.Cube.Openness.σR R 𝔮)).flip inferInstance
   exact ((hUXa a).preimage _).preimage _
 
 /-- If every `UY b` is affine, so is every `UYκ b`. -/
-theorem isAffineOpen_UYκ (hUYa : ∀ b, IsAffineOpen (UY b)) (b : J) :
-    IsAffineOpen (UYκ g R 𝔮 UY b) :=
-  isAffineOpen_UXκ g R 𝔮 UY hUYa b
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.isAffineOpen_UYκ (hUYa : ∀ b, IsAffineOpen (UY b)) (b : J) :
+    IsAffineOpen (Stacks.AlgebraicGeometry.Cube.Openness.UYκ g R 𝔮 UY b) :=
+  Stacks.AlgebraicGeometry.Cube.Openness.isAffineOpen_UXκ g R 𝔮 UY hUYa b
 
 /-- If the `UX a` cover `X`, the `UXκ a` cover `X_{R,κ}`. -/
-theorem iSup_UXκ (hUX : (⊤ : X.Opens) = ⨆ a, UX a) :
-    (⊤ : (XRκ f R 𝔮).Opens) = ⨆ a, UXκ f R 𝔮 UX a := by
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.iSup_UXκ (hUX : (⊤ : X.Opens) = ⨆ a, UX a) :
+    (⊤ : (Stacks.AlgebraicGeometry.Cube.Openness.XRκ f R 𝔮).Opens) = ⨆ a, Stacks.AlgebraicGeometry.Cube.Openness.UXκ f R 𝔮 UX a := by
   refine (eq_top_iff.mpr fun p _ => ?_).symm
-  have : pullback.fst f (φR R) (gX f R 𝔮 p) ∈ ⨆ a, UX a := hUX ▸ trivial
+  have : pullback.fst f (Stacks.AlgebraicGeometry.Cube.Openness.φR R) (Stacks.AlgebraicGeometry.Cube.Openness.gX f R 𝔮 p) ∈ ⨆ a, UX a := hUX ▸ trivial
   obtain ⟨a, ha⟩ := Opens.mem_iSup.mp this
   exact Opens.mem_iSup.mpr ⟨a, ha⟩
 
 /-- If the `UY b` cover `Y`, the `UYκ b` cover `Y_{R,κ}`. -/
-theorem iSup_UYκ (hUY : (⊤ : Y.Opens) = ⨆ b, UY b) :
-    (⊤ : (YRκ g R 𝔮).Opens) = ⨆ b, UYκ g R 𝔮 UY b :=
-  iSup_UXκ g R 𝔮 UY hUY
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.iSup_UYκ (hUY : (⊤ : Y.Opens) = ⨆ b, UY b) :
+    (⊤ : (Stacks.AlgebraicGeometry.Cube.Openness.YRκ g R 𝔮).Opens) = ⨆ b, Stacks.AlgebraicGeometry.Cube.Openness.UYκ g R 𝔮 UY b :=
+  Stacks.AlgebraicGeometry.Cube.Openness.iSup_UXκ g R 𝔮 UY hUY
 
 end Cover
 

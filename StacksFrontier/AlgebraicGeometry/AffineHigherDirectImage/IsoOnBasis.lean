@@ -21,7 +21,7 @@ which is bijective on the members of a basis has an isomorphism for its sheafifi
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImagePresheaf
 
 universe u
@@ -44,7 +44,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 theorem isIso_rightDerivedPlus_pushforward_map_of_isIso_hgroup {F G : X.Modules} (φ : F ⟶ G)
     (n : ℕ) {B : Set S.Opens} (hB : Opens.IsBasis B)
     (hiso : ∀ V ∈ B, IsIso ((Hfunctor X.ringCatSheaf (f ⁻¹ᵁ V) n).map φ)) :
-    IsIso (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).map φ) := by
+    IsIso (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).map φ) := by
   refine (NatIso.isIso_map_iff
     (higherDirectImage_iso_sheafify_preimageCohomology (Stacks.SchemeCohomology.hom f) n) φ).2 ?_
   refine

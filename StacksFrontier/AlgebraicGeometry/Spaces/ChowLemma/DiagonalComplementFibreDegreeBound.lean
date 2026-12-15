@@ -32,22 +32,24 @@ bound.
 * [Stacks Project, Tag 072B](https://stacks.math.columbia.edu/tag/072B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- An integer *bounds the fibre degrees* of a scheme morphism to a presheaf when every
 field-valued base change of it is represented by a finite locally free scheme over the field
 spectrum of rank at most that integer. -/
-abbrev BoundsFibreDegrees (B : BigFppfSite.{u}) (S : Scheme.{u})
+abbrev BoundsFibreDegrees (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (U : BigFppfOver B S hS)
     (f : yoneda.obj U ⟶ X) (n : ℤ) : Prop :=
   ∀ (k : Type u) [Field k] (T : BigFppfOver B S hS),
-    ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k)) →
+    ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k)) →
       ∀ ξ : yoneda.obj T ⟶ X,
         ∃ (V : BigFppfOver B S hS) (p : V ⟶ T) (i : yoneda.obj V ⟶ yoneda.obj U) (r : ℕ),
           (r : ℤ) ≤ n ∧
@@ -58,13 +60,13 @@ abbrev BoundsFibreDegrees (B : BigFppfSite.{u}) (S : Scheme.{u})
 /-- **The universal bound of [Stacks, Tag 03JL] is the existence of a bound on the fibre
 degrees.** -/
 theorem hasUniversallyBoundedFibers_iff_exists_boundsFibreDegrees (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ X) :
     HasUniversallyBoundedFibers B S hS U f ↔ ∃ n : ℤ, BoundsFibreDegrees B S hS U f n :=
   Iff.rfl
 
 /-- A bound on the fibre degrees stays a bound when it is enlarged. -/
-theorem BoundsFibreDegrees.mono {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem BoundsFibreDegrees.mono {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS}
     {f : yoneda.obj U ⟶ X} {n n' : ℤ} (h : BoundsFibreDegrees B S hS U f n) (hle : n ≤ n') :
     BoundsFibreDegrees B S hS U f n' := by
@@ -72,7 +74,7 @@ theorem BoundsFibreDegrees.mono {B : BigFppfSite.{u}} {S : Scheme.{u}}
   obtain ⟨V, p, i, r, hr, hrest⟩ := h k T hT ξ
   exact ⟨V, p, i, r, hr.trans hle, hrest⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A bound on the fibre degrees of a chart bounds the number of pairwise distinct lifts of
 every field-valued point.** If `N` bounds the fibre degrees of `c : W ⟶ X`, then any `n` pairwise
@@ -81,7 +83,7 @@ theorem forall_le_of_boundsFibreDegrees
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (W : BigFppfOver B S hS) (c : yoneda.obj W ⟶ X)
     (N : ℤ) (hN : BoundsFibreDegrees B S hS W c N) :
     ∀ (K : Type u) (_ : Field K) (T : BigFppfOver B S hS)
-      (_ : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of K))
+      (_ : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of K))
       (ξ : yoneda.obj T ⟶ X) (n : ℕ) (w : Fin n → (T ⟶ W)),
         (∀ k, yoneda.map (w k) ≫ c = ξ) → Function.Injective w → (n : ℤ) ≤ N := by
   intro K hK T eT ξ n w hw hwinj
@@ -140,3 +142,4 @@ end SpacesEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

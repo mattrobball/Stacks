@@ -60,8 +60,9 @@ goal carries both spellings of the composite's action on `x'`.
 * [Stacks Project, Tag 0C0V](https://stacks.math.columbia.edu/tag/0C0V)
 -/
 
+namespace Stacks
 open CategoryTheory Limits
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 open scoped TensorProduct
 
 universe u
@@ -192,3 +193,4 @@ public theorem cartesian_stalk_tensor_flat
   exact IsLocalization.flat C M
 
 end AlgebraicGeometry.BaseChangeStalk
+end Stacks

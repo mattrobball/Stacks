@@ -25,23 +25,25 @@ global function on a complex induces multiplication by it on `RΓ(X, -)` and on 
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 variable {C D H : Type*} [Category* C] [Category* D] [Category* H]
-  [Preadditive C] [Preadditive D] [Preadditive H] {R : Type*} [Semiring R]
+  [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] [CategoryTheory.Preadditive H] {R : Type*} [Semiring R]
   [CategoryTheory.Linear R C] [CategoryTheory.Linear R D] [CategoryTheory.Linear R H]
 
 /-- **A right derived functor sends `r • 𝟙` to `r • 𝟙`**, for a right derived functor of a
 linear functor along a linear localization functor. -/
 theorem rightDerived_map_smul_id (RF : D ⥤ H) {F : C ⥤ H} {L : C ⥤ D} (α : F ⟶ L ⋙ RF)
-    (W : MorphismProperty C) [L.IsLocalization W] [RF.IsRightDerivedFunctor α W]
+    (W : CategoryTheory.MorphismProperty C) [L.IsLocalization W] [RF.IsRightDerivedFunctor α W]
     [F.Linear R] [L.Linear R] (r : R) (X : D) :
     RF.map (r • 𝟙 X) = r • 𝟙 (RF.obj X) := by
   let γ : RF ⟶ RF :=
     { app := fun Y => RF.map (r • 𝟙 Y)
       naturality := fun Y Z g => by
         rw [← RF.map_comp, ← RF.map_comp, CategoryTheory.Linear.comp_smul,
-          CategoryTheory.Linear.smul_comp, Category.comp_id, Category.id_comp] }
+          CategoryTheory.Linear.smul_comp, CategoryTheory.Category.comp_id, CategoryTheory.Category.id_comp] }
   have h : γ = r • 𝟙 RF := by
     refine RF.rightDerived_ext α W RF γ (r • 𝟙 RF) ?_
     ext Y
@@ -52,8 +54,9 @@ theorem rightDerived_map_smul_id (RF : D ⥤ H) {F : C ⥤ H} {L : C ⥤ D} (α 
       _ = F.map (r • 𝟙 Y) ≫ α.app Y := (α.naturality _).symm
       _ = α.app Y ≫ (r • 𝟙 (RF.obj (L.obj Y))) := by
           rw [F.map_smul, F.map_id, CategoryTheory.Linear.smul_comp,
-            CategoryTheory.Linear.comp_smul, Category.id_comp]
-          exact congrArg (r • ·) (Category.comp_id (α.app Y)).symm
-  exact NatTrans.congr_app h X
+            CategoryTheory.Linear.comp_smul, CategoryTheory.Category.id_comp]
+          exact congrArg (r • ·) (CategoryTheory.Category.comp_id (α.app Y)).symm
+  exact CategoryTheory.NatTrans.congr_app h X
 
 end CategoryTheory.Functor
+end Stacks

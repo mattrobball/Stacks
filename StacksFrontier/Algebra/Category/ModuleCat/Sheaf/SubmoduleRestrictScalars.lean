@@ -50,6 +50,7 @@ unify spellings of that sheaf — the failure mode recorded in the implementatio
 * [Stacks Project, Tag 01AC](https://stacks.math.columbia.edu/tag/01AC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v v₁ u₁ u
@@ -57,6 +58,7 @@ universe v v₁ u₁ u
 open CategoryTheory Opposite
 
 namespace SheafOfModules.Submodule
+open scoped _root_.SheafOfModules _root_.SheafOfModules.Submodule
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   {R R' : Sheaf J RingCat.{u}} (α : R ⟶ R') {M : SheafOfModules.{v} R'} (N : M.Submodule)
@@ -89,3 +91,4 @@ theorem restrictScalars_monotone {N₁ N₂ : M.Submodule} (h : N₁ ≤ N₂) :
 end SheafOfModules.Submodule
 
 end
+end Stacks

@@ -46,15 +46,17 @@ The source's hypothesis "locally quasi-finite" is the conjunction of Mathlib's
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [IsSeparated (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **Stacks 0F57, part (1).** For a separated locally quasi-finite morphism `f : X ⟶ Y` and a
 geometric point `ȳ` of `Y`, the stalk at `ȳ` of the proper-support direct image `f_!F` is the
@@ -65,7 +67,7 @@ public def properSupportStalkFunctorIso (s : GeometricPoint Y.obj) :
     properSupportFunctor.{u, max (u + 1) v} B f ⋙
         (geometricPointSitePoint B Y.obj Y.property s).sheafFiber
           (A := AddCommGrpCat.{max (u + 1) v}) ≅
-      Adjunction.sigmaFamily (fun x : GeometricFiberPoint B f s =>
+      CategoryTheory.Adjunction.sigmaFamily (fun x : GeometricFiberPoint B f s =>
         (geometricPointSitePoint B X.obj X.property (x.toGeometricPoint B f s)).sheafFiber
           (A := AddCommGrpCat.{max (u + 1) v})) :=
   Functor.isoWhiskerRight (fShriekFunctorIsoProperSupport.{u, v} B f).symm _ ≪≫
@@ -84,3 +86,4 @@ public theorem properSupportFunctor_exact :
     ⟨preservesFiniteLimits_of_natIso e, preservesFiniteColimits_of_natIso e⟩
 
 end AlgebraicGeometry.SmallEtale
+end Stacks

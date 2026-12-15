@@ -100,7 +100,7 @@ public theorem hasPullback_ofArrows (i j : ι) : HasPullback (π i) (π j) :=
 
 /-- The fibre product of two members of a covering family. -/
 public noncomputable abbrev pair (i j : ι) : C :=
-  @pullback _ _ _ _ _ (π i) (π j) (hasPullback_ofArrows e K π hV i j)
+  @Limits.pullback _ _ _ _ _ (π i) (π j) (hasPullback_ofArrows e K π hV i j)
 
 /-- The first projection of the fibre product of two members. -/
 public noncomputable abbrev pairFst (i j : ι) : pair e K π hV i j ⟶ V i :=
@@ -147,7 +147,7 @@ public noncomputable def testPullbacks :
   isPullback i j := isPullback_left_of_isPullback S toOver e
     (hpres _ hV (Presieve.ofArrows.mk i) (π j) _ _ (isPullback_pair e K π hV i j))
   p₁_q i j := Over.w (toOver.map (pairFst e K π hV i j))
-  P₃ i j k := @pullback _ _ _ _ _ (pairSnd e K π hV i j) (pairFst e K π hV j k)
+  P₃ i j k := @Limits.pullback _ _ _ _ _ (pairSnd e K π hV i j) (pairFst e K π hV j k)
     (hasPullback_triple e K π hV i j k)
   r₁₂ i j k := (toOver.map (@pullback.fst _ _ _ _ _ (pairSnd e K π hV i j)
     (pairFst e K π hV j k) (hasPullback_triple e K π hV i j k))).left
@@ -168,7 +168,7 @@ end TestPullbacks
 effective.** -/
 public theorem isEffective_of_sieve_mem {I : Type*} {S' : Scheme.{u}} {X : I → Scheme.{u}}
     {f : ∀ i, X i ⟶ S'} (hf : Sieve.ofArrows X f ∈ Scheme.fpqcTopology.{u} S')
-    (D : QuasicoherentDescentData f) : D.IsEffective := by
+    (D : AlgebraicGeometry.QuasicoherentDescentData f) : D.IsEffective := by
   have := Stacks.Descent.qcohPseudofunctor.isEquivalence_toDescentData f hf
   obtain ⟨M, ⟨i⟩⟩ := Functor.EssSurj.mem_essImage
     (F := Stacks.Descent.qcohPseudofunctor.toDescentData f) (Stacks.Descent.descentDataLift D)
@@ -222,7 +222,7 @@ variable [EssentiallySmall.{u} C] [K.HasPullbacks] [K.IsStableUnderBaseChange]
   {ι : Type*} {V : ι → C} (dd : ∀ i, SliceCokernelDatum S toOver K hSh hR M (V i))
   (Q : Stacks.Descent.TestPullbacks (fun T : C => (toOver.obj T).left)
     (fun T => (toOver.obj T).hom) V)
-  (Θ : Stacks.Descent.TestTransitions modulePullbackPseudofunctor
+  (Θ : Stacks.Descent.TestTransitions AlgebraicGeometry.modulePullbackPseudofunctor
     (fun T : C => (toOver.obj T).left) (fun T => (toOver.obj T).hom) V (fun i => (dd i).F))
   (hΘ : ∀ (T : C) ⦃i j : ι⦄ (α : (toOver.obj T).left ⟶ (toOver.obj (V i)).left)
     (β : (toOver.obj T).left ⟶ (toOver.obj (V j)).left)
@@ -234,7 +234,7 @@ variable [EssentiallySmall.{u} C] [K.HasPullbacks] [K.IsStableUnderBaseChange]
 members of a family `V`: the local cokernels, with transitions `Θ` over the objects of the site,
 read on the fibre products `Q`. -/
 public noncomputable def glueDatum :
-    QuasicoherentDescentData (fun i => (toOver.obj (V i)).hom) :=
+    AlgebraicGeometry.QuasicoherentDescentData (fun i => (toOver.obj (V i)).hom) :=
   ⟨(Θ.descentData' Q).descentData, fun i => (inferInstance : ((dd i).F).IsQuasicoherent)⟩
 
 omit [toOver.Full] [toOver.Faithful] [EssentiallySmall.{u} C] [K.HasPullbacks]
@@ -266,7 +266,7 @@ public theorem pullbackCompHom_app_top_inv {Z Z' Z'' : Scheme.{u}} (c : Z'' ⟶ 
         (((Scheme.Modules.pullbackCongr hk).inv.app A).app ⊤ x)) = x := by
   simp only [Stacks.Descent.pullbackCompHom, Scheme.Modules.Hom.comp_app,
     ConcreteCategory.comp_apply]
-  rw [natIso_app_top_inv_hom, natIso_app_top_inv_hom]
+  rw [AlgebraicGeometry.natIso_app_top_inv_hom, AlgebraicGeometry.natIso_app_top_inv_hom]
 
 /-- A section is recovered from its image under `pullbackCompHom`. -/
 public theorem eq_of_pullbackCompHom_app_top {Z Z' Z'' : Scheme.{u}} (c : Z'' ⟶ Z') (h : Z' ⟶ Z)
@@ -277,7 +277,7 @@ public theorem eq_of_pullbackCompHom_app_top {Z Z' Z'' : Scheme.{u}} (c : Z'' �
         ((Stacks.Descent.pullbackCompHom c h k hk A).app ⊤ z)) := by
   simp only [Stacks.Descent.pullbackCompHom, Scheme.Modules.Hom.comp_app,
     ConcreteCategory.comp_apply]
-  rw [natIso_app_top_hom_inv, natIso_app_top_hom_inv]
+  rw [AlgebraicGeometry.natIso_app_top_hom_inv, AlgebraicGeometry.natIso_app_top_hom_inv]
 
 /-- The canonical quasi-coherent descent datum of a quasi-coherent module `N`, the pullbacks of
 `N` with their canonical transitions, spelled through
@@ -286,15 +286,15 @@ public theorem eq_of_pullbackCompHom_app_top {Z Z' Z'' : Scheme.{u}} (c : Z'' �
 @[sga "4½ Arcata 1.4.4"]
 public noncomputable abbrev ofObjQcoh {I : Type*} {S' : Scheme.{u}} {X : I → Scheme.{u}}
     (f : ∀ i, X i ⟶ S') (N : (SheafOfModules.isQuasicoherent S'.ringCatSheaf).FullSubcategory) :
-    QuasicoherentDescentData f :=
-  ⟨Pseudofunctor.DescentData.ofObj (F := modulePullbackPseudofunctor) (f := f) N.obj,
+    AlgebraicGeometry.QuasicoherentDescentData f :=
+  ⟨Pseudofunctor.DescentData.ofObj (F := AlgebraicGeometry.modulePullbackPseudofunctor) (f := f) N.obj,
     fun i => Stacks.Modules.isQuasicoherent_pullback (f i) N.obj N.property⟩
 
 /-- **The compatibility square of a morphism of descent data out of the canonical datum of a
 module, in the categories of modules.** -/
 public theorem ofObjQcoh_hom_comm_pullback {I : Type*} {S' : Scheme.{u}} {X : I → Scheme.{u}}
     {f : ∀ i, X i ⟶ S'} {N : (SheafOfModules.isQuasicoherent S'.ringCatSheaf).FullSubcategory}
-    {D : modulePullbackPseudofunctor.DescentData f} (φ : (ofObjQcoh f N).obj ⟶ D)
+    {D : AlgebraicGeometry.modulePullbackPseudofunctor.DescentData f} (φ : (ofObjQcoh f N).obj ⟶ D)
     {Y : Scheme.{u}} (q : Y ⟶ S') {i₁ i₂ : I} (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
     (hf₁ : f₁ ≫ f i₁ = q) (hf₂ : f₂ ≫ f i₂ = q) :
     (Scheme.Modules.pullback f₁).map (φ.hom i₁) ≫ D.hom q f₁ f₂ hf₁ hf₂ =
@@ -308,7 +308,7 @@ public theorem ofObjQcoh_obj_hom {I : Type*} {S' : Scheme.{u}} {X : I → Scheme
     {Y : Scheme.{u}} (q : Y ⟶ S') {i₁ i₂ : I} (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
     (h₁ : f₁ ≫ f i₁ = q) (h₂ : f₂ ≫ f i₂ = q) :
     (ofObjQcoh f N).obj.hom q f₁ f₂ h₁ h₂ =
-      (Pseudofunctor.DescentData.ofObj (F := modulePullbackPseudofunctor) (f := f) N.obj).hom
+      (Pseudofunctor.DescentData.ofObj (F := AlgebraicGeometry.modulePullbackPseudofunctor) (f := f) N.obj).hom
         q f₁ f₂ h₁ h₂ :=
   rfl
 
@@ -488,7 +488,7 @@ public theorem localIso_hom_app_apply
   refine (sliceAssociatedPresheafIso_hom_app_apply S toOver N.obj (V i) (op T') x).trans ?_
   refine congrArg (fun z => ((Scheme.Modules.pullbackComp (toOver.map T'.hom).left
     (toOver.obj (V i)).hom).inv.app N.obj).app ⊤ z) ?_
-  exact (pullbackSectionsMap_homMk_id N.obj
+  exact (AlgebraicGeometry.pullbackSectionsMap_homMk_id N.obj
     ((Category.id_comp _).trans (Over.w (toOver.map T'.hom)).symm)
     (Over.w (toOver.map T'.hom)).symm x).trans
     (pullbackCongr_symm_hom_app_top _ _ x)
@@ -502,7 +502,7 @@ public noncomputable def restrLocalIso
     (restrFun ((toOver ⋙ Over.forget S).op ⋙ Scheme.Γ) (V i)).obj
         (associatedModulePresheaf S N.obj toOver) ≅
       (restrFun ((toOver ⋙ Over.forget S).op ⋙ Scheme.Γ) (V i)).obj M.val :=
-  PresheafOfModules.isoOfPresheafIso ((PresheafOfModules.toPresheaf _).mapIso (localIso ν i))
+  CategoryTheory.PresheafOfModules.isoOfPresheafIso ((PresheafOfModules.toPresheaf _).mapIso (localIso ν i))
     (fun T r m => ((localIso ν i).hom.app T).hom.map_smul r m)
 
 omit [toOver.Full] [toOver.Faithful] [EssentiallySmall.{u} C] [K.HasPullbacks]
@@ -576,7 +576,7 @@ object with invertible structure morphism.**  Every quasi-coherent `𝒪`-module
 public theorem exists_iso_siteAssociatedModule_of_preservesCoveringFibreProducts
     (hR : Presheaf.IsSheaf K.toGrothendieck (structurePresheaf S toOver))
     (M : SheafOfModules.{u} (siteStructureSheaf S toOver K.toGrothendieck hR))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     ∃ (F : S.Modules) (_ : F.IsQuasicoherent),
       Nonempty (siteAssociatedModule S F toOver K.toGrothendieck hR
         (isSheaf_associatedPresheaf_of_preservesCoveringFibreProducts K toOver hfpqc hpres F) ≅
@@ -616,7 +616,7 @@ public theorem isSheaf_structurePresheaf_and_exists_iso_siteAssociatedModule
     (hTerminal : ∃ T : C, Nonempty (toOver.obj T ≅ Over.mk (𝟙 S))) :
     ∃ hR : Presheaf.IsSheaf K.toGrothendieck (structurePresheaf S toOver),
       ∀ (M : SheafOfModules.{u} (siteStructureSheaf S toOver K.toGrothendieck hR)),
-        M.IsQuasicoherentOnSite →
+        (SheafOfModules.IsQuasicoherentOnSite M) →
         ∃ (F : S.Modules) (_ : F.IsQuasicoherent),
           Nonempty (M ≅ siteAssociatedModule S F toOver K.toGrothendieck hR
             (isSheaf_associatedPresheaf_of_preservesCoveringFibreProducts K toOver hfpqc hpres

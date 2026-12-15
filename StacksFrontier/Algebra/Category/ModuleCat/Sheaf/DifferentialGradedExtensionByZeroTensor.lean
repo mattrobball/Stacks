@@ -76,14 +76,16 @@ without which the right-hand side is not defined.
 * [Stacks Project, Tag 0FRM](https://stacks.math.columbia.edu/tag/0FRM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open scoped TensorProduct
 
 universe m w v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-! ### The differential of a relative tensor product on a local section -/
 
@@ -95,7 +97,7 @@ universe t₁ m₁ v₁ u₁
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t₁} RingCat.{t₁})] {Osharp : Sheaf J CommRingCat.{t₁}}
-  {A : DifferentialGradedAlgebra.{t₁, m₁} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t₁, m₁} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   [J.WEqualsLocallyBijective AddCommGrpCat.{m₁}] [HasWeakSheafify J AddCommGrpCat.{m₁}]
 
 /-- **The differential of `P ⊗_A N` on a local section `x ⊗ y`:**
@@ -115,13 +117,13 @@ theorem dgTensor_d_tmul (P : DifferentialGradedModule.{t₁, m₁, m₁} A)
         (Int.negOnePow p.val.1 : ℤ) • tmul (gP P) (gN N) (n + 1) (tensorIndexShiftRight p) X x
           ((N.complex.d p.val.2 (p.val.2 + 1)).val.app X y) := by
   have hd : (dgTensor P N).d n (n + 1) =
-      (PresheafOfModules.sheafification (R := toRingCat J Osharp)
-        (𝟙 (toRingCat J Osharp).obj)).map (dgTensorDiffPre P N n) :=
+      (PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map (dgTensorDiffPre P N n) :=
     congrArg (fun φ : gradedTensorPre (gP P) (gN N) n ⟶ gradedTensorPre (gP P) (gN N) (n + 1) =>
-      (PresheafOfModules.sheafification (R := toRingCat J Osharp)
-        (𝟙 (toRingCat J Osharp).obj)).map φ) (CochainComplex.of_d _ _ n)
+      (PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map φ) (CochainComplex.of_d _ _ n)
   rw [hd]
-  refine (PresheafOfModules.unit_naturality_apply (α := 𝟙 (toRingCat J Osharp).obj)
+  refine (PresheafOfModules.unit_naturality_apply (α := 𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
     (dgTensorDiffPre P N n) X _).trans ?_
   have hstep : PresheafOfModules.Hom.app (dgTensorDiffPre P N n) X
         (PresheafOfModules.Hom.app (gradedTensorπ (gP P) (gN N) n) X
@@ -237,7 +239,7 @@ product applies. -/
 theorem extendTensorInvTranspose_comm (n : ℤ) :
     extendTensorInvTranspose.{m} O U A.toGradedAlgebra (GradedModule.ofDifferentialGraded M)
           (LeftGradedModule.ofDifferentialGraded N) n ≫
-        (overFunctor.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).map
+        (SheafOfModules.overFunctor.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).map
           ((dgExtendTensor.{m} O U A M N).d n (n + 1)) =
       (dgSliceTensor.{m} O U A M N).d n (n + 1) ≫
         extendTensorInvTranspose.{m} O U A.toGradedAlgebra (GradedModule.ofDifferentialGraded M)
@@ -279,8 +281,8 @@ theorem extendTensorInvTranspose_comm (n : ℤ) :
     (RelativeTensor.tensorIndexShiftRight p) V z
     ((N.complex.d p.val.2 (p.val.2 + 1)).val.app (op V.unop.left) y)
   refine (hL.trans (hL2.trans hL3)).trans (Eq.symm (hR.trans
-    ((map_add (homSections T V) _ _).trans ?_)))
-  exact congrArg₂ (· + ·) hR3 ((map_zsmul (homSections T V) _ _).trans (congrArg _ hR4))
+    ((map_add (Root.SheafOfModules.homSections T V) _ _).trans ?_)))
+  exact congrArg₂ (· + ·) hR3 ((map_zsmul (Root.SheafOfModules.homSections T V) _ _).trans (congrArg _ hR4))
 
 /-- **The inverse comparison commutes with the differentials.** -/
 theorem extendTensorInv_comm (n : ℤ) :
@@ -311,7 +313,7 @@ theorem extendTensorInv_comm (n : ℤ) :
     (extendTensorInv.{m} O U A.toGradedAlgebra (GradedModule.ofDifferentialGraded M)
       (LeftGradedModule.ofDifferentialGraded N) n)
     ((dgExtendTensor.{m} O U A M N).d n (n + 1))).trans ?_
-  refine (congrArg (fun t => t ≫ (overFunctor.{max u v m}
+  refine (congrArg (fun t => t ≫ (SheafOfModules.overFunctor.{max u v m}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).map
     ((dgExtendTensor.{m} O U A M N).d n (n + 1))) (key n)).trans ?_
   refine (extendTensorInvTranspose_comm.{m} O U A M N n).trans ?_
@@ -394,3 +396,4 @@ theorem dgExtendTensorIso_naturality_right
 end SheafOfModules
 
 end
+end Stacks

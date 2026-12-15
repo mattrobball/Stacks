@@ -54,23 +54,25 @@ surjective.
 * [Stacks Project, Tag 0FDP](https://stacks.math.columbia.edu/tag/0FDP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {k : Type u} [Field k] {S Y : Scheme.{u}}
-  (q : S ⟶ Spec (.of k)) (g : Y ⟶ S) (s : Spec (.of k) ⟶ S)
-  [LocallyOfFiniteType q] [QuasiCompact q] [Smooth g] [IsProper g]
+variable {k : Type u} [Field k] {S Y : AlgebraicGeometry.Scheme.{u}}
+  (q : S ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ S) (s : AlgebraicGeometry.Spec (.of k) ⟶ S)
+  [AlgebraicGeometry.LocallyOfFiniteType q] [AlgebraicGeometry.QuasiCompact q] [AlgebraicGeometry.Smooth g] [AlgebraicGeometry.IsProper g]
 
-omit [QuasiCompact q] in
+omit [AlgebraicGeometry.QuasiCompact q] in
 /-- **Case II of [Stacks, Tag 0G0R] at a point of the diagonal.** The derived stalk of `K` at
 `i(Δ(y))` is a cyclic module `𝒪 ⧸ I` in degree zero; the ideal `I` maps onto the ideal of the
 diagonal in the local ring of `Y_s ×_k Y_s` at `Δ(y)`; and the quotient is flat over the local
@@ -101,11 +103,11 @@ theorem exists_ideal_derivedStalk_iso_single_diagonal (hs : s ≫ q = 𝟙 _)
           (fibreSquareToProductComparison q g s hs
             ((Limits.pullback.diagonal (fibreAtRationalPointπ g s)) y))).hom) := by
   classical
-  have hNS : IsLocallyNoetherian S := LocallyOfFiniteType.isLocallyNoetherian q
-  have hFN : IsLocallyNoetherian (fibreAtRationalPoint g s) :=
-    LocallyOfFiniteType.isLocallyNoetherian (fibreAtRationalPointπ g s)
-  have hflat : Flat (constantFamilyProductToBase q g s) := flat_constantFamilyProductToBase q g s
-  have hci : IsClosedImmersion (fibreSquareToProductComparison q g s hs) :=
+  have hNS : AlgebraicGeometry.IsLocallyNoetherian S := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
+  have hFN : AlgebraicGeometry.IsLocallyNoetherian (fibreAtRationalPoint g s) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (fibreAtRationalPointπ g s)
+  have hflat : AlgebraicGeometry.Flat (constantFamilyProductToBase q g s) := flat_constantFamilyProductToBase q g s
+  have hci : AlgebraicGeometry.IsClosedImmersion (fibreSquareToProductComparison q g s hs) :=
     isClosedImmersion_fibreSquareToProductComparison q g s hs
   -- the regular sequence cutting out the diagonal at `y`
   obtain ⟨r, fbar, hfbarreg, hfbarspan⟩ :=
@@ -157,7 +159,7 @@ theorem exists_ideal_derivedStalk_iso_single_diagonal (hs : s ≫ q = 𝟙 _)
     intro j
     rw [hcomp]
     refine mem_map_maximalIdeal_of_surjective _
-      (SurjectiveOnStalks.stalkMap_surjective (fibreSquareToProductComparison q g s hs) _) _ ?_
+      (AlgebraicGeometry.SurjectiveOnStalks.stalkMap_surjective (fibreSquareToProductComparison q g s hs) _) _ ?_
     -- a member of the ideal of the diagonal is not a unit
     have hmemker : fbar j ∈
         RingHom.ker ((Limits.pullback.diagonal (fibreAtRationalPointπ g s)).stalkMap y).hom := by
@@ -182,3 +184,4 @@ theorem exists_ideal_derivedStalk_iso_single_diagonal (hs : s ≫ q = 𝟙 _)
 end AlgebraicGeometry
 
 end
+end Stacks

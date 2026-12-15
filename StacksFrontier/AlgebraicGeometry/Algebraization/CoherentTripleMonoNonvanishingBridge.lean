@@ -63,7 +63,7 @@ public theorem CoherentTriple.mono_onPunctured_mulSectionTwistZOfGlobalSections
     (T L : CoherentTriple A f) (hL : IsInvertibleTriple L)
     (x : Γ(L.F, ⊤)) (x₀ : Γ(L.F₀, ⊤))
     (hx : globalSectionsMap A f L x =
-      pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀)
+      AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀)
     (n : ℤ) {N : (Stacks.Divisors.puncturedSpectrum A).toScheme.Modules}
     (hq : ((T.twistZ L hL n).F).IsQuasicoherent)
     (hq' : (tensorModules (Stacks.Divisors.puncturedSpectrum A).toScheme
@@ -79,8 +79,8 @@ public theorem CoherentTriple.mono_onPunctured_mulSectionTwistZOfGlobalSections
           (Stacks.Divisors.puncturedSpectrum A).toScheme L.F x : Set _)) :
     Mono (T.mulSectionTwistZOfGlobalSections L hL x x₀ hx n).onPunctured :=
   have := hL.invertible_F
-  T.mono_onPunctured_mulSectionTwistZ L hL (Scheme.Modules.unitHomEquivTop L.F x)
-    (Scheme.Modules.unitHomEquivTop L.F₀ x₀) (hcompat_of_eq_globalSectionsMap x x₀ hx) n hq hq' ψ
+  T.mono_onPunctured_mulSectionTwistZ L hL (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F x)
+    (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F₀ x₀) (hcompat_of_eq_globalSectionsMap x x₀ hx) n hq hq' ψ
     (Stacks.NonvanishingSpelling.forall_exists_opens_mem_stalkNonvanishingLocus_unitHomEquivTop
       (Stacks.Divisors.puncturedSpectrum A).toScheme L.F x hnv)
 
@@ -91,7 +91,7 @@ public theorem CoherentTriple.isFTorsionFree_cokernel_onPunctured_mulSectionTwis
     (T L : CoherentTriple A f) (hL : IsInvertibleTriple L)
     (x : Γ(L.F, ⊤)) (x₀ : Γ(L.F₀, ⊤))
     (hx : globalSectionsMap A f L x =
-      pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀)
+      AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀)
     (n : ℤ) (hmonoφ : Mono (T.mulSectionTwistZOfGlobalSections L hL x x₀ hx n).onPunctured)
     {N : (Stacks.Divisors.puncturedSpectrum A).toScheme.Modules}
     (hq : letI := hL.invertible_F
@@ -117,7 +117,7 @@ public theorem CoherentTriple.isFTorsionFree_cokernel_onPunctured_mulSectionTwis
       (cokernel (T.mulSectionTwistZOfGlobalSections L hL x x₀ hx n).onPunctured) :=
   have := hL.invertible_F
   T.isFTorsionFree_cokernel_onPunctured_mulSectionTwistZ_of_nonvanishing L hL
-    (Scheme.Modules.unitHomEquivTop L.F x) (Scheme.Modules.unitHomEquivTop L.F₀ x₀)
+    (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F x) (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F₀ x₀)
     (hcompat_of_eq_globalSectionsMap x x₀ hx) n hmonoφ hq hq' ψ
     (Stacks.NonvanishingSpelling.forall_exists_opens_mem_stalkNonvanishingLocus_unitHomEquivTop
       (Stacks.Divisors.puncturedSpectrum A).toScheme L.F x hnv)
@@ -152,7 +152,7 @@ public theorem exists_sectionPair_mono_onPunctured_and_isFTorsionFree
         L.F).IsQuasicoherent) :
     ∃ (x : Γ(L.F, ⊤)) (x₀ : Γ(L.F₀, ⊤))
       (hx : globalSectionsMap A f L x =
-        pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀),
+        AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀),
       Mono (T.mulSectionTwistZOfGlobalSections L hL x x₀ hx n).onPunctured ∧
         IsFTorsionFree A f
           (cokernel (T.mulSectionTwistZOfGlobalSections L hL x x₀ hx n).onPunctured) := by
@@ -174,13 +174,13 @@ exactly when `x₀` does not vanish at its image in the closed fibre. -/
 public theorem preimage_nonvanishingLocus_of_eq_globalSectionsMap (L : CoherentTriple A f)
     (x : Γ(L.F, ⊤)) (x₀ : Γ(L.F₀, ⊤))
     (hx : globalSectionsMap A f L x =
-      pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀) :
+      AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀) :
     (puncturedClosedFibreRestriction A f).base ⁻¹' Stacks.Ample.nonvanishingLocus L.F x =
       (puncturedClosedFibre A f).ι.base ⁻¹' Stacks.Ample.nonvanishingLocus L.F₀ x₀ := by
   rw [Stacks.NonvanishingPullback.preimage_nonvanishingLocus_pullbackGlobalSections,
     Stacks.NonvanishingPullback.preimage_nonvanishingLocus_pullbackGlobalSections,
     ← Stacks.Ample.nonvanishingLocus_congr L.alpha
-      (pullbackGlobalSections (puncturedClosedFibreRestriction A f) L.F x)]
+      (AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibreRestriction A f) L.F x)]
   exact congrArg (Stacks.Ample.nonvanishingLocus _) hx
 
 omit [IsNoetherianRing A] in
@@ -193,7 +193,7 @@ public theorem forall_exists_opens_nonvanishingLocus_closedFibre_of_preimage
     [IsLocalRing (A ⧸ Ideal.span {f})] {L : CoherentTriple A f} (hL : IsInvertibleTriple L)
     (hf : f ∈ maximalIdeal A) (x : Γ(L.F, ⊤)) (x₀ : Γ(L.F₀, ⊤))
     (hx : globalSectionsMap A f L x =
-      pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀)
+      AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀)
     (S : Set (closedFibre A f))
     (hS : letI := hL.invertible_F
       ∀ p ∈ S, ∀ hp : p ∈ puncturedClosedFibre A f,
@@ -204,7 +204,7 @@ public theorem forall_exists_opens_nonvanishingLocus_closedFibre_of_preimage
       ∃ W : (closedFibre A f).Opens, p ∈ W ∧ ∀ y ∈ W,
         y ∈ Stacks.SheafOfModules.nonvanishingLocus
           (X := (closedFibre A f).toRingedSpace) L.F₀
-          (L.F₀.unitHomEquiv (Scheme.Modules.unitHomEquivTop L.F₀ x₀)) := by
+          (L.F₀.unitHomEquiv (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F₀ x₀)) := by
   let := hL.invertible_F
   let := hL.invertible_F₀
   intro p hp hpc
@@ -227,7 +227,7 @@ public theorem CoherentTriple.mono_onClosedFibre_mulSectionTwistZOfGlobalSection
     [IsLocalRing (A ⧸ Ideal.span {f})] (hf : f ∈ maximalIdeal A) (T L : CoherentTriple A f)
     (hL : IsInvertibleTriple L) (x : Γ(L.F, ⊤)) (x₀ : Γ(L.F₀, ⊤))
     (hx : globalSectionsMap A f L x =
-      pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀)
+      AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀)
     (n : ℤ) {N₀ : (closedFibre A f).Modules}
     (hq : (((T.quotientTriple hf).twistZ L hL n).F₀).IsQuasicoherent)
     (hq' : (tensorModules (closedFibre A f)
@@ -243,7 +243,7 @@ public theorem CoherentTriple.mono_onClosedFibre_mulSectionTwistZOfGlobalSection
             Stacks.Ample.nonvanishingLocus L.F x) :
     Mono ((T.quotientTriple hf).mulSectionTwistZOfGlobalSections L hL x x₀ hx n).onClosedFibre :=
   T.mono_onClosedFibre_mulSectionTwistZ_quotientTriple hf L hL
-    (Scheme.Modules.unitHomEquivTop L.F x) (Scheme.Modules.unitHomEquivTop L.F₀ x₀)
+    (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F x) (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F₀ x₀)
     (hcompat_of_eq_globalSectionsMap x x₀ hx) n hq hq' ψ
     (forall_exists_opens_nonvanishingLocus_closedFibre_of_preimage hL hf x x₀ hx
       (Stacks.Divisors.associatedPoints (T.quotientTriple hf).F₀) hass)

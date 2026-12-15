@@ -51,7 +51,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (r : ℕ)
 
 /-- The relative dimension of a point is that of its image plus the residue transcendence
 degree. -/
-theorem relativeDimension_eq_add_residueTrdeg {T : Scheme.{u}} (δ : DimensionFunction T)
+theorem relativeDimension_eq_add_residueTrdeg {T : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction T)
     (q : S ⟶ T) (x : S) :
     relativeDimension δ q x = δ (q x) + ((residueTrdeg q x).toNat : ℤ) :=
   rfl
@@ -82,7 +82,7 @@ theorem familyCoeff_familyOfCoeff (φ : X → ℤ)
 /-- Along a base change whose residue-field maps are isomorphisms, the coefficient function of
 the base-changed family is that of the family, read through the projection to `X`. -/
 theorem familyCoeff_baseChangeFamily_of_isIso {S' : Scheme.{u}} (g : S' ⟶ S)
-    (α : FamilyOfCycles f r) (z : ↥(pullback f g))
+    (α : FamilyOfCycles f r) (z : ↥(Limits.pullback f g))
     [IsIso (g.residueFieldMap ((pullback.snd f g).base z))] :
     familyCoeff (pullback.snd f g) r (baseChangeFamily f g r α) z =
       familyCoeff f r α ((pullback.fst f g).base z) := by
@@ -104,8 +104,8 @@ variable {C : ChowSituation.{u}} {X Y : Scheme.{u}} {sY : Y ⟶ C.S} [LocallyOfF
 scheme `T`, the cycle `c ∩ [T]` has no coefficient over a point of `T` other than its generic
 point. -/
 def CycleCapRule.HasGenericSupport (c : CycleCapRule C sY p r) : Prop :=
-  ∀ {T : Scheme.{u}} [IsIntegral T] (g : T ⟶ Y) [LocallyOfFiniteType g] (k : ℤ),
-    schemeDeltaDimension C (g ≫ sY) = (k : EInt) → ∀ w : ↥(pullback p g),
+  ∀ {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] (g : T ⟶ Y) [LocallyOfFiniteType g] (k : ℤ),
+    schemeDeltaDimension C (g ≫ sY) = (k : EInt) → ∀ w : ↥(Limits.pullback p g),
       (pullback.snd p g).base w ≠ genericPoint T →
         (c.cap g k (fundamentalCycle C (g ≫ sY) k)).val w = 0
 
@@ -136,7 +136,7 @@ omit [LocallyOfFiniteType p] in
 lying over `x` and over the generic point of `Z`. -/
 theorem exists_pointClosure_lift (x : X) :
     haveI := isIntegral_integralComponentAt (p x)
-    ∃ z : ↥(pullback p (integralComponentAt (p x)).subschemeι),
+    ∃ z : ↥(Limits.pullback p (integralComponentAt (p x)).subschemeι),
       (pullback.fst p _).base z = x ∧ (pullback.snd p _).base z = genericPoint _ :=
   have := isIntegral_integralComponentAt (p x)
   Scheme.Pullback.exists_preimage_pullback x _ (genericPointOf_integralComponentAt (p x)).symm
@@ -152,7 +152,7 @@ def CycleCapRule.genericCoeff (c : CycleCapRule C sY p r) (x : X) : ℤ :=
 /-- The coefficient of the family attached to a rule may be read at any point lying over `x` and
 the generic point of the integral closed subscheme with generic point `p x`. -/
 theorem CycleCapRule.genericCoeff_eq (c : CycleCapRule C sY p r) {x : X} {y : Y} (h : p x = y)
-    (z : ↥(pullback p (integralComponentAt y).subschemeι)) (hz : (pullback.fst p _).base z = x) :
+    (z : ↥(Limits.pullback p (integralComponentAt y).subschemeι)) (hz : (pullback.fst p _).base z = x) :
     c.genericCoeff x = (c.cap (integralComponentAt y).subschemeι
       (relativeDimension C.dimensionFunction sY y)
       (fundamentalCycle C ((integralComponentAt y).subschemeι ≫ sY) _)).val z := by
@@ -184,7 +184,7 @@ injective map to `Z_y ×_Y X` lying over the inclusion of the fibre. -/
 theorem CycleCapRule.locallyFiniteSupport_genericCoeff (c : CycleCapRule C sY p r) (y : Y) :
     LocallyFiniteSupport (c.genericCoeff ∘ p.fiberι y) := by
   have := isIntegral_integralComponentAt y
-  have hlift : ∀ z : p.fiber y, ∃ w : ↥(pullback p (integralComponentAt y).subschemeι),
+  have hlift : ∀ z : p.fiber y, ∃ w : ↥(Limits.pullback p (integralComponentAt y).subschemeι),
       (pullback.fst p _).base w = p.fiberι y z ∧ (pullback.snd p _).base w = genericPoint _ :=
     fun z ↦ Scheme.Pullback.exists_preimage_pullback _ _
       (((p.fiberHomeo y z).property).trans (genericPointOf_integralComponentAt y).symm)
@@ -235,7 +235,7 @@ theorem CycleCapRule.cap_integralComponentAt_eq (c : CycleCapRule C sY p r)
   change _ = (relativeCycleCap C sY p r c.genericFamily _ _ _).val z
   rw [relativeCycleCap_apply, capCoeff, fundamentalCycle_apply_of_isIntegral C _ hk]
   split_ifs with hz
-  · have := residueFieldMap_isIso_of_isClosedImmersion (integralComponentAt y).subschemeι
+  · have := AlgebraicGeometry.residueFieldMap_isIso_of_isClosedImmersion (integralComponentAt y).subschemeι
       ((pullback.snd p (integralComponentAt y).subschemeι).base z)
     have hfc := familyCoeff_baseChangeFamily_of_isIso p r (integralComponentAt y).subschemeι
       c.genericFamily z

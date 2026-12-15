@@ -4,6 +4,7 @@ public import StacksFrontier.Algebra.DifferentialGraded.Module.DerivedHomExactne
 public import StacksFrontier.CategoryTheory.Functor.Derived.ValueReflection
 
 /- Keep the admissible-sequence convention previously supplied by the global instance. -/
+namespace Stacks
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
 /-!
@@ -136,11 +137,12 @@ well.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe w u
 
 namespace HomotopyCategory
+open scoped _root_.HomotopyCategory
 
 variable {A : Type u} [Category.{0} A] [Preadditive A] [CategoryWithHomology A]
 
@@ -151,17 +153,18 @@ and two-out-of-three — here the cancellation of an invertible left factor, app
 cohomology functor, which detects the quasi-isomorphisms — leaves `u.right` a
 quasi-isomorphism. -/
 theorem quasiIso_right_of_under {X : HomotopyCategory A (ComplexShape.up ℤ)}
-    {i j : (quasiIso A (ComplexShape.up ℤ)).Under ⊤ X} (u : i ⟶ j) :
-    quasiIso A (ComplexShape.up ℤ) u.right := by
+    {i j : (_root_.HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).Under ⊤ X} (u : i ⟶ j) :
+    _root_.HomotopyCategory.quasiIso A (ComplexShape.up ℤ) u.right := by
   intro n
   have hi := i.prop n
   have hj := j.prop n
   rw [← MorphismProperty.Under.w u, Functor.map_comp] at hj
-  exact IsIso.of_isIso_comp_left ((homologyFunctor A (ComplexShape.up ℤ) n).map i.hom) _
+  exact IsIso.of_isIso_comp_left ((_root_.HomotopyCategory.homologyFunctor A (ComplexShape.up ℤ) n).map i.hom) _
 
 end HomotopyCategory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{0} A] [Abelian A] (K : CochainComplex A ℤ)
 
@@ -232,7 +235,7 @@ private theorem not_isEventuallyConstantFrom_comp {T : Type*} [Category T]
         Under.forget X ⋙ F).IsEventuallyConstantFrom i₀ := by
   obtain ⟨C, g, hg, hgiso⟩ :=
     exists_quasiIso_not_isIso_map_homToDerivedCategory A K hZac hZ i₀.right
-  exact Functor.not_isEventuallyConstantFrom_of_not_isIso_map i₀ g
+  exact CategoryTheory.Functor.not_isEventuallyConstantFrom_of_not_isIso_map i₀ g
     (MorphismProperty.comp_mem _ _ _ i₀.prop hg) fun hiso => hgiso (hF g hiso)
 
 /-- **The other half of the dichotomy: Deligne's ind-object is never eventually constant.** If
@@ -262,9 +265,9 @@ a zero object, hence to zero; so the transition morphisms vanish cofinally, and
 the essential-constancy witness. -/
 theorem exists_isRightDerivedValueAt_homToDerivedCategory_of_isZero
     (X : HomotopyCategory A (ComplexShape.up ℤ)) (hX : IsZero X) :
-    ∃ c, (homToDerivedCategory A K).IsRightDerivedValueAt
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) X c := by
-  rw [Functor.exists_isRightDerivedValueAt_iff]
+    ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt (homToDerivedCategory A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) X c) := by
+  rw [CategoryTheory.Functor.exists_isRightDerivedValueAt_iff]
   have hcof : ∀ j : (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).Under ⊤ X,
       ∃ (k : (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).Under ⊤ X) (τ : j ⟶ k),
         (homToDerivedCategory A K).map τ.right = 0 := by
@@ -280,7 +283,7 @@ theorem exists_isRightDerivedValueAt_homToDerivedCategory_of_isZero
       inferInstance
     exact ⟨MorphismProperty.Under.mk ⊤ (j.hom ≫ g) hq, MorphismProperty.Under.homMk g rfl,
       hFC.eq_of_tgt _ _⟩
-  obtain ⟨t, i, r, -, hw⟩ := EssentiallyConstantInd.exists_isEssentiallyConstantWith_isZero
+  obtain ⟨t, i, r, -, hw⟩ := CategoryTheory.EssentiallyConstantInd.exists_isEssentiallyConstantWith_isZero
     (MorphismProperty.Under.forget (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ⊤ X ⋙
       Under.forget X ⋙ homToDerivedCategory A K) hcof
   exact ⟨t, i, r, hw⟩
@@ -323,7 +326,7 @@ theorem isEssentiallyConstantInd_and_not_isEventuallyConstantFrom
     (hZac : HomotopyCategory.subcategoryAcyclic A Z)
     (hZ : ¬ IsZero ((homToDerivedCategory A K).obj Z))
     (X : HomotopyCategory A (ComplexShape.up ℤ)) (hX : IsZero X) :
-    EssentiallyConstantInd.IsEssentiallyConstantInd
+    CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantInd
         (MorphismProperty.Under.forget (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ⊤ X ⋙
           Under.forget X ⋙ homToDerivedCategoryForget A K) ∧
       ∀ i₀ : (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).Under ⊤ X,
@@ -331,9 +334,10 @@ theorem isEssentiallyConstantInd_and_not_isEventuallyConstantFrom
             Under.forget X ⋙ homToDerivedCategoryForget A K).IsEventuallyConstantFrom i₀ := by
   refine ⟨?_, not_isEventuallyConstantFrom_homToDerivedCategoryForget A K hZac hZ X⟩
   obtain ⟨c, hc⟩ := exists_isRightDerivedValueAt_homToDerivedCategory_of_isZero A K X hX
-  rw [← Functor.exists_isRightDerivedValueAt_iff]
+  rw [← CategoryTheory.Functor.exists_isRightDerivedValueAt_iff]
   exact ⟨_, isRightDerivedValueAt_homToDerivedCategoryForget A K _ hc⟩
 
 end CochainComplex
 
 end
+end Stacks

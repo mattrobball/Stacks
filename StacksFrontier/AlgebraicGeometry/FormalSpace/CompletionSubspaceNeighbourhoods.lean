@@ -42,15 +42,17 @@ inverse image of `Z` along a section. This file identifies the two.
 * [Stacks Project, Tag 05ZV](https://stacks.math.columbia.edu/tag/05ZV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
 
 /-! ### The ideal sheaf of `Z_n` on a chart -/
@@ -64,9 +66,9 @@ theorem ker_rep_snd_nthOrderNeighbourhood (n : ℕ) (A : SmallEtale B S hS X.obj
         ((nthOrderNeighbourhood B S hS X Z n).property.2.rep.snd A.obj.hom)).ker =
       ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd A.obj.hom)).ker ^ (n + 1) := by
   rw [ker_rep_snd_eq_idealSheafDataOfChart, ker_rep_snd_eq_idealSheafDataOfChart]
-  refine Scheme.IdealSheafData.ext (funext fun V ↦ ?_)
-  rw [Scheme.IdealSheafData.ideal_pow, Pi.pow_apply]
-  have hV : IsAffine (chartScheme (openChart B S hS X.obj A V.val)) := V.property
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext (funext fun V ↦ ?_)
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow, Pi.pow_apply]
+  have hV : AlgebraicGeometry.IsAffine (chartScheme (openChart B S hS X.obj A V.val)) := V.property
   have h : chartIdeal B S hS X (definingIdealSheaf B S hS X (nthOrderNeighbourhood B S hS X Z n))
         (openChart B S hS X.obj A V.val) =
       chartIdeal B S hS X (definingIdealSheaf B S hS X Z) (openChart B S hS X.obj A
@@ -267,3 +269,4 @@ def isColimitCompletionSubspaceCocone : IsColimit (completionSubspaceCocone B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

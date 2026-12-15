@@ -74,15 +74,17 @@ uses.
 * [Stacks Project, Tag 0AGD](https://stacks.math.columbia.edu/tag/0AGD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -173,19 +175,19 @@ theorem exists_isClosedSubspace_isFinite_of_isFinite_schemeTheoreticImage
     (g : Y ⟶ T) (comm : h ≫ g = f) {U : Subfunctor T} (hU : IsAlgebraicSpace B S hS U.toFunctor)
     (hfiniteU :
       IsFinite B S hS (pullback.snd ((schemeTheoreticImageSubfunctor B S hS h).ι ≫ g) U.ι)) :
-    ∃ Z : Subfunctor (pullback g U.ι),
+    ∃ Z : Subfunctor (Limits.pullback g U.ι),
       IsClosedSubspace B S hS Z ∧
-      (∃ m : pullback f U.ι ⟶ Z.toFunctor, m ≫ Z.ι =
+      (∃ m : Limits.pullback f U.ι ⟶ Z.toFunctor, m ≫ Z.ι =
         pullback.map f U.ι g U.ι h (𝟙 _) (𝟙 _) (by simp [comm]) (by simp)) ∧
       IsFinite B S hS (Z.ι ≫ pullback.snd g U.ι) := by
   let I : Subfunctor Y := schemeTheoreticImageSubfunctor B S hS h
   have hIclosed : IsClosedSubspace B S hS I :=
     isClosedSubspace_schemeTheoreticImageSubfunctor B S hS h hY
-  have hYU : IsAlgebraicSpace B S hS (pullback g U.ι) :=
+  have hYU : IsAlgebraicSpace B S hS (Limits.pullback g U.ι) :=
     isAlgebraicSpace_pullback B S hS g U.ι hY hU hT
-  let fstYU : pullback g U.ι ⟶ Y := pullback.fst g U.ι
-  let Zc : Subfunctor (pullback g U.ι) := I.preimage fstYU
-  let uMap : pullback f U.ι ⟶ pullback g U.ι :=
+  let fstYU : Limits.pullback g U.ι ⟶ Y := pullback.fst g U.ι
+  let Zc : Subfunctor (Limits.pullback g U.ι) := I.preimage fstYU
+  let uMap : Limits.pullback f U.ι ⟶ Limits.pullback g U.ι :=
     pullback.map f U.ι g U.ι h (𝟙 _) (𝟙 _) (by simp [comm]) (by simp)
   have huMapFst : pullback.fst f U.ι ≫ h = uMap ≫ fstYU := by
     simp [uMap, fstYU, pullback.map]
@@ -199,7 +201,7 @@ theorem exists_isClosedSubspace_isFinite_of_isFinite_schemeTheoreticImage
   refine ⟨Zc, isClosedSubspace_preimage B S hS fstYU I hY hYU hIclosed,
     ⟨Subfunctor.lift uMap huMapRange, Subfunctor.lift_ι uMap huMapRange⟩, ?_⟩
   have hpbZ : IsPullback (I.fromPreimage fstYU) (Zc.ι ≫ pullback.snd g U.ι) (I.ι ≫ g) U.ι :=
-    (Subfunctor.isPullback_preimage fstYU I).paste_vert (IsPullback.of_hasPullback g U.ι)
+    (CategoryTheory.Subfunctor.isPullback_preimage fstYU I).paste_vert (IsPullback.of_hasPullback g U.ι)
   rw [← hpbZ.isoPullback_hom_snd]
   exact isFinite_isoHom_comp B S hS hpbZ.isoPullback (pullback.snd (I.ι ≫ g) U.ι) hfiniteU
 
@@ -210,10 +212,10 @@ theorem finite_univ_points_pullback_schemeTheoreticImage_of_finite_range
     (hT : IsAlgebraicSpace B S hS T) (h : X ⟶ Y) (f : X ⟶ T) (g : Y ⟶ T)
     (comm : h ≫ g = f) (p : FieldValuedPoint B S hS T) (hf : IsProper B S hS f)
     (hg_sep : IsSeparated B S hS g)
-    (hfin : Set.Finite (Set.range (pointsMap B S hS (pullback f (fieldMorphism B S hS T p))
+    (hfin : Set.Finite (Set.range (pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS T p))
       (pullback.map f (fieldMorphism B S hS T p) g (fieldMorphism B S hS T p) h
         (𝟙 _) (𝟙 _) (by simp [comm]) (by simp))))) :
-    (Set.univ : Set (points B S hS (pullback ((schemeTheoreticImageSubfunctor B S hS h).ι ≫ g)
+    (Set.univ : Set (points B S hS (Limits.pullback ((schemeTheoreticImageSubfunctor B S hS h).ι ≫ g)
       (fieldMorphism B S hS T p)))).Finite := by
   let I : Subfunctor Y := schemeTheoreticImageSubfunctor B S hS h
   have hIclosed : IsClosedSubspace B S hS I :=
@@ -226,15 +228,15 @@ theorem finite_univ_points_pullback_schemeTheoreticImage_of_finite_range
   let k : yoneda.obj p.siteObject ⟶ T := fieldMorphism B S hS T p
   have hK : IsAlgebraicSpace B S hS (yoneda.obj p.siteObject) :=
     isAlgebraicSpace_yoneda B S hS p.siteObject
-  have hIk : IsAlgebraicSpace B S hS (pullback q k) :=
+  have hIk : IsAlgebraicSpace B S hS (Limits.pullback q k) :=
     isAlgebraicSpace_pullback B S hS q k hI hK hT
-  have hYk : IsAlgebraicSpace B S hS (pullback g k) :=
+  have hYk : IsAlgebraicSpace B S hS (Limits.pullback g k) :=
     isAlgebraicSpace_pullback B S hS g k hY hK hT
-  let xk : pullback f k ⟶ pullback q k :=
+  let xk : Limits.pullback f k ⟶ Limits.pullback q k :=
     pullback.map f k q k w (𝟙 _) (𝟙 _) (by simp [hwq]) (by simp)
-  let zk : pullback q k ⟶ pullback g k :=
+  let zk : Limits.pullback q k ⟶ Limits.pullback g k :=
     pullback.map q k g k I.ι (𝟙 _) (𝟙 _) (by simp [q]) (by simp)
-  let xy : pullback f k ⟶ pullback g k :=
+  let xy : Limits.pullback f k ⟶ Limits.pullback g k :=
     pullback.map f k g k h (𝟙 _) (𝟙 _) (by simp [comm]) (by simp)
   have hxy : xk ≫ zk = xy := by
     apply pullback.hom_ext
@@ -250,11 +252,11 @@ theorem finite_univ_points_pullback_schemeTheoreticImage_of_finite_range
       (isPullback_homMk B S hS hI hYk hY hIk
         (isPullback_fst_pullbackMap B S hS I.ι g k rfl))
       (isImmersion_of_isClosedImmersion B S hS hIclosed.2)
-  have hcomp : pointsMap B S hS (pullback f k) xy =
-      pointsMap B S hS (pullback q k) zk ∘ pointsMap B S hS (pullback f k) xk := by
+  have hcomp : pointsMap B S hS (Limits.pullback f k) xy =
+      pointsMap B S hS (Limits.pullback q k) zk ∘ pointsMap B S hS (Limits.pullback f k) xk := by
     rw [← hxy, pointsMap_comp]
   refine finite_univ_of_surjective_of_injective_of_finite_range
-    (pointsMap B S hS (pullback f k) xk) (pointsMap B S hS (pullback q k) zk) hxksurj
+    (pointsMap B S hS (Limits.pullback f k) xk) (pointsMap B S hS (Limits.pullback q k) zk) hxksurj
     (isEmbedding_pointsMap_of_isImmersion B S hS hYk zk hzkImm).injective ?_
   rw [← hcomp]
   exact hfin
@@ -271,7 +273,7 @@ theorem finite_univ_points_pullback_schemeTheoreticImage_of_finite_image_fibre
     (hfinSet : Set.Finite (pointsMap B S hS X h ''
       {x : points B S hS X | pointsMap B S hS X f x = b}))
     (hTdecent : IsDecentSpace B S hS T) :
-    (Set.univ : Set (points B S hS (pullback ((schemeTheoreticImageSubfunctor B S hS h).ι ≫ g)
+    (Set.univ : Set (points B S hS (Limits.pullback ((schemeTheoreticImageSubfunctor B S hS h).ι ≫ g)
       (fieldMorphism B S hS T p)))).Finite := by
   let I : Subfunctor Y := schemeTheoreticImageSubfunctor B S hS h
   have hIclosed : IsClosedSubspace B S hS I :=
@@ -321,7 +323,7 @@ theorem exists_isOpenSubspace_isClosedSubspace_isFinite_of_isProper
     (hp : p.class B S hS T = b) (hf : IsProper B S hS f)
     (hg_sep : IsSeparated B S hS g) (hg_lft : IsLocallyOfFiniteType B S hS g)
     (hfinite :
-      Set.Finite (Set.range (pointsMap B S hS (pullback f (fieldMorphism B S hS T p))
+      Set.Finite (Set.range (pointsMap B S hS (Limits.pullback f (fieldMorphism B S hS T p))
         (pullback.map f (fieldMorphism B S hS T p) g (fieldMorphism B S hS T p) h
           (𝟙 _) (𝟙 _) (by simp [comm]) (by simp)))) ∨
       (Set.Finite (pointsMap B S hS X h ''
@@ -330,9 +332,9 @@ theorem exists_isOpenSubspace_isClosedSubspace_isFinite_of_isProper
     ∃ U : Subfunctor T,
       IsOpenSubspace B S hS U ∧
       b ∈ Set.range (pointsMap B S hS U.toFunctor U.ι) ∧
-      ∃ Z : Subfunctor (pullback g U.ι),
+      ∃ Z : Subfunctor (Limits.pullback g U.ι),
         IsClosedSubspace B S hS Z ∧
-        (∃ m : pullback f U.ι ⟶ Z.toFunctor, m ≫ Z.ι =
+        (∃ m : Limits.pullback f U.ι ⟶ Z.toFunctor, m ≫ Z.ι =
           pullback.map f U.ι g U.ι h (𝟙 _) (𝟙 _) (by simp [comm]) (by simp)) ∧
         IsFinite B S hS (Z.ι ≫ pullback.snd g U.ι) := by
   classical
@@ -345,7 +347,7 @@ theorem exists_isOpenSubspace_isClosedSubspace_isFinite_of_isProper
       hg_sep hg_lft
   have hqdecent : IsDecent B S hS q := isDecent_of_isSeparated B S hS hI hT q hqProper.1
   have hfiniteField :
-      (Set.univ : Set (points B S hS (pullback q (fieldMorphism B S hS T p)))).Finite := by
+      (Set.univ : Set (points B S hS (Limits.pullback q (fieldMorphism B S hS T p)))).Finite := by
     rcases hfinite with hfin | ⟨hfinSet, hTdecent⟩
     · exact finite_univ_points_pullback_schemeTheoreticImage_of_finite_range B S hS hX hY hT
         h f g comm p hf hg_sep hfin
@@ -366,3 +368,4 @@ theorem exists_isOpenSubspace_isClosedSubspace_isFinite_of_isProper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

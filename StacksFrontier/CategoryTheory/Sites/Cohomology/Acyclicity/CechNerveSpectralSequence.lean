@@ -132,7 +132,7 @@ recorded here because it is what makes the first page and the abutment of
 def cohomologyOverSheafEquivZExt [HasExt.{u + 1} (Sheaf J AddCommGrpCat.{u})]
     (K : Sheaf J (Type u)) (F : Sheaf J AddCommGrpCat.{u}) (p : ℕ) :
     cohomologyOverSheaf J K F p ≃
-      Abelian.zExt ((Presheaf.freeAbelianSheaf J).obj K.obj) F (p : ℤ) :=
+      CategoryTheory.Abelian.zExt ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K.obj) F (p : ℤ) :=
   Abelian.Ext.homEquiv
 
 variable {K' K : Cᵒᵖ ⥤ Type u} (f : K' ⟶ K)
@@ -154,7 +154,7 @@ extended by zero along `ComplexShape.embeddingDownNat`, which is the indexing th
 hyper-`Ext` spectral sequence of [Stacks, Tag 07AA] is stated for. -/
 @[sga "4 V 1.10" "special case"]
 def cechNerveFreeCochainComplex : CochainComplex (Sheaf J AddCommGrpCat.{u}) ℤ :=
-  ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+  ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
     (Arrow.mk f).cechNerve).extend ComplexShape.embeddingDownNat
 
 /-- The Čech complex is concentrated in the nonpositive degrees. This is Mathlib's instance for
@@ -164,7 +164,7 @@ search. -/
 instance isStrictlyLE_cechNerveFreeCochainComplex :
     CochainComplex.IsStrictlyLE (cechNerveFreeCochainComplex J f) 0 :=
   inferInstanceAs (CochainComplex.IsStrictlyLE
-    (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+    (((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
       (Arrow.mk f).cechNerve).extend ComplexShape.embeddingDownNat) 0)
 
 /-- The Čech complex is bounded above, being concentrated in the nonpositive degrees. -/
@@ -175,8 +175,8 @@ lemma minus_cechNerveFreeCochainComplex :
 /-- Degree `-p` of the Čech complex is the free abelian sheaf on the fibre power `K'_p`. -/
 def cechNerveFreeCochainComplexXIso (p : ℕ) :
     (cechNerveFreeCochainComplex J f).X (-(p : ℤ)) ≅
-      (Presheaf.freeAbelianSheaf J).obj (cechFibrePower f p) :=
-  ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+      (CategoryTheory.Presheaf.freeAbelianSheaf J).obj (cechFibrePower f p) :=
+  ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
     (Arrow.mk f).cechNerve).extendXIso ComplexShape.embeddingDownNat (i := p) (by simp)
 
 /-- **The Čech complex of a locally surjective map resolves `ℤ_K^♯`.** In the derived category of
@@ -191,23 +191,23 @@ localisation functor inverts quasi-isomorphisms. -/
 def qIsoSingleFreeAbelianSheaf (hf : Presheaf.IsLocallySurjective J f) :
     DerivedCategory.Q.obj (cechNerveFreeCochainComplex J f) ≅
       (DerivedCategory.singleFunctor (Sheaf J AddCommGrpCat.{u}) 0).obj
-        ((Presheaf.freeAbelianSheaf J).obj K) := by
-  have := Presheaf.quasiIso_cechNerveSheafAugmentation J f hf
+        ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K) := by
+  have := CategoryTheory.Presheaf.quasiIso_cechNerveSheafAugmentation J f hf
   have h : IsIso (DerivedCategory.Q.map (HomologicalComplex.extendMap
-      (Presheaf.cechNerveSheafAugmentation J f) ComplexShape.embeddingDownNat)) := by
+      (CategoryTheory.Presheaf.cechNerveSheafAugmentation J f) ComplexShape.embeddingDownNat)) := by
     rw [DerivedCategory.isIso_Q_map_iff_quasiIso]
     infer_instance
   exact (@asIso _ _ _ _ _ h) ≪≫
     DerivedCategory.Q.mapIso
       (HomologicalComplex.extendSingleIso ComplexShape.embeddingDownNat
-        ((Presheaf.freeAbelianSheaf J).obj K) 0 0 (by simp))
+        ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K) 0 0 (by simp))
 
 /-- Transporting the first argument of an `Ext`-group along an isomorphism of the derived
 category. -/
 private def extIsoOfIsoLeft {X Y Z : DerivedCategory (Sheaf J AddCommGrpCat.{u})} (e : X ≅ Y)
     (n : ℤ) :
-    AddCommGrpCat.of (DerivedCategory.Ext X Z n) ≅
-      AddCommGrpCat.of (DerivedCategory.Ext Y Z n) :=
+    AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext X Z n) ≅
+      AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext Y Z n) :=
   (Stacks.Injectives.homCongrAddEquiv e (Iso.refl (Z⟦n⟧))).toAddCommGrpIso
 
 /-- **The Čech spectral sequence, with its first page named in the columns `p ≥ 0`.** Let `𝒞` be
@@ -234,10 +234,10 @@ theorem exists_abutsTo_cechNerveSpectralSequence (hf : Presheaf.IsLocallySurject
     (F : Sheaf J AddCommGrpCat.{u}) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u + 1} 1,
       (∀ (p : ℕ) (q : ℤ), Nonempty ((E.page 1).X ((p : ℤ), q) ≅
-        AddCommGrpCat.of (Abelian.zExt
-          ((Presheaf.freeAbelianSheaf J).obj (cechFibrePower f p)) F q))) ∧
-      SpectralSequence.AbutsTo E (fun n ↦ AddCommGrpCat.of
-        (Abelian.zExt ((Presheaf.freeAbelianSheaf J).obj K) F n)) := by
+        AddCommGrpCat.of (CategoryTheory.Abelian.zExt
+          ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (cechFibrePower f p)) F q))) ∧
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n ↦ AddCommGrpCat.of
+        (CategoryTheory.Abelian.zExt ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K) F n)) := by
   obtain ⟨E, hE₁, habuts⟩ := CochainComplex.exists_termwiseExtSpectralSequence
     (cechNerveFreeCochainComplex J f) (minus_cechNerveFreeCochainComplex J f) F
   refine ⟨E, fun p q ↦ ?_, habuts.of_iso fun n ↦ ?_⟩
@@ -275,10 +275,10 @@ theorem exists_abutsTo_cechNerveSpectralSequence_of_epi_sheafify [HasSheafify J 
     (hf : Epi ((presheafToSheaf J (Type u)).map f)) (F : Sheaf J AddCommGrpCat.{u}) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u + 1} 1,
       (∀ (p : ℕ) (q : ℤ), Nonempty ((E.page 1).X ((p : ℤ), q) ≅
-        AddCommGrpCat.of (Abelian.zExt
-          ((Presheaf.freeAbelianSheaf J).obj (cechFibrePower f p)) F q))) ∧
-      SpectralSequence.AbutsTo E (fun n ↦ AddCommGrpCat.of
-        (Abelian.zExt ((Presheaf.freeAbelianSheaf J).obj K) F n)) :=
+        AddCommGrpCat.of (CategoryTheory.Abelian.zExt
+          ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (cechFibrePower f p)) F q))) ∧
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n ↦ AddCommGrpCat.of
+        (CategoryTheory.Abelian.zExt ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K) F n)) :=
   exists_abutsTo_cechNerveSpectralSequence J f
     ((isLocallySurjective_iff_epi_presheafToSheaf_map J f).2 hf) F
 
@@ -287,8 +287,8 @@ the first quadrant: in a column `p < 0` the term of the Čech complex is zero, a
 `q < 0` the `Ext`-group between two sheaves is zero. -/
 private lemma isZero_zExt_cechNerveFreeCochainComplex_X (F : Sheaf J AddCommGrpCat.{u})
     (p q : ℤ) (hpq : p < 0 ∨ q < 0) :
-    IsZero (AddCommGrpCat.of (Abelian.zExt ((cechNerveFreeCochainComplex J f).X (-p)) F q)) := by
-  have : Subsingleton (Abelian.zExt ((cechNerveFreeCochainComplex J f).X (-p)) F q) := by
+    IsZero (AddCommGrpCat.of (CategoryTheory.Abelian.zExt ((cechNerveFreeCochainComplex J f).X (-p)) F q)) := by
+  have : Subsingleton (CategoryTheory.Abelian.zExt ((cechNerveFreeCochainComplex J f).X (-p)) F q) := by
     refine subsingleton_of_forall_eq 0 fun g => ?_
     rcases hpq with hp | hq
     · have hterm : IsZero ((cechNerveFreeCochainComplex J f).X (-p)) :=
@@ -327,11 +327,11 @@ theorem exists_firstQuadrant_cechNerveSpectralSequence (hf : Presheaf.IsLocallyS
     (F : Sheaf J AddCommGrpCat.{u}) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u + 1} 1,
       (∀ (p : ℕ) (q : ℤ), Nonempty ((E.page 1).X ((p : ℤ), q) ≅
-        AddCommGrpCat.of (Abelian.zExt
-          ((Presheaf.freeAbelianSheaf J).obj (cechFibrePower f p)) F q))) ∧
+        AddCommGrpCat.of (CategoryTheory.Abelian.zExt
+          ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (cechFibrePower f p)) F q))) ∧
       (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 1).X (p, q))) ∧
-      SpectralSequence.AbutsTo E (fun n ↦ AddCommGrpCat.of
-        (Abelian.zExt ((Presheaf.freeAbelianSheaf J).obj K) F n)) := by
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n ↦ AddCommGrpCat.of
+        (CategoryTheory.Abelian.zExt ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K) F n)) := by
   obtain ⟨E, hE₁, habuts⟩ := CochainComplex.exists_termwiseExtSpectralSequence
     (cechNerveFreeCochainComplex J f) (minus_cechNerveFreeCochainComplex J f) F
   refine ⟨E, fun p q ↦ ?_, fun p q hpq ↦ ?_, habuts.of_iso fun n ↦ ?_⟩
@@ -353,11 +353,11 @@ theorem exists_firstQuadrant_cechNerveSpectralSequence_of_epi_sheafify [HasSheaf
     (hf : Epi ((presheafToSheaf J (Type u)).map f)) (F : Sheaf J AddCommGrpCat.{u}) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u + 1} 1,
       (∀ (p : ℕ) (q : ℤ), Nonempty ((E.page 1).X ((p : ℤ), q) ≅
-        AddCommGrpCat.of (Abelian.zExt
-          ((Presheaf.freeAbelianSheaf J).obj (cechFibrePower f p)) F q))) ∧
+        AddCommGrpCat.of (CategoryTheory.Abelian.zExt
+          ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (cechFibrePower f p)) F q))) ∧
       (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 1).X (p, q))) ∧
-      SpectralSequence.AbutsTo E (fun n ↦ AddCommGrpCat.of
-        (Abelian.zExt ((Presheaf.freeAbelianSheaf J).obj K) F n)) :=
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n ↦ AddCommGrpCat.of
+        (CategoryTheory.Abelian.zExt ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K) F n)) :=
   exists_firstQuadrant_cechNerveSpectralSequence J f
     ((isLocallySurjective_iff_epi_presheafToSheaf_map J f).2 hf) F
 

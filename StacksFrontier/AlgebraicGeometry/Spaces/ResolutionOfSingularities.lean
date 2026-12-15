@@ -45,16 +45,18 @@ conditions directly.
 * [Stacks Project, Tag 0BHW](https://stacks.math.columbia.edu/tag/0BHW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- A *resolution of singularities* of a Noetherian integral algebraic space `Y` over `S` is a
 modification `f : X ⟶ Y` whose source `X` is regular. -/
@@ -65,7 +67,7 @@ abbrev IsResolutionOfSingularities {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (_hdecentX : IsDecentSpace B S hS X)
     (_hdecentY : IsDecentSpace B S hS Y) (f : X ⟶ Y) : Prop :=
   IsIntegralModification B S hS hX hY hYint f ∧
-    HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T)
+    HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)
 
 variable {B S hS hZ} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {hX : IsAlgebraicSpace B S hS X} {hY : IsAlgebraicSpace B S hS Y}
@@ -82,8 +84,9 @@ theorem IsResolutionOfSingularities.isIntegralModification
 that it admits a surjective étale atlas by a regular scheme. -/
 theorem IsResolutionOfSingularities.hasEtaleLocalProperty_isRegular
     (hf : IsResolutionOfSingularities B S hS hZ hX hY hYnoeth hYint hdecentX hdecentY f) :
-    HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T) := hf.2
+    HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T) := hf.2
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

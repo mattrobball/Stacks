@@ -20,20 +20,22 @@ Frobenius-twisted morphisms `HomAt` of
   Frobenius twist (`AlgebraicGeometry.homTransfer_map`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Free modules on a finite type -/
 
 /-- **A decomposition from an isomorphism with a finite direct sum of copies of the structure
 sheaf**, given by summand inclusions and projections. -/
-def FreeDecomp.ofSummands {Y T : Scheme.{u}} {K : T ⟶ Y} {A : Y.Modules} {F : T.Modules}
-    {I : Type u} [Fintype I] (β : (Scheme.Modules.pullback K).obj A ≅ F)
+def FreeDecomp.ofSummands {Y T : AlgebraicGeometry.Scheme.{u}} {K : T ⟶ Y} {A : Y.Modules} {F : T.Modules}
+    {I : Type u} [Fintype I] (β : (AlgebraicGeometry.Scheme.Modules.pullback K).obj A ≅ F)
     (ι' : I → (Scheme.unitModule T ⟶ F)) (π' : I → (F ⟶ Scheme.unitModule T))
     (h : ∑ i, π' i ≫ ι' i = 𝟙 F) : FreeDecomp K A where
   n := Fintype.card I
@@ -52,7 +54,7 @@ def FreeDecomp.ofSummands {Y T : Scheme.{u}} {K : T ⟶ Y} {A : Y.Modules} {F : 
       _ = 𝟙 _ := by rw [h', Category.id_comp, Iso.hom_inv_id]
 
 /-- **A finite locally free module has local free decompositions.** -/
-theorem hasLocalDecomp_of_isFiniteLocallyFree {Y : Scheme.{u}} (M : Y.Modules)
+theorem hasLocalDecomp_of_isFiniteLocallyFree {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules)
     (h : SheafOfModules.IsFiniteLocallyFree.{u, u, u} M) : HasLocalDecomp (𝟙 Y) M := by
   intro x
   obtain ⟨U, hxU, I, hI, ⟨ε⟩⟩ := (Scheme.Modules.isFiniteLocallyFree_iff M).mpr h x
@@ -60,8 +62,8 @@ theorem hasLocalDecomp_of_isFiniteLocallyFree {Y : Scheme.{u}} (M : Y.Modules)
   obtain ⟨W, ⟨hW⟩, hxW, hle⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp
     Y.isBasis_affineOpens hxU
   let W' : Y.Opens := W
-  let β := (Scheme.Modules.pullbackCongr (Category.comp_id U.ι)).app M ≪≫
-      ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app M).symm ≪≫ ε
+  let β := (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.comp_id U.ι)).app M ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app M).symm ≪≫ ε
   let D : FreeDecomp (U.ι ≫ 𝟙 Y) M := FreeDecomp.ofSummands β
     (fun i ↦ SheafOfModules.ιFree i) (fun i ↦ SheafOfModules.freeProjection i)
     SheafOfModules.sum_freeProjection_comp_ιFree
@@ -69,33 +71,33 @@ theorem hasLocalDecomp_of_isFiniteLocallyFree {Y : Scheme.{u}} (M : Y.Modules)
 
 /-! ### Iterated Frobenius pullbacks as single pullbacks -/
 
-variable {Y : Scheme.{u}} {p : ℕ} [Fact p.Prime] {hY : IsInCharacteristic Y p}
+variable {Y : AlgebraicGeometry.Scheme.{u}} {p : ℕ} [Fact p.Prime] {hY : IsInCharacteristic Y p}
 
 variable (p hY) in
 /-- **`F^{j,*}P ≅ H_j^*M`** for an object `P` of `Vect(T)` with `P ≅ H^*M`. -/
-def frobIso {T : Scheme.{u}} (hT : IsInCharacteristic T p) (H : T ⟶ Y) {P : T.Vect}
-    {M : Y.Modules} (e : P.obj ≅ (Scheme.Modules.pullback H).obj M) :
-    ∀ j, (((frobeniusPullback T p hT).endoIter j).obj P).obj ≅
-      (Scheme.Modules.pullback (frobPow p hY H j)).obj M
+def frobIso {T : AlgebraicGeometry.Scheme.{u}} (hT : IsInCharacteristic T p) (H : T ⟶ Y) {P : (AlgebraicGeometry.Scheme.Vect T)}
+    {M : Y.Modules} (e : P.obj ≅ (AlgebraicGeometry.Scheme.Modules.pullback H).obj M) :
+    ∀ j, (((CategoryTheory.Functor.endoIter (frobeniusPullback T p hT) j)).obj P).obj ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (frobPow p hY H j)).obj M
   | 0 => e
-  | j + 1 => (Scheme.Modules.pullback (frobOf p hY (frobPow p hY H j))).mapIso (frobIso hT H e j) ≪≫
-      (Scheme.Modules.pullbackComp (frobOf p hY (frobPow p hY H j)) (frobPow p hY H j)).app M
+  | j + 1 => (AlgebraicGeometry.Scheme.Modules.pullback (frobOf p hY (frobPow p hY H j))).mapIso (frobIso hT H e j) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (frobOf p hY (frobPow p hY H j)) (frobPow p hY H j)).app M
 
 variable (p hY) in
 /-- **Morphisms `F^{j,*}P ⟶ F^{j,*}Q` as morphisms `H_j^*M ⟶ H_j^*N`.** -/
-def homTransfer {T : Scheme.{u}} (hT : IsInCharacteristic T p) (H : T ⟶ Y) {P Q : T.Vect}
-    {M N : Y.Modules} (eP : P.obj ≅ (Scheme.Modules.pullback H).obj M)
-    (eQ : Q.obj ≅ (Scheme.Modules.pullback H).obj N) (j : ℕ)
-    (φ : ((frobeniusPullback T p hT).endoIter j).obj P ⟶
-      ((frobeniusPullback T p hT).endoIter j).obj Q) :
+def homTransfer {T : AlgebraicGeometry.Scheme.{u}} (hT : IsInCharacteristic T p) (H : T ⟶ Y) {P Q : (AlgebraicGeometry.Scheme.Vect T)}
+    {M N : Y.Modules} (eP : P.obj ≅ (AlgebraicGeometry.Scheme.Modules.pullback H).obj M)
+    (eQ : Q.obj ≅ (AlgebraicGeometry.Scheme.Modules.pullback H).obj N) (j : ℕ)
+    (φ : ((CategoryTheory.Functor.endoIter (frobeniusPullback T p hT) j)).obj P ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusPullback T p hT) j)).obj Q) :
     HomAt (frobPow p hY H j) M N :=
   (frobIso p hY hT H eP j).inv ≫ φ.hom ≫ (frobIso p hY hT H eQ j).hom
 
 section Transfer
 
-variable {T : Scheme.{u}} (hT : IsInCharacteristic T p) (H : T ⟶ Y) {P Q : T.Vect}
-  {M N : Y.Modules} (eP : P.obj ≅ (Scheme.Modules.pullback H).obj M)
-  (eQ : Q.obj ≅ (Scheme.Modules.pullback H).obj N)
+variable {T : AlgebraicGeometry.Scheme.{u}} (hT : IsInCharacteristic T p) (H : T ⟶ Y) {P Q : (AlgebraicGeometry.Scheme.Vect T)}
+  {M N : Y.Modules} (eP : P.obj ≅ (AlgebraicGeometry.Scheme.Modules.pullback H).obj M)
+  (eQ : Q.obj ≅ (AlgebraicGeometry.Scheme.Modules.pullback H).obj N)
 
 /-- `homTransfer` is injective: conjugating by the isomorphisms `frobIso` loses nothing. -/
 lemma homTransfer_injective (j : ℕ) :
@@ -114,37 +116,37 @@ lemma homTransfer_surjective (j : ℕ) :
 
 /-- **Applying `F^*` is the Frobenius twist.** -/
 lemma homTransfer_map (j : ℕ)
-    (φ : ((frobeniusPullback T p hT).endoIter j).obj P ⟶
-      ((frobeniusPullback T p hT).endoIter j).obj Q) :
+    (φ : ((CategoryTheory.Functor.endoIter (frobeniusPullback T p hT) j)).obj P ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusPullback T p hT) j)).obj Q) :
     homTransfer p hY hT H eP eQ (j + 1) ((frobeniusPullback T p hT).map φ) =
       twist p hY (homTransfer p hY hT H eP eQ j φ) := by
-  change (Scheme.Modules.pullbackComp _ _).inv.app M ≫
-      (Scheme.Modules.pullback (frobOf p hY (frobPow p hY H j))).map
+  change (AlgebraicGeometry.Scheme.Modules.pullbackComp _ _).inv.app M ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (frobOf p hY (frobPow p hY H j))).map
         (frobIso p hY hT H eP j).inv ≫
-      (Scheme.Modules.pullback (frobOf p hY (frobPow p hY H j))).map φ.hom ≫
-      (Scheme.Modules.pullback (frobOf p hY (frobPow p hY H j))).map
-        (frobIso p hY hT H eQ j).hom ≫ (Scheme.Modules.pullbackComp _ _).hom.app N = _
+      (AlgebraicGeometry.Scheme.Modules.pullback (frobOf p hY (frobPow p hY H j))).map φ.hom ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (frobOf p hY (frobPow p hY H j))).map
+        (frobIso p hY hT H eQ j).hom ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp _ _).hom.app N = _
   simp only [twist, homTransfer, Functor.map_comp, Category.assoc]
 
 /-- **Raising is the iterated twist**, up to the transport along `frobPow_add`. -/
 lemma homTransfer_endoRaise (j : ℕ)
-    (φ : ((frobeniusPullback T p hT).endoIter j).obj P ⟶
-      ((frobeniusPullback T p hT).endoIter j).obj Q) :
-    ∀ m, homTransfer p hY hT H eP eQ (j + m) (endoRaise φ m) =
+    (φ : ((CategoryTheory.Functor.endoIter (frobeniusPullback T p hT) j)).obj P ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusPullback T p hT) j)).obj Q) :
+    ∀ m, homTransfer p hY hT H eP eQ (j + m) (CategoryTheory.endoRaise φ m) =
       homRes (𝟙 T) (by rw [Category.id_comp, frobPow_add])
         (twistIter p hY m (homTransfer p hY hT H eP eQ j φ))
   | 0 => (homRes_one _ _).symm
   | m + 1 => by
     have ih := homTransfer_endoRaise j φ m
-    refine (homTransfer_map hT H eP eQ (j + m) (endoRaise φ m)).trans ?_
+    refine (homTransfer_map hT H eP eQ (j + m) (CategoryTheory.endoRaise φ m)).trans ?_
     refine (congrArg (twist p hY) ih).trans ?_
     exact (homRes_twist (𝟙 T) _ _).symm
 
 /-- Transport of the exponent is transport along the identity. -/
 lemma homTransfer_endoHomCast {j j' : ℕ} (h : j = j') (h' : j = j')
-    (φ : ((frobeniusPullback T p hT).endoIter j).obj P ⟶
-      ((frobeniusPullback T p hT).endoIter j).obj Q) :
-    homTransfer p hY hT H eP eQ j' (endoHomCast h h' φ) =
+    (φ : ((CategoryTheory.Functor.endoIter (frobeniusPullback T p hT) j)).obj P ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusPullback T p hT) j)).obj Q) :
+    homTransfer p hY hT H eP eQ j' (CategoryTheory.endoHomCast h h' φ) =
       homRes (𝟙 T) (by subst h; rw [Category.id_comp]) (homTransfer p hY hT H eP eQ j φ) := by
   subst h
   exact (homRes_one _ _).symm
@@ -154,3 +156,4 @@ end Transfer
 end AlgebraicGeometry
 
 end
+end Stacks

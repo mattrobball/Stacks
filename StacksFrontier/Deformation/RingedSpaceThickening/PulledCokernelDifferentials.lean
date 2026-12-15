@@ -81,10 +81,11 @@ two-step model `twoStepPullback`, which `pulledConormalMap` is built from and wh
   the sheaf of relative differentials.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction (modulePullback modulePullbackIsoTwoStep twoStepPullback)
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePullback modulePullbackIsoTwoStep twoStepPullback)
 open Stacks.SheafOfModules (ringedSpaceStructureMap)
 
 universe u
@@ -145,3 +146,4 @@ def pulledCokernelConormalIsoPullbackCotangent :
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

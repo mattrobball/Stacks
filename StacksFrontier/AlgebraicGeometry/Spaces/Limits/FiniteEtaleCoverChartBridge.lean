@@ -32,15 +32,17 @@ resp. surjective.
 * [Stacks Project, Tag 0GUP](https://stacks.math.columbia.edu/tag/0GUP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A cone `(u, v)` over the cospan `(f, g)` whose projection `v` to `g` is the base change of
@@ -63,7 +65,7 @@ theorem exists_chartSquare {V T Tq : BigFppfOver B S hS} {q : yoneda.obj V ⟶ X
     (sqT : IsPullback iT (yoneda.map pT) g q) {Z : Subfunctor X}
     (hZ : IsClosedSubspace B S hS Z) :
     ∃ (Zq Pq : BigFppfOver B S hS) (z : Zq ⟶ V) (a : Pq ⟶ Tq) (b : Pq ⟶ Zq)
-      (ζ : yoneda.obj Zq ⟶ Z.toFunctor) (k : yoneda.obj Pq ⟶ pullback Z.ι g),
+      (ζ : yoneda.obj Zq ⟶ Z.toFunctor) (k : yoneda.obj Pq ⟶ Limits.pullback Z.ι g),
       RingHom.ker ((BigFppfOver.toScheme B S hS).map z).appTop.hom =
         RingHom.ker ((BigFppfOver.toScheme B S hS).map (hZ.2.1.snd q)).appTop.hom ∧
       IsPullback ζ (yoneda.map z) Z.ι q ∧
@@ -92,7 +94,7 @@ theorem exists_chartSquare {V T Tq : BigFppfOver B S hS} {q : yoneda.obj V ⟶ X
     exact sqZ.lift_snd _ _ _
   have sqPZ : IsPullback (yoneda.map b) (yoneda.map a) (yoneda.map z) (yoneda.map pT) :=
     IsPullback.of_right (hbζ.symm ▸ sqP) hbz sqZ
-  let k : yoneda.obj Pq ⟶ pullback Z.ι g :=
+  let k : yoneda.obj Pq ⟶ Limits.pullback Z.ι g :=
     pullback.lift ξ (yoneda.map a ≫ iT) (by rw [sqP.w, Category.assoc, sqT.w])
   have sqk : IsPullback k (yoneda.map b) (pullback.fst Z.ι g) ζ :=
     isPullback_pullback_lift _ hbζ (by rw [sqZ.w]; exact sqPZ.flip.paste_horiz sqT)
@@ -101,17 +103,17 @@ theorem exists_chartSquare {V T Tq : BigFppfOver B S hS} {q : yoneda.obj V ⟶ X
 section Bridge
 
 variable {Z : Subfunctor X} {T Zq Pq : BigFppfOver B S hS} {g : yoneda.obj T ⟶ X}
-  {b : Pq ⟶ Zq} {ζ : yoneda.obj Zq ⟶ Z.toFunctor} {k : yoneda.obj Pq ⟶ pullback Z.ι g}
+  {b : Pq ⟶ Zq} {ζ : yoneda.obj Zq ⟶ Z.toFunctor} {k : yoneda.obj Pq ⟶ Limits.pullback Z.ι g}
 
 /-- **Étaleness over the chart from pointwise étaleness.** If the base change of `g` to `Z` is
 étale at every point over the image of `Z_q`, then `P_q ⟶ Z_q` is étale. -/
 theorem etale_toScheme_of_forall_isEtaleAt
     (sqk : IsPullback k (yoneda.map b) (pullback.fst Z.ι g) ζ)
-    (hZ : IsAlgebraicSpace B S hS Z.toFunctor) (hP : IsAlgebraicSpace B S hS (pullback Z.ι g))
-    (h : ∀ t : points B S hS (pullback Z.ι g),
+    (hZ : IsAlgebraicSpace B S hS Z.toFunctor) (hP : IsAlgebraicSpace B S hS (Limits.pullback Z.ι g))
+    (h : ∀ t : points B S hS (Limits.pullback Z.ι g),
       pointsMap B S hS _ (pullback.fst Z.ι g) t ∈ Set.range (pointsMap B S hS _ ζ) →
         IsEtaleAt B S hS (pullback.fst Z.ι g) t) :
-    Etale ((BigFppfOver.toScheme B S hS).map b) := by
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map b) := by
   refine etale_of_isEtale_yoneda_map B S hS ?_
   refine (isEtale_iff_forall_isEtaleAt B S hS (isAlgebraicSpace_yoneda B S hS Pq)
     (isAlgebraicSpace_yoneda B S hS Zq) (yoneda.map b)).2 fun p => ?_
@@ -123,9 +125,9 @@ theorem etale_toScheme_of_forall_isEtaleAt
 change of `g` to `Z` is étale at every point over the image of the étale chart `Z_q ⟶ Z`. -/
 theorem isEtaleAt_of_etale_toScheme
     (sqk : IsPullback k (yoneda.map b) (pullback.fst Z.ι g) ζ)
-    (hZ : IsAlgebraicSpace B S hS Z.toFunctor) (hP : IsAlgebraicSpace B S hS (pullback Z.ι g))
-    (hζ : IsEtale B S hS ζ) (hb : Etale ((BigFppfOver.toScheme B S hS).map b))
-    (t : points B S hS (pullback Z.ι g))
+    (hZ : IsAlgebraicSpace B S hS Z.toFunctor) (hP : IsAlgebraicSpace B S hS (Limits.pullback Z.ι g))
+    (hζ : IsEtale B S hS ζ) (hb : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map b))
+    (t : points B S hS (Limits.pullback Z.ι g))
     (ht : pointsMap B S hS _ (pullback.fst Z.ι g) t ∈ Set.range (pointsMap B S hS _ ζ)) :
     IsEtaleAt B S hS (pullback.fst Z.ι g) t := by
   let O : Subfunctor Z.toFunctor :=
@@ -140,7 +142,7 @@ theorem isEtaleAt_of_etale_toScheme
   have hζ' : ζ' ≫ O.ι = ζ := Subfunctor.lift_ι _ _
   let fZ := pullback.fst Z.ι g
   let fO := pullback.fst O.ι fZ
-  let k' : yoneda.obj Pq ⟶ pullback O.ι fZ :=
+  let k' : yoneda.obj Pq ⟶ Limits.pullback O.ι fZ :=
     pullback.lift (yoneda.map b ≫ ζ') k (by rw [Category.assoc, hζ', sqk.w])
   have sq' : IsPullback k' (yoneda.map b) fO ζ' :=
     isPullback_pullback_lift _ rfl (by rwa [hζ'])
@@ -160,7 +162,7 @@ theorem isEtaleAt_of_etale_toScheme
       rw [he]
       exact isEtale_comp B S hS (isEtale_of_iso B S hS sq'.isoPullback.symm)
         (isEtale_of_presheaf_etale B S hS
-          ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS (@Etale.{u}) b).2 hb))
+          ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS (@AlgebraicGeometry.Etale.{u}) b).2 hb))
   exact isEtaleAt_of_isEtale_pullback_fst B S hS hZ hP O hO fZ hfO t (by rwa [hOpts])
 
 /-- **Surjectivity over the chart.** The points of `Z` over the image of the chart lie in the
@@ -184,20 +186,20 @@ end Bridge
 
 /-- A morphism of affine schemes is surjective exactly when the map of prime spectra of its ring
 map of global functions is. -/
-theorem surjective_iff_surjective_comap_appTop {X' Y' : Scheme.{u}} [IsAffine X'] [IsAffine Y']
+theorem surjective_iff_surjective_comap_appTop {X' Y' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine Y']
     (f : X' ⟶ Y') :
     Function.Surjective f ↔ Function.Surjective (PrimeSpectrum.comap f.appTop.hom) := by
-  have hfun : (Spec.map f.appTop : _ → _) ∘ X'.isoSpec.hom = Y'.isoSpec.hom ∘ f := by
+  have hfun : (AlgebraicGeometry.Spec.map f.appTop : _ → _) ∘ X'.isoSpec.hom = Y'.isoSpec.hom ∘ f := by
     funext x
-    exact congrArg (fun φ : X' ⟶ Spec Γ(Y', ⊤) => φ x)
-      (Scheme.isoSpec_hom_naturality f)
-  have hY : Function.Bijective (Y'.isoSpec.hom : Y' → Spec Γ(Y', ⊤)) :=
+    exact congrArg (fun φ : X' ⟶ AlgebraicGeometry.Spec Γ(Y', ⊤) => φ x)
+      (AlgebraicGeometry.Scheme.isoSpec_hom_naturality f)
+  have hY : Function.Bijective (Y'.isoSpec.hom : Y' → AlgebraicGeometry.Spec Γ(Y', ⊤)) :=
     Y'.isoSpec.hom.homeomorph.bijective
-  have hspec : (Spec.map f.appTop : Spec Γ(X', ⊤) → Spec Γ(Y', ⊤)) =
+  have hspec : (AlgebraicGeometry.Spec.map f.appTop : AlgebraicGeometry.Spec Γ(X', ⊤) → AlgebraicGeometry.Spec Γ(Y', ⊤)) =
       PrimeSpectrum.comap f.appTop.hom := rfl
   rw [← hspec]
   refine ⟨fun hf => ?_, fun hs => ?_⟩
-  · have h' : Function.Surjective ((Spec.map f.appTop : _ → _) ∘ X'.isoSpec.hom) := by
+  · have h' : Function.Surjective ((AlgebraicGeometry.Spec.map f.appTop : _ → _) ∘ X'.isoSpec.hom) := by
       rw [hfun]
       exact hY.2.comp hf
     exact h'.of_comp
@@ -213,15 +215,15 @@ variable {V Tq Zq Pq : BigFppfOver B S hS} {pT : Tq ⟶ V} {z : Zq ⟶ V} {a : P
 `T_q` affine and `Z_q ⟶ V` a closed immersion with kernel `K` on global functions, `P_q ⟶ Z_q` is
 étale, resp. surjective, exactly when `Γ(V) ⧸ K ⟶ (Γ(V) ⧸ K) ⊗ Γ(T_q)` is étale, resp. surjective
 on spectra. -/
-theorem etale_and_surjective_toScheme_iff [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Tq)]
+theorem etale_and_surjective_toScheme_iff [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Tq)]
     [hz : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map z)]
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) Γ((BigFppfOver.toScheme B S hS).obj Tq, ⊤)]
     (hA : algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj Tq, ⊤) =
         ((BigFppfOver.toScheme B S hS).map pT).appTop.hom)
     (h : IsPullback (yoneda.map a) (yoneda.map b) (yoneda.map pT) (yoneda.map z)) :
-    (Etale ((BigFppfOver.toScheme B S hS).map b) ↔
+    (AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map b) ↔
       (algebraMap (Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸
           RingHom.ker ((BigFppfOver.toScheme B S hS).map z).appTop.hom)
         (TensorProduct Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
@@ -241,15 +243,15 @@ theorem etale_and_surjective_toScheme_iff [IsAffine ((BigFppfOver.toScheme B S h
     isPullback_map_toScheme_of_isPullback_yoneda B S hS h
   obtain ⟨_, hzs⟩ :=
     _root_.AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (T.map z)
-  have : IsAffine (T.obj Pq) := .of_isPullback sch
+  have : AlgebraicGeometry.IsAffine (T.obj Pq) := .of_isPullback sch
   let : Algebra Γ(T.obj V, ⊤) Γ(T.obj Zq, ⊤) := (T.map z).appTop.hom.toAlgebra
   have hpo' : IsPushout (CommRingCat.ofHom (algebraMap Γ(T.obj V, ⊤) Γ(T.obj Zq, ⊤)))
       (CommRingCat.ofHom (algebraMap Γ(T.obj V, ⊤) Γ(T.obj Tq, ⊤)))
       (CommRingCat.ofHom (T.map b).appTop.hom) (CommRingCat.ofHom (T.map a).appTop.hom) := by
     rw [hA]
-    exact (isPushout_appTop_of_isPullback sch).flip
+    exact (AlgebraicGeometry.isPushout_appTop_of_isPullback sch).flip
   refine ⟨?_, ?_⟩
-  · rw [HasRingHomProperty.iff_of_isAffine (P := @Etale)]
+  · rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale)]
     exact Ideal.etale_iff_etale_quotient_tensor_of_isPushout hzs _ _ hpo'
   · rw [surjective_iff_surjective_comap_appTop]
     exact Ideal.surjective_comap_iff_quotient_tensor_of_isPushout hzs _ _ hpo'
@@ -257,3 +259,4 @@ theorem etale_and_surjective_toScheme_iff [IsAffine ((BigFppfOver.toScheme B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

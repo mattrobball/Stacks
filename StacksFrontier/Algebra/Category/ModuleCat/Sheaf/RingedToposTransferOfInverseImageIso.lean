@@ -39,9 +39,10 @@ two thickenings (Stacks 05ZM), to which Stacks 05YZ then applies.
 * [Stacks Project, Tag 05YZ](https://stacks.math.columbia.edu/tag/05YZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.RingedToposHom
@@ -355,3 +356,4 @@ end Base
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

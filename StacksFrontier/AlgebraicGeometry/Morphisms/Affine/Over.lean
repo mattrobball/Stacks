@@ -35,6 +35,7 @@ morphism is stable under base change.
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
@@ -63,3 +64,4 @@ noncomputable def affineBaseChange {T S : Scheme.{u}} (g : T ⟶ S) :
       (IsPullback.of_hasPullback X.obj.hom g) X.property)
 
 end AlgebraicGeometry
+end Stacks

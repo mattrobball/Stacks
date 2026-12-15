@@ -39,6 +39,7 @@ a rational function field.
 * [Stacks Project, Tag 03RD](https://stacks.math.columbia.edu/tag/03RD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-- A field `K` has the \(C_r\) property for systems of forms if every family of `s`
@@ -179,3 +180,4 @@ theorem of_module_finite (K L : Type*) [Field K] [Field L] [Algebra K L] [Module
 end IsCFieldForSystems
 
 end
+end Stacks

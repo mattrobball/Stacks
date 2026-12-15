@@ -161,7 +161,7 @@ def cechDegreeZeroRestriction (F : SheafOfModules.{u} O) :
 /-- **The components of the degree-zero restriction map** are the restrictions of the given
 section to the opens selected by the tuples of length one. -/
 theorem cechDegreeZeroRestriction_comp_π (F : SheafOfModules.{u} O) (x : Fin 1 → I) :
-    cechDegreeZeroRestriction O U Ui hU F ≫ π (coverObject Ui hU) (sectionsPresheaf U F) 0 x =
+    cechDegreeZeroRestriction O U Ui hU F ≫ CategoryTheory.CechComplex.π (coverObject Ui hU) (sectionsPresheaf U F) 0 x =
       (sectionsTerminalFunctorIso (R := O) U).inv.app F ≫
         (sectionsPresheaf U F).map
           (Over.mkIdTerminal.from (inter (coverObject Ui hU) x)).op :=
@@ -394,7 +394,7 @@ def totalColumnZeroMap {A' : Type*} [Category* A'] [Preadditive A']
     have hg' : g.f p ≫ (Z.d 0 (0 + 1)).f p = 0 := by
       rw [show (0 : ℤ) + 1 = 1 from zero_add 1, ← HomologicalComplex.comp_f, hg,
         HomologicalComplex.zero_f]
-    rw [Category.assoc, Z.ιTotal_d_up_ℤ 0 p p (by omega), Preadditive.comp_add,
+    rw [Category.assoc, (HomologicalComplex₂.ιTotal_d_up_ℤ Z 0 p p (by omega)), Preadditive.comp_add,
       ← Category.assoc, hg', zero_comp, zero_add, Int.negOnePow_zero, one_smul,
       ← Category.assoc, g.comm p (p + 1), Category.assoc]
 

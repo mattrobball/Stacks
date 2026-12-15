@@ -317,12 +317,12 @@ noncomputable def gammaSpecRingEquiv (R : CommRingCat.{u}) : ↥R ≃+* Γ(Spec 
 
 /-! ### The comparison with a module extension -/
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S) (A : CommRingCat.{u})
-  (f : Spec A ⟶ S) (hA : schemeSizeBelow B.cutoff (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S) (A : CommRingCat.{u})
+  (f : Spec A ⟶ S) (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A))
 
 /-- **The base ring as an algebra of the site.** This is the only use of the hypothesis that
 `Spec A` is an object of the site. -/
-def baseSiteAlgebra : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff) :=
+def baseSiteAlgebra : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff) :=
   ⟨CommAlgCat.of A A, hA⟩
 
 variable (F : SheafOfModules.{u} B.structureSheaf)
@@ -332,25 +332,25 @@ noncomputable abbrev affineBaseSections : ModuleCat.{u} A :=
   ((affineSectionsFunctor.{u, u} B A f).obj F).obj (op (op (baseSiteAlgebra B A hA)))
 
 /-- The structure morphism from the base algebra to an algebra of the site. -/
-def baseSiteAlgebraHom (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) :
+def baseSiteAlgebraHom (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     baseSiteAlgebra B A hA ⟶ X :=
   ObjectProperty.homMk (CommAlgCat.ofHom (Algebra.ofId A X.obj))
 
 /-- Restriction of a section over the base affine to an affine of the site. -/
 noncomputable def affineBaseRestrict
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
     (m : affineBaseSections B A f hA F) :
     ((affineSectionsFunctor.{u, u} B A f).obj F).obj (op (op X)) :=
   ((affineSectionsFunctor.{u, u} B A f).obj F).map ((baseSiteAlgebraHom B A hA X).op.op) m
 
 /-- Restriction from the base affine sends `0` to `0`. -/
 theorem affineBaseRestrict_zero
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) :
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     affineBaseRestrict B A f hA F X 0 = 0 := map_zero _
 
 /-- Restriction from the base affine is additive. -/
 theorem affineBaseRestrict_add
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
     (m n : affineBaseSections B A f hA F) :
     affineBaseRestrict B A f hA F X (m + n) =
       affineBaseRestrict B A f hA F X m + affineBaseRestrict B A f hA F X n := map_add _ _ _
@@ -362,7 +362,7 @@ reduced any further. Consumers should rewrite with this rather than repeat the i
 a specific sheaf, where the same `rfl` is over the heartbeat budget; see the module
 documentation. -/
 theorem affineBaseRestrict_val
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
     (m : affineBaseSections B A f hA F) :
     affineBaseRestrict B A f hA F X m =
       F.val.map ((affineSpecOver B A f).map (baseSiteAlgebraHom B A hA X).op).op m := rfl
@@ -392,7 +392,7 @@ target `t` is given in the plain spelling `𝓕(Spec C)`, so a consumer supplies
 `ModuleCat.restrictScalarsCongr` does not apply: it compares restriction along two ring maps
 between the *same* pair of rings, and the two ring presheaves here are different. -/
 theorem affineBaseRestrict_eq_of_val_map
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
     (k : (affineSpecOver B A f).obj (op X) ⟶
       (affineSpecOver B A f).obj (op (baseSiteAlgebra B A hA)))
     (hk : (affineSpecOver B A f).map (baseSiteAlgebraHom B A hA X).op = k)
@@ -406,7 +406,7 @@ theorem affineBaseRestrict_eq_of_val_map
 /-- Restriction to an affine of the site is semilinear over the structure map of its
 algebra. -/
 theorem affineBaseRestrict_smul
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) (r : ↥A)
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) (r : ↥A)
     (m : affineBaseSections B A f hA F) :
     affineBaseRestrict B A f hA F X (r • m) =
       algebraMap ↥A ↥X.obj r • affineBaseRestrict B A f hA F X m :=
@@ -414,7 +414,7 @@ theorem affineBaseRestrict_smul
 
 /-- The bilinear data of the comparison: `(c, m) ↦ c · m|`. -/
 noncomputable def affineSectionsBilin
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) :
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     ↥X.obj →+ (affineBaseSections B A f hA F →+
       (((affineSectionsFunctor.{u, u} B A f).obj F).obj (op (op X)) : Type u)) where
   toFun c :=
@@ -426,7 +426,7 @@ noncomputable def affineSectionsBilin
 
 /-- The bilinear data is balanced over the base ring, so it descends to the tensor product. -/
 theorem affineSectionsBilin_balanced
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
     (r : ↥A) (c : ↥X.obj) (m : affineBaseSections B A f hA F) :
     affineSectionsBilin B A f hA F X (r • c) m =
       affineSectionsBilin B A f hA F X c (r • m) := by
@@ -436,7 +436,7 @@ theorem affineSectionsBilin_balanced
 
 /-- The comparison at one algebra of the site, as an additive map. -/
 noncomputable def affineSectionsCompareFun
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) :
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     TensorProduct ↥A ↥X.obj (affineBaseSections B A f hA F) →+
       (((affineSectionsFunctor.{u, u} B A f).obj F).obj (op (op X)) : Type u) :=
   TensorProduct.liftAddHom (affineSectionsBilin B A f hA F X)
@@ -444,14 +444,14 @@ noncomputable def affineSectionsCompareFun
 
 /-- The comparison map sends `c ⊗ₜ m` to `c` times the restriction of `m`. -/
 @[simp] theorem affineSectionsCompareFun_tmul
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
     (c : ↥X.obj) (m : affineBaseSections B A f hA F) :
     affineSectionsCompareFun B A f hA F X (c ⊗ₜ[↥A] m) =
       c • affineBaseRestrict B A f hA F X m := rfl
 
 /-- The comparison map is linear over the algebra of the site. -/
 theorem affineSectionsCompareFun_smul
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) (c : ↥X.obj)
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) (c : ↥X.obj)
     (x : TensorProduct ↥A ↥X.obj (affineBaseSections B A f hA F)) :
     affineSectionsCompareFun B A f hA F X (c • x) =
       c • affineSectionsCompareFun B A f hA F X x := by
@@ -463,9 +463,9 @@ theorem affineSectionsCompareFun_smul
 
 /-- The comparison at one algebra of the site. -/
 noncomputable def affineSectionsCompareApp
-    (X : ((AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))ᵒᵖ)ᵒᵖ) :
+    (X : ((AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ)ᵒᵖ) :
     ((AdequateFunctor.moduleExtensionFunctorOn
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))).obj
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).obj
           (affineBaseSections B A f hA F)).obj X ⟶
       ((affineSectionsFunctor.{u, u} B A f).obj F).obj X :=
   ModuleCat.homEquiv.symm
@@ -475,13 +475,13 @@ noncomputable def affineSectionsCompareApp
 
 /-- Any morphism of algebras of the site is a morphism under the base algebra. -/
 theorem baseSiteAlgebraHom_comp
-    {X Y : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)} (g : X ⟶ Y) :
+    {X Y : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)} (g : X ⟶ Y) :
     baseSiteAlgebraHom B A hA X ≫ g = baseSiteAlgebraHom B A hA Y := by
   ext
 
 /-- Restricting a section over the base affine twice is restricting it once. -/
 theorem affineBaseRestrict_naturality
-    {X Y : ((AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))ᵒᵖ)ᵒᵖ} (g : X ⟶ Y)
+    {X Y : ((AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ)ᵒᵖ} (g : X ⟶ Y)
     (m : affineBaseSections B A f hA F) :
     ((affineSectionsFunctor.{u, u} B A f).obj F).map g
         (affineBaseRestrict B A f hA F X.unop.unop m) =
@@ -498,7 +498,7 @@ theorem affineBaseRestrict_naturality
 functors. -/
 noncomputable def affineSectionsCompare :
     (AdequateFunctor.moduleExtensionFunctorOn
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))).obj
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).obj
           (affineBaseSections B A f hA F) ⟶
       (affineSectionsFunctor.{u, u} B A f).obj F where
   app X := affineSectionsCompareApp B A f hA F X
@@ -522,7 +522,7 @@ noncomputable def affineBaseSectionsMap {F F' : SheafOfModules.{u} B.structureSh
 
 /-- A map of sheaves of modules commutes with restriction from the base affine. -/
 theorem affineBaseRestrict_map {F F' : SheafOfModules.{u} B.structureSheaf} (u : F ⟶ F')
-    (X : ((AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))ᵒᵖ)ᵒᵖ)
+    (X : ((AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ)ᵒᵖ)
     (m : affineBaseSections B A f hA F) :
     ((affineSectionsFunctor.{u, u} B A f).map u).app X
         (affineBaseRestrict B A f hA F X.unop.unop m) =
@@ -537,7 +537,7 @@ theorem affineSectionsCompare_naturality {F F' : SheafOfModules.{u} B.structureS
     (u : F ⟶ F') :
     affineSectionsCompare B A f hA F ≫ (affineSectionsFunctor.{u, u} B A f).map u =
       (AdequateFunctor.moduleExtensionFunctorOn
-          (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))).map
+          (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).map
             (affineBaseSectionsMap B A f hA u) ≫ affineSectionsCompare B A f hA F' := by
   ext X x
   refine tensor_apply_eq_of_tmul (fun c m => ?_) x
@@ -549,30 +549,30 @@ theorem affineSectionsCompare_naturality {F F' : SheafOfModules.{u} B.structureS
 /-! ### The comparison is an isomorphism for an associated module -/
 
 /-- The object of `Over S` underlying an algebra of the site. -/
-noncomputable abbrev overOfAlg (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) :
+noncomputable abbrev overOfAlg (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     Over S := B.toOver.obj ((affineSpecOver B A f).obj (op X))
 
 /-- The scheme underlying an algebra of the site is affine: it is its spectrum. -/
 instance isAffine_overOfAlg_left
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) :
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     IsAffine (overOfAlg B A f X).left :=
   inferInstanceAs (IsAffine (Spec (CommRingCat.of ↥X.obj)))
 
 /-- The morphism of `Over S` from an algebra of the site down to the base algebra. -/
 noncomputable abbrev overMapOfAlg
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) :
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     overOfAlg B A f X ⟶ overOfAlg B A f (baseSiteAlgebra B A hA) :=
   B.toOver.map ((affineSpecOver B A f).map (baseSiteAlgebraHom B A hA X).op)
 
 /-- The ring map the affine base change is taken along. -/
 noncomputable abbrev baseChangeRingMap
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) :=
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :=
   ((overMapOfAlg B A f hA X).left.appLE ⊤ ⊤
     (Stacks.Sites.top_le_preimage_top (overMapOfAlg B A f hA X).left)).hom
 
 /-- The global functions on the scheme of an algebra of the site are the algebra itself. -/
 noncomputable def algGammaRingEquiv
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) :
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     ↥X.obj ≃+* Γ((overOfAlg B A f X).left, ⊤) :=
   gammaSpecRingEquiv (CommRingCat.of ↥X.obj)
 
@@ -584,7 +584,7 @@ noncomputable def baseGammaRingEquiv :
 /-- Under the identifications of global functions with the algebras, the ring map
 `baseChangeRingMap` is the structure map `algebraMap A X`. -/
 theorem baseChangeRingMap_gammaSpec
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) (a : ↥A) :
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) (a : ↥A) :
     baseChangeRingMap B A f hA X (baseGammaRingEquiv B A f hA a) =
       algGammaRingEquiv B A f X (algebraMap ↥A ↥X.obj a) :=
   have h := congrArg (fun φ => (CommRingCat.Hom.hom φ) a)
@@ -621,7 +621,7 @@ theorem affineBaseSections_smul_eq
 /-- Under `algGammaRingEquiv`, the action of `a : A` on `X` corresponds to the action of
 `baseGammaRingEquiv a` on the global functions of `X` by restriction of scalars. -/
 theorem assocBaseChangeFactor_smul_eq
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) (a : ↥A) (c : ↥X.obj) :
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) (a : ↥A) (c : ↥X.obj) :
     algGammaRingEquiv B A f X (@HSMul.hSMul ↥A ↥X.obj _ _ a c) =
       @HSMul.hSMul Γ((overOfAlg B A f (baseSiteAlgebra B A hA)).left, ⊤)
         (((ModuleCat.restrictScalars (((overMapOfAlg B A f hA X).left.appLE ⊤ ⊤
@@ -638,7 +638,7 @@ theorem assocBaseChangeFactor_smul_eq
 functions. This is `Stacks.Adequate.assocBaseSections` at a general algebra rather than at the
 base. -/
 noncomputable abbrev assocSections
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) :
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     ModuleCat.{u} Γ((overOfAlg B A f X).left, ⊤) :=
   ModuleCat.of Γ((overOfAlg B A f X).left, ⊤)
     Γ((Scheme.Modules.pullback (overOfAlg B A f X).hom).obj G, ⊤)
@@ -648,7 +648,7 @@ functions on that affine. The affine-section functor presents them as a module o
 itself; the two differ by the identification `Stacks.Adequate.algGammaRingEquiv`, so the instance
 is supplied rather than inferred. -/
 noncomputable instance moduleGammaAffineSections
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) :
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     Module Γ((overOfAlg B A f X).left, ⊤)
       ((((affineSectionsFunctor.{u, u} B A f).obj (B.associatedModule G hG)).obj
         (op (op X))) : Type u) :=
@@ -661,7 +661,7 @@ site: acting through the algebra is acting through its global functions. This is
 comparison `c ⊗ m ↦ c · m|` be compared with the affine base change, whose scalars are the
 global functions. Both actions are in scope, so each is written with its carrier explicit. -/
 theorem affineSections_smul_eq
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) (c : ↥X.obj)
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) (c : ↥X.obj)
     (y : ((((affineSectionsFunctor.{u, u} B A f).obj (B.associatedModule G hG)).obj
       (op (op X))) : Type u)) :
     @HSMul.hSMul ↥X.obj
@@ -692,7 +692,7 @@ abstract here costs nothing and is cheap; so is passing a section in the affine-
 spelling, which is the point of stating it rather than using
 `Stacks.Adequate.associatedModule_val_map_eq` directly. -/
 theorem associatedModule_val_map_affineBase
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
     (k : (affineSpecOver B A f).obj (op X) ⟶
       (affineSpecOver B A f).obj (op (baseSiteAlgebra B A hA)))
     (m : affineBaseSections B A f hA (B.associatedModule G hG)) :
@@ -717,7 +717,7 @@ never arises, and substitutes it back only once the statement is closed. The mor
 as `B.toOver.map _` rather than through `Stacks.Adequate.overMapOfAlg`: unfolding that
 abbreviation is itself part of the unification this avoids. -/
 theorem affineBaseRestrict_associatedModule
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
     (m : affineBaseSections B A f hA (B.associatedModule G hG)) :
     affineBaseRestrict B A f hA (B.associatedModule G hG) X m =
       AlgebraicGeometry.pullbackSectionsMap G
@@ -738,7 +738,7 @@ theorem affineBaseRestrict_associatedModule
 formula that `Stacks.Adequate.exists_bijective_sectionsBaseChange` produces, which is what
 identifies the two maps. -/
 theorem affineSectionsCompareFun_tmul_pullback
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) (c : ↥X.obj)
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) (c : ↥X.obj)
     (m : affineBaseSections B A f hA (B.associatedModule G hG)) :
     affineSectionsCompareFun B A f hA (B.associatedModule G hG) X (c ⊗ₜ[↥A] m) =
       @HSMul.hSMul Γ((overOfAlg B A f X).left, ⊤) (assocSections B A f G X : Type u) _ _
@@ -764,7 +764,7 @@ general statement used directly dies at `isDefEq` in the `add` case). Its three 
 `Stacks.Adequate.assocBaseChangeFactor_smul_eq` — and
 `Stacks.Adequate.affineBaseSections_smul_eq`, which is what those lemmas were stated for. -/
 theorem exists_bijective_affineSectionsCompare
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) :
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     ∃ Ψ : (TensorProduct ↥A ↥X.obj
           (affineBaseSections B A f hA (B.associatedModule G hG))) →+
         ((((affineSectionsFunctor.{u, u} B A f).obj (B.associatedModule G hG)).obj
@@ -795,7 +795,7 @@ theorem exists_bijective_affineSectionsCompare
 site.** Both it and the affine base change are additive maps out of the same tensor product
 agreeing on the generators `c ⊗ m`, so they are equal, and the base change is bijective. -/
 theorem bijective_affineSectionsCompareFun
-    (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) :
+    (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     Function.Bijective (affineSectionsCompareFun B A f hA (B.associatedModule G hG) X) := by
   obtain ⟨Ψ, hbij, hgen⟩ := exists_bijective_affineSectionsCompare B A f hA G hG X
   have hEq : ∀ x, affineSectionsCompareFun B A f hA (B.associatedModule G hG) X x = Ψ x :=
@@ -815,7 +815,7 @@ private theorem isIso_of_isIso_app {C : Type w} [Category.{w'} C] {R : Cᵒᵖ �
 
 /-- The comparison with a module extension is an isomorphism at each algebra of the site. -/
 instance isIso_affineSectionsCompareApp
-    (X : ((AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))ᵒᵖ)ᵒᵖ) :
+    (X : ((AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ)ᵒᵖ) :
     IsIso (affineSectionsCompareApp B A f hA (B.associatedModule G hG) X) :=
   (ConcreteCategory.isIso_iff_bijective _).mpr
     (bijective_affineSectionsCompareFun B A f hA G hG X.unop.unop)
@@ -893,7 +893,7 @@ this is also the implication from each of those conditions to adequacy. -/
 public theorem isAdequate_of_coveringAssociatedKernel
     (F : SheafOfModules.{u} B.structureSheaf)
     (I : Type (u + 1)) (T : I → Scheme.{u}) (g : ∀ i, T i ⟶ S)
-    (hg : ∀ i, coveringMorphismProperty τ (g i))
+    (hg : ∀ i, AlgebraicGeometry.coveringMorphismProperty τ (g i))
     (hsurj : (⋃ i, Set.range (g i)) = Set.univ)
     (hker : ∀ i, IsAssociatedKernelOnPullback B F (g i)) :
     IsAdequate B F := by

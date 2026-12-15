@@ -77,7 +77,7 @@ public theorem isCompletionOfCoherent_of_gradedPresentation
     (hext : CanonicallyExtends S FU)
     {W : Scheme.{u}} [IsLocallyNoetherian W] (J : W.IdealSheafData)
     (F : Stacks.Coherent.CoherentAdicSystems J)
-    (Φ : GradedModuleCat.{u, u, v} 𝒜 ⥤ Scheme.QuasicoherentModules W)
+    (Φ : GradedModuleCat.{u, u, v} 𝒜 ⥤ AlgebraicGeometry.Scheme.QuasicoherentModules W)
     (hΦ : (GradedModuleCat.isoModTorsion 𝒜
       (HomogeneousIdeal.irrelevant 𝒜).toIdeal).IsInvertedBy Φ)
     (hΦN : ∀ N : GradedModuleCat.{u, u, v} 𝒜, Module.Finite S.A N.carrier →

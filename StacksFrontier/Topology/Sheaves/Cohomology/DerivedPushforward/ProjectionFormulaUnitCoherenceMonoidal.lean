@@ -122,22 +122,22 @@ variable (Z : RingedSpace.{u, u})
 /-- The monoidal structure on `Mod(𝒪_Z)` whose tensor product is the tensor product sheaf. -/
 @[instance_reducible] local instance monoidalModules :
     MonoidalCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z) :=
-  _root_.SheafOfModules.monoidalCategorySheafTensor Z.sheaf
+  SheafOfModules.monoidalCategorySheafTensor Z.sheaf
 
 /-- The symmetry of that structure. -/
 @[instance_reducible] local instance symmetricModules :
     SymmetricCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z) :=
-  _root_.SheafOfModules.symmetricCategorySheafTensor Z.sheaf
+  SheafOfModules.symmetricCategorySheafTensor Z.sheaf
 
 /-- That structure is additive in each variable. -/
 local instance monoidalPreadditiveModules :
     MonoidalPreadditive (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z) :=
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor Z.sheaf
+  SheafOfModules.monoidalPreadditiveSheafTensor Z.sheaf
 
 /-- That structure is closed. -/
 @[instance_reducible] local instance monoidalClosedModules :
     MonoidalClosed (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z) :=
-  _root_.SheafOfModules.monoidalClosedSheafTensor Z.sheaf
+  SheafOfModules.monoidalClosedSheafTensor Z.sheaf
 
 -- The antidiagonal coproducts of a total tensor complex exist.  The instance is
 -- `Stacks.Cohomology.DerivedPullbackTensor.hasTensorModules` of

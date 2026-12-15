@@ -169,7 +169,7 @@ end Generators
 
 section Quasicoherence
 
-open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
+open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 open Stacks.AlgebraicGeometry.TorsionQuasicoherent
 
@@ -300,7 +300,7 @@ end Quasicoherence
 
 section Colimit
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.CardinalGeneration
 
 namespace Stacks.AlgebraicGeometry.CardinalGeneration
@@ -381,8 +381,8 @@ public def isColimit_cocone_of_locally_mem
 
 /-- Cardinal generation is transported along an isomorphism of modules. -/
 public theorem isCardinalGenerated_of_iso {M M' : X.Modules} (e : M ≅ M') :
-    IsCardinalGenerated (R := X.ringCatSheaf) M κ →
-      IsCardinalGenerated (R := X.ringCatSheaf) M' κ := by
+    SheafOfModules.IsCardinalGenerated (R := X.ringCatSheaf) M κ →
+      SheafOfModules.IsCardinalGenerated (R := X.ringCatSheaf) M' κ := by
   intro hM
   obtain ⟨I, Uc, hU, σ, hσ⟩ := exists_restrict_generatingSections M hM
   refine isCardinalGenerated_of_restrict M' Uc hU
@@ -396,7 +396,7 @@ public theorem exists_subobject_of_isLocallyIn [F.IsQuasicoherent]
     (N : ∀ U : X.affineOpens, Submodule Γ(X, U.val) Γ(F, U.val))
     (hN : GabberColimit.IsCompatible F N)
     (hq : (GabberColimit.sheafSubmodule F N hN).toSheafOfModules.IsQuasicoherent)
-    (hg : IsCardinalGenerated (R := X.ringCatSheaf)
+    (hg : SheafOfModules.IsCardinalGenerated (R := X.ringCatSheaf)
       (GabberColimit.sheafSubmodule F N hN).toSheafOfModules κ)
     (U : X.Opens) (s : Γ(F, U)) (hs : GabberColimit.IsLocallyIn F N s) :
     ∃ G : CardinalGeneratedQuasicoherentSubobject F κ, s ∈ Set.range (G.obj.arrow.app U) := by
@@ -480,7 +480,7 @@ of the sections of a quasi-coherent module over an affine open generates its res
 public theorem isCardinalGenerated_sheafSubmodule [F.IsQuasicoherent]
     (T : ∀ W : X.affineOpens, Set Γ(F, W.val)) (hTb : ∀ W, Cardinal.mk (T W) ≤ κ)
     (hN : GabberColimit.IsCompatible F (fun W => Submodule.span Γ(X, W.val) (T W))) :
-    IsCardinalGenerated (R := X.ringCatSheaf)
+    SheafOfModules.IsCardinalGenerated (R := X.ringCatSheaf)
       (GabberColimit.compatibleModule F (fun W => Submodule.span Γ(X, W.val) (T W)) hN) κ := by
   have hMq : (GabberColimit.compatibleModule F
       (fun W => Submodule.span Γ(X, W.val) (T W)) hN).IsQuasicoherent :=

@@ -39,25 +39,25 @@ module universe `u` and for `𝒳 : Type (u + 1)` with `Category.{u} 𝒳`.  `hr
 `AlgebraicGeometry.Space.projectionPullbackCounitIsIso'`, the source's chart-slice argument \
 over `AlgebraicGeometry.Space.chartSliceOpensAreCharts`.  The pullback clause is registered \
 separately on `AlgebraicGeometry.Space.nonempty_projectionPullbackModules_comp_iso`"
-  AlgebraicGeometry.Space.isEquivalence_quasicoherentRestriction_unconditional
+  Stacks.AlgebraicGeometry.Space.isEquivalence_quasicoherentRestriction_unconditional
 
 add_to_stacks 0GQD "the quasi-inverse is the inverse image along the projection, with no \
 hypothesis beyond the source's, at the module universe `u` and for `𝒳 : Type (u + 1)` with \
 `Category.{u} 𝒳`"
-  AlgebraicGeometry.Space.nonempty_inv_toSiteModules_iso_projectionModulePullback_unconditional
+  Stacks.AlgebraicGeometry.Space.nonempty_inv_toSiteModules_iso_projectionModulePullback_unconditional
 
 add_to_stacks 0GQD "compatibility with pullback"
-  AlgebraicGeometry.Space.nonempty_projectionPullbackModules_comp_iso
+  Stacks.AlgebraicGeometry.Space.nonempty_projectionPullbackModules_comp_iso
 
-add_to_stacks 075K "the direct image pi_{F,*}" AlgebraicGeometry.Space.projectionPushforward
+add_to_stacks 075K "the direct image pi_{F,*}" Stacks.AlgebraicGeometry.Space.projectionPushforward
 
 add_to_stacks 075K "the restriction is the direct image along pi_F"
-  AlgebraicGeometry.Space.restrictionSheafFunctor_eq_projectionPushforward
+  Stacks.AlgebraicGeometry.Space.restrictionSheafFunctor_eq_projectionPushforward
 
 add_to_stacks 075K "the restriction is the inverse image along i_F"
-  AlgebraicGeometry.Space.restrictionSheafFunctor_eq_restrictionToposHom_inverseImage
+  Stacks.AlgebraicGeometry.Space.restrictionSheafFunctor_eq_restrictionToposHom_inverseImage
 
 add_to_stacks 075K "sections of the direct image along pi_F"
-  AlgebraicGeometry.Space.projectionPushforward_obj_obj
+  Stacks.AlgebraicGeometry.Space.projectionPushforward_obj_obj
 
 end

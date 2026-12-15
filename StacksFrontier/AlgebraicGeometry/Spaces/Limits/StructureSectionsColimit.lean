@@ -70,15 +70,17 @@ of that convention here.
 * [Stacks Project, Tag 07SF](https://stacks.math.columbia.edu/tag/07SF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The affine line is locally of finite presentation -/
 
@@ -96,13 +98,13 @@ theorem isLocallyOfFinitePresentation_affineLineToBase :
     IsLocallyOfFinitePresentation B S hS (yoneda.map (affineLineToBase B S hS)) :=
   holdsOnEveryEtaleChart_yoneda_map B S hS
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget _
-    (inferInstanceAs (LocallyOfFinitePresentation (AffineSpace PUnit.{u + 1} S ↘ S)))
+    (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.AffineSpace PUnit.{u + 1} S ↘ S)))
 
 /-! ### Global functions on the limit of an inverse system -/
 
 section Generic
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
   {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I]
   (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (c : Cone D) (hc : IsLimit c)
   (hI : #I < B.cutoff.ord.cof)
@@ -188,7 +190,7 @@ end Generic
 
 namespace DescentSituation
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I]
   [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
 
 /-- **Stacks 07SI for the structure sheaf, in a descent situation.** In a descent situation
@@ -215,7 +217,7 @@ end DescentSituation
 
 namespace LimitSituation
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X)
 
 /-- **Stacks 07SI for the structure sheaf, in Situation 084R.** In a limit situation whose
@@ -240,3 +242,4 @@ end LimitSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

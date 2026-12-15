@@ -47,13 +47,15 @@ reduction is `Submodule.mapQ` of `u` for the submodules `I • ⊤`, and the com
 * [Stacks Project, Tag 05U9](https://stacks.math.columbia.edu/tag/05U9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u₁ u₂ u₃ u₄
 
-open TensorProduct
+open _root_.TensorProduct
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- For a local ring `A`, the quotient `A/𝔪_A` and the residue field of the prime `𝔪_A` — that
 is, the residue field of the localization `A_{𝔪_A}` — are the same `A`-algebra.
@@ -61,39 +63,39 @@ is, the residue field of the localization `A_{𝔪_A}` — are the same `A`-alge
 The localization map `A → A_{𝔪_A}` is an isomorphism because every element outside `𝔪_A` is a
 unit. -/
 noncomputable def residueFieldAlgEquivMaximalIdeal (A : Type u₁) [CommRing A] [IsLocalRing A] :
-    ResidueField A ≃ₐ[A] (maximalIdeal A).ResidueField := by
-  have hunits : (maximalIdeal A).primeCompl ≤ IsUnit.submonoid A :=
-    fun _ => notMem_maximalIdeal.mp
-  have hcomp : ∀ a : A, algebraMap A (maximalIdeal A).ResidueField a =
-      residue (Localization.AtPrime (maximalIdeal A))
-        (algebraMap A (Localization.AtPrime (maximalIdeal A)) a) := fun _ => rfl
-  have hzero : ∀ a ∈ maximalIdeal A,
-      (Algebra.ofId A (maximalIdeal A).ResidueField) a = 0 := by
+    _root_.IsLocalRing.ResidueField A ≃ₐ[A] (_root_.IsLocalRing.maximalIdeal A).ResidueField := by
+  have hunits : (_root_.IsLocalRing.maximalIdeal A).primeCompl ≤ IsUnit.submonoid A :=
+    fun _ => _root_.IsLocalRing.notMem_maximalIdeal.mp
+  have hcomp : ∀ a : A, algebraMap A (_root_.IsLocalRing.maximalIdeal A).ResidueField a =
+      _root_.IsLocalRing.residue (Localization.AtPrime (_root_.IsLocalRing.maximalIdeal A))
+        (algebraMap A (Localization.AtPrime (_root_.IsLocalRing.maximalIdeal A)) a) := fun _ => rfl
+  have hzero : ∀ a ∈ _root_.IsLocalRing.maximalIdeal A,
+      (Algebra.ofId A (_root_.IsLocalRing.maximalIdeal A).ResidueField) a = 0 := by
     intro a ha
-    have hmem : algebraMap A (Localization.AtPrime (maximalIdeal A)) a ∈
-        maximalIdeal (Localization.AtPrime (maximalIdeal A)) := by
-      rw [← IsLocalization.AtPrime.map_eq_maximalIdeal (maximalIdeal A)
-        (Localization.AtPrime (maximalIdeal A))]
+    have hmem : algebraMap A (Localization.AtPrime (_root_.IsLocalRing.maximalIdeal A)) a ∈
+        _root_.IsLocalRing.maximalIdeal (Localization.AtPrime (_root_.IsLocalRing.maximalIdeal A)) := by
+      rw [← IsLocalization.AtPrime.map_eq_maximalIdeal (_root_.IsLocalRing.maximalIdeal A)
+        (Localization.AtPrime (_root_.IsLocalRing.maximalIdeal A))]
       exact Ideal.mem_map_of_mem _ ha
-    exact (residue_eq_zero_iff _).mpr hmem
-  have hsurj : Function.Surjective (algebraMap A (maximalIdeal A).ResidueField) := by
+    exact (_root_.IsLocalRing.residue_eq_zero_iff _).mpr hmem
+  have hsurj : Function.Surjective (algebraMap A (_root_.IsLocalRing.maximalIdeal A).ResidueField) := by
     intro y
     obtain ⟨z, hz⟩ := Ideal.Quotient.mk_surjective
-      (I := maximalIdeal (Localization.AtPrime (maximalIdeal A))) y
+      (I := _root_.IsLocalRing.maximalIdeal (Localization.AtPrime (_root_.IsLocalRing.maximalIdeal A))) y
     obtain ⟨a, ha⟩ :=
-      (IsLocalization.atUnits A (maximalIdeal A).primeCompl hunits).surjective z
+      (IsLocalization.atUnits A (_root_.IsLocalRing.maximalIdeal A).primeCompl hunits).surjective z
     refine ⟨a, ?_⟩
     rw [hcomp a]
-    have halg : (IsLocalization.atUnits A (maximalIdeal A).primeCompl hunits) a =
-        algebraMap A (Localization.AtPrime (maximalIdeal A)) a := by
-      simpa using (IsLocalization.atUnits A (maximalIdeal A).primeCompl hunits).commutes a
+    have halg : (IsLocalization.atUnits A (_root_.IsLocalRing.maximalIdeal A).primeCompl hunits) a =
+        algebraMap A (Localization.AtPrime (_root_.IsLocalRing.maximalIdeal A)) a := by
+      simpa using (IsLocalization.atUnits A (_root_.IsLocalRing.maximalIdeal A).primeCompl hunits).commutes a
     rw [← halg, ha]
     exact hz
-  let φ : ResidueField A →ₐ[A] (maximalIdeal A).ResidueField :=
-    Ideal.Quotient.liftₐ (maximalIdeal A) (Algebra.ofId A (maximalIdeal A).ResidueField) hzero
+  let φ : _root_.IsLocalRing.ResidueField A →ₐ[A] (_root_.IsLocalRing.maximalIdeal A).ResidueField :=
+    Ideal.Quotient.liftₐ (_root_.IsLocalRing.maximalIdeal A) (Algebra.ofId A (_root_.IsLocalRing.maximalIdeal A).ResidueField) hzero
   refine AlgEquiv.ofBijective φ ⟨φ.toRingHom.injective, fun y => ?_⟩
   obtain ⟨a, ha⟩ := hsurj y
-  exact ⟨algebraMap A (ResidueField A) a, (φ.commutes a).trans ha⟩
+  exact ⟨algebraMap A (_root_.IsLocalRing.ResidueField A) a, (φ.commutes a).trans ha⟩
 
 end IsLocalRing
 
@@ -164,3 +166,4 @@ theorem rTensor_residueField_injective_of_isNoetherianRing
 end AlgebraicGeometry
 
 end
+end Stacks

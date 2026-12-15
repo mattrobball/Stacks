@@ -47,13 +47,15 @@ presheaves on the fppf site (`AlgebraicGeometry.Stack.FlatFppf.hasSheafify_fppf_
 * [Stacks Project, Tag 075R](https://stacks.math.columbia.edu/tag/075R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C] {D : Type*} [Category* D] [Abelian D]
   {Φ : C ⥤ D} [Φ.PreservesZeroMorphisms] (hΦ : Φ.FullyFaithful) {P : ObjectProperty C}
@@ -115,9 +117,10 @@ theorem isClosedUnderCokernels_of_fullyFaithful [Q.IsClosedUnderCokernels] :
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 attribute [local instance] FlatFppf.hasSheafify_fppf_addCommGrpCat
   FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat
@@ -213,7 +216,7 @@ instance isClosedUnderKernels_lqcohSheafFbcFppfModules :
   let := wEqualsLocallyBijective_etaleAssociatedTopology B S hS 𝒳.val.val.p
     𝒳.val.isFiberedInGroupoids
   have := isWeakSerreClass_lqcohSheafFbcEtaleModules B E h S hS 𝒳
-  exact ObjectProperty.isClosedUnderKernels_of_fullyFaithful
+  exact CategoryTheory.ObjectProperty.isClosedUnderKernels_of_fullyFaithful
     (fullyFaithful_fppfModulesToEtaleModules B S hS 𝒳)
     (lqcohSheafFbcFppfModules_iff B E h S hS)
     (exists_fppfModulesToEtaleModules_obj_iso B E h S hS 𝒳)
@@ -227,7 +230,7 @@ instance isClosedUnderCokernels_lqcohSheafFbcFppfModules :
   let := wEqualsLocallyBijective_etaleAssociatedTopology B S hS 𝒳.val.val.p
     𝒳.val.isFiberedInGroupoids
   have := isWeakSerreClass_lqcohSheafFbcEtaleModules B E h S hS 𝒳
-  exact ObjectProperty.isClosedUnderCokernels_of_fullyFaithful
+  exact CategoryTheory.ObjectProperty.isClosedUnderCokernels_of_fullyFaithful
     (fullyFaithful_fppfModulesToEtaleModules B S hS 𝒳)
     (lqcohSheafFbcFppfModules_iff B E h S hS)
     (exists_fppfModulesToEtaleModules_obj_iso B E h S hS 𝒳)
@@ -284,8 +287,9 @@ closed under isomorphisms, kernels, cokernels and extensions (**Stacks 0754**). 
 @[stacks 0771 "part (2), fppf half: LQCoh^fbc is a weak Serre subcategory of Mod(𝒪_𝒳), with the \
   flat base change property of 0762 read on sheaves; modules at the module universe u"]
 instance isWeakSerreClass_lqcohSheafFbcFppfModules :
-    (lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳).IsWeakSerreClass where
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳)) where
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

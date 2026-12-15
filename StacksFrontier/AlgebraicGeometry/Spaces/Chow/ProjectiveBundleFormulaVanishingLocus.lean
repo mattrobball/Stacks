@@ -28,13 +28,15 @@ By Stacks 0ERE, `c₁(ℒ) ∩ π^*α = i_*(π_D^*α)`. This file deduces the to
 * [Stacks Project, Tag 0ERV](https://stacks.math.columbia.edu/tag/0ERV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Congr
 
@@ -206,3 +208,4 @@ end Divisor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -56,13 +56,15 @@ finite cohomological dimension locally on `Y`
 * [Stacks Project, Tag 095U](https://stacks.math.columbia.edu/tag/095U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] SmallEtale.isGrothendieckAbelian_sheaf_succ
 
@@ -93,11 +95,11 @@ direct images under `f'`**: on underlying abelian sheaves
 (`AlgebraicGeometry.SmallEtale.rightDerivedEtalePushforwardModForgetIso`) this is
 `AlgebraicGeometry.SmallEtale.isZero_rightDerived_etalePushforward_fShriekFunctor_of_square`. -/
 theorem isZero_rightDerived_etalePushforwardMod_fShriekMod_of_acyclic
-    [IsProper (B.inclusion.map f)] [IsProper (B.inclusion.map f')]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map l)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map f)] [AlgebraicGeometry.IsProper (B.inclusion.map f')]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
     (N : ModuleSheaf.{u, u, u} B X' Λ) (hN : moduleTorsionSheafProperty.{u, u, u} B X' Λ N)
     (hN' : ∀ p : ℕ, 0 < p → IsZero (((etalePushforwardMod B Λ f').rightDerived p).obj N))
     (q : ℕ) (hq : 0 < q) :
@@ -112,11 +114,11 @@ include w in
 /-- **`R^q f_* (k_! I) = 0` for `q > 0`, for an injective torsion sheaf of `Λ`-modules `I`**: the
 injective `I` has no higher direct images under `f'` ([Stacks, Tag 03FD]). -/
 theorem isZero_rightDerived_etalePushforwardMod_fShriekMod_of_injective
-    [IsProper (B.inclusion.map f)] [IsProper (B.inclusion.map f')]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map l)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map f)] [AlgebraicGeometry.IsProper (B.inclusion.map f')]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
     (I : ModuleSheaf.{u, u, u} B X' Λ) [Injective I]
     (hI : moduleTorsionSheafProperty.{u, u, u} B X' Λ I) (q : ℕ) (hq : 0 < q) :
     IsZero (((etalePushforwardMod B Λ f).rightDerived q).obj
@@ -134,7 +136,7 @@ morphism commute with filtered colimits**: on underlying abelian sheaves
 `AlgebraicGeometry.SmallEtale.preservesColimitsOfShape_rightDerived_etalePushforward`, and
 forgetting the module structure preserves and reflects colimits. -/
 theorem preservesColimitsOfShape_rightDerived_etalePushforwardMod {T S : B.Scheme} (g : T ⟶ S)
-    [QuasiCompact (B.inclusion.map g)] [QuasiSeparated (B.inclusion.map g)] (q : ℕ)
+    [AlgebraicGeometry.QuasiCompact (B.inclusion.map g)] [AlgebraicGeometry.QuasiSeparated (B.inclusion.map g)] (q : ℕ)
     (I : Type (u + 1)) [SmallCategory I] [IsFiltered I] :
     PreservesColimitsOfShape I ((etalePushforwardMod B Λ g).rightDerived q) := by
   let G := forgetModuleSheaf.{u, u, u} B S Λ
@@ -149,13 +151,13 @@ theorem preservesColimitsOfShape_rightDerived_etalePushforwardMod {T S : B.Schem
 /-- Higher direct images of sheaves of `Λ`-modules along a proper morphism commute with filtered
 colimits. -/
 private theorem preservesColimitsOfShape_rightDerived_etalePushforwardMod_of_proper
-    {T S : B.Scheme} (g : T ⟶ S) [IsProper (B.inclusion.map g)] (q : ℕ)
+    {T S : B.Scheme} (g : T ⟶ S) [AlgebraicGeometry.IsProper (B.inclusion.map g)] (q : ℕ)
     (I : Type (u + 1)) [SmallCategory I] [IsFiltered I] :
     PreservesColimitsOfShape I ((etalePushforwardMod B Λ g).rightDerived q) := by
-  have : UniversallyClosed (B.inclusion.map g) := IsProper.toUniversallyClosed
-  have : QuasiCompact (B.inclusion.map g) := instQuasiCompactOfUniversallyClosed _
-  have : IsSeparated (B.inclusion.map g) := IsProper.toIsSeparated
-  have : QuasiSeparated (B.inclusion.map g) := IsSeparated.instQuasiSeparated _
+  have : AlgebraicGeometry.UniversallyClosed (B.inclusion.map g) := AlgebraicGeometry.IsProper.toUniversallyClosed
+  have : AlgebraicGeometry.QuasiCompact (B.inclusion.map g) := AlgebraicGeometry.instQuasiCompactOfUniversallyClosed _
+  have : AlgebraicGeometry.IsSeparated (B.inclusion.map g) := AlgebraicGeometry.IsProper.toIsSeparated
+  have : AlgebraicGeometry.QuasiSeparated (B.inclusion.map g) := AlgebraicGeometry.IsSeparated.instQuasiSeparated _
   exact preservesColimitsOfShape_rightDerived_etalePushforwardMod B Λ g q I
 
 /-! ### The composition comparison `R(f_* ∘ k_!) ⟶ Rf_* ∘ k_!` at torsion sheaves -/
@@ -164,11 +166,11 @@ section Comparison
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable [IsProper (B.inclusion.map f')] [IsProper (B.inclusion.map f)]
-  [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-  [LocallyOfFiniteType (B.inclusion.map k)]
-  [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-  [LocallyOfFiniteType (B.inclusion.map l)]
+variable [AlgebraicGeometry.IsProper (B.inclusion.map f')] [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
 
 include w in
 /-- `R^p(f_* ∘ k_!) = l_! ∘ R^p f'_*` on sheaves of `Λ`-modules, `l_!` being exact: a sheaf
@@ -196,7 +198,7 @@ direct images under `f'` ([Stacks, Tag 03FD] over `Λ/mΛ`). Its terms are acycl
 theorem isIso_rightDerivedFunctorPlusComp_app_single_of_nsmul (M : ModuleSheaf.{u, u, u} B X' Λ)
     (m : ℕ) (hm : 0 < m)
     (hM : ∀ (U : (SmallEtale B X'.obj X'.property)ᵒᵖ) (x : M.obj.obj U), (m : Λ) • x = 0) :
-    IsIso ((Functor.rightDerivedFunctorPlusComp (etaleModuleLift B Λ (fShriekFunctor.{u, u} B k))
+    IsIso ((CategoryTheory.Functor.rightDerivedFunctorPlusComp (etaleModuleLift B Λ (fShriekFunctor.{u, u} B k))
       (etalePushforwardMod B Λ f)).app ((DerivedCategory.Plus.singleFunctor _ 0).obj M)) := by
   let Res := moduleSheafRestriction B X' Λ m
   let Ψ := moduleSheafCoextension B X' Λ m
@@ -245,7 +247,7 @@ invertible (`isIso_rightDerivedFunctorPlusComp_app_single_of_nsmul`), and the hi
 functors `R^q(f_* ∘ k_!) = l_! ∘ R^q f'_*` and `R^q f_* ∘ k_!` commute with filtered colimits. -/
 theorem isIso_rightDerivedFunctorPlusComp_app_single_of_torsion (M : ModuleSheaf.{u, u, u} B X' Λ)
     (hM : moduleTorsionSheafProperty.{u, u, u} B X' Λ M) :
-    IsIso ((Functor.rightDerivedFunctorPlusComp (etaleModuleLift B Λ (fShriekFunctor.{u, u} B k))
+    IsIso ((CategoryTheory.Functor.rightDerivedFunctorPlusComp (etaleModuleLift B Λ (fShriekFunctor.{u, u} B k))
       (etalePushforwardMod B Λ f)).app ((DerivedCategory.Plus.singleFunctor _ 0).obj M)) := by
   have : (etaleModuleLift B Λ (fShriekFunctor.{u, u} B l)).PreservesHomology :=
     Functor.preservesHomologyOfExact _
@@ -282,11 +284,11 @@ end Comparison
 
 section Derived
 
-variable [IsProper (B.inclusion.map f')] [IsProper (B.inclusion.map f)]
-  [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-  [LocallyOfFiniteType (B.inclusion.map k)]
-  [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-  [LocallyOfFiniteType (B.inclusion.map l)]
+variable [AlgebraicGeometry.IsProper (B.inclusion.map f')] [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X' Λ)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y' Λ)]
@@ -464,3 +466,4 @@ end Derived
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -50,15 +50,17 @@ part (1).
 * [Stacks Project, Tag 0DEW](https://stacks.math.columbia.edu/tag/0DEW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (τ : SiteKind)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (τ : SiteKind)
   [(smallEtaleToFppf B S hS).IsContinuous (SmallEtale.topology B.toBigEtaleSite S hS)
     (baseOverTopology B S hS τ)]
   (F : S.Modules) [F.IsQuasicoherent]
@@ -85,3 +87,4 @@ public def smallEtalePullbackIsoSectionsSheafification :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

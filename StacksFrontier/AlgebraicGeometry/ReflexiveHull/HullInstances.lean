@@ -42,49 +42,49 @@ variable (X : Scheme.{u}) [IsLocallyNoetherian X]
 
 /-- **The internal-Hom clause of Stacks, Tag 01Y2, at `𝒢 = 𝒪_X`**: the dual of a coherent module
 on a locally Noetherian scheme is coherent. -/
-public instance isCoherent_dualSheaf (F : X.Modules) [F.IsCoherent] :
-    (dualSheaf F).IsCoherent :=
+public instance isCoherent_dualSheaf (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent (dualSheaf F)) :=
   isCoherent_dualSheaf_of_hasLocalKernelPresentation' X
     (hasLocalKernelPresentationDual X) F inferInstance
 
 /-- The dual of a coherent module on a locally Noetherian scheme is coherent, for modules over
 `structureSheaf X.sheaf`. -/
 public instance isCoherent_dualSheaf_structureSheaf
-    (F : SheafOfModules.{u} (structureSheaf X.sheaf)) [F.IsCoherent] :
-    (dualSheaf F).IsCoherent :=
+    (F : SheafOfModules.{u} (structureSheaf X.sheaf)) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent (dualSheaf F)) :=
   isCoherent_dualSheaf_of_hasLocalKernelPresentation' X
     (hasLocalKernelPresentationDual X) F inferInstance
 
 /-- The dual of a coherent module on a locally Noetherian scheme is of finite presentation, for
 modules over `structureSheaf X.sheaf`. -/
 public instance isFinitePresentation_dualSheaf_structureSheaf
-    (F : SheafOfModules.{u} (structureSheaf X.sheaf)) [F.IsCoherent] :
+    (F : SheafOfModules.{u} (structureSheaf X.sheaf)) [(Root.SheafOfModules.IsCoherent F)] :
     (dualSheaf F).IsFinitePresentation :=
-  _root_.isFinitePresentation_of_isCoherent (dualSheaf F)
+  isFinitePresentation_of_isCoherent (dualSheaf F)
 
 /-! ### Coherence of the reflexive hull -/
 
 /-- **The coherence half of the hull clause of Stacks, Tag 0EBH**: the reflexive hull of a
 coherent module on a locally Noetherian scheme is coherent. -/
-public instance isCoherent_reflexiveHull (F : X.Modules) [F.IsCoherent] :
-    (reflexiveHull F).IsCoherent :=
+public instance isCoherent_reflexiveHull (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent (reflexiveHull F)) :=
   inferInstance
 
 /-- The reflexive hull of a coherent module on a locally Noetherian scheme is coherent, for
 modules over `structureSheaf X.sheaf`. -/
 public instance isCoherent_reflexiveHull_structureSheaf
-    (F : SheafOfModules.{u} (structureSheaf X.sheaf)) [F.IsCoherent] :
-    (reflexiveHull F).IsCoherent :=
+    (F : SheafOfModules.{u} (structureSheaf X.sheaf)) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent (reflexiveHull F)) :=
   inferInstance
 
 /-! ### Reflexivity of the reflexive hull -/
 
-variable [IsIntegral X]
+variable [AlgebraicGeometry.IsIntegral X]
 
 /-- **The reflexivity half of the hull clause of Stacks, Tag 0EBH**: the canonical map of the
 reflexive hull of a coherent module on an integral locally Noetherian scheme to its double dual is
 an isomorphism. -/
-public instance isIso_toDoubleDual_reflexiveHull (F : X.Modules) [F.IsCoherent] :
+public instance isIso_toDoubleDual_reflexiveHull (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     IsIso (toDoubleDual (reflexiveHull F)) :=
   isReflexive_dualSheaf_dualSheaf_of_hasLocalKernelPresentation X
     (hasLocalKernelPresentationDual X) F inferInstance
@@ -92,27 +92,27 @@ public instance isIso_toDoubleDual_reflexiveHull (F : X.Modules) [F.IsCoherent] 
 /-- The canonical map of the reflexive hull of a coherent module on an integral locally Noetherian
 scheme to its double dual is an isomorphism, for modules over `structureSheaf X.sheaf`. -/
 public instance isIso_toDoubleDual_reflexiveHull_structureSheaf
-    (F : SheafOfModules.{u} (structureSheaf X.sheaf)) [F.IsCoherent] :
+    (F : SheafOfModules.{u} (structureSheaf X.sheaf)) [(Root.SheafOfModules.IsCoherent F)] :
     IsIso (toDoubleDual (reflexiveHull F)) :=
   isReflexive_dualSheaf_dualSheaf_of_hasLocalKernelPresentation X
     (hasLocalKernelPresentationDual X) F inferInstance
 
 /-- The bundled canonical map `toReflexiveHull` of the reflexive hull of a coherent module on an
 integral locally Noetherian scheme is an isomorphism. -/
-public instance isIso_toReflexiveHull_reflexiveHull (F : X.Modules) [F.IsCoherent] :
+public instance isIso_toReflexiveHull_reflexiveHull (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     IsIso (toReflexiveHull (reflexiveHull F)).val :=
   isIso_toDoubleDual_reflexiveHull X F
 
 /-- The bundled canonical map `toReflexiveHull` of the reflexive hull of a coherent module on an
 integral locally Noetherian scheme is an isomorphism, for modules over `structureSheaf X.sheaf`. -/
 public instance isIso_toReflexiveHull_reflexiveHull_structureSheaf
-    (F : SheafOfModules.{u} (structureSheaf X.sheaf)) [F.IsCoherent] :
+    (F : SheafOfModules.{u} (structureSheaf X.sheaf)) [(Root.SheafOfModules.IsCoherent F)] :
     IsIso (toReflexiveHull (reflexiveHull F)).val :=
   isIso_toDoubleDual_reflexiveHull_structureSheaf X F
 
 /-- **The reflexivity half of the hull clause of Stacks, Tag 0EBH**: the reflexive hull of a
 coherent module on an integral locally Noetherian scheme is reflexive. -/
-public theorem isReflexive_reflexiveHull (F : X.Modules) [F.IsCoherent] :
+public theorem isReflexive_reflexiveHull (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     IsReflexive (reflexiveHull F) :=
   isIso_toDoubleDual_reflexiveHull X F
 

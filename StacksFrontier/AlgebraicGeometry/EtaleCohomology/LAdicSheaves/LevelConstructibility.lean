@@ -32,71 +32,71 @@ finite-level sheaf is a Noetherian object, so an ascending chain of subobjects o
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 namespace FiniteLevelSheaf
 
-omit [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+omit [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- A subsheaf of a constructible finite-level sheaf is constructible. -/
 @[stacks 09BH "part (3), subsheaf, at the coefficients Z/l^{n+1}Z of a finite level of an \
 l-adic sheaf"]
 public theorem isConstructible_of_mono (n : ℕ)
     {G F : FiniteLevelSheaf.{u, u + 1} B X ℓ n} (i : G ⟶ F) [Mono i]
-    (hF : IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) F) :
-    IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) G :=
-  isConstructibleModuleSheaf_of_mono' B (ZMod (ℓ ^ (n + 1))) X i hF
+    (hF : AlgebraicGeometry.IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) F) :
+    AlgebraicGeometry.IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) G :=
+  AlgebraicGeometry.isConstructibleModuleSheaf_of_mono' B (ZMod (ℓ ^ (n + 1))) X i hF
 
-omit [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+omit [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- A quotient of a constructible finite-level sheaf is constructible. -/
 @[stacks 09BH "part (3), quotient sheaf, at the coefficients Z/l^{n+1}Z of a finite level of an \
 l-adic sheaf"]
 public theorem isConstructible_of_epi (n : ℕ)
     {G Q : FiniteLevelSheaf.{u, u + 1} B X ℓ n} (p : G ⟶ Q) [Epi p]
-    (hG : IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) G) :
-    IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) Q :=
-  isConstructibleModuleSheaf_of_epi' B (ZMod (ℓ ^ (n + 1))) X p hG
+    (hG : AlgebraicGeometry.IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) G) :
+    AlgebraicGeometry.IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) Q :=
+  AlgebraicGeometry.isConstructibleModuleSheaf_of_epi' B (ZMod (ℓ ^ (n + 1))) X p hG
 
-omit [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+omit [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- Every subobject of a constructible finite-level sheaf is constructible. -/
 public theorem isConstructible_subobject (n : ℕ)
     {F : FiniteLevelSheaf.{u, u + 1} B X ℓ n}
-    (hF : IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) F) (S : Subobject F) :
-    IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) ((Subobject.underlying).obj S) :=
+    (hF : AlgebraicGeometry.IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) F) (S : Subobject F) :
+    AlgebraicGeometry.IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) ((Subobject.underlying).obj S) :=
   isConstructible_of_mono B X ℓ n S.arrow hF
 
-omit [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+omit [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- A constructible finite-level sheaf is a Noetherian object: every ascending chain of subsheaves
 of it stabilises. -/
 @[stacks 09YV "sheaves of modules, at the coefficients Z/l^{n+1}Z of a finite level of an \
 l-adic sheaf"]
 public theorem isNoetherianObject (n : ℕ) (F : FiniteLevelSheaf.{u, u + 1} B X ℓ n)
-    (hF : IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) F) :
+    (hF : AlgebraicGeometry.IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) F) :
     IsNoetherianObject F := by
-  let _ := SmallEtale.hasSheafify_moduleCat.{u, 0, u + 1} B X (ZMod (ℓ ^ (n + 1)))
-  exact isNoetherianObject_of_isConstructibleModuleSheaf' B (ZMod (ℓ ^ (n + 1))) X F hF
+  let _ := hasSheafify_moduleCat.{u, 0, u + 1} B X (ZMod (ℓ ^ (n + 1)))
+  exact AlgebraicGeometry.isNoetherianObject_of_isConstructibleModuleSheaf' B (ZMod (ℓ ^ (n + 1))) X F hF
 
 end FiniteLevelSheaf
 
@@ -107,7 +107,7 @@ variable {B X ℓ}
 /-- Every subobject of a finite level of an ℓ-adic sheaf is a constructible sheaf. -/
 public theorem isConstructible_subobject (F : LAdicSheaf.{u, u + 1} B X ℓ) (n : ℕ)
     (S : Subobject (F.level n)) :
-    IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) ((Subobject.underlying).obj S) :=
+    AlgebraicGeometry.IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) ((Subobject.underlying).obj S) :=
   FiniteLevelSheaf.isConstructible_subobject B X ℓ n (F.constructible n) S
 
 /-- A finite level of an ℓ-adic sheaf is a Noetherian object. -/
@@ -118,7 +118,7 @@ public theorem isNoetherianObject_level (F : LAdicSheaf.{u, u + 1} B X ℓ) (n :
 /-- The levelwise kernel of a morphism of ℓ-adic sheaves is a constructible sheaf. -/
 public theorem isConstructible_kernel_app {F G : LAdicSheaf.{u, u + 1} B X ℓ} (f : F ⟶ G)
     (n : ℕ) :
-    IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) (kernel (f.app n)) :=
+    AlgebraicGeometry.IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) (kernel (f.app n)) :=
   FiniteLevelSheaf.isConstructible_of_mono B X ℓ n (kernel.ι (f.app n)) (F.constructible n)
 
 end LAdicSheaf

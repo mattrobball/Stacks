@@ -101,7 +101,7 @@ instance search does not find it through the universe constraints of a ringed si
 Not `local`: every consumer of `Stacks.Cohomology.Torsors.Generators.h1UnitsAddEquivPicardGroup`
 has to write down the Picard group of a ringed site, and so needs this bridge too. -/
 @[sga "6 X 5.1"]
-instance picardGroupAddCommGroup (X : RingedSite.{u, v, w})
+instance picardGroupAddCommGroup (X : AlgebraicGeometry.RingedSite.{u, v, w})
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [HasWeakSheafify X.J AddCommGrpCat.{w}] :
     AddCommGroup (Stacks.SheafOfModules.Picard.PicardGroup X.O.obj
@@ -111,7 +111,7 @@ instance picardGroupAddCommGroup (X : RingedSite.{u, v, w})
 
 /-- The generator-torsor class of a Picard class: the class of the generator torsor of the
 chosen representative of the corresponding isomorphism class of invertible modules. -/
-def picardToTorsorClasses (X : RingedSite.{u, u, u})
+def picardToTorsorClasses (X : AlgebraicGeometry.RingedSite.{u, u, u})
     (hX : AlgebraicGeometry.RingedSite.IsLocallyRinged X)
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasWeakSheafify X.J AddCommGrpCat.{u}] :
@@ -133,7 +133,7 @@ def picardToTorsorClasses (X : RingedSite.{u, u, u})
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property).classEquiv.symm p)
 
 /-- On the class of an invertible module the map is the class of its generator torsor. -/
-theorem picardToTorsorClasses_classOf (X : RingedSite.{u, u, u})
+theorem picardToTorsorClasses_classOf (X : AlgebraicGeometry.RingedSite.{u, u, u})
     (hX : AlgebraicGeometry.RingedSite.IsLocallyRinged X)
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasWeakSheafify X.J AddCommGrpCat.{u}]
@@ -149,7 +149,7 @@ theorem picardToTorsorClasses_classOf (X : RingedSite.{u, u, u})
   rfl
 
 /-- **Every torsor comes from an invertible module.** -/
-theorem picardToTorsorClasses_surjective (X : RingedSite.{u, u, u})
+theorem picardToTorsorClasses_surjective (X : AlgebraicGeometry.RingedSite.{u, u, u})
     (hX : AlgebraicGeometry.RingedSite.IsLocallyRinged X)
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasWeakSheafify X.J AddCommGrpCat.{u}] :
@@ -165,7 +165,7 @@ theorem picardToTorsorClasses_surjective (X : RingedSite.{u, u, u})
       (coefficientGeneratorTorsor_isIsomorphic X hX F))
 
 /-- Every Picard class is the class of an invertible module. -/
-theorem picardGroup_exists_classOf (X : RingedSite.{u, u, u})
+theorem picardGroup_exists_classOf (X : AlgebraicGeometry.RingedSite.{u, u, u})
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasWeakSheafify X.J AddCommGrpCat.{u}]
     (p : Stacks.SheafOfModules.Picard.PicardGroup X.O.obj
@@ -338,7 +338,7 @@ theorem tensor_smul_bijective {R M N : Type u} [CommRing R]
 
 section Tensor
 
-variable (X : RingedSite.{u', v, u})
+variable (X : AlgebraicGeometry.RingedSite.{u', v, u})
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasWeakSheafify X.J AddCommGrpCat.{u}]
 
@@ -370,7 +370,7 @@ theorem tensorSection_restrict
 
 end Tensor
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasWeakSheafify X.J AddCommGrpCat.{u}]
 

@@ -118,10 +118,10 @@ theorem derivedTensorDualToSheafHom_eq_whiskerRight_composition
     (letI := derivedMonoidalStructure Rc
     derivedTensorDualToSheafHom Rc L M =
       MonoidalCategoryStruct.whiskerRight (C := DerivedCategory (StructureSheafModules Rc))
-            (RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv
+            (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv
             (derivedDual Rc L) ≫
         derivedSheafHomComposition Rc L
-          (RingedSite.derivedStructureSheaf (ringedSite Rc)) M) :=
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M) :=
   derivedTensorDualToSheafHom_eq_composition Rc L M
 
 /-! ### (E1) -/
@@ -165,21 +165,21 @@ theorem derivedTensorDualToSheafHom_whiskerRight_comp_derivedSheafHomCounit_of_l
         𝟙_ (DerivedCategory (StructureSheafModules Rc)))
     (hcomp : letI := derivedMonoidalStructure Rc
       derivedSheafHomComposition Rc L
-            (RingedSite.derivedStructureSheaf (ringedSite Rc)) M ▷ L ≫
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M ▷ L ≫
           derivedSheafHomCounit Rc L M =
         (α_ (((derivedSheafHom Rc).obj
-              (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M)
+              (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M)
             (derivedDual Rc L) L).hom ≫
           (((derivedSheafHom Rc).obj
-              (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M ◁ ev) ≫
+              (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M ◁ ev) ≫
             derivedSheafHomCounit Rc
-              (RingedSite.derivedStructureSheaf (ringedSite Rc)) M)
+              (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M)
     (hunit : letI := derivedMonoidalStructure Rc
       MonoidalCategoryStruct.whiskerRight (C := DerivedCategory (StructureSheafModules Rc))
-              (RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv
+              (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc) M).inv
               (𝟙_ (DerivedCategory (StructureSheafModules Rc))) ≫
           derivedSheafHomCounit Rc
-            (RingedSite.derivedStructureSheaf (ringedSite Rc)) M = (ρ_ M).hom) :
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M = (ρ_ M).hom) :
     letI := derivedMonoidalStructure Rc
     derivedTensorDualToSheafHom Rc L M ▷ L ≫ derivedSheafHomCounit Rc L M =
       (α_ M (derivedDual Rc L) L).hom ≫ (M ◁ ev) ≫ (ρ_ M).hom := by
@@ -202,22 +202,22 @@ def exactPairingDerivedDualOfCompositionUnitLaws
     (K : DerivedCategory (StructureSheafModules Rc)) (hK : (ringedSite Rc).IsPerfect K)
     (hcomp : letI := derivedMonoidalStructure Rc
       derivedSheafHomComposition Rc K
-            (RingedSite.derivedStructureSheaf (ringedSite Rc)) K ▷ K ≫
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) K ▷ K ≫
           derivedSheafHomCounit Rc K K =
         (α_ (((derivedSheafHom Rc).obj
-              (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj K)
+              (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj K)
             (derivedDual Rc K) K).hom ≫
           (((derivedSheafHom Rc).obj
-              (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj K ◁
+              (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj K ◁
             derivedDualEvaluation Rc K) ≫
             derivedSheafHomCounit Rc
-              (RingedSite.derivedStructureSheaf (ringedSite Rc)) K)
+              (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) K)
     (hunit : letI := derivedMonoidalStructure Rc
       MonoidalCategoryStruct.whiskerRight (C := DerivedCategory (StructureSheafModules Rc))
-              (RingedSite.derivedStructureSheafHomIso (ringedSite Rc) K).inv
+              (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc) K).inv
               (𝟙_ (DerivedCategory (StructureSheafModules Rc))) ≫
           derivedSheafHomCounit Rc
-            (RingedSite.derivedStructureSheaf (ringedSite Rc)) K = (ρ_ K).hom) :
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) K = (ρ_ K).hom) :
     letI := derivedMonoidalStructure Rc
     ExactPairing K (derivedDual Rc K) :=
   exactPairingDerivedDualOfApplicationLaw Rc K hK

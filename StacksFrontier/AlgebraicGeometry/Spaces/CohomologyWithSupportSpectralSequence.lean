@@ -50,15 +50,17 @@ the `ℕ`-indexed `CategoryTheory.Functor.rightDerived` in which
 * [Stacks Project, Tag 015N](https://stacks.math.columbia.edu/tag/015N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS} (i : Z ⟶ X) (hi : IsClosedImmersion B S hS i.hom)
 
 /-- **Global sections of a direct image along a closed immersion.**  For an abelian sheaf `G`
@@ -137,17 +139,17 @@ theorem exists_abutsTo_sectionsWithSupportSpectralSequence
     (F : Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1}) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u + 1} 0,
       (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-        ((Sheaf.Γ (SmallEtale.topology B S hS Z.obj) AddCommGrpCat.{u + 1}).rightDerivedPlus p).obj
+        ((CategoryTheory.Functor.rightDerivedPlus (Sheaf.Γ (SmallEtale.topology B S hS Z.obj) AddCommGrpCat.{u + 1}) p)).obj
           ((higherSectionsWithSupportInClosedSubspace B S hS i hi q).obj F))) ∧
-      SpectralSequence.AbutsTo E (fun n =>
-        ((closedGlobalSectionsWithSupport B S hS i).rightDerivedPlus n).obj F) := by
-  obtain ⟨K, hrest⟩ := Functor.exists_abutsTo_homology_rightDerivedFunctorPlus_comp
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n =>
+        ((CategoryTheory.Functor.rightDerivedPlus (closedGlobalSectionsWithSupport B S hS i) n)).obj F) := by
+  obtain ⟨K, hrest⟩ := CategoryTheory.Functor.exists_abutsTo_homology_rightDerivedFunctorPlus_comp
     (sectionsWithSupportInClosedSubspace B S hS i hi)
     (Sheaf.Γ (SmallEtale.topology B S hS Z.obj) AddCommGrpCat.{u + 1})
     (fun I hI => by
       have := hI
       have := injective_sectionsWithSupportInClosedSubspace_of_isClosedImmersion B S hS i hi I
-      exact Functor.rightAcyclic_of_injective _ _)
+      exact CategoryTheory.Functor.rightAcyclic_of_injective _ _)
     ((DerivedCategory.Plus.singleFunctor
       (Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1}) 0).obj F)
   obtain ⟨E, -, hE₂, habuts⟩ :=
@@ -155,7 +157,7 @@ theorem exists_abutsTo_sectionsWithSupportSpectralSequence
   refine ⟨E, fun p q => ?_, habuts.of_iso fun n => ?_⟩
   · obtain ⟨e⟩ := hE₂ p q
     exact ⟨e ≪≫
-      ((Sheaf.Γ (SmallEtale.topology B S hS Z.obj) AddCommGrpCat.{u + 1}).rightDerivedPlus p).mapIso
+      ((CategoryTheory.Functor.rightDerivedPlus (Sheaf.Γ (SmallEtale.topology B S hS Z.obj) AddCommGrpCat.{u + 1}) p)).mapIso
         (StacksDraft.DerivedModel.PlusTransport.rightDerivedPlusModelIso inferInstance
           (HasDerivedCategory.standard _) inferInstance (HasDerivedCategory.standard _)
           (sectionsWithSupportInClosedSubspace B S hS i hi) q F)⟩
@@ -167,3 +169,4 @@ end SpectralSequence
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -84,7 +84,7 @@ universe u v w t
 namespace Stacks.Chow
 
 variable (C : ChowSituation.{u}) (hδ : ∀ s : C.S, C.dimensionFunction s = 0)
-  [Subsingleton C.S] [IsIntegral C.S]
+  [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S]
 
 include hδ
 
@@ -203,7 +203,7 @@ variable (F : Type v) [Field F]
   (Hpoint : Type t) [CommRing Hpoint] [Algebra F Hpoint]
   (degreeZero : H 0 ≃ₗ[F] Hpoint)
   (C : ChowSituation.{u}) (hδ : ∀ s : C.S, C.dimensionFunction s = 0)
-  [Subsingleton C.S] [IsIntegral C.S] (s : C.S)
+  [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] (s : C.S)
   (cycleClass : chowGroup C (𝟙 C.S) 0 →+ Hpoint)
   (trace : Hpoint →ₗ[F] F)
   (trace_fundamental :

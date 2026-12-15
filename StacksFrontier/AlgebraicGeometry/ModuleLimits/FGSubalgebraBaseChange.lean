@@ -53,17 +53,17 @@ for some finitely generated `k`-subalgebra `A' ⊆ A`, along the morphism `X_A �
 theorem exists_fg_subalgebra_isInvertible_pullback_iso
     {k A : Type u} [CommRing k] [CommRing A] [Algebra k A]
     (X : Scheme.{u}) (f : X ⟶ Spec (CommRingCat.of k)) [CompactSpace X] [QuasiSeparatedSpace X]
-    (L : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) f).Modules)
+    (L : (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) f).Modules)
     (hL : SheafOfModules.IsInvertible
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) f).sheaf.obj
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) f).ringCatSheaf.property L) :
+      (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) f).sheaf.obj
+      (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) f).ringCatSheaf.property L) :
     ∃ (A' : Subalgebra k A) (_ : A'.FG)
-      (L' : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) f).Modules),
+      (L' : (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) f).Modules),
       SheafOfModules.IsInvertible
-        (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) f).sheaf.obj
-        (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) f).ringCatSheaf.property L' ∧
-        ∃ p : pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) f ⟶
-              pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) f,
+        (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) f).sheaf.obj
+        (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) f).ringCatSheaf.property L' ∧
+        ∃ p : Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) f ⟶
+              Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) f,
           p ≫ pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k A'))) f =
               pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k A))) f ≫
                 Spec.map (CommRingCat.ofHom (Subalgebra.val A').toRingHom) ∧

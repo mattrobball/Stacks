@@ -46,7 +46,7 @@ consumed compactly supported cohomology is defined there.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -64,13 +64,13 @@ and `B` open, and `H⁰_c` of the restrictions of a sheaf `G` to `A` and to `B` 
 compactification, then `H⁰_c(W_k̄, G) = 0`: the excision sequence
 `H⁰_c(A_k̄, G|_A) → H⁰_c(W_k̄, G) → H⁰_c(B_k̄, G|_B)` is exact, `B` being also closed. -/
 theorem isZero_compactSupportSheafCohomology_zero_of_isCompl {W : Scheme.{u}}
-    (g : W ⟶ Spec (.of k)) [QuasiCompact g] (J : CompactificationOf (Over.mk g)) (A B : W.Opens)
+    (g : W ⟶ Spec (.of k)) [QuasiCompact g] (J : AlgebraicGeometry.CompactificationOf (Over.mk g)) (A B : W.Opens)
     (hAB : IsCompl A B)
     (G : EtaleModules.{u, 0} Λ W)
-    (hA : ∀ J' : CompactificationOf (Over.mk (A.ι ≫ g)),
+    (hA : ∀ J' : AlgebraicGeometry.CompactificationOf (Over.mk (A.ι ≫ g)),
       IsZero ((compactSupportSheafCohomology Λ (A.ι ≫ g) J' kbar 0).obj
         ((etaleModuleRestriction.{u, 0} Λ A.ι).obj G)))
-    (hB : ∀ J' : CompactificationOf (Over.mk (B.ι ≫ g)),
+    (hB : ∀ J' : AlgebraicGeometry.CompactificationOf (Over.mk (B.ι ≫ g)),
       IsZero ((compactSupportSheafCohomology Λ (B.ι ≫ g) J' kbar 0).obj
         ((etaleModuleRestriction.{u, 0} Λ B.ι).obj G))) :
     IsZero ((compactSupportSheafCohomology Λ g J kbar 0).obj G) := by
@@ -112,17 +112,17 @@ whose image is one of the `Z i`, for every compactification. Then it vanishes on
 subscheme whose image is the union of finitely many (at least one) of the `Z i`. -/
 theorem isZero_compactSupportSheafCohomology_zero_of_partition {X : Scheme.{u}}
     (fX : X ⟶ Spec (.of k)) [QuasiCompact fX] {ι : Type*} (Z : ι → X.Opens)
-    (hdisj : Pairwise fun i j => Disjoint (Z i) (Z j)) (hclosed : ∀ i, IsClosed (Z i : Set X))
+    (hdisj : _root_.Pairwise fun i j => Disjoint (Z i) (Z j)) (hclosed : ∀ i, IsClosed (Z i : Set X))
     (G : EtaleModules.{u, 0} Λ X)
     (hleaf : ∀ (V : Scheme.{u}) (e : V ⟶ X) [IsOpenImmersion e] (i : ι),
       Set.range e.base = Z i → ∀ (g : V ⟶ Spec (.of k)), g = e ≫ fX →
-        ∀ J : CompactificationOf (Over.mk g),
+        ∀ J : AlgebraicGeometry.CompactificationOf (Over.mk g),
           IsZero ((compactSupportSheafCohomology Λ g J kbar 0).obj
             ((etaleModuleRestriction.{u, 0} Λ e).obj G)))
     (s : Finset ι) (hs : s.Nonempty) :
     ∀ (V : Scheme.{u}) (e : V ⟶ X) [IsOpenImmersion e],
       Set.range e.base = ⋃ i ∈ s, (Z i : Set X) → ∀ (g : V ⟶ Spec (.of k)), g = e ≫ fX →
-        ∀ J : CompactificationOf (Over.mk g),
+        ∀ J : AlgebraicGeometry.CompactificationOf (Over.mk g),
           IsZero ((compactSupportSheafCohomology Λ g J kbar 0).obj
             ((etaleModuleRestriction.{u, 0} Λ e).obj G)) := by
   classical
@@ -191,20 +191,20 @@ smooth connected affine curve, this is
 components are put together by excision. -/
 @[sga "4½ Sommes_trig 1.18" "Clause b), special case"]
 theorem isZero_compactSupportSheafCohomology_zero_of_smoothOfRelativeDimension [IsAlgClosed kbar]
-    {X : Scheme.{u}} [IsNoetherian X] [Nonempty X] [IsAffine X] (f : X ⟶ Spec (.of k))
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [Nonempty X] [AlgebraicGeometry.IsAffine X] (f : X ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    (J : CompactificationOf (Over.mk f)) (G : EtaleModules.{u, 0} Λ X)
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) (G : EtaleModules.{u, 0} Λ X)
     (hloc : ∀ (V : Scheme.{u}) (e : V ⟶ X) [IsOpenImmersion e], IsClosed (Set.range e.base) →
       Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ V.smallEtaleTopology
         ((etaleModuleRestriction.{u, 0} Λ e).obj G)) :
     IsZero ((compactSupportSheafCohomology Λ f J kbar 0).obj G) := by
   classical
-  have : IsLocallyNoetherian X := (inferInstance : IsNoetherian X).toIsLocallyNoetherian
-  have : LocallyConnectedSpace X := Scheme.locallyConnectedSpace_of_isLocallyNoetherian X
-  let Z : _root_.ConnectedComponents X → X.Opens := X.connectedComponentOpens
-  have hdisj : Pairwise fun i j => Disjoint (Z i) (Z j) := fun i j h =>
-    X.disjoint_connectedComponentOpens h
-  have hclosed : ∀ i, IsClosed (Z i : Set X) := X.isClosed_connectedComponentOpens
+  have : IsLocallyNoetherian X := (inferInstance : AlgebraicGeometry.IsNoetherian X).toIsLocallyNoetherian
+  have : LocallyConnectedSpace X := AlgebraicGeometry.Scheme.locallyConnectedSpace_of_isLocallyNoetherian X
+  let Z : _root_.ConnectedComponents X → X.Opens := (AlgebraicGeometry.Scheme.connectedComponentOpens X)
+  have hdisj : _root_.Pairwise fun i j => Disjoint (Z i) (Z j) := fun i j h =>
+    (AlgebraicGeometry.Scheme.disjoint_connectedComponentOpens X h)
+  have hclosed : ∀ i, IsClosed (Z i : Set X) := (AlgebraicGeometry.Scheme.isClosed_connectedComponentOpens X)
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover (fun i => (Z i : Set X))
     (fun i => (Z i).isOpen) (fun x _ => Set.mem_iUnion.2 ⟨ConnectedComponents.mk x, rfl⟩)
   have hsne : s.Nonempty := by
@@ -214,7 +214,7 @@ theorem isZero_compactSupportSheafCohomology_zero_of_smoothOfRelativeDimension [
   have hleaf : ∀ (V : Scheme.{u}) (e : V ⟶ X) [IsOpenImmersion e]
       (i : _root_.ConnectedComponents X),
       Set.range e.base = Z i → ∀ (g : V ⟶ Spec (.of k)), g = e ≫ f →
-        ∀ J' : CompactificationOf (Over.mk g),
+        ∀ J' : AlgebraicGeometry.CompactificationOf (Over.mk g),
           IsZero ((compactSupportSheafCohomology Λ g J' kbar 0).obj
             ((etaleModuleRestriction.{u, 0} Λ e).obj G)) := by
     intro V e _ i he g hg J'
@@ -225,7 +225,7 @@ theorem isZero_compactSupportSheafCohomology_zero_of_smoothOfRelativeDimension [
       exact connectedComponents_preimage_singleton
     have : IsClosedImmersion e := .of_isPreimmersion _ (by
       rw [he]; exact hclosed _)
-    have : IsAffine V := isAffine_of_isAffineHom e
+    have : AlgebraicGeometry.IsAffine V := isAffine_of_isAffineHom e
     have : Nonempty V := by
       obtain ⟨v, hv⟩ : x ∈ Set.range e.base := by rw [he, hZ]; exact mem_connectedComponent
       exact ⟨v⟩
@@ -238,10 +238,10 @@ theorem isZero_compactSupportSheafCohomology_zero_of_smoothOfRelativeDimension [
       have : SmoothOfRelativeDimension (0 + 1) (e ≫ f) := inferInstance
       rwa [zero_add] at this
     have : Smooth (e ≫ f) := SmoothOfRelativeDimension.smooth 1 _
-    have : IsIntegral V := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth (e ≫ f)
-    have : IsCurve k (e ≫ f) :=
+    have : AlgebraicGeometry.IsIntegral V := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth (e ≫ f)
+    have : AlgebraicGeometry.IsCurve k (e ≫ f) :=
       { topologicalKrullDim_eq_one :=
-          topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 (e ≫ f) }
+          AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 (e ≫ f) }
     exact isZero_compactSupportFrobeniusCohomologyGroup_zero_of_isFiniteTypeLocallyConstant
       (e ≫ f) J' kbar Λ _ (hloc V e (by rw [he]; exact hclosed _))
   have h := isZero_compactSupportSheafCohomology_zero_of_partition Λ kbar f Z hdisj hclosed G
@@ -256,18 +256,18 @@ end Level
 
 section LAdic
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- The levels of a lisse ℓ-adic sheaf, read on Mathlib's small étale site, restrict to locally
 constant sheaves of finite type on every open subscheme with closed image: the restriction is
@@ -278,20 +278,20 @@ theorem LAdicSheaf.isFiniteTypeLocallyConstant_restriction_etaleLevel (F : LAdic
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ (n + 1))) V.smallEtaleTopology
       ((etaleModuleRestriction.{u, 0} (ZMod (ℓ ^ (n + 1))) e).obj
         (LAdicSheaf.etaleLevel B X ℓ F n)) := by
-  have hV : B.Contains V := Scheme.size_lt_of_isOpenImmersion e X.property
+  have hV : B.Contains V := AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion e X.property
   let VB : B.Scheme := B.obj V hV
   let eB : VB ⟶ X := ObjectProperty.homMk e
   have : IsClosedImmersion e := .of_isPreimmersion _ hcl
-  have : IsLocallyNoetherian X.obj := (inferInstance : IsNoetherian X.obj).toIsLocallyNoetherian
+  have : IsLocallyNoetherian X.obj := (inferInstance : AlgebraicGeometry.IsNoetherian X.obj).toIsLocallyNoetherian
   have : IsLocallyNoetherian V := isLocallyNoetherian_of_isOpenImmersion e
   have : CompactSpace V := e.isClosedEmbedding.compactSpace
-  have : IsNoetherian VB.obj := (⟨⟩ : IsNoetherian V)
+  have : AlgebraicGeometry.IsNoetherian VB.obj := (⟨⟩ : AlgebraicGeometry.IsNoetherian V)
   have h1 := LAdicSheaf.isFiniteTypeLocallyConstant_level_of_isLisse
     (LAdicSheaf.inverseImage eB F) (hF.inverseImage eB) n
-  have h2 := (SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_functor_iff B VB
+  have h2 := (isFiniteTypeLocallyConstant_sheafEquiv_functor_iff B VB
     (ZMod (ℓ ^ (n + 1))) _).2 h1
   refine Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_congr _ _ ?_ h2
-  exact ((SmallEtale.sheafEquivPullbackBaseChangeIso B eB
+  exact ((sheafEquivPullbackBaseChangeIso B eB
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
       (etaleModuleInverseImageAdj.{u, 0} (ZMod (ℓ ^ (n + 1))) (B.inclusion.map eB))
       ((AlgebraicGeometry.smallEtaleBaseChange B eB).sheafAdjunctionContinuous
@@ -300,7 +300,7 @@ theorem LAdicSheaf.isFiniteTypeLocallyConstant_restriction_etaleLevel (F : LAdic
 
 variable {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 namespace LAdicSheaf
 
@@ -308,7 +308,7 @@ namespace LAdicSheaf
 field, connected or not** ([Tag 03VL](https://stacks.math.columbia.edu/tag/03VL), last
 assertion, for every component): every level `H⁰_c(X_k̄, Fₙ)` vanishes. -/
 theorem subsingleton_rationalGeometricCompactlySupportedCohomology_zero_of_smoothOfRelativeDimension
-    [Nonempty X.obj] [IsAffine X.obj] [SmoothOfRelativeDimension 1 f] [IsAlgClosed kbar]
+    [Nonempty X.obj] [AlgebraicGeometry.IsAffine X.obj] [SmoothOfRelativeDimension 1 f] [IsAlgClosed kbar]
     (F : LAdicSheaf B X ℓ) (hF : F.IsLisse) :
     Subsingleton (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j kbar F 0) := by
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩

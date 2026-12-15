@@ -148,7 +148,7 @@ theorem frobeniusPow_one (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
 /-- **The nilradical of a Noetherian scheme is nilpotent.** The exponent is the supremum of
 the nilpotence exponents on the members of a finite affine subcover. -/
 @[ega "I 6.1.6"]
-theorem exists_nilradical_pow_eq_bot (X : Scheme.{u}) [IsNoetherian X] :
+theorem exists_nilradical_pow_eq_bot (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] :
     ∃ n : ℕ, 0 < n ∧ X.nilradical ^ n = ⊥ := by
   classical
   let 𝒰 := X.affineCover.finiteSubcover
@@ -157,7 +157,7 @@ theorem exists_nilradical_pow_eq_bot (X : Scheme.{u}) [IsNoetherian X] :
   have : Fintype 𝒰.I₀ := Fintype.ofFinite _
   have hnilpotent (i : 𝒰.I₀) : IsNilpotent (nilradical Γ(X, V i)) := by
     have : IsNoetherianRing Γ(X, V i) :=
-      (inferInstance : IsNoetherian X).toIsLocallyNoetherian.component_noetherian (V i)
+      (inferInstance : AlgebraicGeometry.IsNoetherian X).toIsLocallyNoetherian.component_noetherian (V i)
     exact IsNoetherianRing.isNilpotent_nilradical _
   choose n hn using hnilpotent
   refine ⟨Finset.sup Finset.univ n + 1, by omega, ?_⟩
@@ -198,7 +198,7 @@ theorem frobeniusPow_ker (X : Scheme.{u}) (p e n : ℕ) [Fact p.Prime]
 sufficiently high Frobenius power supplies a norm of degree a positive power of `p` for the
 canonical morphism from the reduction. -/
 @[stacks 0BDZ]
-theorem exists_normOfDegree_reduction (X : Scheme.{u}) [IsNoetherian X]
+theorem exists_normOfDegree_reduction (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (p : ℕ) (hp : p.Prime) (hchar : (p : Γ(X, ⊤)) = 0) :
     ∃ e : ℕ, 0 < e ∧
       HasNormOfDegree (Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds X)).subschemeι

@@ -66,13 +66,15 @@ instance; see the implementation notes of
 `StacksFrontier.AlgebraicGeometry.EtaleCohomology.HenselianPairRestriction`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- Abelian sheaves on the small étale site of a scheme `X : Scheme.{u}` admit sheafification,
 for coefficients in `AddCommGrpCat.{w}` with `w` any universe containing `u + 1` (the hypothesis
@@ -88,7 +90,7 @@ Not an instance: instance search takes sheafification from Mathlib's plus constr
 where it applies, and it does not reach this coefficient universe here: above the universe of the
 site it needs the forgetful functor of `AddCommGrpCat` to preserve filtered colimits of a smaller
 size, which Mathlib does not provide. Use this theorem explicitly, with its universes written. -/
-theorem hasSheafify_smallEtaleTopology (X : Scheme.{u}) [UnivLE.{max (u + 1) w, w}] :
+theorem hasSheafify_smallEtaleTopology (X : AlgebraicGeometry.Scheme.{u}) [UnivLE.{max (u + 1) w, w}] :
     HasSheafify X.smallEtaleTopology Ab.{w} :=
   have : UnivLE.{u, w} := UnivLE.trans.{u, u + 1, w}
   Stacks.SheafOfModules.coefficientSheafification X.smallEtaleTopology
@@ -96,3 +98,4 @@ theorem hasSheafify_smallEtaleTopology (X : Scheme.{u}) [UnivLE.{max (u + 1) w, 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

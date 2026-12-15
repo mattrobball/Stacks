@@ -78,13 +78,14 @@ keeps the statement of
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
 
 universe v u r
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 variable {R : Type r} [CommRing R] {C : DGCategory.{v, u} R}
 
@@ -401,3 +402,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

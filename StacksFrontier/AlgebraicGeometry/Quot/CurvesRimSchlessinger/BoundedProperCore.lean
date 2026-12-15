@@ -32,20 +32,22 @@ and proper algebraic spaces over `U` of relative dimension at most one. This par
 `AlgebraicGeometry.CurveBaseChange` and `AlgebraicGeometry.CurvePushoutEquivalenceData`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
 private theorem schemeSite_closedUnderIsomorphisms :
     (schemeSizeBelow B.cutoff).IsClosedUnderIsomorphisms := ⟨by
   intro X Y e hX
-  change Y.size < B.cutoff
+  change (Scheme.size Y) < B.cutoff
   rw [← Scheme.size_congr e]
   exact hX⟩
 
@@ -55,7 +57,7 @@ private theorem schemeSite_closedUnderPullbacks :
     (schemeSizeBelow B.cutoff).IsClosedUnderLimitsOfShape WalkingCospan := by
   apply ObjectProperty.IsClosedUnderLimitsOfShape.mk'
   rintro _ ⟨F, hF⟩
-  change (limit F).size < B.cutoff
+  change (Scheme.size (limit F)) < B.cutoff
   rw [Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan F))]
   exact Scheme.size_pullback_lt _ _ (hF .left) (hF .right)
 
@@ -78,16 +80,16 @@ private theorem pointsMap_surjective_of_properBaseChange_thickening
       (bc.functor.obj Z).obj.left.obj (bc.comparison.app Z).hom x) := by
   let T := BigFppfOver.toScheme B integerBase hZ
   let P : MorphismProperty (BigFppfOver B integerBase hZ) :=
-    MorphismProperty.inverseImage (@Surjective) T
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective) T
   let : HasPullbacks (BigFppfOver B integerBase hZ) := inferInstance
   let : P.IsStableUnderBaseChange := ⟨by
     intro X Y Y' Z' a b a' b' hsq hb
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := @Surjective) (hsq.map T) hb⟩
+      (P := @AlgebraicGeometry.Surjective) (hsq.map T) hb⟩
   let : P.presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange P
   have hbase : P f := by
-    change Surjective (T.map f)
+    change AlgebraicGeometry.Surjective (T.map f)
     exact ⟨hf.2⟩
   have hbase' : P.presheaf (yoneda.map f) :=
     MorphismProperty.relative_map (P := P) (F := yoneda) hbase
@@ -249,7 +251,7 @@ private theorem pushout_map_isThickening
     {T T' S S' : B.Schemes} (i : T ⟶ T') (f : T ⟶ S)
     (g : T' ⟶ S') (h : S ⟶ S')
     (hi : Stacks.Thickenings.IsThickening (B.inclusion.map i))
-    [IsAffineHom (B.inclusion.map f)]
+    [AlgebraicGeometry.IsAffineHom (B.inclusion.map f)]
     (hsq : IsPushout (B.inclusion.map i) (B.inclusion.map f)
       (B.inclusion.map g) (B.inclusion.map h)) :
     Stacks.Thickenings.IsThickening (B.inclusion.map h) := by
@@ -267,9 +269,9 @@ private theorem pushout_map_isThickening
     apply (cancel_mono e.hom).1
     simp [e]
   constructor
-  · change IsClosedImmersion h₀
+  · change AlgebraicGeometry.IsClosedImmersion h₀
     rw [heq]
-    let : IsClosedImmersion (pushout.inr i₀ f₀) := h₁.1
+    let : AlgebraicGeometry.IsClosedImmersion (pushout.inr i₀ f₀) := h₁.1
     infer_instance
   · intro s'
     obtain ⟨s, hs⟩ := h₁.2 (e.hom s')
@@ -449,3 +451,4 @@ private theorem curveFiberToBoundedProperCore_isEquivalence (U : B.Schemes) :
 end AlgebraicGeometry
 
 end
+end Stacks

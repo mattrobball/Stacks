@@ -61,7 +61,7 @@ that instance and `HasSheafify J (Type u)` available for sheaves of types.
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
-open CategoryTheory.Stacks.Topos.Localized
+open _root_.Stacks.CategoryTheory.Stacks.Topos.Localized
 
 namespace Stacks.Sites.PresheafLocalization
 
@@ -256,7 +256,7 @@ theorem nonempty_sheafEquiv_over_sheafification :
     Nonempty (Sheaf ((CostructuredArrow.proj yoneda G).restrictedTopology J) (Type u) ≌
       Over ((presheafToSheaf J (Type u)).obj G)) := by
   obtain ⟨-, -, _, _, E, -⟩ :=
-    ((presheafToSheaf J (Type u)).obj G).property.exists_sheafEquivalence_costructuredArrow_yoneda
+    (CategoryTheory.Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoneda ((presheafToSheaf J (Type u)).obj G).property)
   exact ⟨(sheafEquiv J (toSheafify J G) (Type u)).trans E⟩
 
 end Sheafification

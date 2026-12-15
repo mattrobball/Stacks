@@ -38,15 +38,17 @@ algebraic space over the target and an isomorphism of descent data.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Algebraic spaces over `X`, as a full subcategory of the spaces over `X`. -/
 public abbrev AlgebraicSpacesOver (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
@@ -67,7 +69,7 @@ public def trivialDescentFunctor (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
         intros
         apply prod.hom_ext
         · apply prod.hom_ext <;> apply Over.mkIdTerminal.hom_ext
-        · simp [prodMapLastTwo, prodMapFirstThird] }
+        · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird] }
   map g :=
     { hom := fun _ ↦ g.hom
       comm := by intros; simp }
@@ -112,3 +114,4 @@ public abbrev DescentData.IsEffective {f : ∀ i, X i ⟶ T} {hT : IsAlgebraicSp
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

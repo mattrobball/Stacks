@@ -115,11 +115,12 @@ reason where it is defined.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -141,7 +142,7 @@ is the one the isomorphism of modules induces on sections over `⊤`, which is l
 `Γ(X, ⊤)` because it is a morphism of `𝒪_X`-modules. -/
 def Scheme.Modules.sectionsTopLinearEquivOfIso {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N) :
     Γ(M, ⊤) ≃ₗ[Γ(X, ⊤)] Γ(N, ⊤) :=
-  ((SheafOfModules.evaluation (R := X.ringCatSheaf) (op (⊤ : X.Opens))).mapIso e).toLinearEquiv
+  ((_root_.SheafOfModules.evaluation (R := X.ringCatSheaf) (op (⊤ : X.Opens))).mapIso e).toLinearEquiv
 
 /-- **The global sections of the pullback of the structure sheaf are the global sections of the
 source.** This reads `AlgebraicGeometry.Scheme.Modules.pullbackUnitIso` — the identification of
@@ -284,3 +285,4 @@ theorem exists_elementaryEtaleNeighborhood_projective_structureSheafSections_of_
 end AlgebraicGeometry
 
 end
+end Stacks

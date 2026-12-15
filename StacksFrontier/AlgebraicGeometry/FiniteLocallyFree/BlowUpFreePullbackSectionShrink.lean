@@ -79,13 +79,15 @@ algebra.
 * [Stacks Project, Tag 0EVH](https://stacks.math.columbia.edu/tag/0EVH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The inverse image of a restriction -/
 
@@ -93,18 +95,18 @@ namespace AlgebraicGeometry
 restriction of `G` along the composite.**  Both are the inverse image of `G` along `g ≫ p`, the
 passage between restriction and inverse image at the two ends being
 `AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback`. -/
-def pullbackRestrictObjIso {A B S : Scheme.{u}} (g : A ⟶ B) (p : B ⟶ S) [IsOpenImmersion p]
-    {k : A ⟶ S} (hk : g ≫ p = k) [IsOpenImmersion k] (G : S.Modules) :
-    (Scheme.Modules.pullback g).obj (Scheme.Modules.restrict G p) ≅
-      Scheme.Modules.restrict G k :=
-  (Scheme.Modules.pullback g).mapIso
-      ((Scheme.Modules.restrictFunctorIsoPullback p).app G) ≪≫
+def pullbackRestrictObjIso {A B S : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ B) (p : B ⟶ S) [AlgebraicGeometry.IsOpenImmersion p]
+    {k : A ⟶ S} (hk : g ≫ p = k) [AlgebraicGeometry.IsOpenImmersion k] (G : S.Modules) :
+    (AlgebraicGeometry.Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.Modules.restrict G p) ≅
+      AlgebraicGeometry.Scheme.Modules.restrict G k :=
+  (AlgebraicGeometry.Scheme.Modules.pullback g).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback p).app G) ≪≫
     pullbackCompIsoOfEq g p hk G ≪≫
-    ((Scheme.Modules.restrictFunctorIsoPullback k).app G).symm
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback k).app G).symm
 
 /-- **The comparison undoing the section of `b` over `V` is the general comparison of
 `AlgebraicGeometry.pullbackRestrictObjIso`**, at the section and the restricted morphism. -/
-theorem pullbackSectionRestrictIso_eq {X X' : Scheme.{u}} (b : X' ⟶ X) {V : X.Opens}
+theorem pullbackSectionRestrictIso_eq {X X' : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) {V : X.Opens}
     [IsIso (b ∣_ V)] (G : X'.Modules) :
     pullbackSectionRestrictIso b G =
       pullbackRestrictObjIso (b ∣_ V) (freeChartBaseSection b V)
@@ -115,27 +117,27 @@ theorem pullbackSectionRestrictIso_eq {X X' : Scheme.{u}} (b : X' ⟶ X) {V : X.
 comparison of the two restrictions.**  Read backwards:  the identification of the restriction
 along `g ≫ p` with the restriction along `g` of the restriction along `p` is the passage to the
 inverse image followed by the comparison. -/
-theorem restrictFunctorIsoPullback_app_trans_pullbackRestrictObjIso {A B S : Scheme.{u}}
-    (g : A ⟶ B) (p : B ⟶ S) [IsOpenImmersion g] [IsOpenImmersion p] {k : A ⟶ S}
-    (hk : g ≫ p = k) [IsOpenImmersion k] (G : S.Modules) :
-    (Scheme.Modules.restrictFunctorIsoPullback g).app (Scheme.Modules.restrict G p) ≪≫
+theorem restrictFunctorIsoPullback_app_trans_pullbackRestrictObjIso {A B S : AlgebraicGeometry.Scheme.{u}}
+    (g : A ⟶ B) (p : B ⟶ S) [AlgebraicGeometry.IsOpenImmersion g] [AlgebraicGeometry.IsOpenImmersion p] {k : A ⟶ S}
+    (hk : g ≫ p = k) [AlgebraicGeometry.IsOpenImmersion k] (G : S.Modules) :
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback g).app (AlgebraicGeometry.Scheme.Modules.restrict G p) ≪≫
         pullbackRestrictObjIso g p hk G = (restrictCompIso g p hk G).symm := by
   have hcoh := NatTrans.congr_app
     (Stacks.AlgebraicGeometry.ModuleLimits.restrictFunctorIsoPullback_hom_comp_of_eq g p hk) G
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app] at hcoh
-  have key : (Scheme.Modules.restrictFunctor g).map
-        ((Scheme.Modules.restrictFunctorIsoPullback p).hom.app G) ≫
-      (Scheme.Modules.restrictFunctorIsoPullback g).hom.app
-          ((Scheme.Modules.pullback p).obj G) ≫ (pullbackCompIsoOfEq g p hk G).hom =
+  have key : (AlgebraicGeometry.Scheme.Modules.restrictFunctor g).map
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback p).hom.app G) ≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback g).hom.app
+          ((AlgebraicGeometry.Scheme.Modules.pullback p).obj G) ≫ (pullbackCompIsoOfEq g p hk G).hom =
       (restrictCompIso g p hk G).inv ≫
-        (Scheme.Modules.restrictFunctorIsoPullback k).hom.app G := by
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback k).hom.app G := by
     rw [show (restrictCompIso g p hk G).inv =
-        (Scheme.Modules.restrictFunctorComp g p).inv.app G ≫
-          (Scheme.Modules.restrictFunctorCongr hk).hom.app G from rfl, pullbackCompIsoOfEq]
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp g p).inv.app G ≫
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr hk).hom.app G from rfl, pullbackCompIsoOfEq]
     simp only [Iso.trans_hom, Iso.app_hom, Category.assoc]
     exact hcoh.symm
-  have hnat := (Scheme.Modules.restrictFunctorIsoPullback g).hom.naturality
-    ((Scheme.Modules.restrictFunctorIsoPullback p).hom.app G)
+  have hnat := (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback g).hom.naturality
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback p).hom.app G)
   refine Iso.ext ?_
   simp only [pullbackRestrictObjIso, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom,
     Iso.app_hom, Iso.app_inv]
@@ -148,17 +150,17 @@ is contracting the iterated inverse image and comparing once.
 This is the pentagon `AlgebraicGeometry.modulesPullbackTriangleIso_pentagon_app` together with
 the naturality of the contraction; keeping `k`, `k'` and `m` variables is what lets the two routes
 of a shrink, which present the one morphism `A' ⟶ S` as two different composites, be compared. -/
-theorem pullbackRestrictObjIso_comp {A' A B S : Scheme.{u}} (c : A' ⟶ A) (g : A ⟶ B) (p : B ⟶ S)
-    [IsOpenImmersion p] {k : A ⟶ S} (hk : g ≫ p = k) [IsOpenImmersion k] {k' : A' ⟶ S}
-    (hk2 : c ≫ k = k') [IsOpenImmersion k'] {m : A' ⟶ B} (hm : c ≫ g = m) (hm2 : m ≫ p = k')
+theorem pullbackRestrictObjIso_comp {A' A B S : AlgebraicGeometry.Scheme.{u}} (c : A' ⟶ A) (g : A ⟶ B) (p : B ⟶ S)
+    [AlgebraicGeometry.IsOpenImmersion p] {k : A ⟶ S} (hk : g ≫ p = k) [AlgebraicGeometry.IsOpenImmersion k] {k' : A' ⟶ S}
+    (hk2 : c ≫ k = k') [AlgebraicGeometry.IsOpenImmersion k'] {m : A' ⟶ B} (hm : c ≫ g = m) (hm2 : m ≫ p = k')
     (G : S.Modules) :
-    (Scheme.Modules.pullback c).map (pullbackRestrictObjIso g p hk G).hom ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback c).map (pullbackRestrictObjIso g p hk G).hom ≫
         (pullbackRestrictObjIso c k hk2 G).hom =
-      (pullbackCompIsoOfEq c g hm (Scheme.Modules.restrict G p)).hom ≫
+      (pullbackCompIsoOfEq c g hm (AlgebraicGeometry.Scheme.Modules.restrict G p)).hom ≫
         (pullbackRestrictObjIso m p hm2 G).hom := by
   have pent := modulesPullbackTriangleIso_pentagon_app c g p m k k' hm hk hk2 hm2 G
   have hnat := (modulesPullbackTriangleIso c g m hm).hom.naturality
-    ((Scheme.Modules.restrictFunctorIsoPullback p).hom.app G)
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback p).hom.app G)
   dsimp only [Functor.comp_map] at hnat
   simp only [pullbackRestrictObjIso, pullbackCompIsoOfEq_eq, Iso.trans_hom, Iso.symm_hom,
     Functor.mapIso_hom, Iso.app_hom, Iso.app_inv]
@@ -169,7 +171,7 @@ theorem pullbackRestrictObjIso_comp {A' A B S : Scheme.{u}} (c : A' ⟶ A) (g : 
 
 /-! ### The section chart comparison and its shrink -/
 
-variable {X X' : Scheme.{u}} (b : X' ⟶ X) {G : X'.Modules}
+variable {X X' : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) {G : X'.Modules}
 
 /-- **The restriction of `b` to `V`, shrunk to a smaller `V'`, followed by the section of `b` over
 `V`, is the inclusion of the preimage of `V'`.**  This is
@@ -179,19 +181,19 @@ theorem homOfLE_comp_morphismRestrict_comp_freeChartBaseSection {V V' : X.Opens}
     [IsIso (b ∣_ V)] :
     (X'.homOfLE (b.preimage_mono hV) ≫ (b ∣_ V)) ≫ freeChartBaseSection b V =
       (b ⁻¹ᵁ V').ι := by
-  rw [Category.assoc, morphismRestrict_comp_freeChartBaseSection, Scheme.homOfLE_ι]
+  rw [Category.assoc, morphismRestrict_comp_freeChartBaseSection, AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-- **The comparison of `b^*N` with `𝒢` over the preimage of `V`, in the inverse-image world.**
 This is `AlgebraicGeometry.pullbackSectionChartIso` with its source read as an inverse image
 rather than a restriction, and with the identification of `N|_V` with the inverse image of `𝒢`
 along the section given on the inverse image too. -/
 def pullbackSectionChartPullbackIso {V : X.Opens} [IsIso (b ∣_ V)] (N : X.Modules)
-    (σ : (Scheme.Modules.pullback V.ι).obj N ≅
-      Scheme.Modules.restrict G (freeChartBaseSection b V)) :
-    (Scheme.Modules.pullback (b ⁻¹ᵁ V).ι).obj ((Scheme.Modules.pullback b).obj N) ≅
-      Scheme.Modules.restrict G (b ⁻¹ᵁ V).ι :=
+    (σ : (AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj N ≅
+      AlgebraicGeometry.Scheme.Modules.restrict G (freeChartBaseSection b V)) :
+    (AlgebraicGeometry.Scheme.Modules.pullback (b ⁻¹ᵁ V).ι).obj ((AlgebraicGeometry.Scheme.Modules.pullback b).obj N) ≅
+      AlgebraicGeometry.Scheme.Modules.restrict G (b ⁻¹ᵁ V).ι :=
   pullbackPreimageSquareIso b V N ≪≫
-    (Scheme.Modules.pullback (b ∣_ V)).mapIso σ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (b ∣_ V)).mapIso σ ≪≫
     pullbackSectionRestrictIso b G
 
 /-- **The comparison over the preimage of `V` is the identification of the restriction with the
@@ -199,22 +201,22 @@ inverse image followed by the inverse-image comparison.**  Both sides are the sa
 comparisons in the same order, bracketed differently; the proof is the reassociation in term
 mode, as in `AlgebraicGeometry.pullbackFreeTrivIso_eq`. -/
 theorem pullbackSectionChartIso_eq {V : X.Opens} [IsIso (b ∣_ V)] (N : X.Modules)
-    (σ : Scheme.Modules.restrict N V.ι ≅
-      Scheme.Modules.restrict G (freeChartBaseSection b V)) :
+    (σ : AlgebraicGeometry.Scheme.Modules.restrict N V.ι ≅
+      AlgebraicGeometry.Scheme.Modules.restrict G (freeChartBaseSection b V)) :
     pullbackSectionChartIso b N σ =
-      (Scheme.Modules.restrictFunctorIsoPullback (b ⁻¹ᵁ V).ι).app
-          ((Scheme.Modules.pullback b).obj N) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (b ⁻¹ᵁ V).ι).app
+          ((AlgebraicGeometry.Scheme.Modules.pullback b).obj N) ≪≫
         pullbackSectionChartPullbackIso b N
-          (((Scheme.Modules.restrictFunctorIsoPullback V.ι).app N).symm ≪≫ σ) :=
+          (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app N).symm ≪≫ σ) :=
   Iso.ext ((comp_reassoc₆ _ _ _ _ _ _).trans
     (congrArg (fun z =>
-      (Scheme.Modules.restrictFunctorIsoPullback (b ⁻¹ᵁ V).ι).hom.app
-          ((Scheme.Modules.pullback b).obj N) ≫
-        ((pullbackCompIsoOfEq (b ⁻¹ᵁ V).ι b (morphismRestrict_ι b V).symm N).hom ≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (b ⁻¹ᵁ V).ι).hom.app
+          ((AlgebraicGeometry.Scheme.Modules.pullback b).obj N) ≫
+        ((pullbackCompIsoOfEq (b ⁻¹ᵁ V).ι b (AlgebraicGeometry.morphismRestrict_ι b V).symm N).hom ≫
             (pullbackCompIsoOfEq (b ∣_ V) V.ι rfl N).inv) ≫
           z ≫ (pullbackSectionRestrictIso b G).hom)
-      ((Scheme.Modules.pullback (b ∣_ V)).map_comp
-        ((Scheme.Modules.restrictFunctorIsoPullback V.ι).app N).inv σ.hom).symm))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (b ∣_ V)).map_comp
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app N).inv σ.hom).symm))
 
 /-- **The inverse-image comparison over the preimage of `V` shrinks to the one over the preimage
 of a smaller `V'`**, provided the two identifications of `N` with the inverse image of `𝒢` along
@@ -228,33 +230,33 @@ pseudo-functoriality of the free comparison played there is played here by
 the section over `V` by `AlgebraicGeometry.homOfLE_comp_freeChartBaseSection`. -/
 theorem pullbackSectionChartPullbackIso_shrink {V V' : X.Opens} (hV : V' ≤ V) [IsIso (b ∣_ V)]
     [IsIso (b ∣_ V')] (N : X.Modules)
-    (σ : (Scheme.Modules.pullback V.ι).obj N ≅
-      Scheme.Modules.restrict G (freeChartBaseSection b V))
-    (σ' : (Scheme.Modules.pullback V'.ι).obj N ≅
-      Scheme.Modules.restrict G (freeChartBaseSection b V'))
-    (hσ : (pullbackCompIsoOfEq (X.homOfLE hV) V.ι (Scheme.homOfLE_ι X hV) N).hom ≫ σ'.hom =
-      (Scheme.Modules.pullback (X.homOfLE hV)).map σ.hom ≫
+    (σ : (AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj N ≅
+      AlgebraicGeometry.Scheme.Modules.restrict G (freeChartBaseSection b V))
+    (σ' : (AlgebraicGeometry.Scheme.Modules.pullback V'.ι).obj N ≅
+      AlgebraicGeometry.Scheme.Modules.restrict G (freeChartBaseSection b V'))
+    (hσ : (pullbackCompIsoOfEq (X.homOfLE hV) V.ι (AlgebraicGeometry.Scheme.homOfLE_ι X hV) N).hom ≫ σ'.hom =
+      (AlgebraicGeometry.Scheme.Modules.pullback (X.homOfLE hV)).map σ.hom ≫
         (pullbackRestrictObjIso (X.homOfLE hV) (freeChartBaseSection b V)
           (homOfLE_comp_freeChartBaseSection b hV) G).hom) :
     (pullbackCompIsoOfEq (X'.homOfLE (b.preimage_mono hV)) (b ⁻¹ᵁ V).ι
-          (Scheme.homOfLE_ι X' (b.preimage_mono hV))
-          ((Scheme.Modules.pullback b).obj N)).hom ≫
+          (AlgebraicGeometry.Scheme.homOfLE_ι X' (b.preimage_mono hV))
+          ((AlgebraicGeometry.Scheme.Modules.pullback b).obj N)).hom ≫
         (pullbackSectionChartPullbackIso b N σ').hom =
-      (Scheme.Modules.pullback (X'.homOfLE (b.preimage_mono hV))).map
+      (AlgebraicGeometry.Scheme.Modules.pullback (X'.homOfLE (b.preimage_mono hV))).map
           (pullbackSectionChartPullbackIso b N σ).hom ≫
         (pullbackRestrictObjIso (X'.homOfLE (b.preimage_mono hV)) (b ⁻¹ᵁ V).ι
-          (Scheme.homOfLE_ι X' (b.preimage_mono hV)) G).hom :=
+          (AlgebraicGeometry.Scheme.homOfLE_ι X' (b.preimage_mono hV)) G).hom :=
   Stacks.AlgebraicGeometry.ModuleLimits.trivShrink_of_paste
-    (Scheme.Modules.pullback (b ∣_ V)) (Scheme.Modules.pullback (X.homOfLE hV))
-    (Scheme.Modules.pullback (X'.homOfLE (b.preimage_mono hV)))
-    (Scheme.Modules.pullback (b ∣_ V'))
-    (Scheme.Modules.pullback (X'.homOfLE (b.preimage_mono hV) ≫ (b ∣_ V)))
+    (AlgebraicGeometry.Scheme.Modules.pullback (b ∣_ V)) (AlgebraicGeometry.Scheme.Modules.pullback (X.homOfLE hV))
+    (AlgebraicGeometry.Scheme.Modules.pullback (X'.homOfLE (b.preimage_mono hV)))
+    (AlgebraicGeometry.Scheme.Modules.pullback (b ∣_ V'))
+    (AlgebraicGeometry.Scheme.Modules.pullback (X'.homOfLE (b.preimage_mono hV) ≫ (b ∣_ V)))
     (pullbackPreimageSquareIso b V N).hom σ.hom
     (pullbackSectionRestrictIso b G).hom
     (pullbackRestrictObjIso (X'.homOfLE (b.preimage_mono hV)) (b ⁻¹ᵁ V).ι
-      (Scheme.homOfLE_ι X' (b.preimage_mono hV)) G).hom
+      (AlgebraicGeometry.Scheme.homOfLE_ι X' (b.preimage_mono hV)) G).hom
     (pullbackCompIsoOfEq (X'.homOfLE (b.preimage_mono hV)) (b ⁻¹ᵁ V).ι
-      (Scheme.homOfLE_ι X' (b.preimage_mono hV)) ((Scheme.Modules.pullback b).obj N)).hom
+      (AlgebraicGeometry.Scheme.homOfLE_ι X' (b.preimage_mono hV)) ((AlgebraicGeometry.Scheme.Modules.pullback b).obj N)).hom
     (pullbackPreimageSquareIso b V' N).hom σ'.hom
     (pullbackSectionRestrictIso b G).hom
     (pullbackRestrictObjIso (X.homOfLE hV) (freeChartBaseSection b V)
@@ -263,31 +265,31 @@ theorem pullbackSectionChartPullbackIso_shrink {V V' : X.Opens} (hV : V' ≤ V) 
       (freeChartBaseSection b V)
       (homOfLE_comp_morphismRestrict_comp_freeChartBaseSection b hV) G).hom
     (pullbackCompIsoOfEq (X'.homOfLE (b.preimage_mono hV)) (b ∣_ V) rfl
-      ((Scheme.Modules.pullback V.ι).obj N)).hom
+      ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj N)).hom
     (pullbackCompIsoOfEq (X'.homOfLE (b.preimage_mono hV)) (b ∣_ V) rfl
-      (Scheme.Modules.restrict G (freeChartBaseSection b V))).hom
-    (pullbackCompIsoOfEq (b ∣_ V') (X.homOfLE hV) (morphismRestrict_homOfLE b V' V hV)
-      ((Scheme.Modules.pullback V.ι).obj N)).hom
-    (pullbackCompIsoOfEq (b ∣_ V') (X.homOfLE hV) (morphismRestrict_homOfLE b V' V hV)
-      (Scheme.Modules.restrict G (freeChartBaseSection b V))).hom
-    (pullbackCompIsoOfEq (X.homOfLE hV) V.ι (Scheme.homOfLE_ι X hV) N).hom
-    (pullbackCompIsoOfEq (X.homOfLE hV) V.ι (Scheme.homOfLE_ι X hV) N).inv
+      (AlgebraicGeometry.Scheme.Modules.restrict G (freeChartBaseSection b V))).hom
+    (pullbackCompIsoOfEq (b ∣_ V') (X.homOfLE hV) (AlgebraicGeometry.morphismRestrict_homOfLE b V' V hV)
+      ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj N)).hom
+    (pullbackCompIsoOfEq (b ∣_ V') (X.homOfLE hV) (AlgebraicGeometry.morphismRestrict_homOfLE b V' V hV)
+      (AlgebraicGeometry.Scheme.Modules.restrict G (freeChartBaseSection b V))).hom
+    (pullbackCompIsoOfEq (X.homOfLE hV) V.ι (AlgebraicGeometry.Scheme.homOfLE_ι X hV) N).hom
+    (pullbackCompIsoOfEq (X.homOfLE hV) V.ι (AlgebraicGeometry.Scheme.homOfLE_ι X hV) N).inv
     (pullbackPreimageSquareIso_shrink b hV N).symm
     ((modulesPullbackTriangleIso (X'.homOfLE (b.preimage_mono hV)) (b ∣_ V)
       (X'.homOfLE (b.preimage_mono hV) ≫ (b ∣_ V)) rfl).hom.naturality σ.hom)
     (pullbackRestrictObjIso_comp (X'.homOfLE (b.preimage_mono hV)) (b ∣_ V)
       (freeChartBaseSection b V) (morphismRestrict_comp_freeChartBaseSection b)
-      (Scheme.homOfLE_ι X' (b.preimage_mono hV)) rfl
+      (AlgebraicGeometry.Scheme.homOfLE_ι X' (b.preimage_mono hV)) rfl
       (homOfLE_comp_morphismRestrict_comp_freeChartBaseSection b hV) G)
     ((modulesPullbackTriangleIso (b ∣_ V') (X.homOfLE hV)
       (X'.homOfLE (b.preimage_mono hV) ≫ (b ∣_ V))
-      (morphismRestrict_homOfLE b V' V hV)).hom.naturality σ.hom)
+      (AlgebraicGeometry.morphismRestrict_homOfLE b V' V hV)).hom.naturality σ.hom)
     (pullbackRestrictObjIso_comp (b ∣_ V') (X.homOfLE hV) (freeChartBaseSection b V)
       (homOfLE_comp_freeChartBaseSection b hV)
       (morphismRestrict_comp_freeChartBaseSection b)
-      (morphismRestrict_homOfLE b V' V hV)
+      (AlgebraicGeometry.morphismRestrict_homOfLE b V' V hV)
       (homOfLE_comp_morphismRestrict_comp_freeChartBaseSection b hV) G)
-    hσ (pullbackCompIsoOfEq (X.homOfLE hV) V.ι (Scheme.homOfLE_ι X hV) N).inv_hom_id
+    hσ (pullbackCompIsoOfEq (X.homOfLE hV) V.ι (AlgebraicGeometry.Scheme.homOfLE_ι X hV) N).inv_hom_id
 
 /-- **The comparison of `b^*N` with `𝒢` over the preimage of `V` is compatible with shrinking
 `V`.**  For `V' ≤ V`, both opens carrying a section of `b`, and identifications `σ`, `σ'` of the
@@ -307,73 +309,74 @@ comparison factor the conclusion comes with is recognised by
 `AlgebraicGeometry.restrictFunctorIsoPullback_app_trans_pullbackRestrictObjIso`. -/
 theorem restrictChartIso_pullbackSectionChartIso {V V' : X.Opens} (hV : V' ≤ V)
     [IsIso (b ∣_ V)] [IsIso (b ∣_ V')] (N : X.Modules)
-    (σ : Scheme.Modules.restrict N V.ι ≅
-      Scheme.Modules.restrict G (freeChartBaseSection b V))
-    (σ' : Scheme.Modules.restrict N V'.ι ≅
-      Scheme.Modules.restrict G (freeChartBaseSection b V'))
-    (hσ : restrictChartIso V.ι σ (X.homOfLE hV) (Scheme.homOfLE_ι X hV) ≪≫
+    (σ : AlgebraicGeometry.Scheme.Modules.restrict N V.ι ≅
+      AlgebraicGeometry.Scheme.Modules.restrict G (freeChartBaseSection b V))
+    (σ' : AlgebraicGeometry.Scheme.Modules.restrict N V'.ι ≅
+      AlgebraicGeometry.Scheme.Modules.restrict G (freeChartBaseSection b V'))
+    (hσ : restrictChartIso V.ι σ (X.homOfLE hV) (AlgebraicGeometry.Scheme.homOfLE_ι X hV) ≪≫
         (restrictCompIso (X.homOfLE hV) (freeChartBaseSection b V)
           (homOfLE_comp_freeChartBaseSection b hV) G).symm = σ') :
     restrictChartIso (b ⁻¹ᵁ V).ι (pullbackSectionChartIso b N σ)
             (X'.homOfLE (b.preimage_mono hV))
-            (Scheme.homOfLE_ι X' (b.preimage_mono hV)) ≪≫
+            (AlgebraicGeometry.Scheme.homOfLE_ι X' (b.preimage_mono hV)) ≪≫
           (restrictCompIso (X'.homOfLE (b.preimage_mono hV)) (b ⁻¹ᵁ V).ι
-            (Scheme.homOfLE_ι X' (b.preimage_mono hV)) G).symm =
+            (AlgebraicGeometry.Scheme.homOfLE_ι X' (b.preimage_mono hV)) G).symm =
       pullbackSectionChartIso b N σ' := by
   have hc :
       restrictChartIso V.ι
-            ((Scheme.Modules.restrictFunctorIsoPullback V.ι).app N ≪≫
-              (((Scheme.Modules.restrictFunctorIsoPullback V.ι).app N).symm ≪≫ σ))
-            (X.homOfLE hV) (Scheme.homOfLE_ι X hV) ≪≫
-          ((Scheme.Modules.restrictFunctorIsoPullback (X.homOfLE hV)).app
-              (Scheme.Modules.restrict G (freeChartBaseSection b V)) ≪≫
+            ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app N ≪≫
+              (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app N).symm ≪≫ σ))
+            (X.homOfLE hV) (AlgebraicGeometry.Scheme.homOfLE_ι X hV) ≪≫
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (X.homOfLE hV)).app
+              (AlgebraicGeometry.Scheme.Modules.restrict G (freeChartBaseSection b V)) ≪≫
             pullbackRestrictObjIso (X.homOfLE hV) (freeChartBaseSection b V)
               (homOfLE_comp_freeChartBaseSection b hV) G) =
-        (Scheme.Modules.restrictFunctorIsoPullback V'.ι).app N ≪≫
-          (((Scheme.Modules.restrictFunctorIsoPullback V'.ι).app N).symm ≪≫ σ') :=
-    (congrArg (fun s₀ => restrictChartIso V.ι s₀ (X.homOfLE hV) (Scheme.homOfLE_ι X hV) ≪≫
-        ((Scheme.Modules.restrictFunctorIsoPullback (X.homOfLE hV)).app
-            (Scheme.Modules.restrict G (freeChartBaseSection b V)) ≪≫
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V'.ι).app N ≪≫
+          (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V'.ι).app N).symm ≪≫ σ') :=
+    (congrArg (fun s₀ => restrictChartIso V.ι s₀ (X.homOfLE hV) (AlgebraicGeometry.Scheme.homOfLE_ι X hV) ≪≫
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (X.homOfLE hV)).app
+            (AlgebraicGeometry.Scheme.Modules.restrict G (freeChartBaseSection b V)) ≪≫
           pullbackRestrictObjIso (X.homOfLE hV) (freeChartBaseSection b V)
             (homOfLE_comp_freeChartBaseSection b hV) G))
       (Iso.self_symm_id_assoc _ σ)).trans
-      ((congrArg (restrictChartIso V.ι σ (X.homOfLE hV) (Scheme.homOfLE_ι X hV) ≪≫ ·)
+      ((congrArg (restrictChartIso V.ι σ (X.homOfLE hV) (AlgebraicGeometry.Scheme.homOfLE_ι X hV) ≪≫ ·)
         (restrictFunctorIsoPullback_app_trans_pullbackRestrictObjIso (X.homOfLE hV)
           (freeChartBaseSection b V) (homOfLE_comp_freeChartBaseSection b hV) G))
         |>.trans (hσ.trans (Iso.self_symm_id_assoc _ σ').symm))
   refine Eq.trans (congrArg (fun s₀ => restrictChartIso (b ⁻¹ᵁ V).ι s₀
         (X'.homOfLE (b.preimage_mono hV))
-        (Scheme.homOfLE_ι X' (b.preimage_mono hV)) ≪≫
+        (AlgebraicGeometry.Scheme.homOfLE_ι X' (b.preimage_mono hV)) ≪≫
       (restrictCompIso (X'.homOfLE (b.preimage_mono hV)) (b ⁻¹ᵁ V).ι
-        (Scheme.homOfLE_ι X' (b.preimage_mono hV)) G).symm)
+        (AlgebraicGeometry.Scheme.homOfLE_ι X' (b.preimage_mono hV)) G).symm)
     (pullbackSectionChartIso_eq b N σ)) ?_
   refine Eq.trans (congrArg (restrictChartIso (b ⁻¹ᵁ V).ι
-      ((Scheme.Modules.restrictFunctorIsoPullback (b ⁻¹ᵁ V).ι).app
-          ((Scheme.Modules.pullback b).obj N) ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (b ⁻¹ᵁ V).ι).app
+          ((AlgebraicGeometry.Scheme.Modules.pullback b).obj N) ≪≫
         pullbackSectionChartPullbackIso b N
-          (((Scheme.Modules.restrictFunctorIsoPullback V.ι).app N).symm ≪≫ σ))
+          (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app N).symm ≪≫ σ))
       (X'.homOfLE (b.preimage_mono hV))
-      (Scheme.homOfLE_ι X' (b.preimage_mono hV)) ≪≫ ·)
+      (AlgebraicGeometry.Scheme.homOfLE_ι X' (b.preimage_mono hV)) ≪≫ ·)
     (restrictFunctorIsoPullback_app_trans_pullbackRestrictObjIso
       (X'.homOfLE (b.preimage_mono hV)) (b ⁻¹ᵁ V).ι
-      (Scheme.homOfLE_ι X' (b.preimage_mono hV)) G).symm) ?_
+      (AlgebraicGeometry.Scheme.homOfLE_ι X' (b.preimage_mono hV)) G).symm) ?_
   exact (restrictChartIso_pullback_trans (b ⁻¹ᵁ V).ι (X'.homOfLE (b.preimage_mono hV))
-    (Scheme.homOfLE_ι X' (b.preimage_mono hV))
+    (AlgebraicGeometry.Scheme.homOfLE_ι X' (b.preimage_mono hV))
     (pullbackSectionChartPullbackIso b N
-      (((Scheme.Modules.restrictFunctorIsoPullback V.ι).app N).symm ≪≫ σ))
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app N).symm ≪≫ σ))
     (pullbackRestrictObjIso (X'.homOfLE (b.preimage_mono hV)) (b ⁻¹ᵁ V).ι
-      (Scheme.homOfLE_ι X' (b.preimage_mono hV)) G)
+      (AlgebraicGeometry.Scheme.homOfLE_ι X' (b.preimage_mono hV)) G)
     (pullbackSectionChartPullbackIso b N
-      (((Scheme.Modules.restrictFunctorIsoPullback V'.ι).app N).symm ≪≫ σ'))
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V'.ι).app N).symm ≪≫ σ'))
     (pullbackSectionChartPullbackIso_shrink b hV N _ _
       (pullbackCompIsoOfEq_hom_comp_of_restrictChartIso V.ι (X.homOfLE hV)
-        (Scheme.homOfLE_ι X hV)
-        (((Scheme.Modules.restrictFunctorIsoPullback V.ι).app N).symm ≪≫ σ)
+        (AlgebraicGeometry.Scheme.homOfLE_ι X hV)
+        (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app N).symm ≪≫ σ)
         (pullbackRestrictObjIso (X.homOfLE hV) (freeChartBaseSection b V)
           (homOfLE_comp_freeChartBaseSection b hV) G)
-        (((Scheme.Modules.restrictFunctorIsoPullback V'.ι).app N).symm ≪≫ σ')
+        (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V'.ι).app N).symm ≪≫ σ')
         hc))).trans (pullbackSectionChartIso_eq b N σ').symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

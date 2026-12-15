@@ -86,10 +86,11 @@ their images under `W ⊗_B -` are compared, which is what
 * [Stacks Project, Tag 09KK](https://stacks.math.columbia.edu/tag/09KK), property (P).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.DirectSum
 
 universe u
 
@@ -354,3 +355,4 @@ end Assembly
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

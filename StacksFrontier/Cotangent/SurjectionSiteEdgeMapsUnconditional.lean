@@ -72,13 +72,15 @@ middle map alone and asserts nothing about the sequence, so it carries no tag, e
 * [Stacks Project, Tag 08PF](https://stacks.math.columbia.edu/tag/08PF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 
@@ -271,3 +273,4 @@ theorem epi_fiveTerm_torToCotangentEdge_two_of_surjective
 end CommAlgCat
 
 end
+end Stacks

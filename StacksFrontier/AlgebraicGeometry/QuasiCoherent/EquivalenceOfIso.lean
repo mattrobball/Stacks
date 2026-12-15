@@ -27,27 +27,30 @@ The direction of the induced functor is the one of the *direct* image: the funct
 equivalence is restriction along `e.inv`, which sends a module on `X` to a module on `Y`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An isomorphism of schemes induces an equivalence of the categories of quasi-coherent
 modules.** The functor is restriction of modules along `e.inv` and its inverse is restriction
 along `e.hom`. -/
-noncomputable def quasicoherentModulesEquivOfSchemeIso {X Y : Scheme.{u}} (e : X ≅ Y) :
+noncomputable def quasicoherentModulesEquivOfSchemeIso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory :=
-  have hinv : IsOpenImmersion e.inv := IsOpenImmersion.of_isIso e.inv
-  have hhom : IsOpenImmersion e.hom := IsOpenImmersion.of_isIso e.hom
+  have hinv : AlgebraicGeometry.IsOpenImmersion e.inv := AlgebraicGeometry.IsOpenImmersion.of_isIso e.inv
+  have hhom : AlgebraicGeometry.IsOpenImmersion e.hom := AlgebraicGeometry.IsOpenImmersion.of_isIso e.hom
   Stacks.DerivedQCoh.liftObjectPropertyEquivalence
     (Stacks.DerivedQCoh.modulesRestrictionEquivalence e) _ _
-    (fun M hM ↦ @Scheme.Modules.isQuasicoherent_restrictFunctor Y X e.inv hinv M hM)
-    (fun N hN ↦ @Scheme.Modules.isQuasicoherent_restrictFunctor X Y e.hom hhom N hN)
+    (fun M hM ↦ @AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor Y X e.inv hinv M hM)
+    (fun N hN ↦ @AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor X Y e.hom hhom N hN)
 
 end AlgebraicGeometry
 
 end
+end Stacks

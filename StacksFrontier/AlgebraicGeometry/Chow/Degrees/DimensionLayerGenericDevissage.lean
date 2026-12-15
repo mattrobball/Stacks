@@ -43,9 +43,9 @@ def dimLEForget : CoherentModulesDimLE C f k ⥤ X.Modules :=
 Serre subcategories, hence exact. -/
 instance preservesFiniteLimits_dimLEForget : PreservesFiniteLimits (dimLEForget C f k) := by
   let h₁ : PreservesFiniteLimits (coherentModulesDimLE C f k).ι :=
-    ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+    CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
   let h₂ : PreservesFiniteLimits (Stacks.SheafOfModules.coherentModules X.ringCatSheaf).ι :=
-    ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+    CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
   change PreservesFiniteLimits ((coherentModulesDimLE C f k).ι ⋙
     (Stacks.SheafOfModules.coherentModules X.ringCatSheaf).ι)
   exact comp_preservesFiniteLimits _ _
@@ -53,9 +53,9 @@ instance preservesFiniteLimits_dimLEForget : PreservesFiniteLimits (dimLEForget 
 /-- The functor to `𝒪_X`-modules preserves finite colimits, for the same reason. -/
 instance preservesFiniteColimits_dimLEForget : PreservesFiniteColimits (dimLEForget C f k) := by
   let h₁ : PreservesFiniteColimits (coherentModulesDimLE C f k).ι :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
   let h₂ : PreservesFiniteColimits (Stacks.SheafOfModules.coherentModules X.ringCatSheaf).ι :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
   change PreservesFiniteColimits ((coherentModulesDimLE C f k).ι ⋙
     (Stacks.SheafOfModules.coherentModules X.ringCatSheaf).ι)
   exact comp_preservesFiniteColimits _ _
@@ -71,8 +71,8 @@ theorem of_eq_of_supp_kernel_cokernel (A B : CoherentModulesDimLE C f k)
       relativeDimension C.dimensionFunction f x ≤ k - 1)
     (hcoker : ∀ x ∈ SheafOfModules.supp (cokernel ψ),
       relativeDimension C.dimensionFunction f x ≤ k - 1) :
-    GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj A) =
-      GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj B) := by
+    CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj A) =
+      CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj B) := by
   have FF : (dimLEForget C f k).FullyFaithful :=
     (ObjectProperty.fullyFaithfulι _).comp (ObjectProperty.fullyFaithfulι _)
   have hφ : (dimLEForget C f k).map (FF.preimage ψ) = ψ := FF.map_preimage ψ
@@ -94,7 +94,7 @@ has delta-dimension at most `k` form a locally finite set.** Each such point is 
 of an irreducible component of the support by Stacks 02QW, those components form a locally finite
 family, and a component has only one generic point. -/
 theorem exists_mem_nhds_finite_topDimension (F : X.Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F)
+    (hF : Root.SheafOfModules.IsCoherent F)
     (hFk : ∀ x ∈ SheafOfModules.supp F, relativeDimension C.dimensionFunction f x ≤ k)
     (x : X) : ∃ t ∈ nhds x, {y : X | y ∈ SheafOfModules.supp F ∧
       relativeDimension C.dimensionFunction f y = k ∧ y ∈ t}.Finite := by
@@ -157,8 +157,8 @@ theorem of_eq_of_isIso_near_topDimension (A B : CoherentModulesDimLE C f k)
       relativeDimension C.dimensionFunction f y = k → y ∈ S)
     (hgen : ∀ y ∈ S, ∃ W : X.Opens, y ∈ W ∧
       IsIso ((Scheme.Modules.restrictFunctor W.ι).map ψ)) :
-    GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj A) =
-      GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj B) := by
+    CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj A) =
+      CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj B) := by
   have key : ∀ (K T : X.Modules), SheafOfModules.supp K ⊆ SheafOfModules.supp T →
       (∀ y ∈ SheafOfModules.supp T, relativeDimension C.dimensionFunction f y ≤ k) →
       (∀ y ∈ SheafOfModules.supp T, relativeDimension C.dimensionFunction f y = k → y ∈ S) →
@@ -189,15 +189,15 @@ Let `G` be a coherent `𝒪_X`-module whose stalk at `x` is annihilated by the m
 This is `Stacks.Chow.exists_free_comparison_near_genericPoint` applied to the integral closed
 subscheme attached to `x`, whose generic point is `x` itself. -/
 theorem exists_free_comparison_at [IsLocallyNoetherian X] (G : X.Modules)
-    (hGc : _root_.SheafOfModules.IsCoherent G) (x : X)
+    (hGc : Root.SheafOfModules.IsCoherent G) (x : X)
     (hkill : Stacks.ClosedImmersion.StalkKilledByMaximalIdeal G x) :
-    ∃ (r : ℕ) (M : X.Modules) (_ : _root_.SheafOfModules.IsCoherent M)
+    ∃ (r : ℕ) (M : X.Modules) (_ : Root.SheafOfModules.IsCoherent M)
       (jm : M ⟶ ∐ fun _ : Fin r ↦ integralComponentStructureSheaf x) (β : M ⟶ G) (V : X.Opens),
       x ∈ V ∧ SheafOfModules.supp M ⊆ closure {x} ∧
       IsIso ((Scheme.Modules.restrictFunctor V.ι).map jm) ∧
       IsIso ((Scheme.Modules.restrictFunctor V.ι).map β) := by
   have := hGc
-  have hint : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have hint : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   have hirr : IrreducibleSpace (integralComponentAt x).subscheme :=
     irreducibleSpace_of_isIntegral _
   have hξ : IsGenericPoint (genericPoint (integralComponentAt x).subscheme)
@@ -227,7 +227,7 @@ theorem exists_free_comparison_at [IsLocallyNoetherian X] (G : X.Modules)
 /-- The comparison at a point which carries nothing: the zero module, with the empty coproduct of
 structure sheaves and the zero morphism. -/
 theorem exists_zero_comparison_at (G : X.Modules) (x : X) :
-    ∃ (M : X.Modules) (_ : _root_.SheafOfModules.IsCoherent M)
+    ∃ (M : X.Modules) (_ : Root.SheafOfModules.IsCoherent M)
       (_ : M ⟶ ∐ fun _ : Fin 0 ↦ integralComponentStructureSheaf x) (_ : M ⟶ G),
       SheafOfModules.supp M = ∅ := by
   have hzero : IsZero (∐ fun _ : Fin 0 ↦ integralComponentStructureSheaf x) :=
@@ -315,7 +315,7 @@ theorem notMem_topDimensionClosure_of_ne (G : X.Modules) {x : X}
 /-- For a coherent module `G` whose support has relative dimension at most `k`, the family
 `topDimensionClosure C f k G` is locally finite. -/
 theorem locallyFinite_topDimensionClosure (G : X.Modules)
-    (hGc : _root_.SheafOfModules.IsCoherent G)
+    (hGc : Root.SheafOfModules.IsCoherent G)
     (hGdim : ∀ x ∈ SheafOfModules.supp G, relativeDimension C.dimensionFunction f x ≤ k) :
     LocallyFinite (topDimensionClosure C f k G) := by
   intro y
@@ -337,11 +337,11 @@ omit [LocallyOfFiniteType f] in
 /-- **The comparison data at every point of `X` at once.** At a top-dimensional point of
 `supp G` it is [Stacks, Tag 01YE]; elsewhere it is the zero module. -/
 theorem exists_comparison_family [IsLocallyNoetherian X] (G : X.Modules)
-    (hGc : _root_.SheafOfModules.IsCoherent G)
+    (hGc : Root.SheafOfModules.IsCoherent G)
     (hkill : ∀ x ∈ topDimensionPoints C f k G,
       Stacks.ClosedImmersion.StalkKilledByMaximalIdeal G x) :
     ∃ (r : X → ℕ) (M : ∀ _ : X, X.Modules)
-      (_ : ∀ x, _root_.SheafOfModules.IsCoherent (M x))
+      (_ : ∀ x, Root.SheafOfModules.IsCoherent (M x))
       (jm : ∀ x, M x ⟶ ∐ fun _ : Fin (r x) ↦ integralComponentStructureSheaf x)
       (β : ∀ x, M x ⟶ G) (V : X → X.Opens),
       (∀ x, r x ≠ 0 → x ∈ topDimensionPoints C f k G) ∧
@@ -349,7 +349,7 @@ theorem exists_comparison_family [IsLocallyNoetherian X] (G : X.Modules)
       (∀ x ∈ topDimensionPoints C f k G, x ∈ V x ∧
         IsIso ((Scheme.Modules.restrictFunctor (V x).ι).map (jm x)) ∧
         IsIso ((Scheme.Modules.restrictFunctor (V x).ι).map (β x))) := by
-  have h : ∀ x : X, ∃ (r : ℕ) (M : X.Modules) (_ : _root_.SheafOfModules.IsCoherent M)
+  have h : ∀ x : X, ∃ (r : ℕ) (M : X.Modules) (_ : Root.SheafOfModules.IsCoherent M)
       (jm : M ⟶ ∐ fun _ : Fin r ↦ integralComponentStructureSheaf x) (β : M ⟶ G) (V : X.Opens),
       (r ≠ 0 → x ∈ topDimensionPoints C f k G) ∧
       SheafOfModules.supp M ⊆ topDimensionClosure C f k G x ∧
@@ -386,11 +386,11 @@ survives. Their kernels and cokernels therefore have support of delta-dimension 
 so all three classes in `K₀(Coh_{≤k}(X)/Coh_{≤k-1}(X))` agree, and the last is the class of the
 locally finite direct sum attached to the coefficient function `ξ ↦ r_ξ`. -/
 theorem dimensionLayerClassMemRange_of_stalkKilled (G : X.Modules)
-    (hGc : _root_.SheafOfModules.IsCoherent G)
+    (hGc : Root.SheafOfModules.IsCoherent G)
     (hGdim : ∀ x ∈ SheafOfModules.supp G, relativeDimension C.dimensionFunction f x ≤ k)
     (hkill : ∀ x ∈ topDimensionPoints C f k G,
       Stacks.ClosedImmersion.StalkKilledByMaximalIdeal G x) :
-    GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj
+    CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj
       (dimLEObj C f k G hGc hGdim)) ∈ (cycleDimensionLayerHom C f k).range := by
   have hln : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨r, M, hMc, jm, β, V, hrT, hsuppM, hisoT⟩ :=
@@ -414,12 +414,12 @@ theorem dimensionLayerClassMemRange_of_stalkKilled (G : X.Modules)
       have := a.isLt
       omega
     rw [supp_integralComponentStructureSheaf, topDimensionClosure_of_mem C f k (hrT x hrx)]
-  have hAc : _root_.SheafOfModules.IsCoherent (∐ M) :=
+  have hAc : Root.SheafOfModules.IsCoherent (∐ M) :=
     isCoherent_coproduct_of_locallyFinite M hMc (hTlf.subset hsuppM)
   have eB : (∐ fun x : X ↦ ∐ fun _ : Fin (r x) ↦ integralComponentStructureSheaf x) ≅
       cycleStructureSheaf r :=
     coproductSigmaIso fun i : Σ x : X, Fin (r x) ↦ integralComponentStructureSheaf i.1
-  have hBc : _root_.SheafOfModules.IsCoherent
+  have hBc : Root.SheafOfModules.IsCoherent
       (∐ fun x : X ↦ ∐ fun _ : Fin (r x) ↦ integralComponentStructureSheaf x) :=
     Stacks.AlgebraicGeometry.IrreducibleDevissage.isCoherent_of_iso' eB
       (isCoherent_cycleStructureSheaf r hrlf)
@@ -444,7 +444,7 @@ theorem dimensionLayerClassMemRange_of_stalkKilled (G : X.Modules)
       relativeDimension C.dimensionFunction f y = k → y ∈ topDimensionPoints C f k G :=
     fun y hy ↦ (hdim_top _ hsuppQ y hy).2
   have hAG := of_eq_of_isIso_near_topDimension C f k (dimLEObj C f k (∐ M) hAc hAdim)
-    (dimLEObj C f k G hGc hGdim) (Sigma.desc (f := M) β) (topDimensionPoints C f k G)
+    (dimLEObj C f k G hGc hGdim) (Limits.Sigma.desc (f := M) β) (topDimensionPoints C f k G)
     hAtop (fun y hy hyk ↦ ⟨hy, hyk⟩)
     fun y hy ↦ exists_isIso_restrict_desc M (topDimensionClosure C f k G) hsuppM hTcl hTlf β y y
       (notMem_topDimensionClosure_of_ne C f k G hy) (V y) (hisoT y hy).1 (hisoT y hy).2.2

@@ -20,6 +20,7 @@ covering into a prescribed index universe.
 * [Stacks Project, Tag 0DBD](https://stacks.math.columbia.edu/tag/0DBD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -27,12 +28,13 @@ open CategoryTheory
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Reindexing a standard ph covering along a bijection of index types gives a standard ph
 covering. Since the index type is finite it is in bijection with `ULift (Fin n)` for a
 suitable `n`, so this moves a standard ph covering into any prescribed index universe. -/
-theorem StandardPHCovering.reindex {ι : Type v} {T : Scheme.{u}} [IsAffine T]
-    {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ T} {ι' : Type w} (hf : StandardPHCovering f)
+theorem StandardPHCovering.reindex {ι : Type v} {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ T} {ι' : Type w} (hf : StandardPHCovering f)
     (e : ι' ≃ ι) : StandardPHCovering (X := fun i => X (e i)) fun i => f (e i) := by
   have : Finite ι := hf.finite
   obtain ⟨U, g, j, hg, hg', hj, hcover, hcomp⟩ := hf.exists_presentation
@@ -44,3 +46,4 @@ theorem StandardPHCovering.reindex {ι : Type v} {T : Scheme.{u}} [IsAffine T]
 end AlgebraicGeometry
 
 end
+end Stacks

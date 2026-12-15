@@ -51,9 +51,10 @@ exact form `dη` in the span of the `t_s^{p-1} dt_s` is `π(dη) = d(πη) = 0`,
   Invent. Math. 89 (1987), §1.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory KaehlerDifferential exteriorPower
+open _root_.CategoryTheory _root_.KaehlerDifferential _root_.exteriorPower
 
 universe u
 
@@ -195,8 +196,8 @@ theorem lie_eulerField_ιMulti_D (j : Fin n) {i : ℕ} (σ : Fin i → Fin n) :
       simp
   | succ i ih =>
       have hcons : (ιMulti B (i + 1) fun k ↦ D A B (t (σ k))) =
-          wedgeLeft (D A B (t (σ 0))) i (ιMulti B i fun k ↦ D A B (t (σ k.succ))) := by
-        rw [wedgeLeft_ιMulti]
+          exteriorPower.wedgeLeft (D A B (t (σ 0))) i (ιMulti B i fun k ↦ D A B (t (σ k.succ))) := by
+        rw [exteriorPower.wedgeLeft_ιMulti]
         congr 1
         funext k
         refine Fin.cases rfl (fun k ↦ rfl) k
@@ -631,3 +632,4 @@ end Theorem
 end KaehlerDifferential.Cartier
 
 end
+end Stacks

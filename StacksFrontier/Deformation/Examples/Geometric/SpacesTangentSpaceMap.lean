@@ -26,10 +26,11 @@ the proof of [Stacks Project, Tag 0E41], as for proper flat families.
 * [Stacks Project, Tag 0E41](https://stacks.math.columbia.edu/tag/0E41)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.Space Deformation.Artin Deformation.AlgebraExtension CategoryTheory.Sheaf
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open AlgebraicGeometry.Space Deformation.Artin Deformation.AlgebraExtension _root_.CategoryTheory.Sheaf
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
 
@@ -69,10 +70,10 @@ local instance (priority := high) hasTerminal_sheaf_SpacesTangentSpaceMap
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 variable {x x' : Over (spaceSpecialFiber B hΛ hSpec X hX toK)} (φ : x ⟶ x')
@@ -92,7 +93,7 @@ theorem spaceDefoArrow_comp_spaceDefoMorphismSpaceMap :
 theorem spaceDefoMorphismSpaceMap_comp_structureMap :
     spaceDefoMorphismSpaceMap B hΛ hSpec X hX toK φ ≫ spaceTotalToBase B hΛ hSpec x.left =
       spaceTotalToBase B hΛ hSpec x'.left ≫
-        schemeSpaceMap (spaceBaseOverMap B hΛ hSpec φ.left.base) :=
+        AlgebraicGeometry.schemeSpaceMap (spaceBaseOverMap B hΛ hSpec φ.left.base) :=
   ObjectProperty.hom_ext _ φ.left.cartesian.w
 
 /-- Retracted structure maps along a morphism, for compatible retractions. -/
@@ -195,19 +196,19 @@ abbrev spaceDefoFunctionSection
     (x : Over (spaceSpecialFiber B hΛ hSpec X hX toK))
     (hsq : IsLocalRing.maximalIdeal x.left.base ^ 2 = ⊥)
     (a : baseRing B (Spec (.of Λ)) hΛ (spaceBaseOver B hΛ hSpec x.left.base)) :=
-  (smallEtaleSetRestriction B (Spec (.of Λ)) hΛ
+  (CategoryTheory.Functor.globalSectionMap (smallEtaleSetRestriction B (Spec (.of Λ)) hΛ
     (spaceDefoThickeningIso B hΛ hSpec X hX toK x hsq).hom
     (isEtale_hom_of_iso B (Spec (.of Λ)) hΛ
-      (spaceDefoThickeningIso B hΛ hSpec X hX toK x hsq))).globalSectionMap
-    ((smallEtaleRingedToposHom B (Spec (.of Λ)) hΛ
+      (spaceDefoThickeningIso B hΛ hSpec X hX toK x hsq))))
+    ((CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B (Spec (.of Λ)) hΛ
         (subspaceInclusion B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)
           (spaceDefoThickening B hΛ hSpec X hX toK x
-            hsq))).toToposHom.inverseImage.globalSectionMap
-      (ringOneHom (structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)) ≫
-        (moduleSheafFunctor
+            hsq))).toToposHom.inverseImage
+      (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor
           (structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left))).map
           (unitModuleMul B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)
-            (globalFunctionsOfMap (spaceTotalToBase B hΛ hSpec x.left) a))))
+            (globalFunctionsOfMap (spaceTotalToBase B hΛ hSpec x.left) a)))))
 
 /-- Postcomposition with the étale isomorphism `X₀ ≅ Z` is continuous for the small étale
 topologies. -/
@@ -238,13 +239,13 @@ theorem spaceDefoFunctionSection_eq
     (hsq : IsLocalRing.maximalIdeal x.left.base ^ 2 = ⊥)
     (a : baseRing B (Spec (.of Λ)) hΛ (spaceBaseOver B hΛ hSpec x.left.base)) :
     spaceDefoFunctionSection B hΛ hSpec X hX toK x hsq a =
-      (smallEtaleRingedToposHom B (Spec (.of Λ)) hΛ
+      (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B (Spec (.of Λ)) hΛ
           ((spaceDefoThickeningIso B hΛ hSpec X hX toK x hsq).hom ≫
           subspaceInclusion B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)
             (spaceDefoThickening B hΛ hSpec X hX toK x
-              hsq))).toToposHom.inverseImage.globalSectionMap
-          (ringOneHom (structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)) ≫
-            (moduleSheafFunctor
+              hsq))).toToposHom.inverseImage)
+          (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)) ≫
+            (CategoryTheory.Sheaf.moduleSheafFunctor
               (structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left))).map
               (unitModuleMul B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)
                 (globalFunctionsOfMap (spaceTotalToBase B hΛ hSpec x.left) a)) :
@@ -273,12 +274,12 @@ abbrev spaceDefoFunctionSectionE
     (x : Over (spaceSpecialFiber B hΛ hSpec X hX toK))
     (hsq : IsLocalRing.maximalIdeal x.left.base ^ 2 = ⊥)
     (a : baseRing B (Spec (.of Λ)) hΛ (spaceBaseOver B hΛ hSpec x.left.base)) :=
-  (smallEtaleRingedToposHom B (Spec (.of Λ)) hΛ
+  (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B (Spec (.of Λ)) hΛ
       ((spaceDefoThickeningIso B hΛ hSpec X hX toK x hsq).hom ≫
       subspaceInclusion B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)
-        (spaceDefoThickening B hΛ hSpec X hX toK x hsq))).toToposHom.inverseImage.globalSectionMap
-      (ringOneHom (structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)) ≫
-        (moduleSheafFunctor
+        (spaceDefoThickening B hΛ hSpec X hX toK x hsq))).toToposHom.inverseImage)
+      (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor
           (structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left))).map
           (unitModuleMul B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)
             (globalFunctionsOfMap (spaceTotalToBase B hΛ hSpec x.left) a)) :
@@ -303,7 +304,7 @@ theorem spaceDefoFunctionSection_comp_forget_map_spaceDefoMiddleMap
         (sheafCompose (SmallEtale.topology B (Spec (.of Λ)) hΛ X) (forget CommRingCat.{u})).map
           (spaceDefoMiddleMap B hΛ hSpec X hX toK φ hsq hsq') =
       spaceDefoFunctionSection B hΛ hSpec X hX toK x' hsq'
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
+        ((Scheme.Γ.map ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
           (spaceBaseOverMap B hΛ hSpec φ.left.base)).op).hom a) := by
   have hI := globalSectionMap_comp_forget_map_etaleRestrictionInverseImageMap B (Spec (.of Λ)) hΛ
     (spaceDefoThickeningIso B hΛ hSpec X hX toK x hsq).hom
@@ -316,8 +317,8 @@ theorem spaceDefoFunctionSection_comp_forget_map_spaceDefoMiddleMap
       (spaceDefoThickening B hΛ hSpec X hX toK x' hsq'))
     (spaceDefoMorphismSpaceMap B hΛ hSpec X hX toK φ)
     (spaceDefoThickeningIso_comp_spaceDefoMorphismSpaceMap B hΛ hSpec X hX toK φ hsq hsq')
-    (ringOneHom (structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)) ≫
-      (moduleSheafFunctor
+    (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)) ≫
+      (CategoryTheory.Sheaf.moduleSheafFunctor
         (structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left))).map
         (unitModuleMul B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)
           (globalFunctionsOfMap (spaceTotalToBase B hΛ hSpec x.left) a)))
@@ -327,10 +328,10 @@ theorem spaceDefoFunctionSection_comp_forget_map_spaceDefoMiddleMap
   have hF : globalFunctionsOfMap (spaceDefoMorphismSpaceMap B hΛ hSpec X hX toK φ ≫
       spaceTotalToBase B hΛ hSpec x.left) a =
       globalFunctionsOfMap (spaceTotalToBase B hΛ hSpec x'.left)
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
+        ((Scheme.Γ.map ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
           (spaceBaseOverMap B hΛ hSpec φ.left.base)).op).hom a) :=
     (congrArg (fun f : spaceTotalSpace B hΛ hSpec x'.left ⟶
-        schemeSpace (spaceBaseOver B hΛ hSpec x.left.base) =>
+        AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec x.left.base) =>
         globalFunctionsOfMap f a)
       (spaceDefoMorphismSpaceMap_comp_structureMap B hΛ hSpec X hX toK φ)).trans
       (globalFunctionsOfMap_comp B (Spec (.of Λ)) hΛ _ _ a)
@@ -342,11 +343,11 @@ theorem spaceDefoFunctionSection_comp_forget_map_spaceDefoMiddleMap
     (forget CommRingCat.{u})).map_comp _ _).symm).trans ?_
   refine hI.trans ?_
   refine Eq.trans ?_ (spaceDefoFunctionSection_eq B hΛ hSpec X hX toK x' hsq' _).symm
-  refine congrArg (fun t => (smallEtaleRingedToposHom B (Spec (.of Λ)) hΛ
+  refine congrArg (fun t => (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B (Spec (.of Λ)) hΛ
       ((spaceDefoThickeningIso B hΛ hSpec X hX toK x' hsq').hom ≫
         subspaceInclusion B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x'.left)
           (spaceDefoThickening B hΛ hSpec X hX toK x'
-            hsq'))).toToposHom.inverseImage.globalSectionMap t ≫
+            hsq'))).toToposHom.inverseImage t) ≫
       (sheafCompose (SmallEtale.topology B (Spec (.of Λ)) hΛ X) (forget CommRingCat.{u})).map
         (etaleRestrictionRingComparison B (Spec (.of Λ)) hΛ
           (spaceDefoThickeningIso B hΛ hSpec X hX toK x' hsq').hom
@@ -355,8 +356,8 @@ theorem spaceDefoFunctionSection_comp_forget_map_spaceDefoMiddleMap
           (subspaceInclusion B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x'.left)
             (spaceDefoThickening B hΛ hSpec X hX toK x' hsq'))).α.hom) (hC.trans ?_)
   exact congrArg (fun r =>
-    ringOneHom (structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x'.left)) ≫
-    (moduleSheafFunctor
+    CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x'.left)) ≫
+    (CategoryTheory.Sheaf.moduleSheafFunctor
       (structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x'.left))).map
       (unitModuleMul B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x'.left) r)) hF
 
@@ -368,7 +369,7 @@ theorem spaceDefoFunctionSectionE_comp_forget_map_spaceDefoMiddleMap
         (sheafCompose (SmallEtale.topology B (Spec (.of Λ)) hΛ X) (forget CommRingCat.{u})).map
           (spaceDefoMiddleMap B hΛ hSpec X hX toK φ hsq hsq') =
       spaceDefoFunctionSectionE B hΛ hSpec X hX toK x' hsq'
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
+        ((Scheme.Γ.map ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
           (spaceBaseOverMap B hΛ hSpec φ.left.base)).op).hom a) :=
   ((congrArg (· ≫ (sheafCompose (SmallEtale.topology B (Spec (.of Λ)) hΛ X)
       (forget CommRingCat.{u})).map (spaceDefoMiddleMap B hΛ hSpec X hX toK φ hsq hsq'))
@@ -381,3 +382,4 @@ theorem spaceDefoFunctionSectionE_comp_forget_map_spaceDefoMiddleMap
 end Deformation.Examples
 
 end
+end Stacks

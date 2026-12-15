@@ -62,11 +62,13 @@ objects with the map of object spaces on the nose, which is all a map on points 
 * [Stacks Project, Tag 0DU3](https://stacks.math.columbia.edu/tag/0DU3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.EtaleLocalStructure
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -74,9 +76,9 @@ open Stacks.Groupoids
 
 /-- The pre-relation of a restriction of a groupoid scheme has every base-change-stable property
 which the pre-relation of the groupoid has. -/
-theorem restriction_groupoidPreRelation_mem {S : Scheme.{u}} (G : GroupoidScheme S)
+theorem restriction_groupoidPreRelation_mem {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {U' : Over S} (g : U' ⟶ G.objects) (R : AlgebraicGeometry.GroupoidScheme.Restriction G g)
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     (h : P (AlgebraicGeometry.groupoidPreRelation G).left) :
     P (AlgebraicGeometry.groupoidPreRelation R.groupoid).left := by
   obtain ⟨e, he, -⟩ := AlgebraicGeometry.exists_iso_restriction_groupoidPreRelation G g R
@@ -97,8 +99,8 @@ theorem restriction_groupoidPreRelation_mem {S : Scheme.{u}} (G : GroupoidScheme
 
 /-- The source map of a groupoid scheme with affine object scheme and separated pre-relation is
 separated. -/
-theorem isSeparated_source_of_isAffine {S : Scheme.{u}} (G : GroupoidScheme S)
-    [IsAffine G.objects.left]
+theorem isSeparated_source_of_isAffine {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    [AlgebraicGeometry.IsAffine G.objects.left]
     [AlgebraicGeometry.IsSeparated (AlgebraicGeometry.groupoidPreRelation G).left] :
     AlgebraicGeometry.IsSeparated G.source.left := by
   have hsnd : AlgebraicGeometry.IsSeparated
@@ -128,30 +130,30 @@ scheme of the shape of clause (3) of Stacks 0DU3.** There are an affine `U''`, a
 `g : U'' ⟶ U` and a point `u''` over `u` such that every groupoid scheme realizing `R|_{U''}`
 contains a quasi-splitting over `u''`, which is a groupoid scheme on the same object scheme with
 affine structure schemes and finite, flat, locally finitely presented source and target. -/
-theorem exists_isAffine_isFinite_flat_subgroupoid_of_isSeparated {S : Scheme.{u}}
+theorem exists_isAffine_isFinite_flat_subgroupoid_of_isSeparated {S : AlgebraicGeometry.Scheme.{u}}
     (G : GroupoidScheme S) (u : G.objects.left)
     (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
     (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-    (hP : C.Contains (pullback G.source G.target).left)
-    (hK : C.Contains (Spec (G.objects.left.residueField u)))
-    [IsAffine G.objects.left]
+    (hP : C.Contains (Limits.pullback G.source G.target).left)
+    (hK : C.Contains (AlgebraicGeometry.Spec (G.objects.left.residueField u)))
+    [AlgebraicGeometry.IsAffine G.objects.left]
     [AlgebraicGeometry.IsSeparated G.source.left] [AlgebraicGeometry.IsSeparated G.target.left]
-    [Flat G.source.left] [LocallyOfFinitePresentation G.source.left]
-    [Flat G.target.left] [LocallyOfFinitePresentation G.target.left]
-    [LocallyQuasiFinite G.source.left] :
+    [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.LocallyOfFinitePresentation G.source.left]
+    [AlgebraicGeometry.Flat G.target.left] [AlgebraicGeometry.LocallyOfFinitePresentation G.target.left]
+    [AlgebraicGeometry.LocallyQuasiFinite G.source.left] :
     ∃ (U'' : Over S) (g : U'' ⟶ G.objects) (u'' : U''.left),
-      IsAffine U''.left ∧ Etale g.left ∧ g.left.base u'' = u ∧
+      AlgebraicGeometry.IsAffine U''.left ∧ AlgebraicGeometry.Etale g.left ∧ g.left.base u'' = u ∧
       ∀ R : AlgebraicGeometry.GroupoidScheme.Restriction G g,
         ∃ (H : GroupoidScheme S) (φ : GroupoidScheme.Hom H R.groupoid),
           (∃ hobj : H.objects = R.groupoid.objects, φ.mapObjects = eqToHom hobj) ∧
           AlgebraicGeometry.IsOpenImmersion φ.mapArrows.left ∧
           (∃ p : H.arrows.left, φ.mapArrows.left.base p =
             R.groupoid.identity.left.base ((eqToHom R.objects_eq.symm).left.base u'')) ∧
-          IsAffine H.objects.left ∧ IsAffine H.arrows.left ∧
-          AlgebraicGeometry.IsFinite H.source.left ∧ Flat H.source.left ∧
-          LocallyOfFinitePresentation H.source.left ∧
-          AlgebraicGeometry.IsFinite H.target.left ∧ Flat H.target.left ∧
-          LocallyOfFinitePresentation H.target.left := by
+          AlgebraicGeometry.IsAffine H.objects.left ∧ AlgebraicGeometry.IsAffine H.arrows.left ∧
+          AlgebraicGeometry.IsFinite H.source.left ∧ AlgebraicGeometry.Flat H.source.left ∧
+          AlgebraicGeometry.LocallyOfFinitePresentation H.source.left ∧
+          AlgebraicGeometry.IsFinite H.target.left ∧ AlgebraicGeometry.Flat H.target.left ∧
+          AlgebraicGeometry.LocallyOfFinitePresentation H.target.left := by
   let D : AlgebraicGeometry.Space.QuasiSplittingSituation.{u} :=
     { S := S
       groupoid := G
@@ -159,19 +161,19 @@ theorem exists_isAffine_isFinite_flat_subgroupoid_of_isSeparated {S : Scheme.{u}
       sourceQuasiFiniteAtIdentity :=
         (AlgebraicGeometry.forall_quasiFiniteAt_iff G.source.left).mpr
           ⟨inferInstance, inferInstance⟩ (G.identity.left.base u) }
-  have : IsAffine D.groupoid.objects.left := inferInstanceAs (IsAffine G.objects.left)
-  have : Flat D.groupoid.source.left := inferInstanceAs (Flat G.source.left)
-  have : LocallyOfFinitePresentation D.groupoid.source.left :=
-    inferInstanceAs (LocallyOfFinitePresentation G.source.left)
-  have : Flat D.groupoid.target.left := inferInstanceAs (Flat G.target.left)
-  have : LocallyOfFinitePresentation D.groupoid.target.left :=
-    inferInstanceAs (LocallyOfFinitePresentation G.target.left)
+  have : AlgebraicGeometry.IsAffine D.groupoid.objects.left := inferInstanceAs (AlgebraicGeometry.IsAffine G.objects.left)
+  have : AlgebraicGeometry.Flat D.groupoid.source.left := inferInstanceAs (AlgebraicGeometry.Flat G.source.left)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation D.groupoid.source.left :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation G.source.left)
+  have : AlgebraicGeometry.Flat D.groupoid.target.left := inferInstanceAs (AlgebraicGeometry.Flat G.target.left)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation D.groupoid.target.left :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation G.target.left)
   obtain ⟨U', gp, R', U'', j, u'', -, -, haff, -, het, hbase, -, -, hqs⟩ :=
     GroupoidScheme.exists_isAffine_isQuasiSplitAt_of_quasiSplittingSituation D C hS hU hR hP hK
   refine ⟨U'', j ≫ R'.hom.mapObjects, u'', haff, het, hbase, fun R => ?_⟩
   have := het
-  have : IsAffine R.groupoid.objects.left := by rw [R.objects_eq]; exact haff
-  have hsrc : ∀ (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+  have : AlgebraicGeometry.IsAffine R.groupoid.objects.left := by rw [R.objects_eq]; exact haff
+  have hsrc : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
       [P.IsStableUnderComposition], P G.source.left → P (j ≫ R'.hom.mapObjects).left →
       P R.groupoid.source.left ∧ P R.groupoid.target.left := by
     intro P _ _ hs hg
@@ -179,8 +181,8 @@ theorem exists_isAffine_isFinite_flat_subgroupoid_of_isSeparated {S : Scheme.{u}
       G.target) G.source (AlgebraicGeometry.overFibreProduct_snd _ G.target hg) hs
     exact ⟨AlgebraicGeometry.restriction_source_mem G _ R P h,
       AlgebraicGeometry.restriction_target_mem G _ R P h⟩
-  obtain ⟨h1, h2⟩ := hsrc @Flat inferInstance inferInstance
-  obtain ⟨h3, h4⟩ := hsrc @LocallyOfFinitePresentation inferInstance inferInstance
+  obtain ⟨h1, h2⟩ := hsrc @AlgebraicGeometry.Flat inferInstance inferInstance
+  obtain ⟨h3, h4⟩ := hsrc @AlgebraicGeometry.LocallyOfFinitePresentation inferInstance inferInstance
   have := h1
   have := h2
   have := h3
@@ -189,13 +191,13 @@ theorem exists_isAffine_isFinite_flat_subgroupoid_of_isSeparated {S : Scheme.{u}
   have : IsIso (eqToHom P.objects_eq.symm).left :=
     inferInstanceAs (IsIso ((Over.forget S).map (eqToHom P.objects_eq.symm)))
   have := P.arrows_open
-  have hobjaff : IsAffine P.subgroupoid.objects.left := by
+  have hobjaff : AlgebraicGeometry.IsAffine P.subgroupoid.objects.left := by
     rw [P.objects_eq]
     infer_instance
   have hflat : ∀ (f : P.subgroupoid.arrows ⟶ P.subgroupoid.objects)
       (f' : R.groupoid.arrows ⟶ R.groupoid.objects),
-      P.inclusion.mapArrows ≫ f' = f ≫ P.inclusion.mapObjects → Flat f'.left →
-      LocallyOfFinitePresentation f'.left → Flat f.left ∧ LocallyOfFinitePresentation f.left := by
+      P.inclusion.mapArrows ≫ f' = f ≫ P.inclusion.mapObjects → AlgebraicGeometry.Flat f'.left →
+      AlgebraicGeometry.LocallyOfFinitePresentation f'.left → AlgebraicGeometry.Flat f.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation f.left := by
     intro f f' h _ _
     have : f.left = P.inclusion.mapArrows.left ≫ f'.left ≫ (eqToHom P.objects_eq.symm).left := by
       rw [← Over.comp_left, ← Over.comp_left, ← Category.assoc, h,
@@ -206,21 +208,22 @@ theorem exists_isAffine_isFinite_flat_subgroupoid_of_isSeparated {S : Scheme.{u}
   obtain ⟨htflat, htlfp⟩ := hflat _ _ P.inclusion.map_target h2 h4
   have := P.source_finite
   exact ⟨P.subgroupoid, P.inclusion, ⟨P.objects_eq, P.mapObjects_eq⟩, P.arrows_open,
-    P.contains_identity, hobjaff, isAffine_of_isAffineHom P.subgroupoid.source.left,
+    P.contains_identity, hobjaff, AlgebraicGeometry.isAffine_of_isAffineHom P.subgroupoid.source.left,
     P.source_finite, hsflat, hslfp, P.target_finite, htflat, htlfp⟩
 
 end AlgebraicGeometry.Stack.EtaleLocalStructure
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v t v' t'
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- The map on points of a 1-morphism over the site depends only on its map on objects. -/
 theorem pointsMap_congr_of_obj_eq {𝒳 : BasedCategory.{v, t} (BigFppfOver C S hS)}
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
-    {𝒴 : BasedCategory.{v', t'} (BigFppfOver C S hS)} (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
+    {𝒴 : BasedCategory.{v', t'} (BigFppfOver C S hS)} (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
     (F G : 𝒳 ⥤ᵇ 𝒴) (h : ∀ x, F.obj x = G.obj x) :
     pointsMap C S hS 𝒳 h𝒳 h𝒴 F = pointsMap C S hS 𝒳 h𝒳 h𝒴 G := by
   funext p
@@ -238,7 +241,7 @@ variable {B : AlgebraicSpaces C S hS}
 the site. -/
 noncomputable def pointwiseObjectInclusionBased (G : GroupoidInAlgebraicSpaces C S hS B) :
     (fibredCategory C S hS G.objects.obj).val ⥤ᵇ
-      presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors) :=
+      CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors) :=
   ⟨pointwiseObjectInclusion G, rfl⟩
 
 /-- **The projection of Stacks 044R commutes with the induced 1-morphism of Stacks 046Q on
@@ -263,7 +266,7 @@ theorem pointsMap_quotientStackProjection_comp_quotientStackMap
 followed by the projection, inside any further 1-morphism. -/
 theorem pointsMap_quotientStackProjection_comp_quotientStackMap_comp
     {G H : GroupoidInAlgebraicSpaces C S hS B} (φ : GroupoidInAlgebraicSpaces.Hom G H)
-    (𝒵 : BasedCategory.{u, u + 1} (BigFppfOver C S hS)) (h𝒵 : 𝒵.p.IsFiberedInGroupoids)
+    (𝒵 : BasedCategory.{u, u + 1} (BigFppfOver C S hS)) (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p))
     (X : quotientStack H ⥤ᵇ 𝒵) :
     pointsMap C S hS _ (fibredCategory C S hS G.objects.obj).property h𝒵
         (BasedFunctor.comp (quotientStackProjection G) (BasedFunctor.comp (quotientStackMap φ) X)) =
@@ -286,7 +289,7 @@ theorem pointsMap_quotientStackProjection_comp_quotientStackMap_comp
 space. -/
 theorem pointsMap_quotientStackProjection_comp_quotientStackMap_point
     {G H : GroupoidInAlgebraicSpaces C S hS B} (φ : GroupoidInAlgebraicSpaces.Hom G H)
-    (𝒵 : BasedCategory.{u, u + 1} (BigFppfOver C S hS)) (h𝒵 : 𝒵.p.IsFiberedInGroupoids)
+    (𝒵 : BasedCategory.{u, u + 1} (BigFppfOver C S hS)) (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p))
     (X : quotientStack H ⥤ᵇ 𝒵) (z : Space.points C S hS G.objects.obj) :
     pointsMap C S hS _ (fibredCategory C S hS G.objects.obj).property h𝒵
         (BasedFunctor.comp (quotientStackProjection G) (BasedFunctor.comp (quotientStackMap φ) X))
@@ -305,3 +308,4 @@ theorem pointsMap_quotientStackProjection_comp_quotientStackMap_point
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

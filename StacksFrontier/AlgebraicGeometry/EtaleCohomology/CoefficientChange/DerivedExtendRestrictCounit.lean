@@ -17,7 +17,7 @@ variable of the tensor product.
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -57,8 +57,8 @@ theorem etaleModuleDerivedExtendRestrictAdj_counit_fac
     (etaleModuleDerivedExtendScalarsCounit.{u, r} φ X).app
         (((etaleModuleRestrictScalarsUniv.{u, r} φ X).mapHomotopyCategory
           (ComplexShape.up ℤ)).obj K) ≫
-      DerivedCategory.Qh.map (((etaleModuleExtendRestrictAdj.{u, r} φ X).mapHomotopyCategory
-        (ComplexShape.up ℤ)).counit.app K) := by
+      DerivedCategory.Qh.map (((CategoryTheory.Adjunction.mapHomotopyCategory (etaleModuleExtendRestrictAdj.{u, r} φ X)
+        (ComplexShape.up ℤ))).counit.app K) := by
   let W₂ := HomotopyCategory.quasiIso (EtaleModules.{u, r} Λ₂ X) (ComplexShape.up ℤ)
   let LF := etaleModuleDerivedExtendScalars.{u, r} φ X
   let RG := etaleModuleDerivedRestrictScalars.{u, r} φ X
@@ -70,7 +70,7 @@ theorem etaleModuleDerivedExtendRestrictAdj_counit_fac
     Functor.isRightDerivedFunctor_of_inverts W₂ (RG ⋙ LF)
       ((Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight e LF)
   have h : (etaleModuleDerivedExtendRestrictAdj.{u, r} φ X).counit =
-      ((etaleModuleExtendRestrictAdj.{u, r} φ X).mapHomotopyCategory (ComplexShape.up ℤ)).derivedε
+      ((CategoryTheory.Adjunction.mapHomotopyCategory (etaleModuleExtendRestrictAdj.{u, r} φ X) (ComplexShape.up ℤ))).derivedε
         W₂ (etaleModuleDerivedExtendScalarsCounit.{u, r} φ X) e.inv := rfl
   rw [h]
   exact Adjunction.derivedε_fac_app _ _ _ _ K

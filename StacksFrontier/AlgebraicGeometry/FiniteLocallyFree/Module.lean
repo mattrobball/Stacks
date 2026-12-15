@@ -33,6 +33,7 @@ family out of the chosen elements.
 * [Stacks Project, Tag 00NX](https://stacks.math.columbia.edu/tag/00NX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -81,3 +82,4 @@ theorem Module.isFiniteLocallyFree_iff (R : Type u) [CommRing R] (M : Type u) [A
     exact ⟨p, by simpa [PrimeSpectrum.mem_basicOpen] using hf p⟩
 
 end
+end Stacks

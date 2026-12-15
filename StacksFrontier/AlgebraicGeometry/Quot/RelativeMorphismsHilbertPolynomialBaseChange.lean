@@ -54,13 +54,15 @@ of points of the test schemes, and covering sieves of the big fppf site are join
 * [Stacks Project, Tag 05Y4](https://stacks.math.columbia.edu/tag/05Y4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Restricting a cartesian square to a subfunctor and its inverse image -/
 
@@ -74,7 +76,7 @@ private theorem exists_isPullback_of_eq_preimage {C : Type*} [Category C]
     (h : G' = G.preimage fst) :
     ∃ t : G'.toFunctor ⟶ G.toFunctor, IsPullback t (G'.ι ≫ snd) (G.ι ≫ f) g := by
   subst h
-  exact ⟨G.fromPreimage fst, (Subfunctor.isPullback_preimage fst G).paste_vert sq⟩
+  exact ⟨G.fromPreimage fst, (CategoryTheory.Subfunctor.isPullback_preimage fst G).paste_vert sq⟩
 
 end Restrict
 
@@ -82,7 +84,7 @@ end Restrict
 
 section Sheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A subfunctor of an fppf sheaf which is cut out by sets of points of the test schemes is an
 fppf sheaf: covering sieves of the big fppf site are jointly surjective on points. -/
@@ -105,7 +107,7 @@ private theorem isSheaf_subfunctor_of_isCutOutByPoints {F : (BigFppfOver B S hS)
 
 end Sheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {z : Z ⟶ Q} {x : X ⟶ Q}
 
 /-! ### The base change of the ambient space of the graphs -/
@@ -114,7 +116,7 @@ section Ambient
 
 variable (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q) {W : BigFppfOver B S hS} (ξ : yoneda.obj W ⟶ Q)
-    (hZ' : IsAlgebraicSpace B S hS (pullback ξ z)) (hX' : IsAlgebraicSpace B S hS (pullback ξ x))
+    (hZ' : IsAlgebraicSpace B S hS (Limits.pullback ξ z)) (hX' : IsAlgebraicSpace B S hS (Limits.pullback ξ x))
     (hW : IsAlgebraicSpace B S hS (yoneda.obj W))
 
 /-- **The canonical map `Z' ×_W X' ⟶ Z ×_Q X`** for `Z' = W ×_Q Z` and `X' = W ×_Q X`. -/
@@ -188,36 +190,36 @@ section Graph
 
 variable {hZ : IsAlgebraicSpace B S hS Z} {hX : IsAlgebraicSpace B S hS X}
     {hQ : IsAlgebraicSpace B S hS Q} {W : BigFppfOver B S hS} {ξ : yoneda.obj W ⟶ Q}
-    {hZ' : IsAlgebraicSpace B S hS (pullback ξ z)} {hX' : IsAlgebraicSpace B S hS (pullback ξ x)}
+    {hZ' : IsAlgebraicSpace B S hS (Limits.pullback ξ z)} {hX' : IsAlgebraicSpace B S hS (Limits.pullback ξ x)}
     {hW : IsAlgebraicSpace B S hS (yoneda.obj W)}
 
 /-- `T ×_W Z' = T ×_Q Z`, with target the source of the graph map of the relative morphism over
 `Q` underlying a relative morphism over `W`. -/
 private def graphSourceBaseChangeIso {T : BigFppfOver B S hS}
-    (p' : RelativeMorphism B S hS (pullback ξ z) (pullback ξ x) (yoneda.obj W)
+    (p' : RelativeMorphism B S hS (Limits.pullback ξ z) (Limits.pullback ξ x) (yoneda.obj W)
       (pullback.fst ξ z) (pullback.fst ξ x) (yoneda.obj T)) :
-    pullback p'.base (pullback.fst ξ z) ≅
-      pullback (RelativeMorphism.ofBaseChange (z := z) (x := x) ξ p').base z :=
-  pullbackBaseChangeIso ξ z p'.base
+    Limits.pullback p'.base (pullback.fst ξ z) ≅
+      Limits.pullback (RelativeMorphism.ofBaseChange (z := z) (x := x) ξ p').base z :=
+  CategoryTheory.Limits.pullbackBaseChangeIso ξ z p'.base
 
 private theorem graphSourceBaseChangeIso_hom_fst {T : BigFppfOver B S hS}
-    (p' : RelativeMorphism B S hS (pullback ξ z) (pullback ξ x) (yoneda.obj W)
+    (p' : RelativeMorphism B S hS (Limits.pullback ξ z) (Limits.pullback ξ x) (yoneda.obj W)
       (pullback.fst ξ z) (pullback.fst ξ x) (yoneda.obj T)) :
     (graphSourceBaseChangeIso p').hom ≫
         pullback.fst (RelativeMorphism.ofBaseChange (z := z) (x := x) ξ p').base z =
       pullback.fst p'.base (pullback.fst ξ z) :=
-  pullbackBaseChangeIso_hom_fst ξ z p'.base
+  CategoryTheory.Limits.pullbackBaseChangeIso_hom_fst ξ z p'.base
 
 private theorem graphSourceBaseChangeIso_hom_snd {T : BigFppfOver B S hS}
-    (p' : RelativeMorphism B S hS (pullback ξ z) (pullback ξ x) (yoneda.obj W)
+    (p' : RelativeMorphism B S hS (Limits.pullback ξ z) (Limits.pullback ξ x) (yoneda.obj W)
       (pullback.fst ξ z) (pullback.fst ξ x) (yoneda.obj T)) :
     (graphSourceBaseChangeIso p').hom ≫
         pullback.snd (RelativeMorphism.ofBaseChange (z := z) (x := x) ξ p').base z =
       pullback.snd p'.base (pullback.fst ξ z) ≫ pullback.snd ξ z :=
-  pullbackBaseChangeIso_hom_snd ξ z p'.base
+  CategoryTheory.Limits.pullbackBaseChangeIso_hom_snd ξ z p'.base
 
 private theorem graphSourceBaseChangeIso_hom_morphism {T : BigFppfOver B S hS}
-    (p' : RelativeMorphism B S hS (pullback ξ z) (pullback ξ x) (yoneda.obj W)
+    (p' : RelativeMorphism B S hS (Limits.pullback ξ z) (Limits.pullback ξ x) (yoneda.obj W)
       (pullback.fst ξ z) (pullback.fst ξ x) (yoneda.obj T)) :
     (graphSourceBaseChangeIso p').hom ≫
         (RelativeMorphism.ofBaseChange (z := z) (x := x) ξ p').morphism =
@@ -227,7 +229,7 @@ private theorem graphSourceBaseChangeIso_hom_morphism {T : BigFppfOver B S hS}
 /-- The isomorphism of the graph of a relative morphism over `W` with the graph of the relative
 morphism over `Q` underlying it: both are isomorphic to `T ×_W Z' = T ×_Q Z`. -/
 private def graphRangeBaseChangeIso {T : BigFppfOver B S hS}
-    (p' : RelativeMorphism B S hS (pullback ξ z) (pullback ξ x) (yoneda.obj W)
+    (p' : RelativeMorphism B S hS (Limits.pullback ξ z) (Limits.pullback ξ x) (yoneda.obj W)
       (pullback.fst ξ z) (pullback.fst ξ x) (yoneda.obj T)) :
     (Subfunctor.range (graphMap p')).toFunctor ≅
       (Subfunctor.range
@@ -237,9 +239,9 @@ private def graphRangeBaseChangeIso {T : BigFppfOver B S hS}
 
 /-- Compatibility of `graphRangeBaseChangeIso` with the graph maps, after any further map. -/
 private theorem toRange_graphRangeBaseChangeIso_hom_ι_comp {T : BigFppfOver B S hS}
-    (p' : RelativeMorphism B S hS (pullback ξ z) (pullback ξ x) (yoneda.obj W)
+    (p' : RelativeMorphism B S hS (Limits.pullback ξ z) (Limits.pullback ξ x) (yoneda.obj W)
       (pullback.fst ξ z) (pullback.fst ξ x) (yoneda.obj T)) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (g : pullback (pullback.fst z x ≫ z)
+    (g : Limits.pullback (pullback.fst z x ≫ z)
       (RelativeMorphism.ofBaseChange (z := z) (x := x) ξ p').base ⟶ Y) :
     Subfunctor.toRange (graphMap p') ≫ (graphRangeBaseChangeIso p').hom ≫
         (Subfunctor.range (graphMap (RelativeMorphism.ofBaseChange (z := z) (x := x) ξ p'))).ι ≫
@@ -250,7 +252,7 @@ private theorem toRange_graphRangeBaseChangeIso_hom_ι_comp {T : BigFppfOver B S
     IsIso.hom_inv_id_assoc, Category.assoc, Subfunctor.toRange_ι_assoc]
 
 private theorem graphRangeBaseChangeIso_hom_ι_snd {T : BigFppfOver B S hS}
-    (p' : RelativeMorphism B S hS (pullback ξ z) (pullback ξ x) (yoneda.obj W)
+    (p' : RelativeMorphism B S hS (Limits.pullback ξ z) (Limits.pullback ξ x) (yoneda.obj W)
       (pullback.fst ξ z) (pullback.fst ξ x) (yoneda.obj T)) :
     (graphRangeBaseChangeIso p').hom ≫
         (Subfunctor.range (graphMap (RelativeMorphism.ofBaseChange (z := z) (x := x) ξ p'))).ι ≫
@@ -265,7 +267,7 @@ private theorem graphRangeBaseChangeIso_hom_ι_snd {T : BigFppfOver B S hS}
   exact graphSourceBaseChangeIso_hom_fst p'
 
 private theorem graphRangeBaseChangeIso_hom_ι_fst {T : BigFppfOver B S hS}
-    (p' : RelativeMorphism B S hS (pullback ξ z) (pullback ξ x) (yoneda.obj W)
+    (p' : RelativeMorphism B S hS (Limits.pullback ξ z) (Limits.pullback ξ x) (yoneda.obj W)
       (pullback.fst ξ z) (pullback.fst ξ x) (yoneda.obj T)) :
     ((Subfunctor.range (graphMap p')).ι ≫
         pullback.fst (pullback.fst (pullback.fst ξ z) (pullback.fst ξ x) ≫ pullback.fst ξ z)
@@ -307,7 +309,7 @@ private theorem mem_hilbertPolynomialSubfunctor_graph_baseChange_iff
         (graphAmbient B S hS z x hZ hX hQ).obj
             (graphAmbient B S hS z x hZ hX hQ).property).O)).property M]
     (P : ℤ → ℤ) {T : BigFppfOver B S hS}
-    (p' : RelativeMorphism B S hS (pullback ξ z) (pullback ξ x) (yoneda.obj W)
+    (p' : RelativeMorphism B S hS (Limits.pullback ξ z) (Limits.pullback ξ x) (yoneda.obj W)
       (pullback.fst ξ z) (pullback.fst ξ x) (yoneda.obj T))
     (q : RelativeMorphism B S hS Z X Q z x (yoneda.obj T))
     (hq : q = RelativeMorphism.ofBaseChange ξ p') :
@@ -383,7 +385,7 @@ variable (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hfp : IsFinitePresentation B S hS z) (hflat : IsFlat B S hS z)
     (hproper : IsProper B S hS z)
     {W : BigFppfOver B S hS} (ξ : yoneda.obj W ⟶ Q)
-    (hZ' : IsAlgebraicSpace B S hS (pullback ξ z)) (hX' : IsAlgebraicSpace B S hS (pullback ξ x))
+    (hZ' : IsAlgebraicSpace B S hS (Limits.pullback ξ z)) (hX' : IsAlgebraicSpace B S hS (Limits.pullback ξ x))
     (hW : IsAlgebraicSpace B S hS (yoneda.obj W))
     (hsep' : IsSeparated B S hS (pullback.fst ξ x))
     (hxfp' : IsFinitePresentation B S hS (pullback.fst ξ x))
@@ -409,7 +411,7 @@ theorem relativeHomHilbertPolynomial_baseChange_eq_preimage :
         (hM := stacksIsInvertible_modulePullback_obj B S hS _ M) P =
       (relativeHomHilbertPolynomial hZ hX hQ hsep hxfp hfp hflat hproper M P).preimage
         (relativeHomOfBaseChange ξ (relativeHomData B S hS Z X Q z x hZ hX hQ)
-          (relativeHomData B S hS (pullback ξ z) (pullback ξ x) (yoneda.obj W)
+          (relativeHomData B S hS (Limits.pullback ξ z) (Limits.pullback ξ x) (yoneda.obj W)
             (pullback.fst ξ z) (pullback.fst ξ x) hZ' hX' hW)) := by
   ext T s
   exact mem_hilbertPolynomialSubfunctor_graph_baseChange_iff hZ hX hQ hZ' hX' hW hsep hxfp hfp
@@ -443,7 +445,7 @@ theorem exists_isPullback_relativeHomHilbertPolynomial_baseChange :
           relativeHomProjection B S hS Z X Q z x hZ hX hQ) ξ :=
   exists_isPullback_of_eq_preimage
     (isPullback_relativeHomOfBaseChange ξ (relativeHomData B S hS Z X Q z x hZ hX hQ)
-      (relativeHomData B S hS (pullback ξ z) (pullback ξ x) (yoneda.obj W)
+      (relativeHomData B S hS (Limits.pullback ξ z) (Limits.pullback ξ x) (yoneda.obj W)
         (pullback.fst ξ z) (pullback.fst ξ x) hZ' hX' hW)).flip _ _
     (relativeHomHilbertPolynomial_baseChange_eq_preimage hZ hX hQ hsep hxfp hfp hflat hproper ξ
       hZ' hX' hW hsep' hxfp' hfp' hflat' hproper' M P)
@@ -488,3 +490,4 @@ end IsSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

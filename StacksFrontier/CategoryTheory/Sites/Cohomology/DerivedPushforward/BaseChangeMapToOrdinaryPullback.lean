@@ -126,7 +126,7 @@ noncomputable section
 
 section Square
 
-variable {X' X Y' Y : RingedSite.{u, u, u}}
+variable {X' X Y' Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -135,8 +135,8 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y'.J AddCommGrpCat.{u}] [Y'.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y) (g' : RingedToposSiteHom X' X)
-  (f' : RingedToposSiteHom X' Y') (g : RingedToposSiteHom Y' Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g' : AlgebraicGeometry.RingedToposSiteHom X' X)
+  (f' : AlgebraicGeometry.RingedToposSiteHom X' Y') (g : AlgebraicGeometry.RingedToposSiteHom Y' Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
@@ -166,9 +166,9 @@ This is the composition [Stacks, Tag 07MS] prescribes.  Its target is the derive
 the degreewise pullback of `M`, so for `M` a single module in degree zero it is
 `Lg^* Rf_* ℱ' ⟶ Rf'_* ((g')^* ℱ')`, the pullback of `ℱ'` on the right being the ordinary
 one. -/
-def derivedBaseChangeMapToOrdinaryPullback (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosg' : g'.u.IsMorphismOfSites X.J X'.J) (hmosf' : f'.u.IsMorphismOfSites Y'.J X'.J)
-    (hmosg : g.u.IsMorphismOfSites Y.J Y'.J) (h : g.comp f' = f.comp g')
+def derivedBaseChangeMapToOrdinaryPullback (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u X.J X'.J)) (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Y'.J X'.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J Y'.J)) (h : g.comp f' = f.comp g')
     (M : HomotopyCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       (ComplexShape.up ℤ)) :
     (derivedPullback g).obj ((derivedPushforward f).obj (DerivedCategory.Qh.obj M)) ⟶
@@ -179,9 +179,9 @@ def derivedBaseChangeMapToOrdinaryPullback (hmosf : f.u.IsMorphismOfSites Y.J X.
 /-- The defining factorization of the composite base change map: the base change map of
 [Stacks, Tag 07A7], followed by the derived pushforward of the canonical comparison from the
 derived to the degreewise pullback. -/
-theorem derivedBaseChangeMapToOrdinaryPullback_eq (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosg' : g'.u.IsMorphismOfSites X.J X'.J) (hmosf' : f'.u.IsMorphismOfSites Y'.J X'.J)
-    (hmosg : g.u.IsMorphismOfSites Y.J Y'.J) (h : g.comp f' = f.comp g')
+theorem derivedBaseChangeMapToOrdinaryPullback_eq (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u X.J X'.J)) (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Y'.J X'.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J Y'.J)) (h : g.comp f' = f.comp g')
     (M : HomotopyCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       (ComplexShape.up ℤ)) :
     derivedBaseChangeMapToOrdinaryPullback f g' f' g hmosf hmosg' hmosf' hmosg h M =
@@ -194,8 +194,8 @@ theorem derivedBaseChangeMapToOrdinaryPullback_eq (hmosf : f.u.IsMorphismOfSites
 `Stacks.Cohomology.DerivedBaseChangeOnTopoi.derivedBaseChangeMap_naturality` and the second
 because the comparison of [Stacks, Tag 06YY] is a morphism of functors. -/
 theorem derivedBaseChangeMapToOrdinaryPullback_naturality
-    (hmosf : f.u.IsMorphismOfSites Y.J X.J) (hmosg' : g'.u.IsMorphismOfSites X.J X'.J)
-    (hmosf' : f'.u.IsMorphismOfSites Y'.J X'.J) (hmosg : g.u.IsMorphismOfSites Y.J Y'.J)
+    (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u X.J X'.J))
+    (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Y'.J X'.J)) (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J Y'.J))
     (h : g.comp f' = f.comp g')
     {M N : HomotopyCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       (ComplexShape.up ℤ)} (e : M ⟶ N) :
@@ -246,9 +246,9 @@ two ends transported along the comparison
 `DerivedCategory.singleFunctorIsoCompQh` of the single functor into the derived category with the
 single functor into the homotopy category, and the target further identified by
 `homotopyPullbackSingleIso`. -/
-def derivedBaseChangeMapOfModule (hmosf : f.u.IsMorphismOfSites Y.J X.J)
-    (hmosg' : g'.u.IsMorphismOfSites X.J X'.J) (hmosf' : f'.u.IsMorphismOfSites Y'.J X'.J)
-    (hmosg : g.u.IsMorphismOfSites Y.J Y'.J) (h : g.comp f' = f.comp g')
+def derivedBaseChangeMapOfModule (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u X.J X'.J)) (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Y'.J X'.J))
+    (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J Y'.J)) (h : g.comp f' = f.comp g')
     (F' : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     (derivedPullback g).obj ((derivedPushforward f).obj
         ((DerivedCategory.singleFunctor

@@ -112,7 +112,7 @@ public theorem etale_fromNormalization_of_forall_etale_app
     (h : ∀ U : S.affineOpens,
       ((pushforwardSituation f).algebra.hom.hom.app (op U.val)).hom.Etale) :
     Etale f.fromNormalization := by
-  rw [← normalizationIsoPushforwardSpectrum_hom_comp_toBase f]
+  rw [← AlgebraicGeometry.normalizationIsoPushforwardSpectrum_hom_comp_toBase f]
   have := etale_toBase_pushforwardSpectrum f h
   infer_instance
 

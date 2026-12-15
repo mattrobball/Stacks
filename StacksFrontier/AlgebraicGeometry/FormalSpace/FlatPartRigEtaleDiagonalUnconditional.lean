@@ -49,15 +49,17 @@ flat over `A` with the universal property; the universal property is not used.
 * [Stacks Project, Tag 0AQS](https://stacks.math.columbia.edu/tag/0AQS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The map `X' ×_Z Y' ⟶ X ×_Z Y` induced by adic morphisms `X' ⟶ X` and `Y' ⟶ Y` over `Z` is
 adic: it is the composite of a base change of each. -/
@@ -65,9 +67,9 @@ theorem isAdicMorphism_pullback_map {X Y Z X' Y' : FppfSheaf B S hS} (f : X ⟶ 
     {a : X' ⟶ X} {b : Y' ⟶ Y} (ha : IsAdicMorphism B S hS a) (hb : IsAdicMorphism B S hS b) :
     IsAdicMorphism B S hS
       (pullback.map (a ≫ f) (b ≫ g) f g a b (𝟙 Z) (by simp) (by simp)) := by
-  let m₁ : pullback (a ≫ f) (b ≫ g) ⟶ pullback f (b ≫ g) :=
+  let m₁ : Limits.pullback (a ≫ f) (b ≫ g) ⟶ Limits.pullback f (b ≫ g) :=
     pullback.map (a ≫ f) (b ≫ g) f (b ≫ g) a (𝟙 _) (𝟙 Z) (by simp) (by simp)
-  let m₂ : pullback f (b ≫ g) ⟶ pullback f g :=
+  let m₂ : Limits.pullback f (b ≫ g) ⟶ Limits.pullback f g :=
     pullback.map f (b ≫ g) f g (𝟙 _) b (𝟙 Z) (by simp) (by simp)
   have hm : pullback.map (a ≫ f) (b ≫ g) f g a b (𝟙 Z) (by simp) (by simp) = m₁ ≫ m₂ :=
     pullback.hom_ext (by simp [m₁, m₂]) (by simp [m₁, m₂])
@@ -125,9 +127,9 @@ theorem isIso_or_isInitial_flatPart_of_isRigEtale_of_isRigSurjective_diagonal
     isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS
       (isAffineFormalAlgebraicSpace_of_iso_formalSpectrum_of_isAdic B S hS
         (topologicalRingIsAdic_of_isAdic_of_isAdicComplete hAadic hAc) D (Iso.refl _))
-  have hXX : IsLocallyNoetherian B S hS (pullback p p) :=
+  have hXX : IsLocallyNoetherian B S hS (Limits.pullback p p) :=
     isLocallyNoetherian_of_isPullback' B S hS (IsPullback.of_hasPullback p p) hX.1 hSpf hX hp
-  have hX'X' : IsLocallyNoetherian B S hS (pullback (ι ≫ p) (ι ≫ p)) :=
+  have hX'X' : IsLocallyNoetherian B S hS (Limits.pullback (ι ≫ p) (ι ≫ p)) :=
     isLocallyNoetherian_of_isPullback' B S hS (IsPullback.of_hasPullback (ι ≫ p) (ι ≫ p)) hX'fas
       hSpf hX' hq
   -- the diagonal of `X'` is a base change of that of `X` along an adic morphism
@@ -146,3 +148,4 @@ theorem isIso_or_isInitial_flatPart_of_isRigEtale_of_isRigSurjective_diagonal
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

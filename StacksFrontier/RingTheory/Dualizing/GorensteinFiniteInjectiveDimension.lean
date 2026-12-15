@@ -54,7 +54,8 @@ only inside proofs.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
@@ -90,13 +91,13 @@ theorem hasInjectiveDimensionLE_of_isGorensteinLocalRing
   refine ModuleCat.hasInjectiveDimensionLE_of_quotients (ModuleCat.of B B) d fun J => ?_
   let N : ModuleCat.{u} B := ModuleCat.of B (Shrink.{u} (B ⧸ J))
   let X := (DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).obj N
-  suffices hX : Subsingleton (DerivedCategory.Ext X S ((d + 1 : ℕ) : ℤ)) from
+  suffices hX : Subsingleton (CategoryTheory.DerivedCategory.Ext X S ((d + 1 : ℕ) : ℤ)) from
     @Equiv.subsingleton _ _ (CategoryTheory.Abelian.Ext.homEquiv (C := ModuleCat.{u} B)
       (X := N) (Y := ModuleCat.of B B) (n := d + 1)) hX
   have eShift : S⟦((d + 1 : ℕ) : ℤ)⟧ ≅ (S⟦(e : ℤ)⟧)⟦((d + 1 : ℕ) : ℤ) - e⟧ :=
     (shiftFunctorAdd' (DerivedCategory (ModuleCat.{u} B)) (e : ℤ) (((d + 1 : ℕ) : ℤ) - e)
       ((d + 1 : ℕ) : ℤ) (by omega)).app S
-  suffices h' : Subsingleton (DerivedCategory.Ext X (S⟦(e : ℤ)⟧) (((d + 1 : ℕ) : ℤ) - e)) from
+  suffices h' : Subsingleton (CategoryTheory.DerivedCategory.Ext X (S⟦(e : ℤ)⟧) (((d + 1 : ℕ) : ℤ) - e)) from
     (Iso.homCongr (Iso.refl X) eShift).subsingleton_congr.2 h'
   rcases subsingleton_or_nontrivial (Shrink.{u} (B ⧸ J)) with hsub | hnt
   · have hN : IsZero N := ModuleCat.isZero_of_subsingleton N
@@ -134,16 +135,16 @@ theorem hasInjectiveDimensionLE_of_isGorensteinRing
   let N : ModuleCat.{u} A := ModuleCat.of A (Shrink.{u} (A ⧸ I))
   let X := (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj N
   let K := (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A)
-  suffices hX : Subsingleton (DerivedCategory.Ext X K ((d + 1 : ℕ) : ℤ)) from
+  suffices hX : Subsingleton (CategoryTheory.DerivedCategory.Ext X K ((d + 1 : ℕ) : ℤ)) from
     @Equiv.subsingleton _ _ (CategoryTheory.Abelian.Ext.homEquiv (C := ModuleCat.{u} A)
       (X := N) (Y := ModuleCat.of A A) (n := d + 1)) hX
   have : Module.Finite A (Shrink.{u} (A ⧸ I)) :=
     Module.Finite.equiv (Shrink.linearEquiv A (A ⧸ I)).symm
   refine Module.subsingleton_of_localization_maximal (R := A)
     (fun (m : Ideal A) _ =>
-      LocalizedModule m.primeCompl (DerivedCategory.Ext X K ((d + 1 : ℕ) : ℤ)))
+      LocalizedModule m.primeCompl (CategoryTheory.DerivedCategory.Ext X K ((d + 1 : ℕ) : ℤ)))
     (fun (m : Ideal A) _ => LocalizedModule.mkLinearMap m.primeCompl
-      (DerivedCategory.Ext X K ((d + 1 : ℕ) : ℤ))) fun m hm => ?_
+      (CategoryTheory.DerivedCategory.Ext X K ((d + 1 : ℕ) : ℤ))) fun m hm => ?_
   let T := m.primeCompl
   let B := Localization T
   let := HasDerivedCategory.standard (ModuleCat.{u} B)
@@ -165,7 +166,7 @@ theorem hasInjectiveDimensionLE_of_isGorensteinRing
     exact Ideal.height_le_ringKrullDim_of_isPrime.trans hdim
   have hinjB := hasInjectiveDimensionLE_of_isGorensteinLocalRing B (hA m) d hdimB
   let NB : ModuleCat.{u} B := G.obj N
-  have hsub : Subsingleton (DerivedCategory.Ext
+  have hsub : Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).obj NB)
       ((DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).obj (ModuleCat.of B B))
       ((d + 1 : ℕ) : ℤ)) := by
@@ -219,3 +220,4 @@ theorem exists_hasInjectiveDimensionLE_self_iff_isGorensteinRing
       ((isDualizingComplex_iff_of_iso e).2 (hstd h))
 
 end Dualizing
+end Stacks

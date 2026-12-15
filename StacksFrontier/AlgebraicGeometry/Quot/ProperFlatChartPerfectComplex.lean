@@ -44,6 +44,7 @@ This file assembles that statement from
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -53,11 +54,12 @@ attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t u
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
@@ -66,8 +68,8 @@ open Deformation.Artin
 -- model `HasDerivedCategory.standard`.
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
   [HasDerivedCategory.{t} (modelModules x.obj.obj.left)]
@@ -79,12 +81,12 @@ for `i = 1, 2`, carrying the boundary map of `K` to the connecting map `chartExt
 of `T^•`. These are the data and condition (iv) asked of `theory` in
 `Deformation.Artin.DualNotion.isOpenVersality_of_functorDeformationTheory`. -/
 theorem exists_isPerfect_derivedCohomology_iso_cotangentExt [IsNoetherianRing A]
-    (hTop : B.Contains (⊤_ Scheme.{u}))
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hf : IsLocallyOfFiniteType B S hS (chartStructureMap x hx).hom)
     (hfqs : IsQuasiSeparated B S hS (chartStructureMap x hx).hom)
     (hY : IsNoetherian B S hS hTop (schemeSpace (algebraOver A B S hS toS hA)).obj)
     (hqc : ∀ M : ModuleCat.{u} A,
-      ((affineBaseTilde A B S hS toS hA).obj M).IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite ((affineBaseTilde A B S hS toS hA).obj M)))
     (hexact : ∀ {Sq : ShortComplex (ModuleCat.{u} A)}, Sq.ShortExact →
       (Sq.map (affineBaseTilde A B S hS toS hA)).ShortExact)
     (hG : FlatProperSupportComplex B S hS (chartStructureMap x hx) hf
@@ -111,3 +113,4 @@ theorem exists_isPerfect_derivedCohomology_iso_cotangentExt [IsNoetherianRing A]
 end AlgebraicGeometry.Space.ProperFlatLift
 
 end
+end Stacks

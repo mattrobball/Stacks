@@ -16,6 +16,7 @@ faithful by `CategoryTheory.GrothendieckTopology.yonedaFullyFaithful`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v
@@ -40,3 +41,4 @@ add_to_sga "4 VI 2.17" "more general" CategoryTheory.GrothendieckTopology.yoneda
 add_to_sga "4 VI 3.11" "b)" CategoryTheory.GrothendieckTopology.yonedaFullyFaithful
 add_to_sga "4 VII 2.1" "more general" CategoryTheory.GrothendieckTopology.yonedaFullyFaithful
 add_to_ega "0 8.1.7" "more general" CategoryTheory.GrothendieckTopology.yonedaFullyFaithful
+end Stacks

@@ -118,11 +118,11 @@ variable (Z : RingedSpace.{u, u})
   [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- `A ⊗^L_{𝒪_Z} B`, the derived tensor product of Stacks 06YU. -/
-abbrev tensorObj (A B : DerivedCategory (Mod Z.sheaf)) : DerivedCategory (Mod Z.sheaf) :=
+abbrev tensorObj (A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf) :=
   ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Z.sheaf).obj A).obj B
 
 /-- `R SheafHom_{𝒪_Z}(A, B)`, the derived internal hom of Stacks 08DI. -/
-abbrev sheafHomObj (A B : DerivedCategory (Mod Z.sheaf)) : DerivedCategory (Mod Z.sheaf) :=
+abbrev sheafHomObj (A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf) :=
   ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op A)).obj B
 
 /-- The comparison of the derived tensor product the derived internal hom of Stacks 08DI is
@@ -133,14 +133,14 @@ abbrev tensorBridge :
   interfaceTensorCanonicalIso (Stacks.SheafOfModules.ringedSite Z.sheaf)
 
 /-- The map `A ⊗^L_{𝒪_Z} B ⟶ A' ⊗^L_{𝒪_Z} B'` induced by `x : A ⟶ A'` and `y : B ⟶ B'`. -/
-def tensorMap {A A' B B' : DerivedCategory (Mod Z.sheaf)} (x : A ⟶ A') (y : B ⟶ B') :
+def tensorMap {A A' B B' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)} (x : A ⟶ A') (y : B ⟶ B') :
     tensorObj Z A B ⟶ tensorObj Z A' B' :=
   ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Z.sheaf).map x).app B ≫
     ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Z.sheaf).obj A').map y
 
 /-- **The evaluation morphism** `R SheafHom(A, B) ⊗^L_{𝒪_Z} A ⟶ B`: the morphism corresponding
 to the identity of `R SheafHom(A, B)` under the tensor–internal-hom bijection of Stacks 08DI. -/
-def sheafHomEval (A B : DerivedCategory (Mod Z.sheaf)) :
+def sheafHomEval (A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     tensorObj Z (sheafHomObj Z A B) A ⟶ B :=
   ((tensorBridge Z).inv.app (sheafHomObj Z A B)).app A ≫
     AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf)
@@ -149,7 +149,7 @@ def sheafHomEval (A B : DerivedCategory (Mod Z.sheaf)) :
 /-- The flip of the middle two factors `(H ⊗^L G) ⊗^L (A ⊗^L B) ⟶ (H ⊗^L A) ⊗^L (G ⊗^L B)`,
 given by the associator and the braiding of the symmetric monoidal structure on `D(𝒪_Z)` whose
 tensor product is the derived tensor product. -/
-def middleFour (H G A B : DerivedCategory (Mod Z.sheaf)) :
+def middleFour (H G A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     tensorObj Z (tensorObj Z H G) (tensorObj Z A B) ⟶
       tensorObj Z (tensorObj Z H A) (tensorObj Z G B) :=
   letI := canonicalDerivedMonoidal Z.sheaf
@@ -163,7 +163,7 @@ def middleFour (H G A B : DerivedCategory (Mod Z.sheaf)) :
 
 adjoint under the bijection of Stacks 08DI to the flip of the middle two factors followed by
 the tensor product of the two evaluation morphisms. -/
-def sheafHomTensorMap (A A' B B' : DerivedCategory (Mod Z.sheaf)) :
+def sheafHomTensorMap (A A' B B' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     tensorObj Z (sheafHomObj Z A A') (sheafHomObj Z B B') ⟶
       sheafHomObj Z (tensorObj Z A B) (tensorObj Z A' B') :=
   (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf)
@@ -187,11 +187,11 @@ variable {Z W : RingedSpace.{u, u}} (h : W ⟶ Z)
   [(Opens.grothendieckTopology W.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- `Lh^*`, the derived pullback of Stacks 06YJ. -/
-def derivedPullbackFunctor : DerivedCategory (Mod Z.sheaf) ⥤ DerivedCategory (Mod W.sheaf) :=
+def derivedPullbackFunctor : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf) ⥤ DerivedCategory (SheafOfModules.DerivedMonoidal.Mod W.sheaf) :=
   derivedPullback h
 
 /-- `Rh_*`, the derived pushforward of Stacks 079W. -/
-def derivedPushforwardFunctor : DerivedCategory (Mod W.sheaf) ⥤ DerivedCategory (Mod Z.sheaf) :=
+def derivedPushforwardFunctor : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod W.sheaf) ⥤ DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf) :=
   derivedPushforward h
 
 /-- The derived pullback is the derived pullback of Stacks 06YJ. -/
@@ -204,7 +204,7 @@ theorem derivedPushforwardFunctor_eq : derivedPushforwardFunctor h = derivedPush
 the module-category spelling this file works in.  It is
 `Stacks.Cohomology.DerivedInternalHomPullback.derivedPullbackSheafHomMap`, which carries the
 characterization and the invertibility theory; the tag is registered there. -/
-def pullbackSheafHomMap (A B : DerivedCategory (Mod Z.sheaf)) :
+def pullbackSheafHomMap (A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     (derivedPullbackFunctor h).obj (sheafHomObj Z A B) ⟶
       sheafHomObj W ((derivedPullbackFunctor h).obj A) ((derivedPullbackFunctor h).obj B) :=
   DerivedInternalHomPullback.derivedPullbackSheafHomMap h A B
@@ -227,16 +227,16 @@ variable {S X Y W : RingedSpace.{u, u}} (a : X ⟶ S) (b : Y ⟶ S) (p : W ⟶ X
   [(Opens.grothendieckTopology W.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- The exterior product `K ⊠ M = Lp^*K ⊗^L_{𝒪_W} Lq^*M` of `K ∈ D(𝒪_X)` and `M ∈ D(𝒪_Y)`. -/
-abbrev boxProd (K : DerivedCategory (Mod X.sheaf)) (M : DerivedCategory (Mod Y.sheaf)) :
-    DerivedCategory (Mod W.sheaf) :=
+abbrev boxProd (K : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf)) (M : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf)) :
+    DerivedCategory (SheafOfModules.DerivedMonoidal.Mod W.sheaf) :=
   tensorObj W ((derivedPullbackFunctor p).obj K) ((derivedPullbackFunctor q).obj M)
 
 /-- The comparison
 `Lp^*R SheafHom(K, K') ⊗^L_{𝒪_W} Lq^*R SheafHom(M, M') ⟶ R SheafHom(K ⊠ M, K' ⊠ M')`: the
 tensor product of the two pullback comparisons of Stacks 08I3, followed by the morphism of
 Stacks 0FXP on `W`. -/
-def boxSheafHomMap (K K' : DerivedCategory (Mod X.sheaf))
-    (M M' : DerivedCategory (Mod Y.sheaf)) :
+def boxSheafHomMap (K K' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf))
+    (M M' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf)) :
     tensorObj W ((derivedPullbackFunctor p).obj (sheafHomObj X K K'))
         ((derivedPullbackFunctor q).obj (sheafHomObj Y M M')) ⟶
       sheafHomObj W (boxProd p q K M) (boxProd p q K' M') :=
@@ -251,8 +251,8 @@ homs, followed by the pushforward of
 `Stacks.Cohomology.DerivedKunnethExt.boxSheafHomMap`.  It is defined for arbitrary
 `K, K' ∈ D(𝒪_X)` and `M, M' ∈ D(𝒪_Y)`. -/
 @[stacks 0FXY]
-def kunnethExtMap (K K' : DerivedCategory (Mod X.sheaf))
-    (M M' : DerivedCategory (Mod Y.sheaf)) :
+def kunnethExtMap (K K' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf))
+    (M M' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf)) :
     tensorObj S ((derivedPushforwardFunctor a).obj (sheafHomObj X K K'))
         ((derivedPushforwardFunctor b).obj (sheafHomObj Y M M')) ⟶
       (derivedPushforwardFunctor f).obj
@@ -264,8 +264,8 @@ def kunnethExtMap (K K' : DerivedCategory (Mod X.sheaf))
 /-- The Künneth morphism for Ext is the relative Künneth morphism of Stacks 0FLP at the two
 derived internal homs, followed by the pushforward of the comparison of a tensor product of
 derived internal homs with the derived internal hom of the exterior products. -/
-theorem kunnethExtMap_eq (K K' : DerivedCategory (Mod X.sheaf))
-    (M M' : DerivedCategory (Mod Y.sheaf)) :
+theorem kunnethExtMap_eq (K K' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf))
+    (M M' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf)) :
     kunnethExtMap a b p q f hp hq K K' M M' =
       Stacks.Cohomology.DerivedKunneth.kunnethMap a b p q f hp hq
           (sheafHomObj X K K') (sheafHomObj Y M M') ≫

@@ -82,7 +82,7 @@ section Comp
 variable (φ : RingedToposHom X Y) (ψ : RingedToposHom Y Z) (χ : RingedToposHom X Z)
   (τ : φ.toToposHom.pushforward ⋙ ψ.toToposHom.pushforward ≅ χ.toToposHom.pushforward)
   (hτ : fSharpSetComp φ ψ ≫
-    τ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
+    τ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
   {Lφ : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O) ⥤
     _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O)}
   {Lψ : _root_.SheafOfModules.{w''} (Tensor.ringSheaf Z.O) ⥤
@@ -178,10 +178,10 @@ variable {Y₁ : AlgebraicGeometry.RingedSite.{u₁, v₁, w₁}}
   (φ₂ : RingedToposHom X Y₂) (ψ₂ : RingedToposHom Y₂ Z) (χ : RingedToposHom X Z)
   (τ₁ : φ₁.toToposHom.pushforward ⋙ ψ₁.toToposHom.pushforward ≅ χ.toToposHom.pushforward)
   (hτ₁ : fSharpSetComp φ₁ ψ₁ ≫
-    τ₁.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
+    τ₁.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
   (τ₂ : φ₂.toToposHom.pushforward ⋙ ψ₂.toToposHom.pushforward ≅ χ.toToposHom.pushforward)
   (hτ₂ : fSharpSetComp φ₂ ψ₂ ≫
-    τ₂.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
+    τ₂.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
   {Lφ₁ : _root_.SheafOfModules.{w₁} (Tensor.ringSheaf Y₁.O) ⥤
     _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O)}
   {Lψ₁ : _root_.SheafOfModules.{w''} (Tensor.ringSheaf Z.O) ⥤
@@ -198,7 +198,7 @@ factorization of `χ` through `φ` and `ψ` and the identifications `α_φ`, `α
 private def transportCompIso (φ : RingedToposHom X Y₁) (ψ : RingedToposHom Y₁ Z)
     (τ : φ.toToposHom.pushforward ⋙ ψ.toToposHom.pushforward ≅ χ.toToposHom.pushforward)
     (hτ : fSharpSetComp φ ψ ≫
-      τ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
+      τ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
     {Lφ : _root_.SheafOfModules.{w₁} (Tensor.ringSheaf Y₁.O) ⥤
       _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O)}
     {Lψ : _root_.SheafOfModules.{w''} (Tensor.ringSheaf Z.O) ⥤
@@ -214,7 +214,7 @@ private theorem pullbackTensorIso_transportCompIso (φ : RingedToposHom X Y₁)
     (ψ : RingedToposHom Y₁ Z)
     (τ : φ.toToposHom.pushforward ⋙ ψ.toToposHom.pushforward ≅ χ.toToposHom.pushforward)
     (hτ : fSharpSetComp φ ψ ≫
-      τ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
+      τ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
     {Lφ : _root_.SheafOfModules.{w₁} (Tensor.ringSheaf Y₁.O) ⥤
       _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O)}
     {Lψ : _root_.SheafOfModules.{w''} (Tensor.ringSheaf Z.O) ⥤

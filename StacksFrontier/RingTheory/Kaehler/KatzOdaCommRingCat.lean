@@ -72,7 +72,7 @@ theorem step_zero (n : ℕ) : step gR φ ψ h 0 n = ⊤ := by
   let := φ.hom.toAlgebra
   let := ψ.hom.toAlgebra
   have := isScalarTower gR φ ψ h
-  exact _root_.KaehlerDifferential.wedgeStep_zero R A B n
+  exact KaehlerDifferential.wedgeStep_zero R A B n
 
 /-- The filtration is decreasing: `F^{k+1} ⋀^n Ω[B⁄R] ≤ F^k ⋀^n Ω[B⁄R]`. -/
 theorem step_succ_le (k n : ℕ) : step gR φ ψ h (k + 1) n ≤ step gR φ ψ h k n := by
@@ -102,7 +102,7 @@ def dForms (n : ℕ) (x : ⋀[B]^n ↑(CommRingCat.KaehlerDifferential ψ)) :
 `R`-algebra `B`. -/
 theorem dForms_eq (n : ℕ) (x : ⋀[B]^n ↑(CommRingCat.KaehlerDifferential ψ)) :
     letI := ψ.hom.toAlgebra
-    dForms ψ n x = _root_.KaehlerDifferential.deRhamDifferential (A := R) (B := B) n x := by
+    dForms ψ n x = KaehlerDifferential.deRhamDifferential (A := R) (B := B) n x := by
   let := ψ.hom.toAlgebra
   change ((KaehlerDifferential.deRhamComplex R B).d n (n + 1)).hom x = _
   rw [KaehlerDifferential.deRhamComplex_d]
@@ -117,7 +117,7 @@ theorem dForms_mem {k n : ℕ} {x : ⋀[B]^n ↑(CommRingCat.KaehlerDifferential
   let := ψ.hom.toAlgebra
   have := isScalarTower gR φ ψ h
   rw [dForms_eq]
-  exact _root_.KaehlerDifferential.deRhamDifferential_mem_wedgeStep R A B hx
+  exact KaehlerDifferential.deRhamDifferential_mem_wedgeStep R A B hx
 
 section Map
 
@@ -139,7 +139,7 @@ theorem formsMap_mem {k n : ℕ} {x : ⋀[B]^n ↑(CommRingCat.KaehlerDifferenti
   have := isScalarTower gR φ' ψ' h'
   have := Stacks.AlgebraicGeometry.AffineOpenDeRham.isScalarTower_of_comp_eq ψ ψ' ρ hψ
   have := isScalarTower φ ρ φ' hφ
-  exact _root_.KaehlerDifferential.mapExteriorPower_mem_wedgeStep R A B B' hx
+  exact KaehlerDifferential.mapExteriorPower_mem_wedgeStep R A B B' hx
 
 end Map
 
@@ -173,9 +173,9 @@ theorem wedgeLeftMul_tensorBaseChange_one_tmul (R A B : Type u) [CommRing R] [Co
     (ν : ⋀[A]^k Ω[A⁄R]) (y : ⋀[B]^b Ω[B⁄R]) :
     exteriorPower.wedgeLeftMul (mapBaseChange R A B) (rfl : k + b = k + b)
         (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) B k (1 ⊗ₜ ν)) y =
-      exteriorPower.wedgeMul k b (mapExteriorPower R A B k ν) y :=
+      exteriorPower.wedgeMul k b (KaehlerDifferential.mapExteriorPower R A B k ν) y :=
   Subtype.ext (by
-    rw [exteriorPower.coe_wedgeLeftMul, coe_map_tensorBaseChange_one_tmul,
+    rw [exteriorPower.coe_wedgeLeftMul, KaehlerDifferential.coe_map_tensorBaseChange_one_tmul,
       exteriorPower.wedgeMul_apply_coe])
 
 include h in
@@ -191,7 +191,7 @@ theorem wedgeMul_formsMap_mem (k b : ℕ) (ν : ⋀[A]^k ↑(CommRingCat.Kaehler
   have := isScalarTower gR φ ψ h
   revert ν y
   intro (ν : ⋀[A]^k Ω[A⁄R]) (y : ⋀[B]^b Ω[B⁄R])
-  change exteriorPower.wedgeMul k b (mapExteriorPower R A B k ν) y ∈
+  change exteriorPower.wedgeMul k b (KaehlerDifferential.mapExteriorPower R A B k ν) y ∈
     exteriorPower.wedgeStep (mapBaseChange R A B) k (k + b)
   have hw := exteriorPower.wedgeLeftMul_mem_wedgeStep (mapBaseChange R A B)
     (rfl : k + b = k + b) le_rfl (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) B k (1 ⊗ₜ ν)) y
@@ -226,9 +226,9 @@ def gradedTensor (k : ℕ) :
       map_smul' := fun a m => (heM a m).trans
         (algebraMap_smul B a (show ⋀[B]^b Ω[B⁄A] from eM m)) }
   let e0 : M ≃ₗ[A] exteriorPower.wedgeZeroGraded (mapBaseChange R A B) b :=
-    eA.trans ((wedgeZeroGradedEquiv R A B b).restrictScalars A).symm
+    eA.trans ((KaehlerDifferential.wedgeZeroGradedEquiv R A B b).restrictScalars A).symm
   ((LinearEquiv.lTensor _ e0).trans (LinearEquiv.ofBijective
-    (gradedMulSigned R A B (k := k) (m := b) rfl) (gradedMulSigned_bijective R A B rfl))).toAddEquiv
+    (KaehlerDifferential.gradedMulSigned R A B (k := k) (m := b) rfl) (KaehlerDifferential.gradedMulSigned_bijective R A B rfl))).toAddEquiv
 
 set_option maxRecDepth 8000 in
 /-- `gradedTensor` sends `ν ⊗ m` to `(-1)^{kb} [ν ∧ y]` for any `y ∈ ⋀^b Ω[B⁄R]` whose
@@ -247,16 +247,16 @@ theorem gradedTensor_tmul (k : ℕ) (ν : ⋀[A]^k ↑(CommRingCat.KaehlerDiffer
   have : Algebra.FormallySmooth A B := hsm
   revert hy y m ν
   intro (ν : ⋀[A]^k Ω[A⁄R]) m (y : ⋀[B]^b Ω[B⁄R]) hy
-  have h0 : ((wedgeZeroGradedEquiv R A B b).restrictScalars A).symm (eM m) =
+  have h0 : ((KaehlerDifferential.wedgeZeroGradedEquiv R A B b).restrictScalars A).symm (eM m) =
       Submodule.Quotient.mk y :=
     (LinearEquiv.symm_apply_eq _).2 hy.symm
-  change gradedMulSigned R A B (k := k) (m := b) rfl
-      (ν ⊗ₜ ((wedgeZeroGradedEquiv R A B b).restrictScalars A).symm (eM m)) =
+  change KaehlerDifferential.gradedMulSigned R A B (k := k) (m := b) rfl
+      (ν ⊗ₜ ((KaehlerDifferential.wedgeZeroGradedEquiv R A B b).restrictScalars A).symm (eM m)) =
     ((-1 : ℤ) ^ (k * b)) • (Submodule.Quotient.mk
-      ⟨exteriorPower.wedgeMul k b (mapExteriorPower R A B k ν) y,
+      ⟨exteriorPower.wedgeMul k b (KaehlerDifferential.mapExteriorPower R A B k ν) y,
         wedgeMul_formsMap_mem gR φ ψ h k b ν y⟩ :
           exteriorPower.wedgeGraded (mapBaseChange R A B) k (k + b))
-  rw [h0, gradedMulSigned, LinearMap.smul_apply, gradedMul_tmul,
+  rw [h0, KaehlerDifferential.gradedMulSigned, LinearMap.smul_apply, KaehlerDifferential.gradedMul_tmul,
     exteriorPower.gradedLeftMul_tmul_mk, neg_one_pow_smul_eq_zsmul]
   congr 2
   exact Subtype.ext (wedgeLeftMul_tensorBaseChange_one_tmul R A B ν y)
@@ -282,15 +282,15 @@ theorem map_map_restrict (ω : Ω[B⁄R]) :
 
 /-- Restriction of forms commutes with the projection `⋀ Ω[-⁄R] ⟶ ⋀ Ω[-⁄A]`. -/
 theorem map_mapExteriorPower_restrict (n : ℕ) (y : ⋀[B]^n Ω[B⁄R]) :
-    exteriorPower.map n (map R A B' B') (mapExteriorPower R B B' n y) =
-      mapExteriorPower A B B' n (exteriorPower.map n (map R A B B) y) := by
+    exteriorPower.map n (map R A B' B') (KaehlerDifferential.mapExteriorPower R B B' n y) =
+      KaehlerDifferential.mapExteriorPower A B B' n (exteriorPower.map n (map R A B B) y) := by
   have hy : y ∈ Submodule.span B (Set.range (exteriorPower.ιMulti B n)) := by
     rw [exteriorPower.ιMulti_span]; trivial
   induction hy using Submodule.span_induction with
   | mem _ hx =>
     obtain ⟨v, rfl⟩ := hx
-    rw [mapExteriorPower_ιMulti, exteriorPower.map_apply_ιMulti, exteriorPower.map_apply_ιMulti,
-      mapExteriorPower_ιMulti]
+    rw [KaehlerDifferential.mapExteriorPower_ιMulti, exteriorPower.map_apply_ιMulti, exteriorPower.map_apply_ιMulti,
+      KaehlerDifferential.mapExteriorPower_ιMulti]
     congr 1
     funext i
     exact map_map_restrict R A B B' (v i)
@@ -345,7 +345,7 @@ theorem formsMap_wedgeMul (p q : ℕ) (x : ⋀[B]^p ↑(CommRingCat.KaehlerDiffe
   have := isScalarTower φ ρ φ' hφ
   revert x y
   intro (x : ⋀[B]^p Ω[B⁄R]) (y : ⋀[B]^q Ω[B⁄R])
-  exact mapExteriorPower_wedgeMul R B B' p q x y
+  exact KaehlerDifferential.mapExteriorPower_wedgeMul R B B' p q x y
 
 include h h' hφ in
 /-- Restricting a form pulled back from `A` along `B ⟶ B'` is pulling it back to `B'`. -/
@@ -365,7 +365,7 @@ theorem formsMap_formsMap (k : ℕ) (ν : ⋀[A]^k ↑(CommRingCat.KaehlerDiffer
   have := isScalarTower φ ρ φ' hφ
   revert ν
   intro (ν : ⋀[A]^k Ω[A⁄R])
-  exact LinearMap.congr_fun (mapExteriorPower_comp R A B B' k) ν
+  exact LinearMap.congr_fun (KaehlerDifferential.mapExteriorPower_comp R A B B' k) ν
 
 end Map
 
@@ -377,7 +377,7 @@ def gradedQuotD (k n : ℕ) (q : gradedQuot gR φ ψ h k n) : gradedQuot gR φ �
   letI := φ.hom.toAlgebra
   letI := ψ.hom.toAlgebra
   haveI := isScalarTower gR φ ψ h
-  gradedD R A B k n q
+  KaehlerDifferential.gradedD R A B k n q
 
 /-- The differential of the graded pieces sends the class of `x` to the class of `dForms ψ n x`. -/
 theorem gradedQuotD_mk (k n : ℕ) (x : step gR φ ψ h k n) :
@@ -390,7 +390,7 @@ theorem gradedQuotD_mk (k n : ℕ) (x : step gR φ ψ h k n) :
   rcases x with ⟨x, hx⟩
   revert x
   intro (x : ⋀[B]^n Ω[B⁄R]) hx
-  change Submodule.Quotient.mk (stepD R A B k n ⟨x, hx⟩) = _
+  change Submodule.Quotient.mk (KaehlerDifferential.stepD R A B k n ⟨x, hx⟩) = _
   congr 1
   exact Subtype.ext (dForms_eq ψ n x).symm
 
@@ -401,7 +401,7 @@ theorem gradedQuotD_zsmul (k n : ℕ) (e : ℤ) (q : gradedQuot gR φ ψ h k n) 
   let := φ.hom.toAlgebra
   let := ψ.hom.toAlgebra
   have := isScalarTower gR φ ψ h
-  exact map_zsmul (gradedD R A B k n) e q
+  exact map_zsmul (KaehlerDifferential.gradedD R A B k n) e q
 
 variable {B' : CommRingCat.{u}} (φ' : A ⟶ B') (ψ' : R ⟶ B') (h' : gR ≫ φ' = ψ') (ρ : B ⟶ B')
   (hφ : φ ≫ ρ = φ') (hψ : ψ ≫ ρ = ψ')
@@ -442,7 +442,7 @@ theorem formsProj_dForms (n : ℕ) (y : ⋀[B]^n ↑(CommRingCat.KaehlerDifferen
   revert y
   intro (y : ⋀[B]^n Ω[B⁄R])
   refine (congrArg (exteriorPower.map (n + 1) (map R A B B)) (dForms_eq ψ n y)).trans ?_
-  refine (map_exteriorPower_deRhamDifferential R A B n y).trans ?_
+  refine (KaehlerDifferential.map_exteriorPower_deRhamDifferential R A B n y).trans ?_
   exact (dForms_eq φ n _).symm
 
 /-- **The differential of `gr^k` on a product with a form from `A`**:
@@ -462,11 +462,11 @@ theorem gradedQuotD_mk_wedgeMul (k b : ℕ) (ν : ⋀[A]^k ↑(CommRingCat.Kaehl
   have hd := dForms_eq ψ b y
   revert ν y
   intro (ν : ⋀[A]^k Ω[A⁄R]) (y : ⋀[B]^b Ω[B⁄R]) hd
-  refine (gradedD_mk_wedgeMul R A B ν y (wedgeMul_formsMap_mem gR φ ψ h k b ν y)
+  refine (KaehlerDifferential.gradedD_mk_wedgeMul R A B ν y (wedgeMul_formsMap_mem gR φ ψ h k b ν y)
     (hd ▸ wedgeMul_formsMap_mem gR φ ψ h k (b + 1) ν (dForms ψ b y))).trans ?_
   rw [neg_one_pow_smul_eq_zsmul]
   congr 2
-  exact Subtype.ext (congrArg (exteriorPower.wedgeMul k (b + 1) (mapExteriorPower R A B k ν))
+  exact Subtype.ext (congrArg (exteriorPower.wedgeMul k (b + 1) (KaehlerDifferential.mapExteriorPower R A B k ν))
     hd.symm)
 
 
@@ -531,7 +531,7 @@ theorem gradedTensor_d (k : ℕ) (z : ⋀[A]^k ↑(CommRingCat.KaehlerDifferenti
     let := φ.hom.toAlgebra
     let := ψ.hom.toAlgebra
     have := isScalarTower gR φ ψ h
-    exact (map_add (gradedD R A B k (k + b)) _ _).symm
+    exact (map_add (KaehlerDifferential.gradedD R A B k (k + b)) _ _).symm
   | tmul ν m =>
     obtain ⟨y, hy⟩ := formsProj_surjective gR φ ψ h b (eM m)
     have hy' : formsProj gR φ ψ h (b + 1) (dForms ψ b y) = eM'' (dM m) := by

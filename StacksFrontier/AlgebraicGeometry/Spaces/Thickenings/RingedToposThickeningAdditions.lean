@@ -18,16 +18,18 @@ kept in a separate module so that the base file is unchanged.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z Z' : AlgebraicSpaces B S hS}
 
 /-- **The direct image of the morphism of small étale topoi of a surjective closed immersion is
@@ -45,7 +47,7 @@ implementation notes. -/
 theorem isEquivalence_pushforward_smallEtaleRingedToposHom (i : Z ⟶ Z')
     (hci : IsClosedImmersion B S hS i.hom)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf i.hom) :
     (smallEtaleRingedToposHom B S hS i).toToposHom.pushforward.IsEquivalence := by
   let _ := (smallBaseChange_isMorphismOfSites B S hS i hci.rep).toIsContinuous
@@ -60,3 +62,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

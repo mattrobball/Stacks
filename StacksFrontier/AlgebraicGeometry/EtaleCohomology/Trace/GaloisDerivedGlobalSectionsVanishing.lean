@@ -67,7 +67,7 @@ local instance (priority := 3000) preservesFiniteColimits_galoisModulesUnderlyin
     (K ≃ₐ[k] K)
 
 variable (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) [IsCurve k f] (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] (kbar : Type u) [Field kbar] [Algebra k kbar]
   [IsAlgClosed kbar] [Algebra.IsSeparable k kbar]
   [QuasiCompact (Over.mk f).hom] [QuasiSeparated (Over.mk f).hom]
 
@@ -75,18 +75,18 @@ variable (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] {X : Scheme.{u
 `Γ^Gal(X_k̄, -)` on a curve vanish above degree `2`. -/
 theorem isZero_rightDerivedPlus_galoisGlobalSections_of_two_lt (F : EtaleModules.{u, 0} Λ X)
     (q : ℤ) (hq : 2 < q) :
-    IsZero (((galoisGlobalSections Λ (Over.mk f) kbar).rightDerivedPlus q).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (galoisGlobalSections Λ (Over.mk f) kbar) q)).obj F) := by
   have hU : IsZero ((Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
       (kbar ≃ₐ[k] kbar)).obj
-        (((galoisGlobalSections Λ (Over.mk f) kbar).rightDerivedPlus q).obj F)) := by
-    refine IsZero.of_iso ?_ ((((Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
-        (kbar ≃ₐ[k] kbar)).mapDerivedCategoryPlusHomologyNatIso q).app _).symm ≪≫
+        (((CategoryTheory.Functor.rightDerivedPlus (galoisGlobalSections Λ (Over.mk f) kbar) q)).obj F)) := by
+    refine IsZero.of_iso ?_ ((((CategoryTheory.Functor.mapDerivedCategoryPlusHomologyNatIso (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
+        (kbar ≃ₐ[k] kbar)) q)).app _).symm ≪≫
       (DerivedCategory.Plus.homologyFunctor _ q).mapIso
         (((galoisDerivedGlobalSectionsForgetIso Λ (Over.mk f) kbar).app _) ≪≫
           (etaleModuleGlobalSections.{u, 0} Λ
             (fieldBaseChange (Over.mk f) kbar)).rightDerivedFunctorPlus.mapIso
-            (((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk f)
-              kbar)).singleFunctorCompMapDerivedCategoryPlusIso).app F)))
+            (((CategoryTheory.Functor.singleFunctorCompMapDerivedCategoryPlusIso (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk f)
+              kbar)))).app F)))
     obtain ⟨n, rfl⟩ : ∃ n : ℕ, (n : ℤ) = q := ⟨q.toNat, Int.toNat_of_nonneg (by omega)⟩
     exact (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff _ rfl _).2
       (isZero_rightDerived_fieldBaseChange_of_two_lt Λ f kbar inferInstance _ (by omega))
@@ -104,7 +104,7 @@ theorem isZero_homology_galoisDerivedGlobalSections_single (F : EtaleModules.{u,
       ((galoisDerivedGlobalSections Λ (Over.mk f) kbar).obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj F)))) := by
   rcases hq with hq | hq
-  · exact (galoisGlobalSections Λ (Over.mk f) kbar).isZero_rightDerivedPlus_of_neg F q hq
+  · exact (CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg (galoisGlobalSections Λ (Over.mk f) kbar) F q hq)
   · exact isZero_rightDerivedPlus_galoisGlobalSections_of_two_lt Λ f kbar F q hq
 
 /-- **`Hᵠ(X_k̄, -)` with its Galois action, forgetting the action, is
@@ -112,21 +112,21 @@ theorem isZero_homology_galoisDerivedGlobalSections_single (F : EtaleModules.{u,
 naturally: the comparison `Stacks.EtaleCohomology.galoisDerivedGlobalSectionsForgetIso` read on
 cohomology of complexes concentrated in degree `0`. -/
 def galoisRightDerivedPlusForgetIso (q : ℤ) :
-    (galoisGlobalSections Λ (Over.mk f) kbar).rightDerivedPlus q ⋙
+    (CategoryTheory.Functor.rightDerivedPlus (galoisGlobalSections Λ (Over.mk f) kbar) q) ⋙
         (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ (kbar ≃ₐ[k] kbar)) ≅
       (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk f) kbar)) ⋙
-        (etaleModuleGlobalSections.{u, 0} Λ
-          (fieldBaseChange (Over.mk f) kbar)).rightDerivedPlus q :=
+        (CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
+          (fieldBaseChange (Over.mk f) kbar)) q) :=
   Functor.isoWhiskerLeft (DerivedCategory.Plus.singleFunctor _ 0 ⋙
       (galoisGlobalSections Λ (Over.mk f) kbar).rightDerivedFunctorPlus)
-      ((Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
-        (kbar ≃ₐ[k] kbar)).mapDerivedCategoryPlusHomologyNatIso q).symm ≪≫
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusHomologyNatIso (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
+        (kbar ≃ₐ[k] kbar)) q)).symm ≪≫
     Functor.isoWhiskerRight (Functor.isoWhiskerLeft (DerivedCategory.Plus.singleFunctor _ 0)
       (galoisDerivedGlobalSectionsForgetIso Λ (Over.mk f) kbar))
       (DerivedCategory.Plus.homologyFunctor _ q) ≪≫
     Functor.isoWhiskerRight (Functor.isoWhiskerRight
-      (etaleModuleInverseImage.{u, 0} Λ
-        (fieldBaseChangeProj (Over.mk f) kbar)).singleFunctorCompMapDerivedCategoryPlusIso
+      (CategoryTheory.Functor.singleFunctorCompMapDerivedCategoryPlusIso (etaleModuleInverseImage.{u, 0} Λ
+        (fieldBaseChangeProj (Over.mk f) kbar)))
       (etaleModuleGlobalSections.{u, 0} Λ
         (fieldBaseChange (Over.mk f) kbar)).rightDerivedFunctorPlus)
       (DerivedCategory.Plus.homologyFunctor _ q)

@@ -30,9 +30,11 @@ is `AlgebraicGeometry.BaseChangeStalk.pullback_stalk_isLocalization`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -40,16 +42,17 @@ universe u
 intertwines the two canonical maps from the ground field into the local rings. -/
 public lemma stalkMap_spec_comp_algebraMap
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    (y : Spec (.of K)) (z : Spec (.of k))
-    (h : z = Spec.map (CommRingCat.ofHom (algebraMap k K)) y) :
-    let : Algebra k ((Spec (.of k)).presheaf.stalk z) := StructureSheaf.stalkAlgebra k z
-    let : Algebra K ((Spec (.of K)).presheaf.stalk y) := StructureSheaf.stalkAlgebra K y
-    (((eqToHom (congrArg (Spec (.of k)).presheaf.stalk h)) ≫
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))).stalkMap y).hom).comp
-        (algebraMap k ((Spec (.of k)).presheaf.stalk z)) =
-      (algebraMap K ((Spec (.of K)).presheaf.stalk y)).comp (algebraMap k K) := by
+    (y : AlgebraicGeometry.Spec (.of K)) (z : AlgebraicGeometry.Spec (.of k))
+    (h : z = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) y) :
+    let : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk z) := AlgebraicGeometry.StructureSheaf.stalkAlgebra k z
+    let : Algebra K ((AlgebraicGeometry.Spec (.of K)).presheaf.stalk y) := AlgebraicGeometry.StructureSheaf.stalkAlgebra K y
+    (((eqToHom (congrArg (AlgebraicGeometry.Spec (.of k)).presheaf.stalk h)) ≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))).stalkMap y).hom).comp
+        (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk z)) =
+      (algebraMap K ((AlgebraicGeometry.Spec (.of K)).presheaf.stalk y)).comp (algebraMap k K) := by
   subst z
   ext a
-  exact stalkMap_toStalk_apply (CommRingCat.ofHom (algebraMap k K)) y a
+  exact AlgebraicGeometry.stalkMap_toStalk_apply (CommRingCat.ofHom (algebraMap k K)) y a
 
 end AlgebraicGeometry
+end Stacks

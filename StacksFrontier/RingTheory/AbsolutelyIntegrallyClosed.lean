@@ -52,6 +52,7 @@ empty product.
 * [Stacks: Tag 0DCK](https://stacks.math.columbia.edu/tag/0DCK)
 -/
 
+namespace Stacks
 open Polynomial
 
 /-- **Stacks 0DCL.**
@@ -142,7 +143,7 @@ theorem isAbsolutelyIntegrallyClosed_iff_fin_prod (A : Type*) [CommRing A] :
       ∀ f : A[X], f.Monic → ∃ (d : ℕ) (a : Fin d → A), f = ∏ i, (X - C (a i)) := by
   refine ⟨fun h f hf => ?_, fun h f hf => ?_⟩
   · obtain ⟨s, hs⟩ := h f hf
-    obtain ⟨d, a, ha⟩ := exists_fin_prod_eq_multiset_prod_X_sub_C s
+    obtain ⟨d, a, ha⟩ := Polynomial.exists_fin_prod_eq_multiset_prod_X_sub_C s
     exact ⟨d, a, hs.trans ha⟩
   · obtain ⟨d, a, ha⟩ := h f hf
     refine ⟨(List.ofFn a : Multiset A), ?_⟩
@@ -269,3 +270,4 @@ theorem isAbsolutelyIntegrallyClosed_iff_isAlgClosed_fractionRing
   exact ⟨isAbsolutelyIntegrallyClosed_localization A (nonZeroDivisors A) K,
     fun h => isAbsolutelyIntegrallyClosed_of_localization A K (nonZeroDivisors A) le_rfl h
       inferInstance⟩
+end Stacks

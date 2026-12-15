@@ -166,7 +166,7 @@ abbrev punctIso (a : ℕ) :=
 
 /-- **The frame coordinates of the `a`-forms over `W₀`.** -/
 def punctCoord (a : ℕ) :
-    Γ(Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ),
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ),
       punctured R m n) →+ (FrameIndex m n a →₀ R) where
   toFun ω := frameCoord R a (formsFrame (punctPhi R m n) (punctLam R m n hn)
     (punctLam_punctPhi R m n hn) a ((punctIso R m n hn a).hom ω))
@@ -174,7 +174,7 @@ def punctCoord (a : ℕ) :
   map_add' x y := by simp
 
 /-- The frame coordinates over `W₀` of a form are the coordinates of its frame expansion. -/
-theorem punctCoord_apply (a : ℕ) (ω : Γ(Scheme.Hom.relativeDifferentialForms
+theorem punctCoord_apply (a : ℕ) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
       (coordinateBlowupToBase R m n) (a : ℤ), punctured R m n)) :
     punctCoord R m n hn a ω = frameCoord R a (formsFrame (punctPhi R m n) (punctLam R m n hn)
       (punctLam_punctPhi R m n hn) a ((punctIso R m n hn a).hom ω)) := rfl
@@ -192,7 +192,7 @@ theorem punctCoord_smul_gen (a : ℕ) (c : Γ(coordinateBlowup R m n, punctured 
 /-- The frame coordinates of the restriction to `W₀` of a generator over an open `V ⊇ W₀`. -/
 theorem punctCoord_res_smul_gen {V : (coordinateBlowup R m n).Opens} (h : punctured R m n ≤ V)
     (a : ℕ) (c : Γ(coordinateBlowup R m n, V)) (g : Fin a → Γ(coordinateBlowup R m n, V)) :
-    punctCoord R m n hn a ((Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n)
+    punctCoord R m n hn a ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n)
         (a : ℤ)).presheaf.map (homOfLE h).op (c • FormsGenerators.gen _ V g)) =
       frameCoord R a (lamOf R m n hn h c • exteriorPower.ιMulti (Lau R m n) a fun i =>
         frameD (lamOf R m n hn h (g i))) := by
@@ -375,7 +375,7 @@ theorem punctCoord_injective (a : ℕ) : Function.Injective (punctCoord R m n hn
 
 section Kernel
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {Y : Scheme.{u}} {M N : Y.Modules} (g : M ⟶ N) (V : Y.Opens)
 
@@ -424,9 +424,9 @@ theorem isRegular_of_isUnit_lamOf {p : ℕ} (x : Fin (p + 1) → Fin n)
 
 /-- **A form over an intersection of charts vanishing on `W₀` vanishes.** -/
 theorem res_punctured_forms_injective {p : ℕ} (x : Fin (p + 1) → Fin n) (a : ℕ) :
-    Function.Injective ((Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n)
+    Function.Injective ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n)
       (a : ℤ)).presheaf.map (homOfLE (punctured_le_tupleOpen R m n hn x)).op) := by
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms (coordinateBlowupToBase R m n) a
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (coordinateBlowupToBase R m n) a
   set U := (tupleOpen R m n x).val
   set gU := tupleFn R m n x (coordProd R m n)
   refine (injective_iff_map_eq_zero _).2 fun s hs ↦ ?_
@@ -436,13 +436,13 @@ theorem res_punctured_forms_injective {p : ℕ} (x : Fin (p + 1) → Fin n) (a :
     have := hy.2
     rw [Scheme.basicOpen_res] at this
     exact this.2
-  have hz : (Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n)
+  have hz : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n)
         (a : ℤ)).presheaf.map
       (homOfLE (inf_le_left : U ⊓ (coordinateBlowup R m n).basicOpen gU ≤ U)).op s = 0 := by
     rw [show homOfLE (inf_le_left : U ⊓ (coordinateBlowup R m n).basicOpen gU ≤ U) =
       homOfLE hle ≫ homOfLE (punctured_le_tupleOpen R m n hn x) from rfl, op_comp,
       Functor.map_comp, ConcreteCategory.comp_apply, hs, map_zero]
-  obtain ⟨k, hk⟩ := Scheme.Modules.exists_pow_smul_res_eq_zero_of_isCompact _ gU U
+  obtain ⟨k, hk⟩ := AlgebraicGeometry.Scheme.Modules.exists_pow_smul_res_eq_zero_of_isCompact _ gU U
     (tupleOpen R m n x).property.isCompact le_rfl s hz
   have hid : (coordinateBlowup R m n).presheaf.map (homOfLE (le_refl U)).op gU = gU := by simp
   rw [hid] at hk
@@ -482,9 +482,9 @@ abbrev tupleIso (a : ℕ) :=
     (isAffineOpen_tupleOpen R m n x) (isAffineOpen_top _) le_top a
 
 /-- **Restriction to `W₀`, in frame coordinates.** -/
-theorem punctCoord_res (a : ℕ) (ω : Γ(Scheme.Hom.relativeDifferentialForms
+theorem punctCoord_res (a : ℕ) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
       (coordinateBlowupToBase R m n) (a : ℤ), (tupleOpen R m n x).val)) :
-    punctCoord R m n hn a ((Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n)
+    punctCoord R m n hn a ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n)
         (a : ℤ)).presheaf.map (homOfLE (punctured_le_tupleOpen R m n hn x)).op ω) =
       frameCoord R a (formsFrame (tuplePhi R m n x) (tupleLam R m n hn x)
         (tupleLam_tuplePhi R m n hn x) a ((tupleIso R m n x a).hom ω)) := by
@@ -499,10 +499,10 @@ theorem punctCoord_res (a : ℕ) (ω : Γ(Scheme.Hom.relativeDifferentialForms
         (tupleLam R m n hn x) (tupleLam_tuplePhi R m n hn x) c g).symm)
 
 /-- **The frame coordinates of a form over an intersection of charts are allowed.** -/
-theorem frameAllowed_punctCoord_res (a : ℕ) (ω : Γ(Scheme.Hom.relativeDifferentialForms
+theorem frameAllowed_punctCoord_res (a : ℕ) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
       (coordinateBlowupToBase R m n) (a : ℤ), (tupleOpen R m n x).val))
     (e : FrameIndex m n a)
-    (he : e ∈ (punctCoord R m n hn a ((Scheme.Hom.relativeDifferentialForms
+    (he : e ∈ (punctCoord R m n hn a ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
       (coordinateBlowupToBase R m n) (a : ℤ)).presheaf.map
         (homOfLE (punctured_le_tupleOpen R m n hn x)).op ω)).support) :
     FrameAllowed (Set.range (ULift.up.{u} ∘ x)) e := by
@@ -552,16 +552,16 @@ abbrev exceptionalIso (a : ℕ) :=
     (isAffineOpen_exceptionalTuple R m n x) (isAffineOpen_top _) le_top a
 
 /-- The restriction of a form over an intersection of charts to the exceptional divisor. -/
-def toExceptional (a : ℕ) (ω : Γ(Scheme.Hom.relativeDifferentialForms
+def toExceptional (a : ℕ) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
       (coordinateBlowupToBase R m n) (a : ℤ), (tupleOpen R m n x).val)) :
-    Γ(Scheme.Hom.relativeDifferentialForms
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
       (coordinateExceptionalι R m n ≫ coordinateBlowupToBase R m n) (a : ℤ),
         (coordinateExceptionalι R m n) ⁻¹ᵁ (tupleOpen R m n x).val) :=
-  (Scheme.Hom.formsDirectImageComparison (coordinateExceptionalι R m n)
+  (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (coordinateExceptionalι R m n)
     (coordinateBlowupToBase R m n) (a : ℤ)).app (tupleOpen R m n x).val ω
 
 /-- Restriction of forms to `E` is additive. -/
-theorem toExceptional_add (a : ℕ) (ω ω' : Γ(Scheme.Hom.relativeDifferentialForms
+theorem toExceptional_add (a : ℕ) (ω ω' : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
       (coordinateBlowupToBase R m n) (a : ℤ), (tupleOpen R m n x).val)) :
     toExceptional R m n x a (ω + ω') = toExceptional R m n x a ω + toExceptional R m n x a ω' :=
   map_add _ ω ω'
@@ -579,7 +579,7 @@ theorem toExceptional_smul_gen (a : ℕ) (c : Γ(coordinateBlowup R m n, (tupleO
 
 /-- The frame coordinates of the forms of `E` over an intersection of charts. -/
 def exceptionalCoord (a : ℕ) :
-    Γ(Scheme.Hom.relativeDifferentialForms
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
       (coordinateExceptionalι R m n ≫ coordinateBlowupToBase R m n) (a : ℤ),
         (coordinateExceptionalι R m n) ⁻¹ᵁ (tupleOpen R m n x).val) →+ (FrameIndex m n a →₀ R) where
   toFun ω := frameCoord R a (formsFrame (exceptionalPhi R m n x)
@@ -590,7 +590,7 @@ def exceptionalCoord (a : ℕ) :
 
 /-- The frame coordinates of the forms over an intersection of charts. -/
 def tupleFrameCoord (a : ℕ) :
-    Γ(Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ),
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ),
       (tupleOpen R m n x).val) →+ (FrameIndex m n a →₀ R) where
   toFun ω := frameCoord R a (formsFrame (tuplePhi R m n x) (tupleLam R m n hn x)
         (tupleLam_tuplePhi R m n hn x) a ((tupleIso R m n x a).hom ω))
@@ -598,7 +598,7 @@ def tupleFrameCoord (a : ℕ) :
   map_add' _ _ := by simp
 
 /-- **Restriction of forms to `E`, in frame coordinates, is the weight-zero part.** -/
-theorem exceptionalCoord_toExceptional (a : ℕ) (ω : Γ(Scheme.Hom.relativeDifferentialForms
+theorem exceptionalCoord_toExceptional (a : ℕ) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
       (coordinateBlowupToBase R m n) (a : ℤ), (tupleOpen R m n x).val)) :
     exceptionalCoord R m n hn x a (toExceptional R m n x a ω) =
       (tupleFrameCoord R m n hn x a ω).filter (fun e => yDegree m n e.2 = 0) := by
@@ -629,9 +629,9 @@ theorem exceptionalCoord_toExceptional (a : ℕ) (ω : Γ(Scheme.Hom.relativeDif
 
 /-- The frame coordinates over `W₀` of the restriction of a form over an intersection of charts
 are its frame coordinates `tupleFrameCoord`. -/
-theorem punctCoord_res_eq (a : ℕ) (ω : Γ(Scheme.Hom.relativeDifferentialForms
+theorem punctCoord_res_eq (a : ℕ) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
       (coordinateBlowupToBase R m n) (a : ℤ), (tupleOpen R m n x).val)) :
-    punctCoord R m n hn a ((Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n)
+    punctCoord R m n hn a ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n)
         (a : ℤ)).presheaf.map (homOfLE (punctured_le_tupleOpen R m n hn x)).op ω) =
       tupleFrameCoord R m n hn x a ω :=
   punctCoord_res R m n hn x a ω
@@ -672,24 +672,24 @@ variable (a : ℕ)
 
 /-- **The sheaf `K = ker(Ω^a_{L/S} ⟶ j_*Ω^a_{E/S})` of `a`-forms vanishing on `E`.** -/
 def formsKer : (coordinateBlowup R m n).Modules :=
-  CategoryTheory.Limits.kernel (Scheme.Hom.formsDirectImageComparison
+  CategoryTheory.Limits.kernel (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison
     (coordinateExceptionalι R m n) (coordinateBlowupToBase R m n) (a : ℤ))
 
 /-- The inclusion `K ⟶ Ω^a_{L/S}`. -/
 def formsKerι : formsKer R m n a ⟶
-    Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ) :=
-  CategoryTheory.Limits.kernel.ι (Scheme.Hom.formsDirectImageComparison
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ) :=
+  CategoryTheory.Limits.kernel.ι (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison
     (coordinateExceptionalι R m n) (coordinateBlowupToBase R m n) (a : ℤ))
 
 /-- The sheaf `K` of forms vanishing on `E` is quasi-coherent. -/
 instance isQuasicoherent_formsKer : (formsKer R m n a).IsQuasicoherent := by
   unfold formsKer
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms (coordinateBlowupToBase R m n) a
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (coordinateBlowupToBase R m n) a
   have := AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_pushforward
     (coordinateExceptionalι R m n)
-    (Scheme.Hom.relativeDifferentialForms
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
       (coordinateExceptionalι R m n ≫ coordinateBlowupToBase R m n) (a : ℤ))
-    (Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a)
+    (AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a)
   infer_instance
 
 /-- The frame coordinates of a section of `K` over `W₀`. -/
@@ -700,7 +700,7 @@ def kerVal : Γ(formsKer R m n a, punctured R m n) →+ (FrameIndex m n a →₀
 
 /-- The form underlying a section of `K` restricts to zero on `E`. -/
 theorem formsKerι_app_eq_zero (U : (coordinateBlowup R m n).Opens) (s : Γ(formsKer R m n a, U)) :
-    (Scheme.Hom.formsDirectImageComparison (coordinateExceptionalι R m n)
+    (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (coordinateExceptionalι R m n)
       (coordinateBlowupToBase R m n) (a : ℤ)).app U ((formsKerι R m n a).app U s) = 0 := by
   unfold formsKerι formsKer at *
   exact app_kernel_ι_app _ _ s
@@ -708,14 +708,14 @@ theorem formsKerι_app_eq_zero (U : (coordinateBlowup R m n).Opens) (s : Γ(form
 /-- On sections, the inclusion `K ⟶ Ω^a_{L/S}` is the kernel inclusion. -/
 theorem formsKerι_app (U : (coordinateBlowup R m n).Opens) (s : Γ(formsKer R m n a, U)) :
     (formsKerι R m n a).app U s = (CategoryTheory.Limits.kernel.ι
-      (Scheme.Hom.formsDirectImageComparison (coordinateExceptionalι R m n)
+      (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (coordinateExceptionalι R m n)
         (coordinateBlowupToBase R m n) (a : ℤ))).app U s := rfl
 
 /-- A section of `K` over `W₀` is determined by its frame coordinates. -/
 theorem kerVal_injective : Function.Injective (kerVal R m n hn a) :=
   show Function.Injective fun t ↦ punctCoord R m n hn a
     ((formsKerι R m n a).app (punctured R m n) t) from (punctCoord_injective R m n hn a).comp
-    (Stacks.Algebraization.kernel_ι_app_injective (Scheme.Hom.formsDirectImageComparison
+    (Stacks.Algebraization.kernel_ι_app_injective (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison
       (coordinateExceptionalι R m n) (coordinateBlowupToBase R m n) (a : ℤ)) (punctured R m n))
 
 /-- The allowed frame coordinates of the forms vanishing on `E`: nonnegative in the `x`'s and of
@@ -755,7 +755,7 @@ theorem kerVal_apply (t : Γ(formsKer R m n a, punctured R m n)) :
 /-- The inclusion `K ⟶ Ω^a_{L/S}` commutes with restriction to `W₀`. -/
 theorem formsKerι_res (s : Γ(formsKer R m n a, (tupleOpen R m n x).val)) :
     (formsKerι R m n a).app (punctured R m n) (kerRes R m n hn a x s) =
-      (Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ)).presheaf.map
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ)).presheaf.map
         (homOfLE (punctured_le_tupleOpen R m n hn x)).op
           ((formsKerι R m n a).app (tupleOpen R m n x).val s) := by
   have h := ConcreteCategory.congr_hom ((formsKerι R m n a).mapPresheaf.naturality
@@ -775,7 +775,7 @@ theorem kerVal_kerRes_mem (s : Γ(formsKer R m n a, (tupleOpen R m n x).val)) :
       Stacks.CechFinsupp.supported (kerOk m n a) frameNeed (Set.range (ULift.up.{u} ∘ x)) := by
   rw [Stacks.CechFinsupp.mem_supported]
   intro e he
-  have he' : e ∈ (punctCoord R m n hn a ((Scheme.Hom.relativeDifferentialForms
+  have he' : e ∈ (punctCoord R m n hn a ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
       (coordinateBlowupToBase R m n) (a : ℤ)).presheaf.map
         (homOfLE (punctured_le_tupleOpen R m n hn x)).op
           ((formsKerι R m n a).app (tupleOpen R m n x).val s))).support := by
@@ -823,7 +823,7 @@ theorem exists_kerVal_kerRes_eq (gf : FrameIndex m n a →₀ R)
       rw [hcz, map_mul, hc'', tupleLam_tupleGen]
     · exact Or.inr ⟨i, hinj (by rw [hgz, hi, tupleLam_tupleGen])⟩
   obtain ⟨s0, hs0⟩ := Stacks.Algebraization.exists_kernel_section
-    (Scheme.Hom.formsDirectImageComparison
+    (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison
       (coordinateExceptionalι R m n) (coordinateBlowupToBase R m n) (a : ℤ)) (tupleOpen R m n x).val
     (cz • FormsGenerators.gen (coordinateBlowupToBase R m n) _ gz)
     (toExceptional_eq_zero R m n x a cz gz hvan')
@@ -930,7 +930,7 @@ theorem kerRes_injective {p : ℕ} (x : Fin (p + 1) → Fin n) :
   have h1 := formsKerι_res R m n hn a x s
   rw [hs, map_zero] at h1
   have h2 := res_punctured_forms_injective R m n hn x a (h1.symm.trans (map_zero _).symm)
-  exact Stacks.Algebraization.kernel_ι_app_injective (Scheme.Hom.formsDirectImageComparison
+  exact Stacks.Algebraization.kernel_ι_app_injective (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison
     (coordinateExceptionalι R m n) (coordinateBlowupToBase R m n) (a : ℤ)) _
     (h2.trans (map_zero _).symm)
 

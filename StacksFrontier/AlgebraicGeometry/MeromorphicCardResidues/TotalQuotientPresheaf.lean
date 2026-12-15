@@ -71,10 +71,10 @@ Stacks Tag 0EMF asserts this only for `U` affine, which is its part (5). -/
 theorem isLocalization_totalQuotientSheaf_obj_of_isSheaf
     (h : Presheaf.IsSheaf (Opens.grothendieckTopology X)
       X.presheaf.totalQuotientPresheaf) (U : X.Opens) :
-    letI : Algebra Γ(X, U) (X.totalQuotientSheaf.presheaf.obj (op U)) :=
-      (X.toTotalQuotientSheaf.hom.app (op U)).hom.toAlgebra
+    letI : Algebra Γ(X, U) ((Scheme.totalQuotientSheaf X).presheaf.obj (op U)) :=
+      ((Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom.toAlgebra
     IsLocalization (germNonZeroDivisors X U)
-      (X.totalQuotientSheaf.presheaf.obj (op U)) := by
+      ((Scheme.totalQuotientSheaf X).presheaf.obj (op U)) := by
   let algP : Algebra Γ(X, U) (X.presheaf.totalQuotientPresheaf.obj (op U)) :=
     inferInstanceAs (Algebra Γ(X, U)
       ((X.presheaf.submonoidPresheafOfStalk

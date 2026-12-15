@@ -78,13 +78,15 @@ the isomorphism is formed again at the model in hand.  The germ map in it is ide
 * [Stacks Project, Tag 0657](https://stacks.math.columbia.edu/tag/0657)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 namespace AffineChart
 
@@ -199,3 +201,4 @@ theorem exists_boundedComplex_generator_derivedStalk (hgood : S.IsGoodTriple) :
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

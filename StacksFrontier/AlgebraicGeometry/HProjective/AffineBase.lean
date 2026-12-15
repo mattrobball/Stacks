@@ -101,7 +101,7 @@ ampleness at `V = ⊤` already has the type the transport consumes.
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

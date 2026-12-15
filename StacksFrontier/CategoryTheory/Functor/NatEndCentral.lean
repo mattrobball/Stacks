@@ -25,14 +25,16 @@ models.
   between values.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {C' : Type u₃} [Category.{v₃} C'] {D' : Type u₄} [Category.{v₄} D']
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {C' : Type u₃} [CategoryTheory.Category.{v₃} C'] {D' : Type u₄} [CategoryTheory.Category.{v₄} D']
 
 /-- Every natural endomorphism of `F` commutes with every morphism between values of `F`. -/
 def NatEndCentral (F : C ⥤ D) : Prop :=
@@ -40,28 +42,28 @@ def NatEndCentral (F : C ⥤ D) : Prop :=
 
 /-- Commutation of `dX` and `dY` with `φ` follows from commutation after conjugating `φ` by an
 epimorphism and a monomorphism that are compatible with the endomorphisms. -/
-private theorem comm_of_conj {E : Type*} [Category E] {X X' Y Y' : E}
+private theorem comm_of_conj {E : Type*} [CategoryTheory.Category E] {X X' Y Y' : E}
     {dX : X ⟶ X} {dX' : X' ⟶ X'} {dY : Y ⟶ Y} {dY' : Y' ⟶ Y'} {φ : X ⟶ Y}
-    (a : X' ⟶ X) (b : Y ⟶ Y') [Epi a] [Mono b] (ha : a ≫ dX = dX' ≫ a)
+    (a : X' ⟶ X) (b : Y ⟶ Y') [CategoryTheory.Epi a] [CategoryTheory.Mono b] (ha : a ≫ dX = dX' ≫ a)
     (hb : b ≫ dY' = dY ≫ b) (h : dX' ≫ a ≫ φ ≫ b = (a ≫ φ ≫ b) ≫ dY') : dX ≫ φ = φ ≫ dY := by
-  rw [← cancel_epi a, ← cancel_mono b]
+  rw [← CategoryTheory.cancel_epi a, ← CategoryTheory.cancel_mono b]
   simpa [reassoc_of% ha, ← hb] using h
 
 /-- Central natural endomorphisms are invariant under isomorphism of functors. -/
-theorem NatEndCentral.of_iso {F F' : C ⥤ D} (e : F ≅ F') (h : F'.NatEndCentral) :
-    F.NatEndCentral := fun δ X Y φ =>
+theorem NatEndCentral.of_iso {F F' : C ⥤ D} (e : F ≅ F') (h : (Functor.NatEndCentral F')) :
+    (Functor.NatEndCentral F) := fun δ X Y φ =>
   comm_of_conj (e.inv.app X) (e.hom.app Y) (by simp) (by simp)
     (h (e.inv ≫ δ ≫ e.hom) (e.inv.app X ≫ φ ≫ e.hom.app Y))
 
 /-- Central natural endomorphisms pass to a composite with a fully faithful functor. -/
 theorem NatEndCentral.comp {F : C ⥤ D} {d : D ⥤ D'} (hd : d.FullyFaithful)
-    (h : F.NatEndCentral) : (F ⋙ d).NatEndCentral := by
+    (h : (Functor.NatEndCentral F)) : (Functor.NatEndCentral (F ⋙ d)) := by
   intro δ X Y φ
   let δ' : F ⟶ F :=
     { app := fun X => hd.preimage (δ.app X)
       naturality := fun X Y g => hd.map_injective (by
-        rw [Functor.map_comp, Functor.map_comp, FullyFaithful.map_preimage,
-          FullyFaithful.map_preimage]
+        rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.FullyFaithful.map_preimage,
+          CategoryTheory.Functor.FullyFaithful.map_preimage]
         exact δ.naturality g) }
   obtain ⟨ψ, rfl⟩ := hd.map_surjective φ
   have h₁ : δ.app X = d.map (δ'.app X) := (hd.map_preimage _).symm
@@ -70,22 +72,23 @@ theorem NatEndCentral.comp {F : C ⥤ D} {d : D ⥤ D'} (hd : d.FullyFaithful)
 
 /-- Central natural endomorphisms descend from a composite with a faithful functor. -/
 theorem NatEndCentral.of_comp_faithful {F : C ⥤ D} {d : D ⥤ D'} [d.Faithful]
-    (h : (F ⋙ d).NatEndCentral) : F.NatEndCentral := by
+    (h : (Functor.NatEndCentral (F ⋙ d))) : (Functor.NatEndCentral F) := by
   intro δ X Y φ
   apply d.map_injective
   rw [d.map_comp, d.map_comp]
-  exact h (Functor.whiskerRight δ d) (d.map φ)
+  exact h (CategoryTheory.Functor.whiskerRight δ d) (d.map φ)
 
 /-- Central natural endomorphisms descend along precomposition with an essentially surjective
 functor. -/
 theorem NatEndCentral.of_comp {F : C ⥤ D} {e : C' ⥤ C} [e.EssSurj]
-    (h : (e ⋙ F).NatEndCentral) : F.NatEndCentral := by
+    (h : (Functor.NatEndCentral (e ⋙ F))) : (Functor.NatEndCentral F) := by
   intro δ X Y φ
   let iX := e.objObjPreimageIso X
   let iY := e.objObjPreimageIso Y
   exact comm_of_conj (F.map iX.hom) (F.map iY.inv) (δ.naturality _) (δ.naturality _)
-    (h (Functor.whiskerLeft e δ) (F.map iX.hom ≫ φ ≫ F.map iY.inv))
+    (h (CategoryTheory.Functor.whiskerLeft e δ) (F.map iX.hom ≫ φ ≫ F.map iY.inv))
 
 end CategoryTheory.Functor
 
 end
+end Stacks

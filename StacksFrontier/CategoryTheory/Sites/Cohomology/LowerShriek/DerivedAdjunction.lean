@@ -125,7 +125,7 @@ abbrev restrictionOnHomotopy :
 categories. Its unit and counit are the degreewise unit and counit of `adjunctionModules`. -/
 abbrev homotopyAdjunction :
     lowerShriekOnHomotopy J K f O ⊣ restrictionOnHomotopy J K f O :=
-  (adjunctionModules J K f O).mapHomotopyCategory (ComplexShape.up ℤ)
+  (CategoryTheory.Adjunction.mapHomotopyCategory (adjunctionModules J K f O) (ComplexShape.up ℤ))
 
 section Derived
 
@@ -199,7 +199,7 @@ theorem isLeftDerivedFunctor_derivedLowerShriek_comp_of_acyclic
   have : HasExactColimitsOfShape ℕ
     (SheafOfModules.{w} (inverseImageRing J K f O)) := hasExactColimitsOfShape_nat _
   have : HasExactColimitsOfShape ℕ (SheafOfModules.{w} O) := hasExactColimitsOfShape_nat _
-  exact Functor.isLeftDerivedFunctor_comp_of_acyclic_mapHomologicalComplex
+  exact CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_acyclic_mapHomologicalComplex
     (lowerShriekModules J K f O) (IsSumOfExtensionByZeroUnits (inverseImageRing J K f O))
     (fun _ _ ↦ isSumOfExtensionByZeroUnits_biprod _)
     (exists_epi_isSumOfExtensionByZeroUnits _) hFP DerivedCategory.Qh

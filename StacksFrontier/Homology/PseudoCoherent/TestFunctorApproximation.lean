@@ -26,6 +26,7 @@ octahedral axiom attaches the corresponding cells.
 * `StacksDraft.PseudoCoherence.exists_distTriang_isZero_homology_of_isPseudoCoherent`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -266,3 +267,4 @@ theorem exists_distTriang_isZero_homology_of_isPseudoCoherent
 end StacksDraft.PseudoCoherence
 
 end
+end Stacks

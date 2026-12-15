@@ -79,63 +79,63 @@ namespace AlgebraicGeometry
 
 section Sheaves
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : Y ⟶ X)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : Y ⟶ X)
 
 /-- **Inverse image on finite locally constant sheaves of sets is an equivalence as soon as base
 change of finite étale covers is**, on the site of Stacks 021B. -/
-theorem isEquivalence_finiteLocallyConstantSheafPullback
-    (h : (finiteEtaleBaseChange f.hom).IsEquivalence) :
-    (finiteLocallyConstantSheafPullback B f).IsEquivalence := by
+theorem _root_.Stacks.AlgebraicGeometry.isEquivalence_finiteLocallyConstantSheafPullback
+    (h : (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f.hom).IsEquivalence) :
+    (Stacks.AlgebraicGeometry.finiteLocallyConstantSheafPullback B f).IsEquivalence := by
   have := h
-  have h₁ : ((finiteLocallyConstantFiniteEtaleEquivalence B X).functor ⋙
-      finiteEtaleBaseChange f.hom).IsEquivalence :=
+  have h₁ : ((Stacks.AlgebraicGeometry.finiteLocallyConstantFiniteEtaleEquivalence B X).functor ⋙
+      Stacks.AlgebraicGeometry.finiteEtaleBaseChange f.hom).IsEquivalence :=
     inferInstanceAs
-      ((finiteLocallyConstantFiniteEtaleEquivalence B X).functor ⋙
-        finiteEtaleBaseChange f.hom).IsEquivalence
-  have h₂ : (finiteLocallyConstantSheafPullback B f ⋙
-      (finiteLocallyConstantFiniteEtaleEquivalence B Y).functor).IsEquivalence :=
+      ((Stacks.AlgebraicGeometry.finiteLocallyConstantFiniteEtaleEquivalence B X).functor ⋙
+        Stacks.AlgebraicGeometry.finiteEtaleBaseChange f.hom).IsEquivalence
+  have h₂ : (Stacks.AlgebraicGeometry.finiteLocallyConstantSheafPullback B f ⋙
+      (Stacks.AlgebraicGeometry.finiteLocallyConstantFiniteEtaleEquivalence B Y).functor).IsEquivalence :=
     Functor.isEquivalence_of_iso
-      (finiteLocallyConstantFiniteEtaleEquivalenceBaseChangeIso B f)
+      (Stacks.AlgebraicGeometry.finiteLocallyConstantFiniteEtaleEquivalenceBaseChangeIso B f)
   exact Functor.isEquivalence_of_comp_right _
-    (finiteLocallyConstantFiniteEtaleEquivalence B Y).functor
+    (Stacks.AlgebraicGeometry.finiteLocallyConstantFiniteEtaleEquivalence B Y).functor
 
 /-- Inverse image on the finite locally constant sheaves of sets of the site of Stacks 021B, as
 an equivalence of categories. -/
-def finiteLocallyConstantPullbackEquivalence
-    (h : (finiteEtaleBaseChange f.hom).IsEquivalence) :
-    FiniteLocallyConstantSheaf B X ≌ FiniteLocallyConstantSheaf B Y :=
-  have := isEquivalence_finiteLocallyConstantSheafPullback B f h
-  (finiteLocallyConstantSheafPullback B f).asEquivalence
+def _root_.Stacks.AlgebraicGeometry.finiteLocallyConstantPullbackEquivalence
+    (h : (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f.hom).IsEquivalence) :
+    Stacks.AlgebraicGeometry.FiniteLocallyConstantSheaf B X ≌ Stacks.AlgebraicGeometry.FiniteLocallyConstantSheaf B Y :=
+  have := Stacks.AlgebraicGeometry.isEquivalence_finiteLocallyConstantSheafPullback B f h
+  (Stacks.AlgebraicGeometry.finiteLocallyConstantSheafPullback B f).asEquivalence
 
 /-- **Inverse image on finite locally constant sheaves of sets is an equivalence as soon as base
 change of finite étale covers is**, on Mathlib's small étale site. -/
-theorem isEquivalence_etaleSiteFiniteLocallyConstantSheafPullback
-    (h : (finiteEtaleBaseChange f.hom).IsEquivalence) :
-    (etaleSiteFiniteLocallyConstantSheafPullback B f).IsEquivalence := by
-  have := isEquivalence_finiteLocallyConstantSheafPullback B f h
-  have h₁ : (finiteLocallyConstantSheafPullback B f ⋙
-      (SmallEtale.finiteLocallyConstantSheafEquiv B Y).functor).IsEquivalence :=
-    inferInstanceAs (finiteLocallyConstantSheafPullback B f ⋙
-      (SmallEtale.finiteLocallyConstantSheafEquiv B Y).functor).IsEquivalence
-  have h₂ : ((SmallEtale.finiteLocallyConstantSheafEquiv B X).functor ⋙
-      etaleSiteFiniteLocallyConstantSheafPullback B f).IsEquivalence :=
+theorem _root_.Stacks.AlgebraicGeometry.isEquivalence_etaleSiteFiniteLocallyConstantSheafPullback
+    (h : (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f.hom).IsEquivalence) :
+    (Stacks.AlgebraicGeometry.etaleSiteFiniteLocallyConstantSheafPullback B f).IsEquivalence := by
+  have := Stacks.AlgebraicGeometry.isEquivalence_finiteLocallyConstantSheafPullback B f h
+  have h₁ : (Stacks.AlgebraicGeometry.finiteLocallyConstantSheafPullback B f ⋙
+      (Stacks.AlgebraicGeometry.SmallEtale.finiteLocallyConstantSheafEquiv B Y).functor).IsEquivalence :=
+    inferInstanceAs (Stacks.AlgebraicGeometry.finiteLocallyConstantSheafPullback B f ⋙
+      (Stacks.AlgebraicGeometry.SmallEtale.finiteLocallyConstantSheafEquiv B Y).functor).IsEquivalence
+  have h₂ : ((Stacks.AlgebraicGeometry.SmallEtale.finiteLocallyConstantSheafEquiv B X).functor ⋙
+      Stacks.AlgebraicGeometry.etaleSiteFiniteLocallyConstantSheafPullback B f).IsEquivalence :=
     Functor.isEquivalence_of_iso
-      (finiteLocallyConstantSheafEquivPullbackIso B f).symm
+      (Stacks.AlgebraicGeometry.finiteLocallyConstantSheafEquivPullbackIso B f).symm
   exact Functor.isEquivalence_of_comp_left
-    (SmallEtale.finiteLocallyConstantSheafEquiv B X).functor _
+    (Stacks.AlgebraicGeometry.SmallEtale.finiteLocallyConstantSheafEquiv B X).functor _
 
 /-- Inverse image on the finite locally constant sheaves of sets of Mathlib's small étale site,
 as an equivalence of categories. -/
-def etaleSiteFiniteLocallyConstantPullbackEquivalence
-    (h : (finiteEtaleBaseChange f.hom).IsEquivalence) :
+def _root_.Stacks.AlgebraicGeometry.etaleSiteFiniteLocallyConstantPullbackEquivalence
+    (h : (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f.hom).IsEquivalence) :
     ObjectProperty.FullSubcategory
         (fun F : Sheaf X.obj.smallEtaleTopology (Type (u + 1)) ↦
           IsFiniteLocallyConstant X.obj.smallEtaleTopology F) ≌
       ObjectProperty.FullSubcategory
         (fun F : Sheaf Y.obj.smallEtaleTopology (Type (u + 1)) ↦
           IsFiniteLocallyConstant Y.obj.smallEtaleTopology F) :=
-  have := isEquivalence_etaleSiteFiniteLocallyConstantSheafPullback B f h
-  (etaleSiteFiniteLocallyConstantSheafPullback B f).asEquivalence
+  have := Stacks.AlgebraicGeometry.isEquivalence_etaleSiteFiniteLocallyConstantSheafPullback B f h
+  (Stacks.AlgebraicGeometry.etaleSiteFiniteLocallyConstantSheafPullback B f).asEquivalence
 
 end Sheaves
 
@@ -144,16 +144,16 @@ section ClosedFibre
 /-- **Stacks 0A48 at the closed-fibre inclusion.** For `A` henselian local and `X` proper over
 `A`, base change of finite étale covers along the inclusion of the closed fibre of `X ⟶ Spec A`
 is an equivalence of categories. -/
-theorem isEquivalence_finiteEtaleBaseChange_closedFibreInclusion
+theorem _root_.Stacks.AlgebraicGeometry.isEquivalence_finiteEtaleBaseChange_closedFibreInclusion
     (A : Type u) [CommRing A] [HenselianLocalRing A] {X : Scheme.{u}}
     (g : X ⟶ Spec (.of A)) [IsProper g] :
-    (finiteEtaleBaseChange
+    (Stacks.AlgebraicGeometry.finiteEtaleBaseChange
       (Stacks.EtaleCohomology.closedFibreInclusion A g)).IsEquivalence :=
-  isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianLocalRing A g
+  Stacks.AlgebraicGeometry.isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianLocalRing A g
 
 /-- The closed-fibre inclusion, read as a morphism of a big étale site containing both the
 scheme and its closed fibre. -/
-def closedFibreBigSiteInclusion (B : BigEtaleSite.{u}) (A : Type u) [CommRing A] [IsLocalRing A]
+def _root_.Stacks.AlgebraicGeometry.closedFibreBigSiteInclusion (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (A : Type u) [CommRing A] [IsLocalRing A]
     {X : Scheme.{u}} (g : X ⟶ Spec (.of A)) (hX : B.Contains X)
     (hY : B.Contains (Stacks.EtaleCohomology.closedFibre A g)) :
     B.obj (Stacks.EtaleCohomology.closedFibre A g) hY ⟶ B.obj X hX :=
@@ -161,14 +161,14 @@ def closedFibreBigSiteInclusion (B : BigEtaleSite.{u}) (A : Type u) [CommRing A]
 
 /-- **Restriction to the closed fibre is an equivalence on finite locally constant sheaves of
 sets**, on Mathlib's small étale site, for a proper scheme over a henselian local ring. -/
-theorem isEquivalence_etaleSiteFiniteLocallyConstantSheafPullback_of_isProper
-    (B : BigEtaleSite.{u}) (A : Type u) [CommRing A] [HenselianLocalRing A] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isEquivalence_etaleSiteFiniteLocallyConstantSheafPullback_of_isProper
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (A : Type u) [CommRing A] [HenselianLocalRing A] {X : Scheme.{u}}
     (g : X ⟶ Spec (.of A)) [IsProper g] (hX : B.Contains X)
     (hY : B.Contains (Stacks.EtaleCohomology.closedFibre A g)) :
-    (etaleSiteFiniteLocallyConstantSheafPullback B
-      (closedFibreBigSiteInclusion B A g hX hY)).IsEquivalence :=
-  isEquivalence_etaleSiteFiniteLocallyConstantSheafPullback B _
-    (isEquivalence_finiteEtaleBaseChange_closedFibreInclusion A g)
+    (Stacks.AlgebraicGeometry.etaleSiteFiniteLocallyConstantSheafPullback B
+      (Stacks.AlgebraicGeometry.closedFibreBigSiteInclusion B A g hX hY)).IsEquivalence :=
+  Stacks.AlgebraicGeometry.isEquivalence_etaleSiteFiniteLocallyConstantSheafPullback B _
+    (Stacks.AlgebraicGeometry.isEquivalence_finiteEtaleBaseChange_closedFibreInclusion A g)
 
 end ClosedFibre
 
@@ -179,16 +179,16 @@ variable (G : Type*) [Monoid G]
 /-- **Base change of finite étale covers, with an action of `G` carried along.** An action of a
 monoid on an object of a category is a functor out of the one-object category on that monoid, so
 base change acts on objects with an action by postcomposition. -/
-abbrev finiteEtaleBaseChangeAction {X Y : Scheme.{u}} (i : Y ⟶ X) :
-    Action (FiniteEtaleOver X) G ⥤ Action (FiniteEtaleOver Y) G :=
-  (finiteEtaleBaseChange i).mapAction G
+abbrev _root_.Stacks.AlgebraicGeometry.finiteEtaleBaseChangeAction {X Y : Scheme.{u}} (i : Y ⟶ X) :
+    Action (Stacks.AlgebraicGeometry.FiniteEtaleOver X) G ⥤ Action (Stacks.AlgebraicGeometry.FiniteEtaleOver Y) G :=
+  (Stacks.AlgebraicGeometry.finiteEtaleBaseChange i).mapAction G
 
 /-- **An equivalence of categories of finite étale covers carries actions of `G` along.** -/
-def finiteEtaleBaseChangeActionEquivalence {X Y : Scheme.{u}} (i : Y ⟶ X)
-    (h : (finiteEtaleBaseChange i).IsEquivalence) :
-    Action (FiniteEtaleOver X) G ≌ Action (FiniteEtaleOver Y) G :=
+def _root_.Stacks.AlgebraicGeometry.finiteEtaleBaseChangeActionEquivalence {X Y : Scheme.{u}} (i : Y ⟶ X)
+    (h : (Stacks.AlgebraicGeometry.finiteEtaleBaseChange i).IsEquivalence) :
+    Action (Stacks.AlgebraicGeometry.FiniteEtaleOver X) G ≌ Action (Stacks.AlgebraicGeometry.FiniteEtaleOver Y) G :=
   have := h
-  Equivalence.mapAction G (finiteEtaleBaseChange i).asEquivalence
+  Equivalence.mapAction G (Stacks.AlgebraicGeometry.finiteEtaleBaseChange i).asEquivalence
 
 /-- **Stacks 0A48 with an action carried along.** For `A` henselian local and `X` proper over
 `A`, base change to the closed fibre is an equivalence between the finite étale covers of `X`
@@ -196,18 +196,18 @@ carrying an action of a monoid `G` and those of the closed fibre carrying one. -
 @[ega "IV 18.3.4" "special case",
   sga "4 XII 5.9bis" "more general",
   sga "7 XIII 1.2.1" "more general"]
-def properHenselianFiniteEtaleActionEquivalence
+def _root_.Stacks.AlgebraicGeometry.properHenselianFiniteEtaleActionEquivalence
     (A : Type u) [CommRing A] [HenselianLocalRing A] {X : Scheme.{u}}
     (g : X ⟶ Spec (.of A)) [IsProper g] :
-    Action (FiniteEtaleOver X) G ≌
-      Action (FiniteEtaleOver (Stacks.EtaleCohomology.closedFibre A g)) G :=
-  finiteEtaleBaseChangeActionEquivalence G _
-    (isEquivalence_finiteEtaleBaseChange_closedFibreInclusion A g)
+    Action (Stacks.AlgebraicGeometry.FiniteEtaleOver X) G ≌
+      Action (Stacks.AlgebraicGeometry.FiniteEtaleOver (Stacks.EtaleCohomology.closedFibre A g)) G :=
+  Stacks.AlgebraicGeometry.finiteEtaleBaseChangeActionEquivalence G _
+    (Stacks.AlgebraicGeometry.isEquivalence_finiteEtaleBaseChange_closedFibreInclusion A g)
 
 /-- **Restriction to the closed fibre is an equivalence on finite locally constant sheaves of
 sets carrying an action of `G`**, on Mathlib's small étale site. -/
-def properHenselianFiniteLocallyConstantActionEquivalence
-    (B : BigEtaleSite.{u}) (A : Type u) [CommRing A] [HenselianLocalRing A] {X : Scheme.{u}}
+def _root_.Stacks.AlgebraicGeometry.properHenselianFiniteLocallyConstantActionEquivalence
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (A : Type u) [CommRing A] [HenselianLocalRing A] {X : Scheme.{u}}
     (g : X ⟶ Spec (.of A)) [IsProper g] (hX : B.Contains X)
     (hY : B.Contains (Stacks.EtaleCohomology.closedFibre A g)) :
     Action
@@ -220,10 +220,10 @@ def properHenselianFiniteLocallyConstantActionEquivalence
               (Type (u + 1)) ↦
             IsFiniteLocallyConstant
               (Stacks.EtaleCohomology.closedFibre A g).smallEtaleTopology F)) G :=
-  have := isEquivalence_etaleSiteFiniteLocallyConstantSheafPullback_of_isProper B A g hX hY
+  have := Stacks.AlgebraicGeometry.isEquivalence_etaleSiteFiniteLocallyConstantSheafPullback_of_isProper B A g hX hY
   Equivalence.mapAction G
-    (etaleSiteFiniteLocallyConstantSheafPullback B
-      (closedFibreBigSiteInclusion B A g hX hY)).asEquivalence
+    (Stacks.AlgebraicGeometry.etaleSiteFiniteLocallyConstantSheafPullback B
+      (Stacks.AlgebraicGeometry.closedFibreBigSiteInclusion B A g hX hY)).asEquivalence
 
 end Actions
 

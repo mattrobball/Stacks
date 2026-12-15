@@ -44,7 +44,7 @@ pullback, pushforward, tensor product and internal Hom on ringed sites and topoi
 on it, so the statements here must be too. -/
 attribute [local instance] HasDerivedCategory.standard
 
-variable (Y : RingedSite.{u, v, w})
+variable (Y : AlgebraicGeometry.RingedSite.{u, v, w})
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [HasSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
@@ -68,21 +68,21 @@ the class into the homotopy category is a localized equivalence.
 Generalizes `Stacks.Sheaves.DerivedPullback.flatKFlatModelsQ_isLocalization` to a ringed topos
 `RingedSite.{u, v, w}` with independent universes, in place of `RingedSite.{u, u, u}`. -/
 theorem flatKFlatModelsQ_isLocalization
-    (Y : RingedSite.{u, v, w}) [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
+    (Y : AlgebraicGeometry.RingedSite.{u, v, w}) [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [HasSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] :
     (flatKFlatModelsQ Y).IsLocalization (flatKFlatModelsW Y) := by
-  have hres : (LeftDerivedByResolutions.inclusionLocalizerMorphism
+  have hres : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
       (HomotopyCategory.quasiIso (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         (ComplexShape.up ℤ))
       (IsKFlat (Y := Y))).HasLeftResolutions := fun M => by
     obtain ⟨K, hK, s, hs⟩ := hasResolutions_isKFlat (Y := Y) M
     exact ⟨{ X₁ := ⟨K, hK⟩, w := s, hw := hs }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
     (HomotopyCategory.quasiIso (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))
     (IsKFlat (Y := Y))
   exact LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-    (LeftDerivedByResolutions.inclusionLocalizerMorphism _ (IsKFlat (Y := Y)))
+    (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism _ (IsKFlat (Y := Y)))
     DerivedCategory.Qh
 
 /-- Pairs of K-flat complexes with flat terms, as a localization of pairs of objects of
@@ -98,7 +98,7 @@ abbrev flatKFlatModelPairsQ :
 Generalizes `Stacks.Sheaves.DerivedPullback.flatKFlatModelPairsW` to a ringed topos
 `RingedSite.{u, v, w}` with independent universes, in place of `RingedSite.{u, u, u}`. -/
 abbrev flatKFlatModelPairsW
-    (Y : RingedSite.{u, v, w}) [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
+    (Y : AlgebraicGeometry.RingedSite.{u, v, w}) [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [HasSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] :
     MorphismProperty ((IsKFlat (Y := Y)).FullSubcategory ×
       (IsKFlat (Y := Y)).FullSubcategory) :=
@@ -109,7 +109,7 @@ abbrev flatKFlatModelPairsW
 Generalizes `Stacks.Sheaves.DerivedPullback.flatKFlatModelPairsQ_isLocalization` to a ringed topos
 `RingedSite.{u, v, w}` with independent universes, in place of `RingedSite.{u, u, u}`. -/
 theorem flatKFlatModelPairsQ_isLocalization
-    (Y : RingedSite.{u, v, w}) [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
+    (Y : AlgebraicGeometry.RingedSite.{u, v, w}) [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [HasSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] :
     (flatKFlatModelPairsQ Y).IsLocalization (flatKFlatModelPairsW Y) := by
   have := flatKFlatModelsQ_isLocalization Y
@@ -132,7 +132,7 @@ the pair of models.
 Generalizes `Stacks.Sheaves.DerivedPullback.flatKFlatModelPairsIso_naturality` to a ringed topos
 `RingedSite.{u, v, w}` with independent universes, in place of `RingedSite.{u, u, u}`. -/
 lemma flatKFlatModelPairsIso_naturality
-    (Y : RingedSite.{u, v, w}) [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
+    (Y : AlgebraicGeometry.RingedSite.{u, v, w}) [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [HasSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     {P R : (IsKFlat (Y := Y)).FullSubcategory × (IsKFlat (Y := Y)).FullSubcategory}
     (g : P ⟶ R) :

@@ -25,17 +25,19 @@ the transported presentation are the transports of the two presenting charts.
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SiteEnlargement
+open scoped _root_.AlgebraicGeometry
 
 open Space Space.SquareZeroExtension
 
-variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') {S : Scheme.{u}}
+variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') {S : AlgebraicGeometry.Scheme.{u}}
   {hS : B.Contains S}
 
 /-- The canonical comparison `h_{i T} ≅ f⁻¹h_T` is natural in `T`. -/
@@ -162,3 +164,4 @@ theorem contains_chartThickening_transportPresentationRelationChart
 end AlgebraicGeometry.SiteEnlargement
 
 end
+end Stacks

@@ -39,15 +39,17 @@ on `S_étale` is the only hypothesis left.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 noncomputable alias associatedModuleRestrictModuleIso := AlgebraicGeometry.SmallEtale.counitIso
 
@@ -61,7 +63,7 @@ restriction — which is quasi-coherent by
 the restriction with finite presentation of the module associated with it, and the counit
 identifies that associated module with the original one. -/
 theorem isFinitePresentation_restrictModule_iff
-    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : G.IsQuasicoherentOnSite) :
+    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
     SheafOfModules.IsFinitePresentation (R := S.ringCatSheaf)
         ((restrictModule B S hS).obj G) ↔
       G.IsFinitePresentation := by
@@ -75,3 +77,4 @@ theorem isFinitePresentation_restrictModule_iff
 end SmallEtale
 
 end AlgebraicGeometry
+end Stacks

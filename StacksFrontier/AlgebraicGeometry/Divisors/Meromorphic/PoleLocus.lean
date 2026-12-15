@@ -40,17 +40,19 @@ vanishing are the coefficients of a Weil divisor `div_L(s)`.
 * [Stacks Project, Tag 0BE2](https://stacks.math.columbia.edu/tag/0BE2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Represented
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Where a meromorphic section is an ordinary section -/
 
@@ -74,7 +76,7 @@ theorem injective_iso_hom_val_app {R : Sheaf (Opens.grothendieckTopology X) Ring
 
 /-- On an integral scheme a meromorphic section of a quasi-coherent module is an ordinary
 section on a neighbourhood of the generic point. -/
-theorem isRepresentedAt_genericPoint [IsIntegral X] (L : X.Modules) [L.IsQuasicoherent]
+theorem isRepresentedAt_genericPoint [AlgebraicGeometry.IsIntegral X] (L : X.Modules) [L.IsQuasicoherent]
     (s : MeromorphicSection X.sheaf L) : IsRepresentedAt L s (genericPoint X) := by
   obtain ⟨e, he⟩ := meromorphicSectionSheafIsoConstant X L
   obtain ⟨v, hv, -⟩ := exists_unique_eq_constantGenericStalkModuleSection X L
@@ -104,11 +106,11 @@ theorem PrimeDivisor.eq_of_support_eq {Z W : PrimeDivisor X} (h : Z.support = W.
 
 /-- On an integral scheme, a closed irreducible subset of the complement of a nonempty open set
 that contains the generic point of a prime divisor is the support of that prime divisor. -/
-theorem PrimeDivisor.eq_support_of_isIrreducible [IsIntegral X] (Z : PrimeDivisor X)
+theorem PrimeDivisor.eq_support_of_isIrreducible [AlgebraicGeometry.IsIntegral X] (Z : PrimeDivisor X)
     {U : X.Opens} (hU : (U : Set X).Nonempty) {S : Set X} (hSclosed : IsClosed S)
     (hSirred : IsIrreducible S) (hSsub : S ⊆ (U : Set X)ᶜ)
     (hZS : Z.genericPoint ∈ S) : S = Z.support := by
-  set A : IrreducibleCloseds X := IrreducibleCloseds.closureSingleton Z.genericPoint with hA
+  set A : IrreducibleCloseds X := TopologicalSpace.IrreducibleCloseds.closureSingleton Z.genericPoint with hA
   set B : IrreducibleCloseds X := ⟨S, hSirred, hSclosed⟩ with hB
   set T : IrreducibleCloseds X :=
     ⟨Set.univ, IrreducibleSpace.isIrreducible_univ X, isClosed_univ⟩ with hT
@@ -131,22 +133,22 @@ theorem PrimeDivisor.eq_support_of_isIrreducible [IsIntegral X] (Z : PrimeDiviso
 
 /-- The support of a prime divisor whose generic point avoids a nonempty open set is the image
 of an irreducible component of the reduced closed subscheme on the complement. -/
-theorem PrimeDivisor.exists_irreducibleComponents_image_eq_support [IsIntegral X]
+theorem PrimeDivisor.exists_irreducibleComponents_image_eq_support [AlgebraicGeometry.IsIntegral X]
     (Z : PrimeDivisor X) (U : X.Opens) (hU : (U : Set X).Nonempty)
     (hZU : Z.genericPoint ∉ (U : Set X)) :
     ∃ C : irreducibleComponents
-        (Scheme.IdealSheafData.vanishingIdeal
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (⟨(U : Set X)ᶜ, U.is_open'.isClosed_compl⟩ : Closeds X)).subscheme,
-      (Scheme.IdealSheafData.vanishingIdeal
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (⟨(U : Set X)ᶜ, U.is_open'.isClosed_compl⟩ : Closeds X)).subschemeι '' (C : Set _) =
         Z.support := by
-  set I := Scheme.IdealSheafData.vanishingIdeal
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     (⟨(U : Set X)ᶜ, U.is_open'.isClosed_compl⟩ : Closeds X) with hI
   have hIsupp : (I.support : Set X) = (U : Set X)ᶜ := by
-    rw [hI, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [hI, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   obtain ⟨y, hy⟩ : Z.genericPoint ∈ Set.range I.subschemeι := by
-    rwa [Scheme.IdealSheafData.range_subschemeι, hIsupp]
+    rwa [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, hIsupp]
   obtain ⟨C, hC, hyC⟩ := exists_mem_irreducibleComponents_subset_of_isIrreducible
     (closure ({y} : Set I.subscheme)) (isIrreducible_iff_closure.mpr isIrreducible_singleton)
   refine ⟨⟨C, hC⟩, Z.eq_support_of_isIrreducible hU
@@ -154,14 +156,14 @@ theorem PrimeDivisor.exists_irreducibleComponents_image_eq_support [IsIntegral X
     (hC.1.image _ I.subschemeι.continuous.continuousOn) ?_
     ⟨y, hyC (subset_closure rfl), hy⟩⟩
   rintro x ⟨z, -, rfl⟩
-  rw [← hIsupp, ← Scheme.IdealSheafData.range_subschemeι]
+  rw [← hIsupp, ← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
   exact ⟨z, rfl⟩
 
 /-- The prime divisors at whose generic point a meromorphic section of a quasi-coherent module
 on a locally Noetherian integral scheme is not an ordinary section form a locally finite
 collection of closed subsets. -/
 @[stacks 02SG "nonintegral_stalk_locus"]
-theorem locallyFinite_primeDivisors_not_representedAt [IsLocallyNoetherian X] [IsIntegral X]
+theorem locallyFinite_primeDivisors_not_representedAt [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X]
     (L : X.Modules)
     [L.IsQuasicoherent] (s : MeromorphicSection X.sheaf L) :
     LocallyFinite
@@ -170,7 +172,7 @@ theorem locallyFinite_primeDivisors_not_representedAt [IsLocallyNoetherian X] [I
   classical
   obtain ⟨U, e, hηU, hEq⟩ := isRepresentedAt_genericPoint L s
   have hU : (U : Set X).Nonempty := ⟨genericPoint X, hηU⟩
-  set I := Scheme.IdealSheafData.vanishingIdeal
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     (⟨(U : Set X)ᶜ, U.is_open'.isClosed_compl⟩ : Closeds X) with hI
   have hex : ∀ Z : { Z : PrimeDivisor X // ¬ IsRepresentedAt L s Z.genericPoint },
       ∃ C : irreducibleComponents I.subscheme, I.subschemeι '' (C : Set I.subscheme) =
@@ -188,7 +190,7 @@ end Represented
 
 /-! ### The prime divisors along which the section has nonzero order -/
 
-variable (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules)
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   (s : MeromorphicSection X.sheaf L) (hs : IsRegularMeromorphicSection X.sheaf L s)
 
@@ -253,3 +255,4 @@ theorem weilDivisorOfMeromorphicSection_apply (Z : PrimeDivisor X) :
 end AlgebraicGeometry
 
 end
+end Stacks

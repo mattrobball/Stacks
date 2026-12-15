@@ -149,25 +149,25 @@ variable {M : Type*} [AddCommGroup M] [Module B M] [Module C M]
 `M ⊗_B Ωⁱ_{B/A,δ} ≃+ M ⊗_C Ωⁱ_{C/A,ε}`, for a module `M` whose two module structures agree along
 `f`; it is bundled with its value `m ⊗ x ↦ m ⊗ Ω^i(f) x` on pure tensors, where `Ω^i(f)` is
 `Crystalline.mapDifferentialFormsOfDPMorphism`. -/
-noncomputable def tensorFormsEquivOfAlgEquiv (epsilon : DividedPowers K) (f : B ≃ₐ[A] C)
+noncomputable def _root_.Stacks.Crystalline.tensorFormsEquivOfAlgEquiv (epsilon : DividedPowers K) (f : B ≃ₐ[A] C)
     (hf : delta.IsDPMorphism epsilon f.toAlgHom.toRingHom)
     (hJ : J.map f.toAlgHom.toRingHom = K)
     (hsm : ∀ (b : B) (m : M), b • m = f b • m) (i : ℕ) :
-    { E : M ⊗[B] dividedPowerDifferentialForms (A := A) delta i ≃+
-        M ⊗[C] dividedPowerDifferentialForms (A := A) epsilon i //
-      ∀ (m : M) (x : dividedPowerDifferentialForms (A := A) delta i),
-        E (m ⊗ₜ[B] x) = m ⊗ₜ[C] mapDifferentialFormsOfDPMorphism (A := A) (J := J)
+    { E : M ⊗[B] Stacks.Crystalline.dividedPowerDifferentialForms (A := A) delta i ≃+
+        M ⊗[C] Stacks.Crystalline.dividedPowerDifferentialForms (A := A) epsilon i //
+      ∀ (m : M) (x : Stacks.Crystalline.dividedPowerDifferentialForms (A := A) delta i),
+        E (m ⊗ₜ[B] x) = m ⊗ₜ[C] Stacks.Crystalline.mapDifferentialFormsOfDPMorphism (A := A) (J := J)
           (delta := delta) epsilon f.toAlgHom hf i x } :=
   ⟨Stacks.tensorCongrOfRingEquiv (M := M) f.toRingEquiv hsm
-      (differentialFormsEquivOfAlgEquiv delta epsilon f hf hJ i).val
+      (Stacks.Crystalline.differentialFormsEquivOfAlgEquiv delta epsilon f hf hJ i).val
       fun b x ↦ by
-        rw [(differentialFormsEquivOfAlgEquiv delta epsilon f hf hJ i).property,
-          (differentialFormsEquivOfAlgEquiv delta epsilon f hf hJ i).property]
-        exact (mapDifferentialFormsOfDPMorphism (A := A) (J := J) (delta := delta) epsilon
+        rw [(Stacks.Crystalline.differentialFormsEquivOfAlgEquiv delta epsilon f hf hJ i).property,
+          (Stacks.Crystalline.differentialFormsEquivOfAlgEquiv delta epsilon f hf hJ i).property]
+        exact (Stacks.Crystalline.mapDifferentialFormsOfDPMorphism (A := A) (J := J) (delta := delta) epsilon
           f.toAlgHom hf i).map_smul' b x,
     fun m x ↦ by
       rw [Stacks.tensorCongrOfRingEquiv_tmul,
-        (differentialFormsEquivOfAlgEquiv delta epsilon f hf hJ i).property x]⟩
+        (Stacks.Crystalline.differentialFormsEquivOfAlgEquiv delta epsilon f hf hJ i).property x]⟩
 
 end FormsAlgEquivTensor
 

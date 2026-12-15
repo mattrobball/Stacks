@@ -96,8 +96,9 @@ No `@[stacks]` attribute is attached to anything here: the tags this layer serve
 * [Stacks Project, Tag 0653](https://stacks.math.columbia.edu/tag/0653)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-  CategoryTheory.MonoidalCategory HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
+  CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 namespace StacksDraft.TorAmplitude
 
@@ -154,7 +155,7 @@ public lemma exists_projective_resolution (K : CochainComplex (ModuleCat.{u} R) 
 is Stacks 064K (`CochainComplex.KFlat.kFlat_of_flat`) read at a module universe equal to the
 ring's, `CochainComplex.KFlat` being two-universe. -/
 public lemma kFlat_of_isStrictlyLE_projective (K : CochainComplex (ModuleCat.{u} R) ℤ) (d : ℤ)
-    [K.IsStrictlyLE d] (hproj : ∀ i : ℤ, Projective (K.X i)) : K.KFlat := by
+    [K.IsStrictlyLE d] (hproj : ∀ i : ℤ, Projective (K.X i)) : (Stacks.CochainComplex.KFlat K) := by
   have hflat : ∀ i : ℤ, Module.Flat R (K.X i) := fun i => by
     have := hproj i
     infer_instance
@@ -282,7 +283,7 @@ This is Stacks 06Y0 (`CochainComplex.KFlat.kFlat_tright_preserves_quasiIso`), wh
 statement on the homotopy category, transported to cochain complexes along
 `HomotopyCategory.quotient_map_mem_quasiIso_iff`, using that `tensorRight K` is the functor whose
 descent to the homotopy category is `Tright K`. -/
-public lemma quasiIso_tensorRight_map {K : CochainComplex (ModuleCat.{u} R) ℤ} (hK : K.KFlat)
+public lemma quasiIso_tensorRight_map {K : CochainComplex (ModuleCat.{u} R) ℤ} (hK : (Stacks.CochainComplex.KFlat K))
     {X Y : CochainComplex (ModuleCat.{u} R) ℤ} (f : X ⟶ Y) [QuasiIso f] :
     QuasiIso ((tensorRight K).map f) := by
   have hf : HomotopyCategory.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)
@@ -297,7 +298,7 @@ public lemma quasiIso_tensorRight_map {K : CochainComplex (ModuleCat.{u} R) ℤ}
 
 /-- Tensoring on the *left* with a K-flat complex preserves quasi-isomorphisms: the right-handed
 statement `quasiIso_tensorRight_map` transported along `tensorLeftIsoTensorRight`. -/
-public lemma quasiIso_tensorLeft_map (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat)
+public lemma quasiIso_tensorLeft_map (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     {P S : CochainComplex (ModuleCat.{u} R) ℤ} (q : P ⟶ S) [QuasiIso q] :
     QuasiIso ((tensorLeft K).map q) := by
   have hqR : QuasiIso ((tensorRight K).map q) := quasiIso_tensorRight_map hK q
@@ -309,13 +310,13 @@ public lemma quasiIso_tensorLeft_map (K : CochainComplex (ModuleCat.{u} R) ℤ) 
 bounded above projective resolution `P_N ⟶ N[0]` of the module and the interchange square. -/
 public lemma quasiIso_tensorModuleRight_map
     (N : ModuleCat.{u} R) {X Y : CochainComplex (ModuleCat.{u} R) ℤ} (π : X ⟶ Y) [QuasiIso π]
-    (hX : X.KFlat) (hY : Y.KFlat) :
+    (hX : (Stacks.CochainComplex.KFlat X)) (hY : (Stacks.CochainComplex.KFlat Y)) :
     QuasiIso (((tensorModuleRight N).mapHomologicalComplex (ComplexShape.up ℤ)).map π) := by
   obtain ⟨PN, m, πN, hPNLE, hPNproj, hπN⟩ := exists_projective_resolution
     ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj N) 0
   have := hπN
   have := hPNLE
-  have hPN : PN.KFlat := kFlat_of_isStrictlyLE_projective PN m hPNproj
+  have hPN : (Stacks.CochainComplex.KFlat PN) := kFlat_of_isStrictlyLE_projective PN m hPNproj
   have htop : QuasiIso ((tensorRight PN).map π) := quasiIso_tensorRight_map hPN π
   have hX' : QuasiIso ((tensorLeft X).map πN) := quasiIso_tensorLeft_map X hX πN
   have hY' : QuasiIso ((tensorLeft Y).map πN) := quasiIso_tensorLeft_map Y hY πN
@@ -384,7 +385,7 @@ public lemma isRightKanExtension_precomp_of_fullyFaithful
     [((whiskeringLeft C' C H).obj E).Faithful]
     (L : C ⥤ D) (F : C ⥤ H) (G : D ⥤ H) (α : L ⋙ G ⟶ F)
     [G.IsRightKanExtension α] :
-    G.IsRightKanExtension ((Functor.associator E L G).hom ≫ whiskerLeft E α) := by
+    G.IsRightKanExtension ((Functor.associator E L G).hom ≫ Functor.whiskerLeft E α) := by
   have : (RightExtension.precomp L F E).IsEquivalence := by
     dsimp only [RightExtension.precomp]
     infer_instance
@@ -401,8 +402,8 @@ public lemma isLeftDerivedFunctor_of_homotopyCategory {C : Type*} [Category* C] 
     (e : HomotopyCategory.quotient C (ComplexShape.up ℤ) ⋙ Uh ≅ U)
     (F : DerivedCategory C ⥤ H) (α : DerivedCategory.Qh ⋙ F ⟶ Uh)
     (β : DerivedCategory.Q ⋙ F ⟶ U)
-    (hβ : whiskerLeft (HomotopyCategory.quotient C (ComplexShape.up ℤ)) α =
-      whiskerRight (DerivedCategory.quotientCompQhIso C).hom F ≫ β ≫ e.inv)
+    (hβ : Functor.whiskerLeft (HomotopyCategory.quotient C (ComplexShape.up ℤ)) α =
+      Functor.whiskerRight (DerivedCategory.quotientCompQhIso C).hom F ≫ β ≫ e.inv)
     [F.IsLeftDerivedFunctor α (HomotopyCategory.quasiIso C (ComplexShape.up ℤ))] :
     F.IsLeftDerivedFunctor β (HomologicalComplex.quasiIso C (ComplexShape.up ℤ)) := by
   have := Functor.IsLeftDerivedFunctor.isRightKanExtension F α
@@ -410,12 +411,12 @@ public lemma isLeftDerivedFunctor_of_homotopyCategory {C : Type*} [Category* C] 
   have hk := isRightKanExtension_precomp_of_fullyFaithful
     (HomotopyCategory.quotient C (ComplexShape.up ℤ)) DerivedCategory.Qh Uh F α
   have hke : F.IsRightKanExtension
-      (whiskerRight (DerivedCategory.quotientCompQhIso C).hom F ≫ β) := by
+      (Functor.whiskerRight (DerivedCategory.quotientCompQhIso C).hom F ≫ β) := by
     apply (Functor.isRightKanExtension_iff_of_iso₂
       ((Functor.associator (HomotopyCategory.quotient C (ComplexShape.up ℤ))
         DerivedCategory.Qh F).hom ≫
-        whiskerLeft (HomotopyCategory.quotient C (ComplexShape.up ℤ)) α)
-      (whiskerRight (DerivedCategory.quotientCompQhIso C).hom F ≫ β) e (Iso.refl F) ?_).mp hk
+        Functor.whiskerLeft (HomotopyCategory.quotient C (ComplexShape.up ℤ)) α)
+      (Functor.whiskerRight (DerivedCategory.quotientCompQhIso C).hom F ≫ β) e (Iso.refl F) ?_).mp hk
     rw [hβ]
     ext X
     simp
@@ -425,7 +426,7 @@ public lemma isLeftDerivedFunctor_of_homotopyCategory {C : Type*} [Category* C] 
       DerivedCategory.quotientCompQhIso C) β).2
   have := hke
   apply Functor.isRightKanExtension_of_iso F.leftUnitor.symm
-    (whiskerRight (DerivedCategory.quotientCompQhIso C).hom F ≫ β)
+    (Functor.whiskerRight (DerivedCategory.quotientCompQhIso C).hom F ≫ β)
   ext X
   simp
 
@@ -491,8 +492,8 @@ public noncomputable def quotientCompTermwiseTensorIso (N : ModuleCat.{u} R) :
 public noncomputable def termwiseDerivedCounit (N : ModuleCat.{u} R) :
     DerivedCategory.Q ⋙ termwiseDerived N ⟶
       (tensorModuleRight N).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q :=
-  whiskerRight (DerivedCategory.quotientCompQhIso (ModuleCat.{u} R)).inv (termwiseDerived N) ≫
-    whiskerLeft (HomotopyCategory.quotient (ModuleCat.{u} R) (ComplexShape.up ℤ))
+  Functor.whiskerRight (DerivedCategory.quotientCompQhIso (ModuleCat.{u} R)).inv (termwiseDerived N) ≫
+    Functor.whiskerLeft (HomotopyCategory.quotient (ModuleCat.{u} R) (ComplexShape.up ℤ))
       (termwiseDerivedCounitHomotopy N) ≫ (quotientCompTermwiseTensorIso N).hom
 
 /-- `termwiseDerived N` is the total left derived functor of termwise tensoring by `N` along the
@@ -595,7 +596,7 @@ public theorem isIso_comparison_app_of_flat
     IsIso ((comparison N).app P) := by
   obtain ⟨d, hd⟩ := hbounded
   have hPLE : P.IsStrictlyLE d := (CochainComplex.isStrictlyLE_iff P d).2 hd
-  have hPKF : P.KFlat :=
+  have hPKF : (Stacks.CochainComplex.KFlat P) :=
     (CochainComplex.KFlat.kFlat_of_flat P d)
   obtain ⟨P', m, π, hP'LE, hP'proj, hπ⟩ := exists_projective_resolution P d
   have := hP'LE
@@ -675,3 +676,4 @@ public theorem hasTorAmplitude_iff_termwise_of_flat
       (certifiedTensorHomologyIsoOfFlat comparison isLeftDerived P hbounded hflat M i)⟩
 
 end StacksDraft.TorAmplitude
+end Stacks

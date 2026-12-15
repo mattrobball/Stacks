@@ -95,6 +95,7 @@ still unavailable at a general crystal: the complex `F ⊗ Ω^*_{X/S}` is constr
 * [Stacks Project, Tag 07MN](https://stacks.math.columbia.edu/tag/07MN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -104,8 +105,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 open Stacks.CategoryTheory.CechComplex
 
 universe w w' u
@@ -294,3 +295,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening
 end
 
 end
+end Stacks

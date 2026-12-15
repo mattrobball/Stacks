@@ -24,9 +24,10 @@ algebraic normal bundle `W` of the quasi-idempotent variety `{F : F² = aᶜ F}`
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
-open CategoryTheory MvPolynomial
+open _root_.CategoryTheory _root_.MvPolynomial
 
 namespace Rig
 
@@ -217,3 +218,4 @@ theorem exists_quasiIdempotent_approx {A : Type u} [CommRing A] [IsNoetherianRin
   exists_quasiIdempotent_approx_aux a N c D _ rfl
 
 end Rig
+end Stacks

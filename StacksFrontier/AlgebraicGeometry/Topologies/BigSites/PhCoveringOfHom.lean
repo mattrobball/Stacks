@@ -22,21 +22,24 @@ refine those of the original family as well.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Being a ph covering is inherited along refinements.** If `E` is a ph covering refining the
 family `F`, and every member of `F` is locally of finite type, then `F` is a ph covering: the
 standard ph coverings refining the base changes of `E` to the affine opens of the target refine
 those of `F` as well. -/
-public theorem IsPHCovering.of_hom {T : Scheme.{u}} {E : PreZeroHypercover.{v} T}
+public theorem IsPHCovering.of_hom {T : AlgebraicGeometry.Scheme.{u}} {E : PreZeroHypercover.{v} T}
     {F : PreZeroHypercover.{w} T} (hE : IsPHCovering E.X E.f) (φ : E.Hom F)
-    (hF : ∀ i, LocallyOfFiniteType (F.f i)) : IsPHCovering F.X F.f := by
+    (hF : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (F.f i)) : IsPHCovering F.X F.f := by
   refine ⟨hF, fun U hU => ?_⟩
   obtain ⟨𝒰, h𝒰, ⟨ψ⟩⟩ := hE.2 U hU
-  exact ⟨𝒰, h𝒰, ⟨ψ.comp (φ.pullback₂ U.ι)⟩⟩
+  exact ⟨𝒰, h𝒰, ⟨ψ.comp ((CategoryTheory.PreZeroHypercover.Hom.pullback₂ (φ := φ) U.ι))⟩⟩
 
 end AlgebraicGeometry
+end Stacks

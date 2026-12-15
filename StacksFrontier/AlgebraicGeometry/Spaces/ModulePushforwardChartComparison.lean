@@ -130,7 +130,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace Stacks.Sheaves.ToposPullback
 
@@ -163,7 +163,7 @@ variable {C : Type wu} [Category.{wv} C] {D : Type wu'} [Category.{wv'} D]
 /-- Restriction of scalars after a direct image along a continuous functor of sites is the
 direct image along the composite structure map: both only reindex sections and then read the
 scalars through the two maps in turn. -/
-theorem pushforward_comp_restrictScalars {R : Sheaf K RingCat.{u}} {T S : Sheaf J RingCat.{u}}
+theorem _root_.Stacks.Root.SheafOfModules.pushforward_comp_restrictScalars {R : Sheaf K RingCat.{u}} {T S : Sheaf J RingCat.{u}}
     (a : T ⟶ (G.sheafPushforwardContinuous RingCat.{u} J K).obj R) (b : S ⟶ T) :
     SheafOfModules.pushforward.{u} a ⋙ SheafOfModules.restrictScalars b =
       SheafOfModules.pushforward.{u} (b ≫ a) := rfl
@@ -172,13 +172,13 @@ end SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-! ### Applying an equality of maps of types -/
 
 /-- An equality of morphisms of types, read on a point. -/
-theorem typeHom_congr_apply {A C : Type u} {g h : A ⟶ C} (e : g = h) (a : A) : g a = h a :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.typeHom_congr_apply {A C : Type u} {g h : A ⟶ C} (e : g = h) (a : A) : g a = h a :=
   congrArg (fun q : A ⟶ C => q a) e
 
 /-! ### The chart projections of the right Kan extension -/
@@ -186,198 +186,198 @@ theorem typeHom_congr_apply {A C : Type u} {g h : A ⟶ C} (e : g = h) (a : A) :
 /-- The projection of the limit of chart sections to one chart, written out: restriction along
 the given morphism followed by the counit of the Kan extension.  This is the definition of
 `AlgebraicGeometry.Space.ranChartCone`, recorded for use in the two naturality lemmas below. -/
-theorem ranChartCone_π_apply (X : AlgebraicSpaces B S hS)
-    (F : (SmallEtale B S hS X.obj)ᵒᵖ ⥤ Type u) (W : SpacesEtale B S hS X)
-    (j : StructuredArrow (op W) (comparisonFunctor B S hS X).op)
-    (a : ((comparisonFunctor B S hS X).op.ran.obj F).obj (op W)) :
-    (ranChartCone B S hS X F W).π.app j a =
-      ((comparisonFunctor B S hS X).op.ranCounit.app F).app j.right
-        (((comparisonFunctor B S hS X).op.ran.obj F).map j.hom a) := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.ranChartCone_π_apply (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (F : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ ⥤ Type u) (W : Stacks.AlgebraicGeometry.Space.SpacesEtale B S hS X)
+    (j : StructuredArrow (op W) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op)
+    (a : ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op.ran.obj F).obj (op W)) :
+    (Stacks.AlgebraicGeometry.Space.ranChartCone B S hS X F W).π.app j a =
+      ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op.ranCounit.app F).app j.right
+        (((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op.ran.obj F).map j.hom a) := rfl
 
 /-- The chart projections are natural in the presheaf: the Kan extension and its counit both
 are. -/
-theorem ranChartCone_π_naturality (X : AlgebraicSpaces B S hS)
-    {F F' : (SmallEtale B S hS X.obj)ᵒᵖ ⥤ Type u} (ψ : F ⟶ F') (W : SpacesEtale B S hS X)
-    (j : StructuredArrow (op W) (comparisonFunctor B S hS X).op)
-    (a : ((comparisonFunctor B S hS X).op.ran.obj F).obj (op W)) :
-    (ranChartCone B S hS X F' W).π.app j
-        (((comparisonFunctor B S hS X).op.ran.map ψ).app (op W) a) =
-      ψ.app j.right ((ranChartCone B S hS X F W).π.app j a) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.ranChartCone_π_naturality (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    {F F' : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ ⥤ Type u} (ψ : F ⟶ F') (W : Stacks.AlgebraicGeometry.Space.SpacesEtale B S hS X)
+    (j : StructuredArrow (op W) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op)
+    (a : ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op.ran.obj F).obj (op W)) :
+    (Stacks.AlgebraicGeometry.Space.ranChartCone B S hS X F' W).π.app j
+        (((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op.ran.map ψ).app (op W) a) =
+      ψ.app j.right ((Stacks.AlgebraicGeometry.Space.ranChartCone B S hS X F W).π.app j a) := by
   have h := CategoryTheory.congr_app
-    ((comparisonFunctor B S hS X).op.ranCounit.naturality ψ) j.right
-  refine (ranChartCone_π_apply B S hS X F' W j _).trans ?_
+    ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op.ranCounit.naturality ψ) j.right
+  refine (Stacks.AlgebraicGeometry.Space.ranChartCone_π_apply B S hS X F' W j _).trans ?_
   refine Eq.trans (congrArg
-    (((comparisonFunctor B S hS X).op.ranCounit.app F').app j.right)
-    (NatTrans.naturality_apply ((comparisonFunctor B S hS X).op.ran.map ψ) j.hom a).symm) ?_
-  exact typeHom_congr_apply h (((comparisonFunctor B S hS X).op.ran.obj F).map j.hom a)
+    (((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op.ranCounit.app F').app j.right)
+    (NatTrans.naturality_apply ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op.ran.map ψ) j.hom a).symm) ?_
+  exact Stacks.AlgebraicGeometry.Space.typeHom_congr_apply h (((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op.ran.obj F).map j.hom a)
 
 /-- The chart projections form a cone: the projection to a chart followed by restriction to a
 chart above it is the projection to the latter. -/
-theorem ranChartCone_π_comp (X : AlgebraicSpaces B S hS)
-    (F : (SmallEtale B S hS X.obj)ᵒᵖ ⥤ Type u) (W : SpacesEtale B S hS X)
-    {j j' : StructuredArrow (op W) (comparisonFunctor B S hS X).op} (φ : j ⟶ j')
-    (a : ((comparisonFunctor B S hS X).op.ran.obj F).obj (op W)) :
-    F.map φ.right ((ranChartCone B S hS X F W).π.app j a) =
-      (ranChartCone B S hS X F W).π.app j' a :=
-  typeHom_congr_apply ((ranChartCone B S hS X F W).w φ) a
+theorem _root_.Stacks.AlgebraicGeometry.Space.ranChartCone_π_comp (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (F : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ ⥤ Type u) (W : Stacks.AlgebraicGeometry.Space.SpacesEtale B S hS X)
+    {j j' : StructuredArrow (op W) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op} (φ : j ⟶ j')
+    (a : ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op.ran.obj F).obj (op W)) :
+    F.map φ.right ((Stacks.AlgebraicGeometry.Space.ranChartCone B S hS X F W).π.app j a) =
+      (Stacks.AlgebraicGeometry.Space.ranChartCone B S hS X F W).π.app j' a :=
+  Stacks.AlgebraicGeometry.Space.typeHom_congr_apply ((Stacks.AlgebraicGeometry.Space.ranChartCone B S hS X F W).w φ) a
 
 /-! ### The base-changed chart as an initial index -/
 
 /-- The base-changed scheme chart `V ×_Y X` of Stacks 03G2, part (4), read as an étale scheme
 chart of `X` above the algebraic space `X ×_Y V`: the structure morphism is the comparison
 isomorphism `AlgebraicGeometry.Space.smallBaseChangeComparisonIso` of the two base changes. -/
-noncomputable def smallBaseChangeIndex (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj) :
-    StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op :=
-  StructuredArrow.mk (Y := op ((smallBaseChange B S hS f hf).obj V))
-    (smallBaseChangeComparisonIso B S hS f hf V).hom.op
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex (f : X ⟶ Y)
+    (hf : yoneda.relativelyRepresentable f.hom) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V)) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op :=
+  StructuredArrow.mk (Y := op ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).obj V))
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeComparisonIso B S hS f hf V).hom.op
 
 /-- **The base-changed chart is an initial index.** For a representable morphism, every étale
 scheme chart of `X` above `X ×_Y V` factors through the base-changed chart `V ×_Y X` by a unique
 morphism of charts: the comparison functor of Stacks 03G1 is fully faithful, so a morphism to
 `X ×_Y V` in the spaces-étale site comes from a unique morphism of scheme charts. -/
-noncomputable def smallBaseChangeIndex_isInitial (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj) :
-    IsInitial (smallBaseChangeIndex B S hS f hf V) := by
-  have := comparisonFunctor_full B S hS X
-  have := comparisonFunctor_faithful B S hS X
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex_isInitial (f : X ⟶ Y)
+    (hf : yoneda.relativelyRepresentable f.hom) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    IsInitial (Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex B S hS f hf V) := by
+  have := Stacks.AlgebraicGeometry.Space.comparisonFunctor_full B S hS X
+  have := Stacks.AlgebraicGeometry.Space.comparisonFunctor_faithful B S hS X
   refine IsInitial.ofUniqueHom (fun j => StructuredArrow.homMk
-    ((comparisonFunctor B S hS X).preimage
-      (j.hom.unop ≫ (smallBaseChangeComparisonIso B S hS f hf V).inv)).op ?_) ?_
-  · change (smallBaseChangeComparisonIso B S hS f hf V).hom.op ≫ _ = j.hom
+    ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).preimage
+      (j.hom.unop ≫ (Stacks.AlgebraicGeometry.Space.smallBaseChangeComparisonIso B S hS f hf V).inv)).op ?_) ?_
+  · change (Stacks.AlgebraicGeometry.Space.smallBaseChangeComparisonIso B S hS f hf V).hom.op ≫ _ = j.hom
     apply Quiver.Hom.unop_inj
-    change (comparisonFunctor B S hS X).map
-        ((comparisonFunctor B S hS X).preimage
-          (j.hom.unop ≫ (smallBaseChangeComparisonIso B S hS f hf V).inv)) ≫
-        (smallBaseChangeComparisonIso B S hS f hf V).hom = j.hom.unop
+    change (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).map
+        ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).preimage
+          (j.hom.unop ≫ (Stacks.AlgebraicGeometry.Space.smallBaseChangeComparisonIso B S hS f hf V).inv)) ≫
+        (Stacks.AlgebraicGeometry.Space.smallBaseChangeComparisonIso B S hS f hf V).hom = j.hom.unop
     rw [Functor.map_preimage, Category.assoc, Iso.inv_hom_id, Category.comp_id]
   · intro j m
     refine StructuredArrow.hom_ext _ _ ?_
     apply Quiver.Hom.unop_inj
-    apply (comparisonFunctor B S hS X).map_injective
-    have h : (comparisonFunctor B S hS X).map m.right.unop ≫
-        (smallBaseChangeComparisonIso B S hS f hf V).hom = j.hom.unop :=
+    apply (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).map_injective
+    have h : (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).map m.right.unop ≫
+        (Stacks.AlgebraicGeometry.Space.smallBaseChangeComparisonIso B S hS f hf V).hom = j.hom.unop :=
       congrArg Quiver.Hom.unop (StructuredArrow.w m)
     exact ((Iso.eq_comp_inv _).2 h).trans (Functor.map_preimage _ _).symm
 
 /-- A morphism of étale charts of `Y` induces a morphism of the base-changed indices, over the
 base change of the morphism of charts. -/
-noncomputable def smallBaseChangeIndexMap (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) {V₁ V₂ : SmallEtale B S hS Y.obj} (k : V₁ ⟶ V₂) :
-    smallBaseChangeIndex B S hS f hf V₂ ⟶
-      (StructuredArrow.mk (((spacesBaseChange B S hS f).functor.map
-          ((comparisonFunctor B S hS Y).map k)).op ≫
-          (smallBaseChangeIndex B S hS f hf V₁).hom) :
-        StructuredArrow (op (chartBaseChange B S hS f V₂))
-          (comparisonFunctor B S hS X).op) :=
-  StructuredArrow.homMk ((smallBaseChange B S hS f hf).map k).op (by
-    change (smallBaseChangeComparisonIso B S hS f hf V₂).hom.op ≫
-        ((comparisonFunctor B S hS X).map ((smallBaseChange B S hS f hf).map k)).op =
-      ((spacesBaseChange B S hS f).functor.map
-          ((comparisonFunctor B S hS Y).map k)).op ≫
-        (smallBaseChangeComparisonIso B S hS f hf V₁).hom.op
-    exact Quiver.Hom.unop_inj ((smallBaseChange_comparison B S hS f hf).hom.naturality k))
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallBaseChangeIndexMap (f : X ⟶ Y)
+    (hf : yoneda.relativelyRepresentable f.hom) {V₁ V₂ : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj} (k : V₁ ⟶ V₂) :
+    Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex B S hS f hf V₂ ⟶
+      (StructuredArrow.mk (((Stacks.AlgebraicGeometry.Space.spacesBaseChange B S hS f).functor.map
+          ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS Y).map k)).op ≫
+          (Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex B S hS f hf V₁).hom) :
+        StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V₂))
+          (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op) :=
+  StructuredArrow.homMk ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).map k).op (by
+    change (Stacks.AlgebraicGeometry.Space.smallBaseChangeComparisonIso B S hS f hf V₂).hom.op ≫
+        ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).map ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).map k)).op =
+      ((Stacks.AlgebraicGeometry.Space.spacesBaseChange B S hS f).functor.map
+          ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS Y).map k)).op ≫
+        (Stacks.AlgebraicGeometry.Space.smallBaseChangeComparisonIso B S hS f hf V₁).hom.op
+    exact Quiver.Hom.unop_inj ((Stacks.AlgebraicGeometry.Space.smallBaseChange_comparison B S hS f hf).hom.naturality k))
 
 /-! ### The comparison of sheaves of sets -/
 
 /-- The projection of the limit of chart sections over `V` to its initial index: the sections of
 the direct image of a presheaf over an étale chart `V` of `Y`, read as sections over the
 base-changed chart `V ×_Y X`. -/
-noncomputable abbrev chartRanApp (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
-    (F : (SmallEtale B S hS X.obj)ᵒᵖ ⥤ Type u) (V : SmallEtale B S hS Y.obj) :
-    ((comparisonFunctor B S hS X).op.ran.obj F).obj (op (chartBaseChange B S hS f V)) ⟶
-      F.obj (op ((smallBaseChange B S hS f hf).obj V)) :=
-  (ranChartCone B S hS X F (chartBaseChange B S hS f V)).π.app
-    (smallBaseChangeIndex B S hS f hf V)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.chartRanApp (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
+    (F : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ ⥤ Type u) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op.ran.obj F).obj (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V)) ⟶
+      F.obj (op ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).obj V)) :=
+  (Stacks.AlgebraicGeometry.Space.ranChartCone B S hS X F (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V)).π.app
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex B S hS f hf V)
 
 /-- The projection to the initial index is an isomorphism: a limit over a category with an
 initial object is the value at that object. -/
-noncomputable def chartRanAppIso (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
-    (F : (SmallEtale B S hS X.obj)ᵒᵖ ⥤ Type u) (V : SmallEtale B S hS Y.obj) :
-    ((comparisonFunctor B S hS X).op.ran.obj F).obj (op (chartBaseChange B S hS f V)) ≅
-      F.obj (op ((smallBaseChange B S hS f hf).obj V)) :=
-  IsLimit.conePointUniqueUpToIso (ranChartIsLimit B S hS X F (chartBaseChange B S hS f V))
-    (limitOfDiagramInitial (smallBaseChangeIndex_isInitial B S hS f hf V) _)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartRanAppIso (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
+    (F : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ ⥤ Type u) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op.ran.obj F).obj (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V)) ≅
+      F.obj (op ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).obj V)) :=
+  IsLimit.conePointUniqueUpToIso (Stacks.AlgebraicGeometry.Space.ranChartIsLimit B S hS X F (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V))
+    (limitOfDiagramInitial (Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex_isInitial B S hS f hf V) _)
 
 /-- The isomorphism of `AlgebraicGeometry.Space.chartRanAppIso` is the chart projection: the
 limit cone over a category with an initial object projects to that object by the identity. -/
-theorem chartRanAppIso_hom (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
-    (F : (SmallEtale B S hS X.obj)ᵒᵖ ⥤ Type u) (V : SmallEtale B S hS Y.obj) :
-    (chartRanAppIso B S hS f hf F V).hom = chartRanApp B S hS f hf F V :=
-  have hπ : (coneOfDiagramInitial (smallBaseChangeIndex_isInitial B S hS f hf V)
-        (StructuredArrow.proj (op (chartBaseChange B S hS f V))
-          (comparisonFunctor B S hS X).op ⋙ F)).π.app
-        (smallBaseChangeIndex B S hS f hf V) = 𝟙 _ :=
-    (congrArg (StructuredArrow.proj (op (chartBaseChange B S hS f V))
-        (comparisonFunctor B S hS X).op ⋙ F).map
-      ((smallBaseChangeIndex_isInitial B S hS f hf V).hom_ext _ (𝟙 _))).trans
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartRanAppIso_hom (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
+    (F : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ ⥤ Type u) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    (Stacks.AlgebraicGeometry.Space.chartRanAppIso B S hS f hf F V).hom = Stacks.AlgebraicGeometry.Space.chartRanApp B S hS f hf F V :=
+  have hπ : (coneOfDiagramInitial (Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex_isInitial B S hS f hf V)
+        (StructuredArrow.proj (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V))
+          (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op ⋙ F)).π.app
+        (Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex B S hS f hf V) = 𝟙 _ :=
+    (congrArg (StructuredArrow.proj (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V))
+        (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op ⋙ F).map
+      ((Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex_isInitial B S hS f hf V).hom_ext _ (𝟙 _))).trans
       (CategoryTheory.Functor.map_id _ _)
   (Category.comp_id _).symm.trans
-    ((congrArg (fun q => (chartRanAppIso B S hS f hf F V).hom ≫ q) hπ.symm).trans
-      ((limitOfDiagramInitial (smallBaseChangeIndex_isInitial B S hS f hf V) _).fac
-        (ranChartCone B S hS X F (chartBaseChange B S hS f V))
-        (smallBaseChangeIndex B S hS f hf V)))
+    ((congrArg (fun q => (Stacks.AlgebraicGeometry.Space.chartRanAppIso B S hS f hf F V).hom ≫ q) hπ.symm).trans
+      ((limitOfDiagramInitial (Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex_isInitial B S hS f hf V) _).fac
+        (Stacks.AlgebraicGeometry.Space.ranChartCone B S hS X F (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V))
+        (Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex B S hS f hf V)))
 
 /-- The chart projection `AlgebraicGeometry.Space.chartRanApp` is an isomorphism of types. -/
-instance isIso_chartRanApp (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
-    (F : (SmallEtale B S hS X.obj)ᵒᵖ ⥤ Type u) (V : SmallEtale B S hS Y.obj) :
-    IsIso (chartRanApp B S hS f hf F V) := by
-  rw [← chartRanAppIso_hom]
+instance _root_.Stacks.AlgebraicGeometry.Space.isIso_chartRanApp (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
+    (F : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ ⥤ Type u) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    IsIso (Stacks.AlgebraicGeometry.Space.chartRanApp B S hS f hf F V) := by
+  rw [← Stacks.AlgebraicGeometry.Space.chartRanAppIso_hom]
   infer_instance
 
 /-- The comparison on one sheaf of sets: the sections of the right Kan extension form of the
 direct image over an étale chart `V` of `Y` are the sections over the base-changed chart
 `V ×_Y X`.  Naturality in `V` is the compatibility of the base-changed indices with morphisms of
 charts. -/
-noncomputable def chartRanSheafHom (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
-    (G : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)) :
-    (smallEtaleDirectImageRan B S hS f).obj G ⟶
-      ((smallBaseChange B S hS f hf).sheafPushforwardContinuous (Type u)
-        (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj)).obj G where
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartRanSheafHom (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
+    (G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRan B S hS f).obj G ⟶
+      ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).sheafPushforwardContinuous (Type u)
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).obj G where
   hom :=
-    { app := fun V => chartRanApp B S hS f hf G.obj V.unop
+    { app := fun V => Stacks.AlgebraicGeometry.Space.chartRanApp B S hS f hf G.obj V.unop
       naturality := fun V₂ V₁ m => by
         ext a
-        refine (ranChartCone_π_map B S hS X G.obj
-          ((spacesBaseChange B S hS f).functor.map
-            ((comparisonFunctor B S hS Y).map m.unop))
-          (smallBaseChangeIndex B S hS f hf V₁.unop) a).trans ?_
-        exact (ranChartCone_π_comp B S hS X G.obj (chartBaseChange B S hS f V₂.unop)
-          (smallBaseChangeIndexMap B S hS f hf m.unop) a).symm }
+        refine (Stacks.AlgebraicGeometry.Space.ranChartCone_π_map B S hS X G.obj
+          ((Stacks.AlgebraicGeometry.Space.spacesBaseChange B S hS f).functor.map
+            ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS Y).map m.unop))
+          (Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex B S hS f hf V₁.unop) a).trans ?_
+        exact (Stacks.AlgebraicGeometry.Space.ranChartCone_π_comp B S hS X G.obj (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V₂.unop)
+          (Stacks.AlgebraicGeometry.Space.smallBaseChangeIndexMap B S hS f hf m.unop) a).symm }
 
 /-- The comparison is natural in the sheaf of sets. -/
-noncomputable def chartRanNatTrans (f : X ⟶ Y)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartRanNatTrans (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) :
-    smallEtaleDirectImageRan B S hS f ⟶
-      (smallBaseChange B S hS f hf).sheafPushforwardContinuous (Type u)
-        (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj) where
-  app G := chartRanSheafHom B S hS f hf G
+    Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRan B S hS f ⟶
+      (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).sheafPushforwardContinuous (Type u)
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) where
+  app G := Stacks.AlgebraicGeometry.Space.chartRanSheafHom B S hS f hf G
   naturality G G' ψ := by
     ext V a
-    exact ranChartCone_π_naturality B S hS X ψ.hom (chartBaseChange B S hS f V.unop)
-      (smallBaseChangeIndex B S hS f hf V.unop) a
+    exact Stacks.AlgebraicGeometry.Space.ranChartCone_π_naturality B S hS X ψ.hom (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V.unop)
+      (Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex B S hS f hf V.unop) a
 
 /-- The comparison `AlgebraicGeometry.Space.chartRanSheafHom` on a sheaf of sets is an
 isomorphism of sheaves. -/
-instance isIso_chartRanSheafHom (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
-    (G : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)) :
-    IsIso (chartRanSheafHom B S hS f hf G) := by
-  have happ : ∀ V : (SmallEtale B S hS Y.obj)ᵒᵖ,
-      IsIso (((sheafToPresheaf (SmallEtale.topology B S hS Y.obj) (Type u)).map
-        (chartRanSheafHom B S hS f hf G)).app V) := fun V =>
-    isIso_chartRanApp B S hS f hf G.obj V.unop
-  have : IsIso ((sheafToPresheaf (SmallEtale.topology B S hS Y.obj) (Type u)).map
-      (chartRanSheafHom B S hS f hf G)) := NatIso.isIso_of_isIso_app _
-  exact isIso_of_reflects_iso _ (sheafToPresheaf (SmallEtale.topology B S hS Y.obj) (Type u))
+instance _root_.Stacks.AlgebraicGeometry.Space.isIso_chartRanSheafHom (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
+    (G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)) :
+    IsIso (Stacks.AlgebraicGeometry.Space.chartRanSheafHom B S hS f hf G) := by
+  have happ : ∀ V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ,
+      IsIso (((sheafToPresheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Type u)).map
+        (Stacks.AlgebraicGeometry.Space.chartRanSheafHom B S hS f hf G)).app V) := fun V =>
+    Stacks.AlgebraicGeometry.Space.isIso_chartRanApp B S hS f hf G.obj V.unop
+  have : IsIso ((sheafToPresheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Type u)).map
+      (Stacks.AlgebraicGeometry.Space.chartRanSheafHom B S hS f hf G)) := NatIso.isIso_of_isIso_app _
+  exact isIso_of_reflects_iso _ (sheafToPresheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Type u))
 
 /-- The natural transformation `AlgebraicGeometry.Space.chartRanNatTrans` is a natural
 isomorphism. -/
-instance isIso_chartRanNatTrans (f : X ⟶ Y)
+instance _root_.Stacks.AlgebraicGeometry.Space.isIso_chartRanNatTrans (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) :
-    IsIso (chartRanNatTrans B S hS f hf) := by
-  have happ : ∀ G : Sheaf (SmallEtale.topology B S hS X.obj) (Type u),
-      IsIso ((chartRanNatTrans B S hS f hf).app G) := fun G =>
-    isIso_chartRanSheafHom B S hS f hf G
+    IsIso (Stacks.AlgebraicGeometry.Space.chartRanNatTrans B S hS f hf) := by
+  have happ : ∀ G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u),
+      IsIso ((Stacks.AlgebraicGeometry.Space.chartRanNatTrans B S hS f hf).app G) := fun G =>
+    Stacks.AlgebraicGeometry.Space.isIso_chartRanSheafHom B S hS f hf G
   exact NatIso.isIso_of_isIso_app _
 
 /-- **For a representable morphism the direct image of sheaves of sets is restriction along base
@@ -386,57 +386,57 @@ change of étale scheme charts**, in the right Kan extension form of the direct 
 Unlike `AlgebraicGeometry.Space.smallEtaleDirectImageIsoSheafPushforward`, which has the same
 endpoints, this one is computable on sections: it is the chart projection
 `AlgebraicGeometry.Space.chartRanApp`.  See the implementation notes. -/
-noncomputable def chartRanIso (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom) :
-    smallEtaleDirectImageRan B S hS f ≅
-      (smallBaseChange B S hS f hf).sheafPushforwardContinuous (Type u)
-        (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj) :=
-  asIso (chartRanNatTrans B S hS f hf)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartRanIso (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom) :
+    Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRan B S hS f ≅
+      (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).sheafPushforwardContinuous (Type u)
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) :=
+  asIso (Stacks.AlgebraicGeometry.Space.chartRanNatTrans B S hS f hf)
 
 /-- Restriction along base change of étale scheme charts preserves finite products (it is a right
 adjoint); recorded here because instance search for it exceeds the default budget. -/
-theorem preservesFiniteProducts_smallBaseChange_sheafPushforwardContinuous (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesFiniteProducts_smallBaseChange_sheafPushforwardContinuous (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) :
-    PreservesFiniteProducts ((smallBaseChange B S hS f hf).sheafPushforwardContinuous (Type u)
-      (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj)) :=
+    PreservesFiniteProducts ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).sheafPushforwardContinuous (Type u)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)) :=
   inferInstance
 
-attribute [local instance] preservesFiniteProducts_smallBaseChange_sheafPushforwardContinuous
+attribute [local instance] Stacks.AlgebraicGeometry.Space.preservesFiniteProducts_smallBaseChange_sheafPushforwardContinuous
 
 /-! ### The structure map -/
 
 /-- At the initial index the induced morphism of charts is the cartesian projection
 `V ×_Y X ⟶ V`: that is the defining property of the comparison isomorphism of the two base
 changes. -/
-theorem chartBaseChangeMap_smallBaseChangeIndex (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj) :
-    chartBaseChangeMap B S hS f V (smallBaseChangeIndex B S hS f hf V) = hf.snd V.obj.hom := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartBaseChangeMap_smallBaseChangeIndex (f : X ⟶ Y)
+    (hf : yoneda.relativelyRepresentable f.hom) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    Stacks.AlgebraicGeometry.Space.chartBaseChangeMap B S hS f V (Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex B S hS f hf V) = hf.snd V.obj.hom := by
   apply yoneda.map_injective
-  refine (yoneda_map_chartBaseChangeMap B S hS f V
-    (smallBaseChangeIndex B S hS f hf V)).trans ?_
+  refine (Stacks.AlgebraicGeometry.Space.yoneda_map_chartBaseChangeMap B S hS f V
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex B S hS f hf V)).trans ?_
   exact congrArg (fun q => q.hom)
-    (smallBaseChangeComparisonIso_hom_projection B S hS f hf V)
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeComparisonIso_hom_projection B S hS f hf V)
 
 open Stacks.Sheaves.ToposPullback in
 /-- The structure map of Stacks 03G8 in its right Kan extension form, read through the
 comparisons of this file, is `AlgebraicGeometry.Space.smallBaseChangeSharp`: on an étale chart
 `V` of `Y` both send a regular function to its pullback along the cartesian projection
 `V ×_Y X ⟶ V`. -/
-theorem structureSharpRan_comp_chartRanIso (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.structureSharpRan_comp_chartRanIso (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) :
-    structureSharpRan B S hS f ≫
-        pullbackRingSheafMapOfNatTrans (SmallEtale.topology B S hS Y.obj)
-          (structureRingSheaf B S hS X) (chartRanIso B S hS f hf).hom ≫
-        (restrictionRingIso (SmallEtale.topology B S hS Y.obj)
-          (SmallEtale.topology B S hS X.obj) (smallBaseChange B S hS f hf)
-          (structureRingSheaf B S hS X)).hom =
-      smallBaseChangeSharp B S hS f hf := by
+    Stacks.AlgebraicGeometry.Space.structureSharpRan B S hS f ≫
+        pullbackRingSheafMapOfNatTrans (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) (Stacks.AlgebraicGeometry.Space.chartRanIso B S hS f hf).hom ≫
+        (restrictionRingIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf)
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).hom =
+      Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS f hf := by
   apply Sheaf.hom_ext
   ext V x
-  refine (congrArg (fun φ => φ x) ((chartIsLimit B S hS f V.unop).fac
-    (chartPullbackCone B S hS f V.unop) (smallBaseChangeIndex B S hS f hf V.unop))).trans ?_
+  refine (congrArg (fun φ => φ x) ((Stacks.AlgebraicGeometry.Space.chartIsLimit B S hS f V.unop).fac
+    (Stacks.AlgebraicGeometry.Space.chartPullbackCone B S hS f V.unop) (Stacks.AlgebraicGeometry.Space.smallBaseChangeIndex B S hS f hf V.unop))).trans ?_
   exact congrArg (fun g => ((forget CommRingCat.{u}).map
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op)) x)
-    (chartBaseChangeMap_smallBaseChangeIndex B S hS f hf V.unop)
+      (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g).op)) x)
+    (Stacks.AlgebraicGeometry.Space.chartBaseChangeMap_smallBaseChangeIndex B S hS f hf V.unop)
 
 open Stacks.Sheaves.ToposPullback in
 /-- **The structure map `f♯ : 𝒪_Y ⟶ f_*𝒪_X` of Stacks 03G8 is, for a representable morphism,
@@ -448,19 +448,19 @@ missing piece: `AlgebraicGeometry.Space.structureSharp` is built through the rig
 of Stacks 03G1 and is here identified with
 `AlgebraicGeometry.Space.smallBaseChangeSharp`, the structure map of the morphism of small étale
 ringed *sites*, through the comparison of the direct images of sheaves of rings. -/
-theorem structureSharp_comp_chartRanIso (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.structureSharp_comp_chartRanIso (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) :
-    structureSharp B S hS f ≫
-        pullbackRingSheafMapOfNatTrans (SmallEtale.topology B S hS Y.obj)
-          (structureRingSheaf B S hS X)
-          (smallEtaleDirectImageRanIso B S hS f ≪≫ chartRanIso B S hS f hf).hom ≫
-        (restrictionRingIso (SmallEtale.topology B S hS Y.obj)
-          (SmallEtale.topology B S hS X.obj) (smallBaseChange B S hS f hf)
-          (structureRingSheaf B S hS X)).hom =
-      smallBaseChangeSharp B S hS f hf := by
-  refine Eq.trans ?_ (structureSharpRan_comp_chartRanIso B S hS f hf)
-  rw [structureSharp, Category.assoc]
-  refine congrArg (fun q => structureSharpRan B S hS f ≫ q) ?_
+    Stacks.AlgebraicGeometry.Space.structureSharp B S hS f ≫
+        pullbackRingSheafMapOfNatTrans (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f ≪≫ Stacks.AlgebraicGeometry.Space.chartRanIso B S hS f hf).hom ≫
+        (restrictionRingIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf)
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).hom =
+      Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS f hf := by
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.Space.structureSharpRan_comp_chartRanIso B S hS f hf)
+  rw [Stacks.AlgebraicGeometry.Space.structureSharp, Category.assoc]
+  refine congrArg (fun q => Stacks.AlgebraicGeometry.Space.structureSharpRan B S hS f ≫ q) ?_
   rw [← Category.assoc, pullbackRingSheafMapOfNatTrans_comp, Iso.trans_hom,
     Iso.inv_hom_id_assoc]
 
@@ -469,28 +469,28 @@ theorem structureSharp_comp_chartRanIso (f : X ⟶ Y)
 /-- Base change of étale scheme charts is continuous for the topologies of the small étale
 ringed sites, with the target topology spelled as the projection `.J` of
 `AlgebraicGeometry.Space.smallEtaleRingedSite`; see the implementation notes. -/
-theorem isContinuous_smallBaseChange_ringedSiteTarget (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isContinuous_smallBaseChange_ringedSiteTarget (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) :
-    (smallBaseChange B S hS f hf).IsContinuous (SmallEtale.topology B S hS Y.obj)
-      (smallEtaleRingedSite B S hS X.obj X.property).J :=
-  isContinuous_smallBaseChange B S hS f hf
+    (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).IsContinuous (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J :=
+  Stacks.AlgebraicGeometry.Space.isContinuous_smallBaseChange B S hS f hf
 
-attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange_ringedSiteTarget
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isContinuous_smallBaseChange_ringedSiteTarget
 
 open Stacks.Sheaves.ToposPullback in
 /-- The comparison of the direct image `f_*𝒪_X` of the structure sheaf of rings with the
 restriction of `𝒪_X` along base change of étale scheme charts, as a morphism of sheaves of
 rings. -/
-noncomputable def chartRingSheafMap (f : X ⟶ Y)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartRingSheafMap (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) :
-    structureRingSheafDirectImage B S hS f ⟶
-      pullbackRingSheaf.{u, u, u, u + 1, u, u + 1} (SmallEtale.topology B S hS Y.obj)
-        ((smallBaseChange B S hS f hf).sheafPushforwardContinuous (Type u)
-          (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj))
-        (structureRingSheaf B S hS X) :=
-  pullbackRingSheafMapOfNatTrans (SmallEtale.topology B S hS Y.obj)
-    (structureRingSheaf B S hS X)
-    (smallEtaleDirectImageRanIso B S hS f ≪≫ chartRanIso B S hS f hf).hom
+    Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f ⟶
+      pullbackRingSheaf.{u, u, u, u + 1, u, u + 1} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+        ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).sheafPushforwardContinuous (Type u)
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj))
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) :=
+  pullbackRingSheafMapOfNatTrans (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+    (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f ≪≫ Stacks.AlgebraicGeometry.Space.chartRanIso B S hS f hf).hom
 
 open Stacks.Sheaves.ToposPullback in
 /-- Restriction of modules along base change of charts, read through the two ring comparisons and
@@ -498,22 +498,22 @@ the structure map of Stacks 03G8, *is*
 `AlgebraicGeometry.Space.smallBaseChangeModulePushforward`: the three restrictions of scalars
 collapse to one along the composite structure map, which is
 `AlgebraicGeometry.Space.structureSharp_comp_chartRanIso`. -/
-theorem smallBaseChangeModulePushforward_eq (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward_eq (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) :
     ((SheafOfModules.pushforward.{u}
-            (𝟙 (((smallBaseChange B S hS f hf).sheafPushforwardContinuous RingCat.{u}
-              (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj)).obj
-              (structureRingSheaf B S hS X))) ⋙
-          SheafOfModules.restrictScalars (restrictionRingIso (SmallEtale.topology B S hS Y.obj)
-            (SmallEtale.topology B S hS X.obj) (smallBaseChange B S hS f hf)
-            (structureRingSheaf B S hS X)).hom) ⋙
-        SheafOfModules.restrictScalars (chartRingSheafMap B S hS f hf)) ⋙
-      SheafOfModules.restrictScalars (structureSharp B S hS f) =
-    smallBaseChangeModulePushforward.{u, u} B S hS f hf := by
-  rw [SheafOfModules.pushforward_comp_restrictScalars, Category.comp_id,
-    SheafOfModules.pushforward_comp_restrictScalars,
-    SheafOfModules.pushforward_comp_restrictScalars, chartRingSheafMap,
-    structureSharp_comp_chartRanIso]
+            (𝟙 (((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).sheafPushforwardContinuous RingCat.{u}
+              (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).obj
+              (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))) ⋙
+          SheafOfModules.restrictScalars (restrictionRingIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+            (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf)
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).hom) ⋙
+        SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.Space.chartRingSheafMap B S hS f hf)) ⋙
+      SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.Space.structureSharp B S hS f) =
+    Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS f hf := by
+  rw [Stacks.Root.SheafOfModules.pushforward_comp_restrictScalars, Category.comp_id,
+    Stacks.Root.SheafOfModules.pushforward_comp_restrictScalars,
+    Stacks.Root.SheafOfModules.pushforward_comp_restrictScalars, Stacks.AlgebraicGeometry.Space.chartRingSheafMap,
+    Stacks.AlgebraicGeometry.Space.structureSharp_comp_chartRanIso]
   rfl
 
 open Stacks.Sheaves.ToposPullback in
@@ -530,23 +530,23 @@ This is the identification that the implementation notes of
 `StacksFrontier/AlgebraicGeometry/Spaces/ClosedImmersionGeometricLength.lean` record as missing;
 with it, results proved for either functor transfer to the other.  It carries no tag; see the
 implementation notes. -/
-noncomputable def modulePushforwardChartIso (f : X ⟶ Y)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) :
-    modulePushforward B S hS f ≅ smallBaseChangeModulePushforward.{u, u} B S hS f hf := by
-  refine ?_ ≪≫ eqToIso (smallBaseChangeModulePushforward_eq B S hS f hf)
+    Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f ≅ Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS f hf := by
+  refine ?_ ≪≫ eqToIso (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward_eq B S hS f hf)
   exact Functor.isoWhiskerRight
-    (pullbackModuleFunctorIsoOfNatIso (SmallEtale.topology B S hS Y.obj)
-        (structureRingSheaf B S hS X)
-        (smallEtaleDirectImageRanIso B S hS f ≪≫ chartRanIso B S hS f hf)
-        (chartRingSheafMap B S hS f hf)
-        (ringSheafMap_pullbackRingSheafMapOfNatTrans (SmallEtale.topology B S hS Y.obj)
-          (structureRingSheaf B S hS X)
-          (smallEtaleDirectImageRanIso B S hS f ≪≫ chartRanIso B S hS f hf).hom) ≪≫
+    (pullbackModuleFunctorIsoOfNatIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f ≪≫ Stacks.AlgebraicGeometry.Space.chartRanIso B S hS f hf)
+        (Stacks.AlgebraicGeometry.Space.chartRingSheafMap B S hS f hf)
+        (ringSheafMap_pullbackRingSheafMapOfNatTrans (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f ≪≫ Stacks.AlgebraicGeometry.Space.chartRanIso B S hS f hf).hom) ≪≫
       Functor.isoWhiskerRight
-        (restrictionModuleIso (SmallEtale.topology B S hS Y.obj)
-          (SmallEtale.topology B S hS X.obj) (smallBaseChange B S hS f hf)
-          (structureRingSheaf B S hS X)) _)
-    (SheafOfModules.restrictScalars (structureSharp B S hS f))
+        (restrictionModuleIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf)
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)) _)
+    (SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.Space.structureSharp B S hS f))
 
 /-! ### The direct image along a closed immersion -/
 
@@ -557,10 +557,10 @@ flatness, support and finiteness results on chart direct images are stated — c
 `AlgebraicGeometry.Space.modulePushforward` of Stacks 03LU.  This is the specialisation of
 `AlgebraicGeometry.Space.modulePushforwardChartIso` at which those results apply to the direct
 image of Stacks 03LU. -/
-noncomputable def modulePushforwardIsoChartDirectImage (f : X ⟶ Y)
-    (hf : IsClosedImmersion B S hS f.hom) (G : Modules.{u, u} B S hS X.obj X.property) :
-    (modulePushforward B S hS f).obj G ≅ chartDirectImage.{u, u} B S hS f hf G :=
-  (modulePushforwardChartIso B S hS f hf.rep).app G
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardIsoChartDirectImage (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS f.hom) (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj G ≅ Stacks.AlgebraicGeometry.Space.chartDirectImage.{u, u} B S hS f hf G :=
+  (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f hf.rep).app G
 
 end AlgebraicGeometry.Space
 

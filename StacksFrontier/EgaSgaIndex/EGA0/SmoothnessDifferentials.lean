@@ -625,7 +625,7 @@ add_to_ega "0 21.8.8" FractionRing
 add_to_ega "0 21.8.8" "one variable" LaurentSeries.instIsFractionRingPowerSeries
 add_to_ega "0 21.9.5" Module.finrank
 add_to_ega "0 21.9.5" Module.rank
-add_to_ega "0 21.9.7" MvRatFunc
+add_to_ega "0 21.9.7" Stacks.MvRatFunc
 add_to_ega "0 21.9.8" Ideal.ResidueField
 add_to_ega "0 21.9.8" "𝔭 = 0 in a domain" instIsFractionRingResidueFieldBotIdeal
 add_to_ega "0 22.1.3" DualNumber
@@ -659,7 +659,7 @@ add_to_ega "0 22.4.1" Module.finrank
 add_to_ega "0 22.4.1" Module.rank
 add_to_ega "0 22.4.1" MvPolynomial
 add_to_ega "0 22.4.1" Polynomial.Monic
-add_to_ega "0 22.4.1" "(i), special case" Polynomial.Monic.finrank_adjoinRoot
+add_to_ega "0 22.4.1" "(i), special case" Stacks.Polynomial.Monic.finrank_adjoinRoot
 add_to_ega "0 22.4.1" "(i), special case" Polynomial.Monic.free_adjoinRoot
 add_to_ega "0 22.4.1" "(i), special case" Polynomial.Monic.free_quotient
 add_to_ega "0 22.4.3" Polynomial.IsDistinguishedAt

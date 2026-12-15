@@ -62,7 +62,7 @@ universe u v w x y
 
 namespace Stacks.Discriminant
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- Restriction of `A`-linear functionals along an `A`-algebra map `r : F →ₐ[A] H`, as an
 `F`-linear map for the natural actions of `F` and `H` on their duals. -/

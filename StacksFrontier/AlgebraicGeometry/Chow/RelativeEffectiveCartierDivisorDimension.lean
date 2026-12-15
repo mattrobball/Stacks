@@ -79,12 +79,12 @@ theorem topologicalKrullDim_eq_iSup_irreducibleComponents (T : Type*) [Topologic
         (Order.height (⟨W, hW.1, isClosed_of_mem_irreducibleComponents W hW⟩ :
           IrreducibleCloseds T) : WithBot ℕ∞) := by
       exact_mod_cast Order.height_mono (show Z ≤ _ from hZW)
-    _ ≤ topologicalKrullDim W := height_le_topologicalKrullDim _
+    _ ≤ topologicalKrullDim W := AlgebraicGeometry.height_le_topologicalKrullDim _
 
 /-- On an equidimensional space the dimension is the dimension of any irreducible component. -/
 @[ega "0 14.1.3" "finite dimension"]
 private theorem topologicalKrullDim_eq_of_equidimensional {T : Type u}
-    [TopologicalSpace T] (hT : Equidimensional T) {W : Set T} (hW : W ∈ irreducibleComponents T) :
+    [TopologicalSpace T] (hT : Stacks.TopologicalSpace.Equidimensional T) {W : Set T} (hW : W ∈ irreducibleComponents T) :
     topologicalKrullDim T = topologicalKrullDim W := by
   rw [topologicalKrullDim_eq_iSup_irreducibleComponents T]
   exact le_antisymm (iSup_le fun W' ↦ iSup_le fun hW' ↦ (hT W' hW' W hW).le)
@@ -98,7 +98,7 @@ private theorem equidimensional_of_homeomorph {A B : Type*} [TopologicalSpace A]
   calc topologicalKrullDim Z = topologicalKrullDim (e '' Z) :=
         (e.image Z).isHomeomorph.topologicalKrullDim_eq
     _ = topologicalKrullDim (e '' W) :=
-        hB _ (e.image_mem_irreducibleComponents hZ) _ (e.image_mem_irreducibleComponents hW)
+        hB _ ((Homeomorph.image_mem_irreducibleComponents e hZ)) _ ((Homeomorph.image_mem_irreducibleComponents e hW))
     _ = topologicalKrullDim W := (e.image W).isHomeomorph.topologicalKrullDim_eq.symm
 
 /-! ### The dimension of an irreducible component as a closed subscheme -/
@@ -146,7 +146,7 @@ theorem topologicalKrullDim_irreducibleComponents_of_isEffectiveCartierDivisor
     (C : ChowSituation.{u}) [JacobsonSpace C.S]
     (hδ : ∀ t : C.S, IsClosed ({t} : Set C.S) → C.dimensionFunction t = 0)
     {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (n : ℕ)
-    (hX : Equidimensional X) (hXdim : topologicalKrullDim X = (n : WithBot ℕ∞))
+    (hX : Stacks.TopologicalSpace.Equidimensional X) (hXdim : topologicalKrullDim X = (n : WithBot ℕ∞))
     (D : X.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
     (hDne : Nonempty D.subscheme) :
     (∀ W : Set D.subscheme, W ∈ irreducibleComponents D.subscheme →
@@ -182,29 +182,29 @@ theorem topologicalKrullDim_irreducibleComponents_of_isEffectiveCartierDivisor
     have hηy : η ⤳ y := hηA.specializes (hyA (subset_closure rfl))
     set T : IrreducibleCloseds X :=
       ⟨A, hA.1, isClosed_of_mem_irreducibleComponents A hA⟩ with hTdef
-    have hTeq : IrreducibleCloseds.closureSingleton η = T := IrreducibleCloseds.ext hηA
-    have hcoheightV : Order.coheight (IrreducibleCloseds.closureSingleton y) = (1 : ℕ∞) := by
+    have hTeq : Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton η = T := IrreducibleCloseds.ext hηA
+    have hcoheightV : Order.coheight (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y) = (1 : ℕ∞) := by
       have hV : (irreducibleSetEquivPoints (α := X)).symm y =
-          IrreducibleCloseds.closureSingleton y := IrreducibleCloseds.ext rfl
-      calc Order.coheight (IrreducibleCloseds.closureSingleton y)
+          Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y := IrreducibleCloseds.ext rfl
+      calc Order.coheight (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y)
           = Order.coheight ((irreducibleSetEquivPoints (α := X)).symm y) :=
             congrArg Order.coheight hV.symm
         _ = Order.coheight y :=
             Order.coheight_orderIso (irreducibleSetEquivPoints (α := X)).symm y
         _ = 1 := hcoheight
-    have hVT : IrreducibleCloseds.closureSingleton y ≤ T := hyA
+    have hVT : Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y ≤ T := hyA
     have hTmax : IsMax T := fun Z hZ ↦ hA.2 Z.isIrreducible hZ
-    have hVTne : IrreducibleCloseds.closureSingleton y ≠ T := by
+    have hVTne : Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y ≠ T := by
       intro heq
       rw [heq, Order.coheight_eq_zero.mpr hTmax] at hcoheightV
       norm_num at hcoheightV
     have htopcod : IrreducibleClosedsCodim.topCodim
-        (IrreducibleCloseds.closureSingleton y) T = 1 := by
+        (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y) T = 1 := by
       refine le_antisymm ?_ (one_le_topCodim_of_lt _ _ (lt_of_le_of_ne hVT hVTne))
       rw [IrreducibleClosedsCodim.topCodim_le_iff]
       intro q hhead _
       have hlen : (q.length : ℕ∞) ≤
-          Order.coheight (IrreducibleCloseds.closureSingleton y) := by
+          Order.coheight (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y) := by
         rw [← hhead]
         exact Order.length_le_coheight_head
       simpa [hcoheightV] using hlen
@@ -290,13 +290,13 @@ namespace AlgebraicGeometry
 /-- **The relative dimension of a relative effective Cartier divisor.** If `p : X ⟶ Y` is
 locally of finite type of relative dimension `r + 1` and `D ⊆ X` is a relative effective Cartier
 divisor on `X/Y` (Stacks 062T), then `p|_D : D ⟶ Y` has relative dimension `r`. -/
-theorem relativeDimension_of_isRelativeEffectiveCartierDivisor {X Y : Scheme.{u}} (p : X ⟶ Y)
-    [LocallyOfFiniteType p] (r : ℕ) (hp : RelativeDimension p (r + 1)) (D : X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.relativeDimension_of_isRelativeEffectiveCartierDivisor {X Y : Scheme.{u}} (p : X ⟶ Y)
+    [LocallyOfFiniteType p] (r : ℕ) (hp : Stacks.AlgebraicGeometry.RelativeDimension p (r + 1)) (D : X.IdealSheafData)
     (hD : Stacks.Divisors.IsRelativeEffectiveCartierDivisor p D) :
-    RelativeDimension (D.subschemeι ≫ p) r := by
+    Stacks.AlgebraicGeometry.RelativeDimension (D.subschemeι ≫ p) r := by
   classical
   have : Flat (D.subschemeι ≫ p) := hD.2
-  rw [relativeDimension_iff]
+  rw [Stacks.AlgebraicGeometry.relativeDimension_iff]
   intro s hs
   let E := Stacks.Chow.comapFiberHomeo p D s
   have hDne : Nonempty (D.comap (p.fiberι s)).subscheme := ⟨E.symm hs.some⟩
@@ -313,7 +313,7 @@ theorem relativeDimension_of_isRelativeEffectiveCartierDivisor {X Y : Scheme.{u}
     (Stacks.Chow.fieldChowSituation ↥(Y.residueField s))
     (fun t _ ↦ Stacks.Chow.fieldChowSituation_dimensionFunction ↥(Y.residueField s) t)
     (p.fiberToSpecResidueField s) (r + 1) hXequi hXdim (D.comap (p.fiberι s)) hDfib hDne
-  have hequi : TopologicalSpace.Equidimensional (D.comap (p.fiberι s)).subscheme :=
+  have hequi : Stacks.TopologicalSpace.Equidimensional (D.comap (p.fiberι s)).subscheme :=
     fun V hV W hW ↦ by rw [hdrop.1 V hV, hdrop.1 W hW]
   refine ⟨Stacks.Chow.equidimensional_of_homeomorph E.symm hequi, ?_⟩
   rw [E.symm.isHomeomorph.topologicalKrullDim_eq, hdrop.2]

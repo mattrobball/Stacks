@@ -51,14 +51,16 @@ the only models at which it is proved at module universe `u + 1`; they name the 
 * [Stacks Project, Tag 07B3](https://stacks.math.columbia.edu/tag/07B3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open DerivedCategory.KernelColocalization
 
 universe u w t t'
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
@@ -72,7 +74,7 @@ attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclus
   hasPointwiseRightKanExtension_inclusion_addCommGrpCat_largeSections
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-! ### Stacks 07B9 (2)(c) -/
 
@@ -219,10 +221,10 @@ theorem exists_distTriang_derivedModuleLowerShriekSuccAdjunction_counit :
 private lemma admissibilitySucc :
     letI := HasDerivedCategory.standard
       (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))
-    (interIn (parasiticModulesSucc B S hS 𝒳)
-        (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳)).IsLeftAdmissible ∧
-      ((interLeftOrthogonalIn (parasiticModulesSucc B S hS 𝒳)
-          (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳)).IsRightAdmissible ∧
+    (CategoryTheory.ObjectProperty.IsLeftAdmissible (interIn (parasiticModulesSucc B S hS 𝒳)
+        (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳))) ∧
+      ((CategoryTheory.ObjectProperty.IsRightAdmissible (interLeftOrthogonalIn (parasiticModulesSucc B S hS 𝒳)
+          (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳))) ∧
         interIn (parasiticModulesSucc B S hS 𝒳) (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳) =
           (interLeftOrthogonalIn (parasiticModulesSucc B S hS 𝒳)
             (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳)).rightOrthogonal) ∧
@@ -257,8 +259,8 @@ private lemma admissibilitySucc :
 theorem interIn_parasiticModulesSucc_isLeftAdmissible :
     letI := HasDerivedCategory.standard
       (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))
-    (interIn (parasiticModulesSucc B S hS 𝒳)
-      (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳)).IsLeftAdmissible :=
+    (CategoryTheory.ObjectProperty.IsLeftAdmissible (interIn (parasiticModulesSucc B S hS 𝒳)
+      (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳))) :=
   (admissibilitySucc B E h S hS 𝒳).1
 
 /-- **Stacks 0H11** at module universe `u + 1`, second assertion: the left orthogonal `𝒜` of
@@ -267,8 +269,8 @@ theorem interIn_parasiticModulesSucc_isLeftAdmissible :
 theorem interLeftOrthogonalIn_parasiticModulesSucc_isRightAdmissible :
     letI := HasDerivedCategory.standard
       (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))
-    (interLeftOrthogonalIn (parasiticModulesSucc B S hS 𝒳)
-        (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳)).IsRightAdmissible ∧
+    (CategoryTheory.ObjectProperty.IsRightAdmissible (interLeftOrthogonalIn (parasiticModulesSucc B S hS 𝒳)
+        (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳))) ∧
       interIn (parasiticModulesSucc B S hS 𝒳) (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳) =
         (interLeftOrthogonalIn (parasiticModulesSucc B S hS 𝒳)
           (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳)).rightOrthogonal :=
@@ -293,8 +295,8 @@ theorem interLeftOrthogonalIn_parasiticModulesSucc_isSaturated :
       (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))
     (interLeftOrthogonalIn (parasiticModulesSucc B S hS 𝒳)
         (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳)).IsClosedUnderIsomorphisms ∧
-      (interLeftOrthogonalIn (parasiticModulesSucc B S hS 𝒳)
-        (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳)).IsSaturated ∧
+      (CategoryTheory.ObjectProperty.IsSaturated (interLeftOrthogonalIn (parasiticModulesSucc B S hS 𝒳)
+        (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳))) ∧
       (interLeftOrthogonalIn (parasiticModulesSucc B S hS 𝒳)
         (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳)).IsTriangulated :=
   let := HasDerivedCategory.standard
@@ -314,8 +316,8 @@ theorem interLeftOrthogonal_parasiticModulesSucc_isSaturated
     [HasDerivedCategory.{t'} (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))] :
     (interLeftOrthogonal (parasiticModulesSucc B S hS 𝒳)
         (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳)).IsClosedUnderIsomorphisms ∧
-      (interLeftOrthogonal (parasiticModulesSucc B S hS 𝒳)
-        (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳)).IsSaturated ∧
+      (CategoryTheory.ObjectProperty.IsSaturated (interLeftOrthogonal (parasiticModulesSucc B S hS 𝒳)
+        (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳))) ∧
       (interLeftOrthogonal (parasiticModulesSucc B S hS 𝒳)
         (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳)).IsTriangulated :=
   isSaturated_interLeftOrthogonal _ _
@@ -335,3 +337,4 @@ theorem interLeftOrthogonalToClass_parasiticModulesSucc_comp_isEquivalence :
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

@@ -98,7 +98,7 @@ terms, which are checked by conversion rather than by instance search.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.ProjectionFormulaPerfect
 open Stacks.DerivedTensor.RingedSite
@@ -218,7 +218,7 @@ abbrev tildeD : DerivedCategory (ModuleCat.{u} R) ⥤
 `D_QCoh(𝒪_{Spec R})`, and the latter is closed under direct sums. -/
 theorem preservesColimitsOfShape_discrete_tildeD (I : Type u) :
     PreservesColimitsOfShape (Discrete I) (tildeD R) :=
-  preservesColimitsOfShape_comp' (derivedTilde R) (derivedQCoh (Spec R)).ι inferInstance
+  preservesColimitsOfShape_comp' (AlgebraicGeometry.derivedTilde R) (derivedQCoh (Spec R)).ι inferInstance
     (preservesColimitsOfShape_discrete_derivedQCoh_ι (Spec R) I)
 
 /-- **Derived sheafification carries the regular module in degree zero to the structure sheaf in
@@ -307,7 +307,7 @@ commutes with direct sums by [Stacks, Tag 08DZ]. -/
 theorem preservesColimitsOfShape_discrete_tildeD_comp_projectionFormulaTarget (I : Type u) :
     PreservesColimitsOfShape (Discrete I)
       (tildeD R ⋙ projectionFormulaTarget p.toLRSHom.toShHom E) :=
-  preservesColimitsOfShape_comp' (derivedTilde R)
+  preservesColimitsOfShape_comp' (AlgebraicGeometry.derivedTilde R)
     (targetLift R p E hE ⋙ (derivedQCoh V).ι ⋙ derivedPushforward p.toLRSHom.toShHom)
     inferInstance
     (preservesColimitsOfShape_comp' (targetLift R p E hE)

@@ -68,13 +68,15 @@ the projectivity of the module of global sections.
 * [Stacks Project, Tag 01BG](https://stacks.math.columbia.edu/tag/01BG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **The module of global sections of a finite locally free quasi-coherent module on a spectrum
 is finitely generated projective.** The sheaf is the one associated with its module of global
@@ -90,8 +92,8 @@ theorem finite_and_projective_moduleSpecΓ_of_isFiniteLocallyFree {R : Type u} [
     Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent (R := CommRingCat.of R) F
   let e : tilde (R := CommRingCat.of R) (ModuleCat.of R (moduleSpecΓFunctor.obj F)) ≅ F :=
     @asIso _ _ _ _ F.fromTildeΓ hfrom
-  have htilde : (tilde (R := CommRingCat.of R)
-      (ModuleCat.of R (moduleSpecΓFunctor.obj F))).IsFiniteLocallyFree := by
+  have htilde : (IsFiniteLocallyFree (tilde (R := CommRingCat.of R)
+      (ModuleCat.of R (moduleSpecΓFunctor.obj F)))) := by
     intro x
     obtain ⟨U, hx, I, hI, ⟨eU⟩⟩ := hF x
     exact ⟨U, hx, I, hI, ⟨(Scheme.Modules.restrictFunctor (Scheme.Opens.ι U)).mapIso e ≪≫ eU⟩⟩
@@ -162,3 +164,4 @@ theorem nonempty_splitting_of_shortExact_of_isFiniteLocallyFree {X : Scheme.{u}}
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

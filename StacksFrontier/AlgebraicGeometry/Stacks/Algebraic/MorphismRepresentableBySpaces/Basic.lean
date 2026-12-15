@@ -21,9 +21,10 @@ algebraic space over `U`.
 * [Stacks Project, Tag 02ZW](https://stacks.math.columbia.edu/tag/02ZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry
 
@@ -44,9 +45,10 @@ public abbrev IsRepresentableByAlgebraicSpaces (B : AlgebraicGeometry.BigFppfSit
     ∀ (y : 𝒰 ⥤ 𝒴.obj) (_hy : y ⋙ 𝒴.p = p𝒰), ∃ F : 𝒰ᵒᵖ ⥤ Type u,
       AlgebraicGeometry.IsAlgebraicSpace B U.left.obj U.left.property F ∧
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst p𝒰 𝒳.p 𝒴.p y f.toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p)
+          (CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒳.p 𝒴.p y f.toFunctor)
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 end AlgebraicGeometry
 
 end
+end Stacks

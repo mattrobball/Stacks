@@ -35,13 +35,15 @@ general case is the tower of transcendence degree one steps
 * J.-P. Serre, *Cohomologie galoisienne*, Chapter II, §4.2
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **The bound along a field extension of transcendence degree at most one**, for coefficients
 killed by a positive integer `n`: if `c` bounds the cohomology of `Spec K`, then `1 + c` bounds
@@ -82,3 +84,4 @@ theorem trdegVanishingBound (n : ℕ) : TrdegVanishingBound.{u} n := by
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

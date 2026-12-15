@@ -123,13 +123,15 @@ morphism out of an initial object and its naturality is automatic.
 * [Stacks Project, Tag 08PM](https://stacks.math.columbia.edu/tag/08PM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### Adjoining variables to a simplicial algebra -/
 
@@ -395,3 +397,4 @@ end TrivialKanFibration
 end CommAlgCat
 
 end
+end Stacks

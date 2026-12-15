@@ -97,26 +97,28 @@ as in `AlgebraicGeometry.Space.NoetherianApproximation`.
 * [Stacks Project, Tag 07SD](https://stacks.math.columbia.edu/tag/07SD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
 /-- A separated morphism followed by an isomorphism is separated. -/
-private theorem isSeparated_comp_of_isIso_right (hZ : B.Contains (⊤_ Scheme.{u}))
-    {P Q R : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} {f : P ⟶ Q} (g : Q ⟶ R) [IsIso g]
-    (hf : IsSeparated B (⊤_ Scheme.{u}) hZ f) : IsSeparated B (⊤_ Scheme.{u}) hZ (f ≫ g) :=
+private theorem isSeparated_comp_of_isIso_right (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    {P Q R : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} {f : P ⟶ Q} (g : Q ⟶ R) [IsIso g]
+    (hf : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f) : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (f ≫ g) :=
   isSeparated_comp B _ hZ _ _ hf (isSeparated_of_isIso B _ hZ _)
 
 /-- A separated morphism preceded by an isomorphism is separated. -/
-private theorem isSeparated_comp_of_isIso_left (hZ : B.Contains (⊤_ Scheme.{u}))
-    {P Q R : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : P ⟶ Q) [IsIso f] {g : Q ⟶ R}
-    (hg : IsSeparated B (⊤_ Scheme.{u}) hZ g) : IsSeparated B (⊤_ Scheme.{u}) hZ (f ≫ g) :=
+private theorem isSeparated_comp_of_isIso_left (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    {P Q R : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : P ⟶ Q) [IsIso f] {g : Q ⟶ R}
+    (hg : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ g) : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (f ≫ g) :=
   isSeparated_comp B _ hZ _ _ (isSeparated_of_isIso B _ hZ _) hg
 
 /- The theorem below is untagged: it is a step in the proof of Stacks 0F4D, whose registration
@@ -128,28 +130,28 @@ morphism of finite type to an algebraic space over `Spec ℤ` which is quasi-com
 quasi-separated and of finite type over `Spec ℤ` has a compactification. Then so does every
 separated morphism of finite type `f : X ⟶ Y`. -/
 theorem hasCompactification_of_forall_isFiniteType_viewOverIntegers
-    (hZ : B.Contains (⊤_ Scheme.{u}))
-    (hNoeth : ∀ {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : X ⟶ Y),
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X → IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Y →
-      IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Y →
-      IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Y →
-      IsFiniteType B (⊤_ Scheme.{u}) hZ
-        (terminal.from (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ Y)) →
-      IsSeparated B (⊤_ Scheme.{u}) hZ f → IsFiniteType B (⊤_ Scheme.{u}) hZ f →
-      HasCompactification B (⊤_ Scheme.{u}) hZ f)
-    {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X) (hY : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Y)
-    (hYqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Y)
-    (hYqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Y)
-    (hsep : IsSeparated B (⊤_ Scheme.{u}) hZ f) (hft : IsFiniteType B (⊤_ Scheme.{u}) hZ f) :
-    HasCompactification B (⊤_ Scheme.{u}) hZ f := by
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (hNoeth : ∀ {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : X ⟶ Y),
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X → IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y →
+      IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y →
+      IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Y →
+      IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+        (terminal.from (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Y)) →
+      IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f → IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f →
+      HasCompactification B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f)
+    {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X) (hY : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y)
+    (hYqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y)
+    (hYqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Y)
+    (hsep : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f) (hft : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f) :
+    HasCompactification B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f := by
   obtain ⟨X', i, f', hX', hi, hf'sep, hf'fp, rfl⟩ :=
     exists_isClosedImmersion_isSeparated_isFinitePresentation_of_isFiniteType B _ hZ hX hY f hft
       hsep hYqc hYqs
   refine HasCompactification.of_isClosedImmersion i hX' hY hi ?_
   -- Stacks 07SU: a Noetherian approximation of `Y` whose system satisfies the convention.
   obtain ⟨U, a, -, has, hae⟩ :=
-    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B (⊤_ Scheme.{u}) hZ Y hY).mp
+    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y hY).mp
       hYqc
   obtain ⟨A, hconv⟩ := hasConventionalNoetherianApproximation_of_etaleAtlas hY hYqc hYqs U a has
     hae
@@ -157,26 +159,26 @@ theorem hasCompactification_of_forall_isFiniteType_viewOverIntegers
   let := A.nonempty
   let := A.isDirected
   let D := A.diagram
-  have hQc : ∀ j, IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (D.obj j) := fun j =>
+  have hQc : ∀ j, IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.obj j) := fun j =>
     isQuasiCompactSpace_of_isFiniteType_viewOverIntegers hZ (A.isFiniteTypeOverIntegers j)
-  have hL : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (limit D) :=
-    isAlgebraicSpace_limit_of_siteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ D hconv
+  have hL : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (limit D) :=
+    isAlgebraicSpace_limit_of_siteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ D hconv
       A.isAlgebraicSpace A.isAffineHom_map hQc
   -- The given limit cone identifies `Y` with `lim Y_i`; replace `f'` by `X' ⟶ lim Y_i`.
   let e : Y ≅ limit D := A.isLimit.conePointUniqueUpToIso (limit.isLimit D)
   refine HasCompactification.of_isPullback (q := 𝟙 X') (f := f' ≫ e.hom) (g := e.hom)
     (IsPullback.of_horiz_isIso ⟨by simp⟩) hL hY ?_
-  have hf''sep : IsSeparated B (⊤_ Scheme.{u}) hZ (f' ≫ e.hom) :=
+  have hf''sep : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (f' ≫ e.hom) :=
     isSeparated_comp_of_isIso_right hZ _ hf'sep
-  have hf''fp : IsFinitePresentation B (⊤_ Scheme.{u}) hZ (f' ≫ e.hom) :=
-    isFinitePresentation_of_isPullback B (⊤_ Scheme.{u}) hZ hX' hX' hL hY
+  have hf''fp : IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (f' ≫ e.hom) :=
+    isFinitePresentation_of_isPullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hX' hX' hL hY
       (IsPullback.of_horiz_isIso (fst := 𝟙 X') (snd := f' ≫ e.hom) (f := f') (g := e.inv)
         ⟨by simp⟩) hf'fp
   generalize f' ≫ e.hom = f'' at hf''sep hf''fp ⊢
   clear hf'sep hf'fp
   -- Stacks 07SK: `X' ⟶ lim Y_i` descends to a morphism of finite presentation over a stage.
   obtain ⟨j₀, Xi, hXi, hXifp, ⟨φ⟩⟩ :=
-    exists_model_of_finitePresentation_of_siteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ hZ D
+    exists_model_of_finitePresentation_of_siteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ D
       A.isAlgebraicSpace A.isAffineHom_map hQc A.isAbsolutelyQuasiSeparated hconv hL
       (Over.mk f'') hX' hf''fp
   have hφ : φ.hom.left ≫ pullback.snd Xi.hom (limit.π D j₀) = f'' := Over.w φ.hom
@@ -184,44 +186,44 @@ theorem hasCompactification_of_forall_isFiniteType_viewOverIntegers
   have : IsIso φ.hom.left := inferInstanceAs (IsIso ((Over.forget _).mapIso φ).hom)
   have : IsIso φ.inv.left := inferInstanceAs (IsIso ((Over.forget _).mapIso φ).inv)
   -- Stacks 0851: separatedness descends to a later stage.
-  have hXiqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Xi.left :=
-    isQuasiCompactSpace_source_of_isQuasiCompact B (⊤_ Scheme.{u}) hZ (A.isAlgebraicSpace j₀)
+  have hXiqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Xi.left :=
+    isQuasiCompactSpace_source_of_isQuasiCompact B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.isAlgebraicSpace j₀)
       (hQc j₀) hXifp.2.1
-  have hXiqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Xi.left :=
-    isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ hXi
+  have hXiqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Xi.left :=
+    isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ hXi
       (A.isAbsolutelyQuasiSeparated j₀) hXifp.2.2
-  have hfst : IsSeparated B (⊤_ Scheme.{u}) hZ (pullback.fst (limit.π D j₀) Xi.hom) := by
+  have hfst : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (pullback.fst (limit.π D j₀) Xi.hom) := by
     rw [← pullbackSymmetry_hom_comp_snd, ← hφ']
     exact isSeparated_comp_of_isIso_left hZ _ (isSeparated_comp_of_isIso_left hZ _ hf''sep)
-  have hsepLim : IsSeparated B (⊤_ Scheme.{u}) hZ (pullback.map (limit.π D (op (unop j₀))) Xi.hom
+  have hsepLim : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (pullback.map (limit.π D (op (unop j₀))) Xi.hom
       (limit.π D (op (unop j₀))) (𝟙 _) (𝟙 _) Xi.hom (𝟙 _) (by simp) (by simp)) := by
-    refine isSeparated_of_comp B (⊤_ Scheme.{u}) hZ _
+    refine isSeparated_of_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _
       (pullback.fst (limit.π D j₀) (𝟙 (D.obj j₀))) ?_
     rw [pullback.lift_fst, Category.comp_id]
     exact hfst
   obtain ⟨i, hi, hsepi⟩ :=
-    exists_isSeparated_pullbackMap_of_siteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ hZ D
+    exists_isSeparated_pullbackMap_of_siteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ D
       A.isAlgebraicSpace A.isAffineHom_map hconv hQc (unop j₀) Xi.hom (𝟙 _) Xi.hom
       (Category.comp_id _) hXi (A.isAlgebraicSpace j₀) (A.isAbsolutelyQuasiSeparated j₀) hXiqc
       hXiqs (hQc j₀) (A.isAbsolutelyQuasiSeparated j₀) hsepLim
   let b : D.obj (op i) ⟶ D.obj j₀ := D.map (homOfLE hi).op
-  let g : pullback b Xi.hom ⟶ D.obj (op i) := pullback.fst b Xi.hom
-  have hgsep : IsSeparated B (⊤_ Scheme.{u}) hZ g := by
+  let g : Limits.pullback b Xi.hom ⟶ D.obj (op i) := pullback.fst b Xi.hom
+  have hgsep : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ g := by
     have : IsIso (pullback.fst b (𝟙 (D.obj j₀))) := pullback_fst_iso_of_right_iso _ _
     have hw : g = pullback.map b Xi.hom b (𝟙 _) (𝟙 _) Xi.hom (𝟙 _) (by simp) (by simp) ≫
         pullback.fst b (𝟙 (D.obj j₀)) := by
       rw [pullback.lift_fst, Category.comp_id]
     rw [hw]
     exact isSeparated_comp_of_isIso_right hZ _ hsepi
-  have hPi : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (pullback b Xi.hom) :=
-    isAlgebraicSpace_pullback B (⊤_ Scheme.{u}) hZ _ _ (A.isAlgebraicSpace (op i)) hXi
+  have hPi : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Limits.pullback b Xi.hom) :=
+    isAlgebraicSpace_pullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ (A.isAlgebraicSpace (op i)) hXi
       (A.isAlgebraicSpace j₀)
-  have hgft : IsFiniteType B (⊤_ Scheme.{u}) hZ g :=
-    isFiniteType_of_isFinitePresentation B (⊤_ Scheme.{u}) hZ
-      (isFinitePresentation_of_isPullback B (⊤_ Scheme.{u}) hZ hPi hXi
+  have hgft : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ g :=
+    isFiniteType_of_isFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (isFinitePresentation_of_isPullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hPi hXi
         (A.isAlgebraicSpace (op i)) (A.isAlgebraicSpace j₀)
         (IsPullback.of_hasPullback b Xi.hom).flip hXifp)
-  have hgc : HasCompactification B (⊤_ Scheme.{u}) hZ g :=
+  have hgc : HasCompactification B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ g :=
     hNoeth g hPi (A.isAlgebraicSpace (op i)) (hQc (op i))
       (A.isAbsolutelyQuasiSeparated (op i)) (A.isFiniteTypeOverIntegers (op i)) hgsep hgft
   -- Base change of the compactification of `X_i` over `Y_i` along `lim Y_i ⟶ Y_i`.
@@ -235,7 +237,7 @@ theorem hasCompactification_of_forall_isFiniteType_viewOverIntegers
         ⟨by rw [hφ, Category.comp_id]⟩)
       (IsPullback.of_hasPullback Xi.hom (limit.π D j₀))
     rwa [Category.id_comp] at h
-  let q : X' ⟶ pullback b Xi.hom :=
+  let q : X' ⟶ Limits.pullback b Xi.hom :=
     pullback.lift (f'' ≫ limit.π D (op i)) (φ.hom.left ≫ pullback.fst Xi.hom (limit.π D j₀))
       (by rw [Category.assoc]; exact hbig.w.symm)
   have hsq : IsPullback q f'' g (limit.π D (op i)) := by
@@ -248,3 +250,4 @@ theorem hasCompactification_of_forall_isFiniteType_viewOverIntegers
 end AlgebraicGeometry.Space
 
 end
+end Stacks

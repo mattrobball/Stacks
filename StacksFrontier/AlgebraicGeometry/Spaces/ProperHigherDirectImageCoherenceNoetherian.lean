@@ -37,21 +37,23 @@ results of other tags carried as hypotheses.
 * [Stacks Project, Tag 0720](https://stacks.math.columbia.edu/tag/0720)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The higher direct images of a coherent module on a Noetherian algebraic space are
 coherent, granted Stacks 0720 and condition (3) of Stacks 08AN.**  Stacks 08AN is applied to the
@@ -62,9 +64,9 @@ copies of a module being the colimit of its cofan of inclusions, and the propert
 module because a zero module is injective, so its derived functors vanish in positive degree,
 and in degree zero the derived functor is the direct image itself. -/
 theorem isCoherent_rightDerived_modulePushforward_of_isNoetherian_source
-    (hZtop : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hX : IsNoetherian B S hS hZtop X.obj)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (h0720 : QuasicoherentHigherDirectImages B S hS f)
     (hwitness :
       HasCoherentWitnessOnIntegralSubspaces B S hS X (HasCoherentHigherDirectImages B S hS f))
@@ -91,3 +93,4 @@ theorem isCoherent_rightDerived_modulePushforward_of_isNoetherian_source
 end AlgebraicGeometry.Space
 
 end
+end Stacks

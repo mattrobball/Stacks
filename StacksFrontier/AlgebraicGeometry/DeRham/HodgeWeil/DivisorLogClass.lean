@@ -88,8 +88,8 @@ variable {X S : Scheme.{u}} {f : X ⟶ S} {I : X.IdealSheafData} {U : X.Opens}
 /-- A form with logarithmic poles over an open inside a chart is determined by its value at the
 basis element of the ideal sheaf. -/
 theorem logPolesForms_ext_basisLE {W : X.Opens} (hW : W ≤ U) {p : ℕ}
-    {φ ψ : (logPolesForms f I p).val.obj (op W)}
-    (h : logEval f I φ (le_refl W) (e.basisLE hW) = logEval f I ψ (le_refl W) (e.basisLE hW)) :
+    {φ ψ : (AlgebraicGeometry.Scheme.Hom.logPolesForms f I p).val.obj (op W)}
+    (h : AlgebraicGeometry.Scheme.Hom.logEval f I φ (le_refl W) (e.basisLE hW) = AlgebraicGeometry.Scheme.Hom.logEval f I ψ (le_refl W) (e.basisLE hW)) :
     φ = ψ :=
   (e.logOfCoord_logEval_basisLE hW φ).symm.trans
     ((e.logOfCoord_congr hW h _ _).trans (e.logOfCoord_logEval_basisLE hW ψ))
@@ -97,27 +97,27 @@ theorem logPolesForms_ext_basisLE {W : X.Opens} (hW : W ≤ U) {p : ℕ}
 /-- The exact one-form `dt` of the local equation is `d t`. -/
 theorem chartDt_eq_exactOne {V : X.Opens} (hV : V ≤ U) :
     e.chartDt (f := f) hV =
-      AlgebraicGeometry.SheafOfModules.exactOne (deRhamAlgebras f) (op V) (e.equationAt hV) :=
-  totForm_injective 1 V (e.totForm_chartDt hV)
+      AlgebraicGeometry.SheafOfModules.exactOne (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) (op V) (e.equationAt hV) :=
+  AlgebraicGeometry.Scheme.Hom.totForm_injective 1 V (e.totForm_chartDt hV)
 
 /-- The value of `dlog t` at a local section `a` of the ideal sheaf: `θ(a) dt`. -/
 theorem logEval_dlogForm {W : X.Opens} (hW : W ≤ U) {W' : X.Opens} (h : W' ≤ W)
     (a : (Stacks.Divisors.negativeTwist I).val.obj (op W')) :
-    logEval f I (e.dlogForm (f := f) hW) h a = e.coordLE (h.trans hW) a • e.chartDt (h.trans hW) :=
+    AlgebraicGeometry.Scheme.Hom.logEval f I (e.dlogForm (f := f) hW) h a = e.coordLE (h.trans hW) a • e.chartDt (h.trans hW) :=
   (Stacks.Divisors.IdealTrivialization.logEval_logOfCoord e hW (e.chartDt hW) _ h a).trans
     (congrArg (e.coordLE (h.trans hW) a • ·) (e.chartDt_res hW h))
 
 /-- `dlog t` restricts to `dlog t`. -/
 theorem dlogForm_map {V V' : X.Opens} (hV : V ≤ U) (h : V' ≤ V) :
-    (logPolesForms f I 1).val.map (homOfLE h).op (e.dlogForm hV) = e.dlogForm (h.trans hV) :=
-  logEval_ext fun _ h' a =>
+    (AlgebraicGeometry.Scheme.Hom.logPolesForms f I 1).val.map (homOfLE h).op (e.dlogForm hV) = e.dlogForm (h.trans hV) :=
+  AlgebraicGeometry.Scheme.Hom.logEval_ext fun _ h' a =>
     (logEval_dlogForm e hV (h'.trans h) a).trans (logEval_dlogForm e (h.trans hV) h' a).symm
 
 /-- `dlog t` restricts to `dlog t`, read in the presheaf of abelian groups underlying
 `Ω¹_{X/S}(log Y)`, the presheaf of the Čech complex. -/
 theorem restr_dlogForm {V V' : X.Opens} (hV : V ≤ U) (h : V' ≤ V) :
     CechCochains.restr (show TopCat.Sheaf AddCommGrpCat.{u} X.carrier from
-        (_root_.SheafOfModules.toSheaf (baseRingSheaf f)).obj (logPolesFormsBase f I 1)).presheaf
+        (_root_.SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.Hom.baseRingSheaf f)).obj (AlgebraicGeometry.Scheme.Hom.logPolesFormsBase f I 1)).presheaf
       h (e.dlogForm hV) = e.dlogForm (h.trans hV) :=
   dlogForm_map e hV h
 
@@ -159,11 +159,11 @@ section Transition
 variable {X S : Scheme.{u}} {f : X ⟶ S} {I : X.IdealSheafData}
 
 /-- The value of a difference of forms with logarithmic poles is the difference of the values. -/
-theorem logEval_sub {p : ℕ} {W : X.Opens} (φ ψ : (logPolesForms f I p).val.obj (op W))
+theorem logEval_sub {p : ℕ} {W : X.Opens} (φ ψ : (AlgebraicGeometry.Scheme.Hom.logPolesForms f I p).val.obj (op W))
     {W' : X.Opens} (h : W' ≤ W) (a : (Stacks.Divisors.negativeTwist I).val.obj (op W')) :
-    logEval f I (φ - ψ) h a = logEval f I φ h a - logEval f I ψ h a :=
-  eq_sub_of_add_eq ((logEval_add (φ - ψ) ψ h a).symm.trans
-    (congrArg (fun χ => logEval f I χ h a) (sub_add_cancel φ ψ)))
+    AlgebraicGeometry.Scheme.Hom.logEval f I (φ - ψ) h a = AlgebraicGeometry.Scheme.Hom.logEval f I φ h a - AlgebraicGeometry.Scheme.Hom.logEval f I ψ h a :=
+  eq_sub_of_add_eq ((AlgebraicGeometry.Scheme.Hom.logEval_add (φ - ψ) ψ h a).symm.trans
+    (congrArg (fun χ => AlgebraicGeometry.Scheme.Hom.logEval f I χ h a) (sub_add_cancel φ ψ)))
 
 /-- **`d log` of a transition function of the local equations is the difference of the `d log`
 of the equations**: if the basis elements of two charts are related by `b₁ = u b₀` on `W`, then
@@ -171,31 +171,31 @@ of the equations**: if the basis elements of two charts are related by `b₁ = u
 theorem logPolesFormsInclusion_logarithmicDifferential {U₀ U₁ W : X.Opens}
     (e₀ : Stacks.Divisors.IdealTrivialization I U₀) (e₁ : Stacks.Divisors.IdealTrivialization I U₁)
     (h₀ : W ≤ U₀) (h₁ : W ≤ U₁) (u : (Γ(X, W))ˣ)
-    (hu : e₁.basisLE h₁ = toIdealScalar (u : Γ(X, W)) • e₀.basisLE h₀) :
-    (logPolesFormsInclusion f I 1).val.app (op W)
-        (AlgebraicGeometry.SheafOfModules.logarithmicDifferential (deRhamAlgebras f) (op W) u) =
+    (hu : e₁.basisLE h₁ = AlgebraicGeometry.Scheme.Hom.toIdealScalar (u : Γ(X, W)) • e₀.basisLE h₀) :
+    (AlgebraicGeometry.Scheme.Hom.logPolesFormsInclusion f I 1).val.app (op W)
+        (AlgebraicGeometry.SheafOfModules.logarithmicDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) (op W) u) =
       e₁.dlogForm (f := f) h₁ - e₀.dlogForm (f := f) h₀ := by
   have ht : e₁.equationAt h₁ = (u : Γ(X, W)) * e₀.equationAt h₀ :=
-    (congrArg idealFn hu).trans (idealFn_smul _ _)
+    (congrArg AlgebraicGeometry.Scheme.Hom.idealFn hu).trans (AlgebraicGeometry.Scheme.Hom.idealFn_smul _ _)
   have hc : e₁.coordLE h₁ (e₀.basisLE h₀) = ((u⁻¹ : (Γ(X, W))ˣ) : Γ(X, W)) := by
     have h1 := congrArg (e₁.coordLE h₁) hu
     rw [Stacks.Divisors.IdealTrivialization.coordLE_basisLE,
       Stacks.Divisors.IdealTrivialization.coordLE_smul] at h1
     exact Units.eq_inv_of_mul_eq_one_left h1.symm
   refine logPolesForms_ext_basisLE e₀ h₀ ?_
-  refine (logEval_logPolesFormsInclusion (f := f) (I := I) (p := 1)
-    (AlgebraicGeometry.SheafOfModules.logarithmicDifferential (deRhamAlgebras f) (op W) u :
-      Γ(relativeDifferentialForms f ((1 : ℕ) : ℤ), W))
+  refine (AlgebraicGeometry.Scheme.Hom.logEval_logPolesFormsInclusion (f := f) (I := I) (p := 1)
+    (AlgebraicGeometry.SheafOfModules.logarithmicDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) (op W) u :
+      Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((1 : ℕ) : ℤ), W))
     (le_refl W) (e₀.basisLE h₀)).trans (Eq.trans ?_ (logEval_sub _ _ _ _).symm)
   refine Eq.trans ?_ (congrArg₂ (· - ·) (logEval_dlogForm e₁ h₁ (le_refl W) _).symm
     (logEval_dlogForm e₀ h₀ (le_refl W) _).symm)
   rw [Stacks.Divisors.IdealTrivialization.coordLE_basisLE, hc, chartDt_eq_exactOne,
     chartDt_eq_exactOne, ht]
-  have hmul := AlgebraicGeometry.SheafOfModules.exactOne_mul (deRhamAlgebras f) (op W)
+  have hmul := AlgebraicGeometry.SheafOfModules.exactOne_mul (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) (op W)
     (u : Γ(X, W)) (e₀.equationAt h₀)
   refine (congrArg (e₀.equationAt h₀ • ·) (ConcreteCategory.congr_hom
-    ((relativeDifferentialForms f ((1 : ℕ) : ℤ)).presheaf.map_id (op W)) _)).trans ?_
-  refine Eq.trans ?_ (congrArg (fun z : Γ(relativeDifferentialForms f ((1 : ℕ) : ℤ), W) =>
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((1 : ℕ) : ℤ)).presheaf.map_id (op W)) _)).trans ?_
+  refine Eq.trans ?_ (congrArg (fun z : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((1 : ℕ) : ℤ), W) =>
     ((u⁻¹ : (Γ(X, W))ˣ) : Γ(X, W)) • z - _) hmul).symm
   have key : ∀ {M : Type u} [AddCommGroup M] [Module Γ(X, W) M] (a b : M),
       e₀.equationAt h₀ • (((u⁻¹ : (Γ(X, W))ˣ) : Γ(X, W)) • b) =
@@ -222,7 +222,7 @@ the transition functions `u` of the local equations satisfy `d log u = d log t�
 transition cocycle is a Čech coboundary. -/
 theorem abelianCohomology_logarithmicDifferential_negativeTwist_eq_zero :
     ((abelianCohomology.{u, u} _ ⊤ 1).map
-        (AlgebraicGeometry.SheafOfModules.logarithmicDifferentialSheafHom (deRhamAlgebras f) ≫
+        (AlgebraicGeometry.SheafOfModules.logarithmicDifferentialSheafHom (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) ≫
           (_root_.SheafOfModules.toSheaf _).map (logPolesFormsBaseInclusion f I 1))).hom
       ((Stacks.Cohomology.Generators.h1UnitsAddEquivPicardGroup X.toRingedSpace).symm
         (Stacks.SheafOfModules.Picard.classOf X.toRingedSpace.sheaf.obj
@@ -254,7 +254,7 @@ theorem abelianCohomology_logarithmicDifferential_negativeTwist_eq_zero :
   -- the transition units relate the basis elements of the charts
   have hrel : ∀ y : Fin 2 → (Σ U : X.Opens, Stacks.Divisors.IdealTrivialization I U),
       (y 1).2.basisLE (CechCochains.inter_le Ui y 1) =
-        toIdealScalar ((Additive.toMul (z.val y) : (Γ(X, CechCochains.inter Ui y))ˣ) :
+        AlgebraicGeometry.Scheme.Hom.toIdealScalar ((Additive.toMul (z.val y) : (Γ(X, CechCochains.inter Ui y))ˣ) :
           Γ(X, CechCochains.inter Ui y)) • (y 0).2.basisLE (CechCochains.inter_le Ui y 0) := by
     intro y
     have h1 := F.sectionsEquiv_restrict (CechCochains.inter_le Ui y 1) (s (y 1))
@@ -267,19 +267,19 @@ theorem abelianCohomology_logarithmicDifferential_negativeTwist_eq_zero :
       (hs.trans ?_))
     exact congrArg (fun a : (Stacks.Divisors.negativeTwist' I).val.obj
         (op (CechCochains.inter Ui y)) =>
-      toIdealScalar ((Additive.toMul (z.val y) : (Γ(X, CechCochains.inter Ui y))ˣ) :
+      AlgebraicGeometry.Scheme.Hom.toIdealScalar ((Additive.toMul (z.val y) : (Γ(X, CechCochains.inter Ui y))ˣ) :
           Γ(X, CechCochains.inter Ui y)) • a) h0
   -- the cocycle `d log u` of forms with logarithmic poles is the coboundary of the `d log t`
-  let Φ := AlgebraicGeometry.SheafOfModules.logarithmicDifferentialSheafHom (deRhamAlgebras f) ≫
+  let Φ := AlgebraicGeometry.SheafOfModules.logarithmicDifferentialSheafHom (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) ≫
     (_root_.SheafOfModules.toSheaf _).map (logPolesFormsBaseInclusion f I 1)
   let z' : CechCochains.cocycles1 Ui
       (show TopCat.Sheaf AddCommGrpCat.{u} X.carrier from
-        (_root_.SheafOfModules.toSheaf _).obj (logPolesFormsBase f I 1)).presheaf :=
+        (_root_.SheafOfModules.toSheaf _).obj (AlgebraicGeometry.Scheme.Hom.logPolesFormsBase f I 1)).presheaf :=
     ⟨Stacks.Cohomology.CechOne.push Ui Φ.hom 1 z.val,
       Stacks.Cohomology.CechOne.cechD_push Ui _ 1 z.val z.property⟩
   let t : CechCochains.Cochain Ui
       (show TopCat.Sheaf AddCommGrpCat.{u} X.carrier from
-        (_root_.SheafOfModules.toSheaf _).obj (logPolesFormsBase f I 1)).presheaf 0 :=
+        (_root_.SheafOfModules.toSheaf _).obj (AlgebraicGeometry.Scheme.Hom.logPolesFormsBase f I 1)).presheaf 0 :=
     fun i => (i 0).2.dlogForm (f := f) (CechCochains.inter_le Ui i 0)
   have ht : CechCochains.cechD Ui _ 0 t = z'.val := by
     funext y
@@ -304,7 +304,7 @@ end Cech
 
 section Realization
 
-open AlgebraicGeometry.SheafOfModules
+open _root_.AlgebraicGeometry.SheafOfModules
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule cohomologyMap)
 open Stacks.Cohomology.GlobalKunneth (baseSections)
 
@@ -316,9 +316,9 @@ attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules
 
 variable {Y : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} Y.carrier}
   {φ : A ⟶ Y.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology Y.carrier) (moduleOfDifferentials.{u, u, u} φ))
-  (D : DeRhamDifferential B)
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology Y.carrier) (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+  (D : AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
 
 /-- **A Hodge class killed in the cohomology of abelian sheaves is killed in the module
 realization**: for a morphism `ψ : Ω^p ⟶ G` of sheaves of `A`-modules and a class
@@ -328,23 +328,23 @@ the module realization `H^i(X, Ω^p[0])` under
 naturality of the comparison of [Stacks, Tag 01F1] along `ψ`. -/
 theorem cohomologyMap_single_hodgeComponentAbelianIso_eq_zero (p i : ℕ)
     {G : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A)}
-    (ψ : deRhamTerm B p ⟶ G)
-    (y : ((sectionsFunctor Y.carrier ⊤).rightDerived i).obj ((deRhamAbelianComplex B D).X p))
+    (ψ : AlgebraicGeometry.SheafOfModules.deRhamTerm B p ⟶ G)
+    (y : ((sectionsFunctor Y.carrier ⊤).rightDerived i).obj ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex B D).X p))
     (hy : (((sectionsFunctor Y.carrier ⊤).rightDerived i).map
       ((_root_.SheafOfModules.toSheaf _).map ψ)).hom y = 0) :
-    (cohomologyMap (S := baseRingedSpace A)
+    (cohomologyMap (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A)
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map ψ) i).hom
-      (toHodgeComponentBase B ((hodgeComponentAbelianIso B D p i i rfl).hom.hom y)) = 0 := by
+      (AlgebraicGeometry.SheafOfModules.toHodgeComponentBase B ((AlgebraicGeometry.SheafOfModules.hodgeComponentAbelianIso B D p i i rfl).hom.hom y)) = 0 := by
   rw [hodgeComponentAbelianIso_hom_apply]
-  let T := _root_.SheafOfModules.toSheaf (structureSheafRing (baseRingedSpace A))
+  let T := _root_.SheafOfModules.toSheaf (structureSheafRing (AlgebraicGeometry.SheafOfModules.baseRingedSpace A))
   let H := DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} (i : ℤ)
   let R := (sectionsFunctor Y.carrier ⊤).rightDerivedFunctorPlus
   let N₂ : CochainComplex.Plus (_root_.SheafOfModules.{u}
-      (structureSheafRing (baseRingedSpace A))) :=
+      (structureSheafRing (AlgebraicGeometry.SheafOfModules.baseRingedSpace A))) :=
     (Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj G
-  let a : moduleComplexPlus (X := Y) (A := A) (hodgeSingle B D p) ⟶ N₂ :=
+  let a : AlgebraicGeometry.SheafOfModules.moduleComplexPlus (X := Y) (A := A) (AlgebraicGeometry.SheafOfModules.hodgeSingle B D p) ⟶ N₂ :=
     ObjectProperty.homMk ((HomologicalComplex.extendSingleIso ComplexShape.embeddingUpNat
-      ((deRhamComplex B D).X p) 0 0 rfl).hom ≫
+      ((AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X p) 0 0 rfl).hom ≫
         (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map ψ)
   let m : (Stacks.DerivedIndexing.singlePlusFunctor (AbelianSheaf Y.carrier) 0).obj (T.obj G) ⟶
       T.mapCochainComplexPlus.obj N₂ :=
@@ -355,7 +355,7 @@ theorem cohomologyMap_single_hodgeComponentAbelianIso_eq_zero (p i : ℕ)
     refine ObjectProperty.hom_ext _ (HomologicalComplex.from_single_hom_ext ?_)
     change (hodgeSingleUnderlyingIso B D p).hom.hom.f 0 ≫
         T.map (((HomologicalComplex.extendSingleIso ComplexShape.embeddingUpNat
-          ((deRhamComplex B D).X p) 0 0 rfl).hom ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X p) 0 0 rfl).hom ≫
             (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map ψ).f 0) =
       ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map (T.map ψ)).f 0 ≫
         ((HomologicalComplex.singleMapHomologicalComplex T (ComplexShape.up ℤ) 0).inv.app G).f 0
@@ -363,15 +363,15 @@ theorem cohomologyMap_single_hodgeComponentAbelianIso_eq_zero (p i : ℕ)
     refine (Category.assoc _ _ _).trans ?_
     refine (congrArg (_ ≫ ·) ((T.map_comp _ _).symm.trans (congrArg T.map
       (show _ = (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
-          ((deRhamComplex B D).X p)).inv ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X p)).inv ≫
           ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map ψ).f 0 from ?_)))).trans ?_
     · have hβ : (HomologicalComplex.extendSingleIso ComplexShape.embeddingUpNat
-            ((deRhamComplex B D).X p) 0 0 rfl).hom.f 0 =
-          ((hodgeSingle B D p).extendXIso ComplexShape.embeddingUpNat (i := 0) (i' := 0) rfl).hom ≫
+            ((AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X p) 0 0 rfl).hom.f 0 =
+          ((AlgebraicGeometry.SheafOfModules.hodgeSingle B D p).extendXIso ComplexShape.embeddingUpNat (i := 0) (i' := 0) rfl).hom ≫
             (HomologicalComplex.singleObjXSelf (ComplexShape.up ℕ) 0
-              ((deRhamComplex B D).X p)).hom ≫
+              ((AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X p)).hom ≫
             (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
-              ((deRhamComplex B D).X p)).inv :=
+              ((AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X p)).inv :=
         HomologicalComplex.extendSingleIso_hom_f _ _ _ _ rfl
       refine (congrArg (fun g => _ ≫ g ≫ _) hβ).trans ?_
       simp only [Category.assoc, Iso.inv_hom_id_assoc]
@@ -401,20 +401,20 @@ theorem cohomologyMap_single_hodgeComponentAbelianIso_eq_zero (p i : ℕ)
     hpsi.symm.trans ((ConcreteCategory.comp_apply _ _ _).trans
       ((congrArg _ hy).trans (map_zero _)))
   have hN := ConcreteCategory.congr_hom
-    (Stacks.Cech.Hypercohomology.realizationUnbounded_naturality (baseRingedSpace A) a i)
+    (Stacks.Cech.Hypercohomology.realizationUnbounded_naturality (AlgebraicGeometry.SheafOfModules.baseRingedSpace A) a i)
     ((H.map (R.map (DerivedCategory.Plus.Q.map (hodgeSingleUnderlyingIso B D p).hom))).hom
       ((Stacks.DerivedIndexing.rightDerivedIso (sectionsFunctor Y.carrier ⊤) i).hom.app _ y))
   refine (Stacks.Cohomology.DerivedGlobalCupProduct.cohomologyMap_comp_apply
-    (S := baseRingedSpace A) (HomologicalComplex.extendSingleIso ComplexShape.embeddingUpNat
-      ((deRhamComplex B D).X p) 0 0 rfl).hom
+    (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) (HomologicalComplex.extendSingleIso ComplexShape.embeddingUpNat
+      ((AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X p) 0 0 rfl).hom
     ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map ψ) i _).trans ?_
   simp only at hN
-  change (cohomologyMap (S := baseRingedSpace A) a.hom i).hom _ = 0
+  change (cohomologyMap (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) a.hom i).hom _ = 0
   refine hN.symm.trans ?_
   simp only at h2
-  refine (congrArg (Stacks.Cech.Hypercohomology.realizationUnbounded (baseRingedSpace A) N₂
+  refine (congrArg (Stacks.Cech.Hypercohomology.realizationUnbounded (AlgebraicGeometry.SheafOfModules.baseRingedSpace A) N₂
     i).hom.hom h2).trans ?_
-  exact (congrArg (Stacks.Cech.Hypercohomology.realizationUnbounded (baseRingedSpace A) N₂
+  exact (congrArg (Stacks.Cech.Hypercohomology.realizationUnbounded (AlgebraicGeometry.SheafOfModules.baseRingedSpace A) N₂
     i).hom.hom ((congrArg (H.map (R.map (DerivedCategory.Plus.Q.map m))).hom h3).trans
       (map_zero _))).trans (map_zero _)
 
@@ -450,15 +450,15 @@ theorem cohomologyMap_logPolesFormsBaseInclusion_hodgeFirstChernClassModule_eq_z
       (Stacks.RingedSpace.structureRingSheaf X.toRingedSpace).property
       (Stacks.Divisors.divisorSheaf I) :=
     (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible
-      X.presheaf X.ringCatIsSheaf _).mpr (Stacks.Divisors.isInvertible_divisorSheaf I)
+      X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) _).mpr (Stacks.Divisors.isInvertible_divisorSheaf I)
   let y := (((sectionsFunctor X.carrier ⊤).rightDerived 1).map
     ((_root_.SheafOfModules.toSheaf X.ringCatSheaf).map
-      (Scheme.Modules.exteriorGenerator (Scheme.Hom.relativeDifferentials f)))).hom
-    (Scheme.Hom.hodgeFirstChernClass f
+      (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)))).hom
+    (AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass f
       (Stacks.SheafOfModules.picardClass X.toRingedSpace.presheaf
         (Stacks.RingedSpace.structureIsSheaf X.toRingedSpace) (Stacks.Divisors.divisorSheaf I) hL))
   have h1 := AlgebraicGeometry.SheafOfModules.rightDerived_logarithmicDifferential_classOf f
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (deRhamAlgebras f))
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))
     (Stacks.Divisors.divisorSheaf I) hL
   have hneg : Stacks.SheafOfModules.Picard.classOf X.toRingedSpace.sheaf.obj
       (structureSheaf X.toRingedSpace.sheaf).property (Stacks.Divisors.divisorSheaf I) hL =
@@ -473,8 +473,8 @@ theorem cohomologyMap_logPolesFormsBaseInclusion_hodgeFirstChernClassModule_eq_z
       (ConcreteCategory.congr_hom (Functor.map_comp _ _ _).symm _)).trans ?_
     rw [hneg, map_neg]
     refine (map_neg (ConcreteCategory.hom (((sectionsFunctor X.carrier ⊤).rightDerived 1).map
-      (AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelianSheafHom (deRhamAlgebras f)
-          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (deRhamAlgebras f)) ≫
+      (AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelianSheafHom (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) ≫
         (_root_.SheafOfModules.toSheaf _).map (logPolesFormsBaseInclusion f I 1)))) _).trans ?_
     exact neg_eq_zero.mpr (abelianCohomology_logarithmicDifferential_negativeTwist_eq_zero f hI)
   exact cohomologyMap_single_hodgeComponentAbelianIso_eq_zero (formsAlgebras f)

@@ -150,15 +150,17 @@ sections of the structure sheaf are known to commute. Sheaves of modules are ind
 * [Stacks Project, Tag 02OC](https://stacks.math.columbia.edu/tag/02OC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
 universe u w s t r v a
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The sections of the structure sheaf of a ringed site commute, in the shape the
 global-sections constructions of `Stacks.Cohomology.SiteModules` take as a hypothesis.  Sheaves
@@ -465,7 +467,7 @@ variable (S : FormalFunctionsSituation.{u, max (u + 1) w})
 08AV, as a sheaf of rings: the sheaf over which the `𝒪_X`-modules are taken. -/
 abbrev structureRing :=
   (Stacks.SheafOfModules.Tensor.ringSheaf
-    (smallEtaleRingedSite S.site (Spec (.of S.ring)) S.containsBase S.space.obj S.space.property).O)
+    (smallEtaleRingedSite S.site (AlgebraicGeometry.Spec (.of S.ring)) S.containsBase S.space.obj S.space.property).O)
 
 /-- The ring map from the base ring of Situation 08AV to the global functions of its algebraic
 space, along which the cohomology of Situation 08AV is an `A`-module. -/
@@ -475,7 +477,7 @@ abbrev baseRing : S.ring →+* ↥(GlobalSectionRing (structureRing S)) :=
 /-- The `n`-th infinitesimal thickening `ℱ / I ^ n ℱ` of Situation 08AV, read as an
 `𝒪_X`-module on the small étale ringed site. -/
 abbrev adicThickening (n : ℕ) :
-    Modules.{u, max (u + 1) w} S.site (Spec
+    Modules.{u, max (u + 1) w} S.site (AlgebraicGeometry.Spec
         (.of S.ring)) S.containsBase S.space.obj S.space.property :=
   adicQuotient.{u + 1, u, u, max (u + 1) w} (structureRing S) (baseRing S) S.ideal
     S.coefficients n
@@ -645,3 +647,4 @@ end FormalFunctionsSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

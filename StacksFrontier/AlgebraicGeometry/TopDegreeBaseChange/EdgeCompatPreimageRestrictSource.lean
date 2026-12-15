@@ -94,7 +94,7 @@ here — additivity, finite limits, finite colimits — a composition of ones al
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.HypercohomologyEdge.HomologyComparison (derivedHomologyComparison

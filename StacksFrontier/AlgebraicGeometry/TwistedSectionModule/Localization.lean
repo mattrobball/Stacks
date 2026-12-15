@@ -161,7 +161,7 @@ end Abstract
 
 section Scheme
 
-open AlgebraicGeometry Stacks.Ample
+open _root_.AlgebraicGeometry Stacks.Ample
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules

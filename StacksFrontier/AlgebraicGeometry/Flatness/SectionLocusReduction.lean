@@ -93,21 +93,23 @@ without it.
 * [Stacks Project, Tag 055R](https://stacks.math.columbia.edu/tag/055R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme over a field is reduced as soon as its structure morphism is geometrically reduced:
 base change along the identity. -/
 @[ega "IV 4.6.1" "(b) ⇒ (e)"]
-theorem isReduced_of_geometricallyReduced_over_field {k : Type u} [Field k] {Z : Scheme.{u}}
-    (p : Z ⟶ Spec (.of k)) [GeometricallyReduced p] : IsReduced Z :=
-  GeometricallyReduced.geometrically_isReduced (𝟙 (Spec (.of k))) (𝟙 Z) p
-    (show IsPullback (𝟙 Z) p p (𝟙 (Spec (.of k))) from IsPullback.of_horiz_isIso ⟨by simp⟩)
+theorem isReduced_of_geometricallyReduced_over_field {k : Type u} [Field k] {Z : AlgebraicGeometry.Scheme.{u}}
+    (p : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.GeometricallyReduced p] : AlgebraicGeometry.IsReduced Z :=
+  AlgebraicGeometry.GeometricallyReduced.geometrically_isReduced (𝟙 (AlgebraicGeometry.Spec (.of k))) (𝟙 Z) p
+    (show IsPullback (𝟙 Z) p p (𝟙 (AlgebraicGeometry.Spec (.of k))) from IsPullback.of_horiz_isIso ⟨by simp⟩)
 
 namespace ConnectedAlongSection
 
@@ -132,58 +134,58 @@ besides the base change of `s`; the point `t` of the closed point lies in `(X_R)
 specializes from `t` of the generic point, and
 `AlgebraicGeometry.stableUnderGeneralization_locus_of_isDiscreteValuationRing` concludes. -/
 theorem mem_locus_genericPoint_of_mem_locus_closedPoint (D : ConnectedAlongSection.{u})
-    [Flat D.f] [LocallyOfFiniteType D.f]
+    [AlgebraicGeometry.Flat D.f] [AlgebraicGeometry.LocallyOfFiniteType D.f]
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (g : Spec (.of R) ⟶ D.X)
-    (hred : GeometricallyReduced
+    (g : AlgebraicGeometry.Spec (.of R) ⟶ D.X)
+    (hred : AlgebraicGeometry.GeometricallyReduced
       (D.f.fiberToSpecResidueField (D.f (g (IsLocalRing.closedPoint R)))))
     (hx : g (IsLocalRing.closedPoint R) ∈ D.locus) :
-    g (genericPoint (Spec (.of R))) ∈ D.locus := by
-  have hsfac : ((g ≫ D.f) ≫ D.s) ≫ D.f = 𝟙 (Spec (.of R)) ≫ (g ≫ D.f) := by
+    g (genericPoint (AlgebraicGeometry.Spec (.of R))) ∈ D.locus := by
+  have hsfac : ((g ≫ D.f) ≫ D.s) ≫ D.f = 𝟙 (AlgebraicGeometry.Spec (.of R)) ≫ (g ≫ D.f) := by
     rw [Category.assoc, D.section_fac, Category.comp_id, Category.id_comp]
-  have hsRq : pullback.lift ((g ≫ D.f) ≫ D.s) (𝟙 (Spec (.of R))) hsfac ≫
+  have hsRq : pullback.lift ((g ≫ D.f) ≫ D.s) (𝟙 (AlgebraicGeometry.Spec (.of R))) hsfac ≫
       pullback.snd D.f (g ≫ D.f) = 𝟙 _ := pullback.lift_snd _ _ _
   have hbc : (g ≫ D.f) (IsLocalRing.closedPoint R) =
-      D.f (g (IsLocalRing.closedPoint R)) := Scheme.Hom.comp_apply g D.f _
-  have hgr : GeometricallyReduced
+      D.f (g (IsLocalRing.closedPoint R)) := AlgebraicGeometry.Scheme.Hom.comp_apply g D.f _
+  have hgr : AlgebraicGeometry.GeometricallyReduced
       ((pullback.snd D.f (g ≫ D.f)).fiberToSpecResidueField
         (IsLocalRing.closedPoint R)) := by
     have hset := geometricallyReduced_fiber_set_eq_preimage_of_isPullback D.f
       (pullback.snd D.f (g ≫ D.f)) (pullback.fst D.f (g ≫ D.f)) (g ≫ D.f)
       (IsPullback.of_hasPullback D.f (g ≫ D.f))
     have hmem : (g ≫ D.f) (IsLocalRing.closedPoint R) ∈
-        {y : D.Y | GeometricallyReduced (D.f.fiberToSpecResidueField y)} :=
+        {y : D.Y | AlgebraicGeometry.GeometricallyReduced (D.f.fiberToSpecResidueField y)} :=
       Set.mem_of_eq_of_mem hbc hred
     exact (Set.ext_iff.mp hset (IsLocalRing.closedPoint R)).mpr hmem
-  have hfibred : IsReduced ((pullback.snd D.f (g ≫ D.f)).fiber
+  have hfibred : AlgebraicGeometry.IsReduced ((pullback.snd D.f (g ≫ D.f)).fiber
       (IsLocalRing.closedPoint R)) :=
     isReduced_fiber_of_geometricallyReduced_fiberToSpecResidueField _ _ hgr
   have hlocus := locus_eq_preimage_of_isPullback D
-    ⟨pullback D.f (g ≫ D.f), Spec (.of R), pullback.snd D.f (g ≫ D.f),
-      pullback.lift ((g ≫ D.f) ≫ D.s) (𝟙 (Spec (.of R))) hsfac, hsRq⟩
+    ⟨Limits.pullback D.f (g ≫ D.f), AlgebraicGeometry.Spec (.of R), pullback.snd D.f (g ≫ D.f),
+      pullback.lift ((g ≫ D.f) ≫ D.s) (𝟙 (AlgebraicGeometry.Spec (.of R))) hsfac, hsRq⟩
     (pullback.fst D.f (g ≫ D.f)) (g ≫ D.f)
     (IsPullback.of_hasPullback D.f (g ≫ D.f)) (pullback.lift_fst _ _ _)
   have hstab := stableUnderGeneralization_locus_of_isDiscreteValuationRing
     (pullback.snd D.f (g ≫ D.f))
-    (pullback.lift ((g ≫ D.f) ≫ D.s) (𝟙 (Spec (.of R))) hsfac) hsRq
-  have htfac : g ≫ D.f = 𝟙 (Spec (.of R)) ≫ (g ≫ D.f) := (Category.id_comp _).symm
-  have htpe : pullback.lift g (𝟙 (Spec (.of R))) htfac ≫ pullback.fst D.f (g ≫ D.f) = g :=
+    (pullback.lift ((g ≫ D.f) ≫ D.s) (𝟙 (AlgebraicGeometry.Spec (.of R))) hsfac) hsRq
+  have htfac : g ≫ D.f = 𝟙 (AlgebraicGeometry.Spec (.of R)) ≫ (g ≫ D.f) := (Category.id_comp _).symm
+  have htpe : pullback.lift g (𝟙 (AlgebraicGeometry.Spec (.of R))) htfac ≫ pullback.fst D.f (g ≫ D.f) = g :=
     pullback.lift_fst _ _ _
-  have htp : ∀ z : Spec (.of R),
-      pullback.fst D.f (g ≫ D.f) (pullback.lift g (𝟙 (Spec (.of R))) htfac z) = g z := fun z =>
-    (Scheme.Hom.comp_apply _ _ z).symm.trans
-      (congrArg (fun m : Spec (.of R) ⟶ D.X => m z) htpe)
-  have htc : pullback.lift g (𝟙 (Spec (.of R))) htfac (IsLocalRing.closedPoint R) ∈
+  have htp : ∀ z : AlgebraicGeometry.Spec (.of R),
+      pullback.fst D.f (g ≫ D.f) (pullback.lift g (𝟙 (AlgebraicGeometry.Spec (.of R))) htfac z) = g z := fun z =>
+    (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ z).symm.trans
+      (congrArg (fun m : AlgebraicGeometry.Spec (.of R) ⟶ D.X => m z) htpe)
+  have htc : pullback.lift g (𝟙 (AlgebraicGeometry.Spec (.of R))) htfac (IsLocalRing.closedPoint R) ∈
       ConnectedAlongSection.locus
-        ⟨pullback D.f (g ≫ D.f), Spec (.of R), pullback.snd D.f (g ≫ D.f),
-          pullback.lift ((g ≫ D.f) ≫ D.s) (𝟙 (Spec (.of R))) hsfac, hsRq⟩ :=
+        ⟨Limits.pullback D.f (g ≫ D.f), AlgebraicGeometry.Spec (.of R), pullback.snd D.f (g ≫ D.f),
+          pullback.lift ((g ≫ D.f) ≫ D.s) (𝟙 (AlgebraicGeometry.Spec (.of R))) hsfac, hsRq⟩ :=
     (Set.ext_iff.mp hlocus _).mpr (Set.mem_preimage.mpr (Set.mem_of_eq_of_mem (htp _) hx))
   have hgenpre : pullback.fst D.f (g ≫ D.f)
-      (pullback.lift g (𝟙 (Spec (.of R))) htfac
-        (genericPoint ↥(Spec (CommRingCat.of R)))) ∈ D.locus :=
+      (pullback.lift g (𝟙 (AlgebraicGeometry.Spec (.of R))) htfac
+        (genericPoint ↥(AlgebraicGeometry.Spec (CommRingCat.of R)))) ∈ D.locus :=
     (Set.ext_iff.mp hlocus _).mp
-      (hstab ((genericPoint_specializes (α := ↥(Spec (CommRingCat.of R)))
-        (IsLocalRing.closedPoint R)).map (Scheme.Hom.continuous _)) htc)
+      (hstab ((genericPoint_specializes (α := ↥(AlgebraicGeometry.Spec (CommRingCat.of R)))
+        (IsLocalRing.closedPoint R)).map (AlgebraicGeometry.Scheme.Hom.continuous _)) htc)
   exact Set.mem_of_eq_of_mem (htp _).symm hgenpre
 
 /-- **The topological reduction of Stacks 055Q to the discrete valuation ring case.** On a
@@ -199,9 +201,9 @@ on a locally Noetherian source is the same condition; this is what distinguishes
 from `AlgebraicGeometry.ConnectedAlongSection.mem_locus_of_specializes_of_isLocallyNoetherian`,
 and the conclusion is reached here from the discrete valuation ring case alone. -/
 theorem mem_locus_of_specializes_of_isLocallyNoetherian' (D : ConnectedAlongSection.{u})
-    [IsLocallyNoetherian D.X] [Flat D.f] [LocallyOfFiniteType D.f]
+    [AlgebraicGeometry.IsLocallyNoetherian D.X] [AlgebraicGeometry.Flat D.f] [AlgebraicGeometry.LocallyOfFiniteType D.f]
     {x x' : D.X} (hspec : x' ⤳ x) (hx : x ∈ D.locus)
-    (hred : GeometricallyReduced (D.f.fiberToSpecResidueField (D.f x))) :
+    (hred : AlgebraicGeometry.GeometricallyReduced (D.f.fiberToSpecResidueField (D.f x))) :
     x' ∈ D.locus := by
   obtain ⟨R, _, _, _, g, hgη, rfl⟩ := exists_dvr_morphism_of_specializes D.X hspec
   exact Set.mem_of_eq_of_mem hgη.symm
@@ -211,8 +213,8 @@ theorem mem_locus_of_specializes_of_isLocallyNoetherian' (D : ConnectedAlongSect
 locally Noetherian source, if every fibre of `f` is geometrically reduced then `X⁰` is stable
 under generalization. -/
 theorem stableUnderGeneralization_locus (D : ConnectedAlongSection.{u})
-    [IsLocallyNoetherian D.X] [Flat D.f] [LocallyOfFiniteType D.f]
-    [GeometricallyReduced D.f] :
+    [AlgebraicGeometry.IsLocallyNoetherian D.X] [AlgebraicGeometry.Flat D.f] [AlgebraicGeometry.LocallyOfFiniteType D.f]
+    [AlgebraicGeometry.GeometricallyReduced D.f] :
     StableUnderGeneralization D.locus :=
   fun _ _ hspec hmem =>
     D.mem_locus_of_specializes_of_isLocallyNoetherian' hspec hmem inferInstance
@@ -220,9 +222,9 @@ theorem stableUnderGeneralization_locus (D : ConnectedAlongSection.{u})
 /-- The base of a sectioned morphism is locally Noetherian as soon as the source is. The section
 is an immersion, because composing it with `f` gives the identity, so it is a closed immersion
 into an open subscheme of `X`. -/
-theorem isLocallyNoetherian_base (D : ConnectedAlongSection.{u}) [IsLocallyNoetherian D.X] :
-    IsLocallyNoetherian D.Y :=
-  have : IsImmersion D.s :=
+theorem isLocallyNoetherian_base (D : ConnectedAlongSection.{u}) [AlgebraicGeometry.IsLocallyNoetherian D.X] :
+    AlgebraicGeometry.IsLocallyNoetherian D.Y :=
+  have : AlgebraicGeometry.IsImmersion D.s :=
     Stacks.ConormalSequenceSplit.isImmersion_of_section D.f D.s D.section_fac
   isLocallyNoetherian_of_isClosedImmersion D.s.liftCoborder
 
@@ -236,9 +238,9 @@ and quasi-separated. The underlying space of a Noetherian scheme is prespectral,
 and quasi-separated, so a locally constructible subset of it is constructible. -/
 @[sga "3 VIB 3.7" "special case"]
 theorem isConstructible_locus (D : ConnectedAlongSection.{u})
-    [AlgebraicGeometry.IsNoetherian D.X] [LocallyOfFiniteType D.f] :
+    [AlgebraicGeometry.IsNoetherian D.X] [AlgebraicGeometry.LocallyOfFiniteType D.f] :
     IsConstructible D.locus :=
-  have : IsLocallyNoetherian D.Y := D.isLocallyNoetherian_base
+  have : AlgebraicGeometry.IsLocallyNoetherian D.Y := D.isLocallyNoetherian_base
   have : QuasiSeparatedSpace D.X := ⟨fun _ _ _ _ _ _ => NoetherianSpace.isCompact _⟩
   (isLocallyConstructible_locus D).isConstructible
 
@@ -251,11 +253,11 @@ the source: `X⁰` is a neighbourhood of `X⁰_y`. -/
 @[stacks 055Q "the topological reduction to the discrete valuation ring case, for a Noetherian
 source", ega "IV 15.6.5" "Noeth. source"]
 theorem locus_mem_nhds_of_isConstructible (D : ConnectedAlongSection.{u})
-    [AlgebraicGeometry.IsNoetherian D.X] [Flat D.f] [LocallyOfFiniteType D.f]
+    [AlgebraicGeometry.IsNoetherian D.X] [AlgebraicGeometry.Flat D.f] [AlgebraicGeometry.LocallyOfFiniteType D.f]
     {x : D.X} (hx : x ∈ D.locus)
-    (hred : GeometricallyReduced (D.f.fiberToSpecResidueField (D.f x))) :
+    (hred : AlgebraicGeometry.GeometricallyReduced (D.f.fiberToSpecResidueField (D.f x))) :
     D.locus ∈ nhds x := by
-  refine (D.isConstructible_locus.mem_nhds_iff_forall_subset_closure_inter x).mpr
+  refine ((Topology.IsConstructible.mem_nhds_iff_forall_subset_closure_inter D.isConstructible_locus x)).mpr
     fun Z hZc hZi hxZ => ?_
   have hgen := hZi.isGenericPoint_genericPoint hZc
   calc Z = closure ({hZi.genericPoint} : Set D.X) := (hZi.closure_genericPoint hZc).symm
@@ -268,8 +270,8 @@ locally of finite type with geometrically reduced fibres, then `X⁰` is open. -
 @[stacks 055R "the topological reduction to the discrete valuation ring case, for a Noetherian
 source", ega "IV 15.6.5" "Noeth. source"]
 theorem isOpen_locus_of_isConstructible (D : ConnectedAlongSection.{u})
-    [AlgebraicGeometry.IsNoetherian D.X] [Flat D.f] [LocallyOfFiniteType D.f]
-    [GeometricallyReduced D.f] :
+    [AlgebraicGeometry.IsNoetherian D.X] [AlgebraicGeometry.Flat D.f] [AlgebraicGeometry.LocallyOfFiniteType D.f]
+    [AlgebraicGeometry.GeometricallyReduced D.f] :
     IsOpen D.locus :=
   isOpen_iff_mem_nhds.mpr fun _ hx => D.locus_mem_nhds_of_isConstructible hx inferInstance
 
@@ -278,3 +280,4 @@ end ConnectedAlongSection
 end AlgebraicGeometry
 
 end
+end Stacks

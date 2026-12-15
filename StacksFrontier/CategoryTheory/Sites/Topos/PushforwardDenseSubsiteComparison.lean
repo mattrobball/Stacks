@@ -60,9 +60,10 @@ existence half of [Stacks Project, Tag 04I6] consumes, through
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe w v₀ u₀ u₁ u₂
 
@@ -142,7 +143,7 @@ produced: the isomorphism of the direct images is obtained from its restriction 
 restriction being fully faithful. -/
 def pushforwardIsoSheafPushforwardContinuousOfDenseSubsite :
     g.pushforward ≅ u.sheafPushforwardContinuous (Type w) J K :=
-  Functor.IsDenseSubsite.natIsoOfRestriction J₀ J G (Type w)
+  CategoryTheory.Functor.IsDenseSubsite.natIsoOfRestriction J₀ J G (Type w)
     (pushforwardRestrictionIsoSheafPushforwardContinuous g J₀ α)
 
 /-- **The isomorphism of direct images restricts to the subsite as the isomorphism it was built
@@ -172,3 +173,4 @@ end DenseSubsite
 end MorphismOfTopoi
 
 end
+end Stacks

@@ -67,14 +67,16 @@ its components.
 * [Stacks Project, Tag 0FNV](https://stacks.math.columbia.edu/tag/0FNV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-open CategoryTheory.MonoidalCategory CategoryTheory.GradedObject
+open _root_.CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open CategoryTheory.MonoidalCategory _root_.CategoryTheory.GradedObject
 
 universe w v u
 
 namespace CategoryTheory.GradedObject.Monoidal
+open scoped _root_.CategoryTheory.GradedObject.Monoidal
 
 section Ungraded
 
@@ -131,26 +133,26 @@ variable (V W : GradedObject I C) (s : Finset I) (p : ∀ n : I, ExactPairing (V
 
 /-- The sum `∑ ηₙ` of the degreewise coevaluations over the degrees in `s`, landing in the
 degree-zero part of `V ⊗ W`. -/
-noncomputable def totalCoev : 𝟙_ C ⟶ tensorObj V W 0 :=
-  ∑ n ∈ s, (p n).coevaluation' ≫ ιTensorObj V W n (-n) 0 (add_neg_cancel n)
+noncomputable def totalCoev : 𝟙_ C ⟶ Monoidal.tensorObj V W 0 :=
+  ∑ n ∈ s, (p n).coevaluation' ≫ Monoidal.ιTensorObj V W n (-n) 0 (add_neg_cancel n)
 
 /-- The morphism out of the degree-zero part of `W ⊗ V` whose component on the summand
 indexed by `(-n, n)` is the degreewise evaluation `εₙ`. -/
-noncomputable def totalEval : tensorObj W V 0 ⟶ 𝟙_ C :=
-  tensorObjDesc (X₁ := W) (X₂ := V) (fun a b h =>
+noncomputable def totalEval : Monoidal.tensorObj W V 0 ⟶ 𝟙_ C :=
+  Monoidal.tensorObjDesc (X₁ := W) (X₂ := V) (fun a b h =>
     eqToHom (by rw [show a = -b from by rwa [eq_neg_iff_add_eq_zero]]) ≫ (p b).evaluation')
 
 /-- The candidate graded coevaluation attached to an arbitrary morphism into the degree-zero
 part of `V ⊗ W`: that morphism in degree zero, and the unique morphism out of an initial object
 elsewhere. Nothing is assumed of `coev`; the components it must have are
 `IsAssembledCoev`. -/
-noncomputable def gradedCoevOf (coev : 𝟙_ C ⟶ tensorObj V W 0) :
+noncomputable def gradedCoevOf (coev : 𝟙_ C ⟶ Monoidal.tensorObj V W 0) :
     𝟙_ (GradedObject I C) ⟶ V ⊗ W := fun j =>
   if hj : j = 0 then
     eqToHom (show (𝟙_ (GradedObject I C)) j = (𝟙_ (GradedObject I C)) 0 by rw [hj]) ≫
-      tensorUnit₀.hom ≫ coev ≫
+      Monoidal.tensorUnit₀.hom ≫ coev ≫
       eqToHom (show (V ⊗ W) 0 = (V ⊗ W) j by rw [hj])
-  else (isInitialTensorUnitApply j hj).to _
+  else (Monoidal.isInitialTensorUnitApply j hj).to _
 
 /-- The candidate graded coevaluation: `∑ ηₙ` in degree zero, and the unique morphism out of an
 initial object elsewhere. -/
@@ -162,42 +164,42 @@ zero object elsewhere. -/
 noncomputable def gradedEval : W ⊗ V ⟶ 𝟙_ (GradedObject I C) := fun j =>
   if hj : j = 0 then
     eqToHom (show (W ⊗ V) j = (W ⊗ V) 0 by rw [hj]) ≫ totalEval V W p ≫
-      tensorUnit₀.inv ≫ eqToHom (show (𝟙_ (GradedObject I C)) 0 = (𝟙_ (GradedObject I C)) j by
+      Monoidal.tensorUnit₀.inv ≫ eqToHom (show (𝟙_ (GradedObject I C)) 0 = (𝟙_ (GradedObject I C)) j by
         rw [hj])
-  else ((isInitialTensorUnitApply j hj).isZero).from_ _
+  else ((Monoidal.isInitialTensorUnitApply j hj).isZero).from_ _
 
 omit [Preadditive C] [MonoidalPreadditive C] in
 /-- In degree zero the candidate graded coevaluation is the morphism it was built from, read
 through `tensorUnit₀`. -/
-lemma gradedCoevOf_zero (coev : 𝟙_ C ⟶ tensorObj V W 0) :
-    gradedCoevOf V W coev 0 = tensorUnit₀.hom ≫ coev := by
+lemma gradedCoevOf_zero (coev : 𝟙_ C ⟶ Monoidal.tensorObj V W 0) :
+    gradedCoevOf V W coev 0 = Monoidal.tensorUnit₀.hom ≫ coev := by
   simp [gradedCoevOf]
 
 omit [MonoidalPreadditive C] in
 /-- In degree zero the graded coevaluation is `∑ ηₙ`, read through `tensorUnit₀`. -/
 lemma gradedCoev_zero :
-    gradedCoev V W s p 0 = tensorUnit₀.hom ≫ totalCoev V W s p :=
+    gradedCoev V W s p 0 = Monoidal.tensorUnit₀.hom ≫ totalCoev V W s p :=
   gradedCoevOf_zero V W _
 
 omit [MonoidalPreadditive C] in
 /-- In degree zero the graded evaluation is `totalEval`, read through `tensorUnit₀`. -/
 lemma gradedEval_zero :
-    gradedEval V W p 0 = totalEval V W p ≫ tensorUnit₀.inv := by
+    gradedEval V W p 0 = totalEval V W p ≫ Monoidal.tensorUnit₀.inv := by
   simp [gradedEval]
 
 /-- Contracting the degree-zero part of `V ⊗ W` against `V n` on the right. -/
-private noncomputable abbrev contractRight (n : I) : tensorObj V W 0 ⊗ V n ⟶ V n :=
-  ιTensorObj (tensorObj V W) V 0 n n (zero_add n) ≫
+private noncomputable abbrev contractRight (n : I) : Monoidal.tensorObj V W 0 ⊗ V n ⟶ V n :=
+  Monoidal.ιTensorObj (Monoidal.tensorObj V W) V 0 n n (zero_add n) ≫
     (α_ V W V).hom n ≫ (V ◁ gradedEval V W p) n ≫ (ρ_ V).hom n
 
 /-- Contracting the degree-zero part of `V ⊗ W` against `W (-n)` on the left. -/
-private noncomputable abbrev contractLeft (n : I) : W (-n) ⊗ tensorObj V W 0 ⟶ W (-n) :=
-  ιTensorObj W (tensorObj V W) (-n) 0 (-n) (add_zero _) ≫
+private noncomputable abbrev contractLeft (n : I) : W (-n) ⊗ Monoidal.tensorObj V W 0 ⟶ W (-n) :=
+  Monoidal.ιTensorObj W (Monoidal.tensorObj V W) (-n) 0 (-n) (add_zero _) ≫
     (α_ W V W).inv (-n) ≫ (gradedEval V W p ▷ W) (-n) ≫ (λ_ W).hom (-n)
 
 /-- The `(-n, n)` component of the graded evaluation. -/
 private noncomputable abbrev evalApplyOf (n : I) : W (-n) ⊗ V n ⟶ 𝟙_ C :=
-  ιTensorObj W V (-n) n 0 (neg_add_cancel n) ≫ gradedEval V W p 0 ≫ tensorUnit₀.hom
+  Monoidal.ιTensorObj W V (-n) n 0 (neg_add_cancel n) ≫ gradedEval V W p 0 ≫ Monoidal.tensorUnit₀.hom
 
 omit [MonoidalPreadditive C] in
 /-- The `(-n, n)` component of the graded evaluation is the degreewise evaluation `εₙ`. -/
@@ -208,54 +210,54 @@ private lemma evalApplyOf_eq (n : I) : evalApplyOf V W p n = (p n).evaluation' :
 omit [MonoidalPreadditive C] in
 /-- On the `(n, -n)` summand, the right contraction is the degreewise evaluation. -/
 private lemma ι_contractRight (n : I) :
-    (ιTensorObj V W n (-n) 0 (add_neg_cancel n) ▷ V n) ≫ contractRight V W p n =
+    (Monoidal.ιTensorObj V W n (-n) 0 (add_neg_cancel n) ▷ V n) ≫ contractRight V W p n =
       (α_ (V n) (W (-n)) (V n)).hom ≫ ((V n) ◁ evalApplyOf V W p n) ≫ (ρ_ (V n)).hom := by
   rw [contractRight, associator_hom_apply, rightUnitor_hom_apply, whiskerLeft_apply, ← assoc,
-    ← ιTensorObj₃'_eq V W V n (-n) n n (by simp) 0 (by simp),
-    ιTensorObj₃'_associator_hom_assoc, ιTensorObj₃_eq V W V n (-n) n n (by simp) 0 (by simp)]
+    ← Monoidal.ιTensorObj₃'_eq V W V n (-n) n n (by simp) 0 (by simp),
+    Monoidal.ιTensorObj₃'_associator_hom_assoc, Monoidal.ιTensorObj₃_eq V W V n (-n) n n (by simp) 0 (by simp)]
   simp [evalApplyOf, ιTensorObj_rightUnitor_hom, whiskerLeft_comp]
 
 omit [MonoidalPreadditive C] in
 /-- Every other summand is killed, because the unit is initial away from degree zero. -/
 private lemma ι_contractRight_eq_zero (n a b : I) (hab : a + b = 0) (hne : ¬ (a = n ∧ b = -n)) :
-    (ιTensorObj V W a b 0 hab ▷ V n) ≫ contractRight V W p n = 0 := by
+    (Monoidal.ιTensorObj V W a b 0 hab ▷ V n) ≫ contractRight V W p n = 0 := by
   have hb : b + n ≠ 0 := fun h0 ↦ hne <| by
     obtain rfl := add_eq_zero_iff_eq_neg.1 h0; exact ⟨add_neg_eq_zero.1 hab, rfl⟩
-  have hzero : ιTensorObj V (𝟙_ (GradedObject I C)) a (b + n) n
-      (by rw [← add_assoc, hab, zero_add]) ≫ (rightUnitor V).hom n = 0 :=
+  have hzero : Monoidal.ιTensorObj V (𝟙_ (GradedObject I C)) a (b + n) n
+      (by rw [← add_assoc, hab, zero_add]) ≫ (Monoidal.rightUnitor V).hom n = 0 :=
     (IsInitial.isInitialObj ((curriedTensor C).obj (V a)) _
-      (isInitialTensorUnitApply (b + n) hb)).hom_ext _ _
+      (Monoidal.isInitialTensorUnitApply (b + n) hb)).hom_ext _ _
   rw [contractRight, associator_hom_apply, rightUnitor_hom_apply, whiskerLeft_apply, ← assoc,
-    ← ιTensorObj₃'_eq V W V a b n n (by simp [hab]) 0 hab, ιTensorObj₃'_associator_hom_assoc,
-    ιTensorObj₃_eq V W V a b n n (by simp [hab]) (b + n) rfl, assoc, ι_tensorHom_assoc, hzero]
+    ← Monoidal.ιTensorObj₃'_eq V W V a b n n (by simp [hab]) 0 hab, Monoidal.ιTensorObj₃'_associator_hom_assoc,
+    Monoidal.ιTensorObj₃_eq V W V a b n n (by simp [hab]) (b + n) rfl, assoc, Monoidal.ι_tensorHom_assoc, hzero]
   simp
 
 omit [MonoidalPreadditive C] in
 /-- On the `(n, -n)` summand, the left contraction is the degreewise evaluation. -/
 private lemma ι_contractLeft (n : I) :
-    (W (-n) ◁ ιTensorObj V W n (-n) 0 (add_neg_cancel n)) ≫ contractLeft V W p n =
+    (W (-n) ◁ Monoidal.ιTensorObj V W n (-n) 0 (add_neg_cancel n)) ≫ contractLeft V W p n =
       (α_ (W (-n)) (V n) (W (-n))).inv ≫ (evalApplyOf V W p n ▷ W (-n)) ≫
         (λ_ (W (-n))).hom := by
-  rw [contractLeft, ← assoc, ← ιTensorObj₃_eq W V W (-n) n (-n) (-n) (by simp) 0
-      (add_neg_cancel n), associator_inv_apply, ιTensorObj₃_associator_inv_assoc,
-    ιTensorObj₃'_eq W V W (-n) n (-n) (-n) (by simp) 0 (neg_add_cancel n), assoc,
-    whiskerRight_apply, ι_tensorHom_assoc, leftUnitor_hom_apply, ιTensorObj_leftUnitor_hom]
+  rw [contractLeft, ← assoc, ← Monoidal.ιTensorObj₃_eq W V W (-n) n (-n) (-n) (by simp) 0
+      (add_neg_cancel n), associator_inv_apply, Monoidal.ιTensorObj₃_associator_inv_assoc,
+    Monoidal.ιTensorObj₃'_eq W V W (-n) n (-n) (-n) (by simp) 0 (neg_add_cancel n), assoc,
+    whiskerRight_apply, Monoidal.ι_tensorHom_assoc, leftUnitor_hom_apply, ιTensorObj_leftUnitor_hom]
   simp [evalApplyOf, comp_whiskerRight]
 
 omit [MonoidalPreadditive C] in
 /-- Every other summand is killed, because the unit is initial away from degree zero. -/
 private lemma ι_contractLeft_eq_zero (n a b : I) (hab : a + b = 0) (hne : ¬ (a = n ∧ b = -n)) :
-    (W (-n) ◁ ιTensorObj V W a b 0 hab) ≫ contractLeft V W p n = 0 := by
+    (W (-n) ◁ Monoidal.ιTensorObj V W a b 0 hab) ≫ contractLeft V W p n = 0 := by
   have ha : -n + a ≠ 0 := fun h0 ↦ hne <| by
     obtain rfl := (neg_add_eq_zero.1 h0).symm; exact ⟨rfl, eq_neg_of_add_eq_zero_right hab⟩
-  have hzero : ιTensorObj (𝟙_ (GradedObject I C)) W (-n + a) b (-n)
-      (by rw [add_assoc, hab, add_zero]) ≫ (leftUnitor W).hom (-n) = 0 :=
+  have hzero : Monoidal.ιTensorObj (𝟙_ (GradedObject I C)) W (-n + a) b (-n)
+      (by rw [add_assoc, hab, add_zero]) ≫ (Monoidal.leftUnitor W).hom (-n) = 0 :=
     (IsInitial.isInitialObj ((curriedTensor C).flip.obj (W b)) _
-      (isInitialTensorUnitApply (-n + a) ha)).hom_ext _ _
-  rw [contractLeft, ← assoc, ← ιTensorObj₃_eq W V W (-n) a b (-n) (by simp [add_assoc, hab]) 0 hab,
-    associator_inv_apply, ιTensorObj₃_associator_inv_assoc,
-    ιTensorObj₃'_eq W V W (-n) a b (-n) (by simp [add_assoc, hab]) (-n + a) rfl, assoc,
-    whiskerRight_apply, ι_tensorHom_assoc, leftUnitor_hom_apply, hzero]
+      (Monoidal.isInitialTensorUnitApply (-n + a) ha)).hom_ext _ _
+  rw [contractLeft, ← assoc, ← Monoidal.ιTensorObj₃_eq W V W (-n) a b (-n) (by simp [add_assoc, hab]) 0 hab,
+    associator_inv_apply, Monoidal.ιTensorObj₃_associator_inv_assoc,
+    Monoidal.ιTensorObj₃'_eq W V W (-n) a b (-n) (by simp [add_assoc, hab]) (-n + a) rfl, assoc,
+    whiskerRight_apply, Monoidal.ι_tensorHom_assoc, leftUnitor_hom_apply, hzero]
   simp
 
 /-- The `(n, -n)` component of `∑ ηₙ`, for `n` in the range of summation, is `ηₙ`. -/
@@ -277,7 +279,7 @@ private lemma totalCoev_contractRight_of_mem (n : I) (hn : n ∈ s) :
     (totalCoev V W s p ▷ V n) ≫ contractRight V W p n = (λ_ (V n)).hom := by
   rw [totalCoev, sum_whiskerRight, Preadditive.sum_comp]
   have hz : ∀ m ∈ s, m ≠ n →
-      (((p m).coevaluation' ≫ ιTensorObj V W m (-m) 0 (add_neg_cancel m)) ▷ V n) ≫
+      (((p m).coevaluation' ≫ Monoidal.ιTensorObj V W m (-m) 0 (add_neg_cancel m)) ▷ V n) ≫
         contractRight V W p n = 0 := by
     intro m _ hmn
     rw [comp_whiskerRight, assoc,
@@ -298,7 +300,7 @@ private lemma totalCoev_contractLeft_of_mem (n : I) (hn : n ∈ s) :
     (W (-n) ◁ totalCoev V W s p) ≫ contractLeft V W p n = (ρ_ (W (-n))).hom := by
   rw [totalCoev, whiskerLeft_sum, Preadditive.sum_comp]
   have hz : ∀ m ∈ s, m ≠ n →
-      (W (-n) ◁ ((p m).coevaluation' ≫ ιTensorObj V W m (-m) 0 (add_neg_cancel m))) ≫
+      (W (-n) ◁ ((p m).coevaluation' ≫ Monoidal.ιTensorObj V W m (-m) 0 (add_neg_cancel m))) ≫
         contractLeft V W p n = 0 := by
     intro m _ hmn
     rw [whiskerLeft_comp, assoc,
@@ -315,68 +317,68 @@ private lemma totalCoev_contractLeft (hW : ∀ m, m ∉ s → Limits.IsZero (W (
 
 omit [MonoidalPreadditive C] in
 /-- The first graded triangle identity, read on the `(0, n)` summand. -/
-private lemma ι_evaluation_coevaluation (coev : 𝟙_ C ⟶ tensorObj V W 0) (n : I)
+private lemma ι_evaluation_coevaluation (coev : 𝟙_ C ⟶ Monoidal.tensorObj V W 0) (n : I)
     (hc : (coev ▷ V n) ≫ contractRight V W p n = (λ_ (V n)).hom) :
-    ιTensorObj (𝟙_ (GradedObject I C)) V 0 n n (zero_add n) ≫
+    Monoidal.ιTensorObj (𝟙_ (GradedObject I C)) V 0 n n (zero_add n) ≫
         (gradedCoevOf V W coev ▷ V ≫ (α_ V W V).hom ≫ V ◁ gradedEval V W p) n =
-      ιTensorObj (𝟙_ (GradedObject I C)) V 0 n n (zero_add n) ≫
+      Monoidal.ιTensorObj (𝟙_ (GradedObject I C)) V 0 n n (zero_add n) ≫
         ((λ_ V).hom ≫ (ρ_ V).inv) n := by
   have : IsIso ((ρ_ V).hom n) := ⟨(ρ_ V).inv n, by simp, by simp⟩
   rw [← cancel_mono ((ρ_ V).hom n)]
   simp only [categoryOfGradedObjects_comp, assoc, Iso.inv_hom_id_eval, comp_id,
-    whiskerRight_apply, ι_tensorHom_assoc, leftUnitor_hom_apply, ιTensorObj_leftUnitor_hom,
+    whiskerRight_apply, Monoidal.ι_tensorHom_assoc, leftUnitor_hom_apply, ιTensorObj_leftUnitor_hom,
     categoryOfGradedObjects_id, tensorHom_id]
   rw [gradedCoevOf_zero, comp_whiskerRight, assoc]
-  exact congrArg (fun φ => tensorUnit₀.hom ▷ V n ≫ φ) hc
+  exact congrArg (fun φ => Monoidal.tensorUnit₀.hom ▷ V n ≫ φ) hc
 
 omit [MonoidalPreadditive C] in
 /-- The second graded triangle identity, read on the `(-n, 0)` summand. -/
-private lemma ι_coevaluation_evaluation (coev : 𝟙_ C ⟶ tensorObj V W 0) (n : I)
+private lemma ι_coevaluation_evaluation (coev : 𝟙_ C ⟶ Monoidal.tensorObj V W 0) (n : I)
     (hc : (W (-n) ◁ coev) ≫ contractLeft V W p n = (ρ_ (W (-n))).hom) :
-    ιTensorObj W (𝟙_ (GradedObject I C)) (-n) 0 (-n) (add_zero _) ≫
+    Monoidal.ιTensorObj W (𝟙_ (GradedObject I C)) (-n) 0 (-n) (add_zero _) ≫
         (W ◁ gradedCoevOf V W coev ≫ (α_ W V W).inv ≫ gradedEval V W p ▷ W) (-n) =
-      ιTensorObj W (𝟙_ (GradedObject I C)) (-n) 0 (-n) (add_zero _) ≫
+      Monoidal.ιTensorObj W (𝟙_ (GradedObject I C)) (-n) 0 (-n) (add_zero _) ≫
         ((ρ_ W).hom ≫ (λ_ W).inv) (-n) := by
   have : IsIso ((λ_ W).hom (-n)) := ⟨(λ_ W).inv (-n), by simp, by simp⟩
   rw [← cancel_mono ((λ_ W).hom (-n))]
   simp only [categoryOfGradedObjects_comp, assoc, Iso.inv_hom_id_eval, comp_id,
-    whiskerLeft_apply, ι_tensorHom_assoc, rightUnitor_hom_apply, ιTensorObj_rightUnitor_hom,
+    whiskerLeft_apply, Monoidal.ι_tensorHom_assoc, rightUnitor_hom_apply, ιTensorObj_rightUnitor_hom,
     categoryOfGradedObjects_id, id_tensorHom]
   rw [gradedCoevOf_zero, whiskerLeft_comp, assoc]
-  exact congrArg (fun φ => W (-n) ◁ tensorUnit₀.hom ≫ φ) hc
+  exact congrArg (fun φ => W (-n) ◁ Monoidal.tensorUnit₀.hom ≫ φ) hc
 
 omit [MonoidalPreadditive C] in
 variable {V W p} in
 /-- The first graded triangle identity for `gradedCoevOf θ`, from its contractions. -/
-private lemma evaluation_coevaluation_of (θ : 𝟙_ C ⟶ tensorObj V W 0)
+private lemma evaluation_coevaluation_of (θ : 𝟙_ C ⟶ Monoidal.tensorObj V W 0)
     (hθ : ∀ n, (θ ▷ V n) ≫ contractRight V W p n = (λ_ (V n)).hom) :
     gradedCoevOf V W θ ▷ V ≫ (α_ V W V).hom ≫ V ◁ gradedEval V W p =
       (λ_ V).hom ≫ (ρ_ V).inv := by
   funext n
-  refine tensorObj_ext _ _ (fun a b hab => ?_)
+  refine Monoidal.tensorObj_ext _ _ (fun a b hab => ?_)
   by_cases ha : a = 0
   · subst ha
     obtain rfl : b = n := by simpa using hab
     exact ι_evaluation_coevaluation V W p θ b (hθ b)
   · exact (IsInitial.isInitialObj ((curriedTensor C).flip.obj (V b)) _
-      (isInitialTensorUnitApply a ha)).hom_ext _ _
+      (Monoidal.isInitialTensorUnitApply a ha)).hom_ext _ _
 
 omit [MonoidalPreadditive C] in
 variable {V W p} in
 /-- The second graded triangle identity for `gradedCoevOf θ`, from its contractions. -/
-private lemma coevaluation_evaluation_of (θ : 𝟙_ C ⟶ tensorObj V W 0)
+private lemma coevaluation_evaluation_of (θ : 𝟙_ C ⟶ Monoidal.tensorObj V W 0)
     (hθ : ∀ n, (W (-n) ◁ θ) ≫ contractLeft V W p n = (ρ_ (W (-n))).hom) :
     W ◁ gradedCoevOf V W θ ≫ (α_ W V W).inv ≫ gradedEval V W p ▷ W =
       (ρ_ W).hom ≫ (λ_ W).inv := by
   funext j
   obtain ⟨n, rfl⟩ : ∃ n, j = -n := ⟨-j, (neg_neg j).symm⟩
-  refine tensorObj_ext _ _ (fun a b hab => ?_)
+  refine Monoidal.tensorObj_ext _ _ (fun a b hab => ?_)
   by_cases hb : b = 0
   · subst hb
     obtain rfl : a = -n := by simpa using hab
     exact ι_coevaluation_evaluation V W p θ n (hθ n)
   · exact (IsInitial.isInitialObj ((curriedTensor C).obj (W a)) _
-      (isInitialTensorUnitApply b hb)).hom_ext _ _
+      (Monoidal.isInitialTensorUnitApply b hb)).hom_ext _ _
 
 /-- **Degreewise duals assemble into a graded dual.**  If `V` vanishes outside the finite set
 `s`, as does `W` in the negated degrees, and `W (-n)` is a dual of `V n` for every `n`, then
@@ -388,25 +390,25 @@ noncomputable def exactPairingOfDegreewise (hV : ∀ m, m ∉ s → Limits.IsZer
   evaluation' := gradedEval V W p
   evaluation_coevaluation' := by
     funext n
-    refine tensorObj_ext _ _ (fun a b hab => ?_)
+    refine Monoidal.tensorObj_ext _ _ (fun a b hab => ?_)
     by_cases ha : a = 0
     · subst ha
       obtain rfl : b = n := by simpa using hab
       exact ι_evaluation_coevaluation V W p (totalCoev V W s p) b
         (totalCoev_contractRight V W s p hV b)
     · exact (IsInitial.isInitialObj ((curriedTensor C).flip.obj (V b)) _
-        (isInitialTensorUnitApply a ha)).hom_ext _ _
+        (Monoidal.isInitialTensorUnitApply a ha)).hom_ext _ _
   coevaluation_evaluation' := by
     funext j
     obtain ⟨n, rfl⟩ : ∃ n, j = -n := ⟨-j, (neg_neg j).symm⟩
-    refine tensorObj_ext _ _ (fun a b hab => ?_)
+    refine Monoidal.tensorObj_ext _ _ (fun a b hab => ?_)
     by_cases hb : b = 0
     · subst hb
       obtain rfl : a = -n := by simpa using hab
       exact ι_coevaluation_evaluation V W p (totalCoev V W s p) n
         (totalCoev_contractLeft V W s p hW n)
     · exact (IsInitial.isInitialObj ((curriedTensor C).obj (W a)) _
-        (isInitialTensorUnitApply b hb)).hom_ext _ _
+        (Monoidal.isInitialTensorUnitApply b hb)).hom_ext _ _
 
 /-- **The components a candidate coevaluation must have.** The degree-zero part of `V ⊗ W` is
 the coproduct of the `V n ⊗ W (-n)`, those being its only summands, and this says that the
@@ -416,13 +418,13 @@ For a bounded grading the finite sum `∑ ηₙ` has these components; in genera
 them has to be produced by other means — and this is the *only* property of it that the two
 triangle identities use, which is what
 `CategoryTheory.GradedObject.Monoidal.exactPairingOfComponents` says. -/
-def IsAssembledCoev (coev : 𝟙_ C ⟶ tensorObj V W 0) : Prop :=
+def IsAssembledCoev (coev : 𝟙_ C ⟶ Monoidal.tensorObj V W 0) : Prop :=
   ∀ n : I, coev ≫ πTensorObj V W n (-n) 0 (add_neg_cancel n) = (p n).coevaluation'
 
 /-- Contracting a coevaluation with the right components against `V n` on the right leaves the
 left unitor: the contraction kills every summand but the `n`-th, so it factors through the
 `n`-th projection, and what remains is the `n`-th triangle identity. No finiteness. -/
-private lemma coev_contractRight (coev : 𝟙_ C ⟶ tensorObj V W 0)
+private lemma coev_contractRight (coev : 𝟙_ C ⟶ Monoidal.tensorObj V W 0)
     (h : IsAssembledCoev V W p coev) (n : I) :
     (coev ▷ V n) ≫ contractRight V W p n = (λ_ (V n)).hom := by
   rw [eq_πTensorObj_whiskerRight_comp V W V n (-n) 0 n (add_neg_cancel n)
@@ -433,7 +435,7 @@ private lemma coev_contractRight (coev : 𝟙_ C ⟶ tensorObj V W 0)
 
 /-- Contracting a coevaluation with the right components against `W (-n)` on the left leaves
 the right unitor. -/
-private lemma coev_contractLeft (coev : 𝟙_ C ⟶ tensorObj V W 0)
+private lemma coev_contractLeft (coev : 𝟙_ C ⟶ Monoidal.tensorObj V W 0)
     (h : IsAssembledCoev V W p coev) (n : I) :
     (W (-n) ◁ coev) ≫ contractLeft V W p n = (ρ_ (W (-n))).hom := by
   rw [eq_πTensorObj_whiskerLeft_comp W V W n (-n) 0 (-n) (add_neg_cancel n)
@@ -447,52 +449,52 @@ components exists** — with no boundedness of the grading whatsoever. The two t
 identities are read one summand at a time, and in each of them all summands but one die for
 degree reasons, so the coevaluation enters only through that one component. -/
 @[instance_reducible]
-noncomputable def exactPairingOfComponents (coev : 𝟙_ C ⟶ tensorObj V W 0)
+noncomputable def exactPairingOfComponents (coev : 𝟙_ C ⟶ Monoidal.tensorObj V W 0)
     (h : IsAssembledCoev V W p coev) : ExactPairing V W where
   coevaluation' := gradedCoevOf V W coev
   evaluation' := gradedEval V W p
   evaluation_coevaluation' := by
     funext n
-    refine tensorObj_ext _ _ (fun a b hab => ?_)
+    refine Monoidal.tensorObj_ext _ _ (fun a b hab => ?_)
     by_cases ha : a = 0
     · subst ha
       obtain rfl : b = n := by simpa using hab
       exact ι_evaluation_coevaluation V W p coev b (coev_contractRight V W p coev h b)
     · exact (IsInitial.isInitialObj ((curriedTensor C).flip.obj (V b)) _
-        (isInitialTensorUnitApply a ha)).hom_ext _ _
+        (Monoidal.isInitialTensorUnitApply a ha)).hom_ext _ _
   coevaluation_evaluation' := by
     funext j
     obtain ⟨n, rfl⟩ : ∃ n, j = -n := ⟨-j, (neg_neg j).symm⟩
-    refine tensorObj_ext _ _ (fun a b hab => ?_)
+    refine Monoidal.tensorObj_ext _ _ (fun a b hab => ?_)
     by_cases hb : b = 0
     · subst hb
       obtain rfl : a = -n := by simpa using hab
       exact ι_coevaluation_evaluation V W p coev n (coev_contractLeft V W p coev h n)
     · exact (IsInitial.isInitialObj ((curriedTensor C).obj (W a)) _
-        (isInitialTensorUnitApply b hb)).hom_ext _ _
+        (Monoidal.isInitialTensorUnitApply b hb)).hom_ext _ _
 
 /-- The coevaluation of the pairing assembled from components is the morphism it was built
 from. -/
-lemma coevaluation_exactPairingOfComponents (coev : 𝟙_ C ⟶ tensorObj V W 0)
+lemma coevaluation_exactPairingOfComponents (coev : 𝟙_ C ⟶ Monoidal.tensorObj V W 0)
     (h : IsAssembledCoev V W p coev) :
     letI := exactPairingOfComponents V W p coev h
-    (η_ V W) 0 = tensorUnit₀.hom ≫ coev :=
+    (η_ V W) 0 = Monoidal.tensorUnit₀.hom ≫ coev :=
   gradedCoevOf_zero V W coev
 
 /-- Reading the pairing assembled from components degreewise returns the degreewise
 coevaluation. -/
-lemma coevApply_exactPairingOfComponents (coev : 𝟙_ C ⟶ tensorObj V W 0)
+lemma coevApply_exactPairingOfComponents (coev : 𝟙_ C ⟶ Monoidal.tensorObj V W 0)
     (h : IsAssembledCoev V W p coev) (n : I) :
     letI := exactPairingOfComponents V W p coev h
     coevApply V W n = (p n).coevaluation' := by
-  change tensorUnit₀.inv ≫ gradedCoevOf V W coev 0 ≫
+  change Monoidal.tensorUnit₀.inv ≫ gradedCoevOf V W coev 0 ≫
     πTensorObj V W n (-n) 0 (add_neg_cancel n) = _
   rw [gradedCoevOf_zero, assoc, Iso.inv_hom_id_assoc]
   exact h n
 
 /-- Reading the pairing assembled from components degreewise returns the degreewise
 evaluation. -/
-lemma evalApply_exactPairingOfComponents (coev : 𝟙_ C ⟶ tensorObj V W 0)
+lemma evalApply_exactPairingOfComponents (coev : 𝟙_ C ⟶ Monoidal.tensorObj V W 0)
     (h : IsAssembledCoev V W p coev) (n : I) :
     letI := exactPairingOfComponents V W p coev h
     evalApply V W n = (p n).evaluation' :=
@@ -513,15 +515,15 @@ variable (hV : ∀ m, m ∉ s → Limits.IsZero (V m)) (hW : ∀ m, m ∉ s → 
 lemma coevaluation_exactPairingOfDegreewise :
     letI := exactPairingOfDegreewise V W s p hV hW
     (η_ V W) 0 =
-      tensorUnit₀.hom ≫ ∑ n ∈ s, (p n).coevaluation' ≫
-        ιTensorObj V W n (-n) 0 (add_neg_cancel n) :=
+      Monoidal.tensorUnit₀.hom ≫ ∑ n ∈ s, (p n).coevaluation' ≫
+        Monoidal.ιTensorObj V W n (-n) 0 (add_neg_cancel n) :=
   gradedCoev_zero V W s p
 
 /-- The evaluation of the assembled pairing restricts on the `(-n, n)` summand to the degreewise
 evaluation. -/
 lemma evaluation_exactPairingOfDegreewise (n : I) :
     letI := exactPairingOfDegreewise V W s p hV hW
-    ιTensorObj W V (-n) n 0 (neg_add_cancel n) ≫ (ε_ V W) 0 ≫ tensorUnit₀.hom =
+    Monoidal.ιTensorObj W V (-n) n 0 (neg_add_cancel n) ≫ (ε_ V W) 0 ≫ Monoidal.tensorUnit₀.hom =
       (p n).evaluation' :=
   evalApplyOf_eq V W p n
 
@@ -537,7 +539,7 @@ from. -/
 lemma coevApply_exactPairingOfDegreewise (n : I) (hn : n ∈ s) :
     letI := exactPairingOfDegreewise V W s p hV hW
     coevApply V W n = (p n).coevaluation' := by
-  change tensorUnit₀.inv ≫ (gradedCoev V W s p) 0 ≫ πTensorObj V W n (-n) 0 _ = _
+  change Monoidal.tensorUnit₀.inv ≫ (gradedCoev V W s p) 0 ≫ πTensorObj V W n (-n) 0 _ = _
   rw [gradedCoev_zero]
   simp only [assoc, Iso.inv_hom_id_assoc]
   exact totalCoev_comp_πTensorObj V W s p n hn
@@ -579,7 +581,7 @@ lemma isZero_map_of_exactPairing (i : ι) {X Y : C} (q : ExactPairing X Y)
 
 variable (hF : JointlyFaithful F) (t : ι → Finset I)
   (ht : ∀ i, ∀ n, n ∉ t i → IsZero ((F i).obj (V n)))
-  (θ : 𝟙_ C ⟶ tensorObj V W 0) (hθ : ∀ i, (F i).map θ = (F i).map (totalCoev V W (t i) p))
+  (θ : 𝟙_ C ⟶ Monoidal.tensorObj V W 0) (hθ : ∀ i, (F i).map θ = (F i).map (totalCoev V W (t i) p))
 
 omit [∀ i, Preadditive (D i)] [∀ i, MonoidalPreadditive (D i)] in
 include hF ht hθ in
@@ -619,14 +621,14 @@ noncomputable def exactPairingOfLocallyFinite : ExactPairing V W where
 /-- The coevaluation of `exactPairingOfLocallyFinite` is `θ` in degree zero. -/
 lemma coevaluation_exactPairingOfLocallyFinite :
     letI := exactPairingOfLocallyFinite V W p F hF t ht θ hθ
-    (η_ V W) 0 = tensorUnit₀.hom ≫ θ :=
+    (η_ V W) 0 = Monoidal.tensorUnit₀.hom ≫ θ :=
   gradedCoevOf_zero V W θ
 
 /-- The evaluation of `exactPairingOfLocallyFinite` restricts on the `(-n, n)` summand to the
 degreewise evaluation `εₙ`. -/
 lemma evaluation_exactPairingOfLocallyFinite (n : I) :
     letI := exactPairingOfLocallyFinite V W p F hF t ht θ hθ
-    ιTensorObj W V (-n) n 0 (neg_add_cancel n) ≫ (ε_ V W) 0 ≫ tensorUnit₀.hom =
+    Monoidal.ιTensorObj W V (-n) n 0 (neg_add_cancel n) ≫ (ε_ V W) 0 ≫ Monoidal.tensorUnit₀.hom =
       (p n).evaluation' :=
   evalApplyOf_eq V W p n
 
@@ -651,3 +653,4 @@ end LocallyFinite
 end CategoryTheory.GradedObject.Monoidal
 
 end
+end Stacks

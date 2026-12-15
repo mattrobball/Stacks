@@ -41,15 +41,17 @@ Names are in the namespace `AlgebraicGeometry.Space`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AffineChartSystem
 
@@ -80,7 +82,7 @@ theorem exists_chartLimit_isClosedImmersion_of_isAlgebraicSpace
       (isAlgebraicSpace_yoneda B S hS ((BigAffineFppf.inclusion B S hS).obj U₀)) hD₀
   obtain ⟨V, a, haS, haE⟩ := hPalg.exists_atlas
   have ha := isLocallySurjective_of_surjective_etale B S hS a haS haE
-  have : ∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj k)) := C.isAffine_obj
+  have : ∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj k)) := C.isAffine_obj
   set c' := (Cone.postcompose C.iso.inv).obj (stageBaseChangeCone B S hS i₀ D U₀ f₀) with hc'
   set d := BigFppfOver.coverCone (c := c') C.siteDiagram a with hd
   have hdl : IsLimit d := BigFppfOver.isLimitCoverCone (c := c') C.siteDiagram hP ha
@@ -117,7 +119,7 @@ theorem exists_chartLimit_of_isAlgebraicSpace (C : AffineChartSystem B S hS i₀
   refine ⟨L, ?_⟩
   have _ : ∀ {j k : Over i₀} (g : j ⟶ k),
       _root_.AlgebraicGeometry.IsAffineHom (C.schemeDiagram.map g) := fun g ↦ C.isAffineHom_map g
-  have _ : ∀ k, IsAffine (C.schemeDiagram.obj k) := C.isAffine_obj
+  have _ : ∀ k, AlgebraicGeometry.IsAffine (C.schemeDiagram.obj k) := C.isAffine_obj
   -- the scheme-level neighbourhood basis, through the closed immersion into the scheme limit
   have hscheme : ∀ (x : (BigFppfOver.toScheme B S hS).obj L.cone.pt)
       (U' : Set ((BigFppfOver.toScheme B S hS).obj L.cone.pt)), IsOpen U' → x ∈ U' →
@@ -156,19 +158,19 @@ underlying scheme is affine and every global function on which is pulled back fr
 charts.  No bound on the index category is needed. -/
 theorem exists_chartLimit_appTop_of_isAlgebraicSpace (C : AffineChartSystem B S hS i₀ D U₀ f₀)
     (hlim : IsAlgebraicSpace B S hS (limit D)) (hD₀ : IsAlgebraicSpace B S hS (D.obj i₀)) :
-    ∃ L : ChartLimit C, IsAffine ((BigFppfOver.toScheme B S hS).obj L.cone.pt) ∧
+    ∃ L : ChartLimit C, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj L.cone.pt) ∧
       ∀ s : Γ((BigFppfOver.toScheme B S hS).obj L.cone.pt, ⊤),
         ∃ (j : Over i₀) (y : Γ(C.schemeDiagram.obj j, ⊤)),
           ((BigFppfOver.toScheme B S hS).map (L.cone.π.app j)).appTop y = s := by
   obtain ⟨L, e, he, ι, hι, hπ⟩ :=
     C.exists_chartLimit_isClosedImmersion_of_isAlgebraicSpace B S hS hlim hD₀
-  have _ : ∀ k, IsAffine (C.schemeDiagram.obj k) := C.isAffine_obj
-  have _ : IsAffine e.pt := Scheme.isAffine_of_isLimit _ he
-  obtain ⟨haff, hsurj⟩ := IsClosedImmersion.isAffine_surjective_of_isAffine ι
+  have _ : ∀ k, AlgebraicGeometry.IsAffine (C.schemeDiagram.obj k) := C.isAffine_obj
+  have _ : AlgebraicGeometry.IsAffine e.pt := AlgebraicGeometry.Scheme.isAffine_of_isLimit _ he
+  obtain ⟨haff, hsurj⟩ := AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine ι
   refine ⟨L, haff, fun s => ?_⟩
   obtain ⟨t, rfl⟩ := hsurj s
-  obtain ⟨j, y, rfl⟩ := exists_appTop_π_eq_of_isAffine_of_isLimit C.schemeDiagram _ he t
-  exact ⟨j, y, by rw [hπ, Scheme.Hom.comp_appTop]; rfl⟩
+  obtain ⟨j, y, rfl⟩ := AlgebraicGeometry.exists_appTop_π_eq_of_isAffine_of_isLimit C.schemeDiagram _ he t
+  exact ⟨j, y, by rw [hπ, AlgebraicGeometry.Scheme.Hom.comp_appTop]; rfl⟩
 
 end AffineChartSystem
 
@@ -204,3 +206,4 @@ theorem exists_isOpenSubspace_isQuasiCompactSpace_preimage_eq_of_isAlgebraicSpac
     (pointTopology_limit_of_isAlgebraicSpace B S hS D hD hAffine hlim) hlim hD U hU hUqc
 
 end AlgebraicGeometry.Space
+end Stacks

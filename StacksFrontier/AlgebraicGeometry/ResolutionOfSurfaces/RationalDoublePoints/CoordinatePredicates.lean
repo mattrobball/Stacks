@@ -39,13 +39,15 @@ Case I is `AlgebraicGeometry.IsCaseOne`.
   the three conditions are carried along such a homomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Defs
 
@@ -158,3 +160,4 @@ end Transfer
 end AlgebraicGeometry
 
 end
+end Stacks

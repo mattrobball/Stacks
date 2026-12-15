@@ -53,13 +53,15 @@ unfolds it: every step goes through `inv_app_toOpen`.
 * [Stacks Project, Tag 01I8](https://stacks.math.columbia.edu/tag/01I8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- Post-composition with `u : N ⟶ N'`, as an `R`-linear map from the module of homomorphisms
 `M ⟶ N` to the module of homomorphisms `M ⟶ N'`. -/
@@ -181,3 +183,4 @@ theorem internalHomTildeIso_natural_left (R : CommRingCat.{u}) (M M' N : ModuleC
 end AlgebraicGeometry
 
 end
+end Stacks

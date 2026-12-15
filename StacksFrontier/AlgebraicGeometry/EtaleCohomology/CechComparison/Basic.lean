@@ -169,8 +169,8 @@ This is the hypothesis `hFG` of the Grothendieck spectral sequence of [Stacks, T
 it is the only thing [Stacks, Tag 03OW] needs beyond that general machinery. -/
 theorem rightAcyclic_cechCohomologyZero_sheafToPresheaf_obj
     (I : Sheaf J AddCommGrpCat.{u}) [Injective I] :
-    (cechZeroFunctor E).rightAcyclic ((sheafIncl J).obj I) := by
-  refine ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+    (CategoryTheory.Functor.rightAcyclic (cechZeroFunctor E) ((sheafIncl J).obj I)) := by
+  refine ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
     (cechZeroFunctor E) _).2 inferInstance).2 ?_
   intro i hi
   obtain ⟨m, rfl⟩ : ∃ m : ℕ, i = ((m + 1 : ℕ) : ℤ) := ⟨(i - 1).toNat, by omega⟩
@@ -187,7 +187,7 @@ of the two indexings of the right derived functors; it is what turns the second 
 Grothendieck spectral sequence into the second page [Stacks, Tag 03OW] states. -/
 noncomputable def rightDerivedPlus_sheafToPresheaf_obj_iso_cohomologyPresheaf
     (F : Sheaf J AddCommGrpCat.{u}) (q : ℕ) :
-    ((sheafIncl J).rightDerivedPlus (q : ℤ)).obj F ≅ F.cohomologyPresheaf q :=
+    ((CategoryTheory.Functor.rightDerivedPlus (sheafIncl J) (q : ℤ))).obj F ≅ F.cohomologyPresheaf q :=
   ((Stacks.DerivedIndexing.rightDerivedIso (sheafIncl J) q).app F).symm ≪≫
     Stacks.Cohomology.rightDerivedObjIsoCohomologyPresheaf J F q
 
@@ -207,11 +207,11 @@ The second page is identified in the shape [Stacks, Tag 03OW] states it in
 theorem exists_cechToCohomology_spectralSequence (F : Sheaf J AddCommGrpCat.{u}) :
     ∃ S : CohomologicalSpectralSequence AddCommGrpCat.{u} 0,
       (∀ p q : ℤ, Nonempty ((S.page 2 zero_le_two).X (p, q) ≅
-        ((cechZeroFunctor E).rightDerivedPlus p).obj
-          (((sheafIncl J).rightDerivedPlus q).obj F))) ∧
-      SpectralSequence.AbutsTo S
-        (fun n => (((sheafIncl J) ⋙ cechZeroFunctor E).rightDerivedPlus n).obj F) := by
-  obtain ⟨K, hrest⟩ := Functor.exists_abutsTo_homology_rightDerivedFunctorPlus_comp
+        ((CategoryTheory.Functor.rightDerivedPlus (cechZeroFunctor E) p)).obj
+          (((CategoryTheory.Functor.rightDerivedPlus (sheafIncl J) q)).obj F))) ∧
+      CategoryTheory.SpectralSequence.AbutsTo S
+        (fun n => ((CategoryTheory.Functor.rightDerivedPlus ((sheafIncl J) ⋙ cechZeroFunctor E) n)).obj F) := by
+  obtain ⟨K, hrest⟩ := CategoryTheory.Functor.exists_abutsTo_homology_rightDerivedFunctorPlus_comp
     (sheafIncl J) (cechZeroFunctor E)
     (fun I hI => by
       have := hI
@@ -243,14 +243,14 @@ theorem exists_cechToCohomology_spectralSequence_pageTwo (F : Sheaf J AddCommGrp
     ∃ S : CohomologicalSpectralSequence AddCommGrpCat.{u} 0,
       (∀ p q : ℕ, Nonempty ((S.page 2 zero_le_two).X ((p : ℤ), (q : ℤ)) ≅
         Stacks.CechSite.cechCohomology E (F.cohomologyPresheaf q) p)) ∧
-      SpectralSequence.AbutsTo S
-        (fun n => (((sheafIncl J) ⋙ cechZeroFunctor E).rightDerivedPlus n).obj F) := by
+      CategoryTheory.SpectralSequence.AbutsTo S
+        (fun n => ((CategoryTheory.Functor.rightDerivedPlus ((sheafIncl J) ⋙ cechZeroFunctor E) n)).obj F) := by
   obtain ⟨S, hE₂, habuts⟩ := exists_cechToCohomology_spectralSequence J E F
   refine ⟨S, fun p q => ?_, habuts⟩
   obtain ⟨e⟩ := hE₂ (p : ℤ) (q : ℤ)
   refine ⟨e ≪≫ ?_⟩
   refine ((Stacks.CechSite.cechCohomologyIsoRightDerivedPlus.{u, u, u, u} E p).app
-    (((sheafIncl J).rightDerivedPlus (q : ℤ)).obj F)).symm ≪≫ ?_
+    (((CategoryTheory.Functor.rightDerivedPlus (sheafIncl J) (q : ℤ))).obj F)).symm ≪≫ ?_
   exact (Stacks.CechSite.cechComplexFunctor E ⋙
       HomologicalComplex.homologyFunctor AddCommGrpCat.{u} (ComplexShape.up ℕ) p).mapIso
     (rightDerivedPlus_sheafToPresheaf_obj_iso_cohomologyPresheaf J F q)

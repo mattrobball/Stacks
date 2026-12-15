@@ -432,7 +432,7 @@ the affine base has both. -/
 def affineTopDegreeTensorIso (d : ℕ)
     [QuasiCompact W.hom] [QuasiSeparated W.hom]
     (hvan : ∀ G : W.left.Modules, G.IsQuasicoherent →
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus ((d : ℤ) + 1)).obj G)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) ((d : ℤ) + 1))).obj G)) :
     MonoidalCategory.tensorLeft
         ((affineTopDegreeFunctor R W d (geometricFactor R W F)).obj (ModuleCat.of R R)) ≅
       affineTopDegreeFunctor R W d (geometricFactor R W F) :=
@@ -451,7 +451,7 @@ to its conclusion. -/
 theorem isLinearRightExactAndPreservesDirectSums_affineTopDegreeFunctor_geometricFactor (d : ℕ)
     [QuasiCompact W.hom] [QuasiSeparated W.hom]
     (hvan : ∀ G : W.left.Modules, G.IsQuasicoherent →
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus ((d : ℤ) + 1)).obj G)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) ((d : ℤ) + 1))).obj G)) :
     ModuleCat.IsLinearRightExactAndPreservesDirectSums R R R
       (affineTopDegreeFunctor R W d (geometricFactor R W F)) :=
   have : CompactSpace (W.left : Type u) :=

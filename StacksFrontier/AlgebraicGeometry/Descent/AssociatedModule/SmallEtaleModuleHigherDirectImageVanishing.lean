@@ -103,16 +103,18 @@ why `AlgebraicGeometry.SmallEtale.isZero_rightDerived_pushforward_opensToSmallEt
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.ModuleDirectImageOnACover
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Stacks.Cohomology.FreeYonedaUnivLE.enoughInjectives_essentiallySmallSite
   Stacks.Cohomology.FreeYonedaUnivLE.hasExt_essentiallySmallSite
@@ -133,17 +135,17 @@ public theorem isZero_sheafCohomology_succ_toSheaf_associatedModule (𝓕 : S.Mo
     (p : ℕ) (hp : 0 < p) :
     IsZero (Sheaf.H'.{u} ((SheafOfModules.toSheaf (structureSheaf B S hS)).obj
       ((associatedModule B S hS).obj 𝓕)) p X) := by
-  have hzero : IsZero ((((sheafSections (Scheme.smallEtaleTopology S) AddCommGrpCat.{u}).obj
+  have hzero : IsZero ((((sheafSections (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u}).obj
       (op ((toEtaleSite B S hS).obj X))).rightDerived p).obj (smallEtaleAssociatedSheaf S 𝓕)) :=
     (isZero_sheafCohomology_succ_smallEtaleAffine S 𝓕 ((toEtaleSite B S hS).obj X) hX p hp).of_iso
       (Stacks.Cohomology.FreeYonedaUnivLE.sheafCohomologyIsoRightDerivedSections
-        (Scheme.smallEtaleTopology S) _ p ((toEtaleSite B S hS).obj X)).symm
+        (AlgebraicGeometry.Scheme.smallEtaleTopology S) _ p ((toEtaleSite B S hS).obj X)).symm
   refine IsZero.of_iso ?_ (Stacks.Cohomology.FreeYonedaUnivLE.sheafCohomologyIsoRightDerivedSections
     (topology B S hS) _ p X)
   refine IsZero.of_iso ?_ ((((sheafSections (topology B S hS) AddCommGrpCat.{u}).obj
     (op X)).rightDerived p).mapIso (toSheafAssociatedModuleIso B S hS 𝓕))
-  exact hzero.of_iso (((toEtaleSiteAbelianPushforward B S hS).compRightDerivedIso
-    ((sheafSections (topology B S hS) AddCommGrpCat.{u}).obj (op X)) p).app
+  exact hzero.of_iso (((CategoryTheory.Functor.compRightDerivedIso (toEtaleSiteAbelianPushforward B S hS)
+    ((sheafSections (topology B S hS) AddCommGrpCat.{u}).obj (op X)) p)).app
       (smallEtaleAssociatedSheaf S 𝓕)).symm
 
 /-- **The module-valued cohomology of `𝓕ᵃ` over an affine object of the small étale site of
@@ -159,7 +161,7 @@ only that its morphisms and the module sections share the universe `u`, as they 
 public theorem isZero_rightDerived_evaluation_associatedModule (𝓕 : S.Modules)
     [𝓕.IsQuasicoherent] (X : SmallEtale B S hS) (hX : SmallEtale.IsAffine B S hS X)
     (p : ℕ) (hp : 0 < p) :
-    IsZero (((SheafOfModules.evaluation (structureSheaf B S hS) (op X)).rightDerived p).obj
+    IsZero (((_root_.SheafOfModules.evaluation (structureSheaf B S hS) (op X)).rightDerived p).obj
       ((associatedModule B S hS).obj 𝓕)) := by
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
   have : HasExt.{u + 1} (Sheaf (topology B S hS) AddCommGrpCat.{u}) :=
@@ -188,7 +190,7 @@ identification `𝒢 ≅ (ε_*𝒢)ᵃ` of
 `AlgebraicGeometry.SmallEtale.isIso_counit'` with `ε_*𝒢` quasi-coherent
 by `AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule`. -/
 public theorem isZero_rightDerived_restrictModuleOfSheaf
-    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : G.IsQuasicoherentOnSite)
+    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
     (p : ℕ) (hp : 0 < p) :
     IsZero (((restrictModuleOfSheaf B S hS).rightDerived p).obj G) := by
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
@@ -210,3 +212,4 @@ public theorem isZero_rightDerived_restrictModuleOfSheaf
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

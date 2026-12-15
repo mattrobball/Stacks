@@ -76,10 +76,11 @@ these terms instance search on a composite does not terminate.
 * [Stacks Project, Tag 08VV](https://stacks.math.columbia.edu/tag/08VV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
@@ -140,7 +141,7 @@ theorem isFlatOfFixedActionIdentity
   have hcff : IsIso (canonicalFirstFactor j t fb f' hj ht comm F) :=
     (isIso_tensor_pullbackBaseIdealMap_iff_isIso_canonicalFirstFactor
         j t fb f' hj ht comm F).mp
-      (Functor.isIso_map_of_isIso _ _
+      (CategoryTheory.Functor.isIso_map_of_isIso _ _
         (isIso_pullbackBaseIdealMap_of_isFlat j t fb f' hj ht comm hf' hstrict))
   exact isFlatOfFixedActionIdentity_of_comparisons hj F t fb f' ht comm
     ((isStrictPullbackIdealMap_iff_isStrict j t fb f' hj ht comm).mpr hstrict)
@@ -150,3 +151,4 @@ theorem isFlatOfFixedActionIdentity
 end Deformation.ToposThickening
 
 end
+end Stacks

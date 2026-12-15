@@ -84,7 +84,7 @@ deduplication, since a repeated section only enlarges a span.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
 open TopologicalSpace Opposite
-open Stacks.Ample AlgebraicGeometry.SheafOfModules Stacks.AmpleGlobalGeneration
+open Stacks.Ample _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.AmpleGlobalGeneration
 open scoped Stacks.ModuleStalk Stacks.FinGenFromCover
 
 universe u

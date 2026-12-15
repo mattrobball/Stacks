@@ -59,9 +59,9 @@ namespace AlgebraicGeometry.Scheme
 Noetherian scheme `S` is the condition that every scheme locally of finite type over `S` be a
 catenary space, and for `S = Spec k` that is Tag 0A21,
 `AlgebraicGeometry.isCatenarySpace_of_locallyOfFiniteType_over_field`. -/
-theorem isUniversallyCatenary_spec_of_field (k : Type u) [Field k] :
-    IsUniversallyCatenary (AlgebraicGeometry.Spec (.of k)) :=
-  fun X g _ => isCatenarySpace_of_locallyOfFiniteType_over_field k X g
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isUniversallyCatenary_spec_of_field (k : Type u) [Field k] :
+    Stacks.AlgebraicGeometry.Scheme.IsUniversallyCatenary (AlgebraicGeometry.Spec (.of k)) :=
+  fun X g _ => Stacks.AlgebraicGeometry.isCatenarySpace_of_locallyOfFiniteType_over_field k X g
 
 end AlgebraicGeometry.Scheme
 
@@ -71,7 +71,7 @@ namespace Stacks.Chow
 dimension function are conditions on a non-trivial specialization, and `Spec k` has none: its
 underlying space is a subsingleton. -/
 def fieldDimensionFunction (k : Type u) [Field k] :
-    DimensionFunction (AlgebraicGeometry.Spec (.of k)) where
+    TopologicalSpace.DimensionFunction (AlgebraicGeometry.Spec (.of k)) where
   toFun := AlgebraicGeometry.fieldBaseDimensionFunction k
   strictAnti_specializes := fun {x y} _ hne => absurd (Subsingleton.elim x y) hne
   step_immediate := fun {x y} h => absurd (Subsingleton.elim x y) h.2.1
@@ -89,7 +89,7 @@ of a morphism are formed for this situation, and instance search on them has to 
 @[stacks 02QM "the spectrum of a field with the zero dimension function is a Situation 02QL"]
 abbrev fieldChowSituation (k : Type u) [Field k] : ChowSituation.{u} where
   S := AlgebraicGeometry.Spec (.of k)
-  isUniversallyCatenary := Scheme.isUniversallyCatenary_spec_of_field k
+  isUniversallyCatenary := AlgebraicGeometry.Scheme.isUniversallyCatenary_spec_of_field k
   dimensionFunction := fieldDimensionFunction k
 
 /-- The dimension function of `Stacks.Chow.fieldChowSituation` vanishes. -/

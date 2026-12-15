@@ -106,6 +106,7 @@ and left in place it is reached first and leaves the module universe unsolved.
 * [Stacks Project, Tag 08KB](https://stacks.math.columbia.edu/tag/08KB)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -114,11 +115,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The composite of two fibre morphisms along a comparison of a functor with a composite is an
 isomorphism as soon as both are: it is the composite of three isomorphisms.
@@ -219,8 +221,9 @@ end CategoryTheory.PullbackData
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The instance context of relative perfectness
 
@@ -319,7 +322,7 @@ It is the standing datum `AlgebraicGeometry.Space.CoherentSituation` of Stacks 0
 assumes only finite presentation, together with the two further hypotheses of Stacks 0DLE. -/
 @[stacks 0DLE "the standing situation: a proper, flat, finitely presented morphism of algebraic
 spaces"]
-structure ComplexesSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure ComplexesSituation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     extends CoherentSituation B S hS where
   /-- It is proper (Stacks 03ZM). -/
   proper : IsProper B S hS toCoherentSituation.f.hom
@@ -455,7 +458,7 @@ theorem idComparison_comp_fac {T T' : SchemesOver D.Y} (h : T ⟶ T') :
     (smallEtaleDerivedPullbackData_isCoherent B S hS).triangle_id' he hk2]
   simp only [idComparison]
   rw [Functor.isoWhiskerLeft_trans]
-  simp only [← Iso.trans_assoc, Functor.trans_isoWhiskerLeft_trans, relativeMapComparison]
+  simp only [← Iso.trans_assoc, CategoryTheory.Functor.trans_isoWhiskerLeft_trans, relativeMapComparison]
   simp only [Iso.trans_assoc]
   rw [hfold]
   simp only [Functor.isoWhiskerLeft_refl, Iso.refl_trans, Iso.trans_refl, Iso.symm_self_id]
@@ -590,7 +593,7 @@ theorem ext {m n : ComplexesHom A A'} (hbase : m.base = n.base)
 one after a transport. -/
 private theorem eq_of_fibre_eq_eqToHom_comp {m n : ComplexesHom A A'} (hb : m.base = n.base)
     (h : m.fibre = eqToHom (by rw [hb]) ≫ n.fibre) : m = n :=
-  complexesHom_eq_of_heq hb (heq_of_eq_eqToHom_comp _ _ h)
+  complexesHom_eq_of_heq hb (CategoryTheory.heq_of_eq_eqToHom_comp _ _ h)
 
 /-- **Stacks 0DLE, the identity.**  The identity of an object of `Complexes_{X/Y}`: the identity
 of its test scheme, with the unit law of the derived pullback as its comparison of complexes. -/
@@ -605,7 +608,7 @@ first, read through the composition comparison of the derived pullbacks. -/
 def comp {A'' : ComplexesObject D} (m : ComplexesHom A A') (n : ComplexesHom A' A'') :
     ComplexesHom A A'' where
   base := m.base ≫ n.base
-  fibre := Functor.fibreComp (D.compComparison m.base n.base) m.fibre n.fibre
+  fibre := CategoryTheory.Functor.fibreComp (D.compComparison m.base n.base) m.fibre n.fibre
   isIso_fibre := inferInstance
 
 /-- The comparison of complexes of the identity of an object of `Complexes_{X/Y}` is the unit
@@ -620,7 +623,7 @@ the second comparison followed by the first, read through the composition compar
 theorem comp_fibre {A'' : ComplexesObject D} (m : ComplexesHom A A')
     (n : ComplexesHom A' A'') :
     (m.comp n).fibre =
-      Functor.fibreComp (D.compComparison m.base n.base) m.fibre n.fibre := rfl
+      CategoryTheory.Functor.fibreComp (D.compComparison m.base n.base) m.fibre n.fibre := rfl
 
 /-- **Stacks 0DLE, the unit law at the source.**  Composing a morphism of `Complexes_{X/Y}` after
 the identity of its source is that morphism.
@@ -629,7 +632,7 @@ It is the unit law `AlgebraicGeometry.Space.ComplexesSituation.idComparison_comp
 comparisons of derived pullbacks along the morphisms of base changes. -/
 theorem id_comp (m : ComplexesHom A A') : (ComplexesHom.id A).comp m = m := by
   have hb : ((ComplexesHom.id A).comp m).base = m.base := Category.id_comp m.base
-  have key := Functor.fibreComp_id_left (D.idComparison A.T)
+  have key := CategoryTheory.Functor.fibreComp_id_left (D.idComparison A.T)
     (D.compComparison (𝟙 A.T) m.base)
     (D.relativeMapComparison (Category.id_comp m.base))
     (D.idComparison_comp_fac m.base) m.fibre
@@ -643,7 +646,7 @@ It is the unit law `AlgebraicGeometry.Space.ComplexesSituation.comp_idComparison
 comparisons of derived pullbacks along the morphisms of base changes. -/
 theorem comp_id (m : ComplexesHom A A') : m.comp (ComplexesHom.id A') = m := by
   have hb : (m.comp (ComplexesHom.id A')).base = m.base := Category.comp_id m.base
-  have key := Functor.fibreComp_id_right (D.idComparison A'.T)
+  have key := CategoryTheory.Functor.fibreComp_id_right (D.idComparison A'.T)
     (D.compComparison m.base (𝟙 A'.T))
     (D.relativeMapComparison (Category.comp_id m.base))
     (D.comp_idComparison_fac m.base) m.fibre
@@ -661,7 +664,7 @@ theorem assoc {A'' A3 : ComplexesObject D} (m : ComplexesHom A A')
     (m.comp n).comp p = m.comp (n.comp p) := by
   have hb : ((m.comp n).comp p).base = (m.comp (n.comp p)).base :=
     Category.assoc m.base n.base p.base
-  have key := Functor.fibreComp_assoc (D.compComparison m.base n.base)
+  have key := CategoryTheory.Functor.fibreComp_assoc (D.compComparison m.base n.base)
     (D.compComparison (m.base ≫ n.base) p.base)
     (D.compComparison n.base p.base)
     (D.compComparison m.base (n.base ≫ p.base))
@@ -777,11 +780,11 @@ theorem exists_section_of_isIso_base {A A' : ComplexesObject D} (m : ComplexesHo
       (D.relativeMapComparison he).hom.app A'.E ≫ (D.idComparison A'.T).hom.app A'.E := by
     dsimp only [γ]
     rw [← L.map_comp_assoc, IsIso.hom_inv_id, L.map_id, Category.id_comp]
-  have key : Functor.fibreComp (D.compComparison (inv m.base) m.base) γ m.fibre =
+  have key : CategoryTheory.Functor.fibreComp (D.compComparison (inv m.base) m.base) γ m.fibre =
       eqToHom (congrArg (fun k : A'.T ⟶ A'.T =>
         ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap k)).obj A'.E) he) ≫
         (D.idComparison A'.T).hom.app A'.E := by
-    rw [Functor.fibreComp, h1, Iso.hom_inv_id_app_assoc, D.relativeMapComparison_hom_app]
+    rw [CategoryTheory.Functor.fibreComp, h1, Iso.hom_inv_id_app_assoc, D.relativeMapComparison_hom_app]
   exact key
 
 /-- A morphism of `Complexes_{X/Y}` over an isomorphism of test schemes is an isomorphism. -/
@@ -859,3 +862,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

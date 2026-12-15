@@ -29,15 +29,17 @@ In namespace `AlgebraicGeometry.Stack.AlgebraicStacks`:
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -54,7 +56,7 @@ theorem exists_isProper_isSurjective_of_isRepresentableByAlgebraicSpace
   obtain ⟨F, hF, ⟨e⟩⟩ := h𝒳
   let eF : StacksRepresentableCFG.EquivalenceOver
       (algebraicSpaceStack.{u, w} B S hS F hF).val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p := StacksRepresentableCFG.EquivalenceOver.refl _
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p := StacksRepresentableCFG.EquivalenceOver.refl _
   obtain ⟨a, ha⟩ := exists_oneMorphism_representingMap_eq B S hS
     (𝒳 := algebraicSpaceStack.{u, w} B S hS F hF) (𝒴 := 𝒳) F F eF e (𝟙 F)
   have hid : Space.IsProper B S hS (𝟙 F) := Space.isProper_of_isIso B S hS (𝟙 F)
@@ -78,7 +80,7 @@ then `f` is proper. -/
 theorem isProper_of_denseTestExistence_of_isRepresentableByAlgebraicSpaces
     {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (h : 𝒰 ⟶ 𝒳)
     (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hf : IsFiniteType B S hS f) (hh : IsFiniteType B S hS h) (hsep : IsSeparated B S hS f)
     (hdense : letI := Stack.pointTopology B S hS 𝒳.val
       Dense (Set.range (Stack.pointsMap B S hS 𝒰.val.val 𝒰.val.property 𝒳.val.property
@@ -91,7 +93,7 @@ theorem isProper_of_denseTestExistence_of_isRepresentableByAlgebraicSpaces
   have hf' : IsFiniteType B S hS P.fst := isFiniteType_baseChange B S hS f g P hP hf
   have hsep' : IsSeparated B S hS P.fst :=
     isSeparated_baseChange_of_isTwoFibreProduct B S hS f g P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hsep
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hsep
   have hrepP : IsRepresentableByAlgebraicSpaces B S hS P.fst.hom.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS 𝒳.val 𝒴.val _
       f.hom g.hom (AlgebraicStacks.toCatFiberedInGroupoids B S hS P)
@@ -109,3 +111,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

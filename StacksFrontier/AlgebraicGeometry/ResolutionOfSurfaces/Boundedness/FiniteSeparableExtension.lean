@@ -74,36 +74,36 @@ theorem isReductionToRationalSingularitiesPossible_of_finite_of_isSeparable
     [Algebra.IsSeparable K L]
     (hdimA : ringKrullDim A = 2) (hdimB : ringKrullDim B = 2)
     (hinj : Function.Injective (algebraMap A B))
-    (hA : IsReductionToRationalSingularitiesPossible A) :
-    IsReductionToRationalSingularitiesPossible B := by
+    (hA : AlgebraicGeometry.IsReductionToRationalSingularitiesPossible A) :
+    AlgebraicGeometry.IsReductionToRationalSingularitiesPossible B := by
   have : IsIntegralClosure B A L := IsIntegralClosure.of_isIntegrallyClosed B A L
   have : IsLocalization (Algebra.algebraMapSubmonoid B (nonZeroDivisors A)) L :=
     IsIntegralClosure.isLocalization A K L B
   have : FiniteDimensional K L := Module.Finite.of_isLocalization A B (nonZeroDivisors A)
   obtain ⟨n, b, e, d, hd0, hid⟩ := Stacks.Trace.exists_traceIdentity A B K L
   have hdB : algebraMap A B d ≠ 0 := fun h => hd0 (hinj (h.trans (map_zero _).symm))
-  obtain ⟨NT, hNT⟩ := exists_uniform_bound_length_quotient_baseToZeroSchemeSections hdimB hdB
+  obtain ⟨NT, hNT⟩ := AlgebraicGeometry.exists_uniform_bound_length_quotient_baseToZeroSchemeSections hdimB hdB
   obtain ⟨NA, hNA⟩ := hA
   refine ⟨n * NA + NT * Module.finrank (IsLocalRing.ResidueField A)
     (IsLocalRing.ResidueField B), fun Y _ g hg => ?_⟩
-  have : IsIntegral Y := hg.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral Y := hg.source_isIntegral
   obtain ⟨Y', X', g', f', π, q, hY', hX', hg', hf', hq, hπ, hπs, hcomm, hqg⟩ :=
-    SeparableGoUp.exists_isFinite_dominating_of_isModification hdimA hdimB hinj g hg
-  have : IsIntegral Y' := hg'.source_isIntegral
-  have : IsIntegral X' := hf'.source_isIntegral
-  have h₁ := SeparableGoUp.length_firstCohomology_le_of_isModification g q hq
+    AlgebraicGeometry.SeparableGoUp.exists_isFinite_dominating_of_isModification hdimA hdimB hinj g hg
+  have : AlgebraicGeometry.IsIntegral Y' := hg'.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X' := hf'.source_isIntegral
+  have h₁ := AlgebraicGeometry.SeparableGoUp.length_firstCohomology_le_of_isModification g q hq
   rw [hqg] at h₁
-  have h₂ : Module.length B (firstCohomologyAsBaseModule Y' g') ≤
+  have h₂ : Module.length B (AlgebraicGeometry.firstCohomologyAsBaseModule Y' g') ≤
       Module.length A ((ModuleCat.restrictScalars (algebraMap A B)).obj
-        (firstCohomologyAsBaseModule Y' g')) :=
+        (AlgebraicGeometry.firstCohomologyAsBaseModule Y' g')) :=
     Module.length_le_length_restrictScalars A B (algebraMap A B) _
-  have h₃ := SeparableGoUp.length_firstCohomology_le_of_isFinite b e d hid f' g' π
+  have h₃ := AlgebraicGeometry.SeparableGoUp.length_firstCohomology_le_of_isFinite b e d hid f' g' π
     hf'.isBirational hg'.isBirational hcomm
-  have h₄ := SeparableGoUp.length_restrictScalars_torsionBy_le
-    (firstCohomologyAsBaseModule Y' g') d
-  have h₅ : Module.length B (Submodule.torsionBy B (firstCohomologyAsBaseModule Y' g')
+  have h₄ := AlgebraicGeometry.SeparableGoUp.length_restrictScalars_torsionBy_le
+    (AlgebraicGeometry.firstCohomologyAsBaseModule Y' g') d
+  have h₅ : Module.length B (Submodule.torsionBy B (AlgebraicGeometry.firstCohomologyAsBaseModule Y' g')
       (algebraMap A B d)) ≤ NT := by
-    rw [← length_quotient_baseToZeroSchemeSections_eq Y' g' hg' hdB]
+    rw [← AlgebraicGeometry.length_quotient_baseToZeroSchemeSections_eq Y' g' hg' hdB]
     exact hNT Y' g' hg'
   refine h₁.trans (h₂.trans (h₃.trans ?_))
   rw [h₄, Module.length_eq_finrank]

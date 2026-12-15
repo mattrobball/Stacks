@@ -58,17 +58,19 @@ unfolding across the two spellings is asked of the elaborator.
 * [Stacks Project, Tag 07ZG](https://stacks.math.columbia.edu/tag/07ZG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.AlgebraicGeometry.RelativeProjMapDomain
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
 
 universe u m
 
 namespace AlgebraicGeometry.Space.RelativeProjHomPoints
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X P Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {πP : P ⟶ X} {πQ : Q ⟶ X}
     {dP : RelativeProjPoints B S hS πP} {dQ : RelativeProjPoints B S hS πQ}
 
@@ -83,6 +85,7 @@ theorem ext {h₁ h₂ : RelativeProjHomPoints dP dQ} (h : h₁.hom = h₂.hom) 
 end AlgebraicGeometry.Space.RelativeProjHomPoints
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- Two inverses of equal morphisms are equal, whichever proofs of invertibility are used. -/
 theorem inv_congr_of_eq {C : Type*} [Category C] {X Y : C} {f g : X ⟶ Y} (h : f = g)
@@ -97,7 +100,7 @@ theorem comp_inv_eq_inv_comp_of_comp_eq {C : Type*} [Category C] {W X Y Z : C}
     (h : c₁ ≫ a = b ≫ c₂) : a ≫ inv c₂ = inv c₁ ≫ b := by
   rw [IsIso.comp_inv_eq, Category.assoc, IsIso.eq_inv_comp, h]
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-! ### The restriction datum of one situation, as inverted comparisons -/
 
@@ -107,7 +110,7 @@ variable {𝒜 : SheafOfModules.GradedAlgebra.{u, m, u, u + 1} (structureRingShe
   (hc : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜.piece i).val.obj U)
     (b : (𝒜.piece j).val.obj U), HEq ((𝒜.mul i j).app U a b) ((𝒜.mul j i).app U b a))
   (hn : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜.piece n))
-  (hq : ∀ n : ℤ, (𝒜.piece n).IsQuasicoherentOnSite)
+  (hq : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜.piece n)))
   (hk : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜.piece n).val.obj U) B.cutoff)
   {T T' : BigFppfOver B S hS} (τ : T' ⟶ T) (f : yoneda.obj T ⟶ X.obj) (n : ℤ)
@@ -153,13 +156,13 @@ variable {𝒜₁ 𝒜₂ : SheafOfModules.GradedAlgebra.{u, m, u, u + 1} (struc
   (h₁c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₁.piece i).val.obj U)
     (b : (𝒜₁.piece j).val.obj U), HEq ((𝒜₁.mul i j).app U a b) ((𝒜₁.mul j i).app U b a))
   (h₁n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₁.piece n))
-  (h₁q : ∀ n : ℤ, (𝒜₁.piece n).IsQuasicoherentOnSite)
+  (h₁q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₁.piece n)))
   (h₁k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₁.piece n).val.obj U) B.cutoff)
   (h₂c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₂.piece i).val.obj U)
     (b : (𝒜₂.piece j).val.obj U), HEq ((𝒜₂.mul i j).app U a b) ((𝒜₂.mul j i).app U b a))
   (h₂n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₂.piece n))
-  (h₂q : ∀ n : ℤ, (𝒜₂.piece n).IsQuasicoherentOnSite)
+  (h₂q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₂.piece n)))
   (h₂k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₂.piece n).val.obj U) B.cutoff)
   (ψ : SheafOfModules.GradedAlgebra.UnitalHom 𝒜₁ 𝒜₂)
@@ -263,19 +266,19 @@ variable {𝒜₁ 𝒜₂ 𝒜₃ : SheafOfModules.GradedAlgebra.{u, m, u, u + 1
   (h₁c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₁.piece i).val.obj U)
     (b : (𝒜₁.piece j).val.obj U), HEq ((𝒜₁.mul i j).app U a b) ((𝒜₁.mul j i).app U b a))
   (h₁n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₁.piece n))
-  (h₁q : ∀ n : ℤ, (𝒜₁.piece n).IsQuasicoherentOnSite)
+  (h₁q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₁.piece n)))
   (h₁k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₁.piece n).val.obj U) B.cutoff)
   (h₂c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₂.piece i).val.obj U)
     (b : (𝒜₂.piece j).val.obj U), HEq ((𝒜₂.mul i j).app U a b) ((𝒜₂.mul j i).app U b a))
   (h₂n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₂.piece n))
-  (h₂q : ∀ n : ℤ, (𝒜₂.piece n).IsQuasicoherentOnSite)
+  (h₂q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₂.piece n)))
   (h₂k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₂.piece n).val.obj U) B.cutoff)
   (h₃c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₃.piece i).val.obj U)
     (b : (𝒜₃.piece j).val.obj U), HEq ((𝒜₃.mul i j).app U a b) ((𝒜₃.mul j i).app U b a))
   (h₃n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₃.piece n))
-  (h₃q : ∀ n : ℤ, (𝒜₃.piece n).IsQuasicoherentOnSite)
+  (h₃q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₃.piece n)))
   (h₃k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₃.piece n).val.obj U) B.cutoff)
   (φ : SheafOfModules.GradedAlgebra.UnitalHom 𝒜₁ 𝒜₂)
@@ -297,13 +300,13 @@ theorem restrictHom_app {𝒜 𝒜' : SheafOfModules.GradedAlgebra.{u, m, u, u +
     (hc : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜.piece i).val.obj U)
       (b : (𝒜.piece j).val.obj U), HEq ((𝒜.mul i j).app U a b) ((𝒜.mul j i).app U b a))
     (hn : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜.piece n))
-    (hq : ∀ n : ℤ, (𝒜.piece n).IsQuasicoherentOnSite)
+    (hq : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜.piece n)))
     (hk : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
       HasCardinalLT ↥((𝒜.piece n).val.obj U) B.cutoff)
     (hc' : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜'.piece i).val.obj U)
       (b : (𝒜'.piece j).val.obj U), HEq ((𝒜'.mul i j).app U a b) ((𝒜'.mul j i).app U b a))
     (hn' : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜'.piece n))
-    (hq' : ∀ n : ℤ, (𝒜'.piece n).IsQuasicoherentOnSite)
+    (hq' : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜'.piece n)))
     (hk' : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
       HasCardinalLT ↥((𝒜'.piece n).val.obj U) B.cutoff)
     (χ : SheafOfModules.GradedAlgebra.UnitalHom 𝒜 𝒜')
@@ -356,3 +359,4 @@ end Comp
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

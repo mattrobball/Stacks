@@ -137,7 +137,7 @@ is `m [Y]` with `m > 0`. -/
 theorem pushforward_cycleClass_eq_nsmul_one {F : Type*} [Field F]
     (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
     (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y) [IsProper f] [IsDominant f]
-    (hf : f ≫ sY = sX) [IsIntegral Y] (k : ℤ)
+    (hf : f ≫ sY = sX) [AlgebraicGeometry.IsIntegral Y] (k : ℤ)
     (hk : Stacks.Chow.relativeDimension C.dimensionFunction sY (genericPoint Y) = k)
     {DX DY : Type*} [AddCommGroup DX] [Module F DX] [AddCommGroup DY] [Module F DY]
     (pushforward : DX →ₗ[F] DY)
@@ -222,13 +222,13 @@ theorem injective_pullback_of_isDominant {k : Type u} [Field k] {F : Type*} [Fie
           pullbackTop (cycleClassX α)) :
     Function.Injective pullbackB := by
   -- `Y` is integral of dimension `e`
-  have : IsReduced Y := isReduced_of_smooth sY
-  have : IsIntegral Y := isIntegral_of_irreducibleSpace_of_isReduced Y
+  have : AlgebraicGeometry.IsReduced Y := AlgebraicGeometry.isReduced_of_smooth sY
+  have : AlgebraicGeometry.IsIntegral Y := isIntegral_of_irreducibleSpace_of_isReduced Y
   have hk : Stacks.Chow.relativeDimension (fieldChowSituation k).dimensionFunction sY
       (genericPoint Y) = 0 + (e : ℤ) := by
     rw [zero_add]
     exact relativeDimension_fieldChowSituation_genericPoint sY
-      (topologicalKrullDim_eq_of_relativeDimension sY hd)
+      (AlgebraicGeometry.topologicalKrullDim_eq_of_relativeDimension sY hd)
   -- `γ([Y]) = 1`, Stacks 0FHF
   have hY : cycleClassY (fundamentalChowClass (fieldChowSituation k) sY (0 + (e : ℤ))) = one :=
     cycleClass_fundamentalChowClass_eq_one_of_relativeDimension Hpt HptZero degreeZeroPoint

@@ -76,18 +76,20 @@ a vanishing of abelian sheaf cohomology into a vanishing of module-valued cohomo
 * [Stacks Project, Tag 072W](https://stacks.math.columbia.edu/tag/072W)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u w
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### From abelian sheaf cohomology to the module-valued derived sections -/
@@ -117,7 +119,7 @@ theorem isZero_rightDerived_moduleEvaluation_of_isZero_H' (U : SmallEtale B S hS
     have := enoughInjectives_modules B S hS F hF
     IsZero (Sheaf.H'.{u + 1} ((SheafOfModules.toSheaf.{u}
         (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj M) (p + 1) U) →
-      IsZero (((SheafOfModules.evaluation
+      IsZero (((_root_.SheafOfModules.evaluation
         (ringSheaf (smallEtaleRingedSite B S hS F hF).O)
         (op U)).rightDerived (p + 1)).obj M) := by
   intro _ _ h
@@ -138,7 +140,7 @@ theorem isZero_rightDerived_moduleEvaluation_of_isZero_H'_chgUniv
     have := enoughInjectives_modules B S hS F hF
     IsZero (Sheaf.H'.{w} ((SheafOfModules.toSheaf.{u}
         (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj M) (p + 1) U) →
-      IsZero (((SheafOfModules.evaluation
+      IsZero (((_root_.SheafOfModules.evaluation
         (ringSheaf (smallEtaleRingedSite B S hS F hF).O)
         (op U)).rightDerived (p + 1)).obj M) := by
   intro _ h
@@ -169,12 +171,12 @@ theorem chartwise_isZero_rightDerived_moduleEvaluation_of_isZero_H' :
       hasExt_sheaf_smallEtale B S hS F
     have := enoughInjectives_modules B S hS F hF
     (∀ U : SmallEtale B S hS F, IsAffineChart B S hS F U →
-        ∀ M : Modules.{u, u} B S hS F hF, M.IsQuasicoherentOnSite → ∀ p : ℕ, 0 < p →
+        ∀ M : Modules.{u, u} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite M) → ∀ p : ℕ, 0 < p →
           IsZero (Sheaf.H'.{u + 1} ((SheafOfModules.toSheaf.{u}
             (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj M) p U)) →
       ∀ U : SmallEtale B S hS F, IsAffineChart B S hS F U →
-        ∀ M : Modules.{u, u} B S hS F hF, M.IsQuasicoherentOnSite → ∀ p : ℕ, 0 < p →
-          IsZero (((SheafOfModules.evaluation
+        ∀ M : Modules.{u, u} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite M) → ∀ p : ℕ, 0 < p →
+          IsZero (((_root_.SheafOfModules.evaluation
             (ringSheaf (smallEtaleRingedSite B S hS F hF).O)
             (op U)).rightDerived p).obj M) := by
   intro _ _ hab U hU M hM p hp
@@ -187,3 +189,4 @@ end Bridge
 end AlgebraicGeometry.Space.SmallEtale
 
 end
+end Stacks

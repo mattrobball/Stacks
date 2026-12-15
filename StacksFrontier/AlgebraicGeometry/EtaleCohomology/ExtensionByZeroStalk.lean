@@ -67,13 +67,15 @@ site applies directly.
 * [Stacks Project, Tag 0F70](https://stacks.math.columbia.edu/tag/0F70)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Lower shriek along the forgetful functor of a slice site is exact: it preserves finite
 limits because the slice has the finite limits the criterion of Tag 04BH needs, and finite
@@ -93,7 +95,7 @@ public theorem sliceLowerShriek_exactFunctor
     Stacks.Sites.LowerShriek.gShriek_preservesFiniteColimits
       AddCommGrpCat.{w} (Over.forget U) (J.over U) J⟩
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (U : SmallEtale B X hX) (x : GeometricPoint X)
 
 /-- The lifts of a geometric point of `X` to an étale object `U` over `X`: the morphisms from
@@ -389,7 +391,7 @@ public def directSumHomEquiv :
     (∀ p, (liftedSitePoint B X hX U x p).sheafFiber.obj F ⟶ M) from
     { toFun := fun f p =>
         Sigma.ι (fun p => (liftedSitePoint B X hX U x p).sheafFiber.obj F) p ≫ f
-      invFun := fun f => Sigma.desc f
+      invFun := fun f => Limits.Sigma.desc f
       left_inv f := Sigma.hom_ext _ _ fun p => by simp
       right_inv f := funext fun p => by simp }).trans (stalkFamilySkyscraperEquiv F M)
 
@@ -685,3 +687,4 @@ public theorem abelianExtensionByZero_stalk_isZero_of_not_mem_range
 end AlgebraicGeometry
 
 end
+end Stacks

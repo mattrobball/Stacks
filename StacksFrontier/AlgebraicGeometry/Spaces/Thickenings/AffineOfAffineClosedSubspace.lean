@@ -58,15 +58,17 @@ finitely presented case, which rests on Noetherian approximation of algebraic sp
 * [Stacks Project, Tag 040W](https://stacks.math.columbia.edu/tag/040W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If a surjective morphism factors as `f ≫ g`, then `g` is surjective. -/
 private theorem isSurjective_of_comp_eq {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -80,12 +82,12 @@ private theorem isSurjective_of_comp_eq {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ 
 of Stacks 07VT). Let `Z ⊆ W` be a closed subspace of an algebraic space over `Spec ℤ` whose
 inclusion is surjective on points. If `Z` is affine, then so is `W`. -/
 theorem isAffineSpace_of_isClosedSubspace_of_isSurjective_terminal
-    (W : AlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal)
+    (W : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
     (Z : ClosedSubspaces B _ B.contains_terminal W.obj)
     (hsurj : IsSurjective B _ B.contains_terminal Z.val.ι)
     (haff : IsAffineSpace B _ B.contains_terminal Z.val.toFunctor) :
     IsAffineSpace B _ B.contains_terminal W.obj := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   let Zs : AlgebraicSpaces B _ hZ := ⟨Z.val.toFunctor, Z.property.1⟩
   let V₀ : SpacesEtale B _ hZ Zs := ⟨Over.mk (𝟙 Zs), fun U φ hφ ↦ hφ⟩
   have hZqcsep : IsQuasiCompactSeparated B _ hZ hZ Z.val.toFunctor :=
@@ -102,8 +104,8 @@ theorem isAffineSpace_of_isClosedSubspace_of_isSurjective_terminal
   obtain ⟨V, φ, hV, hs, hφe⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B _ hZ W.obj W.property).1 hWqc
   have he := presheaf_etale_of_isEtale B _ hZ hφe
-  have : IsAffine ((BigFppfOver.toScheme B _ hZ).obj V) := hV
-  have : IsAffine ((BigFppfOver.toScheme B _ hZ).obj (atlasRelation B _ hZ hs)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj V) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj (atlasRelation B _ hZ hs)) :=
     isAffine_of_isAbsolutelySeparated B _ hZ hZ hWsep
       (isPullback_yoneda_map_atlasRelation B _ hZ hs) hV hV
   have : IsDirected (ApproxIndex B _ hZ he Z) (· ≤ ·) := isDirected_approxIndex B _ hZ he Z
@@ -129,10 +131,10 @@ theorem isAffineSpace_of_isClosedSubspace_of_isSurjective
     (W : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS W.obj)
     (hsurj : IsSurjective B S hS Z.val.ι) (haff : IsAffineSpace B S hS Z.val.toFunctor) :
     IsAffineSpace B S hS W.obj := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   obtain ⟨Z', hZ'surj, ⟨e⟩⟩ :=
     exists_closedSubspace_viewOverIntegers_of_isSurjective B S hS W Z hsurj
-  let W' : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ :=
+  let W' : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
     ⟨viewOverIntegers B S hS hZ W.obj,
       isAlgebraicSpace_relocalize B (B.obj hS) (B.obj hZ) ⟨terminal.from S⟩ _ W.property⟩
   exact (isAffineSpace_viewOverIntegers_iff B S hS hZ).1
@@ -157,3 +159,4 @@ theorem isAffineSpace_of_isClosedImmersion_of_isSurjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

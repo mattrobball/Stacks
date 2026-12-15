@@ -55,14 +55,16 @@ verbatim.
 * [Stacks Project, Tag 05KL](https://stacks.math.columbia.edu/tag/05KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.RingedSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The case `G = 𝒪_S` of Stacks Project, Tag 05IJ.** For `f : X ⟶ S` locally of finite type
 and `F` a finite type quasi-coherent `𝒪_X`-module flat over `S`, every weakly associated point
@@ -72,8 +74,8 @@ Tensoring `F` with the pullback of the structure sheaf of `S` changes nothing
 (`AlgebraicGeometry.isWeaklyAssociatedPoint_tensorPullback_structureSheaf_iff`), so this is the
 fibre clause of the forward implication of Stacks tag 05IH, which assumes nothing beyond the
 hypotheses here. -/
-theorem weaklyAssociatedPoints_subset_relativeAssassin {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
+theorem weaklyAssociatedPoints_subset_relativeAssassin {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hF : IsFlatOver f.toLRSHom.toShHom F) :
     Stacks.Divisors.weaklyAssociatedPoints F ⊆ Stacks.Divisors.relativeAssassin f F := fun x hx =>
   Stacks.Divisors.mem_relativeAssassin_of_isWeaklyAssociatedPoint_tensorPullback_of_finiteType
@@ -86,12 +88,12 @@ quasi-coherent `𝒪_X`-module which is flat over `S`. If `Ass_{X/S}(F) ⊆ g(X'
 canonical map `F ⟶ g_* g^* F` is injective. -/
 @[stacks 05PD "injectivity"]
 theorem mono_pullbackPushforwardUnit_of_relativeAssassin_subset_range
-    {X' X S : Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ X)
-    [LocallyOfFiniteType f] [Flat g]
+    {X' X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.Flat g]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hF : IsFlatOver f.toLRSHom.toShHom F)
     (hAss : Stacks.Divisors.relativeAssassin f F ⊆ Set.range g.base) :
-    Mono ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F) :=
+    Mono ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F) :=
   mono_pullbackPushforwardUnit_of_weaklyAssociatedPoints_subset_range g F
     fun _ hx => hAss (weaklyAssociatedPoints_subset_relativeAssassin f F hF hx)
 
@@ -100,22 +102,22 @@ after an arbitrary base change `h : T ⟶ S`: the map
 `F_T ⟶ (g_T)_* (g_T)^* F_T` on `X ×_S T` is injective as well. -/
 @[stacks 05PD "after arbitrary base change"]
 theorem mono_baseChange_pullbackPushforwardUnit_of_relativeAssassin_subset_range
-    {X' X S : Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ X)
-    [LocallyOfFiniteType f] [Flat g]
+    {X' X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.Flat g]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hF : IsFlatOver f.toLRSHom.toShHom F)
     (hAss : Stacks.Divisors.relativeAssassin f F ⊆ Set.range g.base) :
-    ∀ (T : Scheme.{u}) (h : T ⟶ S),
-      Mono ((Scheme.Modules.pullbackPushforwardAdjunction (compBaseChangeMap f g h)).unit.app
-        ((Scheme.Modules.pullback (pullback.fst f h)).obj F)) := by
+    ∀ (T : AlgebraicGeometry.Scheme.{u}) (h : T ⟶ S),
+      Mono ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (compBaseChangeMap f g h)).unit.app
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f h)).obj F)) := by
   intro T h
-  let : Flat (compBaseChangeMap f g h) := flat_baseChangeMap f g h
-  let : ((Scheme.Modules.pullback (pullback.fst f h)).obj F).IsQuasicoherent :=
+  let : AlgebraicGeometry.Flat (compBaseChangeMap f g h) := flat_baseChangeMap f g h
+  let : ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f h)).obj F).IsQuasicoherent :=
     pullback_isQuasicoherent (pullback.fst f h) F
-  let : ((Scheme.Modules.pullback (pullback.fst f h)).obj F).IsFiniteType :=
+  let : ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f h)).obj F).IsFiniteType :=
     isFiniteType_modulePullback (pullback.fst f h) F
   exact mono_pullbackPushforwardUnit_of_relativeAssassin_subset_range (pullback.snd f h)
-    (compBaseChangeMap f g h) ((Scheme.Modules.pullback (pullback.fst f h)).obj F)
+    (compBaseChangeMap f g h) ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f h)).obj F)
     (@modulePullback_isFlatOver _ _ _ _ _ _ _ _ (IsPullback.of_hasPullback f h) F
       (show F.IsQuasicoherent from inferInstance) hF)
     (relativeAssassin_baseChange_subset_range f g F hAss T h)
@@ -123,3 +125,4 @@ theorem mono_baseChange_pullbackPushforwardUnit_of_relativeAssassin_subset_range
 end AlgebraicGeometry
 
 end
+end Stacks

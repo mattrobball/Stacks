@@ -17,15 +17,17 @@ records that the comparison is compatible with germs.
   neighbourhood of `Φ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w v v' u u'
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : Point.{w} J) {X : C}
+variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J) {X : C}
   (x : Φ.fiber.obj X) [LocallySmall.{w} C] (A : Type u') [Category.{v'} A]
   [HasColimitsOfSize.{w, w} A]
 
@@ -44,3 +46,4 @@ theorem toPresheafFiber_presheafFiberOverIso_hom (P : Cᵒᵖ ⥤ A) (Y : Over X
 end CategoryTheory.GrothendieckTopology.Point
 
 end
+end Stacks

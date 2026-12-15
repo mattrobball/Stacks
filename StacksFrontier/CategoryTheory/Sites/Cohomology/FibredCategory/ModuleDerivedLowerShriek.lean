@@ -137,7 +137,7 @@ in ringed-topos form. Without it instance search goes off to re-derive sheafific
 groups from scratch and fails on the universe constraint `max u₁ v₁ =?= max w u₀ u₁ u₂ v₀ v₁ v₂`,
 the site's universes against the universe of the sections. -/
 theorem hasSheafifySourceTopos
-    (π' : _root_.MorphismOfTopoi
+    (π' : MorphismOfTopoi
       (Sheaf S.sourceTopology (Type (max w u₀ u₁ u₂ v₀ v₁ v₂)))
       (Sheaf S.base.J (Type (max w u₀ u₁ u₂ v₀ v₁ v₂)))) :
     HasSheafify (S.sourceTopos π').J AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂} :=
@@ -153,7 +153,7 @@ omit [HasWeakSheafify S.sourceTopology AddCommGrpCat.{max w u₀ u₁ u₂ v₀ 
 /-- Abelian sheaves can be sheafified on the target ringed topos. The mirror of
 `hasSheafifySourceTopos`, needed for the same reason. -/
 theorem hasSheafifyTotalTopos
-    (π : _root_.MorphismOfTopoi
+    (π : MorphismOfTopoi
       (Sheaf S.totalTopology (Type (max w u₀ u₁ u₂ v₀ v₁ v₂)))
       (Sheaf S.base.J (Type (max w u₀ u₁ u₂ v₀ v₁ v₂)))) :
     HasSheafify (S.totalTopos π).J AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂} :=
@@ -216,10 +216,10 @@ theorem moduleLowerShriekAcyclic_of_ext_vanishing
     S.ModuleLowerShriekAcyclic := by
   intro a L hLE hLP hLac
   have := hLE
-  refine S.moduleLowerShriekAdjunction.map_acyclic_of_extAcyclic L a hLac fun n => ?_
+  refine (CategoryTheory.Adjunction.map_acyclic_of_extAcyclic S.moduleLowerShriekAdjunction L a hLac) fun n => ?_
   obtain ⟨ι, U, ⟨e⟩⟩ := hLP n
-  exact S.moduleLowerShriekAdjunction.extAcyclic_of_iso e
-    (S.moduleLowerShriekAdjunction.extAcyclic_coproduct _ fun i => hExt (U i))
+  exact (CategoryTheory.Adjunction.extAcyclic_of_iso S.moduleLowerShriekAdjunction e
+    ((CategoryTheory.Adjunction.extAcyclic_coproduct S.moduleLowerShriekAdjunction _) fun i => hExt (U i)))
 
 /-- `g_!` applied degreewise to unbounded complexes of sheaves of modules, read on the homotopy
 categories. -/
@@ -244,7 +244,7 @@ categories. Its unit and counit are the degreewise unit and counit of
 `MorphismSituation.moduleLowerShriekAdjunction`. -/
 abbrev moduleHomotopyAdjunction :
     S.moduleLowerShriekOnHomotopy ⊣ S.moduleInverseImageOnHomotopy :=
-  S.moduleLowerShriekAdjunction.mapHomotopyCategory (ComplexShape.up ℤ)
+  (CategoryTheory.Adjunction.mapHomotopyCategory S.moduleLowerShriekAdjunction (ComplexShape.up ℤ))
 
 /-- The quasi-isomorphisms of the unbounded homotopy category of `Mod(O_{C'})`, the class at
 which the left derived functor of `g_!` is taken. -/
@@ -286,7 +286,7 @@ theorem hasPointwiseLeftDerivedModuleLowerShriek (h : S.ModuleLowerShriekAcyclic
     (S.moduleLowerShriekOnHomotopy ⋙ DerivedCategory.Qh).HasPointwiseLeftDerivedFunctor
       S.moduleSourceQuasiIso := by
   obtain ⟨_, _, _⟩ := S.small_source_and_hasExactColimitsOfShape_nat
-  exact Functor.hasPointwiseLeftDerivedFunctor_of_acyclic_mapHomologicalComplex
+  exact CategoryTheory.Functor.hasPointwiseLeftDerivedFunctor_of_acyclic_mapHomologicalComplex
     S.moduleLowerShriek
     (Cohomology.DerivedLowerShriek.IsSumOfExtensionByZeroUnits S.sourceModuleRing)
     (fun _ _ => Cohomology.DerivedLowerShriek.isSumOfExtensionByZeroUnits_biprod _)
@@ -338,7 +338,7 @@ theorem isLeftDerivedFunctor_derivedModuleLowerShriek_comp
         Functor.whiskerRight S.derivedModuleLowerShriekComparison G)
       S.moduleSourceQuasiIso := by
   obtain ⟨_, _, _⟩ := S.small_source_and_hasExactColimitsOfShape_nat
-  exact Functor.isLeftDerivedFunctor_comp_of_acyclic_mapHomologicalComplex
+  exact CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_acyclic_mapHomologicalComplex
     S.moduleLowerShriek
     (Cohomology.DerivedLowerShriek.IsSumOfExtensionByZeroUnits S.sourceModuleRing)
     (fun _ _ => Cohomology.DerivedLowerShriek.isSumOfExtensionByZeroUnits_biprod _)

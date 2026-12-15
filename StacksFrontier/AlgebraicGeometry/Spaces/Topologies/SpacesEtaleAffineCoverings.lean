@@ -36,13 +36,15 @@ coverings of an object `V` all of whose members are affine form a cofinal system
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The property of an object of the spaces-étale site of `X` that its underlying algebraic
 space is affine. -/
@@ -102,3 +104,4 @@ theorem mem_affineCoverings_cov {V : SpacesEtale B S hS X} {𝒰 : PreZeroHyperc
   Iff.rfl
 
 end AlgebraicGeometry.Space.SpacesEtale
+end Stacks

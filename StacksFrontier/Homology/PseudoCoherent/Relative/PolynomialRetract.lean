@@ -51,7 +51,8 @@ providers are `StacksFrontier/Homology/KFlat/{BaseChange,Resolution}.lean` and
 * [The Stacks Project, Lemma 15.82.1 (065F)](https://stacks.math.columbia.edu/tag/065F)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CategoryTheory.Pretriangulated
 open StacksDraft.TorAmplitude
 open scoped TensorProduct ChangeOfRings
@@ -109,7 +110,7 @@ public structure KFlatDerivedTensoringDatum (R : Type u) [CommRing R]
     extends DerivedTensoringDatum.{u, max u v} R where
   /-- On a K-flat complex, the comparison with ordinary tensor product is an isomorphism. -/
   comparison_isIso_of_kFlat : ∀ (M : ModuleCat.{max u v} R)
-      (P : CochainComplex (ModuleCat.{max u v} R) ℤ), P.KFlat →
+      (P : CochainComplex (ModuleCat.{max u v} R) ℤ), (Stacks.CochainComplex.KFlat P) →
         IsIso ((comparison M).app P)
 
 end Datum
@@ -351,7 +352,7 @@ public theorem derivedTensorPolynomialEvalZeroIso
   let e : DerivedCategory.Q.obj P ≅ K :=
     asIso (DerivedCategory.Q.map p) ≪≫ DerivedCategory.Q.objObjPreimageIso K
   let E := (CochainComplex.extendScalars (Polynomial.C : R →+* Polynomial R)).obj P
-  have hE : E.KFlat := kFlat_baseChange Polynomial.C P hP
+  have hE : (Stacks.CochainComplex.KFlat E) := kFlat_baseChange Polynomial.C P hP
   let : IsIso ((D.comparison N).app E) := D.comparison_isIso_of_kFlat N E hE
   let a : H.obj (DerivedCategory.Q.obj E) ≅ DerivedCategory.Q.obj P :=
     F.mapIso (asIso ((D.comparison N).app E)) ≪≫
@@ -387,3 +388,4 @@ public theorem derivedTensorPolynomialEvalZeroIso
 
 end
 end PseudoCoherence
+end Stacks

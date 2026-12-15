@@ -112,14 +112,16 @@ No `stacks` attribute is placed: nothing here is a clause of a tag.
 * [Stacks Project, Tag 023T](https://stacks.math.columbia.edu/tag/023T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
   Pseudofunctor.LocallyDiscreteOpToCat
 
 universe w₁ w₃ v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace QuasicoherentDescentData
 
@@ -127,12 +129,12 @@ namespace QuasicoherentDescentData
 
 section Transitions
 
-variable {T W : Scheme.{u}} {𝒱 : PreZeroHypercover.{v} T} {𝒳 : PreZeroHypercover.{v} W}
+variable {T W : AlgebraicGeometry.Scheme.{u}} {𝒱 : PreZeroHypercover.{v} T} {𝒳 : PreZeroHypercover.{v} W}
 
 /-- The pullback of a morphism of pullbacks, conjugated back by the comparison isomorphisms:
 `CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.map_eq_pullHom` read through
 `AlgebraicGeometry.pullModComp`. -/
-theorem map_eq_pullHom' {Z₁ Z₂ Y Y' : Scheme.{u}}
+theorem map_eq_pullHom' {Z₁ Z₂ Y Y' : AlgebraicGeometry.Scheme.{u}}
     {M₁ : modulePullbackPseudofunctor.obj (.mk (op Z₁))}
     {M₂ : modulePullbackPseudofunctor.obj (.mk (op Z₂))} {f₁ : Y ⟶ Z₁} {f₂ : Y ⟶ Z₂}
     (φ : pullMod f₁ M₁ ⟶ pullMod f₂ M₂) (g : Y' ⟶ Y) (gf₁ : Y' ⟶ Z₁) (gf₂ : Y' ⟶ Z₂)
@@ -145,7 +147,7 @@ theorem map_eq_pullHom' {Z₁ Z₂ Y Y' : Scheme.{u}}
 /-- **The transition isomorphisms of the canonical descent datum of a sheaf of modules** are the
 comparison isomorphisms of the pullback pseudofunctor. -/
 theorem ofObj_hom (M : modulePullbackPseudofunctor.obj (.mk (op T)))
-    {Y : Scheme.{u}} (q : Y ⟶ T) {i₁ i₂ : 𝒱.I₀} (f₁ : Y ⟶ 𝒱.X i₁) (f₂ : Y ⟶ 𝒱.X i₂)
+    {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ T) {i₁ i₂ : 𝒱.I₀} (f₁ : Y ⟶ 𝒱.X i₁) (f₂ : Y ⟶ 𝒱.X i₂)
     (h₁ : f₁ ≫ 𝒱.f i₁ = q) (h₂ : f₂ ≫ 𝒱.f i₂ = q) :
     (Pseudofunctor.DescentData.ofObj (F := modulePullbackPseudofunctor) (f := 𝒱.f) M).hom
         q f₁ f₂ h₁ h₂ =
@@ -159,9 +161,9 @@ The index type of the refining family and that of the refined family are in INDE
 universes, which is what an affine-open refinement needs: its index type is `max u v` while
 the affine open covering is indexed in `u` and the given family in `v`.  The two are therefore
 bound here rather than taken from this section's one-universe `variable` line. -/
-theorem rawPullFunctor_obj_hom {T W : Scheme.{u}} {𝒱 : PreZeroHypercover.{w₁} T}
-    {𝒳 : PreZeroHypercover.{w₃} W} {k : W ⟶ T} (Φ : 𝒳.HomOver 𝒱 k)
-    (E : modulePullbackPseudofunctor.DescentData 𝒱.f) {Y : Scheme.{u}} (q : Y ⟶ W)
+theorem rawPullFunctor_obj_hom {T W : AlgebraicGeometry.Scheme.{u}} {𝒱 : PreZeroHypercover.{w₁} T}
+    {𝒳 : PreZeroHypercover.{w₃} W} {k : W ⟶ T} (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒳 𝒱 k))
+    (E : modulePullbackPseudofunctor.DescentData 𝒱.f) {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ W)
     {j₁ j₂ : 𝒳.I₀} (f₁ : Y ⟶ 𝒳.X j₁) (f₂ : Y ⟶ 𝒳.X j₂) (h₁ : f₁ ≫ 𝒳.f j₁ = q)
     (h₂ : f₂ ≫ 𝒳.f j₂ = q) (q' : Y ⟶ T) (hq' : q ≫ k = q')
     (b₁ : Y ⟶ 𝒱.X (Φ.s₀ j₁)) (b₂ : Y ⟶ 𝒱.X (Φ.s₀ j₂))
@@ -181,13 +183,13 @@ theorem rawPullFunctor_obj_hom {T W : Scheme.{u}} {𝒱 : PreZeroHypercover.{w�
 /-- **A morphism from a canonical descent datum to a restricted one is compatible with the
 transitions of the restricted datum**, read in the `pullHom` spelling: the components, pulled
 back to a common test object, are intertwined by the transition of the restricted datum. -/
-theorem pullHom_hom_comp_eq {k : W ⟶ T} (Φ : 𝒳.HomOver 𝒱 k)
+theorem pullHom_hom_comp_eq {k : W ⟶ T} (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒳 𝒱 k))
     (M : modulePullbackPseudofunctor.obj (.mk (op W)))
     (E : modulePullbackPseudofunctor.DescentData 𝒱.f)
     (ε : Pseudofunctor.DescentData.ofObj (F := modulePullbackPseudofunctor) (f := 𝒳.f) M ⟶
       (Pseudofunctor.DescentData.pullFunctor modulePullbackPseudofunctor
         (f := 𝒱.f) (p := k) (f' := 𝒳.f) (α := Φ.s₀) (p' := Φ.h₀) Φ.w₀).obj E)
-    {Y : Scheme.{u}} (y : Y ⟶ W) {j₁ j₂ : 𝒳.I₀} (d₁ : Y ⟶ 𝒳.X j₁) (d₂ : Y ⟶ 𝒳.X j₂)
+    {Y : AlgebraicGeometry.Scheme.{u}} (y : Y ⟶ W) {j₁ j₂ : 𝒳.I₀} (d₁ : Y ⟶ 𝒳.X j₁) (d₂ : Y ⟶ 𝒳.X j₂)
     (hd₁ : d₁ ≫ 𝒳.f j₁ = y) (hd₂ : d₂ ≫ 𝒳.f j₂ = y) (q' : Y ⟶ T) (hq' : y ≫ k = q')
     (b₁ : Y ⟶ 𝒱.X (Φ.s₀ j₁)) (b₂ : Y ⟶ 𝒱.X (Φ.s₀ j₂))
     (hb₁ : d₁ ≫ Φ.h₀ j₁ = b₁) (hb₂ : d₂ ≫ Φ.h₀ j₂ = b₂)
@@ -219,8 +221,8 @@ end Transitions
 
 /-! ### The local solutions -/
 
-variable {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
-  (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S) (D : QuasicoherentDescentData 𝒰.f)
+variable {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
+  (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S) (D : QuasicoherentDescentData 𝒰.f)
 
 /-- **The chosen local solution over a member of the affine open covering of the base**: a
 quasi-coherent module on `U a` whose canonical descent datum relative to the base change of `𝒰`
@@ -290,7 +292,7 @@ theorem affineOpenComponentInv_comp (a : S.affineCover.I₀) (i : 𝒰.I₀) :
 /-- **The comparison over a scheme mapping to an affine open of the base and to a member of the
 family**, compatibly: the local solution over that affine open, pulled back, is the component of
 `D` there, pulled back. -/
-noncomputable def localComparison (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : Scheme.{u}}
+noncomputable def localComparison (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : AlgebraicGeometry.Scheme.{u}}
     (g : V ⟶ S.affineCover.X a) (c : V ⟶ 𝒰.X i)
     (h : g ≫ S.affineCover.f a = c ≫ 𝒰.f i) :
     pullMod g (affineOpenModule 𝒰 h𝒰 D a).obj ⟶ pullMod c (D.obj.obj i) :=
@@ -299,7 +301,7 @@ noncomputable def localComparison (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : 
 
 /-- The inverse comparison, written out rather than as an inverse, so that it is compatible with
 further pullback on the nose. -/
-noncomputable def localComparisonInv (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : Scheme.{u}}
+noncomputable def localComparisonInv (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : AlgebraicGeometry.Scheme.{u}}
     (g : V ⟶ S.affineCover.X a) (c : V ⟶ 𝒰.X i)
     (h : g ≫ S.affineCover.f a = c ≫ 𝒰.f i) :
     pullMod c (D.obj.obj i) ⟶ pullMod g (affineOpenModule 𝒰 h𝒰 D a).obj :=
@@ -307,7 +309,7 @@ noncomputable def localComparisonInv (a : S.affineCover.I₀) (i : 𝒰.I₀) {V
     (pullback.lift_snd _ _ _) (pullback.lift_fst _ _ _)
 
 /-- A morphism into a pullback with the given projections is the induced lift. -/
-private theorem eq_pullback_lift {X Y Z V : Scheme.{u}} {f : X ⟶ Z} {g : Y ⟶ Z}
+private theorem eq_pullback_lift {X Y Z V : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Z} {g : Y ⟶ Z}
     (k : V ⟶ pullback f g) (a : V ⟶ X) (b : V ⟶ Y) (h : a ≫ f = b ≫ g)
     (hk₁ : k ≫ pullback.fst f g = a) (hk₂ : k ≫ pullback.snd f g = b) :
     k = pullback.lift a b h :=
@@ -315,7 +317,7 @@ private theorem eq_pullback_lift {X Y Z V : Scheme.{u}} {f : X ⟶ Z} {g : Y ⟶
 
 /-- **The comparison may be read along any factorization through the fibre product**, not only
 along the canonical lift; the factorization is unique, the fibre product being a limit. -/
-theorem localComparison_eq (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : Scheme.{u}}
+theorem localComparison_eq (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : AlgebraicGeometry.Scheme.{u}}
     (g : V ⟶ S.affineCover.X a) (c : V ⟶ 𝒰.X i)
     (h : g ≫ S.affineCover.f a = c ≫ 𝒰.f i)
     (k : V ⟶ pullback (S.affineCover.f a) (𝒰.f i))
@@ -328,7 +330,7 @@ theorem localComparison_eq (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : Scheme.
     g c hk₁ hk₂ (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)).symm
 
 /-- **The inverse comparison may be read along any factorization through the fibre product.** -/
-theorem localComparisonInv_eq (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : Scheme.{u}}
+theorem localComparisonInv_eq (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : AlgebraicGeometry.Scheme.{u}}
     (g : V ⟶ S.affineCover.X a) (c : V ⟶ 𝒰.X i)
     (h : g ≫ S.affineCover.f a = c ≫ 𝒰.f i)
     (k : V ⟶ pullback (S.affineCover.f a) (𝒰.f i))
@@ -341,7 +343,7 @@ theorem localComparisonInv_eq (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : Sche
     c g hk₂ hk₁ (pullback.lift_snd _ _ _) (pullback.lift_fst _ _ _)).symm
 
 /-- The comparison and the inverse comparison are mutually inverse. -/
-theorem localComparison_comp_inv (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : Scheme.{u}}
+theorem localComparison_comp_inv (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : AlgebraicGeometry.Scheme.{u}}
     (g : V ⟶ S.affineCover.X a) (c : V ⟶ 𝒰.X i)
     (h : g ≫ S.affineCover.f a = c ≫ 𝒰.f i) :
     localComparison 𝒰 h𝒰 D a i g c h ≫ localComparisonInv 𝒰 h𝒰 D a i g c h = 𝟙 _ := by
@@ -356,7 +358,7 @@ theorem localComparison_comp_inv (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : S
   exact pullHom_one _ _ _
 
 /-- The comparison and the inverse comparison are mutually inverse. -/
-theorem localComparisonInv_comp (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : Scheme.{u}}
+theorem localComparisonInv_comp (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : AlgebraicGeometry.Scheme.{u}}
     (g : V ⟶ S.affineCover.X a) (c : V ⟶ 𝒰.X i)
     (h : g ≫ S.affineCover.f a = c ≫ 𝒰.f i) :
     localComparisonInv 𝒰 h𝒰 D a i g c h ≫ localComparison 𝒰 h𝒰 D a i g c h = 𝟙 _ := by
@@ -372,9 +374,9 @@ theorem localComparisonInv_comp (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : Sc
 
 /-- **The comparison is compatible with pullback**: restricting it along a morphism of the test
 object gives the comparison at the composites. -/
-theorem pullHom_localComparison (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : Scheme.{u}}
+theorem pullHom_localComparison (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : AlgebraicGeometry.Scheme.{u}}
     (g : V ⟶ S.affineCover.X a) (c : V ⟶ 𝒰.X i)
-    (h : g ≫ S.affineCover.f a = c ≫ 𝒰.f i) {V' : Scheme.{u}} (m : V' ⟶ V)
+    (h : g ≫ S.affineCover.f a = c ≫ 𝒰.f i) {V' : AlgebraicGeometry.Scheme.{u}} (m : V' ⟶ V)
     (g' : V' ⟶ S.affineCover.X a) (c' : V' ⟶ 𝒰.X i) (hg : m ≫ g = g') (hc : m ≫ c = c')
     (h' : g' ≫ S.affineCover.f a = c' ≫ 𝒰.f i) :
     pullHom (localComparison 𝒰 h𝒰 D a i g c h) m g' c' hg hc =
@@ -386,9 +388,9 @@ theorem pullHom_localComparison (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : Sc
     (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _) hg hc
 
 /-- **The inverse comparison is compatible with pullback.** -/
-theorem pullHom_localComparisonInv (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : Scheme.{u}}
+theorem pullHom_localComparisonInv (a : S.affineCover.I₀) (i : 𝒰.I₀) {V : AlgebraicGeometry.Scheme.{u}}
     (g : V ⟶ S.affineCover.X a) (c : V ⟶ 𝒰.X i)
-    (h : g ≫ S.affineCover.f a = c ≫ 𝒰.f i) {V' : Scheme.{u}} (m : V' ⟶ V)
+    (h : g ≫ S.affineCover.f a = c ≫ 𝒰.f i) {V' : AlgebraicGeometry.Scheme.{u}} (m : V' ⟶ V)
     (g' : V' ⟶ S.affineCover.X a) (c' : V' ⟶ 𝒰.X i) (hg : m ≫ g = g') (hc : m ≫ c = c')
     (h' : g' ≫ S.affineCover.f a = c' ≫ 𝒰.f i) :
     pullHom (localComparisonInv 𝒰 h𝒰 D a i g c h) m c' g' hc hg =
@@ -400,7 +402,7 @@ theorem pullHom_localComparisonInv (a : S.affineCover.I₀) (i : 𝒰.I₀) {V :
     (pullback.lift_snd _ _ _) (pullback.lift_fst _ _ _) hc hg
 
 /-- **The local comparisons are compatible with the transitions of `D`.** -/
-theorem localComparison_comp_hom (a : S.affineCover.I₀) {V : Scheme.{u}}
+theorem localComparison_comp_hom (a : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}}
     (g : V ⟶ S.affineCover.X a) (q : V ⟶ S) (hq : g ≫ S.affineCover.f a = q)
     (i₁ i₂ : 𝒰.I₀) (c₁ : V ⟶ 𝒰.X i₁) (c₂ : V ⟶ 𝒰.X i₂)
     (hc₁ : c₁ ≫ 𝒰.f i₁ = q) (hc₂ : c₂ ≫ 𝒰.f i₂ = q)
@@ -417,7 +419,7 @@ theorem localComparison_comp_hom (a : S.affineCover.I₀) {V : Scheme.{u}}
 
 /-- **The transition between two local solutions**, read off a common test object lying over a
 member of the family. -/
-noncomputable def localTransition (a b : S.affineCover.I₀) {V : Scheme.{u}}
+noncomputable def localTransition (a b : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}}
     (g₁ : V ⟶ S.affineCover.X a) (g₂ : V ⟶ S.affineCover.X b) (i : 𝒰.I₀) (c : V ⟶ 𝒰.X i)
     (h₁ : g₁ ≫ S.affineCover.f a = c ≫ 𝒰.f i)
     (h₂ : g₂ ≫ S.affineCover.f b = c ≫ 𝒰.f i) :
@@ -430,7 +432,7 @@ candidate transitions differ by the transition of `D` between the two members, i
 each side of the comparison, and it cancels.  This is the cocycle condition of the datum being
 built: the three transitions appearing in it may all be read off one member of the family, where
 they compose because the comparisons are isomorphisms. -/
-theorem localTransition_eq (a b : S.affineCover.I₀) {V : Scheme.{u}} (q : V ⟶ S)
+theorem localTransition_eq (a b : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ S)
     (g₁ : V ⟶ S.affineCover.X a) (g₂ : V ⟶ S.affineCover.X b)
     (hg₁ : g₁ ≫ S.affineCover.f a = q) (hg₂ : g₂ ≫ S.affineCover.f b = q)
     (i₁ : 𝒰.I₀) (c₁ : V ⟶ 𝒰.X i₁) (hc₁ : c₁ ≫ 𝒰.f i₁ = q)
@@ -456,10 +458,10 @@ theorem localTransition_eq (a b : S.affineCover.I₀) {V : Scheme.{u}} (q : V �
   rw [hinv, ← hA, Category.assoc]
 
 /-- **The transition is compatible with pullback.** -/
-theorem pullHom_localTransition (a b : S.affineCover.I₀) {V : Scheme.{u}}
+theorem pullHom_localTransition (a b : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}}
     (g₁ : V ⟶ S.affineCover.X a) (g₂ : V ⟶ S.affineCover.X b) (i : 𝒰.I₀) (c : V ⟶ 𝒰.X i)
     (h₁ : g₁ ≫ S.affineCover.f a = c ≫ 𝒰.f i) (h₂ : g₂ ≫ S.affineCover.f b = c ≫ 𝒰.f i)
-    {V' : Scheme.{u}} (m : V' ⟶ V) (g₁' : V' ⟶ S.affineCover.X a)
+    {V' : AlgebraicGeometry.Scheme.{u}} (m : V' ⟶ V) (g₁' : V' ⟶ S.affineCover.X a)
     (g₂' : V' ⟶ S.affineCover.X b) (c' : V' ⟶ 𝒰.X i) (hm₁ : m ≫ g₁ = g₁') (hm₂ : m ≫ g₂ = g₂')
     (hmc : m ≫ c = c') (h₁' : g₁' ≫ S.affineCover.f a = c' ≫ 𝒰.f i)
     (h₂' : g₂' ≫ S.affineCover.f b = c' ≫ 𝒰.f i) :
@@ -475,7 +477,7 @@ theorem pullHom_localTransition (a b : S.affineCover.I₀) {V : Scheme.{u}}
 
 /-- **The transition at a repeated member of the affine open covering is the identity**, which is
 the `hom_self` condition of the datum being built. -/
-theorem localTransition_self (a : S.affineCover.I₀) {V : Scheme.{u}}
+theorem localTransition_self (a : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}}
     (g : V ⟶ S.affineCover.X a) (i : 𝒰.I₀) (c : V ⟶ 𝒰.X i)
     (h : g ≫ S.affineCover.f a = c ≫ 𝒰.f i) :
     localTransition 𝒰 h𝒰 D a a g g i c h h = 𝟙 _ :=
@@ -484,7 +486,7 @@ theorem localTransition_self (a : S.affineCover.I₀) {V : Scheme.{u}}
 /-- **The transitions read off one member of the family compose**, which is the `hom_comp`
 condition of the datum being built; together with `localTransition_eq`, which makes the member
 irrelevant, it is the cocycle condition. -/
-theorem localTransition_comp (a b d : S.affineCover.I₀) {V : Scheme.{u}}
+theorem localTransition_comp (a b d : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}}
     (g₁ : V ⟶ S.affineCover.X a) (g₂ : V ⟶ S.affineCover.X b) (g₃ : V ⟶ S.affineCover.X d)
     (i : 𝒰.I₀) (c : V ⟶ 𝒰.X i) (h₁ : g₁ ≫ S.affineCover.f a = c ≫ 𝒰.f i)
     (h₂ : g₂ ≫ S.affineCover.f b = c ≫ 𝒰.f i) (h₃ : g₃ ≫ S.affineCover.f d = c ≫ 𝒰.f i) :
@@ -501,3 +503,4 @@ end QuasicoherentDescentData
 end AlgebraicGeometry
 
 end
+end Stacks

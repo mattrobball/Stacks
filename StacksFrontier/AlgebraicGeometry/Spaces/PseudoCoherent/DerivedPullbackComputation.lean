@@ -28,6 +28,7 @@ representing complex.
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance] AlgebraicGeometry.Space.modulePullbackDataTopos_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -35,18 +36,19 @@ attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRin
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For an étale `f : Y ⟶ X` and a complex `K` of `𝒪_X`-modules, `Lf^*` of the class of `K` is the
 class of the étale restriction `f^*K`. -/
@@ -121,7 +123,7 @@ theorem nonempty_smallEtaleDerivedModulePullback_representedAssociatedModule_iso
   let M := (εT.mapHomologicalComplex (ComplexShape.up ℤ)).obj K
   have hM := isKFlat_representedAssociatedModule B S hS T K ⟨hK, hKf⟩
   let e₁ := derivedPullbackObjIsoOfIsKFlat B S hS (representedSpaceMap B S hS g) M hM
-  let e₃ : ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).mapHomologicalComplex
+  let e₃ : ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj K ≅ (((RingedSpaceModuleAdjunction.modulePullback
         ((BigFppfOver.toScheme B S hS).map g).toLRSHom.toShHom)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K :=
@@ -152,3 +154,5 @@ theorem nonempty_smallEtaleDerivedModulePullback_representedAssociatedModule_iso
   exact ⟨e₁ ≪≫ e₂⟩
 
 end AlgebraicGeometry.Space
+end
+end Stacks

@@ -78,15 +78,17 @@ Stacks 045G is stated at independent universes and applies.
 * [Stacks Project, Tag 08K9](https://stacks.math.columbia.edu/tag/08K9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {hc : ModulePushforwardCoherence B S hS} {D : CoherentSituation B S hS}
 
 /-- `Coh_{X/Y}` as a category fibred in groupoids over the big fppf site of `S`: the category of
@@ -94,8 +96,8 @@ Stacks 08KB, projecting an object `(T, g, ℱ)` to the scheme `T`, together with
 fibred-in-groupoids structure of Stacks 08W5. -/
 def coherentCatFiberedInGroupoids (hst : ModulePullbackStability B S hS)
     (cd : CoherentCategoryData hc D) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (coherentBasedCategory cd) (by
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (coherentBasedCategory cd) (by
     have h := coherentProjection_isFiberedInGroupoids hc hst cd
     rw [coherentSiteProjection_eq cd] at h
     exact h)
@@ -144,3 +146,4 @@ theorem coherentHasRepresentableDiagonal (hst : ModulePullbackStability B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -98,8 +98,8 @@ theorem virtualNormalGysinClass_cap_heq_congr (C : ChowSituation.{u}) {Z X : Sch
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (i : Z ⟶ X) [IsClosedImmersion i]
     (hi : i ≫ sX = sZ) (hi' : i ≫ sX = sZ') (hsZ : sZ = sZ') {𝒩 𝒩' : VirtualNormalBundle i}
     (h𝒩 : 𝒩 = 𝒩') (r : ℕ)
-    {h𝒩r : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r}
-    {h𝒩r' : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle r} {T : Scheme.{u}}
+    {h𝒩r : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r}
+    {h𝒩r' : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle r} {T : Scheme.{u}}
     (t : T ⟶ X) [LocallyOfFiniteType t] {k k' : ℤ} (hk : k = k')
     {α : chowGroup C (t ≫ sX) k} {α' : chowGroup C (t ≫ sX) k'} (hα : α ≍ α') :
     (virtualNormalBundleClass C sZ sX i hi 𝒩 r).cap t k α ≍
@@ -123,7 +123,7 @@ theorem bivariantCommute_bivariantClassDegreeCongr_left (C : ChowSituation.{u})
 /-! ### The two factors and the class -/
 
 variable (C : ChowSituation.{u}) {Y Z : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-  (g : Y ⟶ Z) [Smooth g] {d : ℕ} (hd : RelativeDimension g d)
+  (g : Y ⟶ Z) [Smooth g] {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension g d)
 
 /-- **The class `c(Y ⟶ U, 𝒩) ∈ A^d(Y ⟶ U)`** of Stacks 0FBK for the closed factor
 `Δ' : Y ⟶ U` of the diagonal of `g`, at its normal bundle `𝒩`, of rank `d`. Here
@@ -159,7 +159,7 @@ def diagonalGysinClass :
     BivariantClass C (gysinSystemOfInvertible C)
       (pullback.diagonal g ≫ (pullback.fst g g ≫ sY)) (pullback.fst g g ≫ sY)
       (pullback.diagonal g) rfl d :=
-  letI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  letI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((diagonalVirtualNormalBundle g).ofOpenFactor
         (pullback.diagonal g).liftCoborder_ι).bundle d :=
     isFiniteLocallyFreeOfRank_diagonalVirtualNormalBundle g hd
@@ -211,7 +211,7 @@ theorem diagonalGysinClass_eq_bivariantCompositeOfInvertible :
 `t : T ⟶ Y ×_Z Y` and `α ∈ CH_k(T)`, pushed forward along the identification
 `Y ×_U (U ×_P T) ≅ Y ×_{Δ' ≫ ι} T = Y ×_Δ T`. The degree is written `k - -0 - d` on the right
 and `k - d` on the left, whence the heterogeneous equality. -/
-theorem diagonalGysinClass_cap_heq {T : Scheme.{u}} (t : T ⟶ pullback g g)
+theorem diagonalGysinClass_cap_heq {T : Scheme.{u}} (t : T ⟶ Limits.pullback g g)
     [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ (pullback.fst g g ≫ sY)) k) :
     (diagonalGysinClass C sY g hd).cap t k α ≍
       chowPushforwardOfIso C
@@ -254,7 +254,7 @@ theorem diagonalGysinClass_commute_of
       BivariantCommute C (gysinSystemOfInvertible C)
         ((pullback.diagonal g).coborderRange.ι ≫ (pullback.fst g g ≫ sY))
         (pullback.diagonal g).liftCoborder f₂' d p₂' (diagonalClosedFactorClass C sY g hd) c₂')
-    {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ pullback g g) [LocallyOfFiniteType f₂] (p₂ : ℤ)
+    {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ Limits.pullback g g) [LocallyOfFiniteType f₂] (p₂ : ℤ)
     (c₂ : BivariantClass C (gysinSystemOfInvertible C) (f₂ ≫ (pullback.fst g g ≫ sY))
       (pullback.fst g g ≫ sY) f₂ rfl p₂) :
     BivariantCommute C (gysinSystemOfInvertible C) (pullback.fst g g ≫ sY) (pullback.diagonal g)
@@ -274,7 +274,7 @@ theorem diagonalGysinClass_commute_of
 closed factor). For `f₂ : Z₂ ⟶ Y ×_Z Y` locally of finite type and `c₂ ∈ A^{p₂}(Z₂ ⟶ Y ×_Z Y)`,
 the classes `Δ^!` and `c₂` commute in the sense of Stacks 0FA2: the closed factor `c(Y ⟶ U, 𝒩)`
 commutes with every class over `U` by Stacks 0FBP, its normal bundle having rank `d`. -/
-theorem diagonalGysinClass_bivariantCommute {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ pullback g g)
+theorem diagonalGysinClass_bivariantCommute {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ Limits.pullback g g)
     [LocallyOfFiniteType f₂] (p₂ : ℤ)
     (c₂ : BivariantClass C (gysinSystemOfInvertible C) (f₂ ≫ (pullback.fst g g ≫ sY))
       (pullback.fst g g ≫ sY) f₂ rfl p₂) :
@@ -301,14 +301,14 @@ For `t : T ⟶ Y`, write `W = (Y ×_Z Y) ×_Y T`. By the cap formula of `Δ^!`, 
 pullback of `α` to `W` with `Δ^!` caps its restriction to `U ×_P W` with `c(Y ⟶ U, 𝒩)`; that
 restriction is the flat pullback of `α` along `U ×_P W ⟶ W ⟶ T` (Stacks 02RD), and
 `U ×_P W = U ×_Y T` is the fibre product along `ι ≫ pr`, where the hypothesis applies. -/
-theorem diagonalGysinClass_compFlatPullbackEqOne_of (pr : pullback g g ⟶ Y)
+theorem diagonalGysinClass_compFlatPullbackEqOne_of (pr : Limits.pullback g g ⟶ Y)
     [LocallyOfFiniteType pr] [Flat pr] (hpr : pr ≫ sY = pullback.fst g g ≫ sY)
-    (hdiag : pullback.diagonal g ≫ pr = 𝟙 Y) (hr : RelativeDimension pr d)
+    (hdiag : pullback.diagonal g ≫ pr = 𝟙 Y) (hr : AlgebraicGeometry.RelativeDimension pr d)
     (hc : (diagonalClosedFactorClass C sY g hd).CompFlatPullbackEqOne (sY := sY)
       ((pullback.diagonal g).coborderRange.ι ≫ pr) (by rw [Category.assoc, hpr])
       (by rw [← Category.assoc, Scheme.Hom.liftCoborder_ι, hdiag])
       (by
-        simpa using RelativeDimension.comp_of_flat _ pr
+        simpa using AlgebraicGeometry.RelativeDimension.comp_of_flat _ pr
           (relativeDimension_of_isOpenImmersion (pullback.diagonal g).coborderRange.ι) hr)) :
     (diagonalGysinClass C sY g hd).CompFlatPullbackEqOne pr hpr hdiag hr := by
   intro T t _ k α
@@ -320,8 +320,8 @@ theorem diagonalGysinClass_compFlatPullbackEqOne_of (pr : pullback g g ⟶ Y)
       (pullback.snd ι (pullback.fst pr t) ≫ pullback.snd pr t) (ι ≫ pr) t :=
     IsPullback.paste_vert (IsPullback.of_hasPullback ι (pullback.fst pr t))
       (IsPullback.of_hasPullback pr t)
-  have hvr : RelativeDimension (pullback.snd ι (pullback.fst pr t) ≫ pullback.snd pr t) d := by
-    simpa using RelativeDimension.comp_of_flat (pullback.snd ι (pullback.fst pr t))
+  have hvr : AlgebraicGeometry.RelativeDimension (pullback.snd ι (pullback.fst pr t) ≫ pullback.snd pr t) d := by
+    simpa using AlgebraicGeometry.RelativeDimension.comp_of_flat (pullback.snd ι (pullback.fst pr t))
       (pullback.snd pr t)
       (relativeDimension_pullbackSnd ι (relativeDimension_of_isOpenImmersion ι)
         (pullback.fst pr t))
@@ -332,11 +332,11 @@ theorem diagonalGysinClass_compFlatPullbackEqOne_of (pr : pullback g g ⟶ Y)
       Category.assoc, hpr, ← Category.assoc, ← pullback.condition, Category.assoc]
   have hdiag' : Δ' ≫ (ι ≫ pr) = 𝟙 Y := by rw [← Category.assoc, hΔ, hdiag]
   -- the section `T ⟶ Y ×_U (U ×_P W)`
-  set m : T ⟶ pullback pr t := pullback.lift (t ≫ pullback.diagonal g) (𝟙 T)
+  set m : T ⟶ Limits.pullback pr t := pullback.lift (t ≫ pullback.diagonal g) (𝟙 T)
     (by rw [Category.assoc, hdiag, Category.comp_id, Category.id_comp]) with hm
-  set n : T ⟶ pullback ι (pullback.fst pr t) := pullback.lift (t ≫ Δ') m
+  set n : T ⟶ Limits.pullback ι (pullback.fst pr t) := pullback.lift (t ≫ Δ') m
     (by rw [Category.assoc, hΔ, hm, pullback.lift_fst]) with hn
-  set e : T ⟶ pullback Δ' (pullback.fst ι (pullback.fst pr t)) := pullback.lift t n
+  set e : T ⟶ Limits.pullback Δ' (pullback.fst ι (pullback.fst pr t)) := pullback.lift t n
     (by rw [hn, pullback.lift_fst]) with he
   have he₁ : e ≫ pullback.fst Δ' (pullback.fst ι (pullback.fst pr t)) = t :=
     pullback.lift_fst _ _ _

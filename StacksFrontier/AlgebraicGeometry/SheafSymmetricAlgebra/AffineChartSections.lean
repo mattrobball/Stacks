@@ -107,7 +107,7 @@ omit [E.IsQuasicoherent] hV in
 /-- **The sheafification unit of the base-change presheaf is bijective on the global sections of
 `Spec Γ(X, V)`.** -/
 theorem bijective_sheafifyUnit_app_baseChange_top :
-    Function.Bijective (Hom.app (sheafifyUnit (𝟙 (Spec Γ(X, V)).ringCatSheaf.obj)
+    Function.Bijective (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (Spec Γ(X, V)).ringCatSheaf.obj)
       (Stacks.AffineBaseChange.presheaf (pieceAt E V n)))
       (op (⊤ : (Spec Γ(X, V)).Opens))) :=
   (Stacks.PresheafOfModules.bijective_sheafifyUnit_app_iff
@@ -121,7 +121,7 @@ include hV in
 /-- **The sheafification unit of the restriction along `fromSpec` of the sectionwise degree-`n`
 symmetric power is bijective on the global sections of `Spec Γ(X, V)`.** -/
 theorem bijective_sheafifyUnit_app_restrict_top :
-    Function.Bijective (Hom.app (sheafifyUnit (𝟙 (Spec Γ(X, V)).ringCatSheaf.obj)
+    Function.Bijective (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (Spec Γ(X, V)).ringCatSheaf.obj)
       ((presheafRestrict hV.fromSpec).obj (siteGradedPiece E.val n)))
       (op (⊤ : (Spec Γ(X, V)).Opens))) :=
   Stacks.PresheafOfModules.bijective_sheafifyUnit_app_of_isLocallyBijective
@@ -139,10 +139,10 @@ counterpart of `Stacks.SymGraded.freePieceEquiv`, which gets the same conclusion
 for a finite free module because there the sectionwise symmetric power is already a sheaf. -/
 theorem bijective_sheafifyUnit_app_of_isAffineOpen :
     Function.Bijective (Hom.app
-      (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n))
+      (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n))
       (op V)) := by
   have h : Function.Bijective (Hom.app
-      (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n))
+      (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n))
       (op (hV.fromSpec ''ᵁ (⊤ : (Spec Γ(X, V)).Opens)))) := by
     have _hi := Stacks.AlgebraicGeometry.SheafifyRestrict.isLocallyInjective_sheafifyUnit
       (siteGradedPiece E.val n)
@@ -154,11 +154,11 @@ theorem bijective_sheafifyUnit_app_of_isAffineOpen :
         ((PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).obj
           (siteGradedPiece E.val n)))
       ((presheafRestrict hV.fromSpec).map
-        (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n)))
+        (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n)))
       (isLocallyInjective_presheafRestrict_map hV.fromSpec
-        (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n)))
+        (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n)))
       (isLocallySurjective_presheafRestrict_map hV.fromSpec
-        (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n)))
+        (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n)))
       (op (⊤ : (Spec Γ(X, V)).Opens))).1 (bijective_sheafifyUnit_app_restrict_top E hV n)
   rw [show hV.fromSpec ''ᵁ (⊤ : (Spec Γ(X, V)).Opens) = V from
     (Scheme.Hom.image_top_eq_opensRange hV.fromSpec).trans hV.opensRange_fromSpec] at h
@@ -168,7 +168,7 @@ include hV in
 /-- **`Sym^n` of the sections of `E` over an affine open is the sections of `Sym^n(E)` there**, as
 an equivalence given by the sheafification unit. -/
 def symPieceEquiv : (siteGradedPiece E.val n).obj (op V) ≃
-    ((Scheme.Modules.symmetricAlgebra X E).piece n).val.obj (op V) :=
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).piece n).val.obj (op V) :=
   Equiv.ofBijective _ (bijective_sheafifyUnit_app_of_isAffineOpen E hV n)
 
 include hV in
@@ -177,7 +177,7 @@ over `V` to its image under the sheafification unit. -/
 @[simp]
 theorem symPieceEquiv_apply (x : (siteGradedPiece E.val n).obj (op V)) :
     symPieceEquiv E hV n x =
-      Hom.app (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
+      Hom.app (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
         (siteGradedPiece E.val n)) (op V) x := rfl
 
 end Stacks.SymGraded

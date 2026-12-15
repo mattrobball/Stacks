@@ -75,11 +75,12 @@ The final assertion of Stacks 00S2, that `Tor₁^B(Ω_{B/A}, C) = Tor₂^B(Ω_{B
 * [Stacks Project, Tag 00S1](https://stacks.math.columbia.edu/tag/00S1), Lemma 10.134.2.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w₁ w₂ u₁ u₂ u₃
 
-open Algebra Function TensorProduct
+open _root_.Algebra Function TensorProduct
 
 namespace NaiveCotangent
 
@@ -229,3 +230,4 @@ public theorem exists_jacobiZariski_sixTerm_exact (Q : Generators S T ι)
 end NaiveCotangent
 
 end
+end Stacks

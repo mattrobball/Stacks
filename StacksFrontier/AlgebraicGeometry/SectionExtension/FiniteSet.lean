@@ -99,13 +99,13 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 open Stacks.SheafOfModules
 
-variable {X : Scheme.{u}} (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
+variable {X : Scheme.{u}} (M : SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace))
   [Stacks.SheafOfModules.IsInvertible X.presheaf
-    (structureSheafRing X.toRingedSpace).property M]
+    (Stacks.structureSheafRing X.toRingedSpace).property M]
 
 /-- The nonvanishing locus of a finite sum of global sections of an invertible module is affine
 as soon as the nonvanishing loci of the summands are. -/
-theorem isAffineOpen_nonvanishingOpen_finsetSum {ι : Type*} (t : Finset ι)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isAffineOpen_nonvanishingOpen_finsetSum {ι : Type*} (t : Finset ι)
     (u : ι → M.val.obj (op (⊤ : _root_.TopologicalSpace.Opens X.carrier)))
     (hu : ∀ i ∈ t,
       IsAffineOpen (nonvanishingOpen (X := X.toRingedSpace) M (sectionsOfTop M (u i)))) :
@@ -123,7 +123,7 @@ theorem isAffineOpen_nonvanishingOpen_finsetSum {ι : Type*} (t : Finset ι)
       exact AlgebraicGeometry.isAffineOpen_bot X
   | insert a t ha ih =>
       rw [Finset.sum_insert ha]
-      exact isAffineOpen_nonvanishingOpen_add M (u a) (∑ i ∈ t, u i)
+      exact Stacks.AlgebraicGeometry.Scheme.Modules.isAffineOpen_nonvanishingOpen_add M (u a) (∑ i ∈ t, u i)
         (hu a (Finset.mem_insert_self a t))
         (ih fun i hi => hu i (Finset.mem_insert_of_mem hi))
 

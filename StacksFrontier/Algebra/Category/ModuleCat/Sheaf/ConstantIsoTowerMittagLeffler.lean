@@ -283,17 +283,17 @@ def isoTowerComparison
         Mt.map (homOfLE (Nat.le_add_right n 1)).op ≫ ModuleCat.ofHom (tr n e).toLinearMap)
     (hepi : ∀ ⦃m n : ℕᵒᵖ⦄ (f : m ⟶ n),
       Epi ((Mt ⋙ constantSheaf J (ModuleCat.{max u v x} Λ)).map f))
-    (hAA : Functor.DescendsIsos (Mt ⋙ constantSheaf J (ModuleCat.{max u v x} Λ))
+    (hAA : CategoryTheory.Functor.DescendsIsos (Mt ⋙ constantSheaf J (ModuleCat.{max u v x} Λ))
       (Mt ⋙ constantSheaf J (ModuleCat.{max u v x} Λ))) :
     selfIsomSystem Λ Mt tr ⋙ constantGlobalSections.{u, v, x} J (T := T) ⟶
-      Functor.isoTower (Mt ⋙ constantSheaf J (ModuleCat.{max u v x} Λ))
+      CategoryTheory.Functor.isoTower (Mt ⋙ constantSheaf J (ModuleCat.{max u v x} Λ))
         (Mt ⋙ constantSheaf J (ModuleCat.{max u v x} Λ)) hepi hAA :=
   NatTrans.ofOpSequence (fun n => ↾(isoTowerComparisonApp J Λ Mt hfp hT n)) (fun n => by
     refine ConcreteCategory.hom_ext _ _ fun s => ?_
     have hmap : (selfIsomSystem Λ Mt tr).map (homOfLE (Nat.le_add_right n 1)).op = ↾(tr n) :=
       Functor.ofOpSequence_map_homOfLE_succ _ n
     rw [Functor.comp_map, hmap]
-    exact (Functor.DescendsIsos.unique hepi (homOfLE (Nat.le_add_right n 1)).op
+    exact (CategoryTheory.Functor.DescendsIsos.unique hepi (homOfLE (Nat.le_add_right n 1)).op
       (hAA (homOfLE (Nat.le_add_right n 1)).op
         (isoTowerComparisonApp J Λ Mt hfp hT (n + 1) s)).choose_spec
       (isoTowerComparisonApp_square J Λ Mt tr hfp hT htr n s)).symm)
@@ -317,15 +317,15 @@ theorem isMittagLeffler_isoTower_constantSheaf
         Mt.map (homOfLE (Nat.le_add_right n 1)).op ≫ ModuleCat.ofHom (tr n e).toLinearMap)
     (hepi : ∀ ⦃m n : ℕᵒᵖ⦄ (f : m ⟶ n),
       Epi ((Mt ⋙ constantSheaf J (ModuleCat.{max u v x} Λ)).map f))
-    (hAA : Functor.DescendsIsos (Mt ⋙ constantSheaf J (ModuleCat.{max u v x} Λ))
+    (hAA : CategoryTheory.Functor.DescendsIsos (Mt ⋙ constantSheaf J (ModuleCat.{max u v x} Λ))
       (Mt ⋙ constantSheaf J (ModuleCat.{max u v x} Λ)))
     (hML : (selfIsomSystem Λ Mt tr).IsMittagLeffler) :
-    (Functor.isoTower (Mt ⋙ constantSheaf J (ModuleCat.{max u v x} Λ))
+    (CategoryTheory.Functor.isoTower (Mt ⋙ constantSheaf J (ModuleCat.{max u v x} Λ))
       (Mt ⋙ constantSheaf J (ModuleCat.{max u v x} Λ)) hepi hAA).IsMittagLeffler :=
-  Functor.isMittagLeffler_of_surjective_natTrans
+  CategoryTheory.Functor.isMittagLeffler_of_surjective_natTrans
     (isoTowerComparison J Λ Mt tr hfp hT htr hepi hAA)
     (fun i => (bijective_isoTowerComparisonApp J Λ Mt hfp hT i.unop).surjective)
-    (hML.comp_type (constantGlobalSections.{u, v, x} J (T := T)))
+    ((CategoryTheory.Functor.IsMittagLeffler.comp_type hML (constantGlobalSections.{u, v, x} J (T := T))))
 
 end Tower
 

@@ -16,19 +16,21 @@ basic opens — "to find `X` is clearly a local question on `S`".
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An affine open of `S` lies in the site. -/
 theorem contains_spec_affineOpen (hS : B.Contains S) (U : S.affineOpens) :
-    B.Contains (Spec Γ(S, U)) :=
+    B.Contains (AlgebraicGeometry.Spec Γ(S, U)) :=
   B.contains_of_isOpenImmersion (Stacks.RelativeProj.isAffineOpen U).fromSpec hS
 
 /-- The affine open `U` of `S` as a chart `Spec Γ(S, U)` of the site over `S`. -/
@@ -41,7 +43,7 @@ good affine point over `U`. -/
 noncomputable def intrinsicIdeal (c : ContractionSituation B S hS)
     (Z : Set (Space.points B S hS (⊤_ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))))
     (U : S.affineOpens) : Ideal Γ(S, U) :=
-  ⨅ (V : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+  ⨅ (V : BigFppfOver B S hS) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (v : V ⟶ chartOf (hS := hS) U) (_ : c.IsGoodPoint Z V), RingHom.ker (FormalSpace.chartRing v)
 
 /-- A function on `U` lies in the intrinsic ideal if and only if it vanishes at every good
@@ -50,7 +52,7 @@ theorem mem_intrinsicIdeal_iff (c : ContractionSituation B S hS)
     (Z : Set (Space.points B S hS (⊤_ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))))
     (U : S.affineOpens) (a : Γ(S, U)) :
     a ∈ c.intrinsicIdeal Z U ↔ ∀ (V : BigFppfOver B S hS)
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (v : V ⟶ chartOf (hS := hS) U),
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (v : V ⟶ chartOf (hS := hS) U),
         c.IsGoodPoint Z V → FormalSpace.chartRing v a = 0 := by
   simp only [intrinsicIdeal, Submodule.mem_iInf, RingHom.mem_ker]
 
@@ -58,7 +60,7 @@ theorem mem_intrinsicIdeal_iff (c : ContractionSituation B S hS)
 map `Γ(S, U) → Γ(S, D(f))`. -/
 noncomputable def chartRestrict (U : S.affineOpens) (f : Γ(S, U)) :
     chartOf (hS := hS) (S.affineBasicOpen f) ⟶ chartOf (hS := hS) U :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (S.presheaf.map (homOfLE (S.basicOpen_le f)).op)))
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (S.presheaf.map (homOfLE (S.basicOpen_le f)).op)))
     (by
       apply ObjectProperty.hom_ext
       exact (Stacks.RelativeProj.isAffineOpen U).map_fromSpec
@@ -71,18 +73,18 @@ theorem chartRing_comp_chartRestrict (U : S.affineOpens) (f : Γ(S, U)) {V : Big
     FormalSpace.chartRing (v ≫ chartRestrict U f) a =
       FormalSpace.chartRing v ((S.presheaf.map (homOfLE (S.basicOpen_le f)).op).hom a) := by
   have key := (congrArg (fun g => g.hom a)
-    (Scheme.ΓSpecIso_inv_naturality (S.presheaf.map (homOfLE (S.basicOpen_le f)).op))).symm
+    (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (S.presheaf.map (homOfLE (S.basicOpen_le f)).op))).symm
   change ((BigFppfOver.toScheme B S hS).map v).appTop
-    ((Spec.map (S.presheaf.map (homOfLE (S.basicOpen_le f)).op)).appTop
-      ((Scheme.ΓSpecIso Γ(S, U)).inv a)) = _
-  rw [show (Spec.map (S.presheaf.map (homOfLE (S.basicOpen_le f)).op)).appTop
-      ((Scheme.ΓSpecIso Γ(S, U)).inv a) = _ from key]
+    ((AlgebraicGeometry.Spec.map (S.presheaf.map (homOfLE (S.basicOpen_le f)).op)).appTop
+      ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, U)).inv a)) = _
+  rw [show (AlgebraicGeometry.Spec.map (S.presheaf.map (homOfLE (S.basicOpen_le f)).op)).appTop
+      ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, U)).inv a) = _ from key]
   rfl
 
 /-- An affine point of a chart all of whose scheme points lie in `V(I)` kills a power of `I`. -/
 theorem exists_pow_le_ker_of_mem_zeroLocus {A : Type u} [CommRing A] [IsNoetherianRing A]
-    {hA : B.Contains (Spec (.of A))} {f : Spec (.of A) ⟶ S} (I : Ideal A)
-    {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    {hA : B.Contains (AlgebraicGeometry.Spec (.of A))} {f : AlgebraicGeometry.Spec (.of A) ⟶ S} (I : Ideal A)
+    {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (v : V ⟶ FormalSpace.affineOver B S hS hA f)
     (hpts : ∀ y, (BigFppfOver.toScheme B S hS).map v y ∈ PrimeSpectrum.zeroLocus (I : Set A)) :
     ∃ n : ℕ, I ^ (n + 1) ≤ RingHom.ker (FormalSpace.chartRing v) := by
@@ -138,11 +140,11 @@ include c in
 /-- The ring of sections of `S` over an affine open is Noetherian. -/
 theorem isNoetherianRing_section (U : S.affineOpens) : IsNoetherianRing Γ(S, U) :=
   have := c.isLocallyNoetherian_base
-  IsLocallyNoetherian.component_noetherian U
+  AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
 
 /-- The canonical morphism `Spec Γ(S, U) → S` of an affine open is an open immersion. -/
-instance (U : S.affineOpens) : IsOpenImmersion (Stacks.RelativeProj.isAffineOpen U).fromSpec :=
-  IsAffineOpen.isOpenImmersion_fromSpec _
+instance (U : S.affineOpens) : AlgebraicGeometry.IsOpenImmersion (Stacks.RelativeProj.isAffineOpen U).fromSpec :=
+  AlgebraicGeometry.IsAffineOpen.isOpenImmersion_fromSpec _
 
 /-- There is an ideal of `Γ(S, U)` whose zero locus in the chart of `U` is the inverse image
 of `Z`. -/
@@ -165,12 +167,12 @@ theorem zIdeal_spec (U : S.affineOpens) :
 
 /-- The four properties of the ideal of Stacks 0GHE over the chart of `U`. -/
 def ChartProps (U : S.affineOpens) (J : Ideal Γ(S, U)) : Prop :=
-  (∀ (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  (∀ (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (v : V ⟶ chartOf (hS := hS) U),
       J ≤ RingHom.ker (FormalSpace.chartRing v) →
         (h.zIdeal U).map (FormalSpace.chartRing v) = ⊤ →
           Nonempty (c.U'.toFunctor.obj (Opposite.op V))) ∧
-  (∀ (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  (∀ (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (v : V ⟶ chartOf (hS := hS) U),
       Nonempty (c.U'.toFunctor.obj (Opposite.op V)) →
         J ≤ RingHom.ker (FormalSpace.chartRing v)) ∧
@@ -221,7 +223,7 @@ theorem range_subset_of_pow_le (U : S.affineOpens) {V : BigFppfOver B S hS}
 
 /-- An affine point of the chart of `U` lying over `Z` kills a power of `I_U`. -/
 theorem exists_pow_le_of_range_subset (U : S.affineOpens) {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (v : V ⟶ chartOf (hS := hS) U)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (v : V ⟶ chartOf (hS := hS) U)
     (hV : Set.range (Space.pointsMap B S hS (yoneda.obj V) (terminal.from (yoneda.obj V))) ⊆
       h.Z) :
     ∃ n : ℕ, h.zIdeal U ^ (n + 1) ≤ RingHom.ker (FormalSpace.chartRing v) := by
@@ -298,3 +300,4 @@ noncomputable def idealSheaf : S.IdealSheafData where
 end ClosedImmersionData
 
 end AlgebraicGeometry.Artin.ContractionSituation
+end Stacks

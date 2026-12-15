@@ -65,17 +65,19 @@ is read as an object of `QCoh(𝒪_𝒳)` with the same underlying presheaf of m
 * [Stacks Project, Tag 0789](https://stacks.math.columbia.edu/tag/0789)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.LisseEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- `QCoh(𝒳_{lisse,étale}, 𝒪_{𝒳_{lisse,étale}})`: the quasi-coherent modules on the lisse-étale
@@ -232,7 +234,7 @@ theorem isIso_fppfModulePullback_map_coheratorAdjunction_counit_app
 quasi-coherent because `Q(𝓕)` is. -/
 theorem isQuasicoherentOnSite_fppfModulePullback_of_lqcohSheafFbc (F : fppfModules B S hS 𝒳)
     (hF : lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳 F) :
-    ((fppfModulePullback B S hS 𝒳).obj F).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((fppfModulePullback B S hS 𝒳).obj F)) := by
   have := isIso_fppfModulePullback_map_coheratorAdjunction_counit_app B S hS 𝒳 E h F hF
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
     (asIso ((fppfModulePullback B S hS 𝒳).map
@@ -246,7 +248,7 @@ theorem isQuasicoherentOnSite_fppfModulePullback_of_lqcohSheafFbc (F : fppfModul
 QCoh(𝒪_{𝒳_{lisse,étale}})"]
 theorem isQuasicoherentOnSite_modulePullback_of_lqcohSheafFbc
     (F : etaleTopologyModules B S hS 𝒳) (hF : lqcohSheafFbcEtaleModules.{u, w, u} B E h S hS 𝒳 F) :
-    ((modulePullback.{u, w} B S hS 𝒳).obj F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback.{u, w} B S hS 𝒳).obj F)) :=
   isQuasicoherentOnSite_fppfModulePullback_of_lqcohSheafFbc B S hS 𝒳 E h
     (fppfModuleOfLqcohSheafFbc B E h S hS 𝒳 F hF).obj
     (fppfModuleOfLqcohSheafFbc B E h S hS 𝒳 F hF).property
@@ -300,3 +302,4 @@ def coheratorIsoLowerShriekModulePullback :
 end AlgebraicGeometry.Stack.LisseEtale
 
 end
+end Stacks

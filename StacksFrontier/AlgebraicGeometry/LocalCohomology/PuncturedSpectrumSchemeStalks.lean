@@ -116,16 +116,16 @@ The two rings are isomorphic by `puncturedSpectrumStalkIso`, and
 `isCoherent_pushforward_structureSheaf_puncturedSpectrum_of_ringEquiv` transports coherence. -/
 theorem isCoherent_pushforward_structureSheaf_puncturedSpectrum_stalk {A : Type u} [CommRing A]
     [IsNoetherianRing A] [IsLocalRing A] (q : PrimeSpectrum A) (hq : q ≠ closedPoint A)
-    (h : ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum
         (Localization.AtPrime q.asIdeal)).ι).obj
       (SheafOfModules.unit.{u} (Stacks.Divisors.puncturedSpectrum
-        (Localization.AtPrime q.asIdeal)).toScheme.ringCatSheaf)).IsCoherent) :
-    ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum
+        (Localization.AtPrime q.asIdeal)).toScheme.ringCatSheaf)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum
         ((Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf.stalk
           (puncturedSpectrumPoint q hq))).ι).obj
       (SheafOfModules.unit.{u} (Stacks.Divisors.puncturedSpectrum
         ((Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf.stalk
-          (puncturedSpectrumPoint q hq))).toScheme.ringCatSheaf)).IsCoherent :=
+          (puncturedSpectrumPoint q hq))).toScheme.ringCatSheaf))) :=
   have : IsNoetherianRing (Localization.AtPrime q.asIdeal) :=
     IsLocalization.isNoetherianRing q.asIdeal.primeCompl _ inferInstance
   isCoherent_pushforward_structureSheaf_puncturedSpectrum_of_ringEquiv
@@ -148,7 +148,7 @@ theorem isNoetherian_puncturedSpectrum (A : Type u) [CommRing A] [IsLocalRing A]
 an open subscheme of the integral scheme `Spec A`. -/
 theorem isIntegral_puncturedSpectrum (A : Type u) [CommRing A] [IsLocalRing A] [IsDomain A]
     [Nonempty (Stacks.Divisors.puncturedSpectrum A).toScheme] :
-    IsIntegral (Stacks.Divisors.puncturedSpectrum A).toScheme :=
+    AlgebraicGeometry.IsIntegral (Stacks.Divisors.puncturedSpectrum A).toScheme :=
   isIntegral_of_isOpenImmersion (Stacks.Divisors.puncturedSpectrum A).ι
 
 end Stacks.LocalCohomology

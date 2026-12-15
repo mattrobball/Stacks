@@ -60,11 +60,13 @@ statements and are kept as two declarations, proved from one common auxiliary.
 * [Stacks Project, Tag 0GSE](https://stacks.math.columbia.edu/tag/0GSE)
 -/
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u₁ u₂ u₃ u₄
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 /-- A local ring essentially of finite type over `A` is a quotient of the localization of a
 polynomial algebra over `A` at a prime ideal, compatibly with the structure maps from `A`. -/
@@ -148,7 +150,7 @@ private theorem injective_and_flat_quotient_range_of_injective_mapQ_maximalIdeal
   have : Module.Finite P B := Module.Finite.of_surjective (Algebra.linearMap P B) hg
   have : Module.Finite P N := Module.Finite.trans (R := P) B N
   have : Module.Finite P M := Module.Finite.trans (R := P) B M
-  have hPess : (algebraMap A P).EssentiallyOfFinitePresentation :=
+  have hPess : (RingHom.EssentiallyOfFinitePresentation (algebraMap A P)) :=
     (essentiallyOfFinitePresentation_and_finitePresentation_of_flat_of_valuationRing
       (A := A) (B := P) (M := P)).1 inferInstance
   have : Module.FinitePresentation P M :=
@@ -167,7 +169,7 @@ private theorem injective_and_flat_quotient_range_of_injective_mapQ_maximalIdeal
   have hQ : Module.Flat A (M ⧸ LinearMap.range uP) :=
     flat_quotient_range_of_injective_mapQ_maximalIdeal hPess uP huP
   have : Module.Flat A (LinearMap.range uP) :=
-    flat_iff_torsion_eq_bot_of_isBezout.mpr
+    Module.Flat.flat_iff_torsion_eq_bot_of_isBezout.mpr
       (Submodule.isTorsionFree_iff_torsion_eq_bot.mp inferInstance)
   have : Module.Finite P (LinearMap.range uP) := Module.Finite.range uP
   have : Module.FinitePresentation P (LinearMap.range uP) :=
@@ -222,3 +224,4 @@ theorem flat_quotient_range_of_injective_mapQ_maximalIdeal_of_valuationRing
   (injective_and_flat_quotient_range_of_injective_mapQ_maximalIdeal_of_valuationRing u hu).2
 
 end Module.Flat
+end Stacks

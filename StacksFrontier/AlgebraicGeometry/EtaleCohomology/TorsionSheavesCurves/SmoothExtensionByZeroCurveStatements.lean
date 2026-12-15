@@ -44,8 +44,8 @@ The constant sheaf is taken with value any abelian group `E` cyclic of order `�
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public section
 
@@ -74,7 +74,7 @@ theorem curveStatements_extensionByZero_zmod_of_smooth {k : Type u} [Field k] [I
     [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})] :
     CurveStatements.{u, v, w} π ((extensionByZero.{u, v} j).obj
       ((constantSheaf U.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj E)) :=
-  have : IsReduced X := isReduced_of_smooth_of_isAffine π
+  have : AlgebraicGeometry.IsReduced X := AlgebraicGeometry.isReduced_of_smooth_of_isAffine π
   curveStatements_extensionByZero_constantSheaf_of_prime π hdim j hℓ E hE
 
 end Stacks.EtaleCohomology

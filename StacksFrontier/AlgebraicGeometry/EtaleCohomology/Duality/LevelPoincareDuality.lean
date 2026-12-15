@@ -75,34 +75,34 @@ theorem isDualityPerfect_levelPow_of_isFiniteTypeLocallyConstant (hℓ : IsUnit 
     (hD1 : TopCohomologyPointClass ℓ k)
     {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) [IsProper f] (d : ℕ)
     [SmoothOfRelativeDimension d f] [ConnectedSpace Y]
-    (hA1 : ∀ m : ℕ, Nonempty (Ext (unitSheaf (X := Y) (ℓ ^ (m + 1))) (unitSheaf (ℓ ^ (m + 1)))
+    (hA1 : ∀ m : ℕ, Nonempty (Abelian.Ext (unitSheaf (X := Y) (ℓ ^ (m + 1))) (unitSheaf (ℓ ^ (m + 1)))
       (2 * d) ≃+ ZMod (ℓ ^ (m + 1))))
-    (n : ℕ) (t : Ext (unitSheaf (X := Y) (ℓ ^ (n + 1))) (unitSheaf (ℓ ^ (n + 1))) (2 * d) →+
+    (n : ℕ) (t : Abelian.Ext (unitSheaf (X := Y) (ℓ ^ (n + 1))) (unitSheaf (ℓ ^ (n + 1))) (2 * d) →+
       ZMod (ℓ ^ (n + 1))) (ht : Function.Injective t)
     (F : EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1))) Y)
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ (n + 1)))
       Y.smallEtaleTopology F) :
-    Ext.IsDualityPerfect (unitSheaf (X := Y) (ℓ ^ (n + 1))) (unitSheaf (ℓ ^ (n + 1))) (2 * d) t
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := Y) (ℓ ^ (n + 1))) (unitSheaf (ℓ ^ (n + 1))) (2 * d) t
       F := by
   have hp : ℓ.Prime := Fact.out
   have : Smooth f := SmoothOfRelativeDimension.smooth d f
   have : CompactSpace Y := ⟨by
     simpa using QuasiCompact.isCompact_preimage (f := f) Set.univ isOpen_univ isCompact_univ⟩
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsNoetherian Y := ⟨⟩
-  have : IrreducibleSpace Y := irreducibleSpace_of_smooth_of_connectedSpace f
+  have : AlgebraicGeometry.IsNoetherian Y := ⟨⟩
+  have : IrreducibleSpace Y := AlgebraicGeometry.irreducibleSpace_of_smooth_of_connectedSpace f
   obtain ⟨y₀⟩ := (‹ConnectedSpace Y›).toNonempty
   have : Nonempty Y := ⟨y₀⟩
   have hdim : topologicalKrullDim Y ≤ d :=
-    (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field d f).le
+    (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field d f).le
   have hpurity : LocalPurity ℓ k := Purity.localPurity (k := k) (ℓ := ℓ) hℓ
   have hdv := LevelChange.dvd_pow_self_of_neZero (p := ℓ) (m := n + 1)
-  have hD : PowExact ℓ (n + 1) (unitSheaf (X := Y) (ℓ ^ (n + 1))) :=
+  have hD : CategoryTheory.Abelian.PowExact ℓ (n + 1) (unitSheaf (X := Y) (ℓ ^ (n + 1))) :=
     powExact_constantSheaf_zmod ℓ (n + 1) Y
   obtain ⟨-, hcard⟩ := natCard_ext_unitSheaf_of_exists_isGoodTrace ℓ hpurity (hcore hℓ hpurity) f
     d (exists_injective_isGoodTrace hℓ hD1 f d)
   let eD := LevelChange.unitSheafCoextendIso Y ℓ (n + 1)
-  let t₀ := Ext.transportTrace (LevelChange.levelTrace Y hdv t) (Iso.refl _) eD.symm
+  let t₀ := CategoryTheory.Abelian.Ext.transportTrace (LevelChange.levelTrace Y hdv t) (Iso.refl _) eD.symm
   have ht₀ : Function.Injective t₀ := by
     obtain ⟨e⟩ := hA1 n
     let x₀ := e.symm 1
@@ -130,7 +130,7 @@ theorem isDualityPerfect_levelPow_of_isFiniteTypeLocallyConstant (hℓ : IsUnit 
       ZMod.natCast_eq_zero_iff] at h2
     exact absurd (Nat.le_of_dvd (pow_pos hp.pos _) h2)
       (not_le.2 (Nat.pow_lt_pow_right hp.one_lt (Nat.lt_succ_self n)))
-  have hkill : ∀ {A : EtaleModules.{u, 0} (ZMod ℓ) Y} {j : ℕ} (v : Ext A (unitSheaf (X := Y) ℓ) j),
+  have hkill : ∀ {A : EtaleModules.{u, 0} (ZMod ℓ) Y} {j : ℕ} (v : Abelian.Ext A (unitSheaf (X := Y) ℓ) j),
       ℓ • v = 0 := fun v => LevelChange.nsmul_eq_zero_of_nsmul_id
     (LevelChange.nsmul_id_unitSheaf (X := Y) (N := ℓ)) v
   obtain ⟨t'', ht''⟩ := LevelChange.exists_comp_zmodPowEmbedding_eq ℓ (n + 1) hkill t₀
@@ -145,11 +145,11 @@ theorem isDualityPerfect_levelPow_of_isFiniteTypeLocallyConstant (hℓ : IsUnit 
       (by omega))
     (fun G hG => subsingleton_ext_unitSheaf_pow_right_of_isFiniteTypeLocallyConstant f d hdim G hG
       _ (by omega)) F hF
-  refine (Ext.isDualityPerfect_transport_iff (LevelChange.levelTrace Y hdv t) (Iso.refl _)
+  refine (CategoryTheory.Abelian.Ext.isDualityPerfect_transport_iff (LevelChange.levelTrace Y hdv t) (Iso.refl _)
     eD.symm _).2 ?_
-  change Ext.IsDualityPerfect _ _ _ t₀ _
+  change CategoryTheory.Abelian.Ext.IsDualityPerfect _ _ _ t₀ _
   rw [← ht'']
-  refine (Ext.isDualityPerfect_comp_iff_of_injective t'' _
+  refine (CategoryTheory.Abelian.Ext.isDualityPerfect_comp_iff_of_injective t'' _
     (LevelChange.injective_zmodPowEmbedding ℓ (n + 1)) _ fun j φ =>
       LevelChange.exists_comp_zmodPowEmbedding_eq ℓ (n + 1) hkill φ).2 ?_
   exact isDualityPerfect_of_isFiniteTypeLocallyConstant_of_topCohomologyPointClass ℓ hℓ hcore hD1

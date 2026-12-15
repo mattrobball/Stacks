@@ -64,11 +64,12 @@ what `specDividedPowerSchemeUnit` records.
 * [Stacks Project, Tag 07ME](https://stacks.math.columbia.edu/tag/07ME)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction Opposite
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -371,18 +372,18 @@ theorem isDPMorphism_app_of_affine
 /-- Quasi-coherent ideal sheaf data, read as a submodule of the structure sheaf. -/
 abbrev idealSheafAsSubmodule {X : Scheme.{u}} (I : X.IdealSheafData) :
     (SheafOfModules.unit X.ringCatSheaf).Submodule :=
-  I.unitSubmodule
+  (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I)
 
 /-- On an affine open, the conversion recovers the ideal in the ideal-sheaf data. -/
 theorem idealSheafAsSubmodule_obj_affine {X : Scheme.{u}}
     (I : X.IdealSheafData) (U : X.affineOpens) :
     (idealSheafAsSubmodule I).toSubmodule.obj (op U.val) = I.ideal U :=
-  I.unitSubmodule_obj_affine U
+  (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule_obj_affine I U)
 
 /-- The embedded ideal associated to ideal-sheaf data is quasi-coherent. -/
 theorem idealSheafAsSubmodule_isQuasicoherent {X : Scheme.{u}} (I : X.IdealSheafData) :
     (idealSheafAsSubmodule I).toSheafOfModules.IsQuasicoherent :=
-  I.unitSubmodule_isQuasicoherent
+  (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule_isQuasicoherent I)
 
 /-! ### `Spec` of a divided power ring -/
 
@@ -630,3 +631,4 @@ end Crystalline.DividedPowerScheme
 end
 
 end
+end Stacks

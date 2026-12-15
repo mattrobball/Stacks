@@ -111,11 +111,13 @@ particular complexes, not the tag; the perfect case in general, and the tag, are
 * [Stacks Project, Tag 0A0E](https://stacks.math.columbia.edu/tag/0A0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -124,7 +126,7 @@ attribute [local instance] HasDerivedCategory.standard
 section Bounded
 
 variable (X : RingedSite.{u, u, u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **The Koszul complex is bounded.** Its index type in degree `p` is the subsets of `Fin r`
 of cardinality `p`, which is empty unless `0 ≤ p ≤ r`; so its non-zero terms lie in `[0, r]`.
@@ -273,7 +275,7 @@ theorem isIso_derivedTensorDualToSheafHom_shift_singleFunctor_pi_unit
       (∏ᶜ fun _ : ι ↦ SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) M
     (isIso_derivedTensorDualToSheafHom_singleFunctor_pi_unit X T M (p - n))
 
-variable {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable {r : ℕ} (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **Clause 3 of [Stacks, Tag 08JJ] at the Koszul complexes**: the canonical map
 `K ⊗^𝐋_𝒪 L^∨ ⟶ R𝑆heafHom_𝒪(L, K)` of [Stacks, Tag 08JD] is invertible at
@@ -302,7 +304,7 @@ theorem isIso_derivedTensorDualToSheafHom_koszulPowerComplex (n : ℕ) :
         isIso_derivedTensorDualToSheafHom_shift_obj₂_of_distTriang X T M Tri hTri h₁ h₃)
       (koszulPowerComplex X f n) (finite_support_koszulPowerComplex X f n) fun p m ↦ ?_
     exact isIso_derivedTensorDualToSheafHom_shift_singleFunctor_pi_unit X T M
-      (ι := AlternatingCech.Idx r p) p m
+      (ι := CategoryTheory.AlternatingCech.Idx r p) p m
   exact isIso_derivedTensorDualToSheafHom_of_iso X T
     ((CategoryTheory.shiftFunctorZero _ ℤ).app
       (DerivedCategory.Q.obj (koszulPowerComplex X f n))).symm M (key 0)
@@ -325,3 +327,4 @@ end Devissage
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

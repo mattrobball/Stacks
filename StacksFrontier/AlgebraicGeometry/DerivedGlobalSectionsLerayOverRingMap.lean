@@ -65,13 +65,14 @@ at the standard model.
 * [Stacks Project, Tag 079W](https://stacks.math.columbia.edu/tag/079W)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (derivedPushforward derivedPushforwardUnit derivedPullback derivedAdjunction
@@ -82,12 +83,13 @@ open Stacks.Cohomology.SiteCohomologyPresheaf
 universe u
 
 namespace AlgebraicGeometry.LerayOver
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- The quasi-isomorphisms of the homotopy category of complexes of `𝒪_X`-modules, in the
 ringed-space spelling. -/
-abbrev qis (X : Scheme.{u}) :
+abbrev qis (X : AlgebraicGeometry.Scheme.{u}) :
     MorphismProperty (HomotopyCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
       (ComplexShape.up ℤ)) :=
   HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
@@ -95,7 +97,7 @@ abbrev qis (X : Scheme.{u}) :
 
 section Sections
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
 
 /-- `RΓ_A(X, -) : D(𝒪_X) ⥤ D(A)` in the ringed-space spelling: the total right derived functor of
 `A`-linear global sections. It is `AlgebraicGeometry.derivedGlobalSectionsOver f` by `rfl`. -/
@@ -110,7 +112,7 @@ abbrev sectionsUnit : homotopyBaseSections f ⟶ DerivedCategory.Qh ⋙ sections
 
 /-- The ring map `A ≅ Γ(Spec A, 𝒪) ⟶ Γ(X, 𝒪_X)` of a scheme over `A`. -/
 abbrev structureRingHom : A →+* Γ(X, ⊤) :=
-  ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appTop).hom
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appTop).hom
 
 end Sections
 
@@ -118,7 +120,7 @@ end Sections
 
 section Unit
 
-variable {X Y : RingedSpace.{u, u}} (g : X ⟶ Y) (V : Opens Y.carrier)
+variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (g : X ⟶ Y) (V : Opens Y.carrier)
 
 open Stacks.Cohomology.DerivedSectionsLeray in
 /-- **The unit of derived sections over an open is invertible at the direct image of a
@@ -151,7 +153,7 @@ section LinearUnit
 
 open Stacks.Cohomology.DerivedSectionsLeray
 
-variable {A : Type u} [CommRing A] {X X' : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
+variable {A : Type u} [CommRing A] {X X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
   (g : X' ⟶ X)
 
 /-- `A`-linear derived global sections are derived sections over `⊤` with scalars restricted
@@ -174,7 +176,7 @@ theorem isIso_sectionsUnit_app_pushforward
   let T := (restrictScalarsOver f).mapDerivedCategory
   have hΓ := isIso_derivedSectionsOverOpenUnit_app_pushforward g.toLRSHom.toShHom ⊤ I
   have := isRightDerivedFunctor_totalRightDerived_comp Fh T
-  refine Functor.isIso_rightDerivedUnit_app_of_iso _ _ (totalRightDerivedCompUnit Fh T)
+  refine CategoryTheory.Functor.isIso_rightDerivedUnit_app_of_iso _ _ (totalRightDerivedCompUnit Fh T)
     (sectionsUnit f) (qis X) (sectionsSourceIso f) _ ?_
   rw [Stacks.Cohomology.SiteCohomologyPresheaf.totalRightDerivedCompUnit_app]
   exact Functor.map_isIso _ _
@@ -185,19 +187,19 @@ end LinearUnit
 
 section Underived
 
-variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : Scheme.{u}}
-  (f : X ⟶ Spec (CommRingCat.of A)) (f' : X' ⟶ Spec (CommRingCat.of B)) (g : X' ⟶ X)
-  (w : g ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ))
+variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of B)) (g : X' ⟶ X)
+  (w : g ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
 
 include w in
 /-- The two ring maps `A ⟶ Γ(X', 𝒪_{X'})` around the square agree. -/
 theorem structureRingHom_comp_eq :
     (structureRingHom f').comp φ = g.appTop.hom.comp (structureRingHom f) := by
-  have h := congrArg (fun t => Scheme.Hom.appTop t) w
-  simp only [Scheme.Hom.comp_appTop] at h
-  have key : CommRingCat.ofHom φ ≫ (Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫ f'.appTop =
-      (Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appTop ≫ g.appTop := by
-    rw [h, ← Category.assoc, Scheme.ΓSpecIso_inv_naturality, Category.assoc]
+  have h := congrArg (fun t => AlgebraicGeometry.Scheme.Hom.appTop t) w
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop] at h
+  have key : CommRingCat.ofHom φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫ f'.appTop =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appTop ≫ g.appTop := by
+    rw [h, ← Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc]
   exact congrArg CommRingCat.Hom.hom key
 
 /-- `A`-linear global sections on `X'` through `g`, read as restriction of scalars along the
@@ -238,9 +240,9 @@ end Underived
 
 section Leray
 
-variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : Scheme.{u}}
-  (f : X ⟶ Spec (CommRingCat.of A)) (f' : X' ⟶ Spec (CommRingCat.of B)) (g : X' ⟶ X)
-  (w : g ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ))
+variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of B)) (g : X' ⟶ X)
+  (w : g ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
 
 /-- `Γ_B(X', -)` with scalars restricted along `φ`, read on the homotopy category. -/
 abbrev restrictedSections :
@@ -327,3 +329,4 @@ end Leray
 end AlgebraicGeometry.LerayOver
 
 end
+end Stacks

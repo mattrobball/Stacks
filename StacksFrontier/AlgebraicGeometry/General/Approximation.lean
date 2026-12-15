@@ -235,7 +235,7 @@ theorem exists_open_baseChange_of_isLimit
       π := { app := a, naturality i j h := by simp [a] } }
   have hcT : IsLimit cT := IsLimit.ofIsoLimit hc
     (Cone.ext e.symm (fun j => by simp [cT, a]))
-  have : IsConnected J := IsCofiltered.isConnected J
+  have : CategoryTheory.IsConnected J := IsCofiltered.isConnected J
   have hcF : IsLimit cF := isLimitOfIsPullbackOfIsConnected α cF cT
     { hom := pullback.snd f g, w j := by simp [cF, cT, α, pullback.map] }
     (fun j => isPullback_baseChangeMap f g (b.app j) (a j) (ha j)) hcT

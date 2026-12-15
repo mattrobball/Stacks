@@ -78,19 +78,19 @@ namespace AlgebraicGeometry.SmallEtale
 /-- **Two morphisms into a small étale base change agree as soon as they agree on the projection
 onto the object based from.** The remaining projection of the fibre product is the structure
 morphism, and every morphism of the small étale site of `T` is a morphism over `T`. -/
-theorem hom_ext_fst {B : AlgebraicGeometry.BigEtaleSite.{w}} {S T : B.Scheme} (f : T ⟶ S)
-    {Z : AlgebraicGeometry.SmallEtale B S.obj S.property}
-    {W : AlgebraicGeometry.SmallEtale B T.obj T.property}
-    (α β : W ⟶ (AlgebraicGeometry.smallEtaleBaseChange B f).obj Z)
-    (h : (toScheme B T.obj T.property).map α ≫ B.inclusion.map (pullback.fst Z.obj.hom f) =
-      (toScheme B T.obj T.property).map β ≫ B.inclusion.map (pullback.fst Z.obj.hom f)) :
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.hom_ext_fst {B : Stacks.AlgebraicGeometry.BigEtaleSite.{w}} {S T : B.Scheme} (f : T ⟶ S)
+    {Z : Stacks.AlgebraicGeometry.SmallEtale B S.obj S.property}
+    {W : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property}
+    (α β : W ⟶ (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).obj Z)
+    (h : (Stacks.AlgebraicGeometry.SmallEtale.toScheme B T.obj T.property).map α ≫ B.inclusion.map (pullback.fst Z.obj.hom f) =
+      (Stacks.AlgebraicGeometry.SmallEtale.toScheme B T.obj T.property).map β ≫ B.inclusion.map (pullback.fst Z.obj.hom f)) :
     α = β := by
-  refine (inclusion B T.obj T.property).map_injective
+  refine (Stacks.AlgebraicGeometry.SmallEtale.inclusion B T.obj T.property).map_injective
     (Over.OverMorphism.ext (pullback.hom_ext ?_ ?_))
-  · have e : ∀ γ : W ⟶ (AlgebraicGeometry.smallEtaleBaseChange B f).obj Z,
-        B.inclusion.map (((inclusion B T.obj T.property).map γ).left ≫
+  · have e : ∀ γ : W ⟶ (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).obj Z,
+        B.inclusion.map (((Stacks.AlgebraicGeometry.SmallEtale.inclusion B T.obj T.property).map γ).left ≫
             pullback.fst Z.obj.hom f) =
-          (toScheme B T.obj T.property).map γ ≫ B.inclusion.map (pullback.fst Z.obj.hom f) :=
+          (Stacks.AlgebraicGeometry.SmallEtale.toScheme B T.obj T.property).map γ ≫ B.inclusion.map (pullback.fst Z.obj.hom f) :=
       fun _ => B.inclusion.map_comp _ _
     exact B.inclusion.map_injective ((e α).trans (h.trans (e β).symm))
   · exact (Over.w _).trans (Over.w _).symm

@@ -117,39 +117,39 @@ Stacks 0AFD is registered on
 `StacksFrontier.Examples.Stacks.HomStackSeparatedTargetCriterionUnconditional`, which takes neither
 Stacks 07X8 nor the separatedness of the base as inputs. -/
 public theorem not_forall_isAlgebraicStack_of_isAbsolutelySeparated_target
-    {k : Type u} [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (base k))
+    {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (base k))
     (hZ : B.Contains (⊤_ Scheme.{u}))
-    (hBase : Stack.AlgebraicStacks.IsAbsolutelySeparated.{u, w} B (base k) hS hZ
-      (Stack.schemeStack.{u, w} B (base k) hS (Over.mk (𝟙 (B.obj hS)))))
-    (A : Over (Space.terminalSpace B (base k) hS).obj) [GrpObj A]
-    (hA : IsAlgebraicSpace B (base k) hS A.left)
-    (Agpd : Space.ActionGroupoidConstruction (Space.terminalSpace B (base k) hS) A
-      (𝟙_ (Over (Space.terminalSpace B (base k) hS).obj)) hA
-      (Space.terminalSpace B (base k) hS).property)
-    (𝒵 : Stack.AlgebraicStacks.{u, w} B (base k) hS)
+    (hBase : AlgebraicGeometry.Stack.AlgebraicStacks.IsAbsolutelySeparated.{u, w} B (base k) hS hZ
+      (AlgebraicGeometry.Stack.schemeStack.{u, w} B (base k) hS (Over.mk (𝟙 (B.obj hS)))))
+    (A : Over (AlgebraicGeometry.Space.terminalSpace B (base k) hS).obj) [GrpObj A]
+    (hA : AlgebraicGeometry.IsAlgebraicSpace B (base k) hS A.left)
+    (Agpd : AlgebraicGeometry.Space.ActionGroupoidConstruction (AlgebraicGeometry.Space.terminalSpace B (base k) hS) A
+      (𝟙_ (Over (AlgebraicGeometry.Space.terminalSpace B (base k) hS).obj)) hA
+      (AlgebraicGeometry.Space.terminalSpace B (base k) hS).property)
+    (𝒵 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B (base k) hS)
     (hequiv : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (Stack.quotientStack Agpd.groupoid).p 𝒵.val.val.p))
-    (hproper : Space.IsProper B (base k) hS A.hom)
-    (hflat : Space.IsFlat B (base k) hS A.hom)
-    (hlfp : Space.IsLocallyOfFinitePresentation B (base k) hS A.hom)
-    (Mor : Stack.AlgebraicStacks.{u, w} B (base k) hS →
-      Stack.AlgebraicStacks.{u, w} B (base k) hS →
-      BasedCategory.{v, t} (BigFppfOver B (base k) hS))
-    (𝒴 : Stack.AlgebraicStacks.{u, w} B (base k) hS)
-    (hp : (Mor 𝒴 𝒵).p.IsFiberedInGroupoids)
-    (h07X8 : ∀ 𝒲 : BasedCategory.{v, t} (BigFppfOver B (base k) hS),
-        Stack.IsAlgebraicStack.{u, w} B (base k) hS 𝒲 →
-          ∀ hq : 𝒲.p.IsFiberedInGroupoids,
+      (AlgebraicGeometry.Stack.quotientStack Agpd.groupoid).p 𝒵.val.val.p))
+    (hproper : AlgebraicGeometry.Space.IsProper B (base k) hS A.hom)
+    (hflat : AlgebraicGeometry.Space.IsFlat B (base k) hS A.hom)
+    (hlfp : AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B (base k) hS A.hom)
+    (Mor : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B (base k) hS →
+      AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B (base k) hS →
+      BasedCategory.{v, t} (AlgebraicGeometry.BigFppfOver B (base k) hS))
+    (𝒴 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B (base k) hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (Mor 𝒴 𝒵).p))
+    (h07X8 : ∀ 𝒲 : BasedCategory.{v, t} (AlgebraicGeometry.BigFppfOver B (base k) hS),
+        AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B (base k) hS 𝒲 →
+          ∀ hq : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒲.p),
             (Deformation.Artin.approximationFunctor B (base k) hS 𝒲.p hq).IsEquivalence)
     (h0AFB : ∃ ξ : Deformation.Artin.FormalObject B (base k) hS (Mor 𝒴 𝒵).p,
       ¬ Deformation.Artin.FormalObject.IsEffective B (base k) hS (Mor 𝒴 𝒵).p hp ξ) :
-    ¬ ∀ 𝒴' 𝒵' : Stack.AlgebraicStacks.{u, w} B (base k) hS,
-        Stack.AlgebraicStacks.IsAbsolutelySeparated.{u, w} B (base k) hS hZ 𝒵' →
-          Stack.IsAlgebraicStack.{u, w} B (base k) hS (Mor 𝒴' 𝒵') := by
+    ¬ ∀ 𝒴' 𝒵' : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B (base k) hS,
+        AlgebraicGeometry.Stack.AlgebraicStacks.IsAbsolutelySeparated.{u, w} B (base k) hS hZ 𝒵' →
+          AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B (base k) hS (Mor 𝒴' 𝒵') := by
   intro hcriterion
   exact not_isAlgebraicStack_powerSeriesBase.{u, w} B hS (Mor 𝒴 𝒵) hp h07X8 h0AFB
     (hcriterion 𝒴 𝒵
-      (Stack.isAbsolutelySeparated_quotientStack_trivialAction.{u, w}
+      (AlgebraicGeometry.Stack.isAbsolutelySeparated_quotientStack_trivialAction.{u, w}
         A hA Agpd hZ hBase 𝒵 hequiv hproper hflat hlfp))
 
 end Stacks.Examples.NonAlgebraicHomStack

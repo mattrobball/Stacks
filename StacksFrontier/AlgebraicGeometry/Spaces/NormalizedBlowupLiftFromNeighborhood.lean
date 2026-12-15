@@ -48,17 +48,19 @@ normalization commutes with the étale base changes in question.
 * [Stacks Project, Tag 0ENA](https://stacks.math.columbia.edu/tag/0ENA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The two descriptions of the open complement of a closed subspace agree: both are open
 subspaces with the same points. -/
@@ -81,7 +83,7 @@ with `O`. -/
 theorem isIso_fromPreimage_of_isIso_pullback_snd {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : Y ⟶ X) (O : Subfunctor X) (h : IsIso (pullback.snd f O.ι)) :
     IsIso (O.fromPreimage f) := by
-  rw [← (Subfunctor.isPullback_preimage f O).flip.isoPullback_hom_snd]
+  rw [← (CategoryTheory.Subfunctor.isPullback_preimage f O).flip.isoPullback_hom_snd]
   infer_instance
 
 namespace ClosedPointNeighborhoods
@@ -224,7 +226,7 @@ theorem exists_iso_pullback_comp_of_ne_point (hGn : Space.IsNormal B S hS G.obj)
     {P' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hP' : IsAlgebraicSpace B S hS P')
     (c : P' ⟶ D.space.obj) (hc : IsEtale B S hS c)
     (hcx : ∀ p, pointsMap B S hS P' c p ≠ D.point i) :
-    ∃ e : pullback (b.hom ≫ a.hom) c ≅ pullback a.hom c,
+    ∃ e : Limits.pullback (b.hom ≫ a.hom) c ≅ Limits.pullback a.hom c,
       e.hom ≫ pullback.snd a.hom c = pullback.snd (b.hom ≫ a.hom) c := by
   refine exists_iso_pullback_comp_of_isNormalizationOfBlowupAtClosedPoint a hb hP' c hc
     (hasEtaleLocalProperty_of_isEtale B S hS
@@ -298,3 +300,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

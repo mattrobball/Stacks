@@ -57,15 +57,17 @@ scheme and take its containment in the site as the parameter `hZ`. The universal
 * [Stacks Project, Tag 0CQK](https://stacks.math.columbia.edu/tag/0CQK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A universal homeomorphism of algebraic stacks is universally closed (Stacks 0513): its base
 changes are homeomorphisms on points. -/
@@ -91,7 +93,7 @@ theorem isSurjective_of_universalHomeomorphism {𝒳 𝒴 : AlgebraicStacks.{u, 
   rw [h] at hsurj
   exact hsurj.of_comp
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 0DUY, part (2).** The target of a universal homeomorphism out of a separated
 algebraic stack is separated. Let `f : 𝒳 ⟶ M` be a universal homeomorphism (Stacks 0CI7) from an
@@ -114,26 +116,26 @@ theorem isAbsolutelySeparated_of_universalHomeomorphism
     Space.IsAbsolutelySeparated B S hS hZ M := by
   let γ : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
   let 𝓜 := algebraicSpaceStack.{u, w} B S hS M hM
-  let f' := constructionAHom B S (⊤_ Scheme.{u}) hS hZ γ f
-  have hUC : AlgebraicStacks.UniversallyClosed B (⊤_ Scheme.{u}) hZ f' :=
-    universallyClosed_constructionAHom B S (⊤_ Scheme.{u}) hS hZ γ f
+  let f' := constructionAHom B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ γ f
+  have hUC : AlgebraicStacks.UniversallyClosed B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f' :=
+    universallyClosed_constructionAHom B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ γ f
       (universallyClosed_of_universalHomeomorphism B S hS f hf)
-  have hsurj : IsSurjective B (⊤_ Scheme.{u}) hZ f' :=
-    (pointsMap_surjective_changeBaseFunctor_iff B S (⊤_ Scheme.{u}) hS hZ γ
+  have hsurj : IsSurjective B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f' :=
+    (pointsMap_surjective_changeBaseFunctor_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ γ
       𝒳.val.isFiberedInGroupoids 𝓜.val.isFiberedInGroupoids f.hom.hom).2
       (isSurjective_of_universalHomeomorphism B S hS f hf)
-  have hΔ𝒳 : AlgebraicStacks.UniversallyClosed B (⊤_ Scheme.{u}) hZ
-      (relativeDiagonalAlgebraicStacks B (⊤_ Scheme.{u}) hZ
-        (f' ≫ structureMorphism B (⊤_ Scheme.{u}) hZ
-          (changeBaseAlgebraicStack B S (⊤_ Scheme.{u}) hS hZ γ 𝓜))) := by
+  have hΔ𝒳 : AlgebraicStacks.UniversallyClosed B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (relativeDiagonalAlgebraicStacks B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+        (f' ≫ structureMorphism B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+          (changeBaseAlgebraicStack B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ γ 𝓜))) := by
     rw [comp_structureMorphism]
     exact AlgebraicStacks.universallyClosed_relativeDiagonalAlgebraicStacks_of_isSeparated B
-      (⊤_ Scheme.{u}) hZ _ h𝒳
-  have hΔ𝓜 := AlgebraicStacks.universallyClosed_relativeDiagonal_of_comp B (⊤_ Scheme.{u}) hZ
+      (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ h𝒳
+  have hΔ𝓜 := AlgebraicStacks.universallyClosed_relativeDiagonal_of_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
     f' _ hUC hsurj hΔ𝒳
   exact isSeparatedOver_of_universallyClosed_relativeDiagonal_of_equivalenceOver.{u, w}
-    B (⊤_ Scheme.{u}) hZ (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ γ M hM)
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver γ M) hΔ𝓜
+    B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ γ M hM)
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver γ M) hΔ𝓜
 
 /-- **Stacks 0DUY.** Let `f : 𝒳 ⟶ M` be a universal homeomorphism (Stacks 0CI7) from an algebraic
 stack over `S` to an algebraic space over `S` — for instance the moduli space of the Keel–Mori
@@ -176,3 +178,4 @@ theorem isAbsolutelyQuasiSeparated_and_isAbsolutelySeparated_of_universalHomeomo
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -92,7 +92,7 @@ sections there are a localization away from a single section. -/
 theorem isSeminormalRing_sections_affineBasicOpen (U : X.affineOpens) (f : Γ(X, U.val))
     (hU : IsSeminormalRing Γ(X, U.val)) : IsSeminormalRing Γ(X, X.basicOpen f) := by
   have := U.property.isLocalization_basicOpen f
-  exact hU.localizationAway f
+  exact IsSeminormalRing.localizationAway f hU
 
 /-- Seminormality of the sections over an affine open descends from a family of basic opens
 whose defining sections span the unit ideal. -/
@@ -130,8 +130,8 @@ theorem isSeminormal_iff_forall_affineOpens :
 /-- A seminormal scheme is reduced: its sections over every affine open form a reduced ring.
 This is the scheme half of [Stacks, Tag 0EUQ](https://stacks.math.columbia.edu/tag/0EUQ). -/
 theorem IsSeminormal.isReduced (hX : IsSeminormal X) (V : X.affineOpens) :
-    IsReduced Γ(X, V.val) :=
-  (hX.isSeminormalRing_sections V).isReduced
+    _root_.IsReduced Γ(X, V.val) :=
+  IsSeminormalRing.isReduced (hX.isSeminormalRing_sections V)
 
 /-- Every open subscheme of a seminormal scheme is seminormal.  This is the last assertion of
 [Stacks, Tag 0EUP](https://stacks.math.columbia.edu/tag/0EUP) for seminormality. -/
@@ -139,9 +139,8 @@ theorem IsSeminormal.restrict (hX : IsSeminormal X) (U : X.Opens) :
     IsSeminormal U.toScheme := by
   rw [isSeminormal_iff_forall_affineOpens]
   intro V
-  exact (hX.isSeminormalRing_sections
-      ⟨U.ι ''ᵁ V.val, V.property.image_of_isOpenImmersion U.ι⟩).of_ringEquiv
-    (U.ι.appIso V.val).commRingCatIsoToRingEquiv
+  exact IsSeminormalRing.of_ringEquiv (U.ι.appIso V.val).commRingCatIsoToRingEquiv
+    (hX.isSeminormalRing_sections ⟨U.ι ''ᵁ V.val, V.property.image_of_isOpenImmersion U.ι⟩)
 
 end Stacks.AlgebraicGeometry.Seminormal
 

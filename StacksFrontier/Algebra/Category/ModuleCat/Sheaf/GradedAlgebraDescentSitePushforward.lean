@@ -218,11 +218,11 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{t} J K).obj R)
   (φ' : S' ⟶ (F.sheafPushforwardContinuous RingCat.{t} J K).obj R')
   (hsq : φ ≫ (F.sheafPushforwardContinuous RingCat.{t} J K).map α = β ≫ φ')
-  (A : GradedAlgebra.{t, t} R)
+  (A : Stacks.SheafOfModules.GradedAlgebra.{t, t} R)
   (hA : ∀ (n : ℤ) (X : Dᵒᵖ) (b : R.obj.obj X), b ∈ RingHom.ker (α.hom.app X).hom →
     ∀ m : (A.piece n).val.obj X, b • m = 0)
   (hA' : ∀ (n : ℤ) (V : Cᵒᵖ) (b : S.obj.obj V), b ∈ RingHom.ker (β.hom.app V).hom →
-    ∀ m : ((pushforward φ A).piece n).val.obj V, b • m = 0)
+    ∀ m : ((Stacks.SheafOfModules.GradedAlgebra.pushforward φ A).piece n).val.obj V, b • m = 0)
 
 include hsq in
 /-- **Descent commutes with pushforward along a continuous functor of sites.** Pushing the
@@ -234,37 +234,37 @@ The two algebras have the same pieces by
 `Stacks.SheafOfModules.ChangeOfRings.liftedSheafSitePushforwardIso`, and the multiplication and
 the unit of each are those of `A` read at the images of the objects of the source site, so the
 two laws are `rfl`. -/
-def descendSitePushforwardHom :
-    UnitalHom (pushforward φ' (descend α A hA)) (descend β (pushforward φ A) hA') where
+def _root_.Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardHom :
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom (Stacks.SheafOfModules.GradedAlgebra.pushforward φ' (Stacks.SheafOfModules.GradedAlgebra.descend α A hA)) (Stacks.SheafOfModules.GradedAlgebra.descend β (Stacks.SheafOfModules.GradedAlgebra.pushforward φ A) hA') where
   app n := (liftedSheafSitePushforwardIso α β φ φ' hsq (A.piece n) (hA n) (hA' n)).hom
   map_mul _ _ _ _ _ := rfl
   map_one _ := rfl
 
 include hsq in
 /-- The transport is the identity on local sections. -/
-theorem descendSitePushforwardHom_app_val_app (n : ℤ) (V : Cᵒᵖ)
-    (x : ((pushforward φ' (descend α A hA)).piece n).val.obj V) :
-    ((descendSitePushforwardHom α β φ φ' hsq A hA hA').app n).val.app V x = x :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardHom_app_val_app (n : ℤ) (V : Cᵒᵖ)
+    (x : ((Stacks.SheafOfModules.GradedAlgebra.pushforward φ' (Stacks.SheafOfModules.GradedAlgebra.descend α A hA)).piece n).val.obj V) :
+    ((Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardHom α β φ φ' hsq A hA hA').app n).val.app V x = x :=
   rfl
 
 include hsq in
 /-- **Every degree of the transport is an isomorphism.** -/
-instance isIso_descendSitePushforwardHom_app (n : ℤ) :
-    IsIso ((descendSitePushforwardHom α β φ φ' hsq A hA hA').app n) :=
+instance _root_.Stacks.SheafOfModules.GradedAlgebra.isIso_descendSitePushforwardHom_app (n : ℤ) :
+    IsIso ((Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardHom α β φ φ' hsq A hA hA').app n) :=
   (liftedSheafSitePushforwardIso α β φ φ' hsq (A.piece n) (hA n) (hA' n)).isIso_hom
 
 include hsq in
 /-- **The transport, as an isomorphism of sheaves of graded `S'`-algebras.** -/
-def descendSitePushforwardIso :
-    pushforward φ' (descend α A hA) ≅ descend β (pushforward φ A) hA' where
-  hom := (descendSitePushforwardHom α β φ φ' hsq A hA hA').toHom
-  inv := (descendSitePushforwardHom α β φ φ' hsq A hA hA').inverse.toHom
+def _root_.Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardIso :
+    Stacks.SheafOfModules.GradedAlgebra.pushforward φ' (Stacks.SheafOfModules.GradedAlgebra.descend α A hA) ≅ Stacks.SheafOfModules.GradedAlgebra.descend β (Stacks.SheafOfModules.GradedAlgebra.pushforward φ A) hA' where
+  hom := (Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardHom α β φ φ' hsq A hA hA').toHom
+  inv := (Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardHom α β φ φ' hsq A hA hA').inverse.toHom
   hom_inv_id := by
-    refine Hom.ext fun n => ?_
-    simpa using IsIso.hom_inv_id ((descendSitePushforwardHom α β φ φ' hsq A hA hA').app n)
+    refine Stacks.SheafOfModules.GradedAlgebra.Hom.ext fun n => ?_
+    simpa using IsIso.hom_inv_id ((Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardHom α β φ φ' hsq A hA hA').app n)
   inv_hom_id := by
-    refine Hom.ext fun n => ?_
-    simpa using IsIso.inv_hom_id ((descendSitePushforwardHom α β φ φ' hsq A hA hA').app n)
+    refine Stacks.SheafOfModules.GradedAlgebra.Hom.ext fun n => ?_
+    simpa using IsIso.inv_hom_id ((Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardHom α β φ φ' hsq A hA hA').app n)
 
 include hsq in
 /-- **The universal property of an exterior algebra crosses the interchange.** If the
@@ -272,29 +272,29 @@ pushforward of the descended algebra is an exterior algebra on a degree-one gene
 is the descent of the pushforward, on the image of that generator under the transport: the two
 presentations of the same algebra are degreewise isomorphic, and a universal property transports
 along a degreewise isomorphism. -/
-theorem isExteriorAlgebra_descendSitePushforward {M : _root_.SheafOfModules.{t} S'}
-    {ι : M ⟶ (pushforward φ' (descend α A hA)).piece 1}
-    (h : IsExteriorAlgebra (pushforward φ' (descend α A hA)) ι) :
-    IsExteriorAlgebra (descend β (pushforward φ A) hA')
-      (ι ≫ (descendSitePushforwardHom α β φ φ' hsq A hA hA').app 1) :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.isExteriorAlgebra_descendSitePushforward {M : _root_.SheafOfModules.{t} S'}
+    {ι : M ⟶ (Stacks.SheafOfModules.GradedAlgebra.pushforward φ' (Stacks.SheafOfModules.GradedAlgebra.descend α A hA)).piece 1}
+    (h : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (Stacks.SheafOfModules.GradedAlgebra.pushforward φ' (Stacks.SheafOfModules.GradedAlgebra.descend α A hA)) ι) :
+    Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (Stacks.SheafOfModules.GradedAlgebra.descend β (Stacks.SheafOfModules.GradedAlgebra.pushforward φ A) hA')
+      (ι ≫ (Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardHom α β φ φ' hsq A hA hA').app 1) :=
   h.isUniversal.ofDegreewiseIso _
-    (h.1.compUnitalHom (descendSitePushforwardHom α β φ φ' hsq A hA hA'))
+    (h.1.compUnitalHom (Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardHom α β φ φ' hsq A hA hA'))
 
 include hsq in
 /-- **The universal property of an exterior algebra crosses the interchange backwards.** The
 converse direction of `SheafOfModules.GradedAlgebra.isExteriorAlgebra_descendSitePushforward`,
 along the degreewise inverse of the transport. -/
-theorem isExteriorAlgebra_of_descendSitePushforward
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.isExteriorAlgebra_of_descendSitePushforward
     {M : _root_.SheafOfModules.{t} S'}
-    {ι : M ⟶ (descend β (pushforward φ A) hA').piece 1}
-    (h : IsExteriorAlgebra (descend β (pushforward φ A) hA') ι) :
-    IsExteriorAlgebra (pushforward φ' (descend α A hA))
-      (ι ≫ (descendSitePushforwardHom α β φ φ' hsq A hA hA').inverse.app 1) := by
-  have : ∀ n, IsIso ((descendSitePushforwardHom α β φ φ' hsq A hA hA').inverse.app n) :=
+    {ι : M ⟶ (Stacks.SheafOfModules.GradedAlgebra.descend β (Stacks.SheafOfModules.GradedAlgebra.pushforward φ A) hA').piece 1}
+    (h : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (Stacks.SheafOfModules.GradedAlgebra.descend β (Stacks.SheafOfModules.GradedAlgebra.pushforward φ A) hA') ι) :
+    Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (Stacks.SheafOfModules.GradedAlgebra.pushforward φ' (Stacks.SheafOfModules.GradedAlgebra.descend α A hA))
+      (ι ≫ (Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardHom α β φ φ' hsq A hA hA').inverse.app 1) := by
+  have : ∀ n, IsIso ((Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardHom α β φ φ' hsq A hA hA').inverse.app n) :=
     fun n => inferInstanceAs
-      (IsIso (inv ((descendSitePushforwardHom α β φ φ' hsq A hA hA').app n)))
+      (IsIso (inv ((Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardHom α β φ φ' hsq A hA hA').app n)))
   exact h.isUniversal.ofDegreewiseIso _
-    (h.1.compUnitalHom (descendSitePushforwardHom α β φ φ' hsq A hA hA').inverse)
+    (h.1.compUnitalHom (Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardHom α β φ φ' hsq A hA hA').inverse)
 
 end SheafOfModules.GradedAlgebra
 
@@ -306,74 +306,74 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {R R' : Sheaf J RingCat.{t}} (α : R ⟶ R') [Presheaf.IsLocallySurjective J α.hom] (U : C)
 
 /-- The restriction of a morphism of sheaves of rings to the slice site at `U`. -/
-abbrev overRingHom : R.over U ⟶ R'.over U :=
+abbrev _root_.Stacks.SheafOfModules.GradedAlgebra.overRingHom : R.over U ⟶ R'.over U :=
   (J.overPullback RingCat.{t} U).map α
 
 /-- The restriction of a locally surjective morphism of sheaves of rings to the slice site at `U`
 is locally surjective. -/
-instance isLocallySurjective_overRingHom :
-    Presheaf.IsLocallySurjective (J.over U) (overRingHom α U).hom :=
+instance _root_.Stacks.SheafOfModules.GradedAlgebra.isLocallySurjective_overRingHom :
+    Presheaf.IsLocallySurjective (J.over U) (Stacks.SheafOfModules.GradedAlgebra.overRingHom α U).hom :=
   Presheaf.isLocallySurjective_whisker (J.over U) J (Over.forget U) α.hom
 
 /-- Restriction of a sheaf of graded algebras to the slice site at `U` is its pushforward along
 `Over.forget U`, the structure map being the identity: the two spellings of the restricted
 algebra are the same object. -/
-theorem over_eq_sitePushforward (A : GradedAlgebra.{t, t} R) :
-    A.over U = pushforward (G := Over.forget U) (𝟙 (R.over U)) A :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.over_eq_sitePushforward (A : Stacks.SheafOfModules.GradedAlgebra.{t, t} R) :
+    A.over U = Stacks.SheafOfModules.GradedAlgebra.pushforward (G := Over.forget U) (𝟙 (R.over U)) A :=
   rfl
 
-variable (A : GradedAlgebra.{t, t} R)
+variable (A : Stacks.SheafOfModules.GradedAlgebra.{t, t} R)
   (hA : ∀ (n : ℤ) (X : Cᵒᵖ) (b : R.obj.obj X), b ∈ RingHom.ker (α.hom.app X).hom →
     ∀ m : (A.piece n).val.obj X, b • m = 0)
   (hA' : ∀ (n : ℤ) (V : (Over U)ᵒᵖ) (b : (R.over U).obj.obj V),
-    b ∈ RingHom.ker ((overRingHom α U).hom.app V).hom →
+    b ∈ RingHom.ker ((Stacks.SheafOfModules.GradedAlgebra.overRingHom α U).hom.app V).hom →
     ∀ m : ((A.over U).piece n).val.obj V, b • m = 0)
 
 /-- **Descent commutes with restriction to a slice site**, the case `F = Over.forget U` of
 `SheafOfModules.GradedAlgebra.descendSitePushforwardHom`: the restriction to the slice site at
 `U` of an algebra descended along `α` is the descent along the restriction of `α` of the
 restricted algebra. -/
-def descendOverHom :
-    UnitalHom ((descend α A hA).over U) (descend (overRingHom α U) (A.over U) hA') :=
-  descendSitePushforwardHom (F := Over.forget U) α (overRingHom α U) (𝟙 (R.over U))
+def _root_.Stacks.SheafOfModules.GradedAlgebra.descendOverHom :
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom ((Stacks.SheafOfModules.GradedAlgebra.descend α A hA).over U) (Stacks.SheafOfModules.GradedAlgebra.descend (Stacks.SheafOfModules.GradedAlgebra.overRingHom α U) (A.over U) hA') :=
+  Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardHom (F := Over.forget U) α (Stacks.SheafOfModules.GradedAlgebra.overRingHom α U) (𝟙 (R.over U))
     (𝟙 (R'.over U)) (by rw [Category.id_comp, Category.comp_id]) A hA hA'
 
 /-- The restricted transport is the identity on local sections. -/
-theorem descendOverHom_app_val_app (n : ℤ) (V : (Over U)ᵒᵖ)
-    (x : (((descend α A hA).over U).piece n).val.obj V) :
-    ((descendOverHom α U A hA hA').app n).val.app V x = x :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.descendOverHom_app_val_app (n : ℤ) (V : (Over U)ᵒᵖ)
+    (x : (((Stacks.SheafOfModules.GradedAlgebra.descend α A hA).over U).piece n).val.obj V) :
+    ((Stacks.SheafOfModules.GradedAlgebra.descendOverHom α U A hA hA').app n).val.app V x = x :=
   rfl
 
 /-- **Every degree of the restricted transport is an isomorphism.** -/
-instance isIso_descendOverHom_app (n : ℤ) : IsIso ((descendOverHom α U A hA hA').app n) :=
-  isIso_descendSitePushforwardHom_app (F := Over.forget U) α (overRingHom α U) (𝟙 (R.over U))
+instance _root_.Stacks.SheafOfModules.GradedAlgebra.isIso_descendOverHom_app (n : ℤ) : IsIso ((Stacks.SheafOfModules.GradedAlgebra.descendOverHom α U A hA hA').app n) :=
+  Stacks.SheafOfModules.GradedAlgebra.isIso_descendSitePushforwardHom_app (F := Over.forget U) α (Stacks.SheafOfModules.GradedAlgebra.overRingHom α U) (𝟙 (R.over U))
     (𝟙 (R'.over U)) (by rw [Category.id_comp, Category.comp_id]) A hA hA' n
 
 /-- **The restricted transport, as an isomorphism of sheaves of graded algebras.** -/
-def descendOverIso :
-    (descend α A hA).over U ≅ descend (overRingHom α U) (A.over U) hA' :=
-  descendSitePushforwardIso (F := Over.forget U) α (overRingHom α U) (𝟙 (R.over U))
+def _root_.Stacks.SheafOfModules.GradedAlgebra.descendOverIso :
+    (Stacks.SheafOfModules.GradedAlgebra.descend α A hA).over U ≅ Stacks.SheafOfModules.GradedAlgebra.descend (Stacks.SheafOfModules.GradedAlgebra.overRingHom α U) (A.over U) hA' :=
+  Stacks.SheafOfModules.GradedAlgebra.descendSitePushforwardIso (F := Over.forget U) α (Stacks.SheafOfModules.GradedAlgebra.overRingHom α U) (𝟙 (R.over U))
     (𝟙 (R'.over U)) (by rw [Category.id_comp, Category.comp_id]) A hA hA'
 
 /-- **The universal property of an exterior algebra crosses the restriction to a slice site**,
 for a descended algebra. -/
-theorem isExteriorAlgebra_descendOver {M : _root_.SheafOfModules.{t} (R'.over U)}
-    {ι : M ⟶ ((descend α A hA).over U).piece 1}
-    (h : IsExteriorAlgebra ((descend α A hA).over U) ι) :
-    IsExteriorAlgebra (descend (overRingHom α U) (A.over U) hA')
-      (ι ≫ (descendOverHom α U A hA hA').app 1) :=
-  isExteriorAlgebra_descendSitePushforward (F := Over.forget U) α (overRingHom α U)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.isExteriorAlgebra_descendOver {M : _root_.SheafOfModules.{t} (R'.over U)}
+    {ι : M ⟶ ((Stacks.SheafOfModules.GradedAlgebra.descend α A hA).over U).piece 1}
+    (h : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra ((Stacks.SheafOfModules.GradedAlgebra.descend α A hA).over U) ι) :
+    Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (Stacks.SheafOfModules.GradedAlgebra.descend (Stacks.SheafOfModules.GradedAlgebra.overRingHom α U) (A.over U) hA')
+      (ι ≫ (Stacks.SheafOfModules.GradedAlgebra.descendOverHom α U A hA hA').app 1) :=
+  Stacks.SheafOfModules.GradedAlgebra.isExteriorAlgebra_descendSitePushforward (F := Over.forget U) α (Stacks.SheafOfModules.GradedAlgebra.overRingHom α U)
     (𝟙 (R.over U)) (𝟙 (R'.over U)) (by rw [Category.id_comp, Category.comp_id]) A hA hA' h
 
 /-- **The universal property of an exterior algebra crosses the restriction to a slice site
 backwards**, for a descended algebra: the universal property for the descent of the restriction
 gives it for the restriction of the descent. -/
-theorem isExteriorAlgebra_of_descendOver {M : _root_.SheafOfModules.{t} (R'.over U)}
-    {ι : M ⟶ (descend (overRingHom α U) (A.over U) hA').piece 1}
-    (h : IsExteriorAlgebra (descend (overRingHom α U) (A.over U) hA') ι) :
-    IsExteriorAlgebra ((descend α A hA).over U)
-      (ι ≫ (descendOverHom α U A hA hA').inverse.app 1) :=
-  isExteriorAlgebra_of_descendSitePushforward (F := Over.forget U) α (overRingHom α U)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.isExteriorAlgebra_of_descendOver {M : _root_.SheafOfModules.{t} (R'.over U)}
+    {ι : M ⟶ (Stacks.SheafOfModules.GradedAlgebra.descend (Stacks.SheafOfModules.GradedAlgebra.overRingHom α U) (A.over U) hA').piece 1}
+    (h : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (Stacks.SheafOfModules.GradedAlgebra.descend (Stacks.SheafOfModules.GradedAlgebra.overRingHom α U) (A.over U) hA') ι) :
+    Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra ((Stacks.SheafOfModules.GradedAlgebra.descend α A hA).over U)
+      (ι ≫ (Stacks.SheafOfModules.GradedAlgebra.descendOverHom α U A hA hA').inverse.app 1) :=
+  Stacks.SheafOfModules.GradedAlgebra.isExteriorAlgebra_of_descendSitePushforward (F := Over.forget U) α (Stacks.SheafOfModules.GradedAlgebra.overRingHom α U)
     (𝟙 (R.over U)) (𝟙 (R'.over U)) (by rw [Category.id_comp, Category.comp_id]) A hA hA' h
 
 end SheafOfModules.GradedAlgebra

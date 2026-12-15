@@ -37,15 +37,17 @@ derives it from Stacks 0A48, 0A49 and 0BTW.
 * [Stacks Project, Tag 0C0K](https://stacks.math.columbia.edu/tag/0C0K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {Y X T S : Scheme.{u}}
+variable {Y X T S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks Project, Tag 0C0K.** Consider a commutative square of schemes with `a : Y ⟶ X` on
 top, `g : Y ⟶ T` and `f : X ⟶ S` vertical and `b : T ⟶ S` on the bottom, where `f` and `g` are
@@ -56,8 +58,8 @@ the square formed by `sp`, `sp'` and the maps induced by the morphisms `Y_{t'} �
 `Y_t ⟶ X_s` of geometric fibres commutes. -/
 @[stacks 0C0K "The whole statement, under exactly the source's hypotheses."]
 theorem exists_isSpecializationMap_comm_square (a : Y ⟶ X) (g : Y ⟶ T) (f : X ⟶ S)
-    (b : T ⟶ S) (hab : a ≫ f = g ≫ b) [IsProper f] [GeometricallyConnected f] [IsProper g]
-    [GeometricallyConnected g] (t' t : GeometricPoint T)
+    (b : T ⟶ S) (hab : a ≫ f = g ≫ b) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f] [AlgebraicGeometry.IsProper g]
+    [AlgebraicGeometry.GeometricallyConnected g] (t' t : GeometricPoint T)
     (y' : GeometricPoint (fiberOverGeometricPoint g t'))
     (y : GeometricPoint (fiberOverGeometricPoint g t))
     (sp : EtaleFundamentalGroup (fiberOverGeometricPoint g t') y' →ₜ*
@@ -82,3 +84,4 @@ theorem exists_isSpecializationMap_comm_square (a : Y ⟶ X) (g : Y ⟶ T) (f : 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -68,6 +68,7 @@ prescribed degree back to the canonical one.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe w v u r
@@ -260,3 +261,4 @@ def rightModuleShiftFunctor {R : Type r} [CommRing R] (C : DGCategory.{v, u} R)
     (rightModuleShiftFunctor C n).map φ = RightModule.shiftMap φ n := rfl
 
 end DGCategory
+end Stacks

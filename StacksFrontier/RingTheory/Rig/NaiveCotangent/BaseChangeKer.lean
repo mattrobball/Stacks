@@ -48,9 +48,10 @@ Stacks performs, `A₂/I₂ⁿ[x] = A₁/I₁^{cn}[x] ⊗_{A₁/I₁^{cn}} A₂/
 * [Stacks Project, Tag 0316](https://stacks.math.columbia.edu/tag/0316)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- **Ideals of a Noetherian adically complete ring are closed.**  If `R` is Noetherian and
 `L`-adically complete and `J ≤ K ⊔ Lⁿ` for every `n`, then `J ≤ K`.
@@ -328,3 +329,4 @@ end Square
 end Rig
 
 end
+end Stacks

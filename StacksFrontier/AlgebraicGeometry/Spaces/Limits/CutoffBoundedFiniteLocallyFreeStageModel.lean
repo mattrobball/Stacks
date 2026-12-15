@@ -47,21 +47,23 @@ The proofs are those of the registered theorems, through
 * [Stacks Project, Tag 084R](https://stacks.math.columbia.edu/tag/084R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits Cardinal Stacks.SheafOfModules.ChartFrames
+open _root_.CategoryTheory Opposite Limits _root_.Cardinal Stacks.SheafOfModules.ChartFrames
 
 universe u
 
 namespace AlgebraicGeometry.Space.IsCutoffBoundedSystem
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
   (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (hc : IsCutoffBoundedSystem B S hS D)
   (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
   (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f))
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
   (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i))
   (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i))
 
@@ -118,9 +120,10 @@ theorem exists_isInvertibleModule_stage_model
 end AlgebraicGeometry.Space.IsCutoffBoundedSystem
 
 namespace AlgebraicGeometry.Space.DescentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
 
 /-- The limit of the system of a situation of Stacks 084R bounded by the cutoff, as an algebraic
 space, is isomorphic to the chosen limit. -/
@@ -220,3 +223,4 @@ theorem exists_isFiniteLocallyFreeOnSite_stage_model_of_isCutoffBoundedSystem {I
 end AlgebraicGeometry.Space.DescentSituation
 
 end
+end Stacks

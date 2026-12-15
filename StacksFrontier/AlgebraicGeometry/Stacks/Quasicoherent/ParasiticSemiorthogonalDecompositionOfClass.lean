@@ -59,14 +59,16 @@ In the namespace `AlgebraicGeometry.Stack.ParasiticQuotient`:
 * [Stacks Project, Tag 0H11](https://stacks.math.columbia.edu/tag/0H11)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Stack.FlatFppf.hasDerivedCategory_ambientModules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty DerivedCategory.KernelColocalization
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty DerivedCategory.KernelColocalization
 
 namespace AlgebraicGeometry.Stack.ParasiticQuotient
+open scoped _root_.AlgebraicGeometry
 
 universe u w t t'
 
@@ -78,7 +80,7 @@ attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget
   wEqualsLocallyBijective_fppf_addCommGrpCat hasSheafify_associatedTopology_ab
   wEqualsLocallyBijective_fppfTopology_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS) [HasDerivedCategory.{t} (fppfModules B S hS 𝒳)]
   (𝓛 : ObjectProperty (fppfModules B S hS 𝒳))
 
@@ -128,7 +130,7 @@ abbrev parasiticFreeToClass :
 
 section WeakSerre
 
-variable [𝓛.IsWeakSerreClass]
+variable [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝓛)]
 
 /-- The quotient is the Verdier quotient by the parasitic part of `D_𝓛(𝒪_𝒳)`. -/
 theorem quotientW_eq_trW : quotientW B S hS 𝒳 𝓛 = (parasiticIn B S hS 𝒳 𝓛).trW :=
@@ -165,7 +167,7 @@ lemma isZero_derivedModuleRestriction_iff (K : DerivedCategory (fppfModules B S 
       ∀ n : ℤ, parasitic B S hS 𝒳 ((DerivedCategory.homologyFunctor _ n).obj K) :=
   FlatFppf.isZero_derivedModuleRestriction_iff_forall_isParasitic B S hS 𝒳 K
 
-omit [𝓛.IsWeakSerreClass] in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝓛)] in
 include adj in
 /-- **Stacks 07BA** for `𝓛`, the orthogonality: `Hom(Lg_! g^* K, P') = 0` for `P'` in
 `D_{Parasitic ∩ 𝓛}(𝒪_𝒳)`. -/
@@ -203,7 +205,7 @@ admissible. -/
 theorem isLeftAdmissible_parasiticIn (hunit : IsIso adj.unit)
     (hshriek : ∀ K, DerivedCategoryB.derivedCategoryB 𝓛 K →
       DerivedCategoryB.derivedCategoryB 𝓛 (FlatFppf.parasiticFreePart B S hS 𝒳 Lsh K)) :
-    (parasiticIn B S hS 𝒳 𝓛).IsLeftAdmissible :=
+    (CategoryTheory.ObjectProperty.IsLeftAdmissible (parasiticIn B S hS 𝒳 𝓛)) :=
   isLeftAdmissible_interIn _ 𝓛 adj (isZero_derivedModuleRestriction_iff B S hS 𝒳) hunit hshriek
 
 /-- **Stacks 0H11** for `𝓛`, second assertion: the left orthogonal `𝒜` of the parasitic part is
@@ -211,7 +213,7 @@ right admissible in `D_𝓛(𝒪_𝒳)`, and the parasitic part is the right ort
 theorem isRightAdmissible_parasiticFreeIn (hunit : IsIso adj.unit)
     (hshriek : ∀ K, DerivedCategoryB.derivedCategoryB 𝓛 K →
       DerivedCategoryB.derivedCategoryB 𝓛 (FlatFppf.parasiticFreePart B S hS 𝒳 Lsh K)) :
-    (parasiticFreeIn B S hS 𝒳 𝓛).IsRightAdmissible ∧
+    (CategoryTheory.ObjectProperty.IsRightAdmissible (parasiticFreeIn B S hS 𝒳 𝓛)) ∧
       parasiticIn B S hS 𝒳 𝓛 = (parasiticFreeIn B S hS 𝒳 𝓛).rightOrthogonal :=
   isRightAdmissible_interLeftOrthogonalIn _ 𝓛 adj (isZero_derivedModuleRestriction_iff B S hS 𝒳)
     hunit hshriek
@@ -231,7 +233,7 @@ theorem isSaturated_parasiticFreeIn (hunit : IsIso adj.unit)
     (hshriek : ∀ K, DerivedCategoryB.derivedCategoryB 𝓛 K →
       DerivedCategoryB.derivedCategoryB 𝓛 (FlatFppf.parasiticFreePart B S hS 𝒳 Lsh K)) :
     (parasiticFreeIn B S hS 𝒳 𝓛).IsClosedUnderIsomorphisms ∧
-      (parasiticFreeIn B S hS 𝒳 𝓛).IsSaturated ∧
+      (CategoryTheory.ObjectProperty.IsSaturated (parasiticFreeIn B S hS 𝒳 𝓛)) ∧
       (parasiticFreeIn B S hS 𝒳 𝓛).IsTriangulated :=
   isSaturated_interLeftOrthogonalIn _ 𝓛 adj (isZero_derivedModuleRestriction_iff B S hS 𝒳) hunit
     hshriek
@@ -241,7 +243,7 @@ omit [HasDerivedCategory.{t'} (FlatFppf.flatFppfModules B S hS 𝒳)] in
 strictly full saturated triangulated subcategory. -/
 theorem isSaturated_parasiticFree :
     (parasiticFree B S hS 𝒳 𝓛).IsClosedUnderIsomorphisms ∧
-      (parasiticFree B S hS 𝒳 𝓛).IsSaturated ∧ (parasiticFree B S hS 𝒳 𝓛).IsTriangulated :=
+      (CategoryTheory.ObjectProperty.IsSaturated (parasiticFree B S hS 𝒳 𝓛)) ∧ (parasiticFree B S hS 𝒳 𝓛).IsTriangulated :=
   isSaturated_interLeftOrthogonal _ 𝓛
 
 /-- **Stacks 0H11** for `𝓛`, the identification inside `D(𝒳_{fppf}, 𝒪_𝒳)`: with `𝒜` presented
@@ -257,3 +259,5 @@ theorem isEquivalence_parasiticFreeToClass_comp (hunit : IsIso adj.unit)
 end WeakSerre
 
 end AlgebraicGeometry.Stack.ParasiticQuotient
+end
+end Stacks

@@ -81,6 +81,7 @@ scheme étale over it is locally Noetherian (Stacks 03E2), which is
 * [Stacks Project, Tag 03E2](https://stacks.math.columbia.edu/tag/03E2)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -88,15 +89,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
   (f : X ⟶ Y) (hf : IsFinitePresentation B S hS f.hom)
   (N : NumericalSituation.{u, v, u} B S hS (structureSheafQuotSituation f hf).toCoherentSituation)
 
@@ -143,7 +145,7 @@ by morphisms of schemes which are flat closed immersions.  This is the base chan
 @[stacks 0DPG "`Hilb^P_{X/B} ⟶ Hilb_{X/B}` is a flat closed immersion"]
 theorem relative_closedImmersion_flat_numericalHilbertSubfunctor_ι :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (numericalHilbertSubfunctor f hf N).ι :=
   relative_closedImmersion_flat_numericalHilbertCondition_of_isLocallyConstant f hf
@@ -156,7 +158,7 @@ theorem relative_openImmersion_closedImmersion_numericalHilbertSubfunctor_ι_of_
     [Finite N.I] :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} ⊓
-        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (numericalHilbertSubfunctor f hf N).ι :=
   relative_openImmersion_closedImmersion_numericalHilbertCondition_of_isLocallyConstant f hf
@@ -171,7 +173,7 @@ theorem relative_openImmersion_closedImmersion_numericalHilbertSubfunctor_ι_of_
     (hY : IsLocallyNoetherian B S hS Y.obj) :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} ⊓
-        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (numericalHilbertSubfunctor f hf N).ι :=
   relative_openImmersion_closedImmersion_numericalHilbertCondition_of_isOpenAndClosed f hf
@@ -216,10 +218,10 @@ closed immersion"]
 theorem relative_openImmersion_closedImmersion_hilbertPolynomialHilbertSubfunctor_ι :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} ⊓
-        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (hilbertPolynomialHilbertSubfunctor f hf L P).ι :=
-  MorphismProperty.relative_preimage_ι _
+  CategoryTheory.MorphismProperty.relative_preimage_ι _
     ((structureSheafQuotSituation f hf).relative_openImmersion_closedImmersion_quotCondition_ι
       (fun m h => @CoherentObject.hasHilbertPolynomial_of_coherentHom B S hS _ L hL P _ _ m h)
       (CoherentSituation.isOpenAndClosedCondition_hasHilbertPolynomial
@@ -231,3 +233,4 @@ end HilbertPolynomial
 end AlgebraicGeometry.Space
 
 end
+end Stacks

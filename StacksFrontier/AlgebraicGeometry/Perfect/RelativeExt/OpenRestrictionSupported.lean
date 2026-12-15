@@ -117,7 +117,7 @@ theorem isIso_derivedAdjunction_unit_app_of_supportedOn (Z : Set X) (hZ : IsClos
     isZero_derivedPullback_compl_of_supportedOn Z hZ M hM
   have hNV : IsZero ((Lstd (X.toRingedSpace.ofRestrict V.isOpenEmbedding)).obj
       ((Rstd j.toLRSHom.toShHom).obj ((Lstd j.toLRSHom.toShHom).obj M))) := by
-    refine IsZero.of_iso ?_ ((DerivedChow.derivedPushforwardRestrictIsoOfStandard
+    refine IsZero.of_iso ?_ ((AlgebraicGeometry.DerivedChow.derivedPushforwardRestrictIsoOfStandard
       j.toLRSHom.toShHom
       (U.toRingedSpace.ofRestrict
         (DerivedPushforwardOverOpen.preimageOpen j.toLRSHom.toShHom V).isOpenEmbedding)

@@ -69,6 +69,7 @@ functors along them (that injective sheaves of `𝒪_{X/S}`-modules, and injecti
 * [Stacks Project, Tag 07MW](https://stacks.math.columbia.edu/tag/07MW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -79,8 +80,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe w w' r v u
 
@@ -126,7 +127,7 @@ instance instHasSheafComposeForget₂ : (smallTopology S).HasSheafCompose
 Grothendieck abelian category at the universe `u + 1` of the objects of the site. -/
 instance instEnoughInjectivesBaseModuleSheaf : EnoughInjectives (BaseModuleSheaf S) :=
   have := isGrothendieckAbelian_moduleCat_of_univLE.{u, u + 1} Γ(S.S.scheme, ⊤)
-  Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u + 1, u + 2} (smallTopology S)
+  CategoryTheory.Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u + 1, u + 2} (smallTopology S)
     (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))
 
 /-- **The abelian sheaf underlying a sheaf of `A`-modules.** -/
@@ -325,3 +326,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

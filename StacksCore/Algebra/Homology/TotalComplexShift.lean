@@ -31,6 +31,7 @@ their naturality lemmas, attributed below.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Category Limits ComplexShape
 
 add_to_stacks 0FLG "the shift `[a, 0]`: `A^{p + a, q}` with the sign `(-1)^a` on `d₁`"
@@ -57,6 +58,7 @@ add_to_stacks 0G6A "point 1: the compatibility isomorphism is functorial"
   HomologicalComplex₂.totalShift₂Iso_hom_naturality
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {C : Type*} [Category* C] [Preadditive C]
   (K : HomologicalComplex₂ C (up ℤ) (up ℤ)) (x y : ℤ) [K.HasTotal (up ℤ)]
@@ -66,8 +68,8 @@ of Mathlib's `totalShift₁Iso a` on `A[0, b]` and `totalShift₂Iso b` on `A`. 
 `A^{p, q}` it is `(-1)^{pb}`, the tag's sign; see `ι_totalShift₁₂Iso_hom_f`. -/
 @[stacks 0FLG "the tag's `γ` for a general `[a, b]`, inverted to run in Mathlib's direction"]
 noncomputable def totalShift₁₂Iso :
-    ((shiftFunctor₂ C y ⋙ shiftFunctor₁ C x).obj K).total (up ℤ) ≅ (K.total (up ℤ))⟦x + y⟧ :=
-  ((shiftFunctor₂ C y).obj K).totalShift₁Iso x ≪≫
+    ((_root_.HomologicalComplex₂.shiftFunctor₂ C y ⋙ _root_.HomologicalComplex₂.shiftFunctor₁ C x).obj K).total (up ℤ) ≅ (K.total (up ℤ))⟦x + y⟧ :=
+  ((_root_.HomologicalComplex₂.shiftFunctor₂ C y).obj K).totalShift₁Iso x ≪≫
     (shiftFunctor (CochainComplex C ℤ) x).mapIso (K.totalShift₂Iso y) ≪≫
       ((shiftFunctorAdd' (CochainComplex C ℤ) y x (x + y) (add_comm y x)).app
         (K.total (up ℤ))).symm
@@ -77,17 +79,17 @@ the summand `A^{p + a, q + b}` of `A`, it is `(-1)^{(p + a) b}`. -/
 @[reassoc, stacks 0FLG "the sign of `γ⁻¹`: `(-1)^{pb}` on the summand `A^{p, q}` of `Tot(A)`"]
 lemma ι_totalShift₁₂Iso_hom_f (p q n : ℤ) (h : p + q = n) (p' : ℤ) (hp' : p' = p + x)
     (q' : ℤ) (hq' : q' = q + y) (n' : ℤ) (hn' : n' = n + (x + y)) :
-    ((shiftFunctor₂ C y ⋙ shiftFunctor₁ C x).obj K).ιTotal (up ℤ) p q n h ≫
-        (K.totalShift₁₂Iso x y).hom.f n =
-      (p' * y).negOnePow • (((shiftFunctor₂ C y).obj K).shiftFunctor₁XXIso p x p' hp' q).hom ≫
+    ((_root_.HomologicalComplex₂.shiftFunctor₂ C y ⋙ _root_.HomologicalComplex₂.shiftFunctor₁ C x).obj K).ιTotal (up ℤ) p q n h ≫
+        ((Stacks.HomologicalComplex₂.totalShift₁₂Iso K x y)).hom.f n =
+      (p' * y).negOnePow • (((_root_.HomologicalComplex₂.shiftFunctor₂ C y).obj K).shiftFunctor₁XXIso p x p' hp' q).hom ≫
         (K.shiftFunctor₂XXIso p' q y q' hq').hom ≫ K.ιTotal (up ℤ) p' q' n' (by dsimp; lia) ≫
           (CochainComplex.shiftFunctorObjXIso (K.total (up ℤ)) (x + y) n n' hn').inv := by
   subst hp' hq' hn'
   dsimp [totalShift₁₂Iso]
-  rw [ι_totalShift₁Iso_hom_f_assoc _ x p q n h _ rfl _ rfl]
+  rw [_root_.HomologicalComplex₂.ι_totalShift₁Iso_hom_f_assoc _ x p q n h _ rfl _ rfl]
   dsimp
   simp only [id_comp, comp_id]
-  rw [ι_totalShift₂Iso_hom_f_assoc _ y (p + x) q (n + x) (by lia) _ rfl (n + (x + y)) (by lia),
+  rw [_root_.HomologicalComplex₂.ι_totalShift₂Iso_hom_f_assoc _ y (p + x) q (n + x) (by lia) _ rfl (n + (x + y)) (by lia),
     CochainComplex.shiftFunctorAdd'_inv_app_f']
   dsimp
   simp only [id_comp, comp_id, Category.assoc, Iso.inv_hom_id, Linear.units_smul_comp]
@@ -100,13 +102,14 @@ lemma ι_totalShift₁₂Iso_inv_f (p q n : ℤ) (h : p + q = n) (p' : ℤ) (hp'
     (q' : ℤ) (hq' : q' = q + y) (n' : ℤ) (hn' : n' = n + (x + y)) :
     K.ιTotal (up ℤ) p' q' n' (by dsimp; lia) ≫
         (CochainComplex.shiftFunctorObjXIso (K.total (up ℤ)) (x + y) n n' hn').inv ≫
-          (K.totalShift₁₂Iso x y).inv.f n =
+          ((Stacks.HomologicalComplex₂.totalShift₁₂Iso K x y)).inv.f n =
       (p' * y).negOnePow • (K.shiftFunctor₂XXIso p' q y q' hq').inv ≫
-        (((shiftFunctor₂ C y).obj K).shiftFunctor₁XXIso p x p' hp' q).inv ≫
-          ((shiftFunctor₂ C y ⋙ shiftFunctor₁ C x).obj K).ιTotal (up ℤ) p q n h := by
-  rw [← cancel_mono ((K.totalShift₁₂Iso x y).hom.f n), Category.assoc, Category.assoc,
+        (((_root_.HomologicalComplex₂.shiftFunctor₂ C y).obj K).shiftFunctor₁XXIso p x p' hp' q).inv ≫
+          ((_root_.HomologicalComplex₂.shiftFunctor₂ C y ⋙ _root_.HomologicalComplex₂.shiftFunctor₁ C x).obj K).ιTotal (up ℤ) p q n h := by
+  rw [← cancel_mono (((Stacks.HomologicalComplex₂.totalShift₁₂Iso K x y)).hom.f n), Category.assoc, Category.assoc,
     ← HomologicalComplex.comp_f, Iso.inv_hom_id, HomologicalComplex.id_f, Linear.units_smul_comp,
     Category.assoc, Category.assoc, ι_totalShift₁₂Iso_hom_f K x y p q n h p' hp' q' hq' n' hn']
   simp [Linear.comp_units_smul, smul_smul]
 
 end HomologicalComplex₂
+end Stacks

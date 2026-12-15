@@ -84,7 +84,7 @@ source, for a morphism whose restriction to every connected component has pure r
 dimension. A connected component being nonempty, it is the unique such dimension. -/
 def flatComponentRelativeDimension
     (hrel : ∀ a : _root_.ConnectedComponents X,
-      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a) r)
+      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) r)
     (a : _root_.ConnectedComponents X) : ℕ :=
   (hrel a).choose
 
@@ -92,9 +92,9 @@ def flatComponentRelativeDimension
 `Stacks.Chow.flatComponentRelativeDimension`. -/
 theorem relativeDimension_flatComponentRelativeDimension
     (hrel : ∀ a : _root_.ConnectedComponents X,
-      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a) r)
+      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) r)
     (a : _root_.ConnectedComponents X) :
-    AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a)
+    AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a))
       (flatComponentRelativeDimension f hrel a) :=
   (hrel a).choose_spec
 
@@ -102,9 +102,9 @@ theorem relativeDimension_flatComponentRelativeDimension
 restriction there, whichever way it is given. -/
 theorem flatComponentRelativeDimension_eq
     (hrel : ∀ a : _root_.ConnectedComponents X,
-      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a) r)
+      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) r)
     (a : _root_.ConnectedComponents X) {r : ℕ}
-    (hr : AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a) r) :
+    (hr : AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) r) :
     flatComponentRelativeDimension f hrel a = r :=
   (relativeDimension_flatComponentRelativeDimension f hrel a).eq_of_nonempty hr
 
@@ -112,7 +112,7 @@ theorem flatComponentRelativeDimension_eq
 `Stacks.Chow.smoothComponentRelativeDimension`. -/
 theorem flatComponentRelativeDimension_eq_smoothComponentRelativeDimension [Smooth f]
     (hrel : ∀ a : _root_.ConnectedComponents X,
-      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a) r)
+      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) r)
     (a : _root_.ConnectedComponents X) :
     flatComponentRelativeDimension f hrel a = smoothComponentRelativeDimension f a :=
   flatComponentRelativeDimension_eq f hrel a
@@ -134,15 +134,15 @@ presentation (Stacks 01UK) and has Cohen–Macaulay fibres (Stacks 045R), and a 
 kind with connected source has pure relative dimension (Stacks 02NM). -/
 @[sga "4½ Th_finitude 2.2" "more general"]
 theorem exists_relativeDimension_resConnectedComponent_of_isLocalCompleteIntersection [Flat f]
-    [LocallyOfFiniteType f] (hlci : IsLocalCompleteIntersectionMorphism f)
+    [LocallyOfFiniteType f] (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f)
     (a : _root_.ConnectedComponents X) :
-    ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a) r := by
-  have hsyn : Syntomic (f.resConnectedComponent a) :=
-    syntomic_resLE (syntomic_of_flat_of_isLocalCompleteIntersectionMorphism ‹Flat f› hlci) _ _ _
-  have : Flat (f.resConnectedComponent a) := flat hsyn
-  have : LocallyOfFinitePresentation (f.resConnectedComponent a) :=
-    locallyOfFinitePresentation hsyn
-  exact exists_relativeDimension_of_preconnectedSpace _ (isCohenMacaulay_fiber_of_syntomic hsyn)
+    ∃ r : ℕ, AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) r := by
+  have hsyn : AlgebraicGeometry.Syntomic ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) :=
+    AlgebraicGeometry.syntomic_resLE (AlgebraicGeometry.syntomic_of_flat_of_isLocalCompleteIntersectionMorphism ‹Flat f› hlci) _ _ _
+  have : Flat ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) := AlgebraicGeometry.flat hsyn
+  have : LocallyOfFinitePresentation ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) :=
+    AlgebraicGeometry.locallyOfFinitePresentation hsyn
+  exact AlgebraicGeometry.exists_relativeDimension_of_preconnectedSpace _ (AlgebraicGeometry.isCohenMacaulay_fiber_of_syntomic hsyn)
 
 end LCI
 
@@ -161,12 +161,12 @@ class of Stacks 0B78 of the restriction `X_a ⟶ Y_{a'}` of `f`, placed in degre
 of Stacks 0B78 is discharged. -/
 def completedFlatPullback [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
     (hrel : ∀ a : _root_.ConnectedComponents X,
-      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a) r) :
+      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) r) :
     completedBivariantGroup C (gysinSystemOfInvertible C) sX sY f hf :=
   fun a ↦ DirectSum.of _ (-(flatComponentRelativeDimension f hrel a : ℤ))
-    (flatPullbackBivariantClassOfInvertible C ((X.connectedComponentOpens a).ι ≫ sX)
-        ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap a)).ι ≫ sY)
-        (f.resConnectedComponent a) (f.resConnectedComponent_comp_ι_comp hf a)
+    (flatPullbackBivariantClassOfInvertible C (((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap a))).ι ≫ sY)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf a)
         (flatComponentRelativeDimension f hrel a)
         (relativeDimension_flatComponentRelativeDimension f hrel a))
 
@@ -176,13 +176,13 @@ variable [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
 Stacks 0B78 of the restriction of `f`, placed in degree `-r_a`. -/
 theorem completedFlatPullback_apply
     (hrel : ∀ a : _root_.ConnectedComponents X,
-      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a) r)
+      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) r)
     (a : _root_.ConnectedComponents X) :
     completedFlatPullback C sX sY f hf hrel a =
       DirectSum.of _ (-(flatComponentRelativeDimension f hrel a : ℤ))
-        (flatPullbackBivariantClassOfInvertible C ((X.connectedComponentOpens a).ι ≫ sX)
-            ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap a)).ι ≫ sY)
-            (f.resConnectedComponent a) (f.resConnectedComponent_comp_ι_comp hf a)
+        (flatPullbackBivariantClassOfInvertible C (((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX)
+            (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap a))).ι ≫ sY)
+            ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf a)
             (flatComponentRelativeDimension f hrel a)
             (relativeDimension_flatComponentRelativeDimension f hrel a)) :=
   rfl
@@ -192,23 +192,23 @@ theorem completedFlatPullback_apply
 degree `-r`. -/
 theorem completedFlatPullback_apply_of_relativeDimension
     (hrel : ∀ a : _root_.ConnectedComponents X,
-      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a) r)
+      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) r)
     (a : _root_.ConnectedComponents X) (r : ℕ)
-    (hr : AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a) r) :
+    (hr : AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) r) :
     completedFlatPullback C sX sY f hf hrel a =
       DirectSum.of _ (-(r : ℤ))
-        (flatPullbackBivariantClassOfInvertible C ((X.connectedComponentOpens a).ι ≫ sX)
-            ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap a)).ι ≫ sY)
-            (f.resConnectedComponent a) (f.resConnectedComponent_comp_ι_comp hf a) r hr) := by
-  have key : ∀ (s : ℕ) (hs : AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a) s),
+        (flatPullbackBivariantClassOfInvertible C (((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX)
+            (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap a))).ι ≫ sY)
+            ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf a) r hr) := by
+  have key : ∀ (s : ℕ) (hs : AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) s),
       s = r → DirectSum.of _ (-(s : ℤ))
-        (flatPullbackBivariantClassOfInvertible C ((X.connectedComponentOpens a).ι ≫ sX)
-            ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap a)).ι ≫ sY)
-            (f.resConnectedComponent a) (f.resConnectedComponent_comp_ι_comp hf a) s hs) =
+        (flatPullbackBivariantClassOfInvertible C (((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX)
+            (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap a))).ι ≫ sY)
+            ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf a) s hs) =
       DirectSum.of _ (-(r : ℤ))
-        (flatPullbackBivariantClassOfInvertible C ((X.connectedComponentOpens a).ι ≫ sX)
-            ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap a)).ι ≫ sY)
-            (f.resConnectedComponent a) (f.resConnectedComponent_comp_ι_comp hf a) r hr) := by
+        (flatPullbackBivariantClassOfInvertible C (((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX)
+            (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap a))).ι ≫ sY)
+            ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf a) r hr) := by
     rintro s hs rfl
     rfl
   exact key _ _ (flatComponentRelativeDimension_eq f hrel a hr)
@@ -217,7 +217,7 @@ theorem completedFlatPullback_apply_of_relativeDimension
 proved. -/
 theorem completedFlatPullback_congr
     (hrel hrel' : ∀ a : _root_.ConnectedComponents X,
-      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a) r) :
+      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) r) :
     completedFlatPullback C sX sY f hf hrel = completedFlatPullback C sX sY f hf hrel' :=
   rfl
 
@@ -225,7 +225,7 @@ theorem completedFlatPullback_congr
 `Stacks.Chow.completedFlatPullbackOfSmooth`. -/
 theorem completedFlatPullbackOfSmooth_eq_completedFlatPullback [Smooth f]
     (hrel : ∀ a : _root_.ConnectedComponents X,
-      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a) r) :
+      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) r) :
     completedFlatPullbackOfSmooth C sX sY f hf = completedFlatPullback C sX sY f hf hrel := by
   funext a
   rw [completedFlatPullback_apply_of_relativeDimension C sX sY f hf hrel a _
@@ -236,7 +236,7 @@ theorem completedFlatPullbackOfSmooth_eq_completedFlatPullback [Smooth f]
 `Stacks.Chow.completedFlatPullback` of a flat local complete intersection morphism (Stacks 069F),
 whose relative dimension is constant on every connected component of its source by
 `Stacks.Chow.exists_relativeDimension_resConnectedComponent_of_isLocalCompleteIntersection`. -/
-def completedFlatPullbackOfFlatLCI (hlci : IsLocalCompleteIntersectionMorphism f) :
+def completedFlatPullbackOfFlatLCI (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     completedBivariantGroup C (gysinSystemOfInvertible C) sX sY f hf :=
   completedFlatPullback C sX sY f hf
     (exists_relativeDimension_resConnectedComponent_of_isLocalCompleteIntersection f hlci)
@@ -244,14 +244,14 @@ def completedFlatPullbackOfFlatLCI (hlci : IsLocalCompleteIntersectionMorphism f
 /-- On a connected component `X_a` on which the flat local complete intersection morphism `f`
 has relative dimension `r`, the class `f^*` is the class of Stacks 0B78 of the restriction of
 `f`, placed in degree `-r`. -/
-theorem completedFlatPullbackOfFlatLCI_apply (hlci : IsLocalCompleteIntersectionMorphism f)
+theorem completedFlatPullbackOfFlatLCI_apply (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f)
     (a : _root_.ConnectedComponents X) (r : ℕ)
-    (hr : AlgebraicGeometry.RelativeDimension (f.resConnectedComponent a) r) :
+    (hr : AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) r) :
     completedFlatPullbackOfFlatLCI C sX sY f hf hlci a =
       DirectSum.of _ (-(r : ℤ))
-        (flatPullbackBivariantClassOfInvertible C ((X.connectedComponentOpens a).ι ≫ sX)
-            ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap a)).ι ≫ sY)
-            (f.resConnectedComponent a) (f.resConnectedComponent_comp_ι_comp hf a) r hr) :=
+        (flatPullbackBivariantClassOfInvertible C (((AlgebraicGeometry.Scheme.connectedComponentOpens X a)).ι ≫ sX)
+            (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap a))).ι ≫ sY)
+            ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf a) r hr) :=
   completedFlatPullback_apply_of_relativeDimension C sX sY f hf _ a r hr
 
 end Class

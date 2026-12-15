@@ -57,9 +57,11 @@ and not `rfl`.
 * [Stacks Project, Tag 01CK](https://stacks.math.columbia.edu/tag/01CK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 /-! ### The canonical map from the tensor algebra -/
 
@@ -91,6 +93,7 @@ end ExteriorAlgebra
 /-! ### The quotient map in a fixed degree -/
 
 namespace TensorAlgebra
+open scoped _root_.TensorAlgebra
 
 variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 
@@ -100,7 +103,7 @@ generator, and the map carries one range onto the other. -/
 theorem map_gradedPiece_eq_exteriorPower (k : ℕ) :
     Submodule.map (ExteriorAlgebra.algHom R M).toLinearMap (gradedPiece R k M) = ⋀[R]^k M := by
   have h1 : Submodule.map (ExteriorAlgebra.algHom R M).toLinearMap
-      (LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M)) =
+      (LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M)) =
       LinearMap.range (ExteriorAlgebra.ι R : M →ₗ[R] ExteriorAlgebra R M) := by
     rw [← ExteriorAlgebra.algHom_comp_ι R M, LinearMap.range_comp]
   rw [gradedPiece, Submodule.map_pow, h1, ExteriorAlgebra.exteriorPower]
@@ -137,6 +140,7 @@ end TensorAlgebra
 /-! ### Base change -/
 
 namespace ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 section BaseChange
 
@@ -169,3 +173,4 @@ end BaseChange
 end ExteriorAlgebra
 
 end
+end Stacks

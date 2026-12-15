@@ -45,7 +45,7 @@ instance search.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry AlgebraicGeometry.SheafOfModules PresheafOfModules
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SheafOfModules PresheafOfModules
 
 universe u
 

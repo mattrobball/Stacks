@@ -30,6 +30,7 @@ the model by `AlgebraicGeometry.RingedSite.Mixed.isZero_homology_derivedSheafHom
 * [Stacks Project, Tag 0E50](https://stacks.math.columbia.edu/tag/0E50)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -41,7 +42,7 @@ attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocally
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -82,7 +83,7 @@ theorem isZero_homology_modelSheafHom_of_injectiveAmplitude
             (tilde.functor R).mapDerivedCategory.obj L)))) := by
   let := HasDerivedCategory.standard (ModuleCat.{u} R)
   let : HasDerivedCategory (Spec R).Modules := HasDerivedCategory.standard _
-  let := HasDerivedCategory.standard (Mod R E hX)
+  let := HasDerivedCategory.standard (AffineEtaleDuality.Mod R E hX)
   let := HasDerivedCategory.standard (SheafOfModules.{u + 1} (O R E hX))
   let := HasDerivedCategory.standard (SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (modelSite E (Spec R) hX).O))
@@ -104,9 +105,9 @@ theorem isZero_homology_modelSheafHom_of_injectiveAmplitude
       ((sourceFunctor R E hX).obj (op K, L))) := by
     refine (((Up R E hX).map_isZero ((epsStar R E hX).map_isZero
       ((tilde.functor R).map_isZero h₀))).of_iso ?_)
-    exact ((Up R E hX).mapDerivedCategoryHomologyIso j).app _ ≪≫
-      (Up R E hX).mapIso (((epsStar R E hX).mapDerivedCategoryHomologyIso j).app _ ≪≫
-        (epsStar R E hX).mapIso (((tilde.functor R).mapDerivedCategoryHomologyIso j).app _))
+    exact ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Up R E hX) j)).app _ ≪≫
+      (Up R E hX).mapIso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (epsStar R E hX) j)).app _ ≪≫
+        (epsStar R E hX).mapIso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (tilde.functor R) j)).app _))
   have htgt : IsZero ((DerivedCategory.homologyFunctor _ j).obj
       ((targetFunctor R E hX).obj (op K, L))) :=
     hsrc.of_iso ((DerivedCategory.homologyFunctor _ j).mapIso
@@ -152,3 +153,5 @@ theorem isZero_homology_modelSheafHom_of_injectiveAmplitude
       ((RingedSite.stdSheafHom (modelSite E (Spec R) hX)).obj _).mapIso ι₂))
 
 end AlgebraicGeometry.SmallEtale
+end
+end Stacks

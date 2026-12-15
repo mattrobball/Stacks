@@ -96,15 +96,17 @@ is `|Y|` again.
 * [Stacks Project, Tag 06FJ](https://stacks.math.columbia.edu/tag/06FJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The point space of the stack of an algebraic space -/
 
@@ -225,7 +227,7 @@ theorem exists_isOpenSubspace_property_eq_essImage
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (Y : OpenSubstack (algebraicSpaceStack.{u, w} B S hS F hF)) :
     ∃ (V : Subfunctor F) (hV : Space.IsOpenSubspace B S hS V),
-      Y.property = (CatFiberedInGroupoids.homFunctor
+      Y.property = (CategoryTheory.CatFiberedInGroupoids.homFunctor
           (algebraicSpaceStackMap.{u, w} B S hS hV.1 hF V.ι).hom).essImage ∧
         Y.pointSet B S hS =
           spacePointMap B S hS F (algebraicSpaceStack.{u, w} B S hS F hF).val
@@ -251,3 +253,4 @@ theorem exists_isOpenSubspace_property_eq_essImage
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

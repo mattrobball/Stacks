@@ -71,15 +71,17 @@ Both categories are brought down:
 * [Stacks Project, Tag 0DPJ](https://stacks.math.columbia.edu/tag/0DPJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **`𝒮_Y` is an algebraic stack**, with no hypothesis: the Yoneda lemma identifies it over the
 site with the category of elements of the algebraic space `Y`
@@ -167,3 +169,4 @@ theorem hasPropertyOnSomeSmoothDiagram_isLocallyOfFinitePresentation_picardToBas
 end AlgebraicGeometry.Space
 
 end
+end Stacks

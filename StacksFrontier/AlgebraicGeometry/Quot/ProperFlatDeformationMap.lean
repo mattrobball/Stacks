@@ -31,19 +31,21 @@ the map of ideals it induces. This is the functoriality of the deformation class
 * [Stacks Project, Tag 0D1K](https://stacks.math.columbia.edu/tag/0D1K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.AlgebraExtension Deformation.Artin
+open _root_.CategoryTheory Deformation Deformation.AlgebraExtension Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {y₀ : CartesianProperFlatSpaces B S hS}
   {hy₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj y₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (_root_.Algebra.algebraMap Λ k)) ≫ iΛ)}
   {x x' : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion)
     y₀ hy₀}
   (φ : DeformationMorphism iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion)
@@ -71,19 +73,19 @@ theorem deformationMorphismSpaceMap_comp_structureMap :
 `σ : k ⟶ A` pulls back along a morphism of deformations over `ρ : A ⟶ A'` to the retraction
 attached to `ρ ∘ σ`. -/
 theorem map_arrow_comp_baseRetraction (σ : k →+* x.algebra)
-    (hσ : σ.comp (algebraMap Λ k) = algebraMap Λ x.algebra) (σ' : k →+* x'.algebra)
-    (hσ' : σ'.comp (algebraMap Λ k) = algebraMap Λ x'.algebra)
+    (hσ : σ.comp (_root_.Algebra.algebraMap Λ k) = _root_.Algebra.algebraMap Λ x.algebra) (σ' : k →+* x'.algebra)
+    (hσ' : σ'.comp (_root_.Algebra.algebraMap Λ k) = _root_.Algebra.algebraMap Λ x'.algebra)
     (hρ : φ.ringHom.hom.toRingHom.comp σ = σ') :
     (cartesianProperFlatProjection B S hS).map φ.arrow ≫
         baseRetraction (cartesianProperFlatProjection B S hS) x σ hσ =
       baseRetraction (cartesianProperFlatProjection B S hS) x' σ' hσ' := by
   have key : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).map φ.arrow ≫
       eqToHom x.base = eqToHom x'.base ≫
-        Over.homMk (V := Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ x.algebra)) ≫ iΛ))
-          (Spec.map (CommRingCat.ofHom φ.ringHom.hom.toRingHom)) (by
-            change Spec.map _ ≫ Spec.map _ ≫ iΛ = Spec.map _ ≫ iΛ
-            rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-            exact congrArg (fun f => Spec.map (CommRingCat.ofHom f) ≫ iΛ)
+        Over.homMk (V := Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (_root_.Algebra.algebraMap Λ x.algebra)) ≫ iΛ))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.ringHom.hom.toRingHom)) (by
+            change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ ≫ iΛ = AlgebraicGeometry.Spec.map _ ≫ iΛ
+            rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
+            exact congrArg (fun f => AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) ≫ iΛ)
               φ.ringHom.hom.comp_algebraMap) := by
     ext1
     have hb := φ.arrow_base
@@ -98,7 +100,7 @@ theorem map_arrow_comp_baseRetraction (σ : k →+* x.algebra)
   refine (congrArg (· ≫ _) key).trans ?_
   ext1
   simp only [Over.comp_left, Over.homMk_left, Category.assoc]
-  rw [← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, hρ]
+  rw [← AlgebraicGeometry.Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, hρ]
 
 /-- Retracted structure maps along a morphism of deformations, for compatible retractions. -/
 theorem deformationMorphismSpaceMap_comp_retractedStructureMap
@@ -306,3 +308,4 @@ end Tangent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -43,14 +43,16 @@ the lift of a module, are the lifts of those at `u`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The free presheaf of modules of rank one over the structure presheaf is the structure presheaf
 with its sections lifted to the same universe. -/
@@ -96,8 +98,9 @@ theorem isCartesianAlongFlatAffines_unit :
 end AlgebraicGeometry.FibredSite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 section ModuleUniverse
@@ -108,7 +111,7 @@ attribute [local instance] enoughInjectives_fppfModules
 vanishes**, at module universe `u`. -/
 theorem isZero_rightDerived_evaluation_unit_of_isAffineOver {x : 𝒳.val.val.obj}
     (hx : IsAffineOver B S hS (𝒳.val.val.p.obj x)) (i : ℕ) (hi : 0 < i) :
-    IsZero (((SheafOfModules.evaluation.{u} (FibredSite.ringStructureSheafCore B S hS
+    IsZero (((_root_.SheafOfModules.evaluation.{u} (FibredSite.ringStructureSheafCore B S hS
       𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf) (op x)).rightDerived i).obj
         (SheafOfModules.unit _)) := by
   let : IsGrothendieckAbelian.{u}
@@ -137,11 +140,11 @@ attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
 
 /-- Sections over an object commute with the universe lift of modules from `u` to `u + 1`. -/
 def evaluationModuleULiftIso (x : 𝒳.val.val.obj) :
-    SheafOfModules.evaluation.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
+    _root_.SheafOfModules.evaluation.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids .fppf) (op x) ⋙ ModuleCat.uliftFunctor.{u + 1} _ ≅
       Stacks.SheafOfModules.moduleULift.{u + 1, u} (FibredSite.ringStructureSheafCore B S hS
           𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf) ⋙
-        SheafOfModules.evaluation.{u + 1} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
+        _root_.SheafOfModules.evaluation.{u + 1} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
           𝒳.val.isFiberedInGroupoids .fppf) (op x) :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
 
@@ -151,9 +154,9 @@ objects, and commutes with sections over `x`. -/
 def rightDerivedEvaluationModuleULiftIso (x : 𝒳.val.val.obj) (i : ℕ)
     (F : fppfModules B S hS 𝒳) :
     (ModuleCat.uliftFunctor.{u + 1} _).obj
-        (((SheafOfModules.evaluation.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
+        (((_root_.SheafOfModules.evaluation.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
           𝒳.val.isFiberedInGroupoids .fppf) (op x)).rightDerived i).obj F) ≅
-      ((SheafOfModules.evaluation.{u + 1} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
+      ((_root_.SheafOfModules.evaluation.{u + 1} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
           𝒳.val.isFiberedInGroupoids .fppf) (op x)).rightDerived i).obj
         ((Stacks.SheafOfModules.moduleULift.{u + 1, u} (FibredSite.ringStructureSheafCore B S hS
           𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf)).obj F) :=
@@ -166,9 +169,9 @@ def rightDerivedEvaluationModuleULiftIso (x : 𝒳.val.val.obj) (i : ℕ)
   haveI : (ModuleCat.uliftFunctor.{u + 1} ((FibredSite.ringStructureSheafCore B S hS
       𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf).obj.obj (op x))).PreservesHomology :=
     Functor.preservesHomologyOfExact _
-  ((Functor.rightDerivedCompIso _ (ModuleCat.uliftFunctor.{u + 1} _) i).app F).symm ≪≫
-    (Functor.rightDerivedIsoOfNatIso (evaluationModuleULiftIso B S hS 𝒳 x) i).app F ≪≫
-    Functor.rightDerivedCompIsoOfPreservesInjectiveObjects
+  ((CategoryTheory.Functor.rightDerivedCompIso _ (ModuleCat.uliftFunctor.{u + 1} _) i).app F).symm ≪≫
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso (evaluationModuleULiftIso B S hS 𝒳 x) i).app F ≪≫
+    CategoryTheory.Functor.rightDerivedCompIsoOfPreservesInjectiveObjects
       (Stacks.SheafOfModules.moduleULift.{u + 1, u} _) _ F i
 
 /-- **The higher cohomology of the structure sheaf over an object lying over an affine scheme
@@ -178,7 +181,7 @@ sheaf with its sections raised to `u + 1` and the cohomology is computed among t
 at module universe `u + 1`. -/
 theorem isZero_rightDerived_evaluation_uliftUnit_of_isAffineOver {x : 𝒳.val.val.obj}
     (hx : IsAffineOver B S hS (𝒳.val.val.p.obj x)) (i : ℕ) (hi : 0 < i) :
-    IsZero (((SheafOfModules.evaluation.{u + 1} (FibredSite.ringStructureSheafCore B S hS
+    IsZero (((_root_.SheafOfModules.evaluation.{u + 1} (FibredSite.ringStructureSheafCore B S hS
       𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf) (op x)).rightDerived i).obj
         (Stacks.SheafOfModules.uliftUnit.{u + 1} _)) :=
   IsZero.of_iso (Functor.map_isZero _
@@ -188,3 +191,4 @@ theorem isZero_rightDerived_evaluation_uliftUnit_of_isAffineOver {x : 𝒳.val.v
 end ModuleUniverseSucc
 
 end AlgebraicGeometry.Stack
+end Stacks

@@ -34,37 +34,39 @@ Nothing here carries a Stacks attribute: this is a general fact about fibre prod
 source states none of it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Limits.ChosenPullback
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Limits.ChosenPullback
 
 universe v u
 
-variable {C : Type u} [Category.{v} C] {X Y V : C} (f : X ⟶ Y) (g : V ⟶ Y)
-  (P : ChosenPullback f g) (XX : ChosenPullback f f) (Z : ChosenPullback XX.p g)
+variable {C : Type u} [CategoryTheory.Category.{v} C] {X Y V : C} (f : X ⟶ Y) (g : V ⟶ Y)
+  (P : CategoryTheory.Limits.ChosenPullback f g) (XX : CategoryTheory.Limits.ChosenPullback f f) (Z : CategoryTheory.Limits.ChosenPullback XX.p g)
 
 /-- **The self fibre product of a base change is the base change of the self fibre product.**
 A chosen fibre product of `XX.p : X ×_Y X ⟶ Y` with `g : V ⟶ Y` is a chosen fibre product of
 the base change `P.p₂ : X ×_Y V ⟶ V` of `f` along `g` with itself. -/
-noncomputable def baseChangedSelf : ChosenPullback P.p₂ P.p₂ := by
+noncomputable def baseChangedSelf : CategoryTheory.Limits.ChosenPullback P.p₂ P.p₂ := by
   let a : Z.pullback ⟶ P.pullback := P.isPullback.lift
-    (Z.p₁ ≫ XX.p₁) Z.p₂ (by rw [Category.assoc, XX.hp₁, Z.condition])
+    (Z.p₁ ≫ XX.p₁) Z.p₂ (by rw [CategoryTheory.Category.assoc, XX.hp₁, Z.condition])
   let b : Z.pullback ⟶ P.pullback := P.isPullback.lift
-    (Z.p₁ ≫ XX.p₂) Z.p₂ (by rw [Category.assoc, XX.hp₂, Z.condition])
+    (Z.p₁ ≫ XX.p₂) Z.p₂ (by rw [CategoryTheory.Category.assoc, XX.hp₂, Z.condition])
   have hab : a ≫ P.p₂ = b ≫ P.p₂ :=
     (P.isPullback.lift_snd _ _ _).trans (P.isPullback.lift_snd _ _ _).symm
   refine { pullback := Z.pullback, p₁ := a, p₂ := b, condition := hab, isLimit := ?_ }
-  refine PullbackCone.IsLimit.mk hab ?_ ?_ ?_ ?_
+  refine CategoryTheory.Limits.PullbackCone.IsLimit.mk hab ?_ ?_ ?_ ?_
   · intro s
     let c : s.pt ⟶ XX.pullback := XX.isPullback.lift
       (s.fst ≫ P.p₁) (s.snd ≫ P.p₁) (by
-        simp only [Category.assoc, P.condition]
-        simpa only [Category.assoc] using s.condition =≫ g)
+        simp only [CategoryTheory.Category.assoc, P.condition]
+        simpa only [CategoryTheory.Category.assoc] using s.condition =≫ g)
     exact Z.isPullback.lift c (s.fst ≫ P.p₂) (by
       calc
-        c ≫ XX.p = (c ≫ XX.p₁) ≫ f := by rw [← XX.hp₁, Category.assoc]
+        c ≫ XX.p = (c ≫ XX.p₁) ≫ f := by rw [← XX.hp₁, CategoryTheory.Category.assoc]
         _ = (s.fst ≫ P.p₁) ≫ f := by rw [XX.isPullback.lift_fst]
-        _ = (s.fst ≫ P.p₂) ≫ g := by rw [Category.assoc, P.condition, Category.assoc])
+        _ = (s.fst ≫ P.p₂) ≫ g := by rw [CategoryTheory.Category.assoc, P.condition, CategoryTheory.Category.assoc])
   · intro s
     apply P.hom_ext <;> simp [a]
   · intro s
@@ -98,3 +100,4 @@ theorem baseChangedSelf_p₂_fst :
 end CategoryTheory.Limits.ChosenPullback
 
 end
+end Stacks

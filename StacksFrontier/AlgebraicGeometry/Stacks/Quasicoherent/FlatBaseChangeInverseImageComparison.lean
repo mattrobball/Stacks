@@ -22,13 +22,15 @@ the flat base change property of the inverse image by another route; these state
 the sheaf-level comparisons of this file consume.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w v' w' m
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type*} [Category C] {D : Type*} [Category D] {F : C ⥤ D}
   {R : Dᵒᵖ ⥤ RingCat.{u}} {S : Cᵒᵖ ⥤ RingCat.{u}}
@@ -45,16 +47,16 @@ structure sheaves to the other spelling.  The two morphisms being transposed are
 to agree on sections, which is all a comparison map built by other means is known to satisfy. -/
 theorem isIso_homEquiv_symm_iff_of_pushforward_eq {φ ψ : S ⟶ F.op ⋙ R} (hφψ : φ = ψ)
     {L₁ L₂ : PresheafOfModules.{m} S ⥤ PresheafOfModules.{m} R}
-    (adj₁ : L₁ ⊣ pushforward.{m} φ) (adj₂ : L₂ ⊣ pushforward.{m} ψ)
+    (adj₁ : L₁ ⊣ _root_.PresheafOfModules.pushforward.{m} φ) (adj₂ : L₂ ⊣ _root_.PresheafOfModules.pushforward.{m} ψ)
     {M : PresheafOfModules.{m} S} {N : PresheafOfModules.{m} R}
-    (w : M ⟶ (pushforward.{m} φ).obj N) (w' : M ⟶ (pushforward.{m} ψ).obj N)
+    (w : M ⟶ (_root_.PresheafOfModules.pushforward.{m} φ).obj N) (w' : M ⟶ (_root_.PresheafOfModules.pushforward.{m} ψ).obj N)
     (hw : ∀ (X : Cᵒᵖ) (t : M.obj X), w.app X t = w'.app X t) :
     IsIso ((adj₁.homEquiv M N).symm w) ↔ IsIso ((adj₂.homEquiv M N).symm w') := by
   subst hφψ
   obtain rfl : w = w' := by
     refine PresheafOfModules.hom_ext fun X => ?_
     exact ModuleCat.hom_ext (LinearMap.ext (hw X))
-  exact Adjunction.isIso_homEquiv_symm_iff_of_rightAdjointEq adj₁ adj₂ w
+  exact CategoryTheory.Adjunction.isIso_homEquiv_symm_iff_of_rightAdjointEq adj₁ adj₂ w
 
 end PresheafOfModules
 
@@ -64,12 +66,12 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
-  (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴)
-  (hp : (f ⋙ q).IsFiberedInGroupoids)
+  (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q)))
   (G : PresheafOfModules.{m} (ringStructureSheafCore B S hS q hq (etaleTopology B)
     (etaleTopology_le_topology B)).obj)
   (hG : Presheaf.IsSheaf (associatedTopology B S hS q (etaleTopology B)) G.presheaf)
-  (hf : (f ⋙ q).IsFibredOneMorphism q f)
+  (hf : (CategoryTheory.Functor.IsFibredOneMorphism (f ⋙ q) q f))
 
 /-- **Stacks 075D, part (4), for the direct-image comparison of a presheaf of modules.** On
 sections over a small étale object, the comparison of **Stacks 06W2** for the inverse image
@@ -161,7 +163,7 @@ theorem isIso_homEquiv_symm_restrictModulePushforwardComparison_inverseImage
   set u := restrictModulePushforwardComparison B E h S hS (f ⋙ q) hp φ (etaleTopology B)
     (etaleTopology_le_topology B)
     ((modulePresheafPullback.{u, v, w, v', w', m} B S hS q hq f hp).obj G) with hu
-  refine (Adjunction.isIso_homEquiv_symm_iff_of_isoSquare adjZ eX eX' u
+  refine (CategoryTheory.Adjunction.isIso_homEquiv_symm_iff_of_isoSquare adjZ eX eX' u
     (eX.inv ≫ u ≫ (PresheafOfModules.pushforward.{m}
       (F := smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS (f ⋙ q) φ))
       (smallEtaleStructureComparison B E h S hS (f ⋙ q) hp φ (etaleTopology B)
@@ -186,3 +188,4 @@ theorem isIso_homEquiv_symm_restrictModulePushforwardComparison_inverseImage
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

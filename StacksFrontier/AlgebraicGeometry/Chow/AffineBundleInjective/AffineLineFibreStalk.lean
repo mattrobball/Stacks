@@ -215,7 +215,7 @@ def fibrePolynomialEval (ζ : Spec (CommRingCat.of (Polynomial A))) :
     Polynomial ((Spec A).residueField (specPolynomialBase ζ)) →+*
       (Spec (CommRingCat.of (Polynomial A))).residueField ζ :=
   eval₂RingHom ((Spec.map (CommRingCat.ofHom (C : A →+* Polynomial A))).residueFieldMap ζ).hom
-    (specEval ζ X)
+    (specEval ζ _root_.Polynomial.X)
 
 /-- Evaluating the image in `κ(f ζ)[T]` of a polynomial over `A` is taking its value at `ζ`. -/
 theorem fibrePolynomialEval_mapRingHom (ζ : Spec (CommRingCat.of (Polynomial A)))

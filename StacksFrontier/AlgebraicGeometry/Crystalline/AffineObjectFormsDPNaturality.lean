@@ -73,9 +73,10 @@ nothing is assumed of the morphism `k`.
 * [Stacks Project, Lemma 60.21.1, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -123,24 +124,24 @@ divided power differential `d b` to `d (k b)` — by `...affineCrysDifferentials
 them.  **No tag attribute is placed.** -/
 theorem affineCrysDifferentialsMapₛₗ_eq :
     affineCrysDifferentialsMapₛₗ S k (V := ⊤) le_rfl le_rfl =
-      @_root_.Crystalline.mapDifferentialsOfDPMorphismₛₗ (Γ(S.S.scheme, ⊤) : Type u)
+      @mapDifferentialsOfDPMorphismₛₗ (Γ(S.S.scheme, ⊤) : Type u)
         (Γ(B.thickening.target.scheme, ⊤) : Type u) _ _ (crysTopAlgebra S B) _
         (crysDividedPowers S B) (Γ(A.thickening.target.scheme, ⊤) : Type u) _
         (crysTopAlgebra S A) _ (crysDividedPowers S A)
         (crysSectionsRestrictionAlgHom S k) (k.targetHom.compatible ⊤) := by
   refine LinearMap.ext fun x ↦ DFunLike.congr_fun
-    (@_root_.Crystalline.differentials_hom_ext (Γ(S.S.scheme, ⊤) : Type u)
+    (@differentials_hom_ext (Γ(S.S.scheme, ⊤) : Type u)
       (Γ(B.thickening.target.scheme, ⊤) : Type u) _ _ (crysTopAlgebra S B) _
       (crysDividedPowers S B) (Γ(A.thickening.target.scheme, ⊤) : Type u) _ _ _ _
       k.targetHom.hom.appTop.hom
       (affineCrysDifferentialsMapₛₗ S k (V := ⊤) le_rfl le_rfl).toAddMonoidHom
-      (@_root_.Crystalline.mapDifferentialsOfDPMorphismₛₗ (Γ(S.S.scheme, ⊤) : Type u)
+      (@mapDifferentialsOfDPMorphismₛₗ (Γ(S.S.scheme, ⊤) : Type u)
         (Γ(B.thickening.target.scheme, ⊤) : Type u) _ _ (crysTopAlgebra S B) _
         (crysDividedPowers S B) (Γ(A.thickening.target.scheme, ⊤) : Type u) _
         (crysTopAlgebra S A) _ (crysDividedPowers S A)
         (crysSectionsRestrictionAlgHom S k) (k.targetHom.compatible ⊤)).toAddMonoidHom
       (fun b y ↦ (affineCrysDifferentialsMapₛₗ S k (V := ⊤) le_rfl le_rfl).map_smul' b y)
-      (fun b y ↦ (@_root_.Crystalline.mapDifferentialsOfDPMorphismₛₗ
+      (fun b y ↦ (@mapDifferentialsOfDPMorphismₛₗ
         (Γ(S.S.scheme, ⊤) : Type u) (Γ(B.thickening.target.scheme, ⊤) : Type u) _ _
         (crysTopAlgebra S B) _ (crysDividedPowers S B)
         (Γ(A.thickening.target.scheme, ⊤) : Type u) _ (crysTopAlgebra S A) _
@@ -148,7 +149,7 @@ theorem affineCrysDifferentialsMapₛₗ_eq :
         (k.targetHom.compatible ⊤)).map_smul' b y)
       fun b ↦ ?_) x
   exact (affineCrysDifferentialsMap_dpd S k (V := ⊤) le_rfl le_rfl b).trans
-    (@_root_.Crystalline.mapDifferentialsOfDPMorphism_d (Γ(S.S.scheme, ⊤) : Type u)
+    (@mapDifferentialsOfDPMorphism_d (Γ(S.S.scheme, ⊤) : Type u)
       (Γ(B.thickening.target.scheme, ⊤) : Type u) _ _ (crysTopAlgebra S B) _
       (crysDividedPowers S B) (Γ(A.thickening.target.scheme, ⊤) : Type u) _
       (crysTopAlgebra S A) _ (crysDividedPowers S A) (crysSectionsRestrictionAlgHom S k)
@@ -172,7 +173,7 @@ theorem affineCrysDifferentialFormsIso_naturality_dp
     (z : ((crysDifferentialForms S i).obj (op B) : Type u)) :
     affineCrysDifferentialFormsIso S A (V := ⊤) le_rfl hV i
         ((crysDifferentialForms S i).map k.op z) =
-      @_root_.Crystalline.mapDifferentialFormsOfDPMorphism (Γ(S.S.scheme, ⊤) : Type u)
+      @mapDifferentialFormsOfDPMorphism (Γ(S.S.scheme, ⊤) : Type u)
         (Γ(B.thickening.target.scheme, ⊤) : Type u) _ _ (crysTopAlgebra S B) _
         (crysDividedPowers S B) (Γ(A.thickening.target.scheme, ⊤) : Type u) _
         (crysTopAlgebra S A) _ (crysDividedPowers S A)
@@ -188,3 +189,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

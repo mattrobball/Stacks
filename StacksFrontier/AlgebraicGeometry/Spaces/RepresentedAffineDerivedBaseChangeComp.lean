@@ -39,17 +39,19 @@ the spelling in which the derived pullback of algebraic spaces is formed.
   base change isomorphisms compose around the square up to the same unit.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -60,7 +62,7 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 attribute [local instance] additive_extendScalars_representedAffineRingHom
   additive_pullbackModules_representedSpaceMap
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The additive structure of `𝒪_X`-modules, the instance with which the homotopy categories of
 degreewise pullback are formed. -/
@@ -70,8 +72,8 @@ local instance (priority := 6000) preadditive_smallEtaleModules (X : AlgebraicSp
 
 section Edge
 
-variable {U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
+variable {U' U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
 
 /-- **The affine base change isomorphism is induced by the underived one**: after the comparison
 of derived extension of scalars, it is the comparison of the derived pullback followed by the
@@ -110,7 +112,7 @@ theorem representedAffineRingHom_comp (a : T'' ⟶ T') (b : T' ⟶ T) :
     (representedAffineCommRingCatHom B S hS (a ≫ b)).hom =
       (representedAffineCommRingCatHom B S hS a).hom.comp
         (representedAffineCommRingCatHom B S hS b).hom := by
-  simp only [representedAffineCommRingCatHom, Functor.map_comp, Scheme.Hom.comp_appTop,
+  simp only [representedAffineCommRingCatHom, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop,
     CommRingCat.hom_comp]
 
 end Composition
@@ -138,7 +140,7 @@ instance additive_smallEtaleModulePullbackFamily (X Y : AlgebraicSpaces B S hS) 
     (smallEtaleModulePullbackFamily B S hS X Y f).Additive :=
   pullbackModules_smallEtale_additive f
 
-variable (W : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+variable (W : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
 
 /-- The associated module `M ↦ M^~`, in the ringed-topos spelling. -/
 def representedAffineToposAssociated :
@@ -182,8 +184,8 @@ end Topos
 
 section ToposEdge
 
-variable {U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
+variable {U' U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
 
 /-- `g^*(M^~) ≅ (R' ⊗_R M)^~`, in the ringed-topos spelling. -/
 def representedAffineToposPullbackIso :
@@ -233,7 +235,7 @@ theorem representedAffineToposDerivedBaseChangeIso_hom_app_comparison
   rw [representedAffineHomotopyPullbackIso_hom_eq] at h
   exact h
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
 /-- Derived extension of scalars followed by `Φ_{R'}` is a left derived functor, in the
 ringed-topos spelling. -/
 theorem isLeftDerivedFunctor_representedAffineToposDerivedExtension_comp :
@@ -269,23 +271,23 @@ end ToposSquare
 
 section Square
 
-variable {U V U' V' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+variable {U V U' V' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
   (f₀ : U ⟶ V) (g₀ : V' ⟶ V) (f₀' : U' ⟶ V') (g₀' : U' ⟶ U) (w₀ : g₀' ≫ f₀ = f₀' ≫ g₀)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')] in
 include w₀ in
 theorem representedSpaceMap_square :
     representedSpaceMap B S hS g₀' ≫ representedSpaceMap B S hS f₀ =
       representedSpaceMap B S hS f₀' ≫ representedSpaceMap B S hS g₀ := by
   rw [representedSpaceMap_comp, w₀, ← representedSpaceMap_comp]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')] in
 include w₀ in
 theorem representedAffineRingHom_square :
     (representedAffineCommRingCatHom B S hS g₀').hom.comp
@@ -348,7 +350,7 @@ def representedAffinePathRight :
       (representedAffineCommRingCatHom B S hS (f₀' ≫ g₀)).hom
       (representedAffineRingHom_square B S hS f₀ g₀ f₀' g₀' w₀))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')] in
 theorem isIso_representedAffinePathRight :
     IsIso (representedAffinePathRight B S hS f₀ g₀ f₀' g₀' w₀) :=
   have : IsIso (RingTheory.TorIndependence.extendScalarsCompInvOfEq.{u, u, u, u}
@@ -643,3 +645,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

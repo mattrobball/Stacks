@@ -77,7 +77,7 @@ a completion comparison, and only its flat half appears here.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite StacksDraft.DerivedHom
+open CategoryTheory Opposite _root_.Stacks.StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -97,24 +97,24 @@ variable {A S : Type u} [CommRing A] [CommRing S] [Algebra A S]
 bifunctor at `ω`, so this is `Dualizing.modelHomNatIsoDerivedHomAdjunctionOverRing` whiskered
 into the first slot. It is the step that lets a flat base-change statement proved for the
 second spelling be read as a statement about the first. -/
-def derivedHomIntoFunctorNatIso (ω : DerivedCategory (ModuleCat.{u} A)) :
-    derivedHomIntoFunctor ω ≅ dualizingDerivedHomFunctor.{u, u} A ω :=
-  Functor.isoWhiskerLeft _ (modelHomNatIsoDerivedHomAdjunctionOverRing A)
+def _root_.Stacks.Dualizing.derivedHomIntoFunctorNatIso (ω : DerivedCategory (ModuleCat.{u} A)) :
+    Stacks.Dualizing.derivedHomIntoFunctor ω ≅ Stacks.Dualizing.dualizingDerivedHomFunctor.{u, u} A ω :=
+  Functor.isoWhiskerLeft _ (Stacks.Dualizing.modelHomNatIsoDerivedHomAdjunctionOverRing A)
 
 /-- **Flat derived extension of scalars of a module in degree zero, naturally in the module.**
 `Dualizing.totalDerivedExtensionScalarsSingleIsoOfFlat` is the component of this at one module;
 both are the chosen derived functor's agreement with the degreewise one followed by the
 degreewise one's compatibility with the degree-zero embedding, and that agreement
 (`Dualizing.totalDerivedExtensionScalarsIsoOfFlat`) is already an isomorphism of functors. -/
-def totalDerivedExtensionScalarsSingleNatIsoOfFlat (hf : (algebraMap A S).Flat) :
+def _root_.Stacks.Dualizing.totalDerivedExtensionScalarsSingleNatIsoOfFlat (hf : (algebraMap A S).Flat) :
     DerivedCategory.singleFunctor (ModuleCat.{u} A) 0 ⋙
-        (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           (algebraMap A S)).functor ≅
       ModuleCat.extendScalars.{u, u, u} (algebraMap A S) ⋙
         DerivedCategory.singleFunctor (ModuleCat.{u} S) 0 :=
-  letI := (preservesFiniteLimits_extendScalars_of_flat (algebraMap A S) hf).1
-  letI := (preservesFiniteLimits_extendScalars_of_flat (algebraMap A S) hf).2
-  Functor.isoWhiskerLeft _ (totalDerivedExtensionScalarsIsoOfFlat (algebraMap A S) hf) ≪≫
+  letI := (Stacks.Dualizing.preservesFiniteLimits_extendScalars_of_flat (algebraMap A S) hf).1
+  letI := (Stacks.Dualizing.preservesFiniteLimits_extendScalars_of_flat (algebraMap A S) hf).2
+  Functor.isoWhiskerLeft _ (Stacks.Dualizing.totalDerivedExtensionScalarsIsoOfFlat (algebraMap A S) hf) ≪≫
     (ModuleCat.extendScalars.{u, u, u} (algebraMap A S)).mapDerivedCategorySingleFunctor 0
 
 section AbstractLeftDerived
@@ -123,16 +123,16 @@ section AbstractLeftDerived
 the degreewise one, as an isomorphism of functors. This is
 `CategoryTheory.Functor.leftDerivedUnique` at the chosen construction, named because both
 comparisons below are transported along it. -/
-def leftDerivedExtensionScalarsIso
+def _root_.Stacks.Dualizing.leftDerivedExtensionScalarsIso
     (F : DerivedCategory (ModuleCat.{u} A) ⥤ DerivedCategory (ModuleCat.{u} S))
     (comparison : DerivedCategory.Q ⋙ F ⟶
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A S)).mapHomologicalComplex
         (ComplexShape.up ℤ) ⋙ DerivedCategory.Q)
     [F.IsLeftDerivedFunctor comparison
       (HomologicalComplex.quasiIso (ModuleCat.{u} A) (ComplexShape.up ℤ))] :
-    F ≅ (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+    F ≅ (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
       (algebraMap A S)).functor :=
-  let D := CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+  let D := Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
     (algebraMap A S)
   let cmpD : DerivedCategory.Q ⋙ D.functor ⟶
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A S)).mapHomologicalComplex
@@ -144,7 +144,7 @@ def leftDerivedExtensionScalarsIso
 
 /-- **A left derived extension of scalars along a flat map carries a module in degree zero to
 its base change in degree zero, naturally in the module.** -/
-def leftDerivedExtensionScalarsSingleNatIso
+def _root_.Stacks.Dualizing.leftDerivedExtensionScalarsSingleNatIso
     (F : DerivedCategory (ModuleCat.{u} A) ⥤ DerivedCategory (ModuleCat.{u} S))
     (comparison : DerivedCategory.Q ⋙ F ⟶
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A S)).mapHomologicalComplex
@@ -155,14 +155,14 @@ def leftDerivedExtensionScalarsSingleNatIso
     DerivedCategory.singleFunctor (ModuleCat.{u} A) 0 ⋙ F ≅
       ModuleCat.extendScalars.{u, u, u} (algebraMap A S) ⋙
         DerivedCategory.singleFunctor (ModuleCat.{u} S) 0 :=
-  Functor.isoWhiskerLeft _ (leftDerivedExtensionScalarsIso F comparison) ≪≫
-    totalDerivedExtensionScalarsSingleNatIsoOfFlat hf
+  Functor.isoWhiskerLeft _ (Stacks.Dualizing.leftDerivedExtensionScalarsIso F comparison) ≪≫
+    Stacks.Dualizing.totalDerivedExtensionScalarsSingleNatIsoOfFlat hf
 
 /-- **A left derived extension of scalars along a flat map commutes with cohomology, naturally
 in the derived object.** This is
 `CochainComplex.DerivedTensor.derivedExtensionScalarsHomologyIso` transported to an arbitrary
 left derived functor of the degreewise extension. -/
-def leftDerivedExtensionScalarsHomologyNatIso
+def _root_.Stacks.Dualizing.leftDerivedExtensionScalarsHomologyNatIso
     (F : DerivedCategory (ModuleCat.{u} A) ⥤ DerivedCategory (ModuleCat.{u} S))
     (comparison : DerivedCategory.Q ⋙ F ⟶
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A S)).mapHomologicalComplex
@@ -173,8 +173,8 @@ def leftDerivedExtensionScalarsHomologyNatIso
     F ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} S) i ≅
       DerivedCategory.homologyFunctor (ModuleCat.{u} A) i ⋙
         ModuleCat.extendScalars.{u, u, u} (algebraMap A S) :=
-  Functor.isoWhiskerRight (leftDerivedExtensionScalarsIso F comparison) _ ≪≫
-    CochainComplex.DerivedTensor.derivedExtensionScalarsHomologyIso.{u, u, u}
+  Functor.isoWhiskerRight (Stacks.Dualizing.leftDerivedExtensionScalarsIso F comparison) _ ≪≫
+    Stacks.CochainComplex.DerivedTensor.derivedExtensionScalarsHomologyIso.{u, u, u}
       (algebraMap A S) hf i
 
 /-- **Flat base change of derived Hom into a fixed object, as a morphism of functors.**
@@ -183,7 +183,7 @@ bifunctors on `D(A)ᵒᵖ × D(A)`; here the second slot is frozen at `ω`, the 
 base-change map at `(X, ω)` and the naturality square being
 `Stacks.DerivedHom.ExtensionOfScalars.derivedHomBaseChange_naturality` with the identity of `ω`
 in the covariant variable. -/
-def dualizingDerivedHomFunctorBaseChange
+def _root_.Stacks.Dualizing.dualizingDerivedHomFunctorBaseChange
     (F : DerivedCategory (ModuleCat.{u} A) ⥤ DerivedCategory (ModuleCat.{u} S))
     (comparison : DerivedCategory.Q ⋙ F ⟶
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A S)).mapHomologicalComplex
@@ -191,8 +191,8 @@ def dualizingDerivedHomFunctorBaseChange
     [F.IsLeftDerivedFunctor comparison
       (HomologicalComplex.quasiIso (ModuleCat.{u} A) (ComplexShape.up ℤ))]
     (ω : DerivedCategory (ModuleCat.{u} A)) :
-    dualizingDerivedHomFunctor.{u, u} A ω ⋙ F ⟶
-      F.op ⋙ dualizingDerivedHomFunctor.{u, u} S (F.obj ω) where
+    Stacks.Dualizing.dualizingDerivedHomFunctor.{u, u} A ω ⋙ F ⟶
+      F.op ⋙ Stacks.Dualizing.dualizingDerivedHomFunctor.{u, u} S (F.obj ω) where
   app X := Stacks.DerivedHom.ExtensionOfScalars.derivedHomBaseChange.{u, u, u}
     (algebraMap A S) F comparison X.unop ω
   naturality X Y g := by

@@ -54,6 +54,7 @@ cohomology of a quasi-coherent module vanishes,
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_pushforwardGlobalSectionsAb
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -61,7 +62,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 
 noncomputable section
@@ -69,8 +70,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Stacks 073H -/
 
@@ -130,7 +132,7 @@ of Stacks 03DW on the affine scheme `W ×_Y X`). -/
 theorem isZero_rightDerived_modulePushforward_of_isAffineHom_of_isQuasicoherentOnSite {X Y :
     AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (n : ℕ) (hn : 0 < n) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     IsZero (((modulePushforward B S hS f).rightDerived n).obj F) := by
@@ -157,7 +159,7 @@ Stacks 073H,
 `isZero_rightDerived_modulePushforward_of_isAffineHom_of_isQuasicoherentOnSite`. -/
 theorem chartwiseIsZeroHigherDirectImage_of_isAffineHom {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom) (hrep : yoneda.relativelyRepresentable f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (n : ℕ) (hn : 0 < n) :
     ChartwiseIsZeroHigherDirectImage B S hS f hrep F n :=
   (isZero_rightDerived_modulePushforward_iff_chartwise B S hS f hrep F n).1
@@ -176,9 +178,9 @@ abelian groups); both forgetful functors are exact, so the right derived functor
 sections are those of evaluation at the identity chart, which vanish on a quasi-coherent module
 by `AlgebraicGeometry.Space.isZero_rightDerived_evaluation_of_isAffineChart` (Stacks 03DW). -/
 theorem isZero_rightDerived_globalSectionsFunctor_of_isAffine (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (M : Modules.{u, u} B S hS (schemeSpace T).obj (schemeSpace T).property)
-    (hM : M.IsQuasicoherentOnSite) (n : ℕ) (hn : 0 < n) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (n : ℕ) (hn : 0 < n) :
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS (schemeSpace T).obj
         (schemeSpace T).property).O)).rightDerived n).obj M) := by
@@ -187,19 +189,19 @@ theorem isZero_rightDerived_globalSectionsFunctor_of_isAffine (T : BigFppfOver B
   let X : (SmallEtale B S hS (schemeSpace T).obj)ᵒᵖ := Opposite.op (idEtaleChart B S hS T)
   have hX : IsInitial X := (isTerminalIdEtaleChart B S hS T).op
   let e := globalSectionsFunctorForgetIsoEvaluation.{u + 1, u, u, u} O X hX
-  have : (SheafOfModules.evaluation O X).Additive := ⟨fun {_ _ _ _} => rfl⟩
-  have h0 : IsZero (((SheafOfModules.evaluation O X).rightDerived n).obj M) :=
+  have : (_root_.SheafOfModules.evaluation O X).Additive := ⟨fun {_ _ _ _} => rfl⟩
+  have h0 : IsZero (((_root_.SheafOfModules.evaluation O X).rightDerived n).obj M) :=
     isZero_rightDerived_evaluation_of_isAffineChart B S hS _ _ M hM (idEtaleChart B S hS T) hT n
       hn
   have h1 : IsZero ((forget₂ (ModuleCat.{u + 1} ↥(GlobalSectionRing O)) AddCommGrpCat.{u + 1}).obj
       (((globalSectionsFunctor.{u + 1, u, u, u} O).rightDerived n).obj M)) :=
     IsZero.of_iso (Functor.map_isZero (forget₂ (ModuleCat.{u} (O.obj.obj X)) AddCommGrpCat.{u} ⋙
         AddCommGrpCat.uliftFunctor.{u + 1, u}) h0)
-      (((Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u} O)
+      (((CategoryTheory.Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u} O)
           (forget₂ (ModuleCat.{u + 1} ↥(GlobalSectionRing O)) AddCommGrpCat.{u + 1}) n).app M).symm
               ≪≫
         (ModuleSheafCohomology.rightDerivedIso e n).app M ≪≫
-          (Functor.rightDerivedCompIso (SheafOfModules.evaluation O X)
+          (CategoryTheory.Functor.rightDerivedCompIso (_root_.SheafOfModules.evaluation O X)
             (forget₂ (ModuleCat.{u} (O.obj.obj X)) AddCommGrpCat.{u} ⋙
               AddCommGrpCat.uliftFunctor.{u + 1, u}) n).app M)
   rw [ModuleCat.isZero_iff_subsingleton]
@@ -231,7 +233,7 @@ exact, and the Leray collapse
 whose two hypotheses are discharged by Stacks 073H and Stacks 072Z, identifies the derived
 functors of `Γ(Y, f_* −)` with the cohomology of `f_*𝓕`. -/
 def cohomologyIsoOfIsAffineHom (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) (i : ℕ) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := hasInjectiveResolutions_modules B S hS Y.obj Y.property
     (forget₂ _ AddCommGrpCat.{u + 1}).obj (((globalSectionsFunctor.{u + 1, u, u, u}
@@ -244,12 +246,12 @@ def cohomologyIsoOfIsAffineHom (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
   have := hasInjectiveResolutions_modules B S hS X.obj X.property
   have := hasInjectiveResolutions_modules B S hS Y.obj Y.property
   have := modulePushforward_additive B S hS f
-  ((Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u}
+  ((CategoryTheory.Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
       (forget₂ _ AddCommGrpCat.{u + 1}) i).app F).symm ≪≫
-    ((Functor.rightDerivedIsoOfNatIso (globalSectionsModulePushforwardIso B S hS f).symm i).app
+    ((CategoryTheory.Functor.rightDerivedIsoOfNatIso (globalSectionsModulePushforwardIso B S hS f).symm i).app
       F) ≪≫
-    (Functor.rightDerivedCompIso (modulePushforward B S hS f ⋙ globalSectionsFunctor.{u + 1, u, u,
+    (CategoryTheory.Functor.rightDerivedCompIso (modulePushforward B S hS f ⋙ globalSectionsFunctor.{u + 1, u, u,
       u} (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
       (forget₂ _ AddCommGrpCat.{u + 1}) i).app F ≪≫
     (forget₂ _ AddCommGrpCat.{u + 1}).mapIso
@@ -264,3 +266,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

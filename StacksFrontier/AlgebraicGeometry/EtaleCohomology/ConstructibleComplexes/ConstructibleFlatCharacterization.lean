@@ -122,9 +122,9 @@ universe u r d
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
-  SheafOfModules.hasSheafify_commRingCat
-  SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  AlgebraicGeometry.SheafOfModules.hasSheafify_commRingCat
+  AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_commRingCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
   Stacks.hasSheafCompose_forget₂_commRingCat
   AlgebraicGeometry.RingedSite.sliceHasSheafify
@@ -132,14 +132,14 @@ attribute [local instance] HasDerivedCategory.standard
   AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
   AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
-  [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+  [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{max (u + 1) r} Λ)]
   [HasColimitsOfSize.{u, u} (ModuleCat.{max (u + 1) r} Λ)]
 
@@ -154,15 +154,15 @@ of `Λ`-modules defines, `AlgebraicGeometry.moduleSheafOverConstantCoefficientsF
 `AlgebraicGeometry.isFlatModuleStalk_of_flat_etaleModuleStalk` it is equally the flatness of all
 the étale stalks as `Λ`-modules. -/
 public def IsRepresentedByFlatConstructibleComplex
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ))) : Prop :=
-  ∃ (F : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+  ∃ (F : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ)) ℤ) (a b : ℤ),
     F.IsStrictlyGE a ∧ F.IsStrictlyLE b ∧
-      (∀ i : ℤ, IsConstructibleModuleSheaf B X Λ (F.X i)) ∧
+      (∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ (F.X i)) ∧
       (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1, max (u + 1) r,
-        max (u + 1) r} (O := (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O)
-        ((moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r, r} B X Λ).obj (F.X i))) ∧
+        max (u + 1) r} (O := (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O)
+        ((AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r, r} B X Λ).obj (F.X i))) ∧
       Nonempty (DerivedCategory.Q.obj F ≅ K)
 
 /-- **The chapter's stratumwise constructible flat condition implies condition (2) of Tag
@@ -179,14 +179,14 @@ flat module over such a ring being projective, and is not proved: the resolution
 supplies terms of the stronger kind, and the cokernel the truncation of Tag 03TT introduces is
 only known to satisfy the weaker one. -/
 public theorem isRepresentedByFlatConstructibleComplex_of_isRepresentedByConstructibleFlatComplex
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ)))
     (hK : IsRepresentedByConstructibleFlatComplex.{u, max (u + 1) r, r} B X Λ K) :
     IsRepresentedByFlatConstructibleComplex.{u, r} B X Λ K := by
   obtain ⟨C, a, b, hGE, hLE, hC, ⟨e⟩⟩ := hK
   exact ⟨C, a, b, hGE, hLE,
-    fun i => isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hC i),
-    fun i => isFlat_moduleSheafOverConstantCoefficients_of_isConstructibleFlatModuleSheaf B X Λ
+    fun i => AlgebraicGeometry.isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hC i),
+    fun i => AlgebraicGeometry.isFlat_moduleSheafOverConstantCoefficients_of_isConstructibleFlatModuleSheaf B X Λ
       (C.X i) (hC i), ⟨e⟩⟩
 
 /-! ### The direction (2) ⟹ (1) -/
@@ -198,48 +198,48 @@ omit [HasColimitsOfSize.{u, u} (ModuleCat.{max (u + 1) r} Λ)] in
 represented by a finite complex of constructible flat sheaves of `Λ`-modules has constructible
 cohomology sheaves. Only the constructibility of the terms is used. -/
 public theorem isConstructible_of_isRepresentedByFlatConstructibleComplex
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ)))
     (hK : IsRepresentedByFlatConstructibleComplex.{u, r} B X Λ K) :
     IsConstructible B X Λ K := by
   obtain ⟨F, -, -, -, -, hcon, -, ⟨e⟩⟩ := hK
   exact isConstructible_of_forall_isConstructibleModuleSheaf B X Λ
-    (isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ) F hcon K e
+    (AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ) F hcon K e
 
 /-! ### The slice instance context for locally finite Tor dimension -/
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-    (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ))]
-  [hSliceDerived : ∀ U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U))]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+    (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ))]
+  [hSliceDerived : ∀ U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U))]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
     max (u + 1) r}
-    (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).Additive]
+    (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
     max (u + 1) r}
-    (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-      (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)) ℤ),
+    (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).obj M).Additive]
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+      (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
         max (u + 1) r}
-        (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O) (ComplexShape.up ℤ)]
-  [∀ U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
+        (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O) (ComplexShape.up ℤ)]
+  [∀ U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
       max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).Additive]
-  [∀ (U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C) M,
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).Additive]
+  [∀ (U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
       max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).obj M).Additive]
-  [∀ (U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C)
-    (K L : CochainComplex (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U)) ℤ),
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).obj M).Additive]
+  [∀ (U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C)
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
         max (u + 1) r}
-        ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O)
+        ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O)
       (ComplexShape.up ℤ)]
 
 attribute [local instance 2000] Stacks.SheafOfModules.DerivedTensorProduct.sliceDerived
@@ -250,18 +250,18 @@ attribute [local instance] Stacks.SheafOfModules.DerivedTensorProduct.sliceTenso
   Stacks.SheafOfModules.DerivedTensorProduct.sliceHasMapBifunctor
 
 omit [IsNoetherianRing Λ]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-      (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+      (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
         max (u + 1) r}
-        (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O) (ComplexShape.up ℤ)]
+        (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O) (ComplexShape.up ℤ)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
     max (u + 1) r}
-    (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).Additive]
+    (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
     max (u + 1) r}
-    (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).obj M).Additive] in
+    (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).obj M).Additive] in
 /-- **Tag 03TT, the Tor-dimension half of the direction (2) ⟹ (1).** The image over the constant
 coefficient ringed site of an object represented by a finite complex of constructible flat
 sheaves of `Λ`-modules has locally finite Tor dimension.
@@ -271,20 +271,20 @@ Flatness of a term is flatness of all its étale stalks, by
 `Stacks.EtaleCohomology.locallyHasFiniteTorDimension_of_flat_etaleModuleStalk` reads on every
 slice. -/
 public theorem locallyHasFiniteTorDimension_of_isRepresentedByFlatConstructibleComplex
-    (T : ∀ U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
+    (T : ∀ U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
       Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, max (u + 1) r, d}
-        ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U))
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+        ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U))
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ)))
     (hK : IsRepresentedByFlatConstructibleComplex.{u, r} B X Λ K) :
     Stacks.SheafOfModules.DerivedTensorProduct.LocallyHasFiniteTorDimension
-      (X := constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ) T
-      ((moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
+      (X := AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ) T
+      ((AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
         r} B X Λ).mapDerivedCategory.obj K) := by
   obtain ⟨F, a, b, hGE, hLE, -, hflat, ⟨e⟩⟩ := hK
   exact locallyHasFiniteTorDimension_of_flat_etaleModuleStalk.{u, max (u + 1) r, r, d}
     B X Λ T F a b hGE hLE
-    (etaleModuleStalk_flat_of_isFlat_terms B X Λ F hflat) K e
+    (AlgebraicGeometry.etaleModuleStalk_flat_of_isFlat_terms B X Λ F hflat) K e
 
 /-! ### The direction (1) ⟹ (2) and the Tor-amplitude refinement -/
 
@@ -292,132 +292,132 @@ public theorem locallyHasFiniteTorDimension_of_isRepresentedByFlatConstructibleC
 `Λ`-modules on the small étale site. The change of coefficients is exact, so this is the complex
 Tag 08G0 is applied to. -/
 public abbrev overConstantCoefficientsComplex
-    (L : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+    (L : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ)) ℤ) :
-    CochainComplex (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-      (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)) ℤ :=
-  ((moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r, r} B X Λ).mapHomologicalComplex
+    CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+      (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)) ℤ :=
+  ((AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r, r} B X Λ).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj L
 
-omit [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
+omit [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{max (u + 1) r} Λ)]
   [HasColimitsOfSize.{u, u} (ModuleCat.{max (u + 1) r} Λ)]
   [IsNoetherianRing Λ]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-    (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ))]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+    (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ))]
   hSliceDerived
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-      (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+      (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
         max (u + 1) r}
-        (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O) (ComplexShape.up ℤ)]
-  [∀ (U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C)
-    (K L : CochainComplex (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U)) ℤ),
+        (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O) (ComplexShape.up ℤ)]
+  [∀ (U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C)
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
         max (u + 1) r}
-        ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O)
+        ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O)
       (ComplexShape.up ℤ)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
     max (u + 1) r}
-    (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).Additive]
+    (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
     max (u + 1) r}
-    (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).obj M).Additive]
-  [∀ U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
+    (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).obj M).Additive]
+  [∀ U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
       max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).Additive]
-  [∀ (U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C) M,
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).Additive]
+  [∀ (U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
       max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).obj M).Additive] in
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).obj M).Additive] in
 /-- The image over the constant coefficient ring sheaf of a complex of constructible flat sheaves
 of `Λ`-modules which vanishes above `b` vanishes above `b`: the change of coefficients is
 additive. -/
 public theorem overConstantCoefficientsComplex_isStrictlyLE
-    (L : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+    (L : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ)) ℤ) (b : ℤ) (hLE : L.IsStrictlyLE b) :
     (overConstantCoefficientsComplex.{u, r} B X Λ L).IsStrictlyLE b := by
   have := hLE
   rw [CochainComplex.isStrictlyLE_iff]
   exact fun i hi =>
-    Functor.map_isZero (moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r, r} B X Λ)
+    Functor.map_isZero (AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r, r} B X Λ)
       (L.isZero_of_isStrictlyLE b i hi)
 
-omit [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
+omit [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
   [IsNoetherianRing Λ]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-    (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ))]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+    (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ))]
   hSliceDerived
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-      (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+      (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
         max (u + 1) r}
-        (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O) (ComplexShape.up ℤ)]
-  [∀ (U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C)
-    (K L : CochainComplex (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U)) ℤ),
+        (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O) (ComplexShape.up ℤ)]
+  [∀ (U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C)
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
         max (u + 1) r}
-        ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O)
+        ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O)
       (ComplexShape.up ℤ)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
     max (u + 1) r}
-    (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).Additive]
+    (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
     max (u + 1) r}
-    (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).obj M).Additive]
-  [∀ U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
+    (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).obj M).Additive]
+  [∀ U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
       max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).Additive]
-  [∀ (U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C) M,
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).Additive]
+  [∀ (U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
       max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).obj M).Additive] in
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).obj M).Additive] in
 /-- The terms of the image over the constant coefficient ring sheaf of a complex of constructible
 flat sheaves of `Λ`-modules are flat, by
 `AlgebraicGeometry.isFlat_moduleSheafOverConstantCoefficients_of_isConstructibleFlatModuleSheaf`
 degreewise. -/
 public theorem isFlat_overConstantCoefficientsComplex_X
-    (L : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+    (L : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ)) ℤ)
-    (hLterm : ∀ i : ℤ, IsConstructibleFlatModuleSheaf B X Λ (L.X i)) (i : ℤ) :
+    (hLterm : ∀ i : ℤ, AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ (L.X i)) (i : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1, max (u + 1) r, max (u + 1) r}
-      (O := (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O)
+      (O := (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O)
       ((overConstantCoefficientsComplex.{u, r} B X Λ L).X i) :=
-  isFlat_moduleSheafOverConstantCoefficients_of_isConstructibleFlatModuleSheaf B X Λ
+  AlgebraicGeometry.isFlat_moduleSheafOverConstantCoefficients_of_isConstructibleFlatModuleSheaf B X Λ
     (L.X i) (hLterm i)
 
 variable [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
 
 omit hSliceDerived
-  [∀ U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
+  [∀ U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
       max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).Additive]
-  [∀ (U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C) M,
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).Additive]
+  [∀ (U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
       max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).obj M).Additive]
-  [∀ (U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C)
-    (K L : CochainComplex (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U)) ℤ),
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).obj M).Additive]
+  [∀ (U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C)
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
         max (u + 1) r}
-        ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O)
+        ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O)
       (ComplexShape.up ℤ)] in
 /-- **Tag 03TT, the Tor-amplitude refinement.** If `K` has constructible cohomology sheaves and
 its image over the constant coefficient ringed site has Tor amplitude in `[a, b]`, then `K` is
@@ -432,24 +432,24 @@ above `b`. The image of `L` is a bounded above complex of flat modules represent
 `Stacks.EtaleCohomology.exists_flatConstructibleRepresentative_of_isFlat_cokernel` truncates. -/
 public theorem exists_flatConstructibleRepresentative_of_hasTorAmplitude
     (T₀ : Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, max (u + 1) r, d}
-      (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ))
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+      (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ))
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ)))
     (hK : IsConstructible B X Λ K) (a b : ℤ) (hab : a ≤ b)
     (hamp : Stacks.SheafOfModules.DerivedTensorProduct.HasTorAmplitude T₀
-      ((moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
+      ((AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
         r} B X Λ).mapDerivedCategory.obj K) a b) :
-    ∃ F : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+    ∃ F : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) r} Λ)) ℤ,
       F.IsStrictlyGE a ∧ F.IsStrictlyLE b ∧
-      (∀ i : ℤ, IsConstructibleModuleSheaf B X Λ (F.X i)) ∧
+      (∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ (F.X i)) ∧
       (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1, max (u + 1) r,
-        max (u + 1) r} (O := (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O)
-        ((moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r, r} B X Λ).obj (F.X i))) ∧
+        max (u + 1) r} (O := (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O)
+        ((AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r, r} B X Λ).obj (F.X i))) ∧
       Nonempty (DerivedCategory.Q.obj F ≅ K) := by
   have hvanish : ∀ n : ℤ, n < a ∨ b < n →
       IsZero ((DerivedCategory.homologyFunctor
-        (Sheaf (SmallEtale.topology B X.obj X.property)
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) r} Λ)) n).obj K) := fun n hn =>
     isZero_homology_of_isZero_homology_moduleSheafOverConstantCoefficients.{u, max (u + 1) r, r, d}
       B X Λ K n
@@ -464,29 +464,29 @@ public theorem exists_flatConstructibleRepresentative_of_hasTorAmplitude
   have hMamp : Stacks.SheafOfModules.DerivedTensorProduct.HasTorAmplitude T₀
       (DerivedCategory.Q.obj (overConstantCoefficientsComplex.{u, r} B X Λ L)) a b :=
     Stacks.SheafOfModules.DerivedTensorProduct.HasTorAmplitude.of_iso
-      (((moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
+      (((AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
         r} B X Λ).mapDerivedCategoryFactors.{_, d, _, _, _, _}.app L).symm ≪≫
-        (moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
+        (AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
           r} B X Λ).mapDerivedCategory.mapIso e).symm hamp
   exact exists_flatConstructibleRepresentative_of_isFlat_cokernel.{u, max (u + 1) r, r} B X Λ
-    (isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ) K a b L hLE hLterm hab e hGE
+    (AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ) K a b L hLE hLterm hab e hGE
     (Stacks.SheafOfModules.DerivedTensorProduct.isFlat_cokernel_of_hasTorAmplitude T₀
       (overConstantCoefficientsComplex.{u, r} B X Λ L) a b
       ⟨b, overConstantCoefficientsComplex_isStrictlyLE.{u, r} B X Λ L b hLE⟩
       (isFlat_overConstantCoefficientsComplex_X.{u, r} B X Λ L hLterm) hMamp)
 
-omit [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-      (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)) ℤ),
+omit [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+      (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
         max (u + 1) r}
-        (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O) (ComplexShape.up ℤ)]
+        (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O) (ComplexShape.up ℤ)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
     max (u + 1) r}
-    (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).Additive]
+    (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
     max (u + 1) r}
-    (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).obj M).Additive] in
+    (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).obj M).Additive] in
 /-- **Tag 03TT, the direction (1) ⟹ (2).** An object of `D(X_étale, Λ)` with constructible
 cohomology sheaves whose image over the constant coefficient ringed site has locally finite Tor
 dimension is represented by a finite complex of constructible flat sheaves of `Λ`-modules.
@@ -498,33 +498,33 @@ constructible flat sheaves vanishing above `b`. On each member of the covering, 
 the cokernel of the restricted differential flat; restriction to a slice preserves cokernels, so
 that cokernel is the restriction of `Coker(d^{a-1})`; and flatness is local on the site. -/
 public theorem isRepresentedByFlatConstructibleComplex_of_locallyHasFiniteTorDimension
-    (T : ∀ U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
+    (T : ∀ U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
       Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, max (u + 1) r, d}
-        ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U))
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+        ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U))
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ)))
     (hK : IsConstructible B X Λ K)
     (hT : Stacks.SheafOfModules.DerivedTensorProduct.LocallyHasFiniteTorDimension
-      (X := constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ) T
-      ((moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
+      (X := AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ) T
+      ((AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
         r} B X Λ).mapDerivedCategory.obj K)) :
     IsRepresentedByFlatConstructibleComplex.{u, r} B X Λ K := by
   obtain ⟨ι, -, V, f, a₀, b₀, hcov, hamp₀⟩ := open Stacks.SheafOfModules in
     DerivedTensorProduct.exists_finite_covering_hasTorAmplitude_of_locallyHasFiniteTorDimension
-      T _ hT (SmallEtale.final B X.obj X.property)
-      (SmallEtale.isQuasiCompactObject_of_compactSpace B X.obj X.property
-        (SmallEtale.final B X.obj X.property) (inferInstanceAs (CompactSpace X.obj)))
+      T _ hT (AlgebraicGeometry.SmallEtale.final B X.obj X.property)
+      (AlgebraicGeometry.SmallEtale.isQuasiCompactObject_of_compactSpace B X.obj X.property
+        (AlgebraicGeometry.SmallEtale.final B X.obj X.property) (inferInstanceAs (CompactSpace X.obj)))
   have hamp : ∀ j, Stacks.SheafOfModules.DerivedTensorProduct.HasTorAmplitude (T (V j))
-      ((RingedSite.derivedRestriction.{u + 1, u, max (u + 1) r, d}
-        (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ) (V j)).obj
-        ((moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
+      ((AlgebraicGeometry.RingedSite.derivedRestriction.{u + 1, u, max (u + 1) r, d}
+        (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ) (V j)).obj
+        ((AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
           r} B X Λ).mapDerivedCategory.obj K)) (min a₀ b₀) (max a₀ b₀) := fun j =>
     (hamp₀ j).mono (min_le_left a₀ b₀) (le_max_right a₀ b₀)
-  have hcovTop : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).J.CoversTop V :=
-    ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).J.coversTop_iff_of_isTerminal
-        (SmallEtale.final B X.obj X.property)
-        (SmallEtale.finalIsTerminal B X.obj X.property) V).2
-      ((Sieve.ofArrows_eq_ofObjects (SmallEtale.finalIsTerminal B X.obj X.property) V f) ▸ hcov)
+  have hcovTop : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).J.CoversTop V :=
+    ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).J.coversTop_iff_of_isTerminal
+        (AlgebraicGeometry.SmallEtale.final B X.obj X.property)
+        (AlgebraicGeometry.SmallEtale.finalIsTerminal B X.obj X.property) V).2
+      ((Sieve.ofArrows_eq_ofObjects (AlgebraicGeometry.SmallEtale.finalIsTerminal B X.obj X.property) V f) ▸ hcov)
   have hvanish := isZero_homology_of_coversTop_hasTorAmplitude.{_, u, max (u + 1) r, r, d}
     B X Λ T K hcovTop (min a₀ b₀) (max a₀ b₀) hamp
   obtain ⟨L, hLE, hLterm, ⟨e⟩⟩ :=
@@ -536,36 +536,36 @@ public theorem isRepresentedByFlatConstructibleComplex_of_locallyHasFiniteTorDim
   have hMLE := overConstantCoefficientsComplex_isStrictlyLE.{u, r} B X Λ L (max a₀ b₀) hLE
   have hslice : ∀ j, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1,
       max (u + 1) r, max (u + 1) r}
-      (O := ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over (V j)).O)
+      (O := ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over (V j)).O)
       ((cokernel ((overConstantCoefficientsComplex.{u, r} B X Λ L).d
         (min a₀ b₀ - 1) (min a₀ b₀))).over (V j)) := by
     intro j
     have hampj := Stacks.SheafOfModules.DerivedTensorProduct.HasTorAmplitude.of_iso
-      (restrictedConstantCoefficientComplexIso.{u, max (u + 1) r, r, d} B X Λ (V j) L K e).symm
+      (AlgebraicGeometry.restrictedConstantCoefficientComplexIso.{u, max (u + 1) r, r, d} B X Λ (V j) L K e).symm
       (hamp j)
     have hres := Stacks.SheafOfModules.DerivedTensorProduct.isFlat_cokernel_of_hasTorAmplitude
-      (T (V j)) (restrictedConstantCoefficientComplex.{u, max (u + 1) r, r} B X Λ (V j) L)
+      (T (V j)) (AlgebraicGeometry.restrictedConstantCoefficientComplex.{u, max (u + 1) r, r} B X Λ (V j) L)
       (min a₀ b₀) (max a₀ b₀)
       ⟨max a₀ b₀, by
         rw [CochainComplex.isStrictlyLE_iff]
-        exact fun i hi => isZero_restrictedConstantCoefficientComplex_X.{u, max (u + 1) r, r}
+        exact fun i hi => AlgebraicGeometry.isZero_restrictedConstantCoefficientComplex_X.{u, max (u + 1) r, r}
           B X Λ (V j) L i (L.isZero_of_isStrictlyLE (max a₀ b₀) i hi)⟩
       (fun i =>
-        isFlat_over_moduleSheafOverConstantCoefficients_of_isConstructibleFlatModuleSheaf.{u,
+        AlgebraicGeometry.isFlat_over_moduleSheafOverConstantCoefficients_of_isConstructibleFlatModuleSheaf.{u,
           max (u + 1) r, r} B X Λ (L.X i) (hLterm i) (V j))
       hampj
     exact Stacks.SheafOfModules.isFlat_of_iso_freeUniverse
-      (X := (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over (V j))
+      (X := (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over (V j))
       (PreservesCokernel.iso (SheafOfModules.overFunctor.{max (u + 1) r}
         (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u, max (u + 1) r}
-          (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O) (V j))
+          (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O) (V j))
         ((overConstantCoefficientsComplex.{u, r} B X Λ L).d (min a₀ b₀ - 1) (min a₀ b₀))).symm hres
   have hcok := Stacks.SheafOfModules.isFlat_of_ofArrows_of_isTerminal
-    (X := constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)
-    (SmallEtale.finalIsTerminal B X.obj X.property) f hcov _ hslice
+    (X := AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)
+    (AlgebraicGeometry.SmallEtale.finalIsTerminal B X.obj X.property) f hcov _ hslice
   obtain ⟨F, hFGE, hFLE, hFcon, hFflat, hFe⟩ :=
     exists_flatConstructibleRepresentative_of_isFlat_cokernel.{u, max (u + 1) r, r} B X Λ
-      (isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ) K (min a₀ b₀) (max a₀ b₀) L
+      (AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ) K (min a₀ b₀) (max a₀ b₀) L
       hLE hLterm min_le_max e hGE hcok
   exact ⟨F, min a₀ b₀, max a₀ b₀, hFGE, hFLE, hFcon, hFflat, hFe⟩
 
@@ -599,30 +599,30 @@ an arbitrary datum, which is the more general statement; the tag is carried here
 quantifier over the datum is gone and the equivalence is therefore not vacuous. -/
 @[stacks 03TT, sga "4½ Rapport 4.6" "special case"]
 public theorem isConstructibleFiniteTor_iff_isRepresentedByFlatConstructibleComplex
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ))) :
     ((IsConstructible B X Λ K ∧
         Stacks.SheafOfModules.DerivedTensorProduct.LocallyHasFiniteTorDimension
-          (X := constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)
+          (X := AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)
           (fun U => Stacks.SheafOfModules.canonicalDerivedTensorProductGeneral.{u + 1, u,
             max (u + 1) r, d}
-            ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U))
-          ((moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
+            ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U))
+          ((AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
             r} B X Λ).mapDerivedCategory.obj K)) ↔
       IsRepresentedByFlatConstructibleComplex.{u, r} B X Λ K) ∧
     ∀ a b : ℤ, a ≤ b → IsConstructible B X Λ K →
       Stacks.SheafOfModules.DerivedTensorProduct.HasTorAmplitude
         (Stacks.SheafOfModules.canonicalDerivedTensorProductGeneral.{u + 1, u, max (u + 1) r, d}
-          (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ))
-        ((moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
+          (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ))
+        ((AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
           r} B X Λ).mapDerivedCategory.obj K) a b →
-      ∃ F : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+      ∃ F : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) r} Λ)) ℤ,
         F.IsStrictlyGE a ∧ F.IsStrictlyLE b ∧
-        (∀ i : ℤ, IsConstructibleModuleSheaf B X Λ (F.X i)) ∧
+        (∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ (F.X i)) ∧
         (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1, max (u + 1) r,
-          max (u + 1) r} (O := (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O)
-          ((moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
+          max (u + 1) r} (O := (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O)
+          ((AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r,
             r} B X Λ).obj (F.X i))) ∧
         Nonempty (DerivedCategory.Q.obj F ≅ K) :=
   ⟨⟨fun h => isRepresentedByFlatConstructibleComplex_of_locallyHasFiniteTorDimension.{u, r, d}

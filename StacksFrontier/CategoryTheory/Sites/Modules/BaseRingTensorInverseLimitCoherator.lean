@@ -121,7 +121,7 @@ Both directions are the naturality of the adjunction bijection in its left varia
 composition with `g` into composition with the transpose, together with fullness and
 faithfulness of `ι`, which turn morphisms `ι.obj E ⟶ ι.obj A` into morphisms `E ⟶ A`; the
 quantified form on the right is then invertibility by the Yoneda lemma. -/
-theorem bijective_comp_map_iff_isIso_homEquiv {𝒞 : Type*} [Category 𝒞] {𝒟 : Type*} [Category 𝒟]
+theorem _root_.Stacks.CategoryTheory.Adjunction.bijective_comp_map_iff_isIso_homEquiv {𝒞 : Type*} [Category 𝒞] {𝒟 : Type*} [Category 𝒟]
     {ι : 𝒞 ⥤ 𝒟} [ι.Full] [ι.Faithful] {DQ : 𝒟 ⥤ 𝒞} (adj : ι ⊣ DQ)
     (A : 𝒞) (B : 𝒟) (g : ι.obj A ⟶ B) :
     (∀ E : 𝒞, Function.Bijective (fun a : ι.obj E ⟶ ι.obj A => a ≫ g)) ↔

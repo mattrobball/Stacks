@@ -23,10 +23,11 @@ complex of a square-zero thickening and the evaluation map, the defining conditi
 and the conormal short exact sequence of deformation situations.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Pretriangulated NaiveCotangent
-open ComplexShape (upIntRelNegOneZero)
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated NaiveCotangent
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 namespace Deformation.Artin
 
@@ -227,7 +228,7 @@ public def obstructionEvaluation (Λ A' A : Type u) [CommRing Λ] [CommRing A'] 
 
 /-- A module finite over `A` has its trivial square-zero extension `A[M]` in any big fppf
 site containing `Spec A`, since `A[M]` is then a finite `A`-algebra. -/
-public theorem squareZero_mem_site_of_finite (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+public theorem squareZero_mem_site_of_finite (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u})
     (M : ModuleCat.{u} A) (hA : B.Contains (Spec (.of A))) (hM : Module.Finite A M) :
     B.Contains (Spec (squareZeroRing A M)) := by
   have : Module.Finite A M := hM
@@ -235,13 +236,13 @@ public theorem squareZero_mem_site_of_finite (A : Type u) [CommRing A] (B : BigF
     change Module.Finite A (A × (M : Type u))
     infer_instance
   have : Algebra.FiniteType A (TrivSqZeroExt A M) := Module.Finite.finiteType _
-  exact Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit A
+  exact AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit A
     (TrivSqZeroExt A M) hA
 
 /-- For `A` of finite type over `Λ` the trivial square-zero extension `A[Ω_{A/Λ}]` occurs in
 any big fppf site containing `Spec A`. -/
 public theorem differentialsSquareZero_mem_site (Λ A : Type u) [CommRing Λ] [CommRing A]
-    [Algebra Λ A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
+    [Algebra Λ A] (B : AlgebraicGeometry.BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
     (hft : Algebra.FiniteType Λ A) :
     B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))) := by
   have : Algebra.FiniteType Λ A := hft
@@ -252,20 +253,20 @@ public theorem differentialsSquareZero_mem_site (Λ A : Type u) [CommRing Λ] [C
 
 section Retraction
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- An object over `Spec A` lifts along any thickening of `Spec A` that retracts onto
 `Spec A`: the lift is the pullback of the object along the retraction. -/
-public def liftOfRetraction {Y : BigFppfOver B S hS}
+public def liftOfRetraction {Y : AlgebraicGeometry.BigFppfOver B S hS}
     (a : algebraOver A B S hS toS hA ⟶ Y) (r : Y ⟶ algebraOver A B S hS toS hA)
     (ha : a ≫ r = 𝟙 (algebraOver A B S hS toS hA)) :
     (Under.post p).Fiber (Under.mk (eqToHom hx ≫ a) : Under (p.obj x)) :=
   letI : (Under.post p : Under x ⥤ Under (p.obj x)).IsFibered := underPost_isFibered p hp x
-  Functor.pullbackFiber (Under.post p) (liftId A B S hS toS hA p x hx)
+  CategoryTheory.Functor.pullbackFiber (Under.post p) (liftId A B S hS toS hA p x hx)
     (Under.homMk r (by
       change (eqToHom hx ≫ a) ≫ r = eqToHom hx
       rw [Category.assoc, ha, Category.comp_id]))
@@ -277,16 +278,16 @@ end Retraction
 section Condition
 
 variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
 variable (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable (X : Type v) [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
+variable (X : Type v) [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 variable (sit : DualDeformationSituation A Λ B S hS toS hA X p)
 
 /-- A square-zero thickening whose closed immersion admits a retraction over the base carries
 no obstruction, because `x` then lifts by pulling back along the retraction. -/
 public theorem obstruction_eq_zero_of_retraction (A' : Type u) [CommRing A']
     (D : SquareZeroThickening A B S hS toS hA A')
-    (r : (Over.mk D.toS' : BigFppfOver B S hS) ⟶ algebraOver A B S hS toS hA)
+    (r : (Over.mk D.toS' : AlgebraicGeometry.BigFppfOver B S hS) ⟶ algebraOver A B S hS toS hA)
     (hr : D.arrow ≫ r = 𝟙 (algebraOver A B S hS toS hA)) :
     sit.obstruction A' D = 0 :=
   (sit.obstruction_iff_lift A' D).1
@@ -323,7 +324,7 @@ end Condition
 
 section CotangentPushout
 
-open TensorProduct
+open _root_.TensorProduct
 
 variable {Λ A : Type u} [CommRing Λ] [CommRing A] [Algebra Λ A]
 
@@ -735,3 +736,4 @@ end CotangentPushout
 end Deformation.Artin
 
 end
+end Stacks

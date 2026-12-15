@@ -39,6 +39,7 @@ carrying the `d gᵢ`; the complementary index type `ι` is arbitrary.
 * `mapBaseChange_D_parameterChartAlgebra_localization`: on the chart, `d gᵢ` becomes `π d yᵢ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -339,3 +340,4 @@ theorem mapBaseChange_D_parameterChartAlgebra_localization (i : Fin c) :
 end Localized
 
 end
+end Stacks

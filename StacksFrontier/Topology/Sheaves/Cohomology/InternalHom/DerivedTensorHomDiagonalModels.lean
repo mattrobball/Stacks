@@ -159,9 +159,10 @@ covering would need.
 * [Stacks Project, Lemma 36.10.11 (Tag 0ATN)](https://stacks.math.columbia.edu/tag/0ATN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite TopologicalSpace
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -967,3 +968,4 @@ theorem isIso_derivedTensorHomDiagonal_iff_quasiIso_tensorHomInterchange_of_isFi
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

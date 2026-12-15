@@ -88,15 +88,15 @@ section MinorIdeal
 /-- Two matrices whose index types are identified by equalities of their sizes, and whose entries
 match under that identification, generate the same ideal of minors. This is
 `minorIdeal_reindex` for a reindexing which is a `Fin.cast`. -/
-theorem minorIdeal_eq_of_apply {R : Type*} [CommRing R] {a b a' b' : ℕ}
+theorem _root_.Stacks.minorIdeal_eq_of_apply {R : Type*} [CommRing R] {a b a' b' : ℕ}
     (A : Matrix (Fin a) (Fin b) R) (A' : Matrix (Fin a') (Fin b') R) (ha : a = a') (hb : b = b')
     (h : ∀ x y, A x y = A' (Fin.cast ha x) (Fin.cast hb y)) (r : ℕ) :
-    minorIdeal A r = minorIdeal A' r := by
+    Stacks.minorIdeal A r = Stacks.minorIdeal A' r := by
   have hA : A = Matrix.reindex (finCongr ha).symm (finCongr hb).symm A' := by
     ext x y
     simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Equiv.symm_symm]
     exact h x y
-  rw [hA, minorIdeal_reindex]
+  rw [hA, Stacks.minorIdeal_reindex]
 
 end MinorIdeal
 
@@ -106,13 +106,13 @@ variable {R : Type*} [CommRing R]
 
 /-- The rank of a free complex in the chain degree `-(i + 1) + 1`, which is the degree `-i`
 written the way the degree flip produces it. -/
-theorem n_neg_add_one (D : FreeComplex R) (i : ℤ) : D.n (-(i + 1) + 1) = D.n (-i) :=
+theorem _root_.Stacks.FreeComplex.n_neg_add_one (D : Stacks.FreeComplex R) (i : ℤ) : D.n (-(i + 1) + 1) = D.n (-i) :=
   congrArg D.n (by ring)
 
 /-- The complex condition of a free complex, transported across an equality of degrees by
 substituting it away. The `Fin.cast` is what the degree flip of
 `FreeComplex.toFreeData` leaves on the columns of its differentials. -/
-private theorem submatrix_d_mul_d (D : FreeComplex R) {a b : ℤ} (hb : b = a + 1)
+private theorem _root_.Stacks.FreeComplex.submatrix_d_mul_d (D : Stacks.FreeComplex R) {a b : ℤ} (hb : b = a + 1)
     (h : D.n b = D.n (a + 1)) :
     (D.d a).submatrix id (Fin.cast h) * D.d b = 0 := by
   subst hb
@@ -123,7 +123,7 @@ private theorem submatrix_d_mul_d (D : FreeComplex R) {a b : ℤ} (hb : b = a + 
 /-- The bounded-above cochain complex of finite free modules that a free complex presents, given
 a degree above which its ranks vanish: the rank in cochain degree `i` is the rank in chain
 degree `-i`, and the differentials are those of the free complex, reindexed along the flip. -/
-noncomputable def toFreeData (D : FreeComplex R) (top : ℤ)
+noncomputable def _root_.Stacks.FreeComplex.toFreeData (D : Stacks.FreeComplex R) (top : ℤ)
     (hvan : ∀ i : ℤ, top < i → D.n (-i) = 0) : FreeData R where
   rank i := D.n (-i)
   top := top
@@ -133,39 +133,39 @@ noncomputable def toFreeData (D : FreeComplex R) (top : ℤ)
 /-- The rank of `FreeComplex.toFreeData` in cochain degree `i` is the rank of the free complex in
 chain degree `-i`. -/
 @[simp]
-theorem toFreeData_rank (D : FreeComplex R) (top : ℤ)
+theorem _root_.Stacks.FreeComplex.toFreeData_rank (D : Stacks.FreeComplex R) (top : ℤ)
     (hvan : ∀ i : ℤ, top < i → D.n (-i) = 0) (i : ℤ) :
     (D.toFreeData top hvan).rank i = D.n (-i) := rfl
 
 /-- The vanishing bound of `FreeComplex.toFreeData` is the given degree `top`. -/
 @[simp]
-theorem toFreeData_top (D : FreeComplex R) (top : ℤ)
+theorem _root_.Stacks.FreeComplex.toFreeData_top (D : Stacks.FreeComplex R) (top : ℤ)
     (hvan : ∀ i : ℤ, top < i → D.n (-i) = 0) : (D.toFreeData top hvan).top = top := rfl
 
 /-- The differential of `FreeComplex.toFreeData` in cochain degree `i` is the differential of the
 free complex in chain degree `-(i + 1)`, with its columns reindexed along the degree flip. -/
-theorem toFreeData_d (D : FreeComplex R) (top : ℤ)
+theorem _root_.Stacks.FreeComplex.toFreeData_d (D : Stacks.FreeComplex R) (top : ℤ)
     (hvan : ∀ i : ℤ, top < i → D.n (-i) = 0) (i : ℤ) :
     (D.toFreeData top hvan).d i
       = (D.d (-(i + 1))).submatrix id (Fin.cast (D.n_neg_add_one i).symm) := rfl
 
 /-- The reverse degree flip does not change the entries of a differential, only the degree it
 sits in, so it does not change the ideals of its minors. -/
-theorem minorIdeal_toFreeData_d (D : FreeComplex R) (top : ℤ)
+theorem _root_.Stacks.FreeComplex.minorIdeal_toFreeData_d (D : Stacks.FreeComplex R) (top : ℤ)
     (hvan : ∀ i : ℤ, top < i → D.n (-i) = 0) (i : ℤ) (r : ℕ) :
-    minorIdeal ((D.toFreeData top hvan).d i) r = minorIdeal (D.d (-(i + 1))) r :=
-  minorIdeal_reindex (D.d (-(i + 1))) (Equiv.refl (Fin (D.n (-(i + 1)))))
+    Stacks.minorIdeal ((D.toFreeData top hvan).d i) r = Stacks.minorIdeal (D.d (-(i + 1))) r :=
+  Stacks.minorIdeal_reindex (D.d (-(i + 1))) (Equiv.refl (Fin (D.n (-(i + 1)))))
     (finCongr (D.n_neg_add_one i)) r
 
 /-- The cochain complex obtained from a free complex by the reverse degree flip satisfies the
 complex condition, which the free complex carries as a field. -/
-theorem toFreeData_d_mul_d (D : FreeComplex R) (top : ℤ)
+theorem _root_.Stacks.FreeComplex.toFreeData_d_mul_d (D : Stacks.FreeComplex R) (top : ℤ)
     (hvan : ∀ i : ℤ, top < i → D.n (-i) = 0) (i : ℤ) :
     (D.toFreeData top hvan).d (i + 1) * (D.toFreeData top hvan).d i = 0 := by
   have hkey : (D.d (-(i + 1 + 1))).submatrix id (Fin.cast (D.n_neg_add_one (i + 1)).symm)
       * D.d (-(i + 1)) = 0 :=
     D.submatrix_d_mul_d (show (-(i + 1) : ℤ) = -(i + 1 + 1) + 1 by ring) _
-  rw [toFreeData_d, toFreeData_d]
+  rw [Stacks.FreeComplex.toFreeData_d, Stacks.FreeComplex.toFreeData_d]
   ext x y
   have hx := congrFun (congrFun hkey x) (Fin.cast (D.n_neg_add_one i).symm y)
   simp only [Matrix.zero_apply] at hx ⊢
@@ -174,7 +174,7 @@ theorem toFreeData_d_mul_d (D : FreeComplex R) (top : ℤ)
 /-- A unit entry of the matrix of a differential of a free complex, in a degree presented as
 `t - 1` only up to an equality of integers, is a unit matrix coefficient in degree `t`: the
 hypothesis of [Stacks, Tag 00MT]. -/
-theorem hasInvertibleCoeff_of_isUnit_d (D : FreeComplex R) {t s : ℤ} (hts : t - 1 = s)
+theorem _root_.Stacks.FreeComplex.hasInvertibleCoeff_of_isUnit_d (D : Stacks.FreeComplex R) {t s : ℤ} (hts : t - 1 = s)
     (x : Fin (D.n s)) (y : Fin (D.n (s + 1))) (hu : IsUnit (D.d s x y)) :
     D.HasInvertibleCoeff t := by
   subst hts
@@ -188,11 +188,11 @@ change of basis of complexes: per-degree square matrices `P t` with unit determi
 `P t * C.d t = D.d t * P (t + 1)` after the ranks of `D` are identified with those of `C`. On a
 single matrix the statement is `minorIdeal_units_mul_mul_units_eq`; what the complex adds is that
 the *same* family `P` serves in every degree, so no compatibility is left to check. -/
-theorem minorIdeal_d_eq_of_conj (C D : FreeComplex R) (hn : ∀ t, D.n t = C.n t)
+theorem _root_.Stacks.FreeComplex.minorIdeal_d_eq_of_conj (C D : Stacks.FreeComplex R) (hn : ∀ t, D.n t = C.n t)
     (P : (t : ℤ) → Matrix (Fin (C.n t)) (Fin (C.n t)) R) (hP : ∀ t, IsUnit (P t).det)
     (hconj : ∀ t, P t * C.d t
       = (D.d t).submatrix (Fin.cast (hn t).symm) (Fin.cast (hn (t + 1)).symm) * P (t + 1))
-    (t : ℤ) (r : ℕ) : minorIdeal (D.d t) r = minorIdeal (C.d t) r := by
+    (t : ℤ) (r : ℕ) : Stacks.minorIdeal (D.d t) r = Stacks.minorIdeal (C.d t) r := by
   classical
   let u : (Matrix (Fin (C.n t)) (Fin (C.n t)) R)ˣ :=
     ((Matrix.isUnit_iff_isUnit_det (P t)).2 (hP t)).unit
@@ -209,30 +209,30 @@ theorem minorIdeal_d_eq_of_conj (C D : FreeComplex R) (hn : ∀ t, D.n t = C.n t
         * ((v⁻¹ : (Matrix (Fin (C.n (t + 1))) (Fin (C.n (t + 1))) R)ˣ) :
             Matrix (Fin (C.n (t + 1))) (Fin (C.n (t + 1))) R) := by
     rw [hu, hconj t, ← hv, Matrix.mul_assoc, Units.mul_inv, Matrix.mul_one]
-  calc minorIdeal (D.d t) r
-      = minorIdeal ((D.d t).submatrix (Fin.cast (hn t).symm) (Fin.cast (hn (t + 1)).symm)) r := by
-        rw [hreindex, minorIdeal_reindex]
-    _ = minorIdeal (C.d t) r := by
+  calc Stacks.minorIdeal (D.d t) r
+      = Stacks.minorIdeal ((D.d t).submatrix (Fin.cast (hn t).symm) (Fin.cast (hn (t + 1)).symm)) r := by
+        rw [hreindex, Stacks.minorIdeal_reindex]
+    _ = Stacks.minorIdeal (C.d t) r := by
         rw [hE]
-        exact minorIdeal_units_mul_mul_units_eq _ _ _ _
+        exact Stacks.minorIdeal_units_mul_mul_units_eq _ _ _ _
 
 /-- In the degree where it is nonzero, the differential of the elementary identity complex is the
 `1 × 1` identity matrix, in coordinates. The degree is given as a hypothesis rather than as
 `i - 1` so that the statement can be used at a degree equal to `i - 1` only up to an equality of
 integers. -/
-private theorem elementaryComplex_d_eq_one (R : Type*) [CommRing R] {i t : ℤ} (ht : t = i - 1)
-    (x : Fin (elemRank i t)) (y : Fin (elemRank i (t + 1))) :
-    (elementaryComplex R i).d t x y = 1 := by
+private theorem _root_.Stacks.FreeComplex.elementaryComplex_d_eq_one (R : Type*) [CommRing R] {i t : ℤ} (ht : t = i - 1)
+    (x : Fin (Stacks.FreeComplex.elemRank i t)) (y : Fin (Stacks.FreeComplex.elemRank i (t + 1))) :
+    (Stacks.FreeComplex.elementaryComplex R i).d t x y = 1 := by
   subst ht
-  simp only [elementaryComplex]
+  simp only [Stacks.FreeComplex.elementaryComplex]
   rfl
 
 /-- Outside the one degree where it is nonzero, the differential of the elementary identity
 complex vanishes. -/
-private theorem elementaryComplex_d_eq_zero (R : Type*) [CommRing R] {i t : ℤ} (ht : t ≠ i - 1)
-    (x : Fin (elemRank i t)) (y : Fin (elemRank i (t + 1))) :
-    (elementaryComplex R i).d t x y = 0 := by
-  simp only [elementaryComplex, ite_eq_right ht]
+private theorem _root_.Stacks.FreeComplex.elementaryComplex_d_eq_zero (R : Type*) [CommRing R] {i t : ℤ} (ht : t ≠ i - 1)
+    (x : Fin (Stacks.FreeComplex.elemRank i t)) (y : Fin (Stacks.FreeComplex.elemRank i (t + 1))) :
+    (Stacks.FreeComplex.elementaryComplex R i).d t x y = 0 := by
+  simp only [Stacks.FreeComplex.elementaryComplex, ite_eq_right ht]
   rfl
 
 end FreeComplex

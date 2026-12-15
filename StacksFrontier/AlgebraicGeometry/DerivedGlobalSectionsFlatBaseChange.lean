@@ -46,13 +46,14 @@ the Leray isomorphisms are stated at.
 * [Stacks Project, Tag 0D5W](https://stacks.math.columbia.edu/tag/0D5W)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (derivedPushforward derivedPullback derivedAdjunction derivedPushforwardUnit
@@ -65,6 +66,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.LerayOver
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Derived restriction of scalars along the identity -/
 
@@ -190,9 +192,9 @@ private theorem chase₄ {𝒞 : Type*} [Category 𝒞]
 
 section Pointwise
 
-variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : Scheme.{u}}
-  (f : X ⟶ Spec (CommRingCat.of A)) (f' : X' ⟶ Spec (CommRingCat.of B)) (g : X' ⟶ X)
-  (w : g ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ))
+variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of B)) (g : X' ⟶ X)
+  (w : g ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
 
 /-- `lerayHom_fac` at an object of the homotopy category. -/
 theorem lerayIso_hom_app_fac
@@ -207,24 +209,24 @@ end Pointwise
 
 /-- The unit of the derived pushforward along a composite, followed by the inverse composition
 isomorphism, is the composite of the units, after applying the sections. -/
-private theorem sections_map_unit_comp_compIso_inv {A : Type u} [CommRing A] {X X' : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of A)) (g : X' ⟶ X)
+private theorem sections_map_unit_comp_compIso_inv {A : Type u} [CommRing A] {X X' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (g : X' ⟶ X)
     (K : HomotopyCategory (SheafOfModules.{u} (structureSheafRing X'.toRingedSpace))
       (ComplexShape.up ℤ)) :
-    (sections (𝟙 (Spec (CommRingCat.of A)))).map
+    (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map
         ((derivedPushforwardUnit (g ≫ f).toLRSHom.toShHom).app K) ≫
-      (sections (𝟙 (Spec (CommRingCat.of A)))).map
+      (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map
         ((derivedPushforwardCompIso g.toLRSHom.toShHom f.toLRSHom.toShHom).inv.app
           (DerivedCategory.Qh.obj K)) =
-      (sections (𝟙 (Spec (CommRingCat.of A)))).map (DerivedCategory.Qh.map
+      (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map (DerivedCategory.Qh.map
           ((Functor.mapHomotopyCategoryCompIso
             (modulePushforwardComp g.toLRSHom.toShHom f.toLRSHom.toShHom)
             (ComplexShape.up ℤ)).inv.app K)) ≫
-        (sections (𝟙 (Spec (CommRingCat.of A)))).map
+        (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map
           ((derivedPushforwardUnit f.toLRSHom.toShHom).app
             (((modulePushforward g.toLRSHom.toShHom).mapHomotopyCategory
               (ComplexShape.up ℤ)).obj K)) ≫
-        (sections (𝟙 (Spec (CommRingCat.of A)))).map
+        (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map
           ((derivedPushforward f.toLRSHom.toShHom).map
             ((derivedPushforwardUnit g.toLRSHom.toShHom).app K)) := by
   have h := (derivedPushforwardUnit_comp_derivedPushforwardCompIso_inv
@@ -233,7 +235,7 @@ private theorem sections_map_unit_comp_compIso_inv {A : Type u} [CommRing A] {X 
       g.toLRSHom.toShHom f.toLRSHom.toShHom (derivedPushforward g.toLRSHom.toShHom)
       (derivedPushforward f.toLRSHom.toShHom) (derivedPushforwardUnit g.toLRSHom.toShHom)
       (derivedPushforwardUnit f.toLRSHom.toShHom) K)
-  have h' := congrArg (sections (𝟙 (Spec (CommRingCat.of A)))).map h
+  have h' := congrArg (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map h
   simp only [Functor.map_comp] at h'
   exact h'
 
@@ -241,24 +243,24 @@ private theorem sections_map_unit_comp_compIso_inv {A : Type u} [CommRing A] {X 
 
 section Composite
 
-variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : Scheme.{u}}
-  (f : X ⟶ Spec (CommRingCat.of A)) (f' : X' ⟶ Spec (CommRingCat.of B)) (g : X' ⟶ X)
-  (w : g ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ))
+variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of B)) (g : X' ⟶ X)
+  (w : g ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
 
 /-- The identifications of degreewise sections along `g ≫ f` and along `g` and `f` agree at the
 class of a complex: both routes are the identity on underlying modules. -/
 theorem lerayIso_comp_structure_identifications
-    (wgf : (g ≫ f) ≫ 𝟙 (Spec (CommRingCat.of A)) = f' ≫ Spec.map (CommRingCat.ofHom φ))
-    (wid : f ≫ 𝟙 (Spec (CommRingCat.of A)) = f ≫ Spec.map (CommRingCat.ofHom (RingHom.id A)))
+    (wgf : (g ≫ f) ≫ 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)) = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
+    (wid : f ≫ 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)) = f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.id A)))
     (C : CochainComplex (SheafOfModules.{u} (structureSheafRing X'.toRingedSpace)) ℤ) :
     (homotopyCompBaseIso (baseSections f') (ModuleCat.restrictScalars φ)
-        (compositeSections (𝟙 (Spec (CommRingCat.of A))) (g ≫ f))
+        (compositeSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A))) (g ≫ f))
         (baseSectionsRestrictIso φ (𝟙 _) f' (g ≫ f) wgf)).hom.app
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj C) ≫
       DerivedCategory.Qh.map
         ((Functor.mapHomotopyCategoryCompIso (pushforwardSectionsIso (𝟙 _) (g ≫ f))
           (ComplexShape.up ℤ)).inv.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj C)) ≫
-      (homotopyBaseSections (𝟙 (Spec (CommRingCat.of A)))).map
+      (homotopyBaseSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map
         ((Functor.mapHomotopyCategoryCompIso
           (modulePushforwardComp g.toLRSHom.toShHom f.toLRSHom.toShHom)
           (ComplexShape.up ℤ)).inv.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj C)) =
@@ -275,7 +277,7 @@ theorem lerayIso_comp_structure_identifications
             (((modulePushforward g.toLRSHom.toShHom).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj C)))) ≫
       (homotopyCompBaseIso (baseSections f) (ModuleCat.restrictScalars (RingHom.id A))
-        (compositeSections (𝟙 (Spec (CommRingCat.of A))) f)
+        (compositeSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A))) f)
         (baseSectionsRestrictIso (RingHom.id A) (𝟙 _) f f wid)).hom.app
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
             (((modulePushforward g.toLRSHom.toShHom).mapHomologicalComplex
@@ -300,12 +302,12 @@ theorem lerayIso_comp_structure_identifications
 restriction of scalars along the identity), up to the composition isomorphism of derived direct
 images. -/
 theorem lerayIso_comp_structure
-    (wgf : (g ≫ f) ≫ 𝟙 (Spec (CommRingCat.of A)) = f' ≫ Spec.map (CommRingCat.ofHom φ))
-    (wid : f ≫ 𝟙 (Spec (CommRingCat.of A)) = f ≫ Spec.map (CommRingCat.ofHom (RingHom.id A))) :
+    (wgf : (g ≫ f) ≫ 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)) = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
+    (wid : f ≫ 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)) = f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.id A))) :
     (lerayIso φ (𝟙 _) f' (g ≫ f) wgf).hom ≫
         Functor.whiskerRight
           (derivedPushforwardCompIso g.toLRSHom.toShHom f.toLRSHom.toShHom).inv
-          (sections (𝟙 (Spec (CommRingCat.of A)))) =
+          (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))) =
       (lerayIso φ f f' g w).hom ≫
         Functor.whiskerLeft (derivedPushforward g.toLRSHom.toShHom)
           ((Functor.rightUnitor (sections f)).inv ≫
@@ -317,7 +319,7 @@ theorem lerayIso_comp_structure
   ext K
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app]
   change _ ≫ (lerayIso φ (𝟙 _) f' (g ≫ f) wgf).hom.app _ ≫
-      (sections (𝟙 (Spec (CommRingCat.of A)))).map
+      (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map
         ((derivedPushforwardCompIso g.toLRSHom.toShHom f.toLRSHom.toShHom).inv.app _) = _
   rw [reassoc_of% lerayIso_hom_app_fac, reassoc_of% lerayIso_hom_app_fac]
   dsimp only [lerayUnit, NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
@@ -333,12 +335,12 @@ theorem lerayIso_comp_structure
     intro Y Z u W h
     exact (reassoc_of% ((restrictScalarsIdDerivedIso (RingHom.id A) rfl).hom.naturality u)) h
   have hL : ∀ {Y Z : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))}
-      (u : Y ⟶ Z) {W} (h : (sections (𝟙 (Spec (CommRingCat.of A)))).obj
+      (u : Y ⟶ Z) {W} (h : (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).obj
         ((derivedPushforward f.toLRSHom.toShHom).obj Z) ⟶ W),
       (ModuleCat.restrictScalars (RingHom.id A)).mapDerivedCategory.map ((sections f).map u) ≫
           (lerayIso (RingHom.id A) (𝟙 _) f f wid).hom.app Z ≫ h =
         (lerayIso (RingHom.id A) (𝟙 _) f f wid).hom.app Y ≫
-          (sections (𝟙 (Spec (CommRingCat.of A)))).map
+          (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map
             ((derivedPushforward f.toLRSHom.toShHom).map u) ≫ h := by
     intro Y Z u W h
     exact (reassoc_of% ((lerayIso (RingHom.id A) (𝟙 _) f f wid).hom.naturality u)) h
@@ -351,17 +353,17 @@ theorem lerayIso_comp_structure
         (ComplexShape.up ℤ)).obj K)))
     ((restrictScalarsIdDerivedIso (RingHom.id A) rfl).hom.app _)
     ((homotopyCompBaseIso (baseSections f) (ModuleCat.restrictScalars (RingHom.id A))
-        (compositeSections (𝟙 (Spec (CommRingCat.of A))) f)
+        (compositeSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A))) f)
         (baseSectionsRestrictIso (RingHom.id A) (𝟙 _) f f wid)).hom.app
           (((modulePushforward g.toLRSHom.toShHom).mapHomotopyCategory (ComplexShape.up ℤ)).obj K))
     (DerivedCategory.Qh.map
         ((Functor.mapHomotopyCategoryCompIso (pushforwardSectionsIso (𝟙 _) f)
           (ComplexShape.up ℤ)).inv.app
           (((modulePushforward g.toLRSHom.toShHom).mapHomotopyCategory (ComplexShape.up ℤ)).obj K)))
-    ((sectionsUnit (𝟙 (Spec (CommRingCat.of A)))).app
+    ((sectionsUnit (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).app
       (((modulePushforward f.toLRSHom.toShHom).mapHomotopyCategory (ComplexShape.up ℤ)).obj
         (((modulePushforward g.toLRSHom.toShHom).mapHomotopyCategory (ComplexShape.up ℤ)).obj K)))
-    ((homotopyBaseSections (𝟙 (Spec (CommRingCat.of A)))).map
+    ((homotopyBaseSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map
       ((Functor.mapHomotopyCategoryCompIso
         (modulePushforwardComp g.toLRSHom.toShHom f.toLRSHom.toShHom)
         (ComplexShape.up ℤ)).inv.app K))
@@ -369,29 +371,29 @@ theorem lerayIso_comp_structure
   · exact (hId _ _).trans
       (congrArg (_ ≫ ·) ((lerayIso (RingHom.id A) (𝟙 _) f f wid).hom.naturality _))
   · exact (hId _ _).trans (congrArg (_ ≫ ·) (lerayIso_hom_app_fac (RingHom.id A) (𝟙 _) f f wid _))
-  · exact ((sectionsUnit (𝟙 (Spec (CommRingCat.of A)))).naturality _).symm
+  · exact ((sectionsUnit (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).naturality _).symm
   · exact lerayIso_comp_structure_identifications φ f f' g w wgf wid K.as
 
 /-- The identifications of degreewise sections along `f' ≫ Spec φ` and along `f'` and `Spec φ`
 agree: both routes are the identity on underlying modules. -/
 theorem lerayIso_structure_comp_identifications
-    (w' : (f' ≫ Spec.map (CommRingCat.ofHom φ)) ≫ 𝟙 (Spec (CommRingCat.of A)) =
-      f' ≫ Spec.map (CommRingCat.ofHom φ))
-    (wid' : f' ≫ 𝟙 (Spec (CommRingCat.of B)) = f' ≫ Spec.map (CommRingCat.ofHom (RingHom.id B)))
+    (w' : (f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) ≫ 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)) =
+      f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
+    (wid' : f' ≫ 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of B)) = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.id B)))
     (K : HomotopyCategory (SheafOfModules.{u} (structureSheafRing X'.toRingedSpace))
       (ComplexShape.up ℤ)) :
     (homotopyCompBaseIso (baseSections f') (ModuleCat.restrictScalars φ)
-        (compositeSections (𝟙 (Spec (CommRingCat.of A))) (f' ≫ Spec.map (CommRingCat.ofHom φ)))
-        (baseSectionsRestrictIso φ (𝟙 _) f' (f' ≫ Spec.map (CommRingCat.ofHom φ)) w')).hom.app K ≫
+        (compositeSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A))) (f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))
+        (baseSectionsRestrictIso φ (𝟙 _) f' (f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) w')).hom.app K ≫
       DerivedCategory.Qh.map
         ((Functor.mapHomotopyCategoryCompIso
-          (pushforwardSectionsIso (𝟙 (Spec (CommRingCat.of A)))
-            (f' ≫ Spec.map (CommRingCat.ofHom φ)))
+          (pushforwardSectionsIso (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))
+            (f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))
           (ComplexShape.up ℤ)).inv.app K) ≫
-      (homotopyBaseSections (𝟙 (Spec (CommRingCat.of A)))).map
+      (homotopyBaseSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map
         ((Functor.mapHomotopyCategoryCompIso
           (modulePushforwardComp f'.toLRSHom.toShHom
-            (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom)
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom)
           (ComplexShape.up ℤ)).inv.app K) =
     (ModuleCat.restrictScalars φ).mapDerivedCategory.map
         ((restrictScalarsIdDerivedIso (RingHom.id B) rfl).hom.app
@@ -399,20 +401,20 @@ theorem lerayIso_structure_comp_identifications
             (((baseSections f').mapHomotopyCategory (ComplexShape.up ℤ)).obj K))) ≫
       (ModuleCat.restrictScalars φ).mapDerivedCategory.map
         ((homotopyCompBaseIso (baseSections f') (ModuleCat.restrictScalars (RingHom.id B))
-          (compositeSections (𝟙 (Spec (CommRingCat.of B))) f')
+          (compositeSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of B))) f')
           (baseSectionsRestrictIso (RingHom.id B) (𝟙 _) f' f' wid')).hom.app K) ≫
       (ModuleCat.restrictScalars φ).mapDerivedCategory.map
         (DerivedCategory.Qh.map ((Functor.mapHomotopyCategoryCompIso
-          (pushforwardSectionsIso (𝟙 (Spec (CommRingCat.of B))) f')
+          (pushforwardSectionsIso (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of B))) f')
           (ComplexShape.up ℤ)).inv.app K)) ≫
-      (homotopyCompBaseIso (baseSections (𝟙 (Spec (CommRingCat.of B))))
+      (homotopyCompBaseIso (baseSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of B))))
         (ModuleCat.restrictScalars φ)
-        (compositeSections (𝟙 (Spec (CommRingCat.of A))) (Spec.map (CommRingCat.ofHom φ)))
-        (baseSectionsRestrictIso φ (𝟙 _) (𝟙 _) (Spec.map (CommRingCat.ofHom φ))
+        (compositeSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A))) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))
+        (baseSectionsRestrictIso φ (𝟙 _) (𝟙 _) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
           (specMap_comp_id φ))).hom.app
         (((modulePushforward f'.toLRSHom.toShHom).mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
       DerivedCategory.Qh.map ((Functor.mapHomotopyCategoryCompIso
-        (pushforwardSectionsIso (𝟙 (Spec (CommRingCat.of A))) (Spec.map (CommRingCat.ofHom φ)))
+        (pushforwardSectionsIso (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A))) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))
         (ComplexShape.up ℤ)).inv.app
           (((modulePushforward f'.toLRSHom.toShHom).mapHomotopyCategory
             (ComplexShape.up ℤ)).obj K)) := by
@@ -433,35 +435,35 @@ theorem lerayIso_structure_comp_identifications
 followed by the Leray isomorphism of `Spec φ`, up to the composition isomorphism of derived direct
 images. -/
 theorem lerayIso_structure_comp
-    (w' : (f' ≫ Spec.map (CommRingCat.ofHom φ)) ≫ 𝟙 (Spec (CommRingCat.of A)) =
-      f' ≫ Spec.map (CommRingCat.ofHom φ))
-    (wid' : f' ≫ 𝟙 (Spec (CommRingCat.of B)) = f' ≫ Spec.map (CommRingCat.ofHom (RingHom.id B))) :
-    (lerayIso φ (𝟙 _) f' (f' ≫ Spec.map (CommRingCat.ofHom φ)) w').hom ≫
+    (w' : (f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) ≫ 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)) =
+      f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
+    (wid' : f' ≫ 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of B)) = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.id B))) :
+    (lerayIso φ (𝟙 _) f' (f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) w').hom ≫
         Functor.whiskerRight
           (derivedPushforwardCompIso f'.toLRSHom.toShHom
-            (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom).inv
-          (sections (𝟙 (Spec (CommRingCat.of A)))) =
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom).inv
+          (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))) =
       Functor.whiskerRight
           ((Functor.rightUnitor (sections f')).inv ≫
             Functor.whiskerLeft (sections f') (restrictScalarsIdDerivedIso (RingHom.id B) rfl).hom ≫
             (lerayIso (RingHom.id B) (𝟙 _) f' f' wid').hom)
           (ModuleCat.restrictScalars φ).mapDerivedCategory ≫
         Functor.whiskerLeft (derivedPushforward f'.toLRSHom.toShHom)
-          (lerayIso φ (𝟙 _) (𝟙 _) (Spec.map (CommRingCat.ofHom φ)) (specMap_comp_id φ)).hom := by
+          (lerayIso φ (𝟙 _) (𝟙 _) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (specMap_comp_id φ)).hom := by
   apply (sections f' ⋙ (ModuleCat.restrictScalars φ).mapDerivedCategory).rightDerived_ext
     (Functor.whiskerRight (sectionsUnit f') (ModuleCat.restrictScalars φ).mapDerivedCategory)
     (qis X')
   ext K
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app]
-  change _ ≫ (lerayIso φ (𝟙 _) f' (f' ≫ Spec.map (CommRingCat.ofHom φ)) w').hom.app _ ≫
-      (sections (𝟙 (Spec (CommRingCat.of A)))).map
+  change _ ≫ (lerayIso φ (𝟙 _) f' (f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) w').hom.app _ ≫
+      (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map
         ((derivedPushforwardCompIso f'.toLRSHom.toShHom
-          (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom).inv.app _) = _
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom).inv.app _) = _
   rw [reassoc_of% lerayIso_hom_app_fac]
   dsimp only [lerayUnit, NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
     Functor.rightUnitor_inv_app]
   simp only [Category.assoc, Category.id_comp, Functor.map_comp]
-  have hcomp := sections_map_unit_comp_compIso_inv (Spec.map (CommRingCat.ofHom φ)) f' K
+  have hcomp := sections_map_unit_comp_compIso_inv (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) f' K
   rw [hcomp]
   have hB : (sectionsUnit f').app K ≫
       (restrictScalarsIdDerivedIso (RingHom.id B) rfl).hom.app
@@ -477,48 +479,48 @@ theorem lerayIso_structure_comp
       ((restrictScalarsIdDerivedIso (RingHom.id B) rfl).hom.app _))
     ((ModuleCat.restrictScalars φ).mapDerivedCategory.map
       ((homotopyCompBaseIso (baseSections f') (ModuleCat.restrictScalars (RingHom.id B))
-        (compositeSections (𝟙 (Spec (CommRingCat.of B))) f')
+        (compositeSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of B))) f')
         (baseSectionsRestrictIso (RingHom.id B) (𝟙 _) f' f' wid')).hom.app K))
     ((ModuleCat.restrictScalars φ).mapDerivedCategory.map
       (DerivedCategory.Qh.map ((Functor.mapHomotopyCategoryCompIso
-        (pushforwardSectionsIso (𝟙 (Spec (CommRingCat.of B))) f') (ComplexShape.up ℤ)).inv.app K)))
+        (pushforwardSectionsIso (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of B))) f') (ComplexShape.up ℤ)).inv.app K)))
     ((ModuleCat.restrictScalars φ).mapDerivedCategory.map
-      ((sectionsUnit (𝟙 (Spec (CommRingCat.of B)))).app
+      ((sectionsUnit (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of B)))).app
         (((modulePushforward f'.toLRSHom.toShHom).mapHomotopyCategory (ComplexShape.up ℤ)).obj K)))
     ((ModuleCat.restrictScalars φ).mapDerivedCategory.map
-      ((sections (𝟙 (Spec (CommRingCat.of B)))).map
+      ((sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of B)))).map
         ((derivedPushforwardUnit f'.toLRSHom.toShHom).app K)))
-    ((lerayIso φ (𝟙 _) (𝟙 _) (Spec.map (CommRingCat.ofHom φ)) (specMap_comp_id φ)).hom.app
+    ((lerayIso φ (𝟙 _) (𝟙 _) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (specMap_comp_id φ)).hom.app
       (DerivedCategory.Qh.obj
         (((modulePushforward f'.toLRSHom.toShHom).mapHomotopyCategory (ComplexShape.up ℤ)).obj K)))
-    ((homotopyCompBaseIso (baseSections (𝟙 (Spec (CommRingCat.of B))))
+    ((homotopyCompBaseIso (baseSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of B))))
         (ModuleCat.restrictScalars φ)
-        (compositeSections (𝟙 (Spec (CommRingCat.of A))) (Spec.map (CommRingCat.ofHom φ)))
-        (baseSectionsRestrictIso φ (𝟙 _) (𝟙 _) (Spec.map (CommRingCat.ofHom φ))
+        (compositeSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A))) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))
+        (baseSectionsRestrictIso φ (𝟙 _) (𝟙 _) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
           (specMap_comp_id φ))).hom.app
       (((modulePushforward f'.toLRSHom.toShHom).mapHomotopyCategory (ComplexShape.up ℤ)).obj K))
     (DerivedCategory.Qh.map ((Functor.mapHomotopyCategoryCompIso
-        (pushforwardSectionsIso (𝟙 (Spec (CommRingCat.of A))) (Spec.map (CommRingCat.ofHom φ)))
+        (pushforwardSectionsIso (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A))) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))
         (ComplexShape.up ℤ)).inv.app
       (((modulePushforward f'.toLRSHom.toShHom).mapHomotopyCategory (ComplexShape.up ℤ)).obj K)))
-    ((sectionsUnit (𝟙 (Spec (CommRingCat.of A)))).app
-      (((modulePushforward (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom).mapHomotopyCategory
+    ((sectionsUnit (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).app
+      (((modulePushforward (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom).mapHomotopyCategory
         (ComplexShape.up ℤ)).obj
         (((modulePushforward f'.toLRSHom.toShHom).mapHomotopyCategory (ComplexShape.up ℤ)).obj K)))
-    ((homotopyBaseSections (𝟙 (Spec (CommRingCat.of A)))).map
+    ((homotopyBaseSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map
       ((Functor.mapHomotopyCategoryCompIso
         (modulePushforwardComp f'.toLRSHom.toShHom
-          (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom)
         (ComplexShape.up ℤ)).inv.app K))
     ?_ ?_ ?_ ?_ ?_
   · have h := congrArg (ModuleCat.restrictScalars φ).mapDerivedCategory.map hB
     simp only [Functor.map_comp, lerayUnit, NatTrans.comp_app, Functor.whiskerRight_app,
       Functor.whiskerLeft_app] at h
     exact h
-  · exact (lerayIso φ (𝟙 _) (𝟙 _) (Spec.map (CommRingCat.ofHom φ))
+  · exact (lerayIso φ (𝟙 _) (𝟙 _) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
       (specMap_comp_id φ)).hom.naturality _
-  · exact lerayIso_hom_app_fac φ (𝟙 _) (𝟙 _) (Spec.map (CommRingCat.ofHom φ)) (specMap_comp_id φ) _
-  · exact ((sectionsUnit (𝟙 (Spec (CommRingCat.of A)))).naturality _).symm
+  · exact lerayIso_hom_app_fac φ (𝟙 _) (𝟙 _) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (specMap_comp_id φ) _
+  · exact ((sectionsUnit (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).naturality _).symm
   · exact lerayIso_structure_comp_identifications φ f' w' wid' K
 
 end Composite
@@ -527,18 +529,18 @@ end Composite
 
 section Transport
 
-variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X' : Scheme.{u}}
-  (f' : X' ⟶ Spec (CommRingCat.of B))
+variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X' : AlgebraicGeometry.Scheme.{u}}
+  (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of B))
 
 /-- The Leray isomorphisms along two equal morphisms `k = k' : X' ⟶ Spec A` agree, up to the
 transport between the two derived direct images. -/
-theorem lerayIso_hom_app_comp_eqToHom {k k' : X' ⟶ Spec (CommRingCat.of A)} (hk : k = k')
-    (wk : k ≫ 𝟙 _ = f' ≫ Spec.map (CommRingCat.ofHom φ))
-    (wk' : k' ≫ 𝟙 _ = f' ≫ Spec.map (CommRingCat.ofHom φ))
+theorem lerayIso_hom_app_comp_eqToHom {k k' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)} (hk : k = k')
+    (wk : k ≫ 𝟙 _ = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
+    (wk' : k' ≫ 𝟙 _ = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
     (G : DerivedCategory (SheafOfModules.{u} (structureSheafRing X'.toRingedSpace)))
     (h : (derivedPushforward k.toLRSHom.toShHom).obj G =
       (derivedPushforward k'.toLRSHom.toShHom).obj G) :
-    (lerayIso φ (𝟙 _) f' k wk).hom.app G ≫ (sections (𝟙 (Spec (CommRingCat.of A)))).map
+    (lerayIso φ (𝟙 _) f' k wk).hom.app G ≫ (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map
       (eqToHom h) = (lerayIso φ (𝟙 _) f' k' wk').hom.app G := by
   subst hk
   rw [eqToHom_refl, CategoryTheory.Functor.map_id]
@@ -550,8 +552,8 @@ end Transport
 
 section FlatBaseChange
 
-variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : Scheme.{u}}
-  (f : X ⟶ Spec (CommRingCat.of A)) (f' : X' ⟶ Spec (CommRingCat.of B)) (g : X' ⟶ X)
+variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of B)) (g : X' ⟶ X)
 
 /-- **Derived global sections commute with flat base change over an affine base.** Let
 `f : X ⟶ Spec A` be flat, quasi-compact and quasi-separated, let `φ : A ⟶ B` be a ring map and
@@ -559,22 +561,22 @@ let `X' = X ×_{Spec A} Spec B` with projections `g : X' ⟶ X` and `f' : X' ⟶
 `F ∈ D_QCoh(𝒪_X)` the adjoint `RΓ(X, F) ⊗ᴸ_A B ⟶ RΓ(X', Lg^* F)` of the pullback map of
 `AlgebraicGeometry.LerayOver.pullbackSectionsMap` is an isomorphism. -/
 theorem isIso_derivedBaseChangeComparison_pullbackSectionsMap
-    (sq : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
-    [QuasiCompact f] [QuasiSeparated f] [Flat f]
+    (sq : IsPullback g f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.Flat f]
     (F : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (hF : IsQuasicoherentDerived F) :
     IsIso (StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison.{u, u, u} φ
       (pullbackSectionsMap φ f f' g sq.w F)) := by
-  have wid : f ≫ 𝟙 (Spec (CommRingCat.of A)) =
-      f ≫ Spec.map (CommRingCat.ofHom (RingHom.id A)) := by simp
-  have wid' : f' ≫ 𝟙 (Spec (CommRingCat.of B)) =
-      f' ≫ Spec.map (CommRingCat.ofHom (RingHom.id B)) := by simp
-  have wgf : (g ≫ f) ≫ 𝟙 (Spec (CommRingCat.of A)) =
-      f' ≫ Spec.map (CommRingCat.ofHom φ) := by rw [Category.comp_id, sq.w]
-  have wfb : (f' ≫ Spec.map (CommRingCat.ofHom φ)) ≫ 𝟙 (Spec (CommRingCat.of A)) =
-      f' ≫ Spec.map (CommRingCat.ofHom φ) := Category.comp_id _
+  have wid : f ≫ 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)) =
+      f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.id A)) := by simp
+  have wid' : f' ≫ 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of B)) =
+      f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.id B)) := by simp
+  have wgf : (g ≫ f) ≫ 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)) =
+      f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := by rw [Category.comp_id, sq.w]
+  have wfb : (f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) ≫ 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)) =
+      f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := Category.comp_id _
   have sqRS : g.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
-      f'.toLRSHom.toShHom ≫ (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom :=
+      f'.toLRSHom.toShHom ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom :=
     AlgebraicGeometry.comp_toShHom_of_comm sq.w
   let μ : sections f ⟶ derivedPushforward f.toLRSHom.toShHom ⋙ sections (𝟙 _) :=
     (Functor.rightUnitor (sections f)).inv ≫
@@ -587,21 +589,21 @@ theorem isIso_derivedBaseChangeComparison_pullbackSectionsMap
   let G := (derivedPullback g.toLRSHom.toShHom).obj F
   let Λσ := (lerayIso φ f f' g sq.w).hom.app G
   let m := μ.app ((derivedPushforward g.toLRSHom.toShHom).obj G)
-  let ch := (sections (𝟙 (Spec (CommRingCat.of A)))).map
+  let ch := (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map
       ((derivedPushforwardCompIso g.toLRSHom.toShHom f.toLRSHom.toShHom).hom.app G)
   have hobj : (derivedPushforward (g.toLRSHom.toShHom ≫ f.toLRSHom.toShHom)).obj G =
       (derivedPushforward (f'.toLRSHom.toShHom ≫
-        (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom)).obj G := by rw [sqRS]
-  let e := (sections (𝟙 (Spec (CommRingCat.of A)))).map (eqToHom hobj)
-  let ci' := (sections (𝟙 (Spec (CommRingCat.of A)))).map
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom)).obj G := by rw [sqRS]
+  let e := (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map (eqToHom hobj)
+  let ci' := (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map
       ((derivedPushforwardCompIso f'.toLRSHom.toShHom
-        (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom).inv.app G)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom).inv.app G)
   let Λgf := (lerayIso φ (𝟙 _) f' (g ≫ f) wgf).hom.app G
-  let ci := (sections (𝟙 (Spec (CommRingCat.of A)))).map
+  let ci := (sections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).map
       ((derivedPushforwardCompIso g.toLRSHom.toShHom f.toLRSHom.toShHom).inv.app G)
-  let Λf'b := (lerayIso φ (𝟙 _) f' (f' ≫ Spec.map (CommRingCat.ofHom φ)) wfb).hom.app G
+  let Λf'b := (lerayIso φ (𝟙 _) f' (f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) wfb).hom.app G
   let ν := (ModuleCat.restrictScalars φ).mapDerivedCategory.map (μ'.app G)
-  let Λτ := (lerayIso φ (𝟙 _) (𝟙 _) (Spec.map (CommRingCat.ofHom φ)) (specMap_comp_id φ)).hom.app
+  let Λτ := (lerayIso φ (𝟙 _) (𝟙 _) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (specMap_comp_id φ)).hom.app
       ((derivedPushforward f'.toLRSHom.toShHom).obj G)
   have hM₃ : Λσ ≫ m ≫ ch ≫ e ≫ ci' = ν ≫ Λτ := chase₈ Λσ m ch e ci' Λgf ci Λf'b ν Λτ
     (congrArg (fun t => t.app G) (lerayIso_comp_structure φ f f' g sq.w wgf wid)).symm
@@ -618,14 +620,16 @@ theorem isIso_derivedBaseChangeComparison_pullbackSectionsMap
   have hqc : IsQuasicoherentDerived ((derivedPushforward f.toLRSHom.toShHom).obj F) :=
     isQuasicoherent_homologyFunctor_derivedPushforward f F hF
   have hbc := isIso_derivedBaseChangeMap_of_torIndependent sq
-    (torIndependent_of_flat_left f (Spec.map (CommRingCat.ofHom φ))) F hF
+    (torIndependent_of_flat_left f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))) F hF
   have hP₂ := isIso_derivedBaseChangeComparison_pullbackSectionsMap_spec φ _ hqc
   exact Stacks.Cohomology.DerivedBaseChange.isIso_homEquiv_symm_of_baseChange_canonical
     g.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
-    (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom sqRS adjE (lerayIso φ f f' g sq.w)
-    (lerayIso φ (𝟙 _) (𝟙 _) (Spec.map (CommRingCat.ofHom φ)) (specMap_comp_id φ)) μ μ' F
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom sqRS adjE (lerayIso φ f f' g sq.w)
+    (lerayIso φ (𝟙 _) (𝟙 _) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (specMap_comp_id φ)) μ μ' F
     hM₃ hP₂ hbc
 
 end FlatBaseChange
 
 end AlgebraicGeometry.LerayOver
+end
+end Stacks

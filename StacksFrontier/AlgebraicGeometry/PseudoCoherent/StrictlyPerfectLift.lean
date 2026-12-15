@@ -54,11 +54,13 @@ for `SheafOfModules.pushforward` goes through
 * [The Stacks Project, Section 6.16 (007S)](https://stacks.math.columbia.edu/tag/007S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -75,7 +77,7 @@ not preserve the biproduct. -/
 theorem retractMapBiproduct_i_desc [Preadditive C] [Preadditive D] {J : Type} [Fintype J]
     (F : C ⥤ D) [F.Additive] (c : J → C) [HasBiproduct c] [HasBiproduct (F.obj ∘ c)] {Z : C}
     (q : (⨁ c) ⟶ Z) :
-    (F.retractMapBiproduct c).i ≫ biproduct.desc (fun j => F.map (biproduct.ι c j ≫ q)) =
+    ((retractMapBiproduct F c)).i ≫ biproduct.desc (fun j => F.map (biproduct.ι c j ≫ q)) =
       F.map q := by
   change F.biproductComparison c ≫
     biproduct.desc (fun j => F.map (biproduct.ι c j ≫ q)) = F.map q
@@ -94,21 +96,22 @@ theorem retractMapBiproduct_i_desc_comp [Preadditive C] [Preadditive D] {J : Typ
     (F : C ⥤ D) [F.Additive] (c : J → C) [HasBiproduct c] [HasBiproduct (F.obj ∘ c)]
     {W Z : C} (q : (⨁ c) ⟶ Z) (p : W ⟶ Z) (b : ∀ j, (F.obj ∘ c) j ⟶ F.obj W)
     (hb : ∀ j, b j ≫ F.map p = F.map (biproduct.ι c j ≫ q)) :
-    ((F.retractMapBiproduct c).i ≫ biproduct.desc b) ≫ F.map p = F.map q :=
-  calc ((F.retractMapBiproduct c).i ≫ biproduct.desc b) ≫ F.map p
-      = (F.retractMapBiproduct c).i ≫ (biproduct.desc b ≫ F.map p) := Category.assoc _ _ _
-    _ = (F.retractMapBiproduct c).i ≫ biproduct.desc fun j => F.map (biproduct.ι c j ≫ q) := by
+    (((retractMapBiproduct F c)).i ≫ biproduct.desc b) ≫ F.map p = F.map q :=
+  calc (((retractMapBiproduct F c)).i ≫ biproduct.desc b) ≫ F.map p
+      = ((retractMapBiproduct F c)).i ≫ (biproduct.desc b ≫ F.map p) := Category.assoc _ _ _
+    _ = ((retractMapBiproduct F c)).i ≫ biproduct.desc fun j => F.map (biproduct.ι c j ≫ q) := by
         refine congrArg _ (biproduct.hom_ext' _ _ fun j => ?_)
         rw [← Category.assoc, biproduct.ι_desc, biproduct.ι_desc, hb j]
-    _ = F.map q := F.retractMapBiproduct_i_desc c q
+    _ = F.map q := (Functor.retractMapBiproduct_i_desc F c q)
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- An open subset of an open subspace `U` of `X`, viewed as an open subset of `X`, is
 contained in `U`. -/
@@ -236,3 +239,4 @@ theorem exists_local_lift_of_isDirectSummandOfFiniteFree
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

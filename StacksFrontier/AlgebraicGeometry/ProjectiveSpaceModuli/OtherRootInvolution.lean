@@ -117,8 +117,8 @@ namespace AlgebraicGeometry.Scheme.Modules
 variable {X : Scheme.{u}}
 
 /-- The tensor product of two isomorphisms of `𝒪_X`-modules. -/
-def tensorObjCongr {A A' B B' : X.Modules} (e : A ≅ A') (e' : B ≅ B') :
-    Scheme.Modules.tensorObj A B ≅ Scheme.Modules.tensorObj A' B' :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.tensorObjCongr {A A' B B' : X.Modules} (e : A ≅ A') (e' : B ≅ B') :
+    Stacks.AlgebraicGeometry.Scheme.Modules.tensorObj A B ≅ Stacks.AlgebraicGeometry.Scheme.Modules.tensorObj A' B' :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor _).mapIso e).app B ≪≫
     ((Stacks.SheafOfModules.Tensor.sheafTensor _).obj A').mapIso e'
 
@@ -131,7 +131,7 @@ variable {P : Scheme.{u}} (c : GeneratingTuple P 2) (t : GeneratingTuple P 1)
 /-- The invertible module `(M ⊗ L) ⊗ L` of which the binary quadratic form with coefficients
 `c = (M, (A, B, C))` evaluated at `t = (L, (z₀, z₁))` is a section. -/
 abbrev quadricModule : P.Modules :=
-  Scheme.Modules.tensorObj (Scheme.Modules.tensorObj c.bundle t.bundle) t.bundle
+  AlgebraicGeometry.Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.tensorObj c.bundle t.bundle) t.bundle
 
 /-- The module `(M ⊗ L) ⊗ L` is invertible. -/
 instance isInvertible_quadricModule :
@@ -159,7 +159,7 @@ theorem factorsThrough_quadric_iff {T : Scheme.{u}} (f : T ⟶ P) :
         ((pullbackTuple f t).coord j₀))
       (e : Γ(quadricModule c t, ⊤)) (he : f x ∈ Stacks.Ample.nonvanishingLocus _ e),
       stalkCoord _ (mem_nonvanishingLocus_pullbackGlobalSections f he)
-          (pullbackGlobalSections f _ (eval c t)) =
+          (AlgebraicGeometry.pullbackGlobalSections f _ (eval c t)) =
         quadPoly (tupleCoord _ hc) (tupleCoord _ ht) := by
     intro x
     obtain ⟨i₀, hc⟩ := c.exists_mem_nonvanishingLocus (f x)
@@ -192,13 +192,13 @@ theorem isRoot_quadric :
 
 /-- **The other root on the quadric**, `σ₃ : Z ⟶ ℙ¹`: the other root of the binary quadratic
 form at the root given by the inclusion. -/
-abbrev quadricOtherRoot : (quadric c t).subscheme ⟶ projectiveSpaceAtUniverse.{u} 1 :=
+abbrev quadricOtherRoot : (quadric c t).subscheme ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1 :=
   otherRoot (isRoot_quadric c t)
 
 /-! ### The covering involution of a family of quadrics over `W` -/
 
-variable {W : Scheme.{u}} {π : P ⟶ W} {τ : P ⟶ projectiveSpaceAtUniverse.{u} 1}
-  (hP : IsPullback π τ (terminal.from W) (terminal.from (projectiveSpaceAtUniverse.{u} 1)))
+variable {W : Scheme.{u}} {π : P ⟶ W} {τ : P ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1}
+  (hP : IsPullback π τ (terminal.from W) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1)))
   (hc : c.IsDeterminedBy π) (ht : Isomorphic t (tautological τ))
 
 include ht in
@@ -210,14 +210,14 @@ theorem isomorphic_pullbackTuple_tautological {T : Scheme.{u}} (f : T ⟶ P) :
     (isomorphic_symm (Quotient.exact (pointsOfHom_comp f τ)))
 
 /-- The tautological pairs of two equal morphisms are identified. -/
-theorem isomorphic_tautological_of_eq {T : Scheme.{u}} {g g' : T ⟶ projectiveSpaceAtUniverse.{u} 1}
+theorem isomorphic_tautological_of_eq {T : Scheme.{u}} {g g' : T ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1}
     (e : g = g') : Isomorphic (tautological g) (tautological g') := by
   subst e
   exact isomorphic_refl _
 
 /-- A point pulled back along `f` is identified with the tautological pair of any `g = f ≫ τ`. -/
 private theorem isomorphic_pullbackTuple_tautological_of_eq (ht : Isomorphic t (tautological τ))
-    {T : Scheme.{u}} {f : T ⟶ P} {g : T ⟶ projectiveSpaceAtUniverse.{u} 1} (e : f ≫ τ = g) :
+    {T : Scheme.{u}} {f : T ⟶ P} {g : T ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1} (e : f ≫ τ = g) :
     Isomorphic (pullbackTuple f t) (tautological g) :=
   e ▸ isomorphic_pullbackTuple_tautological t ht f
 
@@ -328,14 +328,14 @@ def quadricInvolutionPullbackIso {Y : Scheme.{u}} (g : P ⟶ Y) (hg : ∃ k : W 
 `σ^*𝓛 ⊗ 𝓛² ≅ 𝓜 ⊗ 𝓛`. It is `Stacks.BinaryQuadric.otherRootTwistIso` on `Z`: the pullback of
 `𝓛` along `σ` is the pullback of `𝒪(1)` along the other root. -/
 def quadricInvolutionTwistIso :
-    Scheme.Modules.tensorObj
+    AlgebraicGeometry.Scheme.Modules.tensorObj
         ((Scheme.Modules.pullback (quadricInvolution c t hP hc ht)).obj
           ((Scheme.Modules.pullback (quadric c t).subschemeι).obj t.bundle))
-        (Scheme.Modules.tensorObj ((Scheme.Modules.pullback (quadric c t).subschemeι).obj t.bundle)
+        (AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback (quadric c t).subschemeι).obj t.bundle)
           ((Scheme.Modules.pullback (quadric c t).subschemeι).obj t.bundle)) ≅
-      Scheme.Modules.tensorObj ((Scheme.Modules.pullback (quadric c t).subschemeι).obj c.bundle)
+      AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback (quadric c t).subschemeι).obj c.bundle)
         ((Scheme.Modules.pullback (quadric c t).subschemeι).obj t.bundle) :=
-  Scheme.Modules.tensorObjCongr
+  AlgebraicGeometry.Scheme.Modules.tensorObjCongr
       (isomorphic_pullbackTuple_quadricInvolution c t hP hc ht).choose (Iso.refl _) ≪≫
     otherRootTwistIso (isRoot_quadric c t)
 

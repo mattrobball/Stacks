@@ -74,7 +74,7 @@ instance isIso_abelianComparisonPullback_rightDerivedFunctorPlusUnit
       X).rightDerivedFunctorPlusUnith := by
   have := (abelianComparisonAdjunction S.fineCoverage S.coarseCoverage
     S.coarse_le_fine X).isLeftAdjoint
-  exact Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology _
+  exact CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology _
 
 /-- **The mate of the square of topoi of Stacks 0EZ2 on abelian sheaves.** The natural map
 `ε_Y^{-1} ∘ f_{τ',*} ⟶ f_{τ,*} ∘ ε_X^{-1}` of inverse images obtained from the strict identity
@@ -125,7 +125,7 @@ def derivedComparisonBaseChangeOnHomotopy (S : CohomologyComparison C) {X Y : C}
     Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (Fc ⋙ EY))).hom
       DerivedCategory.Plus.Qh ≫
     Functor.whiskerRight
-      (Functor.mapHomotopyCategoryPlusNatTrans (abelianComparisonBaseChange S f))
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (abelianComparisonBaseChange S f))
       DerivedCategory.Plus.Qh ≫
     Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (EX ⋙ Ff))).inv
       DerivedCategory.Plus.Qh ≫
@@ -212,7 +212,7 @@ unit followed by the unit of right derivation of `ε_{X,*}` and the degreewise d
 action of the exact functor `ε_X^{-1}`. -/
 def derivedComparisonUnit (S : CohomologyComparison C) (X : C) :
     𝟭 (DerivedCategory.Plus (AbelianSheaves S.coarseCoverage.toGrothendieck X)) ⟶
-      (abelianComparisonPullback S.fineCoverage S.coarseCoverage X).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback S.fineCoverage S.coarseCoverage X)) ⋙
         (abelianComparisonPushforward S.fineCoverage S.coarseCoverage
           S.coarse_le_fine X).rightDerivedFunctorPlus :=
   let A := AbelianSheaves S.coarseCoverage.toGrothendieck X
@@ -220,13 +220,13 @@ def derivedComparisonUnit (S : CohomologyComparison C) (X : C) :
   let R := abelianComparisonPushforward S.fineCoverage S.coarseCoverage S.coarse_le_fine X
   (Localization.fullyFaithfulWhiskeringLeft DerivedCategory.Plus.Qh
     (HomotopyCategory.Plus.quasiIso A) _).preimage
-      (Functor.whiskerRight (Functor.mapHomotopyCategoryPlusIdComparison A)
+      (Functor.whiskerRight (CategoryTheory.Functor.mapHomotopyCategoryPlusIdComparison A)
           DerivedCategory.Plus.Qh ≫
         Functor.whiskerRight (abelianComparisonHomotopyUnit S X) DerivedCategory.Plus.Qh ≫
         Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (L ⋙ R))).inv
           DerivedCategory.Plus.Qh ≫
         Functor.whiskerLeft L.mapHomotopyCategoryPlus R.rightDerivedFunctorPlusUnith ≫
-        Functor.whiskerRight L.mapDerivedCategoryPlusFactorsh.inv R.rightDerivedFunctorPlus)
+        Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).inv R.rightDerivedFunctorPlus)
 
 /-- After restriction along the localization functor, the derived unit is the ordinary
 adjunction unit followed by the unit of right derivation and the degreewise description of the
@@ -237,13 +237,13 @@ theorem derivedComparisonUnit_fac (S : CohomologyComparison C) (X : C) :
       let L := abelianComparisonPullback S.fineCoverage S.coarseCoverage X
       let R := abelianComparisonPushforward S.fineCoverage S.coarseCoverage
         S.coarse_le_fine X
-      Functor.whiskerRight (Functor.mapHomotopyCategoryPlusIdComparison A)
+      Functor.whiskerRight (CategoryTheory.Functor.mapHomotopyCategoryPlusIdComparison A)
           DerivedCategory.Plus.Qh ≫
         Functor.whiskerRight (abelianComparisonHomotopyUnit S X) DerivedCategory.Plus.Qh ≫
         Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (L ⋙ R))).inv
           DerivedCategory.Plus.Qh ≫
         Functor.whiskerLeft L.mapHomotopyCategoryPlus R.rightDerivedFunctorPlusUnith ≫
-        Functor.whiskerRight L.mapDerivedCategoryPlusFactorsh.inv R.rightDerivedFunctorPlus) :=
+        Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).inv R.rightDerivedFunctorPlus) :=
   (Localization.fullyFaithfulWhiskeringLeft DerivedCategory.Plus.Qh
     (HomotopyCategory.Plus.quasiIso
       (AbelianSheaves S.coarseCoverage.toGrothendieck X)) _).map_preimage _

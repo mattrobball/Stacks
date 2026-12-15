@@ -127,7 +127,7 @@ theorem picardClassOf_divisorSheaf_zeroScheme {Y : Scheme.{u}} (L : Y.Modules)
   have hreg := (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection
     Y L s).mp hD
   exact picardClassOf_eq_of_iso _ _ _ _ _
-    (invertibleSheafIsoZeroSchemeOfIsRegularSection L s hreg).symm
+    (AlgebraicGeometry.invertibleSheafIsoZeroSchemeOfIsRegularSection L s hreg).symm
 
 /-- **Clause (3)(c) of Section 45.12 together with condition (5)** for `A`: the closed immersion
 `𝐏(𝓕) ⟶ 𝐏(ℰ)` is a morphism of smooth projective schemes over `k`, exhibiting `𝐏(𝓕)` as an
@@ -289,7 +289,7 @@ theorem twistRule_map {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X 
 omit [CharZero F] in
 /-- The twisted rule of `exp(c₁^A(ℒ))` is `exp(c₁^H(ℒ))`. -/
 theorem twistRule_exp [CharZero F] (hA1 : 𝔇.CoproductAxiom) (hA3 : 𝔇.ProjectiveBundleAxiom)
-    (X : (SmoothProjectiveScheme k).FullSubcategory) (L : ((toScheme k).obj X).picardGroup) :
+    (X : (SmoothProjectiveScheme k).FullSubcategory) (L : (AlgebraicGeometry.Scheme.picardGroup ((toScheme k).obj X))) :
     𝔇.twistRule (Weak.expFirstChernClass (𝔇.toChernSetup hA1 hA3) X L : PowerSeries (𝔇.A X)) =
       𝔇.expTw X (𝔇.c₁ X L) := funext fun n => by
   apply (𝔇.κ X n).injective
@@ -334,35 +334,35 @@ provides when `H^*` is nonzero in negative degrees; see the module documentation
 theorem existsUnique_cohomologicalChernCharacter [CharZero F] (hA1 : 𝔇.CoproductAxiom)
     (hA2 : 𝔇.PullbackAxiom) (hA3 : 𝔇.ProjectiveBundleAxiom) (hA4 : 𝔇.DivisorAxiom) :
     ∃! ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-        VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n,
+        AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n,
       (∀ X α (n : ℕ), ch X α n ∈
           LinearMap.range (tateTwistMap (L := 𝔇.tate) (𝔇.grade X (2 * (n : ℤ))).subtype n)) ∧
         (∀ X α β, ch X (α + β) = ch X α + ch X β) ∧
         (∀ X α β, ch X (α * β) = 𝔇.cupConv X (ch X α) (ch X β)) ∧
         (∀ X, ch X 1 = 𝔇.oneConv X) ∧
         (∀ {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y) α (n : ℕ),
-          ch X (VectorBundleKZero.pullbackRingHom ((toScheme k).map f) α) n =
+          ch X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom ((toScheme k).map f) α) n =
             𝔇.pullTw f n (ch Y α n)) ∧
           ∀ X (L : ((toScheme k).obj X).Modules)
             (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
               ((toScheme k).obj X).ringCatSheaf.property L),
-            ch X (VectorBundleKZero.classOf _ L) = 𝔇.expTw X (𝔇.c₁ X (picardClassOf _ L hL)) := by
+            ch X (AlgebraicGeometry.VectorBundleKZero.classOf _ L) = 𝔇.expTw X (𝔇.c₁ X (picardClassOf _ L hL)) := by
   obtain ⟨ch, -, hgr, hpull, hinv⟩ :=
     Weak.exists_cohomologicalChernCharacter_of_source (𝔇.toChernSetup hA1 hA3)
     (𝔇.isRationallyGraded hA1 hA3) (𝔇.pullbackFirstChernCondition hA1 hA3 hA2)
     (𝔇.bundleCompareClause hA1 hA3) (𝔇.divisorDatumClause hA1 hA3 hA4)
   -- the constructed rule, read with values in `∏_{i ≥ 0} A^i(X)`
-  let ch₀ : ∀ X, VectorBundleKZero ((toScheme k).obj X) →+* PowerSeries (𝔇.A X) := ch
+  let ch₀ : ∀ X, AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) →+* PowerSeries (𝔇.A X) := ch
   have hgr₀ : ∀ X α (n : ℕ),
       ((PowerSeries.coeff n (ch₀ X α) : 𝔇.A X) : 𝔇.H X) ∈ 𝔇.grade X (2 * (n : ℤ)) :=
     fun X α n => Weak.mem_gradedPowerSeries.mp (hgr X α) n
   have hpull₀ : ∀ {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y) α,
       PowerSeries.map (𝔇.pullA f).toRingHom (ch₀ Y α) =
-        ch₀ X (VectorBundleKZero.pullbackRingHom ((toScheme k).map f) α) := fun f α => hpull f α
+        ch₀ X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom ((toScheme k).map f) α) := fun f α => hpull f α
   have hinv₀ : ∀ X (L : ((toScheme k).obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
         ((toScheme k).obj X).ringCatSheaf.property L),
-      ch₀ X (VectorBundleKZero.classOf _ L) =
+      ch₀ X (AlgebraicGeometry.VectorBundleKZero.classOf _ L) =
         (Weak.expFirstChernClass (𝔇.toChernSetup hA1 hA3) X (picardClassOf _ L hL) :
           PowerSeries (𝔇.A X)) := hinv
   refine ⟨fun X α => 𝔇.twistRule (ch₀ X α),
@@ -380,7 +380,7 @@ theorem existsUnique_cohomologicalChernCharacter [CharZero F] (hA1 : 𝔇.Coprod
   · change 𝔇.twistRule (ch₀ X 1) = _
     rw [map_one]
     exact 𝔇.twistRule_one X
-  · change 𝔇.twistRule (ch₀ _ (VectorBundleKZero.pullbackRingHom _ α)) n = _
+  · change 𝔇.twistRule (ch₀ _ (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom _ α)) n = _
     rw [← hpull₀ f α]
     exact 𝔇.twistRule_map f _ n
   · change 𝔇.twistRule (ch₀ X _) = _
@@ -388,14 +388,14 @@ theorem existsUnique_cohomologicalChernCharacter [CharZero F] (hA1 : 𝔇.Coprod
     exact 𝔇.twistRule_exp hA1 hA3 X _
   · rintro ch' ⟨hgr', hadd', hmul', hone', hpull', hinv'⟩
     -- the rule with values in `∏_{i ≥ 0} A^i(X)` read off `ch'` in coordinates
-    let lift : ∀ X, VectorBundleKZero ((toScheme k).obj X) → PowerSeries (𝔇.A X) := fun X α =>
+    let lift : ∀ X, AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → PowerSeries (𝔇.A X) := fun X α =>
       PowerSeries.mk fun n => ⟨𝔇.κ X n (ch' X α n), mem_evenPart_of_mem _
         ((𝔇.mem_range_tateTwistMap_iff _ _ _).mp (hgr' X α n))⟩
     have hlift : ∀ X α, 𝔇.twistRule (lift X α) = ch' X α := fun X α => funext fun n => by
       apply (𝔇.κ X n).injective
       rw [κ_twistRule, PowerSeries.coeff_mk]
     have h0 : ∀ X, ch' X 0 = 0 := fun X => by simpa using hadd' X 0 0
-    let ψ : ∀ X, VectorBundleKZero ((toScheme k).obj X) →+* PowerSeries (𝔇.A X) := fun X =>
+    let ψ : ∀ X, AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) →+* PowerSeries (𝔇.A X) := fun X =>
       { toFun := lift X
         map_one' := 𝔇.twistRule_injective X (by rw [hlift, hone', twistRule_one])
         map_mul' := fun α β => 𝔇.twistRule_injective X (by
@@ -406,13 +406,13 @@ theorem existsUnique_cohomologicalChernCharacter [CharZero F] (hA1 : 𝔇.Coprod
     have hψ : ∀ X α, 𝔇.twistRule (ψ X α) = ch' X α := hlift
     have hpullψ : ∀ {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y) α,
         PowerSeries.map (𝔇.pullA f).toRingHom (ψ Y α) =
-          ψ X (VectorBundleKZero.pullbackRingHom ((toScheme k).map f) α) := fun f α =>
+          ψ X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom ((toScheme k).map f) α) := fun f α =>
       𝔇.twistRule_injective _ (funext fun n => by
         rw [twistRule_map, hψ, hψ, hpull'])
     have hinvψ : ∀ X (L : ((toScheme k).obj X).Modules)
         (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
           ((toScheme k).obj X).ringCatSheaf.property L),
-        ψ X (VectorBundleKZero.classOf _ L) =
+        ψ X (AlgebraicGeometry.VectorBundleKZero.classOf _ L) =
           (Weak.expFirstChernClass (𝔇.toChernSetup hA1 hA3) X (picardClassOf _ L hL) :
             PowerSeries (𝔇.A X)) :=
       fun X L hL => 𝔇.twistRule_injective _ (by rw [hψ, hinv' X L hL, twistRule_exp])

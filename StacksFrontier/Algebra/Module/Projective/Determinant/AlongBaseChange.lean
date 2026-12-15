@@ -27,6 +27,7 @@ determinant line of `M` into the determinant line of `N`. When `φ` exhibits `N`
   at the prime below.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v w x
@@ -215,3 +216,4 @@ end Comp
 end ProjectiveDeterminant
 
 end
+end Stacks

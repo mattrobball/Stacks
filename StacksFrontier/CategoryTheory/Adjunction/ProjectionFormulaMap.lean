@@ -38,13 +38,15 @@ isomorphism.
   time.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open scoped CategoryTheory.Prod
 
-variable {C : Type*} {D : Type*} [Category C] [Category D]
+variable {C : Type*} {D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D]
   {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
   (A : C × C ⥤ C) (B : D × D ⥤ D) (α : A ⋙ L ⟶ L.prod L ⋙ B)
 
@@ -72,7 +74,7 @@ public lemma map_adjunctionTensorMap_comp_counit (G : D) (H : C) :
       α.app (R.obj G, H) ≫ B.map (adj.counit.app G ×ₘ 𝟙 (L.obj H)) := by
   have h := (adj.homEquiv (A.obj (R.obj G, H)) (B.obj (G, L.obj H))).symm_apply_apply
     (α.app (R.obj G, H) ≫ B.map (adj.counit.app G ×ₘ 𝟙 (L.obj H)))
-  rw [Adjunction.homEquiv_counit] at h
+  rw [CategoryTheory.Adjunction.homEquiv_counit] at h
   exact h
 
 /-- The canonical map, written through the unit of the adjunction. -/
@@ -81,7 +83,7 @@ public lemma adjunctionTensorMap_eq_unit_comp (G : D) (H : C) :
       adj.unit.app (A.obj (R.obj G, H)) ≫
         R.map (α.app (R.obj G, H) ≫ B.map (adj.counit.app G ×ₘ 𝟙 (L.obj H))) := by
   unfold adjunctionTensorMap
-  exact Adjunction.homEquiv_unit adj _ _ _
+  exact CategoryTheory.Adjunction.homEquiv_unit adj _ _ _
 
 /-- Transposing the canonical map after a morphism `u ×ₘ k` in the source. -/
 private lemma homEquiv_symm_map_comp_adjunctionTensorMap {F : C} {G' : D} {H H' : C}
@@ -89,16 +91,16 @@ private lemma homEquiv_symm_map_comp_adjunctionTensorMap {F : C} {G' : D} {H H' 
     (adj.homEquiv _ _).symm (A.map (u ×ₘ k) ≫ adjunctionTensorMap adj A B α G' H') =
       α.app (F, H) ≫ B.map (L.map u ×ₘ L.map k) ≫ B.map (adj.counit.app G' ×ₘ 𝟙 (L.obj H')) := by
   unfold adjunctionTensorMap
-  rw [Adjunction.homEquiv_naturality_left_symm, Equiv.symm_apply_apply,
-    ← Category.assoc, bifunctor_comparison_naturality A B α u k, Category.assoc]
+  rw [CategoryTheory.Adjunction.homEquiv_naturality_left_symm, Equiv.symm_apply_apply,
+    ← CategoryTheory.Category.assoc, bifunctor_comparison_naturality A B α u k, CategoryTheory.Category.assoc]
 
 /-- The canonical map is natural in both arguments. -/
 public lemma adjunctionTensorMap_natural {G G' : D} {H H' : C} (g : G ⟶ G') (k : H ⟶ H') :
     A.map (R.map g ×ₘ k) ≫ adjunctionTensorMap adj A B α G' H' =
       adjunctionTensorMap adj A B α G H ≫ R.map (B.map (g ×ₘ L.map k)) := by
   apply (adj.homEquiv _ _).symm.injective
-  rw [homEquiv_symm_map_comp_adjunctionTensorMap, Adjunction.homEquiv_naturality_right_symm,
-    adjunctionTensorMap, Equiv.symm_apply_apply, Category.assoc, ← Functor.map_comp]
+  rw [homEquiv_symm_map_comp_adjunctionTensorMap, CategoryTheory.Adjunction.homEquiv_naturality_right_symm,
+    adjunctionTensorMap, Equiv.symm_apply_apply, CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp]
   rw [← B.map_comp]
   congr 2
   apply Prod.ext
@@ -124,3 +126,4 @@ carries it through to every consumer that had them from here. -/
 end CategoryTheory
 
 end
+end Stacks

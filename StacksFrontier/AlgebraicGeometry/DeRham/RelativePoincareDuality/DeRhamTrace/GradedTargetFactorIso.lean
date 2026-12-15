@@ -23,15 +23,16 @@ spelling of the underlying morphism of `f` and reduced to the composition isomor
 * [Stacks, Tag 0FP6](https://stacks.math.columbia.edu/tag/0FP6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.StandardDerivedModel
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
 open Stacks.DeRhamDirectImage (inverseImageBase toInverseImageBase inverseImageBaseProjection)
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces (pushforwardComplex)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward derivedPushforwardCompIso
@@ -42,8 +43,9 @@ open Stacks.DerivedTensor.RingedSite (DerivedModules)
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The isomorphism `Rg_* ≅ Rι_* ⋙ Rπ_*` of derived direct images, for a morphism `g` of
 ringed spaces with `ι ≫ π = g`, where `ι : X ⟶ (X, f⁻¹𝒪_S)` and `π : (X, f⁻¹𝒪_S) ⟶ S`. -/
@@ -65,3 +67,5 @@ theorem inverseImageBaseFactorIso_rfl :
   simp [inverseImageBaseFactorIso]
 
 end AlgebraicGeometry.Scheme.Hom
+end
+end Stacks

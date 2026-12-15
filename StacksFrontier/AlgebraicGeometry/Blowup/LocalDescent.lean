@@ -47,18 +47,20 @@ where the pullback squares are formed, with the two reconciled only by `exact`.
 * [Stacks Project, Tag 0806](https://stacks.math.columbia.edu/tag/0806)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Two morphisms into a blowup over the same morphism to the base agree**, as soon as the
 inverse image of the centre along that morphism is an effective Cartier divisor: the blowup is
 terminal among such morphisms. -/
-theorem blowUp_hom_ext {X Y : Scheme.{u}} (I : X.IdealSheafData) (f : Y ⟶ X)
+theorem blowUp_hom_ext {X Y : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (f : Y ⟶ X)
     (hf : Stacks.Divisors.IsEffectiveCartierDivisor (I.comap f))
     (g h : Y ⟶ blowUp I) (hg : g ≫ blowUpToBase I = f) (hh : h ≫ blowUpToBase I = f) :
     g = h := by
@@ -71,15 +73,15 @@ theorem blowUp_hom_ext {X Y : Scheme.{u}} (I : X.IdealSheafData) (f : Y ⟶ X)
 
 /-- The inverse image of the centre along a base change of the blowup morphism is an effective
 Cartier divisor: the exceptional divisor pulls back along a flat morphism. -/
-theorem isEffectiveCartierDivisor_comap_pullbackHom {X : Scheme.{u}} (I : X.IdealSheafData)
+theorem isEffectiveCartierDivisor_comap_pullbackHom {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (𝒰 : X.OpenCover) (i : 𝒰.I₀) :
     Stacks.Divisors.IsEffectiveCartierDivisor
       (I.comap (pullback.snd (blowUpToBase I) (𝒰.f i) ≫ 𝒰.f i)) := by
-  have hp : Flat (pullback.fst (blowUpToBase I) (𝒰.f i)) := inferInstance
+  have hp : AlgebraicGeometry.Flat (pullback.fst (blowUpToBase I) (𝒰.f i)) := inferInstance
   have hP := Stacks.Divisors.isPullbackDefined_of_flat
     (pullback.fst (blowUpToBase I) (𝒰.f i)) (I.comap (blowUpToBase I))
     (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal I)
-  rw [← pullback.condition, Scheme.IdealSheafData.comap_comp]
+  rw [← pullback.condition, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
   exact hP
 
 /-- **A morphism to the base which is a blowup locally on the base is the blowup.**  Let `I` be a
@@ -94,7 +96,7 @@ the base agree once the inverse image of the centre is an effective Cartier divi
 the exceptional divisor.  So they glue to a morphism `g : Y ⟶ blowUp I` over `X`, and `g` is an
 isomorphism because being an isomorphism is Zariski local on the target and the base change of
 `g` along each member of the induced cover of the blowup is one of the local isomorphisms. -/
-theorem nonempty_overIso_blowUpToBase_of_openCover {X Y : Scheme.{u}} (I : X.IdealSheafData)
+theorem nonempty_overIso_blowUpToBase_of_openCover {X Y : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (f : Y ⟶ X) (𝒰 : X.OpenCover)
     (h : ∀ i, Nonempty (Over.mk (pullback.snd f (𝒰.f i)) ≅
       Over.mk (pullback.snd (blowUpToBase I) (𝒰.f i)))) :
@@ -112,13 +114,13 @@ theorem nonempty_overIso_blowUpToBase_of_openCover {X Y : Scheme.{u}} (I : X.Ide
     rw [← Category.assoc, hew i, ← pullback.condition]
   have hCart (i : 𝒰.I₀) : Stacks.Divisors.IsEffectiveCartierDivisor
       (I.comap (pullback.fst f (𝒰.f i) ≫ f)) := by
-    have hflat : Flat (e i).hom.left := by
+    have hflat : AlgebraicGeometry.Flat (e i).hom.left := by
       have := heIso i
       infer_instance
     have hp := Stacks.Divisors.isPullbackDefined_of_flat (e i).hom.left
       (I.comap (pullback.snd (blowUpToBase I) (𝒰.f i) ≫ 𝒰.f i))
       (isEffectiveCartierDivisor_comap_pullbackHom I 𝒰 i)
-    rw [hmap i, Scheme.IdealSheafData.comap_comp]
+    rw [hmap i, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
     exact hp
   set gLocal : (i : (𝒰.pullback₁ f).I₀) → (𝒰.pullback₁ f).X i ⟶ blowUp I :=
     fun i => (e i).hom.left ≫ pullback.fst (blowUpToBase I) (𝒰.f i) with hgL
@@ -136,16 +138,16 @@ theorem nonempty_overIso_blowUpToBase_of_openCover {X Y : Scheme.{u}} (I : X.Ide
       (I.comap ((𝒰.pullback₁ f).f i ≫ f)) (hCart i)
     have hCartOverlap : Stacks.Divisors.IsEffectiveCartierDivisor
         (I.comap ((pi ≫ (𝒰.pullback₁ f).f i) ≫ f)) := by
-      simpa only [Category.assoc, Scheme.IdealSheafData.comap_comp] using hp
+      simpa only [Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp] using hp
     refine blowUp_hom_ext I _ hCartOverlap _ _ ?_ ?_
     · rw [Category.assoc, hgLocal i, Category.assoc]
     · rw [Category.assoc, hgLocal j, hpi, hpj, ← Category.assoc, pullback.condition,
         Category.assoc]
-  set g := Scheme.Cover.glueMorphisms (𝒰.pullback₁ f) gLocal hcompat with hgdef
+  set g := AlgebraicGeometry.Scheme.Cover.glueMorphisms (𝒰.pullback₁ f) gLocal hcompat with hgdef
   have hι (i : (𝒰.pullback₁ f).I₀) : (𝒰.pullback₁ f).f i ≫ g = gLocal i :=
-    Scheme.Cover.ι_glueMorphisms (𝒰.pullback₁ f) gLocal hcompat i
+    AlgebraicGeometry.Scheme.Cover.ι_glueMorphisms (𝒰.pullback₁ f) gLocal hcompat i
   have hgb : g ≫ blowUpToBase I = f := by
-    refine Scheme.Cover.hom_ext (𝒰.pullback₁ f) _ _ fun i => ?_
+    refine AlgebraicGeometry.Scheme.Cover.hom_ext (𝒰.pullback₁ f) _ _ fun i => ?_
     rw [← Category.assoc, hι i, hgLocal i]
   have hPB (i : 𝒰.I₀) : IsPullback (pullback.fst f (𝒰.f i)) (e i).hom.left g
       (pullback.fst (blowUpToBase I) (𝒰.f i)) := by
@@ -155,7 +157,7 @@ theorem nonempty_overIso_blowUpToBase_of_openCover {X Y : Scheme.{u}} (I : X.Ide
       rw [hgb, hew i]
       exact IsPullback.of_hasPullback f (𝒰.f i)
     · exact hι i
-  have hkey : ∀ i : 𝒰.I₀, MorphismProperty.isomorphisms Scheme
+  have hkey : ∀ i : 𝒰.I₀, MorphismProperty.isomorphisms AlgebraicGeometry.Scheme
       (pullback.snd g (pullback.fst (blowUpToBase I) (𝒰.f i))) := by
     intro i
     have hi : IsIso ((hPB i).isoPullback.hom ≫
@@ -164,10 +166,11 @@ theorem nonempty_overIso_blowUpToBase_of_openCover {X Y : Scheme.{u}} (I : X.Ide
       exact heIso i
     exact IsIso.of_isIso_comp_left (hPB i).isoPullback.hom _
   have hgIso : IsIso g :=
-    MorphismProperty.of_zeroHypercover_target (P := .isomorphisms Scheme)
+    MorphismProperty.of_zeroHypercover_target (P := .isomorphisms AlgebraicGeometry.Scheme)
       (𝒰.pullback₁ (blowUpToBase I)) hkey
   exact ⟨Over.isoMk (asIso g) hgb⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

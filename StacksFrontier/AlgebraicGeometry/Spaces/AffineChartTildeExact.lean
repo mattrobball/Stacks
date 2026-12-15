@@ -23,6 +23,7 @@ at every quasi-coherent `F`, and that `Φ` is exact (Stacks 01I9 at the affine c
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.isClosedUnderKernels_quasicoherentSheaves_algebraicSpace
 attribute [local instance] AlgebraicGeometry.Space.isIso_affineChartTildeAdjunction_unit
@@ -31,13 +32,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (Y : AlgebraicSpaces B S hS) {A : SmallEtale B S hS Y.obj}
 
 /-- The inverse of the equivalence `Over A ≌ C` at a terminal object is a dense subsite. -/
@@ -53,21 +55,21 @@ instance isDenseSubsite_equivalenceOfIsTerminal_inverse (hA : IsTerminal A) :
 
 section Chart
 
-variable (hA : IsTerminal A) [IsAffine (chartScheme A)]
+variable (hA : IsTerminal A) [AlgebraicGeometry.IsAffine (chartScheme A)]
 
-omit [IsAffine (chartScheme A)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme A)] in
 /-- The equivalence `Mod(Y) ≌ Mod(chart scheme, étale)` of a terminal chart carries
 quasi-coherent modules to quasi-coherent modules, backwards. -/
 theorem isQuasicoherentOnSite_terminalChartModuleEquivalence_inverse_obj
     (N : SheafOfModules.{u} (representedSchemeStructureSheaf B S hS (chartFppfObject B S hS Y A)))
-    (hN : N.IsQuasicoherentOnSite) :
-    ((terminalChartModuleEquivalence B S hS Y hA).inverse.obj N).IsQuasicoherentOnSite := by
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((terminalChartModuleEquivalence B S hS Y hA).inverse.obj N)) := by
   let E₁ := terminalChartOverEquivalence B S hS Y hA
   let E₂ := chartModuleReindexEquivalence B S hS Y A
   let E₃ := representedSmallEtaleModuleEquivalence B S hS (chartFppfObject B S hS Y A)
-  have h₃ : (E₃.functor.obj N).IsQuasicoherentOnSite :=
+  have h₃ : (SheafOfModules.IsQuasicoherentOnSite (E₃.functor.obj N)) :=
     (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS _ N).2 hN
-  have h₂ : (E₂.inverse.obj (E₃.functor.obj N)).IsQuasicoherentOnSite := by
+  have h₂ : (SheafOfModules.IsQuasicoherentOnSite (E₂.inverse.obj (E₃.functor.obj N))) := by
     refine (@Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff _ _ _ _
       ((SmallEtale.topology B S hS Y.obj).over A)
       (SmallEtale.topology B S hS (chartSpace B S hS Y A).obj)
@@ -83,12 +85,12 @@ theorem isQuasicoherentOnSite_terminalChartModuleEquivalence_inverse_obj
 
 /-- `chartTildeFunctor` lands in the quasi-coherent modules. -/
 theorem isQuasicoherentOnSite_chartTildeFunctor_obj (M : ModuleCat.{u} Γ(chartScheme A, ⊤)) :
-    ((chartTildeFunctor B S hS Y hA).obj M).IsQuasicoherentOnSite := by
-  let G := (Scheme.Modules.restrictFunctor (chartScheme A).isoSpec.hom).obj
-    ((tilde.functor Γ(chartScheme A, ⊤)).obj M)
-  have hG : (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-      (chartScheme A) (chartFppfObject B S hS Y A).left.property).obj G |>.IsQuasicoherentOnSite :=
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleEquivalence' (associatedBigEtaleSite B)
+    (SheafOfModules.IsQuasicoherentOnSite ((chartTildeFunctor B S hS Y hA).obj M)) := by
+  let G := (AlgebraicGeometry.Scheme.Modules.restrictFunctor (chartScheme A).isoSpec.hom).obj
+    ((AlgebraicGeometry.tilde.functor Γ(chartScheme A, ⊤)).obj M)
+  have hG : (SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (chartScheme A) (chartFppfObject B S hS Y A).left.property).obj G |>(SheafOfModules.IsQuasicoherentOnSite (M := ·)) :=
+    ((SmallEtale.associatedModuleEquivalence' (associatedBigEtaleSite B)
       (chartScheme A) (chartFppfObject B S hS Y A).left.property).functor.obj
         ⟨G, inferInstance⟩).property
   exact isQuasicoherentOnSite_terminalChartModuleEquivalence_inverse_obj B S hS Y hA _ hG
@@ -96,18 +98,18 @@ theorem isQuasicoherentOnSite_chartTildeFunctor_obj (M : ModuleCat.{u} Γ(chartS
 /-- **`Φ` lands in the quasi-coherent modules.** -/
 theorem isQuasicoherentOnSite_affineChartTilde_obj
     (M : ModuleCat.{u} ((structureRingSheaf B S hS Y).obj.obj (op A))) :
-    ((affineChartTilde B S hS Y hA).obj M).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((affineChartTilde B S hS Y hA).obj M)) :=
   isQuasicoherentOnSite_chartTildeFunctor_obj B S hS Y hA _
 
 /-- **The counit `Φ Γ(A, F) ⟶ F` is invertible at a quasi-coherent `F`.** -/
 theorem isIso_affineChartTildeAdjunction_counit_app (F : Modules.{u, u} B S hS Y.obj Y.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso ((affineChartTildeAdjunction B S hS Y hA).counit.app F) := by
   let adj := affineChartTildeAdjunction B S hS Y hA
-  have hΓ : IsIso ((SheafOfModules.evaluation (structureRingSheaf B S hS Y) (op A)).map
+  have hΓ : IsIso ((_root_.SheafOfModules.evaluation (structureRingSheaf B S hS Y) (op A)).map
       (adj.counit.app F)) := by
-    have : IsIso (adj.unit.app ((SheafOfModules.evaluation (structureRingSheaf B S hS Y)
-        (op A)).obj F) ≫ (SheafOfModules.evaluation (structureRingSheaf B S hS Y) (op A)).map
+    have : IsIso (adj.unit.app ((_root_.SheafOfModules.evaluation (structureRingSheaf B S hS Y)
+        (op A)).obj F) ≫ (_root_.SheafOfModules.evaluation (structureRingSheaf B S hS Y) (op A)).map
           (adj.counit.app F)) := by
       rw [adj.right_triangle_components F]
       infer_instance
@@ -115,7 +117,7 @@ theorem isIso_affineChartTildeAdjunction_counit_app (F : Modules.{u, u} B S hS Y
   exact isIso_of_bijective_val_app_isTerminal B S hS Y
     (isQuasicoherentOnSite_affineChartTilde_obj B S hS Y hA _) hF _ hA ‹_›
     (ConcreteCategory.bijective_of_isIso
-      ((SheafOfModules.evaluation (structureRingSheaf B S hS Y) (op A)).map (adj.counit.app F)))
+      ((_root_.SheafOfModules.evaluation (structureRingSheaf B S hS Y) (op A)).map (adj.counit.app F)))
 
 /-- `Φ` is right exact, being a left adjoint. -/
 theorem preservesFiniteColimits_affineChartTilde :
@@ -129,8 +131,8 @@ include hA in
 /-- A quasi-coherent module with no sections over the terminal affine chart is zero. -/
 theorem isZero_of_isZero_val_app_of_isQuasicoherentOnSite (K : Modules.{u, u} B S hS Y.obj
     Y.property)
-    (hK : K.IsQuasicoherentOnSite)
-    (h : IsZero ((SheafOfModules.evaluation (structureRingSheaf B S hS Y) (op A)).obj K)) :
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K))
+    (h : IsZero ((_root_.SheafOfModules.evaluation (structureRingSheaf B S hS Y) (op A)).obj K)) :
     IsZero K := by
   have : IsIso (0 : K ⟶ K) := by
     refine isIso_of_bijective_val_app_isTerminal B S hS Y hK hK 0 hA ‹_› ?_
@@ -144,7 +146,7 @@ theorem mono_affineChartTilde_map
     (f : M ⟶ N) [Mono f] : Mono ((affineChartTilde B S hS Y hA).map f) := by
   let adj := affineChartTildeAdjunction B S hS Y hA
   let Γ : Modules.{u, u} B S hS Y.obj Y.property ⥤ _ :=
-    SheafOfModules.evaluation (structureRingSheaf B S hS Y) (op A)
+    _root_.SheafOfModules.evaluation (structureRingSheaf B S hS Y) (op A)
   let Φf := (affineChartTilde B S hS Y hA).map f
   have hnat : adj.unit.app M ≫ Γ.map Φf = f ≫ adj.unit.app N := (adj.unit.naturality f).symm
   have hΓ : Mono (Γ.map Φf) := by
@@ -155,7 +157,7 @@ theorem mono_affineChartTilde_map
     have : Mono (inv (adj.unit.app M)) := IsIso.mono_of_iso _
     have : Mono (f ≫ adj.unit.app N) := mono_comp _ _
     exact mono_comp _ _
-  have hKq : (kernel Φf).IsQuasicoherentOnSite :=
+  have hKq : (SheafOfModules.IsQuasicoherentOnSite (kernel Φf)) :=
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS Y.obj Y.property).O))).prop_kernel
@@ -201,3 +203,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

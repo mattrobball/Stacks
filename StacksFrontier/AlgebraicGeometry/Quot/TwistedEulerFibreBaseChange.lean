@@ -47,32 +47,34 @@ the field extension `κ(t') ⟶ κ(t)` (Stacks 073K, part (2)).
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CoherentHom
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {A A' : CoherentObject D}
 
 /-- The morphism of schemes `Spec κ(t) ⟶ Spec κ(h(t))` induced by the residue field map of the
 morphism `h` of test schemes underlying a morphism of `Coh_{X/B}`. -/
 def pointSchemeMap (m : CoherentHom A A') (t : A.testScheme) :
     A.pointScheme t ⟶ A'.pointScheme (m.baseScheme t) :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (m.baseScheme.residueFieldMap t))) (by
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (m.baseScheme.residueFieldMap t))) (by
     apply ObjectProperty.hom_ext
-    change Spec.map (m.baseScheme.residueFieldMap t) ≫
+    change AlgebraicGeometry.Spec.map (m.baseScheme.residueFieldMap t) ≫
         (A'.testScheme.fromSpecResidueField (m.baseScheme t) ≫ B.inclusion.map A'.T.left.hom) =
       A.testScheme.fromSpecResidueField t ≫ B.inclusion.map A.T.left.hom
-    rw [Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc]
+    rw [AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc]
     change A.testScheme.fromSpecResidueField t ≫ B.inclusion.map m.base.left.left ≫
         B.inclusion.map A'.T.left.hom = _
     rw [← Functor.map_comp]
@@ -85,7 +87,7 @@ theorem pointSchemeMap_comp_pointSchemeHom (m : CoherentHom A A') (t : A.testSch
     m.pointSchemeMap t ≫ A'.pointSchemeHom (m.baseScheme t) =
       A.pointSchemeHom t ≫ m.base.left :=
   Over.OverMorphism.ext <| ObjectProperty.hom_ext _ <|
-    Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField m.baseScheme t
+    AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField m.baseScheme t
 
 /-- **The morphism `Spec κ(t) ⟶ Spec κ(h(t))` of test schemes over `B`** induced by a morphism of
 `Coh_{X/B}` at a point `t` of the source test scheme. -/
@@ -171,3 +173,4 @@ end CoherentHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

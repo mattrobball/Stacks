@@ -34,17 +34,19 @@ quasi-coherent modules on `𝒮_Y`, by Stacks 0GQD for `Y`.
 * [Stacks Project, Tag 075D](https://stacks.math.columbia.edu/tag/075D)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Stack.isEquivalence_spaceQuasicoherentRestriction
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 section Spaces
 
@@ -176,8 +178,8 @@ abbrev compComparison (k : X ⟶ Y) (t : Y ⟶ Z) (M : SheafOfModules.{u} (space
 
 /-- The restriction to `X_étale` along a 2-morphism `θ : f₂ ⟶ f₁` of 1-morphisms into `𝒮_Z`. -/
 abbrev spaceTwoMorphism (f₁ f₂ : spaceCat X ⥤ spaceCat Z)
-    (hf₁ : (spaceProj X).IsFibredOneMorphism (spaceProj Z) f₁)
-    (hf₂ : (spaceProj X).IsFibredOneMorphism (spaceProj Z) f₂) (θ : f₂ ⟶ f₁)
+    (hf₁ : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) (spaceProj Z) f₁))
+    (hf₂ : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) (spaceProj Z) f₂)) (θ : f₂ ⟶ f₁)
     (hθ : ∀ W, (spaceProj Z).IsHomLift (𝟙 ((spaceProj Z).obj (f₂.obj W))) (θ.app W))
     (M : SheafOfModules.{u} (spaceRing Z)) :=
   Space.etaleRestrictedModuleInverseImageTwoMorphism C S hS (spaceProj X) (spaceProj Z)
@@ -188,8 +190,8 @@ abbrev spaceTwoMorphism (f₁ f₂ : spaceCat X ⥤ spaceCat Z)
 2-morphism of the 1-morphisms. -/
 theorem pullbackTransport_comp_spaceComparison {m₁ m₂ : X ⟶ Z} (h : m₁ = m₂)
     (f₁ f₂ : spaceCat X ⥤ spaceCat Z)
-    (hf₁ : (spaceProj X).IsFibredOneMorphism (spaceProj Z) f₁)
-    (hf₂ : (spaceProj X).IsFibredOneMorphism (spaceProj Z) f₂)
+    (hf₁ : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) (spaceProj Z) f₁))
+    (hf₂ : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) (spaceProj Z) f₂))
     (φ₁ : spaceFunctor m₁ ⋙ 𝟭 _ ≅ f₁) (φ₂ : spaceFunctor m₂ ⋙ 𝟭 _ ≅ f₂)
     (hφ₁ : ∀ W, (spaceProj Z).IsHomLift (𝟙 ((spaceProj Z).obj (f₁.obj W))) (φ₁.inv.app W))
     (hφ₂ : ∀ W, (spaceProj Z).IsHomLift (𝟙 ((spaceProj Z).obj (f₂.obj W))) (φ₂.inv.app W))
@@ -335,3 +337,4 @@ end Beta
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

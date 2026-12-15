@@ -47,15 +47,17 @@ functors.
 * [Stacks Project, Tag 0DPE](https://stacks.math.columbia.edu/tag/0DPE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y A : AlgebraicSpaces B S hS} {π : X ⟶ Y} {bX : X ⟶ A} {bY : Y ⟶ A}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -139,7 +141,7 @@ theorem isOpenImmersion_schemeBaseChangeOfMap (hopen : IsOpenImmersion B S hS π
     (T : SchemesOverPresheaf B S hS A) :
     IsOpenImmersion B S hS (schemeBaseChangeOfMap hπ T) := by
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -182,10 +184,10 @@ include hπ
 scheme. -/
 private theorem toImage_comp_ι_comp_snd (T : SchemesOverPresheaf B S hS A)
     (z : HilbertFamily bX T) :
-    z.Z.toImage (schemeBaseChangeOfMap hπ T) ≫
+    (CategoryTheory.Subfunctor.toImage z.Z (schemeBaseChangeOfMap hπ T)) ≫
         ((z.Z.image (schemeBaseChangeOfMap hπ T)).ι ≫ pullback.snd bY.hom T.hom) =
       z.Z.ι ≫ pullback.snd bX.hom T.hom := by
-  rw [← Category.assoc, Subfunctor.toImage_ι, Category.assoc, schemeBaseChangeOfMap_snd]
+  rw [← Category.assoc, CategoryTheory.Subfunctor.toImage_ι, Category.assoc, schemeBaseChangeOfMap_snd]
 
 variable (hopen : IsOpenImmersion B S hS π.hom)
 
@@ -195,7 +197,7 @@ include hopen
 theorem isAlgebraicSpace_image_Z (T : SchemesOverPresheaf B S hS A) (z : HilbertFamily bX T) :
     IsAlgebraicSpace B S hS (z.Z.image (schemeBaseChangeOfMap hπ T)).toFunctor := by
   have := mono_schemeBaseChangeOfMap hπ hopen T
-  exact z.closed.1.of_iso (asIso (z.Z.toImage (schemeBaseChangeOfMap hπ T)))
+  exact z.closed.1.of_iso (asIso ((CategoryTheory.Subfunctor.toImage z.Z (schemeBaseChangeOfMap hπ T))))
 
 /-- A property of morphisms of algebraic spaces over `S` stable under base change holds for the
 structure morphism of the image of a family exactly when it holds for the structure morphism of
@@ -211,7 +213,7 @@ private theorem property_image_iff (T : SchemesOverPresheaf B S hS A) (z : Hilbe
         ((z.Z.image (schemeBaseChangeOfMap hπ T)).ι ≫ pullback.snd bY.hom T.hom)) := by
   have := mono_schemeBaseChangeOfMap hπ hopen T
   refine property_iff_of_sourceIso P hP.respectsIso
-    (ObjectProperty.isoMk _ (asIso (z.Z.toImage (schemeBaseChangeOfMap hπ T)))) _ _ ?_
+    (ObjectProperty.isoMk _ (asIso ((CategoryTheory.Subfunctor.toImage z.Z (schemeBaseChangeOfMap hπ T))))) _ _ ?_
   exact ObjectProperty.hom_ext _ (toImage_comp_ι_comp_snd hπ T z)
 
 /-- The image of the closed subspace of a family is of finite presentation over the test
@@ -250,10 +252,10 @@ theorem isClosedSubspace_hilbertFamilyImage (T : SchemesOverPresheaf B S hS A)
   have hYT : IsAlgebraicSpace B S hS (schemeBaseChange bY T) :=
     isAlgebraicSpace_schemeBaseChange bY T
   have hT : IsAlgebraicSpace B S hS (yoneda.obj T.left) := isAlgebraicSpace_yoneda B S hS T.left
-  have hinv : inv (z.Z.toImage (schemeBaseChangeOfMap hπ T)) ≫
+  have hinv : inv ((CategoryTheory.Subfunctor.toImage z.Z (schemeBaseChangeOfMap hπ T))) ≫
       (z.Z.ι ≫ schemeBaseChangeOfMap hπ T) =
       (z.Z.image (schemeBaseChangeOfMap hπ T)).ι := by
-    rw [← Subfunctor.toImage_ι z.Z (schemeBaseChangeOfMap hπ T), IsIso.inv_hom_id_assoc]
+    rw [← CategoryTheory.Subfunctor.toImage_ι z.Z (schemeBaseChangeOfMap hπ T), IsIso.inv_hom_id_assoc]
   refine ⟨isAlgebraicSpace_image_Z hπ hopen T z, ?_⟩
   have himm : IsImmersion B S hS (z.Z.ι ≫ schemeBaseChangeOfMap hπ T) :=
     isImmersion_comp B S hS _ _ (isImmersion_of_isClosedImmersion B S hS z.closed.2)
@@ -261,9 +263,9 @@ theorem isClosedSubspace_hilbertFamilyImage (T : SchemesOverPresheaf B S hS A)
   have hιimm : IsImmersion B S hS (z.Z.image (schemeBaseChangeOfMap hπ T)).ι := by
     have h := MorphismProperty.RespectsIso.precomp
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)))
-      (inv (z.Z.toImage (schemeBaseChangeOfMap hπ T))) _ himm
+      (inv ((CategoryTheory.Subfunctor.toImage z.Z (schemeBaseChangeOfMap hπ T)))) _ himm
     rwa [hinv] at h
   refine (isClosedImmersion_iff_isClosed_range_pointsMap B S hS hYT _ hιimm).2 ?_
   rw [← hinv, range_pointsMap_comp_isIso]
@@ -333,7 +335,7 @@ private theorem property_preimage_iff (T : SchemesOverPresheaf B S hS A)
         (Y := schemeOverSpace T) (z.Z.ι ≫ pullback.snd bY.hom T.hom)) := by
   have := mono_schemeBaseChangeOfMap hπ hopen T
   have : IsIso (z.Z.fromPreimage (schemeBaseChangeOfMap hπ T)) :=
-    Subfunctor.isIso_fromPreimage_of_le_range z.Z _ hz
+    CategoryTheory.Subfunctor.isIso_fromPreimage_of_le_range z.Z _ hz
   refine property_iff_of_sourceIso P hP.respectsIso
     (ObjectProperty.isoMk _ (asIso (z.Z.fromPreimage (schemeBaseChangeOfMap hπ T)))) _ _ ?_
   exact ObjectProperty.hom_ext _ (fromPreimage_comp_ι_comp_snd hπ T z)
@@ -420,7 +422,7 @@ theorem hilbertFamilyOverImage_baseChange {T T' : BigFppfOver B S hS} (g : T' �
     hilbertFamilyOverImage hπ hopen hsep T' (x.baseChange g) =
       (hilbertFamilyOverImage hπ hopen hsep T x).baseChange g :=
   HilbertFamilyOver.ext rfl (heq_of_eq
-    (Subfunctor.image_preimage_of_isPullback
+    (CategoryTheory.Subfunctor.image_preimage_of_isPullback
       (isPullback_schemeBaseChangeOfMap_comm hπ (HilbertFamilyOver.restrict g x.toBase))
       x.family.Z))
 
@@ -449,7 +451,7 @@ theorem hilbertFamilyOverImage_injective (T : BigFppfOver B S hS) :
   subst hbase
   have := mono_schemeBaseChangeOfMap hπ hopen (CostructuredArrow.mk ab)
   have hZ : af.Z = bf.Z :=
-    Subfunctor.image_injective_of_mono (schemeBaseChangeOfMap hπ (CostructuredArrow.mk ab))
+    CategoryTheory.Subfunctor.image_injective_of_mono (schemeBaseChangeOfMap hπ (CostructuredArrow.mk ab))
       (eq_of_heq (HilbertFamilyOver.family_Z_heq hab))
   exact HilbertFamilyOver.ext rfl (heq_of_eq hZ)
 
@@ -463,7 +465,7 @@ theorem exists_hilbertFamilyOverImage_iff (T : BigFppfOver B S hS)
   refine ⟨fun ⟨x, hx⟩ => hx ▸ fun U a ⟨b, _, hb⟩ => ⟨b, hb⟩, fun hy => ?_⟩
   exact ⟨⟨y.toBase, hilbertFamilyPreimage hπ hopen (CostructuredArrow.mk y.toBase) y.family hy⟩,
     HilbertFamilyOver.ext rfl
-      (heq_of_eq (Subfunctor.image_preimage_eq_of_le_range y.family.Z _ hy))⟩
+      (heq_of_eq (CategoryTheory.Subfunctor.image_preimage_eq_of_le_range y.family.Z _ hy))⟩
 
 end PresheafMap
 
@@ -575,7 +577,7 @@ theorem isOpenImmersion_hilbertModelMap (MX : HilbertPresheafModel bX)
       simpa using h
     have hmono := mono_schemeBaseChangeOfMap hπ hopen
       (CostructuredArrow.mk (yoneda.map g ≫ Z.toBase))
-    have hsq := (Subfunctor.isPullback_preimage
+    have hsq := (CategoryTheory.Subfunctor.isPullback_preimage
         (schemeBaseChangeMap bY (HilbertFamilyOver.restrict g Z.toBase))
         Z.family.Z).paste_vert
       (isPullback_schemeBaseChangeMap bY (HilbertFamilyOver.restrict g Z.toBase))
@@ -597,10 +599,10 @@ theorem isOpenImmersion_hilbertModelMap (MX : HilbertPresheafModel bX)
           (CostructuredArrow.mk (yoneda.map g ≫ Z.toBase))) ↔
       g ∈ (factorizationLocus B S hS (schemeBaseChangeOfMap hπ Ta) Z.family.Z.ι
         (Z.family.Z.ι ≫ pullback.snd bY.hom Ta.hom)).obj U
-    rw [Subfunctor.mem_yoneda_iff,
+    rw [CategoryTheory.Subfunctor.mem_yoneda_iff,
       factorsThrough_factorizationLocus_iff B S hS hXT hYT Z.family.closed.1 hT hj
         Z.family.Z.ι hqq (isAlgebraicSpace_yoneda B S hS U.unop) (yoneda.map g),
-      ← Subfunctor.factorsThrough_iff_le_range,
+      ← CategoryTheory.Subfunctor.factorsThrough_iff_le_range,
       factorsThrough_pullback_iff (isPullback_schemeBaseChangeOfMap_comm hπ
         (HilbertFamilyOver.restrict g Z.toBase)),
       ← Subfunctor.fromPreimage_ι]
@@ -615,3 +617,4 @@ end Model
 end AlgebraicGeometry.Space
 
 end
+end Stacks

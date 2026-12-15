@@ -30,6 +30,7 @@ Two instances of this are used in the reduction step of Stacks Tag 0559, both co
 * [Stacks Project, Tag 0559](https://stacks.math.columbia.edu/tag/0559)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -37,16 +38,17 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The spectrum of an isomorphism of rings is an isomorphism of schemes. -/
 private instance isIso_specMap {R S : CommRingCat.{u}} (φ : R ⟶ S) [IsIso φ] :
-    IsIso (Spec.map φ) :=
-  (Scheme.Spec.mapIso (asIso φ).op).isIso_hom
+    IsIso (AlgebraicGeometry.Spec.map φ) :=
+  (AlgebraicGeometry.Scheme.Spec.mapIso (asIso φ).op).isIso_hom
 
 /-- In a pullback square whose lower horizontal morphism is an isomorphism, the two vertical
 morphisms satisfy the same isomorphism invariant morphism properties. -/
-theorem morphismProperty_iff_of_isPullback_of_isIso {P : MorphismProperty Scheme.{u}}
-    [P.RespectsIso] {A B C D : Scheme.{u}} {m : A ⟶ B} {n : A ⟶ C} {p : B ⟶ D} {q : C ⟶ D}
+theorem morphismProperty_iff_of_isPullback_of_isIso {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.RespectsIso] {A B C D : AlgebraicGeometry.Scheme.{u}} {m : A ⟶ B} {n : A ⟶ C} {p : B ⟶ D} {q : C ⟶ D}
     (hsq : IsPullback m n p q) [IsIso q] : P n ↔ P p := by
   have hm : IsIso m := hsq.isIso_fst_of_isIso
   have hn : n = m ≫ p ≫ inv q := by
@@ -56,23 +58,24 @@ theorem morphismProperty_iff_of_isPullback_of_isIso {P : MorphismProperty Scheme
 /-- Composing with an isomorphism of the target does not change the fibres: the fibre of
 `f ≫ e.hom` at `e.hom y` satisfies an isomorphism invariant morphism property if and only if the
 fibre of `f` at `y` does. -/
-theorem prop_fiberToSpecResidueField_comp_iso_iff {P : MorphismProperty Scheme.{u}}
-    [P.RespectsIso] {X Y Z : Scheme.{u}} (f : X ⟶ Y) (e : Y ≅ Z) (y : Y) :
+theorem prop_fiberToSpecResidueField_comp_iso_iff {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.RespectsIso] {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (e : Y ≅ Z) (y : Y) :
     P ((f ≫ e.hom).fiberToSpecResidueField (e.hom y)) ↔ P (f.fiberToSpecResidueField y) := by
   have hsq : IsPullback (𝟙 X) f (f ≫ e.hom) e.hom :=
     IsPullback.of_horiz_isIso ⟨by simp⟩
   exact (morphismProperty_iff_of_isPullback_of_isIso (P := P)
-    (isPullback_fiberToSpecResidueField_of_isPullback hsq y)).symm
+    (AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback hsq y)).symm
 
 /-- The fibre of `f ∣_ V` at a point `v` of an open subscheme `V` of the target satisfies an
 isomorphism invariant morphism property if and only if the fibre of `f` at the image of `v`
 does. -/
-theorem prop_fiberToSpecResidueField_of_morphismRestrict {P : MorphismProperty Scheme.{u}}
-    [P.RespectsIso] {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (v : V.toScheme) :
+theorem prop_fiberToSpecResidueField_of_morphismRestrict {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.RespectsIso] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (v : V.toScheme) :
     P ((f ∣_ V).fiberToSpecResidueField v) ↔ P (f.fiberToSpecResidueField (V.ι v)) :=
   morphismProperty_iff_of_isPullback_of_isIso (P := P)
-    (isPullback_fiberToSpecResidueField_of_isPullback (isPullback_morphismRestrict f V).flip v)
+    (AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict f V).flip v)
 
 end AlgebraicGeometry
 
 end
+end Stacks

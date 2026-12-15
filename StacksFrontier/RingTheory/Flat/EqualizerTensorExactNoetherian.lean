@@ -28,11 +28,13 @@ prime of `E x`, then forces `x = 0` (`Module.eq_zero_of_forall_associatedPrimes_
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 /-! ### A Krull-type criterion for vanishing in a flat base change -/
 
 namespace Module
+open scoped _root_.Module
 
 variable {R E M : Type*} [CommRing R] [CommRing E] [Algebra R E] [IsNoetherianRing R]
   [IsNoetherianRing E] [Module.Flat R E] [AddCommGroup M] [Module R M] [Module.Finite R M]
@@ -91,6 +93,7 @@ theorem eq_zero_of_forall_associatedPrimes_smul_mem (y : E ⊗[R] M)
 end Module
 
 namespace AlgHom
+open scoped _root_.AlgHom
 
 variable {A C D : Type*} [CommRing A] [CommRing C] [CommRing D] [Algebra A C] [Algebra A D]
   {p₁ p₂ : C →ₐ[A] D}
@@ -156,7 +159,7 @@ end Splitting
 section Noetherian
 
 /-- The image of a `Qⁿ`-multiple under `m ↦ e ⊗ m` is a `Qⁿ`-multiple. -/
-theorem _root_.TensorProduct.tmul_mem_smul_top {R E M : Type*} [CommRing R] [AddCommGroup E]
+theorem _root_.Stacks.TensorProduct.tmul_mem_smul_top {R E M : Type*} [CommRing R] [AddCommGroup E]
     [Module R E] [AddCommGroup M] [Module R M] (I : Ideal R) (e : E) {m : M}
     (hm : m ∈ (I • ⊤ : Submodule R M)) : e ⊗ₜ m ∈ (I • ⊤ : Submodule R (E ⊗[R] M)) :=
   Submodule.smul_induction_on hm
@@ -165,7 +168,7 @@ theorem _root_.TensorProduct.tmul_mem_smul_top {R E M : Type*} [CommRing R] [Add
 
 /-- If `y ∈ E ⊗_R M` dies in `E ⊗_R (M/QⁿM)_Q` for a flat `R`-module `E`, then `s y ∈ Qⁿ (E ⊗ M)`
 for some `s ∉ Q`. -/
-theorem _root_.TensorProduct.exists_smul_mem_of_lTensor_eq_zero {R E M : Type*} [CommRing R]
+theorem _root_.Stacks.TensorProduct.exists_smul_mem_of_lTensor_eq_zero {R E M : Type*} [CommRing R]
     [AddCommGroup E] [Module R E] [Module.Flat R E] [AddCommGroup M] [Module R M]
     (Q : Ideal R) [Q.IsPrime] (n : ℕ) (y : E ⊗[R] M)
     (hy : ((LocalizedModule.mkLinearMap Q.primeCompl (M ⧸ (Q ^ n • ⊤ : Submodule R M))) ∘ₗ
@@ -300,3 +303,4 @@ theorem EqualizerTensorExact.of_associatedPrimes
 end Noetherian
 
 end AlgHom
+end Stacks

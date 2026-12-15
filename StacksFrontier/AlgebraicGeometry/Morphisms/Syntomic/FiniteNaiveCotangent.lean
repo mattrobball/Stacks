@@ -75,13 +75,15 @@ rank-zero conjuncts are not used there.
 * [Stacks Project, Section 15.87 (Tag 0FJI)](https://stacks.math.columbia.edu/tag/0FJI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -89,9 +91,9 @@ attribute [local instance] HasDerivedCategory.standard
 schemes is finite, flat and locally of finite presentation, and `NL_{Y/X}` has Tor amplitude in
 `[-1, 0]`. -/
 @[stacks 0FKY "the implication (1) ⟹ (5)"]
-theorem finite_flat_lfp_and_hasTorAmplitude_of_finite_syntomic {Y X : Scheme.{u}} {f : Y ⟶ X}
-    (h : IsFinite f ∧ Syntomic f) :
-    ((IsFinite f ∧ Flat f) ∧ LocallyOfFinitePresentation f) ∧
+theorem finite_flat_lfp_and_hasTorAmplitude_of_finite_syntomic {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X}
+    (h : AlgebraicGeometry.IsFinite f ∧ Syntomic f) :
+    ((AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.Flat f) ∧ AlgebraicGeometry.LocallyOfFinitePresentation f) ∧
       Stacks.Cohomology.TorAmplitude.HasTorAmplitude Y.toRingedSpace
         (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) (-1) 0 :=
   ⟨⟨⟨h.1, flat h.2⟩, locallyOfFinitePresentation h.2⟩,
@@ -102,9 +104,9 @@ theorem finite_flat_lfp_and_hasTorAmplitude_of_finite_syntomic {Y X : Scheme.{u}
 is finite, flat and locally of finite presentation, and `NL_{Y/X}` is a perfect object of
 `D(𝒪_Y)` of rank zero with Tor amplitude in `[-1, 0]`. -/
 @[stacks 0FKY "the implication (1) ⟹ (6)"]
-theorem finite_flat_lfp_and_isPerfect_and_hasTorAmplitude_of_finite_syntomic {Y X : Scheme.{u}}
-    {f : Y ⟶ X} (h : IsFinite f ∧ Syntomic f) :
-    ((IsFinite f ∧ Flat f) ∧ LocallyOfFinitePresentation f) ∧
+theorem finite_flat_lfp_and_isPerfect_and_hasTorAmplitude_of_finite_syntomic {Y X : AlgebraicGeometry.Scheme.{u}}
+    {f : Y ⟶ X} (h : AlgebraicGeometry.IsFinite f ∧ Syntomic f) :
+    ((AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.Flat f) ∧ AlgebraicGeometry.LocallyOfFinitePresentation f) ∧
       (Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.toRingedSpace)
           (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) ∧
         DeterminantTwoTerm.IsRankZeroScheme
@@ -130,9 +132,9 @@ for the Tor-amplitude half, along the same chain of identifications: Tor amplitu
 an open, `NL_{X/Y}|_V` is the derived pullback of the derived sheafification of
 `NL_{Γ(X, V)/Γ(Y, U)}` by Stacks 0D0I, and the pullback along the isomorphism
 `V ≅ Spec Γ(X, V)` and the sheafification both reflect the condition, by Stacks 08E9. -/
-theorem hasTorAmplitudeCanonical_naiveCotangentObject_of_hasTorAmplitude {X Y : Scheme.{u}}
+theorem hasTorAmplitudeCanonical_naiveCotangentObject_of_hasTorAmplitude {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) {U : Y.Opens} {V : X.Opens} (hVU : V ≤ f ⁻¹ᵁ U)
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
     (h : Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace
       (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) (-1) 0) :
     letI := Stacks.NaiveCotangentAffineStalk.algebraAppLE f hVU
@@ -147,7 +149,7 @@ theorem hasTorAmplitudeCanonical_naiveCotangentObject_of_hasTorAmplitude {X Y : 
   have h3 := (Stacks.Cohomology.TransportAlongIso.hasTorAmplitude_derivedPullback_scheme_iff
     hV.isoSpec _ (-1) 0).1 h2
   have h4 := Stacks.Cohomology.TorAmplitude.FlatOpcycles.hasTorAmplitude_of_iso.{u, u + 1} h3
-    ((tilde.functor Γ(X, V)).mapDerivedCategory.mapIso
+    ((AlgebraicGeometry.tilde.functor Γ(X, V)).mapDerivedCategory.mapIso
       (sectionsNaiveCotangentComplexIso f hVU)).symm
   exact (AlgebraicGeometry.hasTorAmplitude_tilde_iff (R := Γ(X, V)) _ (-1) 0).1 h4
 
@@ -160,25 +162,25 @@ open `V`; there the hypotheses say that `Γ(Y, U) → Γ(X, V)` is flat of finit
 `NL_{Γ(X, V)/Γ(Y, U)}` of Tor amplitude in `[-1, 0]`, and that map is syntomic by Stacks
 0FJV. -/
 @[stacks 0FKY "the implication (5) ⟹ (1)"]
-theorem finite_syntomic_of_finite_flat_lfp_of_hasTorAmplitude {Y X : Scheme.{u}} {f : Y ⟶ X}
-    (h : ((IsFinite f ∧ Flat f) ∧ LocallyOfFinitePresentation f) ∧
+theorem finite_syntomic_of_finite_flat_lfp_of_hasTorAmplitude {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X}
+    (h : ((AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.Flat f) ∧ AlgebraicGeometry.LocallyOfFinitePresentation f) ∧
       Stacks.Cohomology.TorAmplitude.HasTorAmplitude Y.toRingedSpace
         (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) (-1) 0) :
-    IsFinite f ∧ Syntomic f := by
+    AlgebraicGeometry.IsFinite f ∧ Syntomic f := by
   obtain ⟨⟨⟨hfin, hflat⟩, hfp⟩, hamp⟩ := h
-  have : IsFinite f := hfin
+  have : AlgebraicGeometry.IsFinite f := hfin
   refine ⟨hfin, fun y => ?_⟩
   obtain ⟨U, hU, hyU, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (x := f.base y) (U := ⊤) (by simp)
-  have hV : IsAffineOpen (f ⁻¹ᵁ U) := hU.preimage f
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := f.base y) (U := ⊤) (by simp)
+  have hV : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ U) := hU.preimage f
   have hVU : (f ⁻¹ᵁ U) ≤ f ⁻¹ᵁ U := le_rfl
   refine ⟨⟨f ⁻¹ᵁ U, hV⟩, hyU, ⟨U, hU⟩, hVU, ?_⟩
   let := Stacks.NaiveCotangentAffineStalk.algebraAppLE f hVU
   have hflat' : Module.Flat Γ(X, U) Γ(Y, f ⁻¹ᵁ U) :=
-    (HasRingHomProperty.iff_appLE (P := @Flat) (Q := @RingHom.Flat)).mp hflat ⟨U, hU⟩
+    (AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := @AlgebraicGeometry.Flat) (Q := @RingHom.Flat)).mp hflat ⟨U, hU⟩
       ⟨f ⁻¹ᵁ U, hV⟩ hVU
   have hfp' : Algebra.FinitePresentation Γ(X, U) Γ(Y, f ⁻¹ᵁ U) :=
-    (HasRingHomProperty.iff_appLE (P := @LocallyOfFinitePresentation)
+    (AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
       (Q := @RingHom.FinitePresentation)).mp hfp ⟨U, hU⟩ ⟨f ⁻¹ᵁ U, hV⟩ hVU
   have hA : StacksDraft.TorAmplitude.HasTorAmplitude
       (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct Γ(Y, f ⁻¹ᵁ U)).tensor
@@ -199,10 +201,10 @@ theorem finite_syntomic_of_finite_flat_lfp_of_hasTorAmplitude {Y X : Scheme.{u}}
 and syntomic if and only if it is finite, flat and locally of finite presentation with `NL_{Y/X}`
 of Tor amplitude in `[-1, 0]`. -/
 @[stacks 0FKY "the equivalence of (1) and (5)"]
-theorem finite_syntomic_iff_hasTorAmplitude_naiveCotangentComplex {Y X : Scheme.{u}}
+theorem finite_syntomic_iff_hasTorAmplitude_naiveCotangentComplex {Y X : AlgebraicGeometry.Scheme.{u}}
     (f : Y ⟶ X) :
-    (IsFinite f ∧ Syntomic f) ↔
-      (((IsFinite f ∧ Flat f) ∧ LocallyOfFinitePresentation f) ∧
+    (AlgebraicGeometry.IsFinite f ∧ Syntomic f) ↔
+      (((AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.Flat f) ∧ AlgebraicGeometry.LocallyOfFinitePresentation f) ∧
         Stacks.Cohomology.TorAmplitude.HasTorAmplitude Y.toRingedSpace
           (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) (-1) 0) :=
   ⟨finite_flat_lfp_and_hasTorAmplitude_of_finite_syntomic,
@@ -215,9 +217,9 @@ a perfect object of `D(𝒪_Y)` of rank zero with Tor amplitude in `[-1, 0]`. -/
   sga "6 0 4.3" "special case",
   sga "6 VIII 2.4" "Forward direction"]
 theorem finite_syntomic_iff_isPerfect_and_hasTorAmplitude_naiveCotangentComplex
-    {Y X : Scheme.{u}} (f : Y ⟶ X) :
-    (IsFinite f ∧ Syntomic f) ↔
-      (((IsFinite f ∧ Flat f) ∧ LocallyOfFinitePresentation f) ∧
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) :
+    (AlgebraicGeometry.IsFinite f ∧ Syntomic f) ↔
+      (((AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.Flat f) ∧ AlgebraicGeometry.LocallyOfFinitePresentation f) ∧
         (Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.toRingedSpace)
             (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) ∧
           DeterminantTwoTerm.IsRankZeroScheme
@@ -230,3 +232,4 @@ theorem finite_syntomic_iff_isPerfect_and_hasTorAmplitude_naiveCotangentComplex
 end AlgebraicGeometry
 
 end
+end Stacks

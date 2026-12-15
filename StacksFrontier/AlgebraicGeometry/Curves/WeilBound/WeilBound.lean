@@ -34,15 +34,17 @@ in the proof of Tag 03W5 ("By R.H. for X ..."). It combines
 * `AlgebraicGeometry.WeilBound.abs_natCard_fieldValuedPoints_sub_le`: the Weil bound.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.WeilBound
+open scoped _root_.AlgebraicGeometry
 
-open Stacks.EtaleCohomology IntermediateField
+open Stacks.EtaleCohomology _root_.IntermediateField
 
 /-- An algebraic closure of a finite field of characteristic `p` is algebraic over `𝔽_p`. -/
 theorem isAlgebraic_zmod_algebraicClosure (k : Type u) [Field k] [Finite k] (p : ℕ)
@@ -79,12 +81,12 @@ private theorem abs_natCast_sub_pow_sub_one_le {r m N q : ℕ} {c : ℝ} (z : Fi
         Finset.sum_le_sum fun i _ => pow_le_pow_left₀ (norm_nonneg _) (hz i) m
     _ = r * c ^ m := by simp
 
-variable {k : Type u} [Field k] [Finite k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] [Finite k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The Weil bound** (the Riemann hypothesis for curves over a finite field). For a smooth,
 proper, geometrically irreducible curve `X` of genus `g` over a finite field `k` and a finite
 extension `K` of `k`, `|#X(K) - #K - 1| ≤ 2 g √#K`. -/
-theorem abs_natCard_fieldValuedPoints_sub_le [IsProper f] [Smooth f] [GeometricallyIrreducible f]
+theorem abs_natCard_fieldValuedPoints_sub_le [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f]
     [IsCurve k f] (K : Type u) [Field K] [Fintype K] [Algebra k K] :
     |(Nat.card (fieldValuedPoints f K) : ℝ) - Fintype.card K - 1| ≤
       2 * genus f * Real.sqrt (Fintype.card K) := by
@@ -94,10 +96,10 @@ theorem abs_natCard_fieldValuedPoints_sub_le [IsProper f] [Smooth f] [Geometrica
   obtain ⟨e, -, he⟩ := FiniteField.card k p
   set Ω := AlgebraicClosure k
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
-  have : GeometricallyIntegral f := Stacks.AbelMap.geometricallyIntegral_of_smooth f
+  have : AlgebraicGeometry.GeometricallyIntegral f := Stacks.AbelMap.geometricallyIntegral_of_smooth f
   have hpb := IsPullback.of_hasPullback f (baseMap k Ω)
   set g := pullback.snd f (baseMap k Ω)
-  have : IsProper g := Stacks.AbelMap.isProper_of_isPullback f _ _ hpb
+  have : AlgebraicGeometry.IsProper g := Stacks.AbelMap.isProper_of_isPullback f _ _ hpb
   have : IsCurve Ω g :=
     { toIsIntegral := Stacks.AbelMap.isIntegral_of_isPullback f _ _ hpb
       topologicalKrullDim_eq_one :=
@@ -141,3 +143,4 @@ theorem abs_natCard_fieldValuedPoints_sub_le [IsProper f] [Smooth f] [Geometrica
 end AlgebraicGeometry.WeilBound
 
 end
+end Stacks

@@ -94,7 +94,7 @@ points of `Proj 𝒜` lying below the points of `Proj 𝒞`. -/
 theorem fibreMap_comp_of_eq (φ : 𝒜 →+*ᵍ ℬ) (hφ : ℬ₊ ≤ 𝒜₊.map φ) (ψ : ℬ →+*ᵍ 𝒞)
     (hψ : 𝒞₊ ≤ ℬ₊.map ψ) (χ : 𝒜 →+*ᵍ 𝒞) (hχ : 𝒞₊ ≤ 𝒜₊.map χ) (hc : χ = ψ.comp φ)
     (x : ProjectiveSpectrum 𝒞) {P : ProjectiveSpectrum 𝒜 → Prop}
-    (f : ∀ q : Subtype P, ModuleFiber (M := A) 𝒜 q.val)
+    (f : ∀ q : Subtype P, AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 q.val)
     (h₁ : P (ProjectiveSpectrum.comapFun χ hχ x))
     (h₂ : P (ProjectiveSpectrum.comapFun φ hφ (ProjectiveSpectrum.comapFun ψ hψ x))) :
     fibreMap χ hχ x (f ⟨_, h₁⟩)

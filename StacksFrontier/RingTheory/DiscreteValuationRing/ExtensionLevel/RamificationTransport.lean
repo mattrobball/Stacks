@@ -569,7 +569,7 @@ alias ramificationIdx_eq_of_localComponentEquiv :=
 end SplitFactors
 namespace PrimeKummer
 
-open Polynomial
+open _root_.Polynomial
 
 universe uBase uExtension uTarget
 

@@ -60,19 +60,21 @@ The tower is zero-indexed, as `AlgebraicGeometry.Space.IsCoherentAdicSystem` is,
 * [Stacks Project, Tag 05GG](https://stacks.math.columbia.edu/tag/05GG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -94,7 +96,7 @@ variable (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
 The projection onto `M / 𝓘 ⁿ⁺¹ M` is surjective on the sections over an affine chart with kernel
 `I ⁿ⁺¹ M(V)`, by `AlgebraicGeometry.Space.surjective_val_app_idealPowerQuotient_π` and
 `AlgebraicGeometry.Space.ker_val_app_idealPowerQuotient_π`. -/
-def chartAdicQuotientLevelEquiv {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V))
+def chartAdicQuotientLevelEquiv {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (n : ℕ) :
     (M.val.obj (op V) ⧸ chartSectionIdeal B S hS F hF 𝓘 V ^ (n + 1) •
         (⊤ : Submodule (chartRing B S hS F hF V) (M.val.obj (op V)))) ≃ₗ[
@@ -107,7 +109,7 @@ def chartAdicQuotientLevelEquiv {V : SmallEtale B S hS F} (hV : IsAffine (chartS
 
 /-- The level identification of `AlgebraicGeometry.Space.chartAdicQuotientLevelEquiv` sends the
 class of a section of `M` to its image under the quotient projection. -/
-theorem chartAdicQuotientLevelEquiv_mk {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V))
+theorem chartAdicQuotientLevelEquiv_mk {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (n : ℕ) (x : M.val.obj (op V)) :
     chartAdicQuotientLevelEquiv B S hS F hF 𝓘 hIcart M hMcart hV n
         (Submodule.Quotient.mk x) =
@@ -117,7 +119,7 @@ theorem chartAdicQuotientLevelEquiv_mk {V : SmallEtale B S hS F} (hV : IsAffine 
 /-- The level identification intertwines the transition maps of the completion with the
 projections of the tower of adic quotients. -/
 theorem chartAdicQuotientLevelEquiv_naturality {V : SmallEtale B S hS F}
-    (hV : IsAffine (chartScheme V)) {m n : ℕ} (h : m ≤ n)
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) {m n : ℕ} (h : m ≤ n)
     (x : M.val.obj (op V) ⧸ chartSectionIdeal B S hS F hF 𝓘 V ^ (n + 1) •
       (⊤ : Submodule (chartRing B S hS F hF V) (M.val.obj (op V)))) :
     (chartSectionsSystem B S hS F hF (adicQuotientSystem B S hS F hF 𝓘 M) V).map
@@ -139,7 +141,7 @@ This is `AdicCompletion.quotientSystemLimitEquiv` applied to the tower of sectio
 completion, whose level identifications are
 `AlgebraicGeometry.Space.chartAdicQuotientLevelEquiv` and whose compatibility is
 `AlgebraicGeometry.Space.chartAdicQuotientLevelEquiv_naturality`. -/
-def chartCompletionLimitEquiv {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) :
+def chartCompletionLimitEquiv {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     AdicCompletion (chartSectionIdeal B S hS F hF 𝓘 V) (M.val.obj (op V)) ≃ₗ[
         chartRing B S hS F hF V]
       chartSectionsLimit B S hS F hF (adicQuotientSystem B S hS F hF 𝓘 M) V :=
@@ -150,7 +152,7 @@ def chartCompletionLimitEquiv {V : SmallEtale B S hS F} (hV : IsAffine (chartSch
 /-- The components of `AlgebraicGeometry.Space.chartCompletionLimitEquiv`: projecting to level `n`
 recovers the evaluation of the completion at level `n + 1`. -/
 theorem chartSectionsLevel_chartCompletionLimitEquiv {V : SmallEtale B S hS F}
-    (hV : IsAffine (chartScheme V)) (n : ℕ)
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (n : ℕ)
     (x : AdicCompletion (chartSectionIdeal B S hS F hF 𝓘 V) (M.val.obj (op V))) :
     chartSectionsLevel B S hS F hF (adicQuotientSystem B S hS F hF 𝓘 M) V n
         (chartCompletionLimitEquiv B S hS F hF 𝓘 hIcart M hMcart hV x) =
@@ -161,7 +163,7 @@ theorem chartSectionsLevel_chartCompletionLimitEquiv {V : SmallEtale B S hS F}
 /-- `AlgebraicGeometry.Space.chartCompletionLimitEquiv` on the image of a section of `M`: its
 level-`n` component is the image of that section under the projection onto `M / 𝓘 ⁿ⁺¹ M`. -/
 theorem chartSectionsLevel_chartCompletionLimitEquiv_of {V : SmallEtale B S hS F}
-    (hV : IsAffine (chartScheme V)) (n : ℕ) (x : M.val.obj (op V)) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (n : ℕ) (x : M.val.obj (op V)) :
     chartSectionsLevel B S hS F hF (adicQuotientSystem B S hS F hF 𝓘 M) V n
         (chartCompletionLimitEquiv B S hS F hF 𝓘 hIcart M hMcart hV
           (AdicCompletion.of (chartSectionIdeal B S hS F hF 𝓘 V) (M.val.obj (op V)) x)) =
@@ -174,12 +176,12 @@ theorem chartSectionsLevel_chartCompletionLimitEquiv_of {V : SmallEtale B S hS F
 /-- **The sections of an inverse limit of `𝒪_F`-modules over a chart are the inverse limit of the
 sections.**  Evaluation at a chart preserves limits. -/
 def chartLimitSectionsIso (D : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF) (V : SmallEtale B S hS F) :
-    (SheafOfModules.evaluation
+    (_root_.SheafOfModules.evaluation
           ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
           (op V)).obj (limit D) ≅
       chartSectionsLimit B S hS F hF D V :=
   preservesLimitIso
-    (SheafOfModules.evaluation
+    (_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) (op V)) D
 
 /-- The identification of the sections of a limit with the limit of the sections is compatible
@@ -189,7 +191,7 @@ theorem chartLimitSectionsIso_hom_chartSectionsLevel (D : ℕᵒᵖ ⥤ Modules.
     (chartLimitSectionsIso B S hS F hF D V).hom ≫ chartSectionsLevel B S hS F hF D V n =
       (limit.π D (op n)).val.app (op V) :=
   preservesLimitIso_hom_π
-    (SheafOfModules.evaluation
+    (_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) (op V)) D
     (op n)
 
@@ -201,7 +203,7 @@ theorem chartSectionsLevel_chartLimitSectionsIso_hom (D : ℕᵒᵖ ⥤ Modules.
     chartSectionsLevel B S hS F hF D V n ((chartLimitSectionsIso B S hS F hF D V).hom x) =
       (limit.π D (op n)).val.app (op V) x :=
   congrArg
-    (fun k : (SheafOfModules.evaluation
+    (fun k : (_root_.SheafOfModules.evaluation
           ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
           (op V)).obj (limit D) ⟶ (chartSectionsSystem B S hS F hF D V).obj (op n) => k x)
     (chartLimitSectionsIso_hom_chartSectionsLevel B S hS F hF D V n)
@@ -239,7 +241,7 @@ theorem chartLimitSectionsIso_hom_chartSectionsLimitMap
 /-- **The canonical map `M ⟶ lim_n M / 𝓘 ⁿ⁺¹ M`, read over an affine chart, is the completion map
 of the sections.** -/
 theorem chartLimitSectionsIso_completionToLimit {V : SmallEtale B S hS F}
-    (hV : IsAffine (chartScheme V)) (x : M.val.obj (op V)) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (x : M.val.obj (op V)) :
     (chartLimitSectionsIso B S hS F hF (adicQuotientSystem B S hS F hF 𝓘 M) V).hom
         ((completionToLimit B S hS F hF 𝓘 M).val.app (op V) x) =
       chartCompletionLimitEquiv B S hS F hF 𝓘 hIcart M hMcart hV
@@ -261,3 +263,4 @@ theorem chartLimitSectionsIso_completionToLimit {V : SmallEtale B S hS F}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

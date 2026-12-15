@@ -125,12 +125,12 @@ local instance (φ : Γ' →ₜ* Γ) :
 /-- The cohomology `H^•(Γ, -)` on finite modules with continuous `Γ`-action. -/
 abbrev cohomologyDelta (Γ : Type w) [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ]
     [CompactSpace Γ] :
-    DeltaFunctor (FiniteTypeContinuousModule.{0, w, w} R Γ) (ModuleCat.{w} R) :=
+    CategoryTheory.DeltaFunctor (FiniteTypeContinuousModule.{0, w, w} R Γ) (ModuleCat.{w} R) :=
   restrictedCohomologyDelta R (ContinuousMonoidHom.id Γ)
 
 /-- The target of inflation: `X ↦ H^•(Γ', res_φ X)`. -/
 abbrev inflationTarget (φ : Γ' →ₜ* Γ) :
-    DeltaFunctor (FiniteTypeContinuousModule.{0, w, w} R Γ) (ModuleCat.{w} R) :=
+    CategoryTheory.DeltaFunctor (FiniteTypeContinuousModule.{0, w, w} R Γ) (ModuleCat.{w} R) :=
   (cohomologyDelta R Γ').precomp (finiteTypeContinuousModuleRes.{0, w, w} R φ)
 
 /-- `H⁰(Γ, -)` is the invariants. -/
@@ -173,7 +173,7 @@ instance isUniversal_cohomologyDelta : (cohomologyDelta R Γ).IsUniversal :=
 /-- **Inflation** `H^•(Γ, X) ⟶ H^•(Γ', res_φ X)`: the morphism of δ-functors extending the
 inclusion of invariants. -/
 def inflation (φ : Γ' →ₜ* Γ) : cohomologyDelta R Γ ⟶ inflationTarget R φ :=
-  DeltaFunctor.IsUniversal.lift _ (inflationZero R φ)
+  CategoryTheory.DeltaFunctor.IsUniversal.lift _ (inflationZero R φ)
 
 variable {Γ'' : Type w} [Group Γ''] [TopologicalSpace Γ''] [IsTopologicalGroup Γ'']
   [CompactSpace Γ'']
@@ -198,7 +198,7 @@ def inflationTargetComparison (φ : Γ' →ₜ* Γ) (ψ : Γ'' →ₜ* Γ') (χ 
 /-- Inflation along `ψ`, precomposed with restriction along `φ`. -/
 def inflationPrecomp [TotallyDisconnectedSpace Γ'] (φ : Γ' →ₜ* Γ) (ψ : Γ'' →ₜ* Γ') :
     inflationTarget R φ ⟶ inflationTarget R (φ.comp ψ) :=
-  DeltaFunctor.precompHom (finiteTypeContinuousModuleRes.{0, w, w} R φ) (inflation R ψ)
+  CategoryTheory.DeltaFunctor.precompHom (finiteTypeContinuousModuleRes.{0, w, w} R φ) (inflation R ψ)
 
 /-- **Inflation is transitive**: inflating along `φ` and then along `ψ` is inflating along
 `χ = φ ∘ ψ`. -/
@@ -206,12 +206,12 @@ theorem inflation_comp [TotallyDisconnectedSpace Γ'] (φ : Γ' →ₜ* Γ) (ψ 
     (χ : Γ'' →ₜ* Γ) (h : ∀ g, φ (ψ g) = χ g) :
     inflation R φ ≫ inflationPrecomp R φ ψ ≫ inflationTargetComparison R φ ψ χ h =
       inflation R χ := by
-  apply DeltaFunctor.IsUniversal.hom_ext_zero
+  apply CategoryTheory.DeltaFunctor.IsUniversal.hom_ext_zero
   change (inflation R φ).app 0 ≫ (inflationPrecomp R φ ψ).app 0 ≫
     (inflationTargetComparison R φ ψ χ h).app 0 = (inflation R χ).app 0
   simp only [inflationPrecomp, inflationTargetComparison,
-    DeltaFunctor.precompHom_app, DeltaFunctor.precompNatTrans_app, inflation,
-    DeltaFunctor.IsUniversal.lift_app_zero]
+    CategoryTheory.DeltaFunctor.precompHom_app, CategoryTheory.DeltaFunctor.precompNatTrans_app, inflation,
+    CategoryTheory.DeltaFunctor.IsUniversal.lift_app_zero]
   exact conj_comp_conj _ _ _ _ _ _ _ _ _ _ (NatTrans.ext (funext fun X ↦ rfl))
 
 omit [Finite R] [IsTopologicalGroup Γ] [CompactSpace Γ] [IsTopologicalGroup Γ'] [CompactSpace Γ']
@@ -228,7 +228,7 @@ theorem inflation_comp_self [TotallyDisconnectedSpace Γ'] (φ : Γ' →ₜ* Γ)
     inflation R φ ≫ inflationPrecomp R φ ψ = inflation R (φ.comp ψ) := by
   have h := inflation_comp R φ ψ (φ.comp ψ) (fun _ ↦ rfl)
   have h1 : inflationTargetComparison R φ ψ (φ.comp ψ) (fun _ ↦ rfl) = 𝟙 _ := by
-    apply DeltaFunctor.hom_ext
+    apply CategoryTheory.DeltaFunctor.hom_ext
     intro n
     change Functor.whiskerRight (resComparison R φ ψ (φ.comp ψ) (fun _ ↦ rfl)) _ = 𝟙 _
     rw [resComparison_self, Functor.whiskerRight_id']
@@ -262,13 +262,13 @@ theorem bijective_inflationZero_app (φ : Γ' →ₜ* Γ) (hφ : Function.Surjec
 theorem bijective_inflation_app_zero (φ : Γ' →ₜ* Γ) (hφ : Function.Surjective φ)
     (X : FiniteTypeContinuousModule.{0, w, w} R Γ) :
     Function.Bijective (((inflation R φ).app 0).app X) := by
-  rw [inflation, DeltaFunctor.IsUniversal.lift_app_zero]
+  rw [inflation, CategoryTheory.DeltaFunctor.IsUniversal.lift_app_zero]
   exact bijective_inflationZero_app R φ hφ X
 
 /-- **Inflation along the identity is the identity.** -/
 theorem inflation_id : inflation R (ContinuousMonoidHom.id Γ) = 𝟙 (cohomologyDelta R Γ) := by
-  apply DeltaFunctor.IsUniversal.hom_ext_zero
-  rw [inflation, DeltaFunctor.IsUniversal.lift_app_zero]
+  apply CategoryTheory.DeltaFunctor.IsUniversal.hom_ext_zero
+  rw [inflation, CategoryTheory.DeltaFunctor.IsUniversal.lift_app_zero]
   change inflationZero R (ContinuousMonoidHom.id Γ) = 𝟙 _
   rw [inflationZero]
   exact (Iso.hom_inv_id (cohomologyDeltaZeroIso R Γ))

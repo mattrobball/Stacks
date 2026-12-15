@@ -50,17 +50,19 @@ images of such subfunctors is taking preimages of point sets,
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -90,21 +92,21 @@ theorem universalHomeomorphism_of_isIntegralHom (hX : IsAlgebraicSpace B S hS X)
     (hinj : UniversallyInjective B S hS f) (hsurj : IsSurjective B S hS f) :
     UniversalHomeomorphism B S hS f := by
   intro Z hZ g
-  have hP : IsAlgebraicSpace B S hS (pullback g f) := isAlgebraicSpace_pullback B S hS g f hZ hX hY
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback g f) := isAlgebraicSpace_pullback B S hS g f hZ hX hY
   have hsq : IsPullback (pullback.fst g f) (pullback.snd g f) g f := IsPullback.of_hasPullback g f
   have hint : IsIntegralHom B S hS (pullback.fst g f) :=
     isIntegralHom_of_isPullback B S hS hsq.flip hf
-  have hclosed : IsClosedMap (pointsMap B S hS (pullback g f) (pullback.fst g f)) :=
+  have hclosed : IsClosedMap (pointsMap B S hS (Limits.pullback g f) (pullback.fst g f)) :=
     isClosed_of_universallyClosed B S hS hZ _ (universallyClosed_of_isIntegralHom B S hS hP hZ hint)
-  have hinj' : Function.Injective (pointsMap B S hS (pullback g f) (pullback.fst g f)) :=
+  have hinj' : Function.Injective (pointsMap B S hS (Limits.pullback g f) (pullback.fst g f)) :=
     injective_pointsMap_of_universallyInjective B S hS hZ
       (universallyInjective_of_isPullback B S hS hX hZ hY f g hinj hsq)
-  have hsurj' : Function.Surjective (pointsMap B S hS (pullback g f) (pullback.fst g f)) :=
+  have hsurj' : Function.Surjective (pointsMap B S hS (Limits.pullback g f) (pullback.fst g f)) :=
     isSurjective_of_isPullback B S hS
       (p := (ObjectProperty.homMk (pullback.snd g f) :
-        (⟨pullback g f, hP⟩ : AlgebraicSpaces B S hS) ⟶ ⟨X, hX⟩))
+        (⟨Limits.pullback g f, hP⟩ : AlgebraicSpaces B S hS) ⟶ ⟨X, hX⟩))
       (q := (ObjectProperty.homMk (pullback.fst g f) :
-        (⟨pullback g f, hP⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Z, hZ⟩))
+        (⟨Limits.pullback g f, hP⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Z, hZ⟩))
       (g := (ObjectProperty.homMk f : (⟨X, hX⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y, hY⟩))
       (f := (ObjectProperty.homMk g : (⟨Z, hZ⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y, hY⟩))
       (IsPullback.of_map_of_faithful (ObjectProperty.ι _) hsq.flip) hsurj
@@ -153,7 +155,7 @@ theorem exists_isOpenSubspace_isPullback_of_isHomeomorph (hF' : IsAlgebraicSpace
     exact hUeq.symm
   refine ⟨U', isOpenSubspace_openSubspaceOfPoints B S hS hF _ (hg.isOpenMap _ hWopen), ?_⟩
   rw [← hpre]
-  exact ⟨U'.fromPreimage g, Subfunctor.isPullback_preimage g U'⟩
+  exact ⟨U'.fromPreimage g, CategoryTheory.Subfunctor.isPullback_preimage g U'⟩
 
 end OpenDescent
 
@@ -192,15 +194,15 @@ private theorem exists_hom_baseChange_eq_of_universalHomeomorphism
   -- The base change of `W` along `f`.
   have sqW : IsPullback (pullback.fst wmap f.hom) (pullback.snd wmap f.hom) wmap f.hom :=
     IsPullback.of_hasPullback wmap f.hom
-  have hP : IsAlgebraicSpace B S hS (pullback wmap f.hom) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback wmap f.hom) :=
     isAlgebraicSpace_pullback B S hS wmap f.hom hW X.property Y.property
   -- The two projections of the base change of `W`, onto the base changes of `A` and `M`.
-  obtain ⟨r₁, hr₁A, hr₁X⟩ : ∃ r₁ : pullback wmap f.hom ⟶ A',
+  obtain ⟨r₁, hr₁A, hr₁X⟩ : ∃ r₁ : Limits.pullback wmap f.hom ⟶ A',
       r₁ ≫ πA = pullback.fst wmap f.hom ≫ p₁ ∧ r₁ ≫ xA = pullback.snd wmap f.hom :=
     ⟨sqA.lift (pullback.fst wmap f.hom ≫ p₁) (pullback.snd wmap f.hom)
       (by rw [Category.assoc, hw]; exact sqW.w),
       sqA.lift_fst _ _ _, sqA.lift_snd _ _ _⟩
-  obtain ⟨r₂, hr₂A, hr₂X⟩ : ∃ r₂ : pullback wmap f.hom ⟶ M',
+  obtain ⟨r₂, hr₂A, hr₂X⟩ : ∃ r₂ : Limits.pullback wmap f.hom ⟶ M',
       r₂ ≫ πM = pullback.fst wmap f.hom ≫ p₂ ∧ r₂ ≫ xM = pullback.snd wmap f.hom :=
     ⟨sqM.lift (pullback.fst wmap f.hom ≫ p₂) (pullback.snd wmap f.hom)
       (by rw [Category.assoc, ← hWsq.w, hw]; exact sqW.w),
@@ -212,7 +214,7 @@ private theorem exists_hom_baseChange_eq_of_universalHomeomorphism
     (IsPullback.of_right (by rw [hr₂A, ← sqA.w]; exact s₁.paste_horiz hWsq.flip)
       (by rw [hr₂X, hr₁X]) sqM).flip
   -- The graph of `c₀`, an open subspace of the base change of `W`.
-  obtain ⟨γ, hγ₁, hγ₂⟩ : ∃ γ : A' ⟶ pullback wmap f.hom, γ ≫ r₁ = 𝟙 A' ∧ γ ≫ r₂ = c₀ :=
+  obtain ⟨γ, hγ₁, hγ₂⟩ : ∃ γ : A' ⟶ Limits.pullback wmap f.hom, γ ≫ r₁ = 𝟙 A' ∧ γ ≫ r₂ = c₀ :=
     ⟨sqProd.lift (𝟙 A') c₀ (by rw [Category.id_comp, hc₀]),
       sqProd.lift_fst _ _ _, sqProd.lift_snd _ _ _⟩
   have hγopen : IsOpenImmersion B S hS γ :=
@@ -266,13 +268,13 @@ private theorem exists_map_eq_spacesBaseChange_of_universalHomeomorphism (f : X 
   have hWsq : IsPullback (pullback.fst V'.obj.hom.hom V.obj.hom.hom)
       (pullback.snd V'.obj.hom.hom V.obj.hom.hom) V'.obj.hom.hom V.obj.hom.hom :=
     IsPullback.of_hasPullback _ _
-  have hW : IsAlgebraicSpace B S hS (pullback V'.obj.hom.hom V.obj.hom.hom) :=
+  have hW : IsAlgebraicSpace B S hS (Limits.pullback V'.obj.hom.hom V.obj.hom.hom) :=
     isAlgebraicSpace_of_isPullback V'.obj.left.property V.obj.left.property Y.property.isSheaf
       Y.property.diagonal_representable hWsq
   have hp₁ : IsEtale B S hS (pullback.fst V'.obj.hom.hom V.obj.hom.hom) :=
     isEtale_of_isPullback B S hS
       (ObjectProperty.homMk (pullback.snd V'.obj.hom.hom V.obj.hom.hom) :
-        (⟨pullback V'.obj.hom.hom V.obj.hom.hom, hW⟩ : AlgebraicSpaces B S hS) ⟶ V.obj.left)
+        (⟨Limits.pullback V'.obj.hom.hom V.obj.hom.hom, hW⟩ : AlgebraicSpaces B S hS) ⟶ V.obj.left)
       (ObjectProperty.homMk (pullback.fst V'.obj.hom.hom V.obj.hom.hom)) V.obj.hom V'.obj.hom
       (IsPullback.of_map_of_faithful (ObjectProperty.ι _) hWsq.flip) V.property
   obtain ⟨a, haV, haπ⟩ := exists_hom_baseChange_eq_of_universalHomeomorphism B S hS
@@ -308,3 +310,4 @@ end Full
 end AlgebraicGeometry.Space
 
 end
+end Stacks

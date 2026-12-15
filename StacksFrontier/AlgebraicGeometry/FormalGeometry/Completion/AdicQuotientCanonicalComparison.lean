@@ -295,7 +295,7 @@ open scoped AlgebraicGeometry
 
 universe u₁ v₁ w₁ u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -315,7 +315,7 @@ Part (4) as registered,
 its triangle; this form names it. No tag attribute is attached: the mathematical content is
 exactly part (4), which carries its own registration where it is proved. -/
 private theorem exists_isDerivedLimitWithProjections_aux
-    [IsLocallyNoetherian X] (I : X.IdealSheafData) (F : X.Modules) [F.IsCoherent] :
+    [IsLocallyNoetherian X] (I : X.IdealSheafData) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ h : HasProduct (fun n : ℕ =>
         (adicQuotientSystem I F ⋙ DerivedCategory.singleFunctor
           (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj ⟨n⟩),
@@ -376,7 +376,7 @@ part (4) is registered in. See `Stacks.Algebraization.exists_isDerivedLimitWithP
 the two statements differ only in which of the two definitionally equal spellings of the sheaf of
 rings of `X` is written. -/
 public theorem exists_isDerivedLimitWithProjections_single_limit_adicQuotientSystem
-    [IsLocallyNoetherian X] (I : X.IdealSheafData) (F : X.Modules) [F.IsCoherent] :
+    [IsLocallyNoetherian X] (I : X.IdealSheafData) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ h : HasProduct (fun n : ℕ =>
         (adicQuotientSystem I F ⋙ DerivedCategory.singleFunctor X.Modules 0).obj ⟨n⟩),
       @NoetherianAdicCompletion.IsDerivedLimitWithProjections (DerivedCategory X.Modules)
@@ -475,7 +475,7 @@ end Uniqueness
 
 section Canonical
 
-variable [IsLocallyNoetherian X] (I : X.IdealSheafData) (ℱ : X.Modules) [ℱ.IsCoherent]
+variable [IsLocallyNoetherian X] (I : X.IdealSheafData) (ℱ : X.Modules) [(Root.SheafOfModules.IsCoherent ℱ)]
 
 /-- **The canonical map `ℱ^∧ ⟶ (ℱ/𝓘ⁿℱ)[0]`.** Each term of the adic quotient tower, placed in
 degree zero, is derived complete along `𝓘`
@@ -503,7 +503,7 @@ public def completionToAdicQuotient (n : ℕ) :
         (Stacks.SheafOfModules.opensRingedSite X.sheaf).O))) 0).map
       ((adicQuotientCone I ℱ).π.app ⟨n⟩))).choose
 
-omit [ℱ.IsCoherent] in
+omit [(Root.SheafOfModules.IsCoherent ℱ)] in
 /-- The defining property of `Stacks.Algebraization.completionToAdicQuotient`: composing the
 completion unit with it gives the `n`-th quotient projection. -/
 public theorem derivedCompletionUnit_comp_completionToAdicQuotient (n : ℕ) :
@@ -517,7 +517,7 @@ public theorem derivedCompletionUnit_comp_completionToAdicQuotient (n : ℕ) :
   (AlgebraicGeometry.RingedSite.existsUnique_derivedCompletionUnit_comp _ _
     (isDerivedComplete_single_adicQuotientSystem_obj I ℱ n) _).choose_spec.1
 
-omit [ℱ.IsCoherent] in
+omit [(Root.SheafOfModules.IsCoherent ℱ)] in
 /-- `Stacks.Algebraization.completionToAdicQuotient` is the **only** map out of `ℱ^∧` whose
 composite with the completion unit is the `n`-th quotient projection. -/
 public theorem completionToAdicQuotient_unique (n : ℕ)
@@ -580,7 +580,7 @@ private theorem comp_map_eq_completionToAdicQuotient
   completionToAdicQuotient_unique I ℱ n
     (by rw [← Category.assoc, hg, ← Functor.map_comp, hq]; rfl)
 
-omit [ℱ.IsCoherent] in
+omit [(Root.SheafOfModules.IsCoherent ℱ)] in
 /-- **The canonical maps onto the terms of the tower form a cone**: the `(n+1)`-st followed by the
 transition map is the `n`-th. Both sides restrict along the completion unit to the `n`-th quotient
 projection, by the naturality of the quotient cone, so they agree by the uniqueness clause. -/

@@ -29,11 +29,13 @@ Both are used for the purity of the fibres of a direct sum in Laumon's proof of
 * `LinearMap.charpoly_eq_map_of_scalarExtension`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
 
 namespace Matrix
+open scoped _root_.Matrix
 
 variable {R : Type*} [CommRing R] {o : Type*} [Fintype o] [LinearOrder o]
   {m : o → Type*} [∀ i, Fintype (m i)] [∀ i, DecidableEq (m i)]
@@ -41,26 +43,27 @@ variable {R : Type*} [CommRing R] {o : Type*} [Fintype o] [LinearOrder o]
 omit [Fintype o] [∀ i, Fintype (m i)] [∀ i, DecidableEq (m i)] in
 /-- A diagonal block of a block diagonal matrix is the block, reindexed. -/
 theorem toSquareBlock_blockDiagonal' (M : ∀ i, Matrix (m i) (m i) R) (a : o) :
-    (blockDiagonal' M).toSquareBlock Sigma.fst a =
-      reindex (Equiv.sigmaSubtype a).symm (Equiv.sigmaSubtype a).symm (M a) := by
+    (_root_.Matrix.blockDiagonal' M).toSquareBlock Sigma.fst a =
+      _root_.Matrix.reindex (Equiv.sigmaSubtype a).symm (Equiv.sigmaSubtype a).symm (M a) := by
   ext ⟨⟨i, x⟩, hx⟩ ⟨⟨j, y⟩, hy⟩
   simp only at hx hy
   subst hx hy
-  simp [blockDiagonal'_apply_eq, Equiv.sigmaSubtype]
+  simp [_root_.Matrix.blockDiagonal'_apply_eq, Equiv.sigmaSubtype]
 
 /-- **The characteristic polynomial of a block diagonal matrix is the product of those of its
 blocks.** -/
 theorem charpoly_blockDiagonal' (M : ∀ i, Matrix (m i) (m i) R) :
-    (blockDiagonal' M).charpoly = ∏ i, (M i).charpoly := by
-  rw [(blockTriangular_blockDiagonal' M).charpoly_eq]
-  simp only [toSquareBlock_blockDiagonal', charpoly_reindex]
+    (_root_.Matrix.blockDiagonal' M).charpoly = ∏ i, (M i).charpoly := by
+  rw [(_root_.Matrix.blockTriangular_blockDiagonal' M).charpoly_eq]
+  simp only [toSquareBlock_blockDiagonal', _root_.Matrix.charpoly_reindex]
   refine Finset.prod_subset (Finset.subset_univ _) fun a _ ha => ?_
   have : IsEmpty (m a) := ⟨fun x => ha (Finset.mem_image.2 ⟨⟨a, x⟩, Finset.mem_univ _, rfl⟩)⟩
-  exact charpoly_isEmpty
+  exact _root_.Matrix.charpoly_isEmpty
 
 end Matrix
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 section Retractions
 
@@ -194,3 +197,4 @@ end ScalarExtension
 end LinearMap
 
 end
+end Stacks

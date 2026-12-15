@@ -66,9 +66,11 @@ slice category.  No hypothesis on `U` is needed.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 /-- Object extensionality for `Over U`: an object is determined by its `left` and `hom`,
 since `right` lives in a singleton type. -/
@@ -89,8 +91,8 @@ faithful. -/
 theorem IsFiberedInGroupoids.of_comp_over
     {𝒮 𝒞 : Type*} [Category 𝒮] [Category 𝒞] (U : 𝒞)
     (p : 𝒮 ⥤ 𝒞) (p' : 𝒮 ⥤ Over U)
-    (h : p' ⋙ Over.forget U = p) (hp : p.IsFiberedInGroupoids) :
-    p'.IsFiberedInGroupoids := by
+    (h : p' ⋙ Over.forget U = p) (hp : (IsFiberedInGroupoids p)) :
+    (IsFiberedInGroupoids p') := by
   subst h
   refine ⟨fun {V W} f x hx ↦ ?_, fun {x y z} φ ψ g hcomm ↦ ?_⟩
   · -- Existence of lifts: lift `f.left` along `p`, then check the `hom` field matches.
@@ -119,3 +121,4 @@ theorem IsFiberedInGroupoids.of_comp_over
       hχunique χ' ⟨congrArg (·.left) h1, h2⟩⟩
 
 end CategoryTheory.Functor
+end Stacks

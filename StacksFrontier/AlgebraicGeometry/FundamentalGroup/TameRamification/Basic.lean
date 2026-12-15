@@ -53,6 +53,7 @@ hypotheses are not used away from `f` and are omitted, while positivity is expre
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory
 
 namespace AlgebraicGeometry
@@ -220,3 +221,4 @@ public theorem standardTamelyRamifiedCover_isFinite
     (RingHom.finite_algebraMap.mpr (standardTamelyRamifiedAlgebra_finite A f e))
 
 end AlgebraicGeometry
+end Stacks

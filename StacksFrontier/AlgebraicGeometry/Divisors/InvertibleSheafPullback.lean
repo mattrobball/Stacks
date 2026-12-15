@@ -108,7 +108,7 @@ variable {Y : Scheme.{u}} (f : X ⟶ Y) (D : Y.IdealSheafData) [IsEffectiveCarti
 /-- **The pullback of the canonical section `1_D`**, as a global section of `f^* 𝒪_Y(D)`. -/
 def pullbackCanonicalSection :
     Γ((Scheme.Modules.pullback f).obj (invertibleSheaf' D), (⊤ : X.Opens)) :=
-  pullbackGlobalSections f (invertibleSheaf' D) ((canonicalSection' D).eval (op ⊤))
+  AlgebraicGeometry.pullbackGlobalSections f (invertibleSheaf' D) ((canonicalSection' D).eval (op ⊤))
 
 /-- The pullback of `𝒪_Y(D)` is invertible: this is [Stacks, Tag 0B8L] at the invertible sheaf
 of an effective Cartier divisor, re-spelled so that the zero-scheme API of [Stacks, Tag 02OQ]
@@ -152,10 +152,10 @@ inverse-image divisor, which is an effective Cartier divisor exactly because the
 is defined, and a section of an invertible module whose zero scheme is an effective Cartier
 divisor is a nonzerodivisor ([Stacks, Tag 02OR] (4)). -/
 theorem isRegularSection_pullbackCanonicalSection :
-    IsRegularSection X.sheaf.obj X.ringCatSheaf.property
+    AlgebraicGeometry.IsRegularSection X.sheaf.obj X.ringCatSheaf.property
       (sectionsOfTop ((Scheme.Modules.pullback f).obj (invertibleSheaf' D))
         (pullbackCanonicalSection f D)) :=
-  (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X
+  (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X
       ((Scheme.Modules.pullback f).obj (invertibleSheaf' D)) _).1
     (isEffectiveCartierDivisor_of_eq (zeroScheme_sectionsOfTop_pullbackCanonicalSection f D))
 
@@ -183,9 +183,9 @@ theorem exists_invertibleSheafPullbackIso :
   refine exists_invertibleSheafIso_of_eq
     (zeroScheme_sectionsOfTop_pullbackCanonicalSection f D)
     (pullbackCanonicalSection f D) ?_
-  exact ⟨invertibleSheafIsoZeroSchemeOfIsRegularSection _ _ hreg, by
+  exact ⟨AlgebraicGeometry.invertibleSheafIsoZeroSchemeOfIsRegularSection _ _ hreg, by
     simpa only [sectionsOfTop_eval_top] using
-      invertibleSheafIsoZeroSchemeOfIsRegularSection_section _ _ hreg⟩
+      AlgebraicGeometry.invertibleSheafIsoZeroSchemeOfIsRegularSection_section _ _ hreg⟩
 
 /-- **Stacks Project, Tag 0C4U.** The canonical identification `f^* 𝒪_Y(D) ≅ 𝒪_X(f^{-1}D)` of
 the invertible sheaf of an effective Cartier divisor whose pullback is defined with the

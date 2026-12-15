@@ -75,12 +75,14 @@ and a point only 2-isomorphic to `y` would not do.
 * [Stacks Project, Tag 05XK](https://stacks.math.columbia.edu/tag/05XK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.OverShriek
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.OverShriek
 open CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -93,8 +95,8 @@ This is cancellation of a representable postcomposition,
 formed by `f`, `g` and `f ≫ g`, whose comparison 2-cell is the identity. -/
 @[stacks 05XK "representability"]
 theorem isRepresentableByAlgebraicSpaces_of_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hfg : IsRepresentableByAlgebraicSpaces B S hS (f ≫ g).hom)
     (hg : IsRepresentableByAlgebraicSpaces B S hS g.hom) :
@@ -114,8 +116,8 @@ statement that an intervening 1-morphism of a factorization through an étale re
 `AlgebraicGeometry.Space.IsEtale`. -/
 @[stacks 05XK "étaleness"]
 theorem isEtale_algebraicSpaceMap_of_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hfg : IsRepresentableByAlgebraicSpaces B S hS (f ≫ g).hom)
     (hg : IsRepresentableByAlgebraicSpaces B S hS g.hom)
@@ -125,9 +127,9 @@ theorem isEtale_algebraicSpaceMap_of_comp
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒵.val.p z
-          (CatFiberedInGroupoids.homFunctor (f ≫ g)))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒵.val.p z
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor (f ≫ g)))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsEtale B S hS (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom)
     (hEg : ∀ (U : BigFppfOver B S hS)
@@ -136,9 +138,9 @@ theorem isEtale_algebraicSpaceMap_of_comp
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒴.val.p 𝒵.val.p z
-          (CatFiberedInGroupoids.homFunctor g))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒴.val.p 𝒵.val.p z
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor g))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsEtale B S hS (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom) :
     ∀ (U : BigFppfOver B S hS)
@@ -147,9 +149,9 @@ theorem isEtale_algebraicSpaceMap_of_comp
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsEtale B S hS (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
             ⟨F, hF⟩)).hom := by
@@ -157,25 +159,25 @@ theorem isEtale_algebraicSpaceMap_of_comp
   intro U y hy Fk hFk hEK
   obtain ⟨EK⟩ := hEK
   set P := Space.etaleMorphisms B S hS with hP
-  have hff : CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p :=
-    CatFiberedInGroupoids.homFunctor_comp_p f
-  have hgg : CatFiberedInGroupoids.homFunctor g ⋙ 𝒵.val.p = 𝒴.val.p :=
-    CatFiberedInGroupoids.homFunctor_comp_p g
-  have hz : (y ⋙ CatFiberedInGroupoids.homFunctor g) ⋙ 𝒵.val.p = Over.map U.hom := by
+  have hff : CategoryTheory.CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p :=
+    CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f
+  have hgg : CategoryTheory.CatFiberedInGroupoids.homFunctor g ⋙ 𝒵.val.p = 𝒴.val.p :=
+    CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g
+  have hz : (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) ⋙ 𝒵.val.p = Over.map U.hom := by
     rw [Functor.assoc, hgg, hy]
-  obtain ⟨Fp, hFp, ⟨E⟩⟩ := hfg U (y ⋙ CatFiberedInGroupoids.homFunctor g) hz
-  obtain ⟨Gq, hGq, ⟨EG⟩⟩ := hg U (y ⋙ CatFiberedInGroupoids.homFunctor g) hz
+  obtain ⟨Fp, hFp, ⟨E⟩⟩ := hfg U (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) hz
+  obtain ⟨Gq, hGq, ⟨EG⟩⟩ := hg U (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) hz
   have hΛFp := Space.isAlgebraicSpace_relocalizePresheaf B S hS U Fp hFp
   have hΛGq := Space.isAlgebraicSpace_relocalizePresheaf B S hS U Gq hGq
   have hΛFk := Space.isAlgebraicSpace_relocalizePresheaf B S hS U Fk hFk
   -- The structural morphisms of the two representing spaces over `𝒵` are étale.
   have hPG := (Space.prop_relocalizeToYoneda_iff B S hS P U Gq hGq).2
-    (hEg U (y ⋙ CatFiberedInGroupoids.homFunctor g) hz Gq hGq ⟨EG⟩)
+    (hEg U (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) hz Gq hGq ⟨EG⟩)
   have hPF := (Space.prop_relocalizeToYoneda_iff B S hS P U Fp hFp).2
-    (hEfg U (y ⋙ CatFiberedInGroupoids.homFunctor g) hz Fp hFp ⟨E⟩)
+    (hEfg U (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) hz Fp hFp ⟨E⟩)
   -- The comparison morphism of the two is étale, by Stacks 03FV.
   have hcomp : (ObjectProperty.homMk (baseChangeNatTrans U.hom
-          (y ⋙ CatFiberedInGroupoids.homFunctor g) hff E EG) :
+          (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) hff E EG) :
         (⟨(relocalizePresheafFunctor U.hom).obj Fp, hΛFp⟩ : AlgebraicSpaces B S hS) ⟶
           ⟨(relocalizePresheafFunctor U.hom).obj Gq, hΛGq⟩) ≫
         (ObjectProperty.homMk (relocalizeToYoneda U.hom Gq) :
@@ -183,24 +185,24 @@ theorem isEtale_algebraicSpaceMap_of_comp
             ⟨yoneda.obj (Over.mk U.hom), isAlgebraicSpace_yoneda B S hS (Over.mk U.hom)⟩) =
       ObjectProperty.homMk (relocalizeToYoneda U.hom Fp) :=
     ObjectProperty.hom_ext _ (baseChangeNatTrans_comp_relocalizeToYoneda U.hom
-      (y ⋙ CatFiberedInGroupoids.homFunctor g) hff E EG)
+      (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) hff E EG)
   have hPα : P (ObjectProperty.homMk (baseChangeNatTrans U.hom
-      (y ⋙ CatFiberedInGroupoids.homFunctor g) hff E EG) :
+      (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) hff E EG) :
       (⟨(relocalizePresheafFunctor U.hom).obj Fp, hΛFp⟩ : AlgebraicSpaces B S hS) ⟶
         ⟨(relocalizePresheafFunctor U.hom).obj Gq, hΛGq⟩) := by
     refine MorphismProperty.of_postcomp P (W' := P) _ _ hPG ?_
     rw [hcomp]
     exact hPF
   -- The canonical point of the intermediate 2-fibre product attached to `y`.
-  have hw : TwoFibreProductOver.baseChangeSection (pT := Over.map U.hom) (pZ := 𝒵.val.p) y
-        (CatFiberedInGroupoids.homFunctor g) hy hgg ⋙
-      TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒴.val.p 𝒵.val.p
-        (y ⋙ CatFiberedInGroupoids.homFunctor g) (CatFiberedInGroupoids.homFunctor g) =
+  have hw : CategoryTheory.TwoFibreProductOver.baseChangeSection (pT := Over.map U.hom) (pZ := 𝒵.val.p) y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor g) hy hgg ⋙
+      CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒴.val.p 𝒵.val.p
+        (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) (CategoryTheory.CatFiberedInGroupoids.homFunctor g) =
       Over.map U.hom := by
-    rw [← TwoFibreProductOver.fst_comp_eq, ← Functor.assoc,
-      TwoFibreProductOver.baseChangeSection_comp_fst, Functor.id_comp]
+    rw [← CategoryTheory.TwoFibreProductOver.fst_comp_eq, ← Functor.assoc,
+      CategoryTheory.TwoFibreProductOver.baseChangeSection_comp_fst, Functor.id_comp]
   obtain ⟨fib, c, β, hc, ⟨Efib⟩⟩ := exists_section_isPullback_baseChangeNatTrans_of_point U.hom
-    (y ⋙ CatFiberedInGroupoids.homFunctor g) hff E EG hgg hz
+    (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) hff E EG hgg hz
     𝒳.property 𝒴.property 𝒵.property U.hom _ hw
   -- That presheaf represents the base change along `y` itself, so it is `Fk` up to isomorphism.
   have hfibAlg : IsAlgebraicSpace B U.left.obj U.left.property fib :=
@@ -214,7 +216,7 @@ theorem isEtale_algebraicSpaceMap_of_comp
         (⟨(relocalizePresheafFunctor U.hom).obj fib, hΛfib⟩ : AlgebraicSpaces B S hS) ⟶
           ⟨yoneda.obj (Over.mk U.hom), isAlgebraicSpace_yoneda B S hS (Over.mk U.hom)⟩)
       (ObjectProperty.homMk (baseChangeNatTrans U.hom
-          (y ⋙ CatFiberedInGroupoids.homFunctor g) hff E EG) :
+          (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g) hff E EG) :
         (⟨(relocalizePresheafFunctor U.hom).obj Fp, hΛFp⟩ : AlgebraicSpaces B S hS) ⟶
           ⟨(relocalizePresheafFunctor U.hom).obj Gq, hΛGq⟩)
       (ObjectProperty.homMk β :
@@ -267,8 +269,8 @@ This carries no `@[stacks]` attribute, for the reason recorded in
 tag, read at the saturated universes that `AlgebraicGeometry.Stack.IsRelativelyEtale` is pinned
 at. -/
 theorem isRelativelyEtale_of_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hfg : IsRelativelyEtale B S hS (f ≫ g)) (hg : IsRelativelyEtale B S hS g) :
     IsRelativelyEtale B S hS f := by
@@ -280,3 +282,4 @@ theorem isRelativelyEtale_of_comp
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

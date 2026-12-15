@@ -73,9 +73,10 @@ universe `u + 1` — because `AlgebraicGeometry.Stack.secondRelativeDiagonal` an
 * [Stacks Project, Tag 04Y5](https://stacks.math.columbia.edu/tag/04Y5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory
 
@@ -93,7 +94,7 @@ Such an endomorphism `a` of `x` lies over an identity of `C`, hence is an automo
 `(x, 𝟙)` and `(x, a)` are objects of `ℐ_X`; the identity of `x` conjugates the image of the one
 into the image of the other, and a full comparison reflects that conjugation. -/
 theorem eq_id_of_map_eq_id_of_inertiaPullbackComparison_full (pX : X ⥤ C) (pY : Y ⥤ C)
-    (F : X ⥤ Y) (hF : F ⋙ pY = pX) (hX : pX.IsFiberedInGroupoids)
+    (F : X ⥤ Y) (hF : F ⋙ pY = pX) (hX : (Functor.IsFiberedInGroupoids pX))
     (hfull : (inertiaPullbackComparison pX pY F hF).Full) {x : X} (a : x ⟶ x)
     (ha : F.map a = 𝟙 (F.obj x)) : a = 𝟙 x := by
   have := hfull
@@ -112,14 +113,15 @@ theorem eq_id_of_map_eq_id_of_inertiaPullbackComparison_full (pX : X ⥤ C) (pY 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section FibredInGroupoids
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **Condition (4) of Stacks 04YY from a full inertia comparison.** For a 1-morphism
 `f : 𝒳 ⟶ 𝒴` of categories fibred in groupoids over the big fppf site of `S` whose inertia
@@ -127,11 +129,11 @@ comparison is full, every endomorphism of an object of `𝒳` which `f` sends to
 identity. -/
 theorem isomKernel_trivial_of_inertiaPullbackComparison_full (f : 𝒳 ⟶ 𝒴)
     (hfull : (CategoryTheory.inertiaPullbackComparison 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor f)
-      (CatFiberedInGroupoids.homFunctor_comp_p f)).Full) (x : 𝒳.val.obj) (a : x ⟶ x)
-    (ha : (CatFiberedInGroupoids.homFunctor f).map a = 𝟙 _) : a = 𝟙 x :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)).Full) (x : 𝒳.val.obj) (a : x ⟶ x)
+    (ha : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map a = 𝟙 _) : a = 𝟙 x :=
   CategoryTheory.eq_id_of_map_eq_id_of_inertiaPullbackComparison_full 𝒳.val.p 𝒴.val.p
-    (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor_comp_p f)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
     𝒳.isFiberedInGroupoids hfull a ha
 
 /-- **Condition (2) of Stacks 04Y5 from a full inertia comparison.** A 1-morphism of categories
@@ -139,10 +141,10 @@ fibred in groupoids over the big fppf site of `S` whose inertia comparison is fu
 underlying functor. -/
 theorem faithful_homFunctor_of_inertiaPullbackComparison_full (f : 𝒳 ⟶ 𝒴)
     (hfull : (CategoryTheory.inertiaPullbackComparison 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor f)
-      (CatFiberedInGroupoids.homFunctor_comp_p f)).Full) :
-    (CatFiberedInGroupoids.homFunctor f).Faithful :=
-  (Functor.IsFiberedInGroupoids.faithful_iff_autKernel_trivial 𝒳.isFiberedInGroupoids
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)).Full) :
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f).Faithful :=
+  (CategoryTheory.Functor.IsFiberedInGroupoids.faithful_iff_autKernel_trivial 𝒳.isFiberedInGroupoids
       𝒴.isFiberedInGroupoids f.hom.w).mpr
     (isomKernel_trivial_of_inertiaPullbackComparison_full B S hS f hfull)
 
@@ -159,8 +161,8 @@ stack `ℐ_{𝒳/𝒴}` is trivial over `𝒳`, that is, its neutral section `e 
 isomorphism. -/
 theorem relativeInertiaTrivial_of_inertiaPullbackComparison_isEquivalence (f : 𝒳 ⟶ 𝒴)
     (hf : (CategoryTheory.inertiaPullbackComparison 𝒳.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom)).IsEquivalence) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)).IsEquivalence) :
     Functor.IsEquivalence (relativeInertiaStackNeutralSection B S hS f).hom.hom.toFunctor := by
   have := hf
   exact (relativeInertiaTrivial_iff_isomKernel_trivial B S hS f).mpr
@@ -174,8 +176,8 @@ Stacks 04YY. -/
 theorem isEquivalence_secondRelativeDiagonal_of_inertiaPullbackComparison_isEquivalence
     (f : 𝒳 ⟶ 𝒴)
     (hf : (CategoryTheory.inertiaPullbackComparison 𝒳.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom)).IsEquivalence) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)).IsEquivalence) :
     Functor.IsEquivalence (secondRelativeDiagonal B S hS f.hom).hom.toFunctor :=
   (isEquivalence_secondRelativeDiagonal_iff_relativeInertiaTrivial B S hS f).mpr
     (relativeInertiaTrivial_of_inertiaPullbackComparison_isEquivalence B S hS f hf)
@@ -192,8 +194,8 @@ spaces (Stacks 04Y5, the implication (2) ⟹ (3)). -/
 theorem isRepresentableByAlgebraicSpaces_of_inertiaPullbackComparison_isEquivalence
     (f : 𝒳 ⟶ 𝒴)
     (hf : (CategoryTheory.inertiaPullbackComparison 𝒳.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom)).IsEquivalence) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)).IsEquivalence) :
     IsRepresentableByAlgebraicSpaces B S hS f.hom.hom := by
   have := hf
   exact isRepresentableByAlgebraicSpaces_of_faithful B S hS f
@@ -213,3 +215,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -152,15 +152,17 @@ change. The tags that consume them are [Stacks, Tag 099B] and [Stacks, Tag 099H]
 * [Stacks Project, Tag 0GMW](https://stacks.math.columbia.edu/tag/0GMW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 open scoped TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   (O' : Sheaf X.J CommRingCat.{u})
@@ -177,15 +179,15 @@ abbrev baseChangeRingSheafMap :
   (sheafCompose X.J (forget₂ CommRingCat.{u} RingCat.{u})).map φ
 
 /-- The image in `𝒪'` of a global section of `𝒪`. -/
-def baseChangeGlobalSection (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
-    Presheaf.globalSections ((baseChangeRingedSite X O').O.obj ⋙ forget CommRingCat.{u}) :=
+def baseChangeGlobalSection (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    CategoryTheory.Presheaf.globalSections ((baseChangeRingedSite X O').O.obj ⋙ forget CommRingCat.{u}) :=
   h ≫ Functor.whiskerRight φ.hom (forget CommRingCat.{u})
 
 omit [HasWeakSheafify X.J CommRingCat] in
 /-- The value over `U` of the image in `𝒪'` of a global section `h` of `𝒪` is the image under
 `φ` of the value of `h` over `U`. -/
 theorem globalSectionVal_baseChangeGlobalSection
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) :
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) :
     globalSectionVal (baseChangeGlobalSection X O' φ h) U =
       (φ.hom.app U).hom (globalSectionVal h U) := rfl
 
@@ -197,7 +199,7 @@ sheafification *over `𝒪'`*, and
 `AlgebraicGeometry.SheafOfModules.restrictScalarsSheafificationIso` moves the sheafification
 across the change of scalars. -/
 def restrictScalarsAwayModuleIsoSheafification
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     (SheafOfModules.restrictScalars (baseChangeRingSheafMap X O' φ)).obj
         (awayModule (baseChangeRingedSite X O') (baseChangeGlobalSection X O' φ h)) ≅
       (PresheafOfModules.sheafification (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)).obj
@@ -253,7 +255,7 @@ Both factors are sheafifications — the first by
 `PresheafOfModules.sheafificationTensorIso` ([Stacks, Tag 0GMW]) carries the
 tensor product of two sheafifications to the sheafification of the tensor product. -/
 def awayTensorIsoSheafification
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor X.O).flip.obj
         ((SheafOfModules.restrictScalars (baseChangeRingSheafMap X O' φ)).obj
           (SheafOfModules.unit
@@ -279,7 +281,7 @@ def awayTensorIsoSheafification
 
 section SectionwiseBaseChange
 
-variable (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- The presheaf of rings `𝒪'`, read as a presheaf of `𝒪`-modules: the presheaf whose
 sheafification over `𝒪` is `𝒪'` read over `𝒪`
@@ -535,7 +537,7 @@ end SectionwiseBaseChange
 
 section CechSystem
 
-variable {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable {r : ℕ} (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasWeakSheafify X.J CommRingCat] in
 /-- **The image of `f_S` is `f'_S`**: `φ` is a map of sheaves of rings, so it carries the
@@ -586,3 +588,4 @@ end Tensor
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

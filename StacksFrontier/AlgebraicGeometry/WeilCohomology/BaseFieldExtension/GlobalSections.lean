@@ -49,8 +49,8 @@ variable {k : Type u} [Field k] {k' : Type u} [Field k'] [Algebra k k']
 /-- The structure morphism of `Spec Γ(X, 𝒪_X)` over `k` is `Spec Γ(X, 𝒪_X) ⟶ Spec Γ(Spec k, 𝒪)
 = Spec k`. -/
 theorem specΓToBase_eq (X : (SmoothProjectiveScheme k).FullSubcategory) :
-    specΓToBase X.obj.hom = (specGlobalSections X).obj.hom := by
-  rw [specΓToBase, Scheme.isoSpec_Spec_inv]
+    AlgebraicGeometry.specΓToBase X.obj.hom = (specGlobalSections X).obj.hom := by
+  rw [AlgebraicGeometry.specΓToBase, Scheme.isoSpec_Spec_inv]
   change _ = Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫ X.obj.hom.appTop)
   rw [Spec.map_comp]
 
@@ -63,7 +63,7 @@ theorem isPullback_specGlobalSections (X : (SmoothProjectiveScheme k).FullSubcat
   have := (isProjective X).isProper
   have : QuasiSeparatedSpace ((toScheme k).obj X) :=
     quasiSeparatedSpace_of_quasiSeparated X.obj.hom
-  have H := isPullback_specMap_appTop_of_flat (isPullback_baseChangeProj (k' := k') X)
+  have H := AlgebraicGeometry.isPullback_specMap_appTop_of_flat (isPullback_baseChangeProj (k' := k') X)
   rw [specΓToBase_eq] at H
   refine H.of_iso (Iso.refl _) (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp) ?_ (by simp)
     (by simp)
@@ -117,7 +117,7 @@ theorem bijective_pull_grade_of_iso {X Y : (SmoothProjectiveScheme k).FullSubcat
     rfl
   refine ⟨fun a b hab => Subtype.ext ?_, fun b => ⟨⟨𝔇.pull e.inv b, 𝔇.pull_grade _ n _ b.property⟩,
     Subtype.ext (hcomp e.hom_inv_id b)⟩⟩
-  simpa only [comp_apply, hcomp e.inv_hom_id] using
+  simpa only [Function.comp_apply, hcomp e.inv_hom_id] using
     congrArg (𝔇.pull e.inv ∘ Subtype.val) hab
 
 end FirstChernClassData
@@ -138,19 +138,19 @@ smooth projective `X'` over `k'`, then `H^0(Spec Γ(X, 𝒪)) ⟶ H^0(X)` is an 
 smooth projective `X` over `k`. -/
 theorem globalSectionsAxiom (h : 𝔇'.GlobalSectionsAxiom) : 𝔇.GlobalSectionsAxiom := by
   intro X
-  set X' := (baseChange k k').obj X
+  set X' := (WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X
   set S := specGlobalSections X
   set e := specGlobalSectionsBaseChangeIso (k' := k') X
   let g : 𝔇.grade S 0 →ₗ[F] 𝔇.grade X 0 :=
     LinearMap.restrict (𝔇.pull (toSpecGlobalSections X)).toLinearMap
       fun a ha => 𝔇.pull_grade _ 0 a ha
-  let g' : 𝔇'.grade ((baseChange k k').obj S) 0 → 𝔇'.grade X' 0 := fun a =>
-    ⟨𝔇'.pull ((baseChange k k').map (toSpecGlobalSections X)) a, 𝔇'.pull_grade _ 0 a.val a.property⟩
+  let g' : 𝔇'.grade ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj S) 0 → 𝔇'.grade X' 0 := fun a =>
+    ⟨𝔇'.pull ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map (toSpecGlobalSections X)) a, 𝔇'.pull_grade _ 0 a.val a.property⟩
   have hg' : Bijective g' := by
     have : g' = (fun a : 𝔇'.grade (specGlobalSections X') 0 =>
         (⟨𝔇'.pull (toSpecGlobalSections X') a, 𝔇'.pull_grade _ 0 a.val a.property⟩ :
           𝔇'.grade X' 0)) ∘
-        fun a : 𝔇'.grade ((baseChange k k').obj S) 0 =>
+        fun a : 𝔇'.grade ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj S) 0 =>
           (⟨𝔇'.pull e.hom a, 𝔇'.pull_grade e.hom 0 a.val a.property⟩ : 𝔇'.grade _ 0) := by
       funext a
       refine Subtype.ext ?_

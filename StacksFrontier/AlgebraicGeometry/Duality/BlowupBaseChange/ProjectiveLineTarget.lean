@@ -30,15 +30,15 @@ This file proves two facts used in [Stacks, Example 0AAC].
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ProjPolyChart
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -166,10 +166,10 @@ theorem not_isGE_twistedInverseImage_projToSpecCoeff_derivedStructureSheaf (R : 
     have key : (ProjCoeff.traceIso R n M).hom = 0 :=
       ((ProjCoeff.adjq R n).homEquiv _ _).injective (hGz.eq_of_src _ _)
     rw [← (ProjCoeff.traceIso R n M).inv_hom_id, key, comp_zero]
-  have : (derivedTilde (CommRingCat.of R)).IsEquivalence :=
+  have : (AlgebraicGeometry.derivedTilde (CommRingCat.of R)).IsEquivalence :=
     AlgebraicGeometry.derivedTilde_isEquivalence _
   have hD : IsZero ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M) :=
-    ProjCoeff.isZero_of_faithful (derivedTilde (CommRingCat.of R)) hMz
+    ProjCoeff.isZero_of_faithful (AlgebraicGeometry.derivedTilde (CommRingCat.of R)) hMz
   have hR : IsZero M := ProjCoeff.isZero_of_faithful _ hD
   rw [ModuleCat.isZero_iff_subsingleton] at hR
   exact not_subsingleton R hR

@@ -47,7 +47,8 @@ rings and not merely a bijection on sections.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -120,3 +121,4 @@ public noncomputable def smallZariskiStructureSheaf_iso :
       (smallZariskiSheafEquivWith B S hS RingCat.{u}).counitIso.app S.ringCatSheaf
 
 end AlgebraicGeometry
+end Stacks

@@ -13,6 +13,7 @@ function fields, and the comparison maps for `L(t)` used in the reduction of
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe u
@@ -787,3 +788,4 @@ theorem geomIrred_Lt_comparison_data
   have hjeq := hj_alg (algebraMap K (K ⊗[L] F) c)
   rw [← IsScalarTower.algebraMap_apply K (K ⊗[L] F) (FractionRing (K ⊗[L] F)) c] at hjeq
   rw [hjeq, hgKF_left]
+end Stacks

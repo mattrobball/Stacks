@@ -63,24 +63,26 @@ machine-checked here.
 * [Stacks Project, Tag 08HE](https://stacks.math.columbia.edu/tag/08HE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The image of a morphism of the small étale site is open.**  Every such morphism is étale on
 underlying schemes, hence flat and locally of finite presentation, hence universally open. -/
 @[sga "3 X 4.7" "special case"]
 theorem isOpen_range_toScheme_map {X Y : SmallEtale B S hS} (g : X ⟶ Y) :
     IsOpen (Set.range ((toScheme B S hS).map g)) := by
-  have : UniversallyOpen ((toScheme B S hS).map g) := UniversallyOpen.of_flat _
+  have : AlgebraicGeometry.UniversallyOpen ((toScheme B S hS).map g) := AlgebraicGeometry.UniversallyOpen.of_flat _
   simpa only [Set.image_univ] using
-    Scheme.Hom.isOpenMap ((toScheme B S hS).map g) _ isOpen_univ
+    AlgebraicGeometry.Scheme.Hom.isOpenMap ((toScheme B S hS).map g) _ isOpen_univ
 
 /-- **A covering presieve of the final object of the small étale site has a finite covering
 subfamily**, when the underlying space of `S` is quasi-compact.
@@ -129,3 +131,4 @@ theorem exists_finite_subfamily_coversTop_of_isAffine [_root_.AlgebraicGeometry.
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -89,24 +89,26 @@ algebraically closed field is reduced, which is how it is applied.
 * [Stacks Project, Tag 03PU](https://stacks.math.columbia.edu/tag/03PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A universal homeomorphism is a monomorphism on reduced test schemes.** Let `f : X ⟶ Y` be a
 universal homeomorphism and let `Z` be a reduced scheme. Then a morphism `Z ⟶ Y` admits at most
 one factorization through `f`. -/
-public theorem subsingleton_lift_of_universalHomeomorphism {X Y Z : Scheme.{u}} (f : X ⟶ Y)
-    [UniversalHomeomorphism f] [IsReduced Z] (h : Z ⟶ Y) :
+public theorem subsingleton_lift_of_universalHomeomorphism {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [UniversalHomeomorphism f] [AlgebraicGeometry.IsReduced Z] (h : Z ⟶ Y) :
     Subsingleton {g : Z ⟶ X // g ≫ f = h} := by
   refine ⟨fun g₁ g₂ => Subtype.ext ?_⟩
-  have hci : IsClosedImmersion (pullback.diagonal f) :=
+  have hci : AlgebraicGeometry.IsClosedImmersion (pullback.diagonal f) :=
     Stacks.Etale.isClosedImmersion_diagonal_of_universalHomeomorphism f
-  have hsurj : Surjective (pullback.diagonal f) :=
+  have hsurj : AlgebraicGeometry.Surjective (pullback.diagonal f) :=
     ⟨Stacks.Etale.surjective_diagonal_of_universalHomeomorphism f⟩
   obtain ⟨s, hs⟩ : ∃ s : Z ⟶ X,
       s ≫ pullback.diagonal f = pullback.lift g₁.val g₂.val (g₁.property.trans
@@ -116,12 +118,12 @@ public theorem subsingleton_lift_of_universalHomeomorphism {X Y Z : Scheme.{u}} 
     have hsq : IsPullback (pullback.fst (pullback.diagonal f) k)
         (pullback.snd (pullback.diagonal f) k) (pullback.diagonal f) k :=
       IsPullback.of_hasPullback (pullback.diagonal f) k
-    have _ : IsClosedImmersion (pullback.snd (pullback.diagonal f) k) :=
+    have _ : AlgebraicGeometry.IsClosedImmersion (pullback.snd (pullback.diagonal f) k) :=
       MorphismProperty.of_isPullback hsq hci
-    have _ : Surjective (pullback.snd (pullback.diagonal f) k) :=
+    have _ : AlgebraicGeometry.Surjective (pullback.snd (pullback.diagonal f) k) :=
       MorphismProperty.of_isPullback hsq hsurj
     have _ : IsIso (pullback.snd (pullback.diagonal f) k) :=
-      isIso_of_isClosedImmersion_of_surjective _
+      AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
     refine ⟨inv (pullback.snd (pullback.diagonal f) k) ≫
       pullback.fst (pullback.diagonal f) k, ?_⟩
     rw [Category.assoc, pullback.condition, IsIso.inv_hom_id_assoc]
@@ -147,7 +149,7 @@ homeomorphism `p : T ⟶ S`, a geometric point `x` of `T` and a sheaf of sets `�
 `x` is bijective: it is the only component of the product decomposition of Stacks 03QP, since `x`
 is the only lift of `x ∘ p`. -/
 public theorem bijective_pushforwardEtaleStalkComponent_self
-    [IsFinite (B.inclusion.map p)] [UniversalHomeomorphism (B.inclusion.map p)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map p)] [UniversalHomeomorphism (B.inclusion.map p)]
     (x : GeometricPoint T.obj)
     (F : Sheaf (SmallEtale.topology B T.obj T.property) (Type (u + 1))) :
     Function.Bijective
@@ -174,7 +176,7 @@ the stalk map of the counit, precomposed with the comparison of Stacks 03Q1 iden
 of `p⁻¹p_*ℱ` at `x` with the stalk of `p_*ℱ` at `x ∘ p`, is the component of Stacks 03QP at the
 lift `x`, and that component is bijective because `x` is the only lift. -/
 public theorem isIso_counit_smallPullbackAdjunction_of_universalHomeomorphism
-    [IsFinite (B.inclusion.map p)] [UniversalHomeomorphism (B.inclusion.map p)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map p)] [UniversalHomeomorphism (B.inclusion.map p)]
     (F : Sheaf (SmallEtale.topology B T.obj T.property) (Type (u + 1))) :
     IsIso ((B.smallPullbackAdjunction p (Type (u + 1))).counit.app F) := by
   refine isIso_of_bijective_etaleStalkMap B T.obj T.property _ fun x => ?_
@@ -227,7 +229,7 @@ constructible as soon as `p⁻¹p_*ℱ` is, and the latter is isomorphic to `ℱ
 Stacks 095Q (1) is carried as the hypothesis `h095Q`, in the form
 `AlgebraicGeometry.SetConstructibilityDescendsAlongSurjective`. -/
 public theorem isConstructibleSetSheaf_pushforward_of_universalHomeomorphism_of_compactSpace
-    [IsFinite (B.inclusion.map p)] [UniversalHomeomorphism (B.inclusion.map p)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map p)] [UniversalHomeomorphism (B.inclusion.map p)]
     (hTc : CompactSpace (B.inclusion.obj T)) (hTq : QuasiSeparatedSpace (B.inclusion.obj T))
     (hSc : CompactSpace (B.inclusion.obj S)) (hSq : QuasiSeparatedSpace (B.inclusion.obj S))
     (h095Q : SetConstructibilityDescendsAlongSurjective B)
@@ -260,15 +262,15 @@ discharged by `AlgebraicGeometry.setConstructibilityDescendsAlongSurjective`, an
 095R for sheaves of sets (any finite morphism of finite presentation) is
 `AlgebraicGeometry.isConstructibleSetSheaf_pushforward_of_isFinite`. -/
 public theorem isConstructibleSetSheaf_pushforward_of_universalHomeomorphism
-    [IsFinite (B.inclusion.map p)] [UniversalHomeomorphism (B.inclusion.map p)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map p)] [UniversalHomeomorphism (B.inclusion.map p)]
     (h095Q : SetConstructibilityDescendsAlongSurjective B)
     (F : Sheaf (SmallEtale.topology B T.obj T.property) (Type (u + 1)))
     (hF : IsConstructibleSetSheaf B T F) :
     IsConstructibleSetSheaf B S ((B.smallPushforward p (Type (u + 1))).obj F) := by
   classical
-  have hUaff : ∀ i, IsAffine ((B.inclusion.obj S).affineOpenCover.openCover.X i) := fun i =>
-    Scheme.isAffine_affineCover (B.inclusion.obj S) i
-  have hUopen : ∀ i, IsOpenImmersion ((B.inclusion.obj S).affineOpenCover.openCover.f i) :=
+  have hUaff : ∀ i, AlgebraicGeometry.IsAffine ((B.inclusion.obj S).affineOpenCover.openCover.X i) := fun i =>
+    AlgebraicGeometry.Scheme.isAffine_affineCover (B.inclusion.obj S) i
+  have hUopen : ∀ i, AlgebraicGeometry.IsOpenImmersion ((B.inclusion.obj S).affineOpenCover.openCover.f i) :=
     fun i => (B.inclusion.obj S).affineOpenCover.openCover.map_prop i
   have hUc : ∀ i, B.Contains ((B.inclusion.obj S).affineOpenCover.openCover.X i) := by
     intro i
@@ -281,21 +283,21 @@ public theorem isConstructibleSetSheaf_pushforward_of_universalHomeomorphism
       ((B.inclusion.obj S).affineOpenCover.openCover.f i) :
         B.obj _ (hUc i) ⟶ B.obj S.obj S.property), by
       have := hUopen i
-      change Etale ((B.inclusion.obj S).affineOpenCover.openCover.f i)
+      change AlgebraicGeometry.Etale ((B.inclusion.obj S).affineOpenCover.openCover.f i)
       infer_instance⟩
   refine isConstructibleFiniteSheaf_of_openCover B S _
     (fun i => (W i).obj.left) (fun i => (W i).obj.hom) (fun i => hUopen i) ?_ fun i => ?_
   · exact ((B.inclusion.obj S).affineOpenCover.openCover.iUnion_range).symm
-  · have hEtW : Etale (B.inclusion.map (W i).obj.hom) := (W i).property
-    have _ : IsFinite (B.inclusion.map (baseChangedEtaleProjection B p (W i))) :=
+  · have hEtW : AlgebraicGeometry.Etale (B.inclusion.map (W i).obj.hom) := (W i).property
+    have _ : AlgebraicGeometry.IsFinite (B.inclusion.map (baseChangedEtaleProjection B p (W i))) :=
       MorphismProperty.of_isPullback (isPullback_splitBaseChange B p (W i)) inferInstance
     have hUH : UniversalHomeomorphism (B.inclusion.map p) := inferInstance
     have _ : UniversalHomeomorphism (B.inclusion.map (baseChangedEtaleProjection B p (W i))) :=
       ⟨MorphismProperty.of_isPullback (isPullback_splitBaseChange B p (W i))
         hUH.universally_isHomeomorph⟩
-    have _ : IsAffine (B.inclusion.obj (W i).obj.left) := hUaff i
-    have _ : IsAffine (B.inclusion.obj ((smallEtaleBaseChange B p).obj (W i)).obj.left) :=
-      isAffine_of_isAffineHom (B.inclusion.map (baseChangedEtaleProjection B p (W i)))
+    have _ : AlgebraicGeometry.IsAffine (B.inclusion.obj (W i).obj.left) := hUaff i
+    have _ : AlgebraicGeometry.IsAffine (B.inclusion.obj ((smallEtaleBaseChange B p).obj (W i)).obj.left) :=
+      AlgebraicGeometry.isAffine_of_isAffineHom (B.inclusion.map (baseChangedEtaleProjection B p (W i)))
     refine isConstructibleSetSheaf_congr B _
       ((smallInverseImageIsoPostcomposePushforward B (W i).obj.hom
         (Type (u + 1))).app _).symm ?_
@@ -303,8 +305,8 @@ public theorem isConstructibleSetSheaf_pushforward_of_universalHomeomorphism
       ((smallEtaleRestrictionPushforwardBaseChangeIso B p (W i) (Type (u + 1))).app F) ?_
     exact isConstructibleSetSheaf_pushforward_of_universalHomeomorphism_of_compactSpace B
       (baseChangedEtaleProjection B p (W i))
-      (Scheme.compactSpace_of_isAffine _) (quasiSeparatedSpace_of_isAffine _)
-      (Scheme.compactSpace_of_isAffine _) (quasiSeparatedSpace_of_isAffine _) h095Q _
+      (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) (AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _)
+      (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) (AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _) h095Q _
       (isConstructibleFiniteSheaf_smallEtaleRestriction B T
         ((smallEtaleBaseChange B p).obj (W i)) F hF)
 
@@ -313,3 +315,4 @@ end Constructible
 end AlgebraicGeometry
 
 end
+end Stacks

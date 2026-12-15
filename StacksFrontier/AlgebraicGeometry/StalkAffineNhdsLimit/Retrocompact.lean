@@ -69,15 +69,17 @@ the statements for the consumers.
 * [Stacks Project, Tag 0E91](https://stacks.math.columbia.edu/tag/0E91)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **An open of a scheme is retrocompact exactly when its inclusion morphism is quasi-compact.**
 
@@ -86,8 +88,8 @@ These are the two wordings in which the hypothesis on `U` appears in
 [Stacks, Tag 0E91](https://stacks.math.columbia.edu/tag/0E91): the statements say "retrocompact
 open", the proofs say "`U → S` is quasi-compact". -/
 theorem isRetrocompact_iff_quasiCompact_ι (U : S.Opens) :
-    IsRetrocompact (U : Set S) ↔ QuasiCompact U.ι := by
-  rw [quasiCompact_iff_isSpectralMap]
+    IsRetrocompact (U : Set S) ↔ AlgebraicGeometry.QuasiCompact U.ι := by
+  rw [AlgebraicGeometry.quasiCompact_iff_isSpectralMap]
   exact IsRetrocompact_iff_isSpectralMap_subtypeVal
 
 /-- An open with quasi-compact inclusion morphism is retrocompact.
@@ -95,7 +97,7 @@ theorem isRetrocompact_iff_quasiCompact_ι (U : S.Opens) :
 This is the direction the consumers need, since both 0E90 and 0E91 arrive carrying the
 quasi-compactness of `U → S`.  The opposite direction is already available as
 `Stacks.StrictTransform.quasiCompact_ι_of_isRetrocompact`, and is not restated here. -/
-theorem isRetrocompact_of_quasiCompact_ι (U : S.Opens) [QuasiCompact U.ι] :
+theorem isRetrocompact_of_quasiCompact_ι (U : S.Opens) [AlgebraicGeometry.QuasiCompact U.ι] :
     IsRetrocompact (U : Set S) :=
   (isRetrocompact_iff_quasiCompact_ι U).mpr ‹_›
 
@@ -108,7 +110,7 @@ and it is the single step at which the hypothesis on `U` of
 @[ega "IV 1.8.1" "necessity"]
 theorem isCompact_inter_of_isRetrocompact (U W : S.Opens) (hU : IsRetrocompact (U : Set S))
     (hW : IsCompact (W : Set S)) :
-    IsCompact ((W.ι ⁻¹ᵁ U : Set (W : Scheme.{u}))) := by
+    IsCompact ((W.ι ⁻¹ᵁ U : Set (W : AlgebraicGeometry.Scheme.{u}))) := by
   rw [W.ι.isOpenEmbedding.isEmbedding.isCompact_iff]
   change IsCompact (W.ι '' (W.ι ⁻¹' (U : Set S)))
   rw [Set.image_preimage_eq_inter_range, W.range_ι]
@@ -123,8 +125,8 @@ This is the hypothesis that descent along an inverse limit with affine transitio
 system, and the only place the retrocompactness of `U` is used. -/
 theorem compactSpace_opensSpecStalkDiagram_obj_of_isRetrocompact {s : S} (U : S.Opens)
     (hU : IsRetrocompact (U : Set S)) (W₀ : AffineOpenNhds S s) (j : Over W₀) :
-    CompactSpace ((opensDiagram (affineOpenNhdsDiagram S s) W₀
-      (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)).obj j) :=
+    CompactSpace ((AlgebraicGeometry.opensDiagram (affineOpenNhdsDiagram S s) W₀
+      (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)).obj j) :=
   compactSpace_opensDiagram_obj_of_isCompact _ _ _
     (isCompact_inter_of_isRetrocompact U W₀.obj.val hU W₀.property.isCompact) j
 
@@ -133,8 +135,8 @@ variable (S) in
 open subscheme of an affine scheme, so no hypothesis on `U` is needed here. -/
 theorem quasiSeparatedSpace_opensSpecStalkDiagram_obj {s : S} (U : S.Opens)
     (W₀ : AffineOpenNhds S s) (j : Over W₀) :
-    QuasiSeparatedSpace ((opensDiagram (affineOpenNhdsDiagram S s) W₀
-      (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)).obj j) :=
+    QuasiSeparatedSpace ((AlgebraicGeometry.opensDiagram (affineOpenNhdsDiagram S s) W₀
+      (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)).obj j) :=
   quasiSeparatedSpace_opensDiagram_obj _ _ _ j
 
 variable (S) in
@@ -144,11 +146,12 @@ preimage of `U` along the canonical morphism `Spec 𝒪_{S, s} ⟶ S`.
 `AlgebraicGeometry.isLimitOpensSpecStalkCone` exhibits that cone as a limit; this says what its
 apex is, so that a consumer stating its conclusion about `V` need not unfold the cone. -/
 theorem opensCone_specStalkCone_pt {s : S} (W₀ : AffineOpenNhds S s) (U : S.Opens) :
-    (opensCone (affineOpenNhdsDiagram S s) (specStalkCone S s) W₀
-        (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)).pt =
+    (AlgebraicGeometry.opensCone (affineOpenNhdsDiagram S s) (specStalkCone S s) W₀
+        (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)).pt =
       (S.fromSpecStalk s ⁻¹ᵁ U).toScheme :=
-  congrArg Scheme.Opens.toScheme (specStalkCone_π_preimage S s W₀ U)
+  congrArg AlgebraicGeometry.Scheme.Opens.toScheme (specStalkCone_π_preimage S s W₀ U)
 
 end AlgebraicGeometry
 
 end
+end Stacks

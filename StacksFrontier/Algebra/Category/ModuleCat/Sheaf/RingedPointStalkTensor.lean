@@ -58,14 +58,14 @@ topology, where every presheaf is a sheaf, so all three are available there.
 @[expose] public noncomputable section
 
 open CategoryTheory Limits AlgebraicGeometry MonoidalCategory CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.Sheaves.RingedPoint.RingedPointSituation
 
 universe v u w vₚ uₚ
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -110,13 +110,13 @@ the module-valued stalk with the stalk of the underlying sheaf. -/
 def stalkTensorUnderlyingIso :
     Functor.prod s.stalkModules s.stalkModules ⋙
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor s.point.O)) ⋙
-          Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ⋙
+          CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ⋙
             s.pointEquiv.functor ≅
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O)) ⋙
-        Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙ p.inverseImage :=
+        CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙ p.inverseImage :=
   (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight s.stalkTensorIso.symm
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ⋙
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf s.point.O) ⋙
         s.pointEquiv.functor) ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O)))

@@ -50,15 +50,17 @@ so these two declarations sit one namespace up from their siblings.
 * [Stacks Project, Tag 050F](https://stacks.math.columbia.edu/tag/050F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Invariance
 
@@ -95,10 +97,10 @@ it is compared with the second projection of the canonical square — which is
 `AlgebraicGeometry.Stack.AlgebraicStacks.isDM_baseChange` — by an equivalence of apexes, and the
 DM condition is invariant under one. -/
 theorem isDM_baseChange_of_isTwoFibreProduct (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq f g) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq f g) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : IsDM B S hS f) : IsDM B S hS R.snd := by
   have hQ := AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS f g
-  let d : Bicategory.TwoCommSq.PreHom R (AlgebraicStacks.twoFibreProductSquare B S hS f g) :=
+  let d : CategoryTheory.Bicategory.TwoCommSq.PreHom R (AlgebraicStacks.twoFibreProductSquare B S hS f g) :=
     _root_.Quotient.out (hQ.from R)
   exact isDM_of_equivalence B S hS
     (AlgebraicStacks.twoFibreProductSquare B S hS f g).snd R.snd d.hom.hom.hom
@@ -111,3 +113,4 @@ end BaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

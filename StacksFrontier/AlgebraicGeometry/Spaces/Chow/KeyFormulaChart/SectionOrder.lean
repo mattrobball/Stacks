@@ -78,18 +78,20 @@ regular meromorphic section: `t / e` is then a nonzerodivisor of the total ring 
 * [Stacks Project, Tag 0EQV](https://stacks.math.columbia.edu/tag/0EQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite IsLocalRing
+open _root_.CategoryTheory Opposite _root_.IsLocalRing
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS} (hdec : IsDecentSpace B S hS X.obj) (Z : PrimeDivisor B S hS X.obj)
 
 /-! ### The flat leg extends the maximal ideal -/
@@ -99,7 +101,7 @@ of `X` down to `Spec(𝒪_{U, u})`. -/
 abbrev PrimeDivisor.genericStalkBaseChangeSpecMap (V : SmallEtale B S hS X.obj)
     {Q : SmallEtale B S hS (Z.genericStalkSpace B S hS X.property hdec).obj}
     (ι : Q ⟶ Z.genericStalkBaseChangeChart B S hS X.property hdec V) :
-    chartScheme Q ⟶ Spec (Z.genericStalkRing B S hS X.property hdec) :=
+    chartScheme Q ⟶ AlgebraicGeometry.Spec (Z.genericStalkRing B S hS X.property hdec) :=
   chartSchemeMap (ι ≫
       chartToIdEtaleChart B S hS (Z.genericStalkBaseChangeChart B S hS X.property hdec V))
 
@@ -108,7 +110,7 @@ morphism of schemes beneath a morphism of étale charts. -/
 instance PrimeDivisor.etale_genericStalkBaseChangeSpecMap (V : SmallEtale B S hS X.obj)
     {Q : SmallEtale B S hS (Z.genericStalkSpace B S hS X.property hdec).obj}
     (ι : Q ⟶ Z.genericStalkBaseChangeChart B S hS X.property hdec V) :
-    Etale (Z.genericStalkBaseChangeSpecMap B S hS hdec V ι) :=
+    AlgebraicGeometry.Etale (Z.genericStalkBaseChangeSpecMap B S hS hdec V ι) :=
   etale_toScheme_toOver_map B S hS _
     (ι ≫ chartToIdEtaleChart B S hS (Z.genericStalkBaseChangeChart B S hS X.property hdec V))
 
@@ -208,7 +210,7 @@ is the total ring of fractions of `𝒪_Y(W) = Γ(W, 𝒪_W)` (Stacks 0EN6, part
 function on `W` is read in `Q(𝒪_{W, w})` along the germ at `w`, which carries nonzerodivisors to
 nonzerodivisors, `W` being affine. -/
 def chartPointMeromorphicMap (Y : AlgebraicSpaces B S hS) (W : SmallEtale B S hS Y.obj)
-    (hW : IsAffine (chartScheme W))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (hK : IsFractionRing ((structurePresheaf B S hS Y.obj).obj (op W))
       ((meromorphicFunctionSheaf B S hS Y.obj Y.property).obj.obj (op W)))
     (w : chartScheme W) :
@@ -221,11 +223,11 @@ def chartPointMeromorphicMap (Y : AlgebraicSpaces B S hS) (W : SmallEtale B S hS
       (FractionRing ((chartScheme W).presheaf.stalk w))).comp
         ((chartScheme W).presheaf.germ ⊤ w trivial).hom)
     fun y => IsLocalization.map_units (M := ((chartScheme W).presheaf.stalk w)⁰) _
-      ⟨_, (chartScheme W).nonZeroDivisors_le_comap_germ_top w y.property⟩
+      ⟨_, (AlgebraicGeometry.Scheme.nonZeroDivisors_le_comap_germ_top (chartScheme W) w y.property)⟩
 
 /-- On a regular function the reading at a point is the image of its germ. -/
 theorem chartPointMeromorphicMap_algebraMap (Y : AlgebraicSpaces B S hS)
-    (W : SmallEtale B S hS Y.obj) (hW : IsAffine (chartScheme W))
+    (W : SmallEtale B S hS Y.obj) (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (hK : IsFractionRing ((structurePresheaf B S hS Y.obj).obj (op W))
       ((meromorphicFunctionSheaf B S hS Y.obj Y.property).obj.obj (op W)))
     (w : chartScheme W) (s : (structurePresheaf B S hS Y.obj).obj (op W)) :
@@ -252,9 +254,9 @@ regular function both are the germ at `q` of its pullback. -/
 theorem PrimeDivisor.map_chartPointMeromorphicMap_eq
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
-    (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V))
+    (V : SmallEtale B S hS X.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     {Q : SmallEtale B S hS (Z.genericStalkSpace B S hS X.property hdec).obj}
-    (hQ : IsAffine (chartScheme Q))
+    (hQ : AlgebraicGeometry.IsAffine (chartScheme Q))
     (hKQ : IsFractionRing
       ((structurePresheaf B S hS (Z.genericStalkSpace B S hS X.property hdec).obj).obj (op Q))
       ((meromorphicFunctionSheaf B S hS (Z.genericStalkSpace B S hS X.property hdec).obj
@@ -336,14 +338,14 @@ theorem PrimeDivisor.map_chartPointMeromorphicMap_eq
           ((gs.stalkMap q).hom (((chartScheme V).presheaf.germ ⊤ (gs.base q) trivial).hom a)) :=
       IsLocalization.map_eq _ _
     refine (congrArg ψ h1).trans (h4.trans (Eq.trans ?_ chain.symm))
-    exact congrArg (algebraMap _ _) (Scheme.Hom.germ_stalkMap_apply gs ⊤ q trivial a)
+    exact congrArg (algebraMap _ _) (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply gs ⊤ q trivial a)
   exact RingHom.congr_fun key c
 
 
 /-! ### The coefficient at the generic point, read in `Q(𝒪_{U, u})` -/
 
 variable (hInt : IsIntegralSpace B S hS X.obj)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 /-- **The meromorphic functions on `Spec(𝒪_{U, u})`, read in `Q(𝒪_{U, u})`.** They are the total
 ring of fractions of `Γ(Spec(𝒪_{U, u}), 𝒪) = 𝒪_{U, u}` by Stacks 0EN6, part (2)
@@ -359,10 +361,10 @@ def PrimeDivisor.genericStalkMeromorphicToStalkFraction :
       (op (Z.genericStalkChart B S hS X.property hdec))))⁰)
     (g := (algebraMap (Z.genericStalkRing B S hS X.property hdec)
         (FractionRing (Z.genericStalkRing B S hS X.property hdec))).comp
-      (Scheme.ΓSpecIso (Z.genericStalkRing B S hS X.property hdec)).hom.hom)
+      (AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS X.property hdec)).hom.hom)
     fun y ↦ IsLocalization.map_units (FractionRing (Z.genericStalkRing B S hS X.property hdec))
       ⟨_, Ring.map_mem_nonZeroDivisors_of_flatHom (RingHom.Flat.of_bijective
-        (Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv.bijective) y.property⟩
+        (AlgebraicGeometry.Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv.bijective) y.property⟩
 
 /-- On a regular function the reading in `Q(𝒪_{U, u})` is the image of the function. -/
 theorem PrimeDivisor.genericStalkMeromorphicToStalkFraction_algebraMap
@@ -376,7 +378,7 @@ theorem PrimeDivisor.genericStalkMeromorphicToStalkFraction_algebraMap
               (op (Z.genericStalkChart B S hS X.property hdec))) y) =
       algebraMap (Z.genericStalkRing B S hS X.property hdec)
         (FractionRing (Z.genericStalkRing B S hS X.property hdec))
-        ((Scheme.ΓSpecIso (Z.genericStalkRing B S hS X.property hdec)).hom.hom y) :=
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS X.property hdec)).hom.hom y) :=
   have := Z.isFractionRing_genericStalkMeromorphic B S hS X.property hdec hInt hN
   IsLocalization.lift_eq _ _
 
@@ -446,7 +448,7 @@ pushing it along `𝒪_{U, u} → 𝒪_{Q, q}` (`AlgebraicGeometry.Scheme.Hom.ri
 restriction to `Q` read at `q`. -/
 theorem PrimeDivisor.map_genericStalkMeromorphicToStalkFraction_eq (V : SmallEtale B S hS X.obj)
     {Q : SmallEtale B S hS (Z.genericStalkSpace B S hS X.property hdec).obj}
-    (hQ : IsAffine (chartScheme Q))
+    (hQ : AlgebraicGeometry.IsAffine (chartScheme Q))
     (hKQ : IsFractionRing
       ((structurePresheaf B S hS (Z.genericStalkSpace B S hS X.property hdec).obj).obj (op Q))
       ((meromorphicFunctionSheaf B S hS (Z.genericStalkSpace B S hS X.property hdec).obj
@@ -457,11 +459,13 @@ theorem PrimeDivisor.map_genericStalkMeromorphicToStalkFraction_eq (V : SmallEta
     (a : (meromorphicFunctionSheaf B S hS (Z.genericStalkSpace B S hS X.property hdec).obj
       (Z.genericStalkSpace B S hS X.property hdec).property).obj.obj
         (op (Z.genericStalkChart B S hS X.property hdec))) :
-    IsLocalization.map (T := ((chartScheme Q).presheaf.stalk q)⁰)
+    IsLocalization.map (M := (Z.genericStalkRing B S hS X.property hdec : Type u)⁰)
+        (S := FractionRing (Z.genericStalkRing B S hS X.property hdec))
+        (T := ((chartScheme Q).presheaf.stalk q)⁰)
         (FractionRing ((chartScheme Q).presheaf.stalk q))
-        ((Z.genericStalkBaseChangeSpecMap B S hS hdec V ι).ringToStalk q)
-        (fun _ hx => (Z.genericStalkBaseChangeSpecMap B S hS hdec V ι)
-          |>.ringToStalk_mem_nonZeroDivisors_of_etale q hq hx)
+        ((AlgebraicGeometry.Scheme.Hom.ringToStalk (Z.genericStalkBaseChangeSpecMap B S hS hdec V ι) q))
+        (fun _ hx => AlgebraicGeometry.Scheme.Hom.ringToStalk_mem_nonZeroDivisors_of_etale
+          (Z.genericStalkBaseChangeSpecMap B S hS hdec V ι) q hq hx)
         (Z.genericStalkMeromorphicToStalkFraction B S hS hdec hInt hN a) =
       chartPointMeromorphicMap B S hS (Z.genericStalkSpace B S hS X.property hdec) Q hQ hKQ q
         (((meromorphicFunctionSheaf B S hS (Z.genericStalkSpace B S hS X.property hdec).obj
@@ -471,12 +475,12 @@ theorem PrimeDivisor.map_genericStalkMeromorphicToStalkFraction_eq (V : SmallEta
   have := Z.isFractionRing_genericStalkMeromorphic B S hS X.property hdec hInt hN
   set σ := Z.genericStalkBaseChangeSpecMap B S hS hdec V ι with hσ
   have hφ : (Z.genericStalkRing B S hS X.property hdec : Type u)⁰ ≤
-      ((chartScheme Q).presheaf.stalk q)⁰.comap (σ.ringToStalk q) :=
-    fun _ hx => σ.ringToStalk_mem_nonZeroDivisors_of_etale q hq hx
+      ((chartScheme Q).presheaf.stalk q)⁰.comap ((AlgebraicGeometry.Scheme.Hom.ringToStalk σ q)) :=
+    fun _ hx => (AlgebraicGeometry.Scheme.Hom.ringToStalk_mem_nonZeroDivisors_of_etale σ q hq hx)
   have key : (IsLocalization.map (M := (Z.genericStalkRing B S hS X.property hdec : Type u)⁰)
         (S := FractionRing (Z.genericStalkRing B S hS X.property hdec))
         (T := ((chartScheme Q).presheaf.stalk q)⁰)
-        (FractionRing ((chartScheme Q).presheaf.stalk q)) (σ.ringToStalk q) hφ).comp
+        (FractionRing ((chartScheme Q).presheaf.stalk q)) ((AlgebraicGeometry.Scheme.Hom.ringToStalk σ q)) hφ).comp
         (Z.genericStalkMeromorphicToStalkFraction B S hS hdec hInt hN) =
       (chartPointMeromorphicMap B S hS (Z.genericStalkSpace B S hS X.property hdec) Q hQ hKQ q).comp
         ((meromorphicFunctionSheaf B S hS (Z.genericStalkSpace B S hS X.property hdec).obj
@@ -494,13 +498,13 @@ theorem PrimeDivisor.map_genericStalkMeromorphicToStalkFraction_eq (V : SmallEta
       chartPointMeromorphicMap_algebraMap]
     refine congrArg (algebraMap _ _) ?_
     change ((chartScheme Q).presheaf.germ ⊤ q trivial).hom (σ.appTop.hom
-        ((Scheme.ΓSpecIso (Z.genericStalkRing B S hS X.property hdec)).inv.hom
-          ((Scheme.ΓSpecIso (Z.genericStalkRing B S hS X.property hdec)).hom.hom y))) =
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS X.property hdec)).inv.hom
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS X.property hdec)).hom.hom y))) =
       ((chartScheme Q).presheaf.germ ⊤ q trivial).hom (σ.appTop.hom y)
-    have hy : (Scheme.ΓSpecIso (Z.genericStalkRing B S hS X.property hdec)).inv.hom
-        ((Scheme.ΓSpecIso (Z.genericStalkRing B S hS X.property hdec)).hom.hom y) = y :=
+    have hy : (AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS X.property hdec)).inv.hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS X.property hdec)).hom.hom y) = y :=
       congrArg (fun f => CommRingCat.Hom.hom f y)
-        (Scheme.ΓSpecIso (Z.genericStalkRing B S hS X.property hdec)).hom_inv_id
+        (AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS X.property hdec)).hom_inv_id
     rw [hy]
   exact RingHom.congr_fun key a
 
@@ -526,9 +530,9 @@ theorem PrimeDivisor.ordTotalFracInt_genericStalkMeromorphicToStalkFraction_eq
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
     [IsNoetherianRing (Z.genericStalkRing B S hS X.property hdec)]
     [Ring.KrullDimLE 1 (Z.genericStalkRing B S hS X.property hdec)]
-    (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V))
+    (V : SmallEtale B S hS X.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     {Q : SmallEtale B S hS (Z.genericStalkSpace B S hS X.property hdec).obj}
-    (hQ : IsAffine (chartScheme Q))
+    (hQ : AlgebraicGeometry.IsAffine (chartScheme Q))
     (ι : Q ⟶ Z.genericStalkBaseChangeChart B S hS X.property hdec V) (q : chartScheme Q)
     (hq : (Z.genericStalkBaseChangeSpecMap B S hS hdec V ι).base q =
       closedPoint (Z.genericStalkRing B S hS X.property hdec))
@@ -568,8 +572,8 @@ theorem PrimeDivisor.ordTotalFracInt_genericStalkMeromorphicToStalkFraction_eq
   set σ := Z.genericStalkBaseChangeSpecMap B S hS hdec V ι with hσ
   set gs := Z.genericStalkBaseChangeSchemeMap B S hS hdec V ι with hgs
   have hφ : (Z.genericStalkRing B S hS X.property hdec : Type u)⁰ ≤
-      ((chartScheme Q).presheaf.stalk q)⁰.comap (σ.ringToStalk q) :=
-    fun _ hx => σ.ringToStalk_mem_nonZeroDivisors_of_etale q hq hx
+      ((chartScheme Q).presheaf.stalk q)⁰.comap ((AlgebraicGeometry.Scheme.Hom.ringToStalk σ q)) :=
+    fun _ hx => (AlgebraicGeometry.Scheme.Hom.ringToStalk_mem_nonZeroDivisors_of_etale σ q hq hx)
   have hφ' : ((chartScheme V).presheaf.stalk (gs.base q))⁰ ≤
       ((chartScheme Q).presheaf.stalk q)⁰.comap (gs.stalkMap q).hom :=
     fun _ hx => stalkMap_mem_nonZeroDivisors_of_flat _ q hx
@@ -579,8 +583,8 @@ theorem PrimeDivisor.ordTotalFracInt_genericStalkMeromorphicToStalkFraction_eq
     (K := FractionRing (Z.genericStalkRing B S hS X.property hdec))
     (K' := FractionRing ((chartScheme V).presheaf.stalk (gs.base q)))
     (L := FractionRing ((chartScheme Q).presheaf.stalk q))
-    (σ.ringToStalk q) (gs.stalkMap q).hom hφ hφ'
-    (σ.ord_ringToStalk_of_etale q hq) (ord_stalkMap_of_flat_of_mapsMaximalIdealOnto gs hmax)
+    ((AlgebraicGeometry.Scheme.Hom.ringToStalk σ q)) (gs.stalkMap q).hom hφ hφ'
+    ((AlgebraicGeometry.Scheme.Hom.ord_ringToStalk_of_etale σ q hq)) (ord_stalkMap_of_flat_of_mapsMaximalIdealOnto gs hmax)
     ha hc (hw.map ((chartScheme Q).presheaf.germ ⊤ q trivial).hom) ?_
   have hA := Z.map_genericStalkMeromorphicToStalkFraction_eq B S hS hdec hInt hN V hQ hKQ ι q hq a
   have hV' := Z.map_chartPointMeromorphicMap_eq B S hS hdec hwa hfin V hV hQ hKQ ι q c
@@ -612,7 +616,7 @@ theorem PrimeDivisor.orderOfVanishingSection_canonicalLocalRatio_eq_ordTotalFrac
     (L : Modules.{u, u} B S hS X.obj X.property) (hL : IsInvertibleModule (B := B) X L)
     (t : MeromorphicSection.{u, u} B S hS X.obj X.property L)
     (ht : IsRegularMeromorphicSection.{u, u} B S hS X.obj X.property L t)
-    (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V))
+    (V : SmallEtale B S hS X.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (e : (W : SmallEtale B S hS X.obj) → (W ⟶ V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale B S hS X.obj) (k : W ⟶ V) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -693,7 +697,7 @@ theorem PrimeDivisor.orderOfVanishingSection_canonicalLocalRatio_eq_finsum_minim
     (L : Modules.{u, u} B S hS X.obj X.property) (hL : IsInvertibleModule (B := B) X L)
     (t : MeromorphicSection.{u, u} B S hS X.obj X.property L)
     (ht : IsRegularMeromorphicSection.{u, u} B S hS X.obj X.property L t)
-    (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V))
+    (V : SmallEtale B S hS X.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (e : (W : SmallEtale B S hS X.obj) → (W ⟶ V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale B S hS X.obj) (k : W ⟶ V) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -721,8 +725,8 @@ theorem PrimeDivisor.orderOfVanishingSection_canonicalLocalRatio_eq_finsum_minim
           (chartPointMeromorphicMap B S hS X V hV
             (isFractionRing_meromorphicFunctionSheaf_obj B S hS X hwa hfin V hV) v
               (chartRatio B S hS X.obj X.property L V e hecompat hebij t)) hc := by
-  have : IsReduced (chartScheme V) :=
-    (exists_atlas_iff_forall_etale B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y)
+  have : AlgebraicGeometry.IsReduced (chartScheme V) :=
+    (exists_atlas_iff_forall_etale B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)
         X.property).mp hInt.1
       V.obj.left V.obj.hom V.property
   rw [Z.orderOfVanishingSection_canonicalLocalRatio_eq_ordTotalFracInt B S hS hdec hInt hN hwa
@@ -742,7 +746,7 @@ theorem PrimeDivisor.orderOfVanishingSection_canonicalLocalRatio_eq_zero_of_isUn
     (L : Modules.{u, u} B S hS X.obj X.property) (hL : IsInvertibleModule (B := B) X L)
     (t : MeromorphicSection.{u, u} B S hS X.obj X.property L)
     (ht : IsRegularMeromorphicSection.{u, u} B S hS X.obj X.property L t)
-    (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V))
+    (V : SmallEtale B S hS X.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (e : (W : SmallEtale B S hS X.obj) → (W ⟶ V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale B S hS X.obj) (k : W ⟶ V) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -778,3 +782,4 @@ theorem PrimeDivisor.orderOfVanishingSection_canonicalLocalRatio_eq_zero_of_isUn
 end AlgebraicGeometry.Space
 
 end
+end Stacks

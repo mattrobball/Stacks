@@ -43,9 +43,10 @@ complex.
 * [Stacks Project, Tag 02IA](https://stacks.math.columbia.edu/tag/02IA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IrreducibleClosedsCodim TopologicalSpace
+open _root_.CategoryTheory IrreducibleClosedsCodim _root_.TopologicalSpace
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -120,3 +121,4 @@ theorem isUniversallyCatenary_of_isDualizingComplex {A : Type u} [CommRing A] [I
 end Dualizing
 
 end
+end Stacks

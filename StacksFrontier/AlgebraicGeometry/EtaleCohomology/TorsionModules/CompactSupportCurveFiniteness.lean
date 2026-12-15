@@ -69,14 +69,14 @@ theorem topologicalKrullDim_le_one_of_isOpenImmersion_of_denseRange {k : Type u}
     (t : X ⟶ Z) [IsOpenImmersion t] (ht : DenseRange t.base)
     (hX : topologicalKrullDim X ≤ 1) : topologicalKrullDim Z ≤ 1 := by
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian s
-  have : IsNoetherian Z := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian Z := ⟨⟩
   have : JacobsonSpace (fieldChowSituation k).S :=
     inferInstanceAs (JacobsonSpace (Spec (CommRingCat.of k)))
   have h :=
     Stacks.Intersection.ProjectionFormula.topologicalKrullDim_le_of_forall_relativeDimension_le
     k s Set.univ isClosed_univ 1 fun z _ => by
-      obtain ⟨η, hη⟩ := exists_genericPoints_specializes z
-      obtain ⟨x, hx⟩ := genericPoints_mem_of_dense t.opensRange
+      obtain ⟨η, hη⟩ := AlgebraicGeometry.exists_genericPoints_specializes z
+      obtain ⟨x, hx⟩ := AlgebraicGeometry.genericPoints_mem_of_dense t.opensRange
         (by rw [Scheme.Hom.coe_opensRange]; exact ht) η
       have h1 := relativeDimension_le_of_mem_closure (fieldChowSituation k) s
         (specializes_iff_mem_closure.1 hη)
@@ -115,18 +115,18 @@ def etaleModuleCohomologyDirectImageIsoOfIsClosedImmersion {Z W : Scheme.{u}} (�
   have : PreservesFiniteColimits (etaleModuleDirectImage.{u, r} Λ ι) :=
     ((exactFunctor_iff _).1 hex).2
   have hac : ∀ I : EtaleModules.{u, r} Λ Z, Injective I →
-      (etaleModuleGlobalSections.{u, r} Λ W).rightAcyclic
-        ((etaleModuleDirectImage.{u, r} Λ ι).obj I) := fun I _ =>
+      (CategoryTheory.Functor.rightAcyclic (etaleModuleGlobalSections.{u, r} Λ W)
+        ((etaleModuleDirectImage.{u, r} Λ ι).obj I)) := fun I _ =>
     (Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived _ _).2 fun p hp => by
       obtain ⟨p, rfl⟩ : ∃ p', p = p' + 1 := ⟨p - 1, by omega⟩
       exact Functor.isZero_rightDerived_obj_injective_succ _ _ _
   ((Stacks.Cohomology.AcyclicCollapse.rightDerivedCompIsoOfAcyclic
       (etaleModuleDirectImage.{u, r} Λ ι) (etaleModuleGlobalSections.{u, r} Λ W) hac n).app
         G).symm ≪≫
-    (Functor.rightDerivedIsoOfNatIso (etaleModuleGlobalSectionsDirectImageIso ι Λ) n).app G
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso (etaleModuleGlobalSectionsDirectImageIso ι Λ) n).app G
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f))
+  [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **`H^n_c(X, F) = H^n(X̄, j_!F)`** for a compactification `j : X ⟶ X̄` (Definition 0GJZ): the
 composite of `Rf̄_*` with `RΓ(Spec k, -)` is `RΓ(X̄, -)`, the direct image preserving injectives,
@@ -156,8 +156,8 @@ end CompactSupport
 
 section Tag
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] moduleCat_hasLimitsOfSize AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -185,9 +185,9 @@ on the small étale site of Tag 021B of a big étale site `B` containing `X`) an
 `Stacks.EtaleCohomology.IsTorsionEtaleModule`. -/
 @[stacks 0GKR, sga "4 XVII 5.3.8" "special case"]
 theorem module_finite_compactlySupportedCohomologyGroup {k : Type u} [Field k] [IsAlgClosed k]
-    (B : BigEtaleSite.{u}) (X : B.Scheme) (f : X.obj ⟶ Spec (.of k)) [IsSeparated f]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (f : X.obj ⟶ Spec (.of k)) [IsSeparated f]
     [LocallyOfFiniteType f] [QuasiCompact f] (hdim : topologicalKrullDim X.obj ≤ 1)
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
     (F : EtaleModules.{u, r} Λ X.obj) (hc : IsBigSiteConstructibleEtaleModule B X Λ F)
     (ht : IsTorsionEtaleModule.{u, r} Λ X.obj F) (q : ℤ) :
     Module.Finite Λ ((compactlySupportedCohomologyGroup.{u, r} k f j Λ q).obj

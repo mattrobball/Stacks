@@ -32,13 +32,15 @@ functor at `η̄` restricted to tame covers, with the topology of pointwise conv
 * [Stacks Project, Tag 0EYD](https://stacks.math.columbia.edu/tag/0EYD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial
+open _root_.CategoryTheory Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -46,7 +48,7 @@ variable (k : Type u) [Field k]
 public abbrev Ring : Type u := Localization.Away (X : k[X])
 
 /-- **The multiplicative group** `𝐆_{m,k} = Spec k[x]_x`. -/
-public abbrev Gm : Scheme.{u} := Spec (.of (Ring k))
+public abbrev Gm : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (Ring k))
 
 /-- The inverse coordinate `y ↦ x⁻¹`, as a ring map `k[y] → k[x]_x`. -/
 public def inverseCoordinate : k[X] →+* Ring k :=
@@ -54,12 +56,12 @@ public def inverseCoordinate : k[X] →+* Ring k :=
     ((IsLocalization.Away.invSelf (X : k[X]) : Ring k))
 
 /-- **The chart at `0`**: `𝐆_m ⟶ Spec k[x] = 𝐀¹`. -/
-public def chartZero : Gm k ⟶ Spec (.of k[X]) :=
-  Spec.map (CommRingCat.ofHom (algebraMap k[X] (Ring k)))
+public def chartZero : Gm k ⟶ AlgebraicGeometry.Spec (.of k[X]) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k[X] (Ring k)))
 
 /-- **The chart at `∞`**: `𝐆_m ⟶ Spec k[y]`, `y = 1/x`. -/
-public def chartInfty : Gm k ⟶ Spec (.of k[X]) :=
-  Spec.map (CommRingCat.ofHom (inverseCoordinate k))
+public def chartInfty : Gm k ⟶ AlgebraicGeometry.Spec (.of k[X]) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (inverseCoordinate k))
 
 variable {k}
 
@@ -100,12 +102,13 @@ public instance : Group (tameFundamentalGroup k) :=
 
 /-- The topology of pointwise convergence on the fibres. -/
 public instance : TopologicalSpace (tameFundamentalGroup k) :=
-  Stacks.FundamentalGroup.functorAutomorphismTopology (tameFiberFunctor k)
+  CategoryTheory.functorAutomorphismTopology (tameFiberFunctor k)
 
 /-- With the topology of pointwise convergence, `π₁ᵗ(𝐆_{m,k}, η̄)` is a topological group. -/
 public instance : IsTopologicalGroup (tameFundamentalGroup k) :=
-  Stacks.FundamentalGroup.functorAutomorphismIsTopologicalGroup (tameFiberFunctor k)
+  CategoryTheory.functorAutomorphismIsTopologicalGroup (tameFiberFunctor k)
 
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

@@ -43,6 +43,7 @@ resulting isomorphism.
 * [Stacks Project, Tag 04AI](https://stacks.math.columbia.edu/tag/04AI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -50,55 +51,56 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Flatness is invariant under isomorphism. -/
 private instance respectsIso_flat :
-    MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
+    MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
 
 /-- Flatness can be cancelled from a postcomposition with an open immersion. -/
 public theorem Flat.hasOfPostcompProperty_isOpenImmersion :
-    MorphismProperty.HasOfPostcompProperty (@Flat : MorphismProperty Scheme.{u})
-      @IsOpenImmersion := by
-  apply hasOfPostcompProperty_isOpenImmersion_of_morphismRestrict
+    MorphismProperty.HasOfPostcompProperty (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      @AlgebraicGeometry.IsOpenImmersion := by
+  apply AlgebraicGeometry.hasOfPostcompProperty_isOpenImmersion_of_morphismRestrict
   intro A B q W hq
-  have : Flat q := hq
+  have : AlgebraicGeometry.Flat q := hq
   infer_instance
 
 /-- **The two readings of flatness over an open of the target agree.** A morphism is flat over an
 open `V` of its target, in the sense that its restriction `f ∣_ V` is flat, exactly when the
 composite of the inclusion of `f⁻¹(V)` with `f` is flat. -/
-public theorem flat_morphismRestrict_iff_flat_preimage_ι_comp {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (V : Y.Opens) : Flat (f ∣_ V) ↔ Flat ((f ⁻¹ᵁ V).ι ≫ f) := by
-  rw [← morphismRestrict_ι f V]
+public theorem flat_morphismRestrict_iff_flat_preimage_ι_comp {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (V : Y.Opens) : AlgebraicGeometry.Flat (f ∣_ V) ↔ AlgebraicGeometry.Flat ((f ⁻¹ᵁ V).ι ≫ f) := by
+  rw [← AlgebraicGeometry.morphismRestrict_ι f V]
   refine ⟨fun h => ?_, fun h => ?_⟩
-  · have : Flat (f ∣_ V) := h
+  · have : AlgebraicGeometry.Flat (f ∣_ V) := h
     infer_instance
   · exact Flat.hasOfPostcompProperty_isOpenImmersion.of_postcomp (f ∣_ V) V.ι inferInstance h
 
 /-- Flatness of the fibre product projection over an open of the target is flatness of the
 restriction to that open. -/
-public theorem flat_pullback_snd_ι_iff_flat_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (V : Y.Opens) : Flat (pullback.snd f V.ι) ↔ Flat (f ∣_ V) := by
-  rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict f V]
-  exact MorphismProperty.cancel_left_of_respectsIso (P := (@Flat : MorphismProperty Scheme.{u}))
-    (pullbackRestrictIsoRestrict f V).hom (f ∣_ V)
+public theorem flat_pullback_snd_ι_iff_flat_morphismRestrict {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (V : Y.Opens) : AlgebraicGeometry.Flat (pullback.snd f V.ι) ↔ AlgebraicGeometry.Flat (f ∣_ V) := by
+  rw [← AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict f V]
+  exact MorphismProperty.cancel_left_of_respectsIso (P := (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+    (AlgebraicGeometry.pullbackRestrictIsoRestrict f V).hom (f ∣_ V)
 
 /-- **The restriction of a base change is the base change of the restriction.** For a cartesian
 square with `f` the base change of `f₀` along `u`, the restriction of `f` to the inverse image of
 an open `V₀` of the target of `f₀` sits in a cartesian square over the restriction of `f₀` to
 `V₀`, read through the composites with the inclusions of the preimages. -/
-public theorem isPullback_preimage_ι_comp_of_isPullback {X Y X₀ Y₀ : Scheme.{u}} {f : X ⟶ Y}
+public theorem isPullback_preimage_ι_comp_of_isPullback {X Y X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
     {f₀ : X₀ ⟶ Y₀} {u : Y ⟶ Y₀} {w : X ⟶ X₀} (hX : IsPullback f w u f₀) (V₀ : Y₀.Opens) :
     IsPullback (w ∣_ (f₀ ⁻¹ᵁ V₀)) ((w ⁻¹ᵁ (f₀ ⁻¹ᵁ V₀)).ι ≫ f) ((f₀ ⁻¹ᵁ V₀).ι ≫ f₀) u :=
-  (isPullback_morphismRestrict w (f₀ ⁻¹ᵁ V₀)).paste_vert hX.flip
+  (AlgebraicGeometry.isPullback_morphismRestrict w (f₀ ⁻¹ᵁ V₀)).paste_vert hX.flip
 
 /-- The preimage under the base change of the preimage of an open is the preimage of the inverse
 image of that open. -/
-public theorem preimage_preimage_eq_of_isPullback {X Y X₀ Y₀ : Scheme.{u}} {f : X ⟶ Y}
+public theorem preimage_preimage_eq_of_isPullback {X Y X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
     {f₀ : X₀ ⟶ Y₀} {u : Y ⟶ Y₀} {w : X ⟶ X₀} (hX : IsPullback f w u f₀) (V₀ : Y₀.Opens) :
     w ⁻¹ᵁ (f₀ ⁻¹ᵁ V₀) = f ⁻¹ᵁ (u ⁻¹ᵁ V₀) := by
-  rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, hX.w]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, hX.w]
 
 /-- **Flatness over an open of the base corresponds under base change to flatness of the base
 change of the restricted structure morphism.** For a cartesian square with `f` the base change of
@@ -110,18 +112,19 @@ This is the form in which flatness over an open is descended along a cofiltered 
 the right-hand side is flatness of the structure morphism of the base change of an object over
 the stage, which is what Stacks 04AI,
 `AlgebraicGeometry.exists_flat_baseChange_of_limitBaseChange`, speaks about. -/
-public theorem flat_morphismRestrict_iff_flat_pullback_snd_of_isPullback {X Y X₀ Y₀ : Scheme.{u}}
+public theorem flat_morphismRestrict_iff_flat_pullback_snd_of_isPullback {X Y X₀ Y₀ : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ Y} {f₀ : X₀ ⟶ Y₀} {u : Y ⟶ Y₀} {w : X ⟶ X₀} (hX : IsPullback f w u f₀)
     (V₀ : Y₀.Opens) {V : Y.Opens} (hV : u ⁻¹ᵁ V₀ = V) :
-    Flat (f ∣_ V) ↔ Flat (pullback.snd ((f₀ ⁻¹ᵁ V₀).ι ≫ f₀) u) := by
+    AlgebraicGeometry.Flat (f ∣_ V) ↔ AlgebraicGeometry.Flat (pullback.snd ((f₀ ⁻¹ᵁ V₀).ι ≫ f₀) u) := by
   have hpb := isPullback_preimage_ι_comp_of_isPullback hX V₀
   have hiso : hpb.isoPullback.hom ≫ pullback.snd ((f₀ ⁻¹ᵁ V₀).ι ≫ f₀) u =
       (w ⁻¹ᵁ (f₀ ⁻¹ᵁ V₀)).ι ≫ f := hpb.isoPullback_hom_snd
   rw [flat_morphismRestrict_iff_flat_preimage_ι_comp, ← hV,
     ← preimage_preimage_eq_of_isPullback hX V₀, ← hiso]
-  exact MorphismProperty.cancel_left_of_respectsIso (P := (@Flat : MorphismProperty Scheme.{u}))
+  exact MorphismProperty.cancel_left_of_respectsIso (P := (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     hpb.isoPullback.hom (pullback.snd ((f₀ ⁻¹ᵁ V₀).ι ≫ f₀) u)
 
 end AlgebraicGeometry
 
 end
+end Stacks

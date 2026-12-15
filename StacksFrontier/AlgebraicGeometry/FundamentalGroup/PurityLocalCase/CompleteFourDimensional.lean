@@ -49,9 +49,10 @@ and transported to the ambient model by
 * [Stacks Project, Tag 031P](https://stacks.math.columbia.edu/tag/031P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 open Stacks.Algebraization (idealSheafNearVanishing)
 open Stacks.FundamentalGroup (DepthDimensionCondition FiniteEtaleColimitFullyFaithful Neighborhood
   finiteEtaleColimitEquivalence_puncturedSpectrum_of_dualizing)
@@ -60,6 +61,7 @@ open Stacks.LocalCohomology (complementZeroLocus)
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] (f : A)
 
@@ -87,11 +89,11 @@ theorem finiteEtaleColimitEquivalence_puncturedSpectrum_of_propertySk
     (hS2 : PropertySkRing (Localization.Away f) 2)
     (hdim : ∀ p : PrimeSpectrum A, IsMinimalPrime p.asIdeal →
       (4 : WithBot ℕ∞) ≤ ringKrullDim (A ⧸ p.asIdeal)) :
-    FiniteEtaleColimitFullyFaithful (complementZeroLocus A (maximalIdeal A) : Scheme)
+    FiniteEtaleColimitFullyFaithful (complementZeroLocus A (maximalIdeal A) : AlgebraicGeometry.Scheme)
         (idealSheafNearVanishing A (Ideal.span {f}) (maximalIdeal A)) ∧
       ∀ C : FiniteEtaleOver
         (idealSheafNearVanishing A (Ideal.span {f}) (maximalIdeal A)).subscheme,
-      ∃ (W : Neighborhood (complementZeroLocus A (maximalIdeal A) : Scheme)
+      ∃ (W : Neighborhood (complementZeroLocus A (maximalIdeal A) : AlgebraicGeometry.Scheme)
           (idealSheafNearVanishing A (Ideal.span {f}) (maximalIdeal A)))
         (V : FiniteEtaleOver (Neighborhood.open _ _ W).toScheme),
         Nonempty ((finiteEtaleBaseChange (Neighborhood.toSchemeHom _ _ W)).obj V ≅ C) := by
@@ -162,11 +164,11 @@ theorem finiteEtaleColimitEquivalence_puncturedSpectrum_of_isIntegrallyClosed
     [HasDerivedCategory.{w} (ModuleCat.{u} A)] [IsAdicComplete (maximalIdeal A) A]
     [IsDomain A] [IsIntegrallyClosed A]
     (hdim : (4 : WithBot ℕ∞) ≤ ringKrullDim A) (hf : f ∈ maximalIdeal A) (hfne : f ≠ 0) :
-    FiniteEtaleColimitFullyFaithful (complementZeroLocus A (maximalIdeal A) : Scheme)
+    FiniteEtaleColimitFullyFaithful (complementZeroLocus A (maximalIdeal A) : AlgebraicGeometry.Scheme)
         (idealSheafNearVanishing A (Ideal.span {f}) (maximalIdeal A)) ∧
       ∀ C : FiniteEtaleOver
         (idealSheafNearVanishing A (Ideal.span {f}) (maximalIdeal A)).subscheme,
-      ∃ (W : Neighborhood (complementZeroLocus A (maximalIdeal A) : Scheme)
+      ∃ (W : Neighborhood (complementZeroLocus A (maximalIdeal A) : AlgebraicGeometry.Scheme)
           (idealSheafNearVanishing A (Ideal.span {f}) (maximalIdeal A)))
         (V : FiniteEtaleOver (Neighborhood.open _ _ W).toScheme),
         Nonempty ((finiteEtaleBaseChange (Neighborhood.toSchemeHom _ _ W)).obj V ≅ C) := by
@@ -185,3 +187,4 @@ theorem finiteEtaleColimitEquivalence_puncturedSpectrum_of_isIntegrallyClosed
 end AlgebraicGeometry
 
 end
+end Stacks

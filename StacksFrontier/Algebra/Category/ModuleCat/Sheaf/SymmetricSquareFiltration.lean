@@ -42,14 +42,16 @@ inclusion `ker μ_ℱ ⊆ im(1 ⊗ Sym¹ f)` is the module-level
 factorization inside `ker μ_ℰ`. No identification of either kernel with `⋀² ℰ` is needed.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace SheafOfModules.SymSquareFiltration
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
 
@@ -57,7 +59,7 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
 
 section Helpers
 
-variable {M N P : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {M N P : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- The stalk map of the identity is the identity. -/
 theorem stalkMapL_id (x : ↥X) (t : ↑(TopCat.Presheaf.stalk M.val.presheaf x)) :
@@ -87,7 +89,7 @@ theorem stalkMapL_zero (x : ↥X) (t : ↑(TopCat.Presheaf.stalk M.val.presheaf 
   obtain ⟨U, hU, y, rfl⟩ := TopCat.Presheaf.exists_germ_eq M.val.presheaf t
   refine Eq.trans (PresheafOfModules.stalkMapL_germ x _ U hU y) ?_
   exact Eq.trans (congrArg (TopCat.Presheaf.germ N.val.presheaf U x hU)
-    (zero_val_app_apply (op U) y)) (map_zero _)
+    (Root.SheafOfModules.zero_val_app_apply (op U) y)) (map_zero _)
 
 /-- Two morphisms of sheaves of modules with the same stalk maps are equal. -/
 theorem eq_of_stalkMapL_eq (u v : M ⟶ N)
@@ -98,7 +100,7 @@ theorem eq_of_stalkMapL_eq (u v : M ⟶ N)
     ModuleCat.hom_ext (LinearMap.ext fun s => ?_))
   exact TopCat.Presheaf.section_ext
     ((AlgebraicGeometry.SheafOfModules.toTopSheaf
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).obj N) V.unop _ _ fun y hy =>
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).obj N) V.unop _ _ fun y hy =>
     (PresheafOfModules.stalkMapL_germ y (SymPresentation.valHom u) V.unop hy s).symm.trans
       ((h y _).trans (PresheafOfModules.stalkMapL_germ y (SymPresentation.valHom v) V.unop hy s))
 
@@ -115,8 +117,8 @@ theorem homogeneousProd_one {C' : Type u} [Category.{u} C'] {O : C'ᵒᵖ ⥤ Co
     A.homogeneousProd U 1 z = z 0 :=
   eq_of_heq (A.one_mul 1 U (z 0))
 
-variable {M : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  {A : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {M : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {A : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (gen : M ⟶ A.piece 1) (hA : GradedAlgebra.IsSymmetricAlgebra A gen)
 
 /-- The generator on the germ of a local section. -/
@@ -173,8 +175,8 @@ end Generator
 
 /-! ### The three maps -/
 
-variable {E F G : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  {AE AF AG : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {E F G : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {AE AF AG : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (ιE : E ⟶ AE.piece 1) (ιF : F ⟶ AF.piece 1) (ιG : G ⟶ AG.piece 1)
   (hE : GradedAlgebra.IsSymmetricAlgebra AE ιE) (hF : GradedAlgebra.IsSymmetricAlgebra AF ιF)
   (hG : GradedAlgebra.IsSymmetricAlgebra AG ιG)
@@ -201,7 +203,7 @@ abbrev sq := hE.pieceMap hF f ((k + 1 : ℕ) : ℤ)
 /-! ### Their stalks -/
 
 /-- The stalk map of `valHom` is the stalk map of the underlying morphism. -/
-theorem stalkMapL_valHom {M N : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X)
+theorem stalkMapL_valHom {M N : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X)
     Osharp)} (u : M ⟶ N) (x : ↥X) (t : ↑(TopCat.Presheaf.stalk M.val.presheaf x)) :
     PresheafOfModules.stalkMapL x (SymPresentation.valHom u) t =
       PresheafOfModules.stalkMapL x u.val t :=
@@ -461,3 +463,4 @@ end ShortExact
 end SheafOfModules.SymSquareFiltration
 
 end
+end Stacks

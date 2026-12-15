@@ -30,13 +30,14 @@ morphism `j_k` with the functor that the exact restriction induces on derived ca
 * [Stacks Project, Tag 0DLC](https://stacks.math.columbia.edu/tag/0DLC)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -64,8 +65,9 @@ attribute [local instance] AlgebraicGeometry.Space.etaleModulePullback_additive
   AlgebraicGeometry.Space.preservesFiniteColimits_etaleModulePullback
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (B S hS) in
 /-- **Morphisms in the derived category of a disjoint union**: for an algebraic space `V` over a
@@ -79,10 +81,11 @@ theorem derivedHomDisjointUnionProduct : DerivedHomDisjointUnionProduct B S hS :
   intro ι W W₀ w hW V p V' j p' hsq K E
   have hj := isEtale_hom_of_isPullback_cofan hW hsq
   have := fun k => hasDerivedModulePullbacks B S hS (j k)
-  exact Functor.bijective_pi_map_of_iso
+  exact CategoryTheory.Functor.bijective_pi_map_of_iso
     (fun k => smallEtaleDerivedModulePullbackIsoEtale B S hS (j k) (hj k))
     (bijective_mapDerivedCategory_etaleModulePullback_map_of_isPullback_cofan hW hsq hj K E)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -371,7 +371,7 @@ theorem exists_relativeGlobalCompleteIntersection_lift
   let : IsScalarTower R R₀ S := .of_algebraMap_eq fun _ => rfl
   obtain ⟨n, c, P, hP⟩ :=
     (inferInstance : Algebra.IsRelativeGlobalCompleteIntersection R₀ S).out
-  let : P.IsRelativeGlobalCompleteIntersection := hP
+  let : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P) := hP
   let : P.HasCoeffs R := presentation_hasCoeffs_of_surjective hR P
   let f : Fin c → MvPolynomial (Fin n) R := P.relationOfHasCoeffs R
   let B := MvPolynomial (Fin n) R ⧸ Ideal.span (Set.range f)
@@ -418,7 +418,7 @@ theorem exists_relativeGlobalCompleteIntersection_lift
       ringKrullDim (p.Fiber B) + ((Nat.card (Fin c) : ℕ) : WithBot ℕ∞) =
         ((Nat.card (Fin n) : ℕ) : WithBot ℕ∞) := by
     intro p _ hIp hnt
-    refine le_antisymm ?_ (Pn.baseChange p.ResidueField).natCard_le_ringKrullDim_add_natCard
+    refine le_antisymm ?_ (Stacks.Algebra.Presentation.natCard_le_ringKrullDim_add_natCard (Pn.baseChange p.ResidueField))
     obtain ⟨x⟩ : Nonempty (PrimeSpectrum (p.Fiber B)) := inferInstance
     set q := x.asIdeal.comap (Algebra.TensorProduct.includeRight : B →ₐ[R] p.Fiber B)
     have hunder : q.under R = p := by
@@ -434,11 +434,11 @@ theorem exists_relativeGlobalCompleteIntersection_lift
         ≤ ((n - c : ℕ) : WithBot ℕ∞) + c := by gcongr
       _ = n := by norm_cast; omega
   obtain ⟨h, hh1, hRG⟩ :=
-    Pn.exists_sub_one_mem_map_isRelativeGlobalCompleteIntersection I hI
+    (Stacks.Algebra.Presentation.exists_sub_one_mem_map_isRelativeGlobalCompleteIntersection Pn I hI)
   let a := algebraMap Pn.Ring B h
   let T := Localization.Away a
   have hTGci : Algebra.IsRelativeGlobalCompleteIntersection R T :=
-    .of_presentation (Pn.localizationAwayComp h T) (hP := hRG)
+    .of_presentation ((Stacks.Algebra.Presentation.localizationAwayComp Pn h T)) (hP := hRG)
   have hIa : I.map (algebraMap R B) ≤ RingHom.ker (algebraMap B S) := hker.ge
   have ha : algebraMap B S a = 1 := by
     have hmem := hIa hh1

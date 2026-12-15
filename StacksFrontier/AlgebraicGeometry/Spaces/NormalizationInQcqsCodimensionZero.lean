@@ -61,17 +61,19 @@ the generic point of an irreducible component (Stacks 0BAQ), hence the image of 
 * [Stacks Project, Tag 0BAQ](https://stacks.math.columbia.edu/tag/0BAQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A quasi-compact morphism to the normalization of `V` in `U` has dense image: its
 scheme-theoretic image is a closed subspace through which `U ⟶ V` factors integrally, so the
@@ -126,10 +128,10 @@ theorem exists_localRingDimension_eq_zero_pointsMap_eq_of_dense_range {Y N : Alg
     (localRingDimension_eq_zero_iff_all_etale_genericPoints B S hS N.property _).1 hx' W b _ hb
       (chartPoint_pointsToScheme B S hS W b w)
   -- an affine étale surjective chart of `Y ×_N W`
-  have hPqc : IsQuasiCompactSpace B S hS (pullback f'.hom b) :=
+  have hPqc : IsQuasiCompactSpace B S hS (Limits.pullback f'.hom b) :=
     isQuasiCompactSpace_of_iso B S hS (pullbackSymmetry b f'.hom)
       (hqc _ hWsp (isAffineSpace_yoneda B S hS W hWaff).isQuasiCompactSpace b)
-  have hP : IsAlgebraicSpace B S hS (pullback f'.hom b) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback f'.hom b) :=
     isAlgebraicSpace_pullback B S hS f'.hom b Y.property hWsp N.property
   obtain ⟨V, c, hVaff, hcsurj, hcet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS _ hP).1 hPqc
@@ -157,9 +159,9 @@ theorem exists_localRingDimension_eq_zero_pointsMap_eq_of_dense_range {Y N : Alg
     refine h1.mono ?_
     rintro _ ⟨_, ⟨v, rfl⟩, rfl⟩
     exact ⟨pointsToScheme B S hS V v, (pointsToScheme_pointsMap B S hS g v).symm⟩
-  have : IsAffine (Tsch.obj V) := hVaff
-  have : IsAffine (Tsch.obj W) := hWaff
-  have : IsDominant (Tsch.map g) := (isDominant_iff _).2 hGdense
+  have : AlgebraicGeometry.IsAffine (Tsch.obj V) := hVaff
+  have : AlgebraicGeometry.IsAffine (Tsch.obj W) := hWaff
+  have : AlgebraicGeometry.IsDominant (Tsch.map g) := (AlgebraicGeometry.isDominant_iff _).2 hGdense
   obtain ⟨v₀, hv₀, hgv₀⟩ := exists_mem_genericPoints_eq_of_isDominant (Tsch.map g) hwgen
   obtain ⟨vp, rfl⟩ := (schemePointsHomeomorph B S hS V).surjective v₀
   -- the image of the generic point in `Y`
@@ -199,3 +201,4 @@ theorem exists_localRingDimension_eq_zero_pointsMap_toNormalizationInQcqs
 end AlgebraicGeometry.Space
 
 end
+end Stacks

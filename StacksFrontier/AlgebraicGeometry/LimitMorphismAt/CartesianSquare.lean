@@ -71,11 +71,13 @@ third nor that presentation is constructed anywhere in this library.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.LimitNoetherianSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   {D : LimitNoetherianSituation.{v, u} I}
@@ -84,7 +86,7 @@ namespace MorphismAt
 
 /-- A morphism of image systems inducing `f` on the limits is a morphism of image systems
 inducing any morphism equal to `f`. -/
-noncomputable def ofEq {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+noncomputable def ofEq {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     {f g : X ⟶ Y} {GX : GoodDiagram D pX} {GY : GoodDiagram D pY} {i₀ : I}
     {hX : GX.index ≤ i₀} {hY : GY.index ≤ i₀} (h : f = g)
     (F : MorphismAt D f GX GY i₀ hX hY) : MorphismAt D g GX GY i₀ hX hY where
@@ -94,7 +96,7 @@ noncomputable def ofEq {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶
 
 /-- The maps of `ofEq h F` are the maps of `F`. -/
 @[simp]
-lemma ofEq_maps {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+lemma ofEq_maps {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     {f g : X ⟶ Y} {GX : GoodDiagram D pX} {GY : GoodDiagram D pY} {i₀ : I}
     {hX : GX.index ≤ i₀} {hY : GY.index ≤ i₀} (h : f = g)
     (F : MorphismAt D f GX GY i₀ hX hY) : (ofEq h F).maps = F.maps :=
@@ -109,7 +111,7 @@ of the square on a common tail, the two composites `a_i ∘ p_i` and `b_i ∘ q_
 sufficiently late stage. -/
 @[stacks 0CNW "eventual commutation of the two composites of systems"]
 theorem eventually_comp_eq_comp_morphismAt (D : LimitNoetherianSituation.{v, u} I)
-    {X₁ X₂ X₃ X₄ : Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
+    {X₁ X₂ X₃ X₄ : AlgebraicGeometry.Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
     {s₃ : X₃ ⟶ D.limitScheme} {s₄ : X₄ ⟶ D.limitScheme}
     {p : X₁ ⟶ X₃} {q : X₁ ⟶ X₂} {a : X₃ ⟶ X₄} {b : X₂ ⟶ X₄} (hsq : p ≫ a = q ≫ b)
     {G₁ : GoodDiagram D s₁} {G₂ : GoodDiagram D s₂} {G₃ : GoodDiagram D s₃}
@@ -122,3 +124,4 @@ theorem eventually_comp_eq_comp_morphismAt (D : LimitNoetherianSituation.{v, u} 
   MorphismAt.eventually_eq_morphismAt_of_dominant (MorphismAt.ofEq hsq (P.comp' A)) (Q.comp' B)
 
 end AlgebraicGeometry.LimitNoetherianSituation
+end Stacks

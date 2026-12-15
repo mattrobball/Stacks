@@ -23,13 +23,16 @@ constructed here.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 variable {C : Type*} [Category* C]
 
 namespace Filtration
+open scoped _root_.CategoryTheory.Filtration
 
 section Single
 
@@ -37,7 +40,7 @@ variable [HasZeroObject C]
 
 /-- The steps of the filtration on `W` concentrated in degree `p` (`Filtration.single`):
 `F^qW = W` for `q ≤ p` and `F^qW = 0` for `q > p`. -/
-noncomputable def singleSubobject (p : ℤ) (W : C) (q : ℤ) : Subobject W :=
+noncomputable def singleSubobject (p : ℤ) (W : C) (q : ℤ) : CategoryTheory.Subobject W :=
   if q ≤ p then ⊤ else ⊥
 
 /-- `F^qW = W` for `q ≤ p`. -/
@@ -57,13 +60,13 @@ lemma antitone_singleSubobject (p : ℤ) (W : C) : Antitone (singleSubobject p W
 
 /-- The step `F^qW` of `single p W` is a zero object for `q > p`. -/
 lemma isZero_singleSubobject_of_lt {p q : ℤ} (W : C) (h : p < q) :
-    IsZero ((singleSubobject p W q : Subobject W) : C) := by
-  rw [singleSubobject_eq_bot_of_lt W h]; exact (Limits.isZero_zero C).of_iso Subobject.botCoeIsoZero
+    IsZero ((singleSubobject p W q : CategoryTheory.Subobject W) : C) := by
+  rw [singleSubobject_eq_bot_of_lt W h]; exact (isZero_zero C).of_iso CategoryTheory.Subobject.botCoeIsoZero
 
 /-- The filtration on `W` concentrated in degree `p`: `F^qW = W` for `q ≤ p` and `F^qW = 0` for
 `q > p`, so that `gr^p = W` and every other graded piece vanishes. -/
 @[implicit_reducible]
-noncomputable def single (p : ℤ) (W : C) : Filtration W ℤᵒᵖ :=
+noncomputable def single (p : ℤ) (W : C) : CategoryTheory.Filtration W ℤᵒᵖ :=
   ofAntitone (singleSubobject p W) (antitone_singleSubobject p W)
 
 /-- The steps of `single p W` are the representatives of `singleSubobject p W`. -/
@@ -81,13 +84,13 @@ lemma single_obj (p : ℤ) (W : C) (q : ℤ) :
 
 /-- The steps of `single p W`, as subobjects. -/
 @[simp] lemma subobject_single (p : ℤ) (W : C) (q : ℤ) :
-    (single p W).subobject (op q) = singleSubobject p W q :=
+    (subobject (single p W) (op q)) = singleSubobject p W q :=
   subobject_ofAntitone _ _ q
 
 /-- `F^q(single p W) = W` for `q ≤ p`. -/
 lemma isIso_single_ι_app_of_le {p q : ℤ} (W : C) (h : q ≤ p) :
-    IsIso ((single p W).ι.app (op q)) :=
-  (Subobject.isIso_arrow_iff_eq_top _).2 (singleSubobject_eq_top_of_le W h)
+    CategoryTheory.IsIso ((single p W).ι.app (op q)) :=
+  (CategoryTheory.Subobject.isIso_arrow_iff_eq_top _).2 (singleSubobject_eq_top_of_le W h)
 
 /-- `F^q(single p W) = 0` for `q > p`. -/
 lemma isZero_single_obj_of_lt {p q : ℤ} (W : C) (h : p < q) :
@@ -95,7 +98,7 @@ lemma isZero_single_obj_of_lt {p q : ℤ} (W : C) (h : p < q) :
   isZero_singleSubobject_of_lt W h
 
 /-- `F^p(single p W) = W`. -/
-instance isIso_single_ι_app (p : ℤ) (W : C) : IsIso ((single p W).ι.app (op p)) :=
+instance isIso_single_ι_app (p : ℤ) (W : C) : CategoryTheory.IsIso ((single p W).ι.app (op p)) :=
   isIso_single_ι_app_of_le W le_rfl
 
 /-- `single p W` is finite: `F^pW = W` and `F^{p+1}W = 0`. -/
@@ -108,8 +111,9 @@ end Single
 end Filtration
 
 namespace FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
-open Filtration
+open Filtration _root_.CategoryTheory.Filtration
 
 section Single
 
@@ -117,14 +121,14 @@ variable [HasZeroMorphisms C] [HasZeroObject C]
 
 /-- `W` concentrated in degree `p`: the filtered object with `F^qW = W` for `q ≤ p` and
 `F^qW = 0` for `q > p`. -/
-noncomputable abbrev single (p : ℤ) (W : C) : FilteredObject C ℤᵒᵖ := ⟨W, Filtration.single p W⟩
+noncomputable abbrev single (p : ℤ) (W : C) : CategoryTheory.FilteredObject C ℤᵒᵖ := ⟨W, Filtration.single p W⟩
 
 /-- A morphism into `W` factors through `F^qW` if it is zero whenever `q > p`. -/
 private lemma singleSubobject_factors_of_eq_zero {p q : ℤ} {W A : C} (f : A ⟶ W)
     (h : p < q → f = 0) : (singleSubobject p W q).Factors f := by
   rcases le_or_gt q p with hq | hq
-  · rw [singleSubobject_eq_top_of_le W hq]; exact Subobject.top_factors _
-  · rw [h hq]; exact Subobject.factors_zero
+  · rw [singleSubobject_eq_top_of_le W hq]; exact CategoryTheory.Subobject.top_factors _
+  · rw [h hq]; exact CategoryTheory.Subobject.factors_zero
 
 /-- Morphisms `W ⟶ W'` respect the filtrations concentrated in degree `p`. -/
 lemma singleSubobject_factors (p : ℤ) {W W' : C} (g : W ⟶ W') (q : ℤ) :
@@ -135,13 +139,13 @@ lemma singleSubobject_factors (p : ℤ) {W W' : C} (g : W ⟶ W') (q : ℤ) :
 (`singleAdjEval`), and `singleFunctor (p - 1)` is right adjoint to `quot (op p)`
 (`quotAdjSingle`). -/
 @[implicit_reducible]
-noncomputable def singleFunctor (p : ℤ) : C ⥤ FilteredObject C ℤᵒᵖ where
+noncomputable def singleFunctor (p : ℤ) : C ⥤ CategoryTheory.FilteredObject C ℤᵒᵖ where
   obj W := single p W
-  map {_ W'} g := homMk g
+  map {_ W'} g := CategoryTheory.FilteredObject.homMk g
     (fun q => (singleSubobject p W' q.unop).factorThru _ (singleSubobject_factors p g q.unop))
-    (fun _ => Subobject.factorThru_arrow _ _ _)
-  map_id _ := hom_ext rfl
-  map_comp _ _ := hom_ext rfl
+    (fun _ => CategoryTheory.Subobject.factorThru_arrow _ _ _)
+  map_id _ := CategoryTheory.FilteredObject.hom_ext rfl
+  map_comp _ _ := CategoryTheory.FilteredObject.hom_ext rfl
 
 /-- The objects of `singleFunctor p`. -/
 @[simp] lemma singleFunctor_obj (p : ℤ) (W : C) : (singleFunctor p).obj W = single p W := rfl
@@ -152,7 +156,7 @@ noncomputable def singleFunctor (p : ℤ) : C ⥤ FilteredObject C ℤᵒᵖ whe
 
 /-- A morphism of filtered objects `X ⟶ single p W` kills `F^qX` for `q > p`, since
 `F^q(single p W) = 0`. -/
-lemma ι_app_hom_of_lt {p q : ℤ} {X : FilteredObject C ℤᵒᵖ} {W : C} (φ : X ⟶ single p W)
+lemma ι_app_hom_of_lt {p q : ℤ} {X : CategoryTheory.FilteredObject C ℤᵒᵖ} {W : C} (φ : X ⟶ single p W)
     (h : p < q) : X.filtration.ι.app (op q) ≫ φ.hom = 0 := by
   have h0 : φ.natTrans.app (op q) = 0 := (isZero_single_obj_of_lt W h).eq_of_tgt _ _
   rw [← φ.comm, h0, zero_comp]
@@ -160,30 +164,30 @@ lemma ι_app_hom_of_lt {p q : ℤ} {X : FilteredObject C ℤᵒᵖ} {W : C} (φ 
 /-- `singleFunctor p ⊣ eval (op p)`: a morphism `single p W ⟶ X` of filtered objects is a
 morphism `W ⟶ F^pX`. Hence `X ↦ F^pX` is a right adjoint and preserves all limits. -/
 noncomputable def singleAdjEval (p : ℤ) : singleFunctor p ⊣ eval (C := C) (op p) :=
-  Adjunction.mkOfHomEquiv
+  CategoryTheory.Adjunction.mkOfHomEquiv
     { homEquiv W X :=
-        { toFun φ := inv ((single p W).filtration.ι.app (op p)) ≫ φ.natTrans.app (op p)
+        { toFun φ := CategoryTheory.inv ((single p W).filtration.ι.app (op p)) ≫ φ.natTrans.app (op p)
           invFun g := homMk' (g ≫ X.filtration.ι.app (op p)) fun q => by
             obtain ⟨q⟩ := q
             simp only [singleFunctor_obj, Filtration.single_ι_app]
             rcases le_or_gt q p with h | h
-            · refine Subobject.factors_of_le _
-                (X.filtration.subobject_le_of_hom (opHomOfLE h)) ?_
-              exact Subobject.factors_of_factors_right _
-                (Subobject.factors_of_factors_right g (Subobject.mk_factors_self _))
+            · refine CategoryTheory.Subobject.factors_of_le _
+                ((subobject_le_of_hom X.filtration (CategoryTheory.opHomOfLE h))) ?_
+              exact CategoryTheory.Subobject.factors_of_factors_right _
+                (CategoryTheory.Subobject.factors_of_factors_right g (CategoryTheory.Subobject.mk_factors_self _))
             · rw [(isZero_singleSubobject_of_lt W h).eq_of_src
                 ((singleSubobject p W q).arrow ≫ g ≫ X.filtration.ι.app (op p)) 0]
-              exact Subobject.factors_zero
-          left_inv φ := hom_ext (by
+              exact CategoryTheory.Subobject.factors_zero
+          left_inv φ := CategoryTheory.FilteredObject.hom_ext (by
             dsimp only
-            rw [homMk'_hom, Category.assoc, φ.comm]
-            exact IsIso.inv_hom_id_assoc _ _)
+            rw [homMk'_hom, CategoryTheory.Category.assoc, φ.comm]
+            exact CategoryTheory.IsIso.inv_hom_id_assoc _ _)
           right_inv g := by
             dsimp only
-            rw [← cancel_mono (X.filtration.ι.app (op p)), Category.assoc, Hom.comm, homMk'_hom]
-            exact IsIso.inv_hom_id_assoc _ _ }
-      homEquiv_naturality_left_symm _ _ := hom_ext (Category.assoc _ _ _)
-      homEquiv_naturality_right _ _ := (Category.assoc _ _ _).symm }
+            rw [← CategoryTheory.cancel_mono (X.filtration.ι.app (op p)), CategoryTheory.Category.assoc, CategoryTheory.FilteredObject.Hom.comm, homMk'_hom]
+            exact CategoryTheory.IsIso.inv_hom_id_assoc _ _ }
+      homEquiv_naturality_left_symm _ _ := CategoryTheory.FilteredObject.hom_ext (CategoryTheory.Category.assoc _ _ _)
+      homEquiv_naturality_right _ _ := (CategoryTheory.Category.assoc _ _ _).symm }
 
 /-- `X ↦ F^pX` is a right adjoint (`singleAdjEval`), so it preserves all limits, in particular
 kernels and monomorphisms. -/
@@ -194,28 +198,28 @@ variable [HasCokernels C]
 
 /-- `X ⟶ X/F^pX ⟶ W` maps every step `F^qX` into `F^q(single (p - 1) W)`: for `q ≥ p` the
 composite `F^qX ⟶ X ⟶ X/F^pX` vanishes. -/
-lemma singleSubobject_factors_ι_app_quotπ (p : ℤ) (X : FilteredObject C ℤᵒᵖ) {W : C}
+lemma singleSubobject_factors_ι_app_quotπ (p : ℤ) (X : CategoryTheory.FilteredObject C ℤᵒᵖ) {W : C}
     (g : (quot (op p)).obj X ⟶ W) (q : ℤᵒᵖ) :
     (singleSubobject (p - 1) W q.unop).Factors (X.filtration.ι.app q ≫ quotπ (op p) X ≫ g) :=
   singleSubobject_factors_of_eq_zero _ fun h => by
-    rw [ι_app_quotπ_of_hom_assoc (op p) (opHomOfLE (Int.le_of_sub_one_lt h)) X, zero_comp]
+    rw [ι_app_quotπ_of_hom_assoc (op p) (CategoryTheory.opHomOfLE (Int.le_of_sub_one_lt h)) X, zero_comp]
 
 /-- `quot (op p) ⊣ singleFunctor (p - 1)`: a morphism `X ⟶ single (p - 1) W` of filtered objects
 is a morphism `X/F^pX ⟶ W`, since `F^p(single (p - 1) W) = 0`. Hence `X ↦ X/F^pX` is a left
 adjoint and preserves all colimits. -/
 noncomputable def quotAdjSingle (p : ℤ) : quot (C := C) (op p) ⊣ singleFunctor (p - 1) :=
-  Adjunction.mkOfHomEquiv
+  CategoryTheory.Adjunction.mkOfHomEquiv
     { homEquiv X W :=
-        { toFun g := homMk (quotπ (op p) X ≫ g)
+        { toFun g := CategoryTheory.FilteredObject.homMk (quotπ (op p) X ≫ g)
             (fun q => (singleSubobject (p - 1) W q.unop).factorThru _
               (singleSubobject_factors_ι_app_quotπ p X g q))
-            (fun _ => Subobject.factorThru_arrow _ _ _)
+            (fun _ => CategoryTheory.Subobject.factorThru_arrow _ _ _)
           invFun φ :=
             quotDesc (op p) φ.hom (ι_app_hom_of_lt φ (Int.sub_one_lt_of_le le_rfl))
           left_inv _ := quot_hom_ext _ (quotπ_desc _ _ _)
-          right_inv _ := hom_ext (quotπ_desc _ _ _) }
+          right_inv _ := CategoryTheory.FilteredObject.hom_ext (quotπ_desc _ _ _) }
       homEquiv_naturality_left_symm _ _ := quot_hom_ext _ (by simp)
-      homEquiv_naturality_right _ _ := hom_ext (Category.assoc _ _ _).symm }
+      homEquiv_naturality_right _ _ := CategoryTheory.FilteredObject.hom_ext (CategoryTheory.Category.assoc _ _ _).symm }
 
 /-- `X ↦ X/F^pX` is a left adjoint (`quotAdjSingle`), so it preserves all colimits, in
 particular cokernels and epimorphisms. -/
@@ -227,3 +231,4 @@ end Single
 end FilteredObject
 
 end CategoryTheory
+end Stacks

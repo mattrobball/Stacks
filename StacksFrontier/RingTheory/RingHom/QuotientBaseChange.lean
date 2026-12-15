@@ -26,6 +26,7 @@ stable under base change, since `A' ⧸ I.map g` is the base change `(A ⧸ I) �
 * `RingHom.Etale.finitePresentation`: an étale ring map is of finite presentation.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -33,6 +34,7 @@ universe u
 open TensorProduct
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- If `P` is stable under base change and respects isomorphisms, then `P (algebraMap A A')`
 implies `P (algebraMap (A ⧸ I) (A' ⧸ I.map (algebraMap A A')))`. -/
@@ -67,30 +69,30 @@ theorem IsStableUnderBaseChange.quotientMap
     {A A' : Type u} [CommRing A] [CommRing A'] (g : A →+* A') (hg : P g) (I : Ideal A) :
     P (Ideal.quotientMap (I.map g) g (Ideal.map_le_iff_le_comap.mp le_rfl)) := by
   algebraize [g]
-  exact hP.algebraMap_quotient hiso (by rwa [g.algebraMap_toAlgebra]) I
+  exact (algebraMap_quotient hP hiso (by rwa [g.algebraMap_toAlgebra]) I)
 
 /-- If `g : A →+* A'` is of finite type and `I` is an ideal of `A`, then the induced map
 `A ⧸ I →+* A' ⧸ I.map g` is of finite type. -/
 theorem FiniteType.quotientMap {A A' : Type u} [CommRing A] [CommRing A'] (g : A →+* A')
     (hg : g.FiniteType) (I : Ideal A) :
     (Ideal.quotientMap (I.map g) g (Ideal.map_le_iff_le_comap.mp le_rfl)).FiniteType :=
-  RingHom.finiteType_isStableUnderBaseChange.quotientMap RingHom.finiteType_respectsIso g hg I
+  (IsStableUnderBaseChange.quotientMap RingHom.finiteType_isStableUnderBaseChange RingHom.finiteType_respectsIso g hg I)
 
 /-- If `g : A →+* A'` is of finite presentation and `I` is an ideal of `A`, then the induced map
 `A ⧸ I →+* A' ⧸ I.map g` is of finite presentation. -/
 theorem FinitePresentation.quotientMap {A A' : Type u} [CommRing A] [CommRing A'] (g : A →+* A')
     (hg : g.FinitePresentation) (I : Ideal A) :
     (Ideal.quotientMap (I.map g) g (Ideal.map_le_iff_le_comap.mp le_rfl)).FinitePresentation :=
-  RingHom.finitePresentation_isStableUnderBaseChange.quotientMap
-    RingHom.finitePresentation_respectsIso g hg I
+  (IsStableUnderBaseChange.quotientMap RingHom.finitePresentation_isStableUnderBaseChange
+    RingHom.finitePresentation_respectsIso g hg I)
 
 /-- If `g : A →+* A'` is faithfully flat and `I` is an ideal of `A`, then the induced map
 `A ⧸ I →+* A' ⧸ I.map g` is faithfully flat. -/
 theorem FaithfullyFlat.quotientMap {A A' : Type u} [CommRing A] [CommRing A'] (g : A →+* A')
     (hg : g.FaithfullyFlat) (I : Ideal A) :
     (Ideal.quotientMap (I.map g) g (Ideal.map_le_iff_le_comap.mp le_rfl)).FaithfullyFlat :=
-  RingHom.FaithfullyFlat.isStableUnderBaseChange.quotientMap
-    RingHom.FaithfullyFlat.respectsIso g hg I
+  (IsStableUnderBaseChange.quotientMap RingHom.FaithfullyFlat.isStableUnderBaseChange
+    RingHom.FaithfullyFlat.respectsIso g hg I)
 
 /-- An étale ring map is of finite presentation. -/
 theorem Etale.finitePresentation {A A' : Type*} [CommRing A] [CommRing A'] {g : A →+* A'}
@@ -100,3 +102,4 @@ theorem Etale.finitePresentation {A A' : Type*} [CommRing A] [CommRing A'] {g : 
 end RingHom
 
 end
+end Stacks

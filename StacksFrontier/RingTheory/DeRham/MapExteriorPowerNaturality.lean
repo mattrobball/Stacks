@@ -64,11 +64,13 @@ arbitrary.
   the consumer of the naturality proved here
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 section Differentials
 
@@ -81,11 +83,11 @@ variable (R A B C : Type*) [CommRing R] [CommRing A] [CommRing B] [CommRing C]
 the map `Ω[B⁄R] → Ω[C⁄R]`.  Both sides are determined by their values on the image of `D`,
 where the identity is the compatibility `algebraMap B C ∘ algebraMap A B = algebraMap A C` of
 the tower. -/
-theorem map_map (x : Ω[A⁄R]) : map R R B C (map R R A B x) = map R R A C x := by
-  have key : (map R R B C).restrictScalars A ∘ₗ map R R A B = map R R A C := by
-    refine LinearMap.ext_on (span_range_derivation R A) ?_
+theorem map_map (x : Ω[A⁄R]) : KaehlerDifferential.map R R B C (KaehlerDifferential.map R R A B x) = KaehlerDifferential.map R R A C x := by
+  have key : (KaehlerDifferential.map R R B C).restrictScalars A ∘ₗ KaehlerDifferential.map R R A B = KaehlerDifferential.map R R A C := by
+    refine LinearMap.ext_on (KaehlerDifferential.span_range_derivation R A) ?_
     rintro _ ⟨a, rfl⟩
-    simp only [LinearMap.coe_comp, LinearMap.coe_restrictScalars, Function.comp_apply, map_D]
+    simp only [LinearMap.coe_comp, LinearMap.coe_restrictScalars, Function.comp_apply, KaehlerDifferential.map_D]
     rw [IsScalarTower.algebraMap_apply A B C]
   exact LinearMap.congr_fun key x
 
@@ -155,3 +157,4 @@ end AlgHom
 end KaehlerDifferential
 
 end
+end Stacks

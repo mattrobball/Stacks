@@ -65,16 +65,18 @@ is a projection `X ×_Y h_T ⟶ h_T`.
 * [Stacks Project, Tag 082H](https://stacks.math.columbia.edu/tag/082H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u})) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **An algebraic space separated over an affine scheme is a separated algebraic space.** If
 `f : X ⟶ h_T` is a separated morphism of algebraic spaces over `S` and the scheme underlying
@@ -84,26 +86,26 @@ in the sense of Stacks 03BS part (1).
 This is the step "whence `X` is a separated algebraic space" of the proof of Stacks 082H,
 taken after the target has been replaced by an affine scheme. -/
 theorem isAbsolutelySeparated_of_isSeparated_to_affine (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (f : X ⟶ yoneda.obj T)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (f : X ⟶ yoneda.obj T)
     (hf : IsSeparated B S hS f) : IsAbsolutelySeparated B S hS hZ X := by
   have hterm : IsTerminal (Over.mk (𝟙 (B.obj hZ))) := Over.mkIdTerminal
-  have haffT : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
+  have haffT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj
       ((Over.map (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)).obj T)) := hT
-  have haff0 : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
-      (Over.mk (𝟙 (B.obj hZ)))) := inferInstanceAs (IsAffine (⊤_ Scheme.{u}))
-  have hm : IsSeparated B (⊤_ Scheme.{u}) hZ (yoneda.map (hterm.from
+  have haff0 : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj
+      (Over.mk (𝟙 (B.obj hZ)))) := inferInstanceAs (AlgebraicGeometry.IsAffine (⊤_ AlgebraicGeometry.Scheme.{u}))
+  have hm : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (yoneda.map (hterm.from
       ((Over.map (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)).obj T))) :=
-    isSeparated_yoneda_map_of_isAffine B (⊤_ Scheme.{u}) hZ _ haffT haff0
-  have hiso := (OverShriek.relocalizeYonedaIso
+    isSeparated_yoneda_map_of_isAffine B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ haffT haff0
+  have hiso := (CategoryTheory.OverShriek.relocalizeYonedaIso
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)).app T
   have hterm' :=
-    IsTerminal.isTerminalObj (yoneda (C := BigFppfOver B (⊤_ Scheme.{u}) hZ)) _ hterm
+    IsTerminal.isTerminalObj (yoneda (C := BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)) _ hterm
   have h1 := isSeparated_relocalize B S hS hZ
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) hf
-  have h2 := isSeparated_comp B (⊤_ Scheme.{u}) hZ _ _ h1
-    (isSeparated_of_isIso B (⊤_ Scheme.{u}) hZ hiso.hom)
-  have h3 := isSeparated_comp B (⊤_ Scheme.{u}) hZ _ _ h2 hm
-  exact (isSeparatedOver_iff_isSeparated_of_isTerminal B (⊤_ Scheme.{u}) hZ hterm' _).2 h3
+  have h2 := isSeparated_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ h1
+    (isSeparated_of_isIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hiso.hom)
+  have h3 := isSeparated_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ h2 hm
+  exact (isSeparatedOver_iff_isSeparated_of_isTerminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hterm' _).2 h3
 
 /-- **An algebraic space separated over a presheaf represented by an affine scheme is a
 separated algebraic space.** This is
@@ -113,7 +115,7 @@ underlying scheme, which is what the reduction "we may and do assume `Y` is an a
 of Stacks 082H produces. -/
 theorem isAbsolutelySeparated_of_isSeparated_of_isAffineRepresentation
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (e : Y ≅ yoneda.obj T)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (e : Y ≅ yoneda.obj T)
     (f : X ⟶ Y) (hf : IsSeparated B S hS f) : IsAbsolutelySeparated B S hS hZ X :=
   isAbsolutelySeparated_of_isSeparated_to_affine B S hS hZ T hT (f ≫ e.hom)
     (isSeparated_comp B S hS f e.hom hf (isSeparated_of_isIso B S hS e.hom))
@@ -121,3 +123,4 @@ theorem isAbsolutelySeparated_of_isSeparated_of_isAffineRepresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

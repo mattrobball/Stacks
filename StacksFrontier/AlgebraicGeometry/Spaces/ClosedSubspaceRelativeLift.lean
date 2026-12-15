@@ -31,9 +31,10 @@ of Stacks 0829 (`AlgebraicGeometry.Space.exists_isFinitePresentation_le_chartKer
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -48,44 +49,45 @@ private theorem Ideal.exists_fg_map_eq_of_surjective {A B : Type*} [CommRing A] 
   rw [Ideal.map_span, ← Set.image_comp, Function.comp_surjInv, Set.image_id]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Factoring through the closed subscheme of an ideal of global functions.** For `W` affine and
 `I` an ideal of `Γ(W)`, a morphism `x : T ⟶ W` lies in the closed subscheme cut out by `I` exactly
 when its ring map on global functions kills `I`. -/
 theorem mem_idealPoints_ofIdealTop_iff {W T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj W, ⊤)) (x : T ⟶ W) :
-    x ∈ (idealPoints B S hS (Scheme.IdealSheafData.ofIdealTop I)).obj (op T) ↔
+    x ∈ (idealPoints B S hS (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I)).obj (op T) ↔
       I ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map x).appTop.hom := by
   rw [mem_subschemePoints_iff, Subobject.mk_factors_iff]
-  have hJ : (Scheme.IdealSheafData.ofIdealTop I).ideal ⟨⊤, isAffineOpen_top _⟩ = I :=
-    Scheme.IdealSheafData.equivOfIsAffine.apply_symm_apply I
+  have hJ : (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = I :=
+    AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine.apply_symm_apply I
   constructor
   · rintro ⟨l, hl⟩
-    have hle : I ≤ RingHom.ker (Scheme.IdealSheafData.ofIdealTop I).subschemeι.appTop.hom := by
-      have h₂ := Scheme.Hom.ideal_ker_le (Scheme.IdealSheafData.ofIdealTop I).subschemeι
-        ⟨⊤, isAffineOpen_top _⟩
-      rwa [Scheme.IdealSheafData.ker_subschemeι, hJ] at h₂
+    have hle : I ≤ RingHom.ker (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).subschemeι.appTop.hom := by
+      have h₂ := AlgebraicGeometry.Scheme.Hom.ideal_ker_le (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).subschemeι
+        ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
+      rwa [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, hJ] at h₂
     intro i hi
-    have h0 : (Scheme.IdealSheafData.ofIdealTop I).subschemeι.appTop.hom i = 0 :=
+    have h0 : (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).subschemeι.appTop.hom i = 0 :=
       (RingHom.mem_ker).1 (hle hi)
-    rw [← hl, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.mem_ker, RingHom.comp_apply]
+    rw [← hl, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.mem_ker, RingHom.comp_apply]
     exact (congrArg l.appTop.hom h0).trans (map_zero _)
   · intro h
-    have hker : (Scheme.IdealSheafData.ofIdealTop I).subschemeι.ker ≤
+    have hker : (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).subschemeι.ker ≤
         ((BigFppfOver.toScheme B S hS).map x).ker := by
-      rw [Scheme.IdealSheafData.ker_subschemeι, Scheme.ker_of_isAffine]
-      refine Scheme.IdealSheafData.le_of_isAffine ?_
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, AlgebraicGeometry.Scheme.ker_of_isAffine]
+      refine AlgebraicGeometry.Scheme.IdealSheafData.le_of_isAffine ?_
       rw [hJ]
-      exact h.trans (Scheme.IdealSheafData.equivOfIsAffine.apply_symm_apply _).ge
+      exact h.trans (AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine.apply_symm_apply _).ge
     have hci : _root_.AlgebraicGeometry.IsClosedImmersion
-        (Scheme.IdealSheafData.ofIdealTop I).subschemeι :=
-      .of_isPreimmersion _ ((Scheme.IdealSheafData.ofIdealTop I).range_subschemeι ▸
-        (Scheme.IdealSheafData.ofIdealTop I).support.isClosed)
+        (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).subschemeι :=
+      .of_isPreimmersion _ ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).range_subschemeι ▸
+        (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).support.isClosed)
     exact ⟨@_root_.AlgebraicGeometry.IsClosedImmersion.lift _ _ _
-        (Scheme.IdealSheafData.ofIdealTop I).subschemeι ((BigFppfOver.toScheme B S hS).map x) hci
+        (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I).subschemeι ((BigFppfOver.toScheme B S hS).map x) hci
         hker,
       @_root_.AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _ _ _ hci hker⟩
 
@@ -113,7 +115,7 @@ finitely generated ideal `J` of `Γ(V)` cuts out `Y` among the sections of `V` l
 private theorem exists_fg_forall_mem_preimage_iff (P : AlgebraicSpaces B S hS)
     (D Y : ClosedSubspaces B S hS P.obj) (hfp : IsFinitePresentation B S hS
         (Y.val.preimage D.val.ι).ι)
-    {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (φ : yoneda.obj V ⟶ P.obj) (hφe : IsEtale B S hS φ) :
     ∃ J : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤), J.FG ∧
       ∀ {T : BigFppfOver B S hS} (x : T ⟶ V), x ∈ (D.val.preimage φ).obj (op T) →
@@ -130,23 +132,23 @@ private theorem exists_fg_forall_mem_preimage_iff (P : AlgebraicSpaces B S hS)
       ((BigFppfOver.toScheme B S hS).map d)
   have hYD' : IsClosedSubspace B S hS (Y.val.preimage D.val.ι) :=
     isClosedSubspace_preimage B S hS D.val.ι Y.val P.property D.property.1 Y.property
-  have hδe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hδe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf δ :=
     (isEtale_iff_presheaf_of_yoneda B S hS δ).1
       (isEtale_of_isPullback_of_isAlgebraicSpace B S hS sqD (isAlgebraicSpace_yoneda B S hS _)
         D.property.1 (isAlgebraicSpace_yoneda B S hS V) P.property hφe)
   -- the ideal of `Y` in the chart of `D` is finitely generated
   let Lsh := ((BigFppfOver.toScheme B S hS).map (hYD'.2.1.snd δ)).ker
-  let L := Lsh.ideal ⟨⊤, isAffineOpen_top _⟩
+  let L := Lsh.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   have hLfg : L.FG :=
     fg_ideal_ker_rep_snd_of_isFinitePresentation B S hS (Z := ⟨_, hYD'.1⟩)
       (X := ⟨D.val.toFunctor, D.property.1⟩) (ObjectProperty.homMk
           (Y.val.preimage D.val.ι).ι) hYD'.2 hfp hδe
-      ⟨⊤, isAffineOpen_top _⟩
-  have hLsh : Lsh = Scheme.IdealSheafData.ofIdealTop L :=
-    (Scheme.IdealSheafData.equivOfIsAffine.symm_apply_apply Lsh).symm
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
+  have hLsh : Lsh = AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop L :=
+    (AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine.symm_apply_apply Lsh).symm
   have hLpts : (Y.val.preimage D.val.ι).preimage δ =
-      idealPoints B S hS (Scheme.IdealSheafData.ofIdealTop L) := by
+      idealPoints B S hS (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop L) := by
     rw [← hLsh]
     exact (idealPoints_ker_rep_snd hYD'.2 δ).symm
   -- lift the generators
@@ -156,7 +158,7 @@ private theorem exists_fg_forall_mem_preimage_iff (P : AlgebraicSpaces B S hS)
   -- a section of the chart of `D` lies over `Y` exactly when its image in `P` does
   have hw := congrArg (fun k => k.app (op T) x') sqD.w
   simp only [NatTrans.comp_app, types_comp_apply] at hw
-  rw [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, ← RingHom.comap_ker,
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, ← RingHom.comap_ker,
     ← Ideal.map_le_iff_le_comap, hJL, ← mem_idealPoints_ofIdealTop_iff, ← hLpts]
   change _ ↔ D.val.ι.app (op T) (δ.app (op T) x') ∈ Y.val.obj (op T)
   rw [hw]
@@ -166,7 +168,7 @@ private theorem exists_fg_forall_mem_preimage_iff (P : AlgebraicSpaces B S hS)
 quasi-compact and quasi-separated and `Y ⊆ D ⊆ P` closed subspaces with `Y ⊆ D` of finite
 presentation. Then some closed subspace `T ⊆ P` of finite presentation contains `Y` and meets `D`
 inside `Y`. -/
-theorem exists_isFinitePresentation_inf_le (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isFinitePresentation_inf_le (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (P : AlgebraicSpaces B S hS) (hPqc : IsQuasiCompactSpace B S hS P.obj)
     (hPqs : IsAbsolutelyQuasiSeparated B S hS hZ P.obj) (D Y : ClosedSubspaces B S hS P.obj)
     (hYD : Y.val ≤ D.val) (hfp : IsFinitePresentation B S hS (Y.val.preimage D.val.ι).ι) :
@@ -177,7 +179,7 @@ theorem exists_isFinitePresentation_inf_le (hZ : B.Contains (⊤_ Scheme.{u}))
   obtain ⟨J, hJfg, hJ⟩ := exists_fg_forall_mem_preimage_iff P D Y hfp φ hφe
   have hφe' := (isEtale_iff_presheaf_of_yoneda B S hS φ).1 hφe
   -- the lifted ideal is contained in the ideal of `Y`
-  have hA : Scheme.IdealSheafData.ofIdealTop J ≤ chartKer B S hS P Y φ := by
+  have hA : AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop J ≤ chartKer B S hS P Y φ := by
     rw [le_chartKer_iff]
     intro T x hx
     exact (mem_idealPoints_ofIdealTop_iff J x).2 ((hJ x (hYD _ hx)).1 hx)
@@ -196,3 +198,4 @@ theorem exists_isFinitePresentation_inf_le (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

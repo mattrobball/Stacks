@@ -55,18 +55,18 @@ public noncomputable def normalizationStalkAlgEquivOfAffineOpen (X : Scheme.{u})
   letI : Algebra Γ(X, U) (X.presheaf.stalk x) :=
     X.presheaf.algebra_section_stalk (⟨x, hxU⟩ : U)
   letI : Algebra Γ(X, U)
-      Γ(Scheme.normalizationScheme X hX, Scheme.normalization X hX ⁻¹ᵁ U) :=
-    ((Scheme.normalization X hX).app U).hom.toAlgebra
-  letI : Algebra Γ(Scheme.normalizationScheme X hX, Scheme.normalization X hX ⁻¹ᵁ U)
+      Γ(AlgebraicGeometry.Scheme.normalizationScheme X hX, AlgebraicGeometry.Scheme.normalization X hX ⁻¹ᵁ U) :=
+    ((AlgebraicGeometry.Scheme.normalization X hX).app U).hom.toAlgebra
+  letI : Algebra Γ(AlgebraicGeometry.Scheme.normalizationScheme X hX, AlgebraicGeometry.Scheme.normalization X hX ⁻¹ᵁ U)
       (normalizationPushforwardStalk X hX x) :=
-    (((Scheme.normalization X hX).base _* (Scheme.normalizationScheme X hX).presheaf).germ U x
+    (((AlgebraicGeometry.Scheme.normalization X hX).base _* (AlgebraicGeometry.Scheme.normalizationScheme X hX).presheaf).germ U x
       hxU).hom.toAlgebra
   letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
     normalizationPushforwardStalkAlgebra X hX x
   have hstalk : IsLocalization (hU.primeIdealOf (⟨x, hxU⟩ : U)).asIdeal.primeCompl
       (X.presheaf.stalk x) := hU.isLocalization_stalk (⟨x, hxU⟩ : U)
   have hpush : IsLocalization (Algebra.algebraMapSubmonoid
-      Γ(Scheme.normalizationScheme X hX, Scheme.normalization X hX ⁻¹ᵁ U)
+      Γ(AlgebraicGeometry.Scheme.normalizationScheme X hX, AlgebraicGeometry.Scheme.normalization X hX ⁻¹ᵁ U)
       (hU.primeIdealOf (⟨x, hxU⟩ : U)).asIdeal.primeCompl)
       (normalizationPushforwardStalk X hX x) :=
     isLocalization_normalizationPushforwardStalk X hX hU hxU
@@ -74,11 +74,11 @@ public noncomputable def normalizationStalkAlgEquivOfAffineOpen (X : Scheme.{u})
     (hU.primeIdealOf (⟨x, hxU⟩ : U)).asIdeal.primeCompl
     (AlgebraicGeometry.finite_minimalPrimes_of_affine_open hX U hU.isoSpec.symm)
     (X.presheaf.stalk x)
-    Γ(Scheme.normalizationScheme X hX, Scheme.normalization X hX ⁻¹ᵁ U)
+    Γ(AlgebraicGeometry.Scheme.normalizationScheme X hX, AlgebraicGeometry.Scheme.normalization X hX ⁻¹ᵁ U)
     (normalizationPushforwardStalk X hX x)
-    (normalizationSectionsAlgEquivIntegralClosureMinimalPrimeResidueFields hX U hU)
+    (AlgebraicGeometry.normalizationSectionsAlgEquivIntegralClosureMinimalPrimeResidueFields hX U hU)
     fun a ↦ TopCat.Presheaf.stalkFunctor_map_germ_apply U x hxU
-      (Scheme.normalization X hX).c a
+      (AlgebraicGeometry.Scheme.normalization X hX).c a
 
 /-- The stalk of the pushforward of the structure sheaf of the normalization is canonically
 isomorphic, as an `𝒪_{X,x}`-algebra, to the integral closure of `𝒪_{X,x}` in the product of the

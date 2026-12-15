@@ -53,7 +53,7 @@ def smallEtaleDerivedPullbackAbPlusCompIso :
     (smallEtalePullbackAb b).rightDerivedFunctorPlus ⋙
         (smallEtalePullbackAb a).rightDerivedFunctorPlus ≅
       (smallEtalePullbackAb (a ≫ b)).rightDerivedFunctorPlus :=
-  Functor.rightDerivedFunctorPlusCompIsoOfExact (smallEtalePullbackAb b)
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact (smallEtalePullbackAb b)
     (smallEtalePullbackAb a) (smallEtalePullbackAb (a ≫ b))
     (smallEtalePullbackAbCompIso a b)
 
@@ -73,7 +73,7 @@ theorem smallEtaleDerivedPullbackAbPlusCompIso_fac
           ((Functor.mapHomotopyCategoryPlusCompIso
             (smallEtalePullbackAbCompIso a b)).hom.app N) ≫
         (smallEtalePullbackAb (a ≫ b)).rightDerivedFunctorPlusUnith.app N :=
-  Functor.rightDerivedFunctorPlusCompIsoOfExact_fac (smallEtalePullbackAb b)
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact_fac (smallEtalePullbackAb b)
     (smallEtalePullbackAb a) (smallEtalePullbackAb (a ≫ b))
     (smallEtalePullbackAbCompIso a b) N
 
@@ -101,7 +101,7 @@ theorem smallEtaleDerivedPullbackAbPlusCompIso_inv_app
   have (U V : Scheme.{u}) (f : U ⟶ V) :
       IsIso (smallEtalePullbackAb f).rightDerivedFunctorPlusUnith :=
     Stacks.Cohomology.BaseChange.exactUnit_isIso _
-  Functor.rightDerivedFunctorPlusCompIsoOfExact_inv_app (smallEtalePullbackAb b)
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact_inv_app (smallEtalePullbackAb b)
     (smallEtalePullbackAb a) (smallEtalePullbackAb (a ≫ b))
     (smallEtalePullbackAbCompIso a b) N
 

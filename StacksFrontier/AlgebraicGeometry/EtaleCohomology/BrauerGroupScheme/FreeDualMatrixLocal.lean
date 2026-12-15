@@ -40,7 +40,7 @@ Skolem--Noether supplies, which is how the overlap step of [Stacks, Tag 0A2L] is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CategoryTheory.MonoidalCategory AlgebraicGeometry TopologicalSpace
 open Stacks.SheafOfModules Opposite
 
 universe u
@@ -59,20 +59,20 @@ variable {S : Scheme.{u}} {I : Type u} [Fintype I] [DecidableEq I]
 is the scaled image of that matrix unit. -/
 theorem freeDualMatrix_pointMap_uncurry'_comp_matIncl
     (ϑ : endAlgebra (freeModule S I) ⟶ endAlgebra (freeModule S I)) (r : R₀ S) (k : I × I) :
-    freeDualMatrix (MonoidalClosed.pointMap ϑ
+    freeDualMatrix (CategoryTheory.MonoidalClosed.pointMap ϑ
         (MonoidalClosed.uncurry' (r.asHom ≫ matIncl (S := S) k)))
       = r • pointMatrix ϑ k := by
   funext a b
   apply End.ext
   rw [Matrix.smul_apply, smul_eq_mul, ← curry'_comp_matCoord,
-    MonoidalClosed.curry'_pointMap, MonoidalClosed.curry'_uncurry', Category.assoc,
+    CategoryTheory.MonoidalClosed.curry'_pointMap, MonoidalClosed.curry'_uncurry', Category.assoc,
     Category.assoc, matIncl_comp_comp_matCoord,
     CategoryTheory.MonoidalCategory.unitEnd_mul_eq_comp]
 
 /-- The identity morphism of the matrix algebra sheaf sends each matrix unit to itself. -/
 private theorem pointMatrix_id (k : I × I) :
     pointMatrix (𝟙 (endAlgebra (freeModule S I))) k = Matrix.single k.1 k.2 (1 : R₀ S) := by
-  rw [pointMatrix, MonoidalClosed.pointMap_self, freeDualMatrix_uncurry'_matIncl]
+  rw [pointMatrix, CategoryTheory.MonoidalClosed.pointMap_self, freeDualMatrix_uncurry'_matIncl]
 
 /-- The matrix of a scaled matrix unit is the scaled matrix unit. -/
 theorem freeDualMatrix_uncurry'_comp_matIncl (r : R₀ S) (k : I × I) :
@@ -80,7 +80,7 @@ theorem freeDualMatrix_uncurry'_comp_matIncl (r : R₀ S) (k : I × I) :
       = r • Matrix.single k.1 k.2 (1 : R₀ S) := by
   have h := freeDualMatrix_pointMap_uncurry'_comp_matIncl
     (𝟙 (endAlgebra (freeModule S I))) r k
-  rw [MonoidalClosed.pointMap_self] at h
+  rw [CategoryTheory.MonoidalClosed.pointMap_self] at h
   rw [h, pointMatrix_id]
 
 /-- The combination of the matrix units at their own images is the identity map on matrices. -/
@@ -94,15 +94,15 @@ theorem unitCombination_single_eq (M : Matrix I I (R₀ S)) :
 /-- The matrix of the combination of the matrix units with coefficients a given matrix. -/
 theorem freeDualMatrix_sum_uncurry'_comp_matIncl
     (ϑ : endAlgebra (freeModule S I) ⟶ endAlgebra (freeModule S I)) (M : Matrix I I (R₀ S)) :
-    freeDualMatrix (MonoidalClosed.pointMap ϑ
+    freeDualMatrix (CategoryTheory.MonoidalClosed.pointMap ϑ
         (∑ a : I, ∑ b : I, MonoidalClosed.uncurry' ((M a b).asHom ≫ matIncl (S := S) (a, b))))
       = Stacks.Matrix.unitCombination (pointMatrix ϑ) M := by
-  rw [MonoidalClosed.pointMap_sum, freeDualMatrix_sum]
+  rw [CategoryTheory.MonoidalClosed.pointMap_sum, freeDualMatrix_sum]
   rw [Finset.sum_congr rfl fun a (_ : a ∈ Finset.univ) => congrArg freeDualMatrix
-    (MonoidalClosed.pointMap_sum ϑ Finset.univ
+    (CategoryTheory.MonoidalClosed.pointMap_sum ϑ Finset.univ
       fun b : I => MonoidalClosed.uncurry' ((M a b).asHom ≫ matIncl (S := S) (a, b)))]
   rw [Finset.sum_congr rfl fun a (_ : a ∈ Finset.univ) => freeDualMatrix_sum Finset.univ
-    fun b : I => MonoidalClosed.pointMap ϑ
+    fun b : I => CategoryTheory.MonoidalClosed.pointMap ϑ
       (MonoidalClosed.uncurry' ((M a b).asHom ≫ matIncl (S := S) (a, b)))]
   exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ =>
     freeDualMatrix_pointMap_uncurry'_comp_matIncl ϑ (M a b) (a, b)
@@ -115,7 +115,7 @@ theorem eq_sum_uncurry'_comp_matIncl (g : freeModule S I ⟶ freeModule S I) :
   refine freeDualMatrix_injective ?_
   have h := freeDualMatrix_sum_uncurry'_comp_matIncl
     (𝟙 (endAlgebra (freeModule S I))) (freeDualMatrix g)
-  rw [MonoidalClosed.pointMap_self] at h
+  rw [CategoryTheory.MonoidalClosed.pointMap_self] at h
   rw [h]
   rw [show pointMatrix (𝟙 (endAlgebra (freeModule S I))) = fun k : I × I =>
     Matrix.single k.1 k.2 (1 : R₀ S) from funext pointMatrix_id, unitCombination_single_eq]
@@ -125,7 +125,7 @@ the images of the matrix units.** This is the `R₀ S`-level form of
 `Stacks.EtaleCohomology.BrauerScheme.sectionMap_eq_unitCombination`. -/
 theorem freeDualMatrix_pointMap (ϑ : endAlgebra (freeModule S I) ⟶ endAlgebra (freeModule S I))
     (g : freeModule S I ⟶ freeModule S I) :
-    freeDualMatrix (MonoidalClosed.pointMap ϑ g)
+    freeDualMatrix (CategoryTheory.MonoidalClosed.pointMap ϑ g)
       = Stacks.Matrix.unitCombination (pointMatrix ϑ) (freeDualMatrix g) := by
   conv_lhs => rw [eq_sum_uncurry'_comp_matIncl g]
   exact freeDualMatrix_sum_uncurry'_comp_matIncl ϑ (freeDualMatrix g)

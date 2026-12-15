@@ -44,9 +44,10 @@ transported from the underlying algebra homomorphisms, where
 * [Stacks Project, Tag 0GZI](https://stacks.math.columbia.edu/tag/0GZI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGraded.Bimodule
+open _root_.CategoryTheory DifferentialGraded.Bimodule
 
 universe u
 
@@ -118,3 +119,4 @@ theorem powAlgebraSystem_trans (f : Fin r → R) {b : ℕ} (hb : 1 ≤ b) {n m :
 end Koszul
 
 end
+end Stacks

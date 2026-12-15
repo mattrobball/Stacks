@@ -44,15 +44,17 @@ is étaleness of the underlying morphism of schemes, so étale-cancellation of S
 * [Stacks Project, Tag 0AM4](https://stacks.math.columbia.edu/tag/0AM4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of presheaves on the big fppf site of `S` which is étale in the sense of
 **Stacks 03FR** and whose target is a universe-lifted Yoneda presheaf is locally of finite type
@@ -69,7 +71,7 @@ theorem isLocallyOfFiniteTypeULift_of_isEtaleULift_of_uliftYoneda
   have hβ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map β) :=
     (relative_etale_uliftYoneda_map_iff B S hS β).mp hb
   have key : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w})
         ((uliftYoneda.{w}).map (h ≫ β)) := by
     rw [Functor.map_comp, hsq]
@@ -84,8 +86,9 @@ theorem isLocallyOfFiniteTypeULift_of_isEtaleULift_of_uliftYoneda
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AJG.** A morphism of fppf sheaves on the big fppf site of `S` which is
 representable by algebraic spaces and étale is locally of finite type in the sense of
@@ -108,3 +111,4 @@ theorem IsLocallyOfFiniteType.of_isRepresentableEtale {X Y : FppfSheaf B S hS} (
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

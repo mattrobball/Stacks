@@ -50,13 +50,15 @@ supplies.
 * [Stacks Project, Tag 0A23](https://stacks.math.columbia.edu/tag/0A23)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Stacks Tag 0BY0 -/
 
@@ -72,48 +74,48 @@ Tag 09NZ is not assumed: a curve is integral, hence reduced, and the library's T
 `Stacks.CurveProjectiveCompletion.exists_projective_completion_discreteValuation_of_isReduced`, \
 carries nothing for a reduced source"]
 theorem exists_isOpenImmersion_isCurve_isProjectiveMorphism_factorization_of_isCurve
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (CommRingCat.of k)) (pY : Y ⟶ Spec (CommRingCat.of k))
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
     [IsCurve k pX] [IsProperVariety k pY] (g : X ⟶ Y) (hg : g ≫ pY = pX) :
-    ∃ (Xbar : Scheme.{u}) (q : Xbar ⟶ Spec (CommRingCat.of k)) (j : X ⟶ Xbar) (G : Xbar ⟶ Y),
-      IsOpenImmersion j ∧ IsCurve k q ∧ IsProjectiveMorphism q ∧
+    ∃ (Xbar : AlgebraicGeometry.Scheme.{u}) (q : Xbar ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (j : X ⟶ Xbar) (G : Xbar ⟶ Y),
+      AlgebraicGeometry.IsOpenImmersion j ∧ IsCurve k q ∧ IsProjectiveMorphism q ∧
         j ≫ q = pX ∧ G ≫ pY = q ∧ j ≫ G = g := by
   have hdimX : topologicalKrullDim (X : Type u) = 1 :=
     IsCurve.topologicalKrullDim_eq_one (k := k) (f := pX)
   obtain ⟨Xbar, q, j, hj, hjq, hproj, hdom, hsdense, hfin, hbdry⟩ :=
     Stacks.CurveProjectiveCompletion.exists_projective_completion_discreteValuation_of_isReduced
       k pX hdimX.le
-  have _ : IsOpenImmersion j := hj
-  have _ : IsDominant j := hdom
-  have _ : IsProper q := isProper_of_isProjectiveMorphism q hproj
-  have _ : IsLocallyNoetherian Xbar := LocallyOfFiniteType.isLocallyNoetherian q
-  have _ : CompactSpace Xbar := QuasiCompact.compactSpace_of_compactSpace q
+  have _ : AlgebraicGeometry.IsOpenImmersion j := hj
+  have _ : AlgebraicGeometry.IsDominant j := hdom
+  have _ : AlgebraicGeometry.IsProper q := isProper_of_isProjectiveMorphism q hproj
+  have _ : AlgebraicGeometry.IsLocallyNoetherian Xbar := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
+  have _ : CompactSpace Xbar := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace q
   have _ : AlgebraicGeometry.IsNoetherian Xbar := AlgebraicGeometry.IsNoetherian.mk
   have hUdense : Dense ((j.opensRange : Xbar.Opens) : Set Xbar) := by
-    rw [Scheme.Hom.coe_opensRange]
+    rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange]
     exact hdom.denseRange
   have hUfin : (((j.opensRange : Xbar.Opens) : Set Xbar)ᶜ).Finite := by
-    simpa only [Scheme.Hom.coe_opensRange] using hfin
+    simpa only [AlgebraicGeometry.Scheme.Hom.coe_opensRange] using hfin
   have hUstalk : ∀ z : Xbar, z ∉ ((j.opensRange : Xbar.Opens) : Set Xbar) →
       ∃ _ : IsDomain (Xbar.presheaf.stalk z), ValuationRing (Xbar.presheaf.stalk z) := by
     intro z hz
-    obtain ⟨-, hzdom, hzdvr⟩ := hbdry z (by simpa only [Scheme.Hom.coe_opensRange] using hz)
+    obtain ⟨-, hzdom, hzdvr⟩ := hbdry z (by simpa only [AlgebraicGeometry.Scheme.Hom.coe_opensRange] using hz)
     refine ⟨hzdom, ?_⟩
     have _ : IsDomain (Xbar.presheaf.stalk z) := hzdom
     have _ : IsDiscreteValuationRing (Xbar.presheaf.stalk z) := hzdvr
     infer_instance
   have hfV : (j.isoOpensRange.inv ≫ g) ≫ pY = j.opensRange.ι ≫ q := by
-    rw [Category.assoc, hg, ← hjq, ← Category.assoc, Scheme.Hom.isoOpensRange_inv_comp]
+    rw [Category.assoc, hg, ← hjq, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp]
   obtain ⟨G, hGq, hGU⟩ :=
     exists_extension_of_finite_compl_valuationRing_stalk q pY j.opensRange hUdense hUfin
       hUstalk (j.isoOpensRange.inv ≫ g) hfV
   have hjG : j ≫ G = g := by
-    rw [← Scheme.Hom.isoOpensRange_hom_ι j, Category.assoc, hGU, Iso.hom_inv_id_assoc]
-  have _ : IsReduced j.opensRange.toScheme := isReduced_of_isOpenImmersion j.isoOpensRange.inv
+    rw [← AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι j, Category.assoc, hGU, Iso.hom_inv_id_assoc]
+  have _ : AlgebraicGeometry.IsReduced j.opensRange.toScheme := AlgebraicGeometry.isReduced_of_isOpenImmersion j.isoOpensRange.inv
   have _ : AlgebraicGeometry.IsReduced Xbar :=
     isReduced_of_isSchemeTheoreticallyDense j.opensRange hsdense
   have _ : IrreducibleSpace Xbar := irreducibleSpace_of_isDominant j
-  have _ : AlgebraicGeometry.IsIntegral Xbar := isIntegral_of_irreducibleSpace_of_isReduced Xbar
+  have _ : AlgebraicGeometry.IsIntegral Xbar := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced Xbar
   have hdimXbar : topologicalKrullDim (Xbar : Type u) = 1 :=
     le_antisymm
       ((Stacks.CurveProjectiveCompletion.topologicalKrullDim_le_of_dense_isOpenImmersion
@@ -128,3 +130,4 @@ theorem exists_isOpenImmersion_isCurve_isProjectiveMorphism_factorization_of_isC
 end AlgebraicGeometry
 
 end
+end Stacks

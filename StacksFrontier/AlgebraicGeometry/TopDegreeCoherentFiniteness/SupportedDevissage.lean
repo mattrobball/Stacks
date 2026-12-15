@@ -40,18 +40,20 @@ This file collects the dévissage tools that the induction on the dimension in t
 * [Stacks Project, Tag 02UZ](https://stacks.math.columbia.edu/tag/02UZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.TopDegreeFiniteness
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Stalk lengths along a short exact sequence -/
 
 /-- A point lies in the support of a module exactly when the stalk there has nonzero length. -/
-theorem mem_supp_iff_length_ne_zero {X : Scheme.{u}} (F : X.Modules) (x : X) :
+theorem mem_supp_iff_length_ne_zero {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (x : X) :
     x ∈ SheafOfModules.supp F ↔
       Module.length (X.presheaf.stalk x) (F.presheaf.stalk x) ≠ 0 := by
   refine (SheafOfModules.mem_supp_iff_nontrivial_stalk F x).trans ?_
@@ -59,7 +61,7 @@ theorem mem_supp_iff_length_ne_zero {X : Scheme.{u}} (F : X.Modules) (x : X) :
   exact Iff.rfl
 
 /-- The support of the first term of a short exact sequence lies in that of the middle term. -/
-theorem supp_X₁_subset {X : Scheme.{u}} {S : ShortComplex X.Modules} (hS : S.ShortExact) :
+theorem supp_X₁_subset {X : AlgebraicGeometry.Scheme.{u}} {S : ShortComplex X.Modules} (hS : S.ShortExact) :
     SheafOfModules.supp S.X₁ ⊆ SheafOfModules.supp S.X₂ := by
   intro x hx
   rw [mem_supp_iff_length_ne_zero] at hx ⊢
@@ -67,7 +69,7 @@ theorem supp_X₁_subset {X : Scheme.{u}} {S : ShortComplex X.Modules} (hS : S.S
   exact fun h => hx (add_eq_zero.mp h).1
 
 /-- The support of the last term of a short exact sequence lies in that of the middle term. -/
-theorem supp_X₃_subset {X : Scheme.{u}} {S : ShortComplex X.Modules} (hS : S.ShortExact) :
+theorem supp_X₃_subset {X : AlgebraicGeometry.Scheme.{u}} {S : ShortComplex X.Modules} (hS : S.ShortExact) :
     SheafOfModules.supp S.X₃ ⊆ SheafOfModules.supp S.X₂ := by
   intro x hx
   rw [mem_supp_iff_length_ne_zero] at hx ⊢
@@ -76,7 +78,7 @@ theorem supp_X₃_subset {X : Scheme.{u}} {S : ShortComplex X.Modules} (hS : S.S
 
 /-- A point of the support of the middle term of a short exact sequence lies in the support of
 one of the outer terms. -/
-theorem mem_supp_X₁_or_mem_supp_X₃ {X : Scheme.{u}} {S : ShortComplex X.Modules}
+theorem mem_supp_X₁_or_mem_supp_X₃ {X : AlgebraicGeometry.Scheme.{u}} {S : ShortComplex X.Modules}
     (hS : S.ShortExact) {x : X} (hx : x ∈ SheafOfModules.supp S.X₂) :
     x ∈ SheafOfModules.supp S.X₁ ∨ x ∈ SheafOfModules.supp S.X₃ := by
   rw [mem_supp_iff_length_ne_zero, AlgebraicGeometry.length_stalk_add_of_shortExact hS x] at hx
@@ -88,7 +90,7 @@ theorem mem_supp_X₁_or_mem_supp_X₃ {X : Scheme.{u}} {S : ShortComplex X.Modu
 
 /-- The short complex `0 ⟶ G ⟶ 0` for a zero object `G`, with the terminal module on both sides,
 is short exact. -/
-theorem shortExact_terminal_of_isZero {X : Scheme.{u}} {G : X.Modules} (hG : IsZero G) :
+theorem shortExact_terminal_of_isZero {X : AlgebraicGeometry.Scheme.{u}} {G : X.Modules} (hG : IsZero G) :
     (ShortComplex.mk (0 : ⊤_ X.Modules ⟶ G) (0 : G ⟶ ⊤_ X.Modules) (by simp)).ShortExact := by
   have hT : IsZero (⊤_ X.Modules) := IsTerminal.isZero terminalIsTerminal
   refine ShortComplex.ShortExact.mk' (ShortComplex.exact_of_isZero_X₂ _ hG) ?_ ?_
@@ -99,10 +101,10 @@ theorem shortExact_terminal_of_isZero {X : Scheme.{u}} {G : X.Modules} (hG : IsZ
 supported exactly on that subscheme.** The ideal has full support on the integral scheme
 ([`Stacks.AlgebraicGeometry.Tag01YHFullSupport.supp_eq_univ_of_not_isZero`]) and the support of
 a direct image along a closed immersion is the image of the support. -/
-theorem supp_pushforward_submodule_eq_range {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Z] (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
+theorem supp_pushforward_submodule_eq_range {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
     (hH : H.toSheafOfModules.IsQuasicoherent) (hne : ¬ IsZero H.toSheafOfModules) :
-    SheafOfModules.supp ((Scheme.Modules.pushforward i).obj H.toSheafOfModules) =
+    SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj H.toSheafOfModules) =
       Set.range i.base := by
   refine (AlgebraicGeometry.supp_pushforward_of_isClosedImmersion i H.toSheafOfModules).trans ?_
   rw [Stacks.AlgebraicGeometry.Tag01YHFullSupport.supp_eq_univ_of_not_isZero H hH hne,
@@ -120,18 +122,18 @@ since the outer terms of a short exact sequence are supported inside the support
 one, and it holds on every direct image `i_* ℐ`: on the zero ideal through the zero module, and
 otherwise because `i_* ℐ` is supported exactly on the image of `i`. So [Stacks, Tag 01YG]
 applies to it. -/
-theorem property_of_isCoherent_of_supp_subset (X : Scheme.{u}) [IsNoetherian X]
+theorem property_of_isCoherent_of_supp_subset (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (P : X.Modules → Prop) (T : Set X) (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      _root_.SheafOfModules.IsCoherent S.X₁ → _root_.SheafOfModules.IsCoherent S.X₂ →
-      _root_.SheafOfModules.IsCoherent S.X₃ → P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+      Root.SheafOfModules.IsCoherent S.X₁ → Root.SheafOfModules.IsCoherent S.X₂ →
+      Root.SheafOfModules.IsCoherent S.X₃ → P S.X₁ → P S.X₃ → P S.X₂)
+    (hideal : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       H.toSheafOfModules.IsQuasicoherent → ¬ IsZero H.toSheafOfModules →
-      Set.range i.base ⊆ T → P ((Scheme.Modules.pushforward i).obj H.toSheafOfModules)) :
-    ∀ F : X.Modules, _root_.SheafOfModules.IsCoherent F → SheafOfModules.supp F ⊆ T → P F := by
+      Set.range i.base ⊆ T → P ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj H.toSheafOfModules)) :
+    ∀ F : X.Modules, Root.SheafOfModules.IsCoherent F → SheafOfModules.supp F ⊆ T → P F := by
   let Q : X.Modules → Prop := fun F => P F ∨ ¬ SheafOfModules.supp F ⊆ T
-  have hQ : ∀ F : X.Modules, _root_.SheafOfModules.IsCoherent F → Q F := by
+  have hQ : ∀ F : X.Modules, Root.SheafOfModules.IsCoherent F → Q F := by
     refine Stacks.AlgebraicGeometry.CoherentDevissage.property_of_isCoherent X Q
       (Or.inl hzero) ?_ ?_
     · intro S hS h1 h2 h3 hP1 hP3
@@ -142,8 +144,8 @@ theorem property_of_isCoherent_of_supp_subset (X : Scheme.{u}) [IsNoetherian X]
       · exact Or.inr hT
     · intro Z i _ _ H hH
       by_cases hHz : IsZero H.toSheafOfModules
-      · have hz : IsZero ((Scheme.Modules.pushforward i).obj H.toSheafOfModules) :=
-          (Scheme.Modules.pushforward i).map_isZero hHz
+      · have hz : IsZero ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj H.toSheafOfModules) :=
+          (AlgebraicGeometry.Scheme.Modules.pushforward i).map_isZero hHz
         have hS := shortExact_terminal_of_isZero hz
         refine Or.inl (hext _ hS Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_terminal
           ?_ Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_terminal hzero hzero)
@@ -163,10 +165,10 @@ section Vanishing
 variable (k : Type u) [Field k]
 
 /-- A scheme locally of finite type and quasi-compact over a field is Noetherian. -/
-private theorem isNoetherian_of_locallyOfFiniteType_aux {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] : IsNoetherian X := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+private theorem isNoetherian_of_locallyOfFiniteType_aux {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] : AlgebraicGeometry.IsNoetherian X := by
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   exact { }
 
 /-- **[Stacks, Tag 02UZ] for a scheme of finite type over a field.** If `X` is of finite type over
@@ -176,11 +178,11 @@ private theorem isNoetherian_of_locallyOfFiniteType_aux {X : Scheme.{u}}
 `Stacks.CohomologyVanishing.subsingleton_sheafCohomology_of_noetherianSpace_of_dim_le`; the
 comparisons of [Stacks, Tag 01F1] read it in the spelling of
 `AlgebraicGeometry.cohomologyOverField`. -/
-theorem isZero_cohomologyOverField_of_finiteType_of_topologicalKrullDim_le {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] (F : X.Modules)
+theorem isZero_cohomologyOverField_of_finiteType_of_topologicalKrullDim_le {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (F : X.Modules)
     {d i : ℕ} (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (hi : d < i) :
     IsZero (cohomologyOverField k f F i) := by
-  have hnoeth : IsNoetherian X := isNoetherian_of_locallyOfFiniteType_aux k f
+  have hnoeth : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType_aux k f
   refine (isZero_cohomologyOverField_iff_isZero_hgroup k f F i).mpr ?_
   refine
     (Stacks.Cohomology.ModuleComparison.isZero_rightDerivedSections_iff_isZero_cohomologyPresheaf
@@ -194,8 +196,8 @@ theorem isZero_cohomologyOverField_of_finiteType_of_topologicalKrullDim_le {X : 
 
 /-- The dimension of an integral closed subscheme contained in a set `T` is at most that of `T`:
 the closed immersion is an embedding, landing in `T`. -/
-theorem topologicalKrullDim_le_of_range_subset {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] {T : Set X} (hT : Set.range i.base ⊆ T) :
+theorem topologicalKrullDim_le_of_range_subset {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] {T : Set X} (hT : Set.range i.base ⊆ T) :
     topologicalKrullDim (Z : Type u) ≤ topologicalKrullDim T :=
   (i.isClosedEmbedding.isInducing.codRestrict (fun z => hT ⟨z, rfl⟩)).topologicalKrullDim_le
 
@@ -206,12 +208,12 @@ every `i > d`.
 By the dévissage `property_of_isCoherent_of_supp_subset` it suffices to treat `ℱ = i_* ℐ` for an
 integral closed subscheme `i : Z ⟶ X` contained in `T`; then `Hⁱ(X, i_* ℐ) = Hⁱ(Z, ℐ)`, which
 vanishes because `dim Z ≤ dim T ≤ d`. -/
-theorem isZero_cohomologyOverField_of_supp_subset {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [QuasiCompact f] (T : Set X) {d : ℕ}
+theorem isZero_cohomologyOverField_of_supp_subset {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (T : Set X) {d : ℕ}
     (hT : topologicalKrullDim T ≤ (d : WithBot ℕ∞)) (F : X.Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) (hFT : SheafOfModules.supp F ⊆ T) {i : ℕ}
+    (hF : Root.SheafOfModules.IsCoherent F) (hFT : SheafOfModules.supp F ⊆ T) {i : ℕ}
     (hi : d < i) : IsZero (cohomologyOverField k f F i) := by
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType_aux k f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType_aux k f
   refine property_of_isCoherent_of_supp_subset X (fun G => IsZero (cohomologyOverField k f G i))
     T (isZero_cohomologyOverField_of_isZero k f
       Stacks.AlgebraicGeometry.CoherentDevissage.isZero_terminal i) ?_ ?_ F hF hFT
@@ -229,7 +231,7 @@ end Vanishing
 
 section Transfer
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- Alias of `AlgebraicGeometry.finiteDimensional_cohomologyOverField_three_of_shortExact`. -/
 alias finiteDimensional_X₃_of_shortExact :=
@@ -297,3 +299,4 @@ end Transfer
 end AlgebraicGeometry.TopDegreeFiniteness
 
 end
+end Stacks

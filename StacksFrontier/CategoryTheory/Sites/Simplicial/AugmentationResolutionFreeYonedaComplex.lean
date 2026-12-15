@@ -30,9 +30,10 @@ soon as that complex is.
 * [Stacks Project, Tag 0D8G](https://stacks.math.columbia.edu/tag/0D8G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.SimplicialSiteSituation
 open scoped Simplicial
 
@@ -74,3 +75,4 @@ theorem exactAt_map_resolutionComplex (n : ℕ)
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

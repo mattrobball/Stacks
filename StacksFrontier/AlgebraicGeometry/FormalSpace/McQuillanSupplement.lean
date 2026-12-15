@@ -23,15 +23,17 @@ stated with the morphism to `Spec A` given as such a morphism.
   condition (3) implies condition (2).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of fppf sheaves from `X` to a scheme `Z` which need **neither** be an object of
 the site **nor** carry a structure morphism to `S`. By the Yoneda lemma such a morphism is the
@@ -39,15 +41,15 @@ same as a family, natural in the object `T` of the site, sending a `T`-point of 
 morphism of schemes `T ⟶ Z`, and that family is taken as the definition: it presupposes no bound
 on the size of `Z`, whereas `AlgebraicGeometry.Sheaf.sheafifiedYoneda` is available only for
 objects of the site. -/
-structure MapToScheme (Z : Scheme.{u}) (X : FppfSheaf B S hS) where
+structure MapToScheme (Z : AlgebraicGeometry.Scheme.{u}) (X : FppfSheaf B S hS) where
   /-- The morphism of schemes attached to a `T`-point of `X`. -/
   app : ∀ T : BigFppfOver B S hS,
-    ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X) →
+    ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X) →
       ((BigFppfOver.toScheme B S hS).obj T ⟶ Z)
   /-- The family is natural in the object of the site. -/
   app_naturality : ∀ (T T' : BigFppfOver B S hS) (u : T' ⟶ T)
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X),
-    app T' ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map u ≫ g) =
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X),
+    app T' ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map u ≫ g) =
       (BigFppfOver.toScheme B S hS).map u ≫ app T g
 
 /-- Condition (2) of Stacks 0AIC, with the morphism to `Spec A` recorded as a
@@ -64,12 +66,12 @@ spectrum admits no morphism to a non-affine `S`, so demanding a structure morphi
 addition sever the arrow from condition (4). -/
 abbrev HasAffineClosedImmersionCriterionMapToSpec (X : FppfSheaf B S hS) : Prop :=
   IsAffineFormalAlgebraicSpace B S hS X ∧
-    ∃ (A : CommRingCat.{u}) (f : MapToScheme B S hS (Spec A) X),
+    ∃ (A : CommRingCat.{u}) (f : MapToScheme B S hS (AlgebraicGeometry.Spec A) X),
       ∀ (T : BigAffineFppf B S hS)
-        (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+        (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
             ((BigAffineFppf.inclusion B S hS).obj T) ⟶ X),
         IsClosedImmersionInto B S hS g →
-        IsClosedImmersion (f.app ((BigAffineFppf.inclusion B S hS).obj T) g)
+        AlgebraicGeometry.IsClosedImmersion (f.app ((BigAffineFppf.inclusion B S hS).obj T) g)
 
 /-- Condition (3) of Stacks 0AIC, with the morphism to `Spec A` recorded as a
 `AlgebraicGeometry.FormalSpace.MapToScheme`: as
@@ -77,10 +79,10 @@ abbrev HasAffineClosedImmersionCriterionMapToSpec (X : FppfSheaf B S hS) : Prop 
 immersions into `X` range over all schemes of the site rather than only the affine ones. -/
 abbrev HasSchemeClosedImmersionCriterionMapToSpec (X : FppfSheaf B S hS) : Prop :=
   IsAffineFormalAlgebraicSpace B S hS X ∧
-    ∃ (A : CommRingCat.{u}) (f : MapToScheme B S hS (Spec A) X),
+    ∃ (A : CommRingCat.{u}) (f : MapToScheme B S hS (AlgebraicGeometry.Spec A) X),
       ∀ (T : BigFppfOver B S hS)
-        (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X),
-        IsClosedImmersionInto B S hS g → IsClosedImmersion (f.app T g)
+        (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X),
+        IsClosedImmersionInto B S hS g → AlgebraicGeometry.IsClosedImmersion (f.app T g)
 
 /-- **Stacks 0AIC, condition (3) implies condition (2)**, for the conditions with the morphism
 to `Spec A` recorded as a `AlgebraicGeometry.FormalSpace.MapToScheme`. The affine schemes of the
@@ -95,3 +97,4 @@ theorem HasSchemeClosedImmersionCriterionMapToSpec.hasAffineClosedImmersionCrite
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

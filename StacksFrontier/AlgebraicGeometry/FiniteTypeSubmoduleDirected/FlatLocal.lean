@@ -177,7 +177,7 @@ theorem le_of_forall_ofHom_pullback_le_of_mem_etalePrecoverage {ι : Type v}
       ofHom ((Scheme.Modules.pullback (q i)).map (inclusion N'))) :
     N ≤ N' :=
   le_of_forall_ofHom_pullback_le q
-    (mem_fpqcPrecoverage_of_mem_coveringPrecoverage _ (Or.inr (Or.inr (Or.inl rfl))) hq)
+    (AlgebraicGeometry.mem_fpqcPrecoverage_of_mem_coveringPrecoverage _ (Or.inr (Or.inr (Or.inl rfl))) hq)
     N N' hN hN' h
 
 /-- **The inclusion of quasi-coherent submodules descends along a single surjective flat
@@ -189,7 +189,7 @@ theorem le_of_ofHom_pullback_le {T : Scheme.{u}} (q : T ⟶ X) [Surjective q] [Q
     (h : ofHom ((Scheme.Modules.pullback q).map (inclusion N)) ≤
       ofHom ((Scheme.Modules.pullback q).map (inclusion N'))) :
     N ≤ N' :=
-  le_of_forall_ofHom_pullback_le (fun _ : Unit => q) (ofArrows_unit_mem_fpqcPrecoverage q)
+  le_of_forall_ofHom_pullback_le (fun _ : Unit => q) (AlgebraicGeometry.ofArrows_unit_mem_fpqcPrecoverage q)
     N N' hN hN' fun _ => h
 
 end Descent

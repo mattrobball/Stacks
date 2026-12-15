@@ -13,11 +13,13 @@ diagram of a module descent datum, computes it on pure tensors, and proves the f
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 noncomputable section
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 open CategoryTheory TensorProduct
 open scoped ModuleCat.Algebra
@@ -35,7 +37,7 @@ private noncomputable def liftedAlgebraLinearMap :
 private theorem liftedAlgebraLinearMap_universallyInjective
     (h : Stacks.UniversalInjectivity.LocalizationCriteria.UniversallyInjective.{u}
       (Algebra.linearMap R A)) :
-    _root_.UniversallyInjective.{u, max (max u v) w} (liftedAlgebraLinearMap R A) := by
+    UniversallyInjective.{u, max (max u v) w} (liftedAlgebraLinearMap R A) := by
   intro Q _ _
   have hQ := Algebra.rTensor_injective_of_universallyInjective R A h Q
   let eR : ULift.{max (max u v) w} R ≃ₗ[R] R :=
@@ -65,14 +67,14 @@ private theorem exists_liftedAlgebra_characterModuleSplitting
       CharacterModule.dual (liftedAlgebraLinearMap R A) ∘ₗ s = LinearMap.id ∧
       (∀ (P : Type (max (max u v) w)) [AddCommGroup P] [Module R P],
         CharacterModule.dual (LinearMap.lTensor P (liftedAlgebraLinearMap R A)) ∘ₗ
-          _root_.functorialCharacterModuleSection s P = LinearMap.id) ∧
+          functorialCharacterModuleSection s P = LinearMap.id) ∧
       ∀ (P Q : Type (max (max u v) w)) [AddCommGroup P] [Module R P]
         [AddCommGroup Q] [Module R Q] (k : P →ₗ[R] Q),
-        _root_.functorialCharacterModuleSection s P ∘ₗ
+        functorialCharacterModuleSection s P ∘ₗ
             CharacterModule.dual (LinearMap.rTensor (ULift.{max (max u v) w} R) k) =
           CharacterModule.dual (LinearMap.rTensor (ULift.{max (max u v) w} A) k) ∘ₗ
-            _root_.functorialCharacterModuleSection s Q :=
-  _root_.exists_functorialCharacterModuleSplitting
+            functorialCharacterModuleSection s Q :=
+  exists_functorialCharacterModuleSplitting
     (liftedAlgebraLinearMap R A)
     (liftedAlgebraLinearMap_universallyInjective R A h)
 
@@ -112,7 +114,7 @@ public theorem exists_unitBaseChange_characterSectionFamily
         (TensorProduct.congr eP eA).trans (TensorProduct.comm R P A)
       let sf : CharacterModule (ULift.{max (max u v) w} P ⊗[R] ULift.{max (max u v) w} R) →ₗ[R]
           CharacterModule (ULift.{max (max u v) w} P ⊗[R] ULift.{max (max u v) w} A) :=
-        _root_.functorialCharacterModuleSection s₀ (ULift.{max (max u v) w} P)
+        functorialCharacterModuleSection s₀ (ULift.{max (max u v) w} P)
       exact (CharacterModule.dual d₁.symm.toLinearMap).comp <|
         sf.comp (CharacterModule.dual d₀.toLinearMap)
   refine ⟨s, ?_, ?_⟩
@@ -135,7 +137,7 @@ public theorem exists_unitBaseChange_characterSectionFamily
           (liftedAlgebraLinearMap R A)
     let sf : CharacterModule (ULift.{max (max u v) w} P ⊗[R] ULift.{max (max u v) w} R) →ₗ[R]
         CharacterModule (ULift.{max (max u v) w} P ⊗[R] ULift.{max (max u v) w} A) :=
-      _root_.functorialCharacterModuleSection s₀ (ULift.{max (max u v) w} P)
+      functorialCharacterModuleSection s₀ (ULift.{max (max u v) w} P)
     let uP := unitBaseChangeMap (R := R) (A := A) P
     let sP : CharacterModule P →ₗ[R] CharacterModule (A ⊗[R] P) :=
       (CharacterModule.dual d₁.symm.toLinearMap).comp <|
@@ -218,10 +220,10 @@ public theorem exists_unitBaseChange_characterSectionFamily
     let sq : CharacterModule Q →ₗ[R] CharacterModule (A ⊗[R] Q) := s Q
     let sfP : CharacterModule (ULift.{max (max u v) w} P ⊗[R] ULift.{max (max u v) w} R) →ₗ[R]
         CharacterModule (ULift.{max (max u v) w} P ⊗[R] ULift.{max (max u v) w} A) :=
-      _root_.functorialCharacterModuleSection s₀ (ULift.{max (max u v) w} P)
+      functorialCharacterModuleSection s₀ (ULift.{max (max u v) w} P)
     let sfQ : CharacterModule (ULift.{max (max u v) w} Q ⊗[R] ULift.{max (max u v) w} R) →ₗ[R]
         CharacterModule (ULift.{max (max u v) w} Q ⊗[R] ULift.{max (max u v) w} A) :=
-      _root_.functorialCharacterModuleSection s₀ (ULift.{max (max u v) w} Q)
+      functorialCharacterModuleSection s₀ (ULift.{max (max u v) w} Q)
     have hdom : q₀.toLinearMap.comp kp = k.comp p₀.toLinearMap := by
       refine LinearMap.ext fun z => ?_
       induction z using TensorProduct.inductionOn with
@@ -354,3 +356,4 @@ public theorem tensorPushforwardComparison_condition
 end ModuleCat
 
 end
+end Stacks

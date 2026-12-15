@@ -71,17 +71,19 @@ added here is that this identification is functorial in the morphism.
 * [Stacks Project, Tag 021J](https://stacks.math.columbia.edu/tag/021J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Chart base change at a factorisation of the composite -/
 
@@ -177,9 +179,9 @@ theorem representedSmallEtaleBaseChange_comp_component
             (representedSpaceMap_comp B S hS h g) hh hg hhg).hom.app V) ≫
         (representedSmallEtaleBaseChangeIso B S hS h hh).hom.app
           ((smallBaseChange B S hS (representedSpaceMap B S hS g) hg).obj V) ≫
-        (_root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B) h.left).map
+        (smallEtaleBaseChange (associatedBigEtaleSite B) h.left).map
           ((representedSmallEtaleBaseChangeIso B S hS g hg).hom.app V) ≫
-        (_root_.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso
+        (smallEtaleBaseChange_factoredCompIso
             (associatedBigEtaleSite B) T''.left T'.left T.left h.left g.left
             (h ≫ g).left rfl).hom.app
           ((representedSmallEtaleEquivalence B S hS T).functor.obj V) =
@@ -190,7 +192,7 @@ theorem representedSmallEtaleBaseChange_comp_component
     refine Eq.trans (congrArg (fun z => _ ≫ z) (Category.assoc _ _ _)) ?_
     refine Eq.trans (congrArg (fun z => _ ≫ _ ≫ z) (Category.assoc _ _ _)) ?_
     refine Eq.trans (congrArg (fun z => _ ≫ _ ≫ _ ≫ z)
-      (_root_.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso_hom_app_fst
+      (smallEtaleBaseChange_factoredCompIso_hom_app_fst
         (associatedBigEtaleSite B) T''.left T'.left T.left h.left g.left (h ≫ g).left rfl
         ((representedSmallEtaleEquivalence B S hS T).functor.obj V))) ?_
     refine Eq.trans (congrArg (fun z => _ ≫ _ ≫ z) (Category.assoc _ _ _).symm) ?_
@@ -228,9 +230,9 @@ theorem representedSmallEtaleBaseChangeIso_comp :
           (smallBaseChange B S hS (representedSpaceMap B S hS g) hg)
           (representedSmallEtaleBaseChangeIso B S hS h hh) ≪≫
         Functor.isoWhiskerRight (representedSmallEtaleBaseChangeIso B S hS g hg)
-          (_root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B) h.left) ≪≫
+          (smallEtaleBaseChange (associatedBigEtaleSite B) h.left) ≪≫
         Functor.isoWhiskerLeft ((representedSmallEtaleEquivalence B S hS T).functor)
-          (_root_.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso
+          (smallEtaleBaseChange_factoredCompIso
             (associatedBigEtaleSite B) T''.left T'.left T.left h.left g.left
             (h ≫ g).left rfl) =
       representedSmallEtaleBaseChangeIso B S hS (h ≫ g) hhg :=
@@ -242,3 +244,4 @@ end RepComp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -24,17 +24,19 @@ compared through their common target.
 * [Stacks Project, Tag 0ERW](https://stacks.math.columbia.edu/tag/0ERW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The chain of identifications of the reading of `π^*σ₀ ≫ (π^*ℰ ⟶ 𝒪(1))`, at abstract
 categories and functors, for a morphism `b` out of the inverse image of the source. -/
-theorem _root_.CategoryTheory.Functor.map_map_map_comp_eq_of_chain_of_hom {C₀ C₁ C₂ D₀ : Type*}
+theorem _root_.Stacks.CategoryTheory.Functor.map_map_map_comp_eq_of_chain_of_hom {C₀ C₁ C₂ D₀ : Type*}
     [Category C₀] [Category C₁] [Category C₂] [Category D₀] (G₁ : C₀ ⥤ C₁) (G₂ : C₁ ⥤ C₂)
     (G₃ : C₂ ⥤ D₀) {y z w : C₀} {t v v' : C₁} {d₁ d₂ d₃ : D₀}
     (b : y ⟶ z) (c : z ⟶ w) (q : G₁.obj z ⟶ t) (κ : G₁.obj w ≅ t)
@@ -47,14 +49,14 @@ theorem _root_.CategoryTheory.Functor.map_map_map_comp_eq_of_chain_of_hom {C₀ 
     G₃.map (G₂.map (G₁.map (b ≫ c))) =
       (G₃.mapIso (G₂.mapIso pc'.symm) ≪≫ srpi'.symm).hom ≫ ρb ≫ taut ≫
         (ε.symm ≪≫ G₃.mapIso (G₂.mapIso κ.symm)).hom := by
-  have h := Functor.map_map_map_comp_eq_of_chain G₁ G₂ G₃ (Iso.refl y) b c q κ hc pc pc' m nat
+  have h := CategoryTheory.Functor.map_map_map_comp_eq_of_chain G₁ G₂ G₃ (Iso.refl y) b c q κ hc pc pc' m nat
     srpi srpi' ρb nat3 taut ε hq
   simp only [Iso.refl_hom, Category.id_comp, Iso.trans_hom, Functor.mapIso_hom,
     CategoryTheory.Functor.map_id] at h ⊢
   exact h
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-- **The reading on `P_U` of `π^*σ₀ ≫ (π^*ℰ ⟶ 𝒪(1))`**, for `σ₀ : 𝓜 ⟶ ℰ` out of a quasi-coherent
@@ -62,7 +64,7 @@ module: an identification of the sources, `ρ^*σ₀_U`, the tautological quotie
 the target identification, which does not depend on `σ₀`. -/
 theorem exists_projectiveBundleAtlasReading_map_tautological_eq (M : Modules.{u, u} B S hS X.obj
     X.property)
-    (hM : M.IsQuasicoherentOnSite) (σ₀ : M ⟶ E) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (σ₀ : M ⟶ E) :
     ∃ (A : (SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj (projectiveBundleChartPresentation E hfree).U)
           (projectiveBundleChartPresentation E hfree).U.left.property).obj
@@ -70,7 +72,7 @@ theorem exists_projectiveBundleAtlasReading_map_tautological_eq (M : Modules.{u,
           (projectiveBundleChartPresentation E hfree).U).inverse.obj
           ((modulePullback B S hS (projectiveBundleAtlas E hfree)).obj
             ((modulePullback B S hS (projectiveBundleProj E hfree)).obj M))) ≅
-        (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+        (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
           (associatedBigEtaleSite B) (projectiveBundleChartProj E hfree).left)).obj
           (schemeReading M (chartToSpace B S hS X (bundleBaseChart X)))),
       (SmallEtale.restrictModule (associatedBigEtaleSite B)
@@ -81,7 +83,7 @@ theorem exists_projectiveBundleAtlasReading_map_tautological_eq (M : Modules.{u,
           ((modulePullback B S hS (projectiveBundleAtlas E hfree)).map
             ((modulePullback B S hS (projectiveBundleProj E hfree)).map σ₀ ≫
               (projectiveBundleTautological E hfree).hom))) =
-        A.hom ≫ (Scheme.Modules.pullback (chartBundleToChart E (bundleBaseChart X))).map
+        A.hom ≫ (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleToChart E (bundleBaseChart X))).map
           (schemeReadingMap (chartToSpace B S hS X (bundleBaseChart X)) σ₀) ≫
           chartBundleTautological E (bundleBaseChart X) ≫
           ((projectiveBundleChartTwistReadingIso E hfree).symm ≪≫
@@ -110,7 +112,7 @@ theorem exists_projectiveBundleAtlasReading_map_tautological_eq (M : Modules.{u,
           (projectiveBundleProj E hfree) _ rfl M).symm) ≪≫
       (schemeReadingPullbackIso M hM (projectiveBundleChartProj E hfree)
         (representedSpaceMap_projectiveBundleChartProj_comp E hfree)).symm, ?_⟩
-  exact Functor.map_map_map_comp_eq_of_chain_of_hom
+  exact CategoryTheory.Functor.map_map_map_comp_eq_of_chain_of_hom
     (modulePullback B S hS (projectiveBundleAtlas E hfree))
     (representedSmallEtaleModuleEquivalence B S hS
       (projectiveBundleChartPresentation E hfree).U).inverse
@@ -138,3 +140,4 @@ theorem exists_projectiveBundleAtlasReading_map_tautological_eq (M : Modules.{u,
 end AlgebraicGeometry.Space
 
 end
+end Stacks

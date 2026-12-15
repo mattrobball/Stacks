@@ -34,13 +34,15 @@ whose absolute differentials are torsion free, the projection formula forces
 * [Stacks Project, Tag 0FLD](https://stacks.math.columbia.edu/tag/0FLD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Polynomial Stacks.FormsTrace
+open _root_.Polynomial Stacks.FormsTrace
 
 universe u
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 /-- The absolute differentials of a polynomial ring over `ℤ`, for the canonical `ℤ`-algebra
 structure `Ring.toIntAlgebra`, have no torsion by positive integers. -/
@@ -161,3 +163,4 @@ theorem relativeTraceComplex_rootExtFrame_eq_higherTraceComplexMap [Nontrivial R
 end KaehlerDifferential
 
 end
+end Stacks

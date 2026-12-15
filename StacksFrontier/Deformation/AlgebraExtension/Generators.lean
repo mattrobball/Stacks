@@ -35,9 +35,10 @@ This file records Steps 2 and 3 of the proof of [Stacks Project, Tag 08UG] in te
 * [Stacks Project, Tag 08UG](https://stacks.math.columbia.edu/tag/08UG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.Differentials (underlyingRingSheaf)
 open Stacks.Sites.Conormal (kernelIdeal)
 open Stacks.Sites.FreeAlgebra
@@ -174,3 +175,4 @@ end GeneratorLift
 end Deformation.AlgebraExtension
 
 end
+end Stacks

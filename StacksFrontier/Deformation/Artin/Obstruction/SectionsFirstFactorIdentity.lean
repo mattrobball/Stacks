@@ -126,9 +126,10 @@ whose statements instantiate to theirs on the nose.
 * [Stacks Project, Tag 07YG](https://stacks.math.columbia.edu/tag/07YG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.SectionsColimit
 
 universe u
@@ -690,3 +691,4 @@ end FirstFactor
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

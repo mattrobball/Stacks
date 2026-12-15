@@ -39,51 +39,52 @@ fibred in sets of the functor of isomorphism classes of `𝒴`.
   a category equivalent over the site to `𝒴` is effective.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
 universe u v w vZ wZ
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Axiom `[4]` for the final object.** The approximation functor of the identity of the big
 fppf site of `S` is an equivalence: the final object is an algebraic stack, so this is
 Stacks 07X8. -/
 theorem isEquivalence_approximationFunctor_id :
-    (approximationFunctor B S hS (𝟭 (BigFppfOver B S hS))
-      Functor.isFiberedInGroupoids_id).IsEquivalence :=
+    (approximationFunctor B S hS (𝟭 (AlgebraicGeometry.BigFppfOver B S hS))
+      CategoryTheory.Functor.isFiberedInGroupoids_id).IsEquivalence :=
   isEquivalence_approximationFunctor_algebraicStacks.{u, u + 1}
-    (⟨CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (𝟭 (BigFppfOver B S hS)))
-        Functor.isFiberedInGroupoids_id,
-      Stack.isAlgebraicStack_terminal.{u, u + 1} B S hS⟩ :
-      Stack.AlgebraicStacks.{u, u + 1} B S hS)
+    (⟨CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)))
+        CategoryTheory.Functor.isFiberedInGroupoids_id,
+      AlgebraicGeometry.Stack.isAlgebraicStack_terminal.{u, u + 1} B S hS⟩ :
+      AlgebraicGeometry.Stack.AlgebraicStacks.{u, u + 1} B S hS)
 
 /-- **Axiom `[4]` for the relocalized site.** For an object `V` of the big fppf site of `S`, the
 approximation functor of `Over.map V.hom : (Sch/V)_{fppf} ⥤ (Sch/S)_{fppf}` is an equivalence:
 `(Sch/V)_{fppf}` is an algebraic stack over `S`, so this is Stacks 07X8. -/
-theorem isEquivalence_approximationFunctor_overMap (V : BigFppfOver B S hS) :
+theorem isEquivalence_approximationFunctor_overMap (V : AlgebraicGeometry.BigFppfOver B S hS) :
     (approximationFunctor B S hS (Over.map V.hom)
-      (Functor.IsFiberedInGroupoids.over_map V.hom)).IsEquivalence :=
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom)).IsEquivalence :=
   isEquivalence_approximationFunctor_algebraicStacks.{u, u + 1}
-    (⟨CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (Over.map V.hom))
-        (Functor.IsFiberedInGroupoids.over_map V.hom),
-      Stack.isAlgebraicStack_overMap.{u, u + 1} B S hS V⟩ :
-      Stack.AlgebraicStacks.{u, u + 1} B S hS)
+    (⟨CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (Over.map V.hom))
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom),
+      AlgebraicGeometry.Stack.isAlgebraicStack_overMap.{u, u + 1} B S hS V⟩ :
+      AlgebraicGeometry.Stack.AlgebraicStacks.{u, u + 1} B S hS)
 
 /-- **Axiom `[4]` for a product.** If the approximation functor of `𝒳` (Stacks 07X6) is an
 equivalence, so is that of `𝒳 × 𝒳`: the product is the 2-fibre product over the final object,
 which satisfies axiom `[4]` by Stacks 07X8, so this is Stacks 07X9. -/
 theorem isEquivalence_approximationFunctor_product
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
     (h𝒳 : (approximationFunctor B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids).IsEquivalence) :
-    (approximationFunctor B S hS (CatFiberedInGroupoids.product 𝒳 𝒳).val.p
-      (CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids).IsEquivalence :=
+    (approximationFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids).IsEquivalence :=
   isEquivalence_approximationFunctor_twoFibreProduct B S hS 𝒳.val.p
-    (𝟭 (BigFppfOver B S hS)) 𝒳.val.p 𝒳.val.p 𝒳.val.p 𝒳.isFiberedInGroupoids
-    Functor.isFiberedInGroupoids_id 𝒳.isFiberedInGroupoids (Functor.comp_id _)
+    (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) 𝒳.val.p 𝒳.val.p 𝒳.val.p 𝒳.isFiberedInGroupoids
+    CategoryTheory.Functor.isFiberedInGroupoids_id 𝒳.isFiberedInGroupoids (Functor.comp_id _)
     (Functor.comp_id _) h𝒳 (isEquivalence_approximationFunctor_id B S hS) h𝒳
 
 /-- **Axiom `[4]` for a base change of the diagonal along a fibred category with axiom `[4]`.**
@@ -92,27 +93,27 @@ approximation functor an equivalence, and let `g : 𝒱 ⥤ 𝒳 × 𝒳` be a 1
 Then the approximation functor of `𝒱 ×_{g, 𝒳 × 𝒳, Δ} 𝒳` is an equivalence (Stacks 07X9,
 applied after `isEquivalence_approximationFunctor_product`). -/
 theorem isEquivalence_approximationFunctor_diagonalBaseChange_of_isEquivalence
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
     (h𝒳 : (approximationFunctor B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids).IsEquivalence)
-    {𝒱 : Type vZ} [Category.{wZ} 𝒱] (p𝒱 : 𝒱 ⥤ BigFppfOver B S hS)
-    (hp𝒱 : p𝒱.IsFiberedInGroupoids)
+    {𝒱 : Type vZ} [Category.{wZ} 𝒱] (p𝒱 : 𝒱 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (hp𝒱 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒱))
     (h𝒱 : (approximationFunctor B S hS p𝒱 hp𝒱).IsEquivalence)
-    (g : 𝒱 ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
-    (hg : g ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = p𝒱) :
+    (g : 𝒱 ⥤ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+    (hg : g ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = p𝒱) :
     (approximationFunctor B S hS
-      (TwoFibreProductOver.structureFunctor p𝒱 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p g
-        (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor)
-      (TwoFibreProductOver.isFiberedInGroupoids p𝒱 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p g
-        (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor hp𝒱 𝒳.isFiberedInGroupoids
-        (CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hg
-        (Stack.diagonalBasedFunctor B S hS 𝒳).w)).IsEquivalence :=
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒱 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p g
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor)
+      (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒱 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p g
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor hp𝒱 𝒳.isFiberedInGroupoids
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hg
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).w)).IsEquivalence :=
   isEquivalence_approximationFunctor_twoFibreProduct B S hS p𝒱
-    (CatFiberedInGroupoids.product 𝒳 𝒳).val.p 𝒳.val.p g
-    (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor hp𝒱
-    (CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids 𝒳.isFiberedInGroupoids hg
-    (Stack.diagonalBasedFunctor B S hS 𝒳).w h𝒱
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p 𝒳.val.p g
+    (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor hp𝒱
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids 𝒳.isFiberedInGroupoids hg
+    (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).w h𝒱
     (isEquivalence_approximationFunctor_product B S hS 𝒳 h𝒳) h𝒳
 
 /-- **Axiom `[4]` for `(Sch/V)_{fppf} ×_{y, 𝒳 × 𝒳, Δ} 𝒳`** (the step "Axiom [4] follows from
@@ -121,30 +122,30 @@ object of the big fppf site of `S` and `y : (Sch/V)_{fppf} ⥤ 𝒳 × 𝒳` a 1
 Then the approximation functor of the 2-fibre product of `y` and the diagonal is an
 equivalence. -/
 theorem isEquivalence_approximationFunctor_diagonalBaseChange
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
     (h𝒳 : (approximationFunctor B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids).IsEquivalence)
-    (V : BigFppfOver B S hS)
-    (y : BigFppfOver B V.left.obj V.left.property ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
-    (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom) :
+    (V : AlgebraicGeometry.BigFppfOver B S hS)
+    (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+    (hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom) :
     (approximationFunctor B S hS
-      (TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
-        (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor)
-      (TwoFibreProductOver.isFiberedInGroupoids (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
-        (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
-        (Functor.IsFiberedInGroupoids.over_map V.hom) 𝒳.isFiberedInGroupoids
-        (CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hy
-        (Stack.diagonalBasedFunctor B S hS 𝒳).w)).IsEquivalence :=
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor)
+      (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom) 𝒳.isFiberedInGroupoids
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hy
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).w)).IsEquivalence :=
   isEquivalence_approximationFunctor_diagonalBaseChange_of_isEquivalence B S hS 𝒳 h𝒳
-    (Over.map V.hom) (Functor.IsFiberedInGroupoids.over_map V.hom)
+    (Over.map V.hom) (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom)
     (isEquivalence_approximationFunctor_overMap B S hS V) y hy
 
 section Transport
 
 variable {B S hS}
 variable {𝒮 : Type*} [Category 𝒮] {𝒯 : Type*} [Category 𝒯]
-  {P : 𝒮 ⥤ BigFppfOver B S hS} {Q : 𝒯 ⥤ BigFppfOver B S hS}
+  {P : 𝒮 ⥤ AlgebraicGeometry.BigFppfOver B S hS} {Q : 𝒯 ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- **Effectivity of formal objects transports along an equivalence over the site.** If every
 formal object of `P` is effective and `Q` is equivalent to `P` over the big fppf site, every
@@ -153,8 +154,8 @@ equivalence, approximated there by an object over a complete local base, and tha
 carried back; the approximation functors commute with both equivalences up to isomorphism, and
 the counit identifies the round trip of `ξ` with `ξ`. -/
 theorem essSurj_approximationFunctor_of_equivalenceOver
-    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := BigFppfOver B S hS) P Q)
-    (hP : P.IsFiberedInGroupoids) (hQ : Q.IsFiberedInGroupoids)
+    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := AlgebraicGeometry.BigFppfOver B S hS) P Q)
+    (hP : (CategoryTheory.Functor.IsFiberedInGroupoids P)) (hQ : (CategoryTheory.Functor.IsFiberedInGroupoids Q))
     (h : (approximationFunctor B S hS P hP).EssSurj) :
     (approximationFunctor B S hS Q hQ).EssSurj := by
   refine ⟨fun ξ => ?_⟩
@@ -178,16 +179,16 @@ example the category fibred in sets of its functor of isomorphism classes). Then
 object of `Q` is effective. This is axiom `[4]` for the functor `Y` in the proof of
 Stacks 07Y5, in the form Artin's criterion for functors uses it. -/
 theorem isEffective_of_equivalenceOver_diagonalBaseChange
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
     (h𝒳 : (approximationFunctor B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids).IsEquivalence)
-    (V : BigFppfOver B S hS)
-    (y : BigFppfOver B V.left.obj V.left.property ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
-    (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
-    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := BigFppfOver B S hS)
-      (TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
-        (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor) Q)
-    (hQ : Q.IsFiberedInGroupoids) (ξ : FormalObject B S hS Q) :
+    (V : AlgebraicGeometry.BigFppfOver B S hS)
+    (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+    (hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
+    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := AlgebraicGeometry.BigFppfOver B S hS)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor) Q)
+    (hQ : (CategoryTheory.Functor.IsFiberedInGroupoids Q)) (ξ : FormalObject B S hS Q) :
     FormalObject.IsEffective B S hS Q hQ ξ :=
   have := isEquivalence_approximationFunctor_diagonalBaseChange B S hS 𝒳 h𝒳 V y hy
   (essSurj_approximationFunctor_of_equivalenceOver e _ hQ inferInstance).mem_essImage ξ
@@ -197,3 +198,4 @@ end Transport
 end Deformation.Artin
 
 end
+end Stacks

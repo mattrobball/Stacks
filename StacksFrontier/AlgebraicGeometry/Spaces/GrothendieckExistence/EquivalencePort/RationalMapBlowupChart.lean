@@ -4,7 +4,9 @@ public import StacksFrontier.AlgebraicGeometry.C1573Port.Blowup.ProjectiveExtens
 public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.EquivalencePort.SchemeBlowupIsBlowup
 public import StacksFrontier.AlgebraicGeometry.Spaces.BlowupFinality
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -35,13 +37,13 @@ spaces is `AlgebraicGeometry.Space.C1573.exists_isBlowupAlong_blowUp` on `T` and
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Space
 
-open _root_.AlgebraicGeometry.Space.C1573
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The inverse image along a morphism of the site of the closed subspace of the points of a
@@ -90,7 +92,7 @@ theorem C1573.isBlowupAlong_comp_of_centreSheaf {T V : BigFppfOver B S hS}
     (hgU : Ideal.span (Set.range fun j => U.topIso.inv (g j)) = ⊤)
     (t : T ⟶ V)
     (c : (BigFppfOver.toScheme B S hS).obj T ⟶
-      pullback (terminal.from ((BigFppfOver.toScheme B S hS).obj V))
+      Limits.pullback (terminal.from ((BigFppfOver.toScheme B S hS).obj V))
         (terminal.from (projectiveSpaceAtUniverse.{u} m)))
     [_root_.AlgebraicGeometry.IsClosedImmersion c]
     (hct : c ≫ pullback.fst _ _ = (BigFppfOver.toScheme B S hS).map t)
@@ -147,3 +149,4 @@ theorem C1573.isBlowupAlong_comp_of_centreSheaf {T V : BigFppfOver B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

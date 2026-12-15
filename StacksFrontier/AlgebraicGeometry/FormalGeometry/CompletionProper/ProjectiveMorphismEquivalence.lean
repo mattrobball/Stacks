@@ -72,10 +72,10 @@ It is a separate declaration rather than a strengthening of that one because the
 is what the dévissage consumes internally. -/
 public theorem isEquivalence_completionFunctor_of_isProjectiveMorphism_of_vanishing
     (hf : AlgebraicGeometry.IsProjectiveMorphism f) :
-    letI : IsProper f := isProper_of_isProjectiveMorphism f hf
+    letI : IsProper f := AlgebraicGeometry.isProper_of_isProjectiveMorphism f hf
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     (completionFunctor X (baseIdealSheaf A I f)).IsEquivalence := by
-  let _ : IsProper f := isProper_of_isProjectiveMorphism f hf
+  let _ : IsProper f := AlgebraicGeometry.isProper_of_isProjectiveMorphism f hf
   let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨-, L, hL, hamp⟩ := hf.isQuasiProjective
   let _ : Stacks.Ample.IsInvertibleModule X L := hL

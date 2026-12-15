@@ -29,6 +29,7 @@ conormal module `I/I² = I.Cotangent`.
 
 @[expose] public section
 
+namespace Stacks
 variable (A B : Type*) [CommRing A] [CommRing B] [Algebra A B]
 
 /-- The kernel ideal `I := ker (algebraMap A B)`. -/
@@ -117,3 +118,4 @@ noncomputable def h1Cotangent_equiv_cotangent_of_surjective
     (h : Function.Surjective (algebraMap A B)) :
     Algebra.H1Cotangent A B ≃ₗ[A] (RingHom.ker (algebraMap A B)).Cotangent :=
   (h1Cotangent_nonempty_equiv_cotangent_of_surjective A B h).some
+end Stacks

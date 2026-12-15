@@ -34,11 +34,13 @@ algebra structure and the scalar towers through it, so the only structures creat
 the two towers through `S` itself.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- A finite module over a local ring vanishes exactly when its base change along a local
 homomorphism of local rings vanishes. -/
@@ -48,18 +50,18 @@ theorem subsingleton_tensorProduct_of_isLocalHom
     [IsLocalHom (algebraMap R S)] [AddCommGroup M] [Module R M] [Module.Finite R M] :
     Subsingleton (S ⊗[R] M) ↔ Subsingleton M := by
   refine ⟨fun h => ?_, fun _ => inferInstance⟩
-  let : IsScalarTower R S (ResidueField S) := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  let : IsScalarTower R (ResidueField S) (ResidueField S) := IsScalarTower.right
-  have h1 : Subsingleton (ResidueField S ⊗[S] (S ⊗[R] M)) := inferInstance
-  have h2 : Subsingleton (ResidueField S ⊗[R] M) :=
-    (TensorProduct.AlgebraTensorModule.cancelBaseChange R S (ResidueField S)
-      (ResidueField S) M).toEquiv.subsingleton_congr.mp h1
-  have h3 : Subsingleton (ResidueField S ⊗[ResidueField R] (ResidueField R ⊗[R] M)) :=
-    (TensorProduct.AlgebraTensorModule.cancelBaseChange R (ResidueField R) (ResidueField S)
-      (ResidueField S) M).toEquiv.subsingleton_congr.mpr h2
-  have h4 : Subsingleton (ResidueField R ⊗[R] M) :=
+  let : IsScalarTower R S (IsLocalRing.ResidueField S) := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let : IsScalarTower R (IsLocalRing.ResidueField S) (IsLocalRing.ResidueField S) := IsScalarTower.right
+  have h1 : Subsingleton (IsLocalRing.ResidueField S ⊗[S] (S ⊗[R] M)) := inferInstance
+  have h2 : Subsingleton (IsLocalRing.ResidueField S ⊗[R] M) :=
+    (TensorProduct.AlgebraTensorModule.cancelBaseChange R S (IsLocalRing.ResidueField S)
+      (IsLocalRing.ResidueField S) M).toEquiv.subsingleton_congr.mp h1
+  have h3 : Subsingleton (IsLocalRing.ResidueField S ⊗[IsLocalRing.ResidueField R] (IsLocalRing.ResidueField R ⊗[R] M)) :=
+    (TensorProduct.AlgebraTensorModule.cancelBaseChange R (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField S)
+      (IsLocalRing.ResidueField S) M).toEquiv.subsingleton_congr.mpr h2
+  have h4 : Subsingleton (IsLocalRing.ResidueField R ⊗[R] M) :=
     (Module.FaithfullyFlat.subsingleton_tensorProduct_iff_right
-      (ResidueField R) (ResidueField S)).mp h3
+      (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField S)).mp h3
   exact IsLocalRing.subsingleton_tensorProduct.mp h4
 
 /-- The base change of a finite module along a local homomorphism of local rings is nonzero
@@ -75,3 +77,4 @@ theorem nontrivial_tensorProduct_of_isLocalHom
 end IsLocalRing
 
 end
+end Stacks

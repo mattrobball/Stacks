@@ -74,11 +74,13 @@ colimit or limit is taken.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Step (ii) of the one-affine-open step of Tag 07RN.**  At a quasi-affine stage of the
 overlap which is covered by the affine basic opens of lifts `f` of the elements `s (g l)`, the
@@ -87,15 +89,15 @@ map to the spectrum of the fibre product `B ×_R Γ(D.obj j, ⊤)` is an open im
 This composes the ring half, `AlgebraicGeometry.isOpenImmersion_spec_fibreProduct_of_app_eq`,
 with the geometric half, `AlgebraicGeometry.isOpenImmersion_toSpecΓ_comp`. -/
 lemma isOpenImmersion_toSpecΓ_comp_SpecMap_snd {J : Type u} [Category.{u} J]
-    {D : J ⥤ Scheme.{u}} {R : CommRingCat.{u}}
-    (τ : D.op ⋙ Scheme.Γ ⟶ (Functor.const Jᵒᵖ).obj R) {B : CommRingCat.{u}} (s : B ⟶ R)
+    {D : J ⥤ AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
+    (τ : D.op ⋙ AlgebraicGeometry.Scheme.Γ ⟶ (Functor.const Jᵒᵖ).obj R) {B : CommRingCat.{u}} (s : B ⟶ R)
     (j : J) [(D.obj j).IsQuasiAffine] {n : ℕ} (g : Fin n → B) (f : Fin n → Γ(D.obj j, ⊤))
     (hf : ∀ l, τ.app (op j) (f l) = s (g l))
     (hloc : ∀ l, Function.Bijective (Localization.awayMap s.hom (g l)))
-    (haff : ∀ l, IsAffineOpen ((D.obj j).basicOpen (f l)))
+    (haff : ∀ l, AlgebraicGeometry.IsAffineOpen ((D.obj j).basicOpen (f l)))
     (hcov : ⨆ l, (D.obj j).basicOpen (f l) = ⊤) :
-    IsOpenImmersion ((D.obj j).toSpecΓ ≫
-      Spec.map (Stacks.FibreProduct.snd s (τ.app (op j)))) :=
+    AlgebraicGeometry.IsOpenImmersion ((D.obj j).toSpecΓ ≫
+      AlgebraicGeometry.Spec.map (Stacks.FibreProduct.snd s (τ.app (op j)))) :=
   isOpenImmersion_toSpecΓ_comp f haff hcov _
     (isOpenImmersion_spec_fibreProduct_of_app_eq τ s g (op j) f hf hloc)
 
@@ -104,17 +106,18 @@ affine open being added whose standard opens lie inside the overlap, then the lo
 hypothesis of Tag 01Z9 holds by the qcqs lemma, Tag 01P7, applied twice, and the stage of the
 overlap maps by an open immersion into the spectrum of the fibre product. -/
 lemma isOpenImmersion_toSpecΓ_comp_SpecMap_snd_of_basicOpen_le {J : Type u} [Category.{u} J]
-    {D : J ⥤ Scheme.{u}} {V Y : Scheme.{u}} (jVY : V ⟶ Y) [IsOpenImmersion jVY]
+    {D : J ⥤ AlgebraicGeometry.Scheme.{u}} {V Y : AlgebraicGeometry.Scheme.{u}} (jVY : V ⟶ Y) [AlgebraicGeometry.IsOpenImmersion jVY]
     [CompactSpace V] [CompactSpace Y] [QuasiSeparatedSpace Y]
-    (τ : D.op ⋙ Scheme.Γ ⟶ (Functor.const Jᵒᵖ).obj Γ(V, ⊤))
+    (τ : D.op ⋙ AlgebraicGeometry.Scheme.Γ ⟶ (Functor.const Jᵒᵖ).obj Γ(V, ⊤))
     (j : J) [(D.obj j).IsQuasiAffine] {n : ℕ} (g : Fin n → Γ(Y, ⊤))
     (hgle : ∀ l, Y.basicOpen (g l) ≤ jVY.opensRange) (f : Fin n → Γ(D.obj j, ⊤))
     (hf : ∀ l, τ.app (op j) (f l) = jVY.appTop (g l))
-    (haff : ∀ l, IsAffineOpen ((D.obj j).basicOpen (f l)))
+    (haff : ∀ l, AlgebraicGeometry.IsAffineOpen ((D.obj j).basicOpen (f l)))
     (hcov : ⨆ l, (D.obj j).basicOpen (f l) = ⊤) :
-    IsOpenImmersion ((D.obj j).toSpecΓ ≫
-      Spec.map (Stacks.FibreProduct.snd jVY.appTop (τ.app (op j)))) :=
+    AlgebraicGeometry.IsOpenImmersion ((D.obj j).toSpecΓ ≫
+      AlgebraicGeometry.Spec.map (Stacks.FibreProduct.snd jVY.appTop (τ.app (op j)))) :=
   isOpenImmersion_toSpecΓ_comp_SpecMap_snd τ jVY.appTop j g f hf
     (fun l ↦ bijective_awayMap_appTop_of_basicOpen_le_opensRange jVY (g l) (hgle l)) haff hcov
 
 end AlgebraicGeometry
+end Stacks

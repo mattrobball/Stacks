@@ -33,13 +33,15 @@ both moves, so the finiteness condition transfers verbatim.
 * [Stacks Project, Tag 090H](https://stacks.math.columbia.edu/tag/090H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u} [Category.{v} C]
 
@@ -53,9 +55,9 @@ refining family with the structure morphism `X.hom` lifts that refinement back i
 slice. -/
 @[sga "4 VI 1.5.1" "partial"]
 public theorem isQuasiCompactObject_over (J : GrothendieckTopology C) {Y : C} (X : Over Y)
-    (hX : J.IsQuasiCompactObject X.left) : (J.over Y).IsQuasiCompactObject X := by
+    (hX : (IsQuasiCompactObject J X.left)) : (IsQuasiCompactObject (J.over Y) X) := by
   intro 𝒰 h𝒰
-  rw [mem_over_iff, PreZeroHypercover.sieve₀, Sieve.overEquiv_ofArrows] at h𝒰
+  rw [CategoryTheory.GrothendieckTopology.mem_over_iff, PreZeroHypercover.sieve₀, Sieve.overEquiv_ofArrows] at h𝒰
   obtain ⟨𝒱, φ, h𝒱, hfin⟩ :=
     hX { I₀ := 𝒰.I₀, X := fun i => (𝒰.X i).left, f := fun i => (𝒰.f i).left } h𝒰
   refine ⟨{ I₀ := 𝒱.I₀
@@ -68,9 +70,10 @@ public theorem isQuasiCompactObject_over (J : GrothendieckTopology C) {Y : C} (X
     exact congrArg (· ≫ X.hom) (φ.w₀ i)
   · ext
     exact φ.w₀ i
-  · rw [mem_over_iff, PreZeroHypercover.sieve₀, Sieve.overEquiv_ofArrows]
+  · rw [CategoryTheory.GrothendieckTopology.mem_over_iff, PreZeroHypercover.sieve₀, Sieve.overEquiv_ofArrows]
     exact h𝒱
 
 end CategoryTheory.GrothendieckTopology
 
 end
+end Stacks

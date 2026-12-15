@@ -111,7 +111,7 @@ theorem derivedSheafHomGlobalSectionsEquiv_naturality
             (((derivedSheafHom Rc).map φ.op).app M ≫
               ((derivedSheafHom Rc).obj (op L')).map ψ)) ξ) =
       φ ≫ derivedSheafHomGlobalSectionsEquiv Rc L M ξ ≫ ψ :=
-  RingedSite.derivedSheafHomGlobalSectionsEquiv_naturality (ringedSite Rc) φ ψ ξ
+  AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv_naturality (ringedSite Rc) φ ψ ξ
 
 /-- **The identification of Stacks 08DK is compatible with postcomposition in `M`.** For
 `ψ : M ⟶ M'` it carries the degree-zero global hypercohomology of `RSheafHom(L, ψ)` to
@@ -129,7 +129,7 @@ theorem derivedSheafHomGlobalSectionsEquiv_naturality_target
           ((derivedModuleGlobalSections (ringedSite Rc)).map
             (((derivedSheafHom Rc).obj (op L)).map ψ)) ξ) =
       derivedSheafHomGlobalSectionsEquiv Rc L M ξ ≫ ψ :=
-  RingedSite.derivedSheafHomGlobalSectionsEquiv_naturality_target (ringedSite Rc) L ψ ξ
+  AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv_naturality_target (ringedSite Rc) L ψ ξ
 
 /-- **Stacks 08I1: the induced map `H⁰(X, M ⊗^L_{O_X} L^∨) ⟶ Hom_{D(O_X)}(L, M)` is functorial
 in `M`.** For `m : M ⟶ M'` the degree-zero global hypercohomology of `m ⊗ 1` carries the induced
@@ -150,7 +150,7 @@ theorem derivedTensorDualGlobalSectionsMap_naturality
           ((derivedModuleGlobalSections (ringedSite Rc)).map
             (((derivedTensor Rc).map m).app (derivedDual Rc L))) z) =
       derivedTensorDualGlobalSectionsMap Rc L M z ≫ m :=
-  RingedSite.derivedTensorDualGlobalSectionsMap_naturality (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.derivedTensorDualGlobalSectionsMap_naturality (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) L m z
 
 /-- Functoriality in `M` of the induced map of Stacks 08I1, in the `derivedTensorMap` spelling of

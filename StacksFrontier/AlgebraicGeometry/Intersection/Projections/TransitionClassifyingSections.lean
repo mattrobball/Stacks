@@ -132,9 +132,10 @@ found on it even though its carrier is the same type.
 * [Stacks Project, Tag 01M0](https://stacks.math.columbia.edu/tag/01M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.ProjectiveSpaceGeneratingSections (baseRingHom globalSectionsModule)
 open Stacks.SheafOfModules Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -546,10 +547,10 @@ public theorem ringGerm_transitionCoeff_sub_scalarTop_mem
       (closedSubschemeOfToSpec k V Y hYc) ≫ closedSubschemeOfToSpec k V X hXc = 𝟙 _)
     (c : k) (u u' w : V) (h : V →ₗ[k] V) (a : Spec (CommRingCat.of k))
     (φ : Module.Dual k (V →ₗ[k] V)) (p q : Fin (Module.finrank k V)) :
-    ringGerm (transitionSource k V X Y hXc hYc).toRingedSpace
+    TensorStalkRingedSpace.ringGerm (transitionSource k V X Y hXc hYc).toRingedSpace
           ((transitionSourcePoint k V X Y hXc hYc b pt c u u' w h).base a) ⊤
           (Opens.mem_top _) (transitionCoeff k V X Y hXc hYc b φ p q) -
-        ringGerm (transitionSource k V X Y hXc hYc).toRingedSpace
+        TensorStalkRingedSpace.ringGerm (transitionSource k V X Y hXc hYc).toRingedSpace
           ((transitionSourcePoint k V X Y hXc hYc b pt c u u' w h).base a) ⊤
           (Opens.mem_top _)
           (scalarTop k (transitionSourceToSpec k V X Y hXc hYc)
@@ -584,9 +585,9 @@ is the shape `AlgebraicGeometry.ProjectiveSpaceOfModule.grpGerm_sum_smul_sub_smu
 public theorem grpGerm_transitionSections_sub_sum_smul_mem
     (t : transitionSource k V X Y hXc hYc) (φ : Module.Dual k (V →ₗ[k] V))
     (D : Fin (Module.finrank k V) × Fin (Module.finrank k V) → k)
-    (hD : ∀ pq, ringGerm (transitionSource k V X Y hXc hYc).toRingedSpace t ⊤
+    (hD : ∀ pq, TensorStalkRingedSpace.ringGerm (transitionSource k V X Y hXc hYc).toRingedSpace t ⊤
           (Opens.mem_top _) (transitionCoeff k V X Y hXc hYc b φ pq.1 pq.2) -
-        ringGerm (transitionSource k V X Y hXc hYc).toRingedSpace t ⊤ (Opens.mem_top _)
+        TensorStalkRingedSpace.ringGerm (transitionSource k V X Y hXc hYc).toRingedSpace t ⊤ (Opens.mem_top _)
           (scalarTop k (transitionSourceToSpec k V X Y hXc hYc) (D pq)) ∈
       IsLocalRing.maximalIdeal
         (ringStalk (transitionSource k V X Y hXc hYc).toRingedSpace t)) :
@@ -673,9 +674,9 @@ public theorem grpGerm_transitionSections_sub_smul_mem
     (a₀ : V) (ha₀ : f a₀ ≠ 0) (b₀ : V) (hb₀ : f' b₀ ≠ 0)
     (φ : Module.Dual k (V →ₗ[k] V))
     (D : Fin (Module.finrank k V) × Fin (Module.finrank k V) → k)
-    (hD : ∀ pq, ringGerm (transitionSource k V X Y hXc hYc).toRingedSpace t ⊤
+    (hD : ∀ pq, TensorStalkRingedSpace.ringGerm (transitionSource k V X Y hXc hYc).toRingedSpace t ⊤
           (Opens.mem_top _) (transitionCoeff k V X Y hXc hYc b φ pq.1 pq.2) -
-        ringGerm (transitionSource k V X Y hXc hYc).toRingedSpace t ⊤ (Opens.mem_top _)
+        TensorStalkRingedSpace.ringGerm (transitionSource k V X Y hXc hYc).toRingedSpace t ⊤ (Opens.mem_top _)
           (scalarTop k (transitionSourceToSpec k V X Y hXc hYc) (D pq)) ∈
       IsLocalRing.maximalIdeal
         (ringStalk (transitionSource k V X Y hXc hYc).toRingedSpace t)) :
@@ -745,9 +746,9 @@ public theorem mem_nonvanishingOpen_transitionSections_iff
     (a₀ : V) (ha₀ : f a₀ ≠ 0) (b₀ : V) (hb₀ : f' b₀ ≠ 0)
     (φ : Module.Dual k (V →ₗ[k] V))
     (D : Fin (Module.finrank k V) × Fin (Module.finrank k V) → k)
-    (hD : ∀ pq, ringGerm (transitionSource k V X Y hXc hYc).toRingedSpace t ⊤
+    (hD : ∀ pq, TensorStalkRingedSpace.ringGerm (transitionSource k V X Y hXc hYc).toRingedSpace t ⊤
           (Opens.mem_top _) (transitionCoeff k V X Y hXc hYc b φ pq.1 pq.2) -
-        ringGerm (transitionSource k V X Y hXc hYc).toRingedSpace t ⊤ (Opens.mem_top _)
+        TensorStalkRingedSpace.ringGerm (transitionSource k V X Y hXc hYc).toRingedSpace t ⊤ (Opens.mem_top _)
           (scalarTop k (transitionSourceToSpec k V X Y hXc hYc) (D pq)) ∈
       IsLocalRing.maximalIdeal
         (ringStalk (transitionSource k V X Y hXc hYc).toRingedSpace t)) :
@@ -860,3 +861,4 @@ end Values
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

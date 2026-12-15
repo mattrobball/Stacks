@@ -67,6 +67,7 @@ intersection over `k` is of finite type over `k` (`IsGlobalCompleteIntersection.
 
 @[expose] public section
 
+namespace Stacks
 variable (k : Type*) [Field k]
 
 /-- A global complete intersection over `k` is of finite type over `k`. -/
@@ -354,3 +355,4 @@ theorem isLocalCompleteIntersection_localization
         (Localization.Away ((algebraMap S (Localization.Away gi)) g))
         (Localization.Away ((algebraMap S (Localization.Away g)) gi))).restrictScalars k
     exact gci_transport k iso hB
+end Stacks

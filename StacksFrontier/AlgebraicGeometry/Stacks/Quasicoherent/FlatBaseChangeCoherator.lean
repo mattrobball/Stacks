@@ -45,16 +45,18 @@ needs only the containment `QCoh(𝒪_𝒳) ⊆ LQCoh^fbc(𝒪_𝒳)`:
 * [Stacks Project, Tag 0GQG](https://stacks.math.columbia.edu/tag/0GQG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- The inclusion `i : QCoh(𝒪_𝒳) ⥤ LQCoh^fbc(𝒪_𝒳)` of **Stacks 0778**. -/
 abbrev quasicoherentToLqcohFbc :
@@ -96,3 +98,4 @@ def lqcohFbcCoheratorAdjunctionAndCompIso :
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

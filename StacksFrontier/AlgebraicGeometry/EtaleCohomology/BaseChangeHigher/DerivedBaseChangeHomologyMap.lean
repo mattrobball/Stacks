@@ -70,8 +70,8 @@ identification of the source.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -226,7 +226,7 @@ def smallEtaleDerivedPullbackAbPlusComp' (v : X₂ ⟶ X₀) (hv : v = v₂ ≫ 
     (smallEtalePullbackAb v₁).rightDerivedFunctorPlus ⋙
         (smallEtalePullbackAb v₂).rightDerivedFunctorPlus ≅
       (smallEtalePullbackAb v).rightDerivedFunctorPlus :=
-  Functor.rightDerivedFunctorPlusCompIsoOfExact (smallEtalePullbackAb v₁)
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact (smallEtalePullbackAb v₁)
     (smallEtalePullbackAb v₂) (smallEtalePullbackAb v) (smallEtalePullbackAbComp' v₂ v₁ v hv)
 
 /-- **The pasting law for the underived base change map with the composite legs named**:

@@ -9,6 +9,7 @@ public import StacksFrontier.CategoryTheory.Adjunction.CounitTransport
 public import StacksFrontier.Homology.Tor.DerivedChangeOfRings
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -85,11 +86,12 @@ dualizing-complex statements about `D(R)` and `D(𝒪_X)` have content.
 * [The Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe uR uA uM wR wA
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 /-- **Stacks 0GMT.** Derived extension of scalars along a homomorphism of commutative rings is
 left adjoint to derived restriction of scalars. The extension functor may be any model equipped
@@ -144,7 +146,7 @@ public def derivedExtensionScalarsAdjunction
       W_R :=
     CochainComplex.DerivedTensor.KFlatDerived.isLeftDerivedFunctor_extension_postcomp.{uR, uA, uM}
       f F α S.mapDerivedCategory
-  exact (adj₀.mapHomologicalComplex (.up ℤ)).derived W_R W_A comparison β
+  exact ((CategoryTheory.Adjunction.mapHomologicalComplex adj₀ (.up ℤ))).derived W_R W_A comparison β
 
 /-- The counit of `derivedExtensionScalarsAdjunction` at a localized complex
 `DerivedCategory.Q.obj X` is the degreewise counit `A ⊗_R X ⟶ X` of the extension–restriction
@@ -182,8 +184,8 @@ public theorem derivedExtensionScalarsAdjunction_counit_app
       comparison.app (((ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj X) ≫
         DerivedCategory.Q.map
-          (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).counit.app X) := by
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+            (ComplexShape.up ℤ))).counit.app X) := by
   let adj₀ := ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f
   have := adj₀.left_adjoint_additive
   intro F comparison hF X
@@ -197,7 +199,7 @@ public theorem derivedExtensionScalarsAdjunction_counit_app
     Functor.isRightDerivedFunctor_of_inverts W_A _
       ((Functor.associator _ _ _).symm ≪≫
         Functor.isoWhiskerRight S.mapDerivedCategoryFactors F)
-  exact (adj₀.mapHomologicalComplex (.up ℤ)).derivedε_fac_app W_A comparison β X
+  exact ((CategoryTheory.Adjunction.mapHomologicalComplex adj₀ (.up ℤ))).derivedε_fac_app W_A comparison β X
 
 /-- `derivedExtensionScalarsAdjunction_counit_app` solved for the counit: at a localized complex
 `DerivedCategory.Q.obj X`, the counit of `derivedExtensionScalarsAdjunction` is the degreewise
@@ -234,8 +236,8 @@ public theorem derivedExtensionScalarsAdjunction_counit_app_eq
         comparison.app (((ModuleCat.restrictScalars.{max uR uA uM, uR, uA}
             f).mapHomologicalComplex (ComplexShape.up ℤ)).obj X) ≫
           DerivedCategory.Q.map
-            (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-              (ComplexShape.up ℤ)).counit.app X) := by
+            (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+              (ComplexShape.up ℤ))).counit.app X) := by
   intro F comparison hF X
   rw [← derivedExtensionScalarsAdjunction_counit_app.{uR, uA, uM} f F comparison X,
     ← Category.assoc, ← F.map_comp, Iso.hom_inv_id_app, F.map_id, Category.id_comp]
@@ -280,8 +282,8 @@ public theorem derivedExtensionScalarsAdjunction_counit_app_eq_of_iso
             comparison.app (((ModuleCat.restrictScalars.{max uR uA uM, uR, uA}
                 f).mapHomologicalComplex (ComplexShape.up ℤ)).obj X) ≫
               DerivedCategory.Q.map
-                (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-                  (ComplexShape.up ℤ)).counit.app X)) ≫
+                (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+                  (ComplexShape.up ℤ))).counit.app X)) ≫
           e.inv := by
   intro F comparison hF N X e
   rw [Stacks.Adjunction.counit_app_of_iso
@@ -328,8 +330,8 @@ public theorem derivedExtensionScalarsAdjunction_unit_app
         (ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapDerivedCategory.map
           (comparison.app X) =
       DerivedCategory.Q.map
-          (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app X) ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+            (ComplexShape.up ℤ))).unit.app X) ≫
         (ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapDerivedCategoryFactors.inv.app
           (((ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj X) := by
@@ -347,7 +349,7 @@ public theorem derivedExtensionScalarsAdjunction_unit_app
       W_R :=
     CochainComplex.DerivedTensor.KFlatDerived.isLeftDerivedFunctor_extension_postcomp.{uR, uA, uM}
       f F α S.mapDerivedCategory
-  exact (adj₀.mapHomologicalComplex (.up ℤ)).derivedη_fac_app W_R comparison β X
+  exact ((CategoryTheory.Adjunction.mapHomologicalComplex adj₀ (.up ℤ))).derivedη_fac_app W_R comparison β X
 
 /-- `derivedExtensionScalarsAdjunction_unit_app` solved for the unit, wherever the comparison is
 invertible at the complex: the unit of `derivedExtensionScalarsAdjunction` at
@@ -384,8 +386,8 @@ public theorem derivedExtensionScalarsAdjunction_unit_app_eq
     (derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app
         (DerivedCategory.Q.obj X) =
       DerivedCategory.Q.map
-          (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app X) ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+            (ComplexShape.up ℤ))).unit.app X) ≫
         (ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapDerivedCategoryFactors.inv.app
             (((ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj X) ≫
@@ -464,8 +466,8 @@ public theorem derivedExtensionScalarsAdjunction_unit_app_eq_of_kFlat
     (derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app
         (DerivedCategory.Q.obj X) =
       DerivedCategory.Q.map
-          (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app X) ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+            (ComplexShape.up ℤ))).unit.app X) ≫
         (ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapDerivedCategoryFactors.inv.app
             (((ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj X) ≫
@@ -480,3 +482,4 @@ public theorem derivedExtensionScalarsAdjunction_unit_app_eq_of_kFlat
 end CochainComplex.DerivedExtensionScalars
 
 end
+end Stacks

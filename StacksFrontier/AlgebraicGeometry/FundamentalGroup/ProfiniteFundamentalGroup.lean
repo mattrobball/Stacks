@@ -37,20 +37,22 @@ topological-group structure is the instance
 * [Stacks Project, Tag 0BMR](https://stacks.math.columbia.edu/tag/0BMR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 03VF, part (2).** With its canonical topology the étale fundamental
 group of a connected scheme at a geometric point is a profinite group: it is a topological group
 by `AlgebraicGeometry.etaleFundamentalGroupIsTopologicalGroup`, and its underlying space is
 compact, Hausdorff and totally disconnected. -/
 @[stacks 03VF "part (2)"]
-theorem isProfiniteTop_etaleFundamentalGroup (X : Scheme.{u}) [ConnectedSpace X]
+theorem isProfiniteTop_etaleFundamentalGroup (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (x : GeometricPoint X) :
     Stacks.Chapter05.Tag_0BR1.IsProfiniteTop (EtaleFundamentalGroup X x) :=
   ⟨compactSpace_etaleFundamentalGroup X x, t2Space_etaleFundamentalGroup X x,
@@ -59,3 +61,4 @@ theorem isProfiniteTop_etaleFundamentalGroup (X : Scheme.{u}) [ConnectedSpace X]
 end AlgebraicGeometry
 
 end
+end Stacks

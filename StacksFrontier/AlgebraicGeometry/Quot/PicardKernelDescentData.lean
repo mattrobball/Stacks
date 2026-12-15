@@ -55,15 +55,17 @@ is checked on an étale scheme atlas of `Z`.
 * [Stacks Project, Tag 04W3](https://stacks.math.columbia.edu/tag/04W3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 open QuasiCoherentDescent
 
@@ -71,7 +73,7 @@ open QuasiCoherentDescent
 
 /-- An isomorphism `A ≅ B` with prescribed image under a functor that is bijective on the four
 hom sets between `A` and `B`. -/
-def _root_.CategoryTheory.Functor.isoOfMapBijective {C D : Type*} [Category C] [Category D]
+def _root_.Stacks.CategoryTheory.Functor.isoOfMapBijective {C D : Type*} [Category C] [Category D]
     (F : C ⥤ D) {A B : C}
     (hAB : Function.Bijective (fun φ : A ⟶ B ↦ F.map φ))
     (hBA : Function.Bijective (fun φ : B ⟶ A ↦ F.map φ))
@@ -89,17 +91,17 @@ def _root_.CategoryTheory.Functor.isoOfMapBijective {C D : Type*} [Category C] [
       CategoryTheory.Functor.map_id])
 
 /-- The image under `F` of the isomorphism `F.isoOfMapBijective … σ` is `σ`. -/
-theorem _root_.CategoryTheory.Functor.mapIso_isoOfMapBijective {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Functor.mapIso_isoOfMapBijective {C D : Type*} [Category C]
     [Category D] (F : C ⥤ D) {A B : C}
     (hAB : Function.Bijective (fun φ : A ⟶ B ↦ F.map φ))
     (hBA : Function.Bijective (fun φ : B ⟶ A ↦ F.map φ))
     (hAA : Function.Injective (fun φ : A ⟶ A ↦ F.map φ))
     (hBB : Function.Injective (fun φ : B ⟶ B ↦ F.map φ)) (σ : F.obj A ≅ F.obj B) :
-    F.mapIso (F.isoOfMapBijective hAB hBA hAA hBB σ) = σ :=
+    F.mapIso ((CategoryTheory.Functor.isoOfMapBijective F hAB hBA hAA hBB σ)) = σ :=
   Iso.ext (Function.surjInv_eq hAB.2 σ.hom)
 
 /-- Two isomorphisms that agree after conjugation by isomorphisms agree. -/
-theorem _root_.CategoryTheory.Iso.eq_of_conj {C : Type*} [Category C] {X Y X' Y' : C}
+theorem _root_.Stacks.CategoryTheory.Iso.eq_of_conj {C : Type*} [Category C] {X Y X' Y' : C}
     (a : X ≅ X') (b : Y ≅ Y') {e e' : X' ≅ Y'} (h : a ≪≫ e ≪≫ b.symm = a ≪≫ e' ≪≫ b.symm) :
     e = e' := by
   ext
@@ -127,7 +129,7 @@ theorem bijective_modulePullback_map_comp_iso {W A A' : AlgebraicSpaces B S hS} 
       Function.Bijective (fun φ : P ⟶ N ↦ (modulePullback B S hS q).map φ))
     (P N : Modules.{u, u} B S hS A'.obj A'.property) (hN : IsInvertibleModule A' N) :
     Function.Bijective (fun φ : P ⟶ N ↦ (modulePullback B S hS (q ≫ e.hom)).map φ) := by
-  refine Functor.bijective_map_of_natIso (modulePullbackCompIso B S hS q e.hom) ?_
+  refine CategoryTheory.Functor.bijective_map_of_natIso (modulePullbackCompIso B S hS q e.hom) ?_
   exact (hq _ _ (modulePullbackInvertible e.hom N hN)).comp
     ((modulePullbackEquivalenceOfIso e).fullyFaithfulFunctor.map_bijective P N)
 
@@ -230,9 +232,9 @@ theorem modulePullback_bcFst_map_injective_of_atlas (h : s.StructureSheafMapIso)
     (hφψ : (modulePullback B S hS (bcFst z)).map φ = (modulePullback B S hS (bcFst z)).map ψ)
     {U' : s.SchemesOver} (g' : U' ⟶ T) (a₀ : yoneda.obj U'.left ⟶ Z.obj)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a₀)
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a₀)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a₀)
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a₀)
     (ha : (schemeSpaceFunctor B S hS).map g'.left =
       (ObjectProperty.homMk a₀ : (schemeSpaceFunctor B S hS).obj U'.left ⟶ Z) ≫ z) :
     φ = ψ := by
@@ -333,7 +335,7 @@ theorem pairTestFst_comp (i j : t.I) : t.pairTestFst i j ≫ t.g i = t.pairTestS
     exact pullback.condition)
 
 /-- The overlap of the represented spaces is represented by the overlap test scheme. -/
-def pairIso (i j : t.I) : s.baseSpaceAt (t.pairTest i j) ≅ pair B S hS t.Y t.fY i j :=
+def pairIso (i j : t.I) : s.baseSpaceAt (t.pairTest i j) ≅ QuasiCoherentDescent.pair B S hS t.Y t.fY i j :=
   (HomSituation.isPullback_schemeSpaceFunctor (t.g i).left (t.g j).left).isoIsPullback _ _
     (AlgebraicSpaces.isPullback_fiberProduct B S hS (t.fY i) (t.fY j))
 
@@ -395,8 +397,8 @@ theorem bijective_baseChangeInclusion_pairTest (h : s.StructureSheafMapIso) (i j
 /-- **The inverse image along `X_{U i ×_T U j} ⟶ U i ×_T U j` is bijective on morphisms into
 invertible modules**, under the hypothesis of Stacks 0D27. -/
 theorem bijective_pairG (h : s.StructureSheafMapIso) (i j : t.I)
-    (P N : Modules.{u, u} B S hS (pair B S hS t.Y t.fY i j).obj (pair B S hS t.Y t.fY i j).property)
-    (hN : IsInvertibleModule (pair B S hS t.Y t.fY i j) N) :
+    (P N : Modules.{u, u} B S hS (QuasiCoherentDescent.pair B S hS t.Y t.fY i j).obj (QuasiCoherentDescent.pair B S hS t.Y t.fY i j).property)
+    (hN : IsInvertibleModule (QuasiCoherentDescent.pair B S hS t.Y t.fY i j) N) :
     Function.Bijective (fun φ : P ⟶ N ↦ (modulePullback B S hS
       (baseChangeInclusion s.f (t.pairTest i j) ≫ (t.pairIso i j).hom)).map φ) :=
   bijective_modulePullback_map_comp_iso (baseChangeInclusion s.f (t.pairTest i j))
@@ -426,10 +428,10 @@ def ρ {Z : AlgebraicSpaces B S hS} {i j : t.I} (ai : Z ⟶ t.Y' i) (aj : Z ⟶ 
 theorem modulePullback_mapIso_ρ {Z Z' : AlgebraicSpaces B S hS} {i j : t.I} (ai : Z ⟶ t.Y' i)
     (aj : Z ⟶ t.Y' j) (hk : ai ≫ t.f' i = aj ≫ t.f' j) (r : Z' ⟶ Z) :
     (modulePullback B S hS r).mapIso (t.ρ ai aj hk) =
-      (pullbackComparison B S hS r ai (r ≫ ai) rfl _).symm ≪≫
+      (QuasiCoherentDescent.pullbackComparison B S hS r ai (r ≫ ai) rfl _).symm ≪≫
         t.ρ (r ≫ ai) (r ≫ aj) ((Category.assoc _ _ _).trans
           ((congrArg (r ≫ ·) hk).trans (Category.assoc _ _ _).symm)) ≪≫
-        pullbackComparison B S hS r aj (r ≫ aj) rfl _ := by
+        QuasiCoherentDescent.pullbackComparison B S hS r aj (r ≫ aj) rfl _ := by
   simp only [ρ, Functor.mapIso_trans, Functor.mapIso_symm]
   rw [modulePullback_mapIso_mapIso B S hS r ai (r ≫ ai) rfl (t.β i),
     modulePullback_mapIso_mapIso B S hS r aj (r ≫ aj) rfl (t.β j),
@@ -461,23 +463,23 @@ def σ (i j : t.I) :
         ((modulePullback B S hS (pairFst B S hS t.Y t.fY i j)).obj (structureModule (t.Y i))) ≅
       (modulePullback B S hS (baseChangeInclusion s.f (t.pairTest i j) ≫ (t.pairIso i j).hom)).obj
         ((modulePullback B S hS (pairSnd B S hS t.Y t.fY i j)).obj (structureModule (t.Y j))) :=
-  (pullbackComparison B S hS _ (pairFst B S hS t.Y t.fY i j) _ rfl _).symm ≪≫
-    pullbackComparison B S hS (t.pairXFst i j) (t.hh i) _ (t.pairG_fst i j).symm _ ≪≫
+  (QuasiCoherentDescent.pullbackComparison B S hS _ (pairFst B S hS t.Y t.fY i j) _ rfl _).symm ≪≫
+    QuasiCoherentDescent.pullbackComparison B S hS (t.pairXFst i j) (t.hh i) _ (t.pairG_fst i j).symm _ ≪≫
     t.ρ (t.pairXFst i j) (t.pairXSnd i j) (t.pairXFst_comp i j) ≪≫
-    (pullbackComparison B S hS (t.pairXSnd i j) (t.hh j) _ (t.pairG_snd i j).symm _).symm ≪≫
-    pullbackComparison B S hS _ (pairSnd B S hS t.Y t.fY i j) _ rfl _
+    (QuasiCoherentDescent.pullbackComparison B S hS (t.pairXSnd i j) (t.hh j) _ (t.pairG_snd i j).symm _).symm ≪≫
+    QuasiCoherentDescent.pullbackComparison B S hS _ (pairSnd B S hS t.Y t.fY i j) _ rfl _
 
 /-- The inverse image of the structure sheaf of `U i` along the first projection of the overlap
 is invertible. -/
 theorem isInvertibleModule_pairFst (i j : t.I) :
-    IsInvertibleModule (pair B S hS t.Y t.fY i j)
+    IsInvertibleModule (QuasiCoherentDescent.pair B S hS t.Y t.fY i j)
       ((modulePullback B S hS (pairFst B S hS t.Y t.fY i j)).obj (structureModule (t.Y i))) :=
   modulePullbackInvertible _ _ (isInvertibleModule_structureModule _)
 
 /-- The inverse image of the structure sheaf of `U j` along the second projection of the overlap
 is invertible. -/
 theorem isInvertibleModule_pairSnd (i j : t.I) :
-    IsInvertibleModule (pair B S hS t.Y t.fY i j)
+    IsInvertibleModule (QuasiCoherentDescent.pair B S hS t.Y t.fY i j)
       ((modulePullback B S hS (pairSnd B S hS t.Y t.fY i j)).obj (structureModule (t.Y j))) :=
   modulePullbackInvertible _ _ (isInvertibleModule_structureModule _)
 
@@ -487,8 +489,8 @@ image to the base change of the overlap is the ratio of the two trivializations.
 def τ (h : s.StructureSheafMapIso) (i j : t.I) :
     (modulePullback B S hS (pairFst B S hS t.Y t.fY i j)).obj (structureModule (t.Y i)) ≅
       (modulePullback B S hS (pairSnd B S hS t.Y t.fY i j)).obj (structureModule (t.Y j)) :=
-  (modulePullback B S hS
-      (baseChangeInclusion s.f (t.pairTest i j) ≫ (t.pairIso i j).hom)).isoOfMapBijective
+  (CategoryTheory.Functor.isoOfMapBijective (modulePullback B S hS
+      (baseChangeInclusion s.f (t.pairTest i j) ≫ (t.pairIso i j).hom)))
     (t.bijective_pairG h i j _ _ (t.isInvertibleModule_pairSnd i j))
     (t.bijective_pairG h i j _ _ (t.isInvertibleModule_pairFst i j))
     (t.bijective_pairG h i j _ _ (t.isInvertibleModule_pairFst i j)).1
@@ -500,7 +502,7 @@ theorem mapIso_τ (h : s.StructureSheafMapIso) (i j : t.I) :
     (modulePullback B S hS
         (baseChangeInclusion s.f (t.pairTest i j) ≫ (t.pairIso i j).hom)).mapIso (t.τ h i j) =
       t.σ i j :=
-  Functor.mapIso_isoOfMapBijective _ _ _ _ _ _
+  CategoryTheory.Functor.mapIso_isoOfMapBijective _ _ _ _ _ _
 
 /-! ### Reading the transition isomorphisms on a test space -/
 
@@ -518,9 +520,9 @@ theorem transitionOn_τ_pairX (h : s.StructureSheafMapIso) (i j : t.I) :
         ((baseChangeInclusion s.f (t.pairTest i j) ≫ (t.pairIso i j).hom) ≫
           pairSnd B S hS t.Y t.fY i j)
         rfl rfl =
-      pullbackComparison B S hS (t.pairXFst i j) (t.hh i) _ (t.pairG_fst i j).symm _ ≪≫
+      QuasiCoherentDescent.pullbackComparison B S hS (t.pairXFst i j) (t.hh i) _ (t.pairG_fst i j).symm _ ≪≫
         t.ρ (t.pairXFst i j) (t.pairXSnd i j) (t.pairXFst_comp i j) ≪≫
-        (pullbackComparison B S hS (t.pairXSnd i j) (t.hh j) _ (t.pairG_snd i j).symm _).symm := by
+        (QuasiCoherentDescent.pullbackComparison B S hS (t.pairXSnd i j) (t.hh j) _ (t.pairG_snd i j).symm _).symm := by
   rw [transitionOn, mapIso_τ, σ]
   simp only [Iso.trans_assoc, Iso.self_symm_id_assoc, Iso.self_symm_id, Iso.trans_refl]
 
@@ -535,12 +537,12 @@ theorem transitionOn_τ_comp (h : s.StructureSheafMapIso) {Z : AlgebraicSpaces B
         (r ≫ ((baseChangeInclusion s.f (t.pairTest i j) ≫ (t.pairIso i j).hom) ≫
           pairSnd B S hS t.Y t.fY i j))
         (Category.assoc _ _ _) (Category.assoc _ _ _) =
-      pullbackComparison B S hS (r ≫ t.pairXFst i j) (t.hh i) _
+      QuasiCoherentDescent.pullbackComparison B S hS (r ≫ t.pairXFst i j) (t.hh i) _
           (by rw [Category.assoc, ← t.pairG_fst i j]) _ ≪≫
         t.ρ (r ≫ t.pairXFst i j) (r ≫ t.pairXSnd i j)
           ((Category.assoc _ _ _).trans
             ((congrArg (r ≫ ·) (t.pairXFst_comp i j)).trans (Category.assoc _ _ _).symm)) ≪≫
-        (pullbackComparison B S hS (r ≫ t.pairXSnd i j) (t.hh j) _
+        (QuasiCoherentDescent.pullbackComparison B S hS (r ≫ t.pairXSnd i j) (t.hh j) _
           (by rw [Category.assoc, ← t.pairG_snd i j]) _).symm := by
   have hc := transitionOn_comp B S hS t.Y t.fY t.O (t.τ h) r i j
     (baseChangeInclusion s.f (t.pairTest i j) ≫ (t.pairIso i j).hom)
@@ -559,7 +561,7 @@ theorem transitionOn_τ_comp (h : s.StructureSheafMapIso) {Z : AlgebraicSpaces B
   simp only [Iso.trans_symm, Iso.symm_symm_eq, Iso.trans_assoc, Iso.self_symm_id_assoc] at hc
   rw [pullbackComparison_rfl, pullbackComparison_rfl] at hc
   simp only [Iso.symm_symm_eq] at hc
-  apply Iso.eq_of_conj ((modulePullbackCompIso B S hS r
+  apply CategoryTheory.Iso.eq_of_conj ((modulePullbackCompIso B S hS r
       ((baseChangeInclusion s.f (t.pairTest i j) ≫ (t.pairIso i j).hom) ≫
         pairFst B S hS t.Y t.fY i j)).app (t.O i))
     ((modulePullbackCompIso B S hS r
@@ -587,7 +589,7 @@ theorem pairIso_inv_snd (i j : t.I) :
 /-- A morphism to the overlap of the represented spaces, together with lifts of its two legs to
 the base changes over a common morphism to `X_T`, lifts to the base change of the overlap. -/
 theorem exists_lift_pairX {Z : AlgebraicSpaces B S hS} {i j : t.I} (ai : Z ⟶ t.Y' i)
-    (aj : Z ⟶ t.Y' j) (hk : ai ≫ t.f' i = aj ≫ t.f' j) (v : Z ⟶ pair B S hS t.Y t.fY i j)
+    (aj : Z ⟶ t.Y' j) (hk : ai ≫ t.f' i = aj ≫ t.f' j) (v : Z ⟶ QuasiCoherentDescent.pair B S hS t.Y t.fY i j)
     (hai : ai ≫ t.hh i = v ≫ pairFst B S hS t.Y t.fY i j)
     (haj : aj ≫ t.hh j = v ≫ pairSnd B S hS t.Y t.fY i j) :
     ∃ r : Z ⟶ t.pairX i j, r ≫ t.pairXFst i j = ai ∧ r ≫ t.pairXSnd i j = aj ∧
@@ -619,12 +621,12 @@ base changes over a common morphism to `X_T` is the ratio of the two trivializat
 there. -/
 theorem transitionOn_τ (h : s.StructureSheafMapIso) {Z : AlgebraicSpaces B S hS} {i j : t.I}
     (ai : Z ⟶ t.Y' i) (aj : Z ⟶ t.Y' j) (hk : ai ≫ t.f' i = aj ≫ t.f' j)
-    (v : Z ⟶ pair B S hS t.Y t.fY i j) (vi : Z ⟶ t.Y i) (vj : Z ⟶ t.Y j)
+    (v : Z ⟶ QuasiCoherentDescent.pair B S hS t.Y t.fY i j) (vi : Z ⟶ t.Y i) (vj : Z ⟶ t.Y j)
     (hvi : v ≫ pairFst B S hS t.Y t.fY i j = vi) (hvj : v ≫ pairSnd B S hS t.Y t.fY i j = vj)
     (hai : ai ≫ t.hh i = vi) (haj : aj ≫ t.hh j = vj) :
     transitionOn B S hS t.Y t.fY t.O (t.τ h) i j v vi vj hvi hvj =
-      pullbackComparison B S hS ai (t.hh i) vi hai _ ≪≫ t.ρ ai aj hk ≪≫
-        (pullbackComparison B S hS aj (t.hh j) vj haj _).symm := by
+      QuasiCoherentDescent.pullbackComparison B S hS ai (t.hh i) vi hai _ ≪≫ t.ρ ai aj hk ≪≫
+        (QuasiCoherentDescent.pullbackComparison B S hS aj (t.hh j) vj haj _).symm := by
   obtain ⟨r, hr₁, hr₂, hr⟩ := t.exists_lift_pairX ai aj hk v (hai.trans hvi.symm)
     (haj.trans hvj.symm)
   subst hr₁ hr₂ hr
@@ -640,8 +642,8 @@ module, so the cocycle condition holds there; and that pullback is faithful on m
 invertible modules. -/
 theorem τ_cocycle (h : s.StructureSheafMapIso) (i j k : t.I) (Z : AlgebraicSpaces B S hS)
     (vi : Z ⟶ t.Y i) (vj : Z ⟶ t.Y j) (vk : Z ⟶ t.Y k)
-    (vij : Z ⟶ pair B S hS t.Y t.fY i j) (vjk : Z ⟶ pair B S hS t.Y t.fY j k)
-    (vik : Z ⟶ pair B S hS t.Y t.fY i k)
+    (vij : Z ⟶ QuasiCoherentDescent.pair B S hS t.Y t.fY i j) (vjk : Z ⟶ QuasiCoherentDescent.pair B S hS t.Y t.fY j k)
+    (vik : Z ⟶ QuasiCoherentDescent.pair B S hS t.Y t.fY i k)
     (hij₀ : vij ≫ pairFst B S hS t.Y t.fY i j = vi)
     (hij₁ : vij ≫ pairSnd B S hS t.Y t.fY i j = vj)
     (hjk₀ : vjk ≫ pairFst B S hS t.Y t.fY j k = vj)
@@ -698,3 +700,4 @@ end PicardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

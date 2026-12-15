@@ -32,15 +32,17 @@ in the site.
 * [Stacks Project, Tag 07SD](https://stacks.math.columbia.edu/tag/07SD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {Y : AlgebraicSpaces B S hS}
 
 section Convention
 
@@ -79,7 +81,7 @@ def stageFibreProductDiagramIso (i : J) {Z : BigFppfOver B S hS} (gz : Z ⟶ (Dy
 /-- The diagram of fibre products of presheaves `T_j ×_{T_i} Z`. -/
 def stageFibreProductPresheafDiagram (i : J) {Z : BigFppfOver B S hS}
     (gz : Z ⟶ (Dy.obj i).left) : Over i ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u where
-  obj j := pullback (yoneda.map (Dy.map j.hom).left) (yoneda.map gz)
+  obj j := Limits.pullback (yoneda.map (Dy.map j.hom).left) (yoneda.map gz)
   map {j j'} a := pullback.lift (pullback.fst _ _ ≫ yoneda.map (Dy.map a.left).left)
     (pullback.snd _ _) (by
       rw [Category.assoc, ← Functor.map_comp, ← CostructuredArrow.comp_left, ← Dy.map_comp,
@@ -137,7 +139,7 @@ theorem siteContainsBaseChangeLimits_yoneda :
   let cS := (CostructuredArrow.proj yoneda Y.obj ⋙ F).mapCone cy
   have hlim := isLimitPullbackCone E cS hc i (F.map gz)
   have e₄ : c.pt ≅ (pullbackCone E cS i (F.map gz)).pt := IsLimit.conePointsIsoOfNatIso hc' hlim e₃
-  change c.pt.size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size c.pt) < B.cutoff
   rw [Scheme.size_congr e₄]
   exact Scheme.size_pullback_lt _ _ cy.pt.left.left.property Z.obj.left.property
 
@@ -193,7 +195,7 @@ theorem isPullback_preimage_schemeBaseChangeMap {X : AlgebraicSpaces B S hS} (f 
     IsPullback (W.fromPreimage (schemeBaseChangeMap f g))
       ((W.preimage (schemeBaseChangeMap f g)).ι ≫ pullback.snd f.hom T'.hom)
       (W.ι ≫ pullback.snd f.hom T.hom) (yoneda.map g.left) :=
-  (Subfunctor.isPullback_preimage (schemeBaseChangeMap f g) W).paste_vert
+  (CategoryTheory.Subfunctor.isPullback_preimage (schemeBaseChangeMap f g) W).paste_vert
     (isPullback_schemeBaseChangeMap f g)
 
 end Transfer
@@ -204,7 +206,7 @@ variable {X : AlgebraicSpaces B S hS} (f : X ⟶ Y) {Λ : Type u} [PartialOrder 
     [IsDirected Λ (· ≤ ·)] [Nonempty Λ]
     (Dy : Λᵒᵖ ⥤ SchemesOverPresheaf B S hS Y) (cy : Cone Dy)
     (hc : IsLimit ((CostructuredArrow.proj yoneda Y.obj ⋙ BigFppfOver.toScheme B S hS).mapCone cy))
-    (hD : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (Dy.obj j).left))
+    (hD : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Dy.obj j).left))
 
 include hc hD in
 /-- **Properness at a stage (Stacks 08K1).** A closed subspace of `X_{T_l}` of finite presentation
@@ -221,7 +223,7 @@ theorem exists_isProper_preimage_stage (l : Λ)
   classical
   have hZ := BigFppfSite.contains_terminal B
   have : IsCofiltered Λᵒᵖ := inferInstance
-  have : IsConnected Λᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected Λᵒᵖ := IsCofiltered.isConnected _
   have hsite : IsLimit ((CostructuredArrow.proj yoneda Y.obj).mapCone cy) :=
     isLimitOfReflects (BigFppfOver.toScheme B S hS) hc
   have hyl : IsLimit (yoneda.mapCone ((CostructuredArrow.proj yoneda Y.obj).mapCone cy)) :=
@@ -233,7 +235,7 @@ theorem exists_isProper_preimage_stage (l : Λ)
     hyl.fac (limit.cone base) j
   have hlimIso : limit base ≅ yoneda.obj cy.pt.left :=
     (limit.isLimit base).conePointUniqueUpToIso hyl
-  have hyaff : ∀ (V : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+  have hyaff : ∀ (V : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       IsQuasiCompactSpace B S hS (yoneda.obj V) ∧
         IsAbsolutelyQuasiSeparated B S hS hZ (yoneda.obj V) := fun V hV =>
     ⟨isQuasiCompactSpace_yoneda_of_isAffine B S hS V hV,
@@ -250,9 +252,9 @@ theorem exists_isProper_preimage_stage (l : Λ)
     { base := base
       base_isAlgebraicSpace := fun i => isAlgebraicSpace_yoneda B S hS _
       transition_affine := fun {i j} a => by
-        have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+        have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((CostructuredArrow.proj yoneda Y.obj).obj (Dy.obj i))) := hD i
-        have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+        have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((CostructuredArrow.proj yoneda Y.obj).obj (Dy.obj j))) := hD j
         exact isAffineHom_of_presheaf
           ((presheaf_yoneda_map_iff B S hS
@@ -336,7 +338,7 @@ variable {X : AlgebraicSpaces B S hS} (f : X ⟶ Y) {Λ : Type u} [PartialOrder 
     [IsDirected Λ (· ≤ ·)] [Nonempty Λ]
     (Dy : Λᵒᵖ ⥤ SchemesOverPresheaf B S hS Y) (cy : Cone Dy)
     (hc : IsLimit ((CostructuredArrow.proj yoneda Y.obj ⋙ BigFppfOver.toScheme B S hS).mapCone cy))
-    (hD : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (Dy.obj j).left))
+    (hD : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Dy.obj j).left))
 
 /-- A base-change-stable property of the structure morphism of a subfunctor of a base change
 passes to its inverse image along a transition morphism. -/
@@ -396,3 +398,4 @@ end Families
 end AlgebraicGeometry.Space
 
 end
+end Stacks

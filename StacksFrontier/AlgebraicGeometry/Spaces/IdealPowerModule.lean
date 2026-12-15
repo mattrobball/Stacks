@@ -326,87 +326,87 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- Sheaves of ideals `I ⊆ 𝒪_F` on an algebraic space: submodules with local membership of the
 structure sheaf read as a module over itself. -/
-abbrev IdealSheaves :=
-  Stacks.Sites.IdealSubsheaf.{u, u + 1, u} (smallEtaleRingedSite B S hS F hF).O
+abbrev _root_.Stacks.AlgebraicGeometry.Space.IdealSheaves :=
+  Stacks.Sites.IdealSubsheaf.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O
 
 variable {B S hS F hF}
 
 /-- **The submodule `Iⁿ F` of an `𝒪_F`-module `F`**: the smallest submodule with local membership
 containing every product of a section of `Iⁿ` with a section of `F`. -/
-noncomputable def idealPowSubmodule (I : IdealSheaves B S hS F hF) (n : ℕ)
-    (M : Modules.{u, m} B S hS F hF) : M.Submodule :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.idealPowSubmodule (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (n : ℕ)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) : M.Submodule :=
   Stacks.Sites.idealPowSmul (M := M) I n ⊤
 
 /-- `Iⁿ F` is the product of the `n`-th power of `I` with all of `F`. -/
-theorem idealPowSubmodule_eq_idealPowSmul (I : IdealSheaves B S hS F hF) (n : ℕ)
-    (M : Modules.{u, m} B S hS F hF) :
-    idealPowSubmodule I n M = Stacks.Sites.idealPowSmul (M := M) I n ⊤ :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowSubmodule_eq_idealPowSmul (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (n : ℕ)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) :
+    Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n M = Stacks.Sites.idealPowSmul (M := M) I n ⊤ :=
   rfl
 
 /-- A product of a section of `Iⁿ` with a section of `F` is a section of `Iⁿ F`. -/
-theorem smul_mem_idealPowSubmodule (I : IdealSheaves B S hS F hF) {n : ℕ}
-    {M : Modules.{u, m} B S hS F hF} {X : (smallEtaleRingedSite B S hS F hF).Cᵒᵖ}
-    {a : ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj.obj X}
+theorem _root_.Stacks.AlgebraicGeometry.Space.smul_mem_idealPowSubmodule (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) {n : ℕ}
+    {M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF} {X : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).Cᵒᵖ}
+    {a : ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).obj.obj X}
     (ha : a ∈ (Stacks.Sites.idealPow I n).obj X) (z : M.val.obj X) :
-    a • z ∈ (idealPowSubmodule I n M).obj X :=
+    a • z ∈ (Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n M).obj X :=
   Stacks.Sites.smul_mem_idealPowSmul I ha (Stacks.SheafOfModules.mem_top_obj z)
 
 /-- A product of an `n`-fold product of sections of `I` with a section of `F` is a section of
 `Iⁿ F`. -/
-theorem smul_mem_idealPowSubmodule_of_mem_pow (I : IdealSheaves B S hS F hF) (n : ℕ)
-    {M : Modules.{u, m} B S hS F hF} {X : (smallEtaleRingedSite B S hS F hF).Cᵒᵖ}
-    {a : ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj.obj X}
+theorem _root_.Stacks.AlgebraicGeometry.Space.smul_mem_idealPowSubmodule_of_mem_pow (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (n : ℕ)
+    {M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF} {X : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).Cᵒᵖ}
+    {a : ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).obj.obj X}
     (ha : a ∈ Stacks.Sites.sectionIdeal I X ^ n) (z : M.val.obj X) :
-    a • z ∈ (idealPowSubmodule I n M).obj X :=
-  smul_mem_idealPowSubmodule I (Stacks.Sites.mem_idealPow_of_mem_pow I n ha) z
+    a • z ∈ (Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n M).obj X :=
+  Stacks.AlgebraicGeometry.Space.smul_mem_idealPowSubmodule I (Stacks.Sites.mem_idealPow_of_mem_pow I n ha) z
 
 /-- **The universal property of `Iⁿ F`.**  It is the smallest submodule with local membership
 containing every product of a section of `Iⁿ` with a section of `F`. -/
-theorem idealPowSubmodule_le (I : IdealSheaves B S hS F hF) (n : ℕ)
-    {M : Modules.{u, m} B S hS F hF} {P : M.Submodule}
-    (h : ∀ (X : (smallEtaleRingedSite B S hS F hF).Cᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowSubmodule_le (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (n : ℕ)
+    {M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF} {P : M.Submodule}
+    (h : ∀ (X : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).Cᵒᵖ)
       (a : ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O)).obj.obj X),
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).obj.obj X),
       a ∈ (Stacks.Sites.idealPow I n).obj X → ∀ z : M.val.obj X, a • z ∈ P.obj X) :
-    idealPowSubmodule I n M ≤ P :=
+    Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n M ≤ P :=
   Stacks.Sites.idealPowSmul_le (N := (⊤ : M.Submodule)) I n fun X a ha z _ => h X a ha z
 
 /-- `I⁰ F` is all of `F`. -/
 @[simp]
-theorem idealPowSubmodule_zero (I : IdealSheaves B S hS F hF)
-    (M : Modules.{u, m} B S hS F hF) : idealPowSubmodule I 0 M = ⊤ :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowSubmodule_zero (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) : Stacks.AlgebraicGeometry.Space.idealPowSubmodule I 0 M = ⊤ :=
   Stacks.Sites.idealPowSmul_zero I (⊤ : M.Submodule)
 
 /-- `I¹ F` is `I F`. -/
 @[simp]
-theorem idealPowSubmodule_one (I : IdealSheaves B S hS F hF)
-    (M : Modules.{u, m} B S hS F hF) :
-    idealPowSubmodule I 1 M = Stacks.Sites.idealSmul I ⊤ :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowSubmodule_one (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) :
+    Stacks.AlgebraicGeometry.Space.idealPowSubmodule I 1 M = Stacks.Sites.idealSmul I ⊤ :=
   Stacks.Sites.idealPowSmul_one I (⊤ : M.Submodule)
 
 /-- **`Iⁿ F` decreases as the exponent grows.** -/
-theorem idealPowSubmodule_antitone (I : IdealSheaves B S hS F hF)
-    (M : Modules.{u, m} B S hS F hF) {k n : ℕ} (h : k ≤ n) :
-    idealPowSubmodule I n M ≤ idealPowSubmodule I k M :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowSubmodule_antitone (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) {k n : ℕ} (h : k ≤ n) :
+    Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n M ≤ Stacks.AlgebraicGeometry.Space.idealPowSubmodule I k M :=
   Stacks.Sites.idealPowSmul_antitone I (⊤ : M.Submodule) h
 
 /-- **`Iⁿ⁺¹ F ⊆ Iⁿ F`.** -/
-theorem idealPowSubmodule_succ_le (I : IdealSheaves B S hS F hF) (n : ℕ)
-    (M : Modules.{u, m} B S hS F hF) :
-    idealPowSubmodule I (n + 1) M ≤ idealPowSubmodule I n M :=
-  idealPowSubmodule_antitone I M n.le_succ
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowSubmodule_succ_le (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (n : ℕ)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) :
+    Stacks.AlgebraicGeometry.Space.idealPowSubmodule I (n + 1) M ≤ Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n M :=
+  Stacks.AlgebraicGeometry.Space.idealPowSubmodule_antitone I M n.le_succ
 
 /-- **`Iⁿ F` is the smallest submodule with local membership whose sections over every étale
 chart `X` contain `I(X)ⁿ · F(X)`.** -/
-theorem idealPowSubmodule_le_iff (I : IdealSheaves B S hS F hF) (n : ℕ)
-    {M : Modules.{u, m} B S hS F hF} (P : M.Submodule) :
-    idealPowSubmodule I n M ≤ P ↔
-      ∀ X : (smallEtaleRingedSite B S hS F hF).Cᵒᵖ,
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowSubmodule_le_iff (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (n : ℕ)
+    {M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF} (P : M.Submodule) :
+    Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n M ≤ P ↔
+      ∀ X : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).Cᵒᵖ,
         Stacks.Sites.ringSectionIdeal I X ^ n • (⊤ : Submodule _ (M.val.obj X)) ≤ P.obj X := by
   refine (Stacks.Sites.idealPowSmul_le_iff I n (⊤ : M.Submodule) P).trans
     (forall_congr' fun X => ?_)
@@ -415,52 +415,52 @@ theorem idealPowSubmodule_le_iff (I : IdealSheaves B S hS F hF) (n : ℕ)
       fun _ => Stacks.SheafOfModules.mem_top_obj z⟩]
 
 /-- `Iⁿ F` is monotone in the sheaf of ideals. -/
-theorem idealPowSubmodule_mono_left {I I' : IdealSheaves B S hS F hF} (h : I ≤ I') (n : ℕ)
-    (M : Modules.{u, m} B S hS F hF) :
-    idealPowSubmodule I n M ≤ idealPowSubmodule I' n M :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowSubmodule_mono_left {I I' : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF} (h : I ≤ I') (n : ℕ)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) :
+    Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n M ≤ Stacks.AlgebraicGeometry.Space.idealPowSubmodule I' n M :=
   Stacks.Sites.idealPowSmul_mono_left h n (⊤ : M.Submodule)
 
 /-- `Iⁿ F` meets a submodule of `F` inside that submodule. -/
-theorem idealPowSubmodule_inf_le (I : IdealSheaves B S hS F hF) (n : ℕ)
-    {M : Modules.{u, m} B S hS F hF} (P : M.Submodule) :
-    Stacks.Sites.idealPowSmul I n P ≤ idealPowSubmodule I n M ⊓ P :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowSubmodule_inf_le (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (n : ℕ)
+    {M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF} (P : M.Submodule) :
+    Stacks.Sites.idealPowSmul I n P ≤ Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n M ⊓ P :=
   le_inf (Stacks.Sites.idealPowSmul_mono_right I n le_top)
     (Stacks.Sites.idealPowSmul_le_self I n P)
 
 /-- **`Iᵏ · (Iⁿ F) ⊆ Iᵏ⁺ⁿ F`**, the easy inclusion of the Artin–Rees identity. -/
-theorem idealPowSmul_idealPowSubmodule_le (I : IdealSheaves B S hS F hF) (k n : ℕ)
-    (M : Modules.{u, m} B S hS F hF) :
-    Stacks.Sites.idealPowSmul I k (idealPowSubmodule I n M) ≤ idealPowSubmodule I (k + n) M :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowSmul_idealPowSubmodule_le (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (k n : ℕ)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) :
+    Stacks.Sites.idealPowSmul I k (Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n M) ≤ Stacks.AlgebraicGeometry.Space.idealPowSubmodule I (k + n) M :=
   Stacks.Sites.idealPowSmul_idealPowSmul_le I k n (⊤ : M.Submodule)
 
 /-- **The module `Iⁿ F`**, as an `𝒪_F`-module in its own right. -/
-noncomputable abbrev idealPowModule (I : IdealSheaves B S hS F hF) (n : ℕ)
-    (M : Modules.{u, m} B S hS F hF) : Modules.{u, m} B S hS F hF :=
-  (idealPowSubmodule I n M).toSheafOfModules
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.idealPowModule (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (n : ℕ)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF :=
+  (Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n M).toSheafOfModules
 
 /-- **The inclusion `Iⁿ F ⟶ F`**, a monomorphism of `𝒪_F`-modules. -/
-noncomputable abbrev idealPowModuleι (I : IdealSheaves B S hS F hF) (n : ℕ)
-    (M : Modules.{u, m} B S hS F hF) : idealPowModule I n M ⟶ M :=
-  (idealPowSubmodule I n M).ι
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.idealPowModuleι (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (n : ℕ)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) : Stacks.AlgebraicGeometry.Space.idealPowModule I n M ⟶ M :=
+  (Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n M).ι
 
 /-- **The inclusion `Iⁿ F ⟶ Iᵏ F` for `k ≤ n`.** -/
-noncomputable abbrev idealPowModuleHomOfLE (I : IdealSheaves B S hS F hF)
-    (M : Modules.{u, m} B S hS F hF) {k n : ℕ} (h : k ≤ n) :
-    idealPowModule I n M ⟶ idealPowModule I k M :=
-  Stacks.SheafOfModules.Submodule.homOfLE (idealPowSubmodule_antitone I M h)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) {k n : ℕ} (h : k ≤ n) :
+    Stacks.AlgebraicGeometry.Space.idealPowModule I n M ⟶ Stacks.AlgebraicGeometry.Space.idealPowModule I k M :=
+  Stacks.SheafOfModules.Submodule.homOfLE (Stacks.AlgebraicGeometry.Space.idealPowSubmodule_antitone I M h)
 
 /-- **The inclusion `Iⁿ⁺¹ F ⟶ Iⁿ F`.** -/
-noncomputable abbrev idealPowModuleSuccHom (I : IdealSheaves B S hS F hF) (n : ℕ)
-    (M : Modules.{u, m} B S hS F hF) :
-    idealPowModule I (n + 1) M ⟶ idealPowModule I n M :=
-  idealPowModuleHomOfLE I M n.le_succ
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.idealPowModuleSuccHom (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (n : ℕ)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) :
+    Stacks.AlgebraicGeometry.Space.idealPowModule I (n + 1) M ⟶ Stacks.AlgebraicGeometry.Space.idealPowModule I n M :=
+  Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I M n.le_succ
 
 /-- The inclusion of `Iⁿ F` into `Iᵏ F`, followed by the inclusion of `Iᵏ F` into `F`, is the
 inclusion of `Iⁿ F` into `F`. -/
-theorem idealPowModuleHomOfLE_comp_ι (I : IdealSheaves B S hS F hF)
-    (M : Modules.{u, m} B S hS F hF) {k n : ℕ} (h : k ≤ n) :
-    idealPowModuleHomOfLE I M h ≫ idealPowModuleι I k M = idealPowModuleι I n M :=
-  Stacks.SheafOfModules.Submodule.homOfLE_comp_ι (idealPowSubmodule_antitone I M h)
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE_comp_ι (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) {k n : ℕ} (h : k ≤ n) :
+    Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I M h ≫ Stacks.AlgebraicGeometry.Space.idealPowModuleι I k M = Stacks.AlgebraicGeometry.Space.idealPowModuleι I n M :=
+  Stacks.SheafOfModules.Submodule.homOfLE_comp_ι (Stacks.AlgebraicGeometry.Space.idealPowSubmodule_antitone I M h)
 
 end AlgebraicGeometry.Space
 

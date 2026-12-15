@@ -30,7 +30,7 @@ bounding a triangle are the edges of a `2`-simplex.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite Simplicial TopologicalSpace
-open CategoryTheory.SimplicialObject.Truncated
+open _root_.Stacks.CategoryTheory.SimplicialObject.Truncated
   (hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits)
 
 universe u
@@ -62,13 +62,13 @@ theorem pullbackSelfHomeo_apply {A B : LocallyQuasiCompactHausdorff.{u}} (f : A 
   rw [ConcreteCategory.comp_apply] at h1 h2
   exact Prod.ext h1 h2
 
-variable (hyp : MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩)
+variable (hyp : CategoryTheory.MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩)
 include hyp
 
 /-- The canonical map `U_1 → U_0 ×_X U_0` of a proper hypercovering, in Mathlib's sense of
 proper. -/
 theorem isProperMap_firstMatchingArrow :
-    _root_.IsProperMap ((SimplicialObject.Augmented.firstMatchingArrow ⟨Y, X, a⟩).hom :
+    _root_.IsProperMap ((CategoryTheory.SimplicialObject.Augmented.firstMatchingArrow ⟨Y, X, a⟩).hom :
       _ → _) :=
   hyp.map_one.1
 
@@ -93,13 +93,13 @@ omit hyp in
 a subspace of `U_0 × U_0`, is the pair of vertex maps. -/
 theorem pullbackSelfHomeo_firstMatchingArrow (w : (Y.obj (op ⦋1⦌)).obj) :
     (pullbackSelfHomeo (a.app (op ⦋0⦌))
-      ((SimplicialObject.Augmented.firstMatchingArrow ⟨Y, X, a⟩).hom w)).val =
+      ((CategoryTheory.SimplicialObject.Augmented.firstMatchingArrow ⟨Y, X, a⟩).hom w)).val =
       (vertex (U Y) 0 w, vertex (U Y) 1 w) := by
   rw [pullbackSelfHomeo_apply]
   have h1 := ConcreteCategory.congr_hom
-    (SimplicialObject.Augmented.firstMatchingArrow_hom_fst ⟨Y, X, a⟩) w
+    (CategoryTheory.SimplicialObject.Augmented.firstMatchingArrow_hom_fst ⟨Y, X, a⟩) w
   have h2 := ConcreteCategory.congr_hom
-    (SimplicialObject.Augmented.firstMatchingArrow_hom_snd ⟨Y, X, a⟩) w
+    (CategoryTheory.SimplicialObject.Augmented.firstMatchingArrow_hom_snd ⟨Y, X, a⟩) w
   rw [ConcreteCategory.comp_apply] at h1 h2
   exact Prod.ext (h1.trans (map_δ_eq_vertex w 1)) (h2.trans (map_δ_eq_vertex w 0))
 
@@ -112,7 +112,7 @@ theorem isClosedMap_vertices :
       ((ConcreteCategory.hom (a.app (op ⦋0⦌))).continuous.comp continuous_snd)
   have e : (fun w : (U Y).obj (op ⦋1⦌) => (vertex (U Y) 0 w, vertex (U Y) 1 w)) =
       Subtype.val ∘ pullbackSelfHomeo (a.app (op ⦋0⦌)) ∘
-        ((SimplicialObject.Augmented.firstMatchingArrow ⟨Y, X, a⟩).hom : _ → _) := by
+        ((CategoryTheory.SimplicialObject.Augmented.firstMatchingArrow ⟨Y, X, a⟩).hom : _ → _) := by
     funext w
     exact (pullbackSelfHomeo_firstMatchingArrow w).symm
   rw [e]
@@ -202,14 +202,14 @@ private theorem coskAdj_unit_app_comp_coneAt_π_app {C : Type*} [Category C]
 /-- A compatible triple of edges over a point of `X` is the triple of faces of a `2`-simplex. -/
 private theorem exists_map_δ_eq_of_compatible (x : X.obj)
     (f : Fin 3 → (Over.mk (pointMap X x) ⟶ ((SimplicialObject.truncation 1).obj
-      (SimplicialObject.Augmented.over
+      (CategoryTheory.SimplicialObject.Augmented.over
         (⟨Y, X, a⟩ : SimplicialObject.Augmented LocallyQuasiCompactHausdorff.{u}))).obj
       (op ⟨⦋1⦌, le_rfl⟩)))
     (hf : ∀ i j : Fin 2, i ≤ j →
-      f i.castSucc ≫ ((SimplicialObject.truncation 1).obj (SimplicialObject.Augmented.over
+      f i.castSucc ≫ ((SimplicialObject.truncation 1).obj (CategoryTheory.SimplicialObject.Augmented.over
         (⟨Y, X, a⟩ : SimplicialObject.Augmented LocallyQuasiCompactHausdorff.{u}))).map
           (SimplexCategory.Truncated.δ 1 j (Nat.le_succ 0) le_rfl).op =
-        f j.succ ≫ ((SimplicialObject.truncation 1).obj (SimplicialObject.Augmented.over
+        f j.succ ≫ ((SimplicialObject.truncation 1).obj (CategoryTheory.SimplicialObject.Augmented.over
           (⟨Y, X, a⟩ : SimplicialObject.Augmented LocallyQuasiCompactHausdorff.{u}))).map
           (SimplexCategory.Truncated.δ 1 i (Nat.le_succ 0) le_rfl).op) :
     ∃ σ : (U Y).obj (op ⦋2⦌), ∀ i : Fin 3, (Y.map (SimplexCategory.δ i).op : _ → _) σ =
@@ -221,11 +221,11 @@ private theorem exists_map_δ_eq_of_compatible (x : X.obj)
     (hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
         (C := Over A.right)).2 (fun _ ↦ inferInstance) (0 + 1) (by omega) F
   let L := (SimplexCategory.Truncated.inclusion 1).op
-  let Ut := (SimplicialObject.truncation 1).obj (SimplicialObject.Augmented.over A)
+  let Ut := (SimplicialObject.truncation 1).obj (CategoryTheory.SimplicialObject.Augmented.over A)
   let T : Over A.right := Over.mk (pointMap X x)
-  obtain ⟨π, hπ, -⟩ := (SimplicialObject.Truncated.existsUnique_cone_app_δ_eq_iff Ut T f).2 hf
+  obtain ⟨π, hπ, -⟩ := (CategoryTheory.SimplicialObject.Truncated.existsUnique_cone_app_δ_eq_iff Ut T f).2 hf
   let hlim := L.isPointwiseRightKanExtensionRanCounit Ut (op ⦋2⦌)
-  let η := ((SimplicialObject.coskAdj 1).unit.app (SimplicialObject.Augmented.over A)).app
+  let η := ((SimplicialObject.coskAdj 1).unit.app (CategoryTheory.SimplicialObject.Augmented.over A)).app
     (op ⦋2⦌)
   have hsurj : Function.Surjective (ConcreteCategory.hom ((Over.forget A.right).map η)) :=
     (hyp.matching 1 le_rfl).2
@@ -234,7 +234,7 @@ private theorem exists_map_δ_eq_of_compatible (x : X.obj)
   let g := StructuredArrow.mk (Y := op (⟨⦋1⦌, le_rfl⟩ : SimplexCategory.Truncated 1))
     (T := L) (SimplexCategory.δ i).op
   have e₁ := congrArg (fun k => (k.left : _ → _) σ)
-    (coskAdj_unit_app_comp_coneAt_π_app (SimplicialObject.Augmented.over A) g)
+    (coskAdj_unit_app_comp_coneAt_π_app (CategoryTheory.SimplicialObject.Augmented.over A) g)
   have e₂ := congrArg (fun k => (k.left : point.obj → _) PUnit.unit) (hlim.fac ⟨T, π⟩ g)
   have e₃ := congrArg (fun k => (k.left : point.obj → _) PUnit.unit) (hπ i)
   simp only [Over.comp_left, ConcreteCategory.comp_apply] at e₁ e₂
@@ -253,7 +253,7 @@ theorem exists_triangle (e₀₁ e₀₂ e₁₂ : (U Y).obj (op ⦋1⦌))
       (U Y).map (SimplexCategory.mkOfLe 0 2 (by decide)).op σ = e₀₂ ∧
       (U Y).map (SimplexCategory.mkOfLe 1 2 (by decide)).op σ = e₁₂ := by
   let A : SimplicialObject.Augmented LocallyQuasiCompactHausdorff.{u} := ⟨Y, X, a⟩
-  let Ut := (SimplicialObject.truncation 1).obj (SimplicialObject.Augmented.over A)
+  let Ut := (SimplicialObject.truncation 1).obj (CategoryTheory.SimplicialObject.Augmented.over A)
   let x := (topologicalAugmentation Y X a).app (op ⦋1⦌) e₀₁
   have hx₀₂ : (topologicalAugmentation Y X a).app (op ⦋1⦌) e₀₂ = x :=
     (app_zero_vertex 0 e₀₂).symm.trans ((congrArg _ h₁.symm).trans (app_zero_vertex 0 e₀₁))

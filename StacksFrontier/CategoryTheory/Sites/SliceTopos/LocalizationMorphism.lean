@@ -31,7 +31,8 @@ Tags covered: 04IP.
 
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory Limits MonoidalCategory
 
 universe u v
 
@@ -47,7 +48,7 @@ noncomputable def localizationMorphism (F : Sheaf J (Type (max u v))) :
     MorphismOfTopoi (toposLocalization J F) (Sheaf J (Type (max u v))) :=
   letI : @Closed _ _ (SemiCartesianMonoidalCategory.toMonoidalCategory
       (self := CartesianMonoidalCategory.toSemiCartesianMonoidalCategory)) F :=
-    (Sheaf.monoidalClosed_sheaf_type J).closed F
+    (CategoryTheory.Sheaf.monoidalClosed_sheaf_type J).closed F
   letI := ChosenPullbacksAlong.ofHasPullbacksAlong (curryRightUnitorHom F)
   letI := BraidedCategory.ofCartesianMonoidalCategory (C := Sheaf J (Type (max u v)))
   MorphismOfTopoi.overLocalization F (Over.toOverSectionsAdj F)
@@ -56,3 +57,4 @@ noncomputable def localizationMorphism (F : Sheaf J (Type (max u v))) :
 lemma localizationMorphism_inverseImage (F : Sheaf J (Type (max u v))) :
     (localizationMorphism J F).inverseImage = toOver F :=
   rfl
+end Stacks

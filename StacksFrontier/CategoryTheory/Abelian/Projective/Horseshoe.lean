@@ -40,13 +40,15 @@ the naturality of the connecting morphism in the short exact sequence.
 * Weibel, *An introduction to homological algebra*, Lemma 2.2.8 and Theorem 2.4.6.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Preadditive
+open _root_.CategoryTheory Category Limits Preadditive
 
 universe v u v₂ u₂
 
 namespace CategoryTheory.ProjectiveResolution
+open scoped _root_.CategoryTheory.ProjectiveResolution
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {Z : C}
 
@@ -72,6 +74,7 @@ lemma exact_aug0 (P : ProjectiveResolution Z) :
 end CategoryTheory.ProjectiveResolution
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -320,7 +323,7 @@ lemma iota_comp_proj : iota PA PC hS ≫ proj PA PC hS = 0 := by
 def splitting (n : ℕ) :
     (ShortComplex.mk ((iota PA PC hS).f n) ((proj PA PC hS).f n)
       (by rw [← HomologicalComplex.comp_f, iota_comp_proj]; simp)).Splitting :=
-  Splitting.ofHasBinaryBiproduct (PA.complex.X n) (PC.complex.X n)
+  CategoryTheory.ShortComplex.Splitting.ofHasBinaryBiproduct (PA.complex.X n) (PC.complex.X n)
 
 /-- The degree-zero augmentation `(εᴬ ≫ S.f, σ)` of the middle complex. -/
 def e0 : (Tcx PA PC hS).X 0 ⟶ S.X₂ :=
@@ -461,7 +464,7 @@ def horseshoe [EnoughProjectives C] {S : ShortComplex C} (hS : S.ShortExact) :
     commp := HorseshoeAux.proj_comp_π _ _ hS }
 
 /-- The left derived functors of an additive functor are additive. -/
-instance _root_.CategoryTheory.Functor.additive_leftDerived
+instance _root_.Stacks.CategoryTheory.Functor.additive_leftDerived
     {D : Type u₂} [Category.{v₂} D] [Abelian D] [HasProjectiveResolutions C]
     (F : C ⥤ D) [F.Additive] (n : ℕ) : (F.leftDerived n).Additive where
   map_add {X Y} f g := by
@@ -737,6 +740,7 @@ end Horseshoe
 end CategoryTheory.ShortComplex
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [EnoughProjectives C]
   {D : Type u₂} [Category.{v₂} D] [Abelian D] (F : C ⥤ D) [F.Additive]
@@ -758,22 +762,22 @@ lemma leftDerived_exact {S : ShortComplex C} (hS : S.ShortExact) (n : ℕ) :
 
 /-- The map into a connecting morphism composes to zero. -/
 lemma leftDerived_map_g_comp_δ {S : ShortComplex C} (hS : S.ShortExact) (n : ℕ) :
-    (F.leftDerived (n + 1)).map S.g ≫ F.leftDerivedδ hS n = 0 :=
+    (F.leftDerived (n + 1)).map S.g ≫ (Functor.leftDerivedδ F hS n) = 0 :=
   (horseshoe hS).map_g_comp_δ F n
 
 /-- A connecting morphism followed by the next map composes to zero. -/
 lemma leftDerivedδ_comp_map_f {S : ShortComplex C} (hS : S.ShortExact) (n : ℕ) :
-    F.leftDerivedδ hS n ≫ (F.leftDerived n).map S.f = 0 :=
+    (Functor.leftDerivedδ F hS n) ≫ (F.leftDerived n).map S.f = 0 :=
   (horseshoe hS).δ_comp_map_f F n
 
 /-- Exactness of `Lₙ₊₁ F (S.X₂) ⟶ Lₙ₊₁ F (S.X₃) ⟶ Lₙ F (S.X₁)`. -/
 lemma leftDerived_exact_δ₁ {S : ShortComplex C} (hS : S.ShortExact) (n : ℕ) :
-    (ShortComplex.mk _ _ (F.leftDerived_map_g_comp_δ hS n)).Exact :=
+    (ShortComplex.mk _ _ ((Functor.leftDerived_map_g_comp_δ F hS n))).Exact :=
   (horseshoe hS).exact_δ₁ F n
 
 /-- Exactness of `Lₙ₊₁ F (S.X₃) ⟶ Lₙ F (S.X₁) ⟶ Lₙ F (S.X₂)`. -/
 lemma leftDerived_exact_δ₂ {S : ShortComplex C} (hS : S.ShortExact) (n : ℕ) :
-    (ShortComplex.mk _ _ (F.leftDerivedδ_comp_map_f hS n)).Exact :=
+    (ShortComplex.mk _ _ ((Functor.leftDerivedδ_comp_map_f F hS n))).Exact :=
   (horseshoe hS).exact_δ₂ F n
 
 /-- The degree-zero end of the long exact sequence: `L₀ F (S.g)` is an epimorphism. -/
@@ -784,10 +788,11 @@ lemma epi_leftDerivedZero_map_g {S : ShortComplex C} (hS : S.ShortExact) :
 /-- **Naturality of the connecting morphism** in the short exact sequence. -/
 lemma leftDerivedδ_naturality {S T : ShortComplex C} (hS : S.ShortExact) (hT : T.ShortExact)
     (φ : S ⟶ T) (n : ℕ) :
-    (F.leftDerived (n + 1)).map φ.τ₃ ≫ F.leftDerivedδ hT n
-      = F.leftDerivedδ hS n ≫ (F.leftDerived n).map φ.τ₁ :=
+    (F.leftDerived (n + 1)).map φ.τ₃ ≫ (Functor.leftDerivedδ F hT n)
+      = (Functor.leftDerivedδ F hS n) ≫ (F.leftDerived n).map φ.τ₁ :=
   Horseshoe.δ_naturality (horseshoe hS) (horseshoe hT) φ F n
 
 end CategoryTheory.Functor
 
 end
+end Stacks

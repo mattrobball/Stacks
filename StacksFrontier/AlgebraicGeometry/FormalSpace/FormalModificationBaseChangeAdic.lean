@@ -48,15 +48,17 @@ covering of the proof of Stacks 0GD1 is by formal spectra of Noetherian adic rin
 * [Stacks Project, Tag 0GBT](https://stacks.math.columbia.edu/tag/0GBT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The formal spectrum of a Noetherian adic topological ring over `S` is a Noetherian affine
 formal algebraic space: it is presented by the spectra of the quotients of the ring by its
@@ -87,7 +89,7 @@ Noetherian adic rings. -/
 theorem isLocallyNoetherian_pullback_of_isRigEtale {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y)
     (g : Z ⟶ Y) (hX : IsLocallyNoetherian B S hS X) (hY : IsLocallyNoetherian B S hS Y)
     (hZ : IsLocallyNoetherian B S hS Z) (hf : IsRigEtale B S hS f)
-    (hg : IsAdicMorphism B S hS g) : IsLocallyNoetherian B S hS (pullback f g) := by
+    (hg : IsAdicMorphism B S hS g) : IsLocallyNoetherian B S hS (Limits.pullback f g) := by
   obtain ⟨I, U, u, ⟨haff, het, hsurj⟩, hfac⟩ :=
     correspondsToRigEtaleMapAfterSourceCover_pullback_snd B S hS f g hX hY hZ hf hg
   refine ⟨isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS f g hY.1 hX.1 hZ.1,
@@ -154,3 +156,4 @@ theorem isFormalModification_pullback_snd_of_isAdicMorphism {X Y Z : FppfSheaf B
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

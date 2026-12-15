@@ -47,11 +47,13 @@ applied to the finite stages.
 * [Stacks Project, Tag 0975](https://stacks.math.columbia.edu/tag/0975)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -501,3 +503,4 @@ theorem stratificationColimit_isIndZariski_and_faithfullyFlat :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

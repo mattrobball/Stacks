@@ -129,7 +129,7 @@ variable {Y' : Scheme.{u}} (b : Y' ⟶ Y)
 
 /-- The morphism `b × id_X : Y' ×_K X ⟶ Y ×_K X` for `b : Y' ⟶ Y`. -/
 abbrev leftMap (S : Scheme.{u}) (sS : S ⟶ Spec (.of K)) :
-    pullback (b ≫ sY) sS ⟶ pullback sY sS :=
+    Limits.pullback (b ≫ sY) sS ⟶ Limits.pullback sY sS :=
   pullback.map (b ≫ sY) sS sY sS b (𝟙 S) (𝟙 _) (by simp) (by simp)
 
 /-- `Y' ×_K S` is the fibre product of `b : Y' ⟶ Y` and the first projection of `Y ×_K S`. -/
@@ -160,7 +160,7 @@ is. The square of `b × id` over `h` is cartesian with étale legs, so its base 
 invertible ([Stacks, Tag 0EZR]); the claim is then the pasting law. -/
 theorem isIso_map_higherBaseChangeMapAb_iff_of_etale_left (i : ℕ)
     (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1}) {C : Type*} [Category* C]
-    (Φ : Sheaf (smallEtaleTopology (pullback (b ≫ sY) sX)) Ab.{u + 1} ⥤ C) :
+    (Φ : Sheaf (smallEtaleTopology (Limits.pullback (b ≫ sY) sX)) Ab.{u + 1} ⥤ C) :
     IsIso (Φ.map ((smallEtalePullbackAb (leftMap sY b X sX)).map
         ((higherBaseChangeMapAb (q sX sY) j (h sX sU sY j hj) (p sU sY)
           (h_comp_q sX sU sY j hj) i).app 𝓕))) ↔
@@ -208,8 +208,8 @@ private theorem isIso_higherBaseChangeMapAb_of_etaleCover_left_aux {ι : Type*} 
         ((smallEtalePullbackAb (𝟙 U)).obj 𝓕))) :
     IsIso ((higherBaseChangeMapAb (q sX sY) j (h sX sU sY j hj) (p sU sY)
       (h_comp_q sX sU sY j hj) i).app 𝓕) := by
-  have hcov : Presieve.ofArrows (fun k => pullback (b k ≫ sY) sX)
-      (fun k => leftMap sY (b k) X sX) ∈ Scheme.etalePrecoverage (pullback sY sX) := by
+  have hcov : Presieve.ofArrows (fun k => Limits.pullback (b k ≫ sY) sX)
+      (fun k => leftMap sY (b k) X sX) ∈ Scheme.etalePrecoverage (Limits.pullback sY sX) := by
     refine AlgebraicGeometry.ofArrows_mem_etalePrecoverage_iff.2
       ⟨fun z => ?_, fun k => inferInstance⟩
     obtain ⟨k, y, hy⟩ := hb (pullback.fst sY sX z)
@@ -217,12 +217,12 @@ private theorem isIso_higherBaseChangeMapAb_of_etaleCover_left_aux {ι : Type*} 
     rw [Scheme.Pullback.range_map]
     exact ⟨⟨y, hy⟩, ⟨pullback.snd sY sX z, rfl⟩⟩
   let D : EtaleLocalBaseChangeData Ab.{u + 1} :=
-    { X := pullback sY sX, Y := pullback sY sU, S := X, T := U, f := q sX sY,
+    { X := Limits.pullback sY sX, Y := Limits.pullback sY sU, S := X, T := U, f := q sX sY,
       h := h sX sU sY j hj, e := p sU sY, g := j, cartesian := isPullback sX sU sY j hj,
-      I := ι, U := fun k => pullback (b k ≫ sY) sX, u := fun k => leftMap sY (b k) X sX,
+      I := ι, U := fun k => Limits.pullback (b k ≫ sY) sX, u := fun k => leftMap sY (b k) X sX,
       cover := hcov, V := fun _ => X, v := fun _ => 𝟙 X, etale_v := fun _ => inferInstance,
       f_i := fun k => q sX (b k ≫ sY), factorization := fun k => by simp,
-      Y_i := fun k => pullback (b k ≫ sY) sU, h_i := fun k => h sX sU (b k ≫ sY) j hj,
+      Y_i := fun k => Limits.pullback (b k ≫ sY) sU, h_i := fun k => h sX sU (b k ≫ sY) j hj,
       toY_i := fun k => leftMap sY (b k) U sU,
       upper_cartesian := fun k => isPullback_h_leftMap sX sU sY j hj (b k),
       T_i := fun _ => U, g_i := fun _ => j, toT_i := fun _ => 𝟙 U,
@@ -254,7 +254,7 @@ section Right
 
 /-- The morphism `id_Y × a : Y ×_K S' ⟶ Y ×_K S` for `a : S' ⟶ S`. -/
 abbrev rightMap {S S' : Scheme.{u}} (sS : S ⟶ Spec (.of K)) (a : S' ⟶ S) :
-    pullback sY (a ≫ sS) ⟶ pullback sY sS :=
+    Limits.pullback sY (a ≫ sS) ⟶ Limits.pullback sY sS :=
   pullback.map sY (a ≫ sS) sY sS (𝟙 Y) a (𝟙 _) (by simp) (by simp)
 
 /-- `Y ×_K S'` is the fibre product of `a : S' ⟶ S` and the second projection of `Y ×_K S`. -/
@@ -295,7 +295,7 @@ the rectangle `Y ×_K U' ⟶ U'` over `X`, pasted in two ways from squares of wh
 with étale legs ([Stacks, Tag 0EZR]). -/
 theorem isIso_map_higherBaseChangeMapAb_iff_of_etale_right (i : ℕ)
     (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1}) {C : Type*} [Category* C]
-    (Φ : Sheaf (smallEtaleTopology (pullback sY (a ≫ sX))) Ab.{u + 1} ⥤ C) :
+    (Φ : Sheaf (smallEtaleTopology (Limits.pullback sY (a ≫ sX))) Ab.{u + 1} ⥤ C) :
     IsIso (Φ.map ((smallEtalePullbackAb (rightMap sY sX a)).map
         ((higherBaseChangeMapAb (q sX sY) j (h sX sU sY j hj) (p sU sY)
           (h_comp_q sX sU sY j hj) i).app 𝓕))) ↔
@@ -352,8 +352,8 @@ theorem isIso_higherBaseChangeMapAb_of_etaleCover_right {ι : Type*} {X' U' : ι
         ((smallEtalePullbackAb (c k)).obj 𝓕))) :
     IsIso ((higherBaseChangeMapAb (q sX sY) j (h sX sU sY j hj) (p sU sY)
       (h_comp_q sX sU sY j hj) i).app 𝓕) := by
-  have hcov' : Presieve.ofArrows (fun k => pullback sY (a k ≫ sX))
-      (fun k => rightMap sY sX (a k)) ∈ Scheme.etalePrecoverage (pullback sY sX) := by
+  have hcov' : Presieve.ofArrows (fun k => Limits.pullback sY (a k ≫ sX))
+      (fun k => rightMap sY sX (a k)) ∈ Scheme.etalePrecoverage (Limits.pullback sY sX) := by
     refine AlgebraicGeometry.ofArrows_mem_etalePrecoverage_iff.2
       ⟨fun z => ?_, fun k => inferInstance⟩
     obtain ⟨k, x, hx⟩ := hcov (pullback.snd sY sX z)
@@ -361,12 +361,12 @@ theorem isIso_higherBaseChangeMapAb_of_etaleCover_right {ι : Type*} {X' U' : ι
     rw [Scheme.Pullback.range_map]
     exact ⟨⟨pullback.fst sY sX z, rfl⟩, ⟨x, hx⟩⟩
   let D : EtaleLocalBaseChangeData Ab.{u + 1} :=
-    { X := pullback sY sX, Y := pullback sY sU, S := X, T := U, f := q sX sY,
+    { X := Limits.pullback sY sX, Y := Limits.pullback sY sU, S := X, T := U, f := q sX sY,
       h := h sX sU sY j hj, e := p sU sY, g := j, cartesian := isPullback sX sU sY j hj,
-      I := ι, U := fun k => pullback sY (a k ≫ sX), u := fun k => rightMap sY sX (a k),
+      I := ι, U := fun k => Limits.pullback sY (a k ≫ sX), u := fun k => rightMap sY sX (a k),
       cover := hcov', V := X', v := a, etale_v := fun _ => inferInstance,
       f_i := fun k => q (a k ≫ sX) sY, factorization := fun k => by simp,
-      Y_i := fun k => pullback sY (c k ≫ sU),
+      Y_i := fun k => Limits.pullback sY (c k ≫ sU),
       h_i := fun k => h (a k ≫ sX) (c k ≫ sU) sY (j' k)
         (comp_comp_eq sX sU j hj (a k) (j' k) (c k) (hU k)),
       toY_i := fun k => rightMap sY sU (c k),

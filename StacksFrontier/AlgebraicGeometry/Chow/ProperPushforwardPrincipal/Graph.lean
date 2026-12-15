@@ -148,7 +148,7 @@ private theorem partialMap_toRationalMap_eq_ofSection {X : Scheme.{u}}
 
 /-- An invertible rational function and its inverse are represented by sections on one common
 dense open: restrict representatives of the two to the intersection of their domains. -/
-private theorem exists_common_open_sections {X : Scheme.{u}} [IsIntegral X]
+private theorem exists_common_open_sections {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (f : (rationalFunctions X)ˣ) :
     ∃ (U : DenseOpen X) (s t : Γ(X, U.val)),
       ofSection X U s = (f : rationalFunctions X) ∧
@@ -183,7 +183,7 @@ statements are all phrased for a unit of `Γ(X, U)`.
 The two sections representing `f` and `f⁻¹` on a common dense open have a product representing
 `1`; since the germ map at the generic point is injective on an integral scheme, that product is
 `1`. -/
-theorem exists_dense_unit_section {X : Scheme.{u}} [IsIntegral X]
+theorem exists_dense_unit_section {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (f : (rationalFunctions X)ˣ) :
     ∃ (U : DenseOpen X) (g : (Γ(X, U.val))ˣ),
       ofSection X U (g : Γ(X, U.val)) = (f : rationalFunctions X) := by
@@ -256,16 +256,16 @@ This is part (5) of Stacks 02RQ, `div_X(f) = p_*div_Y(f_Y)`, composed with the f
 proper pushforward (Stacks 02R5) along `Y ⟶ X ⟶ S`. It is the step of the proof of Stacks 02RU
 that replaces `X` by the curve `Y`, which also maps to `ℙ¹_S`. -/
 theorem properPushforward_principalDivisorCycle_eq_graph
-    (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [IsProper sX] [IsIntegral X]
+    (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [IsProper sX] [AlgebraicGeometry.IsIntegral X]
     (U : X.Opens) (g : (Γ(X, U))ˣ) [QuasiCompact U.ι] (n : ℤ)
     (hn : schemeDeltaDimension C sX = (n : EInt))
     (f : (rationalFunctions X)ˣ) (hU : Dense (U : Set X))
     (hf : ofSection X ⟨U, hU⟩ ↑g = (f : rationalFunctions X))
     (hd : GraphPreimageDense sX U ↑g)
-    (hYint : IsIntegral (graphClosure sX U ↑g))
+    (hYint : AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g))
     (hYft : LocallyOfFiniteType (graphBaseMorphism sX U ↑g))
     (hYdim : schemeDeltaDimension C (graphBaseMorphism sX U ↑g) = (n : EInt)) :
-    letI : IsIntegral (graphClosure sX U ↑g) := hYint
+    letI : AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g) := hYint
     letI : LocallyOfFiniteType (graphBaseMorphism sX U ↑g) := hYft
     properPushforward C sX (𝟙 C.S) sX (by simp) (n - 1)
         (principalDivisorCycle C sX hn ((rationalFunctionsEquivFunctionField X).val ↑f)) =
@@ -293,7 +293,7 @@ theorem properPushforward_principalDivisorCycle_eq_zero_of_properDominant'
     (C : ChowSituation.{u}) {Y P : Scheme.{u}} [Subsingleton C.S] [Nonempty C.S]
     (hδ : ∀ s : C.S, C.dimensionFunction s = 0)
     (sY : Y ⟶ C.S) [IsProper sY] (sP : P ⟶ C.S) [IsProper sP]
-    [IsIntegral Y] [IsIntegral P] [IsLocallyNoetherian Y] [IsLocallyNoetherian P]
+    [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral P] [IsLocallyNoetherian Y] [IsLocallyNoetherian P]
     (q : Y ⟶ P) [IsProper q] [IsDominant q] (hq : q ≫ sP = sY)
     (hnY : schemeDeltaDimension C sY = ((1 : ℤ) : EInt))
     (hnP : schemeDeltaDimension C sP = ((1 : ℤ) : EInt))
@@ -320,11 +320,11 @@ notes of this file for what each of those still needs. -/
 theorem properPushforward_principalDivisorCycle_eq_zero_of_graph
     (k : Type u) [Field k] (C : ChowSituation.{u}) (hS : C.S = AlgebraicGeometry.Spec (.of k))
     (hδ : ∀ p : C.S, C.dimensionFunction p = 0)
-    {X : Scheme.{u}} (c : X ⟶ C.S) [IsProper c] [IsIntegral X]
+    {X : Scheme.{u}} (c : X ⟶ C.S) [IsProper c] [AlgebraicGeometry.IsIntegral X]
     (hdim : schemeDeltaDimension C c = (1 : EInt))
     (U : X.Opens) [QuasiCompact U.ι] (g : (Γ(X, U))ˣ) (hU : Dense (U : Set X))
     (f : (rationalFunctions X)ˣ) (hf : ofSection X ⟨U, hU⟩ ↑g = (f : rationalFunctions X))
-    (hPint : IsIntegral (relativeProjectiveLine C.S))
+    (hPint : AlgebraicGeometry.IsIntegral (relativeProjectiveLine C.S))
     (hPdim : schemeDeltaDimension C (relativeProjectiveLine C.S ↘ C.S) = (1 : EInt))
     (hP : ∀ h : (relativeProjectiveLine C.S).functionField, h ≠ 0 →
       principalDivisorDegree (relativeProjectiveLine C.S ↘ C.S) h = 0)
@@ -334,7 +334,7 @@ theorem properPushforward_principalDivisorCycle_eq_zero_of_graph
   have _ : Subsingleton C.S := by rw [hS]; infer_instance
   have _ : Nonempty C.S := by rw [hS]; infer_instance
   have hd : GraphPreimageDense c U ↑g := dense_graphPreimage c U ↑g
-  have hYint : IsIntegral (graphClosure c U ↑g) := isIntegral_graphClosure c U ↑g hU
+  have hYint : AlgebraicGeometry.IsIntegral (graphClosure c U ↑g) := isIntegral_graphClosure c U ↑g hU
   have hYft : LocallyOfFiniteType (graphBaseMorphism c U ↑g) :=
     locallyOfFiniteType_graphBaseMorphism c U ↑g
   have hYdim : schemeDeltaDimension C (graphBaseMorphism c U ↑g) = (1 : EInt) :=
@@ -365,9 +365,9 @@ still needs, are discussed in the implementation notes of this file. -/
 theorem properPushforward_principalDivisorCycle_eq_zero_of_relativeProjectiveLine
     (k : Type u) [Field k] (C : ChowSituation.{u}) (hS : C.S = AlgebraicGeometry.Spec (.of k))
     (hδ : ∀ p : C.S, C.dimensionFunction p = 0)
-    {X : Scheme.{u}} (c : X ⟶ C.S) [IsProper c] [IsIntegral X]
+    {X : Scheme.{u}} (c : X ⟶ C.S) [IsProper c] [AlgebraicGeometry.IsIntegral X]
     (hdim : schemeDeltaDimension C c = (1 : EInt))
-    (hPint : IsIntegral (relativeProjectiveLine C.S))
+    (hPint : AlgebraicGeometry.IsIntegral (relativeProjectiveLine C.S))
     (hPdim : schemeDeltaDimension C (relativeProjectiveLine C.S ↘ C.S) = (1 : EInt))
     (hP : ∀ h : (relativeProjectiveLine C.S).functionField, h ≠ 0 →
       principalDivisorDegree (relativeProjectiveLine C.S ↘ C.S) h = 0)

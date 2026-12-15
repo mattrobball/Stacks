@@ -75,9 +75,10 @@ is still conditional.
 * [Stacks Project, Tag 0DYC](https://stacks.math.columbia.edu/tag/0DYC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -717,3 +718,4 @@ theorem hasFlatAlgebraLift_adicCompletion_of_hasFlatAlgebraLift_at
 end Deformation
 
 end
+end Stacks

@@ -53,8 +53,8 @@ higher direct image `R^p j_* F` is a coherent `𝒪_X`-module. -/
 theorem finite_openCohomology_iff_isCoherent (S : AlgebraizationSituation.{u})
     (F : S.U.toScheme.Modules) [F.IsQuasicoherent] (p : ℕ) :
     Module.Finite S.A ((openCohomologyFunctor S p).obj F) ↔
-      (((AlgebraicGeometry.Scheme.Modules.pushforward S.U.ι).rightDerived p).obj
-        F).IsCoherent := by
+      (Root.SheafOfModules.IsCoherent (((AlgebraicGeometry.Scheme.Modules.pushforward S.U.ι).rightDerived p).obj
+        F)) := by
   have key : Module.Finite S.A ((openCohomologyFunctor S p).obj F) ↔
       Module.Finite Γ(S.X, ⊤) ((ModuleCat.restrictScalars S.U.ι.appTop.hom).obj
         (((moduleGlobalSections S.U.toScheme).rightDerived p).obj F)) :=
@@ -76,8 +76,8 @@ theorem finite_openCohomology_of_finite_complementCohomologyBase (S : Algebraiza
       (Stacks.LocalCohomologySequence.complementCohomologyBase (A := CommRingCat.of S.A)
         S.a M p)) :
     Module.Finite S.A ((openCohomologyFunctor S p).obj F) := by
-  have : (((AlgebraicGeometry.Scheme.Modules.pushforward S.U.ι).rightDerived p).obj
-      ((AlgebraicGeometry.tilde M).restrict S.U.ι)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (((AlgebraicGeometry.Scheme.Modules.pushforward S.U.ι).rightDerived p).obj
+      ((AlgebraicGeometry.tilde M).restrict S.U.ι))) :=
     (Stacks.LocalCohomologySequence.moduleFinite_complementCohomologyBase_iff_isCoherent
       (A := CommRingCat.of S.A) S.a M p).mp h
   exact (finite_openCohomology_iff_isCoherent S F p).mpr

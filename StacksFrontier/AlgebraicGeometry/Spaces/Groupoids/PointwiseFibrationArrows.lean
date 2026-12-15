@@ -33,15 +33,17 @@ before stackification): an object over `T` is a `T`-point `a` of `U`, and a morp
   followed by the image of a morphism of the category of the object space.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
 
 /-! ### The arrow of a morphism -/
@@ -315,3 +317,4 @@ theorem compose_identity_right (T : (BigFppfOver C S hS)ᵒᵖ) (r : G.arrows.ob
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

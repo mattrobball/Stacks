@@ -56,6 +56,7 @@ and an `A`-module `M`, if every `M_𝔮` (`𝔮 ⊆ A` prime, or maximal) is fla
   `𝔭 = R ∩ 𝔮`, for `𝔮 ⊆ A` prime.
 -/
 
+namespace Stacks
 open Module
 
 /-- The localisation `S⁻¹R` is a flat `R`-algebra. -/
@@ -233,3 +234,4 @@ theorem flat_of_flat_atPrime
   intro m hm
   exact h m hm.isPrime
 
+end Stacks

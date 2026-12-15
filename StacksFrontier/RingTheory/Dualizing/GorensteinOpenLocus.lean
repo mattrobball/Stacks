@@ -34,8 +34,9 @@ So `D(f)` is an open neighbourhood of the prime contained in the locus.
 
 @[expose] public section
 
-open CategoryTheory
-open CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.CategoryTheory.MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -92,7 +93,7 @@ private noncomputable def derivedExtensionScalarsLiftedUnitIso
 already a shifted unit on the trivial principal cover of the spectrum. -/
 private theorem shiftedUnit_isInvertible {R : Type u} [CommRing R] (n : ℤ) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory R).choose
-    MonoidalCategory.IsInvertible
+    CategoryTheory.MonoidalCategory.IsInvertible
       (((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R))⟦n⟧) := by
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory R).choose
   let U := (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)
@@ -180,7 +181,7 @@ private theorem gorenstein_on_basicOpen_of_trivialization
   let := Dualizing.derivedCategoryMonoidal.{u, v} B
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
     (ULift.{v} B)).choose
-  have hShiftU : MonoidalCategory.IsInvertible (U⟦-n⟧) := by
+  have hShiftU : CategoryTheory.MonoidalCategory.IsInvertible (U⟦-n⟧) := by
     apply (isInvertible_iff_scalarLift.{u, v} B (U⟦-n⟧)).mpr
     let : G.CommShift ℤ := inferInstance
     exact isInvertible_of_iso_symm
@@ -209,3 +210,4 @@ theorem isOpen_gorensteinLocus
       ((PrimeSpectrum.mem_basicOpen f q).mp hq)
 
 end Dualizing
+end Stacks

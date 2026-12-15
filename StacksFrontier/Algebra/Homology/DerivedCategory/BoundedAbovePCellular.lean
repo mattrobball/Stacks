@@ -34,7 +34,8 @@ term as its colimit.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 namespace StacksDraft.UnboundedLeftDerivedFunctor
 
@@ -175,3 +176,4 @@ public lemma isPCellular_of_isStrictlyLE_of_biprod_of_epi (P : ObjectProperty A)
       (quasiIsoAt_ladderToObj (N := N) (f := f) hf n i hi)
 
 end StacksDraft.UnboundedLeftDerivedFunctor
+end Stacks

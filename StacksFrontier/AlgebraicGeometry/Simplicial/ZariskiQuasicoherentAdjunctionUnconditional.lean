@@ -79,15 +79,17 @@ proof does not use them.
 * [Stacks Project, Tag 0D7M](https://stacks.math.columbia.edu/tag/0D7M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {V U : SimplicialObject Scheme.{u}}
+variable {V U : SimplicialObject AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks 07TJ as a functor on quasi-coherent modules.** Pushforward along a cartesian
 morphism of simplicial schemes with flat face maps on the target and quasi-compact
@@ -95,9 +97,9 @@ quasi-separated components, restricted to the quasi-coherent modules on the two 
 sites. -/
 public noncomputable def quasicoherentModulePushforward' (f : V ⟶ U)
     (hcart : NatTrans.Equifibered f)
-    (hflat : ∀ (k : ℕ) (j : Fin (k + 2)), Flat (U.δ j))
-    (hqc : ∀ k : SimplexCategoryᵒᵖ, QuasiCompact (f.app k))
-    (hqs : ∀ k : SimplexCategoryᵒᵖ, QuasiSeparated (f.app k)) :
+    (hflat : ∀ (k : ℕ) (j : Fin (k + 2)), AlgebraicGeometry.Flat (U.δ j))
+    (hqc : ∀ k : SimplexCategoryᵒᵖ, AlgebraicGeometry.QuasiCompact (f.app k))
+    (hqs : ∀ k : SimplexCategoryᵒᵖ, AlgebraicGeometry.QuasiSeparated (f.app k)) :
     QuasicoherentModules V ⥤ QuasicoherentModules U :=
   (isQuasicoherentOnSiteZariski U).lift
     (ObjectProperty.ι (isQuasicoherentOnSiteZariski V) ⋙ modulePushforward f)
@@ -115,9 +117,9 @@ the two full subcategory inclusions. -/
 @[stacks 07TK]
 public noncomputable def quasicoherentModulePullbackAdjPushforward' (f : V ⟶ U)
     (hcart : NatTrans.Equifibered f)
-    (hflat : ∀ (k : ℕ) (j : Fin (k + 2)), Flat (U.δ j))
-    (hqc : ∀ k : SimplexCategoryᵒᵖ, QuasiCompact (f.app k))
-    (hqs : ∀ k : SimplexCategoryᵒᵖ, QuasiSeparated (f.app k)) :
+    (hflat : ∀ (k : ℕ) (j : Fin (k + 2)), AlgebraicGeometry.Flat (U.δ j))
+    (hqc : ∀ k : SimplexCategoryᵒᵖ, AlgebraicGeometry.QuasiCompact (f.app k))
+    (hqs : ∀ k : SimplexCategoryᵒᵖ, AlgebraicGeometry.QuasiSeparated (f.app k)) :
     quasicoherentModulePullback f ⊣ quasicoherentModulePushforward' f hcart hflat hqc hqs :=
   Adjunction.restrictFullyFaithful (modulePullbackAdjModulePushforward f)
     (isQuasicoherentOnSiteZariski U).fullyFaithfulι
@@ -127,3 +129,4 @@ public noncomputable def quasicoherentModulePullbackAdjPushforward' (f : V ⟶ U
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

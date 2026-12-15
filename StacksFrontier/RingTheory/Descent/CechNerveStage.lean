@@ -27,9 +27,10 @@ of `B₁` over `A₁` descends to a faithfully flat étale `A_i`-algebra `S` wit
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- **An étale cover of a directed colimit descends to a stage.** Let `A` be the colimit of a
 directed system of rings `(G i)` and `B` a faithfully flat étale `A`-algebra. Then for some `i`
@@ -90,6 +91,7 @@ theorem Algebra.Etale.exists_model_of_directed {ι : Type*} [Preorder ι] [IsDir
   exact ⟨e.trans ((Ideal.quotientEquivAlgOfEq A (by rw [funext hq₂])).trans E)⟩
 
 namespace Module.Descent
+open scoped _root_.Module
 
 /-- A ring map onto the image of an injective ring map factors through it. -/
 noncomputable def liftOfRange {X A₁ B₁ : Type*} [CommRing X] [CommRing A₁] [CommRing B₁]
@@ -346,3 +348,4 @@ theorem isNerveReduction_bot_of_le_nilradical (δ : C →ₐ[R] B) (e₁₃ e₂
 end Nerve
 
 end Module.Descent
+end Stacks

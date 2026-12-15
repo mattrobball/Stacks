@@ -54,9 +54,10 @@ shift, and `Hom(Kᵛ, X⟦1⟧) ≅ Hom(Kᵛ[-1], X)` by the shift equivalence o
 * [Stacks Project, Tag 0A63](https://stacks.math.columbia.edu/tag/0A63)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedTensor StacksDraft.DerivedHom
 
 universe u
@@ -569,3 +570,4 @@ end DegreeZeroNamed
 end Deformation.Artin
 
 end
+end Stacks

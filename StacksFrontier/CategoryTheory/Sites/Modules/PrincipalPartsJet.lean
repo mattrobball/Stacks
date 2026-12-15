@@ -139,9 +139,10 @@ does not match syntactically even though it is definitionally the same.
 * [Stacks Project, Tag 03EM](https://stacks.math.columbia.edu/tag/03EM), the internal hom of
   sheaves of modules.
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory Opposite CategoryTheory.Limits TensorProduct
 
 universe v u w m t
 
@@ -1192,3 +1193,4 @@ end PrincipalParts
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

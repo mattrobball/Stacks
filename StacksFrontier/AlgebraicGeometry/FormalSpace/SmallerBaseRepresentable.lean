@@ -36,22 +36,24 @@ the same underlying morphism of schemes.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ⟶ B.obj hS)
 
 /-- **A relative property of morphisms does not get lost under the change of base.** If every
 represented base change of a morphism `k` of presheaves on the big fppf site of `V` has a
 property `Q` of morphisms of schemes, then so does every represented base change of the
 attached morphism on the big fppf site of `S`. -/
-theorem relative_smallerBaseULiftMap (Q : MorphismProperty Scheme.{u})
+theorem relative_smallerBaseULiftMap (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [MorphismProperty.RespectsIso Q] {G G' : (BigFppfOver B V hV)ᵒᵖ ⥤ Type (u + 1)}
     (k : G ⟶ G')
     (hk : (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B V hV)).relative
@@ -88,8 +90,8 @@ theorem relative_smallerBaseULiftMap (Q : MorphismProperty Scheme.{u})
 presheaf on the big fppf site of `V` has a surjective étale atlas by a scheme with an étale-local
 property `P`, then so does the attached presheaf on the big fppf site of `S`: the attached chart
 of the atlas is again surjective and étale, and has the same underlying scheme. -/
-theorem hasEtaleLocalPropertyULift_smallerBaseULift (P : ObjectProperty Scheme.{u})
-    [P.IsLocal Scheme.etalePrecoverage] {G : (BigFppfOver B V hV)ᵒᵖ ⥤ Type (u + 1)}
+theorem hasEtaleLocalPropertyULift_smallerBaseULift (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage] {G : (BigFppfOver B V hV)ᵒᵖ ⥤ Type (u + 1)}
     (hG : Space.HasEtaleLocalPropertyULift.{u + 1} B V hV G P) :
     Space.HasEtaleLocalPropertyULift.{u + 1} B S hS (smallerBaseULift B V S hV hS g G) P := by
   obtain ⟨U₀, f, hsurj, het, hP⟩ := hG
@@ -130,3 +132,4 @@ theorem isLocallyOfFiniteTypeULift_terminal_from_of_smallerBaseULiftHom
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

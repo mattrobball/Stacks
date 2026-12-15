@@ -73,11 +73,13 @@ The completeness and separatedness of `A` enter only through
 * [Stacks Project, Tag 0AIC](https://stacks.math.columbia.edu/tag/0AIC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -85,7 +87,7 @@ universe u
 
 section LimitTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {I : Type (u + 1)} [Category I] (D : I ⥤ BigAffineFppf B S hS)
 
 /-- The **limit topology** on the inverse limit of the section rings of a presentation by affine
@@ -130,15 +132,15 @@ end LimitTopology
 
 section SectionLimit
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
   (I : Type (u + 1)) [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   (D : I ⥤ BigAffineFppf B S hS)
   (J : I → WeakIdeals A)
   (χ : ∀ k : I, CommRingCat.of (A ⧸ (J k).val) ≅
-    Scheme.Γ.obj (op ((BigAffineFppf.toScheme B S hS).obj (D.obj k))))
+    AlgebraicGeometry.Scheme.Γ.obj (op ((BigAffineFppf.toScheme B S hS).obj (D.obj k))))
   (hcompat : ∀ (k l : I) (f : k ⟶ l) (a : A),
-    Scheme.Γ.map ((BigAffineFppf.toScheme B S hS).map (D.map f)).op
+    AlgebraicGeometry.Scheme.Γ.map ((BigAffineFppf.toScheme B S hS).map (D.map f)).op
         ((χ l).hom (Ideal.Quotient.mk (J l).val a)) =
       (χ k).hom (Ideal.Quotient.mk (J k).val a))
 
@@ -339,7 +341,7 @@ cofinal. -/
 @[stacks 0AIC "the associated ring is A = lim Γ(X_λ, 𝒪), with its limit topology, for an \
 arbitrary presentation"]
 theorem exists_continuous_ringEquiv_sections_of_weakIdealColimitPresentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
     (hA : TopologicalRing.IsWeaklyAdmissible A) {X : FppfSheaf B S hS}
     (P : WeakIdealColimitPresentation B S hS A X)
@@ -348,7 +350,7 @@ theorem exists_continuous_ringEquiv_sections_of_weakIdealColimitPresentation
     (hD : ∀ ⦃i j : I⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     (eD : X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
     ∃ e : A ≃+* (sectionDiagram B S hS D ⋙ forget CommRingCat.{u}).sections,
       Continuous e ∧ Continuous e.symm := by
   obtain ⟨J, χ, hcompat, hcof⟩ :=
@@ -360,3 +362,4 @@ theorem exists_continuous_ringEquiv_sections_of_weakIdealColimitPresentation
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

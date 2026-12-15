@@ -107,7 +107,7 @@ noncomputable def rightDerivedPushforwardCompObjIso {Y Z S : Scheme.{u}} (π : Y
 
 /-- Coherence of a module transports backwards along an isomorphism. -/
 private theorem isCoherent_of_iso_of_isCoherent {S : Scheme.{u}} {M N : S.Modules} (e : M ≅ N)
-    (h : N.IsCoherent) : M.IsCoherent :=
+    (h : (Root.SheafOfModules.IsCoherent N)) : (Root.SheafOfModules.IsCoherent M) :=
   have := h
   Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso (R := S.ringCatSheaf) e
 
@@ -117,9 +117,9 @@ theorem isCoherent_rightDerived_pushforward_pushforward_of_isZero {Y Z S : Schem
     (π : Y ⟶ Z) (g : Z ⟶ S) (F : Y.Modules)
     (hF : ∀ n : ℕ, 0 < n → IsZero (((Scheme.Modules.pushforward π).rightDerived n).obj F))
     (n : ℕ)
-    (hn : (((Scheme.Modules.pushforward (π ≫ g)).rightDerived n).obj F).IsCoherent) :
-    (((Scheme.Modules.pushforward g).rightDerived n).obj
-      ((Scheme.Modules.pushforward π).obj F)).IsCoherent :=
+    (hn : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (π ≫ g)).rightDerived n).obj F))) :
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived n).obj
+      ((Scheme.Modules.pushforward π).obj F))) :=
   isCoherent_of_iso_of_isCoherent (rightDerivedPushforwardCompObjIso π g F hF n).symm hn
 
 /-- **Every higher direct image of `π_* F` along `g` is coherent** as soon as the positive higher
@@ -130,10 +130,10 @@ theorem forall_isCoherent_rightDerived_pushforward_pushforward_of_isZero {Y Z S 
     (π : Y ⟶ Z) (g : Z ⟶ S) (F : Y.Modules)
     (hF : ∀ n : ℕ, 0 < n → IsZero (((Scheme.Modules.pushforward π).rightDerived n).obj F))
     (hcomp : ∀ n : ℕ,
-      (((Scheme.Modules.pushforward (π ≫ g)).rightDerived n).obj F).IsCoherent)
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (π ≫ g)).rightDerived n).obj F)))
     (n : ℕ) :
-    (((Scheme.Modules.pushforward g).rightDerived n).obj
-      ((Scheme.Modules.pushforward π).obj F)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived n).obj
+      ((Scheme.Modules.pushforward π).obj F))) :=
   isCoherent_rightDerived_pushforward_pushforward_of_isZero π g F hF n (hcomp n)
 
 /-! ### The same statements in the `ℤ`-indexing of the derived category -/
@@ -144,7 +144,7 @@ indexings of the higher right derived functors are compared by
 theorem isZero_rightDerived_of_isZero_rightDerivedPlus {Y Z : Scheme.{u}} (π : Y ⟶ Z)
     (F : Y.Modules)
     (hF : ∀ n : ℕ, 0 < n →
-      IsZero (((Scheme.Modules.pushforward π).rightDerivedPlus (n : ℤ)).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward π) (n : ℤ))).obj F))
     (n : ℕ) (hn : 0 < n) :
     IsZero (((Scheme.Modules.pushforward π).rightDerived n).obj F) :=
   (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff (Scheme.Modules.pushforward π) n F).2
@@ -153,15 +153,15 @@ theorem isZero_rightDerived_of_isZero_rightDerivedPlus {Y Z : Scheme.{u}} (π : 
 /-- **Coherence in the `ℤ`-indexing from coherence in the `ℕ`-indexing**, across
 `Stacks.DerivedIndexing.rightDerivedIso`. -/
 theorem isCoherentPlus_of_isCoherent {Y S : Scheme.{u}} (g : Y ⟶ S) (M : Y.Modules) (n : ℕ)
-    (h : (((Scheme.Modules.pushforward g).rightDerived n).obj M).IsCoherent) :
-    (((Scheme.Modules.pushforward g).rightDerivedPlus (n : ℤ)).obj M).IsCoherent :=
+    (h : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived n).obj M))) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) (n : ℤ))).obj M)) :=
   isCoherent_of_iso_of_isCoherent
     ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward g) n).app M).symm h
 
 /-- **Coherence in the `ℕ`-indexing from coherence in the `ℤ`-indexing.** -/
 theorem isCoherent_of_isCoherentPlus {Y S : Scheme.{u}} (g : Y ⟶ S) (M : Y.Modules) (n : ℕ)
-    (h : (((Scheme.Modules.pushforward g).rightDerivedPlus (n : ℤ)).obj M).IsCoherent) :
-    (((Scheme.Modules.pushforward g).rightDerived n).obj M).IsCoherent :=
+    (h : (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) (n : ℤ))).obj M))) :
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived n).obj M)) :=
   isCoherent_of_iso_of_isCoherent
     ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward g) n).app M) h
 
@@ -173,12 +173,12 @@ No hypothesis on `π`, on `g` or on the schemes beyond the two displayed. -/
 theorem forall_isCoherentPlus_rightDerived_pushforward_of_isZero {Y Z S : Scheme.{u}}
     (π : Y ⟶ Z) (g : Z ⟶ S) (F : Y.Modules)
     (hF : ∀ n : ℕ, 0 < n →
-      IsZero (((Scheme.Modules.pushforward π).rightDerivedPlus (n : ℤ)).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward π) (n : ℤ))).obj F))
     (hcomp : ∀ n : ℕ,
-      (((Scheme.Modules.pushforward (π ≫ g)).rightDerivedPlus (n : ℤ)).obj F).IsCoherent)
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (π ≫ g)) (n : ℤ))).obj F)))
     (n : ℕ) :
-    (((Scheme.Modules.pushforward g).rightDerivedPlus (n : ℤ)).obj
-      ((Scheme.Modules.pushforward π).obj F)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) (n : ℤ))).obj
+      ((Scheme.Modules.pushforward π).obj F))) :=
   isCoherentPlus_of_isCoherent g _ n
     (forall_isCoherent_rightDerived_pushforward_pushforward_of_isZero π g F
       (isZero_rightDerived_of_isZero_rightDerivedPlus π F hF)

@@ -56,29 +56,31 @@ neighbourhood of that point whose restricted datum is effective.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-! ### The image of a fibre product base changed along an open immersion -/
 
 /-- Precomposing with an isomorphism does not change the image on underlying spaces. -/
-private lemma range_comp_base_of_isIso {A B C : Scheme.{u}} (e : A ⟶ B) [IsIso e] (g : B ⟶ C) :
+private lemma range_comp_base_of_isIso {A B C : AlgebraicGeometry.Scheme.{u}} (e : A ⟶ B) [IsIso e] (g : B ⟶ C) :
     Set.range (e ≫ g).base = Set.range g.base := by
-  have hsurj : Function.Surjective e.base := (Scheme.homeoOfIso (asIso e)).surjective
-  rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Set.range_eq_univ.mpr hsurj,
+  have hsurj : Function.Surjective e.base := (AlgebraicGeometry.Scheme.homeoOfIso (asIso e)).surjective
+  rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Set.range_eq_univ.mpr hsurj,
     Set.image_univ]
 
 section Range
 
-variable {A B Y Z : Scheme.{u}} (ι : A ⟶ B) [IsOpenImmersion ι] (b : B ⟶ Z) (a : A ⟶ Z)
+variable {A B Y Z : AlgebraicGeometry.Scheme.{u}} (ι : A ⟶ B) [AlgebraicGeometry.IsOpenImmersion ι] (b : B ⟶ Z) (a : A ⟶ Z)
   (g : Y ⟶ Z)
 
-omit [IsOpenImmersion ι] in
+omit [AlgebraicGeometry.IsOpenImmersion ι] in
 /-- The base change of an open immersion `ι` in the first factor, read through
 `CategoryTheory.Limits.pullbackRightPullbackFstIso`, is the second projection of
 `A ×_B (B ×_Z Y)`. -/
@@ -94,7 +96,7 @@ lemma pullbackRightPullbackFstIso_hom_comp_pullbackMap
   · rw [Category.assoc, pullback.map, pullback.lift_snd, Category.comp_id,
       pullbackRightPullbackFstIso_hom_snd]
 
-omit [IsOpenImmersion ι] in
+omit [AlgebraicGeometry.IsOpenImmersion ι] in
 /-- The base change of an open immersion `ι` in the second factor, read through
 `CategoryTheory.Limits.pullbackLeftPullbackSndIso`, is the first projection of
 `(Y ×_Z B) ×_B A`. -/
@@ -118,7 +120,7 @@ lemma range_pullbackMapFst_of_isOpenImmersion (hab : a = ι ≫ b)
     Set.range (pullback.map a g b g ι (𝟙 Y) (𝟙 Z) h₁ h₂).base =
       ↑(pullback.fst b g ⁻¹ᵁ ι.opensRange) := by
   subst hab
-  rw [← IsOpenImmersion.range_pullbackSnd ι (pullback.fst b g),
+  rw [← AlgebraicGeometry.IsOpenImmersion.range_pullbackSnd ι (pullback.fst b g),
     ← pullbackRightPullbackFstIso_hom_comp_pullbackMap ι b g h₁ h₂, range_comp_base_of_isIso]
 
 /-- **The image of a fibre product base changed along an open immersion in the second factor.**
@@ -129,14 +131,14 @@ lemma range_pullbackMapSnd_of_isOpenImmersion (hab : a = ι ≫ b)
     Set.range (pullback.map g a g b (𝟙 Y) ι (𝟙 Z) h₁ h₂).base =
       ↑(pullback.snd g b ⁻¹ᵁ ι.opensRange) := by
   subst hab
-  rw [← IsOpenImmersion.range_pullbackFst ι (pullback.snd g b),
+  rw [← AlgebraicGeometry.IsOpenImmersion.range_pullbackFst ι (pullback.snd g b),
     ← pullbackLeftPullbackSndIso_hom_comp_pullbackMap ι b g h₁ h₂, range_comp_base_of_isIso]
 
 end Range
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} {D E : DescentDatum f}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {D E : DescentDatum f}
 
 /-! ### The compatibility square on the literal fibre products -/
 
@@ -208,15 +210,15 @@ theorem isTransitionInvariant_inf {W₁ W₂ : D.over.left.Opens}
     (h₁ : D.IsTransitionInvariant W₁) (h₂ : D.IsTransitionInvariant W₂) :
     D.IsTransitionInvariant (W₁ ⊓ W₂) := by
   have hinj : Function.Injective D.transitionPullbackIso.hom.base :=
-    (Scheme.homeoOfIso D.transitionPullbackIso).injective
+    (AlgebraicGeometry.Scheme.homeoOfIso D.transitionPullbackIso).injective
   have e : ∀ W : D.over.left.Opens, D.IsTransitionInvariant W →
       D.transitionPullbackIso.hom.base ''
         ((pullback.fst (D.over.hom ≫ f) f).base ⁻¹' (W : Set _)) =
         (pullback.snd f (D.over.hom ≫ f)).base ⁻¹' (W : Set _) := fun W h ↦ by
-    simpa only [Scheme.Hom.coe_image, TopologicalSpace.Opens.map_coe] using
+    simpa only [AlgebraicGeometry.Scheme.Hom.coe_image, TopologicalSpace.Opens.map_coe] using
       TopologicalSpace.Opens.ext_iff.mp h
   apply TopologicalSpace.Opens.ext
-  simp only [Scheme.Hom.coe_image, TopologicalSpace.Opens.map_coe,
+  simp only [AlgebraicGeometry.Scheme.Hom.coe_image, TopologicalSpace.Opens.map_coe,
     TopologicalSpace.Opens.coe_inf, Set.preimage_inter]
   rw [Set.image_inter hinj, e W₁ h₁, e W₂ h₂]
 
@@ -224,9 +226,9 @@ variable (D) in
 /-- **The whole of `V` is an invariant open.** -/
 theorem isTransitionInvariant_top : D.IsTransitionInvariant ⊤ := by
   have hsurj : Function.Surjective D.transitionPullbackIso.hom.base :=
-    (Scheme.homeoOfIso D.transitionPullbackIso).surjective
+    (AlgebraicGeometry.Scheme.homeoOfIso D.transitionPullbackIso).surjective
   apply TopologicalSpace.Opens.ext
-  simp only [Scheme.Hom.coe_image, TopologicalSpace.Opens.map_coe,
+  simp only [AlgebraicGeometry.Scheme.Hom.coe_image, TopologicalSpace.Opens.map_coe,
     TopologicalSpace.Opens.coe_top, Set.preimage_univ, Set.image_univ]
   exact Set.range_eq_univ.mpr hsurj
 
@@ -245,25 +247,25 @@ theorem isTransitionInvariant_preimage (g : D ⟶ E) {W : E.over.left.Opens}
         (pullback.fst (D.over.hom ≫ f) f ⁻¹ᵁ ((g.hom ()).left ⁻¹ᵁ W))
       = (D.transitionPullbackIso.inv ≫ pullback.fst (D.over.hom ≫ f) f ≫
           (g.hom ()).left) ⁻¹ᵁ W := by
-        rw [Scheme.Hom.comp_preimage, Scheme.Hom.comp_preimage, Scheme.Hom.inv_preimage]
+        rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Hom.inv_preimage]
     _ = (homTargetMap g ≫ E.transitionPullbackIso.inv ≫
           pullback.fst (E.over.hom ≫ f) f) ⁻¹ᵁ W := by
         rw [← homSourceMap_comp_fst g, ← Category.assoc, hinv, Category.assoc]
     _ = homTargetMap g ⁻¹ᵁ (pullback.snd f (E.over.hom ≫ f) ⁻¹ᵁ W) := by
-        rw [Scheme.Hom.comp_preimage, Scheme.Hom.comp_preimage, Scheme.Hom.inv_preimage, hW]
+        rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Hom.inv_preimage, hW]
     _ = pullback.snd f (D.over.hom ≫ f) ⁻¹ᵁ ((g.hom ()).left ⁻¹ᵁ W) := by
-        rw [← Scheme.Hom.comp_preimage, homTargetMap_comp_snd g, Scheme.Hom.comp_preimage]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, homTargetMap_comp_snd g, AlgebraicGeometry.Scheme.Hom.comp_preimage]
 
 /-! ### The image of an open sub-datum is an invariant open -/
 
 /-- **The image of a morphism of descent data whose component is an open immersion is an
 invariant open.** -/
-theorem isTransitionInvariant_opensRange (i : E ⟶ D) [IsOpenImmersion (i.hom ()).left] :
+theorem isTransitionInvariant_opensRange (i : E ⟶ D) [AlgebraicGeometry.IsOpenImmersion (i.hom ()).left] :
     D.IsTransitionInvariant (i.hom ()).left.opensRange := by
   have hab : E.over.hom ≫ f = (i.hom ()).left ≫ (D.over.hom ≫ f) := by
     rw [← Category.assoc, Over.w]
   apply TopologicalSpace.Opens.ext
-  rw [Scheme.Hom.coe_image]
+  rw [AlgebraicGeometry.Scheme.Hom.coe_image]
   have h1 : ((pullback.fst (D.over.hom ≫ f) f ⁻¹ᵁ (i.hom ()).left.opensRange :
       (pullback (D.over.hom ≫ f) f).Opens) : Set _) = Set.range (homSourceMap i).base :=
     (range_pullbackMapFst_of_isOpenImmersion (i.hom ()).left (D.over.hom ≫ f)
@@ -296,8 +298,8 @@ lemma restrictOpenHom_hom_left (W : D.over.left.Opens) (hW : D.IsTransitionInvar
 /-- The component of `AlgebraicGeometry.DescentDatum.restrictOpenHom` is an open immersion. -/
 instance isOpenImmersion_restrictOpenHom_hom_left (D : DescentDatum f)
     (W : D.over.left.Opens) (hW : D.IsTransitionInvariant W) :
-    IsOpenImmersion ((D.restrictOpenHom W hW).hom ()).left :=
-  inferInstanceAs (IsOpenImmersion W.ι)
+    AlgebraicGeometry.IsOpenImmersion ((D.restrictOpenHom W hW).hom ()).left :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion W.ι)
 
 /-! ### An open sub-datum is the restriction to its image -/
 
@@ -355,22 +357,22 @@ end Iso
 
 /-- The identification of the scheme carried by an open sub-datum with the open subscheme of
 `V` cut out by its image, on underlying schemes. -/
-def overLeftRestrictOpenIso (i : E ⟶ D) [IsOpenImmersion (i.hom ()).left] :
+def overLeftRestrictOpenIso (i : E ⟶ D) [AlgebraicGeometry.IsOpenImmersion (i.hom ()).left] :
     E.over.left ≅ ((i.hom ()).left.opensRange : D.over.left.Opens).toScheme :=
-  IsOpenImmersion.isoOfRangeEq (i.hom ()).left
-    ((i.hom ()).left.opensRange : D.over.left.Opens).ι (by rw [Scheme.Opens.range_ι]; rfl)
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (i.hom ()).left
+    ((i.hom ()).left.opensRange : D.over.left.Opens).ι (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; rfl)
 
 /-- `AlgebraicGeometry.DescentDatum.overLeftRestrictOpenIso` factors the component of the
 morphism it is built from through the open immersion `W ⟶ V`. -/
 @[simp]
-lemma overLeftRestrictOpenIso_hom_comp_ι (i : E ⟶ D) [IsOpenImmersion (i.hom ()).left] :
+lemma overLeftRestrictOpenIso_hom_comp_ι (i : E ⟶ D) [AlgebraicGeometry.IsOpenImmersion (i.hom ()).left] :
     (overLeftRestrictOpenIso i).hom ≫
         ((i.hom ()).left.opensRange : D.over.left.Opens).ι = (i.hom ()).left :=
-  IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
 
 /-- The identification of the scheme over `X` carried by an open sub-datum with the open
 subscheme of `V` cut out by its image. -/
-def overRestrictOpenIso (i : E ⟶ D) [IsOpenImmersion (i.hom ()).left] :
+def overRestrictOpenIso (i : E ⟶ D) [AlgebraicGeometry.IsOpenImmersion (i.hom ()).left] :
     E.over ≅ D.restrictOpenObj (i.hom ()).left.opensRange :=
   Over.isoMk (overLeftRestrictOpenIso i) (by
     change (overLeftRestrictOpenIso i).hom ≫
@@ -380,7 +382,7 @@ def overRestrictOpenIso (i : E ⟶ D) [IsOpenImmersion (i.hom ()).left] :
 
 /-- `AlgebraicGeometry.DescentDatum.overRestrictOpenIso` is compatible with the component of
 the morphism it is built from. -/
-lemma overRestrictOpenIso_hom_comp (i : E ⟶ D) [IsOpenImmersion (i.hom ()).left] :
+lemma overRestrictOpenIso_hom_comp (i : E ⟶ D) [AlgebraicGeometry.IsOpenImmersion (i.hom ()).left] :
     (overRestrictOpenIso i).hom ≫ D.restrictOpenι (i.hom ()).left.opensRange = i.hom () := by
   ext
   change (overLeftRestrictOpenIso i).hom ≫
@@ -388,7 +390,7 @@ lemma overRestrictOpenIso_hom_comp (i : E ⟶ D) [IsOpenImmersion (i.hom ()).lef
   exact overLeftRestrictOpenIso_hom_comp_ι i
 
 /-- **An open sub-datum is isomorphic to the restriction of `D` to its image.** -/
-def restrictOpenIsoOpensRange (i : E ⟶ D) [IsOpenImmersion (i.hom ()).left] :
+def restrictOpenIsoOpensRange (i : E ⟶ D) [AlgebraicGeometry.IsOpenImmersion (i.hom ()).left] :
     E ≅ D.restrictOpen (i.hom ()).left.opensRange (isTransitionInvariant_opensRange i) :=
   restrictOpenIso _ (isTransitionInvariant_opensRange i) i (overRestrictOpenIso i)
     (overRestrictOpenIso_hom_comp i)
@@ -402,7 +404,7 @@ theorem exists_openImmersionHom_isEffective_iff (D : DescentDatum f) (v : D.over
     (∃ (W : D.over.left.Opens) (hW : D.IsTransitionInvariant W),
         v ∈ W ∧ DescentData.IsEffective (D.restrictOpen W hW)) ↔
       ∃ (E : DescentDatum f) (i : E ⟶ D) (w : E.over.left),
-        IsOpenImmersion (i.hom ()).left ∧ (i.hom ()).left.base w = v ∧
+        AlgebraicGeometry.IsOpenImmersion (i.hom ()).left ∧ (i.hom ()).left.base w = v ∧
           DescentData.IsEffective E := by
   refine ⟨fun ⟨W, hW, hv, hEff⟩ ↦
     ⟨D.restrictOpen W hW, D.restrictOpenHom W hW, ⟨v, hv⟩, inferInstance, rfl, hEff⟩,
@@ -414,3 +416,4 @@ end DescentDatum
 end AlgebraicGeometry
 
 end
+end Stacks

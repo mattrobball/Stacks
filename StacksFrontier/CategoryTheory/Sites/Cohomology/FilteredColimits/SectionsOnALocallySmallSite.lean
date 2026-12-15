@@ -225,7 +225,7 @@ attribute [local instance] essentiallySmall_asSmall
 containing the site. -/
 theorem hasSheafify_largeCoefficients (J : GrothendieckTopology C) :
     HasSheafify J Ab.{max z v u} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max z v u, v, u} J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max z v u, v, u} J
 
 attribute [local instance] hasSheafify_largeCoefficients
 

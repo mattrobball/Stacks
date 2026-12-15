@@ -426,9 +426,9 @@ map `μ : B ⊗_A B → B` makes `B` a flat `(B ⊗_A B)`-module. Let `N` be a
 `B`-module. If `N` is flat as an `A`-module, then `N` is flat as a
 `B`-module. -/
 @[stacks 092C]
-theorem flat_of_flat_of_mul_flat
+theorem _root_.Stacks.flat_of_flat_of_mul_flat
     (A B : Type*) [CommRing A] [CommRing B] [Algebra A B]
-    (hB : Algebra.MulFlat A B)
+    (hB : Stacks.Algebra.MulFlat A B)
     (N : Type*) [AddCommGroup N] [Module B N]
     [Module A N] [IsScalarTower A B N]
     (hN : Module.Flat A N) :

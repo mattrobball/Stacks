@@ -48,11 +48,13 @@ classification.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
-open Matrix
+open _root_.Matrix
 
 private lemma no_four_neighbors_of_degree_le_three {V : Type*} [Fintype V]
     (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -794,3 +796,4 @@ public theorem classify_connected_proper_minusTwo_subgraph (T : NumericalType)
             · exact finish c a b hac.symm hbc.symm hab hxc hxa hxb hc
 
 end AlgebraicGeometry.NumericalType
+end Stacks

@@ -50,11 +50,12 @@ explicit ones defined here rather than whichever ones a bundled construction hap
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace DifferentialGradedAlgebra
 
-open scoped TensorProduct DirectSum
+open scoped TensorProduct _root_.DirectSum
 
 variable {R : Type u} [CommRing R]
 variable (A : DifferentialGradedAlgebra R)
@@ -591,3 +592,4 @@ public lemma tensorProductDifferential_tmul (p : ℤ) (a : A.grading p) (b : B.A
   tensorProductDifferential_tmul_aux A B p a b
 
 end DifferentialGradedAlgebra
+end Stacks

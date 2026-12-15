@@ -256,7 +256,7 @@ immersions whose images cover the target, the canonical descent functor of
 `AlgebraicGeometry.modulePullbackPseudofunctor` on all sheaves of modules is faithful. -/
 theorem faithful_toDescentData_of_iSup_opensRange_eq_top (f : ∀ i, X i ⟶ S)
     [∀ i, IsOpenImmersion (f i)] (hf : ⨆ i, (f i).opensRange = ⊤) :
-    (modulePullbackPseudofunctor.toDescentData f).Faithful where
+    (AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData f).Faithful where
   map_injective {_M _N _φ _ψ} h :=
     hom_ext_of_pullback_map_eq f hf fun i ↦ congrArg (fun θ ↦ θ.hom i) h
 
@@ -267,17 +267,17 @@ This is the separated half of the full faithfulness asserted by Stacks 023E; the
 is the gluing of morphisms, which is not proved here. -/
 theorem faithful_canonicalDescentFunctor_zariski (f : ∀ i, X i ⟶ S)
     [∀ i, IsOpenImmersion (f i)] (hf : ⨆ i, (f i).opensRange = ⊤) :
-    (canonicalDescentFunctor f).Faithful where
+    (AlgebraicGeometry.canonicalDescentFunctor f).Faithful where
   map_injective {_M _N φ ψ} h := by
     apply ObjectProperty.hom_ext
     refine hom_ext_of_pullback_map_eq f hf fun i ↦ ?_
-    exact (canonicalDescentFunctor_map_hom_hom f φ i).symm.trans
-      ((congrArg (fun θ ↦ θ.hom.hom i) h).trans (canonicalDescentFunctor_map_hom_hom f ψ i))
+    exact (AlgebraicGeometry.canonicalDescentFunctor_map_hom_hom f φ i).symm.trans
+      ((congrArg (fun θ ↦ θ.hom.hom i) h).trans (AlgebraicGeometry.canonicalDescentFunctor_map_hom_hom f ψ i))
 
 /-- **The faithfulness half of Stacks 023E**, for an open covering of a scheme in the form of an
 `AlgebraicGeometry.Scheme.OpenCover`. -/
 theorem faithful_canonicalDescentFunctor_openCover (𝒰 : Scheme.OpenCover.{v} S) :
-    (canonicalDescentFunctor 𝒰.f).Faithful :=
+    (AlgebraicGeometry.canonicalDescentFunctor 𝒰.f).Faithful :=
   faithful_canonicalDescentFunctor_zariski 𝒰.f 𝒰.iSup_opensRange
 
 end Faithful
@@ -330,16 +330,16 @@ produced on the base is quasi-coherent by
 `Stacks.Descent.isQuasicoherent_of_pullback_zariski`. -/
 theorem isEffective_of_essSurj_zariski (f : ∀ i, X i ⟶ S) [∀ i, IsOpenImmersion (f i)]
     (hf : ⨆ i, (f i).opensRange = ⊤)
-    [(modulePullbackPseudofunctor.toDescentData f).EssSurj]
-    (D : QuasicoherentDescentData f) : D.IsEffective :=
+    [(AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData f).EssSurj]
+    (D : AlgebraicGeometry.QuasicoherentDescentData f) : D.IsEffective :=
   isEffective_of_essSurj (isQuasicoherent_of_pullback_zariski f hf) D
 
 /-- **The effectivity half of Stacks 023E, reduced to the gluing of arbitrary sheaves of
 modules**, for an open covering of a scheme in the form of an
 `AlgebraicGeometry.Scheme.OpenCover`. -/
 theorem isEffective_of_essSurj_openCover (𝒰 : Scheme.OpenCover.{v} S)
-    [(modulePullbackPseudofunctor.toDescentData 𝒰.f).EssSurj]
-    (D : QuasicoherentDescentData 𝒰.f) : D.IsEffective :=
+    [(AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData 𝒰.f).EssSurj]
+    (D : AlgebraicGeometry.QuasicoherentDescentData 𝒰.f) : D.IsEffective :=
   isEffective_of_essSurj_zariski 𝒰.f 𝒰.iSup_opensRange D
 
 end Quasicoherent
@@ -359,12 +359,12 @@ fpqc topology; the Zariski case is
 `Stacks.Descent.nonempty_fullyFaithful_canonicalDescentFunctor_openCover_of_isPrestack`. -/
 theorem nonempty_fullyFaithful_canonicalDescentFunctor_of_isPrestack_of_sieve_mem
     [qcohPseudofunctor.IsPrestack J] (hf : Sieve.ofArrows X f ∈ J S) :
-    Nonempty (canonicalDescentFunctor f).FullyFaithful := by
+    Nonempty (AlgebraicGeometry.canonicalDescentFunctor f).FullyFaithful := by
   have hb := (Functor.FullyFaithful.nonempty_iff_map_bijective
     (qcohPseudofunctor.toDescentData f)).1
       ⟨qcohPseudofunctor.fullyFaithfulToDescentData f hf⟩
   refine (Functor.FullyFaithful.nonempty_iff_map_bijective _).2 fun M N ↦ ?_
-  have hcomp : ((canonicalDescentFunctor f).map : (M ⟶ N) → _) =
+  have hcomp : ((AlgebraicGeometry.canonicalDescentFunctor f).map : (M ⟶ N) → _) =
       homForget ∘ ((qcohPseudofunctor.toDescentData f).map : (M ⟶ N) → _) :=
     funext fun φ ↦ canonicalDescentFunctor_map_eq φ
   rw [hcomp]
@@ -381,7 +381,7 @@ quasi-coherent descent datum for `f` is effective.
 along `f`, because quasi-coherence is part of the objects of
 `Stacks.Descent.qcohPseudofunctor`. -/
 theorem isEffective_of_isStack_of_sieve_mem [qcohPseudofunctor.IsStack J]
-    (hf : Sieve.ofArrows X f ∈ J S) (D : QuasicoherentDescentData f) : D.IsEffective := by
+    (hf : Sieve.ofArrows X f ∈ J S) (D : AlgebraicGeometry.QuasicoherentDescentData f) : D.IsEffective := by
   have := qcohPseudofunctor.isEquivalence_toDescentData f hf
   obtain ⟨M, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage
     (F := qcohPseudofunctor.toDescentData f) (descentDataLift D)
@@ -392,14 +392,14 @@ theorem isEffective_of_isStack_of_sieve_mem [qcohPseudofunctor.IsStack J]
 /-- **The full faithfulness half of Stacks 023E, reduced to the Zariski prestack condition.** -/
 theorem nonempty_fullyFaithful_canonicalDescentFunctor_openCover_of_isPrestack
     [qcohPseudofunctor.IsPrestack Scheme.zariskiTopology.{u}] (𝒰 : Scheme.OpenCover.{v} S) :
-    Nonempty (canonicalDescentFunctor 𝒰.f).FullyFaithful :=
+    Nonempty (AlgebraicGeometry.canonicalDescentFunctor 𝒰.f).FullyFaithful :=
   nonempty_fullyFaithful_canonicalDescentFunctor_of_isPrestack_of_sieve_mem
     𝒰.mem_grothendieckTopology
 
 /-- **The effectivity half of Stacks 023E, reduced to the Zariski stack condition.** -/
 theorem isEffective_openCover_of_isStack
     [qcohPseudofunctor.IsStack Scheme.zariskiTopology.{u}] (𝒰 : Scheme.OpenCover.{v} S)
-    (D : QuasicoherentDescentData 𝒰.f) : D.IsEffective :=
+    (D : AlgebraicGeometry.QuasicoherentDescentData 𝒰.f) : D.IsEffective :=
   isEffective_of_isStack_of_sieve_mem 𝒰.mem_grothendieckTopology D
 
 end Reduction

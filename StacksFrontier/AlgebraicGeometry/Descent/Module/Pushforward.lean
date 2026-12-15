@@ -30,11 +30,13 @@ the transition maps makes this restriction well-defined.  The functor is marked
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 noncomputable section
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 open CategoryTheory TensorProduct
 
@@ -85,3 +87,4 @@ def pushforward : DescentData.{u, v, w} R A ⥤ ModuleCat.{w} R where
 end ModuleCat
 
 end
+end Stacks

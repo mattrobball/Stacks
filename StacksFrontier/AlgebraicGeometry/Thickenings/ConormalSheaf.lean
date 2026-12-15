@@ -116,7 +116,7 @@ only for the induced morphism of conormal sheaves, so it does not depend on the 
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

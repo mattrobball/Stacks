@@ -71,7 +71,7 @@ namespace AlgebraicGeometry
 /-- The data chosen at a point `s` of the base: an index `i` of the given family, a scheme `T`
 over `S` which is fppf and locally quasi-finite over `S`, a factorization of `T ⟶ S` through
 the `i`-th member, and a point of `T` above `s`. -/
-private structure FppfRefinementData {S : Scheme.{u}}
+private structure _root_.Stacks.AlgebraicGeometry.FppfRefinementData {S : Scheme.{u}}
     (𝒰 : S.Cover.{v} Scheme.fppfPrecoverage) (s : S) where
   /-- The index of the member of `𝒰` that the chosen morphism factors through. -/
   i : 𝒰.I₀
@@ -95,24 +95,24 @@ private structure FppfRefinementData {S : Scheme.{u}}
 refinement whose members are locally quasi-finite over the scheme.
 
 The form without the hypothesis is `AlgebraicGeometry.hasLocallyQuasiFiniteRefinement`. -/
-theorem hasLocallyQuasiFiniteRefinement_of_hasQuasiFiniteSlices
-    (h0570 : HasQuasiFiniteSlices.{u}) {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.hasLocallyQuasiFiniteRefinement_of_hasQuasiFiniteSlices
+    (h0570 : Stacks.AlgebraicGeometry.HasQuasiFiniteSlices.{u}) {S : Scheme.{u}}
     (𝒰 : S.Cover.{v} Scheme.fppfPrecoverage) :
-    HasLocallyQuasiFiniteRefinement 𝒰 := by
+    Stacks.AlgebraicGeometry.HasLocallyQuasiFiniteRefinement 𝒰 := by
   classical
   have hmap (i : 𝒰.I₀) : Flat (𝒰.f i) ∧ LocallyOfFinitePresentation (𝒰.f i) := 𝒰.map_prop i
   have : Scheme.JointlySurjective Scheme.fppfPrecoverage := by
     change Scheme.JointlySurjective (Scheme.precoverage (@Flat ⊓ @LocallyOfFinitePresentation))
     infer_instance
-  have hd (s : S) : Nonempty (FppfRefinementData 𝒰 s) := by
+  have hd (s : S) : Nonempty (Stacks.AlgebraicGeometry.FppfRefinementData 𝒰 s) := by
     obtain ⟨i, hi⟩ := 𝒰.exists_eq s
     have := (hmap i).1
     have := (hmap i).2
     obtain ⟨T, g, h, hfac, hflat, hlfp, hlft, hlqf, hrange⟩ :=
-      exists_flat_locallyQuasiFinite_factorization_through_of_hasQuasiFiniteSlices
+      Stacks.AlgebraicGeometry.exists_flat_locallyQuasiFinite_factorization_through_of_hasQuasiFiniteSlices
         h0570 (𝒰.f i) s hi
     exact ⟨⟨i, T, g, h, hfac, ⟨hflat, hlfp⟩, ⟨hlft, hlqf⟩, hrange⟩⟩
-  let d (s : S) : FppfRefinementData 𝒰 s := Classical.choice (hd s)
+  let d (s : S) : Stacks.AlgebraicGeometry.FppfRefinementData 𝒰 s := Classical.choice (hd s)
   let 𝒱 : S.Cover.{u} Scheme.fppfPrecoverage :=
     Scheme.Cover.mkOfCovers S (fun s => (d s).T) (fun s => (d s).g)
       (fun s => ⟨s, (d s).covers⟩) (fun s => (d s).fppf)
@@ -123,10 +123,10 @@ theorem hasLocallyQuasiFiniteRefinement_of_hasQuasiFiniteSlices
 covering `{T_j ⟶ S}`, indexed by the points of `S`, each member of which is locally
 quasi-finite over `S`. -/
 @[stacks 0572]
-theorem hasLocallyQuasiFiniteRefinement {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.hasLocallyQuasiFiniteRefinement {S : Scheme.{u}}
     (𝒰 : S.Cover.{v} Scheme.fppfPrecoverage) :
-    HasLocallyQuasiFiniteRefinement 𝒰 :=
-  hasLocallyQuasiFiniteRefinement_of_hasQuasiFiniteSlices hasQuasiFiniteSlices 𝒰
+    Stacks.AlgebraicGeometry.HasLocallyQuasiFiniteRefinement 𝒰 :=
+  Stacks.AlgebraicGeometry.hasLocallyQuasiFiniteRefinement_of_hasQuasiFiniteSlices Stacks.AlgebraicGeometry.hasQuasiFiniteSlices 𝒰
 
 end AlgebraicGeometry
 
@@ -138,11 +138,11 @@ namespace Stacks.Topologies.Fppf
 
 The form without the hypothesis is `Stacks.Topologies.Fppf.etaleFiniteLocallyFreeDominates`. -/
 theorem etaleFiniteLocallyFreeDominates_of_hasQuasiFiniteSlices
-    (h0570 : HasQuasiFiniteSlices.{u}) {S : Scheme.{u}}
+    (h0570 : AlgebraicGeometry.HasQuasiFiniteSlices.{u}) {S : Scheme.{u}}
     (𝒰 : S.Cover.{v} Scheme.fppfPrecoverage) :
-    EtaleFiniteLocallyFreeDominates 𝒰 :=
+    AlgebraicGeometry.EtaleFiniteLocallyFreeDominates 𝒰 :=
   etaleFiniteLocallyFreeDominates_of_hasLocallyQuasiFiniteRefinement 𝒰
-    (hasLocallyQuasiFiniteRefinement_of_hasQuasiFiniteSlices h0570 𝒰)
+    (AlgebraicGeometry.hasLocallyQuasiFiniteRefinement_of_hasQuasiFiniteSlices h0570 𝒰)
 
 /-- **Stacks Project, Tag 0DET.** An fppf covering `{S_i ⟶ S}` is refined by an fppf covering
 `{V_a ⟶ S}` whose members factor as `V_a ⟶ S'_a ⟶ S` with `{S'_a ⟶ S}` an étale covering and
@@ -150,9 +150,9 @@ theorem etaleFiniteLocallyFreeDominates_of_hasQuasiFiniteSlices
 @[stacks 0DET]
 theorem etaleFiniteLocallyFreeDominates {S : Scheme.{u}}
     (𝒰 : S.Cover.{v} Scheme.fppfPrecoverage) :
-    EtaleFiniteLocallyFreeDominates 𝒰 :=
+    AlgebraicGeometry.EtaleFiniteLocallyFreeDominates 𝒰 :=
   etaleFiniteLocallyFreeDominates_of_hasLocallyQuasiFiniteRefinement 𝒰
-    (hasLocallyQuasiFiniteRefinement 𝒰)
+    (AlgebraicGeometry.hasLocallyQuasiFiniteRefinement 𝒰)
 
 /-- **Stacks Project, Tag 05WN**, granted [Stacks, Tag 0570] in the form
 `AlgebraicGeometry.HasQuasiFiniteSlices`: an fppf covering is refined by a family obtained by
@@ -162,7 +162,7 @@ Zariski open cover, and another surjective finite locally free morphism.
 The form without the hypothesis is
 `Stacks.Topologies.Fppf.exists_openCover_finiteLocallyFree_refinement`. -/
 theorem exists_openCover_finiteLocallyFree_refinement_of_hasQuasiFiniteSlices
-    (h0570 : HasQuasiFiniteSlices.{u}) (S : Scheme.{u})
+    (h0570 : AlgebraicGeometry.HasQuasiFiniteSlices.{u}) (S : Scheme.{u})
     (𝒮 : S.Cover.{v} Scheme.fppfPrecoverage) :
     ∃ (𝒰 : S.OpenCover.{max u v})
       (W : 𝒰.I₀ → Scheme.{u})
@@ -179,7 +179,7 @@ theorem exists_openCover_finiteLocallyFree_refinement_of_hasQuasiFiniteSlices
       ∀ j k, ∃ i, ∃ l : T j k ⟶ 𝒮.X i,
         l ≫ 𝒮.f i = h j k ≫ (𝒲 j).f k ≫ g j ≫ 𝒰.f j :=
   exists_openCover_finiteLocallyFree_refinement_of_locallyQuasiFinite S 𝒮
-    (hasLocallyQuasiFiniteRefinement_of_hasQuasiFiniteSlices h0570 𝒮)
+    (AlgebraicGeometry.hasLocallyQuasiFiniteRefinement_of_hasQuasiFiniteSlices h0570 𝒮)
 
 /-- **Stacks Project, Tag 05WN.** Let `𝒮 = {S_i ⟶ S}` be an fppf covering of a scheme. Then
 there are a Zariski open covering `S = ⋃ U_j`, surjective finite locally free morphisms
@@ -206,7 +206,7 @@ theorem exists_openCover_finiteLocallyFree_refinement (S : Scheme.{u})
         Scheme.fppfPrecoverage S ∧
       ∀ j k, ∃ i, ∃ l : T j k ⟶ 𝒮.X i,
         l ≫ 𝒮.f i = h j k ≫ (𝒲 j).f k ≫ g j ≫ 𝒰.f j :=
-  exists_openCover_finiteLocallyFree_refinement_of_hasQuasiFiniteSlices hasQuasiFiniteSlices S 𝒮
+  exists_openCover_finiteLocallyFree_refinement_of_hasQuasiFiniteSlices AlgebraicGeometry.hasQuasiFiniteSlices S 𝒮
 
 end Stacks.Topologies.Fppf
 

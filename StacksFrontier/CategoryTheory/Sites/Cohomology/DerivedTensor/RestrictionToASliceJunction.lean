@@ -108,16 +108,16 @@ open Stacks.DerivedTensor.ExtensionByZero (restriction restrictionComplex
 
 universe d u
 
-attribute [local instance] AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing
-  AlgebraicGeometry.RingedSite.presheafOfModulesMonoidalCategory
-  AlgebraicGeometry.RingedSite.ringSheafOverSectionsCommRing
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing
+  Stacks.AlgebraicGeometry.RingedSite.presheafOfModulesMonoidalCategory
+  Stacks.AlgebraicGeometry.RingedSite.ringSheafOverSectionsCommRing
   Stacks.hasSheafCompose_forget₂_commRingCat
 
 namespace Stacks.DerivedTensor.SliceRestriction
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.tensorComplex
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -145,7 +145,7 @@ def restrictTensorComplexOver (A B : CochainComplex (Modules X.O) ℤ) :
     (restrictionComplex X U).obj (((tensorComplex X.O).obj A).obj B) ⟶
       ((tensorComplex (X.O.over U)).obj ((restrictionComplex X U).obj A)).obj
         ((restrictionComplex X U).obj B) :=
-  (RingedSite.tensorComplexOverIso X U A B).hom
+  (AlgebraicGeometry.RingedSite.tensorComplexOverIso X U A B).hom
 
 /-- **The four factors of `derivedTensorRestrictIsoOfKFlat`, written out.** The isomorphism is
 a `≪≫` of four, so this is `rfl`; it is hoisted into a lemma because `simp` cannot unfold the
@@ -246,7 +246,7 @@ lemma tensorComplexOverIsoSquare :
     (restrictionComplex X U).map (tensorComplexPairMap X a b) ≫
         restrictTensorComplexOver X U A' B' =
       restrictTensorComplexOver X U A B ≫ tensorComplexOverPairMap X U a b :=
-  RingedSite.tensorComplexOverIso_hom_naturality_mapBifunctorMap X U a b
+  AlgebraicGeometry.RingedSite.tensorComplexOverIso_hom_naturality_mapBifunctorMap X U a b
 
 omit [HasDerivedCategory.{d} (Modules X.O)] in
 /-- **The fourth square**: the comparison of Stacks 06YU on the site over `U`, read through its
@@ -456,7 +456,7 @@ Stacks 06YS, and the comparison on those pairs is natural by
 `derivedTensorRestrictModelIso_natural`. -/
 def derivedTensorRestrictNatIso :
     tensorRestrictSourceFunctor X U T ≅ tensorRestrictTargetFunctor X U TU :=
-  NatIso.ofModels (tensorRestrictSourceFunctor X U T) (tensorRestrictTargetFunctor X U TU)
+  CategoryTheory.NatIso.ofModels (tensorRestrictSourceFunctor X U T) (tensorRestrictTargetFunctor X U TU)
     (tensorRestrictModelObject X) (derivedTensorRestrictModelIso X U T TU)
     (derivedTensorRestrictModelIso_natural X U T TU)
     (tensorRestrictChosenModel X) (tensorRestrictChosenModelIso X)
@@ -466,7 +466,7 @@ from. -/
 lemma derivedTensorRestrictNatIso_hom_app_models (n : tensorRestrictModels X) :
     (derivedTensorRestrictNatIso X U T TU).hom.app (tensorRestrictModelObject X n) =
       (derivedTensorRestrictModelIso X U T TU n).hom :=
-  NatIso.ofModels_hom_app_models _ _ _ _ _ _ _ n
+  CategoryTheory.NatIso.ofModels_hom_app_models _ _ _ _ _ _ _ n
 
 end Models
 

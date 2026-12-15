@@ -37,13 +37,15 @@ of finite presentation is smooth at a point at which its fibre is smooth (Tag 01
 * [Stacks Project, Tag 01V9](https://stacks.math.columbia.edu/tag/01V9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A localisation of a finite type algebra over a field at a prime is formally smooth as soon as
 it is a regular local ring with geometrically reduced residue field (Tags 030W and 00TV). -/
@@ -76,66 +78,66 @@ morphism to the spectrum of a field `k`, locally of finite type, is smooth at a 
 local ring is a regular local ring and whose residue field is geometrically reduced over `k`. -/
 @[ega "0 19.0.2" "IV", ega "IV 17.15.1" "sufficiency"]
 public theorem smoothAt_of_isRegularLocalRing_of_isGeometricallyReduced_residueField
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    [LocallyOfFiniteType f] (x : X) [IsRegularLocalRing (X.presheaf.stalk x)]
-    (hgeo : letI : Algebra k ((Spec (CommRingCat.of k)).presheaf.stalk (f x)) :=
-        StructureSheaf.stalkAlgebra k (f x)
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) [IsRegularLocalRing (X.presheaf.stalk x)]
+    (hgeo : letI : Algebra k ((AlgebraicGeometry.Spec (CommRingCat.of k)).presheaf.stalk (f x)) :=
+        AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f x)
       letI : Algebra k (X.presheaf.stalk x) := ((f.stalkMap x).hom.comp
-        (algebraMap k ((Spec (CommRingCat.of k)).presheaf.stalk (f x)))).toAlgebra
+        (algebraMap k ((AlgebraicGeometry.Spec (CommRingCat.of k)).presheaf.stalk (f x)))).toAlgebra
       Algebra.IsGeometricallyReduced k (IsLocalRing.ResidueField (X.presheaf.stalk x))) :
     InfinitesimalLifting.SmoothAt f x := by
-  obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨U, hU, hxU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := X) (U := ⊤) (x := x) trivial
   let A := Γ(X, U)
   let B := X.presheaf.stalk x
-  let hpre : U ≤ f ⁻¹ᵁ (⊤ : (Spec (CommRingCat.of k)).Opens) := by simp
+  let hpre : U ≤ f ⁻¹ᵁ (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of k)).Opens) := by simp
   let halg : k →+* (↑A) :=
-    ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appLE ⊤ U hpre).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appLE ⊤ U hpre).hom
   let : Algebra k (↑A) := halg.toAlgebra
-  let : Algebra k ((Spec (CommRingCat.of k)).presheaf.stalk (f.base x)) :=
-    StructureSheaf.stalkAlgebra k (f.base x)
-  let baseGerm : CommRingCat.of k ⟶ (Spec (CommRingCat.of k)).presheaf.stalk (f.base x) :=
-    (Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫
-      (Spec (CommRingCat.of k)).presheaf.germ ⊤ (f.base x) (by simp)
-  have hbase : algebraMap k ((Spec (CommRingCat.of k)).presheaf.stalk (f.base x)) =
+  let : Algebra k ((AlgebraicGeometry.Spec (CommRingCat.of k)).presheaf.stalk (f.base x)) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
+  let baseGerm : CommRingCat.of k ⟶ (AlgebraicGeometry.Spec (CommRingCat.of k)).presheaf.stalk (f.base x) :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫
+      (AlgebraicGeometry.Spec (CommRingCat.of k)).presheaf.germ ⊤ (f.base x) (by simp)
+  have hbase : algebraMap k ((AlgebraicGeometry.Spec (CommRingCat.of k)).presheaf.stalk (f.base x)) =
       baseGerm.hom := by
     ext d; rfl
   let : Algebra k (↑B) := ((f.stalkMap x).hom.comp
-    (algebraMap k ((Spec (CommRingCat.of k)).presheaf.stalk (f.base x)))).toAlgebra
+    (algebraMap k ((AlgebraicGeometry.Spec (CommRingCat.of k)).presheaf.stalk (f.base x)))).toAlgebra
   let : Algebra (↑A) (↑B) := X.presheaf.algebra_section_stalk ⟨x, hxU⟩
   let : IsScalarTower k (↑A) (↑B) := IsScalarTower.of_algebraMap_eq' (by
     ext c
     change (f.stalkMap x).hom
-        (algebraMap k ((Spec (CommRingCat.of k)).presheaf.stalk (f.base x)) c) =
+        (algebraMap k ((AlgebraicGeometry.Spec (CommRingCat.of k)).presheaf.stalk (f.base x)) c) =
       X.presheaf.germ U x hxU (halg c)
     calc
-      _ = X.presheaf.germ (f ⁻¹ᵁ (⊤ : (Spec (CommRingCat.of k)).Opens)) x (by simp)
-          ((f.app ⊤) ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)) := by
+      _ = X.presheaf.germ (f ⁻¹ᵁ (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of k)).Opens)) x (by simp)
+          ((f.app ⊤) ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)) := by
         rw [hbase]
         change (f.stalkMap x).hom (baseGerm.hom c) = _
         dsimp [baseGerm]
-        exact Scheme.Hom.germ_stalkMap_apply f ⊤ x (by simp)
-          ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)
+        exact AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply f ⊤ x (by simp)
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)
       _ = X.presheaf.germ U x hxU (halg c) := by
         rw [← X.presheaf.germ_res_apply (homOfLE hpre) x hxU]
         rfl)
   have : Algebra.FiniteType k A := by
     rw [← RingHom.finiteType_algebraMap]
-    exact RingHom.FiniteType.comp (f.finiteType_appLE (isAffineOpen_top _) hU hpre)
+    exact RingHom.FiniteType.comp (f.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) hU hpre)
       (RingHom.FiniteType.of_surjective _
-        (Scheme.ΓSpecIso (CommRingCat.of k)).symm.commRingCatIsoToRingEquiv.surjective)
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).symm.commRingCatIsoToRingEquiv.surjective)
   let q := (hU.primeIdealOf ⟨x, hxU⟩).asIdeal
   have : q.IsPrime := (hU.primeIdealOf ⟨x, hxU⟩).isPrime
   have : IsLocalization.AtPrime B q := hU.isLocalization_stalk ⟨x, hxU⟩
   have : Algebra.IsGeometricallyReduced k (IsLocalRing.ResidueField B) := hgeo
   have : Algebra.FormallySmooth k B :=
     formallySmooth_of_isRegularLocalRing_of_isGeometricallyReduced k A B q
-  let R := (Spec (CommRingCat.of k)).presheaf.stalk (f x)
+  let R := (AlgebraicGeometry.Spec (CommRingCat.of k)).presheaf.stalk (f x)
   let : Algebra R B := (f.stalkMap x).hom.toAlgebra
   have : IsScalarTower k R B := IsScalarTower.of_algebraMap_eq' rfl
   have : (f x).asIdeal.IsPrime := (f x).isPrime
   have : IsLocalization.AtPrime R (f x).asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk k (f x)
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk k (f x)
   have : Algebra.FormallyEtale k R :=
     Algebra.FormallyEtale.of_isLocalization (f x).asIdeal.primeCompl
   apply InfinitesimalLifting.formallySmooth_stalkMap_smoothAt f x
@@ -152,35 +154,35 @@ of Tag 01V9. -/
   sga "3 VIB 4.4" "more general",
   sga "3 XV 1.1" "partial"]
 public theorem smoothAt_of_flat_of_smoothAt_fiber
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
-    (hflat : Flat f) (x : X)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    (hflat : AlgebraicGeometry.Flat f) (x : X)
     (hfiber : InfinitesimalLifting.SmoothAt
       (f.fiberToSpecResidueField (f x)) (f.asFiber x)) :
     InfinitesimalLifting.SmoothAt f x := by
   refine ((Stacks.Tag01V9NumericalCriterion.smoothAt_tfae f x).out 1 2).mpr ?_
-  exact ⟨(Flat.iff_flat_stalkMap f).mp hflat x, hfiber⟩
+  exact ⟨(AlgebraicGeometry.Flat.iff_flat_stalkMap f).mp hflat x, hfiber⟩
 
 /-- A smooth morphism is smooth of relative dimension `n` on a neighbourhood of any point at
 which its fibre has dimension `n`. -/
 private lemma exists_smoothOfRelativeDimension_neighborhood_of_smooth
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f] (x : X) (n : ℕ)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Smooth f] (x : X) (n : ℕ)
     (hdim : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = n) :
-    ∃ V : X.Opens, x ∈ V ∧ SmoothOfRelativeDimension n (V.ι ≫ f) := by
-  obtain ⟨U, hU, V, hV, hxV, hVU, hstd⟩ := Smooth.exists_isStandardSmooth f x
-  let : IsAffine V.toScheme := hV
-  let : IsAffine U.toScheme := hU
+    ∃ V : X.Opens, x ∈ V ∧ AlgebraicGeometry.SmoothOfRelativeDimension n (V.ι ≫ f) := by
+  obtain ⟨U, hU, V, hV, hxV, hVU, hstd⟩ := AlgebraicGeometry.Smooth.exists_isStandardSmooth f x
+  let : AlgebraicGeometry.IsAffine V.toScheme := hV
+  let : AlgebraicGeometry.IsAffine U.toScheme := hU
   let A := ToType Γ(Y, U)
   let B := ToType Γ(X, V)
   let : Algebra A B := (f.appLE U V hVU).hom.toAlgebra
   let hs : Algebra.IsStandardSmooth A B := hstd.toAlgebra
   obtain ⟨ι, σ, _, _, ⟨P⟩⟩ := hs.out
-  let : P.toPresentation.IsRelativeGlobalCompleteIntersection :=
-    P.isRelativeGlobalCompleteIntersection
-  let j : Spec Γ(X, V) ⟶ X := hV.fromSpec
-  let i : Spec Γ(Y, U) ⟶ Y := hU.fromSpec
-  let g : Spec Γ(X, V) ⟶ Spec Γ(Y, U) := Spec.map (f.appLE U V hVU)
-  have hcomp : j ≫ f = g ≫ i := (IsAffineOpen.SpecMap_appLE_fromSpec f hU hV hVU).symm
-  let q : Spec (CommRingCat.of B) := hV.primeIdealOf ⟨x, hxV⟩
+  let : (Algebra.Presentation.IsRelativeGlobalCompleteIntersection P.toPresentation) :=
+    (Algebra.SubmersivePresentation.isRelativeGlobalCompleteIntersection P)
+  let j : AlgebraicGeometry.Spec Γ(X, V) ⟶ X := hV.fromSpec
+  let i : AlgebraicGeometry.Spec Γ(Y, U) ⟶ Y := hU.fromSpec
+  let g : AlgebraicGeometry.Spec Γ(X, V) ⟶ AlgebraicGeometry.Spec Γ(Y, U) := AlgebraicGeometry.Spec.map (f.appLE U V hVU)
+  have hcomp : j ≫ f = g ≫ i := (AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hU hV hVU).symm
+  let q : AlgebraicGeometry.Spec (CommRingCat.of B) := hV.primeIdealOf ⟨x, hxV⟩
   have hjq : j q = x := hV.fromSpec_primeIdealOf ⟨x, hxV⟩
   have hdimP : P.dimension = n := by
     have hdim' := AlgebraicGeometry.fiberDimensionAt_eq_card_sub_card P.toPresentation q
@@ -191,25 +193,25 @@ private lemma exists_smoothOfRelativeDimension_neighborhood_of_smooth
     exact_mod_cast hdimP'.symm
   have hsd : RingHom.IsStandardSmoothOfRelativeDimension n (f.appLE U V hVU).hom :=
     P.isStandardSmoothOfRelativeDimension hdimP
-  have : SmoothOfRelativeDimension n (f.resLE U V hVU) := by
-    apply (HasRingHomProperty.iff_of_isAffine (P := @SmoothOfRelativeDimension n)).mpr
+  have : AlgebraicGeometry.SmoothOfRelativeDimension n (f.resLE U V hVU) := by
+    apply (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.SmoothOfRelativeDimension n)).mpr
     apply (RingHom.locally_respectsIso
       (RingHom.isStandardSmoothOfRelativeDimension_respectsIso (n := n))).arrow_mk_iso_iff
-        (arrowResLEAppIso f U V hVU) |>.mpr
+        (AlgebraicGeometry.arrowResLEAppIso f U V hVU) |>.mpr
     exact RingHom.locally_of RingHom.isStandardSmoothOfRelativeDimension_respectsIso
       (f.appLE U V hVU).hom hsd
   refine ⟨V, hxV, ?_⟩
-  simpa only [Nat.add_zero, Scheme.Hom.resLE_comp_ι] using
-    (inferInstance : SmoothOfRelativeDimension (n + 0) (f.resLE U V hVU ≫ U.ι))
+  simpa only [Nat.add_zero, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι] using
+    (inferInstance : AlgebraicGeometry.SmoothOfRelativeDimension (n + 0) (f.resLE U V hVU ≫ U.ι))
 
 /-- **A morphism smooth at a point is smooth of the fibre's relative dimension nearby.** If `f` is
 smooth at `x` and its fibre through `x` has dimension `n` there, then `f` is smooth of relative
 dimension `n` on an open neighbourhood of `x`. -/
 public theorem exists_smoothOfRelativeDimension_neighborhood_of_smoothAt
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (n : ℕ)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) (n : ℕ)
     (hf : InfinitesimalLifting.SmoothAt f x)
     (hdim : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = n) :
-    ∃ V : X.Opens, x ∈ V ∧ SmoothOfRelativeDimension n (V.ι ≫ f) := by
+    ∃ V : X.Opens, x ∈ V ∧ AlgebraicGeometry.SmoothOfRelativeDimension n (V.ι ≫ f) := by
   obtain ⟨U, hxU, hU⟩ := (InfinitesimalLifting.smoothAt_iff_exists_open_smooth_comp f x).mp hf
   let := hU
   have hd : topologicalKrullDimAt ((U.ι ≫ f).fiber ((U.ι ≫ f) ⟨x, hxU⟩))
@@ -220,12 +222,13 @@ public theorem exists_smoothOfRelativeDimension_neighborhood_of_smoothAt
   let := hV
   refine ⟨U.ι ''ᵁ V, ⟨⟨x, hxU⟩, hxV, rfl⟩, ?_⟩
   have he : (U.ι.isoImage V).inv ≫ V.ι ≫ U.ι ≫ f = (U.ι ''ᵁ V).ι ≫ f := by
-    rw [← Category.assoc _ U.ι, ← Category.assoc, Scheme.Hom.isoImage_inv_ι]
+    rw [← Category.assoc _ U.ι, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.isoImage_inv_ι]
   rw [← he]
-  have : SmoothOfRelativeDimension 0 (U.ι.isoImage V).inv := inferInstance
-  simpa using (inferInstance : SmoothOfRelativeDimension (0 + n)
+  have : AlgebraicGeometry.SmoothOfRelativeDimension 0 (U.ι.isoImage V).inv := inferInstance
+  simpa using (inferInstance : AlgebraicGeometry.SmoothOfRelativeDimension (0 + n)
     ((U.ι.isoImage V).inv ≫ V.ι ≫ U.ι ≫ f))
 
 end AlgebraicGeometry
 
 end
+end Stacks

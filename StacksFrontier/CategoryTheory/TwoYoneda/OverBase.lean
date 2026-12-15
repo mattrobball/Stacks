@@ -50,14 +50,16 @@ about the underlying functors.
 * [Stacks Project, Tag 004B](https://stacks.math.columbia.edu/tag/004B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
   CategoryTheory.BasedFunctor.comp CategoryTheory.BasedFunctor.overMap
 
 namespace CategoryTheory.Functor.TwoYoneda
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -73,7 +75,7 @@ variable (p : S ⥤ C) {U : C} {G H : BasedCategory.slice U ⥤ᵇ BasedCategory
 underlying arrow of `C`. -/
 theorem isHomLift_map_slice {a b : Over U} (g : a ⟶ b) :
     p.IsHomLift g.left (G.map g) :=
-  have h : (Over.forget U).IsHomLift ((Over.forget U).map g) g := IsHomLift.map g
+  have h : (Over.forget U).IsHomLift ((Over.forget U).map g) g := Functor.IsHomLift.map g
   have : (BasedCategory.slice U).p.IsHomLift g.left g := h
   G.preserves_isHomLift _ _
 
@@ -87,37 +89,37 @@ instance isHomLift_map_from_mkIdTerminal_comp
 /-- The component at `a` of the 2-morphism extending a morphism `m : G(1_U) ⟶ H(1_U)` lying over
 `𝟙 U`: the unique morphism over `𝟙 a.left` whose composite with the strongly cartesian arrow
 `H(a ⟶ 1_U)` is `G(a ⟶ 1_U) ≫ m`. -/
-noncomputable def unitHomApp (hp : p.IsFiberedInGroupoids)
+noncomputable def unitHomApp (hp : (IsFiberedInGroupoids p))
     (m : G.obj (Over.mk (𝟙 U)) ⟶ H.obj (Over.mk (𝟙 U))) (hm : p.IsHomLift (𝟙 U) m) (a : Over U) :
     G.obj a ⟶ H.obj a :=
   have := hm
   have := isStronglyCartesian_map_from_mkIdTerminal p hp U H a
-  IsStronglyCartesian.map p a.hom (H.map (Over.mkIdTerminal.from a))
+  Functor.IsStronglyCartesian.map p a.hom (H.map (Over.mkIdTerminal.from a))
     (Category.id_comp a.hom).symm (G.map (Over.mkIdTerminal.from a) ≫ m)
 
 /-- `unitHomApp` lies over an identity. -/
-instance isHomLift_unitHomApp (hp : p.IsFiberedInGroupoids)
+instance isHomLift_unitHomApp (hp : (IsFiberedInGroupoids p))
     (m : G.obj (Over.mk (𝟙 U)) ⟶ H.obj (Over.mk (𝟙 U))) (hm : p.IsHomLift (𝟙 U) m) (a : Over U) :
     p.IsHomLift (𝟙 a.left) (unitHomApp p hp m hm a) :=
   have := hm
   have := isStronglyCartesian_map_from_mkIdTerminal p hp U H a
-  IsStronglyCartesian.map_isHomLift p a.hom (H.map (Over.mkIdTerminal.from a))
+  Functor.IsStronglyCartesian.map_isHomLift p a.hom (H.map (Over.mkIdTerminal.from a))
     (Category.id_comp a.hom).symm (G.map (Over.mkIdTerminal.from a) ≫ m)
 
 /-- The factorisation defining `unitHomApp`. -/
-theorem unitHomApp_fac (hp : p.IsFiberedInGroupoids)
+theorem unitHomApp_fac (hp : (IsFiberedInGroupoids p))
     (m : G.obj (Over.mk (𝟙 U)) ⟶ H.obj (Over.mk (𝟙 U))) (hm : p.IsHomLift (𝟙 U) m) (a : Over U) :
     unitHomApp p hp m hm a ≫ H.map (Over.mkIdTerminal.from a) =
       G.map (Over.mkIdTerminal.from a) ≫ m :=
   have := hm
   have := isStronglyCartesian_map_from_mkIdTerminal p hp U H a
-  IsStronglyCartesian.fac p a.hom (H.map (Over.mkIdTerminal.from a))
+  Functor.IsStronglyCartesian.fac p a.hom (H.map (Over.mkIdTerminal.from a))
     (Category.id_comp a.hom).symm (G.map (Over.mkIdTerminal.from a) ≫ m)
 
 /-- The 2-morphism of functors over `C` on `C/U` extending a morphism `m : G(1_U) ⟶ H(1_U)` of
 `S` lying over `𝟙 U`. This is the inverse of the 2-Yoneda evaluation functor
 `CategoryTheory.Functor.twoYonedaEvaluation` on morphisms. -/
-noncomputable def homOfUnitHom (hp : p.IsFiberedInGroupoids)
+noncomputable def homOfUnitHom (hp : (IsFiberedInGroupoids p))
     (m : G.obj (Over.mk (𝟙 U)) ⟶ H.obj (Over.mk (𝟙 U))) (hm : p.IsHomLift (𝟙 U) m) : G ⟶ H where
   toNatTrans :=
     { app := unitHomApp p hp m hm
@@ -132,21 +134,21 @@ noncomputable def homOfUnitHom (hp : p.IsFiberedInGroupoids)
           IsHomLift.comp_lift_id_right p g.left _ _
         have h₂ : p.IsHomLift g.left (unitHomApp p hp m hm a ≫ H.map g) :=
           IsHomLift.comp_lift_id_left p g.left _ _
-        refine IsStronglyCartesian.ext p a'.hom (H.map (Over.mkIdTerminal.from a')) g.left ?_
+        refine Functor.IsStronglyCartesian.ext p a'.hom (H.map (Over.mkIdTerminal.from a')) g.left ?_
         rw [Category.assoc, unitHomApp_fac, Category.assoc, ← H.map_comp, hgt,
           unitHomApp_fac, ← Category.assoc, ← G.map_comp, hgt] }
   isHomLift' := fun a => isHomLift_unitHomApp p hp m hm a
 
 /-- The component of `homOfUnitHom` at an object `a` of `C/U` is `unitHomApp` at `a`. -/
 @[simp]
-theorem homOfUnitHom_app (hp : p.IsFiberedInGroupoids)
+theorem homOfUnitHom_app (hp : (IsFiberedInGroupoids p))
     (m : G.obj (Over.mk (𝟙 U)) ⟶ H.obj (Over.mk (𝟙 U))) (hm : p.IsHomLift (𝟙 U) m) (a : Over U) :
     (homOfUnitHom p hp m hm).app a = unitHomApp p hp m hm a :=
   rfl
 
 /-- The 2-morphism extending `m` evaluates to `m` at the unit object. -/
 @[simp]
-theorem homOfUnitHom_app_unit (hp : p.IsFiberedInGroupoids)
+theorem homOfUnitHom_app_unit (hp : (IsFiberedInGroupoids p))
     (m : G.obj (Over.mk (𝟙 U)) ⟶ H.obj (Over.mk (𝟙 U))) (hm : p.IsHomLift (𝟙 U) m) :
     (homOfUnitHom p hp m hm).app (Over.mk (𝟙 U)) = m := by
   have hterm : Over.mkIdTerminal.from (Over.mk (𝟙 U)) = 𝟙 (Over.mk (𝟙 U)) :=
@@ -156,7 +158,7 @@ theorem homOfUnitHom_app_unit (hp : p.IsFiberedInGroupoids)
 
 /-- A 2-morphism of functors over `C` on a slice `C/U` is determined by its component at the
 unit object `1_U`, when the target of the functors is fibred in groupoids. -/
-theorem hom_ext_of_app_unit (hp : p.IsFiberedInGroupoids) (η θ : G ⟶ H)
+theorem hom_ext_of_app_unit (hp : (IsFiberedInGroupoids p)) (η θ : G ⟶ H)
     (h : η.app (Over.mk (𝟙 U)) = θ.app (Over.mk (𝟙 U))) : η = θ := by
   apply BasedNatTrans.ext
   apply NatTrans.ext
@@ -164,12 +166,12 @@ theorem hom_ext_of_app_unit (hp : p.IsFiberedInGroupoids) (η θ : G ⟶ H)
   have := isStronglyCartesian_map_from_mkIdTerminal p hp U H a
   have h₁ : p.IsHomLift (𝟙 a.left) (η.app a) := η.isHomLift' a
   have h₂ : p.IsHomLift (𝟙 a.left) (θ.app a) := θ.isHomLift' a
-  refine IsStronglyCartesian.ext p a.hom (H.map (Over.mkIdTerminal.from a)) (𝟙 a.left) ?_
+  refine Functor.IsStronglyCartesian.ext p a.hom (H.map (Over.mkIdTerminal.from a)) (𝟙 a.left) ?_
   rw [← η.toNatTrans.naturality, ← θ.toNatTrans.naturality, h]
 
 /-- Every 2-morphism of functors over `C` on a slice into a category fibred in groupoids is
 invertible. -/
-theorem isIso_hom (hp : p.IsFiberedInGroupoids) (η : G ⟶ H) : IsIso η :=
+theorem isIso_hom (hp : (IsFiberedInGroupoids p)) (η : G ⟶ H) : IsIso η :=
   (isGroupoid_basedFunctor_slice p hp U).all_isIso η
 
 end FixedBase
@@ -194,7 +196,7 @@ instance isHomLift_map_from_mkIdTerminal_unitOver :
   simpa using isHomLift_map_from_mkIdTerminal p V H (unitOver r)
 
 /-- The image under `H` of the canonical arrow `1_U · r ⟶ 1_V` is strongly cartesian over `r`. -/
-theorem isStronglyCartesian_map_from_mkIdTerminal_unitOver (hp : p.IsFiberedInGroupoids) :
+theorem isStronglyCartesian_map_from_mkIdTerminal_unitOver (hp : (IsFiberedInGroupoids p)) :
     p.IsStronglyCartesian r (H.map (Over.mkIdTerminal.from (unitOver r))) :=
   hp.isStronglyCartesian_homLift r (H.map (Over.mkIdTerminal.from (unitOver r)))
 
@@ -207,35 +209,35 @@ theorem isHomLift_map_from_mkIdTerminal_of_eq (W : Over V) (hW : W = unitOver r)
 
 /-- The morphism over `𝟙 U` obtained from `m : G(1_U) ⟶ H(1_V)` by the universal property of the
 strongly cartesian arrow `H(1_U · r ⟶ 1_V)`. -/
-noncomputable def unitHomOverBase (hp : p.IsFiberedInGroupoids)
+noncomputable def unitHomOverBase (hp : (IsFiberedInGroupoids p))
     (m : G.obj (Over.mk (𝟙 U)) ⟶ H.obj (Over.mk (𝟙 V))) (hm : p.IsHomLift r m) :
     G.obj (Over.mk (𝟙 U)) ⟶ H.obj (unitOver r) :=
   have := hm
   have := isStronglyCartesian_map_from_mkIdTerminal_unitOver p r (H := H) hp
-  IsStronglyCartesian.map p r (H.map (Over.mkIdTerminal.from (unitOver r)))
+  Functor.IsStronglyCartesian.map p r (H.map (Over.mkIdTerminal.from (unitOver r)))
     (Category.id_comp r).symm m
 
 /-- The morphism `unitHomOverBase p r hp m hm` lies over `𝟙 U`. -/
-instance isHomLift_unitHomOverBase (hp : p.IsFiberedInGroupoids)
+instance isHomLift_unitHomOverBase (hp : (IsFiberedInGroupoids p))
     (m : G.obj (Over.mk (𝟙 U)) ⟶ H.obj (Over.mk (𝟙 V))) (hm : p.IsHomLift r m) :
     p.IsHomLift (𝟙 U) (unitHomOverBase p r hp m hm) :=
   have := hm
   have := isStronglyCartesian_map_from_mkIdTerminal_unitOver p r (H := H) hp
-  IsStronglyCartesian.map_isHomLift p r (H.map (Over.mkIdTerminal.from (unitOver r)))
+  Functor.IsStronglyCartesian.map_isHomLift p r (H.map (Over.mkIdTerminal.from (unitOver r)))
     (Category.id_comp r).symm m
 
 /-- The factorisation defining `unitHomOverBase`. -/
-theorem unitHomOverBase_fac (hp : p.IsFiberedInGroupoids)
+theorem unitHomOverBase_fac (hp : (IsFiberedInGroupoids p))
     (m : G.obj (Over.mk (𝟙 U)) ⟶ H.obj (Over.mk (𝟙 V))) (hm : p.IsHomLift r m) :
     unitHomOverBase p r hp m hm ≫ H.map (Over.mkIdTerminal.from (unitOver r)) = m :=
   have := hm
   have := isStronglyCartesian_map_from_mkIdTerminal_unitOver p r (H := H) hp
-  IsStronglyCartesian.fac p r (H.map (Over.mkIdTerminal.from (unitOver r)))
+  Functor.IsStronglyCartesian.fac p r (H.map (Over.mkIdTerminal.from (unitOver r)))
     (Category.id_comp r).symm m
 
 /-- The 2-morphism of functors over `C` on `C/U` extending a morphism `m : G(1_U) ⟶ H(1_V)` of
 `S` lying over `r : U ⟶ V`, with target the restriction of `H` along `r`. -/
-noncomputable def homOverBase (hp : p.IsFiberedInGroupoids)
+noncomputable def homOverBase (hp : (IsFiberedInGroupoids p))
     (m : G.obj (Over.mk (𝟙 U)) ⟶ H.obj (Over.mk (𝟙 V))) (hm : p.IsHomLift r m) :
     G ⟶ BasedFunctor.comp (BasedFunctor.overMap r) H :=
   homOfUnitHom p hp (H := BasedFunctor.comp (BasedFunctor.overMap r) H)
@@ -243,7 +245,7 @@ noncomputable def homOverBase (hp : p.IsFiberedInGroupoids)
 
 /-- The factorisation characterising `homOverBase`: its component at the unit object of `C/U`,
 followed by the image under `H` of the canonical arrow `1_U · r ⟶ 1_V`, is `m`. -/
-theorem homOverBase_fac (hp : p.IsFiberedInGroupoids)
+theorem homOverBase_fac (hp : (IsFiberedInGroupoids p))
     (m : G.obj (Over.mk (𝟙 U)) ⟶ H.obj (Over.mk (𝟙 V))) (hm : p.IsHomLift r m) :
     (homOverBase p r hp m hm).app (Over.mk (𝟙 U)) ≫
         H.map (Over.mkIdTerminal.from (unitOver r)) = m := by
@@ -256,7 +258,7 @@ end OverBase
 
 /-- Every object of the fibre over `U` is the value at the unit object of a functor over `C` on
 `C/U`, up to a morphism lying over `𝟙 U`. -/
-theorem exists_basedFunctor_unitHom (p : S ⥤ C) (hp : p.IsFiberedInGroupoids) {U : C} (Z : S)
+theorem exists_basedFunctor_unitHom (p : S ⥤ C) (hp : (IsFiberedInGroupoids p)) {U : C} (Z : S)
     (hZ : p.obj Z = U) :
     ∃ (G : BasedCategory.slice U ⥤ᵇ BasedCategory.ofFunctor p)
       (c : G.obj (Over.mk (𝟙 U)) ⟶ Z), p.IsHomLift (𝟙 U) c :=
@@ -277,7 +279,7 @@ Then `γ` factors through `A` everywhere: there are 2-morphisms `α` from the re
 along `r` to `G`, and `β` from `H` to `A` followed by `f`, with
 `γ.app z = β.app (z · r) ≫ f (α.app z)` for every object `z` of `C/U`. -/
 theorem exists_factorisation_of_unitHom {T : Type u₃} [Category.{v₃} T]
-    (p : S ⥤ C) (q : T ⥤ C) (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (p : S ⥤ C) (q : T ⥤ C) (hp : (IsFiberedInGroupoids p)) (hq : (IsFiberedInGroupoids q))
     {U V : C} (r : U ⟶ V)
     {G : BasedCategory.slice U ⥤ᵇ BasedCategory.ofFunctor p}
     {H : BasedCategory.slice V ⥤ᵇ BasedCategory.ofFunctor q}
@@ -309,7 +311,7 @@ theorem exists_factorisation_of_unitHom {T : Type u₃} [Category.{v₃} T]
       (γ ≫ BasedCategory.whiskerRight δ f).isHomLift' (Over.mk (𝟙 U))
     have hright : q.IsHomLift (𝟙 U) (β.app (unitOver r)) :=
       (BasedCategory.whiskerLeft (BasedFunctor.overMap r) β).isHomLift' (Over.mk (𝟙 U))
-    refine IsStronglyCartesian.ext q r
+    refine Functor.IsStronglyCartesian.ext q r
       (f.map (A.map (Over.mkIdTerminal.from (unitOver r)))) (𝟙 U) ?_
     have hn := β.toNatTrans.naturality (Over.mkIdTerminal.from (unitOver r))
     change H.map (Over.mkIdTerminal.from (unitOver r)) ≫ β.app (Over.mk (𝟙 V)) =
@@ -328,3 +330,4 @@ theorem exists_factorisation_of_unitHom {T : Type u₃} [Category.{v₃} T]
 end CategoryTheory.Functor.TwoYoneda
 
 end
+end Stacks

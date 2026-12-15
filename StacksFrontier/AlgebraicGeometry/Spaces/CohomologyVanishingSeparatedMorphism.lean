@@ -101,15 +101,17 @@ base the canonical morphism is formed after viewing `X` over `Spec ℤ`, and its
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Clause (1) of Stacks 09YB** for an algebraic space `X` over `S`: some object of the site
 admits a surjective integral morphism from its representable algebraic space to `X`. -/
@@ -126,7 +128,7 @@ def SchemeAffineOverFirstZariskiCohomologyVanishing
     ∀ I : Subobject (SheafOfModules.unit
         ((BigFppfOver.toScheme B S hS).obj W).ringCatSheaf),
       (Subobject.underlying.obj I).IsQuasicoherent →
-      IsZero (((SheafOfModules.evaluation
+      IsZero (((_root_.SheafOfModules.evaluation
         ((BigFppfOver.toScheme B S hS).obj W).ringCatSheaf (op ⊤)).rightDerived 1).obj
           (Subobject.underlying.obj I))
 
@@ -138,7 +140,7 @@ theorem isSeparated_to_affine_of_existsIntegralSurjectiveSchemeCover
     (hXqc : IsQuasiCompactSpace B S hS X)
     (h09YB : ExistsIntegralSurjectiveSchemeCover B S hS X)
     (h07V0 : SchemeAffineOverFirstZariskiCohomologyVanishing B S hS X)
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (p : X ⟶ yoneda.obj V) :
     IsSeparated B S hS p := by
   obtain ⟨W, g, hgsurj, hgint⟩ := h09YB
@@ -150,7 +152,7 @@ theorem isSeparated_to_affine_of_existsIntegralSurjectiveSchemeCover
       (isQuasiCompact_of_universallyClosed B S hS hW hX g hgclosed)
   have hWcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj W) :=
     compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS hWqc
-  have hWaff : IsAffine ((BigFppfOver.toScheme B S hS).obj W) :=
+  have hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) :=
     Stacks.SerreCriterion.isAffine_of_forall_isZero_H1_ideal _ (h07V0 W g hgaff)
   have hcomp : IsSeparated B S hS (g ≫ p) := by
     have hsep := isSeparated_yoneda_map_of_isAffine B S hS (yoneda.preimage (g ≫ p)) hWaff hV
@@ -162,9 +164,9 @@ namespace CohomologyVanishingSituation
 
 variable (T : CohomologyVanishingSituation.{u, m}) (hterminal : IsTerminal T.base)
     (V : BigFppfOver T.site T.base T.containsBase)
-    [IsAffine ((BigFppfOver.toScheme T.site T.base T.containsBase).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.site T.base T.containsBase).obj V)]
     (e : Γ((BigFppfOver.toScheme T.site T.base T.containsBase).obj V, ⊤) ≃+*
-      _root_.AlgebraicGeometry.Space.globalFunctions T.site T.base T.containsBase T.space.obj)
+      Space.globalFunctions T.site T.base T.containsBase T.space.obj)
 
 /-- **The source's proof of Stacks 07V5, for a space with an integral cover.** In the situation
 of Stacks 07UY, if some scheme of the site maps to `X` by a surjective integral morphism and the
@@ -187,9 +189,9 @@ canonical morphism to `Spec Γ(X, 𝒪_X)`. -/
 theorem isAbsolutelySeparated_of_existsIntegralSurjectiveSchemeCover
     (T' : CohomologyVanishingSituation.{u, m}) (hterm : IsTerminal T'.base)
     (W : BigFppfOver T'.site T'.base T'.containsBase)
-    [hW : IsAffine ((BigFppfOver.toScheme T'.site T'.base T'.containsBase).obj W)]
+    [hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T'.site T'.base T'.containsBase).obj W)]
     (ε : Γ((BigFppfOver.toScheme T'.site T'.base T'.containsBase).obj W, ⊤) ≃+*
-      _root_.AlgebraicGeometry.Space.globalFunctions T'.site T'.base T'.containsBase T'.space.obj)
+      Space.globalFunctions T'.site T'.base T'.containsBase T'.space.obj)
     (h09YB : ExistsIntegralSurjectiveSchemeCover T'.site T'.base T'.containsBase T'.space.obj)
     (h07V0 : SchemeAffineOverFirstZariskiCohomologyVanishing T'.site T'.base T'.containsBase
       T'.space.obj) :
@@ -205,9 +207,9 @@ namespace CohomologyVanishingSituation
 
 variable (T : CohomologyVanishingSituation.{u, u}) (hterminal : IsTerminal T.base)
     (V : BigFppfOver T.site T.base T.containsBase)
-    [IsAffine ((BigFppfOver.toScheme T.site T.base T.containsBase).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.site T.base T.containsBase).obj V)]
     (e : Γ((BigFppfOver.toScheme T.site T.base T.containsBase).obj V, ⊤) ≃+*
-      _root_.AlgebraicGeometry.Space.globalFunctions T.site T.base T.containsBase T.space.obj)
+      Space.globalFunctions T.site T.base T.containsBase T.space.obj)
 
 /-- **Stacks 07V5.** In the situation of Stacks 07UY, the canonical morphism
 `p : X ⟶ Spec Γ(X, 𝒪_X)` is separated, `Spec Γ(X, 𝒪_X)` being presented by an affine object `V`
@@ -236,3 +238,4 @@ end CohomologyVanishingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -214,7 +214,7 @@ theorem isTorsionEtaleModule_etaleModuleExtensionByZero_obj (Λ : Type) [Ring Λ
     {U X : Scheme.{u}} (j : U ⟶ X) [Etale j] (F : EtaleModules.{u, 0} Λ U)
     (hF : IsTorsionEtaleModule.{u, 0} Λ U F) :
     IsTorsionEtaleModule.{u, 0} Λ X ((etaleModuleExtensionByZero.{u, 0} Λ j).obj F) := by
-  let G := Scheme.Etale.smallEtaleCompose j
+  let G := AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j
   have : X.smallEtaleTopology.WEqualsLocallyBijective (ModuleCat.{u + 1} Λ) :=
     wEqualsLocallyBijective_etaleModules.{u, 0} Λ X
   exact IsLocallyTorsionModulePresheaf.of_isLocallySurjective _

@@ -163,7 +163,7 @@ theorem preservesColimit_tensorLeft {K : Type*} [Category K] (F : K ⥤ Mod R) (
       (((@curriedTensor _ _ (monoidalCategory R.obj (isSheaf_ringSheaf R))).obj D :
         Mod R ⥤ Mod R)) :=
   (preservesColimit_iff_of_natIso F (tensorLeftIsoSheafTensor R D)).mpr
-    (_root_.SheafOfModules.preservesColimitsOfSize_sheafTensor_obj R D F)
+    (preservesColimitsOfSize_sheafTensor_obj R D F)
 
 /-- Tensoring on the right in the strict structure commutes with colimits. -/
 theorem preservesColimit_tensorRight {K : Type*} [Category K] (F : K ⥤ Mod R) (D : Mod R) :
@@ -171,7 +171,7 @@ theorem preservesColimit_tensorRight {K : Type*} [Category K] (F : K ⥤ Mod R) 
       (((@curriedTensor _ _ (monoidalCategory R.obj (isSheaf_ringSheaf R))).flip.obj D :
         Mod R ⥤ Mod R)) :=
   (preservesColimit_iff_of_natIso F (tensorRightIsoSheafTensor R D)).mpr
-    (_root_.SheafOfModules.preservesColimitsOfSize_sheafTensor_flip_obj R D F)
+    (preservesColimitsOfSize_sheafTensor_flip_obj R D F)
 
 /-- Tensoring on the right commutes with the coproducts of the first two graded variables. -/
 theorem hasGoodTensor₁₂Tensor (X₁ X₂ X₃ : GradedObject ℤ (Mod R)) :

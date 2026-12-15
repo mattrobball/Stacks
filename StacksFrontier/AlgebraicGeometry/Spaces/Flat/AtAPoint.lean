@@ -39,22 +39,25 @@ cannot be stated there: the pointed chart condition of Tag 04NC lives in
 * [Stacks Project, Tag 04ND](https://stacks.math.columbia.edu/tag/04ND)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 03ML, part (2).** A morphism of algebraic spaces over `S` is *flat at* a point `x`
 of its source when the morphism of germs it induces in every pointed étale scheme chart at `x`
 is flat on local rings. -/
 @[stacks 03ML "part (2)"]
-abbrev IsFlatAt (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsFlatAt (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) (x : points B S hS F) : Prop :=
   HoldsOnEveryEtaleChartAtPoint B S hS (@MorphismOfGerms.IsFlat.{u}) f x
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

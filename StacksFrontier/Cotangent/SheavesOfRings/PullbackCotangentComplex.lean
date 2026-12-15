@@ -30,17 +30,19 @@ tower `φ⁻¹A ⟶ φ⁻¹𝒪_D ⟶ 𝒪_C`.
 * [Stacks Project, Tag 08SZ](https://stacks.math.columbia.edu/tag/08SZ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat
   CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology
 
 universe u v w u' v' w'
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 section Tower
 
@@ -73,16 +75,16 @@ end Tower
 
 section RingedSite
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
-variable {X : RingedSite.{u, v, max u v w}} {Y : RingedSite.{u', v', max u' v' w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, max u v w}} {Y : AlgebraicGeometry.RingedSite.{u', v', max u' v' w'}}
   [X.J.HasSheafCompose (forget RingCat.{max u v w})]
   [Y.J.HasSheafCompose (forget RingCat.{max u' v' w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{max u v w} RingCat.{max u v w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{max u' v' w'} RingCat.{max u' v' w'})]
   [HasWeakSheafify X.J AddCommGrpCat.{max u v w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
-  (φ : RingedToposHom X Y)
+  (φ : AlgebraicGeometry.RingedToposHom X Y)
 
 /-- The pullback of sheaves of modules along a morphism of ringed topoi is additive. -/
 instance additive_toRingedToposModulesHom_pullbackModules :
@@ -120,3 +122,4 @@ end RingedSite
 end CategoryTheory.Sheaf
 
 end
+end Stacks

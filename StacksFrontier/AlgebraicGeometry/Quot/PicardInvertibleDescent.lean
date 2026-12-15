@@ -44,19 +44,21 @@ every point is invertible (Stacks 0B8Q).
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Finite freeness on the slice at a chart is freeness on the chart space.**  If an
 `𝒪_X`-module is finite free on the slice of the small étale site of `X` at an étale scheme chart
@@ -85,7 +87,7 @@ all invertible is invertible. -/
 theorem isInvertibleModule_of_isFpqcCovering_of_isQuasicoherentOnSite {I : Type v}
     {X : AlgebraicSpaces B S hS} {Xi : I → AlgebraicSpaces B S hS} (f : ∀ i, Xi i ⟶ X)
     (hf : IsFpqcCovering B S hS fun i ↦ (f i).hom) (N : Modules.{u, u} B S hS X.obj X.property)
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (hNi : ∀ i, IsInvertibleModule (Xi i) ((modulePullback B S hS (f i)).obj N)) :
     IsInvertibleModule X N := by
   have hlf : SheafOfModules.IsFiniteLocallyFreeOnSite N :=
@@ -118,3 +120,4 @@ theorem isInvertibleModule_of_isFpqcCovering_of_isQuasicoherentOnSite {I : Type 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

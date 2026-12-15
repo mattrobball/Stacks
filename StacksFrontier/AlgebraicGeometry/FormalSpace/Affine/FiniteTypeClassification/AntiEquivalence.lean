@@ -14,9 +14,10 @@ category of finite type algebra systems. It is part of
 `StacksFrontier.AlgebraicGeometry.FormalSpace.Affine.FiniteTypeClassification`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -32,7 +33,7 @@ abbrev AffineFiniteTypeOver
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (X : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type (u + 1))) :=
   ObjectProperty.FullSubcategory (fun Y : Over X =>
-    _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS Y.left ∧
+    AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS Y.left ∧
       IsFiniteType B S hS Y.hom)
 
 /-- Two fully faithful functors into a common category with the same essential image induce an
@@ -61,7 +62,7 @@ private noncomputable def affineFiniteTypeOverEquivalenceSmall
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (A : Type u) [CommRing A] [TopologicalSpace A]
     (X : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type (u + 1)))
-    (hX : _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS X)
+    (hX : AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS X)
     (P : WeakIdealColimitPresentation B S hS A X)
     (I : Type (u + 1)) [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (J : IdealBasis A I) :
@@ -79,7 +80,7 @@ private noncomputable def affineFiniteTypeOverEquivalenceSmall
     have hrel : (MorphismProperty.inverseImage
         ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u})
         (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).relative
-        (Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)) f := by
+        (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)) f := by
       have : FunctorToTypes.Small.{u} Y.obj :=
         FiniteTypeAlgebraSystem.systemColimit_small B S hS A hX Q.unop P
       exact FiniteTypeAlgebraSystem.affineFiniteType_relative_of_affineBaseChanges B S hS f
@@ -561,3 +562,4 @@ noncomputable def finiteTypeAlgebraSystemAntiEquivalence
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

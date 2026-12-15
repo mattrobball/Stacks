@@ -87,18 +87,20 @@ either tag.
   a scheme and of the algebraic space it represents.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The transported presentation of the associated module over an open is finite.**  The
 localized pullback carries a finite presentation of `𝓕|_V` to one of `(𝓕^a)|_{V_étale}`:
@@ -136,8 +138,9 @@ theorem quasicoherentDataAssociatedModule_isFinitePresentation {𝓕 : S.Modules
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The small-étale module attached to a module of finite presentation on a scheme of the big
 fppf site is of finite presentation on the small étale site of the algebraic space the scheme
@@ -157,18 +160,19 @@ theorem isFinitePresentationOnSite_representedAssociatedModule
     (U : BigFppfOver B S hS) (hU : IsAlgebraicSpace B S hS (yoneda.obj U))
     (M : ((BigFppfOver.toScheme B S hS).obj U).Modules)
     (hM : SheafOfModules.IsFinitePresentation M) :
-    ((representedAssociatedModule B S hS U hU).obj M).IsFinitePresentationOnSite :=
+    (SheafOfModules.IsFinitePresentationOnSite ((representedAssociatedModule B S hS U hU).obj M)) :=
   (Stacks.SheafOfModules.isFinitePresentationOnSite_reindex_iff
     (J' := SmallEtale.topology B S hS (yoneda.obj U))
     (representedSmallEtaleEquivalence B S hS U)
-    (_root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+    (SmallEtale.structureSheaf (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    ((SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M)).2
-    (_root_.AlgebraicGeometry.SmallEtale.isFinitePresentationOnSite_associatedModule
+    (SmallEtale.isFinitePresentationOnSite_associatedModule
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property M
-      (SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation M (h := hM)))
+      (Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation M (h := hM)))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

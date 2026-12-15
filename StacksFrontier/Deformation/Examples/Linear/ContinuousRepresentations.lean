@@ -36,6 +36,7 @@ Artinian local algebras and is stated for modules over an arbitrary semiring.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Examples
 
 /-- For a finitely generated module over a semiring, a representation is continuous into the
@@ -73,3 +74,4 @@ public theorem continuous_representation_iff_continuousSMul
     exact hkeropen.mem_nhds (by simp)
 
 end Deformation.Examples
+end Stacks

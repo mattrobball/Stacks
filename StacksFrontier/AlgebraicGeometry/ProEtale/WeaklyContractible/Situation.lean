@@ -52,7 +52,7 @@ structure WeaklyContractibleObjectsSituation.{w, v, u, t}
     ∀ (F G : Sheaf J (Type t)) (φ : F ⟶ G),
       Sheaf.IsLocallySurjective φ → Function.Surjective (φ.hom.app (Opposite.op U))
   /-- Every object has a covering by objects in the chosen collection. -/
-  hasEnoughObjects : J.HasEnoughObjects B
+  hasEnoughObjects : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B)
   /-- The fixed sheaf of rings. -/
   O : Sheaf J RingCat.{w}
 

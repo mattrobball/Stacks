@@ -37,9 +37,10 @@ This file reads `θ_w` of [Stacks, Tag 01O9] on `W` itself, along that inverse
 * [Stacks Project, Tag 01O9](https://stacks.math.columbia.edu/tag/01O9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
@@ -48,6 +49,7 @@ open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
 universe u m
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable {s : RelativeProjSituation.{u, m}}
   {X : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type u} {f : X ⟶ s.space.obj}
@@ -89,7 +91,7 @@ theorem pointEquivProjOver_point :
 `U(w^*ψ) = W`, read along `W ⟶ U(w^*ψ)`
 (`Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism.GradedPowerMap.thetaOnSection`). -/
 def chartTheta (d : ℤ) :
-    (Scheme.Modules.pullback (R.chartMorphism w hw)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (R.chartMorphism w hw)).obj
         ((GradedPowerMap.twD (s.relativeProjPoints.algebra W (w ≫ f))).algebra.piece d) ⟶
       tensorPowerModule _ (R.line W w) d :=
   (toGradedPowerMap (R.twisting W w)).thetaOnSection (R.chartLift w hw) (R.chartLift_ι w hw) d
@@ -97,3 +99,4 @@ def chartTheta (d : ℤ) :
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

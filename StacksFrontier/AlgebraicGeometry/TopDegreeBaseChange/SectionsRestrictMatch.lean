@@ -152,7 +152,7 @@ new tagged result.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.AffineBase
@@ -251,7 +251,7 @@ theorem rightDerivedPlusRestrictSectionsIso_hom_eq (M : X.Modules) :
     (rightDerivedPlusRestrictSectionsIso f V p M).hom =
       (openSubschemeTopSections V).map (rightDerivedPlusRestrictObjIso f V p M).hom ≫
         (openSectionsModuleIso
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj M) V).hom := by
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj M) V).hom := by
   rw [openSubschemeTopSections_map]
   rfl
 
@@ -347,15 +347,15 @@ theorem rightDerivedPlusRestrictSectionsIso_hom_eq_cast_comp (M : X.Modules) :
       (openSubschemeTopSections V).map (rightDerivedPlusRestrictObjIso f V p M).hom ≫
         (openSubschemeTopSections V).map
             (eqToHom (moduleRestriction_obj_eq_restrictFunctor_obj V
-              (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj M)).symm) ≫
+              (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj M)).symm) ≫
           (restrictCompSectionsIso V).hom.app
-            (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj M) :=
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj M) :=
   (rightDerivedPlusRestrictSectionsIso_hom_eq f V p M).trans
     (congrArg
       (fun t => (openSubschemeTopSections V).map
         (rightDerivedPlusRestrictObjIso f V p M).hom ≫ t)
       (openSectionsModuleIso_hom_eq V
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj M)))
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj M)))
 
 /-! ### The match -/
 
@@ -414,12 +414,12 @@ theorem rightDerivedPlusRestrictSectionsIso_hom_eq_restrictCompSectionsIso (M : 
                   (Scheme.Modules.pushforward f) p).hom.app M)) ≫
             (openSubschemeTopSections V).map
                 (eqToHom (moduleRestriction_obj_eq_restrictFunctor_obj V
-                  (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj M)).symm) ≫
+                  (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj M)).symm) ≫
               (restrictCompSectionsIso V).hom.app
-                (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj M) := by
+                (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj M) := by
   refine (rightDerivedPlusRestrictSectionsIso_hom_eq f V p M).trans ?_
   refine (congrArg (fun t => t ≫ (openSectionsModuleIso
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj M) V).hom)
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj M) V).hom)
       (openSubschemeTopSections_map_rightDerivedPlusRestrictObjIso_hom_eq f V p M)).trans ?_
   rw [openSectionsModuleIso_hom_eq]
   exact (Category.assoc _ _ _).trans

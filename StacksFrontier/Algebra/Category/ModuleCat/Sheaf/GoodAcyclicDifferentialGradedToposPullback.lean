@@ -47,14 +47,16 @@ live; the target site may have its own universes.
 * [Stacks Project, Tag 0FSA](https://stacks.math.columbia.edu/tag/0FSA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.RingedToposModules
 
 universe v₁ u₁ v₂ u₂
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, max u₁ v₁}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{max u₁ v₁} RingCat.{max u₁ v₁})]
@@ -71,7 +73,7 @@ variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, max u₁ v₁}}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable {A : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (toRingCat Y.J Y.O)}
+variable {A : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
   {P : DifferentialGradedModule.{max u₁ v₁, max u₁ v₁, max u₁ v₁} A}
 
 /-- **Tag 0FSI (2).** Let `P` be a good acyclic right differential graded `A`-module. For every
@@ -83,7 +85,7 @@ acyclic and good. -/
 theorem exists_toposCorepresentableBy_and_acyclic_and_isGood_of_univ
     (hP : IsGoodToposBaseChange.{max u₁ v₁, v₁, u₁} P) (hac : P.complex.Acyclic)
     (f : RingedToposHom X Y) (B : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁}
-      (toRingCat X.J X.O))
+      (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (ψ : A ⟶ toposPushforwardAlgebra (toposDirectImageModules f) B) (hψ : ψ.IsUnital) :
     (∃ T : DifferentialGradedModule.{max u₁ v₁, max u₁ v₁, max u₁ v₁} B,
         Nonempty ((toposPushforward (toposDirectImageModules f) ψ hψ ⋙
@@ -121,7 +123,7 @@ differential graded left `A`-module `N` the tensor product `P ⊗_A N` is acycli
 Goodness is `SheafOfModules.IsGoodToposBaseChange`, the definition of Tag 0FSA. -/
 @[stacks 0FSI "part (1)"]
 theorem acyclic_dgTensor_of_isGood_of_acyclic_topos {Y : AlgebraicGeometry.RingedSite.{u, u, u}}
-    {A : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+    {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
     {P : DifferentialGradedModule.{u, u, u} A} (good : IsGoodToposBaseChange.{u, u, u} P)
     (acyclic : P.complex.Acyclic) (N : LeftDifferentialGradedModule.{u, u, u} A) :
     (RelativeTensor.dgTensor P N).Acyclic :=
@@ -140,10 +142,10 @@ Tag 0FSA. -/
 @[stacks 0FSI "part (2)"]
 theorem exists_toposCorepresentableBy_and_acyclic_and_isGood
     {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
-    {A : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+    {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
     {P : DifferentialGradedModule.{u, u, u} A} (good : IsGoodToposBaseChange.{u, u, u} P)
     (acyclic : P.complex.Acyclic) (f : RingedToposHom X Y)
-    (A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
+    (A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (ψ : A ⟶ toposPushforwardAlgebra (toposDirectImageModules (X := X) (Y := Y) f) A')
     (hψ : ψ.IsUnital) :
     (∃ T : DifferentialGradedModule.{u, u, u} A',
@@ -158,7 +160,7 @@ theorem exists_toposCorepresentableBy_and_acyclic_and_isGood
 /-- **The pullback `f^*P` of a good acyclic module is acyclic and good**, at the universal base
 change `(f, f^*A, η)`. -/
 theorem acyclic_and_isGood_toposPullbackModule {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
-    {A : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+    {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
     {P : DifferentialGradedModule.{u, u, u} A} (good : IsGoodToposBaseChange.{u, u, u} P)
     (acyclic : P.complex.Acyclic) (f : RingedToposHom X Y) :
     (toposPullbackModule f P).complex.Acyclic ∧
@@ -170,3 +172,4 @@ end Tag
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

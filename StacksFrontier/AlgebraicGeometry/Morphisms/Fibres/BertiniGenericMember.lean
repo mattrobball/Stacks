@@ -74,7 +74,7 @@ The point factors through `V` because `V → Y` is an open immersion, and the ba
 it is then also a base change of `f ∣_ V`, by cancelling the pullback square
 `f ⁻¹ᵁ V = X ×_Y V`. -/
 theorem irreducibleSpace_of_geometricallyIrreducible_restrict {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (V : Y.Opens) (hV : GeometricallyIrreducible (f ∣_ V)) {K : Type u} [Field K]
+    (V : Y.Opens) (hV : AlgebraicGeometry.GeometricallyIrreducible (f ∣_ V)) {K : Type u} [Field K]
     (y : Spec (.of K) ⟶ Y) (hy : ∀ q : Spec (.of K), y q ∈ V) {Z : Scheme.{u}}
     (fst : Z ⟶ X) (snd : Z ⟶ Spec (.of K)) (h : IsPullback fst snd f y) :
     IrreducibleSpace Z := by
@@ -137,7 +137,7 @@ theorem quasiCompact_universalFamily [QuasiCompact D.toBase] :
 
 /-- **The parameter space `𝔸^r_k` is a Noetherian scheme**: it is of finite type and
 quasi-compact over `Spec k`, and a field is a Noetherian ring. -/
-instance isNoetherian_parameterBase : IsNoetherian D.parameterBase :=
+instance isNoetherian_parameterBase : AlgebraicGeometry.IsNoetherian D.parameterBase :=
   haveI : IsLocallyNoetherian D.parameterBase :=
     LocallyOfFiniteType.isLocallyNoetherian
       (𝔸(D.basisIndex; Spec (.of D.k)) ↘ Spec (.of D.k))
@@ -162,7 +162,7 @@ instance noetherianSpace_universalDivisorScheme [LocallyOfFiniteType D.toBase]
     LocallyOfFiniteType.isLocallyNoetherian D.universalFamily
   haveI : CompactSpace D.universalDivisorScheme :=
     QuasiCompact.compactSpace_of_compactSpace D.universalFamily
-  haveI : IsNoetherian D.universalDivisorScheme := AlgebraicGeometry.IsNoetherian.mk
+  haveI : AlgebraicGeometry.IsNoetherian D.universalDivisorScheme := AlgebraicGeometry.IsNoetherian.mk
   inferInstance
 
 /-- The parameter space `𝔸^r_k` is irreducible: it is the spectrum of a polynomial ring over a
@@ -295,13 +295,13 @@ the divisor `H_v` is the identification of `H_v` as the fibre of the universal f
 theorem forGeneral_geometricallyIrreducible_of_genericFibre
     [LocallyOfFiniteType D.toBase] [QuasiCompact D.toBase] (η : D.parameterBase)
     (hη : IsGenericPoint η Set.univ)
-    (hgen : GeometricallyIrreducible (D.universalFamily.fiberToSpecResidueField η)) :
+    (hgen : AlgebraicGeometry.GeometricallyIrreducible (D.universalFamily.fiberToSpecResidueField η)) :
     D.ForGeneral (fun K _ _ w =>
       ∀ a : Fin (Module.finrank D.k D.V) → K,
         w = ∑ i, TensorProduct.tmul D.k (D.basis i) (a i) →
-          GeometricallyIrreducible
+          AlgebraicGeometry.GeometricallyIrreducible
             ((D.specializedDivisor K a).subschemeι ≫ D.baseChangeToSpec K)) := by
-  obtain ⟨V, hVne, hV⟩ := geometricallyIrreducibleAfterShrinking D.universalFamily
+  obtain ⟨V, hVne, hV⟩ := AlgebraicGeometry.geometricallyIrreducibleAfterShrinking D.universalFamily
     (D.irreducibleSpace_parameterBase) (D.locallyOfFiniteType_universalFamily)
     (D.quasiCompact_universalFamily) η hη hgen
   refine ⟨V, Set.nonempty_coe_sort.mp hVne, ?_⟩

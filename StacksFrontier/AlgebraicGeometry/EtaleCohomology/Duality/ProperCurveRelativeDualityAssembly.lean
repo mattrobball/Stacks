@@ -63,13 +63,13 @@ whenever the duality map `D_{w', t'}` of `f'` is. -/
 def CurveDualityStalkComparison : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k], IsUnit (ℓ : k) →
     ∀ (S X : Scheme.{u}) (q : S ⟶ Spec (.of k)) (e : ℕ) [SmoothOfRelativeDimension e q]
-      [IsAffine S] (f : X ⟶ S) [SmoothOfRelativeDimension 1 f] [GeometricallyIrreducible f],
-      IsProjectiveMorphism f →
+      [IsAffine S] (f : X ⟶ S) [SmoothOfRelativeDimension 1 f] [AlgebraicGeometry.GeometricallyIrreducible f],
+      AlgebraicGeometry.IsProjectiveMorphism f →
       ∀ t : ShiftedHom (curveDualityComplex ℓ f)
           ((DerivedCategory.singleFunctor _ 0).obj (unitSheaf (X := S) ℓ)) (-2),
         IsIso ((DerivedCategory.homologyFunctor _ 2).map t) →
-        ∀ x : GeometricPoint S,
-          ∃ (w' : ((etaleDerivedTensor.{u, 0} (ZMod ℓ) (pullback f x.hom)).obj
+        ∀ x : AlgebraicGeometry.GeometricPoint S,
+          ∃ (w' : ((etaleDerivedTensor.{u, 0} (ZMod ℓ) (Limits.pullback f x.hom)).obj
                 (curveDualityUnit ℓ (pullback.snd f x.hom))).obj
                 (curveDualityUnit ℓ (pullback.snd f x.hom)) ⟶
               curveDualityUnit ℓ (pullback.snd f x.hom)) (_ : IsIso w')
@@ -95,7 +95,7 @@ theorem isIso_curveDualityMap_of_curveDualityStalkComparison
     (hC : CurveDualityStalkComparison.{u} ℓ) (k : Type u) [Field k] [IsAlgClosed k]
     (hℓ : IsUnit (ℓ : k)) (S X : Scheme.{u}) (q : S ⟶ Spec (.of k)) (e : ℕ)
     [SmoothOfRelativeDimension e q] [IsAffine S] (f : X ⟶ S) [SmoothOfRelativeDimension 1 f]
-    [GeometricallyIrreducible f] (hf : IsProjectiveMorphism f)
+    [AlgebraicGeometry.GeometricallyIrreducible f] (hf : AlgebraicGeometry.IsProjectiveMorphism f)
     (t : ShiftedHom (curveDualityComplex ℓ f)
       ((DerivedCategory.singleFunctor _ 0).obj (unitSheaf (X := S) ℓ)) (-2))
     (ht : IsIso ((DerivedCategory.homologyFunctor _ 2).map t)) :
@@ -103,12 +103,12 @@ theorem isIso_curveDualityMap_of_curveDualityStalkComparison
   refine isIso_of_forall_isIso_etaleModuleDerivedStalk _ fun x => ?_
   obtain ⟨w', hw', t', ht', himp⟩ := hC k hℓ S X q e f hf t ht x
   refine himp ?_
-  have := isProper_of_isProjectiveMorphism f hf
+  have := AlgebraicGeometry.isProper_of_isProjectiveMorphism f hf
   have : SmoothOfRelativeDimension 1 (pullback.snd f x.hom) :=
     (smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback
       (IsPullback.of_hasPullback f x.hom) inferInstance
   have : Smooth (pullback.snd f x.hom) := SmoothOfRelativeDimension.smooth 1 _
-  have : IsCurve x.residueField (pullback.snd f x.hom) :=
+  have : AlgebraicGeometry.IsCurve x.residueField (pullback.snd f x.hom) :=
     Stacks.Chow.isCurve_of_smoothOfRelativeDimension_one _
   exact isIso_curveDualityMap_fibre (pullback.snd f x.hom)
     (isUnit_natCast_of_spec_hom ℓ (x.hom ≫ q) hℓ) w' t' ht'

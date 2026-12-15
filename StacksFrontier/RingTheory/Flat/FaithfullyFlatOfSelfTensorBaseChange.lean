@@ -26,11 +26,13 @@ faithfully flat by Stacks 0GRM
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {R : Type u} [CommRing R] {C : Type u} [CommRing C] [Algebra R C]
 
@@ -64,3 +66,4 @@ theorem faithfullyFlat_of_universallyInjective_of_selfTensorEquivBaseChange
     (flat_includeRight_of_flat_includeLeft hleft) hRC
 
 end Algebra
+end Stacks

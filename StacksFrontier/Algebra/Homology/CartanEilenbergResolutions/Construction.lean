@@ -40,9 +40,10 @@ terms of a recursion, at no cost in the mathematics.
 * [Stacks, Tag 015I]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits HomologicalComplex StacksDraft.TotalComplexQuasiIso
+open _root_.CategoryTheory Limits _root_.HomologicalComplex StacksDraft.TotalComplexQuasiIso
 
 namespace StacksDraft.CartanEilenbergResolutions
 
@@ -509,3 +510,4 @@ end Assembly
 end StacksDraft.CartanEilenbergResolutions
 
 end
+end Stacks

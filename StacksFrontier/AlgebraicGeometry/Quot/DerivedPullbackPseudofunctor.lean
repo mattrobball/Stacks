@@ -57,11 +57,12 @@ datum.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ u₁ v₂ u₂ v₃ u₃
 
@@ -393,12 +394,13 @@ end CategoryTheory.PullbackData
 /-! ### The derived pullback of modules along morphisms of algebraic spaces -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The derived pullback `Lf^*` exists along every morphism of algebraic spaces**: degreewise
 pullback along the morphism of small étale ringed topoi of Stacks 03G8 has an everywhere defined
@@ -411,7 +413,7 @@ theorem hasDerivedModulePullbacks : BottomRankStratum.HasDerivedModulePullbacks 
 /-- The inverse image of `𝒪`-modules along morphisms of algebraic spaces of Stacks 03LU, with
 its unit law and its composition comparison, as a pullback pseudofunctor datum. -/
 def modulePullbackData :
-    PullbackData (AlgebraicSpaces B S hS) (fun X => Modules.{u, u} B S hS X.obj X.property) where
+    CategoryTheory.PullbackData (AlgebraicSpaces B S hS) (fun X => Modules.{u, u} B S hS X.obj X.property) where
   pull f := modulePullback B S hS f
   idIso X := (modulePushforwardCoherence B S hS).modulePullbackIdIso X
   compIso f g := (modulePullbackCompIso B S hS f g).symm
@@ -437,7 +439,7 @@ theorem toModulesHom_pullbackModules_eq_modulePullback {X Y : AlgebraicSpaces B 
 the pullback of modules of the morphism of ringed topoi
 `(smallEtaleRingedToposHom f).toModulesHom`. -/
 abbrev modulePullbackDataTopos :
-    PullbackData (AlgebraicSpaces B S hS) (fun X => Modules.{u, u} B S hS X.obj X.property) :=
+    CategoryTheory.PullbackData (AlgebraicSpaces B S hS) (fun X => Modules.{u, u} B S hS X.obj X.property) :=
   (modulePullbackData B S hS).ofEq
     (fun f => (smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules)
     (fun f => toModulesHom_pullbackModules_eq_modulePullback B S hS f)
@@ -480,7 +482,7 @@ datum**: the inverse image along `f` is `Lf^*`, the unit law is the comparison
 `L(𝟙)^* ≅ 𝟭`, and the composition comparison is the canonical isomorphism
 `L(f ≫ g)^* ≅ Lg^* ⋙ Lf^*` of Stacks 0D6D. -/
 def smallEtaleDerivedPullbackData :
-    PullbackData (AlgebraicSpaces B S hS) (derivedModules B S hS) :=
+    CategoryTheory.PullbackData (AlgebraicSpaces B S hS) (derivedModules B S hS) :=
   (derivedModulePullbackLeftDerived B S hS).toPullbackData
 
 /-- The inverse image along `f` of the derived pullback datum is the derived pullback `Lf^*`. -/
@@ -498,3 +500,5 @@ theorem smallEtaleDerivedPullbackData_isCoherent :
       (fun f => toModulesHom_pullbackModules_eq_modulePullback B S hS f)).mapHomotopyCategory)
 
 end AlgebraicGeometry.Space
+end
+end Stacks

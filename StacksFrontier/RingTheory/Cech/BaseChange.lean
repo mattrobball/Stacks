@@ -70,7 +70,7 @@ namespace Stacks.CechBaseChange
 
 noncomputable section
 
-open Finset TensorProduct CategoryTheory Cech
+open Finset TensorProduct CategoryTheory Cech _root_.Stacks.Root.Cech
 
 universe u v w
 

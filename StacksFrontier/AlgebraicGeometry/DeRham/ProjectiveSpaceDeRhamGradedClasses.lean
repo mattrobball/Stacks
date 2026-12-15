@@ -41,7 +41,7 @@ of the powers `c₁^{Hodge}(𝒪(1))ⁱ` of [Stacks, Tag 0FMI]; this is the step
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite TopologicalSpace AlgebraicGeometry
 open Stacks.Cech.Hypercohomology
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.CechSheaf (SectionRing)
@@ -67,7 +67,7 @@ variable (A : Type u) [CommRing A] (m : ℕ)
 is taken. -/
 abbrev twistingSheafOneClass :=
   Stacks.SheafOfModules.Picard.classOf (projSpace A m).toRingedSpace.sheaf.obj
-    (_root_.structureSheaf (projSpace A m).toRingedSpace.sheaf).property
+    (structureSheaf (projSpace A m).toRingedSpace.sheaf).property
     (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) 1)
     (isInvertible_twistingSheafOne A m)
 
@@ -185,16 +185,16 @@ theorem hodgeOneShiftedEquiv_smulHom (a : A)
     Scheme.Hom.hodgeOneShiftedEquiv (structureMorphism A m)
         ((((sectionsFunctor (projSpace A m).carrier ⊤).rightDerived 1).map
           ((_root_.SheafOfModules.toSheaf (projSpace A m).ringCatSheaf).map
-            (smulHom (X := (projSpace A m).toRingedSpace) (coeffScalar A (m + 1) a)
+            (Cohomology.InvertibleDerived.smulHom (X := (projSpace A m).toRingedSpace) (coeffScalar A (m + 1) a)
               (Scheme.Hom.relativeDifferentials (structureMorphism A m))))).hom x) =
       baseScalar A m a • Scheme.Hom.hodgeOneShiftedEquiv (structureMorphism A m) x := by
   let B := Scheme.Hom.deRhamAlgebras (structureMorphism A m)
   let D := SheafOfModules.deRhamDifferential B
   let f : (SheafOfModules.deRhamComplex B D).X 1 ⟶ (SheafOfModules.deRhamComplex B D).X 1 :=
-    smulHom (X := SheafOfModules.baseRingedSpace (X := (projSpace A m).toRingedSpace)
+    Cohomology.InvertibleDerived.smulHom (X := SheafOfModules.baseRingedSpace (X := (projSpace A m).toRingedSpace)
       (baseRingSheaf A m)) (baseScalar A m a) _
   have hf : (_root_.SheafOfModules.toSheaf (projSpace A m).ringCatSheaf).map
-      (smulHom (X := (projSpace A m).toRingedSpace) (coeffScalar A (m + 1) a) (forms A m 1)) =
+      (Cohomology.InvertibleDerived.smulHom (X := (projSpace A m).toRingedSpace) (coeffScalar A (m + 1) a) (forms A m 1)) =
       (_root_.SheafOfModules.toSheaf (SheafOfModules.underlyingRingSheaf (baseRingSheaf A m))).map
         f := by
     rw [← baseRingHom_app_top A m a]
@@ -205,9 +205,9 @@ theorem hodgeOneShiftedEquiv_smulHom (a : A)
   let T := _root_.SheafOfModules.toSheaf (projSpace A m).ringCatSheaf
   let gen := Scheme.Modules.exteriorGenerator
     (Scheme.Hom.relativeDifferentials (structureMorphism A m))
-  let mΩ := smulHom (X := (projSpace A m).toRingedSpace) (coeffScalar A (m + 1) a)
+  let mΩ := Cohomology.InvertibleDerived.smulHom (X := (projSpace A m).toRingedSpace) (coeffScalar A (m + 1) a)
     (Scheme.Hom.relativeDifferentials (structureMorphism A m))
-  let m₁ := smulHom (X := (projSpace A m).toRingedSpace) (coeffScalar A (m + 1) a) (forms A m 1)
+  let m₁ := Cohomology.InvertibleDerived.smulHom (X := (projSpace A m).toRingedSpace) (coeffScalar A (m + 1) a) (forms A m 1)
   have key : (H.map (T.map gen)).hom ((H.map (T.map mΩ)).hom x) =
       (H.map (T.map m₁)).hom ((H.map (T.map gen)).hom x) := by
     have comp : ∀ {P Q R : _root_.SheafOfModules.{u} (projSpace A m).ringCatSheaf}
@@ -219,7 +219,7 @@ theorem hodgeOneShiftedEquiv_smulHom (a : A)
       (smulHom_naturality (X := (projSpace A m).toRingedSpace)
         (coeffScalar A (m + 1) a) gen).symm).trans (comp gen m₁ x).symm)
   have e3 : SheafOfModules.formsOneIntMap B D f =
-      smulHom (X := SheafOfModules.baseRingedSpace (X := (projSpace A m).toRingedSpace)
+      Cohomology.InvertibleDerived.smulHom (X := SheafOfModules.baseRingedSpace (X := (projSpace A m).toRingedSpace)
         (baseRingSheaf A m)) (baseScalar A m a) _ := by
     let e := (SheafOfModules.deRhamComplex B D).extendXIso embeddingUpNat (i := 1) (i' := 1) rfl
     have n := smulHom_naturality (X := SheafOfModules.baseRingedSpace
@@ -303,13 +303,13 @@ theorem exists_gradedEquiv_gradedFirstChernClass :
   have hL : ∀ (r : A) y, L (r • y) = r • L y := fun r y =>
     cup_smul_right (projSpace A m).sheaf _ _ _ _ _ _ _ _ _ (coeffScalar A (m + 1) r)
   let τ : A → H.obj (T.obj Ω) → H.obj (T.obj Ω) := fun r x =>
-    (H.map (T.map (smulHom (X := (projSpace A m).toRingedSpace) (coeffScalar A (m + 1) r) Ω))).hom x
+    (H.map (T.map (Cohomology.InvertibleDerived.smulHom (X := (projSpace A m).toRingedSpace) (coeffScalar A (m + 1) r) Ω))).hom x
   have hτβ : ∀ (r : A) x, abelianToModuleH1 (projDifferentials A (m + 1)) (τ r x) =
       r • (show (ModuleCat.restrictScalars.{u} (coeffScalar A (m + 1))).obj
         (hypercohomology (projSpace A m).sheaf
           (singlePlus (projSpace A m).sheaf (projDifferentials A (m + 1)) 0) 1) from
         abelianToModuleH1 (projDifferentials A (m + 1)) x) := fun r x =>
-    (abelianToModuleH1_naturality (smulHom (X := (projSpace A m).toRingedSpace)
+    (abelianToModuleH1_naturality (Cohomology.InvertibleDerived.smulHom (X := (projSpace A m).toRingedSpace)
       (coeffScalar A (m + 1) r) Ω) x).trans
       (hypercohomologyMap_smulHom (X := (projSpace A m).toRingedSpace) (coeffScalar A (m + 1) r)
         Ω 0 (cechComputesSheaf_differentials A m) 1 _)

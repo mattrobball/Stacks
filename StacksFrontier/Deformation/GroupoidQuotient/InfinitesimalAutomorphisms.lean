@@ -68,12 +68,13 @@ part (2) of the tag.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Arrows of the groupoid from morphisms of the quotient -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -159,7 +160,7 @@ end
 /-! ### The arrows functor as the self two-fibre product of the quotient morphism -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -167,7 +168,7 @@ variable {C : Type u} [Category.{v} C]
 
 /-- The self `2`-fibre product `U ×_{q, [U/R], q} U` of the quotient morphism. -/
 public abbrev QuotientSelfProduct (G : GroupoidInFunctors.{u, v, w} C) : Type _ :=
-  TwoFibreProductOver (quotientMorphism G ⋙ Grothendieck.forget (evaluationFunctor G))
+  CategoryTheory.TwoFibreProductOver (quotientMorphism G ⋙ Grothendieck.forget (evaluationFunctor G))
     (quotientMorphism G ⋙ Grothendieck.forget (evaluationFunctor G))
     (Grothendieck.forget (evaluationFunctor G)) (quotientMorphism G) (quotientMorphism G)
 
@@ -192,7 +193,7 @@ public theorem productIso_inv_base (G : GroupoidInFunctors.{u, v, w} C)
     (W : QuotientSelfProduct G) :
     W.iso.inv.base ≫ eqToHom (productFstBase G W) = eqToHom (productSndBase G W) := by
   let _ : (Grothendieck.forget (evaluationFunctor G)).IsHomLift (𝟙 W.base) W.iso.inv :=
-    TwoFibreProductOver.psiIso_inv_vertical W
+    CategoryTheory.TwoFibreProductOver.psiIso_inv_vertical W
   have h := IsHomLift.fac' (Grothendieck.forget (evaluationFunctor G)) (𝟙 W.base) W.iso.inv
   change W.iso.inv.base = _ at h
   rw [h, Category.id_comp, eqToHom_trans]
@@ -267,7 +268,7 @@ public theorem productHom_a_comp (G : GroupoidInFunctors.{u, v, w} C)
     {W W' : QuotientSelfProduct G} (g : W ⟶ W') :
     eqToHom (productFstBase G W) ≫ g.hbase =
       g.a.hom ≫ eqToHom (productFstBase G W') := by
-  rw [TwoFibreProductOver.Hom.hbase_eq g]
+  rw [CategoryTheory.TwoFibreProductOver.Hom.hbase_eq g]
   simp only [eqToHom_trans_assoc]
   exact Category.id_comp _
 
@@ -324,7 +325,7 @@ public noncomputable def quotientArrowsFunctor (G : GroupoidInFunctors.{u, v, w}
 /-- The comparison lies over the base category. -/
 public theorem quotientArrowsFunctor_over (G : GroupoidInFunctors.{u, v, w} C) :
     quotientArrowsFunctor G ⋙ Functor.Elements.π G.arrows =
-      TwoFibreProductOver.structureFunctor
+      CategoryTheory.TwoFibreProductOver.structureFunctor
         (quotientMorphism G ⋙ Grothendieck.forget (evaluationFunctor G))
         (quotientMorphism G ⋙ Grothendieck.forget (evaluationFunctor G))
         (Grothendieck.forget (evaluationFunctor G)) (quotientMorphism G)
@@ -334,7 +335,7 @@ public theorem quotientArrowsFunctor_over (G : GroupoidInFunctors.{u, v, w} C) :
 elements of the arrow functor, as a `1`-morphism over the base. -/
 public noncomputable def quotientArrowsBasedFunctor (G : GroupoidInFunctors.{u, v, w} C) :
     BasedCategory.ofFunctor
-        (TwoFibreProductOver.structureFunctor
+        (CategoryTheory.TwoFibreProductOver.structureFunctor
           (quotientMorphism G ⋙ Grothendieck.forget (evaluationFunctor G))
           (quotientMorphism G ⋙ Grothendieck.forget (evaluationFunctor G))
           (Grothendieck.forget (evaluationFunctor G)) (quotientMorphism G)
@@ -350,7 +351,7 @@ vertical morphism has both of its components vertical in a category of elements,
 determined by the morphism of the base they lie over. -/
 public theorem isThin_fiber_quotientSelfProduct (G : GroupoidInFunctors.{u, v, w} C) (A : C) :
     Quiver.IsThin (Functor.Fiber
-      (TwoFibreProductOver.structureFunctor
+      (CategoryTheory.TwoFibreProductOver.structureFunctor
         (quotientMorphism G ⋙ Grothendieck.forget (evaluationFunctor G))
         (quotientMorphism G ⋙ Grothendieck.forget (evaluationFunctor G))
         (Grothendieck.forget (evaluationFunctor G)) (quotientMorphism G)
@@ -363,7 +364,7 @@ public theorem isThin_fiber_quotientSelfProduct (G : GroupoidInFunctors.{u, v, w
     let _ := h.property
     have h2 : (h.val).hbase = eqToHom Z.property ≫ 𝟙 A ≫ eqToHom Z'.property.symm :=
       IsHomLift.fac'
-        (TwoFibreProductOver.structureFunctor
+        (CategoryTheory.TwoFibreProductOver.structureFunctor
           (quotientMorphism G ⋙ Grothendieck.forget (evaluationFunctor G))
           (quotientMorphism G ⋙ Grothendieck.forget (evaluationFunctor G))
           (Grothendieck.forget (evaluationFunctor G)) (quotientMorphism G)
@@ -371,7 +372,7 @@ public theorem isThin_fiber_quotientSelfProduct (G : GroupoidInFunctors.{u, v, w
     rw [h2, Category.id_comp]
   have hfg : (f.val).hbase = (g.val).hbase := by rw [hbase f, hbase g]
   change f.val = g.val
-  refine TwoFibreProductOver.Hom.ext' ?_ ?_
+  refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_
   · apply Functor.Elements.hom_ext
     have h : (f.val).a.hom ≫ eqToHom (productFstBase G Z'.val) =
         (g.val).a.hom ≫ eqToHom (productFstBase G Z'.val) := by
@@ -464,7 +465,7 @@ public theorem exists_productHom_of_arrow_eq (G : GroupoidInFunctors.{u, v, w} C
         (eqToHom (productFstBase G W) ≫ eqToHom hb ≫
           eqToHom (productFstBase G W').symm) ≫ eqToHom (productFstBase G W')
     simp
-  refine ⟨TwoFibreProductOver.Hom.mk' a b hbase hsq, ?_⟩
+  refine ⟨CategoryTheory.TwoFibreProductOver.Hom.mk' a b hbase hsq, ?_⟩
   change eqToHom (productFstBase G W).symm ≫
     (eqToHom (productFstBase G W) ≫ eqToHom hb ≫
       eqToHom (productFstBase G W').symm) ≫ eqToHom (productFstBase G W') = eqToHom hb
@@ -484,7 +485,7 @@ public theorem full_fiberFunctor_quotientArrows (G : GroupoidInFunctors.{u, v, w
     rwa [h2, Category.id_comp, eqToHom_trans] at h3
   obtain ⟨g, hg⟩ := exists_productHom_of_arrow_eq G Z.val Z'.val (Z.property.trans
       Z'.property.symm) hm
-  have hlift : (TwoFibreProductOver.structureFunctor
+  have hlift : (CategoryTheory.TwoFibreProductOver.structureFunctor
       (quotientMorphism G ⋙ Grothendieck.forget (evaluationFunctor G))
       (quotientMorphism G ⋙ Grothendieck.forget (evaluationFunctor G))
       (Grothendieck.forget (evaluationFunctor G)) (quotientMorphism G)
@@ -578,7 +579,7 @@ public theorem essSurj_fiberFunctor_quotientArrows (G : GroupoidInFunctors.{u, v
   have harr : productArrow G W = r := by
     change G.arrows.map (eqToHom (rfl : A = A)) (quotientHomArrow G ι.hom) = r
     rw [quotientHomArrow_quotientIsoOfArrow, eqToHom_refl, G.arrows.map_id_apply]
-  refine ⟨Functor.Fiber.mk (p := TwoFibreProductOver.structureFunctor
+  refine ⟨Functor.Fiber.mk (p := CategoryTheory.TwoFibreProductOver.structureFunctor
       (quotientMorphism G ⋙ Grothendieck.forget (evaluationFunctor G))
       (quotientMorphism G ⋙ Grothendieck.forget (evaluationFunctor G))
       (Grothendieck.forget (evaluationFunctor G)) (quotientMorphism G)
@@ -592,7 +593,7 @@ end
 /-! ### Part (3) of Tag 06KU -/
 
 section
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe u v w t
 
@@ -858,3 +859,4 @@ public theorem quotientInfinitesimalBoundary_exact
 end
 
 end Deformation
+end Stacks

@@ -24,6 +24,7 @@ the bounded below object `𝒪[i]`. Every step is `R`-linear.
 * `AlgebraicGeometry.Space.modelHomLinearEquivNaiveCotangentExt`
 -/
 
+namespace Stacks
 attribute [local instance high] AlgebraicGeometry.Space.modelWEqualsLocallyBijectiveULift
 
 attribute [local instance high]
@@ -40,13 +41,14 @@ attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {R : Type*} [CommRing R]
   (φ : R →+* GlobalSectionRing
     (Stacks.SheafOfModules.Tensor.ringSheaf (structureSheaf B S hS X.obj X.property)))
@@ -66,7 +68,7 @@ def modelHomLinearEquivNaiveCotangentExt
     (DerivedCategory.Q.obj (modelNaiveCotangentComplex B S hS f) ⟶
         ((DerivedCategory.singleFunctor (SheafOfModules.{u} (modelRingSheaf B S hS X)) 0).obj
           (SheafOfModules.unit (modelRingSheaf B S hS X)))⟦i⟧) ≃ₗ[R]
-      DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
+      CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
         ((DerivedCategory.singleFunctor _ 0).obj (Stacks.SheafOfModules.uliftUnit.{u + 1}
           (Stacks.SheafOfModules.Tensor.ringSheaf (structureSheaf B S hS X.obj X.property)))) i :=
   letI := HasDerivedCategory.standard (SheafOfModules.{u + 1} (modelRingSheaf B S hS X))
@@ -103,8 +105,8 @@ def modelHomLinearEquivNaiveCotangentExt
     DerivedCategory.TStructure.t.isGE_shift _ 0 i (-i) (by omega)
   let e3 := LinearEquiv.ofBijective (UD.mapLinearMap R :
     (DerivedCategory.Q.obj NLm ⟶ ((DerivedCategory.singleFunctor _ 0).obj Om)⟦i⟧) →ₗ[R] _)
-    (U.mapDerivedCategory_map_bijective_of_isGE (DerivedCategory.Q.obj NLm)
-      (((DerivedCategory.singleFunctor _ 0).obj Om)⟦i⟧) (-i))
+    ((CategoryTheory.Functor.mapDerivedCategory_map_bijective_of_isGE U (DerivedCategory.Q.obj NLm)
+      (((DerivedCategory.singleFunctor _ 0).obj Om)⟦i⟧) (-i)))
   -- the restriction of `NL_{X/Y}` and of the unit to the model
   let E'D := E'.functor.mapDerivedCategory
   let iNL : E'D.obj (DerivedCategory.Q.obj NL) ≅ UD.obj (DerivedCategory.Q.obj NLm) :=
@@ -128,3 +130,4 @@ def modelHomLinearEquivNaiveCotangentExt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

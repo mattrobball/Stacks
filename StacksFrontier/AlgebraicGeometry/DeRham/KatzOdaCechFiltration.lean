@@ -28,18 +28,20 @@ This is the filtration `F` of the proof of [Stacks, Tag 0FUM], items (6)(a)-(e).
 * `AlgebraicGeometry.DeRhamKatzOdaCech.gradedData`: the identification of its graded pieces.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace Stacks.AlgebraicGeometry.SectionsBaseChange
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace Stacks.AlgebraicGeometry.SectionsBaseChange
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.DeRhamKatzOdaCech
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.CategoryTheory.CechComplex
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 
 /-- The ring map `Γ(S, 𝒪_S) ⟶ Γ(Y, 𝒪_Y)`. -/
 abbrev baseMap : Γ(S, ⊤) ⟶ Γ(Y, ⊤) := g.appLE ⊤ ⊤ (le_preimage_top g ⊤)
@@ -55,24 +57,24 @@ abbrev totalChartMap (V : X.Opens) : Γ(S, ⊤) ⟶ Γ(X, V) :=
 `f ≫ g`. -/
 theorem baseMap_comp_chartMap (V : X.Opens) :
     baseMap g ≫ chartMap f V = totalChartMap f g V :=
-  Scheme.Hom.appLE_comp_appLE f g _ _ _ _ _
+  AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE f g _ _ _ _ _
 
 /-- The map of `formsEquiv`: the isomorphism
 `Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso` from the sections of `Ω^a_{X/T}`
 over the affine open `V` to Kähler forms, applied to a section. -/
-def formsEquivFun {T : Scheme.{u}} [IsAffine T] (q : X ⟶ T) {V : X.Opens}
-    (hV : IsAffineOpen V) (a : ℕ) (l : Γ(Scheme.Hom.relativeDifferentialForms q (a : ℤ), V)) :
+def formsEquivFun {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (q : X ⟶ T) {V : X.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (a : ℕ) (l : Γ(Scheme.Hom.relativeDifferentialForms q (a : ℤ), V)) :
     ⋀[Γ(X, V)]^a ↑(CommRingCat.KaehlerDifferential (q.appLE ⊤ V (le_preimage_top q V))) :=
-  (Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso q hV (isAffineOpen_top T)
+  (Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso q hV (AlgebraicGeometry.isAffineOpen_top T)
     (le_preimage_top q V) a).hom l
 
 /-- The inverse map of `formsEquiv`: the inverse of the isomorphism
 `Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso`, applied to a Kähler form. -/
-def formsEquivInvFun {T : Scheme.{u}} [IsAffine T] (q : X ⟶ T) {V : X.Opens}
-    (hV : IsAffineOpen V) (a : ℕ)
+def formsEquivInvFun {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (q : X ⟶ T) {V : X.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (a : ℕ)
     (w : ⋀[Γ(X, V)]^a ↑(CommRingCat.KaehlerDifferential (q.appLE ⊤ V (le_preimage_top q V)))) :
     Γ(Scheme.Hom.relativeDifferentialForms q (a : ℤ), V) :=
-  (Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso q hV (isAffineOpen_top T)
+  (Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso q hV (AlgebraicGeometry.isAffineOpen_top T)
     (le_preimage_top q V) a).inv w
 
 /-- The identification of the relative forms over an affine open with Kähler forms, as an
@@ -84,8 +86,8 @@ the Čech intersections (`formsDataTotal`, `formsDataRel`), the kernel compares 
 `formsEquiv` at two spellings of a section: that of `Stacks.KatzOda.Cech.FormsData` and that of
 the lemmas below. Since these values are applications of `formsEquivFun`, it compares the two
 sections, instead of evaluating the comparison isomorphism on both of them. -/
-def formsEquiv {T : Scheme.{u}} [IsAffine T] (q : X ⟶ T) {V : X.Opens}
-    (hV : IsAffineOpen V) (a : ℕ) :
+def formsEquiv {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (q : X ⟶ T) {V : X.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (a : ℕ) :
     Γ(Scheme.Hom.relativeDifferentialForms q (a : ℤ), V) ≃+
       ⋀[Γ(X, V)]^a ↑(CommRingCat.KaehlerDifferential (q.appLE ⊤ V (le_preimage_top q V))) where
   toFun := formsEquivFun q hV a
@@ -97,15 +99,15 @@ def formsEquiv {T : Scheme.{u}} [IsAffine T] (q : X ⟶ T) {V : X.Opens}
 /-- `formsEquiv q hV a` is given by the isomorphism
 `Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso` of sections of `Ω^a_{X/T}` over
 the affine open `V` with Kähler forms. -/
-theorem formsEquiv_apply {T : Scheme.{u}} [IsAffine T] (q : X ⟶ T) {V : X.Opens}
-    (hV : IsAffineOpen V) (a : ℕ) (l : Γ(Scheme.Hom.relativeDifferentialForms q (a : ℤ), V)) :
+theorem formsEquiv_apply {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (q : X ⟶ T) {V : X.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (a : ℕ) (l : Γ(Scheme.Hom.relativeDifferentialForms q (a : ℤ), V)) :
     formsEquiv q hV a l = (Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso q hV
-      (isAffineOpen_top T) (le_preimage_top q V) a).hom l :=
+      (AlgebraicGeometry.isAffineOpen_top T) (le_preimage_top q V) a).hom l :=
   rfl
 
 /-- `formsEquiv` is semilinear along the ring map `Γ(T, 𝒪_T) ⟶ Γ(X, V)` induced by `q`. -/
-theorem formsEquiv_smul {T : Scheme.{u}} [IsAffine T] (q : X ⟶ T) {V : X.Opens}
-    (hV : IsAffineOpen V) (a : ℕ) (r : Γ(T, ⊤))
+theorem formsEquiv_smul {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (q : X ⟶ T) {V : X.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (a : ℕ) (r : Γ(T, ⊤))
     (l : Γ(Scheme.Hom.relativeDifferentialForms q (a : ℤ), V)) :
     letI := baseModule q (Scheme.Hom.relativeDifferentialForms q (a : ℤ)) V
     formsEquiv q hV a (r • l) = q.appLE ⊤ V (le_preimage_top q V) r • formsEquiv q hV a l := by
@@ -113,38 +115,38 @@ theorem formsEquiv_smul {T : Scheme.{u}} [IsAffine T] (q : X ⟶ T) {V : X.Opens
   have e : r • l = q.appLE ⊤ V (le_preimage_top q V) r • l := rfl
   rw [e, formsEquiv_apply, formsEquiv_apply]
   exact Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso_hom_smul q hV
-    (isAffineOpen_top T) (le_preimage_top q V) a (q.appLE ⊤ V (le_preimage_top q V) r) l
+    (AlgebraicGeometry.isAffineOpen_top T) (le_preimage_top q V) a (q.appLE ⊤ V (le_preimage_top q V) r) l
 
 /-- `formsEquiv` carries the restriction of forms from `V` to `V' ≤ V` to the map of Kähler forms
 induced by restriction of functions. -/
-theorem formsEquiv_restrict {T : Scheme.{u}} [IsAffine T] (q : X ⟶ T) {V V' : X.Opens}
-    (hV : IsAffineOpen V) (hV' : IsAffineOpen V') (hle : V' ≤ V) (a : ℕ)
+theorem formsEquiv_restrict {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (q : X ⟶ T) {V V' : X.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hV' : AlgebraicGeometry.IsAffineOpen V') (hle : V' ≤ V) (a : ℕ)
     (l : Γ(Scheme.Hom.relativeDifferentialForms q (a : ℤ), V)) :
     formsEquiv q hV' a
         ((Scheme.Hom.relativeDifferentialForms q (a : ℤ)).presheaf.map (homOfLE hle).op l) =
       Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap (q.appLE ⊤ V (le_preimage_top q V))
         (q.appLE ⊤ V' (le_preimage_top q V')) (X.presheaf.map (homOfLE hle).op)
-        (Scheme.Hom.appLE_map _ _ _) a (formsEquiv q hV a l) := by
+        (AlgebraicGeometry.Scheme.Hom.appLE_map _ _ _) a (formsEquiv q hV a l) := by
   rw [formsEquiv_apply, formsEquiv_apply]
   exact Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso_hom_restrict hV hV'
-    (isAffineOpen_top T) (le_preimage_top q V) (le_preimage_top q V') hle a l
+    (AlgebraicGeometry.isAffineOpen_top T) (le_preimage_top q V) (le_preimage_top q V') hle a l
 
 /-- `formsEquiv` carries the de Rham differential of `X/T` to the exterior derivative
 `Stacks.KatzOda.dForms` of Kähler forms. -/
-theorem formsEquiv_d {T : Scheme.{u}} [IsAffine T] (q : X ⟶ T) {V : X.Opens}
-    (hV : IsAffineOpen V) (a : ℕ) (l : Γ(Scheme.Hom.relativeDifferentialForms q (a : ℤ), V)) :
-    formsEquiv q hV (a + 1) ((q.deRhamComplex.d a (a + 1)).val.app (op V) l) =
+theorem formsEquiv_d {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (q : X ⟶ T) {V : X.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (a : ℕ) (l : Γ(Scheme.Hom.relativeDifferentialForms q (a : ℤ), V)) :
+    formsEquiv q hV (a + 1) (((AlgebraicGeometry.Scheme.Hom.deRhamComplex q).d a (a + 1)).val.app (op V) l) =
       Stacks.KatzOda.dForms (q.appLE ⊤ V (le_preimage_top q V)) a (formsEquiv q hV a l) := by
   rw [formsEquiv_apply q hV a l]
   exact (formsEquiv_apply q hV (a + 1) _).trans
     (Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso_hom_deRhamComplex_d q hV
-      (isAffineOpen_top T) (le_preimage_top q V) a l)
+      (AlgebraicGeometry.isAffineOpen_top T) (le_preimage_top q V) a l)
 
 /-- The sections of the forms of `X/T` over `V`, a module over `Γ(T, 𝒪_T)` through `q^♯`,
 identified with themselves. -/
-def sectionsEquiv {T : Scheme.{u}} (q : X ⟶ T) (b : ℕ) (V : X.Opens) :
+def sectionsEquiv {T : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ T) (b : ℕ) (V : X.Opens) :
     letI := baseModule q (Scheme.Hom.relativeDifferentialForms q (b : ℤ)) V
-    ↑((q.sectionsDeRhamComplex.X b).obj (op V)) ≃ₗ[↑Γ(T, ⊤)]
+    ↑(((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex q).X b).obj (op V)) ≃ₗ[↑Γ(T, ⊤)]
       Γ(Scheme.Hom.relativeDifferentialForms q (b : ℤ), V) :=
   letI := baseModule q (Scheme.Hom.relativeDifferentialForms q (b : ℤ)) V
   { toFun := fun x => x
@@ -156,16 +158,16 @@ def sectionsEquiv {T : Scheme.{u}} (q : X ⟶ T) (b : ℕ) (V : X.Opens) :
 
 /-- `formsEquiv` carries the restriction maps of the presheaf `q.sectionsDeRhamComplex.X a` to the
 maps of Kähler forms induced by restriction of functions. -/
-theorem formsEquiv_sectionsEquiv_map {T : Scheme.{u}} [IsAffine T] (q : X ⟶ T) {V V' : X.Opens}
-    (hV : IsAffineOpen V) (hV' : IsAffineOpen V') (i : V' ⟶ V) (a : ℕ)
-    (y : ↑((q.sectionsDeRhamComplex.X a).obj (op V))) :
-    formsEquiv q hV' a (sectionsEquiv q a V' (((q.sectionsDeRhamComplex.X a).map i.op).hom y)) =
+theorem formsEquiv_sectionsEquiv_map {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (q : X ⟶ T) {V V' : X.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hV' : AlgebraicGeometry.IsAffineOpen V') (i : V' ⟶ V) (a : ℕ)
+    (y : ↑(((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex q).X a).obj (op V))) :
+    formsEquiv q hV' a (sectionsEquiv q a V' ((((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex q).X a).map i.op).hom y)) =
       Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap (q.appLE ⊤ V (le_preimage_top q V))
         (q.appLE ⊤ V' (le_preimage_top q V')) (X.presheaf.map i.op)
-        (Scheme.Hom.appLE_map _ _ _) a (formsEquiv q hV a (sectionsEquiv q a V y)) := by
+        (AlgebraicGeometry.Scheme.Hom.appLE_map _ _ _) a (formsEquiv q hV a (sectionsEquiv q a V y)) := by
   obtain ⟨⟨hle⟩⟩ := i
   have h1 : sectionsEquiv q a V'
-      (((q.sectionsDeRhamComplex.X a).map (Quiver.Hom.op (⟨⟨hle⟩⟩ : V' ⟶ V))).hom y) =
+      ((((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex q).X a).map (Quiver.Hom.op (⟨⟨hle⟩⟩ : V' ⟶ V))).hom y) =
       (Scheme.Hom.relativeDifferentialForms q (a : ℤ)).presheaf.map (homOfLE hle).op
         (sectionsEquiv q a V y) := rfl
   rw [h1]
@@ -173,27 +175,27 @@ theorem formsEquiv_sectionsEquiv_map {T : Scheme.{u}} [IsAffine T] (q : X ⟶ T)
 
 /-- `formsEquiv` carries the differential of `q.sectionsDeRhamComplex` to the exterior
 derivative `Stacks.KatzOda.dForms` of Kähler forms. -/
-theorem formsEquiv_sectionsEquiv_d {T : Scheme.{u}} [IsAffine T] (q : X ⟶ T) {V : X.Opens}
-    (hV : IsAffineOpen V) (a : ℕ) (y : ↑((q.sectionsDeRhamComplex.X a).obj (op V))) :
+theorem formsEquiv_sectionsEquiv_d {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (q : X ⟶ T) {V : X.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (a : ℕ) (y : ↑(((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex q).X a).obj (op V))) :
     formsEquiv q hV (a + 1)
-        (sectionsEquiv q (a + 1) V (((q.sectionsDeRhamComplex.d a (a + 1)).app (op V)).hom y)) =
+        (sectionsEquiv q (a + 1) V ((((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex q).d a (a + 1)).app (op V)).hom y)) =
       Stacks.KatzOda.dForms (q.appLE ⊤ V (le_preimage_top q V)) a
         (formsEquiv q hV a (sectionsEquiv q a V y)) := by
-  have h1 : sectionsEquiv q (a + 1) V (((q.sectionsDeRhamComplex.d a (a + 1)).app (op V)).hom y) =
-      (q.deRhamComplex.d a (a + 1)).val.app (op V) (sectionsEquiv q a V y) := rfl
+  have h1 : sectionsEquiv q (a + 1) V ((((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex q).d a (a + 1)).app (op V)).hom y) =
+      ((AlgebraicGeometry.Scheme.Hom.deRhamComplex q).d a (a + 1)).val.app (op V) (sectionsEquiv q a V y) := rfl
   rw [h1]
   exact formsEquiv_d q hV a _
 
-variable [IsAffine Y] [IsAffine S] [Smooth f]
+variable [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.Smooth f]
 
 /-- For `f` smooth and `V` affine, the ring map `Γ(Y, 𝒪_Y) ⟶ Γ(X, V)` is formally smooth. -/
-theorem chartMap_formallySmooth {V : X.Opens} (hV : IsAffineOpen V) :
+theorem chartMap_formallySmooth {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) :
     (chartMap f V).hom.FormallySmooth :=
-  (HasRingHomProperty.appLE @Smooth f inferInstance ⟨⊤, isAffineOpen_top Y⟩ ⟨V, hV⟩
+  (AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.Smooth f inferInstance ⟨⊤, AlgebraicGeometry.isAffineOpen_top Y⟩ ⟨V, hV⟩
     _).formallySmooth
 
 variable {ι : Type u} (U : ι → X.Opens)
-  (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), IsAffineOpen (inter U t))
+  (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), AlgebraicGeometry.IsAffineOpen (inter U t))
 
 /-- **The rings of functions on the Čech intersections**, as algebras over `Γ(Y, 𝒪_Y)` and
 `Γ(S, 𝒪_S)`, with the restriction maps along the face maps. -/
@@ -203,21 +205,21 @@ def chartData : Stacks.KatzOda.Cech.ChartData (ι := ι) (baseMap g) where
   ψ t := totalChartMap f g (inter U t)
   comp_φ _ := baseMap_comp_chartMap f g _
   ρ t j := X.presheaf.map (interMap U t (Fin.succAbove j)).op
-  φ_ρ _ _ := Scheme.Hom.appLE_map _ _ _
-  ψ_ρ _ _ := Scheme.Hom.appLE_map _ _ _
+  φ_ρ _ _ := AlgebraicGeometry.Scheme.Hom.appLE_map _ _ _
+  ψ_ρ _ _ := AlgebraicGeometry.Scheme.Hom.appLE_map _ _ _
   formallySmooth {m} t := chartMap_formallySmooth f (@haff m t)
 
 /-- `formsEquiv` carries the restriction `cres` along the face map `Fin.succAbove j` between Čech
 intersections to the map of Kähler forms induced by restriction of functions. -/
-theorem formsEquiv_sectionsEquiv_cres {T : Scheme.{u}} [IsAffine T] (q : X ⟶ T) (a m : ℕ)
+theorem formsEquiv_sectionsEquiv_cres {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (q : X ⟶ T) (a m : ℕ)
     (t : Fin (m + 2) → ι) (j : Fin (m + 2))
-    (y : ↑((q.sectionsDeRhamComplex.X a).obj (op (inter U (t ∘ Fin.succAbove j))))) :
+    (y : ↑(((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex q).X a).obj (op (inter U (t ∘ Fin.succAbove j))))) :
     formsEquiv q (@haff (m + 1) t) a (sectionsEquiv q a (inter U t)
-        (cres U (q.sectionsDeRhamComplex.X a) (Fin.succAbove j) t y)) =
+        (cres U ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex q).X a) (Fin.succAbove j) t y)) =
       Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap
         (q.appLE ⊤ (inter U (t ∘ Fin.succAbove j)) (le_preimage_top q _))
         (q.appLE ⊤ (inter U t) (le_preimage_top q _))
-        (X.presheaf.map (interMap U t (Fin.succAbove j)).op) (Scheme.Hom.appLE_map _ _ _) a
+        (X.presheaf.map (interMap U t (Fin.succAbove j)).op) (AlgebraicGeometry.Scheme.Hom.appLE_map _ _ _) a
         (formsEquiv q (@haff m (t ∘ Fin.succAbove j)) a
           (sectionsEquiv q a (inter U (t ∘ Fin.succAbove j)) y)) := by
   convert formsEquiv_sectionsEquiv_map q (@haff m (t ∘ Fin.succAbove j)) (@haff (m + 1) t)
@@ -226,7 +228,7 @@ theorem formsEquiv_sectionsEquiv_cres {T : Scheme.{u}} [IsAffine T] (q : X ⟶ T
 /-- **The forms of `X/S` on the Čech intersections as Kähler forms over `Γ(S, 𝒪_S)`.** -/
 def formsDataTotal [Fintype ι] [DecidableEq ι] :
     Stacks.KatzOda.Cech.FormsData U (chartData f g U haff) (chartData f g U haff).ψ
-      (chartData f g U haff).ψ_ρ (f ≫ g).sectionsDeRhamComplex where
+      (chartData f g U haff).ψ_ρ (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)) where
   L a _ t := Γ(Scheme.Hom.relativeDifferentialForms (f ≫ g) (a : ℤ), inter U t)
   instAddCommGroup _ _ _ := inferInstance
   instModule a _ t := baseModule (f ≫ g) (Scheme.Hom.relativeDifferentialForms (f ≫ g) (a : ℤ))
@@ -240,7 +242,7 @@ def formsDataTotal [Fintype ι] [DecidableEq ι] :
 /-- **The forms of `X/Y` on the Čech intersections as Kähler forms over `Γ(Y, 𝒪_Y)`.** -/
 def formsDataRel [Fintype ι] [DecidableEq ι] :
     Stacks.KatzOda.Cech.FormsData U (chartData f g U haff) (chartData f g U haff).φ
-      (chartData f g U haff).φ_ρ f.sectionsDeRhamComplex where
+      (chartData f g U haff).φ_ρ (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex f) where
   L a _ t := Γ(Scheme.Hom.relativeDifferentialForms f (a : ℤ), inter U t)
   instAddCommGroup _ _ _ := inferInstance
   instModule a _ t := baseModule f (Scheme.Hom.relativeDifferentialForms f (a : ℤ)) (inter U t)
@@ -254,14 +256,14 @@ variable [Fintype ι] [DecidableEq ι]
 
 /-- **The filtration of the de Rham complex of `X/S` by the forms from `Y`**, on the Čech
 intersections. -/
-abbrev cechFiltration : InterFiltration U (f ≫ g).sectionsDeRhamComplex :=
+abbrev cechFiltration : InterFiltration U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)) :=
   Stacks.KatzOda.Cech.filtration (chartData f g U haff) (formsDataTotal f g U haff)
 
 /-- **The graded pieces of the filtration by the forms from `Y`**:
 `gr^k Γ(U_t, Ω^{k+b}_{X/S}) ≅ Ω^k_{A/R} ⊗_A Γ(U_t, Ω^b_{X/Y})`, compatibly with the restrictions
 and the differentials. -/
 abbrev gradedData (k : ℕ) :
-    GradedTensorData U (Stacks.KatzOda.Cech.formsN (baseMap g) k) f.sectionsDeRhamComplex
+    GradedTensorData U (Stacks.KatzOda.Cech.formsN (baseMap g) k) (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex f)
       (cechFiltration f g U haff) k :=
   Stacks.KatzOda.Cech.gradedTensorData (chartData f g U haff) (formsDataTotal f g U haff)
     (formsDataRel f g U haff) k
@@ -269,3 +271,4 @@ abbrev gradedData (k : ℕ) :
 end AlgebraicGeometry.DeRhamKatzOdaCech
 
 end
+end Stacks

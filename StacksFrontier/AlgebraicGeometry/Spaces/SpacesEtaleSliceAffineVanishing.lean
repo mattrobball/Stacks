@@ -54,14 +54,16 @@ global cohomology of the slice to the module cohomology over `T` by
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The structure sheaf of the slice of the ringed spaces-étale site of `X` at `V`. -/
 abbrev ringOver (V : SpacesEtale B S hS X) :
@@ -84,7 +86,7 @@ instance isDenseSubsite_iteratedSliceEquivSmall_inverse {V : SpacesEtale B S hS 
       (((topology B S hS X).over V).over T) :=
   have : T.iteratedSliceEquiv.inverse.IsDenseSubsite ((topology B S hS X).over T.left)
       (((topology B S hS X).over V).over T) := inferInstance
-  Functor.isDenseSubsite_comp _ ((topology B S hS X).over T.left) _ _ _
+  CategoryTheory.Functor.isDenseSubsite_comp _ ((topology B S hS X).over T.left) _ _ _
 
 /-- Vanishing of the cohomology of a module over `A` in the slice `C₀/A` follows from that of its
 transport along an equivalence `C₀/A ≌ D` of sites that is a dense subsite inclusion in both
@@ -122,7 +124,7 @@ private theorem subsingleton_sheafH_over_of_equivalence {C₀ : Type (u + 1)} [C
 cohomology of the restriction of the underlying abelian sheaf of `F` to `(C/V)/T` vanishes in
 positive degrees. -/
 theorem subsingleton_sheafH_over_of_isQuasicoherentOnSite (V : SpacesEtale B S hS X)
-    (F : SheafOfModules.{u + 1} (ringOver B S hS X V)) (hF : F.IsQuasicoherentOnSite)
+    (F : SheafOfModules.{u + 1} (ringOver B S hS X V)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
     (T : Over V) (hT : IsAffineSpace B S hS T.left.obj.left.obj) (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{u + 1}
       (((SheafOfModules.toSheaf.{u + 1} (ringOver B S hS X V)).obj F).over T) q) := by
@@ -136,12 +138,12 @@ theorem subsingleton_sheafH_over_of_isQuasicoherentOnSite (V : SpacesEtale B S h
   have : e.symm.inverse.IsDenseSubsite J K := inferInstanceAs (e.functor.IsDenseSubsite J K)
   have : e.functor.IsContinuous J K := Functor.IsDenseSubsite.instIsContinuous J K e.functor
   have : e.inverse.IsContinuous K J := Functor.IsDenseSubsite.instIsContinuous K J e.inverse
-  have hFT : (F.over T).IsQuasicoherentOnSite := Stacks.SheafOfModules.isQuasicoherent_over F hF T
+  have hFT : (Stacks.SheafOfModules.IsQuasicoherentOnSite (F.over T)) := Stacks.SheafOfModules.isQuasicoherent_over F hF T
   let N : SheafOfModules.{u + 1} (ringSheaf (spacesEtaleRingedSite B S hS T.left.obj.left).O) :=
     (SheafOfModules.pushforward.{u + 1}
       (𝟙 (Stacks.SheafOfModules.reindexRing K e.symm ((ringOver B S hS X V).over T)))).obj
         (F.over T)
-  have hN : N.IsQuasicoherentOnSite :=
+  have hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N) :=
     Stacks.SheafOfModules.isQuasicoherentOnSite_reindex e.symm _ (F.over T)
   have hvan := SmallEtale.subsingleton_sheafH_quasicoherent B S hS T.left.obj.left N hT hN q hq
   exact subsingleton_sheafH_over_of_equivalence F T K e
@@ -157,7 +159,7 @@ theorem isZero_moduleCohomology_of_isAffineSpace (V : SpacesEtale B S hS X)
     {_ : HasSheafify ((topology B S hS X).over V) AddCommGrpCat.{u + 1}}
     {_ : ((topology B S hS X).over V).WEqualsLocallyBijective AddCommGrpCat.{u + 1}}
     {_ : EnoughInjectives (SheafOfModules.{u + 1} (ringOver B S hS X V))}
-    (F : SheafOfModules.{u + 1} (ringOver B S hS X V)) (hF : F.IsQuasicoherentOnSite)
+    (F : SheafOfModules.{u + 1} (ringOver B S hS X V)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
     (T : Over V) (hT : IsAffineSpace B S hS T.left.obj.left.obj) (p : ℕ) (hp : 0 < p) :
     IsZero (Stacks.Cohomology.moduleCohomology (ringOver B S hS X V) T p F) :=
   Stacks.Cohomology.isZero_moduleCohomology_of_subsingleton_sheafH_over _ T p F
@@ -169,7 +171,7 @@ algebraic space, the global cohomology of the restriction of the underlying abel
 to the slice at `Q` vanishes in positive degrees. -/
 theorem subsingleton_sheafH_over_of_isQuasicoherentOnSite_site
     (M : SheafOfModules.{u + 1} (ringSheaf (spacesEtaleRingedSite B S hS X).O))
-    (hM : M.IsQuasicoherentOnSite) (Q : SpacesEtale B S hS X)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (Q : SpacesEtale B S hS X)
     (hQ : IsAffineSpace B S hS Q.obj.left.obj) (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{u + 1}
       (((SheafOfModules.toSheaf.{u + 1} (ringSheaf (spacesEtaleRingedSite B S hS X).O)).obj
@@ -177,7 +179,7 @@ theorem subsingleton_sheafH_over_of_isQuasicoherentOnSite_site
   let e := sliceEquivSmall B S hS Q
   let K := topology B S hS Q.obj.left
   let N := moduleToSmall B S hS X Q M
-  have hN : N.IsQuasicoherentOnSite := isQuasicoherentOnSite_moduleToSmall B S hS X Q M hM
+  have hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N) := isQuasicoherentOnSite_moduleToSmall B S hS X Q M hM
   have hvan := SmallEtale.subsingleton_sheafH_quasicoherent B S hS Q.obj.left N hQ hN q hq
   exact subsingleton_sheafH_over_of_equivalence M Q K e
     (𝟙 (Stacks.SheafOfModules.reindexRing K e.symm
@@ -188,7 +190,7 @@ over an affine object** when the kernel is quasi-coherent: the first cohomology 
 over the object vanishes. -/
 theorem surjective_val_app_of_shortExact_of_isAffineSpace
     {T : ShortComplex (SheafOfModules.{u + 1} (ringSheaf (spacesEtaleRingedSite B S hS X).O))}
-    (hT : T.ShortExact) (h₁ : T.X₁.IsQuasicoherentOnSite) (Q : SpacesEtale B S hS X)
+    (hT : T.ShortExact) (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) (Q : SpacesEtale B S hS X)
     (hQ : IsAffineSpace B S hS Q.obj.left.obj) :
     Function.Surjective (T.g.val.app (Opposite.op Q)) := by
   have := Stacks.Cohomology.LocalizedSite.preservesFiniteColimits_overPullback.{u + 1, u + 1,
@@ -205,3 +207,4 @@ theorem surjective_val_app_of_shortExact_of_isAffineSpace
     (subsingleton_sheafH_over_of_isQuasicoherentOnSite_site T.X₁ h₁ Q hQ 1 Nat.one_pos)
 
 end AlgebraicGeometry.Space.SpacesEtale
+end Stacks

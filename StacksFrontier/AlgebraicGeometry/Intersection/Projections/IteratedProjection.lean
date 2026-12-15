@@ -70,9 +70,10 @@ without reference to the chain, and is
 * [Stacks Project, Tag 0H8A](https://stacks.math.columbia.edu/tag/0H8A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -212,3 +213,4 @@ public theorem exists_isFinite_projection_of_disjoint [FiniteDimensional k V] [N
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

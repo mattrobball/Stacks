@@ -100,12 +100,13 @@ the unit and of the counit in terms of the unit and the counit over `U`.
 * [Stacks Project, Tag 09YZ](https://stacks.math.columbia.edu/tag/09YZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
-open CategoryTheory.Limits
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory.Limits
+open scoped _root_.AlgebraicGeometry
 
 universe u w v₁ v₂ u₁ u₂ v₃ v₄ u₃ u₄
 
@@ -614,12 +615,12 @@ private lemma indEtaleUnder_jointly_surjective {A : CommRingCat.{u}}
   have hey := ConcreteCategory.congr_hom he y
   simpa only [CommRingCat.comp_apply, CommRingCat.id_apply] using hey ▸ hy
 
-open Cardinal in
+open _root_.Cardinal in
 private lemma mk_etaleUnderPresentation_le (A : CommRingCat.{u}) (μ : Cardinal.{u})
     (hμ : Cardinal.aleph0 ≤ μ) (hA : Cardinal.mk A ≤ μ) :
     Cardinal.mk (EtaleUnderPresentation A) ≤ 2 ^ μ := by
   have hp (n : ℕ) : #(MvPolynomial (Fin n) A) ≤ μ :=
-    (mk_le_of_algebra_finiteType A (MvPolynomial (Fin n) A)).trans (max_le hμ hA)
+    (Stacks.Cardinal.mk_le_of_algebra_finiteType A (MvPolynomial (Fin n) A)).trans (max_le hμ hA)
   have hI (n : ℕ) : #(Ideal (MvPolynomial (Fin n) A)) ≤ 2 ^ μ := by
     calc _ ≤ #(Set (MvPolynomial (Fin n) A)) :=
         mk_le_of_injective (SetLike.coe_injective (A := Ideal (MvPolynomial (Fin n) A)))
@@ -627,14 +628,14 @@ private lemma mk_etaleUnderPresentation_le (A : CommRingCat.{u}) (μ : Cardinal.
       _ ≤ 2 ^ μ := power_le_power_left (by norm_num) (hp n)
   have hμ' : ℵ₀ ≤ 2 ^ μ := hμ.trans (cantor μ).le
   calc #(EtaleUnderPresentation A) =
-      sum (fun n : ℕ ↦ #{I : Ideal (MvPolynomial (Fin n) A) //
+      _root_.Cardinal.sum (fun n : ℕ ↦ #{I : Ideal (MvPolynomial (Fin n) A) //
         (algebraMap A (MvPolynomial (Fin n) A ⧸ I)).Etale}) := mk_sigma _
-    _ ≤ sum (fun _ : ℕ ↦ 2 ^ μ) :=
+    _ ≤ _root_.Cardinal.sum (fun _ : ℕ ↦ 2 ^ μ) :=
       sum_le_sum _ _ (fun n ↦ (mk_subtype_le _).trans (hI n))
     _ = ℵ₀ * 2 ^ μ := by simp only [sum_const, mk_nat, lift_aleph0, lift_uzero]
     _ ≤ 2 ^ μ := (mul_le_mul' hμ' le_rfl).trans (by rw [mul_eq_self hμ'])
 
-open Cardinal in
+open _root_.Cardinal in
 private lemma mk_indEtaleUnder_le {A D : CommRingCat.{u}} (f : A ⟶ D)
     (C : IndEtaleUnder A)
     (hF : ∀ X : EtaleUnderCat A,
@@ -644,7 +645,7 @@ private lemma mk_indEtaleUnder_le {A D : CommRingCat.{u}} (f : A ⟶ D)
     (hC : Cardinal.mk ((Under.pushout f).obj C.obj).right ≤ μ) :
     Cardinal.mk C.obj.right ≤ 2 ^ μ := by
   have hQ (p : EtaleUnderPresentation A) : #(etaleUnderOfPresentation A p).obj.right ≤ μ :=
-    (mk_le_of_algebra_finiteType A (MvPolynomial (Fin p.1) A ⧸ p.2.val)).trans
+    (Stacks.Cardinal.mk_le_of_algebra_finiteType A (MvPolynomial (Fin p.1) A ⧸ p.2.val)).trans
       (max_le hμ hA)
   have hPQ (p : EtaleUnderPresentation A) :
       #((Under.pushout f).obj (etaleUnderOfPresentation A p).obj).right ≤ μ := by
@@ -652,7 +653,7 @@ private lemma mk_indEtaleUnder_le {A D : CommRingCat.{u}} (f : A ⟶ D)
     let := X.hom.hom.toAlgebra
     have : Algebra.Etale D X.right :=
       CommRingCat.etale.pushout_inr (etaleUnderOfPresentation A p).obj.hom f p.2.property
-    exact (mk_le_of_algebra_finiteType D X.right).trans (max_le hμ hD)
+    exact (Stacks.Cardinal.mk_le_of_algebra_finiteType D X.right).trans (max_le hμ hD)
   have hhom (p : EtaleUnderPresentation A) :
       #((etaleUnderOfPresentation A p).obj ⟶ C.obj) ≤ 2 ^ μ := by
     let g : ((etaleUnderOfPresentation A p).obj ⟶ C.obj) →
@@ -678,10 +679,10 @@ private lemma mk_indEtaleUnder_le {A D : CommRingCat.{u}} (f : A ⟶ D)
         ((etaleUnderOfPresentation A p).obj ⟶ C.obj) ×
           (etaleUnderOfPresentation A p).obj.right) :=
       mk_le_of_surjective (indEtaleUnder_jointly_surjective C)
-    _ = sum (fun p : EtaleUnderPresentation A ↦
+    _ = _root_.Cardinal.sum (fun p : EtaleUnderPresentation A ↦
         #(((etaleUnderOfPresentation A p).obj ⟶ C.obj) ×
           (etaleUnderOfPresentation A p).obj.right)) := mk_sigma _
-    _ ≤ 2 ^ μ := sum_le_of_mk_le_of_forall_le hμ'
+    _ ≤ 2 ^ μ := Stacks.Cardinal.sum_le_of_mk_le_of_forall_le hμ'
       (mk_etaleUnderPresentation_le A μ hμ hA) (fun p ↦ by
         rw [mk_prod, lift_id, lift_id]
         exact (mul_le_mul' (hhom p) ((hQ p).trans (cantor μ).le)).trans
@@ -806,7 +807,7 @@ private noncomputable def affineIndEtaleGamma_fullyFaithful [IsAffine S.obj] :
   exact .ofFullyFaithful _
 
 private lemma affineIndEtaleGamma_exists_preimage [IsAffine S.obj]
-    (C : IndEtaleUnder Γ(S.obj, ⊤)) (hC : (Spec C.obj.right).size < B.cutoff) :
+    (C : IndEtaleUnder Γ(S.obj, ⊤)) (hC : (AlgebraicGeometry.Scheme.size (Spec C.obj.right)) < B.cutoff) :
     ∃ U : (AffineIndEtaleProetale B S)ᵒᵖ,
       Nonempty ((affineIndEtaleGamma B S).obj U ≅ C) := by
   let g := Spec.map C.obj.hom ≫ S.obj.isoSpec.inv
@@ -876,7 +877,7 @@ private noncomputable def affineIndEtaleGammaBaseChangeIso
 
 private lemma universalHomeomorphism_spec_appTop [IsAffine S.obj] [IsAffine T.obj]
     (hIntegral : IsIntegralHom (B.inclusion.map f))
-    (hInjective : UniversallyInjective (B.inclusion.map f))
+    (hInjective : AlgebraicGeometry.UniversallyInjective (B.inclusion.map f))
     (hSurjective : Surjective (B.inclusion.map f)) :
     UniversalHomeomorphism (Spec.map (B.inclusion.map f).appTop) := by
   apply (universalHomeomorphism_iff_integral_universallyInjective_surjective _).2
@@ -886,18 +887,18 @@ private lemma universalHomeomorphism_spec_appTop [IsAffine S.obj] [IsAffine T.ob
     MorphismProperty.RespectsIso.mk _
       (fun _ _ hg ↦ by have : IsIntegralHom _ := hg; exact inferInstance)
       (fun _ _ hg ↦ by have : IsIntegralHom _ := hg; exact inferInstance)
-  have hrInj : MorphismProperty.RespectsIso (@UniversallyInjective : MorphismProperty Scheme.{u}) :=
+  have hrInj : MorphismProperty.RespectsIso (@AlgebraicGeometry.UniversallyInjective : MorphismProperty Scheme.{u}) :=
     UniversallyInjective.respectsIso
   have e := arrowIsoSpecΓOfIsAffine (B.inclusion.map f)
   exact ⟨(MorphismProperty.arrow_mk_iso_iff (@IsIntegralHom) e).mp hIntegral,
-    (MorphismProperty.arrow_mk_iso_iff (@UniversallyInjective) e).mp hInjective,
+    (MorphismProperty.arrow_mk_iso_iff (@AlgebraicGeometry.UniversallyInjective) e).mp hInjective,
     (MorphismProperty.arrow_mk_iso_iff (@Surjective) e).mp hSurjective⟩
 
 include h04DZ h09YZ in
 private noncomputable def affineIndEtaleBaseChange_fullyFaithful
     [IsAffine S.obj] [IsAffine T.obj]
     (hIntegral : IsIntegralHom (B.inclusion.map f))
-    (hInjective : UniversallyInjective (B.inclusion.map f))
+    (hInjective : AlgebraicGeometry.UniversallyInjective (B.inclusion.map f))
     (hSurjective : Surjective (B.inclusion.map f)) :
     (affineIndEtaleBaseChange B f).FullyFaithful := by
   have : UniversalHomeomorphism (Spec.map (B.inclusion.map f).appTop) :=
@@ -914,7 +915,7 @@ include h04DZ h09YZ in
 private lemma affineIndEtaleBaseChange_essSurj
     [IsAffine S.obj] [IsAffine T.obj]
     (hIntegral : IsIntegralHom (B.inclusion.map f))
-    (hInjective : UniversallyInjective (B.inclusion.map f))
+    (hInjective : AlgebraicGeometry.UniversallyInjective (B.inclusion.map f))
     (hSurjective : Surjective (B.inclusion.map f)) :
     (affineIndEtaleBaseChange B f).EssSurj := by
   classical
@@ -928,13 +929,13 @@ private lemma affineIndEtaleBaseChange_essSurj
   intro V
   let C := G.objPreimage ((affineIndEtaleGamma B T).obj (Opposite.op V))
   let e := G.objObjPreimageIso ((affineIndEtaleGamma B T).obj (Opposite.op V))
-  let μ := max S.obj.size (max T.obj.size V.obj.obj.left.obj.size)
-  have hμ : Cardinal.aleph0 ≤ μ := S.obj.aleph0_le_size.trans (le_max_left _ _)
+  let μ := max (AlgebraicGeometry.Scheme.size S.obj) (max (AlgebraicGeometry.Scheme.size T.obj) (AlgebraicGeometry.Scheme.size V.obj.obj.left.obj))
+  have hμ : Cardinal.aleph0 ≤ μ := (AlgebraicGeometry.Scheme.aleph0_le_size S.obj).trans (le_max_left _ _)
   have hμlt : μ < B.cutoff := max_lt S.property (max_lt T.property V.obj.obj.left.property)
   have hA : Cardinal.mk Γ(S.obj, ⊤) ≤ μ :=
-    (S.obj.mk_sections_le_size ⟨⊤, isAffineOpen_top S.obj⟩).trans (le_max_left _ _)
+    ((AlgebraicGeometry.Scheme.mk_sections_le_size S.obj ⟨⊤, isAffineOpen_top S.obj⟩)).trans (le_max_left _ _)
   have hD : Cardinal.mk Γ(T.obj, ⊤) ≤ μ :=
-    (T.obj.mk_sections_le_size ⟨⊤, isAffineOpen_top T.obj⟩).trans
+    ((AlgebraicGeometry.Scheme.mk_sections_le_size T.obj ⟨⊤, isAffineOpen_top T.obj⟩)).trans
       ((le_max_left _ _).trans (le_max_right _ _))
   have hC : Cardinal.mk ((Under.pushout (B.inclusion.map f).appTop).obj C.obj).right ≤ μ := by
     have hc := Cardinal.mk_congr
@@ -944,9 +945,9 @@ private lemma affineIndEtaleBaseChange_essSurj
     change Cardinal.mk ((Under.pushout (B.inclusion.map f).appTop).obj C.obj).right =
       Cardinal.mk Γ(V.obj.obj.left.obj, ⊤) at hc
     rw [hc]
-    exact (V.obj.obj.left.obj.mk_sections_le_size ⟨⊤, isAffineOpen_top _⟩).trans
+    exact ((AlgebraicGeometry.Scheme.mk_sections_le_size V.obj.obj.left.obj ⟨⊤, isAffineOpen_top _⟩)).trans
       ((le_max_right _ _).trans (le_max_right _ _))
-  have hsize : (Spec C.obj.right).size < B.cutoff := by
+  have hsize : (AlgebraicGeometry.Scheme.size (Spec C.obj.right)) < B.cutoff := by
     rw [Scheme.size_Spec]
     exact max_lt B.aleph0_lt_cutoff
       ((mk_indEtaleUnder_le (B.inclusion.map f).appTop C
@@ -962,7 +963,7 @@ include h04DZ h09YZ in
 private lemma affineIndEtaleBaseChange_isEquivalence
     [IsAffine S.obj] [IsAffine T.obj]
     (hIntegral : IsIntegralHom (B.inclusion.map f))
-    (hInjective : UniversallyInjective (B.inclusion.map f))
+    (hInjective : AlgebraicGeometry.UniversallyInjective (B.inclusion.map f))
     (hSurjective : Surjective (B.inclusion.map f)) :
     (affineIndEtaleBaseChange B f).IsEquivalence where
   faithful := (affineIndEtaleBaseChange_fullyFaithful h04DZ h09YZ B T S f
@@ -1154,7 +1155,7 @@ include h04DZ h09YZ in
 private lemma affineIndEtaleBaseChange_isCocontinuous
     [IsAffine S.obj] [IsAffine T.obj]
     (hIntegral : IsIntegralHom (B.inclusion.map f))
-    (hInjective : UniversallyInjective (B.inclusion.map f))
+    (hInjective : AlgebraicGeometry.UniversallyInjective (B.inclusion.map f))
     (hSurjective : Surjective (B.inclusion.map f)) :
     (affineIndEtaleBaseChange B f).IsCocontinuous
       (AffineIndEtaleProetale.topology B S)
@@ -1233,7 +1234,7 @@ include h04DZ h09YZ in
 private lemma smallProetalePushforward_isEquivalence_of_affine
     [IsAffine S.obj] [IsAffine T.obj]
     (hIntegral : IsIntegralHom (B.inclusion.map f))
-    (hInjective : UniversallyInjective (B.inclusion.map f))
+    (hInjective : AlgebraicGeometry.UniversallyInjective (B.inclusion.map f))
     (hSurjective : Surjective (B.inclusion.map f)) :
     (smallProetaleMorphism B T S f).pushforward.IsEquivalence := by
   let G := affineIndEtaleBaseChange B f
@@ -1255,21 +1256,21 @@ private lemma smallProetalePushforward_isEquivalence_of_affine
 include h04DZ h09YZ in
 private lemma smallProetalePushforward_isEquivalence_over_affine
     (hIntegral : IsIntegralHom (B.inclusion.map f))
-    (hInjective : UniversallyInjective (B.inclusion.map f))
+    (hInjective : AlgebraicGeometry.UniversallyInjective (B.inclusion.map f))
     (hSurjective : Surjective (B.inclusion.map f))
     (U : B.Scheme) [IsAffine U.obj] (g : U ⟶ S) :
-    (smallProetaleMorphism B (pullback g f) U
+    (smallProetaleMorphism B (Limits.pullback g f) U
       (pullback.fst g f)).pushforward.IsEquivalence := by
   have hpb := (IsPullback.of_hasPullback g f).map B.inclusion
   have : IsAffine (B.inclusion.obj U) := inferInstanceAs (IsAffine U.obj)
-  have : IsAffine (pullback g f).obj := IsAffine.of_isPullback hpb
+  have : IsAffine (Limits.pullback g f).obj := IsAffine.of_isPullback hpb
   have hi : IsIntegralHom (B.inclusion.map (pullback.fst g f)) :=
     MorphismProperty.of_isPullback (P := @IsIntegralHom) hpb.flip hIntegral
-  have hj : UniversallyInjective (B.inclusion.map (pullback.fst g f)) :=
-    MorphismProperty.of_isPullback (P := @UniversallyInjective) hpb.flip hInjective
+  have hj : AlgebraicGeometry.UniversallyInjective (B.inclusion.map (pullback.fst g f)) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.UniversallyInjective) hpb.flip hInjective
   have hs : Surjective (B.inclusion.map (pullback.fst g f)) :=
     MorphismProperty.of_isPullback (P := @Surjective) hpb.flip hSurjective
-  exact smallProetalePushforward_isEquivalence_of_affine h04DZ h09YZ B (pullback g f) U
+  exact smallProetalePushforward_isEquivalence_of_affine h04DZ h09YZ B (Limits.pullback g f) U
     (pullback.fst g f) hi hj hs
 
 private theorem smallProetaleMap_comp_inclusion {T T' : B.Scheme} (f : T' ⟶ T)
@@ -1583,12 +1584,12 @@ every affine open of the target. -/
 theorem smallProetaleMorphism_counit_isIso_of_affineOpen
     (hlocal : ∀ U : S.obj.affineOpens,
       IsIso (smallProetaleMorphism B
-        (pullback (affineOpenMap B S U) f) (affineOpenObj B S U)
+        (Limits.pullback (affineOpenMap B S U) f) (affineOpenObj B S U)
         (pullback.fst (affineOpenMap B S U) f)).adj.counit) :
     IsIso (smallProetaleMorphism B T S f).adj.counit := by
   classical
   let g := affineOpenMap B S
-  let V := fun i ↦ pullback (g i) f
+  let V := fun i ↦ Limits.pullback (g i) f
   let k := fun i ↦ pullback.fst (g i) f
   let h := fun i ↦ pullback.snd (g i) f
   have hpb (i : S.obj.affineOpens) : IsPullback (k i) (h i) (g i) f :=
@@ -1614,11 +1615,11 @@ theorem smallProetaleMorphism_counit_isIso_of_affineOpen
 include h04DZ h09YZ in
 private lemma smallProetalePushforward_isEquivalence_over_affineOpen
     (hIntegral : IsIntegralHom (B.inclusion.map f))
-    (hInjective : UniversallyInjective (B.inclusion.map f))
+    (hInjective : AlgebraicGeometry.UniversallyInjective (B.inclusion.map f))
     (hSurjective : Surjective (B.inclusion.map f))
     (U : S.obj.affineOpens) :
     (smallProetaleMorphism B
-      (pullback (affineOpenMap B S U) f) (affineOpenObj B S U)
+      (Limits.pullback (affineOpenMap B S U) f) (affineOpenObj B S U)
       (pullback.fst (affineOpenMap B S U) f)).pushforward.IsEquivalence := by
   have := affineOpenObj_isAffine B S U
   exact smallProetalePushforward_isEquivalence_over_affine h04DZ h09YZ B T S f
@@ -1638,13 +1639,13 @@ quasi-compact quasi-separated base and is what Stacks Project, Tag 05YU still ne
 Stacks 04DZ) and Stacks 09YZ over a qcqs base"]
 theorem smallProetalePushforward_isEquivalence
     (hIntegral : IsIntegralHom (B.inclusion.map f))
-    (hInjective : UniversallyInjective (B.inclusion.map f))
+    (hInjective : AlgebraicGeometry.UniversallyInjective (B.inclusion.map f))
     (hSurjective : Surjective (B.inclusion.map f)) :
     (smallProetaleMorphism B T S f).pushforward.IsEquivalence := by
   classical
   let U := affineOpenObj B S
   let g := affineOpenMap B S
-  let V := fun i ↦ pullback (g i) f
+  let V := fun i ↦ Limits.pullback (g i) f
   let k := fun i ↦ pullback.fst (g i) f
   let h := fun i ↦ pullback.snd (g i) f
   have hpb (i : S.obj.affineOpens) : IsPullback (k i) (h i) (g i) f :=
@@ -1684,7 +1685,7 @@ Tag 09AB; its two hypotheses are those of the direct-image half. -/
 Stacks 04DZ) and Stacks 09YZ over a qcqs base"]
 theorem smallProetaleInverseImage_isEquivalence
     (hIntegral : IsIntegralHom (B.inclusion.map f))
-    (hInjective : UniversallyInjective (B.inclusion.map f))
+    (hInjective : AlgebraicGeometry.UniversallyInjective (B.inclusion.map f))
     (hSurjective : Surjective (B.inclusion.map f)) :
     (smallProetaleMorphism B T S f).inverseImage.IsEquivalence :=
   have : (smallProetaleMorphism B T S f).pushforward.IsEquivalence :=
@@ -1695,3 +1696,4 @@ theorem smallProetaleInverseImage_isEquivalence
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

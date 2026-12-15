@@ -65,7 +65,7 @@ zero** (Proposition 0FWD, "Proof of Axiom (A6)"): for every cohomological Chern 
 de Rham data and every nonempty equidimensional `X`, there is `λ` with `(1 ⊗ λ)γ([Δ]) = 1`. -/
 theorem deRham_traceAxiom_of_isAlgClosed [IsAlgClosed k] [CharZero k]
     {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-      VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ,
+      AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ,
         tateTwist k (DeRhamWeil.deRhamFirstChernClassData k).tate
           ((DeRhamWeil.deRhamFirstChernClassData k).H X) n}
     (h : (DeRhamWeil.deRhamFirstChernClassData k).IsCohomologicalChernCharacter ch) :
@@ -90,7 +90,7 @@ dimension `d` has `λ : H^{2d}_{dR}(X/k)(d) ⟶ k` with `(1 ⊗ λ)γ([Δ]) = 1`
 algebraic closure by Lemma 0FVT. -/
 theorem deRham_traceAxiom [CharZero k]
     {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-      VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ,
+      AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ,
         tateTwist k (DeRhamWeil.deRhamFirstChernClassData k).tate
           ((DeRhamWeil.deRhamFirstChernClassData k).H X) n}
     (h : (DeRhamWeil.deRhamFirstChernClassData k).IsCohomologicalChernCharacter ch) :

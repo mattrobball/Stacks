@@ -34,6 +34,7 @@ first in the generality of an arbitrary additive functor.
 * [Stacks Project, Tag 01E3](https://stacks.math.columbia.edu/tag/01E3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Category Opposite TopologicalSpace
@@ -142,7 +143,7 @@ theorem HzeroIso_hom_HrestrictNT {U V : Opens X} (h : U ≤ V) :
     HrestrictNT R h 0 ≫ (HzeroIso R U).hom = (HzeroIso R V).hom ≫ secRestrict R h := by
   have hn : (HzeroIso R V).inv ≫ HrestrictNT R h 0 =
       secRestrict R h ≫ (HzeroIso R U).inv :=
-    Functor.toRightDerivedZero_naturality (secRestrict.{u, _, w} R h)
+    CategoryTheory.Functor.toRightDerivedZero_naturality (secRestrict.{u, _, w} R h)
   rw [← cancel_epi (HzeroIso R V).inv, ← assoc, hn, assoc, Iso.inv_hom_id, comp_id]
   exact (Iso.inv_hom_id_assoc (HzeroIso R V) (secRestrict R h)).symm
 
@@ -160,3 +161,4 @@ theorem Hzero_Hrestrict {U V : Opens X} (h : U ≤ V) (G : SheafOfModules.{w} R)
     (fun ψ : Hgroup R V 0 G ⟶ (secF R U).obj G => ConcreteCategory.hom ψ ξ) happ
 
 end
+end Stacks

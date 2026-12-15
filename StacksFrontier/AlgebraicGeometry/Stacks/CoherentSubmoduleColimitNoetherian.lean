@@ -80,18 +80,20 @@ chart with `U` affine (Stacks 04YC), so `Γ(U)` is Noetherian (Stacks 04YF), and
 * [Stacks Project, Tag 075S](https://stacks.math.columbia.edu/tag/075S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry.FibredSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite AlgebraicGeometry.FibredSite
 
 universe u w w'
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FlatFppf.hasSheafify_fppf_addCommGrpCat
   FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat objModule
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
 variable (B S hS 𝒳) in
@@ -135,30 +137,30 @@ theorem exists_noetherian_chart (h𝒳 : IsNoetherianStack.{u, w, w'} B S hS �
     (isQuasiCompactStack_iff_hasAffineSmoothPresentation B S hS 𝒳).1 h𝒳.1
   let a : schemeStack.{u, w} B S hS U ⟶ 𝒳 := f
   have hsm : AlgebraicStacks.IsSmooth B S hS a := isSmooth_of_isRelativelySmooth B S hS a hrel
-  let : ObjectProperty.IsLocal (fun X : Scheme.{u} => IsLocallyNoetherian X)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  let : ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
-  have hUn : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
-    (exists_scheme_atlas_iff_forall_scheme B S hS (fun X : Scheme.{u} => IsLocallyNoetherian X)
+  have hUn : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+    (exists_scheme_atlas_iff_forall_scheme B S hS (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X)
       𝒳).mp h𝒳.2.2 U a hsm
   have heq : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj (chartObject a)) =
       (BigFppfOver.toScheme B S hS).obj U :=
     congrArg (BigFppfOver.toScheme B S hS).obj (Functor.congr_obj a.hom.hom.w (Over.mk (𝟙 U)))
   refine ⟨U, a, hsm, hsurj, ?_, ?_⟩
-  · change IsAffine _
+  · change AlgebraicGeometry.IsAffine _
     rw [heq]
     exact hU
   · change IsNoetherianRing
       Γ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj (chartObject a)), ⊤)
     rw [heq]
-    exact IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    exact AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
 
 section Chart
 
 variable {U : BigFppfOver B S hS} {a : schemeStack.{u, w} B S hS U ⟶ 𝒳}
   (hsm : AlgebraicStacks.IsSmooth B S hS a) (hsurj : IsSurjective B S hS a)
   (hu : IsAffineOver B S hS (𝒳.val.val.p.obj (chartObject a)))
-  (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒳)
+  (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
   [IsNoetherianRing (objRing B S hS 𝒳.val.val.p (chartObject a))]
 
 /-- Equal composites of morphisms of `QCoh(𝒪_𝒳)` agree on sections. -/
@@ -343,3 +345,4 @@ theorem isFiltered_coherentSubobject_and_isColimit (h𝒳 : IsNoetherianStack.{u
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

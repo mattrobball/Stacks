@@ -128,8 +128,8 @@ variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClas
 
 /-- The value at a point of the global section of `𝒪(n)` attached to a homogeneous element `a`
 of degree `n` is the fraction `a / 1`. -/
-theorem degreeSection_val (n : ℕ) (a : 𝒮 n) (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) :
-    (degreeSection 𝒮 n a).val x =
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection_val (n : ℕ) (a : 𝒮 n) (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) :
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 n a).val x =
       LocalizedModule.mk (a : S) (1 : x.val.asHomogeneousIdeal.toIdeal.primeCompl) :=
   Stacks.AlgebraicGeometry.ProjTwistSections.degreeSection_apply 𝒮 n a x
 
@@ -149,25 +149,25 @@ variable {A B σ τ : Type u} [CommRing A] [CommRing B] [SetLike σ A] [AddSubgr
 degree-`n` section of `φ a`.** Both families are constant: the first has value `a / 1` at every
 point and the comparison sends that to `φ a / φ 1`, which is `φ a / 1`. -/
 theorem sectionsMap_degreeSection (n : ℕ) (a : 𝒜 n) :
-    sectionsMap φ hφ (n : ℤ) ⊤ (degreeSection 𝒜 n a) =
-      degreeSection ℬ n ⟨φ (a : A), φ.map_mem a.property⟩ := by
+    sectionsMap φ hφ (n : ℤ) ⊤ (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 n a) =
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ℬ n ⟨φ (a : A), φ.map_mem a.property⟩ := by
   refine Subtype.ext (funext fun y => ?_)
-  have h1 : (sectionsMap φ hφ (n : ℤ) ⊤ (degreeSection 𝒜 n a)).val y =
-      fibreMap φ hφ y.val ((degreeSection 𝒜 n a).val
+  have h1 : (sectionsMap φ hφ (n : ℤ) ⊤ (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 n a)).val y =
+      fibreMap φ hφ y.val ((AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 n a).val
         ⟨ProjectiveSpectrum.comapFun φ hφ y.val, trivial⟩) := rfl
   refine h1.trans ?_
   refine Eq.trans (congrArg (fibreMap φ hφ y.val)
-    (degreeSection_val 𝒜 n a ⟨ProjectiveSpectrum.comapFun φ hφ y.val, trivial⟩)) ?_
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection_val 𝒜 n a ⟨ProjectiveSpectrum.comapFun φ hφ y.val, trivial⟩)) ?_
   refine Eq.trans (fibreMap_mk φ hφ y.val (a : A) 1) ?_
-  refine Eq.trans ?_ (degreeSection_val ℬ n ⟨φ (a : A), φ.map_mem a.property⟩ ⟨y.val, trivial⟩).symm
+  refine Eq.trans ?_ (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection_val ℬ n ⟨φ (a : A), φ.map_mem a.property⟩ ⟨y.val, trivial⟩).symm
   exact congrArg (fun s => LocalizedModule.mk (M := B) (φ (a : A)) s) (Subtype.ext (map_one φ))
 
 /-- The adjoint transpose of the comparison on the `n`-th twist carries the global section of
 `𝒪(n)` on `Proj 𝒜` attached to a homogeneous element `a` of degree `n` to the global section of
 `𝒪(n)` on `Proj ℬ` attached to `φ a`. -/
 theorem pushforwardTwistMap_degreeSection (n : ℕ) (a : 𝒜 n) :
-    ((pushforwardTwistMap φ hφ (n : ℤ)).val.app (op ⊤)).hom' (degreeSection 𝒜 n a) =
-      degreeSection ℬ n ⟨φ (a : A), φ.map_mem a.property⟩ :=
+    ((pushforwardTwistMap φ hφ (n : ℤ)).val.app (op ⊤)).hom' (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 n a) =
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ℬ n ⟨φ (a : A), φ.map_mem a.property⟩ :=
   sectionsMap_degreeSection φ hφ n a
 
 /-! ### The comparison itself -/
@@ -178,7 +178,7 @@ the adjoint transpose of that comparison. This is
 `Stacks.ProjTwistComparison.twistMap`. -/
 theorem unit_comp_map_twistMap (n : ℤ) :
     (Scheme.Modules.pullbackPushforwardAdjunction (AlgebraicGeometry.Proj.map φ hφ)).unit.app
-        (twistingSheaf 𝒜 n) ≫
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
       (Scheme.Modules.pushforward (AlgebraicGeometry.Proj.map φ hφ)).map (twistMap φ hφ n) =
       pushforwardTwistMap φ hφ n :=
   (Adjunction.homEquiv_unit
@@ -193,11 +193,11 @@ theorem twistMap_degreeSection (n : ℕ) (a : 𝒜 n) :
     ((twistMap φ hφ (n : ℤ)).val.app (op ⊤)).hom'
         ((((Scheme.Modules.pullbackPushforwardAdjunction
             (AlgebraicGeometry.Proj.map φ hφ)).unit.app
-              (twistingSheaf 𝒜 (n : ℤ))).val.app (op ⊤)).hom' (degreeSection 𝒜 n a)) =
-      degreeSection ℬ n ⟨φ (a : A), φ.map_mem a.property⟩ :=
-  Eq.trans (congrArg (fun m => ((m : twistingSheaf 𝒜 (n : ℤ) ⟶
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ))).val.app (op ⊤)).hom' (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 n a)) =
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ℬ n ⟨φ (a : A), φ.map_mem a.property⟩ :=
+  Eq.trans (congrArg (fun m => ((m : AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ) ⟶
       (Scheme.Modules.pushforward (AlgebraicGeometry.Proj.map φ hφ)).obj
-        (twistingSheaf ℬ (n : ℤ))).val.app (op ⊤)).hom' (degreeSection 𝒜 n a))
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))).val.app (op ⊤)).hom' (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 n a))
     (unit_comp_map_twistMap φ hφ (n : ℤ))) (pushforwardTwistMap_degreeSection φ hφ n a)
 
 end Stacks.ProjTwistComparison
@@ -229,8 +229,8 @@ theorem isIso_polyTwistMap (f : R →+* S) (d : ℤ) :
 `ℙⁿ_R` along `Stacks.ProjectiveCohomology.projModelMap n f` is `𝒪(d)` on `ℙⁿ_S`, by the
 canonical comparison of [Stacks, Tag 01MY]. -/
 def projModelTwistTransport (f : R →+* S) (d : ℤ) :
-    (Scheme.Modules.pullback (projModelMap n f)).obj (twistingSheaf (polyGrading R n) d) ≅
-      twistingSheaf (polyGrading S n) d :=
+    (Scheme.Modules.pullback (projModelMap n f)).obj (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) ≅
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d :=
   @asIso _ _ _ _ _ (isIso_polyTwistMap n f d)
 
 /-- The transport is the comparison map of [Stacks, Tag 01MY], not some other isomorphism with
@@ -251,9 +251,9 @@ of that twist. -/
 theorem projModelTwistTransport_degreeSection (f : R →+* S) (d : ℕ) (a : polyGrading R n d) :
     (((projModelTwistTransport n f (d : ℤ)).hom.val.app (op ⊤)).hom'
         ((((Scheme.Modules.pullbackPushforwardAdjunction (projModelMap n f)).unit.app
-            (twistingSheaf (polyGrading R n) (d : ℤ))).val.app (op ⊤)).hom'
-          (degreeSection (polyGrading R n) d a))) =
-      degreeSection (polyGrading S n) d
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) (d : ℤ))).val.app (op ⊤)).hom'
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (polyGrading R n) d a))) =
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (polyGrading S n) d
         ⟨MvPolynomial.map f (a : MvPolynomial (Fin (n + 1)) R),
           (polyGradedMap (Fin (n + 1)) f).map_mem a.property⟩ :=
   Stacks.ProjTwistComparison.twistMap_degreeSection _ _ d a
@@ -268,9 +268,9 @@ theorem projModelTwistTransport_app_top_degreeSection (f : R →+* S) (d : ℕ)
     (a : polyGrading R n d) :
     (projModelTwistTransport n f (d : ℤ)).hom.app ⊤
         (((Scheme.Modules.pullbackPushforwardAdjunction (projModelMap n f)).unit.app
-            (twistingSheaf (polyGrading R n) (d : ℤ))).app ⊤
-          (degreeSection (polyGrading R n) d a)) =
-      degreeSection (polyGrading S n) d
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) (d : ℤ))).app ⊤
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (polyGrading R n) d a)) =
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (polyGrading S n) d
         ⟨MvPolynomial.map f (a : MvPolynomial (Fin (n + 1)) R),
           (polyGradedMap (Fin (n + 1)) f).map_mem a.property⟩ :=
   projModelTwistTransport_degreeSection n f d a

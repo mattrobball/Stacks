@@ -25,13 +25,15 @@ These are the squares along which relative dualizing complexes of the charts are
 * `AlgebraicGeometry.CurveFamily.Hom.etale_chartGap`: the gap morphism `W ⟶ V ×_S S'` is étale.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily.Hom
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase} {F' F : CurveFamily B hZ} (a : F' ⟶ F)
   {W : Space.SmallEtale B integerBase hZ F'.total.obj}
@@ -55,7 +57,7 @@ theorem chartToBase_comm (hg : yoneda.map g ≫ V.obj.hom = W.obj.hom ≫ a.tota
 /-- The morphism of the site `V ×_S S' ⟶ X'` exhibiting the base change of the chart `V` as an
 étale chart of `X'`. -/
 def chartBaseChangeHom (V : Space.SmallEtale B integerBase hZ F.total.obj) :
-    yoneda.obj (pullback (F.chartToBase V) a.baseMap) ⟶ F'.total.obj :=
+    yoneda.obj (Limits.pullback (F.chartToBase V) a.baseMap) ⟶ F'.total.obj :=
   (isPullback_presheaf a).lift (yoneda.map (pullback.fst _ _) ≫ V.obj.hom)
     (yoneda.map (pullback.snd _ _)) (by
       calc (yoneda.map (pullback.fst (F.chartToBase V) a.baseMap) ≫ V.obj.hom) ≫ F.toBaseHom
@@ -97,14 +99,14 @@ theorem isPullback_chartBaseChangeHom (V : Space.SmallEtale B integerBase hZ F.t
 
 /-- The base change of an étale chart of `X` is an étale chart of `X'`. -/
 theorem isEtale_chartBaseChangeHom (V : Space.SmallEtale B integerBase hZ F.total.obj) :
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B integerBase hZ)).presheaf (a.chartBaseChangeHom V) :=
   Space.presheaf_of_isPullback B integerBase hZ (a.isPullback_chartBaseChangeHom V).flip
     V.property
 
 /-- The gap morphism of the site `W ⟶ V ×_S S'`. -/
 def chartGap (hg : yoneda.map g ≫ V.obj.hom = W.obj.hom ≫ a.totalMap.hom) :
-    W.obj.left ⟶ pullback (F.chartToBase V) a.baseMap :=
+    W.obj.left ⟶ Limits.pullback (F.chartToBase V) a.baseMap :=
   pullback.lift g (F'.chartToBase W) (a.chartToBase_comm hg)
 
 /-- The gap morphism `W ⟶ V ×_S S'` followed by `V ×_S S' ⟶ X'` is the chart `W ⟶ X'`. -/
@@ -118,10 +120,11 @@ theorem chartGap_chartBaseChangeHom (hg : yoneda.map g ≫ V.obj.hom = W.obj.hom
 
 /-- **The gap morphism of a chart square is étale** (as a morphism of the site). -/
 theorem etale_chartGap (hg : yoneda.map g ≫ V.obj.hom = W.obj.hom ≫ a.totalMap.hom) :
-    Etale ((BigFppfOver.toScheme B integerBase hZ).map (a.chartGap hg)) :=
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map (a.chartGap hg)) :=
   Space.etale_of_etale_charts B integerBase hZ W.obj.hom (a.chartBaseChangeHom V) W.property
     (a.isEtale_chartBaseChangeHom V) (a.chartGap hg) (a.chartGap_chartBaseChangeHom hg)
 
 end AlgebraicGeometry.CurveFamily.Hom
 
 end
+end Stacks

@@ -38,6 +38,7 @@ each open piece as the complement of the zero locus of a finite set.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.ProEtale
 
 open PrimeSpectrum
@@ -111,3 +112,4 @@ lemma exists_vanishingPatternStrata_refines {A : Type u} [CommRing A]
     hq f (hE.mem_toFinset.2 (Set.mem_iUnion.mpr ⟨⟨T, hTP⟩, hf⟩))).mp hpT⟩
 
 end AlgebraicGeometry.ProEtale
+end Stacks

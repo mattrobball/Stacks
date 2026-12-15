@@ -293,7 +293,7 @@ theorem comp {P Q X : Scheme.{u}} (π₁ : P ⟶ Q) (π₂ : Q ⟶ X) [LocallyOf
   -- the cartesian square over `π₂`
   have hb : IsPullback (pullback.snd f π₂) (pullback.fst f π₂) π₂ f :=
     (IsPullback.of_hasPullback f π₂).flip
-  set l : W ⟶ pullback f π₂ := hb.lift (g ≫ π₁) p (by rw [Category.assoc, h.w])
+  set l : W ⟶ Limits.pullback f π₂ := hb.lift (g ≫ π₁) p (by rw [Category.assoc, h.w])
   have hl₁ : l ≫ pullback.snd f π₂ = g ≫ π₁ := hb.lift_fst _ _ _
   have hl₂ : l ≫ pullback.fst f π₂ = p := hb.lift_snd _ _ _
   -- the cartesian square over `π₁`

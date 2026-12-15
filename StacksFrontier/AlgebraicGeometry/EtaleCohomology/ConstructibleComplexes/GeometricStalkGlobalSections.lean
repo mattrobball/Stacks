@@ -67,7 +67,7 @@ def etaleModuleSheafFiberIdIsoGlobalSections :
 /-- **The stalk at a geometric point is the module of global sections of the inverse image**
 ([Stacks, Tag 04JN]): the stalk of `x⁻¹F` at the canonical point of `Spec Ω` is the stalk of `F` at
 `x`, and over `Spec Ω` the stalk at the canonical point is global sections. -/
-def etaleModuleStalkIsoInverseImageGlobalSections {X : Scheme.{u}} (s : GeometricPoint X) :
+def etaleModuleStalkIsoInverseImageGlobalSections {X : Scheme.{u}} (s : AlgebraicGeometry.GeometricPoint X) :
     (Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{max (u + 1) r} Λ) ≅
       etaleModuleInverseImage.{u, r} Λ s.hom ⋙
         etaleModuleGlobalSections.{u, r} Λ (Spec (.of s.residueField)) := by
@@ -79,7 +79,7 @@ def etaleModuleStalkIsoInverseImageGlobalSections {X : Scheme.{u}} (s : Geometri
       (Scheme.pointSmallEtale (t ≫ g)).sheafFiber (A := A) :=
     ((Scheme.pointSmallEtale t).sheafFiberComapIso (smallEtaleBaseChange g)
         (coverPreserving_smallEtaleBaseChange g) A).symm ≪≫
-      (GrothendieckTopology.Point.sheafFiberIsoOfFiberIso (A := A)
+      (CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfFiberIso (A := A)
         (Scheme.pointSmallEtale (t ≫ g))
         ((Scheme.pointSmallEtale t).comap (smallEtaleBaseChange g)
           (coverPreserving_smallEtaleBaseChange g)) (pointSmallEtaleComapFiberIso g t)).symm

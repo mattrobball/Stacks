@@ -32,9 +32,10 @@ whose middle term is acyclic and whose first two terms are degreewise flat when 
   acyclic.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SimplicialObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.SimplicialObject
 open Opposite AlgebraicTopology
 
 open scoped Simplicial
@@ -48,7 +49,7 @@ variable {B : Type u} [CommRing B] (Y : SimplicialObject (ModuleCat.{u} B))
 /-- The reduced décalage of a degreewise flat simplicial module is degreewise flat. -/
 public lemma flat_decRed (hY : ∀ n, Module.Flat B (Y.obj n)) (n : SimplexCategoryᵒᵖ) :
     Module.Flat B ((decRed Y).obj n) := by
-  have : Module.Flat B ((dec Y).obj n) := hY (op (SimplexCategory.shift.obj n.unop))
+  have : Module.Flat B ((CategoryTheory.SimplicialObject.dec Y).obj n) := hY (op (SimplexCategory.shift.obj n.unop))
   have h := congrArg ModuleCat.Hom.hom (NatTrans.congr_app (decRedι_comp_decRedπ Y) n)
   rw [NatTrans.comp_app, ModuleCat.hom_comp, NatTrans.id_app, ModuleCat.hom_id] at h
   exact Module.Flat.of_retract ((decRedι Y).app n).hom ((decRedπ Y).app n).hom h
@@ -66,7 +67,7 @@ public lemma flat_decRedKer (hY : ∀ n, Module.Flat B (Y.obj n))
     Module.Flat B ((decRedKer Y).obj n) := by
   have : Module.Flat B ((decRed Y).obj n) := flat_decRed Y hY n
   have : Module.Flat B (Y.obj n) := hY n
-  exact _root_.flat_of_flat_of_flat_quotient
+  exact flat_of_flat_of_flat_quotient
     (LinearMap.ker ((decRedδ₀ Y).app n).hom).subtype ((decRedδ₀ Y).app n).hom
     (LinearMap.ker ((decRedδ₀ Y).app n).hom).injective_subtype
     (LinearMap.exact_subtype_ker_map ((decRedδ₀ Y).app n).hom)
@@ -87,7 +88,7 @@ public def decRedShortComplex : ShortComplex (SimplicialObject (ModuleCat.{u} B)
 public lemma decRedShortComplex_shortExact
     (h₀ : IsZero (((alternatingFaceMapComplex (ModuleCat.{u} B)).obj Y).homology 0)) :
     (decRedShortComplex Y).ShortExact :=
-  ShortComplex.shortExact_of_app _ fun n =>
+  CategoryTheory.ShortComplex.shortExact_of_app _ fun n =>
     ModuleCat.shortComplex_shortExact _
       (LinearMap.exact_subtype_ker_map ((decRedδ₀ Y).app n).hom)
       (LinearMap.ker ((decRedδ₀ Y).app n).hom).injective_subtype
@@ -102,3 +103,4 @@ public lemma isZero_homology_decRed' (n : ℕ) :
 end StacksDraft.SimplicialTensor
 
 end
+end Stacks

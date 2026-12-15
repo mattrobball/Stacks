@@ -28,6 +28,7 @@ Stacks 0DIQ, 07W3 and 0DL7 as hypotheses.
 * [Stacks Project, Tag 0DLM](https://stacks.math.columbia.edu/tag/0DLM)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -38,11 +39,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin Deformation.ComplexLift
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation.Artin Deformation.ComplexLift
 
 universe u
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
@@ -90,7 +92,7 @@ The remaining hypotheses:
 * `h0DL7`: Stacks 0DL7. -/
 theorem openVersality_complexes_of_isTerminal
     (h0DIQ : ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-      (hΛ : B.Contains (Spec (CommRingCat.of Λ))) (D : ComplexesSituation B _ hΛ)
+      (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ))) (D : ComplexesSituation B _ hΛ)
       {level : ℕ → SchemesOver D.Y} {transition : ∀ n, level n ⟶ level (n + 1)}
       (L : D.SpecLimitTower level transition)
       (K : ∀ n, derivedModules B _ hΛ (D.space (level n))),
@@ -102,11 +104,11 @@ theorem openVersality_complexes_of_isTerminal
         (smallEtaleRingedSite B _ hΛ (D.space L.T).obj (D.space L.T).property).IsPseudoCoherent E ∧
         ∃ ψ : ∀ n, ((smallEtaleDerivedPullbackData B _ hΛ).pull
           (D.relativeMap (L.toLimit n))).obj E ⟶ K n, (∀ n, IsIso (ψ n)) ∧
-          ∀ n, Functor.fibreComp (D.compComparison (transition n) (L.toLimit (n + 1))) (φ n)
+          ∀ n, CategoryTheory.Functor.fibreComp (D.compComparison (transition n) (L.toLimit (n + 1))) (φ n)
               (ψ (n + 1)) =
             (D.relativeMapComparison (L.transition_toLimit n)).hom.app E ≫ ψ n)
     (h07W3 : ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-      (hΛ : B.Contains (Spec (CommRingCat.of Λ)))
+      (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
       {Z Z' Y Y' : BigFppfOver B _ hΛ} (i : Z ⟶ Z') (f : Z ⟶ Y) (a : Z' ⟶ Y') (b : Y ⟶ Y'),
       Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B _ hΛ).map i) →
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B _ hΛ).map f) →
@@ -120,7 +122,7 @@ theorem openVersality_complexes_of_isTerminal
         IsPullback l πZ πY (schemeSpaceMap f) → k ≫ πZ' = πZ ≫ schemeSpaceMap i →
         l ≫ n = k ≫ m → IsPushout k l m n)
     (h0DL7 : ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-      (hΛ : B.Contains (Spec (CommRingCat.of Λ)))
+      (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
       {P P' Q Q' : AlgebraicSpaces B _ hΛ} (k : P ⟶ P') (l : P ⟶ Q) (m : P' ⟶ Q')
       (n : Q ⟶ Q') (hsq : IsPushout k l m n),
       IsThickeningHom B _ hΛ k → IsAffineHom B _ hΛ l.hom →
@@ -139,13 +141,13 @@ theorem openVersality_complexes_of_isTerminal
                 ((smallEtaleDerivedPullbackData B _ hΛ).compIso k m).hom.app N ≫
                 ((smallEtaleDerivedPullbackData B _ hΛ).pull k).map eP'.hom) :
     ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-      (hΛ : B.Contains (Spec (CommRingCat.of Λ))) (D : ComplexesSituation B _ hΛ),
-      IsTerminal D.Y → ∀ (U : Over (Spec (CommRingCat.of Λ))), LocallyOfFiniteType U.hom →
+      (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ))) (D : ComplexesSituation B _ hΛ),
+      IsTerminal D.Y → ∀ (U : Over (AlgebraicGeometry.Spec (CommRingCat.of Λ))), AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (y : ComplexesObject D) (hy : (complexesFunctor D ⋙ Over.post B.inclusion).obj y = U)
-        (u : U.left), _root_.AlgebraicGeometry.IsFiniteTypePoint u →
+        (u : U.left), AlgebraicGeometry.IsFiniteTypePoint u →
         Deformation.Artin.IsVersalAt U (complexesFunctor D ⋙ Over.post B.inclusion) u y hy →
         ∃ V : U.left.Opens, u ∈ V.carrier ∧
-          ∀ u' : U.left, u' ∈ V.carrier → _root_.AlgebraicGeometry.IsFiniteTypePoint u' →
+          ∀ u' : U.left, u' ∈ V.carrier → AlgebraicGeometry.IsFiniteTypePoint u' →
             Deformation.Artin.IsVersalAt U (complexesFunctor D ⋙ Over.post B.inclusion) u' y
               hy := by
   intro Λ _ _ hΛ D hY
@@ -156,7 +158,7 @@ theorem openVersality_complexes_of_isTerminal
     (existsNegativeExtLocus_proved B _ hΛ) hY
   intro U hU y hy u hu hv
   exact isOpenVersality_of_isSquareZeroEffective.{u, u + 1, u + 1} B _ hΛ
-    (CatFiberedInGroupoids.mk (complexesBasedCategory D) hfib) h0DLG
+    (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) hfib) h0DLG
     (satisfiesRSStar_complexesFunctor D hfib h0DLG (h07W3 Λ hΛ) (h0DL7 Λ hΛ)
       (fun h hfin E' E e hE => D.isRelativelyPerfect_of_isFiniteOrderThickening_proved h hfin E' E
         e hE))
@@ -168,3 +170,4 @@ theorem openVersality_complexes_of_isTerminal
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

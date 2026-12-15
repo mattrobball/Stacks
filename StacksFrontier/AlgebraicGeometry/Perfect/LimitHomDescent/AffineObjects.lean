@@ -83,7 +83,7 @@ private theorem isColim_dT_of_projective
     (hcol : Stacks.IsStagesColimit (fun i j (h : i ≤ j) (x : S.A i) => S.β h x)
       (fun j (x : S.A j) => S.γ j x)) (P N : CochainComplex (ModuleCat.{u} R) ℤ) (b : ℤ)
     [P.IsStrictlyLE b] (hfin : ∀ n : ℤ, Module.Finite R (P.X n))
-    (hproj : ∀ n : ℤ, Module.Projective R (P.X n)) (hN : N.KFlat) (W : Finset ℤ)
+    (hproj : ∀ n : ℤ, Module.Projective R (P.X n)) (hN : (Stacks.CochainComplex.KFlat N)) (W : Finset ℤ)
     (hW : ∀ n : ℤ, n ∉ W → IsZero (P.X n) ∨
       (IsZero ((S.limCx N).X n) ∧ IsZero ((S.limCx N).X (n - 1)) ∧
         ∀ j, IsZero ((S.stageCx N j).X n) ∧ IsZero ((S.stageCx N j).X (n + 1)))) :
@@ -92,7 +92,7 @@ private theorem isColim_dT_of_projective
   have : ∀ n : ℤ, Module.Flat R (P.X n) := fun n => by
     have := hproj n
     infer_instance
-  have hP : P.KFlat := CochainComplex.KFlat.kFlat_of_flat.{u, u} P b
+  have hP : (Stacks.CochainComplex.KFlat P) := CochainComplex.KFlat.kFlat_of_flat.{u, u} P b
   have : ∀ j, ((ext (S.φ j)).obj P).IsKProjective := fun j => isKProjective_ext _ P b hproj
   have : ((ext S.φlim).obj P).IsKProjective := isKProjective_ext _ P b hproj
   exact isColim_toSchemeSystem (S := S) (N := N) (hcol := hcol) (P := P) (hP := hP) (hN := hN)
@@ -105,7 +105,7 @@ include hcol in
 /-- The affine case at a bounded complex of finite projective modules and a K-flat complex. -/
 theorem isColim_dT_of_bounded (P N : CochainComplex (ModuleCat.{u} R) ℤ) (a b : ℤ)
     [P.IsStrictlyGE a] [P.IsStrictlyLE b] (hfin : ∀ n : ℤ, Module.Finite R (P.X n))
-    (hproj : ∀ n : ℤ, Module.Projective R (P.X n)) (hN : N.KFlat) :
+    (hproj : ∀ n : ℤ, Module.Projective R (P.X n)) (hN : (Stacks.CochainComplex.KFlat N)) :
     S.toSchemeSystem.IsColim ((tilde.functor R).mapDerivedCategory.obj (DerivedCategory.Q.obj P))
       ((tilde.functor R).mapDerivedCategory.obj (DerivedCategory.Q.obj N)) :=
   S.isColim_dT_of_projective hcol P N b hfin hproj hN (Finset.Icc a b) fun n hn => Or.inl <| by
@@ -127,7 +127,7 @@ theorem isColim_dT_of_boundedAbove (P N : CochainComplex (ModuleCat.{u} R) ℤ) 
     have := hfree n
     infer_instance
   have : ∀ n : ℤ, Module.Flat R (N.X n) := hNflat
-  have hN : N.KFlat := CochainComplex.KFlat.kFlat_of_flat.{u, u} N b'
+  have hN : (Stacks.CochainComplex.KFlat N) := CochainComplex.KFlat.kFlat_of_flat.{u, u} N b'
   have hz : ∀ m : ℤ, (m < a' ∨ b' < m) → IsZero (N.X m) := fun m hm => by
     rcases hm with hm | hm
     · exact N.isZero_of_isStrictlyGE a' m hm
@@ -142,7 +142,7 @@ theorem isColim_dT_of_boundedAbove (P N : CochainComplex (ModuleCat.{u} R) ℤ) 
 
 /-- A K-flat representative of an object of `D(R)`. -/
 theorem exists_kFlat_iso (M : DerivedCategory (ModuleCat.{u} R)) :
-    ∃ N : CochainComplex (ModuleCat.{u} R) ℤ, N.KFlat ∧
+    ∃ N : CochainComplex (ModuleCat.{u} R) ℤ, (Stacks.CochainComplex.KFlat N) ∧
       Nonempty (DerivedCategory.Q.obj N ≅ M) := by
   obtain ⟨N, g, hN, -, hqis, -⟩ :=
     CochainComplex.KFlat.exists_kFlat_resolution.{u, u} (DerivedCategory.Q.objPreimage M)
@@ -160,13 +160,13 @@ theorem isColim_of_isPerfect (E K : DMod (Spec R))
     (hK : ∀ n : ℤ,
       ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj K).IsQuasicoherent) :
     S.toSchemeSystem.IsColim E K := by
-  obtain ⟨M, ⟨eE⟩⟩ := StandardModel.exists_iso_mapDerivedCategory R E
-    (PerfectApproximation.isQuasicoherent_homology_of_isPerfect (Spec R) E hE)
-  have hM : StacksDraft.Perfect.IsPerfect M := (isPerfect_tilde_iff M).1
+  obtain ⟨M, ⟨eE⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory R E
+    (AlgebraicGeometry.PerfectApproximation.isQuasicoherent_homology_of_isPerfect (Spec R) E hE)
+  have hM : StacksDraft.Perfect.IsPerfect M := (AlgebraicGeometry.isPerfect_tilde_iff M).1
     (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
       (X := (Spec R).toRingedSpace) eE.symm hE)
   obtain ⟨P, a, b, hGE, hLE, hfin, hproj, ⟨eM⟩⟩ := hM
-  obtain ⟨M', ⟨eK⟩⟩ := StandardModel.exists_iso_mapDerivedCategory R K hK
+  obtain ⟨M', ⟨eK⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory R K hK
   obtain ⟨N, hN, ⟨eN⟩⟩ := exists_kFlat_iso M'
   exact SchemeSystem.IsColim.of_iso_snd E ((tilde.functor R).mapDerivedCategory.mapIso eN ≪≫ eK)
     (SchemeSystem.IsColim.of_iso_fst ((tilde.functor R).mapDerivedCategory.mapIso eM.symm ≪≫ eE)
@@ -184,18 +184,18 @@ theorem isColim_of_isPseudoCoherent (E K : DMod (Spec R))
       ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj K).IsQuasicoherent)
     (hKt : Stacks.Cohomology.TorAmplitude.HasFiniteTorDimension (Spec R).toRingedSpace K) :
     S.toSchemeSystem.IsColim E K := by
-  obtain ⟨M, ⟨eE⟩⟩ := StandardModel.exists_iso_mapDerivedCategory R E
-    (isQuasicoherentDerived_of_isPseudoCoherent (Spec R) E
+  obtain ⟨M, ⟨eE⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory R E
+    (AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent (Spec R) E
       ((Stacks.Cohomology.TorAmplitude.isPseudoCoherent_iff_isPseudoCoherent'
         (X := (Spec R).toRingedSpace) E).1 hE))
   have hM : StacksDraft.PseudoCoherence.IsPseudoCoherent M :=
-    (isPseudoCoherent_mapDerivedCategory_tilde_iff M).1
+    (AlgebraicGeometry.isPseudoCoherent_mapDerivedCategory_tilde_iff M).1
       (isPseudoCoherent_of_iso (X := (Spec R).toRingedSpace) eE.symm hE)
   obtain ⟨P, hPff, ⟨eM⟩⟩ := hM
   obtain ⟨b, hb⟩ := hPff.upperBound
-  obtain ⟨M', ⟨eK⟩⟩ := StandardModel.exists_iso_mapDerivedCategory R K hK
+  obtain ⟨M', ⟨eK⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory R K hK
   have hM' : StacksDraft.TorAmplitude.HasFiniteTorDimensionCanonical R M' :=
-    (hasFiniteTorDimension_tilde_iff M').1
+    (AlgebraicGeometry.hasFiniteTorDimension_tilde_iff M').1
       (hasFiniteTorDimension_of_iso (X := (Spec R).toRingedSpace) eK.symm hKt)
   obtain ⟨a', b', hab⟩ :=
     (StacksDraft.TorAmplitude.hasFiniteTorDimensionCanonical_iff_exists_hasTorAmplitudeCanonical

@@ -56,7 +56,7 @@ universe u d
 
 namespace Stacks.SheafOfModules.DerivedTensorProduct
 
-variable {X : RingedSite.{u, u, u}} [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} X)]
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}} [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)]
 
 /-- **Stacks 08G1, for the derived tensor product of the site.** An object of `D(O)` has Tor
 amplitude in `[a, b]`, measured against the derived tensor product
@@ -68,12 +68,12 @@ No derived tensor product datum is assumed: the one the statement speaks of is t
 @[stacks 08G1 "for the derived tensor product of the site, with no datum assumed",
   sga "4 XVII 4.1.9" "(i) <=> (iii)", sga "6 I 5.1"]
 theorem hasTorAmplitude_canonical_iff_exists_flatRepresentative
-    (E : RingedSite.DerivedModules.{u, u, u, d} X) (a b : ℤ) (hab : a ≤ b) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X) (a b : ℤ) (hab : a ≤ b) :
     letI : HasSheafify X.J AddCommGrpCat.{u} := inferInstance
     letI : X.J.WEqualsLocallyBijective AddCommGrpCat.{u} := inferInstance
     letI := Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{u, u, u, u, u} X.O
     HasTorAmplitude (Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u, u, d} X) E a b ↔
-      ∃ K : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ,
+      ∃ K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ,
         (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
           (O := X.O) (K.X i)) ∧
         (∀ i : ℤ, i ∉ Set.Icc a b → IsZero (K.X i)) ∧

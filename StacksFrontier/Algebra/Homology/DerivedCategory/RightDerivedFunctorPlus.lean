@@ -12,6 +12,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-
 # Problem Description
@@ -492,3 +493,4 @@ theorem hasPointwiseRightDerivedFunctor_mapPlus {A B : Type*} [Category A] [Abel
   -- Statement 2 is the generic existence result applied to the concrete (merely additive)
   -- functor `mapPlus F ⋙ Q^{+}_{B} : K^{+}(A) ⥤ D^{+}(B)`.
   hasPointwiseRightDerivedFunctor_of_enoughInjectives _
+end Stacks

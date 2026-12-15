@@ -78,17 +78,19 @@ families over `V` and over `V'` for an arrow `V' ⟶ V`, matched against
 * [Stacks Project, Tag 0F6M](https://stacks.math.columbia.edu/tag/0F6M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section SupportTransport
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F G : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
 
 /-- An additive map on sections which, after restriction along an open immersion whose image is
@@ -97,7 +99,7 @@ Being supported on `Z` says that the restriction to the complement vanishes, and
 carried across by the compatibility. -/
 public theorem supportSection_subset_of_restrict_comm
     {W' W : SmallEtale B S hS} (i : W' ⟶ W)
-    [IsOpenImmersion ((SmallEtale.toScheme B S hS).map i)]
+    [AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B S hS).map i)]
     (Z : Set ((SmallEtale.toScheme B S hS).obj W))
     (hRange : Set.range ((SmallEtale.toScheme B S hS).map i).base = Zᶜ)
     (θ : F.obj.obj (op W) →+ G.obj.obj (op W))
@@ -157,7 +159,7 @@ end SupportTransport
 
 section OpenSectionMap
 
-variable (B : BigEtaleSite.{u}) {S : Scheme.{u}} {hS : B.Contains S}
+variable (B : BigEtaleSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (F G : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
 
 /-- Additive maps on the sections of `F` over the Zariski opens of a fixed object `W` of the
@@ -262,3 +264,4 @@ end FiniteSupport
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

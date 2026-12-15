@@ -50,9 +50,10 @@ graded algebras over the scheme points of the base it defines, are in
 * [Stacks Project, Tag 0FQX](https://stacks.math.columbia.edu/tag/0FQX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull gradedPush gradedAdj
   unitalGradedPull)
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom baseAlgebra baseAlgebraMapHom)
@@ -60,8 +61,9 @@ open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom baseAlgebra 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The restriction maps are natural in the algebra -/
 
@@ -101,7 +103,7 @@ theorem gradedPullRestriction_naturality (φ : P' ⟶ P) (f : P ⟶ X) (f' : P' 
         (gradedPush (X := smallEtaleRingedTopos B S hS P') (Y := smallEtaleRingedTopos B S hS P)
           (smallEtaleRingedToposHom B S hS φ)).map (etalePullHom f' g) := by
   subst h
-  exact Adjunction.unitTranspose_naturality _ _ _ _ g
+  exact CategoryTheory.Adjunction.unitTranspose_naturality _ _ _ _ g
 
 /-- `gradedPullRestriction_naturality` in one degree. -/
 theorem gradedPullRestriction_naturality_app (φ : P' ⟶ P) (f : P ⟶ X) (f' : P' ⟶ X)
@@ -193,7 +195,7 @@ theorem pointRestriction_naturality_section {T T' : BigFppfOver B S hS} (τ : T'
     (f : yoneda.obj T ⟶ X.obj) (f' : yoneda.obj T' ⟶ X.obj) (hf : yoneda.map τ ≫ f = f') (n : ℤ)
     (O : (chartScheme (idEtaleChart B S hS T)).Opensᵒᵖ)
     (x : ((zariskiReading T (etalePointAlgebra A₁ T f)).piece n).val.obj O) :
-    ((Sheaf.moduleSheafFunctor (testRing T')).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).map
         ((etalePullHom (pointHom f') Φ.toHom).app n)).hom.app
         (op ((selfOpensFunctor B S hS T').obj (preimageOpens τ O.unop)))
         (directImageSelfOpensSection τ O.unop _
@@ -207,7 +209,7 @@ theorem pointRestriction_naturality_section {T T' : BigFppfOver B S hS} (τ : T'
             (op ((selfOpensFunctor B S hS T).obj O.unop)) x)) := by
   rw [pointGradedPullRestriction_app_val_app Φ τ f f' hf n O x]
   exact (directImageSelfOpensSection_map τ O.unop
-    ((Sheaf.moduleSheafFunctor (testRing T')).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).map
       ((etalePullHom (pointHom f') Φ.toHom).app n)) _).symm
 
 /-- **The restriction maps of the restricted algebras commute with the restrictions of `Φ`.** -/
@@ -258,6 +260,7 @@ end Point
 end AlgebraicGeometry.Space
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 universe t a w v₀ u₀
 
@@ -359,14 +362,15 @@ theorem isIso_smallPresentationMap_app (g : UnitalHom A B) (n : ℤ) (hg : IsIso
 end SheafOfModules.GradedAlgebra
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.RelativeProjMapDomain
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- A unital homomorphism of commutative sheaves of graded algebras on a scheme, read as a
 homomorphism of the graded algebra data of Situation 01NN they define. -/
-noncomputable def toSheafGradedAlgebraHom {Z : Scheme.{u}}
+noncomputable def toSheafGradedAlgebraHom {Z : AlgebraicGeometry.Scheme.{u}}
     {E₁ E₂ : SheafOfModules.GradedAlgebra.{u, u} Z.ringCatSheaf}
     {h₁ : Stacks.AlgebraicGeometry.SheafSymmetricAlgebra.IsCommutative E₁}
     {h₂ : Stacks.AlgebraicGeometry.SheafSymmetricAlgebra.VanishesInNegativeDegrees E₁}
@@ -388,13 +392,13 @@ variable {𝒜₁ 𝒜₂ : SheafOfModules.GradedAlgebra.{u, m, u, u + 1} (struc
   (h₁c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₁.piece i).val.obj U)
     (b : (𝒜₁.piece j).val.obj U), HEq ((𝒜₁.mul i j).app U a b) ((𝒜₁.mul j i).app U b a))
   (h₁n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₁.piece n))
-  (h₁q : ∀ n : ℤ, (𝒜₁.piece n).IsQuasicoherentOnSite)
+  (h₁q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₁.piece n)))
   (h₁k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₁.piece n).val.obj U) B.cutoff)
   (h₂c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₂.piece i).val.obj U)
     (b : (𝒜₂.piece j).val.obj U), HEq ((𝒜₂.mul i j).app U a b) ((𝒜₂.mul j i).app U b a))
   (h₂n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₂.piece n))
-  (h₂q : ∀ n : ℤ, (𝒜₂.piece n).IsQuasicoherentOnSite)
+  (h₂q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₂.piece n)))
   (h₂k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₂.piece n).val.obj U) B.cutoff)
 
@@ -442,3 +446,4 @@ end Map
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

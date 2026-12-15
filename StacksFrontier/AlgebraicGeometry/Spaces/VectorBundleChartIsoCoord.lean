@@ -12,31 +12,33 @@ coordinate back to `ψ(T_i)`; for the identification of a trivialization, `ψ(T_
 degree-one section of `Sym(ℰ)` given by the `i`-th basis section of `ℰ(V)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
   (F : SheafOfModules.{u} (structureRingSheaf B S hS W))
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree F]
-  (V : SmallEtale B S hS W.obj) [IsAffine (chartScheme V)]
+  (V : SmallEtale B S hS W.obj) [AlgebraicGeometry.IsAffine (chartScheme V)]
 
 /-- **The coordinates of `E ×_W V ≅ 𝐀^n_V`**: the `i`-th coordinate pulls back to `ψ(T_i)`. -/
 theorem vectorBundleChartIsoOfRingEquiv_hom_appTop_coord {n : Type u}
     (ψ : MvPolynomial n Γ(chartScheme V, ⊤) ≃+*
       (symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V)) (i : n) :
     (vectorBundleChartIsoOfRingEquiv B S hS W F V ψ).hom.appTop
-        (AffineSpace.coord (chartScheme V) i) =
-      (Scheme.ΓSpecIso ((symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V))).inv
+        (AlgebraicGeometry.AffineSpace.coord (chartScheme V) i) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso ((symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V))).inv
         (ψ (MvPolynomial.X i)) := by
-  simp only [vectorBundleChartIsoOfRingEquiv, Iso.trans_hom, Iso.symm_hom, Scheme.Hom.comp_appTop,
-    CommRingCat.comp_apply, Functor.mapIso_hom, Iso.op_hom, Scheme.Spec_map, Quiver.Hom.unop_op]
-  rw [AffineSpace.isoOfIsAffine_inv_appTop_coord, ← CommRingCat.comp_apply,
-    ← Scheme.ΓSpecIso_inv_naturality, CommRingCat.comp_apply]
+  simp only [vectorBundleChartIsoOfRingEquiv, Iso.trans_hom, Iso.symm_hom, AlgebraicGeometry.Scheme.Hom.comp_appTop,
+    CommRingCat.comp_apply, Functor.mapIso_hom, Iso.op_hom, AlgebraicGeometry.Scheme.Spec_map, Quiver.Hom.unop_op]
+  rw [AlgebraicGeometry.AffineSpace.isoOfIsAffine_inv_appTop_coord, ← CommRingCat.comp_apply,
+    ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, CommRingCat.comp_apply]
   rfl
 
 variable {ι : Type u} [DecidableEq ι] [Finite ι]
@@ -57,3 +59,4 @@ theorem polynomialChartRingEquiv_X (i : ι) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

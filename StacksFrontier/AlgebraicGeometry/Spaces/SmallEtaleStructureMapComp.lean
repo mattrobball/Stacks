@@ -52,16 +52,18 @@ is the same as pulling it back through a chart of `Y`.
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The right Kan extension along the comparison functor -/
 
@@ -77,11 +79,11 @@ above it, as a natural transformation of sections functors. -/
 noncomputable def ranProj (X : AlgebraicSpaces B S hS) (A : SpacesEtale B S hS X)
     (j : StructuredArrow (op A) (comparisonFunctor B S hS X).op) :
     smallEtaleComparisonRan B S hS X ⋙
-        sectionsFunctor (SpacesEtale.topology B S hS X) (op A) ⟶
-      sectionsFunctor (SmallEtale.topology B S hS X.obj) j.right :=
-  Functor.whiskerLeft (smallEtaleComparisonRan B S hS X) (sectionsRestrict j.hom) ≫
+        CategoryTheory.Sheaf.sectionsFunctor (SpacesEtale.topology B S hS X) (op A) ⟶
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) j.right :=
+  Functor.whiskerLeft (smallEtaleComparisonRan B S hS X) (CategoryTheory.Sheaf.sectionsRestrict j.hom) ≫
     Functor.whiskerRight (comparisonAdjunction B S hS X).counit
-      (sectionsFunctor (SmallEtale.topology B S hS X.obj) j.right)
+      (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) j.right)
 
 /-- The sections of the right Kan extension at a spaces-étale object are the limit of the sections
 over the étale scheme charts above it. -/
@@ -414,12 +416,12 @@ theorem chartPullback_comp_chart (f : X ⟶ Y) (g : Y ⟶ Z) (W : SmallEtale B S
     chartPullback B S hS (f ≫ g) W
         (StructuredArrow.mk ((chartBaseChangeComp B S hS f g W j).op ≫ k.hom)) x =
       chartPullback B S hS f j.right.unop k (chartPullback B S hS g W j x) := by
-  have key : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  have key : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (chartBaseChangeMap B S hS (f ≫ g) W
           (StructuredArrow.mk ((chartBaseChangeComp B S hS f g W j).op ≫ k.hom)))).op =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           (chartBaseChangeMap B S hS g W j)).op ≫
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           (chartBaseChangeMap B S hS f j.right.unop k)).op := by
     rw [chartBaseChangeMap_comp_chart, CategoryTheory.Functor.map_comp, op_comp,
       CategoryTheory.Functor.map_comp]
@@ -435,7 +437,7 @@ theorem structureSharpRanSet_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
             (spacesBaseChange_pushforward_compTypeU B S hS f g).hom.app
               ((smallEtaleComparisonRan B S hS X).obj (structureSetSheaf B S hS X))) =
       structureSharpRanSet B S hS (f ≫ g) := by
-  refine Sheaf.hom_ext_sections (fun W x ↦ ?_)
+  refine CategoryTheory.Sheaf.hom_ext_sections (fun W x ↦ ?_)
   have hG1 : (structureSharpSpaces B S hS f).hom.app
         (op (chartBaseChange B S hS g W.unop)) (structureMapApp B S hS g W.unop x) =
       ((comparisonFunctor B S hS X).op.ran.obj (structureSetSheaf B S hS X).obj).map
@@ -612,3 +614,4 @@ end Comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

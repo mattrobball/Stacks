@@ -118,7 +118,7 @@ theorem ambHom_injective : Function.Injective ambHom := by
   · simp [hk] at h
 
 /-- **`A` is reduced**, being a subring of a product of polynomial rings over `ℚ`. -/
-instance isReduced_A : IsReduced A :=
+instance isReduced_A : _root_.IsReduced A :=
   isReduced_of_injective ambHom.toRingHom ambHom_injective
 
 /-! ### The minimal primes of `A` -/
@@ -150,7 +150,7 @@ def axisPrime (i : ℤ) : PrimeSpectrum A := ⟨RingHom.ker (axisHom i), RingHom
 theorem ker_lineHom_le {p : Ideal A} (hp : ∀ i, u i ∈ p) : RingHom.ker lineHom ≤ p := by
   have h : (Ideal.Quotient.mkₐ ℚ p).comp ((Polynomial.aeval t).comp lineHom) =
       Ideal.Quotient.mkₐ ℚ p := by
-    refine algHom_ext' ?_ fun i ↦ ?_
+    refine NonOpenFlatLocus.algHom_ext' ?_ fun i ↦ ?_
     · simp
     · simp only [AlgHom.coe_comp, Function.comp_apply, lineHom_u, map_zero]
       exact ((Ideal.Quotient.eq_zero_iff_mem).mpr (hp i)).symm
@@ -167,7 +167,7 @@ theorem ker_axisHom_le {p : Ideal A} (i : ℤ) (ht : t - (i : A) ∈ p)
     (hp : ∀ j, j ≠ i → u j ∈ p) : RingHom.ker (axisHom i) ≤ p := by
   have h : (Ideal.Quotient.mkₐ ℚ p).comp ((Polynomial.aeval (u i)).comp (axisHom i)) =
       Ideal.Quotient.mkₐ ℚ p := by
-    refine algHom_ext' ?_ fun j ↦ ?_
+    refine NonOpenFlatLocus.algHom_ext' ?_ fun j ↦ ?_
     · simp only [AlgHom.coe_comp, Function.comp_apply, axisHom_t, Polynomial.aeval_C,
         Ideal.Quotient.mkₐ_eq_mk]
       rw [Ideal.Quotient.eq]
@@ -212,7 +212,7 @@ theorem minimalPrimes_subset (p : PrimeSpectrum A) (hp : p.asIdeal ∈ minimalPr
 
 /-- The `n`-th shift carries the `i`-th axis to the `(i - n)`-th. -/
 theorem axisHom_comp_shift (i n : ℤ) : (axisHom i).comp (shift n) = axisHom (i - n) := by
-  refine algHom_ext' ?_ fun j ↦ ?_
+  refine NonOpenFlatLocus.algHom_ext' ?_ fun j ↦ ?_
   · simp only [AlgHom.coe_comp, Function.comp_apply, shift_t, map_sub, map_intCast, axisHom_t]
     push_cast
     simp
@@ -236,8 +236,8 @@ theorem mem_minimalPrimes_of_mem_schemeWeaklyAssociatedPoints (s : PrimeSpectrum
     s.asIdeal ∈ minimalPrimes A := by
   have h1 : Stacks.Divisors.IsWeaklyAssociatedPoint
       (tilde (ModuleCat.of (CommRingCat.of A) (CommRingCat.of A))) s :=
-    (isWeaklyAssociatedPoint_iff_of_iso (tildeSelf (R := CommRingCat.of A)) s).mpr hs
-  have h2 := (isWeaklyAssociatedPoint_tilde_iff (R := CommRingCat.of A)
+    (AlgebraicGeometry.isWeaklyAssociatedPoint_iff_of_iso (tildeSelf (R := CommRingCat.of A)) s).mpr hs
+  have h2 := (AlgebraicGeometry.isWeaklyAssociatedPoint_tilde_iff (R := CommRingCat.of A)
     (ModuleCat.of (CommRingCat.of A) (CommRingCat.of A)) s).mp h1
   rw [← weakAss_eq_minimalPrimes0EMA]
   exact h2
@@ -248,80 +248,80 @@ attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
 section Site
 
-variable (B : BigFppfSite.{0}) (hS : B.Contains (Spec (.of ℚ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{0}) (hS : B.Contains (Spec (.of ℚ)))
 
 /-- The point of the chart `Spec A` with prime `s`. -/
 abbrev chartPointOf (s : PrimeSpectrum A) :
-    Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)) :=
-  (Space.pointsEquivScheme B (Spec (.of ℚ)) hS (chart B hS)).symm s
+    AlgebraicGeometry.Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)) :=
+  (AlgebraicGeometry.Space.pointsEquivScheme B (Spec (.of ℚ)) hS (chart B hS)).symm s
 
 /-- The quotient map identifies a point of `Spec A` with its shifts. -/
 theorem pointsMap_fmap_comap_shift (n : ℤ) (s : PrimeSpectrum A) :
-    Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)) (fmap B hS).hom
+    AlgebraicGeometry.Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)) (fmap B hS).hom
         (chartPointOf B hS (PrimeSpectrum.comap (shift n).toRingHom s)) =
-      Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)) (fmap B hS).hom
+      AlgebraicGeometry.Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)) (fmap B hS).hom
         (chartPointOf B hS s) := by
   have hm : chartPointOf B hS (PrimeSpectrum.comap (shift n).toRingHom s) =
-      Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
-        (yoneda.map (Space.siteActionHom (Multiplicative ℤ) B hS (chart B hS)
+      AlgebraicGeometry.Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))
+        (yoneda.map (AlgebraicGeometry.Space.siteActionHom (Multiplicative ℤ) B hS (chart B hS)
           (chartAction B hS) (Multiplicative.ofAdd n))) (chartPointOf B hS s) := by
     have key : ∀ r : PrimeSpectrum A,
-        Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) (chartPointOf B hS r) = r :=
-      fun r ↦ (Space.pointsEquivScheme B (Spec (.of ℚ)) hS (chart B hS)).apply_symm_apply r
-    refine Space.injective_pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) ?_
-    rw [Space.pointsToScheme_pointsMap_yoneda, key, key, toScheme_map_siteActionHom_eq,
+        AlgebraicGeometry.Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) (chartPointOf B hS r) = r :=
+      fun r ↦ (AlgebraicGeometry.Space.pointsEquivScheme B (Spec (.of ℚ)) hS (chart B hS)).apply_symm_apply r
+    refine AlgebraicGeometry.Space.injective_pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) ?_
+    rw [AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda, key, key, toScheme_map_siteActionHom_eq,
       shiftAut_hom_left]
     change _ = (Spec.map (CommRingCat.ofHom (shift n).toRingHom)).base s
     rw [Spec.map_base]
     rfl
-  have hcomp := Space.pointsMap_comp_apply B (Spec (.of ℚ)) hS
-    (yoneda.map (Space.siteActionHom (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS)
+  have hcomp := AlgebraicGeometry.Space.pointsMap_comp_apply B (Spec (.of ℚ)) hS
+    (yoneda.map (AlgebraicGeometry.Space.siteActionHom (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS)
       (Multiplicative.ofAdd n)))
-    (Space.actionProjection (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS))
+    (AlgebraicGeometry.Space.actionProjection (Multiplicative ℤ) B hS (chart B hS) (chartAction B hS))
     (chartPointOf B hS s)
-  rw [Space.siteActionHom_comp_actionProjection] at hcomp
+  rw [AlgebraicGeometry.Space.siteActionHom_comp_actionProjection] at hcomp
   rw [hm, fmap_hom, ← hcomp]
 
 /-- `f : X ⟶ Y` is étale. -/
-theorem isEtale_fmap : Space.IsEtale B (Spec (.of ℚ)) hS (fmap B hS).hom :=
-  Space.isEtale_of_presheaf_etale B (Spec (.of ℚ)) hS (isEtaleChart_fmap B hS)
+theorem isEtale_fmap : AlgebraicGeometry.Space.IsEtale B (Spec (.of ℚ)) hS (fmap B hS).hom :=
+  AlgebraicGeometry.Space.isEtale_of_presheaf_etale B (Spec (.of ℚ)) hS (isEtaleChart_fmap B hS)
 
 /-- `f : X ⟶ Y` is surjective on points. -/
 theorem surjective_pointsMap_fmap :
     Function.Surjective
-      (Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)) (fmap B hS).hom) := by
-  have h := Space.quotientMap_surjective_unconditional B (Spec (.of ℚ)) hS
+      (AlgebraicGeometry.Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)) (fmap B hS).hom) := by
+  have h := AlgebraicGeometry.Space.quotientMap_surjective_unconditional B (Spec (.of ℚ)) hS
     (relSource B hS) (relTarget B hS)
-  rw [Space.quotientMap_eq_actionProjection (Multiplicative ℤ) B hS (chart B hS)
+  rw [AlgebraicGeometry.Space.quotientMap_eq_actionProjection (Multiplicative ℤ) B hS (chart B hS)
     (chartAction B hS) (contains_relationScheme B hS)] at h
-  exact Space.isSurjective_of_presheafSurjective B (Spec (.of ℚ)) hS _ h
+  exact AlgebraicGeometry.Space.isSurjective_of_presheafSurjective B (Spec (.of ℚ)) hS _ h
 
 /-- A weakly associated point of the represented space `X = Spec A` lies over a weakly
 associated point of the scheme `Spec A`. -/
 theorem mem_schemeWeaklyAssociatedPoints_of_mem_Xsp (s : PrimeSpectrum A)
-    (hs : chartPointOf B hS s ∈ Space.weaklyAssociatedPointsOfSpace B (Spec (.of ℚ)) hS
+    (hs : chartPointOf B hS s ∈ AlgebraicGeometry.Space.weaklyAssociatedPointsOfSpace B (Spec (.of ℚ)) hS
       (Xsp B hS)) :
     s ∈ Stacks.Divisors.schemeWeaklyAssociatedPoints (Spec (CommRingCat.of A)) := by
-  have h := (Space.isWeaklyAssociatedPoint_restrictToChart_idEtaleChart_iff B (Spec (.of ℚ)) hS
+  have h := (AlgebraicGeometry.Space.isWeaklyAssociatedPoint_restrictToChart_idEtaleChart_iff B (Spec (.of ℚ)) hS
     (chart B hS) _ s).mpr hs
-  exact (isWeaklyAssociatedPoint_iff_of_iso
-    (Space.restrictToChartUnitIso B (Spec (.of ℚ)) hS _ (Xsp B hS).property
-      (Space.idEtaleChart B (Spec (.of ℚ)) hS (chart B hS))) s).mp h
+  exact (AlgebraicGeometry.isWeaklyAssociatedPoint_iff_of_iso
+    (AlgebraicGeometry.Space.restrictToChartUnitIso B (Spec (.of ℚ)) hS _ (Xsp B hS).property
+      (AlgebraicGeometry.Space.idEtaleChart B (Spec (.of ℚ)) hS (chart B hS))) s).mp h
 
 /-- **The weakly associated points of `Y = Spec A / ℤ` lie in a two-element set**: the images
 of the line and of the `0`-th axis. -/
 theorem weaklyAssociatedPointsOfSpace_Ysp_subset :
-    Space.weaklyAssociatedPointsOfSpace B (Spec (.of ℚ)) hS (Ysp B hS) ⊆
-      {Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)) (fmap B hS).hom
+    AlgebraicGeometry.Space.weaklyAssociatedPointsOfSpace B (Spec (.of ℚ)) hS (Ysp B hS) ⊆
+      {AlgebraicGeometry.Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)) (fmap B hS).hom
           (chartPointOf B hS linePrime),
-        Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)) (fmap B hS).hom
+        AlgebraicGeometry.Space.pointsMap B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS)) (fmap B hS).hom
           (chartPointOf B hS (axisPrime 0))} := by
   intro y hy
   obtain ⟨x, rfl⟩ := surjective_pointsMap_fmap B hS y
-  have hx : x ∈ Space.weaklyAssociatedPointsOfSpace B (Spec (.of ℚ)) hS (Xsp B hS) :=
-    (Space.mem_weaklyAssociatedPointsOfSpace_iff_of_isEtale B (Spec (.of ℚ)) hS (fmap B hS)
+  have hx : x ∈ AlgebraicGeometry.Space.weaklyAssociatedPointsOfSpace B (Spec (.of ℚ)) hS (Xsp B hS) :=
+    (AlgebraicGeometry.Space.mem_weaklyAssociatedPointsOfSpace_iff_of_isEtale B (Spec (.of ℚ)) hS (fmap B hS)
       (isEtale_fmap B hS) x).mpr hy
-  set s := Space.pointsEquivScheme B (Spec (.of ℚ)) hS (chart B hS) x with hsdef
+  set s := AlgebraicGeometry.Space.pointsEquivScheme B (Spec (.of ℚ)) hS (chart B hS) x with hsdef
   have hxs : x = chartPointOf B hS s := by simp [hsdef]
   rw [hxs] at hx ⊢
   rcases minimalPrimes_subset s (mem_minimalPrimes_of_mem_schemeWeaklyAssociatedPoints s
@@ -333,12 +333,12 @@ theorem weaklyAssociatedPointsOfSpace_Ysp_subset :
 
 /-- **`WeakAss(Y)` is finite.** -/
 theorem weaklyAssociatedPointsOfSpace_Ysp_finite :
-    (Space.weaklyAssociatedPointsOfSpace B (Spec (.of ℚ)) hS (Ysp B hS)).Finite :=
+    (AlgebraicGeometry.Space.weaklyAssociatedPointsOfSpace B (Spec (.of ℚ)) hS (Ysp B hS)).Finite :=
   (Set.toFinite _).subset (weaklyAssociatedPointsOfSpace_Ysp_subset B hS)
 
 /-- The flat locus of `Fm` over `Y` is not open in `|X|`: its trace on a fibre is not open. -/
 theorem not_isOpen_flatLocus_Fm :
-    ¬ IsOpen (Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom (Fm B hS)) :=
+    ¬ IsOpen (AlgebraicGeometry.Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom (Fm B hS)) :=
   fun h ↦ not_isOpen_setOf_mem_flatLocus B hS (continuous_subtypeVal.isOpen_preimage _ h)
 
 end Site
@@ -348,22 +348,22 @@ locally of finite presentation and a quasi-coherent module of finite type on `X`
 the weakly associated points of `Y` are locally finite in `|Y|` (condition (3) of the source),
 and the flat locus of the module over `Y` is not open in `|X|`. -/
 theorem exists_not_isOpen_flatLocus :
-    ∃ (B : BigFppfSite.{0}) (S : Scheme.{0}) (hS : B.Contains S)
-      (X Y : AlgebraicSpaces B S hS) (f : X ⟶ Y)
-      (F : Space.Modules.{0, 0} B S hS X.obj X.property),
-      Space.IsLocallyOfFinitePresentation B S hS f.hom ∧ F.IsQuasicoherentOnSite ∧
+    ∃ (B : AlgebraicGeometry.BigFppfSite.{0}) (S : Scheme.{0}) (hS : B.Contains S)
+      (X Y : AlgebraicGeometry.AlgebraicSpaces B S hS) (f : X ⟶ Y)
+      (F : AlgebraicGeometry.Space.Modules.{0, 0} B S hS X.obj X.property),
+      AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS f.hom ∧ (SheafOfModules.IsQuasicoherentOnSite F) ∧
         SheafOfModules.IsFiniteTypeOnSite F ∧
-        (∀ y : Space.points B S hS Y.obj, ∃ W : Set (Space.points B S hS Y.obj),
-          IsOpen W ∧ y ∈ W ∧ (Space.weaklyAssociatedPointsOfSpace B S hS Y ∩ W).Finite) ∧
-        ¬ IsOpen (Space.flatLocus B S hS X.property f.hom F) := by
-  obtain ⟨B, hB⟩ := BigFppfSite.exists_containing ({Spec (CommRingCat.of ℚ)} : Set Scheme.{0})
+        (∀ y : AlgebraicGeometry.Space.points B S hS Y.obj, ∃ W : Set (AlgebraicGeometry.Space.points B S hS Y.obj),
+          IsOpen W ∧ y ∈ W ∧ (AlgebraicGeometry.Space.weaklyAssociatedPointsOfSpace B S hS Y ∩ W).Finite) ∧
+        ¬ IsOpen (AlgebraicGeometry.Space.flatLocus B S hS X.property f.hom F) := by
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigFppfSite.exists_containing ({Spec (CommRingCat.of ℚ)} : Set Scheme.{0})
   have hS : B.Contains (Spec (.of ℚ)) := hB _ (by simp)
   refine ⟨B, Spec (.of ℚ), hS, Xsp B hS, Ysp B hS, fmap B hS, Fm B hS,
-    Space.isLocallyOfFinitePresentation_of_isEtale B (Spec (.of ℚ)) hS (isEtale_fmap B hS),
+    AlgebraicGeometry.Space.isLocallyOfFinitePresentation_of_isEtale B (Spec (.of ℚ)) hS (isEtale_fmap B hS),
     inferInstance, ?_, fun y ↦ ⟨Set.univ, isOpen_univ, Set.mem_univ y,
       (weaklyAssociatedPointsOfSpace_Ysp_finite B hS).subset Set.inter_subset_left⟩,
     not_isOpen_flatLocus_Fm B hS⟩
-  exact Space.isFiniteTypeOnSite_representedQuasicoherentSchemeEquivalence B (Spec (.of ℚ)) hS
+  exact AlgebraicGeometry.Space.isFiniteTypeOnSite_representedQuasicoherentSchemeEquivalence B (Spec (.of ℚ)) hS
     (chart B hS) Mt (inferInstanceAs (SheafOfModules.IsQuasicoherent Mt))
     (inferInstanceAs (SheafOfModules.IsFiniteType Mt))
 

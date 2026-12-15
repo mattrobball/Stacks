@@ -56,16 +56,18 @@ along it.
 * [Stacks Project, Tag 04TI](https://stacks.math.columbia.edu/tag/04TI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack.GroupoidPresentation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 attribute [local implicit_reducible] liftedObjectSpace liftedSpace liftedFibredCategory
 
@@ -76,19 +78,19 @@ morphism universe of the stack, and the category of elements of the sheaf of poi
 identity. -/
 noncomputable abbrev atlasObjectEquivalence :
     StacksRepresentableCFG.EquivalenceOver (objectStack P).val.p
-      (presheafOfCategories (P.groupoid.objects.obj ⋙ typeToCat)).p :=
+      (CategoryTheory.presheafOfCategories (P.groupoid.objects.obj ⋙ typeToCat)).p :=
   StacksRepresentableCFG.EquivalenceOver.refl _
 
 /-- The comparison out of the relation of the atlas, with its two factors exchanged: it sends a
 triple `(x, y, φ)` to `(y, x, φ⁻¹)` with the morphism universe of both factors enlarged. -/
 noncomputable def atlasRelationToBaseSwap :
     (SelfIntersection.relation B S hS (objectStack P) 𝒳 (atlasMap P).hom).val.obj ⥤
-      TwoFibreProductOver (liftedFibredCategory P.groupoid.objects).p
+      CategoryTheory.TwoFibreProductOver (liftedFibredCategory P.groupoid.objects).p
         (liftedFibredCategory P.groupoid.objects).p 𝒳.val.p
         ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
         ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor) :=
   atlasRelationToBase P ⋙
-    TwoFibreProductOver.swap (liftedFibredCategory P.groupoid.objects).p
+    CategoryTheory.TwoFibreProductOver.swap (liftedFibredCategory P.groupoid.objects).p
       (liftedFibredCategory P.groupoid.objects).p 𝒳.val.p
       ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
       ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
@@ -104,7 +106,7 @@ theorem isEquivalence_atlasRelationToBaseSwap :
     (atlasRelationToBaseSwap P).IsEquivalence := by
   have := isEquivalence_atlasRelationToBase P
   exact inferInstanceAs ((atlasRelationToBase P ⋙
-    TwoFibreProductOver.swap (liftedFibredCategory P.groupoid.objects).p
+    CategoryTheory.TwoFibreProductOver.swap (liftedFibredCategory P.groupoid.objects).p
       (liftedFibredCategory P.groupoid.objects).p 𝒳.val.p
       ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
       ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙
@@ -153,7 +155,7 @@ noncomputable def atlasArrowBaseEquivalence :
 forward 1-morphism is the universe lift `CategoryTheory.ULiftHom.up`, the identity on objects. -/
 noncomputable def atlasArrowLiftEquivalence :
     StacksRepresentableCFG.EquivalenceOver
-      (presheafOfCategories (P.groupoid.arrows.obj ⋙ typeToCat)).p
+      (CategoryTheory.presheafOfCategories (P.groupoid.arrows.obj ⋙ typeToCat)).p
       (liftedFibredCategory P.groupoid.arrows).p :=
   StacksRepresentableCFG.equivalenceOverOfIsEquivalence
     (fibredCategory B S hS P.groupoid.arrows.obj).property
@@ -168,7 +170,7 @@ arrow space `R`. -/
 noncomputable def atlasRelationEquivalence :
     StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (objectStack P) 𝒳 (atlasMap P).hom).val.p
-      (presheafOfCategories (P.groupoid.arrows.obj ⋙ typeToCat)).p :=
+      (CategoryTheory.presheafOfCategories (P.groupoid.arrows.obj ⋙ typeToCat)).p :=
   (atlasRelationBaseEquivalence P).trans
     ((atlasArrowBaseEquivalence P).symm.trans (atlasArrowLiftEquivalence P).symm)
 
@@ -187,18 +189,18 @@ theorem atlasRelationArrow_over :
     (SelfIntersection.relation B S hS (objectStack P) 𝒳 (atlasMap P).hom).val.p.obj
       (atlasRelationArrow P r) = W :=
   Functor.congr_obj (atlasRelationEquivalence P).inv.w
-    (⟨W, Discrete.mk r⟩ : (presheafOfCategories (P.groupoid.arrows.obj ⋙ typeToCat)).obj)
+    (⟨W, Discrete.mk r⟩ : (CategoryTheory.presheafOfCategories (P.groupoid.arrows.obj ⋙ typeToCat)).obj)
 
 /-- The triple naming `r` does name `r`. -/
 theorem sectionOfObj_atlasRelationArrow :
-    PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P) (atlasRelationArrow P r)
+    CategoryTheory.PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P) (atlasRelationArrow P r)
         (atlasRelationArrow_over P r) = r :=
-  PresheafOfCategories.sectionOfObj_inv_obj (atlasRelationEquivalence P) ⟨W, Discrete.mk r⟩
+  CategoryTheory.PresheafOfCategories.sectionOfObj_inv_obj (atlasRelationEquivalence P) ⟨W, Discrete.mk r⟩
 
 /-- The image under the comparison of Stacks 04M9 of the universe lift of `r`: the triple
 `(s r, t r, τ_r)`. -/
 noncomputable abbrev atlasRelationArrowImage :
-    TwoFibreProductOver (liftedFibredCategory P.groupoid.objects).p
+    CategoryTheory.TwoFibreProductOver (liftedFibredCategory P.groupoid.objects).p
       (liftedFibredCategory P.groupoid.objects).p 𝒳.val.p
       ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor)
       ((liftedQuotientStackProjection P.groupoid).toFunctor ⋙ P.basedFunctor.toFunctor) :=
@@ -253,17 +255,17 @@ noncomputable abbrev atlasRelationArrowCounitSnd :
 /-- The first component of the counit comparison lies over the identity of the test object. -/
 theorem isHomLift_atlasRelationArrowCounitFst :
     (objectStack P).val.p.IsHomLift (𝟙 W) (atlasRelationArrowCounitFst P r) :=
-  Functor.isHomLift_map_of_comp_eq_general (liftedFibredCategoryDown P.groupoid.objects).w
+  CategoryTheory.Functor.isHomLift_map_of_comp_eq_general (liftedFibredCategoryDown P.groupoid.objects).w
     (𝟙 W) (atlasRelationArrowCounit P r).a
-    (TwoFibreProductOver.isHomLift_a (atlasRelationArrowCounit P r) (𝟙 W)
+    (CategoryTheory.TwoFibreProductOver.isHomLift_a (atlasRelationArrowCounit P r) (𝟙 W)
       (isHomLift_atlasRelationArrowCounit P r))
 
 /-- The second component of the counit comparison lies over the identity of the test object. -/
 theorem isHomLift_atlasRelationArrowCounitSnd :
     (objectStack P).val.p.IsHomLift (𝟙 W) (atlasRelationArrowCounitSnd P r) :=
-  Functor.isHomLift_map_of_comp_eq_general (liftedFibredCategoryDown P.groupoid.objects).w
+  CategoryTheory.Functor.isHomLift_map_of_comp_eq_general (liftedFibredCategoryDown P.groupoid.objects).w
     (𝟙 W) (atlasRelationArrowCounit P r).b
-    (TwoFibreProductOver.isHomLift_b (atlasRelationArrowCounit P r) (𝟙 W)
+    (CategoryTheory.TwoFibreProductOver.isHomLift_b (atlasRelationArrowCounit P r) (𝟙 W)
       (isHomLift_atlasRelationArrowCounit P r))
 
 /-- An object with a vertical morphism to the point `v` of the object space names `v`. -/
@@ -271,17 +273,17 @@ private theorem sectionOfObj_atlasObjectEquivalence_of_hom {X Y : (objectStack P
     (hX : (objectStack P).val.p.obj X = W) (hY : (objectStack P).val.p.obj Y = W) (f : X ⟶ Y)
     (hf : (objectStack P).val.p.IsHomLift (𝟙 W) f) (v : P.groupoid.objects.obj.obj (op W))
     (hYv : Y = ⟨W, Discrete.mk v⟩) :
-    PresheafOfCategories.sectionOfObj (atlasObjectEquivalence P) X hX = v :=
-  ((PresheafOfCategories.sectionOfObj_eq_of_hom (atlasObjectEquivalence P) hX hY f hf).trans
-    (PresheafOfCategories.sectionOfObj_eq_of_obj_eq (atlasObjectEquivalence P)
+    CategoryTheory.PresheafOfCategories.sectionOfObj (atlasObjectEquivalence P) X hX = v :=
+  ((CategoryTheory.PresheafOfCategories.sectionOfObj_eq_of_hom (atlasObjectEquivalence P) hX hY f hf).trans
+    (CategoryTheory.PresheafOfCategories.sectionOfObj_eq_of_obj_eq (atlasObjectEquivalence P)
       (atlasObjectEquivalence P) _
-      (⟨W, Discrete.mk v⟩ : (presheafOfCategories (P.groupoid.objects.obj ⋙ typeToCat)).obj)
+      (⟨W, Discrete.mk v⟩ : (CategoryTheory.presheafOfCategories (P.groupoid.objects.obj ⋙ typeToCat)).obj)
       _ rfl hYv)).trans
-  (PresheafOfCategories.sectionOfObj_refl _)
+  (CategoryTheory.PresheafOfCategories.sectionOfObj_refl _)
 
 /-- The second component of the triple naming `r` names the source of `r`. -/
 theorem sectionOfObj_atlasRelationArrow_y :
-    PresheafOfCategories.sectionOfObj (atlasObjectEquivalence P) (atlasRelationArrow P r).y
+    CategoryTheory.PresheafOfCategories.sectionOfObj (atlasObjectEquivalence P) (atlasRelationArrow P r).y
         (SelfIntersection.relation_obj_y (atlasRelationArrow_over P r)) =
       P.groupoid.source.hom.app (op W) r :=
   sectionOfObj_atlasObjectEquivalence_of_hom P _ (atlasRelationArrowImage_obj_x_over P r)
@@ -290,7 +292,7 @@ theorem sectionOfObj_atlasRelationArrow_y :
 
 /-- The first component of the triple naming `r` names the target of `r`. -/
 theorem sectionOfObj_atlasRelationArrow_x :
-    PresheafOfCategories.sectionOfObj (atlasObjectEquivalence P) (atlasRelationArrow P r).x
+    CategoryTheory.PresheafOfCategories.sectionOfObj (atlasObjectEquivalence P) (atlasRelationArrow P r).x
         (SelfIntersection.relation_obj_x (atlasRelationArrow_over P r)) =
       P.groupoid.target.hom.app (op W) r :=
   sectionOfObj_atlasObjectEquivalence_of_hom P _ (atlasRelationArrowImage_obj_y_over P r)
@@ -347,7 +349,7 @@ theorem relationTargetMap_atlasRelationEquivalence :
 
 /-- The object space of a presentation, read at the morphism universe of the stack, is fibred in
 setoids over the site. -/
-theorem isFiberedInSetoids_objectStack : (objectStack P).val.p.IsFiberedInSetoids :=
+theorem isFiberedInSetoids_objectStack : (CategoryTheory.Functor.IsFiberedInSetoids (objectStack P).val.p) :=
   SelfIntersection.isFiberedInSetoids_source (U := P.groupoid.objects)
     (atlasObjectEquivalence P)
 
@@ -384,3 +386,4 @@ theorem atlasSelfIntersectionGroupoid_target :
 end AlgebraicGeometry.Stack.GroupoidPresentation
 
 end
+end Stacks

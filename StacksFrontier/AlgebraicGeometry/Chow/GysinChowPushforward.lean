@@ -87,7 +87,7 @@ invertible module.
 The instance of Stacks 02S2 that `Stacks.Chow.properChowPushforward` requires is discharged by
 `Stacks.Chow.properPushforwardFactorsThroughRationalEquivalence_of_isClosedImmersion`, the
 inclusion of `W` into the zero scheme being a closed immersion. -/
-theorem gysinHomomorphism_of_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem gysinHomomorphism_of_le (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (h : Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinHomomorphism C p k L s chern

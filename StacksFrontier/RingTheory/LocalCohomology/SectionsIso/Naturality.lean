@@ -122,7 +122,7 @@ theorem cechSectionsEquiv_moduleSectionsMap (g : M ⟶ N) (t : Finset (Fin r))
 
 /-- **The identification `C¹ ≅ ∏ i, M_{f_i}` is natural.** The induced map on the Čech term acts on
 each summand separately, so it acts on each coordinate separately. -/
-theorem cechTermOneEquiv_cechTermMap (g : M ⟶ N) (x : Cech.cechTerm f (M : Type _) 1) (i : Fin r) :
+theorem cechTermOneEquiv_cechTermMap (g : M ⟶ N) (x : Root.Cech.cechTerm f (M : Type _) 1) (i : Fin r) :
     cechTermOneEquiv f N (cechTermMap f g 1 x) i =
       cechModMap f g {i} (cechTermOneEquiv f M x i) := by
   simp only [cechTermOneEquiv_apply]

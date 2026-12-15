@@ -51,13 +51,15 @@ inside `q`.
 * [Stacks Project, Tag 05U7](https://stacks.math.columbia.edu/tag/05U7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open TopCat AlgebraicGeometry TopologicalSpace CategoryTheory Opposite PrimeSpectrum
+open TopCat AlgebraicGeometry TopologicalSpace _root_.CategoryTheory Opposite PrimeSpectrum
 
 namespace Module
+open scoped _root_.Module
 
 variable {C : Type*} [CommRing C] {N : Type*} [AddCommGroup N] [Module C N]
 
@@ -92,6 +94,7 @@ are stated for opens of the scheme, so they only fire on this one. -/
 abbrev specBasicOpen {R : CommRingCat.{u}} (f : R) : (Spec R).Opens := PrimeSpectrum.basicOpen f
 
 namespace tilde
+open scoped _root_.AlgebraicGeometry.tilde
 
 variable {R : CommRingCat.{u}} [IsNoetherianRing R] (M : ModuleCat.{u} R)
 
@@ -106,25 +109,25 @@ theorem eq_zero_of_restrict_eq_zero (q : PrimeSpectrum R)
     (hM : ∀ P ∈ associatedPrimes R M, P ≤ q.asIdeal)
     {g a : R} (hg : g ∈ q.asIdeal.primeCompl)
     (U V : (Spec R).Opens) (hUV : V ≤ U)
-    [IsLocalizedModule (Submonoid.powers a) (toOpen M U).hom]
-    [IsLocalizedModule (Submonoid.powers (g * a)) (toOpen M V).hom]
+    [IsLocalizedModule (Submonoid.powers a) (AlgebraicGeometry.tilde.toOpen M U).hom]
+    [IsLocalizedModule (Submonoid.powers (g * a)) (AlgebraicGeometry.tilde.toOpen M V).hom]
     (u : (modulesSpecToSheaf.obj (tilde M)).presheaf.obj (op U))
     (hu : (modulesSpecToSheaf.obj (tilde M)).presheaf.map (homOfLE hUV).op u = 0) :
     u = 0 := by
   -- Write `u` as a fraction `m / a ^ n`.
   obtain ⟨⟨m, ⟨b, hb⟩⟩, hm⟩ :=
-    IsLocalizedModule.surj (Submonoid.powers a) (toOpen M U).hom u
+    IsLocalizedModule.surj (Submonoid.powers a) (AlgebraicGeometry.tilde.toOpen M U).hom u
   obtain ⟨n, rfl⟩ := hb
-  have hm' : (a ^ n) • u = toOpen M U m := hm
+  have hm' : (a ^ n) • u = AlgebraicGeometry.tilde.toOpen M U m := hm
   -- The numerator `m` dies in the sections over `V`, ...
-  have hres : toOpen M V m = 0 := by
+  have hres : AlgebraicGeometry.tilde.toOpen M V m = 0 := by
     have h1 : (modulesSpecToSheaf.obj (tilde M)).presheaf.map (homOfLE hUV).op
-        (toOpen M U m) = 0 := by
+        (AlgebraicGeometry.tilde.toOpen M U m) = 0 := by
       rw [← hm', map_smul, hu, smul_zero]
     exact h1
   -- ... so a power of `g * a` kills it, ...
   obtain ⟨⟨c, k, rfl⟩, hk⟩ :=
-    (IsLocalizedModule.eq_zero_iff (Submonoid.powers (g * a)) (toOpen M V).hom).mp hres
+    (IsLocalizedModule.eq_zero_iff (Submonoid.powers (g * a)) (AlgebraicGeometry.tilde.toOpen M V).hom).mp hres
   have hk' : ((g * a) ^ k) • m = 0 := hk
   -- ... hence a power of `g` kills `u`, since `a` already acts invertibly over `U`.
   have key : (a ^ (n + k) * g ^ k) • u = 0 := by
@@ -133,13 +136,13 @@ theorem eq_zero_of_restrict_eq_zero (q : PrimeSpectrum R)
     rw [show a ^ (n + k) * g ^ k = (g * a) ^ k * a ^ n by ring]
     exact h1
   have hgk : (g ^ k) • u = 0 := by
-    refine IsLocalizedModule.smul_injective (S := Submonoid.powers a) (toOpen M U).hom
+    refine IsLocalizedModule.smul_injective (S := Submonoid.powers a) (AlgebraicGeometry.tilde.toOpen M U).hom
       ⟨a ^ (n + k), n + k, rfl⟩ ?_
     change (a ^ (n + k)) • ((g ^ k) • u) = (a ^ (n + k)) • (0 : _)
     rw [smul_zero, ← mul_smul]
     exact key
   -- An element outside `q` is injective on the localization `Γ(U, M^~)` of `M`.
-  exact Module.smul_injective_away_of_associatedPrimes_le q.asIdeal hM a (toOpen M U).hom
+  exact Module.smul_injective_away_of_associatedPrimes_le q.asIdeal hM a (AlgebraicGeometry.tilde.toOpen M U).hom
     (pow_mem hg k) hgk
 
 /-- **A section of `M^~` with vanishing germ at `q` vanishes.** Let `R` be Noetherian, let every
@@ -210,9 +213,9 @@ theorem injective_germ_trans_linearEquiv (q : PrimeSpectrum R)
     {N' : Type u} [AddCommGroup N'] [Module R N'] (f : M →ₗ[R] N')
     [IsLocalizedModule q.asIdeal.primeCompl f] :
     Function.Injective fun t : Γ(tilde M, W) =>
-      IsLocalizedModule.linearEquiv q.asIdeal.primeCompl (toStalk M q).hom f
+      IsLocalizedModule.linearEquiv q.asIdeal.primeCompl (AlgebraicGeometry.tilde.toStalk M q).hom f
         ((tilde M).presheaf.germ W q hq t) :=
-  (IsLocalizedModule.linearEquiv q.asIdeal.primeCompl (toStalk M q).hom f).injective.comp
+  (IsLocalizedModule.linearEquiv q.asIdeal.primeCompl (AlgebraicGeometry.tilde.toStalk M q).hom f).injective.comp
     (germ_injective M q hM W hq)
 
 end tilde
@@ -220,3 +223,4 @@ end tilde
 end AlgebraicGeometry
 
 end
+end Stacks

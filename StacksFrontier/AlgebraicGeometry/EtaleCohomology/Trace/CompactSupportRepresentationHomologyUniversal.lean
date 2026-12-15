@@ -21,9 +21,10 @@ Let `T` be the homological δ-functor `Tᵢ(ρ) = H_c^{2-i}(X_k̄, ℱ_ρ)`. It 
 * `AlgebraicGeometry.subsingleton_compactSupportRepresentationHomology_two_of_not_isProper`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
   Stacks.Frobenius Stacks.ContinuousCohomology
 
 universe u
@@ -41,11 +42,12 @@ local instance (priority := 3000) enoughInjectives_continuousModule_compactUnive
   Stacks.ContinuousCohomology.enoughInjectives.{0, u + 1, 0} Λ G
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] compactSpace_etaleFundamentalGroup
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [IsAlgClosure k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (j : CompactificationOf (Over.mk f))
@@ -53,7 +55,7 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj
 omit [IsAlgClosure k kbar] [Fintype Λ] in
 /-- **`H⁰_c(X_k̄, ℱ_ρ) = 0` when `X_k̄` is not proper** (Tag 03VL). -/
 theorem subsingleton_compactSupportRepresentationHomology_two_of_not_isProper [Finite Λ]
-    (hnp : ¬ IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)))
+    (hnp : ¬ AlgebraicGeometry.IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)))
     (M : letI := connectedSpace_of_isCurve B X f
       FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
       (y.map (fieldBaseChangeObjProj B X f kbar
@@ -76,7 +78,7 @@ theorem subsingleton_compactSupportRepresentationHomology_two_of_not_isProper [F
         (ModuleCat.uliftFunctor.{0, u + 1} Λ)).obj HK.obj :=
     (representationSheafPullbackIso B (fieldBaseChangeObjProj B X f kbar hK) Λ y).app M ≪≫
       (representationSheafIsoEtaleSite B (fieldBaseChangeObj B X f kbar hK) y Λ).app _
-  have hf : ¬ IsProper ((geometricSmoothModel f j kbar).j ≫ (geometricSmoothModel f j kbar).q) := by
+  have hf : ¬ AlgebraicGeometry.IsProper ((geometricSmoothModel f j kbar).j ≫ (geometricSmoothModel f j kbar).q) := by
     rwa [geometricSmoothModel_j_comp_q]
   have h := subsingleton_globalSections_extensionByZero_uliftFunctor.{u, 0} Λ
     (geometricSmoothModel f j kbar).j kbar (geometricSmoothModel f j kbar).q hf HK.obj HK.property
@@ -110,7 +112,7 @@ theorem finite_and_natCard_compactSupportRepresentationHomology_two_of_isProper 
     (hcomp : letI := connectedSpace_of_isCurve B X f
       letI := connectedSpace_fieldBaseChange f kbar
       IsIso (geometricComparison B X Λ f kbar (contains_fieldBaseChange_of_isCurve B X f kbar) y))
-    (hp : IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)))
+    (hp : AlgebraicGeometry.IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)))
     (M : letI := connectedSpace_of_isCurve B X f
       FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
       (y.map (fieldBaseChangeObjProj B X f kbar
@@ -126,10 +128,10 @@ theorem finite_and_natCard_compactSupportRepresentationHomology_two_of_isProper 
   let := connectedSpace_fieldBaseChange f kbar
   have hK := contains_fieldBaseChange_of_isCurve B X f kbar
   let := HasDerivedCategory.standard (EtaleModules.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
-  let := HasDerivedCategory.standard (EtaleModules.{u, 0} Λ (pullback f (specAlgebraMap k kbar)))
+  let := HasDerivedCategory.standard (EtaleModules.{u, 0} Λ (Limits.pullback f (specAlgebraMap k kbar)))
   let := HasDerivedCategory.standard (EtaleModules.{u, 0} Λ (fieldBaseChange (Over.mk f) kbar))
   let := HasDerivedCategory.standard (ModuleCat.{u + 1} Λ)
-  have hp' : IsProper (pullback.snd f (specAlgebraMap k kbar)) := hp
+  have hp' : AlgebraicGeometry.IsProper (pullback.snd f (specAlgebraMap k kbar)) := hp
   let G := (geometricRepresentationSheaf B X _ Λ f kbar).obj M
   let e : ((compactSupportRepresentationHomology B X _ Λ f j kbar).functor 2).obj M ≅
       ((etaleModuleGlobalSections.{u, 0} Λ
@@ -153,7 +155,7 @@ include hn hζ hcompOp j in
 /-- **`#H₂(π₁(X_k̄), M) = #(M^∨)_{π₁(X_k̄)}`** for `X_k̄` proper: `H²(π₁, M^∨) = H²(X_k̄, ℱ_{M^∨})`
 (over `Λᵐᵒᵖ`) is `H²_c` and Tag 03VK computes it. -/
 theorem natCard_geometricGroupHomology_two_of_isProper
-    (hp : IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)))
+    (hp : AlgebraicGeometry.IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)))
     (M : letI := connectedSpace_of_isCurve B X f
       FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
       (y.map (fieldBaseChangeObjProj B X f kbar
@@ -169,10 +171,10 @@ theorem natCard_geometricGroupHomology_two_of_isProper
   have hK := contains_fieldBaseChange_of_isCurve B X f kbar
   let := HasDerivedCategory.standard (EtaleModules.{u, 0} Λᵐᵒᵖ (geometricSmoothModel f j kbar).Vb)
   let := HasDerivedCategory.standard
-    (EtaleModules.{u, 0} Λᵐᵒᵖ (pullback f (specAlgebraMap k kbar)))
+    (EtaleModules.{u, 0} Λᵐᵒᵖ (Limits.pullback f (specAlgebraMap k kbar)))
   let := HasDerivedCategory.standard (EtaleModules.{u, 0} Λᵐᵒᵖ (fieldBaseChange (Over.mk f) kbar))
   let := HasDerivedCategory.standard (ModuleCat.{u + 1} Λᵐᵒᵖ)
-  have hp' : IsProper (pullback.snd f (specAlgebraMap k kbar)) := hp
+  have hp' : AlgebraicGeometry.IsProper (pullback.snd f (specAlgebraMap k kbar)) := hp
   have hc : Fintype.card Λᵐᵒᵖ = Fintype.card Λ := Fintype.card_congr MulOpposite.opEquiv.symm
   have hnOp : IsUnit ((Fintype.card Λᵐᵒᵖ : ℕ) : kbar) := by rwa [hc]
   have hζOp : IsPrimitiveRoot ζ (Fintype.card Λᵐᵒᵖ) := by rwa [hc]
@@ -193,7 +195,7 @@ theorem natCard_geometricGroupHomology_two_of_isProper
       (compactSupportRepresentationHomologyZeroCoinvariantsIsoApp B X f kbar Λᵐᵒᵖ y j hnOp hζOp
         DM).toLinearEquiv.toEquiv
 
-omit [Smooth f] [IsAlgClosed kbar] [IsAlgClosure k kbar] [CompactSpace X.obj]
+omit [AlgebraicGeometry.Smooth f] [IsAlgClosed kbar] [IsAlgClosure k kbar] [CompactSpace X.obj]
   [QuasiSeparatedSpace X.obj] [Fintype Λ] in
 /-- **`#M^{π₁(X_k̄)} = #(M^∨)_{π₁(X_k̄)}`**: invariant characters of `M^∨` are characters of its
 coinvariants, and `M ≅ (M^∨)^∨`. -/
@@ -245,7 +247,7 @@ theorem coeffacement_compactSupportRepresentationHomology_one
     Nonempty ((compactSupportRepresentationHomology B X _ Λ f j kbar).Coeffacement M 1) := by
   let := connectedSpace_of_isCurve B X f
   let := connectedSpace_fieldBaseChange f kbar
-  by_cases hp : IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))
+  by_cases hp : AlgebraicGeometry.IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))
   · have := coeffaceable_geometricGroupHomology B X f kbar Λ y j hn hcompOp
     obtain ⟨c⟩ := Stacks.CategoryHomology.HomologicalDeltaFunctor.Coeffaceable.nonempty
       (H := geometricGroupHomology B X f kbar Λ y) M 1
@@ -341,3 +343,4 @@ end Proper
 end AlgebraicGeometry
 
 end
+end Stacks

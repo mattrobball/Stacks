@@ -96,9 +96,10 @@ types, and taking `P.map W.subtype` for `W'` avoids it.
 * [Stacks Project, Tag 01MZ](https://stacks.math.columbia.edu/tag/01MZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.ProjShared
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -237,3 +238,4 @@ end LinearEquiv
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

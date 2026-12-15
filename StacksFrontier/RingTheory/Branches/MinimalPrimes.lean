@@ -23,6 +23,7 @@ public import StacksFrontier.RingTheory.IntegrallyClosed.Defs
 public import StacksFrontier.RingTheory.Smooth.Normal
 public import StacksFrontier.RingTheory.WeaklyEtale.Descent
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -50,8 +51,8 @@ presented as a filtered colimit of etale algebras or by an integral closure of a
 
 universe u v w
 
-open Topology
-open scoped TensorProduct
+open _root_.Topology
+open scoped _root_.TensorProduct
 
 /-- Maximal ideals of an integral algebra over a local ring are exactly the primes over its
 maximal ideal. -/
@@ -280,7 +281,7 @@ theorem existsUnique_minimalPrime_le_of_isNormalRing
   exact existsUnique_minimalPrime_le_of_isDomain_atPrime R m hm.isPrime
     (hR m).1
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The `R'`-algebra isomorphism `R' ⊗[R] colim G i ≃ colim (R' ⊗[R] G i)` expressing that base
@@ -909,3 +910,4 @@ theorem bijOn_minimalPrimes_integralClosure_tensorProduct
   rw [Ideal.comap_comap, Ideal.comap_comap, hcomp]
 
 end
+end Stacks

@@ -78,7 +78,7 @@ is an isomorphism there (`TopCat.Presheaf.isIso_of_stalkFunctor_map_iso`), and
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

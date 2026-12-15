@@ -155,7 +155,7 @@ theorem coheight_clopenRestrict {r : ℕ}
     rintro _ ⟨w, hw, rfl⟩
     obtain rfl : w = z := hw
     rfl
-  have h1 := coheight_eq_of_etale U.ι ((i.hom.left ∣_ U) z)
+  have h1 := AlgebraicGeometry.coheight_eq_of_etale U.ι ((i.hom.left ∣_ U) z)
   have h2 : U.ι.base ((i.hom.left ∣_ U) z) = i.hom.left.base (V.ι.base z) :=
     congrArg (fun f ↦ f.base z) (morphismRestrict_ι i.hom.left U)
   rw [h2] at h1
@@ -163,28 +163,28 @@ theorem coheight_clopenRestrict {r : ℕ}
 
 /-- **The class of `𝒞_{Z ∩ U/U}` is the restriction of `α`** when that of `𝒞_{Z/X}` is the
 restriction of `α`: the conormal sheaf of `Z ∩ U ⊆ U` is the restriction of that of `Z ⊆ X`. -/
-theorem pullback_clopenRestrict_eq_classOf (α : VectorBundleKZero X.obj.left)
-    (hα : VectorBundleKZero.pullback i.hom.left α =
-      VectorBundleKZero.classOf _ (centreConormal i)) :
-    VectorBundleKZero.pullback (clopenRestrict i U hU).hom.left
-        (VectorBundleKZero.pullback (clopenι X U hU).hom.left α) =
-      VectorBundleKZero.classOf _ (centreConormal (clopenRestrict i U hU)) := by
+theorem pullback_clopenRestrict_eq_classOf (α : AlgebraicGeometry.VectorBundleKZero X.obj.left)
+    (hα : AlgebraicGeometry.VectorBundleKZero.pullback i.hom.left α =
+      AlgebraicGeometry.VectorBundleKZero.classOf _ (centreConormal i)) :
+    AlgebraicGeometry.VectorBundleKZero.pullback (clopenRestrict i U hU).hom.left
+        (AlgebraicGeometry.VectorBundleKZero.pullback (clopenι X U hU).hom.left α) =
+      AlgebraicGeometry.VectorBundleKZero.classOf _ (centreConormal (clopenRestrict i U hU)) := by
   have : Smooth (i.hom.left ≫ X.obj.hom) := by rw [Over.w i.hom]; infer_instance
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (centreConormal i) :=
     Stacks.ConormalSequenceRight.isFiniteLocallyFree_conormalSheaf_of_smooth i.hom.left X.obj.hom
   have hsq : (clopenRestrict i U hU).hom.left ≫ (clopenι X U hU).hom.left =
       (clopenι Z _ (isClopen_preimage i U hU)).hom.left ≫ i.hom.left :=
     morphismRestrict_ι i.hom.left U
-  rw [← VectorBundleKZero.pullback_comp, hsq, VectorBundleKZero.pullback_comp, hα,
-    VectorBundleKZero.pullback_classOf]
-  exact VectorBundleKZero.classOf_eq_of_iso
+  rw [← AlgebraicGeometry.VectorBundleKZero.pullback_comp, hsq, AlgebraicGeometry.VectorBundleKZero.pullback_comp, hα,
+    AlgebraicGeometry.VectorBundleKZero.pullback_classOf]
+  exact AlgebraicGeometry.VectorBundleKZero.classOf_eq_of_iso
     (@asIso _ _ _ _ _ (Stacks.Immersion.isIso_immersionConormalSheafMap_ι i.hom.left U))
     (Stacks.StalkFreeBridge.finiteLocallyFree_isFiniteLocallyFree _)
 
 /-- **`Z` is nowhere dense in `X`** when `X` and `Z` are of dimensions `n > e`: at a point of the
 interior of the image, the local dimensions of `X` and `Z` would agree. -/
-theorem isNowhereDense_range_of_relativeDimension {n e : ℕ} (hX : RelativeDimension X.obj.hom n)
-    (hZ : RelativeDimension Z.obj.hom e) (he : e < n) :
+theorem isNowhereDense_range_of_relativeDimension {n e : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n)
+    (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e) (he : e < n) :
     IsNowhereDense (Set.range i.hom.left.base) := by
   have hemb : Topology.IsClosedEmbedding i.hom.left.base := i.hom.left.isClosedEmbedding
   rw [hemb.isClosed_range.isNowhereDense_iff, ← Set.not_nonempty_iff_eq_empty]
@@ -201,8 +201,8 @@ theorem isNowhereDense_range_of_relativeDimension {n e : ℕ} (hX : RelativeDime
       exact v.property
     · obtain ⟨w, rfl⟩ := interior_subset hz
       exact ⟨⟨w, hz⟩, rfl⟩
-  have h1 := hf.topologicalKrullDimAt_eq (⟨x, hy⟩ : V)
-  have h2 := hVo.isOpenEmbedding_subtypeVal.topologicalKrullDimAt_eq (⟨x, hy⟩ : V)
+  have h1 := (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hf (⟨x, hy⟩ : V))
+  have h2 := (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hVo.isOpenEmbedding_subtypeVal (⟨x, hy⟩ : V))
   have hXd := (relativeDimension_iff_forall_topologicalKrullDimAt_of_field X.obj.hom n).1 hX
     (i.hom.left.base x)
   have hZd := (relativeDimension_iff_forall_topologicalKrullDimAt_of_field Z.obj.hom e).1 hZ x
@@ -213,7 +213,7 @@ theorem isNowhereDense_range_of_relativeDimension {n e : ℕ} (hX : RelativeDime
 /-- The part of constant dimension `d` is open and closed (Stacks 02NM). -/
 theorem isClopen_dimPart (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ) :
     IsClopen (dimPart X.obj.hom d : Set X.obj.left) :=
-  relativeDimensionOpen_isClopen X.obj.hom (fun s ↦ isCohenMacaulay_fiber_of_smooth X.obj.hom s) d
+  AlgebraicGeometry.relativeDimensionOpen_isClopen X.obj.hom (fun s ↦ AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth X.obj.hom s) d
 
 end SmoothProjectiveScheme
 
@@ -278,7 +278,7 @@ namespace IsCohomologicalChernCharacter
 
 variable {𝔇} [CharZero F]
   {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
+    AlgebraicGeometry.VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
       ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch)
 
@@ -287,11 +287,11 @@ variable {𝔇} [CharZero F]
 theorem mul_κ_codimensionCycleClass_eq_zero_of_relativeDimension (hA1 : 𝔇.CoproductAxiom)
     (hA3 : 𝔇.ProjectiveBundleAxiom) (hA4 : 𝔇.DivisorAxiom) (hA7 : 𝔇.BlowupAxiom)
     {Z X : (SmoothProjectiveScheme k).FullSubcategory} (i : Z ⟶ X) [IsClosedImmersion i.hom.left]
-    {n : ℕ} (hX : RelativeDimension X.obj.hom n) (r : ℕ) (hr0 : 0 < r)
+    {n : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n) (r : ℕ) (hr0 : 0 < r)
     (hr : ∀ z : Z.obj.left, closure ({z} : Set Z.obj.left) ∈ irreducibleComponents Z.obj.left →
       Order.coheight (i.hom.left z) = r)
-    (hK : ∃ α : VectorBundleKZero X.obj.left,
-      VectorBundleKZero.pullback i.hom.left α = VectorBundleKZero.classOf _ (centreConormal i))
+    (hK : ∃ α : AlgebraicGeometry.VectorBundleKZero X.obj.left,
+      AlgebraicGeometry.VectorBundleKZero.pullback i.hom.left α = AlgebraicGeometry.VectorBundleKZero.classOf _ (centreConormal i))
     (a : 𝔇.H X) (ha : 𝔇.pull i a = 0) :
     a * 𝔇.κ X r (h.codimensionCycleClass X r (closedSubschemeClass X.obj.hom i.hom.left r)) =
       0 := by
@@ -304,9 +304,9 @@ theorem mul_κ_codimensionCycleClass_eq_zero_of_relativeDimension (hA1 : 𝔇.Co
     exact (𝔇.tateCupLeft_eq_zero_iff X r _ a _).1
       (h.cup_codimensionCycleClass_eq_zero_of_blowup hA1 hA3 hA4 hA7
         i hnd r (r - 1) (by omega) (blowupTheta i α r) hrel a ha)
-  · have hY : RelativeDimension (i.hom.left ≫ X.obj.hom) (n - r) := by
+  · have hY : AlgebraicGeometry.RelativeDimension (i.hom.left ≫ X.obj.hom) (n - r) := by
       have key : ∀ (q : Z.obj.left ⟶ Spec (.of k)) [LocallyOfFiniteType q], q = Z.obj.hom →
-          RelativeDimension q (n - r) := by
+          AlgebraicGeometry.RelativeDimension q (n - r) := by
         rintro q _ rfl
         exact hZ
       exact key _ (Over.w i.hom)
@@ -333,8 +333,8 @@ theorem mul_κ_codimensionCycleClass_eq_zero_of_pos (hA1 : 𝔇.CoproductAxiom)
     (r : ℕ) (hr0 : 0 < r)
     (hr : ∀ z : Z.obj.left, closure ({z} : Set Z.obj.left) ∈ irreducibleComponents Z.obj.left →
       Order.coheight (i.hom.left z) = r)
-    (hK : ∃ α : VectorBundleKZero X.obj.left,
-      VectorBundleKZero.pullback i.hom.left α = VectorBundleKZero.classOf _ (centreConormal i))
+    (hK : ∃ α : AlgebraicGeometry.VectorBundleKZero X.obj.left,
+      AlgebraicGeometry.VectorBundleKZero.pullback i.hom.left α = AlgebraicGeometry.VectorBundleKZero.classOf _ (centreConormal i))
     (a : 𝔇.H X) (ha : 𝔇.pull i a = 0) :
     a * 𝔇.κ X r (h.codimensionCycleClass X r (closedSubschemeClass X.obj.hom i.hom.left r)) =
       0 := by
@@ -373,8 +373,8 @@ theorem cup_codimensionCycleClass_eq_zero (hA1 : 𝔇.CoproductAxiom)
     (r : ℕ)
     (hr : ∀ z : Z.obj.left, closure ({z} : Set Z.obj.left) ∈ irreducibleComponents Z.obj.left →
       Order.coheight (i.hom.left z) = r)
-    (hK : ∃ α : VectorBundleKZero X.obj.left,
-      VectorBundleKZero.pullback i.hom.left α = VectorBundleKZero.classOf _ (centreConormal i))
+    (hK : ∃ α : AlgebraicGeometry.VectorBundleKZero X.obj.left,
+      AlgebraicGeometry.VectorBundleKZero.pullback i.hom.left α = AlgebraicGeometry.VectorBundleKZero.classOf _ (centreConormal i))
     (a : 𝔇.H X) (ha : 𝔇.pull i a = 0) :
     tateCupLeft (𝔇.cup X) (r : ℤ) a
       (h.codimensionCycleClass X r (closedSubschemeClass X.obj.hom i.hom.left r)) = 0 := by
@@ -397,8 +397,8 @@ theorem codimensionCycleClass_cup_eq_zero (hA1 : 𝔇.CoproductAxiom)
     (r : ℕ)
     (hr : ∀ z : Z.obj.left, closure ({z} : Set Z.obj.left) ∈ irreducibleComponents Z.obj.left →
       Order.coheight (i.hom.left z) = r)
-    (hK : ∃ α : VectorBundleKZero X.obj.left,
-      VectorBundleKZero.pullback i.hom.left α = VectorBundleKZero.classOf _ (centreConormal i))
+    (hK : ∃ α : AlgebraicGeometry.VectorBundleKZero X.obj.left,
+      AlgebraicGeometry.VectorBundleKZero.pullback i.hom.left α = AlgebraicGeometry.VectorBundleKZero.classOf _ (centreConormal i))
     (a : 𝔇.H X) (ha : 𝔇.pull i a = 0) :
     tateCupLeft (𝔇.cup X).flip (r : ℤ) a
       (h.codimensionCycleClass X r (closedSubschemeClass X.obj.hom i.hom.left r)) = 0 := by

@@ -39,13 +39,15 @@ schemes over `Spec K`, and along a composite of pullbacks.
 * [Stacks Project, Tag 0BDJ](https://stacks.math.columbia.edu/tag/0BDJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Constancy over a connected base -/
 
@@ -54,15 +56,15 @@ constant**, for a module of finite presentation flat over the base. For `p : F �
 locally of finite presentation, `S` connected, and `ℋ` of finite presentation and flat over `S`,
 the fibres over two field-valued points (given by cartesian squares) have the same
 `χ(F_x, ℋ|_{F_x})`. -/
-theorem eulerSum_eq_of_isPullback_of_isFlatOver {S F : Scheme.{u}} [PreconnectedSpace S]
-    (p : F ⟶ S) [IsProper p] [LocallyOfFinitePresentation p]
+theorem eulerSum_eq_of_isPullback_of_isFlatOver {S F : AlgebraicGeometry.Scheme.{u}} [PreconnectedSpace S]
+    (p : F ⟶ S) [AlgebraicGeometry.IsProper p] [AlgebraicGeometry.LocallyOfFinitePresentation p]
     (H : F.Modules) (hH : H.IsFinitePresentation) (hflat : IsFlatOver p.toLRSHom.toShHom H)
     {K₁ K₂ : Type u} [Field K₁] [Field K₂]
-    (x₁ : Spec (.of K₁) ⟶ S) (x₂ : Spec (.of K₂) ⟶ S)
-    {Z₁ Z₂ : Scheme.{u}} (q₁ : Z₁ ⟶ F) (g₁ : Z₁ ⟶ Spec (.of K₁)) (sq₁ : IsPullback q₁ g₁ p x₁)
-    (q₂ : Z₂ ⟶ F) (g₂ : Z₂ ⟶ Spec (.of K₂)) (sq₂ : IsPullback q₂ g₂ p x₂) :
-    eulerSum K₁ g₁ ((Scheme.Modules.pullback q₁).obj H) =
-      eulerSum K₂ g₂ ((Scheme.Modules.pullback q₂).obj H) := by
+    (x₁ : AlgebraicGeometry.Spec (.of K₁) ⟶ S) (x₂ : AlgebraicGeometry.Spec (.of K₂) ⟶ S)
+    {Z₁ Z₂ : AlgebraicGeometry.Scheme.{u}} (q₁ : Z₁ ⟶ F) (g₁ : Z₁ ⟶ AlgebraicGeometry.Spec (.of K₁)) (sq₁ : IsPullback q₁ g₁ p x₁)
+    (q₂ : Z₂ ⟶ F) (g₂ : Z₂ ⟶ AlgebraicGeometry.Spec (.of K₂)) (sq₂ : IsPullback q₂ g₂ p x₂) :
+    eulerSum K₁ g₁ ((AlgebraicGeometry.Scheme.Modules.pullback q₁).obj H) =
+      eulerSum K₂ g₂ ((AlgebraicGeometry.Scheme.Modules.pullback q₂).obj H) := by
   have hfp : FinitePresentation p := FinitePresentation.mk inferInstance inferInstance inferInstance
   have h₁ := chiDerivedFibre_eq_eulerSum p hfp H hH hflat K₁ x₁ q₁ g₁ sq₁
     (IsLocalRing.closedPoint K₁)
@@ -78,15 +80,15 @@ theorem eulerSum_eq_of_isPullback_of_isFlatOver {S F : Scheme.{u}} [Preconnected
 family over a connected base.** For `p : F ⟶ S` proper, flat and locally of finite presentation,
 `S` connected, and `ℋ` invertible on `F`, the fibres over two field-valued points (given by
 cartesian squares; the fields are arbitrary) have the same `χ(F_x, ℋ|_{F_x})`. -/
-theorem eulerSum_eq_of_isPullback_of_isInvertible {S F : Scheme.{u}} [PreconnectedSpace S]
-    (p : F ⟶ S) [IsProper p] [Flat p] [LocallyOfFinitePresentation p]
+theorem eulerSum_eq_of_isPullback_of_isInvertible {S F : AlgebraicGeometry.Scheme.{u}} [PreconnectedSpace S]
+    (p : F ⟶ S) [AlgebraicGeometry.IsProper p] [AlgebraicGeometry.Flat p] [AlgebraicGeometry.LocallyOfFinitePresentation p]
     (H : F.Modules) [SheafOfModules.IsInvertible F.presheaf F.ringCatSheaf.property H]
     {K₁ K₂ : Type u} [Field K₁] [Field K₂]
-    (x₁ : Spec (.of K₁) ⟶ S) (x₂ : Spec (.of K₂) ⟶ S)
-    {Z₁ Z₂ : Scheme.{u}} (q₁ : Z₁ ⟶ F) (g₁ : Z₁ ⟶ Spec (.of K₁)) (sq₁ : IsPullback q₁ g₁ p x₁)
-    (q₂ : Z₂ ⟶ F) (g₂ : Z₂ ⟶ Spec (.of K₂)) (sq₂ : IsPullback q₂ g₂ p x₂) :
-    eulerSum K₁ g₁ ((Scheme.Modules.pullback q₁).obj H) =
-      eulerSum K₂ g₂ ((Scheme.Modules.pullback q₂).obj H) := by
+    (x₁ : AlgebraicGeometry.Spec (.of K₁) ⟶ S) (x₂ : AlgebraicGeometry.Spec (.of K₂) ⟶ S)
+    {Z₁ Z₂ : AlgebraicGeometry.Scheme.{u}} (q₁ : Z₁ ⟶ F) (g₁ : Z₁ ⟶ AlgebraicGeometry.Spec (.of K₁)) (sq₁ : IsPullback q₁ g₁ p x₁)
+    (q₂ : Z₂ ⟶ F) (g₂ : Z₂ ⟶ AlgebraicGeometry.Spec (.of K₂)) (sq₂ : IsPullback q₂ g₂ p x₂) :
+    eulerSum K₁ g₁ ((AlgebraicGeometry.Scheme.Modules.pullback q₁).obj H) =
+      eulerSum K₂ g₂ ((AlgebraicGeometry.Scheme.Modules.pullback q₂).obj H) := by
   have hH : Stacks.SheafOfModules.IsInvertible F.presheaf F.ringCatSheaf.property H :=
     (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible
       F.presheaf _ _).mpr inferInstance
@@ -97,38 +99,39 @@ theorem eulerSum_eq_of_isPullback_of_isInvertible {S F : Scheme.{u}} [Preconnect
 
 /-- The Euler characteristic is invariant under pullback along an isomorphism of schemes over
 `Spec K`. -/
-theorem eulerSum_pullback_of_isIso_of_comp_eq (K : Type u) [Field K] {Z Z' : Scheme.{u}}
-    (f : Z ⟶ Z') [IsIso f] (g : Z ⟶ Spec (.of K)) (g' : Z' ⟶ Spec (.of K)) (hg : f ≫ g' = g)
+theorem eulerSum_pullback_of_isIso_of_comp_eq (K : Type u) [Field K] {Z Z' : AlgebraicGeometry.Scheme.{u}}
+    (f : Z ⟶ Z') [IsIso f] (g : Z ⟶ AlgebraicGeometry.Spec (.of K)) (g' : Z' ⟶ AlgebraicGeometry.Spec (.of K)) (hg : f ≫ g' = g)
     (G' : Z'.Modules) :
-    eulerSum K g ((Scheme.Modules.pullback f).obj G') = eulerSum K g' G' := by
+    eulerSum K g ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G') = eulerSum K g' G' := by
   subst hg
   exact finsum_congr fun n => by rw [finrank_cohomologyOverField_pullback K f g' G' n]
 
 /-- The Euler characteristic is invariant under pullback along an isomorphism `e : Z ≅ Z'` of
 schemes over `Spec K`. -/
-theorem eulerSum_pullback_iso_hom (K : Type u) [Field K] {Z Z' : Scheme.{u}} (e : Z ≅ Z')
-    (g : Z ⟶ Spec (.of K)) (g' : Z' ⟶ Spec (.of K)) (hg : e.hom ≫ g' = g) (G' : Z'.Modules) :
-    eulerSum K g ((Scheme.Modules.pullback e.hom).obj G') = eulerSum K g' G' :=
+theorem eulerSum_pullback_iso_hom (K : Type u) [Field K] {Z Z' : AlgebraicGeometry.Scheme.{u}} (e : Z ≅ Z')
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of K)) (g' : Z' ⟶ AlgebraicGeometry.Spec (.of K)) (hg : e.hom ≫ g' = g) (G' : Z'.Modules) :
+    eulerSum K g ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj G') = eulerSum K g' G' :=
   eulerSum_pullback_of_isIso_of_comp_eq K e.hom g g' hg G'
 
 /-- The Euler characteristic of a pullback along a composite is that of the iterated pullback. -/
-theorem eulerSum_pullback_comp (K : Type u) [Field K] {Z W V : Scheme.{u}} (a : Z ⟶ W)
-    (b : W ⟶ V) (g : Z ⟶ Spec (.of K)) (H : V.Modules) :
-    eulerSum K g ((Scheme.Modules.pullback (a ≫ b)).obj H) =
-      eulerSum K g ((Scheme.Modules.pullback a).obj ((Scheme.Modules.pullback b).obj H)) :=
-  eulerSum_congr K g ((Scheme.Modules.pullbackComp a b).app H).symm
+theorem eulerSum_pullback_comp (K : Type u) [Field K] {Z W V : AlgebraicGeometry.Scheme.{u}} (a : Z ⟶ W)
+    (b : W ⟶ V) (g : Z ⟶ AlgebraicGeometry.Spec (.of K)) (H : V.Modules) :
+    eulerSum K g ((AlgebraicGeometry.Scheme.Modules.pullback (a ≫ b)).obj H) =
+      eulerSum K g ((AlgebraicGeometry.Scheme.Modules.pullback a).obj ((AlgebraicGeometry.Scheme.Modules.pullback b).obj H)) :=
+  eulerSum_congr K g ((AlgebraicGeometry.Scheme.Modules.pullbackComp a b).app H).symm
 
 /-- **Two maps to `V` that are isomorphic over `V` and over `Spec K` restrict a module on `V` to
 modules with the same Euler characteristic.** If `e : Z ≅ Z'` satisfies `e.hom ≫ q' = q` and
 `e.hom ≫ g' = g`, then `χ(Z, q^*ℋ) = χ(Z', q'^*ℋ)`. -/
-theorem eulerSum_pullback_eq_of_iso (K : Type u) [Field K] {Z Z' V : Scheme.{u}}
-    (q : Z ⟶ V) (q' : Z' ⟶ V) (g : Z ⟶ Spec (.of K)) (g' : Z' ⟶ Spec (.of K)) (e : Z ≅ Z')
+theorem eulerSum_pullback_eq_of_iso (K : Type u) [Field K] {Z Z' V : AlgebraicGeometry.Scheme.{u}}
+    (q : Z ⟶ V) (q' : Z' ⟶ V) (g : Z ⟶ AlgebraicGeometry.Spec (.of K)) (g' : Z' ⟶ AlgebraicGeometry.Spec (.of K)) (e : Z ≅ Z')
     (hq : e.hom ≫ q' = q) (hg : e.hom ≫ g' = g) (H : V.Modules) :
-    eulerSum K g ((Scheme.Modules.pullback q).obj H) =
-      eulerSum K g' ((Scheme.Modules.pullback q').obj H) := by
+    eulerSum K g ((AlgebraicGeometry.Scheme.Modules.pullback q).obj H) =
+      eulerSum K g' ((AlgebraicGeometry.Scheme.Modules.pullback q').obj H) := by
   subst hq
   rw [eulerSum_pullback_comp K e.hom q' g H, eulerSum_pullback_iso_hom K e g g' hg]
 
 end AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 end
+end Stacks

@@ -61,7 +61,7 @@ attribute [local instance] Stacks.Sites.FibredCategory.FibredCategorySituation.i
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits DerivedCategory
+open CategoryTheory CategoryTheory.Limits DerivedCategory _root_.Stacks.CategoryTheory.DerivedCategory
 
 namespace Stacks.Sites.FibredCategory
 

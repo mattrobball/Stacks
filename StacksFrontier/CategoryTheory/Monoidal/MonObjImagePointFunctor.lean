@@ -95,7 +95,8 @@ no transport of structure along an equality of objects.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Limits MonoidalClosed
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Limits MonoidalClosed
 open scoped MonObj CategoryTheory.Obj
 
 namespace CategoryTheory.Limits
@@ -158,6 +159,7 @@ theorem curry_comp_internalEndCongrHom {X Y Z : 𝒜} (e : X ≅ Y) (g : X ⊗ Z
 end CategoryTheory.MonoidalClosed
 
 namespace CategoryTheory.Mon
+open scoped _root_.CategoryTheory.Mon
 
 /-! ### Multiplication by a point is preserved -/
 
@@ -240,14 +242,14 @@ needed: this is only the statement that `F` preserves the image of left multipli
 `CategoryTheory.Mon.map_leftMul` is left multiplication by the transported point. -/
 noncomputable def mapImageLeftMulIso :
     F.obj (image (leftMul C p)) ≅ image (leftMul (F.mapMon.obj C) (mapPoint F p)) :=
-  imageIsoOfMapEq F (map_leftMul F p)
+  Limits.imageIsoOfMapEq F (map_leftMul F p)
 
 /-- The comparison of the two subobjects is compatible with the two image inclusions. -/
 @[reassoc (attr := simp)]
 theorem mapImageLeftMulIso_hom_comp_ι :
     (mapImageLeftMulIso F p).hom ≫ image.ι (leftMul (F.mapMon.obj C) (mapPoint F p)) =
       F.map (image.ι (leftMul C p)) :=
-  imageIsoOfMapEq_hom_comp_ι F (map_leftMul F p)
+  Limits.imageIsoOfMapEq_hom_comp_ι F (map_leftMul F p)
 
 /-- The comparison of the two subobjects is compatible with the two factorisations through the
 image. -/
@@ -255,7 +257,7 @@ image. -/
 theorem map_factorThruImage_comp_mapImageLeftMulIso_hom :
     F.map (factorThruImage (leftMul C p)) ≫ (mapImageLeftMulIso F p).hom =
       factorThruImage (leftMul (F.mapMon.obj C) (mapPoint F p)) :=
-  map_factorThruImage_comp_imageIsoOfMapEq_hom F (map_leftMul F p)
+  Limits.map_factorThruImage_comp_imageIsoOfMapEq_hom F (map_leftMul F p)
 
 section Braided
 
@@ -306,12 +308,12 @@ by the internal-hom comparison and by conjugation along
 the image of the right action. This is the two currying rules, and nothing else. -/
 theorem map_imageRepHom_comp :
     F.map (curry (imageActionRight C p)) ≫
-        ihomFunctorComparison F (image (leftMul C p)) (image (leftMul C p)) ≫
-        internalEndCongrHom (mapImageLeftMulIso F p) =
+        CategoryTheory.MonoidalClosed.ihomFunctorComparison F (image (leftMul C p)) (image (leftMul C p)) ≫
+        CategoryTheory.MonoidalClosed.internalEndCongrHom (mapImageLeftMulIso F p) =
       curry (((mapImageLeftMulIso F p).inv ⊗ₘ 𝟙 (F.obj C.X)) ≫
         (Functor.LaxMonoidal.μ F (image (leftMul C p)) C.X ≫ F.map (imageActionRight C p)) ≫
           (mapImageLeftMulIso F p).hom) := by
-  rw [← Category.assoc, curry_comp_ihomFunctorComparison, curry_comp_internalEndCongrHom]
+  rw [← Category.assoc, CategoryTheory.MonoidalClosed.curry_comp_ihomFunctorComparison, CategoryTheory.MonoidalClosed.curry_comp_internalEndCongrHom]
 
 /-- **A lax monoidal exact functor commutes with the representation of a monoid object on the
 image of left multiplication by a point.** The image under `F.mapMon` of
@@ -355,3 +357,4 @@ theorem isIso_mapMon_imageRep_iff [HasRightDual (image (leftMul C p))] :
 end Dual
 
 end CategoryTheory.Mon
+end Stacks

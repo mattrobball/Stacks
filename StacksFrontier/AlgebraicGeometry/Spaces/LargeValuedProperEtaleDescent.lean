@@ -52,15 +52,17 @@ algebraic space.
 * [Stacks Project, Tag 0422](https://stacks.math.columbia.edu/tag/0422)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -114,14 +116,14 @@ theorem isProperULift_of_isPullback_uliftYoneda_family
   have hsq₀ (i : Idx) :
       IsPullback (pullback.fst (yoneda.map (q i)) p₀) (pullback.snd (yoneda.map (q i)) p₀)
         (yoneda.map (q i)) p₀ := IsPullback.of_hasPullback _ _
-  have hP₀ (i : Idx) : IsAlgebraicSpace B S hS (pullback (yoneda.map (q i)) p₀) :=
+  have hP₀ (i : Idx) : IsAlgebraicSpace B S hS (Limits.pullback (yoneda.map (q i)) p₀) :=
     isAlgebraicSpace_pullback B S hS (yoneda.map (q i)) p₀ (hV i) hF₀ hU
   -- transport each hypothesis to the canonical fibre product in the value universe of the site
   have hiso : IsPullback e.inv p (e.hom ≫ p) (𝟙 ((uliftYoneda.{u + 1}).obj U)) :=
     IsPullback.of_horiz_isIso ⟨by simp⟩
   have hmem (i : Idx) : IsProper B S hS (pullback.fst (yoneda.map (q i)) p₀) := by
     have hP₀L : IsAlgebraicSpaceULift.{u + 1} B S hS
-        (pullback (yoneda.map (q i)) p₀ ⋙ uliftFunctor.{u + 1}) :=
+        (Limits.pullback (yoneda.map (q i)) p₀ ⋙ uliftFunctor.{u + 1}) :=
       (isAlgebraicSpaceULift_comp_uliftFunctor_iff B S hS _).mpr (hP₀ i)
     have sq2 : IsPullback (k i ≫ e.inv) (p' i)
         (Functor.whiskerRight p₀ uliftFunctor.{u + 1})
@@ -160,9 +162,9 @@ theorem isProperULift_of_isPullback_uliftYoneda_family
     obtain ⟨i⟩ := ha
     have sqA : IsPullback
         (ObjectProperty.homMk (pullback.snd (yoneda.map (q i)) p₀) :
-          (⟨pullback (yoneda.map (q i)) p₀, hP₀ i⟩ : AlgebraicSpaces B S hS) ⟶ X)
+          (⟨Limits.pullback (yoneda.map (q i)) p₀, hP₀ i⟩ : AlgebraicSpaces B S hS) ⟶ X)
         (ObjectProperty.homMk (pullback.fst (yoneda.map (q i)) p₀) :
-          (⟨pullback (yoneda.map (q i)) p₀, hP₀ i⟩ : AlgebraicSpaces B S hS) ⟶ Vi i)
+          (⟨Limits.pullback (yoneda.map (q i)) p₀, hP₀ i⟩ : AlgebraicSpaces B S hS) ⟶ Vi i)
         f₀ (g i) :=
       IsPullback.of_map_of_faithful
         (ObjectProperty.ι
@@ -198,8 +200,8 @@ theorem isProperULift_of_isPullback_uliftYoneda_map
     {k : F' ⟶ F} (q : U' ⟶ U)
     (sq : IsPullback k p' p ((uliftYoneda.{u + 1}).map q))
     (hF : IsAlgebraicSpaceULift.{u + 1} B S hS F)
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     (hp' : IsProperULift.{u + 1} B S hS p') :
     IsProperULift.{u + 1} B S hS p :=
   isProperULift_of_isPullback_uliftYoneda_family B S hS
@@ -213,3 +215,4 @@ theorem isProperULift_of_isPullback_uliftYoneda_map
 end AlgebraicGeometry.Space
 
 end
+end Stacks

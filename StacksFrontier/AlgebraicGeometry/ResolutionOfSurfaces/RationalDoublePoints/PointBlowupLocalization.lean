@@ -28,20 +28,22 @@ The blowup `Y'` of `Y` in `y` is described by two pieces.
   from the blowup of `Spec(A)` in its maximal ideal, with its five properties.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The blowup at a closed point is injective away from that point.** -/
-theorem blowUpToBase_injective_of_ne {Y : Scheme.{u}} (y : Y) (hy : IsClosed ({y} : Set Y))
-    {w₁ w₂ : blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))}
-    (hw : blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w₁ ≠ y)
-    (h : blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w₁ =
-      blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w₂) :
+theorem blowUpToBase_injective_of_ne {Y : AlgebraicGeometry.Scheme.{u}} (y : Y) (hy : IsClosed ({y} : Set Y))
+    {w₁ w₂ : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))}
+    (hw : blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w₁ ≠ y)
+    (h : blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w₁ =
+      blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w₂) :
     w₁ = w₂ :=
   blowUpToBase_injective_of_notMem_support _ (by simpa using hw) h
 
@@ -52,51 +54,51 @@ an isomorphism on every local ring, lies over `Spec(A) ⟶ Y` (so a point lies o
 of `Spec(A)` exactly when its image lies over `y`), reaches every point over `y`, and matches the
 closed points over the two centres. -/
 theorem exists_hom_blowUp_maximalIdealSheaf_localization (A : Type u) [CommRing A]
-    [IsLocalRing A] {Y : Scheme.{u}} (y : Y) (hy : IsClosed ({y} : Set Y))
+    [IsLocalRing A] {Y : AlgebraicGeometry.Scheme.{u}} (y : Y) (hy : IsClosed ({y} : Set Y))
     (e : A ≃+* ↑(Y.presheaf.stalk y)) :
     ∃ ψ : blowUp (maximalIdealSheaf A) ⟶
-        blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
+        blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
       Function.Injective ψ.base ∧ (∀ x, IsIso (ψ.stalkMap x)) ∧
-      (∀ x, blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) (ψ x) = y ↔
+      (∀ x, blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) (ψ x) = y ↔
         blowUpToBase (maximalIdealSheaf A) x = closedPoint A) ∧
-      (∀ w, blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w = y →
+      (∀ w, blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w = y →
         ∃ x, ψ x = w) ∧
       (∀ x, blowUpToBase (maximalIdealSheaf A) x = closedPoint A →
-        (IsClosed ({ψ x} : Set (blowUp (Scheme.IdealSheafData.vanishingIdeal
+        (IsClosed ({ψ x} : Set (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (⟨{y}, hy⟩ : Closeds Y)))) ↔ IsClosed ({x} : Set (blowUp (maximalIdealSheaf A))))) ∧
-      ψ ≫ blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) =
+      ψ ≫ blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) =
         blowUpToBase (maximalIdealSheaf A) ≫
-          Spec.map (CommRingCat.ofHom (e.symm : ↑(Y.presheaf.stalk y) →+* A)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (e.symm : ↑(Y.presheaf.stalk y) →+* A)) ≫
             Y.fromSpecStalk y := by
-  have : Flat (Y.fromSpecStalk y) := flat_fromSpecStalk Y y
+  have : AlgebraicGeometry.Flat (Y.fromSpecStalk y) := flat_fromSpecStalk Y y
   have : IsLocalHom ((CommRingCat.ofHom (e.symm : ↑(Y.presheaf.stalk y) →+* A)).hom) :=
     IsLocalHom.of_surjective _ e.symm.surjective
   have : IsIso (CommRingCat.ofHom (e.symm : ↑(Y.presheaf.stalk y) →+* A)) :=
     e.symm.toCommRingCatIso.isIso_hom
-  set I := Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)
-  set g : Spec (.of A) ⟶ Y :=
-    Spec.map (CommRingCat.ofHom (e.symm : ↑(Y.presheaf.stalk y) →+* A)) ≫ Y.fromSpecStalk y
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)
+  set g : AlgebraicGeometry.Spec (.of A) ⟶ Y :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (e.symm : ↑(Y.presheaf.stalk y) →+* A)) ≫ Y.fromSpecStalk y
     with hg
   have hcomap : I.comap g = maximalIdealSheaf A := by
-    rw [hg, Scheme.IdealSheafData.comap_comp, comap_fromSpecStalk_vanishingIdeal_singleton Y y hy,
+    rw [hg, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, comap_fromSpecStalk_vanishingIdeal_singleton Y y hy,
       comap_maximalIdealSheaf_specMap_ringEquiv]
   have hgy : g.base (closedPoint A) = y :=
-    (Scheme.Hom.comp_apply _ _ _).trans
+    (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).trans
       ((congrArg (fun t => (Y.fromSpecStalk y).base t)
-        AlgebraicGeometry.Spec_closedPoint).trans Scheme.fromSpecStalk_closedPoint)
+        AlgebraicGeometry.Spec_closedPoint).trans AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint)
   have hginj : Function.Injective g.base := g.isEmbedding.injective
-  have : Flat g := by rw [hg]; infer_instance
+  have : AlgebraicGeometry.Flat g := by rw [hg]; infer_instance
   rw [← hcomap]
   obtain ⟨k, hsq⟩ := exists_isPullback_blowUpToBase_comap g I
-  have : IsPreimmersion k :=
+  have : AlgebraicGeometry.IsPreimmersion k :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq inferInstance
-  have : Flat k := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq ‹Flat g›
+  have : AlgebraicGeometry.Flat k := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq ‹AlgebraicGeometry.Flat g›
   have hcomm : ∀ x, blowUpToBase I (k x) = g (blowUpToBase (I.comap g) x) := fun x => by
-    simpa [Scheme.Hom.comp_apply] using (congrArg (fun t => t.base x) hsq.w).symm
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using (congrArg (fun t => t.base x) hsq.w).symm
   have hover : ∀ x, blowUpToBase I (k x) = y ↔ blowUpToBase (I.comap g) x = closedPoint A :=
     fun x => by rw [hcomm, ← hgy]; exact hginj.eq_iff
   have hsurj : ∀ w, blowUpToBase I w = y → ∃ x, k x = w := fun w hw =>
-    (Scheme.exists_preimage_of_isPullback hsq (closedPoint A) w (hgy.trans hw.symm)).imp
+    (AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hsq (closedPoint A) w (hgy.trans hw.symm)).imp
       fun _ => And.right
   refine ⟨k, k.isEmbedding.injective, fun x => isIso_stalkMap_of_flat_isPreimmersion k x,
     hover, hsurj, ?_, hsq.w.symm⟩
@@ -116,3 +118,4 @@ theorem exists_hom_blowUp_maximalIdealSheaf_localization (A : Type u) [CommRing 
 end AlgebraicGeometry
 
 end
+end Stacks

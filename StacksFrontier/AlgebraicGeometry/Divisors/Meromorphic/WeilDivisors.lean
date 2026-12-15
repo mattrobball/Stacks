@@ -33,16 +33,18 @@ are locally finite.
 
 @[expose] public section
 
-open TopologicalSpace
+namespace Stacks
+open _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Over a locally Noetherian space, the images of the irreducible components of a closed
 subspace form a locally finite family. -/
 @[ega "I 7.3.3" "more general", ega "IV 2.3.6" "more general"]
 theorem locallyFinite_image_irreducibleComponents_of_isLocallyNoetherianSpace
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    (hY : IsLocallyNoetherianSpace Y) (f : X → Y) (hf : Topology.IsClosedEmbedding f) :
+    (hY : TopologicalSpace.IsLocallyNoetherianSpace Y) (f : X → Y) (hf : Topology.IsClosedEmbedding f) :
     LocallyFinite (fun C : irreducibleComponents X ↦ f '' (C : Set X)) := by
   intro y
   by_cases hy : y ∈ Set.range f
@@ -83,9 +85,10 @@ theorem locallyFinite_image_irreducibleComponents_of_isLocallyNoetherianSpace
 Noetherian scheme form a locally finite family in the ambient scheme. -/
 @[stacks 0BE1]
 theorem locallyFinite_irreducibleComponents_image
-    {X Z : Scheme} [IsLocallyNoetherian X] (i : Z ⟶ X) [IsClosedImmersion i] :
+    {X Z : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsLocallyNoetherian X] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] :
     LocallyFinite (fun C : irreducibleComponents Z ↦ i '' (C : Set Z)) :=
   locallyFinite_image_irreducibleComponents_of_isLocallyNoetherianSpace
     (isLocallyNoetherianSpace_of_isLocallyNoetherian X) _ i.isClosedEmbedding
 
 end AlgebraicGeometry
+end Stacks

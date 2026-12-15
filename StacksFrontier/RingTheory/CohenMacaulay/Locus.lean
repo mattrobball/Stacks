@@ -65,7 +65,7 @@ dimension theory over `k`, which is where the polynomial ring and the field ente
 
 namespace Stacks.CohenMacaulay.FlatLocus
 
-open IsLocalRing TopologicalSpace Algebra
+open _root_.IsLocalRing _root_.TopologicalSpace _root_.Algebra
 
 /-! ### The relative dimension over a field -/
 
@@ -73,11 +73,11 @@ open IsLocalRing TopologicalSpace Algebra
 relative dimension `dim_𝔮(S/k)` of Definition 00QD is the local dimension of `Spec S` at `𝔮`. -/
 private lemma relativeDimensionAt_eq_localKrullDim (k : Type*) {S : Type*} [Field k] [CommRing S]
     [Algebra k S] (𝔮 : Ideal S) [𝔮.IsPrime] :
-    Algebra.relativeDimensionAt k 𝔮 = localKrullDim (PrimeSpectrum S) ⟨𝔮, ‹_›⟩ := by
+    Algebra.relativeDimensionAt k 𝔮 = TopologicalSpace.localKrullDim (PrimeSpectrum S) ⟨𝔮, ‹_›⟩ := by
   have hset : PrimeSpectrum.comap (algebraMap k S) ⁻¹'
       {PrimeSpectrum.comap (algebraMap k S) (⟨𝔮, ‹_›⟩ : PrimeSpectrum S)} = Set.univ :=
     Set.eq_univ_iff_forall.mpr fun y ↦ Subsingleton.elim _ _
-  rw [Algebra.relativeDimensionAt, ← topologicalKrullDimAt_eq_localKrullDim]
+  rw [Algebra.relativeDimensionAt, ← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
   exact topologicalKrullDimAt_eq_of_homeomorph
     ((Homeomorph.setCongr hset).trans (Homeomorph.Set.univ (PrimeSpectrum S))) _
 
@@ -395,12 +395,12 @@ equality of the flat locus and the Cohen–Macaulay locus of relative dimension 
 `d = Nat.card σ`; the localization is an abstract `IsLocalization.AtPrime`; and the equality of
 subsets of `Spec S` is stated pointwise at `𝔮`, with the source's global quasi-finiteness of `φ`
 weakened to quasi-finiteness at `𝔮` (Definition 00PL). See the module docstring."]
-public theorem Module.Flat.atPrime_iff_isMaximalCohenMacaulay_and_relativeDimensionAt_eq
+public theorem _root_.Stacks.Module.Flat.atPrime_iff_isMaximalCohenMacaulay_and_relativeDimensionAt_eq
     {k S : Type*} [Field k] [CommRing S] [Algebra k S] [Algebra.FiniteType k S] {σ : Type*}
     [Finite σ] [Algebra (MvPolynomial σ k) S] [IsScalarTower k (MvPolynomial σ k) S]
     (𝔮 : Ideal S) [𝔮.IsPrime] [Algebra.QuasiFiniteAt (MvPolynomial σ k) 𝔮] (Sq : Type*)
     [CommRing Sq] [Algebra S Sq] [IsLocalization.AtPrime Sq 𝔮] [IsLocalRing Sq]
     [Algebra (MvPolynomial σ k) Sq] [IsScalarTower (MvPolynomial σ k) S Sq] :
     Module.Flat (MvPolynomial σ k) Sq ↔
-      Module.IsMaximalCohenMacaulay Sq Sq ∧ Algebra.relativeDimensionAt k 𝔮 = Nat.card σ :=
+      Stacks.Module.IsMaximalCohenMacaulay Sq Sq ∧ Stacks.Algebra.relativeDimensionAt k 𝔮 = Nat.card σ :=
     by apply Stacks.CohenMacaulay.FlatLocus.solution

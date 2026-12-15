@@ -69,25 +69,27 @@ spelling the statements below are read.
 * [The Stacks Project, Definition 37.59.2 (09UI)](https://stacks.math.columbia.edu/tag/09UI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.PseudoCoherence.FlatDescent
   (flat_of_mem_fppfPrecoverage isPseudoCoherentFrom_iff_forall_fppf)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- The base change of an fppf covering of `S` along `f : X ⟶ S` is an fppf covering of `X`. -/
-public theorem ofArrows_pullback_fst_mem_fppfPrecoverage {X S : Scheme.{u}} (f : X ⟶ S)
-    {ι : Type v} (Y : ι → Scheme.{u}) (g : ∀ i, Y i ⟶ S)
-    (hg : Presieve.ofArrows Y g ∈ Scheme.fppfPrecoverage S) :
-    Presieve.ofArrows (fun i => pullback f (g i)) (fun i => pullback.fst f (g i)) ∈
-      Scheme.fppfPrecoverage X :=
+public theorem ofArrows_pullback_fst_mem_fppfPrecoverage {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    {ι : Type v} (Y : ι → AlgebraicGeometry.Scheme.{u}) (g : ∀ i, Y i ⟶ S)
+    (hg : Presieve.ofArrows Y g ∈ AlgebraicGeometry.Scheme.fppfPrecoverage S) :
+    Presieve.ofArrows (fun i => Limits.pullback f (g i)) (fun i => pullback.fst f (g i)) ∈
+      AlgebraicGeometry.Scheme.fppfPrecoverage X :=
   Precoverage.mem_coverings_of_isPullback g hg f _ (fun i => pullback.snd f (g i))
     fun i => IsPullback.of_hasPullback f (g i)
 
@@ -99,17 +101,17 @@ of `E` to `X ×_S S i` is `m`-pseudo-coherent relative to `S i` for every `i`. -
 locally of finite type over a locally Noetherian base; no hypothesis on the cohomology \
 sheaves of E is used"]
 public theorem Scheme.Hom.isPseudoCoherentFrom_iff_forall_pullback_snd_of_pseudoCoherent
-    {X S : Scheme.{u}} (f : X ⟶ S) [PseudoCoherent f] {ι : Type v} (Y : ι → Scheme.{u})
-    (g : ∀ i, Y i ⟶ S) (hg : Presieve.ofArrows Y g ∈ Scheme.fppfPrecoverage S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [PseudoCoherent f] {ι : Type v} (Y : ι → AlgebraicGeometry.Scheme.{u})
+    (g : ∀ i, Y i ⟶ S) (hg : Presieve.ofArrows Y g ∈ AlgebraicGeometry.Scheme.fppfPrecoverage S)
     (E : DerivedCategory X.Modules) (m : ℤ) :
-    f.IsPseudoCoherentFrom E m ↔
-      ∀ i, (pullback.snd f (g i)).IsPseudoCoherentFrom
-        ((derivedPullback (pullback.fst f (g i)).toLRSHom.toShHom).obj E) m := by
+    (IsPseudoCoherentFrom f E m) ↔
+      ∀ i, (IsPseudoCoherentFrom (pullback.snd f (g i))
+        ((derivedPullback (pullback.fst f (g i)).toLRSHom.toShHom).obj E) m) := by
   refine (Scheme.Hom.isPseudoCoherentFrom_iff_of_pseudoCoherent f E m).trans
     ((isPseudoCoherentFrom_iff_forall_fppf _ _
       (ofArrows_pullback_fst_mem_fppfPrecoverage f Y g hg) E m).trans
       (forall_congr' fun i => ?_))
-  have : Flat (g i) := flat_of_mem_fppfPrecoverage Y g hg i
+  have : AlgebraicGeometry.Flat (g i) := flat_of_mem_fppfPrecoverage Y g hg i
   have : PseudoCoherent (pullback.snd f (g i)) := pseudoCoherent_pullback_snd f (g i)
   exact (Scheme.Hom.isPseudoCoherentFrom_iff_of_pseudoCoherent (pullback.snd f (g i)) _ m).symm
 
@@ -119,16 +121,17 @@ public theorem Scheme.Hom.isPseudoCoherentFrom_iff_forall_pullback_snd_of_pseudo
 the derived pullback of `E` to `X ×_S S i` is `m`-pseudo-coherent relative to `S i` for every
 `i`. -/
 public theorem Scheme.Hom.isPseudoCoherentFrom_iff_forall_pullback_snd_of_isLocallyNoetherian
-    {X S : Scheme.{u}} [IsLocallyNoetherian S] (f : X ⟶ S) [LocallyOfFiniteType f]
-    {ι : Type v} (Y : ι → Scheme.{u}) (g : ∀ i, Y i ⟶ S)
-    (hg : Presieve.ofArrows Y g ∈ Scheme.fppfPrecoverage S)
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S] (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
+    {ι : Type v} (Y : ι → AlgebraicGeometry.Scheme.{u}) (g : ∀ i, Y i ⟶ S)
+    (hg : Presieve.ofArrows Y g ∈ AlgebraicGeometry.Scheme.fppfPrecoverage S)
     (E : DerivedCategory X.Modules) (m : ℤ) :
-    f.IsPseudoCoherentFrom E m ↔
-      ∀ i, (pullback.snd f (g i)).IsPseudoCoherentFrom
-        ((derivedPullback (pullback.fst f (g i)).toLRSHom.toShHom).obj E) m :=
+    (IsPseudoCoherentFrom f E m) ↔
+      ∀ i, (IsPseudoCoherentFrom (pullback.snd f (g i))
+        ((derivedPullback (pullback.fst f (g i)).toLRSHom.toShHom).obj E) m) :=
   have : PseudoCoherent f := (pseudoCoherent_iff_locallyOfFiniteType f).mpr ‹_›
   Scheme.Hom.isPseudoCoherentFrom_iff_forall_pullback_snd_of_pseudoCoherent f Y g hg E m
 
 end AlgebraicGeometry
 
 end
+end Stacks

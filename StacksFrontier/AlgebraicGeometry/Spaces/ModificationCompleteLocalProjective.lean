@@ -40,13 +40,15 @@ of `Spec A` is projective over `A`.
 * [Stacks Project, Tag 0AYJ](https://stacks.math.columbia.edu/tag/0AYJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isAffine_toScheme_baseObject isLocallyNoetherian_toScheme_baseObject
 
@@ -58,14 +60,14 @@ be proper and `fY : Y ⟶ Spec A` separated and of finite type. Every compatible
 morphisms `g n` over `Spec A` between the adic fibres of `fX` and of `fY` is induced by a unique
 morphism `X ⟶ Y` over `Spec A`. -/
 theorem existsUnique_algebraization_adicFibre (A : Type u) [CommRing A] [IsNoetherianRing A]
-    (I : Ideal A) [IsAdicComplete I A] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of A)))
+    (I : Ideal A) [IsAdicComplete I A] (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of A)))
     (hSn : ∀ n, B.Contains (adicThickening A I n))
-    {X Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hS X) (hY : IsAlgebraicSpace B (Spec (.of A)) hS Y)
+    {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS X) (hY : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS Y)
     (fX : X ⟶ yoneda.obj (baseObject A B hS)) (fY : Y ⟶ yoneda.obj (baseObject A B hS))
-    (hproper : IsProper B (Spec (.of A)) hS fX)
-    (hseparated : IsSeparated B (Spec (.of A)) hS fY)
-    (hfinite : IsFiniteType B (Spec (.of A)) hS fY)
+    (hproper : IsProper B (AlgebraicGeometry.Spec (.of A)) hS fX)
+    (hseparated : IsSeparated B (AlgebraicGeometry.Spec (.of A)) hS fY)
+    (hfinite : IsFiniteType B (AlgebraicGeometry.Spec (.of A)) hS fY)
     (g : ∀ n, adicFibre A I B hS hSn fX n ⟶ adicFibre A I B hS hSn fY n)
     (g_over : ∀ n, g n ≫ pullback.snd fY (yoneda.map (adicThickeningMap A I B hS hSn n)) =
       pullback.snd fX (yoneda.map (adicThickeningMap A I B hS hSn n)))
@@ -87,33 +89,33 @@ space `Y` over `Spec A`. -/
 theorem exists_iso_isProjective_of_isProper_of_dimension_adicFibre_le_one
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     [IsAdicComplete (maximalIdeal A) A]
-    (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of A)))
-    {X : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B (Spec (.of A)) hS X)
-    (fX : X ⟶ yoneda.obj (baseObject A B hS)) (hproper : IsProper B (Spec (.of A)) hS fX)
-    (hdim : dimension B (Spec (.of A)) hS
+    (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS X)
+    (fX : X ⟶ yoneda.obj (baseObject A B hS)) (hproper : IsProper B (AlgebraicGeometry.Spec (.of A)) hS fX)
+    (hdim : dimension B (AlgebraicGeometry.Spec (.of A)) hS
       (adicFibre A (maximalIdeal A) B hS (contains_adicThickening A _ B hS) fX 0)
       (isAlgebraicSpace_adicFibre A _ B hS (contains_adicThickening A _ B hS) hX fX 0) ≤ 1) :
-    ∃ (Y : Scheme.{u}) (hY : B.Contains Y) (fY : Y ⟶ Spec (.of A)),
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (hY : B.Contains Y) (fY : Y ⟶ AlgebraicGeometry.Spec (.of A)),
       IsProjective fY ∧ IsProjectiveMorphism fY ∧
-      ∃ e : X ≅ yoneda.obj (siteObject B (Spec (.of A)) hS hY fY),
+      ∃ e : X ≅ yoneda.obj (siteObject B (AlgebraicGeometry.Spec (.of A)) hS hY fY),
         e.hom ≫ yoneda.map (siteObjectToBase A B hS hY fY) = fX := by
   set I := maximalIdeal A
   set hSn := contains_adicThickening A I B hS
-  have halg := fun {X Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} hX hY fX fY hp hs hf g
+  have halg := fun {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} hX hY fX fY hp hs hf g
     hgo hgc => existsUnique_algebraization_adicFibre (X := X) (Y := Y) A I B hS hSn hX hY fX fY
       hp hs hf g hgo hgc
-  have hy := isAlgebraicSpace_yoneda B (Spec (.of A)) hS
+  have hy := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hS
   have hbase := hy (baseObject A B hS)
   have hT := fun n => isAlgebraicSpace_adicFibre A I B hS hSn hX fX n
-  have hp0 : IsProper B (Spec (.of A)) hS
+  have hp0 : IsProper B (AlgebraicGeometry.Spec (.of A)) hS
       (pullback.snd fX (yoneda.map (adicThickeningMap A I B hS hSn 0))) := by
     rw [← pullbackSymmetry_hom_comp_fst]
-    have hP := isAlgebraicSpace_pullback B (Spec (.of A)) hS
+    have hP := isAlgebraicSpace_pullback B (AlgebraicGeometry.Spec (.of A)) hS
       (yoneda.map (adicThickeningMap A I B hS hSn 0)) fX (hy _) hX hbase
-    exact isProper_comp B (Spec (.of A)) hS (hT 0) hP (hy _) _ _
-      (isProper_of_isClosedImmersion B (Spec (.of A)) hS (hT 0) hP _
-        (isClosedImmersion_of_isIso B (Spec (.of A)) hS _))
-      (isProper_pullback_fst B (Spec (.of A)) hS hX hbase (hy _) fX _ hproper)
+    exact isProper_comp B (AlgebraicGeometry.Spec (.of A)) hS (hT 0) hP (hy _) _ _
+      (isProper_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS (hT 0) hP _
+        (isClosedImmersion_of_isIso B (AlgebraicGeometry.Spec (.of A)) hS _))
+      (isProper_pullback_fst B (AlgebraicGeometry.Spec (.of A)) hS hX hbase (hy _) fX _ hproper)
   obtain ⟨Y, hY, fY, hfY, hfY', k, hk, hkpb⟩ :=
     exists_isProjective_algebraization_of_dimension_le_one A B hS
       (fun n => adicFibre A I B hS hSn fX n) hT
@@ -121,9 +123,9 @@ theorem exists_iso_isProjective_of_isProper_of_dimension_adicFibre_le_one
       (fun n => adicFibreSucc A I B hS hSn fX n)
       (fun n => isPullback_adicFibreSucc A I B hS hSn fX n) hp0 hdim
   set fYs := yoneda.map (siteObjectToBase A B hS hY fY)
-  have hYs := hy (siteObject B (Spec (.of A)) hS hY fY)
-  have hfYsp : IsProper B (Spec (.of A)) hS fYs :=
-    isProper_yoneda_map B (Spec (.of A)) hS _ hfY.isProper
+  have hYs := hy (siteObject B (AlgebraicGeometry.Spec (.of A)) hS hY fY)
+  have hfYsp : IsProper B (AlgebraicGeometry.Spec (.of A)) hS fYs :=
+    isProper_yoneda_map B (AlgebraicGeometry.Spec (.of A)) hS _ hfY.isProper
   set g : ∀ n, adicFibre A I B hS hSn fX n ⟶ adicFibre A I B hS hSn fYs n :=
     fun n => (hkpb n).isoPullback.hom
   have hgs : ∀ n, g n ≫ pullback.snd fYs (yoneda.map (adicThickeningMap A I B hS hSn n)) =
@@ -149,9 +151,9 @@ theorem exists_iso_isProjective_of_isProper_of_dimension_adicFibre_le_one
     g hgs hgc
   obtain ⟨⟨ψ, hψ⟩, hψn, -⟩ := halg hYs hX fYs fX hfYsp hproper.isSeparated
     hproper.isFiniteType (fun n => inv (g n)) hgs' hgc'
-  have hid : ∀ {X : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
-      (hX : IsAlgebraicSpace B (Spec (.of A)) hS X) (fX : X ⟶ yoneda.obj (baseObject A B hS))
-      (hp : IsProper B (Spec (.of A)) hS fX) (φ : X ⟶ X) (hφ : φ ≫ fX = fX),
+  have hid : ∀ {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+      (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS X) (fX : X ⟶ yoneda.obj (baseObject A B hS))
+      (hp : IsProper B (AlgebraicGeometry.Spec (.of A)) hS fX) (φ : X ⟶ X) (hφ : φ ≫ fX = fX),
       (∀ n, adicFibreMap A I B hS hSn φ hφ n = 𝟙 _) → φ = 𝟙 X := by
     intro X hX fX hp φ hφ hn
     obtain ⟨_, _, huniq⟩ := halg hX hX fX fX hp hp.isSeparated hp.isFiniteType
@@ -176,16 +178,16 @@ algebraic space `Y` over `Spec A`. -/
 theorem exists_iso_isProjective_of_isIntegralModification
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsDomain A]
     [IsAdicComplete (maximalIdeal A) A] (hdim : ringKrullDim A = 2)
-    (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of A)))
-    {X : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hS X)
+    (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS X)
     (f : X ⟶ yoneda.obj (baseObject A B hS))
-    (hf : IsIntegralModification B (Spec (.of A)) hS hX
-      (isAlgebraicSpace_yoneda B (Spec (.of A)) hS _)
+    (hf : IsIntegralModification B (AlgebraicGeometry.Spec (.of A)) hS hX
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hS _)
       (isIntegralSpace_yoneda_baseTerminal A B hS) f) :
-    ∃ (Y : Scheme.{u}) (hY : B.Contains Y) (fY : Y ⟶ Spec (.of A)),
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (hY : B.Contains Y) (fY : Y ⟶ AlgebraicGeometry.Spec (.of A)),
       IsProjective fY ∧ IsProjectiveMorphism fY ∧
-      ∃ e : X ≅ yoneda.obj (siteObject B (Spec (.of A)) hS hY fY),
+      ∃ e : X ≅ yoneda.obj (siteObject B (AlgebraicGeometry.Spec (.of A)) hS hY fY),
         e.hom ≫ yoneda.map (siteObjectToBase A B hS hY fY) = f :=
   C1605.exists_iso_isProjective_of_isProper_of_dimension_adicFibre_le_one A B hS hX f
     (hf.isProper B _ hS)
@@ -194,3 +196,4 @@ theorem exists_iso_isProjective_of_isIntegralModification
 end AlgebraicGeometry.Space
 
 end
+end Stacks

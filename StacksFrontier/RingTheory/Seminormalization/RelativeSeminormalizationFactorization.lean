@@ -25,6 +25,6 @@ the defining properties of their maps are supplied where they are constructed.
 * [Stacks Project, Tag 0H3P](https://stacks.math.columbia.edu/tag/0H3P)
 -/
 
-add_to_stacks 0H3P "part (1)" AlgebraicGeometry.seminormalizationFactorization
+add_to_stacks 0H3P "part (1)" Stacks.AlgebraicGeometry.seminormalizationFactorization
 
-add_to_stacks 0H3P "part (2)" AlgebraicGeometry.weakNormalizationFactorization
+add_to_stacks 0H3P "part (2)" Stacks.AlgebraicGeometry.weakNormalizationFactorization

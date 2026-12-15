@@ -51,9 +51,10 @@ compactification `CategoryTheory.IsCofiltered.min`.
 * [Stacks Project, Tag 0G4N](https://stacks.math.columbia.edu/tag/0G4N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -128,3 +129,4 @@ end Compactification
 end CategoryTheory
 
 end
+end Stacks

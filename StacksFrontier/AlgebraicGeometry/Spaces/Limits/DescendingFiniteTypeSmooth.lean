@@ -62,15 +62,17 @@ the library identifies `X` and `Y` with the limits of their image systems, Stack
 * [Stacks Project, Tag 03ZE](https://stacks.math.columbia.edu/tag/03ZE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 03ZE for a cartesian square of algebraic spaces.** The base change of a smooth
 morphism of algebraic spaces over `S`, along an arbitrary morphism of algebraic spaces, is
@@ -92,7 +94,7 @@ theorem isSmooth_of_isPullback {W X Z Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 section Tail
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
   [IsDirectedOrder I]
 
 /-- **Stacks 0CN2 for a system indexed by a slice.** Let `(Y_j)` be an inverse system of
@@ -190,7 +192,7 @@ end Tail
 
 namespace GoodDiagram.SystemMorphism
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
   [IsDirectedOrder I] {D : NoetherianLimitSystem B S hS hZ I}
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {pX : X ⟶ D.limitCone.pt} {pY : Y ⟶ D.limitCone.pt}
 
@@ -262,3 +264,4 @@ end GoodDiagram.SystemMorphism
 end AlgebraicGeometry.Space
 
 end
+end Stacks

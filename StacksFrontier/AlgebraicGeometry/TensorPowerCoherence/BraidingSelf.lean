@@ -76,7 +76,7 @@ different class, whatever `open` is in force.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory Localization
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 open scoped TensorProduct
 universe v u w
 namespace Stacks.SheafOfModules.Invertible
@@ -230,7 +230,7 @@ Local surjectivity of that pairing and the unit-ideal criterion
 the invertible factor `(N ⊗ N)^#` leaves the braiding of `L` with itself. -/
 theorem tensorProductBraiding_self
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] :
+    [AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] :
     tensorProductBraiding O hO L L = Iso.refl _ := by
   obtain ⟨N, ⟨e⟩⟩ := (isInvertible_iff_exists_tensor_iso_unit O hO L).mp inferInstance
   let F := Stacks.SheafOfModules.TensorSheafification.sheafify O hO
@@ -307,7 +307,7 @@ spelling of the monoidal structure on sheaves of modules. This is the form the c
 constraint of Tag 01CU is consumed in. -/
 theorem braiding_self_hom_eq_id
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] :
+    [AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] :
     (β_ L L).hom = 𝟙 (L ⊗ L) := by
   rw [Stacks.SheafOfModules.braiding_hom_eq_tensorSheafBraiding O hO L L,
     show Stacks.SheafOfModules.tensorSheafBraiding O hO L L = tensorProductBraiding O hO L L from

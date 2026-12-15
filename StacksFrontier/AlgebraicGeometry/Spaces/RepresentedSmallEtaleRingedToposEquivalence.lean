@@ -79,26 +79,28 @@ that shape; both small étale ringed topoi have sections in `Type u`, so nothing
 * [Stacks Project, Tag 0GZU](https://stacks.math.columbia.edu/tag/0GZU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- Restriction of sheaves of sets along the equivalence of the two small étale sites of a
 chart.  This is the inverse image of the identification of the two topoi. -/
 noncomputable abbrev representedSmallEtaleRestriction :
-    Sheaf (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+    Sheaf (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property) (Type u) ⥤
       Sheaf (SmallEtale.topology B S hS (yoneda.obj U)) (Type u) :=
   (representedSmallEtaleEquivalence B S hS U).functor.sheafPushforwardContinuous
     (Type u) (SmallEtale.topology B S hS (yoneda.obj U))
-    (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
 
 /-- **Restriction along an equivalence of sites is an equivalence of sheaf topoi**, with no size
@@ -110,7 +112,7 @@ instance isEquivalence_representedSmallEtaleRestriction_typeU :
   inferInstanceAs
     (((representedSmallEtaleEquivalence B S hS U).sheafCongr
       (SmallEtale.topology B S hS (yoneda.obj U))
-      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property) (Type u)).inverse.IsEquivalence)
 
 /-- The identification of the two small étale topoi of a chart, as a morphism of topoi from the
@@ -120,8 +122,8 @@ of that restriction. -/
 noncomputable def representedSmallEtaleToposHom :
     MorphismOfTopoi
       (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).Topos
-      (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (RingedSite.toRingedTopos
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property)).Topos where
   inverseImage := representedSmallEtaleRestriction B S hS U
   pushforward := (representedSmallEtaleRestriction B S hS U).asEquivalence.inverse
@@ -153,14 +155,14 @@ structure sheaf is the space's by
 presheaves. -/
 noncomputable def representedCommRingInverseImageIso :
     (inverseImageCommRingFunctor (representedSmallEtaleToposHom B S hS U)).obj
-        (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+        (SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property) ≅
       structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) :=
   restrictionCommRingIso (SmallEtale.topology B S hS (yoneda.obj U))
-      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
       (representedSmallEtaleEquivalence B S hS U).functor
-      (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+      (SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property) ≪≫
     (representedCommRingStructureIso B S hS U).symm
 
@@ -170,8 +172,8 @@ comparison of the two structure sheaves of commutative rings as structure map. -
 noncomputable def representedSmallEtaleRingedToposHom :
     RingedToposHom
       (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
-      (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (RingedSite.toRingedTopos
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property)) where
   toToposHom := representedSmallEtaleToposHom B S hS U
   fSharp :=
@@ -206,11 +208,11 @@ theorem isLocallyRinged_representedSmallEtaleRingedToposHom :
 sites of a chart. -/
 noncomputable abbrev representedSmallEtaleRestrictionInverse :
     Sheaf (SmallEtale.topology B S hS (yoneda.obj U)) (Type u) ⥤
-      Sheaf (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      Sheaf (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property) (Type u) :=
   (representedSmallEtaleEquivalence B S hS U).inverse.sheafPushforwardContinuous
     (Type u)
-    (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (SmallEtale.topology B S hS (yoneda.obj U))
 
@@ -221,15 +223,15 @@ instance isEquivalence_representedSmallEtaleRestrictionInverse :
   inferInstanceAs
     (((representedSmallEtaleEquivalence B S hS U).sheafCongr
       (SmallEtale.topology B S hS (yoneda.obj U))
-      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property) (Type u)).functor.IsEquivalence)
 
 /-- The identification of the two small étale topoi of a chart, read from the topos of the
 underlying scheme to the topos of the algebraic space `yoneda.obj U`. -/
 noncomputable def representedSmallEtaleToposInverse :
     MorphismOfTopoi
-      (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (RingedSite.toRingedTopos
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property)).Topos
       (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).Topos where
   inverseImage := representedSmallEtaleRestrictionInverse B S hS U
@@ -259,10 +261,10 @@ the structure sheaf of the small étale site of the underlying scheme. -/
 noncomputable def representedCommRingInverseImageInverseIso :
     (inverseImageCommRingFunctor (representedSmallEtaleToposInverse B S hS U)).obj
         (structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)) ≅
-      _root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+      SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property :=
   restrictionCommRingIso
-      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
       (SmallEtale.topology B S hS (yoneda.obj U))
       (representedSmallEtaleEquivalence B S hS U).inverse
@@ -277,8 +279,8 @@ of the equivalence of sites and
 underlying presheaves. -/
 noncomputable def representedSmallEtaleRingedToposInverse :
     RingedToposHom
-      (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (RingedSite.toRingedTopos
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property))
       (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) where
   toToposHom := representedSmallEtaleToposInverse B S hS U
@@ -321,24 +323,24 @@ noncomputable def schemeOfRepresentedRingedToposHom
       (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
       (smallEtaleRingedTopos B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)) :
     RingedToposHom
-      (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (RingedSite.toRingedTopos
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property))
-      (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (RingedSite.toRingedTopos
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property)) :=
   RingedToposHom.comp
-    (X := _root_.AlgebraicGeometry.RingedSite.toRingedTopos
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (X := RingedSite.toRingedTopos
+      (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property))
     (Y := smallEtaleRingedTopos B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-    (Z := _root_.AlgebraicGeometry.RingedSite.toRingedTopos
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (Z := RingedSite.toRingedTopos
+      (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V) V.left.property))
     (representedSmallEtaleRingedToposHom B S hS V)
     (RingedToposHom.comp
-      (X := _root_.AlgebraicGeometry.RingedSite.toRingedTopos
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (X := RingedSite.toRingedTopos
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property))
       (Y := smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
       (Z := smallEtaleRingedTopos B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
@@ -357,17 +359,17 @@ theorem isLocallyRinged_schemeOfRepresentedRingedToposHom
     (hψ : ψ.IsLocallyRinged) :
     (schemeOfRepresentedRingedToposHom B S hS U V ψ).IsLocallyRinged :=
   RingedToposHom.isLocallyRinged_comp
-    (X := _root_.AlgebraicGeometry.RingedSite.toRingedTopos
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (X := RingedSite.toRingedTopos
+      (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property))
     (Y := smallEtaleRingedTopos B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-    (Z := _root_.AlgebraicGeometry.RingedSite.toRingedTopos
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (Z := RingedSite.toRingedTopos
+      (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V) V.left.property))
     _ _ (isLocallyRinged_representedSmallEtaleRingedToposHom B S hS V)
     (RingedToposHom.isLocallyRinged_comp
-      (X := _root_.AlgebraicGeometry.RingedSite.toRingedTopos
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (X := RingedSite.toRingedTopos
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property))
       (Y := smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
       (Z := smallEtaleRingedTopos B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
@@ -376,3 +378,4 @@ theorem isLocallyRinged_schemeOfRepresentedRingedToposHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -46,6 +46,7 @@ A presheaf of rings on `X` is a presheaf of commutative rings on the site of ope
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 noncomputable section
@@ -232,3 +233,5 @@ theorem inducedMap_comp {O₁ O₂ O₁' O₂' O₁'' O₂'' : PreRing X}
   rfl
 
 end SheafDifferentials
+end
+end Stacks

@@ -76,7 +76,7 @@ which is made `implicit_reducible` locally for the degree-zero comparisons in
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open CategoryTheory.Pretriangulated RingedSpaceModuleAdjunction
+open CategoryTheory.Pretriangulated _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -91,14 +91,14 @@ noncomputable local instance modulesHasDerivedCategory (X : RingedSpace.{u, u}) 
 /-- The inverse system of abelian groups obtained by evaluating an inverse system of modules on
 an open subset. -/
 public noncomputable abbrev sectionsSystem (X : RingedSpace.{u, u})
-    (F : Functor ℕᵒᵖ (SheafOfModules.{u} (structureSheafRing X))) (U : Opens X.carrier) :
-    Functor ℕᵒᵖ AddCommGrpCat.{u} :=
+    (F : CategoryTheory.Functor ℕᵒᵖ (SheafOfModules.{u} (structureSheafRing X))) (U : Opens X.carrier) :
+    CategoryTheory.Functor ℕᵒᵖ AddCommGrpCat.{u} :=
   F ⋙ SheafOfModules.toSheaf (structureSheafRing X) ⋙
     (sheafSections (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}).obj (op U)
 
 /-- The standard difference endomorphism `(aₙ) ↦ (aₙ - fₙ₊₁(aₙ₊₁))` of the product
 of a countable inverse system of abelian groups. Its cokernel is `R¹ lim`. -/
-public noncomputable def inverseLimitDifference (G : Functor ℕᵒᵖ AddCommGrpCat.{u}) :
+public noncomputable def inverseLimitDifference (G : CategoryTheory.Functor ℕᵒᵖ AddCommGrpCat.{u}) :
     (∏ᶜ fun n : ℕ => G.obj ⟨n⟩) ⟶ (∏ᶜ fun n : ℕ => G.obj ⟨n⟩) :=
   Pi.lift fun n : ℕ => Pi.π (fun n : ℕ => G.obj ⟨n⟩) n -
     Pi.π (fun n : ℕ => G.obj ⟨n⟩) (n + 1) ≫ G.map (homOfLE (Nat.le_succ n)).op
@@ -173,7 +173,7 @@ private def productInjectiveResolutionOfBasis (X : RingedSpace.{u, u})
   CategoryTheory.productInjectiveResolution M I fun q hq =>
     exact_of_sections_exact_on_basis X _ B hB fun U hU =>
       (HomologicalComplex.exactAt_iff_isZero_homology _ _).mpr
-        (isZero_homology_mapHomologicalComplex_productResolution
+        (CategoryTheory.isZero_homology_mapHomologicalComplex_productResolution
           (secF (structureSheafRing X) U) M I q (fun n => hcoh U hU n q hq))
 
 private lemma isZero_cohomology_product_of_isBasis (X : RingedSpace.{u, u})
@@ -183,7 +183,7 @@ private lemma isZero_cohomology_product_of_isBasis (X : RingedSpace.{u, u})
     (U : Opens X.carrier) (hU : U ∈ B) (p : ℕ) (hp : 0 < p) :
     IsZero (Hgroup (structureSheafRing X) U p (∏ᶜ M)) := by
   let I := fun n => InjectiveResolution.of (M n)
-  exact (isZero_homology_mapHomologicalComplex_productResolution
+  exact (CategoryTheory.isZero_homology_mapHomologicalComplex_productResolution
     (secF (structureSheafRing X) U) M I p
     (fun n => hcoh U hU n p hp)).of_iso
       ((productInjectiveResolutionOfBasis X M I B hB hcoh).isoRightDerivedObj
@@ -205,7 +205,7 @@ private def singleExtendIso (A : Type*) [Category A] [Abelian A] :
   simp only [Functor.comp_obj, CochainComplex.single₀_obj_zero,
     CochainComplex.single₀_map_f_zero, CochainComplex.single₀ObjXSelf, Iso.refl_hom,
     Category.id_comp]
-  exact (invHomCancel₁ _ _ _ _).trans (invHomCancel₂ _ _ _).symm
+  exact (CategoryTheory.invHomCancel₁ _ _ _ _).trans (CategoryTheory.invHomCancel₂ _ _ _).symm
 
 public lemma preservesProduct_single_of_isBasis (X : RingedSpace.{u, u})
     (M : ℕ → SheafOfModules.{u} (structureSheafRing X))
@@ -219,28 +219,28 @@ public lemma preservesProduct_single_of_isBasis (X : RingedSpace.{u, u})
   let T := E ⋙ DerivedCategory.Q
   let J := fun n => (I n).cocomplex
   let S := fun n => (CochainComplex.single₀ A).obj (M n)
-  have : PreservesLimitsOfShape (Discrete ℕ) E := preservesProducts_extend
+  have : PreservesLimitsOfShape (Discrete ℕ) E := CategoryTheory.preservesProducts_extend
   have : ∀ n, CochainComplex.IsKInjective ((E.obj ∘ J) n) := by
     intro n
     change CochainComplex.IsKInjective (I n).cochainComplex
     exact CochainComplex.isKInjective_of_injective _ 0
   have : PreservesLimit (Discrete.functor (E.obj ∘ J)) DerivedCategory.Q :=
-    preservesProduct_Q_of_isKInjective _
+    CategoryTheory.preservesProduct_Q_of_isKInjective _
   have : PreservesLimit (Discrete.functor J) T := by
     have : PreservesLimit (Discrete.functor J ⋙ E) DerivedCategory.Q :=
       preservesLimit_of_iso_diagram _ (Discrete.compNatIsoDiscrete J E).symm
     exact comp_preservesLimit _ _
-  have : IsIso (T.map (productResolutionMap M I)) := by
-    have : QuasiIso (productResolutionMap M I) :=
+  have : IsIso (T.map (CategoryTheory.productResolutionMap M I)) := by
+    have : QuasiIso (CategoryTheory.productResolutionMap M I) :=
       (productInjectiveResolutionOfBasis X M I B hB hcoh).quasiIso
     change IsIso (DerivedCategory.Q.map
-      (HomologicalComplex.extendMap (productResolutionMap M I) ComplexShape.embeddingUpNat))
+      (HomologicalComplex.extendMap (CategoryTheory.productResolutionMap M I) ComplexShape.embeddingUpNat))
     infer_instance
-  have hη : productResolutionMap M I =
+  have hη : CategoryTheory.productResolutionMap M I =
       piComparison (CochainComplex.single₀ A) M ≫ Limits.Pi.map (fun n => (I n).ι) := by
     apply Pi.hom_ext
     intro n
-    simp [productResolutionMap, piComparison_comp_π_assoc]
+    simp [CategoryTheory.productResolutionMap, piComparison_comp_π_assoc]
     rfl
   have : IsIso (T.map (Limits.Pi.map (fun n => (I n).ι))) := by
     have hi : IsIso (T.map (piComparison (CochainComplex.single₀ A) M) ≫
@@ -274,12 +274,12 @@ public lemma preservesProduct_single_of_isBasis (X : RingedSpace.{u, u})
 private lemma epi_sections_inverseLimitSequence_g (X : RingedSpace.{u, u})
     (F : ℕᵒᵖ ⥤ SheafOfModules.{u} (structureSheafRing X)) (U : Opens X.carrier)
     (h : Epi (inverseLimitDifference (sectionsSystem X F U))) :
-    Epi ((secF (structureSheafRing X) U).map (inverseLimitSequence F).g) := by
+    Epi ((secF (structureSheafRing X) U).map (CategoryTheory.inverseLimitSequence F).g) := by
   let G := secF (structureSheafRing X) U
-  have : Epi (inverseLimitSequence (F ⋙ G)).g := h
-  have : Epi (G.map (inverseLimitSequence F).g ≫
+  have : Epi (CategoryTheory.inverseLimitSequence (F ⋙ G)).g := h
+  have : Epi (G.map (CategoryTheory.inverseLimitSequence F).g ≫
       piComparison G (fun n : ℕ => F.obj ⟨n⟩)) := by
-    rw [map_inverseLimitSequence_g]
+    rw [CategoryTheory.map_inverseLimitSequence_g]
     change Epi (piComparison G _ ≫ inverseLimitDifference (sectionsSystem X F U))
     infer_instance
   exact (epi_comp_iff_of_isIso _
@@ -289,16 +289,16 @@ private lemma inverseLimitSequence_shortExact_of_isBasis (X : RingedSpace.{u, u}
     (F : ℕᵒᵖ ⥤ SheafOfModules.{u} (structureSheafRing X))
     (B : Set (Opens X.carrier)) (hB : Opens.IsBasis B)
     (h : ∀ U ∈ B, Epi (inverseLimitDifference (sectionsSystem X F U))) :
-    (inverseLimitSequence F).ShortExact where
-  exact := (inverseLimitSequence_exact_and_mono F).1
-  mono_f := (inverseLimitSequence_exact_and_mono F).2
+    (CategoryTheory.inverseLimitSequence F).ShortExact where
+  exact := (CategoryTheory.inverseLimitSequence_exact_and_mono F).1
+  mono_f := (CategoryTheory.inverseLimitSequence_exact_and_mono F).2
   epi_g := epi_of_sections_epi_on_basis X _ B hB fun U hU =>
     epi_sections_inverseLimitSequence_g X F U (h U hU)
 
 /-- The distinguished triangle for the limit in degree zero, shared by the two derived-limit
 statements below; `G` is the degree-zero embedding. -/
 private lemma exists_distTriang_single_limit_aux (X : RingedSpace.{u, u})
-    (F : Functor ℕᵒᵖ (SheafOfModules.{u} (structureSheafRing X)))
+    (F : CategoryTheory.Functor ℕᵒᵖ (SheafOfModules.{u} (structureSheafRing X)))
     (B : Set (Opens X.carrier)) (hB : Opens.IsBasis B)
     (hcoh : ∀ U ∈ B, ∀ n p : ℕ, 0 < p →
       IsZero (Hgroup (structureSheafRing X) U p (F.obj ⟨n⟩)))
@@ -321,13 +321,13 @@ private lemma exists_distTriang_single_limit_aux (X : RingedSpace.{u, u})
   have : HasProduct (fun n : ℕ => G.obj (M n)) :=
     hasLimit_of_iso (Discrete.compNatIsoDiscrete M G)
   refine ⟨inferInstance, ?_⟩
-  let S := inverseLimitSequence F
+  let S := CategoryTheory.inverseLimitSequence F
   have hS : S.ShortExact := inverseLimitSequence_shortExact_of_isBasis X F B hB hlimOne
   let e := PreservesProduct.iso G M
   let d := Pi.lift (fun n : ℕ => Pi.π (fun n : ℕ => G.obj (M n)) n -
     Pi.π (fun n : ℕ => G.obj (M n)) (n + 1) ≫
       G.map (F.map (homOfLE (Nat.le_succ n)).op))
-  have he : G.map S.g ≫ e.hom = e.hom ≫ d := map_inverseLimitSequence_g F G
+  have he : G.map S.g ≫ e.hom = e.hom ≫ d := CategoryTheory.map_inverseLimitSequence_g F G
   let Sf : limit F ⟶ ∏ᶜ M := S.f
   have hleg : ∀ n : ℕ,
       (G.map Sf ≫ piComparison G M) ≫ Pi.π (fun n : ℕ => G.obj (M n)) n =
@@ -339,26 +339,26 @@ private lemma exists_distTriang_single_limit_aux (X : RingedSpace.{u, u})
   refine ⟨G.map S.f ≫ e.hom, hleg, e.inv ≫ hS.singleδ, ?_⟩
   apply isomorphic_distinguished _ hS.singleTriangle_distinguished
   refine Triangle.isoMk _ _ (Iso.refl _) e.symm e.symm ?_ ?_ ?_
-  · exact homInvCancelId (G.map S.f) e
+  · exact CategoryTheory.homInvCancelId (G.map S.f) e
   · dsimp
     apply (cancel_mono e.hom).mp
-    exact (invHomCancel₃ d e).trans (((Category.assoc e.inv (G.map S.g) e.hom).trans
+    exact (CategoryTheory.invHomCancel₃ d e).trans (((Category.assoc e.inv (G.map S.g) e.hom).trans
       ((congrArg (fun m => e.inv ≫ m) he).trans (Iso.inv_hom_id_assoc e d))).symm)
-  · exact comp_map_id _ _
+  · exact CategoryTheory.comp_map_id _ _
 
 /-- If the terms of a countable inverse system of modules are acyclic on a basis and `R¹ lim`
 of their sections vanishes there, then the ordinary limit, placed in degree zero, is a derived
 inverse limit of the system. -/
 @[stacks 0BKS "derived limit"]
 public theorem isDerivedLimit_single_limit_of_isBasis (X : RingedSpace.{u, u})
-    (F : Functor ℕᵒᵖ (SheafOfModules.{u} (structureSheafRing X)))
+    (F : CategoryTheory.Functor ℕᵒᵖ (SheafOfModules.{u} (structureSheafRing X)))
     (B : Set (Opens X.carrier)) (hB : Opens.IsBasis B)
     (hcoh : ∀ U ∈ B, ∀ n p : ℕ, 0 < p →
       IsZero (Hgroup (structureSheafRing X) U p (F.obj ⟨n⟩)))
     (hlimOne : ∀ U ∈ B, Epi (inverseLimitDifference (sectionsSystem X F U))) :
     ∃ h : HasProduct (fun n : ℕ =>
         (F ⋙ DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj ⟨n⟩),
-      @IsDerivedLimit (DerivedCategory (SheafOfModules.{u} (structureSheafRing X))) _ _ _ _ _ _
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory (SheafOfModules.{u} (structureSheafRing X))) _ _ _ _ _ _
         (F ⋙ DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0) h
         ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj
           (limit F)) := by
@@ -375,7 +375,7 @@ triangle carries cannot be recovered from `isDerivedLimit_single_limit_of_isBasi
 that needs to know it — one identifying the projection of the Milnor sequence with the canonical
 comparison `H(lim Fₙ) ⟶ lim H(Fₙ)`, for instance — uses this form instead. -/
 public theorem exists_distTriang_single_limit_of_isBasis (X : RingedSpace.{u, u})
-    (F : Functor ℕᵒᵖ (SheafOfModules.{u} (structureSheafRing X)))
+    (F : CategoryTheory.Functor ℕᵒᵖ (SheafOfModules.{u} (structureSheafRing X)))
     (B : Set (Opens X.carrier)) (hB : Opens.IsBasis B)
     (hcoh : ∀ U ∈ B, ∀ n p : ℕ, 0 < p →
       IsZero (Hgroup (structureSheafRing X) U p (F.obj ⟨n⟩)))
@@ -416,7 +416,7 @@ and `CategoryTheory.isZero_rightDerived_kernel` are stated once, in
 cohomology on every member of the basis. -/
 @[stacks 0BKS "higher cohomology"]
 public theorem isZero_cohomology_limit_of_isBasis (X : RingedSpace.{u, u})
-    (F : Functor ℕᵒᵖ (SheafOfModules.{u} (structureSheafRing X)))
+    (F : CategoryTheory.Functor ℕᵒᵖ (SheafOfModules.{u} (structureSheafRing X)))
     (B : Set (Opens X.carrier)) (hB : Opens.IsBasis B)
     (hcoh : ∀ U ∈ B, ∀ n p : ℕ, 0 < p →
       IsZero (Hgroup (structureSheafRing X) U p (F.obj ⟨n⟩)))
@@ -424,7 +424,7 @@ public theorem isZero_cohomology_limit_of_isBasis (X : RingedSpace.{u, u})
     (U : Opens X.carrier) (hU : U ∈ B) (p : ℕ) (hp : 0 < p) :
     IsZero (Hgroup (structureSheafRing X) U p (limit F)) := by
   let : HasDerivedCategory AddCommGrpCat.{u} := HasDerivedCategory.standard _
-  let S := inverseLimitSequence F
+  let S := CategoryTheory.inverseLimitSequence F
   have hS : S.ShortExact := inverseLimitSequence_shortExact_of_isBasis X F B hB hlimOne
   have hprod : ∀ q : ℕ, 0 < q →
       IsZero (Hgroup (structureSheafRing X) U q (∏ᶜ fun n : ℕ => F.obj ⟨n⟩)) :=

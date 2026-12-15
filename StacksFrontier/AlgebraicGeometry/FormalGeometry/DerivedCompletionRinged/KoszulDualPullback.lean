@@ -110,10 +110,11 @@ and the one step that would need a rewrite under a functor is written as a compo
 * [Stacks Project, Tag 0A0G](https://stacks.math.columbia.edu/tag/0A0G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -133,8 +134,8 @@ variable {X Y : RingedSite.{u, u, u}}
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify Y.J CommRingCat.{u}] [HasWeakSheafify X.J CommRingCat.{u}]
   (f : RingedSite.Hom X Y) {r : ℕ}
-  (t : Fin r → Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
-  (g : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (t : Fin r → CategoryTheory.Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
+  (g : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (hg : PushGlobalSectionsCompatible f t g)
 
 include hg in
@@ -172,7 +173,7 @@ theorem pullbackKoszulPowerComplexIso_dualTrans (m : ℕ) :
       (pullbackKoszulPowerComplexIso f t g hg (m + 1)).hom ≫
         koszulDualComplexOnMap X g
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) m :=
-  AlternatingCech.mapComplexIso_trans_mapIso_map f.toRingedToposSiteHom.pullbackTopos
+  CategoryTheory.AlternatingCech.mapComplexIso_trans_mapIso_map f.toRingedToposSiteHom.pullbackTopos
     (koszulDualTransOn Y t (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) m)
     (pullbackKoszulPowerFunctorIso f t g hg (m + 1))
     (pullbackKoszulPowerFunctorIso f t g hg m)
@@ -320,8 +321,8 @@ variable {X Y : RingedSite.{u, u, u}}
       (ComplexShape.up ℤ)]
   [HasWeakSheafify Y.J CommRingCat.{u}] [HasWeakSheafify X.J CommRingCat.{u}]
   (f : RingedSite.Hom X Y) {r : ℕ}
-  (t : Fin r → Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
-  (g : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (t : Fin r → CategoryTheory.Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
+  (g : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (hg : PushGlobalSectionsCompatible f t g)
 
 include hg in
@@ -469,8 +470,8 @@ variable {X Y : RingedSite.{u, u, u}}
       (ComplexShape.up ℤ)]
   [HasWeakSheafify Y.J CommRingCat.{u}] [HasWeakSheafify X.J CommRingCat.{u}]
   (f : RingedSite.Hom X Y) {r : ℕ}
-  (t : Fin r → Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
-  (g : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (t : Fin r → CategoryTheory.Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
+  (g : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (hg : PushGlobalSectionsCompatible f t g)
 
 include hg in
@@ -536,8 +537,8 @@ variable {X Y : RingedSite.{u, u, u}}
       (ComplexShape.up ℤ)]
   [HasWeakSheafify Y.J CommRingCat.{u}] [HasWeakSheafify X.J CommRingCat.{u}]
   (f : RingedSite.Hom X Y) {r : ℕ}
-  (t : Fin r → Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
-  (g : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (t : Fin r → CategoryTheory.Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
+  (g : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (hg : PushGlobalSectionsCompatible f t g)
 
 omit [HasWeakSheafify Y.J CommRingCat.{u}] [HasWeakSheafify X.J CommRingCat.{u}] in
@@ -641,3 +642,4 @@ end ProjectionFormula
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

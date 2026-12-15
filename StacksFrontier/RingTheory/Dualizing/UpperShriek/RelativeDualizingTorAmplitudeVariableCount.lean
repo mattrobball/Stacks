@@ -62,9 +62,10 @@ their hypotheses in.
 * [Stacks Project, Tag 0E9Q](https://stacks.math.columbia.edu/tag/0E9Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -205,3 +206,4 @@ end PolynomialPresentation
 end Dualizing
 
 end
+end Stacks

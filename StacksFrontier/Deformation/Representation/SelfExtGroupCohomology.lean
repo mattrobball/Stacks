@@ -32,9 +32,10 @@ stated over.
 * [Stacks Project, Tag 0DVT](https://stacks.math.columbia.edu/tag/0DVT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] HasExt.standard
@@ -89,3 +90,4 @@ def selfExtEquivGroupCohomologyOne (V : Type w) [AddCommGroup V] [Module k V]
 end Deformation
 
 end
+end Stacks

@@ -63,7 +63,7 @@ definition of the `VAdd ℕ ℤ` instance that the graded action of an `ℕ`-gra
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf
   associatedModuleSheafSectionsEquiv)
 open Stacks.GradedModule (shiftedGrading)
 open scoped Stacks.GradedLocalization

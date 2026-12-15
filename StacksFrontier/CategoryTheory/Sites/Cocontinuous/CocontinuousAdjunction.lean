@@ -19,6 +19,7 @@ Tags covered: 00XO.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
@@ -73,3 +74,4 @@ theorem main_left_exact :
       ((Functor.whiskeringLeft Cᵒᵖ Dᵒᵖ (Type u)).obj u.op ⋙ presheafToSheaf J (Type u)) :=
     comp_preservesFiniteLimits _ _
   exact comp_preservesFiniteLimits _ _
+end Stacks

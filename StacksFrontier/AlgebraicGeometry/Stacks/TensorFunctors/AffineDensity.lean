@@ -24,14 +24,16 @@ is bijective on the sections over every affine object is an isomorphism.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u v w m
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} (hp : p.IsFiberedInGroupoids)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- The sieve of arrows out of affine objects into an object of the fibred site is covering. -/
@@ -77,3 +79,4 @@ theorem isIso_of_bijective_affine {M N : SheafOfModules.{m} R} (f : M ⟶ N)
   exact Stacks.SheafOfModules.isIso_of_isLocallyBijective f
 
 end AlgebraicGeometry.FibredSite
+end Stacks

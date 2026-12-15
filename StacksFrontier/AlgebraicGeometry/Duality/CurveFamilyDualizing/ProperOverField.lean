@@ -76,11 +76,11 @@ that model occurs, so that instance search cannot silently pick the other model.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry StrictlyPerfect
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -94,10 +94,10 @@ omit [IsProper v] in
 /-- **A scheme syntomic over a field is Gorenstein.** A syntomic morphism is a local complete
 intersection morphism, and `Spec k` is regular, hence Gorenstein, so its source is Gorenstein
 ([Stacks, Tag 0C15]). -/
-theorem isGorenstein_of_syntomic_overField (hs : Syntomic v) : AlgebraicGeometry.IsGorenstein V :=
-  isGorenstein_of_isLocalCompleteIntersectionMorphism v
-    ((syntomic_iff_flat_and_isLocalCompleteIntersectionMorphism v).mp hs).2
-    (isGorenstein_of_isRegular _ fun _ => ⟨⟨⊤, isAffineOpen_top _⟩, trivial,
+theorem isGorenstein_of_syntomic_overField (hs : AlgebraicGeometry.Syntomic v) : AlgebraicGeometry.IsGorenstein V :=
+  AlgebraicGeometry.isGorenstein_of_isLocalCompleteIntersectionMorphism v
+    ((AlgebraicGeometry.syntomic_iff_flat_and_isLocalCompleteIntersectionMorphism v).mp hs).2
+    (AlgebraicGeometry.isGorenstein_of_isRegular _ fun _ => ⟨⟨⊤, isAffineOpen_top _⟩, trivial,
       IsRegularRing.of_ringEquiv
         (Scheme.ΓSpecIso (CommRingCat.of k)).symm.commRingCatIsoToRingEquiv⟩)
 
@@ -106,7 +106,7 @@ omit [IsProper v] in
 syntomic of relative dimension one, then `V` has local dimension one at every point: `Spec k` has
 a single point, so the fibre through any point is homeomorphic to `V` itself. -/
 theorem topologicalKrullDimAt_eq_one_of_syntomicOfRelativeDimension
-    (hv : SyntomicOfRelativeDimension 1 v) (x : V) : topologicalKrullDimAt V x = 1 := by
+    (hv : AlgebraicGeometry.SyntomicOfRelativeDimension 1 v) (x : V) : topologicalKrullDimAt V x = 1 := by
   have : Subsingleton (Spec (CommRingCat.of k)) := inferInstanceAs (Subsingleton (PrimeSpectrum k))
   have hpre : v ⁻¹' {v x} = Set.univ := Set.eq_univ_of_forall fun y => Subsingleton.elim (v y) (v x)
   let e : v.fiber (v x) ≃ₜ V :=
@@ -121,12 +121,12 @@ it is Gorenstein, equidimensional, and of dimension one — the hypotheses of
 follows from the constancy of the local dimension (`equidimensional_of_topologicalKrullDimAt_eq`)
 and the dimension is the supremum of the local dimensions ([Stacks, Tag 0B7I]). -/
 theorem isGorenstein_equidimensional_dim_one_of_syntomicOfRelativeDimension
-    (hv : SyntomicOfRelativeDimension 1 v) [Nonempty V] :
+    (hv : AlgebraicGeometry.SyntomicOfRelativeDimension 1 v) [Nonempty V] :
     AlgebraicGeometry.IsGorenstein V ∧ TopologicalSpace.Equidimensional V ∧
       topologicalKrullDim V = 1 := by
   have h := topologicalKrullDimAt_eq_one_of_syntomicOfRelativeDimension v hv
   refine ⟨isGorenstein_of_syntomic_overField v hv.1,
-    equidimensional_of_topologicalKrullDimAt_eq k V v (d := 1)
+    AlgebraicGeometry.equidimensional_of_topologicalKrullDimAt_eq k V v (d := 1)
       fun x => (h x).trans Nat.cast_one.symm, ?_⟩
   rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   simp_rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim, h]
@@ -147,7 +147,7 @@ theorem isZero_homology_dualizingComplexOverField_of_isGorenstein
       (dualizingComplexOverField v).obj) := by
   have : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian v
   have hK := isDualizingComplex_dualizingComplexOverField_of_topologicalKrullDim_le_one v hdim.le
-  refine isZero_of_forall_modulesStalk _ fun x => ?_
+  refine AlgebraicGeometry.isZero_of_forall_modulesStalk _ fun x => ?_
   obtain ⟨n, hz, -⟩ :=
     exists_stalk_homology_concentrated_free_of_isGorensteinLocalRing hK x
       (hG.isGorensteinLocalRing x)
@@ -171,23 +171,23 @@ up to unique isomorphism ([Stacks, Tag 0E2W]); this is
 `AlgebraicGeometry.Scheme.Hom.existsUnique_relativeDualizingComplex_iso_baseChange` for the
 identity square. -/
 theorem nonempty_iso_relativeDualizingComplex_of_isRelativeDualizingComplex
-    {D : v.DiagonalOpen}
+    {D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen v)}
     {K : @DerivedCategory (OXMod.{u, u} V.toRingedSpace) _ _ (HasDerivedCategory.standard _)}
     {ξ : D.diagonalObject ⟶ D.derivedPullbackProj K}
-    (hK : @Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
+    (hK : @AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
       (HasDerivedCategory.standard _) (fun _ => HasDerivedCategory.standard _) _ _
-      (@RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
+      (@AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
         (fun _ => HasDerivedCategory.standard _)) D K ξ) :
     haveI : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace v
     haveI : QuasiSeparatedSpace V := quasiSeparatedSpace_of_quasiSeparated v
     Nonempty (K ≅ (StandardModel.relativeDualizingComplex v).obj) := by
   have : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace v
   have : QuasiSeparatedSpace V := quasiSeparatedSpace_of_quasiSeparated v
-  obtain ⟨φ, -, -⟩ := Scheme.Hom.existsUnique_relativeDualizingComplex_iso_baseChange v hK
-    (Scheme.Hom.isPullback_id v) D (𝟙 D.W)
-    (by rw [Scheme.Hom.pullbackMapOfIsPullback_isPullback_id, Category.id_comp, Category.comp_id])
-  exact ⟨((Scheme.Hom.DiagonalOpen.derivedPullbackIdIso V).app K).symm ≪≫ φ.symm⟩
+  obtain ⟨φ, -, -⟩ := AlgebraicGeometry.Scheme.Hom.existsUnique_relativeDualizingComplex_iso_baseChange v hK
+    (AlgebraicGeometry.Scheme.Hom.isPullback_id v) D (𝟙 D.W)
+    (by rw [AlgebraicGeometry.Scheme.Hom.pullbackMapOfIsPullback_isPullback_id, Category.id_comp, Category.comp_id])
+  exact ⟨((AlgebraicGeometry.Scheme.Hom.DiagonalOpen.derivedPullbackIdIso V).app K).symm ≪≫ φ.symm⟩
 
 /-- **The cohomology sheaves of a relative dualizing complex over a field are those of
 `ω_V^•`.** For `(K, ξ)` a relative dualizing complex for `v : V ⟶ Spec k` proper, relative to
@@ -195,17 +195,17 @@ any diagonal open, and every `j`, the `j`-th cohomology sheaf of `K` (at the sta
 isomorphic to the `j`-th cohomology sheaf of the dualizing complex `ω_V^• = v^×(𝒪_{Spec k})` of
 [Stacks, Tag 0BS2] (at the locally small model). -/
 theorem nonempty_homology_iso_dualizingComplexOverField_of_isRelativeDualizingComplex
-    {D : v.DiagonalOpen}
+    {D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen v)}
     {K : @DerivedCategory (OXMod.{u, u} V.toRingedSpace) _ _ (HasDerivedCategory.standard _)}
     {ξ : D.diagonalObject ⟶ D.derivedPullbackProj K}
-    (hK : @Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
+    (hK : @AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
       (HasDerivedCategory.standard _) (fun _ => HasDerivedCategory.standard _) _ _
-      (@RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
+      (@AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
         (fun _ => HasDerivedCategory.standard _)) D K ξ) (j : ℤ) :
     Nonempty ((@DerivedCategory.homologyFunctor (OXMod.{u, u} V.toRingedSpace) _ _
       (HasDerivedCategory.standard _) j).obj K ≅
-      (@DerivedCategory.homologyFunctor V.Modules _ _ (Scheme.Modules.hasDerivedCategory V) j).obj
+      (@DerivedCategory.homologyFunctor V.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory V) j).obj
         (dualizingComplexOverField v).obj) := by
   have : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace v
   have : QuasiSeparatedSpace V := quasiSeparatedSpace_of_quasiSeparated v
@@ -213,9 +213,9 @@ theorem nonempty_homology_iso_dualizingComplexOverField_of_isRelativeDualizingCo
   exact ⟨(@DerivedCategory.homologyFunctor (OXMod.{u, u} V.toRingedSpace) _ _
       (HasDerivedCategory.standard _) j).mapIso e ≪≫
     ((StacksDraft.DerivedModel.modelHomologyFunctorIso (HasDerivedCategory.standard V.Modules)
-      (Scheme.Modules.hasDerivedCategory V) j).app
+      (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory V) j).app
         (StandardModel.relativeDualizingComplex v).obj).symm ≪≫
-    (@DerivedCategory.homologyFunctor V.Modules _ _ (Scheme.Modules.hasDerivedCategory V) j).mapIso
+    (@DerivedCategory.homologyFunctor V.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory V) j).mapIso
       ((ObjectProperty.ι _).mapIso (StandardModel.relativeDualizingComplexModelIso v))⟩
 
 /-- **`H^{-1}` of a relative dualizing complex over a field is the dualizing sheaf.** For
@@ -223,13 +223,13 @@ theorem nonempty_homology_iso_dualizingComplexOverField_of_isRelativeDualizingCo
 to any diagonal open, `H^{-1}(K) ≅ ω_V`, the dualizing sheaf
 `Stacks.Duality.dualizingSheafOverField` of [Stacks, Tag 0BS2]. -/
 theorem nonempty_homology_neg_one_iso_dualizingSheafOverField_of_isRelativeDualizingComplex
-    {D : v.DiagonalOpen}
+    {D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen v)}
     {K : @DerivedCategory (OXMod.{u, u} V.toRingedSpace) _ _ (HasDerivedCategory.standard _)}
     {ξ : D.diagonalObject ⟶ D.derivedPullbackProj K}
-    (hK : @Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
+    (hK : @AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
       (HasDerivedCategory.standard _) (fun _ => HasDerivedCategory.standard _) _ _
-      (@RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
+      (@AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
         (fun _ => HasDerivedCategory.standard _)) D K ξ) :
     Nonempty ((@DerivedCategory.homologyFunctor (OXMod.{u, u} V.toRingedSpace) _ _
       (HasDerivedCategory.standard _) (-1)).obj K ≅
@@ -241,13 +241,13 @@ theorem nonempty_homology_neg_one_iso_dualizingSheafOverField_of_isRelativeDuali
 diagonal open, with `V` Gorenstein, equidimensional and of dimension one, `H^j(K) = 0` for
 `j ≠ -1`. -/
 theorem isZero_homology_of_isRelativeDualizingComplex_of_isGorenstein
-    {D : v.DiagonalOpen}
+    {D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen v)}
     {K : @DerivedCategory (OXMod.{u, u} V.toRingedSpace) _ _ (HasDerivedCategory.standard _)}
     {ξ : D.diagonalObject ⟶ D.derivedPullbackProj K}
-    (hK : @Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
+    (hK : @AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
       (HasDerivedCategory.standard _) (fun _ => HasDerivedCategory.standard _) _ _
-      (@RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
+      (@AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
         (fun _ => HasDerivedCategory.standard _)) D K ξ)
     (hG : AlgebraicGeometry.IsGorenstein V) (hequi : TopologicalSpace.Equidimensional V)
     (hdim : topologicalKrullDim V = 1) {j : ℤ} (hj : j ≠ -1) :
@@ -261,13 +261,13 @@ relative dualizing complex for `v : V ⟶ Spec k` proper, relative to any diagon
 Gorenstein, equidimensional and of dimension one, `K` is the dualizing sheaf `ω_V` placed in
 degree `-1`: its cohomology is concentrated in that degree, where it is `ω_V`. -/
 theorem nonempty_iso_singleFunctor_dualizingSheafOverField_of_isGorenstein
-    {D : v.DiagonalOpen}
+    {D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen v)}
     {K : @DerivedCategory (OXMod.{u, u} V.toRingedSpace) _ _ (HasDerivedCategory.standard _)}
     {ξ : D.diagonalObject ⟶ D.derivedPullbackProj K}
-    (hK : @Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
+    (hK : @AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
       (HasDerivedCategory.standard _) (fun _ => HasDerivedCategory.standard _) _ _
-      (@RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
+      (@AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
         (fun _ => HasDerivedCategory.standard _)) D K ξ)
     (hG : AlgebraicGeometry.IsGorenstein V) (hequi : TopologicalSpace.Equidimensional V)
     (hdim : topologicalKrullDim V = 1) :
@@ -292,15 +292,15 @@ degree `-1`.** For `v : V ⟶ Spec k` proper and syntomic of relative dimension 
 nonempty, and `(K, ξ)` a relative dualizing complex for `v` relative to any diagonal open,
 `H^j(K) = 0` for `j ≠ -1`. -/
 theorem isZero_homology_of_isRelativeDualizingComplex_of_syntomicOfRelativeDimension
-    {D : v.DiagonalOpen}
+    {D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen v)}
     {K : @DerivedCategory (OXMod.{u, u} V.toRingedSpace) _ _ (HasDerivedCategory.standard _)}
     {ξ : D.diagonalObject ⟶ D.derivedPullbackProj K}
-    (hK : @Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
+    (hK : @AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
       (HasDerivedCategory.standard _) (fun _ => HasDerivedCategory.standard _) _ _
-      (@RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
+      (@AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
         (fun _ => HasDerivedCategory.standard _)) D K ξ)
-    (hv : SyntomicOfRelativeDimension 1 v) [Nonempty V] {j : ℤ} (hj : j ≠ -1) :
+    (hv : AlgebraicGeometry.SyntomicOfRelativeDimension 1 v) [Nonempty V] {j : ℤ} (hj : j ≠ -1) :
     IsZero ((@DerivedCategory.homologyFunctor (OXMod.{u, u} V.toRingedSpace) _ _
       (HasDerivedCategory.standard _) j).obj K) :=
   have h := isGorenstein_equidimensional_dim_one_of_syntomicOfRelativeDimension v hv
@@ -310,15 +310,15 @@ theorem isZero_homology_of_isRelativeDualizingComplex_of_syntomicOfRelativeDimen
 `v : V ⟶ Spec k` proper and syntomic of relative dimension one with `V` nonempty, every relative
 dualizing complex `(K, ξ)` for `v`, relative to any diagonal open, is isomorphic to `ω_V[1]`. -/
 theorem nonempty_iso_singleFunctor_dualizingSheafOverField_of_syntomicOfRelativeDimension
-    {D : v.DiagonalOpen}
+    {D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen v)}
     {K : @DerivedCategory (OXMod.{u, u} V.toRingedSpace) _ _ (HasDerivedCategory.standard _)}
     {ξ : D.diagonalObject ⟶ D.derivedPullbackProj K}
-    (hK : @Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
+    (hK : @AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
       (HasDerivedCategory.standard _) (fun _ => HasDerivedCategory.standard _) _ _
-      (@RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
+      (@AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
         (fun _ => HasDerivedCategory.standard _)) D K ξ)
-    (hv : SyntomicOfRelativeDimension 1 v) [Nonempty V] :
+    (hv : AlgebraicGeometry.SyntomicOfRelativeDimension 1 v) [Nonempty V] :
     Nonempty (K ≅ (@DerivedCategory.singleFunctor (OXMod.{u, u} V.toRingedSpace) _ _
       (HasDerivedCategory.standard _) (-1)).obj (dualizingSheafOverField v)) :=
   have h := isGorenstein_equidimensional_dim_one_of_syntomicOfRelativeDimension v hv
@@ -328,15 +328,15 @@ theorem nonempty_iso_singleFunctor_dualizingSheafOverField_of_syntomicOfRelative
 only in degree `-1`.** The case of `AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne` of
 `isZero_homology_of_isRelativeDualizingComplex_of_syntomicOfRelativeDimension`. -/
 theorem isZero_homology_of_isRelativeDualizingComplex_of_isAtWorstNodalOfRelativeDimensionOne
-    {D : v.DiagonalOpen}
+    {D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen v)}
     {K : @DerivedCategory (OXMod.{u, u} V.toRingedSpace) _ _ (HasDerivedCategory.standard _)}
     {ξ : D.diagonalObject ⟶ D.derivedPullbackProj K}
-    (hK : @Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
+    (hK : @AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
       (HasDerivedCategory.standard _) (fun _ => HasDerivedCategory.standard _) _ _
-      (@RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
+      (@AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
         (fun _ => HasDerivedCategory.standard _)) D K ξ)
-    (hv : IsAtWorstNodalOfRelativeDimensionOne v) [Nonempty V] {j : ℤ} (hj : j ≠ -1) :
+    (hv : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne v) [Nonempty V] {j : ℤ} (hj : j ≠ -1) :
     IsZero ((@DerivedCategory.homologyFunctor (OXMod.{u, u} V.toRingedSpace) _ _
       (HasDerivedCategory.standard _) j).obj K) :=
   isZero_homology_of_isRelativeDualizingComplex_of_syntomicOfRelativeDimension v hK
@@ -346,15 +346,15 @@ theorem isZero_homology_of_isRelativeDualizingComplex_of_isAtWorstNodalOfRelativ
 The case of `AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne` of
 `nonempty_iso_singleFunctor_dualizingSheafOverField_of_syntomicOfRelativeDimension`. -/
 theorem nonempty_iso_singleFunctor_dualizingSheafOverField_of_isAtWorstNodalOfRelativeDimensionOne
-    {D : v.DiagonalOpen}
+    {D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen v)}
     {K : @DerivedCategory (OXMod.{u, u} V.toRingedSpace) _ _ (HasDerivedCategory.standard _)}
     {ξ : D.diagonalObject ⟶ D.derivedPullbackProj K}
-    (hK : @Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
+    (hK : @AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex V (Spec (CommRingCat.of k)) v
       (HasDerivedCategory.standard _) (fun _ => HasDerivedCategory.standard _) _ _
-      (@RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
+      (@AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (AlgebraicGeometry.RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace v.base)
         (fun _ => HasDerivedCategory.standard _)) D K ξ)
-    (hv : IsAtWorstNodalOfRelativeDimensionOne v) [Nonempty V] :
+    (hv : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne v) [Nonempty V] :
     Nonempty (K ≅ (@DerivedCategory.singleFunctor (OXMod.{u, u} V.toRingedSpace) _ _
       (HasDerivedCategory.standard _) (-1)).obj (dualizingSheafOverField v)) :=
   nonempty_iso_singleFunctor_dualizingSheafOverField_of_syntomicOfRelativeDimension v hK

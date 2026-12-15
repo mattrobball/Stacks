@@ -200,9 +200,10 @@ condition on the families whose members have affine source; both are instances o
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u v w
 
@@ -210,7 +211,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-! ### Testing the fppf sheaf condition on the coverings that lie over an fppf covering -/
 
@@ -264,7 +265,7 @@ include hp in
 topology.** -/
 theorem generates_flatLfpPrecoverage :
     (flatLfpPrecoverage B S hS p).Generates (associatedTopology B S hS p B.topology) :=
-  Precoverage.generates_of_refines _ _ (fun _ _ hR => hR.1)
+  CategoryTheory.Precoverage.generates_of_refines _ _ (fun _ _ hR => hR.1)
     fun {_} T hT => exists_flatLfp_le B S hS p hp T hT
 
 variable {A : Type*} [Category* A]
@@ -390,3 +391,4 @@ theorem isSheafForLiftedFppfFamily_of_imp
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

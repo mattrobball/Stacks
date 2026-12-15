@@ -74,9 +74,9 @@ rings of one universe, whereas here the rings live in `uR` and `uA` with modules
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
-open CochainComplex.DerivedTensor
-open CochainComplex.DerivedExtensionScalars
+open CategoryTheory CategoryTheory.Functor _root_.Stacks.StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -287,7 +287,7 @@ theorem derivedHomChangeOfRingsModelIso_hom_scalarLift
           ((ModuleCat.restrictScalars.{max uR uA uM} f').mapDerivedCategoryFactors.app J ≪≫
             @asIso _ _ _ _ (DerivedCategory.Q.map q)
               ((DerivedCategory.isIso_Q_map_iff_quasiIso _ q).2 inferInstance))).hom ≫
-        inv (DerivedCategory.Q.map (homComplexChangeOfRingsMap f' K₀ J I q)) ≫
+        CategoryTheory.inv (DerivedCategory.Q.map (homComplexChangeOfRingsMap f' K₀ J I q)) ≫
           ((ModuleCat.restrictScalars.{max uR uA uM} f').mapDerivedCategoryFactors.app
               (CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
                 ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM,

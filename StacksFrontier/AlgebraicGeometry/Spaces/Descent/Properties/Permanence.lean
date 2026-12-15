@@ -39,22 +39,24 @@ permanence statement then gives the property of the morphism of schemes underlyi
 * [Stacks Project, Tag 0AHD](https://stacks.math.columbia.edu/tag/0AHD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A property of morphisms of schemes which passes from a composite `g ≫ r` with `g`
 surjective to `r` passes, in the chart sense of Stacks 03MJ, from a composite `f ≫ q` of
 morphisms of algebraic spaces with `f` surjective to `q`. -/
 theorem holdsOnEveryEtaleChart_of_comp_surjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u})
-    (scheme_case : ∀ {A C D : Scheme.{u}} (g : A ⟶ C) (r : C ⟶ D),
-      Surjective g → P g → P (g ≫ r) → P r)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (scheme_case : ∀ {A C D : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ C) (r : C ⟶ D),
+      AlgebraicGeometry.Surjective g → P g → P (g ≫ r) → P r)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
@@ -90,13 +92,13 @@ theorem holdsOnEveryEtaleChart_of_comp_surjective
     (surjective_iff_surjective_pointsMap B S hS Po.obj Po.property W c).mp hcSurj
   let δ : W ⟶ U := yoneda.preimage (c ≫ sndP.hom)
   have hδ : yoneda.map δ = c ≫ sndP.hom := yoneda.map_preimage _
-  have hδSurj : Surjective (T.map δ) := by
-    refine (presheaf_yoneda_map_iff B S hS (P := @Surjective.{u}) inferInstance δ).mp ?_
+  have hδSurj : AlgebraicGeometry.Surjective (T.map δ) := by
+    refine (presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Surjective.{u}) inferInstance δ).mp ?_
     refine (surjective_iff_surjective_pointsMap B S hS (yoneda.obj U) hU W (yoneda.map δ)).mpr ?_
     rw [hδ]
     exact isSurjective_comp B S hS hcPoints hprojSurj
   have hdEtalePres : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf (c ≫ fstP.hom) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf (c ≫ fstP.hom) :=
     (isEtale_iff_presheaf_of_yoneda B S hS (c ≫ fstP.hom)).mp
       (isEtale_comp B S hS ((isEtale_iff_presheaf_of_yoneda B S hS c).mpr hcEtale) hprojEtale)
   have hδP : P (T.map δ) := by
@@ -114,7 +116,7 @@ algebraic spaces over `S` with `f` surjective and smooth, smoothness of `p` impl
 of `q`. -/
 @[stacks 0AHD "smooth case"]
 theorem isSmooth_of_comp_surjective_isSmooth
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (_hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (p : X ⟶ Z) (q : Y ⟶ Z)
@@ -122,8 +124,8 @@ theorem isSmooth_of_comp_surjective_isSmooth
     (hf : IsSmooth B S hS f) (hp : IsSmooth B S hS p) :
     IsSmooth B S hS q := by
   refine holdsOnEveryEtaleChart_of_comp_surjective B S hS
-    (@Smooth.{u} : MorphismProperty Scheme.{u}) 
-    (fun g r (_ : Surjective g) (_ : Smooth g) (_ : Smooth (g ≫ r)) =>
+    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (fun g r (_ : AlgebraicGeometry.Surjective g) (_ : AlgebraicGeometry.Smooth g) (_ : AlgebraicGeometry.Smooth (g ≫ r)) =>
       Stacks.Smooth.smooth_of_comp_surjective_smooth g r)
     hX hY f p q hcomm hfs hf hp
 
@@ -131,7 +133,7 @@ theorem isSmooth_of_comp_surjective_isSmooth
 spaces over `S` with `f` surjective and étale, étaleness of `p` implies étaleness of `q`. -/
 @[stacks 0AHD "étale case"]
 theorem isEtale_of_comp_surjective_isEtale
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (p : X ⟶ Z) (q : Y ⟶ Z)
@@ -140,8 +142,8 @@ theorem isEtale_of_comp_surjective_isEtale
     IsEtale B S hS q := by
   refine (isEtale_iff_holdsOnEveryEtaleChart B S hS hY hZ q).2 ?_
   refine holdsOnEveryEtaleChart_of_comp_surjective B S hS
-    (@Etale.{u} : MorphismProperty Scheme.{u}) 
-    (fun g r (_ : Surjective g) (_ : Etale g) (_ : Etale (g ≫ r)) =>
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (fun g r (_ : AlgebraicGeometry.Surjective g) (_ : AlgebraicGeometry.Etale g) (_ : AlgebraicGeometry.Etale (g ≫ r)) =>
       Stacks.Etale.etale_of_comp_surjective_etale g r)
     hX hY f p q hcomm hfs
     ((isEtale_iff_holdsOnEveryEtaleChart B S hS hX hY f).1 hf)
@@ -150,3 +152,4 @@ theorem isEtale_of_comp_surjective_isEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

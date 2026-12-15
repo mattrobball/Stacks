@@ -45,9 +45,10 @@ as isomorphisms of functors.
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
 
 universe u
 
@@ -58,6 +59,7 @@ attribute [local implicit_reducible] CategoryTheory.SimplicialSite.totalPseudofu
   Quiver.Hom.toLoc
 
 namespace Pseudofunctor.CoGrothendieck
+open scoped _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
 variable {𝒮 : Type*} [Category* 𝒮] {F : Pseudofunctor (LocallyDiscrete 𝒮ᵒᵖ) Cat}
 
@@ -66,8 +68,8 @@ attribute [local simp] PrelaxFunctor.map₂_eqToHom in
 of that fibre, is the morphism with the same base whose fibre component is the composite. -/
 theorem ι_map_comp_mk (S : 𝒮) {Z' Z : F.obj ⟨Opposite.op S⟩} (x : Z' ⟶ Z) {Y : CoGrothendieck F}
     (f : S ⟶ Y.base) (y : Z ⟶ (F.map f.op.toLoc).toFunctor.obj Y.fiber) :
-    (ι F S).map x ≫ (⟨f, y⟩ : (ι F S).obj Z ⟶ Y) = (⟨f, x ≫ y⟩ : (ι F S).obj Z' ⟶ Y) := by
-  refine Hom.ext _ _ (Category.id_comp f) ?_
+    (CoGrothendieck.ι F S).map x ≫ (⟨f, y⟩ : (CoGrothendieck.ι F S).obj Z ⟶ Y) = (⟨f, x ≫ y⟩ : (CoGrothendieck.ι F S).obj Z' ⟶ Y) := by
+  refine CoGrothendieck.Hom.ext _ _ (Category.id_comp f) ?_
   change (x ≫ (F.mapId ⟨Opposite.op S⟩).inv.toNatTrans.app Z) ≫
       (F.map (𝟙 S).op.toLoc).toFunctor.map y ≫
         (F.mapComp f.op.toLoc (𝟙 S).op.toLoc).inv.toNatTrans.app Y.fiber = _
@@ -76,7 +78,7 @@ theorem ι_map_comp_mk (S : 𝒮) {Z' Z : F.obj ⟨Opposite.op S⟩} (x : Z' ⟶
     Bicategory.Strict.rightUnitor_eqToIso, eqToIso.inv, PrelaxFunctor.map₂_eqToHom,
     Cat.Hom₂.eqToHom_toNatTrans, eqToHom_app]
   simp only [Category.comp_id, eqToHom_naturality, Functor.id_obj, eqToHom_naturality_assoc,
-    Cat.Hom.inv_hom_id_toNatTrans_app, Cat.Hom.id_toFunctor, categoryStruct_comp_base]
+    Cat.Hom.inv_hom_id_toNatTrans_app, Cat.Hom.id_toFunctor, CoGrothendieck.categoryStruct_comp_base]
   exact (Category.assoc x y _).symm
 
 end Pseudofunctor.CoGrothendieck
@@ -127,7 +129,7 @@ theorem guitartExact_componentSquare (h : SimplicialSite.Morphism C C') (b : Sim
     have hcomp := (congrArg ((CoGrothendieck.ι C.totalPseudofunctor b).map a' ≫ ·)
       (Category.id_comp (h.totalFunctor.map
         (⟨f, u⟩ : (CoGrothendieck.ι C'.totalPseudofunctor b).obj X₁ ⟶ Y)))).trans
-      (CoGrothendieck.ι_map_comp_mk b (Y := h.totalFunctor.obj Y)
+      (Pseudofunctor.CoGrothendieck.ι_map_comp_mk b (Y := h.totalFunctor.obj Y)
         a' f ((h.hom.app b.unop).toFunctor.map u ≫ eqToHom hobj))
     refine (iff_of_eq (congrArg (· = g) hcomp)).trans ⟨fun e => ?_, fun e => ?_⟩
     · have := CoGrothendieck.Hom.congr e
@@ -138,7 +140,7 @@ theorem guitartExact_componentSquare (h : SimplicialSite.Morphism C C') (b : Sim
         ((comp_eqToHom_iff hobj _ _).mpr e)).trans (by simp; rfl)
   have comm : (CoGrothendieck.ι C.totalPseudofunctor b).map a ≫ w.app Z ≫
       h.totalFunctor.map b₀ = g :=
-    (hiff a (𝟙 Z)).2 (by rw [Functor.map_id, Category.comp_id])
+    (hiff a (𝟙 Z)).2 (by rw [CategoryTheory.Functor.map_id, Category.comp_id])
   let P : w.StructuredArrowRightwards g :=
     TwoSquare.StructuredArrowRightwards.mk w g Z a b₀ comm
   have hterminal : ∀ Q : w.StructuredArrowRightwards g, Nonempty (Q ⟶ P) := by
@@ -152,7 +154,7 @@ theorem guitartExact_componentSquare (h : SimplicialSite.Morphism C C') (b : Sim
     have hfib : a' ≫ (h.hom.app b.unop).toFunctor.map u = a := (hiff a' u).1 hcomm
     have htri : (CoGrothendieck.ι C'.totalPseudofunctor b).map u ≫ b₀ =
         (⟨f, u⟩ : (CoGrothendieck.ι C'.totalPseudofunctor b).obj X₁ ⟶ Y) :=
-      (CoGrothendieck.ι_map_comp_mk b u f _).trans (congrArg _ (Category.comp_id u))
+      (Pseudofunctor.CoGrothendieck.ι_map_comp_mk b u f _).trans (congrArg _ (Category.comp_id u))
     exact ⟨StructuredArrow.homMk (CostructuredArrow.homMk u htri)
       (CostructuredArrow.hom_ext _ _ hfib)⟩
   have : Nonempty (w.StructuredArrowRightwards g) := ⟨P⟩
@@ -258,8 +260,8 @@ theorem preservesFiniteLimits_sheafPullback_totalFunctor (h : SimplicialSite.Mor
     Functor.isoWhiskerLeft _ e₁ ≪≫
       (Functor.associator _ _ _).symm ≪≫
       Functor.isoWhiskerRight (Functor.isoWhiskerLeft _
-        (i.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type u)
-          (C.coverage n).toGrothendieck C.totalTopology).symm ≪≫
+        ((Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous i (Type u)
+          (C.coverage n).toGrothendieck C.totalTopology)).symm ≪≫
           h.sheafPullbackComponentIso n) _
   have h₁ : PreservesFiniteLimits
       ((SimplicialSiteSituation.componentMorphism
@@ -275,7 +277,7 @@ theorem preservesFiniteLimits_sheafPullback_totalFunctor (h : SimplicialSite.Mor
 
 /-- **The functor between the total categories is a morphism of sites.** -/
 theorem totalFunctor_isMorphismOfSites (h : SimplicialSite.Morphism C C') :
-    h.totalFunctor.IsMorphismOfSites C'.totalTopology C.totalTopology :=
+    (Functor.IsMorphismOfSites h.totalFunctor C'.totalTopology C.totalTopology) :=
   (Functor.isMorphismOfSites_iff_preservesFiniteLimits _ _ _).mpr
     h.preservesFiniteLimits_sheafPullback_totalFunctor
 
@@ -341,19 +343,20 @@ def totalPushforwardRestrictIso (h : SimplicialSite.Morphism C C') (n : SimplexC
   letI : (v ⋙ i).IsContinuous Jn' C.totalTopology :=
     Functor.isContinuous_comp v i Jn' Jn C.totalTopology
   change h.totalFunctor.sheafPushforwardContinuous (Type u) C'.totalTopology C.totalTopology ⋙
-      i'.sheafPullbackCocontinuous (Type u) Jn' C'.totalTopology ≅
-    i.sheafPullbackCocontinuous (Type u) Jn C.totalTopology ⋙
+      (Functor.sheafPullbackCocontinuous i' (Type u) Jn' C'.totalTopology) ≅
+    (Functor.sheafPullbackCocontinuous i (Type u) Jn C.totalTopology) ⋙
       v.sheafPushforwardContinuous (Type u) Jn' Jn
   exact Functor.isoWhiskerLeft _
-      (i'.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type u) Jn' C'.totalTopology) ≪≫
+      ((Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous i' (Type u) Jn' C'.totalTopology)) ≪≫
     Functor.sheafPushforwardContinuousComp' (h.componentIso (Opposite.op n)).symm (Type u)
       Jn' C'.totalTopology C.totalTopology ≪≫
     (Functor.sheafPushforwardContinuousComp v i (Type u) Jn' Jn C.totalTopology).symm ≪≫
     Functor.isoWhiskerRight
-      (i.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type u) Jn C.totalTopology).symm _
+      ((Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous i (Type u) Jn C.totalTopology)).symm _
 
 end SimplicialSite.Morphism
 
 end CategoryTheory
 
 end
+end Stacks

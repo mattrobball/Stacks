@@ -46,15 +46,17 @@ local on the base (Stacks 0420 and Stacks 041Q).
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Being a thickening, as a property of morphisms of the category of algebraic spaces over
 `S`: the morphism identifies its source with a thickening subspace of its target. -/
@@ -77,7 +79,7 @@ theorem isThickeningHom_iff_isClosedImmersion_and_isSurjective
     ⟨⟨isAlgebraicSpace_of_iso B S hS (asIso (Subfunctor.toRange f.hom)) X.property, ?_⟩,
       hsurjRange⟩
   let Q := MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))
   have : Q.RespectsIso := inferInstance
   have hcomp : Q (Subfunctor.toRange f.hom ≫ (Subfunctor.range f.hom).ι) := by
@@ -94,7 +96,7 @@ theorem isThickeningHom_id (X : AlgebraicSpaces B S hS) :
     rw [(BigFppfOver.toScheme B S hS).map_id a]
     infer_instance
   have : MorphismProperty.RespectsIso (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have hci : IsClosedImmersion B S hS (𝟙 X.obj) :=
@@ -137,3 +139,4 @@ theorem isThickeningHom_iff_of_isFpqcCovering {I : Type v} {X X' : AlgebraicSpac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

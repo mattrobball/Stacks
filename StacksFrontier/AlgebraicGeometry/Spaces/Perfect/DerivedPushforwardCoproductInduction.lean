@@ -33,23 +33,25 @@ direct-sum comparison morphisms at `W` are controlled by those at `U`, `V` and `
 * [Stacks Project, Tag 08JK](https://stacks.math.columbia.edu/tag/08JK)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {T : Type*} [Category T] [Preadditive T] [HasZeroObject T] [HasShift T ℤ]
   [∀ n : ℤ, (shiftFunctor T n).Additive] [Pretriangulated T] (I : Type w)
   [HasCoproductsOfShape I T]
@@ -73,7 +75,7 @@ lemma isIso_sigmaComparison_etaleModulePullback_comp {Y W Z : AlgebraicSpaces B 
       K) := by
   have h : IsIso (sigmaComparison
       ((etaleModulePullback.{u, u} B S hS e he).mapDerivedCategory ⋙ (Rc ⋙ G)) K) := by
-    rw [sigmaComparison_comp]
+    rw [CategoryTheory.Limits.sigmaComparison_comp]
     infer_instance
   exact h
 
@@ -136,8 +138,8 @@ theorem isIso_sigmaComparison_derivedPushforward_of_square {W : AlgebraicSpaces 
   obtain ⟨fU, fV', gU, gV, δ, hT⟩ :=
     exists_natTrans_mem_distTriang_edsRelativeMayerVietoris_unconditional B S hS hsq w Rw _ _ _ αw
       _ _ _ inferInstance hU hV hP
-  exact isIso_sigmaComparison_of_natTrans_distTriang _ _ _ _ _ _ _ _
-    (natMVδWhisker Rw _ δ G) K (natMVTriangle_whiskerRight_mem_distTriang _ _ _ _ _ _ _ _ _ G hT)
+  exact CategoryTheory.Pretriangulated.isIso_sigmaComparison_of_natTrans_distTriang _ _ _ _ _ _ _ _
+    (CategoryTheory.Pretriangulated.natMVδWhisker Rw _ δ G) K (CategoryTheory.Pretriangulated.natMVTriangle_whiskerRight_mem_distTriang _ _ _ _ _ _ _ _ _ G hT)
     (isIso_sigmaComparison_etaleModulePullback_comp B S hS I _ _ Ra G K hpU hA)
     (isIso_sigmaComparison_etaleModulePullback_comp B S hS I _ _ Rb G K hpV hB)
     (isIso_sigmaComparison_etaleModulePullback_comp B S hS I _ _ Rc G K hpP hC)
@@ -151,7 +153,7 @@ makes `G ∘ R` commute with the direct sums of the families in `𝓕_Y`, then e
 functor `R` of `x_*` makes `G ∘ R` commute with the direct sums of the families in `𝓕_X`. This
 is the induction principle of Stacks 08GP run with the natural relative Mayer–Vietoris triangles
 of Stacks 08JK (`AlgebraicGeometry.Space.isIso_sigmaComparison_derivedPushforward_of_square`). -/
-theorem isIso_sigmaComparison_derivedPushforward_of_affine (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isIso_sigmaComparison_derivedPushforward_of_affine (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Z : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) (x : X ⟶ Z)
     (G : DerivedCategory (Modules.{u, u} B S hS Z.obj Z.property) ⥤ T) [G.Additive]
@@ -241,3 +243,4 @@ theorem isIso_sigmaComparison_derivedPushforward_of_affine (hZ : B.Contains (⊤
 end AlgebraicGeometry.Space
 
 end
+end Stacks

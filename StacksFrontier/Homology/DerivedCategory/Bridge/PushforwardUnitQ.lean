@@ -19,10 +19,11 @@ morphism of the form `Q(κ) ≫ (f_* K ⟶ Rf_* K)` at one model gives one at an
 * `StacksDraft.DerivedModel.exists_retraction_unitQ_of_model`: the transport of a retraction.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u w₁ w₂
@@ -117,3 +118,4 @@ theorem exists_retraction_unitQ_of_model
 end StacksDraft.DerivedModel
 
 end
+end Stacks

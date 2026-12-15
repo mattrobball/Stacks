@@ -80,7 +80,7 @@ open StacksDraft.DerivedHom
 
 variable {R : Type u} [CommRing R]
 
-open CochainComplex HomComplex HomologicalComplex TensorProduct
+open _root_.CochainComplex HomComplex _root_.HomologicalComplex TensorProduct
 
 section PerfectComplexes
 
@@ -88,13 +88,13 @@ section PerfectComplexes
 private theorem theta_eq_tensorHomStrength (K L M : CochainComplex (ModuleCat R) ℤ) :
     Stacks.HomComplex.TensorHomComparison.theta K L M = tensorHomStrength (chainTensorHomAdjunction
       M) K L := by
-  apply (chainTensorHomEquiv (K ⊗ HomComplexR R M L) M (K ⊗ L)).injective
+  apply (chainTensorHomEquiv (K ⊗ Stacks.CochainComplex.HomComplexR R M L) M (K ⊗ L)).injective
   rw [transpose_theta]
   dsimp only [tensorHomStrength]
   rw [chainTensorHomAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
   change _ = chainTensorHomEquiv _ _ _ ((chainTensorHomEquiv _ _ _).symm
-    ((α_ K (HomComplexR R M L) M).hom ≫
-      K ◁ chainTensorHomEquiv (HomComplexR R M L) M L (𝟙 _)))
+    ((α_ K (Stacks.CochainComplex.HomComplexR R M L) M).hom ≫
+      K ◁ chainTensorHomEquiv (Stacks.CochainComplex.HomComplexR R M L) M L (𝟙 _)))
   rw [Equiv.apply_symm_apply]
 
 /-- A bounded finite-projective complex has a bounded projective left dual. -/
@@ -144,16 +144,16 @@ private theorem isKInjective_tensor_of_perfect
   let := BraidedCategory.exactPairing_swap K N
   let := hNd
   let := hN
-  have hNf : N.KFlat := CochainComplex.KFlat.kFlat_of_flat N d
+  have hNf : (Stacks.CochainComplex.KFlat N) := CochainComplex.KFlat.kFlat_of_flat N d
   have := StacksDraft.DerivedHom.homComplex_isKInjective_of_kFlat N I hNf
-  let e : K ⊗ I ≅ HomComplexR R N I := (β_ K I) ≪≫
+  let e : K ⊗ I ≅ Stacks.CochainComplex.HomComplexR R N I := (β_ K I) ≪≫
     ((tensorRightAdjunction N K).rightAdjointUniq (chainTensorHomAdjunction N)).app I
   exact CochainComplex.isKInjective_of_iso e.symm
 
 /-- Every derived object has a K-flat representative. -/
 private theorem exists_kFlat_model [HasDerivedCategory (ModuleCat R)]
     (X : DerivedCategory (ModuleCat R)) :
-    ∃ E : CochainComplex (ModuleCat R) ℤ, E.KFlat ∧ Nonempty (X ≅ DerivedCategory.Q.obj E) := by
+    ∃ E : CochainComplex (ModuleCat R) ℤ, (Stacks.CochainComplex.KFlat E) ∧ Nonempty (X ≅ DerivedCategory.Q.obj E) := by
   obtain ⟨E, f, hE, _, hf, _⟩ :=
     CochainComplex.KFlat.exists_kFlat_resolution (DerivedCategory.Q.objPreimage X)
   have := hf
@@ -178,7 +178,7 @@ private theorem isIso_diagonal_of_perfect_source
 /-- A chain isomorphism computes the derived diagonal on K-flat source representatives
 and K-injective target representatives. -/
 private theorem isIso_diagonal_of_injective_theta
-    (K I M : CochainComplex (ModuleCat R) ℤ) (hK : K.KFlat) (hM : M.KFlat)
+    (K I M : CochainComplex (ModuleCat R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) (hM : (Stacks.CochainComplex.KFlat M))
     [I.IsKInjective] [(K ⊗ I).IsKInjective] [IsIso (Stacks.HomComplex.TensorHomComparison.theta K I
       M)] :
     IsIso (DerivedInternalHom.Model.diagonal (DerivedCategory.Q.obj K)
@@ -224,7 +224,7 @@ private theorem isIso_diagonal_of_perfect_tensor
   let := hEb
   let := hEf
   let := hEp
-  have hE : E.KFlat := CochainComplex.KFlat.kFlat_of_flat E b
+  have hE : (Stacks.CochainComplex.KFlat E) := CochainComplex.KFlat.kFlat_of_flat E b
   have := isKInjective_tensor_of_perfect E I a b
   have := isIso_theta_of_perfect_tensor E I P a b
   have := isIso_diagonal_of_injective_theta E I P hE hP
@@ -271,7 +271,7 @@ hypotheses of that form hold, while the two sides of the diagonal have cohomolog
 public theorem isIso_derivedTensorHomDiagonal_of_relativeKFlat
     {A : Type u} [CommRing A] (φ : A →+* R)
     (K L M : DerivedCategory (ModuleCat.{u} R)) (a : ℤ)
-    (hK : ∃ P : CochainComplex (ModuleCat.{u} A) ℤ, P.IsStrictlyGE a ∧ P.KFlat ∧
+    (hK : ∃ P : CochainComplex (ModuleCat.{u} A) ℤ, P.IsStrictlyGE a ∧ (Stacks.CochainComplex.KFlat P) ∧
       Nonempty (K ≅ DerivedCategory.Q.obj ((CochainComplex.extendScalars φ).obj P)))
     (hM : StacksDraft.PseudoCoherence.IsPseudoCoherent M)
     (hL : ∃ b : ℤ, DerivedCategory.IsGE L b) :
@@ -348,21 +348,21 @@ variable {R : Type u} [CommRing R]
 
 /-! #### The chain-level coherence -/
 
-private lemma uncurry_uncurry {X K L M : CochainComplex (ModuleCat R) ℤ}
-    (g : X ⟶ HomComplexR R K (HomComplexR R L M)) :
-    uncurry (uncurry g) =
-      (α_ X K L).hom ≫ uncurry (g ≫ (Stacks.HomComplex.Currying.curryIso K L M).hom) := by
+private lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry_uncurry {X K L M : CochainComplex (ModuleCat R) ℤ}
+    (g : X ⟶ Stacks.CochainComplex.HomComplexR R K (Stacks.CochainComplex.HomComplexR R L M)) :
+    Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry g) =
+      (α_ X K L).hom ≫ Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry (g ≫ (Stacks.HomComplex.Currying.curryIso K L M).hom) := by
   ext n : 1
   apply GradedObject.Monoidal.tensorObj₃'_ext
   intro p q r h
   rw [GradedObject.Monoidal.ιTensorObj₃'_eq _ _ _ p q r n h (p + q) rfl]
   change (ιTensorObj X K p q (p + q) rfl ▷ L.X r) ≫
-      ιTensorObj (X ⊗ K) L (p + q) r n h ≫ (uncurry (uncurry g)).f n =
+      ιTensorObj (X ⊗ K) L (p + q) r n h ≫ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry g)).f n =
     (ιTensorObj X K p q (p + q) rfl ▷ L.X r) ≫
       ιTensorObj (X ⊗ K) L (p + q) r n h ≫
         ((α_ X K L).hom.f n ≫
-          (uncurry (g ≫ (Stacks.HomComplex.Currying.curryIso K L M).hom)).f n)
-  rw [reassoc_of% (CochainComplex.LeftDual.ι_associator_hom X K L
+          (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry (g ≫ (Stacks.HomComplex.Currying.curryIso K L M).hom)).f n)
+  rw [reassoc_of% (Stacks.CochainComplex.LeftDual.ι_associator_hom X K L
     p q r (p + q) (q + r) n rfl rfl h)]
   apply ModuleCat.hom_ext
   apply TensorProduct.ext'
@@ -370,302 +370,302 @@ private lemma uncurry_uncurry {X K L M : CochainComplex (ModuleCat R) ℤ}
   induction z using TensorProduct.inductionOn with
   | add a b ha hb => simpa [TensorProduct.add_tmul] using congrArg₂ (· + ·) ha hb
   | tmul x κ =>
-    change (uncurry (uncurry g)).f n
+    change (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry g)).f n
         ((ιTensorObj (X ⊗ K) L (p + q) r n h).hom
           ((ιTensorObj X K p q (p + q) rfl).hom (x ⊗ₜ[R] κ) ⊗ₜ[R] y)) =
-      (uncurry (g ≫ (Stacks.HomComplex.Currying.curryIso K L M).hom)).f n
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry (g ≫ (Stacks.HomComplex.Currying.curryIso K L M).hom)).f n
         ((ιTensorObj X (K ⊗ L) p (q + r) n (by omega)).hom
           (x ⊗ₜ[R] (ιTensorObj K L q r (q + r) rfl).hom (κ ⊗ₜ[R] y)))
-    rw [uncurry_apply, uncurry_apply, uncurry_apply]
-    exact (CochainComplex.LeftDual.curryIso_hom_apply_degree K L M
+    rw [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry_apply, Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry_apply, Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry_apply]
+    exact (Stacks.CochainComplex.LeftDual.curryIso_hom_apply_degree K L M
       p q r (q + r) n (p + q) rfl (by omega) (by omega) ((g.f p).hom x) κ y).symm
 
 variable [HasDerivedCategory (ModuleCat R)]
 
 /-- Currying transposed through the adjunction at the test object `X`. -/
-private def CurryingLawFor {X K L M : DerivedCategory (ModuleCat R)}
-    (χ : X ⟶ (adjunction R).hom.obj (Opposite.op K,
-      (adjunction R).hom.obj (Opposite.op L, M))) : Prop :=
-  (adjunction R).homEquiv ((adjunction R).tensor.obj (X, K)) L M
-      ((adjunction R).homEquiv X K ((adjunction R).hom.obj (Opposite.op L, M)) χ) =
-    ((adjunction R).tensorAssoc X K L).hom ≫
-      (adjunction R).homEquiv X ((adjunction R).tensor.obj (K, L)) M
-        (χ ≫ (curryingIso K L M).hom)
+private def _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawFor {X K L M : DerivedCategory (ModuleCat R)}
+    (χ : X ⟶ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op K,
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op L, M))) : Prop :=
+  (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.obj (X, K)) L M
+      ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv X K ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op L, M)) χ) =
+    ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorAssoc X K L).hom ≫
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv X ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.obj (K, L)) M
+        (χ ≫ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingIso K L M).hom)
 
 /-- The currying law at every test object. -/
-private def CurryingLawAt (X K L M : DerivedCategory (ModuleCat R)) : Prop :=
-  ∀ χ : X ⟶ (adjunction R).hom.obj (Opposite.op K,
-    (adjunction R).hom.obj (Opposite.op L, M)), CurryingLawFor χ
+private def _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawAt (X K L M : DerivedCategory (ModuleCat R)) : Prop :=
+  ∀ χ : X ⟶ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op K,
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op L, M)), Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawFor χ
 
-private lemma CurryingLawFor.comp {X X' K L M : DerivedCategory (ModuleCat R)} (f : X ⟶ X')
-    {χ : X' ⟶ (adjunction R).hom.obj (Opposite.op K,
-      (adjunction R).hom.obj (Opposite.op L, M))}
-    (h : CurryingLawFor χ) : CurryingLawFor (f ≫ χ) := by
-  dsimp only [CurryingLawFor] at h ⊢
+private lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawFor.comp {X X' K L M : DerivedCategory (ModuleCat R)} (f : X ⟶ X')
+    {χ : X' ⟶ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op K,
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op L, M))}
+    (h : Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawFor χ) : Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawFor (f ≫ χ) := by
+  dsimp only [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawFor] at h ⊢
   rw [Category.assoc,
-    (adjunction R).homEquiv_naturality_left f (χ ≫ (curryingIso K L M).hom),
-    (adjunction R).homEquiv_naturality_left f χ,
-    (adjunction R).homEquiv_naturality_left
-      ((adjunction R).tensor.map (show (X, K) ⟶ (X', K) from (f, 𝟙 K)))
-      ((adjunction R).homEquiv X' K ((adjunction R).hom.obj (Opposite.op L, M)) χ),
-    h, ← Category.assoc, (adjunction R).tensorAssoc_naturality,
-    (adjunction R).tensor_map_id, Category.assoc]
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_naturality_left f (χ ≫ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingIso K L M).hom),
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_naturality_left f χ,
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_naturality_left
+      ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.map (show (X, K) ⟶ (X', K) from (f, 𝟙 K)))
+      ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv X' K ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op L, M)) χ),
+    h, ← Category.assoc, (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorAssoc_naturality,
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor_map_id, Category.assoc]
 
-private lemma CurryingLawAt.ofIsoTest {X X' K L M : DerivedCategory (ModuleCat R)}
-    (e : X ≅ X') (h : CurryingLawAt X' K L M) : CurryingLawAt X K L M := by
+private lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawAt.ofIsoTest {X X' K L M : DerivedCategory (ModuleCat R)}
+    (e : X ≅ X') (h : Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawAt X' K L M) : Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawAt X K L M := by
   intro χ
   have h' := (h (e.inv ≫ χ)).comp e.hom
   simpa only [← Category.assoc, e.hom_inv_id, Category.id_comp] using h'
 
-private lemma CurryingLawAt.ofIsoFirst {X K K' L M : DerivedCategory (ModuleCat R)}
-    (e : K ≅ K') (h : CurryingLawAt X K' L M) : CurryingLawAt X K L M := by
+private lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawAt.ofIsoFirst {X K K' L M : DerivedCategory (ModuleCat R)}
+    (e : K ≅ K') (h : Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawAt X K' L M) : Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawAt X K L M := by
   intro χ
-  have h' := h (χ ≫ (adjunction R).hom.map
-    (show (Opposite.op K, (adjunction R).hom.obj (Opposite.op L, M)) ⟶
-        (Opposite.op K', (adjunction R).hom.obj (Opposite.op L, M)) from
-      (e.inv.op, 𝟙 ((adjunction R).hom.obj (Opposite.op L, M)))))
-  dsimp only [CurryingLawFor] at h' ⊢
-  rw [(adjunction R).homEquiv_dinaturality e.inv χ,
-    (adjunction R).homEquiv_naturality_left _
-      ((adjunction R).homEquiv X K ((adjunction R).hom.obj (Opposite.op L, M)) χ),
+  have h' := h (χ ≫ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map
+    (show (Opposite.op K, (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op L, M)) ⟶
+        (Opposite.op K', (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op L, M)) from
+      (e.inv.op, 𝟙 ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op L, M)))))
+  dsimp only [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawFor] at h' ⊢
+  rw [(Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_dinaturality e.inv χ,
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_naturality_left _
+      ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv X K ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op L, M)) χ),
     Category.assoc,
-    (StacksDraft.DerivedHom.derivedHomCurrying (R := R)).naturality_left e.inv,
+    (Stacks.StacksDraft.DerivedHom.derivedHomCurrying (R := R)).naturality_left e.inv,
     ← Category.assoc,
-    (adjunction R).homEquiv_dinaturality _ (χ ≫ (curryingIso K L M).hom)] at h'
-  refine (cancel_epi ((adjunction R).tensor.mapIso
-    (((adjunction R).tensor.mapIso ((Iso.refl X).prod e.symm)).prod (Iso.refl L))).hom).mp ?_
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_dinaturality _ (χ ≫ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingIso K L M).hom)] at h'
+  refine (cancel_epi ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.mapIso
+    (((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.mapIso ((Iso.refl X).prod e.symm)).prod (Iso.refl L))).hom).mp ?_
   simp only [Functor.mapIso_hom, Iso.prod_hom, Iso.refl_hom, Iso.symm_hom, Prod.mkHom]
-  rw [h', (adjunction R).tensorAssoc_naturality_assoc]
+  rw [h', (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorAssoc_naturality_assoc]
 
-private lemma CurryingLawAt.ofIsoSecond {X K L L' M : DerivedCategory (ModuleCat R)}
-    (e : L ≅ L') (h : CurryingLawAt X K L' M) : CurryingLawAt X K L M := by
+private lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawAt.ofIsoSecond {X K L L' M : DerivedCategory (ModuleCat R)}
+    (e : L ≅ L') (h : Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawAt X K L' M) : Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawAt X K L M := by
   intro χ
-  have h' := h (χ ≫ (adjunction R).hom.map
-    (show (Opposite.op K, (adjunction R).hom.obj (Opposite.op L, M)) ⟶
-        (Opposite.op K, (adjunction R).hom.obj (Opposite.op L', M)) from
-      (𝟙 (Opposite.op K), (adjunction R).hom.map
+  have h' := h (χ ≫ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map
+    (show (Opposite.op K, (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op L, M)) ⟶
+        (Opposite.op K, (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op L', M)) from
+      (𝟙 (Opposite.op K), (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map
         (show (Opposite.op L, M) ⟶ (Opposite.op L', M) from (e.inv.op, 𝟙 M)))))
-  dsimp only [CurryingLawFor] at h' ⊢
-  rw [(adjunction R).homEquiv_naturality_right
-      ((adjunction R).hom.map (show (Opposite.op L, M) ⟶ (Opposite.op L', M) from
+  dsimp only [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawFor] at h' ⊢
+  rw [(Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_naturality_right
+      ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map (show (Opposite.op L, M) ⟶ (Opposite.op L', M) from
         (e.inv.op, 𝟙 M))) χ,
-    (adjunction R).homEquiv_dinaturality e.inv
-      ((adjunction R).homEquiv X K ((adjunction R).hom.obj (Opposite.op L, M)) χ),
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_dinaturality e.inv
+      ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv X K ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op L, M)) χ),
     Category.assoc,
-    (StacksDraft.DerivedHom.derivedHomCurrying (R := R)).naturality_middle e.inv,
+    (Stacks.StacksDraft.DerivedHom.derivedHomCurrying (R := R)).naturality_middle e.inv,
     ← Category.assoc,
-    (adjunction R).homEquiv_dinaturality _ (χ ≫ (curryingIso K L M).hom)] at h'
-  refine (cancel_epi ((adjunction R).tensor.mapIso
-    ((Iso.refl ((adjunction R).tensor.obj (X, K))).prod e.symm)).hom).mp ?_
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_dinaturality _ (χ ≫ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingIso K L M).hom)] at h'
+  refine (cancel_epi ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.mapIso
+    ((Iso.refl ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.obj (X, K))).prod e.symm)).hom).mp ?_
   simp only [Functor.mapIso_hom, Iso.prod_hom, Iso.refl_hom, Iso.symm_hom, Prod.mkHom]
-  rw [h', ← (adjunction R).tensor_map_id X K,
-    (adjunction R).tensorAssoc_naturality_assoc]
+  rw [h', ← (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor_map_id X K,
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorAssoc_naturality_assoc]
 
-private lemma CurryingLawAt.ofIsoTarget {X K L M M' : DerivedCategory (ModuleCat R)}
-    (e : M ≅ M') (h : CurryingLawAt X K L M') : CurryingLawAt X K L M := by
+private lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawAt.ofIsoTarget {X K L M M' : DerivedCategory (ModuleCat R)}
+    (e : M ≅ M') (h : Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawAt X K L M') : Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawAt X K L M := by
   intro χ
-  have h' := h (χ ≫ (adjunction R).hom.map
-    (𝟙 (Opposite.op K), (adjunction R).hom.map (𝟙 (Opposite.op L), e.hom)))
-  dsimp only [CurryingLawFor] at h' ⊢
-  rw [(adjunction R).homEquiv_naturality_right
-      ((adjunction R).hom.map ((𝟙 (Opposite.op L), e.hom) :
+  have h' := h (χ ≫ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map
+    (𝟙 (Opposite.op K), (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map (𝟙 (Opposite.op L), e.hom)))
+  dsimp only [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawFor] at h' ⊢
+  rw [(Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_naturality_right
+      ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map ((𝟙 (Opposite.op L), e.hom) :
         (Opposite.op L, M) ⟶ (Opposite.op L, M'))) χ,
-    (adjunction R).homEquiv_naturality_right e.hom
-      ((adjunction R).homEquiv X K ((adjunction R).hom.obj (Opposite.op L, M)) χ),
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_naturality_right e.hom
+      ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv X K ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op L, M)) χ),
     Category.assoc,
-    (StacksDraft.DerivedHom.derivedHomCurrying (R := R)).naturality_right e.hom,
+    (Stacks.StacksDraft.DerivedHom.derivedHomCurrying (R := R)).naturality_right e.hom,
     ← Category.assoc,
-    (adjunction R).homEquiv_naturality_right e.hom
-      (χ ≫ (curryingIso K L M).hom)] at h'
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_naturality_right e.hom
+      (χ ≫ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingIso K L M).hom)] at h'
   rw [← cancel_mono e.hom, h', Category.assoc]
 
 /-! #### Two cancellations of the internal-Hom bifunctor on a pair -/
 
-private lemma hom_map_op_comp' {A A' : DerivedCategory (ModuleCat R)} (ε : A ≅ A')
+private lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom_map_op_comp' {A A' : DerivedCategory (ModuleCat R)} (ε : A ≅ A')
     (N : DerivedCategory (ModuleCat R)) :
-    (adjunction R).hom.map (show (Opposite.op A, N) ⟶ (Opposite.op A', N) from
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map (show (Opposite.op A, N) ⟶ (Opposite.op A', N) from
         (ε.inv.op, 𝟙 N)) ≫
-      (adjunction R).hom.map (show (Opposite.op A', N) ⟶ (Opposite.op A, N) from
-        (ε.hom.op, 𝟙 N)) = 𝟙 ((adjunction R).hom.obj (Opposite.op A, N)) := by
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map (show (Opposite.op A', N) ⟶ (Opposite.op A, N) from
+        (ε.hom.op, 𝟙 N)) = 𝟙 ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op A, N)) := by
   rw [← Functor.map_comp]
-  convert (adjunction R).hom.map_id (Opposite.op A, N) using 2
+  convert (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map_id (Opposite.op A, N) using 2
   simp only [Prod.mkHom, prod_comp, ← op_comp, Iso.hom_inv_id, op_id, Category.comp_id]
   rfl
 
-private lemma hom_map_snd_comp (A : DerivedCategory (ModuleCat R))
+private lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom_map_snd_comp (A : DerivedCategory (ModuleCat R))
     {N N' : DerivedCategory (ModuleCat R)} (ε : N ≅ N') :
-    (adjunction R).hom.map (show (Opposite.op A, N) ⟶ (Opposite.op A, N') from
+    (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map (show (Opposite.op A, N) ⟶ (Opposite.op A, N') from
         (𝟙 (Opposite.op A), ε.hom)) ≫
-      (adjunction R).hom.map (show (Opposite.op A, N') ⟶ (Opposite.op A, N) from
-        (𝟙 (Opposite.op A), ε.inv)) = 𝟙 ((adjunction R).hom.obj (Opposite.op A, N)) := by
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map (show (Opposite.op A, N') ⟶ (Opposite.op A, N) from
+        (𝟙 (Opposite.op A), ε.inv)) = 𝟙 ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op A, N)) := by
   rw [← Functor.map_comp]
-  convert (adjunction R).hom.map_id (Opposite.op A, N) using 2
+  convert (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map_id (Opposite.op A, N) using 2
   simp only [Prod.mkHom, prod_comp, Iso.hom_inv_id, Category.comp_id]
   rfl
 
 /-! #### The law on representatives -/
 
-private lemma curryingLawAt_models (X K L M : CochainComplex (ModuleCat R) ℤ)
-    (hX : X.KFlat) (hK : K.KFlat) (hL : L.KFlat) [M.IsKInjective] :
-    CurryingLawAt (DerivedCategory.Q.obj X) (DerivedCategory.Q.obj K)
+private lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingLawAt_models (X K L M : CochainComplex (ModuleCat R) ℤ)
+    (hX : (Stacks.CochainComplex.KFlat X)) (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) [M.IsKInjective] :
+    Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawAt (DerivedCategory.Q.obj X) (DerivedCategory.Q.obj K)
       (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj M) := by
-  have hI₁ : (HomComplexR R L M).IsKInjective :=
-    StacksDraft.DerivedHom.homComplex_isKInjective_of_kFlat L M hL
-  have hI₂ : (HomComplexR R K (HomComplexR R L M)).IsKInjective :=
-    StacksDraft.DerivedHom.homComplex_isKInjective_of_kFlat K (HomComplexR R L M) hK
-  have hKL : (K ⊗ L).KFlat := CochainComplex.KFlat.tensor R K L hK hL
+  have hI₁ : (Stacks.CochainComplex.HomComplexR R L M).IsKInjective :=
+    Stacks.StacksDraft.DerivedHom.homComplex_isKInjective_of_kFlat L M hL
+  have hI₂ : (Stacks.CochainComplex.HomComplexR R K (Stacks.CochainComplex.HomComplexR R L M)).IsKInjective :=
+    Stacks.StacksDraft.DerivedHom.homComplex_isKInjective_of_kFlat K (Stacks.CochainComplex.HomComplexR R L M) hK
+  have hKL : (Stacks.CochainComplex.KFlat (K ⊗ L)) := Stacks.CochainComplex.KFlat.tensor R K L hK hL
   intro χ
-  dsimp only [CurryingLawFor]
-  obtain ⟨g, hg⟩ := Construction.Q_map_surjective_of_isKInjective X
-    (HomComplexR R K (HomComplexR R L M))
-    (χ ≫ (adjunction R).hom.map
+  dsimp only [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawFor]
+  obtain ⟨g, hg⟩ := Stacks.StacksDraft.DerivedHom.Construction.Q_map_surjective_of_isKInjective X
+    (Stacks.CochainComplex.HomComplexR R K (Stacks.CochainComplex.HomComplexR R L M))
+    (χ ≫ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map
         (show (Opposite.op (DerivedCategory.Q.obj K),
-            (adjunction R).hom.obj (Opposite.op (DerivedCategory.Q.obj L),
+            (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op (DerivedCategory.Q.obj L),
               DerivedCategory.Q.obj M)) ⟶
           (Opposite.op (DerivedCategory.Q.obj K),
-            DerivedCategory.Q.obj (HomComplexR R L M)) from
-          (𝟙 (Opposite.op (DerivedCategory.Q.obj K)), ((adjunction R).homIso L M).hom)) ≫
-      ((adjunction R).homIso K (HomComplexR R L M)).hom)
+            DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR R L M)) from
+          (𝟙 (Opposite.op (DerivedCategory.Q.obj K)), ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso L M).hom)) ≫
+      ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso K (Stacks.CochainComplex.HomComplexR R L M)).hom)
   have hχ : χ = DerivedCategory.Q.map g ≫
-      ((adjunction R).homIso K (HomComplexR R L M)).inv ≫
-      (adjunction R).hom.map
+      ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso K (Stacks.CochainComplex.HomComplexR R L M)).inv ≫
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map
         (show (Opposite.op (DerivedCategory.Q.obj K),
-            DerivedCategory.Q.obj (HomComplexR R L M)) ⟶
+            DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR R L M)) ⟶
           (Opposite.op (DerivedCategory.Q.obj K),
-            (adjunction R).hom.obj (Opposite.op (DerivedCategory.Q.obj L),
+            (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op (DerivedCategory.Q.obj L),
               DerivedCategory.Q.obj M)) from
-          (𝟙 (Opposite.op (DerivedCategory.Q.obj K)), ((adjunction R).homIso L M).inv)) := by
+          (𝟙 (Opposite.op (DerivedCategory.Q.obj K)), ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso L M).inv)) := by
     rw [hg]
     simp only [Category.assoc, Iso.hom_inv_id_assoc]
-    rw [hom_map_snd_comp (DerivedCategory.Q.obj K) ((adjunction R).homIso L M),
+    rw [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom_map_snd_comp (DerivedCategory.Q.obj K) ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso L M),
       Category.comp_id]
-  have hinner : (adjunction R).homEquiv (DerivedCategory.Q.obj X) (DerivedCategory.Q.obj K)
-        ((adjunction R).hom.obj (Opposite.op (DerivedCategory.Q.obj L),
+  have hinner : (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv (DerivedCategory.Q.obj X) (DerivedCategory.Q.obj K)
+        ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op (DerivedCategory.Q.obj L),
           DerivedCategory.Q.obj M)) χ =
-      ((adjunction R).tensorIso X K hK).hom ≫ DerivedCategory.Q.map (uncurry g) ≫
-        ((adjunction R).homIso L M).inv := by
+      ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso X K hK).hom ≫ DerivedCategory.Q.map (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry g) ≫
+        ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso L M).inv := by
     rw [hχ, ← Category.assoc,
-      (adjunction R).homEquiv_naturality_right ((adjunction R).homIso L M).inv
-        (DerivedCategory.Q.map g ≫ ((adjunction R).homIso K (HomComplexR R L M)).inv),
-      homEquiv_map_uncurry X K (HomComplexR R L M) hK g, Category.assoc]
-  have hLHS : (adjunction R).homEquiv
-        ((adjunction R).tensor.obj (DerivedCategory.Q.obj X, DerivedCategory.Q.obj K))
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_naturality_right ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso L M).inv
+        (DerivedCategory.Q.map g ≫ ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso K (Stacks.CochainComplex.HomComplexR R L M)).inv),
+      Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.homEquiv_map_uncurry X K (Stacks.CochainComplex.HomComplexR R L M) hK g, Category.assoc]
+  have hLHS : (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv
+        ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.obj (DerivedCategory.Q.obj X, DerivedCategory.Q.obj K))
         (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj M)
-        ((adjunction R).homEquiv (DerivedCategory.Q.obj X) (DerivedCategory.Q.obj K)
-          ((adjunction R).hom.obj (Opposite.op (DerivedCategory.Q.obj L),
+        ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv (DerivedCategory.Q.obj X) (DerivedCategory.Q.obj K)
+          ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op (DerivedCategory.Q.obj L),
             DerivedCategory.Q.obj M)) χ) =
-      (adjunction R).tensor.map
-          (show ((adjunction R).tensor.obj (DerivedCategory.Q.obj X,
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.map
+          (show ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.obj (DerivedCategory.Q.obj X,
               DerivedCategory.Q.obj K), DerivedCategory.Q.obj L) ⟶
             (DerivedCategory.Q.obj (X ⊗ K), DerivedCategory.Q.obj L) from
-            (((adjunction R).tensorIso X K hK).hom, 𝟙 (DerivedCategory.Q.obj L))) ≫
-        ((adjunction R).tensorIso (X ⊗ K) L hL).hom ≫
-        DerivedCategory.Q.map (uncurry (uncurry g)) := by
-    rw [hinner, (adjunction R).homEquiv_naturality_left
-        (((adjunction R).tensorIso X K hK).hom)
-        (DerivedCategory.Q.map (uncurry g) ≫ ((adjunction R).homIso L M).inv),
-      homEquiv_map_uncurry (X ⊗ K) L M hL (uncurry g)]
-  have key := currying_inv_comparison K L M hL
-  have hstar : (curryingIso (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
+            (((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso X K hK).hom, 𝟙 (DerivedCategory.Q.obj L))) ≫
+        ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso (X ⊗ K) L hL).hom ≫
+        DerivedCategory.Q.map (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry g)) := by
+    rw [hinner, (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_naturality_left
+        (((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso X K hK).hom)
+        (DerivedCategory.Q.map (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry g) ≫ ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso L M).inv),
+      Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.homEquiv_map_uncurry (X ⊗ K) L M hL (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry g)]
+  have key := Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.currying_inv_comparison K L M hL
+  have hstar : (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingIso (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
           (DerivedCategory.Q.obj M)).hom ≫
-        (adjunction R).hom.map
-          (show (Opposite.op ((adjunction R).tensor.obj (DerivedCategory.Q.obj K,
+        (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map
+          (show (Opposite.op ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.obj (DerivedCategory.Q.obj K,
               DerivedCategory.Q.obj L)), DerivedCategory.Q.obj M) ⟶
             (Opposite.op (DerivedCategory.Q.obj (K ⊗ L)), DerivedCategory.Q.obj M) from
-            ((((adjunction R).tensorIso K L hL).inv).op, 𝟙 (DerivedCategory.Q.obj M))) ≫
-        ((adjunction R).homIso (K ⊗ L) M).hom =
-      (adjunction R).hom.map
+            ((((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso K L hL).inv).op, 𝟙 (DerivedCategory.Q.obj M))) ≫
+        ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso (K ⊗ L) M).hom =
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map
           (show (Opposite.op (DerivedCategory.Q.obj K),
-              (adjunction R).hom.obj (Opposite.op (DerivedCategory.Q.obj L),
+              (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op (DerivedCategory.Q.obj L),
                 DerivedCategory.Q.obj M)) ⟶
             (Opposite.op (DerivedCategory.Q.obj K),
-              DerivedCategory.Q.obj (HomComplexR R L M)) from
-            (𝟙 (Opposite.op (DerivedCategory.Q.obj K)), ((adjunction R).homIso L M).hom)) ≫
-        ((adjunction R).homIso K (HomComplexR R L M)).hom ≫
+              DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR R L M)) from
+            (𝟙 (Opposite.op (DerivedCategory.Q.obj K)), ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso L M).hom)) ≫
+        ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso K (Stacks.CochainComplex.HomComplexR R L M)).hom ≫
         DerivedCategory.Q.map (Stacks.HomComplex.Currying.curryIso K L M).hom := by
     rw [← key]
-    rw [reassoc_of% (hom_map_op_comp' ((adjunction R).tensorIso K L hL)
+    rw [reassoc_of% (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom_map_op_comp' ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso K L hL)
       (DerivedCategory.Q.obj M)), Iso.hom_inv_id_assoc]
-  have hc : (curryingIso (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
+  have hc : (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingIso (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
         (DerivedCategory.Q.obj M)).hom =
-      (adjunction R).hom.map
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map
           (show (Opposite.op (DerivedCategory.Q.obj K),
-              (adjunction R).hom.obj (Opposite.op (DerivedCategory.Q.obj L),
+              (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op (DerivedCategory.Q.obj L),
                 DerivedCategory.Q.obj M)) ⟶
             (Opposite.op (DerivedCategory.Q.obj K),
-              DerivedCategory.Q.obj (HomComplexR R L M)) from
-            (𝟙 (Opposite.op (DerivedCategory.Q.obj K)), ((adjunction R).homIso L M).hom)) ≫
-        ((adjunction R).homIso K (HomComplexR R L M)).hom ≫
+              DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR R L M)) from
+            (𝟙 (Opposite.op (DerivedCategory.Q.obj K)), ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso L M).hom)) ≫
+        ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso K (Stacks.CochainComplex.HomComplexR R L M)).hom ≫
         DerivedCategory.Q.map (Stacks.HomComplex.Currying.curryIso K L M).hom ≫
-        ((adjunction R).homIso (K ⊗ L) M).inv ≫
-        (adjunction R).hom.map
+        ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso (K ⊗ L) M).inv ≫
+        (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map
           (show (Opposite.op (DerivedCategory.Q.obj (K ⊗ L)), DerivedCategory.Q.obj M) ⟶
-            (Opposite.op ((adjunction R).tensor.obj (DerivedCategory.Q.obj K,
+            (Opposite.op ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.obj (DerivedCategory.Q.obj K,
               DerivedCategory.Q.obj L)), DerivedCategory.Q.obj M) from
-            ((((adjunction R).tensorIso K L hL).hom).op, 𝟙 (DerivedCategory.Q.obj M))) := by
+            ((((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso K L hL).hom).op, 𝟙 (DerivedCategory.Q.obj M))) := by
     rw [← reassoc_of% hstar, Iso.hom_inv_id_assoc,
-      hom_map_op_comp' ((adjunction R).tensorIso K L hL) (DerivedCategory.Q.obj M),
+      Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom_map_op_comp' ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso K L hL) (DerivedCategory.Q.obj M),
       Category.comp_id]
-  have ha : χ ≫ (curryingIso (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
+  have ha : χ ≫ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingIso (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
         (DerivedCategory.Q.obj M)).hom =
       (DerivedCategory.Q.map (g ≫ (Stacks.HomComplex.Currying.curryIso K L M).hom) ≫
-        ((adjunction R).homIso (K ⊗ L) M).inv) ≫
-        (adjunction R).hom.map
+        ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso (K ⊗ L) M).inv) ≫
+        (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map
           (show (Opposite.op (DerivedCategory.Q.obj (K ⊗ L)), DerivedCategory.Q.obj M) ⟶
-            (Opposite.op ((adjunction R).tensor.obj (DerivedCategory.Q.obj K,
+            (Opposite.op ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.obj (DerivedCategory.Q.obj K,
               DerivedCategory.Q.obj L)), DerivedCategory.Q.obj M) from
-            ((((adjunction R).tensorIso K L hL).hom).op, 𝟙 (DerivedCategory.Q.obj M))) := by
+            ((((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso K L hL).hom).op, 𝟙 (DerivedCategory.Q.obj M))) := by
     rw [hc]
     rw [← reassoc_of% hg, Functor.map_comp]
     simp only [Category.assoc]
-  have hRHS : (adjunction R).homEquiv (DerivedCategory.Q.obj X)
-        ((adjunction R).tensor.obj (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L))
+  have hRHS : (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv (DerivedCategory.Q.obj X)
+        ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.obj (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L))
         (DerivedCategory.Q.obj M)
-        (χ ≫ (curryingIso (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
+        (χ ≫ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingIso (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
           (DerivedCategory.Q.obj M)).hom) =
-      (adjunction R).tensor.map
-          (show (DerivedCategory.Q.obj X, (adjunction R).tensor.obj
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.map
+          (show (DerivedCategory.Q.obj X, (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.obj
               (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L)) ⟶
             (DerivedCategory.Q.obj X, DerivedCategory.Q.obj (K ⊗ L)) from
-            (𝟙 (DerivedCategory.Q.obj X), ((adjunction R).tensorIso K L hL).hom)) ≫
-        ((adjunction R).tensorIso X (K ⊗ L) hKL).hom ≫
-        DerivedCategory.Q.map (uncurry (g ≫ (Stacks.HomComplex.Currying.curryIso K L M).hom)) := by
-    rw [ha, (adjunction R).homEquiv_dinaturality (((adjunction R).tensorIso K L hL).hom)
+            (𝟙 (DerivedCategory.Q.obj X), ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso K L hL).hom)) ≫
+        ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso X (K ⊗ L) hKL).hom ≫
+        DerivedCategory.Q.map (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry (g ≫ (Stacks.HomComplex.Currying.curryIso K L M).hom)) := by
+    rw [ha, (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_dinaturality (((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso K L hL).hom)
         (DerivedCategory.Q.map (g ≫ (Stacks.HomComplex.Currying.curryIso K L M).hom) ≫
-          ((adjunction R).homIso (K ⊗ L) M).inv),
-      homEquiv_map_uncurry X (K ⊗ L) M hKL (g ≫ (Stacks.HomComplex.Currying.curryIso K L M).hom)]
-  have hassoc : ((adjunction R).tensorAssoc (DerivedCategory.Q.obj X)
+          ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso (K ⊗ L) M).inv),
+      Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.homEquiv_map_uncurry X (K ⊗ L) M hKL (g ≫ (Stacks.HomComplex.Currying.curryIso K L M).hom)]
+  have hassoc : ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorAssoc (DerivedCategory.Q.obj X)
           (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom ≫
-        (adjunction R).tensor.map
-          (show (DerivedCategory.Q.obj X, (adjunction R).tensor.obj
+        (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.map
+          (show (DerivedCategory.Q.obj X, (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.obj
               (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L)) ⟶
             (DerivedCategory.Q.obj X, DerivedCategory.Q.obj (K ⊗ L)) from
-            (𝟙 (DerivedCategory.Q.obj X), ((adjunction R).tensorIso K L hL).hom)) ≫
-        ((adjunction R).tensorIso X (K ⊗ L) hKL).hom =
-      (adjunction R).tensor.map
-          (show ((adjunction R).tensor.obj (DerivedCategory.Q.obj X,
+            (𝟙 (DerivedCategory.Q.obj X), ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso K L hL).hom)) ≫
+        ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso X (K ⊗ L) hKL).hom =
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.map
+          (show ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.obj (DerivedCategory.Q.obj X,
               DerivedCategory.Q.obj K), DerivedCategory.Q.obj L) ⟶
             (DerivedCategory.Q.obj (X ⊗ K), DerivedCategory.Q.obj L) from
-            (((adjunction R).tensorIso X K hK).hom, 𝟙 (DerivedCategory.Q.obj L))) ≫
-        ((adjunction R).tensorIso (X ⊗ K) L hL).hom ≫
+            (((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso X K hK).hom, 𝟙 (DerivedCategory.Q.obj L))) ≫
+        ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorIso (X ⊗ K) L hL).hom ≫
         DerivedCategory.Q.map (α_ X K L).hom :=
-    StacksDraft.DerivedHom.derivedHomAdjunction_tensorAssoc_comparison X K L hX hK hL hKL
-  rw [hLHS, hRHS, uncurry_uncurry, Functor.map_comp, ← reassoc_of% hassoc]
+    Stacks.StacksDraft.DerivedHom.derivedHomAdjunction_tensorAssoc_comparison X K L hX hK hL hKL
+  rw [hLHS, hRHS, Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry_uncurry, Functor.map_comp, ← reassoc_of% hassoc]
 
 /-! #### The law in general -/
 
-private lemma curryingLawAt_all (X K L M : DerivedCategory (ModuleCat R)) :
-    CurryingLawAt X K L M := by
+private lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingLawAt_all (X K L M : DerivedCategory (ModuleCat R)) :
+    Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawAt X K L M := by
   obtain ⟨E, hE, ⟨eX⟩⟩ := Stacks.DerivedTensorHomDiagonal.exists_kFlat_model X
   obtain ⟨F, hF, ⟨eK⟩⟩ := Stacks.DerivedTensorHomDiagonal.exists_kFlat_model K
   obtain ⟨G, hG, ⟨eL⟩⟩ := Stacks.DerivedTensorHomDiagonal.exists_kFlat_model L
   obtain ⟨I, i, hi, hI⟩ :=
-    CochainComplex.exists_quasiIso_isKInjective (DerivedCategory.Q.objPreimage M)
+    Stacks.CochainComplex.exists_quasiIso_isKInjective (DerivedCategory.Q.objPreimage M)
   have := hi
   have := hI
   have eM : M ≅ DerivedCategory.Q.obj I :=
     (DerivedCategory.Q.objObjPreimageIso M).symm ≪≫ asIso (DerivedCategory.Q.map i)
-  exact ((((curryingLawAt_models E F G I hE hF hG).ofIsoTest eX).ofIsoFirst eK).ofIsoSecond
+  exact ((((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingLawAt_models E F G I hE hF hG).ofIsoTest eX).ofIsoFirst eK).ofIsoSecond
     eL).ofIsoTarget eM
 
 /-! #### Currying as a transpose -/
@@ -674,13 +674,13 @@ private lemma curryingLawAt_all (X K L M : DerivedCategory (ModuleCat R)) :
 `X ⟶ RHom(K, RHom(L, M))` with the currying isomorphism `RHom(K, RHom(L, M)) ≅ RHom(K ⊗ᴸ L, M)`
 is the same as transposing twice through the derived tensor--Hom adjunction and then
 reassociating the tensor product. -/
-public theorem comp_curryingIso_hom (X K L M : DerivedCategory (ModuleCat R))
-    (a : X ⟶ (hom R).obj (Opposite.op K, (hom R).obj (Opposite.op L, M))) :
-    a ≫ (curryingIso K L M).hom =
-      (homEquiv X ((tensor R).obj (K, L)) M).symm
-        (((adjunction R).tensorAssoc X K L).inv ≫
-          homEquiv ((tensor R).obj (X, K)) L M (homEquiv X K _ a)) := by
-  rw [curryingLawAt_all X K L M a, ← Category.assoc, Iso.inv_hom_id, Category.id_comp,
+public theorem _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.comp_curryingIso_hom (X K L M : DerivedCategory (ModuleCat R))
+    (a : X ⟶ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).obj (Opposite.op K, (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).obj (Opposite.op L, M))) :
+    a ≫ (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingIso K L M).hom =
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.homEquiv X ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensor R).obj (K, L)) M).symm
+        (((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorAssoc X K L).inv ≫
+          Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.homEquiv ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensor R).obj (X, K)) L M (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.homEquiv X K _ a)) := by
+  rw [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingLawAt_all X K L M a, ← Category.assoc, Iso.inv_hom_id, Category.id_comp,
     AddEquiv.symm_apply_apply]
 
 /-! #### Transposing composition -/
@@ -688,25 +688,25 @@ public theorem comp_curryingIso_hom (X K L M : DerivedCategory (ModuleCat R))
 /-- Composition of derived internal Homs uncurries to evaluating twice: the transpose of
 `RHom(L, M) ⊗ᴸ RHom(K, L) ⟶ RHom(K, M)` through the fixed derived tensor--Hom adjunction is
 tensor associativity followed by evaluation on the inner factor and then on the outer one. -/
-public theorem homEquiv_composition (K L M : DerivedCategory (ModuleCat R)) :
-    homEquiv ((tensor R).obj ((hom R).obj (Opposite.op L, M), (hom R).obj (Opposite.op K, L)))
-        K M (composition K L M) =
-      ((adjunction R).tensorAssoc ((hom R).obj (Opposite.op L, M))
-          ((hom R).obj (Opposite.op K, L)) K).hom ≫
-        (tensor R).map (𝟙 ((hom R).obj (Opposite.op L, M)), evaluation K L) ≫
-        evaluation L M := by
-  have h := curryingLawAt_all ((adjunction R).hom.obj (Opposite.op L, M))
-    ((adjunction R).hom.obj (Opposite.op K, L)) K M
-    ((adjunction R).hom.map
+public theorem _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.homEquiv_composition (K L M : DerivedCategory (ModuleCat R)) :
+    Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.homEquiv ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensor R).obj ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).obj (Opposite.op L, M), (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).obj (Opposite.op K, L)))
+        K M (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.composition K L M) =
+      ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensorAssoc ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).obj (Opposite.op L, M))
+          ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).obj (Opposite.op K, L)) K).hom ≫
+        (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.tensor R).map (𝟙 ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).obj (Opposite.op L, M)), Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.evaluation K L) ≫
+        Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.evaluation L M := by
+  have h := Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingLawAt_all ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op L, M))
+    ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op K, L)) K M
+    ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.map
         (show (Opposite.op L, M) ⟶
-          (Opposite.op ((adjunction R).tensor.obj
-            ((adjunction R).hom.obj (Opposite.op K, L), K)), M) from
-          ((evaluation K L).op, 𝟙 M)) ≫
-      (curryingIso ((adjunction R).hom.obj (Opposite.op K, L)) K M).inv)
-  dsimp only [CurryingLawFor] at h
+          (Opposite.op ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).tensor.obj
+            ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op K, L), K)), M) from
+          ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.evaluation K L).op, 𝟙 M)) ≫
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.curryingIso ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op K, L)) K M).inv)
+  dsimp only [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.CurryingLawFor] at h
   rw [Category.assoc, Iso.inv_hom_id, Category.comp_id] at h
-  have hd := (adjunction R).homEquiv_dinaturality (evaluation K L)
-    (𝟙 ((adjunction R).hom.obj (Opposite.op L, M)))
+  have hd := (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homEquiv_dinaturality (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.evaluation K L)
+    (𝟙 ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).hom.obj (Opposite.op L, M)))
   rw [Category.id_comp] at hd
   rw [hd] at h
   exact h

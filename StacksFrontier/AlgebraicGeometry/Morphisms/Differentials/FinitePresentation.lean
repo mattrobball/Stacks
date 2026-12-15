@@ -51,15 +51,17 @@ which is exactly the chart the cover is built from.
   statement this mirrors.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **On an affine chart of a morphism locally of finite presentation the sections of the sheaf
 of relative differentials are a finitely presented module.** On an affine open `U` of `X`
@@ -68,8 +70,8 @@ differentials of `Γ(S, V) ⟶ Γ(X, U)` by [Stacks, Tag 01UT], and that ring ma
 presentation. -/
 @[ega "IV 16.4.22" "special case", sga "3 III 0.14" "partial"]
 private theorem finitePresentation_sections_relativeDifferentials (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens}
-    (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
     Module.FinitePresentation Γ(X, U) Γ(Scheme.Hom.relativeDifferentials f, U) := by
   let _ : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
   have : Algebra.FinitePresentation Γ(S, V) Γ(X, U) :=
@@ -83,7 +85,7 @@ private theorem finitePresentation_sections_relativeDifferentials (f : X ⟶ S)
 which is locally of finite presentation is an `𝒪_X`-module of finite presentation. -/
 @[stacks 01V3, ega "IV 16.4.22", ega "IV 17.4.1.2" "special case", sga "3 III 0.14" "more general"]
 instance Scheme.Hom.isFinitePresentation_relativeDifferentials (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] :
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     (Scheme.Hom.relativeDifferentials f).IsFinitePresentation := by
   choose A W hxA hAW using Scheme.exists_affineOpen_le_preimage_affineOpen f
   refine Stacks.AlgebraicGeometry.FinitePresentationLocal.isFinitePresentation_of_affineCover
@@ -95,3 +97,4 @@ instance Scheme.Hom.isFinitePresentation_relativeDifferentials (f : X ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

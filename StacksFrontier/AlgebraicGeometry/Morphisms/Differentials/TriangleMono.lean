@@ -63,24 +63,26 @@ balanced, category.
   identification.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {Y Z Z' : Scheme.{u}}
+variable {Y Z Z' : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The pullback of the differentials of a monomorphism vanishes.** For `k : Z ⟶ Z'` a
 monomorphism and `h : Y ⟶ Z` any morphism, `h^*Ω_{Z/Z'}` is a zero object: `Ω_{Z/Z'}` is zero by
 [Stacks Project, Tag 01UY] and the module pullback, being a left adjoint, preserves the zero
 object. -/
 theorem isZero_pullback_relativeDifferentials_of_mono (h : Y ⟶ Z) (k : Z ⟶ Z') [Mono k] :
-    IsZero ((Scheme.Modules.pullback h).obj (relativeDifferentials k)) := by
-  have : Functor.IsLeftAdjoint (Scheme.Modules.pullback h) :=
-    ⟨Scheme.Modules.pushforward h, ⟨Scheme.Modules.pullbackPushforwardAdjunction h⟩⟩
+    IsZero ((AlgebraicGeometry.Scheme.Modules.pullback h).obj (relativeDifferentials k)) := by
+  have : Functor.IsLeftAdjoint (AlgebraicGeometry.Scheme.Modules.pullback h) :=
+    ⟨AlgebraicGeometry.Scheme.Modules.pushforward h, ⟨AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h⟩⟩
   exact Functor.map_isZero _ (isZero_relativeDifferentials_of_mono k)
 
 /-- **The canonical map `Ω_{Y/Z'} ⟶ Ω_{Y/Z}` is a monomorphism when `Z ⟶ Z'` is.** The sequence
@@ -108,7 +110,7 @@ composite `h ≫ k` replaced by any `p : Y ⟶ Z'` equal to it; in a cartesian s
 morphism of `Y` over `Z'` arrives as `j ≫ h'` and is equal to, not syntactically, `h ≫ k`. -/
 noncomputable def toRelativeDifferentialsOfEq (p : Y ⟶ Z') (h : Y ⟶ Z) (k : Z ⟶ Z')
     (hp : p = h ≫ k) : relativeDifferentials p ⟶ relativeDifferentials h :=
-  ((Scheme.Modules.pullbackId Y).inv.app (relativeDifferentials p)) ≫
+  ((AlgebraicGeometry.Scheme.Modules.pullbackId Y).inv.app (relativeDifferentials p)) ≫
     relativeDifferentialsMap (𝟙 Y) p h k (by rw [Category.id_comp, hp])
 
 /-- The displaced map of `AlgebraicGeometry.Scheme.Hom.toRelativeDifferentialsOfEq` is
@@ -133,3 +135,4 @@ noncomputable def relativeDifferentialsIsoOfEq (p : Y ⟶ Z') (h : Y ⟶ Z) (k :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

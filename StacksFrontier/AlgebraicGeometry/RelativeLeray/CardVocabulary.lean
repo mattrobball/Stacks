@@ -61,7 +61,7 @@ Note that `Modules`, `pushforward` and `ringCatSheaf` are in the **root** namesp
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -75,7 +75,7 @@ statement of [Stacks, Tag 01F6], and `SheafOfModules.{u} (structureSheafRing X)`
 The binder is written `RingedSpace.{u}`, as the tag writes it; it elaborates to
 `RingedSpace.{u, u}`, since the right-hand side is declared there. -/
 theorem modules_eq_sheafOfModules_ringSheaf (X : RingedSpace.{u}) :
-    _root_.Modules X = SheafOfModules.{u} (structureSheafRing X) :=
+    Modules X = SheafOfModules.{u} (structureSheafRing X) :=
   rfl
 
 /-- **The two spellings of pushforward agree.** `pushforward f`, the functor used by the
@@ -83,7 +83,7 @@ statement of [Stacks, Tag 01F6], and `modulePushforward f`, the one used in this
 the same functor: both are `SheafOfModules.pushforward` applied to the morphism of structure
 sheaves obtained by whiskering `f.hom.c`. -/
 theorem pushforward_eq_modulePushforward {X Y : RingedSpace.{u}} (f : X ⟶ Y) :
-    _root_.pushforward f = modulePushforward f :=
+    pushforward f = modulePushforward f :=
   rfl
 
 end Stacks.RelativeLeray

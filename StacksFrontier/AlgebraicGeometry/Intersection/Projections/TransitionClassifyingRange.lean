@@ -50,9 +50,10 @@ are irreducible.
 * [Stacks Project, Tag 01M0](https://stacks.math.columbia.edu/tag/01M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
 
@@ -548,3 +549,4 @@ end ProjectiveSpaceOfModule
 end AlgebraicGeometry
 
 end
+end Stacks

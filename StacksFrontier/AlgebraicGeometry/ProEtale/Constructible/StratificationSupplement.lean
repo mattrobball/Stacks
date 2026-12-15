@@ -11,36 +11,39 @@ so that `StacksFrontier.AlgebraicGeometry.ProEtale.Constructible.Stratification`
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.ConstructibleStratification
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable {X : Scheme.{u}} {U : X.Opens}
+variable {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
 
 /-- The partition of an open subscheme `U` with the single stratum `U`, immersed by its open
 immersion. -/
-public def single (X : Scheme.{u}) (U : X.Opens) : ConstructibleStratification X U where
+public def single (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) : ConstructibleStratification X U where
   n := 1
   piece _ := U
   inclusion _ := U.ι
   isImmersion _ := inferInstance
-  contained _ := by rw [Scheme.Opens.range_ι]
+  contained _ := by rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   constructible _ := by
-    rw [Scheme.Opens.range_ι, show U.ι.base ⁻¹' (U : Set X) = Set.univ from
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, show U.ι.base ⁻¹' (U : Set X) = Set.univ from
       Set.eq_univ_of_forall fun x => x.property]
     exact Topology.IsConstructible.univ
   pairwise_disjoint i j hij := absurd (Subsingleton.elim i j) hij
-  covers := by simp only [Scheme.Opens.range_ι, Set.iUnion_const]
+  covers := by simp only [AlgebraicGeometry.Scheme.Opens.range_ι, Set.iUnion_const]
 
 /-- `r.Refines s` says that every stratum of `r` is immersed in some stratum of `s`, compatibly
 with the two inclusions into the ambient scheme. -/
 public def Refines (r s : ConstructibleStratification X U) : Prop :=
   ∀ k : Fin r.n, ∃ (i : Fin s.n) (a : r.piece k ⟶ s.piece i),
-    IsImmersion a ∧ a ≫ s.inclusion i = r.inclusion k
+    AlgebraicGeometry.IsImmersion a ∧ a ≫ s.inclusion i = r.inclusion k
 
 /-- Every partition refines itself. -/
 @[refl]
@@ -63,19 +66,19 @@ of the images of the two strata. -/
 public theorem range_pullback_fst_comp (i : Fin s.n) (j : Fin t.n) :
     Set.range (Limits.pullback.fst (s.inclusion i) (t.inclusion j) ≫ s.inclusion i).base =
       Set.range (s.inclusion i).base ∩ Set.range (t.inclusion j).base :=
-  Scheme.Pullback.range_fst_comp (s.inclusion i) (t.inclusion j)
+  AlgebraicGeometry.Scheme.Pullback.range_fst_comp (s.inclusion i) (t.inclusion j)
 
 /-- The projection of the fibre product of two strata onto a stratum of `s` is an immersion, as a
 base change of the immersion of the stratum of `t`. -/
 public theorem isImmersion_pullback_fst (i : Fin s.n) (j : Fin t.n) :
-    IsImmersion (Limits.pullback.fst (s.inclusion i) (t.inclusion j)) := by
+    AlgebraicGeometry.IsImmersion (Limits.pullback.fst (s.inclusion i) (t.inclusion j)) := by
   have := t.isImmersion j
   infer_instance
 
 /-- The projection of the fibre product of two strata onto a stratum of `t` is an immersion, as a
 base change of the immersion of the stratum of `s`. -/
 public theorem isImmersion_pullback_snd (i : Fin s.n) (j : Fin t.n) :
-    IsImmersion (Limits.pullback.snd (s.inclusion i) (t.inclusion j)) := by
+    AlgebraicGeometry.IsImmersion (Limits.pullback.snd (s.inclusion i) (t.inclusion j)) := by
   have := s.isImmersion i
   infer_instance
 
@@ -145,3 +148,4 @@ end Scheme.ConstructibleStratification
 
 end AlgebraicGeometry
 end
+end Stacks

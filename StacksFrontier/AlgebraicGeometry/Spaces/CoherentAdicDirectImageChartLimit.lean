@@ -60,6 +60,7 @@ on limits of global sections by the scheme-level theorem on formal functions.
 * [Stacks Project, Tag 02OC](https://stacks.math.columbia.edu/tag/02OC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -67,13 +68,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
 
 /-- The cartesian projection `V ×_Y X ⟶ V` of the base change of a chart, on chart schemes. -/
@@ -83,12 +85,12 @@ abbrev chartBaseChangeMorphism (V : SmallEtale B S hS Y.obj) :
 
 /-- For `g : Z ⟶ T` and an open `O` of `Z`, the map `Γ(T, ⊤) ⟶ Γ(O, ⊤)` induced by `g.appLE ⊤ O`
 agrees with the composite of `g.appTop` and the global sections of the inclusion `O.ι`. -/
-theorem appLE_top_comp_topIso_inv {Z T : Scheme.{u}} (g : Z ⟶ T) (O : Z.Opens)
+theorem appLE_top_comp_topIso_inv {Z T : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ T) (O : Z.Opens)
     (e : O ≤ g ⁻¹ᵁ ⊤) :
     O.topIso.inv.hom.comp (g.appLE ⊤ O e).hom = O.ι.appTop.hom.comp g.appTop.hom := by
   rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp]
   congr 1
-  rw [Scheme.Opens.topIso_inv, Scheme.Opens.ι_appTop]
+  rw [AlgebraicGeometry.Scheme.Opens.topIso_inv, AlgebraicGeometry.Scheme.Opens.ι_appTop]
   exact (Category.assoc _ _ _).trans (congrArg (g.app ⊤ ≫ ·)
     ((Z.presheaf.map_comp _ _).symm.trans (congrArg Z.presheaf.map (Subsingleton.elim _ _))))
 
@@ -98,18 +100,18 @@ variable (J : (SheafOfModules.unit (smallEtaleRingSheaf B S hS Y.obj Y.property)
 ideal `f⁻¹𝓙 · 𝒪_X` over every affine open.** -/
 theorem map_topIso_inv_ideal_comap_ofIdealTop
     (hJ : IsCartesianOnAffineCharts (hF := Y.property) J.toSheafOfModules)
-    (V : SmallEtale B S hS Y.obj) (hV : IsAffine (chartScheme V))
+    (V : SmallEtale B S hS Y.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (O : (chartScheme ((smallBaseChange B S hS f hf).obj V)).affineOpens) :
     Ideal.map O.val.topIso.inv.hom
-        (((Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V)).comap
+        (((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V)).comap
           (chartBaseChangeMorphism B S hS f hf V)).ideal O) =
       (pullbackIdealSubsheaf B S hS f hf J).obj
         (op ((chartOpens B S hS ((smallBaseChange B S hS f hf).obj V)).obj O.val)) := by
   have e : (O : (chartScheme ((smallBaseChange B S hS f hf).obj V)).Opens) ≤
       chartBaseChangeMorphism B S hS f hf V ⁻¹ᵁ ⊤ := le_top
   have h1 := Stacks.IdealSheaf.ideal_comap_appLE
-    (Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
-    (chartBaseChangeMorphism B S hS f hf V) ⟨⊤, isAffineOpen_top (chartScheme V)⟩ O e
+    (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
+    (chartBaseChangeMorphism B S hS f hf V) ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme V)⟩ O e
   refine (congrArg (Ideal.map O.val.topIso.inv.hom) (h1.trans (congrArg _
     (Stacks.Coherent.ofIdealTop_ideal_top (chartScheme V) _)))).trans ?_
   refine (Ideal.map_map _ _).trans ?_
@@ -136,8 +138,8 @@ coherent.**  It is isomorphic to the chart transport `AlgebraicGeometry.Space.ch
 which is. -/
 theorem isCoherent_chartRestrictionSheaf (M : Modules.{u, u} B S hS Z.obj Z.property)
     (hM : IsCoherent B S hS Z.obj Z.property M) (A : SmallEtale B S hS Z.obj)
-    (hA : IsLocallyNoetherian (chartScheme A)) :
-    (chartRestrictionSheaf B S hS Z M A).IsCoherent :=
+    (hA : AlgebraicGeometry.IsLocallyNoetherian (chartScheme A)) :
+    (Root.SheafOfModules.IsCoherent (chartRestrictionSheaf B S hS Z M A)) :=
   Stacks.AlgebraicGeometry.RelativeSerreVanishing.isCoherent_of_iso
     ((restrictToChartIsoChartSchemeModule B S hS Z M hM.toIsQuasicoherentOnSite A).symm ≪≫
       restrictToChartIsoChartRestrictionSheaf B S hS Z M A)
@@ -164,7 +166,7 @@ variable (Z : AlgebraicSpaces B S hS)
           (smallEtaleRingedSite B S hS Z.obj Z.property).O))).Submodule)
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     (M : Modules.{u, u} B S hS Z.obj Z.property) (hM : IsCoherent B S hS Z.obj Z.property M)
-    (A : SmallEtale B S hS Z.obj) [IsLocallyNoetherian (chartScheme A)]
+    (A : SmallEtale B S hS Z.obj) [AlgebraicGeometry.IsLocallyNoetherian (chartScheme A)]
     (Ibar : (chartScheme A).IdealSheafData)
     (hIbar : ∀ O : (chartScheme A).affineOpens,
       Ideal.map O.val.topIso.inv.hom (Ibar.ideal O) =
@@ -251,9 +253,9 @@ end ChartCompletion
 
 /-- The chart restriction of a coherent module to the base change of a chart is coherent. -/
 private theorem isCoherent_chartRestrictionSheaf_baseChange (V : SmallEtale B S hS Y.obj)
-    [IsLocallyNoetherian (chartScheme ((smallBaseChange B S hS f hf).obj V))]
+    [AlgebraicGeometry.IsLocallyNoetherian (chartScheme ((smallBaseChange B S hS f hf).obj V))]
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F) :
-    (chartRestrictionSheaf B S hS X F ((smallBaseChange B S hS f hf).obj V)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (chartRestrictionSheaf B S hS X F ((smallBaseChange B S hS f hf).obj V))) :=
   (chartRestrictionCoherent B S hS X F hF ((smallBaseChange B S hS f hf).obj V)).property
 
 /-! ### The towers of sections over an affine chart of the target -/
@@ -266,16 +268,16 @@ variable (J : (SheafOfModules.unit.{u}
     (hJ : IsCartesianOnAffineCharts J.toSheafOfModules)
     (hIcart : IsCartesianOnAffineCharts (pullbackIdealSubsheaf B S hS f hf J).toSheafOfModules)
     [hXloc : Fact
-        (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hIq : (pullbackIdealSubsheaf B S hS f hf J).toSheafOfModules.IsQuasicoherentOnSite)
-    (V : SmallEtale B S hS Y.obj) [hV : IsAffine (chartScheme V)]
-    [hWN : IsLocallyNoetherian (chartScheme ((smallBaseChange B S hS f hf).obj V))]
+        (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hIq : (SheafOfModules.IsQuasicoherentOnSite (pullbackIdealSubsheaf B S hS f hf J).toSheafOfModules))
+    (V : SmallEtale B S hS Y.obj) [hV : AlgebraicGeometry.IsAffine (chartScheme V)]
+    [hWN : AlgebraicGeometry.IsLocallyNoetherian (chartScheme ((smallBaseChange B S hS f hf).obj V))]
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
 
 /-- The Zariski ideal of the chart's scheme of `V ×_Y X` which `𝓙` induces through `V`. -/
 abbrev chartBaseChangeIdeal :
     (chartScheme ((smallBaseChange B S hS f hf).obj V)).IdealSheafData :=
-  (Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V)).comap
+  (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V)).comap
     (chartBaseChangeMorphism B S hS f hf V)
 
 omit hXloc hWN in
@@ -295,15 +297,15 @@ abbrev chartCompletionTower : ℕᵒᵖ ⥤ ModuleCat.{u} (chartRing B S hS Y.ob
   ((Stacks.Algebraization.completionFunctor (chartScheme ((smallBaseChange B S hS f hf).obj V))
       (chartBaseChangeIdeal B S hS f hf J V)).obj
       (chartRestrictionCoherent B S hS X F hF ((smallBaseChange B S hS f hf).obj V))).obj ⋙
-    Scheme.Modules.pushforward (chartBaseChangeMorphism B S hS f hf V) ⋙
-      Stacks.Algebraization.affineSectionFunctor ⟨⊤, isAffineOpen_top (chartScheme V)⟩
+    AlgebraicGeometry.Scheme.Modules.pushforward (chartBaseChangeMorphism B S hS f hf V) ⋙
+      Stacks.Algebraization.affineSectionFunctor ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme V)⟩
 
 /-- The tower of sections over `V` of the direct image of the completion of `𝓕`. -/
 abbrev directImageCompletionTower : ℕᵒᵖ ⥤ ModuleCat.{u} (chartRing B S hS Y.obj Y.property V) :=
   ((completionFunctor B S hS X.obj X.property (pullbackIdealSubsheaf B S hS f hf J) hIq).obj
       ⟨F, hF⟩).obj ⋙
     baseChangeDirectImage B S hS f hf ⋙
-      SheafOfModules.evaluation
+      _root_.SheafOfModules.evaluation
         (Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B S hS Y.obj Y.property).O) (op V)
 
@@ -394,19 +396,19 @@ theorem directImageCompletionTowerIso_hom_app (n : ℕ)
 
 section BaseTower
 
-variable [hVN : IsLocallyNoetherian (chartScheme V)]
+variable [hVN : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V)]
     [hgp : _root_.AlgebraicGeometry.IsProper (chartBaseChangeMorphism B S hS f hf V)]
     [hYloc : Fact
-        (HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hJq : J.toSheafOfModules.IsQuasicoherentOnSite)
+        (HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hJq : (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules))
     (hFF : IsCoherent B S hS Y.obj Y.property ((baseChangeDirectImage B S hS f hf).obj F))
 
 /-- The direct image of the chart restriction of `𝓕` to the chart's scheme of `V`, as a coherent
 module. -/
 abbrev chartDirectImageCoherent : SheafOfModules.CoherentModules (chartScheme V).ringCatSheaf :=
-  haveI : (chartRestrictionSheaf B S hS X F ((smallBaseChange B S hS f hf).obj V)).IsCoherent :=
+  haveI : (Root.SheafOfModules.IsCoherent (chartRestrictionSheaf B S hS X F ((smallBaseChange B S hS f hf).obj V))) :=
     isCoherent_chartRestrictionSheaf B S hS X F hF _ inferInstance
-  ⟨(Scheme.Modules.pushforward (chartBaseChangeMorphism B S hS f hf V)).obj
+  ⟨(AlgebraicGeometry.Scheme.Modules.pushforward (chartBaseChangeMorphism B S hS f hf V)).obj
     (chartRestrictionSheaf B S hS X F ((smallBaseChange B S hS f hf).obj V)),
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward _ _⟩
 
@@ -414,14 +416,14 @@ abbrev chartDirectImageCoherent : SheafOfModules.CoherentModules (chartScheme V)
 abbrev chartDirectImageCompletionTower : ℕᵒᵖ ⥤ ModuleCat.{u} (chartRing B S hS Y.obj
     Y.property V) :=
   ((Stacks.Algebraization.completionFunctor (chartScheme V)
-      (Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))).obj
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))).obj
       (chartDirectImageCoherent B S hS f hf V F hF)).obj ⋙
-    Stacks.Algebraization.affineSectionFunctor ⟨⊤, isAffineOpen_top (chartScheme V)⟩
+    Stacks.Algebraization.affineSectionFunctor ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme V)⟩
 
 /-- The tower of sections over `V` of the completion of `f_*𝓕`. -/
 abbrev completionDirectImageTower : ℕᵒᵖ ⥤ ModuleCat.{u} (chartRing B S hS Y.obj Y.property V) :=
   ((completionFunctor B S hS Y.obj Y.property J hJq).obj ⟨_, hFF⟩).obj ⋙
-    SheafOfModules.evaluation
+    _root_.SheafOfModules.evaluation
       (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS Y.obj Y.property).O) (op V)
 
@@ -429,14 +431,14 @@ abbrev completionDirectImageTower : ℕᵒᵖ ⥤ ModuleCat.{u} (chartRing B S h
 chart `V`. -/
 abbrev chartGlobalSections : (chartScheme V).Modules ⥤ ModuleCat.{u} (chartRing B S hS Y.obj
     Y.property V) :=
-  Stacks.Algebraization.affineSectionFunctor ⟨⊤, isAffineOpen_top (chartScheme V)⟩
+  Stacks.Algebraization.affineSectionFunctor ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme V)⟩
 
 /-- The global sections over the chart's scheme of `V` of a direct image from the chart's scheme of
 `V ×_Y X` are the global sections there, additively. -/
 def chartGlobalSectionsPushforwardAddEquiv
     (N : (chartScheme ((smallBaseChange B S hS f hf).obj V)).Modules) :
     (chartGlobalSections B S hS V).obj
-        ((Scheme.Modules.pushforward (chartBaseChangeMorphism B S hS f hf V)).obj N) ≃+
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (chartBaseChangeMorphism B S hS f hf V)).obj N) ≃+
       (Γ(N, ⊤) : Type u) :=
   AddEquiv.refl _
 
@@ -447,7 +449,7 @@ theorem chartGlobalSectionsPushforwardAddEquiv_smul
     (N : (chartScheme ((smallBaseChange B S hS f hf).obj V)).Modules)
     (r : chartRing B S hS Y.obj Y.property V)
     (y : (chartGlobalSections B S hS V).obj
-        ((Scheme.Modules.pushforward (chartBaseChangeMorphism B S hS f hf V)).obj N)) :
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (chartBaseChangeMorphism B S hS f hf V)).obj N)) :
     chartGlobalSectionsPushforwardAddEquiv B S hS f hf V N (r • y) =
       (chartBaseChangeMorphism B S hS f hf V).appTop r •
         chartGlobalSectionsPushforwardAddEquiv B S hS f hf V N y := rfl
@@ -513,7 +515,7 @@ abbrev chartDirectImageProjection (n : ℕ) :
       chartRing B S hS Y.obj Y.property V]
       (chartDirectImageCompletionTower B S hS f hf J V F hF).obj (op n) :=
   ((chartGlobalSections B S hS V).map (Stacks.Algebraization.completionProjection (chartScheme V)
-    (Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
+    (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
     (chartDirectImageCoherent B S hS f hf V F hF) n)).hom
 
 /-- The `n`-th term of the scheme-side base tower is the quotient of the global sections of the
@@ -530,18 +532,18 @@ def chartDirectImageTowerQuotientEquiv (n : ℕ) :
         ((chartGlobalSections B S hS V).obj (chartDirectImageCoherent B S hS f hf V F hF).obj)) =
       LinearMap.ker (chartDirectImageProjection B S hS f hf J V F hF n) := by
     have h := Stacks.Algebraization.completionProjection_app_ker (chartScheme V)
-      (Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
-      (chartDirectImageCoherent B S hS f hf V F hF) n ⟨⊤, isAffineOpen_top (chartScheme V)⟩
-    have h0 : (Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V)).ideal
-        ⟨⊤, isAffineOpen_top (chartScheme V)⟩ = chartSectionsIdeal B S hS Y J V :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
+      (chartDirectImageCoherent B S hS f hf V F hF) n ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme V)⟩
+    have h0 : (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V)).ideal
+        ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme V)⟩ = chartSectionsIdeal B S hS Y J V :=
       Stacks.Coherent.ofIdealTop_ideal_top (chartScheme V) _
     exact (h.trans (congrArg (fun I : Ideal Γ(chartScheme V, ⊤) =>
       I ^ (n + 1) • (⊤ : Submodule Γ(chartScheme V, ⊤) _)) h0)).symm
   (Submodule.quotEquivOfEq _ _ hker).trans
     (LinearMap.quotKerEquivOfSurjective _
       (Stacks.Algebraization.completionProjection_app_surjective (chartScheme V)
-        (Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
-        (chartDirectImageCoherent B S hS f hf V F hF) n ⟨⊤, isAffineOpen_top (chartScheme V)⟩))
+        (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
+        (chartDirectImageCoherent B S hS f hf V F hF) n ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme V)⟩))
 
 include hJ hFF in
 /-- **The two base towers agree levelwise**, on the sections over `V` of the ideal-power
@@ -606,7 +608,7 @@ theorem directImageIdealPowerQuotientSectionsEquiv_naturality {m n : ℕ} (h : m
   have e2 := congrArg
       (fun φ => φ.val.app (op ⊤) (chartDirectImageSectionsEquiv B S hS f hf V F hF x))
     (Stacks.Algebraization.completionProjection_naturality_le (chartScheme V)
-      (Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
       (chartDirectImageCoherent B S hS f hf V F hF) h)
   exact ((congrArg (directImageIdealPowerQuotientSectionsEquiv B S hS f hf J hJ V F hF hFF m)
       e1).trans
@@ -642,11 +644,11 @@ this is checked once; at `M = f_*𝓕` the two spellings of the sections would b
 theorem completionFunctor_obj_comp_evaluation_map_apply (M : Modules.{u, u} B S hS Y.obj Y.property)
     (hM : IsCoherent B S hS Y.obj Y.property M) {m n : ℕ} (h : m ≤ n)
     (y : (((completionFunctor B S hS Y.obj Y.property J hJq).obj ⟨M, hM⟩).obj ⋙
-      SheafOfModules.evaluation
+      _root_.SheafOfModules.evaluation
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)
           (op V)).obj (op n)) :
     (((completionFunctor B S hS Y.obj Y.property J hJq).obj ⟨M, hM⟩).obj ⋙
-      SheafOfModules.evaluation
+      _root_.SheafOfModules.evaluation
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)
           (op V)).map (homOfLE h).op y =
       (idealPowerQuotientMapOfLE B S hS Y.obj Y.property J (Nat.add_le_add_right h 1) M).val.app
@@ -682,7 +684,7 @@ abbrev directImageCompletionComparisonTower :
     completionDirectImageTower B S hS f hf J V F hJq hFF ⟶
       directImageCompletionTower B S hS f hf J hIq V F hF :=
   Functor.whiskerRight (directImageCompletionComparison B S hS f hf J hJq hIq ⟨F, hF⟩ hFF)
-    (SheafOfModules.evaluation
+    (_root_.SheafOfModules.evaluation
       (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS Y.obj Y.property).O) (op V))
 
@@ -690,14 +692,14 @@ abbrev directImageCompletionComparisonTower :
 abbrev chartPushforwardCompletionComparisonTower :
     chartDirectImageCompletionTower B S hS f hf J V F hF ⟶ chartCompletionTower B S hS f hf J V F
         hF :=
-  haveI : (chartRestrictionSheaf B S hS X F ((smallBaseChange B S hS f hf).obj V)).IsCoherent :=
+  haveI : (Root.SheafOfModules.IsCoherent (chartRestrictionSheaf B S hS X F ((smallBaseChange B S hS f hf).obj V))) :=
     (chartRestrictionCoherent B S hS X F hF ((smallBaseChange B S hS f hf).obj V)).property
-  haveI : ((Scheme.Modules.pushforward (chartBaseChangeMorphism B S hS f hf V)).obj
-      (chartRestrictionSheaf B S hS X F ((smallBaseChange B S hS f hf).obj V))).IsCoherent :=
+  haveI : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward (chartBaseChangeMorphism B S hS f hf V)).obj
+      (chartRestrictionSheaf B S hS X F ((smallBaseChange B S hS f hf).obj V)))) :=
     (chartDirectImageCoherent B S hS f hf V F hF).property
   Functor.whiskerRight (Stacks.Coherent.pushforwardCompletionComparison
     (chartBaseChangeMorphism B S hS f hf V)
-    (Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
+    (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
     (chartRestrictionSheaf B S hS X F ((smallBaseChange B S hS f hf).obj V)))
     (chartGlobalSections B S hS V)
 
@@ -713,8 +715,8 @@ theorem directImageCompletionComparisonTower_comp_iso :
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS Y.obj Y.property _
       hFF.toIsQuasicoherentOnSite) (n.unop + 1) hV y
   have := isCoherent_chartRestrictionSheaf_baseChange B S hS f hf V F hF
-  have : ((Scheme.Modules.pushforward (chartBaseChangeMorphism B S hS f hf V)).obj
-      (chartRestrictionSheaf B S hS X F ((smallBaseChange B S hS f hf).obj V))).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward (chartBaseChangeMorphism B S hS f hf V)).obj
+      (chartRestrictionSheaf B S hS X F ((smallBaseChange B S hS f hf).obj V)))) :=
     (chartDirectImageCoherent B S hS f hf V F hF).property
   have hc : ((directImageCompletionComparison B S hS f hf J hJq hIq ⟨F, hF⟩ hFF).app n).val.app
       (op V) ((cokernel.π (idealPowerMultiple B S hS Y.obj Y.property J (n.unop + 1)
@@ -736,7 +738,7 @@ theorem directImageCompletionComparisonTower_comp_iso :
   have hS' := congrArg
       (fun φ => φ.val.app (op ⊤) (chartDirectImageSectionsEquiv B S hS f hf V F hF x))
     (Stacks.Coherent.pushforwardCompletionComponent_π (chartBaseChangeMorphism B S hS f hf V)
-      (Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
       (chartRestrictionSheaf B S hS X F ((smallBaseChange B S hS f hf).obj V)) n.unop)
   refine ((congrArg (chartBaseChangeTowerEquiv B S hS f hf J hJ hIcart V F hF n.unop) hc).trans
     ((congrArg ((chartBaseChangeCompletionIso B S hS f hf J hJ hIcart V F hF n.unop).hom.val.app
@@ -744,7 +746,7 @@ theorem directImageCompletionComparisonTower_comp_iso :
   refine hS'.symm.trans ?_
   exact congrArg (((Stacks.Coherent.pushforwardCompletionComparison
       (chartBaseChangeMorphism B S hS f hf V)
-      (Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
       (chartRestrictionSheaf B S hS X F ((smallBaseChange B S hS f hf).obj V))).app n).val.app
         (op ⊤))
     (completionDirectImageTowerEquiv_π B S hS f hf J hJ V F hF hJq hFF n.unop x).symm
@@ -762,7 +764,7 @@ theorem isIso_limMap_directImageCompletionComparisonTower
   have : IsIso (limMap (chartPushforwardCompletionComparisonTower B S hS f hf J V F hF)) :=
     Stacks.Coherent.isIso_limMap_affineSections_pushforwardCompletionComparison
       (chartBaseChangeMorphism B S hS f hf V)
-      (Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartSectionsIdeal B S hS Y J V))
       (chartRestrictionSheaf B S hS X F ((smallBaseChange B S hS f hf).obj V))
   have h : directImageCompletionComparisonTower B S hS f hf J hIq V F hF hJq hFF =
       (completionDirectImageTowerIso B S hS f hf J hJ' V F hF hJq hFF).hom ≫
@@ -786,3 +788,4 @@ end Towers
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -30,18 +30,20 @@ between affine objects), and applies
   bijective, then `𝒪(x) ⊗_{𝒪(y)} 𝓖(y) ⟶ 𝓖(x)` is bijective.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.TerminalBaseChange
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.TerminalBaseChange
 open Stacks.PresheafOfModules
 
 universe u v w m
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- Under the hypotheses of
 `bijective_restrictionBaseChange_of_isLocallyBijectiveRestrictModulePullbackComparison`,
@@ -53,8 +55,8 @@ theorem exists_lift_bijective_restrictionBaseChange_of_isLocallyBijectivePullbac
     (hG : IsLocallyQuasicoherent B E h S hS p hp G₀) {x y : 𝒳} (φ : x ⟶ y)
     (hφ : IsLocallyBijectiveRestrictModulePullbackComparisonUnivLE.{u, v, w, max (u + 1) v w m}
       B E h S hS p hp (etaleTopology B) (etaleTopology_le_topology B) φ G₀)
-    (hx : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x))
-    (hy : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj y)) :
+    (hx : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x))
+    (hy : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj y)) :
     letI := isEquivalence_overPost B S hS p hp x
     letI := isEquivalence_overPost B S hS p hp y
     ∃ φ' : ((Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).inv.obj
@@ -78,17 +80,17 @@ theorem exists_lift_bijective_restrictionBaseChange_of_isLocallyBijectivePullbac
   obtain ⟨hMx, hqx⟩ := hG.2 x
   let X := smallEtaleFinal B E h S hS p y
   have hX : IsTerminal X := SmallEtale.finalIsTerminal E _ _
-  have hXa : IsAffine ((SmallEtale.toScheme E _ _).obj X) := hy
+  have hXa : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj X) := hy
   let b := smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p φ)
   have hbX : IsTerminal (b.obj X) := hX.isTerminalObj b
-  have hbXa : IsAffine ((SmallEtale.toScheme E _ _).obj (b.obj X)) := by
+  have hbXa : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj (b.obj X)) := by
     have e := hbX.uniqueUpToIso (SmallEtale.finalIsTerminal E _ (contains_base B E h S hS p x))
-    have : IsAffine ((SmallEtale.toScheme E _ _).obj
+    have : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj
       (SmallEtale.final E _ (contains_base B E h S hS p x))) := hx
-    exact IsAffine.of_isIso ((SmallEtale.toScheme E _ _).map e.hom)
+    exact AlgebraicGeometry.IsAffine.of_isIso ((SmallEtale.toScheme E _ _).map e.hom)
   have : HasSheafify (SmallEtale.topology E _ (contains_base B E h S hS p y))
       AddCommGrpCat.{max (u + 1) v w m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) v w m, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) v w m, u, u + 1} _
   have : ∀ z : 𝒳, (SmallEtale.topology E _ (contains_base B E h S hS p z)).WEqualsLocallyBijective
       AddCommGrpCat.{max (u + 1) v w m} := fun _ =>
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max (u + 1) v w m,
@@ -154,8 +156,8 @@ theorem bijective_restrictionBaseChange_of_isLocallyBijectiveRestrictModulePullb
     (hG : IsLocallyQuasicoherent B E h S hS p hp G₀) {x y : 𝒳} (φ : x ⟶ y)
     (hφ : IsLocallyBijectiveRestrictModulePullbackComparisonUnivLE.{u, v, w, max (u + 1) v w m}
       B E h S hS p hp (etaleTopology B) (etaleTopology_le_topology B) φ G₀)
-    (hx : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x))
-    (hy : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj y)) :
+    (hx : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x))
+    (hy : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj y)) :
     Function.Bijective (restrictionBaseChange.{v, w, u, max (u + 1) v w m}
       (R := (structureSheaf B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
       G₀ φ.op) := by
@@ -168,10 +170,10 @@ theorem bijective_restrictionBaseChange_of_isLocallyBijectiveRestrictModulePullb
   have hX : IsTerminal X := SmallEtale.finalIsTerminal E _ _
   let b := smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p φ)
   have hbX : IsTerminal (b.obj X) := hX.isTerminalObj b
-  have hyo := Over.isIso_hom_of_isTerminal (IsTerminal.isTerminalObj
+  have hyo := CategoryTheory.Over.isIso_hom_of_isTerminal (IsTerminal.isTerminalObj
     (Over.post (X := y) (p ⋙ Over.forget (B.obj hS))).inv _
     (isTerminal_smallEtaleInclusion_obj_final B E h S hS p y))
-  have hxo := Over.isIso_hom_of_isTerminal (IsTerminal.isTerminalObj
+  have hxo := CategoryTheory.Over.isIso_hom_of_isTerminal (IsTerminal.isTerminalObj
     (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).inv _
     (IsTerminal.ofIso (isTerminal_smallEtaleInclusion_obj_final B E h S hS p x)
       ((smallEtaleInclusion B E h (p.obj x).left.obj (contains_base B E h S hS p x)).mapIso
@@ -184,3 +186,4 @@ theorem bijective_restrictionBaseChange_of_isLocallyBijectiveRestrictModulePullb
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

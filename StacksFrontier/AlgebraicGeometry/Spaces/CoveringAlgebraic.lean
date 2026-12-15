@@ -83,9 +83,10 @@ flatness and local finite presentation from `Xᵢ ⟶ S`.
 * [Stacks Project, Tag 04SK](https://stacks.math.columbia.edu/tag/04SK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v₁ u₁ u
 
@@ -104,6 +105,7 @@ theorem IsTerminal.isPullback_prod {C : Type u₁} [Category.{v₁} C] {T : C} (
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The presheaf on the big fppf site of `S` represented by the base, that is by the terminal
 object `Over.mk (𝟙 (B.obj hS))` of the site, is a terminal object of the category of
@@ -112,12 +114,12 @@ presheaves on the site.
 Yoneda preserves limits, so this is the terminality of the base in the site, transported. The
 structure morphism of a presheaf `F` of the site over `S` is the resulting unique morphism
 `(isTerminal_yoneda_obj_base B S hS).from F`. -/
-noncomputable def isTerminal_yoneda_obj_base (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def isTerminal_yoneda_obj_base (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     IsTerminal (yoneda.obj (Over.mk (𝟙 (B.obj hS))) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Over.mkIdTerminal.isTerminalObj yoneda _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The restriction of a presheaf to an object of the site is a base change.** For an object
 `a` of the big fppf site of `S` and a presheaf `F` on that site, the square with the two
@@ -135,7 +137,7 @@ theorem isPullback_prod_fst_snd_yoneda_obj (a : BigFppfOver B S hS)
       yoneda.map (Over.mkIdTerminal.from a) :=
     (isTerminal_yoneda_obj_base B S hS).hom_ext _ _
   rw [← he]
-  exact (isTerminal_yoneda_obj_base B S hS).isPullback_prod (yoneda.obj a) F
+  exact (CategoryTheory.Limits.IsTerminal.isPullback_prod (isTerminal_yoneda_obj_base B S hS) (yoneda.obj a) F)
 
 /-- **The projection from the restriction of a presheaf to an object of the site is
 representable.** It is the base change of a morphism of the site along the structure morphism
@@ -158,7 +160,7 @@ with `P`.
 For a member of an fppf covering of the base this gives flatness and local finite
 presentation of `h_a × F ⟶ F`, which is what Stacks 04SK feeds to the bootstrap theorem
 Stacks 04S6. -/
-theorem presheaf_prod_snd {P : MorphismProperty Scheme.{u}} (hP : P.IsStableUnderBaseChange)
+theorem presheaf_prod_snd {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hP : P.IsStableUnderBaseChange)
     (a : BigFppfOver B S hS) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hPa : P ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from a))) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
@@ -238,3 +240,4 @@ lemma epi_coverCoproductProj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

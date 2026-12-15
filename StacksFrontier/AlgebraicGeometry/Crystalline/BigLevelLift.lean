@@ -39,6 +39,7 @@ pullbacks of sheaves of modules.
   functors of `u_e` are equivalences.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -51,8 +52,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -321,3 +322,5 @@ instance isEquivalence_overPost_levelChangeBase {e : ℕ} (he : S.IsLevel e)
 end Level
 
 end Crystalline.GlobalCrystallineSituation
+end
+end Stacks

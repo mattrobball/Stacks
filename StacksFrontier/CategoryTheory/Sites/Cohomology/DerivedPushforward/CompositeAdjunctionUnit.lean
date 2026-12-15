@@ -44,15 +44,15 @@ universe u
 
 section Composite
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z)
-  (hmosf : f.u.IsMorphismOfSites Y.J X.J) (hmosg : g.u.IsMorphismOfSites Z.J Y.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
+  (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Z.J Y.J))
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
@@ -69,7 +69,7 @@ isomorphism `Rg_* Rf_* ≅ R(g ∘ f)_*`. -/
 theorem derivedAdjunction_comp_unit_app
     (K : _root_.DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) :
     (derivedAdjunction (g.comp f)
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).unit.app K =
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).unit.app K =
       (derivedAdjunction g hmosg).unit.app K ≫
         (derivedPushforward g).map
           ((derivedAdjunction f hmosf).unit.app ((derivedPullback g).obj K) ≫
@@ -88,7 +88,7 @@ theorem isIso_derivedAdjunction_comp_unit_app
     [IsIso ((derivedAdjunction f hmosf).unit.app ((derivedPullback g).obj K) ≫
       (derivedPushforward f).map ((derivedPullbackCompComparison f g).app K))] :
     IsIso ((derivedAdjunction (g.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).unit.app K) := by
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).unit.app K) := by
   rw [derivedAdjunction_comp_unit_app f g hmosf hmosg K]
   infer_instance
 
@@ -96,12 +96,12 @@ end Composite
 
 section Exact
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 omit [Y.J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 /-- **An exact direct image computes its derived direct image**: the canonical map from the
@@ -130,7 +130,7 @@ theorem isIso_derivedPushforwardUnit_app_of_exact
       (DerivedCategory.Qh ⋙ derivedPushforward f).map g') := hnat ▸ inferInstance
   exact IsIso.of_isIso_comp_right _ ((DerivedCategory.Qh ⋙ derivedPushforward f).map g')
 
-variable (hmos : f.u.IsMorphismOfSites Y.J X.J)
+variable (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
@@ -154,20 +154,20 @@ theorem isIso_derivedAdjunction_unit_app_of_isIso_unit
   have hfac := derivedPullbackPushforwardAdjunctionOfKFlat_unit_fac f hmos
     (fun h ↦ pullbackInvertsQuasiIso_isKFlat f h) P
   have : IsIso ((derivedPullbackComparison f).app P) :=
-    LeftDerivedByResolutions.isIso_app_of_resolutions
+    CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions
       (HomotopyCategory.quasiIso _ _) IsKFlat hasResolutions_isKFlat (pullbackOnHomotopy f)
       (pullbackInvertsQuasiIso_isKFlat f hmos) DerivedCategory.Qh (derivedPullback f)
       (derivedPullbackComparison f) P hP
   have : IsIso ((homotopyPullbackPushforwardAdjunction f).unit.app P) := by
     obtain ⟨L, rfl⟩ := HomotopyCategory.quotient_obj_surjective P
-    have : ∀ n : ℤ, IsIso (((Adjunction.mapHomologicalComplexAdjunction
+    have : ∀ n : ℤ, IsIso (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
         f.pullbackPushforwardAdjunctionTopos (ComplexShape.up ℤ)).unit.app L).f n) :=
       fun n ↦ inferInstanceAs (IsIso (f.pullbackPushforwardAdjunctionTopos.unit.app (L.X n)))
-    have : IsIso ((Adjunction.mapHomologicalComplexAdjunction
+    have : IsIso ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
         f.pullbackPushforwardAdjunctionTopos (ComplexShape.up ℤ)).unit.app L) :=
       HomologicalComplex.Hom.isIso_of_components _
     exact inferInstanceAs (IsIso ((HomotopyCategory.quotient _ _).map
-      ((Adjunction.mapHomologicalComplexAdjunction
+      ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
         f.pullbackPushforwardAdjunctionTopos (ComplexShape.up ℤ)).unit.app L)))
   have := isIso_derivedPushforwardUnit_app_of_exact f
     ((f.pullbackTopos.mapHomotopyCategory (ComplexShape.up ℤ)).obj P)

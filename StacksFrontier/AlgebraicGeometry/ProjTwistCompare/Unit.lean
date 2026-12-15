@@ -66,7 +66,7 @@ variable {S : Type u} {ρ : Type w} [CommRing S] [SetLike ρ S] [AddSubgroupClas
 each point is a homogeneous fraction of equal degrees, whose numerator is homogeneous of the
 degree the degree-zero twist asks for. -/
 public def unitSection (U : (AlgebraicGeometry.Proj 𝒮).Opens)
-    (r : Γ(AlgebraicGeometry.Proj 𝒮, U)) : (twistingSheaf 𝒮 0).val.obj (.op U) := by
+    (r : Γ(AlgebraicGeometry.Proj 𝒮, U)) : (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 0).val.obj (.op U) := by
   refine ⟨fun x => (r.val x).val, fun x => ?_⟩
   obtain ⟨V, hxV, iV, k, num, den, hden, hw⟩ := r.property x
   refine ⟨V, hxV, iV, k, num.val, den.val, ?_, den.property, hden, ?_⟩
@@ -85,7 +85,7 @@ public theorem unitSection_val (U : (AlgebraicGeometry.Proj 𝒮).Opens)
 /-- The unit of the graded twisting algebra on the underlying presheaves of abelian groups. -/
 public def unitPresheafMap :
     (SheafOfModules.unit (AlgebraicGeometry.Proj 𝒮).ringCatSheaf).val.presheaf ⟶
-      (twistingSheaf 𝒮 0).val.presheaf where
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 0).val.presheaf where
   app U := AddCommGrpCat.ofHom
     { toFun := unitSection 𝒮 U.unop
       map_zero' := Subtype.ext (funext fun _ => HomogeneousLocalization.val_zero)
@@ -99,7 +99,7 @@ public def unitPresheafMap :
 /-- **The unit of the graded twisting algebra**: the structure sheaf included into its own
 degree-zero twist. -/
 public def twistUnitMap :
-    SheafOfModules.unit (AlgebraicGeometry.Proj 𝒮).ringCatSheaf ⟶ twistingSheaf 𝒮 0 :=
+    SheafOfModules.unit (AlgebraicGeometry.Proj 𝒮).ringCatSheaf ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒮 0 :=
   ⟨PresheafOfModules.homMk (unitPresheafMap 𝒮) (fun _ _ _ =>
     Subtype.ext (funext fun _ => HomogeneousLocalization.val_mul _ _))⟩
 
@@ -122,7 +122,7 @@ variable {A B : Type u} {σ : Type w} {τ : Type w'}
 public def restrictUnitPresheafMap (ψ : 𝒜 →+*ᵍ ℬ) :
     (SheafOfModules.unit (mapDomain 𝒜 ℬ ψ).toScheme.ringCatSheaf).val.presheaf ⟶
       ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj
-        (twistingSheaf ℬ 0)).val.presheaf where
+        (ProjectiveSpectrum.Proj.twistingSheaf ℬ 0)).val.presheaf where
   app V := AddCommGrpCat.ofHom
     { toFun := unitSection ℬ ((mapDomain 𝒜 ℬ ψ).ι ''ᵁ V.unop)
       map_zero' := Subtype.ext (funext fun _ => HomogeneousLocalization.val_zero)
@@ -136,7 +136,7 @@ public def restrictUnitPresheafMap (ψ : 𝒜 →+*ᵍ ℬ) :
 /-- The unit of `ℬ`'s graded twisting algebra, restricted to `U(ψ)`. -/
 public def restrictTwistUnit (ψ : 𝒜 →+*ᵍ ℬ) :
     SheafOfModules.unit (mapDomain 𝒜 ℬ ψ).toScheme.ringCatSheaf ⟶
-      (Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ 0) :=
+      (Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ 0) :=
   ⟨PresheafOfModules.homMk (restrictUnitPresheafMap 𝒜 ℬ ψ) (fun V r m => by
     refine Subtype.ext (funext fun z => ?_)
     have hL : ((ConcreteCategory.hom ((restrictUnitPresheafMap 𝒜 ℬ ψ).app V)) (r • m)).val z =
@@ -151,7 +151,7 @@ public def restrictTwistUnit (ψ : 𝒜 →+*ᵍ ℬ) :
 public def pushforwardTwistUnit (ψ : 𝒜 →+*ᵍ ℬ) :
     SheafOfModules.unit (AlgebraicGeometry.Proj 𝒜).ringCatSheaf ⟶
       (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).obj
-        ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ 0)) :=
+        ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ 0)) :=
   SheafOfModules.unitToPushforwardObjUnit (mapHom 𝒜 ℬ ψ).toRingCatSheafHom ≫
     (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).map (restrictTwistUnit 𝒜 ℬ ψ)
 

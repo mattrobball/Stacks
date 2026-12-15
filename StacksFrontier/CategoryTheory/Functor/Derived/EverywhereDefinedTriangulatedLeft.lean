@@ -41,12 +41,14 @@ against `s⟦1⟧`, which lies in `W` by compatibility with the shift.
   everywhere-definedness.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Category CategoryTheory.Limits
   CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -66,7 +68,7 @@ restricted along the comparison functor `W/X ⥤ StructuredArrow (L(X)) L` of
 `CategoryTheory.MorphismProperty.overToStructuredArrow`. -/
 noncomputable def derivedCounitCone (X : C) :
     Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F) :=
-  ((RightExtension.mk F' α).coneAt (L.obj X)).whisker (W.overToStructuredArrow L X)
+  ((Functor.RightExtension.mk F' α).coneAt (L.obj X)).whisker ((CategoryTheory.MorphismProperty.overToStructuredArrow W L X))
 
 /-- The vertex of `CategoryTheory.Functor.derivedCounitCone` at `X` is `F'(L(X))`. -/
 @[simp]
@@ -79,7 +81,7 @@ of `F'(L(s))` followed by `α` at `X'`. -/
 @[simp]
 lemma derivedCounitCone_π_app (X : C) (s : W.Over ⊤ X) :
     (derivedCounitCone F W L F' α X).π.app s
-      = F'.map (W.overIso L X s).inv ≫ α.app s.left :=
+      = F'.map ((CategoryTheory.MorphismProperty.overIso W L X s)).inv ≫ α.app s.left :=
   rfl
 
 /-- **The comparison cone is a limit cone**, as soon as `F` has a pointwise left derived functor:
@@ -88,9 +90,9 @@ category to the Kan-extension index category is initial. -/
 noncomputable def isLimitDerivedCounitCone [W.HasRightCalculusOfFractions]
     [F.HasPointwiseLeftDerivedFunctor W] [F'.IsLeftDerivedFunctor α W] (X : C) :
     IsLimit (derivedCounitCone F W L F' α X) :=
-  letI := W.initial_overToStructuredArrow L X
-  (Functor.Initial.isLimitWhiskerEquiv (W.overToStructuredArrow L X)
-      ((RightExtension.mk F' α).coneAt (L.obj X))).symm
+  letI := (CategoryTheory.MorphismProperty.initial_overToStructuredArrow W L X)
+  (Functor.Initial.isLimitWhiskerEquiv ((CategoryTheory.MorphismProperty.overToStructuredArrow W L X))
+      ((Functor.RightExtension.mk F' α).coneAt (L.obj X))).symm
     (Functor.isPointwiseRightKanExtensionOfHasPointwiseLeftDerivedFunctor F' α W (L.obj X))
 
 /-- A limit cone on the pro-object of Tag 05S9 is a value of the left derived functor as soon as
@@ -98,18 +100,18 @@ that pro-object is essentially constant: any two limit cones are canonically iso
 essential-constancy data transports. -/
 theorem isLeftDerivedValueAt_of_isLimit (X : C)
     {c : Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F)}
-    (h : ∃ c', F.IsLeftDerivedValueAt W X c') (hc : IsLimit c) :
-    F.IsLeftDerivedValueAt W X c := by
+    (h : ∃ c', (IsLeftDerivedValueAt F W X c')) (hc : IsLimit c) :
+    (IsLeftDerivedValueAt F W X c) := by
   obtain ⟨c', hc'⟩ := h
-  obtain ⟨s₀, r, hw⟩ := (F.isLeftDerivedValueAt_iff W X c').1 hc'
-  exact (F.isLeftDerivedValueAt_iff W X c).2 ⟨s₀, _, hw.of_iso (hc'.isLimit.uniqueUpToIso hc)⟩
+  obtain ⟨s₀, r, hw⟩ := ((isLeftDerivedValueAt_iff F W X c')).1 hc'
+  exact ((isLeftDerivedValueAt_iff F W X c)).2 ⟨s₀, _, hw.of_iso (hc'.isLimit.uniqueUpToIso hc)⟩
 
 /-- **The comparison cone is a value of the left derived functor** at `X` in the sense of
 Tag 05S9, as soon as the left derived functor is everywhere defined. -/
 theorem isLeftDerivedValueAt_derivedCounitCone [W.HasRightCalculusOfFractions]
-    [F'.IsLeftDerivedFunctor α W] (h : F.IsLeftDerivable W) (X : C) :
-    F.IsLeftDerivedValueAt W X (derivedCounitCone F W L F' α X) :=
-  have := F.hasPointwiseLeftDerivedFunctor_of_isLeftDerivable W h
+    [F'.IsLeftDerivedFunctor α W] (h : (IsLeftDerivable F W)) (X : C) :
+    (IsLeftDerivedValueAt F W X (derivedCounitCone F W L F' α X)) :=
+  have := (hasPointwiseLeftDerivedFunctor_of_isLeftDerivable F W h)
   isLeftDerivedValueAt_of_isLimit F W X (h X) (isLimitDerivedCounitCone F W L F' α X)
 
 /-- The two halves of the isomorphism attached to a morphism of `W` cancel after `F'`, in the
@@ -203,15 +205,15 @@ theorem isTriangulated_comp_of_isLeftDerivable
     (W : MorphismProperty C) [W.IsCompatibleWithTriangulation]
     (L : C ⥤ D) [L.IsLocalization W] [L.CommShift ℤ] [L.IsTriangulated]
     (F' : D ⥤ H) [F'.CommShift ℤ] (α : L ⋙ F' ⟶ F) [NatTrans.CommShift α ℤ]
-    [F'.IsLeftDerivedFunctor α W] (hW : W.IsSaturated)
-    (h : F.IsLeftDerivable W) : (L ⋙ F').IsTriangulated := by
+    [F'.IsLeftDerivedFunctor α W] (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
+    (h : (IsLeftDerivable F W)) : (L ⋙ F').IsTriangulated := by
   have := hW.hasRightCalculusOfFractions
-  have := F.hasPointwiseLeftDerivedFunctor_of_isLeftDerivable W h
+  have := (hasPointwiseLeftDerivedFunctor_of_isLeftDerivable F W h)
   constructor
   intro T hT
   obtain ⟨u, v, w, hdist, hu, hv, hw⟩ :=
-    (F.exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished W hW
-        T hT).2.2.2.2
+    ((exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished F W hW
+        T hT)).2.2.2.2
       (derivedCounitCone F W L F' α T.obj₁)
       (isLeftDerivedValueAt_derivedCounitCone F W L F' α h T.obj₁)
       (derivedCounitCone F W L F' α T.obj₂)
@@ -247,7 +249,7 @@ theorem isTriangulated_of_isLeftDerivable
     (W : MorphismProperty C) [W.IsCompatibleWithTriangulation]
     (L : C ⥤ D) [L.IsLocalization W] [L.CommShift ℤ] [L.IsTriangulated]
     (F' : D ⥤ H) [F'.CommShift ℤ] (α : L ⋙ F' ⟶ F) [NatTrans.CommShift α ℤ]
-    [F'.IsLeftDerivedFunctor α W] (hW : W.IsSaturated) (h : F.IsLeftDerivable W) :
+    [F'.IsLeftDerivedFunctor α W] (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (h : (IsLeftDerivable F W)) :
     F'.IsTriangulated :=
   have := hW.hasLeftCalculusOfFractions
   have := Localization.essSurj_mapArrow L W
@@ -259,3 +261,4 @@ end LeftExact
 end CategoryTheory.Functor
 
 end
+end Stacks

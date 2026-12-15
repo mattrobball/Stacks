@@ -53,9 +53,9 @@ public theorem RegularModelSituation.isGorenstein_of_closedFibreGorenstein
     (h : Stacks.Duality.ClosedFibreGorensteinOfFlat.{u})
     (S : RegularModelSituation.{u}) :
     ∃ hf : ∀ y : Spec (.of S.R), IsLocallyNoetherian (S.X_to_R.fiber y),
-      S.X_to_R.IsGorenstein hf := by
-  let : AlgebraicGeometry.IsGorenstein S.X := isGorenstein_of_isRegular S.X S.regular
+      (AlgebraicGeometry.Scheme.Hom.IsGorenstein S.X_to_R hf) := by
+  let : AlgebraicGeometry.IsGorenstein S.X := AlgebraicGeometry.isGorenstein_of_isRegular S.X S.regular
   let : IsLocallyNoetherian (Spec (CommRingCat.of S.R)) := inferInstance
-  exact Scheme.Hom.isGorenstein_of_flat h S.X_to_R
+  exact AlgebraicGeometry.Scheme.Hom.isGorenstein_of_flat h S.X_to_R
 
 end Stacks.Models

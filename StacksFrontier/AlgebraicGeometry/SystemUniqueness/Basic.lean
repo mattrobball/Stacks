@@ -124,9 +124,10 @@ the expected type has forced the system object to be the image.
   morphisms out of a cofiltered limit.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -156,49 +157,50 @@ instance initial_overMap_of_isThin {T : Type v} [Category.{u} T] [Quiver.IsThin 
 end CategoryTheory
 
 namespace AlgebraicGeometry.LimitNoetherianSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   {D : LimitNoetherianSituation.{v, u} I}
 
 namespace GoodDiagram
 
-variable {X : Scheme.{u}} {f : X ⟶ D.limitScheme} (G : GoodDiagram D f)
+variable {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ D.limitScheme} (G : GoodDiagram D f)
 
 /-! ### Instances that instance search does not chain through on its own -/
 
 /-- The closed embedding of the scheme-theoretic image at a stage. -/
 instance isClosedImmersion_stageMap_imageι (j : Over (op G.index)) :
-    IsClosedImmersion (G.stageMap j).imageι :=
+    AlgebraicGeometry.IsClosedImmersion (G.stageMap j).imageι :=
   inferInstance
 
 /-- A closed immersion is quasi-compact. -/
 instance quasiCompact_stageMap_imageι (j : Over (op G.index)) :
-    QuasiCompact (G.stageMap j).imageι :=
+    AlgebraicGeometry.QuasiCompact (G.stageMap j).imageι :=
   inferInstance
 
 /-- A closed immersion is separated. -/
 instance isSeparated_stageMap_imageι (j : Over (op G.index)) :
-    IsSeparated (G.stageMap j).imageι :=
+    AlgebraicGeometry.IsSeparated (G.stageMap j).imageι :=
   inferInstance
 
 /-- A closed immersion is affine. -/
 instance isAffineHom_stageMap_imageι (j : Over (op G.index)) :
-    IsAffineHom (G.stageMap j).imageι :=
+    AlgebraicGeometry.IsAffineHom (G.stageMap j).imageι :=
   inferInstance
 
 /-- The model of a good diagram is quasi-compact, being quasi-compact over a Noetherian, hence
 quasi-compact, stage. -/
 instance compactSpace_model : CompactSpace G.W :=
-  QuasiCompact.compactSpace_of_compactSpace G.modelMap
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace G.modelMap
 
 /-- The model of a good diagram is Noetherian, being of finite type over a Noetherian stage. -/
-instance isNoetherian_model : IsNoetherian G.W where
-  __ := LocallyOfFiniteType.isLocallyNoetherian G.modelMap
+instance isNoetherian_model : AlgebraicGeometry.IsNoetherian G.W where
+  __ := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian G.modelMap
 
 /-- The model morphism of a good diagram is quasi-separated, since a Noetherian scheme is a
 quasi-separated space. -/
-instance quasiSeparated_modelMap : QuasiSeparated G.modelMap :=
-  QuasiSeparated.of_quasiSeparatedSpace _
+instance quasiSeparated_modelMap : AlgebraicGeometry.QuasiSeparated G.modelMap :=
+  AlgebraicGeometry.QuasiSeparated.of_quasiSeparatedSpace _
 
 /-- Each base change of the model is quasi-compact. -/
 instance compactSpace_stageTarget (j : Over (op G.index)) : CompactSpace (G.stageTarget j) :=
@@ -209,18 +211,18 @@ instance compactSpace_stageTarget (j : Over (op G.index)) : CompactSpace (G.stag
 of the model. -/
 instance compactSpace_imageSystem_obj (j : Over (op G.index)) :
     CompactSpace (G.imageSystem.obj j) :=
-  @QuasiCompact.compactSpace_of_compactSpace _ _ (G.stageMap j).imageι
+  @AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace _ _ (G.stageMap j).imageι
     (G.quasiCompact_stageMap_imageι j) (G.compactSpace_stageTarget j)
 
 /-- The transitions of the image system are affine: composed with the closed embedding of the
 target image they are the closed embedding of the source image followed by a transition between
 base changes of the model, and the closed embedding is separated. -/
 instance isAffineHom_imageSystem_map {j k : Over (op G.index)} (a : j ⟶ k) :
-    IsAffineHom (G.imageSystem.map a) :=
-  have h : IsAffineHom (G.imageSystem.map a ≫ (G.stageMap k).imageι) :=
-    (G.imageSystem_map_imageι a) ▸ (inferInstance : IsAffineHom
+    AlgebraicGeometry.IsAffineHom (G.imageSystem.map a) :=
+  have h : AlgebraicGeometry.IsAffineHom (G.imageSystem.map a ≫ (G.stageMap k).imageι) :=
+    (G.imageSystem_map_imageι a) ▸ (inferInstance : AlgebraicGeometry.IsAffineHom
       ((G.stageMap j).imageι ≫ G.stageTargetMap a))
-  @IsAffineHom.of_comp _ _ _ (G.imageSystem.map a) (G.stageMap k).imageι h
+  @AlgebraicGeometry.IsAffineHom.of_comp _ _ _ (G.imageSystem.map a) (G.stageMap k).imageι h
     (G.isSeparated_stageMap_imageι k)
 
 include G in
@@ -243,9 +245,9 @@ a good diagram at all later stages have limit `X`, with no hypothesis beyond the
 `AlgebraicGeometry.LimitNoetherianSituation.GoodDiagram.isLimit_imageCone` are consequences of
 it. -/
 noncomputable def isLimitImageCone : IsLimit G.imageCone :=
-  have : QuasiSeparated f := G.quasiSeparated_of_goodDiagram
-  have : LocallyOfFiniteType f := G.locallyOfFiniteType_of_goodDiagram
-  have : QuasiCompact f := G.quasiCompact_of_goodDiagram
+  have : AlgebraicGeometry.QuasiSeparated f := G.quasiSeparated_of_goodDiagram
+  have : AlgebraicGeometry.LocallyOfFiniteType f := G.locallyOfFiniteType_of_goodDiagram
+  have : AlgebraicGeometry.QuasiCompact f := G.quasiCompact_of_goodDiagram
   G.isLimit_imageCone
 
 /-- `X` is also the limit of the image system restricted to the stages above a later index,
@@ -255,7 +257,7 @@ noncomputable def isLimitWhiskerImageCone {i₀ : I} (h : G.index ≤ i₀) :
   (Functor.Initial.isLimitWhiskerEquiv (Over.map (homOfLE h).op) G.imageCone).symm
     G.isLimitImageCone
 
-variable {Y : Scheme.{u}} {pY : Y ⟶ D.limitScheme}
+variable {Y : AlgebraicGeometry.Scheme.{u}} {pY : Y ⟶ D.limitScheme}
 
 /-- The structure morphism of a stage of the restricted image system down to the corresponding
 stage of the base system: the closed embedding of the image followed by the first projection of
@@ -295,7 +297,7 @@ end GoodDiagram
 
 namespace MorphismAt
 
-variable {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme} {f : X ⟶ Y}
+variable {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme} {f : X ⟶ Y}
   {GX : GoodDiagram D pX} {GY : GoodDiagram D pY}
   {i₀ : I} {hX : GX.index ≤ i₀} {hY : GY.index ≤ i₀}
 
@@ -334,7 +336,7 @@ theorem exists_eq_app [EssentiallySmall.{u} I] (F G : MorphismAt D f GX GY i₀ 
   have hIS : CategoryTheory.InitiallySmall.{u} (Over (op i₀)) :=
     initiallySmall_of_essentiallySmall _
   have hAff : ∀ {j k : Over (op i₀)} (g : j ⟶ k),
-      IsAffineHom ((Over.map (homOfLE hX).op ⋙ GX.imageSystem).map g) :=
+      AlgebraicGeometry.IsAffineHom ((Over.map (homOfLE hX).op ⋙ GX.imageSystem).map g) :=
     fun g => GX.isAffineHom_imageSystem_map ((Over.map (homOfLE hX).op).map g)
   have hCpt : ∀ j : Over (op i₀),
       CompactSpace ((Over.map (homOfLE hX).op ⋙ GX.imageSystem).obj j) :=
@@ -383,7 +385,7 @@ over are the library's, which are name- and type-identical to the source's.
 
 namespace Tag0CNR
 
-open AlgebraicGeometry AlgebraicGeometry.LimitNoetherianSituation
+open AlgebraicGeometry _root_.AlgebraicGeometry AlgebraicGeometry.LimitNoetherianSituation
 
 example {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     [CategoryTheory.EssentiallySmall.{u} I] (D : LimitNoetherianSituation.{v, u} I)
@@ -399,3 +401,4 @@ example {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 end Tag0CNR
 
 end
+end Stacks

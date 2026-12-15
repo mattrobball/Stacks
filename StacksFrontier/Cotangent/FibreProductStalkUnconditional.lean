@@ -31,15 +31,17 @@ below, with no parameter beyond the henselization.
 * [Stacks Project, Tag 08QX](https://stacks.math.columbia.edu/tag/08QX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 attribute [local instance 2000] HasDerivedCategory.standard
@@ -67,3 +69,4 @@ public theorem nonempty_derivedBaseChangeObj_cotangentComplexDerived_iso_of_isHe
 end CommAlgCat
 
 end
+end Stacks

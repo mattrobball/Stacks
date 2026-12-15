@@ -22,6 +22,7 @@ components.
 
 @[expose] public section
 
+namespace Stacks
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- **Stacks 0378.** A continuous open map with connected fibres induces a bijection between the
@@ -33,3 +34,4 @@ theorem bijective_connectedComponentsMap_of_isOpenMap
     Function.Bijective (hf_cont.connectedComponentsMap) := by
   have hquot := hf_open.isQuotientMap hf_cont fun y ↦ (hf_fib y).nonempty
   exact hquot.isCoinducing.connectedComponentsMap_bijective hf_fib
+end Stacks

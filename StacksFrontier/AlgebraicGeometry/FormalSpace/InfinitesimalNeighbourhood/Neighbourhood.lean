@@ -25,23 +25,25 @@ file shows that `W_k` is a subsheaf of `W`.
 * [Stacks Project, Tag 0GHM](https://stacks.math.columbia.edu/tag/0GHM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] sheaf_hasColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A sieve on `T` containing every member of a covering sieve with affine source is covering. -/
 theorem mem_topology_of_affine {T : BigFppfOver B S hS} {R P : Sieve T}
     (hR : R ∈ BigFppfOver.topology B S hS T)
     (h : ∀ ⦃V : BigFppfOver B S hS⦄ (g : V ⟶ T),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) → R g → P g) :
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) → R g → P g) :
     P ∈ BigFppfOver.topology B S hS T := by
   refine (BigFppfOver.topology B S hS).transitive hR P fun V g hg => ?_
   obtain ⟨ι, U, kk, haff, -, hmem⟩ := exists_affineOpenCover_mem V
@@ -54,11 +56,11 @@ theorem mem_topology_of_affine {T : BigFppfOver B S hS} {R P : Sieve T}
 /-- **An ideal of an affine object killed by the affine members of a covering sieve
 vanishes.** -/
 theorem eq_bot_of_forall_le_ker {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (K : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) {R : Sieve V}
     (hR : R ∈ BigFppfOver.topology B S hS V)
     (h : ∀ ⦃V' : BigFppfOver B S hS⦄ (g : V' ⟶ V),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V') → R g →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V') → R g →
         K ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map g).appTop.hom) : K = ⊥ := by
   let Jt := BigFppfOver.topology B S hS
   have : Jt.Subcanonical := bigFppfOver_subcanonical B S hS
@@ -84,8 +86,8 @@ theorem eq_bot_of_forall_le_ker {V : BigFppfOver B S hS}
   rw [← hker, eq_bot_iff]
   intro ξ hξ
   have := congrArg (fun φ => ((BigFppfOver.toScheme B S hS).map φ).appTop ξ) hs
-  simp only [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply,
-    RingHom.mem_ker.1 hξ, map_zero, CategoryTheory.Functor.map_id, Scheme.Hom.id_appTop,
+  simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply,
+    RingHom.mem_ker.1 hξ, map_zero, CategoryTheory.Functor.map_id, AlgebraicGeometry.Scheme.Hom.id_appTop,
     CommRingCat.hom_id, RingHom.id_apply] at this
   exact this.symm
 
@@ -96,7 +98,7 @@ over every affine object `V` mapping to the base of `t` the `(k+1)`st power of t
 `V ×_W W_red ⟶ V` vanishes. -/
 def reductionNeighbourhood (k : ℕ) : Subfunctor W.obj where
   obj T := {t | ∀ (V : BigFppfOver B S hS) (h : V ⟶ T.unop),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       ∀ K, IsReductionIdeal i (W.obj.map h.op t) K → K ^ (k + 1) = ⊥}
   map {T T'} g t ht V h hV K hK := by
     refine ht V (h ≫ g.unop) hV K ?_
@@ -106,7 +108,7 @@ variable {i}
 
 /-- **Membership in `W_k` over an affine object**: `t ∈ W_k(T)` iff `K(t)^(k+1) = 0`. -/
 theorem mem_reductionNeighbourhood_iff (k : ℕ) {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] {t : W.obj.obj (op T)}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] {t : W.obj.obj (op T)}
     {K : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)} (hK : IsReductionIdeal i t K) :
     t ∈ (reductionNeighbourhood i k).obj (op T) ↔ K ^ (k + 1) = ⊥ := by
   refine ⟨fun ht => ht T (𝟙 T) inferInstance K (by rwa [op_id, Functor.map_id_apply]),
@@ -128,3 +130,4 @@ theorem isSheaf_reductionNeighbourhood (k : ℕ) :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -26,9 +26,11 @@ This is the algebraic step of the proof of Stacks 06S1.
 * [Stacks Project, Tag 00DV](https://stacks.math.columbia.edu/tag/00DV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Algebra.IsEpi
+open scoped _root_.Algebra _root_.Algebra.IsEpi
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
@@ -61,3 +63,4 @@ theorem surjective_algebraMap_of_isNilpotent_maximalIdeal [IsLocalRing R] [Algeb
 end Algebra.IsEpi
 
 end
+end Stacks

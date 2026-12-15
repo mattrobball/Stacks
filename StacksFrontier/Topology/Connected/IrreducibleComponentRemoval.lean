@@ -26,7 +26,9 @@ across that intersection point. Stopping one step early leaves exactly one compo
 
 @[expose] public section
 
+namespace Stacks
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -158,3 +160,4 @@ theorem exists_isConnected_sUnion_irreducibleComponents_sdiff [ConnectedSpace X]
   exact ⟨Z, mem_irreducibleComponents_of_mem_finset hF hZF, herase ▸ hconn⟩
 
 end TopologicalSpace
+end Stacks

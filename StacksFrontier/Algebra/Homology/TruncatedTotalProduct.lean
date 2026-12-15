@@ -39,7 +39,8 @@ four compatibilities of the five lemma in the proof of [Stacks, Tag 0G8K].
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex ComplexShape
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits _root_.HomologicalComplex ComplexShape
 
 namespace StacksDraft.StupidTruncation
 
@@ -109,15 +110,15 @@ theorem mapBifunctorMap_stupidTruncLEMapLE_truncMul (p p' : ℤ) (hp : p' + 1 = 
       mapBifunctorMap (stupidTruncLEMapLE K (show p' ≤ p by omega))
         (𝟙 (L.stupidTrunc (embeddingUpIntGE (q + 1)))) F (up ℤ) =
       mapBifunctorMap (K.πStupidTrunc (embeddingUpIntLE p')) (𝟙 _) F (up ℤ) := by
-    rw [mapBifunctorMap_comp, π_stupidTruncLEMapLE, Category.comp_id]
+    rw [HomologicalComplex.mapBifunctorMap_comp, π_stupidTruncLEMapLE, Category.comp_id]
   have e₂ : mapBifunctorMap (K.πStupidTrunc (embeddingUpIntLE p)) (𝟙 _) F (up ℤ) ≫
       mapBifunctorMap (𝟙 _) (stupidTruncGEMapLE L (show q ≤ q + 1 by omega)) F (up ℤ) =
       mapBifunctorMap (𝟙 K) (stupidTruncGEMapLE L (show q ≤ q + 1 by omega)) F (up ℤ) ≫
         mapBifunctorMap (K.πStupidTrunc (embeddingUpIntLE p)) (𝟙 _) F (up ℤ) := by
-    rw [mapBifunctorMap_comp, mapBifunctorMap_comp, Category.comp_id, Category.id_comp,
+    rw [HomologicalComplex.mapBifunctorMap_comp, HomologicalComplex.mapBifunctorMap_comp, Category.comp_id, Category.id_comp,
       Category.id_comp, Category.comp_id]
   rw [reassoc_of% e₁, reassoc_of% e₂, mapBifunctorMap_πStupidTrunc_truncMul,
-    mapBifunctorMap_πStupidTrunc_truncMul, mapBifunctorMap_comp_assoc, Category.id_comp,
+    mapBifunctorMap_πStupidTrunc_truncMul, HomologicalComplex.mapBifunctorMap_comp_assoc, Category.id_comp,
     stupidTruncGEMapLE_ι]
 
 open Classical in
@@ -179,11 +180,11 @@ precomposition with the projection to `Tot(F(K^p[-p], L^q[-q]))` followed by the
 induced by `stupidTruncGEπSection L q`. -/
 theorem mapBifunctorMap_stupidTruncGEπ_f_comp_section (p q : ℤ) (hpq : p + q = n) (k : ℤ) :
     (mapBifunctorMap (𝟙 ((single C₁ (up ℤ) p).obj (K.X p))) (stupidTruncGEπ L q) F (up ℤ)).f k ≫
-        mapBifunctorMapSection F (up ℤ) (fun _ => 𝟙 _) (stupidTruncGEπSection L q) k ≫
+        HomologicalComplex.mapBifunctorMapSection F (up ℤ) (fun _ => 𝟙 _) (stupidTruncGEπSection L q) k ≫
           (mapBifunctorMap (stupidTruncLEι K p) (𝟙 _) F (up ℤ) ≫ truncMul F g hM p q hpq).f k =
       (mapBifunctorMap (stupidTruncLEι K p) (𝟙 _) F (up ℤ) ≫ truncMul F g hM p q hpq).f k := by
   ext i j h
-  rw [ι_mapBifunctorMap_f_comp_mapBifunctorMapSection_assoc]
+  rw [HomologicalComplex.ι_mapBifunctorMap_f_comp_mapBifunctorMapSection_assoc]
   by_cases hj : j = q
   · subst hj
     rw [stupidTruncGEπ_f_comp_section_self]
@@ -197,9 +198,9 @@ factorisation of the restriction of `γ_p` to `Tot(F(K^p[-p], σ^{≥q}L))` thro
 def gradedMul (p q : ℤ) (hpq : p + q = n) :
     mapBifunctor ((single C₁ (up ℤ) p).obj (K.X p)) ((single C₂ (up ℤ) q).obj (L.X q)) F
       (up ℤ) ⟶ M :=
-  descOfSection (mapBifunctorMap (𝟙 _) (stupidTruncGEπ L q) F (up ℤ))
-    (mapBifunctorMapSection F (up ℤ) (fun _ => 𝟙 _) (stupidTruncGEπSection L q))
-    (mapBifunctorMapSection_comp _ _ F (up ℤ) _ _ (fun _ => Category.id_comp _)
+  HomologicalComplex.descOfSection (mapBifunctorMap (𝟙 _) (stupidTruncGEπ L q) F (up ℤ))
+    (HomologicalComplex.mapBifunctorMapSection F (up ℤ) (fun _ => 𝟙 _) (stupidTruncGEπSection L q))
+    (HomologicalComplex.mapBifunctorMapSection_comp _ _ F (up ℤ) _ _ (fun _ => Category.id_comp _)
       (stupidTruncGEπSection_comp L q))
     (mapBifunctorMap (stupidTruncLEι K p) (𝟙 _) F (up ℤ) ≫ truncMul F g hM p q hpq)
     (mapBifunctorMap_stupidTruncGEπ_f_comp_section F g hM p q hpq)
@@ -210,6 +211,7 @@ and `σ^{≥q}L ⟶ L^q[-q]`**: both restrictions to `Tot(F(K^p[-p], σ^{≥q}L)
 theorem mapBifunctorMap_stupidTruncLEι_truncMul (p q : ℤ) (hpq : p + q = n) :
     mapBifunctorMap (stupidTruncLEι K p) (𝟙 _) F (up ℤ) ≫ truncMul F g hM p q hpq =
       mapBifunctorMap (𝟙 _) (stupidTruncGEπ L q) F (up ℤ) ≫ gradedMul F g hM p q hpq :=
-  (comp_descOfSection _ _ _ _ _).symm
+  (HomologicalComplex.comp_descOfSection _ _ _ _ _).symm
 
 end StacksDraft.StupidTruncation
+end Stacks

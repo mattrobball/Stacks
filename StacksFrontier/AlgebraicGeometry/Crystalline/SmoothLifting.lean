@@ -75,6 +75,7 @@ surjection is the image of the kernel.
 * [Stacks Project, Tag 07IG](https://stacks.math.columbia.edu/tag/07IG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -84,8 +85,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open scoped AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.AlgebraicGeometry
 open Stacks.Thickenings
 
 universe u
@@ -361,3 +362,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

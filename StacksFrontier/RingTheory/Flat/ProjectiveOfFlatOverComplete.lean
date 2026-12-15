@@ -42,13 +42,15 @@ is the corresponding supremum of ideals being different from `⊤`, and `N/IN` i
 * [Stacks Project, Tag 05DP](https://stacks.math.columbia.edu/tag/05DP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 /-- `N` is countably generated over `R` when it is finite over a finite type `R`-algebra `S`:
 the products of a monomial in finitely many algebra generators with one of finitely many module
@@ -127,3 +129,4 @@ theorem projective_of_flat_of_projective_quotient_of_associatedPrimes (R : Type 
 end Module
 
 end
+end Stacks

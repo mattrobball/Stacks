@@ -150,7 +150,7 @@ theorem essentiallySmall_of_exists_injective_sections
   classical
   have hd : ∀ A : Subtype P, ∃ d : RawModel R.obj T, d.Realizes A.val.val :=
     fun A => exists_realizes (h A.val A.property)
-  have hsmall : Small.{max u v w t} (Quotient (isoSetoid P)) := by
+  have hsmall : Small.{max u v w t} (_root_.Quotient (isoSetoid P)) := by
     let S : Subtype P → Set (RawModel R.obj T) := fun A =>
       {d | ∃ B : Subtype P, (isoSetoid P).r B A ∧ d.Realizes B.val.val}
     refine small_of_injective (f := Quotient.lift S ?_) ?_
@@ -166,7 +166,7 @@ theorem essentiallySmall_of_exists_injective_sections
       refine Quotient.sound ((isoSetoid P).trans ?_ hEB)
       exact (RawModel.nonempty_iso hdA hdE).elim
         fun i => ⟨(SheafOfModules.fullyFaithfulForget R).preimageIso i⟩
-  refine ⟨ObjectProperty.ofObj (fun q : Quotient (isoSetoid P) => (Quotient.out q).val),
+  refine ⟨ObjectProperty.ofObj (fun q : _root_.Quotient (isoSetoid P) => (Quotient.out q).val),
     inferInstance, ?_⟩
   intro L hL
   refine ⟨(Quotient.out (Quotient.mk (isoSetoid P) ⟨L, hL⟩)).val, ⟨_⟩, ?_⟩

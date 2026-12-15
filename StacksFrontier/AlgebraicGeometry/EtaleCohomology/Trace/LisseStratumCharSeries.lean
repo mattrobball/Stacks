@@ -30,7 +30,7 @@ compactification, `RΓ_c(Z_k̄, F)` is perfect and
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme
-open Stacks.Frobenius CategoryTheory.FilteredDerived Stacks.CharSeriesTraceDetection
+open Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived Stacks.CharSeriesTraceDetection
 
 universe u
 
@@ -43,9 +43,9 @@ coefficients `ℤ/ℓ^M[H]`: the trace of the Frobenius of `Z ×_k k'` on `RΓ_c
 the sum of the local terms at its rational points. This is the instance of [Stacks, Tag 03V3]
 consumed by the lisse case of Tag 03UZ. -/
 def RegularDescentTraceFormula {k : Type u} [Field k] [Fintype k] {Z : Scheme.{u}}
-    (fZ : Z ⟶ Spec (.of k)) (J : CompactificationOf (Over.mk fZ)) (kbar : Type u) [Field kbar]
+    (fZ : Z ⟶ Spec (.of k)) (J : AlgebraicGeometry.CompactificationOf (Over.mk fZ)) (kbar : Type u) [Field kbar]
     [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP kbar p] {H : Type}
-    [Group H] [Fintype H] (C : EtaleGaloisCovering Z H) (ℓ M : ℕ) [Fact ℓ.Prime] : Prop :=
+    [Group H] [Fintype H] (C : AlgebraicGeometry.EtaleGaloisCovering Z H) (ℓ M : ℕ) [Fact ℓ.Prime] : Prop :=
   ∀ (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] [Algebra k' kbar] [IsScalarTower k k' kbar]
     [CharP k' p]
     (m : ℕ) (hcard' : Fintype.card k' = p ^ (q * m)),
@@ -98,19 +98,19 @@ theorem sum_closedPointsDegreeLE_ite_dvd {k : Type u} [Field k] [Finite k] {Z : 
 
 section Lisse
 
-variable (B : BigEtaleSite.{u}) (Z : B.Scheme) (Λ : Type) [CommRing Λ] [Finite Λ] [IsLocalRing Λ]
-  (FZ : Sheaf (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{u + 1} Λ))
-  (hfin : ∀ s : GeometricPoint Z.obj,
-    Module.Finite Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B Z Λ s).obj FZ))
-  (hproj : ∀ s : GeometricPoint Z.obj,
-    Module.Projective Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B Z Λ s).obj FZ))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Z : B.Scheme) (Λ : Type) [CommRing Λ] [Finite Λ] [IsLocalRing Λ]
+  (FZ : Sheaf (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (ModuleCat.{u + 1} Λ))
+  (hfin : ∀ s : AlgebraicGeometry.GeometricPoint Z.obj,
+    Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B Z Λ s).obj FZ))
+  (hproj : ∀ s : AlgebraicGeometry.GeometricPoint Z.obj,
+    Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B Z Λ s).obj FZ))
   {k : Type u} [Field k] [Fintype k] (fZ : Z.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fZ]
   [QuasiCompact fZ] (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
-  {H : Type} [Group H] [Fintype H] (C : EtaleGaloisCovering Z.obj H) (E : Type (u + 1))
+  {H : Type} [Group H] [Fintype H] (C : AlgebraicGeometry.EtaleGaloisCovering Z.obj H) (E : Type (u + 1))
   [AddCommGroup E] [Module Λ E] [Module.Finite Λ E] [Module.Projective Λ E]
   (ρ : H →* Module.End Λ E)
-  (eF : (SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj FZ ≅
+  (eF : (AlgebraicGeometry.SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj FZ ≅
     C.descentSheaf.{u, 0, 0, 0} Λ E ρ)
 
 include eF in
@@ -119,13 +119,13 @@ include eF in
 descent sheaves, `RΓ_c(Z_k̄, F)` is perfect and `det(1 - π_Z^* T | RΓ_c(Z_k̄, F)) · L(Z, F) = 1`
 for every compactification. -/
 theorem compactSupportCharSeriesInverts_of_galoisCovering (hΛ : ((Nat.card Λ : ℕ) : k) ≠ 0)
-    (h03 : ∀ (J : CompactificationOf (Over.mk fZ)) (ℓ : ℕ) [Fact ℓ.Prime] (M : ℕ),
+    (h03 : ∀ (J : AlgebraicGeometry.CompactificationOf (Over.mk fZ)) (ℓ : ℕ) [Fact ℓ.Prime] (M : ℕ),
       ((ℓ : ℕ) : k) ≠ 0 →
       haveI : CharP kbar p := charP_of_injective_algebraMap (algebraMap k kbar).injective p
       RegularDescentTraceFormula fZ J kbar p q C ℓ M)
-    (J : CompactificationOf (Over.mk fZ)) :
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk fZ)) :
     CompactSupportCharSeriesInverts Λ kbar p q hcard fZ J
-      ((SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj FZ)
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj FZ)
       (lFunctionOfFiniteProjectiveStalks.{u, u + 1, 0} B Z Λ FZ fZ hfin hproj) := by
   classical
   have : CharP kbar p := charP_of_injective_algebraMap (algebraMap k kbar).injective p
@@ -152,11 +152,11 @@ theorem compactSupportCharSeriesInverts_of_galoisCovering (hΛ : ((Nat.card Λ :
       (e : DerivedCategory.Q.obj ((Φ.mapHomologicalComplex (ComplexShape.up ℤ)).obj Q) ≅
         DerivedCategory.Plus.ι.obj (compactSupportFrobeniusCohomology.{u, 0} Λ fZ J kbar
           ((Stacks.DerivedIndexing.singlePlusFunctor (EtaleModules.{u, 0} Λ Z.obj) 0).obj
-            ((SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj FZ))))
+            ((AlgebraicGeometry.SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj FZ))))
       (_ : DerivedCategory.Q.map ((Φ.mapHomologicalComplex (ComplexShape.up ℤ)).map g) ≫ e.hom =
         e.hom ≫ DerivedCategory.Plus.ι.map (canonicalCompactSupportFrobenius.{u, 0} Λ fZ J kbar p q
           hcard ((Stacks.DerivedIndexing.singlePlusFunctor (EtaleModules.{u, 0} Λ Z.obj) 0).obj
-            ((SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj FZ))))
+            ((AlgebraicGeometry.SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj FZ))))
       (_ : TraceDetectionHypothesis (functorRep Φ eO b) N) (gP : closedPoints Z.obj → R),
       (∀ m, 0 < m → m ≤ N → ∃ h : Q ⟶ Q, (∀ i, (h.f i).hom = (g.f i).hom ^ m) ∧
         alternatingTrace R Q hQ h = ∑ x ∈ closedPointsDegreeLE fZ N,
@@ -203,7 +203,7 @@ theorem compactSupportCharSeriesInverts_of_galoisCovering (hΛ : ((Nat.card Λ :
         (groupRingRightAction ℓ M H) n) Q hQ.1.1 hQp g eM hg
     let iK : (sheafCompose Z.obj.smallEtaleTopology Ψ).mapCochainComplexPlus.obj KR ≅
         (Stacks.DerivedIndexing.singlePlusFunctor (EtaleModules.{u, 0} Λ Z.obj) 0).obj
-          ((SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj FZ) :=
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj FZ) :=
       (singlePlusObjMapIso (sheafCompose Z.obj.smallEtaleTopology Ψ) PR).symm ≪≫
         (Stacks.DerivedIndexing.singlePlusFunctor (EtaleModules.{u, 0} Λ Z.obj) 0).mapIso
           ((descentSheafTwistIso ℓ M H Λ E ρ C).symm ≪≫ eF.symm)
@@ -212,7 +212,7 @@ theorem compactSupportCharSeriesInverts_of_galoisCovering (hΛ : ((Nat.card Λ :
     have he : DerivedCategory.Q.map ((Ψ.mapHomologicalComplex (ComplexShape.up ℤ)).map g) ≫
         e.hom = e.hom ≫ DerivedCategory.Plus.ι.map (canonicalCompactSupportFrobenius.{u, 0} Λ fZ J
           kbar p q hcard ((Stacks.DerivedIndexing.singlePlusFunctor (EtaleModules.{u, 0} Λ Z.obj)
-            0).obj ((SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj
+            0).obj ((AlgebraicGeometry.SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj
               FZ))) := by
       have hnat := (Functor.whiskerRight (canonicalCompactSupportFrobeniusNatTrans.{u, 0} Λ fZ J
         kbar p q hcard) DerivedCategory.Plus.ι).naturality iK.hom
@@ -255,7 +255,7 @@ theorem compactSupportCharSeriesInverts_of_galoisCovering (hΛ : ((Nat.card Λ :
   have hK : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} Λ fZ J kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor (EtaleModules.{u, 0} Λ Z.obj) 0).obj
-          ((SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj FZ)))) :=
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj FZ)))) :=
     StacksDraft.Perfect.isPerfect_of_iso e.symm ((isPerfect_iff Λ _).mpr
       ⟨_, finiteProjectiveComplex_functor Φ eO b Q hQ, ⟨Iso.refl _⟩⟩)
   exact ⟨hK, perfectDerivedCharSeries_mul_lFunctionOfFiniteProjectiveStalks_eq_one B Z Λ FZ fZ

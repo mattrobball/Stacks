@@ -44,15 +44,17 @@ conditions have to be transported.
 No declaration here carries a tag; these are inputs of the proof of Stacks 0DPJ.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v₁ w₁ v₂ w₂ v₃ w₃
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism lies over `f` along a functor which is strictly over the base exactly when its
 image does. -/
@@ -117,8 +119,8 @@ theorem conj_comm_eq {𝒜' 𝒜 ℬ ℬ' : Type*} [Category 𝒜'] [Category �
 
 /-- **A comparison of categories fibred in groupoids**: a functor `𝒳' ⥤ 𝒳` lying strictly over
 the site, fully faithful, and essentially surjective through vertical isomorphisms. -/
-structure FibredComparison (𝒳' : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS))
-    (𝒳 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)) where
+structure FibredComparison (𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)) where
   /-- The functor. -/
   F : 𝒳'.val.obj ⥤ 𝒳.val.obj
   /-- It lies strictly over the site. -/
@@ -133,8 +135,8 @@ structure FibredComparison (𝒳' : CatFiberedInGroupoids.{u, v₁, u + 1, w₁}
 
 namespace FibredComparison
 
-variable {𝒳' 𝒴' : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+variable {𝒳' 𝒴' : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
 
 /-- The image of an object lies over the same object of the site. -/
 theorem w_obj (E : FibredComparison 𝒳' 𝒳) (x : 𝒳'.val.obj) :
@@ -172,22 +174,22 @@ private theorem isHomLift_preimage_comp_inv (E : FibredComparison 𝒳' 𝒳) [E
 private theorem isHomLift_map_comp_comp (E : FibredComparison 𝒳' 𝒳) (p : 𝒳 ⟶ 𝒴)
     (G : FibredComparison 𝒴 𝒴') {R T : BigFppfOver B S hS} (f : R ⟶ T) {x' : 𝒳'.val.obj}
     {x₁ : 𝒳.val.obj} {y0 : 𝒴.val.obj} {y' : 𝒴'.val.obj} (η : E.F.obj x' ⟶ x₁)
-    (γ₁ : (CatFiberedInGroupoids.homFunctor p).obj x₁ ⟶ y0) (ε : G.F.obj y0 ⟶ y')
+    (γ₁ : (CategoryTheory.CatFiberedInGroupoids.homFunctor p).obj x₁ ⟶ y0) (ε : G.F.obj y0 ⟶ y')
     (hη : 𝒳.val.p.IsHomLift (𝟙 R) η) (hγ₁ : 𝒴.val.p.IsHomLift f γ₁)
     (hε : 𝒴'.val.p.IsHomLift (𝟙 T) ε) :
-    𝒴'.val.p.IsHomLift f (G.F.map ((CatFiberedInGroupoids.homFunctor p).map η ≫ γ₁) ≫ ε) := by
-  have h0 : 𝒴.val.p.IsHomLift (𝟙 R) ((CatFiberedInGroupoids.homFunctor p).map η) :=
-    (isHomLift_map_iff_of_comp_eq (CatFiberedInGroupoids.homFunctor_comp_p p) _ η).2 hη
+    𝒴'.val.p.IsHomLift f (G.F.map ((CategoryTheory.CatFiberedInGroupoids.homFunctor p).map η ≫ γ₁) ≫ ε) := by
+  have h0 : 𝒴.val.p.IsHomLift (𝟙 R) ((CategoryTheory.CatFiberedInGroupoids.homFunctor p).map η) :=
+    (isHomLift_map_iff_of_comp_eq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) _ η).2 hη
   exact isHomLift_comp_of_vertical_right _ _ ε ((G.isHomLift_map_iff _ _).2
     (isHomLift_comp_of_vertical_left _ _ γ₁ h0 hγ₁)) hε
 
 /-- **The 1-morphism `E ⋙ p ⋙ G`.** -/
 def conj (E : FibredComparison 𝒳' 𝒳) (p : 𝒳 ⟶ 𝒴) (G : FibredComparison 𝒴 𝒴') : 𝒳' ⟶ 𝒴' :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := E.F ⋙ CatFiberedInGroupoids.homFunctor p ⋙ G.F
+    { toFunctor := E.F ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor p ⋙ G.F
       w := by
-        change E.F ⋙ CatFiberedInGroupoids.homFunctor p ⋙ G.F ⋙ 𝒴'.val.p = 𝒳'.val.p
-        rw [G.w, CatFiberedInGroupoids.homFunctor_comp_p, E.w] }
+        change E.F ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor p ⋙ G.F ⋙ 𝒴'.val.p = 𝒳'.val.p
+        rw [G.w, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p, E.w] }
 
 /-- **Limit preservation on objects is inherited by `E ⋙ p ⋙ G`** (Stacks 06CU). -/
 theorem isLimitPreservingOnObjects_conj (E : FibredComparison 𝒳' 𝒳) (p : 𝒳 ⟶ 𝒴)
@@ -199,7 +201,7 @@ theorem isLimitPreservingOnObjects_conj (E : FibredComparison 𝒳' 𝒳) (p : �
   let := E.faithful
   let := G.full
   let := G.faithful
-  let P := CatFiberedInGroupoids.homFunctor p
+  let P := CategoryTheory.CatFiberedInGroupoids.homFunctor p
   let x : 𝒳.val.p.Fiber ((BigAffineFppf.inclusion B S hS).obj c.pt) :=
     ⟨E.F.obj x'.val, (E.w_obj x'.val).trans x'.property⟩
   obtain ⟨y0, ε, hεiso, hε', hy0⟩ := G.exists_vertical_iso_of_obj_eq y'.property
@@ -208,7 +210,7 @@ theorem isLimitPreservingOnObjects_conj (E : FibredComparison 𝒳' 𝒳) (p : �
   let γ : P.obj x.val ⟶ y.val := G.F.preimage (γ' ≫ inv ε)
   have hγl : 𝒴.val.p.IsHomLift ((BigAffineFppf.inclusion B S hS).map (c.π.app i)) γ :=
     G.isHomLift_preimage_comp_inv _ γ' ε hγ'.toIsHomLift hε'
-  have hγ := @Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ _
+  have hγ := @CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ _
     𝒴.isFiberedInGroupoids _ _ _ _ ((BigAffineFppf.inclusion B S hS).map (c.π.app i)) γ hγl
   obtain ⟨i₁, j, x₁, xU, δ, β, γ₁, hδ, hβ, hβiso, hγ₁, hcomm⟩ := hp I D c hc i y x γ hγ
   obtain ⟨x₁', η, hηiso, hη', hx₁'⟩ := E.exists_vertical_iso_of_obj_eq x₁.property
@@ -220,15 +222,15 @@ theorem isLimitPreservingOnObjects_conj (E : FibredComparison 𝒳' 𝒳) (p : �
       (isHomLift_comp_of_vertical_left _ _ _ (isHomLift_inv_of_vertical _ β hβ) hδ.toIsHomLift)
       hη'
     rwa [Category.assoc] at this
-  let γ₁' : (CatFiberedInGroupoids.homFunctor (E.conj p G)).obj x₁' ⟶ y'.val :=
+  let γ₁' : (CategoryTheory.CatFiberedInGroupoids.homFunctor (E.conj p G)).obj x₁' ⟶ y'.val :=
     G.F.map (P.map η ≫ γ₁) ≫ ε
   have hγ₁'l : 𝒴'.val.p.IsHomLift ((BigAffineFppf.inclusion B S hS).map (D.map j)) γ₁' :=
     E.isHomLift_map_comp_comp p G _ η γ₁ ε hη' hγ₁.toIsHomLift hε'
   refine ⟨i₁, j, ⟨x₁', hx₁'⟩, x', δ', 𝟙 _, γ₁',
-    @Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ _
+    @CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ _
       𝒳'.isFiberedInGroupoids _ _ _ _ _ δ' hδ'l,
     IsHomLift.id x'.property, inferInstance,
-    @Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ _
+    @CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ _
       𝒴'.isFiberedInGroupoids _ _ _ _ _ γ₁' hγ₁'l, ?_⟩
   exact conj_comm_eq E.F P G.F β δ η γ₁ ε γ' hcomm
 
@@ -240,22 +242,22 @@ object `x` of `𝒜` over `U` and every morphism `ψ : g(x) ⟶ y'` of `ℬ` ove
 object `x'` of `𝒜` over `U'`, a morphism `x ⟶ x'` over `i` and a morphism `g(x') ⟶ y'` over the
 identity of `U'`. Over a target with faithful structure functor this is formal smoothness on
 objects (`AlgebraicGeometry.Stack.isFormallySmoothOnObjects_of_faithful_of_exists_lift`). -/
-def HasThickeningLifts {𝒜 ℬ : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+def HasThickeningLifts {𝒜 ℬ : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
     (g : 𝒜 ⟶ ℬ) : Prop :=
   ∀ {U U' : BigFppfOver B S hS} (i : U ⟶ U'),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U') →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U') →
     Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map i) →
     ∀ {x : 𝒜.val.obj} (_ : 𝒜.val.p.obj x = U) {y' : ℬ.val.obj} (_ : ℬ.val.p.obj y' = U')
-      (ψ : (CatFiberedInGroupoids.homFunctor g).obj x ⟶ y') [ℬ.val.p.IsHomLift i ψ],
+      (ψ : (CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj x ⟶ y') [ℬ.val.p.IsHomLift i ψ],
       ∃ (x' : 𝒜.val.obj) (_ : 𝒜.val.p.obj x' = U') (β : x ⟶ x') (_ : 𝒜.val.p.IsHomLift i β)
-        (γ' : (CatFiberedInGroupoids.homFunctor g).obj x' ⟶ y'),
+        (γ' : (CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj x' ⟶ y'),
         ℬ.val.p.IsHomLift (𝟙 U') γ'
 
 namespace FibredComparison
 
-variable {𝒳' 𝒴' : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+variable {𝒳' 𝒴' : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
 
 /-- **The lifting property is inherited by `E ⋙ p ⋙ G`.** -/
 theorem hasThickeningLifts_conj (E : FibredComparison 𝒳' 𝒳) (p : 𝒳 ⟶ 𝒴)
@@ -266,7 +268,7 @@ theorem hasThickeningLifts_conj (E : FibredComparison 𝒳' 𝒳) (p : 𝒳 ⟶ 
   let := E.faithful
   let := G.full
   let := G.faithful
-  let P := CatFiberedInGroupoids.homFunctor p
+  let P := CategoryTheory.CatFiberedInGroupoids.homFunctor p
   obtain ⟨y0, ε, hεiso, hε', hy0⟩ := G.exists_vertical_iso_of_obj_eq hy'
   have := hεiso
   have := G.isHomLift_preimage_comp_inv i ψ ε hψ hε'
@@ -282,3 +284,4 @@ end FibredComparison
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

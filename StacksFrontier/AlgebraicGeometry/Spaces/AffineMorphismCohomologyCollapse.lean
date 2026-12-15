@@ -42,13 +42,14 @@ comparison read in abelian groups, with the left-hand side written as `H^i(X, �
 * [Stacks Project, Lemma 21.14.5 (Tag 0733)](https://stacks.math.columbia.edu/tag/0733)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 
 noncomputable section
@@ -56,8 +57,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The direct image along `f` of an injective `𝒪_X`-module is acyclic for global sections of
@@ -74,7 +76,7 @@ a quasi-coherent `𝒪_X`-module.  Then for every `i ≥ 0` the cohomology of `�
 @[stacks 0D2U "the Leray collapse R^i Γ(Y, f_* -)(F) ≅ H^i(Y, f_*F), as modules over the global \
   sections of Y, every degree"]
 def cohomologyCollapseIsoOfIsAffineHom (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) (i : ℕ) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := enoughInjectives_modules B S hS Y.obj Y.property
     (((modulePushforward B S hS f ⋙ globalSectionsFunctor.{u + 1, u, u, u}
@@ -93,3 +95,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

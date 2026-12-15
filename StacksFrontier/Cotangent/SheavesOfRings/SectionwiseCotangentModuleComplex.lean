@@ -33,11 +33,13 @@ presheaves of `B`-modules. It has a canonical map to `L_{B/A}`, and its sheafifi
 * [Stacks Project, Tag 08SX](https://stacks.math.columbia.edu/tag/08SX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 universe v v' u'
 
@@ -50,8 +52,8 @@ quasi-isomorphism over every object of the site to a quasi-isomorphism of comple
 modules. -/
 theorem quasiIso_sheafification_map_of_sectionwise {ι : Type*} {cs : ComplexShape ι}
     {K L : HomologicalComplex (PresheafOfModules.{v} R.obj) cs} (φ : K ⟶ L)
-    (h : ∀ U : Cᵒᵖ, QuasiIso (((evaluation.{v} R.obj U).mapHomologicalComplex cs).map φ)) :
-    QuasiIso (((sheafification.{v} (𝟙 R.obj)).mapHomologicalComplex cs).map φ) := by
+    (h : ∀ U : Cᵒᵖ, QuasiIso (((_root_.PresheafOfModules.evaluation.{v} R.obj U).mapHomologicalComplex cs).map φ)) :
+    QuasiIso (((_root_.PresheafOfModules.sheafification.{v} (𝟙 R.obj)).mapHomologicalComplex cs).map φ) := by
   refine quasiIso_sheafification_map_of_exists_mem_sieve (𝟙 R.obj) φ fun n V =>
     ⟨⊤, J.top_mem V, fun Y _ _ => ?_⟩
   rw [isIso_homologyMap_app_iff]
@@ -60,6 +62,7 @@ theorem quasiIso_sheafification_map_of_sectionwise {ι : Type*} {cs : ComplexSha
 end PresheafOfModules
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -133,3 +136,4 @@ noncomputable def sheafifiedSectionwiseCotangentModuleComplexIso :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

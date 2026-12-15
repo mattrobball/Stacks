@@ -62,7 +62,7 @@ treated separately in the bound, because `Finset.inf` over the empty finset is `
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -79,7 +79,7 @@ open of `S`. Then `W ⊓ f⁻¹V` is an affine open of `X`.
 The restriction `W ⟶ T` of `f` is a morphism of affine schemes, hence an affine morphism, so the
 inverse image in `W` of the affine open `V` of `T` is affine; and an affine open of `W` is an
 affine open of `X`, because `W ⟶ X` is an open immersion. -/
-theorem isAffineOpen_inf_preimage_of_le_preimage (f : X ⟶ S) {W : X.Opens} {T V : S.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.isAffineOpen_inf_preimage_of_le_preimage (f : X ⟶ S) {W : X.Opens} {T V : S.Opens}
     (hW : IsAffineOpen W) (hT : IsAffineOpen T) (hV : IsAffineOpen V)
     (hWT : W ≤ f ⁻¹ᵁ T) (hVT : V ≤ T) : IsAffineOpen (W ⊓ f ⁻¹ᵁ V) := by
   have : IsAffine W.toScheme := hW
@@ -94,13 +94,13 @@ theorem isAffineOpen_inf_preimage_of_le_preimage (f : X ⟶ S) {W : X.Opens} {T 
   rwa [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι] at himg
 
 /-- An affine open cover of `A ⊆ f⁻¹T` by `n` opens gives one of `A ⊓ f⁻¹V` by `n` opens. -/
-private theorem minimalAffineCoverCardinality_inf_preimage_le_of_iSup_eq (f : X ⟶ S)
+private theorem _root_.Stacks.AlgebraicGeometry.minimalAffineCoverCardinality_inf_preimage_le_of_iSup_eq (f : X ⟶ S)
     {A : X.Opens} {T V : S.Opens} (hT : IsAffineOpen T) (hV : IsAffineOpen V)
     (hAT : A ≤ f ⁻¹ᵁ T) (hVT : V ≤ T) {n : ℕ} (W : Fin n → X.Opens)
     (hW : ∀ i, IsAffineOpen (W i)) (hWcover : iSup W = A) :
-    minimalAffineCoverCardinality (A ⊓ f ⁻¹ᵁ V) ≤ n := by
+    Stacks.AlgebraicGeometry.minimalAffineCoverCardinality (A ⊓ f ⁻¹ᵁ V) ≤ n := by
   refine Nat.sInf_le ⟨fun i ↦ W i ⊓ f ⁻¹ᵁ V, fun i ↦
-    isAffineOpen_inf_preimage_of_le_preimage f (hW i) hT hV
+    Stacks.AlgebraicGeometry.isAffineOpen_inf_preimage_of_le_preimage f (hW i) hT hV
       (((le_iSup W i).trans hWcover.le).trans hAT) hVT, ?_⟩
   rw [← iSup_inf_eq, hWcover]
 
@@ -109,18 +109,18 @@ private theorem minimalAffineCoverCardinality_inf_preimage_le_of_iSup_eq (f : X 
 of `S`. Then `A ⊓ f⁻¹V` needs no more affine opens to cover it than `A` does: a minimal affine
 covering of `A` meets `f⁻¹V` in an affine covering of `A ⊓ f⁻¹V` of the same size, by
 `AlgebraicGeometry.isAffineOpen_inf_preimage_of_le_preimage`. -/
-theorem minimalAffineCoverCardinality_inf_preimage_le (f : X ⟶ S) {A : X.Opens} {T V : S.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.minimalAffineCoverCardinality_inf_preimage_le (f : X ⟶ S) {A : X.Opens} {T V : S.Opens}
     (hA : IsCompact (A : Set X)) (hT : IsAffineOpen T) (hV : IsAffineOpen V)
     (hAT : A ≤ f ⁻¹ᵁ T) (hVT : V ≤ T) :
-    minimalAffineCoverCardinality (A ⊓ f ⁻¹ᵁ V) ≤ minimalAffineCoverCardinality A := by
+    Stacks.AlgebraicGeometry.minimalAffineCoverCardinality (A ⊓ f ⁻¹ᵁ V) ≤ Stacks.AlgebraicGeometry.minimalAffineCoverCardinality A := by
   classical
-  obtain ⟨W, hW, hWcover⟩ := exists_affine_cover_card_eq A hA
-  exact minimalAffineCoverCardinality_inf_preimage_le_of_iSup_eq f hT hV hAT hVT W hW hWcover
+  obtain ⟨W, hW, hWcover⟩ := Stacks.AlgebraicGeometry.exists_affine_cover_card_eq A hA
+  exact Stacks.AlgebraicGeometry.minimalAffineCoverCardinality_inf_preimage_le_of_iSup_eq f hT hV hAT hVT W hW hWcover
 
 /-- **A finite intersection of quasi-compact opens inside a quasi-separated open is
 quasi-compact.** The empty intersection is excluded, since `Finset.inf` of the empty finset is
 `⊤`. -/
-theorem isCompact_finset_inf {ι : Type*} {Z : X.Opens} (hZ : IsQuasiSeparated (Z : Set X))
+theorem _root_.Stacks.AlgebraicGeometry.isCompact_finset_inf {ι : Type*} {Z : X.Opens} (hZ : IsQuasiSeparated (Z : Set X))
     (V : ι → X.Opens) (hVZ : ∀ i, V i ≤ Z) (hVc : ∀ i, IsCompact ((V i : X.Opens) : Set X))
     {J : Finset ι} (hJ : J.Nonempty) : IsCompact ((J.inf V : X.Opens) : Set X) := by
   classical
@@ -138,33 +138,33 @@ affine open with `f⁻¹T` quasi-separated, covered by the affine opens `U i`, `
 `V ≤ T` be an affine open. For every finite set `J` of indices,
 `#J + t(f⁻¹V ⊓ ⋂_{i ∈ J} U i) - 1 ≤ n + max_I t(⋂_{i ∈ I} U i)`, where `t` is
 `AlgebraicGeometry.minimalAffineCoverCardinality`. -/
-private theorem card_add_minimalAffineCoverCardinality_inf_preimage_le (f : X ⟶ S) {T V : S.Opens}
+private theorem _root_.Stacks.AlgebraicGeometry.card_add_minimalAffineCoverCardinality_inf_preimage_le (f : X ⟶ S) {T V : S.Opens}
     (hT : IsAffineOpen T) (hV : IsAffineOpen V) (hVT : V ≤ T)
     (hTqs : IsQuasiSeparated ((f ⁻¹ᵁ T : X.Opens) : Set X))
     {n : ℕ} (U : Fin n → X.Opens) (hU : ∀ i, IsAffineOpen (U i)) (hUcover : iSup U = f ⁻¹ᵁ T)
     (J : Finset (Fin n)) :
-    J.card + minimalAffineCoverCardinality ((f ⁻¹ᵁ V : X.Opens) ⊓ J.inf U) - 1 ≤
-      n + Finset.univ.sup fun I : Finset (Fin n) ↦ minimalAffineCoverCardinality (I.inf U) := by
+    J.card + Stacks.AlgebraicGeometry.minimalAffineCoverCardinality ((f ⁻¹ᵁ V : X.Opens) ⊓ J.inf U) - 1 ≤
+      n + Finset.univ.sup fun I : Finset (Fin n) ↦ Stacks.AlgebraicGeometry.minimalAffineCoverCardinality (I.inf U) := by
   have hUle : ∀ i, U i ≤ f ⁻¹ᵁ T := fun i ↦ (le_iSup U i).trans hUcover.le
   have hJcard : J.card ≤ n := by simpa using Finset.card_le_univ J
   rcases J.eq_empty_or_nonempty with rfl | hJne
-  · have hsmall : minimalAffineCoverCardinality
+  · have hsmall : Stacks.AlgebraicGeometry.minimalAffineCoverCardinality
         ((f ⁻¹ᵁ V : X.Opens) ⊓ (∅ : Finset (Fin n)).inf U) ≤ n := by
-      have h := minimalAffineCoverCardinality_inf_preimage_le_of_iSup_eq f hT hV le_rfl hVT
+      have h := Stacks.AlgebraicGeometry.minimalAffineCoverCardinality_inf_preimage_le_of_iSup_eq f hT hV le_rfl hVT
         U hU hUcover
       simpa [inf_eq_right.mpr (Scheme.Hom.preimage_mono f hVT)] using h
     simp only [Finset.card_empty]
     omega
   · obtain ⟨i₀, hi₀⟩ := id hJne
     have hJle : J.inf U ≤ f ⁻¹ᵁ T := (Finset.inf_le hi₀).trans (hUle i₀)
-    have h1 : minimalAffineCoverCardinality ((f ⁻¹ᵁ V : X.Opens) ⊓ J.inf U) ≤
-        minimalAffineCoverCardinality (J.inf U) := by
-      have h := minimalAffineCoverCardinality_inf_preimage_le f
-        (isCompact_finset_inf hTqs U hUle (fun i ↦ (hU i).isCompact) hJne) hT hV hJle hVT
+    have h1 : Stacks.AlgebraicGeometry.minimalAffineCoverCardinality ((f ⁻¹ᵁ V : X.Opens) ⊓ J.inf U) ≤
+        Stacks.AlgebraicGeometry.minimalAffineCoverCardinality (J.inf U) := by
+      have h := Stacks.AlgebraicGeometry.minimalAffineCoverCardinality_inf_preimage_le f
+        (Stacks.AlgebraicGeometry.isCompact_finset_inf hTqs U hUle (fun i ↦ (hU i).isCompact) hJne) hT hV hJle hVT
       rwa [inf_comm] at h
-    have h2 : minimalAffineCoverCardinality (J.inf U) ≤ Finset.univ.sup
-        (fun I : Finset (Fin n) ↦ minimalAffineCoverCardinality (I.inf U)) :=
-      Finset.le_sup (f := fun I : Finset (Fin n) ↦ minimalAffineCoverCardinality (I.inf U))
+    have h2 : Stacks.AlgebraicGeometry.minimalAffineCoverCardinality (J.inf U) ≤ Finset.univ.sup
+        (fun I : Finset (Fin n) ↦ Stacks.AlgebraicGeometry.minimalAffineCoverCardinality (I.inf U)) :=
+      Finset.le_sup (f := fun I : Finset (Fin n) ↦ Stacks.AlgebraicGeometry.minimalAffineCoverCardinality (I.inf U))
         (Finset.mem_univ J)
     omega
 
@@ -174,7 +174,7 @@ private theorem card_add_minimalAffineCoverCardinality_inf_preimage_le (f : X �
 cover the scheme `S`, then the affine opens of `S` contained in some `W i` form a basis of the
 topology of `S`: an affine open of a basis neighbourhood inside `U ⊓ W i` works. -/
 @[ega "I 2.1.3" "more general"]
-theorem isBasis_affineOpen_le_cover {ι : Type*} (W : ι → S.Opens) (hW : ⨆ i, W i = ⊤) :
+theorem _root_.Stacks.AlgebraicGeometry.isBasis_affineOpen_le_cover {ι : Type*} (W : ι → S.Opens) (hW : ⨆ i, W i = ⊤) :
     Opens.IsBasis {V : S.Opens | IsAffineOpen V ∧ ∃ i, V ≤ W i} := by
   rw [Opens.isBasis_iff_nbhd]
   intro U x hx
@@ -221,7 +221,7 @@ theorem exists_isZero_hgroup_preimage_of_isBasis (f : X ⟶ S)
       ∀ V ∈ B, ∀ F : X.Modules, F.IsQuasicoherent → ∀ p : ℕ, N ≤ p →
         IsZero (Hgroup X.ringCatSheaf (f ⁻¹ᵁ V) p F) := by
   classical
-  obtain ⟨m, T, hTaff, hTcover⟩ := exists_fin_affine_cover_of_isCompact (⊤ : S.Opens)
+  obtain ⟨m, T, hTaff, hTcover⟩ := AlgebraicGeometry.exists_fin_affine_cover_of_isCompact (⊤ : S.Opens)
     (by simpa using isCompact_univ (X := S))
   have hpreCompact : ∀ j : Fin m, IsCompact ((f ⁻¹ᵁ T j : X.Opens) : Set X) :=
     fun j ↦ f.isCompact_preimage (hTaff j).isCompact
@@ -229,20 +229,20 @@ theorem exists_isZero_hgroup_preimage_of_isBasis (f : X ⟶ S)
     fun j ↦ f.isQuasiSeparated_preimage (hTaff j).isQuasiSeparated
   have hcov : ∀ j : Fin m, ∃ n, ∃ U : Fin n → X.Opens,
       (∀ i, IsAffineOpen (U i)) ∧ iSup U = f ⁻¹ᵁ T j :=
-    fun j ↦ exists_fin_affine_cover_of_isCompact _ (hpreCompact j)
+    fun j ↦ AlgebraicGeometry.exists_fin_affine_cover_of_isCompact _ (hpreCompact j)
   choose t U hUaff hUcover using hcov
   refine ⟨Finset.univ.sup fun j : Fin m ↦ t j + Finset.univ.sup
-      fun I : Finset (Fin (t j)) ↦ minimalAffineCoverCardinality (I.inf (U j)),
+      fun I : Finset (Fin (t j)) ↦ AlgebraicGeometry.minimalAffineCoverCardinality (I.inf (U j)),
     {V : S.Opens | IsAffineOpen V ∧ ∃ j, V ≤ T j},
-    isBasis_affineOpen_le_cover T hTcover, fun _ hV ↦ hV.1, ?_⟩
+    AlgebraicGeometry.isBasis_affineOpen_le_cover T hTcover, fun _ hV ↦ hV.1, ?_⟩
   intro V hV F hF p hp
   obtain ⟨hVaff, j, hVT⟩ := hV
   let _ : F.IsQuasicoherent := hF
   let _ : HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) := inferInstance
   have hbound : t j + Finset.univ.sup
-      (fun I : Finset (Fin (t j)) ↦ minimalAffineCoverCardinality (I.inf (U j))) ≤ p :=
+      (fun I : Finset (Fin (t j)) ↦ AlgebraicGeometry.minimalAffineCoverCardinality (I.inf (U j))) ≤ p :=
     le_trans (Finset.le_sup (f := fun j : Fin m ↦ t j + Finset.univ.sup
-      fun I : Finset (Fin (t j)) ↦ minimalAffineCoverCardinality (I.inf (U j)))
+      fun I : Finset (Fin (t j)) ↦ AlgebraicGeometry.minimalAffineCoverCardinality (I.inf (U j)))
       (Finset.mem_univ j)) hp
   have hUle : ∀ i, U j i ≤ f ⁻¹ᵁ T j := fun i ↦ (le_iSup (U j) i).trans (hUcover j).le
   have hUcompact : ∀ i, IsCompact ((U j i : X.Opens) : Set X) := fun i ↦ (hUaff j i).isCompact
@@ -262,7 +262,7 @@ theorem exists_isZero_hgroup_preimage_of_isBasis (f : X ⟶ S)
   refine (isZero_hgroup_iff_isZero_cohomologyPresheaf (f ⁻¹ᵁ V) F p).mpr ?_
   have hvan := isZero_cohomologyPresheaf_of_finset_cover_of_inter_isCompact (f ⁻¹ᵁ V)
     (f.isCompact_preimage hVaff.isCompact) (U j) hUcompact hUsep hinter F Finset.univ _
-    (fun J _ ↦ card_add_minimalAffineCoverCardinality_inf_preimage_le f (hTaff j) hVaff hVT
+    (fun J _ ↦ AlgebraicGeometry.card_add_minimalAffineCoverCardinality_inf_preimage_le f (hTaff j) hVaff hVT
       (hpreQS j) (U j) (hUaff j) (hUcover j) J) p hbound
   rwa [hcover] at hvan
 

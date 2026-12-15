@@ -37,15 +37,17 @@ carrying a point above it.
 * [Stacks Project, Tag 0BAQ](https://stacks.math.columbia.edu/tag/0BAQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The point of `Y` determined by the image of a chart point along the morphism of schemes of
 a chart diagram is the image under `f` of the point of `X` determined by that chart point. -/
@@ -89,17 +91,18 @@ theorem pullbacksMeromorphicSections_of_mapsTo_codimensionZero
       (hf _ (mem_weaklyAssociatedPointsOfSpace_chartSchemeToPoints B S hS X d.U u hu))
       d.V.obj.left d.V.obj.hom _ hEt hcp
   have hvalue : pullbackSection ((BigFppfOver.toScheme B S hS).map d.g).toLRSHom ⊤ ⊤ (by simp) s =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op s := by
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op s := by
     simp only [Functor.comp_obj, ObjectProperty.ι_obj, CostructuredArrow.proj_obj,
       Over.forget_obj, pullbackSection, Functor.comp_map, Over.forget_map, ObjectProperty.ι_map,
-      Scheme.Hom.toLRSHom, Opens.map_top, homOfLE_refl, op_id, CategoryTheory.Functor.map_id,
-      CommRingCat.hom_id, TopCat.Presheaf.pushforward_obj_obj, Scheme.Γ_obj, Scheme.Γ_map,
-      Scheme.Hom.appTop, Scheme.Hom.app, Quiver.Hom.unop_op]
+      AlgebraicGeometry.Scheme.Hom.toLRSHom, Opens.map_top, homOfLE_refl, op_id, CategoryTheory.Functor.map_id,
+      CommRingCat.hom_id, TopCat.Presheaf.pushforward_obj_obj, AlgebraicGeometry.Scheme.Γ_obj, AlgebraicGeometry.Scheme.Γ_map,
+      AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app, Quiver.Hom.unop_op]
     exact RingHom.id_apply _
   simpa only [hvalue] using
-    _root_.AlgebraicGeometry.pullbacksMeromorphicSections_of_mapsTo_genericPoints
+    pullbacksMeromorphicSections_of_mapsTo_genericPoints
       ((BigFppfOver.toScheme B S hS).map d.g) hmaps ⊤ ⊤ (by simp) s hs
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

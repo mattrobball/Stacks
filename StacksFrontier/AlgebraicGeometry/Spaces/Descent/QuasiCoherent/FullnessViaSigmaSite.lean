@@ -118,15 +118,17 @@ variables, in that form.
 * [Stacks Project, Tag 0DF1](https://stacks.math.columbia.edu/tag/0DF1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type v} {X : AlgebraicSpaces B S hS} (Yi : I → AlgebraicSpaces B S hS)
   (f : ∀ i, Yi i ⟶ X) (hf : ∀ i, IsEtale B S hS (f i).hom)
 
@@ -502,7 +504,7 @@ theorem exists_modulePullback_map_eq (hcomp : PairEtaleRestrictionComp B S hS Yi
 /-- The components of a morphism of two canonical descent data of an étale family satisfy the
 pairwise condition of Stacks 04W3. -/
 theorem isPairwiseCompatible_of_descentHom {M N : Modules.{u, u} B S hS X.obj X.property}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (θ : etaleCanonicalDescentDatum B S hS Yi f hf M hM ⟶
       etaleCanonicalDescentDatum B S hS Yi f hf N hN) :
     IsPairwiseCompatible B S hS Yi f fun i => θ.app i :=
@@ -513,8 +515,8 @@ morphism of the two quasi-coherent `𝒪_X`-modules.** -/
 theorem exists_modulePullback_map_eq_descentHom
     (hcomp : PairEtaleRestrictionComp B S hS Yi f hf)
     (hcov : IsEtaleCovering B S hS (fun i => (Yi i).obj) (fun i => (f i).hom))
-    {M N : Modules.{u, u} B S hS X.obj X.property} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite)
+    {M N : Modules.{u, u} B S hS X.obj X.property} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (θ : etaleCanonicalDescentDatum B S hS Yi f hf M hM ⟶
       etaleCanonicalDescentDatum B S hS Yi f hf N hN) :
     ∃ φ : M ⟶ N, ∀ i, (modulePullback B S hS (f i)).map φ = θ.app i :=
@@ -556,3 +558,4 @@ def fullyFaithfulEtaleCanonicalDescentFunctorOfIsZariskiCovering
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

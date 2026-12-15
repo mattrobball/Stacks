@@ -175,8 +175,8 @@ apply the vanishing of `Ω_{𝒪_X(W)/𝒪_X(V)}` is `𝒪_X(V)`, a different ri
   modules on a site.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
@@ -242,27 +242,27 @@ end Stacks.KaehlerDifferential
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-! ### The two rings of sections at an object of the small étale site -/
 
 /-- The ring `(f⁻¹𝒪_Y)(U)` of sections of the inverse image of the structure sheaf of the target
 over an étale chart `U` of `X`. -/
-noncomputable abbrev inverseImageStructureRing (f : X ⟶ Y) (U : SmallEtale B S hS X.obj) : Type u :=
-  (inverseImageStructureSheaf B S hS f).obj.obj (op U)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.inverseImageStructureRing (f : X ⟶ Y) (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) : Type u :=
+  (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f).obj.obj (op U)
 
 /-- The `(f⁻¹𝒪_Y)(U)`-algebra structure on `𝒪_X(U)` given by the structure map
 `f♯ : f⁻¹𝒪_Y ⟶ 𝒪_X`.  Not an instance: it depends on `f`. -/
 @[instance_reducible]
-noncomputable def sharpAlgebra (f : X ⟶ Y) (U : SmallEtale B S hS X.obj) :
-    Algebra (inverseImageStructureRing B S hS f U) (chartRing B S hS X.obj X.property U) :=
-  (((structureSharpInverseImage B S hS f).hom.app (op U)).hom).toAlgebra
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.sharpAlgebra (f : X ⟶ Y) (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    Algebra (Stacks.AlgebraicGeometry.Space.inverseImageStructureRing B S hS f U) (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property U) :=
+  (((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f).hom.app (op U)).hom).toAlgebra
 
-theorem sharpAlgebra_algebraMap (f : X ⟶ Y) (U : SmallEtale B S hS X.obj) :
-    letI := sharpAlgebra B S hS f U
-    (algebraMap (inverseImageStructureRing B S hS f U) (chartRing B S hS X.obj X.property U)) =
-      ((structureSharpInverseImage B S hS f).hom.app (op U)).hom := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.sharpAlgebra_algebraMap (f : X ⟶ Y) (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    letI := Stacks.AlgebraicGeometry.Space.sharpAlgebra B S hS f U
+    (algebraMap (Stacks.AlgebraicGeometry.Space.inverseImageStructureRing B S hS f U) (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property U)) =
+      ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f).hom.app (op U)).hom := rfl
 
 /-! ### The chart-algebra conditions -/
 
@@ -275,13 +275,13 @@ one covering sieve rather than on a covering family; the family form,
 `AlgebraicGeometry.Space.HasFiniteTypeAffineChartAlgebras`, is the one Stacks 05ZE uses and the
 one proved from `AlgebraicGeometry.Space.IsLocallyOfFiniteType`.  The sieve form is used only by
 the finite-presentation refinement of Stacks 05ZF. -/
-def HasFiniteTypeChartAlgebras (f : X ⟶ Y) : Prop :=
-  ∀ U : SmallEtale B S hS X.obj, ∃ T : Sieve U, T ∈ (SmallEtale.topology B S hS X.obj) U ∧
-    ∀ ⦃V : SmallEtale B S hS X.obj⦄ (g : V ⟶ U), T.arrows g →
-      ∃ (n : ℕ) (y : Fin n → chartRing B S hS X.obj X.property V),
-        letI := sharpAlgebra B S hS f V
-        ∀ z : chartRing B S hS X.obj X.property V,
-          z ∈ Algebra.adjoin (inverseImageStructureRing B S hS f V) (Set.range y)
+def _root_.Stacks.AlgebraicGeometry.Space.HasFiniteTypeChartAlgebras (f : X ⟶ Y) : Prop :=
+  ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj, ∃ T : Sieve U, T ∈ (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) U ∧
+    ∀ ⦃V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj⦄ (g : V ⟶ U), T.arrows g →
+      ∃ (n : ℕ) (y : Fin n → Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V),
+        letI := Stacks.AlgebraicGeometry.Space.sharpAlgebra B S hS f V
+        ∀ z : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V,
+          z ∈ Algebra.adjoin (Stacks.AlgebraicGeometry.Space.inverseImageStructureRing B S hS f V) (Set.range y)
 
 /-- **Unramifiedness of the transition maps of the small étale site.**  For every arrow
 `g : W ⟶ V` of the small étale site of `X` the module of differentials of the restriction ring
@@ -289,11 +289,11 @@ map `𝒪_X(V) ⟶ 𝒪_X(W)` vanishes.
 
 This is "an étale ring map is unramified", Algebra, Lemma 00UU, for the ring map of sections of
 an arrow of the small étale site; it mentions neither `f` nor `Ω_{X/Y}`. -/
-def HasUnramifiedChartTransitions (X : AlgebraicSpaces B S hS) : Prop :=
-  ∀ ⦃V W : SmallEtale B S hS X.obj⦄ (g : W ⟶ V),
-    letI := chartAlgebra (hF := X.property) g
-    Subsingleton (KaehlerDifferential (chartRing B S hS X.obj X.property V)
-      (chartRing B S hS X.obj X.property W))
+def _root_.Stacks.AlgebraicGeometry.Space.HasUnramifiedChartTransitions (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) : Prop :=
+  ∀ ⦃V W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj⦄ (g : W ⟶ V),
+    letI := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := X.property) g
+    Subsingleton (KaehlerDifferential (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W))
 
 /-! ### The universal derivation on restrictions -/
 
@@ -304,41 +304,41 @@ If a submodule `N` of `Ω_{X/Y}(W)` contains `d_{X/Y}(z|_W)` for every section `
 `V`, then it contains `d_{X/Y}(c)` for every section `c` over `W`.  This is
 `Stacks.KaehlerDifferential.mem_of_subsingleton_kaehlerDifferential` for the restriction ring
 map `𝒪_X(V) ⟶ 𝒪_X(W)`, whose module of differentials vanishes by `hunram`. -/
-theorem universalDerivation_mem_span_restrict_of_subsingleton (f : X ⟶ Y)
-    {V W : SmallEtale B S hS X.obj} (g : W ⟶ V)
-    (hg : letI := chartAlgebra (hF := X.property) g
-      Subsingleton (KaehlerDifferential (chartRing B S hS X.obj X.property V)
-        (chartRing B S hS X.obj X.property W)))
-    (N : Submodule (chartRing B S hS X.obj X.property W)
-      ((sheafOfDifferentials B S hS f).val.obj (op W)))
-    (hN : ∀ z : chartRing B S hS X.obj X.property V,
-      (universalDerivation B S hS f).d (chartRestrict g z) ∈ N)
-    (c : chartRing B S hS X.obj X.property W) :
-    (universalDerivation B S hS f).d c ∈ N := by
-  let _ := chartAlgebra (hF := X.property) g
-  have _ : Subsingleton (KaehlerDifferential (chartRing B S hS X.obj X.property V)
-      (chartRing B S hS X.obj X.property W)) := hg
-  have hN' : ∀ a : chartRing B S hS X.obj X.property V,
-      (universalDerivation B S hS f).d
-        (algebraMap (chartRing B S hS X.obj X.property V) (chartRing B S hS X.obj X.property W)
+theorem _root_.Stacks.AlgebraicGeometry.Space.universalDerivation_mem_span_restrict_of_subsingleton (f : X ⟶ Y)
+    {V W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : W ⟶ V)
+    (hg : letI := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := X.property) g
+      Subsingleton (KaehlerDifferential (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
+        (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)))
+    (N : Submodule (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)
+      ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).val.obj (op W)))
+    (hN : ∀ z : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V,
+      (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d (Stacks.AlgebraicGeometry.Space.chartRestrict g z) ∈ N)
+    (c : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W) :
+    (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d c ∈ N := by
+  let _ := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := X.property) g
+  have _ : Subsingleton (KaehlerDifferential (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)) := hg
+  have hN' : ∀ a : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V,
+      (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d
+        (algebraMap (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)
             a) ∈ N := hN
   exact Stacks.KaehlerDifferential.mem_of_subsingleton_kaehlerDifferential
-    (A := chartRing B S hS X.obj X.property V) (C := chartRing B S hS X.obj X.property W)
-    (universalDerivation B S hS f).d (fun a b => (universalDerivation B S hS f).d_mul a b)
+    (A := Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V) (C := Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)
+    (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d (fun a b => (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d_mul a b)
     N hN' c
 
 /-- `AlgebraicGeometry.Space.universalDerivation_mem_span_restrict_of_subsingleton` fed with the
 hypothesis `AlgebraicGeometry.Space.HasUnramifiedChartTransitions`. -/
-theorem universalDerivation_mem_span_restrict (f : X ⟶ Y)
-    (hunram : HasUnramifiedChartTransitions B S hS X)
-    {V W : SmallEtale B S hS X.obj} (g : W ⟶ V)
-    (N : Submodule (chartRing B S hS X.obj X.property W)
-      ((sheafOfDifferentials B S hS f).val.obj (op W)))
-    (hN : ∀ z : chartRing B S hS X.obj X.property V,
-      (universalDerivation B S hS f).d (chartRestrict g z) ∈ N)
-    (c : chartRing B S hS X.obj X.property W) :
-    (universalDerivation B S hS f).d c ∈ N :=
-  universalDerivation_mem_span_restrict_of_subsingleton B S hS f g (hunram g) N hN c
+theorem _root_.Stacks.AlgebraicGeometry.Space.universalDerivation_mem_span_restrict (f : X ⟶ Y)
+    (hunram : Stacks.AlgebraicGeometry.Space.HasUnramifiedChartTransitions B S hS X)
+    {V W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : W ⟶ V)
+    (N : Submodule (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)
+      ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).val.obj (op W)))
+    (hN : ∀ z : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V,
+      (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d (Stacks.AlgebraicGeometry.Space.chartRestrict g z) ∈ N)
+    (c : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W) :
+    (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d c ∈ N :=
+  Stacks.AlgebraicGeometry.Space.universalDerivation_mem_span_restrict_of_subsingleton B S hS f g (hunram g) N hN c
 
 /-- **The `Algebra.adjoin` induction.**  If `z` lies in the `(f⁻¹𝒪_Y)(V)`-subalgebra of `𝒪_X(V)`
 generated by `y₁, …, yₙ`, then `d_{X/Y}(z|_W)` lies in the `𝒪_X(W)`-span of the
@@ -347,112 +347,112 @@ generated by `y₁, …, yₙ`, then `d_{X/Y}(z|_W)` lies in the `𝒪_X(W)`-spa
 The generators are in the span by definition; the universal derivation kills the image of
 `f⁻¹𝒪_Y`, and restriction commutes with `f♯`, so it kills the restriction of a scalar; and the
 span is closed under the sum and the Leibniz rule. -/
-theorem universalDerivation_restrict_mem_span_of_adjoin (f : X ⟶ Y)
-    {V W : SmallEtale B S hS X.obj} (g : W ⟶ V) {n : ℕ}
-    (y : Fin n → chartRing B S hS X.obj X.property V) (z : chartRing B S hS X.obj X.property V)
-    (hz : letI := sharpAlgebra B S hS f V
-      z ∈ Algebra.adjoin (inverseImageStructureRing B S hS f V) (Set.range y)) :
-    (universalDerivation B S hS f).d (chartRestrict g z) ∈
-      Submodule.span (chartRing B S hS X.obj X.property W)
+theorem _root_.Stacks.AlgebraicGeometry.Space.universalDerivation_restrict_mem_span_of_adjoin (f : X ⟶ Y)
+    {V W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : W ⟶ V) {n : ℕ}
+    (y : Fin n → Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V) (z : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
+    (hz : letI := Stacks.AlgebraicGeometry.Space.sharpAlgebra B S hS f V
+      z ∈ Algebra.adjoin (Stacks.AlgebraicGeometry.Space.inverseImageStructureRing B S hS f V) (Set.range y)) :
+    (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d (Stacks.AlgebraicGeometry.Space.chartRestrict g z) ∈
+      Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)
         (Set.range fun i : Fin n =>
-          (universalDerivation B S hS f).d (chartRestrict g (y i))) := by
-  let _ := sharpAlgebra B S hS f V
-  set N := Submodule.span (chartRing B S hS X.obj X.property W)
+          (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d (Stacks.AlgebraicGeometry.Space.chartRestrict g (y i))) := by
+  let _ := Stacks.AlgebraicGeometry.Space.sharpAlgebra B S hS f V
+  set N := Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)
     (Set.range fun i : Fin n =>
-      (universalDerivation B S hS f).d (chartRestrict g (y i))) with hNdef
+      (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d (Stacks.AlgebraicGeometry.Space.chartRestrict g (y i))) with hNdef
   induction hz using Algebra.adjoin_induction with
   | mem x hx =>
     obtain ⟨i, rfl⟩ := hx
     exact Submodule.subset_span ⟨i, rfl⟩
   | algebraMap a =>
-    have hnat := (structureSharpInverseImage B S hS f).hom.naturality g.op
-    have hres : chartRestrict (hF := X.property) g
-        (((structureSharpInverseImage B S hS f).hom.app (op V)).hom a) =
-        ((structureSharpInverseImage B S hS f).hom.app (op W)).hom
-          (((inverseImageStructureSheaf B S hS f).obj.map g.op).hom a) :=
+    have hnat := (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f).hom.naturality g.op
+    have hres : Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) g
+        (((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f).hom.app (op V)).hom a) =
+        ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f).hom.app (op W)).hom
+          (((Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f).obj.map g.op).hom a) :=
       (congrArg (fun φ : _ ⟶ _ => (CommRingCat.Hom.hom φ) a) hnat).symm
     refine Stacks.KaehlerDifferential.submodule_mem_of_eq_of_mem N ?_ (Submodule.zero_mem N)
-    exact (congrArg (fun t => (universalDerivation B S hS f).d t) hres).trans
-      ((universalDerivation B S hS f).d_app _)
+    exact (congrArg (fun t => (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d t) hres).trans
+      ((Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d_app _)
   | add x w _ _ hx hw =>
     refine Stacks.KaehlerDifferential.submodule_mem_of_eq_of_mem N ?_ (Submodule.add_mem N hx hw)
-    have hr : chartRestrict (hF := X.property) g (x + w) =
-        chartRestrict (hF := X.property) g x + chartRestrict (hF := X.property) g w := map_add _ _ _
-    exact (congrArg (fun t => (universalDerivation B S hS f).d t) hr).trans
-      ((universalDerivation B S hS f).d.map_add _ _)
+    have hr : Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) g (x + w) =
+        Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) g x + Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) g w := map_add _ _ _
+    exact (congrArg (fun t => (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d t) hr).trans
+      ((Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d.map_add _ _)
   | mul x w _ _ hx hw =>
     refine Stacks.KaehlerDifferential.submodule_mem_of_eq_of_mem N ?_
       (Submodule.add_mem N
-        (Submodule.smul_mem N (chartRestrict (hF := X.property) g x) hw)
-        (Submodule.smul_mem N (chartRestrict (hF := X.property) g w) hx))
-    have hr : chartRestrict (hF := X.property) g (x * w) =
-        chartRestrict (hF := X.property) g x * chartRestrict (hF := X.property) g w := map_mul _ _ _
-    exact (congrArg (fun t => (universalDerivation B S hS f).d t) hr).trans
-      ((universalDerivation B S hS f).d_mul _ _)
+        (Submodule.smul_mem N (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) g x) hw)
+        (Submodule.smul_mem N (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) g w) hx))
+    have hr : Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) g (x * w) =
+        Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) g x * Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) g w := map_mul _ _ _
+    exact (congrArg (fun t => (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d t) hr).trans
+      ((Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d_mul _ _)
 
 
 /-- The span of all universal differentials over `W` lies in the span of the `d_{X/Y}(yᵢ|_W)`. -/
-private theorem span_universalDerivation_le_span_restrict (f : X ⟶ Y)
-    {V W : SmallEtale B S hS X.obj} (g : W ⟶ V)
-    (hg : letI := chartAlgebra (hF := X.property) g
-      Subsingleton (KaehlerDifferential (chartRing B S hS X.obj X.property V)
-        (chartRing B S hS X.obj X.property W)))
-    {n : ℕ} (y : Fin n → chartRing B S hS X.obj X.property V)
-    (hy : letI := sharpAlgebra B S hS f V
-      ∀ z : chartRing B S hS X.obj X.property V,
-        z ∈ Algebra.adjoin (inverseImageStructureRing B S hS f V) (Set.range y)) :
-    (Submodule.span (chartRing B S hS X.obj X.property W)
-        (Set.range fun c : chartRing B S hS X.obj X.property W =>
-          (universalDerivation B S hS f).d c) :
-        Submodule (chartRing B S hS X.obj X.property W)
-          ((sheafOfDifferentials B S hS f).val.obj (op W))) ≤
-      Submodule.span (chartRing B S hS X.obj X.property W)
-        (Set.range fun i : Fin n => (universalDerivation B S hS f).d
-          (chartRestrict (hF := X.property) g (y i))) := by
+private theorem _root_.Stacks.AlgebraicGeometry.Space.span_universalDerivation_le_span_restrict (f : X ⟶ Y)
+    {V W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : W ⟶ V)
+    (hg : letI := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := X.property) g
+      Subsingleton (KaehlerDifferential (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
+        (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)))
+    {n : ℕ} (y : Fin n → Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
+    (hy : letI := Stacks.AlgebraicGeometry.Space.sharpAlgebra B S hS f V
+      ∀ z : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V,
+        z ∈ Algebra.adjoin (Stacks.AlgebraicGeometry.Space.inverseImageStructureRing B S hS f V) (Set.range y)) :
+    (Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)
+        (Set.range fun c : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W =>
+          (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d c) :
+        Submodule (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)
+          ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).val.obj (op W))) ≤
+      Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)
+        (Set.range fun i : Fin n => (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d
+          (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) g (y i))) := by
   refine Submodule.span_le.2 ?_
   rintro _ ⟨c, rfl⟩
-  exact universalDerivation_mem_span_restrict_of_subsingleton B S hS f g hg _
-    (fun z => universalDerivation_restrict_mem_span_of_adjoin B S hS f g y z (hy z)) c
+  exact Stacks.AlgebraicGeometry.Space.universalDerivation_mem_span_restrict_of_subsingleton B S hS f g hg _
+    (fun z => Stacks.AlgebraicGeometry.Space.universalDerivation_restrict_mem_span_of_adjoin B S hS f g y z (hy z)) c
 
 /-! ### Sections of the sheaf of differentials are locally universal differentials -/
 
 /-- The unit of sheafification at the presheaf of sectionwise Kähler differentials of `f♯`.  The
 universal derivation `d_{X/Y}` is by construction this morphism composed with the sectionwise
 Kähler differential. -/
-noncomputable def differentialsSheafifyUnit (f : X ⟶ Y) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.differentialsSheafifyUnit (f : X ⟶ Y) :
     PresheafOfModulesOfCommRing.DifferentialsConstruction.relativeDifferentials'
-        (structureSharpInverseImage B S hS f).hom ⟶
+        (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f).hom ⟶
       (PresheafOfModules.restrictScalars
           (𝟙 ((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS X.obj X.property).O)).obj)).obj
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O)).obj)).obj
         ((SheafOfModules.forget
           ((Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedSite B S hS X.obj X.property).O))).obj
-          (sheafOfDifferentials B S hS f)) :=
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O))).obj
+          (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f)) :=
   (PresheafOfModules.sheafificationAdjunction
     (𝟙 ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS X.obj X.property).O)).obj)).unit.app _
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O)).obj)).unit.app _
 
 /-- The universal derivation is the sectionwise Kähler differential followed by the unit of
 sheafification, which is how `AlgebraicGeometry.Space.universalDerivation` is defined. -/
-theorem differentialsSheafifyUnit_app_d (f : X ⟶ Y) (U : SmallEtale B S hS X.obj)
-    (c : chartRing B S hS X.obj X.property U) :
-    ((differentialsSheafifyUnit B S hS f).app (op U)).hom
+theorem _root_.Stacks.AlgebraicGeometry.Space.differentialsSheafifyUnit_app_d (f : X ⟶ Y) (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (c : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property U) :
+    ((Stacks.AlgebraicGeometry.Space.differentialsSheafifyUnit B S hS f).app (op U)).hom
         (CommRingCat.KaehlerDifferential.d
-          (f := (structureSharpInverseImage B S hS f).hom.app (op U)) c) =
-      (universalDerivation B S hS f).d c := rfl
+          (f := (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f).hom.app (op U)) c) =
+      (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d c := rfl
 
 /-- The underlying morphism of presheaves of abelian groups of
 `AlgebraicGeometry.Space.differentialsSheafifyUnit` is the unit of sheafification of presheaves
 of abelian groups, which is locally surjective. -/
-theorem toPresheaf_differentialsSheafifyUnit (f : X ⟶ Y) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.toPresheaf_differentialsSheafifyUnit (f : X ⟶ Y) :
     (PresheafOfModules.toPresheaf
         ((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS X.obj X.property).O)).obj).map
-        (differentialsSheafifyUnit B S hS f) =
-      CategoryTheory.toSheafify (smallEtaleRingedSite B S hS X.obj X.property).J
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O)).obj).map
+        (Stacks.AlgebraicGeometry.Space.differentialsSheafifyUnit B S hS f) =
+      CategoryTheory.toSheafify (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J
         (PresheafOfModulesOfCommRing.DifferentialsConstruction.relativeDifferentials'
-          (structureSharpInverseImage B S hS f).hom).presheaf :=
+          (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f).hom).presheaf :=
   PresheafOfModules.toPresheaf_map_sheafificationAdjunction_unit_app _ _
 
 /-- **Every section of `Ω_{X/Y}` is, on a covering sieve, an `𝒪_X`-combination of universal
@@ -463,60 +463,60 @@ the unit of sheafification is locally surjective, so on a covering sieve of any 
 section is the image of a sectionwise Kähler differential; those are spanned by the Kähler
 differentials of sections of `𝒪_X` (`KaehlerDifferential.span_range_derivation`), whose images
 under the unit are the universal differentials. -/
-theorem exists_sieve_mem_span_universalDerivation (f : X ⟶ Y) (W : SmallEtale B S hS X.obj)
-    (x : (sheafOfDifferentials B S hS f).val.obj (op W)) :
-    ∃ T : Sieve W, T ∈ (smallEtaleRingedSite B S hS X.obj X.property).J W ∧
-      ∀ ⦃Bo : SmallEtale B S hS X.obj⦄ (g : Bo ⟶ W), T.arrows g →
-        ((sheafOfDifferentials B S hS f).val.map g.op) x ∈
-          (Submodule.span (chartRing B S hS X.obj X.property Bo)
-            (Set.range fun c : chartRing B S hS X.obj X.property Bo =>
-              (universalDerivation B S hS f).d c) :
-            Submodule (chartRing B S hS X.obj X.property Bo)
-              ((sheafOfDifferentials B S hS f).val.obj (op Bo))) := by
-  have hls := ((smallEtaleRingedSite B S hS X.obj X.property).J.W_toSheafify
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_sieve_mem_span_universalDerivation (f : X ⟶ Y) (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (x : (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).val.obj (op W)) :
+    ∃ T : Sieve W, T ∈ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J W ∧
+      ∀ ⦃Bo : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj⦄ (g : Bo ⟶ W), T.arrows g →
+        ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).val.map g.op) x ∈
+          (Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property Bo)
+            (Set.range fun c : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property Bo =>
+              (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d c) :
+            Submodule (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property Bo)
+              ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).val.obj (op Bo))) := by
+  have hls := ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J.W_toSheafify
       (A := AddCommGrpCat.{u})
     (PresheafOfModulesOfCommRing.DifferentialsConstruction.relativeDifferentials'
-      (structureSharpInverseImage B S hS f).hom).presheaf).isLocallySurjective
+      (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f).hom).presheaf).isLocallySurjective
   refine ⟨Presheaf.imageSieve (CategoryTheory.toSheafify
-    (smallEtaleRingedSite B S hS X.obj X.property).J
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J
       (PresheafOfModulesOfCommRing.DifferentialsConstruction.relativeDifferentials'
-        (structureSharpInverseImage B S hS f).hom).presheaf) x, hls.imageSieve_mem x, ?_⟩
+        (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f).hom).presheaf) x, hls.imageSieve_mem x, ?_⟩
   rintro Bo g ⟨t, ht⟩
-  let _ : Algebra (inverseImageStructureRing B S hS f Bo)
-      ((smallEtaleRingedTopos B S hS X).O.obj.obj (op Bo)) :=
-    (((structureSharpInverseImage B S hS f).hom.app (op Bo)).hom).toAlgebra
-  set Nc := (Submodule.span (chartRing B S hS X.obj X.property Bo)
-    (Set.range fun c : chartRing B S hS X.obj X.property Bo =>
-      (universalDerivation B S hS f).d c) :
-      Submodule (chartRing B S hS X.obj X.property Bo)
-        ((sheafOfDifferentials B S hS f).val.obj (op Bo))) with hNc
-  have htop : Submodule.span ((smallEtaleRingedTopos B S hS X).O.obj.obj (op Bo))
-      (Set.range fun b : (smallEtaleRingedTopos B S hS X).O.obj.obj (op Bo) =>
+  let _ : Algebra (Stacks.AlgebraicGeometry.Space.inverseImageStructureRing B S hS f Bo)
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj.obj (op Bo)) :=
+    (((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f).hom.app (op Bo)).hom).toAlgebra
+  set Nc := (Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property Bo)
+    (Set.range fun c : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property Bo =>
+      (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d c) :
+      Submodule (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property Bo)
+        ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).val.obj (op Bo))) with hNc
+  have htop : Submodule.span ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj.obj (op Bo))
+      (Set.range fun b : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj.obj (op Bo) =>
         CommRingCat.KaehlerDifferential.d
-          (f := (structureSharpInverseImage B S hS f).hom.app (op Bo)) b) = ⊤ :=
-    KaehlerDifferential.span_range_derivation (inverseImageStructureRing B S hS f Bo)
-      ((smallEtaleRingedTopos B S hS X).O.obj.obj (op Bo))
-  have himg : ∀ y ∈ Submodule.span ((smallEtaleRingedTopos B S hS X).O.obj.obj (op Bo))
-        (Set.range fun b : (smallEtaleRingedTopos B S hS X).O.obj.obj (op Bo) =>
+          (f := (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f).hom.app (op Bo)) b) = ⊤ :=
+    KaehlerDifferential.span_range_derivation (Stacks.AlgebraicGeometry.Space.inverseImageStructureRing B S hS f Bo)
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj.obj (op Bo))
+  have himg : ∀ y ∈ Submodule.span ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj.obj (op Bo))
+        (Set.range fun b : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj.obj (op Bo) =>
           CommRingCat.KaehlerDifferential.d
-            (f := (structureSharpInverseImage B S hS f).hom.app (op Bo)) b),
-      ((differentialsSheafifyUnit B S hS f).app (op Bo)).hom y ∈ Nc := by
+            (f := (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f).hom.app (op Bo)) b),
+      ((Stacks.AlgebraicGeometry.Space.differentialsSheafifyUnit B S hS f).app (op Bo)).hom y ∈ Nc := by
     intro y hy
     induction hy using Submodule.span_induction with
     | mem z hz =>
       obtain ⟨b, rfl⟩ := hz
-      exact Submodule.subset_span ⟨b, differentialsSheafifyUnit_app_d B S hS f Bo b⟩
+      exact Submodule.subset_span ⟨b, Stacks.AlgebraicGeometry.Space.differentialsSheafifyUnit_app_d B S hS f Bo b⟩
     | zero =>
       exact Stacks.KaehlerDifferential.submodule_mem_of_eq_of_mem Nc
-        (map_zero ((differentialsSheafifyUnit B S hS f).app (op Bo)).hom)
+        (map_zero ((Stacks.AlgebraicGeometry.Space.differentialsSheafifyUnit B S hS f).app (op Bo)).hom)
         (Submodule.zero_mem Nc)
     | add a b _ _ ha hb =>
       exact Stacks.KaehlerDifferential.submodule_mem_of_eq_of_mem Nc
-        (map_add ((differentialsSheafifyUnit B S hS f).app (op Bo)).hom a b)
+        (map_add ((Stacks.AlgebraicGeometry.Space.differentialsSheafifyUnit B S hS f).app (op Bo)).hom a b)
         (Submodule.add_mem Nc ha hb)
     | smul r a _ ha =>
       exact Stacks.KaehlerDifferential.submodule_mem_of_eq_of_mem Nc
-        (map_smul ((differentialsSheafifyUnit B S hS f).app (op Bo)).hom r a)
+        (map_smul ((Stacks.AlgebraicGeometry.Space.differentialsSheafifyUnit B S hS f).app (op Bo)).hom r a)
         (Submodule.smul_mem Nc r ha)
   exact Stacks.KaehlerDifferential.submodule_mem_of_eq_of_mem Nc ht.symm
     (himg t (htop.ge Submodule.mem_top))
@@ -528,17 +528,17 @@ theorem exists_sieve_mem_span_universalDerivation (f : X ⟶ Y) (W : SmallEtale 
 the span of the restrictions of those of the sections over `V`.**  This is
 `AlgebraicGeometry.Space.universalDerivation_mem_span_restrict` with the span itself as the
 trapping submodule. -/
-theorem universalDerivation_mem_span_restrict_range (f : X ⟶ Y)
-    (hunram : HasUnramifiedChartTransitions B S hS X)
-    {V W : SmallEtale B S hS X.obj} (g : W ⟶ V) (c : chartRing B S hS X.obj X.property W) :
-    (universalDerivation B S hS f).d c ∈
-      Submodule.span (chartRing B S hS X.obj X.property W)
-        (Set.range fun z : chartRing B S hS X.obj X.property V =>
-          (universalDerivation B S hS f).d (chartRestrict (hF := X.property) g z)) :=
-  universalDerivation_mem_span_restrict B S hS f hunram g
-    (Submodule.span (chartRing B S hS X.obj X.property W)
-      (Set.range fun z : chartRing B S hS X.obj X.property V =>
-        (universalDerivation B S hS f).d (chartRestrict (hF := X.property) g z)))
+theorem _root_.Stacks.AlgebraicGeometry.Space.universalDerivation_mem_span_restrict_range (f : X ⟶ Y)
+    (hunram : Stacks.AlgebraicGeometry.Space.HasUnramifiedChartTransitions B S hS X)
+    {V W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : W ⟶ V) (c : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W) :
+    (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d c ∈
+      Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)
+        (Set.range fun z : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V =>
+          (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) g z)) :=
+  Stacks.AlgebraicGeometry.Space.universalDerivation_mem_span_restrict B S hS f hunram g
+    (Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)
+      (Set.range fun z : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V =>
+        (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) g z)))
     (fun z => Submodule.subset_span ⟨z, rfl⟩) c
 
 /-- **The span of all universal differentials over `W` is inside the span of the restrictions of
@@ -549,24 +549,24 @@ This is the étale-local reduction step shared by the finite type and the finite
 `Ω_{X/Y}`: `AlgebraicGeometry.Space.universalDerivation_mem_span_restrict_of_subsingleton` fed
 with the `Algebra.adjoin` induction
 `AlgebraicGeometry.Space.universalDerivation_restrict_mem_span_of_adjoin`. -/
-theorem span_le_span_universalDerivation_restrict (f : X ⟶ Y)
-    {V W : SmallEtale B S hS X.obj} (g : W ⟶ V)
-    (hg : letI := chartAlgebra (hF := X.property) g
-      Subsingleton (KaehlerDifferential (chartRing B S hS X.obj X.property V)
-        (chartRing B S hS X.obj X.property W)))
-    {n : ℕ} (y : Fin n → chartRing B S hS X.obj X.property V)
-    (hy : letI := sharpAlgebra B S hS f V
-      ∀ z : chartRing B S hS X.obj X.property V,
-        z ∈ Algebra.adjoin (inverseImageStructureRing B S hS f V) (Set.range y)) :
-    (Submodule.span (chartRing B S hS X.obj X.property W)
-        (Set.range fun c : chartRing B S hS X.obj X.property W =>
-          (universalDerivation B S hS f).d c) :
-        Submodule (chartRing B S hS X.obj X.property W)
-          ((sheafOfDifferentials B S hS f).val.obj (op W))) ≤
-      Submodule.span (chartRing B S hS X.obj X.property W)
-        (Set.range fun i : Fin n => (universalDerivation B S hS f).d
-          (chartRestrict (hF := X.property) g (y i))) :=
-  span_universalDerivation_le_span_restrict B S hS f g hg y hy
+theorem _root_.Stacks.AlgebraicGeometry.Space.span_le_span_universalDerivation_restrict (f : X ⟶ Y)
+    {V W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : W ⟶ V)
+    (hg : letI := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := X.property) g
+      Subsingleton (KaehlerDifferential (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
+        (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)))
+    {n : ℕ} (y : Fin n → Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
+    (hy : letI := Stacks.AlgebraicGeometry.Space.sharpAlgebra B S hS f V
+      ∀ z : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V,
+        z ∈ Algebra.adjoin (Stacks.AlgebraicGeometry.Space.inverseImageStructureRing B S hS f V) (Set.range y)) :
+    (Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)
+        (Set.range fun c : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W =>
+          (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d c) :
+        Submodule (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)
+          ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).val.obj (op W))) ≤
+      Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)
+        (Set.range fun i : Fin n => (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d
+          (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) g (y i))) :=
+  Stacks.AlgebraicGeometry.Space.span_universalDerivation_le_span_restrict B S hS f g hg y hy
 
 /-- **The generators half of Stacks 04CV.**  With unramified transitions, every section of
 `Ω_{X/Y}` over an object `W` of the small étale site which lies over a chart `V` is, on a
@@ -580,32 +580,32 @@ kernel of that morphism is itself generated by global sections on a covering —
 hypothesis `hrel` of
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isCartesianOnAffineCharts_of_rel` and is not
 proved anywhere in this development.  No 04CV attribute is therefore claimed. -/
-theorem exists_sieve_mem_span_universalDerivation_restrict (f : X ⟶ Y)
-    (hunram : HasUnramifiedChartTransitions B S hS X)
-    {V W : SmallEtale B S hS X.obj} (g : W ⟶ V)
-    (x : (sheafOfDifferentials B S hS f).val.obj (op W)) :
-    ∃ T : Sieve W, T ∈ (smallEtaleRingedSite B S hS X.obj X.property).J W ∧
-      ∀ ⦃Bo : SmallEtale B S hS X.obj⦄ (h : Bo ⟶ W), T.arrows h →
-        ((sheafOfDifferentials B S hS f).val.map h.op) x ∈
-          (Submodule.span (chartRing B S hS X.obj X.property Bo)
-            (Set.range fun z : chartRing B S hS X.obj X.property V =>
-              (universalDerivation B S hS f).d
-                (chartRestrict (hF := X.property) (h ≫ g) z)) :
-            Submodule (chartRing B S hS X.obj X.property Bo)
-              ((sheafOfDifferentials B S hS f).val.obj (op Bo))) := by
-  obtain ⟨T, hT, hTspec⟩ := exists_sieve_mem_span_universalDerivation B S hS f W x
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_sieve_mem_span_universalDerivation_restrict (f : X ⟶ Y)
+    (hunram : Stacks.AlgebraicGeometry.Space.HasUnramifiedChartTransitions B S hS X)
+    {V W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : W ⟶ V)
+    (x : (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).val.obj (op W)) :
+    ∃ T : Sieve W, T ∈ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J W ∧
+      ∀ ⦃Bo : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj⦄ (h : Bo ⟶ W), T.arrows h →
+        ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).val.map h.op) x ∈
+          (Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property Bo)
+            (Set.range fun z : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V =>
+              (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d
+                (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) (h ≫ g) z)) :
+            Submodule (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property Bo)
+              ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).val.obj (op Bo))) := by
+  obtain ⟨T, hT, hTspec⟩ := Stacks.AlgebraicGeometry.Space.exists_sieve_mem_span_universalDerivation B S hS f W x
   refine ⟨T, hT, fun Bo h hh => ?_⟩
-  have hle : (Submodule.span (chartRing B S hS X.obj X.property Bo)
-        (Set.range fun c : chartRing B S hS X.obj X.property Bo =>
-          (universalDerivation B S hS f).d c) :
-        Submodule (chartRing B S hS X.obj X.property Bo)
-          ((sheafOfDifferentials B S hS f).val.obj (op Bo))) ≤
-      Submodule.span (chartRing B S hS X.obj X.property Bo)
-        (Set.range fun z : chartRing B S hS X.obj X.property V =>
-          (universalDerivation B S hS f).d (chartRestrict (hF := X.property) (h ≫ g) z)) := by
+  have hle : (Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property Bo)
+        (Set.range fun c : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property Bo =>
+          (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d c) :
+        Submodule (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property Bo)
+          ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).val.obj (op Bo))) ≤
+      Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property Bo)
+        (Set.range fun z : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V =>
+          (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) (h ≫ g) z)) := by
     refine Submodule.span_le.2 ?_
     rintro _ ⟨c, rfl⟩
-    exact universalDerivation_mem_span_restrict_range B S hS f hunram (h ≫ g) c
+    exact Stacks.AlgebraicGeometry.Space.universalDerivation_mem_span_restrict_range B S hS f hunram (h ≫ g) c
   exact hle (hTspec h hh)
 
 /-! ### Finite generation on a covering, and Stacks 05ZE -/
@@ -621,30 +621,30 @@ universal differential lies in the span of the `d_{X/Y}(yᵢ|_·)` by
 `AlgebraicGeometry.Space.universalDerivation_restrict_mem_span_of_adjoin`; and a covering sieve
 of the slice is the transport of a covering sieve of the base by
 `CategoryTheory.Sieve.overEquiv`. -/
-theorem hasFiniteGlobalGenerators_sheafOfDifferentials_over (f : X ⟶ Y)
-    (hunram : HasUnramifiedChartTransitions B S hS X)
-    (V : (smallEtaleRingedSite B S hS X.obj X.property).C) {n : ℕ}
-    (y : Fin n → chartRing B S hS X.obj X.property V)
-    (hy : letI := sharpAlgebra B S hS f V
-      ∀ z : chartRing B S hS X.obj X.property V,
-        z ∈ Algebra.adjoin (inverseImageStructureRing B S hS f V) (Set.range y)) :
-    ((sheafOfDifferentials B S hS f).over V).HasFiniteGlobalGenerators := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.hasFiniteGlobalGenerators_sheafOfDifferentials_over (f : X ⟶ Y)
+    (hunram : Stacks.AlgebraicGeometry.Space.HasUnramifiedChartTransitions B S hS X)
+    (V : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).C) {n : ℕ}
+    (y : Fin n → Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
+    (hy : letI := Stacks.AlgebraicGeometry.Space.sharpAlgebra B S hS f V
+      ∀ z : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V,
+        z ∈ Algebra.adjoin (Stacks.AlgebraicGeometry.Space.inverseImageStructureRing B S hS f V) (Set.range y)) :
+    (Stacks.SheafOfModules.HasFiniteGlobalGenerators ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).over V)) := by
   refine Stacks.SheafOfModules.hasFiniteGlobalGenerators_of_sections
-    ((sheafOfDifferentials B S hS f).over V)
-    (fun i => Stacks.SheafOfModules.mkOver (M := sheafOfDifferentials B S hS f) (V := V)
-      ((universalDerivation B S hS f).d (y i))) ?_
+    ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).over V)
+    (fun i => Stacks.SheafOfModules.mkOver (M := Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f) (V := V)
+      ((Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d (y i))) ?_
   intro V' x
-  obtain ⟨T₀, hT₀, hT₀spec⟩ := exists_sieve_mem_span_universalDerivation B S hS f V'.left x
+  obtain ⟨T₀, hT₀, hT₀spec⟩ := Stacks.AlgebraicGeometry.Space.exists_sieve_mem_span_universalDerivation B S hS f V'.left x
   refine ⟨(Sieve.overEquiv V').symm T₀,
-    (smallEtaleRingedSite B S hS X.obj X.property).J.overEquiv_symm_mem_over V' T₀ hT₀, ?_⟩
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J.overEquiv_symm_mem_over V' T₀ hT₀, ?_⟩
   intro Bo g hg
   have h1 := hT₀spec g.left ((Sieve.overEquiv_symm_iff T₀ g).1 hg)
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun _).1
-    (span_universalDerivation_le_span_restrict B S hS f Bo.hom (hunram Bo.hom) y hy h1)
+    (Stacks.AlgebraicGeometry.Space.span_universalDerivation_le_span_restrict B S hS f Bo.hom (hunram Bo.hom) y hy h1)
   refine ⟨c, Eq.trans (Finset.sum_congr rfl fun i _ => ?_) hc⟩
   exact congrArg
-    (fun w : (sheafOfDifferentials B S hS f).val.obj (op Bo.left) => c i • w)
-    (((universalDerivation B S hS f).d_map Bo.hom.op (y i)).symm)
+    (fun w : (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).val.obj (op Bo.left) => c i • w)
+    (((Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d_map Bo.hom.op (y i)).symm)
 
 /-- **Stacks 05ZE**, with the two carried hypotheses in place of "`f` is locally of finite
 type".  If `𝒪_X` is étale-locally generated as an `f⁻¹𝒪_Y`-algebra by finitely many sections and
@@ -658,19 +658,19 @@ indexed by their sources, and on each member the finitely many generators are
   and unramifiedness of the transition maps of the small étale site; the gap to the source's
   hypothesis is the bridge from 03XF(1) to the algebra statement, and 00UU for the sections of
   an arrow of the small étale site"]
-theorem isFiniteTypeOnSite_sheafOfDifferentials (f : X ⟶ Y)
-    (hunram : HasUnramifiedChartTransitions B S hS X)
-    (hft : HasFiniteTypeChartAlgebras B S hS f) :
-    (sheafOfDifferentials B S hS f).IsFiniteTypeOnSite := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_sheafOfDifferentials (f : X ⟶ Y)
+    (hunram : Stacks.AlgebraicGeometry.Space.HasUnramifiedChartTransitions B S hS X)
+    (hft : Stacks.AlgebraicGeometry.Space.HasFiniteTypeChartAlgebras B S hS f) :
+    (Stacks.SheafOfModules.IsFiniteTypeOnSite (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f)) := by
   refine ⟨fun U => ?_⟩
   obtain ⟨T, hT, hTspec⟩ := hft U
-  refine ⟨Σ V : (smallEtaleRingedSite B S hS X.obj X.property).C, {g : V ⟶ U // T.arrows g},
+  refine ⟨Σ V : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).C, {g : V ⟶ U // T.arrows g},
       fun i => i.1,
     fun i => i.2.val, ?_, fun i => ?_⟩
-  · refine (smallEtaleRingedSite B S hS X.obj X.property).J.superset_covering (fun Z g hg => ?_) hT
+  · refine (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J.superset_covering (fun Z g hg => ?_) hT
     exact (Sieve.mem_ofArrows_iff _ _ _).2 ⟨⟨Z, g, hg⟩, 𝟙 Z, (Category.id_comp g).symm⟩
   · obtain ⟨n, y, hy⟩ := hTspec i.2.val i.2.property
-    exact hasFiniteGlobalGenerators_sheafOfDifferentials_over B S hS f hunram i.1 y hy
+    exact Stacks.AlgebraicGeometry.Space.hasFiniteGlobalGenerators_sheafOfDifferentials_over B S hS f hunram i.1 y hy
 
 /-- **Stacks 05ZE.**  If `f : X ⟶ Y` is a morphism of algebraic spaces over `S` which is locally
 of finite type, then `Ω_{X/Y}` is a finite type `𝒪_X`-module.
@@ -683,17 +683,17 @@ for the ring map of sections of an arrow of that site. -/
 @[stacks 05ZE "the source's statement, carrying the bridge from 03XF(1) to étale-local finite
   generation of 𝒪_X over f⁻¹𝒪_Y as `hft` and unramifiedness of the transition maps of a small
   étale site (00UU) as `hunram`, both quantified over all algebraic spaces over `S`"]
-theorem isFiniteTypeOnSite_sheafOfDifferentials_of_isLocallyOfFiniteType
-    (hunram : ∀ X' : AlgebraicSpaces B S hS, HasUnramifiedChartTransitions B S hS X')
-    (hft : ∀ (X' Y' : AlgebraicSpaces B S hS) (g : X' ⟶ Y'),
-      IsLocallyOfFiniteType B S hS g.hom → HasFiniteTypeChartAlgebras B S hS g)
-    (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom) :
-    (sheafOfDifferentials B S hS f).IsFiniteTypeOnSite :=
-  isFiniteTypeOnSite_sheafOfDifferentials B S hS f (hunram X) (hft X Y f hf)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_sheafOfDifferentials_of_isLocallyOfFiniteType
+    (hunram : ∀ X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS, Stacks.AlgebraicGeometry.Space.HasUnramifiedChartTransitions B S hS X')
+    (hft : ∀ (X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (g : X' ⟶ Y'),
+      Stacks.AlgebraicGeometry.Space.IsLocallyOfFiniteType B S hS g.hom → Stacks.AlgebraicGeometry.Space.HasFiniteTypeChartAlgebras B S hS g)
+    (f : X ⟶ Y) (hf : Stacks.AlgebraicGeometry.Space.IsLocallyOfFiniteType B S hS f.hom) :
+    (Stacks.SheafOfModules.IsFiniteTypeOnSite (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f)) :=
+  Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_sheafOfDifferentials B S hS f (hunram X) (hft X Y f hf)
 
 /-! ### The same with Algebra, Lemma 00UU proved rather than assumed -/
 
-attribute [local instance_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
+attribute [local instance_reducible] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite
 
 /-- **The generators half at an affine chart, with no unramifiedness hypothesis.**  If the
 scheme underlying the étale chart `V` is affine and `𝒪_X(V)` is generated as an
@@ -713,31 +713,31 @@ refining each of its arrows by the affine charts of
 `AlgebraicGeometry.Space.SmallEtale.exists_affine_ofArrows_over` lands inside the span sieve,
 because over an affine chart
 `AlgebraicGeometry.Space.span_le_span_universalDerivation_restrict` applies. -/
-theorem hasFiniteGlobalGenerators_sheafOfDifferentials_over_of_isAffine (f : X ⟶ Y)
-    (V : (smallEtaleRingedSite B S hS X.obj X.property).C)
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
-    {n : ℕ} (y : Fin n → chartRing B S hS X.obj X.property V)
-    (hy : letI := sharpAlgebra B S hS f V
-      ∀ z : chartRing B S hS X.obj X.property V,
-        z ∈ Algebra.adjoin (inverseImageStructureRing B S hS f V) (Set.range y)) :
-    ((sheafOfDifferentials B S hS f).over V).HasFiniteGlobalGenerators := by
-  set σ : Fin n → ((sheafOfDifferentials B S hS f).over V).sections := fun i =>
-    Stacks.SheafOfModules.mkOver (M := sheafOfDifferentials B S hS f) (V := V)
-      ((universalDerivation B S hS f).d (y i)) with hσ
+theorem _root_.Stacks.AlgebraicGeometry.Space.hasFiniteGlobalGenerators_sheafOfDifferentials_over_of_isAffine (f : X ⟶ Y)
+    (V : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).C)
+    (hV : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V))
+    {n : ℕ} (y : Fin n → Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
+    (hy : letI := Stacks.AlgebraicGeometry.Space.sharpAlgebra B S hS f V
+      ∀ z : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V,
+        z ∈ Algebra.adjoin (Stacks.AlgebraicGeometry.Space.inverseImageStructureRing B S hS f V) (Set.range y)) :
+    (Stacks.SheafOfModules.HasFiniteGlobalGenerators ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).over V)) := by
+  set σ : Fin n → ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).over V).sections := fun i =>
+    Stacks.SheafOfModules.mkOver (M := Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f) (V := V)
+      ((Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d (y i)) with hσ
   refine Stacks.SheafOfModules.hasFiniteGlobalGenerators_of_sections
-    ((sheafOfDifferentials B S hS f).over V) σ ?_
+    ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).over V) σ ?_
   intro V' x
-  refine ⟨Stacks.Sheaves.LocalGeneration.spanSieve ((sheafOfDifferentials B S hS f).over V)
+  refine ⟨Stacks.Sheaves.LocalGeneration.spanSieve ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).over V)
     (fun i => (σ i).val (op V')) x, ?_, ?_⟩
-  · obtain ⟨T₀, hT₀, hT₀spec⟩ := exists_sieve_mem_span_universalDerivation B S hS f V'.left x
-    refine ((smallEtaleRingedSite B S hS X.obj X.property).J.over V).transitive
-      ((smallEtaleRingedSite B S hS X.obj X.property).J.overEquiv_symm_mem_over V' T₀ hT₀) _ ?_
+  · obtain ⟨T₀, hT₀, hT₀spec⟩ := Stacks.AlgebraicGeometry.Space.exists_sieve_mem_span_universalDerivation B S hS f V'.left x
+    refine ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J.over V).transitive
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J.overEquiv_symm_mem_over V' T₀ hT₀) _ ?_
     intro Z g hg
-    obtain ⟨I, A, a, hAaff, hAcov⟩ := SmallEtale.exists_affine_ofArrows_over B S hS X.obj V Z
-    refine ((smallEtaleRingedSite B S hS X.obj X.property).J.over V).superset_covering ?_ hAcov
+    obtain ⟨I, A, a, hAaff, hAcov⟩ := Stacks.AlgebraicGeometry.Space.SmallEtale.exists_affine_ofArrows_over B S hS X.obj V Z
+    refine ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J.over V).superset_covering ?_ hAcov
     refine (Sieve.generate_le_iff _ _).2 ?_
     rintro Z' h ⟨j⟩
-    change (Stacks.Sheaves.LocalGeneration.spanSieve ((sheafOfDifferentials B S hS f).over V)
+    change (Stacks.Sheaves.LocalGeneration.spanSieve ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).over V)
       (fun i => (σ i).val (op V')) x).arrows (a j ≫ g)
     obtain ⟨k, hk⟩ : ∃ k : A j ⟶ V', k = a j ≫ g := ⟨_, rfl⟩
     rw [← hk]
@@ -745,16 +745,16 @@ theorem hasFiniteGlobalGenerators_sheafOfDifferentials_over_of_isAffine (f : X �
       rw [hk]
       exact T₀.downward_closed ((Sieve.overEquiv_symm_iff T₀ g).1 hg) (Over.Hom.left (a j))
     obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun
-      (chartRing B S hS X.obj X.property (A j).left)).1
-      (span_le_span_universalDerivation_restrict B S hS f (A j).hom
-        (subsingleton_kaehlerDifferential_chartRing_of_affineChart B S hS (hF := X.property)
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (A j).left)).1
+      (Stacks.AlgebraicGeometry.Space.span_le_span_universalDerivation_restrict B S hS f (A j).hom
+        (Stacks.AlgebraicGeometry.Space.subsingleton_kaehlerDifferential_chartRing_of_affineChart B S hS (hF := X.property)
             (A j).hom
           hV (hAaff j))
         y hy (hT₀spec (Over.Hom.left k) hmem))
     exact ⟨c, Eq.trans (Finset.sum_congr rfl fun i _ => congrArg
-      (fun w : (sheafOfDifferentials B S hS f).val.obj (op (A j).left) => c i • w)
+      (fun w : (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f).val.obj (op (A j).left) => c i • w)
       (((σ i).property k.op).trans
-        (((universalDerivation B S hS f).d_map (A j).hom.op (y i)).symm))) hc⟩
+        (((Stacks.AlgebraicGeometry.Space.universalDerivation B S hS f).d_map (A j).hom.op (y i)).symm))) hc⟩
   · intro Bo g hg
     obtain ⟨c, hc⟩ := hg
     exact ⟨c, Eq.trans (Finset.sum_congr rfl fun i _ =>
@@ -773,15 +773,15 @@ on global sections — and it is also exactly where Algebra, Lemma 00UU is avail
 transition maps.  It holds for every morphism locally of finite type, by
 `AlgebraicGeometry.Space.hasFiniteTypeAffineChartAlgebras_of_isLocallyOfFiniteType`; see the
 module notes. -/
-def HasFiniteTypeAffineChartAlgebras (f : X ⟶ Y) : Prop :=
-  ∀ U : SmallEtale B S hS X.obj,
-    ∃ (I : Type (u + 1)) (V : I → SmallEtale B S hS X.obj) (a : ∀ i, V i ⟶ U),
-      Sieve.ofArrows V a ∈ (SmallEtale.topology B S hS X.obj) U ∧
-        ∀ i, IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj (V i)) ∧
-          ∃ (n : ℕ) (y : Fin n → chartRing B S hS X.obj X.property (V i)),
-            letI := sharpAlgebra B S hS f (V i)
-            ∀ z : chartRing B S hS X.obj X.property (V i),
-              z ∈ Algebra.adjoin (inverseImageStructureRing B S hS f (V i)) (Set.range y)
+def _root_.Stacks.AlgebraicGeometry.Space.HasFiniteTypeAffineChartAlgebras (f : X ⟶ Y) : Prop :=
+  ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj,
+    ∃ (I : Type (u + 1)) (V : I → Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (a : ∀ i, V i ⟶ U),
+      Sieve.ofArrows V a ∈ (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) U ∧
+        ∀ i, IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (V i)) ∧
+          ∃ (n : ℕ) (y : Fin n → Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (V i)),
+            letI := Stacks.AlgebraicGeometry.Space.sharpAlgebra B S hS f (V i)
+            ∀ z : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (V i),
+              z ∈ Algebra.adjoin (Stacks.AlgebraicGeometry.Space.inverseImageStructureRing B S hS f (V i)) (Set.range y)
 
 /-- **Finite type of `Ω_{X/Y}` from the étale-local finite generation of `𝒪_X` over `f⁻¹𝒪_Y`.**
 If every object of the small étale site of `X` has a covering by affine charts over which `𝒪_X`
@@ -804,14 +804,14 @@ in `StacksFrontier/AlgebraicGeometry/Spaces/SheafOfDifferentialsFiniteTypeChartB
   covering by affine charts, which is what 03XF(1) delivers; unramifiedness of the transition
   maps of the small étale site (00UU) is proved, not assumed.  The source's own hypothesis is
   taken in `isFiniteTypeOnSite_sheafOfDifferentials_of_isLocallyOfFiniteType_unconditional`"]
-theorem isFiniteTypeOnSite_sheafOfDifferentials_of_affineChartAlgebras (f : X ⟶ Y)
-    (hft : HasFiniteTypeAffineChartAlgebras B S hS f) :
-    (sheafOfDifferentials B S hS f).IsFiniteTypeOnSite := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_sheafOfDifferentials_of_affineChartAlgebras (f : X ⟶ Y)
+    (hft : Stacks.AlgebraicGeometry.Space.HasFiniteTypeAffineChartAlgebras B S hS f) :
+    (Stacks.SheafOfModules.IsFiniteTypeOnSite (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f)) := by
   refine ⟨fun U => ?_⟩
   obtain ⟨I, V, a, hcov, hV⟩ := hft U
   refine ⟨I, V, a, hcov, fun i => ?_⟩
   obtain ⟨haff, n, y, hy⟩ := hV i
-  exact hasFiniteGlobalGenerators_sheafOfDifferentials_over_of_isAffine B S hS f (V i) haff y hy
+  exact Stacks.AlgebraicGeometry.Space.hasFiniteGlobalGenerators_sheafOfDifferentials_over_of_isAffine B S hS f (V i) haff y hy
 
 end AlgebraicGeometry.Space
 

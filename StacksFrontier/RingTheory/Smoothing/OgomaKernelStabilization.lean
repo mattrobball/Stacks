@@ -57,6 +57,7 @@ Multiplication by $a \in A$ on $S^{-1}M$ is `LinearMap.lsmul A (LocalizedModule 
 
 -- Main Statement
 
+namespace Stacks
 /-- Stacks Tag 07FC (Ogoma's lemma). Over a Noetherian ring `A`, for a finite
 `A`-module `M`, a multiplicative subset `S` and `π : A`, if multiplication by `π`
 and `π²` have the same kernel on the localization `S⁻¹M`, then there is a single
@@ -159,3 +160,4 @@ theorem ogoma_ker_eq_of_localization {A M : Type*} [CommRing A] [AddCommGroup M]
     -- s0 • z = 0 since z ∈ ker f, hence w = 0
     have : s0 • z = 0 := hs0kill z hzker
     rw [← hsz, this]
+end Stacks

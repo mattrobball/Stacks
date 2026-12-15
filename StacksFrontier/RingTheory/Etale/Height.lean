@@ -41,6 +41,7 @@ Only quasi-finiteness enters the second inequality; the more general statement f
 which is not used here so that this file depends on Mathlib alone.
 -/
 
+namespace Stacks
 /-- The going-down inequality: if the prime `q` of `B` lies over the prime `p` of `A` and
 `A → B` satisfies going down (for instance if `B` is flat over `A`), then `p.height ≤ q.height`. -/
 theorem Ideal.height_le_height_of_liesOver_of_hasGoingDown {A B : Type*} [CommRing A]
@@ -103,3 +104,4 @@ theorem RingHom.Etale.ringKrullDim_localization_atPrime_eq {A B : Type*} [CommRi
 attribute [stacks 0AGY "Lemma 07QP of the section: for an étale ring map `A → B` and a prime
 `𝔮 ⊂ B` lying over `𝔭 ⊂ A`, `dim A_𝔭 = dim B_𝔮`."]
   RingHom.Etale.ringKrullDim_localization_atPrime_eq
+end Stacks

@@ -78,10 +78,10 @@ namespace Stacks.Sites.ExtensionByZero.OfEssentiallySmall
 universe u c
 
 open Stacks.Sites.OverModules
-open AlgebraicGeometry (RingedSite)
+open _root_.Stacks.AlgebraicGeometry (RingedSite)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
-open AlgebraicGeometry.SheafOfModules (ringPresheaf)
-open AlgebraicGeometry.SheafOfModules.PresheafOfModules (tensorRight)
+open _root_.Stacks (ringPresheaf)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules (tensorRight)
 open Stacks.SheafOfModules.TensorColimits (tensorCommIso tensorSheafificationIsoGeneral)
 
 /-! ### Pasting commuting squares -/

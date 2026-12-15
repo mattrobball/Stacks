@@ -38,9 +38,10 @@ Stacks 0AGK as a hypothesis in exactly the form
 * [Stacks Project, Tag 05PU](https://stacks.math.columbia.edu/tag/05PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -68,6 +69,7 @@ theorem exists_isEssentiallyConstantWith_of_eventually_section (t : Cocone M) (n
 end CategoryTheory.EssentiallyConstantInd
 
 namespace AlgebraicGeometry.Space.CoequalizerGlueSituation.ClosedSubspaceSystem
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.EssentiallyConstantInd
 
@@ -140,3 +142,4 @@ theorem exists_isEssentiallyConstantWith_towerCocone
 end AlgebraicGeometry.Space.CoequalizerGlueSituation.ClosedSubspaceSystem
 
 end
+end Stacks

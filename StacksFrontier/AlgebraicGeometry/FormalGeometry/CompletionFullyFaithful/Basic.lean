@@ -143,22 +143,22 @@ universe u
 namespace AlgebraicGeometry
 
 /-- Naturality of `pullbackGlobalSections` in the module. -/
-public theorem pullbackGlobalSections_natural {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem _root_.Stacks.AlgebraicGeometry.pullbackGlobalSections_natural {X Y : Scheme.{u}} (f : X ⟶ Y)
     {M N : Y.Modules} (φ : M ⟶ N) (s : Γ(M, ⊤)) :
-    pullbackGlobalSections f N (φ.app ⊤ s) =
-      ((Scheme.Modules.pullback f).map φ).app ⊤ (pullbackGlobalSections f M s) :=
+    Stacks.AlgebraicGeometry.pullbackGlobalSections f N (φ.app ⊤ s) =
+      ((Scheme.Modules.pullback f).map φ).app ⊤ (Stacks.AlgebraicGeometry.pullbackGlobalSections f M s) :=
   let hop := (eqToHom (show (⊤ : X.Opens) = f ⁻¹ᵁ (⊤ : Y.Opens) by simp)).op
   let b := fun u => ((Scheme.Modules.pullback f).obj N).presheaf.map hop u
   ((NatTrans.naturality_apply ((Scheme.Modules.pullback f).map φ).mapPresheaf hop
       (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).app ⊤ s)).trans
     (congrArg b (Stacks.Divisors.pullbackGlobalSections_naturality f φ s))).symm
 
-private lemma sectionMorphism_natural {S : Scheme.{u}} {M N : S.Modules} (φ : M ⟶ N)
+private lemma _root_.Stacks.AlgebraicGeometry.sectionMorphism_natural {S : Scheme.{u}} {M N : S.Modules} (φ : M ⟶ N)
     {A B : Over S} (g : A ⟶ B) :
-    (Scheme.Modules.pullback B.hom).map φ ≫ sectionMorphism N g =
-      sectionMorphism M g ≫ (Scheme.Modules.pushforward g.left).map
+    (Scheme.Modules.pullback B.hom).map φ ≫ Stacks.AlgebraicGeometry.sectionMorphism N g =
+      Stacks.AlgebraicGeometry.sectionMorphism M g ≫ (Scheme.Modules.pushforward g.left).map
         ((Scheme.Modules.pullback A.hom).map φ) := by
-  unfold sectionMorphism
+  unfold Stacks.AlgebraicGeometry.sectionMorphism
   have hu := (Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.naturality
     ((Scheme.Modules.pullback B.hom).map φ)
   have hc := (Scheme.Modules.pullbackComp g.left B.hom).hom.naturality φ
@@ -169,17 +169,17 @@ private lemma sectionMorphism_natural {S : Scheme.{u}} {M N : S.Modules} (φ : M
   rw [← Category.assoc, hc, Category.assoc, hd, ← Functor.map_comp, Category.assoc]
 
 /-- Naturality of `pullbackSectionsMap` in the module. -/
-public theorem pullbackSectionsMap_natural {S : Scheme.{u}} {M N : S.Modules} (φ : M ⟶ N)
+public theorem _root_.Stacks.AlgebraicGeometry.pullbackSectionsMap_natural {S : Scheme.{u}} {M N : S.Modules} (φ : M ⟶ N)
     {A B : Over S} (g : A ⟶ B) (s : Γ((Scheme.Modules.pullback B.hom).obj M, ⊤)) :
-    pullbackSectionsMap N g (((Scheme.Modules.pullback B.hom).map φ).app ⊤ s) =
-      ((Scheme.Modules.pullback A.hom).map φ).app ⊤ (pullbackSectionsMap M g s) := by
-  have key := congrArg (fun χ => Scheme.Modules.Hom.app χ ⊤ s) (sectionMorphism_natural φ g)
+    Stacks.AlgebraicGeometry.pullbackSectionsMap N g (((Scheme.Modules.pullback B.hom).map φ).app ⊤ s) =
+      ((Scheme.Modules.pullback A.hom).map φ).app ⊤ (Stacks.AlgebraicGeometry.pullbackSectionsMap M g s) := by
+  have key := congrArg (fun χ => Scheme.Modules.Hom.app χ ⊤ s) (Stacks.AlgebraicGeometry.sectionMorphism_natural φ g)
   simp only [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply,
     Scheme.Modules.pushforward_map_app] at key
   let hop := (eqToHom (show (⊤ : A.left.Opens) = g.left ⁻¹ᵁ (⊤ : B.left.Opens) by simp)).op
   exact (congrArg (fun u => ((Scheme.Modules.pullback A.hom).obj N).presheaf.map hop u) key).trans
     (NatTrans.naturality_apply ((Scheme.Modules.pullback A.hom).map φ).mapPresheaf hop
-      (Scheme.Modules.Hom.app (sectionMorphism M g) ⊤ s)).symm
+      (Scheme.Modules.Hom.app (Stacks.AlgebraicGeometry.sectionMorphism M g) ⊤ s)).symm
 
 end AlgebraicGeometry
 
@@ -214,26 +214,26 @@ namespace AlgebraicGeometry.Scheme.Modules
 open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
 
 /-- **Stacks 01QE**, the direction `𝒪_X` ample implies `X` quasi-affine. -/
-public theorem isQuasiAffine_of_isAmple_unit (Y : Scheme.{u})
-    (h : IsAmple Y (SheafOfModules.unit (structureSheafRing Y.toRingedSpace))) :
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isQuasiAffine_of_isAmple_unit (Y : Scheme.{u})
+    (h : Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple Y (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace))) :
     Y.IsQuasiAffine := by
   have : CompactSpace Y := h.1
   refine Scheme.IsQuasiAffine.of_forall_exists_mem_basicOpen Y fun x => ?_
   obtain ⟨n, -, s, hxs, haff⟩ := h.2 x
-  have hinv : AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-      (structureSheafRing Y.toRingedSpace).property
+  have hinv : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
+      (Stacks.structureSheafRing Y.toRingedSpace).property
       (SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf
         Y.toRingedSpace.presheaf
-        (structureSheafRing Y.toRingedSpace).property)) :=
-    isInvertible_unit Y
+        (Stacks.structureSheafRing Y.toRingedSpace).property)) :=
+    Stacks.AlgebraicGeometry.Scheme.Modules.isInvertible_unit Y
   have e := @tensorPowerUnitIso _ _ _ Y.toRingedSpace.presheaf
-    (structureSheafRing Y.toRingedSpace).property _ _ hinv n
+    (Stacks.structureSheafRing Y.toRingedSpace).property _ _ hinv n
   have h3 : (Y.toRingedSpace.basicOpen (U := ⊤)
         ((SheafOfModules.sectionsMap e.hom s).eval (op ⊤)) : Set Y.carrier)
       = nonvanishingLocus (X := Y.toLocallyRingedSpace.toRingedSpace)
           (tensorPower Y.toRingedSpace.presheaf
-            (structureSheafRing Y.toRingedSpace).property
-            (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)) (n : ℤ)) s :=
+            (Stacks.structureSheafRing Y.toRingedSpace).property
+            (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace)) (n : ℤ)) s :=
     (nonvanishingLocus_unit_eq_basicOpen Y.toRingedSpace
       (SheafOfModules.sectionsMap e.hom s)).symm.trans
       (nonvanishingLocus_sectionsMap Y.toRingedSpace e s)
@@ -242,24 +242,24 @@ public theorem isQuasiAffine_of_isAmple_unit (Y : Scheme.{u})
   exact TopologicalSpace.Opens.ext h3
 
 /-- **Stacks 01QE**, the direction used by Tag 0EKP. -/
-public theorem isAmple_unit_of_isQuasiAffine (Y : Scheme.{u}) [Y.IsQuasiAffine] :
-    IsAmple Y (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)) := by
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isAmple_unit_of_isQuasiAffine (Y : Scheme.{u}) [Y.IsQuasiAffine] :
+    Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple Y (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace)) := by
   refine ⟨inferInstance, fun x => ⟨1, le_refl 1, ?_⟩⟩
   obtain ⟨_, ⟨_, ⟨r, hr, rfl⟩, rfl⟩, hxr, -⟩ :=
     (Scheme.IsQuasiAffine.isBasis_basicOpen Y).exists_subset_of_mem_open
       (Set.mem_univ x) isOpen_univ
   have e := tensorPowerOneIso Y.toRingedSpace.presheaf
-    (structureSheafRing Y.toRingedSpace).property
-    (SheafOfModules.unit (structureSheafRing Y.toRingedSpace))
+    (Stacks.structureSheafRing Y.toRingedSpace).property
+    (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace))
   have htop := sectionsOfTop_eval_top
-    (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)) r
+    (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace)) r
   have h := (nonvanishingLocus_sectionsMap Y.toRingedSpace e.symm
-      (sectionsOfTop (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)) r)).trans
+      (sectionsOfTop (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace)) r)).trans
     ((nonvanishingLocus_unit_eq_basicOpen Y.toRingedSpace
-        (sectionsOfTop (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)) r)).trans
+        (sectionsOfTop (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace)) r)).trans
       (congrArg (fun m => (Y.toRingedSpace.basicOpen m : Set Y.carrier)) htop))
   refine ⟨SheafOfModules.sectionsMap e.symm.hom
-      (sectionsOfTop (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)) r),
+      (sectionsOfTop (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace)) r),
     h.ge hxr, ?_⟩
   convert hr using 1
   exact TopologicalSpace.Opens.ext h
@@ -267,10 +267,10 @@ public theorem isAmple_unit_of_isQuasiAffine (Y : Scheme.{u}) [Y.IsQuasiAffine] 
 /-- **Stacks 01QE.** A scheme is quasi-affine precisely when its structure sheaf, viewed as a
 module over itself, is ample. -/
 @[ega "II 5.1.2" "b ⇔ c′", ega "II 5.1.5" "Case L = O_X"]
-public theorem isQuasiAffine_iff_isAmple_unit (Y : Scheme.{u}) :
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isQuasiAffine_iff_isAmple_unit (Y : Scheme.{u}) :
     Y.IsQuasiAffine ↔
-      IsAmple Y (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)) :=
-  ⟨fun _ => isAmple_unit_of_isQuasiAffine Y, isQuasiAffine_of_isAmple_unit Y⟩
+      Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple Y (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace)) :=
+  ⟨fun _ => Stacks.AlgebraicGeometry.Scheme.Modules.isAmple_unit_of_isQuasiAffine Y, Stacks.AlgebraicGeometry.Scheme.Modules.isQuasiAffine_of_isAmple_unit Y⟩
 
 end AlgebraicGeometry.Scheme.Modules
 
@@ -309,9 +309,9 @@ public def IsInfinitesimalSectionsComplete (F : X.Modules) : Prop :=
   ∀ s : ∀ n : ℕ,
       Γ((Scheme.Modules.pullback (nthInfinitesimalNeighbourhoodι i n)).obj F, ⊤),
     (∀ (n m : ℕ) (h : n ≤ m),
-      pullbackSectionsMap F (nthInfinitesimalNeighbourhoodTransition i h) (s m) = s n) →
+      AlgebraicGeometry.pullbackSectionsMap F (nthInfinitesimalNeighbourhoodTransition i h) (s m) = s n) →
     ∃! t : Γ(F, ⊤), ∀ n : ℕ,
-      pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F t = s n
+      AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F t = s n
 
 private lemma app_hom_inv {F G : X.Modules} (e : F ≅ G) (y : Γ(G, ⊤)) :
     e.hom.app ⊤ (e.inv.app ⊤ y) = y :=
@@ -332,15 +332,15 @@ public theorem isInfinitesimalSectionsComplete_of_iso {F G : X.Modules} (e : F �
     (fun n => ((Scheme.Modules.pullback (nthInfinitesimalNeighbourhoodι i n)).map e.inv).app ⊤
       (s n))
     (fun n m hnm =>
-      (pullbackSectionsMap_natural e.inv
+      (AlgebraicGeometry.pullbackSectionsMap_natural e.inv
           (nthInfinitesimalNeighbourhoodTransition i hnm) (s m)).trans
         (congrArg _ (hs n m hnm)))
   refine ⟨e.hom.app ⊤ t, fun n => ?_, fun y hy => ?_⟩
-  · exact (pullbackGlobalSections_natural _ e.hom t).trans
+  · exact (AlgebraicGeometry.pullbackGlobalSections_natural _ e.hom t).trans
       ((congrArg _ (ht n)).trans (app_map_inv_hom _ e (s n)))
   · exact (app_hom_inv e y).symm.trans
       (congrArg _ (htuniq _ fun n =>
-        (pullbackGlobalSections_natural _ e.inv y).trans (congrArg _ (hy n))))
+        (AlgebraicGeometry.pullbackGlobalSections_natural _ e.inv y).trans (congrArg _ (hy n))))
 
 /-- Completion along `I` is fully faithful on finite locally free coherent sheaves. -/
 public abbrev CompletionFullyFaithfulOnFiniteLocallyFree
@@ -355,7 +355,7 @@ ample invertible module, and every tensor power of it is again the structure she
 completeness on the infinitesimal neighbourhoods transports to all powers. -/
 @[stacks 0EKP "(1) implies (2)"]
 public theorem quasiAffine_sectionsComplete_implies_amplePower_sectionsComplete
-    {X Y : Scheme.{u}} (i : Y ⟶ X) [IsClosedImmersion i] [IsNoetherian X]
+    {X Y : Scheme.{u}} (i : Y ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsNoetherian X]
     (hX : Scheme.IsQuasiAffine X)
     (h : IsInfinitesimalSectionsComplete i (SheafOfModules.unit X.ringCatSheaf)) :
     ∃ (L : X.Modules)

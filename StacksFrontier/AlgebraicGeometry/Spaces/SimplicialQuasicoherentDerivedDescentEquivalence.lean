@@ -32,16 +32,18 @@ All in the namespace `AlgebraicGeometry.Space.SimplicialSpacesEtaleSite`.
 * [Stacks Project, Tag 0DHF](https://stacks.math.columbia.edu/tag/0DHF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
 open Stacks.Cohomology.DerivedPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
   {a : U ⟶ (SimplicialObject.const T.Spaces).obj X}
 
 attribute [local instance] enoughInjectives_ringedToposModules
@@ -150,9 +152,9 @@ an fppf hypercovering of `X`. Then `QCoh(𝒪_U)` is a weak Serre subcategory of
 `Ra_*`: there is an equivalence whose functor is the restriction of the derived pullback `La^*`
 and whose inverse is the restriction of the derived pushforward `Ra_*`. -/
 theorem isWeakSerreClass_and_derivedPullback_equivalence :
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (J := (ringedSite U).J)
-        (ringedSite U).O)).IsWeakSerreClass ∧
+        (ringedSite U).O))) ∧
     haveI := Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
       (augmentationRingedToposHom a)
     ∃ e : (@DerivedCategoryB.derivedCategoryB _ _ _ (HasDerivedCategory.standard _)
@@ -190,3 +192,4 @@ theorem isWeakSerreClass_and_derivedPullback_equivalence :
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

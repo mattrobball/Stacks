@@ -403,7 +403,7 @@ closure of `k` and `k̄` an algebraic closure of `k`. The following are equivale
 4. the spectrum of `R ⊗[k] k̄` is irreducible;
 5. `Spec R ⟶ Spec k` is geometrically irreducible. -/
 @[stacks 037K]
-public theorem AlgebraicGeometry.geometricallyIrreducible_tfae (k R : Type u) [Field k]
+public theorem _root_.Stacks.AlgebraicGeometry.geometricallyIrreducible_tfae (k R : Type u) [Field k]
     [CommRing R] [Algebra k R] (ksep kbar : Type u) [Field ksep] [Algebra k ksep]
     [IsSepClosure k ksep] [Field kbar] [Algebra k kbar] [IsAlgClosure k kbar] :
     List.TFAE
@@ -528,9 +528,9 @@ both fail for the zero algebra, whose spectrum is empty while an irreducible spa
 `k`-algebra. Then `R` is geometrically irreducible over `k` if and only if the spectrum of `R`
 is irreducible. -/
 @[stacks 037M]
-public theorem Algebra.isGeometricallyIrreducible_iff_irreducibleSpace_primeSpectrum
+public theorem _root_.Stacks.Algebra.isGeometricallyIrreducible_iff_irreducibleSpace_primeSpectrum
     (k R : Type u) [Field k] [IsSepClosed k] [CommRing R] [Algebra k R] :
-    Algebra.IsGeometricallyIrreducible k R ↔ IrreducibleSpace (PrimeSpectrum R) :=
+    Stacks.Algebra.IsGeometricallyIrreducible k R ↔ IrreducibleSpace (PrimeSpectrum R) :=
     by apply Stacks.Irreducibility.SepClosedField.solution
 
 end

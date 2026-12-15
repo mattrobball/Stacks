@@ -35,9 +35,11 @@ connectedness over a separably closed field is connectedness, as a separate equi
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -45,7 +47,7 @@ universe u
 connected. -/
 private lemma geometricallyConnected_spec (k k' : Type u) [Field k] [IsSepClosed k]
     [Field k'] [Algebra k k'] :
-    GeometricallyConnected (Spec.map (CommRingCat.ofHom (algebraMap k k'))) :=
+    AlgebraicGeometry.GeometricallyConnected (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) :=
   (geometricallyConnected_spec_iff k k').2
     ((Algebra.isGeometricallyConnected_iff_connectedSpace_primeSpectrum k k').2 inferInstance)
 
@@ -59,14 +61,14 @@ field induces a bijection on the connected components of a scheme. -/
   ega "IV 4.5.6" "(i), special case", sga "3 VIA 4.1" "special case"]
 public theorem baseChange_connectedComponents_bijective
     (k k' : Type u) [Field k] [IsSepClosed k] [Field k'] [Algebra k k']
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     Function.Bijective
       (pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap k k')))).continuous.connectedComponentsMap := by
-  let g : Spec (.of k') ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k k'))
-  let : GeometricallyConnected g := geometricallyConnected_spec k k'
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))).continuous.connectedComponentsMap := by
+  let g : AlgebraicGeometry.Spec (.of k') ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))
+  let : AlgebraicGeometry.GeometricallyConnected g := geometricallyConnected_spec k k'
   simpa only [Function.Bijective, Function.Injective, Function.Surjective,
-    Scheme.Hom.connectedComponentsHomeomorph_apply] using
+    AlgebraicGeometry.Scheme.Hom.connectedComponentsHomeomorph_apply] using
     ((pullback.fst f g).connectedComponentsHomeomorph (pullback.fst f g).isOpenMap).bijective
 
 /-- **Stacks Project, Tag 0363.** Over a separably closed field, a scheme is geometrically
@@ -76,14 +78,15 @@ connected if and only if its underlying topological space is connected. -/
   ega "IV 8.4.5" "special case"]
 public theorem geometricallyConnected_iff_connectedSpace
     (k : Type u) [Field k] [IsSepClosed k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) :
-    GeometricallyConnected f ↔ ConnectedSpace X := by
-  refine ⟨fun _ ↦ GeometricallyConnected.connectedSpace_of_subsingleton f, fun _ ↦ ?_⟩
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    AlgebraicGeometry.GeometricallyConnected f ↔ ConnectedSpace X := by
+  refine ⟨fun _ ↦ AlgebraicGeometry.GeometricallyConnected.connectedSpace_of_subsingleton f, fun _ ↦ ?_⟩
   rw [AlgebraicGeometry.geometricallyConnected_iff,
     AlgebraicGeometry.geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms]
   intro K _ _
-  let g : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  have : GeometricallyConnected g := geometricallyConnected_spec k K
-  exact GeometricallyConnected.connectedSpace (pullback.fst f g) (pullback.fst f g).isOpenMap
+  let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  have : AlgebraicGeometry.GeometricallyConnected g := geometricallyConnected_spec k K
+  exact AlgebraicGeometry.GeometricallyConnected.connectedSpace (pullback.fst f g) (pullback.fst f g).isOpenMap
 
 end AlgebraicGeometry
+end Stacks

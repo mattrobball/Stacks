@@ -70,9 +70,10 @@ universe `m`, as do local quasi-coherence (**Stacks 06WJ**), the inverse image a
 * [Stacks Project, Tag 07AP](https://stacks.math.columbia.edu/tag/07AP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w v' w' m
 
@@ -124,7 +125,7 @@ The same statement with "flat and locally of finite presentation" replaced by "�
 `AlgebraicGeometry.Stack.isQuasicoherentOnSite_restrictModuleToSmallEtale_of_etaleCover`, from
 the locality of quasi-coherence on a site (**Stacks 03DN**). -/
 noncomputable abbrev IsFppfLocalSmallEtaleQuasicoherence {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (F : PresheafOfModules.{m} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS p (etaleTopology B)) F.presheaf) : Prop :=
@@ -133,16 +134,16 @@ noncomputable abbrev IsFppfLocalSmallEtaleQuasicoherence {𝒳 : Type v} [Catego
     (∀ i, LocallyOfFinitePresentation (B.inclusion.map (p.map (φ i)).left)) →
     (∀ t : B.inclusion.obj (p.obj x).left,
       ∃ i, t ∈ Set.range (B.inclusion.map (p.map (φ i)).left)) →
-    (∀ i, (⟨restrictModuleToSmallEtale B E h S hS p hp (y i) (etaleTopology B)
+    (∀ i, (SheafOfModules.IsQuasicoherentOnSite (⟨restrictModuleToSmallEtale B E h S hS p hp (y i) (etaleTopology B)
           (etaleTopology_le_topology B) F,
         restrictModuleToSmallEtale_isSheaf B E h S hS p hp (y i) F hF⟩ :
       SheafOfModules.{m} (SmallEtale.structureSheaf E (p.obj (y i)).left.obj
-        (contains_base B E h S hS p (y i)))).IsQuasicoherentOnSite) →
-    (⟨restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
+        (contains_base B E h S hS p (y i)))))) →
+    (SheafOfModules.IsQuasicoherentOnSite (⟨restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
           (etaleTopology_le_topology B) F,
         restrictModuleToSmallEtale_isSheaf B E h S hS p hp x F hF⟩ :
       SheafOfModules.{m} (SmallEtale.structureSheaf E (p.obj x).left.obj
-        (contains_base B E h S hS p x))).IsQuasicoherentOnSite
+        (contains_base B E h S hS p x))))
 
 /-- **Stacks 07AP, its fppf-local half.** Let `f j : 𝒵 j ⟶ 𝒳` be a family of flat, locally
 finitely presented 1-morphisms of algebraic stacks over `S` with `|𝒳| = ⋃ j, |f j|(|𝒵 j|)`, let
@@ -164,7 +165,7 @@ theorem exists_fppfCovering_isQuasicoherentOnSite_restrictModuleToSmallEtale {J 
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) F.presheaf)
     (hlqc : ∀ j, IsLocallyQuasicoherent B E h S hS
-      (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
       ((stackModulePresheafPullback.{u, w, m} B S hS (f j)).obj F))
     (x : 𝒳.val.val.obj) :
@@ -173,20 +174,20 @@ theorem exists_fppfCovering_isQuasicoherentOnSite_restrictModuleToSmallEtale {J 
         (∀ i, LocallyOfFinitePresentation (B.inclusion.map (𝒳.val.val.p.map (φ i)).left)) ∧
           (∀ t : B.inclusion.obj (𝒳.val.val.p.obj x).left,
             ∃ i, t ∈ Set.range (B.inclusion.map (𝒳.val.val.p.map (φ i)).left)) ∧
-            ∀ i, (⟨restrictModuleToSmallEtale B E h S hS 𝒳.val.val.p
+            ∀ i, (SheafOfModules.IsQuasicoherentOnSite (⟨restrictModuleToSmallEtale B E h S hS 𝒳.val.val.p
                   𝒳.val.isFiberedInGroupoids (y i) (etaleTopology B)
                   (etaleTopology_le_topology B) F,
                 restrictModuleToSmallEtale_isSheaf B E h S hS 𝒳.val.val.p
                   𝒳.val.isFiberedInGroupoids (y i) F hF⟩ :
               SheafOfModules.{m} (SmallEtale.structureSheaf E
                 (𝒳.val.val.p.obj (y i)).left.obj
-                (contains_base B E h S hS 𝒳.val.val.p (y i)))).IsQuasicoherentOnSite := by
+                (contains_base B E h S hS 𝒳.val.val.p (y i))))) := by
   classical
   obtain ⟨I, W, k, a, hkflat, hklfp, hkcov, hklift⟩ :=
     exists_fppfCovering_family_fibre_lift B S hS f hflat hlfp hjs
       (𝒳.val.val.p.obj x) (Functor.Fiber.mk rfl)
   choose zz αα hαα using hklift
-  refine ⟨I, fun i ↦ (CatFiberedInGroupoids.homFunctor (f (a i)).hom).obj (zz i), αα,
+  refine ⟨I, fun i ↦ (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom).obj (zz i), αα,
     fun i ↦ ?_, fun i ↦ ?_, fun t ↦ ?_, fun i ↦ ?_⟩
   · exact morphismProperty_map_left_of_isHomLift B S hS 𝒳.val.val.p @Flat
       MorphismProperty.IsStableUnderBaseChange.respectsIso
@@ -199,7 +200,7 @@ theorem exists_fppfCovering_isQuasicoherentOnSite_restrictModuleToSmallEtale {J 
     exact ⟨i, range_map_left_of_isHomLift B S hS 𝒳.val.val.p (αα i) (hαα i) hi⟩
   · exact isQuasicoherentOnSite_restrictModuleToSmallEtale_image.{u, u + 1, u, u + 1, u, m}
       B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor (f (a i)).hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f (a i)).hom)
       (isFibredOneMorphism_homFunctor_comp B S hS (f (a i)).hom) F hF (hlqc (a i)) (zz i)
 
@@ -224,7 +225,7 @@ theorem isLocallyQuasicoherent_of_isFppfLocal_of_isFlat_isLfp_jointlySurjective 
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) F.presheaf)
     (hlqc : ∀ j, IsLocallyQuasicoherent B E h S hS
-      (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
       ((stackModulePresheafPullback.{u, w, m} B S hS (f j)).obj F))
     (hloc : IsFppfLocalSmallEtaleQuasicoherence.{u, u + 1, u, m} B E h S hS 𝒳.val.val.p
@@ -240,3 +241,4 @@ theorem isLocallyQuasicoherent_of_isFppfLocal_of_isFlat_isLfp_jointlySurjective 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

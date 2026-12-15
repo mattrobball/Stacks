@@ -35,13 +35,15 @@ sheafification and Kan-extension instances supply the categorical constructions 
 * [Stacks Project, Tag 0F67](https://stacks.math.columbia.edu/tag/0F67)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 section InverseImage
 
@@ -93,7 +95,7 @@ end InverseImage
 
 section Restriction
 
-variable (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable [HasSheafify (SmallProetale.topology B S hS) Ab.{w}]
   [HasSheafify (BigProetaleOver.topology B S hS) Ab.{w}]
@@ -147,7 +149,7 @@ end KInjective
 
 section KInjectiveRestriction
 
-variable (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Restricting a K-injective complex from the big pro-étale site over `S`
 to the small pro-étale site of `S` preserves K-injectivity. -/
@@ -171,3 +173,4 @@ end KInjectiveRestriction
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -76,15 +76,17 @@ what pins the construction down.
 * [Stacks Project, Tag 0F4L](https://stacks.math.columbia.edu/tag/0F4L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
 
 /-! ### The finite-support direct image of an étale morphism -/
 
@@ -92,7 +94,7 @@ variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallE
 being étale. This is what makes the finite-support direct image of Stacks 0F6M available
 for it. -/
 public instance locallyQuasiFinite_smallEtale_hom (W : SmallEtale B X hX) :
-    LocallyQuasiFinite (B.inclusion.map W.obj.hom) :=
+    AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map W.obj.hom) :=
   (locallyQuasiFinite_of_etale (B.inclusion.map W.obj.hom)).2
 
 /-- The supports finite over an étale test object are small at the coefficient universe, so
@@ -162,32 +164,32 @@ projection of `U ×_X W ⟶ W`, which is étale, and an étale morphism admittin
 an open immersion because an étale morphism has an open diagonal. -/
 public theorem etaleGraphMap_isOpenImmersion
     (W : SmallEtale B U.obj.left.obj U.obj.left.property) :
-    IsOpenImmersion (B.inclusion.map (etaleGraphMap B X hX U W)) := by
-  have hdiag : @Etale ≤ (@IsOpenImmersion : MorphismProperty Scheme).diagonal := by
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (etaleGraphMap B X hX U W)) := by
+  have hdiag : @AlgebraicGeometry.Etale ≤ (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme).diagonal := by
     intro A C g hg
-    change IsOpenImmersion (pullback.diagonal g)
-    have : Etale g := hg
+    change AlgebraicGeometry.IsOpenImmersion (pullback.diagonal g)
+    have : AlgebraicGeometry.Etale g := hg
     infer_instance
-  have : IsOpenImmersion.HasOfPostcompProperty (@Etale) :=
+  have : AlgebraicGeometry.IsOpenImmersion.HasOfPostcompProperty (@AlgebraicGeometry.Etale) :=
     MorphismProperty.hasOfPostcompProperty_iff_le_diagonal.2 hdiag
   have hsq := ((IsPullback.of_hasPullback
     ((smallEtalePostcompose B X hX U).obj W).obj.hom U.obj.hom).flip).map B.inclusion
-  have hfst : Etale (B.inclusion.map
+  have hfst : AlgebraicGeometry.Etale (B.inclusion.map
       (pullback.fst ((smallEtalePostcompose B X hX U).obj W).obj.hom U.obj.hom)) :=
     MorphismProperty.of_isPullback hsq inferInstance
-  refine MorphismProperty.of_postcomp (W := IsOpenImmersion) (W' := @Etale)
+  refine MorphismProperty.of_postcomp (W := AlgebraicGeometry.IsOpenImmersion) (W' := @AlgebraicGeometry.Etale)
     (B.inclusion.map (etaleGraphMap B X hX U W))
     (B.inclusion.map
       (pullback.fst ((smallEtalePostcompose B X hX U).obj W).obj.hom U.obj.hom)) hfst ?_
-  change IsOpenImmersion (B.inclusion.map (etaleGraphMap B X hX U W ≫
+  change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (etaleGraphMap B X hX U W ≫
     pullback.fst ((smallEtalePostcompose B X hX U).obj W).obj.hom U.obj.hom))
   rw [etaleGraphMap_fst]
-  exact MorphismProperty.id_mem IsOpenImmersion _
+  exact MorphismProperty.id_mem AlgebraicGeometry.IsOpenImmersion _
 
 /-- The graph of `W → U` is an open immersion. -/
 public instance isOpenImmersion_etaleGraphMap
     (W : SmallEtale B U.obj.left.obj U.obj.left.property) :
-    IsOpenImmersion (B.inclusion.map (etaleGraphMap B X hX U W)) :=
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (etaleGraphMap B X hX U W)) :=
   etaleGraphMap_isOpenImmersion B X hX U W
 
 /-- The graph of `W → U`, as a morphism `W ⟶ U ×_X W` of the small étale site of `U`. -/
@@ -215,7 +217,7 @@ public def etaleGraphFiniteSupport (W : SmallEtale B U.obj.left.obj U.obj.left.p
             𝟙 (B.inclusion.obj W.obj.left) :=
           etaleGraphMap_comp_fst B X hX U W
         rw [hg]
-        exact MorphismProperty.id_mem (@IsFinite) _,
+        exact MorphismProperty.id_mem (@AlgebraicGeometry.IsFinite) _,
       rfl⟩⟩
 
 /-- The support carried by the graph of `W → U` is the image of the graph. -/
@@ -242,7 +244,7 @@ public theorem etaleGraphOpen_preimage_support
     (W : SmallEtale B U.obj.left.obj U.obj.left.property) :
     (etaleGraphOpen B X hX U W).ι.base ⁻¹' (etaleGraphFiniteSupport B X hX U W).val =
       Set.univ := by
-  rw [← etaleGraphOpen_coe, Set.preimage_eq_univ_iff, Scheme.Opens.range_ι]
+  rw [← etaleGraphOpen_coe, Set.preimage_eq_univ_iff, AlgebraicGeometry.Scheme.Opens.range_ι]
 
 /-- The support carried by the graph of `W → U` is closed in the open image of the graph:
 there it is everything. -/
@@ -284,18 +286,18 @@ public def etaleGraphOpenIsoData (W : SmallEtale B U.obj.left.obj U.obj.left.pro
       B.inclusion.map (etaleGraphMap B X hX U W) := by
     have h := congrArg (SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map hfac
     rwa [Functor.map_comp, openObjectι_map, etaleGraph_toScheme_map] at h
-  have hopen : IsOpenImmersion
+  have hopen : AlgebraicGeometry.IsOpenImmersion
       ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map m) := by
-    have hcomp : IsOpenImmersion
+    have hcomp : AlgebraicGeometry.IsOpenImmersion
         ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map m ≫ O.ι) := by
       rw [hms]
       infer_instance
-    exact IsOpenImmersion.of_comp _ O.ι
+    exact AlgebraicGeometry.IsOpenImmersion.of_comp _ O.ι
   have hiso : IsIso ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map m) := by
-    apply isIso_of_isOpenImmersion_of_opensRange_eq_top
+    apply AlgebraicGeometry.isIso_of_isOpenImmersion_of_opensRange_eq_top
     refine top_unique fun x _ => ?_
     obtain ⟨y, hy⟩ : ∃ y, (B.inclusion.map (etaleGraphMap B X hX U W)).base y = x.val := x.property
-    exact ⟨y, Subtype.ext ((congrArg (fun k : Scheme.Hom _ _ => k.base y) hms).trans hy)⟩
+    exact ⟨y, Subtype.ext ((congrArg (fun k : AlgebraicGeometry.Scheme.Hom _ _ => k.base y) hms).trans hy)⟩
   have : IsIso (B.inclusion.map m.hom.left) := hiso
   have : IsIso m.hom.left := isIso_of_fully_faithful B.inclusion m.hom.left
   exact ⟨(BigEtaleOver.IsEtaleOver B U.obj.left.obj U.obj.left.property).isoMk
@@ -406,13 +408,13 @@ public theorem etaleGraphIntoSupportOpen_comp
           (etaleGraphFiniteSupport B X hX U W)).ι =
       B.inclusion.map (etaleGraphMap B X hX U W) := by
   rw [etaleGraphIntoSupportOpen, Functor.map_comp, Category.assoc,
-    openObjectHomOfLE_map, Scheme.homOfLE_ι]
+    openObjectHomOfLE_map, AlgebraicGeometry.Scheme.homOfLE_ι]
   exact etaleGraphOpenIso_hom_ι B X hX U W
 
 /-- The factorized graph of `W → U` is an open immersion. -/
 public theorem etaleGraphIntoSupportOpen_isOpenImmersion
     (W : SmallEtale B U.obj.left.obj U.obj.left.property) :
-    IsOpenImmersion ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map
+    AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map
       (etaleGraphIntoSupportOpen B X hX U W)) := by
   rw [etaleGraphIntoSupportOpen, Functor.map_comp, openObjectHomOfLE_map]
   have : IsIso ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map
@@ -437,7 +439,7 @@ public theorem etaleGraphIntoSupportOpen_range
         (((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map
           (etaleGraphIntoSupportOpen B X hX U W)).base y) =
         (B.inclusion.map (etaleGraphMap B X hX U W)).base y := by
-    simpa only [Scheme.Hom.comp_apply] using congrArg (fun k : Scheme.Hom _ _ => k.base y) hcomp
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k : AlgebraicGeometry.Scheme.Hom _ _ => k.base y) hcomp
   ext x
   constructor
   · rintro ⟨y, rfl⟩
@@ -450,10 +452,10 @@ public theorem etaleGraphIntoSupportOpen_range
 canonical open: its image is the support, which is closed there. -/
 public theorem etaleGraphIntoSupportOpen_isClosedImmersion
     (W : SmallEtale B U.obj.left.obj U.obj.left.property) :
-    IsClosedImmersion ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map
+    AlgebraicGeometry.IsClosedImmersion ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map
       (etaleGraphIntoSupportOpen B X hX U W)) := by
   have := etaleGraphIntoSupportOpen_isOpenImmersion B X hX U W
-  apply IsClosedImmersion.of_isPreimmersion
+  apply AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion
   exact (etaleGraphIntoSupportOpen_range B X hX U W).symm ▸
     isClosed_supportOpen_preimage B U.obj.left.obj U.obj.left.property _ _ _
 
@@ -556,3 +558,4 @@ public theorem etaleGraphSection_naturality
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

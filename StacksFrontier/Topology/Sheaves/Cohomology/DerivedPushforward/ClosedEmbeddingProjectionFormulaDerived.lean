@@ -121,13 +121,13 @@ exceeds the elaboration budget.  Each piece below is elaborated on its own and i
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward derivedPullback
   derivedAdjunction)
 open Stacks.DerivedTensor.RingedSite (canonicalDerivedTensorProduct derivedTensorProductFunctor)
@@ -170,7 +170,7 @@ and `hm` the two properties of the canonical map to the ordinary total tensor co
 Every endpoint is an explicit binder.  That is what makes this usable at the derived categories of
 modules on a ringed space, where the same functor has two spellings and a rewrite cannot cross
 between them. -/
-private lemma lhs_fac (adj : L ⊣ R)
+private lemma _root_.Stacks.lhs_fac (adj : L ⊣ R)
     (A : C × C ⥤ C) (B : D × D ⥤ D) (α : A ⋙ L ⟶ L.prod L ⋙ B)
     {G : D} {H Pc TotY : C} {QfA QfB TotX TotX' TotYf : D}
     (pA : Pc ⟶ R.obj G) (cY : TotY ⟶ A.obj (Pc, H)) (cY' : A.obj (Pc, H) ⟶ TotY)
@@ -211,7 +211,7 @@ comparison, followed by the counit of `L ⊣ R`, is the same four-fold composite
 The hypotheses are, in the geometric instance: `hmate` the complex-level mate identity, `hlam`
 the naturality of the comparison `Lf^*(Q-) ⟶ Q(f^*-)` and `hN` the second instance of
 [Stacks, Tag 0FP1].  No bifunctor occurs, which is what keeps this instance light. -/
-private lemma rhs_fac (adj : L ⊣ R) {TotY Pn : C} {TotX TotX' TotYf QfN N : D}
+private lemma _root_.Stacks.rhs_fac (adj : L ⊣ R) {TotY Pn : C} {TotX TotX' TotYf QfN N : D}
     (m : TotX ⟶ TotX') (v : TotX' ⟶ N)
     (lT : L.obj TotY ⟶ TotYf) (th : TotYf ⟶ TotX) (qc : TotY ⟶ Pn) (pN : Pn ⟶ R.obj TotX')
     (lN : L.obj Pn ⟶ QfN) (eN : QfN ⟶ TotX') (cqn : TotYf ⟶ QfN)
@@ -220,7 +220,7 @@ private lemma rhs_fac (adj : L ⊣ R) {TotY Pn : C} {TotX TotX' TotYf QfN N : D}
     (hN : L.map pN ≫ adj.counit.app TotX' = lN ≫ eN) :
     L.map (qc ≫ pN ≫ R.map v) ≫ adj.counit.app N = lT ≫ th ≫ m ≫ v := by
   have h1 : L.map pN ≫ L.map (R.map v) ≫ adj.counit.app N = lN ≫ eN ≫ v := by
-    rw [map_comp_map_map_comp_counit adj pN v, hN, Category.assoc]
+    rw [Stacks.map_comp_map_map_comp_counit adj pN v, hN, Category.assoc]
   have h2 : L.map qc ≫ lN ≫ eN ≫ v = lT ≫ th ≫ m ≫ v := by
     rw [← Category.assoc (L.map qc), hlam, Category.assoc, ← Category.assoc cqn, ← hmate,
       Category.assoc]
@@ -232,7 +232,7 @@ factorizations `lhs_fac` and `rhs_fac` through a common composite, and given tha
 source comparison, the composite `σ ≫ qc ≫ pN ≫ R v` satisfies the equation that
 `Stacks.AlgebraicGeometry.ProjectionFormula.eq_adjunctionTensorMap_of_map_comp_counit` asks for,
 hence *is* the abstract adjunction-tensor morphism at `(G, H)`. -/
-private lemma map_comp_counit_of_fac (adj : L ⊣ R)
+private lemma _root_.Stacks.map_comp_counit_of_fac (adj : L ⊣ R)
     (A : C × C ⥤ C) (B : D × D ⥤ D) (α : A ⋙ L ⟶ L.prod L ⋙ B)
     {G : D} {H Pc TotY Pn : C} {TotX TotX' TotYf : D}
     (pA : Pc ⟶ R.obj G) (σ : A.obj (R.obj G, H) ⟶ TotY) (cY : TotY ⟶ A.obj (Pc, H))
@@ -255,7 +255,7 @@ private lemma map_comp_counit_of_fac (adj : L ⊣ R)
           CategoryTheory.Functor.map_id, Category.id_comp]
 
 /-- A functor preserves an equation between two-fold composites. -/
-private lemma map_comp_eq_map_comp (F : C ⥤ D) {W X Y Z : C} {a : W ⟶ X} {b : X ⟶ Z}
+private lemma _root_.Stacks.map_comp_eq_map_comp (F : C ⥤ D) {W X Y Z : C} {a : W ⟶ X} {b : X ⟶ Z}
     {c : W ⟶ Y} {d : Y ⟶ Z} (h : a ≫ b = c ≫ d) : F.map a ≫ F.map b = F.map c ≫ F.map d := by
   rw [← F.map_comp, ← F.map_comp, h]
 

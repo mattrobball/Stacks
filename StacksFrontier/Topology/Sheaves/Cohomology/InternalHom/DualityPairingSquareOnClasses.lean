@@ -92,26 +92,26 @@ theorem derivedDualPairingSquareOnClasses
       ((derivedModuleGlobalSections (ringedSite Rc)).obj E) : Type u)) :
     (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
         ((derivedModuleGlobalSections (ringedSite Rc)).map (derivedDualContraction Rc K E))
-        ((RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
+        ((AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
           (((derivedTensor Rc).obj
             (((derivedTensor Rc).obj K).obj (derivedDual Rc E))).obj E)).symm
           (derivedSectionTensor Rc
-            (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
+            (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
               (((derivedTensor Rc).obj K).obj (derivedDual Rc E)) ξ)
-            (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc) E η))) =
+            (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc) E η))) =
       (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
         ((derivedModuleGlobalSections (ringedSite Rc)).map
           (derivedDualSectionToHom Rc K E
-            (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
+            (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
               (((derivedTensor Rc).obj K).obj (derivedDual Rc E)) ξ))) η := by
-  refine (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc) K).injective ?_
+  refine (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc) K).injective ?_
   have h1 := derivedStructureSheafGlobalSectionsEquiv_derivedDualContraction Rc K E hE
-    (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
+    (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
       (((derivedTensor Rc).obj K).obj (derivedDual Rc E)) ξ)
-    (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc) E η)
-  have h2 := RingedSite.derivedStructureSheafGlobalSectionsEquiv_naturality (ringedSite Rc)
+    (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc) E η)
+  have h2 := AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv_naturality (ringedSite Rc)
     (derivedDualSectionToHom Rc K E
-      (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
+      (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
         (((derivedTensor Rc).obj K).obj (derivedDual Rc E)) ξ)) η
   rw [h1, h2]
 
@@ -134,19 +134,19 @@ theorem derivedDualPairingSquareOnClasses_of_applicationLaw
       ((derivedModuleGlobalSections (ringedSite Rc)).obj E) : Type u)) :
     (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
         ((derivedModuleGlobalSections (ringedSite Rc)).map (derivedDualContraction Rc K E))
-        ((RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
+        ((AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
           (((derivedTensor Rc).obj
             (((derivedTensor Rc).obj K).obj (derivedDual Rc E))).obj E)).symm
           (derivedSectionTensor Rc
-            (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
+            (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
               (((derivedTensor Rc).obj K).obj (derivedDual Rc E)) ξ)
-            (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc) E η))) =
+            (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc) E η))) =
       (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
         ((derivedModuleGlobalSections (ringedSite Rc)).map
           (derivedTensorDualGlobalSectionsMap Rc E K ξ)) η := by
   have h3 := derivedTensorDualGlobalSectionsMap_eq_derivedDualSectionToHom_of_applicationLaw
     Rc K E happ
-    (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
+    (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
       (((derivedTensor Rc).obj K).obj (derivedDual Rc E)) ξ)
   rw [AddEquiv.symm_apply_apply] at h3
   rw [h3]

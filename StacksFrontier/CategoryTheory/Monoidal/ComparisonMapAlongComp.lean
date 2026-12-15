@@ -96,11 +96,11 @@ variable {A B C D E W : Type*} [Category A] [Category B] [Category C] [Category 
   [Category W] [MonoidalCategory A] [MonoidalCategory B] [MonoidalCategory C]
   [MonoidalCategory D] [MonoidalCategory E] [MonoidalCategory W]
   {Fg : A ⥤ B} {Gg : B ⥤ A} {ag : A ⥤ B} [Fg.OplaxMonoidal] (adjg : Fg ⊣ Gg) (bg : Gg ⊣ ag)
-  [∀ K M, IsIso (adjg.projectionMap K M)]
+  [∀ K M, IsIso ((Adjunction.projectionMap adjg K M))]
   {Fp : B ⥤ C} {Gp : C ⥤ B} {ap : B ⥤ C} [Fp.Monoidal] (adjp : Fp ⊣ Gp) (bp : Gp ⊣ ap)
-  [∀ K M, IsIso (adjp.projectionMap K M)]
+  [∀ K M, IsIso ((Adjunction.projectionMap adjp K M))]
   {FP : A ⥤ C} {GP : C ⥤ A} {aP : A ⥤ C} [FP.OplaxMonoidal] (adjP : FP ⊣ GP) (bP : GP ⊣ aP)
-  [∀ K M, IsIso (adjP.projectionMap K M)]
+  [∀ K M, IsIso ((Adjunction.projectionMap adjP K M))]
   (eP : Fg ⋙ Fp ≅ FP) (iP : Gp ⋙ Gg ≅ GP) (jP : ag ⋙ ap ≅ aP)
   (heP : ∀ K N : A, δ (Fg ⋙ Fp) K N ≫ (eP.hom.app K ⊗ₘ eP.hom.app N) =
     eP.hom.app (K ⊗ N) ≫ δ FP K N)
@@ -111,7 +111,7 @@ variable {A B C D E W : Type*} [Category A] [Category B] [Category C] [Category 
   {JY : B ⥤ D} {RY : D ⥤ B} [JY.Monoidal] (adjJY : JY ⊣ RY)
   {JQ : C ⥤ E} {RQ : E ⥤ C} [JQ.Monoidal] (adjJQ : JQ ⊣ RQ)
   {FQ : D ⥤ E} {GQ : E ⥤ D} {aQ : D ⥤ E} [FQ.OplaxMonoidal] (adjQ : FQ ⊣ GQ) (bQ : GQ ⊣ aQ)
-  [∀ K M, IsIso (adjQ.projectionMap K M)]
+  [∀ K M, IsIso ((Adjunction.projectionMap adjQ K M))]
   {Lc : B ⥤ E} (eg : JY ⋙ FQ ≅ Lc) (ef : Fp ⋙ JQ ≅ Lc)
   (hsq : ∀ K N : B, FQ.map (δ JY K N) ≫ δ FQ (JY.obj K) (JY.obj N) ≫
       ((squareCompositeIso eg ef).hom.app K ⊗ₘ (squareCompositeIso eg ef).hom.app N) =
@@ -143,12 +143,12 @@ omit [IsIso
 include hsq in
 /-- [Stacks, Tag 0B6P] solved for the comparison map of `Q ⟶ Y`. -/
 lemma pentagon_baseChange (N : B) :
-    adjQ.comparisonMap bQ (JY.obj N) UD ≫ aQ.map (JY.obj N ◁ eqToHom hD.symm ≫ (ρ_ _).hom) =
+    (Adjunction.comparisonMap adjQ bQ (JY.obj N) UD) ≫ aQ.map (JY.obj N ◁ eqToHom hD.symm ≫ (ρ_ _).hom) =
       ((squareCompositeIso eg ef).hom.app N ⊗ₘ
           inv ((rightAdjointBaseChange adjp adjQ adjJY adjJQ eg ef bp bQ).app UB ≫
             aQ.map (JY.map (eqToHom hB.symm) ≫ η JY ≫ eqToHom hD))) ≫
         μ JQ (Fp.obj N) (ap.obj UB) ≫
-        JQ.map (adjp.comparisonMap bp N UB ≫ ap.map (N ◁ eqToHom hB.symm ≫ (ρ_ N).hom)) ≫
+        JQ.map ((Adjunction.comparisonMap adjp bp N UB) ≫ ap.map (N ◁ eqToHom hB.symm ≫ (ρ_ N).hom)) ≫
         (rightAdjointBaseChange adjp adjQ adjJY adjJQ eg ef bp bQ).app N := by
   rw [comparisonMap_unit_baseChange adjp adjQ adjJY adjJQ eg ef hsq bp bQ hB hD N,
     Functor.Monoidal.μ_δ_assoc, MonoidalCategory.tensorHom_comp_tensorHom_assoc,
@@ -308,10 +308,10 @@ private lemma assemble₂ {S A A₁ B B₁ T : W} {E₁ E₂ R₃ R₆ : E} {X�
 private lemma comparisonMapAlong_eq_μ {A B C : Type*} [Category A] [Category B] [Category C]
     [MonoidalCategory A] [MonoidalCategory B] [MonoidalCategory C] {F : A ⥤ B} {G : B ⥤ A}
     {a : A ⥤ B} [F.OplaxMonoidal] (adj : F ⊣ G) (b : G ⊣ a)
-    [∀ K M, IsIso (adj.projectionMap K M)] (J : B ⥤ C) [J.Monoidal] {P : A ⥤ C}
+    [∀ K M, IsIso ((Adjunction.projectionMap adj K M))] (J : B ⥤ C) [J.Monoidal] {P : A ⥤ C}
     (κ : F ⋙ J ≅ P) {U : A} (hU : 𝟙_ A = U) (K : A) :
     comparisonMapAlong adj b J κ hU K = κ.inv.app K ▷ J.obj (a.obj U) ≫ μ J (F.obj K) (a.obj U) ≫
-      J.map (adj.comparisonMap b K U ≫ a.map (K ◁ eqToHom hU.symm ≫ (ρ_ K).hom)) := by
+      J.map ((Adjunction.comparisonMap adj b K U) ≫ a.map (K ◁ eqToHom hU.symm ≫ (ρ_ K).hom)) := by
   simp only [comparisonMapAlong, Functor.Monoidal.inv_δ]
 
 include heP hiP hjP hsq hν hκf hκ hB in
@@ -331,26 +331,26 @@ theorem comparisonMapAlong_comp_pentagon (K : A) :
   have R0 := Adjunction.comparisonMap_unit_comp adjg adjp bg bp adjP bP eP iP jP heP hiP hjP hA hB K
   have nβ : (rightAdjointBaseChange adjp adjQ adjJY adjJQ eg ef bp bQ).app
         (Fg.obj K ⊗ ag.obj UA) ≫
-      aQ.map (JY.map (adjg.comparisonMap bg K UA ≫ ag.map (K ◁ eqToHom hA.symm ≫ (ρ_ K).hom))) =
-      JQ.map (ap.map (adjg.comparisonMap bg K UA ≫ ag.map (K ◁ eqToHom hA.symm ≫ (ρ_ K).hom))) ≫
+      aQ.map (JY.map ((Adjunction.comparisonMap adjg bg K UA) ≫ ag.map (K ◁ eqToHom hA.symm ≫ (ρ_ K).hom))) =
+      JQ.map (ap.map ((Adjunction.comparisonMap adjg bg K UA) ≫ ag.map (K ◁ eqToHom hA.symm ≫ (ρ_ K).hom))) ≫
         (rightAdjointBaseChange adjp adjQ adjJY adjJQ eg ef bp bQ).app (ag.obj K) :=
     ((rightAdjointBaseChange adjp adjQ adjJY adjJQ eg ef bp bQ).naturality
-      (adjg.comparisonMap bg K UA ≫ ag.map (K ◁ eqToHom hA.symm ≫ (ρ_ K).hom))).symm
-  have R1 : (adjp.comparisonMap bp (Fg.obj K ⊗ ag.obj UA) UB ≫
+      ((Adjunction.comparisonMap adjg bg K UA) ≫ ag.map (K ◁ eqToHom hA.symm ≫ (ρ_ K).hom))).symm
+  have R1 : ((Adjunction.comparisonMap adjp bp (Fg.obj K ⊗ ag.obj UA) UB) ≫
         ap.map ((Fg.obj K ⊗ ag.obj UA) ◁ eqToHom hB.symm ≫ (ρ_ (Fg.obj K ⊗ ag.obj UA)).hom)) ≫
-        ap.map (adjg.comparisonMap bg K UA ≫ ag.map (K ◁ eqToHom hA.symm ≫ (ρ_ K).hom)) =
+        ap.map ((Adjunction.comparisonMap adjg bg K UA) ≫ ag.map (K ◁ eqToHom hA.symm ≫ (ρ_ K).hom)) =
       (δ Fp (Fg.obj K) (ag.obj UA) ▷ ap.obj UB ≫ (α_ _ _ _).hom ≫ eP.hom.app K ▷ _) ≫
-        FP.obj K ◁ ((adjp.comparisonMap bp (ag.obj UA) UB ≫
+        FP.obj K ◁ (((Adjunction.comparisonMap adjp bp (ag.obj UA) UB) ≫
           ap.map ((ag.obj UA) ◁ eqToHom hB.symm ≫ (ρ_ (ag.obj UA)).hom)) ≫ jP.hom.app UA) ≫
-        (adjP.comparisonMap bP K UA ≫ aP.map (K ◁ eqToHom hA.symm ≫ (ρ_ K).hom)) ≫
+        ((Adjunction.comparisonMap adjP bP K UA) ≫ aP.map (K ◁ eqToHom hA.symm ≫ (ρ_ K).hom)) ≫
         jP.inv.app K := by
     rw [← cancel_mono (jP.hom.app K)]
     simp only [Category.assoc, Iso.inv_hom_id_app, Category.comp_id]
     simpa only [Category.assoc] using R0
   have key := congrArg (fun t => t ≫ (JX.map (JQ.map (FP.obj K ◁
-      ((adjp.comparisonMap bp (ag.obj UA) UB ≫
+      (((Adjunction.comparisonMap adjp bp (ag.obj UA) UB) ≫
         ap.map ((ag.obj UA) ◁ eqToHom hB.symm ≫ (ρ_ (ag.obj UA)).hom)) ≫ jP.hom.app UA) ≫
-      (adjP.comparisonMap bP K UA ≫ aP.map (K ◁ eqToHom hA.symm ≫ (ρ_ K).hom)) ≫
+      ((Adjunction.comparisonMap adjP bP K UA) ≫ aP.map (K ◁ eqToHom hA.symm ≫ (ρ_ K).hom)) ≫
       jP.inv.app K)) ≫
       JX.map ((rightAdjointBaseChange adjp adjQ adjJY adjJQ eg ef bp bQ).app (ag.obj K))))
     (pentagon_coreLift (eg := eg) (ef := ef) (hsq := hsq) (κf := κf) (hκf := hκf) (κg := κg)

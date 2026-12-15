@@ -80,11 +80,11 @@ variable (C : ChowSituation.{u}) {X X₁ X₂ : Scheme.{u}} (sX : X ⟶ C.S) [Lo
 /-- **`c_p(E₂)` vanishes on `X₁ ∩ X₂`**: if `E₂|_{X₁ ∩ X₂}` is isomorphic to a finite locally
 free module of rank `< p` in degree `0`, the restriction of `c_p(E₂)` to `X₁ ∩ X₂` is
 `c_p(E₂|_{X₁ ∩ X₂}) = 0`. -/
-theorem chowCohomologyRestriction_perfectChernClass_eq_zero (M : (pullback i₁ i₂).Modules)
+theorem chowCohomologyRestriction_perfectChernClass_eq_zero (M : (Limits.pullback i₁ i₂).Modules)
     (hM : IsFiniteLocallyFreeOfRankLT M p)
     (e : (Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂ ≅
-      (DerivedCategory.singleFunctor (pullback i₁ i₂).Modules 0).obj M) :
+      (DerivedCategory.singleFunctor (Limits.pullback i₁ i₂).Modules 0).obj M) :
     chowCohomologyRestriction C (gysinSystemOfInvertible C) (i₂ ≫ sX) (pullback.snd i₁ i₂)
       (p : ℤ) (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
       (perfectChernClass C (i₂ ≫ sX) hE₂ p) = 0 := by
@@ -97,10 +97,10 @@ cover `X = X₁ ∪ X₂` by closed subschemes and an object `E₂` of `D(𝒪_{
 are defined and whose restriction to `X₁ ∩ X₂` is a finite locally free module of rank `< p` in
 degree `0`: on a test scheme `X' ⟶ X` it sends `i'_{1,*} α₁ + i'_{2,*} α₂` to `c_p(E₂) ∩ α₂`. -/
 def localizedChernClassOfClosedCover
-    (hres : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (hres : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂ ≅
-        (DerivedCategory.singleFunctor (pullback i₁ i₂).Modules 0).obj M)) :
+        (DerivedCategory.singleFunctor (Limits.pullback i₁ i₂).Modules 0).obj M)) :
     BivariantClass C (gysinSystemOfInvertible C) (i₂ ≫ sX) sX i₂ rfl (p : ℤ) :=
   closedCoverLocalizedClass C sX (i₁ ≫ sX) (i₂ ≫ sX) i₁ rfl i₂ rfl hcover
     (perfectChernClass C (i₂ ≫ sX) hE₂ p)
@@ -123,11 +123,11 @@ for all `α_j ∈ CH_k(X'_j)`; it is `Stacks.Chow.localizedChernClassOfClosedCov
 characterized by the two identities on every base change X' ⟶ X, for E₂|_{X₁ ∩ X₂} finite \
 locally free of rank < p in degree 0"]
 theorem existsUnique_localizedChernClassOfClosedCover
-    (_perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
-    (hres : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (_perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
+    (hres : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂ ≅
-        (DerivedCategory.singleFunctor (pullback i₁ i₂).Modules 0).obj M)) :
+        (DerivedCategory.singleFunctor (Limits.pullback i₁ i₂).Modules 0).obj M)) :
     ∃! c : BivariantClass C (gysinSystemOfInvertible C) (i₂ ≫ sX) sX i₂ rfl (p : ℤ),
       (∀ {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] (k : ℤ)
         (α : chowGroup C (pullback.fst i₂ g ≫ i₂ ≫ sX) k),
@@ -151,7 +151,7 @@ theorem existsUnique_localizedChernClassOfClosedCover
 are defined and whose restriction to `X₁ ∩ X₂` is zero: on a test scheme `X' ⟶ X` it sends
 `i'_{1,*} α₁ + i'_{2,*} α₂` to `P_p(E₂) ∩ α₂`. -/
 def localizedPowerSumOfClosedCover
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
     (hzero : IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂)) :
     BivariantClass C (gysinSystemOfInvertible C) (i₂ ≫ sX) sX i₂ rfl (p : ℤ) :=
@@ -177,7 +177,7 @@ which restricts along every envelope presentation `(f, 𝓔^•)` of `E₂` to `
 @[stacks 0F9H "the class P'_p(E₂) ∈ A^p(X₂ ⟶ X), existence and uniqueness of the bivariant class \
 characterized by the two identities on every base change X' ⟶ X, for E₂|_{X₁ ∩ X₂} zero"]
 theorem existsUnique_localizedPowerSumOfClosedCover
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
     (hzero : IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂)) :
     ∃! c : BivariantClass C (gysinSystemOfInvertible C) (i₂ ≫ sX) sX i₂ rfl (p : ℤ),

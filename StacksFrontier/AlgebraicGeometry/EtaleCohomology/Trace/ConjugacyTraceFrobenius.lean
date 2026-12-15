@@ -27,7 +27,7 @@ vanishing of every conjugacy trace of the trace over the group ring.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.FilteredDerived
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.FilteredDerived
 open AlgebraicGeometry AlgebraicGeometry.Scheme
 open Stacks.Frobenius
 open scoped MonoidAlgebra
@@ -37,7 +37,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 /-- The group ring of a finite group over a finite ring is finite. -/
-instance MonoidAlgebra.finite_of_finite {A : Type*} [Semiring A] [Finite A] {G : Type*} [Finite G] :
+instance _root_.Stacks.MonoidAlgebra.finite_of_finite {A : Type*} [Semiring A] [Finite A] {G : Type*} [Finite G] :
     Finite (MonoidAlgebra A G) :=
   Finite.of_equiv _ (MonoidAlgebra.coeffEquiv.trans Finsupp.equivFunOnFinite).symm
 
@@ -53,7 +53,7 @@ theorem perfectDerivedTrace_groupElementAction_eq_conjugacyTrace (g : G)
     (hR : Module.Baer A[G] A[G])
     (L : CochainComplex.Plus (EtaleModules.{u, 0} A[G] Y.left))
     (hL : ∀ (x : fieldBaseChange Y kbar) (n : ℤ), Module.Injective A[G]
-      (((residueEtalePoint.{u, 0} (fieldBaseChange Y kbar) x).sheafFiber
+      (((AlgebraicGeometry.Scheme.residueEtalePoint.{u, 0} (fieldBaseChange Y kbar) x).sheafFiber
         (A := ModuleCat.{u + 1} A[G])).obj
           (((etaleModuleInverseImage.{u, 0} A[G]
             (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj
@@ -69,7 +69,7 @@ theorem perfectDerivedTrace_groupElementAction_eq_conjugacyTrace (g : G)
           (fieldBaseChangeRestriction.{u, 0} A Y kbar
             ((etaleModuleCoefficient (Stacks.Trace.groupAlgebraRestriction.{0, 0, u + 1} A G)
               Y.left).mapCochainComplexPlus.obj L))))),
-      perfectDerivedTrace A ⟨_, hperf'⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+      perfectDerivedTrace A ⟨_, hperf'⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, 0} A (geometricFrobeniusBaseChange Y kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} A (pullback.snd Y.hom (specAlgebraMap k kbar)))
         (etaleModuleGlobalSections.{u, 0} A (Spec (.of kbar)))

@@ -142,17 +142,19 @@ second, which is therefore proved inline from
 * [Stacks Project, Tag 086U](https://stacks.math.columbia.edu/tag/086U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The specialization order on the point space of a decent algebraic space is
 antisymmetric.** If `x` and `x'` are points of `|X|` each of which is a specialization of the
@@ -383,3 +385,4 @@ theorem t0Space_and_quasiSober_points_of_isDecentSpace_of_decentCore
 end AlgebraicGeometry.Space
 
 end
+end Stacks

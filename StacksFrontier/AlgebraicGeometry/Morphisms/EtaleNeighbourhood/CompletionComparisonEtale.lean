@@ -49,9 +49,10 @@ The residue field hypothesis is stated with `Ideal.ResidueField.map`. Mathlib's
 * [Stacks Project, Tag 0C4G](https://stacks.math.columbia.edu/tag/0C4G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing AdicCompletion
+open _root_.IsLocalRing _root_.AdicCompletion
 
 universe u
 
@@ -93,3 +94,4 @@ theorem bijective_completionComparison {A A' : Type u} [CommRing A] [CommRing A'
 end StacksDraft.ArtinApproximation
 
 end
+end Stacks

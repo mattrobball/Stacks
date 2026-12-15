@@ -26,13 +26,15 @@ an equality of closed subspaces is reduced to schemes.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The image of a closed immersion of algebraic spaces, as a closed subspace. -/
 def closedSubspaceOfIsClosedImmersion {Z X : AlgebraicSpaces B S hS} (i : Z ⟶ X)
@@ -47,9 +49,9 @@ chart-local criterion of Stacks 03MB. -/
 theorem closedSubspace_le_of_ker_le_chart (X : AlgebraicSpaces B S hS)
     (Z₁ Z₂ : ClosedSubspaces B S hS X.obj) {W : BigFppfOver B S hS} (f : yoneda.obj W ⟶ X.obj)
     (hfE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
     (hfS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
     (hle : ((BigFppfOver.toScheme B S hS).map (Z₂.property.2.rep.snd f)).ker ≤
       ((BigFppfOver.toScheme B S hS).map (Z₁.property.2.rep.snd f)).ker) :
     Z₁.val ≤ Z₂.val := by
@@ -101,7 +103,7 @@ Let `U` be an étale scheme chart of `X` and `p : Y ⟶ U` a closed immersion of
 point `k : a ⟶ U` of the chart lands in the closed subspace `Z` exactly when `k` factors through
 `p`.  Then `p` and the base change `Z ×_X U ⟶ U` have the same ideal sheaf. -/
 theorem ker_snd_eq_of_mem_iff (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
-    (U : SmallEtale B S hS X.obj) {Y : Scheme.{u}}
+    (U : SmallEtale B S hS X.obj) {Y : AlgebraicGeometry.Scheme.{u}}
     (p : Y ⟶ (BigFppfOver.toScheme B S hS).obj U.obj.left)
     [_root_.AlgebraicGeometry.IsClosedImmersion p]
     (h : ∀ {a : BigFppfOver B S hS} (k : a ⟶ U.obj.left),
@@ -110,7 +112,7 @@ theorem ker_snd_eq_of_mem_iff (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces 
           τ ≫ p = (BigFppfOver.toScheme B S hS).map k) :
     ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd U.obj.hom)).ker = p.ker := by
   refine le_antisymm ?_ ?_
-  · have hY : Y.size < B.cutoff :=
+  · have hY : (AlgebraicGeometry.Scheme.size Y) < B.cutoff :=
       lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact p) U.obj.left.left.property
     let Y' : BigFppfOver B S hS := Over.mk (B.inclusion.preimage
       (show B.inclusion.obj ⟨Y, hY⟩ ⟶ B.inclusion.obj U.obj.left.left from p) ≫ U.obj.left.hom)
@@ -120,6 +122,7 @@ theorem ker_snd_eq_of_mem_iff (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces 
     have hmem := (h kY).2 ⟨𝟙 _, by rw [hkY, Category.id_comp]⟩
     rwa [mem_obj_iff_ker_le, hkY] at hmem
   · obtain ⟨τ, hτ⟩ := (h (Z.property.2.rep.snd U.obj.hom)).1 (by rw [mem_obj_iff_ker_le])
-    exact hτ ▸ Scheme.Hom.le_ker_comp τ p
+    exact hτ ▸ AlgebraicGeometry.Scheme.Hom.le_ker_comp τ p
 
 end AlgebraicGeometry.Space
+end Stacks

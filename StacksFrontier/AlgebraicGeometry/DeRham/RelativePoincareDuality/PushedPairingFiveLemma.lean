@@ -49,9 +49,11 @@ property, with no compatibility of `μ` with the shifts needed at all
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section ShiftedPairingId
 
@@ -62,14 +64,14 @@ variable {C₁ C₂ C : Type*} [Category* C₁] [Category* C₂] [Category* C]
 /-- The shift of a pairing is the given pairing preceded by the shift of the identity pairing. -/
 theorem shiftedPairing_eq_comp {K : C₁} {L : C₂} {M : C} (φ : (T.obj K).obj L ⟶ M) (n m : ℤ)
     (h : n + m = 0) :
-    T.shiftedPairing φ n m h = T.shiftedPairing (𝟙 _) n m h ≫ φ := by
+    (shiftedPairing T φ n m h) = (shiftedPairing T (𝟙 _) n m h) ≫ φ := by
   simp [shiftedPairing]
 
 /-- The shift of the identity pairing is natural in the first variable. -/
 theorem shiftedPairing_id_natural_left {K K' : C₁} (e : K ⟶ K') (L : C₂) (n m : ℤ)
     (h : n + m = 0) :
-    (T.map (e⟦n⟧')).app (L⟦m⟧) ≫ T.shiftedPairing (𝟙 ((T.obj K').obj L)) n m h =
-      T.shiftedPairing (𝟙 ((T.obj K).obj L)) n m h ≫ (T.map e).app L := by
+    (T.map (e⟦n⟧')).app (L⟦m⟧) ≫ (shiftedPairing T (𝟙 ((T.obj K').obj L)) n m h) =
+      (shiftedPairing T (𝟙 ((T.obj K).obj L)) n m h) ≫ (T.map e).app L := by
   have h₁ := NatTrans.shift_app_comm (T.map (e⟦n⟧')) m L
   have h₂ := ((T.flip.obj L).commShiftIso n).hom.naturality e
   have h₃ := (shiftFunctorCompIsoId C n m h).hom.naturality ((T.map e).app L)
@@ -83,8 +85,8 @@ theorem shiftedPairing_id_natural_left {K K' : C₁} (e : K ⟶ K') (L : C₂) (
 /-- The shift of the identity pairing is natural in the second variable. -/
 theorem shiftedPairing_id_natural_right (K : C₁) {L L' : C₂} (e : L ⟶ L') (n m : ℤ)
     (h : n + m = 0) :
-    (T.obj (K⟦n⟧)).map (e⟦m⟧') ≫ T.shiftedPairing (𝟙 ((T.obj K).obj L')) n m h =
-      T.shiftedPairing (𝟙 ((T.obj K).obj L)) n m h ≫ (T.obj K).map e := by
+    (T.obj (K⟦n⟧)).map (e⟦m⟧') ≫ (shiftedPairing T (𝟙 ((T.obj K).obj L')) n m h) =
+      (shiftedPairing T (𝟙 ((T.obj K).obj L)) n m h) ≫ (T.obj K).map e := by
   have h₁ := ((T.obj (K⟦n⟧)).commShiftIso m).hom.naturality e
   have h₂ := NatTrans.shift_app_comm (T.flip.map e) n K
   have h₃ := (shiftFunctorCompIsoId C n m h).hom.naturality ((T.obj K).map e)
@@ -205,7 +207,7 @@ noncomputable def shift (P : PairingPushData T T' R) (a b : ℤ) (h : a + b = 0)
     PairingPushData T T' R where
   R₁ := shiftFunctor C₁ a ⋙ P.R₁
   R₂ := shiftFunctor C₂ b ⋙ P.R₂
-  μ K L := P.μ (K⟦a⟧) (L⟦b⟧) ≫ R.map (T.shiftedPairing (𝟙 _) a b h)
+  μ K L := P.μ (K⟦a⟧) (L⟦b⟧) ≫ R.map ((shiftedPairing T (𝟙 _) a b h))
   μ_natural_left e L := by
     simp only [Functor.comp_map, Functor.comp_obj, Category.assoc]
     rw [P.μ_natural_left_assoc, ← R.map_comp, ← R.map_comp, shiftedPairing_id_natural_left]
@@ -276,9 +278,9 @@ def pushedPairing (P : PairingPushData T T' R) {K : C₁} {L : C₂} {M : C} {N 
 /-- Compatible pairings upstairs push down to compatible pairings. -/
 theorem pairingCompatible_pushedPairing (P : PairingPushData T T' R) {K K' : C₁} {L L' : C₂}
     {M : C} {N : D} (τ : R.obj M ⟶ N) {β : (T.obj K).obj L ⟶ M} {β' : (T.obj K').obj L' ⟶ M}
-    {e : K ⟶ K'} {e' : L' ⟶ L} (hc : T.PairingCompatible β β' e e') :
-    T'.PairingCompatible (P.pushedPairing τ β) (P.pushedPairing τ β') (P.R₁.map e)
-      (P.R₂.map e') := by
+    {e : K ⟶ K'} {e' : L' ⟶ L} (hc : (PairingCompatible T β β' e e')) :
+    (PairingCompatible T' (P.pushedPairing τ β) (P.pushedPairing τ β') (P.R₁.map e)
+      (P.R₂.map e')) := by
   have hc' : (T.map e).app L' ≫ β' = (T.obj K).map e' ≫ β := hc
   simp only [PairingCompatible, pushedPairing]
   rw [P.μ_natural_left_assoc, P.μ_natural_right_assoc, ← R.map_comp_assoc, hc',
@@ -298,9 +300,9 @@ theorem pushedPairing_neg [R.Additive] (P : PairingPushData T T' R) {K : C₁} {
 /-- Pushing a pairing along the shifted data is pushing its shift along the given data. -/
 theorem pushedPairing_shift (P : PairingPushData T T' R) (a b : ℤ) (h : a + b = 0) {K : C₁}
     {L : C₂} {M : C} {N : D} (τ : R.obj M ⟶ N) (β : (T.obj K).obj L ⟶ M) :
-    (P.shift a b h).pushedPairing τ β = P.pushedPairing τ (T.shiftedPairing β a b h) := by
-  change (P.μ (K⟦a⟧) (L⟦b⟧) ≫ R.map (T.shiftedPairing (𝟙 _) a b h)) ≫ R.map β ≫ τ =
-    P.μ (K⟦a⟧) (L⟦b⟧) ≫ R.map (T.shiftedPairing β a b h) ≫ τ
+    (P.shift a b h).pushedPairing τ β = P.pushedPairing τ ((shiftedPairing T β a b h)) := by
+  change (P.μ (K⟦a⟧) (L⟦b⟧) ≫ R.map ((shiftedPairing T (𝟙 _) a b h))) ≫ R.map β ≫ τ =
+    P.μ (K⟦a⟧) (L⟦b⟧) ≫ R.map ((shiftedPairing T β a b h)) ≫ τ
   rw [Category.assoc, shiftedPairing_eq_comp T β a b h, R.map_comp, Category.assoc]
 
 end Pushed
@@ -331,15 +333,15 @@ theorem bijective_pairingPrecomp_of_triangles (P : PairingPushData T T' R) {M : 
     {β₁ : (T.obj S.obj₁).obj S'.obj₃ ⟶ M} {β₂ : (T.obj S.obj₂).obj S'.obj₂ ⟶ M}
     {β₃ : (T.obj S.obj₃).obj S'.obj₁ ⟶ M}
     {β₄ : (T.obj (S.obj₁⟦(1 : ℤ)⟧)).obj (S'.obj₃⟦(-1 : ℤ)⟧) ⟶ M}
-    (c₀ : T.PairingCompatible β₀ β₁ S.invRotate.mor₁ S'.mor₃)
-    (c₁ : T.PairingCompatible β₁ β₂ S.mor₁ S'.mor₂)
-    (c₂ : T.PairingCompatible β₂ β₃ S.mor₂ S'.mor₁)
-    (c₃ : T.PairingCompatible β₃ β₄ S.mor₃ S'.invRotate.mor₁) (Z : D)
-    (b₀ : Function.Surjective (T'.pairingPrecomp (P.pushedPairing τ β₀) Z))
-    (b₁ : Function.Bijective (T'.pairingPrecomp (P.pushedPairing τ β₁) Z))
-    (b₃ : Function.Bijective (T'.pairingPrecomp (P.pushedPairing τ β₃) Z))
-    (b₄ : Function.Injective (T'.pairingPrecomp (P.pushedPairing τ β₄) Z)) :
-    Function.Bijective (T'.pairingPrecomp (P.pushedPairing τ β₂) Z) :=
+    (c₀ : (PairingCompatible T β₀ β₁ S.invRotate.mor₁ S'.mor₃))
+    (c₁ : (PairingCompatible T β₁ β₂ S.mor₁ S'.mor₂))
+    (c₂ : (PairingCompatible T β₂ β₃ S.mor₂ S'.mor₁))
+    (c₃ : (PairingCompatible T β₃ β₄ S.mor₃ S'.invRotate.mor₁)) (Z : D)
+    (b₀ : Function.Surjective ((pairingPrecomp T' (P.pushedPairing τ β₀) Z)))
+    (b₁ : Function.Bijective ((pairingPrecomp T' (P.pushedPairing τ β₁) Z)))
+    (b₃ : Function.Bijective ((pairingPrecomp T' (P.pushedPairing τ β₃) Z)))
+    (b₄ : Function.Injective ((pairingPrecomp T' (P.pushedPairing τ β₄) Z))) :
+    Function.Bijective ((pairingPrecomp T' (P.pushedPairing τ β₂) Z)) :=
   bijective_pairingPrecomp_of_five (P.pairingCompatible_pushedPairing τ c₀)
     (P.pairingCompatible_pushedPairing τ c₁) (P.pairingCompatible_pushedPairing τ c₂)
     (P.pairingCompatible_pushedPairing τ c₃)
@@ -359,7 +361,7 @@ variable [HasShift C ℤ] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Addit
 `Hom(Z, R₁K)` is bijective for every `Z`. -/
 def Perf (P : PairingPushData T T' R) {K : C₁} {L : C₂} {M : C} {N : D} (τ : R.obj M ⟶ N)
     (β : (T.obj K).obj L ⟶ M) : Prop :=
-  ∀ Z : D, Function.Bijective (T'.pairingPrecomp (P.pushedPairing τ β) Z)
+  ∀ Z : D, Function.Bijective ((pairingPrecomp T' (P.pushedPairing τ β) Z))
 
 /-- The push data reachable from `P₀` by finitely many shifts. -/
 inductive Reachable (P₀ : PairingPushData T T' R) : PairingPushData T T' R → Prop
@@ -383,14 +385,14 @@ theorem AllPerf.perf {P₀ : PairingPushData T T' R} {K : C₁} {L : C₂} {M : 
 shifted data. -/
 theorem perf_shiftedPairing_iff (P : PairingPushData T T' R) (a b : ℤ) (h : a + b = 0) {K : C₁}
     {L : C₂} {M : C} {N : D} (τ : R.obj M ⟶ N) (β : (T.obj K).obj L ⟶ M) :
-    P.Perf τ (T.shiftedPairing β a b h) ↔ (P.shift a b h).Perf τ β := by
+    P.Perf τ ((shiftedPairing T β a b h)) ↔ (P.shift a b h).Perf τ β := by
   simp only [Perf, pushedPairing_shift]
   exact Iff.rfl
 
 /-- A pairing perfect at every shift has shifts perfect at every shift. -/
 theorem AllPerf.shiftedPairing {P₀ : PairingPushData T T' R} {K : C₁} {L : C₂} {M : C} {N : D}
     {τ : R.obj M ⟶ N} {β : (T.obj K).obj L ⟶ M} (hβ : P₀.AllPerf τ β) (a b : ℤ)
-    (h : a + b = 0) : P₀.AllPerf τ (T.shiftedPairing β a b h) := fun P hP =>
+    (h : a + b = 0) : P₀.AllPerf τ ((Functor.shiftedPairing T β a b h)) := fun P hP =>
   (P.perf_shiftedPairing_iff a b h τ β).2 (hβ _ (.shift a b h hP))
 
 /-- A pairing is perfect at every shift exactly when its negative is. -/
@@ -410,12 +412,12 @@ theorem allPerf_of_triangles (P₀ : PairingPushData T T' R) {M : C} {N : D} (τ
     (S : Triangle C₁) (hS : S ∈ distTriang C₁) (S' : Triangle C₂) (hS' : S' ∈ distTriang C₂)
     {β₁ : (T.obj S.obj₁).obj S'.obj₃ ⟶ M} {β₂ : (T.obj S.obj₂).obj S'.obj₂ ⟶ M}
     {β₃ : (T.obj S.obj₃).obj S'.obj₁ ⟶ M}
-    (c₀ : T.PairingCompatible (T.shiftedPairing β₃ (-1) 1 (by omega)) β₁ S.invRotate.mor₁
-      S'.mor₃)
-    (c₁ : T.PairingCompatible β₁ β₂ S.mor₁ S'.mor₂)
-    (c₂ : T.PairingCompatible β₂ β₃ S.mor₂ S'.mor₁)
-    (c₃ : T.PairingCompatible β₃ (T.shiftedPairing β₁ 1 (-1) (by omega)) S.mor₃
-      S'.invRotate.mor₁)
+    (c₀ : (PairingCompatible T ((shiftedPairing T β₃ (-1) 1 (by omega))) β₁ S.invRotate.mor₁
+      S'.mor₃))
+    (c₁ : (PairingCompatible T β₁ β₂ S.mor₁ S'.mor₂))
+    (c₂ : (PairingCompatible T β₂ β₃ S.mor₂ S'.mor₁))
+    (c₃ : (PairingCompatible T β₃ ((shiftedPairing T β₁ 1 (-1) (by omega))) S.mor₃
+      S'.invRotate.mor₁))
     (h₁ : P₀.AllPerf τ β₁) (h₃ : P₀.AllPerf τ β₃) : P₀.AllPerf τ β₂ := fun P hP Z =>
   P.bijective_pairingPrecomp_of_triangles τ S hS S' hS' c₀ c₁ c₂ c₃ Z
     ((h₃.shiftedPairing (-1) 1 (by omega)) P hP Z).2 (h₁ P hP Z) (h₃ P hP Z)
@@ -429,12 +431,12 @@ theorem allPerf_of_triangles_neg [R.Additive] (P₀ : PairingPushData T T' R) {M
     (hS' : S' ∈ distTriang C₂)
     {β₁ : (T.obj S.obj₁).obj S'.obj₃ ⟶ M} {β₂ : (T.obj S.obj₂).obj S'.obj₂ ⟶ M}
     {β₃ : (T.obj S.obj₃).obj S'.obj₁ ⟶ M}
-    (c₀ : T.PairingCompatible (-T.shiftedPairing β₃ (-1) 1 (by omega)) β₁ S.invRotate.mor₁
-      S'.mor₃)
-    (c₁ : T.PairingCompatible β₁ β₂ S.mor₁ S'.mor₂)
-    (c₂ : T.PairingCompatible β₂ β₃ S.mor₂ S'.mor₁)
-    (c₃ : T.PairingCompatible β₃ (T.shiftedPairing β₁ 1 (-1) (by omega)) S.mor₃
-      S'.invRotate.mor₁)
+    (c₀ : (PairingCompatible T (-(shiftedPairing T) β₃ (-1) 1 (by omega)) β₁ S.invRotate.mor₁
+      S'.mor₃))
+    (c₁ : (PairingCompatible T β₁ β₂ S.mor₁ S'.mor₂))
+    (c₂ : (PairingCompatible T β₂ β₃ S.mor₂ S'.mor₁))
+    (c₃ : (PairingCompatible T β₃ ((shiftedPairing T β₁ 1 (-1) (by omega))) S.mor₃
+      S'.invRotate.mor₁))
     (h₁ : P₀.AllPerf τ β₁) (h₃ : P₀.AllPerf τ β₃) : P₀.AllPerf τ β₂ := fun P hP Z =>
   P.bijective_pairingPrecomp_of_triangles τ S hS S' hS' c₀ c₁ c₂ c₃ Z
     (((P₀.allPerf_neg_iff τ _).2 (h₃.shiftedPairing (-1) 1 (by omega))) P hP Z).2 (h₁ P hP Z)
@@ -447,3 +449,4 @@ end PairingPushData
 end Data
 
 end CategoryTheory.Functor
+end Stacks

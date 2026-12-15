@@ -138,6 +138,7 @@ an identity chart.
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -145,13 +146,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison at a presented module -/
 
@@ -161,10 +163,10 @@ target chart is an isomorphism.**  The `Nonempty` reading of
 `AlgebraicGeometry.Space.IsCartesianOnAffineChartDiagrams` asks for. -/
 theorem nonempty_linearEquiv_modulePullbackChartBaseChange
     {X' Y' : AlgebraicSpaces B S hS} (g : X' ⟶ Y') (M : Modules.{u, u} B S hS Y'.obj Y'.property)
-    (hM : M.IsQuasicoherentOnSite) (P : M.Presentation)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (P : M.Presentation)
     (e : ChartDiagram B S hS X'.obj Y'.obj g.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj e.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj e.V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj e.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj e.V))
     (hgen : Function.Surjective (P.generators.π.val.app (op e.V)))
     (hex : Function.Exact ((P.relations.π ≫ kernel.ι P.generators.π).val.app (op e.V))
       (P.generators.π.val.app (op e.V))) :
@@ -177,7 +179,7 @@ theorem nonempty_linearEquiv_modulePullbackChartBaseChange
   have key : Function.Bijective (modulePullbackChartBaseChange B S hS g M e) := by
     have hpc := preservesColimitsOfSize_modulePullback B S hS g
     let _ := chartDiagramAlgebra B S hS g e
-    have hq : ((modulePullback B S hS g).obj M).IsQuasicoherentOnSite :=
+    have hq : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj M)) :=
       isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g M hM
     -- the presenting map of the transported presentation, read through the two free comparisons
     have h1 : (presentationModulePullback B S hS g P).relations.π ≫
@@ -325,7 +327,7 @@ pullback of that restriction, and
 `AlgebraicGeometry.Space.etaleModulePullbackChartSpaceBaseChangeIso` identifies those with the
 sections of `f^*F` over the chart of `X`. -/
 theorem isCartesianOnAffineChartDiagrams_of_isQuasicoherentOnSite
-    (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsCartesianOnAffineChartDiagrams B S hS f F := by
   intro d hU hV
   obtain ⟨P, hgen, hrel, hex⟩ :=
@@ -345,3 +347,4 @@ theorem isCartesianOnAffineChartDiagrams_of_isQuasicoherentOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

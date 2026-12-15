@@ -45,15 +45,17 @@ applies. The specialization relation is Mathlib's `Specializes`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every point of a scheme lies in the support of its structure sheaf: the germ of `1` is
 nonzero because the local ring is nontrivial. -/
-theorem mem_supp_structureSheaf (X : Scheme.{u}) (x : X) :
+theorem mem_supp_structureSheaf (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     x ∈ SheafOfModules.supp (SheafOfModules.unit X.ringCatSheaf) := by
   rw [SheafOfModules.mem_supp_iff_nontrivial_stalk]
   let F := SheafOfModules.unit X.ringCatSheaf
@@ -75,13 +77,13 @@ theorem mem_supp_structureSheaf (X : Scheme.{u}) (x : X) :
 /-- Some affine open neighbourhood `U` of a point `x` of the support of `F` which is minimal
 there under specialization is such that the prime of `Γ(X, U)` corresponding to `x` is minimal in
 the support of the module of sections. -/
-private theorem exists_affineOpen_minimal_mem_support_sections {X : Scheme.{u}} (F : X.Modules)
+private theorem exists_affineOpen_minimal_mem_support_sections {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [F.IsQuasicoherent] (x : X) (hx : x ∈ SheafOfModules.supp F)
     (hmin : ∀ y : X, y ∈ SheafOfModules.supp F → y ⤳ x → y = x) :
     ∃ (U : X.affineOpens) (hxU : x ∈ U.val),
       Minimal (· ∈ Module.support Γ(X, U.val) Γ(F, U.val)) (U.property.primeIdealOf ⟨x, hxU⟩) := by
   obtain ⟨W, hW, hxU, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := x) (by trivial)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := x) (by trivial)
   let U : X.affineOpens := ⟨W, hW⟩
   refine ⟨U, hxU, (Scheme.Modules.mem_support_sections_iff_mem_supp F U x hxU).2 hx,
     fun q hq hqp => ?_⟩
@@ -106,7 +108,7 @@ private theorem exists_affineOpen_minimal_mem_support_sections {X : Scheme.{u}} 
 /-- **Stacks Project, Tag 05AQ.** A point of the support of a quasi-coherent module which is not
 a specialization of another point of the support is weakly associated to the module. -/
 @[stacks 05AQ "minimal point of the support"]
-theorem mem_weaklyAssociatedPoints_of_mem_supp_of_specializes (X : Scheme.{u}) (F : X.Modules)
+theorem mem_weaklyAssociatedPoints_of_mem_supp_of_specializes (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules)
     [F.IsQuasicoherent] (x : X) (hx : x ∈ SheafOfModules.supp F)
     (hmin : ∀ y : X, y ∈ SheafOfModules.supp F → Specializes y x → y = x) :
     x ∈ Stacks.Divisors.weaklyAssociatedPoints F := by
@@ -119,7 +121,7 @@ theorem mem_weaklyAssociatedPoints_of_mem_supp_of_specializes (X : Scheme.{u}) (
 weakly associated to its structure sheaf. -/
 @[stacks 05AQ "generic points of irreducible components"]
 theorem mem_weaklyAssociatedPointsOfScheme_of_isGenericPoint_irreducibleComponent
-    (X : Scheme.{u}) {Z : Set X} (hZ : Z ∈ irreducibleComponents X) {x : X}
+    (X : AlgebraicGeometry.Scheme.{u}) {Z : Set X} (hZ : Z ∈ irreducibleComponents X) {x : X}
     (hx : IsGenericPoint x Z) :
     x ∈ Stacks.Divisors.schemeWeaklyAssociatedPoints X := by
   rw [Stacks.Divisors.mem_schemeWeaklyAssociatedPoints_iff]
@@ -131,14 +133,14 @@ theorem mem_weaklyAssociatedPointsOfScheme_of_isGenericPoint_irreducibleComponen
 Noetherian scheme which is not a specialization of another point of the support is associated to
 the module. -/
 @[stacks 05AH "minimal point of the support"]
-theorem mem_associatedPoints_of_mem_supp_of_specialization (X : Scheme.{u})
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent] (x : X)
+theorem mem_associatedPoints_of_mem_supp_of_specialization (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent] (x : X)
     (hx : x ∈ SheafOfModules.supp F)
     (hmin : ∀ y : X, y ∈ SheafOfModules.supp F → y ⤳ x → y = x) :
     x ∈ Stacks.Divisors.associatedPoints F := by
   rw [Stacks.Divisors.mem_associatedPoints_iff]
   obtain ⟨⟨W, hW⟩, hxW, hminp⟩ := exists_affineOpen_minimal_mem_support_sections F x hx hmin
-  have hnoeth : IsNoetherianRing Γ(X, W) := IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
+  have hnoeth : IsNoetherianRing Γ(X, W) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
   have hstack : IsAssociatedPrimeStacks Γ(X, W) Γ(F, W)
       (hW.primeIdealOf ⟨x, hxW⟩).asIdeal := by
     change (hW.primeIdealOf ⟨x, hxW⟩).asIdeal.IsPrime ∧ ∃ m : Γ(F, W),
@@ -153,8 +155,8 @@ theorem mem_associatedPoints_of_mem_supp_of_specialization (X : Scheme.{u})
 /-- **Stacks Project, Tag 05AH.** Every generic point of an irreducible component of a locally
 Noetherian scheme is an associated point of the scheme. -/
 @[stacks 05AH "generic points of irreducible components"]
-theorem mem_schemeAssociatedPoints_of_isGenericPoint_irreducibleComponent (X : Scheme.{u})
-    [IsLocallyNoetherian X] {Z : Set X} (hZ : Z ∈ irreducibleComponents X) {x : X}
+theorem mem_schemeAssociatedPoints_of_isGenericPoint_irreducibleComponent (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] {Z : Set X} (hZ : Z ∈ irreducibleComponents X) {x : X}
     (hx : IsGenericPoint x Z) :
     x ∈ Stacks.Divisors.schemeAssociatedPoints X := by
   rw [Stacks.Divisors.mem_schemeAssociatedPoints_iff]
@@ -163,3 +165,4 @@ theorem mem_schemeAssociatedPoints_of_isGenericPoint_irreducibleComponent (X : S
     fun y _ hyx => Topology.eq_of_specializes_isGenericPoint hZ hx hyx
 
 end AlgebraicGeometry
+end Stacks

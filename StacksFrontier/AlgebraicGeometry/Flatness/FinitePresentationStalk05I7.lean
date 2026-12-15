@@ -116,7 +116,7 @@ These are nine of the twelve fields that `Module.NonemptyCompleteDevissageAt` ad
 extension at each stage prime, membership of the corresponding point of the fibre in the support
 of the fibre module, and the equality of the relative dimension with the pointed local dimension
 of that support — are not used by `Module.CompleteDevissage.finitePresentation_of_flat`. -/
-structure PrimeData (D : CompleteDevissage R S N r) (q : Ideal S) where
+structure _root_.Stacks.Module.CompleteDevissage.PrimeData (D : Stacks.Module.CompleteDevissage R S N r) (q : Ideal S) where
   /-- The chosen prime of the lower algebra at each stage. -/
   lowerPrime : ∀ i, Ideal (D.B i)
   /-- Each chosen lower ideal is prime. -/
@@ -147,7 +147,7 @@ At stage zero the prime of `S` is the contraction of the first upper prime, whic
 the first lower prime along `B₀ → A₀`, which in turn contracts to the prime of the base; and both
 `S → A₀` and `B₀ → A₀` are `R`-algebra maps, so contracting through either computes the
 contraction of the first upper prime to `R`. -/
-theorem PrimeData.under_eq {D : CompleteDevissage R S N r} {q : Ideal S} (pd : D.PrimeData q) :
+theorem _root_.Stacks.Module.CompleteDevissage.PrimeData.under_eq {D : Stacks.Module.CompleteDevissage R S N r} {q : Ideal S} (pd : D.PrimeData q) :
     q.comap (algebraMap R S) = r := by
   have h0 : D.toA₀.toRingHom.comp (algebraMap R S) = algebraMap R (D.A 0) :=
     D.toA₀.comp_algebraMap
@@ -178,13 +178,13 @@ turns that into injectivity of every `alpha i`; and the dévissage then presents
 The hypothesis that `q` lies over the maximal ideal of `R` is not needed: it follows from
 `Module.CompleteDevissage.PrimeData.initial_under` and
 `Module.CompleteDevissage.PrimeData.lowerPrime_under` at stage zero. -/
-theorem finitePresentation_of_flat [IsLocalRing R] [Module R N] [IsScalarTower R S N]
+theorem _root_.Stacks.Module.CompleteDevissage.finitePresentation_of_flat [IsLocalRing R] [Module R N] [IsScalarTower R S N]
     [Algebra.FinitePresentation R S]
-    (D : CompleteDevissage R S N (IsLocalRing.maximalIdeal R))
+    (D : Stacks.Module.CompleteDevissage R S N (IsLocalRing.maximalIdeal R))
     {q : Ideal S} [q.IsPrime] (pd : D.PrimeData q)
     (hflat : Module.Flat R (LocalizedModule q.primeCompl N)) :
     Module.FinitePresentation S N := by
-  have hproj : ∀ i, Module.Projective R (D.B i) := projective_lowerAlgebra D
+  have hproj : ∀ i, Module.Projective R (D.B i) := Stacks.Module.CompleteDevissage.projective_lowerAlgebra D
   exact D.finitePresentation_of_injective_alpha fun i =>
     D.injective_alpha rfl hproj pd.lowerPrime pd.lowerPrime_isPrime pd.lowerPrime_under
       (fun j => D.flat_localizedModule_stage rfl hproj q pd.lowerPrime pd.lowerPrime_isPrime
@@ -202,7 +202,7 @@ variable {R : Type u} {S : Type v} {N : Type w} [CommRing R] [CommRing S] [Algeb
 /-- A complete dévissage *at* a prime carries the prime data of its underlying dévissage: the
 nine conditions of `Module.CompleteDevissage.PrimeData` are among its fields, the contraction of
 a stage prime to the base being recorded as a `LiesOver` instance. -/
-def primeData (E : NonemptyCompleteDevissageAt R S N q) :
+def _root_.Stacks.Module.NonemptyCompleteDevissageAt.primeData (E : Stacks.Module.NonemptyCompleteDevissageAt R S N q) :
     E.toCompleteDevissage.PrimeData q where
   lowerPrime := E.lowerPrime
   lowerPrime_isPrime := E.lowerPrime_isPrime
@@ -316,18 +316,18 @@ Being a stronger hypothesis, this is a weaker statement than
 `AlgebraicGeometry.finitePresentation_stalk_of_existsSpreadOut`; it is recorded because the
 dévissage is what the construction of Stacks 05HR produces and what
 `Module.CompleteDevissage.localizeAtPrime` transports to the local ring of the base. -/
-theorem finitePresentation_stalk_of_existsSpreadOutCompleteDevissage
+theorem _root_.Stacks.AlgebraicGeometry.finitePresentation_stalk_of_existsSpreadOutCompleteDevissage
     (H : Stacks.Flatness.ExistsSpreadOutCompleteDevissage.{u})
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
-    (hflat : IsFlatOverAt f.toLRSHom.toShHom F x) :
+    (hflat : Stacks.AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x) :
     letI : Module (X.presheaf.stalk x)
         (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
         (R := X.presheaf) F.val x
     Module.FinitePresentation (X.presheaf.stalk x)
       (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x) :=
-  finitePresentation_stalk_of_existsSpreadOut
+  Stacks.AlgebraicGeometry.finitePresentation_stalk_of_existsSpreadOut
     (Stacks.Flatness.existsSpreadOutFinitePresentation_of_existsSpreadOutCompleteDevissage
       H) f F x hflat
 

@@ -52,11 +52,12 @@ the data together with the quotient rule and the commutation with the differenti
 * [Stacks Project, Tag 0EC5](https://stacks.math.columbia.edu/tag/0EC5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.DerivationExtension
-open ExtendedAlternatingCech (Idx cechRing mlocREquiv mlocREquiv_mk_one mlocREquiv_cechι ιRing)
+open _root_.Stacks.ExtendedAlternatingCech (Idx cechRing mlocREquiv mlocREquiv_mk_one mlocREquiv_cechι ιRing)
 
 namespace Cech
 
@@ -129,7 +130,7 @@ theorem cechModAction_leibniz (θ : Derivation ℤ A A) (S : Finset (Fin r)) (a 
 
 /-- **The induced additive endomorphism of a term of the Čech complex**: the direct sum of the
 operators on the localizations. -/
-def cechTermAction (θ : Derivation ℤ A A) (p : ℕ) : cechTerm f A p →+ cechTerm f A p :=
+def cechTermAction (θ : Derivation ℤ A A) (p : ℕ) : Root.Cech.cechTerm f A p →+ Root.Cech.cechTerm f A p :=
   DirectSum.map fun S => cechModAction f θ S.val
 
 /-- On the summand indexed by `S`, the operator is the one on that localization. -/
@@ -151,7 +152,7 @@ theorem cechTermAction_mk (θ : Derivation ℤ A A) (p : ℕ) (S : Idx r p) (a :
   rw [cechTermAction_lof, cechModAction_mk]
 
 /-- **The twisted Leibniz rule on a term of the Čech complex.** -/
-theorem cechTermAction_leibniz (θ : Derivation ℤ A A) (p : ℕ) (a : A) (x : cechTerm f A p) :
+theorem cechTermAction_leibniz (θ : Derivation ℤ A A) (p : ℕ) (a : A) (x : Root.Cech.cechTerm f A p) :
     cechTermAction f θ p (a • x) = θ a • x + a • cechTermAction f θ p x := by
   induction x using DirectSum.induction_on with
   | zero => simp [cechTermAction]
@@ -163,7 +164,7 @@ theorem cechTermAction_leibniz (θ : Derivation ℤ A A) (p : ℕ) (a : A) (x : 
   | add x y hx hy => simp only [map_add, smul_add, hx, hy]; abel
 
 /-- **The operators on the terms commute with the Čech differential.** -/
-theorem cechTermAction_comm_d (θ : Derivation ℤ A A) (p : ℕ) (x : cechTerm f A p) :
+theorem cechTermAction_comm_d (θ : Derivation ℤ A A) (p : ℕ) (x : Root.Cech.cechTerm f A p) :
     cechTermAction f θ (p + 1) (cechD f A p x) = cechD f A p (cechTermAction f θ p x) := by
   induction x using DirectSum.induction_on with
   | zero => simp [cechTermAction]
@@ -187,59 +188,59 @@ theorem cechTermAction_comm_d (θ : Derivation ℤ A A) (p : ℕ) (x : cechTerm 
 abelian groups — which is where an additive but not `A`-linear operator lives. -/
 def cechChainAction (θ : Derivation ℤ A A) :
     ((forget₂ (ModuleCat.{u} A) AddCommGrpCat).mapHomologicalComplex (ComplexShape.up ℕ)).obj
-        (cechComplex f A) ⟶
+        (Root.Cech.cechComplex f A) ⟶
       ((forget₂ (ModuleCat.{u} A) AddCommGrpCat).mapHomologicalComplex
-        (ComplexShape.up ℕ)).obj (cechComplex f A) where
+        (ComplexShape.up ℕ)).obj (Root.Cech.cechComplex f A) where
   f p := AddCommGrpCat.ofHom (cechTermAction f θ p)
   comm' p q hpq := by
     change p + 1 = q at hpq
     subst q
     ext x
-    simp only [Functor.mapHomologicalComplex_obj_d, ModuleCat.forget₂_map, cechComplex,
+    simp only [Functor.mapHomologicalComplex_obj_d, ModuleCat.forget₂_map, Root.Cech.cechComplex,
       CochainComplex.of_d]
     change cechD f A p (cechTermAction f θ p x) = cechTermAction f θ (p + 1) (cechD f A p x)
     exact (cechTermAction_comm_d f θ p x).symm
 
 /-- **The induced additive endomorphism of the Čech cycles.** -/
 def cechCyclesAction (θ : Derivation ℤ A A) (i : ℕ) :
-    (cechComplex f A).cycles i →+ (cechComplex f A).cycles i :=
-  ShortComplex.additiveCyclesMap ((cechComplex f A).sc i)
+    (Root.Cech.cechComplex f A).cycles i →+ (Root.Cech.cechComplex f A).cycles i :=
+  CategoryTheory.ShortComplex.additiveCyclesMap ((Root.Cech.cechComplex f A).sc i)
     ((HomologicalComplex.shortComplexFunctor AddCommGrpCat (.up ℕ) i).map (cechChainAction f θ))
 
 /-- **The induced additive endomorphism of the Čech cohomology.** -/
 def cechHomologyAction (θ : Derivation ℤ A A) (i : ℕ) :
-    (cechComplex f A).homology i →+ (cechComplex f A).homology i :=
-  ShortComplex.additiveHomologyMap ((cechComplex f A).sc i)
+    (Root.Cech.cechComplex f A).homology i →+ (Root.Cech.cechComplex f A).homology i :=
+  CategoryTheory.ShortComplex.additiveHomologyMap ((Root.Cech.cechComplex f A).sc i)
     ((HomologicalComplex.shortComplexFunctor AddCommGrpCat (.up ℕ) i).map (cechChainAction f θ))
 
 /-- The operator on cycles is computed by the operator on the term, through the inclusion of
 cycles. -/
-theorem cechCyclesAction_i (θ : Derivation ℤ A A) (i : ℕ) (z : (cechComplex f A).cycles i) :
-    (cechComplex f A).iCycles i (cechCyclesAction f θ i z) =
-      cechTermAction f θ i ((cechComplex f A).iCycles i z) :=
-  ShortComplex.additiveCyclesMap_i _ _ z
+theorem cechCyclesAction_i (θ : Derivation ℤ A A) (i : ℕ) (z : (Root.Cech.cechComplex f A).cycles i) :
+    (Root.Cech.cechComplex f A).iCycles i (cechCyclesAction f θ i z) =
+      cechTermAction f θ i ((Root.Cech.cechComplex f A).iCycles i z) :=
+  CategoryTheory.ShortComplex.additiveCyclesMap_i _ _ z
 
 /-- The operator on cohomology sends the class of a cycle to the class of its image under the
 operator on cycles. -/
-theorem cechHomologyAction_π (θ : Derivation ℤ A A) (i : ℕ) (z : (cechComplex f A).cycles i) :
-    cechHomologyAction f θ i ((cechComplex f A).homologyπ i z) =
-      (cechComplex f A).homologyπ i (cechCyclesAction f θ i z) :=
-  ShortComplex.additiveHomologyMap_π _ _ z
+theorem cechHomologyAction_π (θ : Derivation ℤ A A) (i : ℕ) (z : (Root.Cech.cechComplex f A).cycles i) :
+    cechHomologyAction f θ i ((Root.Cech.cechComplex f A).homologyπ i z) =
+      (Root.Cech.cechComplex f A).homologyπ i (cechCyclesAction f θ i z) :=
+  CategoryTheory.ShortComplex.additiveHomologyMap_π _ _ z
 
 /-- **The twisted Leibniz rule on Čech cohomology.** -/
 theorem cechHomologyAction_leibniz (θ : Derivation ℤ A A) (i : ℕ) (a : A)
-    (x : (cechComplex f A).homology i) :
+    (x : (Root.Cech.cechComplex f A).homology i) :
     cechHomologyAction f θ i (a • x) = θ a • x + a • cechHomologyAction f θ i x :=
-  ShortComplex.additiveHomologyMap_leibniz _ _ θ (cechTermAction f θ i) (fun _ => rfl)
+  CategoryTheory.ShortComplex.additiveHomologyMap_leibniz _ _ θ (cechTermAction f θ i) (fun _ => rfl)
     (cechTermAction_leibniz f θ i) a x
 
 /-- **Naturality on cohomology.** A chain map of Čech complexes commuting with the term operators
 commutes with the operators on cohomology. -/
 theorem cechHomologyAction_naturality {s : ℕ} (g : Fin s → A) (θ : Derivation ℤ A A)
-    (k : cechComplex f A ⟶ cechComplex g A)
-    (hk : ∀ (p : ℕ) (x : cechTerm f A p),
+    (k : Root.Cech.cechComplex f A ⟶ Root.Cech.cechComplex g A)
+    (hk : ∀ (p : ℕ) (x : Root.Cech.cechTerm f A p),
       k.f p (cechTermAction f θ p x) = cechTermAction g θ p (k.f p x))
-    (i : ℕ) (x : (cechComplex f A).homology i) :
+    (i : ℕ) (x : (Root.Cech.cechComplex f A).homology i) :
     cechHomologyAction g θ i (HomologicalComplex.homologyMap k i x) =
       HomologicalComplex.homologyMap k i (cechHomologyAction f θ i x) := by
   have hchain : cechChainAction f θ ≫
@@ -253,7 +254,7 @@ theorem cechHomologyAction_naturality {s : ℕ} (g : Fin s → A) (θ : Derivati
   have hsc := congrArg
     ((HomologicalComplex.shortComplexFunctor AddCommGrpCat (.up ℕ) i).map) hchain
   simp only [Functor.map_comp] at hsc
-  exact ShortComplex.additiveHomologyMap_naturality _ _ _ _
+  exact CategoryTheory.ShortComplex.additiveHomologyMap_naturality _ _ _ _
     ((HomologicalComplex.shortComplexFunctor (ModuleCat A) (.up ℕ) i).map k) hsc x
 
 /-! ### Uniqueness -/
@@ -263,7 +264,7 @@ rule.** The data is an additive endomorphism of each term; the conditions are th
 on fractions and the commutation with the differential. -/
 structure DerivationAction (f : Fin r → A) (θ : Derivation ℤ A A) where
   /-- The additive endomorphism of the degree-`p` term. -/
-  toAddMonoidHom (p : ℕ) : cechTerm f A p →+ cechTerm f A p
+  toAddMonoidHom (p : ℕ) : Root.Cech.cechTerm f A p →+ Root.Cech.cechTerm f A p
   /-- **The quotient rule** on the fraction `a / t` of the summand indexed by `S`. -/
   map_mk (p : ℕ) (S : Idx r p) (a : A) (t : cechSub f S.val) :
     toAddMonoidHom p (DirectSum.lof A _ (fun S : Idx r p => cechMod f A S.val) S
@@ -271,7 +272,7 @@ structure DerivationAction (f : Fin r → A) (θ : Derivation ℤ A A) where
       DirectSum.lof A _ (fun S : Idx r p => cechMod f A S.val) S
         (LocalizedModule.mk ((t : A) * θ a - a * θ (t : A)) (t * t))
   /-- Commutation with the Čech differential. -/
-  comm_d (p : ℕ) (x : cechTerm f A p) :
+  comm_d (p : ℕ) (x : Root.Cech.cechTerm f A p) :
     toAddMonoidHom (p + 1) (cechD f A p x) = cechD f A p (toAddMonoidHom p x)
 
 /-- **The quotient rule determines the operator**: every term is a sum of fractions. -/
@@ -319,7 +320,7 @@ theorem reindexLoc_action (θ : Derivation ℤ A A) (S : Finset (Fin r))
 
 include he in
 /-- **Restriction to a subfamily of the generators commutes with the operators.** -/
-theorem cechTermRestrict_action (θ : Derivation ℤ A A) (p : ℕ) (x : cechTerm g A p) :
+theorem cechTermRestrict_action (θ : Derivation ℤ A A) (p : ℕ) (x : Root.Cech.cechTerm g A p) :
     cechTermRestrict f A g e he p (cechTermAction g θ p x) =
       cechTermAction f θ p (cechTermRestrict f A g e he p x) := by
   refine DirectSum.ext_component A fun S => ?_
@@ -331,3 +332,4 @@ theorem cechTermRestrict_action (θ : Derivation ℤ A A) (p : ℕ) (x : cechTer
 end Cech
 
 end
+end Stacks

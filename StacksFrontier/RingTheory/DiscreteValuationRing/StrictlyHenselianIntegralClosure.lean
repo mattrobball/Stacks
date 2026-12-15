@@ -72,8 +72,8 @@ theorem strictlyHenselianLocalRing_of_isIntegral_of_isDomain
     (A : Type uA) (B : Type uL) [CommRing A] [CommRing B] [StrictlyHenselianLocalRing A]
     [IsDomain B] [Algebra A B] [Algebra.IsIntegral A B] : StrictlyHenselianLocalRing B := by
   obtain ⟨hB, hlocal, hres⟩ :=
-    (algebraMap A B).exists_henselianLocalRing_of_isIntegral_of_isDomain
-      (fun x => Algebra.IsIntegral.isIntegral x)
+    (RingHom.exists_henselianLocalRing_of_isIntegral_of_isDomain (algebraMap A B)
+      (fun x => Algebra.IsIntegral.isIntegral x))
   let : HenselianLocalRing B := hB
   let : IsLocalRing B := hB.toIsLocalRing
   let : IsLocalHom (algebraMap A B) := hlocal
@@ -85,8 +85,8 @@ homomorphism. -/
 theorem isLocalHom_algebraMap_of_isIntegral_of_isDomain
     (A : Type uA) (B : Type uL) [CommRing A] [CommRing B] [StrictlyHenselianLocalRing A]
     [IsDomain B] [Algebra A B] [Algebra.IsIntegral A B] : IsLocalHom (algebraMap A B) :=
-  ((algebraMap A B).exists_henselianLocalRing_of_isIntegral_of_isDomain
-    (fun x => Algebra.IsIntegral.isIntegral x)).choose_spec.choose
+  ((RingHom.exists_henselianLocalRing_of_isIntegral_of_isDomain (algebraMap A B)
+    (fun x => Algebra.IsIntegral.isIntegral x))).choose_spec.choose
 
 /-- The residue field extension of a domain integral over a strictly henselian local ring is
 purely inseparable: it is algebraic over a separably closed field. -/
@@ -100,8 +100,8 @@ theorem isPurelyInseparable_residueField_map_of_isIntegral_of_isDomain
       isLocalHom_algebraMap_of_isIntegral_of_isDomain A B
     (ResidueField.map (algebraMap A B)).IsPurelyInseparable := by
   obtain ⟨hB, hlocal, hres⟩ :=
-    (algebraMap A B).exists_henselianLocalRing_of_isIntegral_of_isDomain
-      (fun x => Algebra.IsIntegral.isIntegral x)
+    (RingHom.exists_henselianLocalRing_of_isIntegral_of_isDomain (algebraMap A B)
+      (fun x => Algebra.IsIntegral.isIntegral x))
   exact (hres inferInstance).2
 
 /-! ### The integral closure in a field extension -/

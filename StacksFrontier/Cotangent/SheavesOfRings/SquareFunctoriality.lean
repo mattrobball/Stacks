@@ -106,13 +106,14 @@ the square being over one site.
 * [Stacks Project, Tag 08SR](https://stacks.math.columbia.edu/tag/08SR)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat
   CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 namespace CategoryTheory
 
@@ -163,7 +164,7 @@ lemma Adjunction.comonadSquareHom_counit (adj : F ⊣ U) (adj' : F' ⊣ U') (i :
   apply (adj.homEquiv (U.obj (K.obj Z)) (K.obj Z)).injective
   rw [adj.homEquiv_unit, adj.homEquiv_unit, Functor.map_comp, ← Category.assoc]
   dsimp only [Functor.id_obj, Functor.comp_obj]
-  rw [adj.unit_comp_map_comonadSquareHom adj' i Z, adj.right_triangle_components]
+  rw [(unit_comp_map_comonadSquareHom adj adj' i Z), adj.right_triangle_components]
   have h3 := i.inv.naturality (adj'.counit.app Z)
   dsimp only [Functor.comp_map, Functor.comp_obj, Functor.id_map, Functor.id_obj] at h3
   simp only [Category.assoc]
@@ -182,8 +183,8 @@ lemma Adjunction.comonadSquareHom_comul (adj : F ⊣ U) (adj' : F' ⊣ U') (i : 
   rw [← Category.assoc, ← Functor.map_comp, Adjunction.homEquiv_naturality_left,
     Adjunction.homEquiv_naturality_right, adj.homEquiv_unit, adj.homEquiv_unit]
   dsimp only [Functor.comp_obj, Functor.id_obj]
-  rw [adj.unit_comp_map_comonadSquareHom adj' i (F'.obj (U'.obj Z)),
-    adj.unit_comp_map_comonadSquareHom adj' i Z]
+  rw [(unit_comp_map_comonadSquareHom adj adj' i (F'.obj (U'.obj Z))),
+    (unit_comp_map_comonadSquareHom adj adj' i Z)]
   have h3 := i.inv.naturality (F'.map (adj'.unit.app (U'.obj Z)))
   have h2 := adj'.unit.naturality (adj'.unit.app (U'.obj Z))
   dsimp only [Functor.comp_map, Functor.comp_obj, Functor.id_map, Functor.id_obj] at h2 h3
@@ -241,7 +242,7 @@ lemma Adjunction.comonadSquareHom_app_eq (adj : F ⊣ U) (adj' : F' ⊣ U')
     (eqv.functor.obj (F'.obj (U'.obj Z)))).injective
   rw [adj.homEquiv_unit, adj.homEquiv_unit, Functor.map_comp, ← Category.assoc]
   dsimp only [Functor.id_obj, Functor.comp_obj]
-  rw [adj.unit_comp_map_comonadSquareHom adj' i Z,
+  rw [(unit_comp_map_comonadSquareHom adj adj' i Z),
     ← unit_conjugateEquiv_symm (adj'.comp eqv.toAdjunction) adj
       (Adjunction.squareRightAdjointIso eqv i).hom (U.obj (eqv.functor.obj Z)),
     Adjunction.unit_comp_squareRightAdjointIso eqv adj' i]
@@ -269,10 +270,10 @@ variable {D : Type u₁} [Category.{v₁} D] {E : Type u₂} [Category.{v₂} E]
 
 /-- A comparison `K ⋙ G ⟶ G' ⋙ K` of commuting endofunctors, iterated `n` times. -/
 def Functor.iterateCompHom (e : K ⋙ G ⟶ G' ⋙ K) :
-    (n : ℕ) → (K ⋙ G.iterate n ⟶ G'.iterate n ⋙ K)
+    (n : ℕ) → (K ⋙ (iterate G n) ⟶ (iterate G' n) ⋙ K)
   | 0 => 𝟙 K
   | n + 1 => Functor.whiskerRight (Functor.iterateCompHom e n) G ≫
-      Functor.whiskerLeft (G'.iterate n) e
+      Functor.whiskerLeft ((iterate G' n)) e
 
 /-- The components of the iterated comparison in degree zero. -/
 lemma Functor.iterateCompHom_zero_app (e : K ⋙ G ⟶ G' ⋙ K) (Z : E) :
@@ -281,7 +282,7 @@ lemma Functor.iterateCompHom_zero_app (e : K ⋙ G ⟶ G' ⋙ K) (Z : E) :
 /-- The recursion satisfied by the components of the iterated comparison. -/
 lemma Functor.iterateCompHom_succ_app (e : K ⋙ G ⟶ G' ⋙ K) (n : ℕ) (Z : E) :
     (Functor.iterateCompHom e (n + 1)).app Z =
-      G.map ((Functor.iterateCompHom e n).app Z) ≫ e.app ((G'.iterate n).obj Z) := rfl
+      G.map ((Functor.iterateCompHom e n).app Z) ≫ e.app (((iterate G' n)).obj Z) := rfl
 
 /-- Each component of the iterated comparison is an isomorphism when every component of `e` is. -/
 instance Functor.isIso_iterateCompHom_app (e : K ⋙ G ⟶ G' ⋙ K) [∀ Z, IsIso (e.app Z)]
@@ -337,7 +338,7 @@ lemma Functor.iterateCompHom_godementDegeneracy (e : K ⋙ G ⟶ G' ⋙ K) (δ :
         ← Category.assoc, ← hn]
       simp only [Category.assoc]
       exact congrArg (fun k => G.map ((Functor.iterateCompHom e (n + 1)).app Z) ≫ k)
-        (hδ ((G'.iterate (n + 1)).obj Z))
+        (hδ (((iterate G' (n + 1))).obj Z))
     · simp only [Godement.Prep.degeneracy_succ, Functor.whiskerRight_app]
       have hn := e.naturality ((Godement.degeneracy δ' n j).app Z)
       dsimp only [Functor.comp_map, Functor.comp_obj, Functor.id_obj] at hn
@@ -348,8 +349,8 @@ lemma Functor.iterateCompHom_godementDegeneracy (e : K ⋙ G ⟶ G' ⋙ K) (δ :
 /-- The iterated comparison, read at an object of the source presented through a morphism
 `u : X ⟶ K.obj Z`. -/
 def Functor.iterateCompHomObj (e : K ⋙ G ⟶ G' ⋙ K) (n : ℕ) {X : D} {Z : E} (u : X ⟶ K.obj Z) :
-    (G.iterate n).obj X ⟶ K.obj ((G'.iterate n).obj Z) :=
-  (G.iterate n).map u ≫ (Functor.iterateCompHom e n).app Z
+    ((iterate G n)).obj X ⟶ K.obj (((iterate G' n)).obj Z) :=
+  ((iterate G n)).map u ≫ (Functor.iterateCompHom e n).app Z
 
 /-- The transported iterated comparison is an isomorphism when `u` and every component of `e`
 are. -/
@@ -362,7 +363,7 @@ instance Functor.isIso_iterateCompHomObj (e : K ⋙ G ⟶ G' ⋙ K) [∀ Z, IsIs
 /-- A natural transformation between iterates of `G` and `G'` compatible with the iterated
 comparison is still compatible after transporting along `u`. -/
 private lemma iterateCompHomObj_of_comp_eq (e : K ⋙ G ⟶ G' ⋙ K) {p q : ℕ}
-    (τ : G.iterate p ⟶ G.iterate q) (τ' : G'.iterate p ⟶ G'.iterate q) {X : D} {Z : E}
+    (τ : (Functor.iterate G p) ⟶ (Functor.iterate G q)) (τ' : (Functor.iterate G' p) ⟶ (Functor.iterate G' q)) {X : D} {Z : E}
     (h : τ.app (K.obj Z) ≫ (Functor.iterateCompHom e q).app Z =
       (Functor.iterateCompHom e p).app Z ≫ K.map (τ'.app Z))
     (u : X ⟶ K.obj Z) :
@@ -437,7 +438,7 @@ augmentation to the counit presentation of the other. -/
 lemma Functor.transportObjHom_comp_counit (e : K ⋙ G ⟶ G' ⋙ K) (ε : G ⟶ 𝟭 D) (ε' : G' ⟶ 𝟭 E)
     (hε : ∀ Z, e.app Z ≫ K.map (ε'.app Z) = ε.app (K.obj Z))
     {X₁ : D} {Y₁ : E} {X : D} {Z : E} (u : X ⟶ K.obj Z)
-    (p : X₁ = (G.iterate 1).obj X) (q : Y₁ = (G'.iterate 1).obj Z)
+    (p : X₁ = ((iterate G 1)).obj X) (q : Y₁ = ((iterate G' 1)).obj Z)
     {m : X₁ ⟶ X} {k : Y₁ ⟶ Z}
     (hm : m = eqToHom p ≫ ε.app X) (hk : k = eqToHom q ≫ ε'.app Z) :
     Functor.transportObjHom K p q (Functor.iterateCompHomObj e 1 u) ≫ K.map k = m ≫ u := by
@@ -495,6 +496,7 @@ end Simplicial
 end CategoryTheory
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -1146,7 +1148,7 @@ lemma isIso_squareCotangentTermMap (sq : ResolutionSquareMap.{u, v, w} J f f' a 
       simp only [Category.assoc]
       rw [← Category.assoc (squareRestrictUnit.{u, v, w} J b
           ((cotangentSimplicialModule.{u, v, w} J f).object.obj n)).hom,
-        Iso.hom_inv_id, Category.id_comp, ← Functor.map_comp, L2, Functor.map_id]⟩
+        Iso.hom_inv_id, Category.id_comp, ← Functor.map_comp, L2, CategoryTheory.Functor.map_id]⟩
   have hrφ : r = squareCotangentTermMap sq n := by
     rw [← Category.id_comp r, ← L1, Category.assoc, hr, Category.comp_id]
   exact ⟨⟨squareCotangentTermMapInv sq h n, L1, hrφ ▸ hr⟩⟩
@@ -1217,3 +1219,5 @@ noncomputable def squareCotangentComplexIso (hsq : f ≫ b = a ≫ f') [IsIso a]
 end Modules
 
 end CategoryTheory.Sheaf
+end
+end Stacks

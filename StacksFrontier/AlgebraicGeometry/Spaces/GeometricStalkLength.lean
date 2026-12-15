@@ -68,15 +68,17 @@ two such fundamental cycles, cannot yet be stated.
 * [Stacks Project, Tag 02M1](https://stacks.math.columbia.edu/tag/02M1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing TensorProduct
+open _root_.CategoryTheory _root_.IsLocalRing _root_.TensorProduct
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 include hX
@@ -105,3 +107,4 @@ theorem length_etaleLocalRing_eq_length_chartLocalRing {x : GeometricPoint B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

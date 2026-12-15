@@ -60,6 +60,7 @@ is why it reads as a universe or metavariable problem and is neither.
 * [Stacks Project, Tag 0D72](https://stacks.math.columbia.edu/tag/0D72)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteColimits
 attribute [local instance]
@@ -67,7 +68,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 open Stacks.Sheaves.RingedToposModules
 
@@ -121,3 +122,4 @@ theorem derivedModuleSumFormula_eq (n m : SimplexCategory)
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

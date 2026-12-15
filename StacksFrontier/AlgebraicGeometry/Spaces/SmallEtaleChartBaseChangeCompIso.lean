@@ -56,17 +56,19 @@ content.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Comp
 
@@ -233,12 +235,12 @@ instance isContinuous_smallBaseChange_comp :
 
 /-- Pulling a regular function back along two morphisms of schemes in turn is pulling it back
 along the composite, read at the sheaf of not necessarily commutative rings. -/
-theorem forget_two_gamma_map_comp_apply {P Q R : Scheme.{u}} (f₁ : P ⟶ Q) (f₂ : Q ⟶ R)
-    (t : (forget₂ CommRingCat.{u} RingCat.{u}).obj (Scheme.Γ.obj (op R))) :
-    (forget₂ CommRingCat.{u} RingCat.{u}).map (Scheme.Γ.map f₁.op)
-        ((forget₂ CommRingCat.{u} RingCat.{u}).map (Scheme.Γ.map f₂.op) t) =
-      (forget₂ CommRingCat.{u} RingCat.{u}).map (Scheme.Γ.map (f₁ ≫ f₂).op) t := by
-  rw [op_comp, Scheme.Γ.map_comp, Functor.map_comp]
+theorem forget_two_gamma_map_comp_apply {P Q R : AlgebraicGeometry.Scheme.{u}} (f₁ : P ⟶ Q) (f₂ : Q ⟶ R)
+    (t : (forget₂ CommRingCat.{u} RingCat.{u}).obj (AlgebraicGeometry.Scheme.Γ.obj (op R))) :
+    (forget₂ CommRingCat.{u} RingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map f₁.op)
+        ((forget₂ CommRingCat.{u} RingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map f₂.op) t) =
+      (forget₂ CommRingCat.{u} RingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map (f₁ ≫ f₂).op) t := by
+  rw [op_comp, AlgebraicGeometry.Scheme.Γ.map_comp, Functor.map_comp]
   rfl
 
 /-- **The triangle of cartesian projections, on underlying schemes.**  The comparison of the
@@ -285,7 +287,7 @@ theorem smallBaseChangeSharp_comparisonComp :
   refine Eq.trans (forget_two_gamma_map_comp_apply _
     ((BigFppfOver.toScheme B S hS).map (hrepg.snd V.unop.obj.hom)) r) ?_
   refine congrArg (fun q => (forget₂ CommRingCat.{u} RingCat.{u}).map
-    (Scheme.Γ.map (Quiver.Hom.op q)) r) ?_
+    (AlgebraicGeometry.Scheme.Γ.map (Quiver.Hom.op q)) r) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   exact toScheme_map_chartBaseChangeCompComparison_comp_snd B S hS h g hreph hrepg hrephg V.unop
 
@@ -294,3 +296,4 @@ end Comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -157,14 +157,14 @@ theorem coeffHom_comp_coeffInvHom : (coeffHom k).comp (coeffInvHom k) = GradedRi
 /-- `Proj Γ(Spec k, ⊤)[T₀, T₁] ≅ Proj k[T₀, T₁]`, by change of coefficients. -/
 def coeffProjIso :
     AlgebraicGeometry.Proj (polyGrading ↥(siteRing (Spec (CommRingCat.of k)) (op ⊤)) 1) ≅
-      projectiveLineProj k :=
+      AlgebraicGeometry.projectiveLineProj k :=
   haveI : IsIso (Proj.map (coeffHom k) (irrelevant_le_map_coeffGradedHom k 1 _)) :=
-    Proj.isIso_map _ (irrelevant_le_map_coeffGradedHom _ 1 _) (coeffInvHom_comp_coeffHom k)
+    AlgebraicGeometry.Proj.isIso_map _ (irrelevant_le_map_coeffGradedHom _ 1 _) (coeffInvHom_comp_coeffHom k)
       (coeffHom_comp_coeffInvHom k)
   asIso (Proj.map (coeffHom k) (irrelevant_le_map_coeffGradedHom k 1 _))
 
 /-- **The projective bundle of `𝒪²` on `Spec k` is the projective line** `Proj k[T₀, T₁]`. -/
-def bundleIsoProjectiveLine : Stacks.Chow.bundle (freeRankTwo k) ≅ projectiveLineProj k :=
+def bundleIsoProjectiveLine : Stacks.Chow.bundle (freeRankTwo k) ≅ AlgebraicGeometry.projectiveLineProj k :=
   (asIso (topChart k)).symm ≪≫ chartIsoProjPoly (X := Spec (CommRingCat.of k)) 1 ⊤ ≪≫
     coeffProjIso k
 
@@ -219,32 +219,32 @@ theorem bundleIsoProjectiveLine_hom_projToSpecCoeff :
     ((Category.assoc _ _ _).trans ((congrArg (fun φ => projInclusionToOpen _ ⊤
       (isAffineOpen_top (Spec (CommRingCat.of k))) ≫ φ) (top_ι_eq k).symm).trans h3.symm)))
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj in
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj in
 /-- The twists correspond across the change of coefficients. -/
 theorem nonempty_pullback_coeffProjIso_hom_twistingSheaf (m : ℤ) :
     Nonempty ((Scheme.Modules.pullback (coeffProjIso k).hom).obj
-        (twistingSheafModule (polyGrading k 1) m) ≅
-      twistingSheafModule (polyGrading ↥(siteRing (Spec (CommRingCat.of k)) (op ⊤)) 1) m) :=
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k 1) m) ≅
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading ↥(siteRing (Spec (CommRingCat.of k)) (op ⊤)) 1) m) :=
   Stacks.ProjectiveSpace.nonempty_pullbackTwist_projMap _ _ (coeffHom k)
     (irrelevant_le_map_coeffGradedHom k 1 _)
     (MvPolynomial.map_surjective _ (coeffEquiv k).surjective)
     (MvPolynomial.adjoin_homogeneousSubmodule_one_eq_top (Fin (1 + 1)) k) m
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj in
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj in
 /-- The twist of the bundle restricts to `𝒪(1)` on the chart over `⊤`. -/
 def topChartTwistIso :
     (Scheme.Modules.pullback (topChart k)).obj (Stacks.Chow.bundleTwist (freeRankTwo k)) ≅
-      twistingSheaf ((freeSymGradedAlgebra (X := Spec (CommRingCat.of k))
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ((freeSymGradedAlgebra (X := Spec (CommRingCat.of k))
         (coordIndex.{u} 1)).grading ⊤) 1 :=
   Stacks.AlgebraicGeometry.RelativeProjTwistChartBridge.chartPieceIso
     (projectiveBundleTwistData (freeRankTwo k) (Stacks.Chow.bundlePieces (freeRankTwo k))) ⊤
     (isAffineOpen_top (Spec (CommRingCat.of k))) 1
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj in
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj in
 /-- **`𝒪(1)` on `ℙ¹_k` pulls back to the twist `𝒪_{𝐏(𝒪²)}(1)` of the bundle.** -/
 theorem nonempty_pullback_bundleIsoProjectiveLine_twistingSheaf :
     Nonempty ((Scheme.Modules.pullback (bundleIsoProjectiveLine k).hom).obj
-        (twistingSheafModule (polyGrading k 1) 1) ≅ Stacks.Chow.bundleTwist (freeRankTwo k)) := by
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k 1) 1) ≅ Stacks.Chow.bundleTwist (freeRankTwo k)) := by
   obtain ⟨β⟩ := nonempty_pullback_coeffProjIso_hom_twistingSheaf k 1
   obtain ⟨γ⟩ := nonempty_pullback_chartIsoProjPoly_hom_twistingSheaf
     (X := Spec (CommRingCat.of k)) 1 ⊤ 1
@@ -420,12 +420,12 @@ theorem picardClassOf_divisorSheaf_congr {X : Scheme.{u}} {D D' : X.IdealSheafDa
 
 section Geometry
 
-open ProjectiveLine AlgebraicGeometry.ProjectiveSpectrum.Proj Stacks.ProjChartBasicOpen
+open ProjectiveLine _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj Stacks.ProjChartBasicOpen
 
 /-! ### The closed point of `ℙ¹_k` cut out by the minimal polynomial -/
 
 /-- The standard chart `D₊(Tᵢ)` of `ℙ¹_k` as an affine open. -/
-abbrev chart (i : Fin 2) : (projectiveLineProj k).affineOpens :=
+abbrev chart (i : Fin 2) : (AlgebraicGeometry.projectiveLineProj k).affineOpens :=
   ⟨Proj.basicOpen (ProjectiveLine.grading k) (MvPolynomial.X i),
     Proj.isAffineOpen_basicOpen _ _ (X_mem_one k 1 i) one_pos⟩
 
@@ -439,30 +439,30 @@ abbrev minpolyForm : ProjectiveLine.grading k (deg pb • 1) :=
   ⟨(minpoly k pb.gen).homogenize (deg pb), homogenize_mem_grading _ _⟩
 
 /-- The twist `𝒪(deg pb)` of `ℙ¹_k`. -/
-abbrev degreeTwist : (projectiveLineProj k).Modules :=
-  twistingSheafModule (ProjectiveLine.grading k) ((deg pb • 1 : ℕ) : ℤ)
+abbrev degreeTwist : (AlgebraicGeometry.projectiveLineProj k).Modules :=
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (ProjectiveLine.grading k) ((deg pb • 1 : ℕ) : ℤ)
 
 /-- The section of `𝒪(deg pb)` attached to the homogenized minimal polynomial. -/
 abbrev minpolySection : Γ(degreeTwist pb, ⊤) :=
-  degreeSection (ProjectiveLine.grading k) (deg pb • 1) (minpolyForm pb)
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (ProjectiveLine.grading k) (deg pb • 1) (minpolyForm pb)
 
 /-- **The closed point of `ℙ¹_k` cut out by the homogenized minimal polynomial**, as the zero
 scheme of the corresponding section of `𝒪(deg pb)`. -/
-abbrev pointScheme : (projectiveLineProj k).IdealSheafData :=
-  AlgebraicGeometry.zeroScheme (projectiveLineProj k) (degreeTwist pb) (minpolySection pb)
+abbrev pointScheme : (AlgebraicGeometry.projectiveLineProj k).IdealSheafData :=
+  AlgebraicGeometry.zeroScheme (AlgebraicGeometry.projectiveLineProj k) (degreeTwist pb) (minpolySection pb)
 
 /-- The homogenized minimal polynomial vanishes at every point of the support of its zero scheme,
 read on a standard chart. -/
 theorem notMem_basicOpen_minpolyForm_of_mem_support (i : Fin 2)
-    {x : projectiveLineProj k} (hx : x ∈ (pointScheme pb).support)
+    {x : AlgebraicGeometry.projectiveLineProj k} (hx : x ∈ (pointScheme pb).support)
     (hi : x ∈ Proj.basicOpen (ProjectiveLine.grading k) (MvPolynomial.X i)) :
     x ∉ Proj.basicOpen (ProjectiveLine.grading k)
       ((minpolyForm pb : MvPolynomial (Fin 2) k)) := by
   intro hG
   have h := (Scheme.IdealSheafData.mem_support_iff_of_mem (U := chart k i) hi).1 hx
-  rw [zeroScheme_degreeSection_ideal_basicOpen _ (X_mem_one k 1 i) one_pos (deg pb)
+  rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.zeroScheme_degreeSection_ideal_basicOpen _ (X_mem_one k 1 i) one_pos (deg pb)
     (minpolyForm pb), Scheme.zeroLocus_span, Scheme.zeroLocus_singleton] at h
-  have h' : x ∉ (projectiveLineProj k).basicOpen ((Proj.awayToSection _ _).hom
+  have h' : x ∉ (AlgebraicGeometry.projectiveLineProj k).basicOpen ((Proj.awayToSection _ _).hom
       (HomogeneousLocalization.Away.mk _ (X_mem_one k 1 i) (deg pb) _
         (minpolyForm pb).property)) := h
   rw [basicOpen_awayToSection_mk _ _ one_pos] at h'
@@ -470,7 +470,7 @@ theorem notMem_basicOpen_minpolyForm_of_mem_support (i : Fin 2)
 
 /-- **The closed point lies in the chart `D₊(T₁)`**: the minimal polynomial is monic, so its
 homogenization is `T₀ⁿ` modulo `T₁`. -/
-theorem mem_basicOpen_X_one_of_mem_support {x : projectiveLineProj k}
+theorem mem_basicOpen_X_one_of_mem_support {x : AlgebraicGeometry.projectiveLineProj k}
     (hx : x ∈ (pointScheme pb).support) :
     x ∈ Proj.basicOpen (ProjectiveLine.grading k) (MvPolynomial.X 1) := by
   by_contra h1
@@ -523,12 +523,12 @@ instance isIso_subschemeCover_f_chart_one :
 variable (k) in
 /-- The ring of functions on the chart `D₊(T₁)` is the chart ring. -/
 def chartSectionsEquiv : HomogeneousLocalization.Away (ProjectiveLine.grading k)
-    (MvPolynomial.X 1) ≃+* Γ(projectiveLineProj k, (chart k 1).val) :=
+    (MvPolynomial.X 1) ≃+* Γ(AlgebraicGeometry.projectiveLineProj k, (chart k 1).val) :=
   (Proj.basicOpenIsoAway (ProjectiveLine.grading k) (MvPolynomial.X 1) (X_mem_one k 1 1)
     one_pos).commRingCatIsoToRingEquiv
 
 /-- Evaluation at the closed point on the functions on `D₊(T₁)`. -/
-def sectionsEval : Γ(projectiveLineProj k, (chart k 1).val) →+* K :=
+def sectionsEval : Γ(AlgebraicGeometry.projectiveLineProj k, (chart k 1).val) →+* K :=
   (chartEval pb).comp (chartSectionsEquiv k).symm.toRingHom
 
 /-- Evaluation at the closed point is surjective. -/
@@ -538,7 +538,7 @@ theorem sectionsEval_surjective : Function.Surjective (sectionsEval pb) :=
 /-- The kernel of evaluation at the closed point is the ideal of the closed subscheme. -/
 theorem ker_sectionsEval :
     RingHom.ker (sectionsEval pb) = (pointScheme pb).ideal (chart k 1) := by
-  rw [zeroScheme_degreeSection_ideal_basicOpen _ (X_mem_one k 1 1) one_pos (deg pb)
+  rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.zeroScheme_degreeSection_ideal_basicOpen _ (X_mem_one k 1 1) one_pos (deg pb)
     (minpolyForm pb)]
   calc RingHom.ker (sectionsEval pb)
       = (RingHom.ker (chartEval pb)).comap (chartSectionsEquiv k).symm :=
@@ -548,12 +548,12 @@ theorem ker_sectionsEval :
 
 /-- The ring of functions of the closed point is `K`. -/
 def quotEquiv :
-    Γ(projectiveLineProj k, (chart k 1).val) ⧸ (pointScheme pb).ideal (chart k 1) ≃+* K :=
+    Γ(AlgebraicGeometry.projectiveLineProj k, (chart k 1).val) ⧸ (pointScheme pb).ideal (chart k 1) ≃+* K :=
   (Ideal.quotEquivOfEq (ker_sectionsEval pb).symm).trans
     (RingHom.quotientKerEquivOfSurjective (sectionsEval_surjective pb))
 
 /-- `quotEquiv` is evaluation at the closed point. -/
-theorem quotEquiv_mk (y : Γ(projectiveLineProj k, (chart k 1).val)) :
+theorem quotEquiv_mk (y : Γ(AlgebraicGeometry.projectiveLineProj k, (chart k 1).val)) :
     quotEquiv pb (Ideal.Quotient.mk _ y) = sectionsEval pb y := rfl
 
 /-- **The closed point is `Spec K`.** -/
@@ -620,9 +620,9 @@ abbrev minpolySections : (degreeTwist pb).sections :=
 
 /-- The closed point is the zero scheme of the section, read as a section of the module sheaf. -/
 theorem pointScheme_eq : pointScheme pb =
-    AlgebraicGeometry.zeroScheme (projectiveLineProj k) (degreeTwist pb)
+    AlgebraicGeometry.zeroScheme (AlgebraicGeometry.projectiveLineProj k) (degreeTwist pb)
       ((minpolySections pb).eval (op ⊤)) :=
-  congrArg (AlgebraicGeometry.zeroScheme (projectiveLineProj k) (degreeTwist pb))
+  congrArg (AlgebraicGeometry.zeroScheme (AlgebraicGeometry.projectiveLineProj k) (degreeTwist pb))
     (Stacks.SheafOfModules.sectionsOfTopOfRingSheaf_eval_top (degreeTwist pb)
       (minpolySection pb)).symm
 
@@ -641,7 +641,7 @@ end Geometry
 
 section Bundle
 
-open ProjectiveLine AlgebraicGeometry.ProjectiveSpectrum.Proj
+open ProjectiveLine _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 variable {k} {K : Type u} [Field K] [Algebra k K] (pb : PowerBasis k K)
 
@@ -649,20 +649,20 @@ variable (k) in
 /-- **`𝒪(m)` on `ℙ¹_k` pulls back to `m` times the twist of the bundle** in `Pic(𝐏(𝒪²))`. -/
 theorem picardClassOf_pullback_twistingSheaf (m : ℤ) :
     picardClassOf _ ((Scheme.Modules.pullback (bundleIsoProjectiveLine k).hom).obj
-        (twistingSheafModule (ProjectiveLine.grading k) m))
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (ProjectiveLine.grading k) m))
         (isInvertible_pullback_obj _ _ inferInstance) =
       m • picardClassOf _ (Stacks.Chow.bundleTwist (freeRankTwo k))
         (Stacks.Chow.isInvertible_bundleTwist (freeRankTwo k)) := by
   rw [picardClassOf_pullback_eq_schemePullbackClass _ _ inferInstance
-    (isInvertible_twistingSheaf_projectiveLineProj k m)]
+    (AlgebraicGeometry.isInvertible_twistingSheaf_projectiveLineProj k m)]
   change Stacks.Picard.schemePullbackClassHom (bundleIsoProjectiveLine k).hom
-    (twistingSheafPicardClass k m) = _
-  rw [twistingSheafPicardClass_eq_zsmul, map_zsmul, Stacks.Picard.schemePullbackClassHom,
+    (AlgebraicGeometry.twistingSheafPicardClass k m) = _
+  rw [AlgebraicGeometry.twistingSheafPicardClass_eq_zsmul, map_zsmul, Stacks.Picard.schemePullbackClassHom,
     Stacks.Picard.pullbackClassHom_apply]
   congr 1
   obtain ⟨β⟩ := nonempty_pullback_bundleIsoProjectiveLine_twistingSheaf k
   refine (picardClassOf_pullback_eq_schemePullbackClass _ _ inferInstance
-    (isInvertible_twistingSheaf_projectiveLineProj k 1)).symm.trans ?_
+    (AlgebraicGeometry.isInvertible_twistingSheaf_projectiveLineProj k 1)).symm.trans ?_
   exact picardClassOf_eq_of_iso _ _ _ _ _ β
 
 /-- The divisor on `𝐏(𝒪²)` corresponding to the closed point `pointScheme pb` of `ℙ¹_k`. -/
@@ -690,7 +690,7 @@ theorem bundleDivisorIso_hom_comp :
 theorem bundleDivisor_eq : bundleDivisor pb =
     AlgebraicGeometry.zeroScheme (Stacks.Chow.bundle (freeRankTwo k))
       ((Scheme.Modules.pullback (bundleIsoProjectiveLine k).hom).obj (degreeTwist pb))
-      ((Stacks.SheafOfModules.sectionsOfTopOfRingSheaf _ (pullbackGlobalSections
+      ((Stacks.SheafOfModules.sectionsOfTopOfRingSheaf _ (AlgebraicGeometry.pullbackGlobalSections
         (bundleIsoProjectiveLine k).hom (degreeTwist pb) (minpolySection pb))).eval (op ⊤)) :=
   (Stacks.Divisors.zeroScheme_pullback _ _ _).symm.trans
     (congrArg (AlgebraicGeometry.zeroScheme _ _)
@@ -705,7 +705,7 @@ theorem picardClassOf_divisorSheaf_bundleDivisor :
   have hD' : Stacks.Divisors.IsEffectiveCartierDivisor (AlgebraicGeometry.zeroScheme
       (Stacks.Chow.bundle (freeRankTwo k))
       ((Scheme.Modules.pullback (bundleIsoProjectiveLine k).hom).obj (degreeTwist pb))
-      ((Stacks.SheafOfModules.sectionsOfTopOfRingSheaf _ (pullbackGlobalSections
+      ((Stacks.SheafOfModules.sectionsOfTopOfRingSheaf _ (AlgebraicGeometry.pullbackGlobalSections
         (bundleIsoProjectiveLine k).hom (degreeTwist pb) (minpolySection pb))).eval (op ⊤))) :=
     (bundleDivisor_eq pb) ▸ isEffectiveCartierDivisor_bundleDivisor pb
   refine (@picardClassOf_divisorSheaf_congr _ _ _ (bundleDivisor_eq pb) _ hD').trans ?_

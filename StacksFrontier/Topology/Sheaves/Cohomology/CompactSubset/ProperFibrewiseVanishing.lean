@@ -59,12 +59,12 @@ noncomputable section
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 variable {X : TopCat.{s}}
-  [HasExt.{max s t} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
-  [EnoughInjectives (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
-  (G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t}) (Z : Set X)
-  [HasExt.{max s t} (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
+  [HasExt.{max s t} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
+  [EnoughInjectives (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
+  (G : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t}) (Z : Set X)
+  [HasExt.{max s t} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
   [EnoughInjectives
-    (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
+    (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
 
 section Subset
 
@@ -82,7 +82,7 @@ theorem isZero_colimit_openNeighborhoodCohomology_of_isZero_restriction (p : ℕ
     (ξ : ToType ((openNeighborhoodCohomologyUnivLE.{t} Z G p).obj U)) :
     colimit.ι (openNeighborhoodCohomologyUnivLE.{t} Z G p) U ξ = 0 := by
   let _hdc := HasDerivedCategory.standard
-    (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})
+    (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})
   let _hdc' := HasDerivedCategory.standard AddCommGrpCat.{max s t}
   have _hiso := isIso_cohomologyOfClosedMapUnivLE.{_, _, t} Z hZ hSep G p
   refine (ConcreteCategory.bijective_of_isIso (cohomologyOfClosedMapUnivLE.{t} Z G p)).1 ?_
@@ -114,21 +114,21 @@ theorem exists_openNhds_map_eq_zero_of_isZero_restriction (p : ℕ)
     (fun m : U₁.unop.obj ⟶ U₀ ↦ (restrictionCohomologyPresheaf.{t} X G p).map m.op ξ)
     (Subsingleton.elim _ _)
 
-omit [HasExt.{max s t} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
-  [EnoughInjectives (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})] in
+omit [HasExt.{max s t} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
+  [EnoughInjectives (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})] in
 include hZ hSep in
 /-- **The higher cohomology of a soft restriction to a quasi-compact subset with separated points
 vanishes.** -/
 theorem isZero_restrictionCohomologyPresheaf_of_isSoft
     [HasInjectiveResolutions
-      (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
     (hsoft : IsSoft ((restrictionFunctorUnivLE.{max s t} X Z).obj G)) (p : ℕ) (hp : 0 < p) :
     IsZero ((restrictionCohomologyPresheaf.{t} (TopCat.of Z)
       ((restrictionFunctorUnivLE.{max s t} X Z).obj G) p).obj (op ⊤)) := by
   have _hcs : CompactSpace Z := isCompact_iff_compactSpace.mp hZ
   have _ht2 : T2Space Z := t2Space_coe_of_pairwiseSeparated hSep
   let _hdc := HasDerivedCategory.standard
-    (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})
+    (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})
   let _hdc' := HasDerivedCategory.standard AddCommGrpCat.{max s t}
   exact isZero_cohomologyPresheaf_restriction_of_rightAcyclic.{_, _, t} G
     (rightAcyclic_sections_of_isSoft_univLE.{_, _, max s t} _ hsoft) p hp
@@ -164,13 +164,13 @@ theorem equalizerSieve_mem_of_isSoft_fiber
         (F := (Opens.map π).op ⋙ restrictionCohomologyPresheaf.{t} X G p) (X := op V) ξ 0 ∈
       Opens.grothendieckTopology W V := by
   intro w hwV
-  let _hext : HasExt.{max s t} (Sheaf (Opens.grothendieckTopology
+  let _hext : HasExt.{max s t} (CategoryTheory.Sheaf (Opens.grothendieckTopology
       (TopCat.of ((π.hom : X → W) ⁻¹' ({w} : Set W)))) AddCommGrpCat.{max s t}) :=
     hasExt_sheafOpens.{max s t} _
-  let _hei : EnoughInjectives (Sheaf (Opens.grothendieckTopology
+  let _hei : EnoughInjectives (CategoryTheory.Sheaf (Opens.grothendieckTopology
       (TopCat.of ((π.hom : X → W) ⁻¹' ({w} : Set W)))) AddCommGrpCat.{max s t}) :=
     enoughInjectives_sheafOpens.{max s t} _
-  let _hir : HasInjectiveResolutions (Sheaf (Opens.grothendieckTopology
+  let _hir : HasInjectiveResolutions (CategoryTheory.Sheaf (Opens.grothendieckTopology
       (TopCat.of ((π.hom : X → W) ⁻¹' ({w} : Set W)))) AddCommGrpCat.{max s t}) :=
     hasInjectiveResolutions_sheafOpens.{max s t} _
   have hSep := exists_disjoint_open_of_isSeparatedMap_fibre hsep w

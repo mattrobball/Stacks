@@ -60,9 +60,10 @@ bounded-above complex of projectives.
 * [Stacks Project, Tag 0DYR](https://stacks.math.columbia.edu/tag/0DYR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CochainComplex.ExtendScalars CochainComplex.DerivedExtensionScalars
   CochainComplex.DerivedTensor
 open StacksDraft.TorAmplitude
@@ -122,7 +123,7 @@ noncomputable def kernelComplexResolutionBaseChange
 /-- The comparison `β(Q T) ⟶ J/J²` attached to a resolution `q : T ⟶ I/I²` by a K-flat
 complex: the K-flat comparison for derived base change followed by the base change of `q`. -/
 noncomputable def kernelObjectResolutionBaseChange
-    (T : CochainComplex (ModuleCat.{u} R) ℤ) (hT : T.KFlat)
+    (T : CochainComplex (ModuleCat.{u} R) ℤ) (hT : (Stacks.CochainComplex.KFlat T))
     (q : T ⟶ kernelComplex fR hfR) :
     (derivedExtensionScalarsGeneral.{u, u, u} b).functor.obj (DerivedCategory.Q.obj T) ⟶
       squareZeroKernelObject fS hfS :=
@@ -132,7 +133,7 @@ noncomputable def kernelObjectResolutionBaseChange
 /-- The comparison `β(I/I²) ⟶ J/J²` of the two kernel objects in `D(S)`, computed through a
 K-flat resolution `q : T ⟶ I/I²`. -/
 noncomputable def kernelObjectBaseChange
-    (T : CochainComplex (ModuleCat.{u} R) ℤ) (hT : T.KFlat)
+    (T : CochainComplex (ModuleCat.{u} R) ℤ) (hT : (Stacks.CochainComplex.KFlat T))
     (q : T ⟶ kernelComplex fR hfR) (hq : IsIso (DerivedCategory.Q.map q)) :
     (derivedExtensionScalarsGeneral.{u, u, u} b).functor.obj (squareZeroKernelObject fR hfR) ⟶
       squareZeroKernelObject fS hfS :=
@@ -154,7 +155,7 @@ private lemma derivedExtensionScalars_comparison_naturality (b : R →+* S)
   (derivedExtensionScalarsGeneral.{u, u, u} b).comparison.naturality h
 
 private lemma kFlatComparisonIso_hom_eq (b : R →+* S)
-    (X : CochainComplex (ModuleCat.{u} R) ℤ) (hX : X.KFlat) :
+    (X : CochainComplex (ModuleCat.{u} R) ℤ) (hX : (Stacks.CochainComplex.KFlat X)) :
     (kFlatComparisonIso b X hX).hom =
       (derivedExtensionScalarsGeneral.{u, u, u} b).comparison.app X := rfl
 
@@ -163,8 +164,8 @@ K-flat resolution `q : T ⟶ I/I²`: the monoidality of derived base change on t
 representatives `P` and `T`, with the first factor carried to its base change by the K-flat
 comparison and the second by the comparison of kernel objects. -/
 noncomputable def tensorComparisonBaseChangeMap
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
-    (T : CochainComplex (ModuleCat.{u} R) ℤ) (hT : T.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
+    (T : CochainComplex (ModuleCat.{u} R) ℤ) (hT : (Stacks.CochainComplex.KFlat T))
     (q : T ⟶ kernelComplex fR hfR) (hq : IsIso (DerivedCategory.Q.map q)) :
     (derivedExtensionScalarsGeneral.{u, u, u} b).functor.obj
         (((canonicalDerivedTensorProductFunctor R).obj (DerivedCategory.Q.obj P)).obj
@@ -221,7 +222,7 @@ theorem LiftedDifferentialCurvature.tensorComparison_baseChange
     (cS : LiftedDifferentialCurvature fS hfS ((mapCochainComplex b).obj P)
       (L.baseChange hfR hfS a b hcomm))
     (T : CochainComplex (ModuleCat.{u} R) ℤ) (m : ℤ) (hTLE : T.IsStrictlyLE m)
-    (hTproj : ∀ i, Projective (T.X i)) (hT : T.KFlat)
+    (hTproj : ∀ i, Projective (T.X i)) (hT : (Stacks.CochainComplex.KFlat T))
     (q : T ⟶ kernelComplex fR hfR) (hq : QuasiIso q)
     (hQq : IsIso (DerivedCategory.Q.map q)) :
     (derivedExtensionScalarsGeneral.{u, u, u} b).functor.map c.tensorComparison ≫
@@ -238,7 +239,7 @@ theorem LiftedDifferentialCurvature.tensorComparison_baseChange
   have hTK : T.IsKProjective := CochainComplex.isKProjective_of_projective T m
   have hTSK : ((mapCochainComplex b).obj T).IsKProjective :=
     isKProjective_mapCochainComplex b T m hTproj
-  have hTS : ((mapCochainComplex b).obj T).KFlat :=
+  have hTS : (Stacks.CochainComplex.KFlat ((mapCochainComplex b).obj T)) :=
     CochainComplex.KFlat.ScalarBaseChange.kFlat_extendScalars.{u, u, u} b T hT
   have htq : QuasiIso (𝟙 P ⊗ₘ q) := quasiIso_tensorLeft_map P c.isKFlat q
   have htqiso : IsIso (DerivedCategory.Q.map (𝟙 P ⊗ₘ q)) := inferInstance
@@ -305,7 +306,7 @@ objects is an isomorphism of `D(S)`: the base change of a resolution of `I/I²` 
 of `J/J²`. -/
 theorem isIso_kernelObjectBaseChange
     (hJ : RingHom.ker fS = Ideal.map a (RingHom.ker fR)) (ha : a.Flat) (hb : b.Flat)
-    (T : CochainComplex (ModuleCat.{u} R) ℤ) (hT : T.KFlat)
+    (T : CochainComplex (ModuleCat.{u} R) ℤ) (hT : (Stacks.CochainComplex.KFlat T))
     (q : T ⟶ kernelComplex fR hfR) (hq : QuasiIso q)
     (hQq : IsIso (DerivedCategory.Q.map q)) :
     IsIso (kernelObjectBaseChange fR hfR fS hfS a b hcomm T hT q hQq) := by
@@ -318,8 +319,8 @@ theorem isIso_kernelObjectBaseChange
 isomorphism. -/
 theorem isIso_tensorComparisonBaseChangeMap
     (hJ : RingHom.ker fS = Ideal.map a (RingHom.ker fR)) (ha : a.Flat) (hb : b.Flat)
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
-    (T : CochainComplex (ModuleCat.{u} R) ℤ) (hT : T.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
+    (T : CochainComplex (ModuleCat.{u} R) ℤ) (hT : (Stacks.CochainComplex.KFlat T))
     (q : T ⟶ kernelComplex fR hfR) (hq : QuasiIso q)
     (hQq : IsIso (DerivedCategory.Q.map q)) :
     IsIso (tensorComparisonBaseChangeMap fR hfR fS hfS a b hcomm P hP T hT q hQq) := by
@@ -331,3 +332,4 @@ theorem isIso_tensorComparisonBaseChangeMap
 end Deformation.Obstruction
 
 end
+end Stacks

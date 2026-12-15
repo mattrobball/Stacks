@@ -92,9 +92,9 @@ universe u
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
 open Stacks.SheafOfModules.Invertible
 open Stacks.AlgebraicGeometry.ModuleLimits (pullbackTensorIso)
-open AlgebraicGeometry.Scheme.Modules (pullbackUnitIso)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackUnitIso)
 open Stacks.AlgebraicGeometry.SectionsBaseChange
-open AlgebraicGeometry.SheafOfModules (IsInvertible IsTrivial)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible IsTrivial)
 
 namespace Stacks.AlgebraicGeometry.PicardBaseChange
 

@@ -185,8 +185,8 @@ public def smallEtaleDerivedPushforwardAbCompIso :
         (smallEtalePushforwardAb b).rightDerivedFunctorPlus :=
   letI : (smallEtalePushforwardAb a).PreservesInjectiveObjects :=
     smallEtalePushforwardAb_preservesInjectiveObjects a
-  Functor.rightDerivedFunctorPlusNatIso (smallEtalePushforwardAbCompIso a b).symm ≪≫
-    Functor.rightDerivedFunctorPlusCompIso (smallEtalePushforwardAb a)
+  CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (smallEtalePushforwardAbCompIso a b).symm ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (smallEtalePushforwardAb a)
       (smallEtalePushforwardAb b)
 
 end DerivedPushforwardComp

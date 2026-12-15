@@ -108,15 +108,17 @@ without hypotheses beyond the source's.
 * [Stacks Project, Tag 04G8](https://stacks.math.columbia.edu/tag/04G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison with the scheme-level conormal sheaf -/
 
@@ -135,7 +137,7 @@ public abbrev RepresentableConormalSheafComparison : Prop :=
       (s : UniversalFirstOrderThickening B S hS g)
       [_root_.AlgebraicGeometry.FormallyUnramified ((BigFppfOver.toScheme B S hS).map
         (yoneda.preimage (V.obj.reprW.hom ≫ g.hom ≫ U.obj.reprW.inv)))],
-    _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (Stacks.Thickenings.universalConormalSheaf ((BigFppfOver.toScheme B S hS).map
           (yoneda.preimage (V.obj.reprW.hom ≫ g.hom ≫ U.obj.reprW.inv)))) →
       SheafOfModules.IsFiniteLocallyFreeOnSite (conormalSheaf B S hS s)
@@ -153,10 +155,10 @@ private theorem isFiniteLocallyFreeOnSite_conormalSheaf_of_chart
     (hW'rep : W'.obj.IsRepresentable) (hU'rep : U'.obj.IsRepresentable)
     (g : W' ⟶ t.ambient) (r : W' ⟶ U') (φ : U' ⟶ Y)
     (hgEt : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g.hom)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf g.hom)
     (hgSurj : IsSurjective B S hS g.hom)
     (hφEt : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf φ.hom)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf φ.hom)
     (hrφ : r ≫ φ = g ≫ t.toBase) :
     SheafOfModules.IsFiniteLocallyFreeOnSite (conormalSheaf B S hS t) := by
   have hgE : IsEtale B S hS g.hom := isEtale_of_presheaf_etale B S hS hgEt
@@ -165,7 +167,7 @@ private theorem isFiniteLocallyFreeOnSite_conormalSheaf_of_chart
   have hW : IsClosedSubspace B S hS (t.sub.preimage g.hom) :=
     isClosedSubspace_preimage B S hS g.hom t.sub t.ambient.property W'.property t.closedSub.property
   have hsq : IsPullback (t.sub.fromPreimage g.hom) (t.sub.preimage g.hom).ι t.sub.ι g.hom :=
-    Subfunctor.isPullback_preimage g.hom t.sub
+    CategoryTheory.Subfunctor.isPullback_preimage g.hom t.sub
   have hsqS : IsPullback
       (ObjectProperty.homMk (t.sub.fromPreimage g.hom) :
         (⟨(t.sub.preimage g.hom).toFunctor, hW.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -196,7 +198,7 @@ private theorem isFiniteLocallyFreeOnSite_conormalSheaf_of_chart
     formallyUnramified_left_of_comp _ φ.hom
       (formallyUnramified_of_etale B S hS φ.hom hφEt) (by simpa using hcompFU)
   -- Every étale chart of the chart morphism is an étale chart of `f`.
-  have hchart : ∀ P : MorphismProperty Scheme.{u}, HoldsOnEveryEtaleChart B S hS P f.hom →
+  have hchart : ∀ P : MorphismProperty AlgebraicGeometry.Scheme.{u}, HoldsOnEveryEtaleChart B S hS P f.hom →
       HoldsOnEveryEtaleChart B S hS P ((t.sub.preimage g.hom).ι ≫ r.hom) := by
     have hinv : IsIso t.sourceIso.inv :=
       ⟨t.sourceIso.hom, t.sourceIso.inv_hom_id, t.sourceIso.hom_inv_id⟩
@@ -231,8 +233,8 @@ private theorem isFiniteLocallyFreeOnSite_conormalSheaf_of_chart
   have hfuScheme := map_of_holdsOnEveryEtaleChart_of_representable B S hS _ _
     (holdsOnEveryEtaleChart_of_formallyUnramified B S hS _ hfuW)
   have hlci := map_of_holdsOnEveryEtaleChart_of_representable B S hS _ _
-    (hchart (@_root_.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u} :
-      MorphismProperty Scheme.{u}) hf)
+    (hchart (@IsLocalCompleteIntersectionMorphism.{u} :
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) hf)
   refine (isFiniteLocallyFreeOnSite_conormalSheaf_iff B S hS t).2 ?_
   refine (isFiniteLocallyFreeOnSite_conormalModule_preimage_iff B S hS t.closedSub g hgE
     hgSurj).2 ?_
@@ -276,3 +278,4 @@ public theorem isFiniteLocallyFreeOnSite_conormalSheaf_of_isLocalCompleteInterse
 end AlgebraicGeometry.Space
 
 end
+end Stacks

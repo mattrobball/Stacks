@@ -26,7 +26,7 @@ the same condition expressed through the canonical comparison isomorphisms
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.GlueingComplexes
 

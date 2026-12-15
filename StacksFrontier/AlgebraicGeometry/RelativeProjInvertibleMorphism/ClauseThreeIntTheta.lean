@@ -66,7 +66,7 @@ is `…GradedPowerMap.theta_clauseOne`. No tag is carried here.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
 open Stacks.GradedLocalization (gradedPiece)
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.ProjChartFullGraded (GradedSections)

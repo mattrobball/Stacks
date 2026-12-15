@@ -56,7 +56,7 @@ canonical equivalence — with the kernel used in the definition of `Iₚ(A)`.
 
 namespace Stacks.Topos.Skyscraper
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 

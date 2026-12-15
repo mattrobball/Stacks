@@ -96,7 +96,7 @@ section Biproduct
 /-- Yoneda composition with `Ext.mk₀` of a finite sum of morphisms is the sum of the
 compositions. -/
 theorem ext_comp_mk₀_sum {C : Type*} [Category C] [Abelian C] [HasExt.{u + 1} C] {A B D : C}
-    {q : ℕ} (y : Ext.{u + 1} A B q) {ι : Type*} (s : Finset ι) (g : ι → (B ⟶ D)) :
+    {q : ℕ} (y : CategoryTheory.Abelian.Ext.{u + 1} A B q) {ι : Type*} (s : Finset ι) (g : ι → (B ⟶ D)) :
     y.comp (Ext.mk₀ (∑ j ∈ s, g j)) (add_zero q) =
       ∑ j ∈ s, y.comp (Ext.mk₀ (g j)) (add_zero q) := by
   classical
@@ -115,21 +115,21 @@ private instance isNoetherianRing_uliftZMod' (ℓ : ℕ) [NeZero ℓ] :
     IsNoetherianRing (ULift.{u + 1} (ZMod ℓ)) :=
   isNoetherianRing_of_ringEquiv (ZMod ℓ) ULift.ringEquiv.symm
 
-variable (B : BigEtaleSite.{u}) (S : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : B.Scheme) (ℓ : ℕ)
 
 /-- **The transport of a sheaf of `ℤ/ℓℤ`-modules is killed by `ℓ`, sectionwise.** -/
 theorem nsmul_moduleSheafToEtale_eq_zero
-    (G : Sheaf (SmallEtale.topology B S.obj S.property)
+    (G : Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
       (ModuleCat.{u + 1} (ULift.{u + 1} (ZMod ℓ))))
     (U : S.obj.Etaleᵒᵖ)
-    (x : ToType (((SmallEtale.moduleSheafToEtale B S (ULift.{u + 1} (ZMod ℓ))).obj G).obj.obj U)) :
+    (x : ToType (((AlgebraicGeometry.SmallEtale.moduleSheafToEtale B S (ULift.{u + 1} (ZMod ℓ))).obj G).obj.obj U)) :
     ℓ • x = 0 := by
-  let E := SmallEtale.sheafEquiv B S.obj S.property AddCommGrpCat.{u + 1}
+  let E := AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property AddCommGrpCat.{u + 1}
   -- instance search for `PreservesZeroMorphisms` of an equivalence's functor now loops through
   -- the initial object (to_dual reordered Mathlib's instances): give it through `Full`
   have := Functor.preservesZeroMorphisms_of_full E.functor
   have : E.functor.Additive := Functor.additive_of_preserves_binary_products _
-  let G' := (sheafCompose (SmallEtale.topology B S.obj S.property)
+  let G' := (sheafCompose (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
     (forget₂ (ModuleCat.{u + 1} (ULift.{u + 1} (ZMod ℓ))) AddCommGrpCat.{u + 1})).obj G
   have h0 : ((ℓ : ℤ) • 𝟙 G') = 0 := by
     apply Sheaf.hom_ext
@@ -146,10 +146,10 @@ theorem nsmul_moduleSheafToEtale_eq_zero
 
 /-- **The transport of sheaves of modules preserves monomorphisms.** -/
 theorem mono_moduleSheafToEtale_map (Λ : Type (u + 1)) [Ring Λ]
-    {G H : Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{u + 1} Λ)} (φ : G ⟶ H)
-    [Mono φ] : Mono ((SmallEtale.moduleSheafToEtale B S Λ).map φ) := by
-  let E := SmallEtale.sheafEquiv B S.obj S.property AddCommGrpCat.{u + 1}
-  let F := sheafCompose (SmallEtale.topology B S.obj S.property)
+    {G H : Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{u + 1} Λ)} (φ : G ⟶ H)
+    [Mono φ] : Mono ((AlgebraicGeometry.SmallEtale.moduleSheafToEtale B S Λ).map φ) := by
+  let E := AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property AddCommGrpCat.{u + 1}
+  let F := sheafCompose (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
     (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})
   have hF : Mono (F.map φ) := by
     have h1 : Mono ((sheafToPresheaf _ _).map φ) := Functor.map_mono _ _
@@ -169,18 +169,18 @@ theorem mono_moduleSheafToEtale_map (Λ : Type (u + 1)) [Ring Λ]
 sum.** -/
 private theorem surjective_etaleCohomologyRestrictionMap_moduleSheafToEtale_biproduct
     (Λ : Type (u + 1)) [Ring Λ]
-    [HasSheafify (SmallEtale.topology B S.obj S.property) (ModuleCat.{u + 1} Λ)]
+    [HasSheafify (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{u + 1} Λ)]
     {Y : Scheme.{u}} (i : Y ⟶ S.obj) (q : ℕ) {n : ℕ}
-    (G : Fin n → Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{u + 1} Λ))
+    (G : Fin n → Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{u + 1} Λ))
     (hG : ∀ j, Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1} i
-      ((SmallEtale.moduleSheafToEtale B S Λ).obj (G j)) q)) :
+      ((AlgebraicGeometry.SmallEtale.moduleSheafToEtale B S Λ).obj (G j)) q)) :
     Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1} i
-      ((SmallEtale.moduleSheafToEtale B S Λ).obj (⨁ G)) q) := by
-  let T := SmallEtale.moduleSheafToEtale B S Λ
+      ((AlgebraicGeometry.SmallEtale.moduleSheafToEtale B S Λ).obj (⨁ G)) q) := by
+  let T := AlgebraicGeometry.SmallEtale.moduleSheafToEtale B S Λ
   have : PreservesColimitsOfSize.{u + 1, u + 1} T :=
-    SmallEtale.moduleSheafToEtale_preservesColimits B S Λ
+    AlgebraicGeometry.SmallEtale.moduleSheafToEtale_preservesColimits B S Λ
   have : PreservesColimitsOfSize.{0, 0} T := preservesColimitsOfSize_shrink T
-  have : T.IsLeftAdjoint := SmallEtale.moduleSheafToEtale_isLeftAdjoint B S Λ
+  have : T.IsLeftAdjoint := AlgebraicGeometry.SmallEtale.moduleSheafToEtale_isLeftAdjoint B S Λ
   have : T.PreservesZeroMorphisms := Functor.preservesZeroMorphisms_of_isLeftAdjoint T
   have : PreservesBiproduct G T := preservesBiproduct_of_preservesCoproduct T
   exact surjective_etaleCohomologyRestrictionMap_of_iso_objectUniverse i (T.mapBiproduct G).symm q
@@ -194,23 +194,23 @@ section Main
 /-- **Restriction to the closed fibre is surjective on `H¹` for the transport of the direct image
 of a constant sheaf of finite `ℤ/ℓℤ`-modules along a finite morphism.** -/
 private theorem surjective_etaleCohomologyRestrictionMap_pushforward_constantSheaf
-    (A : Type u) [CommRing A] [HenselianLocalRing A] (B : BigEtaleSite.{u}) (S : B.Scheme)
+    (A : Type u) [CommRing A] [HenselianLocalRing A] (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : B.Scheme)
     (p : S.obj ⟶ Spec (.of A)) [IsProper p] (ℓ : ℕ) [NeZero ℓ] {T : B.Scheme} (f : T ⟶ S)
     [IsFinite (B.inclusion.map f)] (M : ModuleCat.{u + 1} (ULift.{u + 1} (ZMod ℓ)))
     [Module.Finite (ULift.{u + 1} (ZMod ℓ)) M] :
     Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1} (closedFibreInclusion A p)
-      ((SmallEtale.moduleSheafToEtale B S (ULift.{u + 1} (ZMod ℓ))).obj
+      ((AlgebraicGeometry.SmallEtale.moduleSheafToEtale B S (ULift.{u + 1} (ZMod ℓ))).obj
         (((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
-          (ModuleCat.{u + 1} (ULift.{u + 1} (ZMod ℓ))) (SmallEtale.topology B S.obj S.property)
-          (SmallEtale.topology B T.obj T.property)).obj
-          ((constantSheaf (SmallEtale.topology B T.obj T.property)
+          (ModuleCat.{u + 1} (ULift.{u + 1} (ZMod ℓ))) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+          (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).obj
+          ((constantSheaf (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
             (ModuleCat.{u + 1} (ULift.{u + 1} (ZMod ℓ)))).obj M))) 1) := by
   have : Finite M := Module.finite_of_finite (ULift.{u + 1} (ZMod ℓ))
   have : Finite
       ((forget₂ (ModuleCat.{u + 1} (ULift.{u + 1} (ZMod ℓ))) AddCommGrpCat.{u + 1}).obj M) :=
     inferInstanceAs (Finite M)
   exact surjective_etaleCohomologyRestrictionMap_of_iso_objectUniverse _
-    (SmallEtale.moduleSheafToEtaleDirectImageConstantIso B _ f M).symm 1
+    (AlgebraicGeometry.SmallEtale.moduleSheafToEtaleDirectImageConstantIso B _ f M).symm 1
     (surjective_etaleCohomologyRestrictionMap_directImage_closedFibre_one A p
       (B.inclusion.map f) _)
 
@@ -231,16 +231,16 @@ theorem subsingleton_H_one_closedFibre_of_injective (A : Type u) [CommRing A]
   have : CompactSpace (closedFibre A p) := QuasiCompact.compactSpace_of_compactSpace i
   have : QuasiSeparatedSpace (closedFibre A p) := quasiSeparatedSpace_of_quasiSeparated i
   let TJ := (SheafOfModules.toSheaf _).obj J
-  let B := BigEtaleSite.containing X
-  let XB : B.Scheme := B.obj X (BigEtaleSite.contains_containing X)
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  let XB : B.Scheme := B.obj X (AlgebraicGeometry.BigEtaleSite.contains_containing X)
   have : CompactSpace XB.obj := ‹CompactSpace X›
   have : QuasiSeparatedSpace XB.obj := ‹QuasiSeparatedSpace X›
-  let : HasSheafify (SmallEtale.topology B XB.obj XB.property) (ModuleCat.{u + 1} Λ) :=
-    SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} B XB Λ
+  let : HasSheafify (AlgebraicGeometry.SmallEtale.topology B XB.obj XB.property) (ModuleCat.{u + 1} Λ) :=
+    AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} B XB Λ
   obtain ⟨I, _, _, D, ι, ⟨hc⟩, hD⟩ :=
-    SmallEtale.exists_isColimit_moduleSheafToEtale_isConstructible B XB ℓ TJ
+    AlgebraicGeometry.SmallEtale.exists_isColimit_moduleSheafToEtale_isConstructible B XB ℓ TJ
       (zsmul_id_toSheaf_zmodRingSheaf_eq_zero ℓ J)
-  let T := SmallEtale.moduleSheafToEtale B XB Λ
+  let T := AlgebraicGeometry.SmallEtale.moduleSheafToEtale B XB Λ
   let Ti := etaleAbelianInverseImage.{u, 0} i
   have : PreservesColimitsOfSize.{u + 1, u + 1} Ti :=
     (etaleAbelianInverseImageDirectImageAdj.{u, 0} i).leftAdjoint_preservesColimits

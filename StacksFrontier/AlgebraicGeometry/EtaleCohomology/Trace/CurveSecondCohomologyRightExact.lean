@@ -39,19 +39,19 @@ local instance etaleModulesEnoughInjectivesZero'' (Λ : Type) [Ring Λ] (Y : Sch
   etaleModules_enoughInjectives.{u, 0} Λ Y
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] (Λ : Type) [Ring Λ] [Finite Λ]
+  [AlgebraicGeometry.IsCurve K q] (Λ : Type) [Ring Λ] [Finite Λ]
 
 include q in
 /-- **`H³(C, N) = 0`** for a sheaf `N` of modules over a finite ring on a curve over an
 algebraically closed field (Tag 03SC). -/
 theorem isZero_rightDerivedPlus_three_of_isCurve (N : EtaleModules.{u, 0} Λ C) :
-    IsZero (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((3 : ℕ) : ℤ)).obj N) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((3 : ℕ) : ℤ))).obj N) := by
   have h : Subsingleton (Sheaf.H.{u + 1} ((etaleModuleUnderlyingAbelian C ℤ).obj
       ((etaleModuleRestrictScalars (Int.castRingHom Λ) C).obj N)) 3) :=
     ({ k := K
        X := C
        structureMorphism := q
-       dimension_le_one := (IsCurve.topologicalKrullDim_eq_one (f := q)).le
+       dimension_le_one := (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := q)).le
        F := (etaleModuleUnderlyingAbelian C ℤ).obj
         ((etaleModuleRestrictScalars (Int.castRingHom Λ) C).obj N)
        isTorsion := torsionSheafProperty_etaleModuleUnderlyingAbelian Λ N } :
@@ -63,7 +63,7 @@ include q in
 on a curve over an algebraically closed field: the next term `H³` of the long exact sequence
 vanishes. -/
 theorem epi_rightDerivedPlus_two_map_of_epi {A B : EtaleModules.{u, 0} Λ C} (g : A ⟶ B) [Epi g] :
-    Epi (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map g) :=
+    Epi (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map g) :=
   ((Stacks.DerivedIndexing.rightDerivedPlusDeltaFunctor (etaleModuleGlobalSections.{u, 0} Λ C)
     (Stacks.DerivedIndexing.derivedDeltaFunctorStructure _)
     (Stacks.DerivedIndexing.canonicalδ _) (fun _ _ => rfl)).exact_δ₁
@@ -81,7 +81,7 @@ theorem epi_finiteTypeContinuousModuleCoinvariantsQuotient {G : Type (u + 1)} [G
 
 section Psi
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] (y : GeometricPoint U.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] (y : AlgebraicGeometry.GeometricPoint U.obj)
   [Smooth q] [IsProper q] [Fintype Λ]
   (hn : IsUnit ((Fintype.card Λ : ℕ) : K)) {ζ : K} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ))
   (jC : U.obj ⟶ C) [IsOpenImmersion jC] (hfin : ((Set.range jC.base)ᶜ).Finite)
@@ -89,26 +89,26 @@ variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] (y : Geome
 /-- **`ψ_N` is surjective**: `H²(C, j_!-)` is right exact and `ℱ_N ⟶ (N_π)_U` is an
 epimorphism. -/
 theorem surjective_curveRepresentationCoinvariantsMap
-    (N : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup U.obj y)) :
+    (N : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (AlgebraicGeometry.EtaleFundamentalGroup U.obj y)) :
     Function.Surjective (curveRepresentationCoinvariantsMap B U y q Λ hn hζ jC hfin N) := by
-  have := preservesFiniteColimits_representationSheaf B U y Λ
+  have := AlgebraicGeometry.preservesFiniteColimits_representationSheaf B U y Λ
   have := epi_finiteTypeContinuousModuleCoinvariantsQuotient Λ N
-  have : Epi ((representationSheaf B U y Λ).map
+  have : Epi ((AlgebraicGeometry.representationSheaf B U y Λ).map
       (finiteTypeContinuousModuleCoinvariantsQuotient Λ _ N) ≫
-        (representationSheafTrivialIsoConstant B U y Λ).hom.app
+        (AlgebraicGeometry.representationSheafTrivialIsoConstant B U y Λ).hom.app
           (finiteTypeContinuousModuleCoinvariantsModule Λ _ N)) := epi_comp _ _
   have : Epi ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
-      ((representationSheaf B U y Λ).map
+      ((AlgebraicGeometry.representationSheaf B U y Λ).map
         (finiteTypeContinuousModuleCoinvariantsQuotient Λ _ N) ≫
-          (representationSheafTrivialIsoConstant B U y Λ).hom.app
+          (AlgebraicGeometry.representationSheafTrivialIsoConstant B U y Λ).hom.app
             (finiteTypeContinuousModuleCoinvariantsModule Λ _ N))) := by
     have : (etaleModuleExtensionByZero.{u, 0} Λ jC).IsLeftAdjoint :=
       (etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).isLeftAdjoint
     infer_instance
   have hE := epi_rightDerivedPlus_two_map_of_epi q Λ ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
-      ((representationSheaf B U y Λ).map
+      ((AlgebraicGeometry.representationSheaf B U y Λ).map
         (finiteTypeContinuousModuleCoinvariantsQuotient Λ _ N) ≫
-          (representationSheafTrivialIsoConstant B U y Λ).hom.app
+          (AlgebraicGeometry.representationSheafTrivialIsoConstant B U y Λ).hom.app
             (finiteTypeContinuousModuleCoinvariantsModule Λ _ N)))
   rw [funext (curveRepresentationCoinvariantsMap_apply B U y q Λ hn hζ jC hfin N)]
   exact (finiteTypeContinuousModuleCoinvariantsModuleEquiv Λ _ N).surjective.comp

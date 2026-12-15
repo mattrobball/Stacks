@@ -88,9 +88,10 @@ and the double complex above is built from the *chosen* injective resolution of 
 * [Stacks Project, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped Simplicial
 
 universe u
@@ -167,7 +168,7 @@ which is why the presentation starts at the first page. -/
 @[stacks 09WJ "the spectral sequence, for an abelian sheaf on the total site, functorial in it"]
 def cohomologySpectralSequence :
     Sheaf S.totalTopology Ab.{u} ⥤ CohomologicalSpectralSequence Ab.{u} 1 where
-  obj F := (S.sectionsSpectralSequence (S.injectiveResolutionZ F)).shiftStart zero_le_one
+  obj F := (SpectralSequence.shiftStart (S.sectionsSpectralSequence (S.injectiveResolutionZ F)) zero_le_one)
   map f := CategoryTheory.SpectralSequence.shiftStartMap
     (HomologicalComplex₂.spectralSequenceMap₂ (S.cohomologyDoubleComplexMap f))
     zero_le_one
@@ -254,8 +255,8 @@ def resolutionSectionsIsoRightDerived (F : Sheaf S.totalTopology Ab.{u}) :
         (S.injectiveResolutionZ F)).homology (q : ℤ) ≅
       ((S.componentSectionsFunctor ⦋n⦌).rightDerived q).obj F :=
   (HomologicalComplex.homologyFunctor Ab.{u} (ComplexShape.up ℤ) (q : ℤ)).mapIso
-      ((S.componentSectionsFunctor ⦋n⦌).mapExtendIso (injectiveResolution F).cocomplex
-        ComplexShape.embeddingUpNat) ≪≫
+      ((Functor.mapExtendIso (S.componentSectionsFunctor ⦋n⦌) (injectiveResolution F).cocomplex
+        ComplexShape.embeddingUpNat)) ≪≫
     HomologicalComplex.extendHomologyIso _ ComplexShape.embeddingUpNat
       (show ComplexShape.embeddingUpNat.f q = (q : ℤ) from rfl) ≪≫
     ((injectiveResolution F).isoRightDerivedObj (S.componentSectionsFunctor ⦋n⦌) q).symm
@@ -283,9 +284,9 @@ theorem resolutionSectionsIsoRightDerived_hom_naturality {F F' : Sheaf S.totalTo
     HomologicalComplex.homologyMap _ (q : ℤ) ≫ HomologicalComplex.homologyMap _ (q : ℤ)
   rw [← HomologicalComplex.homologyMap_comp, ← HomologicalComplex.homologyMap_comp]
   exact congrArg (fun u => HomologicalComplex.homologyMap u (q : ℤ))
-    ((S.componentSectionsFunctor ⦋n⦌).mapExtendIso_hom_naturality
+    ((Functor.mapExtendIso_hom_naturality (S.componentSectionsFunctor ⦋n⦌)
       (InjectiveResolution.desc f (injectiveResolution F') (injectiveResolution F))
-      ComplexShape.embeddingUpNat)
+      ComplexShape.embeddingUpNat))
 
 /-- **Stacks 09WJ, the first page.** `E_1^{p,q} = H^q(C_p, F_p)`: the first page of the spectral
 sequence of the simplicial-site situation at `(p, q)` is the sheaf cohomology of the restriction
@@ -374,3 +375,4 @@ theorem cohomologySpectralSequence_abutsTo :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

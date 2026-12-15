@@ -51,18 +51,20 @@ the `K_n` are then the required sequence.
 * [Stacks Project, Tag 0APW](https://stacks.math.columbia.edu/tag/0APW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] sheaf_hasColimits bigFppfOver_subcanonical
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {A : Type u} [CommRing A]
-  (hA : B.Contains (Spec (.of A))) (f : Spec (.of A) ⟶ S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {A : Type u} [CommRing A]
+  (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (f : AlgebraicGeometry.Spec (.of A) ⟶ S)
 
 /-! ### A cofinal sequence presents the completion -/
 
@@ -105,7 +107,7 @@ def countableCompletionIsoZeroLocusCompletion (I : Ideal A) (J : ℕ → Ideal A
   HasColimit.isoOfNatIso (Functor.isoWhiskerRight
       (countableNeighbourhoodDiagramIsoSupportDiagram B S hS hA f I J hJ)
       (BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ≪≫
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ≪≫
     Functor.Final.colimitIso (cofinalSequenceIndex J hJ) (supportSheafDiagram B S hS hA f I) ≪≫
     (nonempty_iso_zeroLocusCompletion_colimit B S hS hA f I).some.symm
 
@@ -114,14 +116,14 @@ def countableCompletionIsoZeroLocusCompletion (I : Ideal A) (J : ℕ → Ideal A
 /-- The cocone on the represented quotient stages with vertex the sheaf represented by
 `Spec A`, given by the quotient maps. -/
 def supportAffineCocone (I : Ideal A) : Cocone (supportSheafDiagram B S hS hA f I) where
-  pt := (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (affineOver B S hS hA f)
+  pt := (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (affineOver B S hS hA f)
   ι :=
-    { app K := (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    { app K := (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         (supportStageToAffine B S hS hA f I K.down)
       naturality K L g := by
         simp only [Functor.const_obj_map]
-        exact ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp _ _).symm.trans
-          (congrArg (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        exact ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp _ _).symm.trans
+          (congrArg (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
             (supportStageToAffine_transition B S hS hA f I (supportIndex_le g))) }
 
 /-- A morphism of quotient stages over `Spec A` reverses the inclusion of the ideals: if
@@ -133,11 +135,11 @@ theorem le_of_comp_supportStageToAffine (I : Ideal A) {K L : SupportIdeal I}
     K.val ≤ L.val := by
   have h := congrArg (BigFppfOver.toScheme B S hS).map hg
   rw [Functor.map_comp] at h
-  let φ : Spec (.of (A ⧸ L.val)) ⟶ Spec (.of (A ⧸ K.val)) := (BigFppfOver.toScheme B S hS).map g
-  change φ ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) =
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L.val)) at h
-  rw [← Spec.map_preimage φ, ← Spec.map_comp] at h
-  have hr := Spec.map_injective h
+  let φ : AlgebraicGeometry.Spec (.of (A ⧸ L.val)) ⟶ AlgebraicGeometry.Spec (.of (A ⧸ K.val)) := (BigFppfOver.toScheme B S hS).map g
+  change φ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L.val)) at h
+  rw [← AlgebraicGeometry.Spec.map_preimage φ, ← AlgebraicGeometry.Spec.map_comp] at h
+  have hr := AlgebraicGeometry.Spec.map_injective h
   intro a ha
   have ha' := congrArg (fun r => r.hom a) hr
   simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply,
@@ -148,20 +150,20 @@ theorem le_of_comp_supportStageToAffine (I : Ideal A) {K L : SupportIdeal I}
 another stage compatibly with the colimit inclusions, the ideals are reversely included. -/
 theorem le_of_comp_colimit_ι (I : Ideal A) {K L : SupportIndex I}
     (g : (supportDiagram B S hS hA f I).obj L ⟶ (supportDiagram B S hS hA f I).obj K)
-    (hg : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (hg : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map g) ≫
           colimit.ι (supportSheafDiagram B S hS hA f I) K =
         colimit.ι (supportSheafDiagram B S hS hA f I) L) :
     K.down.val ≤ L.down.val := by
   have h := congrArg (· ≫ colimit.desc _ (supportAffineCocone B S hS hA f I)) hg
   simp only [Category.assoc, colimit.ι_desc] at h
-  change _ ≫ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  change _ ≫ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
       (supportStageToAffine B S hS hA f I K.down) =
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
       (supportStageToAffine B S hS hA f I L.down) at h
   exact le_of_comp_supportStageToAffine B S hS hA f I _
-    ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_injective
-      (((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp _ _).trans h))
+    ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_injective
+      (((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp _ _).trans h))
 
 /-- The finite intersections `K 0 ⊓ ⋯ ⊓ K n` of a sequence of ideals. -/
 def partialInfIdeal (K : ℕ → Ideal A) : ℕ → Ideal A
@@ -202,22 +204,22 @@ theorem exists_isCofinalVanishingSequence_of_isCountablyIndexed (I : Ideal A)
   let c := (nonempty_iso_zeroLocusCompletion_colimit B S hS hA f I).some
   have hA' : ∀ n : ℕ, ∃ (K : SupportIndex I)
       (k : D.obj n ⟶ (supportDiagram B S hS hA f I).obj K),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map k) ≫
         colimit.ι (supportSheafDiagram B S hS hA f I) K ≫ c.inv =
       colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) n ≫ e.inv := fun n =>
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) n ≫ e.inv := fun n =>
     exists_factor_to_affine_stage B S hS _ (SupportIndex I) (supportDiagram B S hS hA f I)
       (fun _ _ g => isThickening_supportDiagram_map B S hS hA f I g) c (D.obj n)
       (colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) n ≫ e.inv)
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) n ≫ e.inv)
   choose K k hk using hA'
   have hB : ∀ L : SupportIndex I, ∃ (m : ℕ)
       (h : (supportDiagram B S hS hA f I).obj L ⟶ D.obj m),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map h) ≫
         colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) m ≫ e.inv =
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) m ≫ e.inv =
       colimit.ι (supportSheafDiagram B S hS hA f I) L ≫ c.inv := fun L =>
     exists_factor_to_affine_stage B S hS _ ℕ D hD e _
       (colimit.ι (supportSheafDiagram B S hS hA f I) L ≫ c.inv)
@@ -266,8 +268,8 @@ sequence `J_n = (x_α^(n+1))`, by `countableCompletionIsoZeroLocusCompletion`, a
 last conjunct follows from clause (1). -/
 @[stacks 0APW "clause (2)"]
 theorem isCountablyIndexed_not_isAdicStar_zeroLocusCompletion_gabber (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (hA : B.Contains (Spec (.of GabberRing.{u})))
-    (f : Spec (.of GabberRing.{u}) ⟶ S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hA : B.Contains (AlgebraicGeometry.Spec (.of GabberRing.{u})))
+    (f : AlgebraicGeometry.Spec (.of GabberRing.{u}) ⟶ S) :
     IsCountablyIndexed B S hS (zeroLocusCompletion B S hS hA f gabberVanishingIdeal.{u}) ∧
       ¬ IsAdicStar B S hS (zeroLocusCompletion B S hS hA f gabberVanishingIdeal.{u}) ∧
       ¬ ∃ e : ℕ → GabberRing.{u},
@@ -288,3 +290,4 @@ theorem isCountablyIndexed_not_isAdicStar_zeroLocusCompletion_gabber (B : BigFpp
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -27,11 +27,13 @@ The relations half rests on right exactness of the tensor product, in the form
 comparison for the `A`-span of the chosen generators injective.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct
+open _root_.TensorProduct
 
 namespace AlgebraicGeometry.Space.AffineExtension
+open scoped _root_.AlgebraicGeometry
 
 section BaseChange
 
@@ -204,3 +206,4 @@ end Generators
 end AlgebraicGeometry.Space.AffineExtension
 
 end
+end Stacks

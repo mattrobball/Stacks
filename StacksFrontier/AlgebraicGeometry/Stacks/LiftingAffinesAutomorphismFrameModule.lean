@@ -25,13 +25,15 @@ of module structures to the band, `CategoryTheory.Functor.exists_bandSmul`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack.EtaleSmoothLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -259,11 +261,11 @@ private theorem frameSmul_eq_of_comp_eq {V : Space.SpacesEtale B S hS W} (g : V 
 theorem pullbackFiberHom_frameSmul {V : Space.SpacesEtale B S hS W} (g : V ⟶ U)
     (ζ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U)
     (r : (bandRing B S hS W).obj (op U)) (α : ζ ⟶ ζ) :
-    Functor.pullbackFiberHom (frameSmul hι₁ ζ r α) g =
-      frameSmul hι₁ (Functor.pullbackFiber proj ζ g) (((bandRing B S hS W).map g.op).hom r)
-        (Functor.pullbackFiberHom α g) :=
-  (frameSmul_eq_of_comp_eq hι₁ g _ inferInstance r (Functor.pullbackFiberHom_fac α g)
-    (Functor.pullbackFiberHom_fac (frameSmul hι₁ ζ r α) g) rfl).symm
+    CategoryTheory.Functor.pullbackFiberHom (frameSmul hι₁ ζ r α) g =
+      frameSmul hι₁ (CategoryTheory.Functor.pullbackFiber proj ζ g) (((bandRing B S hS W).map g.op).hom r)
+        (CategoryTheory.Functor.pullbackFiberHom α g) :=
+  (frameSmul_eq_of_comp_eq hι₁ g _ inferInstance r (CategoryTheory.Functor.pullbackFiberHom_fac α g)
+    (CategoryTheory.Functor.pullbackFiberHom_fac (frameSmul hι₁ ζ r α) g) rfl).symm
 
 /-- **Conjugation by isomorphisms of the fibre is linear.** -/
 theorem frameSmul_conj (ζ ζ' : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U)
@@ -284,3 +286,4 @@ theorem frameSmul_conj (ζ ζ' : (proj : EtaleSmoothLift B S hS ι hι W x hx �
 end Compat
 
 end AlgebraicGeometry.Stack.EtaleSmoothLift
+end Stacks

@@ -87,7 +87,7 @@ theorem IsHyperplaneChain.of_isPullback {n : ℕ} {P U : Scheme.{u}} {π : P ⟶
       have := hD.2
       rw [← hsq.flip.isoPullback_hom_snd, Scheme.IdealSheafData.comap_comp]
       exact Stacks.Divisors.isPullbackDefined_of_flat _ _
-        (isEffectiveCartierDivisor_comap_pullback π g D hD.1)
+        (AlgebraicGeometry.isEffectiveCartierDivisor_comap_pullback π g D hD.1)
     have hDsq : IsPullback (comapRestrict D g') ((D.comap g').subschemeι ≫ π')
         (D.subschemeι ≫ π) g :=
       (isPullback_comapRestrict D g').flip.paste_vert hsq
@@ -112,7 +112,7 @@ open Stacks.AmpleProjectiveImmersion Stacks.TwistPullbackPinned Stacks.SectionsT
 
 /-- The ideal sheaves of the coordinate hyperplane chain of `ℙⁿ_ℤ`: `J_j` is the zero scheme of
 the coordinate `T_{n-j}`. -/
-abbrev coordHyperplaneIdeal (n : ℕ) (j : ℕ) : (projectiveSpaceAtUniverse.{u} n).IdealSheafData :=
+abbrev coordHyperplaneIdeal (n : ℕ) (j : ℕ) : (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).IdealSheafData :=
   Stacks.Divisors.zeroScheme _ (twistingSheafAtUniverse.{u} n)
     (coordGlobalSection.{u} n ⟨n - j, by omega⟩)
 
@@ -133,7 +133,7 @@ theorem comap_coordHyperplaneIdeal_subschemeι (n j : ℕ) (hj : j ≤ n) :
 dimension less, a relative effective Cartier divisor over `Spec ℤ`, and what remains is the
 point `[0 : ⋯ : 0 : 1]`. -/
 theorem isHyperplaneChain_projectiveSpaceAtUniverse : ∀ n : ℕ,
-    IsHyperplaneChain n (terminal.from (projectiveSpaceAtUniverse.{u} n))
+    IsHyperplaneChain n (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))
       (coordHyperplaneIdeal.{u} n)
   | 0 => .zero _ _ Stacks.DeRham.isIso_terminalFrom_projectiveSpaceAtUniverse_of_zero.{u}
   | n + 1 => by
@@ -142,18 +142,18 @@ theorem isHyperplaneChain_projectiveSpaceAtUniverse : ∀ n : ℕ,
     have hD : coordHyperplaneIdeal.{u} (n + 1) (n + 1) = hyperplaneIdeal.{u} n := by
       simp only [coordHyperplaneIdeal, hyperplaneIdeal, Nat.sub_self]
       rfl
-    have he : e.hom ≫ terminal.from (projectiveSpaceAtUniverse.{u} n) =
+    have he : e.hom ≫ terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) =
         (hyperplaneIdeal.{u} n).subschemeι ≫
-          terminal.from (projectiveSpaceAtUniverse.{u} (n + 1)) := terminal.hom_ext _ _
+          terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n + 1)) := terminal.hom_ext _ _
     have hflat : Flat ((hyperplaneIdeal.{u} n).subschemeι ≫
-        terminal.from (projectiveSpaceAtUniverse.{u} (n + 1))) := by
+        terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n + 1))) := by
       rw [← he]; infer_instance
     refine .succ n _ _ ?_ ?_
     · rw [hD]
       exact ⟨isEffectiveCartierDivisor_hyperplaneIdeal n, hflat⟩
     · have hsq : IsPullback e.hom ((hyperplaneIdeal.{u} n).subschemeι ≫
-          terminal.from (projectiveSpaceAtUniverse.{u} (n + 1)))
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) (𝟙 _) :=
+          terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n + 1)))
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) (𝟙 _) :=
         IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id, he]⟩
       have h' := ih.of_isPullback hsq
       rw [hD]

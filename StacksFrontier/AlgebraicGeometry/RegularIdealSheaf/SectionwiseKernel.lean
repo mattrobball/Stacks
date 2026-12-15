@@ -59,7 +59,7 @@ The statements are at the module universe of the coefficient ring sheaf, which i
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

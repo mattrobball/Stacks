@@ -47,6 +47,7 @@ construction `B ↦ (B[z]⟨ξ⟩/(ξ - (z^p - λ)))^∧` is made functorial for
 * [Stacks Project, Tag 07H6](https://stacks.math.columbia.edu/tag/07H6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -61,13 +62,13 @@ attribute [local instance high]
 
 noncomputable section
 
-open DividedPowers CategoryTheory
+open _root_.DividedPowers _root_.CategoryTheory
 
 universe u v w
 
 namespace Crystalline
 
-open PthRootExtension MvPolynomial
+open PthRootExtension _root_.MvPolynomial
 
 /-! ### Functoriality of `B ↦ B[z]⟨ξ⟩/(ξ - (z^p - λ))` -/
 
@@ -91,37 +92,37 @@ theorem primeDP_ext07Q9 {T : DividedPowerRing.{u}}
     (hz : q₁ (zElt B p lam) = q₂ (zElt B p lam)) : q₁ = q₂ := by
   have hcoeff : ∀ (q : DPMorphism (primeDividedPowers B p lam hp) T.dividedPowers) (b : B),
       (q.comp (xiToPrimeDP07Q9 p hp))
-          (setIndexedDividedPowerPolynomialCoefficientDPMorphism B Unit b) =
+          (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism B Unit b) =
         q (algebraMap (B : Type u) (primeRing B p lam) b) := by
     intro q b
     rw [IsScalarTower.algebraMap_apply (B : Type u) (XiAlg B) (primeRing B p lam),
       AdjoinRoot.algebraMap_eq]
     rfl
   have hxi : ∀ q : DPMorphism (primeDividedPowers B p lam hp) T.dividedPowers,
-      (q.comp (xiToPrimeDP07Q9 p hp)) (dividedPowerPolynomialVariable (B : Type u) ()) =
+      (q.comp (xiToPrimeDP07Q9 p hp)) (DividedPowers.dividedPowerPolynomialVariable (B : Type u) ()) =
         q (xiElt B p lam 1 0) := by
     intro q
     rw [xiElt_one_zero_eq_mk]
     rfl
   have hmem : q₁ (xiElt B p lam 1 0) ∈ T.ideal :=
     q₁.ideal_comp (Ideal.mem_map_of_mem _ (xiElt_one_zero_mem B p lam hp))
-  have hU := existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial B Unit T
+  have hU := DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial B Unit T
     ((q₁.comp (xiToPrimeDP07Q9 p hp)).comp
-      (setIndexedDividedPowerPolynomialCoefficientDPMorphism B Unit))
+      (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism B Unit))
     (fun _ => ⟨q₁ (xiElt B p lam 1 0), hmem⟩)
   have h2 : (q₂.comp (xiToPrimeDP07Q9 p hp)).comp
-        (setIndexedDividedPowerPolynomialCoefficientDPMorphism B Unit) =
+        (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism B Unit) =
       (q₁.comp (xiToPrimeDP07Q9 p hp)).comp
-        (setIndexedDividedPowerPolynomialCoefficientDPMorphism B Unit) ∧
-      ∀ i : Unit, (q₂.comp (xiToPrimeDP07Q9 p hp)) (dividedPowerPolynomialVariable _ i) =
+        (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism B Unit) ∧
+      ∀ i : Unit, (q₂.comp (xiToPrimeDP07Q9 p hp)) (DividedPowers.dividedPowerPolynomialVariable _ i) =
         q₁ (xiElt B p lam 1 0) := by
     refine ⟨?_, fun _ => ?_⟩
     · apply DPMorphism.ext
       funext b
       change (q₂.comp (xiToPrimeDP07Q9 p hp))
-          (setIndexedDividedPowerPolynomialCoefficientDPMorphism B Unit b) =
+          (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism B Unit b) =
         (q₁.comp (xiToPrimeDP07Q9 p hp))
-          (setIndexedDividedPowerPolynomialCoefficientDPMorphism B Unit b)
+          (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism B Unit b)
       rw [hcoeff, hcoeff, hb]
     · rw [hxi, xiElt_one_zero_eq]
       have e₁ := map_sub q₁.toRingHom (zElt B p lam ^ p)
@@ -149,17 +150,17 @@ variable {B' : DividedPowerRing.{u}} {lam' : (B' : Type u)}
 to `ξ`. -/
 def xiPrimeMap07Q9 :
     DPMorphism (xiDPRing B).dividedPowers (primeDividedPowers B' p lam' hp) :=
-  (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial B Unit (primeDPRing B' p lam' hp)
+  (DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial B Unit (primeDPRing B' p lam' hp)
     ((alphaPAlgebraMapDP B' p lam' hp).comp θ)
     (fun _ => ⟨xiElt B' p lam' 1 0, xiElt_one_zero_mem B' p lam' hp⟩)).exists.choose
 
 /-- The defining property of `Crystalline.xiPrimeMap07Q9`. -/
 theorem xiPrimeMap07Q9_spec :
-    (xiPrimeMap07Q9 p hp θ).comp (setIndexedDividedPowerPolynomialCoefficientDPMorphism B Unit) =
+    (xiPrimeMap07Q9 p hp θ).comp (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism B Unit) =
         (alphaPAlgebraMapDP B' p lam' hp).comp θ ∧
-      ∀ i : Unit, xiPrimeMap07Q9 p hp θ (dividedPowerPolynomialVariable _ i) =
+      ∀ i : Unit, xiPrimeMap07Q9 p hp θ (DividedPowers.dividedPowerPolynomialVariable _ i) =
         xiElt B' p lam' 1 0 :=
-  (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial B Unit (primeDPRing B' p lam' hp)
+  (DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial B Unit (primeDPRing B' p lam' hp)
     ((alphaPAlgebraMapDP B' p lam' hp).comp θ)
     (fun _ => ⟨xiElt B' p lam' 1 0, xiElt_one_zero_mem B' p lam' hp⟩)).exists.choose_spec
 
@@ -255,12 +256,12 @@ abbrev completedPrimeStep07Q9 : DividedPowerRing.{u} :=
 theorem completedPrimeStep07Q9_isNilpotent :
     IsNilpotent (Ideal.Quotient.mk (completedPrimeStep07Q9 B p hp hB lam).ideal
       ((p : ℕ) : (completedPrimeStep07Q9 B p hp hB lam : Type u))) :=
-  isNilpotent_mk_completionIdeal _ p _
+  DividedPowers.isNilpotent_mk_completionIdeal _ p _
 
 /-- **The structure map `B → D'`**, the structure map of the extension followed by the completion
 map, as a divided power morphism. -/
 def completedPrimeStepι07Q9 : B ⟶ completedPrimeStep07Q9 B p hp hB lam :=
-  (completionDPMorphism _ _ p (alphaP_isNilpotent_mk_primeIdeal B p lam hp hB)).comp
+  (DividedPowers.completionDPMorphism _ _ p (alphaP_isNilpotent_mk_primeIdeal B p lam hp hB)).comp
     (alphaPAlgebraMapDP B p lam hp)
 
 /-- The structure map `B → D'` on elements. -/
@@ -384,7 +385,7 @@ end PrimeTower07Q9
 
 section ChainTower
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {p : ℕ} (hp : p ≠ 0)
 
@@ -437,14 +438,14 @@ theorem chainStepQuotient07Q9_aux :
     rw [← h]
     simp only [AdicCompletion.of_eq_algebraMap, map_sub, map_pow]
   rw [h2]
-  exact (completionDPMorphism _ (primeDividedPowers B p _ hp) p _).ideal_comp
+  exact (DividedPowers.completionDPMorphism _ (primeDividedPowers B p _ hp) p _).ideal_comp
     (Ideal.mem_map_of_mem _ (xiElt_one_zero_mem B p _ hp))
 
 /-- **The identification of the next stage modulo its divided power ideal**: the ring map
 `R[z]/(z^p - c) → D'/J'` extending `φ` and sending `z` to the image of `z`, for
 `D' = (B[z]⟨ξ⟩/(ξ - (z^p - λ)))^∧` with `λ` the chosen lift of `c`. -/
 def chainStepQuotient07Q9 :
-    CommRingCat.of (alphaPAlgebra p R c) →+*
+    CommRingCat.of (AlgebraicGeometry.alphaPAlgebra p R c) →+*
       (completedPrimeStep07Q9 B p hp hB (chainLift07Q9 B φ c) : Type u) ⧸
         (completedPrimeStep07Q9 B p hp hB (chainLift07Q9 B φ c)).ideal :=
   Ideal.Quotient.lift _ (Polynomial.eval₂RingHom ((DividedPowerRing.quotientRingHom
@@ -456,7 +457,7 @@ def chainStepQuotient07Q9 :
 
 /-- The identification of the next stage extends `φ`. -/
 theorem chainStepQuotient07Q9_algebraMap (r : R) :
-    chainStepQuotient07Q9 hp B hB φ c (algebraMap R (alphaPAlgebra p R c) r) =
+    chainStepQuotient07Q9 hp B hB φ c (algebraMap R (AlgebraicGeometry.alphaPAlgebra p R c) r) =
       DividedPowerRing.quotientRingHom
         (completedPrimeStepι07Q9 B p hp hB (chainLift07Q9 B φ c)) (φ r) := by
   change Ideal.Quotient.lift _ _ _ (Ideal.Quotient.mk _ (Polynomial.C r)) = _
@@ -475,7 +476,7 @@ theorem chainStepQuotient07Q9_root :
 previous one by a lift `λ_k` of the constant `c_k` of the `k`-th stage of the chain, read in it
 through the identification of the previous stage (`Crystalline.chainLift07Q9`,
 `Crystalline.chainStepQuotient07Q9`). -/
-def chainTower07Q9 : {R : CommRingCat.{v}} → {n : ℕ} → AlphaPChain p R n →
+def chainTower07Q9 : {R : CommRingCat.{v}} → {n : ℕ} → AlgebraicGeometry.AlphaPChain p R n →
     (B : DividedPowerRing.{u}) →
     IsNilpotent (Ideal.Quotient.mk B.ideal ((p : ℕ) : (B : Type u))) →
     (R →+* (B : Type u) ⧸ B.ideal) → PrimeTower07Q9 p B n
@@ -491,7 +492,7 @@ theorem chainTower07Q9_nil : chainTower07Q9 hp (.nil R) B hB φ = .nil B :=
 /-- The tower of a chain whose first stage adjoins a `p`-th root of `c` starts with the completed
 extension by the chosen lift of `c`. -/
 theorem chainTower07Q9_cons {n : ℕ}
-    (rest : AlphaPChain p (CommRingCat.of (alphaPAlgebra p R c)) n) :
+    (rest : AlgebraicGeometry.AlphaPChain p (CommRingCat.of (AlgebraicGeometry.alphaPAlgebra p R c)) n) :
     chainTower07Q9 hp (.cons c rest) B hB φ = .cons hp hB (chainLift07Q9 B φ c)
       (chainTower07Q9 hp rest _ (completedPrimeStep07Q9_isNilpotent B p hp hB _)
         (chainStepQuotient07Q9 hp B hB φ c)) :=
@@ -552,7 +553,7 @@ variable {s t : AffineCrystallineSituation.{u, v}} (σ : AffineCrystallineSituat
   (h₂ : ∀ a, σ.base (τb a) = a) {R : Type v} [CommRing R] (ψ : s.C ≃+* R) (ε : t.C ≃+* R)
   (hε : ∀ x, ε (σ.target x) = ψ x) {κ κ' : Type w} {g : MvPolynomial κ s.A →ₐ[s.A] s.C}
   {g' : MvPolynomial κ' t.A →ₐ[t.A] t.C} (e : κ ≃ κ')
-  (hvar : ∀ k, g' (X (e k)) = σ.target (g (X k)))
+  (hvar : ∀ k, g' (_root_.MvPolynomial.X (e k)) = σ.target (g (_root_.MvPolynomial.X k)))
   (hq : IsNilpotent (Ideal.Quotient.mk (polynomialDividedPowerEnvelope t g').object.ideal
     ((s.p : ℕ) : (polynomialDividedPowerEnvelope t g').object)))
 
@@ -562,8 +563,8 @@ private theorem variableEnvelopeMap07Q9_comp_eq_id
     {g : MvPolynomial κ s.A →ₐ[s.A] s.C} {g' : MvPolynomial κ' t.A →ₐ[t.A] t.C}
     (σ : AffineCrystallineSituation.Hom s t) (τ : AffineCrystallineSituation.Hom t s)
     (e : κ ≃ κ') (e' : κ' ≃ κ) (he : ∀ k, e' (e k) = k) (h : ∀ a, τ.base (σ.base a) = a)
-    (hvar : ∀ k, g' (X (e k)) = σ.target (g (X k)))
-    (hvar' : ∀ v, g (X (e' v)) = τ.target (g' (X v))) :
+    (hvar : ∀ k, g' (_root_.MvPolynomial.X (e k)) = σ.target (g (_root_.MvPolynomial.X k)))
+    (hvar' : ∀ v, g (_root_.MvPolynomial.X (e' v)) = τ.target (g' (_root_.MvPolynomial.X v))) :
     (variableEnvelopeMap07Q9 τ g' g hvar').comp (variableEnvelopeMap07Q9 σ g g' hvar) =
       DPMorphism.id _ := by
   refine (polynomialDividedPowerEnvelope s g).dpMorphism_ext _ _ fun x => ?_
@@ -637,7 +638,7 @@ end ChainIso
 
 section ChainStage
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {s : AffineCrystallineSituation.{u, v}} {κ : Type w} {g : MvPolynomial κ s.A →ₐ[s.A] s.C}
   (hg : Function.Surjective g) (hp0 : s.p ≠ 0) {R : CommRingCat.{v}} (ψ : s.C ≃+* R) (c : R)
@@ -654,7 +655,7 @@ theorem chainStage_lam_mem07Q9 :
     θ.inv (chainLift07Q9 B φ c) - AdicCompletion.of _ _
         ((polynomialDividedPowerEnvelope s g).algebraMap.toRingHom ct) ∈
       (envelopeCompletedDPRing s g).ideal := by
-  set y := AdicCompletion.of (pAdicIdeal (A := (polynomialDividedPowerEnvelope s g).object) s.p) _
+  set y := AdicCompletion.of (DividedPowers.pAdicIdeal (A := (polynomialDividedPowerEnvelope s g).object) s.p) _
     ((polynomialDividedPowerEnvelope s g).algebraMap.toRingHom ct)
   have h1 : θ.hom y - chainLift07Q9 B φ c ∈ B.ideal := by
     rw [← Ideal.Quotient.eq, hφ, hct, RingEquiv.apply_symm_apply, chainLift07Q9_spec]
@@ -670,7 +671,7 @@ theorem chainStage_lam_mem07Q9 :
 
 /-- The `α_p`-extension condition on the new variable. -/
 theorem chainStage_hnone07Q9 :
-    alphaPPresentation s (ψ.symm c) g (X ((Equiv.refl (Option κ)) none)) =
+    alphaPPresentation s (ψ.symm c) g (_root_.MvPolynomial.X ((Equiv.refl (Option κ)) none)) =
       alphaPRoot s (ψ.symm c) :=
   alphaPPresentation_X_none s _ g
 
@@ -783,10 +784,10 @@ theorem chainStageIso07Q9_quotient (x : MvPolynomial (Option κ) s.A) :
         refine (congrArg (Ideal.Quotient.mk _)
           (chainStageIso07Q9_hom_root hg hp0 ψ c hct hB φ θ hφ)).trans ?_
         change _ = chainStepQuotient07Q9 hp0 B hB φ c (alphaPAlgebraEquiv07Q9 rfl ψ c
-          (alphaPPresentation s (ψ.symm c) g (X none)))
+          (alphaPPresentation s (ψ.symm c) g (_root_.MvPolynomial.X none)))
         rw [alphaPPresentation_X_none, alphaPAlgebraEquiv07Q9_root, chainStepQuotient07Q9_root]
       | some k =>
-        have h := chainStageIso07Q9_quotient_rename hg hp0 ψ c hct hB φ θ hφ (X k)
+        have h := chainStageIso07Q9_quotient_rename hg hp0 ψ c hct hB φ θ hφ (_root_.MvPolynomial.X k)
         rw [rename_X] at h
         exact h
   exact RingHom.congr_fun key x
@@ -795,7 +796,7 @@ end ChainStage
 
 section ChainIsoInduction
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- **The completed envelope of a chain presentation is the last stage of the tower of the chain.**
 Let `ch` be a chain `R = R_0 ⟶ ⋯ ⟶ R_n` of `α_p`-extensions, `g : P → C` a surjective presentation
@@ -810,7 +811,7 @@ By induction on the chain: the first stage is `Crystalline.alphaPCompletedEnvelo
 along `θ` (`Crystalline.completedPrimeStepIso07Q9`); the empty chain is
 `Crystalline.completedVariableEnvelopeIso07Q9`. -/
 theorem exists_chainTowerIso07Q9 {p : ℕ} (hp0 : p ≠ 0) : ∀ {R : CommRingCat.{v}} {n : ℕ}
-    (ch : AlphaPChain p R n)
+    (ch : AlgebraicGeometry.AlphaPChain p R n)
     (s : AffineCrystallineSituation.{u, v}) (_hp : s.p = p) (ψ : s.C ≃+* R) {κ : Type w}
     (g : MvPolynomial κ s.A →ₐ[s.A] s.C) (_hg : Function.Surjective g)
     (t : AffineCrystallineSituation.{u, v}) (σ : AffineCrystallineSituation.Hom s t)
@@ -818,8 +819,8 @@ theorem exists_chainTowerIso07Q9 {p : ℕ} (hp0 : p ≠ 0) : ∀ {R : CommRingCa
     (_h₂ : ∀ a, σ.base (τb a) = a) (ε : t.C ≃+* ch.top)
     (_hε : ∀ x, ε (σ.target x) = ch.toTop.hom (ψ x)) {κ' : Type w}
     (g' : MvPolynomial κ' t.A →ₐ[t.A] t.C) (e : κ ⊕ Fin n ≃ κ')
-    (hvar : ∀ k, g' (X (e (Sum.inl k))) = σ.target (g (X k)))
-    (_hroot : ∀ i, g' (X (e (Sum.inr i))) = ε.symm (ch.roots i))
+    (hvar : ∀ k, g' (_root_.MvPolynomial.X (e (Sum.inl k))) = σ.target (g (_root_.MvPolynomial.X k)))
+    (_hroot : ∀ i, g' (_root_.MvPolynomial.X (e (Sum.inr i))) = ε.symm (ch.roots i))
     (hq : IsNilpotent (Ideal.Quotient.mk (polynomialDividedPowerEnvelope t g').object.ideal
       ((s.p : ℕ) : (polynomialDividedPowerEnvelope t g').object)))
     (B : DividedPowerRing.{max u w})
@@ -851,16 +852,16 @@ theorem exists_chainTowerIso07Q9 {p : ℕ} (hp0 : p ≠ 0) : ∀ {R : CommRingCa
       intro y
       change ε.symm (rest.toTop.hom (alphaPAlgebraEquiv07Q9 rfl ψ c (algebraMap s.C _ y))) = _
       rw [alphaPAlgebraEquiv07Q9_algebraMap]
-      change ε.symm ((AlphaPChain.cons c rest).toTop.hom (ψ y)) = _
+      change ε.symm ((AlgebraicGeometry.AlphaPChain.cons c rest).toTop.hom (ψ y)) = _
       rw [← hε, RingEquiv.symm_apply_apply]
-    have hj₁ : ∀ o, g' (X (((optionSumFinEquiv07Q9 κ n).trans e) (Sum.inl o))) =
+    have hj₁ : ∀ o, g' (_root_.MvPolynomial.X (((optionSumFinEquiv07Q9 κ n).trans e) (Sum.inl o))) =
         (alphaPStepHom07Q9 σ (ψ.symm c) T₁ hT).target
-          (alphaPPresentation s (ψ.symm c) g (X o)) := by
+          (alphaPPresentation s (ψ.symm c) g (_root_.MvPolynomial.X o)) := by
       intro o
       cases o with
       | none =>
         rw [alphaPPresentation_X_none]
-        change g' (X (e (Sum.inr 0))) = ε.symm (rest.toTop.hom (alphaPAlgebraEquiv07Q9 rfl ψ c
+        change g' (_root_.MvPolynomial.X (e (Sum.inr 0))) = ε.symm (rest.toTop.hom (alphaPAlgebraEquiv07Q9 rfl ψ c
           (Ideal.Quotient.mk _ Polynomial.X)))
         rw [hroot, alphaPAlgebraEquiv07Q9_root]
         rfl
@@ -887,11 +888,11 @@ end Crystalline
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
-open Crystalline AlgebraicGeometry MvPolynomial
+open Crystalline _root_.AlgebraicGeometry _root_.MvPolynomial
 
 variable (S : GlobalCrystallineSituation.{u}) {V : S.S.scheme.Opens} {W : S.X.Opens}
   (hW : IsAffineOpen W) (hVW : W ≤ sourceToBase S ⁻¹ᵁ V) {X' : Scheme.{u}} (f : X' ⟶ S.X)
-  (hW₂ : IsAffineOpen (f ⁻¹ᵁ W)) {p n : ℕ} (ch : AlphaPChain p Γ(S.X, W) n)
+  (hW₂ : IsAffineOpen (f ⁻¹ᵁ W)) {p n : ℕ} (ch : AlgebraicGeometry.AlphaPChain p Γ(S.X, W) n)
   (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top) (he : f.app W ≫ e.hom = ch.toTop) (hp : S.p = p)
 
 include hp in
@@ -993,7 +994,7 @@ theorem completedEnvelopeMap07Q9_comp_chainEnvelopeTowerIso07Q9 :
         (chainPresentation07Q9_comp_rename S hW hVW f hW₂ ch e) 0 ≫
       (chainEnvelopeTowerIso07Q9 S hW hVW f hW₂ ch e he hp).hom =
       (chainEnvelopeTower07Q9 S hW hVW ch hp).toTop :=
-  DPMorphism.ext <| funext <|
+  DPMorphism.ext <| _root_.funext <|
     chainEnvelopeTowerIso07Q9_hom_completedEnvelopeMap S hW hVW f hW₂ ch e he hp
 
 /-- `DividedPowerRing.dpMorphismCongr` commutes with the identifications `eqToHom` of the rings. -/
@@ -1033,3 +1034,6 @@ theorem envelopeRingMap07Q9_comp_chainEnvelopeTowerThickeningIso07Q9 :
     completedEnvelopeMap07Q9_comp_chainEnvelopeTowerIso07Q9]
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

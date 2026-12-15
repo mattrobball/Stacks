@@ -150,7 +150,7 @@ namespace Stacks.Chow
 has the same length as `A ⧸ (ker φ ⊔ I)`. -/
 private theorem length_quotient_map_eq_length_quotient_sup_ker
     {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B) (hφ : Function.Surjective φ)
-    (I : Ideal A) :
+    (I : _root_.Ideal A) :
     letI : Module A (B ⧸ I.map φ) := Module.compHom _ φ
     Module.length A (B ⧸ I.map φ) = Module.length A (A ⧸ (RingHom.ker φ ⊔ I)) := by
   let _ : Module A (B ⧸ I.map φ) := Module.compHom _ φ
@@ -189,7 +189,7 @@ together with `Stacks.Flatness.ker_stalkMap_eq_map_germ`, whose surjectivity hyp
 because a closed immersion is surjective on sections over an affine open. -/
 theorem ker_stalkMap_eq_idealStalk_ker {X Y : Scheme.{u}} (g : X ⟶ Y) [IsClosedImmersion g]
     (x : X) :
-    RingHom.ker (g.stalkMap x).hom = IdealSheafData.stalk g.ker (g x) := by
+    RingHom.ker (g.stalkMap x).hom = AlgebraicGeometry.IdealSheafData.stalk g.ker (g x) := by
   obtain ⟨U, hxU⟩ := Stacks.Divisors.exists_affineOpens_mem (g x)
   have hVaff : IsAffineOpen (g ⁻¹ᵁ (U : Y.Opens)) := U.property.preimage g
   have hxV : x ∈ g ⁻¹ᵁ (U : Y.Opens) := hxU
@@ -197,7 +197,7 @@ theorem ker_stalkMap_eq_idealStalk_ker {X Y : Scheme.{u}} (g : X ⟶ Y) [IsClose
       (g.appLE (U : Y.Opens) (g ⁻¹ᵁ (U : Y.Opens)) le_rfl).hom := by
     rw [← Scheme.Hom.app_eq_appLE]
     exact g.app_surjective (U : Y.Opens) U.property
-  rw [IdealSheafData.stalk_eq_map_germ g.ker (g x) U hxU, Scheme.Hom.ker_apply g U,
+  rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ g.ker (g x) U hxU, Scheme.Hom.ker_apply g U,
     Stacks.Flatness.ker_stalkMap_eq_map_germ g U.property hVaff le_rfl hxV hxU hsurj,
     ← Scheme.Hom.app_eq_appLE]
 
@@ -209,13 +209,13 @@ stalk map of `g` and the stalk of the ideal sheaf. -/
 theorem length_stalk_quotient_comap_eq {X Y : Scheme.{u}} (g : X ⟶ Y) [IsClosedImmersion g]
     (Z : Y.IdealSheafData) (x : X) :
     Module.length (X.presheaf.stalk x)
-        (X.presheaf.stalk x ⧸ IdealSheafData.stalk (Z.comap g) x) =
+        (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk (Z.comap g) x) =
       Module.length (Y.presheaf.stalk (g x))
         (Y.presheaf.stalk (g x) ⧸
-          (RingHom.ker (g.stalkMap x).hom ⊔ IdealSheafData.stalk Z (g x))) := by
+          (RingHom.ker (g.stalkMap x).hom ⊔ AlgebraicGeometry.IdealSheafData.stalk Z (g x))) := by
   have hsurj : Function.Surjective (g.stalkMap x).hom :=
     SurjectiveOnStalks.stalkMap_surjective g x
-  rw [idealStalk_comap_eq_map g Z x,
+  rw [AlgebraicGeometry.idealStalk_comap_eq_map g Z x,
     ← length_restrictScalars_eq_of_surjective (Y.presheaf.stalk (g x)) (X.presheaf.stalk x)
       (g.stalkMap x).hom hsurj _,
     length_quotient_map_eq_length_quotient_sup_ker (g.stalkMap x).hom hsurj _]
@@ -238,7 +238,7 @@ theorem cycleAssociatedToComap_apply_eq_length
       ((Module.length (Y.presheaf.stalk (g ((Z.comap g).subschemeι ξ.val)))
         (Y.presheaf.stalk (g ((Z.comap g).subschemeι ξ.val)) ⧸
           (RingHom.ker (g.stalkMap ((Z.comap g).subschemeι ξ.val)).hom ⊔
-            IdealSheafData.stalk Z (g ((Z.comap g).subschemeι ξ.val))))).toNat : ℤ) := by
+            AlgebraicGeometry.IdealSheafData.stalk Z (g ((Z.comap g).subschemeι ξ.val))))).toNat : ℤ) := by
   rw [cycleAssociatedToClosedSubscheme_apply C p (Z.comap g).subschemeι k ξ hξ,
     componentMultiplicity_eq_length_stalk,
     ← Stacks.Blowup.Colength.length_idealStalk_quotient_eq_subschemeStalk (Z.comap g) ξ.val,
@@ -254,7 +254,7 @@ private theorem exists_span_eq_ker_stalkMap_of_isLocallyPrincipal {X Y : Scheme.
   obtain ⟨U, hxU, hprin⟩ := hg (g x)
   obtain ⟨t, ht⟩ := Submodule.IsPrincipal.principal (g.ker.ideal U)
   refine ⟨(Y.presheaf.germ (U : Y.Opens) (g x) hxU).hom t, ?_⟩
-  rw [ker_stalkMap_eq_idealStalk_ker, IdealSheafData.stalk_eq_map_germ _ _ U hxU, ht,
+  rw [ker_stalkMap_eq_idealStalk_ker, AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ _ U hxU, ht,
     Ideal.map_span, Set.image_singleton]
 
 /-- The kernel of the stalk map of the zero section is principal at every point: the ideal sheaf
@@ -288,7 +288,7 @@ private theorem exists_cycleAssociatedToComap_apply_eq_length_span
         ((Module.length (Y.presheaf.stalk (g ((Z.comap g).subschemeι ξ.val)))
           (Y.presheaf.stalk (g ((Z.comap g).subschemeι ξ.val)) ⧸
             (Ideal.span {t} ⊔
-              IdealSheafData.stalk Z (g ((Z.comap g).subschemeι ξ.val))))).toNat : ℤ) := by
+              AlgebraicGeometry.IdealSheafData.stalk Z (g ((Z.comap g).subschemeι ξ.val))))).toNat : ℤ) := by
   obtain ⟨t, ht⟩ := hg ((Z.comap g).subschemeι ξ.val)
   refine ⟨t, ?_⟩
   have h := cycleAssociatedToComap_apply_eq_length C p g Z k ξ hξ
@@ -318,7 +318,7 @@ theorem exists_localEquation_cycleAssociatedToZeroFiber_apply_eq_length
             ((projectiveLineProduct f).presheaf.stalk
                 (zeroSection f ((zeroFiber f Z).subschemeι ξ.val)) ⧸
               (Ideal.span {t} ⊔
-                IdealSheafData.stalk Z
+                AlgebraicGeometry.IdealSheafData.stalk Z
                   (zeroSection f ((zeroFiber f Z).subschemeι ξ.val))))).toNat : ℤ) :=
   exists_cycleAssociatedToComap_apply_eq_length_span C f (zeroSection f)
     (exists_span_eq_ker_stalkMap_zeroSection f) Z k ξ hξ
@@ -341,7 +341,7 @@ theorem exists_localEquation_cycleAssociatedToInfinityFiber_apply_eq_length
             ((projectiveLineProduct f).presheaf.stalk
                 (infinitySection f ((infinityFiber f Z).subschemeι ξ.val)) ⧸
               (Ideal.span {t} ⊔
-                IdealSheafData.stalk Z
+                AlgebraicGeometry.IdealSheafData.stalk Z
                   (infinitySection f ((infinityFiber f Z).subschemeι ξ.val))))).toNat : ℤ) :=
   exists_cycleAssociatedToComap_apply_eq_length_span C f (infinitySection f)
     (exists_span_eq_ker_stalkMap_infinitySection f) Z k ξ hξ

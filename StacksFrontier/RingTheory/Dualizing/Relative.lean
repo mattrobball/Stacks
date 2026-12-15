@@ -49,7 +49,8 @@ representing `K`, with no K-flatness hypothesis.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
@@ -185,3 +186,4 @@ theorem isRelativeDualizingComplex_iff (R A : Type u) [CommRing R] [CommRing A]
 end
 
 end Dualizing
+end Stacks

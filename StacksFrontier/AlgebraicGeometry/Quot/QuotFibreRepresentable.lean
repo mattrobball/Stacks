@@ -31,12 +31,13 @@ surjections in `H`; this is the description of the 2-fibre product in the proof 
 * [Stacks Project, Tag 09TU](https://stacks.math.columbia.edu/tag/09TU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
@@ -47,7 +48,7 @@ namespace CategoryTheory
 /-- **The category fibred in groupoids attached to a presheaf of sets is fibred in setoids**, in
 any universe of values: its fibres are the discrete groupoids of the sections. -/
 theorem presheafOfGroupoids_typeToGrpd_isFiberedInSetoids {C : Type*} [Category* C]
-    (F : Cᵒᵖ ⥤ Type*) : (presheafOfGroupoids (F ⋙ typeToGrpd)).p.IsFiberedInSetoids := by
+    (F : Cᵒᵖ ⥤ Type*) : (Functor.IsFiberedInSetoids (presheafOfGroupoids (F ⋙ typeToGrpd)).p) := by
   let p := (presheafOfGroupoids (F ⋙ typeToGrpd)).p
   have hgrp : ∀ U, IsGroupoid (p.Fiber U) := fun U =>
     isGroupoid_fiber_presheafOfGroupoids (F ⋙ typeToGrpd) U
@@ -123,8 +124,9 @@ theorem presheaf_eq_map_eqToHom_of {C : Type*} [Category* C] (F : Cᵒᵖ ⥤ Ty
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
@@ -163,7 +165,7 @@ theorem fibreCls_map {V' U : BigFppfOver B S hS} (f : V' ⟶ U)
   change H.obj.map (eqToHom x'.property.symm).op (D.fibreClassValue y p c x'.val) =
     H.obj.map f.op (H.obj.map (eqToHom x.property.symm).op (D.fibreClassValue y p c x.val))
   have hmor : eqToHom x'.property.symm ≫ φ.hbase = f ≫ eqToHom x.property.symm :=
-    eqToHom_comp_eq_comp_eqToHom_of_fac f ((D.fibreProduct y).val.p.map φ) x'.property x.property
+    CategoryTheory.eqToHom_comp_eq_comp_eqToHom_of_fac f ((D.fibreProduct y).val.p.map φ) x'.property x.property
       (IsHomLift.fac' _ f φ)
   rw [D.fibreClassValue_map y p c φ]
   calc H.obj.map (eqToHom x'.property.symm).op (H.obj.map φ.hbase.op
@@ -225,7 +227,7 @@ theorem fibreArrow_base_left (x : Over V) :
 theorem fibreCls_injective (U : BigFppfOver B S hS) (x z : (D.fibreProduct y).val.p.Fiber U)
     (h : D.fibreCls y p c U x = D.fibreCls y p c U z) : Nonempty (x ≅ z) := by
   have hv := congrArg Subtype.val h
-  have h₀ := presheaf_eq_map_eqToHom_of H.obj (D.fibreBaseEq y x.val) x.property (D.fibreBaseEq y
+  have h₀ := CategoryTheory.presheaf_eq_map_eqToHom_of H.obj (D.fibreBaseEq y x.val) x.property (D.fibreBaseEq y
       z.val) z.property
     (D.fibrePoint y p c x.val).val (D.fibrePoint y p c z.val).val hv
   set E := (D.fibreBaseEq y x.val).trans (x.property.trans
@@ -235,7 +237,7 @@ theorem fibreCls_injective (U : BigFppfOver B S hS) (x z : (D.fibreProduct y).va
     (D.p_fibrePoint y p c x.val).symm.trans ((congrArg _ h₀).trans
       (D.p_app_map_eqToHom y p E _ _ (D.p_fibrePoint y p c z.val)))
   rw [D.fibreArrow_base_left y x.val.x, D.fibreArrow_base_left y z.val.x] at hp'
-  have hx := eq_eqToHom_comp_of_conj _ _ _ _ _ _ hp'
+  have hx := CategoryTheory.eq_eqToHom_comp_of_conj _ _ _ _ _ _ hp'
   have hxz : x.val.x.left = z.val.x.left :=
     (Functor.congr_obj y.w x.val.x).symm.trans (E.trans (Functor.congr_obj y.w z.val.x))
   have hx' : eqToHom hxz ≫ z.val.x.hom = x.val.x.hom := hx.symm
@@ -243,7 +245,7 @@ theorem fibreCls_injective (U : BigFppfOver B S hS) (x z : (D.fibreProduct y).va
   have hal0 : a.left = eqToHom hxz := rfl
   have hal : (D.fibreMapHom y a).base.left = eqToHom E := by
     rw [D.fibreMapHom_base_left_of y a, hal0]
-    exact eqToHom_comp_eqToHom_comp_eqToHom_eq _ _ _ _
+    exact CategoryTheory.eqToHom_comp_eqToHom_comp_eqToHom_eq _ _ _ _
   have h₁ : (D.fibrePoint y p c x.val).val =
       H.obj.map ((D.fibreMapHom y a).base.left).op (D.fibrePoint y p c z.val).val := by
     rw [hal]
@@ -253,10 +255,10 @@ theorem fibreCls_injective (U : BigFppfOver B S hS) (x z : (D.fibreProduct y).va
   have hlift : (D.fibreProduct y).val.p.IsHomLift (𝟙 U) m := by
     refine IsHomLift.of_fac' _ (𝟙 U) m x.property z.property ?_
     change m.hbase = _
-    rw [TwoFibreProductOver.Hom.hbase_eq m, hm]
-    exact eqToHom_comp_eqToHom_comp_eqToHom_eq_id x.val.hx.symm hxz z.val.hx x.property z.property
+    rw [CategoryTheory.TwoFibreProductOver.Hom.hbase_eq m, hm]
+    exact CategoryTheory.eqToHom_comp_eqToHom_comp_eqToHom_eq_id x.val.hx.symm hxz z.val.hx x.property z.property
   have hgpd : IsGroupoid ((D.fibreProduct y).val.p.Fiber U) :=
-    TwoFibreProductOver.fiber_isGroupoid
+    CategoryTheory.TwoFibreProductOver.fiber_isGroupoid
       (Stack.schemeFibredCategory B S hS V).isFiberedInGroupoids
       D.quotCatFiberedInGroupoids.isFiberedInGroupoids U
       (p𝒮 := D.toCoherentSituation.coherentCFG.val.p)
@@ -269,7 +271,7 @@ quotient classified by `Quot_{F/X/B}`.** -/
 theorem kernelSubobject_mem_properlySupportedQuotients (E : CoherentObject D.toCoherentSituation)
     (v : D.baseChangeModule E.T ⟶ E.F) (hv : Epi v) :
     kernelSubobject v ∈ D.properlySupportedQuotients E.T := by
-  let e : D.quotientModule E.T (kernelSubobject v) ≅ E.F := Abelian.cokernelKernelSubobjectIso v
+  let e : D.quotientModule E.T (kernelSubobject v) ≅ E.F := CategoryTheory.Abelian.cokernelKernelSubobjectIso v
   obtain ⟨_, hU, hP⟩ := E.properSupport
   exact ⟨⟨⟨SheafOfModules.IsQuasicoherentOnSite.of_iso e.symm E.quasicoherent,
       IsFlatOver.of_iso B S hS _ e.symm E.flat⟩,
@@ -293,7 +295,7 @@ theorem fibreCls_surjective (U : BigFppfOver B S hS)
     rw [D.fibreArrow_base_left y x]
     change eqToHom (Functor.congr_obj y.w x) ≫ (t ≫ eqToHom cA) ≫
       eqToHom (Functor.congr_obj y.w (Over.mk (𝟙 V))).symm = _
-    exact eqToHom_comp_comp_eqToHom_eqToHom _ _ _ _ _
+    exact CategoryTheory.eqToHom_comp_comp_eqToHom_eqToHom _ _ _ _ _
   let Z : Over (D.fibreBase y).T := Over.mk (D.fibreArrow y x).base
   have hph' : p.hom.app (op (y.obj x).T.left) h' =
       testPoint ((D.fibreTestFunctor (D.fibreBase y)).obj Z) := by
@@ -322,7 +324,7 @@ theorem fibreCls_surjective (U : BigFppfOver B S hS)
   let v : D.baseChangeModule (y.obj x).T ⟶ (y.obj x).F :=
     (D.baseChangeComparison e.base).hom.app D.F ≫ u ≫ (D.cohFibreIso e).hom
   have hv : Epi v :=
-    epi_iso_hom_comp_comp_iso_hom ((D.baseChangeComparison e.base).app D.F) u (D.cohFibreIso e) hu
+    CategoryTheory.epi_iso_hom_comp_comp_iso_hom ((D.baseChangeComparison e.base).app D.F) u (D.cohFibreIso e) hu
   let K := kernelSubobject v
   have hK := D.kernelSubobject_mem_properlySupportedQuotients (y.obj x) v hv
   let T₀ : SchemesOver D.Y := CostructuredArrow.mk (y.obj x).T.hom
@@ -335,7 +337,7 @@ theorem fibreCls_surjective (U : BigFppfOver B S hS)
   have hKK : D.quotientPullback κ K₀ = K := by
     rw [← D.quotientPullback_comp hc, hικ, D.quotientPullback_id hc]
   let q : QuotFamilyOver D (y.obj x).T.left := ⟨(y.obj x).T.hom, K₀, hK₀⟩
-  let eK : (D.cohObject (y.obj x).T K hK).F ≅ (y.obj x).F := Abelian.cokernelKernelSubobjectIso v
+  let eK : (D.cohObject (y.obj x).T K hK).F ≅ (y.obj x).F := CategoryTheory.Abelian.cokernelKernelSubobjectIso v
   let χ := D.cohHomOfData κ hKK hK₀ hK
   let φ₀ : CoherentHom (y.obj x) (D.cohObject T₀ K₀ hK₀) :=
     { base := κ, fibre := χ.fibre ≫ eK.hom
@@ -353,7 +355,7 @@ theorem fibreCls_surjective (U : BigFppfOver B S hS)
       (p := D.toCoherentSituation.coherentCFG.val.p)
       (f := D.toCoherentSituation.coherentCFG.val.p.map φ') φ'
   have hvert : D.toCoherentSituation.coherentCFG.val.p.IsHomLift (𝟙 U) φ' :=
-    IsHomLift.of_fac' _ (𝟙 U) φ' cx cx (hpφ.trans (eqToHom_comp_id_comp_eqToHom cx))
+    IsHomLift.of_fac' _ (𝟙 U) φ' cx cx (hpφ.trans (CategoryTheory.eqToHom_comp_id_comp_eqToHom cx))
   let Qy : D.quotCatFiberedInGroupoids.val.obj := ⟨(y.obj x).T.left, ⟨q⟩⟩
   let P₀ : (D.fibreProduct y).val.obj :=
     { base := U
@@ -370,7 +372,7 @@ theorem fibreCls_surjective (U : BigFppfOver B S hS)
         D.quotientProjection (y.obj x).T K :=
       D.pullMapOf_quotientFibreIso_quotientProjection κ hKK
     have e3 : v ≫ eK.inv = D.quotientProjection (y.obj x).T K :=
-      Abelian.cokernelKernelSubobjectIso_inv_comp v
+      CategoryTheory.Abelian.cokernelKernelSubobjectIso_inv_comp v
     have e4 : D.quotientProjection (y.obj x).T K ≫ eK.hom = v := by
       rw [← e3]
       exact (Category.assoc _ _ _).trans
@@ -386,12 +388,12 @@ theorem fibreCls_surjective (U : BigFppfOver B S hS)
   change H.obj.map (eqToHom rfl).op (H.obj.map (eqToHom (D.fibreBaseEq y P₀).symm).op
     (D.fibrePoint y p c P₀).val) = h
   rw [hpt]
-  exact presheaf_map_eqToHom_three H.obj (A := (y.obj x).T.left) rfl (D.fibreBaseEq y P₀).symm cx h
+  exact CategoryTheory.presheaf_map_eqToHom_three H.obj (A := (y.obj x).T.left) rfl (D.fibreBaseEq y P₀).symm cx h
 
 /-- **The isomorphism classes of the 2-fibre product are classified by the locus of
 surjections.** -/
 def fibreClassifier :
-    (D.fibreProduct y).val.p.IsoClassClassifier (D.fibreSurjLocus y p c).toFunctor where
+    (CategoryTheory.Functor.IsoClassClassifier (D.fibreProduct y).val.p (D.fibreSurjLocus y p c).toFunctor) where
   cls := D.fibreCls y p c
   cls_map := D.fibreCls_map y p c
   injective := D.fibreCls_injective y p c
@@ -404,10 +406,10 @@ theorem isRepresentableByAlgebraicSpace_fibreProduct_of_homRepresentation
     (hopen : IsOpenSubspace B S hS (D.fibreSurjLocus y p c)) :
     IsRepresentableByAlgebraicSpace B S hS (D.fibreProduct y) := by
   rw [isRepresentableByAlgebraicSpace_iff]
-  have hset : (D.fibreProduct y).val.p.IsFiberedInSetoids :=
-    TwoFibreProductOver.structureFunctor_isFiberedInSetoids _ _ _ _ _
+  have hset : (CategoryTheory.Functor.IsFiberedInSetoids (D.fibreProduct y).val.p) :=
+    CategoryTheory.TwoFibreProductOver.structureFunctor_isFiberedInSetoids _ _ _ _ _
       (StacksRepresentableCFG.over_isFiberedInSetoids V)
-      (presheafOfGroupoids_typeToGrpd_isFiberedInSetoids D.quotSitePresheaf)
+      (CategoryTheory.presheafOfGroupoids_typeToGrpd_isFiberedInSetoids D.quotSitePresheaf)
       D.toCoherentSituation.coherentCFG.isFiberedInGroupoids y.w D.quotToCoherentCFG.hom.w
   refine ⟨hset, ?_⟩
   let : (D.fibreProduct y).val.p.IsFibered := (D.fibreProduct y).property.isFibered
@@ -419,3 +421,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

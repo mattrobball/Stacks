@@ -79,32 +79,34 @@ assembled.
 * [Stacks Project, Tag 0GTI](https://stacks.math.columbia.edu/tag/0GTI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Completely decomposed morphisms are surjective -/
 
 /-- A completely decomposed morphism is surjective on points: by definition every point of the
 target is the image of a point of the source, the condition on residue fields being extra. -/
-theorem IsCompletelyDecomposed.surjective {X Y : Scheme.{u}} {f : X ⟶ Y}
+theorem IsCompletelyDecomposed.surjective {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
     (hf : IsCompletelyDecomposed f) : Function.Surjective f :=
   fun y => (hf y).imp fun _ h => h.1
 
 /-- A completely decomposed morphism is surjective, as the morphism property. -/
-theorem IsCompletelyDecomposed.toSurjective {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (hf : IsCompletelyDecomposed f) : Surjective f :=
+theorem IsCompletelyDecomposed.toSurjective {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
+    (hf : IsCompletelyDecomposed f) : AlgebraicGeometry.Surjective f :=
   ⟨hf.surjective⟩
 
 /-! ### Points with trivial residue field extension -/
 
 section ResidueField
 
-variable {X Y S : Scheme.{u}}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}}
 
 /-- Transporting triviality of the residue field extension along an equality of morphisms. -/
 private theorem isIso_residueFieldMap_congr {f g : X ⟶ Y} (e : f = g) (x : X)
@@ -119,9 +121,9 @@ The same statement is `AlgebraicGeometry.isIso_residueFieldMap_of_comp_isOpenImm
 is not used here because its module is about seminormalization and nothing else in it is
 needed. -/
 private theorem isIso_residueFieldMap_cancel_isOpenImmersion
-    (j : X ⟶ Y) [IsOpenImmersion j] (f : Y ⟶ S) (x : X)
+    (j : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j] (f : Y ⟶ S) (x : X)
     (h : IsIso ((j ≫ f).residueFieldMap x)) : IsIso (f.residueFieldMap (j x)) := by
-  rw [Scheme.residueFieldMap_comp] at h
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp] at h
   have hcomp : IsIso (f.residueFieldMap (j x) ≫ j.residueFieldMap x) := h
   exact IsIso.of_isIso_comp_right (f.residueFieldMap (j x)) (j.residueFieldMap x)
 
@@ -130,7 +132,7 @@ trivial residue field extension. -/
 private theorem isIso_residueFieldMap_preimage_ι (f : X ⟶ S) (U : S.Opens) [IsIso (f ∣_ U)]
     (y : (f ⁻¹ᵁ U).toScheme) : IsIso (f.residueFieldMap ((f ⁻¹ᵁ U).ι y)) := by
   refine isIso_residueFieldMap_cancel_isOpenImmersion (f ⁻¹ᵁ U).ι f y ?_
-  rw [← morphismRestrict_ι, Scheme.residueFieldMap_comp]
+  rw [← AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact IsIso.comp_isIso'
     (inferInstance : IsIso (U.ι.residueFieldMap ((f ∣_ U) y)))
     (inferInstance : IsIso ((f ∣_ U).residueFieldMap y))
@@ -147,7 +149,7 @@ theorem exists_isIso_residueFieldMap_of_isIso_morphismRestrict
     rfl
   refine ⟨(f ⁻¹ᵁ U).ι x, ?_, ?_⟩
   · change ((f ⁻¹ᵁ U).ι ≫ f) x = s
-    rw [← morphismRestrict_ι]
+    rw [← AlgebraicGeometry.morphismRestrict_ι]
     change U.ι ((f ∣_ U) x) = s
     rw [hxy]
     rfl
@@ -166,14 +168,14 @@ end ResidueField
 
 section Coprod
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- A point of the target covered with trivial residue field extension by one of two morphisms
 is covered with trivial residue field extension by the morphism out of their coproduct. -/
 theorem exists_isIso_residueFieldMap_coprod_desc (s : S)
     (h : (∃ x : X, f x = s ∧ IsIso (f.residueFieldMap x)) ∨
       ∃ y : Y, g y = s ∧ IsIso (g.residueFieldMap y)) :
-    ∃ z : (X ⨿ Y : Scheme.{u}), coprod.desc f g z = s ∧
+    ∃ z : (X ⨿ Y : AlgebraicGeometry.Scheme.{u}), coprod.desc f g z = s ∧
       IsIso ((coprod.desc f g).residueFieldMap z) := by
   rcases h with ⟨x, hx, hi⟩ | ⟨y, hy, hi⟩
   · refine ⟨(coprod.inl : X ⟶ X ⨿ Y) x, ?_, ?_⟩
@@ -214,7 +216,7 @@ end Coprod
 
 section GenericPoint
 
-variable {X S : Scheme.{u}} [IrreducibleSpace X] (g : X ⟶ S) (U : S.Opens) [IsIso (g ∣_ U)]
+variable {X S : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] (g : X ⟶ S) (U : S.Opens) [IsIso (g ∣_ U)]
 
 /-- If a morphism from an irreducible scheme is an isomorphism over a nonempty open `U`, then
 the image of the generic point lies in `U`. -/
@@ -241,10 +243,10 @@ end GenericPoint
 /-! ### Noetherian induction -/
 
 /-- The source of a proper morphism with Noetherian target is Noetherian. -/
-theorem isNoetherian_source_of_isProper {T S : Scheme.{u}} [IsNoetherian S]
-    (g : T ⟶ S) [IsProper g] : IsNoetherian T :=
-  have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian g
-  have : CompactSpace T := QuasiCompact.compactSpace_of_compactSpace g
+theorem isNoetherian_source_of_isProper {T S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
+    (g : T ⟶ S) [AlgebraicGeometry.IsProper g] : AlgebraicGeometry.IsNoetherian T :=
+  have : AlgebraicGeometry.IsLocallyNoetherian T := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  have : CompactSpace T := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g
   ⟨⟩
 
 /-- Noetherian induction over the closed subsets of a Noetherian space in which the inductive
@@ -299,27 +301,27 @@ strictly smaller closed subsets, and the covers obtained over the two pieces are
 their coproduct, which is still proper; and over an irreducible closed subset the hypothesis
 gives a cover which is an isomorphism over a dense open, so that only the complement of that
 open — again a strictly smaller closed subset — is left to the induction hypothesis. -/
-theorem exists_isProper_isCompletelyDecomposed_of_integral_case {S : Scheme.{u}} [IsNoetherian S]
-    (P : ∀ {T : Scheme.{u}}, (T ⟶ S) → Prop)
-    (hempty : ∀ {T : Scheme.{u}} (g : T ⟶ S), IsEmpty T → P g)
-    (hcoprod : ∀ {T₁ T₂ : Scheme.{u}} (g₁ : T₁ ⟶ S) (g₂ : T₂ ⟶ S), P g₁ → P g₂ →
+theorem exists_isProper_isCompletelyDecomposed_of_integral_case {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
+    (P : ∀ {T : AlgebraicGeometry.Scheme.{u}}, (T ⟶ S) → Prop)
+    (hempty : ∀ {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S), IsEmpty T → P g)
+    (hcoprod : ∀ {T₁ T₂ : AlgebraicGeometry.Scheme.{u}} (g₁ : T₁ ⟶ S) (g₂ : T₂ ⟶ S), P g₁ → P g₂ →
       P (coprod.desc g₁ g₂))
-    (hintegral : ∀ I : S.IdealSheafData, IsIntegral I.subscheme →
-      ∃ (T : Scheme.{u}) (g : T ⟶ I.subscheme), IsProper g ∧ P (g ≫ I.subschemeι) ∧
+    (hintegral : ∀ I : S.IdealSheafData, AlgebraicGeometry.IsIntegral I.subscheme →
+      ∃ (T : AlgebraicGeometry.Scheme.{u}) (g : T ⟶ I.subscheme), AlgebraicGeometry.IsProper g ∧ P (g ≫ I.subschemeι) ∧
         ∃ U : I.subscheme.Opens, Dense (U : Set I.subscheme) ∧ IsIso (g ∣_ U)) :
-    ∃ (T : Scheme.{u}) (g : T ⟶ S),
-      IsProper g ∧ P g ∧ IsCompletelyDecomposed g := by
+    ∃ (T : AlgebraicGeometry.Scheme.{u}) (g : T ⟶ S),
+      AlgebraicGeometry.IsProper g ∧ P g ∧ IsCompletelyDecomposed g := by
   classical
   -- The statement being proved by induction over the closed subsets of `S`: a proper morphism
   -- with `P` whose points with trivial residue field extension cover the closed subset.
   let Q (C : Closeds S) : Prop :=
-    ∃ (T : Scheme.{u}) (g : T ⟶ S), IsProper g ∧ P g ∧
+    ∃ (T : AlgebraicGeometry.Scheme.{u}) (g : T ⟶ S), AlgebraicGeometry.IsProper g ∧ P g ∧
       ∀ s ∈ C, ∃ t : T, g t = s ∧ IsIso (g.residueFieldMap t)
   have hQ : ∀ C, Q C := by
     refine closeds_induction_on_irreducible Q ?_ ?_ ?_
     · -- The empty closed subset: the empty closed subscheme of `S` will do.
       exact ⟨(⊤ : S.IdealSheafData).subscheme, (⊤ : S.IdealSheafData).subschemeι,
-        inferInstance, hempty _ ((Scheme.Hom.ker_eq_top_iff_isEmpty _).mp
+        inferInstance, hempty _ ((AlgebraicGeometry.Scheme.Hom.ker_eq_top_iff_isEmpty _).mp
           (⊤ : S.IdealSheafData).ker_subschemeι), fun s hs => False.elim hs⟩
     · -- A union: take the coproduct of the two covers.
       rintro C D ⟨T₁, g₁, hp₁, hP₁, hc₁⟩ ⟨T₂, g₂, hp₂, hP₂, hc₂⟩
@@ -330,13 +332,13 @@ theorem exists_isProper_isCompletelyDecomposed_of_integral_case {S : Scheme.{u}}
     · -- An irreducible closed subset: use the integral case over its reduced induced structure
       -- and the induction hypothesis on the complement of the dense open.
       intro C hC ih
-      let I := Scheme.IdealSheafData.vanishingIdeal C
+      let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C
       have hrange : Set.range I.subschemeι = (C : Set S) :=
         Scheme.IdealSheafData.range_subschemeι_vanishingIdeal C
       have : IrreducibleSpace I.subscheme :=
         Scheme.IdealSheafData.irreducibleSpace_subscheme S I (hrange ▸ hC)
       obtain ⟨T, g, hp, hP, U, hU, hUiso⟩ :=
-        hintegral I (isIntegral_of_irreducibleSpace_of_isReduced _)
+        hintegral I (AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _)
       have := hp
       have := hUiso
       -- The image of the complement of `U` is a strictly smaller closed subset of `S`.
@@ -362,7 +364,7 @@ theorem exists_isProper_isCompletelyDecomposed_of_integral_case {S : Scheme.{u}}
       by_cases ht : t ∈ U
       · obtain ⟨z, hz, hzg⟩ := exists_isIso_residueFieldMap_of_isIso_morphismRestrict g U t ht
         refine Or.inl ⟨z, congrArg I.subschemeι hz, ?_⟩
-        rw [Scheme.residueFieldMap_comp]
+        rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
         exact IsIso.comp_isIso'
           (isIso_residueFieldMap_of_isPreimmersion I.subschemeι _) hzg
       · exact Or.inr (hc' _ ⟨t, ht, rfl⟩)
@@ -372,3 +374,4 @@ theorem exists_isProper_isCompletelyDecomposed_of_integral_case {S : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -124,22 +124,24 @@ spectrum of a field representing the unique point of the fibre, in place of dece
 * [Stacks Project, Tag 049E](https://stacks.math.columbia.edu/tag/049E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
-local instance hasPullbacks_presheaf_Radicial (B : BigFppfSite.{u}) (S : Scheme.{u})
+local instance hasPullbacks_presheaf_Radicial (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- Shortcut for a single pullback of presheaves on the big fppf site over `S`. -/
 local instance (priority := high) hasPullback_presheaf_Radicial (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -149,14 +151,14 @@ field `k` in the chosen site and every `k`-valued point of the target, the reduc
 fibre is either empty or is represented, over `Spec(k)`, by the spectrum of a purely
 inseparable extension of `k`. -/
 @[stacks 0481]
-def IsRadicial (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def IsRadicial (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) : Prop :=
   ∀ (k : Type u) [Field k] (T : BigFppfOver B S hS)
-    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k))
+    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k))
     (g : yoneda.obj T ⟶ Y),
-    let P := pullback g f
+    let P := Limits.pullback g f
     let hP : IsAlgebraicSpace B S hS P :=
       isAlgebraicSpace_pullback B S hS g f (isAlgebraicSpace_yoneda B S hS T) hX hY
     letI : TopologicalSpace (points B S hS P) := pointTopology B S hS P
@@ -167,47 +169,47 @@ def IsRadicial (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
         letI := hAlg
         IsPurelyInseparable k L ∧
           ∃ (U : BigFppfOver B S hS) (m : U ⟶ T)
-            (eU : (BigFppfOver.toScheme B S hS).obj U ≅ Spec (.of L))
+            (eU : (BigFppfOver.toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec (.of L))
             (e : Z.toFunctor ≅ yoneda.obj U),
             (e.inv ≫ Z.ι ≫ pullback.fst g f = yoneda.map m) ∧
               ((BigFppfOver.toScheme B S hS).map m =
-                eU.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap k L)) ≫ eT.inv)
+                eU.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)) ≫ eT.inv)
 
 
 /-! ### Universal injectivity -/
 
 private theorem specMap_section_unique
     {K L : Type u} [CommRing K] [Nontrivial K] [Field L] [Algebra K L]
-    {a b : Spec (.of K) ⟶ Spec (.of L)}
-    (ha : a ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) = 𝟙 _)
-    (hb : b ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) = 𝟙 _) : a = b := by
-  have hcomp (t : Spec (.of K) ⟶ Spec (.of L))
-      (ht : t ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) = 𝟙 _) :
-      CommRingCat.ofHom (algebraMap K L) ≫ Spec.homEquiv t = 𝟙 _ := by
-    apply Spec.map_injective
+    {a b : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of L)}
+    (ha : a ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) = 𝟙 _)
+    (hb : b ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) = 𝟙 _) : a = b := by
+  have hcomp (t : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of L))
+      (ht : t ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) = 𝟙 _) :
+      CommRingCat.ofHom (algebraMap K L) ≫ AlgebraicGeometry.Spec.homEquiv t = 𝟙 _ := by
+    apply AlgebraicGeometry.Spec.map_injective
     simpa using ht
-  have hsurj (l : L) : algebraMap K L ((Spec.homEquiv b).hom l) = l := by
-    apply (Spec.homEquiv b).hom.injective
+  have hsurj (l : L) : algebraMap K L ((AlgebraicGeometry.Spec.homEquiv b).hom l) = l := by
+    apply (AlgebraicGeometry.Spec.homEquiv b).hom.injective
     simpa using congrArg (fun t : CommRingCat.of K ⟶ CommRingCat.of K =>
-      t.hom ((Spec.homEquiv b).hom l)) (hcomp b hb)
-  apply Spec.homEquiv.injective
+      t.hom ((AlgebraicGeometry.Spec.homEquiv b).hom l)) (hcomp b hb)
+  apply AlgebraicGeometry.Spec.homEquiv.injective
   apply CommRingCat.hom_ext
   apply RingHom.ext
   intro l
   calc
-    (Spec.homEquiv a).hom l = (Spec.homEquiv a).hom
-        (algebraMap K L ((Spec.homEquiv b).hom l)) := by rw [hsurj]
-    _ = (Spec.homEquiv b).hom l := by
+    (AlgebraicGeometry.Spec.homEquiv a).hom l = (AlgebraicGeometry.Spec.homEquiv a).hom
+        (algebraMap K L ((AlgebraicGeometry.Spec.homEquiv b).hom l)) := by rw [hsurj]
+    _ = (AlgebraicGeometry.Spec.homEquiv b).hom l := by
       simpa using congrArg (fun t : CommRingCat.of K ⟶ CommRingCat.of K =>
-        t.hom ((Spec.homEquiv b).hom l)) (hcomp a ha)
+        t.hom ((AlgebraicGeometry.Spec.homEquiv b).hom l)) (hcomp a ha)
 
 private theorem eq_of_comp_yoneda_map_eq_id
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {K L : Type u} [Field K] [Field L] [Algebra K L] {T U : BigFppfOver B S hS} (m : U ⟶ T)
-    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of K))
-    (eU : (BigFppfOver.toScheme B S hS).obj U ≅ Spec (.of L))
+    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of K))
+    (eU : (BigFppfOver.toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec (.of L))
     (hstruct : (BigFppfOver.toScheme B S hS).map m =
-      eU.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ eT.inv)
+      eU.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ eT.inv)
     {v₁ v₂ : yoneda.obj T ⟶ yoneda.obj U}
     (h₁ : v₁ ≫ yoneda.map m = 𝟙 _) (h₂ : v₂ ≫ yoneda.map m = 𝟙 _) : v₁ = v₂ := by
   have hsection (v : yoneda.obj T ⟶ yoneda.obj U) (hv : v ≫ yoneda.map m = 𝟙 _) :
@@ -221,8 +223,8 @@ private theorem eq_of_comp_yoneda_map_eq_id
     simpa only [← yoneda.map_comp, ← yoneda.map_id] using hv
   have hsectionSpec (m' : T ⟶ U) (hm' : m' ≫ m = 𝟙 T) :
       (eT.inv ≫ (BigFppfOver.toScheme B S hS).map m' ≫ eU.hom) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap K L)) = 𝟙 _ := by
-    have hbase : eU.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) = 𝟙 _ := by
+    have hbase : eU.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) =
         (BigFppfOver.toScheme B S hS).map m ≫ eT.hom := by
       rw [hstruct]
       simp
@@ -241,9 +243,9 @@ private theorem eq_of_comp_yoneda_map_eq_id
 
 attribute [local instance] pointTopology in
 private theorem exists_lift_reducedClosedSubspace_yoneda
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace B S hS P)
-    {T : BigFppfOver B S hS} (hT : IsReduced ((BigFppfOver.toScheme B S hS).obj T))
+    {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T))
     (p : yoneda.obj T ⟶ P) :
     ∃ r : yoneda.obj T ⟶ (reducedClosedSubspace B S hS P hP Set.univ isClosed_univ).toFunctor,
       r ≫ (reducedClosedSubspace B S hS P hP Set.univ isClosed_univ).ι = p :=
@@ -251,7 +253,7 @@ private theorem exists_lift_reducedClosedSubspace_yoneda
     B S hS hP (isAlgebraicSpace_yoneda B S hS T) _
     (isClosedSubspace_reducedClosedSubspace B S hS P hP Set.univ isClosed_univ)
     ((exists_atlas_iff_of_representable B S hS
-      (yoneda.obj T) (fun V : Scheme.{u} => IsReduced V) T (Iso.refl _)).2 hT) p).2 (by
+      (yoneda.obj T) (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced V) T (Iso.refl _)).2 hT) p).2 (by
     intro z _
     rw [range_pointsMap_ι_reducedClosedSubspace B S hS P hP Set.univ isClosed_univ]
     exact Set.mem_univ _)
@@ -265,14 +267,14 @@ radicial hypothesis identifies with the spectrum of a purely inseparable extensi
 field over that field. A scheme-theoretic section of such a spectrum over the base field is
 unique, so the two factorisations agree, and hence so do the sections. -/
 private theorem eq_of_isRadicial_section
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y)
     (hf : IsRadicial B S hS hX hY f)
-    {K : Type u} [Field K] (hKsite : B.Contains (Spec (.of K)))
-    (s : Spec (.of K) ⟶ S)
+    {K : Type u} [Field K] (hKsite : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (s : AlgebraicGeometry.Spec (.of K) ⟶ S)
     {x y : X.obj (Opposite.op
       (Over.mk (⟨s⟩ : B.obj hKsite ⟶ B.obj hS) : BigFppfOver B S hS))}
     (hxy : f.app (Opposite.op
@@ -290,17 +292,17 @@ private theorem eq_of_isRadicial_section
       (yonedaEquiv_symm_naturality_right T f y).trans
         ((congrArg yonedaEquiv.symm hxy.symm).trans
           (yonedaEquiv_symm_naturality_right T f x).symm)
-  let P := pullback g f
+  let P := Limits.pullback g f
   let hP : IsAlgebraicSpace B S hS P :=
     isAlgebraicSpace_pullback B S hS g f (isAlgebraicSpace_yoneda B S hS T) hX hY
   let _ : TopologicalSpace (points B S hS P) := pointTopology B S hS P
   let Z := reducedClosedSubspace B S hS P hP Set.univ isClosed_univ
-  have eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of K) := Iso.refl _
+  have eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of K) := Iso.refl _
   let p₁ : yoneda.obj T ⟶ P := pullback.lift (𝟙 _) ix (by simp [g, ix])
   let p₂ : yoneda.obj T ⟶ P := pullback.lift (𝟙 _) iy (by simp [hcomp, g, iy])
   have liftZ (p : yoneda.obj T ⟶ P) : ∃ r : yoneda.obj T ⟶ Z.toFunctor, r ≫ Z.ι = p :=
     exists_lift_reducedClosedSubspace_yoneda B S hS hP (by
-      change IsReduced (Spec (.of K))
+      change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of K))
       infer_instance) p
   obtain ⟨r₁, hr₁⟩ := liftZ p₁
   obtain ⟨r₂, hr₂⟩ := liftZ p₂
@@ -333,7 +335,7 @@ point, or the spectrum of a purely inseparable extension, and a scheme-theoretic
 such a spectrum over the base field is unique; two points of the fibre therefore agree. -/
 @[stacks 0482, ega "I 3.5.11" "radicial => univ. inj."]
 theorem universallyInjective_of_isRadicial
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
@@ -365,18 +367,18 @@ the induced map on homomorphisms into an algebraic closure is injective. -/
 private theorem isPurelyInseparable_of_universallyInjective_specMap
     (k L : Type u) [Field k] [Field L] [Algebra k L]
     (h : _root_.AlgebraicGeometry.UniversallyInjective
-      (Spec.map (CommRingCat.ofHom (algebraMap k L)))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)))) :
     IsPurelyInseparable k L := by
   have : Nonempty (L →+* AlgebraicClosure L) := ⟨algebraMap L (AlgebraicClosure L)⟩
   apply IsPurelyInseparable.of_injective_comp_algebraMap k L (AlgebraicClosure L)
   intro a b hab
-  have hinj := ((tfae_universallyInjective
-    (Spec.map (CommRingCat.ofHom (algebraMap k L)))).out 1 2).mp h
-  have heq : Spec.map (CommRingCat.ofHom a) = Spec.map (CommRingCat.ofHom b) := by
+  have hinj := ((AlgebraicGeometry.tfae_universallyInjective
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)))).out 1 2).mp h
+  have heq : AlgebraicGeometry.Spec.map (CommRingCat.ofHom a) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom b) := by
     apply hinj (AlgebraicClosure L)
-    simpa only [← Spec.map_comp, ← CommRingCat.ofHom_comp] using
-      congrArg (fun t => Spec.map (CommRingCat.ofHom t)) hab
-  exact congrArg CommRingCat.Hom.hom (Spec.map_injective heq)
+    simpa only [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp] using
+      congrArg (fun t => AlgebraicGeometry.Spec.map (CommRingCat.ofHom t)) hab
+  exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective heq)
 
 /-! ### Universally injective morphisms which are radicial -/
 
@@ -384,7 +386,7 @@ section Converse
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A monomorphism of presheaves on the big fppf site of `S` is universally injective: each of
 its base changes is again a monomorphism, and a monomorphism is injective on points. -/
@@ -399,9 +401,9 @@ private theorem universallyInjective_of_mono'
 the spectrum of a field is a subsingleton. -/
 private theorem subsingleton_points_yoneda_of_isoSpec
     (T : BigFppfOver B S hS) (k : Type u) [Field k]
-    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k)) :
+    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k)) :
     Subsingleton (points B S hS (yoneda.obj T)) := by
-  have h1 : Subsingleton (Spec (.of k)) := by
+  have h1 : Subsingleton (AlgebraicGeometry.Spec (.of k)) := by
     change Subsingleton (PrimeSpectrum k); infer_instance
   have h2 : Subsingleton ((BigFppfOver.toScheme B S hS).obj T) :=
     ⟨fun x y => eT.hom.injective (h1.elim _ _)⟩
@@ -412,9 +414,9 @@ is surjectivity of the underlying morphism of schemes. -/
 private theorem surjective_map_of_isSurjective_yoneda
     {M T : BigFppfOver B S hS} (m : M ⟶ T)
     (hm : IsSurjective B S hS (yoneda.map m)) :
-    Surjective ((BigFppfOver.toScheme B S hS).map m) :=
+    AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map m) :=
   MorphismProperty.of_relative_map
-    (P := MorphismProperty.inverseImage (@Surjective.{u})
+    (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)) (F := yoneda)
     ((presheafSurjective_iff_isSurjective_yoneda B S hS (yoneda.obj T)
       (isAlgebraicSpace_yoneda B S hS T) M (yoneda.map m)).2 hm)
@@ -431,14 +433,14 @@ private theorem isClosedImmersion_of_isImmersion_of_isSurjective
   intro a b g fst snd hp
   have : _root_.AlgebraicGeometry.IsImmersion
       ((BigFppfOver.toScheme B S hS).map snd) := himm.property g fst snd hp
-  have : Surjective ((BigFppfOver.toScheme B S hS).map snd) :=
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map snd) :=
     ((presheafSurjective_iff_isSurjective B S hS hF hG h himm.rep).2
       hsurj).property g fst snd hp
   change _root_.AlgebraicGeometry.IsClosedImmersion
     ((BigFppfOver.toScheme B S hS).map snd)
   rw [_root_.AlgebraicGeometry.IsClosedImmersion.iff_isPreimmersion]
   refine ⟨inferInstance, ?_⟩
-  rw [Set.range_eq_univ.mpr (Scheme.Hom.surjective _)]
+  rw [Set.range_eq_univ.mpr (AlgebraicGeometry.Scheme.Hom.surjective _)]
   exact isClosed_univ
 
 /-- Universal injectivity of a morphism between presheaves represented by objects of the site
@@ -468,16 +470,16 @@ private theorem universallyInjective_map_of_universallyInjective_yoneda
 
 private theorem exists_isPurelyInseparable_of_universallyInjective_yoneda
     {k L : Type u} [Field k] [Field L] {M T : BigFppfOver B S hS} (m : M ⟶ T)
-    (eU : (BigFppfOver.toScheme B S hS).obj M ≅ Spec (.of L))
-    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k))
+    (eU : (BigFppfOver.toScheme B S hS).obj M ≅ AlgebraicGeometry.Spec (.of L))
+    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k))
     (hinjm : UniversallyInjective B S hS (yoneda.map m)) :
     ∃ _ : Algebra k L, IsPurelyInseparable k L ∧
       (BigFppfOver.toScheme B S hS).map m =
-        eU.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap k L)) ≫ eT.inv := by
+        eU.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)) ≫ eT.inv := by
   let Q := BigFppfOver.toScheme B S hS
   have hinjQ : _root_.AlgebraicGeometry.UniversallyInjective (Q.map m) :=
     universallyInjective_map_of_universallyInjective_yoneda B S hS m hinjm
-  obtain ⟨φ, hφ⟩ := Spec.map_surjective (eU.inv ≫ Q.map m ≫ eT.hom)
+  obtain ⟨φ, hφ⟩ := AlgebraicGeometry.Spec.map_surjective (eU.inv ≫ Q.map m ≫ eT.hom)
   let inst : Algebra k L := (show k →+* L from CommRingCat.Hom.hom φ).toAlgebra
   have hofhom : CommRingCat.ofHom (algebraMap k L) = φ := rfl
   have hpure : IsPurelyInseparable k L := by
@@ -497,8 +499,8 @@ object of the site over a field has a subsingleton point set. -/
 private theorem subsingleton_points_pullback_of_universallyInjective
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (hinj : UniversallyInjective B S hS f)
     {T : BigFppfOver B S hS} {k : Type u} [Field k]
-    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k)) (g : yoneda.obj T ⟶ Y) :
-    Subsingleton (points B S hS (pullback g f)) :=
+    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k)) (g : yoneda.obj T ⟶ Y) :
+    Subsingleton (points B S hS (Limits.pullback g f)) :=
   have := subsingleton_points_yoneda_of_isoSpec B S hS T k eT
   ⟨fun _ _ => hinj (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) g (Subsingleton.elim _ _)⟩
 
@@ -511,13 +513,13 @@ private theorem exists_isPurelyInseparable_of_mono_pullback
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hinj : UniversallyInjective B S hS f)
     {k L : Type u} [Field k] [Field L] {M T : BigFppfOver B S hS}
-    (eU : (BigFppfOver.toScheme B S hS).obj M ≅ Spec (.of L))
-    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k))
-    (g : yoneda.obj T ⟶ Y) (i : yoneda.obj M ⟶ pullback g f) [Mono i] :
+    (eU : (BigFppfOver.toScheme B S hS).obj M ≅ AlgebraicGeometry.Spec (.of L))
+    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k))
+    (g : yoneda.obj T ⟶ Y) (i : yoneda.obj M ⟶ Limits.pullback g f) [Mono i] :
     ∃ (m : M ⟶ T) (_ : Algebra k L), IsPurelyInseparable k L ∧
       yoneda.map m = i ≫ pullback.fst g f ∧
       (BigFppfOver.toScheme B S hS).map m =
-        eU.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap k L)) ≫ eT.inv := by
+        eU.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)) ≫ eT.inv := by
   have hm : yoneda.map (yoneda.preimage (i ≫ pullback.fst g f)) = i ≫ pullback.fst g f :=
     yoneda.map_preimage _
   have hinjm : UniversallyInjective B S hS (i ≫ pullback.fst g f) :=
@@ -546,7 +548,7 @@ theorem isRadicial_of_universallyInjective_of_isDecent
     IsRadicial B S hS hX hY f := by
   classical
   intro k _ T eT g
-  let P := pullback g f
+  let P := Limits.pullback g f
   let hP : IsAlgebraicSpace B S hS P :=
     isAlgebraicSpace_pullback B S hS g f (isAlgebraicSpace_yoneda B S hS T) hX hY
   let Z := reducedClosedSubspace B S hS P hP Set.univ isClosed_univ
@@ -555,7 +557,7 @@ theorem isRadicial_of_universallyInjective_of_isDecent
   have hZalg : IsAlgebraicSpace B S hS Z.toFunctor :=
     (isClosedSubspace_reducedClosedSubspace B S hS P hP Set.univ isClosed_univ).1
   have hZred : HasEtaleLocalProperty B S hS Z.toFunctor
-      (fun W : Scheme.{u} => IsReduced W) :=
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W) :=
     hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS P hP Set.univ isClosed_univ
   have hZsub : Subsingleton (points B S hS Z.toFunctor) :=
     ⟨fun x y => pointsMap_injective_of_mono B S hS Z.ι (hPsub.elim _ _)⟩
@@ -621,25 +623,25 @@ field `K` in the chosen site and every `K`-valued point of the target, the point
 is a singleton and the fibre admits, over `Spec(K)`, a monomorphism from the spectrum of a purely
 inseparable extension of `K`. -/
 @[stacks 049E "the definition of a weakly radicial morphism"]
-def IsWeaklyRadicial (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def IsWeaklyRadicial (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (_hX : IsAlgebraicSpace B S hS X) (_hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) : Prop :=
   ∀ (K : Type u) [Field K] (T : BigFppfOver B S hS)
-    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of K))
+    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of K))
     (g : yoneda.obj T ⟶ Y),
-    let P := pullback g f
+    let P := Limits.pullback g f
     (Nonempty (points B S hS P) ∧ Subsingleton (points B S hS P)) ∧
       ∃ (L : Type u) (hL : Field L) (hAlg : Algebra K L),
         letI := hL
         letI := hAlg
         IsPurelyInseparable K L ∧
           ∃ (U : BigFppfOver B S hS) (m : U ⟶ T)
-            (eU : (BigFppfOver.toScheme B S hS).obj U ≅ Spec (.of L))
+            (eU : (BigFppfOver.toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec (.of L))
             (i : yoneda.obj U ⟶ P),
             Mono i ∧ (i ≫ pullback.fst g f = yoneda.map m) ∧
               ((BigFppfOver.toScheme B S hS).map m =
-                eU.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ eT.inv)
+                eU.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ eT.inv)
 
 /-- A weakly radicial morphism of algebraic spaces is surjective.
 
@@ -647,7 +649,7 @@ Every point of the target is the class of a field-valued point, whose associated
 nonempty point set; the point set of the spectrum of the field is a subsingleton, so the two
 projections of such a point of the fibre exhibit the given point of the target as an image. -/
 theorem isSurjective_of_isWeaklyRadicial
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hf : IsWeaklyRadicial B S hS hX hY f) :
@@ -657,14 +659,14 @@ theorem isSurjective_of_isWeaklyRadicial
   let T : BigFppfOver B S hS :=
     Over.mk (⟨p.toBase⟩ : B.obj p.contained ⟶ B.obj hS)
   let g : yoneda.obj T ⟶ Y := yonedaEquiv.symm p.value
-  have eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of p.carrier) := Iso.refl _
+  have eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of p.carrier) := Iso.refl _
   obtain ⟨⟨⟨z⟩, -⟩, -⟩ := hf p.carrier T eT g
   let q : FieldValuedPoint B S hS (yoneda.obj T) :=
     { carrier := p.carrier, contained := p.contained, toBase := p.toBase, value := 𝟙 T }
-  refine ⟨pointsMap B S hS (pullback g f) (pullback.snd g f) z, ?_⟩
+  refine ⟨pointsMap B S hS (Limits.pullback g f) (pullback.snd g f) z, ?_⟩
   have hval : g.app (Opposite.op T) (𝟙 T) = p.value :=
     yonedaEquiv.apply_symm_apply p.value
-  have hfst : pointsMap B S hS (pullback g f) (pullback.fst g f) z =
+  have hfst : pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) z =
       q.class B S hS (yoneda.obj T) :=
     (subsingleton_points_yoneda_of_isoSpec B S hS T p.carrier eT).elim _ _
   have htarget : pointsMap B S hS (yoneda.obj T) g (q.class B S hS (yoneda.obj T)) =
@@ -674,14 +676,14 @@ theorem isSurjective_of_isWeaklyRadicial
       ⟨p, ⟨𝟙 _, ?_⟩, FieldValuedPoint.dominates_refl B S hS Y p⟩
     change Y.map (𝟙 (Opposite.op T)) (g.app (Opposite.op T) (𝟙 T)) = p.value
     simpa using hval
-  calc pointsMap B S hS X f (pointsMap B S hS (pullback g f) (pullback.snd g f) z)
-      = pointsMap B S hS (pullback g f) (pullback.snd g f ≫ f) z := by
+  calc pointsMap B S hS X f (pointsMap B S hS (Limits.pullback g f) (pullback.snd g f) z)
+      = pointsMap B S hS (Limits.pullback g f) (pullback.snd g f ≫ f) z := by
         rw [pointsMap_comp]
         rfl
-    _ = pointsMap B S hS (pullback g f) (pullback.fst g f ≫ g) z := by
+    _ = pointsMap B S hS (Limits.pullback g f) (pullback.fst g f ≫ g) z := by
         rw [pullback.condition]
     _ = pointsMap B S hS (yoneda.obj T) g
-          (pointsMap B S hS (pullback g f) (pullback.fst g f) z) := by
+          (pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) z) := by
         rw [pointsMap_comp]
         rfl
     _ = p.class B S hS Y := by rw [hfst, htarget]
@@ -696,18 +698,18 @@ produces a section of the fibre's projection, hence a `k`-valued point of the so
 given one. -/
 @[stacks 049E "surjectivity on k-points for k algebraically closed"]
 theorem surjective_app_of_isWeaklyRadicial
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hf : IsWeaklyRadicial B S hS hX hY f)
-    (k : Type u) [Field k] [IsAlgClosed k] (hk : B.Contains (Spec (.of k)))
-    (s : Spec (.of k) ⟶ S) :
+    (k : Type u) [Field k] [IsAlgClosed k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (s : AlgebraicGeometry.Spec (.of k) ⟶ S) :
     Function.Surjective (f.app (Opposite.op
       (Over.mk (⟨s⟩ : B.obj hk ⟶ B.obj hS) : BigFppfOver B S hS))) := by
   intro y
   let T : BigFppfOver B S hS := Over.mk (⟨s⟩ : B.obj hk ⟶ B.obj hS)
   let g : yoneda.obj T ⟶ Y := yonedaEquiv.symm y
-  have eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k) := Iso.refl _
+  have eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k) := Iso.refl _
   obtain ⟨-, L, hL, hAlg, hPI, _U, m, _eU, i, -, hproj, hstruct⟩ := hf k T eT g
   have : IsIso (CommRingCat.ofHom (algebraMap k L)) := by
     rw [ConcreteCategory.isIso_iff_bijective]
@@ -737,7 +739,7 @@ section PropertyBeta
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 049E, the analogue of Stacks 0484.** A surjective, universally injective morphism
 of algebraic spaces over `S` with property `(β)` is weakly radicial.
@@ -764,7 +766,7 @@ theorem isWeaklyRadicial_of_universallyInjective_of_hasPropertyBeta
     IsWeaklyRadicial B S hS hX hY f := by
   classical
   intro K _ T eT g
-  let P := pullback g f
+  let P := Limits.pullback g f
   let hP : IsAlgebraicSpace B S hS P :=
     isAlgebraicSpace_pullback B S hS g f (isAlgebraicSpace_yoneda B S hS T) hX hY
   have hPsub := subsingleton_points_pullback_of_universallyInjective B S hS f hinj eT g
@@ -786,7 +788,7 @@ theorem isWeaklyRadicial_of_universallyInjective_of_hasPropertyBeta
   let L := p.carrier
   let M : BigFppfOver B S hS := p.siteObject
   let i : yoneda.obj M ⟶ P := fieldMorphism B S hS P p
-  have eU : (BigFppfOver.toScheme B S hS).obj M ≅ Spec (.of L) := Iso.refl _
+  have eU : (BigFppfOver.toScheme B S hS).obj M ≅ AlgebraicGeometry.Spec (.of L) := Iso.refl _
   obtain ⟨m, inst, hpure, hm, hstr⟩ :=
     exists_isPurelyInseparable_of_mono_pullback B S hS hX hY f hinj eU eT g i
   exact ⟨L, inferInstance, inst, hpure, M, m, eU, i, hmono, hm.symm, hstr⟩
@@ -797,7 +799,7 @@ private theorem isEmpty_points_pullback_yoneda_of_isEmpty
     {Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (E : BigFppfOver B S hS)
     (hE : IsEmpty ((BigFppfOver.toScheme B S hS).obj E))
     (f : yoneda.obj E ⟶ Y) (g : Y' ⟶ Y) :
-    IsEmpty (points B S hS (pullback g f)) := by
+    IsEmpty (points B S hS (Limits.pullback g f)) := by
   refine ⟨fun x => ?_⟩
   obtain ⟨p, -⟩ := Quot.exists_rep x
   let a : p.siteObject ⟶ E := (pullback.snd g f).app _ p.value
@@ -813,17 +815,17 @@ The corrected statement, with surjectivity added, is
 `AlgebraicGeometry.Space.isWeaklyRadicial_of_universallyInjective_of_hasPropertyBeta`. -/
 @[stacks 049E "the analogue of Lemma 0484 without surjectivity is false: a counterexample"]
 theorem exists_universallyInjective_hasPropertyBeta_not_isWeaklyRadicial
-    (K : Type u) [Field K] (hK : B.Contains (Spec (.of K))) (s : Spec (.of K) ⟶ S) :
+    (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (s : AlgebraicGeometry.Spec (.of K) ⟶ S) :
     ∃ (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
       (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y),
       UniversallyInjective B S hS f ∧ HasPropertyBeta B S hS f ∧
         ¬ IsWeaklyRadicial B S hS hX hY f := by
   let T : BigFppfOver B S hS := Over.mk (⟨s⟩ : B.obj hK ⟶ B.obj hS)
-  let e : Spec (.of PUnit.{u + 1}) ⟶ Spec (.of K) :=
-    Spec.map (CommRingCat.ofHom
+  let e : AlgebraicGeometry.Spec (.of PUnit.{u + 1}) ⟶ AlgebraicGeometry.Spec (.of K) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       { toFun := fun _ => PUnit.unit, map_one' := rfl, map_mul' := fun _ _ => rfl,
         map_zero' := rfl, map_add' := fun _ _ => rfl } : CommRingCat.of K ⟶ _)
-  have hE : B.Contains (Spec (.of PUnit.{u + 1})) := by
+  have hE : B.Contains (AlgebraicGeometry.Spec (.of PUnit.{u + 1})) := by
     rw [BigFppfSite.Contains, Scheme.size_Spec]
     exact max_lt B.aleph0_lt_cutoff (lt_of_le_of_lt (by simp) B.aleph0_lt_cutoff)
   let E : BigFppfOver B S hS := Over.mk (⟨e ≫ s⟩ : B.obj hE ⟶ B.obj hS)
@@ -839,7 +841,7 @@ theorem exists_universallyInjective_hasPropertyBeta_not_isWeaklyRadicial
     exact hasFiniteRelationFibersAtEveryPoint_of_isEmpty_points B S hS _
       (isEmpty_points_pullback_yoneda_of_isEmpty B S hS E hEmpty _ g)
   · intro h
-    have eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of K) := Iso.refl _
+    have eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of K) := Iso.refl _
     obtain ⟨⟨⟨x⟩, -⟩, -⟩ := h K T eT (𝟙 _)
     exact (isEmpty_points_pullback_yoneda_of_isEmpty B S hS E hEmpty _ _).elim x
 
@@ -848,3 +850,4 @@ end PropertyBeta
 end AlgebraicGeometry.Space
 
 end
+end Stacks

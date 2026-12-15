@@ -94,7 +94,7 @@ those two, which are correspondingly more general than the source's; the declara
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Abelian
-open StacksDraft.UnboundedLeftDerivedFunctor
+open _root_.Stacks.StacksDraft.UnboundedLeftDerivedFunctor
 
 universe u u₁ v w
 

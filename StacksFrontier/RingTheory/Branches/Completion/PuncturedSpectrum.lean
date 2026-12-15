@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.RingTheory.Branches.Completion.HenselizationToCompletion
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -22,11 +23,11 @@ spectrum of `Â` is disconnected if and only if that of `Aʰ` is.
 
 universe u v w x y
 
-open Topology
-open IsLocalRing
-open scoped TensorProduct
+open _root_.Topology
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- Two ideals with zero product whose common zero locus is the closed point annihilate each
 other's conormal modules up to a power of the maximal ideal. -/
@@ -123,7 +124,7 @@ theorem not_isConnected_puncturedSpectrum_adicCompletion_iff_henselization
     (A : Type u) (Ah : Type v)
     [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     [CommRing Ah] [IsLocalRing Ah] [Algebra A Ah]
-    [IsHenselization A (ResidueField A) Ah] :
+    [IsLocalRing.IsHenselization A (ResidueField A) Ah] :
     let Ahat := AdicCompletion (maximalIdeal A) A
     (¬ _root_.IsConnected {p : PrimeSpectrum Ahat | p.asIdeal ≠ maximalIdeal Ahat}) ↔
       ¬ _root_.IsConnected {p : PrimeSpectrum Ah | p.asIdeal ≠ maximalIdeal Ah} := by
@@ -132,9 +133,9 @@ theorem not_isConnected_puncturedSpectrum_adicCompletion_iff_henselization
   let Ahat := AdicCompletion (maximalIdeal A) A
   obtain ⟨f⟩ := exists_algHom_adicCompletion_of_isHenselization A Ah
   have : IsLocalHom f.toRingHom := isLocalHom_of_isHenselization_algHom f
-  have : HenselianLocalRing Ah := IsHenselization.henselian (R := A) (L := ResidueField A)
+  have : HenselianLocalRing Ah := IsLocalRing.IsHenselization.henselian (R := A) (L := ResidueField A)
   have hm : (maximalIdeal Ah).map f.toRingHom = maximalIdeal Ahat := by
-    rw [← IsHenselization.map_maximalIdeal (R := A) (L := ResidueField A) (Rh := Ah),
+    rw [← IsLocalRing.IsHenselization.map_maximalIdeal (R := A) (L := ResidueField A) (Rh := Ah),
       Ideal.map_map]
     exact (congrArg (fun g : A →+* Ahat => (maximalIdeal A).map g)
       f.comp_algebraMap).trans (AdicCompletion.maximalIdeal_eq_map_of_fg
@@ -211,3 +212,4 @@ theorem not_isConnected_puncturedSpectrum_adicCompletion_iff_henselization
         (hJh ▸ Ideal.map_le_iff_le_comap.mpr hpJ)
 
 end
+end Stacks

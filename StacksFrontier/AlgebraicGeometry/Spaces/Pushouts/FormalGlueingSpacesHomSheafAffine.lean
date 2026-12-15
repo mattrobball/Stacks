@@ -32,21 +32,23 @@ which is bijective on affine objects is an isomorphism.
 * [Stacks Project, Tag 0AF6](https://stacks.math.columbia.edu/tag/0AF6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Every object of the big fppf site is covered, in its topology, by the affine opens of its
 underlying scheme. -/
 theorem exists_affineOpens_mem_topology (V : BigFppfOver B S hS) :
     ∃ (I : Type u) (Vi : I → BigFppfOver B S hS) (ui : ∀ i, Vi i ⟶ V),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (Vi i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Vi i))) ∧
         Sieve.ofArrows Vi ui ∈ BigFppfOver.topology B S hS V := by
   choose Vi ui hu hrange hVaff using fun U => BigFppfOver.exists_affineOpen_restrict B S hS V U
   refine ⟨_, Vi, ui, hVaff, ?_⟩
@@ -54,12 +56,12 @@ theorem exists_affineOpens_mem_topology (V : BigFppfOver B S hS) :
   rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
   apply Precoverage.generate_mem_toGrothendieck
   rw [bigFppfPrecoverage_eq_comap, Precoverage.mem_comap_iff, Presieve.map_ofArrows]
-  refine (Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨fun y => ?_, fun U => ?_⟩
+  refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨fun y => ?_, fun U => ?_⟩
   swap
   · have : _root_.AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (ui U).left) := hu U
     exact ⟨inferInstance, inferInstance⟩
   have hy : y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj V).Opens) := trivial
-  rw [← iSup_affineOpens_eq_top] at hy
+  rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hy
   obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.1 hy
   refine ⟨U, ?_⟩
   change y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (ui U))
@@ -70,7 +72,7 @@ underlying scheme is an isomorphism. -/
 theorem isIso_of_bijective_app_of_isAffine {A A' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hA : Presheaf.IsSheaf (BigFppfOver.topology B S hS) A)
     (hA' : Presheaf.IsSheaf (BigFppfOver.topology B S hS) A') (α : A ⟶ A')
-    (h : ∀ V : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    (h : ∀ V : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       Function.Bijective (α.app (op V))) : IsIso α := by
   rw [isSheaf_iff_isSheaf_of_type] at hA hA'
   have inj : ∀ V : BigFppfOver B S hS, Function.Injective (α.app (op V)) := by
@@ -104,8 +106,9 @@ theorem isIso_of_bijective_app_of_isAffine {A A' : (BigFppfOver B S hS)ᵒᵖ �
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable (D : FormalGlueingSituation B S hS)
 
 /-- The pair attached to a section `t` of a space `T` over `X`: the composite `t ≫ T.hom`
@@ -175,7 +178,7 @@ theorem eq_of_glueSectionsOfSpace_eq (T : spacesOverX D) {W : BigFppfOver B S hS
 /-- The canonical morphism `toHomPresheaf D T` is an isomorphism provided the restriction functor
 `formalGlueingFunctor D` is full on morphisms from affine schemes over `X` to `T`. -/
 theorem isIso_toHomPresheaf (T : spacesOverX D)
-    (hfull : ∀ (V : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    (hfull : ∀ (V : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       ∀ (w : yoneda.obj V ⟶ D.X)
         (φ : (formalGlueingFunctor D).1.obj ⟨Over.mk w, isAlgebraicSpace_yoneda B S hS V⟩ ⟶
           (formalGlueingFunctor D).1.obj T),
@@ -203,3 +206,4 @@ theorem isIso_toHomPresheaf (T : spacesOverX D)
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

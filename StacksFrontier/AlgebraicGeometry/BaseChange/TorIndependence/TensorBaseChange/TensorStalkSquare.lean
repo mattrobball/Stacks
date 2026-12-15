@@ -22,7 +22,7 @@ is invertible when the one for `N` is.
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 open scoped TensorProduct ChangeOfRings
-open RingTheory.TorIndependence
+open _root_.Stacks.RingTheory.TorIndependence
 
 universe u
 
@@ -33,20 +33,20 @@ attribute [local instance] HasDerivedCategory.standard
 /-- The comparison `alphaH A A'` is natural: for a map `φ : K ⟶ L` of complexes of `A`-modules it
 intertwines the derived extension of scalars of `φ` with the termwise extension of scalars of `φ`.
 -/
-theorem alphaH_naturality {A A' : Type u} [CommRing A] [CommRing A'] [Algebra A A']
+theorem _root_.Stacks.RingTheory.TorIndependence.alphaH_naturality {A A' : Type u} [CommRing A] [CommRing A'] [Algebra A A']
     {K L : CochainComplex (ModuleCat.{u} A) ℤ} (φ : K ⟶ L) :
-    (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+    (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         (algebraMap A A')).functor.map (DerivedCategory.Q.map φ) ≫ alphaH A A' L =
       alphaH A A' K ≫ DerivedCategory.Q.map
         (((ModuleCat.extendScalars (algebraMap A A')).mapHomologicalComplex
           (ComplexShape.up ℤ)).map φ) :=
-  (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+  (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
     (algebraMap A A')).comparison.naturality φ
 
 /-- Naturality of `alphaH A A'` for a map `φ : K ⟶ P ⊗ N` into a tensor product of complexes. -/
-theorem alphaH_naturality_tensor {A A' : Type u} [CommRing A] [CommRing A'] [Algebra A A']
+theorem _root_.Stacks.RingTheory.TorIndependence.alphaH_naturality_tensor {A A' : Type u} [CommRing A] [CommRing A'] [Algebra A A']
     {K P N : CochainComplex (ModuleCat.{u} A) ℤ} (φ : K ⟶ P ⊗ N) :
-    (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+    (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         (algebraMap A A')).functor.map (DerivedCategory.Q.map φ) ≫ alphaH A A' (P ⊗ N) =
       alphaH A A' K ≫ DerivedCategory.Q.map
         (((ModuleCat.extendScalars (algebraMap A A')).mapHomologicalComplex
@@ -57,7 +57,7 @@ end RingTheory.TorIndependence
 
 namespace Stacks.ModuleSkyscraper
 
-open AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace
+open _root_.AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace
 
 attribute [local instance] HasDerivedCategory.standard
   Stacks.Cohomology.DerivedPullbackTensor.modulePullback_preservesAntidiagonalCoproducts
@@ -175,7 +175,7 @@ theorem isIso_ring_tensor_stalk (w : g' ≫ f = f' ≫ g)
     letI : Algebra (S.presheaf.stalk (f (g' x'))) (X.presheaf.stalk (g' x')) :=
       ((f.stalkMap (g' x')).hom).toAlgebra
     letI : Algebra (S.presheaf.stalk (f (g' x'))) (S'.presheaf.stalk (f' x')) :=
-      (baseStalkMap f g f' g' w x').toAlgebra
+      (AlgebraicGeometry.baseStalkMap f g f' g' w x').toAlgebra
     letI : Algebra (S.presheaf.stalk (f (g' x'))) (X'.presheaf.stalk x') :=
       (((g'.stalkMap x').hom).comp ((f.stalkMap (g' x')).hom)).toAlgebra
     letI : Algebra (X.presheaf.stalk (g' x')) (X'.presheaf.stalk x') :=
@@ -185,7 +185,7 @@ theorem isIso_ring_tensor_stalk (w : g' ≫ f = f' ≫ g)
     letI : IsScalarTower (S.presheaf.stalk (f (g' x'))) (X.presheaf.stalk (g' x'))
         (X'.presheaf.stalk x') := IsScalarTower.of_algebraMap_eq' rfl
     letI : IsScalarTower (S.presheaf.stalk (f (g' x'))) (S'.presheaf.stalk (f' x'))
-        (X'.presheaf.stalk x') := IsScalarTower.of_algebraMap_eq' (stalkMap_square f g f' g' w x')
+        (X'.presheaf.stalk x') := IsScalarTower.of_algebraMap_eq' (AlgebraicGeometry.stalkMap_square f g f' g' w x')
     ∀ (M : Submonoid (X.presheaf.stalk (g' x') ⊗[S.presheaf.stalk (f (g' x'))]
         S'.presheaf.stalk (f' x'))),
       (letI := (baseChangeTensorRingMap (R := S.presheaf.stalk (f (g' x')))
@@ -215,7 +215,7 @@ theorem isIso_ring_tensor_stalk (w : g' ≫ f = f' ≫ g)
   let : Algebra (S.presheaf.stalk (f (g' x'))) (X.presheaf.stalk (g' x')) :=
     ((f.stalkMap (g' x')).hom).toAlgebra
   let : Algebra (S.presheaf.stalk (f (g' x'))) (S'.presheaf.stalk (f' x')) :=
-    (baseStalkMap f g f' g' w x').toAlgebra
+    (AlgebraicGeometry.baseStalkMap f g f' g' w x').toAlgebra
   let : Algebra (S.presheaf.stalk (f (g' x'))) (X'.presheaf.stalk x') :=
     (((g'.stalkMap x').hom).comp ((f.stalkMap (g' x')).hom)).toAlgebra
   let : Algebra (X.presheaf.stalk (g' x')) (X'.presheaf.stalk x') :=
@@ -225,7 +225,7 @@ theorem isIso_ring_tensor_stalk (w : g' ≫ f = f' ≫ g)
   let : IsScalarTower (S.presheaf.stalk (f (g' x'))) (X.presheaf.stalk (g' x'))
       (X'.presheaf.stalk x') := IsScalarTower.of_algebraMap_eq' rfl
   let : IsScalarTower (S.presheaf.stalk (f (g' x'))) (S'.presheaf.stalk (f' x'))
-      (X'.presheaf.stalk x') := IsScalarTower.of_algebraMap_eq' (stalkMap_square f g f' g' w x')
+      (X'.presheaf.stalk x') := IsScalarTower.of_algebraMap_eq' (AlgebraicGeometry.stalkMap_square f g f' g' w x')
   have key := isIso_ringBaseChangeCohomologyMap_tensor M hloc ((stk (g' x')).obj P) hP
     ((stk (g' x')).obj N) ((stk x').obj W)
     ((pullbackStalkComplex g' x' N).hom ≫ (stk x').map a) h n

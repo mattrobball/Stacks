@@ -33,6 +33,7 @@ site with isomorphic fibre functors have isomorphic fibre functors on presheaves
   element.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -40,6 +41,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u v w v' u'
 
 namespace CategoryTheory.CategoryOfElements
+open scoped _root_.CategoryTheory.CategoryOfElements
 
 variable {C : Type v} [Category.{w} C] {P Q : C ⥤ Type u}
 
@@ -109,15 +111,16 @@ end CategoryTheory.CategoryOfElements
 /-! ### Two points with isomorphic fibres have isomorphic fibre functors -/
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.CategoryOfElements
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.CategoryOfElements _root_.CategoryTheory.CategoryOfElements
 
 variable {C : Type v} [Category.{w} C] {J : GrothendieckTopology C}
     {A : Type u'} [Category.{v'} A] [HasColimitsOfSize.{u, u} A]
 
 /-- Two points of a site with isomorphic fibre functors have isomorphic fibre functors on
 presheaves. -/
-public def presheafFiberIsoOfFiberIso (Φ Ψ : Point.{u} J) (e : Φ.fiber ≅ Ψ.fiber) :
+public def presheafFiberIsoOfFiberIso (Φ Ψ : CategoryTheory.GrothendieckTopology.Point.{u} J) (e : Φ.fiber ≅ Ψ.fiber) :
     Φ.presheafFiber (A := A) ≅ Ψ.presheafFiber :=
   Functor.isoWhiskerLeft
     ((Functor.whiskeringLeft Ψ.fiber.Elementsᵒᵖ Cᵒᵖ A).obj (Functor.Elements.π Ψ.fiber).op)
@@ -125,13 +128,13 @@ public def presheafFiberIsoOfFiberIso (Φ Ψ : Point.{u} J) (e : Φ.fiber ≅ Ψ
 
 /-- Two points of a site with isomorphic fibre functors have isomorphic fibre functors on
 sheaves. -/
-public def sheafFiberIsoOfFiberIso (Φ Ψ : Point.{u} J) (e : Φ.fiber ≅ Ψ.fiber) :
+public def sheafFiberIsoOfFiberIso (Φ Ψ : CategoryTheory.GrothendieckTopology.Point.{u} J) (e : Φ.fiber ≅ Ψ.fiber) :
     Φ.sheafFiber (A := A) ≅ Ψ.sheafFiber :=
   Functor.isoWhiskerLeft (sheafToPresheaf J A) (presheafFiberIsoOfFiberIso Φ Ψ e)
 
 /-- The comparison of fibre functors induced by an isomorphism of fibre functors carries the germ
 of a section at a lift of the one point to its germ at the corresponding lift of the other. -/
-public theorem toPresheafFiber_presheafFiberIsoOfFiberIso (Φ Ψ : Point.{u} J)
+public theorem toPresheafFiber_presheafFiberIsoOfFiberIso (Φ Ψ : CategoryTheory.GrothendieckTopology.Point.{u} J)
     (e : Φ.fiber ≅ Ψ.fiber) (P : Cᵒᵖ ⥤ A) (V : C) (v : Φ.fiber.obj V) :
     Φ.toPresheafFiber V v P ≫ (presheafFiberIsoOfFiberIso Φ Ψ e (A := A)).hom.app P =
       Ψ.toPresheafFiber V (e.hom.app V v) P :=
@@ -140,7 +143,7 @@ public theorem toPresheafFiber_presheafFiberIsoOfFiberIso (Φ Ψ : Point.{u} J)
 
 /-- `CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_presheafFiberIsoOfFiberIso` for
 the inverse comparison. -/
-public theorem toPresheafFiber_presheafFiberIsoOfFiberIso_inv (Φ Ψ : Point.{u} J)
+public theorem toPresheafFiber_presheafFiberIsoOfFiberIso_inv (Φ Ψ : CategoryTheory.GrothendieckTopology.Point.{u} J)
     (e : Φ.fiber ≅ Ψ.fiber) (P : Cᵒᵖ ⥤ A) (V : C) (y : Ψ.fiber.obj V) :
     Ψ.toPresheafFiber V y P ≫ (presheafFiberIsoOfFiberIso Φ Ψ e (A := A)).inv.app P =
       Φ.toPresheafFiber V (e.inv.app V y) P := by
@@ -155,3 +158,4 @@ end CategoryTheory.GrothendieckTopology.Point
 
 
 end
+end Stacks

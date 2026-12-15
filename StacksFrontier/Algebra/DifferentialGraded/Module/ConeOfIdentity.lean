@@ -52,9 +52,10 @@ are left to be inferred here, since nothing below relates them.
   [Tag 09JW](https://stacks.math.columbia.edu/tag/09JW).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -108,3 +109,4 @@ theorem toHomotopyCategory_map_eq_zero_of_factors_mappingCone_id
 end DifferentialGradedModule
 
 end
+end Stacks

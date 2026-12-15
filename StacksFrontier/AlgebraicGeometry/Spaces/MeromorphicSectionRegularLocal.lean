@@ -61,15 +61,17 @@ not a matter of convenience.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Restriction of a multiple of a meromorphic section.**  Restricting `x • s|_V` to a chart
 `Z` over `V` gives `x|_Z • s|_Z`: restriction in a presheaf of modules is semilinear, and `s`
@@ -182,8 +184,8 @@ theorem isRegularMeromorphicSection_of_chartDiagram
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (N : Modules.{u, u} B S hS X.obj X.property)
     (s : MeromorphicSection.{u, u} B S hS X.obj X.property N)
     (h : ∀ d : ChartDiagram B S hS X.obj Y.obj f.hom,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
-      IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
       Function.Injective fun r :
           (Stacks.SheafOfModules.Tensor.ringSheaf
             (meromorphicRingedSite B S hS X.obj X.property).O).obj.obj (op d.U) ↦
@@ -198,3 +200,4 @@ theorem isRegularMeromorphicSection_of_chartDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

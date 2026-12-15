@@ -36,8 +36,8 @@ is an injective `E`-linear map carrying the geometric Frobenius at `y` to `τ(φ
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
-open AlgebraicGeometry.SmallEtale.LAdicSheaf
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
+open _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf
 open scoped Pointwise Matrix
 
 universe u
@@ -46,34 +46,34 @@ namespace Stacks.EtaleCohomology
 
 section Isogeny
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
   {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] (F : LAdicSheaf.CoefficientSheaf B X ℓ O)
-  {r : ℕ} (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
+  {r : ℕ} (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
   (φ : F.toLAdicSheaf ⟶ LAdicSheaf.representationSheaf B X x ρ hρ)
   (ψ : LAdicSheaf.representationSheaf B X x ρ hρ ⟶ F.toLAdicSheaf)
 
 /-- **`ψ ∘ o ∘ φ` is the endomorphism of `ℱ_ρ` induced by its matrix.** -/
 public theorem isogenyCoefficientEnd_eq_representationLAdicSheafMap (o : O) :
-    haveI := compactSpace_etaleFundamentalGroup X.obj x
+    haveI := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
     (isogenyCoefficientEnd B X x F ρ hρ φ ψ o).asHom =
       representationLAdicSheafMap B X x
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x)
         (continuous_integralModel ρ hρ) (continuous_integralModel ρ hρ)
         (isogenyCoefficientMatrix B X x F ρ hρ φ ψ o)
         (isogenyCoefficientMatrix_mul B X x F ρ hρ φ ψ o) :=
-  have := compactSpace_etaleFundamentalGroup X.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   eq_representationLAdicSheafMap_representationLAdicSheafHomMatrix B X x _ _ _
 
 end Isogeny
@@ -87,27 +87,27 @@ of the stalks at `ȳ` of the maps `Gₙ → j_* F_{V,n}` adjoint to `χₙ` are 
 there is an injective `E`-linear map from the rational stalk `ℚ_ℓ ⊗ G_ȳ` to the
 `τ(I_y)`-invariants of `E^m` carrying the geometric Frobenius at `y` to `τ(φ Fr⁻¹)`. -/
 public def CurveSpecializationMapInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
-        V.obj] [IsAffine V.obj]
+    [AlgebraicGeometry.IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
+        V.obj] [AlgebraicGeometry.IsAffine V.obj]
     (k : Type u) [Field k] [Fintype k] (f : V.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    (_ : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (_ : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar]
     [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
     (p n : ℕ) [Fact p.Prime] [CharP k p] (_ : Fintype.card k = p ^ n) (_ : ℓ ≠ p)
     -- the curve `W ⊇ V` and the missing point `y`
-    (W : B.Scheme) [IsNoetherian W.obj] (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW]
+    (W : B.Scheme) [AlgebraicGeometry.IsNoetherian W.obj] (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW]
     [QuasiCompact fW] [IsSeparated fW] [SmoothOfRelativeDimension 1 fW]
     (eW : W.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion eW]
     (_ : eW ≫ Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) = fW)
@@ -152,14 +152,14 @@ public def CurveSpecializationMapInput : Prop :=
     (_ : ∀ o : O, ((G.inverseImage (ObjectProperty.homMk jW : V ⟶ W)).act o).asHom ≫ χ =
       χ ≫ (FV.act o).asHom)
     -- the representation of `F_V` (the data of `exists_restrictScalarsRep_of_isLisse`)
-    (r : ℕ) (ρ : EtaleFundamentalGroup V.obj ((algebraicClosureGeometricPoint
+    (r : ℕ) (ρ : AlgebraicGeometry.EtaleFundamentalGroup V.obj ((AlgebraicGeometry.algebraicClosureGeometricPoint
       (V.obj.residueField (genericPoint V.obj)) Ω).map
           (V.obj.fromSpecResidueField (genericPoint V.obj)))
         →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
     (φ : FV.toLAdicSheaf ⟶ LAdicSheaf.representationSheaf B V _ ρ hρ)
     (ψ : LAdicSheaf.representationSheaf B V _ ρ hρ ⟶ FV.toLAdicSheaf) (N : ℕ)
     (hφψ : φ ≫ ψ = (ℓ ^ N) • 𝟙 _) (hψφ : ψ ≫ φ = (ℓ ^ N) • 𝟙 _)
-    (m : ℕ) (τ : EtaleFundamentalGroup V.obj ((algebraicClosureGeometricPoint
+    (m : ℕ) (τ : AlgebraicGeometry.EtaleFundamentalGroup V.obj ((AlgebraicGeometry.algebraicClosureGeometricPoint
       (V.obj.residueField (genericPoint V.obj)) Ω).map
           (V.obj.fromSpecResidueField (genericPoint V.obj)))
         →* GL (Fin m) E)
@@ -168,7 +168,7 @@ public def CurveSpecializationMapInput : Prop :=
     (_ : ∀ e : E, Qm * isogenyCoefficientAlgHom B V _ FV ρ hρ φ ψ N E hφψ hψφ hOE e * Pm =
       restrictScalarsMatrix b (Matrix.scalar (Fin m) e))
     (_ : ∀ g, Qm * (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))
-        (haveI := compactSpace_etaleFundamentalGroup V.obj ((algebraicClosureGeometricPoint
+        (haveI := AlgebraicGeometry.compactSpace_etaleFundamentalGroup V.obj ((AlgebraicGeometry.algebraicClosureGeometricPoint
           (V.obj.residueField (genericPoint V.obj)) Ω).map
             (V.obj.fromSpecResidueField (genericPoint V.obj)))
          integralModel ρ hρ g)).val * Pm = (restrictScalarsRep b τ g).val)
@@ -188,12 +188,12 @@ public def CurveSpecializationMapInput : Prop :=
           (Stacks.FundamentalGroup.curvePointInertia V.obj L Ω A P).subtype),
       Function.Injective sp ∧
       sp ∘ₗ G.rationalStalkFrobenius E y hyf =
-        ((Matrix.toLin' ((τ ((galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr⁻¹) :
+        ((Matrix.toLin' ((τ ((AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr⁻¹) :
           GL (Fin m) E) : Matrix (Fin m) (Fin m) E)).restrict
         (toLin'_mem_invariants_of_mem_normalizer τ
           (Stacks.FundamentalGroup.curvePointInertia V.obj L Ω A P)
           (map_inv_mem_normalizer_map_inertia A (V.obj.residueField (genericPoint V.obj)) L P
-            (galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr hFrD))) ∘ₗ sp
+            (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr hFrD))) ∘ₗ sp
 
 
 attribute [local instance] moduleCat_hasLimitsOfSize
@@ -211,13 +211,13 @@ theorem curveSpecializationMapInput : CurveSpecializationMapInput.{u} := by
   let := IsIntegralClosure.MulSemiringAction A (V.obj.residueField (genericPoint V.obj)) L
     (integralClosure A L)
   have : Finite (W.obj.residueField y) := hyf
-  let x : GeometricPoint V.obj := (algebraicClosureGeometricPoint
+  let x : AlgebraicGeometry.GeometricPoint V.obj := (AlgebraicGeometry.algebraicClosureGeometricPoint
     (V.obj.residueField (genericPoint V.obj)) Ω).map (V.obj.fromSpecResidueField
         (genericPoint V.obj))
-  have := compactSpace_etaleFundamentalGroup V.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup V.obj x
   let ρ₀ := integralModel ρ hρ
   have hρ₀ : Continuous ρ₀ := continuous_integralModel ρ hρ
-  let s : GeometricPoint W.obj := Stacks.Frobenius.geometricPointAt W.obj y
+  let s : AlgebraicGeometry.GeometricPoint W.obj := Stacks.Frobenius.geometricPointAt W.obj y
   let jV : V ⟶ W := ObjectProperty.homMk jW
   let ℱ := LAdicSheaf.representationSheaf B V x ρ hρ
   let χ' : AlgebraicGeometry.SmallEtale.LAdicSheaf.inverseImage jV G.toLAdicSheaf ⟶
@@ -336,7 +336,7 @@ theorem curveSpecializationMapInput : CurveSpecializationMapInput.{u} := by
     refine ((LAdicSheaf.stalkLevelLimitMap_eq_iff S hS hT v _).2 fun n => ?_).symm
     exact (hε7 n _ g hg).symm.trans (hmv _ v n)
   let Fs := LAdicSheaf.stalkEnd B W ℓ G.toLAdicSheaf (Stacks.Frobenius.frobeniusPointHom W.obj y)
-  let gF := (galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr⁻¹
+  let gF := (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr⁻¹
   have hF : ∀ v, sI (Fs v) = (ρ₀ gF).val *ᵥ sI v := by
     intro v
     refine (LAdicSheaf.stalkLevelLimitMap_eq_iff S hS hT _ _).2 fun n => ?_
@@ -354,7 +354,7 @@ theorem curveSpecializationMapInput : CurveSpecializationMapInput.{u} := by
     (toLin'_mem_invariants_of_mem_normalizer τ
       (Stacks.FundamentalGroup.curvePointInertia V.obj L Ω A P)
       (map_inv_mem_normalizer_map_inertia A (V.obj.residueField (genericPoint V.obj)) L P
-        (galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr hFrD))
+        (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr hFrD))
 
 /-- **`Stacks.EtaleCohomology.CurveSpecializationInput` holds.** -/
 theorem curveSpecializationInput : CurveSpecializationInput.{u} := by

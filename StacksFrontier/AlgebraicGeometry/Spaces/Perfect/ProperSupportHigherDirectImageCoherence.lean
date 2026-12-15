@@ -42,15 +42,17 @@ coherent by Stacks 08AR.
 * [Stacks Project, Tag 0D6E](https://stacks.math.columbia.edu/tag/0D6E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -60,7 +62,7 @@ attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjec
 
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -108,12 +110,12 @@ images of `𝓖` along the affine `i` vanish (Stacks 073H), so `Ri_*(𝓖[0]) �
 `R(i ≫ f)_* ≅ Rf_* ∘ Ri_*` (Stacks 0D6E) gives the identification on cohomology. -/
 theorem exists_closedSubspace_higherDirectImage_iso (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
     (hsupp : HasProperSupport B S hS X.property Y.property f.hom hf
         ((SheafOfModules.toSheaf _).obj F)) :
     ∃ (W : AlgebraicSpaces B S hS) (i : W ⟶ X) (G : Modules.{u, u} B S hS W.obj W.property),
-      IsClosedImmersion B S hS i.hom ∧ G.IsQuasicoherentOnSite ∧
+      IsClosedImmersion B S hS i.hom ∧ (SheafOfModules.IsQuasicoherentOnSite G) ∧
       IsCoherent B S hS W.obj W.property G ∧
         IsProper B S hS (i ≫ f).hom ∧
         ∀ p : ℕ,
@@ -156,7 +158,7 @@ By `AlgebraicGeometry.Space.exists_closedSubspace_higherDirectImage_iso`,
 @[stacks 08GC, ega "III 3.2.1" "more general", ega "III 4.1.10" "more general"]
 theorem isCoherent_higherDirectImage_of_hasProperSupport (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
     (hsupp : HasProperSupport B S hS X.property Y.property f.hom hf
         ((SheafOfModules.toSheaf _).obj F))
@@ -176,7 +178,7 @@ Stacks 073G bounds its higher direct images of quasi-coherent modules.  This is 
 from above in the proof of Stacks 08GK. -/
 theorem exists_isZero_higherDirectImage_of_hasProperSupport (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hYqc : IsQuasiCompactSpace B S hS Y.obj)
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
     (hsupp : HasProperSupport B S hS X.property Y.property f.hom hf
@@ -195,3 +197,4 @@ theorem exists_isZero_higherDirectImage_of_hasProperSupport (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

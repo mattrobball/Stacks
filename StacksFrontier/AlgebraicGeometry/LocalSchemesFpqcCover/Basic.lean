@@ -55,33 +55,35 @@ any of the closed points of the family unless `i = j`.
 * [Stacks Project, Tag 022B](https://stacks.math.columbia.edu/tag/022B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The canonical morphism `Spec 𝒪_{X, x} ⟶ X` is flat, available to instance search. -/
-instance instFlatFromSpecStalk (X : Scheme.{u}) (x : X) : Flat (X.fromSpecStalk x) :=
+instance instFlatFromSpecStalk (X : AlgebraicGeometry.Scheme.{u}) (x : X) : AlgebraicGeometry.Flat (X.fromSpecStalk x) :=
   flat_fromSpecStalk X x
 
 /-- If an open subset contains `x`, then it contains every point specializing to `x`. -/
-theorem mem_of_specializes_of_isOpen {X : Scheme.{u}} {V : Set X} (hV : IsOpen V) {x y : X}
+theorem mem_of_specializes_of_isOpen {X : AlgebraicGeometry.Scheme.{u}} {V : Set X} (hV : IsOpen V) {x y : X}
     (hx : x ∈ V) (hy : y ⤳ x) : y ∈ V :=
   hy.mem_open hV hx
 
 namespace LocalSchemesCover
 
-variable {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
   (hs : ∀ i, s i ∈ closedPoints S)
 
 /-- The members of the covering family: the open complement of the family of closed points for
 `none`, and the local scheme at `s i` for `some i`. -/
-noncomputable def obj : Option I → Scheme.{u}
+noncomputable def obj : Option I → AlgebraicGeometry.Scheme.{u}
   | none => (complementOfClosedPoints s hs).toScheme
-  | some i => Spec (S.presheaf.stalk (s i))
+  | some i => AlgebraicGeometry.Spec (S.presheaf.stalk (s i))
 
 /-- The morphisms of the covering family: the open immersion of the complement for `none`, and
 the canonical morphism from the local scheme for `some i`. -/
@@ -90,14 +92,14 @@ noncomputable def map : (a : Option I) → obj s hs a ⟶ S
   | some i => S.fromSpecStalk (s i)
 
 /-- Every member of the covering family is flat over `S`. -/
-instance (a : Option I) : Flat (map s hs a) := by
+instance (a : Option I) : AlgebraicGeometry.Flat (map s hs a) := by
   cases a with
-  | none => exact inferInstanceAs (Flat (complementOfClosedPoints s hs).ι)
-  | some i => exact inferInstanceAs (Flat (S.fromSpecStalk (s i)))
+  | none => exact inferInstanceAs (AlgebraicGeometry.Flat (complementOfClosedPoints s hs).ι)
+  | some i => exact inferInstanceAs (AlgebraicGeometry.Flat (S.fromSpecStalk (s i)))
 
 /-- The local scheme at `s i` is quasi-compact. -/
 instance (i : I) : CompactSpace (obj s hs (some i)) :=
-  inferInstanceAs (CompactSpace (Spec (S.presheaf.stalk (s i))))
+  inferInstanceAs (CompactSpace (AlgebraicGeometry.Spec (S.presheaf.stalk (s i))))
 
 /-- The image of the open complement is the open complement. -/
 theorem range_map_none :
@@ -107,12 +109,12 @@ theorem range_map_none :
 /-- The image of the local scheme at `s i` is the set of points specializing to `s i`. -/
 theorem range_map_some (i : I) :
     Set.range (map s hs (some i)) = { y | y ⤳ s i } :=
-  Scheme.range_fromSpecStalk
+  AlgebraicGeometry.Scheme.range_fromSpecStalk
 
 /-- Every point of the local scheme at `s i` maps to a point specializing to `s i`. -/
 theorem specializes_map_some (i : I) (z : obj s hs (some i)) :
     (map s hs (some i)) z ⤳ s i :=
-  (Scheme.range_fromSpecStalk (x := s i)).le ⟨z, rfl⟩
+  (AlgebraicGeometry.Scheme.range_fromSpecStalk (x := s i)).le ⟨z, rfl⟩
 
 /-- Membership in the open complement, unfolded. -/
 theorem mem_complementOfClosedPoints_iff {y : S} :
@@ -198,20 +200,20 @@ theorem iUnion_image_coverOpens (W : S.Opens) :
       obtain ⟨z, rfl⟩ := mem_range_map_some s hs hyi
       exact ⟨z, trivial, rfl⟩
 
-variable (hqc : QuasiCompact (complementOfClosedPoints s hs).ι)
+variable (hqc : AlgebraicGeometry.QuasiCompact (complementOfClosedPoints s hs).ι)
 
 include hs hqc in
 /-- Every affine open of `S` is a finite union of images of quasi-compact opens of the members of
 the family.  This is the quasi-compactness condition the fpqc topology asks of a covering family;
 note that it is *weaker* than quasi-compactness of each member. -/
-theorem isCompactOpenCovered (W : S.Opens) (hW : IsAffineOpen W) :
+theorem isCompactOpenCovered (W : S.Opens) (hW : AlgebraicGeometry.IsAffineOpen W) :
     IsCompactOpenCovered (fun a ↦ (map s hs a).base) (W : Set S) := by
   refine IsCompactOpenCovered.of_finite
     (fun k : Option { i // s i ∈ (W : Set S) } ↦ k.map Subtype.val) (coverOpens s hs W)
     (fun k ↦ ?_) (iUnion_image_coverOpens s hs W)
   cases k with
   | none =>
-    have : QuasiCompact (map s hs none) := hqc
+    have : AlgebraicGeometry.QuasiCompact (map s hs none) := hqc
     exact (map s hs none).isCompact_preimage hW.isCompact
   | some i =>
     change IsCompact (Set.univ : Set (obj s hs (some i.val)))
@@ -221,16 +223,16 @@ theorem isCompactOpenCovered (W : S.Opens) (hW : IsAffineOpen W) :
 an open immersion and canonical morphisms from spectra of local rings, and they are jointly
 surjective. -/
 @[simps! I₀ X f]
-noncomputable def flatCover : Scheme.Cover.{u} (Scheme.precoverage @Flat) S where
+noncomputable def flatCover : AlgebraicGeometry.Scheme.Cover.{u} (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat) S where
   I₀ := Option I
   X := obj s hs
   f := map s hs
-  mem₀ := (Scheme.presieve₀_mem_precoverage_iff _).mpr
+  mem₀ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mpr
     ⟨fun y ↦ exists_mem_range s hs y, fun _ ↦ inferInstance⟩
 
 include hs hqc in
 /-- The family is a quasi-compact cover in the sense of [Stacks, Tag 022B]. -/
-theorem quasiCompactCover : QuasiCompactCover (flatCover s hs).toPreZeroHypercover :=
+theorem quasiCompactCover : AlgebraicGeometry.QuasiCompactCover (flatCover s hs).toPreZeroHypercover :=
   ⟨fun hW ↦ isCompactOpenCovered s hs hqc _ hW⟩
 
 include hs hqc in
@@ -239,8 +241,8 @@ those points, is an fpqc covering family of the ambient scheme.**  The members a
 immersion and the canonical morphisms from spectra of local rings — they are jointly surjective,
 and the family is quasi-compact because the open complement is. -/
 theorem presieve₀_mem_fpqcPrecoverage :
-    (flatCover s hs).presieve₀ ∈ Scheme.fpqcPrecoverage S :=
-  ⟨Scheme.presieve₀_mem_qcPrecoverage_iff.mpr (quasiCompactCover s hs hqc),
+    (flatCover s hs).presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S :=
+  ⟨AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mpr (quasiCompactCover s hs hqc),
     (flatCover s hs).mem₀⟩
 
 include hs hqc in
@@ -248,7 +250,7 @@ include hs hqc in
 local schemes at the points of the family.**  This is the faithfulness half of fpqc descent of
 morphisms for the covering family, and it is the content that [Stacks, Tag 0E8Q] leaves to the
 reader when it omits the proof of full faithfulness. -/
-theorem hom_ext {Y : Scheme.{u}} (f g : S ⟶ Y)
+theorem hom_ext {Y : AlgebraicGeometry.Scheme.{u}} (f g : S ⟶ Y)
     (h : ∀ a, map s hs a ≫ f = map s hs a ≫ g) : f = g := by
   have hsf : Presieve.IsSheafFor (yoneda.obj Y) (flatCover s hs).presieve₀ :=
     (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _).isSheafFor _
@@ -262,3 +264,4 @@ end LocalSchemesCover
 end AlgebraicGeometry
 
 end
+end Stacks

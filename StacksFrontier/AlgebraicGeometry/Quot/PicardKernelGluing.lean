@@ -38,15 +38,17 @@ along fpqc coverings
 * [Stacks Project, Tag 04W8](https://stacks.math.columbia.edu/tag/04W8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A pairwise isomorphism of a descent datum read on a test space is its restriction. -/
 theorem QuasiCoherentDescent.transitionOn_eq_restrictPullbackIso {I : Type v}
@@ -393,3 +395,4 @@ end PicardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -145,7 +145,7 @@ public theorem etale_pullback_of_finiteEtale_iso {V Z U : Scheme.{u}} (c : Z ⟶
     [IsClosedImmersion c] (f : U ⟶ V) (n : ℕ)
     (B : AlgebraicGeometry.FiniteEtaleOver
       (Stacks.Thickenings.nthOrderInfinitesimalNeighbourhood c n))
-    (e : pullback f (Stacks.Thickenings.nthOrderToBase c n) ≅ B.left)
+    (e : Limits.pullback f (Stacks.Thickenings.nthOrderToBase c n) ≅ B.left)
     (he : e.hom ≫ B.hom = pullback.snd f (Stacks.Thickenings.nthOrderToBase c n)) :
     Etale (pullback.snd f (Stacks.Thickenings.nthOrderToBase c n)) :=
   etale_of_iso_over e he B.prop.2
@@ -353,9 +353,9 @@ public def TowerAlgebraizationFromDepth : Prop :=
   ∀ (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L],
     AlgebraicGeometry.Scheme.Modules.IsAmple X L →
-    ∀ s : Γ(L, ⊤), DepthAddDimGtTwoOutsideSupport X (zeroScheme X L s) →
-    ∀ A : AlgebraicGeometry.FiniteEtaleOver (zeroScheme X L s).subscheme,
-      Nonempty (AlgebraizedTowerCover (zeroScheme X L s) A)
+    ∀ s : Γ(L, ⊤), DepthAddDimGtTwoOutsideSupport X (AlgebraicGeometry.zeroScheme X L s) →
+    ∀ A : AlgebraicGeometry.FiniteEtaleOver (AlgebraicGeometry.zeroScheme X L s).subscheme,
+      Nonempty (AlgebraizedTowerCover (AlgebraicGeometry.zeroScheme X L s) A)
 
 /-- **The carried essential-surjectivity hypothesis of [Stacks, Tag 0ELD] follows from
 `Stacks.FundamentalGroup.TowerAlgebraizationFromDepth`.**
@@ -373,7 +373,7 @@ public theorem finiteEtaleAlgebraizationFromDepth_of_towerAlgebraization
     (h : TowerAlgebraizationFromDepth.{u}) : FiniteEtaleAlgebraizationFromDepth.{u} := by
   intro k _ X g _ L _ hL s hdepth A
   obtain ⟨D⟩ := h k g L hL s hdepth A
-  have : IsNoetherian X := isNoetherian_of_isProper_of_isAmple k g L hL
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_of_isAmple k g L hL
   exact exists_finiteEtale_neighborhood_of_algebraizedTowerCover D
 
 /-- **The converse: the residual carry follows from the carry it replaces.** Together with

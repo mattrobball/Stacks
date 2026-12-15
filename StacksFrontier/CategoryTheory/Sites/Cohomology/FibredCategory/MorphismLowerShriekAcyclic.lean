@@ -148,8 +148,8 @@ theorem morphismLiftRestriction_exact :
   have : JU.WEqualsLocallyBijective A :=
     Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp.{max u₂ v₂, v₂,
       max w u₀ u₁ u₂ v₀ v₁ v₂} (J := JU)
-  let adj := (sourceSliceCartesianSection_adjunction S U').sheafPushforwardAdjunction A
-    (J := JU) (K := K)
+  let adj := (CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (sourceSliceCartesianSection_adjunction S U')) A
+    (J := JU) (K := K))
   have hj₁ : PreservesFiniteLimits (S.sourceTopology.overPullback A U') := inferInstance
   have hj₂ : PreservesFiniteColimits (S.sourceTopology.overPullback A U') :=
     Stacks.Cohomology.LocalizedSite.preservesFiniteColimits_overPullback.{v₂, u₂,
@@ -158,13 +158,13 @@ theorem morphismLiftRestriction_exact :
     Stacks.Cohomology.LocalizedSite.preservesInjectiveObjects_overPullback.{v₂, u₂,
       max w u₀ u₁ u₂ v₀ v₁ v₂} S.sourceTopology U'
   have hv₁ : PreservesFiniteLimits (v.sheafPushforwardContinuous A K JU) :=
-    Functor.preservesFiniteLimits_sheafPushforwardContinuous K JU _ A
+    CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous K JU _ A
   have hv₂ : PreservesFiniteColimits (v.sheafPushforwardContinuous A K JU) :=
-    Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous _ K JU
+    CategoryTheory.Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous _ K JU
       (isAlmostCocontinuous_of_isCocontinuous _ K JU)
   have : PreservesFiniteLimits
       ((sourceSliceProjection S U').sheafPushforwardContinuous A JU K) :=
-    Functor.preservesFiniteLimits_sheafPushforwardContinuous JU K _ A
+    CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous JU K _ A
   have : ((sourceSliceProjection S U').sheafPushforwardContinuous
       A JU K).PreservesMonomorphisms := preservesMonomorphisms_of_preservesLimitsOfShape _
   have : (v.sheafPushforwardContinuous A K JU).PreservesInjectiveObjects :=
@@ -272,7 +272,7 @@ theorem subsingleton_ext_extensionByZeroUnitAb_abelianInverseImage
       S.sourceTopology U' ≅
       Stacks.Cohomology.DerivedLowerShriek.extensionByZeroUnitAb.{max w u₀ u₁ u₂ v₀ v₁ v₂}
         S.sourceTopology W :=
-    (Presheaf.freeAbelianSheaf.{max w u₀ u₁ u₂ v₀ v₁ v₂} S.sourceTopology).mapIso
+    (CategoryTheory.Presheaf.freeAbelianSheaf.{max w u₀ u₁ u₂ v₀ v₁ v₂} S.sourceTopology).mapIso
       (uliftYoneda.{max w u₀ u₁ u₂ v₀ v₁ v₂}.mapIso
         (morphismLiftRestrictionFunctorObjIso S U').symm)
   refine Stacks.Cohomology.subsingleton_ext_of_iso eU n ?_
@@ -280,11 +280,11 @@ theorem subsingleton_ext_extensionByZeroUnitAb_abelianInverseImage
   have : (morphismLiftRestriction S U').PreservesZeroMorphisms := by
     let := sourceSliceCartesianSection_isContinuous S U'
     have : (S.sourceTopology.overPullback A U').Additive :=
-      Functor.additive_sheafPushforwardContinuous (Over.forget U') (S.sourceTopology.over U')
+      CategoryTheory.Functor.additive_sheafPushforwardContinuous (Over.forget U') (S.sourceTopology.over U')
         S.sourceTopology A
     have : ((sourceSliceCartesianSectionFunctor S U').sheafPushforwardContinuous A
         (S.base.J.over (S.p.obj (S.u.obj U'))) (S.sourceTopology.over U')).Additive :=
-      Functor.additive_sheafPushforwardContinuous _ _ _ A
+      CategoryTheory.Functor.additive_sheafPushforwardContinuous _ _ _ A
     have : (morphismLiftRestriction S U').Additive :=
       inferInstanceAs (Functor.Additive (_ ⋙ _))
     exact Functor.preservesZeroMorphisms_of_additive _

@@ -28,6 +28,7 @@ Noetherian base used in the proof of Stacks 0A1P.
 * `AlgebraicGeometry.Space.isPerfect_derivedModulePushforward_tensor_of_isNoetherian`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -36,20 +37,21 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **`Rf_*(E ⊗^L 𝒢^•)` is perfect over a Noetherian base**, for `f` locally of finite type,
 quasi-compact and quasi-separated, `E` perfect and `𝒢^•` a bounded complex of coherent modules
 flat over `Y` with support proper over `Y`. -/
-theorem isPerfect_derivedModulePushforward_tensor_of_isNoetherian (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isPerfect_derivedModulePushforward_tensor_of_isNoetherian (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hY : IsNoetherian B S hS hZ Y.obj) (f : X ⟶ Y) (hft : IsLocallyOfFiniteType B S hS f.hom)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
@@ -65,7 +67,7 @@ theorem isPerfect_derivedModulePushforward_tensor_of_isNoetherian (hZ : B.Contai
         (((smallEtaleDerivedTensor B S hS X).obj E).obj (DerivedCategory.Q.obj G))) := by
   set M := ((smallEtaleDerivedTensor B S hS X).obj E).obj (DerivedCategory.Q.obj G)
   set K := (derivedModulePushforward B S hS f).obj M
-  have hXN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V) :=
+  have hXN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V) :=
     hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType B S hS X.property Y.property
       f.hom hft
       hY.2.2
@@ -101,3 +103,4 @@ theorem isPerfect_derivedModulePushforward_tensor_of_isNoetherian (hZ : B.Contai
 end AlgebraicGeometry.Space
 
 end
+end Stacks

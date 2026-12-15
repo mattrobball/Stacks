@@ -76,7 +76,7 @@ coefficients.
 `Stacks.Topology.pullbackConstruction_unit` is this statement for sheaves of sets on a topological
 space, where it holds by `rfl`; it does not hold by `rfl` at general coefficients, composition of
 morphisms there not being composition of functions. -/
-theorem sheafPullbackConstruction_unit_map (F : Sheaf J A) :
+theorem sheafPullbackConstruction_unit_map (F : CategoryTheory.Sheaf J A) :
     (sheafToPresheaf J A).map
         ((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous G A J K).unit.app F) =
       (G.op.lanAdjunction A).unit.app F.obj ≫

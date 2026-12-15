@@ -76,18 +76,20 @@ represented algebraic stack with the points of its scheme, and its naturality.
 * [Stacks Project, Tag 0BPP](https://stacks.math.columbia.edu/tag/0BPP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 /-! ### The residue field at the point of a one-point scheme -/
 
 /-- On a scheme with at most one point every singleton is the whole space, hence closed. -/
-theorem isClosed_singleton_of_subsingleton {X : Scheme.{u}} [Subsingleton X] (x : X) :
+theorem isClosed_singleton_of_subsingleton {X : AlgebraicGeometry.Scheme.{u}} [Subsingleton X] (x : X) :
     IsClosed ({x} : Set X) := by
   have hx : ({x} : Set X) = Set.univ := Set.eq_univ_of_forall fun y => Subsingleton.elim y x
   rw [hx]
@@ -97,20 +99,20 @@ theorem isClosed_singleton_of_subsingleton {X : Scheme.{u}} [Subsingleton X] (x 
 a closed immersion.** On a scheme with at most one point a singleton is closed, and
 `AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion` turns that into the closed-immersion
 property of `AlgebraicGeometry.Scheme.fromSpecResidueField`. -/
-theorem isClosedImmersion_fromSpecResidueField_of_subsingleton {X : Scheme.{u}} [Subsingleton X]
-    (x : X) : IsClosedImmersion (X.fromSpecResidueField x) :=
-  isClosed_singleton_iff_isClosedImmersion.1 (isClosed_singleton_of_subsingleton x)
+theorem isClosedImmersion_fromSpecResidueField_of_subsingleton {X : AlgebraicGeometry.Scheme.{u}} [Subsingleton X]
+    (x : X) : AlgebraicGeometry.IsClosedImmersion (X.fromSpecResidueField x) :=
+  AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.1 (isClosed_singleton_of_subsingleton x)
 
 /-- **The morphism from the spectrum of the residue field at the point of a one-point scheme is
 surjective.** Its range is the singleton `{x}` (**Stacks 01J6**), which is the whole space. -/
-theorem surjective_fromSpecResidueField_of_subsingleton {X : Scheme.{u}} [Subsingleton X]
+theorem surjective_fromSpecResidueField_of_subsingleton {X : AlgebraicGeometry.Scheme.{u}} [Subsingleton X]
     (x : X) : Function.Surjective (X.fromSpecResidueField x).base := by
-  rw [← Set.range_eq_univ, Scheme.range_fromSpecResidueField]
+  rw [← Set.range_eq_univ, AlgebraicGeometry.Scheme.range_fromSpecResidueField]
   exact Set.eq_univ_of_forall fun y => Subsingleton.elim y x
 
 namespace Stack.AlgebraicStacks
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Open charts of an object of the big fppf site over `S` -/
 
@@ -234,3 +236,4 @@ end Stack.AlgebraicStacks
 end AlgebraicGeometry
 
 end
+end Stacks

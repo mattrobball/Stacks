@@ -103,7 +103,7 @@ under isomorphism. This is the transfer the `ℕ`-indexed statement of Tag 0EX4 
 consume this library's `ℤ`-indexed higher-direct-image theory. -/
 theorem isQuasicoherent_rightDerived_iff :
     (((Scheme.Modules.pushforward f).rightDerived i).obj F).IsQuasicoherent ↔
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)).obj F).IsQuasicoherent :=
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (i : ℤ))).obj F).IsQuasicoherent :=
   ⟨fun h => (SheafOfModules.isQuasicoherent S.ringCatSheaf).prop_of_iso
       ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward f) i).app F) h,
     fun h => (SheafOfModules.isQuasicoherent S.ringCatSheaf).prop_of_iso

@@ -74,18 +74,20 @@ abelian, have a derived category and have enough injectives.
 * [Stacks Project, Tag 07BC](https://stacks.math.columbia.edu/tag/07BC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w t d
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 section StructureSheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type w} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type w} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The `SiteKind`-indexed structure sheaf `AlgebraicGeometry.FibredSite.ringStructureSheafCore`
 is the topology-indexed `AlgebraicGeometry.Stack.ringStructureSheafCore` at the base topology of
@@ -98,7 +100,7 @@ theorem fibredSite_ringStructureSheafCore_eq (τ : SiteKind) :
 end StructureSheaf
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- The category `Mod(𝒪_𝒳)` of modules on the fppf site of an algebraic stack, at a module
 universe `t` left free. At `t = u` this is `AlgebraicGeometry.Stack.fppfModules`. -/
@@ -151,7 +153,7 @@ theorem wEqualsLocallyBijective_fppfAssociatedTopology_of_category_succ :
 
 /-- At module universe `u + 1` the fppf modules over the structure sheaf are abelian. -/
 @[instance_reducible]
-def abelian_fppfModuleSheavesSucc (hr : r.IsFiberedInGroupoids) :
+def abelian_fppfModuleSheavesSucc (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r)) :
     Abelian (SheafOfModules.{u + 1} (FibredSite.ringStructureSheafCore B S hS r hr .fppf)) :=
   letI := hasSheafify_fppfAssociatedTopology_of_category_succ B S hS r
   letI := wEqualsLocallyBijective_fppfAssociatedTopology_of_category_succ B S hS r
@@ -160,7 +162,7 @@ def abelian_fppfModuleSheavesSucc (hr : r.IsFiberedInGroupoids) :
 /-- At module universe `u + 1` the fppf modules over the structure sheaf have the standard derived
 category. -/
 @[instance_reducible]
-def hasDerivedCategory_fppfModuleSheavesSucc (hr : r.IsFiberedInGroupoids) :
+def hasDerivedCategory_fppfModuleSheavesSucc (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r)) :
     letI := abelian_fppfModuleSheavesSucc B S hS r hr
     HasDerivedCategory.{u + 2}
       (SheafOfModules.{u + 1} (FibredSite.ringStructureSheafCore B S hS r hr .fppf)) :=
@@ -168,7 +170,7 @@ def hasDerivedCategory_fppfModuleSheavesSucc (hr : r.IsFiberedInGroupoids) :
   HasDerivedCategory.standard _
 
 /-- At module universe `u + 1` the fppf modules over the structure sheaf have enough injectives. -/
-theorem enoughInjectives_fppfModuleSheavesSucc (hr : r.IsFiberedInGroupoids) :
+theorem enoughInjectives_fppfModuleSheavesSucc (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r)) :
     letI := abelian_fppfModuleSheavesSucc B S hS r hr
     EnoughInjectives
       (SheafOfModules.{u + 1} (FibredSite.ringStructureSheafCore B S hS r hr .fppf)) :=
@@ -296,21 +298,21 @@ variable {B S hS} {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴
 `homFunctor f.hom ⋙ 𝒴.val.val.p`. -/
 abbrev fppfModuleSheafPushforwardOfHom :
     SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
         (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf)) ⥤
       SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
         𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
         (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf)) :=
   moduleSheafPushforward.{u, u + 1, u, u, u + 1, u} B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
     (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) rfl (B.baseTopology .fppf)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) rfl (B.baseTopology .fppf)
     (B.baseTopology_le_topology .fppf)
 
 variable
   [HasDerivedCategory.{u + 2} (SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
     (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
     (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf)))]
   [HasDerivedCategory.{u + 2} (SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
@@ -325,7 +327,7 @@ along a 1-morphism of algebraic stacks, at module universe `u + 1`: the total ri
 of `AlgebraicGeometry.Stack.fppfModuleSheafPushforwardOfHom`. -/
 abbrev fppfDerivedPushforwardPlus :
     DerivedCategory.Plus (SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
         (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf))) ⥤
       DerivedCategory.Plus (SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
@@ -343,27 +345,27 @@ algebraic stacks which lies in `LQCoh^fbc(𝒪_𝒳)`, the higher direct image `
 `LQCoh^fbc(𝒪_𝒴)`, both read on the fppf site at module universe `u + 1`. -/
 abbrev IsLocallyQuasicoherentWithFlatBaseChangeFppfHigherDirectImage : Prop :=
   letI := hasSheafify_fppfAssociatedTopology_of_category_succ B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
   letI := wEqualsLocallyBijective_fppfAssociatedTopology_of_category_succ B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
   letI := hasSheafify_fppfAssociatedTopology_of_category_succ B S hS 𝒴.val.val.p
   letI := wEqualsLocallyBijective_fppfAssociatedTopology_of_category_succ B S hS 𝒴.val.val.p
   ∀ ℱ : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
       (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf)),
     IsLocallyQuasicoherent B E h S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) ℱ.val →
       HasFlatBaseChangePropertyUnivLE B E h S hS
-          (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
           (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
           (etaleTopology B) (etaleTopology_le_topology B) ℱ.val →
         locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, u + 1} B E h S hS 𝒴
           ((moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS
-            (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
             (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) 𝒴.val.isFiberedInGroupoids
-            (CatFiberedInGroupoids.homFunctor f.hom) rfl
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) rfl
             (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf) i).obj ℱ)
 
 end DirectImage
@@ -371,3 +373,4 @@ end DirectImage
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

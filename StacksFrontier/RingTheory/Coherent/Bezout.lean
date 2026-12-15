@@ -135,16 +135,16 @@ The source states this for a valuation ring, which is a local Bézout domain
 @[stacks 0EWV "Generalization from valuation rings to Bézout domains: the source's proof uses \
 that finitely generated ideals are principal and that the ring is a domain, not that it is \
 local. The source's valuation ring statement is `ValuationRing.isCoherentRing`."]
-public instance IsBezout.instIsCoherentRing (A : Type*) [CommRing A] [IsDomain A] [IsBezout A] :
-    IsCoherentRing A :=
+public instance _root_.Stacks.IsBezout.instIsCoherentRing (A : Type*) [CommRing A] [IsDomain A] [IsBezout A] :
+    Stacks.IsCoherentRing A :=
       by apply Stacks.Coherent.BezoutDomain.solution
 
 /-- **Stacks 0EWV.** A valuation ring is a coherent ring: every finitely generated ideal is
 principal (`ValuationRing.instIsBezout`, Stacks 090Q), hence free as a valuation ring is a domain,
 hence finitely presented. This is the Bézout case `IsBezout.instIsCoherentRing`. -/
 @[stacks 0EWV]
-public theorem ValuationRing.isCoherentRing (A : Type*) [CommRing A] [IsDomain A]
-    [ValuationRing A] : IsCoherentRing A :=
+public theorem _root_.Stacks.ValuationRing.isCoherentRing (A : Type*) [CommRing A] [IsDomain A]
+    [ValuationRing A] : Stacks.IsCoherentRing A :=
   inferInstance
 
 end

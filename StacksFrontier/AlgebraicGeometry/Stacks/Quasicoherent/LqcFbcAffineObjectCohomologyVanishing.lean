@@ -73,13 +73,15 @@ map, without passing through the big site of `U`.
 * [Stacks Project, Tag 076T](https://stacks.math.columbia.edu/tag/076T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe t u v w
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] {T : C} (L : C ⥤ D)
 
@@ -124,7 +126,7 @@ attribute [local implicit_reducible] Stacks.CechSite.cechFormalCoproduct
 section Lift
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The family of arrows of `𝒳` lifting a family of the big fppf site of the scheme below an
 object.** For an object `y` of `𝒳` lying over the scheme `U` and a family `{V_i → U}` of
@@ -142,7 +144,7 @@ end Lift
 section Products
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (y : 𝒳)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (y : 𝒳)
   (G : PreZeroHypercover.{t} (Over.mk (𝟙 ((p ⋙ Over.forget (B.obj hS)).obj y))))
   [hG : ∀ (n : ℕ) (i : Fin (n + 1) → G.I₀), HasProduct (fun a ↦ Over.mk (G.f (i a)))]
 
@@ -160,7 +162,7 @@ def overPostLiftFanIsLimit (n : ℕ) (i : Fin (n + 1) → G.I₀) :
       (Over.mkIdTerminal (X := (p ⋙ Over.forget (B.obj hS)).obj y))).isEquivalence_functor
   haveI : (Over.forget (Over.mk (𝟙 ((p ⋙ Over.forget (B.obj hS)).obj y))) ⋙
       (overPostEquivalence B S hS p hp y).inverse).IsEquivalence := inferInstance
-  Over.isLimitFanMapLeftOfIsTerminal (overPostEquivalence B S hS p hp y).inverse
+  CategoryTheory.Over.isLimitFanMapLeftOfIsTerminal (overPostEquivalence B S hS p hp y).inverse
     (fun a ↦ Over.mk (G.f (i a)))
 
 include hG in
@@ -219,7 +221,7 @@ end Products
 section Cech
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 attribute [local instance] hasProduct_overPostLiftHypercover
 
@@ -245,7 +247,7 @@ theorem flatLfp_piObj_left_hom {U : B.Schemes}
       LocallyOfFinitePresentation
         (B.inclusion.map (∏ᶜ fun a ↦ Over.mk (G.f (i a))).left.hom) := by
   have : HasFiniteLimits B.Schemes := hasFiniteLimits_siteCategory (τ := .fppf) B
-  have key := Over.prop_hom_piObj_fin
+  have key := CategoryTheory.Over.prop_hom_piObj_fin
     (fun {X Y : Over U} (f : X ⟶ Y) =>
       Flat (B.inclusion.map f.left) ∧ LocallyOfFinitePresentation (B.inclusion.map f.left))
     (fun f g k₁ k hpb hk =>
@@ -278,7 +280,7 @@ section Downstairs
 pullback-sections presheaf `𝒢^a` of **Stacks 03DS** of a quasi-coherent module on a standard
 fppf covering vanishes. -/
 theorem isZero_cechCohomology_sectionsPresheaf (B₀ : BigSite.{u} .fppf) (V : Scheme.{u})
-    (hV : V.size < cutoff .fppf B₀) (𝓕 : V.Modules) [𝓕.IsQuasicoherent]
+    (hV : (AlgebraicGeometry.Scheme.size V) < cutoff .fppf B₀) (𝓕 : V.Modules) [𝓕.IsQuasicoherent]
     (G : PreZeroHypercover.{u} (Over.mk (𝟙 (base B₀ V hV))))
     (hG : IsOverStandardCovering .fppf B₀ V hV G) (n : ℕ) (hn : 0 < n) :
     IsZero (Stacks.CechSite.cechCohomology G
@@ -297,7 +299,7 @@ end Downstairs
 section CechVanishing
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
     (etaleTopology_le_topology B)).obj)
   (hlqc : IsLocallyQuasicoherent B E h S hS p hp F)
@@ -397,7 +399,7 @@ end CechVanishing
 section CechVanishingFinal
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
     (etaleTopology_le_topology B)).obj)
   (hlqc : IsLocallyQuasicoherent B E h S hS p hp F)
@@ -435,17 +437,17 @@ end CechVanishingFinal
 section Coverings
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- The inherited fppf topology of `𝒳` is inherited from the fppf topology of the big site in
 the sense of `CategoryTheory.Functor.IsInheritedTopology`. -/
 theorem isInheritedTopology_fppf :
-    Functor.IsInheritedTopology.{t} p (B.topology.over (B.obj hS))
+    CategoryTheory.Functor.IsInheritedTopology.{t} p (B.topology.over (B.obj hS))
       (BigFppfOver.associatedTopology B S hS p .fppf) :=
   have : p.IsFibered := hp.isFibered
   have := hasFiniteLimits_schemes B
-  Functor.isInheritedTopology_inheritedTopology p (B.topology.over (B.obj hS))
+  CategoryTheory.Functor.isInheritedTopology_inheritedTopology p (B.topology.over (B.obj hS))
 
 /-- **The lift of a covering family of the big fppf site of the scheme below an object is a
 covering family of `𝒳`.** -/
@@ -456,7 +458,7 @@ theorem overPostLiftHypercover_sieve₀_mem (y : 𝒳)
           (Over.mk (𝟙 ((p ⋙ Over.forget (B.obj hS)).obj y)))) :
     (overPostLiftHypercover B S hS p hp y G).sieve₀ ∈
       BigFppfOver.associatedTopology B S hS p .fppf y := by
-  have hJ : Functor.IsInheritedTopology.{u} p (B.topology.over (B.obj hS))
+  have hJ : CategoryTheory.Functor.IsInheritedTopology.{u} p (B.topology.over (B.obj hS))
       (BigFppfOver.associatedTopology B S hS p .fppf) := isInheritedTopology_fppf B S hS p hp
   rw [PreZeroHypercover.sieve₀, hJ _ _ fun i ↦ hp.isStronglyCartesian _,
     GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
@@ -484,9 +486,9 @@ theorem exists_overPostLiftHypercover_le (y : 𝒳) (hy : IsAffineOver B S hS (p
       IsOverStandardCovering .fppf B ((p ⋙ Over.forget (B.obj hS)).obj y).obj
         ((p ⋙ Over.forget (B.obj hS)).obj y).property G ∧
       (overPostLiftHypercover B S hS p hp y G).sieve₀ ≤ R := by
-  have hJ : Functor.IsInheritedTopology.{max v w} p (B.topology.over (B.obj hS))
+  have hJ : CategoryTheory.Functor.IsInheritedTopology.{max v w} p (B.topology.over (B.obj hS))
       (BigFppfOver.associatedTopology B S hS p .fppf) := isInheritedTopology_fppf B S hS p hp
-  rw [Functor.IsInheritedTopology.mem_iff_functorPushforward hp hJ,
+  rw [CategoryTheory.Functor.IsInheritedTopology.mem_iff_functorPushforward hp hJ,
     GrothendieckTopology.mem_over_iff] at hR
   let T := Over.mk (𝟙 ((p ⋙ Over.forget (B.obj hS)).obj y))
   have hR₀ : (Sieve.overEquiv T).symm
@@ -528,7 +530,7 @@ end Coverings
 section Cartan
 
 variable {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The objects of `𝒳` lying over an affine scheme: the class `ℬ` of the Čech-vanishing criterion
 of **Stacks 03F9**. -/
@@ -565,7 +567,7 @@ end Cartan
 section CartanVanishing
 
 variable {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 attribute [local instance] hasProduct_overPostLiftHypercover
 
@@ -624,3 +626,4 @@ end CartanVanishing
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

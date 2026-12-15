@@ -36,11 +36,12 @@ additive `k`-linear functor `Deformation.Examples.spaceTangentExtFunctor`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open AlgebraicGeometry.Space Deformation.Artin Deformation.AlgebraExtension
 
 universe u
@@ -48,10 +49,10 @@ universe u
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 /-- The right action of `k` on a `k`-module, the one through which `k[V]` is formed. -/
@@ -149,13 +150,13 @@ abbrev spaceDefoClassFunctor :=
       (spaceDefoFieldHom B hΛ hSpec X hX toK) ⋙
     moduleRes (smallEtaleModelTopology B (Spec (.of Λ)) hΛ X)
       (modelEquiv B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX)).inverse
-      (structureSheaf B (Spec (.of Λ)) hΛ X (spaceOf B hΛ X hX).property) ⋙
+      (AlgebraicGeometry.Space.structureSheaf B (Spec (.of Λ)) hΛ X (spaceOf B hΛ X hX).property) ⋙
     DerivedCategory.singleFunctor (SheafOfModules.{u}
       ((sheafCompose (smallEtaleModelTopology B (Spec (.of Λ)) hΛ X)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
         ((ringRes (smallEtaleModelTopology B (Spec (.of Λ)) hΛ X)
           (modelEquiv B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX)).inverse).obj
-          (structureSheaf B (Spec (.of Λ)) hΛ X (spaceOf B hΛ X hX).property)))) 0 ⋙
+          (AlgebraicGeometry.Space.structureSheaf B (Spec (.of Λ)) hΛ X (spaceOf B hΛ X hX).property)))) 0 ⋙
     shiftFunctor _ (1 : ℤ)
 
 /-- The functor `M ↦ (𝒪_X ⊗_k M)[1]` is additive. -/
@@ -164,20 +165,20 @@ instance : (spaceDefoClassFunctor B hΛ hSpec X hX toK).Additive := by
     (spaceDefoFieldHom B hΛ hSpec X hX toK)
   have : (moduleRes (smallEtaleModelTopology B (Spec (.of Λ)) hΛ X)
       (modelEquiv B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX)).inverse
-      (structureSheaf B (Spec (.of Λ)) hΛ X (spaceOf B hΛ X hX).property)).Additive := ⟨rfl⟩
+      (AlgebraicGeometry.Space.structureSheaf B (Spec (.of Λ)) hΛ X (spaceOf B hΛ X hX).property)).Additive := ⟨rfl⟩
   have h4 : (moduleRes (smallEtaleModelTopology B (Spec (.of Λ)) hΛ X)
       (modelEquiv B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX)).inverse
-      (structureSheaf B (Spec (.of Λ)) hΛ X (spaceOf B hΛ X hX).property) ⋙
+      (AlgebraicGeometry.Space.structureSheaf B (Spec (.of Λ)) hΛ X (spaceOf B hΛ X hX).property) ⋙
     DerivedCategory.singleFunctor (SheafOfModules.{u}
       ((sheafCompose (smallEtaleModelTopology B (Spec (.of Λ)) hΛ X)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
         ((ringRes (smallEtaleModelTopology B (Spec (.of Λ)) hΛ X)
           (modelEquiv B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX)).inverse).obj
-          (structureSheaf B (Spec (.of Λ)) hΛ X (spaceOf B hΛ X hX).property)))) 0 ⋙
+          (AlgebraicGeometry.Space.structureSheaf B (Spec (.of Λ)) hΛ X (spaceOf B hΛ X hX).property)))) 0 ⋙
     shiftFunctor _ (1 : ℤ)).Additive := inferInstance
   exact ⟨fun {M N f g} => (congrArg (moduleRes (smallEtaleModelTopology B (Spec (.of Λ)) hΛ X)
       (modelEquiv B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX)).inverse
-      (structureSheaf B (Spec (.of Λ)) hΛ X (spaceOf B hΛ X hX).property) ⋙
+      (AlgebraicGeometry.Space.structureSheaf B (Spec (.of Λ)) hΛ X (spaceOf B hΛ X hX).property) ⋙
     DerivedCategory.singleFunctor _ 0 ⋙ shiftFunctor _ (1 : ℤ)).map
       ((baseRingTensorModule B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX)
           (spaceDefoFieldHom B hΛ hSpec X hX toK)).map_add
@@ -196,9 +197,9 @@ abbrev spaceTangentCoefficientFunctor :=
 finite-dimensional `k`-vector space `V`: `Ext¹` is computed on the model of the small étale site of
 `X`, and `k` acts through the coefficients. -/
 abbrev spaceTangentExtFunctor : FGModuleCat.{u} k ⥤ ModuleCat.{u} k :=
-  (spaceTangentCoefficientFunctor B hΛ hSpec X hX toK).homFunctorOfAdditive
+  (CategoryTheory.Functor.homFunctorOfAdditive (spaceTangentCoefficientFunctor B hΛ hSpec X hX toK)
     (DerivedCategory.Q.obj (modelNaiveCotangentComplex B (Spec (.of Λ)) hΛ
-      (spaceStructureMap B hΛ hSpec X hX toK)))
+      (spaceStructureMap B hΛ hSpec X hX toK))))
 
 /-- **The class of a deformation over `k[V]`** in `Ext¹(NL_{X/k}, 𝒪_X ⊗_k V)`: the class
 (Stacks 0GQ5) of `Deformation.Examples.spaceTangentExtension`. -/
@@ -211,3 +212,4 @@ def spaceTangentFiberClass {V : FGModuleCat.{u} k}
 end Deformation.Examples
 
 end
+end Stacks

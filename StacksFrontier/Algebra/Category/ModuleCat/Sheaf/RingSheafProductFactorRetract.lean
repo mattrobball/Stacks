@@ -161,7 +161,7 @@ out a factor acts as the identity on every module over that factor and hence kil
 against a module over a different factor, not merely the tensor product. -/
 public theorem nonempty_retract_tensorObj_restrictScalars (n : ι)
     (L : _root_.SheafOfModules.{max u v} (Tensor.ringSheaf (factor n))) :
-    letI := _root_.SheafOfModules.monoidalCategorySheafTensor R
+    letI := monoidalCategorySheafTensor R
     Nonempty (Retract ((_root_.SheafOfModules.restrictScalars (projRing hp n)).obj L)
       (factorModule hp n ⊗ (_root_.SheafOfModules.restrictScalars (projRing hp n)).obj L)) :=
   nonempty_retract_sheafTensor_restrictScalars hp n L

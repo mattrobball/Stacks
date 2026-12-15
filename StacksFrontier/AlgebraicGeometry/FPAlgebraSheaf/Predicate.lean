@@ -69,30 +69,30 @@ variable {X : Scheme.{u}}
 `Stacks.RelativeSpec.AlgebraSheaf.IsFinitePresentation` were stated independently, in different
 namespaces, with the same body; this identifies them, so that a lemma about either applies to
 the other. -/
-theorem isOfFinitePresentation_iff_isFinitePresentation (A : X.QuasicoherentAlgebra) :
-    Scheme.QuasicoherentAlgebra.IsOfFinitePresentation A ↔
+theorem isOfFinitePresentation_iff_isFinitePresentation (A : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) :
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation A ↔
       Stacks.RelativeSpec.AlgebraSheaf.IsFinitePresentation A :=
   Iff.rfl
 
 /-- A `Stacks.RelativeSpec.AlgebraSheaf.IsFinitePresentation` hypothesis discharges the finite
 presentation clause of [Stacks, Tag 05JS]. -/
 theorem _root_.Stacks.RelativeSpec.AlgebraSheaf.IsFinitePresentation.isOfFinitePresentation
-    {A : X.QuasicoherentAlgebra} (hA : Stacks.RelativeSpec.AlgebraSheaf.IsFinitePresentation A) :
-    Scheme.QuasicoherentAlgebra.IsOfFinitePresentation A :=
+    {A : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (hA : Stacks.RelativeSpec.AlgebraSheaf.IsFinitePresentation A) :
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation A :=
   hA
 
 /-- The finite presentation clause of [Stacks, Tag 05JS] is the finite presentation condition of
 the finiteness file, so the transport and restriction lemmas proved there apply to it. -/
 theorem
-    _root_.AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation.isFinitePresentation
-    {A : X.QuasicoherentAlgebra} (hA : Scheme.QuasicoherentAlgebra.IsOfFinitePresentation A) :
+    _root_.Stacks.AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation.isFinitePresentation
+    {A : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (hA : AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation A) :
     Stacks.RelativeSpec.AlgebraSheaf.IsFinitePresentation A :=
   hA
 
 /-- The structure sheaf of a scheme, as an algebra over itself, is of finite presentation: at
 every open the structural ring map is the identity. -/
 theorem isOfFinitePresentation_structureSheaf (X : Scheme.{u}) :
-    Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (Under.mk (𝟙 X.sheaf)) := by
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (Under.mk (𝟙 X.sheaf)) := by
   intro U _
   exact RingHom.FinitePresentation.id Γ(X, U)
 

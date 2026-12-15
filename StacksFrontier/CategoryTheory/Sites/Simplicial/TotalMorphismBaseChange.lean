@@ -45,9 +45,10 @@ attached to the commutative square, the one the source writes as an equality, is
 * [Stacks Project, Tag 00XL](https://stacks.math.columbia.edu/tag/00XL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -123,3 +124,4 @@ theorem isIso_totalComponentPushforwardMate (h : Morphism C C') (n : SimplexCate
 end CategoryTheory.CocontinuousSimplicialSite.Morphism
 
 end
+end Stacks

@@ -81,61 +81,61 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) {V V' : Scheme.{u}} {v : V ⟶ Y} {v' 
 
 /-- **The base change along `f` of a morphism of schemes over `Y`.** For `t : V' ⟶ V` with
 `t ≫ v = v'` this is the induced morphism `X ×_Y V' ⟶ X ×_Y V`. -/
-def pullbackMapOfComp : pullback f v' ⟶ pullback f v :=
+def _root_.Stacks.AlgebraicGeometry.pullbackMapOfComp : pullback f v' ⟶ pullback f v :=
   pullback.map f v' f v (𝟙 X) t (𝟙 Y) (by simp) (by simpa using ht.symm)
 
 /-- The base change `pullbackMapOfComp f t ht` commutes with the projections to `X`. -/
 @[reassoc (attr := simp)]
-lemma pullbackMapOfComp_fst :
-    pullbackMapOfComp f t ht ≫ pullback.fst f v = pullback.fst f v' := by
+lemma _root_.Stacks.AlgebraicGeometry.pullbackMapOfComp_fst :
+    Stacks.AlgebraicGeometry.pullbackMapOfComp f t ht ≫ pullback.fst f v = pullback.fst f v' := by
   change pullback.lift (pullback.fst f v') (pullback.snd f v' ≫ t) _ ≫ _ = _
   exact pullback.lift_fst _ _ _
 
 /-- Composing `pullbackMapOfComp f t ht` with the projection to `V` is the projection to `V'`
 followed by `t`. -/
 @[reassoc (attr := simp)]
-lemma pullbackMapOfComp_snd :
-    pullbackMapOfComp f t ht ≫ pullback.snd f v = pullback.snd f v' ≫ t := by
+lemma _root_.Stacks.AlgebraicGeometry.pullbackMapOfComp_snd :
+    Stacks.AlgebraicGeometry.pullbackMapOfComp f t ht ≫ pullback.snd f v = pullback.snd f v' ≫ t := by
   change pullback.lift (pullback.fst f v') (pullback.snd f v' ≫ t) _ ≫ _ = _
   exact pullback.lift_snd _ _ _
 
 /-- **Base change along `f` of a morphism of schemes over `Y` is a fibre square.** The base
 change `X ×_Y V' ⟶ X ×_Y V` of `t : V' ⟶ V`, together with the projection to `V'`, exhibits
 `X ×_Y V'` as the fibre product of `X ×_Y V ⟶ V` with `t`. -/
-theorem isPullback_pullbackMapOfComp :
-    IsPullback (pullbackMapOfComp f t ht) (pullback.snd f v') (pullback.snd f v) t := by
-  have hcomm := pullbackMapOfComp_snd f t ht
+theorem _root_.Stacks.AlgebraicGeometry.isPullback_pullbackMapOfComp :
+    IsPullback (Stacks.AlgebraicGeometry.pullbackMapOfComp f t ht) (pullback.snd f v') (pullback.snd f v) t := by
+  have hcomm := Stacks.AlgebraicGeometry.pullbackMapOfComp_snd f t ht
   apply IsPullback.of_isLimit
-    (c := PullbackCone.mk (pullbackMapOfComp f t ht) (pullback.snd f v') hcomm)
+    (c := PullbackCone.mk (Stacks.AlgebraicGeometry.pullbackMapOfComp f t ht) (pullback.snd f v') hcomm)
   refine PullbackCone.IsLimit.mk hcomm
     (fun c => pullback.lift (c.fst ≫ pullback.fst f v) c.snd ?_) ?_ ?_ ?_
   · rw [Category.assoc, pullback.condition, ← Category.assoc, c.condition, Category.assoc, ht]
   · intro c
     refine pullback.hom_ext ?_ ?_
-    · rw [Category.assoc, pullbackMapOfComp_fst, pullback.lift_fst]
-    · rw [Category.assoc, pullbackMapOfComp_snd, ← Category.assoc, pullback.lift_snd,
+    · rw [Category.assoc, Stacks.AlgebraicGeometry.pullbackMapOfComp_fst, pullback.lift_fst]
+    · rw [Category.assoc, Stacks.AlgebraicGeometry.pullbackMapOfComp_snd, ← Category.assoc, pullback.lift_snd,
         c.condition]
   · intro c
     exact pullback.lift_snd _ _ _
   · intro c m h₁ h₂
     refine pullback.hom_ext ?_ ?_
-    · rw [pullback.lift_fst, ← pullbackMapOfComp_fst f t ht, ← Category.assoc, h₁]
+    · rw [pullback.lift_fst, ← Stacks.AlgebraicGeometry.pullbackMapOfComp_fst f t ht, ← Category.assoc, h₁]
     · rw [pullback.lift_snd, h₂]
 
 /-- The base change along `f` of an open immersion `t` is an open immersion. -/
-instance isOpenImmersion_pullbackMapOfComp [IsOpenImmersion t] :
-    IsOpenImmersion (pullbackMapOfComp f t ht) := by
+instance _root_.Stacks.AlgebraicGeometry.isOpenImmersion_pullbackMapOfComp [IsOpenImmersion t] :
+    IsOpenImmersion (Stacks.AlgebraicGeometry.pullbackMapOfComp f t ht) := by
   have : IsOpenImmersion (pullback.fst (pullback.snd f v) t) :=
     MorphismProperty.pullback_fst (pullback.snd f v) t inferInstance
-  rw [← (isPullback_pullbackMapOfComp f t ht).isoPullback_hom_fst]
+  rw [← (Stacks.AlgebraicGeometry.isPullback_pullbackMapOfComp f t ht).isoPullback_hom_fst]
   infer_instance
 
 /-- The image of the base change of an open immersion `t` is the preimage of the image of `t`. -/
-lemma range_pullbackMapOfComp [IsOpenImmersion t] :
-    Set.range (pullbackMapOfComp f t ht).base
+lemma _root_.Stacks.AlgebraicGeometry.range_pullbackMapOfComp [IsOpenImmersion t] :
+    Set.range (Stacks.AlgebraicGeometry.pullbackMapOfComp f t ht).base
       = (pullback.snd f v).base ⁻¹' Set.range t.base := by
-  have h := isPullback_pullbackMapOfComp f t ht
-  have e₁ : Set.range (pullbackMapOfComp f t ht).base
+  have h := Stacks.AlgebraicGeometry.isPullback_pullbackMapOfComp f t ht
+  have e₁ : Set.range (Stacks.AlgebraicGeometry.pullbackMapOfComp f t ht).base
       = ((h.isoPullback.hom ≫ pullback.fst (pullback.snd f v) t).opensRange :
           Set (pullback f v : Scheme.{u})) :=
     congrArg (fun φ : pullback f v' ⟶ pullback f v => Set.range φ.base)
@@ -145,26 +145,26 @@ lemma range_pullbackMapOfComp [IsOpenImmersion t] :
 
 /-- A point of `X ×_Y V` whose image in `V` lies in the image of the open immersion `t` lies in
 the image of the base change of `t`. -/
-private lemma mem_range_pullbackMapOfComp [IsOpenImmersion t]
+private lemma _root_.Stacks.AlgebraicGeometry.mem_range_pullbackMapOfComp [IsOpenImmersion t]
     {p : (pullback f v : Scheme.{u})} {x : V'} (hx : t.base x = (pullback.snd f v).base p) :
-    p ∈ Set.range (pullbackMapOfComp f t ht).base := by
-  rw [range_pullbackMapOfComp]
+    p ∈ Set.range (Stacks.AlgebraicGeometry.pullbackMapOfComp f t ht).base := by
+  rw [Stacks.AlgebraicGeometry.range_pullbackMapOfComp]
   exact ⟨x, hx⟩
 
 /-- The image of the base change of an open immersion `t`, as an open subscheme. -/
-lemma opensRange_pullbackMapOfComp [IsOpenImmersion t] :
-    (pullbackMapOfComp f t ht).opensRange = pullback.snd f v ⁻¹ᵁ t.opensRange :=
-  TopologicalSpace.Opens.ext (range_pullbackMapOfComp f t ht)
+lemma _root_.Stacks.AlgebraicGeometry.opensRange_pullbackMapOfComp [IsOpenImmersion t] :
+    (Stacks.AlgebraicGeometry.pullbackMapOfComp f t ht).opensRange = pullback.snd f v ⁻¹ᵁ t.opensRange :=
+  TopologicalSpace.Opens.ext (Stacks.AlgebraicGeometry.range_pullbackMapOfComp f t ht)
 
 /-! ### Base change of a coproduct -/
 
 /-- **Base change along `f` turns a coproduct of schemes over `Y` into the coproduct of the base
 changes.** The base changes of the coproduct inclusions exhibit `X ×_Y (∐ V)` as the coproduct of
 the `X ×_Y V i`. -/
-theorem nonempty_isColimit_cofanMk_pullback_sigma {ι : Type u} (W : ι → Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_isColimit_cofanMk_pullback_sigma {ι : Type u} (W : ι → Scheme.{u})
     (wᵢ : ∀ i, W i ⟶ Y) (w : (∐ W) ⟶ Y) (hw : ∀ i, Sigma.ι W i ≫ w = wᵢ i) :
     Nonempty (IsColimit (Cofan.mk (pullback f w)
-      (fun i => pullbackMapOfComp f (Sigma.ι W i) (hw i)))) := by
+      (fun i => Stacks.AlgebraicGeometry.pullbackMapOfComp f (Sigma.ι W i) (hw i)))) := by
   classical
   refine nonempty_isColimit_cofanMk_of _ ?_ ?_
   · rw [eq_top_iff]
@@ -173,33 +173,33 @@ theorem nonempty_isColimit_cofanMk_pullback_sigma {ι : Type u} (W : ι → Sche
     have hx' : Sigma.ι W i x = (pullback.snd f w).base p := by
       rwa [← sigmaMk_mk]
     simp only [TopologicalSpace.Opens.iSup_mk, TopologicalSpace.Opens.mem_mk, Set.mem_iUnion]
-    exact ⟨i, mem_range_pullbackMapOfComp f _ (hw i) hx'⟩
+    exact ⟨i, Stacks.AlgebraicGeometry.mem_range_pullbackMapOfComp f _ (hw i) hx'⟩
   · intro i j hij
-    change Disjoint (pullbackMapOfComp f (Sigma.ι W i) (hw i)).opensRange
-      (pullbackMapOfComp f (Sigma.ι W j) (hw j)).opensRange
-    rw [opensRange_pullbackMapOfComp, opensRange_pullbackMapOfComp,
+    change Disjoint (Stacks.AlgebraicGeometry.pullbackMapOfComp f (Sigma.ι W i) (hw i)).opensRange
+      (Stacks.AlgebraicGeometry.pullbackMapOfComp f (Sigma.ι W j) (hw j)).opensRange
+    rw [Stacks.AlgebraicGeometry.opensRange_pullbackMapOfComp, Stacks.AlgebraicGeometry.opensRange_pullbackMapOfComp,
       ← TopologicalSpace.Opens.coe_disjoint]
     exact Disjoint.preimage (pullback.snd f w).base
       (TopologicalSpace.Opens.coe_disjoint.mpr (disjoint_opensRange_sigmaι W i j hij))
 
 /-- Morphisms `aᵢ : X ×_Y W i ⟶ U` over `X` whose images cover `U` assemble into a surjection
 `X ×_Y (∐ W) ⟶ U` over `X`. -/
-theorem exists_surjective_sigmaDesc_of_forall_mem_range {U : Scheme.{u}} (g : U ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.exists_surjective_sigmaDesc_of_forall_mem_range {U : Scheme.{u}} (g : U ⟶ X)
     {ι : Type u} (W : ι → Scheme.{u}) (wᵢ : ∀ i, W i ⟶ Y) (a : ∀ i, pullback f (wᵢ i) ⟶ U)
     (ha : ∀ i, a i ≫ g = pullback.fst f (wᵢ i)) (hcov : ∀ u, ∃ i, u ∈ Set.range (a i).base) :
     ∃ a' : pullback f (Sigma.desc wᵢ) ⟶ U,
       Surjective a' ∧ a' ≫ g = pullback.fst f (Sigma.desc wᵢ) := by
   have hw : ∀ i, Sigma.ι W i ≫ Sigma.desc wᵢ = wᵢ i := fun i => Sigma.ι_comp_desc _ _
-  obtain ⟨hcolim⟩ := nonempty_isColimit_cofanMk_pullback_sigma f W wᵢ _ hw
-  have hfac : ∀ i, pullbackMapOfComp f (Sigma.ι W i) (hw i) ≫ hcolim.desc (Cofan.mk U a) = a i :=
+  obtain ⟨hcolim⟩ := Stacks.AlgebraicGeometry.nonempty_isColimit_cofanMk_pullback_sigma f W wᵢ _ hw
+  have hfac : ∀ i, Stacks.AlgebraicGeometry.pullbackMapOfComp f (Sigma.ι W i) (hw i) ≫ hcolim.desc (Cofan.mk U a) = a i :=
     fun i => hcolim.fac (Cofan.mk U a) ⟨i⟩
   refine ⟨hcolim.desc (Cofan.mk U a), ⟨fun u => ?_⟩, hcolim.hom_ext fun ⟨i⟩ => ?_⟩
   · obtain ⟨i, x, hx⟩ := hcov u
-    refine ⟨(pullbackMapOfComp f (Sigma.ι W i) (hw i)).base x, ?_⟩
+    refine ⟨(Stacks.AlgebraicGeometry.pullbackMapOfComp f (Sigma.ι W i) (hw i)).base x, ?_⟩
     rwa [← Scheme.Hom.comp_apply, hfac]
-  · change pullbackMapOfComp f (Sigma.ι W i) (hw i) ≫ hcolim.desc (Cofan.mk U a) ≫ g =
-      pullbackMapOfComp f (Sigma.ι W i) (hw i) ≫ pullback.fst f (Sigma.desc wᵢ)
-    rw [← Category.assoc, hfac, pullbackMapOfComp_fst, ha]
+  · change Stacks.AlgebraicGeometry.pullbackMapOfComp f (Sigma.ι W i) (hw i) ≫ hcolim.desc (Cofan.mk U a) ≫ g =
+      Stacks.AlgebraicGeometry.pullbackMapOfComp f (Sigma.ι W i) (hw i) ≫ pullback.fst f (Sigma.desc wᵢ)
+    rw [← Category.assoc, hfac, Stacks.AlgebraicGeometry.pullbackMapOfComp_fst, ha]
 
 end AlgebraicGeometry
 
@@ -208,12 +208,12 @@ namespace Stacks.EtaleCohomology
 /-- If `h : X ×_Y V ⟶ U` is a surjective open map onto a quasi-compact `U`, then finitely many of
 the base changes of the affine pieces of `V` already map onto `U`. -/
 lemma exists_finset_affineCover_forall_mem_range {X Y V U : Scheme.{u}} (f : X ⟶ Y)
-    (v : V ⟶ Y) (h : pullback f v ⟶ U) [Surjective h] (hh : IsOpenMap h.base)
+    (v : V ⟶ Y) (h : Limits.pullback f v ⟶ U) [Surjective h] (hh : IsOpenMap h.base)
     [CompactSpace U] :
     ∃ s : Finset V.affineCover.I₀, ∀ u, ∃ i ∈ s,
-      u ∈ Set.range (pullbackMapOfComp f (V.affineCover.f i) (v := v) rfl ≫ h).base := by
-  let mi : ∀ i, pullback f (V.affineCover.f i ≫ v) ⟶ pullback f v := fun i =>
-    pullbackMapOfComp f (V.affineCover.f i) rfl
+      u ∈ Set.range (AlgebraicGeometry.pullbackMapOfComp f (V.affineCover.f i) (v := v) rfl ≫ h).base := by
+  let mi : ∀ i, Limits.pullback f (V.affineCover.f i ≫ v) ⟶ Limits.pullback f v := fun i =>
+    AlgebraicGeometry.pullbackMapOfComp f (V.affineCover.f i) rfl
   have : ∀ i, IsOpenImmersion (mi i) := fun i => inferInstance
   have hO : ∀ i, IsOpen (Set.range (mi i ≫ h).base) := fun i => by
     rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
@@ -222,7 +222,7 @@ lemma exists_finset_affineCover_forall_mem_range {X Y V U : Scheme.{u}} (f : X �
     intro u _
     obtain ⟨p, rfl⟩ := h.surjective u
     obtain ⟨i, x, hx⟩ := V.affineCover.exists_eq ((pullback.snd f v).base p)
-    obtain ⟨y, rfl⟩ := mem_range_pullbackMapOfComp f _ rfl hx
+    obtain ⟨y, rfl⟩ := AlgebraicGeometry.mem_range_pullbackMapOfComp f _ rfl hx
     exact Set.mem_iUnion.mpr ⟨i, y, by rw [Scheme.Hom.comp_apply]⟩
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover _ hO hcov
   refine ⟨s, fun u => ?_⟩
@@ -245,7 +245,7 @@ opens, so that `W` is affine" of the second proof of Stacks Project, Tag 04DZ. -
 theorem exists_isAffine_etale_surjective_of_hasPropertyC {X Y : Scheme.{u}} (f : X ⟶ Y)
     (hC : HasPropertyC f) {U : Scheme.{u}} (g : U ⟶ X) (hg : Etale g) [CompactSpace U] :
     ∃ (W : Scheme.{u}) (w : W ⟶ Y), Etale w ∧ IsAffine W ∧
-      ∃ a : pullback f w ⟶ U, Surjective a ∧ a ≫ g = pullback.fst f w := by
+      ∃ a : Limits.pullback f w ⟶ U, Surjective a ∧ a ≫ g = pullback.fst f w := by
   classical
   obtain ⟨V, v, hv, h, hhsurj, hhcomm⟩ := hC g hg
   have : Etale h := by
@@ -261,11 +261,11 @@ theorem exists_isAffine_etale_surjective_of_hasPropertyC {X Y : Scheme.{u}} (f :
   have : ∀ i, IsAffine (W i) := fun i => inferInstance
   refine ⟨∐ W, Sigma.desc wi,
     IsZariskiLocalAtSource.sigmaDesc (P := @Etale.{u}) (fun i => inferInstance), inferInstance,
-    exists_surjective_sigmaDesc_of_forall_mem_range f g W wi
-      (fun i => pullbackMapOfComp f (V.affineCover.f i.val) (v := v) rfl ≫ h)
+    AlgebraicGeometry.exists_surjective_sigmaDesc_of_forall_mem_range f g W wi
+      (fun i => AlgebraicGeometry.pullbackMapOfComp f (V.affineCover.f i.val) (v := v) rfl ≫ h)
       (fun i => ?_) (fun u => ?_)⟩
   · rw [Category.assoc, hhcomm]
-    exact pullbackMapOfComp_fst f (V.affineCover.f i.val) rfl
+    exact AlgebraicGeometry.pullbackMapOfComp_fst f (V.affineCover.f i.val) rfl
   · obtain ⟨i, hi, hu⟩ := hs u
     exact ⟨⟨i, hi⟩, hu⟩
 

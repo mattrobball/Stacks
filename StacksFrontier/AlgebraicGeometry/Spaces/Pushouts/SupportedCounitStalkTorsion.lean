@@ -53,20 +53,22 @@ stalk is the stalk of the cohomology sheaf by
 * [Stacks Project, Tag 04KG](https://stacks.math.columbia.edu/tag/04KG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The ideal of the stalk ring of the point of the site corresponding to an ideal of the étale
 local ring, along `AlgebraicGeometry.Space.pointStalkRingEquiv`. -/
@@ -138,8 +140,8 @@ theorem isIPowerTorsion_homology_geometricDerivedStalk (X : AlgebraicSpaces B S 
   have h := isIPowerTorsion_moduleStalk_of_geometricModuleStalk B S hS X x _ _
     (isIPowerTorsion_geometricModuleStalk_homology_of_cohomologySupportedOn B S hS X Z hZ Q hQ
       x n)
-  let e := ((Stacks.sheafModuleFiberOfCommRing (etaleSitePoint B S hS X.obj x X.property)
-    (smallEtaleRingedTopos B S hS X).O).mapDerivedCategoryHomologyFunctorIso n).app Q.obj
+  let e := ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (Stacks.sheafModuleFiberOfCommRing (etaleSitePoint B S hS X.obj x X.property)
+    (smallEtaleRingedTopos B S hS X).O) n)).app Q.obj
   exact isIPowerTorsion_of_injective_smul (σ := RingHom.id _) e.hom.hom
     ((ModuleCat.mono_iff_injective e.hom).1 inferInstance) (map_zero e.hom.hom)
     (e.hom.hom.map_smul) h le_rfl
@@ -168,9 +170,9 @@ theorem isIso_iff_forall_isIso_geometricDerivedStalk_map (X : AlgebraicSpaces B 
       (smallEtaleRingedTopos B S hS X).O).map
         ((DerivedCategory.homologyFunctor
           (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) n).map φ)) :=
-    (NatIso.isIso_map_iff ((Stacks.sheafModuleFiberOfCommRing
+    (NatIso.isIso_map_iff ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (Stacks.sheafModuleFiberOfCommRing
       (etaleSitePoint B S hS X.obj x X.property)
-        (smallEtaleRingedTopos B S hS X).O).mapDerivedCategoryHomologyFunctorIso n) φ).1 h₀
+        (smallEtaleRingedTopos B S hS X).O) n)) φ).1 h₀
   have h₂ : IsIso ((forget₂ _ AddCommGrpCat.{u}).map
       ((geometricModuleStalkFunctor B S hS X.obj X.property
           (ringedToposStructureRingSheaf B S hS X) x).map
@@ -198,3 +200,4 @@ def DerivedPullbackCohomologySupportedOnStatement : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

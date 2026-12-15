@@ -40,29 +40,33 @@ base file is unchanged.
 * [Stacks Project, Tag 06WI](https://stacks.math.columbia.edu/tag/06WI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
 
 end CategoryTheory.Functor
 
 namespace Stacks.SheafOfModules
+open scoped _root_.Stacks.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
 
 end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-! ### The localization at an arbitrary pair of universes for `𝒳`
 
@@ -78,19 +82,19 @@ module sections. -/
 
 section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The localization of the associated fppf site of `𝒳` at an object `x`. -/
 public abbrev localizedTopology'
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
     (x : 𝒳) : GrothendieckTopology (Over x) :=
   (BigFppfOver.associatedTopology B S hS p .fppf).over x
 
 /-- The scheme `U = p(x)` an object `x` of `𝒳` lies over. -/
-public abbrev baseScheme' (x : 𝒳) : Scheme.{u} := (BigFppfOver.toScheme B S hS).obj (p.obj x)
+public abbrev baseScheme' (x : 𝒳) : AlgebraicGeometry.Scheme.{u} := (BigFppfOver.toScheme B S hS).obj (p.obj x)
 
 /-- The scheme an object of `𝒳` lies over is one of the big fppf site. -/
 public theorem contains_baseScheme' (x : 𝒳) : B.Contains (baseScheme' B S hS p x) :=
@@ -121,8 +125,8 @@ public instance isDenseSubsite_localizationEquivalence_functor' (x : 𝒳) :
       inferInstanceAs ((Over.iteratedSliceEquiv (p.obj x)).functor.IsDenseSubsite
         ((B.topology.over (B.obj hS)).over (p.obj x)) (B.topology.over (p.obj x).left))
     have : p.IsFibered := hp.isFibered
-    have h₁ := Functor.IsInheritedTopology.mem_over_iff_functorPushforward hp
-      (Functor.isInheritedTopology_inheritedTopology p
+    have h₁ := CategoryTheory.Functor.IsInheritedTopology.mem_over_iff_functorPushforward hp
+      (CategoryTheory.Functor.isInheritedTopology_inheritedTopology p
         (BigFppfOver.baseOverTopology B S hS .fppf)) Y T
     have h₂ := Functor.functorPushforward_mem_iff
       (J := (BigFppfOver.baseOverTopology B S hS .fppf).over (p.obj x))
@@ -176,9 +180,9 @@ direction of Stacks 06WI uses is `Type v`, which `CategoryTheory.ULift` supplies
 
 section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The equivalence of the two categories of module sheaves induced by the equivalence of
 ringed sites `(𝒳/x, 𝒪_𝒳|) ≌ ((Sch/U)_fppf, 𝒪)`. -/
@@ -200,8 +204,8 @@ public theorem isQuasicoherentOnSite_over_eq_inverseImage' (x : 𝒳) :
             (contains_baseScheme' B S hS p x))).inverseImage
         (localizationModulesEquivalence' B S hS p hp x).inverse := by
   ext M
-  change M.IsQuasicoherentOnSite ↔
-    ((localizationModulesEquivalence' B S hS p hp x).inverse.obj M).IsQuasicoherentOnSite
+  change (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((localizationModulesEquivalence' B S hS p hp x).inverse.obj M))
   rw [← Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff_ofUniv
     (J' := localizedTopology' B S hS p x) (localizationEquivalence' B S hS p hp x)
     (BigFppfOver.structureSheaf B (baseScheme' B S hS p x) (contains_baseScheme' B S hS p x))
@@ -223,8 +227,8 @@ public noncomputable abbrev objectInverseImage' (x : 𝒳)
 quasi-coherent exactly when the corresponding sheaf of modules on `(Sch/U)_fppf` is. -/
 public theorem isQuasicoherentOnSite_localization_iff' (x : 𝒳)
     (M : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp .fppf).over x)) :
-    M.IsQuasicoherentOnSite ↔
-      ((localizationModulesEquivalence' B S hS p hp x).inverse.obj M).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite ((localizationModulesEquivalence' B S hS p hp x).inverse.obj M)) :=
   Iff.of_eq (congrFun (isQuasicoherentOnSite_over_eq_inverseImage' B S hS p hp x) M)
 
 /-- **Stacks 06WI.**  A sheaf of modules on the associated fppf site of a category fibred in
@@ -237,8 +241,8 @@ family of all objects of `𝒳`, which covers the final object: quasi-coherence 
 intrinsic property, so no further input is needed. -/
 public theorem isQuasicoherentOnSite_iff_forall_objectInverseImage'
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf)) :
-    M.IsQuasicoherentOnSite ↔
-      ∀ x : 𝒳, (objectInverseImage' B S hS p hp x M).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔
+      ∀ x : 𝒳, (Stacks.SheafOfModules.IsQuasicoherentOnSite (objectInverseImage' B S hS p hp x M)) := by
   refine ⟨fun hM x => (isQuasicoherentOnSite_localization_iff' B S hS p hp x (M.over x)).1
     (Stacks.SheafOfModules.isQuasicoherentOnSite_over M hM x), fun h => ?_⟩
   rw [Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite M]
@@ -263,3 +267,4 @@ end
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

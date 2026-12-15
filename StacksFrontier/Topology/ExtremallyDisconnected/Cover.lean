@@ -50,6 +50,7 @@ over `X`.
   quasi-compact Hausdorff space are homeomorphic over it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Function Set Topology
@@ -151,3 +152,4 @@ theorem minimal_cover_unique
   exact congr_fun g_eq x
 
 end
+end Stacks

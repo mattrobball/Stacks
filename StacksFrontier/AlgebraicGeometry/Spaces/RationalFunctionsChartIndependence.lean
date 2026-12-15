@@ -44,69 +44,72 @@ which the comparison of the two orders of vanishing of Stacks 0ENM needs it.
 * [Stacks Project, Tag 0ENM](https://stacks.math.columbia.edu/tag/0ENM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped nonZeroDivisors
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Reading a global section of `Spec R` in `R` commutes with pullback along the spectrum of a
 ring homomorphism. -/
 theorem Scheme.ΓSpecIso_hom_appTop_apply {R T : CommRingCat.{u}} (φ : R ⟶ T)
-    (s : Γ(Spec R, ⊤)) :
-    (Scheme.ΓSpecIso T).hom ((Spec.map φ).appTop s) = φ ((Scheme.ΓSpecIso R).hom s) := by
-  have h : ((Spec.map φ).appTop ≫ (Scheme.ΓSpecIso T).hom).hom s =
-      ((Scheme.ΓSpecIso R).hom ≫ φ).hom s := by rw [Scheme.ΓSpecIso_naturality φ]
+    (s : Γ(AlgebraicGeometry.Spec R, ⊤)) :
+    (AlgebraicGeometry.Scheme.ΓSpecIso T).hom ((AlgebraicGeometry.Spec.map φ).appTop s) = φ ((AlgebraicGeometry.Scheme.ΓSpecIso R).hom s) := by
+  have h : ((AlgebraicGeometry.Spec.map φ).appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso T).hom).hom s =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso R).hom ≫ φ).hom s := by rw [AlgebraicGeometry.Scheme.ΓSpecIso_naturality φ]
   simpa only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] using h
 
 /-- Reading a global section of `Spec R` in `R` commutes with pullback along the spectrum of a
 ring homomorphism, stated for a homomorphism of rings. -/
 theorem Scheme.ΓSpecIso_hom_appTop_ofHom_apply {R T : Type u} [CommRing R] [CommRing T]
-    (φ : R →+* T) (s : Γ(Spec (CommRingCat.of R), ⊤)) :
-    (Scheme.ΓSpecIso (CommRingCat.of T)).hom ((Spec.map (CommRingCat.ofHom φ)).appTop s) =
-      φ ((Scheme.ΓSpecIso (CommRingCat.of R)).hom s) :=
+    (φ : R →+* T) (s : Γ(AlgebraicGeometry.Spec (CommRingCat.of R), ⊤)) :
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of T)).hom ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).appTop s) =
+      φ ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).hom s) :=
   Scheme.ΓSpecIso_hom_appTop_apply (CommRingCat.ofHom φ) s
 
 /-- Two morphisms out of the spectrum of a ring into an affine scheme, read through the
 canonical morphisms from the spectra of total rings of fractions, agree as soon as the
 corresponding maps of global sections do. -/
-theorem Scheme.specMap_comp_fromSpecTotalFractionRing {T T' : Scheme.{u}} [IsAffine T]
-    [IsAffine T'] (h : T' ⟶ T) {R : Type u} [CommRing R]
+theorem Scheme.specMap_comp_fromSpecTotalFractionRing {T T' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    [AlgebraicGeometry.IsAffine T'] (h : T' ⟶ T) {R : Type u} [CommRing R]
     (ψ : FractionRing Γ(T, ⊤) →+* R) (ψ' : FractionRing Γ(T', ⊤) →+* R)
     (hcompat : ∀ a : Γ(T, ⊤), ψ (algebraMap Γ(T, ⊤) (FractionRing Γ(T, ⊤)) a) =
       ψ' (algebraMap Γ(T', ⊤) (FractionRing Γ(T', ⊤)) (h.appTop a))) :
-    Spec.map (CommRingCat.ofHom ψ) ≫ T.fromSpecTotalFractionRing =
-      Spec.map (CommRingCat.ofHom ψ') ≫ T'.fromSpecTotalFractionRing ≫ h := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ (fromSpecTotalFractionRing T) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ') ≫ (fromSpecTotalFractionRing T') ≫ h := by
   have hring : CommRingCat.ofHom (algebraMap Γ(T, ⊤) (FractionRing Γ(T, ⊤))) ≫
       CommRingCat.ofHom ψ =
       h.appTop ≫ CommRingCat.ofHom (algebraMap Γ(T', ⊤) (FractionRing Γ(T', ⊤))) ≫
         CommRingCat.ofHom ψ' := by
     ext a
     exact hcompat a
-  calc Spec.map (CommRingCat.ofHom ψ) ≫ T.fromSpecTotalFractionRing
-      = (Spec.map (CommRingCat.ofHom ψ) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap Γ(T, ⊤) (FractionRing Γ(T, ⊤))))) ≫
+  calc AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ (fromSpecTotalFractionRing T)
+      = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(T, ⊤) (FractionRing Γ(T, ⊤))))) ≫
           T.isoSpec.inv := by
         rw [Scheme.fromSpecTotalFractionRing, Category.assoc]
-    _ = ((Spec.map (CommRingCat.ofHom ψ') ≫
-          Spec.map (CommRingCat.ofHom (algebraMap Γ(T', ⊤) (FractionRing Γ(T', ⊤))))) ≫
-          Spec.map h.appTop) ≫ T.isoSpec.inv := by
-        rw [← Spec.map_comp, ← Spec.map_comp, ← Spec.map_comp, hring]
-    _ = Spec.map (CommRingCat.ofHom ψ') ≫ T'.fromSpecTotalFractionRing ≫ h := by
+    _ = ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ') ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(T', ⊤) (FractionRing Γ(T', ⊤))))) ≫
+          AlgebraicGeometry.Spec.map h.appTop) ≫ T.isoSpec.inv := by
+        rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, hring]
+    _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ') ≫ (fromSpecTotalFractionRing T') ≫ h := by
         rw [Scheme.fromSpecTotalFractionRing]
         simp only [Category.assoc]
-        rw [Scheme.isoSpec_inv_naturality h]
+        rw [AlgebraicGeometry.Scheme.isoSpec_inv_naturality h]
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A morphism which factors through every dense open subspace of `X` still does so after
@@ -121,13 +124,13 @@ theorem FactorsThroughDenseOpens.comp (hX : IsAlgebraicSpace B S hS X)
 /-- The pullback of rational functions to an affine chart is the evaluation on the spectrum of
 the total ring of fractions, read in that ring. -/
 theorem rationalFunctionsToTotalFractionRing_eq_ΓSpecIso (hX : IsAlgebraicSpace B S hS X)
-    (W : BigFppfOver B S hS) [IsAffine W.left.obj] [IsReduced W.left.obj]
-    [IsLocallyNoetherian W.left.obj] (c : yoneda.obj W ⟶ X) (hc : IsEtale B S hS c)
+    (W : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine W.left.obj] [AlgebraicGeometry.IsReduced W.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian W.left.obj] (c : yoneda.obj W ⟶ X) (hc : IsEtale B S hS c)
     (hm : FactorsThroughDenseOpens B S hS hX (totalFractionObject B S hS W)
       (yoneda.map (totalFractionObjectMap B S hS W) ≫ c))
     (f : rationalFunctions B S hS hX) :
     rationalFunctionsToTotalFractionRing B S hS hX W c hc f =
-      (Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(W.left.obj, ⊤)))).hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(W.left.obj, ⊤)))).hom
         (evalSiteRingHom B S hS hX hm f) := rfl
 
 /-- A ring homomorphism out of a localization is determined by its composite with the
@@ -196,14 +199,14 @@ private theorem chartComparison_algebraMap (a : Γ(U.left.obj, ⊤)) :
     IsLocalization.lift_eq]
   rfl
 
-variable [IsAffine U.left.obj] [IsAffine V.left.obj]
+variable [AlgebraicGeometry.IsAffine U.left.obj] [AlgebraicGeometry.IsAffine V.left.obj]
 
-omit [IsAffine U.left.obj] in
+omit [AlgebraicGeometry.IsAffine U.left.obj] in
 /-- The spectrum of the comparison ring is an object of the big fppf site, being the spectrum
 of a localization of the global sections of an affine object. -/
 private theorem contains_specChartComparisonRing :
-    B.Contains (Spec (CommRingCat.of (chartComparisonRing B S hS g))) := by
-  have hV : (Spec (CommRingCat.of Γ(V.left.obj, ⊤))).size < B.cutoff := by
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (chartComparisonRing B S hS g))) := by
+  have hV : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of Γ(V.left.obj, ⊤)))) < B.cutoff := by
     rw [Scheme.size_Spec]
     exact (Scheme.size_of_isAffine V.left.obj) ▸ V.left.property
   exact Scheme.size_Spec_lt_of_isLocalization B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
@@ -212,10 +215,10 @@ private theorem contains_specChartComparisonRing :
 /-- The comparison identity of the two canonical morphisms out of the spectrum of the
 comparison ring. -/
 private theorem specMap_chartComparison_comp :
-    Spec.map (CommRingCat.ofHom (chartComparisonSource B S hS g)) ≫
-        U.left.obj.fromSpecTotalFractionRing =
-      Spec.map (CommRingCat.ofHom (chartComparisonTarget B S hS g)) ≫
-        V.left.obj.fromSpecTotalFractionRing ≫ (BigFppfOver.toScheme B S hS).map g :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartComparisonSource B S hS g)) ≫
+        (AlgebraicGeometry.Scheme.fromSpecTotalFractionRing U.left.obj) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartComparisonTarget B S hS g)) ≫
+        (AlgebraicGeometry.Scheme.fromSpecTotalFractionRing V.left.obj) ≫ (BigFppfOver.toScheme B S hS).map g :=
   Scheme.specMap_comp_fromSpecTotalFractionRing (T := U.left.obj) (T' := V.left.obj)
     ((BigFppfOver.toScheme B S hS).map g) (chartComparisonSource B S hS g)
     (chartComparisonTarget B S hS g) (chartComparison_algebraMap B S hS g)
@@ -223,7 +226,7 @@ private theorem specMap_chartComparison_comp :
 /-- The spectrum of the comparison ring, as an object of the big fppf site over `S`, placed
 over the spectrum of the total ring of fractions of `Γ(V, 𝒪_V)`. -/
 private noncomputable def chartComparisonObject : BigFppfOver B S hS :=
-  Over.mk (⟨Spec.map (CommRingCat.ofHom (chartComparisonTarget B S hS g)) ≫
+  Over.mk (⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartComparisonTarget B S hS g)) ≫
       (totalFractionObject B S hS V).hom.hom⟩ :
     B.obj (contains_specChartComparisonRing B S hS g) ⟶ B.obj hS)
 
@@ -231,7 +234,7 @@ private noncomputable def chartComparisonObject : BigFppfOver B S hS :=
 fractions of `Γ(V, 𝒪_V)`. -/
 private noncomputable def chartComparisonObjectMapTarget :
     chartComparisonObject B S hS g ⟶ totalFractionObject B S hS V :=
-  Over.homMk (⟨Spec.map (CommRingCat.ofHom (chartComparisonTarget B S hS g))⟩ :
+  Over.homMk (⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartComparisonTarget B S hS g))⟩ :
     B.obj (contains_specChartComparisonRing B S hS g) ⟶
       (totalFractionObject B S hS V).left)
 
@@ -239,17 +242,17 @@ private noncomputable def chartComparisonObjectMapTarget :
 fractions of `Γ(U, 𝒪_U)`. -/
 private noncomputable def chartComparisonObjectMapSource :
     chartComparisonObject B S hS g ⟶ totalFractionObject B S hS U :=
-  Over.homMk (⟨Spec.map (CommRingCat.ofHom (chartComparisonSource B S hS g))⟩ :
+  Over.homMk (⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartComparisonSource B S hS g))⟩ :
       B.obj (contains_specChartComparisonRing B S hS g) ⟶
         (totalFractionObject B S hS U).left)
     (by
       apply ObjectProperty.hom_ext
       have hw : (BigFppfOver.toScheme B S hS).map g ≫ U.hom.hom = V.hom.hom :=
         congrArg (fun k : V.left ⟶ B.obj hS ↦ k.hom) (Over.w g)
-      change Spec.map (CommRingCat.ofHom (chartComparisonSource B S hS g)) ≫
-          (U.left.obj.fromSpecTotalFractionRing ≫ U.hom.hom) =
-        Spec.map (CommRingCat.ofHom (chartComparisonTarget B S hS g)) ≫
-          (V.left.obj.fromSpecTotalFractionRing ≫ V.hom.hom)
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartComparisonSource B S hS g)) ≫
+          ((AlgebraicGeometry.Scheme.fromSpecTotalFractionRing U.left.obj) ≫ U.hom.hom) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartComparisonTarget B S hS g)) ≫
+          ((AlgebraicGeometry.Scheme.fromSpecTotalFractionRing V.left.obj) ≫ V.hom.hom)
       rw [← hw]
       simp only [← Category.assoc]
       rw [specMap_chartComparison_comp B S hS g]
@@ -261,39 +264,39 @@ private theorem chartComparisonObjectMap_comp :
       chartComparisonObjectMapSource B S hS g ≫ totalFractionObjectMap B S hS U := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  change (Spec.map (CommRingCat.ofHom (chartComparisonTarget B S hS g)) ≫
-      V.left.obj.fromSpecTotalFractionRing) ≫ (BigFppfOver.toScheme B S hS).map g =
-    Spec.map (CommRingCat.ofHom (chartComparisonSource B S hS g)) ≫
-      U.left.obj.fromSpecTotalFractionRing
+  change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartComparisonTarget B S hS g)) ≫
+      (AlgebraicGeometry.Scheme.fromSpecTotalFractionRing V.left.obj)) ≫ (BigFppfOver.toScheme B S hS).map g =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartComparisonSource B S hS g)) ≫
+      (AlgebraicGeometry.Scheme.fromSpecTotalFractionRing U.left.obj)
   rw [specMap_chartComparison_comp B S hS g, Category.assoc]
 
-omit [IsAffine U.left.obj] in
+omit [AlgebraicGeometry.IsAffine U.left.obj] in
 /-- Pulling a global section of the spectrum of the total ring of fractions of `Γ(V, 𝒪_V)`
 back to the spectrum of the comparison ring is the map on total rings of fractions. -/
 private theorem ΓSpecIso_appTop_chartComparisonObjectMapTarget
     (s : Γ((BigFppfOver.toScheme B S hS).obj (totalFractionObject B S hS V), ⊤)) :
-    (Scheme.ΓSpecIso (CommRingCat.of (chartComparisonRing B S hS g))).hom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (chartComparisonRing B S hS g))).hom
         (((BigFppfOver.toScheme B S hS).map
           (chartComparisonObjectMapTarget B S hS g)).appTop s) =
       chartComparisonTarget B S hS g
-        ((Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(V.left.obj, ⊤)))).hom s) :=
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(V.left.obj, ⊤)))).hom s) :=
   Scheme.ΓSpecIso_hom_appTop_ofHom_apply (chartComparisonTarget B S hS g) s
 
 /-- Pulling a global section of the spectrum of the total ring of fractions of `Γ(U, 𝒪_U)`
 back to the spectrum of the comparison ring is the map on total rings of fractions. -/
 private theorem ΓSpecIso_appTop_chartComparisonObjectMapSource
     (s : Γ((BigFppfOver.toScheme B S hS).obj (totalFractionObject B S hS U), ⊤)) :
-    (Scheme.ΓSpecIso (CommRingCat.of (chartComparisonRing B S hS g))).hom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (chartComparisonRing B S hS g))).hom
         (((BigFppfOver.toScheme B S hS).map
           (chartComparisonObjectMapSource B S hS g)).appTop s) =
       chartComparisonSource B S hS g
-        ((Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(U.left.obj, ⊤)))).hom s) :=
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(U.left.obj, ⊤)))).hom s) :=
   Scheme.ΓSpecIso_hom_appTop_ofHom_apply (chartComparisonSource B S hS g) s
 
-variable [IsReduced U.left.obj] [IsLocallyNoetherian U.left.obj] [IsReduced V.left.obj]
-    [IsLocallyNoetherian V.left.obj]
+variable [AlgebraicGeometry.IsReduced U.left.obj] [AlgebraicGeometry.IsLocallyNoetherian U.left.obj] [AlgebraicGeometry.IsReduced V.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian V.left.obj]
 
-omit [IsAffine U.left.obj] [IsReduced U.left.obj] [IsLocallyNoetherian U.left.obj] in
+omit [AlgebraicGeometry.IsAffine U.left.obj] [AlgebraicGeometry.IsReduced U.left.obj] [AlgebraicGeometry.IsLocallyNoetherian U.left.obj] in
 /-- The pullback of rational functions to `V`, read in the comparison ring, is the evaluation
 on the spectrum of the comparison ring. -/
 private theorem chartComparison_naturality_target
@@ -307,13 +310,13 @@ private theorem chartComparison_naturality_target
     (f : rationalFunctions B S hS hX) :
     chartComparisonTarget B S hS g
         (rationalFunctionsToTotalFractionRing B S hS hX V (yoneda.map g ≫ c) hc' f) =
-      (Scheme.ΓSpecIso (CommRingCat.of (chartComparisonRing B S hS g))).hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (chartComparisonRing B S hS g))).hom
         (evalSiteRingHom B S hS hX hm' f) := by
   rw [evalSiteRingHom_naturality B S hS hX (chartComparisonObjectMapTarget B S hS g) hm hm' f,
     ΓSpecIso_appTop_chartComparisonObjectMapTarget B S hS g,
     rationalFunctionsToTotalFractionRing_eq_ΓSpecIso B S hS hX V (yoneda.map g ≫ c) hc' hm f]
 
-omit [IsReduced V.left.obj] [IsLocallyNoetherian V.left.obj] in
+omit [AlgebraicGeometry.IsReduced V.left.obj] [AlgebraicGeometry.IsLocallyNoetherian V.left.obj] in
 /-- The pullback of rational functions to `U`, read in the comparison ring, is the evaluation
 on the spectrum of the comparison ring. -/
 private theorem chartComparison_naturality_source
@@ -326,7 +329,7 @@ private theorem chartComparison_naturality_source
     (f : rationalFunctions B S hS hX) :
     chartComparisonSource B S hS g
         (rationalFunctionsToTotalFractionRing B S hS hX U c hc f) =
-      (Scheme.ΓSpecIso (CommRingCat.of (chartComparisonRing B S hS g))).hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (chartComparisonRing B S hS g))).hom
         (evalSiteRingHom B S hS hX hm' f) := by
   rw [evalSiteRingHom_naturality B S hS hX (chartComparisonObjectMapSource B S hS g) hm hm' f,
     ΓSpecIso_appTop_chartComparisonObjectMapSource B S hS g,
@@ -368,9 +371,9 @@ of that localization is a chart meeting every dense open subspace of `X` which l
 `Spec Q(Γ(U, 𝒪_U))` and `Spec Q(Γ(V, 𝒪_V))`, so evaluation there computes both pullbacks, and
 `P` receives the localization as well. -/
 theorem rationalFunctionsToTotalFractionRing_comp_eq (hX : IsAlgebraicSpace B S hS X)
-    {U V : BigFppfOver B S hS} [IsAffine U.left.obj] [IsReduced U.left.obj]
-    [IsLocallyNoetherian U.left.obj] [IsAffine V.left.obj] [IsReduced V.left.obj]
-    [IsLocallyNoetherian V.left.obj] (g : V ⟶ U) {c : yoneda.obj U ⟶ X}
+    {U V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine U.left.obj] [AlgebraicGeometry.IsReduced U.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian U.left.obj] [AlgebraicGeometry.IsAffine V.left.obj] [AlgebraicGeometry.IsReduced V.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian V.left.obj] (g : V ⟶ U) {c : yoneda.obj U ⟶ X}
     (hc : IsEtale B S hS c) (hc' : IsEtale B S hS (yoneda.map g ≫ c))
     {P : Type v} [CommRing P] (ψ : FractionRing Γ(U.left.obj, ⊤) →+* P)
     (ψ' : FractionRing Γ(V.left.obj, ⊤) →+* P)
@@ -405,3 +408,4 @@ theorem rationalFunctionsToTotalFractionRing_comp_eq (hX : IsAlgebraicSpace B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

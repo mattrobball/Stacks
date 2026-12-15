@@ -43,22 +43,24 @@ pullback.
 * [Stacks Project, Tag 03JN](https://stacks.math.columbia.edu/tag/03JN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme morphism to a presheaf has universally bounded fibres if every field-valued
 base change is represented by a finite scheme and all their degrees have one integer bound. -/
 @[stacks 03JL]
-abbrev HasUniversallyBoundedFibers (B : BigFppfSite.{u}) (S : Scheme.{u})
+abbrev HasUniversallyBoundedFibers (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (U : BigFppfOver B S hS)
     (f : yoneda.obj U ⟶ X) : Prop :=
   ∃ n : ℤ, ∀ (k : Type u) [Field k] (T : BigFppfOver B S hS),
-    ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k)) →
+    ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k)) →
       ∀ ξ : yoneda.obj T ⟶ X,
         ∃ (V : BigFppfOver B S hS) (p : V ⟶ T) (i : yoneda.obj V ⟶ yoneda.obj U) (r : ℕ),
           (r : ℤ) ≤ n ∧
@@ -70,7 +72,7 @@ abbrev HasUniversallyBoundedFibers (B : BigFppfSite.{u}) (S : Scheme.{u})
 is represented by a scheme whose fibres remain universally bounded. -/
 @[stacks 03JN]
 theorem hasUniversallyBoundedFibers_baseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (g : Y ⟶ X) (hg : yoneda.relativelyRepresentable g)
     (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ X)
@@ -90,3 +92,4 @@ theorem hasUniversallyBoundedFibers_baseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

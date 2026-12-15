@@ -113,8 +113,8 @@ theorem pushoutHom_relation (i : Fin n) :
 
 /-- The base change of a square relative global complete intersection presentation is a relative
 global complete intersection. -/
-instance [P.IsRelativeGlobalCompleteIntersection] :
-    (pushoutPresentation A' B' P).IsRelativeGlobalCompleteIntersection := by
+instance [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] :
+    (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection (pushoutPresentation A' B' P)) := by
   have : Algebra.QuasiFinite A B := Algebra.QuasiFinite.of_square_presentation
     (P := P) inferInstance rfl
   have : Algebra.IsPushout A A' B B' := Algebra.IsPushout.symm inferInstance
@@ -144,7 +144,7 @@ theorem bijective_liftBaseChange_cotangentSpaceMap_of_X
 
 variable (A' B')
 
-variable [P.IsRelativeGlobalCompleteIntersection]
+variable [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)]
 
 /-- The map of conormal modules induced by `pushoutHom` becomes an isomorphism after base change
 to `B'`. -/
@@ -153,7 +153,7 @@ theorem bijective_liftBaseChange_cotangentMap_pushoutHom :
       ).liftBaseChange B') :=
   bijective_liftBaseChange_cotangentMap (pushoutHom_relation A' B' P)
 
-omit [P.IsRelativeGlobalCompleteIntersection] in
+omit [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] in
 /-- The map of cotangent spaces induced by `pushoutHom` becomes an isomorphism after base change
 to `B'`. -/
 theorem bijective_liftBaseChange_cotangentSpaceMap_pushoutHom :
@@ -182,7 +182,7 @@ of `B` over `A` and `P'` of `B'` over `A'`, the maps of Remark 0FL9 with values 
 commute with the maps on forms and the base change map of determinants. -/
 theorem presentationDetNLMap_naturality_of_isPushout (hsq : NaiveCotangent.IsGoodSquare A B A' B')
     {n' : ℕ} (P' : Algebra.Presentation A' B' (Fin n') (Fin n'))
-    [P'.IsRelativeGlobalCompleteIntersection] (p : ℕ) (η : ⋀[B]^p Ω[B⁄ℤ]) :
+    [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P')] (p : ℕ) (η : ⋀[B]^p Ω[B⁄ℤ]) :
     presentationDetNLMap P' p (ExteriorAlgebra.powMapₛₗ p (algebraMap B B') (kaehlerMapₛₗ B B') η) =
       TensorProduct.map
         (ExteriorAlgebra.powMapₛₗ p (algebraMap B B') (formsBaseChangeMapₛₗ A B A' B'))
@@ -374,8 +374,8 @@ theorem bijective_liftBaseChange_cotangentSpaceMap_localizationHom :
 
 /-- Adding a redundant variable to a square relative global complete intersection presentation
 gives a relative global complete intersection. -/
-instance [Q.IsRelativeGlobalCompleteIntersection] :
-    (addVariablePresentation Q).IsRelativeGlobalCompleteIntersection :=
+instance [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection Q)] :
+    (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection (addVariablePresentation Q)) :=
   haveI : Algebra.QuasiFinite R C := Algebra.QuasiFinite.of_square_presentation
     (P := Q) inferInstance rfl
   Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_quasiFinite _ rfl
@@ -383,10 +383,10 @@ instance [Q.IsRelativeGlobalCompleteIntersection] :
 /-- If `C[1/g]` is quasi-finite over `R`, its presentation `localizationPresentation C' g Q` is a
 relative global complete intersection. -/
 instance [Algebra.QuasiFinite R C'] :
-    (localizationPresentation C' g Q).IsRelativeGlobalCompleteIntersection :=
+    (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection (localizationPresentation C' g Q)) :=
   Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_quasiFinite _ rfl
 
-variable [Q.IsRelativeGlobalCompleteIntersection] [Algebra.QuasiFinite R C']
+variable [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection Q)] [Algebra.QuasiFinite R C']
   [Algebra.Syntomic R C] [Algebra.Syntomic R C']
 
 include g in
@@ -396,7 +396,7 @@ the maps of Remark 0FL9 with values in `det(NL)` commute with the maps on forms 
 map of determinants. -/
 theorem presentationDetNLMap_naturality_of_isLocalizationAway
     (hsq : NaiveCotangent.IsGoodSquare R C R C') {n' : ℕ}
-    (Q' : Algebra.Presentation R C' (Fin n') (Fin n')) [Q'.IsRelativeGlobalCompleteIntersection]
+    (Q' : Algebra.Presentation R C' (Fin n') (Fin n')) [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection Q')]
     (p : ℕ) (η : ⋀[C]^p Ω[C⁄ℤ]) :
     presentationDetNLMap Q' p (ExteriorAlgebra.powMapₛₗ p (algebraMap C C') (kaehlerMapₛₗ C C') η) =
       TensorProduct.map
@@ -495,8 +495,8 @@ private theorem presentationDetNLMap_naturality_comp
     (P₀ : Algebra.Presentation A B (Fin n₀) (Fin n₀))
     (P₁ : Algebra.Presentation A₁ B₁ (Fin n₁) (Fin n₁))
     (P₂ : Algebra.Presentation A₂ B₂ (Fin n₂) (Fin n₂))
-    [P₀.IsRelativeGlobalCompleteIntersection] [P₁.IsRelativeGlobalCompleteIntersection]
-    [P₂.IsRelativeGlobalCompleteIntersection]
+    [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P₀)] [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P₁)]
+    [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P₂)]
     (hsq₁ : NaiveCotangent.IsGoodSquare A B A₁ B₁)
     (hsq₂ : NaiveCotangent.IsGoodSquare A₁ B₁ A₂ B₂) (hsq : NaiveCotangent.IsGoodSquare A B A₂ B₂)
     (p : ℕ)
@@ -552,7 +552,7 @@ variable {A B A' C B' : Type u} [CommRing A] [CommRing B] [CommRing A'] [CommRin
   [Algebra C B'] [Algebra A' B'] [IsScalarTower A' C B'] (g : C) [IsLocalization.Away g B']
   [Algebra B B'] [IsScalarTower B C B'] [Algebra A B'] [IsScalarTower A A' B']
   [IsScalarTower A B B'] {n : ℕ} (P : Algebra.Presentation A B (Fin n) (Fin n))
-  [P.IsRelativeGlobalCompleteIntersection] [Algebra.Syntomic A B] [Algebra.Syntomic A' B']
+  [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] [Algebra.Syntomic A B] [Algebra.Syntomic A' B']
   [Algebra.QuasiFinite A' B']
 
 include g P in
@@ -574,7 +574,7 @@ of `B` over `A` and `P'` of `B'` over `A'`, the maps of Remark 0FL9 with values 
 commute with the maps on forms and the base change map of determinants. -/
 theorem presentationDetNLMap_naturality_of_isPushout_of_isLocalizationAway
     (hsq : NaiveCotangent.IsGoodSquare A B A' B') {n' : ℕ}
-    (P' : Algebra.Presentation A' B' (Fin n') (Fin n')) [P'.IsRelativeGlobalCompleteIntersection]
+    (P' : Algebra.Presentation A' B' (Fin n') (Fin n')) [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P')]
     (p : ℕ) (η : ⋀[B]^p Ω[B⁄ℤ]) :
     presentationDetNLMap P' p (ExteriorAlgebra.powMapₛₗ p (algebraMap B B') (kaehlerMapₛₗ B B') η) =
       TensorProduct.map
@@ -601,7 +601,7 @@ variable {A B A' B' : Type u} [CommRing A] [CommRing B] [CommRing A'] [CommRing 
   [Algebra A B] [Algebra A' B'] [Algebra A A'] [Algebra B B'] [Algebra A B']
   [IsScalarTower A A' B'] [IsScalarTower A B B'] (a : A) [IsLocalization.Away a A'] (g : B)
   [IsLocalization.Away g B'] {n : ℕ} (P : Algebra.Presentation A B (Fin n) (Fin n))
-  [P.IsRelativeGlobalCompleteIntersection] [Algebra.Syntomic A B] [Algebra.Syntomic A' B']
+  [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] [Algebra.Syntomic A B] [Algebra.Syntomic A' B']
   [Algebra.QuasiFinite A' B']
 
 include a in
@@ -624,7 +624,7 @@ of `B` over `A` and `P'` of `B'` over `A'`, the maps of Remark 0FL9 with values 
 commute with the maps on forms and the base change map of determinants. -/
 theorem presentationDetNLMap_naturality_of_isLocalizationAway_of_isLocalizationAway
     (hsq : NaiveCotangent.IsGoodSquare A B A' B') {n' : ℕ}
-    (P' : Algebra.Presentation A' B' (Fin n') (Fin n')) [P'.IsRelativeGlobalCompleteIntersection]
+    (P' : Algebra.Presentation A' B' (Fin n') (Fin n')) [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P')]
     (p : ℕ) (η : ⋀[B]^p Ω[B⁄ℤ]) :
     presentationDetNLMap P' p (ExteriorAlgebra.powMapₛₗ p (algebraMap B B') (kaehlerMapₛₗ B B') η) =
       TensorProduct.map

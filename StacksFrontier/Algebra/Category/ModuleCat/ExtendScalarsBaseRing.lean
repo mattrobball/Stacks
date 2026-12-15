@@ -38,6 +38,7 @@ need is not type-correct at the transparency `rw` uses.
 * [Stacks Project, Tag 00HL](https://stacks.math.columbia.edu/tag/00HL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TensorProduct
@@ -46,6 +47,7 @@ open scoped ChangeOfRings
 universe u
 
 namespace ModuleCat.ExtendScalars
+open scoped _root_.ModuleCat _root_.ModuleCat.ExtendScalars
 
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
 
@@ -91,3 +93,4 @@ lemma injective_map_of_flat (hf : f.Flat) {M N : ModuleCat.{u} R} (u : M ⟶ N)
 end ModuleCat.ExtendScalars
 
 end
+end Stacks

@@ -63,7 +63,7 @@ theorem isIso_pullback_snd_of_factors {C : Type*} [Category C] {U X Y : C} (m : 
     rw [Category.assoc, hh, pullback.condition]
   · rw [Category.assoc, pullback.lift_snd, Category.comp_id, Category.id_comp]
 
-variable {X : Scheme.{u}} [IsIntegral X] (U : X.Opens) [Nonempty U]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (U : X.Opens) [Nonempty U]
 
 /-- **The inclusion of the generic point factors through every nonempty open.** -/
 theorem range_genericPointInclusion_subset (U : X.Opens) [Nonempty U] :
@@ -79,9 +79,9 @@ theorem range_genericPointInclusion_subset (U : X.Opens) [Nonempty U] :
 `U ×_X η → η`, an isomorphism because `η ⟶ X` factors through the open immersion `U ⟶ X`. -/
 def isTerminal_smallEtaleBaseChange_smallEtaleCompose_terminal :
     IsTerminal ((smallEtaleBaseChange (genericPointInclusion X)).obj
-      ((Scheme.Etale.smallEtaleCompose U.ι).obj (Scheme.Etale.mk (𝟙 (U : Scheme.{u}))))) := by
+      ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.ι).obj (Scheme.Etale.mk (𝟙 (U : Scheme.{u}))))) := by
   have : IsIso ((smallEtaleBaseChange (genericPointInclusion X)).obj
-      ((Scheme.Etale.smallEtaleCompose U.ι).obj (Scheme.Etale.mk (𝟙 (U : Scheme.{u}))))).hom := by
+      ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.ι).obj (Scheme.Etale.mk (𝟙 (U : Scheme.{u}))))).hom := by
     change IsIso (pullback.snd (𝟙 _ ≫ U.ι) (genericPointInclusion X))
     exact isIso_pullback_snd_of_factors _ _
       (IsOpenImmersion.lift U.ι _ (range_genericPointInclusion_subset U)) (by simp)
@@ -104,18 +104,18 @@ def etaleAbelianDirectImageCompRestrictionCompGlobalSectionsIso :
 algebraically closed field, `j : η ⟶ X` the inclusion of its generic point and `U ⊆ X` a nonempty
 open. Then `H^p_étale(U, (j_* 𝐆_{m,η})|_U) = 0` for every `p ≥ 1`. -/
 theorem subsingleton_sheafH_etaleRestriction_genericPointDirectImage {k : Type u} [Field k]
-    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g]
+    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g]
     (U : X.Opens) [Nonempty U] (p : ℕ) (hp : 1 ≤ p) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} ((etaleRestriction.{u, u + 1} U.ι).obj
       ((genericPointDirectImage.{u, u + 1} X).obj
         (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec X.functionField)))) p) := by
-  let := functionFieldAlgebra k g
+  let := AlgebraicGeometry.functionFieldAlgebra k g
   have : ∀ Y : Scheme.{u}, (Sheaf.Γ Y.smallEtaleTopology AddCommGrpCat.{u + 1}).Additive :=
     fun Y => Stacks.Cohomology.GlobalSections.additive_Γ.{u + 1} Y.smallEtaleTopology
   have : (etaleAbelianDirectImage.{u, u + 1} (genericPointInclusion X)).PreservesInjectiveObjects :=
     smallEtalePushforwardAb_preservesInjectiveObjects _
   have h03RJ := isZero_rightDerived_genericPointDirectImage_multiplicativeSheaf_of_trdeg_eq_one k
-    (trdeg_functionField_eq_one k g)
+    (AlgebraicGeometry.trdeg_functionField_eq_one k g)
   let G := Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec X.functionField)
   let J := etaleAbelianDirectImage.{u, u + 1} (genericPointInclusion X)
   let R := etaleRestriction.{u, u + 1} U.ι

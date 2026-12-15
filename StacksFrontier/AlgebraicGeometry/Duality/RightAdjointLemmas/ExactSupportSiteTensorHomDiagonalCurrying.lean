@@ -88,7 +88,7 @@ spelling needs no bridging lemma: `Stacks.SheafOfModules.ringedSite` is an abbre
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.DerivedTensor.RingedSite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -117,13 +117,13 @@ morphism assembled from the two adjunctions of `i` with the evaluation morphism 
 [Stacks, Tag 08J8]. -/
 theorem tensorHomDiagonalAtPushforwardStructureSheaf_eq_curryTensorHomDiagonal
     (hcounit : (tensorSheafHomAdjunctionAtPushforwardStructureSheaf S).counit =
-      (RingedSite.interfaceDerivedTensorSheafHomAdjunction (ambientRingedSite S)
+      (AlgebraicGeometry.RingedSite.interfaceDerivedTensorSheafHomAdjunction (ambientRingedSite S)
         (pushforwardDerivedStructureSheaf S)).counit)
     (K L : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :
     tensorHomDiagonalAtPushforwardStructureSheaf S K L =
-      RingedSite.curryTensorHomDiagonal (ambientRingedSite S)
+      AlgebraicGeometry.RingedSite.curryTensorHomDiagonal (ambientRingedSite S)
         (pushforwardDerivedStructureSheaf S) K L :=
-  Adjunction.tensorHomDiagonal_eq_of_counit_eq _ _ hcounit _
+  CategoryTheory.Adjunction.tensorHomDiagonal_eq_of_counit_eq _ _ hcounit _
 
 /-- **Item 2 of the reduction of [Stacks, Tag 0E2N], from the two equations it comes down to.**
 Given the comparison of the two evaluation morphisms and the comparison of the complex-model
@@ -137,14 +137,14 @@ Neither hypothesis is proved here. The second is
 read as an equation; the first is discussed in the module documentation. -/
 theorem derivedTensorHomDiagonal_eq_tensorHomDiagonalAtPushforwardStructureSheaf_of
     (hcounit : (tensorSheafHomAdjunctionAtPushforwardStructureSheaf S).counit =
-      (RingedSite.interfaceDerivedTensorSheafHomAdjunction (ambientRingedSite S)
+      (AlgebraicGeometry.RingedSite.interfaceDerivedTensorSheafHomAdjunction (ambientRingedSite S)
         (pushforwardDerivedStructureSheaf S)).counit)
     (K L : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X)))
-    (hdiagonal : RingedSite.interfaceDerivedTensorHomDiagonal (ambientRingedSite S)
+    (hdiagonal : AlgebraicGeometry.RingedSite.interfaceDerivedTensorHomDiagonal (ambientRingedSite S)
         (pushforwardDerivedStructureSheaf S) K L =
-      RingedSite.curryTensorHomDiagonal (ambientRingedSite S)
+      AlgebraicGeometry.RingedSite.curryTensorHomDiagonal (ambientRingedSite S)
         (pushforwardDerivedStructureSheaf S) K L) :
-    RingedSite.interfaceDerivedTensorHomDiagonal (ambientRingedSite S)
+    AlgebraicGeometry.RingedSite.interfaceDerivedTensorHomDiagonal (ambientRingedSite S)
         (pushforwardDerivedStructureSheaf S) K L =
       tensorHomDiagonalAtPushforwardStructureSheaf S K L :=
   hdiagonal.trans

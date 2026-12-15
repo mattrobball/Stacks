@@ -48,12 +48,14 @@ tensor product of complexes occurs.
 * [The Stacks Project, Tag 0FNN](https://stacks.math.columbia.edu/tag/0FNN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 open CochainComplex.HomComplex
 
 namespace CochainComplex.HomComplex
+open scoped _root_.CochainComplex
 
 section ShiftHom
 
@@ -257,3 +259,4 @@ end ShiftHom
 end CochainComplex.HomComplex
 
 end
+end Stacks

@@ -21,9 +21,11 @@ reindexing `P'(t) = P(n t)` of Stacks 0DP8.
 * [Stacks Project, Tag 0DP8](https://stacks.math.columbia.edu/tag/0DP8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Polynomial
+open scoped _root_.Polynomial
 
 variable {R : Type*} [Field R] [CharZero R]
 
@@ -31,10 +33,11 @@ variable {R : Type*} [Field R] [CharZero R]
 multiples `n m` of a nonzero integer `n` are equal: those multiples form an infinite set. -/
 theorem eq_of_eval_intCast_mul_eq {p q : R[X]} {n : ℤ} (hn : n ≠ 0)
     (h : ∀ m : ℤ, p.eval ((n * m : ℤ) : R) = q.eval ((n * m : ℤ) : R)) : p = q :=
-  eq_of_infinite_eval_eq p q <|
+  Polynomial.eq_of_infinite_eval_eq p q <|
     Set.infinite_of_injective_forall_mem (f := fun m : ℤ => ((n * m : ℤ) : R))
       (fun a b hab => by simpa [hn] using hab) h
 
 end Polynomial
 
 end
+end Stacks

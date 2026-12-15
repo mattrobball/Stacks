@@ -38,13 +38,15 @@ flat, locally of finite presentation and surjective, and the isomorphisms of fre
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CommRingCat
+open _root_.CategoryTheory _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 variable {R : Type u} [CommRing R] {d : ℕ} [NeZero d]
 
@@ -56,7 +58,7 @@ theorem Carrier.nontrivial [Nontrivial R] (m : FiniteFreeAlgebra R d) :
 
 /-- The spectrum of the algebra of a free `d`-dimensional structure `m`, as a scheme over the
 spectrum of the base ring. -/
-noncomputable abbrev specCover (m : FiniteFreeAlgebra R d) : Over (Spec (.of R)) :=
+noncomputable abbrev specCover (m : FiniteFreeAlgebra R d) : Over (AlgebraicGeometry.Spec (.of R)) :=
   specOver R (Carrier m)
 
 /-- The spectrum of the algebra of a free `d`-dimensional structure is finite locally free of
@@ -75,27 +77,27 @@ private theorem isFiniteLocallyFree_specCover (m : FiniteFreeAlgebra R d) :
   Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree (specCover m).hom d
 
 /-- The spectrum of the algebra of a free `d`-dimensional structure is finite over the base. -/
-theorem isFinite_specCover (m : FiniteFreeAlgebra R d) : IsFinite (specCover m).hom :=
+theorem isFinite_specCover (m : FiniteFreeAlgebra R d) : AlgebraicGeometry.IsFinite (specCover m).hom :=
   have := isFiniteLocallyFree_specCover m
   Stacks.Morphisms.IsFiniteLocallyFree.isFinite _
 
 /-- The spectrum of the algebra of a free `d`-dimensional structure is flat over the base. -/
-theorem flat_specCover (m : FiniteFreeAlgebra R d) : Flat (specCover m).hom :=
+theorem flat_specCover (m : FiniteFreeAlgebra R d) : AlgebraicGeometry.Flat (specCover m).hom :=
   have := isFiniteLocallyFree_specCover m
   Stacks.Morphisms.IsFiniteLocallyFree.flat _
 
 /-- The spectrum of the algebra of a free `d`-dimensional structure is locally of finite
 presentation over the base. -/
 theorem locallyOfFinitePresentation_specCover (m : FiniteFreeAlgebra R d) :
-    LocallyOfFinitePresentation (specCover m).hom :=
+    AlgebraicGeometry.LocallyOfFinitePresentation (specCover m).hom :=
   have := isFiniteLocallyFree_specCover m
   Stacks.Morphisms.IsFiniteLocallyFree.locallyOfFinitePresentation _
 
 /-- The spectrum of the algebra of a free `d`-dimensional structure is surjective over the
 base. -/
-theorem surjective_specCover (m : FiniteFreeAlgebra R d) : Surjective (specCover m).hom := by
+theorem surjective_specCover (m : FiniteFreeAlgebra R d) : AlgebraicGeometry.Surjective (specCover m).hom := by
   rcases subsingleton_or_nontrivial R with hR | hR
-  · have hempty : IsEmpty (Spec (CommRingCat.of R)) :=
+  · have hempty : IsEmpty (AlgebraicGeometry.Spec (CommRingCat.of R)) :=
       ⟨fun p => p.asIdeal.ne_top_iff_one.mp p.isPrime.ne_top (by
         rw [Subsingleton.elim (1 : R) 0]; exact Submodule.zero_mem _)⟩
     exact ⟨fun y => (hempty.false y).elim⟩
@@ -123,3 +125,4 @@ noncomputable def structureIsoEquivSpecIso (m n : FiniteFreeAlgebra R d) :
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

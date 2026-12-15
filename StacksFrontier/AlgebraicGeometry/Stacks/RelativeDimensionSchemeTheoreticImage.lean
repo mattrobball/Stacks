@@ -51,15 +51,17 @@ closedness of the substack — an open substack, or any other monomorphic one, i
 * [Stacks Project, Tag 0DS4](https://stacks.math.columbia.edu/tag/0DS4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism lands in its scheme theoretic image: the property cutting out the image holds at
 the image of every object of the source, the image being a substack through which the 1-morphism
@@ -115,3 +117,4 @@ theorem relativeStackDimensionAt_substackLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

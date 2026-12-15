@@ -173,7 +173,7 @@ private theorem stalkLength_subscheme_comap {X Y : Scheme.{u}} (g : X ⟶ Y)
     RingHom.quotientKerEquivOfSurjective ((I.comap g).subschemeι.stalkMap_surjective ξ)
   rw [hker] at e
   exact Module.length_eq_of_ringEquiv
-    (e.symm.trans (quotientStalkEquivFiberStalk g ((I.comap g).subschemeι ξ)))
+    (e.symm.trans (AlgebraicGeometry.quotientStalkEquivFiberStalk g ((I.comap g).subschemeι ξ)))
 
 /-- **Stacks 02RB, as a length.** The flat pullback multiplicity at a point of the prescribed
 relative dimension is the length of the local ring of the scheme-theoretic fibre through that
@@ -218,7 +218,7 @@ private theorem stalkLength_eq_mul_fiberLength_of_flat {X Y : Scheme.{u}} (f : X
   have hq : Module.length A (A ⧸ extendedMaximalIdeal R A) = fiberLength f x := by
     rw [Module.length_eq_of_surjective (R := A ⧸ extendedMaximalIdeal R A) (S := A)
       (M := A ⧸ extendedMaximalIdeal R A) Ideal.Quotient.mk_surjective]
-    exact Module.length_eq_of_ringEquiv (quotientStalkEquivFiberStalk f x)
+    exact Module.length_eq_of_ringEquiv (AlgebraicGeometry.quotientStalkEquivFiberStalk f x)
   have h := length_baseChange_eq_length_mul_length_quotient R A R
   rwa [(Algebra.TensorProduct.rid R A A).toLinearEquiv.length_eq, hq, eq_comm] at h
 
@@ -271,17 +271,17 @@ private theorem isField_stalk_spec_residueField {W : Scheme.{u}} (w : W)
 source has a field as its local ring at the point is the local ring of the scheme-theoretic
 fibre of the other leg. -/
 private theorem stalkLength_pullback_fieldStalk {X Y T : Scheme.{u}} (f : X ⟶ Y) (g : T ⟶ Y)
-    [SurjectiveOnStalks g] (p : (pullback f g : Scheme.{u}))
+    [SurjectiveOnStalks g] (p : (Limits.pullback f g : Scheme.{u}))
     (hT : IsField ↥(T.presheaf.stalk ((pullback.snd f g).base p))) :
-    stalkLength (pullback f g : Scheme.{u}) p = fiberLength f ((pullback.fst f g).base p) := by
+    stalkLength (Limits.pullback f g : Scheme.{u}) p = fiberLength f ((pullback.fst f g).base p) := by
   let x := (pullback.fst f g).base p
   let b := (pullback.snd f g).base p
   let h : (pullback.fst f g ≫ f).base p = (pullback.snd f g ≫ g).base p :=
-    congrArg (fun k : (pullback f g : Scheme.{u}) ⟶ Y => k.base p) pullback.condition
+    congrArg (fun k : (Limits.pullback f g : Scheme.{u}) ⟶ Y => k.base p) pullback.condition
   let R := Y.presheaf.stalk ((pullback.fst f g ≫ f).base p)
   let A := X.presheaf.stalk x
   let B := T.presheaf.stalk b
-  let D := (pullback f g : Scheme.{u}).presheaf.stalk p
+  let D := (Limits.pullback f g : Scheme.{u}).presheaf.stalk p
   let _ : Algebra R A := (f.stalkMap x).hom.toAlgebra
   let _ : Algebra R B := ((eqToHom (congrArg Y.presheaf.stalk h)) ≫ g.stalkMap b).hom.toAlgebra
   let _ : Field B := hT.toField
@@ -298,7 +298,7 @@ private theorem stalkLength_pullback_fieldStalk {X Y T : Scheme.{u}} (f : X ⟶ 
   obtain ⟨e⟩ := tensor_localization_equiv_quotient R A B D hB φ hloc
   have hq : Module.length (A ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R A))
       (A ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R A)) = fiberLength f x :=
-    Module.length_eq_of_ringEquiv (quotientStalkEquivFiberStalk f x)
+    Module.length_eq_of_ringEquiv (AlgebraicGeometry.quotientStalkEquivFiberStalk f x)
   exact (Module.length_eq_of_ringEquiv e).symm.trans hq
 
 /-- The same statement for an arbitrary cartesian square. -/
@@ -306,7 +306,7 @@ private theorem stalkLength_isPullback_fieldStalk {P X Y T : Scheme.{u}}
     (a : P ⟶ X) (b : P ⟶ T) (f : X ⟶ Y) (g : T ⟶ Y) [SurjectiveOnStalks g]
     (hsq : IsPullback a b f g) (p : P) (hT : IsField ↥(T.presheaf.stalk (b.base p))) :
     stalkLength P p = fiberLength f (a.base p) := by
-  have he : stalkLength (pullback f g : Scheme.{u}) (hsq.isoPullback.hom.base p) =
+  have he : stalkLength (Limits.pullback f g : Scheme.{u}) (hsq.isoPullback.hom.base p) =
       stalkLength P p :=
     Module.length_eq_of_ringEquiv
       (asIso (hsq.isoPullback.hom.stalkMap p)).commRingCatIsoToRingEquiv
@@ -328,14 +328,14 @@ theorem length_stalk_fiber_mul_restrictedFiberMap
       Module.length ((i.fiber (i (fU x))).presheaf.stalk (i.asFiber (fU x)))
           ((i.fiber (i (fU x))).presheaf.stalk (i.asFiber (fU x))) *
         Module.length
-          (((restrictedFiberMap f fU j i h.w (fU x)).fiber
-            (restrictedFiberMap f fU j i h.w (fU x) (fU.asFiber x))).presheaf.stalk
-              ((restrictedFiberMap f fU j i h.w (fU x)).asFiber (fU.asFiber x)))
-          (((restrictedFiberMap f fU j i h.w (fU x)).fiber
-            (restrictedFiberMap f fU j i h.w (fU x) (fU.asFiber x))).presheaf.stalk
-              ((restrictedFiberMap f fU j i h.w (fU x)).asFiber (fU.asFiber x))) := by
+          (((AlgebraicGeometry.restrictedFiberMap f fU j i h.w (fU x)).fiber
+            (AlgebraicGeometry.restrictedFiberMap f fU j i h.w (fU x) (fU.asFiber x))).presheaf.stalk
+              ((AlgebraicGeometry.restrictedFiberMap f fU j i h.w (fU x)).asFiber (fU.asFiber x)))
+          (((AlgebraicGeometry.restrictedFiberMap f fU j i h.w (fU x)).fiber
+            (AlgebraicGeometry.restrictedFiberMap f fU j i h.w (fU x) (fU.asFiber x))).presheaf.stalk
+              ((AlgebraicGeometry.restrictedFiberMap f fU j i h.w (fU x)).asFiber (fU.asFiber x))) := by
   let y := fU x
-  let n := restrictedFiberMap f fU j i h.w y
+  let n := AlgebraicGeometry.restrictedFiberMap f fU j i h.w y
   let z := n (fU.asFiber x)
   let a := (f.fiber (i y)).fromSpecResidueField z
   let s := f.fiberToSpecResidueField (i y)
@@ -343,7 +343,7 @@ theorem length_stalk_fiber_mul_restrictedFiberMap
   let k := Spec.map (i.residueFieldMap y)
   have hn : IsPullback n (fU.fiberToSpecResidueField y) s k :=
     isPullback_fiberToSpecResidueField_of_isPullback h y
-  let Q := pullback t (a ≫ s)
+  let Q := Limits.pullback t (a ≫ s)
   let q₁ : Q ⟶ i.fiber (i y) := pullback.fst _ _
   let q₂ : Q ⟶ Spec ((f.fiber (i y)).residueField z) := pullback.snd _ _
   let b : n.fiber z ⟶ Spec (V.residueField y) :=
@@ -382,7 +382,7 @@ theorem length_stalk_fiber_mul_restrictedFiberMap
       rw [← Category.assoc q q₂,
         show q ≫ q₂ = n.fiberToSpecResidueField z from pullback.lift_snd ..]
       rw [← Category.assoc, ← n.fiber_fac z, Category.assoc]
-      exact congrArg (n.fiberι z ≫ ·) (restrictedFiberMap_fiberι f fU j i h.w y)
+      exact congrArg (n.fiberι z ≫ ·) (AlgebraicGeometry.restrictedFiberMap_fiberι f fU j i h.w y)
     · simp only [Category.assoc, v, IsPullback.lift_snd]
       rw [← Category.assoc q q₁, show q ≫ q₁ = b ≫ i.asFiberHom y from pullback.lift_fst ..]
       simp only [Category.assoc, Scheme.Hom.asFiberHom_fiberι]
@@ -438,17 +438,17 @@ private theorem ringKrullDim_stalk_eq_zero_of_stalkLength_ne_top (X : Scheme.{u}
 the fibre-dimension vocabulary. -/
 private theorem restrictedFiberMap_eq_fiberMap {X Y U V : Scheme.{u}} (f : X ⟶ Y) (fU : U ⟶ V)
     (j : U ⟶ X) (i : V ⟶ Y) (h : j ≫ f = fU ≫ i) (t : V) :
-    restrictedFiberMap f fU j i h t = AlgebraicGeometry.fiberMap fU j i f h t := rfl
+    AlgebraicGeometry.restrictedFiberMap f fU j i h t = AlgebraicGeometry.fiberMap fU j i f h t := rfl
 
 /-- The multiplicativity of fibre lengths in a cartesian square, read on natural numbers. -/
 private theorem fiberLength_toNat_mul {X Y U V : Scheme.{u}} (f : X ⟶ Y) (fU : U ⟶ V)
     (j : U ⟶ X) (i : V ⟶ Y) (h : IsPullback j fU f i) (x : U) :
     (fiberLength j x).toNat =
       (fiberLength i (fU x)).toNat *
-        (fiberLength (restrictedFiberMap f fU j i h.w (fU x)) (fU.asFiber x)).toNat := by
+        (fiberLength (AlgebraicGeometry.restrictedFiberMap f fU j i h.w (fU x)) (fU.asFiber x)).toNat := by
   have h0 : fiberLength j x =
       fiberLength i (fU x) *
-        fiberLength (restrictedFiberMap f fU j i h.w (fU x)) (fU.asFiber x) :=
+        fiberLength (AlgebraicGeometry.restrictedFiberMap f fU j i h.w (fU x)) (fU.asFiber x) :=
     length_stalk_fiber_mul_restrictedFiberMap f fU j i h x
   rw [h0, ENat.toNat_mul]
 
@@ -466,7 +466,7 @@ private theorem relativeDimension_baseChange_eq (B : FlatBaseChangeSituation.{u}
     intro hg
     rw [hg, zero_mul] at hmul
     exact hx hmul
-  have hn : (fiberLength (restrictedFiberMap s s' j B.g h.w (s' x)) (s'.asFiber x)).toNat ≠ 0 := by
+  have hn : (fiberLength (AlgebraicGeometry.restrictedFiberMap s s' j B.g h.w (s' x)) (s'.asFiber x)).toNat ≠ 0 := by
     intro hn
     rw [hn, mul_zero] at hmul
     exact hx hmul
@@ -480,7 +480,7 @@ private theorem relativeDimension_baseChange_eq (B : FlatBaseChangeSituation.{u}
     (B.g.fiberHomeo (B.g (s' x))).symm.isOpenEmbedding.quasiSober
   let sPt : (B.g ⁻¹' {B.g (s' x)} : Set B.baseChange.S) := ⟨s' x, rfl⟩
   have hsub : sPt ∈ genericPoints (B.g ⁻¹' {B.g (s' x)} : Set B.baseChange.S) := by
-    have h1 := mem_genericPoints_of_generalizingMap
+    have h1 := AlgebraicGeometry.mem_genericPoints_of_generalizingMap
       (B.g.fiberHomeo (B.g (s' x))).isOpenEmbedding.generalizingMap hgen
     have h2 : (B.g.fiberHomeo (B.g (s' x))) (B.g.asFiber (s' x)) = sPt := by
       apply Subtype.ext
@@ -492,7 +492,7 @@ private theorem relativeDimension_baseChange_eq (B : FlatBaseChangeSituation.{u}
           (AlgebraicGeometry.fiberMap s' j B.g s h.w (s' x) (s'.asFiber x))).presheaf.stalk
         ((AlgebraicGeometry.fiberMap s' j B.g s h.w (s' x)).asFiber (s'.asFiber x))) = 0 :=
     ringKrullDim_stalk_eq_zero_of_stalkLength_ne_top _ _ (fun H => hn (by
-      rw [show fiberLength (restrictedFiberMap s s' j B.g h.w (s' x)) (s'.asFiber x) = ⊤ from H]
+      rw [show fiberLength (AlgebraicGeometry.restrictedFiberMap s s' j B.g h.w (s' x)) (s'.asFiber x) = ⊤ from H]
       rfl))
   have ht0 := AlgebraicGeometry.fiberMap_ringKrullDim_stalk_add_trdeg_eq h x
   rw [hz, zero_add] at ht0
@@ -575,7 +575,7 @@ scheme is the coefficient downstairs times the length of the local ring of the f
 private theorem baseChangeCyclePullback_apply_eq_mul_fiberLength
     (B : FlatBaseChangeSituation.{u})
     {X : Scheme.{u}} (s : X ⟶ B.base.S) [LocallyOfFiniteType s] (k : ℤ)
-    (β : CycleGroup B.base s k) (x : (pullback s B.g : Scheme.{u})) :
+    (β : CycleGroup B.base s k) (x : (Limits.pullback s B.g : Scheme.{u})) :
     (baseChangeCyclePullback B s k β).val x =
       β.val (pullback.fst s B.g x) * ((fiberLength (pullback.fst s B.g) x).toNat : ℤ) := by
   classical
@@ -612,19 +612,19 @@ coefficient of the original family at the image point times the length of the lo
 fibre of the induced morphism of fibres. -/
 private theorem baseChangeFamily_apply_eq_mul_fiberLength {X Y V : Scheme.{u}} (f : X ⟶ Y)
     [LocallyOfFiniteType f] (i : V ⟶ Y) {r : ℕ} (α : FamilyOfCycles f r)
-    (x : (pullback f i : Scheme.{u})) :
+    (x : (Limits.pullback f i : Scheme.{u})) :
     (baseChangeFamily f i r α ((pullback.snd f i).base x) :
         AlgebraicCycle ((pullback.snd f i).fiber ((pullback.snd f i).base x)) ℤ)
         ((pullback.snd f i).asFiber x) =
       (α (f ((pullback.fst f i).base x)) :
             AlgebraicCycle (f.fiber (f ((pullback.fst f i).base x))) ℤ)
           (f.asFiber ((pullback.fst f i).base x)) *
-        ((fiberLength (restrictedFiberMap f (pullback.snd f i) (pullback.fst f i) i
+        ((fiberLength (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f i) (pullback.fst f i) i
           pullback.condition ((pullback.snd f i).base x))
           ((pullback.snd f i).asFiber x)).toNat : ℤ) := by
   classical
   set t := (pullback.snd f i).base x with ht
-  set N := restrictedFiberMap f (pullback.snd f i) (pullback.fst f i) i pullback.condition t
+  set N := AlgebraicGeometry.restrictedFiberMap f (pullback.snd f i) (pullback.fst f i) i pullback.condition t
     with hN
   set x' := (pullback.snd f i).asFiber x with hx'
   have hα : (α (f ((pullback.fst f i).base x)) :
@@ -702,19 +702,19 @@ theorem cap_flatPullback (C : ChowSituation.{u}) {X Y Y' : Scheme.{u}}
     letI : LocallyOfFiniteType (pullback.snd f g ≫ g ≫ sY) := inferInstance
     (cap C (g ≫ sY) (pullback.snd f g) (baseChangeFamily f g r α)
           (flatPullback C (g ≫ sY) sY g rfl c hg e β) :
-        AlgebraicCycle (pullback f g : Scheme.{u}) ℤ) =
+        AlgebraicCycle (Limits.pullback f g : Scheme.{u}) ℤ) =
       (flatPullback C (pullback.snd f g ≫ g ≫ sY) (f ≫ sY) (pullback.fst f g)
           (by rw [← Category.assoc, pullback.condition, Category.assoc]) c
           (AlgebraicGeometry.RelativeDimension.of_isPullback
             ((IsPullback.of_hasPullback f g).flip) hg) ((r : ℤ) + e) (cap C sY f α β) :
-        AlgebraicCycle (pullback f g : Scheme.{u}) ℤ) := by
+        AlgebraicCycle (Limits.pullback f g : Scheme.{u}) ℤ) := by
   classical
   let : LocallyOfFiniteType (f ≫ sY) := inferInstance
   let : LocallyOfFiniteType (g ≫ sY) := inferInstance
   let : LocallyOfFiniteType (pullback.snd f g ≫ g ≫ sY) := inferInstance
   ext w
   have hpoint : g ((pullback.snd f g).base w) = f ((pullback.fst f g).base w) :=
-    (congrArg (fun q : (pullback f g : Scheme.{u}) ⟶ Y => q.base w) pullback.condition).symm
+    (congrArg (fun q : (Limits.pullback f g : Scheme.{u}) ⟶ Y => q.base w) pullback.condition).symm
   have hmul := fiberLength_toNat_mul f (pullback.snd f g) (pullback.fst f g) g
     (IsPullback.of_hasPullback f g) w
   have hcap : (cap C sY f α β).val ((pullback.fst f g).base w) =
@@ -740,16 +740,16 @@ situation of Tag 0FVG, with `α'` the base change of the family `α` along `Y' =
 theorem cap_baseChange (B : FlatBaseChangeSituation.{u}) {X Y : Scheme.{u}}
     (sY : Y ⟶ B.base.S) [LocallyOfFiniteType sY] (f : X ⟶ Y) [LocallyOfFiniteType f]
     (r : ℕ) (e : ℤ) (α : FamilyOfCycles f r) (β : CycleGroup B.base sY e)
-    (w : (pullback f (pullback.fst sY B.g) : Scheme.{u})) :
+    (w : (Limits.pullback f (pullback.fst sY B.g) : Scheme.{u})) :
     letI : LocallyOfFiniteType (f ≫ sY) := inferInstance
     letI : LocallyOfFiniteType (pullback.snd sY B.g) := inferInstance
     letI : LocallyOfFiniteType (pullback.snd f (pullback.fst sY B.g)) := inferInstance
     (cap B.baseChange (pullback.snd sY B.g) (pullback.snd f (pullback.fst sY B.g))
           (baseChangeFamily f (pullback.fst sY B.g) r α)
           (baseChangeCyclePullback B sY e β) :
-        AlgebraicCycle (pullback f (pullback.fst sY B.g) : Scheme.{u}) ℤ) w =
+        AlgebraicCycle (Limits.pullback f (pullback.fst sY B.g) : Scheme.{u}) ℤ) w =
       (baseChangeCyclePullback B (f ≫ sY) ((r : ℤ) + e) (cap B.base sY f α β) :
-        AlgebraicCycle (pullback (f ≫ sY) B.g : Scheme.{u}) ℤ)
+        AlgebraicCycle (Limits.pullback (f ≫ sY) B.g : Scheme.{u}) ℤ)
         ((pullbackRightPullbackFstIso sY B.g f).hom.base w) := by
   classical
   let : LocallyOfFiniteType (f ≫ sY) := inferInstance
@@ -759,7 +759,7 @@ theorem cap_baseChange (B : FlatBaseChangeSituation.{u}) {X Y : Scheme.{u}}
         ((pullback.snd f (pullback.fst sY B.g)).base w) =
       f ((pullback.fst f (pullback.fst sY B.g)).base w) :=
     (congrArg
-      (fun q : (pullback f (pullback.fst sY B.g) : Scheme.{u}) ⟶ Y => q.base w)
+      (fun q : (Limits.pullback f (pullback.fst sY B.g) : Scheme.{u}) ⟶ Y => q.base w)
       pullback.condition).symm
   have hmul := fiberLength_toNat_mul f (pullback.snd f (pullback.fst sY B.g))
     (pullback.fst f (pullback.fst sY B.g)) (pullback.fst sY B.g)
@@ -767,7 +767,7 @@ theorem cap_baseChange (B : FlatBaseChangeSituation.{u}) {X Y : Scheme.{u}}
   have hfst : (pullback.fst (f ≫ sY) B.g).base
       ((pullbackRightPullbackFstIso sY B.g f).hom.base w) =
       (pullback.fst f (pullback.fst sY B.g)).base w :=
-    congrArg (fun q : (pullback f (pullback.fst sY B.g) : Scheme.{u}) ⟶ X => q.base w)
+    congrArg (fun q : (Limits.pullback f (pullback.fst sY B.g) : Scheme.{u}) ⟶ X => q.base w)
       (pullbackRightPullbackFstIso_hom_fst sY B.g f)
   have hiso : fiberLength (pullback.fst (f ≫ sY) B.g)
         ((pullbackRightPullbackFstIso sY B.g f).hom.base w) =

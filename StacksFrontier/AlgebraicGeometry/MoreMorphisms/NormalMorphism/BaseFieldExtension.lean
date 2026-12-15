@@ -46,19 +46,21 @@ Tag 033G.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Normality of schemes descends along a flat surjective morphism. -/
-public theorem isNormal_of_flat_surjective {X Y : Scheme.{u}} (r : X ⟶ Y)
-    [Flat r] [Surjective r] [IsNormal X] : IsNormal Y := by
+public theorem isNormal_of_flat_surjective {X Y : AlgebraicGeometry.Scheme.{u}} (r : X ⟶ Y)
+    [AlgebraicGeometry.Flat r] [AlgebraicGeometry.Surjective r] [IsNormal X] : IsNormal Y := by
   refine (isNormal_iff_stalk_isNormalRing Y).2 fun y => ?_
   obtain ⟨x, rfl⟩ := r.surjective y
   let _ : Algebra (Y.presheaf.stalk (r x)) (X.presheaf.stalk x) := (r.stalkMap x).hom.toAlgebra
-  have _ : Module.Flat (Y.presheaf.stalk (r x)) (X.presheaf.stalk x) := Flat.stalkMap r x
+  have _ : Module.Flat (Y.presheaf.stalk (r x)) (X.presheaf.stalk x) := AlgebraicGeometry.Flat.stalkMap r x
   have _ : IsLocalHom (algebraMap (Y.presheaf.stalk (r x)) (X.presheaf.stalk x)) :=
     r.toLRSHom.prop x
   have _ : Module.FaithfullyFlat (Y.presheaf.stalk (r x)) (X.presheaf.stalk x) :=
@@ -70,33 +72,33 @@ public theorem isNormal_of_flat_surjective {X Y : Scheme.{u}} (r : X ⟶ Y)
 scheme exactly when base changing to `L` in one step does. -/
 private theorem isNormal_baseChange_tower_iff (k K L : Type u) [Field k] [Field K] [Field L]
     [Algebra k K] [Algebra K L] [Algebra k L] [IsScalarTower k K L]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) :
-    IsNormal (pullback (pullback.snd f (Spec.map (ofHom (algebraMap k K))))
-        (Spec.map (ofHom (algebraMap K L)))) ↔
-      IsNormal (pullback f (Spec.map (ofHom (algebraMap k L)))) := by
-  have e := iteratedBaseChangeIso f (Spec.map (ofHom (algebraMap k K)))
-    (Spec.map (ofHom (algebraMap K L))) (Spec.map (ofHom (algebraMap k L)))
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    IsNormal (pullback (pullback.snd f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K))))
+        (AlgebraicGeometry.Spec.map (ofHom (algebraMap K L)))) ↔
+      IsNormal (pullback f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k L)))) := by
+  have e := iteratedBaseChangeIso f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K)))
+    (AlgebraicGeometry.Spec.map (ofHom (algebraMap K L))) (AlgebraicGeometry.Spec.map (ofHom (algebraMap k L)))
     (specMap_algebraMap_comp k K L)
   exact ⟨fun _ => isNormal_of_iso e.symm, fun _ => isNormal_of_iso e⟩
 
 /-- The morphism of spectra induced by an extension of fields is flat and surjective. -/
 private theorem flat_and_surjective_specMap_algebraMap (K L : Type u) [Field K] [Field L]
     [Algebra K L] :
-    Flat (Spec.map (ofHom (algebraMap K L))) ∧
-      Surjective (Spec.map (ofHom (algebraMap K L))) :=
-  (flat_and_surjective_SpecMap_iff (ofHom (algebraMap K L))).mpr
+    AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (ofHom (algebraMap K L))) ∧
+      AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (ofHom (algebraMap K L))) :=
+  (AlgebraicGeometry.flat_and_surjective_SpecMap_iff (ofHom (algebraMap K L))).mpr
     (RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance)
 
 /-- **Stacks Project, Tag 038P.** Geometric normality of a scheme over a field is invariant
 under extension of the ground field. -/
 @[stacks 038P "global equivalence", ega "IV 6.7.8" "(vi) global"]
 public theorem isGeometricallyNormal_iff_baseChange (k K : Type u) [Field k] [Field K]
-    [Algebra k K] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) :
+    [Algebra k K] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     IsGeometricallyNormal f ↔
-      IsGeometricallyNormal (pullback.snd f (Spec.map (ofHom (algebraMap k K)))) := by
+      IsGeometricallyNormal (pullback.snd f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K)))) := by
   have hf := (geometricallyNormal_tfae k X f).out 1 2
-  have hfK := (geometricallyNormal_tfae K (pullback f (Spec.map (ofHom (algebraMap k K))))
-    (pullback.snd f (Spec.map (ofHom (algebraMap k K))))).out 1 2
+  have hfK := (geometricallyNormal_tfae K (pullback f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K))))
+    (pullback.snd f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K))))).out 1 2
   rw [hf, hfK]
   refine ⟨fun h M _ _ => ?_, fun h L _ _ => ?_⟩
   · let _ : Algebra k M := ((algebraMap K M).comp (algebraMap k K)).toAlgebra
@@ -104,14 +106,15 @@ public theorem isGeometricallyNormal_iff_baseChange (k K : Type u) [Field k] [Fi
       IsScalarTower.of_algebraMap_eq' (RingHom.algebraMap_toAlgebra _)
     exact (isNormal_baseChange_tower_iff k K M f).mpr (h M)
   · obtain ⟨M, _, _, _, _, _, _⟩ := exists_common_extension k K L
-    have _ : IsNormal (pullback f (Spec.map (ofHom (algebraMap k M)))) :=
+    have _ : IsNormal (pullback f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k M)))) :=
       (isNormal_baseChange_tower_iff k K M f).mp (h M)
-    have _ : IsNormal (pullback (pullback.snd f (Spec.map (ofHom (algebraMap k L))))
-        (Spec.map (ofHom (algebraMap L M)))) :=
+    have _ : IsNormal (pullback (pullback.snd f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k L))))
+        (AlgebraicGeometry.Spec.map (ofHom (algebraMap L M)))) :=
       (isNormal_baseChange_tower_iff k L M f).mpr inferInstance
     obtain ⟨_, _⟩ := flat_and_surjective_specMap_algebraMap L M
     exact isNormal_of_flat_surjective
-      (pullback.fst (pullback.snd f (Spec.map (ofHom (algebraMap k L))))
-        (Spec.map (ofHom (algebraMap L M))))
+      (pullback.fst (pullback.snd f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k L))))
+        (AlgebraicGeometry.Spec.map (ofHom (algebraMap L M))))
 
 end AlgebraicGeometry
+end Stacks

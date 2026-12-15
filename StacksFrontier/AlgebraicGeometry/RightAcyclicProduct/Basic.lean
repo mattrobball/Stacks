@@ -107,13 +107,13 @@ variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 /-- **Right acyclicity is invariant under isomorphism.** Right acyclicity of `A` is the
 invertibility of the unit of `RF` at the one-term complex `A[0]`, and `A ≅ B` makes
 `A[0] ≅ B[0]`. -/
-public theorem rightAcyclic_of_iso {A B : C} (e : A ≅ B) (hA : F.rightAcyclic A) :
-    F.rightAcyclic B :=
+public theorem rightAcyclic_of_iso {A B : C} (e : A ≅ B) (hA : (CategoryTheory.Functor.rightAcyclic F A)) :
+    (CategoryTheory.Functor.rightAcyclic F B) :=
   (NatTrans.isIso_app_iff_of_iso _ ((HomotopyCategory.Plus.singleFunctor C 0).mapIso e)).1 hA
 
 /-- The objects right acyclic for `F` are closed under isomorphism, by `rightAcyclic_of_iso`. -/
 public instance isClosedUnderIsomorphisms_rightAcyclic :
-    (F.rightAcyclic).IsClosedUnderIsomorphisms where
+    ((CategoryTheory.Functor.rightAcyclic F)).IsClosedUnderIsomorphisms where
   of_iso e hA := rightAcyclic_of_iso F e hA
 
 variable [PreservesFiniteLimits F]
@@ -121,17 +121,17 @@ variable [PreservesFiniteLimits F]
 /-- **An injective object is right acyclic.** For a left exact `F` right acyclicity is the
 vanishing of `R ⁱ F` in positive degrees ([Stacks, Tag 015C] part (2)), and `R ⁱ F` kills an
 injective object for `i ≠ 0`. -/
-public theorem rightAcyclic_of_injective (A : C) [Injective A] : F.rightAcyclic A :=
-  ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F A).2
+public theorem rightAcyclic_of_injective (A : C) [Injective A] : (CategoryTheory.Functor.rightAcyclic F A) :=
+  ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F A).2
     ‹PreservesFiniteLimits F›).2 fun i hi ↦
-      Functor.isZero_rightDerivedPlus_obj_injective F i hi.ne' A
+      CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective F i hi.ne' A
 
 /-- **A zero object is right acyclic**, being injective. -/
-public theorem rightAcyclic_of_isZero {A : C} (hA : IsZero A) : F.rightAcyclic A :=
+public theorem rightAcyclic_of_isZero {A : C} (hA : IsZero A) : (CategoryTheory.Functor.rightAcyclic F A) :=
   rightAcyclic_of_iso F (hA.iso (isZero_zero C)).symm (rightAcyclic_of_injective F 0)
 
 /-- The objects right acyclic for `F` contain a zero object, by `rightAcyclic_of_isZero`. -/
-public instance containsZero_rightAcyclic : (F.rightAcyclic).ContainsZero :=
+public instance containsZero_rightAcyclic : ((CategoryTheory.Functor.rightAcyclic F)).ContainsZero :=
   ⟨0, isZero_zero C, rightAcyclic_of_isZero F (isZero_zero C)⟩
 
 /-! ### Binary products -/
@@ -139,21 +139,21 @@ public instance containsZero_rightAcyclic : (F.rightAcyclic).ContainsZero :=
 /-- **A biproduct of two right acyclic objects is right acyclic.** The split short exact sequence
 `0 ⟶ A ⟶ A ⊞ B ⟶ B ⟶ 0` has right acyclic outer terms, so [Stacks, Tag 015D] part (1) makes its
 middle term right acyclic. -/
-public theorem rightAcyclic_biprod {A B : C} (hA : F.rightAcyclic A) (hB : F.rightAcyclic B) :
-    F.rightAcyclic (A ⊞ B) :=
-  ((Functor.rightAcyclic_and_shortExact_map_of_shortExact F _
+public theorem rightAcyclic_biprod {A B : C} (hA : (CategoryTheory.Functor.rightAcyclic F A)) (hB : (CategoryTheory.Functor.rightAcyclic F B)) :
+    (CategoryTheory.Functor.rightAcyclic F (A ⊞ B)) :=
+  ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact F _
     (ShortComplex.Splitting.ofHasBinaryBiproduct A B).shortExact).1 hA hB).1
 
 /-- **A product of two right acyclic objects is right acyclic**, the product being isomorphic to
 the biproduct. -/
-public theorem rightAcyclic_prod {A B : C} (hA : F.rightAcyclic A) (hB : F.rightAcyclic B) :
-    F.rightAcyclic (A ⨯ B) :=
+public theorem rightAcyclic_prod {A B : C} (hA : (CategoryTheory.Functor.rightAcyclic F A)) (hB : (CategoryTheory.Functor.rightAcyclic F B)) :
+    (CategoryTheory.Functor.rightAcyclic F (A ⨯ B)) :=
   rightAcyclic_of_iso F (biprod.isoProd A B) (rightAcyclic_biprod F hA hB)
 
 /-- The objects right acyclic for `F` are closed under binary products, by `rightAcyclic_prod`
 applied to the two values of a pair diagram. -/
 public instance isClosedUnderBinaryProducts_rightAcyclic :
-    (F.rightAcyclic).IsClosedUnderBinaryProducts :=
+    ((CategoryTheory.Functor.rightAcyclic F)).IsClosedUnderBinaryProducts :=
   ObjectProperty.IsClosedUnderLimitsOfShape.mk' (by
     rintro _ ⟨G, hG⟩
     exact rightAcyclic_of_iso F (HasLimit.isoOfNatIso (diagramIsoPair G)).symm
@@ -165,21 +165,21 @@ public instance isClosedUnderBinaryProducts_rightAcyclic :
 `ObjectProperty.IsClosedUnderFiniteProducts.mk'` deduces this from the binary case, the zero
 object and closure under isomorphism. -/
 public instance isClosedUnderFiniteProducts_rightAcyclic :
-    (F.rightAcyclic).IsClosedUnderFiniteProducts :=
+    ((CategoryTheory.Functor.rightAcyclic F)).IsClosedUnderFiniteProducts :=
   ObjectProperty.IsClosedUnderFiniteProducts.mk'
 
 /-- **Right acyclicity is closed under finite products.** If every `G i` is right acyclic for the
 additive left exact functor `F`, and the index type is finite, then `∏ᶜ G` is right acyclic
 for `F`. -/
 public theorem rightAcyclic_pi {ι : Type*} [Finite ι] (G : ι → C) [HasProduct G]
-    (hG : ∀ i, F.rightAcyclic (G i)) : F.rightAcyclic (∏ᶜ G) :=
+    (hG : ∀ i, (CategoryTheory.Functor.rightAcyclic F (G i))) : (CategoryTheory.Functor.rightAcyclic F (∏ᶜ G)) :=
   ObjectProperty.prop_product _ hG
 
 /-- **The same, for a product presented by an arbitrary limit fan.** This is the form a Čech term
 takes: it is a product of the values of the coefficient presheaf, but it is not syntactically
 `∏ᶜ`. -/
 public theorem rightAcyclic_of_isLimit_fan {ι : Type*} [Finite ι] {G : ι → C} {c : Fan G}
-    (hc : IsLimit c) (hG : ∀ i, F.rightAcyclic (G i)) : F.rightAcyclic c.pt :=
+    (hc : IsLimit c) (hG : ∀ i, (CategoryTheory.Functor.rightAcyclic F (G i))) : (CategoryTheory.Functor.rightAcyclic F c.pt) :=
   ObjectProperty.prop_of_isLimit_fan _ hc hG
 
 /-! ### The terms of a Čech complex -/
@@ -195,8 +195,8 @@ This is exactly the gap between acyclicity of a single factor and the hypothesis
 public theorem rightAcyclic_cechComplex_X {E : Type*} [Category* E] [HasFiniteProducts E]
     [HasProducts C] {ι : Type*} [Finite ι] (U : ι → E) (P : Eᵒᵖ ⥤ C) (n : ℕ)
     (hP : ∀ x : Fin (n + 1) → ι,
-      F.rightAcyclic (P.obj (op (Stacks.CategoryTheory.CechComplex.inter U x)))) :
-    F.rightAcyclic (((cechComplexFunctor U).obj P).X n) :=
+      (CategoryTheory.Functor.rightAcyclic F (P.obj (op (Stacks.CategoryTheory.CechComplex.inter U x))))) :
+    (CategoryTheory.Functor.rightAcyclic F (((cechComplexFunctor U).obj P).X n)) :=
   rightAcyclic_pi F (fun x : Fin (n + 1) → ι ↦
     P.obj (op (Stacks.CategoryTheory.CechComplex.inter U x))) hP
 

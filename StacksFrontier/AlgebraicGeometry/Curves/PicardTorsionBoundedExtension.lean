@@ -68,22 +68,22 @@ curve of the same genus.** Let `X` be a smooth proper curve over `k` with `H⁰(
 let `K/k` be any field extension. Then `X_K` is a curve over `K` (it is integral: `X` is
 geometrically irreducible by Tag 0FD3, being geometrically normal by Tag 056T), it is projective
 over `K` (Tag 0A26), and it has the genus of `X` (Tag 0BY9). -/
-theorem isCurve_isProjectiveVariety_genus_pullback {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsProper f]
+theorem _root_.Stacks.AlgebraicGeometry.isCurve_isProjectiveVariety_genus_pullback {k : Type u} [Field k] {X : Scheme.{u}}
+    (f : X ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (K : Type u) [Field K] [Algebra k K] :
-    IsCurve K (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
-      IsProjectiveVariety K (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
-      genus (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) = genus f := by
+    Stacks.AlgebraicGeometry.IsCurve K (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
+      Stacks.AlgebraicGeometry.IsProjectiveVariety K (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
+      Stacks.AlgebraicGeometry.genus (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) = Stacks.AlgebraicGeometry.genus f := by
   have hΓ : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := inferInstance
   have hirr : GeometricallyIrreducible f :=
-    ((isIso_globalSections_tfae_geometricallyConnected_irreducible_integral k f
-      (isGeometricallyNormal_of_smooth f)).out 1 3).1 hΓ
-  have hcurve : IsCurve K (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
-    isCurve_pullback_snd k K f
-  refine ⟨hcurve, ?_, genus_baseChange k K _ _ f (IsPullback.of_hasPullback _ _)⟩
-  exact (isProjectiveVariety_iff_isProjectiveMorphism K _).2
+    ((Stacks.AlgebraicGeometry.isIso_globalSections_tfae_geometricallyConnected_irreducible_integral k f
+      (Stacks.AlgebraicGeometry.isGeometricallyNormal_of_smooth f)).out 1 3).1 hΓ
+  have hcurve : Stacks.AlgebraicGeometry.IsCurve K (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
+    Stacks.AlgebraicGeometry.isCurve_pullback_snd k K f
+  refine ⟨hcurve, ?_, Stacks.AlgebraicGeometry.genus_baseChange k K _ _ f (IsPullback.of_hasPullback _ _)⟩
+  exact (Stacks.AlgebraicGeometry.isProjectiveVariety_iff_isProjectiveMorphism K _).2
     (isProjectiveMorphism_of_isProper_of_topologicalKrullDim_le_one _
-      (IsCurve.topologicalKrullDim_eq_one (k := K)
+      (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K)
         (f := pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))).le)
 
 end AlgebraicGeometry
@@ -124,8 +124,8 @@ theorem bijOn_schemePullbackClass_stageProjection_separableClosure (X : Over (Sp
     (hΓ : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)) {n : ℤ} (hn : (n : k) ≠ 0) :
     Set.BijOn (schemePullbackClass (stageProjection X (separableClosure k (AlgebraicClosure k))))
       (zsmulTorsion (ofScheme
-        (pullback X.hom (spectrumMap k (separableClosure k (AlgebraicClosure k))))) n)
-      (zsmulTorsion (ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) X)) n) := by
+        (Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k (separableClosure k (AlgebraicClosure k))))) n)
+      (zsmulTorsion (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) X)) n) := by
   let Ks := separableClosure k (AlgebraicClosure k)
   have : CompactSpace (stageOver X Ks).left := compactSpace_stage X Ks
   have : QuasiSeparatedSpace (stageOver X Ks).left := quasiSeparatedSpace_stage X Ks
@@ -137,13 +137,13 @@ theorem bijOn_schemePullbackClass_stageProjection_separableClosure (X : Over (Sp
     funext x
     rw [Function.comp_apply, schemePullbackClass_comp, stageBaseChangeIso_hom_fst]
   have hiso : Set.BijOn (schemePullbackClass (stageBaseChangeIso X Ks).hom)
-      (zsmulTorsion (ofScheme (SchemeOver.baseChange Ks (AlgebraicClosure k) (stageOver X Ks))) n)
-      (zsmulTorsion (ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) X)) n) :=
+      (zsmulTorsion (ofScheme (AlgebraicGeometry.SchemeOver.baseChange Ks (AlgebraicClosure k) (stageOver X Ks))) n)
+      (zsmulTorsion (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) X)) n) :=
     bijOn_schemePullbackClass_zsmulTorsion_of_isIso _ n
   have hfst : Set.BijOn (schemePullbackClass (pullback.fst (stageOver X Ks).hom
         (Spec.map (CommRingCat.ofHom (algebraMap Ks (AlgebraicClosure k))))))
       (zsmulTorsion (ofScheme (stageOver X Ks).left) n)
-      (zsmulTorsion (ofScheme (SchemeOver.baseChange Ks (AlgebraicClosure k) (stageOver X Ks)))
+      (zsmulTorsion (ofScheme (AlgebraicGeometry.SchemeOver.baseChange Ks (AlgebraicClosure k) (stageOver X Ks)))
         n) := by
     obtain ⟨p, hchar⟩ := CharP.exists k
     rcases CharP.char_is_prime_or_zero k p with hp | rfl
@@ -183,15 +183,15 @@ theorem exists_finite_separable_torsion_of_torsion_algebraicClosure (X : Over (S
     [CompactSpace X.left] [QuasiSeparatedSpace X.left]
     (hΓ : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)) {n : ℕ} (hn : (n : k) ≠ 0)
     {m : ℕ}
-    (e : Submodule.torsionBy ℤ (ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) X))
+    (e : Submodule.torsionBy ℤ (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) X))
       (n : ℤ) ≃+ (Fin m → ZMod n))
     (L : Type u) [Field L] [Algebra k L] [FiniteDimensional k L] [Algebra.IsSeparable k L]
-    (s : Spec (.of L) ⟶ X.left) (hs : s ≫ X.hom = spectrumMap k L) :
+    (s : Spec (.of L) ⟶ X.left) (hs : s ≫ X.hom = AlgebraicGeometry.spectrumMap k L) :
     ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k'), FiniteDimensional k k' ∧
       Algebra.IsSeparable k k' ∧ Module.finrank k k' ≤ Module.finrank k L * (n ^ m).factorial ∧
-      (∃ t : Spec (.of k') ⟶ pullback X.hom (spectrumMap k k'),
-        t ≫ pullback.snd X.hom (spectrumMap k k') = 𝟙 _) ∧
-      Nonempty (Submodule.torsionBy ℤ (ofScheme (pullback X.hom (spectrumMap k k'))) (n : ℤ) ≃+
+      (∃ t : Spec (.of k') ⟶ Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k k'),
+        t ≫ pullback.snd X.hom (AlgebraicGeometry.spectrumMap k k') = 𝟙 _) ∧
+      Nonempty (Submodule.torsionBy ℤ (ofScheme (Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k k'))) (n : ℤ) ≃+
         (Fin m → ZMod n)) := by
   have : NeZero n := ⟨fun h => hn (by rw [h, Nat.cast_zero])⟩
   have hnZ : ((n : ℤ) : k) ≠ 0 := by rwa [Int.cast_natCast]
@@ -199,19 +199,19 @@ theorem exists_finite_separable_torsion_of_torsion_algebraicClosure (X : Over (S
   -- `Pic(X_{k^{sep}})[n] ≅ Pic(X_{k̄})[n] ≅ (ℤ/nℤ)^m`.
   have hsep : Set.BijOn (schemePullbackClassHom
       (stageProjection X (separableClosure k (AlgebraicClosure k))))
-      (zsmulTorsion (ofScheme (SchemeOver.baseChange k K X)) (n : ℤ))
-      (zsmulTorsion (ofScheme (SchemeOver.baseChange k (AlgebraicClosure k) X)) (n : ℤ)) :=
+      (zsmulTorsion (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X)) (n : ℤ))
+      (zsmulTorsion (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k (AlgebraicClosure k) X)) (n : ℤ)) :=
     bijOn_schemePullbackClass_stageProjection_separableClosure X hΓ hnZ
-  let eK : Submodule.torsionBy ℤ (ofScheme (SchemeOver.baseChange k K X)) (n : ℤ) ≃+
+  let eK : Submodule.torsionBy ℤ (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X)) (n : ℤ) ≃+
       (Fin m → ZMod n) :=
     (torsionByAddEquivOfBijOn _ (n : ℤ) hsep).trans e
-  let eT : zsmulTorsion (ofScheme (SchemeOver.baseChange k K X)) (n : ℤ) ≃ (Fin m → ZMod n) :=
+  let eT : zsmulTorsion (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X)) (n : ℤ) ≃ (Fin m → ZMod n) :=
     (Equiv.subtypeEquivRight fun x => (Submodule.mem_torsionBy_iff (n : ℤ) x).symm).trans
       eK.toEquiv
-  have hcard : Nat.card (zsmulTorsion (ofScheme (SchemeOver.baseChange k K X)) (n : ℤ)) =
+  have hcard : Nat.card (zsmulTorsion (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X)) (n : ℤ)) =
       n ^ m := by
     rw [Nat.card_congr eT, Nat.card_fun, Nat.card_zmod, Nat.card_fin]
-  have hfin : (zsmulTorsion (ofScheme (SchemeOver.baseChange k K X)) (n : ℤ)).Finite :=
+  have hfin : (zsmulTorsion (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X)) (n : ℤ)).Finite :=
     Set.finite_coe_iff.1 (Finite.of_equiv _ eT.symm)
   -- Embed `L` into `k^{sep}`.
   let ι : L →ₐ[k] K := IsSepClosed.lift
@@ -220,8 +220,8 @@ theorem exists_finite_separable_torsion_of_torsion_algebraicClosure (X : Over (S
   have : FiniteDimensional k L' := LinearEquiv.finiteDimensional eL.toLinearEquiv
   have hL' : Module.finrank k L' = Module.finrank k L := eL.toLinearEquiv.finrank_eq.symm
   let s' : Spec (.of L') ⟶ X.left := Spec.map (CommRingCat.ofHom eL.toRingEquiv.toRingHom) ≫ s
-  have hs' : s' ≫ X.hom = spectrumMap k L' := by
-    rw [Category.assoc, hs, spectrumMap, spectrumMap, ← Spec.map_comp]
+  have hs' : s' ≫ X.hom = AlgebraicGeometry.spectrumMap k L' := by
+    rw [Category.assoc, hs, AlgebraicGeometry.spectrumMap, AlgebraicGeometry.spectrumMap, ← Spec.map_comp]
     congr 1
     exact CommRingCat.hom_ext (RingHom.ext fun a => eL.commutes a)
   obtain ⟨E, hLE, hEfin, hEdeg, hbij⟩ :=
@@ -234,8 +234,8 @@ theorem exists_finite_separable_torsion_of_torsion_algebraicClosure (X : Over (S
       (𝟙 _) ?_, pullback.lift_snd _ _ _⟩
     rw [Category.assoc, hs', specMap_inclusion_comp_spectrumMap, Category.id_comp]
   · have hbij' : Set.BijOn (schemePullbackClassHom (stageProjection X E))
-        (zsmulTorsion (ofScheme (pullback X.hom (spectrumMap k E))) (n : ℤ))
-        (zsmulTorsion (ofScheme (SchemeOver.baseChange k K X)) (n : ℤ)) := hbij
+        (zsmulTorsion (ofScheme (Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E))) (n : ℤ))
+        (zsmulTorsion (ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X)) (n : ℤ)) := hbij
     exact ⟨(torsionByAddEquivOfBijOn _ (n : ℤ) hbij').trans eK⟩
 
 /-- **The bounded extension of Tag 0CDU, from a closed point.** Let `X` be a quasi-compact,
@@ -257,7 +257,7 @@ theorem exists_finite_separable_torsion_of_residueField {X : Scheme.{u}}
     (hΓ : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)) {n : ℕ} (hn : (n : k) ≠ 0)
     {m : ℕ}
     (e : Submodule.torsionBy ℤ
-      (ofScheme (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
+      (ofScheme (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
       (n : ℤ) ≃+ (Fin m → ZMod n))
     (x : X)
     (hfin : letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
@@ -269,15 +269,15 @@ theorem exists_finite_separable_torsion_of_residueField {X : Scheme.{u}}
     ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k'), FiniteDimensional k k' ∧
       Algebra.IsSeparable k k' ∧
       Module.finrank k k' ≤ d * (n ^ m).factorial ∧
-      (∃ t : Spec (.of k') ⟶ pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))),
+      (∃ t : Spec (.of k') ⟶ Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))),
         t ≫ pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k'))) = 𝟙 _) ∧
       Nonempty (Submodule.torsionBy ℤ
-        (ofScheme (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) (n : ℤ) ≃+
+        (ofScheme (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) (n : ℤ) ≃+
         (Fin m → ZMod n)) := by
   let := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
   have : CompactSpace (Over.mk f).left := ‹CompactSpace X›
   have : QuasiSeparatedSpace (Over.mk f).left := ‹QuasiSeparatedSpace X›
-  have hs : X.fromSpecResidueField x ≫ (Over.mk f).hom = spectrumMap k (X.residueField x) := by
+  have hs : X.fromSpecResidueField x ≫ (Over.mk f).hom = AlgebraicGeometry.spectrumMap k (X.residueField x) := by
     change X.fromSpecResidueField x ≫ f =
       Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x)
     apply (cancel_mono (Spec (.of k)).toSpecΓ).mp

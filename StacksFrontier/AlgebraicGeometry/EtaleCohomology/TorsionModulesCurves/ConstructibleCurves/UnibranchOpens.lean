@@ -38,15 +38,15 @@ theorem exists_unibranch_opens_isFiniteTypeLocallyConstant {k : Type u} [Field k
     [LocallyOfFiniteType π] [QuasiCompact π] (_hX : topologicalKrullDim X ≤ 1)
     (F : EtaleModules.{u, r} Λ X) (hF : IsConstructibleEtaleModule Λ F) :
     ∃ (ι : Type u) (_ : Finite ι) (W : ι → X.Opens),
-      Pairwise (fun a b => Disjoint (W a) (W b)) ∧ Dense ((⨆ a, W a : X.Opens) : Set X) ∧
-      ∀ a, IrreducibleSpace (W a) ∧ IsGeometricallyUnibranch (W a).toScheme ∧
+      _root_.Pairwise (fun a b => Disjoint (W a) (W b)) ∧ Dense ((⨆ a, W a : X.Opens) : Set X) ∧
+      ∀ a, IrreducibleSpace (W a) ∧ AlgebraicGeometry.IsGeometricallyUnibranch (W a).toScheme ∧
         Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ (W a).toScheme.smallEtaleTopology
           ((etaleModuleRestriction.{u, r} Λ (W a).ι).obj F) := by
   classical
-  have hNag : IsNagataScheme X := isNagataScheme_of_locallyOfFiniteType_over_field k π
+  have hNag : IsNagataScheme X := AlgebraicGeometry.isNagataScheme_of_locallyOfFiniteType_over_field k π
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace π
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian π
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   let ι := irreducibleComponents X
   have hfin : Finite ι := NoetherianSpace.finite_irreducibleComponents.to_subtype
   have hgen : ∀ a : ι, ∃ η : X, closure {η} = (a : Set X) := fun a =>

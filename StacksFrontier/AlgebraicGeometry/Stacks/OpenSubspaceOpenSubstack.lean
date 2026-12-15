@@ -67,15 +67,17 @@ substack is the unconditional construction below rather than Stacks 0505.
 * [Stacks Project, Tag 06N2](https://stacks.math.columbia.edu/tag/06N2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The 1-morphism of algebraic stacks attached to an open immersion of algebraic spaces is an
 open immersion.** Representability by algebraic spaces holds because both source and target are
@@ -122,7 +124,7 @@ theorem exists_openSubstack_algebraicSpaceStack_of_isOpenImmersion
     (hT : IsAlgebraicSpace B S hS T) (hG : IsAlgebraicSpace B S hS G) {g : T ⟶ G}
     (hg : Space.IsOpenImmersion B S hS g) :
     ∃ W : OpenSubstack (algebraicSpaceStack.{u, w} B S hS G hG),
-      W.property = (CatFiberedInGroupoids.homFunctor
+      W.property = (CategoryTheory.CatFiberedInGroupoids.homFunctor
         (algebraicSpaceStackMap.{u, w} B S hS hT hG g).hom).essImage :=
   AlgebraicStacks.exists_openSubstack_essImage
     (algebraicSpaceStackMap.{u, w} B S hS hT hG g)
@@ -131,3 +133,4 @@ theorem exists_openSubstack_algebraicSpaceStack_of_isOpenImmersion
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

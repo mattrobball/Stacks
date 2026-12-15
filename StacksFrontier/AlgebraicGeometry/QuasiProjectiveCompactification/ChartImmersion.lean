@@ -96,7 +96,7 @@ theorem ratioOf_eq_resO_ratio (t : Fin (n + 1) → Γ(N, ⊤))
 `Spec A_{(aᵢ)} ⟶ B`. -/
 def ratioHom (b : Spec (CommRingCat.of (HomogeneousLocalization.Away 𝒜 (a i : A))) ⟶ B) :
     Spec (CommRingCat.of (HomogeneousLocalization.Away 𝒜 (a i : A))) ⟶
-      projectiveSpaceOver n B :=
+      AlgebraicGeometry.projectiveSpaceOver n B :=
   pullback.lift b
     (Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse (specRatio a i)
       (span_range_specRatio a i))
@@ -110,10 +110,10 @@ that construction, and the two families are the ratios `ψ(a_k) / ψ(aᵢ)` and 
 agree because `Φ` carries one family of sections to the other. -/
 theorem toSpecAway_comp_ratioHom (t : Fin (n + 1) → Γ(N, ⊤))
     (hΦ : ∀ k, Φ.hom.app ⊤ (ψ.toFun 1 (a k)) = t k) (hWt : W ≤ nvCover t i)
-    (g : T ⟶ B) (p : T ⟶ projectiveSpaceOver n B)
+    (g : T ⟶ B) (p : T ⟶ AlgebraicGeometry.projectiveSpaceOver n B)
     (hpf : p ≫ pullback.fst (terminal.from B)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = g)
-    (hchart : (nvCover t i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n B =
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = g)
+    (hchart : (nvCover t i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n B =
       Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse (chartRatio t i)
         (span_range_chartRatio t i))
     (b : Spec (CommRingCat.of (HomogeneousLocalization.Away 𝒜 (a i : A))) ⟶ B)
@@ -126,7 +126,7 @@ theorem toSpecAway_comp_ratioHom (t : Fin (n + 1) → Γ(N, ⊤))
   · rw [Category.assoc, ratioHom, pullback.lift_snd]
     have hR := congrArg (fun q => T.homOfLE hWt ≫ q) hchart
     rw [Category.assoc, Category.assoc]
-    change _ = T.homOfLE hWt ≫ (nvCover t i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n B
+    change _ = T.homOfLE hWt ≫ (nvCover t i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n B
     rw [hR, Stacks.ProjGlobalSectionsAppTop.hasPullbackNaturality _ _ _
         (Stacks.SectionsToProjectiveSpace.span_range_comp _ _ (span_range_specRatio a i)),
       Stacks.ProjGlobalSectionsAppTop.hasPullbackNaturality _ _ _
@@ -162,10 +162,10 @@ of the coordinate ratios is `p` on an open, which is an immersion, and [Stacks, 
 (`AlgebraicGeometry.IsImmersion.of_comp`) cancels the second factor. -/
 theorem isImmersion_toSpecAway (t : Fin (n + 1) → Γ(N, ⊤))
     (hΦ : ∀ k, Φ.hom.app ⊤ (ψ.toFun 1 (a k)) = t k)
-    (g : T ⟶ B) (p : T ⟶ projectiveSpaceOver n B) (hp : IsImmersion p)
+    (g : T ⟶ B) (p : T ⟶ AlgebraicGeometry.projectiveSpaceOver n B) (hp : IsImmersion p)
     (hpf : p ≫ pullback.fst (terminal.from B)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = g)
-    (hchart : (nvCover t i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n B =
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = g)
+    (hchart : (nvCover t i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n B =
       Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse (chartRatio t i)
         (span_range_chartRatio t i))
     (b : Spec (CommRingCat.of (HomogeneousLocalization.Away 𝒜 (a i : A))) ⟶ B)

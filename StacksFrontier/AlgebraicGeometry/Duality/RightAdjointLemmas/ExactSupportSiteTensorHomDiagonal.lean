@@ -165,7 +165,7 @@ the involutivity of the commutativity constraint is one of the coherence clauses
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.DerivedTensor.RingedSite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -216,7 +216,7 @@ def tensorHomDiagonalAtPushforwardStructureSheaf
         ((derivedSheafHomSitePushforwardStructureSheaf S).obj L) ⟶
       (derivedSheafHomSitePushforwardStructureSheaf S).obj
         (((derivedTensorProductFunctor S.X.sheaf).obj K).obj L) :=
-  Adjunction.tensorHomDiagonal (tensorSheafHomAdjunctionAtPushforwardStructureSheaf S)
+  CategoryTheory.Adjunction.tensorHomDiagonal (tensorSheafHomAdjunctionAtPushforwardStructureSheaf S)
     (tensorMiddleSwapAtPushforwardStructureSheaf S K
       ((derivedSheafHomSitePushforwardStructureSheaf S).obj L)).hom
 
@@ -235,7 +235,7 @@ theorem tensorHomDiagonalAtPushforwardStructureSheaf_mate
             ((derivedSheafHomSitePushforwardStructureSheaf S).obj L)).hom ≫
         ((derivedTensorProductFunctor S.X.sheaf).obj K).map
           ((tensorSheafHomAdjunctionAtPushforwardStructureSheaf S).counit.app L) :=
-  Adjunction.tensorHomDiagonal_mate (tensorSheafHomAdjunctionAtPushforwardStructureSheaf S) _
+  CategoryTheory.Adjunction.tensorHomDiagonal_mate (tensorSheafHomAdjunctionAtPushforwardStructureSheaf S) _
 
 /-- **The adjunction equation determines the diagonal at `Ri_* 𝒪_Z`.** No other morphism of its
 type satisfies `tensorHomDiagonalAtPushforwardStructureSheaf_mate`; in particular neither the
@@ -259,7 +259,7 @@ theorem eq_tensorHomDiagonalAtPushforwardStructureSheaf
           ((derivedTensorProductFunctor S.X.sheaf).obj K).map
             ((tensorSheafHomAdjunctionAtPushforwardStructureSheaf S).counit.app L)) :
     φ = tensorHomDiagonalAtPushforwardStructureSheaf S K L :=
-  Adjunction.eq_tensorHomDiagonal (tensorSheafHomAdjunctionAtPushforwardStructureSheaf S) _ hφ
+  CategoryTheory.Adjunction.eq_tensorHomDiagonal (tensorSheafHomAdjunctionAtPushforwardStructureSheaf S) _ hφ
 
 /-- **The diagonal at `Ri_* 𝒪_Z` is functorial in the target of the internal Hom.** This is
 [Stacks, Tag 0BYS]'s functoriality in that variable, for the adjunction-theoretic morphism: it
@@ -276,7 +276,7 @@ theorem tensorHomDiagonalAtPushforwardStructureSheaf_natural_right
       tensorHomDiagonalAtPushforwardStructureSheaf S K L ≫
         (derivedSheafHomSitePushforwardStructureSheaf S).map
           (((derivedTensorProductFunctor S.X.sheaf).obj K).map g) :=
-  Adjunction.tensorHomDiagonal_natural_right
+  CategoryTheory.Adjunction.tensorHomDiagonal_natural_right
     (tensorSheafHomAdjunctionAtPushforwardStructureSheaf S) g _ _
     ((canonicalDerivedTensorProduct S.X.sheaf).middleSwapIso_hom_naturality_right S.ambientSite
       (pushforwardDerivedStructureSheaf S) K

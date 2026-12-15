@@ -65,7 +65,7 @@ Mathlib avoids having to compute `ringKrullDim A_𝔮`.
 
 namespace Stacks.DiscreteValuationRing.Existence
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- The structure map of a `B`-subalgebra `A` of `L`, read over a base ring `R` of `B`, factors
 through `B`. -/
@@ -455,7 +455,7 @@ is `Algebra.EssFiniteType K L`, by `IntermediateField.fg_top_iff`. See the modul
   ega "II 7.1.7",
   ega "IV 15.1.1.6" "DVR dom. A, frac field K",
   ega "II 7.1.2" "special case"]
-public theorem exists_isDiscreteValuationRing_isFractionRing_of_not_isField
+public theorem _root_.Stacks.exists_isDiscreteValuationRing_isFractionRing_of_not_isField
     {R : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsLocalRing R]
     (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
     {L : Type*} [Field L] [Algebra K L] [Algebra.EssFiniteType K L]

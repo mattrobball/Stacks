@@ -27,9 +27,10 @@ The lift `Ẽ` is an explicit polynomial expression in `E₀` with coefficients 
   `σ ∘ d = aᶜ` on `J / J²`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped Matrix
+open scoped _root_.Matrix
 
 universe u v
 
@@ -292,3 +293,4 @@ end NormalBundle
 end Rig
 
 end
+end Stacks

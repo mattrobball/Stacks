@@ -34,15 +34,17 @@ is an object of the site and the cutoff is a strong limit.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Cardinal
+open _root_.CategoryTheory Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A finite type algebra over a commutative ring `R` has at most `max #R ℵ₀` elements. -/
 theorem mk_le_max_of_finiteType {R A : Type u} [CommRing R] [CommRing A] (f : R →+* A)
@@ -64,3 +66,4 @@ theorem AlgebraSheaf.sectionsBelowCutoff_of_isFinitePresentation {X : AlgebraicS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

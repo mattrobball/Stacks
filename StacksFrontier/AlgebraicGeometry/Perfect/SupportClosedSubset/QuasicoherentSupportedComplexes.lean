@@ -76,14 +76,14 @@ below.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open CategoryTheory.Pretriangulated
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.RestrictionCover
 open Stacks.Cohomology.SectionsWithSupport (openComplement)
 open Stacks.Cohomology.SupportedComplexes
@@ -136,7 +136,7 @@ def derivedRestrictPush :
     DerivedCategory (SheafOfModules.{u} (structureSheafRing X)) ⥤
       DerivedCategory (SheafOfModules.{u} (structureSheafRing X)) :=
   (jStar U (structureSheafRing X)).mapDerivedCategory ⋙
-    RingedSpace.derivedPushforward (X.ofRestrict U.isOpenEmbedding)
+    AlgebraicGeometry.RingedSpace.derivedPushforward (X.ofRestrict U.isOpenEmbedding)
 
 /-- Splitting off the exact factor: on homotopy categories, `ℱ ↦ j_*(ℱ|_U)` followed by
 localization is restriction followed by the degreewise direct image into the derived
@@ -145,7 +145,7 @@ def derivedRestrictPushSplit :
     (restrictPush (structureSheafRing X) U).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh ≅
       (jStar U (structureSheafRing X)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
-        RingedSpace.pushforwardToDerivedCategory (X.ofRestrict U.isOpenEmbedding) :=
+        AlgebraicGeometry.RingedSpace.pushforwardToDerivedCategory (X.ofRestrict U.isOpenEmbedding) :=
   Functor.isoWhiskerRight
       (Functor.mapHomotopyCategoryCompIso (Iso.refl (restrictPush (structureSheafRing X) U))
         (ComplexShape.up ℤ)).symm DerivedCategory.Qh ≪≫
@@ -157,11 +157,11 @@ invertible. -/
 def derivedRestrictPushReassoc :
     (jStar U (structureSheafRing X)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         (DerivedCategory.Qh ⋙
-          RingedSpace.derivedPushforward (X.ofRestrict U.isOpenEmbedding)) ≅
+          AlgebraicGeometry.RingedSpace.derivedPushforward (X.ofRestrict U.isOpenEmbedding)) ≅
       DerivedCategory.Qh ⋙ derivedRestrictPush X U :=
   (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (jStar U (structureSheafRing X)).mapDerivedCategoryFactorsh.symm
-      (RingedSpace.derivedPushforward (X.ofRestrict U.isOpenEmbedding)) ≪≫
+      (AlgebraicGeometry.RingedSpace.derivedPushforward (X.ofRestrict U.isOpenEmbedding)) ≪≫
     Functor.associator _ _ _
 
 /-- The canonical comparison exhibiting `derivedRestrictPush` as a right derived functor of
@@ -173,7 +173,7 @@ def derivedRestrictPushUnit :
       DerivedCategory.Qh ⋙ derivedRestrictPush X U :=
   (derivedRestrictPushSplit X U).hom ≫
     Functor.whiskerLeft ((jStar U (structureSheafRing X)).mapHomotopyCategory (ComplexShape.up ℤ))
-      (RingedSpace.derivedPushforwardUnit (X.ofRestrict U.isOpenEmbedding)) ≫
+      (AlgebraicGeometry.RingedSpace.derivedPushforwardUnit (X.ofRestrict U.isOpenEmbedding)) ≫
     (derivedRestrictPushReassoc X U).hom
 
 /-- `Rj_*(-|_U)` is a right derived functor of `ℱ ↦ j_*(ℱ|_U)`: the comparison is invertible
@@ -187,7 +187,7 @@ instance derivedRestrictPush_isRightDerivedFunctor :
   have hKI : CochainComplex.IsKInjective
       (((jStar U (structureSheafRing X)).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
     isKInjective_jStar U (structureSheafRing X) I
-  have hpush := RingedSpace.isIso_derivedPushforwardUnit_app_of_isKInjective
+  have hpush := AlgebraicGeometry.RingedSpace.isIso_derivedPushforwardUnit_app_of_isKInjective
     (X.ofRestrict U.isOpenEmbedding)
     (((jStar U (structureSheafRing X)).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) hKI
   have hsplit : IsIso ((derivedRestrictPushSplit X U).hom.app
@@ -198,7 +198,7 @@ instance derivedRestrictPush_isRightDerivedFunctor :
         (ComplexShape.up ℤ)).obj I)) := inferInstance
   have hmid : IsIso ((Functor.whiskerLeft
       ((jStar U (structureSheafRing X)).mapHomotopyCategory (ComplexShape.up ℤ))
-      (RingedSpace.derivedPushforwardUnit (X.ofRestrict U.isOpenEmbedding))).app
+      (AlgebraicGeometry.RingedSpace.derivedPushforwardUnit (X.ofRestrict U.isOpenEmbedding))).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing X))
         (ComplexShape.up ℤ)).obj I)) := hpush
   dsimp only [derivedRestrictPushUnit]
@@ -314,11 +314,11 @@ a K-injective resolution, and a K-injective resolution of a zero complex is acyc
 null-homotopic, hence killed by the degreewise direct image. -/
 theorem isZero_derivedPushforward_obj {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (Z : DerivedCategory (SheafOfModules.{u} (structureSheafRing X))) (hZ : IsZero Z) :
-    IsZero ((RingedSpace.derivedPushforward f).obj Z) := by
+    IsZero ((AlgebraicGeometry.RingedSpace.derivedPushforward f).obj Z) := by
   let : (modulePushforward f).IsRightAdjoint :=
     (modulePullbackPushforwardAdjunction f).isRightAdjoint
   let : (modulePushforward f).Additive := Functor.additive_of_preserves_binary_products _
-  have : (RingedSpace.pushforwardToDerivedCategory f).Additive :=
+  have : (AlgebraicGeometry.RingedSpace.pushforwardToDerivedCategory f).Additive :=
     inferInstanceAs (((modulePushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh).Additive)
   obtain ⟨O₀, hO₀⟩ := (inferInstance :
@@ -345,10 +345,10 @@ theorem isZero_derivedPushforward_obj {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
           (ComplexShape.up ℤ)).map 0 :=
       HomotopyCategory.eq_of_homotopy _ _ hhom
     simpa using h1
-  have hunit := RingedSpace.isIso_derivedPushforwardUnit_app_of_isKInjective f J hJ
-  exact ((Functor.map_isZero (RingedSpace.pushforwardToDerivedCategory f) hJzero).of_iso
-    (asIso ((RingedSpace.derivedPushforwardUnit f).app _)).symm).of_iso
-    ((RingedSpace.derivedPushforward f).mapIso
+  have hunit := AlgebraicGeometry.RingedSpace.isIso_derivedPushforwardUnit_app_of_isKInjective f J hJ
+  exact ((Functor.map_isZero (AlgebraicGeometry.RingedSpace.pushforwardToDerivedCategory f) hJzero).of_iso
+    (asIso ((AlgebraicGeometry.RingedSpace.derivedPushforwardUnit f).app _)).symm).of_iso
+    ((AlgebraicGeometry.RingedSpace.derivedPushforward f).mapIso
       (hZ.iso (Functor.map_isZero DerivedCategory.Qh hJzero)))
 
 /-- A complex supported on the closed subset `T` restricts to zero on the open complement,
@@ -407,7 +407,7 @@ theorem isQuasicoherent_jStar_obj (M : X.Modules) (hM : M.IsQuasicoherent) :
     ((jStar U (structureSheafRing X.toRingedSpace)).obj M).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).prop_of_iso
     ((jStarIsoModulePullback X U).app M).symm
-    (@SheafOfModules.modulePullback_isQuasicoherent _ _
+    (@AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _
       (X.toRingedSpace.ofRestrict U.isOpenEmbedding) M hM)
 
 /-- Restriction to an open subspace preserves quasi-coherent cohomology: it is exact, so its

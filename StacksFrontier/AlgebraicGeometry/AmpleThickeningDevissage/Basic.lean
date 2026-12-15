@@ -78,7 +78,7 @@ of [Stacks Project, Tag 09MS], only a reduction to its first-order case.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleTheory
 open Stacks.AmpleClosedImmersion (SectionsLiftAfterPower)
 open Stacks.AmpleLocallyClosed (pullbackModule)

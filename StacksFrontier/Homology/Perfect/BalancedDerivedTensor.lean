@@ -86,9 +86,10 @@ projectives. It is not a field of `BalancedDerivedTensoring`.
 * [Stacks Project, Tag 03TO](https://stacks.math.columbia.edu/tag/03TO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -604,7 +605,7 @@ theorem hasPointwiseLeftDerivedFunctor_tensor_of_small [Small.{v} Λ]
     HasExactColimitsOfShape.domain_of_functor ℕ (forget₂ (ModuleCat.{v} ℤ) AddCommGrpCat.{v})
   let P : ObjectProperty (ModuleCat.{v} Λ) := fun M => Projective M
   let : P.ContainsZero := ⟨⟨0, isZero_zero _, inferInstance⟩⟩
-  apply Functor.hasPointwiseLeftDerivedFunctor_of_acyclic_mapHomologicalComplex F P
+  apply CategoryTheory.Functor.hasPointwiseLeftDerivedFunctor_of_acyclic_mapHomologicalComplex F P
   · intro M M' hM hM'
     let : Projective M := hM
     let : Projective M' := hM'
@@ -787,3 +788,4 @@ theorem isPerfect_iff_hasFiniteTorDimension_balancedDerivedTensoring
 end StacksDraft.Perfect
 
 end
+end Stacks

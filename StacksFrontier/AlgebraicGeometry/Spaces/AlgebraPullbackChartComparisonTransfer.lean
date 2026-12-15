@@ -64,15 +64,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- Applying a morphism of modules to a section is applying its linear map of sections.  Both
@@ -140,8 +142,8 @@ an isomorphism of modules is bijective on sections. -/
 theorem bijective_algebraPullbackChartComparison_of_iso (f : Y ⟶ X)
     (A : AlgebraSheaf.{u, u} B S hS X.obj X.property) (hA : A.IsQuasicoherent)
     (d : ChartDiagram B S hS Y.obj X.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (Ψ : (modulePullback B S hS f).obj (AlgebraSheaf.underlyingModule A) ≅
       AlgebraSheaf.underlyingModule ((algebraPullback B S hS f).obj A))
     (hΨ : ∀ a : A.right.obj.obj (op d.V),
@@ -167,3 +169,4 @@ theorem bijective_algebraPullbackChartComparison_of_iso (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

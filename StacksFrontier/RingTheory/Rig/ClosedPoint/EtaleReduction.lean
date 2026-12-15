@@ -55,12 +55,13 @@ Vanishing of the differentials of `C` over `R` is obtained from formal unramifie
 * [Stacks Project, Tag 0GG8](https://stacks.math.columbia.edu/tag/0GG8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
 
 open Filter
-open scoped Topology TensorProduct
+open scoped _root_.Topology _root_.TensorProduct
 
 /-- An étale algebra over an Artinian ring is a finite module: each of its fibres is a finite
 product of finite field extensions, so the algebra is quasi-finite. -/
@@ -351,3 +352,4 @@ public lemma map_comap_eq_map_of_rigPoint_of_etale_quotient
 end Rig
 
 end
+end Stacks

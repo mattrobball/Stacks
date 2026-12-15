@@ -179,8 +179,8 @@ public theorem trans_app_of_le (i j : ι) {V : X.Opens} (hi : V ≤ U i) (hj : V
 public theorem trans_map (i j : ι) {V W : X.Opens} (hi : V ≤ U i) (hj : V ≤ U j) (hWV : W ≤ V)
     (s : (pushforwardVal (D.hom i) (D.sheaf i)).obj (op V)) :
     D.trans i j (hWV.trans hi) (hWV.trans hj)
-        ((pushforwardVal (D.hom i) (D.sheaf i)).resLE hWV s)
-      = (pushforwardVal (D.hom j) (D.sheaf j)).resLE hWV (D.trans i j hi hj s) :=
+        ((PresheafOfModules.resLE (pushforwardVal (D.hom i) (D.sheaf i)) hWV s))
+      = (PresheafOfModules.resLE (pushforwardVal (D.hom j) (D.sheaf j)) hWV (D.trans i j hi hj s)) :=
   D.toRefinementData.trans_map i j hi hj hWV s
 
 /-- The cocycle condition, for an arbitrary triple of charts over an arbitrary open. -/

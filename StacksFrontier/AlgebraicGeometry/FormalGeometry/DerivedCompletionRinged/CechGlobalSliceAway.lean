@@ -159,13 +159,15 @@ order:
 * [Stacks Project, Tag 099E](https://stacks.math.columbia.edu/tag/099E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Restrict
 
@@ -173,20 +175,20 @@ variable (X : RingedSite.{u, u, u}) (U : X.C)
 
 /-- Restriction of a global section of the structure sheaf to the slice site over `U`: its
 value over an object `V/U` is its value over `V`. -/
-def globalSectionOver (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
-    Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}) :=
-  (Presheaf.globalSectionsEquivSections _).symm
-    { val := fun V => (Presheaf.globalSectionsEquivSections _ h).val (op V.unop.left)
+def globalSectionOver (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}) :=
+  (CategoryTheory.Presheaf.globalSectionsEquivSections _).symm
+    { val := fun V => (CategoryTheory.Presheaf.globalSectionsEquivSections _ h).val (op V.unop.left)
       property := fun {_V _W} a =>
-        (Presheaf.globalSectionsEquivSections _ h).property (a.unop.left.op) }
+        (CategoryTheory.Presheaf.globalSectionsEquivSections _ h).property (a.unop.left.op) }
 
 /-- The value of `f|_U` over `V/U` is the value of `f` over `V`. -/
 @[simp]
 theorem globalSectionVal_globalSectionOver
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (V : (Over U)ᵒᵖ) :
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (V : (Over U)ᵒᵖ) :
     globalSectionVal (globalSectionOver X U h) V = globalSectionVal h (op V.unop.left) := by
-  change (Presheaf.globalSectionsEquivSections _
-    ((Presheaf.globalSectionsEquivSections _).symm _)).val V = _
+  change (CategoryTheory.Presheaf.globalSectionsEquivSections _
+    ((CategoryTheory.Presheaf.globalSectionsEquivSections _).symm _)).val V = _
   rw [Equiv.apply_symm_apply]
 
 /-- Restriction of modules to the slice carries the structure sheaf to the structure sheaf. -/
@@ -201,7 +203,7 @@ end Restrict
 section Smul
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] (U : X.C)
-  (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- Sections of a restricted sheaf of modules over `V/U` are its sections over `V`. -/
@@ -378,8 +380,8 @@ variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] (U : X
 /-- `(𝒪_f)|_U ≅ (𝒪_U)_{f'}` for any global section `f'` of `𝒪_U` equal to the restriction of
 `f`: the identification of `awayModuleOverIso`, transported along that equality. -/
 def awayModuleOverIsoOfEq
-    {h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
-    {h' : Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u})}
+    {h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
+    {h' : CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u})}
     (e : globalSectionOver X U h = h') :
     (SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U).obj
         (awayModule X h) ≅
@@ -389,8 +391,8 @@ def awayModuleOverIsoOfEq
 /-- The transported identification is still compatible with the canonical maps out of the
 structure sheaf. -/
 theorem overFunctor_map_unitToAwayModule_comp_awayModuleOverIsoOfEq
-    {h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
-    {h' : Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u})}
+    {h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
+    {h' : CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u})}
     (e : globalSectionOver X U h = h') :
     (SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U).map
         (unitToAwayModule X h) ≫
@@ -404,7 +406,7 @@ end Transport
 section Prod
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] (U : X.C) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- Restriction to a slice commutes with forming the subproduct `f_S` of a finite family: both
@@ -412,7 +414,7 @@ sides are the global section whose value over `V/U` is `∏_{i ∈ S} f_i|_V`. -
 theorem globalSectionOver_prodGlobalSection (S : Finset (Fin r)) :
     globalSectionOver X U (prodGlobalSection f S) =
       prodGlobalSection (fun i => globalSectionOver X U (f i)) S := by
-  refine (Presheaf.globalSectionsEquivSections _).injective (Subtype.ext (funext fun V => ?_))
+  refine (CategoryTheory.Presheaf.globalSectionsEquivSections _).injective (Subtype.ext (funext fun V => ?_))
   change globalSectionVal (globalSectionOver X U (prodGlobalSection f S)) V =
     globalSectionVal (prodGlobalSection (fun i => globalSectionOver X U (f i)) S) V
   rw [globalSectionVal_globalSectionOver, globalSectionVal_prodGlobalSection,
@@ -443,3 +445,4 @@ end Prod
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

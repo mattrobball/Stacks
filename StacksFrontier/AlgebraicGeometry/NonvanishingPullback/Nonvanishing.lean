@@ -68,7 +68,7 @@ different terms, and only the latter is what the equivalence's tensor product us
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped Stacks.ModuleStalk
 
 universe u

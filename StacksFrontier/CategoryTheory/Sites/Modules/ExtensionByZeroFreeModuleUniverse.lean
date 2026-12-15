@@ -37,6 +37,7 @@ of `C`.
 * [Stacks Project, Tag 03EW](https://stacks.math.columbia.edu/tag/03EW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe a w v u
@@ -44,6 +45,7 @@ universe a w v u
 open CategoryTheory CategoryTheory.Limits
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C]
 
@@ -51,9 +53,9 @@ variable {C : Type u} [Category.{v} C]
 the identity morphism of presheaves of rings, and `pushforward₀ (Over.forget U) O`, at module
 universe `a`. -/
 noncomputable def pushforwardIdIsoFree (O : Cᵒᵖ ⥤ RingCat.{w}) (U : C) :
-    pushforward.{a} (F := Over.forget U)
+    PresheafOfModules.pushforward.{a} (F := Over.forget U)
         (R := O) (S := (Over.forget U).op ⋙ O) (𝟙 ((Over.forget U).op ⋙ O)) ≅
-      pushforward₀.{a} (Over.forget U) O :=
+      PresheafOfModules.pushforward₀.{a} (Over.forget U) O :=
   Iso.refl _
 
 /-- Under `UnivLE.{v, a}`, restriction of presheaves of modules to the slice over `U`, as the
@@ -61,16 +63,17 @@ pushforward along `Over.forget U` and the identity morphism of presheaves of rin
 adjoint. -/
 instance pushforwardId_isRightAdjoint_of_univLE [UnivLE.{v, a}]
     (O : Cᵒᵖ ⥤ RingCat.{w}) (U : C) :
-    (pushforward.{a} (F := Over.forget U)
+    (PresheafOfModules.pushforward.{a} (F := Over.forget U)
       (R := O) (S := (Over.forget U).op ⋙ O)
       (𝟙 ((Over.forget U).op ⋙ O))).IsRightAdjoint :=
-  letI : (pushforward₀.{a} (Over.forget U) O).IsRightAdjoint :=
+  letI : (PresheafOfModules.pushforward₀.{a} (Over.forget U) O).IsRightAdjoint :=
     (Stacks.Sites.OverModules.extensionFunctorAdjunction.{v, u, w, a} O U).isRightAdjoint
   Functor.isRightAdjoint_of_iso (pushforwardIdIsoFree.{a, w, v, u} O U).symm
 
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J AddCommGrpCat.{a}]
@@ -87,16 +90,16 @@ instance presheafOverRestriction_of_univLE [UnivLE.{v, a}]
 /-- Under `UnivLE.{v, a}`, restriction of sheaves of modules to the slice site over `U` is a right
 adjoint. -/
 instance sheafOverRestriction_of_univLE [UnivLE.{v, a}] (O : Sheaf J RingCat.{w}) (U : C) :
-    (pushforward.{a} (F := Over.forget U)
+    (SheafOfModules.pushforward.{a} (F := Over.forget U)
       (𝟙 (O.over U) : O.over U ⟶ O.over U)).IsRightAdjoint :=
   have := presheafOverRestriction_of_univLE.{a, w, v, u} O U
-  (PullbackConstruction.adjunction.{a} (F := Over.forget U)
+  (SheafOfModules.PullbackConstruction.adjunction.{a} (F := Over.forget U)
     (𝟙 (O.over U))).isRightAdjoint
 
 /-- Under `UnivLE.{v, a}`, `overFunctor O U` is a right adjoint. -/
 instance overFunctor_isRightAdjoint_of_univLE [UnivLE.{v, a}]
     (O : Sheaf J RingCat.{w}) (U : C) :
-    (overFunctor.{a} O U).IsRightAdjoint :=
+    (SheafOfModules.overFunctor.{a} O U).IsRightAdjoint :=
   sheafOverRestriction_of_univLE.{a, w, v, u} O U
 
 variable [UnivLE.{v, a}]
@@ -106,13 +109,13 @@ universe `a`: the left adjoint of restriction `j_U^* = overFunctor O U`. -/
 noncomputable def extensionByZeroFree (O : Sheaf J RingCat.{w}) (U : C) :
     SheafOfModules.{a} (O.over U) ⥤ SheafOfModules.{a} O :=
   letI := sheafOverRestriction_of_univLE.{a, w, v, u} O U
-  pullback.{a} (F := Over.forget U) (𝟙 (O.over U))
+  SheafOfModules.pullback.{a} (F := Over.forget U) (𝟙 (O.over U))
 
 /-- The adjunction `j_{U!} ⊣ j_U^*` at module universe `a`. -/
 noncomputable def extensionByZeroFreeAdjunction (O : Sheaf J RingCat.{w}) (U : C) :
-    extensionByZeroFree.{a, w, v, u} O U ⊣ overFunctor.{a} O U :=
+    extensionByZeroFree.{a, w, v, u} O U ⊣ SheafOfModules.overFunctor.{a} O U :=
   letI := sheafOverRestriction_of_univLE.{a, w, v, u} O U
-  pullbackPushforwardAdjunction.{a} (F := Over.forget U) (𝟙 (O.over U))
+  SheafOfModules.pullbackPushforwardAdjunction.{a} (F := Over.forget U) (𝟙 (O.over U))
 
 /-- `j_{U!}` is a left adjoint. -/
 instance extensionByZeroFree_isLeftAdjoint (O : Sheaf J RingCat.{w}) (U : C) :
@@ -122,3 +125,4 @@ instance extensionByZeroFree_isLeftAdjoint (O : Sheaf J RingCat.{w}) (U : C) :
 end SheafOfModules
 
 end
+end Stacks

@@ -47,13 +47,15 @@ after each extension.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-private theorem pullback_congrHom_hom_snd {X Y S : Scheme.{u}}
+private theorem pullback_congrHom_hom_snd {X Y S : AlgebraicGeometry.Scheme.{u}}
     {f₁ f₂ : X ⟶ S} {g₁ g₂ : Y ⟶ S} (hf : f₁ = f₂) (hg : g₁ = g₂) :
     (pullback.congrHom hf hg).hom ≫ pullback.snd f₂ g₂ = pullback.snd f₁ g₁ := by
   subst f₂ g₂
@@ -61,25 +63,25 @@ private theorem pullback_congrHom_hom_snd {X Y S : Scheme.{u}}
 
 private theorem purelyInseparable_baseChange_homeomorph {k k₁ : Type u}
     [Field k] [Field k₁] [Algebra k k₁] [Module.Finite k k₁]
-    [IsPurelyInseparable k k₁] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) :
+    [IsPurelyInseparable k k₁] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     IsHomeomorph (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k k₁))) : pullback f
-        (Spec.map (CommRingCat.ofHom (algebraMap k k₁))) ⟶ X) := by
-  let g : Spec (.of k₁) ⟶ Spec (.of k) :=
-    Spec.map (CommRingCat.ofHom (algebraMap k k₁))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k₁))) : Limits.pullback f
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k₁))) ⟶ X) := by
+  let g : AlgebraicGeometry.Spec (.of k₁) ⟶ AlgebraicGeometry.Spec (.of k) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k₁))
   let π := pullback.fst f g
-  have : UniversallyInjective g :=
+  have : AlgebraicGeometry.UniversallyInjective g :=
     universallyInjective_specMap_of_isPurelyInseparable k k₁
-  have : Surjective g := ⟨fun _ => ⟨default, Subsingleton.elim _ _⟩⟩
+  have : AlgebraicGeometry.Surjective g := ⟨fun _ => ⟨default, Subsingleton.elim _ _⟩⟩
   have hfinite : (CommRingCat.ofHom (algebraMap k k₁)).hom.Finite := by
     change (algebraMap k k₁).Finite
     exact RingHom.finite_algebraMap.mpr inferInstance
-  have : IsFinite g := (IsFinite.SpecMap_iff _).2 hfinite
-  have : UniversallyInjective π :=
+  have : AlgebraicGeometry.IsFinite g := (AlgebraicGeometry.IsFinite.SpecMap_iff _).2 hfinite
+  have : AlgebraicGeometry.UniversallyInjective π :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (IsPullback.of_hasPullback f g).flip ‹UniversallyInjective g›
-  have : Surjective π := inferInstance
-  have : UniversallyClosed π := inferInstance
+      (IsPullback.of_hasPullback f g).flip ‹AlgebraicGeometry.UniversallyInjective g›
+  have : AlgebraicGeometry.Surjective π := inferInstance
+  have : AlgebraicGeometry.UniversallyClosed π := inferInstance
   have hopen : IsOpenMap π := by
     intro U hU
     have hclosed := π.isClosedMap (Uᶜ) hU.isClosed_compl
@@ -90,110 +92,110 @@ private theorem purelyInseparable_baseChange_homeomorph {k k₁ : Type u}
   exact ⟨π.continuous, hopen, ⟨π.injective, π.surjective⟩⟩
 
 private theorem comap_geometricallyReduced_eq_vanishingIdeal_top {k₁ k₂ : Type u}
-    [Field k₁] [Field k₂] [Algebra k₁ k₂] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k₁)) (I : X.IdealSheafData)
-    (hI : I.support = ⊤) (hgeom : GeometricallyReduced (I.subschemeι ≫ f)) :
-    let g : Spec (.of k₂) ⟶ Spec (.of k₁) :=
-      Spec.map (CommRingCat.ofHom (algebraMap k₁ k₂))
-    let Y := pullback f g
+    [Field k₁] [Field k₂] [Algebra k₁ k₂] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k₁)) (I : X.IdealSheafData)
+    (hI : I.support = ⊤) (hgeom : AlgebraicGeometry.GeometricallyReduced (I.subschemeι ≫ f)) :
+    let g : AlgebraicGeometry.Spec (.of k₂) ⟶ AlgebraicGeometry.Spec (.of k₁) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k₁ k₂))
+    let Y := Limits.pullback f g
     I.comap (pullback.fst f g) =
-      Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y) := by
-  let g : Spec (.of k₂) ⟶ Spec (.of k₁) :=
-    Spec.map (CommRingCat.ofHom (algebraMap k₁ k₂))
-  let Y : Scheme := pullback f g
+      AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y) := by
+  let g : AlgebraicGeometry.Spec (.of k₂) ⟶ AlgebraicGeometry.Spec (.of k₁) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k₁ k₂))
+  let Y : AlgebraicGeometry.Scheme := Limits.pullback f g
   let π := pullback.fst f g
   have hsupport : (I.comap π).support = (⊤ : Closeds Y) := by
-    rw [Scheme.IdealSheafData.support_comap, hI]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, hI]
     exact TopologicalSpace.Closeds.ext (by simp)
-  let e : (I.comap π).subscheme ≅ pullback (I.subschemeι ≫ f) g :=
+  let e : (I.comap π).subscheme ≅ Limits.pullback (I.subschemeι ≫ f) g :=
     I.comapIso π ≪≫ pullbackSymmetry π I.subschemeι ≪≫
       pullbackRightPullbackFstIso f g I.subschemeι
-  have hred : IsReduced (pullback (I.subschemeι ≫ f) g) := inferInstance
-  have : IsReduced (I.comap π).subscheme :=
-    ObjectProperty.prop_of_iso (P := fun Z : Scheme => IsReduced Z) e.symm hred
+  have hred : AlgebraicGeometry.IsReduced (Limits.pullback (I.subschemeι ≫ f) g) := inferInstance
+  have : AlgebraicGeometry.IsReduced (I.comap π).subscheme :=
+    ObjectProperty.prop_of_iso (P := fun Z : AlgebraicGeometry.Scheme => AlgebraicGeometry.IsReduced Z) e.symm hred
   exact Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme
     (I.comap π) ⊤ hsupport
 
 private theorem smooth_pullback_of_extension {k₁ k₂ : Type u}
     [Field k₁] [Field k₂] [Algebra k₁ k₂]
-    {V : Scheme.{u}} (f : V ⟶ Spec (.of k₁)) (g : Spec (.of k₂) ⟶ Spec (.of k₁))
-    (hf : Smooth f) : Smooth (pullback.snd f g) :=
+    {V : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ AlgebraicGeometry.Spec (.of k₁)) (g : AlgebraicGeometry.Spec (.of k₂) ⟶ AlgebraicGeometry.Spec (.of k₁))
+    (hf : AlgebraicGeometry.Smooth f) : AlgebraicGeometry.Smooth (pullback.snd f g) :=
   inferInstance
 
 private theorem smooth_open_baseChange_of_extension {k₁ k₂ : Type u}
     [Field k₁] [Field k₂] [Algebra k₁ k₂]
-    {V : Scheme.{u}} (f : V ⟶ Spec (.of k₁))
-    (g : Spec (.of k₂) ⟶ Spec (.of k₁)) (U : V.Opens)
-    (hsm : Smooth (U.ι ≫ f)) :
-    Smooth ((pullback.fst f g ⁻¹ᵁ U).ι ≫ pullback.snd f g) := by
+    {V : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ AlgebraicGeometry.Spec (.of k₁))
+    (g : AlgebraicGeometry.Spec (.of k₂) ⟶ AlgebraicGeometry.Spec (.of k₁)) (U : V.Opens)
+    (hsm : AlgebraicGeometry.Smooth (U.ι ≫ f)) :
+    AlgebraicGeometry.Smooth ((pullback.fst f g ⁻¹ᵁ U).ι ≫ pullback.snd f g) := by
   let π := pullback.fst f g
-  let e := (pullbackRestrictIsoRestrict π U).symm ≪≫
+  let e := (AlgebraicGeometry.pullbackRestrictIsoRestrict π U).symm ≪≫
     pullbackSymmetry π U.ι ≪≫ pullbackRightPullbackFstIso f g U.ι
-  have hsm' : Smooth (pullback.snd (U.ι ≫ f) g) :=
+  have hsm' : AlgebraicGeometry.Smooth (pullback.snd (U.ι ≫ f) g) :=
     smooth_pullback_of_extension (U.ι ≫ f) g hsm
   have he : e.hom ≫ pullback.snd (U.ι ≫ f) g =
       (π ⁻¹ᵁ U).ι ≫ pullback.snd f g := by
     dsimp [e]
     simp only [Category.assoc, pullbackRightPullbackFstIso_hom_snd]
     rw [pullbackSymmetry_hom_comp_snd_assoc (f := π) (g := U.ι)
-      (h := pullback.snd f g), pullbackRestrictIsoRestrict_inv_fst_assoc]
-  have hsm'' : Smooth (e.hom ≫ pullback.snd (U.ι ≫ f) g) := inferInstance
+      (h := pullback.snd f g), AlgebraicGeometry.pullbackRestrictIsoRestrict_inv_fst_assoc]
+  have hsm'' : AlgebraicGeometry.Smooth (e.hom ≫ pullback.snd (U.ι ≫ f) g) := inferInstance
   rwa [he] at hsm''
 
-private noncomputable def pushedSubschemeIso {Y : Scheme.{u}} (I : Y.IdealSheafData)
+private noncomputable def pushedSubschemeIso {Y : AlgebraicGeometry.Scheme.{u}} (I : Y.IdealSheafData)
     (Q : I.subscheme.IdealSheafData) :
     (Q.map I.subschemeι).subscheme ≅ Q.subscheme := by
   let P := Q.map I.subschemeι
   let j : Q.subscheme ⟶ Y := Q.subschemeι ≫ I.subschemeι
   let e : Q.subscheme ⟶ P.subscheme :=
-    IsClosedImmersion.lift P.subschemeι j (by simp [P, j, Scheme.Hom.ker_comp])
+    AlgebraicGeometry.IsClosedImmersion.lift P.subschemeι j (by simp [P, j, AlgebraicGeometry.Scheme.Hom.ker_comp])
   have he : e ≫ P.subschemeι = j := by
-    exact IsClosedImmersion.lift_fac P.subschemeι j (by simp [P, j, Scheme.Hom.ker_comp])
+    exact AlgebraicGeometry.IsClosedImmersion.lift_fac P.subschemeι j (by simp [P, j, AlgebraicGeometry.Scheme.Hom.ker_comp])
   have hker : j.ker = P := by
-    simp [j, P, Scheme.Hom.ker_comp]
-  have : IsIso e := IsClosedImmersion.isIso_of_ker_eq j P.subschemeι e he (by
-    rw [hker, Scheme.IdealSheafData.ker_subschemeι])
+    simp [j, P, AlgebraicGeometry.Scheme.Hom.ker_comp]
+  have : IsIso e := AlgebraicGeometry.IsClosedImmersion.isIso_of_ker_eq j P.subschemeι e he (by
+    rw [hker, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι])
   exact (asIso e).symm
 
-private theorem pushedSubschemeIso_hom_subschemeι {Y : Scheme.{u}}
+private theorem pushedSubschemeIso_hom_subschemeι {Y : AlgebraicGeometry.Scheme.{u}}
     (I : Y.IdealSheafData) (Q : I.subscheme.IdealSheafData) :
     (pushedSubschemeIso I Q).hom ≫ Q.subschemeι ≫ I.subschemeι =
       (Q.map I.subschemeι).subschemeι := by
   simp only [pushedSubschemeIso, Iso.symm_hom, asIso_inv]
   rw [IsIso.inv_comp_eq]
-  exact (IsClosedImmersion.lift_fac _ _ (by simp [Scheme.Hom.ker_comp])).symm
+  exact (AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ (by simp [AlgebraicGeometry.Scheme.Hom.ker_comp])).symm
 
-private theorem smooth_preimageIso {A B S : Scheme.{u}} (e : A ≅ B) (f : B ⟶ S)
-    (U : B.Opens) (hU : Smooth (U.ι ≫ f)) :
-    Smooth (((e.hom ⁻¹ᵁ U).ι ≫ e.hom) ≫ f) := by
+private theorem smooth_preimageIso {A B S : AlgebraicGeometry.Scheme.{u}} (e : A ≅ B) (f : B ⟶ S)
+    (U : B.Opens) (hU : AlgebraicGeometry.Smooth (U.ι ≫ f)) :
+    AlgebraicGeometry.Smooth (((e.hom ⁻¹ᵁ U).ι ≫ e.hom) ≫ f) := by
   let V := e.hom ⁻¹ᵁ U
   let eU := e.hom.preimageIso U
   have hfac : eU.hom ≫ U.ι = V.ι ≫ e.hom :=
-    Scheme.Hom.preimageIso_hom_ι e.hom U
-  have h' : Smooth (eU.hom ≫ (U.ι ≫ f)) := inferInstance
+    AlgebraicGeometry.Scheme.Hom.preimageIso_hom_ι e.hom U
+  have h' : AlgebraicGeometry.Smooth (eU.hom ≫ (U.ι ≫ f)) := inferInstance
   rw [← Category.assoc, hfac] at h'
   simpa only [Category.assoc] using h'
 
-private theorem smooth_pushedSubscheme {Y S : Scheme.{u}} (I : Y.IdealSheafData)
+private theorem smooth_pushedSubscheme {Y S : AlgebraicGeometry.Scheme.{u}} (I : Y.IdealSheafData)
     (Q : I.subscheme.IdealSheafData) (p : Y ⟶ S) (U : Q.subscheme.Opens)
-    (hU : Smooth (U.ι ≫ Q.subschemeι ≫ I.subschemeι ≫ p)) :
-    Smooth (((((pushedSubschemeIso I Q).hom ⁻¹ᵁ U).ι) ≫
+    (hU : AlgebraicGeometry.Smooth (U.ι ≫ Q.subschemeι ≫ I.subschemeι ≫ p)) :
+    AlgebraicGeometry.Smooth (((((pushedSubschemeIso I Q).hom ⁻¹ᵁ U).ι) ≫
       (Q.map I.subschemeι).subschemeι) ≫ p) := by
   let e := pushedSubschemeIso I Q
   let V := e.hom ⁻¹ᵁ U
   have h := smooth_preimageIso e (Q.subschemeι ≫ I.subschemeι ≫ p) U hU
-  have h' : Smooth (V.ι ≫ (e.hom ≫ Q.subschemeι ≫ I.subschemeι) ≫ p) := by
+  have h' : AlgebraicGeometry.Smooth (V.ι ≫ (e.hom ≫ Q.subschemeι ≫ I.subschemeι) ≫ p) := by
     simpa [Category.assoc] using h
   rw [pushedSubschemeIso_hom_subschemeι] at h'
   simpa only [Category.assoc] using h'
 
-private theorem support_map_subschemeι {Y : Scheme.{u}} (I : Y.IdealSheafData)
+private theorem support_map_subschemeι {Y : AlgebraicGeometry.Scheme.{u}} (I : Y.IdealSheafData)
     (Q : I.subscheme.IdealSheafData) :
     (Q.map I.subschemeι).support =
       ⟨I.subschemeι '' (Q.support : Set I.subscheme), by
         exact (I.subschemeι.isClosedEmbedding.isClosedMap _ Q.support.isClosed)⟩ := by
   apply TopologicalSpace.Closeds.ext
-  rw [Scheme.IdealSheafData.support_map]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.support_map]
   calc
     closure (I.subschemeι '' (Q.support : Set I.subscheme)) =
         I.subschemeι '' closure (Q.support : Set I.subscheme) :=
@@ -201,7 +203,7 @@ private theorem support_map_subschemeι {Y : Scheme.{u}} (I : Y.IdealSheafData)
     _ = I.subschemeι '' (Q.support : Set I.subscheme) := by
       rw [Q.support.isClosed.closure_eq]
 
-private theorem transportedOpen_compl_support {Y : Scheme.{u}} (I : Y.IdealSheafData)
+private theorem transportedOpen_compl_support {Y : AlgebraicGeometry.Scheme.{u}} (I : Y.IdealSheafData)
     (Q R : I.subscheme.IdealSheafData) (U : Q.subscheme.Opens)
     (hU : (U : Set Q.subscheme) = {x | Q.subschemeι x ∉ R.support}) :
     (((pushedSubschemeIso I Q).hom ⁻¹ᵁ U : (Q.map I.subschemeι).subscheme.Opens) :
@@ -221,28 +223,28 @@ private theorem transportedOpen_compl_support {Y : Scheme.{u}} (I : Y.IdealSheaf
     exact hx hz
   · exact fun hx hq => hx ⟨Q.subschemeι ((pushedSubschemeIso I Q).hom x), hq, hpoint⟩
 
-private theorem comap_vanishingIdeal_top_of_iso {A B : Scheme.{u}}
+private theorem comap_vanishingIdeal_top_of_iso {A B : AlgebraicGeometry.Scheme.{u}}
     (e : A ≅ B) :
-    (Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds A)).comap e.inv =
-      Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds B) := by
-  let I := Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds A)
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds A)).comap e.inv =
+      AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds B) := by
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds A)
   let f := e.inv
   have hsupport : (I.comap f).support = ⊤ := by
-    rw [Scheme.IdealSheafData.support_comap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     have hI : I.support = ⊤ := by simp [I]
     rw [hI]
     ext x
     simp
-  let pbiso : pullback f I.subschemeι ≅ I.subscheme := asIso (pullback.snd f I.subschemeι)
+  let pbiso : Limits.pullback f I.subschemeι ≅ I.subscheme := asIso (pullback.snd f I.subschemeι)
   let subiso : (I.comap f).subscheme ≅ I.subscheme := I.comapIso f ≪≫ pbiso
-  have hred : IsReduced (I.comap f).subscheme :=
-    ObjectProperty.prop_of_iso (P := fun X : Scheme => IsReduced X) subiso.symm
+  have hred : AlgebraicGeometry.IsReduced (I.comap f).subscheme :=
+    ObjectProperty.prop_of_iso (P := fun X : AlgebraicGeometry.Scheme => AlgebraicGeometry.IsReduced X) subiso.symm
       (Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (⊤ : Closeds A))
   exact Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme (I.comap f) ⊤ hsupport
 
 /-- The canonical map from the comapped subscheme to the original one commutes with the
 closed immersions. -/
-private theorem comapIso_hom_snd_comp_subschemeι {X Y : Scheme.{u}} (I : X.IdealSheafData)
+private theorem comapIso_hom_snd_comp_subschemeι {X Y : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (f : Y ⟶ X) :
     ((I.comapIso f).hom ≫ pullback.snd f I.subschemeι) ≫ I.subschemeι =
       (I.comap f).subschemeι ≫ f := by
@@ -250,45 +252,45 @@ private theorem comapIso_hom_snd_comp_subschemeι {X Y : Scheme.{u}} (I : X.Idea
 
 /-- Pulling back an open of the form "complement of the support of `S`" along a map commuting
 with `c` gives the complement of the support of `S.comap c`. -/
-private theorem preimage_eq_compl_support_comap {P Q X X' : Scheme.{u}} (a : P ⟶ X)
+private theorem preimage_eq_compl_support_comap {P Q X X' : AlgebraicGeometry.Scheme.{u}} (a : P ⟶ X)
     (b : Q ⟶ X') (c : X' ⟶ X) (β : Q ⟶ P) (hfac : β ≫ a = b ≫ c) (S : X.IdealSheafData)
     (U : P.Opens) (hU : (U : Set P) = {x | a x ∉ S.support}) :
     ((β ⁻¹ᵁ U : Q.Opens) : Set Q) = {x | b x ∉ (S.comap c).support} := by
   ext x
   have hpoint : a (β x) = c (b x) := congrArg (fun q : Q ⟶ X => q x) hfac
   change β x ∈ (U : Set P) ↔ _
-  rw [hU, Scheme.IdealSheafData.support_comap]
+  rw [hU, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
   change a (β x) ∉ S.support ↔ _
   rw [hpoint]
   rfl
 
-private theorem transportSmoothFiltrationIso {A B S : Scheme.{u}}
+private theorem transportSmoothFiltrationIso {A B S : AlgebraicGeometry.Scheme.{u}}
     (e : A ≅ B) (pA : A ⟶ S) (pB : B ⟶ S)
     (he : e.hom ≫ pB = pA)
     (t : ℕ) (Z : Fin (t + 1) → A.IdealSheafData)
-    (hstart : Z 0 = Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds A))
+    (hstart : Z 0 = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds A))
     (hend : Z (Fin.last t) = ⊤)
     (hmono : ∀ i : Fin t, Z i.castSucc ≤ Z i.succ)
     (hstrata : ∀ i : Fin t, ∃ U : (Z i.castSucc).subscheme.Opens,
       (U : Set (Z i.castSucc).subscheme) =
         {x | (Z i.castSucc).subschemeι x ∉ (Z i.succ).support} ∧
-      Smooth (U.ι ≫ (Z i.castSucc).subschemeι ≫ pA)) :
+      AlgebraicGeometry.Smooth (U.ι ≫ (Z i.castSucc).subschemeι ≫ pA)) :
     ∃ Z' : Fin (t + 1) → B.IdealSheafData,
-      Z' 0 = Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds B) ∧
+      Z' 0 = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds B) ∧
       Z' (Fin.last t) = ⊤ ∧
       (∀ i : Fin t, Z' i.castSucc ≤ Z' i.succ) ∧
       (∀ i : Fin t, ∃ U : (Z' i.castSucc).subscheme.Opens,
         (U : Set (Z' i.castSucc).subscheme) =
           {x | (Z' i.castSucc).subschemeι x ∉ (Z' i.succ).support} ∧
-        Smooth (U.ι ≫ (Z' i.castSucc).subschemeι ≫ pB)) := by
+        AlgebraicGeometry.Smooth (U.ι ≫ (Z' i.castSucc).subschemeι ≫ pB)) := by
   let Z' : Fin (t + 1) → B.IdealSheafData := fun i => (Z i).comap e.inv
   refine ⟨Z', ?_, ?_, ?_, ?_⟩
   · change (Z 0).comap e.inv = _
     rw [hstart]
     exact comap_vanishingIdeal_top_of_iso e
   · change (Z (Fin.last t)).comap e.inv = ⊤
-    rw [hend, Scheme.IdealSheafData.comap_top]
-  · exact fun i => Scheme.IdealSheafData.comap_mono e.inv (hmono i)
+    rw [hend, AlgebraicGeometry.Scheme.IdealSheafData.comap_top]
+  · exact fun i => AlgebraicGeometry.Scheme.IdealSheafData.comap_mono e.inv (hmono i)
   · intro i
     obtain ⟨U, hU, hsm⟩ := hstrata i
     let I := Z i.castSucc
@@ -307,36 +309,36 @@ private theorem transportSmoothFiltrationIso {A B S : Scheme.{u}}
     rw [heq] at hsm'
     simpa only [Category.assoc] using hsm'
 
-private noncomputable def subschemeBaseChangeIso {X S T : Scheme.{u}}
+private noncomputable def subschemeBaseChangeIso {X S T : AlgebraicGeometry.Scheme.{u}}
     (p : X ⟶ S) (I : X.IdealSheafData) (g : T ⟶ S) :
-    (I.comap (pullback.fst p g)).subscheme ≅ pullback (I.subschemeι ≫ p) g :=
+    (I.comap (pullback.fst p g)).subscheme ≅ Limits.pullback (I.subschemeι ≫ p) g :=
   I.comapIso (pullback.fst p g) ≪≫ pullbackSymmetry _ _ ≪≫
     pullbackRightPullbackFstIso p g I.subschemeι
 
-private theorem subschemeBaseChangeIso_hom_fst {X S T : Scheme.{u}}
+private theorem subschemeBaseChangeIso_hom_fst {X S T : AlgebraicGeometry.Scheme.{u}}
     (p : X ⟶ S) (I : X.IdealSheafData) (g : T ⟶ S) :
     (subschemeBaseChangeIso p I g).hom ≫ pullback.fst (I.subschemeι ≫ p) g =
       (I.comapIso (pullback.fst p g)).hom ≫ pullback.snd _ _ := by
   simp [subschemeBaseChangeIso, Category.assoc]
 
-private theorem subschemeBaseChangeIso_hom_snd {X S T : Scheme.{u}}
+private theorem subschemeBaseChangeIso_hom_snd {X S T : AlgebraicGeometry.Scheme.{u}}
     (p : X ⟶ S) (I : X.IdealSheafData) (g : T ⟶ S) :
     (subschemeBaseChangeIso p I g).hom ≫ pullback.snd (I.subschemeι ≫ p) g =
       (I.comap (pullback.fst p g)).subschemeι ≫ pullback.snd p g := by
   simp [subschemeBaseChangeIso, Category.assoc,
-    pullbackSymmetry_hom_comp_snd_assoc, Scheme.IdealSheafData.comapIso_hom_fst_assoc]
+    pullbackSymmetry_hom_comp_snd_assoc, AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst_assoc]
 
 private theorem smooth_open_comap {k₁ k₂ : Type u}
-    [Field k₁] [Field k₂] [Algebra k₁ k₂] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k₁)) (I : X.IdealSheafData)
-    (g : Spec (.of k₂) ⟶ Spec (.of k₁)) (U : I.subscheme.Opens)
-    (hU : Smooth (U.ι ≫ I.subschemeι ≫ p)) :
+    [Field k₁] [Field k₂] [Algebra k₁ k₂] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k₁)) (I : X.IdealSheafData)
+    (g : AlgebraicGeometry.Spec (.of k₂) ⟶ AlgebraicGeometry.Spec (.of k₁)) (U : I.subscheme.Opens)
+    (hU : AlgebraicGeometry.Smooth (U.ι ≫ I.subschemeι ≫ p)) :
     let β := (I.comapIso (pullback.fst p g)).hom ≫ pullback.snd _ _
-    Smooth ((β ⁻¹ᵁ U).ι ≫ (I.comap (pullback.fst p g)).subschemeι ≫
+    AlgebraicGeometry.Smooth ((β ⁻¹ᵁ U).ι ≫ (I.comap (pullback.fst p g)).subschemeι ≫
       pullback.snd p g) := by
   let e := subschemeBaseChangeIso p I g
   let V := pullback.fst (I.subschemeι ≫ p) g ⁻¹ᵁ U
-  have hV : Smooth (V.ι ≫ pullback.snd (I.subschemeι ≫ p) g) :=
+  have hV : AlgebraicGeometry.Smooth (V.ι ≫ pullback.snd (I.subschemeι ≫ p) g) :=
     smooth_open_baseChange_of_extension (I.subschemeι ≫ p) g U hU
   have h := smooth_preimageIso e (pullback.snd (I.subschemeι ≫ p) g) V hV
   rw [Category.assoc, subschemeBaseChangeIso_hom_snd] at h
@@ -347,33 +349,33 @@ private theorem smooth_open_comap {k₁ k₂ : Type u}
   rwa [he] at h
 
 /-- An ideal sheaf lies below the pushforward of any ideal sheaf on its own subscheme. -/
-private theorem le_map_subschemeι {Y : Scheme.{u}} (I : Y.IdealSheafData)
+private theorem le_map_subschemeι {Y : AlgebraicGeometry.Scheme.{u}} (I : Y.IdealSheafData)
     (R : I.subscheme.IdealSheafData) : I ≤ R.map I.subschemeι :=
   calc
     I = (⊥ : I.subscheme.IdealSheafData).map I.subschemeι := by simp
-    _ ≤ R.map I.subschemeι := Scheme.IdealSheafData.map_mono _ bot_le
+    _ ≤ R.map I.subschemeι := AlgebraicGeometry.Scheme.IdealSheafData.map_mono _ bot_le
 
-private theorem prependSmoothFiltration {k : Type u} [Field k] {Y : Scheme.{u}}
-    (p : Y ⟶ Spec (.of k)) (I J : Y.IdealSheafData) (hIJ : I ≤ J)
+private theorem prependSmoothFiltration {k : Type u} [Field k] {Y : AlgebraicGeometry.Scheme.{u}}
+    (p : Y ⟶ AlgebraicGeometry.Spec (.of k)) (I J : Y.IdealSheafData) (hIJ : I ≤ J)
     (U₀ : I.subscheme.Opens)
     (hU₀ : (U₀ : Set I.subscheme) = {x | I.subschemeι x ∉ J.support})
-    (hsm₀ : Smooth (U₀.ι ≫ I.subschemeι ≫ p))
+    (hsm₀ : AlgebraicGeometry.Smooth (U₀.ι ≫ I.subschemeι ≫ p))
     (t : ℕ) (Z' : Fin (t + 1) → J.subscheme.IdealSheafData)
-    (hstart : Z' 0 = Scheme.IdealSheafData.vanishingIdeal
+    (hstart : Z' 0 = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⊤ : Closeds J.subscheme))
     (hend : Z' (Fin.last t) = ⊤)
     (hmono : ∀ i : Fin t, Z' i.castSucc ≤ Z' i.succ)
     (hstrata : ∀ i : Fin t, ∃ U : (Z' i.castSucc).subscheme.Opens,
       (U : Set (Z' i.castSucc).subscheme) =
         {x | (Z' i.castSucc).subschemeι x ∉ (Z' i.succ).support} ∧
-      Smooth (U.ι ≫ (Z' i.castSucc).subschemeι ≫ J.subschemeι ≫ p)) :
+      AlgebraicGeometry.Smooth (U.ι ≫ (Z' i.castSucc).subschemeι ≫ J.subschemeι ≫ p)) :
     ∃ Z : Fin (t + 2) → Y.IdealSheafData,
       Z 0 = I ∧ Z (Fin.last (t + 1)) = ⊤ ∧
       (∀ i : Fin (t + 1), Z i.castSucc ≤ Z i.succ) ∧
       (∀ i : Fin (t + 1), ∃ U : (Z i.castSucc).subscheme.Opens,
         (U : Set (Z i.castSucc).subscheme) =
           {x | (Z i.castSucc).subschemeι x ∉ (Z i.succ).support} ∧
-        Smooth (U.ι ≫ (Z i.castSucc).subschemeι ≫ p)) := by
+        AlgebraicGeometry.Smooth (U.ι ≫ (Z i.castSucc).subschemeι ≫ p)) := by
   classical
   let Z : Fin (t + 2) → Y.IdealSheafData :=
     Fin.cases I (fun i => (Z' i).map J.subschemeι)
@@ -386,19 +388,19 @@ private theorem prependSmoothFiltration {k : Type u} [Field k] {Y : Scheme.{u}}
     refine Fin.cases ?_ (fun j => ?_) i
     · exact hIJ.trans (le_map_subschemeι J _)
     · change (Z' j.castSucc).map J.subschemeι ≤ (Z' j.succ).map J.subschemeι
-      exact Scheme.IdealSheafData.map_mono J.subschemeι (hmono j)
+      exact AlgebraicGeometry.Scheme.IdealSheafData.map_mono J.subschemeι (hmono j)
   · intro i
     refine Fin.cases ?_ (fun j => ?_) i
     · refine ⟨U₀, ?_, hsm₀⟩
       change (U₀ : Set I.subscheme) =
         {x | I.subschemeι x ∉ ((Z' 0).map J.subschemeι).support}
       rw [hstart]
-      have hs : ((Scheme.IdealSheafData.vanishingIdeal
+      have hs : ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (⊤ : Closeds J.subscheme)).map J.subschemeι).support = J.support := by
         ext x
-        simp only [support_map_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal,
+        simp only [support_map_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal,
           Closeds.coe_mk, Closeds.coe_top, Set.image_univ,
-          Scheme.IdealSheafData.range_subschemeι]
+          AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
       rwa [hs]
     · obtain ⟨U', hU', hsm'⟩ := hstrata j
       let V := (pushedSubschemeIso J (Z' j.castSucc)).hom ⁻¹ᵁ U'
@@ -470,25 +472,25 @@ theorem topologicalKrullDim_compl_lt_nat {X : Type u} [TopologicalSpace X]
   rw [hrlen] at hrlenNat
   omega
 
-private theorem topologicalKrullDim_subscheme_eq_support {X : Scheme.{u}}
+private theorem topologicalKrullDim_subscheme_eq_support {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) :
     topologicalKrullDim I.subscheme = topologicalKrullDim (I.support : Set X) := by
   have hrange : I.subschemeι '' (Set.univ : Set I.subscheme) = (I.support : Set X) := by
-    rw [Set.image_univ, Scheme.IdealSheafData.range_subschemeι]
+    rw [Set.image_univ, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
   let e : I.subscheme ≃ₜ (I.support : Set X) :=
     (Homeomorph.Set.univ I.subscheme).symm.trans
       (I.subschemeι.isClosedEmbedding.isEmbedding.homeomorphImage Set.univ) |>.trans
         (Homeomorph.setCongr hrange)
   exact IsHomeomorph.topologicalKrullDim_eq e e.isHomeomorph
 
-private theorem topologicalKrullDim_vanishingIdeal_compl_lt_nat {X : Scheme.{u}}
+private theorem topologicalKrullDim_vanishingIdeal_compl_lt_nat {X : AlgebraicGeometry.Scheme.{u}}
     [TopologicalSpace.NoetherianSpace X] {U : Set X}
     (hU : IsOpen U) (hdense : Dense U) {n : ℕ}
     (hdim : topologicalKrullDim X ≤ n) :
-    topologicalKrullDim (Scheme.IdealSheafData.vanishingIdeal (X := X)
+    topologicalKrullDim (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (X := X)
       (⟨Uᶜ, hU.isClosed_compl⟩ : Closeds X)).subscheme < n := by
   rw [topologicalKrullDim_subscheme_eq_support,
-    Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
   exact topologicalKrullDim_compl_lt_nat hU hdense hdim
 
 private theorem topologicalKrullDim_lt_nat_succ_le {X : Type u} [TopologicalSpace X]
@@ -522,7 +524,7 @@ private theorem topologicalKrullDim_lt_zero_iff_isEmpty {X : Type u}
     simp
 
 private theorem exists_nat_bound_topologicalKrullDim {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     ∃ n : ℕ, topologicalKrullDim X ≤ n := by
   obtain ⟨n, hn⟩ := exists_topologicalKrullDim_fiber_le f
   have hfiber : f ⁻¹' {default} = (Set.univ : Set X) := by
@@ -535,33 +537,33 @@ private theorem exists_nat_bound_topologicalKrullDim {k : Type u} [Field k]
   exact ⟨n, (IsHomeomorph.topologicalKrullDim_eq e e.isHomeomorph).trans_le (hn default)⟩
 
 private abbrev SmoothStratificationResult {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :=
     ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k')
       (_ : Module.Finite k k') (_ : IsPurelyInseparable k k'),
-      let g : Spec (.of k') ⟶ Spec (.of k) :=
-        Spec.map (CommRingCat.ofHom (algebraMap k k'))
-      let Y : Scheme.{u} := pullback f g
-      let p : Y ⟶ Spec (.of k') := pullback.snd f g
+      let g : AlgebraicGeometry.Spec (.of k') ⟶ AlgebraicGeometry.Spec (.of k) :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))
+      let Y : AlgebraicGeometry.Scheme.{u} := Limits.pullback f g
+      let p : Y ⟶ AlgebraicGeometry.Spec (.of k') := pullback.snd f g
       ∃ (t : ℕ) (Z : Fin (t + 1) → Y.IdealSheafData),
-        Z 0 = Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y) ∧
+        Z 0 = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y) ∧
         Z ⟨t, Nat.lt_succ_self t⟩ = ⊤ ∧
         (∀ i : Fin t, Z i.castSucc ≤ Z i.succ) ∧
         (∀ i : Fin t, ∃ U : (Z i.castSucc).subscheme.Opens,
           (U : Set (Z i.castSucc).subscheme) =
             {x | (Z i.castSucc).subschemeι x ∉ (Z i.succ).support} ∧
-          Smooth (U.ι ≫ (Z i.castSucc).subschemeι ≫ p))
+          AlgebraicGeometry.Smooth (U.ι ≫ (Z i.castSucc).subschemeι ≫ p))
 
 private theorem exists_smoothStratification_of_dim_le :
-    ∀ n : ℕ, ∀ (k : Type u) [Field k] {X : Scheme.{u}}
-      (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f],
+    ∀ n : ℕ, ∀ (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+      (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f],
       topologicalKrullDim X ≤ n → SmoothStratificationResult f := by
   intro n
   induction n using Nat.strong_induction_on with
   | ind n ih =>
     intro k _ X f _ _ hdim
-    let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-    let : IsNoetherian X := {}
+    let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+    let : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+    let : AlgebraicGeometry.IsNoetherian X := {}
     have hX : (irreducibleComponents X).Finite :=
       AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
     obtain ⟨k₁, hk₁, hAlg₁, hFinite₁, hPure₁, hgeom⟩ :=
@@ -570,27 +572,27 @@ private theorem exists_smoothStratification_of_dim_le :
     let : Algebra k k₁ := hAlg₁
     let : Module.Finite k k₁ := hFinite₁
     let : IsPurelyInseparable k k₁ := hPure₁
-    let g₁ : Spec (.of k₁) ⟶ Spec (.of k) :=
-      Spec.map (CommRingCat.ofHom (algebraMap k k₁))
-    let Y₁ : Scheme.{u} := pullback f g₁
-    let p₁ : Y₁ ⟶ Spec (.of k₁) := pullback.snd f g₁
+    let g₁ : AlgebraicGeometry.Spec (.of k₁) ⟶ AlgebraicGeometry.Spec (.of k) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k₁))
+    let Y₁ : AlgebraicGeometry.Scheme.{u} := Limits.pullback f g₁
+    let p₁ : Y₁ ⟶ AlgebraicGeometry.Spec (.of k₁) := pullback.snd f g₁
     let I₁ : Y₁.IdealSheafData :=
-      Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y₁)
-    have : LocallyOfFiniteType p₁ := by infer_instance
-    have : QuasiCompact p₁ := by infer_instance
-    have : IsLocallyNoetherian Y₁ := LocallyOfFiniteType.isLocallyNoetherian p₁
-    have : CompactSpace Y₁ := QuasiCompact.compactSpace_of_compactSpace p₁
-    have : IsNoetherian Y₁ := {}
-    have : IsReduced I₁.subscheme :=
+      AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y₁)
+    have : AlgebraicGeometry.LocallyOfFiniteType p₁ := by infer_instance
+    have : AlgebraicGeometry.QuasiCompact p₁ := by infer_instance
+    have : AlgebraicGeometry.IsLocallyNoetherian Y₁ := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p₁
+    have : CompactSpace Y₁ := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace p₁
+    have : AlgebraicGeometry.IsNoetherian Y₁ := {}
+    have : AlgebraicGeometry.IsReduced I₁.subscheme :=
       Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (⊤ : Closeds Y₁)
-    change GeometricallyReduced (I₁.subschemeι ≫ p₁) at hgeom
-    have : LocallyOfFiniteType (I₁.subschemeι ≫ p₁) := by infer_instance
-    have : QuasiCompact (I₁.subschemeι ≫ p₁) := by infer_instance
-    have : IsLocallyNoetherian I₁.subscheme :=
-      LocallyOfFiniteType.isLocallyNoetherian (I₁.subschemeι ≫ p₁)
+    change AlgebraicGeometry.GeometricallyReduced (I₁.subschemeι ≫ p₁) at hgeom
+    have : AlgebraicGeometry.LocallyOfFiniteType (I₁.subschemeι ≫ p₁) := by infer_instance
+    have : AlgebraicGeometry.QuasiCompact (I₁.subschemeι ≫ p₁) := by infer_instance
+    have : AlgebraicGeometry.IsLocallyNoetherian I₁.subscheme :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (I₁.subschemeι ≫ p₁)
     have : CompactSpace I₁.subscheme :=
-      QuasiCompact.compactSpace_of_compactSpace (I₁.subschemeι ≫ p₁)
-    have : IsNoetherian I₁.subscheme := {}
+      AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (I₁.subschemeι ≫ p₁)
+    have : AlgebraicGeometry.IsNoetherian I₁.subscheme := {}
     obtain ⟨U₁, hU₁dense, hU₁smooth⟩ :=
       (geometricallyReduced_iff_exists_dense_open_smooth
         (I₁.subschemeι ≫ p₁)).mp hgeom
@@ -603,7 +605,7 @@ private theorem exists_smoothStratification_of_dim_le :
         _ ≤ n := hdim
     have hdimI₁ : topologicalKrullDim I₁.subscheme ≤ n :=
       I₁.subschemeι.isClosedEmbedding.isInducing.topologicalKrullDim_le |>.trans hdimY₁
-    let R : I₁.subscheme.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal
+    let R : I₁.subscheme.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       ⟨U₁ᶜ, U₁.is_open'.isClosed_compl⟩
     have hdimR : topologicalKrullDim R.subscheme < n :=
       topologicalKrullDim_vanishingIdeal_compl_lt_nat U₁.isOpen hU₁dense hdimI₁
@@ -611,11 +613,11 @@ private theorem exists_smoothStratification_of_dim_le :
     let eRJ := pushedSubschemeIso I₁ R
     have hdimJ₁ : topologicalKrullDim J₁.subscheme < n := by
       have heq : topologicalKrullDim J₁.subscheme = topologicalKrullDim R.subscheme :=
-        IsHomeomorph.topologicalKrullDim_eq (Scheme.homeoOfIso eRJ)
-          (Scheme.homeoOfIso eRJ).isHomeomorph
+        IsHomeomorph.topologicalKrullDim_eq (AlgebraicGeometry.Scheme.homeoOfIso eRJ)
+          (AlgebraicGeometry.Scheme.homeoOfIso eRJ).isHomeomorph
       rw [heq]
       exact hdimR
-    let pJ : J₁.subscheme ⟶ Spec (.of k₁) := J₁.subschemeι ≫ p₁
+    let pJ : J₁.subscheme ⟶ AlgebraicGeometry.Spec (.of k₁) := J₁.subschemeι ≫ p₁
     cases n with
     | zero =>
       have hRempty : IsEmpty R.subscheme :=
@@ -626,13 +628,13 @@ private theorem exists_smoothStratification_of_dim_le :
         simp only [iff_true]
         by_contra hx
         have hxR : x ∈ (R.support : Set I₁.subscheme) := by
-          simpa [R, Scheme.IdealSheafData.coe_support_vanishingIdeal] using hx
-        rw [← Scheme.IdealSheafData.range_subschemeι] at hxR
+          simpa [R, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal] using hx
+        rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι] at hxR
         obtain ⟨y, _⟩ := hxR
         exact hRempty.false y
       let Z : Fin 2 → Y₁.IdealSheafData := Fin.cases I₁ (fun _ => ⊤)
       refine ⟨k₁, hk₁, hAlg₁, hFinite₁, hPure₁, 1, Z, ?_, ?_, ?_, ?_⟩
-      · change I₁ = Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y₁)
+      · change I₁ = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y₁)
         rfl
       · change ⊤ = ⊤
         rfl
@@ -646,7 +648,7 @@ private theorem exists_smoothStratification_of_dim_le :
           ext x
           change x ∈ (⊤ : I₁.subscheme.Opens) ↔
             x ∈ {x | I₁.subschemeι x ∉ (⊤ : Y₁.IdealSheafData).support}
-          simp only [Scheme.IdealSheafData.support_top]
+          simp only [AlgebraicGeometry.Scheme.IdealSheafData.support_top]
           change True ↔ ¬ False
           simp
         · exact hU₁smooth
@@ -663,10 +665,10 @@ private theorem exists_smoothStratification_of_dim_le :
       let : IsScalarTower k k₁ k₂ := IsScalarTower.of_algebraMap_eq' rfl
       let : Module.Finite k k₂ := Module.Finite.trans k₁ k₂
       let : IsPurelyInseparable k k₂ := IsPurelyInseparable.trans k k₁ k₂
-      let g₂ : Spec (.of k₂) ⟶ Spec (.of k₁) :=
-        Spec.map (CommRingCat.ofHom (algebraMap k₁ k₂))
-      let Y₂ := pullback p₁ g₂
-      let p₂ : Y₂ ⟶ Spec (.of k₂) := pullback.snd p₁ g₂
+      let g₂ : AlgebraicGeometry.Spec (.of k₂) ⟶ AlgebraicGeometry.Spec (.of k₁) :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k₁ k₂))
+      let Y₂ := Limits.pullback p₁ g₂
+      let p₂ : Y₂ ⟶ AlgebraicGeometry.Spec (.of k₂) := pullback.snd p₁ g₂
       let π : Y₂ ⟶ Y₁ := pullback.fst p₁ g₂
       let I₂ := I₁.comap π
       let J₂ := J₁.comap π
@@ -693,17 +695,17 @@ private theorem exists_smoothStratification_of_dim_le :
       have hU₂ : (U₂ : Set I₂.subscheme) =
           {x | I₂.subschemeι x ∉ J₂.support} :=
         preimage_eq_compl_support_comap _ _ _ _ hβ J₁ U₁ hU₁
-      have hsm₂ : Smooth (U₂.ι ≫ I₂.subschemeι ≫ p₂) :=
+      have hsm₂ : AlgebraicGeometry.Smooth (U₂.ι ≫ I₂.subschemeι ≫ p₂) :=
         smooth_open_comap p₁ I₁ g₂ U₁ hU₁smooth
       obtain ⟨Z₂, h₂start, h₂end, h₂mono, h₂strata⟩ :=
         prependSmoothFiltration p₂ I₂ J₂
-          (Scheme.IdealSheafData.comap_mono π hIJ) U₂ hU₂ hsm₂
+          (AlgebraicGeometry.Scheme.IdealSheafData.comap_mono π hIJ) U₂ hU₂ hsm₂
           t ZJ hJstart hJend hJmono hJstrata
-      have hI₂ : I₂ = Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y₂) :=
+      have hI₂ : I₂ = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y₂) :=
         comap_geometricallyReduced_eq_vanishingIdeal_top p₁ I₁ (by simp [I₁]) hgeom
-      let g : Spec (.of k₂) ⟶ Spec (.of k) :=
-        Spec.map (CommRingCat.ofHom (algebraMap k k₂))
-      let e : Y₂ ≅ pullback f g := iteratedBaseChangeIso f g₁ g₂ (g₂ ≫ g₁) rfl ≪≫
+      let g : AlgebraicGeometry.Spec (.of k₂) ⟶ AlgebraicGeometry.Spec (.of k) :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k₂))
+      let e : Y₂ ≅ Limits.pullback f g := iteratedBaseChangeIso f g₁ g₂ (g₂ ≫ g₁) rfl ≪≫
         pullback.congrHom rfl (specMap_algebraMap_comp k k₁ k₂)
       have he : e.hom ≫ pullback.snd f g = p₂ := by
         dsimp [e]
@@ -726,23 +728,24 @@ empty. -/
 inseparable extension of the field. -/
 @[stacks 0H3W, ega "IV 17.15.13"]
 theorem exists_finite_purelyInseparable_extension_smooth_stratification
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [QuasiCompact f] :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k')
       (_ : Module.Finite k k') (_ : IsPurelyInseparable k k'),
-      let g : Spec (.of k') ⟶ Spec (.of k) :=
-        Spec.map (CommRingCat.ofHom (algebraMap k k'))
-      let Y : Scheme.{u} := pullback f g
-      let p : Y ⟶ Spec (.of k') := pullback.snd f g
+      let g : AlgebraicGeometry.Spec (.of k') ⟶ AlgebraicGeometry.Spec (.of k) :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))
+      let Y : AlgebraicGeometry.Scheme.{u} := Limits.pullback f g
+      let p : Y ⟶ AlgebraicGeometry.Spec (.of k') := pullback.snd f g
       ∃ (t : ℕ) (Z : Fin (t + 1) → Y.IdealSheafData),
-        Z 0 = Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y) ∧
+        Z 0 = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y) ∧
         Z ⟨t, Nat.lt_succ_self t⟩ = ⊤ ∧
         (∀ i : Fin t, Z i.castSucc ≤ Z i.succ) ∧
         (∀ i : Fin t, ∃ U : (Z i.castSucc).subscheme.Opens,
           (U : Set (Z i.castSucc).subscheme) =
             {x | (Z i.castSucc).subschemeι x ∉ (Z i.succ).support} ∧
-          Smooth (U.ι ≫ (Z i.castSucc).subschemeι ≫ p)) := by
+          AlgebraicGeometry.Smooth (U.ι ≫ (Z i.castSucc).subschemeι ≫ p)) := by
   obtain ⟨n, hn⟩ := exists_nat_bound_topologicalKrullDim f
   exact exists_smoothStratification_of_dim_le n k f hn
 
 end AlgebraicGeometry
+end Stacks

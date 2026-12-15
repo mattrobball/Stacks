@@ -33,7 +33,8 @@ that module is imported with `import all`.
 
 public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -131,3 +132,4 @@ theorem flat_stalkMap_of_flat_pullbacks_spec_quotient_pow {X : Scheme.{u}}
   simp only [g, ker_ideal_top_spec_quotient, ← Ideal.map_pow, zero_add, pow_one]
 
 end AlgebraicGeometry
+end Stacks

@@ -83,13 +83,15 @@ automatically at the universe in which global presentations are taken, exactly a
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v r m t
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- Every value of `ModuleCat.uliftSelfHom` lies in any submodule containing the element it
 is built from: such a value is a multiple of that element.  Stating this over a bare
@@ -102,6 +104,7 @@ lemma uliftSelfHom_mem {A : RingCat.{r}} (M : ModuleCat.{max t r} A) (p : Submod
 end ModuleCat
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -122,7 +125,7 @@ noncomputable def Submodule.lift {M N : SheafOfModules.{m} R} (A : N.Submodule) 
 morphism. -/
 lemma Submodule.lift_ι {M N : SheafOfModules.{m} R} (A : N.Submodule) (φ : M ⟶ N)
     (hφ : ∀ (X : Cᵒᵖ) (x : M.val.obj X), φ.val.app X x ∈ A.obj X) :
-    A.lift φ hφ ≫ A.ι = φ := rfl
+    (lift A φ hφ) ≫ A.ι = φ := rfl
 
 /-- A submodule of a sheaf of modules whose inclusion admits a retraction contains every
 section. -/
@@ -139,21 +142,21 @@ sections of `N` over a terminal object `T`.  It is a sieve because restriction c
 span into that span. -/
 def globalSectionSieve {T : C} (hT : IsTerminal T) (N : SheafOfModules.{m} R) {X : Cᵒᵖ}
     (n : N.val.obj X) : Sieve X.unop where
-  arrows W g := N.val.restrictₛₗ g.op n ∈ N.globalSectionSpan hT W
+  arrows W g := N.val.restrictₛₗ g.op n ∈ (Stacks.SheafOfModules.globalSectionSpan (N := N) hT W)
   downward_closed := @fun W W' g hg a ↦ by
     have key : N.val.restrictₛₗ (a ≫ g).op n =
         N.val.restrictₛₗ a.op (N.val.restrictₛₗ g.op n) := by
       simp only [PresheafOfModules.restrictₛₗ_apply, op_comp]
       exact N.val.map_comp_apply _ _ n
     rw [key]
-    exact N.restrict_mem_globalSectionSpan hT a hg
+    exact (restrict_mem_globalSectionSpan (N := N) hT a hg)
 
 /-- Restricting a section pulls its sieve of global-section combinations back. -/
 lemma globalSectionSieve_pullback_iff {T : C} (hT : IsTerminal T) (N : SheafOfModules.{m} R)
     {X Y : Cᵒᵖ} (f : X ⟶ Y) (n : N.val.obj X) {W : C} (g : W ⟶ Y.unop) :
     (globalSectionSieve hT N (N.val.restrictₛₗ f n)).arrows g ↔
       ((globalSectionSieve hT N n).pullback f.unop).arrows g :=
-  Iff.of_eq (congrArg (· ∈ N.globalSectionSpan hT W) (N.val.map_comp_apply f g.op n).symm)
+  Iff.of_eq (congrArg (· ∈ (Stacks.SheafOfModules.globalSectionSpan (N := N) hT W)) (N.val.map_comp_apply f g.op n).symm)
 
 /-- **The sections which are locally combinations of global sections**, as a submodule of a
 sheaf of modules.  Membership is local by the transitivity axiom of the topology: a section
@@ -164,17 +167,17 @@ noncomputable def localGlobalSections {T : C} (hT : IsTerminal T) (N : SheafOfMo
     { carrier := {n | globalSectionSieve hT N n ∈ J X.unop}
       add_mem' := @fun n n' hn hn' ↦
         J.superset_covering (fun W g hg ↦ by
-          change N.val.restrictₛₗ g.op (n + n') ∈ N.globalSectionSpan hT W
+          change N.val.restrictₛₗ g.op (n + n') ∈ (Stacks.SheafOfModules.globalSectionSpan (N := N) hT W)
           rw [map_add]
           exact add_mem hg.1 hg.2) (J.intersection_covering hn hn')
       zero_mem' :=
         J.superset_covering (fun W g _ ↦ by
-          change N.val.restrictₛₗ g.op 0 ∈ N.globalSectionSpan hT W
+          change N.val.restrictₛₗ g.op 0 ∈ (Stacks.SheafOfModules.globalSectionSpan (N := N) hT W)
           rw [map_zero]
           exact zero_mem _) (J.top_mem _)
       smul_mem' := fun a n hn ↦
         J.superset_covering (fun W g hg ↦ by
-          change N.val.restrictₛₗ g.op (a • n) ∈ N.globalSectionSpan hT W
+          change N.val.restrictₛₗ g.op (a • n) ∈ (Stacks.SheafOfModules.globalSectionSpan (N := N) hT W)
           rw [map_smulₛₗ]
           exact Submodule.smul_mem _ _ hg) hn }
   map {X Y} f := fun n hn ↦
@@ -196,15 +199,15 @@ lemma mem_localGlobalSections_iff {T : C} (hT : IsTerminal T) (N : SheafOfModule
 combinations of global sections. -/
 lemma globalSectionSpan_le_localGlobalSections {T : C} (hT : IsTerminal T)
     (N : SheafOfModules.{m} R) (X : Cᵒᵖ) :
-    N.globalSectionSpan hT X.unop ≤ (localGlobalSections hT N).obj X := fun n hn ↦
+    (Stacks.SheafOfModules.globalSectionSpan (N := N) hT X.unop) ≤ (localGlobalSections hT N).obj X := fun n hn ↦
   (mem_localGlobalSections_iff hT N n).2
-    (J.superset_covering (fun _ g _ ↦ N.restrict_mem_globalSectionSpan hT g hn) (J.top_mem _))
+    (J.superset_covering (fun _ g _ ↦ (restrict_mem_globalSectionSpan (N := N) hT g hn)) (J.top_mem _))
 
 /-- Being locally spanned by global sections says exactly that every section lies in
 `SheafOfModules.localGlobalSections`. -/
 theorem isLocallySpannedBySections_iff_localGlobalSections {T : C} (hT : IsTerminal T)
     (N : SheafOfModules.{m} R) :
-    N.IsLocallySpannedBySections hT ↔
+    (Stacks.SheafOfModules.IsLocallySpannedBySections (N := N) hT) ↔
       ∀ (V : C) (n : N.val.obj (op V)), n ∈ (localGlobalSections hT N).obj (op V) := by
   refine ⟨fun h V n ↦ ?_, fun h V n ↦ ⟨globalSectionSieve hT N n, h V n, fun {_} _ hg ↦ hg⟩⟩
   obtain ⟨S, hS, hspan⟩ := h V n
@@ -216,15 +219,15 @@ locally spanned.**  This is the only way the main results of the file use the un
 property of a coproduct. -/
 theorem isLocallySpannedBySections_of_retraction {T : C} (hT : IsTerminal T)
     {N : SheafOfModules.{m} R} (k : N ⟶ (localGlobalSections hT N).toSheafOfModules)
-    (hk : k ≫ (localGlobalSections hT N).ι = 𝟙 N) : N.IsLocallySpannedBySections hT :=
+    (hk : k ≫ (localGlobalSections hT N).ι = 𝟙 N) : (Stacks.SheafOfModules.IsLocallySpannedBySections (N := N) hT) :=
   (isLocallySpannedBySections_iff_localGlobalSections hT N).2 fun V n ↦
-    (localGlobalSections hT N).mem_of_retraction k hk (op V) n
+    (Submodule.mem_of_retraction (localGlobalSections hT N) k hk (op V) n)
 
 /-- The inclusion of the locally spanned sections being an isomorphism makes every section
 locally spanned. -/
 theorem isLocallySpannedBySections_of_isIso_ι {T : C} (hT : IsTerminal T)
     (N : SheafOfModules.{m} R) [IsIso (localGlobalSections hT N).ι] :
-    N.IsLocallySpannedBySections hT :=
+    (Stacks.SheafOfModules.IsLocallySpannedBySections (N := N) hT) :=
   isLocallySpannedBySections_of_retraction hT (inv (localGlobalSections hT N).ι)
     (IsIso.inv_hom_id _)
 
@@ -233,19 +236,19 @@ a section over a terminal object is a multiple of the restriction of that sectio
 combination of global sections. -/
 lemma fromUliftUnit_val_app_mem_globalSectionSpan {T : C} (hT : IsTerminal T)
     {N : SheafOfModules.{max t r} R} (x : N.val.obj (op T)) (X : Cᵒᵖ)
-    (a : (uliftForPresentation.{u, v, r, r, t} (unit R)).val.obj X) :
-    (fromUliftUnit.{u, v, r, t} hT x).val.app X a ∈ N.globalSectionSpan hT X.unop := by
+    (a : (uliftForPresentation.{u, v, r, r, t} (_root_.SheafOfModules.unit R)).val.obj X) :
+    (fromUliftUnit.{u, v, r, t} hT x).val.app X a ∈ (Stacks.SheafOfModules.globalSectionSpan (N := N) hT X.unop) := by
   rw [fromUliftUnit_val_app]
-  exact ModuleCat.uliftSelfHom_mem.{r, t} (N.val.obj X) (N.globalSectionSpan hT X.unop)
-    (N.overTerminal_mem_globalSectionSpan hT X.unop x) a
+  exact ModuleCat.uliftSelfHom_mem.{r, t} (N.val.obj X) ((Stacks.SheafOfModules.globalSectionSpan (N := N) hT X.unop))
+    ((overTerminal_mem_globalSectionSpan (N := N) hT X.unop x)) a
 
 /-- Every value of a morphism out of the universe lift of the structure sheaf is a combination
 of global sections: such a morphism is a `SheafOfModules.fromUliftUnit`. -/
 lemma val_app_mem_globalSectionSpan {T : C} (hT : IsTerminal T)
     {N : SheafOfModules.{max t r} R}
-    (φ : uliftForPresentation.{u, v, r, r, t} (unit R) ⟶ N) (X : Cᵒᵖ)
-    (a : (uliftForPresentation.{u, v, r, r, t} (unit R)).val.obj X) :
-    φ.val.app X a ∈ N.globalSectionSpan hT X.unop := by
+    (φ : uliftForPresentation.{u, v, r, r, t} (_root_.SheafOfModules.unit R) ⟶ N) (X : Cᵒᵖ)
+    (a : (uliftForPresentation.{u, v, r, r, t} (_root_.SheafOfModules.unit R)).val.obj X) :
+    φ.val.app X a ∈ (Stacks.SheafOfModules.globalSectionSpan (N := N) hT X.unop) := by
   have h := fromUliftUnit_val_app_mem_globalSectionSpan.{u, v, r, t} hT
     (φ.val.app (op T) (uliftUnitGen.{u, v, r, t} R (op T))) X a
   rwa [fromUliftUnit_val_app_uliftUnitGen.{u, v, r, t} hT φ] at h
@@ -254,8 +257,8 @@ lemma val_app_mem_globalSectionSpan {T : C} (hT : IsTerminal T)
 locally spanned sections of its target. -/
 lemma val_app_mem_localGlobalSections {T : C} (hT : IsTerminal T)
     {N : SheafOfModules.{max t r} R}
-    (φ : uliftForPresentation.{u, v, r, r, t} (unit R) ⟶ N) (X : Cᵒᵖ)
-    (a : (uliftForPresentation.{u, v, r, r, t} (unit R)).val.obj X) :
+    (φ : uliftForPresentation.{u, v, r, r, t} (_root_.SheafOfModules.unit R) ⟶ N) (X : Cᵒᵖ)
+    (a : (uliftForPresentation.{u, v, r, r, t} (_root_.SheafOfModules.unit R)).val.obj X) :
     φ.val.app X a ∈ (localGlobalSections hT N).obj X :=
   globalSectionSpan_le_localGlobalSections hT N X
     (val_app_mem_globalSectionSpan.{u, v, r, t} hT φ X a)
@@ -264,12 +267,12 @@ lemma val_app_mem_localGlobalSections {T : C} (hT : IsTerminal T)
 through the locally spanned sections of its target. -/
 private theorem exists_factor_localGlobalSections {T : C} (hT : IsTerminal T)
     {I : Type (max t r)} {N P : SheafOfModules.{max t r} R}
-    {ι : ∀ _ : I, uliftForPresentation.{u, v, r, r, t} (unit R) ⟶ P}
+    {ι : ∀ _ : I, uliftForPresentation.{u, v, r, r, t} (_root_.SheafOfModules.unit R) ⟶ P}
     (hP : IsColimit (Cofan.mk P ι)) (b : P ⟶ N) :
     ∃ d : P ⟶ (localGlobalSections hT N).toSheafOfModules,
       d ≫ (localGlobalSections hT N).ι = b := by
-  refine ⟨Cofan.IsColimit.desc hP fun i ↦ (localGlobalSections hT N).lift (ι i ≫ b)
-    (val_app_mem_localGlobalSections.{u, v, r, t} hT (ι i ≫ b)),
+  refine ⟨Cofan.IsColimit.desc hP fun i ↦ (Submodule.lift (localGlobalSections hT N) (ι i ≫ b)
+    (val_app_mem_localGlobalSections.{u, v, r, t} hT (ι i ≫ b))),
     Cofan.IsColimit.hom_ext hP _ _ fun i ↦ ?_⟩
   rw [← Category.assoc, Cofan.IsColimit.fac hP _ i, Submodule.lift_ι]
   rfl
@@ -282,8 +285,8 @@ coproduct is a combination of the tautological generators only after restriction
 covering sieve, and that is what the conclusion asserts. -/
 theorem isLocallySpannedBySections_of_isColimit_cofan {T : C} (hT : IsTerminal T)
     {I : Type (max t r)} {N : SheafOfModules.{max t r} R}
-    {ι : ∀ _ : I, uliftForPresentation.{u, v, r, r, t} (unit R) ⟶ N}
-    (hN : IsColimit (Cofan.mk N ι)) : N.IsLocallySpannedBySections hT := by
+    {ι : ∀ _ : I, uliftForPresentation.{u, v, r, r, t} (_root_.SheafOfModules.unit R) ⟶ N}
+    (hN : IsColimit (Cofan.mk N ι)) : (Stacks.SheafOfModules.IsLocallySpannedBySections (N := N) hT) := by
   obtain ⟨k, hk⟩ := exists_factor_localGlobalSections.{u, v, r, t} hT hN (𝟙 N)
   exact isLocallySpannedBySections_of_retraction hT k hk
 
@@ -295,8 +298,8 @@ epimorphism; being also a monomorphism, it is an isomorphism. -/
 theorem isLocallySpannedBySections_of_isGeneratedBy {T : C} (hT : IsTerminal T)
     [HasSheafify J AddCommGrpCat.{max t r}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{max t r}] {N : SheafOfModules.{max t r} R}
-    (h : IsGeneratedBy (uliftForPresentation.{u, v, r, r, t} (unit R)) N) :
-    N.IsLocallySpannedBySections hT := by
+    (h : IsGeneratedBy (uliftForPresentation.{u, v, r, r, t} (_root_.SheafOfModules.unit R)) N) :
+    (Stacks.SheafOfModules.IsLocallySpannedBySections (N := N) hT) := by
   obtain ⟨I, P, ι, ⟨hP⟩, b, hb⟩ := h
   obtain ⟨d, hd⟩ := exists_factor_localGlobalSections.{u, v, r, t} hT hP b
   have : Epi (d ≫ (localGlobalSections hT N).ι) := hd ▸ hb
@@ -310,9 +313,9 @@ two implications are `SheafOfModules.isGeneratedBy_of_isLocallySpannedBySections
 theorem isGeneratedBy_iff_isLocallySpannedBySections {T : C} (hT : IsTerminal T)
     [HasSheafify J AddCommGrpCat.{max t r}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{max t r}] {N : SheafOfModules.{max t r} R}
-    [HasCoproduct fun _ : N.val.obj (op T) => uliftForPresentation.{u, v, r, r, t} (unit R)] :
-    IsGeneratedBy (uliftForPresentation.{u, v, r, r, t} (unit R)) N ↔
-      N.IsLocallySpannedBySections hT :=
+    [HasCoproduct fun _ : N.val.obj (op T) => uliftForPresentation.{u, v, r, r, t} (_root_.SheafOfModules.unit R)] :
+    IsGeneratedBy (uliftForPresentation.{u, v, r, r, t} (_root_.SheafOfModules.unit R)) N ↔
+      (Stacks.SheafOfModules.IsLocallySpannedBySections (N := N) hT) :=
   ⟨isLocallySpannedBySections_of_isGeneratedBy.{u, v, r, t} hT,
     isGeneratedBy_of_isLocallySpannedBySections.{u, v, r, t} hT⟩
 
@@ -323,12 +326,12 @@ object. -/
 lemma down_mem_globalSectionSpan_of_mem_uliftForPresentation {T : C} (hT : IsTerminal T)
     (M : SheafOfModules.{m} R) (W : C)
     {x : (uliftForPresentation.{u, v, r, m, max u v r} M).val.obj (op W)}
-    (hx : x ∈ (uliftForPresentation.{u, v, r, m, max u v r} M).globalSectionSpan hT W) :
-    x.down ∈ M.globalSectionSpan hT W := by
+    (hx : x ∈ (Stacks.SheafOfModules.globalSectionSpan (N := (uliftForPresentation.{u, v, r, m, max u v r} M)) hT W)) :
+    x.down ∈ (Stacks.SheafOfModules.globalSectionSpan (N := M) hT W) := by
   induction hx using Submodule.span_induction with
   | mem y hy =>
     obtain ⟨z, rfl⟩ := hy
-    exact M.overTerminal_mem_globalSectionSpan hT W z.down
+    exact (overTerminal_mem_globalSectionSpan (N := M) hT W z.down)
   | zero => exact zero_mem _
   | add y y' _ _ hy hy' => exact add_mem hy hy'
   | smul a y _ hy => exact Submodule.smul_mem _ a hy
@@ -337,8 +340,8 @@ lemma down_mem_globalSectionSpan_of_mem_uliftForPresentation {T : C} (hT : IsTer
 so is the sheaf of modules itself. -/
 theorem isLocallySpannedBySections_of_uliftForPresentation {T : C} (hT : IsTerminal T)
     {M : SheafOfModules.{m} R}
-    (h : (uliftForPresentation.{u, v, r, m, max u v r} M).IsLocallySpannedBySections hT) :
-    M.IsLocallySpannedBySections hT := by
+    (h : (Stacks.SheafOfModules.IsLocallySpannedBySections (N := (uliftForPresentation.{u, v, r, m, max u v r} M)) hT)) :
+    (Stacks.SheafOfModules.IsLocallySpannedBySections (N := M) hT) := by
   intro V n
   obtain ⟨S, hS, hspan⟩ := h V (ULift.up n)
   exact ⟨S, hS, fun {W} g hg ↦
@@ -348,12 +351,12 @@ theorem isLocallySpannedBySections_of_uliftForPresentation {T : C} (hT : IsTermi
 structure sheaf is local spanning by global sections, with no sheafification hypotheses. -/
 private theorem isGeneratedBy_iff_isLocallySpannedBySections_of_max {T : C} (hT : IsTerminal T)
     {N : SheafOfModules.{max u v r m} R} :
-    IsGeneratedBy (uliftForPresentation.{u, v, r, r, max u v m} (unit R)) N ↔
-      N.IsLocallySpannedBySections hT := by
+    IsGeneratedBy (uliftForPresentation.{u, v, r, r, max u v m} (_root_.SheafOfModules.unit R)) N ↔
+      (Stacks.SheafOfModules.IsLocallySpannedBySections (N := N) hT) := by
   have : HasSheafify J AddCommGrpCat.{max u v r m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, u} J
   have : J.WEqualsLocallyBijective AddCommGrpCat.{max u v r m} :=
-    _root_.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r m,
+    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r m,
       u, v} J
   exact ⟨isLocallySpannedBySections_of_isGeneratedBy.{u, v, r, max u v m} hT,
     isGeneratedBy_of_isLocallySpannedBySections.{u, v, r, max u v m} hT⟩
@@ -363,15 +366,15 @@ with `SheafOfModules.isGeneratedByUnit_of_isLocallySpannedBySections` this makes
 `SheafOfModules.IsGeneratedByUnit` and `SheafOfModules.IsLocallySpannedBySections`
 equivalent. -/
 theorem isLocallySpannedBySections_of_isGeneratedByUnit {T : C} (hT : IsTerminal T)
-    {M : SheafOfModules.{m} R} (h : M.IsGeneratedByUnit) :
-    M.IsLocallySpannedBySections hT := by
+    {M : SheafOfModules.{m} R} (h : (IsGeneratedByUnit M)) :
+    (Stacks.SheafOfModules.IsLocallySpannedBySections (N := M) hT) := by
   exact isLocallySpannedBySections_of_uliftForPresentation hT
     ((isGeneratedBy_iff_isLocallySpannedBySections_of_max.{u, v, r, m} hT).1 h)
 
 /-- **The generators half of a global presentation is the span condition.** -/
 theorem isGeneratedByUnit_iff_isLocallySpannedBySections {T : C} (hT : IsTerminal T)
     (M : SheafOfModules.{m} R) :
-    M.IsGeneratedByUnit ↔ M.IsLocallySpannedBySections hT :=
+    (IsGeneratedByUnit M) ↔ (Stacks.SheafOfModules.IsLocallySpannedBySections (N := M) hT) :=
   ⟨isLocallySpannedBySections_of_isGeneratedByUnit hT,
     isGeneratedByUnit_of_isLocallySpannedBySections hT⟩
 
@@ -380,8 +383,8 @@ condition.**  Each kernel of a covering of the universe lift by a coproduct of c
 structure sheaf is generated by copies of the structure sheaf, hence locally spanned by its
 global sections. -/
 theorem hasLocallySpannedRelations_of_hasGeneratedRelations {T : C} (hT : IsTerminal T)
-    (M : SheafOfModules.{m} R) (h : M.HasGeneratedRelations) :
-    M.HasLocallySpannedRelations hT := by
+    (M : SheafOfModules.{m} R) (h : (HasGeneratedRelations M)) :
+    (HasLocallySpannedRelations (M := M) hT) := by
   intro I P ι hP b hb Z k hk hZ
   exact (isGeneratedBy_iff_isLocallySpannedBySections_of_max.{u, v, r, m} hT).1
     (h I P ι hP b hb Z k hk hZ)
@@ -390,7 +393,7 @@ theorem hasLocallySpannedRelations_of_hasGeneratedRelations {T : C} (hT : IsTerm
 condition.** -/
 theorem hasGeneratedRelations_iff_hasLocallySpannedRelations {T : C} (hT : IsTerminal T)
     (M : SheafOfModules.{m} R) :
-    M.HasGeneratedRelations ↔ M.HasLocallySpannedRelations hT := by
+    (HasGeneratedRelations M) ↔ (HasLocallySpannedRelations (M := M) hT) := by
   refine ⟨hasLocallySpannedRelations_of_hasGeneratedRelations hT M, fun h ↦ ?_⟩
   intro I P ι hP b hb Z k hk hZ
   exact (isGeneratedBy_iff_isLocallySpannedBySections_of_max.{u, v, r, m} hT).2
@@ -398,10 +401,11 @@ theorem hasGeneratedRelations_iff_hasLocallySpannedRelations {T : C} (hT : IsTer
 
 /-- A globally presented sheaf of modules is locally spanned by its global sections. -/
 theorem HasGlobalPresentation.isLocallySpannedBySections {T : C} (hT : IsTerminal T)
-    {M : SheafOfModules.{m} R} (h : M.HasGlobalPresentation) :
-    M.IsLocallySpannedBySections hT :=
+    {M : SheafOfModules.{m} R} (h : (HasGlobalPresentation M)) :
+    (Stacks.SheafOfModules.IsLocallySpannedBySections (N := M) hT) :=
   isLocallySpannedBySections_of_isGeneratedByUnit hT h.isGeneratedByUnit
 
 end SheafOfModules
 
 end
+end Stacks

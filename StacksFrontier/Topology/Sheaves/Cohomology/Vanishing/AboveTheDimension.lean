@@ -588,9 +588,9 @@ theorem exists_isCompact_sup_eq_top_inf_le
   let B : Set X := (U : Set X) \ V
   have hEc : IsCompact E := U.isOpen.isClosed_compl.isCompact
   have hBc : @IsCompact X (constructibleTopology X) B :=
-    (IsConstructible.isClosed_constructibleTopology
+    (IsClosed.isCompact_constructibleTopology (IsConstructible.isClosed_constructibleTopology
       ((hU.isConstructible U.isOpen).sdiff
-        (hV.isConstructible V.isOpen))).isCompact_constructibleTopology
+        (hV.isConstructible V.isOpen))))
   have hsep (y : B) : ∃ A : Opens X, IsCompact (A : Set X) ∧ E ⊆ A ∧ y.val ∉ A := by
     have hEZ : E ⊆ (closure ({y.val} : Set X))ᶜ := by
       intro e he hye

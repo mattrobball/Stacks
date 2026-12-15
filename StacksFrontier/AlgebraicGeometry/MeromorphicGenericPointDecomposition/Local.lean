@@ -62,7 +62,8 @@ associated prime, hence a generic point, hence a minimal prime.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v w
 
@@ -147,6 +148,7 @@ theorem isUnit_of_mem_nonZeroDivisors_of_subsingleton_primeSpectrum
   exact one_ne_zero ((mem_nonZeroDivisors_iff_right.mp h0) 1 (by simp))
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A generic point of an irreducible component has no proper generalization. -/
 private lemma eq_of_specializes_genericPoint {T : Type*} [TopologicalSpace T] [T0Space T]
@@ -158,23 +160,23 @@ private lemma eq_of_specializes_genericPoint {T : Type*} [TopologicalSpace T] [T
 
 /-- The spectrum of the local ring at a generic point of an irreducible component maps onto
 that point alone. -/
-lemma range_fromSpecStalk_eq_singleton_of_mem_genericPoints {X : Scheme.{u}} {x : X}
+lemma range_fromSpecStalk_eq_singleton_of_mem_genericPoints {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     (hx : x ∈ genericPoints X) : Set.range (X.fromSpecStalk x) = {x} := by
-  rw [Scheme.range_fromSpecStalk]
+  rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]
   ext z
   simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]
   exact ⟨fun hz ↦ eq_of_specializes_genericPoint hx hz, fun h ↦ h ▸ specializes_rfl⟩
 
 /-- Every point of the spectrum of the local ring at a generic point is sent to that point. -/
-lemma fromSpecStalk_base_eq {X : Scheme.{u}} {x : X} (hx : x ∈ genericPoints X)
-    (p : Spec (X.presheaf.stalk x)) : (X.fromSpecStalk x) p = x := by
+lemma fromSpecStalk_base_eq {X : AlgebraicGeometry.Scheme.{u}} {x : X} (hx : x ∈ genericPoints X)
+    (p : AlgebraicGeometry.Spec (X.presheaf.stalk x)) : (X.fromSpecStalk x) p = x := by
   have h : (X.fromSpecStalk x) p ∈ Set.range (X.fromSpecStalk x) := ⟨p, rfl⟩
   rw [range_fromSpecStalk_eq_singleton_of_mem_genericPoints hx] at h
   exact h
 
 /-- The preimage of an open containing a generic point, under the canonical morphism from the
 spectrum of the local ring there, is everything. -/
-lemma fromSpecStalk_preimage_eq_top {X : Scheme.{u}} {x : X} (hx : x ∈ genericPoints X)
+lemma fromSpecStalk_preimage_eq_top {X : AlgebraicGeometry.Scheme.{u}} {x : X} (hx : x ∈ genericPoints X)
     {U : X.Opens} (hxU : x ∈ U) : X.fromSpecStalk x ⁻¹ᵁ U = ⊤ := by
   apply Opens.ext
   refine Set.eq_univ_of_forall fun p ↦ ?_
@@ -184,7 +186,7 @@ lemma fromSpecStalk_preimage_eq_top {X : Scheme.{u}} {x : X} (hx : x ∈ generic
 
 /-- The preimage of an open not containing a generic point, under the canonical morphism from
 the spectrum of the local ring there, is empty. -/
-lemma fromSpecStalk_preimage_eq_bot {X : Scheme.{u}} {x : X} (hx : x ∈ genericPoints X)
+lemma fromSpecStalk_preimage_eq_bot {X : AlgebraicGeometry.Scheme.{u}} {x : X} (hx : x ∈ genericPoints X)
     {U : X.Opens} (hxU : x ∉ U) : X.fromSpecStalk x ⁻¹ᵁ U = ⊥ := by
   apply Opens.ext
   refine Set.eq_empty_of_forall_notMem fun p hp ↦ ?_
@@ -192,7 +194,7 @@ lemma fromSpecStalk_preimage_eq_bot {X : Scheme.{u}} {x : X} (hx : x ∈ generic
 
 /-- The spectrum of the local ring at a generic point of an irreducible component is a single
 point, so that local ring has a unique prime ideal. -/
-instance subsingleton_primeSpectrum_stalk_of_mem_genericPoints {X : Scheme.{u}}
+instance subsingleton_primeSpectrum_stalk_of_mem_genericPoints {X : AlgebraicGeometry.Scheme.{u}}
     (η : genericPoints X) : Subsingleton (PrimeSpectrum (X.presheaf.stalk η.val)) := by
   constructor
   intro p q
@@ -201,7 +203,7 @@ instance subsingleton_primeSpectrum_stalk_of_mem_genericPoints {X : Scheme.{u}}
 
 /-- A nonzerodivisor in the local ring at a generic point of an irreducible component is a
 unit: that local ring has dimension zero. -/
-lemma isUnit_of_mem_nonZeroDivisors_stalk_of_mem_genericPoints {X : Scheme.{u}} {x : X}
+lemma isUnit_of_mem_nonZeroDivisors_stalk_of_mem_genericPoints {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     (hx : x ∈ genericPoints X) {a : X.presheaf.stalk x}
     (ha : a ∈ nonZeroDivisors (X.presheaf.stalk x)) : IsUnit a :=
   have := subsingleton_primeSpectrum_stalk_of_mem_genericPoints (X := X) ⟨x, hx⟩
@@ -211,8 +213,8 @@ lemma isUnit_of_mem_nonZeroDivisors_stalk_of_mem_genericPoints {X : Scheme.{u}} 
 then on an affine open every zerodivisor lies in a minimal prime of the ring of sections. -/
 @[ega "IV 20.1.3.1" "special case"]
 lemma exists_minimalPrimes_mem_of_notMem_nonZeroDivisors
-    {X : Scheme.{u}} (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
-    {U : X.Opens} (hU : IsAffineOpen U) {x : Γ(X, U)} (hx : x ∉ nonZeroDivisors Γ(X, U)) :
+    {X : AlgebraicGeometry.Scheme.{u}} (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {x : Γ(X, U)} (hx : x ∉ nonZeroDivisors Γ(X, U)) :
     ∃ p ∈ minimalPrimes Γ(X, U), x ∈ p := by
   rw [mem_nonZeroDivisors_iff_left] at hx
   push Not at hx
@@ -243,7 +245,7 @@ lemma exists_minimalPrimes_mem_of_notMem_nonZeroDivisors
 
 /-- Only finitely many generic points of `X` lie in an affine open, when every quasi-compact
 open of `X` has finitely many irreducible components. -/
-lemma finite_genericPoints_mem_of_isCompact (X : Scheme.{u}) (U : X.Opens)
+lemma finite_genericPoints_mem_of_isCompact (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens)
     (hUc : IsCompact (U : Set X))
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) :
     Finite {η : genericPoints X // η.val ∈ U} :=
@@ -255,10 +257,10 @@ lemma finite_genericPoints_mem_of_isCompact (X : Scheme.{u}) (U : X.Opens)
 points are generic points of irreducible components and whose quasi-compact opens have finitely
 many irreducible components, the product of the local rings at the generic points lying in that
 open is the total ring of fractions of the ring of sections. -/
-lemma isLocalization_pi_stalk_genericPoints {X : Scheme.{u}}
+lemma isLocalization_pi_stalk_genericPoints {X : AlgebraicGeometry.Scheme.{u}}
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    {U : X.Opens} (hU : IsAffineOpen U) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     letI : ∀ η : {η : genericPoints X // η.val ∈ U},
         Algebra Γ(X, U) (X.presheaf.stalk η.val.val) := fun η =>
       X.presheaf.algebra_section_stalk ⟨η.val.val, η.property⟩
@@ -292,3 +294,4 @@ lemma isLocalization_pi_stalk_genericPoints {X : Scheme.{u}}
     q hmem hinj hsurj _
 
 end AlgebraicGeometry
+end Stacks

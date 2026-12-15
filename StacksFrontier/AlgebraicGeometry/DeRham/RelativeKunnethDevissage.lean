@@ -69,7 +69,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRhamDirectImage
 open Stacks.DerivedTensor.RingedSite
-open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.SheafOfModules.Tensor.Reduction
 
@@ -99,7 +99,7 @@ instance boxProductRelativeCurried_additive : (boxProductRelativeCurried a b).Ad
     exact rfl
 
 /-- The box product read over `f^{-1}𝒪_S` is additive in the second operator. -/
-instance boxProductRelativeCurried_obj_additive (F : FiniteOrderDifferentialOperatorCategory a) :
+instance boxProductRelativeCurried_obj_additive (F : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) :
     ((boxProductRelativeCurried a b).obj F).Additive where
   map_add {G G'} {f g} := by
     refine ((boxProductRelative_map a b (𝟙 F) (f + g)).trans ?_).trans
@@ -110,50 +110,50 @@ instance boxProductRelativeCurried_obj_additive (F : FiniteOrderDifferentialOper
 
 /-- The category of finite-order differential operators relative to `c` has binary biproducts. -/
 local instance hasBinaryBiproducts_finiteOrder {Z T : Scheme.{u}} (c : Z ⟶ T) :
-    HasBinaryBiproducts (FiniteOrderDifferentialOperatorCategory c) :=
+    HasBinaryBiproducts (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory c) :=
   hasBinaryBiproducts_of_finite_biproducts _
 
 /-- The category of modules over a ringed space has binary biproducts. -/
 local instance hasBinaryBiproducts_modules (Z : RingedSpace.{u, u}) :
-    HasBinaryBiproducts (_root_.Modules Z) :=
+    HasBinaryBiproducts (Modules Z) :=
   inferInstanceAs (HasBinaryBiproducts (SheafOfModules.{u} (structureSheafRing Z)))
 
 /-- Two complexes of finite-order differential operators on `X/S` and on `Y/S` have a total
 complex of their box product over `f^{-1}𝒪_S`. -/
 local instance hasMapBifunctor_boxProductRelativeCurried
-    (K₁ : HomologicalComplex (FiniteOrderDifferentialOperatorCategory a) (ComplexShape.up ℤ))
-    (K₂ : HomologicalComplex (FiniteOrderDifferentialOperatorCategory b) (ComplexShape.up ℤ)) :
+    (K₁ : HomologicalComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) (ComplexShape.up ℤ))
+    (K₂ : HomologicalComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) (ComplexShape.up ℤ)) :
     K₁.HasMapBifunctor K₂ (boxProductRelativeCurried a b) (ComplexShape.up ℤ) :=
   inferInstance
 
 /-- The total complex of the box product with a fixed second complex commutes with shifts. -/
 local instance commShift_bifunctorPhiR
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) :
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) :
     (bifunctorPhiR (boxProductRelativeCurried a b) L).CommShift ℤ :=
   bifunctorXiR (boxProductRelativeCurried a b) L
 
 /-- The total complex of the box product with a fixed second complex is a triangulated functor. -/
 local instance isTriangulated_bifunctorPhiR
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) :
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) :
     (bifunctorPhiR (boxProductRelativeCurried a b) L).IsTriangulated :=
   bifunctorPhiR_isTriangulated (boxProductRelativeCurried a b) L
 
 /-- The total complex of the box product with a fixed first complex commutes with shifts. -/
 local instance commShift_bifunctorPhi
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ) :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ) :
     (bifunctorPhi (boxProductRelativeCurried a b) K).CommShift ℤ :=
   bifunctorXi (boxProductRelativeCurried a b) K
 
 /-- The total complex of the box product with a fixed first complex is a triangulated functor. -/
 local instance isTriangulated_bifunctorPhi
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ) :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ) :
     (bifunctorPhi (boxProductRelativeCurried a b) K).IsTriangulated :=
   bifunctorPhi_isTriangulated (boxProductRelativeCurried a b) K
 
 /-- The shift functors of the homotopy category of modules over a ringed space, formed at the
 preadditive structure underlying its abelian structure, are additive. -/
 local instance homotopyCategory_modules_shiftFunctor_additive (Z : RingedSpace.{u, u}) (n : ℤ) :
-    (shiftFunctor (@HomotopyCategory _ (_root_.Modules Z) _ Abelian.toPreadditive
+    (shiftFunctor (@HomotopyCategory _ (Modules Z) _ Abelian.toPreadditive
       (ComplexShape.up ℤ)) n).Additive :=
   inferInstance
 
@@ -162,8 +162,8 @@ local instance homotopyCategory_modules_shiftFunctor_additive (Z : RingedSpace.{
 /-- The first half of the two source functors: `𝓕^• ↦ 𝓕^•` read over `a^{-1}𝒪_S`, in
 `D(a^{-1}𝒪_S)`. -/
 abbrev kunnethSourceFirst :
-    HomotopyCategory (FiniteOrderDifferentialOperatorCategory a) (ComplexShape.up ℤ) ⥤
-      DerivedCategory (_root_.Modules (inverseImageBase a)) :=
+    HomotopyCategory (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) (ComplexShape.up ℤ) ⥤
+      DerivedCategory (Modules (inverseImageBase a)) :=
   @Functor.mapHomotopyCategory _ _ _ _ _ _ Abelian.toPreadditive (toInverseImageModules a)
     ⟨fun {_ _ _ _} => Functor.map_add (toInverseImageModules a)⟩ (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh
@@ -179,7 +179,7 @@ local instance isTriangulated_kunnethSourceFirst :
 
 /-- The second half of the target functor: `M ↦ Rf_*M`. -/
 abbrev kunnethTargetSecond :
-    @HomotopyCategory _ (_root_.Modules (inverseImageBase (pullback.fst a b ≫ a))) _
+    @HomotopyCategory _ (Modules (inverseImageBase (pullback.fst a b ≫ a))) _
         Abelian.toPreadditive (ComplexShape.up ℤ) ⥤
       DerivedModules (SheafedSpace.sheaf S.toRingedSpace) :=
   DerivedCategory.Qh ⋙
@@ -189,7 +189,7 @@ abbrev kunnethTargetSecond :
 local instance commShift_kunnethTargetSecond : (kunnethTargetSecond a b).CommShift ℤ :=
   @Functor.CommShift.comp _ _ _ _ _ _ _ _ ℤ _ _ _ _
     (inferInstance : (DerivedCategory.Qh
-      (C := _root_.Modules (inverseImageBase (pullback.fst a b ≫ a)))).CommShift ℤ)
+      (C := Modules (inverseImageBase (pullback.fst a b ≫ a)))).CommShift ℤ)
     (derivedPushforwardCommShift (inverseImageBaseProjection (pullback.fst a b ≫ a)))
 
 /-- `kunnethTargetSecond a b` is a triangulated functor. -/
@@ -197,16 +197,16 @@ local instance isTriangulated_kunnethTargetSecond :
     (kunnethTargetSecond a b).IsTriangulated :=
   @Functor.IsTriangulated.instComp _ _ _ _ _ _ _ _ _ _
     (inferInstance : (DerivedCategory.Qh
-      (C := _root_.Modules (inverseImageBase (pullback.fst a b ≫ a)))).CommShift ℤ) _
+      (C := Modules (inverseImageBase (pullback.fst a b ≫ a)))).CommShift ℤ) _
     (derivedPushforwardCommShift (inverseImageBaseProjection (pullback.fst a b ≫ a)))
     _ _ _ _ _ _ _ _ _ _ _ _
     (inferInstance : (DerivedCategory.Qh
-      (C := _root_.Modules (inverseImageBase (pullback.fst a b ≫ a)))).IsTriangulated)
+      (C := Modules (inverseImageBase (pullback.fst a b ≫ a)))).IsTriangulated)
     (derivedPushforwardIsTriangulated (inverseImageBaseProjection (pullback.fst a b ≫ a)))
 
 section Left
 
-variable (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+variable (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
 
 /-- The functor `M ↦ M ⊗^𝐋_{𝒪_S} Rb_*𝓖^•` commutes with shifts. -/
 local instance commShift_tensorRightPushforward :
@@ -224,7 +224,7 @@ local instance isTriangulated_tensorRightPushforward :
 
 /-- The second half of the source functor: `M ↦ Ra_*M ⊗^𝐋_{𝒪_S} Rb_*𝓖^•`. -/
 abbrev kunnethSourceLeftSecond :
-    DerivedCategory (_root_.Modules (inverseImageBase a)) ⥤
+    DerivedCategory (Modules (inverseImageBase a)) ⥤
       DerivedModules (SheafedSpace.sheaf S.toRingedSpace) :=
   derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection a) ⋙
     (derivedTensorProductFunctor.{u, u + 1} (SheafedSpace.sheaf S.toRingedSpace)).flip.obj
@@ -234,14 +234,14 @@ abbrev kunnethSourceLeftSecond :
 /-- The source of the Künneth map as a triangulated functor of the first complex, on the homotopy
 category: `𝓕^• ↦ Ra_*𝓕^• ⊗^𝐋_{𝒪_S} Rb_*𝓖^•`. -/
 abbrev kunnethSourceLeft :
-    HomotopyCategory (FiniteOrderDifferentialOperatorCategory a) (ComplexShape.up ℤ) ⥤
+    HomotopyCategory (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) (ComplexShape.up ℤ) ⥤
       DerivedModules (SheafedSpace.sheaf S.toRingedSpace) :=
   kunnethSourceFirst a ⋙ kunnethSourceLeftSecond a b L
 
 /-- The target of the Künneth map as a triangulated functor of the first complex, on the homotopy
 category: `𝓕^• ↦ Rf_*Tot(𝓕^• ⊠ 𝓖^•)`. -/
 abbrev kunnethTargetLeft :
-    HomotopyCategory (FiniteOrderDifferentialOperatorCategory a) (ComplexShape.up ℤ) ⥤
+    HomotopyCategory (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) (ComplexShape.up ℤ) ⥤
       DerivedModules (SheafedSpace.sheaf S.toRingedSpace) :=
   bifunctorPhiR (boxProductRelativeCurried a b) L ⋙ kunnethTargetSecond a b
 
@@ -288,7 +288,7 @@ local instance isTriangulated_kunnethTargetLeft : (kunnethTargetLeft a b L).IsTr
 /-- The target of the Künneth map as a functor of the first complex on the category of complexes:
 `𝓕^• ↦ Rf_*Tot(𝓕^• ⊠ 𝓖^•)`, the total complex formed over `f^{-1}𝒪_S`. -/
 abbrev kunnethTargetLeftComplex :
-    CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ ⥤
+    CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ ⥤
       DerivedModules (SheafedSpace.sheaf S.toRingedSpace) :=
   ((boxProductRelativeCurried a b).map₂HomologicalComplex (ComplexShape.up ℤ)
       (ComplexShape.up ℤ) (ComplexShape.up ℤ)).flip.obj L ⋙ DerivedCategory.Q ⋙
@@ -344,7 +344,7 @@ private theorem isIso_comp_comp_iff_of_isIso {C : Type*} [Category C] {W X Y Z :
 
 /-- The natural transformation is invertible at a complex exactly when the Künneth map is. -/
 theorem isIso_kunnethLeftNatTrans_app_iff
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ) :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ) :
     IsIso ((kunnethLeftNatTrans a b L).app ((HomotopyCategory.quotient _ _).obj K)) ↔
       IsIso (relativeBoxKunnethMapUnbounded a b K L) := by
   have h₁ := ((kunnethSourceLeftIso a b L).app K).isIso_hom
@@ -357,11 +357,11 @@ theorem isIso_kunnethLeftNatTrans_app_iff
 invertible at every pair `(E[-i], 𝓖^•)` with `Pa E`, it is invertible at every pair `(𝓕^•, 𝓖^•)`
 with `𝓕^•` strictly concentrated in degrees `[n, m]` and `Pa` holding at its terms there. -/
 theorem isIso_relativeBoxKunnethMapUnbounded_of_isIso_single_left
-    (Pa : FiniteOrderDifferentialOperatorCategory a → Prop)
-    (hsingle : ∀ (i : ℤ) (E : FiniteOrderDifferentialOperatorCategory a), Pa E →
+    (Pa : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a → Prop)
+    (hsingle : ∀ (i : ℤ) (E : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a), Pa E →
       IsIso (relativeBoxKunnethMapUnbounded a b
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj E) L))
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ) (n m : ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ) (n m : ℤ)
     [K.IsStrictlyGE n] [K.IsStrictlyLE m] (hK : ∀ i, n ≤ i → i ≤ m → Pa (K.X i)) :
     IsIso (relativeBoxKunnethMapUnbounded a b K L) :=
   (isIso_kunnethLeftNatTrans_app_iff a b L K).1
@@ -373,7 +373,7 @@ end Left
 
 section Right
 
-variable (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
+variable (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
 
 /-- The functor `M ↦ Ra_*𝓕^• ⊗^𝐋_{𝒪_S} M` commutes with shifts. -/
 local instance commShift_tensorLeftPushforward :
@@ -392,7 +392,7 @@ local instance isTriangulated_tensorLeftPushforward :
 /-- The second half of the source functor of the second complex:
 `M ↦ Ra_*𝓕^• ⊗^𝐋_{𝒪_S} Rb_*M`. -/
 abbrev kunnethSourceRightSecond :
-    DerivedCategory (_root_.Modules (inverseImageBase b)) ⥤
+    DerivedCategory (Modules (inverseImageBase b)) ⥤
       DerivedModules (SheafedSpace.sheaf S.toRingedSpace) :=
   derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection b) ⋙
     (derivedTensorProductFunctor.{u, u + 1} (SheafedSpace.sheaf S.toRingedSpace)).obj
@@ -402,14 +402,14 @@ abbrev kunnethSourceRightSecond :
 /-- The source of the Künneth map as a triangulated functor of the second complex, on the
 homotopy category: `𝓖^• ↦ Ra_*𝓕^• ⊗^𝐋_{𝒪_S} Rb_*𝓖^•`. -/
 abbrev kunnethSourceRight :
-    HomotopyCategory (FiniteOrderDifferentialOperatorCategory b) (ComplexShape.up ℤ) ⥤
+    HomotopyCategory (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) (ComplexShape.up ℤ) ⥤
       DerivedModules (SheafedSpace.sheaf S.toRingedSpace) :=
   kunnethSourceFirst b ⋙ kunnethSourceRightSecond a b K
 
 /-- The target of the Künneth map as a triangulated functor of the second complex, on the
 homotopy category: `𝓖^• ↦ Rf_*Tot(𝓕^• ⊠ 𝓖^•)`. -/
 abbrev kunnethTargetRight :
-    HomotopyCategory (FiniteOrderDifferentialOperatorCategory b) (ComplexShape.up ℤ) ⥤
+    HomotopyCategory (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) (ComplexShape.up ℤ) ⥤
       DerivedModules (SheafedSpace.sheaf S.toRingedSpace) :=
   bifunctorPhi (boxProductRelativeCurried a b) K ⋙ kunnethTargetSecond a b
 
@@ -456,7 +456,7 @@ local instance isTriangulated_kunnethTargetRight : (kunnethTargetRight a b K).Is
 /-- The target of the Künneth map as a functor of the second complex on the category of
 complexes: `𝓖^• ↦ Rf_*Tot(𝓕^• ⊠ 𝓖^•)`, the total complex formed over `f^{-1}𝒪_S`. -/
 abbrev kunnethTargetRightComplex :
-    CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ ⥤
+    CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ ⥤
       DerivedModules (SheafedSpace.sheaf S.toRingedSpace) :=
   ((boxProductRelativeCurried a b).map₂HomologicalComplex (ComplexShape.up ℤ)
       (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj K ⋙ DerivedCategory.Q ⋙
@@ -507,7 +507,7 @@ def kunnethRightNatTrans : kunnethSourceRight a b K ⟶ kunnethTargetRight a b K
 
 /-- The natural transformation is invertible at a complex exactly when the Künneth map is. -/
 theorem isIso_kunnethRightNatTrans_app_iff
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) :
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) :
     IsIso ((kunnethRightNatTrans a b K).app ((HomotopyCategory.quotient _ _).obj L)) ↔
       IsIso (relativeBoxKunnethMapUnbounded a b K L) := by
   have h₁ := ((kunnethSourceRightIso a b K).app L).isIso_hom
@@ -521,11 +521,11 @@ invertible at every pair `(𝓕^•, E'[-j])` with `Pb E'`, it is invertible at 
 `(𝓕^•, 𝓖^•)` with `𝓖^•` strictly concentrated in degrees `[n, m]` and `Pb` holding at its terms
 there. -/
 theorem isIso_relativeBoxKunnethMapUnbounded_of_isIso_single_right
-    (Pb : FiniteOrderDifferentialOperatorCategory b → Prop)
-    (hsingle : ∀ (j : ℤ) (E' : FiniteOrderDifferentialOperatorCategory b), Pb E' →
+    (Pb : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b → Prop)
+    (hsingle : ∀ (j : ℤ) (E' : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b), Pb E' →
       IsIso (relativeBoxKunnethMapUnbounded a b K
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) j).obj E')))
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) (n m : ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) (n m : ℤ)
     [L.IsStrictlyGE n] [L.IsStrictlyLE m] (hL : ∀ j, n ≤ j → j ≤ m → Pb (L.X j)) :
     IsIso (relativeBoxKunnethMapUnbounded a b K L) :=
   (isIso_kunnethRightNatTrans_app_iff a b K L).1
@@ -543,15 +543,15 @@ invertible at every pair `(E[-i], E'[-j])` of complexes concentrated in one degr
 their ranges satisfy `Pa` and `Pb`. The induction runs first in `𝓕^•` at a single `E'[-j]`, then
 in `𝓖^•`. -/
 theorem isIso_relativeBoxKunnethMapUnbounded_of_isIso_single
-    (Pa : FiniteOrderDifferentialOperatorCategory a → Prop)
-    (Pb : FiniteOrderDifferentialOperatorCategory b → Prop)
-    (hsingle : ∀ (i j : ℤ) (E : FiniteOrderDifferentialOperatorCategory a)
-      (E' : FiniteOrderDifferentialOperatorCategory b), Pa E → Pb E' →
+    (Pa : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a → Prop)
+    (Pb : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b → Prop)
+    (hsingle : ∀ (i j : ℤ) (E : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a)
+      (E' : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b), Pa E → Pb E' →
       IsIso (relativeBoxKunnethMapUnbounded a b
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj E)
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) j).obj E')))
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
     (n₁ m₁ n₂ m₂ : ℤ) [K.IsStrictlyGE n₁] [K.IsStrictlyLE m₁] [L.IsStrictlyGE n₂]
     [L.IsStrictlyLE m₂] (hK : ∀ i, n₁ ≤ i → i ≤ m₁ → Pa (K.X i))
     (hL : ∀ j, n₂ ≤ j → j ≤ m₂ → Pb (L.X j)) :
@@ -574,14 +574,14 @@ target total complex formed over `f^{-1}𝒪_S` is. That map is a natural transf
 triangulated functors of each complex on the homotopy category, and
 `Stacks.HomotopyDevissage.isIso_app_quotient_obj_of_isStrictlyLE` runs the induction. -/
 theorem isIso_relativeBoxKunnethMap_of_isIso_single
-    (Pa : FiniteOrderDifferentialOperatorCategory a → Prop)
-    (Pb : FiniteOrderDifferentialOperatorCategory b → Prop)
-    (hsingle : ∀ (i j : ℤ) (E : FiniteOrderDifferentialOperatorCategory a)
-      (E' : FiniteOrderDifferentialOperatorCategory b), Pa E → Pb E' →
+    (Pa : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a → Prop)
+    (Pb : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b → Prop)
+    (hsingle : ∀ (i j : ℤ) (E : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a)
+      (E' : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b), Pa E → Pb E' →
       IsIso (relativeBoxKunnethMap a b ((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj E)
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) j).obj E') i j))
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
     (n₁ m₁ n₂ m₂ : ℤ) [K.IsStrictlyGE n₁] [K.IsStrictlyLE m₁] [L.IsStrictlyGE n₂]
     [L.IsStrictlyLE m₂] (hK : ∀ i, n₁ ≤ i → i ≤ m₁ → Pa (K.X i))
     (hL : ∀ j, n₂ ≤ j → j ≤ m₂ → Pb (L.X j)) :

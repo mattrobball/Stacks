@@ -43,18 +43,20 @@ inverse images along them; see also the implementation notes of
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open QuasiCoherentDescent (pullbackComparison pullbackComparison_trans_hom
+open _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison pullbackComparison_trans_hom
   pullbackComparison_trans_inv)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Restriction commutes with regrouping an iterated inverse image.** For `κ : Z' ⟶ Z`, a
 morphism `y` between the inverse images along `p` of the inverse images along `κ` of two modules
@@ -67,12 +69,12 @@ theorem moduleHomRestrict_regroup {Z Z' P Q : AlgebraicSpaces B S hS} (κ : Z' �
       (modulePullback B S hS p).obj ((modulePullback B S hS κ).obj N))
     (h' : g ≫ p ≫ κ = r ≫ κ) :
     moduleHomRestrict M N g (p ≫ κ) (r ≫ κ) h'
-        ((pullbackComparison B S hS p κ (p ≫ κ) rfl M).hom ≫ y ≫
-          (pullbackComparison B S hS p κ (p ≫ κ) rfl N).inv) =
-      (pullbackComparison B S hS r κ (r ≫ κ) rfl M).hom ≫
+        ((QuasiCoherentDescent.pullbackComparison B S hS p κ (p ≫ κ) rfl M).hom ≫ y ≫
+          (QuasiCoherentDescent.pullbackComparison B S hS p κ (p ≫ κ) rfl N).inv) =
+      (QuasiCoherentDescent.pullbackComparison B S hS r κ (r ≫ κ) rfl M).hom ≫
         moduleHomRestrict ((modulePullback B S hS κ).obj M) ((modulePullback B S hS κ).obj N)
           g p r h y ≫
-        (pullbackComparison B S hS r κ (r ≫ κ) rfl N).inv := by
+        (QuasiCoherentDescent.pullbackComparison B S hS r κ (r ≫ κ) rfl N).inv := by
   subst h
   have t₁ := pullbackComparison_trans_hom B S hS g p κ (p ≫ κ) rfl (g ≫ p) rfl ((g ≫ p) ≫ κ)
     h' rfl M
@@ -108,7 +110,7 @@ theorem relativeMap_map_comp {j k l : J} (f : l ⟶ k) (e : k ⟶ j) :
   rw [F.map_comp]
   exact (baseChangeMap_comp D.f _ _).symm
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) [IsCofiltered J]
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) [IsCofiltered J]
   (hAff : ∀ {j k : J} (e : j ⟶ k), IsAffineHom B S hS ((testBaseChangeSystem D.f F).map e))
   (hQc : ∀ j, IsQuasiCompactSpace B S hS ((testBaseChangeSystem D.f F).obj j))
   (hQs : ∀ j, IsAbsolutelyQuasiSeparated B S hS hZ ((testBaseChangeSystem D.f F).obj j))
@@ -127,13 +129,13 @@ Stacks 07V7. Inverse image along the morphisms `X_T ⟶ X_{T_j}` of base changes
 on finitely presented modules. -/
 theorem finitePresentationModule_isColimit_baseChange :
     (∀ (j : J) (M N : Modules.{u, u} B S hS (D.space (F.obj j)).obj (D.space (F.obj j)).property),
-      M.IsFinitePresentationOnSite → N.IsFinitePresentationOnSite → ∀ φ ψ : M ⟶ N,
+      (SheafOfModules.IsFinitePresentationOnSite M) → (SheafOfModules.IsFinitePresentationOnSite N) → ∀ φ ψ : M ⟶ N,
         (modulePullback B S hS (D.relativeMap (cT.π.app j))).map φ =
           (modulePullback B S hS (D.relativeMap (cT.π.app j))).map ψ →
         ∃ (k : J) (e : k ⟶ j), (modulePullback B S hS (D.relativeMap (F.map e))).map φ =
           (modulePullback B S hS (D.relativeMap (F.map e))).map ψ) ∧
     (∀ (j : J) (M N : Modules.{u, u} B S hS (D.space (F.obj j)).obj (D.space (F.obj j)).property),
-      M.IsFinitePresentationOnSite → N.IsFinitePresentationOnSite →
+      (SheafOfModules.IsFinitePresentationOnSite M) → (SheafOfModules.IsFinitePresentationOnSite N) →
       ∀ χ : (modulePullback B S hS (D.relativeMap (cT.π.app j))).obj M ⟶
           (modulePullback B S hS (D.relativeMap (cT.π.app j))).obj N,
         ∃ (k : J) (e : k ⟶ j) (ψ : (modulePullback B S hS (D.relativeMap (F.map e))).obj M ⟶
@@ -141,9 +143,9 @@ theorem finitePresentationModule_isColimit_baseChange :
           moduleHomRestrict M N (D.relativeMap (cT.π.app k)) (D.relativeMap (F.map e))
             (D.relativeMap (cT.π.app j)) (D.relativeMap_cone_comp F cT e) ψ = χ) ∧
     (∀ P : Modules.{u, u} B S hS (D.space cT.pt).obj (D.space cT.pt).property,
-      P.IsFinitePresentationOnSite →
+      (SheafOfModules.IsFinitePresentationOnSite P) →
         ∃ (k : J) (Q : Modules.{u, u} B S hS (D.space (F.obj k)).obj (D.space (F.obj k)).property),
-          Q.IsFinitePresentationOnSite ∧
+          (SheafOfModules.IsFinitePresentationOnSite Q) ∧
             Nonempty (P ≅ (modulePullback B S hS (D.relativeMap (cT.π.app k))).obj Q)) := by
   let G := testBaseChangeSystem D.f F
   have hD : ∀ j, IsAlgebraicSpace B S hS (G.obj j) := fun j => (D.space (F.obj j)).property
@@ -197,11 +199,11 @@ theorem finitePresentationModule_isColimit_baseChange :
   · -- fullness
     have hκ : κC ≫ D.relativeMap (cT.π.app j) = coneProjection B S hS G hD cX hX j ≫ κ j :=
       (hcone j).symm
-    let χ' := (pullbackComparison B S hS (coneProjection B S hS G hD cX hX j) (κ j)
+    let χ' := (QuasiCoherentDescent.pullbackComparison B S hS (coneProjection B S hS G hD cX hX j) (κ j)
         (coneProjection B S hS G hD cX hX j ≫ κ j) rfl M).inv ≫
       moduleHomRestrict M N κC (D.relativeMap (cT.π.app j))
         (coneProjection B S hS G hD cX hX j ≫ κ j) hκ χ ≫
-      (pullbackComparison B S hS (coneProjection B S hS G hD cX hX j) (κ j)
+      (QuasiCoherentDescent.pullbackComparison B S hS (coneProjection B S hS G hD cX hX j) (κ j)
         (coneProjection B S hS G hD cX hX j ≫ κ j) rfl N).hom
     have hM' := isFinitePresentationOnSite_modulePullback B S hS (κ j) M hM
     have hN' := isFinitePresentationOnSite_modulePullback B S hS (κ j) N hN
@@ -210,9 +212,9 @@ theorem finitePresentationModule_isColimit_baseChange :
       rw [htrans e, ← Category.assoc, hικ k, Category.id_comp]
     refine ⟨k, e, moduleHomRestrict M N (ι k) (stageTransition B S hS G hD e ≫ κ j)
       (D.relativeMap (F.map e)) hι
-      ((pullbackComparison B S hS (stageTransition B S hS G hD e) (κ j)
+      ((QuasiCoherentDescent.pullbackComparison B S hS (stageTransition B S hS G hD e) (κ j)
           (stageTransition B S hS G hD e ≫ κ j) rfl M).hom ≫ ψ' ≫
-        (pullbackComparison B S hS (stageTransition B S hS G hD e) (κ j)
+        (QuasiCoherentDescent.pullbackComparison B S hS (stageTransition B S hS G hD e) (κ j)
           (stageTransition B S hS G hD e ≫ κ j) rfl N).inv), ?_⟩
     have hfaC := faithful_modulePullback_of_isIso κC
     apply moduleHomRestrict_injective κC (D.relativeMap (cT.π.app j))
@@ -237,11 +239,11 @@ theorem finitePresentationModule_isColimit_baseChange :
     exact ⟨k, (modulePullback B S hS (ι k)).obj Q',
       isFinitePresentationOnSite_modulePullback B S hS (ι k) Q' hQ',
       ⟨((modulePullbackIdIso B S hS (D.space cT.pt)).app P).symm ≪≫
-        pullbackComparison B S hS ιC κC (𝟙 _) hικC P ≪≫
+        QuasiCoherentDescent.pullbackComparison B S hS ιC κC (𝟙 _) hικC P ≪≫
         (modulePullback B S hS ιC).mapIso α ≪≫
-        (pullbackComparison B S hS ιC (coneProjection B S hS G hD cX hX k)
+        (QuasiCoherentDescent.pullbackComparison B S hS ιC (coneProjection B S hS G hD cX hX k)
           (ιC ≫ coneProjection B S hS G hD cX hX k) rfl Q').symm ≪≫
-        pullbackComparison B S hS (D.relativeMap (cT.π.app k)) (ι k)
+        QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap (cT.π.app k)) (ι k)
           (ιC ≫ coneProjection B S hS G hD cX hX k) hπ Q'⟩⟩
 
 include hZ hAff hQc hQs hc hL in
@@ -250,7 +252,7 @@ images to `X_T` of two finitely presented modules on `X_{T_j}` is, at a later st
 restriction of an isomorphism between the inverse images to `X_{T_k}`. -/
 theorem exists_stage_iso_of_cone (j : J)
     (M N : Modules.{u, u} B S hS (D.space (F.obj j)).obj (D.space (F.obj j)).property)
-    (hM : M.IsFinitePresentationOnSite) (hN : N.IsFinitePresentationOnSite)
+    (hM : (SheafOfModules.IsFinitePresentationOnSite M)) (hN : (SheafOfModules.IsFinitePresentationOnSite N))
     (χ : (modulePullback B S hS (D.relativeMap (cT.π.app j))).obj M ≅
       (modulePullback B S hS (D.relativeMap (cT.π.app j))).obj N) :
     ∃ (k : J) (e : k ⟶ j) (ψ : (modulePullback B S hS (D.relativeMap (F.map e))).obj M ≅
@@ -331,3 +333,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

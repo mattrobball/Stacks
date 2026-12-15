@@ -63,9 +63,10 @@ of Stacks 06KM, which is minimality of a groupoid in functors rather than of an 
 * [Stacks Project, Tag 06T1](https://stacks.math.columbia.edu/tag/06T1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u₁ v₁
 
@@ -213,7 +214,7 @@ private theorem push_object
   obtain ⟨z, i, hi⟩ := hp.exists_lift q.op (Opposite.op a) rfl
   let ii := i.unop
   have hiop : p.op.IsHomLift q.op i := hi
-  have : p.IsHomLift q ii := isHomLift_unop p q.op i
+  have : p.IsHomLift q ii := CategoryTheory.isHomLift_unop p q.op i
   have hI := IsHomLift.codomain_eq p q ii
   let jj : p.obj z.unop ⟶ p.obj x := eqToHom hI ≫ j
   have hmap : p.map ii ≫ eqToHom hI = q := by
@@ -312,3 +313,4 @@ noncomputable def descentPushforward
 end Deformation
 
 end
+end Stacks

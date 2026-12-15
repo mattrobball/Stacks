@@ -21,9 +21,11 @@ scalars to `Γ(Y, V)` followed by passage to `𝒪_V`-modules (Stacks tag 01I9 r
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry CategoryTheory
+open AlgebraicGeometry _root_.AlgebraicGeometry CategoryTheory
 open RingedSpaceModuleAdjunction
 open scoped ChangeOfRings
 
@@ -69,3 +71,4 @@ public noncomputable def restrictPullbackTildeIsoOfLE :
 end AffineOpens
 
 end AlgebraicGeometry
+end Stacks

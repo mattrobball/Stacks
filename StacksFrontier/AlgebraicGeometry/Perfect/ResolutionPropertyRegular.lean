@@ -122,8 +122,8 @@ variable {X : Scheme.{u}}
 /-- Over an affine open, the image of the ideal sheaf inclusion is the defining ideal itself.
 This is Mathlib's `AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι_app` read as a statement
 about the range of a morphism of sheaves of modules. -/
-theorem idealOfHom_kernelIdealSheafι (I : X.IdealSheafData) (V : X.affineOpens) :
-    idealOfHom (kernelIdealSheaf I : X.Modules) (kernelIdealSheafι I) V.val = I.ideal V := by
+theorem _root_.Stacks.AlgebraicGeometry.idealOfHom_kernelIdealSheafι (I : X.IdealSheafData) (V : X.affineOpens) :
+    Stacks.AlgebraicGeometry.idealOfHom (kernelIdealSheaf I : X.Modules) (kernelIdealSheafι I) V.val = I.ideal V := by
   apply le_antisymm
   · rintro y ⟨z, rfl⟩
     rw [← I.ker_subschemeι_app V]
@@ -135,39 +135,39 @@ theorem idealOfHom_kernelIdealSheafι (I : X.IdealSheafData) (V : X.affineOpens)
 /-- **The image of the ideal sheaf inclusion is the sheaf of ideals one started from.**  Two
 quasi-coherent sheaves of ideals agreeing on every affine open are equal, and over an affine open
 both sides are `I.ideal V` by `AlgebraicGeometry.idealOfHom_kernelIdealSheafι`. -/
-theorem idealSheafDataOfHom_kernelIdealSheafι (I : X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.idealSheafDataOfHom_kernelIdealSheafι (I : X.IdealSheafData)
     (hqc : (kernelIdealSheaf I : X.Modules).IsQuasicoherent) :
-    @idealSheafDataOfHom X (kernelIdealSheaf I : X.Modules) hqc (kernelIdealSheafι I) = I :=
-  Scheme.IdealSheafData.ext (funext fun V => idealOfHom_kernelIdealSheafι I V)
+    @Stacks.AlgebraicGeometry.idealSheafDataOfHom X (kernelIdealSheaf I : X.Modules) hqc (kernelIdealSheafι I) = I :=
+  Scheme.IdealSheafData.ext (funext fun V => Stacks.AlgebraicGeometry.idealOfHom_kernelIdealSheafι I V)
 
 /-- **The sheaf of ideals of an effective Cartier divisor is finite locally free.**  Being an
 effective Cartier divisor is invertibility of that sheaf of ideals ([Stacks, Tag 01WR] (2)), and an
 invertible module on a scheme is finite locally free of rank one by clause 2 of
 [Stacks, Tag 0B8M]. -/
-theorem isFiniteLocallyFree_kernelIdealSheaf {I : X.IdealSheafData}
+theorem _root_.Stacks.AlgebraicGeometry.isFiniteLocallyFree_kernelIdealSheaf {I : X.IdealSheafData}
     (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) :
-    SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf)
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf)
       (kernelIdealSheaf I : X.Modules) := by
   have hinv : Stacks.Ample.IsInvertibleModule X
       (Stacks.ClosedImmersion.idealSheaf I.subschemeι.toLRSHom.toShHom) := hI
   have hrank :
-      SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf)
+      Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf)
         (Stacks.ClosedImmersion.idealSheaf I.subschemeι.toLRSHom.toShHom : X.Modules) 1 :=
     (Stacks.InvertibleRankOneScheme.isInvertibleModule_iff_isFiniteLocallyFreeOfRank_one X
       (Stacks.ClosedImmersion.idealSheaf I.subschemeι.toLRSHom.toShHom)).mp hinv
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf)
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf)
       (kernelIdealSheaf I : X.Modules) 1 :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       (Stacks.Divisors.kernelIdealSheafIso I) hrank
-  exact SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree (R := X.ringCatSheaf)
+  exact Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree (R := X.ringCatSheaf)
     (kernelIdealSheaf I : X.Modules) 1
 
 /-- The sheaf of ideals of an effective Cartier divisor is quasi-coherent, being finite locally
 free. -/
-theorem isQuasicoherent_kernelIdealSheaf {I : X.IdealSheafData}
+theorem _root_.Stacks.AlgebraicGeometry.isQuasicoherent_kernelIdealSheaf {I : X.IdealSheafData}
     (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) :
     (kernelIdealSheaf I : X.Modules).IsQuasicoherent :=
-  have := isFiniteLocallyFree_kernelIdealSheaf hI
+  have := Stacks.AlgebraicGeometry.isFiniteLocallyFree_kernelIdealSheaf hI
   Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree
     (R := X.ringCatSheaf) (kernelIdealSheaf I : X.Modules)
 
@@ -178,18 +178,18 @@ This is the substantial direction of [Stacks, Tag 0F89] in the one case in which
 has it — the Noetherian one — fed with the data an effective Cartier divisor supplies for free:
 its sheaf of ideals is finite locally free, and the image of the inclusion of that sheaf of ideals
 into `𝒪_X` is the sheaf of ideals itself, so the vanishing locus is the given complement. -/
-theorem hasResolutionProperty_of_isNoetherian_of_isEffectiveCartierDivisor [IsNoetherian X]
+theorem _root_.Stacks.AlgebraicGeometry.hasResolutionProperty_of_isNoetherian_of_isEffectiveCartierDivisor [IsNoetherian X]
     {m : ℕ} (U : Fin m → X.Opens) (D : Fin m → X.IdealSheafData)
     (hU : ∀ j, IsAffineOpen (U j)) (hcov : ⨆ j, U j = ⊤)
     (hD : ∀ j, Stacks.Divisors.IsEffectiveCartierDivisor (D j))
     (hsupp : ∀ j, ((D j).support : Set X) = ((U j : Set X))ᶜ) :
-    HasResolutionProperty X := by
-  refine hasResolutionProperty_of_isNoetherian_of_coe_support_idealSheafDataOfHom U
+    Stacks.AlgebraicGeometry.HasResolutionProperty X := by
+  refine Stacks.AlgebraicGeometry.hasResolutionProperty_of_isNoetherian_of_coe_support_idealSheafDataOfHom U
     (fun j => (kernelIdealSheaf (D j) : X.Modules))
-    (fun j => isFiniteLocallyFree_kernelIdealSheaf (hD j))
+    (fun j => Stacks.AlgebraicGeometry.isFiniteLocallyFree_kernelIdealSheaf (hD j))
     (fun j => kernelIdealSheafι (D j))
-    (fun j => isQuasicoherent_kernelIdealSheaf (hD j)) hU hcov fun j => ?_
-  rw [idealSheafDataOfHom_kernelIdealSheafι (D j) (isQuasicoherent_kernelIdealSheaf (hD j))]
+    (fun j => Stacks.AlgebraicGeometry.isQuasicoherent_kernelIdealSheaf (hD j)) hU hcov fun j => ?_
+  rw [Stacks.AlgebraicGeometry.idealSheafDataOfHom_kernelIdealSheafι (D j) (Stacks.AlgebraicGeometry.isQuasicoherent_kernelIdealSheaf (hD j))]
   exact hsupp j
 
 end AlgebraicGeometry

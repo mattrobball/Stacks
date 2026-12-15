@@ -124,16 +124,17 @@ condition on `i` — not on `t` — is needed for it.
 * [Stacks Project, Tag 01CA](https://stacks.math.columbia.edu/tag/01CA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction MonoidalCategory
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.IdealTorsion (idealTensorMultiplication)
-open AlgebraicGeometry.SheafOfModules (stalkAddCommGroupFunctor stalkShortComplex
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (stalkAddCommGroupFunctor stalkShortComplex
   exact_iff_stalkShortComplex_exact)
-open RingedSpaceModuleAdjunction (modulePullbackUnitToUnit homEquiv_modulePullbackUnitToUnit)
-open scoped TensorProduct
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePullbackUnitToUnit homEquiv_modulePullbackUnitToUnit)
+open scoped _root_.TensorProduct
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
   PresheafOfModules.tensorObj
@@ -534,7 +535,7 @@ private theorem pushforward_stalk_germ {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (m : ((modulePushforward f).obj M).val.obj (op U)) :
     (TopCat.Presheaf.stalkPushforward AddCommGrpCat.{u} f.hom.base M.val.presheaf x)
       (TopCat.Presheaf.germ ((modulePushforward f).obj M).val.presheaf U (f.hom.base x) hx m) =
-      TopCat.Presheaf.germ M.val.presheaf ((opensMap f).obj U) x hx m :=
+      TopCat.Presheaf.germ M.val.presheaf ((RingedSpaceModuleAdjunction.opensMap f).obj U) x hx m :=
   CategoryTheory.congr_fun
     (TopCat.Presheaf.stalkPushforward_germ AddCommGrpCat.{u} f.hom.base M.val.presheaf U x hx) m
 
@@ -720,10 +721,10 @@ private theorem structureSheaf_stalk_formula {X Y : RingedSpace.{u, u}} (f : X �
             (α.val.app (op U) a))) := congrArg (fun z => unitStalkLinearEquiv X x (p z)) hmap
     _ = unitStalkLinearEquiv X x
         (TopCat.Presheaf.germ (SheafOfModules.unit (structureSheafRing X)).val.presheaf
-          ((opensMap f).obj U) x hx (α.val.app (op U) a)) :=
+          ((RingedSpaceModuleAdjunction.opensMap f).obj U) x hx (α.val.app (op U) a)) :=
       congrArg (unitStalkLinearEquiv X x) hp
-    _ = X.presheaf.germ ((opensMap f).obj U) x hx (f.hom.c.app (op U) a) :=
-      unitStalkLinearEquiv_germ X x ((opensMap f).obj U) hx (f.hom.c.app (op U) a)
+    _ = X.presheaf.germ ((RingedSpaceModuleAdjunction.opensMap f).obj U) x hx (f.hom.c.app (op U) a) :=
+      unitStalkLinearEquiv_germ X x ((RingedSpaceModuleAdjunction.opensMap f).obj U) hx (f.hom.c.app (op U) a)
     _ = (f.hom.stalkMap x).hom (Y.presheaf.germ U (f.hom.base x) hx a) :=
       (CategoryTheory.congr_fun (PresheafedSpace.stalkMap_germ f.hom U x hx) a).symm
     _ = _ := congrArg (f.hom.stalkMap x).hom
@@ -742,7 +743,7 @@ private theorem stalkPushforward_naturality {X Y : RingedSpace.{u, u}} (f : X �
     TopCat.Presheaf.exists_germ_eq ((modulePushforward f).obj M).val.presheaf z
   have e1 := congrArg ((stalkAddCommGroupFunctor (structureSheafRing X) x).map g).hom
     (pushforward_stalk_germ f M x U hx m)
-  have e2 := stalkAddCommGroupFunctor_map_germ X g x ((opensMap f).obj U) hx m
+  have e2 := stalkAddCommGroupFunctor_map_germ X g x ((RingedSpaceModuleAdjunction.opensMap f).obj U) hx m
   have e3 := congrArg
     (fun w => (TopCat.Presheaf.stalkPushforward AddCommGrpCat.{u} f.hom.base N.val.presheaf x) w)
     (stalkAddCommGroupFunctor_map_germ Y ((modulePushforward f).map g) (f.hom.base x) U hx m)
@@ -897,7 +898,7 @@ private theorem isIso_tensor_pullback_map_iff {C E : Type*} [Category* C] [Categ
 epimorphism and the unit of an adjunction is a monomorphism at its source, then `L g` is
 invertible exactly when `g` is. -/
 private theorem isIso_map_iff_of_epi_of_mono_unit {C E : Type*} [Category* C] [Category* E]
-    [Balanced C] {L : C ⥤ E} {R : E ⥤ C} (adj : L ⊣ R) {M N : C} (g : M ⟶ N) (hg : Epi g)
+    [CategoryTheory.Balanced C] {L : C ⥤ E} {R : E ⥤ C} (adj : L ⊣ R) {M N : C} (g : M ⟶ N) (hg : Epi g)
     (hu : Mono (adj.unit.app M)) :
     IsIso (L.map g) ↔ IsIso g := by
   have := hg
@@ -2355,3 +2356,4 @@ theorem isFlatOver_modulePullback_of_isStrict (D : MorphismOfThickenings.{u})
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

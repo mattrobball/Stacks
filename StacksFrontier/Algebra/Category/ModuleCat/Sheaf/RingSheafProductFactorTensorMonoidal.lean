@@ -134,13 +134,13 @@ module over the factor the statement is false, as the module docstring of
 `StacksFrontier.Algebra.Category.ModuleCat.Sheaf.RingSheafProductFactorTensorIso` records. -/
 public def tensorObjIsoRestrictScalars₂ (n : ι)
     (A B : _root_.SheafOfModules.{max u v} (Tensor.ringSheaf (factor n))) :
-    letI := _root_.SheafOfModules.monoidalCategorySheafTensor R
-    letI := _root_.SheafOfModules.monoidalCategorySheafTensor (factor n)
+    letI := monoidalCategorySheafTensor R
+    letI := monoidalCategorySheafTensor (factor n)
     (((_root_.SheafOfModules.restrictScalars (projRing hp n)).obj A) ⊗
         ((_root_.SheafOfModules.restrictScalars (projRing hp n)).obj B)) ≅
       (_root_.SheafOfModules.restrictScalars (projRing hp n)).obj (A ⊗ B) := by
-  letI := _root_.SheafOfModules.monoidalCategorySheafTensor R
-  letI := _root_.SheafOfModules.monoidalCategorySheafTensor (factor n)
+  letI := monoidalCategorySheafTensor R
+  letI := monoidalCategorySheafTensor (factor n)
   exact (Stacks.Cohomology.MixedDerivedTensor.tensorBaseChangeLinearIso (hp.π n)
       ((_root_.SheafOfModules.restrictScalars (projRing hp n)).obj B)).app A ≪≫
     (_root_.SheafOfModules.restrictScalars (projRing hp n)).mapIso
@@ -156,14 +156,14 @@ This is `tensorObjIsoRestrictScalars₂` followed by the restriction of scalars 
 passage from this tensor product of sheaves of modules to the derived tensor product. -/
 public def tensorObjIsoFactorModule (n : ι)
     (A B : _root_.SheafOfModules.{max u v} (Tensor.ringSheaf (factor n)))
-    (e : letI := _root_.SheafOfModules.monoidalCategorySheafTensor (factor n)
+    (e : letI := monoidalCategorySheafTensor (factor n)
       (A ⊗ B) ≅ _root_.SheafOfModules.unit (Tensor.ringSheaf (factor n))) :
-    letI := _root_.SheafOfModules.monoidalCategorySheafTensor R
+    letI := monoidalCategorySheafTensor R
     (((_root_.SheafOfModules.restrictScalars (projRing hp n)).obj A) ⊗
         ((_root_.SheafOfModules.restrictScalars (projRing hp n)).obj B)) ≅
       factorModule hp n := by
-  letI := _root_.SheafOfModules.monoidalCategorySheafTensor R
-  letI := _root_.SheafOfModules.monoidalCategorySheafTensor (factor n)
+  letI := monoidalCategorySheafTensor R
+  letI := monoidalCategorySheafTensor (factor n)
   exact tensorObjIsoRestrictScalars₂ hp n A B ≪≫
     (_root_.SheafOfModules.restrictScalars (projRing hp n)).mapIso e
 
@@ -184,13 +184,13 @@ crossing is a single definitional unification and `exact` performs it. -/
 public theorem exists_tensorObj_iso_factorModule_of_isInvertibleModule (n : ι)
     (H : _root_.SheafOfModules.{max u v} (Tensor.ringSheaf (factor n)))
     (hH : Tensor.IsInvertibleModule (factor n) H) :
-    letI := _root_.SheafOfModules.monoidalCategorySheafTensor R
+    letI := monoidalCategorySheafTensor R
     ∃ H' : _root_.SheafOfModules.{max u v} (Tensor.ringSheaf (factor n)),
       Nonempty ((((_root_.SheafOfModules.restrictScalars (projRing hp n)).obj H) ⊗
           ((_root_.SheafOfModules.restrictScalars (projRing hp n)).obj H')) ≅
         factorModule hp n) := by
-  let := _root_.SheafOfModules.monoidalCategorySheafTensor R
-  let := _root_.SheafOfModules.monoidalCategorySheafTensor (factor n)
+  let := monoidalCategorySheafTensor R
+  let := monoidalCategorySheafTensor (factor n)
   obtain ⟨H', ⟨e⟩⟩ := (Stacks.SheafOfModules.isInvertible_iff_exists_tensor_iso_unit
     (O := (factor n).obj) (hO := (Tensor.ringSheaf (factor n)).property) H).mp hH
   exact ⟨H', ⟨tensorObjIsoFactorModule hp n H H' e⟩⟩

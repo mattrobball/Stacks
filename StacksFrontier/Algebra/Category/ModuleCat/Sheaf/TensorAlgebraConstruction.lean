@@ -168,13 +168,13 @@ section Congr
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
 /-- An equation between morphisms of sheaves of modules, read on sections. -/
-theorem hom_congr_app_apply {M N : SheafOfModules.{a} R} {φ ψ : M ⟶ N} (h : φ = ψ) (X : Cᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.hom_congr_app_apply {M N : SheafOfModules.{a} R} {φ ψ : M ⟶ N} (h : φ = ψ) (X : Cᵒᵖ)
     (x : M.val.obj X) : φ.val.app X x = ψ.val.app X x := by rw [h]
 
 /-- The inverse of an isomorphism of sheaves of modules undoes it on sections. -/
-theorem iso_inv_hom_app_apply {M N : SheafOfModules.{a} R} (e : M ≅ N) (X : Cᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.iso_inv_hom_app_apply {M N : SheafOfModules.{a} R} (e : M ≅ N) (X : Cᵒᵖ)
     (x : M.val.obj X) : e.inv.val.app X (e.hom.val.app X x) = x :=
-  hom_congr_app_apply e.hom_inv_id X x
+  Stacks.SheafOfModules.hom_congr_app_apply e.hom_inv_id X x
 
 end Congr
 
@@ -285,7 +285,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 `R₀`-modules along `α : R₀ ⟶ R.obj`.** The multiplication, the unit and the three laws are the
 same data: only the sheaf conditions on the pieces are forgotten, and each scalar law is the old
 one evaluated at the image of the scalar under `α`. -/
-noncomputable def restrictScalars (B : GradedAlgebra.{t, a} R) (α : R₀ ⟶ R.obj) :
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.restrictScalars (B : Stacks.SheafOfModules.GradedAlgebra.{t, a} R) (α : R₀ ⟶ R.obj) :
     Stacks.GradedAlgebra (fun n : ℤ =>
       (SheafOfModules.forget R ⋙ PresheafOfModules.restrictScalars α).obj (B.piece n)) where
   mul i j :=
@@ -300,12 +300,12 @@ noncomputable def restrictScalars (B : GradedAlgebra.{t, a} R) (α : R₀ ⟶ R.
   mul_one i X x := B.mul_one i X x
 
 /-- The multiplication of `B.restrictScalars α` is that of `B` on sections. -/
-theorem restrictScalars_mul_app (B : GradedAlgebra.{t, a} R) (α : R₀ ⟶ R.obj) (i j : ℤ)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.restrictScalars_mul_app (B : Stacks.SheafOfModules.GradedAlgebra.{t, a} R) (α : R₀ ⟶ R.obj) (i j : ℤ)
     (X : Cᵒᵖ) (x : (B.piece i).val.obj X) (y : (B.piece j).val.obj X) :
     ((B.restrictScalars α).mul i j).app X x y = (B.mul i j).app X x y := rfl
 
 /-- The unit of `B.restrictScalars α` has the same sections as the unit of `B`. -/
-theorem restrictScalars_one_eval (B : GradedAlgebra.{t, a} R) (α : R₀ ⟶ R.obj) (X : Cᵒᵖ) :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.restrictScalars_one_eval (B : Stacks.SheafOfModules.GradedAlgebra.{t, a} R) (α : R₀ ⟶ R.obj) (X : Cᵒᵖ) :
     (B.restrictScalars α).one.eval X = B.one.eval X := rfl
 
 end SheafOfModules.GradedAlgebra
@@ -324,23 +324,23 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- `PresheafOfModules.sheafification_hom_ext` read on sections: two morphisms out of the
 sheafification of a presheaf of modules are equal as soon as they agree on the unit images of
 local sections. -/
-theorem sheafification_hom_ext_apply {M : PresheafOfModules.{a} R₀} {N : SheafOfModules.{a} R}
+theorem _root_.Stacks.PresheafOfModules.sheafification_hom_ext_apply {M : PresheafOfModules.{a} R₀} {N : SheafOfModules.{a} R}
     {f g : (sheafification α).obj M ⟶ N}
     (h : ∀ (X : Cᵒᵖ) (s : M.obj X),
-      f.val.app X (PresheafOfModules.Hom.app (sheafifyUnit α M) X s) =
-        g.val.app X (PresheafOfModules.Hom.app (sheafifyUnit α M) X s)) : f = g :=
-  sheafification_hom_ext (PresheafOfModules.hom_ext fun X =>
+      f.val.app X (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit α M) X s) =
+        g.val.app X (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit α M) X s)) : f = g :=
+  Stacks.PresheafOfModules.sheafification_hom_ext (PresheafOfModules.hom_ext fun X =>
     ModuleCat.hom_ext (LinearMap.ext fun s => h X s))
 
 /-- **The sheafification of a presheaf of modules with no nonzero sections has no nonzero
 sections.** A section of the sheafification lifts along the unit on a covering sieve, every lift
 is zero, and the sheafification is separated. -/
-theorem sheafification_section_eq_zero (M : PresheafOfModules.{a} R₀)
+theorem _root_.Stacks.PresheafOfModules.sheafification_section_eq_zero (M : PresheafOfModules.{a} R₀)
     (hM : ∀ (X : Cᵒᵖ) (m : M.obj X), m = 0) {X : Cᵒᵖ}
     (s : ((sheafification α).obj M).val.obj X) : s = 0 := by
   refine Stacks.eq_of_isSeparated ((sheafification α).obj M) (Stacks.liftSieve_mem α M s) ?_
   rintro Y f ⟨m, hm⟩
-  have hm' : PresheafOfModules.Hom.app (sheafifyUnit α M) (op Y) m =
+  have hm' : PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit α M) (op Y) m =
     ((sheafification α).obj M).val.map f.op s := hm
   rw [← hm', hM (op Y) m, map_zero, map_zero]
   rfl
@@ -366,11 +366,11 @@ is what makes the uniqueness half of `isUniversal_sheafify` available. -/
 noncomputable def restrictUnitalHom
     (h : SheafOfModules.GradedAlgebra.UnitalHom (A.sheafify α) B) :
     UnitalHom A (B.restrictScalars α) where
-  app n := sheafifyUnit α (P n) ≫
+  app n := Stacks.PresheafOfModules.sheafifyUnit α (P n) ≫
     (SheafOfModules.forget R ⋙ PresheafOfModules.restrictScalars α).map (h.app n)
   map_mul i j X x y := by
-    have hm := h.map_mul i j X (PresheafOfModules.Hom.app (sheafifyUnit α (P i)) X x)
-      (PresheafOfModules.Hom.app (sheafifyUnit α (P j)) X y)
+    have hm := h.map_mul i j X (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit α (P i)) X x)
+      (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit α (P j)) X y)
     rw [A.sheafify_mul_unit α i j X x y] at hm
     exact hm
   map_one X := by
@@ -385,7 +385,7 @@ theorem restrictUnitalHom_app_apply
     (h : SheafOfModules.GradedAlgebra.UnitalHom (A.sheafify α) B) (n : ℤ) (X : Cᵒᵖ)
     (s : (P n).obj X) :
     PresheafOfModules.Hom.app ((A.restrictUnitalHom α h).app n) X s =
-      (h.app n).val.app X (PresheafOfModules.Hom.app (sheafifyUnit α (P n)) X s) := rfl
+      (h.app n).val.app X (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit α (P n)) X s) := rfl
 
 /-- **A degree in which the sectionwise algebra has no sections is a degree in which its
 sheafification has none.** This is the form in which the three algebras of Section 17.21 are
@@ -398,7 +398,7 @@ section Universal
 
 variable {F : PresheafOfModules.{a} R₀} (gen : F ⟶ P 1)
   (Pr : ∀ B : SheafOfModules.GradedAlgebra.{t, a} R,
-    ((sheafification α).obj F ⟶ B.piece 1) → Prop)
+    ((_root_.PresheafOfModules.sheafification α).obj F ⟶ B.piece 1) → Prop)
 
 /-- **The universal property of a sheafified graded algebra.** Let `A` be a graded algebra of
 presheaves of modules with a degree-one generator `gen : F ⟶ P 1`, and let `Pr` be a property of
@@ -418,24 +418,24 @@ the sheafification; for the latter two the first hypothesis is
 theorem isUniversal_sheafify
     (hgen : Pr (A.sheafify α) (A.sheafifyGen α gen))
     (huniv : ∀ (B : SheafOfModules.GradedAlgebra.{t, a} R)
-      (κ : (sheafification α).obj F ⟶ B.piece 1), Pr B κ →
+      (κ : (_root_.PresheafOfModules.sheafification α).obj F ⟶ B.piece 1), Pr B κ →
       ∃! g : UnitalHom A (B.restrictScalars α), ∀ (X : Cᵒᵖ) (s : F.obj X),
         PresheafOfModules.Hom.app (g.app 1) X (PresheafOfModules.Hom.app gen X s) =
-          κ.val.app X (PresheafOfModules.Hom.app (sheafifyUnit α F) X s)) :
+          κ.val.app X (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit α F) X s)) :
     SheafOfModules.GradedAlgebra.IsUniversal Pr (A.sheafify α) (A.sheafifyGen α gen) := by
   refine ⟨hgen, fun B κ hκ => ?_⟩
   obtain ⟨g, hg, hgu⟩ := huniv B κ hκ
   obtain ⟨hh, hhspec, hhu⟩ := A.existsUnique_desc α g.app g.map_mul g.map_one
-  refine ⟨hh, sheafification_hom_ext_apply α fun X s => ?_, fun h' hh' => ?_⟩
+  refine ⟨hh, Stacks.PresheafOfModules.sheafification_hom_ext_apply α fun X s => ?_, fun h' hh' => ?_⟩
   · rw [show (A.sheafifyGen α gen ≫ hh.app 1).val.app X
-        (PresheafOfModules.Hom.app (sheafifyUnit α F) X s) =
+        (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit α F) X s) =
       (hh.app 1).val.app X ((A.sheafifyGen α gen).val.app X
-        (PresheafOfModules.Hom.app (sheafifyUnit α F) X s)) from rfl,
+        (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit α F) X s)) from rfl,
       A.sheafifyGen_unit α gen X s, hhspec 1 X (PresheafOfModules.Hom.app gen X s), hg X s]
   · have hgg : A.restrictUnitalHom α h' = g := hgu _ fun X s => by
       rw [restrictUnitalHom_app_apply, ← A.sheafifyGen_unit α gen X s]
       exact SheafOfModules.hom_congr_app_apply hh' X
-        (PresheafOfModules.Hom.app (sheafifyUnit α F) X s)
+        (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit α F) X s)
     exact hhu h' fun n X s => by rw [← hgg]; rfl
 
 /-- The tensor-algebra instance of `Stacks.GradedAlgebra.isUniversal_sheafify`: the
@@ -443,10 +443,10 @@ sheafification of a sectionwise graded algebra which is initial among restrictio
 with no side condition on the generator, is the tensor algebra of the sheafified generator. -/
 theorem isTensorAlgebra_sheafify
     (huniv : ∀ (B : SheafOfModules.GradedAlgebra.{t, a} R)
-      (κ : (sheafification α).obj F ⟶ B.piece 1),
+      (κ : (_root_.PresheafOfModules.sheafification α).obj F ⟶ B.piece 1),
       ∃! g : UnitalHom A (B.restrictScalars α), ∀ (X : Cᵒᵖ) (s : F.obj X),
         PresheafOfModules.Hom.app (g.app 1) X (PresheafOfModules.Hom.app gen X s) =
-          κ.val.app X (PresheafOfModules.Hom.app (sheafifyUnit α F) X s)) :
+          κ.val.app X (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit α F) X s)) :
     SheafOfModules.GradedAlgebra.IsTensorAlgebra (A.sheafify α) (A.sheafifyGen α gen) :=
   A.isUniversal_sheafify α gen (fun _ _ => True) trivial fun B κ _ => huniv B κ
 
@@ -458,11 +458,11 @@ theorem isExteriorAlgebra_sheafify
       (A.mul 1 1).app X (PresheafOfModules.Hom.app gen X x)
         (PresheafOfModules.Hom.app gen X x) = 0)
     (huniv : ∀ (B : SheafOfModules.GradedAlgebra.{t, a} R)
-      (κ : (sheafification α).obj F ⟶ B.piece 1),
+      (κ : (_root_.PresheafOfModules.sheafification α).obj F ⟶ B.piece 1),
       SheafOfModules.GradedAlgebra.SquareZero κ →
       ∃! g : UnitalHom A (B.restrictScalars α), ∀ (X : Cᵒᵖ) (s : F.obj X),
         PresheafOfModules.Hom.app (g.app 1) X (PresheafOfModules.Hom.app gen X s) =
-          κ.val.app X (PresheafOfModules.Hom.app (sheafifyUnit α F) X s)) :
+          κ.val.app X (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit α F) X s)) :
     SheafOfModules.GradedAlgebra.IsExteriorAlgebra (A.sheafify α) (A.sheafifyGen α gen) :=
   A.isUniversal_sheafify α gen (fun _ κ => SheafOfModules.GradedAlgebra.SquareZero κ)
     (A.squareZero_sheafifyGen α gen hsq) huniv
@@ -477,11 +477,11 @@ theorem isSymmetricAlgebra_sheafify
         (A.mul 1 1).app X (PresheafOfModules.Hom.app gen X y)
           (PresheafOfModules.Hom.app gen X x))
     (huniv : ∀ (B : SheafOfModules.GradedAlgebra.{t, a} R)
-      (κ : (sheafification α).obj F ⟶ B.piece 1),
+      (κ : (_root_.PresheafOfModules.sheafification α).obj F ⟶ B.piece 1),
       SheafOfModules.GradedAlgebra.PairwiseCommutes κ →
       ∃! g : UnitalHom A (B.restrictScalars α), ∀ (X : Cᵒᵖ) (s : F.obj X),
         PresheafOfModules.Hom.app (g.app 1) X (PresheafOfModules.Hom.app gen X s) =
-          κ.val.app X (PresheafOfModules.Hom.app (sheafifyUnit α F) X s)) :
+          κ.val.app X (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit α F) X s)) :
     SheafOfModules.GradedAlgebra.IsSymmetricAlgebra (A.sheafify α) (A.sheafifyGen α gen) :=
   A.isUniversal_sheafify α gen (fun _ κ => SheafOfModules.GradedAlgebra.PairwiseCommutes κ)
     (A.pairwiseCommutes_sheafifyGen α gen hc) huniv
@@ -499,8 +499,8 @@ section Bridges
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {O : Cᵒᵖ ⥤ CommRingCat.{w}} {Osharp : Sheaf J CommRingCat.{w}} (a : O ⟶ Osharp.obj)
-  [Presheaf.IsLocallyInjective J (toRingCatMap J a)]
-  [Presheaf.IsLocallySurjective J (toRingCatMap J a)]
+  [Presheaf.IsLocallyInjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
+  [Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
 
 /-- **The tensor product bifunctor on sheaves of modules, on a morphism, read on the unit image
@@ -508,43 +508,43 @@ of a pure tensor.** The unit is that of `Stacks.SheafOfModules.Tensor.sheafifica
 the adjunction of the sealed sheafification with which `sheafTensor` is built. The proof rewrites
 the morphism with `Stacks.SheafOfModules.Tensor.sheafTensor_uncurry_map` and applies the
 naturality of that unit. -/
-theorem tensorSheafBifunctor_map_unit_tmul
-    {M₁ M₂ N₁ N₂ : SheafOfModules.{w} (toRingCat J Osharp)} (fg : (M₁, N₁) ⟶ (M₂, N₂))
+theorem _root_.Stacks.PresheafOfModules.tensorSheafBifunctor_map_unit_tmul
+    {M₁ M₂ N₁ N₂ : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)} (fg : (M₁, N₁) ⟶ (M₂, N₂))
     (X : Cᵒᵖ) (x : M₁.val.obj X) (y : N₁.val.obj X) :
     ((((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).map fg.1).app _ ≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj _).map fg.2)).val.app X
         (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-          (PresheafOfModules.tensorObj M₁.val N₁.val)) X (x ⊗ₜ y)) =
+          (Stacks.PresheafOfModules.tensorObj M₁.val N₁.val)) X (x ⊗ₜ y)) =
       Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-          (PresheafOfModules.tensorObj M₂.val N₂.val)) X
+          (Stacks.PresheafOfModules.tensorObj M₂.val N₂.val)) X
         (fg.1.val.app X x ⊗ₜ fg.2.val.app X y) := by
-  refine (hom_congr_apply'
+  refine (Stacks.PresheafOfModules.hom_congr_apply'
     (congrArg (SheafOfModules.forget
       (Stacks.SheafOfModules.Tensor.ringSheaf Osharp)).map
       (Stacks.SheafOfModules.Tensor.sheafTensor_uncurry_map Osharp fg.1 fg.2)) X
     (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-        (tensorObj M₁.val N₁.val)) X (x ⊗ₜ y))).trans ?_
+        (Stacks.PresheafOfModules.tensorObj M₁.val N₁.val)) X (x ⊗ₜ y))).trans ?_
   refine (Stacks.SheafOfModules.Tensor.unit_naturality_apply
-    (tensorHom fg.1.val fg.2.val) X (x ⊗ₜ y)).trans ?_
+    (Stacks.PresheafOfModules.tensorHom fg.1.val fg.2.val) X (x ⊗ₜ y)).trans ?_
   exact congrArg (fun z => Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
-      Osharp).unit.app (PresheafOfModules.tensorObj M₂.val N₂.val)) X z)
-    (tensorHom_tmul fg.1.val fg.2.val X x y)
+      Osharp).unit.app (Stacks.PresheafOfModules.tensorObj M₂.val N₂.val)) X z)
+    (Stacks.PresheafOfModules.tensorHom_tmul fg.1.val fg.2.val X x y)
 
 /-- **Stacks Project, Tag 0GMW, in the inverse direction.** The inverse of the comparison
 isomorphism carries the unit image of a pure tensor of local sections to the unit image of the
 pure tensor of their unit images. -/
-theorem sheafificationTensorIso_inv_unit_tmul
+theorem _root_.Stacks.PresheafOfModules.sheafificationTensorIso_inv_unit_tmul
     (F G : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat))
     (X : Cᵒᵖ) (x : F.obj X) (y : G.obj X) :
-    ((sheafificationTensorIso J a).app (F, G)).inv.val.app X
-        (Hom.app (moduleSheafificationUnit J a (tensorObj F G)) X (x ⊗ₜ y)) =
+    ((Stacks.PresheafOfModules.sheafificationTensorIso J a).app (F, G)).inv.val.app X
+        (Hom.app (Stacks.PresheafOfModules.moduleSheafificationUnit J a (Stacks.PresheafOfModules.tensorObj F G)) X (x ⊗ₜ y)) =
       Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-          (PresheafOfModules.tensorObj ((moduleSheafification J a).obj F).val
-            ((moduleSheafification J a).obj G).val)) X
-        (Hom.app (moduleSheafificationUnit J a F) X x ⊗ₜ
-          Hom.app (moduleSheafificationUnit J a G) X y) := by
-  rw [← sheafificationTensorIso_hom_unit_tmul J a F G X x y]
-  exact SheafOfModules.iso_inv_hom_app_apply ((sheafificationTensorIso J a).app (F, G)) X _
+          (Stacks.PresheafOfModules.tensorObj ((Stacks.PresheafOfModules.moduleSheafification J a).obj F).val
+            ((Stacks.PresheafOfModules.moduleSheafification J a).obj G).val)) X
+        (Hom.app (Stacks.PresheafOfModules.moduleSheafificationUnit J a F) X x ⊗ₜ
+          Hom.app (Stacks.PresheafOfModules.moduleSheafificationUnit J a G) X y) := by
+  rw [← Stacks.PresheafOfModules.sheafificationTensorIso_hom_unit_tmul J a F G X x y]
+  exact Stacks.SheafOfModules.iso_inv_hom_app_apply ((Stacks.PresheafOfModules.sheafificationTensorIso J a).app (F, G)) X _
 
 end Bridges
 
@@ -557,8 +557,8 @@ section TensorPower
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {O : Cᵒᵖ ⥤ CommRingCat.{w}} {Osharp : Sheaf J CommRingCat.{w}} (a : O ⟶ Osharp.obj)
-  [Presheaf.IsLocallyInjective J (toRingCatMap J a)]
-  [Presheaf.IsLocallySurjective J (toRingCatMap J a)]
+  [Presheaf.IsLocallyInjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
+  [Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
 
 /-- **The sheafified sectionwise tensor powers are the tensor powers.** Let `Q` be a family of
@@ -570,43 +570,43 @@ tensor power of `F`.
 The step from `n + 1` to `n + 2` is Tag 0GMW (`PresheafOfModules.sheafificationTensorIso`)
 followed by the tensor bifunctor applied to the degree-one identification and the inductive one;
 `tensorPowerSheafifyIso_add_two_unit` reads the result on pure tensors. -/
-noncomputable def tensorPowerSheafifyIso
+noncomputable def _root_.Stacks.SheafOfModules.tensorPowerSheafifyIso
     {Q : ℕ → PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat)}
-    {F : SheafOfModules.{w} (toRingCat J Osharp)}
-    (e0 : (moduleSheafification J a).obj (Q 0) ≅ SheafOfModules.unit (toRingCat J Osharp))
-    (e1 : (moduleSheafification J a).obj (Q 1) ≅ F)
-    (e2 : ∀ n : ℕ, Q (n + 2) ≅ tensorObj (Q 1) (Q (n + 1))) :
-    ∀ n : ℕ, (moduleSheafification J a).obj (Q n) ≅ tensorPower J F n
+    {F : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
+    (e0 : (Stacks.PresheafOfModules.moduleSheafification J a).obj (Q 0) ≅ SheafOfModules.unit (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
+    (e1 : (Stacks.PresheafOfModules.moduleSheafification J a).obj (Q 1) ≅ F)
+    (e2 : ∀ n : ℕ, Q (n + 2) ≅ Stacks.PresheafOfModules.tensorObj (Q 1) (Q (n + 1))) :
+    ∀ n : ℕ, (Stacks.PresheafOfModules.moduleSheafification J a).obj (Q n) ≅ Stacks.SheafOfModules.tensorPower J F n
   | 0 => e0
   | 1 => e1
   | (n + 2) =>
-      (moduleSheafification J a).mapIso (e2 n) ≪≫
-        ((sheafificationTensorIso J a).app (Q 1, Q (n + 1))).symm ≪≫
+      (Stacks.PresheafOfModules.moduleSheafification J a).mapIso (e2 n) ≪≫
+        ((Stacks.PresheafOfModules.sheafificationTensorIso J a).app (Q 1, Q (n + 1))).symm ≪≫
           (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).mapIso e1).app _ ≪≫
-      ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj _).mapIso (tensorPowerSheafifyIso e0 e1
+      ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj _).mapIso (Stacks.SheafOfModules.tensorPowerSheafifyIso e0 e1
           e2 (n + 1)))
 
 variable {Q : ℕ → PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat)}
-  {F : SheafOfModules.{w} (toRingCat J Osharp)}
-  (e0 : (moduleSheafification J a).obj (Q 0) ≅ SheafOfModules.unit (toRingCat J Osharp))
-  (e1 : (moduleSheafification J a).obj (Q 1) ≅ F)
-  (e2 : ∀ n : ℕ, Q (n + 2) ≅ tensorObj (Q 1) (Q (n + 1)))
+  {F : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
+  (e0 : (Stacks.PresheafOfModules.moduleSheafification J a).obj (Q 0) ≅ SheafOfModules.unit (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
+  (e1 : (Stacks.PresheafOfModules.moduleSheafification J a).obj (Q 1) ≅ F)
+  (e2 : ∀ n : ℕ, Q (n + 2) ≅ Stacks.PresheafOfModules.tensorObj (Q 1) (Q (n + 1)))
 
 /-- In degree zero, `tensorPowerSheafifyIso` is `e0`. -/
-theorem tensorPowerSheafifyIso_zero : tensorPowerSheafifyIso J a e0 e1 e2 0 = e0 := rfl
+theorem _root_.Stacks.SheafOfModules.tensorPowerSheafifyIso_zero : Stacks.SheafOfModules.tensorPowerSheafifyIso J a e0 e1 e2 0 = e0 := rfl
 
 /-- In degree one, `tensorPowerSheafifyIso` is `e1`. -/
-theorem tensorPowerSheafifyIso_one : tensorPowerSheafifyIso J a e0 e1 e2 1 = e1 := rfl
+theorem _root_.Stacks.SheafOfModules.tensorPowerSheafifyIso_one : Stacks.SheafOfModules.tensorPowerSheafifyIso J a e0 e1 e2 1 = e1 := rfl
 
 /-- In degree `n + 2`, `tensorPowerSheafifyIso` is the composite of the sheafification of `e2 n`,
 the inverse of the sheafification-tensor comparison, and the tensor product of `e1` with the
 isomorphism in degree `n + 1`. -/
-theorem tensorPowerSheafifyIso_add_two (n : ℕ) :
-    tensorPowerSheafifyIso J a e0 e1 e2 (n + 2) =
-      (moduleSheafification J a).mapIso (e2 n) ≪≫
-        ((sheafificationTensorIso J a).app (Q 1, Q (n + 1))).symm ≪≫
+theorem _root_.Stacks.SheafOfModules.tensorPowerSheafifyIso_add_two (n : ℕ) :
+    Stacks.SheafOfModules.tensorPowerSheafifyIso J a e0 e1 e2 (n + 2) =
+      (Stacks.PresheafOfModules.moduleSheafification J a).mapIso (e2 n) ≪≫
+        ((Stacks.PresheafOfModules.sheafificationTensorIso J a).app (Q 1, Q (n + 1))).symm ≪≫
           (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).mapIso e1).app _ ≪≫
-      ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj _).mapIso (tensorPowerSheafifyIso J a
+      ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj _).mapIso (Stacks.SheafOfModules.tensorPowerSheafifyIso J a
           e0 e1 e2 (n + 1))) := rfl
 
 /-- `tensorPowerSheafifyIso_add_two` on sections: in degree `n + 2` the forward map applies the
@@ -617,40 +617,40 @@ It is stated on sections, not as an equation of morphisms, because `rw [SheafOfM
 cannot split the composite: `sheafTensor Osharp` takes sheaves over
 `Stacks.SheafOfModules.Tensor.ringSheaf Osharp`, `F` is a sheaf over `toRingCat J Osharp`, and the
 two agree only after unfolding the definition `ringSheaf`. -/
-theorem tensorPowerSheafifyIso_add_two_hom_apply (n : ℕ) (X : Cᵒᵖ)
-    (t : ((moduleSheafification J a).obj (Q (n + 2))).val.obj X) :
-    (tensorPowerSheafifyIso J a e0 e1 e2 (n + 2)).hom.val.app X t =
+theorem _root_.Stacks.SheafOfModules.tensorPowerSheafifyIso_add_two_hom_apply (n : ℕ) (X : Cᵒᵖ)
+    (t : ((Stacks.PresheafOfModules.moduleSheafification J a).obj (Q (n + 2))).val.obj X) :
+    (Stacks.SheafOfModules.tensorPowerSheafifyIso J a e0 e1 e2 (n + 2)).hom.val.app X t =
       (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).map e1.hom).app _ ≫
           ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj _).map
-            (tensorPowerSheafifyIso J a e0 e1 e2 (n + 1)).hom).val.app X
-        (((sheafificationTensorIso J a).app (Q 1, Q (n + 1))).inv.val.app X
-          (((moduleSheafification J a).map (e2 n).hom).val.app X t)) := rfl
+            (Stacks.SheafOfModules.tensorPowerSheafifyIso J a e0 e1 e2 (n + 1)).hom).val.app X
+        (((Stacks.PresheafOfModules.sheafificationTensorIso J a).app (Q 1, Q (n + 1))).inv.val.app X
+          (((Stacks.PresheafOfModules.moduleSheafification J a).map (e2 n).hom).val.app X t)) := rfl
 
 /-- **The tensor-power comparison on pure tensors.** If a local section of `Q (n + 2)` is the
 pure tensor `x ⊗ₜ y` under the recursion isomorphism, then the comparison carries its unit image
 to the pure tensor of the images of the unit images of `x` and `y`. Since the unit images of
 pure tensors generate locally, this is the equation that determines
 `tensorPowerSheafifyIso`. -/
-theorem tensorPowerSheafifyIso_add_two_unit (n : ℕ) (X : Cᵒᵖ) (z : (Q (n + 2)).obj X)
+theorem _root_.Stacks.SheafOfModules.tensorPowerSheafifyIso_add_two_unit (n : ℕ) (X : Cᵒᵖ) (z : (Q (n + 2)).obj X)
     (x : (Q 1).obj X) (y : (Q (n + 1)).obj X)
     (hz : PresheafOfModules.Hom.app (e2 n).hom X z = x ⊗ₜ y) :
-    (tensorPowerSheafifyIso J a e0 e1 e2 (n + 2)).hom.val.app X
-        (PresheafOfModules.Hom.app (moduleSheafificationUnit J a (Q (n + 2))) X z) =
+    (Stacks.SheafOfModules.tensorPowerSheafifyIso J a e0 e1 e2 (n + 2)).hom.val.app X
+        (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.moduleSheafificationUnit J a (Q (n + 2))) X z) =
       PresheafOfModules.Hom.app
         ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-          (PresheafOfModules.tensorObj F.val (tensorPower J F (n + 1)).val)) X
+          (Stacks.PresheafOfModules.tensorObj F.val (Stacks.SheafOfModules.tensorPower J F (n + 1)).val)) X
         (e1.hom.val.app X
-            (PresheafOfModules.Hom.app (moduleSheafificationUnit J a (Q 1)) X x) ⊗ₜ
-          (tensorPowerSheafifyIso J a e0 e1 e2 (n + 1)).hom.val.app X
-            (PresheafOfModules.Hom.app (moduleSheafificationUnit J a (Q (n + 1))) X y)) := by
-  have h1 := (unit_naturality_apply (α := toRingCatMap J a) (e2 n).hom X z).trans
+            (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.moduleSheafificationUnit J a (Q 1)) X x) ⊗ₜ
+          (Stacks.SheafOfModules.tensorPowerSheafifyIso J a e0 e1 e2 (n + 1)).hom.val.app X
+            (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.moduleSheafificationUnit J a (Q (n + 1))) X y)) := by
+  have h1 := (Stacks.PresheafOfModules.unit_naturality_apply (α := Stacks.CategoryTheory.Sheaf.toRingCatMap J a) (e2 n).hom X z).trans
     (congrArg
       (fun z => PresheafOfModules.Hom.app
-        (moduleSheafificationUnit J a (tensorObj (Q 1) (Q (n + 1)))) X z) hz)
-  refine (tensorPowerSheafifyIso_add_two_hom_apply J a e0 e1 e2 n X _).trans ?_
-  rw [h1, sheafificationTensorIso_inv_unit_tmul]
-  exact tensorSheafBifunctor_map_unit_tmul J
-    (Iso.prod e1 (tensorPowerSheafifyIso J a e0 e1 e2 (n + 1))).hom X _ _
+        (Stacks.PresheafOfModules.moduleSheafificationUnit J a (Stacks.PresheafOfModules.tensorObj (Q 1) (Q (n + 1)))) X z) hz)
+  refine (Stacks.SheafOfModules.tensorPowerSheafifyIso_add_two_hom_apply J a e0 e1 e2 n X _).trans ?_
+  rw [h1, Stacks.PresheafOfModules.sheafificationTensorIso_inv_unit_tmul]
+  exact Stacks.PresheafOfModules.tensorSheafBifunctor_map_unit_tmul J
+    (Iso.prod e1 (Stacks.SheafOfModules.tensorPowerSheafifyIso J a e0 e1 e2 (n + 1))).hom X _ _
 
 end TensorPower
 

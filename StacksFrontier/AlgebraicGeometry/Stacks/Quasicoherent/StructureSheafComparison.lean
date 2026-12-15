@@ -36,15 +36,17 @@ global functions, so only the asserted sheaf condition differs and that is a pro
 * [Stacks Project, Tag 06TP](https://stacks.math.columbia.edu/tag/06TP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- The site associated with a fibred category for one of the five named topologies is the site
@@ -69,7 +71,7 @@ public theorem baseRingStructureSheaf_eq_stack (τ : SiteKind) :
       Stack.baseRingStructureSheaf B S hS (B.baseTopology τ) (B.baseTopology_le_topology τ) :=
   rfl
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Stacks 06TV at a named topology.** The structure sheaf of a category fibred in groupoids
 on the site associated with one of the five named topologies is its structure sheaf for the
@@ -106,3 +108,4 @@ public theorem ringStructureSheafCore_fppf_eq_stack :
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

@@ -83,7 +83,7 @@ makes the canonical map `H_Z ⟶ ℋ ⁰_Z` an isomorphism.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.SheafOfModules.SupportedSections
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.SheafOfModules.SupportedSections
 
 universe u
 
@@ -163,7 +163,7 @@ def localCohomologySheafFunctorInt (X : RingedSpace.{u, u}) (Z : Set X.carrier)
     (hZ : IsClosed Z) (n : ℤ) :
     _root_.SheafOfModules.{u} (structureSheafRing X) ⥤
       _root_.SheafOfModules.{u} (structureSheafRing (closedSubsetRingedSpace X Z)) :=
-  (supportedSectionsOnClosedFunctor X Z hZ).rightDerivedPlus n
+  (CategoryTheory.Functor.rightDerivedPlus (supportedSectionsOnClosedFunctor X Z hZ) n)
 
 /-- **The two indexings of the local cohomology sheaves agree** in the degrees where both are
 defined. -/
@@ -178,7 +178,7 @@ below degree `0` at a complex concentrated in degree `0`. -/
 theorem isZero_localCohomologySheafFunctorInt_of_neg (X : RingedSpace.{u, u})
     (Z : Set X.carrier) (hZ : IsClosed Z) (n : ℤ) (hn : n < 0) :
     IsZero (localCohomologySheafFunctorInt X Z hZ n) :=
-  (Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
+  (CategoryTheory.Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
     (supportedSectionsOnClosedFunctor X Z hZ)
     (supportedSectionsOnClosedFunctor X Z hZ).rightDerivedFunctorPlus
     (supportedSectionsOnClosedFunctor X Z hZ).rightDerivedFunctorPlusUnith).1 n hn
@@ -197,7 +197,7 @@ theorem isZero_localCohomologySheafFunctorInt_obj_injective (X : RingedSpace.{u,
     (Z : Set X.carrier) (hZ : IsClosed Z) (n : ℤ) (hn : n ≠ 0)
     (I : _root_.SheafOfModules.{u} (structureSheafRing X)) [Injective I] :
     IsZero ((localCohomologySheafFunctorInt X Z hZ n).obj I) :=
-  Functor.isZero_rightDerivedPlus_obj_injective _ n hn I
+  CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective _ n hn I
 
 end Int
 

@@ -112,12 +112,12 @@ universe v
 
 /-- Two `0`-simplices of a simplicial set are *joined by an edge* when some `1`-simplex has them
 as its two faces. -/
-def EdgeRel (X : SimplicialObject (Type v)) (a b : X _⦋0⦌) : Prop :=
+def _root_.Stacks.CategoryTheory.SimplicialObject.EdgeRel (X : SimplicialObject (Type v)) (a b : X _⦋0⦌) : Prop :=
   ∃ σ : X _⦋1⦌, X.δ 1 σ = a ∧ X.δ 0 σ = b
 
 /-- A simplicial homotopy joins the images of every `0`-simplex by an edge. -/
-lemma edgeRel_of_homotopy {X Y : SimplicialObject (Type v)} {f g : X ⟶ Y}
-    (H : Homotopy f g) (x : X _⦋0⦌) : EdgeRel Y (f.app _ x) (g.app _ x) :=
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.edgeRel_of_homotopy {X Y : SimplicialObject (Type v)} {f g : X ⟶ Y}
+    (H : Homotopy f g) (x : X _⦋0⦌) : Stacks.CategoryTheory.SimplicialObject.EdgeRel Y (f.app _ x) (g.app _ x) :=
   ⟨H.h (n := 0) 0 x,
     by simpa using ConcreteCategory.congr_hom (H.h_last_comp_δ_last 0) x,
     by
@@ -126,31 +126,31 @@ lemma edgeRel_of_homotopy {X Y : SimplicialObject (Type v)} {f g : X ⟶ Y}
 
 /-- Homotopic maps of simplicial sets send every `0`-simplex to `0`-simplices joined by a chain of
 edges. -/
-lemma eqvGen_edgeRel_of_eqvGen {X Y : SimplicialObject (Type v)} {f g : X ⟶ Y}
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.eqvGen_edgeRel_of_eqvGen {X Y : SimplicialObject (Type v)} {f g : X ⟶ Y}
     (h : Relation.EqvGen (fun f g : X ⟶ Y => Nonempty (Homotopy f g)) f g) (x : X _⦋0⦌) :
-    Relation.EqvGen (EdgeRel Y) (f.app _ x) (g.app _ x) := by
+    Relation.EqvGen (Stacks.CategoryTheory.SimplicialObject.EdgeRel Y) (f.app _ x) (g.app _ x) := by
   induction h with
-  | rel f g H => exact .rel _ _ (edgeRel_of_homotopy H.some x)
+  | rel f g H => exact .rel _ _ (Stacks.CategoryTheory.SimplicialObject.edgeRel_of_homotopy H.some x)
   | refl f => exact .refl _
   | symm f g _ ih => exact .symm _ _ ih
   | trans f g k _ _ ih₁ ih₂ => exact .trans _ _ _ ih₁ ih₂
 
 /-- **A simplicial set homotopy equivalent to a point is connected**: any two of its
 `0`-simplices are joined by a chain of edges. -/
-lemma eqvGen_edgeRel_of_homotopyEquivalences {X : SimplicialObject (Type v)}
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.eqvGen_edgeRel_of_homotopyEquivalences {X : SimplicialObject (Type v)}
     {f : X ⟶ (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{v + 1}}
-    (hf : homotopyEquivalences (Type v) f) (a b : X _⦋0⦌) :
-    Relation.EqvGen (EdgeRel X) a b := by
+    (hf : Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences (Type v) f) (a b : X _⦋0⦌) :
+    Relation.EqvGen (Stacks.CategoryTheory.SimplicialObject.EdgeRel X) a b := by
   obtain ⟨g, h₁, -⟩ := hf
-  have ha := eqvGen_edgeRel_of_eqvGen h₁ a
-  have hb := eqvGen_edgeRel_of_eqvGen h₁ b
+  have ha := Stacks.CategoryTheory.SimplicialObject.eqvGen_edgeRel_of_eqvGen h₁ a
+  have hb := Stacks.CategoryTheory.SimplicialObject.eqvGen_edgeRel_of_eqvGen h₁ b
   have hfa : (f ≫ g).app _ a = (f ≫ g).app _ b := rfl
   exact .trans _ _ _ (.symm _ _ ha) (hfa ▸ hb)
 
 /-- A simplicial set homotopy equivalent to a point has a `0`-simplex. -/
-lemma nonempty_of_homotopyEquivalences {X : SimplicialObject (Type v)}
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.nonempty_of_homotopyEquivalences {X : SimplicialObject (Type v)}
     {f : X ⟶ (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{v + 1}}
-    (hf : homotopyEquivalences (Type v) f) : Nonempty (X _⦋0⦌) := by
+    (hf : Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences (Type v) f) : Nonempty (X _⦋0⦌) := by
   obtain ⟨g, -, -⟩ := hf
   exact ⟨g.app _ PUnit.unit⟩
 
@@ -186,7 +186,7 @@ lemma isHomLift_map_app {V' V : s.base.C} (h : V' ⟶ V) (n : SimplexCategory) :
 variable (hres : ∀ (V : s.base.C) (W : s.p.Fiber V),
   ∃ f : (Functor.Fiber.inducedFunctor (Functor.congr_obj hA V)).op ⋙ yoneda.obj W ⟶
       (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{vC + 1},
-    SimplicialObject.homotopyEquivalences (Type vC) f)
+    CategoryTheory.SimplicialObject.homotopyEquivalences (Type vC) f)
 
 include hres in
 /-- **Restriction along any two maps `A_{0,V} ⟶ y` over the same base map agrees after a map
@@ -212,7 +212,7 @@ theorem map_comp_eq_of_isHomLift {G : s.Cᵒᵖ ⥤ AddCommGrpCat.{max w uD vD u
     intro z z' τ u
     simp only [op_comp, Functor.map_comp, Category.assoc, hδ]
   have key : ∀ a b : F.obj ⦋0⦌ ⟶ W, Relation.EqvGen
-      (SimplicialObject.EdgeRel (F.op ⋙ yoneda.obj W)) a b →
+      (CategoryTheory.SimplicialObject.EdgeRel (F.op ⋙ yoneda.obj W)) a b →
       G.map (Functor.Fiber.fiberInclusion.map a ≫ π).op ≫ φ.app (op V) =
         G.map (Functor.Fiber.fiberInclusion.map b ≫ π).op ≫ φ.app (op V) := by
     intro a b hab
@@ -233,7 +233,7 @@ theorem map_comp_eq_of_isHomLift {G : s.Cᵒᵖ ⥤ AddCommGrpCat.{max w uD vD u
   rw [← Functor.IsCartesian.fac s.p k π g, ← Functor.IsCartesian.fac s.p k π g']
   exact key (Functor.Fiber.homMk s.p V (Functor.IsCartesian.map s.p k π g))
     (Functor.Fiber.homMk s.p V (Functor.IsCartesian.map s.p k π g'))
-    (SimplicialObject.eqvGen_edgeRel_of_homotopyEquivalences hf _ _)
+    (CategoryTheory.SimplicialObject.eqvGen_edgeRel_of_homotopyEquivalences hf _ _)
 
 /-! ### The degree-zero functor is left adjoint to restriction along the projection -/
 
@@ -241,7 +241,7 @@ theorem map_comp_eq_of_isHomLift {G : s.Cᵒᵖ ⥤ AddCommGrpCat.{max w uD vD u
 def pointSection (y : s.C) :
     (Functor.Fiber.inducedFunctor (Functor.congr_obj hA (s.p.obj y))).obj ⦋0⦌ ⟶
       (⟨y, rfl⟩ : s.p.Fiber (s.p.obj y)) :=
-  (SimplicialObject.nonempty_of_homotopyEquivalences (hres _ ⟨y, rfl⟩).choose_spec).some
+  (CategoryTheory.SimplicialObject.nonempty_of_homotopyEquivalences (hres _ ⟨y, rfl⟩).choose_spec).some
 
 /-- The underlying map `A_{0,p(y)} ⟶ y` of `pointSection`. -/
 abbrev pointSectionHom (y : s.C) : (A.obj (s.p.obj y)).obj ⦋0⦌ ⟶ y :=

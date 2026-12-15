@@ -84,13 +84,15 @@ smallness, which is `AlgebraicGeometry.BigFppfOver.essentiallySmall`.
 * [Stacks Project, Tag 021U](https://stacks.math.columbia.edu/tag/021U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type*} [Category* C] [HasPullbacks C] {U V : C} (h : U ⟶ V)
 
@@ -111,8 +113,9 @@ public theorem pullbackForget_app (W : Over V) :
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
+variable (B : BigFppfSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
   (f : X ⟶ Y)
 
 /-- A morphism of schemes, both contained in a big fppf site, as a morphism of the site's chosen
@@ -158,19 +161,19 @@ along postcomposition is left exact. -/
 public instance isMorphismOfSites_baseChange :
     IsMorphismOfSites.{u + 1} (baseChange B hX hY f) (topology B Y hY) (topology B X hX) where
   hasExactLeftAdjoint :=
-    ⟨(Over.map (siteHom B hX hY f)).sheafPullbackCocontinuous (Type (u + 1))
-        (topology B X hX) (topology B Y hY),
-      ⟨((Over.map (siteHom B hX hY f)).sheafAdjunctionPullbackCocontinuous (Type (u + 1))
-          (topology B X hX) (topology B Y hY)).ofNatIsoRight
-        ((Over.mapPullbackAdj (siteHom B hX hY f)).sheafPushforwardCocontinuousIso
-          (Type (u + 1)))⟩,
+    ⟨(CategoryTheory.Functor.sheafPullbackCocontinuous (Over.map (siteHom B hX hY f)) (Type (u + 1))
+        (topology B X hX) (topology B Y hY)),
+      ⟨((CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (Over.map (siteHom B hX hY f)) (Type (u + 1))
+          (topology B X hX) (topology B Y hY))).ofNatIsoRight
+        ((CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj (siteHom B hX hY f)))
+          (Type (u + 1))))⟩,
       inferInstance⟩
 
 /-- The projection `X ×_Y T → T` of schemes out of the base change of an object `T / Y` of the
 big fppf category over `Y`, natural in `T / Y`. -/
 public noncomputable def baseChangeProjection :
     baseChange B hX hY f ⋙ toScheme B X hX ⟶ toScheme B Y hY :=
-  Functor.whiskerRight (Over.pullbackForget (siteHom B hX hY f)) B.inclusion
+  Functor.whiskerRight (CategoryTheory.Over.pullbackForget (siteHom B hX hY f)) B.inclusion
 
 /-- The component of `baseChangeProjection B hX hY f` at `T / Y` is the first projection out of
 the fibre product, viewed as a morphism of schemes. -/
@@ -191,16 +194,17 @@ public noncomputable def structureComparison :
       ((baseChange B hX hY f).sheafPushforwardContinuous RingCat.{u}
         (topology B Y hY) (topology B X hX)).obj (structureSheaf B X hX) :=
   ⟨Functor.whiskerRight (NatTrans.op (baseChangeProjection B hX hY f))
-    (Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u})⟩
+    (AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u})⟩
 
 /-- The component of `structureComparison B hX hY f` at `T / Y` is the map on global functions
 induced by the first projection out of the fibre product. -/
 @[simp]
 public theorem structureComparison_hom_app (T : (BigFppfOver B Y hY)ᵒᵖ) :
     (structureComparison B hX hY f).hom.app T
-      = (Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map
+      = (AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map
           (B.inclusion.map (pullback.fst T.unop.hom (siteHom B hX hY f))).op := rfl
 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

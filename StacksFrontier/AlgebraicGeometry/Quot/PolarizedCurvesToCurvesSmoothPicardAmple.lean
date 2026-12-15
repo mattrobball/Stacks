@@ -99,11 +99,13 @@ of Stacks 0DQ0 goes on the two-clause covering set once all of those are dischar
 * [Stacks Project, Tag 0DQ0](https://stacks.math.columbia.edu/tag/0DQ0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -171,7 +173,7 @@ structure PicardAmpleBaseChange
     Stack.schemeStack.{u, w} B integerBase hZ U
   /-- That identification is an equivalence. -/
   chartMap_isEquivalence :
-    Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor chartMap.hom)
+    Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor chartMap.hom)
   /-- The first leg of the square: the ample open substack over the chart. -/
   toChart : substack.toAlgebraicStack ⟶ Stack.schemeStack.{u, w} B integerBase hZ U
   /-- The first leg is the structure morphism of the Picard stack, read over the chart. -/
@@ -188,9 +190,9 @@ structure PicardAmpleBaseChange
   comm : toChart ≫ g ≅
     toPolarized ≫ polarizedCurvesToCurvesAlgebraicOfPolarized B hZ h0D4X h0D5A
   /-- The square is a 2-fibre product, i.e. it *is* the base change. -/
-  isTwoFibreProduct : Bicategory.IsTwoFibreProduct
+  isTwoFibreProduct : CategoryTheory.Bicategory.IsTwoFibreProduct
     (⟨substack.toAlgebraicStack, toChart, toPolarized, comm⟩ :
-      Bicategory.TwoCommSq g (polarizedCurvesToCurvesAlgebraicOfPolarized B hZ h0D4X h0D5A))
+      CategoryTheory.Bicategory.TwoCommSq g (polarizedCurvesToCurvesAlgebraicOfPolarized B hZ h0D4X h0D5A))
 
 namespace PicardAmpleBaseChange
 
@@ -302,3 +304,4 @@ theorem
 end AlgebraicGeometry
 
 end
+end Stacks

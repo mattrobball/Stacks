@@ -67,17 +67,19 @@ followed by that of `Y`.
 * [Stacks Project, Tag 04YL](https://stacks.math.columbia.edu/tag/04YL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Factorizations through a closed subscheme of the base of a point -/
 
@@ -123,7 +125,7 @@ variable {D : CoherentPushforwardSituation B S hS}
 theorem isClosedImmersion_mapAt (hclosed : IsClosedImmersion B S hS D.π.hom)
     (T : SchemesOver D.base) : IsClosedImmersion B S hS (D.mapAt T).hom := by
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (D.isPullback_mapAt T).flip hclosed
@@ -154,7 +156,7 @@ def restrictObjectOfIsClosedImmersion (A : CoherentObject D.target)
     have hu : IsIso ((modulePullbackAdjunction B S hS (D.mapAt A.T)).unit.app A.F) :=
       (essImage_modulePushforward_iff_isIso_modulePullbackAdjunction_unit B S hS _ hi A.F).1 hA
     let e := asIso ((modulePullbackAdjunction B S hS (D.mapAt A.T)).unit.app A.F)
-    have : ((modulePullback B S hS (D.mapAt A.T)).obj A.F).IsQuasicoherentOnSite :=
+    have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (D.mapAt A.T)).obj A.F)) :=
       isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ A.F A.quasicoherent
     have h := isFlatOver_of_isFlatOver_modulePushforward B S hS (D.mapAt A.T) hi
       (D.target.projection A.T) ((modulePullback B S hS (D.mapAt A.T)).obj A.F)
@@ -215,9 +217,9 @@ def kernelUnitSituation (A : CoherentObject D.target) : ModuleMapSituation.{u, u
   F := kernel ((modulePullbackAdjunction B S hS (D.mapAt A.T)).unit.app A.F)
   G := A.F
   quasicoherent_F := by
-    have : ((𝟭 _).obj A.F).IsQuasicoherentOnSite := A.quasicoherent
-    have : ((modulePullback B S hS (D.mapAt A.T) ⋙ modulePushforward B S hS (D.mapAt A.T)).obj
-        A.F).IsQuasicoherentOnSite :=
+    have : (SheafOfModules.IsQuasicoherentOnSite ((𝟭 _).obj A.F)) := A.quasicoherent
+    have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (D.mapAt A.T) ⋙ modulePushforward B S hS (D.mapAt A.T)).obj
+        A.F)) :=
       isQuasicoherentOnSite_modulePushforward_isAffineHom B S hS (D.mapAt A.T)
         (isAffineHom_of_isClosedImmersion B S hS _ (isClosedImmersion_mapAt hclosed A.T)) _
         (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ A.F
@@ -305,7 +307,7 @@ theorem exists_twoFibreProductFst_pushforwardBased_iff_essImage (U : BigFppfOver
         (coherentBasedCategory D.target.categoryData).obj)
     (hy : y ⋙ (coherentBasedCategory D.target.categoryData).p = Over.map U.hom)
     (T : BigFppfOver B U.left.obj U.left.property) :
-    (∃ a, (TwoFibreProductOver.fst (Over.map U.hom)
+    (∃ a, (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
         (coherentBasedCategory D.source.categoryData).p
         (coherentBasedCategory D.target.categoryData).p y
         (pushforwardBased H).toFunctor).obj a = T) ↔
@@ -328,7 +330,7 @@ theorem exists_twoFibreProductFst_pushforwardBased_iff_essImage (U : BigFppfOver
       rw [← this]
       exact Functor.IsHomLift.map (p := D.target.categoryData.projection ⋙
         CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.target.Y) φ
-    have hiso : IsIso φ := Functor.isIso_of_isHomLift_id' _
+    have hiso : IsIso φ := CategoryTheory.Functor.isIso_of_isHomLift_id' _
       D.target.projection_isFiberedInGroupoids φ hlift'
     have hp : (D.target.categoryData.projection ⋙
         CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.target.Y) =
@@ -471,3 +473,4 @@ theorem isRepresentableByAlgebraicSpaces_and_isClosedImmersion_cohPushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -50,6 +50,7 @@ because `s' - s` kills `g` and the sequence is exact.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DifferentialGradedModule
@@ -251,3 +252,4 @@ theorem toHomotopyCategory_map_connectingHom_eq (f : Hom K L) (g : Hom L M)
   exact connectingHom_homotopic f g hfg s s' π π' hs hs' hπ hπ' hker hker'
 
 end DifferentialGradedModule
+end Stacks

@@ -28,6 +28,7 @@ the pushout is reduced as soon as `X` is.
 * [Stacks Project, Tag 0ECI](https://stacks.math.columbia.edu/tag/0ECI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -35,9 +36,10 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
-  [IsSchemeTheoreticallyDominant s.j]
+  [AlgebraicGeometry.IsSchemeTheoreticallyDominant s.j]
 
 /-- The map from `X` to the pushout is injective on sections over every open: those sections
 are a fibre product over the sections of `Z`, and the map from the sections of `Y` to those of
@@ -51,23 +53,23 @@ theorem pushoutInl_app_injective (U : (pushoutScheme s).Opens) :
 
 /-- The map from `X` to the pushout is scheme-theoretically dominant. -/
 instance pushoutInl_isSchemeTheoreticallyDominant :
-    IsSchemeTheoreticallyDominant (pushoutInl s) := by
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant (pushoutInl s) := by
   constructor
-  apply Scheme.IdealSheafData.ext
+  apply AlgebraicGeometry.Scheme.IdealSheafData.ext
   funext U
-  rw [Scheme.Hom.ker_apply]
+  rw [AlgebraicGeometry.Scheme.Hom.ker_apply]
   exact (RingHom.injective_iff_ker_eq_bot _).mp (pushoutInl_app_injective s U)
 
 /-- The map from `X` to the pushout is surjective: it is dominant, and it is closed because it
 is integral. -/
-instance pushoutInl_surjective : Surjective (pushoutInl s) :=
+instance pushoutInl_surjective : AlgebraicGeometry.Surjective (pushoutInl s) :=
   ⟨Set.range_eq_univ.mp <|
     (pushoutInl s).isClosedMap.isClosed_range.closure_eq ▸ (pushoutInl s).denseRange.closure_eq⟩
 
 /-- The pushout of a reduced scheme along a closed immersion and a dominant integral morphism
 is reduced. -/
-instance pushout_isReduced [IsReduced s.X] : IsReduced (pushoutScheme s) :=
-  IsSchemeTheoreticallyDominant.isReduced (pushoutInl s)
+instance pushout_isReduced [AlgebraicGeometry.IsReduced s.X] : AlgebraicGeometry.IsReduced (pushoutScheme s) :=
+  AlgebraicGeometry.IsSchemeTheoreticallyDominant.isReduced (pushoutInl s)
 
 /-- The pushout of an irreducible scheme along a closed immersion and a dominant integral
 morphism is irreducible. -/
@@ -83,3 +85,4 @@ instance pushout_compactSpace [CompactSpace s.X] : CompactSpace (pushoutScheme s
 end AlgebraicGeometry
 
 end
+end Stacks

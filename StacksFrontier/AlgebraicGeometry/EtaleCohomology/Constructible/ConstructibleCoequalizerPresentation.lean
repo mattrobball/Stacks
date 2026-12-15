@@ -52,13 +52,15 @@ coequalizer because every epimorphism of sheaves of sets is a regular epimorphis
 * [Stacks Project, Tag 03PU](https://stacks.math.columbia.edu/tag/03PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 attribute [local instance 2000] Sheaf.instHasFiniteColimits
@@ -78,7 +80,7 @@ private theorem compactSpace_constructibleStratification_piece
     (stratification : ConstructibleStratification B X ⊤)
     (index : Fin stratification.n) : CompactSpace (stratification.piece index).obj := by
   let inclusion := B.inclusion.map (stratification.inclusion index)
-  have : IsImmersion inclusion := stratification.isImmersion index
+  have : AlgebraicGeometry.IsImmersion inclusion := stratification.isImmersion index
   have : SpectralSpace X.obj := {}
   have : SpectralSpace (B.inclusion.obj X) := inferInstanceAs (SpectralSpace X.obj)
   have hconstructible : Topology.IsConstructible (Set.range inclusion.base) := by
@@ -105,7 +107,7 @@ private theorem exists_finiteEtaleRepresentatives_of_isConstructibleSetSheaf
         SmallEtale B (stratification.piece index).obj
           (stratification.piece index).property,
         ∀ index,
-          IsFinite (B.inclusion.map (representatives index).obj.hom) ∧
+          AlgebraicGeometry.IsFinite (B.inclusion.map (representatives index).obj.hom) ∧
           CompactSpace ((SmallEtale.toScheme B (stratification.piece index).obj
             (stratification.piece index).property).obj (representatives index)) ∧
           QuasiSeparatedSpace ((SmallEtale.toScheme B (stratification.piece index).obj
@@ -116,7 +118,7 @@ private theorem exists_finiteEtaleRepresentatives_of_isConstructibleSetSheaf
               (SmallEtale.topology B X.obj X.property)
               (SmallEtale.topology B (stratification.piece index).obj
                 (stratification.piece index).property)).obj F) ≅
-              (Sheaf.sheafifiedYoneda (SmallEtale.topology B
+              (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B
                 (stratification.piece index).obj
                 (stratification.piece index).property)).obj
                   (representatives index)) := by
@@ -127,18 +129,18 @@ private theorem exists_finiteEtaleRepresentatives_of_isConstructibleSetSheaf
       (stratification.piece index) _ hdesc).mp (hstratification index)
   refine ⟨stratification, representatives, fun index => ?_⟩
   let inclusion := B.inclusion.map (stratification.inclusion index)
-  have : IsImmersion inclusion := stratification.isImmersion index
+  have : AlgebraicGeometry.IsImmersion inclusion := stratification.isImmersion index
   have : QuasiSeparatedSpace (B.inclusion.obj X) :=
     inferInstanceAs (QuasiSeparatedSpace X.obj)
   have : QuasiSeparatedSpace (B.inclusion.obj (stratification.piece index)) :=
-    quasiSeparatedSpace_of_quasiSeparated inclusion
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated inclusion
   have : CompactSpace (B.inclusion.obj (stratification.piece index)) :=
     compactSpace_constructibleStratification_piece B X stratification index
   have := hfinite index
   exact ⟨hfinite index,
-    QuasiCompact.compactSpace_of_compactSpace
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
       (B.inclusion.map (representatives index).obj.hom),
-    quasiSeparatedSpace_of_quasiSeparated
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
       (B.inclusion.map (representatives index).obj.hom), hiso index⟩
 
 private theorem smallEtale_coveringSieve_pointwise
@@ -154,14 +156,14 @@ private theorem smallEtale_coveringSieve_pointwise
   | of U presieve hpresieve =>
       obtain ⟨cover, rfl, hcover⟩ :=
         (SmallEtale.mem_precoverage_iff B X.obj X.property).mp hpresieve
-      have hcover' : (cover.map T).presieve₀ ∈ Scheme.etalePrecoverage (T.obj U) := by
+      have hcover' : (cover.map T).presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage (T.obj U) := by
         have hbig : IsEtaleCovering
             ⟨U.obj.left, cover.map (SmallEtale.inclusion B X.obj X.property ⋙
               BigEtaleOver.forget B X.obj X.property)⟩ := hcover.1
         simpa [T, SmallEtale.toScheme, BigEtaleOver.toScheme,
           IsEtaleCovering, PreZeroHypercover.map] using hbig
       obtain ⟨index, preimage, hpreimage⟩ :=
-        ((Scheme.presieve₀_mem_precoverage_iff (cover.map T)).mp hcover').1 point
+        ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (cover.map T)).mp hcover').1 point
       exact ⟨cover.X index, cover.f index,
         Sieve.le_generate _ _ _ (Presieve.ofArrows.mk index), preimage, hpreimage⟩
   | top U =>
@@ -170,7 +172,7 @@ private theorem smallEtale_coveringSieve_pointwise
       obtain ⟨W, first, hfirst, preimage, hpreimage⟩ := ih (T.map arrow point)
       have hpb := (IsPullback.of_hasPullback first arrow).map T
       obtain ⟨lifted, hfirst', hsecond'⟩ :=
-        Scheme.exists_preimage_of_isPullback hpb preimage point hpreimage
+        AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hpb preimage point hpreimage
       refine ⟨pullback first arrow, pullback.snd first arrow, ?_, lifted, hsecond'⟩
       change R (pullback.snd first arrow ≫ arrow)
       rw [← pullback.condition]
@@ -179,16 +181,16 @@ private theorem smallEtale_coveringSieve_pointwise
       obtain ⟨V, first, hfirst, preimage, hpreimage⟩ := ihR point
       obtain ⟨W, second, hsecond, preimage', hpreimage'⟩ := ihlocal hfirst preimage
       refine ⟨W, second ≫ first, hsecond, preimage', ?_⟩
-      rw [Functor.map_comp, Scheme.Hom.comp_apply, hpreimage', hpreimage]
+      rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hpreimage', hpreimage]
 
 private theorem etale_map_left_of_hom_smallEtale
     (B : BigEtaleSite.{u}) (X : B.Scheme) {V U : SmallEtale B X.obj X.property} (arrow : V ⟶ U) :
-    Etale (B.inclusion.map arrow.hom.left) := by
-  have hcomp : Etale (B.inclusion.map arrow.hom.left ≫ B.inclusion.map U.obj.hom) := by
+    AlgebraicGeometry.Etale (B.inclusion.map arrow.hom.left) := by
+  have hcomp : AlgebraicGeometry.Etale (B.inclusion.map arrow.hom.left ≫ B.inclusion.map U.obj.hom) := by
     rw [← Functor.map_comp, Over.w]
     infer_instance
   have := hcomp
-  exact Etale.of_comp _ (B.inclusion.map U.obj.hom)
+  exact AlgebraicGeometry.Etale.of_comp _ (B.inclusion.map U.obj.hom)
 
 /-- An étale covering of the underlying scheme of `U` is refined by a covering family in the small
 étale site, indexed compatibly with the original family. -/
@@ -205,11 +207,11 @@ private theorem exists_smallEtale_refinement
     B.exists_covering_rep ⟨U.obj.left, family⟩ hfamily
   dsimp at htarget
   subst target
-  have hetale : ∀ index, Etale (B.inclusion.map (selected.f index)) :=
-    ((Scheme.presieve₀_mem_precoverage_iff (selected.map B.inclusion)).mp hselected.1).2
+  have hetale : ∀ index, AlgebraicGeometry.Etale (B.inclusion.map (selected.f index)) :=
+    ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (selected.map B.inclusion)).mp hselected.1).2
   let V : selected.I₀ → SmallEtale B X.obj X.property := fun index =>
     ⟨Over.mk (selected.f index ≫ U.obj.hom), by
-      change Etale (B.inclusion.map (selected.f index ≫ U.obj.hom))
+      change AlgebraicGeometry.Etale (B.inclusion.map (selected.f index ≫ U.obj.hom))
       rw [Functor.map_comp]
       have := hetale index
       infer_instance⟩
@@ -237,7 +239,7 @@ private theorem smallEtale_sieve_mem_of_jointlySurjective
       X index := (V index).obj.left
       f index := (arrows index).hom.left }
   have hfamily : IsEtaleCovering ⟨U.obj.left, family⟩ :=
-    (Scheme.presieve₀_mem_precoverage_iff (P := @Etale)
+    (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)
       (family.map B.inclusion)).mpr
         ⟨hcover, fun index => etale_map_left_of_hom_smallEtale B X (arrows index)⟩
   obtain ⟨J, W, selectedArrows, reindex, hmem, hobjects, harrows⟩ :=
@@ -263,7 +265,7 @@ private theorem smallEtale_isQuasiCompactObject
     (B : BigEtaleSite.{u}) (X : B.Scheme)
     (U : SmallEtale B X.obj X.property)
     [CompactSpace ((SmallEtale.toScheme B X.obj X.property).obj U)] :
-    (SmallEtale.topology B X.obj X.property).IsQuasiCompactObject U := by
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (SmallEtale.topology B X.obj X.property) U) := by
   classical
   intro cover hcover
   let T := SmallEtale.toScheme B X.obj X.property
@@ -273,7 +275,7 @@ private theorem smallEtale_isQuasiCompactObject
       ((Precoverage.mem_toGrothendieck_iff).mp hcover) point.down)
   choose indices factors hfactor using fun point : points =>
     (Sieve.mem_ofArrows_iff cover.X cover.f (arrows point)).mp (harrows point)
-  have hetale : ∀ point, Etale (T.map (arrows point)) := fun point =>
+  have hetale : ∀ point, AlgebraicGeometry.Etale (T.map (arrows point)) := fun point =>
     etale_map_left_of_hom_smallEtale B X (arrows point)
   have hopen : ∀ point, IsOpen (Set.range (T.map (arrows point))) := by
     intro point
@@ -307,7 +309,7 @@ private theorem exists_affine_cover_smallEtale
     ∃ (I : Type (u + 1)) (V : I → SmallEtale B X.obj X.property)
       (arrows : ∀ index, V index ⟶ U),
       Sieve.ofArrows V arrows ∈ SmallEtale.topology B X.obj X.property U ∧
-      ∀ index, IsAffine ((SmallEtale.toScheme B X.obj X.property).obj (V index)) := by
+      ∀ index, AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B X.obj X.property).obj (V index)) := by
   classical
   let T := (SmallEtale.toScheme B X.obj X.property).obj U
   let cover := T.affineCover
@@ -317,18 +319,18 @@ private theorem exists_affine_cover_smallEtale
         (Scheme.size_lt_of_isOpenImmersion (cover.f index.down) U.obj.left.property)
       f index := ObjectProperty.homMk (cover.f index.down) }
   have hfamily : IsEtaleCovering ⟨U.obj.left, family⟩ :=
-    (Scheme.presieve₀_mem_precoverage_iff (P := @Etale)
+    (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)
       (family.map B.inclusion)).mpr ⟨fun point => by
         obtain ⟨index, preimage, hpreimage⟩ := cover.exists_eq point
         exact ⟨⟨index⟩, preimage, hpreimage⟩, fun index => by
-        change Etale (cover.f index.down)
+        change AlgebraicGeometry.Etale (cover.f index.down)
         infer_instance⟩
   obtain ⟨J, V, arrows, reindex, hcover, hobjects, -⟩ :=
     exists_smallEtale_refinement B X U family hfamily
   refine ⟨J, V, arrows, hcover, fun index => ?_⟩
-  change IsAffine (B.inclusion.obj (V index).obj.left)
+  change AlgebraicGeometry.IsAffine (B.inclusion.obj (V index).obj.left)
   rw [hobjects index]
-  change IsAffine (cover.X (reindex index).down)
+  change AlgebraicGeometry.IsAffine (cover.X (reindex index).down)
   infer_instance
 
 private theorem exists_affineRepresentable_epi
@@ -336,17 +338,17 @@ private theorem exists_affineRepresentable_epi
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))) :
     ∃ (I : Type (u + 1)) (U : I → SmallEtale B X.obj X.property)
       (sections : ∀ index,
-        (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (U index) ⟶ F),
-      (∀ index, IsAffine ((SmallEtale.toScheme B X.obj X.property).obj (U index))) ∧
+        (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (U index) ⟶ F),
+      (∀ index, AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B X.obj X.property).obj (U index))) ∧
       Epi (Limits.Sigma.desc sections) := by
   classical
   let J := SmallEtale.topology B X.obj X.property
   let affineObjects := {U : SmallEtale B X.obj X.property //
-    IsAffine ((SmallEtale.toScheme B X.obj X.property).obj U)}
+    AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B X.obj X.property).obj U)}
   let I := Σ U : affineObjects, F.obj.obj (Opposite.op U.val)
   let U : I → SmallEtale B X.obj X.property := fun index => index.1.val
-  let sections : ∀ index, (Sheaf.sheafifiedYoneda J).obj (U index) ⟶ F :=
-    fun index => (Sheaf.sectionEquiv J).symm index.2
+  let sections : ∀ index, (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U index) ⟶ F :=
+    fun index => (CategoryTheory.Sheaf.sectionEquiv J).symm index.2
   refine ⟨I, U, sections, fun index => index.1.property, ?_⟩
   constructor
   intro G first second hequal
@@ -364,10 +366,10 @@ private theorem exists_affineRepresentable_epi
       second.hom.app (Opposite.op (V index)) (F.obj.map (arrows index).op element) := by
     let chosen : I := ⟨⟨V index, haffine index⟩, F.obj.map (arrows index).op element⟩
     have hcomponent := congrArg (fun morphism => Limits.Sigma.ι
-      (fun index => (Sheaf.sheafifiedYoneda J).obj (U index)) chosen ≫ morphism) hequal
+      (fun index => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U index)) chosen ≫ morphism) hequal
     rw [← Category.assoc, ← Category.assoc, Limits.Sigma.ι_comp_desc] at hcomponent
-    have hsection := congrArg (Sheaf.sectionEquiv J) hcomponent
-    simpa only [sections, chosen, Sheaf.sectionEquiv_comp,
+    have hsection := congrArg (CategoryTheory.Sheaf.sectionEquiv J) hcomponent
+    simpa only [sections, chosen, CategoryTheory.Sheaf.sectionEquiv_comp,
       Equiv.apply_symm_apply] using hsection
   simpa only [op_comp, Functor.map_comp, types_comp_apply,
     NatTrans.naturality_apply] using congrArg (G.obj.map factor.op) hequal_section
@@ -375,13 +377,13 @@ private theorem exists_affineRepresentable_epi
 private theorem exists_finite_epi_of_isQuasiCompact
     (B : BigEtaleSite.{u}) (X : B.Scheme)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
-    (hcompact : Sheaf.IsQuasiCompact F)
+    (hcompact : CategoryTheory.Sheaf.IsQuasiCompact F)
     {I : Type (u + 1)} (U : I → SmallEtale B X.obj X.property)
     (hU : ∀ index,
       CompactSpace ((SmallEtale.toScheme B X.obj X.property).obj (U index)) ∧
         QuasiSeparatedSpace ((SmallEtale.toScheme B X.obj X.property).obj (U index)))
     (sections : ∀ index,
-      (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (U index) ⟶ F)
+      (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (U index) ⟶ F)
     (hsections : Epi (Limits.Sigma.desc sections)) :
     ∃ (n : ℕ) (V : Fin n → SmallEtale B X.obj X.property),
       (∀ index, CompactSpace ((SmallEtale.toScheme B X.obj X.property).obj (V index)) ∧
@@ -392,11 +394,11 @@ private theorem exists_finite_epi_of_isQuasiCompact
           (Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))) :=
         HasFiniteColimits.out _
       ∃ p : (∐ fun index =>
-        (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (V index)) ⟶ F,
+        (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (V index)) ⟶ F,
         Epi p := by
   classical
   let J := SmallEtale.topology B X.obj X.property
-  let representatives := fun index => (Sheaf.sheafifiedYoneda J).obj (U index)
+  let representatives := fun index => (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U index)
   obtain ⟨selection, hfinite, hsurjective⟩ := hcompact I representatives sections
     ((Sheaf.isLocallySurjective_iff_epi (Limits.Sigma.desc sections)).mpr hsections)
   have := hfinite.fintype
@@ -412,7 +414,7 @@ private theorem exists_finite_epi_of_isQuasiCompact
 private theorem exists_finite_affineRepresentable_epi_of_isQuasiCompact
     (B : BigEtaleSite.{u}) (X : B.Scheme)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
-    (hcompact : Sheaf.IsQuasiCompact F) :
+    (hcompact : CategoryTheory.Sheaf.IsQuasiCompact F) :
     ∃ (n : ℕ) (U : Fin n → SmallEtale B X.obj X.property),
       (∀ index, CompactSpace ((SmallEtale.toScheme B X.obj X.property).obj (U index)) ∧
         QuasiSeparatedSpace ((SmallEtale.toScheme B X.obj X.property).obj (U index))) ∧
@@ -422,7 +424,7 @@ private theorem exists_finite_affineRepresentable_epi_of_isQuasiCompact
           (Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))) :=
         HasFiniteColimits.out _
       ∃ p : (∐ fun index =>
-        (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (U index)) ⟶ F,
+        (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (U index)) ⟶ F,
         Epi p := by
   obtain ⟨indices, U, sections, haffine, hepi⟩ := exists_affineRepresentable_epi B X F
   apply exists_finite_epi_of_isQuasiCompact B X F hcompact U _ sections hepi
@@ -474,8 +476,8 @@ private theorem isQuasiCompact_of_jointlyFaithful_restrictions
     [∀ index, PreservesColimitsOfSize.{u + 1, u + 1} (restriction index)]
     (hfaithful : JointlyFaithful restriction)
     (F : Sheaf J (Type (u + 1)))
-    (hcompact : ∀ index, Sheaf.IsQuasiCompact ((restriction index).obj F)) :
-    Sheaf.IsQuasiCompact F := by
+    (hcompact : ∀ index, CategoryTheory.Sheaf.IsQuasiCompact ((restriction index).obj F)) :
+    CategoryTheory.Sheaf.IsQuasiCompact F := by
   intro I G sections hsurjective
   have hepi : Epi (Limits.Sigma.desc sections) :=
     (Sheaf.isLocallySurjective_iff_epi _).mp hsurjective
@@ -506,7 +508,7 @@ private theorem isQuasiCompact_of_jointlyFaithful_restrictions
 private theorem isQuasiCompact_of_iso
     {C : Type (u + 1)} [Category.{u} C] (J : GrothendieckTopology C)
     {F G : Sheaf J (Type (u + 1))} (iso : F ≅ G)
-    (hcompact : Sheaf.IsQuasiCompact F) : Sheaf.IsQuasiCompact G := by
+    (hcompact : CategoryTheory.Sheaf.IsQuasiCompact F) : CategoryTheory.Sheaf.IsQuasiCompact G := by
   intro I objects sections hsurjective
   have hepi : Epi (Limits.Sigma.desc sections) :=
     (Sheaf.isLocallySurjective_iff_epi _).mp hsurjective
@@ -547,7 +549,7 @@ theorem isQuasiCompact_of_isConstructibleSetSheaf
           (SmallEtale.topology B X.obj X.property)
           (SmallEtale.topology B (Y i).obj (Y i).property)))
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
-    (hF : IsConstructibleSetSheaf B X F) : Sheaf.IsQuasiCompact F := by
+    (hF : IsConstructibleSetSheaf B X F) : CategoryTheory.Sheaf.IsQuasiCompact F := by
   obtain ⟨stratification, representatives, hrepresentatives⟩ :=
     exists_finiteEtaleRepresentatives_of_isConstructibleSetSheaf B X hdesc F hF
   let restriction := fun index : Fin stratification.n =>
@@ -579,7 +581,7 @@ theorem isQuasiCompact_of_isConstructibleSetSheaf
   obtain ⟨hfinite, hcompact, hseparated, ⟨iso⟩⟩ := hrepresentatives index
   let _ := hcompact
   exact isQuasiCompact_of_iso _ iso.symm
-    ((GrothendieckTopology.isQuasiCompactObject_iff_isQuasiCompact_sheafifiedYoneda _ _).mp
+    ((CategoryTheory.GrothendieckTopology.isQuasiCompactObject_iff_isQuasiCompact_sheafifiedYoneda _ _).mp
       (smallEtale_isQuasiCompactObject B (stratification.piece index)
         (representatives index)))
 
@@ -604,7 +606,7 @@ theorem isConstructibleSetSheaf_sigma_sheafifiedYoneda
       QuasiSeparatedSpace ((SmallEtale.toScheme B X.obj X.property).obj (W i)))
     (i : Discrete (Fin k)) :
     IsConstructibleSetSheaf B X
-      ((Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (W i.as)) := by
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (W i.as)) := by
   let _ : CompactSpace (W i.as).obj.left.obj := (hW i.as).1
   let _ : QuasiSeparatedSpace (W i.as).obj.left.obj := (hW i.as).2
   exact isConstructibleSetSheaf_sheafifiedYoneda B X (W i.as)
@@ -613,3 +615,4 @@ theorem isConstructibleSetSheaf_sigma_sheafifiedYoneda
 end AlgebraicGeometry
 
 end
+end Stacks

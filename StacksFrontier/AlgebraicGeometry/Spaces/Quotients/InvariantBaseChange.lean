@@ -77,15 +77,17 @@ it; the tag is registered on that property.
 * [Stacks Project, Tag 048H](https://stacks.math.columbia.edu/tag/048H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R U : Over Z}
   {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -362,3 +364,4 @@ add_to_stacks 048H "flat base change" AlgebraicGeometry.Space.IsFlat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

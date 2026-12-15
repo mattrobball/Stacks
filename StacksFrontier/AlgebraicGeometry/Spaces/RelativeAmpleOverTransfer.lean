@@ -26,17 +26,19 @@ This file records three formal properties used to assemble the proof of Stacks 0
 * `AlgebraicGeometry.Space.IsRelativelyAmpleOver.isRelativelyAmple_openSub`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Ampleness over a subfunctor is inherited by smaller subfunctors.** -/
 theorem IsRelativelyAmpleOver.mono {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
@@ -117,3 +119,4 @@ theorem IsRelativelyAmpleOver.isRelativelyAmple_openSub {X : AlgebraicSpaces B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -50,6 +50,7 @@ morphism of a category of elements lying over the identity forces its two elemen
 * [Stacks Project, Tag 06HY](https://stacks.math.columbia.edu/tag/06HY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -57,7 +58,7 @@ namespace Deformation
 /-! ### Schlessinger's conditions for a set-valued functor -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w t u₁ v₁
 
 /-- The comparison map from the value of a set-valued functor at the apex of a commutative
@@ -199,3 +200,4 @@ end
 end Deformation
 
 end
+end Stacks

@@ -49,7 +49,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable {k : Type u} [Field k] (N : ℕ) [NeZero N] (hN : IsUnit (N : k)) {S Xbar : Scheme.{u}}
   (q : S ⟶ Spec (.of k)) (fbar : Xbar ⟶ S) [IsProper fbar] [SmoothOfRelativeDimension 1 fbar]
-  [GeometricallyIrreducible fbar]
+  [AlgebraicGeometry.GeometricallyIrreducible fbar]
 
 include hN in
 /-- **The top-degree trace of a smooth projective curve**, from a primitive `N`-th root of unity
@@ -61,7 +61,7 @@ def properCurveTopTraceOfRootOfUnity {ζ : k} (hζ : IsPrimitiveRoot ζ N) :
       𝟭 (EtaleModules.{u, 0} (ZMod N) S) :=
   letI := isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
   have hX : IsUnit ((N : ℕ) : Γ(Xbar, ⊤)) := isUnit_natCast_sections k (fbar ≫ q) hN
-  have hY : IsUnit ((N : ℕ) : Γ(pullback fbar fbar, ⊤)) :=
+  have hY : IsUnit ((N : ℕ) : Γ(Limits.pullback fbar fbar, ⊤)) :=
     isUnit_natCast_sections k (pullback.fst fbar fbar ≫ fbar ≫ q) hN
   ((Stacks.ArtinSchreier.etaleModuleForgetZModFullyFaithful S N).whiskeringRight _).preimageIso
     (Functor.associator _ _ _ ≪≫

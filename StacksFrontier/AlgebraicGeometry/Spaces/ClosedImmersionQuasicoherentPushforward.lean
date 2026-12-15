@@ -60,15 +60,17 @@ missing input for a general morphism; for a representable affine one it is avail
 * [Stacks Project, Tag 04CJ](https://stacks.math.columbia.edu/tag/04CJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS}
 
 /-- **Stacks 03GA along a closed immersion of algebraic spaces.**  The inverse image `i^*F` of a
@@ -80,10 +82,10 @@ Stacks 03GA already available. -/
 @[stacks 03GA "the inverse image along a closed immersion of algebraic spaces"]
 theorem isQuasicoherentOnSite_modulePullback_of_isClosedImmersion (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
-    ((modulePullback B S hS i).obj F).IsQuasicoherentOnSite := by
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS i).obj F)) := by
   refine isQuasicoherentOnSite_of_coversTop_etaleModulePullback B S hS Z
-    (fun A : {A : SmallEtale B S hS X.obj // IsAffine (chartScheme A)} =>
+    (fun A : {A : SmallEtale B S hS X.obj // AlgebraicGeometry.IsAffine (chartScheme A)} =>
       (smallBaseChange B S hS i hi.rep).obj A.val)
     (coversTop_smallBaseChange_affineCharts B S hS i hi.rep) _ fun A => ?_
   set W := (smallBaseChange B S hS i hi.rep).obj A.val with hW
@@ -92,7 +94,7 @@ theorem isQuasicoherentOnSite_modulePullback_of_isClosedImmersion (i : Z ⟶ X)
   have hfac : ψ ≫ i =
       (smallBaseChange_projection B S hS i hi.rep).app A.val ≫ chartToSpace B S hS X A.val :=
     (smallBaseChange_isPullback B S hS i hi.rep A.val).w.symm
-  have hqc : ((modulePullback B S hS (ψ ≫ i)).obj F).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (ψ ≫ i)).obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_affineChartFactorization B S hS (ψ ≫ i) A.val A.property
       ((smallBaseChange_projection B S hS i hi.rep).app A.val) hfac F hF
   refine SheafOfModules.IsQuasicoherentOnSite.of_iso ?_ hqc
@@ -109,8 +111,8 @@ charts. -/
 @[stacks 03M9 "the direct image along a closed immersion of algebraic spaces"]
 theorem isQuasicoherentOnSite_modulePushforward_of_isClosedImmersion (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) (G : Modules.{u, u} B S hS Z.obj Z.property)
-    (hG : G.IsQuasicoherentOnSite) :
-    ((modulePushforward B S hS i).obj G).IsQuasicoherentOnSite :=
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS i).obj G)) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (IsCartesianOnAffineCharts.of_iso ((modulePushforwardChartIso B S hS i hi.rep).app G).symm
       (isCartesianOnAffineCharts_smallBaseChangeModulePushforward B S hS i hi.rep G
@@ -120,3 +122,4 @@ theorem isQuasicoherentOnSite_modulePushforward_of_isClosedImmersion (i : Z ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -47,15 +47,17 @@ of the two test objects is introduced inside a tactic proof, by
 * [Stacks Project, Tag 04WX](https://stacks.math.columbia.edu/tag/04WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- A localized big fppf site has all finite limits. This is the finite completeness of
@@ -151,3 +153,4 @@ theorem exists_covering_arrow_restrict_pair (W W' : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

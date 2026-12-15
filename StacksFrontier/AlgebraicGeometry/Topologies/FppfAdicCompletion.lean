@@ -15,13 +15,15 @@ the image of a subtype of `ℕ → R`, so its cardinality is at most `#R ^ ℵ�
 * `AlgebraicGeometry.BigFppfSite.contains_spec_adicCompletion`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Cardinal
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfSite
 
@@ -32,8 +34,8 @@ variable (B : BigFppfSite.{u})
 completion is the image of a subtype of `ℕ → R`, so its cardinality is at most `#R ^ ℵ₀`, which
 is at most `size (Spec R) ^ ℵ₀`. -/
 theorem contains_spec_adicCompletion {R : Type u} [CommRing R]
-    (hR : B.Contains (Spec (.of R))) (I : Ideal R) :
-    B.Contains (Spec (.of (AdicCompletion I R))) := by
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (I : Ideal R) :
+    B.Contains (AlgebraicGeometry.Spec (.of (AdicCompletion I R))) := by
   refine Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     (.of (AdicCompletion I R)) hR ((cardinal_mk_adicCompletion_le I).trans ?_)
   refine Cardinal.power_le_power_right ?_
@@ -45,3 +47,4 @@ end BigFppfSite
 end AlgebraicGeometry
 
 end
+end Stacks

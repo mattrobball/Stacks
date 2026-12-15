@@ -73,9 +73,10 @@ derived categories keep the independent hom universes `d` and `d₀` of
 * [Stacks Project, Tag 0DIY](https://stacks.math.columbia.edu/tag/0DIY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
 universe d d₀ v' u u'
 
@@ -198,7 +199,7 @@ omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 /-- The reduction triangle has square-zero first morphism. -/
 theorem hasSquareZeroMor₁
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (O))))) :
-    (R.triangle K).HasSquareZeroMor₁ :=
+    (CategoryTheory.Pretriangulated.Triangle.HasSquareZeroMor₁ (R.triangle K)) :=
   fun s => R.idealInclusion_comp_eq_zero K _ s
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
@@ -207,9 +208,9 @@ second morphism exactly when it fixes the unit of the adjunction. -/
 theorem mem_triangle_autFixingMor₂_iff
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (O)))))
     (φ : Aut K) :
-    φ ∈ (R.triangle K).autFixingMor₂ ↔
+    φ ∈ (CategoryTheory.Pretriangulated.Triangle.autFixingMor₂ (R.triangle K)) ↔
       φ.asIso.hom ≫ R.adjunction.unit.app K = R.adjunction.unit.app K :=
-  Triangle.mem_autFixingMor₂ (R.triangle K)
+  CategoryTheory.Pretriangulated.Triangle.mem_autFixingMor₂ (R.triangle K)
 
 /-- The connecting map of the reduction triangle of `K`, with its source and target written
 out: postcomposition with the morphism `(K ⊗^L O₀)⟦-1⟧ ⟶ K ⊗^L I` of the inverse rotation. -/
@@ -217,7 +218,7 @@ noncomputable def reductionConnecting
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (O))))) :
     (K ⟶ (R.restriction.obj (T.baseChange.obj K))⟦(-1 : ℤ)⟧) →+
       (K ⟶ R.restriction.obj (idealTensor.obj (T.baseChange.obj K))) :=
-  (R.triangle K).connecting
+  (CategoryTheory.Pretriangulated.Triangle.connecting (R.triangle K))
 
 /-- The unipotent automorphisms along the inclusion of the ideal part, with the source group
 written out. -/
@@ -225,15 +226,15 @@ noncomputable def reductionUnipotentHom
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (O))))) :
     Multiplicative (K ⟶ R.restriction.obj (idealTensor.obj (T.baseChange.obj K))) →*
       Aut K :=
-  Triangle.unipotentHom (R.hasSquareZeroMor₁ K)
+  CategoryTheory.Pretriangulated.Triangle.unipotentHom (R.hasSquareZeroMor₁ K)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 /-- The unipotent automorphisms along the ideal part are exactly the automorphisms of `K`
 fixing the unit of the adjunction. -/
 theorem reductionUnipotentHom_range
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (O))))) :
-    (R.reductionUnipotentHom K).range = (R.triangle K).autFixingMor₂ :=
-  Triangle.unipotentHom_range (R.triangle_mem_distTriang K) (R.hasSquareZeroMor₁ K)
+    (R.reductionUnipotentHom K).range = (CategoryTheory.Pretriangulated.Triangle.autFixingMor₂ (R.triangle K)) :=
+  CategoryTheory.Pretriangulated.Triangle.unipotentHom_range (R.triangle_mem_distTriang K) (R.hasSquareZeroMor₁ K)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 /-- The kernel of the unipotent automorphism map is the image of the connecting map of the
@@ -242,7 +243,7 @@ theorem reductionUnipotentHom_ker
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (O))))) :
     (R.reductionUnipotentHom K).ker =
       AddSubgroup.toSubgroup (R.reductionConnecting K).range :=
-  Triangle.unipotentHom_ker (R.triangle_mem_distTriang K) (R.hasSquareZeroMor₁ K)
+  CategoryTheory.Pretriangulated.Triangle.unipotentHom_ker (R.triangle_mem_distTriang K) (R.hasSquareZeroMor₁ K)
 
 /-- The adjunction between derived base change and restriction of scalars, as an isomorphism
 of the additive groups of morphisms. -/
@@ -273,7 +274,7 @@ omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 /-- An automorphism of `K` has trivial derived base change exactly when it fixes the unit of
 the adjunction, by the universal property of the unit. -/
 theorem automorphismsOfLift_eq_autFixingMor₂ :
-    automorphismsOfLift T L = (R.triangle L.K.obj).autFixingMor₂ := by
+    automorphismsOfLift T L = (CategoryTheory.Pretriangulated.Triangle.autFixingMor₂ (R.triangle L.K.obj)) := by
   have hiff : ∀ φ : Aut L.K.obj, T.baseChange.map φ.asIso.hom = 𝟙 _ ↔
       φ.asIso.hom ≫ R.adjunction.unit.app L.K.obj = R.adjunction.unit.app L.K.obj := by
     intro φ
@@ -391,3 +392,4 @@ end Lift
 end Deformation.ComplexLift
 
 end
+end Stacks

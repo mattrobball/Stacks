@@ -56,7 +56,8 @@ universe.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat Opposite
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.TopCat Opposite
 
 universe u
 
@@ -94,7 +95,7 @@ lemma ofSection_map {W : Opens Z} {V V' : Opens Y} (j : V ⟶ V') (hV : ∀ z : 
     (s : 𝒢.obj (op V')) :
     ofSection hV (𝒢.map j.op s) = ofSection (fun z ↦ j.le (hV z)) s := by
   refine ext fun z ↦ ?_
-  rw [ofSection_val, ofSection_val, 𝒢.germOfSize_res_apply j (g z.val) (hV z) s]
+  rw [ofSection_val, ofSection_val, (Stacks.TopCat.Presheaf.germOfSize_res_apply 𝒢 j (g z.val) (hV z) s)]
 
 /-- The preimage of an open subset of `Y` under a continuous map `g : Z → Y`, as an open subset
 of `Z`.  It is the largest open on which the germwise pullback of a section of `𝒢` over `V` is
@@ -129,13 +130,13 @@ lemma germ_ofSection_eq_iff (hg : Continuous g) {z : Z} {V V' : Opens Y} {W W' :
     (s : 𝒢.obj (op V)) (s' : 𝒢.obj (op V')) :
     (sheaf g 𝒢).presheaf.germ W z hzW (ofSection hV s) =
         (sheaf g 𝒢).presheaf.germ W' z hzW' (ofSection hV' s') ↔
-      𝒢.germOfSize V (g z) (hV ⟨z, hzW⟩) s = 𝒢.germOfSize V' (g z) (hV' ⟨z, hzW'⟩) s' := by
+      (Stacks.TopCat.Presheaf.germOfSize 𝒢 V (g z) (hV ⟨z, hzW⟩) s) = (Stacks.TopCat.Presheaf.germOfSize 𝒢 V' (g z) (hV' ⟨z, hzW'⟩) s') := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · obtain ⟨W₀, hz₀, i, i', he⟩ := (sheaf g 𝒢).presheaf.germ_eq z hzW hzW' _ _ h
     have hval := congrArg (fun σ ↦ σ.val ⟨z, hz₀⟩) he
     simp only [val_map_apply, ofSection_val, Opens.val_apply] at hval
     exact eq_of_heq ((Sigma.mk.injEq _ _ _ _).mp hval).2
-  · obtain ⟨V₀, hz₀, j, j', hj⟩ := 𝒢.germOfSize_eq (g z) (hV ⟨z, hzW⟩) (hV' ⟨z, hzW'⟩) s s' h
+  · obtain ⟨V₀, hz₀, j, j', hj⟩ := (Stacks.TopCat.Presheaf.germOfSize_eq 𝒢 (g z) (hV ⟨z, hzW⟩) (hV' ⟨z, hzW'⟩) s s' h)
     set A : Opens Z := W ⊓ W' ⊓ preimageOpens hg V₀
     have hle : A ≤ W := inf_le_left.trans inf_le_left
     have hle' : A ≤ W' := inf_le_left.trans inf_le_right
@@ -165,7 +166,7 @@ lemma germOfSection_map (hg : Continuous g) (𝒢 : Y.Presheaf (Type u)) {z : Z}
     (hA : g z ∈ A) (hB : g z ∈ B) (j : B ⟶ A) (s : 𝒢.obj (op A)) :
     germOfSection hg 𝒢 B hB (𝒢.map j.op s) = germOfSection hg 𝒢 A hA s := by
   unfold germOfSection
-  exact (germ_ofSection_eq_iff hg hB hA _ _ _ _).2 (𝒢.germOfSize_res_apply j (g z) hB s)
+  exact (germ_ofSection_eq_iff hg hB hA _ _ _ _).2 ((Stacks.TopCat.Presheaf.germOfSize_res_apply 𝒢 j (g z) hB s))
 
 /-- The cocone on the diagram computing `𝒢_{g z}` whose vertex is `(g⁻¹𝒢)_z`: a section of `𝒢`
 on an open neighbourhood `V` of `g z` goes to the germ at `z` of its germwise pullback on
@@ -185,15 +186,15 @@ def stalkCocone (hg : Continuous g) (𝒢 : Y.Presheaf (Type u)) (z : Z) :
 inverse image `g⁻¹𝒢` at `z`.  It is bijective (`GermPullback.bijective_stalkMap`).  This is the
 computation of the stalks of an inverse image used in Stacks 0D90. -/
 def stalkMap (hg : Continuous g) (𝒢 : Y.Presheaf (Type u)) (z : Z) :
-    𝒢.stalkOfSize (g z) ⟶ (sheaf g 𝒢).presheaf.stalk z :=
+    (Stacks.TopCat.Presheaf.stalkOfSize 𝒢 (g z)) ⟶ (sheaf g 𝒢).presheaf.stalk z :=
   colimit.desc _ (stalkCocone hg 𝒢 z)
 
 /-- `stalkMap` sends the germ at `g z` of a section `s` of `𝒢` on `V` to the germ at `z` of the
 germwise pullback of `s` on `g⁻¹(V)` (Stacks 0D90). -/
 lemma stalkMap_germ_preimageOpens (hg : Continuous g) (𝒢 : Y.Presheaf (Type u)) (z : Z)
     {V : Opens Y} (hz : g z ∈ V) (s : 𝒢.obj (op V)) :
-    stalkMap hg 𝒢 z (𝒢.germOfSize V (g z) hz s) = germOfSection hg 𝒢 V hz s := by
-  have hι : 𝒢.germOfSize V (g z) hz ≫ stalkMap hg 𝒢 z =
+    stalkMap hg 𝒢 z ((Stacks.TopCat.Presheaf.germOfSize 𝒢 V (g z) hz s)) = germOfSection hg 𝒢 V hz s := by
+  have hι : (Stacks.TopCat.Presheaf.germOfSize 𝒢 V (g z) hz) ≫ stalkMap hg 𝒢 z =
       (stalkCocone hg 𝒢 z).ι.app (op (⟨V, hz⟩ : OpenNhds (g z))) :=
     colimit.ι_desc (stalkCocone hg 𝒢 z) (op (⟨V, hz⟩ : OpenNhds (g z)))
   exact ConcreteCategory.congr_hom hι s
@@ -203,7 +204,7 @@ germwise pullback of `s`, computed over any open `W` containing `z` which `g` ma
 (Stacks 0D90). -/
 lemma stalkMap_germ (hg : Continuous g) (𝒢 : Y.Presheaf (Type u)) (z : Z) {V : Opens Y}
     (hz : g z ∈ V) {W : Opens Z} (hzW : z ∈ W) (hV : ∀ x : W, g x.val ∈ V) (s : 𝒢.obj (op V)) :
-    stalkMap hg 𝒢 z (𝒢.germOfSize V (g z) hz s) =
+    stalkMap hg 𝒢 z ((Stacks.TopCat.Presheaf.germOfSize 𝒢 V (g z) hz s)) =
       (sheaf g 𝒢).presheaf.germ W z hzW (ofSection hV s) := by
   rw [stalkMap_germ_preimageOpens hg 𝒢 z hz s]
   exact (germ_ofSection_eq_iff hg hz hzW _ hV s s).2 rfl
@@ -216,8 +217,8 @@ Stacks 0D90. -/
 theorem bijective_stalkMap (hg : Continuous g) (𝒢 : Y.Presheaf (Type u)) (z : Z) :
     Function.Bijective (stalkMap hg 𝒢 z) := by
   refine ⟨fun ξ ξ' h ↦ ?_, fun a ↦ ?_⟩
-  · obtain ⟨V, hz, s, rfl⟩ := 𝒢.exists_germOfSize_eq ξ
-    obtain ⟨V', hz', s', rfl⟩ := 𝒢.exists_germOfSize_eq ξ'
+  · obtain ⟨V, hz, s, rfl⟩ := (Stacks.TopCat.Presheaf.exists_germOfSize_eq 𝒢 ξ)
+    obtain ⟨V', hz', s', rfl⟩ := (Stacks.TopCat.Presheaf.exists_germOfSize_eq 𝒢 ξ')
     rw [stalkMap_germ_preimageOpens hg 𝒢 z hz s,
       stalkMap_germ_preimageOpens hg 𝒢 z hz' s'] at h
     unfold germOfSection at h
@@ -225,20 +226,21 @@ theorem bijective_stalkMap (hg : Continuous g) (𝒢 : Y.Presheaf (Type u)) (z :
       (fun x : preimageOpens hg V ↦ mem_preimageOpens.mp x.property)
       (fun x : preimageOpens hg V' ↦ mem_preimageOpens.mp x.property) s s').1 h
   · obtain ⟨V, W, hzW, hV, s, h⟩ := exists_ofSection_germ_eq a
-    exact ⟨𝒢.germOfSize V (g z) (hV ⟨z, hzW⟩) s,
+    exact ⟨(Stacks.TopCat.Presheaf.germOfSize 𝒢 V (g z) (hV ⟨z, hzW⟩) s),
       (stalkMap_germ hg 𝒢 z (hV ⟨z, hzW⟩) hzW hV s).trans h⟩
 
 /-- **The stalks of an inverse image.** The stalk of the inverse image `g⁻¹𝒢` at `z` is the
 stalk of `𝒢` at `g z`, via `GermPullback.stalkMap` (Stacks 0D90). -/
 def stalkMapEquiv (hg : Continuous g) (𝒢 : Y.Presheaf (Type u)) (z : Z) :
-    𝒢.stalkOfSize (g z) ≃ (sheaf g 𝒢).presheaf.stalk z :=
+    (Stacks.TopCat.Presheaf.stalkOfSize 𝒢 (g z)) ≃ (sheaf g 𝒢).presheaf.stalk z :=
   Equiv.ofBijective _ (bijective_stalkMap hg 𝒢 z)
 
 /-- `stalkMapEquiv` is `stalkMap` (Stacks 0D90). -/
 @[simp]
 lemma stalkMapEquiv_apply (hg : Continuous g) (𝒢 : Y.Presheaf (Type u)) (z : Z)
-    (ξ : 𝒢.stalkOfSize (g z)) : stalkMapEquiv hg 𝒢 z ξ = stalkMap hg 𝒢 z ξ := rfl
+    (ξ : (Stacks.TopCat.Presheaf.stalkOfSize 𝒢 (g z))) : stalkMapEquiv hg 𝒢 z ξ = stalkMap hg 𝒢 z ξ := rfl
 
 end GermPullback
 
 end
+end Stacks

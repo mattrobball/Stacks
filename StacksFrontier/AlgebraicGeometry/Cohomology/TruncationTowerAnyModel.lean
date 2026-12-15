@@ -117,7 +117,7 @@ itself — is not established here.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -467,17 +467,17 @@ theorem isIso_to_isDerivedLimit_truncGETower_of_isQuasicoherent
   refine isIso_to_isDerivedLimit_truncGETower
     (hD := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) (hP := hprod)
     X.ringCatSheaf E X.affineOpens
-    (fun U => ⟨X.affineZeroHypercover U, X.affineZeroHypercover_sieve₀_mem U,
-      fun i => X.isAffineOpen_affineZeroHypercover_X U i⟩)
-    (fun _ _ _ => 0) (fun V _ => X.affineCoverings V)
-    (fun _ _ _ hU => X.sieve₀_mem_of_mem_affineCoverings hU)
+    (fun U => ⟨(AlgebraicGeometry.Scheme.affineZeroHypercover X U), (AlgebraicGeometry.Scheme.affineZeroHypercover_sieve₀_mem X U),
+      fun i => (AlgebraicGeometry.Scheme.isAffineOpen_affineZeroHypercover_X X U i)⟩)
+    (fun _ _ _ => 0) (fun V _ => (AlgebraicGeometry.Scheme.affineCoverings X V))
+    (fun _ _ _ hU => (AlgebraicGeometry.Scheme.sieve₀_mem_of_mem_affineCoverings X hU))
     (fun _ _ U hU => by
-      obtain ⟨W, hW, hh⟩ := X.exists_mem_affineCoverings_nonempty_hom U hU
+      obtain ⟨W, hW, hh⟩ := (AlgebraicGeometry.Scheme.exists_mem_affineCoverings_nonempty_hom X U hU)
       exact ⟨W, hW, hh⟩)
     ?_ L c q δ hL hc
   intro V hV 𝒰 h𝒰 i p m hm
   exact Stacks.Cohomology.isZero_moduleCohomology_of_isAffineOpen X _ (hE (m - (p : ℤ)))
-    (𝒰.X i) (X.isAffineOpen_of_mem_affineCoverings h𝒰 i) p (by exact_mod_cast hm)
+    (𝒰.X i) ((AlgebraicGeometry.Scheme.isAffineOpen_of_mem_affineCoverings X h𝒰 i)) p (by exact_mod_cast hm)
 
 end Stacks.TruncationTower
 

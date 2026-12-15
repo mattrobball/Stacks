@@ -19,10 +19,11 @@ See `StacksFrontier.Deformation.ToposThickening.ModulesOnThickening.FixedAction`
 * [Stacks Project, Tag 08MF](https://stacks.math.columbia.edu/tag/08MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w' e
@@ -68,12 +69,12 @@ the action of the target extension. -/
 private lemma extensionActionMap_naturality (hi : FirstOrderThickening i)
     {F K L : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj K) 0)
-    (E' : Abelian.YonedaExtension
+    (E' : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
@@ -307,7 +308,7 @@ presentation, whose ideal quotient is the kernel module of the extension. -/
 private lemma extensionActionMap_mono_of_flat_presentation (hi : FirstOrderThickening i)
     {F Q : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
@@ -378,7 +379,7 @@ private lemma extensionActionMap_mono_of_flat_presentation (hi : FirstOrderThick
     intro A k hk
     exact CokernelCofork.IsColimit.desc' hq k (by rwa [← ht])
   have hmono : Mono (R.map (extensionActionMap hi E).val) :=
-    Abelian.mono_of_cokernel_diagram t l q (by rw [← Category.assoc, ht]; exact wq) hq'
+    CategoryTheory.Abelian.mono_of_cokernel_diagram t l q (by rw [← Category.assoc, ht]; exact wq) hq'
       b.val hb _ hd
   have : R.Faithful := hi.restrictScalarsFullyFaithful.faithful
   exact R.mono_of_mono_map hmono
@@ -393,7 +394,7 @@ private lemma exists_extension_with_mono_action (hi : FirstOrderThickening i)
     ∃ (Q : SheafOfModules.{w'}
         (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor
           i.toToposHom).obj X.O)))
-      (E : Abelian.YonedaExtension
+      (E : CategoryTheory.Abelian.YonedaExtension
         ((SheafOfModules.restrictScalars
           (structureRingMap i)).obj F)
         ((SheafOfModules.restrictScalars
@@ -407,7 +408,7 @@ private lemma exists_extension_with_mono_action (hi : FirstOrderThickening i)
   have hS : (ShortComplex.mk (kernel.ι p) p (kernel.condition p)).ShortExact :=
     { exact := ShortComplex.exact_kernel p }
   obtain ⟨Q, q, wq, ⟨hq⟩⟩ := exists_idealQuotient hi (kernel p)
-  obtain ⟨E, u, hu, hg⟩ := Abelian.shortExact_pushout hS q
+  obtain ⟨E, u, hu, hg⟩ := CategoryTheory.Abelian.shortExact_pushout hS q
   exact ⟨Q, E, extensionActionMap_mono_of_flat_presentation hi E (kernel.ι p) p
     (kernel.condition p) hS hH q wq hq u hu hg⟩
 
@@ -418,13 +419,13 @@ quotient structure sheaf: the ideal annihilates its middle term, so that term de
 private lemma zeroAction_extension_descend (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj K) 0)
     (hE : (extensionActionMap hi E).val = 0) :
-    ∃ (D : Abelian.YonedaExtension F K 0)
+    ∃ (D : CategoryTheory.Abelian.YonedaExtension F K 0)
       (e : (SheafOfModules.restrictScalars
         (structureRingMap i)).obj D.Z.left ≅
           E.Z.left),
@@ -437,7 +438,7 @@ private lemma zeroAction_extension_descend (hi : FirstOrderThickening i)
   have hex := restrictScalars_exact α
   have : PreservesFiniteLimits (SheafOfModules.restrictScalars.{w'} α) := hex.1
   have : PreservesFiniteColimits (SheafOfModules.restrictScalars.{w'} α) := hex.2
-  apply Abelian.yonedaExtension_descend (SheafOfModules.restrictScalars α)
+  apply CategoryTheory.Abelian.yonedaExtension_descend (SheafOfModules.restrictScalars α)
     hi.restrictScalarsFullyFaithful E
   exact (hi.essImage_restrictScalars_iff E.Z.left).2
     (middle_smul_eq_zero_of_extensionActionMap_eq_zero hi E hE)
@@ -451,12 +452,12 @@ private lemma extensionClass_pushout
     [HasExt.{e} (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
     {F K L : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj K) 0)
-    (E' : Abelian.YonedaExtension
+    (E' : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
@@ -484,7 +485,7 @@ private lemma actionOfExt_pushout
     (hi : FirstOrderThickening i)
     {F K L : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
@@ -497,7 +498,7 @@ private lemma actionOfExt_pushout
       (extensionActionMap hi E).val ≫ γ := by
   let R := SheafOfModules.restrictScalars
     (structureRingMap i)
-  obtain ⟨E', u, hu, hg⟩ := Abelian.shortExact_pushout (yonedaExtension_shortExact E) (R.map γ)
+  obtain ⟨E', u, hu, hg⟩ := CategoryTheory.Abelian.shortExact_pushout (yonedaExtension_shortExact E) (R.map γ)
   rw [extensionClass_pushout E E' γ u hu hg, actionOfExt_extensionClass]
   exact (extensionActionMap_naturality hi E E' γ u hu hg).symm
 
@@ -517,14 +518,14 @@ private noncomputable def obstructionFromMonoAction
       ((pushforwardCommRingFunctor i.toToposHom).obj X.O)).obj hi.I).obj F ⟶ K)
     {Q : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj Q) 0)
     (hdm : Mono (extensionActionMap hi E).val) :
     { o : Abelian.Ext F K 2 //
-      o = 0 ↔ ∃ E' : Abelian.YonedaExtension
+      o = 0 ↔ ∃ E' : CategoryTheory.Abelian.YonedaExtension
         ((SheafOfModules.restrictScalars
           (structureRingMap i)).obj F)
         ((SheafOfModules.restrictScalars
@@ -544,13 +545,13 @@ private noncomputable def obstructionFromMonoAction
   have : Mono d := hdm
   have hS : (ShortComplex.mk d q (cokernel.condition d)).ShortExact :=
     ShortComplex.ShortExact.mk' (ShortComplex.exact_cokernel d) inferInstance inferInstance
-  let P := Classical.choose (Abelian.shortExact_pushout hS c)
-  let uP := Classical.choose (Classical.choose_spec (Abelian.shortExact_pushout hS c))
+  let P := Classical.choose (CategoryTheory.Abelian.shortExact_pushout hS c)
+  let uP := Classical.choose (Classical.choose_spec (CategoryTheory.Abelian.shortExact_pushout hS c))
   have hPu : d ≫ uP = c ≫ P.f :=
-    (Classical.choose_spec (Classical.choose_spec (Abelian.shortExact_pushout hS c))).1
+    (Classical.choose_spec (Classical.choose_spec (CategoryTheory.Abelian.shortExact_pushout hS c))).1
   have hPg : uP ≫ P.g = q :=
-    (Classical.choose_spec (Classical.choose_spec (Abelian.shortExact_pushout hS c))).2
-  let hpush := Abelian.shortExact_pushout (yonedaExtension_shortExact E) (R.map q)
+    (Classical.choose_spec (Classical.choose_spec (CategoryTheory.Abelian.shortExact_pushout hS c))).2
+  let hpush := CategoryTheory.Abelian.shortExact_pushout (yonedaExtension_shortExact E) (R.map q)
   let D' := Classical.choose hpush
   let uD := Classical.choose (Classical.choose_spec hpush)
   have hDu : E.f ≫ uD = R.map q ≫ D'.f :=
@@ -570,7 +571,7 @@ private noncomputable def obstructionFromMonoAction
     (yonedaExtension_shortExact P).extClass (by decide), ?_⟩
   have hDc : R.mapExtAddHom F (cokernel d) 1 (yonedaExtension_shortExact D).extClass =
       extensionClass F (cokernel d) D' :=
-    R.mapExtAddHom_extClass_of_yoneda_iso D D' mD hmD₁ hmD₂
+    (CategoryTheory.Functor.mapExtAddHom_extClass_of_yoneda_iso R D D' mD hmD₁ hmD₂)
   have hxy : ((extensionClass F Q E).comp (Abelian.Ext.mk₀ (R.map uP)) (add_zero 1)).comp
       (Abelian.Ext.mk₀ (R.map P.g)) (add_zero 1) =
       R.mapExtAddHom F (cokernel d) 1 (yonedaExtension_shortExact D).extClass := by
@@ -587,7 +588,7 @@ private noncomputable def obstructionFromMonoAction
   have hc : actionExtAddHom hi F Q (extensionClass F Q E) ≫ uP = c ≫ P.f := by
     change actionOfExt hi F Q (extensionClass F Q E) ≫ uP = _
     rwa [actionOfExt_extensionClass]
-  refine (Abelian.boundary_eq_zero_iff_exists_action R F _ (actionExtAddHom hi F) ha
+  refine (CategoryTheory.Abelian.boundary_eq_zero_iff_exists_action R F _ (actionExtAddHom hi F) ha
     (fun L x => actionExtAddHom_eq_zero_iff hi F L x) (yonedaExtension_shortExact P) uP
     (extensionClass F Q E) c hc (yonedaExtension_shortExact D).extClass hxy).trans ?_
   constructor
@@ -629,7 +630,7 @@ theorem existenceObstructionClass_eq_zero_iff
     (c : ((Stacks.SheafOfModules.Tensor.sheafTensor
       ((pushforwardCommRingFunctor i.toToposHom).obj X.O)).obj hi.I).obj F ⟶ K) :
     existenceObstructionClass hi F K c = 0 ↔
-      ∃ E : Abelian.YonedaExtension
+      ∃ E : CategoryTheory.Abelian.YonedaExtension
         ((SheafOfModules.restrictScalars
           (structureRingMap i)).obj F)
         ((SheafOfModules.restrictScalars
@@ -645,3 +646,4 @@ end ExistenceObstruction
 end Deformation.ToposThickening
 
 end
+end Stacks

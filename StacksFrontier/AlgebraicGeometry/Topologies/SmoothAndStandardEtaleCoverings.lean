@@ -37,53 +37,57 @@ smooth coverings and the standard étale coverings, and records that every Zaris
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A standard étale covering of an affine scheme `T`: a finite family of étale morphisms
 `f i : U i ⟶ T` with affine sources whose images cover `T`, that is, the étale case of
 `AlgebraicGeometry.IsStandardCovering`. -/
 @[stacks 0219]
-public abbrev IsStandardEtaleCovering {T : Scheme.{u}} [IsAffine T] {I : Type v}
-    (U : I → Scheme.{u}) (f : ∀ i, U i ⟶ T) : Prop :=
+public abbrev IsStandardEtaleCovering {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] {I : Type v}
+    (U : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, U i ⟶ T) : Prop :=
   IsStandardCovering .etale U f
 
 /-- A family is a standard étale covering of an affine scheme exactly when it is finite, has
 affine sources, is jointly surjective and consists of étale morphisms. -/
-public theorem isStandardEtaleCovering_iff {T : Scheme.{u}} [IsAffine T] {I : Type v}
-    {U : I → Scheme.{u}} {f : ∀ i, U i ⟶ T} :
+public theorem isStandardEtaleCovering_iff {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] {I : Type v}
+    {U : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, U i ⟶ T} :
     IsStandardEtaleCovering U f ↔
-      Finite I ∧ (∀ i, IsAffine (U i)) ∧ (⋃ i, Set.range (f i)) = Set.univ ∧
-        ∀ i, Etale (f i) :=
+      Finite I ∧ (∀ i, AlgebraicGeometry.IsAffine (U i)) ∧ (⋃ i, Set.range (f i)) = Set.univ ∧
+        ∀ i, AlgebraicGeometry.Etale (f i) :=
   ⟨fun h ↦ ⟨h.finite_index, h.affine_source, h.jointly_surjective, h.standard⟩,
       fun ⟨h₁, h₂, h₃, h₄⟩ ↦ ⟨h₁, h₂, h₃, h₄⟩⟩
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- Every Zariski covering is an étale covering. -/
 @[stacks 0216]
 public theorem zariskiPrecoverage_le_etalePrecoverage :
-    zariskiPrecoverage.{u} ≤ etalePrecoverage :=
-  precoverage_mono fun _ _ _ _ ↦ inferInstance
+    AlgebraicGeometry.Scheme.zariskiPrecoverage.{u} ≤ AlgebraicGeometry.Scheme.etalePrecoverage :=
+  AlgebraicGeometry.Scheme.precoverage_mono fun _ _ _ _ ↦ inferInstance
 
 /-- The smooth precoverage on the category of schemes: its covering families are the jointly
 surjective families of smooth morphisms. -/
 @[stacks 021Z]
-public def smoothPrecoverage : Precoverage Scheme.{u} :=
-  precoverage @Smooth
+public def smoothPrecoverage : Precoverage AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Smooth
 
 /-- Smooth coverings are stable under base change. -/
 public instance : smoothPrecoverage.IsStableUnderBaseChange :=
-  @instIsStableUnderBaseChangePrecoverageOfIsJointlySurjectivePreservingOfIsStableUnderBaseChange
-    _ (isJointlySurjectivePreserving _) _
+  @AlgebraicGeometry.Scheme.instIsStableUnderBaseChangePrecoverageOfIsJointlySurjectivePreservingOfIsStableUnderBaseChange
+    _ (AlgebraicGeometry.Scheme.isJointlySurjectivePreserving _) _
 
 /-- Smooth coverings are stable under composition. -/
 public instance : smoothPrecoverage.IsStableUnderComposition :=
-  instIsStableUnderCompositionPrecoverageOfIsStableUnderComposition _
+  AlgebraicGeometry.Scheme.instIsStableUnderCompositionPrecoverageOfIsStableUnderComposition _
 
 end Scheme
 
 end AlgebraicGeometry
+end Stacks

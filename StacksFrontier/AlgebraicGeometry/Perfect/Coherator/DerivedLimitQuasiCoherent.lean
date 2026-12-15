@@ -51,9 +51,10 @@ where it is not a hypothesis.
 * [Stacks Project, Tag 0A0J](https://stacks.math.columbia.edu/tag/0A0J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.InternalHom (spaceRingedSite)
@@ -61,23 +62,24 @@ open Stacks.SheafOfModules.InternalHom (spaceRingedSite)
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The site of opens of a scheme, with its structure sheaf, read as a ringed site. -/
-private noncomputable abbrev schemeRingedSite (X : Scheme.{u}) : RingedSite.{u, u, u} :=
+private noncomputable abbrev schemeRingedSite (X : AlgebraicGeometry.Scheme.{u}) : RingedSite.{u, u, u} :=
   spaceRingedSite X.toRingedSpace.sheaf
 
-private noncomputable instance evaluationAdditive (X : RingedSpace.{u, u})
-    (U : Opens X.carrier) : (SheafOfModules.evaluation (structureSheafRing X) (op U)).Additive := by
-  unfold SheafOfModules.evaluation
+private noncomputable instance evaluationAdditive (X : AlgebraicGeometry.RingedSpace.{u, u})
+    (U : Opens X.carrier) : (_root_.SheafOfModules.evaluation (structureSheafRing X) (op U)).Additive := by
+  unfold _root_.SheafOfModules.evaluation
   infer_instance
 
 /-- A basis of opens of a space is a family of objects covering every object of the site of
 opens. -/
 private lemma hasEnoughObjects_of_isBasis (T : Type u) [TopologicalSpace T]
     (B : Set (Opens T)) (hB : Opens.IsBasis B) :
-    (Opens.grothendieckTopology T).HasEnoughObjects (fun U => U ∈ B) := by
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects (Opens.grothendieckTopology T) (fun U => U ∈ B)) := by
   change ∀ U : Opens T, ∃ (I : Type u) (Ui : I → Opens T)
     (f : ∀ i, Ui i ⟶ U), Sieve.ofArrows Ui f ∈ Opens.grothendieckTopology T U ∧
       ∀ i, Ui i ∈ B
@@ -91,15 +93,15 @@ private lemma hasEnoughObjects_of_isBasis (T : Type u) [TopologicalSpace T]
 /-- Forgetting the module structure commutes with the right derived functors of sections, since
 both are computed from the same injective resolution. -/
 private noncomputable def rightDerivedEvaluationForgetIso
-    (X : RingedSpace.{u, u}) (U : Opens X.carrier) (n : ℕ)
+    (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier) (n : ℕ)
     (M : SheafOfModules.{u} (structureSheafRing X)) :
     (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op U))) AddCommGrpCat.{u}).obj
-        (((SheafOfModules.evaluation (structureSheafRing X) (op U)).rightDerived n).obj M) ≅
-      ((SheafOfModules.evaluation (structureSheafRing X) (op U) ⋙
+        (((_root_.SheafOfModules.evaluation (structureSheafRing X) (op U)).rightDerived n).obj M) ≅
+      ((_root_.SheafOfModules.evaluation (structureSheafRing X) (op U) ⋙
         forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op U)))
           AddCommGrpCat.{u}).rightDerived n).obj M :=
   let I := injectiveResolution M
-  let E := SheafOfModules.evaluation (structureSheafRing X) (op U)
+  let E := _root_.SheafOfModules.evaluation (structureSheafRing X) (op U)
   let G := forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op U))) AddCommGrpCat.{u}
   let K := (E.mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex
   G.mapIso (I.isoRightDerivedObj E n) ≪≫
@@ -112,15 +114,15 @@ private noncomputable def rightDerivedEvaluationForgetIso
 /-- Higher cohomology of a module sheaf vanishes as a module as soon as it vanishes as an
 abelian group. -/
 private lemma isZero_rightDerived_evaluation_of_isZero_forget
-    (X : RingedSpace.{u, u}) (U : Opens X.carrier) (r : ℕ)
+    (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier) (r : ℕ)
     (M : SheafOfModules.{u} (structureSheafRing X))
-    [(SheafOfModules.evaluation (structureSheafRing X) (op U)).Additive]
+    [(_root_.SheafOfModules.evaluation (structureSheafRing X) (op U)).Additive]
     [EnoughInjectives (SheafOfModules (structureSheafRing X))]
-    (h : IsZero (((SheafOfModules.evaluation (structureSheafRing X) (op U) ⋙
+    (h : IsZero (((_root_.SheafOfModules.evaluation (structureSheafRing X) (op U) ⋙
       forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op U)))
         AddCommGrpCat.{u}).rightDerived r).obj M)) :
-    IsZero (((SheafOfModules.evaluation (structureSheafRing X) (op U)).rightDerived r).obj M) := by
-  let R := ((SheafOfModules.evaluation (structureSheafRing X) (op U)).rightDerived r).obj M
+    IsZero (((_root_.SheafOfModules.evaluation (structureSheafRing X) (op U)).rightDerived r).obj M) := by
+  let R := ((_root_.SheafOfModules.evaluation (structureSheafRing X) (op U)).rightDerived r).obj M
   have hG : IsZero (AddCommGrpCat.of R) := by
     simpa using (Iso.isZero_iff (rightDerivedEvaluationForgetIso X U r M)).2 h
   have := AddCommGrpCat.subsingleton_of_isZero hG
@@ -151,10 +153,10 @@ private lemma exists_iso_of_distTriang_of_common_second
   exact ⟨asIso φ.hom₁, by simpa [φ, T, T'] using hf₁.symm⟩
 
 /-- Quasi-coherent modules have no higher cohomology on an affine open, as modules. -/
-private lemma isZero_rightDerived_evaluation_of_isQuasicoherent (X : Scheme.{u})
-    (F : X.Modules) [F.IsQuasicoherent] (U : X.Opens) (hU : IsAffineOpen U) (r : ℕ)
+private lemma isZero_rightDerived_evaluation_of_isQuasicoherent (X : AlgebraicGeometry.Scheme.{u})
+    (F : X.Modules) [F.IsQuasicoherent] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (r : ℕ)
     (hr : 0 < r) :
-    IsZero (((SheafOfModules.evaluation (structureSheafRing X.toRingedSpace) (op U)).rightDerived
+    IsZero (((_root_.SheafOfModules.evaluation (structureSheafRing X.toRingedSpace) (op U)).rightDerived
       r).obj F) :=
   isZero_rightDerived_evaluation_of_isZero_forget X.toRingedSpace U r F
     (Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen X F U hU r hr)
@@ -164,7 +166,7 @@ a tower with quasi-coherent cohomology and surjective transition maps on cohomol
 ordinary inverse limit of the degree-`q` cohomology sheaves. -/
 @[stacks 0A0J "cohomology_limit"]
 public theorem cohomology_isLimit_of_isDerivedLimit_of_epi
-    (X : Scheme.{u})
+    (X : AlgebraicGeometry.Scheme.{u})
     (K : ℕᵒᵖ ⥤ DerivedCategory.{u + 1} X.Modules)
     (L : DerivedCategory.{u + 1} X.Modules)
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
@@ -191,7 +193,7 @@ public theorem cohomology_isLimit_of_isDerivedLimit_of_epi
       Nonempty (IsLimit (Cone.mk _ τ)) := by
   let B : Set (Opens X.carrier) := X.affineOpens
   have hacyclic : ∀ U ∈ B, ∀ q : ℤ, ∀ n : ℕ, ∀ r : ℕ, 0 < r →
-      IsZero (((SheafOfModules.evaluation (structureSheafRing X.toRingedSpace) (op U)).rightDerived
+      IsZero (((_root_.SheafOfModules.evaluation (structureSheafRing X.toRingedSpace) (op U)).rightDerived
         r).obj ((DerivedCategory.homologyFunctor X.Modules q).obj (K.obj ⟨n⟩))) :=
     fun U hU q n r hr =>
       have := hqc n q; isZero_rightDerived_evaluation_of_isQuasicoherent X _ U hU r hr
@@ -231,11 +233,11 @@ public theorem cohomology_isLimit_of_isDerivedLimit_of_epi
       (Cone.ext (Functor.mapIso H e) (fun n => rfl)).symm⟩
 
 /-- Higher cohomology of a quasi-coherent cohomology sheaf of a term vanishes on an affine open. -/
-private lemma isZero_hgroup_homology_of_isAffineOpen (X : Scheme.{u})
+private lemma isZero_hgroup_homology_of_isAffineOpen (X : AlgebraicGeometry.Scheme.{u})
     (K : ℕᵒᵖ ⥤ DerivedCategory.{u + 1} X.Modules)
     (hqc : ∀ (n : ℕ) (q : ℤ),
       ((DerivedCategory.homologyFunctor X.Modules q).obj (K.obj ⟨n⟩)).IsQuasicoherent)
-    (q : ℤ) (U : X.Opens) (hU : IsAffineOpen U) (n p : ℕ) (hp : 0 < p) :
+    (q : ℤ) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (n p : ℕ) (hp : 0 < p) :
     IsZero (Hgroup X.ringCatSheaf U p
       ((K ⋙ DerivedCategory.homologyFunctor X.Modules q).obj ⟨n⟩)) :=
   have : ((K ⋙ DerivedCategory.homologyFunctor X.Modules q).obj ⟨n⟩).IsQuasicoherent := hqc n q
@@ -243,14 +245,14 @@ private lemma isZero_hgroup_homology_of_isAffineOpen (X : Scheme.{u})
 
 /-- The transition maps on sections of a tower of quasi-coherent cohomology sheaves over an
 affine open have an epimorphic difference map. -/
-private lemma epi_inverseLimitDifference_sectionsSystem (X : Scheme.{u})
+private lemma epi_inverseLimitDifference_sectionsSystem (X : AlgebraicGeometry.Scheme.{u})
     (K : ℕᵒᵖ ⥤ DerivedCategory.{u + 1} X.Modules)
     (hqc : ∀ (n : ℕ) (q : ℤ),
       ((DerivedCategory.homologyFunctor X.Modules q).obj (K.obj ⟨n⟩)).IsQuasicoherent)
     (hsurj : ∀ (n : ℕ) (q : ℤ),
       Epi ((DerivedCategory.homologyFunctor X.Modules q).map
         (K.map (homOfLE (Nat.le_succ n)).op)))
-    (q : ℤ) (U : X.Opens) (hU : IsAffineOpen U) :
+    (q : ℤ) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     Epi (Stacks.Cohomology.SpaceInverseLimits.inverseLimitDifference
       (Stacks.Cohomology.SpaceInverseLimits.sectionsSystem X.toRingedSpace
         (K ⋙ DerivedCategory.homologyFunctor X.Modules q) U)) := by
@@ -269,7 +271,7 @@ transition maps on cohomology, the ordinary inverse limit of each tower of cohom
 placed in degree zero, is its derived inverse limit. -/
 @[stacks 0A0J "derived_limit_sheaves"]
 public theorem isDerivedLimit_single_limit_homology
-    (X : Scheme.{u})
+    (X : AlgebraicGeometry.Scheme.{u})
     (K : ℕᵒᵖ ⥤ DerivedCategory.{u + 1} X.Modules)
     (hqc : ∀ (n : ℕ) (q : ℤ),
       ((DerivedCategory.homologyFunctor X.Modules q).obj (K.obj ⟨n⟩)).IsQuasicoherent)
@@ -280,7 +282,7 @@ public theorem isDerivedLimit_single_limit_homology
     let F := K ⋙ DerivedCategory.homologyFunctor X.Modules q
     ∃ h : HasProduct (fun n : ℕ =>
         (F ⋙ DerivedCategory.singleFunctor X.Modules 0).obj ⟨n⟩),
-      @IsDerivedLimit (DerivedCategory X.Modules) _ _ _ _ _ _
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory X.Modules) _ _ _ _ _ _
         (F ⋙ DerivedCategory.singleFunctor X.Modules 0) h
         ((DerivedCategory.singleFunctor X.Modules 0).obj (limit F)) := by
   let F : ℕᵒᵖ ⥤ X.Modules := K ⋙ DerivedCategory.homologyFunctor X.Modules q
@@ -293,14 +295,14 @@ public theorem isDerivedLimit_single_limit_homology
 quasi-coherent cohomology sheaves has no higher cohomology on an affine open. -/
 @[stacks 0A0J "affine_limit_acyclic"]
 public theorem isZero_cohomology_limit_homology_of_isAffineOpen
-    (X : Scheme.{u})
+    (X : AlgebraicGeometry.Scheme.{u})
     (K : ℕᵒᵖ ⥤ DerivedCategory.{u + 1} X.Modules)
     (hqc : ∀ (n : ℕ) (q : ℤ),
       ((DerivedCategory.homologyFunctor X.Modules q).obj (K.obj ⟨n⟩)).IsQuasicoherent)
     (hsurj : ∀ (n : ℕ) (q : ℤ),
       Epi ((DerivedCategory.homologyFunctor X.Modules q).map
         (K.map (homOfLE (Nat.le_succ n)).op)))
-    (U : X.Opens) (hU : IsAffineOpen U) (q : ℤ) (p : ℕ) (hp : 0 < p) :
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (q : ℤ) (p : ℕ) (hp : 0 < p) :
     let F : ℕᵒᵖ ⥤ X.Modules := K ⋙ DerivedCategory.homologyFunctor X.Modules q
     let h : HasLimit F := inferInstance
     IsZero (Hgroup X.ringCatSheaf U p (@limit _ _ _ _ F h)) := by
@@ -314,3 +316,4 @@ public theorem isZero_cohomology_limit_homology_of_isAffineOpen
 end AlgebraicGeometry
 
 end
+end Stacks

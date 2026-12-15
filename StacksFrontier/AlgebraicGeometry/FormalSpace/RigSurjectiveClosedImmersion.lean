@@ -120,9 +120,10 @@ to condition (2) is the algebraic equivalence proved here.
 * [Stacks Project, Tag 0GD5](https://stacks.math.columbia.edu/tag/0GD5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -295,8 +296,9 @@ theorem exists_mul_pow_eq_bot_of_leKerAtDvrPoints {A : Type u} [CommRing A]
 end Rig
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GD5, condition (2).** For every affine formal algebraic space `V`, every
 representable étale `V ⟶ Y` and every fibre product of `f` along it, the induced morphism of
@@ -458,3 +460,4 @@ theorem hasAnnihilatedKerPow_iff_hasDvrFactorization_of_hasSurjective
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

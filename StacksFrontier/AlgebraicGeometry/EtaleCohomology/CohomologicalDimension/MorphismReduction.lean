@@ -50,14 +50,16 @@ scheme isomorphism has to be carried through a higher direct image.
 * [Stacks Project, Tag 0EYK](https://stacks.math.columbia.edu/tag/0EYK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open scoped ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 open Stacks.EtaleCohomology
 
@@ -198,7 +200,7 @@ theorem coversTop_smallEtaleObj_opens {Y : Scheme.{u}} {ι : Type*} (V : ι → 
     MorphismProperty.Over.homMk (V i).ι (Category.comp_id _) trivial
   refine (Y.smallEtaleTopology.coversTop_iff_of_isTerminal top (isTerminalOfIsIsoHom top) U).2
     (Y.smallEtaleTopology.superset_covering (Sieve.ofArrows_le_ofObjects U a) ?_)
-  rw [ofArrows_mem_smallEtaleTopology_iff a]
+  rw [AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff a]
   refine Set.eq_univ_of_forall fun y => ?_
   obtain ⟨i, hi⟩ := hV y
   exact Set.mem_iUnion.2 ⟨i, Set.mem_range.2 ⟨⟨y, hi⟩, rfl⟩⟩
@@ -241,3 +243,4 @@ theorem etaleCohomologicalDimension_lt_top_of_openCover {X Y : Scheme.{u}} (f : 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

@@ -78,15 +78,17 @@ with its mate is not a separate numbered assertion.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y X' Y' : AlgebraicSpaces B S hS}
   (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
 
@@ -122,9 +124,9 @@ theorem spacesSetPushforwardCompSquare_eq (w : i ≫ f = f' ≫ g) :
         (spacesBaseChangeCompSquare B S hS i f' f g w) (Type u)
         (SpacesEtale.topology B S hS Y) (SpacesEtale.topology B S hS X') := by
   rw [spacesSetPushforwardCompSquare, spacesBaseChangeCompSquare,
-    Functor.sheafPushforwardContinuousNatTrans_comp,
-    Functor.sheafPushforwardContinuousNatTrans_comp,
-    Functor.sheafPushforwardContinuousNatTrans_eqToHom, Category.assoc]
+    CategoryTheory.Functor.sheafPushforwardContinuousNatTrans_comp,
+    CategoryTheory.Functor.sheafPushforwardContinuousNatTrans_comp,
+    CategoryTheory.Functor.sheafPushforwardContinuousNatTrans_eqToHom, Category.assoc]
   rfl
 
 /-- The spaces-étale base-change isomorphism of Stacks 03LR, part (1) at the universe of the
@@ -159,7 +161,7 @@ theorem mateEquiv_spacesSetPushforwardBaseChangeIso (sq : IsPullback i f' f g)
         (TwoSquare.mk _ _ _ _
           (spacesSetPushforwardBaseChangeIso B S hS i f' f g sq hg).inv) =
       TwoSquare.mk _ _ _ _ (spacesSetPushforwardCompSquare B S hS i f' f g sq.w) := by
-  have key := mateEquiv_sheafPushforwardContinuousNatTrans
+  have key := CategoryTheory.mateEquiv_sheafPushforwardContinuousNatTrans
     (adj₁ := spacesEtalePostcompBaseChangeAdjunction B S hS g hg)
     (adj₂ := spacesEtalePostcompBaseChangeAdjunction B S hS i
       (isEtale_of_isPullback B S hS f' i g f sq.flip hg))
@@ -244,3 +246,4 @@ theorem isIso_mateEquiv_symm_spacesSetPushforwardCompSquare (sq : IsPullback i f
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -63,13 +63,14 @@ Source index `n + 1` is represented by Lean index `n`.
 
 /-! ### The concrete pointwise tensor model and the derived tensor datum -/
 
+namespace Stacks
 open Stacks.HomologyColimit
 
 section Definitions
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory Opposite
 
 universe u v w
 
@@ -214,7 +215,7 @@ end TensorModel
 system of commutative rings. Its K-flat comparison identifies the entire system with the
 concrete total-tensor model and agrees with the canonical comparisons at every index. -/
 public structure DerivedTensorProduct
-    (A : Functor ℕᵒᵖ CommRingCat.{u})
+    (A : CategoryTheory.Functor ℕᵒᵖ CommRingCat.{u})
     [HasDerivedCategory.{w}
       (PresheafOfModules.{max u v} (A ⋙ forget₂ CommRingCat RingCat))] where
   /-- The derived tensor bifunctor. -/
@@ -381,3 +382,4 @@ end ModuleSystemKFlatComparison
 end
 
 end Definitions
+end Stacks

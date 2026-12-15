@@ -81,7 +81,7 @@ universe u v
 
 namespace Stacks.LocalCohomology
 
-open CochainComplex CochainComplex.DerivedTensor
+open _root_.CochainComplex CochainComplex.DerivedTensor
 
 /-- The support of a tensor product is contained in the support of either factor. -/
 private theorem support_tensorProduct_subset_left {A : Type u} [CommRing A]
@@ -137,8 +137,8 @@ private theorem supportModuleProperty_tensorComplex_X {A : Type u} [CommRing A]
 private theorem exists_kFlat_model {A : Type u} [CommRing A]
     (K : DerivedCategory (ModuleCat.{max u v} A)) :
     ∃ P : CochainComplex (ModuleCat.{max u v} A) ℤ,
-      P.KFlat ∧ Nonempty (DerivedCategory.Q.obj P ≅ K) := by
-  obtain ⟨J, f, hJ, -, hf, -⟩ := KFlat.exists_kFlat_resolution (DerivedCategory.Q.objPreimage K)
+      (Stacks.CochainComplex.KFlat P) ∧ Nonempty (DerivedCategory.Q.obj P ≅ K) := by
+  obtain ⟨J, f, hJ, -, hf, -⟩ := Stacks.CochainComplex.KFlat.exists_kFlat_resolution (DerivedCategory.Q.objPreimage K)
   exact ⟨J, hJ, ⟨asIso (DerivedCategory.Q.map f) ≪≫ DerivedCategory.Q.objObjPreimageIso K⟩⟩
 
 /-- An object of `D_T(A)` is represented by a complex of modules supported in `T`. This is where
@@ -165,17 +165,17 @@ private theorem exists_supported_complex {A : Type u} [CommRing A] [IsNoetherian
 represented by the total tensor product of a supported representative with a K-flat one. -/
 private theorem exists_tensor_supported_model {A : Type u} [CommRing A]
     (D : DerivedTensorProductGeneral.{u, v} A)
-    (P J : CochainComplex (ModuleCat.{max u v} A) ℤ) (hJ : J.KFlat)
+    (P J : CochainComplex (ModuleCat.{max u v} A) ℤ) (hJ : (Stacks.CochainComplex.KFlat J))
     {K L : DerivedCategory (ModuleCat.{max u v} A)}
     (eP : DerivedCategory.Q.obj P ≅ K) (eJ : DerivedCategory.Q.obj J ≅ L) :
     Nonempty (((D.tensor.obj K).obj L) ≅
       DerivedCategory.Q.obj (tensorComplex.{u, v} P J)) := by
-  obtain ⟨P', q, hP', -, hq, -⟩ := KFlat.exists_kFlat_resolution P
+  obtain ⟨P', q, hP', -, hq, -⟩ := Stacks.CochainComplex.KFlat.exists_kFlat_resolution P
   have := hq
   let eP' : DerivedCategory.Q.obj P' ≅ K := asIso (DerivedCategory.Q.map q) ≪≫ eP
   have ht : QuasiIso (HomologicalComplex.mapBifunctorMap q (𝟙 J) (moduleTensor A)
       (ComplexShape.up ℤ)) := by
-    have hle := KFlat.kFlat_tright_preserves_quasiIso J hJ
+    have hle := Stacks.CochainComplex.KFlat.kFlat_tright_preserves_quasiIso J hJ
       ((HomotopyCategory.quotient (ModuleCat.{max u v} A) (ComplexShape.up ℤ)).map q)
       ((HomotopyCategory.quotient_map_mem_quasiIso_iff q).2 hq)
     rw [MorphismProperty.inverseImage_iff] at hle
@@ -214,7 +214,7 @@ private abbrev htpySupportedAdjunction :
     (supportModuleProperty A T :
         ObjectProperty (ModuleCat.{max u v} A)).ι.mapHomotopyCategory (ComplexShape.up ℤ) ⊣
       (supportedSectionsFunctor.{u, v} A T).mapHomotopyCategory (ComplexShape.up ℤ) :=
-  Adjunction.mapHomotopyCategoryAdjunction
+  CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
     (inclusion_adj_supportedSectionsFunctor.{u, v} A T) (ComplexShape.up ℤ)
 
 /-- The derived inclusion of the supported modules is the left derived functor of the inclusion,

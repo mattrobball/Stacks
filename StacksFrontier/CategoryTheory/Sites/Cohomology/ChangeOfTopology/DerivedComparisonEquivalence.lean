@@ -59,13 +59,13 @@ namespace CohomologyComparison
 object `X` of `C` the class `𝒜_X ⊂ Ab(C_τ/X)` of Stacks 0EZ9 is a weak Serre subcategory. -/
 @[stacks 0EZG "first assertion: `𝒜_X` is a weak Serre subcategory of `Ab(C_τ/X)`"]
 theorem fineWeakSerre_isWeakSerreClass (S : CohomologyComparison C) (X : C) :
-    (S.fineWeakSerre X).IsWeakSerreClass := by
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (S.fineWeakSerre X)) := by
   classical
   let P := S.fineWeakSerre X
   let Q := S.weakSerre X
   let R := abelianComparisonPushforward S.fineCoverage S.coarseCoverage S.coarse_le_fine X
   have hmem := fineWeakSerre_iff_weakSerre_pushforward S X
-  have hacyc : ∀ F, P F → R.rightAcyclic F := fun F hF ↦
+  have hacyc : ∀ F, P F → (CategoryTheory.Functor.rightAcyclic R F) := fun F hF ↦
     abelianComparisonPushforward_rightAcyclic_of_fineWeakSerre S S.vanishingCondition_all X F hF
   have : P.ContainsZero :=
     ⟨_, isZero_zero _, (hmem 0).2 (Q.prop_of_isZero (R.map_isZero (isZero_zero _)))⟩
@@ -89,10 +89,10 @@ theorem fineWeakSerre_isWeakSerreClass (S : CohomologyComparison C) (X : C) :
       Q.prop_of_iso ((hT.gIsCokernel).coconePointUniqueUpToIso
         (cokernelIsCokernel (R.map T.f))).symm (Q.prop_cokernel (R.map T.f) h₁ h₂)
     obtain ⟨hImageAcyc, hS₁map⟩ :=
-      (R.rightAcyclic_and_shortExact_map_of_shortExact _ (kernelCoimageShortExact f)).2.1
+      ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact R _ (kernelCoimageShortExact f))).2.1
         (hacyc _ hkerP) (hacyc _ hAB.1)
     obtain ⟨_, hS₂map⟩ :=
-      (R.rightAcyclic_and_shortExact_map_of_shortExact _ (coimageCokernelShortExact f)).2.1
+      ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact R _ (coimageCokernelShortExact f))).2.1
         hImageAcyc (hacyc _ hAB.2)
     have hCokerQ := hcok _ hS₂map (hcok _ hS₁map ((hmem _).1 hkerP) ((hmem _).1 hAB.1))
       ((hmem _).1 hAB.2)
@@ -102,7 +102,7 @@ theorem fineWeakSerre_isWeakSerreClass (S : CohomologyComparison C) (X : C) :
     constructor
     intro S₀ hS₀ hA hC
     obtain ⟨_, hMap⟩ :=
-      (R.rightAcyclic_and_shortExact_map_of_shortExact S₀ hS₀).1 (hacyc _ hA) (hacyc _ hC)
+      ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact R S₀ hS₀)).1 (hacyc _ hA) (hacyc _ hC)
     exact (hmem _).2 (Q.prop_X₂_of_shortExact hMap ((hmem _).1 hA) ((hmem _).1 hC))
   exact {}
 

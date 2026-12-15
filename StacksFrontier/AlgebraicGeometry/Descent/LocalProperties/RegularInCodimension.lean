@@ -35,17 +35,19 @@ the affine schemes involved.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On an affine scheme, regularity in codimension `k` is property `(Rₖ)` of the ring of
 global sections. -/
-theorem isRegularInCodimension_iff_hasPropertyRk (Y : Scheme.{u}) [IsAffine Y] (k : ℕ) :
+theorem isRegularInCodimension_iff_hasPropertyRk (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y] (k : ℕ) :
     IsRegularInCodimension Y k ↔ HasPropertyRk Γ(Y, ⊤) k := by
-  have hU : IsAffineOpen (⊤ : Y.Opens) := isAffineOpen_top Y
+  have hU : AlgebraicGeometry.IsAffineOpen (⊤ : Y.Opens) := AlgebraicGeometry.isAffineOpen_top Y
   constructor
   · intro h q hq hqk
     let x : (⊤ : Y.Opens) := ⟨hU.fromSpec ⟨q, hq⟩, trivial⟩
@@ -78,7 +80,7 @@ theorem isRegularInCodimension_iff_hasPropertyRk (Y : Scheme.{u}) [IsAffine Y] (
 
 /-- Regularity of the local ring in codimension `k` is read through any morphism inducing an
 isomorphism on the stalk at the given point. -/
-private lemma regularInCodimensionAt_iff_of_stalkMap {X Y : Scheme.{u}}
+private lemma regularInCodimensionAt_iff_of_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (x : X) [IsIso (f.stalkMap x)] (k : ℕ) :
     (ringKrullDim (X.presheaf.stalk x) ≤ (k : WithBot ℕ∞) →
         IsRegularLocalRing (X.presheaf.stalk x)) ↔
@@ -97,27 +99,27 @@ private lemma regularInCodimensionAt_iff_of_stalkMap {X Y : Scheme.{u}}
 /-- Being locally Noetherian and regular in codimension `k` passes to the source of an open
 immersion. -/
 private lemma isLocallyNoetherian_and_isRegularInCodimension_of_isOpenImmersion
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f] (k : ℕ)
-    (hX : IsLocallyNoetherian X ∧ IsRegularInCodimension X k) :
-    IsLocallyNoetherian Y ∧ IsRegularInCodimension Y k := by
-  have : IsLocallyNoetherian X := hX.1
-  exact ⟨isLocallyNoetherian_of_isOpenImmersion f, fun y hy =>
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] (k : ℕ)
+    (hX : AlgebraicGeometry.IsLocallyNoetherian X ∧ IsRegularInCodimension X k) :
+    AlgebraicGeometry.IsLocallyNoetherian Y ∧ IsRegularInCodimension Y k := by
+  have : AlgebraicGeometry.IsLocallyNoetherian X := hX.1
+  exact ⟨AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion f, fun y hy =>
     (regularInCodimensionAt_iff_of_stalkMap f y k).mpr (hX.2 (f y)) hy⟩
 
 private instance isRegularInCodimension_isClosedUnderIsomorphisms (k : ℕ) :
     ObjectProperty.IsClosedUnderIsomorphisms
-      (fun X : Scheme.{u} => IsLocallyNoetherian X ∧ IsRegularInCodimension X k) where
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X ∧ IsRegularInCodimension X k) where
   of_iso e hX := isLocallyNoetherian_and_isRegularInCodimension_of_isOpenImmersion e.inv k hX
 
 private instance isRegularInCodimension_isLocal_zariski (k : ℕ) :
     ObjectProperty.IsLocal
-      (fun X : Scheme.{u} => IsLocallyNoetherian X ∧ IsRegularInCodimension X k)
-      Scheme.zariskiPrecoverage := by
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X ∧ IsRegularInCodimension X k)
+      AlgebraicGeometry.Scheme.zariskiPrecoverage := by
   refine isLocal_zariskiPrecoverage_of_openCover _ ?_ ?_
   · intro X U hX
     exact isLocallyNoetherian_and_isRegularInCodimension_of_isOpenImmersion U.ι k hX
   · intro X U hU h
-    refine ⟨(isLocallyNoetherian_iff_openCover (X.openCoverOfIsOpenCover U hU)).2
+    refine ⟨(AlgebraicGeometry.isLocallyNoetherian_iff_openCover (X.openCoverOfIsOpenCover U hU)).2
       fun x => (h x).1, fun x hx => ?_⟩
     obtain ⟨i, hxi⟩ := hU.exists_mem x
     let y : (U i).toScheme := ⟨x, hxi⟩
@@ -141,33 +143,33 @@ local for smooth coverings. -/
 @[stacks 036C, ega "IV 17.5.8" "(iii)"]
 instance isLocallyNoetherian_and_isRegularInCodimension_isLocal_smooth (k : ℕ) :
     ObjectProperty.IsLocal
-      (fun X : Scheme.{u} => IsLocallyNoetherian X ∧ IsRegularInCodimension X k)
-      (Scheme.precoverage @Smooth) := by
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X ∧ IsRegularInCodimension X k)
+      (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Smooth) := by
   refine isLocal_smoothPrecoverage_of_affine
-    (fun X : Scheme.{u} => IsLocallyNoetherian X ∧ IsRegularInCodimension X k) ?_ ?_
+    (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X ∧ IsRegularInCodimension X k) ?_ ?_
   · intro X S hX hS f hsm hSprop
-    have : IsAffine X := hX
-    have : IsAffine S := hS
-    have : IsLocallyNoetherian S := hSprop.1
-    have : Smooth f := hsm
+    have : AlgebraicGeometry.IsAffine X := hX
+    have : AlgebraicGeometry.IsAffine S := hS
+    have : AlgebraicGeometry.IsLocallyNoetherian S := hSprop.1
+    have : AlgebraicGeometry.Smooth f := hsm
     have hmap : (f.appTop).hom.Smooth := by
-      simpa [Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE] using
-        hsm.smooth_appLE (isAffineOpen_top S) (isAffineOpen_top X) le_rfl
-    have : IsNoetherianRing Γ(S, ⊤) := hSprop.1.component_noetherian ⟨⊤, isAffineOpen_top S⟩
+      simpa [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using
+        hsm.smooth_appLE (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_rfl
+    have : IsNoetherianRing Γ(S, ⊤) := hSprop.1.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩
     let : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appTop).hom.toAlgebra
     have : Algebra.Smooth Γ(S, ⊤) Γ(X, ⊤) := RingHom.smooth_algebraMap.mp hmap
-    exact ⟨LocallyOfFiniteType.isLocallyNoetherian f,
+    exact ⟨AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f,
       (isRegularInCodimension_iff_hasPropertyRk X k).mpr
         (hasPropertyRk_of_smooth Γ(S, ⊤) Γ(X, ⊤) k
           ((isRegularInCodimension_iff_hasPropertyRk S k).mp hSprop.2))⟩
   · intro X S hX hS f hsm hsurj hXprop
-    have : IsAffine X := hX
-    have : IsAffine S := hS
-    have : Smooth f := hsm
+    have : AlgebraicGeometry.IsAffine X := hX
+    have : AlgebraicGeometry.IsAffine S := hS
+    have : AlgebraicGeometry.Smooth f := hsm
     have hff : (f.appTop).hom.FaithfullyFlat :=
-      (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp ⟨inferInstance, hsurj⟩
+      (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp ⟨inferInstance, hsurj⟩
     let : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appTop).hom.toAlgebra
-    have : IsNoetherianRing Γ(X, ⊤) := hXprop.1.component_noetherian ⟨⊤, isAffineOpen_top X⟩
+    have : IsNoetherianRing Γ(X, ⊤) := hXprop.1.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩
     have : Module.FaithfullyFlat Γ(S, ⊤) Γ(X, ⊤) := by
       rw [← RingHom.faithfullyFlat_algebraMap_iff]
       simpa [RingHom.algebraMap_toAlgebra] using hff
@@ -175,10 +177,11 @@ instance isLocallyNoetherian_and_isRegularInCodimension_isLocal_smooth (k : ℕ)
       isNoetherianRing_and_isRegularLocalRing_atPrime_of_faithfullyFlat
         (R := Γ(S, ⊤)) (S := Γ(X, ⊤)) (k := (k : ℕ∞))
         ((isRegularInCodimension_iff_hasPropertyRk X k).mp hXprop.2)
-    have hLocNoethS : IsLocallyNoetherian S :=
-      (isLocallyNoetherian_iff_of_iSup_eq_top
-        (S := fun _ : Unit => ⟨⊤, isAffineOpen_top S⟩) (by simp)).2 fun _ => by
+    have hLocNoethS : AlgebraicGeometry.IsLocallyNoetherian S :=
+      (AlgebraicGeometry.isLocallyNoetherian_iff_of_iSup_eq_top
+        (S := fun _ : Unit => ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩) (by simp)).2 fun _ => by
           simpa using hNoethR
     exact ⟨hLocNoethS, (isRegularInCodimension_iff_hasPropertyRk S k).mpr hRkR⟩
 
 end AlgebraicGeometry
+end Stacks

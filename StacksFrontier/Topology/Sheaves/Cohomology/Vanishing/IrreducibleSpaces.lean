@@ -79,7 +79,7 @@ universe w v u
 
 variable {X : Type u} [TopologicalSpace X] [IrreducibleSpace X]
   [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{v}]
-  [HasExt.{w} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})]
+  [HasExt.{w} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})]
 
 /-! ### The constant presheaf extended by zero over the empty open -/
 
@@ -115,7 +115,7 @@ theorem subsingleton_irreducibleConstantModel_obj (X : TopCat.{u}) (A : AddCommG
 the topology of opens. -/
 theorem irreducibleConstantModel_isSheaf (X : TopCat.{u}) [PreirreducibleSpace X]
     (A : AddCommGrpCat.{v}) :
-    Presheaf.IsSheaf (Opens.grothendieckTopology X) (irreducibleConstantModel X A) := by
+    CategoryTheory.Presheaf.IsSheaf (Opens.grothendieckTopology X) (irreducibleConstantModel X A) := by
   classical
   intro E U S hS x hx
   by_cases hU : ∃ z : X, z ∈ U
@@ -172,7 +172,7 @@ theorem irreducibleConstantModel_isSheaf (X : TopCat.{u}) [PreirreducibleSpace X
 /-- `irreducibleConstantModel X A` as a sheaf of abelian groups on a space in which any two
 nonempty opens meet. -/
 def irreducibleConstantModelSheaf (X : TopCat.{u}) [PreirreducibleSpace X]
-    (A : AddCommGrpCat.{v}) : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v} :=
+    (A : AddCommGrpCat.{v}) : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v} :=
   ⟨irreducibleConstantModel X A, irreducibleConstantModel_isSheaf X A⟩
 
 /-- The value in `A` of a section of `irreducibleConstantModel X A` over a nonempty open `U`,
@@ -197,7 +197,7 @@ of `irreducibleConstantModel X A`, into a sheaf whose value on the empty open is
 nonempty open it is the value of the section followed by `η`, and it is zero over the empty
 open. -/
 noncomputable def irreducibleConstantModelExtend (X : TopCat.{u})
-    (A : AddCommGrpCat.{v}) {G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v}}
+    (A : AddCommGrpCat.{v}) {G : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v}}
     (hG0 : IsTerminal (G.obj.obj (op (⊥ : Opens X))))
     (η : (Functor.const (Opens X)ᵒᵖ).obj A ⟶ G.obj) :
     irreducibleConstantModel X A ⟶ G.obj where
@@ -234,7 +234,7 @@ noncomputable def irreducibleConstantModelExtend (X : TopCat.{u})
 /-- `irreducibleConstantModelExtend X A hG0 η` restricts along `constantToIrreducibleModel X A`
 to `η`. -/
 theorem irreducibleConstantModelExtend_fac (X : TopCat.{u})
-    (A : AddCommGrpCat.{v}) {G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v}}
+    (A : AddCommGrpCat.{v}) {G : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v}}
     (hG0 : IsTerminal (G.obj.obj (op (⊥ : Opens X))))
     (η : (Functor.const (Opens X)ᵒᵖ).obj A ⟶ G.obj) :
     constantToIrreducibleModel X A ≫ irreducibleConstantModelExtend X A hG0 η = η := by
@@ -313,12 +313,12 @@ private abbrev NonemptyOpens (X : Type u) [TopologicalSpace X] :=
   {U : Opens X // (U : Set X).Nonempty}
 
 omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{v}]
-  [HasExt.{w} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
+  [HasExt.{w} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
 private lemma nonemptyOpens_isCofiltered : IsCofiltered (NonemptyOpens X) where
   cone_objs U V := ⟨⟨U.val ⊓ V.val,
       nonempty_preirreducible_inter U.val.is_open' V.val.is_open' U.property V.property⟩,
     homOfLE (show U.val ⊓ V.val ≤ U.val from inf_le_left),
-    homOfLE (show U.val ⊓ V.val ≤ V.val from inf_le_right), trivial⟩
+    homOfLE (show U.val ⊓ V.val ≤ V.val from inf_le_right), _root_.trivial⟩
   cone_maps _ _ _ _ := ⟨_, 𝟙 _, Subsingleton.elim _ _⟩
   nonempty := ⟨⟨⊤, Set.univ_nonempty⟩⟩
 
@@ -326,7 +326,7 @@ private def nonemptyOpensInclusion : NonemptyOpens X ⥤ Opens X :=
   (show Monotone (fun U : NonemptyOpens X => U.val) from fun _ _ h => h).functor
 
 omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{v}]
-  [HasExt.{w} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
+  [HasExt.{w} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
 private def irreducibleConstantModelLift (A : AddCommGrpCat.{v})
     {G : TopCat.Presheaf AddCommGrpCat.{v} (TopCat.of X)}
     (b : (nonemptyOpensInclusion (X := X)).op ⋙ G ⋙ AddCommGrpCat.uliftFunctor.{u, v} ⟶
@@ -357,7 +357,7 @@ private def irreducibleConstantModelLift (A : AddCommGrpCat.{v})
     exact congrArg ULift.down (NatTrans.naturality_apply b i' (ULift.up s))
 
 omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{v}]
-  [HasExt.{w} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
+  [HasExt.{w} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
 private lemma irreducibleConstantModel_injective (A : AddCommGrpCat.{v})
     [DivisibleBy A ℤ] : Injective (irreducibleConstantModel (TopCat.of X) A) := by
   have := nonemptyOpens_isCofiltered (X := X)
@@ -395,7 +395,7 @@ private lemma irreducibleConstantModel_injective (A : AddCommGrpCat.{v})
   exact congrArg ULift.down (ConcreteCategory.congr_hom
     (NatTrans.congr_app hb (op ⟨U.unop, h.down⟩)) (ULift.up s))
 
-omit [HasExt.{w} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
+omit [HasExt.{w} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
 private lemma constantSheaf_injective_of_divisible (A : AddCommGrpCat.{v})
     [DivisibleBy A ℤ] :
     Injective ((constantSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v}).obj A) :=
@@ -436,14 +436,14 @@ private lemma exists_mono_divisible (A : AddCommGrpCat.{v}) :
 
 /-! ### Surjectivity of the constant sheaf on sections -/
 
-omit [HasExt.{w} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
+omit [HasExt.{w} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
 private lemma constantSheafIsoIrreducibleModel_unit (A : AddCommGrpCat.{v}) :
     toSheafify (Opens.grothendieckTopology X) ((Functor.const (Opens X)ᵒᵖ).obj A) ≫
       (constantSheafIsoIrreducibleModel (TopCat.of X) A).hom.hom =
         constantToIrreducibleModel (TopCat.of X) A :=
   toSheafify_sheafifyLift _ _ _
 
-omit [HasExt.{w} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
+omit [HasExt.{w} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
 private lemma constantSheaf_unit_surjective (A : AddCommGrpCat.{v}) (U : Opens X) :
     Function.Surjective ((toSheafify (Opens.grothendieckTopology X)
       ((Functor.const (Opens X)ᵒᵖ).obj A)).app (op U)) := by
@@ -459,7 +459,7 @@ private lemma constantSheaf_unit_surjective (A : AddCommGrpCat.{v}) (U : Opens X
   exact ⟨a, he <| (ConcreteCategory.congr_hom
     (NatTrans.congr_app (constantSheafIsoIrreducibleModel_unit (X := X) A) (op U)) a).trans ha⟩
 
-omit [HasExt.{w} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
+omit [HasExt.{w} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
 private lemma constantSheaf_map_app_surjective {A B : AddCommGrpCat.{v}} (f : A ⟶ B)
     [Epi f] (U : Opens X) :
     Function.Surjective (((constantSheaf (Opens.grothendieckTopology X)

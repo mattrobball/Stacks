@@ -45,6 +45,7 @@ residue field at the corresponding point of the fibre.
 * [Stacks Project, Tag 0EUI](https://stacks.math.columbia.edu/tag/0EUI), in the proof
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -52,6 +53,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private lemma exists_comp_eq_of_ker_eq {S K : Type u} [CommRing S] [Field K]
     (g : S →+* K) (q : Ideal S) [q.IsPrime] (hq : RingHom.ker g = q) :
@@ -125,19 +127,19 @@ private lemma injective_comp_specMap_of_fiber
           letI : Algebra k p.asIdeal.ResidueField := ι.toAlgebra
           IsPurelyInseparable k p.asIdeal.ResidueField)
     (K : Type u) [Field K] :
-    Function.Injective (fun g : Spec (.of K) ⟶ Spec (.of C) ↦
-      g ≫ Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) := by
+    Function.Injective (fun g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of C) ↦
+      g ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) := by
   intro g₁ g₂ heq
-  have hfpre : Spec.preimage (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) =
+  have hfpre : AlgebraicGeometry.Spec.preimage (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) =
       CommRingCat.ofHom (algebraMap A C) := by
     simp
-  have hpre := congrArg Spec.preimage heq
-  rw [Spec.preimage_comp, Spec.preimage_comp, hfpre] at hpre
-  have hring : ((Spec.preimage g₁).hom).comp (algebraMap A C) =
-      ((Spec.preimage g₂).hom).comp (algebraMap A C) := by
+  have hpre := congrArg AlgebraicGeometry.Spec.preimage heq
+  rw [AlgebraicGeometry.Spec.preimage_comp, AlgebraicGeometry.Spec.preimage_comp, hfpre] at hpre
+  have hring : ((AlgebraicGeometry.Spec.preimage g₁).hom).comp (algebraMap A C) =
+      ((AlgebraicGeometry.Spec.preimage g₂).hom).comp (algebraMap A C) := by
     simpa [CommRingCat.ofHom] using
       congrArg (fun φ : CommRingCat.of A ⟶ CommRingCat.of K => φ.hom) hpre
-  exact Spec.homEquiv.injective (CommRingCat.hom_ext (eq_of_fiber_condition h hring))
+  exact AlgebraicGeometry.Spec.homEquiv.injective (CommRingCat.hom_ext (eq_of_fiber_condition h hring))
 
 /-- If every fibre of `PrimeSpectrum.comap (algebraMap A C)` is nonempty, then this map is
 surjective. -/
@@ -169,31 +171,31 @@ public lemma
           letI : Algebra k p.asIdeal.ResidueField := ι.toAlgebra
           IsPurelyInseparable k p.asIdeal.ResidueField) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) := by
-  let f := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) := by
+  let f := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op
   have hsurjComap :=
     comap_algebraMap_surjective_of_nonempty_fiber (A := A) (C := C) fun p ↦ by
       have hk := h p.asIdeal.ResidueField (algebraMap A p.asIdeal.ResidueField)
       rw [toAlgebra_algebraMap] at hk
       exact hk.1.1
-  have hsurj : Surjective f := ⟨fun p ↦ by
+  have hsurj : AlgebraicGeometry.Surjective f := ⟨fun p ↦ by
     let p' : PrimeSpectrum A :=
-      (primeSpectrumOrderIsoSpec A).symm (OrderDual.toDual p)
+      (AlgebraicGeometry.primeSpectrumOrderIsoSpec A).symm (OrderDual.toDual p)
     obtain ⟨q, hq⟩ := hsurjComap p'
-    let q' : Spec (.of C) :=
-      OrderDual.ofDual (primeSpectrumOrderIsoSpec C q)
+    let q' : AlgebraicGeometry.Spec (.of C) :=
+      OrderDual.ofDual (AlgebraicGeometry.primeSpectrumOrderIsoSpec C q)
     refine ⟨q', ?_⟩
     have hmap : f q' = OrderDual.ofDual
-        (primeSpectrumOrderIsoSpec A (PrimeSpectrum.comap (algebraMap A C) q)) := by
-      simp only [Scheme.Spec_obj, Scheme.Spec_map, Quiver.Hom.unop_op, primeSpectrumOrderIsoSpec,
-        Spec.map_apply, ConcreteCategory.hom_ofHom, f, q']
+        (AlgebraicGeometry.primeSpectrumOrderIsoSpec A (PrimeSpectrum.comap (algebraMap A C) q)) := by
+      simp only [AlgebraicGeometry.Scheme.Spec_obj, AlgebraicGeometry.Scheme.Spec_map, Quiver.Hom.unop_op, AlgebraicGeometry.primeSpectrumOrderIsoSpec,
+        AlgebraicGeometry.Spec.map_apply, ConcreteCategory.hom_ofHom, f, q']
       rfl
-    have hp' : OrderDual.ofDual (primeSpectrumOrderIsoSpec A p') = p := by
-      simp [p', primeSpectrumOrderIsoSpec]
+    have hp' : OrderDual.ofDual (AlgebraicGeometry.primeSpectrumOrderIsoSpec A p') = p := by
+      simp [p', AlgebraicGeometry.primeSpectrumOrderIsoSpec]
     rw [hmap, hq, hp']⟩
   exact (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mpr
-    ⟨IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr inferInstance),
-      ((tfae_universallyInjective f).out 1 2).mpr (injective_comp_specMap_of_fiber h), hsurj⟩
+    ⟨AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr inferInstance),
+      ((AlgebraicGeometry.tfae_universallyInjective f).out 1 2).mpr (injective_comp_specMap_of_fiber h), hsurj⟩
 
 private lemma residueFieldMap_bijective_of_fiber
     {A C : Type u} [CommRing A] [CommRing C] [Algebra A C]
@@ -247,8 +249,8 @@ public lemma isIso_residueFieldMap_specMap_of_fiber_residueField_bijective
             (Algebra.TensorProduct.includeRight :
               k →ₐ[A] TensorProduct A C k).toRingHom
         Function.Bijective ι) :
-    ∀ x : Spec (.of C),
-      IsIso ((Scheme.Spec.map
+    ∀ x : AlgebraicGeometry.Spec (.of C),
+      IsIso ((AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (algebraMap A C)).op).residueFieldMap x) := by
   intro x
   apply specResidueFieldMap_isIso_of_idealResidueFieldMap
@@ -262,3 +264,4 @@ public lemma isIso_residueFieldMap_specMap_of_fiber_residueField_bijective
 end AlgebraicGeometry
 
 end
+end Stacks

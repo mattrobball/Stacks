@@ -100,11 +100,12 @@ the plain form derives from essential smallness are instead instances of
 * [Stacks Project, Tag 03OZ](https://stacks.math.columbia.edu/tag/03OZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.CechSite
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -116,18 +117,18 @@ attribute [local instance] Stacks.Cohomology.FreeYonedaUnivLE.enoughInjectives_e
 
 namespace AlgebraicGeometry
 
-variable (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent]
+variable (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent]
 
 /-- `Fᵃ` as a sheaf on the localization at `S` of the fpqc topology on all schemes.  This is
 the sheaf the two acyclicity statements below restrict along the presenting functor of their
 site. -/
-public def fpqcOverAssociatedSheaf : Sheaf (Scheme.fpqcTopology.{u}.over S) AddCommGrpCat.{u} :=
+public def fpqcOverAssociatedSheaf : Sheaf (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S) AddCommGrpCat.{u} :=
   ⟨quasiCoherentPresheafFunctor S F,
     Stacks.EtaleCohomology.isSheaf_associatedPresheaf_of_le S F le_rfl⟩
 
 /-! ### The big `τ`-site -/
 
-variable (τ : CoveringTopology) (B : BigSite.{u} τ) (hS : S.size < cutoff τ B)
+variable (τ : CoveringTopology) (B : BigSite.{u} τ) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B)
 
 /-- **The higher cohomology of `Fᵃ` vanishes on an object of a localized big `τ`-site with
 affine total space.**  This is an intermediate step towards [Stacks, Tag 03P2] and not a part
@@ -138,10 +139,10 @@ Leray collapse; see the module documentation. -/
 public theorem isZero_sheafCohomology_succ_overAffine (U : Over (base B S hS))
     (hU : U ∈ overAffineObjects τ B S hS) (p : ℕ) (hp : 0 < p) :
     IsZero (Sheaf.H' (((overToSlice τ B S hS).sheafPushforwardContinuous AddCommGrpCat.{u}
-      (overTopology τ B S hS) (Scheme.fpqcTopology.{u}.over S)).obj
+      (overTopology τ B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S)).obj
         (fpqcOverAssociatedSheaf S F)) p U) := by
   refine sheafCohomology_isZero_of_cechCohomology_isZero_of_functor_of_enoughInjectives
-    (overTopology τ B S hS) (Scheme.fpqcTopology.{u}.over S) (overToSlice τ B S hS)
+    (overTopology τ B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S) (overToSlice τ B S hS)
     (overAffineObjects τ B S hS) (overStandardCoverings τ B S hS)
     (overStandardCoverings_hasProducts τ B S hS)
     (overStandardCoverings_hasImageProducts τ B S hS)
@@ -150,7 +151,7 @@ public theorem isZero_sheafCohomology_succ_overAffine (U : Over (base B S hS))
     (overStandardCoverings_comparison τ B S hS) (fpqcOverAssociatedSheaf S F) ?_ U hU p hp
   intro V E hE q hq
   obtain ⟨hV, hstd⟩ := hE
-  have : IsAffine ((overToSlice τ B S hS).obj V).left := hV
+  have : AlgebraicGeometry.IsAffine ((overToSlice τ B S hS).obj V).left := hV
   exact isZero_cechCohomology_succ_quasiCoherentPresheaf ((overToSlice τ B S hS).obj V) τ F
     (E.val.map (overToSlice τ B S hS)) hstd q hq
 
@@ -175,11 +176,11 @@ is what makes this statement composable with
 `Stacks.Cohomology.HigherDirectImageOnACover`. -/
 public theorem isZero_sheafCohomology_succ_smallEtaleAffine (U : S.Etale)
     (hU : U ∈ smallEtaleAffineObjects S) (p : ℕ) (hp : 0 < p) :
-    IsZero (Sheaf.H' (((Scheme.Etale.forget S).sheafPushforwardContinuous AddCommGrpCat.{u}
-      (Scheme.smallEtaleTopology S) (Scheme.fpqcTopology.{u}.over S)).obj
+    IsZero (Sheaf.H' (((AlgebraicGeometry.Scheme.Etale.forget S).sheafPushforwardContinuous AddCommGrpCat.{u}
+      (AlgebraicGeometry.Scheme.smallEtaleTopology S) (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S)).obj
         (fpqcOverAssociatedSheaf S F)) p U) := by
   refine sheafCohomology_isZero_of_cechCohomology_isZero_of_functor_of_enoughInjectives.{u, u}
-    (Scheme.smallEtaleTopology S) (Scheme.fpqcTopology.{u}.over S) (Scheme.Etale.forget S)
+    (AlgebraicGeometry.Scheme.smallEtaleTopology S) (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S) (AlgebraicGeometry.Scheme.Etale.forget S)
     (smallEtaleAffineObjects S) (smallEtaleStandardCoverings S)
     (smallEtaleStandardCoverings_hasProducts S)
     (smallEtaleStandardCoverings_hasImageProducts S)
@@ -189,10 +190,11 @@ public theorem isZero_sheafCohomology_succ_smallEtaleAffine (U : S.Etale)
     (fpqcOverAssociatedSheaf S F) ?_ U hU p hp
   intro V E hE q hq
   obtain ⟨hV, hstd⟩ := hE
-  have : IsAffine ((Scheme.Etale.forget S).obj V).left := hV
-  exact isZero_cechCohomology_succ_quasiCoherentPresheaf ((Scheme.Etale.forget S).obj V) .etale F
-    (E.val.map (Scheme.Etale.forget S)) hstd q hq
+  have : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.Scheme.Etale.forget S).obj V).left := hV
+  exact isZero_cechCohomology_succ_quasiCoherentPresheaf ((AlgebraicGeometry.Scheme.Etale.forget S).obj V) .etale F
+    (E.val.map (AlgebraicGeometry.Scheme.Etale.forget S)) hstd q hq
 
 end AlgebraicGeometry
 
 end
+end Stacks

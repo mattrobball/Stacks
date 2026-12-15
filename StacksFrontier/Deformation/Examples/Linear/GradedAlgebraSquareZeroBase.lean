@@ -93,9 +93,10 @@ which is `Deformation.Examples.ProjectiveGradedAlgebra.gradedHom_proj_apply`.
 * [Stacks Project, Tag 0D3L](https://stacks.math.columbia.edu/tag/0D3L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation
 
@@ -467,3 +468,4 @@ end SquareZeroThickening
 end Deformation
 
 end
+end Stacks

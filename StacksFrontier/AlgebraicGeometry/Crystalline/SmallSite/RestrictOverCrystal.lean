@@ -108,6 +108,7 @@ module sections, `Crystalline.GlobalCrystallineSituation.Thickening`
 * [Stacks Project, Tag 03DE](https://stacks.math.columbia.edu/tag/03DE)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -117,7 +118,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe m u
 
@@ -145,7 +146,7 @@ instance isCocontinuous_restrictOverFunctor {A B : CrystallineThickening S} (h :
     (restrictOverFunctor h).IsCocontinuous
       (Opens.grothendieckTopology A.obj.thickening.target.scheme)
       ((smallTopology S).over B) :=
-  Functor.isCocontinuous_of_comp_overForget _ _ _
+  CategoryTheory.Functor.isCocontinuous_of_comp_overForget _ _ _
     (CrystallineThickening.restrictOpenFunctor_isCocontinuous A)
 
 /-- The restriction functor `restrictOverFunctor h` into the localised site preserves pullbacks. -/
@@ -161,7 +162,7 @@ instance isContinuous_restrictOverFunctor {A B : CrystallineThickening S} (h : A
     (restrictOverFunctor h).IsContinuous
       (Opens.grothendieckTopology A.obj.thickening.target.scheme)
       ((smallTopology S).over B) :=
-  Functor.isContinuous_of_comp_overForget _ _ _
+  CategoryTheory.Functor.isContinuous_of_comp_overForget _ _ _
     (CrystallineThickening.coverPreserving_restrictOpenFunctor A)
 
 /-- The restriction of the structure sheaf of a localised small crystalline site to the opens of
@@ -360,12 +361,12 @@ theorem preservesColimitsOfSize_moduleRestrictionSheafOverFunctor
           SheafOfModules.{u + 1} (Thickening.ringRestrictionSheaf A.obj) from
         moduleRestrictionSheafOverFunctor.{u + 1} h) := by
   have _ : HasSheafify ((smallTopology S).over B) AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
   have _ : ((smallTopology S).over B).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
   have _ : HasSheafify (Opens.grothendieckTopology A.obj.thickening.target.scheme)
       AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
   have _ : GrothendieckTopology.WEqualsLocallyBijective
       (Opens.grothendieckTopology A.obj.thickening.target.scheme) AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u, u} _
@@ -443,7 +444,7 @@ preserves the coproducts and the cokernel of the presentation, being a pushforwa
 continuous *and cocontinuous* functor, and composition with the `f`-map is bijective at the
 structure sheaf. -/
 theorem bijective_fmapCompOverLift_of_hasGlobalPresentation {B : CrystallineThickening S}
-    (N : SheafOfModules.{u} ((structureSheaf S).over B)) (hN : N.HasGlobalPresentation)
+    (N : SheafOfModules.{u} ((structureSheaf S).over B)) (hN : (Stacks.SheafOfModules.HasGlobalPresentation N))
     {A₁ A₂ : Over B} (g : A₁ ⟶ A₂)
     (Z : SheafOfModules.{u} (Thickening.ringRestrictionSheaf A₁.left.obj)) :
     Function.Bijective (fmapCompOverLift N g Z) := by
@@ -502,7 +503,7 @@ crystalline site has a global presentation has invertible comparison maps at eve
 that base.** -/
 theorem isIso_moduleComparisonSheaf_of_hasGlobalPresentation_over
     (M : SheafOfModules.{u} (structureSheaf S)) {B : CrystallineThickening S}
-    (hM : (M.over B).HasGlobalPresentation) {A₁ A₂ : Over B} (g : A₁ ⟶ A₂) :
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation (M.over B))) {A₁ A₂ : Over B} (g : A₁ ⟶ A₂) :
     IsIso (moduleComparisonSheaf M g.left) :=
   (isIso_moduleComparisonSheaf_iff_bijective_fmapComp M g.left).2 fun Z ↦
     (bijective_fmapCompOver_over_iff M g Z).1
@@ -514,7 +515,7 @@ theorem isIso_moduleComparisonSheaf_of_hasGlobalPresentation_over
 morphism into that object.** -/
 theorem isIso_moduleComparisonSheaf_of_hasGlobalPresentation_target
     (M : SheafOfModules.{u} (structureSheaf S)) {A B : CrystallineThickening S}
-    (hM : (M.over B).HasGlobalPresentation) (r : A ⟶ B) :
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation (M.over B))) (r : A ⟶ B) :
     IsIso (moduleComparisonSheaf M r) :=
   isIso_moduleComparisonSheaf_of_hasGlobalPresentation_over M hM
     (Over.homMk r (Category.comp_id r) : Over.mk r ⟶ Over.mk (𝟙 B))
@@ -522,3 +523,4 @@ theorem isIso_moduleComparisonSheaf_of_hasGlobalPresentation_target
 end Crystalline.GlobalCrystallineSituation.SmallSite.CohomologyRestriction
 
 end
+end Stacks

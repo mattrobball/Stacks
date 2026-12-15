@@ -10,6 +10,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.RingTheory.Etale.Lifting
 public import StacksFrontier.RingTheory.Smooth.Lifting
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -84,7 +85,7 @@ private lemma tensorQuotientAlgEquiv_includeRight
 
 private lemma locallyNilpotent_map {A B : Type*} [CommRing A] [CommRing B]
     (f : A →+* B) (I : Ideal A) (hI : I ≤ nilradical A) :
-    (I.map f).IsLocallyNilpotent := by
+    (Stacks.Ideal.IsLocallyNilpotent (I.map f)) := by
   intro y hy
   rw [show I.map f = Ideal.span (f '' (I : Set A)) by
     conv_lhs => rw [← Ideal.span_eq I]
@@ -189,7 +190,7 @@ private lemma etaleBaseChange_full {A : Type u} [CommRing A]
     let gbar : B.obj →ₐ[A] C.obj ⧸ J :=
       (((eC.toAlgHom.comp φ).restrictScalars A).comp
         (Algebra.TensorProduct.includeRight : B.obj →ₐ[A] (A ⧸ I) ⊗[A] B.obj))
-    have hJ : J.IsLocallyNilpotent := locallyNilpotent_map (algebraMap A C.obj) I hI
+    have hJ : (Stacks.Ideal.IsLocallyNilpotent J) := locallyNilpotent_map (algebraMap A C.obj) I hI
     obtain ⟨g, hg⟩ := main_theorem07K4 A B.obj C.obj J hJ gbar
     refine ⟨ObjectProperty.homMk (CommAlgCat.ofHom g), ?_⟩
     apply ObjectProperty.hom_ext
@@ -341,7 +342,7 @@ private lemma map_π_apply (F : ℕᵒᵖ ⥤ CommRingCat.{u}) (c : Cone F) {i j
   congrArg (fun q : c.pt ⟶ F.obj (.op i) => q.hom x) (c.w (homOfLE h).op)
 
 private theorem exists_lift_of_compatible
-    (F : Functor ℕᵒᵖ CommRingCat.{u}) (c : Cone F) (hc : IsLimit c)
+    (F : CategoryTheory.Functor ℕᵒᵖ CommRingCat.{u}) (c : Cone F) (hc : IsLimit c)
     (a : ∀ j, F.obj j)
     (ha : ∀ (i j : ℕ) (h : i ≤ j),
       (F.map (homOfLE h).op).hom (a (Opposite.op j)) = a (Opposite.op i)) :
@@ -544,3 +545,4 @@ theorem henselianRing_ker_limit_π_of_surjective_of_ker_le_nilradical
 end
 
 end
+end Stacks

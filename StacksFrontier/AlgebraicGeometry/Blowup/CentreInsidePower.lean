@@ -48,21 +48,23 @@ the factorization is already available, as
 * [Stacks Project, Tag 02ON](https://stacks.math.columbia.edu/tag/02ON)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The inverse image of a centre contained in `I ^ d` is contained in the `d`-th power of the
 exceptional ideal, the inverse image of a power being the power of the inverse image. -/
 theorem comap_le_exceptionalIdeal_pow (I J : X.IdealSheafData) (d : ℕ) (hJ : J ≤ I ^ d) :
     J.comap (blowUpToBase I) ≤ exceptionalIdeal I ^ d :=
-  (Scheme.IdealSheafData.comap_mono (blowUpToBase I) hJ).trans
+  (AlgebraicGeometry.Scheme.IdealSheafData.comap_mono (blowUpToBase I) hJ).trans
     (Stacks.IdealSheaf.comap_pow I (blowUpToBase I) d).le
 
 /-- **The factorization of a centre inside a power of the first centre.** For `J ≤ I ^ d` the
@@ -96,3 +98,4 @@ theorem exists_supportSet_eq_union_image_and_nonempty_blowUpCompositionIso
 end AlgebraicGeometry
 
 end
+end Stacks

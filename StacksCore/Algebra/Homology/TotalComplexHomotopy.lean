@@ -35,9 +35,11 @@ total complexes.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Category Limits
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {C : Type*} [Category* C] [Preadditive C] {I₁ I₂ I₁₂ : Type*}
   {c₁ : ComplexShape I₁} {c₂ : ComplexShape I₂}
@@ -69,9 +71,9 @@ lemma ιTotal_hom₁ (i₁ i₁' : I₁) (i₂ : I₂) (j j' : I₁₂)
 lemma zero₁ (j j' : I₁₂) (hj : ¬ c₁₂.Rel j' j) : hom₁ h c₁₂ j j' = 0 := by
   ext i₁ i₂ h'
   dsimp [hom₁]
-  rw [comp_zero, ι_totalDesc]
+  rw [comp_zero, _root_.HomologicalComplex₂.ι_totalDesc]
   by_cases h₃ : c₁.Rel (c₁.prev i₁) i₁
-  · rw [ιTotalOrZero_eq_zero, comp_zero, smul_zero]
+  · rw [_root_.HomologicalComplex₂.ιTotalOrZero_eq_zero, comp_zero, smul_zero]
     intro h₄
     apply hj
     rw [← h', ← h₄]
@@ -87,21 +89,21 @@ lemma comm₁_aux {i₁ i₁' : I₁} (hi₁ : c₁.Rel i₁ i₁') {i₂ i₂' 
   rw [L.d₂_eq _ _ hi₂ _ hj',
     K.d₂_eq _ _ hi₂ _ (by rw [← c₁₂.next_eq' (ComplexShape.rel_π₂ c₁ c₁₂ i₁' hi₂), hj]),
     Linear.comp_units_smul, Linear.units_smul_comp, Category.assoc,
-    ιTotal_hom₁ _ _ _ _ _ _ _ _ (c₁.prev_eq' hi₁), ιTotalOrZero_eq _ _ _ _ _ hj',
+    ιTotal_hom₁ _ _ _ _ _ _ _ _ (c₁.prev_eq' hi₁), _root_.HomologicalComplex₂.ιTotalOrZero_eq _ _ _ _ _ hj',
     Linear.comp_units_smul, smul_smul, smul_smul, ComplexShape.ε₁_ε₂ c₁₂ hi₁ hi₂, neg_mul,
     Units.neg_smul, neg_inj, smul_left_cancel_iff, ← Category.assoc, ← Category.assoc,
     (h.hom i₁' i₁).comm]
 
 lemma comm₁ (j : I₁₂) :
-    (total.map f c₁₂).f j =
+    (_root_.HomologicalComplex₂.total.map f c₁₂).f j =
       (K.total c₁₂).d j (c₁₂.next j) ≫ hom₁ h c₁₂ (c₁₂.next j) j +
-        hom₁ h c₁₂ j (c₁₂.prev j) ≫ (L.total c₁₂).d (c₁₂.prev j) j + (total.map g c₁₂).f j := by
+        hom₁ h c₁₂ j (c₁₂.prev j) ≫ (L.total c₁₂).d (c₁₂.prev j) j + (_root_.HomologicalComplex₂.total.map g c₁₂).f j := by
   ext i₁ i₂ hij
-  simp only [ιTotal_map, h.comm i₁, dNext_eq_dFrom_fromNext, HomologicalComplex.dFrom, fromNext,
+  simp only [_root_.HomologicalComplex₂.ιTotal_map, h.comm i₁, dNext_eq_dFrom_fromNext, HomologicalComplex.dFrom, fromNext,
     AddMonoidHom.mk'_apply, prevD_eq_toPrev_dTo, toPrev, HomologicalComplex.dTo,
     HomologicalComplex.add_f_apply,
-    HomologicalComplex.comp_f, Preadditive.add_comp, Category.assoc, total_d,
-    Preadditive.comp_add, ι_D₁_assoc, ι_D₂_assoc, add_left_inj]
+    HomologicalComplex.comp_f, Preadditive.add_comp, Category.assoc, _root_.HomologicalComplex₂.total_d,
+    Preadditive.comp_add, _root_.HomologicalComplex₂.ι_D₁_assoc, _root_.HomologicalComplex₂.ι_D₂_assoc, add_left_inj]
   have : ∀ {X Y : C} (a b c d e f : X ⟶ Y), a = c → b = e → f = -d →
       a + b = c + d + (e + f) := by rintro X Y a b _ d _ _ rfl rfl rfl; abel
   apply this
@@ -109,20 +111,20 @@ lemma comm₁ (j : I₁₂) :
     · rw [K.d₁_eq _ h₃ _ _ (by rw [← hij, ComplexShape.next_π₁ c₂ c₁₂ h₃]),
         Linear.units_smul_comp, Category.assoc, ιTotal_hom₁ _ _ i₁ _ _ _ _ _ (c₁.prev_eq' h₃),
         Linear.comp_units_smul, smul_smul, Int.units_mul_self, one_smul,
-        ιTotalOrZero_eq _ _ _ _ _ hij]
+        _root_.HomologicalComplex₂.ιTotalOrZero_eq _ _ _ _ _ hij]
     · rw [K.shape _ _ h₃, HomologicalComplex.zero_f, zero_comp, K.d₁_eq_zero _ _ _ _ h₃,
         zero_comp]
   · rw [ιTotal_hom₁_assoc _ _ _ _ _ _ _ _ rfl]
     by_cases h₃ : c₁.Rel (c₁.prev i₁) i₁
-    · rw [ιTotalOrZero_eq _ _ _ _ _ (by rw [← ComplexShape.prev_π₁ c₂ c₁₂ h₃, hij]),
-        Linear.units_smul_comp, Category.assoc, ι_D₁, L.d₁_eq _ h₃ _ _ hij,
+    · rw [_root_.HomologicalComplex₂.ιTotalOrZero_eq _ _ _ _ _ (by rw [← ComplexShape.prev_π₁ c₂ c₁₂ h₃, hij]),
+        Linear.units_smul_comp, Category.assoc, _root_.HomologicalComplex₂.ι_D₁, L.d₁_eq _ h₃ _ _ hij,
         Linear.comp_units_smul, smul_smul, Int.units_mul_self, one_smul]
     · rw [h.zero _ _ h₃]
       simp only [HomologicalComplex.zero_f, zero_comp, smul_zero]
   · rw [ιTotal_hom₁_assoc _ _ _ _ _ _ _ _ rfl]
     by_cases h₃ : c₁.Rel (c₁.prev i₁) i₁
     · rw [Linear.units_smul_comp, Category.assoc,
-        ιTotalOrZero_eq _ _ _ _ _ (by rw [← ComplexShape.prev_π₁ c₂ c₁₂ h₃, hij]), ι_D₂]
+        _root_.HomologicalComplex₂.ιTotalOrZero_eq _ _ _ _ _ (by rw [← ComplexShape.prev_π₁ c₂ c₁₂ h₃, hij]), _root_.HomologicalComplex₂.ι_D₂]
       by_cases h₄ : c₂.Rel i₂ (c₂.next i₂)
       · exact comm₁_aux h c₁₂ h₃ h₄ j hij
       · rw [L.d₂_eq_zero _ _ _ _ h₄, comp_zero, smul_zero, K.d₂_eq_zero _ _ _ _ h₄, zero_comp,
@@ -146,10 +148,10 @@ complexes of columns, induces a homotopy between `Tot(f)` and `Tot(g)`; on the s
 the tag's `h^{p, q}` on `A^{p, q}`. -/
 @[implicit_reducible, stacks 0G6B "point 2: `Tot` of homotopic maps of double complexes are
   homotopic; any shapes"]
-noncomputable def totalMapHomotopy₁ : Homotopy (total.map f c₁₂) (total.map g c₁₂) where
-  hom := hom₁ h c₁₂
-  zero := zero₁ h c₁₂
-  comm := comm₁ h c₁₂
+noncomputable def totalMapHomotopy₁ : Homotopy (_root_.HomologicalComplex₂.total.map f c₁₂) (_root_.HomologicalComplex₂.total.map g c₁₂) where
+  hom := totalMapHomotopy.hom₁ h c₁₂
+  zero := totalMapHomotopy.zero₁ h c₁₂
+  comm := totalMapHomotopy.comm₁ h c₁₂
 
 /-- The homotopy `totalMapHomotopy₁ h` on the summand `(i₁', i₂)`: it is `h.hom i₁' i₁` into the
 summand `(i₁, i₂)`, `i₁ = c₁.prev i₁'`, up to the sign `ε₁ (i₁, i₂)`; for `ℤ`-cochain shapes this
@@ -165,7 +167,7 @@ end first
 
 section second
 
-variable (h₂ : Homotopy ((flipFunctor C c₁ c₂).map f) ((flipFunctor C c₁ c₂).map g))
+variable (h₂ : Homotopy ((_root_.HomologicalComplex₂.flipFunctor C c₁ c₂).map f) ((_root_.HomologicalComplex₂.flipFunctor C c₁ c₂).map g))
   (c₁₂ : ComplexShape I₁₂) [DecidableEq I₁₂] [TotalComplexShape c₁ c₂ c₁₂]
   [K.HasTotal c₁₂] [L.HasTotal c₁₂]
 
@@ -207,9 +209,9 @@ lemma ιTotal_hom₂ (i₁ : I₁) (i₂ i₂' : I₂) (j j' : I₁₂)
 lemma zero₂ (j j' : I₁₂) (hj : ¬ c₁₂.Rel j' j) : hom₂ h₂ c₁₂ j j' = 0 := by
   ext i₁ i₂ h'
   dsimp [hom₂]
-  rw [comp_zero, ι_totalDesc]
+  rw [comp_zero, _root_.HomologicalComplex₂.ι_totalDesc]
   by_cases h₃ : c₂.Rel (c₂.prev i₂) i₂
-  · rw [ιTotalOrZero_eq_zero, comp_zero, smul_zero]
+  · rw [_root_.HomologicalComplex₂.ιTotalOrZero_eq_zero, comp_zero, smul_zero]
     intro h₄
     apply hj
     rw [← h', ← h₄]
@@ -225,19 +227,19 @@ lemma comm₂_aux {i₂ i₂' : I₂} (hi₂ : c₂.Rel i₂ i₂') {i₁ i₁' 
   rw [L.d₁_eq _ hi₁ _ _ hj', K.d₁_eq _ hi₁ _ _ (by
     rw [← c₁₂.next_eq' (ComplexShape.rel_π₁ c₂ c₁₂ hi₁ i₂'), hj]),
     Linear.comp_units_smul, Linear.units_smul_comp, Category.assoc,
-    ιTotal_hom₂ _ _ _ _ _ _ _ _ (c₂.prev_eq' hi₂), ιTotalOrZero_eq _ _ _ _ _ hj',
+    ιTotal_hom₂ _ _ _ _ _ _ _ _ (c₂.prev_eq' hi₂), _root_.HomologicalComplex₂.ιTotalOrZero_eq _ _ _ _ _ hj',
     Linear.comp_units_smul, smul_smul, smul_smul, mul_comm (ComplexShape.ε₂ c₁ c₂ c₁₂ (i₁, i₂)),
     ComplexShape.ε₁_ε₂ c₁₂ hi₁ hi₂, neg_mul, mul_comm, Units.neg_smul, neg_inj,
     smul_left_cancel_iff, ← Category.assoc, ← Category.assoc, rowHom_comm]
 
 
 lemma comm₂ (j : I₁₂) :
-    (total.map f c₁₂).f j =
+    (_root_.HomologicalComplex₂.total.map f c₁₂).f j =
       (K.total c₁₂).d j (c₁₂.next j) ≫ hom₂ h₂ c₁₂ (c₁₂.next j) j +
-        hom₂ h₂ c₁₂ j (c₁₂.prev j) ≫ (L.total c₁₂).d (c₁₂.prev j) j + (total.map g c₁₂).f j := by
+        hom₂ h₂ c₁₂ j (c₁₂.prev j) ≫ (L.total c₁₂).d (c₁₂.prev j) j + (_root_.HomologicalComplex₂.total.map g c₁₂).f j := by
   ext i₁ i₂ hij
-  simp only [ιTotal_map, rowHom_comm' h₂ i₁ i₂, Preadditive.add_comp, Category.assoc, total_d,
-    Preadditive.comp_add, ι_D₁_assoc, ι_D₂_assoc, add_left_inj]
+  simp only [_root_.HomologicalComplex₂.ιTotal_map, rowHom_comm' h₂ i₁ i₂, Preadditive.add_comp, Category.assoc, _root_.HomologicalComplex₂.total_d,
+    Preadditive.comp_add, _root_.HomologicalComplex₂.ι_D₁_assoc, _root_.HomologicalComplex₂.ι_D₂_assoc, add_left_inj]
   have : ∀ {X Y : C} (a b c d e f : X ⟶ Y), a = d → b = f → e = -c →
       a + b = c + d + (e + f) := by rintro X Y a b c _ _ _ rfl rfl rfl; abel
   apply this
@@ -245,17 +247,17 @@ lemma comm₂ (j : I₁₂) :
     · rw [K.d₂_eq _ _ h₃ _ (by rw [← hij, ComplexShape.next_π₂ c₁ c₁₂ i₁ h₃]),
         Linear.units_smul_comp, Category.assoc, ιTotal_hom₂ _ _ _ i₂ _ _ _ _ (c₂.prev_eq' h₃),
         Linear.comp_units_smul, smul_smul, Int.units_mul_self, one_smul,
-        ιTotalOrZero_eq _ _ _ _ _ hij]
+        _root_.HomologicalComplex₂.ιTotalOrZero_eq _ _ _ _ _ hij]
     · rw [(K.X i₁).shape _ _ h₃, zero_comp, K.d₂_eq_zero _ _ _ _ h₃, zero_comp]
   · rw [ιTotal_hom₂_assoc _ _ _ _ _ _ _ _ rfl]
     by_cases h₃ : c₂.Rel (c₂.prev i₂) i₂
-    · simp [ιTotalOrZero_eq _ _ _ _ _ (by rw [← ComplexShape.prev_π₂ c₁ c₁₂ i₁ h₃, hij]),
+    · simp [_root_.HomologicalComplex₂.ιTotalOrZero_eq _ _ _ _ _ (by rw [← ComplexShape.prev_π₂ c₁ c₁₂ i₁ h₃, hij]),
         L.d₂_eq _ _ h₃ _ hij, smul_smul]
     · simp [rowHom_zero _ _ _ _ h₃]
   · rw [ιTotal_hom₂_assoc _ _ _ _ _ _ _ _ rfl]
     by_cases h₃ : c₂.Rel (c₂.prev i₂) i₂
     · rw [Linear.units_smul_comp, Category.assoc,
-        ιTotalOrZero_eq _ _ _ _ _ (by rw [← ComplexShape.prev_π₂ c₁ c₁₂ i₁ h₃, hij]), ι_D₁]
+        _root_.HomologicalComplex₂.ιTotalOrZero_eq _ _ _ _ _ (by rw [← ComplexShape.prev_π₂ c₁ c₁₂ i₁ h₃, hij]), _root_.HomologicalComplex₂.ι_D₁]
       by_cases h₄ : c₁.Rel i₁ (c₁.next i₁)
       · exact comm₂_aux h₂ c₁₂ h₃ h₄ j hij
       · simp [L.d₁_eq_zero _ _ _ _ h₄, K.d₁_eq_zero _ _ _ _ h₄]
@@ -278,10 +280,10 @@ on the summand `(i₁, i₂)` it is `ε₂ (i₁, c₂.prev i₂) • h.hom i₂
 `ℤ`-cochain shapes is the tag's `(-1)^p h^{p, q}` on `A^{p, q}`. -/
 @[implicit_reducible, stacks 0G6A "point 2: `Tot` of maps homotopic as complexes of rows are
   homotopic; any shapes"]
-noncomputable def totalMapHomotopy₂ : Homotopy (total.map f c₁₂) (total.map g c₁₂) where
-  hom := hom₂ h₂ c₁₂
-  zero := zero₂ h₂ c₁₂
-  comm := comm₂ h₂ c₁₂
+noncomputable def totalMapHomotopy₂ : Homotopy (_root_.HomologicalComplex₂.total.map f c₁₂) (_root_.HomologicalComplex₂.total.map g c₁₂) where
+  hom := totalMapHomotopy.hom₂ h₂ c₁₂
+  zero := totalMapHomotopy.zero₂ h₂ c₁₂
+  comm := totalMapHomotopy.comm₂ h₂ c₁₂
 
 /-- The homotopy `totalMapHomotopy₂ h₂` on the summand `(i₁, i₂')`: it is the component at `i₁`
 of `h₂.hom i₂' i₂` into the summand `(i₁, i₂)`, `i₂ = c₂.prev i₂'`, up to the sign `ε₂ (i₁, i₂)`;
@@ -296,3 +298,4 @@ lemma ιTotal_totalMapHomotopy₂_hom (i₁ : I₁) (i₂ i₂' : I₂) (j j' : 
 end second
 
 end HomologicalComplex₂
+end Stacks

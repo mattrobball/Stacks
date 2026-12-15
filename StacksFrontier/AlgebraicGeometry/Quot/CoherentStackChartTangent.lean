@@ -17,15 +17,16 @@ identification is `ℱ ⊗ p^*M̃` (`AlgebraicGeometry.Space.CoherentSituation.t
 This module is a helper and carries no `@[stacks]` attribute.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace Deformation.Artin
 
-variable {A : Type u} [CommRing A] {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {A : Type u} [CommRing A] {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
 
 /-- **The trivial square-zero thickening `A[M] → A`** of `Spec A` over `S`, for a site module
@@ -132,3 +133,4 @@ def tangentCoefficientIso :=
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

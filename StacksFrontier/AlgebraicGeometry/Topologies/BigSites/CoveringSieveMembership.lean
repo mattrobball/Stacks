@@ -46,16 +46,18 @@ packaging transported to the localization.
 * [Stacks Project, Tag 03X8](https://stacks.math.columbia.edu/tag/03X8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (τ : CoveringTopology) (B : BigSite.{u} τ) (S : Scheme.{u})
-  (hS : S.size < cutoff τ B)
+variable (τ : CoveringTopology) (B : BigSite.{u} τ) (S : AlgebraicGeometry.Scheme.{u})
+  (hS : (Scheme.size S) < cutoff τ B)
 
 /-- **A `τ`-covering family of a localized big site generates a covering sieve.**  If every
 member of a family in the localization at `S` of a big `τ`-site is a `τ`-covering morphism of
@@ -76,10 +78,10 @@ public theorem sieve₀_mem_overTopology_of_coveringMorphismProperty
   rw [sieve₀_mem_overTopology_iff]
   set E' := E.map (Over.forget (base B S hS)) with hE'
   have hmem : (E'.shrink.map (schemeBelowInclusion (cutoff τ B))).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty τ) (overScheme τ B S hS U) := by
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) (overScheme τ B S hS U) := by
     rw [PreZeroHypercover.presieve₀_map, PreZeroHypercover.presieve₀_shrink,
       ← PreZeroHypercover.presieve₀_map]
-    exact (Scheme.ofArrows_mem_precoverage_iff (coveringMorphismProperty τ)).mpr ⟨hsurj, hprop⟩
+    exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (coveringMorphismProperty τ)).mpr ⟨hsurj, hprop⟩
   obtain ⟨F, hF, hFeq⟩ := exists_isCovering_presieve₀_eq_aux τ B E'.shrink hmem
   have hgen := generate_mem_siteTopology τ B F hF
   rw [← hFeq, PreZeroHypercover.presieve₀_shrink] at hgen
@@ -88,3 +90,4 @@ public theorem sieve₀_mem_overTopology_of_coveringMorphismProperty
 end AlgebraicGeometry
 
 end
+end Stacks

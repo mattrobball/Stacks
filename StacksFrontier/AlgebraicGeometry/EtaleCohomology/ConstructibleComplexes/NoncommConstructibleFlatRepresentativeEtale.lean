@@ -33,10 +33,10 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type) [Ring Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type) [Ring Λ]
 
 /-- Restriction of scalars to `ℤ` commutes with the transport to the small étale site of Stacks
 021B. -/
@@ -63,28 +63,28 @@ theorem isRepresentedByConstructibleFlatEtaleComplex_of_projective_cokernel
     (hvan : ∀ i : ℤ, i ∉ Set.Icc a b → IsZero ((DerivedCategory.homologyFunctor _ i).obj K))
     (hproj : ∀ (Y : CochainComplex (EtaleModules.{u, 0} Λ X.obj) ℤ),
       Nonempty (DerivedCategory.Q.obj Y ≅ K) → Y.IsStrictlyLE b →
-      (∀ (n : ℤ) (s : GeometricPoint X.obj),
+      (∀ (n : ℤ) (s : AlgebraicGeometry.GeometricPoint X.obj),
         Module.Finite Λ ((etaleModuleStalk.{u, 0} B X Λ s).obj (Y.X n)) ∧
           Module.Projective Λ ((etaleModuleStalk.{u, 0} B X Λ s).obj (Y.X n))) →
-      ∀ s : GeometricPoint X.obj, Module.Projective Λ
+      ∀ s : AlgebraicGeometry.GeometricPoint X.obj, Module.Projective Λ
         ((etaleModuleStalk.{u, 0} B X Λ s).obj (cokernel (Y.d (a - 1) a)))) :
     IsRepresentedByConstructibleFlatEtaleComplex B X Λ K := by
-  let := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X Λ
-  let := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X ℤ
-  have := isWeakSerreClass_isConstructibleModuleSheafProperty.{u, 0} B X ℤ
-  let ε := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)
+  let := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X Λ
+  let := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X ℤ
+  have := AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty.{u, 0} B X ℤ
+  let ε := AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)
   let ρ := etaleModulesToSmallEtale B X Λ
   let σ := ε.functor
   let K₂ := ρ.mapDerivedCategory.obj K
   let eH : ∀ i : ℤ, (DerivedCategory.homologyFunctor _ i).obj K₂ ≅
       ρ.obj ((DerivedCategory.homologyFunctor _ i).obj K) := fun i =>
-    (ρ.mapDerivedCategoryHomologyIso i).app K
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso ρ i)).app K
   rw [isRepresentedByConstructibleFlatEtaleComplex_iff]
   obtain ⟨F, hFa, hFb, hF, ⟨eF⟩⟩ :=
     exists_constructibleFlat_representative_of_projective_cokernel B X Λ K₂ a b
       (fun i => by
         refine (IsIntConstructible B X Λ).prop_of_iso (eH i).symm ?_
-        exact (isConstructibleModuleSheafProperty.{u, u + 1, 0} B X ℤ).prop_of_iso
+        exact (AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, u + 1, 0} B X ℤ).prop_of_iso
           ((etaleModulesToSmallEtaleIntRestrictIso B X Λ).app _).symm (hcons i))
       (fun i hi => (ρ.map_isZero (hvan i hi)).of_iso (eH i))
       (fun Y₂ ⟨eY₂⟩ hY₂ hfin s => by
@@ -92,11 +92,11 @@ theorem isRepresentedByConstructibleFlatEtaleComplex_of_projective_cokernel
         let eρY : (ρ.mapHomologicalComplex (ComplexShape.up ℤ)).obj Y ≅ Y₂ :=
           HomologicalComplex.Hom.isoOfComponents (fun i => ε.unitIso.symm.app (Y₂.X i))
             (fun i j _ => (ε.unitIso.inv.naturality (Y₂.d i j)).symm)
-        have hst : ∀ (n : ℤ) (t : GeometricPoint X.obj),
+        have hst : ∀ (n : ℤ) (t : AlgebraicGeometry.GeometricPoint X.obj),
             (etaleModuleStalk.{u, 0} B X Λ t).obj (Y.X n) ≅
-              (etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ t).obj (Y₂.X n) := fun n t =>
+              (AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ t).obj (Y₂.X n) := fun n t =>
           (etaleModuleStalkIsoTransport.{u, 0} B X Λ t).app (Y.X n) ≪≫
-            (etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ t).mapIso
+            (AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ t).mapIso
               ((HomologicalComplex.eval _ _ n).mapIso eρY)
         let C₀ := DerivedCategory.Q.objPreimage K
         let e₀ : DerivedCategory.Q.obj C₀ ≅ K := DerivedCategory.Q.objObjPreimageIso K
@@ -120,9 +120,9 @@ theorem isRepresentedByConstructibleFlatEtaleComplex_of_projective_cokernel
             cokernel.mapIso _ _ ((HomologicalComplex.eval _ _ (a - 1)).mapIso eρY)
               ((HomologicalComplex.eval _ _ a).mapIso eρY) (eρY.hom.comm (a - 1) a).symm
         let eS : (etaleModuleStalk.{u, 0} B X Λ s).obj (cokernel (Y.d (a - 1) a)) ≅
-            (etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj (cokernel (Y₂.d (a - 1) a)) :=
+            (AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj (cokernel (Y₂.d (a - 1) a)) :=
           (etaleModuleStalkIsoTransport.{u, 0} B X Λ s).app _ ≪≫
-            (etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).mapIso eCok
+            (AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).mapIso eCok
         exact Module.Projective.of_equiv' eS.toLinearEquiv)
   exact ⟨F, a, b, hFa, hFb, hF, ⟨eF⟩⟩
 

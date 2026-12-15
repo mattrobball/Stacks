@@ -114,17 +114,19 @@ step of its proof.
 * [Stacks Project, Tag 0C4T](https://stacks.math.columbia.edu/tag/0C4T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 open Stacks.Divisors
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The filtration of a fixed thickening by the smaller ones -/
 
@@ -300,7 +302,7 @@ public theorem exists_gradedSectionsHom_eq_of_mem_thickeningKernel (D : X.IdealS
 /-- If the restriction of `u` to `Eₘ₊₁` is a symbol, then `u` vanishes on `Eₘ`. -/
 private theorem mem_thickeningKernel_of_restrictionLE_eq_symbol (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D] {m N : ℕ} (hm1 : m + 1 ≤ N) {u : Γ(thickening D N, ⊤)}
-    {x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (m + 1))),
+    {x : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (m + 1))),
       (⊤ : D.subscheme.Opens))}
     (hu : thickeningRestrictionLE D hm1 u = gradedSectionsHom D m x) :
     u ∈ thickeningKernel D ((Nat.le_succ m).trans hm1) := by
@@ -314,7 +316,7 @@ global section of `𝒪_X(-D ^ (m + 1))|_E` is the symbol of a function on `E_N`
 public theorem exists_mem_thickeningKernel_gradedSectionsHom (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D] (hsurj : ∀ j, Function.Surjective (thickeningRestriction D j))
     {m N : ℕ} (hm1 : m + 1 ≤ N)
-    (x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (m + 1))),
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (m + 1))),
       (⊤ : D.subscheme.Opens))) :
     ∃ u ∈ thickeningKernel D ((Nat.le_succ m).trans hm1),
       thickeningRestrictionLE D hm1 u = gradedSectionsHom D m x := by
@@ -326,7 +328,7 @@ public theorem exists_mem_thickeningKernel_gradedSectionsHom (D : X.IdealSheafDa
 symbol, and a symbol dies on `Eₘ`. -/
 public theorem mem_thickeningKernel_of_thickeningRestrictionLE_eq (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D] {m N : ℕ} (hm1 : m + 1 ≤ N) {u : Γ(thickening D N, ⊤)}
-    {x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (m + 1))),
+    {x : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (m + 1))),
       (⊤ : D.subscheme.Opens))}
     (hu : thickeningRestrictionLE D hm1 u = gradedSectionsHom D m x) :
     u ∈ thickeningKernel D ((Nat.le_succ m).trans hm1) :=
@@ -360,11 +362,11 @@ public theorem exists_gradedSectionsHom_eq_mul (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D]
     (hsurj : ∀ j, Function.Surjective (thickeningRestriction D j)) {m n q : ℕ}
     (hq : q = m + n + 1) (hm1 : m + 1 ≤ q + 1) (hn1 : n + 1 ≤ q + 1)
-    (a : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (m + 1))),
+    (a : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (m + 1))),
       (⊤ : D.subscheme.Opens)))
-    (b : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
+    (b : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
       (⊤ : D.subscheme.Opens))) :
-    ∃ c : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (q + 1))),
+    ∃ c : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (q + 1))),
         (⊤ : D.subscheme.Opens)),
       ∀ u v : Γ(thickening D (q + 1), ⊤),
         thickeningRestrictionLE D hm1 u = gradedSectionsHom D m a →
@@ -396,11 +398,11 @@ A member is a section `c` which, for one pair of symbols `a` in degree `1` and `
 every pair `(a, b)`, so this set is the image of the pairing the graded pieces carry. -/
 public def gradedSectionsDegreeOneProducts (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D] (p : ℕ) :
-    Set Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (p + 1 + 1))),
+    Set Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (p + 1 + 1))),
       (⊤ : D.subscheme.Opens)) :=
-  {c | ∃ (a : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1))),
+  {c | ∃ (a : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1))),
           (⊤ : D.subscheme.Opens)))
-         (b : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (p + 1))),
+         (b : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (p + 1))),
           (⊤ : D.subscheme.Opens))),
        ∀ u v : Γ(thickening D (p + 1 + 1), ⊤),
          thickeningRestrictionLE D (by omega : 0 + 1 ≤ p + 1 + 1) u = gradedSectionsHom D 0 a →
@@ -424,7 +426,7 @@ functions on the thickenings and the ideal product `K₀ · K_p` no longer menti
 public theorem thickeningKernel_le_mul_of_mem_closure (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D]
     (hsurj : ∀ j, Function.Surjective (thickeningRestriction D j))
-    (hgen : ∀ (p : ℕ) (x : Γ((Scheme.Modules.pullback D.subschemeι).obj
+    (hgen : ∀ (p : ℕ) (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj
         (negativeTwist (D ^ (p + 1 + 1))), (⊤ : D.subscheme.Opens))),
       x ∈ AddSubgroup.closure (gradedSectionsDegreeOneProducts D p))
     (p : ℕ) :
@@ -525,3 +527,4 @@ public theorem formalNeighborhoodFiltration_le_mul_sup_of_thickeningKernel_le
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

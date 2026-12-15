@@ -33,6 +33,7 @@ proof are built by hand (see the implementation notes of
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -42,13 +43,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U X : AlgebraicSpaces B S hS}
 
 /-- **Extension of a finite type quasi-coherent submodule from an open subspace, from the colimit
 clause of Stacks 0829.**  The argument of
@@ -58,17 +60,17 @@ open immersion as inputs, in place of the quasi-compactness and quasi-separatedn
 ambient space. -/
 theorem exists_finiteTypeQuasicoherentSubobject_extension_of_isColimit (j : U ⟶ X)
     (hj : IsOpenImmersion B S hS j.hom)
-    (hpush : ∀ M : Modules.{u, u} B S hS U.obj U.property, M.IsQuasicoherentOnSite →
-      ((modulePushforward B S hS j).obj M).IsQuasicoherentOnSite)
-    (hcol : ∀ H : Modules.{u, u} B S hS X.obj X.property, H.IsQuasicoherentOnSite →
+    (hpush : ∀ M : Modules.{u, u} B S hS U.obj U.property, (SheafOfModules.IsQuasicoherentOnSite M) →
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj M)))
+    (hcol : ∀ H : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite H) →
       Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS X.obj X.property H)))
     (hUqc : IsQuasiCompactSpace B S hS U.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (G : Subobject ((etaleModulePullback.{u, u} B S hS j
       (isEtale_of_isOpenImmersion B S hS hj)).obj F))
-    [(G : Modules.{u, u} B S hS U.obj U.property).IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite (G : Modules.{u, u} B S hS U.obj U.property))]
     [(G : Modules.{u, u} B S hS U.obj U.property).IsFiniteType] :
-    ∃ G' : Subobject F, (G' : Modules.{u, u} B S hS X.obj X.property).IsQuasicoherentOnSite ∧
+    ∃ G' : Subobject F, (SheafOfModules.IsQuasicoherentOnSite (G' : Modules.{u, u} B S hS X.obj X.property)) ∧
       (G' : Modules.{u, u} B S hS X.obj X.property).IsFiniteType ∧
       ∃ e : (etaleModulePullback.{u, u} B S hS j
             (isEtale_of_isOpenImmersion B S hS hj)).obj
@@ -121,20 +123,20 @@ theorem exists_finiteTypeQuasicoherentSubobject_extension_of_isColimit (j : U �
   have he₀ : e₀.hom ≫ G.arrow = (etaleModulePullback.{u, u} B S hS j hje).map p :=
     Stacks.GraphKernel.graphKernelPullbackIso_hom_comp adj F G.arrow
   -- `ℋ` is quasi-coherent
-  have hRG : ((modulePushforward B S hS j).obj
-      (G : Modules.{u, u} B S hS U.obj U.property)).IsQuasicoherentOnSite :=
+  have hRG : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj
+      (G : Modules.{u, u} B S hS U.obj U.property))) :=
     hpush _ inferInstance
-  have hLF : (((etaleModulePullback.{u, u} B S hS j hje).obj F)).IsQuasicoherentOnSite :=
+  have hLF : (SheafOfModules.IsQuasicoherentOnSite (((etaleModulePullback.{u, u} B S hS j hje).obj F))) :=
     isQuasicoherentOnSite_etaleModulePullback B S hS j hje F inferInstance
-  have hRLF : ((modulePushforward B S hS j).obj
-      ((etaleModulePullback.{u, u} B S hS j hje).obj F)).IsQuasicoherentOnSite :=
+  have hRLF : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj
+      ((etaleModulePullback.{u, u} B S hS j hje).obj F))) :=
     hpush _ hLF
-  have hsum : (F ⊞ (modulePushforward B S hS j).obj
-      (G : Modules.{u, u} B S hS U.obj U.property)).IsQuasicoherentOnSite :=
+  have hsum : (SheafOfModules.IsQuasicoherentOnSite (F ⊞ (modulePushforward B S hS j).obj
+      (G : Modules.{u, u} B S hS U.obj U.property))) :=
     SheafOfModules.IsQuasicoherentOnSite.biprod
       (fun M _ _ a h => Stacks.SheafOfModules.hasGlobalPresentation_overMap M a h)
       inferInstance hRG
-  have hHq : H.IsQuasicoherentOnSite :=
+  have hHq : (SheafOfModules.IsQuasicoherentOnSite H) :=
     isQuasicoherentOnSite_kernel_of_quasicoherent B S hS X.obj X.property
       (Stacks.GraphKernel.graphKernelMap adj F G.arrow)
   -- Stacks 0829 for `ℋ`
@@ -190,7 +192,7 @@ theorem exists_finiteTypeQuasicoherentSubobject_extension_of_isColimit (j : U �
         ((Category.assoc a (c'.ι.app i) p).trans
           (hab.trans (Category.assoc b (c'.ι.app i) p).symm)))⟩
   have hiso : IsIso ((etaleModulePullback.{u, u} B S hS j hje).map (c'.ι.app i)) := hi
-  have hKq : (D'.obj i).IsQuasicoherentOnSite := (eqv.functor.obj i).property.1
+  have hKq : (SheafOfModules.IsQuasicoherentOnSite (D'.obj i)) := (eqv.functor.obj i).property.1
   have hKf : (D'.obj i).IsFiniteType := (eqv.functor.obj i).property.2
   refine ⟨Subobject.mk (c'.ι.app i ≫ p), ?_, ?_, ?_⟩
   · exact SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -254,27 +256,27 @@ clause of Stacks 0829**, for sheaf submodules: a quasi-coherent submodule `𝒢 
 type is the restriction of a quasi-coherent submodule of `ℱ` of finite type. -/
 theorem exists_etaleSubmodule_extension_of_isColimit (j : U ⟶ X)
     (hj : IsOpenImmersion B S hS j.hom)
-    (hpush : ∀ M : Modules.{u, u} B S hS U.obj U.property, M.IsQuasicoherentOnSite →
-      ((modulePushforward B S hS j).obj M).IsQuasicoherentOnSite)
-    (hcol : ∀ H : Modules.{u, u} B S hS X.obj X.property, H.IsQuasicoherentOnSite →
+    (hpush : ∀ M : Modules.{u, u} B S hS U.obj U.property, (SheafOfModules.IsQuasicoherentOnSite M) →
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj M)))
+    (hcol : ∀ H : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite H) →
       Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS X.obj X.property H)))
     (hUqc : IsQuasiCompactSpace B S hS U.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (G : ((etaleModulePullback.{u, u} B S hS j (isEtale_of_isOpenImmersion B S hS hj)).obj
       F).Submodule)
-    (hGq : G.toSheafOfModules.IsQuasicoherentOnSite) (hGf : G.toSheafOfModules.IsFiniteType) :
-    ∃ K : F.Submodule, K.toSheafOfModules.IsQuasicoherentOnSite ∧
+    (hGq : (SheafOfModules.IsQuasicoherentOnSite G.toSheafOfModules)) (hGf : G.toSheafOfModules.IsFiniteType) :
+    ∃ K : F.Submodule, (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧
       K.toSheafOfModules.IsFiniteType ∧
       etaleSubmoduleRestrict B S hS j (isEtale_of_isOpenImmersion B S hS hj) K = G := by
   classical
   let G₀ : Subobject ((etaleModulePullback.{u, u} B S hS j
       (isEtale_of_isOpenImmersion B S hS hj)).obj F) := Subobject.mk G.ι
   let eG := Subobject.underlyingIso G.ι
-  have : (G₀ : Modules.{u, u} B S hS U.obj U.property).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite (G₀ : Modules.{u, u} B S hS U.obj U.property)) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso eG.symm hGq
   have : (G₀ : Modules.{u, u} B S hS U.obj U.property).IsFiniteType :=
     Stacks.SheafOfModules.isFiniteType_of_epi eG.inv hGf
-  have : F.IsQuasicoherentOnSite := hF
+  have : (SheafOfModules.IsQuasicoherentOnSite F) := hF
   obtain ⟨G', hG'q, hG'f, e, he⟩ :=
     exists_finiteTypeQuasicoherentSubobject_extension_of_isColimit B S hS j hj hpush hcol hUqc
       F G₀
@@ -292,3 +294,4 @@ theorem exists_etaleSubmodule_extension_of_isColimit (j : U ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

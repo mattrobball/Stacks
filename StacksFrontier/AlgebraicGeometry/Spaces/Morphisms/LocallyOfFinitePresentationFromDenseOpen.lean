@@ -62,15 +62,17 @@ required to be algebraic spaces here, as they are in the source.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A commuting square of schemes whose two vertical morphisms are open immersions with images an
@@ -78,17 +80,17 @@ open `W` of the target and its inverse image in the source computes the restrict
 horizontal morphism to `W`: each vertical morphism is identified with the inclusion of its image,
 and the horizontal morphism of the square becomes that restriction. -/
 private theorem locallyOfFinitePresentation_morphismRestrict_of_opensRange
-    {A A' Z Z' : Scheme.{u}} (g : Z ⟶ Z') (W : Z'.Opens)
+    {A A' Z Z' : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Z') (W : Z'.Opens)
     (ir : A ⟶ Z) (ip : A' ⟶ Z')
     [AlgebraicGeometry.IsOpenImmersion ir] [AlgebraicGeometry.IsOpenImmersion ip]
     (g' : A ⟶ A') (hsq : ir ≫ g = g' ≫ ip)
     (hp : ip.opensRange = W) (hr : ir.opensRange = g ⁻¹ᵁ W)
-    [LocallyOfFinitePresentation g'] :
-    LocallyOfFinitePresentation (g ∣_ W) := by
+    [AlgebraicGeometry.LocallyOfFinitePresentation g'] :
+    AlgebraicGeometry.LocallyOfFinitePresentation (g ∣_ W) := by
   have her : Set.range ir.base = Set.range (g ⁻¹ᵁ W).ι.base := by
-    simp only [← Scheme.Hom.coe_opensRange, hr, Scheme.Opens.opensRange_ι]
+    simp only [← AlgebraicGeometry.Scheme.Hom.coe_opensRange, hr, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   have hep : Set.range ip.base = Set.range W.ι.base := by
-    simp only [← Scheme.Hom.coe_opensRange, hp, Scheme.Opens.opensRange_ι]
+    simp only [← AlgebraicGeometry.Scheme.Hom.coe_opensRange, hp, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   let er := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq ir (g ⁻¹ᵁ W).ι her
   let ep := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq ip W.ι hep
   have herf : er.hom ≫ (g ⁻¹ᵁ W).ι = ir :=
@@ -96,7 +98,7 @@ private theorem locallyOfFinitePresentation_morphismRestrict_of_opensRange
   have hepf : ep.hom ≫ W.ι = ip :=
     AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ hep
   have hkey : g ∣_ W = er.inv ≫ g' ≫ ep.hom := by
-    rw [← cancel_mono W.ι, morphismRestrict_ι, Category.assoc, Category.assoc, hepf,
+    rw [← cancel_mono W.ι, AlgebraicGeometry.morphismRestrict_ι, Category.assoc, Category.assoc, hepf,
       ← hsq, ← herf]
     simp
   rw [hkey]
@@ -121,7 +123,7 @@ theorem locallyOfFinitePresentation_chartDiagram_of_fromPreimage
     (hVdense : IsSchemeTheoreticallyDense B S hS V)
     (hfV : IsLocallyOfFinitePresentation B S hS (V.fromPreimage f))
     (d : ChartDiagram B S hS X Y f) :
-    LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map d.g) := by
+    AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map d.g) := by
   have hVf : IsOpenSubspace B S hS (V.preimage f) :=
     isOpenSubspace_preimage B S hS f V hY hX hV
   have hcpb : IsPullback (hV.2.rep.fst d.V.obj.hom)
@@ -131,7 +133,7 @@ theorem locallyOfFinitePresentation_chartDiagram_of_fromPreimage
       (yoneda.map (hVf.2.rep.snd d.U.obj.hom)) (V.preimage f).ι d.U.obj.hom :=
     hVf.2.rep.isPullback d.U.obj.hom
   have hbc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hcE := hbc.of_isPullback hcpb.flip d.V.property
@@ -150,13 +152,13 @@ theorem locallyOfFinitePresentation_chartDiagram_of_fromPreimage
     (hVf.2.rep.fst d.U.obj.hom ≫ V.fromPreimage f) (hVf.2.rep.snd d.U.obj.hom ≫ d.g) hi
   have hlift_snd := hV.2.rep.lift_snd
     (hVf.2.rep.fst d.U.obj.hom ≫ V.fromPreimage f) (hVf.2.rep.snd d.U.obj.hom ≫ d.g) hi
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map d.g) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map d.g) :=
     hlft d.U.obj.left d.V.obj.left d.U.obj.hom d.V.obj.hom d.g d.U.property d.V.property
       d.comm.symm
-  have : Flat ((BigFppfOver.toScheme B S hS).map d.g) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map d.g) :=
     hflat d.U.obj.left d.V.obj.left d.U.obj.hom d.V.obj.hom d.g d.U.property d.V.property
       d.comm.symm
-  have : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map
       (hV.2.rep.lift (hVf.2.rep.fst d.U.obj.hom ≫ V.fromPreimage f)
         (hVf.2.rep.snd d.U.obj.hom ≫ d.g) hi)) :=
     hfV _ _ (hVf.2.rep.fst d.U.obj.hom) (hV.2.rep.fst d.V.obj.hom) _ haE hcE hlift_fst
@@ -166,7 +168,7 @@ theorem locallyOfFinitePresentation_chartDiagram_of_fromPreimage
   have : AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (hVf.2.rep.snd d.U.obj.hom)) :=
     hVf.2.property_snd d.U.obj.hom
-  have : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map d.g ∣_
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map d.g ∣_
       chartOpenOfOpenSubspace B S hS V hV d.V) :=
     locallyOfFinitePresentation_morphismRestrict_of_opensRange
       ((BigFppfOver.toScheme B S hS).map d.g) (chartOpenOfOpenSubspace B S hS V hV d.V)
@@ -209,3 +211,4 @@ theorem isLocallyOfFinitePresentation_of_fromPreimage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -111,28 +111,28 @@ end Stacks.CategoryTheory
 namespace AlgebraicGeometry.SheafOfModules
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
-  (D : DeRhamDifferential B)
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+  (D : Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
   {F : _root_.SheafOfModules.{u}
-    (Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf)}
-  (AF : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf)}
+  (AF : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) F)
-  (iF : F ⟶ moduleOfDifferentials.{u, u, u} φ)
+  (iF : F ⟶ Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ)
   (P : CochainComplex (_root_.SheafOfModules.{u} (ringSheaf A)) ℕ)
-  (ι : P ⟶ deRhamComplex B D)
+  (ι : P ⟶ Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D)
   (c : ∀ i : ℕ, P.X i ⟶
-    (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).obj
+    (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).obj
       (AF.exteriorPower i))
   (hc : ∀ i : ℕ, ι.f i = c i ≫
-    (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).map
+    (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map
       ((AF.exterior_isExteriorAlgebra.map B.exterior_isExteriorAlgebra iF).app (i : ℤ)))
 
 /-! The abelian structures of the two categories of sheaves of modules, named rather than searched
 for, exactly as in `StacksFrontier.AlgebraicGeometry.DeRham.WedgeFiltrationExteriorStep`: these are
 the instances the subobject lattices of the two filtrations are elaborated against. -/
 attribute [local instance] Stacks.SheafOfModules.abelianOfSmallSite
-attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules
+attribute [local instance] Stacks.AlgebraicGeometry.SheafOfModules.abelianModules
 
 include hc in
 /-- **Anything that kills the `(i, j)` wedge map of the exterior-power filtration kills the
@@ -142,17 +142,17 @@ is below the wedge map's; and a morphism dominated by one that is killed is kill
 (`Stacks.CategoryTheory.comp_eq_zero_of_imageSubobject_le_of_comp_eq_zero`).
 
 Costs 23,619 heartbeats against the default budget of 200,000. -/
-theorem summandOfEq_comp_eq_zero_of_prodWedgeHomOfEq_comp_eq_zero (i j m : ℕ) (h : i + j = m)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.summandOfEq_comp_eq_zero_of_prodWedgeHomOfEq_comp_eq_zero (i j m : ℕ) (h : i + j = m)
     {T : _root_.SheafOfModules.{u} (ringSheaf A)}
-    (v : (deRhamComplex B D).X m ⟶ T)
-    (hv : (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).map
-        (_root_.SheafOfModules.prodWedgeHomOfEq AF B B iF (𝟙 _) i j m h) ≫ v = 0) :
-    (((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((deRhamComplex B D).X j) ≫
-        exteriorProductComponent B i j ≫ ((deRhamComplex B D).XIsoOfEq h).hom) ≫ v = 0 :=
+    (v : (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X m ⟶ T)
+    (hv : (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map
+        (Stacks.SheafOfModules.prodWedgeHomOfEq AF B B iF (𝟙 _) i j m h) ≫ v = 0) :
+    (((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j) ≫
+        Stacks.AlgebraicGeometry.SheafOfModules.exteriorProductComponent B i j ≫ ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).XIsoOfEq h).hom) ≫ v = 0 :=
   Stacks.CategoryTheory.comp_eq_zero_of_imageSubobject_le_of_comp_eq_zero v
     (le_of_le_of_eq
-      (imageSubobject_summand_le_exteriorImageFiltration B D AF iF P ι c hc i j m h)
-      (exteriorPowerSubobjectRestriction_exteriorImageFiltration B AF iF i j m h))
+      (Stacks.AlgebraicGeometry.SheafOfModules.imageSubobject_summand_le_exteriorImageFiltration B D AF iF P ι c hc i j m h)
+      (Stacks.AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction_exteriorImageFiltration B AF iF i j m h))
     hv
 
 include hc in
@@ -169,33 +169,33 @@ on: the differential of the `i`-th graded piece is `(-1)^i(1 ⊗ d)`, which is t
 `Stacks.DeRhamSmooth.gradedTargetComplex_d` carries.
 
 Costs 30,782 heartbeats against the default budget of 200,000. -/
-theorem summandOfEq_d_comp_of_comp_eq_zero (i j m : ℕ) (h : i + j = m)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.summandOfEq_d_comp_of_comp_eq_zero (i j m : ℕ) (h : i + j = m)
     {T : _root_.SheafOfModules.{u} (ringSheaf A)}
-    (v : (deRhamComplex B D).X (m + 1) ⟶ T)
-    (hv : (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).map
-        (_root_.SheafOfModules.prodWedgeHomOfEq AF B B iF (𝟙 _) (i + 1) j (m + 1)
+    (v : (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X (m + 1) ⟶ T)
+    (hv : (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map
+        (Stacks.SheafOfModules.prodWedgeHomOfEq AF B B iF (𝟙 _) (i + 1) j (m + 1)
           (show i + 1 + j = m + 1 by omega)) ≫ v = 0) :
-    (((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((deRhamComplex B D).X j) ≫
-          exteriorProductComponent B i j ≫ ((deRhamComplex B D).XIsoOfEq h).hom) ≫
-        (deRhamComplex B D).d m (m + 1) ≫ v =
+    (((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j) ≫
+          Stacks.AlgebraicGeometry.SheafOfModules.exteriorProductComponent B i j ≫ ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).XIsoOfEq h).hom) ≫
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).d m (m + 1) ≫ v =
       (-1 : ℤ) ^ i • (((sheafTensor.{u,u,u,u,u} A).obj (P.X i)).map
-            ((deRhamComplex B D).d j (j + 1)) ≫
-        (((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((deRhamComplex B D).X (j + 1)) ≫
-            exteriorProductComponent B i (j + 1) ≫
-              ((deRhamComplex B D).XIsoOfEq (show i + (j + 1) = m + 1 by omega)).hom) ≫ v) := by
-  have hT1 : (((sheafTensor.{u,u,u,u,u} A).map (P.d i (i + 1))).app ((deRhamComplex B D).X j) ≫
-      ((sheafTensor.{u,u,u,u,u} A).map (ι.f (i + 1))).app ((deRhamComplex B D).X j) ≫
-        exteriorProductComponent B (i + 1) j ≫
-          ((deRhamComplex B D).XIsoOfEq (show i + 1 + j = m + 1 by omega)).hom) ≫ v = 0 :=
+            ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).d j (j + 1)) ≫
+        (((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X (j + 1)) ≫
+            Stacks.AlgebraicGeometry.SheafOfModules.exteriorProductComponent B i (j + 1) ≫
+              ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).XIsoOfEq (show i + (j + 1) = m + 1 by omega)).hom) ≫ v) := by
+  have hT1 : (((sheafTensor.{u,u,u,u,u} A).map (P.d i (i + 1))).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j) ≫
+      ((sheafTensor.{u,u,u,u,u} A).map (ι.f (i + 1))).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j) ≫
+        Stacks.AlgebraicGeometry.SheafOfModules.exteriorProductComponent B (i + 1) j ≫
+          ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).XIsoOfEq (show i + 1 + j = m + 1 by omega)).hom) ≫ v = 0 :=
     Eq.trans (Category.assoc _ _ _)
       (Eq.trans
         (congrArg (((sheafTensor.{u,u,u,u,u} A).map (P.d i (i + 1))).app
-            ((deRhamComplex B D).X j) ≫ ·)
-          (summandOfEq_comp_eq_zero_of_prodWedgeHomOfEq_comp_eq_zero B D AF iF P ι c hc
+            ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j) ≫ ·)
+          (Stacks.AlgebraicGeometry.SheafOfModules.summandOfEq_comp_eq_zero_of_prodWedgeHomOfEq_comp_eq_zero B D AF iF P ι c hc
             (i + 1) j (m + 1) (show i + 1 + j = m + 1 by omega) v hv))
         comp_zero)
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (congrArg (· ≫ v) (summandOfEq_d B D P ι i j m h)) ?_
+  refine Eq.trans (congrArg (· ≫ v) (Stacks.AlgebraicGeometry.SheafOfModules.summandOfEq_d B D P ι i j m h)) ?_
   refine Eq.trans (Preadditive.add_comp _ _ _ _ _ _) ?_
   refine Eq.trans (congrArg (· + _) hT1) ?_
   refine Eq.trans (zero_add _) ?_
@@ -212,28 +212,28 @@ Rham differential on the `(i, j)` summand is `(-1)^i` times the `(i, j + 1)` sum
 with `1 ⊗ d`.
 
 Costs 28,383 heartbeats against the default budget of 200,000. -/
-theorem summandOfEq_d_comp_cokernelπ_prodWedgeHomOfEq (i j m : ℕ) (h : i + j = m) :
-    (((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((deRhamComplex B D).X j) ≫
-          exteriorProductComponent B i j ≫ ((deRhamComplex B D).XIsoOfEq h).hom) ≫
-        (deRhamComplex B D).d m (m + 1) ≫
-          (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).map
-            (cokernel.π (_root_.SheafOfModules.prodWedgeHomOfEq AF B B iF (𝟙 _) (i + 1) j (m + 1)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.summandOfEq_d_comp_cokernelπ_prodWedgeHomOfEq (i j m : ℕ) (h : i + j = m) :
+    (((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X j) ≫
+          Stacks.AlgebraicGeometry.SheafOfModules.exteriorProductComponent B i j ≫ ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).XIsoOfEq h).hom) ≫
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).d m (m + 1) ≫
+          (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map
+            (cokernel.π (Stacks.SheafOfModules.prodWedgeHomOfEq AF B B iF (𝟙 _) (i + 1) j (m + 1)
               (show i + 1 + j = m + 1 by omega))) =
       (-1 : ℤ) ^ i • (((sheafTensor.{u,u,u,u,u} A).obj (P.X i)).map
-            ((deRhamComplex B D).d j (j + 1)) ≫
-        (((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((deRhamComplex B D).X (j + 1)) ≫
-            exteriorProductComponent B i (j + 1) ≫
-              ((deRhamComplex B D).XIsoOfEq (show i + (j + 1) = m + 1 by omega)).hom) ≫
-          (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).map
-            (cokernel.π (_root_.SheafOfModules.prodWedgeHomOfEq AF B B iF (𝟙 _) (i + 1) j (m + 1)
+            ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).d j (j + 1)) ≫
+        (((sheafTensor.{u,u,u,u,u} A).map (ι.f i)).app ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).X (j + 1)) ≫
+            Stacks.AlgebraicGeometry.SheafOfModules.exteriorProductComponent B i (j + 1) ≫
+              ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).XIsoOfEq (show i + (j + 1) = m + 1 by omega)).hom) ≫
+          (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map
+            (cokernel.π (Stacks.SheafOfModules.prodWedgeHomOfEq AF B B iF (𝟙 _) (i + 1) j (m + 1)
               (show i + 1 + j = m + 1 by omega)))) := by
-  refine summandOfEq_d_comp_of_comp_eq_zero B D AF iF P ι c hc i j m h _ ?_
+  refine Stacks.AlgebraicGeometry.SheafOfModules.summandOfEq_d_comp_of_comp_eq_zero B D AF iF P ι c hc i j m h _ ?_
   refine Eq.trans
-    ((_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).map_comp _ _).symm ?_
+    ((_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map_comp _ _).symm ?_
   refine Eq.trans (congrArg
-    (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).map
+    (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map
     (cokernel.condition _)) ?_
-  exact (_root_.SheafOfModules.restrictScalars.{u} (underlyingRingHom (φ := φ))).map_zero _ _
+  exact (_root_.SheafOfModules.restrictScalars.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map_zero _ _
 
 end AlgebraicGeometry.SheafOfModules
 

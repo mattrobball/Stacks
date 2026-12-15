@@ -48,6 +48,7 @@ adic ring with its algebraic adic completion.
 * [Stacks Project, Tag 0AMU](https://stacks.math.columbia.edu/tag/0AMU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -56,7 +57,7 @@ section
 
 universe u v
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
 
@@ -656,3 +657,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

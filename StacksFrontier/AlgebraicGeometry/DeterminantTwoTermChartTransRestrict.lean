@@ -86,19 +86,21 @@ its own coherences is proved by substituting the equality it is indexed by. From
 * [Stacks Project, Section 6.33 (Tag 00AM)](https://stacks.math.columbia.edu/tag/00AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The coherences of `pullbackCongr`
 
@@ -107,30 +109,30 @@ identities below is proved by substituting the equality of morphisms it is index
 -/
 
 /-- Reindexing the pullback along the trivial equality is the identity. -/
-private theorem pullbackCongr_rfl {A B : Scheme.{u}} (f : A ⟶ B) :
+private theorem pullbackCongr_rfl {A B : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) :
     (pullbackCongr (rfl : f = f)).hom = 𝟙 _ := by
   simp [pullbackCongr]
 
 /-- Reindexing along an equality and along its inverse are inverse isomorphisms, read at a
 single module. -/
-private theorem pullbackCongr_app_symm {A B : Scheme.{u}} {f f' : A ⟶ B} (e : f = f')
+private theorem pullbackCongr_app_symm {A B : AlgebraicGeometry.Scheme.{u}} {f f' : A ⟶ B} (e : f = f')
     (M : B.Modules) :
     (pullbackCongr e.symm).app M = ((pullbackCongr e).app M).symm := by
   subst e; rfl
 
 /-- Reindexing the *outer* pullback of a composite commutes with the composition isomorphism. -/
-private theorem pullbackCongr_comp_left {A B C : Scheme.{u}} {f f' : A ⟶ B} (e : f = f')
+private theorem pullbackCongr_comp_left {A B C : AlgebraicGeometry.Scheme.{u}} {f f' : A ⟶ B} (e : f = f')
     (g : B ⟶ C) (M : C.Modules) :
-    (pullbackComp f g).inv.app M ≫ (pullbackCongr e).hom.app ((pullback g).obj M) =
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).inv.app M ≫ (pullbackCongr e).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) =
       (pullbackCongr (show f ≫ g = f' ≫ g by rw [e])).hom.app M ≫
-        (pullbackComp f' g).inv.app M := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp f' g).inv.app M := by
   subst e; simp [pullbackCongr]
 
 /-- Reindexing the *inner* pullback of a composite commutes with the composition isomorphism. -/
-private theorem pullbackCongr_comp_right {A B C : Scheme.{u}} (f : A ⟶ B) {g g' : B ⟶ C}
+private theorem pullbackCongr_comp_right {A B C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) {g g' : B ⟶ C}
     (e : g = g') (M : C.Modules) :
-    (pullback f).map ((pullbackCongr e).hom.app M) ≫ (pullbackComp f g').hom.app M =
-      (pullbackComp f g).hom.app M ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback f).map ((pullbackCongr e).hom.app M) ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp f g').hom.app M =
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app M ≫
         (pullbackCongr (show f ≫ g = f ≫ g' by rw [e])).hom.app M := by
   subst e; simp [pullbackCongr]
 
@@ -139,14 +141,14 @@ private theorem pullbackCongr_comp_right {A B C : Scheme.{u}} (f : A ⟶ B) {g g
 /-- **The associativity coherence of the pullback pseudofunctor at a single module.** This is
 `AlgebraicGeometry.Scheme.Modules.pseudofunctor_associativity` with the whiskerings and the
 associator evaluated at `M`, and with its `CategoryTheory.eqToHom` named as a reindexing. -/
-private theorem pullbackComp_pentagon {A B C D : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) (k : C ⟶ D)
+private theorem pullbackComp_pentagon {A B C D : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) (k : C ⟶ D)
     (M : D.Modules) :
-    (pullback f).map ((pullbackComp g k).inv.app M) ≫
-        (pullbackComp f g).hom.app ((pullback k).obj M) ≫
-        (pullbackComp (f ≫ g) k).hom.app M =
-      (pullbackComp f (g ≫ k)).hom.app M ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback f).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp g k).inv.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback k).obj M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp (f ≫ g) k).hom.app M =
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp f (g ≫ k)).hom.app M ≫
         (pullbackCongr (Category.assoc f g k).symm).hom.app M := by
-  have key := NatTrans.congr_app (Scheme.Modules.pseudofunctor_associativity f g k) M
+  have key := NatTrans.congr_app (pseudofunctor_associativity f g k) M
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
     Functor.associator_hom_app, Category.id_comp] at key
   simp only [pullbackCongr, eqToIso.hom]
@@ -154,44 +156,44 @@ private theorem pullbackComp_pentagon {A B C D : Scheme.{u}} (f : A ⟶ B) (g : 
   simp
 
 /-- The pentagon with the inner composition isomorphism moved to the other side. -/
-private theorem pullbackComp_pentagon_hom {A B C D : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
+private theorem pullbackComp_pentagon_hom {A B C D : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
     (k : C ⟶ D) (M : D.Modules) :
-    (pullbackComp f g).hom.app ((pullback k).obj M) ≫ (pullbackComp (f ≫ g) k).hom.app M =
-      (pullback f).map ((pullbackComp g k).hom.app M) ≫
-        (pullbackComp f (g ≫ k)).hom.app M ≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback k).obj M) ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp (f ≫ g) k).hom.app M =
+      (AlgebraicGeometry.Scheme.Modules.pullback f).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp g k).hom.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp f (g ≫ k)).hom.app M ≫
           (pullbackCongr (Category.assoc f g k).symm).hom.app M := by
   rw [← pullbackComp_pentagon f g k M, ← Functor.map_comp_assoc, Iso.hom_inv_id_app,
     CategoryTheory.Functor.map_id, Category.id_comp]
 
 /-- The pentagon with the outer composition isomorphism along `f ≫ g` moved to the other side. -/
-private theorem pullbackComp_pentagon_inv {A B C D : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
+private theorem pullbackComp_pentagon_inv {A B C D : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
     (k : C ⟶ D) (M : D.Modules) :
-    (pullback f).map ((pullbackComp g k).inv.app M) ≫
-        (pullbackComp f g).hom.app ((pullback k).obj M) =
-      (pullbackComp f (g ≫ k)).hom.app M ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback f).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp g k).inv.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback k).obj M) =
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp f (g ≫ k)).hom.app M ≫
         (pullbackCongr (Category.assoc f g k).symm).hom.app M ≫
-          (pullbackComp (f ≫ g) k).inv.app M := by
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (f ≫ g) k).inv.app M := by
   rw [← Category.assoc, ← pullbackComp_pentagon f g k M]
   simp
 
 /-- The pentagon as an identity of isomorphisms, which is how its inverse is read off. -/
-private theorem pullbackComp_pentagonIso {A B C D : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
+private theorem pullbackComp_pentagonIso {A B C D : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
     (k : C ⟶ D) (M : D.Modules) :
-    (pullbackComp f g).app ((pullback k).obj M) ≪≫ (pullbackComp (f ≫ g) k).app M =
-      (pullback f).mapIso ((pullbackComp g k).app M) ≪≫
-        (pullbackComp f (g ≫ k)).app M ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).app ((AlgebraicGeometry.Scheme.Modules.pullback k).obj M) ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp (f ≫ g) k).app M =
+      (AlgebraicGeometry.Scheme.Modules.pullback f).mapIso ((AlgebraicGeometry.Scheme.Modules.pullbackComp g k).app M) ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp f (g ≫ k)).app M ≪≫
           (pullbackCongr (Category.assoc f g k).symm).app M :=
   Iso.ext (by simpa using pullbackComp_pentagon_hom f g k M)
 
 /-- The pentagon read on the inverses, which is the form in which an iterated pullback is
 collapsed from the inside out. -/
-private theorem pullbackComp_pentagon_inv_comp {A B C D : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
+private theorem pullbackComp_pentagon_inv_comp {A B C D : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
     (k : C ⟶ D) (M : D.Modules) :
-    (pullbackComp (f ≫ g) k).inv.app M ≫
-        (pullbackComp f g).inv.app ((pullback k).obj M) ≫
-          (pullback f).map ((pullbackComp g k).hom.app M) =
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (f ≫ g) k).inv.app M ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback k).obj M) ≫
+          (AlgebraicGeometry.Scheme.Modules.pullback f).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp g k).hom.app M) =
       (pullbackCongr (Category.assoc f g k)).hom.app M ≫
-        (pullbackComp f (g ≫ k)).inv.app M := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp f (g ≫ k)).inv.app M := by
   have h := congrArg Iso.inv (pullbackComp_pentagonIso f g k M)
   simp only [Iso.trans_inv, Functor.mapIso_inv, Iso.app_inv, Category.assoc] at h
   rw [← Category.assoc, h]
@@ -208,25 +210,25 @@ SV --ρ-> SV' --σ-> SW
 with `a ≫ b = c`, `ρ ≫ σ = τ` and the three squares commuting, the comparison of the pullback
 along `V ⟶ W ⟶ SW` with the pullback along `V ⟶ SV ⟶ SW` obtained by pasting the two small
 squares is the one attached to the big square. -/
-private theorem pullbackPrism {V V' W SV SV' SW : Scheme.{u}}
+private theorem pullbackPrism {V V' W SV SV' SW : AlgebraicGeometry.Scheme.{u}}
     (a : V ⟶ V') (b : V' ⟶ W) (c : V ⟶ W)
     (rho : SV ⟶ SV') (sig : SV' ⟶ SW) (tau : SV ⟶ SW)
     (sV : V ⟶ SV) (sV' : V' ⟶ SV') (sW : W ⟶ SW)
     (hab : a ≫ b = c) (hrs : rho ≫ sig = tau)
     (eh : sV ≫ rho = a ≫ sV') (eh' : sV' ≫ sig = b ≫ sW) (ec : sV ≫ tau = c ≫ sW)
     (M : SW.Modules) :
-    (pullback a).map ((pullbackComp b sW).hom.app M) ≫
-        (pullback a).map ((pullbackCongr eh'.symm).hom.app M) ≫
-        (pullback a).map ((pullbackComp sV' sig).inv.app M) ≫
-        (pullbackComp a sV').hom.app ((pullback sig).obj M) ≫
-        (pullbackCongr eh.symm).hom.app ((pullback sig).obj M) ≫
-        (pullbackComp sV rho).inv.app ((pullback sig).obj M) ≫
-        (pullback sV).map ((pullbackComp rho sig).hom.app M) ≫
-        (pullback sV).map ((pullbackCongr hrs).hom.app M) =
-      (pullbackComp a b).hom.app ((pullback sW).obj M) ≫
-        (pullbackCongr hab).hom.app ((pullback sW).obj M) ≫
-        (pullbackComp c sW).hom.app M ≫ (pullbackCongr ec.symm).hom.app M ≫
-        (pullbackComp sV tau).inv.app M := by
+    (AlgebraicGeometry.Scheme.Modules.pullback a).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp b sW).hom.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback a).map ((pullbackCongr eh'.symm).hom.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback a).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp sV' sig).inv.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp a sV').hom.app ((AlgebraicGeometry.Scheme.Modules.pullback sig).obj M) ≫
+        (pullbackCongr eh.symm).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback sig).obj M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp sV rho).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback sig).obj M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback sV).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp rho sig).hom.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback sV).map ((pullbackCongr hrs).hom.app M) =
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp a b).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback sW).obj M) ≫
+        (pullbackCongr hab).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback sW).obj M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp c sW).hom.app M ≫ (pullbackCongr ec.symm).hom.app M ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp sV tau).inv.app M := by
   subst hab
   subst hrs
   simp only [pullbackCongr_rfl, NatTrans.id_app, CategoryTheory.Functor.map_id,
@@ -247,44 +249,44 @@ cocycle condition on the open subschemes.
 Each of `Cmp`, `Fh`, `Fh'`, `Fc` is a variable whose definition is named by an
 isomorphism-valued hypothesis, and the reindexing `pcg` is a variable too; see the implementation
 notes. -/
-private theorem pullbackTransChase {V V' W SV SV' SW : Scheme.{u}}
+private theorem pullbackTransChase {V V' W SV SV' SW : AlgebraicGeometry.Scheme.{u}}
     (a : V ⟶ V') (b : V' ⟶ W) (c : V ⟶ W)
     (rho : SV ⟶ SV') (sig : SV' ⟶ SW) (tau : SV ⟶ SW)
     (sV : V ⟶ SV) (sV' : V' ⟶ SV') (sW : W ⟶ SW)
     (hab : a ≫ b = c) (hrs : rho ≫ sig = tau)
     (eh : sV ≫ rho = a ≫ sV') (eh' : sV' ≫ sig = b ≫ sW) (ec : sV ≫ tau = c ≫ sW)
     {M : SW.Modules} {M' : SV'.Modules} {MV : SV.Modules}
-    (Psi' : (pullback sig).obj M ≅ M') (Psi : (pullback rho).obj M' ≅ MV)
-    (Omega : (pullback tau).obj M ≅ MV)
-    {Cmp : (pullback rho).obj ((pullback sig).obj M) ≅ (pullback tau).obj M}
-    {Fh : (pullback a).obj ((pullback sV').obj M') ≅ (pullback sV).obj MV}
-    {Fh' : (pullback b).obj ((pullback sW).obj M) ≅ (pullback sV').obj M'}
-    {Fc : (pullback c).obj ((pullback sW).obj M) ≅ (pullback sV).obj MV}
-    (hCmp : Cmp = (pullbackComp rho sig).app M ≪≫ (pullbackCongr hrs).app M)
-    (hFh : Fh = (pullbackComp a sV').app M' ≪≫ (pullbackCongr eh.symm).app M' ≪≫
-      ((pullbackComp sV rho).app M').symm ≪≫ (pullback sV).mapIso Psi)
-    (hFh' : Fh' = (pullbackComp b sW).app M ≪≫ (pullbackCongr eh'.symm).app M ≪≫
-      ((pullbackComp sV' sig).app M).symm ≪≫ (pullback sV').mapIso Psi')
-    (hFc : Fc = (pullbackComp c sW).app M ≪≫ (pullbackCongr ec.symm).app M ≪≫
-      ((pullbackComp sV tau).app M).symm ≪≫ (pullback sV).mapIso Omega)
-    (pcg : pullback (a ≫ b) ⟶ pullback c) (hpcg : pcg = (pullbackCongr hab).hom)
-    (hspec : (pullback rho).map Psi'.hom ≫ Psi.hom = Cmp.hom ≫ Omega.hom) :
-    (pullback a).map Fh'.hom ≫ Fh.hom =
-      (pullbackComp a b).hom.app ((pullback sW).obj M) ≫
-        pcg.app ((pullback sW).obj M) ≫ Fc.hom := by
+    (Psi' : (AlgebraicGeometry.Scheme.Modules.pullback sig).obj M ≅ M') (Psi : (AlgebraicGeometry.Scheme.Modules.pullback rho).obj M' ≅ MV)
+    (Omega : (AlgebraicGeometry.Scheme.Modules.pullback tau).obj M ≅ MV)
+    {Cmp : (AlgebraicGeometry.Scheme.Modules.pullback rho).obj ((AlgebraicGeometry.Scheme.Modules.pullback sig).obj M) ≅ (AlgebraicGeometry.Scheme.Modules.pullback tau).obj M}
+    {Fh : (AlgebraicGeometry.Scheme.Modules.pullback a).obj ((AlgebraicGeometry.Scheme.Modules.pullback sV').obj M') ≅ (AlgebraicGeometry.Scheme.Modules.pullback sV).obj MV}
+    {Fh' : (AlgebraicGeometry.Scheme.Modules.pullback b).obj ((AlgebraicGeometry.Scheme.Modules.pullback sW).obj M) ≅ (AlgebraicGeometry.Scheme.Modules.pullback sV').obj M'}
+    {Fc : (AlgebraicGeometry.Scheme.Modules.pullback c).obj ((AlgebraicGeometry.Scheme.Modules.pullback sW).obj M) ≅ (AlgebraicGeometry.Scheme.Modules.pullback sV).obj MV}
+    (hCmp : Cmp = (AlgebraicGeometry.Scheme.Modules.pullbackComp rho sig).app M ≪≫ (pullbackCongr hrs).app M)
+    (hFh : Fh = (AlgebraicGeometry.Scheme.Modules.pullbackComp a sV').app M' ≪≫ (pullbackCongr eh.symm).app M' ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp sV rho).app M').symm ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback sV).mapIso Psi)
+    (hFh' : Fh' = (AlgebraicGeometry.Scheme.Modules.pullbackComp b sW).app M ≪≫ (pullbackCongr eh'.symm).app M ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp sV' sig).app M).symm ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback sV').mapIso Psi')
+    (hFc : Fc = (AlgebraicGeometry.Scheme.Modules.pullbackComp c sW).app M ≪≫ (pullbackCongr ec.symm).app M ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp sV tau).app M).symm ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback sV).mapIso Omega)
+    (pcg : AlgebraicGeometry.Scheme.Modules.pullback (a ≫ b) ⟶ AlgebraicGeometry.Scheme.Modules.pullback c) (hpcg : pcg = (pullbackCongr hab).hom)
+    (hspec : (AlgebraicGeometry.Scheme.Modules.pullback rho).map Psi'.hom ≫ Psi.hom = Cmp.hom ≫ Omega.hom) :
+    (AlgebraicGeometry.Scheme.Modules.pullback a).map Fh'.hom ≫ Fh.hom =
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp a b).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback sW).obj M) ≫
+        pcg.app ((AlgebraicGeometry.Scheme.Modules.pullback sW).obj M) ≫ Fc.hom := by
   subst hpcg
   subst hCmp
   subst hFh
   subst hFh'
   subst hFc
-  have hcomb : (pullback sV).map ((pullback rho).map Psi'.hom) ≫ (pullback sV).map Psi.hom =
-      (pullback sV).map ((pullbackComp rho sig).hom.app M) ≫
-        (pullback sV).map ((pullbackCongr hrs).hom.app M) ≫ (pullback sV).map Omega.hom := by
+  have hcomb : (AlgebraicGeometry.Scheme.Modules.pullback sV).map ((AlgebraicGeometry.Scheme.Modules.pullback rho).map Psi'.hom) ≫ (AlgebraicGeometry.Scheme.Modules.pullback sV).map Psi.hom =
+      (AlgebraicGeometry.Scheme.Modules.pullback sV).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp rho sig).hom.app M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback sV).map ((pullbackCongr hrs).hom.app M) ≫ (AlgebraicGeometry.Scheme.Modules.pullback sV).map Omega.hom := by
     rw [← Functor.map_comp, hspec]
     simp [Functor.map_comp]
-  have n1 := (pullbackComp a sV').hom.naturality Psi'.hom
+  have n1 := (AlgebraicGeometry.Scheme.Modules.pullbackComp a sV').hom.naturality Psi'.hom
   have n2 := (pullbackCongr eh.symm).hom.naturality Psi'.hom
-  have n3 := (pullbackComp sV rho).inv.naturality Psi'.hom
+  have n3 := (AlgebraicGeometry.Scheme.Modules.pullbackComp sV rho).inv.naturality Psi'.hom
   dsimp only [Functor.comp_map] at n1 n3
   simp only [Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom,
     Functor.map_comp, Category.assoc]
@@ -316,20 +318,20 @@ theorem chartDetRestrictIso_eq (L : PerfectTwoTermAmplitude X) {V W : X.affineOp
     (h : V ≤ W) :
     chartDetRestrictIso L h =
       (chartDetPullbackIso L h).symm ≪≫
-        ((Scheme.Modules.restrictFunctorIsoPullback
+        ((restrictFunctorIsoPullback
           (X.homOfLE (AffineOpensGlue.coe_le_coe h))).app (chartDet L W)).symm :=
   isoFiveChase
-    ((Scheme.Modules.pullback V.property.isoSpec.hom).mapIso (chartDetSpecPullbackIso L h).symm)
-    ((Scheme.Modules.pullbackComp V.property.isoSpec.hom (Spec.map (affineRestriction X h))).app
+    ((AlgebraicGeometry.Scheme.Modules.pullback V.property.isoSpec.hom).mapIso (chartDetSpecPullbackIso L h).symm)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp V.property.isoSpec.hom (AlgebraicGeometry.Spec.map (affineRestriction X h))).app
       (chartDetSpec L W))
-    ((Scheme.Modules.pullbackCongr (isoSpec_hom_specMap_chartRestriction h)).app
+    ((AlgebraicGeometry.Scheme.Modules.pullbackCongr (isoSpec_hom_specMap_chartRestriction h)).app
       (chartDetSpec L W))
-    (((Scheme.Modules.pullbackComp (X.homOfLE (AffineOpensGlue.coe_le_coe h))
+    (((AlgebraicGeometry.Scheme.Modules.pullbackComp (X.homOfLE (AffineOpensGlue.coe_le_coe h))
         W.property.isoSpec.hom).app
       (chartDetSpec L W)).symm)
-    (((Scheme.Modules.restrictFunctorIsoPullback (X.homOfLE (AffineOpensGlue.coe_le_coe h))).app
+    (((restrictFunctorIsoPullback (X.homOfLE (AffineOpensGlue.coe_le_coe h))).app
       (chartDet L W)).symm)
-    ((Scheme.Modules.pullbackCongr (isoSpec_hom_specMap_chartRestriction h).symm).app
+    ((AlgebraicGeometry.Scheme.Modules.pullbackCongr (isoSpec_hom_specMap_chartRestriction h).symm).app
       (chartDetSpec L W))
     (pullbackCongr_app_symm (isoSpec_hom_specMap_chartRestriction h) (chartDetSpec L W))
 
@@ -339,7 +341,7 @@ theorem chartDetRestrictIso_hom (L : PerfectTwoTermAmplitude X) {V W : X.affineO
     (h : V ≤ W) :
     (chartDetRestrictIso L h).hom =
       (chartDetPullbackIso L h).inv ≫
-        ((Scheme.Modules.restrictFunctorIsoPullback
+        ((restrictFunctorIsoPullback
           (X.homOfLE (AffineOpensGlue.coe_le_coe h))).app (chartDet L W)).inv := by
   rw [chartDetRestrictIso_eq]
   rfl
@@ -349,7 +351,7 @@ theorem chartDetRestrictIso_hom (L : PerfectTwoTermAmplitude X) {V W : X.affineO
 naming the respelt isomorphism keeps its defeq check out of the chases below. -/
 private def chartDetPullbackIsoCoe (L : PerfectTwoTermAmplitude X) {V W : X.affineOpens}
     (h : V ≤ W) :
-    (Scheme.Modules.pullback (X.homOfLE (AffineOpensGlue.coe_le_coe h))).obj (chartDet L W) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback (X.homOfLE (AffineOpensGlue.coe_le_coe h))).obj (chartDet L W) ≅
       chartDet L V :=
   chartDetPullbackIso L h
 
@@ -359,7 +361,7 @@ private theorem chartDetRestrictIso_hom_coe (L : PerfectTwoTermAmplitude X)
     {V W : X.affineOpens} (h : V ≤ W) :
     (chartDetRestrictIso L h).hom =
       (chartDetPullbackIsoCoe L h).inv ≫
-        ((Scheme.Modules.restrictFunctorIsoPullback
+        ((restrictFunctorIsoPullback
           (X.homOfLE (AffineOpensGlue.coe_le_coe h))).app (chartDet L W)).inv :=
   chartDetRestrictIso_hom L h
 
@@ -372,13 +374,13 @@ underneath `CategoryTheory.Iso.hom`, and with its inclusion respelt through
 private theorem chartDetPullbackIso_eq (L : PerfectTwoTermAmplitude X) {V W : X.affineOpens}
     (h : V ≤ W) :
     chartDetPullbackIso L h =
-      (Scheme.Modules.pullbackComp (X.homOfLE (AffineOpensGlue.coe_le_coe h))
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (X.homOfLE (AffineOpensGlue.coe_le_coe h))
             W.property.isoSpec.hom).app (chartDetSpec L W) ≪≫
-        (Scheme.Modules.pullbackCongr (isoSpec_hom_specMap_chartRestriction h).symm).app
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (isoSpec_hom_specMap_chartRestriction h).symm).app
           (chartDetSpec L W) ≪≫
-        ((Scheme.Modules.pullbackComp V.property.isoSpec.hom (Spec.map (affineRestriction X h))).app
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp V.property.isoSpec.hom (AlgebraicGeometry.Spec.map (affineRestriction X h))).app
           (chartDetSpec L W)).symm ≪≫
-        (Scheme.Modules.pullback V.property.isoSpec.hom).mapIso (chartDetSpecPullbackIso L h) :=
+        (AlgebraicGeometry.Scheme.Modules.pullback V.property.isoSpec.hom).mapIso (chartDetSpecPullbackIso L h) :=
   rfl
 
 /-- The definition of
@@ -386,13 +388,13 @@ private theorem chartDetPullbackIso_eq (L : PerfectTwoTermAmplitude X) {V W : X.
 `Spec ρ_{V,W}` presented as a hypothesis rather than as the proof the definition uses. Named so
 that the one proof-irrelevance step it needs is checked here and not inside a larger chase. -/
 private theorem chartSpecPullbackCompIso_eq {V V' W : X.affineOpens} (h : V ≤ V') (h' : V' ≤ W)
-    (hrs : Spec.map (affineRestriction X h) ≫ Spec.map (affineRestriction X h') =
-      Spec.map (affineRestriction X (h.trans h')))
-    (M : (Spec Γ(X, (W.val : X.Opens))).Modules) :
+    (hrs : AlgebraicGeometry.Spec.map (affineRestriction X h) ≫ AlgebraicGeometry.Spec.map (affineRestriction X h') =
+      AlgebraicGeometry.Spec.map (affineRestriction X (h.trans h')))
+    (M : (AlgebraicGeometry.Spec Γ(X, (W.val : X.Opens))).Modules) :
     chartSpecPullbackCompIso h h' M =
-      (Scheme.Modules.pullbackComp (Spec.map (affineRestriction X h))
-          (Spec.map (affineRestriction X h'))).app M ≪≫
-        (Scheme.Modules.pullbackCongr hrs).app M :=
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (AlgebraicGeometry.Spec.map (affineRestriction X h))
+          (AlgebraicGeometry.Spec.map (affineRestriction X h'))).app M ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr hrs).app M :=
   rfl
 
 /-- **The pullback form of the chart comparison composes along a chain of two inclusions.** For
@@ -411,27 +413,27 @@ theorem chartDetPullbackIso_trans (L : PerfectTwoTermAmplitude X)
     (hfg : X.homOfLE (AffineOpensGlue.coe_le_coe h) ≫
         X.homOfLE (AffineOpensGlue.coe_le_coe h') =
       X.homOfLE (AffineOpensGlue.coe_le_coe (h.trans h')))
-    (pcg : Scheme.Modules.pullback (X.homOfLE (AffineOpensGlue.coe_le_coe h) ≫
+    (pcg : AlgebraicGeometry.Scheme.Modules.pullback (X.homOfLE (AffineOpensGlue.coe_le_coe h) ≫
         X.homOfLE (AffineOpensGlue.coe_le_coe h')) ⟶
-      Scheme.Modules.pullback (X.homOfLE (AffineOpensGlue.coe_le_coe (h.trans h'))))
-    (hpcg : pcg = (Scheme.Modules.pullbackCongr hfg).hom)
-    (hspec : (Scheme.Modules.pullback (Spec.map (affineRestriction X h))).map
+      AlgebraicGeometry.Scheme.Modules.pullback (X.homOfLE (AffineOpensGlue.coe_le_coe (h.trans h'))))
+    (hpcg : pcg = (AlgebraicGeometry.Scheme.Modules.pullbackCongr hfg).hom)
+    (hspec : (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (affineRestriction X h))).map
           (chartDetSpecPullbackIso L h').hom ≫ (chartDetSpecPullbackIso L h).hom =
         (chartSpecPullbackCompIso h h' (chartDetSpec L W)).hom ≫
           (chartDetSpecPullbackIso L (h.trans h')).hom) :
-    (Scheme.Modules.pullback (X.homOfLE (AffineOpensGlue.coe_le_coe h))).map
+    (AlgebraicGeometry.Scheme.Modules.pullback (X.homOfLE (AffineOpensGlue.coe_le_coe h))).map
           (chartDetPullbackIso L h').hom ≫ (chartDetPullbackIso L h).hom =
-      (Scheme.Modules.pullbackComp (X.homOfLE (AffineOpensGlue.coe_le_coe h))
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (X.homOfLE (AffineOpensGlue.coe_le_coe h))
             (X.homOfLE (AffineOpensGlue.coe_le_coe h'))).hom.app (chartDet L W) ≫
         pcg.app (chartDet L W) ≫ (chartDetPullbackIso L (h.trans h')).hom := by
-  have hrs : Spec.map (affineRestriction X h) ≫ Spec.map (affineRestriction X h') =
-      Spec.map (affineRestriction X (h.trans h')) :=
+  have hrs : AlgebraicGeometry.Spec.map (affineRestriction X h) ≫ AlgebraicGeometry.Spec.map (affineRestriction X h') =
+      AlgebraicGeometry.Spec.map (affineRestriction X (h.trans h')) :=
     specMap_chartRestriction_comp (AffineOpensGlue.coe_le_coe h) (AffineOpensGlue.coe_le_coe h')
   exact pullbackTransChase (X.homOfLE (AffineOpensGlue.coe_le_coe h))
     (X.homOfLE (AffineOpensGlue.coe_le_coe h'))
     (X.homOfLE (AffineOpensGlue.coe_le_coe (h.trans h')))
-    (Spec.map (affineRestriction X h)) (Spec.map (affineRestriction X h'))
-    (Spec.map (affineRestriction X (h.trans h')))
+    (AlgebraicGeometry.Spec.map (affineRestriction X h)) (AlgebraicGeometry.Spec.map (affineRestriction X h'))
+    (AlgebraicGeometry.Spec.map (affineRestriction X (h.trans h')))
     V.property.isoSpec.hom V'.property.isoSpec.hom W.property.isoSpec.hom hfg hrs
     (isoSpec_hom_specMap_chartRestriction h) (isoSpec_hom_specMap_chartRestriction h')
     (isoSpec_hom_specMap_chartRestriction (h.trans h'))
@@ -453,25 +455,25 @@ and the naturality of `restrictFunctorIsoPullback`. The variables `T` and `pcg` 
 hypotheses `hT` and `hpcg` keep
 `AlgebraicGeometry.AffineOpensGlue.restrictFunctorTransIso` and the reindexing out of the chase;
 see the implementation notes. -/
-private theorem restrictChase {A B C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) (k : A ⟶ C)
-    [IsOpenImmersion f] [IsOpenImmersion g] [IsOpenImmersion k] (hfg : f ≫ g = k)
+private theorem restrictChase {A B C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) (k : A ⟶ C)
+    [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g] [AlgebraicGeometry.IsOpenImmersion k] (hfg : f ≫ g = k)
     (N : C.Modules) {MB : B.Modules} {MA : A.Modules}
-    (Fh : (pullback f).obj MB ≅ MA) (Fh' : (pullback g).obj N ≅ MB)
-    (Fc : (pullback k).obj N ≅ MA)
+    (Fh : (AlgebraicGeometry.Scheme.Modules.pullback f).obj MB ≅ MA) (Fh' : (AlgebraicGeometry.Scheme.Modules.pullback g).obj N ≅ MB)
+    (Fc : (AlgebraicGeometry.Scheme.Modules.pullback k).obj N ≅ MA)
     (T : restrictFunctor g ⋙ restrictFunctor f ≅ restrictFunctor k)
-    (pcg : pullback (f ≫ g) ⟶ pullback k)
+    (pcg : AlgebraicGeometry.Scheme.Modules.pullback (f ≫ g) ⟶ AlgebraicGeometry.Scheme.Modules.pullback k)
     (hT : T = (restrictFunctorComp f g).symm ≪≫ restrictFunctorCongr hfg)
     (hpcg : pcg = (pullbackCongr hfg).hom)
-    (hcoc : (pullback f).map Fh'.hom ≫ Fh.hom =
-      (pullbackComp f g).hom.app N ≫ pcg.app N ≫ Fc.hom) :
+    (hcoc : (AlgebraicGeometry.Scheme.Modules.pullback f).map Fh'.hom ≫ Fh.hom =
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app N ≫ pcg.app N ≫ Fc.hom) :
     (Fh.inv ≫ ((restrictFunctorIsoPullback f).app MB).inv) ≫
         (restrictFunctor f).map (Fh'.inv ≫ ((restrictFunctorIsoPullback g).app N).inv) ≫
         T.hom.app N =
       Fc.inv ≫ ((restrictFunctorIsoPullback k).app N).inv := by
   subst hT
   subst hpcg
-  have hiso : (pullback f).mapIso Fh' ≪≫ Fh =
-      (pullbackComp f g).app N ≪≫ (pullbackCongr hfg).app N ≪≫ Fc :=
+  have hiso : (AlgebraicGeometry.Scheme.Modules.pullback f).mapIso Fh' ≪≫ Fh =
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).app N ≪≫ (pullbackCongr hfg).app N ≪≫ Fc :=
     Iso.ext (by simpa using hcoc)
   have hinv := congrArg Iso.inv hiso
   simp only [Iso.trans_inv, Functor.mapIso_inv, Iso.app_inv, Category.assoc] at hinv
@@ -503,27 +505,27 @@ private theorem restrictFunctorTransIso_eq {V V' W : X.affineOpens} (h : V ≤ V
     (h' : V' ≤ W) :
     AffineOpensGlue.restrictFunctorTransIso (AffineOpensGlue.coe_le_coe h)
         (AffineOpensGlue.coe_le_coe h') (AffineOpensGlue.coe_le_coe (h.trans h')) =
-      (Scheme.Modules.restrictFunctorComp (X.homOfLE (AffineOpensGlue.coe_le_coe h))
+      (restrictFunctorComp (X.homOfLE (AffineOpensGlue.coe_le_coe h))
           (X.homOfLE (AffineOpensGlue.coe_le_coe h'))).symm ≪≫
-        Scheme.Modules.restrictFunctorCongr (homOfLE_homOfLE_affine_coe h h') :=
+        restrictFunctorCongr (homOfLE_homOfLE_affine_coe h h') :=
   rfl
 
 /-- `AlgebraicGeometry.DeterminantTwoTerm.chartDetPullbackIso_trans` with the chart comparisons
 replaced by the respelt `chartDetPullbackIsoCoe`, which is what `restrictChase` is fed. -/
 private theorem chartDetPullbackIso_trans_coe (L : PerfectTwoTermAmplitude X)
     {V V' W : X.affineOpens} (h : V ≤ V') (h' : V' ≤ W)
-    (hspec : (Scheme.Modules.pullback (Spec.map (affineRestriction X h))).map
+    (hspec : (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (affineRestriction X h))).map
           (chartDetSpecPullbackIso L h').hom ≫ (chartDetSpecPullbackIso L h).hom =
         (chartSpecPullbackCompIso h h' (chartDetSpec L W)).hom ≫
           (chartDetSpecPullbackIso L (h.trans h')).hom) :
-    (Scheme.Modules.pullback (X.homOfLE (AffineOpensGlue.coe_le_coe h))).map
+    (AlgebraicGeometry.Scheme.Modules.pullback (X.homOfLE (AffineOpensGlue.coe_le_coe h))).map
           (chartDetPullbackIsoCoe L h').hom ≫ (chartDetPullbackIsoCoe L h).hom =
-      (Scheme.Modules.pullbackComp (X.homOfLE (AffineOpensGlue.coe_le_coe h))
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (X.homOfLE (AffineOpensGlue.coe_le_coe h))
             (X.homOfLE (AffineOpensGlue.coe_le_coe h'))).hom.app (chartDet L W) ≫
-        (Scheme.Modules.pullbackCongr (homOfLE_homOfLE_affine_coe h h')).hom.app
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (homOfLE_homOfLE_affine_coe h h')).hom.app
           (chartDet L W) ≫ (chartDetPullbackIsoCoe L (h.trans h')).hom :=
   chartDetPullbackIso_trans L h h' (homOfLE_homOfLE_affine_coe h h')
-    (Scheme.Modules.pullbackCongr (homOfLE_homOfLE_affine_coe h h')).hom rfl hspec
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (homOfLE_homOfLE_affine_coe h h')).hom rfl hspec
 
 /-- **The chart comparison of the determinant on the open subschemes is transitive.** For affine
 opens `V ≤ V' ≤ W` of `X`, the comparison of `V ≤ V'` followed by the restriction to `V` of the
@@ -538,12 +540,12 @@ turns the whole identity into one about `AlgebraicGeometry.Scheme.Modules.pullba
 `AlgebraicGeometry.DeterminantTwoTerm.chartDetPullbackIso_trans`. -/
 theorem chartDetRestrictIso_trans (L : PerfectTwoTermAmplitude X) {V V' W : X.affineOpens}
     (h : V ≤ V') (h' : V' ≤ W)
-    (hspec : (Scheme.Modules.pullback (Spec.map (affineRestriction X h))).map
+    (hspec : (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (affineRestriction X h))).map
           (chartDetSpecPullbackIso L h').hom ≫ (chartDetSpecPullbackIso L h).hom =
         (chartSpecPullbackCompIso h h' (chartDetSpec L W)).hom ≫
           (chartDetSpecPullbackIso L (h.trans h')).hom) :
     (chartDetRestrictIso L h).hom ≫
-        (Scheme.Modules.restrictFunctor
+        (restrictFunctor
             (X.homOfLE (AffineOpensGlue.coe_le_coe h))).map (chartDetRestrictIso L h').hom ≫
         (AffineOpensGlue.restrictFunctorTransIso (AffineOpensGlue.coe_le_coe h)
             (AffineOpensGlue.coe_le_coe h')
@@ -557,9 +559,10 @@ theorem chartDetRestrictIso_trans (L : PerfectTwoTermAmplitude X) {V V' W : X.af
     (chartDetPullbackIsoCoe L (h.trans h'))
     (AffineOpensGlue.restrictFunctorTransIso (AffineOpensGlue.coe_le_coe h)
       (AffineOpensGlue.coe_le_coe h') (AffineOpensGlue.coe_le_coe (h.trans h')))
-    (Scheme.Modules.pullbackCongr (homOfLE_homOfLE_affine_coe h h')).hom
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (homOfLE_homOfLE_affine_coe h h')).hom
     (restrictFunctorTransIso_eq h h') rfl (chartDetPullbackIso_trans_coe L h h' hspec)
 
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

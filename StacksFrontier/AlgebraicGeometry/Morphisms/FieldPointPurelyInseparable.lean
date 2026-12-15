@@ -48,6 +48,7 @@ homomorphisms out of the extension.
 * [Stacks Project, Tag 0DT9](https://stacks.math.columbia.edu/tag/0DT9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -57,18 +58,19 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) {K : Type u} [Field K]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {K : Type u} [Field K]
 
 /-- **A field-valued point of `X` with image point `x` factors through the residue field point
 of `x`**, by an embedding `κ(x) ⟶ K` which the factorization determines. -/
-theorem exists_specMap_fromSpecResidueField_eq {α : Spec (.of K) ⟶ X} {x : X}
+theorem exists_specMap_fromSpecResidueField_eq {α : AlgebraicGeometry.Spec (.of K) ⟶ X} {x : X}
     (hα : α.base (IsLocalRing.closedPoint K) = x) :
     ∃ a : X.residueField x ⟶ CommRingCat.of K,
-      Spec.map a ≫ X.fromSpecResidueField x = α :=
-  ⟨(X.residueFieldCongr hα.symm).hom ≫ X.descResidueField (Scheme.stalkClosedPointTo α), by
-    rw [Spec.map_comp, Category.assoc, Scheme.residueFieldCongr_fromSpecResidueField,
-      Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField]⟩
+      AlgebraicGeometry.Spec.map a ≫ X.fromSpecResidueField x = α :=
+  ⟨(X.residueFieldCongr hα.symm).hom ≫ X.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo α), by
+    rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField,
+      AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField]⟩
 
 /-- Two field-valued points of `X` with the same image point and the same composite with
 `f : X ⟶ Y` agree, as soon as precomposition with the residue field map of `f` at that point is
@@ -78,7 +80,7 @@ A morphism `Spec K ⟶ X` is a point of `X` together with an embedding of its re
 `K`, so the two morphisms differ only in that embedding, and equality of the composites with `f`
 says exactly that the two embeddings become equal after precomposition with the residue field
 map of `f`. -/
-theorem eq_of_comp_eq_of_injective_residueFieldMap_comp {α β : Spec (.of K) ⟶ X} {x : X}
+theorem eq_of_comp_eq_of_injective_residueFieldMap_comp {α β : AlgebraicGeometry.Spec (.of K) ⟶ X} {x : X}
     (hα : α.base (IsLocalRing.closedPoint K) = x)
     (hβ : β.base (IsLocalRing.closedPoint K) = x)
     (hcomp : α ≫ f = β ≫ f)
@@ -88,10 +90,10 @@ theorem eq_of_comp_eq_of_injective_residueFieldMap_comp {α β : Spec (.of K) �
   obtain ⟨a, hfa⟩ := exists_specMap_fromSpecResidueField_eq hα
   obtain ⟨b, hfb⟩ := exists_specMap_fromSpecResidueField_eq hβ
   rw [← hfa, ← hfb]
-  refine congrArg (· ≫ X.fromSpecResidueField x) (congrArg Spec.map (hinj ?_))
-  rw [← Spec.map_inj, ← cancel_mono (Y.fromSpecResidueField (f.base x))]
-  simp only [Spec.map_comp, Category.assoc,
-    Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+  refine congrArg (· ≫ X.fromSpecResidueField x) (congrArg AlgebraicGeometry.Spec.map (hinj ?_))
+  rw [← AlgebraicGeometry.Spec.map_inj, ← cancel_mono (Y.fromSpecResidueField (f.base x))]
+  simp only [AlgebraicGeometry.Spec.map_comp, Category.assoc,
+    AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
   rw [← Category.assoc, ← Category.assoc, hfa, hfb, hcomp]
 
 /-- **A field-valued point of `X` is determined by its image point and its composite with
@@ -99,7 +101,7 @@ theorem eq_of_comp_eq_of_injective_residueFieldMap_comp {α β : Spec (.of K) �
 
 The two morphisms determine two embeddings of `κ(x)` into `K` which agree on `κ(f x)`, and a
 purely inseparable extension admits at most one embedding into a reduced ring over its base. -/
-theorem eq_of_comp_eq_of_isPurelyInseparable {α β : Spec (.of K) ⟶ X} {x : X}
+theorem eq_of_comp_eq_of_isPurelyInseparable {α β : AlgebraicGeometry.Spec (.of K) ⟶ X} {x : X}
     (hα : α.base (IsLocalRing.closedPoint K) = x)
     (hβ : β.base (IsLocalRing.closedPoint K) = x)
     (hcomp : α ≫ f = β ≫ f)
@@ -120,3 +122,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

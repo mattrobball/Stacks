@@ -23,6 +23,7 @@ invertible on the model, and biduality for `K'` then gives `K' ≅ K ⊗^L L` wi
 * [Stacks Project, Tag 0E52](https://stacks.math.columbia.edu/tag/0E52)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -32,13 +33,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- `RSheafHom(A, -)` on the equi-universe model, at the standard model of its derived
 category. -/
@@ -54,7 +56,7 @@ abbrev modelRHom (A : @DerivedCategory (ModelModules B S hS X.obj X.property) _ 
 invertible, because `K'` is a shift of `K` on a covering of every étale chart
 (`AlgebraicGeometry.Space.isShiftOnChart_covering`), and `K' ≅ K ⊗^L L` with `L` its inverse. -/
 theorem exists_isInvertibleObject_tensor_iso_of_dualizing_of_biduality
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (K K' : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property)
     (hK : IsDualizingComplexOnSpace B S hS X.obj X.property hN K)
     (hK' : IsDualizingComplexOnSpace B S hS X.obj X.property hN K')
@@ -83,3 +85,5 @@ theorem exists_isInvertibleObject_tensor_iso_of_dualizing_of_biduality
     (smallEtaleModelRingedSite B S hS X.obj X.property) _ _ _ hinv hbid.some
 
 end AlgebraicGeometry.Space
+end
+end Stacks

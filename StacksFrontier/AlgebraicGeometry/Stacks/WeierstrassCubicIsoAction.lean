@@ -58,11 +58,13 @@ tangent. The pole orders are then those of `WeierstrassCubicPoles.lean`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -74,28 +76,28 @@ variable {R : Type u} [CommRing R] {W W' : WeierstrassCurve R}
 the plane cubic through the chart `D₊(z)`. -/
 theorem ringHom_ext_of_SpecMap_chartZ {S : Type u} [CommRing S]
     {φ φ' : W.toAffine.CoordinateRing →+* S}
-    (h : Spec.map (CommRingCat.ofHom φ) ≫ chartZ W = Spec.map (CommRingCat.ofHom φ') ≫ chartZ W) :
+    (h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ chartZ W = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ') ≫ chartZ W) :
     φ = φ' :=
-  congrArg CommRingCat.Hom.hom (Spec.map_injective ((cancel_mono (chartZ W)).mp h))
+  congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective ((cancel_mono (chartZ W)).mp h))
 
 /-- Two ring homomorphisms out of the coordinate ring of the chart `D₊(y)` are equal if they induce
 the same morphism to the plane cubic through that chart. -/
 theorem ringHom_ext_of_SpecMap_chartY {S : Type u} [CommRing S] {φ φ' : ChartYRing W →+* S}
-    (h : Spec.map (CommRingCat.ofHom φ) ≫ chartY W = Spec.map (CommRingCat.ofHom φ') ≫ chartY W) :
+    (h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ chartY W = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ') ≫ chartY W) :
     φ = φ' :=
-  congrArg CommRingCat.Hom.hom (Spec.map_injective ((cancel_mono (chartY W)).mp h))
+  congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective ((cancel_mono (chartY W)).mp h))
 
 /-- A ring homomorphism inducing a morphism `F` over `Spec R` on charts is compatible with the
 structure maps from `R`. -/
 private theorem comp_eq_of_SpecMap_comp_eq {A S : Type u} [CommRing A] [CommRing S] {a : R →+* A}
-    {b : R →+* S} {c : Spec (CommRingCat.of A) ⟶ projOf W} {d : Spec (CommRingCat.of S) ⟶ projOf W'}
+    {b : R →+* S} {c : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ projOf W} {d : AlgebraicGeometry.Spec (CommRingCat.of S) ⟶ projOf W'}
     {F : projOf W' ⟶ projOf W} (hF : F ≫ projectionOf W = projectionOf W')
-    (hc : c ≫ projectionOf W = Spec.map (CommRingCat.ofHom a))
-    (hd : d ≫ projectionOf W' = Spec.map (CommRingCat.ofHom b)) {φ : A →+* S}
-    (h : Spec.map (CommRingCat.ofHom φ) ≫ c = d ≫ F) : φ.comp a = b := by
-  have h' : Spec.map (CommRingCat.ofHom (φ.comp a)) = Spec.map (CommRingCat.ofHom b) := by
-    rw [CommRingCat.ofHom_comp, Spec.map_comp, ← hc, ← Category.assoc, h, Category.assoc, hF, hd]
-  exact congrArg CommRingCat.Hom.hom (Spec.map_injective h')
+    (hc : c ≫ projectionOf W = AlgebraicGeometry.Spec.map (CommRingCat.ofHom a))
+    (hd : d ≫ projectionOf W' = AlgebraicGeometry.Spec.map (CommRingCat.ofHom b)) {φ : A →+* S}
+    (h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ c = d ≫ F) : φ.comp a = b := by
+  have h' : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (φ.comp a)) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom b) := by
+    rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, ← hc, ← Category.assoc, h, Category.assoc, hF, hd]
+  exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective h')
 
 /-! ### An isomorphism preserving the zero section preserves the chart `D₊(z)` -/
 
@@ -111,9 +113,9 @@ theorem mem_range_zeroOf_iff (p : projOf W') :
   constructor
   · rintro ⟨r, hr⟩
     refine ⟨r, (F.homeomorph).injective ?_⟩
-    rw [Scheme.Hom.homeomorph_apply, Scheme.Hom.homeomorph_apply, ← hr, ← Scheme.Hom.comp_apply, hz]
+    rw [AlgebraicGeometry.Scheme.Hom.homeomorph_apply, AlgebraicGeometry.Scheme.Hom.homeomorph_apply, ← hr, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hz]
   · rintro ⟨r, rfl⟩
-    exact ⟨r, by rw [← Scheme.Hom.comp_apply, hz]⟩
+    exact ⟨r, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hz]⟩
 
 include hz in
 /-- An isomorphism preserving the zero sections carries `D₊(z)` onto `D₊(z)`: the preimage of
@@ -133,7 +135,7 @@ include hz in
 theorem range_chartZ_comp_subset :
     Set.range (chartZ W' ≫ F) ⊆ Set.range (chartZ W) := by
   rintro _ ⟨q, rfl⟩
-  rw [← Scheme.Hom.coe_opensRange (chartZ W), opensRange_chartZ]
+  rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange (chartZ W), opensRange_chartZ]
   have hq : chartZ W' q ∈ basicOpenOf W' (coordOf W' 2) := by
     rw [← opensRange_chartZ]
     exact ⟨q, rfl⟩
@@ -143,18 +145,18 @@ theorem range_chartZ_comp_subset :
 /-- The ring homomorphism `R[x, y]/(f_W) → R[x, y]/(f_W')` by which an isomorphism of plane cubics
 preserving the zero section acts on the charts `D₊(z)`, the complements of the zero sections. -/
 def zChartHom : W.toAffine.CoordinateRing →+* W'.toAffine.CoordinateRing :=
-  (Spec.preimage (IsOpenImmersion.lift (chartZ W) (chartZ W' ≫ F)
+  (AlgebraicGeometry.Spec.preimage (AlgebraicGeometry.IsOpenImmersion.lift (chartZ W) (chartZ W' ≫ F)
     (range_chartZ_comp_subset F hz))).hom
 
 /-- `zChartHom F hz` induces the restriction of `F` to the charts `D₊(z)`. -/
 theorem SpecMap_zChartHom :
-    Spec.map (CommRingCat.ofHom (zChartHom F hz)) ≫ chartZ W = chartZ W' ≫ F := by
-  rw [zChartHom, CommRingCat.ofHom_hom, Spec.map_preimage, IsOpenImmersion.lift_fac]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (zChartHom F hz)) ≫ chartZ W = chartZ W' ≫ F := by
+  rw [zChartHom, CommRingCat.ofHom_hom, AlgebraicGeometry.Spec.map_preimage, AlgebraicGeometry.IsOpenImmersion.lift_fac]
 
 /-- `zChartHom F hz` is the only ring homomorphism inducing the restriction of `F` to the charts
 `D₊(z)`. -/
 theorem zChartHom_eq {φ : W.toAffine.CoordinateRing →+* W'.toAffine.CoordinateRing}
-    (h : Spec.map (CommRingCat.ofHom φ) ≫ chartZ W = chartZ W' ≫ F) : zChartHom F hz = φ :=
+    (h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ chartZ W = chartZ W' ≫ F) : zChartHom F hz = φ :=
   ringHom_ext_of_SpecMap_chartZ ((SpecMap_zChartHom F hz).trans h.symm)
 
 include hz in
@@ -170,8 +172,8 @@ end Iso
 /-! ### The formal arc at the zero section -/
 
 /-- The formal arc `Spec R⟦X⟧ ⟶ E` of the plane cubic at its zero section. -/
-def arc (W : WeierstrassCurve R) : Spec (CommRingCat.of (PowerSeries R)) ⟶ projOf W :=
-  Spec.map (CommRingCat.ofHom (arcHom W)) ≫ chartY W
+def arc (W : WeierstrassCurve R) : AlgebraicGeometry.Spec (CommRingCat.of (PowerSeries R)) ⟶ projOf W :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (arcHom W)) ≫ chartY W
 
 /-- `X` lies in every maximal ideal of `R⟦X⟧`. -/
 theorem X_mem_of_isMaximal (M : Ideal (PowerSeries R)) [M.IsMaximal] : PowerSeries.X ∈ M := by
@@ -188,9 +190,9 @@ theorem X_mem_of_isMaximal (M : Ideal (PowerSeries R)) [M.IsMaximal] : PowerSeri
 /-- The formal arc carries a point of `Spec R⟦X⟧` into `D₊(z)` if and only if its prime ideal does
 not contain `formalZ W`. -/
 theorem arc_mem_basicOpenOf_two_iff (W : WeierstrassCurve R)
-    (m : Spec (CommRingCat.of (PowerSeries R))) :
+    (m : AlgebraicGeometry.Spec (CommRingCat.of (PowerSeries R))) :
     arc W m ∈ basicOpenOf W (coordOf W 2) ↔ formalZ W ∉ m.asIdeal := by
-  change Spec.map (CommRingCat.ofHom (arcHom W)) m ∈ chartY W ⁻¹ᵁ basicOpenOf W (coordOf W 2) ↔ _
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (arcHom W)) m ∈ chartY W ⁻¹ᵁ basicOpenOf W (coordOf W 2) ↔ _
   rw [chartY, specPoint_preimage_basicOpenOf W _ _ one_pos (coordOf_mem W 2), chartYHom_coordOf_two]
   change chartYZ W ∉ Ideal.comap (arcHom W) m.asIdeal ↔ _
   rw [Ideal.mem_comap, arcHom_chartYZ]
@@ -203,9 +205,9 @@ include hz in
 /-- The image of the formal arc of `W'` under `F` lies in the chart `D₊(y)` of `W`. -/
 theorem range_arc_comp_subset : Set.range (arc W' ≫ F) ⊆ Set.range (chartY W) := by
   rintro _ ⟨q, rfl⟩
-  rw [← Scheme.Hom.coe_opensRange (chartY W), opensRange_chartY]
+  rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange (chartY W), opensRange_chartY]
   obtain ⟨M, hM, hqM⟩ := Ideal.exists_le_maximal q.asIdeal q.isPrime.ne_top
-  let m : Spec (CommRingCat.of (PowerSeries R)) := ⟨M, hM.isPrime⟩
+  let m : AlgebraicGeometry.Spec (CommRingCat.of (PowerSeries R)) := ⟨M, hM.isPrime⟩
   have hm : (arc W' ≫ F) m ∈ basicOpenOf W (coordOf W 1) := by
     have h1 : arc W' m ∉ basicOpenOf W' (coordOf W' 2) := by
       rw [arc_mem_basicOpenOf_two_iff, not_not, formalZ]
@@ -225,30 +227,30 @@ theorem range_arc_comp_subset : Set.range (arc W' ≫ F) ⊆ Set.range (chartY W
 zero sections, lands in the chart `D₊(y)` of `W`; this is the induced homomorphism from its
 coordinate ring to `R⟦X⟧`. -/
 def arcChartHom : ChartYRing W →+* PowerSeries R :=
-  (Spec.preimage (IsOpenImmersion.lift (chartY W) (arc W' ≫ F)
+  (AlgebraicGeometry.Spec.preimage (AlgebraicGeometry.IsOpenImmersion.lift (chartY W) (arc W' ≫ F)
     (range_arc_comp_subset F hz))).hom
 
 /-- Through the chart `D₊(y)` of `W`, `arcChartHom F hz` induces the formal arc of `W'` followed
 by `F`. -/
 theorem SpecMap_arcChartHom :
-    Spec.map (CommRingCat.ofHom (arcChartHom F hz)) ≫ chartY W = arc W' ≫ F := by
-  rw [arcChartHom, CommRingCat.ofHom_hom, Spec.map_preimage, IsOpenImmersion.lift_fac]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (arcChartHom F hz)) ≫ chartY W = arc W' ≫ F := by
+  rw [arcChartHom, CommRingCat.ofHom_hom, AlgebraicGeometry.Spec.map_preimage, AlgebraicGeometry.IsOpenImmersion.lift_fac]
 
 include hz in
 /-- If `F` commutes with the projections to `Spec R`, then `arcChartHom F hz` sends the image of
 `a : R` to the constant power series `a`. -/
 theorem arcChartHom_algebraMap (hF : F ≫ projectionOf W = projectionOf W') (a : R) :
     arcChartHom F hz (algebraMap R _ a) = PowerSeries.C a := by
-  have hd : arc W' ≫ projectionOf W' = Spec.map (CommRingCat.ofHom PowerSeries.C) := by
-    rw [arc, Category.assoc, chartY_projectionOf, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    exact congrArg (Spec.map ∘ CommRingCat.ofHom) (RingHom.ext fun a => arcHom_algebraMap W' a)
+  have hd : arc W' ≫ projectionOf W' = AlgebraicGeometry.Spec.map (CommRingCat.ofHom PowerSeries.C) := by
+    rw [arc, Category.assoc, chartY_projectionOf, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
+    exact congrArg (AlgebraicGeometry.Spec.map ∘ CommRingCat.ofHom) (RingHom.ext fun a => arcHom_algebraMap W' a)
   exact RingHom.congr_fun (comp_eq_of_SpecMap_comp_eq hF (chartY_projectionOf W) hd
     (SpecMap_arcChartHom F hz)) a
 
 /-- The formal arc restricted to `X = 0` is the zero section. -/
 theorem SpecMap_constantCoeff_arc (W : WeierstrassCurve R) :
-    Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := R))) ≫ arc W = zeroOf W := by
-  rw [arc, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, constantCoeff_arcHom,
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := R))) ≫ arc W = zeroOf W := by
+  rw [arc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, constantCoeff_arcHom,
     zeroOf_eq_chartY]
 
 /-- The constant coefficient of `arcChartHom F hz` is evaluation at the zero section on the chart
@@ -256,7 +258,7 @@ theorem SpecMap_constantCoeff_arc (W : WeierstrassCurve R) :
 theorem constantCoeff_comp_arcChartHom :
     (PowerSeries.constantCoeff).comp (arcChartHom F hz) = chartYEvalZero W := by
   refine ringHom_ext_of_SpecMap_chartY ?_
-  rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, SpecMap_arcChartHom, ← Category.assoc,
+  rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc, SpecMap_arcChartHom, ← Category.assoc,
     SpecMap_constantCoeff_arc, hz, zeroOf_eq_chartY]
 
 end Iso
@@ -264,20 +266,20 @@ end Iso
 /-! ### The tangent of an isomorphism at the zero section -/
 
 /-- The first-order thickening `Spec R[ε] ⟶ E` of the zero section with tangent `p`. -/
-def thick (W : WeierstrassCurve R) (p : R) : Spec (CommRingCat.of (DualNumber R)) ⟶ projOf W :=
-  Spec.map (CommRingCat.ofHom (tangentHom W p)) ≫ chartY W
+def thick (W : WeierstrassCurve R) (p : R) : AlgebraicGeometry.Spec (CommRingCat.of (DualNumber R)) ⟶ projOf W :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (tangentHom W p)) ≫ chartY W
 
 /-- The first-order thickening with tangent `1` is the formal arc restricted to `Spec R[ε]`. -/
 theorem thick_one_eq (W : WeierstrassCurve R) :
-    thick W 1 = Spec.map (CommRingCat.ofHom powerSeriesToDual) ≫ arc W := by
-  rw [thick, arc, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    thick W 1 = AlgebraicGeometry.Spec.map (CommRingCat.ofHom powerSeriesToDual) ≫ arc W := by
+  rw [thick, arc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
     powerSeriesToDual_comp_arcHom]
 
 /-- Rescaling `ε` by `p` carries the first-order thickening with tangent `q` to the one with
 tangent `p * q`. -/
 theorem SpecMap_rescaleDual_thick (W : WeierstrassCurve R) (p q : R) :
-    Spec.map (CommRingCat.ofHom (rescaleDual p).toRingHom) ≫ thick W q = thick W (p * q) := by
-  rw [thick, thick, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (rescaleDual p).toRingHom) ≫ thick W q = thick W (p * q) := by
+  rw [thick, thick, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
     rescaleDual_comp_tangentHom]
 
 /-- A first-order thickening of the zero section determines its tangent. -/
@@ -308,7 +310,7 @@ theorem thick_one_comp (hF : F ≫ projectionOf W = projectionOf W') :
       rw [RingHom.comp_apply, fst_powerSeriesToDual, ← RingHom.comp_apply,
         constantCoeff_comp_arcChartHom]
   rw [thick_one_eq, Category.assoc, ← SpecMap_arcChartHom F hz, ← Category.assoc,
-    ← Spec.map_comp, ← CommRingCat.ofHom_comp, h, thick]
+    ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, h, thick]
 
 include hz in
 /-- **The tangent at the zero section of an isomorphism is a unit.** -/
@@ -320,7 +322,7 @@ theorem isUnit_tangentOf (hF : F ≫ projectionOf W = projectionOf W') :
   have h : thick W' 1 = thick W' (tangentOf F hz * tangentOf (inv F) hz') := by
     calc thick W' 1 = thick W' 1 ≫ F ≫ inv F := by rw [IsIso.hom_inv_id, Category.comp_id]
       _ = thick W (tangentOf F hz) ≫ inv F := by rw [← Category.assoc, thick_one_comp F hz hF]
-      _ = Spec.map (CommRingCat.ofHom (rescaleDual (tangentOf F hz)).toRingHom) ≫
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (rescaleDual (tangentOf F hz)).toRingHom) ≫
             thick W 1 ≫ inv F := by
         rw [← Category.assoc, SpecMap_rescaleDual_thick, mul_one]
       _ = _ := by rw [thick_one_comp (inv F) hz' hF', SpecMap_rescaleDual_thick]
@@ -412,9 +414,9 @@ theorem laurentHom_comp_zChartHom :
   refine ringHom_ext_of_SpecMap_chartZ ?_
   have h := SpecMap_arcChartHom F hz
   rw [arc] at h
-  rw [SpecMap_chartZOfChartY_chartZ, CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc,
+  rw [SpecMap_chartZOfChartY_chartZ, CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc,
     SpecMap_zChartHom, ← Category.assoc, SpecMap_laurentHom_chartZ, CommRingCat.ofHom_comp,
-    Spec.map_comp]
+    AlgebraicGeometry.Spec.map_comp]
   simp only [Category.assoc] at h ⊢
   rw [h]
 
@@ -479,3 +481,4 @@ theorem exists_zChartHom_affY : ∃ r s : R, zChartHom F hz (affY W) =
 end Iso
 
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+end Stacks

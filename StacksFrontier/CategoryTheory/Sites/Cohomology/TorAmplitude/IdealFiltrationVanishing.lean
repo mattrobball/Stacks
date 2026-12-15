@@ -57,7 +57,7 @@ The filtration is indexed by all of `ℕ` and asked to vanish at the stage `m`; 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 universe u v w d
 

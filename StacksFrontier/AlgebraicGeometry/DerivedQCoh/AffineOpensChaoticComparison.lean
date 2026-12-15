@@ -104,6 +104,7 @@ directions of it are.
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.additive_affineOpensModuleRestriction
 attribute [local instance]
   AlgebraicGeometry.Scheme.preservesFiniteColimits_affineOpensModuleRestriction
@@ -112,13 +113,14 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-! ### Cohomology over an affine open is computed on the affine site -/
 
@@ -136,33 +138,33 @@ def Scheme.affineOpensModuleCohomologyIso (U : X.affineOpens) (p : ℕ)
     (M : SheafOfModules.{u} X.ringCatSheaf) :
     Stacks.Cohomology.moduleCohomology X.ringCatSheaf (U : X.Opens) p M ≅
       Stacks.Cohomology.moduleCohomology
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O) U p
-        (X.affineOpensModuleRestriction.obj M) :=
-  have := X.isEquivalence_affineOpensModuleRestriction
-  (X.affineOpensModuleRestriction.compRightDerivedIso
-    (SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)
-      (.op U)) p).app M
+        (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O) U p
+        ((affineOpensModuleRestriction X).obj M) :=
+  have := (isEquivalence_affineOpensModuleRestriction X)
+  ((CategoryTheory.Functor.compRightDerivedIso (affineOpensModuleRestriction X)
+    (_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O)
+      (.op U)) p)).app M
 
 /-! ### Serre vanishing on the affine site -/
 
 /-- Quasi-coherence of a module on the affine site is quasi-coherence of its image under the
 inverse of the restriction equivalence. -/
 private theorem isQuasicoherentOnSite_affineZariski_iff_aux
-    (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)) :
+    (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.affineZariskiRingedSite X).O)) :
     SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O) N ↔
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.affineZariskiRingedSite X).O) N ↔
       SheafOfModules.isQuasicoherentOnSite.{u, u, u, u} X.ringCatSheaf
-        (X.affineOpensModuleRestrictionEquivalence.inverse.obj N) := by
-  have hiso : X.affineOpensModuleRestriction.obj
-      (X.affineOpensModuleRestrictionEquivalence.inverse.obj N) ≅ N :=
-    X.affineOpensModuleRestrictionEquivalence.counitIso.app N
+        ((Scheme.affineOpensModuleRestrictionEquivalence X).inverse.obj N) := by
+  have hiso : (Scheme.affineOpensModuleRestriction X).obj
+      ((Scheme.affineOpensModuleRestrictionEquivalence X).inverse.obj N) ≅ N :=
+    (Scheme.affineOpensModuleRestrictionEquivalence X).counitIso.app N
   have hcl : (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
     (Stacks.SheafOfModules.Tensor.ringSheaf
-      X.affineZariskiRingedSite.O)).IsClosedUnderIsomorphisms := inferInstance
-  exact ⟨fun h ↦ (X.isQuasicoherentOnSite_affineOpensModuleRestriction_iff _).1
+      (Scheme.affineZariskiRingedSite X).O)).IsClosedUnderIsomorphisms := inferInstance
+  exact ⟨fun h ↦ ((Scheme.isQuasicoherentOnSite_affineOpensModuleRestriction_iff X _)).1
       (hcl.of_iso hiso.symm h),
     fun h ↦ hcl.of_iso hiso
-      ((X.isQuasicoherentOnSite_affineOpensModuleRestriction_iff _).2 h)⟩
+      (((Scheme.isQuasicoherentOnSite_affineOpensModuleRestriction_iff X _)).2 h)⟩
 
 /-- **Serre vanishing on the affine Zariski site of a scheme.** The positive-degree cohomology of
 a quasi-coherent module on the ringed site `(X_{affine, Zar}, 𝒪)`, over an object `U` of that
@@ -181,26 +183,26 @@ vanishing over an object of the affine Zariski site of a scheme, for a quasi-coh
 that site
 -/
 theorem Scheme.isZero_moduleCohomology_affineZariskiRingedSite
-    (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O))
+    (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O))
     (hF : SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O) F)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O) F)
     (U : X.affineOpens) (p : ℕ) (hp : 0 < p) :
     IsZero (Stacks.Cohomology.moduleCohomology
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O) U p F) := by
-  have hiso : X.affineOpensModuleRestriction.obj
-      (X.affineOpensModuleRestrictionEquivalence.inverse.obj F) ≅ F :=
-    X.affineOpensModuleRestrictionEquivalence.counitIso.app F
+      (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O) U p F) := by
+  have hiso : (affineOpensModuleRestriction X).obj
+      ((affineOpensModuleRestrictionEquivalence X).inverse.obj F) ≅ F :=
+    (affineOpensModuleRestrictionEquivalence X).counitIso.app F
   have hM := (isQuasicoherentOnSite_affineZariski_iff_aux X F).1 hF
   have hMq : SheafOfModules.isQuasicoherent X.ringCatSheaf
-      (X.affineOpensModuleRestrictionEquivalence.inverse.obj F) :=
-    X.isQuasicoherent_eq_isQuasicoherentOnSite_ringCatSheaf ▸ hM
+      ((affineOpensModuleRestrictionEquivalence X).inverse.obj F) :=
+    (isQuasicoherent_eq_isQuasicoherentOnSite_ringCatSheaf X) ▸ hM
   have h01XB := Stacks.Cohomology.isZero_moduleCohomology_of_isAffineOpen X
-    (X.affineOpensModuleRestrictionEquivalence.inverse.obj F) hMq (U : X.Opens) U.property p hp
+    ((affineOpensModuleRestrictionEquivalence X).inverse.obj F) hMq (U : X.Opens) U.property p hp
   have h2 := h01XB.of_iso
-    (X.affineOpensModuleCohomologyIso U p
-      (X.affineOpensModuleRestrictionEquivalence.inverse.obj F)).symm
-  exact h2.of_iso (((SheafOfModules.evaluation
-    (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O) (.op U)).rightDerived
+    ((affineOpensModuleCohomologyIso X U p
+      ((affineOpensModuleRestrictionEquivalence X).inverse.obj F))).symm
+  exact h2.of_iso (((_root_.SheafOfModules.evaluation
+    (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O) (.op U)).rightDerived
       p).mapIso hiso.symm)
 
 /-! ### The quasi-coherent modules on the affine site form a weak Serre subcategory -/
@@ -210,11 +212,11 @@ A sheaf of modules on `(X_{affine, Zar}, 𝒪)` is quasi-coherent if and only if
 sheaf of `𝒪_X`-modules is, the correspondence being
 `AlgebraicGeometry.Scheme.affineOpensModuleRestrictionEquivalence`. -/
 theorem Scheme.isQuasicoherentOnSite_affineZariski_iff
-    (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)) :
+    (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O)) :
     SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O) N ↔
+        (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O) N ↔
       SheafOfModules.isQuasicoherentOnSite.{u, u, u, u} X.ringCatSheaf
-        (X.affineOpensModuleRestrictionEquivalence.inverse.obj N) :=
+        ((affineOpensModuleRestrictionEquivalence X).inverse.obj N) :=
   isQuasicoherentOnSite_affineZariski_iff_aux X N
 
 /-- **The quasi-coherent modules on the affine Zariski site of a scheme form a weak Serre
@@ -227,15 +229,15 @@ affine site's class corresponds to it across the equivalence of module categorie
 `AlgebraicGeometry.Scheme.isQuasicoherentOnSite_affineZariski_iff`,
 and a weak Serre class pulls back along an exact functor. -/
 theorem Scheme.isWeakSerreClass_isQuasicoherentOnSite_affineZariski :
-    (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)).IsWeakSerreClass :=
-  have : (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u} X.ringCatSheaf).IsWeakSerreClass :=
-    X.isQuasicoherent_eq_isQuasicoherentOnSite_ringCatSheaf ▸
-      (inferInstance : (SheafOfModules.isQuasicoherent X.ringCatSheaf).IsWeakSerreClass)
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
+      (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O))) :=
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u} X.ringCatSheaf)) :=
+    (isQuasicoherent_eq_isQuasicoherentOnSite_ringCatSheaf X) ▸
+      (inferInstance : (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherent X.ringCatSheaf)))
   CategoryTheory.ObjectProperty.isWeakSerreClass_of_iff
     (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u} X.ringCatSheaf)
-    X.affineOpensModuleRestrictionEquivalence.inverse
-    (X.isQuasicoherentOnSite_affineZariski_iff)
+    (affineOpensModuleRestrictionEquivalence X).inverse
+    ((isQuasicoherentOnSite_affineZariski_iff X))
 
 attribute [local instance]
   AlgebraicGeometry.Scheme.isWeakSerreClass_isQuasicoherentOnSite_affineZariski
@@ -254,11 +256,11 @@ Zariski site. -/
 abbrev Scheme.affineOpensChaoticQuasicoherentDerivedCategory :=
   (DerivedCategoryB.derivedCategoryB
     (Stacks.Cohomology.CompareTopologies.imageOfLE
-      (bot_le : (⊥ : GrothendieckTopology X.affineZariskiRingedSite.C) ≤
-        X.affineZariskiRingedSite.J)
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)
+      (bot_le : (⊥ : GrothendieckTopology (affineZariskiRingedSite X).C) ≤
+        (affineZariskiRingedSite X).J)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O)
       (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)))).FullSubcategory
+        (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O)))).FullSubcategory
 
 /-- **The comparison (3) ≃ (4) of [Stacks, Tag 0GZZ] for a scheme.** Reading the affine opens of
 `X` with the chaotic topology instead of the Zariski topology does not change the derived
@@ -281,13 +283,13 @@ comparison (3) ≃ (4) for a scheme, with the quasi-coherent modules on the affi
 the weak Serre subcategory and no hypothesis carried
 -/
 def Scheme.affineOpensChaoticDerivedEquivalence :
-    X.affineOpensChaoticQuasicoherentDerivedCategory ≌
-      X.affineOpensQuasicoherentDerivedCategory :=
+    (affineOpensChaoticQuasicoherentDerivedCategory X) ≌
+      (affineOpensQuasicoherentDerivedCategory X) :=
   Stacks.Cohomology.CompareTopologies.derivedPullbackEquivalenceImageOfBot
-    X.affineZariskiRingedSite
+    (affineZariskiRingedSite X)
     (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O))
-    fun U p hp F hF ↦ X.isZero_moduleCohomology_affineZariskiRingedSite F hF U p hp
+      (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O))
+    fun U p hp F hF ↦ (isZero_moduleCohomology_affineZariskiRingedSite X F hF U p hp)
 
 /-- **The chain (1) ≃ (2) ≃ (3) ≃ (4) of [Stacks, Tag 0GZZ] for a scheme.** The derived category
 of `𝒪_X`-modules with quasi-coherent cohomology is equivalent to the derived category of modules
@@ -305,9 +307,9 @@ carried.
 def Scheme.quasicoherentDerivedAffineChaoticEquivalence :
     (DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherentOnSite X.ringCatSheaf)).FullSubcategory ≌
-      X.affineOpensChaoticQuasicoherentDerivedCategory :=
-  X.quasicoherentDerivedAffineOpensEquivalence.trans
-    X.affineOpensChaoticDerivedEquivalence.symm
+      (affineOpensChaoticQuasicoherentDerivedCategory X) :=
+  (quasicoherentDerivedAffineOpensEquivalence X).trans
+    (affineOpensChaoticDerivedEquivalence X).symm
 
 /-- **The chain (1) ≃ (2) ≃ (3) ≃ (4) of [Stacks, Tag 0GZZ], with (1) read over Mathlib's
 quasi-coherence.** The same statement as
@@ -320,12 +322,13 @@ in the spelling of `Stacks.Duality.quasiCoherentDerivedCategory`.
 def Scheme.quasicoherentDerivedAffineChaoticEquivalenceOfIsQuasicoherent :
     (DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory ≌
-      X.affineOpensChaoticQuasicoherentDerivedCategory :=
-  X.quasicoherentDerivedAffineOpensEquivalenceOfIsQuasicoherent.trans
-    X.affineOpensChaoticDerivedEquivalence.symm
+      (affineOpensChaoticQuasicoherentDerivedCategory X) :=
+  (quasicoherentDerivedAffineOpensEquivalenceOfIsQuasicoherent X).trans
+    (affineOpensChaoticDerivedEquivalence X).symm
 
 end Chaotic
 
 end AlgebraicGeometry
 
 end
+end Stacks

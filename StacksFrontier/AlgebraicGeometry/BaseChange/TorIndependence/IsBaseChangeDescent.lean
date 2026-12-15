@@ -31,9 +31,11 @@ commutative squares of rings.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-! ### Base change along a pushout of the scalars -/
 
@@ -260,3 +262,4 @@ theorem isBaseChange_iff_bijective_lift {C T : Type*} [CommRing C] [CommRing T] 
     exact LinearMap.ext fun x => (LinearMap.congr_fun hL x).symm
 
 end RingTheory.TorIndependence
+end Stacks

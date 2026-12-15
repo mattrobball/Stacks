@@ -81,6 +81,7 @@ identity diagonal, exhibiting `Φ = (φ_1, -h'; d_A, ψ_0) : A_1 ⊕ B_0 → B_1
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- A *two term complex* `A_1 →[d_A] A_0` of `R`-modules: a pair of `R`-modules
@@ -219,3 +220,4 @@ theorem main_theorem_00s3 (A B : TwoComplex R)
   have hsurj : Function.Surjective Φ := Function.Surjective.of_comp (g := Ψ)
     (by rw [← LinearMap.coe_comp, hVeq]; exact (shearEquiv Y).surjective)
   exact ⟨LinearEquiv.ofBijective Φ ⟨hinj, hsurj⟩⟩
+end Stacks

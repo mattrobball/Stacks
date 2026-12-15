@@ -30,6 +30,7 @@ clause of the proof of Stacks 0DKJ.
 * [Stacks Project, Tag 0DKJ](https://stacks.math.columbia.edu/tag/0DKJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.chartModuleSliceEquiv_inverse_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -43,11 +44,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -60,7 +62,7 @@ open Stacks.SheafOfModules.DerivedTensorProduct.OfEssentiallySmall
     isZero_restrict_homology_of_model)
 open Stacks.DerivedTensor.ExtensionByZero.OfEssentiallySmall (restriction restrictionComplex)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The derived category of the modules on a slice of the small étale site, for the abelian
 structure `AlgebraicGeometry.Space.smallEtaleRingedSite_over_abelian`. -/
@@ -172,3 +174,4 @@ theorem exists_isZero_homology_derivedTensor_of_isPerfect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

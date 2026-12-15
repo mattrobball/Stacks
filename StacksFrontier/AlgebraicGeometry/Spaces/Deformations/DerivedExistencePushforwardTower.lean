@@ -57,17 +57,19 @@ are at the standard model, which Situation 0DIK fixes; taken by `letI`.
 * [Stacks Project, Tag 07A6](https://stacks.math.columbia.edu/tag/07A6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (F : ℕᵒᵖ ⥤ CommRingCat.{u}) (B : BigFppfSite.{u})
     (hS : B.Contains (limitBase F)) (hSn : ∀ n : ℕ, B.Contains (baseAt F n))
@@ -331,8 +333,8 @@ lemma pushforwardTower_map_succ (n : ℕ) :
 /-- Each `Kₙ` has quasi-coherent cohomology sheaves (Stacks 08JL). -/
 theorem isQuasicoherentOnSite_homology_K (n : ℕ) (q : ℤ) :
     letI := HasDerivedCategory.standard (D.toposModules (D.stage n))
-    ((DerivedCategory.homologyFunctor (D.toposModules (D.stage n)) q).obj
-      (D.K n)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (D.toposModules (D.stage n)) q).obj
+      (D.K n))) :=
   derivedCategoryB_of_isPseudoCoherent_unconditional D.B (limitBase D.system) D.containsLimitBase
     _ (D.stage n).property (D.K n) (D.pseudoCoherent n) q
 
@@ -364,12 +366,12 @@ attribute [local instance] preservesFiniteColimits_toposPushforward_spaceProject
 quasi-coherence of the direct image along an affine morphism). -/
 theorem isQuasicoherentOnSite_homology_towerObj (n : ℕ) (q : ℤ) :
     letI := HasDerivedCategory.standard (D.toposModules D.X.left)
-    ((DerivedCategory.homologyFunctor (D.toposModules D.X.left) q).obj
-      (D.towerObj n)).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (D.toposModules D.X.left) q).obj
+      (D.towerObj n))) := by
   let := HasDerivedCategory.standard (D.toposModules (D.stage n))
   let := HasDerivedCategory.standard (D.toposModules D.X.left)
   refine SheafOfModules.IsQuasicoherentOnSite.of_iso
-    ((Functor.mapDerivedCategoryHomologyIso (D.toposPushforward
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (D.toposPushforward
       (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)) q).app
       (D.K n)).symm ?_
   have h := isQuasicoherentOnSite_modulePushforward_isAffineHom D.B (limitBase D.system)
@@ -391,7 +393,7 @@ theorem isZero_homology_towerObj (n : ℕ) (q : ℤ)
   let := HasDerivedCategory.standard (D.toposModules D.X.left)
   exact ((D.toposPushforward
     (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)).map_isZero h).of_iso
-    ((Functor.mapDerivedCategoryHomologyIso (D.toposPushforward
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (D.toposPushforward
       (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)) q).app (D.K n))
 
 end SeparatedDerivedExistenceSystem
@@ -423,3 +425,4 @@ end DerivedExistenceSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

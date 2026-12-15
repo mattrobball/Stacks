@@ -64,23 +64,23 @@ namespace Stacks.Divisors
 finiteness is Stacks 02SG.
 
 No Stacks attribute is attached; see the module documentation. -/
-def weilDivisorOfRegularMeromorphicSection (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X]
+def weilDivisorOfRegularMeromorphicSection (X : Scheme.{u}) [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X]
     (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
-    (_hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) : WeilDivisor X :=
+    (_hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) : AlgebraicGeometry.WeilDivisor X :=
   have := isInvertible_presheaf L
   weilDivisorOfMeromorphicSection (L := L) (isTrivializedNear_of_isInvertible L)
     (genericValue L s)
 
-variable (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules)
+variable (X : Scheme.{u}) [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
   (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
 
 /-- The coefficient of `div_L(s)` at a prime divisor is the order of vanishing of `s` there. -/
 @[simp]
-theorem weilDivisorOfRegularMeromorphicSection_apply (Z : PrimeDivisor X) :
+theorem weilDivisorOfRegularMeromorphicSection_apply (Z : AlgebraicGeometry.PrimeDivisor X) :
     (weilDivisorOfRegularMeromorphicSection X L s hs).val Z =
       orderOfVanishingMeromorphic X L s hs Z :=
   rfl

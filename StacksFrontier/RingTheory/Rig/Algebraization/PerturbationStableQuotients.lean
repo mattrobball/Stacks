@@ -38,6 +38,7 @@ The translation has three parts:
 * [Stacks Project, Tag 0GAT](https://stacks.math.columbia.edu/tag/0GAT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -119,3 +120,4 @@ public theorem exists_finiteType_adicCompletion_algEquiv_of_isGRing_of_isRigSmoo
 end Rig
 
 end
+end Stacks

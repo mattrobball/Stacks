@@ -82,20 +82,22 @@ immersion of that image is injective, so the canonical lift along it is surjecti
 * [Stacks Project, Tag 021J](https://stacks.math.columbia.edu/tag/021J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Topology _root_.TopologicalSpace
 open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### An object of the small étale site over its open image -/
 
 section Image
 
-variable (B : BigEtaleSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
 
 /-- The open image of an object of the small étale site lies below the size cutoff: it is an open
 subscheme of a scheme that does. -/
@@ -123,17 +125,17 @@ theorem surjective_siteEtaleImageFactor (X : SmallEtale B S hS) :
     exact ⟨⟨B.inclusion.map X.obj.hom z, ⟨z, rfl⟩⟩, rfl⟩
   have hy : (siteEtaleImageOpen B S hS X).ι y ∈ Set.range (B.inclusion.map X.obj.hom) := by
     have h : (siteEtaleImageOpen B S hS X).ι y ∈ ((siteEtaleImageOpen B S hS X) : Set S) :=
-      (Scheme.Opens.range_ι (siteEtaleImageOpen B S hS X)) ▸ Set.mem_range_self y
+      (AlgebraicGeometry.Scheme.Opens.range_ι (siteEtaleImageOpen B S hS X)) ▸ Set.mem_range_self y
     exact h
   obtain ⟨z, hz⟩ := hy
   refine ⟨z, (siteEtaleImageOpen B S hS X).isOpenEmbedding.injective ?_⟩
   rw [siteEtaleImageFactor_map]
   calc (siteEtaleImageOpen B S hS X).ι
-        ((IsOpenImmersion.lift (siteEtaleImageOpen B S hS X).ι
+        ((AlgebraicGeometry.IsOpenImmersion.lift (siteEtaleImageOpen B S hS X).ι
           (B.inclusion.map X.obj.hom) hfr) z)
-      = (IsOpenImmersion.lift (siteEtaleImageOpen B S hS X).ι
+      = (AlgebraicGeometry.IsOpenImmersion.lift (siteEtaleImageOpen B S hS X).ι
           (B.inclusion.map X.obj.hom) hfr ≫ (siteEtaleImageOpen B S hS X).ι) z := rfl
-    _ = (B.inclusion.map X.obj.hom) z := by rw [IsOpenImmersion.lift_fac]
+    _ = (B.inclusion.map X.obj.hom) z := by rw [AlgebraicGeometry.IsOpenImmersion.lift_fac]
     _ = (siteEtaleImageOpen B S hS X).ι y := hz
 
 /-- **An object of the small étale site covers its own open image.** The one-element family given
@@ -190,21 +192,21 @@ Composing structure morphisms makes `U₀` an object of the small étale site of
 surjective over its own open image `Ω`; that single object covers the final object of the small
 étale site of `Ω`, which is all that local constancy asks for there. -/
 theorem exists_isOpenImmersion_isFiniteTypeLocallyConstant_of_mono (Z : B.Scheme)
-    [IrreducibleSpace Z.obj] [IsLocallyNoetherian Z.obj]
+    [IrreducibleSpace Z.obj] [AlgebraicGeometry.IsLocallyNoetherian Z.obj]
     {G F : Sheaf (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{u + 1} Λ)} (i : G ⟶ F)
     [Mono i]
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
       (SmallEtale.topology B Z.obj Z.property) F) :
-    ∃ (W : B.Scheme) (q : W ⟶ Z), IsOpenImmersion (B.inclusion.map q) ∧ Nonempty W.obj ∧
+    ∃ (W : B.Scheme) (q : W ⟶ Z), AlgebraicGeometry.IsOpenImmersion (B.inclusion.map q) ∧ Nonempty W.obj ∧
       Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
         (SmallEtale.topology B W.obj W.property) (smallEtalePullObj B q G) := by
   classical
   obtain ⟨V₀, E, hV₀irr, hE, hcF⟩ := exists_irreducible_trivializing_object B Λ Z F hF
   have : IrreducibleSpace (V₀.obj.left).obj := hV₀irr
-  have : IsLocallyNoetherian (B.inclusion.obj (B.obj Z.obj Z.property)) :=
-    inferInstanceAs (IsLocallyNoetherian Z.obj)
-  have : IsLocallyNoetherian (V₀.obj.left).obj :=
-    LocallyOfFiniteType.isLocallyNoetherian (B.inclusion.map V₀.obj.hom)
+  have : AlgebraicGeometry.IsLocallyNoetherian (B.inclusion.obj (B.obj Z.obj Z.property)) :=
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian Z.obj)
+  have : AlgebraicGeometry.IsLocallyNoetherian (V₀.obj.left).obj :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (B.inclusion.map V₀.obj.hom)
   rw [nonempty_constantSheafIso_over_iff B Z.obj Z.property V₀ (ModuleCat.{u + 1} Λ) F E] at hcF
   obtain ⟨cF⟩ := hcF
   have := mono_sheafPullback_map B Λ V₀.obj.hom i
@@ -216,14 +218,14 @@ theorem exists_isOpenImmersion_isFiniteTypeLocallyConstant_of_mono (Z : B.Scheme
   rw [nonempty_constantSheafIso_over_iff B (V₀.obj.left).obj (V₀.obj.left).property U₀
     (ModuleCat.{u + 1} Λ) _ N] at hcG
   obtain ⟨cG⟩ := hcG
-  have hUqe : Etale (B.inclusion.map (U₀.obj.hom ≫ V₀.obj.hom)) := by
+  have hUqe : AlgebraicGeometry.Etale (B.inclusion.map (U₀.obj.hom ≫ V₀.obj.hom)) := by
     rw [Functor.map_comp]
     infer_instance
   let Uq : SmallEtale B Z.obj Z.property := ⟨Over.mk (U₀.obj.hom ≫ V₀.obj.hom), hUqe⟩
   let Ω := siteEtaleImageOpen B Z.obj Z.property Uq
   let W : B.Scheme := ((opensToBoundedEtale B Z.obj Z.property).obj Ω).obj.left
   let q : W ⟶ Z := ((opensToBoundedEtale B Z.obj Z.property).obj Ω).obj.hom
-  have hq : IsOpenImmersion (B.inclusion.map q) := (inferInstance : IsOpenImmersion Ω.ι)
+  have hq : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map q) := (inferInstance : AlgebraicGeometry.IsOpenImmersion Ω.ι)
   refine ⟨W, q, hq, hU₀ne.map (B.inclusion.map
     (siteEtaleImageFactor B Z.obj Z.property Uq).hom.left), ?_⟩
   refine Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_of_cover
@@ -249,10 +251,10 @@ theorem exists_isOpenImmersion_isFiniteTypeLocallyConstant_of_mono (Z : B.Scheme
 /-- The reduced induced scheme on a locally closed subset of a locally Noetherian scheme is
 locally Noetherian: its canonical morphism is an immersion, hence locally of finite type. -/
 @[ega "II 6.5.1" "partial"]
-theorem isLocallyNoetherian_reducedInducedScheme {X : Scheme.{u}} (T : Set X)
-    (hT : IsLocallyClosed T) [IsLocallyNoetherian X] :
-    IsLocallyNoetherian (reducedInducedScheme T hT) :=
-  LocallyOfFiniteType.isLocallyNoetherian (reducedInducedInclusion T hT)
+theorem isLocallyNoetherian_reducedInducedScheme {X : AlgebraicGeometry.Scheme.{u}} (T : Set X)
+    (hT : IsLocallyClosed T) [AlgebraicGeometry.IsLocallyNoetherian X] :
+    AlgebraicGeometry.IsLocallyNoetherian (reducedInducedScheme T hT) :=
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (reducedInducedInclusion T hT)
 
 /-- The property of a subset of `Z` which the Noetherian induction of Stacks 09BH (3)
 establishes: some subscheme immersed in `Z` with that subset as its image carries a constructible
@@ -260,7 +262,7 @@ inverse image of `G`. -/
 def IsConstructibleOnImmersedPiece (Z : B.Scheme)
     (G : Sheaf (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{u + 1} Λ))
     (T : Set Z.obj) : Prop :=
-  ∃ (Z' : B.Scheme) (g : Z' ⟶ Z), IsImmersion (B.inclusion.map g) ∧
+  ∃ (Z' : B.Scheme) (g : Z' ⟶ Z), AlgebraicGeometry.IsImmersion (B.inclusion.map g) ∧
     Set.range (B.inclusion.map g) = T ∧
     IsConstructibleModuleSheaf B Z' Λ (smallEtalePullObj B g G)
 
@@ -272,7 +274,7 @@ The reduced induced subscheme of `T₀` is an irreducible locally Noetherian sch
 open-image step applies to the restricted subsheaf there; the open subscheme obtained is cut out
 of `T₀` by an open subset of `Z`, the inclusion of `T₀` being a topological embedding. -/
 theorem exists_isOpen_isConstructibleOnImmersedPiece_inter (Z : B.Scheme)
-    [IsLocallyNoetherian Z.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian Z.obj]
     {G F : Sheaf (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{u + 1} Λ)} (i : G ⟶ F)
     [Mono i]
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
@@ -283,11 +285,11 @@ theorem exists_isOpen_isConstructibleOnImmersedPiece_inter (Z : B.Scheme)
   classical
   have hirrZ : IrreducibleSpace (ConstructibleStratification.partitionPiece B Z T₀ hlc).obj :=
     irreducibleSpace_reducedInducedScheme T₀ hlc hirr
-  have hlnZ : IsLocallyNoetherian
+  have hlnZ : AlgebraicGeometry.IsLocallyNoetherian
       (ConstructibleStratification.partitionPiece B Z T₀ hlc).obj :=
     isLocallyNoetherian_reducedInducedScheme T₀ hlc
   have hmapp := ConstructibleStratification.map_partitionInclusion B Z T₀ hlc
-  have himmp : IsImmersion
+  have himmp : AlgebraicGeometry.IsImmersion
       (B.inclusion.map (ConstructibleStratification.partitionInclusion B Z T₀ hlc)) :=
     hmapp ▸ isImmersion_reducedInducedInclusion T₀ hlc
   have hemb : IsEmbedding
@@ -307,9 +309,9 @@ theorem exists_isOpen_isConstructibleOnImmersedPiece_inter (Z : B.Scheme)
             (ConstructibleStratification.partitionPiece B Z T₀ hlc).property)).map i)
       (isFiniteTypeLocallyConstant_smallEtaleSheafPullback B Λ
         (ConstructibleStratification.partitionInclusion B Z T₀ hlc) F hF)
-  have hqoi' : IsOpenImmersion (B.inclusion.map q) := hqoi
+  have hqoi' : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map q) := hqoi
   obtain ⟨V, hV, hVpre⟩ :=
-    hemb.isInducing.isOpen_iff.mp (IsOpenImmersion.isOpen_range (B.inclusion.map q))
+    hemb.isInducing.isOpen_iff.mp (AlgebraicGeometry.IsOpenImmersion.isOpen_range (B.inclusion.map q))
   have himg := Set.image_preimage_eq_inter_range
     (f := ⇑(B.inclusion.map (ConstructibleStratification.partitionInclusion B Z T₀ hlc)))
     (t := V)
@@ -342,7 +344,7 @@ piece supplied by `Topology.exists_isOpen_isIrreducible_genericPoint`; the resul
 of immersed subschemes covers `Z` with constructible images, so Tag 09YR assembles the
 restrictions into constructibility on `Z`. -/
 theorem isConstructibleModuleSheaf_of_mono_of_isFiniteTypeLocallyConstant (Z : B.Scheme)
-    [IsLocallyNoetherian Z.obj] [NoetherianSpace Z.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian Z.obj] [NoetherianSpace Z.obj]
     {G F : Sheaf (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{u + 1} Λ)} (i : G ⟶ F)
     [Mono i]
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
@@ -350,7 +352,7 @@ theorem isConstructibleModuleSheaf_of_mono_of_isFiniteTypeLocallyConstant (Z : B
     IsConstructibleModuleSheaf B Z Λ G := by
   classical
   have hns : NoetherianSpace (B.inclusion.obj Z) := inferInstanceAs (NoetherianSpace Z.obj)
-  have hqs : QuasiSeparatedSpace Z.obj := IsLocallyNoetherian.quasiSeparatedSpace
+  have hqs : QuasiSeparatedSpace Z.obj := AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace
   have hcs : CompactSpace Z.obj := NoetherianSpace.compactSpace _
   have hP : ∀ C : Set Z.obj, IsClosed C → ((Set.univ : Set Z.obj) ∩ C).Nonempty →
       ∃ V : Set Z.obj, IsOpen V ∧ (V ∩ Set.univ ∩ C).Nonempty ∧
@@ -370,7 +372,7 @@ theorem isConstructibleModuleSheaf_of_mono_of_isFiniteTypeLocallyConstant (Z : B
   obtain ⟨n, A, hlcA, -, hPA, -, hcov⟩ :=
     exists_locallyClosed_partition_of_noetherianSpace (Set.univ : Set Z.obj) isOpen_univ
       (IsConstructibleOnImmersedPiece B Λ Z G) hP
-  have hPA' : ∀ k, ∃ (Z' : B.Scheme) (g : Z' ⟶ Z), IsImmersion (B.inclusion.map g) ∧
+  have hPA' : ∀ k, ∃ (Z' : B.Scheme) (g : Z' ⟶ Z), AlgebraicGeometry.IsImmersion (B.inclusion.map g) ∧
       Set.range (B.inclusion.map g) = A k ∧
       IsConstructibleModuleSheaf B Z' Λ (smallEtalePullObj B g G) := hPA
   choose Zp gp himm hrangep hconp using hPA'
@@ -387,3 +389,4 @@ end Step
 end AlgebraicGeometry
 
 end
+end Stacks

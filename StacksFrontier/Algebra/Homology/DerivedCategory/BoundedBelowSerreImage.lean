@@ -64,9 +64,10 @@ uses it.
 * [Stacks Project, Tag 06UQ](https://stacks.math.columbia.edu/tag/06UQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v u v' u'
 
@@ -76,16 +77,16 @@ namespace WeakSerre
 The closure conditions give the five term exactness condition through
 `CategoryTheory.ObjectProperty.prop_obj₂_of_exact`. -/
 theorem isWeakSerre_of_isWeakSerreClass {A : Type u} [Category.{v} A] [Abelian A]
-    (B : ObjectProperty A) [B.IsWeakSerreClass] : IsWeakSerre B :=
-  ⟨inferInstance, B.exists_prop_of_isWeakSerreClass, fun E h₀ h₁ h₃ h₄ ↦
-    ObjectProperty.prop_mid_of_exact₄ B.prop_obj₂_of_exact
+    (B : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)] : IsWeakSerre B :=
+  ⟨inferInstance, (CategoryTheory.ObjectProperty.exists_prop_of_isWeakSerreClass B), fun E h₀ h₁ h₃ h₄ ↦
+    CategoryTheory.ObjectProperty.prop_mid_of_exact₄ (CategoryTheory.ObjectProperty.prop_obj₂_of_exact B)
       E.zero₀ E.zero₁ E.zero₂ E.exact₁ E.exact₂ E.exact₃ h₀ h₁ h₃ h₄⟩
 
 end WeakSerre
 
 namespace DerivedCategoryB
 
-open DerivedCategory ObjectProperty WeakSerre
+open _root_.DerivedCategory ObjectProperty WeakSerre
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory A]
 
@@ -177,19 +178,19 @@ theorem derivedCategoryBPlus_map_obj_of_isGE [R.CommShift ℤ] [R.IsTriangulated
   · have hn : ((q - a).toNat : ℤ) = q - a := Int.toNat_of_nonneg (by omega)
     have hT := TStructure.t.triangleLTGE_distinguished (q + 1) K
     have hU : derivedCategoryBPlus B' (R.obj ((TStructure.t.truncLT (q + 1)).obj K)) := by
-      refine ((derivedCategoryBPlus B').inverseImage R).prop_of_isGE_of_isLE a (q - a).toNat _
-        inferInstance ?_ fun p hp₁ hp₂ ↦ ?_
+      refine (CategoryTheory.ObjectProperty.prop_of_isGE_of_isLE ((derivedCategoryBPlus B').inverseImage R) a (q - a).toNat _
+        inferInstance) ?_ fun p hp₁ hp₂ ↦ ?_
       · rw [hn]
         exact TStructure.t.isLE_truncLT_obj K (q + 1) (a + (q - a)) (by omega)
       · have : IsIso ((homologyFunctor A p).map ((TStructure.t.truncLTι (q + 1)).app K)) :=
-          isIso_homologyMap_mor₁_of_isGE₃ _ hT p (q + 1) inferInstance (by omega)
+          Stacks.DerivedCategory.isIso_homologyMap_mor₁_of_isGE₃ _ hT p (q + 1) inferInstance (by omega)
         exact (derivedCategoryBPlus_isClosedUnderIsomorphisms B' hB').of_iso
           (R.mapIso ((singleFunctor A 0).mapIso (asIso ((homologyFunctor A p).map
             ((TStructure.t.truncLTι (q + 1)).app K))))).symm (hH p)
     have hV : ((TStructure.t.truncGE (q + 1)).obj K).IsGE (q + 1) := inferInstance
     have hiso : IsIso ((homologyFunctor A' q).map
         (R.map ((TStructure.t.truncLTι (q + 1)).app K))) :=
-      isIso_homologyMap_mor₁_of_isGE₃ (R.mapTriangle.obj _) (R.map_distinguished _ hT) q (q + 1)
+      Stacks.DerivedCategory.isIso_homologyMap_mor₁_of_isGE₃ (R.mapTriangle.obj _) (R.map_distinguished _ hT) q (q + 1)
         (hR _ (q + 1) hV) (by omega)
     exact hB'.isClosedUnderIsomorphisms.of_iso
       (asIso ((homologyFunctor A' q).map (R.map ((TStructure.t.truncLTι (q + 1)).app K))))
@@ -201,14 +202,14 @@ end
 /-- `D_B(A)` is a triangulated subcategory of `D(A)` when `B` is a weak Serre subcategory of
 `A`, in the form instance search can use. -/
 instance isTriangulated_derivedCategoryB {A : Type*} [Category A] [Abelian A]
-    [HasDerivedCategory A] (B : ObjectProperty A) [B.IsWeakSerreClass] :
+    [HasDerivedCategory A] (B : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)] :
     (derivedCategoryB B).IsTriangulated :=
   derivedCategoryB_isTriangulated B (WeakSerre.isWeakSerre_of_isWeakSerreClass B)
 
 /-- `D^b_B(A)` is a triangulated subcategory of `D(A)` when `B` is a weak Serre subcategory of
 `A`, in the form instance search can use. -/
 instance isTriangulated_derivedCategoryBBounded {A : Type*} [Category A] [Abelian A]
-    [HasDerivedCategory A] (B : ObjectProperty A) [B.IsWeakSerreClass] :
+    [HasDerivedCategory A] (B : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)] :
     (derivedCategoryBBounded B).IsTriangulated :=
   derivedCategoryBBounded_isTriangulated B (WeakSerre.isWeakSerre_of_isWeakSerreClass B)
 
@@ -227,3 +228,4 @@ theorem derivedCategoryBBounded_eq_bounded_inf {A : Type*} [Category A] [Abelian
 end DerivedCategoryB
 
 end
+end Stacks

@@ -47,9 +47,10 @@ object, in exactly the shape
 pasting of two underived base change isomorphisms discharges it with no reformulation.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace StacksDraft.ComparisonSquare
 
@@ -129,3 +130,4 @@ end Cocycle
 end StacksDraft.ComparisonSquare
 
 end
+end Stacks

@@ -35,15 +35,17 @@ Nothing is registered.
 * [Stacks Project, Tag 08K0](https://stacks.math.columbia.edu/tag/08K0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Base change of a morphism over a base, in two forms.** Let `f : X ⟶ Y` be a morphism of
 presheaves over `T` and `g : T' ⟶ T`. The base change `((Over.pullback g).map f).left` from
@@ -55,7 +57,7 @@ theorem isFlat_overPullback_map_iff_isFlat_pullbackLift
     IsFlat B S hS ((Over.pullback g).map f).left ↔
       IsFlat B S hS (pullback.lift (pullback.fst g X.hom) (pullback.snd g X.hom ≫ f.left)
         (by rw [pullback.condition, Category.assoc, Over.w f]) :
-          pullback g X.hom ⟶ pullback g Y.hom) := by
+          Limits.pullback g X.hom ⟶ Limits.pullback g Y.hom) := by
   have h : ((Over.pullback g).map f).left = (pullbackSymmetry X.hom g).hom ≫
       pullback.lift (pullback.fst g X.hom) (pullback.snd g X.hom ≫ f.left)
         (by rw [pullback.condition, Category.assoc, Over.w f]) ≫
@@ -83,7 +85,7 @@ This is `MorphismDescentSituation.exists_isFlat_mapAt_of_siteContainsBaseChangeL
 the situation of Stacks 084W with base `D`, distinguished stage `i` and morphism `f`; the limit
 of `D` is an algebraic space by Stacks 07SF under the convention
 (`AlgebraicGeometry.Space.isAlgebraicSpace_limit_of_chartLimitsInSite`). -/
-theorem exists_isFlat_overPullback_map_of_chartLimitsInSite (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isFlat_overPullback_map_of_chartLimitsInSite (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)]
     (D : Jᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hconv : ∀ (i : Jᵒᵖ) (Z : BigAffineFppf B S hS)
@@ -137,3 +139,4 @@ theorem exists_isFlat_overPullback_map_of_chartLimitsInSite (hZ : B.Contains (�
 end AlgebraicGeometry.Space
 
 end
+end Stacks

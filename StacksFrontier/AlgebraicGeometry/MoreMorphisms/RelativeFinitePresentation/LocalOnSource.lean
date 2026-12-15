@@ -38,6 +38,7 @@ differ by `(W.ι.appIso ⊤).inv` and so are identified by
 * [Stacks Project, Tag 05H1](https://stacks.math.columbia.edu/tag/05H1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -45,10 +46,11 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Relative finite presentation of a module of sections transports along an equality of the
 two opens involved and an equality of the algebra map. -/
-private theorem finitePresentationRel_congr {Y S : Scheme.{u}} (g : Y ⟶ S) (G : Y.Modules)
+private theorem finitePresentationRel_congr {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) (G : Y.Modules)
     {V V' : S.Opens} {W W' : Y.Opens} (hV : V' = V) (hW : W' = W)
     (e : W' ≤ g ⁻¹ᵁ V') (e' : W ≤ g ⁻¹ᵁ V) (φ : Γ(S, V') ⟶ Γ(Y, W'))
     (hφ : φ = g.appLE V' W' e)
@@ -63,16 +65,16 @@ private theorem finitePresentationRel_congr {Y S : Scheme.{u}} (g : Y ⟶ S) (G 
 to an affine open `V` of the base containing the image of `W`, then the sections of `G` over `W`
 are finitely presented relative to the sections of the base over `V`. -/
 theorem finitePresentationRel_sections_of_resLE
-    {Y S : Scheme.{u}} (g : Y ⟶ S) [LocallyOfFiniteType g] (G : Y.Modules) [G.IsQuasicoherent]
-    {W : Y.Opens} (hW : IsAffineOpen W) {V : S.Opens} (hV : IsAffineOpen V) (hWV : W ≤ g ⁻¹ᵁ V)
+    {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType g] (G : Y.Modules) [G.IsQuasicoherent]
+    {W : Y.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hWV : W ≤ g ⁻¹ᵁ V)
     (h : IsFinitelyPresentedRelative (g.resLE V W hWV) (G.restrict W.ι)) :
     letI : Algebra Γ(S, V) Γ(Y, W) := (g.appLE V W hWV).hom.toAlgebra
     Module.FinitePresentationRel Γ(S, V) Γ(Y, W) Γ(G, W) := by
-  have _ : IsAffine W.toScheme := hW
-  have _ : IsAffine V.toScheme := hV
+  have _ : AlgebraicGeometry.IsAffine W.toScheme := hW
+  have _ : AlgebraicGeometry.IsAffine V.toScheme := hV
   have htop : (⊤ : W.toScheme.Opens) ≤ (g.resLE V W hWV) ⁻¹ᵁ ⊤ := by simp
   have key := (isFinitelyPresentedRelative_iff_affine (g.resLE V W hWV) (G.restrict W.ι)).mp h
-    ⊤ (isAffineOpen_top W.toScheme) ⊤ (isAffineOpen_top V.toScheme) htop
+    ⊤ (AlgebraicGeometry.isAffineOpen_top W.toScheme) ⊤ (AlgebraicGeometry.isAffineOpen_top V.toScheme) htop
   let _ : Algebra Γ(S, V.ι ''ᵁ ⊤) Γ(Y, W.ι ''ᵁ ⊤) :=
     ((g.resLE V W hWV).appLE ⊤ ⊤ htop).hom.toAlgebra
   let _ : Module Γ(Y, W.ι ''ᵁ ⊤) Γ(G.restrict W.ι, (⊤ : W.toScheme.Opens)) := by
@@ -83,20 +85,20 @@ theorem finitePresentationRel_sections_of_resLE
       map_smul' := fun r m => by
         change (G.restrictAppIso W.ι ⊤).hom (r • m) = r • (G.restrictAppIso W.ι ⊤).hom m
         have hr : (W.ι.appIso ⊤).inv r = r := by
-          rw [Scheme.Opens.ι_appIso]
+          rw [AlgebraicGeometry.Scheme.Opens.ι_appIso]
           exact CategoryTheory.id_apply r
-        have h0 := Scheme.Modules.smul_restrictAppIso_hom_apply W.ι G ⊤ r m
+        have h0 := AlgebraicGeometry.Scheme.Modules.smul_restrictAppIso_hom_apply W.ι G ⊤ r m
         rwa [hr] at h0 }
-  exact finitePresentationRel_congr g G (Scheme.Opens.ι_image_top V)
-    (Scheme.Opens.ι_image_top W) _ hWV _ (Scheme.Hom.resLE_appLE g hWV ⊤ ⊤ htop)
+  exact finitePresentationRel_congr g G (AlgebraicGeometry.Scheme.Opens.ι_image_top V)
+    (AlgebraicGeometry.Scheme.Opens.ι_image_top W) _ hWV _ (AlgebraicGeometry.Scheme.Hom.resLE_appLE g hWV ⊤ ⊤ htop)
     (Module.FinitePresentationRel.of_linearEquiv e key)
 
 /-- A quasi-coherent module is finitely presented relative to the base as soon as its
 restriction to every affine open of the source is finitely presented relative to every affine
 open of the base containing the image of that open. -/
 theorem isFinitelyPresentedRelative_of_resLE
-    {Y S : Scheme.{u}} (g : Y ⟶ S) [LocallyOfFiniteType g] (G : Y.Modules) [G.IsQuasicoherent]
-    (h : ∀ (V : S.Opens) (_ : IsAffineOpen V) (W : Y.Opens) (_ : IsAffineOpen W)
+    {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType g] (G : Y.Modules) [G.IsQuasicoherent]
+    (h : ∀ (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen V) (W : Y.Opens) (_ : AlgebraicGeometry.IsAffineOpen W)
       (hWV : W ≤ g ⁻¹ᵁ V), IsFinitelyPresentedRelative (g.resLE V W hWV) (G.restrict W.ι)) :
     IsFinitelyPresentedRelative g G :=
   (isFinitelyPresentedRelative_iff_affine g G).2 fun W hW V hV hWV =>
@@ -105,3 +107,4 @@ theorem isFinitelyPresentedRelative_of_resLE
 end AlgebraicGeometry
 
 end
+end Stacks

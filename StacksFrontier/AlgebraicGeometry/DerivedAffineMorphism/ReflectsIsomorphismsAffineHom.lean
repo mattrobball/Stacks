@@ -90,12 +90,13 @@ subcategory-membership fields of the objects and so do not appear.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open TopologicalSpace AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.TopologicalSpace _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 universe w u
 
@@ -302,3 +303,4 @@ public theorem reflectsIsomorphisms_derivedQuasicoherentPushforward [IsAffineHom
 end AlgebraicGeometry
 
 end
+end Stacks

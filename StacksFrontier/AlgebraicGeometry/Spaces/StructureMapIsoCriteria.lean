@@ -91,31 +91,31 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **The structure map of `q : Y ⟶ T` is an isomorphism when the direct-image map of `q` over
 `T` is.**  The direct-image map of `q` over `T`, read through the identification of the direct
 image along the identity of `T` with `𝒪_T`, is the structure-algebra map of `q_* 𝒪_Y`
 (`AlgebraicGeometry.Space.pushforwardAlgebraMap_overHomToId_algebraMap`), which is the structure
 map of Stacks 03G8. -/
-theorem isIso_fSharp_of_isIso_pushforwardAlgebraMap_overHomToId {T Y : AlgebraicSpaces B S hS}
-    (q : Y ⟶ T) [IsIso (pushforwardAlgebraMap B S hS (overHomToId B S hS q))] :
-    IsIso (smallEtaleRingedToposHom B S hS q).fSharp := by
-  let e := asIso (pushforwardAlgebraMap B S hS (overHomToId B S hS q))
-  have hbij : ∀ U : (SmallEtale B S hS T.obj)ᵒᵖ,
-      Function.Bijective ((smallEtaleRingedToposHom B S hS q).fSharp.hom.app U) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_fSharp_of_isIso_pushforwardAlgebraMap_overHomToId {T Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (q : Y ⟶ T) [IsIso (Stacks.AlgebraicGeometry.Space.pushforwardAlgebraMap B S hS (Stacks.AlgebraicGeometry.Space.overHomToId B S hS q))] :
+    IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS q).fSharp := by
+  let e := asIso (Stacks.AlgebraicGeometry.Space.pushforwardAlgebraMap B S hS (Stacks.AlgebraicGeometry.Space.overHomToId B S hS q))
+  have hbij : ∀ U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS T.obj)ᵒᵖ,
+      Function.Bijective ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS q).fSharp.hom.app U) := by
     intro U
     have hb : Function.Bijective (e.hom.right.hom.app U) :=
-      ⟨Function.LeftInverse.injective (AlgebraSheaf.iso_inv_right_app_hom_right_app e U),
-        Function.RightInverse.surjective (AlgebraSheaf.iso_inv_right_app_hom_right_app e.symm U)⟩
-    have heq : ⇑((smallEtaleRingedToposHom B S hS q).fSharp.hom.app U) =
+      ⟨Function.LeftInverse.injective (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.iso_inv_right_app_hom_right_app e U),
+        Function.RightInverse.surjective (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.iso_inv_right_app_hom_right_app e.symm U)⟩
+    have heq : ⇑((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS q).fSharp.hom.app U) =
         ⇑(e.hom.right.hom.app U) ∘
-          (pushforwardAlgebra B S hS (idAffineOver B S hS T).obj).algebraMap U := by
+          (Stacks.AlgebraicGeometry.Space.pushforwardAlgebra B S hS (Stacks.AlgebraicGeometry.Space.idAffineOver B S hS T).obj).algebraMap U := by
       funext r
-      exact (pushforwardAlgebraMap_overHomToId_algebraMap B S hS q U r).symm
+      exact (Stacks.AlgebraicGeometry.Space.pushforwardAlgebraMap_overHomToId_algebraMap B S hS q U r).symm
     rw [heq]
-    exact hb.comp (bijective_pushforwardAlgebra_id_algebraMap B S hS _ U)
-  exact isIso_commRingSheafHom_of_bijective_app _ hbij
+    exact hb.comp (Stacks.AlgebraicGeometry.Space.bijective_pushforwardAlgebra_id_algebraMap B S hS _ U)
+  exact Stacks.AlgebraicGeometry.Space.isIso_commRingSheafHom_of_bijective_app _ hbij
 
 /-- **For a proper morphism to an affine algebraic space, the structure map is an isomorphism as
 soon as it is bijective on global functions.**  Let `h : X ⟶ T` be proper with `T` affine, and
@@ -128,51 +128,51 @@ clause (3)), so `Γ(T') ⟶ Γ(X)` is bijective, and therefore so is `Γ(T) ⟶ 
 affine algebraic spaces bijective on global functions is an isomorphism.  The direct-image map of
 `h` over `T` is then the composite of the isomorphism of Stacks 0A0Q with the direct-image map of
 that isomorphism. -/
-theorem isIso_fSharp_of_bijective_globalFunctionsMap {X T : AlgebraicSpaces B S hS} (h : X ⟶ T)
-    (hh : IsProper B S hS h.hom) (hT : IsAffineSpace B S hS T.obj)
-    (hbij : Function.Bijective (globalFunctionsMap B S hS h)) :
-    IsIso (smallEtaleRingedToposHom B S hS h).fSharp := by
-  obtain ⟨hqc, hqs⟩ := isQuasiCompact_isQuasiSeparated_of_isProper B S hS h hh
-  let π := normalizationInQcqsHom B S hS h hqc hqs
-  let h' := toNormalizationInQcqs h hqc hqs
-  have hfac : h' ≫ π = h := toNormalizationInQcqs_comp h hqc hqs
-  have : IsIso (smallEtaleRingedToposHom B S hS h').fSharp :=
-    isIso_fSharp_toNormalizationInQcqs h hqc hqs hh.2.2
-  have hT' : IsAffineSpace B S hS (normalizationInQcqs B S hS h hqc hqs).obj :=
-    (isAffineHom_normalizationInQcqsHom B S hS h hqc hqs).isAffineSpace_source hT
-  have hbij' : Function.Bijective (globalFunctionsMap B S hS h') :=
-    bijective_globalFunctionsMap_of_isIso_fSharp h'
-  have hπ : Function.Bijective (globalFunctionsMap B S hS π) := by
-    have hcomp : globalFunctionsMap B S hS h =
-        (globalFunctionsMap B S hS h').comp (globalFunctionsMap B S hS π) := by
-      rw [← globalFunctionsMap_comp, hfac]
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_fSharp_of_bijective_globalFunctionsMap {X T : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (h : X ⟶ T)
+    (hh : Stacks.AlgebraicGeometry.Space.IsProper B S hS h.hom) (hT : Stacks.AlgebraicGeometry.Space.IsAffineSpace B S hS T.obj)
+    (hbij : Function.Bijective (Stacks.AlgebraicGeometry.Space.globalFunctionsMap B S hS h)) :
+    IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS h).fSharp := by
+  obtain ⟨hqc, hqs⟩ := Stacks.AlgebraicGeometry.Space.isQuasiCompact_isQuasiSeparated_of_isProper B S hS h hh
+  let π := Stacks.AlgebraicGeometry.Space.normalizationInQcqsHom B S hS h hqc hqs
+  let h' := Stacks.AlgebraicGeometry.Space.toNormalizationInQcqs h hqc hqs
+  have hfac : h' ≫ π = h := Stacks.AlgebraicGeometry.Space.toNormalizationInQcqs_comp h hqc hqs
+  have : IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS h').fSharp :=
+    Stacks.AlgebraicGeometry.Space.isIso_fSharp_toNormalizationInQcqs h hqc hqs hh.2.2
+  have hT' : Stacks.AlgebraicGeometry.Space.IsAffineSpace B S hS (Stacks.AlgebraicGeometry.Space.normalizationInQcqs B S hS h hqc hqs).obj :=
+    (Stacks.AlgebraicGeometry.Space.isAffineHom_normalizationInQcqsHom B S hS h hqc hqs).isAffineSpace_source hT
+  have hbij' : Function.Bijective (Stacks.AlgebraicGeometry.Space.globalFunctionsMap B S hS h') :=
+    Stacks.AlgebraicGeometry.Space.bijective_globalFunctionsMap_of_isIso_fSharp h'
+  have hπ : Function.Bijective (Stacks.AlgebraicGeometry.Space.globalFunctionsMap B S hS π) := by
+    have hcomp : Stacks.AlgebraicGeometry.Space.globalFunctionsMap B S hS h =
+        (Stacks.AlgebraicGeometry.Space.globalFunctionsMap B S hS h').comp (Stacks.AlgebraicGeometry.Space.globalFunctionsMap B S hS π) := by
+      rw [← Stacks.AlgebraicGeometry.Space.globalFunctionsMap_comp, hfac]
     rw [hcomp, RingHom.coe_comp] at hbij
     refine ⟨Function.Injective.of_comp hbij.1, fun y => ?_⟩
-    obtain ⟨x, hx⟩ := hbij.2 (globalFunctionsMap B S hS h' y)
+    obtain ⟨x, hx⟩ := hbij.2 (Stacks.AlgebraicGeometry.Space.globalFunctionsMap B S hS h' y)
     exact ⟨x, hbij'.1 hx⟩
-  have hπiso : IsIso π := isIso_of_bijective_globalFunctionsMap B S hS hT' hT π hπ
+  have hπiso : IsIso π := Stacks.AlgebraicGeometry.Space.isIso_of_bijective_globalFunctionsMap B S hS hT' hT π hπ
   let πinv := inv π
   have hπ₁ : π ≫ πinv = 𝟙 _ := IsIso.hom_inv_id π
   have hπ₂ : πinv ≫ π = 𝟙 _ := IsIso.inv_hom_id π
   -- the direct-image map of `π` over `T` is invertible
-  let N := normalizationInQcqsAffineOver B S hS h hqc hqs
-  let I := idAffineOver B S hS T
+  let N := Stacks.AlgebraicGeometry.Space.normalizationInQcqsAffineOver B S hS h hqc hqs
+  let I := Stacks.AlgebraicGeometry.Space.idAffineOver B S hS T
   let Φ : N.obj ⟶ I.obj := Over.homMk π (Category.comp_id _)
   let Φinv : I.obj ⟶ N.obj := Over.homMk πinv hπ₂
   have hΦ : Φ ≫ Φinv = 𝟙 _ := Over.OverMorphism.ext hπ₁
   have hΦ' : Φinv ≫ Φ = 𝟙 _ := Over.OverMorphism.ext hπ₂
-  have : IsIso (pushforwardAlgebraMap B S hS Φ) :=
-    ⟨pushforwardAlgebraMap B S hS Φinv,
-      by rw [← pushforwardAlgebraMap_comp, hΦ', pushforwardAlgebraMap_id],
-      by rw [← pushforwardAlgebraMap_comp, hΦ, pushforwardAlgebraMap_id]⟩
-  have := isIso_pushforwardAlgebraMap_toNormalizationInQcqsOver_of_universallyClosed h hqc hqs
+  have : IsIso (Stacks.AlgebraicGeometry.Space.pushforwardAlgebraMap B S hS Φ) :=
+    ⟨Stacks.AlgebraicGeometry.Space.pushforwardAlgebraMap B S hS Φinv,
+      by rw [← Stacks.AlgebraicGeometry.Space.pushforwardAlgebraMap_comp, hΦ', Stacks.AlgebraicGeometry.Space.pushforwardAlgebraMap_id],
+      by rw [← Stacks.AlgebraicGeometry.Space.pushforwardAlgebraMap_comp, hΦ, Stacks.AlgebraicGeometry.Space.pushforwardAlgebraMap_id]⟩
+  have := Stacks.AlgebraicGeometry.Space.isIso_pushforwardAlgebraMap_toNormalizationInQcqsOver_of_universallyClosed h hqc hqs
     hh.2.2
-  have hover : toNormalizationInQcqsOver h hqc hqs ≫ Φ = overHomToId B S hS h :=
+  have hover : Stacks.AlgebraicGeometry.Space.toNormalizationInQcqsOver h hqc hqs ≫ Φ = Stacks.AlgebraicGeometry.Space.overHomToId B S hS h :=
     Over.OverMorphism.ext hfac
-  have : IsIso (pushforwardAlgebraMap B S hS (overHomToId B S hS h)) := by
-    rw [← hover, pushforwardAlgebraMap_comp]
+  have : IsIso (Stacks.AlgebraicGeometry.Space.pushforwardAlgebraMap B S hS (Stacks.AlgebraicGeometry.Space.overHomToId B S hS h)) := by
+    rw [← hover, Stacks.AlgebraicGeometry.Space.pushforwardAlgebraMap_comp]
     infer_instance
-  exact isIso_fSharp_of_isIso_pushforwardAlgebraMap_overHomToId h
+  exact Stacks.AlgebraicGeometry.Space.isIso_fSharp_of_isIso_pushforwardAlgebraMap_overHomToId h
 
 end AlgebraicGeometry.Space
 

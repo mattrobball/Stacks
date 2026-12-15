@@ -72,7 +72,7 @@ namespace SheafOfModules
 `SheafOfModules.free I` is the coproduct of `I` copies of `SheafOfModules.unit`, so an
 isomorphism `G.obj (unit R₁) ≅ unit R₂` together with preservation of `I`-indexed coproducts
 gives `G.obj (free I) ≅ free I`. -/
-def freeIsoOfUnitIso {C₁ : Type*} [Category* C₁] {J₁ : GrothendieckTopology C₁}
+def _root_.Stacks.SheafOfModules.freeIsoOfUnitIso {C₁ : Type*} [Category* C₁] {J₁ : GrothendieckTopology C₁}
     {C₂ : Type*} [Category* C₂] {J₂ : GrothendieckTopology C₂}
     {R₁ : Sheaf J₁ RingCat.{u}} {R₂ : Sheaf J₂ RingCat.{u}}
     [HasWeakSheafify J₁ AddCommGrpCat.{u}] [J₁.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -93,10 +93,10 @@ namespace AlgebraicGeometry.Scheme.Modules
 /-- **Restriction along an open immersion preserves free sheaves of modules.** Restriction is a
 left adjoint, hence preserves coproducts, and it carries the structure sheaf to the structure
 sheaf by `AlgebraicGeometry.Scheme.Modules.restrictUnitIso`. -/
-def restrictFunctorObjFree {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] (I : Type u) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.restrictFunctorObjFree {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] (I : Type u) :
     (Scheme.Modules.restrictFunctor f).obj (SheafOfModules.free I) ≅
       SheafOfModules.free (R := X.ringCatSheaf) I :=
-  SheafOfModules.freeIsoOfUnitIso (Scheme.Modules.restrictFunctor f)
+  Stacks.SheafOfModules.freeIsoOfUnitIso (Scheme.Modules.restrictFunctor f)
     (Scheme.Modules.restrictUnitIso f) I
     (inferInstanceAs (PreservesColimitsOfShape (Discrete I) (Scheme.Modules.restrictFunctor f)))
 
@@ -104,22 +104,22 @@ def restrictFunctorObjFree {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] 
 smaller open factors through the larger one, so restriction to the smaller open is restriction
 along that factorisation, and restriction preserves free sheaves by
 `AlgebraicGeometry.Scheme.Modules.restrictFunctorObjFree`. -/
-def restrictFreeOfLE {X : Scheme.{u}} {U V : X.Opens} (hle : U ≤ V) (F : X.Modules)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.restrictFreeOfLE {X : Scheme.{u}} {U V : X.Opens} (hle : U ≤ V) (F : X.Modules)
     (I : Type u) (e : F.restrict V.ι ≅ SheafOfModules.free I) :
     F.restrict U.ι ≅ SheafOfModules.free (R := (U : Scheme.{u}).ringCatSheaf) I :=
   (Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι hle).symm).app F ≪≫
     (Scheme.Modules.restrictFunctorComp (X.homOfLE hle) V.ι).app F ≪≫
     (Scheme.Modules.restrictFunctor (X.homOfLE hle)).mapIso e ≪≫
-    Scheme.Modules.restrictFunctorObjFree (X.homOfLE hle) I
+    Stacks.AlgebraicGeometry.Scheme.Modules.restrictFunctorObjFree (X.homOfLE hle) I
 
 /-- **Modules over the slice sheaf of rings are modules on the open subscheme, compatibly with
 free sheaves.** The equivalence `AlgebraicGeometry.Scheme.Modules.overEquiv` preserves
 coproducts and carries the structure sheaf to the structure sheaf by
 `TopologicalSpace.Opens.sheafOfModulesEquivOverUnit`, which is the identity. -/
-def overEquivFunctorObjFree {X : Scheme.{u}} (U : X.Opens) (I : Type u) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.overEquivFunctorObjFree {X : Scheme.{u}} (U : X.Opens) (I : Type u) :
     (Scheme.Modules.overEquiv U).functor.obj (SheafOfModules.free I) ≅
       SheafOfModules.free (R := (U : Scheme.{u}).ringCatSheaf) I :=
-  SheafOfModules.freeIsoOfUnitIso (Scheme.Modules.overEquiv U).functor
+  Stacks.SheafOfModules.freeIsoOfUnitIso (Scheme.Modules.overEquiv U).functor
     (Opens.sheafOfModulesEquivOverUnit U X.ringCatSheaf) I
     (inferInstanceAs
       (PreservesColimitsOfShape (Discrete I) (Scheme.Modules.overEquiv U).functor))
@@ -131,9 +131,9 @@ slice sheaf of rings as free on a finite index set, and
 `AlgebraicGeometry.Scheme.Modules.overFunctorEquiv` together with
 `AlgebraicGeometry.Scheme.Modules.overEquivFunctorObjFree` transports that to the restriction of
 the module to the open subscheme `V`. -/
-theorem isFiniteLocallyFree_of_isFiniteLocallyFree {X : Scheme.{u}} (F : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_of_isFiniteLocallyFree {X : Scheme.{u}} (F : X.Modules)
     [h : Stacks.FiniteLocallyFree.IsFiniteLocallyFree (R := X.ringCatSheaf) F] :
-    Scheme.Modules.IsFiniteLocallyFree F := by
+    Stacks.AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F := by
   obtain ⟨q, hfree, hfin⟩ := h.exists_isFiniteLocallyFreeData
   intro x
   have hcov : iSup q.X = ⊤ := (Opens.coversTop_iff _ q.X).mp q.coversTop
@@ -142,7 +142,7 @@ theorem isFiniteLocallyFree_of_isFiniteLocallyFree {X : Scheme.{u}} (F : X.Modul
   have : IsIso (q.generators i).π := hfree.isIso i
   exact ((Scheme.Modules.overFunctorEquiv (q.X i)).app F).symm ≪≫
     (Scheme.Modules.overEquiv (q.X i)).functor.mapIso (asIso (q.generators i).π).symm ≪≫
-    overEquivFunctorObjFree (q.X i) _
+    Stacks.AlgebraicGeometry.Scheme.Modules.overEquivFunctorObjFree (q.X i) _
 
 end AlgebraicGeometry.Scheme.Modules
 

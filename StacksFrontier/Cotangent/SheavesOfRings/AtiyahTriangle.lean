@@ -124,6 +124,7 @@ site", transcribed.
   whose axiom (3) is what `PreservesCoveringPullbacks` transcribes.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -133,8 +134,8 @@ attribute [local instance] Stacks.SimplicialModules.derivedBaseChangeToProjectio
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.SheafOfModules (PrincipalPartsSequence principalPartsSequenceOfSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (PrincipalPartsSequence principalPartsSequenceOfSite
   moduleSheaves)
 open Stacks.SimplicialModules (projectionTopology simplicialCommRingSheaf
   simplicialCommRingSheafMap projectionCommRing projectionRingSheaf augmentationCommRingMap
@@ -143,6 +144,7 @@ open Stacks.SimplicialModules (projectionTopology simplicialCommRingSheaf
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -332,3 +334,4 @@ theorem resolutionAtiyahTriangle_obj₃ (F : SheafOfModules.{u} (targetRing J (B
 end CategoryTheory.Sheaf
 
 end
+end Stacks

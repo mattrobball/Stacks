@@ -20,12 +20,14 @@ Let `R → A`, `R → R'`, `A → A'`, `R' → A'` be a square of rings in which
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open scoped TensorProduct ChangeOfRings
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard Algebra.TensorProduct.rightAlgebra
 
@@ -120,7 +122,7 @@ theorem isIso_ringBaseChangeCohomologyMap_of_flat [Module.Flat R R'] (S : Submon
     IsIso (ringBaseChangeCohomologyMap (R := R) (R' := R') (DerivedCategory.Q.obj N)
       (DerivedCategory.Q.obj Z) (alphaH A A' N ≫ DerivedCategory.Q.map α) n) := by
   let F := (CochainComplex.singleFunctor (ModuleCat.{u} R') 0).obj (ModuleCat.of R' R')
-  have hF : F.KFlat := CochainComplex.DerivedTensor.kFlat_single_of_flat _
+  have hF : (Stacks.CochainComplex.KFlat F) := CochainComplex.DerivedTensor.kFlat_single_of_flat _
   rw [isIso_ringBaseChangeCohomologyMap_iff_isLocalizedModule (R₀ := R') (𝟙 F) hF n S hloc
     (fun x ↦ ⟨x, rfl⟩), isLocalizedModule_homologyFunctor_map_Q_iff]
   refine CochainComplex.isLocalizedModule_homologyMap _ _ (fun i ↦ ?_) n
@@ -136,3 +138,4 @@ theorem isIso_ringBaseChangeCohomologyMap_of_flat [Module.Flat R R'] (S : Submon
     (isLocalizedModule_modelTermMap_self (N.X i) S hloc)
 
 end RingTheory.TorIndependence
+end Stacks

@@ -85,17 +85,20 @@ on each. The three-component chain cannot occur at all.
 * [Stacks Project, Tag 04KY](https://stacks.math.columbia.edu/tag/04KY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X Y : Scheme.{u}} (φ : X ⟶ Y) [IsIso φ]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y) [IsIso φ]
 
 /-- Taking inverse images along an isomorphism and along its inverse are mutually inverse
 operations on closed subschemes. -/
@@ -107,55 +110,55 @@ inverse the inverse image along the inverse isomorphism. -/
 theorem le_comap_iff_comap_inv_le {I : Y.IdealSheafData} {J : X.IdealSheafData} :
     J ≤ I.comap φ ↔ J.comap (inv φ) ≤ I := by
   refine ⟨fun h => ?_, fun h => ?_⟩
-  · simpa only [comap_comap_inv] using comap_mono (inv φ) h
-  · simpa only [← comap_comp, IsIso.hom_inv_id, comap_id] using comap_mono φ h
+  · simpa only [comap_comap_inv] using AlgebraicGeometry.Scheme.IdealSheafData.comap_mono (inv φ) h
+  · simpa only [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, IsIso.hom_inv_id, AlgebraicGeometry.Scheme.IdealSheafData.comap_id] using AlgebraicGeometry.Scheme.IdealSheafData.comap_mono φ h
 
 /-- **The inverse image along an isomorphism of a reduced closed subscheme is the reduced closed
 subscheme on the inverse image of its support.** Both sides are characterized by the Galois
 connection between supports and vanishing ideals, which inverse image along an isomorphism
 respects because it is an order isomorphism compatible with taking supports. -/
 theorem comap_vanishingIdeal (Z : Closeds Y) :
-    (vanishingIdeal Z).comap φ = vanishingIdeal (Z.preimage φ.continuous) := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).comap φ = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Z.preimage φ.continuous) := by
   apply le_antisymm
-  · rw [← le_support_iff_le_vanishingIdeal, support_comap]
-    exact fun x hx => (le_support_iff_le_vanishingIdeal.mpr (le_refl (vanishingIdeal Z))) hx
-  · rw [le_comap_iff_comap_inv_le, ← le_support_iff_le_vanishingIdeal, support_comap]
+  · rw [← AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
+    exact fun x hx => (AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.mpr (le_refl (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z))) hx
+  · rw [le_comap_iff_comap_inv_le, ← AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     intro x hx
-    refine (le_support_iff_le_vanishingIdeal.mpr
-      (le_refl (vanishingIdeal (Z.preimage φ.continuous)))) ?_
+    refine (AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.mpr
+      (le_refl (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Z.preimage φ.continuous)))) ?_
     change φ.base ((inv φ).base x) ∈ Z
     rwa [base_inv_base]
 
 end Scheme.IdealSheafData
 
 /-- The global functions on the two sides of an isomorphism of schemes are isomorphic. -/
-private noncomputable def appTopIso {A B : Scheme.{u}} (e : A ≅ B) : Γ(B, ⊤) ≅ Γ(A, ⊤) :=
-  Scheme.Γ.mapIso e.op
+private noncomputable def appTopIso {A B : AlgebraicGeometry.Scheme.{u}} (e : A ≅ B) : Γ(B, ⊤) ≅ Γ(A, ⊤) :=
+  AlgebraicGeometry.Scheme.Γ.mapIso e.op
 
 /-- The base change of an isomorphism along any morphism is an isomorphism. -/
-theorem isIso_pullback_snd_of_isIso {X Y Z : Scheme.{u}} (φ : X ⟶ Y) [IsIso φ]
+theorem isIso_pullback_snd_of_isIso {X Y Z : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y) [IsIso φ]
     (i : Z ⟶ Y) : IsIso (pullback.snd φ i) :=
-  MorphismProperty.of_isPullback (P := MorphismProperty.isomorphisms Scheme.{u})
+  MorphismProperty.of_isPullback (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u})
     (IsPullback.of_hasPullback φ i) (MorphismProperty.isomorphisms.infer_property φ)
 
 /-- **The inverse image of a closed subscheme along an isomorphism of the ambient scheme is
 isomorphic to it.** -/
-noncomputable def comapSubschemeIso {X Y : Scheme.{u}} (φ : X ⟶ Y) [IsIso φ]
+noncomputable def comapSubschemeIso {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y) [IsIso φ]
     (I : Y.IdealSheafData) : (I.comap φ).subscheme ≅ I.subscheme :=
   letI := isIso_pullback_snd_of_isIso φ I.subschemeι
   I.comapIso φ ≪≫ asIso (pullback.snd φ I.subschemeι)
 
 /-- The identification of a closed subscheme with its inverse image along an isomorphism is
 compatible with the two closed immersions. -/
-theorem comapSubschemeIso_hom_subschemeι {X Y : Scheme.{u}} (φ : X ⟶ Y) [IsIso φ]
+theorem comapSubschemeIso_hom_subschemeι {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y) [IsIso φ]
     (I : Y.IdealSheafData) :
     (comapSubschemeIso φ I).hom ≫ I.subschemeι = (I.comap φ).subschemeι ≫ φ := by
   let := isIso_pullback_snd_of_isIso φ I.subschemeι
   dsimp [comapSubschemeIso]
   rw [Category.assoc, ← pullback.condition, ← Category.assoc,
-    Scheme.IdealSheafData.comapIso_hom_fst]
+    AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst]
 
-private theorem comapSubschemeIso_inv_subschemeι {X Y : Scheme.{u}} (φ : X ⟶ Y) [IsIso φ]
+private theorem comapSubschemeIso_inv_subschemeι {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y) [IsIso φ]
     (I : Y.IdealSheafData) :
     (comapSubschemeIso φ I).inv ≫ (I.comap φ).subschemeι = I.subschemeι ≫ inv φ := by
   rw [← cancel_mono φ, Category.assoc, Category.assoc,
@@ -164,12 +167,12 @@ private theorem comapSubschemeIso_inv_subschemeι {X Y : Scheme.{u}} (φ : X ⟶
 
 /-- The relative degree of one closed subscheme in another depends on the two closed subschemes
 only through their values. -/
-private theorem finrank_globalSections_congr {Y : Scheme.{u}} {I I' J J' : Y.IdealSheafData}
+private theorem finrank_globalSections_congr {Y : AlgebraicGeometry.Scheme.{u}} {I I' J J' : Y.IdealSheafData}
     (h : I ≤ J) (h' : I' ≤ J') (e : I = I') (e' : J = J') :
     letI : Algebra Γ(I.subscheme, ⊤) Γ(J.subscheme, ⊤) :=
-      (Scheme.IdealSheafData.inclusion h).appTop.hom.toAlgebra
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).appTop.hom.toAlgebra
     letI : Algebra Γ(I'.subscheme, ⊤) Γ(J'.subscheme, ⊤) :=
-      (Scheme.IdealSheafData.inclusion h').appTop.hom.toAlgebra
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h').appTop.hom.toAlgebra
     Module.finrank Γ(I.subscheme, ⊤) Γ(J.subscheme, ⊤)
       = Module.finrank Γ(I'.subscheme, ⊤) Γ(J'.subscheme, ⊤) := by
   subst e e'
@@ -184,29 +187,29 @@ The isomorphism is not assumed to lie over anything, so the comparison of global
 only an isomorphism of rings; `Module.finrank` is insensitive to that, which is what makes the
 statement useful for the self-maps of a base change attached to automorphisms of the extension
 field. -/
-theorem finrank_globalSections_comap_of_isIso {X Y : Scheme.{u}} (φ : X ⟶ Y) [IsIso φ]
+theorem finrank_globalSections_comap_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y) [IsIso φ]
     {I J : Y.IdealSheafData} (h : I ≤ J) (h' : I.comap φ ≤ J.comap φ) :
     letI : Algebra Γ(I.subscheme, ⊤) Γ(J.subscheme, ⊤) :=
-      (Scheme.IdealSheafData.inclusion h).appTop.hom.toAlgebra
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).appTop.hom.toAlgebra
     letI : Algebra Γ((I.comap φ).subscheme, ⊤) Γ((J.comap φ).subscheme, ⊤) :=
-      (Scheme.IdealSheafData.inclusion h').appTop.hom.toAlgebra
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h').appTop.hom.toAlgebra
     Module.finrank Γ((I.comap φ).subscheme, ⊤) Γ((J.comap φ).subscheme, ⊤)
       = Module.finrank Γ(I.subscheme, ⊤) Γ(J.subscheme, ⊤) := by
   let : Algebra Γ(I.subscheme, ⊤) Γ(J.subscheme, ⊤) :=
-    (Scheme.IdealSheafData.inclusion h).appTop.hom.toAlgebra
+    (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).appTop.hom.toAlgebra
   let : Algebra Γ((I.comap φ).subscheme, ⊤) Γ((J.comap φ).subscheme, ⊤) :=
-    (Scheme.IdealSheafData.inclusion h').appTop.hom.toAlgebra
-  have hsq : Scheme.IdealSheafData.inclusion h ≫ (comapSubschemeIso φ I).inv =
-      (comapSubschemeIso φ J).inv ≫ Scheme.IdealSheafData.inclusion h' := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h').appTop.hom.toAlgebra
+  have hsq : AlgebraicGeometry.Scheme.IdealSheafData.inclusion h ≫ (comapSubschemeIso φ I).inv =
+      (comapSubschemeIso φ J).inv ≫ AlgebraicGeometry.Scheme.IdealSheafData.inclusion h' := by
     rw [← cancel_mono (I.comap φ).subschemeι, Category.assoc, Category.assoc,
-      comapSubschemeIso_inv_subschemeι, Scheme.IdealSheafData.inclusion_subschemeι,
-      ← Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι,
+      comapSubschemeIso_inv_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι,
+      ← Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι,
       comapSubschemeIso_inv_subschemeι]
   refine Algebra.finrank_eq_of_equiv_equiv
     (appTopIso (comapSubschemeIso φ I)).symm.commRingCatIsoToRingEquiv
     (appTopIso (comapSubschemeIso φ J)).symm.commRingCatIsoToRingEquiv ?_
   have happ := congrArg (fun t : J.subscheme ⟶ (I.comap φ).subscheme => t.appTop) hsq
-  rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop] at happ
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop] at happ
   ext x
   exact congrArg (fun t : Γ((I.comap φ).subscheme, ⊤) ⟶ Γ(J.subscheme, ⊤) => t.hom x) happ
 
@@ -215,17 +218,17 @@ of the ambient scheme.** This is `AlgebraicGeometry.finrank_globalSections_comap
 pair `C ≤ C ∩ X'`, which is not a pair of fixed closed subschemes: the larger one is built from
 the smaller, and that construction commutes with inverse image along an isomorphism by
 `AlgebraicGeometry.intersectionWithComplementaryCurveIdeal_comap`. -/
-theorem finrank_intersectionWithComplementaryCurve_comap_of_isIso {X Y : Scheme.{u}}
+theorem finrank_intersectionWithComplementaryCurve_comap_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}}
     (φ : X ⟶ Y) [IsIso φ] (I : Y.IdealSheafData)
-    [QuasiCompact (Scheme.Opens.ι I.support.compl)] :
+    [AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Opens.ι I.support.compl)] :
     letI : Algebra Γ((I.comap φ).subscheme, ⊤)
         Γ((intersectionWithComplementaryCurveIdeal (I.comap φ)).subscheme, ⊤) :=
-      (Scheme.IdealSheafData.inclusion
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion
         (le_sup_left : I.comap φ ≤
           intersectionWithComplementaryCurveIdeal (I.comap φ))).appTop.hom.toAlgebra
     letI : Algebra Γ(I.subscheme, ⊤)
         Γ((intersectionWithComplementaryCurveIdeal I).subscheme, ⊤) :=
-      (Scheme.IdealSheafData.inclusion
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion
         (le_sup_left : I ≤ intersectionWithComplementaryCurveIdeal I)).appTop.hom.toAlgebra
     Module.finrank Γ((I.comap φ).subscheme, ⊤)
         Γ((intersectionWithComplementaryCurveIdeal (I.comap φ)).subscheme, ⊤)
@@ -233,7 +236,7 @@ theorem finrank_intersectionWithComplementaryCurve_comap_of_isIso {X Y : Scheme.
         Γ((intersectionWithComplementaryCurveIdeal I).subscheme, ⊤) := by
   exact (finrank_globalSections_congr
     (le_sup_left : I.comap φ ≤ intersectionWithComplementaryCurveIdeal (I.comap φ))
-    (Scheme.IdealSheafData.comap_mono φ
+    (AlgebraicGeometry.Scheme.IdealSheafData.comap_mono φ
       (le_sup_left : I ≤ intersectionWithComplementaryCurveIdeal I))
     rfl (intersectionWithComplementaryCurveIdeal_comap I φ)).trans
     (finrank_globalSections_comap_of_isIso φ
@@ -241,10 +244,10 @@ theorem finrank_intersectionWithComplementaryCurve_comap_of_isIso {X Y : Scheme.
 
 /-- An automorphism of a scheme carries the reduced structure on a closed set to the reduced
 structure on its image. -/
-theorem vanishingIdeal_comap_of_image_eq {Y : Scheme.{u}} (φ : Y ⟶ Y) [IsIso φ]
+theorem vanishingIdeal_comap_of_image_eq {Y : AlgebraicGeometry.Scheme.{u}} (φ : Y ⟶ Y) [IsIso φ]
     (S T : Closeds Y) (h : φ.base '' (S : Set Y) = (T : Set Y)) :
-    Scheme.IdealSheafData.vanishingIdeal S =
-      (Scheme.IdealSheafData.vanishingIdeal T).comap φ := by
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal S =
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).comap φ := by
   rw [Scheme.IdealSheafData.comap_vanishingIdeal]
   congr 1
   ext1
@@ -256,7 +259,7 @@ theorem vanishingIdeal_comap_of_image_eq {Y : Scheme.{u}} (φ : Y ⟶ Y) [IsIso 
 
 /-- An automorphism of a scheme carries the reduced structure on one irreducible component to the
 reduced structure on its image. -/
-theorem componentIdealSheafData_comap {Y : Scheme.{u}} (φ : Y ⟶ Y) [IsIso φ]
+theorem componentIdealSheafData_comap {Y : AlgebraicGeometry.Scheme.{u}} (φ : Y ⟶ Y) [IsIso φ]
     (Z W : irreducibleComponents Y) (h : φ.base '' Z.val = W.val) :
     Stacks.AffineNoProperComponent.componentIdealSheafData Z =
       (Stacks.AffineNoProperComponent.componentIdealSheafData W).comap φ :=
@@ -271,24 +274,24 @@ Stated for the reduced structure on a closed set rather than for an irreducible 
 because the descent in Tag 0E65 needs it at the connected components of a union of components,
 not only at a single one. -/
 theorem finrank_intersectionWithComplementaryCurve_vanishingIdeal_eq_of_image_eq
-    {Y : Scheme.{u}} [IsNoetherian Y] (φ : Y ⟶ Y) [IsIso φ] (S T : Closeds Y)
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (φ : Y ⟶ Y) [IsIso φ] (S T : Closeds Y)
     (h : φ.base '' (S : Set Y) = (T : Set Y)) :
-    letI IS := Scheme.IdealSheafData.vanishingIdeal S
-    letI IT := Scheme.IdealSheafData.vanishingIdeal T
+    letI IS := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal S
+    letI IT := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T
     letI : Algebra Γ(IS.subscheme, ⊤)
         Γ((intersectionWithComplementaryCurveIdeal IS).subscheme, ⊤) :=
-      (Scheme.IdealSheafData.inclusion
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion
         (le_sup_left : IS ≤ intersectionWithComplementaryCurveIdeal IS)).appTop.hom.toAlgebra
     letI : Algebra Γ(IT.subscheme, ⊤)
         Γ((intersectionWithComplementaryCurveIdeal IT).subscheme, ⊤) :=
-      (Scheme.IdealSheafData.inclusion
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion
         (le_sup_left : IT ≤ intersectionWithComplementaryCurveIdeal IT)).appTop.hom.toAlgebra
     Module.finrank Γ(IS.subscheme, ⊤)
         Γ((intersectionWithComplementaryCurveIdeal IS).subscheme, ⊤)
       = Module.finrank Γ(IT.subscheme, ⊤)
         Γ((intersectionWithComplementaryCurveIdeal IT).subscheme, ⊤) := by
-  set IS := Scheme.IdealSheafData.vanishingIdeal S
-  set IT := Scheme.IdealSheafData.vanishingIdeal T
+  set IS := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal S
+  set IT := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T
   have hcomap : IS = IT.comap φ := vanishingIdeal_comap_of_image_eq φ S T h
   exact (finrank_globalSections_congr
     (le_sup_left : IS ≤ intersectionWithComplementaryCurveIdeal IS)
@@ -301,17 +304,17 @@ scheme have the same complementary degree.** The degree is that of the intersect
 component with the scheme-theoretic closure of its complement, over the global functions of the
 component: clause (4) of `AlgebraicGeometry.IsRationalBridge`. -/
 theorem finrank_intersectionWithComplementaryCurve_component_eq_of_image_eq
-    {Y : Scheme.{u}} [IsNoetherian Y] (φ : Y ⟶ Y) [IsIso φ]
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (φ : Y ⟶ Y) [IsIso φ]
     (Z W : irreducibleComponents Y) (h : φ.base '' Z.val = W.val) :
     letI IZ := Stacks.AffineNoProperComponent.componentIdealSheafData Z
     letI IW := Stacks.AffineNoProperComponent.componentIdealSheafData W
     letI : Algebra Γ(IZ.subscheme, ⊤)
         Γ((intersectionWithComplementaryCurveIdeal IZ).subscheme, ⊤) :=
-      (Scheme.IdealSheafData.inclusion
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion
         (le_sup_left : IZ ≤ intersectionWithComplementaryCurveIdeal IZ)).appTop.hom.toAlgebra
     letI : Algebra Γ(IW.subscheme, ⊤)
         Γ((intersectionWithComplementaryCurveIdeal IW).subscheme, ⊤) :=
-      (Scheme.IdealSheafData.inclusion
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion
         (le_sup_left : IW ≤ intersectionWithComplementaryCurveIdeal IW)).appTop.hom.toAlgebra
     Module.finrank Γ(IZ.subscheme, ⊤)
         Γ((intersectionWithComplementaryCurveIdeal IZ).subscheme, ⊤)
@@ -334,22 +337,22 @@ components of `X_K` have one and the same complementary degree. That is the symm
 0E65 needs and the counting over the base cannot give; see the module documentation. -/
 theorem finrank_intersectionWithComplementaryCurve_eq_of_galoisBaseChangeMap
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [IsNoetherian (pullback (C := Scheme.{u}) f
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))))]
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsNoetherian (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))]
     (σ : K ≃ₐ[k] K)
-    (Z W : irreducibleComponents (pullback (C := Scheme.{u}) f
-      (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+    (Z W : irreducibleComponents (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
     (h : (galoisBaseChangeMap k K X f σ).base '' Z.val = W.val) :
     letI IZ := Stacks.AffineNoProperComponent.componentIdealSheafData Z
     letI IW := Stacks.AffineNoProperComponent.componentIdealSheafData W
     letI : Algebra Γ(IZ.subscheme, ⊤)
         Γ((intersectionWithComplementaryCurveIdeal IZ).subscheme, ⊤) :=
-      (Scheme.IdealSheafData.inclusion
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion
         (le_sup_left : IZ ≤ intersectionWithComplementaryCurveIdeal IZ)).appTop.hom.toAlgebra
     letI : Algebra Γ(IW.subscheme, ⊤)
         Γ((intersectionWithComplementaryCurveIdeal IW).subscheme, ⊤) :=
-      (Scheme.IdealSheafData.inclusion
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion
         (le_sup_left : IW ≤ intersectionWithComplementaryCurveIdeal IW)).appTop.hom.toAlgebra
     Module.finrank Γ(IZ.subscheme, ⊤)
         Γ((intersectionWithComplementaryCurveIdeal IZ).subscheme, ⊤)
@@ -370,9 +373,9 @@ this at a separably closed `Ω ⊇ L`, whose separable closure over `k` is norma
 transports the degrees back along the base change `Ω/L`, which does not change them. -/
 theorem finrank_intersectionWithComplementaryCurve_eq_of_baseChangeMap_eq
     (k K : Type u) [Field k] [Field K] [Algebra k K] [Normal k K]
-    (X : Over (Spec (.of k)))
-    [IsNoetherian (pullback (C := Scheme.{u}) X.hom
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))))]
+    (X : Over (AlgebraicGeometry.Spec (.of k)))
+    [AlgebraicGeometry.IsNoetherian (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) X.hom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))]
     (Z W : (galoisActionOnGeometricIrreducibleComponents k K X).V)
     (h : irreducibleComponentsBaseChangeMap k K X Z =
       irreducibleComponentsBaseChangeMap k K X W) :
@@ -380,11 +383,11 @@ theorem finrank_intersectionWithComplementaryCurve_eq_of_baseChangeMap_eq
     letI IW := Stacks.AffineNoProperComponent.componentIdealSheafData W
     letI : Algebra Γ(IZ.subscheme, ⊤)
         Γ((intersectionWithComplementaryCurveIdeal IZ).subscheme, ⊤) :=
-      (Scheme.IdealSheafData.inclusion
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion
         (le_sup_left : IZ ≤ intersectionWithComplementaryCurveIdeal IZ)).appTop.hom.toAlgebra
     letI : Algebra Γ(IW.subscheme, ⊤)
         Γ((intersectionWithComplementaryCurveIdeal IW).subscheme, ⊤) :=
-      (Scheme.IdealSheafData.inclusion
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion
         (le_sup_left : IW ≤ intersectionWithComplementaryCurveIdeal IW)).appTop.hom.toAlgebra
     Module.finrank Γ(IZ.subscheme, ⊤)
         Γ((intersectionWithComplementaryCurveIdeal IZ).subscheme, ⊤)
@@ -400,3 +403,4 @@ theorem finrank_intersectionWithComplementaryCurve_eq_of_baseChangeMap_eq
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -55,18 +55,20 @@ the fibre `T ×_X P` over a single surjective étale scheme point of `X` agree.
 * [Stacks Project, Tag 07ZG](https://stacks.math.columbia.edu/tag/07ZG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Filter
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 open Stacks.AlgebraicGeometry.RelativeProjMapDomain
 open Stacks.AlgebraicGeometry.Tag07ZGMorphism
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X P Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {πP : P ⟶ X} {πQ : Q ⟶ X}
 
 namespace RelativeProjPoints
@@ -192,8 +194,8 @@ theorem relativeMapDomain_eq_top : (hψ.hom T f).relativeMapDomain = ⊤ := by
     (hψ.hom T f).relativeMapDomain = ⊤ at h
   rw [RelativeProjPoints.sectionOfPoint_fibreToSpace] at h
   have hinv := congrArg (fun D => (dQ.fibreIso T f).inv ⁻¹ᵁ D) h
-  simp only [Scheme.Hom.preimage_top] at hinv
-  rwa [← Scheme.Hom.comp_preimage, Iso.inv_hom_id, Scheme.Hom.id_preimage] at hinv
+  simp only [AlgebraicGeometry.Scheme.Hom.preimage_top] at hinv
+  rwa [← AlgebraicGeometry.Scheme.Hom.comp_preimage, Iso.inv_hom_id, AlgebraicGeometry.Scheme.Hom.id_preimage] at hinv
 
 /-- **On schemes, the fibre of `r_ψ` over `f : T ⟶ X` is the morphism
 `r_{ψ|_T} : Proj_T(ℬ|_T) ⟶ Proj_T(𝒜|_T)` of Stacks 07ZG**, through the identifications
@@ -228,7 +230,7 @@ theorem ι_comp_toScheme_map_totalHomFibreMap :
 include htop in
 /-- The inclusion of the domain of `r_{ψ|_T}` is an isomorphism when `U(ψ) = Q`. -/
 theorem isIso_relativeMapDomain_ι : IsIso (hψ.hom T f).relativeMapDomain.ι := by
-  rw [hψ.relativeMapDomain_eq_top htop T f, ← Scheme.topIso_hom]
+  rw [hψ.relativeMapDomain_eq_top htop T f, ← AlgebraicGeometry.Scheme.topIso_hom]
   infer_instance
 
 /-- **The fibre of `r_ψ` is a closed immersion of schemes** as soon as the scheme-level morphism
@@ -256,7 +258,7 @@ theorem isClosedImmersion_totalHom
       _root_.AlgebraicGeometry.IsClosedImmersion (relativeMapHom (hψ.hom T f))) :
     IsClosedImmersion B S hS (hψ.totalHom htop) := by
   have hRI : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   refine MorphismProperty.relative.of_exists fun a g => ?_
@@ -290,7 +292,7 @@ end RelativeProjHomPoints
 
 /-- The preimage of the range of a morphism along the base of a cartesian square is the range of
 the opposite side. -/
-theorem _root_.CategoryTheory.Subfunctor.preimage_range_of_isPullback {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Subfunctor.preimage_range_of_isPullback {C : Type*} [Category C]
     {A₁ A₂ A₃ A₄ : Cᵒᵖ ⥤ Type u} {fst : A₁ ⟶ A₂} {snd : A₁ ⟶ A₃} {f : A₂ ⟶ A₄} {g : A₃ ⟶ A₄}
     (h : IsPullback fst snd f g) :
     (Subfunctor.range f).preimage g = Subfunctor.range snd := by
@@ -314,10 +316,10 @@ the fibre `W ×_X P`; membership in a subsheaf descends along that covering. -/
 theorem le_of_preimage_fibreToSpace_le (hP : Presheaf.IsSheaf (BigFppfOver.topology B S hS) P)
     {W : BigFppfOver B S hS} (w : yoneda.obj W ⟶ X)
     (hwe : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w)
     (hws : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w)
     (G₁ G₂ : Subfunctor P)
     (hG₂ : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G₂.toFunctor)
@@ -352,10 +354,10 @@ relative Proj from their restrictions to the fibre over an étale chart. -/
 theorem eq_of_preimage_fibreToSpace_eq (hP : Presheaf.IsSheaf (BigFppfOver.topology B S hS) P)
     {W : BigFppfOver B S hS} (w : yoneda.obj W ⟶ X)
     (hwe : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w)
     (hws : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w)
     (G₁ G₂ : Subfunctor P)
     (hG₁ : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G₁.toFunctor)
@@ -370,3 +372,4 @@ end RelativeProjPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

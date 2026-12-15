@@ -57,7 +57,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-! ### Continuity of the inclusion of the small Zariski site -/
 
@@ -66,7 +66,7 @@ for each of the five topologies: an open covering of an open of `S` is a `τ`-co
 public theorem BigSite.coverPreserving_opensToBig (B : BigSite τ S) :
     CoverPreserving (Opens.grothendieckTopology ↥S) B.topology B.opensToBig := by
   obtain ⟨𝒮, hS, rfl⟩ := B.exists_eq_ofAmbient
-  exact coverPreserving_opensBelowToOver τ 𝒮 S hS
+  exact AlgebraicGeometry.coverPreserving_opensBelowToOver τ 𝒮 S hS
 
 /-- **The small Zariski site of `S` is continuous into a chosen big `τ`-site over `S`**, so it
 induces a morphism of sites `(Sch/S)_τ → S_Zar` whose direct image is restriction along the
@@ -90,7 +90,7 @@ public noncomputable def BigSite.zariskiStructureMap (B : BigSite τ S) :
       naturality := fun U V h => by
         dsimp
         exact (((CategoryTheory.forget₂ CommRingCat RingCat.{u}).map_comp _ _).symm.trans
-          ((congrArg _ (Scheme.Opens.topIso_inv_appTop (X := S) (leOfHom h.unop)).symm).trans
+          ((congrArg _ (AlgebraicGeometry.Scheme.Opens.topIso_inv_appTop (X := S) (leOfHom h.unop)).symm).trans
             ((CategoryTheory.forget₂ CommRingCat RingCat.{u}).map_comp _ _))) }
 
 /-- **Restriction `𝓕 ↦ 𝓕|_{S_Zar}` of an `𝒪`-module on a chosen big site over `S` to the small

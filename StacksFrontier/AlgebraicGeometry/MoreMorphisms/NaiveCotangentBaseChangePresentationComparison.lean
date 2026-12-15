@@ -35,9 +35,9 @@ by an unfolding, makes the kernel evaluate the base change map.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace Opposite Stacks.SheafOfModules Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
 open Stacks.NaiveCotangentSixTermSequence (ringedSpaceHom)
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf inverseImageStructureMap)
 open Stacks.NaiveCotangentFlatBaseChange

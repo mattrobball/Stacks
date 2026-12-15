@@ -36,10 +36,11 @@ trivialisations of `N` live.
 * [Stacks Project, Tag 0EXD](https://stacks.math.columbia.edu/tag/0EXD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -49,16 +50,17 @@ namespace AlgebraicGeometry
 image along `b ∣_ W` of the restriction of `N` to `W`.**  Both are the inverse image of `N` along
 the composite side of the commuting square cut out by `W`, the two presentations of that composite
 being identified by `AlgebraicGeometry.morphismRestrict_ι`. -/
-def restrictPullbackPreimageIso {X X' : Scheme.{u}} (b : X' ⟶ X) (W : X.Opens) (N : X.Modules) :
-    Scheme.Modules.restrict ((Scheme.Modules.pullback b).obj N) (b ⁻¹ᵁ W).ι ≅
-      (Scheme.Modules.pullback (b ∣_ W)).obj (Scheme.Modules.restrict N W.ι) :=
-  (Scheme.Modules.restrictFunctorIsoPullback (b ⁻¹ᵁ W).ι).app
-      ((Scheme.Modules.pullback b).obj N) ≪≫
-    pullbackCompIsoOfEq (b ⁻¹ᵁ W).ι b (morphismRestrict_ι b W).symm N ≪≫
+def restrictPullbackPreimageIso {X X' : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) (W : X.Opens) (N : X.Modules) :
+    AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pullback b).obj N) (b ⁻¹ᵁ W).ι ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (b ∣_ W)).obj (AlgebraicGeometry.Scheme.Modules.restrict N W.ι) :=
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (b ⁻¹ᵁ W).ι).app
+      ((AlgebraicGeometry.Scheme.Modules.pullback b).obj N) ≪≫
+    pullbackCompIsoOfEq (b ⁻¹ᵁ W).ι b (AlgebraicGeometry.morphismRestrict_ι b W).symm N ≪≫
     (pullbackCompIsoOfEq (b ∣_ W) W.ι rfl N).symm ≪≫
-    (Scheme.Modules.pullback (b ∣_ W)).mapIso
-      ((Scheme.Modules.restrictFunctorIsoPullback W.ι).app N).symm
+    (AlgebraicGeometry.Scheme.Modules.pullback (b ∣_ W)).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback W.ι).app N).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

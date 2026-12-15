@@ -54,15 +54,17 @@ to finite presentation, which is what Stacks 055B asks of the morphism.
 * [Stacks Project, Tag 0579](https://stacks.math.columbia.edu/tag/0579)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat Topology
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CommRingCat _root_.Topology
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **The fibrewise form of geometric irreducibility for a ring map.** `Spec S ⟶ Spec R` is
 geometrically irreducible exactly when `Spec (S ⊗[R] K)` is irreducible for every field `K`
@@ -74,7 +76,7 @@ quantifier of `AlgebraicGeometry.geometrically` over field-valued points of the 
 an affine chart through `AlgebraicGeometry.pullbackSpecIso`. -/
 public theorem geometricallyIrreducible_iff_forall_irreducibleSpace_tensorProduct
     (R S : Type u) [CommRing R] [CommRing S] [Algebra R S] :
-    GeometricallyIrreducible (Spec.map (ofHom (algebraMap R S))) ↔
+    AlgebraicGeometry.GeometricallyIrreducible (Spec.map (ofHom (algebraMap R S))) ↔
       ∀ (K : Type u) [Field K] [Algebra R K], IrreducibleSpace (PrimeSpectrum (S ⊗[R] K)) := by
   rw [geometricallyIrreducible_iff, geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms]
   refine forall_congr' fun K => ?_
@@ -115,11 +117,11 @@ public theorem isConstructible_geometricallyIrreducibleFibreLocus_of_finiteType
   have hloc : IsLocallyConstructible (geometricallyIrreducibleFibreLocus A C) := by
     have hset : geometricallyIrreducibleFibreLocus A C =
         {y : ↥(Spec (.of A)) |
-          GeometricallyIrreducible
+          AlgebraicGeometry.GeometricallyIrreducible
             ((Spec.map (ofHom (algebraMap A C))).fiberToSpecResidueField y)} :=
       Set.ext fun p => mem_geometricallyIrreducibleFibreLocus_iff_fiberToSpecResidueField A C p
     rw [hset]
-    exact isLocallyConstructible_geometricallyIrreducible_fiber _
+    exact AlgebraicGeometry.isLocallyConstructible_geometricallyIrreducible_fiber _
       ⟨hlfp, inferInstance, inferInstance⟩
   exact hloc.isConstructible_of_subset_of_isCompact (Set.subset_univ _) isCompact_univ
 
@@ -164,3 +166,4 @@ public theorem isConstructible_geometricallyIntegralFibreLocus_of_isConstructibl
 end Algebra
 
 end
+end Stacks

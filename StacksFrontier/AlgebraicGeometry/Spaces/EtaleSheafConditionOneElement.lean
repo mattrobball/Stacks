@@ -45,11 +45,13 @@ whose middle and right terms involve only `F`.
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 universe w w' v u
 
@@ -65,7 +67,7 @@ product `V ×_U V`, then for every sheaf `P`, with values in an arbitrary catego
 
 built from `f` and the two projections is a limit. -/
 @[sga "4 II 6.2" "special case"]
-noncomputable def isLimitForkOfSingletonCovering (P : Cᵒᵖ ⥤ A) (hP : IsSheaf J P)
+noncomputable def isLimitForkOfSingletonCovering (P : Cᵒᵖ ⥤ A) (hP : CategoryTheory.Presheaf.IsSheaf J P)
     {W V U : C} {f : V ⟶ U} {p q : W ⟶ V} (hpb : IsPullback p q f f)
     (hf : Sieve.generate (Presieve.singleton f) ∈ J U)
     (w : P.map f.op ≫ P.map p.op = P.map f.op ≫ P.map q.op) :
@@ -82,10 +84,11 @@ noncomputable def isLimitForkOfSingletonCovering (P : Cᵒᵖ ⥤ A) (hP : IsShe
 end CategoryTheory.Presheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w w' u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### The one-element covering by a scheme chart -/
@@ -130,7 +133,7 @@ theorem exists_isPullback_yoneda_self_of_isEtale (V' : BigFppfOver B S hS)
     ∃ (W' : BigFppfOver B S hS) (p' q' : W' ⟶ V'),
       IsPullback (yoneda.map p') (yoneda.map q') u u ∧ IsEtale B S hS (yoneda.map p') := by
   have huPre : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u :=
     presheaf_etale_of_isEtale B S hS hu
   have hrep : yoneda.relativelyRepresentable u := Y.property.diagonal_representable.of_diag u
@@ -138,7 +141,7 @@ theorem exists_isPullback_yoneda_self_of_isEtale (V' : BigFppfOver B S hS)
     hrep.isPullback' u
   refine ⟨hrep.pullback u, hrep.fst' u, hrep.snd u, hpb, isEtale_of_presheaf_etale B S hS ?_⟩
   exact (MorphismProperty.relative_isStableUnderBaseChange (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))).of_isPullback hpb.flip huPre
 
 /-- Let `U` be an algebraic space étale over `X`, let `V` be an étale scheme chart of `X` and
@@ -211,7 +214,7 @@ noncomputable def isLimitForkOfEtaleChartCovering (P : (SpacesEtale B S hS X)ᵒ
     (w : P.map f.op ≫ ((comparisonFunctor B S hS X).op ⋙ P).map p.op =
       P.map f.op ≫ ((comparisonFunctor B S hS X).op ⋙ P).map q.op) :
     IsLimit (Fork.ofι (P.map f.op) w) :=
-  Presheaf.isLimitForkOfSingletonCovering (SpacesEtale.topology B S hS X) P hP hpb
+  CategoryTheory.Presheaf.isLimitForkOfSingletonCovering (SpacesEtale.topology B S hS X) P hP hpb
     (singleton_generate_mem_topology B S hS X f hf) w
 
 /-- Let `X` be an algebraic space over `S`, let `P` be a sheaf on the spaces-étale site of
@@ -251,3 +254,4 @@ theorem exists_isLimit_fork_of_isSheaf (P : (SpacesEtale B S hS X)ᵒᵖ ⥤ A)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

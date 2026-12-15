@@ -26,11 +26,13 @@ of `Sch_κ`, combining clause (9) with clause (5).
 
 @[expose] public section
 
-open Cardinal
+namespace Stacks
+open _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {κ : Cardinal.{u}}
 
@@ -39,15 +41,15 @@ variable {κ : Cardinal.{u}}
 `R^ℕ`, so `#R^* ≤ #R ^ ℵ₀ ≤ size(Spec R) ^ ℵ₀`. -/
 @[stacks 000R "(9)(a)"]
 theorem Scheme.size_Spec_adicCompletion_lt (hκ : ℵ₀ < κ) (hsl : Cardinal.IsStrongPrelimit κ)
-    {R : Type u} [CommRing R] (I : Ideal R) (hR : (Spec (CommRingCat.of R)).size < κ) :
-    (Spec (CommRingCat.of (AdicCompletion I R))).size < κ := by
+    {R : Type u} [CommRing R] (I : Ideal R) (hR : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of R))) < κ) :
+    (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (AdicCompletion I R)))) < κ := by
   refine Scheme.size_Spec_lt_of_mk_le hκ hsl _ hR ?_
   calc Cardinal.mk (AdicCompletion I R)
       ≤ Cardinal.mk (AdicCompletion.AdicCauchySequence I R) :=
         Cardinal.mk_le_of_surjective (AdicCompletion.mk_surjective I R)
     _ ≤ Cardinal.mk (ℕ → R) := Cardinal.mk_le_of_injective Subtype.val_injective
     _ = Cardinal.mk R ^ ℵ₀ := by simp
-    _ ≤ (Spec (CommRingCat.of R)).size ^ ℵ₀ :=
+    _ ≤ (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of R))) ^ ℵ₀ :=
         power_le_power_right (by rw [Scheme.size_Spec]; exact le_max_right _ _)
 
 /-- For an object `Spec R` of `Sch_κ`, any scheme `X` of finite type over a ring `A` with
@@ -56,11 +58,12 @@ by (5). -/
 @[stacks 000R "(9)(f)"]
 theorem Scheme.size_lt_of_finiteType_of_mk_le_power (hκ : ℵ₀ < κ)
     (hsl : Cardinal.IsStrongPrelimit κ) {R A : Type u} [CommRing R] [CommRing A]
-    (hR : (Spec (CommRingCat.of R)).size < κ) (hA : Cardinal.mk A ≤ Cardinal.mk R ^ ℵ₀)
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A)) [LocallyOfFiniteType f]
-    [QuasiCompact f] : X.size < κ :=
+    (hR : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of R))) < κ) (hA : Cardinal.mk A ≤ Cardinal.mk R ^ ℵ₀)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.QuasiCompact f] : (AlgebraicGeometry.Scheme.size X) < κ :=
   Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f
     (Scheme.size_Spec_lt_of_mk_le hκ hsl _ hR (hA.trans
       (power_le_power_right (by rw [Scheme.size_Spec]; exact le_max_right _ _))))
 
 end AlgebraicGeometry
+end Stacks

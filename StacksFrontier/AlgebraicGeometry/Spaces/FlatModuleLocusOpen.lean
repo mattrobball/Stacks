@@ -49,17 +49,19 @@ single commuting square of charts the flat locus is open by
 * [Stacks Project, Tag 0399](https://stacks.math.columbia.edu/tag/0399)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Finite presentation on charts -/
@@ -84,7 +86,7 @@ theorem isOpen_chartFlatLocus_of_isFinitePresentationOnCharts
   have := locallyOfFinitePresentation_chartDiagram B S hS hf d
   have := hqc d.U
   have := hfp d.U
-  exact _root_.AlgebraicGeometry.isOpen_setOf_flatOverAt
+  exact isOpen_setOf_flatOverAt
     ((BigFppfOver.toScheme B S hS).map d.g) (chartModule B S hS hX F d.U)
 
 /-- Membership of the flat locus, spelled out: a point of the source lies in it when some
@@ -145,7 +147,7 @@ variable {Xs Ys : AlgebraicSpaces B S hS}
 /-- The image point of a geometric point lies in the flat locus exactly when the geometric stalk
 of the module there is flat over the étale local ring of the target. -/
 theorem mem_flatLocus_iff_isFlatOverAtGeometricPoint (f : Xs ⟶ Ys)
-    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (xbar : GeometricPoint B S hS Xs.obj) :
     xbar.image ∈ flatLocus B S hS Xs.property f.hom F ↔
       IsFlatOverAtGeometricPoint B S hS f F xbar := by
@@ -157,7 +159,7 @@ theorem mem_flatLocus_iff_isFlatOverAtGeometricPoint (f : Xs ⟶ Ys)
 /-- The flat locus is the set of points of the source over which every geometric point has flat
 geometric stalk. -/
 theorem flatLocus_eq_setOf_forall_isFlatOverAtGeometricPoint (f : Xs ⟶ Ys)
-    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [F.IsQuasicoherentOnSite] :
+    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [(SheafOfModules.IsQuasicoherentOnSite F)] :
     flatLocus B S hS Xs.property f.hom F =
       {x : points B S hS Xs.obj | ∀ xbar : GeometricPoint B S hS Xs.obj,
         xbar.image = x → IsFlatOverAtGeometricPoint B S hS f F xbar} := by
@@ -174,7 +176,7 @@ geometric stalks of the module are flat over the étale local rings of the targe
 @[stacks 05WV "openness of the flat locus, read through condition (2) of Stacks 05VU; \
 finite presentation of the module is read on the Zariski site of every etale scheme chart"]
 theorem isOpen_setOf_forall_isFlatOverAtGeometricPoint (f : Xs ⟶ Ys)
-    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hfp : IsFinitePresentationOnCharts B S hS Xs.property F) :
     IsOpen {x : points B S hS Xs.obj | ∀ xbar : GeometricPoint B S hS Xs.obj,
@@ -186,3 +188,4 @@ theorem isOpen_setOf_forall_isFlatOverAtGeometricPoint (f : Xs ⟶ Ys)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

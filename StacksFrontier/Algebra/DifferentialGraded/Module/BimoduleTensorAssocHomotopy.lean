@@ -34,9 +34,10 @@ commutes with the translation.
   [Tag 0BZ3](https://stacks.math.columbia.edu/tag/0BZ3) is the composite bimodule.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -286,9 +287,10 @@ instance tensorHomotopyFunctorAssocIso_commShift (N : Bimodule A B) (N' : Bimodu
         (tensorHomotopyFunctorAssocIso N N').hom) ℤ := by
     rw [hw]
     infer_instance
-  exact NatTrans.commShift_of_whiskerLeft_quotientFunctor ℤ
+  exact CategoryTheory.NatTrans.commShift_of_whiskerLeft_quotientFunctor ℤ
     (tensorHomotopyFunctorAssocIso N N').hom
 
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

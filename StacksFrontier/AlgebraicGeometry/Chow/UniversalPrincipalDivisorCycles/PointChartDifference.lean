@@ -88,7 +88,7 @@ namespace Stacks.Chow
 
 /-- An isomorphism of rings induces an injection on ideals. -/
 private theorem ideal_map_cancel_of_isIso {R S : CommRingCat.{u}} (φ : R ⟶ S) [IsIso φ]
-    {I J : Ideal R} (h : I.map φ.hom = J.map φ.hom) : I = J := by
+    {I J : _root_.Ideal R} (h : I.map φ.hom = J.map φ.hom) : I = J := by
   have hbij : Function.Bijective φ.hom := ConcreteCategory.bijective_of_isIso _
   have hker : RingHom.ker φ.hom = ⊥ := (RingHom.injective_iff_ker_eq_bot φ.hom).mp hbij.1
   have := congrArg (Ideal.comap φ.hom) h
@@ -117,7 +117,7 @@ theorem idealStalk_eq_span_germ_of_comap_ideal_eq {X Y : Scheme.{u}} (h : X ⟶ 
         {X.presheaf.map (homOfLE le_top).op
           (h.appLE (h ''ᵁ ⊤) ⊤ (h.preimage_image_eq ⊤).ge s)})
     (z : Y) (hz : z ∈ h ''ᵁ ⊤) :
-    IdealSheafData.stalk I z = Ideal.span {(Y.presheaf.germ (h ''ᵁ ⊤) z hz) s} := by
+    AlgebraicGeometry.IdealSheafData.stalk I z = Ideal.span {(Y.presheaf.germ (h ''ᵁ ⊤) z hz) s} := by
   have hzr : z ∈ Set.range h.base := by
     simpa [Scheme.Hom.image_top_eq_opensRange] using hz
   obtain ⟨y, rfl⟩ := hzr
@@ -140,7 +140,7 @@ theorem idealStalk_comap_eq_span_germ_of_comap_ideal_eq {X Y A : Scheme.{u}} (h 
         {X.presheaf.map (homOfLE le_top).op
           (h.appLE (h ''ᵁ ⊤) ⊤ (h.preimage_image_eq ⊤).ge s)})
     (q : A ⟶ Y) (ξ : A) (hξ : ξ ∈ q ⁻¹ᵁ (h ''ᵁ ⊤)) :
-    IdealSheafData.stalk (I.comap q) ξ =
+    AlgebraicGeometry.IdealSheafData.stalk (I.comap q) ξ =
       Ideal.span
         {(A.presheaf.germ (q ⁻¹ᵁ (h ''ᵁ ⊤)) ξ hξ)
           (q.appLE (h ''ᵁ ⊤) (q ⁻¹ᵁ (h ''ᵁ ⊤)) le_rfl s)} := by
@@ -153,11 +153,11 @@ theorem idealStalk_comap_eq_span_germ_of_comap_ideal_eq {X Y A : Scheme.{u}} (h 
 sections vanishing at the point, so their germs are non-units and the stalk is contained in the
 maximal ideal. -/
 theorem idealStalk_ne_top_of_mem_support {Y : Scheme.{u}} (I : Y.IdealSheafData) {ξ : Y}
-    (hξ : ξ ∈ (I.support : Set Y)) : IdealSheafData.stalk I ξ ≠ ⊤ := by
+    (hξ : ξ ∈ (I.support : Set Y)) : AlgebraicGeometry.IdealSheafData.stalk I ξ ≠ ⊤ := by
   obtain ⟨V, hξV⟩ := Stacks.Divisors.exists_affineOpens_mem ξ
   have hzl := (Scheme.IdealSheafData.mem_support_iff_of_mem hξV).mp hξ
   rw [Scheme.mem_zeroLocus_iff] at hzl
-  have hle : IdealSheafData.stalk I ξ ≤ IsLocalRing.maximalIdeal (Y.presheaf.stalk ξ) := by
+  have hle : AlgebraicGeometry.IdealSheafData.stalk I ξ ≤ IsLocalRing.maximalIdeal (Y.presheaf.stalk ξ) := by
     rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I ξ V hξV, Ideal.map_le_iff_le_comap]
     intro a ha
     rw [Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
@@ -282,7 +282,7 @@ theorem comap_ideal_eq_span_appLE_lineChartCoordinate_affineYChart (S : Scheme.{
 
 section Functions
 
-variable {S A : Scheme.{u}} [IsIntegral A] (q : A ⟶ relativeProjectiveLine S) (t : Γ(S, ⊤))
+variable {S A : Scheme.{u}} [AlgebraicGeometry.IsIntegral A] (q : A ⟶ relativeProjectiveLine S) (t : Γ(S, ⊤))
 
 /-- A global function on the base, read as a rational function on `A` through the structure
 morphism of `ℙ¹_S`. -/
@@ -351,7 +351,7 @@ it contains the closure of the generic point, which is all of `A`.
 This is what makes the hypothesis "the generic point lies on the second chart" — i.e. `A` is not
 carried into the zero section — unnecessary below: where it would be used, the point under
 consideration lies over infinity, hence on the second chart, which this rules out. -/
-theorem notMem_preimage_yChartOpen_of_genericPoint_notMem {S A : Scheme.{u}} [IsIntegral A]
+theorem notMem_preimage_yChartOpen_of_genericPoint_notMem {S A : Scheme.{u}} [AlgebraicGeometry.IsIntegral A]
     (q : A ⟶ relativeProjectiveLine S) (hη : genericPoint A ∉ q ⁻¹ᵁ yChartOpen S) (ξ : A) :
     ξ ∉ q ⁻¹ᵁ yChartOpen S := by
   have hclosed : IsClosed (Set.range (lineZeroSection S)) := by
@@ -380,7 +380,7 @@ private theorem isUnit_germ_linePointCoordinate {S A : Scheme.{u}}
     (hT : ξ ∉ Set.range ((lineSection S t).ker.comap q).subschemeι.base) :
     IsUnit ((A.presheaf.germ (q ⁻¹ᵁ chartOpen S) ξ hξ)
       (q.appLE (chartOpen S) (q ⁻¹ᵁ chartOpen S) le_rfl (linePointCoordinate S t))) := by
-  have htop : IdealSheafData.stalk ((lineSection S t).ker.comap q) ξ = ⊤ :=
+  have htop : AlgebraicGeometry.IdealSheafData.stalk ((lineSection S t).ker.comap q) ξ = ⊤ :=
     idealStalk_eq_top_of_notMem_support _
       (by rw [← Scheme.IdealSheafData.range_subschemeι]; exact hT)
   exact Ideal.span_singleton_eq_top.mp
@@ -390,7 +390,7 @@ private theorem isUnit_germ_linePointCoordinate {S A : Scheme.{u}}
 
 /-- A section whose germ at a codimension-one point `ξ` is a unit gives a rational function of
 order zero there. -/
-private theorem ord_germ_eq_zero_of_isUnit_germ {A : Scheme.{u}} [IsIntegral A]
+private theorem ord_germ_eq_zero_of_isUnit_germ {A : Scheme.{u}} [AlgebraicGeometry.IsIntegral A]
     [IsLocallyNoetherian A] {ξ : A} (hco : coheight ξ = 1) {V : A.Opens} [Nonempty V]
     (hξ : ξ ∈ V) (η : genericPoint A ∈ V) (s : Γ(A, V)) (hs : s ≠ 0)
     (hu : IsUnit ((A.presheaf.germ V ξ hξ) s)) :
@@ -402,7 +402,7 @@ private theorem ord_germ_eq_zero_of_isUnit_germ {A : Scheme.{u}} [IsIntegral A]
 /-- **`z - t` is a nonzero rational function on `A`** as soon as the generic point of `A` misses
 the divisor at `t`: there the stalk of that divisor is the unit ideal, and the germ of `z - t`
 generates it. -/
-theorem linePointFunction_ne_zero {S A : Scheme.{u}} [IsIntegral A]
+theorem linePointFunction_ne_zero {S A : Scheme.{u}} [AlgebraicGeometry.IsIntegral A]
     (q : A ⟶ relativeProjectiveLine S) (t : Γ(S, ⊤))
     (hη1 : genericPoint A ∈ q ⁻¹ᵁ chartOpen S)
     (hgenT : genericPoint A ∉ Set.range ((lineSection S t).ker.comap q).subschemeι.base) :
@@ -435,7 +435,7 @@ does not arise. At a codimension-one point of neither divisor the point lies on 
 the complement of that chart is the support of `D_∞` — and there the local equation generates the
 unit ideal, so `z - t` is a unit. -/
 theorem principalDivisorCycle_eq_sub_linePointFibreCycles (C : ChowSituation.{u})
-    {A : Scheme.{u}} (sA : A ⟶ C.S) [LocallyOfFiniteType sA] [IsIntegral A]
+    {A : Scheme.{u}} (sA : A ⟶ C.S) [LocallyOfFiniteType sA] [AlgebraicGeometry.IsIntegral A]
     [IsLocallyNoetherian A] (q : A ⟶ relativeProjectiveLine C.S) (t : Γ(C.S, ⊤)) {n : ℤ}
     (hdim : schemeDeltaDimension C sA = (n : EInt))
     (hη1 : genericPoint A ∈ q ⁻¹ᵁ chartOpen C.S)

@@ -44,9 +44,10 @@ asserts that it is an isomorphism when `f` is proper.
 * [Stacks Project, Tag 0DF6](https://stacks.math.columbia.edu/tag/0DF6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TwoSquare
+open _root_.CategoryTheory TwoSquare
 
 universe u
 
@@ -73,7 +74,7 @@ theorem isIso_mateEquiv_symm_app_of_isIso_unit_counit (adj₁ : L₁ ⊣ R₁) (
     IsIso (((mateEquiv adj₁ adj₂).symm α.hom).app c) := by
   simp only [Functor.comp_obj, mateEquiv, Equiv.symm_mk, Equiv.coe_fn_mk, NatTrans.comp_app,
     Functor.id_obj, Functor.leftUnitor_inv_app, Functor.whiskerRight_app, Functor.comp_map,
-    Functor.associator_inv_app, Functor.associator_hom_app, Functor.map_id,
+    Functor.associator_inv_app, Functor.associator_hom_app, CategoryTheory.Functor.map_id,
     Functor.whiskerLeft_app, Functor.rightUnitor_hom_app, Category.comp_id, Category.id_comp,
     isIso_comp_left_iff]
   infer_instance
@@ -81,8 +82,9 @@ theorem isIso_mateEquiv_symm_app_of_isIso_unit_counit (adj₁ : L₁ ⊣ R₁) (
 end CategoryTheory
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 /-- The comparison `smallBaseChange_comp_inclusionIso T f` of site functors is the identity on each
 étale chart: both cartesian squares are the chosen fibre product. -/
@@ -132,7 +134,7 @@ theorem sheafPushforwardContinuousIso_smallBaseChange_comp_inclusionIso {X Y : T
       (T.bigEtaleTopology Y) = Iso.refl _ := by
   ext M : 3
   ext U x
-  simp only [Functor.sheafPushforwardContinuousIso_hom_app_hom_app,
+  simp only [CategoryTheory.Functor.sheafPushforwardContinuousIso_hom_app_hom_app,
     smallBaseChange_comp_inclusionIso_inv_app_eq_id]
   exact M.obj.map_id_apply _ x
 
@@ -188,13 +190,14 @@ theorem mateEquiv_symm_bigSmallEtale_pushforwardCommIso {X Y : T.Spaces} (f : Y 
       bigToSmallEtaleBaseChange T f ≫ Functor.whiskerLeft _
         (StacksRelocalization.sheafPushforwardOverMapIso T.topology f).inv := by
   rw [bigSmallEtale_pushforwardCommIso_hom_eq]
-  exact mateEquiv_symm_whiskerLeft _ _ _ _
+  exact CategoryTheory.mateEquiv_symm_whiskerLeft _ _ _ _
 
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite)
 
 /-- `ε_{X,*}` is fully faithful on sheaves of sets. -/
@@ -301,7 +304,7 @@ theorem isIso_fppfToSmallEtaleBaseChange_of_isProper {X Y : T.Spaces} (f : Y ⟶
   have : IsIso ((fppfToBigEtaleMorphism T E h Y).adj.unit.app
       ((E.bigToSmallEtaleMorphism (etaleSpace T E h Y)).inverseImage.obj F)) :=
     NatIso.isIso_app_of_isIso (Functor.whiskerLeft _ (fppfToBigEtaleMorphism T E h Y).adj.unit) F
-  have := isIso_mateEquiv_symm_app_of_isIso_unit_counit (fppfToBigEtaleMorphism T E h Y).adj
+  have := CategoryTheory.isIso_mateEquiv_symm_app_of_isIso_unit_counit (fppfToBigEtaleMorphism T E h Y).adj
     (fppfToBigEtaleMorphism T E h X).adj (bigFppfBigEtale_pushforwardCommIso T E h f)
     ((E.bigToSmallEtaleMorphism (etaleSpace T E h Y)).inverseImage.obj F)
   have h₂ : IsIso (((mateEquiv (E.bigToSmallEtaleMorphism (etaleSpace T E h Y)).adj
@@ -323,3 +326,4 @@ def fppfToSmallEtalePushforwardIsoOfIsProper {X Y : T.Spaces} (f : Y ⟶ X)
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

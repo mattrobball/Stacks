@@ -37,17 +37,19 @@ depend on the stage, and it determines the morphism.
 * [Stacks Project, Tag 05Z1](https://stacks.math.columbia.edu/tag/05Z1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.FormalRing
+open scoped _root_.AlgebraicGeometry
 
 open Space FormalSpace
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Bt : Type u} [CommRing Bt] [TopologicalSpace Bt] [IsTopologicalRing Bt]
   [IsLinearTopology Bt Bt] (hB : TopologicalRing.IsWeaklyAdmissible Bt)
   (DB : QuotientSystem B S hS Bt)
@@ -59,7 +61,7 @@ abbrev stageObj (J : WeakIdeals Bt) : BigFppfOver B S hS :=
 /-- The ring map `B ⟶ B ⧸ J ≅ Γ(Spec (B ⧸ J), 𝒪)` of a quotient stage. -/
 def stageRingHom (J : WeakIdeals Bt) :
     Bt →+* Γ((BigFppfOver.toScheme B S hS).obj (stageObj DB J), ⊤) :=
-  (Scheme.ΓSpecIso (CommRingCat.of (Bt ⧸ (OrderDual.ofDual J).val))).inv.hom.comp
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Bt ⧸ (OrderDual.ofDual J).val))).inv.hom.comp
     (Ideal.Quotient.mk _)
 
 omit [IsTopologicalRing Bt] [IsLinearTopology Bt Bt] in
@@ -69,17 +71,17 @@ theorem appTop_map_comp_stageRingHom {J K : WeakIdeals Bt} (f : J ⟶ K) :
       ((BigAffineFppf.inclusion B S hS).map (DB.diagram.map f))).appTop.hom).comp
         (stageRingHom DB K) = stageRingHom DB J := by
   ext b
-  change (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom f)))).appTop
-      ((Scheme.ΓSpecIso _).inv (Ideal.Quotient.mk _ b)) =
-    (Scheme.ΓSpecIso _).inv (Ideal.Quotient.mk _ b)
+  change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom f)))).appTop
+      ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv (Ideal.Quotient.mk _ b)) =
+    (AlgebraicGeometry.Scheme.ΓSpecIso _).inv (Ideal.Quotient.mk _ b)
   exact (congrArg (fun φ => φ.hom (Ideal.Quotient.mk _ b))
-    (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom f))))).symm
+    (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom f))))).symm
 
 include hB in
 /-- **Stacks 0AIA for a formal spectrum**: a morphism from (the sheafified universe lift of) a
 quasi-compact presheaf into `Spf B` factors through a quotient stage. -/
 theorem exists_stage_factor (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (hX : IsQuasiCompactSpace B S hS X)
+    (hX : Space.IsQuasiCompactSpace B S hS X)
     (f : sheafifiedULift B S hS X ⟶ formalSpectrum DB) :
     ∃ (J : WeakIdeals Bt) (m : sheafifiedULift B S hS X ⟶ (formalSpectrumDiagram DB).obj J),
       m ≫ formalSpectrumInclusion DB J = f := by
@@ -134,7 +136,7 @@ theorem existsUnique_sheafifiedULiftMap {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
 theorem sheafifiedULiftMap_yoneda_comp_iso {V V' : BigFppfOver B S hS} (g : V ⟶ V') :
     sheafifiedULiftMap B S hS (yoneda.map g) ≫ (sheafifiedULiftIsoYoneda V').hom =
       (sheafifiedULiftIsoYoneda V).hom ≫
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g :=
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g :=
   (plusPlusSheafIsoPresheafToSheaf (BigFppfOver.topology B S hS) (Type (u + 1))).hom.naturality
     (Functor.whiskerRight (yoneda.map g) uliftFunctor.{u + 1})
 
@@ -149,13 +151,13 @@ theorem sheafifiedULiftMap_comp {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} 
 
 /-- A quotient stage `Spec (B ⧸ J)` is an affine scheme. -/
 instance isAffine_stageObj (J : WeakIdeals Bt) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (stageObj DB J)) :=
-  inferInstanceAs (IsAffine (Spec (.of (Bt ⧸ (OrderDual.ofDual J).val))))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (stageObj DB J)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (Bt ⧸ (OrderDual.ofDual J).val))))
 
 omit [IsTopologicalRing Bt] [IsLinearTopology Bt Bt] in
 /-- The stage ring map `B ⟶ Γ(Spec (B ⧸ J), 𝒪)` is surjective. -/
 theorem stageRingHom_surjective (J : WeakIdeals Bt) : Function.Surjective (stageRingHom DB J) :=
-  (Scheme.ΓSpecIso (CommRingCat.of (Bt ⧸ (OrderDual.ofDual J).val))).commRingCatIsoToRingEquiv.symm
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Bt ⧸ (OrderDual.ofDual J).val))).commRingCatIsoToRingEquiv.symm
     |>.surjective.comp Ideal.Quotient.mk_surjective
 
 /-- The transition morphism `Spec (B ⧸ J) ⟶ Spec (B ⧸ K)` of the stages, as a morphism of the
@@ -165,14 +167,14 @@ def stageMap {J K : WeakIdeals Bt} (u : J ⟶ K) : stageObj DB J ⟶ stageObj DB
 
 /-- The inclusion of a quotient stage into the formal spectrum. -/
 def stageIncl (J : WeakIdeals Bt) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (stageObj DB J) ⟶
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (stageObj DB J) ⟶
       formalSpectrum DB :=
   formalSpectrumInclusion DB J
 
 omit [IsTopologicalRing Bt] [IsLinearTopology Bt Bt] in
 /-- The inclusions of the stages into `Spf B` commute with the transition morphisms. -/
 theorem stageIncl_w {J K : WeakIdeals Bt} (u : J ⟶ K) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (stageMap DB u) ≫
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (stageMap DB u) ≫
       stageIncl DB K = stageIncl DB J :=
   colimit.w (formalSpectrumDiagram DB) u
 
@@ -192,10 +194,10 @@ include hB in
 /-- A morphism from the sheafified universe lift of a quasi-compact presheaf into `Spf B` factors
 through the inclusion `stageIncl` of a quotient stage. -/
 theorem exists_stage_factor' (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (hX : IsQuasiCompactSpace B S hS X)
+    (hX : Space.IsQuasiCompactSpace B S hS X)
     (f : sheafifiedULift B S hS X ⟶ formalSpectrum DB) :
     ∃ (J : WeakIdeals Bt) (m : sheafifiedULift B S hS X ⟶
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (stageObj DB J)),
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (stageObj DB J)),
       m ≫ stageIncl DB J = f :=
   exists_stage_factor hB DB X hX f
 
@@ -210,7 +212,7 @@ def IsStageFactor (f : sheafifiedULift B S hS X.obj ⟶ formalSpectrum DB) (J : 
 include hB in
 /-- A morphism from a quasi-compact algebraic space `X` into `Spf B` has a factorization
 `X ⟶ Spec (B ⧸ J)` through some quotient stage. -/
-theorem exists_isStageFactor (hX : IsQuasiCompactSpace B S hS X.obj)
+theorem exists_isStageFactor (hX : Space.IsQuasiCompactSpace B S hS X.obj)
     (f : sheafifiedULift B S hS X.obj ⟶ formalSpectrum DB) :
     ∃ (J : WeakIdeals Bt) (t : X.obj ⟶ yoneda.obj (stageObj DB J)), IsStageFactor X f J t := by
   obtain ⟨J, m, hm⟩ := exists_stage_factor' hB DB X.obj hX f
@@ -302,7 +304,7 @@ theorem ringHom_eq_of_isStageFactor {f : sheafifiedULift B S hS X.obj ⟶ formal
 /-- **The ring map `B ⟶ Γ(X, 𝒪_X)` of a morphism `X ⟶ Spf B`** out of a quasi-compact algebraic
 space: pull functions back along a factorization `X ⟶ Spec (B ⧸ J)` through a quotient stage
 (Stacks 0AIA). -/
-def formalRingHom (hX : IsQuasiCompactSpace B S hS X.obj)
+def formalRingHom (hX : Space.IsQuasiCompactSpace B S hS X.obj)
     (f : sheafifiedULift B S hS X.obj ⟶ formalSpectrum DB) :
     Bt →+* ↥(Stacks.Cohomology.SiteModules.GlobalSectionRing
       (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -310,14 +312,14 @@ def formalRingHom (hX : IsQuasiCompactSpace B S hS X.obj)
   stageFactorRingHom X (exists_isStageFactor hB X hX f).choose_spec.choose
 
 /-- The ring map of a morphism factoring through a given stage. -/
-theorem formalRingHom_eq (hX : IsQuasiCompactSpace B S hS X.obj)
+theorem formalRingHom_eq (hX : Space.IsQuasiCompactSpace B S hS X.obj)
     {f : sheafifiedULift B S hS X.obj ⟶ formalSpectrum DB} {J : WeakIdeals Bt}
     {t : X.obj ⟶ yoneda.obj (stageObj DB J)} (h : IsStageFactor X f J t) :
     formalRingHom hB X hX f = stageFactorRingHom X t :=
   ringHom_eq_of_isStageFactor hB X (exists_isStageFactor hB X hX f).choose_spec.choose_spec h
 
 /-- **A morphism `X ⟶ Spf B` is determined by its ring map.** -/
-theorem formalRingHom_injective (hX : IsQuasiCompactSpace B S hS X.obj)
+theorem formalRingHom_injective (hX : Space.IsQuasiCompactSpace B S hS X.obj)
     {f f' : sheafifiedULift B S hS X.obj ⟶ formalSpectrum DB}
     (h : formalRingHom hB X hX f = formalRingHom hB X hX f') : f = f' := by
   obtain ⟨J, t, ht⟩ := exists_isStageFactor hB X hX f
@@ -343,7 +345,7 @@ theorem formalRingHom_injective (hX : IsQuasiCompactSpace B S hS X.obj)
 /-- **Naturality of the ring map** along a morphism `m : X' ⟶ X` of quasi-compact algebraic
 spaces. -/
 theorem formalRingHom_comp {X' : AlgebraicSpaces B S hS} (m : X' ⟶ X)
-    (hX' : IsQuasiCompactSpace B S hS X'.obj) (hX : IsQuasiCompactSpace B S hS X.obj)
+    (hX' : Space.IsQuasiCompactSpace B S hS X'.obj) (hX : Space.IsQuasiCompactSpace B S hS X.obj)
     (f : sheafifiedULift B S hS X.obj ⟶ formalSpectrum DB) :
     formalRingHom hB X' hX' (sheafifiedULiftMap B S hS m.hom ≫ f) =
       (globalSectionsRingHomSite B S hS m).comp (formalRingHom hB X hX f) := by
@@ -358,3 +360,4 @@ theorem formalRingHom_comp {X' : AlgebraicSpaces B S hS} (m : X' ⟶ X)
 end AlgebraicGeometry.Artin.FormalRing
 
 end
+end Stacks

@@ -60,9 +60,10 @@ isomorphism.
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
   Stacks.CategoryTheory.Hypercovering
 
 universe u
@@ -71,6 +72,7 @@ namespace CategoryTheory
 
 
 namespace Grothendieck
+open scoped _root_.CategoryTheory.Grothendieck
 
 /-- The functor induced on Grothendieck constructions by a natural transformation sends an arrow
 with invertible fibre component to an arrow with invertible fibre component. -/
@@ -226,3 +228,4 @@ end SimplicialOver
 end CategoryTheory
 
 end
+end Stacks

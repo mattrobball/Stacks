@@ -93,13 +93,15 @@ module underlying `f^*A` with the module pullback. That isomorphism is the adjun
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The affine-chart tensor presentation at quasi-coherent algebra sheaves -/
@@ -115,8 +117,8 @@ def HasAffineTensorPresentationOfQuasicoherent (f : Y ⟶ X) : Prop :=
   ∀ {A C : AlgebraSheaf.{u, u} B S hS X.obj X.property} (φ : A ⟶ C),
     A.IsQuasicoherent → C.IsQuasicoherent →
     ∀ d : ChartDiagram B S hS Y.obj X.obj f.hom,
-    IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
-    IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
       let _ := chartDiagramAlgebra B S hS f d
       let _ := chartSectionsAlgebra A d.V
       let _ := chartSectionsAlgebra C d.V
@@ -148,8 +150,8 @@ sheaf `A`. -/
 def HasBijectiveAffineChartComparison (f : Y ⟶ X) : Prop :=
   ∀ (A : AlgebraSheaf.{u, u} B S hS X.obj X.property), A.IsQuasicoherent →
     ∀ d : ChartDiagram B S hS Y.obj X.obj f.hom,
-    IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
-    IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
       let _ := chartDiagramAlgebra B S hS f d
       let _ := chartSectionsAlgebra A d.V
       let _ := chartSectionsAlgebra ((algebraPullback B S hS f).obj A) d.U
@@ -197,8 +199,8 @@ theorem algebraPullback_integralClosure_affine_range_unconditional (f : Y ⟶ X)
     (hf : IsSmooth B S hS f.hom)
     (A : AlgebraSheaf.{u, u} B S hS X.obj X.property) (hA : A.IsQuasicoherent)
     (d : ChartDiagram B S hS Y.obj X.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     letI := chartSectionsAlgebra ((algebraPullback B S hS f).obj A) d.U
     Function.Injective ((((algebraPullback B S hS f).map
           (AlgebraSheaf.integralClosureInclusion A)).right.hom.app (op d.U)).hom) ∧
@@ -266,9 +268,9 @@ theorem exists_iso_algebraPullback_integralClosureSheaf_unconditional (f : Y ⟶
         ⟨W, 𝟙 W, a, hW, Category.id_comp a⟩
     · rintro V g ⟨hVaff, V', q, hcomm, hV'aff⟩
       let d : ChartDiagram B S hS Y.obj X.obj f.hom := ⟨V, V', q, hcomm.symm⟩
-      have hdU : IsAffine
+      have hdU : AlgebraicGeometry.IsAffine
           ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) := hVaff
-      have hdV : IsAffine
+      have hdV : AlgebraicGeometry.IsAffine
           ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) := hV'aff
       obtain ⟨hinj, hrange⟩ :=
         algebraPullback_integralClosure_affine_range_unconditional B S hS f hf A hA d hdU hdV
@@ -285,3 +287,4 @@ theorem exists_iso_algebraPullback_integralClosureSheaf_unconditional (f : Y ⟶
     exact ⟨R, hR, fun V g hg => (h V g hg).2⟩
 
 end AlgebraicGeometry.Space
+end Stacks

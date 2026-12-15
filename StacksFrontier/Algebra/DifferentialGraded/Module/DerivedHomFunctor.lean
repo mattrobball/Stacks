@@ -102,9 +102,10 @@ universe parameters rather than a change of content.
   [Tag 0BYX](https://stacks.math.columbia.edu/tag/0BYX).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DifferentialGradedModule
 
@@ -171,7 +172,7 @@ def ofInverts (hF : (quasiIsomorphisms' B).IsInvertedBy (homToDerivedCategory A 
     DerivedHomData A B N L where
   functor := Localization.lift _ hF (quasiIsomorphisms' B).Q
   comparison := (Localization.fac _ hF (quasiIsomorphisms' B).Q).inv
-  derivable := Functor.isRightDerivable_of_isInvertedBy _ _ hF
+  derivable := CategoryTheory.Functor.isRightDerivable_of_isInvertedBy _ _ hF
   isRightDerived :=
     Functor.isRightDerivedFunctor_of_inverts _ _ (Localization.fac _ hF (quasiIsomorphisms' B).Q)
 
@@ -262,7 +263,7 @@ def regular (φ : A.Hom B) :
     DerivedHomData A B (regularModule B) (regularBimoduleStructure φ) where
   functor := derivedRestriction φ
   comparison := (regularHomFactorization φ).inv
-  derivable := Functor.isRightDerivable_of_isInvertedBy _ _
+  derivable := CategoryTheory.Functor.isRightDerivable_of_isInvertedBy _ _
     (quasiIsomorphisms_isInvertedBy_homToDerivedCategory_regular φ)
   isRightDerived := Functor.isRightDerivedFunctor_of_inverts _ _ (regularHomFactorization φ)
 
@@ -283,3 +284,4 @@ end Regular
 end DifferentialGradedModule
 
 end
+end Stacks

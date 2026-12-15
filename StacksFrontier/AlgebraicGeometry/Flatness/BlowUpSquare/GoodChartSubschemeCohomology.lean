@@ -36,18 +36,20 @@ free: this is part (2) of Tag 0GTZ.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Divisors.Eta (derivedEtaData)
 open Stacks.Decalage.DirectSumIdeal
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
   (M : DerivedCategory X.Modules) (hM : RingedSpace.IsPerfect (X := X.toRingedSpace) M)
 
 /-- The triple `(X, D, M)` with `M` read in the standard model of `D(𝒪_X)`. -/
@@ -61,16 +63,16 @@ include hD in
 to an affine chart `(U, A, f, M^•)` is the complex of sheaves of `η_f M^•`, transported along
 `U ≅ Spec A`. -/
 def etaChartModelIso (C : AffineChart (standardSituation D hD M hM)) :
-    (Scheme.Modules.restrictFunctor C.U.val.ι).mapDerivedCategory.obj
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor C.U.val.ι).mapDerivedCategory.obj
         ((derivedEtaData D).functor.obj M) ≅
-      (tilde.functor Γ(X, C.U) ⋙ Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom
+      (AlgebraicGeometry.tilde.functor Γ(X, C.U) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom
         ).mapDerivedCategory.obj (DerivedCategory.Q.obj C.etaComplex) :=
   ((RingedSpace.derivedRestrictModulesIsoRestrictFunctor X C.U.val).app _).symm ≪≫
     chartDerivedEtaIso D hD M hM C ≪≫
     DerivedCategory.Q.mapIso
       (Stacks.AffineTilde.transportTildeComplexIsoRestrict Γ(X, C.U) C.U.property.isoSpec.symm
         C.etaComplex) ≪≫
-    ((tilde.functor Γ(X, C.U) ⋙ Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom
+    ((AlgebraicGeometry.tilde.functor Γ(X, C.U) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom
       ).mapDerivedCategoryFactors.app C.etaComplex).symm
 
 end AffineChart
@@ -118,3 +120,4 @@ theorem isFiniteLocallyFree_homology_goodChartSubscheme
         (C.etaChartModelIso D hD M hM)) n⟩⟩
 
 end AlgebraicGeometry.ComplexAndDivisorSituation
+end Stacks

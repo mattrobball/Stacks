@@ -40,9 +40,10 @@ product is formed over is the second one in the first case and the first one in 
 * [Stacks Project, Tag 02XD](https://stacks.math.columbia.edu/tag/02XD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace CategoryTheory.CatFiberedInGroupoids
 
@@ -85,3 +86,4 @@ theorem cancelFstSquare_iso (g : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴) (c : 𝒰 �
 end CategoryTheory.CatFiberedInGroupoids
 
 end
+end Stacks

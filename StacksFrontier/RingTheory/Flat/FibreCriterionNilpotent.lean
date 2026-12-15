@@ -40,9 +40,10 @@ localization of `S` at `q` which is an `R`-algebra compatibly with `R → S`.
 * [Stacks Project, Tag 0CEL](https://stacks.math.columbia.edu/tag/0CEL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-! ### Flatness of fibres -/
 
@@ -213,7 +214,7 @@ over `R`. -/
 theorem RingHom.EssentiallyOfFinitePresentation.of_isLocalization {R C S : Type*} [CommRing R]
     [CommRing C] [CommRing S] [Algebra R C] [Algebra C S] [Algebra R S] [IsScalarTower R C S]
     [Algebra.FinitePresentation R C] (U : Submonoid C) [IsLocalization U S] :
-    (algebraMap R S).EssentiallyOfFinitePresentation := by
+    (EssentiallyOfFinitePresentation (algebraMap R S)) := by
   obtain ⟨A, _, _, _, _, _, U', _⟩ := essFP_reuniverse (R := R) (T := S) C U
   have h := IsScalarTower.algebraMap_eq R A S
   let := (algebraMap R S).toAlgebra
@@ -223,8 +224,8 @@ theorem RingHom.EssentiallyOfFinitePresentation.of_isLocalization {R C S : Type*
 /-- Composing a ring map essentially of finite presentation with a ring isomorphism gives a ring
 map essentially of finite presentation. -/
 theorem RingHom.EssentiallyOfFinitePresentation.comp_ringEquiv {R S S₂ : Type*} [CommRing R]
-    [CommRing S] [CommRing S₂] {f : R →+* S} (hf : f.EssentiallyOfFinitePresentation)
-    (e : S ≃+* S₂) : ((e : S →+* S₂).comp f).EssentiallyOfFinitePresentation := by
+    [CommRing S] [CommRing S₂] {f : R →+* S} (hf : (EssentiallyOfFinitePresentation f))
+    (e : S ≃+* S₂) : (EssentiallyOfFinitePresentation ((e : S →+* S₂).comp f)) := by
   let := f.toAlgebra
   obtain ⟨A, _, _, _, _, _, T, hloc⟩ := hf
   have h := IsScalarTower.algebraMap_eq R A S
@@ -239,7 +240,7 @@ theorem RingHom.EssentiallyOfFinitePresentation.comp_ringEquiv {R S S₂ : Type*
 
 /-! ### The criterion -/
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- Let `q'` be a prime of `S'` lying over `q ⊆ S` and `p ⊆ R` with `M_{q'} ≠ 0`, and suppose that
 `M/pM` is flat over `S/pS`. Then `S_q` is flat and essentially of finite presentation over `R`,
 and `M_{q'}` is flat over `S`. -/
@@ -253,7 +254,7 @@ private theorem flat_localization_of_flat_fibre {R S S' : Type*} [CommRing R] [C
       (M ⧸ ((q'.under R).map (algebraMap R S) • (⊤ : Submodule S M)))]
     [Nontrivial (Localization.AtPrime q' ⊗[S'] M)] :
     Module.Flat R (Localization.AtPrime (q'.under S)) ∧
-      (algebraMap R (Localization.AtPrime (q'.under S))).EssentiallyOfFinitePresentation ∧
+      (RingHom.EssentiallyOfFinitePresentation (algebraMap R (Localization.AtPrime (q'.under S)))) ∧
       Module.Flat S (Localization.AtPrime q' ⊗[S'] M) := by
   set p := q'.under R
   set q := q'.under S
@@ -286,7 +287,7 @@ private theorem flat_localization_of_flat_fibre {R S S' : Type*} [CommRing R] [C
     rw [hK]
     exact Module.Flat.localization_quotient_smul_top (p.map (algebraMap R S)) q.primeCompl Sq
       q'.primeCompl Sq' (TensorProduct.mk S' Sq' M 1)
-  have hS' : (algebraMap Rp Sq').EssentiallyOfFinitePresentation := by
+  have hS' : (RingHom.EssentiallyOfFinitePresentation (algebraMap Rp Sq')) := by
     let : Algebra S' (Rp ⊗[R] S') := Algebra.TensorProduct.rightAlgebra
     have : IsLocalization (Algebra.algebraMapSubmonoid S' p.primeCompl) (Rp ⊗[R] S') :=
       IsLocalization.tensorRight Rp p.primeCompl
@@ -383,7 +384,7 @@ theorem Module.flat_and_flat_localization_of_flat_quotient_of_locallyNilpotent
       ∀ (q : Ideal S) [q.IsPrime] (Sq : Type*) [CommRing Sq] [Algebra S Sq]
         [IsLocalization.AtPrime Sq q] [Algebra R Sq] [IsScalarTower R S Sq],
         Nontrivial (M ⊗[S] q.ResidueField) →
-          Module.Flat R Sq ∧ (algebraMap R Sq).EssentiallyOfFinitePresentation := by
+          Module.Flat R Sq ∧ (RingHom.EssentiallyOfFinitePresentation (algebraMap R Sq)) := by
   have hfib : ∀ (p : Ideal R) [p.IsPrime], Module.Flat (S ⧸ p.map (algebraMap R S))
       (M ⧸ (p.map (algebraMap R S) • (⊤ : Submodule S M))) := fun p _ =>
     Module.Flat.quotient_smul_top_of_le (Ideal.map_mono fun x hx => by
@@ -414,3 +415,4 @@ theorem Module.flat_and_flat_localization_of_flat_quotient_of_locallyNilpotent
     exact hefp.comp_ringEquiv e.toRingEquiv
 
 end
+end Stacks

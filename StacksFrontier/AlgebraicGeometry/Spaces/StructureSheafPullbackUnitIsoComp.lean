@@ -68,15 +68,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- On the unit module a regular function is its own multiple of the unit function.  The result
 type is ascribed so that the scalar action is the module action the chartwise transpose is
@@ -249,3 +251,4 @@ theorem modulePullbackCompIso_hom_app_comp_modulePullbackUnitIso_hom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

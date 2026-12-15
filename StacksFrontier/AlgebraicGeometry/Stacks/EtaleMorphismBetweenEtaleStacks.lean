@@ -29,15 +29,17 @@ the library's Stacks 0CIA, part (2), which rests on the structure theorem **Stac
 * [Stacks Project, Tag 0CIR](https://stacks.math.columbia.edu/tag/0CIR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CIR.** Let `𝒳` and `𝒴` be algebraic stacks étale over an algebraic stack `𝒵`, with
 structure 1-morphisms `p : 𝒳 ⟶ 𝒵` and `q : 𝒴 ⟶ 𝒵`. Any 1-morphism `f : 𝒳 ⟶ 𝒴` over `𝒵`, i.e.
@@ -60,3 +62,4 @@ theorem isEtale_of_isEtale_over_base {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

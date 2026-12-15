@@ -55,11 +55,12 @@ of a module at the elements of a submonoid and its colimit, and the injectivity 
 modulo the maximal ideal coming from injectivity on the closed fibre.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing AlgebraicGeometry
-open scoped AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe u v uM uP uQ uN w
 private noncomputable def tilde_stalk_equiv_localized
@@ -102,7 +103,7 @@ private lemma isFlatOverAt_tilde_of_isLocalizedModule
       (tilde (ModuleCat.of B M)) q := by
   let : Module A M := Module.compHom M (algebraMap A B)
   let : IsScalarTower A B M := IsScalarTower.of_compHom A B M
-  rw [isFlatOverAt_spec_tilde_iff_flat_localizedModule
+  rw [AlgebraicGeometry.isFlatOverAt_spec_tilde_iff_flat_localizedModule
     (CommRingCat.ofHom (algebraMap A B)) (ModuleCat.of B M) rfl q]
   exact Module.Flat.of_linearEquiv
     ((IsLocalizedModule.iso q.asIdeal.primeCompl l).restrictScalars A)
@@ -528,9 +529,9 @@ private lemma stalkIso_restrict_smul
       (W.presheaf.germ ⊤ w (by simp)) (j.appTop r) • t m := by
     exact (OXModule.stalkLinearMap H (F.restrict j) e.hom w).map_smul
       ((W.presheaf.germ ⊤ w (by simp)) (j.appTop r)) m
-  change restrictStalkMap j F w (t ((W.presheaf.germ ⊤ w (by simp))
+  change AlgebraicGeometry.restrictStalkMap j F w (t ((W.presheaf.germ ⊤ w (by simp))
     (j.appTop r) • m)) = (X.presheaf.germ ⊤ (j w) (by simp)) r •
-      restrictStalkMap j F w (t m)
+      AlgebraicGeometry.restrictStalkMap j F w (t m)
   rw [he]
   have hr : (W.presheaf.germ ⊤ w (by simp)) (j.appTop r) =
       (j.stalkMap w).hom ((X.presheaf.germ ⊤ (j w) (by simp)) r) := by
@@ -540,7 +541,7 @@ private lemma stalkIso_restrict_smul
       rfl
     exact h.symm
   rw [hr]
-  exact restrictStalkMap_smul j F w _ _
+  exact AlgebraicGeometry.restrictStalkMap_smul j F w _ _
 
 /-- **The comparison of stalks along an open immersion.** An isomorphism `H ≅ F.restrict j`
 induces an isomorphism from the stalk of `H` at `w` to the stalk of `F` at the image point. -/
@@ -579,7 +580,7 @@ private lemma smul_injective_pullback_iso {Y X : Scheme.{u}} (i : Y ⟶ X) [IsIs
     Scheme.Modules.smul_restrictAppIso_hom_apply] at he
   have hi : (i.appIso ⊤).inv (i.appTop r) =
       X.presheaf.map (homOfLE (le_top : i ''ᵁ ⊤ ≤ ⊤)).op r := by
-    rw [open_appTop_eq_restrict i r]
+    rw [AlgebraicGeometry.open_appTop_eq_restrict i r]
     exact ConcreteCategory.congr_hom (i.appIso ⊤).hom_inv_id _
   rwa [hi] at he
 
@@ -657,14 +658,14 @@ lemma reduction_injective_of_fiber_smul_injective
   have hE : E.hom ≫ f.fiberι (closedPoint A) = Spec.map σ := by
     dsimp only [E, Iso.trans_hom, Iso.symm_hom, Scheme.Hom.fiberι]
     refine (congrArg
-      (fun t : pullback f (Spec.map (CommRingCat.ofHom (residue (A : Type u)))) ⟶ Spec C =>
+      (fun t : Limits.pullback f (Spec.map (CommRingCat.ofHom (residue (A : Type u)))) ⟶ Spec C =>
         (pullbackSpecIso (A : Type u) ((A : Type u) ⧸ maximalIdeal (A : Type u))
             (C : Type u)).inv ≫
           ((pullbackSymmetry
               (Spec.map (CommRingCat.ofHom
                 (algebraMap (A : Type u) ((A : Type u) ⧸ maximalIdeal (A : Type u)))))
               (Spec.map (CommRingCat.ofHom (algebraMap (A : Type u) (C : Type u))))).hom :
-            _ ⟶ pullback f (Spec.map (CommRingCat.ofHom (residue (A : Type u))))) ≫ t)
+            _ ⟶ Limits.pullback f (Spec.map (CommRingCat.ofHom (residue (A : Type u))))) ≫ t)
       hbfst).trans ?_
     change (pullbackSpecIso (A : Type u) ((A : Type u) ⧸ maximalIdeal (A : Type u))
           (C : Type u)).inv ≫
@@ -767,3 +768,4 @@ lemma reduction_injective_of_fiber_smul_injective
     (hid _ |>.trans he)).symm.trans hm'
 
 end
+end Stacks

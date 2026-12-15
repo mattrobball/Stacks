@@ -382,7 +382,7 @@ The module is the one of Stacks 0BK0 (1), by
 `Stacks.LocalCohomology.exists_finiteModule_iso_restrict_tilde`. -/
 public theorem exists_finiteModule_quotientSystemNearVanishing_iso (A : Type u) [CommRing A]
     [IsNoetherianRing A] (I a : Ideal A)
-    (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent] :
+    (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ M : ModuleCat.{u} A, Module.Finite A M ∧
       Nonempty (quotientSystemNearVanishing A I a F ≅
         (idealPowerQuotientTower I M ⋙ tilde.functor (CommRingCat.of A)) ⋙

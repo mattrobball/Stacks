@@ -53,24 +53,26 @@ than restated here.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The projection to the first factor of a fibre product along an identity morphism is an
 isomorphism: the square with both horizontal edges the identity is cartesian, so the projection
 is a base change of an isomorphism. -/
-theorem isIso_pullback_fst_of_id {W T : Scheme.{u}} (F : W ⟶ T) :
+theorem isIso_pullback_fst_of_id {W T : AlgebraicGeometry.Scheme.{u}} (F : W ⟶ T) :
     IsIso (pullback.fst F (𝟙 T)) :=
   (IsPullback.of_hasPullback F (𝟙 T)).isIso_fst_of_isIso
 
 /-- An open immersion into the first factor of a fibre product along an identity morphism
 induces an open immersion into that fibre product, the first projection being an isomorphism. -/
-theorem isOpenImmersion_pullback_lift_id {P W T : Scheme.{u}} {F : W ⟶ T} (k : P ⟶ W)
-    (e : P ⟶ T) (comm : k ≫ F = e ≫ 𝟙 T) [IsOpenImmersion k] :
-    IsOpenImmersion (pullback.lift k e comm) := by
+theorem isOpenImmersion_pullback_lift_id {P W T : AlgebraicGeometry.Scheme.{u}} {F : W ⟶ T} (k : P ⟶ W)
+    (e : P ⟶ T) (comm : k ≫ F = e ≫ 𝟙 T) [AlgebraicGeometry.IsOpenImmersion k] :
+    AlgebraicGeometry.IsOpenImmersion (pullback.lift k e comm) := by
   have := isIso_pullback_fst_of_id F
   have hlift : pullback.lift k e comm = k ≫ inv (pullback.fst F (𝟙 T)) := by
     rw [IsIso.eq_comp_inv]
@@ -80,12 +82,12 @@ theorem isOpenImmersion_pullback_lift_id {P W T : Scheme.{u}} {F : W ⟶ T} (k :
 
 /-- A weighting of a finite morphism has locally constant weighted fibre sum: the morphism is
 itself a chart for the weighting condition, over the identity of its target. -/
-theorem IsWeighting.isLocallyConstant_of_isFinite {P T : Scheme.{u}} {p : P ⟶ T} {v : P → ℤ}
-    (hw : IsWeighting p v) (hp : IsFinite p) :
+theorem IsWeighting.isLocallyConstant_of_isFinite {P T : AlgebraicGeometry.Scheme.{u}} {p : P ⟶ T} {v : P → ℤ}
+    (hw : IsWeighting p v) (hp : AlgebraicGeometry.IsFinite p) :
     IsLocallyConstant (separableDegreeWeightedFiberSum p v) := by
   have := hp
   have comm : 𝟙 P ≫ p = p ≫ 𝟙 T := by simp
-  have hlift : IsOpenImmersion (pullback.lift (𝟙 P) p comm) :=
+  have hlift : AlgebraicGeometry.IsOpenImmersion (pullback.lift (𝟙 P) p comm) :=
     isOpenImmersion_pullback_lift_id (𝟙 P) p comm
   simpa using hw (𝟙 P) p (𝟙 T) comm inferInstance hlift hp
 
@@ -94,29 +96,29 @@ morphism locally of finite type over a locally Noetherian base, an integer-value
 the source is a weighting as soon as, for every discrete valuation ring `R` and every morphism
 `c` from `Spec R` to the base, the pulled-back function is a weighting of every finite open
 piece of the base change of `f` along `c`. -/
-theorem isWeighting_of_forall_isFinite_over_isDiscreteValuationRing {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] [LocallyQuasiFinite f] [IsLocallyNoetherian S]
+theorem isWeighting_of_forall_isFinite_over_isDiscreteValuationRing {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.IsLocallyNoetherian S]
     (w : X → ℤ)
     (H : ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-      (c : Spec (CommRingCat.of R) ⟶ S) {W : Scheme.{u}} (ι : W ⟶ pullback f c),
-      IsOpenImmersion ι → IsFinite (ι ≫ pullback.snd f c) →
+      (c : AlgebraicGeometry.Spec (CommRingCat.of R) ⟶ S) {W : AlgebraicGeometry.Scheme.{u}} (ι : W ⟶ Limits.pullback f c),
+      AlgebraicGeometry.IsOpenImmersion ι → AlgebraicGeometry.IsFinite (ι ≫ pullback.snd f c) →
       IsWeighting (ι ≫ pullback.snd f c) (w ∘ pullback.fst f c ∘ ι)) :
     IsWeighting f w := by
   intro U V h π g comm hg hU hπ
   have := hg
   have := hU
   have := hπ
-  have : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian g
-  have : LocallyQuasiFinite π := locallyQuasiFinite_of_isWeighting_data h π g comm hU
+  have : AlgebraicGeometry.IsLocallyNoetherian V := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  have : AlgebraicGeometry.LocallyQuasiFinite π := locallyQuasiFinite_of_isWeighting_data h π g comm hU
   have hfin : ∀ v : V, (π ⁻¹' {v}).Finite := fun v ↦ π.finite_preimage_singleton v
   refine isLocallyConstant_of_specializes_eq_of_isLocallyNoetherian ?_
   intro v v' hspec
   obtain ⟨R, _, _, _, q, hη, hs⟩ := exists_dvr_morphism_of_specializes V hspec
-  have : IsOpenImmersion (baseChangedChartMap f g q h π comm) :=
+  have : AlgebraicGeometry.IsOpenImmersion (baseChangedChartMap f g q h π comm) :=
     baseChangedChartMap_isOpenImmersion f g q h π comm
   have hsnd : baseChangedChartMap f g q h π comm ≫ pullback.snd f (q ≫ g) =
       pullback.snd π q := baseChangedChartMap_snd f g q h π comm
-  have hfinR : IsFinite (baseChangedChartMap f g q h π comm ≫ pullback.snd f (q ≫ g)) := by
+  have hfinR : AlgebraicGeometry.IsFinite (baseChangedChartMap f g q h π comm ≫ pullback.snd f (q ≫ g)) := by
     rw [hsnd]; infer_instance
   have hW : IsWeighting (baseChangedChartMap f g q h π comm ≫ pullback.snd f (q ≫ g))
       (w ∘ pullback.fst f (q ≫ g) ∘ baseChangedChartMap f g q h π comm) :=
@@ -127,14 +129,15 @@ theorem isWeighting_of_forall_isFinite_over_isDiscreteValuationRing {X S : Schem
       (w ∘ h) ∘ pullback.fst π q := by
     funext z
     simp only [Function.comp_apply]
-    rw [← Scheme.Hom.comp_apply, baseChangedChartMap_fst, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, baseChangedChartMap_fst, AlgebraicGeometry.Scheme.Hom.comp_apply]
   rw [hfun, ← separableDegreeWeightedFiberSum_comp_of_isPullback π (pullback.fst π q)
     (pullback.snd π q) q (IsPullback.of_hasPullback π q) hfin (w ∘ h)] at hlc
   have hvalue : separableDegreeWeightedFiberSum π (w ∘ h)
-        (q (genericPoint (Spec (CommRingCat.of R)))) =
+        (q (genericPoint (AlgebraicGeometry.Spec (CommRingCat.of R)))) =
       separableDegreeWeightedFiberSum π (w ∘ h) (q (IsLocalRing.closedPoint R)) :=
     hlc.apply_eq_of_preconnectedSpace _ _
   rw [hη, hs] at hvalue
   exact hvalue
 
 end AlgebraicGeometry
+end Stacks

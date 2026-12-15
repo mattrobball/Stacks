@@ -41,8 +41,8 @@ open CategoryTheory CategoryTheory.Limits
 
 universe v₁ u₁ v₂ u₂ w z
 
-attribute [local instance] AlgebraicGeometry.SheafOfModules.siteHasSheafify
-  AlgebraicGeometry.SheafOfModules.siteWEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.SheafOfModules.siteHasSheafify
+  Stacks.AlgebraicGeometry.SheafOfModules.siteWEqualsLocallyBijective
 
 namespace Stacks.Sites.Conormal
 

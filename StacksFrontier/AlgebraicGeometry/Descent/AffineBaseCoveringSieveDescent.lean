@@ -35,15 +35,17 @@ does not raise size, or `P` lies below the monomorphisms.
 * [Stacks Project, Tag 01JJ](https://stacks.math.columbia.edu/tag/01JJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Let `H` be the defining condition of
 `AlgebraicGeometry.Space.IsEffectiveDescentAlongCoveringSieve` restricted to affine base objects,
@@ -52,12 +54,12 @@ and a covering sieve `T` of `a` along whose arrows the base change of `f` is rep
 `P` — be given. Then for every morphism `u : V ⟶ a` of the site whose source is affine, the base
 change of `X ×[Y] yoneda.obj a ⟶ yoneda.obj a` along `yoneda.map u` is represented by a morphism
 of the site with `P`. -/
-theorem exists_isPullback_restrict_of_affineBase {P : MorphismProperty Scheme.{u}}
+theorem exists_isPullback_restrict_of_affineBase {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (T : Sieve a),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
         T ∈ BigFppfOver.topology B S hS a →
         (∀ ⦃b : BigFppfOver B S hS⦄ (q : b ⟶ a), T q →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
@@ -72,7 +74,7 @@ theorem exists_isPullback_restrict_of_affineBase {P : MorphismProperty Scheme.{u
       (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
         (pullback.snd f (yoneda.map q ≫ h)))
     {V : BigFppfOver B S hS} (u : V ⟶ a)
-    (hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     ∃ (W : BigFppfOver B S hS) (pr : W ⟶ V) (k : yoneda.obj W ⟶ pullback f h),
       IsPullback k (yoneda.map pr) (pullback.snd f h) (yoneda.map u) ∧
         P ((BigFppfOver.toScheme B S hS).map pr) := by
@@ -91,7 +93,7 @@ theorem exists_isPullback_restrict_of_affineBase {P : MorphismProperty Scheme.{u
   have hH := H f hX hY (yoneda.map u ≫ h) (T.pullback u) hVaff
     ((BigFppfOver.topology B S hS).pullback_stable u hTmem) hrestrict
   have _ : (pullback f (yoneda.map u ≫ h)).IsRepresentable :=
-    Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
+    CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
       (pullback.snd f (yoneda.map u ≫ h)) hH.rep
   set e := (pullback f (yoneda.map u ≫ h)).reprW with he
   have hmap : yoneda.map (yoneda.preimage (e.hom ≫ pullback.snd f (yoneda.map u ≫ h))) =
@@ -112,10 +114,10 @@ theorem exists_isPullback_restrict_of_affineBase {P : MorphismProperty Scheme.{u
 /-- If a morphism of presheaves `π : F ⟶ yoneda.obj a` can be base changed along every morphism
 from an affine object to `a`, then the affine opens of `a` give a cover of `a` by open immersions
 over which `π` is represented. -/
-private theorem exists_affineOpen_cover_isPullback {P : MorphismProperty Scheme.{u}}
+private theorem exists_affineOpen_cover_isPullback {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {a : BigFppfOver B S hS} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (π : F ⟶ yoneda.obj a)
     (hex : ∀ {V : BigFppfOver B S hS} (u : V ⟶ a),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       ∃ (W : BigFppfOver B S hS) (pr : W ⟶ V) (k : yoneda.obj W ⟶ F),
         IsPullback k (yoneda.map pr) π (yoneda.map u) ∧
           P ((BigFppfOver.toScheme B S hS).map pr)) :
@@ -130,7 +132,7 @@ private theorem exists_affineOpen_cover_isPullback {P : MorphismProperty Scheme.
       ∃ U, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (u U)) := by
     intro y
     have hy : y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj a).Opens) := trivial
-    rw [← iSup_affineOpens_eq_top] at hy
+    rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hy
     obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.1 hy
     exact ⟨U, by rw [hurange U]; exact hU⟩
   choose W pr k hpb hP using fun U => hex (u U) (hVaff U)
@@ -143,14 +145,14 @@ the cutoff of the big fppf site of `S` is a regular cardinal and the defining co
 `AlgebraicGeometry.Space.IsEffectiveDescentAlongCoveringSieve` holds for every problem whose base
 object `a` is affine, then it holds for every problem. -/
 theorem isEffectiveDescentAlongCoveringSieve_of_affineBase_of_isRegular
-    {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P]
-    [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (hreg : B.cutoff.IsRegular)
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (T : Sieve a),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
         T ∈ BigFppfOver.topology B S hS a →
         (∀ ⦃b : BigFppfOver B S hS⦄ (q : b ⟶ a), T q →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
@@ -162,8 +164,8 @@ theorem isEffectiveDescentAlongCoveringSieve_of_affineBase_of_isRegular
   obtain ⟨W, k, hk, hsurj, hW⟩ :=
     exists_affineOpen_cover_isPullback (pullback.snd f h)
       (exists_isPullback_restrict_of_affineBase H f hX hY h hTmem hall)
-  refine ⟨_, ⟨⟨⊥, isAffineOpen_bot _⟩⟩,
-    ((BigFppfOver.toScheme B S hS).obj a).mk_affineOpens_le_size.trans_lt
+  refine ⟨_, ⟨⟨⊥, AlgebraicGeometry.isAffineOpen_bot _⟩⟩,
+    (AlgebraicGeometry.Scheme.mk_affineOpens_le_size ((BigFppfOver.toScheme B S hS).obj a)).trans_lt
       (lt_of_lt_of_le a.left.property hreg.le_cof_ord),
     W, k, hk, hsurj⟩
 
@@ -172,15 +174,15 @@ property.** Let `P` be a property whose sources are bounded by `2 ^ 2 ^ size (ta
 defining condition of `AlgebraicGeometry.Space.IsEffectiveDescentAlongCoveringSieve` holds at `P`
 for every problem whose base object is affine, then it holds for every problem. -/
 theorem isEffectiveDescentAlongCoveringSieve_of_affineBase_of_size_le
-    {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P]
-    [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
-    (hsize : ∀ {Z W : Scheme.{u}} (g : W ⟶ Z), P g →
-      W.size ≤ (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ Z.size)
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
+    (hsize : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ Z), P g →
+      (AlgebraicGeometry.Scheme.size W) ≤ (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size Z))
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (T : Sieve a),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
         T ∈ BigFppfOver.topology B S hS a →
         (∀ ⦃b : BigFppfOver B S hS⦄ (q : b ⟶ a), T q →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
@@ -192,8 +194,8 @@ theorem isEffectiveDescentAlongCoveringSieve_of_affineBase_of_size_le
   obtain ⟨W, k, hk, hsurj, hW⟩ :=
     exists_affineOpen_cover_isPullback (pullback.snd f h)
       (exists_isPullback_restrict_of_affineBase H f hX hY h hTmem hall)
-  refine ⟨_, (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ ((BigFppfOver.toScheme B S hS).obj a).size,
-    ((BigFppfOver.toScheme B S hS).obj a).mk_affineOpens_le_size.trans_lt a.left.property,
+  refine ⟨_, (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj a)),
+    (AlgebraicGeometry.Scheme.mk_affineOpens_le_size ((BigFppfOver.toScheme B S hS).obj a)).trans_lt a.left.property,
     B.cutoff_isStrongPrelimit (B.cutoff_isStrongPrelimit a.left.property), W, k, fun U => ?_,
     hk, hsurj⟩
   obtain ⟨V, u, pr, hu, hP⟩ := hW U
@@ -206,14 +208,14 @@ monomorphisms.** Let `P` be a property below the monomorphisms. If the defining 
 `AlgebraicGeometry.Space.IsEffectiveDescentAlongCoveringSieve` holds at `P` for every problem
 whose base object is affine, then it holds for every problem. -/
 theorem isEffectiveDescentAlongCoveringSieve_of_affineBase_of_le_monomorphisms
-    {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P]
-    [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
-    (hPmono : P ≤ MorphismProperty.monomorphisms Scheme.{u})
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
+    (hPmono : P ≤ MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u})
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (T : Sieve a),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
         T ∈ BigFppfOver.topology B S hS a →
         (∀ ⦃b : BigFppfOver B S hS⦄ (q : b ⟶ a), T q →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
@@ -229,3 +231,4 @@ theorem isEffectiveDescentAlongCoveringSieve_of_affineBase_of_le_monomorphisms
 end AlgebraicGeometry.Space
 
 end
+end Stacks

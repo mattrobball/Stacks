@@ -44,13 +44,15 @@ recorded on it rather than restated, the existence clauses being elsewhere.
 * [Stacks Project, Tag 04I7](https://stacks.math.columbia.edu/tag/04I7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
 
@@ -117,3 +119,4 @@ add_to_stacks 04I7 "the uniqueness clause, i.e. the faithfulness half of the ful
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -90,17 +90,19 @@ by Tag 03XT, `AlgebraicGeometry.Space.isEtale_iff_holdsOnEveryEtaleChart`, which
 * [Stacks Project, Tag 0CG6](https://stacks.math.columbia.edu/tag/0CG6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace CartesianFiniteOrderDeformation
 
-variable {T : BigFppfSite.{u}} {S : Scheme.{u}} {hS : T.Contains S}
+variable {T : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : T.Contains S}
     (D : CartesianFiniteOrderDeformation T S hS)
 
 /-- **Stacks 0CG6, part 0CG8.** In a cartesian finite-order deformation of algebraic spaces the
@@ -183,3 +185,4 @@ end CartesianFiniteOrderDeformation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

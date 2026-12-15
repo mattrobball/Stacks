@@ -170,7 +170,7 @@ This is what makes the pullback of presheaves of modules along an equivalence of
 The index category of the colimit of `Stacks.PullbackColimit.diagram` is
 `CostructuredArrow F.op U`, so a terminal object there collapses the colimit to a single one of its
 terms. -/
-def isTerminalMkIso {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] {G : C ⥤ D}
+def _root_.Stacks.CategoryTheory.CostructuredArrow.isTerminalMkIso {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] {G : C ⥤ D}
     [G.Full] [G.Faithful] {V₀ : C} {U : D} (e : G.obj V₀ ≅ U) :
     IsTerminal (mk (S := G) e.hom) :=
   IsTerminal.ofUniqueHom (fun T => homMk (G.preimage (T.hom ≫ e.inv)) (by simp)) fun T m => by
@@ -191,18 +191,18 @@ variable {D : Type u₂} [Category.{v₂} D] {R : Dᵒᵖ ⥤ RingCat.{u}} (N : 
   {U U' : Dᵒᵖ} (e : U ≅ U')
 
 /-- Restricting along `e.hom` and then along `e.inv` is the identity. -/
-theorem map_inv_map_hom (x : N.obj U) : N.map e.inv (N.map e.hom x) = x := by
-  rw [← N.map_comp_apply, e.hom_inv_id, map_id_apply]
+theorem _root_.Stacks.PresheafOfModules.map_inv_map_hom (x : N.obj U) : N.map e.inv (N.map e.hom x) = x := by
+  rw [← N.map_comp_apply, e.hom_inv_id, Stacks.PresheafOfModules.map_id_apply]
 
 /-- Restricting along `e.inv` and then along `e.hom` is the identity. -/
-theorem map_hom_map_inv (x : N.obj U') : N.map e.hom (N.map e.inv x) = x :=
-  map_inv_map_hom N e.symm x
+theorem _root_.Stacks.PresheafOfModules.map_hom_map_inv (x : N.obj U') : N.map e.hom (N.map e.inv x) = x :=
+  Stacks.PresheafOfModules.map_inv_map_hom N e.symm x
 
 /-- **The restriction map of a presheaf of modules along an isomorphism of objects is bijective**,
 with inverse the restriction along the inverse isomorphism. -/
-theorem bijective_map_of_iso : Function.Bijective (N.map e.hom) :=
+theorem _root_.Stacks.PresheafOfModules.bijective_map_of_iso : Function.Bijective (N.map e.hom) :=
   Function.bijective_iff_has_inverse.2
-    ⟨N.map e.inv, map_inv_map_hom N e, map_hom_map_inv N e⟩
+    ⟨N.map e.inv, Stacks.PresheafOfModules.map_inv_map_hom N e, Stacks.PresheafOfModules.map_hom_map_inv N e⟩
 
 end Restrict
 
@@ -210,7 +210,7 @@ end PresheafOfModules
 
 namespace Stacks.PullbackEquivalence
 
-open PresheafOfModules Stacks.PullbackModel Stacks.PullbackColimit
+open _root_.PresheafOfModules Stacks.PullbackModel Stacks.PullbackColimit
 
 /-! ### Two elementary inputs -/
 
@@ -264,8 +264,8 @@ by `CategoryTheory.CostructuredArrow.isTerminalMkIso`, so the colimit of
 `Stacks.PullbackColimit.diagram` over it is its value there. -/
 def indexIso : colimit (diagram F R A U) ≅ diagramObj F R A (CostructuredArrow.mk e.hom) :=
   colimit.isoColimitCocone
-    ⟨coconeOfDiagramTerminal (CostructuredArrow.isTerminalMkIso e) (diagram F R A U),
-      colimitOfDiagramTerminal (CostructuredArrow.isTerminalMkIso e) (diagram F R A U)⟩
+    ⟨coconeOfDiagramTerminal (CategoryTheory.CostructuredArrow.isTerminalMkIso e) (diagram F R A U),
+      colimitOfDiagramTerminal (CategoryTheory.CostructuredArrow.isTerminalMkIso e) (diagram F R A U)⟩
 
 /-- The inverse of the collapse isomorphism is the inclusion of the terminal term into the
 colimit. -/
@@ -472,7 +472,7 @@ theorem surjective_app_of_surjective_comparison (hα : Function.Surjective (α.a
   intro q
   obtain ⟨t, ht⟩ := hc (Q.map e.hom q)
   obtain ⟨n, rfl⟩ := exists_eq_map_unit F R e α N hα t
-  exact ⟨n, (bijective_map_of_iso Q e).1
+  exact ⟨n, (Stacks.PresheafOfModules.bijective_map_of_iso Q e).1
     ((comparison_app_map_unit F R e α ψ n).symm.trans ht)⟩
 
 omit [F.Full] [F.Faithful] in
@@ -488,7 +488,7 @@ theorem surjective_comparison_app_of_surjective_app (hψ : Function.Surjective (
   refine ⟨((PresheafOfModules.pullback.{u} (toRingCatPullback α)).obj N).map e.hom
     (Hom.app (pullbackUnit α N) V₀ n), ?_⟩
   rw [comparison_app_map_unit F R e α ψ n, hn]
-  exact map_hom_map_inv Q e q
+  exact Stacks.PresheafOfModules.map_hom_map_inv Q e q
 
 end Comparison
 

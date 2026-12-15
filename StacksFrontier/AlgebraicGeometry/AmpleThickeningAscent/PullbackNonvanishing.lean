@@ -31,7 +31,7 @@ element `m` of a module over a local ring lies in `𝔪 · M` exactly when `1 �
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.NonvanishingLocusRestrict (nonvanishingLocusOn)
 open Stacks.NonvanishingPullback
 open Stacks.AmpleLocallyClosed (pullbackModule)

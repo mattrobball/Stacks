@@ -39,15 +39,17 @@ condition (3), `AlgebraicGeometry.Space.isBootstrapAlgebraicSpaceAlongFlatSurjec
 * [Stacks Project, Tag 03XZ](https://stacks.math.columbia.edu/tag/03XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04S6, condition (3), for a chart representable by objects of the site.**  A sheaf
 which receives a morphism from an algebraic space that is representable by objects of the site,
@@ -62,32 +64,33 @@ theorem isAlgebraicSpace_of_relativelyRepresentable_of_isBootstrap
       ∀ G' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u, IsAlgebraicSpace B S hS G' →
       ∀ g : G' ⟶ F', yoneda.relativelyRepresentable g →
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} ⊓ @Flat.{u} ⊓ @LocallyOfFinitePresentation.{u} :
-            MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u} :
+            MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g →
         IsAlgebraicSpace B S hS F' := by
   intro F' hF' G' hG' g hrel hg
   have hrep : IsRepresentableByAlgebraicSpaces B S hS g :=
     IsRepresentableByAlgebraicSpaces.of_relativelyRepresentable hrel
-  have key : ∀ {P : MorphismProperty Scheme.{u}}, (∀ {X Y : Scheme.{u}} {f : X ⟶ Y},
-      (@Surjective.{u} ⊓ @Flat.{u} ⊓ @LocallyOfFinitePresentation.{u} :
-        MorphismProperty Scheme.{u}) f → P f) →
+  have key : ∀ {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}, (∀ {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y},
+      (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u} :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) f → P f) →
       (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf g :=
     fun hP => presheaf_inverseImage_mono B S hS
-      (Q := @Surjective.{u} ⊓ @Flat.{u} ⊓ @LocallyOfFinitePresentation.{u}) (fun _ => hP) hg
+      (Q := @AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) (fun _ => hP) hg
   refine hboot g hF' hG' hrep
     (hasProperty_surjectiveMorphismProperty_of_presheaf B S hS g
       (key fun hk => hk.1.1) hrep) ?_ ?_
   · intro U ξ
-    exact presheafImpliesHoldsOnEveryEtaleChart_of_etale_precomp B S hS (@Flat.{u})
-      (fun i p (_ : Etale i) (_ : Flat p) => inferInstance) _
+    exact presheafImpliesHoldsOnEveryEtaleChart_of_etale_precomp B S hS (@AlgebraicGeometry.Flat.{u})
+      (fun i p (_ : AlgebraicGeometry.Etale i) (_ : AlgebraicGeometry.Flat p) => inferInstance) _
       (presheaf_of_isPullback B S hS (IsPullback.of_hasPullback ξ g).flip (key fun hk => hk.1.2))
   · intro U ξ
     exact presheafImpliesHoldsOnEveryEtaleChart_of_etale_precomp B S hS
-      (@LocallyOfFinitePresentation.{u})
-      (fun i p (_ : Etale i) (_ : LocallyOfFinitePresentation p) => inferInstance) _
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u})
+      (fun i p (_ : AlgebraicGeometry.Etale i) (_ : AlgebraicGeometry.LocallyOfFinitePresentation p) => inferInstance) _
       (presheaf_of_isPullback B S hS (IsPullback.of_hasPullback ξ g).flip (key fun hk => hk.2))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

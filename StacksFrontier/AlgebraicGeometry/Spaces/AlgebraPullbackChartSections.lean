@@ -77,16 +77,18 @@ each `rfl`.
 * [Stacks Project, Tag 00YV](https://stacks.math.columbia.edu/tag/00YV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor commRingImageAdjunction)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The direct image of sheaves of commutative rings -/
@@ -137,17 +139,17 @@ def ringChartProjection (f : Y ⟶ X)
   let θ := moduleChartProjection B S hS f d.V (indexOfChartDiagram B S hS f d)
   { toFun := θ.app (commRingSetSheaf B S hS Y R)
     map_add' := fun x y =>
-      (Sheaf.ringAddObj_naturality RR θ x y).trans
-        (Sheaf.sectionsFunctor_map_ringAddHom RR (op d.U) _ _)
+      (CategoryTheory.Sheaf.ringAddObj_naturality RR θ x y).trans
+        (CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom RR (op d.U) _ _)
     map_mul' := fun x y =>
-      (Sheaf.ringMulObj_naturality RR θ x y).trans
-        (Sheaf.sectionsFunctor_map_ringMulHom RR (op d.U) _ _)
+      (CategoryTheory.Sheaf.ringMulObj_naturality RR θ x y).trans
+        (CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom RR (op d.U) _ _)
     map_zero' :=
-      (Sheaf.ringZeroObj_naturality RR θ).trans
-        (Sheaf.sectionsFunctor_map_ringZeroHom RR (op d.U) default)
+      (CategoryTheory.Sheaf.ringZeroObj_naturality RR θ).trans
+        (CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom RR (op d.U) default)
     map_one' :=
-      (Sheaf.ringOneObj_naturality RR θ).trans
-        (Sheaf.sectionsFunctor_map_ringOneHom RR (op d.U) default) }
+      (CategoryTheory.Sheaf.ringOneObj_naturality RR θ).trans
+        (CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom RR (op d.U) default) }
 
 /-- The chart projection of a direct image is the component of
 `AlgebraicGeometry.Space.moduleChartProjection` at the underlying sheaf of sets. -/
@@ -178,7 +180,7 @@ theorem ringChartProjection_naturality (f : Y ⟶ X)
     (congrArg (fun m : commRingSetSheaf B S hS X ((ringSheafPushforward B S hS f).obj R) ⟶
         commRingSetSheaf B S hS X ((ringSheafPushforward B S hS f).obj R') =>
       m.hom.app (op d.V) z) hm)) ?_
-  exact Functor.natTrans_app_map_apply
+  exact CategoryTheory.Functor.natTrans_app_map_apply
     (moduleChartProjection B S hS f d.V (indexOfChartDiagram B S hS f d))
     (commRingSetSheafMap B S hS Y ψ) z
 
@@ -425,3 +427,4 @@ theorem algebraPullbackChartComparison_naturality (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

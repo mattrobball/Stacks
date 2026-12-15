@@ -35,15 +35,17 @@ in the derived categories. In particular it carries derived limits `R lim Kₙ` 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u r w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : Scheme.{u}) (Λ : Type r) [CommRing Λ]
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type r) [CommRing Λ]
 
 /-- Countable products of sheaves of modules over the constant coefficient ring sheaf on
 `X_proét` are exact (Stacks 0947 (4)). -/
@@ -99,7 +101,7 @@ theorem preservesLimitsOfShape_overRestrictionDerived (V : X.ProEt) :
   let : PreservesFiniteLimits (SheafOfModules.overFunctor.{max (u + 1) r w}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (constantCoefficientRingedSite.{u, r, w} X Λ).O)) V) :=
-    SheafOfModules.preservesFiniteLimits_pushforward _
+    Root.SheafOfModules.preservesFiniteLimits_pushforward _
   let : PreservesFiniteColimits (SheafOfModules.overFunctor.{max (u + 1) r w}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (constantCoefficientRingedSite.{u, r, w} X Λ).O)) V) :=
@@ -124,3 +126,4 @@ theorem preservesLimitsOfShape_overRestrictionDerived (V : X.ProEt) :
   exact CategoryTheory.Functor.preservesProducts_mapDerivedCategory ℕ _
 
 end AlgebraicGeometry.ProEtale
+end Stacks

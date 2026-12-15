@@ -123,19 +123,21 @@ objects Stacks 0EVI is about.
 * [Stacks Project, Tag 0EU1](https://stacks.math.columbia.edu/tag/0EU1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The shapes of the two example squares -/
 
 /-- A pair of morphisms with common target is carried to the pair `(bm, zm)` by isomorphisms of
 the target, of the source of the first and of the source of the second. -/
-public def IsModelPairOverBase {X X' Z Xm X'm Zm : Scheme.{u}}
+public def IsModelPairOverBase {X X' Z Xm X'm Zm : AlgebraicGeometry.Scheme.{u}}
     (b : X' ⟶ X) (z : Z ⟶ X) (bm : X'm ⟶ Xm) (zm : Zm ⟶ Xm) : Prop :=
   ∃ (iX : X ≅ Xm) (iX' : X' ≅ X'm) (iZ : Z ≅ Zm),
     b ≫ iX.hom = iX'.hom ≫ bm ∧ z ≫ iX.hom = iZ.hom ≫ zm
@@ -143,19 +145,19 @@ public def IsModelPairOverBase {X X' Z Xm X'm Zm : Scheme.{u}}
 /-- **The shape of Example 0EVG.** The modification is the closed immersion `Spec (A/J) ⟶ Spec A`
 for a finitely generated ideal `J` annihilated by a power of an element `f`, and the centre is
 the closed subscheme of `Spec A` cut out by `f`. -/
-public def IsOneGeneratorAlmostBlowUpModel {X X' Z : Scheme.{u}}
+public def IsOneGeneratorAlmostBlowUpModel {X X' Z : AlgebraicGeometry.Scheme.{u}}
     (b : X' ⟶ X) (z : Z ⟶ X) : Prop :=
   ∃ (A : Type u) (hA : CommRing A),
     letI := hA
     ∃ (f : A) (J : Ideal A), J.FG ∧ (∃ n : ℕ, ∀ x ∈ J, f ^ n * x = 0) ∧
-      IsModelPairOverBase b z (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))
-        (Scheme.IdealSheafData.ofIdealTop
-          (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f}))).subschemeι
+      IsModelPairOverBase b z (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))
+        (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+          (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f}))).subschemeι
 
 /-- **The shape of Example 0EVH.** The modification is the projective hypersurface
 `Proj A[T₀,T₁]/(f₂T₀ - f₁T₁) ⟶ Spec A` attached to two elements `f₁, f₂`, and the centre is
 `Spec (A/(f₁,f₂)) ⟶ Spec A`. -/
-public def IsTwoGeneratorAlmostBlowUpModel {X X' Z : Scheme.{u}}
+public def IsTwoGeneratorAlmostBlowUpModel {X X' Z : AlgebraicGeometry.Scheme.{u}}
     (b : X' ⟶ X) (z : Z ⟶ X) : Prop :=
   ∃ (A : Type u) (hA : CommRing A),
     letI := hA
@@ -165,7 +167,7 @@ public def IsTwoGeneratorAlmostBlowUpModel {X X' Z : Scheme.{u}}
         (Stacks.AlmostBlowUp.centerToBase A f₁ f₂)
 
 /-- A pair of morphisms with common target is its own model. -/
-public theorem IsModelPairOverBase.refl {X X' Z : Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) :
+public theorem IsModelPairOverBase.refl {X X' Z : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) :
     IsModelPairOverBase b z b z :=
   ⟨Iso.refl X, Iso.refl X', Iso.refl Z, by simp, by simp⟩
 
@@ -175,12 +177,12 @@ public theorem isAlmostBlowUpSquare_and_isOneGeneratorAlmostBlowUpModel
     (A : Type u) [hA : CommRing A]
     (f : A) (J : Ideal A) (hJ : J.FG) (h : ∃ n : ℕ, ∀ x ∈ J, f ^ n * x = 0) :
     IsAlmostBlowUpSquare
-        (Scheme.IdealSheafData.ofIdealTop
-          (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f})))
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) ∧
-      IsOneGeneratorAlmostBlowUpModel (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))
-        (Scheme.IdealSheafData.ofIdealTop
-          (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f}))).subschemeι :=
+        (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+          (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f})))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) ∧
+      IsOneGeneratorAlmostBlowUpModel (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))
+        (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+          (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f}))).subschemeι :=
   ⟨isAlmostBlowUpSquare_quotient_of_pow_mul_eq_zero A f J hJ h,
     A, hA, f, J, hJ, h, IsModelPairOverBase.refl _ _⟩
 
@@ -193,7 +195,7 @@ public theorem isTwoGeneratorAlmostBlowUpModel_proj (A : Type u) [hA : CommRing 
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
 
 /-! ### The two shape conditions of Stacks 0EVI -/
@@ -204,7 +206,7 @@ cartesian square of sets. -/
 public def IsOneGeneratorAlmostBlowUpSheaf : Prop :=
   ∀ (X X' Z E : BigHOver B S hS) (b : X' ⟶ X) (z : Z ⟶ X) (p : E ⟶ X') (e : E ⟶ Z)
       (I : ((BigHOver.toScheme B S hS).obj X).IdealSheafData),
-    IsAffine ((BigHOver.toScheme B S hS).obj X) →
+    AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) →
     IsAlmostBlowUpSquare I ((BigHOver.toScheme B S hS).map b) →
     Nonempty (Over.mk ((BigHOver.toScheme B S hS).map z) ≅ Over.mk I.subschemeι) →
     IsPullback
@@ -222,7 +224,7 @@ cartesian square of sets. -/
 public def IsTwoGeneratorAlmostBlowUpSheaf : Prop :=
   ∀ (X X' Z E : BigHOver B S hS) (b : X' ⟶ X) (z : Z ⟶ X) (p : E ⟶ X') (e : E ⟶ Z)
       (I : ((BigHOver.toScheme B S hS).obj X).IdealSheafData),
-    IsAffine ((BigHOver.toScheme B S hS).obj X) →
+    AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) →
     IsAlmostBlowUpSquare I ((BigHOver.toScheme B S hS).map b) →
     Nonempty (Over.mk ((BigHOver.toScheme B S hS).map z) ≅ Over.mk I.subschemeι) →
     IsPullback
@@ -310,7 +312,7 @@ in `StacksFrontier.AlgebraicGeometry.Topologies.HTopology.AlmostBlowUpSheafInduc
 It carries no `@[stacks 0EVF]` attribute, that tag being registered where the statement it names
 is proved. -/
 public def AffineAlmostBlowUpHSheafCriterion : Prop :=
-  ∀ (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  ∀ (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v),
     BigHOver.IsZariskiSheaf B S hS F →
     BigHOver.IsAffineFlatProperFinitePresentationSheaf B S hS F →
@@ -338,7 +340,7 @@ at each step almost blowup squares.
 
 It carries no `@[stacks 0EVI]` attribute, because nothing here proves it. -/
 public def GeneratorAlmostBlowUpSquaresSuffice : Prop :=
-  ∀ (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  ∀ (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v),
     BigHOver.IsZariskiSheaf B S hS F →
     BigHOver.IsAffineFlatProperFinitePresentationSheaf B S hS F →
@@ -369,7 +371,7 @@ Condition (2) in the source's equalizer form is
 public theorem isSheaf_iff_zariski_and_affineFlatProperFP_and_generatorSquares
     (hcrit : AffineAlmostBlowUpHSheafCriterion.{u, v})
     (hind : GeneratorAlmostBlowUpSquaresSuffice.{u, v})
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v) :
     Presheaf.IsSheaf (BigHOver.topology B S hS) F ↔
       (BigHOver.IsZariskiSheaf B S hS F ∧
@@ -397,7 +399,7 @@ this statement bears no `@[stacks 0EVI]` attribute either — the tag sits on th
 above, which are unconditional. -/
 public theorem isSheaf_iff_zariski_and_affineFlatProperFP_and_generatorSquares_of_reduction
     (hind : GeneratorAlmostBlowUpSquaresSuffice.{u, v})
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v) :
     Presheaf.IsSheaf (BigHOver.topology B S hS) F ↔
       (BigHOver.IsZariskiSheaf B S hS F ∧
@@ -412,3 +414,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

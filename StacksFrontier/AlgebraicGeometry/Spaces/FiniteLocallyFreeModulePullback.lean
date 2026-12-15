@@ -39,15 +39,17 @@ for the property 03DL (2) along the morphism of small étale ringed topoi of Sta
 * [Stacks Project, Tag 05VG](https://stacks.math.columbia.edu/tag/05VG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The case of an étale morphism -/
 
@@ -86,7 +88,7 @@ section Represented
 
 variable (T : BigFppfOver B S hS)
   (N : SheafOfModules.{u} (representedStructureRingSheaf B S hS T))
-  (hN : N.IsQuasicoherentOnSite)
+  (hN : (SheafOfModules.IsQuasicoherentOnSite N))
 
 /-- A quasi-coherent module on the small étale site of a representable algebraic space, as an
 object of the category of quasi-coherent modules there. -/
@@ -123,7 +125,7 @@ modules on its small étale site, at the Zariski module of
 `AlgebraicGeometry.Space.representedSchemeModule`. -/
 noncomputable def associatedModuleRepresentedSchemeModuleIso :=
   (ObjectProperty.ι _).mapIso
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleEquivalence'
+    ((SmallEtale.associatedModuleEquivalence'
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T)
       T.left.property).counitIso.app (representedSchemeEtaleQcoh B S hS T N hN))
 
@@ -135,7 +137,7 @@ theorem isFiniteLocallyFree_representedSchemeModule
       (representedSchemeModule B S hS T N hN) := by
   have : SheafOfModules.IsQuasicoherent (representedSchemeModule B S hS T N hN) :=
     (representedSchemeQcoh B S hS T N hN).property
-  refine (_root_.AlgebraicGeometry.SmallEtale.isFiniteLocallyFreeOnSite_associatedModule_iff
+  refine (SmallEtale.isFiniteLocallyFreeOnSite_associatedModule_iff
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property _).1 ?_
   refine SheafOfModules.IsFiniteLocallyFreeOnSite.of_iso
     (associatedModuleRepresentedSchemeModuleIso B S hS T N hN).symm ?_
@@ -147,7 +149,7 @@ theorem isFiniteLocallyFree_representedSchemeModule
 algebraic space with the associated module of its Zariski module. -/
 noncomputable def associatedModuleRepresentedSchemeModuleSpaceIso :
     (representedSmallEtaleModuleEquivalence B S hS T).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj
           (representedSchemeModule B S hS T N hN)) ≅
       N :=
@@ -167,29 +169,29 @@ locally free. -/
 theorem isFiniteLocallyFreeOnSite_modulePullback_representedSpaceMap
     {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     (N : SheafOfModules.{u} (representedStructureRingSheaf B S hS T))
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (h : SheafOfModules.IsFiniteLocallyFreeOnSite N) :
     SheafOfModules.IsFiniteLocallyFreeOnSite
       ((modulePullback B S hS (representedSpaceMap B S hS g)).obj N) := by
   have : SheafOfModules.IsQuasicoherent (representedSchemeModule B S hS T N hN) :=
     (representedSchemeQcoh B S hS T N hN).property
   have hpb : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      ((Scheme.Modules.pullback (B.inclusion.map g.left)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map g.left)).obj
         (representedSchemeModule B S hS T N hN)) :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.pullback_scheme _ _
       (isFiniteLocallyFree_representedSchemeModule B S hS T N hN h)
   have : SheafOfModules.IsQuasicoherent
-      ((Scheme.Modules.pullback (B.inclusion.map g.left)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map g.left)).obj
         (representedSchemeModule B S hS T N hN)) :=
     Stacks.SheafOfModules.schemePullback_isQuasicoherent _ _
   have hB : SheafOfModules.IsFiniteLocallyFreeOnSite
       ((representedSmallEtaleModuleEquivalence B S hS T').functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).obj
-          ((Scheme.Modules.pullback (B.inclusion.map g.left)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map g.left)).obj
             (representedSchemeModule B S hS T N hN)))) :=
     (isFiniteLocallyFreeOnSite_representedSmallEtaleModule_iff B S hS T' _).2
-      (_root_.AlgebraicGeometry.SmallEtale.isFiniteLocallyFreeOnSite_associatedModule
+      (SmallEtale.isFiniteLocallyFreeOnSite_associatedModule
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T') T'.left.property _ hpb)
   refine SheafOfModules.IsFiniteLocallyFreeOnSite.of_iso
     ((modulePullback B S hS (representedSpaceMap B S hS g)).mapIso
@@ -208,7 +210,7 @@ along a morphism `a : X ⟶ Y` of algebraic spaces over `S` is finite locally fr
   module: the source assumes no such hypothesis, and it is carried here because the reduction to
   the representable case runs through the comparison of Stacks 03DX (2), which needs it"]
 theorem isFiniteLocallyFreeOnSite_modulePullback {X Y : AlgebraicSpaces B S hS} (a : X ⟶ Y)
-    (N : Modules.{u, u} B S hS Y.obj Y.property) (hN : N.IsQuasicoherentOnSite)
+    (N : Modules.{u, u} B S hS Y.obj Y.property) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (h : SheafOfModules.IsFiniteLocallyFreeOnSite N) :
     SheafOfModules.IsFiniteLocallyFreeOnSite ((modulePullback B S hS a).obj N) := by
   refine
@@ -222,7 +224,7 @@ theorem isFiniteLocallyFreeOnSite_modulePullback {X Y : AlgebraicSpaces B S hS} 
       ((modulePullback B S hS (chartToSpace B S hS Y V)).obj N) :=
     isFiniteLocallyFreeOnSite_modulePullback_of_isEtale B S hS _
       (isEtale_chartToSpace B S hS Y V) N h
-  have hNVqc : ((modulePullback B S hS (chartToSpace B S hS Y V)).obj N).IsQuasicoherentOnSite :=
+  have hNVqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (chartToSpace B S hS Y V)).obj N)) :=
     isQuasicoherentOnSite_modulePullback_of_isEtale B S hS _
       (isEtale_chartToSpace B S hS Y V) N hN
   have hrep : SheafOfModules.IsFiniteLocallyFreeOnSite
@@ -246,3 +248,4 @@ theorem isFiniteLocallyFreeOnSite_modulePullback {X Y : AlgebraicSpaces B S hS} 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

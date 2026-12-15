@@ -82,7 +82,7 @@ theorem isAmple_of_isAmple_pullback_of_isFirstOrderThickening (hk : IsFirstOrder
   have : CompactSpace Y' := hT.homeomorph.compactSpace
   have : Y.IsSeparated :=
     ((Stacks.AmpleBridge.isAmple_iff_isAmple Y _).mp h).isSeparated
-  have : Y'.IsSeparated := Scheme.isSeparated_of_surjective_universallyClosed k
+  have : Y'.IsSeparated := AlgebraicGeometry.Scheme.isSeparated_of_surjective_universallyClosed k
   have hmono : ∀ {V₁ V₂ : Y'.Opens}, k ⁻¹ᵁ V₁ ≤ k ⁻¹ᵁ V₂ → V₁ ≤ V₂ := by
     intro V₁ V₂ h z hz
     obtain ⟨x, rfl⟩ := hT.2 z

@@ -71,7 +71,7 @@ universe w v u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-! ### Affine covers inside the site -/
 
@@ -83,22 +83,22 @@ private theorem fpqcFromAffSing_sieve₀_mem_topology (B : BigSite τ S) {X : B.
     (hsurj : ∀ x : X.left.obj, ∃ i, x ∈ Set.range (B.toOver.map (E.f i)).left) :
     E.sieve₀ ∈ B.topology X :=
   sieve_generate_mem_topology_of_coveringMorphismProperty B E.X E.f
-    (fun i => isOpenImmersion_le_coveringMorphismProperty τ _ (hopen i)) hsurj
+    (fun i => AlgebraicGeometry.isOpenImmersion_le_coveringMorphismProperty τ _ (hopen i)) hsurj
 
 /-- A family of schemes over the scheme underlying an object of a chosen big site, all of whose
 members are below the cutoff, read as a family in the site. -/
 private def fpqcFromAffSingLiftCover (B : BigSite τ S) (X : B.category)
-    (E : PreZeroHypercover.{w} X.left.obj) (hE : ∀ i, (E.X i).size < B.cutoff) :
+    (E : PreZeroHypercover.{w} X.left.obj) (hE : ∀ i, (AlgebraicGeometry.Scheme.size (E.X i)) < B.cutoff) :
     PreZeroHypercover.{w} X where
   I₀ := E.I₀
   X i := Over.mk (ObjectProperty.homMk (E.f i ≫ X.hom.hom) :
-    (⟨E.X i, hE i⟩ : SchemeBelow B.cutoff) ⟶ ⟨S, B.base_mem⟩)
+    (⟨E.X i, hE i⟩ : AlgebraicGeometry.SchemeBelow B.cutoff) ⟶ ⟨S, B.base_mem⟩)
   f i := Over.homMk (ObjectProperty.homMk (E.f i))
 
 /-- Reading a family of schemes as a family in the site and pushing it back down returns the
 family one started with. -/
 private theorem fpqcFromAffSingLiftCover_map (B : BigSite τ S) (X : B.category)
-    (E : PreZeroHypercover.{w} X.left.obj) (hE : ∀ i, (E.X i).size < B.cutoff) :
+    (E : PreZeroHypercover.{w} X.left.obj) (hE : ∀ i, (AlgebraicGeometry.Scheme.size (E.X i)) < B.cutoff) :
     (fpqcFromAffSingLiftCover B X E hE).map (B.toOver ⋙ Over.forget S) = E := by
   cases E
   rfl
@@ -112,7 +112,7 @@ private noncomputable def fpqcFromAffSingAffineCover (B : BigSite τ S) (X : B.c
       fun i => X.left.obj.affineCover.X i.down,
       fun i => X.left.obj.affineCover.f i.down⟩
     fun i =>
-      Scheme.size_lt_of_isOpenImmersion (X.left.obj.affineCover.f i.down) X.left.property
+      AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion (X.left.obj.affineCover.f i.down) X.left.property
 
 /-- The affine cover of an object of a chosen big site generates a covering sieve of the
 site. -/
@@ -128,11 +128,11 @@ object and the affine covers of the fibre products of its members. -/
 private noncomputable def fpqcFromAffSingOneHypercover (B : BigSite τ S) (X : B.category) :
     B.topology.OneHypercover X :=
   let E := fpqcFromAffSingAffineCover B X
-  let F : ∀ i j : E.I₀, PreZeroHypercover.{u + 1} (pullback (E.f i) (E.f j)) := fun i j =>
-    fpqcFromAffSingAffineCover B (pullback (E.f i) (E.f j))
+  let F : ∀ i j : E.I₀, PreZeroHypercover.{u + 1} (Limits.pullback (E.f i) (E.f j)) := fun i j =>
+    fpqcFromAffSingAffineCover B (Limits.pullback (E.f i) (E.f j))
   GrothendieckTopology.OneHypercover.mk' (E.refineOneHypercover F)
     (fpqcFromAffSingAffineCover_mem B X) fun i j => by
-      have h : (F i j).sieve₀ ∈ B.topology (pullback (E.f i) (E.f j)) :=
+      have h : (F i j).sieve₀ ∈ B.topology (Limits.pullback (E.f i) (E.f j)) :=
         fpqcFromAffSingAffineCover_mem B _
       rwa [← PreZeroHypercover.sieve₁'_refineOneHypercover E F i j] at h
 
@@ -214,7 +214,7 @@ private theorem fpqcFromAffSing_mem_of_factors {C : Type u} [Category.{v} C]
 surjective. -/
 private theorem fpqcFromAffSing_surjective_sigmaDesc {ι : Type u} {X : Scheme.{u}}
     (D : ι → Scheme.{u}) (d : ∀ i, D i ⟶ X) (h : ∀ x, ∃ i, ∃ z, d i z = x) :
-    Surjective (Sigma.desc d) := by
+    Surjective (Limits.Sigma.desc d) := by
   refine ⟨fun x => ?_⟩
   obtain ⟨i, z, hz⟩ := h x
   exact ⟨Sigma.ι D i z, by rwa [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]⟩
@@ -224,7 +224,7 @@ whose induced morphism out of their coproduct is surjective. -/
 private theorem fpqcFromAffSing_exists_affineOpens_surjective {X : Scheme.{u}}
     [CompactSpace X] (𝒰 : PreZeroHypercover.{v} X) [QuasiCompactCover 𝒰] :
     ∃ (n : ℕ) (s : Fin n → 𝒰.I₀) (V : ∀ k, (𝒰.X (s k)).Opens), (∀ k, IsAffineOpen (V k)) ∧
-      Surjective (Sigma.desc fun k : ULift.{u} (Fin n) => (V k.down).ι ≫ 𝒰.f (s k.down)) := by
+      Surjective (Limits.Sigma.desc fun k : ULift.{u} (Fin n) => (V k.down).ι ≫ 𝒰.f (s k.down)) := by
   obtain ⟨n, s, V, hV, hsurj⟩ := QuasiCompactCover.exists_isAffineOpen_of_isCompact 𝒰
     (show IsCompact (⊤ : X.Opens).carrier from isCompact_univ)
   refine ⟨n, s, V, hV, fpqcFromAffSing_surjective_sigmaDesc _ _ fun x => ?_⟩
@@ -257,14 +257,14 @@ private theorem fpqcFromAffSing_affine_cover_mem (B : BigSite τ S)
   let I := ULift.{u} (Fin n)
   let D : I → Scheme.{u} := fun i => (V i.down).toScheme
   let d : ∀ i, D i ⟶ G.obj X := fun i => (V i.down).ι ≫ 𝒰.f (s i.down)
-  have hsize (i : I) : (D i).size < B.cutoff :=
-    Scheme.size_lt_of_isOpenImmersion (V i.down).ι (E.X (s i.down)).left.property
-  have hD : (∐ D).size < B.cutoff :=
-    Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff (BigSite.aleph0_lt_cutoff_cof B)
+  have hsize (i : I) : (AlgebraicGeometry.Scheme.size (D i)) < B.cutoff :=
+    AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion (V i.down).ι (E.X (s i.down)).left.property
+  have hD : (AlgebraicGeometry.Scheme.size (∐ D)) < B.cutoff :=
+    AlgebraicGeometry.Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff (BigSite.aleph0_lt_cutoff_cof B)
       Cardinal.mk_le_aleph0 D hsize
-  let Y : B.category := Over.mk (ObjectProperty.homMk (Sigma.desc d ≫ X.hom.hom) :
-    (⟨∐ D, hD⟩ : SchemeBelow B.cutoff) ⟶ ⟨S, B.base_mem⟩)
-  let f : Y ⟶ X := Over.homMk (ObjectProperty.homMk (Sigma.desc d))
+  let Y : B.category := Over.mk (ObjectProperty.homMk (Limits.Sigma.desc d ≫ X.hom.hom) :
+    (⟨∐ D, hD⟩ : AlgebraicGeometry.SchemeBelow B.cutoff) ⟶ ⟨S, B.base_mem⟩)
+  let f : Y ⟶ X := Over.homMk (ObjectProperty.homMk (Limits.Sigma.desc d))
   have : ∀ i, IsAffine (D i) := fun i => hV i.down
   have hY : IsAffine Y.left.obj := inferInstanceAs (IsAffine (∐ D))
   have _ : IsZariskiLocalAtSource @Flat :=

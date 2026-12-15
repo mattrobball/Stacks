@@ -51,13 +51,15 @@ rather than pointwise.
 * [Stacks Project, Tag 0461](https://stacks.math.columbia.edu/tag/0461)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Flatness transports along a ring isomorphism which is a map of algebras. -/
 private lemma flat_of_ringEquiv_comp {R A B : Type*} [CommRing R] [CommRing A] [CommRing B]
@@ -75,17 +77,17 @@ containing the image of the point.
 This is how the chart arguments below obtain their affine opens: the slicing lemma fixes an
 affine chart `A` of the object scheme around `u`, and the charts of the arrow scheme and of the
 source fibre are then produced by this lemma rather than assumed. -/
-public lemma exists_isAffineOpen_mem_le_preimage {X Y : Scheme.{u}} (t : X ⟶ Y) (x : X)
+public lemma exists_isAffineOpen_mem_le_preimage {X Y : AlgebraicGeometry.Scheme.{u}} (t : X ⟶ Y) (x : X)
     {V : Y.Opens} (hx : t x ∈ V) :
-    ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ U ≤ t ⁻¹ᵁ V := by
+    ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ x ∈ U ∧ U ≤ t ⁻¹ᵁ V := by
   obtain ⟨U, hU, hxU, hUV⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := t ⁻¹ᵁ V) hx
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := t ⁻¹ᵁ V) hx
   exact ⟨U, hU, hxU, hUV⟩
 
 section AlgebraSquare
 
-variable {X Y : Scheme.{u}} (t : X ⟶ Y) {U : X.Opens} (hU : IsAffineOpen U) {Z : Scheme.{u}}
-  (gL : Z ⟶ Y) (hW : IsAffineOpen (pullback.snd gL t ⁻¹ᵁ U))
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (t : X ⟶ Y) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {Z : AlgebraicGeometry.Scheme.{u}}
+  (gL : Z ⟶ Y) (hW : AlgebraicGeometry.IsAffineOpen (pullback.snd gL t ⁻¹ᵁ U))
   (hsurj : Function.Surjective ((pullback.snd gL t).app U).hom) {w : Γ(X, U)}
   (hker : RingHom.ker ((pullback.snd gL t).app U).hom = Ideal.span {w})
   {z : ↥(pullback gL t)} (hz : pullback.snd gL t z ∈ U)
@@ -115,7 +117,7 @@ public theorem quotientStalkEquivStalkPullbackSndOfSpan_comp_mk :
       (Ideal.Quotient.mk _ (X.presheaf.germ U (pullback.snd gL t z) hz c)) =
     (pullback.snd gL t).stalkMap z (X.presheaf.germ U (pullback.snd gL t z) hz c)
   rw [quotientStalkEquivStalkPullbackSndOfSpan_mk_germ,
-    Scheme.Hom.germ_stalkMap_apply (pullback.snd gL t) U z hz c]
+    AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply (pullback.snd gL t) U z hz c]
 
 include hU hW hsurj hker in
 /-- **Flatness of the local ring of a base change cut out by one section.** Let `f : X ⟶ Y'` be a
@@ -129,7 +131,7 @@ This is the flatness half of the Cohen-Macaulayness of `pr₂ ≫ f` at `z`. The
 `Y'` because `quotientStalkEquivStalkPullbackSndOfSpan_comp_mk` identifies it, after the quotient
 map, with the local ring map of `pr₂`, and the local ring map of `pr₂ ≫ f` factors as the local
 ring map of `f` followed by that of `pr₂`. -/
-public theorem flat_stalk_pullback_snd_comp_of_flat_quotient {Y' : Scheme.{u}} (f : X ⟶ Y') :
+public theorem flat_stalk_pullback_snd_comp_of_flat_quotient {Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y') :
     letI _algX : Algebra (Y'.presheaf.stalk ((pullback.snd gL t ≫ f) z))
         (X.presheaf.stalk (pullback.snd gL t z)) :=
       (f.stalkMap (pullback.snd gL t z)).hom.toAlgebra
@@ -155,7 +157,7 @@ public theorem flat_stalk_pullback_snd_comp_of_flat_quotient {Y' : Scheme.{u}} (
   have hcomp : ((pullback.snd gL t ≫ f).stalkMap z).hom =
       ((pullback.snd gL t).stalkMap z).hom.comp (f.stalkMap (pullback.snd gL t z)).hom :=
     (congrArg CommRingCat.Hom.hom
-      (Scheme.Hom.stalkMap_comp (pullback.snd gL t) f z)).trans (CommRingCat.hom_comp _ _)
+      (AlgebraicGeometry.Scheme.Hom.stalkMap_comp (pullback.snd gL t) f z)).trans (CommRingCat.hom_comp _ _)
   have hgoal : (quotientStalkEquivStalkPullbackSndOfSpan t hU gL hW hsurj hker hz :
         _ →+* _).comp ((Ideal.Quotient.mk (Ideal.span
           {(X.presheaf.germ U (pullback.snd gL t z) hz).hom w})).comp
@@ -170,3 +172,4 @@ end AlgebraSquare
 end AlgebraicGeometry
 
 end
+end Stacks

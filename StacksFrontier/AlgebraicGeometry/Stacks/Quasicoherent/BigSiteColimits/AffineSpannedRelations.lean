@@ -61,16 +61,18 @@ All names below are in the namespace `AlgebraicGeometry.FibredSite` unless quali
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe y z v w u t m
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {x : 𝒳}
 
 /-- **The sections over the objects of a class are the base change of the sections over the base.**
@@ -121,7 +123,7 @@ over the ring of sections of the structure sheaf there, of restrictions of secti
 the slice is taken at. -/
 theorem globalSectionSpan_eq_top_of_hasSectionBaseChangeOn
     (hN : HasSectionBaseChangeOn B S hS p hp N Q) (W : Over x) (hW : Q W) :
-    N.globalSectionSpan (Over.mkIdTerminal (X := x)) W = ⊤ := by
+    (SheafOfModules.globalSectionSpan (N := N) (Over.mkIdTerminal (X := x)) W) = ⊤ := by
   let mNT : Module Γ((BigFppfOver.toScheme B S hS).obj (p.obj x), ⊤)
       (N.val.obj (op (Over.mk (𝟙 x)))) := inferInstanceAs (Module
     (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op (Over.mk (𝟙 x))))
@@ -177,7 +179,7 @@ theorem globalSectionSpan_eq_top_ker_of_hasSectionBaseChangeOn
     (k : Z ⟶ P₂) (hk : k ≫ b₂ = 0) (hZ : IsLimit (KernelFork.ofι k hk))
     (hx : IsAffineOver B S hS (p.obj x))
     (W : Over x) (hQW : Q W) (hW : IsAffineOver B S hS (p.obj W.left)) :
-    Z.globalSectionSpan (Over.mkIdTerminal (X := x)) W = ⊤ := by
+    (SheafOfModules.globalSectionSpan (N := Z) (Over.mkIdTerminal (X := x)) W) = ⊤ := by
   let mP₂T : Module Γ((BigFppfOver.toScheme B S hS).obj (p.obj x), ⊤)
       (P₂.val.obj (op (Over.mk (𝟙 x)))) := inferInstanceAs (Module
     (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op (Over.mk (𝟙 x))))
@@ -255,7 +257,7 @@ theorem globalSectionSpan_eq_top_ker_of_hasSectionBaseChangeOn
     hP₂bij.2 (hN W hQW).1 hsurj₂ hzk
   have hspan : ∀ q ∈ Submodule.span Γ((BigFppfOver.toScheme B S hS).obj (p.obj W.left), ⊤)
       (rP₂ '' (LinearMap.ker bT₂ : Set (P₂.val.obj (op (Over.mk (𝟙 x)))))),
-      ∃ ζ ∈ Z.globalSectionSpan (Over.mkIdTerminal (X := x)) W, k.val.app (op W) ζ = q := by
+      ∃ ζ ∈ (SheafOfModules.globalSectionSpan (N := Z) (Over.mkIdTerminal (X := x)) W), k.val.app (op W) ζ = q := by
     intro q hq
     induction hq using Submodule.span_induction with
     | mem q hq =>
@@ -321,7 +323,7 @@ theorem surjective_val_app_mkId_of_epi_of_hasSectionBaseChangeOn
       (fun i => (BigFppfOver.toScheme B S hS).obj (p.obj (Y i).left))
       (fun i => (BigFppfOver.toScheme B S hS).map
         (p.map (Over.mkIdTerminal.from (Y i) : Y i ⟶ Over.mk (𝟙 x)).left)) ∈
-      Scheme.fppfPrecoverage
+      AlgebraicGeometry.Scheme.fppfPrecoverage
         ((BigFppfOver.toScheme B S hS).obj (p.obj (Over.mk (𝟙 x)).left)) := by
     simpa only [hg] using hfppf
   refine ⟨Fin m, Y, fun i => Over.mkIdTerminal.from (Y i),
@@ -427,10 +429,10 @@ theorem hasSpannedRelationsOn_of_hasSectionBaseChangeOn
     (hQfac : ∀ (W : Over x) (j : ι), (W ⟶ Y j) → IsAffineOver B S hS (p.obj W.left) → Q W)
     (hM : HasSectionBaseChangeOn B S hS p hp
       (SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u} M) Q) :
-    M.HasSpannedRelationsOn (Over.mkIdTerminal (X := x)) Q := by
+    (SheafOfModules.HasSpannedRelationsOn (M := M) (Over.mkIdTerminal (X := x)) Q) := by
   have _ : HasSheafify ((BigFppfOver.associatedTopology B S hS p .fppf).over x)
       AddCommGrpCat.{max v w u} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max v w u, w, max v w} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max v w u, w, max v w} _
   have _ : ((BigFppfOver.associatedTopology B S hS p .fppf).over x).WEqualsLocallyBijective
       AddCommGrpCat.{max v w u} :=
     SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max v w u, max v w, w} _
@@ -451,7 +453,7 @@ theorem hasSpannedRelationsOn_over_of_hasSectionBaseChangeOn
     (hM : HasSectionBaseChangeOn B S hS p hp
       (SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u} M)
       fun W => IsAffineOver B S hS (p.obj W.left) ∧ ∃ j, Nonempty (W ⟶ Y j)) :
-    M.HasSpannedRelationsOn (Over.mkIdTerminal (X := x))
+    (SheafOfModules.HasSpannedRelationsOn (M := M) (Over.mkIdTerminal (X := x)))
       fun W => IsAffineOver B S hS (p.obj W.left) ∧ ∃ j, Nonempty (W ⟶ Y j) :=
   hasSpannedRelationsOn_of_hasSectionBaseChangeOn B S hS p hp M hx (fun _ h => h.1) g hcov
     (fun _ j c hW => ⟨hW, j, ⟨c⟩⟩) hM
@@ -468,7 +470,7 @@ theorem hasLocallySpannedRelations_of_hasSectionBaseChangeOn
     (hM : HasSectionBaseChangeOn B S hS p hp
       (SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u} M)
       fun W => IsAffineOver B S hS (p.obj W.left) ∧ ∃ j, Nonempty (W ⟶ Y j)) :
-    M.HasLocallySpannedRelations (Over.mkIdTerminal (X := x)) :=
+    (SheafOfModules.HasLocallySpannedRelations (M := M) (Over.mkIdTerminal (X := x))) :=
   hasLocallySpannedRelations_over_of_cover B S hS p hp x (Over.mkIdTerminal (X := x)) M Y g hcov
     (hasSpannedRelationsOn_over_of_hasSectionBaseChangeOn B S hS p hp M hx g hcov hM)
 
@@ -482,7 +484,7 @@ theorem isLocallySpannedBySections_of_hasSectionBaseChangeOn
     (hM : HasSectionBaseChangeOn B S hS p hp
       (SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u} M)
       fun W => IsAffineOver B S hS (p.obj W.left) ∧ ∃ j, Nonempty (W ⟶ Y j)) :
-    M.IsLocallySpannedBySections (Over.mkIdTerminal (X := x)) :=
+    (SheafOfModules.IsLocallySpannedBySections (N := M) (Over.mkIdTerminal (X := x))) :=
   isLocallySpannedBySections_over_of_forall_affine_of_cover B S hS p hp x
     (Over.mkIdTerminal (X := x)) M Y g hcov fun j W hW a => by
       refine Submodule.eq_top_iff'.2 fun n => ?_
@@ -503,8 +505,8 @@ theorem isLocallySpannedBySections_and_hasLocallySpannedRelations_of_hasSectionB
     (hM : HasSectionBaseChangeOn B S hS p hp
       (SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u} M)
       fun W => IsAffineOver B S hS (p.obj W.left) ∧ ∃ j, Nonempty (W ⟶ Y j)) :
-    M.IsLocallySpannedBySections (Over.mkIdTerminal (X := x)) ∧
-      M.HasLocallySpannedRelations (Over.mkIdTerminal (X := x)) :=
+    (SheafOfModules.IsLocallySpannedBySections (N := M) (Over.mkIdTerminal (X := x))) ∧
+      (SheafOfModules.HasLocallySpannedRelations (M := M) (Over.mkIdTerminal (X := x))) :=
   ⟨isLocallySpannedBySections_of_hasSectionBaseChangeOn B S hS p hp M g hcov hM,
     hasLocallySpannedRelations_of_hasSectionBaseChangeOn B S hS p hp M hx g hcov hM⟩
 
@@ -524,7 +526,7 @@ theorem isAffineLocallySpanned_of_hasSectionBaseChangeOn
     (hbc : ∀ (i : AffineObjects B S hS p)
       (N : SheafOfModules.{u}
         ((ringStructureSheafCore B S hS p hp .fppf).over (affineObj B S hS p i))),
-      N.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite N) →
         ∃ (ι : Type z) (Y : ι → Over (affineObj B S hS p i))
           (g : ∀ j, Y j ⟶ Over.mk (𝟙 (affineObj B S hS p i))),
           Sieve.ofArrows Y g ∈ ((BigFppfOver.associatedTopology B S hS p .fppf).over
@@ -540,3 +542,4 @@ theorem isAffineLocallySpanned_of_hasSectionBaseChangeOn
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

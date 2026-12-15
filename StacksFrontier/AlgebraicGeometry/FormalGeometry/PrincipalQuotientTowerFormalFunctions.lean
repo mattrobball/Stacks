@@ -71,7 +71,7 @@ leaving the choice to instance search, which in this import closure may answer w
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsOverBase (derivedSectionsOver)
 open Stacks.Algebraization.PrincipalQuotientTower (mulF quotientTower)
 open Stacks.Algebraization.PrincipalQuotientTowerCompletion (derivedSectionsModule)
@@ -159,7 +159,7 @@ theorem exists_shortExact_middleColumn_quotients
     letI : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} A)) :=
       Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
     ∀ (Ehat : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))),
-      IsDerivedLimit (Ksys (mulF X ρ f ℱ)) Ehat →
+      CategoryTheory.Pretriangulated.IsDerivedLimit (Ksys (mulF X ρ f ℱ)) Ehat →
     let Fhat : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) :=
       (DerivedCategory.singleFunctor
         (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj

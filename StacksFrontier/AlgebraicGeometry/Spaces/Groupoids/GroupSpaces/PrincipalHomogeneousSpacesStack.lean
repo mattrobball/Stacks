@@ -67,16 +67,18 @@ identified by its universal property (`AlgebraicGeometry.Space.TorsorsFor.eq_com
 * [Stacks Project, Tag 03ZZ](https://stacks.math.columbia.edu/tag/03ZZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory MonObj
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u} {hB : IsAlgebraicSpace 𝒞 S hS B}
   {G : GroupAlgebraicSpace 𝒞 S hS B hB} {P : CoveringPredicate 𝒞 S hS}
 
@@ -110,12 +112,12 @@ variable (hB G P) in
 /-- A restriction of a torsor along a morphism `g` of the site, given by a morphism of torsors
 whose morphism of bases is `g`; it is strongly cartesian because the category is fibred in
 groupoids. -/
-def restrictionOfBase (hp : (projection hB G P).IsFiberedInGroupoids)
+def restrictionOfBase (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (projection hB G P)))
     {V W : BigFppfOver 𝒞 S hS} (g : W ⟶ V) {x : TorsorsFor hB G P}
     (hx : (projection hB G P).obj x = V) (pt : TorsorsFor hB G P)
     (hpt : (projection hB G P).obj pt = W) (hom : pt ⟶ x)
     (h : Hom.base hom = eqToHom hpt ≫ g ≫ eqToHom hx.symm) :
-    Functor.Restriction (projection hB G P) g x hx where
+    CategoryTheory.Functor.Restriction (projection hB G P) g x hx where
   pt := pt
   hpt := hpt
   hom := hom
@@ -130,11 +132,11 @@ def restrictionOfBase (hp : (projection hB G P).IsFiberedInGroupoids)
 morphism of the site whose morphism of total spaces factors the one through the other. -/
 theorem eq_compTo_of {U V W : BigFppfOver 𝒞 S hS} {x : TorsorsFor hB G P}
     {hx : (projection hB G P).obj x = U} (g : W ⟶ V) (f : V ⟶ U) {l : W ⟶ U}
-    (hl : l = g ≫ f) (r : Functor.Restriction (projection hB G P) f x hx)
-    (s : Functor.Restriction (projection hB G P) l x hx) (ψ : s.pt ⟶ r.pt)
+    (hl : l = g ≫ f) (r : CategoryTheory.Functor.Restriction (projection hB G P) f x hx)
+    (s : CategoryTheory.Functor.Restriction (projection hB G P) l x hx) (ψ : s.pt ⟶ r.pt)
     (hb : Hom.base ψ = eqToHom s.hpt ≫ g ≫ eqToHom r.hpt.symm)
     (hm : Hom.map ψ ≫ Hom.map r.hom = Hom.map s.hom) :
-    ψ = Functor.Restriction.compTo (projection hB G P) g f hl r s := by
+    ψ = CategoryTheory.Functor.Restriction.compTo (projection hB G P) g f hl r s := by
   subst hl
   have hr : r.pt.base = V := r.hpt
   have hs : s.pt.base = W := s.hpt
@@ -144,7 +146,7 @@ theorem eq_compTo_of {U V W : BigFppfOver 𝒞 S hS} {x : TorsorsFor hB G P}
   have hsb : Hom.base s.hom = eqToHom hs ≫ (g ≫ f) ≫ eqToHom hx'.symm :=
     base_eq_of_isHomLift s.hom _ s.isHomLift
   have hb' : Hom.base ψ = eqToHom hs ≫ g ≫ eqToHom hr.symm := hb
-  refine Functor.Restriction.eq_compTo g f rfl r s ψ
+  refine CategoryTheory.Functor.Restriction.eq_compTo g f rfl r s ψ
     (IsHomLift.of_fac' _ g ψ s.hpt r.hpt hb) (Hom.ext ?_ hm)
   change Hom.base ψ ≫ Hom.base r.hom = Hom.base s.hom
   rw [hb', hrb, hsb]
@@ -183,7 +185,7 @@ theorem exists_glued_sec {U : BigFppfOver 𝒞 S hS} {I : Type w} {V : I → Big
     {hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j}
     {hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j}
     {hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k}
-    (D : Functor.DescentDatum (projection hB G) V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk
+    (D : CategoryTheory.Functor.DescentDatum (projection hB G) V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk
       q₁ q₂ q₃ hq₁ hq₂ hq₃) :
     ∃ b : yoneda.obj U ⟶ B, ∀ i,
       yoneda.map (eqToHom (show (D.x i).base = V i from D.hx i) ≫ f i) ≫ b = (D.x i).sec := by
@@ -240,7 +242,7 @@ open TorsorsFor
 /-- A morphism of the fibre category is an isomorphism. -/
 theorem isIso_of_fibreHom {T T' : PrincipalHomogeneousSpaces hB G} {V : BigFppfOver 𝒞 S hS}
     (φ : T ⟶ T') (ha : (projection hB G).obj T = V) (hb : (projection hB G).obj T' = V)
-    (h : Functor.FibreHom (projection hB G) T T' ha hb φ) : IsIso φ := by
+    (h : CategoryTheory.Functor.FibreHom (projection hB G) T T' ha hb φ) : IsIso φ := by
   have ha' : T.base = V := ha
   have hb' : T'.base = V := hb
   have hbase : Hom.base φ = eqToHom ha' ≫ eqToHom hb'.symm := base_eq_of_isHomLift _ _ h
@@ -250,7 +252,7 @@ theorem isIso_of_fibreHom {T T' : PrincipalHomogeneousSpaces hB G} {V : BigFppfO
 /-- The morphism of bases of a morphism of the fibre category, as the conjugate of an identity. -/
 theorem base_eq_of_fibreHom {T T' : PrincipalHomogeneousSpaces hB G} {V : BigFppfOver 𝒞 S hS}
     (φ : T ⟶ T') (ha : (projection hB G).obj T = V) (hb : (projection hB G).obj T' = V)
-    (h : Functor.FibreHom (projection hB G) T T' ha hb φ) :
+    (h : CategoryTheory.Functor.FibreHom (projection hB G) T T' ha hb φ) :
     Hom.base φ = eqToHom (show T.base = V from ha) ≫ 𝟙 V ≫
       eqToHom (show T'.base = V from hb).symm := by
   rw [Category.id_comp]
@@ -263,7 +265,7 @@ has its section of `B` factoring through `b`. -/
 theorem sec_restriction {V W : BigFppfOver 𝒞 S hS} (T : PrincipalHomogeneousSpaces hB G)
     (hT : (projection hB G).obj T = V) (g₀ : V ⟶ U)
     (hs : yoneda.map (eqToHom (show T.base = _ from hT) ≫ g₀) ≫ b = T.sec) (g : W ⟶ V)
-    (r : Functor.Restriction (projection hB G) g T hT) :
+    (r : CategoryTheory.Functor.Restriction (projection hB G) g T hT) :
     yoneda.map (eqToHom (show r.pt.base = _ from r.hpt) ≫ g ≫ g₀) ≫ b = r.pt.sec := by
   have e := yoneda_map_comp_eqToHom (Hom.base r.hom) r.hpt hT g
     (base_eq_of_isHomLift _ _ r.isHomLift) g₀ (g ≫ g₀) rfl
@@ -275,8 +277,8 @@ restriction of the corresponding principal homogeneous space under `U ×_{b, B} 
 def ofBaseRestriction {V W : BigFppfOver 𝒞 S hS} (T : PrincipalHomogeneousSpaces hB G)
     (hT : (projection hB G).obj T = V) (g₀ : V ⟶ U)
     (hs : yoneda.map (eqToHom (show T.base = _ from hT) ≫ g₀) ≫ b = T.sec) (g : W ⟶ V)
-    (r : Functor.Restriction (projection hB G) g T hT) :
-    Functor.Restriction
+    (r : CategoryTheory.Functor.Restriction (projection hB G) g T hT) :
+    CategoryTheory.Functor.Restriction
       (projection (isAlgebraicSpace_yoneda 𝒞 S hS U) (fppfPullbackGroup hB G U b)) g
       (ofBase _ b T (yoneda.map (eqToHom (show T.base = _ from hT) ≫ g₀)) hs) hT :=
   restrictionOfBase _ _ _
@@ -296,11 +298,11 @@ theorem compTo_ofBaseRestriction {U' V W : BigFppfOver 𝒞 S hS}
     (T : PrincipalHomogeneousSpaces hB G) (hT : (projection hB G).obj T = U') (g₀ : U' ⟶ U)
     (hs : yoneda.map (eqToHom (show T.base = _ from hT) ≫ g₀) ≫ b = T.sec) (g : W ⟶ V)
     (f : V ⟶ U') {l : W ⟶ U'}
-    (hl : l = g ≫ f) (r : Functor.Restriction (projection hB G) f T hT)
-    (s : Functor.Restriction (projection hB G) l T hT) :
-    Functor.Restriction.compTo _ g f hl (ofBaseRestriction b T hT g₀ hs f r)
+    (hl : l = g ≫ f) (r : CategoryTheory.Functor.Restriction (projection hB G) f T hT)
+    (s : CategoryTheory.Functor.Restriction (projection hB G) l T hT) :
+    CategoryTheory.Functor.Restriction.compTo _ g f hl (ofBaseRestriction b T hT g₀ hs f r)
         (ofBaseRestriction b T hT g₀ hs l s) =
-      ofBaseHom _ b (Functor.Restriction.compTo _ g f hl r s) _ _
+      ofBaseHom _ b (CategoryTheory.Functor.Restriction.compTo _ g f hl r s) _ _
         (sec_restriction b T hT g₀ hs l s) (sec_restriction b T hT g₀ hs f r)
         (yoneda_map_comp_eqToHom _ s.hpt r.hpt g (Restriction.compTo_base T hT f g hl r s)
           (f ≫ g₀) (l ≫ g₀) (by rw [hl, Category.assoc])) :=
@@ -308,42 +310,42 @@ theorem compTo_ofBaseRestriction {U' V W : BigFppfOver 𝒞 S hS}
   refine (eq_compTo_of g f hl (ofBaseRestriction b T hT g₀ hs f r)
     (ofBaseRestriction b T hT g₀ hs l s) _ ?_ ?_).symm
   · exact Restriction.compTo_base T hT f g hl r s
-  · exact congrArg Hom.map (Functor.Restriction.compTo_hom _ g f hl r s)
+  · exact congrArg Hom.map (CategoryTheory.Functor.Restriction.compTo_hom _ g f hl r s)
 
 /-- The comparison of a restriction with the identity restriction, read under
 `U ×_{b, B} G`. -/
 theorem compTo_id_ofBaseRestriction {U' W : BigFppfOver 𝒞 S hS}
     (T : PrincipalHomogeneousSpaces hB G) (hT : (projection hB G).obj T = U') (g₀ : U' ⟶ U)
     (hs : yoneda.map (eqToHom (show T.base = _ from hT) ≫ g₀) ≫ b = T.sec) (g : W ⟶ U') {l : W ⟶ U'}
-    (hl : l = g ≫ 𝟙 U') (s : Functor.Restriction (projection hB G) l T hT) :
-    Functor.Restriction.compTo
+    (hl : l = g ≫ 𝟙 U') (s : CategoryTheory.Functor.Restriction (projection hB G) l T hT) :
+    CategoryTheory.Functor.Restriction.compTo
         (projection (isAlgebraicSpace_yoneda 𝒞 S hS U) (fppfPullbackGroup hB G U b)) g (𝟙 U') hl
-        (Functor.Restriction.id _
+        (CategoryTheory.Functor.Restriction.id _
           (ofBase _ b T (yoneda.map (eqToHom (show T.base = _ from hT) ≫ g₀)) hs) hT)
         (ofBaseRestriction b T hT g₀ hs l s) =
-      ofBaseHom _ b (Functor.Restriction.compTo _ g (𝟙 U') hl (Functor.Restriction.id _ _ hT) s)
+      ofBaseHom _ b (CategoryTheory.Functor.Restriction.compTo _ g (𝟙 U') hl (CategoryTheory.Functor.Restriction.id _ _ hT) s)
         _ _ (sec_restriction b T hT g₀ hs l s) hs
         (yoneda_map_comp_eqToHom _ s.hpt hT g
-          (Restriction.compTo_base T hT (𝟙 U') g hl (Functor.Restriction.id _ _ hT) s)
+          (Restriction.compTo_base T hT (𝟙 U') g hl (CategoryTheory.Functor.Restriction.id _ _ hT) s)
           g₀ (l ≫ g₀) (by rw [hl, Category.comp_id])) :=
   by
   refine (eq_compTo_of g (𝟙 U') hl
-    (Functor.Restriction.id _
+    (CategoryTheory.Functor.Restriction.id _
       (ofBase _ b T (yoneda.map (eqToHom (show T.base = _ from hT) ≫ g₀)) hs) hT)
     (ofBaseRestriction b T hT g₀ hs l s) _ ?_ ?_).symm
-  · exact Restriction.compTo_base T hT (𝟙 U') g hl (Functor.Restriction.id _ _ hT) s
-  · exact congrArg Hom.map (Functor.Restriction.compTo_hom _ g (𝟙 U') hl
-      (Functor.Restriction.id _ _ hT) s)
+  · exact Restriction.compTo_base T hT (𝟙 U') g hl (CategoryTheory.Functor.Restriction.id _ _ hT) s
+  · exact congrArg Hom.map (CategoryTheory.Functor.Restriction.compTo_hom _ g (𝟙 U') hl
+      (CategoryTheory.Functor.Restriction.id _ _ hT) s)
 
 /-- A morphism of the fibre category of `G-Principal` lies over the identity when read under
 `U ×_{b, B} G`. -/
 theorem fibreHom_ofBaseHom {T₁ T₂ : PrincipalHomogeneousSpaces hB G} {V : BigFppfOver 𝒞 S hS}
     (φ : T₁ ⟶ T₂) (h₁ : (projection hB G).obj T₁ = V) (h₂ : (projection hB G).obj T₂ = V)
-    (hφ : Functor.FibreHom (projection hB G) T₁ T₂ h₁ h₂ φ)
+    (hφ : CategoryTheory.Functor.FibreHom (projection hB G) T₁ T₂ h₁ h₂ φ)
     (s₁ : yoneda.obj T₁.base ⟶ yoneda.obj U) (s₂ : yoneda.obj T₂.base ⟶ yoneda.obj U)
     (e₁ : s₁ ≫ b = T₁.sec) (e₂ : s₂ ≫ b = T₂.sec)
     (hs : yoneda.map (Hom.base φ) ≫ s₂ = s₁) :
-    Functor.FibreHom (projection (isAlgebraicSpace_yoneda 𝒞 S hS U) (fppfPullbackGroup hB G U b))
+    CategoryTheory.Functor.FibreHom (projection (isAlgebraicSpace_yoneda 𝒞 S hS U) (fppfPullbackGroup hB G U b))
       (ofBase _ b T₁ s₁ e₁) (ofBase _ b T₂ s₂ e₂) h₁ h₂ (ofBaseHom _ b φ s₁ s₂ e₁ e₂ hs) := by
   refine IsHomLift.of_fac' _ _ _ rfl rfl ?_
   rw [eqToHom_refl, eqToHom_refl, Category.id_comp, Category.comp_id]
@@ -377,9 +379,9 @@ def toBaseRestriction {V W : BigFppfOver 𝒞 S hS}
     (A : PrincipalHomogeneousSpaces (isAlgebraicSpace_yoneda 𝒞 S hS U) (fppfPullbackGroup hB G U b))
     (hA : (projection (isAlgebraicSpace_yoneda 𝒞 S hS U) (fppfPullbackGroup hB G U b)).obj A = V)
     (g : W ⟶ V)
-    (r : Functor.Restriction
+    (r : CategoryTheory.Functor.Restriction
       (projection (isAlgebraicSpace_yoneda 𝒞 S hS U) (fppfPullbackGroup hB G U b)) g A hA) :
-    Functor.Restriction (projection hB G) g (toBase _ b A) hA :=
+    CategoryTheory.Functor.Restriction (projection hB G) g (toBase _ b A) hA :=
   restrictionOfBase _ _ _ (projection_isFiberedInGroupoids hB G) g (x := toBase _ b A) hA
     (toBase _ b r.pt) r.hpt (toBaseHom _ b r.hom) (base_eq_of_isHomLift r.hom _ r.isHomLift)
 
@@ -389,17 +391,17 @@ theorem compTo_toBaseRestriction {U' V W : BigFppfOver 𝒞 S hS}
     (A : PrincipalHomogeneousSpaces (isAlgebraicSpace_yoneda 𝒞 S hS U) (fppfPullbackGroup hB G U b))
     (hA : (projection (isAlgebraicSpace_yoneda 𝒞 S hS U) (fppfPullbackGroup hB G U b)).obj A = U')
     (g : W ⟶ V) (f : V ⟶ U') {l : W ⟶ U'} (hl : l = g ≫ f)
-    (r : Functor.Restriction
+    (r : CategoryTheory.Functor.Restriction
       (projection (isAlgebraicSpace_yoneda 𝒞 S hS U) (fppfPullbackGroup hB G U b)) f A hA)
-    (s : Functor.Restriction
+    (s : CategoryTheory.Functor.Restriction
       (projection (isAlgebraicSpace_yoneda 𝒞 S hS U) (fppfPullbackGroup hB G U b)) l A hA) :
-    Functor.Restriction.compTo _ g f hl (toBaseRestriction b A hA f r)
+    CategoryTheory.Functor.Restriction.compTo _ g f hl (toBaseRestriction b A hA f r)
         (toBaseRestriction b A hA l s) =
-      toBaseHom _ b (Functor.Restriction.compTo _ g f hl r s) := by
+      toBaseHom _ b (CategoryTheory.Functor.Restriction.compTo _ g f hl r s) := by
   refine (eq_compTo_of g f hl (toBaseRestriction b A hA f r)
     (toBaseRestriction b A hA l s) _ ?_ ?_).symm
   · exact Restriction.compTo_base A hA f g hl r s
-  · exact congrArg Hom.map (Functor.Restriction.compTo_hom _ g f hl r s)
+  · exact congrArg Hom.map (CategoryTheory.Functor.Restriction.compTo_hom _ g f hl r s)
 
 /-- The morphism of bases of a morphism to an object read back from `U ×_{b, B} G`. -/
 theorem base_toBaseHom_comp
@@ -425,10 +427,10 @@ theorem fibreHom_toBaseHom_comp {V : BigFppfOver 𝒞 S hS}
     {hs : s ≫ b = T.sec} (ψ : A ⟶ ofBase _ b T s hs)
     (h₁ : (projection (isAlgebraicSpace_yoneda 𝒞 S hS U) (fppfPullbackGroup hB G U b)).obj A = V)
     (h₂ : (projection hB G).obj T = V)
-    (hψ : Functor.FibreHom
+    (hψ : CategoryTheory.Functor.FibreHom
       (projection (isAlgebraicSpace_yoneda 𝒞 S hS U) (fppfPullbackGroup hB G U b)) A
       (ofBase _ b T s hs) h₁ h₂ ψ) :
-    Functor.FibreHom (projection hB G) (toBase _ b A) T h₁ h₂
+    CategoryTheory.Functor.FibreHom (projection hB G) (toBase _ b A) T h₁ h₂
       (toBaseHom _ b ψ ≫ toBaseOfBase _ b T s hs) := by
   refine IsHomLift.of_fac' _ _ _ rfl rfl ?_
   rw [eqToHom_refl, eqToHom_refl, Category.id_comp, Category.comp_id]
@@ -442,18 +444,18 @@ theorem isRestrictionOf_toBase {Ux V W : BigFppfOver 𝒞 S hS}
     (T : PrincipalHomogeneousSpaces hB G) (hT : (projection hB G).obj T = V) (g₀ : V ⟶ U)
     (hs : yoneda.map (eqToHom (show T.base = V from hT) ≫ g₀) ≫ b = T.sec)
     (fx : V ⟶ Ux) (g : W ⟶ V) {mx : W ⟶ Ux} (hfx : mx = g ≫ fx) (hfy : g = g ≫ 𝟙 V)
-    (xr' : Functor.Restriction
+    (xr' : CategoryTheory.Functor.Restriction
       (projection (isAlgebraicSpace_yoneda 𝒞 S hS U) (fppfPullbackGroup hB G U b)) fx A hA)
-    (xrW' : Functor.Restriction
+    (xrW' : CategoryTheory.Functor.Restriction
       (projection (isAlgebraicSpace_yoneda 𝒞 S hS U) (fppfPullbackGroup hB G U b)) mx A hA)
-    (rT : Functor.Restriction (projection hB G) g T hT)
+    (rT : CategoryTheory.Functor.Restriction (projection hB G) g T hT)
     (ψ' : xr'.pt ⟶ ofBase _ b T _ hs) (ψW' : xrW'.pt ⟶ (ofBaseRestriction b T hT g₀ hs g rT).pt)
-    (h : Functor.IsRestrictionOf _ g hfx hfy xr'
-      (Functor.Restriction.id _
+    (h : CategoryTheory.Functor.IsRestrictionOf _ g hfx hfy xr'
+      (CategoryTheory.Functor.Restriction.id _
         (ofBase _ b T (yoneda.map (eqToHom (show T.base = V from hT) ≫ g₀)) hs) hT) xrW'
       (ofBaseRestriction b T hT g₀ hs g rT) ψ' ψW') :
-    Functor.IsRestrictionOf (projection hB G) g hfx hfy (toBaseRestriction b A hA fx xr')
-      (Functor.Restriction.id _ T hT) (toBaseRestriction b A hA mx xrW') rT
+    CategoryTheory.Functor.IsRestrictionOf (projection hB G) g hfx hfy (toBaseRestriction b A hA fx xr')
+      (CategoryTheory.Functor.Restriction.id _ T hT) (toBaseRestriction b A hA mx xrW') rT
       (toBaseHom _ b ψ' ≫ toBaseOfBase _ b T _ hs)
       (toBaseHom _ b ψW' ≫ toBaseOfBase _ b rT.pt _ (sec_restriction b T hT g₀ hs g rT)) := by
   have L := compTo_toBaseRestriction b A hA g fx hfx xr' xrW'
@@ -514,10 +516,10 @@ through `b : U ⟶ B`, read as a descent datum of principal homogeneous spaces u
 `H = U ×_{b, B} G`: every object keeps its total space and its morphisms, and its acting group
 `V_i ×_{b_i, B} G` is identified with `V_i ×_U H` by `groupCompIso`. -/
 def descentDatumOfBase
-    (D : Functor.DescentDatum (projection hB G) V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk
+    (D : CategoryTheory.Functor.DescentDatum (projection hB G) V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk
       q₁ q₂ q₃ hq₁ hq₂ hq₃)
     (hb : ∀ i, yoneda.map (eqToHom (show (D.x i).base = V i from D.hx i) ≫ f i) ≫ b = (D.x i).sec) :
-    Functor.DescentDatum
+    CategoryTheory.Functor.DescentDatum
       (projection (isAlgebraicSpace_yoneda 𝒞 S hS U) (fppfPullbackGroup hB G U b)) V f Vij
       pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃ where
   x i := ofBase _ b (D.x i)
@@ -620,12 +622,12 @@ def descentDatumOfBase
 `G-Principal`: the descended principal homogeneous space under `H` is read back as an object of
 `G-Principal`, with the same total space and the same morphisms. -/
 theorem isEffective_of_isEffective_descentDatumOfBase
-    (D : Functor.DescentDatum (projection hB G) V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk
+    (D : CategoryTheory.Functor.DescentDatum (projection hB G) V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk
       q₁ q₂ q₃ hq₁ hq₂ hq₃)
     (hb : ∀ i, yoneda.map (eqToHom (show (D.x i).base = V i from D.hx i) ≫ f i) ≫ b = (D.x i).sec)
     (h : (descentDatumOfBase b D hb).IsEffective) : D.IsEffective := by
   obtain ⟨x', hx', xr', ψ', hψf, -, hov⟩ := h
-  have hfib : ∀ i, Functor.FibreHom (projection hB G) (toBase _ b (xr' i).pt) (D.x i)
+  have hfib : ∀ i, CategoryTheory.Functor.FibreHom (projection hB G) (toBase _ b (xr' i).pt) (D.x i)
       (xr' i).hpt (D.hx i) (toBaseHom _ b (ψ' i) ≫ toBaseOfBase _ b (D.x i) _ (hb i)) :=
     fun i => fibreHom_toBaseHom_comp b (ψ' i) (xr' i).hpt (D.hx i) (hψf i)
   refine ⟨toBase _ b x', hx', fun i => toBaseRestriction b x' hx' (f i) (xr' i),
@@ -700,7 +702,7 @@ def PrincipalHomogeneousSpaceDescent : Prop :=
       (hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j)
       (hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j)
       (hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k)
-      (D : Functor.DescentDatum
+      (D : CategoryTheory.Functor.DescentDatum
         (PrincipalHomogeneousSpaces.projection (isAlgebraicSpace_yoneda 𝒞 S hS U) H)
         V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃),
       (∀ i, (D.x i).sec = yoneda.map (eqToHom (show (D.x i).base = V i from D.hx i) ≫ f i)) →
@@ -740,7 +742,7 @@ space an object of the slice over a representable presheaf of the set-sized big 
 @[stacks 04UP "p : G-Principal ⥤ (Sch/S)_fppf is a stack in groupoids once principal homogeneous \
 spaces descend along fppf coverings as in (1)-(4)"]
 theorem isStackInGroupoids_of_descent (h : PrincipalHomogeneousSpaceDescent.{w} 𝒞 S hS) :
-    Functor.IsStackInGroupoids.{w} (projection hB G) (BigFppfOver.topology 𝒞 S hS) where
+    CategoryTheory.Functor.IsStackInGroupoids.{w} (projection hB G) (BigFppfOver.topology 𝒞 S hS) where
   isFiberedInGroupoids := projection_isFiberedInGroupoids hB G
   isom_isSheaf := by
     intro U x y hx hy I V f hf Vij pr₁ pr₂ hVij xr yr xrij yrij
@@ -758,3 +760,4 @@ end PrincipalHomogeneousSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

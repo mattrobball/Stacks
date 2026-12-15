@@ -62,14 +62,16 @@ The curves statement assembled from these pieces, with (F) + (G), is
 * [Stacks Project, Tag 0D5A](https://stacks.math.columbia.edu/tag/0D5A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Deformation.Artin
 open Deformation.Artin.SquareZeroTower
 
 universe u v w
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Special towers: the boundary between (A) and (G) -/
 
@@ -84,17 +86,17 @@ pairwise distinct closed points `uₙ`; only its annihilator is recorded. -/
 structure IsSpecialTower : Prop where
   isNoetherianRing : IsNoetherianRing (R 0)
   exists_points : ∃ 𝔪 : ℕ → Ideal (R 0),
-    (∀ n, (𝔪 n).IsMaximal) ∧ Pairwise (fun n m => 𝔪 n ≠ 𝔪 m) ∧
+    (∀ n, (𝔪 n).IsMaximal) ∧ _root_.Pairwise (fun n m => 𝔪 n ≠ 𝔪 m) ∧
     ∀ n (r : R (n + 1)), toBase f (n + 1) r ∈ 𝔪 n → ∀ z ∈ RingHom.ker (f n), r * z = 0
 
 /-- The projection `lim Rₙ → Rₙ`. -/
-abbrev towerLimitProj (n : ℕ) : limit f →+* R n :=
-  (Pi.evalRingHom R n).comp (limit f).subtype
+abbrev towerLimitProj (n : ℕ) : SquareZeroTower.limit f →+* R n :=
+  (Pi.evalRingHom R n).comp (SquareZeroTower.limit f).subtype
 
 /-- The transition map `Rₙ₊₁ → Rₙ`, as a map of `lim Rₙ`-algebras. -/
 def towerTransitionAlgHom (n : ℕ) :
     letI := fun m => (towerLimitProj f m).toAlgebra
-    R (n + 1) →ₐ[limit f] R n :=
+    R (n + 1) →ₐ[SquareZeroTower.limit f] R n :=
   letI := fun m => (towerLimitProj f m).toAlgebra
   { f n with commutes' := fun r => r.property n }
 
@@ -103,11 +105,11 @@ def towerTransitionAlgHom (n : ℕ) :
 element of `C`. With `C ⊗ Rₙ` the étale lift of `C ⊗ R₀` to `Rₙ`, this says `C = lim (C ⊗ Rₙ)`. -/
 def IsEtaleCompatibleTower : Prop :=
   letI := fun m => (towerLimitProj f m).toAlgebra
-  ∀ (C : Type u) [CommRing C] [Algebra (limit f) C] [Algebra.Etale (limit f) C]
-    (s : ∀ n, TensorProduct (limit f) C (R n)),
-    (∀ n, Algebra.TensorProduct.map (AlgHom.id (limit f) C) (towerTransitionAlgHom f n)
+  ∀ (C : Type u) [CommRing C] [Algebra (SquareZeroTower.limit f) C] [Algebra.Etale (SquareZeroTower.limit f) C]
+    (s : ∀ n, TensorProduct (SquareZeroTower.limit f) C (R n)),
+    (∀ n, Algebra.TensorProduct.map (AlgHom.id (SquareZeroTower.limit f) C) (towerTransitionAlgHom f n)
       (s (n + 1)) = s n) →
-    ∃! c : C, ∀ n, (c ⊗ₜ[limit f] (1 : R n)) = s n
+    ∃! c : C, ∀ n, (c ⊗ₜ[SquareZeroTower.limit f] (1 : R n)) = s n
 
 end SpecialTower
 
@@ -120,8 +122,8 @@ def SpecialTowerEtaleCompatible : Prop :=
 
 section Classes
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Condition (4) of Stacks 0CXU on lift classes, for special towers.** This is
 `Deformation.Artin.IsSquareZeroTowerEffectiveOnClasses` with the tower required to be special
@@ -131,10 +133,10 @@ def IsSpecialSquareZeroTowerEffectiveOnClasses : Prop :=
   ∀ (R : ℕ → Type u) [∀ n, CommRing (R n)] (f : ∀ n, R (n + 1) →+* R n)
     (_hf : ∀ n, Function.Surjective (f n)) (_hsq : ∀ n, RingHom.ker (toBase f n) ^ 2 = ⊥),
     IsSpecialTower f →
-    ∀ (toS : Spec (.of (R 0)) ⟶ S) (hA : B.Contains (Spec (.of (R 0))))
+    ∀ (toS : AlgebraicGeometry.Spec (.of (R 0)) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of (R 0))))
     (Λ : AugmentedSiteRing (R 0) B S hS toS hA) (β : ∀ n, Λ.ring →+* R n)
     (hβ : ∀ n, (f n).comp (β (n + 1)) = β n) (hβ0 : β 0 = Λ.aug)
-    (hR : ∀ n, B.Contains (Spec (.of (R n)))),
+    (hR : ∀ n, B.Contains (AlgebraicGeometry.Spec (.of (R n)))),
     MapsIntoAffineOpen S toS →
     ∀ (x : X) (hx : p.obj x = algebraOver (R 0) B S hS toS hA)
       (b : ∀ n, BasedSiteRing.classes p x hx (SquareZeroTower.level f Λ β hβ hβ0 hR n)),
@@ -152,13 +154,13 @@ algebraic spaces, satisfying (RS*) and limit preserving, in which special
 towers are effective on lift classes. Then `𝒳` satisfies openness of versality. The conclusion
 is that of `Deformation.Artin.isOpenVersality_of_isSquareZeroTowerEffectiveOnClasses`. -/
 def SpecialTowerOpenVersality : Prop :=
-  ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
-    [JacobsonSpace S] (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)),
+  ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) [AlgebraicGeometry.IsLocallyNoetherian S]
+    [JacobsonSpace S] (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)),
     Stack.HasRepresentableDiagonal B S hS 𝒳 →
     SatisfiesRSStar B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids →
     IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳 →
     IsSpecialSquareZeroTowerEffectiveOnClasses B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids →
-    ∀ (U : Over S), LocallyOfFiniteType U.hom →
+    ∀ (U : Over S), AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (x : 𝒳.val.obj) (hx : (𝒳.val.p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
         IsFiniteTypePoint u₀ →
         IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u₀ x hx →
@@ -172,13 +174,13 @@ def SpecialTowerOpenVersality : Prop :=
 and `a ∈ Γ(X, V)` such that `U ∩ V = D(b) = D(a)` and `a b = 1` on `U ∩ V`. This is a line
 bundle `L` with two sections `s`, `t` with `U = X_s`, `V = X_t`, read in the trivializations by
 `s` on `U` and `t` on `V`: `b = t / s` and `a = s / t`. -/
-structure TwoChartDatum (X : Scheme.{u}) where
+structure TwoChartDatum (X : AlgebraicGeometry.Scheme.{u}) where
   /-- The open `X_s`. -/
   U : X.Opens
   /-- The open `X_t`. -/
   V : X.Opens
-  isAffineOpen_U : IsAffineOpen U
-  isAffineOpen_V : IsAffineOpen V
+  isAffineOpen_U : AlgebraicGeometry.IsAffineOpen U
+  isAffineOpen_V : AlgebraicGeometry.IsAffineOpen V
   sup_eq_top : U ⊔ V = ⊤
   /-- The function `t / s` on `X_s`. -/
   b : Γ(X, U)
@@ -191,7 +193,7 @@ structure TwoChartDatum (X : Scheme.{u}) where
 
 namespace TwoChartDatum
 
-variable {X : Scheme.{u}} (D : TwoChartDatum X)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : TwoChartDatum X)
 
 /-- Restriction from `U` to `U ∩ V`. -/
 def resU : Γ(X, D.U) →+* Γ(X, D.U ⊓ D.V) := (X.presheaf.map (homOfLE inf_le_left).op).hom
@@ -255,8 +257,8 @@ def IsGood : Prop :=
 end BaseRing
 
 /-- The base ring of a scheme over `Spec R`: `R → Γ(Spec R) → Γ(X)`. -/
-abbrev baseOfSpec {R : Type u} [CommRing R] (π : X ⟶ Spec (.of R)) : R →+* Γ(X, ⊤) :=
-  π.appTop.hom.comp (Scheme.ΓSpecIso (.of R)).inv.hom
+abbrev baseOfSpec {R : Type u} [CommRing R] (π : X ⟶ AlgebraicGeometry.Spec (.of R)) : R →+* Γ(X, ⊤) :=
+  π.appTop.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom
 
 end TwoChartDatum
 
@@ -274,14 +276,14 @@ carries a good two-chart datum over the ring `Γ(U, 𝒪_U)`. The family of all 
 étale covering of `S`. -/
 def HasTwoChartEtaleCovers : Prop :=
   ∀ (X : CurveFamily B hZ),
-    IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base) →
-    IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base) →
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base) →
     ∀ s : (BigFppfOver.toScheme B integerBase hZ).obj X.base,
     ∃ (U Z : BigFppfOver B integerBase hZ) (φ : U ⟶ X.base) (q : Z ⟶ U)
       (p : schemeSpace Z ⟶ X.total),
-      Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
       s ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) ∧
       IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap φ) ∧
       ∃ D : TwoChartDatum ((BigFppfOver.toScheme B integerBase hZ).obj Z),
         D.IsGood ((BigFppfOver.toScheme B integerBase hZ).map q).appTop.hom
@@ -296,8 +298,8 @@ same opens (`X ⟶ X'` is a homeomorphism) restricting to it. -/
 def TwoChartDatumLifts : Prop :=
   ∀ (R R' : Type u) [CommRing R] [CommRing R'] (g : R' →+* R),
     Function.Surjective g → RingHom.ker g ^ 2 = ⊥ →
-    ∀ (X X' : Scheme.{u}) (π : X ⟶ Spec (.of R)) (π' : X' ⟶ Spec (.of R')) (i : X ⟶ X'),
-      IsPullback i π π' (Spec.map (CommRingCat.ofHom g)) → Flat π' →
+    ∀ (X X' : AlgebraicGeometry.Scheme.{u}) (π : X ⟶ AlgebraicGeometry.Spec (.of R)) (π' : X' ⟶ AlgebraicGeometry.Spec (.of R')) (i : X ⟶ X'),
+      IsPullback i π π' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g)) → AlgebraicGeometry.Flat π' →
       ∀ D : TwoChartDatum X, D.IsGood (TwoChartDatum.baseOfSpec π) →
         ∃ (D' : TwoChartDatum X') (hU : D.U ≤ i ⁻¹ᵁ D'.U) (hV : D.V ≤ i ⁻¹ᵁ D'.V),
           i ⁻¹ᵁ D'.U = D.U ∧ i ⁻¹ᵁ D'.V = D.V ∧
@@ -312,8 +314,8 @@ change `R' → R`. -/
 def TwoChartGoodOfThickening : Prop :=
   ∀ (R R' : Type u) [CommRing R] [CommRing R'] (g : R' →+* R),
     Function.Surjective g → RingHom.ker g ^ 2 = ⊥ →
-    ∀ (X X' : Scheme.{u}) (π : X ⟶ Spec (.of R)) (π' : X' ⟶ Spec (.of R')) (i : X ⟶ X'),
-      IsPullback i π π' (Spec.map (CommRingCat.ofHom g)) → Flat π' →
+    ∀ (X X' : AlgebraicGeometry.Scheme.{u}) (π : X ⟶ AlgebraicGeometry.Spec (.of R)) (π' : X' ⟶ AlgebraicGeometry.Spec (.of R')) (i : X ⟶ X'),
+      IsPullback i π π' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g)) → AlgebraicGeometry.Flat π' →
       ∀ (D : TwoChartDatum X) (D' : TwoChartDatum X') (hU : D.U ≤ i ⁻¹ᵁ D'.U)
         (hV : D.V ≤ i ⁻¹ᵁ D'.V),
         i ⁻¹ᵁ D'.U = D.U → i ⁻¹ᵁ D'.V = D.V →
@@ -345,16 +347,17 @@ def TwoChartTowerEffective : Prop :=
   ∀ (R : ℕ → Type u) [∀ n, CommRing (R n)] (f : ∀ n, R (n + 1) →+* R n),
     (∀ n, Function.Surjective (f n)) → (∀ n, RingHom.ker (toBase f n) ^ 2 = ⊥) →
     IsNoetherianRing (R 0) →
-    ∀ (X : ℕ → Scheme.{u}) (π : ∀ n, X n ⟶ Spec (.of (R n))) (ι : ∀ n, X n ⟶ X (n + 1)),
-      (∀ n, IsPullback (ι n) (π n) (π (n + 1)) (Spec.map (CommRingCat.ofHom (f n)))) →
-      (∀ n, Flat (π n)) → IsProper (π 0) → LocallyOfFinitePresentation (π 0) →
+    ∀ (X : ℕ → AlgebraicGeometry.Scheme.{u}) (π : ∀ n, X n ⟶ AlgebraicGeometry.Spec (.of (R n))) (ι : ∀ n, X n ⟶ X (n + 1)),
+      (∀ n, IsPullback (ι n) (π n) (π (n + 1)) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f n)))) →
+      (∀ n, AlgebraicGeometry.Flat (π n)) → AlgebraicGeometry.IsProper (π 0) → AlgebraicGeometry.LocallyOfFinitePresentation (π 0) →
       ∀ D : TwoChartDatum (X 0), D.IsGood (TwoChartDatum.baseOfSpec (π 0)) →
-        ∃ (Y : Scheme.{u}) (πY : Y ⟶ Spec (.of (limit f))) (j : ∀ n, X n ⟶ Y),
-          Flat πY ∧ IsProper πY ∧ LocallyOfFinitePresentation πY ∧
+        ∃ (Y : AlgebraicGeometry.Scheme.{u}) (πY : Y ⟶ AlgebraicGeometry.Spec (.of (SquareZeroTower.limit f))) (j : ∀ n, X n ⟶ Y),
+          AlgebraicGeometry.Flat πY ∧ AlgebraicGeometry.IsProper πY ∧ AlgebraicGeometry.LocallyOfFinitePresentation πY ∧
           (∀ n, IsPullback (j n) (π n) πY
-            (Spec.map (CommRingCat.ofHom (towerLimitProj f n)))) ∧
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (towerLimitProj f n)))) ∧
           ∀ n, ι n ≫ j (n + 1) = j n
 
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

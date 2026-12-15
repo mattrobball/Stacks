@@ -32,20 +32,20 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : AlgebraicGeometry.GeometricPoint S)
 
 /-- **The base change map to the strict henselization is bijective on global sections.** -/
 theorem isIso_Γ_map_smallEtaleSetBaseChange_strictHenselization {A : Scheme.{u}} (φ : A ⟶ S)
     [QuasiCompact φ] [QuasiSeparated φ] (F : Sheaf A.smallEtaleTopology (Type (u + 1))) :
-    IsIso ((Sheaf.Γ (strictHenselization B S hS s).smallEtaleTopology (Type (u + 1))).map
-      ((smallEtaleSetBaseChange.{u, 0} (pullback.fst φ (strictHenselizationToBase B S hS s))
-        (pullback.snd φ (strictHenselizationToBase B S hS s)) φ (strictHenselizationToBase B S hS s)
+    IsIso ((Sheaf.Γ (AlgebraicGeometry.strictHenselization B S hS s).smallEtaleTopology (Type (u + 1))).map
+      ((smallEtaleSetBaseChange.{u, 0} (pullback.fst φ (AlgebraicGeometry.strictHenselizationToBase B S hS s))
+        (pullback.snd φ (AlgebraicGeometry.strictHenselizationToBase B S hS s)) φ (AlgebraicGeometry.strictHenselizationToBase B S hS s)
         pullback.condition).app F)) := by
-  obtain ⟨α, _, _, ⟨a₀⟩, G, _⟩ := exists_directed_nbhd B S hS s
+  obtain ⟨α, _, _, ⟨a₀⟩, G, _⟩ := AlgebraicGeometry.exists_directed_nbhd B S hS s
   exact EtaleLimitSections.isIso_Γ_map_smallEtaleSetBaseChange_of_eq
-    (nbhdSystem B S hS s G a₀) (nbhdCone B S hS s G a₀) φ (nbhdConeIsLimit B S hS s G a₀)
-    (T := strictHenselization B S hS s) rfl (π' := strictHenselizationToBase B S hS s)
-    (fun i => (nbhdCone_π_comp_hom B S hS s G a₀ i).trans (Category.id_comp _).symm) F
+    (AlgebraicGeometry.nbhdSystem B S hS s G a₀) (AlgebraicGeometry.nbhdCone B S hS s G a₀) φ (AlgebraicGeometry.nbhdConeIsLimit B S hS s G a₀)
+    (T := AlgebraicGeometry.strictHenselization B S hS s) rfl (π' := AlgebraicGeometry.strictHenselizationToBase B S hS s)
+    (fun i => (AlgebraicGeometry.nbhdCone_π_comp_hom B S hS s G a₀ i).trans (Category.id_comp _).symm) F
 
 /-- **Stacks Project, Tag 03Q9 for sheaves of sets in degree zero.** Let `φ : A ⟶ S` be
 quasi-compact and quasi-separated, `s` a geometric point of `S`, `π : Spec 𝒪^{sh}_{S,s} ⟶ S` the
@@ -62,9 +62,9 @@ map is bijective (`isIso_Γ_map_smallEtaleSetBaseChange_strictHenselization`). -
 theorem isIso_inverseImage_smallEtaleSetBaseChange_strictHenselization {A : Scheme.{u}}
     (φ : A ⟶ S) [QuasiCompact φ] [QuasiSeparated φ]
     (F : Sheaf A.smallEtaleTopology (Type (u + 1))) :
-    IsIso ((smallEtaleInverseImage.{u, 0} (geometricPointToStrictHenselization B S hS s)).map
-      ((smallEtaleSetBaseChange.{u, 0} (pullback.fst φ (strictHenselizationToBase B S hS s))
-        (pullback.snd φ (strictHenselizationToBase B S hS s)) φ (strictHenselizationToBase B S hS s)
+    IsIso ((smallEtaleInverseImage.{u, 0} (AlgebraicGeometry.geometricPointToStrictHenselization B S hS s)).map
+      ((smallEtaleSetBaseChange.{u, 0} (pullback.fst φ (AlgebraicGeometry.strictHenselizationToBase B S hS s))
+        (pullback.snd φ (AlgebraicGeometry.strictHenselizationToBase B S hS s)) φ (AlgebraicGeometry.strictHenselizationToBase B S hS s)
         pullback.condition).app F)) := by
   refine isIso_of_geometricStalk_family.{0, u} (Ω := fun _ : PUnit.{u + 1} ↦ s.residueField)
     (fun _ ↦ 𝟙 (Spec (.of s.residueField))) ?_ _ (fun _ ↦ ?_)
@@ -72,11 +72,11 @@ theorem isIso_inverseImage_smallEtaleSetBaseChange_strictHenselization {A : Sche
     simp only [Set.mem_iUnion, Set.mem_range, Set.mem_univ, iff_true]
     exact ⟨PUnit.unit, x, rfl⟩
   · let e := Functor.isoWhiskerLeft
-        (smallEtaleInverseImage.{u, 0} (geometricPointToStrictHenselization B S hS s))
+        (smallEtaleInverseImage.{u, 0} (AlgebraicGeometry.geometricPointToStrictHenselization B S hS s))
         (sheafFiberIdIsoGamma.{u, 0} s.residueField) ≪≫
-      (stalkIsoInverseImageGamma.{u, 0} (geometricPointToStrictHenselization B S hS s)).symm ≪≫
-      sheafFiberClosedPointIsoGamma.{u, 0} (geometricPointToStrictHenselization B S hS s)
-        (geometricPointToStrictHenselization_base_default B S hS s)
+      (stalkIsoInverseImageGamma.{u, 0} (AlgebraicGeometry.geometricPointToStrictHenselization B S hS s)).symm ≪≫
+      sheafFiberClosedPointIsoGamma.{u, 0} (AlgebraicGeometry.geometricPointToStrictHenselization B S hS s)
+        (AlgebraicGeometry.geometricPointToStrictHenselization_base_default B S hS s)
     exact (NatIso.isIso_map_iff e _).2
       (isIso_Γ_map_smallEtaleSetBaseChange_strictHenselization B S hS s φ F)
 

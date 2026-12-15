@@ -137,12 +137,14 @@ harmful.
 * [Stacks Project, Tag 0788](https://stacks.math.columbia.edu/tag/0788)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -172,7 +174,7 @@ namespace Stack.FlatFppf
 attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- The fppf topology on the objects of an algebraic stack: the topology of **Stacks 06TP**
@@ -294,7 +296,7 @@ theorem ringedToposMorphism_isFlat : (ringedToposMorphism B S hS 𝒳).IsFlat :=
     exact Iso.isIso_hom _
   let : HasWeakSheafify (topology B S hS 𝒳) AddCommGrpCat.{u + 1} := by
     have : HasSheafify (topology B S hS 𝒳) AddCommGrpCat.{u + 1} :=
-      GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+      CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
     infer_instance
   let : (topology B S hS 𝒳).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
@@ -327,3 +329,4 @@ end Stack.FlatFppf
 end AlgebraicGeometry
 
 end
+end Stacks

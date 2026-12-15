@@ -25,34 +25,37 @@ schemes, whose projections to `V` and to `U_i` are flat.
 * [Stacks Project, Tag 0GQF](https://stacks.math.columbia.edu/tag/0GQF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 
 universe u w v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes whose composite with an open immersion is flat is flat. -/
-theorem flat_of_comp_isOpenImmersion {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [IsOpenImmersion g] (hfg : Flat (f ≫ g)) : Flat f := by
+theorem flat_of_comp_isOpenImmersion {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    [AlgebraicGeometry.IsOpenImmersion g] (hfg : AlgebraicGeometry.Flat (f ≫ g)) : AlgebraicGeometry.Flat f := by
   have h1 : (f ≫ g) ⁻¹ᵁ g.opensRange = ⊤ := by simp
   have e : f = X.topIso.inv ≫ (X.isoOfEq h1).inv ≫ (f ≫ g) ∣_ g.opensRange ≫
-      (IsOpenImmersion.isoOfRangeEq g.opensRange.ι g (by simp)).hom := by
+      (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq g.opensRange.ι g (by simp)).hom := by
     rw [← cancel_mono g]
-    simp only [Category.assoc, IsOpenImmersion.isoOfRangeEq_hom_fac, morphismRestrict_ι,
-      Scheme.isoOfEq_inv_ι_assoc, Scheme.toIso_inv_ι_assoc]
+    simp only [Category.assoc, AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac, AlgebraicGeometry.morphismRestrict_ι,
+      AlgebraicGeometry.Scheme.isoOfEq_inv_ι_assoc, AlgebraicGeometry.Scheme.toIso_inv_ι_assoc]
   rw [e]
   infer_instance
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 section HomLift
 
@@ -68,13 +71,13 @@ theorem range_toScheme_map_map_of_isHomLift {a b : 𝒴} {U : BigFppfOver B S hS
   ext t
   constructor
   · rintro ⟨a, rfl⟩
-    exact ⟨_, (Scheme.Hom.comp_apply _ _ a).symm⟩
+    exact ⟨_, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ a).symm⟩
   · rintro ⟨b, rfl⟩
     refine ⟨(eqToHom (congrArg (BigFppfOver.toScheme B S hS).obj
         (IsHomLift.domain_eq p f φ)).symm) b, ?_⟩
-    rw [Scheme.Hom.comp_apply]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
     congr 1
-    rw [← Scheme.Hom.comp_apply, eqToHom_trans, eqToHom_refl]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, eqToHom_trans, eqToHom_refl]
     rfl
 
 end HomLift
@@ -99,8 +102,8 @@ theorem exists_flat_refinement_smallEtaleOpen_at_point {w : 𝒳.val.val.obj}
       (b : v ⟶ (smallEtaleToStack B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (x i)).obj
         (smallEtaleOpen B E h S hS 𝒳.val.val.p (x i) W.val)),
       IsAffineOver B S hS (𝒳.val.val.p.obj v) ∧
-      Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map a)) ∧
-      Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map b)) ∧
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map a)) ∧
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map b)) ∧
       t ∈ Set.range ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map a)) := by
   classical
   let J := BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf
@@ -114,14 +117,14 @@ theorem exists_flat_refinement_smallEtaleOpen_at_point {w : 𝒳.val.val.obj}
     (isFlat_fibreObjectStackMap B S hS (x i) (hflat i)) (𝒳.val.val.p.obj w) (Functor.Fiber.mk rfl)
         hw z hi
   rw [show pointsHomeomorphScheme B S hS _ z = t from Homeomorph.apply_symm_apply _ t] at hmt
-  let L := Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+  let L := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
     (𝒳.val.val.p.obj (x i)) (Functor.Fiber.mk rfl) a'
-  let β : (CatFiberedInGroupoids.homFunctor
+  let β : (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (fibreObjectStackMap B S hS 𝒳 (𝒳.val.val.p.obj (x i)) (Functor.Fiber.mk rfl)).hom).obj a' ⟶
         x i := L.φ
-  have hαflat : Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map α)) :=
+  have hαflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map α)) :=
     flat_toScheme_map_of_isHomLift B S hS 𝒳.val.val.p α hα hm
-  have hβflat : Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map β)) :=
+  have hβflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map β)) :=
     flat_toScheme_map_of_isHomLift B S hS 𝒳.val.val.p β L.isStronglyCartesian.toIsHomLift
       ((flatObject_schemeStack_iff.{u, w} B S hS (𝒳.val.val.p.obj (x i)) a').1 ha')
   obtain ⟨t', ht'⟩ : t ∈ Set.range ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map α)) := by
@@ -130,18 +133,18 @@ theorem exists_flat_refinement_smallEtaleOpen_at_point {w : 𝒳.val.val.obj}
     𝒳.val.isFiberedInGroupoids (J.pullback_stable β
       (ofArrows_smallEtaleToStackArrow_affineOpens_mem B E h S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids (x i)))
-  rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at hfppf₁
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hfppf₁
   obtain ⟨k₁, t₁, ht₁⟩ := hfppf₁.1 t'
   obtain ⟨K₂, y₂, φ₂, haff₂, -, hfppf₂⟩ :=
     FibredSite.exists_affine_fppf_ofArrows B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (z₁ k₁)
-  rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at hfppf₂
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hfppf₂
   obtain ⟨k₂, t₂, ht₂⟩ := hfppf₂.1 t₁
   obtain ⟨W, g, hg⟩ := (Sieve.mem_ofArrows_iff _ _ _).1
     ((Sieve.pullback _ _).downward_closed (hR₁ k₁) (φ₂ k₂))
-  have h₁ : Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (φ₁ k₁))) := (hfppf₁.2 k₁).1
-  have h₂ : Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (φ₂ k₂))) := (hfppf₂.2 k₂).1
+  have h₁ : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (φ₁ k₁))) := (hfppf₁.2 k₁).1
+  have h₂ : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (φ₂ k₂))) := (hfppf₂.2 k₂).1
   refine ⟨y₂ k₂, φ₂ k₂ ≫ φ₁ k₁ ≫ α, i, W, g, haff₂ k₂, ?_, ?_, t₂, ?_⟩
-  · change Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (φ₂ k₂ ≫ φ₁ k₁ ≫ α)))
+  · change AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (φ₂ k₂ ≫ φ₁ k₁ ≫ α)))
     simp only [Functor.map_comp]
     infer_instance
   · have := isOpenImmersion_toScheme_map_smallEtaleToStackArrow_open B E h S hS
@@ -153,7 +156,7 @@ theorem exists_flat_refinement_smallEtaleOpen_at_point {w : 𝒳.val.val.obj}
     simp only [Functor.map_comp]
     infer_instance
   · change (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (φ₂ k₂ ≫ φ₁ k₁ ≫ α)) t₂ = t
-    simpa only [Functor.map_comp, Scheme.Hom.comp_apply, ht₂, ht₁] using ht'
+    simpa only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, ht₂, ht₁] using ht'
 
 include hflat hsurj in
 /-- **The refinement of Stacks 0GQF.**  A flat object `w` admits a family of morphisms
@@ -167,8 +170,8 @@ theorem exists_flat_refinement_smallEtaleOpen {w : 𝒳.val.val.obj}
       (b : ∀ k, v k ⟶ (smallEtaleToStack B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
         (x (i k))).obj (smallEtaleOpen B E h S hS 𝒳.val.val.p (x (i k)) (W k).val)),
       (∀ k, IsAffineOver B S hS (𝒳.val.val.p.obj (v k))) ∧
-      (∀ k, Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (a k)))) ∧
-      (∀ k, Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (b k)))) ∧
+      (∀ k, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (a k)))) ∧
+      (∀ k, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (b k)))) ∧
       (∀ t : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj w),
         ∃ k, t ∈ Set.range ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (a k)))) := by
   choose v a i W b haff ha hb hrange using
@@ -180,3 +183,4 @@ end Refinement
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -62,9 +62,10 @@ the direct-image forms are the adjuncts of equal maps, and the adjunctness field
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
@@ -129,3 +130,4 @@ theorem toModulesHom_eq_toRingedToposModulesHom (f : RingedToposHom X Y) :
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

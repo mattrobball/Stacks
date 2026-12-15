@@ -207,9 +207,10 @@ general only a morphism.
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules (extendScalarsFSharp inverseImageModules
   extendRestrictScalarsAdjunction fSharpCommRing
@@ -305,14 +306,14 @@ variable [X.J.HasSheafCompose (forget RingCat.{u})]
 the direct image of the underlying sheaf of sets is the identity. -/
 private theorem pushforwardModulesUnderlyingIso_hom_eq_id :
     (pushforwardModulesUnderlyingIso f).hom =
-      𝟙 (f.pushforwardModules ⋙ Sheaf.moduleSheafFunctor
+      𝟙 (f.pushforwardModules ⋙ CategoryTheory.Sheaf.moduleSheafFunctor
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))) :=
   rfl
 
 /-- The same comparison read in the other direction. -/
 private theorem pushforwardModulesUnderlyingIso_inv_eq_id :
     (pushforwardModulesUnderlyingIso f).inv =
-      𝟙 (f.pushforwardModules ⋙ Sheaf.moduleSheafFunctor
+      𝟙 (f.pushforwardModules ⋙ CategoryTheory.Sheaf.moduleSheafFunctor
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))) :=
   rfl
 
@@ -324,20 +325,20 @@ identity. -/
 private theorem moduleSheafFunctor_map_pushforwardModulesCompIso_hom_app
     (g : RingedToposHom Y Z)
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J) Z.O))).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J) Z.O))).map
         ((pushforwardModulesCompIso f g).hom.app M) =
       𝟙 (g.toToposHom.pushforward.obj (f.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M))) :=
+        (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M))) :=
   rfl
 
 /-- The same for the inverse compositor. -/
 private theorem moduleSheafFunctor_map_pushforwardModulesCompIso_inv_app
     (g : RingedToposHom Y Z)
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J) Z.O))).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J) Z.O))).map
         ((pushforwardModulesCompIso f g).inv.app M) =
       𝟙 (g.toToposHom.pushforward.obj (f.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M))) :=
+        (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M))) :=
   rfl
 
 end PushforwardUnderlying
@@ -401,21 +402,21 @@ isomorphism from the underlying sheaf of the inverse image of a module to the un
 of its pullback. -/
 def pullbackUnitUnderlyingIso :
     inverseImageModules f.toToposHom ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) ⋙
-        Sheaf.moduleSheafFunctor
+        CategoryTheory.Sheaf.moduleSheafFunctor
           (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ≅
-      f.toModulesHom.pullbackModules ⋙ Sheaf.moduleSheafFunctor
+      f.toModulesHom.pullbackModules ⋙ CategoryTheory.Sheaf.moduleSheafFunctor
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
   Functor.isoWhiskerLeft
     (inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
     (Functor.isoWhiskerRight (asIso (fSharpAdjunction f).unit)
-      (Sheaf.moduleSheafFunctor
+      (CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))))
 
 /-- The whiskered unit is, in each component, the underlying map of the unit itself. -/
 theorem pullbackUnitUnderlyingIso_hom_app
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) :
     (pullbackUnitUnderlyingIso f).hom.app M =
-      (Sheaf.moduleSheafFunctor
+      (CategoryTheory.Sheaf.moduleSheafFunctor
           (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
         ((fSharpAdjunction f).unit.app
           ((inverseImageModules f.toToposHom
@@ -430,8 +431,8 @@ restriction of scalars leaves the underlying sheaf unchanged. -/
 @[sga "4 IV 13.2.3" "Exceptional clause"]
 def pullbackUnderlyingIsoOfIsIso :
     f.toModulesHom.pullbackModules ⋙
-        Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≅
-      Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ⋙
+        CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≅
+      CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ⋙
         f.toToposHom.inverseImage :=
   (pullbackUnitUnderlyingIso f).symm ≪≫
     inverseImageModuleSheafIso f.toToposHom
@@ -443,7 +444,7 @@ Stacks 03D2 identifying the underlying sheaf of the inverse image of modules wit
 image of the underlying sheaf. -/
 theorem pullbackUnderlyingIsoOfIsIso_unit
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
           (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
         ((fSharpAdjunction f).unit.app
           ((inverseImageModules f.toToposHom
@@ -479,7 +480,7 @@ theorem mateEquiv_pullbackUnderlyingIsoOfIsIso_inv :
     mateEquiv (pullbackAdjPushforwardModules f) f.toToposHom.adj
         (TwoSquare.mk _ _ _ _ (pullbackUnderlyingIsoOfIsIso f).inv) =
       TwoSquare.mk _ _ _ _ (pushforwardModulesUnderlyingIso f).hom :=
-  mateEquiv_eq_of_unit _ _ _ _ fun M => by
+  CategoryTheory.mateEquiv_eq_of_unit _ _ _ _ fun M => by
     have hgen : ∀ {CC : Type _} [Category CC] {DD : Type _} [Category DD] {EE : Type _}
         [Category EE] {F : CC ⥤ DD} {G : DD ⥤ CC} {F' : DD ⥤ EE} {G' : EE ⥤ DD} {K : EE ⥤ CC}
         (adj₁ : F ⊣ G) (adj₂ : F' ⊣ G') (iso : G' ⋙ G ≅ K) (X : CC),
@@ -497,16 +498,16 @@ theorem mateEquiv_pullbackUnderlyingIsoOfIsIso_inv :
       ((fSharpAdjunction f).unit.app
         ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj M))
     have h4 : (pullbackUnderlyingIsoOfIsIso f).inv.app M =
-        (Sheaf.moduleSheafFunctor (inverseImageRingSheaf f.toToposHom
+        (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
           ((fSharpAdjunction f).unit.app
             ((inverseImageModules f.toToposHom
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj M)) :=
       Category.id_comp _
     change f.toToposHom.adj.unit.app
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) M) ≫
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) M) ≫
           f.toToposHom.pushforward.map ((pullbackUnderlyingIsoOfIsIso f).inv.app M) =
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
           ((((Stacks.Sheaves.RingedToposModules.inverseImageAdjDirectImageModules f.toToposHom
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).comp
                   (fSharpAdjunction f)).ofNatIsoRight
@@ -515,7 +516,7 @@ theorem mateEquiv_pullbackUnderlyingIsoOfIsIso_inv :
     change _ = (_ ≫ _ ≫ 𝟙 _) ≫ 𝟙 _
     rw [Category.comp_id]
     exact congrArg (f.toToposHom.adj.unit.app
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) M) ≫ ·)
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) M) ≫ ·)
       (Category.comp_id _).symm
 
 /-- **The unit of `f^* ⊣ f_*` on underlying sheaves of sets, for an invertible structure map.**
@@ -524,11 +525,11 @@ Read on underlying sheaves of sets and followed by the identification
 on sheaves of modules is the unit of the adjunction `f⁻¹ ⊣ f_*` of the underlying topoi. -/
 theorem pullbackAdjPushforwardModules_unit_app_underlying
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
         ((pullbackAdjPushforwardModules f).unit.app M) ≫
       f.toToposHom.pushforward.map ((pullbackUnderlyingIsoOfIsIso f).hom.app M) =
     f.toToposHom.adj.unit.app
-      (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M) := by
+      (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M) := by
   have e1 : (pullbackAdjPushforwardModules f).unit.app M =
       (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules f.toModulesHom).homEquiv
           M _ (𝟙 _) ≫ f.toModulesPushforwardIso.hom.app _ := by
@@ -546,9 +547,9 @@ theorem pullbackAdjPushforwardModules_unit_app_underlying
     f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ((fSharpAdjunction f).homEquiv
       ((inverseImageModules f.toToposHom
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).obj M) _ (𝟙 _))
-  have e4 : (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
+  have e4 : (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
       (f.toModulesPushforwardIso.hom.app (f.toModulesHom.pullbackModules.obj M)) =
-      𝟙 (f.toToposHom.pushforward.obj (Sheaf.moduleSheaf
+      𝟙 (f.toToposHom.pushforward.obj (CategoryTheory.Sheaf.moduleSheaf
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         (f.toModulesHom.pullbackModules.obj M))) :=
     Stacks.Sheaves.RingedToposModules.moduleSheafFunctor_map_ofSheafHom _ _ _
@@ -572,13 +573,13 @@ theorem pullbackAdjPushforwardModules_unit_app_underlying
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (fun t => f.toToposHom.adj.unit.app _ ≫ t)
     (CategoryTheory.Functor.map_comp f.toToposHom.pushforward _ _).symm).trans ?_
-  have e5' : (Sheaf.moduleSheafFunctor (inverseImageRingSheaf f.toToposHom
+  have e5' : (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f.toToposHom
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map ((fSharpAdjunction f).homEquiv
         ((inverseImageModules f.toToposHom
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).obj M) _ (𝟙 _)) ≫
       (pullbackUnderlyingIsoOfIsIso f).hom.app M =
         𝟙 (f.toToposHom.inverseImage.obj
-          (((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O).moduleSheaf M)) := by
+          ((CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) M))) := by
     rw [e6]
     exact e5.trans e7
   refine (congrArg (fun t => f.toToposHom.adj.unit.app _ ≫ f.toToposHom.pushforward.map t)
@@ -590,12 +591,12 @@ theorem pullbackAdjPushforwardModules_unit_app_underlying
 direct image inserted. -/
 private theorem unit_app_underlying_comp (X : SheafOfModules.{u}
     ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
       ((pullbackAdjPushforwardModules f).unit.app X) ≫
       (pushforwardModulesUnderlyingIso f).hom.app (f.toModulesHom.pullbackModules.obj X) ≫
       f.toToposHom.pushforward.map ((pullbackUnderlyingIsoOfIsIso f).hom.app X) =
       f.toToposHom.adj.unit.app
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).obj X) :=
   (whisker_eq _ (Category.id_comp _)).trans
     (pullbackAdjPushforwardModules_unit_app_underlying f X)
@@ -639,7 +640,7 @@ theorem isIso_mateEquiv_symm_pushforwardModules_of_isIso
         pushforwardModulesCompIso k g').hom)) := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro M
-  have hβ : ∀ Y, (Sheaf.moduleSheafFunctor
+  have hβ : ∀ Y, (CategoryTheory.Sheaf.moduleSheafFunctor
     ((Stacks.SheafOfModules.Tensor.ringSheaf (J := B'.J)) B'.O)).map
       (((pushforwardModulesCompIso g l).symm ≪≫ t.pushforwardModulesIso ≪≫
         pushforwardModulesCompIso k g').hom.app Y) ≫
@@ -647,7 +648,7 @@ theorem isIso_mateEquiv_symm_pushforwardModules_of_isIso
       g'.toToposHom.pushforward.map ((pushforwardModulesUnderlyingIso k).hom.app Y) =
       (pushforwardModulesUnderlyingIso l).hom.app (g.pushforwardModules.obj Y) ≫
       l.toToposHom.pushforward.map ((pushforwardModulesUnderlyingIso g).hom.app Y) ≫
-      t.e.hom.app ((Sheaf.moduleSheafFunctor
+      t.e.hom.app ((CategoryTheory.Sheaf.moduleSheafFunctor
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := A.J)) A.O)).obj Y) := by
     intro Y
     refine (whisker_eq _ ((Category.id_comp _).trans
@@ -666,10 +667,10 @@ theorem isIso_mateEquiv_symm_pushforwardModules_of_isIso
     (unit_app_underlying_comp g) (unit_app_underlying_comp g') hβ M
   have := NatIso.isIso_app_of_isIso ((mateEquiv g.toToposHom.adj g'.toToposHom.adj).symm
     (TwoSquare.mk _ _ _ _ t.e.hom))
-    ((Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := B.J)) B.O)).obj M)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := B.J)) B.O)).obj M)
   have := IsIso.of_isIso_fac_right key
   exact isIso_of_reflects_iso _
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := A'.J)) A'.O))
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := A'.J)) A'.O))
 
 end SquareMate
 
@@ -743,7 +744,7 @@ def componentPullbackUnderlyingIso :
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (totalRingedTopos S O).J))
           (totalRingedTopos S O).O) ⋙
         (componentRingedToposHom S O n).toToposHom.inverseImage :=
-  RingedToposHom.pullbackUnderlyingIsoOfIsIso.{u} (componentRingedToposHom S O n)
+  AlgebraicGeometry.RingedToposHom.pullbackUnderlyingIsoOfIsIso.{u} (componentRingedToposHom S O n)
 
 /-- **Stacks 0DH0.** The comparison of the previous declaration is the canonical one, not an
 arbitrary isomorphism: precomposing it with the unit of extension of scalars along the
@@ -754,12 +755,12 @@ of Stacks 03D2 between the underlying sheaf of the inverse image of modules and 
 image of the underlying sheaf. -/
 @[stacks 0DH0 "the canonical restriction of modules"]
 theorem componentPullbackUnderlyingIso_unit :
-    RingedToposHom.pullbackUnitUnderlyingIso (componentRingedToposHom S O n) ≪≫
+    AlgebraicGeometry.RingedToposHom.pullbackUnitUnderlyingIso (componentRingedToposHom S O n) ≪≫
         componentPullbackUnderlyingIso S O n =
       inverseImageModuleSheafIso (componentRingedToposHom S O n).toToposHom
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (totalRingedTopos S O).J))
           (totalRingedTopos S O).O) :=
-  RingedToposHom.pullbackUnitUnderlyingIso_trans (componentRingedToposHom S O n)
+  AlgebraicGeometry.RingedToposHom.pullbackUnitUnderlyingIso_trans (componentRingedToposHom S O n)
 
 end ComponentModules
 
@@ -951,7 +952,7 @@ def totalRingedToposHom
     (h : Morphism C C') (φ : h.totalInverseImageRing
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C'.situation.totalTopology) O')) ⟶
         (Stacks.SheafOfModules.Tensor.ringSheaf (J := C.situation.totalTopology) O)) :
-    RingedToposHom (C.situation.totalRingedTopos O) (C'.situation.totalRingedTopos O') where
+    AlgebraicGeometry.RingedToposHom (C.situation.totalRingedTopos O) (C'.situation.totalRingedTopos O') where
   toToposHom := h.totalMorphism
   fSharp := (commRingImageAdjunction h.totalMorphism).homEquiv O' O (h.commRingHom φ)
 
@@ -1005,7 +1006,7 @@ def componentRingedToposHom
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C'.situation.totalTopology) O')) ⟶
         (Stacks.SheafOfModules.Tensor.ringSheaf (J := C.situation.totalTopology) O))
     (n : SimplexCategory) :
-    RingedToposHom (C.situation.componentRingedTopos O n)
+    AlgebraicGeometry.RingedToposHom (C.situation.componentRingedTopos O n)
       (C'.situation.componentRingedTopos O' n) where
   toToposHom := (SimplicialSiteMorphism.ofCocontinuous h).componentMorphism n
   fSharp :=
@@ -1059,9 +1060,9 @@ theorem componentRingedToposHom_commutes
             ((SimplicialSiteMorphism.ofCocontinuous h).componentMorphism n)).map
           ((SimplicialSiteSituation.componentRingedTopos_restrictionIso
             C'.situation n).inv.app O') = 𝟙 _ := by
-    rw [← Functor.map_comp, Iso.hom_inv_id_app, Functor.map_id]
-  rw [RingedToposHom.comp_fSharpInverseImage, RingedToposHom.comp_fSharpInverseImage]
-  simp only [RingedToposHom.compFSharpInverseImage,
+    rw [← Functor.map_comp, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id]
+  rw [AlgebraicGeometry.RingedToposHom.comp_fSharpInverseImage, AlgebraicGeometry.RingedToposHom.comp_fSharpInverseImage]
+  simp only [AlgebraicGeometry.RingedToposHom.compFSharpInverseImage,
     componentRingedToposHom_fSharpInverseImage,
     SimplicialSiteSituation.componentRingedToposHom_fSharpInverseImage,
     totalRingedToposHom_fSharpInverseImage, componentFSharpInverseImage,
@@ -1133,9 +1134,9 @@ noncomputable abbrev viaTotalRingedToposHom
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C'.situation.totalTopology) O')) ⟶
         (Stacks.SheafOfModules.Tensor.ringSheaf (J := C.situation.totalTopology) O))
     (n : SimplexCategory) :
-    RingedToposHom (C.situation.componentRingedTopos O n)
+    AlgebraicGeometry.RingedToposHom (C.situation.componentRingedTopos O n)
       (C'.situation.totalRingedTopos O') :=
-  RingedToposHom.comp (X := C.situation.componentRingedTopos O n)
+  AlgebraicGeometry.RingedToposHom.comp (X := C.situation.componentRingedTopos O n)
     (Y := C.situation.totalRingedTopos O) (Z := C'.situation.totalRingedTopos O')
     (h.totalRingedToposHom φ) (C.situation.componentRingedToposHom O n)
 
@@ -1146,9 +1147,9 @@ noncomputable abbrev viaComponentRingedToposHom
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C'.situation.totalTopology) O')) ⟶
         (Stacks.SheafOfModules.Tensor.ringSheaf (J := C.situation.totalTopology) O))
     (n : SimplexCategory) :
-    RingedToposHom (C.situation.componentRingedTopos O n)
+    AlgebraicGeometry.RingedToposHom (C.situation.componentRingedTopos O n)
       (C'.situation.totalRingedTopos O') :=
-  RingedToposHom.comp (X := C.situation.componentRingedTopos O n)
+  AlgebraicGeometry.RingedToposHom.comp (X := C.situation.componentRingedTopos O n)
     (Y := C'.situation.componentRingedTopos O' n) (Z := C'.situation.totalRingedTopos O')
     (C'.situation.componentRingedToposHom O' n) ((h.componentRingedToposHom φ) n)
 
@@ -1168,9 +1169,9 @@ noncomputable def componentRingedToposHom_twoIso
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C'.situation.totalTopology) O')) ⟶
         (Stacks.SheafOfModules.Tensor.ringSheaf (J := C.situation.totalTopology) O))
     (n : SimplexCategory) :
-    RingedToposHom.TwoIso.{u, u, u, u, u, u}
+    AlgebraicGeometry.RingedToposHom.TwoIso.{u, u, u, u, u, u}
       (viaTotalRingedToposHom h φ n) (viaComponentRingedToposHom h φ n) :=
-  (RingedToposHom.TwoIso.ofInverseImageIso
+  (AlgebraicGeometry.RingedToposHom.TwoIso.ofInverseImageIso
     (p := viaComponentRingedToposHom h φ n) (q := viaTotalRingedToposHom h φ n)
     (h.componentInverseImageIso n) (by
       have E2 : (C.situation.componentRingedTopos O n).forgetRing.map
@@ -1205,10 +1206,10 @@ noncomputable def componentPushforwardModulesSquareIso
         (h.totalRingedToposHom φ).pushforwardModules ≅
       ((h.componentRingedToposHom φ) n).pushforwardModules ⋙
         (C'.situation.componentRingedToposHom O' n).pushforwardModules :=
-  (RingedToposHom.pushforwardModulesCompIso (C.situation.componentRingedToposHom O n)
+  (AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso (C.situation.componentRingedToposHom O n)
       (h.totalRingedToposHom φ)).symm ≪≫
     (componentRingedToposHom_twoIso h φ n).pushforwardModulesIso ≪≫
-    RingedToposHom.pushforwardModulesCompIso ((h.componentRingedToposHom φ) n)
+    AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso ((h.componentRingedToposHom φ) n)
       (C'.situation.componentRingedToposHom O' n)
 
 /-- **Stacks 0DH0, the degreewise square on pullbacks of sheaves of modules.** The same square,
@@ -1228,10 +1229,10 @@ noncomputable def componentPullbackModulesSquareIso
         (C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules ≅
       (C'.situation.componentRingedToposHom O' n).toModulesHom.pullbackModules ⋙
         ((h.componentRingedToposHom φ) n).toModulesHom.pullbackModules :=
-  (RingedToposHom.pullbackModulesCompIso (C.situation.componentRingedToposHom O n)
+  (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (C.situation.componentRingedToposHom O n)
       (h.totalRingedToposHom φ)).symm ≪≫
     (componentRingedToposHom_twoIso h φ n).pullbackModulesIso ≪≫
-    RingedToposHom.pullbackModulesCompIso ((h.componentRingedToposHom φ) n)
+    AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso ((h.componentRingedToposHom φ) n)
       (C'.situation.componentRingedToposHom O' n)
 
 /-- **Stacks 0DH0, the comparison of the last assertion.** The canonical morphism of functors
@@ -1254,9 +1255,9 @@ noncomputable def componentPushforwardModulesComparison
       (C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules ⋙
         ((h.componentRingedToposHom φ) n).pushforwardModules :=
   (mateEquiv
-      (RingedToposHom.pullbackAdjPushforwardModules
+      (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
         (C.situation.componentRingedToposHom O n))
-      (RingedToposHom.pullbackAdjPushforwardModules
+      (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
         (C'.situation.componentRingedToposHom O' n))).symm
     (TwoSquare.mk _ _ _ _ (componentPushforwardModulesSquareIso h φ n).hom)
 
@@ -1270,9 +1271,9 @@ theorem componentPushforwardModulesComparison_mate
         (Stacks.SheafOfModules.Tensor.ringSheaf (J := C.situation.totalTopology) O))
     (n : SimplexCategory) :
     mateEquiv
-        (RingedToposHom.pullbackAdjPushforwardModules
+        (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
           (C.situation.componentRingedToposHom O n))
-        (RingedToposHom.pullbackAdjPushforwardModules
+        (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
           (C'.situation.componentRingedToposHom O' n))
         (componentPushforwardModulesComparison h φ n) =
       TwoSquare.mk _ _ _ _ (componentPushforwardModulesSquareIso h φ n).hom :=
@@ -1316,35 +1317,35 @@ theorem componentPushforwardModulesCube
         (Stacks.SheafOfModules.Tensor.ringSheaf (J := C.situation.totalTopology) O))
     (n : SimplexCategory) :
     ((TwoSquare.vComp (mateEquiv
-            (RingedToposHom.pullbackAdjPushforwardModules
+            (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
               (C.situation.componentRingedToposHom O n))
             (C.situation.componentRingedToposHom O n).toToposHom.adj
-            (TwoSquare.mk _ _ _ _ (RingedToposHom.pullbackUnderlyingIsoOfIsIso
+            (TwoSquare.mk _ _ _ _ (AlgebraicGeometry.RingedToposHom.pullbackUnderlyingIsoOfIsIso
               (C.situation.componentRingedToposHom O n)).inv))
           (TwoSquare.mk _ _ _ _
             (h.totalComponentPushforwardIso n).inv)).whiskerRight
-            (RingedToposHom.pushforwardModulesUnderlyingIso
+            (AlgebraicGeometry.RingedToposHom.pushforwardModulesUnderlyingIso
               (h.totalRingedToposHom φ)).hom).whiskerLeft
-          (RingedToposHom.pushforwardModulesUnderlyingIso
+          (AlgebraicGeometry.RingedToposHom.pushforwardModulesUnderlyingIso
             ((h.componentRingedToposHom φ) n)).inv =
       TwoSquare.vComp
         (TwoSquare.mk _ _ _ _ (componentPushforwardModulesSquareIso h φ n).hom)
         (mateEquiv
-          (RingedToposHom.pullbackAdjPushforwardModules
+          (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
             (C'.situation.componentRingedToposHom O' n))
           (C'.situation.componentRingedToposHom O' n).toToposHom.adj
-          (TwoSquare.mk _ _ _ _ (RingedToposHom.pullbackUnderlyingIsoOfIsIso
+          (TwoSquare.mk _ _ _ _ (AlgebraicGeometry.RingedToposHom.pullbackUnderlyingIsoOfIsIso
             (C'.situation.componentRingedToposHom O' n)).inv)) := by
-  rw [RingedToposHom.mateEquiv_pullbackUnderlyingIsoOfIsIso_inv
+  rw [AlgebraicGeometry.RingedToposHom.mateEquiv_pullbackUnderlyingIsoOfIsIso_inv
       (C.situation.componentRingedToposHom O n),
-    RingedToposHom.mateEquiv_pullbackUnderlyingIsoOfIsIso_inv
+    AlgebraicGeometry.RingedToposHom.mateEquiv_pullbackUnderlyingIsoOfIsIso_inv
       (C'.situation.componentRingedToposHom O' n),
-    RingedToposHom.pushforwardModulesUnderlyingIso_hom_eq_id
+    AlgebraicGeometry.RingedToposHom.pushforwardModulesUnderlyingIso_hom_eq_id
       (C.situation.componentRingedToposHom O n),
-    RingedToposHom.pushforwardModulesUnderlyingIso_hom_eq_id (h.totalRingedToposHom φ),
-    RingedToposHom.pushforwardModulesUnderlyingIso_hom_eq_id
+    AlgebraicGeometry.RingedToposHom.pushforwardModulesUnderlyingIso_hom_eq_id (h.totalRingedToposHom φ),
+    AlgebraicGeometry.RingedToposHom.pushforwardModulesUnderlyingIso_hom_eq_id
       (C'.situation.componentRingedToposHom O' n),
-    RingedToposHom.pushforwardModulesUnderlyingIso_inv_eq_id
+    AlgebraicGeometry.RingedToposHom.pushforwardModulesUnderlyingIso_inv_eq_id
       ((h.componentRingedToposHom φ) n)]
   refine ((twoSquare_whiskerLeft_id _).trans (twoSquare_whiskerRight_id _)).trans ?_
   refine NatTrans.ext (funext fun Z => ?_)
@@ -1357,17 +1358,17 @@ theorem componentPushforwardModulesCube
   change _ = (Sheaf.moduleSheafFunctor
     ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C'.situation.totalRingedTopos O').J)
       (C'.situation.totalRingedTopos O').O))).map
-    ((RingedToposHom.pushforwardModulesCompIso (C.situation.componentRingedToposHom O n)
+    ((AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso (C.situation.componentRingedToposHom O n)
         (h.totalRingedToposHom φ)).inv.app Z ≫
       ((componentRingedToposHom_twoIso h φ n).pushforwardModulesIso.hom.app Z ≫
-        (RingedToposHom.pushforwardModulesCompIso ((h.componentRingedToposHom φ) n)
+        (AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso ((h.componentRingedToposHom φ) n)
           (C'.situation.componentRingedToposHom O' n)).hom.app Z))
   rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
-    RingedToposHom.moduleSheafFunctor_map_pushforwardModulesCompIso_inv_app
+    AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_pushforwardModulesCompIso_inv_app
       (C.situation.componentRingedToposHom O n) (h.totalRingedToposHom φ) Z,
-    RingedToposHom.moduleSheafFunctor_map_pushforwardModulesCompIso_hom_app
+    AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_pushforwardModulesCompIso_hom_app
       ((h.componentRingedToposHom φ) n) (C'.situation.componentRingedToposHom O' n) Z,
-    RingedToposHom.TwoIso.moduleSheafFunctor_map_pushforwardModulesIso_hom_app
+    AlgebraicGeometry.RingedToposHom.TwoIso.moduleSheafFunctor_map_pushforwardModulesIso_hom_app
       (componentRingedToposHom_twoIso h φ n) Z,
     componentRingedToposHom_twoIso_e h φ n, Iso.symm_hom]
   exact ((Category.id_comp _).trans (Category.comp_id _)).symm
@@ -1400,16 +1401,16 @@ instance isIso_componentPushforwardModulesComparison
         (h.totalComponentPushforwardIso n).inv)) :=
     Morphism.isIso_totalComponentPushforward_mate h n
   exact Stacks.CategoryTheory.isIso_mateEquiv_symm_of_reflectsIsomorphisms
-    (RingedToposHom.pullbackAdjPushforwardModules (C.situation.componentRingedToposHom O n))
-    (RingedToposHom.pullbackAdjPushforwardModules (C'.situation.componentRingedToposHom O' n))
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (C.situation.componentRingedToposHom O n))
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (C'.situation.componentRingedToposHom O' n))
     (C.situation.componentRingedToposHom O n).toToposHom.adj
     (C'.situation.componentRingedToposHom O' n).toToposHom.adj
-    (TwoSquare.mk _ _ _ _ (RingedToposHom.pullbackUnderlyingIsoOfIsIso
+    (TwoSquare.mk _ _ _ _ (AlgebraicGeometry.RingedToposHom.pullbackUnderlyingIsoOfIsIso
       (C.situation.componentRingedToposHom O n)).inv)
-    (TwoSquare.mk _ _ _ _ (RingedToposHom.pullbackUnderlyingIsoOfIsIso
+    (TwoSquare.mk _ _ _ _ (AlgebraicGeometry.RingedToposHom.pullbackUnderlyingIsoOfIsIso
       (C'.situation.componentRingedToposHom O' n)).inv)
-    (RingedToposHom.pushforwardModulesUnderlyingIso (h.totalRingedToposHom φ)).hom
-    (RingedToposHom.pushforwardModulesUnderlyingIso ((h.componentRingedToposHom φ) n)).inv
+    (AlgebraicGeometry.RingedToposHom.pushforwardModulesUnderlyingIso (h.totalRingedToposHom φ)).hom
+    (AlgebraicGeometry.RingedToposHom.pushforwardModulesUnderlyingIso ((h.componentRingedToposHom φ) n)).inv
     (TwoSquare.mk _ _ _ _ (componentPushforwardModulesSquareIso h φ n).hom)
     (TwoSquare.mk _ _ _ _ (h.totalComponentPushforwardIso n).inv)
     (componentPushforwardModulesCube h φ n)
@@ -1481,7 +1482,7 @@ def totalRingedToposHom
     (h : RingedMorphism C C'
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C.situation.totalTopology)) O)
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C'.situation.totalTopology)) O')) :
-    RingedToposHom (C.situation.totalRingedTopos O) (C'.situation.totalRingedTopos O') where
+    AlgebraicGeometry.RingedToposHom (C.situation.totalRingedTopos O) (C'.situation.totalRingedTopos O') where
   toToposHom := h.hom.totalMorphism
   fSharp := (commRingImageAdjunction h.hom.totalMorphism).homEquiv O' O h.commRingHom
 
@@ -1535,7 +1536,7 @@ def componentRingedToposHom
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C.situation.totalTopology)) O)
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C'.situation.totalTopology)) O'))
     (n : SimplexCategory) :
-    RingedToposHom (C.situation.componentRingedTopos O n)
+    AlgebraicGeometry.RingedToposHom (C.situation.componentRingedTopos O n)
       (C'.situation.componentRingedTopos O' n) where
   toToposHom := (SimplicialSiteMorphism.ofCocontinuous h.hom).componentMorphism n
   fSharp :=
@@ -1642,9 +1643,9 @@ noncomputable abbrev viaTotalRingedToposHom
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C.situation.totalTopology)) O)
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C'.situation.totalTopology)) O'))
     (n : SimplexCategory) :
-    RingedToposHom (C.situation.componentRingedTopos O n)
+    AlgebraicGeometry.RingedToposHom (C.situation.componentRingedTopos O n)
       (C'.situation.totalRingedTopos O') :=
-  RingedToposHom.comp (X := C.situation.componentRingedTopos O n)
+  AlgebraicGeometry.RingedToposHom.comp (X := C.situation.componentRingedTopos O n)
     (Y := C.situation.totalRingedTopos O) (Z := C'.situation.totalRingedTopos O')
     h.totalRingedToposHom (C.situation.componentRingedToposHom O n)
 
@@ -1655,9 +1656,9 @@ noncomputable abbrev viaComponentRingedToposHom
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C.situation.totalTopology)) O)
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C'.situation.totalTopology)) O'))
     (n : SimplexCategory) :
-    RingedToposHom (C.situation.componentRingedTopos O n)
+    AlgebraicGeometry.RingedToposHom (C.situation.componentRingedTopos O n)
       (C'.situation.totalRingedTopos O') :=
-  RingedToposHom.comp (X := C.situation.componentRingedTopos O n)
+  AlgebraicGeometry.RingedToposHom.comp (X := C.situation.componentRingedTopos O n)
     (Y := C'.situation.componentRingedTopos O' n) (Z := C'.situation.totalRingedTopos O')
     (C'.situation.componentRingedToposHom O' n) (h.componentRingedToposHom n)
 
@@ -1677,9 +1678,9 @@ noncomputable def componentRingedToposHom_twoIso
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C.situation.totalTopology)) O)
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C'.situation.totalTopology)) O'))
     (n : SimplexCategory) :
-    RingedToposHom.TwoIso.{u, u, u, u, u, u}
+    AlgebraicGeometry.RingedToposHom.TwoIso.{u, u, u, u, u, u}
       (viaTotalRingedToposHom h n) (viaComponentRingedToposHom h n) :=
-  (RingedToposHom.TwoIso.ofInverseImageIso
+  (AlgebraicGeometry.RingedToposHom.TwoIso.ofInverseImageIso
     (p := viaComponentRingedToposHom h n) (q := viaTotalRingedToposHom h n)
     (h.hom.componentInverseImageIso n) (by
       have E2 : (C.situation.componentRingedTopos O n).forgetRing.map
@@ -1714,10 +1715,10 @@ noncomputable def componentPushforwardModulesSquareIso
         h.totalRingedToposHom.pushforwardModules ≅
       (h.componentRingedToposHom n).pushforwardModules ⋙
         (C'.situation.componentRingedToposHom O' n).pushforwardModules :=
-  (RingedToposHom.pushforwardModulesCompIso (C.situation.componentRingedToposHom O n)
+  (AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso (C.situation.componentRingedToposHom O n)
       h.totalRingedToposHom).symm ≪≫
     (componentRingedToposHom_twoIso h n).pushforwardModulesIso ≪≫
-    RingedToposHom.pushforwardModulesCompIso (h.componentRingedToposHom n)
+    AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso (h.componentRingedToposHom n)
       (C'.situation.componentRingedToposHom O' n)
 
 /-- **Stacks 0DH0, the degreewise square on pullbacks of sheaves of modules.** The same square,
@@ -1735,10 +1736,10 @@ noncomputable def componentPullbackModulesSquareIso
         (C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules ≅
       (C'.situation.componentRingedToposHom O' n).toModulesHom.pullbackModules ⋙
         (h.componentRingedToposHom n).toModulesHom.pullbackModules :=
-  (RingedToposHom.pullbackModulesCompIso (C.situation.componentRingedToposHom O n)
+  (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (C.situation.componentRingedToposHom O n)
       h.totalRingedToposHom).symm ≪≫
     (componentRingedToposHom_twoIso h n).pullbackModulesIso ≪≫
-    RingedToposHom.pullbackModulesCompIso (h.componentRingedToposHom n)
+    AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (h.componentRingedToposHom n)
       (C'.situation.componentRingedToposHom O' n)
 
 /-- **Stacks 0DH0, the comparison of the last assertion.** The canonical morphism of functors
@@ -1761,9 +1762,9 @@ noncomputable def componentPushforwardModulesComparison
       (C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules ⋙
         (h.componentRingedToposHom n).pushforwardModules :=
   (mateEquiv
-      (RingedToposHom.pullbackAdjPushforwardModules
+      (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
         (C.situation.componentRingedToposHom O n))
-      (RingedToposHom.pullbackAdjPushforwardModules
+      (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
         (C'.situation.componentRingedToposHom O' n))).symm
     (TwoSquare.mk _ _ _ _ (componentPushforwardModulesSquareIso h n).hom)
 
@@ -1777,9 +1778,9 @@ theorem componentPushforwardModulesComparison_mate
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C'.situation.totalTopology)) O'))
     (n : SimplexCategory) :
     mateEquiv
-        (RingedToposHom.pullbackAdjPushforwardModules
+        (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
           (C.situation.componentRingedToposHom O n))
-        (RingedToposHom.pullbackAdjPushforwardModules
+        (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
           (C'.situation.componentRingedToposHom O' n))
         (componentPushforwardModulesComparison h n) =
       TwoSquare.mk _ _ _ _ (componentPushforwardModulesSquareIso h n).hom :=
@@ -1817,7 +1818,7 @@ instance isIso_componentPushforwardModulesComparison
       (TwoSquare.mk _ _ _ _ (componentRingedToposHom_twoIso h n).e.hom)) := by
     rw [componentRingedToposHom_twoIso_e_hom]
     exact Morphism.isIso_totalComponentPushforwardMate h.hom n
-  exact RingedToposHom.isIso_mateEquiv_symm_pushforwardModules_of_isIso
+  exact AlgebraicGeometry.RingedToposHom.isIso_mateEquiv_symm_pushforwardModules_of_isIso
     (C.situation.componentRingedToposHom O n) (C'.situation.componentRingedToposHom O' n)
     (h.componentRingedToposHom n) h.totalRingedToposHom (componentRingedToposHom_twoIso h n)
 
@@ -1849,3 +1850,4 @@ end CocontinuousSimplicialSite
 end CategoryTheory
 
 end
+end Stacks

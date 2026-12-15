@@ -66,9 +66,10 @@ is named. See the implementation notes of
 * [Stacks Project, Tag 00Y1](https://stacks.math.columbia.edu/tag/00Y1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.SemiRepresentable
 
@@ -456,3 +457,4 @@ end
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

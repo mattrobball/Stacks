@@ -23,16 +23,19 @@ applies `Stacks.Cube.nonempty_iso_unit`, the theorem over an arbitrary connected
 * `AlgebraicGeometry.SheafOfModules.isTrivial_of_isTrivial_faces_and_fiber`: Tag 0BF4.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SheafOfModules
+open scoped _root_.AlgebraicGeometry.SheafOfModules
 
 /-- **The theorem of the cube.** Let `f : X ⟶ S`, `g : Y ⟶ S` and `h : Z ⟶ S` be morphisms of
 schemes, with `f` and `g` flat, proper, of finite presentation and with geometrically integral
@@ -43,61 +46,61 @@ restriction to one fibre `X ×_S Y ×_S z` is trivial. If `Z` is connected, then
 The fibre over `z` is the base change of the projection `X ×_S Y ×_S Z ⟶ Z` along
 `Z.fromSpecResidueField z`. -/
 @[stacks 0BF4]
-theorem isTrivial_of_isTrivial_faces_and_fiber {S X Y Z : Scheme.{u}}
+theorem isTrivial_of_isTrivial_faces_and_fiber {S X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
     (x : S ⟶ X) (hx : x ≫ f = 𝟙 S) (y : S ⟶ Y) (hy : y ≫ g = 𝟙 S)
-    [Flat f] [IsProper f] (hfp : FinitePresentation f) [GeometricallyIntegral f]
-    [Flat g] [IsProper g] (hgp : FinitePresentation g) [GeometricallyIntegral g]
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] (hfp : FinitePresentation f) [AlgebraicGeometry.GeometricallyIntegral f]
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.IsProper g] (hgp : FinitePresentation g) [AlgebraicGeometry.GeometricallyIntegral g]
     [ConnectedSpace Z]
     (L : _root_.SheafOfModules.{u}
-      (structureSheafRing (pullback (pullback.fst f g ≫ f) h).toRingedSpace))
-    [IsInvertible (pullback (pullback.fst f g ≫ f) h).presheaf
+      (structureSheafRing (Limits.pullback (pullback.fst f g ≫ f) h).toRingedSpace))
+    [IsInvertible (Limits.pullback (pullback.fst f g ≫ f) h).presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
-        (pullback (pullback.fst f g ≫ f) h).IsSheaf) L]
+        (Limits.pullback (pullback.fst f g ≫ f) h).IsSheaf) L]
     (hfaceX :
-      let i : pullback g h ⟶ pullback (pullback.fst f g ≫ f) h :=
+      let i : Limits.pullback g h ⟶ Limits.pullback (pullback.fst f g ≫ f) h :=
         pullback.lift
           (pullback.lift (pullback.fst g h ≫ g ≫ x) (pullback.fst g h)
             (by simp only [Category.assoc, hx, Category.comp_id]))
           (pullback.snd g h)
           (by rw [pullback.lift_fst_assoc]
               simp only [Category.assoc, hx, Category.comp_id, pullback.condition])
-      IsTrivial (pullback g h).presheaf
+      IsTrivial (Limits.pullback g h).presheaf
         (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
-          (pullback g h).IsSheaf)
+          (Limits.pullback g h).IsSheaf)
         ((modulePullback i.toLRSHom.toShHom).obj L))
     (hfaceY :
-      let i : pullback f h ⟶ pullback (pullback.fst f g ≫ f) h :=
+      let i : Limits.pullback f h ⟶ Limits.pullback (pullback.fst f g ≫ f) h :=
         pullback.lift
           (pullback.lift (pullback.fst f h) (pullback.fst f h ≫ f ≫ y)
             (by simp only [Category.assoc, hy, Category.comp_id]))
           (pullback.snd f h)
           (by rw [pullback.lift_fst_assoc, pullback.condition])
-      IsTrivial (pullback f h).presheaf
+      IsTrivial (Limits.pullback f h).presheaf
         (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
-          (pullback f h).IsSheaf)
+          (Limits.pullback f h).IsSheaf)
         ((modulePullback i.toLRSHom.toShHom).obj L))
     (hfiber : ∃ z : Z,
-      IsTrivial (pullback (pullback.snd (pullback.fst f g ≫ f) h)
+      IsTrivial (Limits.pullback (pullback.snd (pullback.fst f g ≫ f) h)
           (Z.fromSpecResidueField z)).presheaf
         (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
-          (pullback (pullback.snd (pullback.fst f g ≫ f) h)
+          (Limits.pullback (pullback.snd (pullback.fst f g ≫ f) h)
             (Z.fromSpecResidueField z)).IsSheaf)
         ((modulePullback (pullback.fst (pullback.snd (pullback.fst f g ≫ f) h)
           (Z.fromSpecResidueField z)).toLRSHom.toShHom).obj L)) :
-    IsTrivial (pullback (pullback.fst f g ≫ f) h).presheaf
+    IsTrivial (Limits.pullback (pullback.fst f g ≫ f) h).presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
-        (pullback (pullback.fst f g ≫ f) h).IsSheaf) L := by
+        (Limits.pullback (pullback.fst f g ≫ f) h).IsSheaf) L := by
   have := hfp.locallyOfFinitePresentation
   have := hgp.locallyOfFinitePresentation
-  have : Stacks.SheafOfModules.IsInvertible (pullback (pullback.fst f g ≫ f) h).presheaf
-      (pullback (pullback.fst f g ≫ f) h).ringCatSheaf.property L :=
+  have : Stacks.SheafOfModules.IsInvertible (Limits.pullback (pullback.fst f g ≫ f) h).presheaf
+      (Limits.pullback (pullback.fst f g ≫ f) h).ringCatSheaf.property L :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry (h := ‹_›)
   -- `X ×_S Y ×_S Z` as the fibre product `(X ×_S Z) ×_Z (Y ×_S Z)`
-  let r : pullback (pullback.fst f g ≫ f) h ⟶ pullback f h :=
+  let r : Limits.pullback (pullback.fst f g ≫ f) h ⟶ Limits.pullback f h :=
     pullback.lift (pullback.fst (pullback.fst f g ≫ f) h ≫ pullback.fst f g)
       (pullback.snd (pullback.fst f g ≫ f) h) (by rw [Category.assoc]; exact pullback.condition)
-  let q : pullback (pullback.fst f g ≫ f) h ⟶ pullback g h :=
+  let q : Limits.pullback (pullback.fst f g ≫ f) h ⟶ Limits.pullback g h :=
     pullback.lift (pullback.fst (pullback.fst f g ≫ f) h ≫ pullback.snd f g)
       (pullback.snd (pullback.fst f g ≫ f) h)
       (by rw [Category.assoc, ← pullback.condition (f := f) (g := g)]; exact pullback.condition)
@@ -122,18 +125,18 @@ theorem isTrivial_of_isTrivial_faces_and_fiber {S X Y Z : Scheme.{u}}
   have H : IsPullback r q (pullback.snd f h) (pullback.snd g h) :=
     IsPullback.of_right sOuter (hr1.trans hq1.symm) (IsPullback.of_hasPullback f h)
   -- the sections and the faces
-  let σ : Z ⟶ pullback f h := pullback.lift (h ≫ x) (𝟙 Z)
+  let σ : Z ⟶ Limits.pullback f h := pullback.lift (h ≫ x) (𝟙 Z)
     (by rw [Category.assoc, hx, Category.comp_id, Category.id_comp])
-  let τ : Z ⟶ pullback g h := pullback.lift (h ≫ y) (𝟙 Z)
+  let τ : Z ⟶ Limits.pullback g h := pullback.lift (h ≫ y) (𝟙 Z)
     (by rw [Category.assoc, hy, Category.comp_id, Category.id_comp])
-  let j₁ : pullback g h ⟶ pullback (pullback.fst f g ≫ f) h :=
+  let j₁ : Limits.pullback g h ⟶ Limits.pullback (pullback.fst f g ≫ f) h :=
     pullback.lift
       (pullback.lift (pullback.fst g h ≫ g ≫ x) (pullback.fst g h)
         (by simp only [Category.assoc, hx, Category.comp_id]))
       (pullback.snd g h)
       (by rw [pullback.lift_fst_assoc]
           simp only [Category.assoc, hx, Category.comp_id, pullback.condition])
-  let j₂ : pullback f h ⟶ pullback (pullback.fst f g ≫ f) h :=
+  let j₂ : Limits.pullback f h ⟶ Limits.pullback (pullback.fst f g ≫ f) h :=
     pullback.lift
       (pullback.lift (pullback.fst f h) (pullback.fst f h ≫ f ≫ y)
         (by simp only [Category.assoc, hy, Category.comp_id]))
@@ -182,3 +185,4 @@ end SheafOfModules
 end AlgebraicGeometry
 
 end
+end Stacks

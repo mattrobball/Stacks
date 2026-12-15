@@ -27,6 +27,7 @@ sites.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.ProEtale
 
 open CategoryTheory Limits
@@ -86,3 +87,4 @@ theorem fiber_pullback_snd_homeomorphic_fiber_apply_coe
   rfl
 
 end AlgebraicGeometry.ProEtale
+end Stacks

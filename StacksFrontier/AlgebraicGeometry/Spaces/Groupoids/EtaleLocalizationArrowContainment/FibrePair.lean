@@ -13,9 +13,10 @@ in `Z_u` is the condition that the target of the arrow be `u`
 containment consumes (`AlgebraicGeometry.Space.ArrowToPoint`,
 `AlgebraicGeometry.Space.cutsOut_fibrePoint`).
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -44,7 +45,7 @@ variable {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
   (C : BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
   (hR : C.Contains G.arrows.left) (u : G.objects.left)
   (hK : C.Contains (Spec (G.objects.left.residueField u)))
-  (hP : C.Contains (pullback G.source G.target).left)
+  (hP : C.Contains (Limits.pullback G.source G.target).left)
   (F : FinitePartUniversalOpen (G.realization C hS hU hR hP))
   (W : (G.source.left.fiber u).Opens)
   (hW : ∀ x : G.source.left.fiber u,
@@ -493,3 +494,4 @@ end Fibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

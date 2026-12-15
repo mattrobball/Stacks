@@ -23,11 +23,11 @@ variable {R A : Type} [CommRing R] [CommRing A] [Algebra R A] (𝒜 : ℕ → Su
   [GradedAlgebra 𝒜] (x : Submonoid A)
 
 /-- Instance search finds the canonical structure. -/
-example : (inferInstance : Algebra R (HomogeneousLocalization 𝒜 x)) = instAlgebra x := by
+example : (inferInstance : Algebra R (HomogeneousLocalization 𝒜 x)) = Stacks.HomogeneousLocalization.instAlgebra x := by
   with_reducible_and_instances rfl
 
 /-- Its scalar action is Mathlib's numerator action, at instance transparency. -/
-example : (instAlgebra (𝒜 := 𝒜) x).toSMul = instSMul x := by
+example : (Stacks.HomogeneousLocalization.instAlgebra (𝒜 := 𝒜) x).toSMul = instSMul x := by
   with_reducible_and_instances rfl
 
 /-- Mathlib's `Algebra.smul_def`, as a term. -/

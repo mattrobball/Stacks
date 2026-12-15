@@ -38,24 +38,26 @@ No size bound on an index is involved.
 * [Stacks Project, Tag 0AIP](https://stacks.math.columbia.edu/tag/0AIP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Relative representability along the sheafified Yoneda embedding of the big fppf site of `S`
 gives relative representability along the universe-lifted Yoneda embedding into sheaves. -/
 theorem relativelyRepresentable_sheafUliftYoneda_of_sheafifiedYoneda
     {X Y : FppfSheaf B S hS} (p : X ⟶ Y)
-    (hp : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable p) :
+    (hp : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable p) :
     (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.relativelyRepresentable p := by
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  let eG := Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)
+  let eG := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)
   intro a g
   obtain ⟨b, snd, fst, hpb⟩ := hp ((eG.app a).hom ≫ g)
   refine ⟨b, snd, (eG.app b).inv ≫ fst, ?_⟩
@@ -79,11 +81,11 @@ theorem satisfiesSetTheoreticCondition_of_isRepresentableByAlgebraicSpacesULift
     (hYrep : HasRepresentableRelativeProducts B S hS Y) :
     SatisfiesSetTheoreticCondition B S hS X := by
   let J := BigFppfOver.topology B S hS
-  let G := Sheaf.sheafifiedYoneda J
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda J
   let L := J.uliftYoneda.{u + 1}
   let F := sheafToPresheaf J (Type (u + 1))
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let eG := Sheaf.sheafifiedYonedaIsoUliftYoneda' J
+  let eG := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J
   obtain ⟨U, -, hU, -, hUrep, -, p, hp, -⟩ := hYset
   let eU : hU ≅ G.obj U := (Functor.FullyFaithful.ofFullyFaithful F).preimageIso
     (Classical.choice hUrep ≪≫ (F.mapIso (eG.app U)).symm)
@@ -106,7 +108,7 @@ theorem satisfiesSetTheoreticCondition_of_isRepresentableByAlgebraicSpacesULift
     · rw [Iso.refl_hom, Category.comp_id]
       exact (Iso.hom_inv_id_assoc (F.mapIso (eG.app U)) p'.hom).symm
     · simp
-  have hPalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback p' f).obj :=
+  have hPalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback p' f).obj :=
     Space.isAlgebraicSpaceULift_of_iso B S hS
       (hpre'.isoIsPullback _ _ (IsPullback.of_hasPullback ξ f.hom)).symm (hf U ξ)
   -- its atlas, a representable surjection from an object of the site
@@ -135,3 +137,4 @@ theorem satisfiesSetTheoreticCondition_of_isRepresentableByAlgSpacesULift_of_isF
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

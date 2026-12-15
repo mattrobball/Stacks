@@ -117,16 +117,18 @@ bottom out at the same place:
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty Opposite
 
 universe u u'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (R : CommRingCat.{u})
 
@@ -146,8 +148,8 @@ def derivedTildeFullyFaithfulOfIsIsoUnit
   have : IsIso (derivedTildeGlobalSectionsAdjunction R).val.unit :=
     NatIso.isIso_of_isIso_app _
   Functor.FullyFaithful.ofCompFaithful
-    (G := (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι)
+    (G := (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι)
     (derivedTildeGlobalSectionsAdjunction R).val.fullyFaithfulLOfIsIsoUnit
 
 /-- **An invertible counit makes derived sheafification essentially surjective.** If the counit of
@@ -158,19 +160,19 @@ complex of `R`-modules.
 Invertibility of the counit at `ι E` puts `ι E` in the essential image of `derivedTilde R ⋙ ι`,
 and the resulting isomorphism descends along the fully faithful `ι`. -/
 theorem essSurj_derivedTilde_of_isIso_counit
-    (hc : ∀ E : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory,
+    (hc : ∀ E : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory,
       IsIso ((derivedTildeGlobalSectionsAdjunction R).val.counit.app
-        ((DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-          (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.obj E))) :
+        ((DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+          (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι.obj E))) :
     (derivedTilde R).EssSurj where
   mem_essImage E := by
     have := hc E
     obtain ⟨M, ⟨e⟩⟩ := (derivedTildeGlobalSectionsAdjunction R).val.mem_essImage_of_counit_isIso
-      ((DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.obj E)
-    exact ⟨M, ⟨(DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).fullyFaithfulι.preimageIso e⟩⟩
+      ((DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι.obj E)
+    exact ⟨M, ⟨(DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).fullyFaithfulι.preimageIso e⟩⟩
 
 /-- **Tag 06Z0, reduced to its unit and counit.** Derived sheafification
 `D(R) ⥤ D_QCoh(𝒪_{Spec R})` is an equivalence as soon as the unit of the derived
@@ -179,11 +181,11 @@ complex with quasi-coherent cohomology. -/
 theorem derivedTilde_isEquivalence_of_isIso_unit_of_isIso_counit
     (hu : ∀ M : DerivedCategory (ModuleCat.{u} R),
       IsIso ((derivedTildeGlobalSectionsAdjunction R).val.unit.app M))
-    (hc : ∀ E : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory,
+    (hc : ∀ E : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory,
       IsIso ((derivedTildeGlobalSectionsAdjunction R).val.counit.app
-        ((DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-          (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.obj E))) :
+        ((DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+          (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι.obj E))) :
     (derivedTilde R).IsEquivalence :=
   ⟨(derivedTildeFullyFaithfulOfIsIsoUnit R hu).faithful,
     (derivedTildeFullyFaithfulOfIsIsoUnit R hu).full,
@@ -200,13 +202,13 @@ The first hypothesis is the one
 [Stacks, Tag 08D3]; the second is essential surjectivity. -/
 theorem derivedTilde_isEquivalence_of_isIso_globalSectionsComplexComparison
     (h : ∀ M : CochainComplex (ModuleCat.{u} R) ℤ,
-      IsIso (globalSectionsComplexComparison (𝟙 (Spec R))
-        (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)))
-    (hc : ∀ E : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory,
+      IsIso (globalSectionsComplexComparison (𝟙 (AlgebraicGeometry.Spec R))
+        (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)))
+    (hc : ∀ E : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory,
       IsIso ((derivedTildeGlobalSectionsAdjunction R).val.counit.app
-        ((DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-          (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.obj E))) :
+        ((DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+          (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι.obj E))) :
     (derivedTilde R).IsEquivalence :=
   derivedTilde_isEquivalence_of_isIso_unit_of_isIso_counit R
     (isIso_derivedTildeGlobalSectionsAdjunction_unit_app R h) hc
@@ -229,14 +231,14 @@ theorem isIso_derivedTildeGlobalSectionsAdjunction_unit_app_of_isEquivalence
 complex with quasi-coherent cohomology once derived sheafification is an equivalence: every such
 complex is then in the essential image of the left adjoint. -/
 theorem isIso_derivedTildeGlobalSectionsAdjunction_counit_app_of_isEquivalence
-    (E : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory) :
+    (E : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory) :
     IsIso ((derivedTildeGlobalSectionsAdjunction R).val.counit.app
-      ((DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.obj E)) :=
+      ((DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι.obj E)) :=
   (derivedTildeGlobalSectionsAdjunction R).val.isIso_counit_app_of_iso
-    (((DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.mapIso
+    (((DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι.mapIso
         ((derivedTilde R).objObjPreimageIso E)).symm)
 
 /-- **The affine derived Spec–Γ equivalence, [Stacks, Tag 06Z0].** Derived sheafification and
@@ -247,8 +249,8 @@ packaged from that adjunction, the functor is `derivedTilde R` and the inverse i
 `derivedGlobalSectionsQuasicoherent R` on the nose. -/
 def derivedTildeQuasicoherentEquivalence :
     DerivedCategory (ModuleCat.{u} R) ≌
-      (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory :=
+      (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory :=
   (derivedTildeQuasicoherentAdjunction R).toEquivalence
 
 /-- The functor of `AlgebraicGeometry.derivedTildeQuasicoherentEquivalence` is derived
@@ -286,8 +288,8 @@ object of `D_QCoh(𝒪_{Spec R})` receiving only zero morphisms from the shifts 
 Together with `AlgebraicGeometry.preservesColimitsOfShape_coyoneda_derivedTildeUnit` this is the
 affine case of [Stacks, Tag 09IS], the generator being `𝒪_{Spec R}` as the source says. -/
 theorem isZero_of_rightOrthogonal_shiftClosure_derivedTildeUnit
-    (Y : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory)
+    (Y : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory)
     (hY : ((ofObj fun _ : PUnit.{u + 1} => (derivedTilde R).obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
           (ModuleCat.of R R))).shiftClosure ℤ).rightOrthogonal Y) :
@@ -300,8 +302,8 @@ theorem isZero_of_rightOrthogonal_shiftClosure_derivedTildeUnit
 /-- `D_QCoh(𝒪_{Spec R})` has direct sums indexed by any type of the universe of its morphisms:
 they are transported from `D(R)` along the equivalence of [Stacks, Tag 06Z0]. -/
 theorem hasCoproducts_derivedQuasicoherentSpec :
-    HasCoproducts.{u} (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory := ⟨fun J =>
+    HasCoproducts.{u} (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory := ⟨fun J =>
   have := Stacks.SmallDerivedCategory.hasColimitsOfShape_discrete_derivedCategory
     (ModuleCat.{u} R) J
   Adjunction.hasColimitsOfShape_of_equivalence
@@ -316,15 +318,15 @@ This is the affine case of the statement [Stacks, Tag 09IS] is used for. -/
 theorem exists_isTriangulated_rightAdjoint_derivedQuasicoherentSpec
     {D' : Type u'} [Category.{u} D'] [HasZeroObject D'] [Preadditive D'] [HasShift D' ℤ]
     [∀ n : ℤ, (shiftFunctor D' n).Additive] [Pretriangulated D']
-    (F : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory ⥤ D')
+    (F : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory ⥤ D')
     [F.CommShift ℤ] [F.IsTriangulated]
     [∀ J : Type u, PreservesColimitsOfShape (Discrete J) F] :
-    ∃ (G : D' ⥤ (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory)
+    ∃ (G : D' ⥤ (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory)
       (adj : F ⊣ G) (_ : G.CommShift ℤ), adj.IsTriangulated := by
   have hcop := hasCoproducts_derivedQuasicoherentSpec R
-  exact Pretriangulated.exists_isTriangulated_rightAdjoint_of_compactlyGenerated F
+  exact CategoryTheory.Pretriangulated.exists_isTriangulated_rightAdjoint_of_compactlyGenerated F
     (fun _ : PUnit.{u + 1} => (derivedTilde R).obj
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R)))
     (isZero_of_rightOrthogonal_shiftClosure_derivedTildeUnit R)
@@ -334,3 +336,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

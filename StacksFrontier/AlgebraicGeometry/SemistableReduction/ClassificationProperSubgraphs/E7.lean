@@ -41,9 +41,11 @@ hypotheses.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
-open Matrix
+open _root_.Matrix
 
 variable (T : NumericalType) (hn : 7 < T.componentCount)
   (i : Fin 7 ↪ Fin T.componentCount)
@@ -394,3 +396,4 @@ public theorem e7_subgraph_multiplicity_le_six :
   (e7_all_multiplicity_bounds T hn i hminus hedges).2.2.2.2.2.2
 
 end AlgebraicGeometry.NumericalType
+end Stacks

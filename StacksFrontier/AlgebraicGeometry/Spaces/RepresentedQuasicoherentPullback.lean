@@ -32,15 +32,17 @@ module on the scheme underlying `T` becomes to the `𝒪`-module that its Zarisk
 * [Stacks Project, Tag 01BG](https://stacks.math.columbia.edu/tag/01BG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
 
@@ -71,7 +73,7 @@ noncomputable def representedQuasicoherentSchemePullbackIso
       ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf).FullSubcategory) :
     (modulePullback B S hS (representedSpaceMap B S hS g)).obj
         ((representedSmallEtaleModuleEquivalence B S hS T).functor.obj
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj M.obj)) ≅
       ((representedQuasicoherentSchemeEquivalence B S hS T').functor.obj
         (representedQuasicoherentSchemePullback B S hS g M)).obj :=
@@ -81,3 +83,4 @@ noncomputable def representedQuasicoherentSchemePullbackIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -18,6 +18,7 @@ variables in the divided power envelope `E(0)` of the degree zero.
 * [Stacks Project, Proposition 60.20.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -29,7 +30,7 @@ attribute [local instance high]
 
 universe u
 
-open AlgebraicGeometry Simplicial
+open _root_.AlgebraicGeometry Simplicial
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
@@ -45,3 +46,5 @@ def wsCoordinate (c : wholeSpaceIndex S hp) : (wholeSpaceDPAlgebra hp).carrier 0
       (MvPolynomial.X ((0 : Fin 1), c))
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end Stacks

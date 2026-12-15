@@ -60,9 +60,10 @@ functor of abelian groups preserves filtered colimits of that size.
 * [Stacks Project, Tag 0A45](https://stacks.math.columbia.edu/tag/0A45)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -82,6 +83,7 @@ private theorem kernel_natTrans_additive {C D : Type*} [Category* C] [Category* 
       Preadditive.comp_add]
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -169,7 +171,7 @@ end Exactness
 
 section ClosedComplement
 
-variable {Z X : B.Scheme} (i : Z ⟶ X) [IsClosedImmersion (B.inclusion.map i)]
+variable {Z X : B.Scheme} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- The complement of the image of a closed immersion, as a Zariski open of the target. -/
 public def closedComplementOpen : (B.inclusion.obj X).Opens :=
@@ -229,15 +231,16 @@ image of an injective abelian sheaf on that subscheme vanish in positive degrees
 @[stacks 09XR]
 public theorem isZero_rightDerivedPlus_supportedSections_pushforward
     (G : SmallEtaleAbelianSheaf B Z) [Injective G] (p : ℤ) (hp : 0 < p) :
-    IsZero (((supportedSections B i).rightDerivedPlus p).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (supportedSections B i) p)).obj
       (((smallEtaleBaseChange B i).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
         (SmallEtale.topology B X.obj X.property)
         (SmallEtale.topology B Z.obj Z.property)).obj G)) :=
   have := smallEtalePushforward_injective_ab B i G
-  Functor.isZero_rightDerivedPlus_obj_injective _ p hp.ne' _
+  CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective _ p hp.ne' _
 
 end ClosedComplement
 
 end AlgebraicGeometry
 
 end
+end Stacks

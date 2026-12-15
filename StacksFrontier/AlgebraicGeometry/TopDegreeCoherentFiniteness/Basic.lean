@@ -59,15 +59,17 @@ the `Stacks` namespace.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### Vanishing above the affine covering number of a separated scheme -/
 
@@ -76,14 +78,14 @@ quasi-coherent module on a scheme quasi-compact and separated over a field `k` i
 finite-dimensional `k`-vector space in every degree at least the affine covering number `t(X)`,
 because it vanishes there. -/
 theorem finiteDimensional_cohomologyOverField_of_affineCoverNum_le_of_isSeparated
-    [QuasiCompact f] [IsSeparated f] (F : X.Modules) [F.IsQuasicoherent] (n : ℕ)
-    (hn : X.affineCoverNum ⊤ ≤ n) :
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsSeparated f] (F : X.Modules) [F.IsQuasicoherent] (n : ℕ)
+    (hn : (AlgebraicGeometry.Scheme.affineCoverNum X) ⊤ ≤ n) :
     FiniteDimensional k (cohomologyOverField k f F n) := by
-  have : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
-  have : IsSeparated (terminal.from X) := by
-    have : IsSeparated (f ≫ terminal.from (Spec (.of k))) := inferInstance
+  have : CompactSpace X := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mp inferInstance
+  have : AlgebraicGeometry.IsSeparated (terminal.from X) := by
+    have : AlgebraicGeometry.IsSeparated (f ≫ terminal.from (AlgebraicGeometry.Spec (.of k))) := inferInstance
     simpa using this
-  have : IsAffineHom (pullback.diagonal (terminal.from X)) := inferInstance
+  have : AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X)) := inferInstance
   exact finiteDimensional_of_isZero k
     ((isZero_cohomologyOverField_iff_isZero_hgroup k f F n).mpr
       (isZero_cohomology_of_affineCoverNum_le X F n hn))
@@ -94,10 +96,10 @@ theorem finiteDimensional_cohomologyOverField_of_affineCoverNum_le_of_isSeparate
 `Hⁿ(X, ℱ)` is a finite-dimensional `k`-vector space. -/
 @[stacks 0A3M "the case `dim X = 0`, in every degree and without the separatedness hypothesis"]
 theorem finiteDimensional_cohomologyOverField_of_finiteType_of_dimension_zero
-    [LocallyOfFiniteType f] [QuasiCompact f] (hdim : topologicalKrullDim (X : Type u) = 0)
-    (F : X.Modules) [F.IsCoherent] (n : ℕ) :
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (hdim : topologicalKrullDim (X : Type u) = 0)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (n : ℕ) :
     FiniteDimensional k (cohomologyOverField k f F n) :=
-  have : IsFinite f := isFinite_of_finiteType_of_dimension_zero k f hdim
+  have : AlgebraicGeometry.IsFinite f := isFinite_of_finiteType_of_dimension_zero k f hdim
   finiteDimensional_cohomologyOverField_of_isFinite k f F n
 
 /-- **[Stacks, Tag 0A3M] for a coherent module pushed forward from a zero-dimensional closed
@@ -105,10 +107,10 @@ subscheme**, in every degree. If `i : W ⟶ X` is a closed immersion with `dim(W
 `f : X ⟶ Spec k` is of finite type and `𝒢` is coherent on `W`, then every `Hⁿ(X, i_* 𝒢)` is a
 finite-dimensional `k`-vector space. -/
 theorem finiteDimensional_cohomologyOverField_pushforward_of_finiteType_of_dimension_zero
-    [LocallyOfFiniteType f] [QuasiCompact f] {W : Scheme.{u}} (i : W ⟶ X) [IsClosedImmersion i]
-    (hdim : topologicalKrullDim (W : Type u) = 0) (G : W.Modules) [G.IsCoherent] (n : ℕ) :
-    FiniteDimensional k (cohomologyOverField k f ((Scheme.Modules.pushforward i).obj G) n) :=
-  have : IsFinite (i ≫ f) := isFinite_of_finiteType_of_dimension_zero k (i ≫ f) hdim
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] {W : AlgebraicGeometry.Scheme.{u}} (i : W ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (hdim : topologicalKrullDim (W : Type u) = 0) (G : W.Modules) [(Root.SheafOfModules.IsCoherent G)] (n : ℕ) :
+    FiniteDimensional k (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) n) :=
+  have : AlgebraicGeometry.IsFinite (i ≫ f) := isFinite_of_finiteType_of_dimension_zero k (i ≫ f) hdim
   finiteDimensional_cohomologyOverField_pushforward_of_isFinite k i f G n
 
 /-! ### The case of an affine scheme -/
@@ -117,16 +119,16 @@ theorem finiteDimensional_cohomologyOverField_pushforward_of_finiteType_of_dimen
 coherent `𝒪_X`-module and let `d = dim(X)`. Then `H^d(X, ℱ)` is a finite-dimensional `k`-vector
 space. -/
 @[stacks 0A3M "the case of an affine `X`"]
-theorem finiteDimensional_topCohomology_of_isAffine [IsAffine X] [LocallyOfFiniteType f]
-    [QuasiCompact f] [IsSeparated f] (F : X.Modules) [F.IsCoherent] (d : ℕ)
+theorem finiteDimensional_topCohomology_of_isAffine [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsSeparated f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (d : ℕ)
     (hd : topologicalKrullDim (X : Type u) = (d : WithBot ℕ∞)) :
     FiniteDimensional k (cohomologyOverField k f F d) := by
   rcases Nat.eq_zero_or_pos d with rfl | hpos
   · exact finiteDimensional_cohomologyOverField_of_finiteType_of_dimension_zero k f
       (by simpa using hd) F 0
-  · have hq : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
-    have hcov : X.affineCoverNum ⊤ ≤ 1 :=
-      Scheme.affineCoverNum_le (n := 1) (fun _ ↦ ⊤) (fun _ ↦ isAffineOpen_top X) (by simp)
+  · have hq : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
+    have hcov : (AlgebraicGeometry.Scheme.affineCoverNum X) ⊤ ≤ 1 :=
+      Scheme.affineCoverNum_le (n := 1) (fun _ ↦ ⊤) (fun _ ↦ AlgebraicGeometry.isAffineOpen_top X) (by simp)
     exact finiteDimensional_cohomologyOverField_of_affineCoverNum_le_of_isSeparated k f F d
       (hcov.trans hpos)
 
@@ -137,16 +139,16 @@ of finite type over a field `k` and fix a degree `n`. If `dim_k Hⁿ(Z, ℐ) < �
 quasi-coherent ideal sheaf `ℐ ⊆ 𝒪_Z` on every integral closed subscheme `i : Z ⟶ X`, then
 `dim_k Hⁿ(X, ℱ) < ∞` for every coherent `𝒪_X`-module `ℱ`. -/
 theorem finiteDimensional_cohomologyOverField_of_forall_integralIdeal
-    [LocallyOfFiniteType f] [QuasiCompact f] (n : ℕ)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X), IsClosedImmersion i → IsIntegral Z →
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (n : ℕ)
+    (hideal : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X), AlgebraicGeometry.IsClosedImmersion i → AlgebraicGeometry.IsIntegral Z →
       ∀ I : (SheafOfModules.unit Z.ringCatSheaf).Submodule,
         I.toSheafOfModules.IsQuasicoherent →
         FiniteDimensional k (cohomologyOverField k (i ≫ f) I.toSheafOfModules n))
-    (F : X.Modules) (hF : _root_.SheafOfModules.IsCoherent F) :
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F) :
     FiniteDimensional k (cohomologyOverField k f F n) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := (isNoetherian_iff X).2 ⟨inferInstance, inferInstance⟩
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := (AlgebraicGeometry.isNoetherian_iff X).2 ⟨inferInstance, inferInstance⟩
   refine Stacks.AlgebraicGeometry.CoherentDevissage.property_of_isCoherent X
     (fun G ↦ FiniteDimensional k (cohomologyOverField k f G n)) ?_ ?_ ?_ F hF
   · exact finiteDimensional_of_isZero k
@@ -162,3 +164,4 @@ theorem finiteDimensional_cohomologyOverField_of_forall_integralIdeal
 end AlgebraicGeometry
 
 end
+end Stacks

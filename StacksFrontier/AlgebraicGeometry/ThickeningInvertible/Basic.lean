@@ -133,7 +133,7 @@ the rest of the 09MS/09MW cluster of this repository uses.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleTheory
 open Stacks.AmpleLocallyClosed (pullbackModule)
 open Stacks.RelativeAmple (IsRelativelyAmple)

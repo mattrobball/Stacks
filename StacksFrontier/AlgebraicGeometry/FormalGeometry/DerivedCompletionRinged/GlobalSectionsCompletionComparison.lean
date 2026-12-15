@@ -104,22 +104,22 @@ variable {R : Type*} [CommRing R] {C : Type*} [Category C] [Preadditive C] [Line
 /-- **A map into an object derived complete at `b` from an object on which `b` acts invertibly
 vanishes.** If `u` is the inverse of `b` on `N`, the maps `uⁿ ≫ g` form a family `N ⟶ ∏ M`
 killed by `1 - b · shift`, which is invertible on `∏ M`; its zeroth component is `g`. -/
-theorem IsDerivedCompleteAt.eq_zero_of_isIso_smul {N M : C} {b : R} [IsIso (b • 𝟙 N)]
-    (hM : IsDerivedCompleteAt M b) (g : N ⟶ M) : g = 0 := by
+theorem _root_.Stacks.IsDerivedCompleteAt.eq_zero_of_isIso_smul {N M : C} {b : R} [IsIso (b • 𝟙 N)]
+    (hM : Stacks.IsDerivedCompleteAt M b) (g : N ⟶ M) : g = 0 := by
   let v : N ⟶ N := inv (b • 𝟙 N)
   let p : ℕ → (N ⟶ N) := fun n ↦ Nat.rec (𝟙 N) (fun _ q ↦ v ≫ q) n
   have hv : b • v = 𝟙 N := by
     rw [← Category.id_comp v, ← Linear.smul_comp, IsIso.hom_inv_id]
   let Φ : N ⟶ ∏ᶜ fun _ : ℕ ↦ M := Pi.lift fun n ↦ p n ≫ g
-  have hΦ : Φ ≫ oneSubSmulShift M b = 0 := by
+  have hΦ : Φ ≫ Stacks.oneSubSmulShift M b = 0 := by
     refine Pi.hom_ext _ _ fun n ↦ ?_
-    rw [Category.assoc, oneSubSmulShift_π, Preadditive.comp_sub, Linear.comp_smul,
+    rw [Category.assoc, Stacks.oneSubSmulShift_π, Preadditive.comp_sub, Linear.comp_smul,
       Pi.lift_comp_π, Pi.lift_comp_π, zero_comp]
     change p n ≫ g - b • ((v ≫ p n) ≫ g) = 0
     rw [Category.assoc, ← Linear.smul_comp, hv, Category.id_comp, sub_self]
-  rw [isDerivedCompleteAt_iff_isIso] at hM
+  rw [Stacks.isDerivedCompleteAt_iff_isIso] at hM
   have h0 : Φ = 0 := by
-    rw [← cancel_mono (oneSubSmulShift M b), hΦ, zero_comp]
+    rw [← cancel_mono (Stacks.oneSubSmulShift M b), hΦ, zero_comp]
   simpa [Φ, p] using congrArg (· ≫ Pi.π (fun _ : ℕ ↦ M) 0) h0
 
 end Milnor
@@ -169,25 +169,25 @@ end Stacks.Algebraization
 
 namespace AlgebraicGeometry.RingedSite
 
-attribute [local instance] HasDerivedCategory.standard linearCatCenterRingSheaf
+attribute [local instance] HasDerivedCategory.standard Stacks.AlgebraicGeometry.RingedSite.linearCatCenterRingSheaf
 
 section Smul
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
 
 /-- A compatible family of local sections of the structure sheaf, read as a global section. -/
-def globalSectionOfSectionsSubring
+def _root_.Stacks.AlgebraicGeometry.RingedSite.globalSectionOfSectionsSubring
     (s : RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj) :
-    Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}) :=
-  (Presheaf.globalSectionsEquivSections _).symm ⟨s.val, fun g ↦ s.property g⟩
+    Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}) :=
+  (Stacks.CategoryTheory.Presheaf.globalSectionsEquivSections _).symm ⟨s.val, fun g ↦ s.property g⟩
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- The value of `globalSectionOfSectionsSubring s` over `U` is `s` at `U`. -/
 @[simp]
-theorem globalSectionVal_globalSectionOfSectionsSubring
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.globalSectionVal_globalSectionOfSectionsSubring
     (s : RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj) (U : X.Cᵒᵖ) :
-    globalSectionVal (globalSectionOfSectionsSubring X s) U = s.val U := by
-  unfold globalSectionVal globalSectionOfSectionsSubring
+    Stacks.AlgebraicGeometry.RingedSite.globalSectionVal (Stacks.AlgebraicGeometry.RingedSite.globalSectionOfSectionsSubring X s) U = s.val U := by
+  unfold Stacks.AlgebraicGeometry.RingedSite.globalSectionVal Stacks.AlgebraicGeometry.RingedSite.globalSectionOfSectionsSubring
   rw [Equiv.apply_symm_apply]
 
 variable (A : Type u) [CommRing A]
@@ -195,153 +195,153 @@ variable (A : Type u) [CommRing A]
 
 /-- Multiplication by the global section `ρ c`, as a central endomorphism of the category of
 sheaves of `𝒪`-modules. -/
-abbrev baseSmulCenter (c : A) :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.baseSmulCenter (c : A) :
     CatCenter (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
   Stacks.SheafOfModules.globalSectionToEnd (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-    (awayFamily X (globalSectionOfSectionsSubring X (ρ c)))
+    (Stacks.AlgebraicGeometry.RingedSite.awayFamily X (Stacks.AlgebraicGeometry.RingedSite.globalSectionOfSectionsSubring X (ρ c)))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- `A`-linear global sections carry multiplication by the global section `ρ c` to
 multiplication by `c`: the `A`-action on `Γ(𝒞, P) = Hom_𝒪(𝒪, P)` is precomposition with
 multiplication by `ρ c` on `𝒪`, and multiplication by a global section is natural. -/
-theorem moduleGlobalSectionsOver_map_baseSmulCenter (c : A)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver_map_baseSmulCenter (c : A)
     (P : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (moduleGlobalSectionsOver X A ρ).map (baseSmulCenter X A ρ c • 𝟙 P) =
-      c • 𝟙 ((moduleGlobalSectionsOver X A ρ).obj P) := by
+    (Stacks.AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver X A ρ).map (Stacks.AlgebraicGeometry.RingedSite.baseSmulCenter X A ρ c • 𝟙 P) =
+      c • 𝟙 ((Stacks.AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver X A ρ).obj P) := by
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro x
-  have hfam : awayFamily X (globalSectionOfSectionsSubring X (ρ c)) = ⟨(ρ c).val,
+  have hfam : Stacks.AlgebraicGeometry.RingedSite.awayFamily X (Stacks.AlgebraicGeometry.RingedSite.globalSectionOfSectionsSubring X (ρ c)) = ⟨(ρ c).val,
       (ρ c).property⟩ := by
     ext U
-    exact globalSectionVal_globalSectionOfSectionsSubring X (ρ c) U
-  change x ≫ ((baseSmulCenter X A ρ c).app P ≫ 𝟙 P) =
+    exact Stacks.AlgebraicGeometry.RingedSite.globalSectionVal_globalSectionOfSectionsSubring X (ρ c) U
+  change x ≫ ((Stacks.AlgebraicGeometry.RingedSite.baseSmulCenter X A ρ c).app P ≫ 𝟙 P) =
     CatCenter.app (Stacks.SheafOfModules.globalSectionToEnd
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟨(ρ c).val, (ρ c).property⟩) _ ≫ x
-  rw [Category.comp_id, baseSmulCenter, hfam]
+  rw [Category.comp_id, Stacks.AlgebraicGeometry.RingedSite.baseSmulCenter, hfam]
   exact CatCenter.naturality (Stacks.SheafOfModules.globalSectionToEnd
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟨(ρ c).val, (ρ c).property⟩) x
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **Derived global sections carry multiplication by `ρ c` to multiplication by `c`.** -/
-theorem derivedGlobalSectionsOverUnbounded_map_baseSmulCenter (c : A)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded_map_baseSmulCenter (c : A)
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    (derivedGlobalSectionsOverUnbounded X A ρ).map (baseSmulCenter X A ρ c • 𝟙 K) =
-      c • 𝟙 ((derivedGlobalSectionsOverUnbounded X A ρ).obj K) := by
+    (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ).map (Stacks.AlgebraicGeometry.RingedSite.baseSmulCenter X A ρ c • 𝟙 K) =
+      c • 𝟙 ((Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ).obj K) := by
   refine Stacks.SemilinearFunctor.map_smul_id_rightDerived
-    (derivedGlobalSectionsOverUnbounded X A ρ) (derivedGlobalSectionsOverUnboundedUnit X A ρ)
+    (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ) (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnboundedUnit X A ρ)
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-      (ComplexShape.up ℤ)) (baseSmulCenter X A ρ c) c (fun M ↦ ?_) K
+      (ComplexShape.up ℤ)) (Stacks.AlgebraicGeometry.RingedSite.baseSmulCenter X A ρ c) c (fun M ↦ ?_) K
   refine Stacks.SemilinearFunctor.map_smul_id_comp
-    ((moduleGlobalSectionsOver X A ρ).mapHomotopyCategory (ComplexShape.up ℤ))
-    DerivedCategory.Qh (baseSmulCenter X A ρ c) c (fun N ↦ ?_) M
+    ((Stacks.AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver X A ρ).mapHomotopyCategory (ComplexShape.up ℤ))
+    DerivedCategory.Qh (Stacks.AlgebraicGeometry.RingedSite.baseSmulCenter X A ρ c) c (fun N ↦ ?_) M
   exact Stacks.SemilinearFunctor.map_smul_id_mapHomotopyCategory
-    (moduleGlobalSectionsOver X A ρ) (baseSmulCenter X A ρ c) c
-    (moduleGlobalSectionsOver_map_baseSmulCenter X A ρ c) (ComplexShape.up ℤ) N
+    (Stacks.AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver X A ρ) (Stacks.AlgebraicGeometry.RingedSite.baseSmulCenter X A ρ c) c
+    (Stacks.AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver_map_baseSmulCenter X A ρ c) (ComplexShape.up ℤ) N
 
 end Smul
 
 section Engine
 
-attribute [local instance] hasProductsOfShape_nat_derivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   (A : Type u) [CommRing A]
   (ρ : A →+* RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)
   {r : ℕ} (a : Fin r → A)
 
 /-- The global sections `ρ a_1, …, ρ a_r` of `𝒪`. -/
-abbrev baseGenerators : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}) :=
-  fun i ↦ globalSectionOfSectionsSubring X (ρ (a i))
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.baseGenerators : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}) :=
+  fun i ↦ Stacks.AlgebraicGeometry.RingedSite.globalSectionOfSectionsSubring X (ρ (a i))
 
 variable (G : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
     DerivedCategory (ModuleCat.{u} A)) [G.CommShift ℤ] [G.IsTriangulated]
   (hG : ∀ (c : A) (L : DerivedCategory (SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O))),
-    G.map (baseSmulCenter X A ρ c • 𝟙 L) = c • 𝟙 (G.obj L))
+    G.map (Stacks.AlgebraicGeometry.RingedSite.baseSmulCenter X A ρ c • 𝟙 L) = c • 𝟙 (G.obj L))
   (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
 
 /-- The property of an object `B` of `D(𝒪)` that `G(R𝑆heafHom_𝒪(B, K))` admits no non-zero map
 to an object of `D(A)` derived complete along `(a_1, …, a_r)`. -/
-def IsCompletionAcyclicHom
+def _root_.Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom
     (B : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     Prop :=
-  (Dualizing.derivedCompleteProperty A (Ideal.span (Set.range a))).leftOrthogonal
-    (G.obj (((derivedSheafHomBifunctor X).flip.obj K).obj (op B)))
+  (Stacks.Dualizing.derivedCompleteProperty A (Ideal.span (Set.range a))).leftOrthogonal
+    (G.obj (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj K).obj (op B)))
 
 variable {X A ρ a G K}
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [G.CommShift ℤ] [G.IsTriangulated] in
 /-- The property is invariant under isomorphism. -/
-theorem IsCompletionAcyclicHom.of_iso
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom.of_iso
     {B B' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-    (e : B ≅ B') (h : IsCompletionAcyclicHom X A a G K B) :
-    IsCompletionAcyclicHom X A a G K B' :=
+    (e : B ≅ B') (h : Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K B) :
+    Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K B' :=
   ObjectProperty.prop_of_iso
-    (Dualizing.derivedCompleteProperty A (Ideal.span (Set.range a))).leftOrthogonal
-    (G.mapIso (((derivedSheafHomBifunctor X).flip.obj K).mapIso e.symm.op)) h
+    (Stacks.Dualizing.derivedCompleteProperty A (Ideal.span (Set.range a))).leftOrthogonal
+    (G.mapIso (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj K).mapIso e.symm.op)) h
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- A zero object has the property. -/
-theorem IsCompletionAcyclicHom.of_isZero
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom.of_isZero
     {B : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-    (hB : IsZero B) : IsCompletionAcyclicHom X A a G K B := by
+    (hB : IsZero B) : Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K B := by
   intro E g _
-  exact ((G.map_isZero (((derivedSheafHomBifunctor X).flip.obj K).map_isZero hB.op))).eq_of_src _ _
+  exact ((G.map_isZero (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj K).map_isZero hB.op))).eq_of_src _ _
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- `G(R𝑆heafHom_𝒪(-, K))` carries a distinguished triangle of `D(𝒪)` to a distinguished
 triangle of `D(A)`, with the order of the vertices reversed ([Stacks, Tag 08JC]). -/
-theorem exists_distinguished_map_derivedSheafHom
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_distinguished_map_derivedSheafHom
     (T : Triangle (DerivedCategory (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     (hT : T ∈ distTriang _) :
-    ∃ δ, G.mapTriangle.obj (Triangle.mk (((derivedSheafHomBifunctor X).flip.obj K).map T.mor₂.op)
-        (((derivedSheafHomBifunctor X).flip.obj K).map T.mor₁.op) δ) ∈ distTriang _ := by
-  obtain ⟨δ, hδ⟩ := exists_distinguished_derivedSheafHom X K T hT
+    ∃ δ, G.mapTriangle.obj (Triangle.mk (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj K).map T.mor₂.op)
+        (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj K).map T.mor₁.op) δ) ∈ distTriang _ := by
+  obtain ⟨δ, hδ⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_distinguished_derivedSheafHom X K T hT
   exact ⟨δ, G.map_distinguished _ hδ⟩
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- The property is closed under extensions. -/
-theorem IsCompletionAcyclicHom.ext₂
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom.ext₂
     (T : Triangle (DerivedCategory (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-    (hT : T ∈ distTriang _) (h₁ : IsCompletionAcyclicHom X A a G K T.obj₁)
-    (h₃ : IsCompletionAcyclicHom X A a G K T.obj₃) :
-    IsCompletionAcyclicHom X A a G K T.obj₂ := by
-  obtain ⟨δ, hδ⟩ := exists_distinguished_map_derivedSheafHom (G := G) (K := K) T hT
-  exact (Dualizing.derivedCompleteProperty A
+    (hT : T ∈ distTriang _) (h₁ : Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K T.obj₁)
+    (h₃ : Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K T.obj₃) :
+    Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K T.obj₂ := by
+  obtain ⟨δ, hδ⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_distinguished_map_derivedSheafHom (G := G) (K := K) T hT
+  exact (Stacks.Dualizing.derivedCompleteProperty A
     (Ideal.span (Set.range a))).leftOrthogonal.ext_of_isTriangulatedClosed₂ _ hδ h₃ h₁
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- The property passes from the second and third vertices of a distinguished triangle to the
 first. -/
-theorem IsCompletionAcyclicHom.ext₁
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom.ext₁
     (T : Triangle (DerivedCategory (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-    (hT : T ∈ distTriang _) (h₂ : IsCompletionAcyclicHom X A a G K T.obj₂)
-    (h₃ : IsCompletionAcyclicHom X A a G K T.obj₃) :
-    IsCompletionAcyclicHom X A a G K T.obj₁ := by
-  obtain ⟨δ, hδ⟩ := exists_distinguished_map_derivedSheafHom (G := G) (K := K) T hT
-  exact (Dualizing.derivedCompleteProperty A
+    (hT : T ∈ distTriang _) (h₂ : Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K T.obj₂)
+    (h₃ : Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K T.obj₃) :
+    Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K T.obj₁ := by
+  obtain ⟨δ, hδ⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_distinguished_map_derivedSheafHom (G := G) (K := K) T hT
+  exact (Stacks.Dualizing.derivedCompleteProperty A
     (Ideal.span (Set.range a))).leftOrthogonal.ext_of_isTriangulatedClosed₃ _ hδ h₃ h₂
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- The property descends along the shift by one. -/
-theorem IsCompletionAcyclicHom.of_shift_one
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom.of_shift_one
     (B : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (h : IsCompletionAcyclicHom X A a G K (B⟦(1 : ℤ)⟧)) :
-    IsCompletionAcyclicHom X A a G K B :=
-  IsCompletionAcyclicHom.ext₁ _ (rot_of_distTriang _ (contractible_distinguished B))
-    (IsCompletionAcyclicHom.of_isZero (isZero_zero _)) h
+    (h : Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K (B⟦(1 : ℤ)⟧)) :
+    Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K B :=
+  Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom.ext₁ _ (rot_of_distTriang _ (Pretriangulated.contractible_distinguished B))
+    (Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom.of_isZero (isZero_zero _)) h
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- The property descends along the shift by a natural number. -/
-theorem IsCompletionAcyclicHom.of_shift_nat
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom.of_shift_nat
     (B : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (n : ℕ) (h : IsCompletionAcyclicHom X A a G K (B⟦(n : ℤ)⟧)) :
-    IsCompletionAcyclicHom X A a G K B := by
+    (n : ℕ) (h : Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K (B⟦(n : ℤ)⟧)) :
+    Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K B := by
   induction n generalizing B with
   | zero =>
       rw [Nat.cast_zero] at h
@@ -353,7 +353,7 @@ theorem IsCompletionAcyclicHom.of_shift_nat
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- The degree-zero single functor to `D(𝒪)` commutes with the action of the centre. -/
-private theorem singleFunctor_zero_map_smul_id
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.singleFunctor_zero_map_smul_id
     (c : CatCenter (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     (DerivedCategory.singleFunctor
@@ -379,70 +379,70 @@ include hG in
 /-- **The base case.** For a non-empty `S`, some `a_j` with `j ∈ S` acts invertibly on
 `G(R𝑆heafHom_𝒪(𝒪_{f_S}, K))`, because `ρ a_j` is invertible on `𝒪_{f_S}`; so that object admits
 no non-zero map to an object derived complete along `(a_1, …, a_r)`. -/
-theorem isCompletionAcyclicHom_singleFunctor_zero_awayModule (S : Finset (Fin r))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isCompletionAcyclicHom_singleFunctor_zero_awayModule (S : Finset (Fin r))
     (hS : S.Nonempty) :
-    IsCompletionAcyclicHom X A a G K
+    Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K
       ((DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj
-          (awayModule X (prodGlobalSection (baseGenerators X A ρ a) S))) := by
+          (Stacks.AlgebraicGeometry.RingedSite.awayModule X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection (Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a) S))) := by
   obtain ⟨j, hj⟩ := hS
-  set M := awayModule X (prodGlobalSection (baseGenerators X A ρ a) S) with hMdef
-  set c := baseSmulCenter X A ρ (a j) with hc
+  set M := Stacks.AlgebraicGeometry.RingedSite.awayModule X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection (Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a) S) with hMdef
+  set c := Stacks.AlgebraicGeometry.RingedSite.baseSmulCenter X A ρ (a j) with hc
   have hM : IsIso (c.app M) := by
-    have h := isIso_awaySmul_pow_of_bijective X (baseGenerators X A ρ a j) M (fun U n ↦ by
-      have hb := bijective_smul_awayModule_prodGlobalSection_of_subset X
-        (baseGenerators X A ρ a) (Finset.singleton_subset_iff.2 hj) U n
-      rwa [prodGlobalSection_singleton] at hb) 1
+    have h := Stacks.AlgebraicGeometry.RingedSite.isIso_awaySmul_pow_of_bijective X (Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a j) M (fun U n ↦ by
+      have hb := Stacks.AlgebraicGeometry.RingedSite.bijective_smul_awayModule_prodGlobalSection_of_subset X
+        (Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a) (Finset.singleton_subset_iff.2 hj) U n
+      rwa [Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection_singleton] at hb) 1
     rwa [pow_one] at h
   have h1 : IsIso (c • 𝟙 ((DerivedCategory.singleFunctor
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj M)) := by
-    rw [← singleFunctor_zero_map_smul_id c M]
+    rw [← Stacks.AlgebraicGeometry.RingedSite.singleFunctor_zero_map_smul_id c M]
     have : IsIso (c • 𝟙 M) := by
       change IsIso (c.app M ≫ 𝟙 M)
       infer_instance
     infer_instance
-  have h2 : IsIso (c • 𝟙 (((derivedSheafHomBifunctor X).flip.obj K).obj
+  have h2 : IsIso (c • 𝟙 (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj K).obj
       (op ((DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj M)))) := by
-    have e := derivedSheafHom_map_globalSectionToEnd_source X
-      (awayFamily X (globalSectionOfSectionsSubring X (ρ (a j))))
+    have e := Stacks.AlgebraicGeometry.RingedSite.derivedSheafHom_map_globalSectionToEnd_source X
+      (Stacks.AlgebraicGeometry.RingedSite.awayFamily X (Stacks.AlgebraicGeometry.RingedSite.globalSectionOfSectionsSubring X (ρ (a j))))
       ((DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj M) K
-    change IsIso (c • 𝟙 (((derivedSheafHomBifunctor X).obj (op ((DerivedCategory.singleFunctor
+    change IsIso (c • 𝟙 (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op ((DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj M))).obj K))
     rw [hc, ← e]
     infer_instance
-  have h3 : IsIso (a j • 𝟙 (G.obj (((derivedSheafHomBifunctor X).flip.obj K).obj
+  have h3 : IsIso (a j • 𝟙 (G.obj (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj K).obj
       (op ((DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj M))))) := by
     rw [← hG]
     infer_instance
   intro E g hE
-  exact IsDerivedCompleteAt.eq_zero_of_isIso_smul (hE (a j) (Ideal.subset_span ⟨j, rfl⟩)) g
+  exact Stacks.IsDerivedCompleteAt.eq_zero_of_isIso_smul (hE (a j) (Ideal.subset_span ⟨j, rfl⟩)) g
 
 include hG in
 /-- The base case in an arbitrary non-negative degree. -/
-theorem isCompletionAcyclicHom_singleFunctor_awayModule (S : Finset (Fin r))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isCompletionAcyclicHom_singleFunctor_awayModule (S : Finset (Fin r))
     (hS : S.Nonempty) {p : ℤ} (hp : 0 ≤ p) :
-    IsCompletionAcyclicHom X A a G K
+    Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K
       ((DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) p).obj
-          (awayModule X (prodGlobalSection (baseGenerators X A ρ a) S))) := by
-  refine IsCompletionAcyclicHom.of_shift_nat _ p.toNat ?_
+          (Stacks.AlgebraicGeometry.RingedSite.awayModule X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection (Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a) S))) := by
+  refine Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom.of_shift_nat _ p.toNat ?_
   rw [Int.toNat_of_nonneg hp]
-  exact (isCompletionAcyclicHom_singleFunctor_zero_awayModule hG S hS).of_iso
+  exact (Stacks.AlgebraicGeometry.RingedSite.isCompletionAcyclicHom_singleFunctor_zero_awayModule hG S hS).of_iso
     (((DerivedCategory.singleFunctors
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))).shiftIso p 0 p
         (add_zero p)).app _).symm
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- The property is stable under finite products. -/
-theorem IsCompletionAcyclicHom.pi {ι : Type} [Finite ι]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom.pi {ι : Type} [Finite ι]
     (B : ι → DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (h : ∀ i, IsCompletionAcyclicHom X A a G K (B i)) :
-    IsCompletionAcyclicHom X A a G K (∏ᶜ B) := by
+    (h : ∀ i, Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K (B i)) :
+    Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K (∏ᶜ B) := by
   cases nonempty_fintype ι
-  set H := (derivedSheafHomBifunctor X).flip.obj K with hH
+  set H := (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj K with hH
   have e : (op (∏ᶜ B) : (DerivedCategory (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))ᵒᵖ) ≅ ∏ᶜ fun i ↦ op (B i) :=
     ((biproduct.isoCoproduct B).symm ≪≫ biproduct.isoProduct B).op ≪≫
@@ -451,7 +451,7 @@ theorem IsCompletionAcyclicHom.pi {ι : Type} [Finite ι]
     G.mapIso (H.mapIso e ≪≫ PreservesProduct.iso H fun i ↦ op (B i)) ≪≫
       PreservesProduct.iso G _
   exact ObjectProperty.prop_of_iso
-    (Dualizing.derivedCompleteProperty A (Ideal.span (Set.range a))).leftOrthogonal e₂.symm
+    (Stacks.Dualizing.derivedCompleteProperty A (Ideal.span (Set.range a))).leftOrthogonal e₂.symm
     (Stacks.Algebraization.leftOrthogonal_derivedComplete_pi _ _ h)
 
 include hG in
@@ -459,31 +459,31 @@ include hG in
 an object derived complete along `(a_1, …, a_r)`, by induction along the stupid filtration of the
 bounded complex `Č(f)`, whose terms in degrees `≥ 1` are products of the `𝒪_{f_S}` with `S`
 non-empty. -/
-theorem isCompletionAcyclicHom_stupidTruncGE_one :
-    IsCompletionAcyclicHom X A a G K (DerivedCategory.Q.obj
-      ((extendedAlternatingCech X (baseGenerators X A ρ a)).stupidTrunc
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isCompletionAcyclicHom_stupidTruncGE_one :
+    Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K (DerivedCategory.Q.obj
+      ((Stacks.AlgebraicGeometry.RingedSite.extendedAlternatingCech X (Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a)).stupidTrunc
         (ComplexShape.embeddingUpIntGE 1))) := by
   refine Stacks.DerivedCategory.BoundedInduction.property_of_bounded_complex_stupidTruncGE
-    (IsCompletionAcyclicHom X A a G K) (fun e h ↦ h.of_iso e)
-    (fun _ hB ↦ IsCompletionAcyclicHom.of_isZero hB)
-    (fun T hT h₁ h₃ ↦ IsCompletionAcyclicHom.ext₂ T hT h₁ h₃)
-    (extendedAlternatingCech X (baseGenerators X A ρ a))
-    (finite_support_extendedAlternatingCech X _) 1 fun i hi ↦ ?_
-  refine IsCompletionAcyclicHom.of_iso
+    (Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom X A a G K) (fun e h ↦ h.of_iso e)
+    (fun _ hB ↦ Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom.of_isZero hB)
+    (fun T hT h₁ h₃ ↦ Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom.ext₂ T hT h₁ h₃)
+    (Stacks.AlgebraicGeometry.RingedSite.extendedAlternatingCech X (Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a))
+    (Stacks.AlgebraicGeometry.RingedSite.finite_support_extendedAlternatingCech X _) 1 fun i hi ↦ ?_
+  refine Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom.of_iso
     (PreservesProduct.iso
       (DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i)
-      (fun S : AlternatingCech.Idx r i ↦
-        awayModule X (prodGlobalSection (baseGenerators X A ρ a) S.val))).symm ?_
-  refine IsCompletionAcyclicHom.pi _ fun S ↦ ?_
-  refine isCompletionAcyclicHom_singleFunctor_awayModule hG S.val
+      (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r i ↦
+        Stacks.AlgebraicGeometry.RingedSite.awayModule X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection (Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a) S.val))).symm ?_
+  refine Stacks.AlgebraicGeometry.RingedSite.IsCompletionAcyclicHom.pi _ fun S ↦ ?_
+  refine Stacks.AlgebraicGeometry.RingedSite.isCompletionAcyclicHom_singleFunctor_awayModule hG S.val
     (Finset.card_pos.1 ?_) (by omega)
   have := S.property
   omega
 
 /-- Precomposition with `u` is bijective as soon as `u ≫ e₁ = e₂ ≫ v` for isomorphisms `e₁, e₂`
 and a `v` precomposition with which is bijective. -/
-private theorem bijective_precomp_of_comp_eq {C : Type*} [Category C] {P Q P' Q' E : C}
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.bijective_precomp_of_comp_eq {C : Type*} [Category C] {P Q P' Q' E : C}
     (u : P ⟶ Q) (v : P' ⟶ Q') (e₁ : Q ⟶ Q') (e₂ : P ⟶ P') [IsIso e₁] [IsIso e₂]
     (h : u ≫ e₁ = e₂ ≫ v) (hv : Function.Bijective (fun g : Q' ⟶ E ↦ v ≫ g)) :
     Function.Bijective (fun g : Q ⟶ E ↦ u ≫ g) := by
@@ -502,99 +502,99 @@ include hG in
 /-- **`G` carries the Čech completion map to a map inverted by derived completion on `D(A)`**:
 precomposition with `G(K ⟶ R𝑆heafHom_𝒪(Č(f), K))` is a bijection onto maps into any object of
 `D(A)` derived complete along `(a_1, …, a_r)`. -/
-theorem bijective_precomp_map_completionUnit
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.bijective_precomp_map_completionUnit
     {E : DerivedCategory (ModuleCat.{u} A)}
-    (hE : _root_.IsDerivedComplete (Ideal.span (Set.range a)) E) :
-    Function.Bijective (fun g : G.obj ((completionFunctor X (baseGenerators X A ρ a)).obj K) ⟶ E ↦
-      G.map ((completionUnit X (baseGenerators X A ρ a)).app K) ≫ g) := by
-  set f := baseGenerators X A ρ a with hf
-  set H := (derivedSheafHomBifunctor X).flip.obj K with hH
-  set Č := extendedAlternatingCech X f with hČ
-  obtain ⟨δ, hδ⟩ := exists_distinguished_map_derivedSheafHom (G := G) (K := K)
-    (StacksDraft.StupidTruncation.stupidTruncGETriangle Č 0)
-    (StacksDraft.StupidTruncation.stupidTruncGETriangle_distinguished Č 0)
+    (hE : Stacks.IsDerivedComplete (Ideal.span (Set.range a)) E) :
+    Function.Bijective (fun g : G.obj ((Stacks.AlgebraicGeometry.RingedSite.completionFunctor X (Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a)).obj K) ⟶ E ↦
+      G.map ((Stacks.AlgebraicGeometry.RingedSite.completionUnit X (Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a)).app K) ≫ g) := by
+  set f := Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a with hf
+  set H := (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj K with hH
+  set Č := Stacks.AlgebraicGeometry.RingedSite.extendedAlternatingCech X f with hČ
+  obtain ⟨δ, hδ⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_distinguished_map_derivedSheafHom (G := G) (K := K)
+    (Stacks.StacksDraft.StupidTruncation.stupidTruncGETriangle Č 0)
+    (Stacks.StacksDraft.StupidTruncation.stupidTruncGETriangle_distinguished Č 0)
   have hπ := Stacks.Algebraization.bijective_precomp_mor₁_of_leftOrthogonal_derivedComplete
     (Ideal.span (Set.range a)) _ hδ
-    (isCompletionAcyclicHom_stupidTruncGE_one hG) hE
+    (Stacks.AlgebraicGeometry.RingedSite.isCompletionAcyclicHom_stupidTruncGE_one hG) hE
   have hι : IsIso (Č.ιStupidTrunc (ComplexShape.embeddingUpIntGE 0)) :=
-    isIso_ιStupidTrunc_extendedAlternatingCech X f
-  have hz : IsIso (cechAugmentationZero X f) := isIso_cechAugmentationZero X f
-  have hcomp : G.map (H.map (DerivedCategory.Q.map (cechAugmentation X f)).op) ≫
+    Stacks.AlgebraicGeometry.RingedSite.isIso_ιStupidTrunc_extendedAlternatingCech X f
+  have hz : IsIso (Stacks.AlgebraicGeometry.RingedSite.cechAugmentationZero X f) := Stacks.AlgebraicGeometry.RingedSite.isIso_cechAugmentationZero X f
+  have hcomp : G.map (H.map (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f)).op) ≫
       G.map (H.map (DerivedCategory.Q.map
         (Č.ιStupidTrunc (ComplexShape.embeddingUpIntGE 0))).op) =
       G.map (H.map (DerivedCategory.Q.map ((HomologicalComplex.single
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (ComplexShape.up ℤ) 0).map
-          (cechAugmentationZero X f))).op) ≫
+          (Stacks.AlgebraicGeometry.RingedSite.cechAugmentationZero X f))).op) ≫
       G.map (H.map (DerivedCategory.Q.map
-        (StacksDraft.StupidTruncation.stupidTruncGEπ Č 0)).op) := by
+        (Stacks.StacksDraft.StupidTruncation.stupidTruncGEπ Č 0)).op) := by
     rw [← G.map_comp, ← G.map_comp, ← H.map_comp, ← H.map_comp, ← op_comp, ← op_comp,
       ← DerivedCategory.Q.map_comp, ← DerivedCategory.Q.map_comp,
-      ιStupidTrunc_comp_cechAugmentation X f]
-  have haug := bijective_precomp_of_comp_eq _ _ _ _ hcomp hπ
-  rw [completionUnit_app]
-  exact bijective_precomp_of_comp_eq _ _ (𝟙 _) (G.map (derivedStructureSheafHomIso X K).inv)
+      Stacks.AlgebraicGeometry.RingedSite.ιStupidTrunc_comp_cechAugmentation X f]
+  have haug := Stacks.AlgebraicGeometry.RingedSite.bijective_precomp_of_comp_eq _ _ _ _ hcomp hπ
+  rw [Stacks.AlgebraicGeometry.RingedSite.completionUnit_app]
+  exact Stacks.AlgebraicGeometry.RingedSite.bijective_precomp_of_comp_eq _ _ (𝟙 _) (G.map (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso X K).inv)
     (by rw [Category.comp_id]; exact G.map_comp _ _) haug
 
 end Engine
 
 section IdealSheaf
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   (A : Type u) [CommRing A]
   (ρ : A →+* RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **`I𝒪` for `I = (a_1, …, a_r)` is the ideal sheaf generated by the global sections
 `ρ a_1, …, ρ a_r`.** -/
-theorem isIdealSheafGeneratedBy_idealOfGlobalSections {r : ℕ} (a : Fin r → A) :
-    IsIdealSheafGeneratedBy A (Ideal.span (Set.range a)) X ρ
-      (idealOfGlobalSections X (baseGenerators X A ρ a)) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIdealSheafGeneratedBy_idealOfGlobalSections {r : ℕ} (a : Fin r → A) :
+    Stacks.AlgebraicGeometry.RingedSite.IsIdealSheafGeneratedBy A (Ideal.span (Set.range a)) X ρ
+      (Stacks.AlgebraicGeometry.RingedSite.idealOfGlobalSections X (Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a)) := by
   refine ⟨fun c U hc ↦ ?_, fun 𝓙 h𝓙 ↦ ?_⟩
-  · refine mem_idealOfGlobalSections_of_mem_span X _ U ?_
+  · refine Stacks.AlgebraicGeometry.RingedSite.mem_idealOfGlobalSections_of_mem_span X _ U ?_
     let φ : A →+* (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U :=
       ((Pi.evalRingHom _ U).comp (RingCat.sectionsSubring
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj).subtype).comp ρ
     have hmap : Ideal.map φ (Ideal.span (Set.range a)) =
-        Ideal.span (Set.range (restrictGlobalSections X (baseGenerators X A ρ a) U)) := by
+        Ideal.span (Set.range (Stacks.AlgebraicGeometry.RingedSite.restrictGlobalSections X (Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a) U)) := by
       rw [Ideal.map_span, ← Set.range_comp]
       congr 2
     rw [← hmap]
     exact Ideal.mem_map_of_mem φ hc
-  · refine idealOfGlobalSections_le X _ fun i V ↦ ?_
-    rw [globalSectionVal_globalSectionOfSectionsSubring]
+  · refine Stacks.AlgebraicGeometry.RingedSite.idealOfGlobalSections_le X _ fun i V ↦ ?_
+    rw [Stacks.AlgebraicGeometry.RingedSite.globalSectionVal_globalSectionOfSectionsSubring]
     exact h𝓙 (a i) V (Ideal.subset_span ⟨i, rfl⟩)
 
 /-- **[Stacks, Tag 099F] at `I𝒪`, for a finitely generated `I`**: the inclusion of the objects
 of `D(𝒪)` derived complete along the ideal sheaf generated by `I` has a left adjoint. -/
-theorem isRightAdjoint_ι_isDerivedComplete_of_isIdealSheafGeneratedBy {I : Ideal A}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_isIdealSheafGeneratedBy {I : Ideal A}
     (hI : I.FG)
     {𝓘 : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-    (h𝓘 : IsIdealSheafGeneratedBy A I X ρ 𝓘) :
-    (ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X 𝓘)).IsRightAdjoint := by
+    (h𝓘 : Stacks.AlgebraicGeometry.RingedSite.IsIdealSheafGeneratedBy A I X ρ 𝓘) :
+    (ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X 𝓘)).IsRightAdjoint := by
   obtain ⟨r, a, rfl⟩ := Submodule.fg_iff_exists_fin_generating_family.1 hI
-  exact isRightAdjoint_ι_isDerivedComplete_of_eq_idealOfGlobalSections X
-    (baseGenerators X A ρ a) 𝓘
-    (eq_of_isIdealSheafGeneratedBy A _ X ρ h𝓘
-      (isIdealSheafGeneratedBy_idealOfGlobalSections X A ρ a))
+  exact Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_eq_idealOfGlobalSections X
+    (Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a) 𝓘
+    (Stacks.AlgebraicGeometry.RingedSite.eq_of_isIdealSheafGeneratedBy A _ X ρ h𝓘
+      (Stacks.AlgebraicGeometry.RingedSite.isIdealSheafGeneratedBy_idealOfGlobalSections X A ρ a))
 
 /-- **The ideal sheaf `I𝒪`** generated by an ideal `I` of `A` through `ρ : A ⟶ Γ(𝒞, 𝒪)`: the
 smallest sheaf of ideals of `𝒪` containing every restriction of every `ρ a`, `a ∈ I`. -/
-def idealSheafOfIdeal (I : Ideal A) :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.idealSheafOfIdeal (I : Ideal A) :
     SheafOfModules.Submodule (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
-  SheafOfModules.Submodule.generatedBy
+  Stacks.SheafOfModules.Submodule.generatedBy
     (F := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (fun p : I × X.Cᵒᵖ ↦ p.2) (fun p ↦ (ρ p.1).val p.2)
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- `idealSheafOfIdeal X A ρ I` is the ideal sheaf `I𝒪` in the sense of
 `AlgebraicGeometry.RingedSite.IsIdealSheafGeneratedBy`. -/
-theorem isIdealSheafGeneratedBy_idealSheafOfIdeal (I : Ideal A) :
-    IsIdealSheafGeneratedBy A I X ρ (idealSheafOfIdeal X A ρ I) :=
-  ⟨fun c U hc ↦ SheafOfModules.Submodule.mem_generatedBy
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIdealSheafGeneratedBy_idealSheafOfIdeal (I : Ideal A) :
+    Stacks.AlgebraicGeometry.RingedSite.IsIdealSheafGeneratedBy A I X ρ (Stacks.AlgebraicGeometry.RingedSite.idealSheafOfIdeal X A ρ I) :=
+  ⟨fun c U hc ↦ Stacks.SheafOfModules.Submodule.mem_generatedBy
       (F := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       (fun p : I × X.Cᵒᵖ ↦ p.2) (fun p ↦ (ρ p.1).val p.2) (⟨c, hc⟩, U),
-    fun _ h𝓙 ↦ SheafOfModules.Submodule.generatedBy_le
+    fun _ h𝓙 ↦ Stacks.SheafOfModules.Submodule.generatedBy_le
       (F := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       (fun p : I × X.Cᵒᵖ ↦ p.2) (fun p ↦ (ρ p.1).val p.2) fun p ↦ h𝓙 p.1 p.2 p.1.property⟩
 
@@ -602,43 +602,43 @@ end IdealSheaf
 
 section Comparison
 
-attribute [local instance] hasProductsOfShape_nat_derivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory
 
-variable {X : RingedSite.{u, u, u}} [HasWeakSheafify X.J CommRingCat.{u}]
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}} [HasWeakSheafify X.J CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   {A : Type u} [CommRing A]
   {ρ : A →+* RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj}
   {I : Ideal A} (hI : I.FG)
   {𝓘 : SheafOfModules.Submodule
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-  (h𝓘 : IsIdealSheafGeneratedBy A I X ρ 𝓘)
+  (h𝓘 : Stacks.AlgebraicGeometry.RingedSite.IsIdealSheafGeneratedBy A I X ρ 𝓘)
   {G : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
     DerivedCategory (ModuleCat.{u} A)}
   (hG : ∀ (c : A) (L : DerivedCategory (SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O))),
-    G.map (baseSmulCenter X A ρ c • 𝟙 L) = c • 𝟙 (G.obj L))
+    G.map (Stacks.AlgebraicGeometry.RingedSite.baseSmulCenter X A ρ c • 𝟙 L) = c • 𝟙 (G.obj L))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 include hI h𝓘 hG in
 /-- **`G` carries objects derived complete along `I𝒪` to objects derived complete along `I`.** -/
-theorem isDerivedComplete_map_of_isDerivedComplete [G.Additive]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_map_of_isDerivedComplete [G.Additive]
     [PreservesLimitsOfShape (Discrete ℕ) G]
     {L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-    (hL : IsDerivedComplete.{u, u, u, u} X 𝓘 L) :
-    _root_.IsDerivedComplete I (G.obj L) := by
+    (hL : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X 𝓘 L) :
+    Stacks.IsDerivedComplete I (G.obj L) := by
   obtain ⟨r, a, rfl⟩ := Submodule.fg_iff_exists_fin_generating_family.1 hI
-  have hi : ∀ i, IsDerivedCompleteAt (G.obj L) (a i) := fun i ↦
-    isDerivedCompleteAt_map_of_smul_id G (hG (a i) L)
-      (isDerivedCompleteAt_awayFamily_of_isDerivedComplete X L _ 𝓘 (fun U ↦ by
-        rw [globalSectionVal_globalSectionOfSectionsSubring]
+  have hi : ∀ i, Stacks.IsDerivedCompleteAt (G.obj L) (a i) := fun i ↦
+    Stacks.isDerivedCompleteAt_map_of_smul_id G (hG (a i) L)
+      (Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_awayFamily_of_isDerivedComplete X L _ 𝓘 (fun U ↦ by
+        rw [Stacks.AlgebraicGeometry.RingedSite.globalSectionVal_globalSectionOfSectionsSubring]
         exact h𝓘.1 (a i) (op U) (Ideal.subset_span ⟨i, rfl⟩)) hL)
-  obtain ⟨J, -, hJ⟩ := exists_isRadical_ideal_isDerivedCompleteAt A (G.obj L)
+  obtain ⟨J, -, hJ⟩ := Stacks.exists_isRadical_ideal_isDerivedCompleteAt A (G.obj L)
   exact fun b hb ↦ (hJ b).1
     (Ideal.span_le.2 (Set.range_subset_iff.2 fun i ↦ (hJ _).2 (hi i)) hb)
 
 /-- If `u ≫ c = v` and `v ≫ d = u`, then `c ≫ d = 𝟙` once precomposition with `u` is
 injective. -/
-private theorem comp_eq_id_of_injective_precomp {C : Type*} [Category C] {P Q R : C}
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.comp_eq_id_of_injective_precomp {C : Type*} [Category C] {P Q R : C}
     (u : P ⟶ Q) (v : P ⟶ R) (c : Q ⟶ R) (d : R ⟶ Q) (hc : u ≫ c = v) (hd : v ≫ d = u)
     (hu : Function.Injective (fun g : Q ⟶ Q ↦ u ≫ g)) : c ≫ d = 𝟙 Q :=
   hu (by simp only [← Category.assoc, hc, hd, Category.comp_id])
@@ -648,50 +648,50 @@ include hI h𝓘 hG in
 `c : G(K)^∧ ⟶ G(K^∧)` whose composite with the unit of derived completion on `D(A)` is
 `G(K ⟶ K^∧)` is an isomorphism, for every triangulated `G : D(𝒪) ⥤ D(A)` preserving countable
 products and carrying multiplication by `ρ c` to multiplication by `c`. -/
-theorem isIso_of_adicCompletionUnit_comp [G.CommShift ℤ] [G.IsTriangulated]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_of_adicCompletionUnit_comp [G.CommShift ℤ] [G.IsTriangulated]
     [PreservesLimitsOfShape (Discrete ℕ) G]
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    letI := isRightAdjoint_ι_isDerivedComplete_of_isIdealSheafGeneratedBy X A ρ hI h𝓘
+    letI := Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_isIdealSheafGeneratedBy X A ρ hI h𝓘
     ∀ (c : (Stacks.Algebraization.adicCompletionFunctor A I hI).obj (G.obj K) ⟶
-        G.obj ((derivedCompletion X 𝓘).obj K)),
+        G.obj ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X 𝓘).obj K)),
       (Stacks.Algebraization.adicCompletionUnit A I hI).app (G.obj K) ≫ c =
-        G.map ((derivedCompletionUnit X 𝓘).app K) → IsIso c := by
-  let := isRightAdjoint_ι_isDerivedComplete_of_isIdealSheafGeneratedBy X A ρ hI h𝓘
+        G.map ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X 𝓘).app K) → IsIso c := by
+  let := Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_isIdealSheafGeneratedBy X A ρ hI h𝓘
   intro c hc
-  have hD : _root_.IsDerivedComplete I (G.obj ((derivedCompletion X 𝓘).obj K)) :=
-    isDerivedComplete_map_of_isDerivedComplete hI h𝓘 hG
-      (isDerivedComplete_derivedCompletion_obj X 𝓘 K)
-  have hC : _root_.IsDerivedComplete I
+  have hD : Stacks.IsDerivedComplete I (G.obj ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X 𝓘).obj K)) :=
+    Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_map_of_isDerivedComplete hI h𝓘 hG
+      (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_derivedCompletion_obj X 𝓘 K)
+  have hC : Stacks.IsDerivedComplete I
       ((Stacks.Algebraization.adicCompletionFunctor A I hI).obj (G.obj K)) :=
-    ((Dualizing.derivedCompletion A I hI).obj (G.obj K)).property
-  have hbij : ∀ {E : DerivedCategory (ModuleCat.{u} A)}, _root_.IsDerivedComplete I E →
-      Function.Bijective (fun g : G.obj ((derivedCompletion X 𝓘).obj K) ⟶ E ↦
-        G.map ((derivedCompletionUnit X 𝓘).app K) ≫ g) := by
+    ((Stacks.Dualizing.derivedCompletion A I hI).obj (G.obj K)).property
+  have hbij : ∀ {E : DerivedCategory (ModuleCat.{u} A)}, Stacks.IsDerivedComplete I E →
+      Function.Bijective (fun g : G.obj ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X 𝓘).obj K) ⟶ E ↦
+        G.map ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X 𝓘).app K) ≫ g) := by
     intro E hE
     obtain ⟨r, a, rfl⟩ := Submodule.fg_iff_exists_fin_generating_family.1 hI
-    obtain rfl := eq_of_isIdealSheafGeneratedBy A _ X ρ h𝓘
-      (isIdealSheafGeneratedBy_idealOfGlobalSections X A ρ a)
-    obtain ⟨θ, hθ⟩ := exists_iso_derivedCompletion_of_bijective_precomp X
-      (idealOfGlobalSections X (baseGenerators X A ρ a))
-      (isDerivedComplete_completionFunctor X (baseGenerators X A ρ a) K)
-      ((completionUnit X (baseGenerators X A ρ a)).app K)
-      (fun M hM ↦ bijective_precomp_completionUnit_idealOfGlobalSections X _ K hM)
-    exact bijective_precomp_of_comp_eq _ _ (G.map θ.hom) (𝟙 _)
+    obtain rfl := Stacks.AlgebraicGeometry.RingedSite.eq_of_isIdealSheafGeneratedBy A _ X ρ h𝓘
+      (Stacks.AlgebraicGeometry.RingedSite.isIdealSheafGeneratedBy_idealOfGlobalSections X A ρ a)
+    obtain ⟨θ, hθ⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_iso_derivedCompletion_of_bijective_precomp X
+      (Stacks.AlgebraicGeometry.RingedSite.idealOfGlobalSections X (Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a))
+      (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_completionFunctor X (Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a) K)
+      ((Stacks.AlgebraicGeometry.RingedSite.completionUnit X (Stacks.AlgebraicGeometry.RingedSite.baseGenerators X A ρ a)).app K)
+      (fun M hM ↦ Stacks.AlgebraicGeometry.RingedSite.bijective_precomp_completionUnit_idealOfGlobalSections X _ K hM)
+    exact Stacks.AlgebraicGeometry.RingedSite.bijective_precomp_of_comp_eq _ _ (G.map θ.hom) (𝟙 _)
       (by rw [Category.id_comp, ← G.map_comp]; exact congrArg G.map hθ)
-      (bijective_precomp_map_completionUnit (K := K) hG hE)
+      (Stacks.AlgebraicGeometry.RingedSite.bijective_precomp_map_completionUnit (K := K) hG hE)
   obtain ⟨d, hd⟩ := (hbij hC).2 ((Stacks.Algebraization.adicCompletionUnit A I hI).app (G.obj K))
-  change G.map ((derivedCompletionUnit X 𝓘).app K) ≫ d = _ at hd
-  exact ⟨d, comp_eq_id_of_injective_precomp _ _ c d hc hd
+  change G.map ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X 𝓘).app K) ≫ d = _ at hd
+  exact ⟨d, Stacks.AlgebraicGeometry.RingedSite.comp_eq_id_of_injective_precomp _ _ c d hc hd
     (Stacks.Algebraization.completionUnit_comp_bijective I hI (G.obj K) _ hC).1,
-    comp_eq_id_of_injective_precomp _ _ d c hd hc (hbij hD).1⟩
+    Stacks.AlgebraicGeometry.RingedSite.comp_eq_id_of_injective_precomp _ _ d c hd hc (hbij hD).1⟩
 
 end Comparison
 
 section DerivedGlobalSections
 
-attribute [local instance] hasProductsOfShape_nat_derivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   (A : Type u) [CommRing A]
   (ρ : A →+* RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)
@@ -699,8 +699,8 @@ variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
 omit [HasWeakSheafify X.J CommRingCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- `A`-linear global sections `Hom_𝒪(𝒪, -)` preserve countable products. -/
-theorem preservesLimitsOfShape_discrete_nat_moduleGlobalSectionsOver :
-    PreservesLimitsOfShape (Discrete ℕ) (moduleGlobalSectionsOver X A ρ) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.preservesLimitsOfShape_discrete_nat_moduleGlobalSectionsOver :
+    PreservesLimitsOfShape (Discrete ℕ) (Stacks.AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver X A ρ) := by
   have h₁ : PreservesLimitsOfShape (Discrete ℕ) (preadditiveCoyonedaObj
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) := by
     have hpres : PreservesLimitsOfShape (Discrete ℕ)
@@ -713,51 +713,51 @@ theorem preservesLimitsOfShape_discrete_nat_moduleGlobalSectionsOver :
       reflectsLimitsOfShape_of_reflectsIsomorphisms
     exact preservesLimitsOfShape_of_reflects_of_preserves _ (forget _)
   have h₂ : PreservesLimitsOfShape (Discrete ℕ)
-      (ModuleCat.restrictScalars.{u} ((globalSectionMulEnd X).comp ρ)) :=
+      (ModuleCat.restrictScalars.{u} ((Stacks.AlgebraicGeometry.RingedSite.globalSectionMulEnd X).comp ρ)) :=
     ⟨fun {_} ↦ inferInstance⟩
   exact Limits.comp_preservesLimitsOfShape _ _
 
 /-- `RΓ(𝒞, -) : D(𝒪) ⥤ D(A)` is additive. -/
-instance derivedGlobalSectionsOverUnbounded_additive :
-    (derivedGlobalSectionsOverUnbounded X A ρ).Additive := by
-  have _ := SheafOfModules.isGrothendieckAbelianU.{u, u, u}
+instance _root_.Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded_additive :
+    (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ).Additive := by
+  have _ := Stacks.SheafOfModules.isGrothendieckAbelianU.{u, u, u}
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
   let := Functor.IsRightDerivedFunctor.commShift
-    (derivedGlobalSectionsOverUnbounded X A ρ) (derivedGlobalSectionsOverUnboundedUnit X A ρ)
+    (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ) (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnboundedUnit X A ρ)
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       (ComplexShape.up ℤ)) ℤ
-  have : (derivedGlobalSectionsOverUnbounded X A ρ).IsTriangulated :=
-    Stacks.Injectives.rightDerivedFunctor_isTriangulated (moduleGlobalSectionsOver X A ρ)
-      (derivedGlobalSectionsOverUnbounded X A ρ) (derivedGlobalSectionsOverUnboundedUnit X A ρ)
+  have : (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ).IsTriangulated :=
+    Stacks.Injectives.rightDerivedFunctor_isTriangulated (Stacks.AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver X A ρ)
+      (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ) (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnboundedUnit X A ρ)
   infer_instance
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- `RΓ(𝒞, -) : D(𝒪) ⥤ D(A)` preserves countable products. -/
-theorem preservesLimitsOfShape_discrete_nat_derivedGlobalSectionsOverUnbounded :
-    PreservesLimitsOfShape (Discrete ℕ) (derivedGlobalSectionsOverUnbounded X A ρ) := by
-  have _ := SheafOfModules.isGrothendieckAbelianU.{u, u, u}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.preservesLimitsOfShape_discrete_nat_derivedGlobalSectionsOverUnbounded :
+    PreservesLimitsOfShape (Discrete ℕ) (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ) := by
+  have _ := Stacks.SheafOfModules.isGrothendieckAbelianU.{u, u, u}
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-  have := preservesLimitsOfShape_discrete_nat_moduleGlobalSectionsOver X A ρ
+  have := Stacks.AlgebraicGeometry.RingedSite.preservesLimitsOfShape_discrete_nat_moduleGlobalSectionsOver X A ρ
   exact ⟨fun {K} ↦ Stacks.Injectives.preservesLimit_discrete_of_isRightDerivedFunctor
-    (moduleGlobalSectionsOver X A ρ) (derivedGlobalSectionsOverUnbounded X A ρ)
-    (derivedGlobalSectionsOverUnboundedUnit X A ρ) K⟩
+    (Stacks.AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver X A ρ) (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ)
+    (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnboundedUnit X A ρ) K⟩
 
 variable {X A ρ} {I : Ideal A} (hI : I.FG)
   {𝓘 : SheafOfModules.Submodule
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-  (h𝓘 : IsIdealSheafGeneratedBy A I X ρ 𝓘)
+  (h𝓘 : Stacks.AlgebraicGeometry.RingedSite.IsIdealSheafGeneratedBy A I X ρ 𝓘)
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 include hI h𝓘 in
 /-- **`RΓ(𝒞, -)` carries objects derived complete along `I𝒪` to objects derived complete along
 `I`** ([Stacks, Tag 099J] at the morphism to the point). -/
-theorem isDerivedComplete_derivedGlobalSectionsOverUnbounded_of_isDerivedComplete
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_derivedGlobalSectionsOverUnbounded_of_isDerivedComplete
     {L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-    (hL : IsDerivedComplete.{u, u, u, u} X 𝓘 L) :
-    _root_.IsDerivedComplete I ((derivedGlobalSectionsOverUnbounded X A ρ).obj L) := by
-  have := preservesLimitsOfShape_discrete_nat_derivedGlobalSectionsOverUnbounded X A ρ
-  exact isDerivedComplete_map_of_isDerivedComplete hI h𝓘
-    (derivedGlobalSectionsOverUnbounded_map_baseSmulCenter X A ρ) hL
+    (hL : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X 𝓘 L) :
+    Stacks.IsDerivedComplete I ((Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ).obj L) := by
+  have := Stacks.AlgebraicGeometry.RingedSite.preservesLimitsOfShape_discrete_nat_derivedGlobalSectionsOverUnbounded X A ρ
+  exact Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_map_of_isDerivedComplete hI h𝓘
+    (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded_map_baseSmulCenter X A ρ) hL
 
 /-- **The comparison map `RΓ(𝒞, K)^∧ ⟶ RΓ(𝒞, K^∧)`** in `D(A)`: the completion on the left is
 derived `I`-adic completion on `D(A)`, the one on the right is the reflector of
@@ -765,95 +765,95 @@ derived `I`-adic completion on `D(A)`, the one on the right is the reflector of
 on `D(A)` produces from `RΓ(𝒞, K ⟶ K^∧)`, the target being derived complete by
 `isDerivedComplete_derivedGlobalSectionsOverUnbounded_of_isDerivedComplete`; it is
 characterized by `adicCompletionUnit_comp_derivedGlobalSectionsCompletionComparison`. -/
-def derivedGlobalSectionsCompletionComparison
-    [(ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X 𝓘)).IsRightAdjoint]
+def _root_.Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsCompletionComparison
+    [(ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X 𝓘)).IsRightAdjoint]
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     (Stacks.Algebraization.adicCompletionFunctor A I hI).obj
-        ((derivedGlobalSectionsOverUnbounded X A ρ).obj K) ⟶
-      (derivedGlobalSectionsOverUnbounded X A ρ).obj ((derivedCompletion X 𝓘).obj K) :=
-  (Dualizing.derivedCompleteProperty A I).ι.map
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ).obj K) ⟶
+      (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ).obj ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X 𝓘).obj K) :=
+  (Stacks.Dualizing.derivedCompleteProperty A I).ι.map
     (((Stacks.Algebraization.adicCompletionAdjunction A I hI).homEquiv _
-      ⟨_, isDerivedComplete_derivedGlobalSectionsOverUnbounded_of_isDerivedComplete hI h𝓘
-        (isDerivedComplete_derivedCompletion_obj X 𝓘 K)⟩).symm
-      ((derivedGlobalSectionsOverUnbounded X A ρ).map ((derivedCompletionUnit X 𝓘).app K)))
+      ⟨_, Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_derivedGlobalSectionsOverUnbounded_of_isDerivedComplete hI h𝓘
+        (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_derivedCompletion_obj X 𝓘 K)⟩).symm
+      ((Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ).map ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X 𝓘).app K)))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- The comparison map composed with the unit of derived completion on `D(A)` is
 `RΓ(𝒞, K ⟶ K^∧)`. -/
 @[reassoc]
-theorem adicCompletionUnit_comp_derivedGlobalSectionsCompletionComparison
-    [(ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X 𝓘)).IsRightAdjoint]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.adicCompletionUnit_comp_derivedGlobalSectionsCompletionComparison
+    [(ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X 𝓘)).IsRightAdjoint]
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     (Stacks.Algebraization.adicCompletionUnit A I hI).app
-        ((derivedGlobalSectionsOverUnbounded X A ρ).obj K) ≫
-      derivedGlobalSectionsCompletionComparison hI h𝓘 K =
-    (derivedGlobalSectionsOverUnbounded X A ρ).map ((derivedCompletionUnit X 𝓘).app K) := by
-  unfold derivedGlobalSectionsCompletionComparison
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ).obj K) ≫
+      Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsCompletionComparison hI h𝓘 K =
+    (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ).map ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X 𝓘).app K) := by
+  unfold Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsCompletionComparison
   exact ((Stacks.Algebraization.adicCompletionAdjunction A I hI).homEquiv_unit _ _ _).symm.trans
     (((Stacks.Algebraization.adicCompletionAdjunction A I hI).homEquiv _ _).apply_symm_apply _)
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- The comparison map is natural in `K`. -/
 @[reassoc]
-theorem derivedGlobalSectionsCompletionComparison_naturality
-    [(ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X 𝓘)).IsRightAdjoint]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsCompletionComparison_naturality
+    [(ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X 𝓘)).IsRightAdjoint]
     {K K' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (φ : K ⟶ K') :
     (Stacks.Algebraization.adicCompletionFunctor A I hI).map
-        ((derivedGlobalSectionsOverUnbounded X A ρ).map φ) ≫
-      derivedGlobalSectionsCompletionComparison hI h𝓘 K' =
-    derivedGlobalSectionsCompletionComparison hI h𝓘 K ≫
-      (derivedGlobalSectionsOverUnbounded X A ρ).map ((derivedCompletion X 𝓘).map φ) := by
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ).map φ) ≫
+      Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsCompletionComparison hI h𝓘 K' =
+    Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsCompletionComparison hI h𝓘 K ≫
+      (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ).map ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X 𝓘).map φ) := by
   refine (Stacks.Algebraization.completionUnit_comp_bijective I hI _ _
-    (isDerivedComplete_derivedGlobalSectionsOverUnbounded_of_isDerivedComplete hI h𝓘
-      (isDerivedComplete_derivedCompletion_obj X 𝓘 K'))).1 ?_
+    (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_derivedGlobalSectionsOverUnbounded_of_isDerivedComplete hI h𝓘
+      (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_derivedCompletion_obj X 𝓘 K'))).1 ?_
   change (Stacks.Algebraization.adicCompletionUnit A I hI).app _ ≫ _ ≫ _ =
     (Stacks.Algebraization.adicCompletionUnit A I hI).app _ ≫ _ ≫ _
   rw [← Category.assoc, ← (Stacks.Algebraization.adicCompletionUnit A I hI).naturality,
-    Category.assoc, adicCompletionUnit_comp_derivedGlobalSectionsCompletionComparison,
-    adicCompletionUnit_comp_derivedGlobalSectionsCompletionComparison_assoc,
+    Category.assoc, Stacks.AlgebraicGeometry.RingedSite.adicCompletionUnit_comp_derivedGlobalSectionsCompletionComparison,
+    Stacks.AlgebraicGeometry.RingedSite.adicCompletionUnit_comp_derivedGlobalSectionsCompletionComparison_assoc,
     Functor.id_map, ← Functor.map_comp, ← Functor.map_comp]
   congr 1
-  exact (derivedCompletionUnit X 𝓘).naturality φ
+  exact (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X 𝓘).naturality φ
 
 /-- **`RΓ(𝒞, K)^∧ ⟶ RΓ(𝒞, K^∧)` is an isomorphism.** -/
-theorem isIso_derivedGlobalSectionsCompletionComparison
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_derivedGlobalSectionsCompletionComparison
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    letI := isRightAdjoint_ι_isDerivedComplete_of_isIdealSheafGeneratedBy X A ρ hI h𝓘
-    IsIso (derivedGlobalSectionsCompletionComparison hI h𝓘 K) := by
-  let := isRightAdjoint_ι_isDerivedComplete_of_isIdealSheafGeneratedBy X A ρ hI h𝓘
-  have _ := SheafOfModules.isGrothendieckAbelianU.{u, u, u}
+    letI := Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_isIdealSheafGeneratedBy X A ρ hI h𝓘
+    IsIso (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsCompletionComparison hI h𝓘 K) := by
+  let := Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_isIdealSheafGeneratedBy X A ρ hI h𝓘
+  have _ := Stacks.SheafOfModules.isGrothendieckAbelianU.{u, u, u}
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
   let := Functor.IsRightDerivedFunctor.commShift
-    (derivedGlobalSectionsOverUnbounded X A ρ) (derivedGlobalSectionsOverUnboundedUnit X A ρ)
+    (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ) (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnboundedUnit X A ρ)
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       (ComplexShape.up ℤ)) ℤ
-  have : (derivedGlobalSectionsOverUnbounded X A ρ).IsTriangulated :=
-    Stacks.Injectives.rightDerivedFunctor_isTriangulated (moduleGlobalSectionsOver X A ρ)
-      (derivedGlobalSectionsOverUnbounded X A ρ) (derivedGlobalSectionsOverUnboundedUnit X A ρ)
-  have := preservesLimitsOfShape_discrete_nat_derivedGlobalSectionsOverUnbounded X A ρ
-  exact isIso_of_adicCompletionUnit_comp hI h𝓘
-    (derivedGlobalSectionsOverUnbounded_map_baseSmulCenter X A ρ) K _
-    (adicCompletionUnit_comp_derivedGlobalSectionsCompletionComparison hI h𝓘 K)
+  have : (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ).IsTriangulated :=
+    Stacks.Injectives.rightDerivedFunctor_isTriangulated (Stacks.AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver X A ρ)
+      (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ) (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnboundedUnit X A ρ)
+  have := Stacks.AlgebraicGeometry.RingedSite.preservesLimitsOfShape_discrete_nat_derivedGlobalSectionsOverUnbounded X A ρ
+  exact Stacks.AlgebraicGeometry.RingedSite.isIso_of_adicCompletionUnit_comp hI h𝓘
+    (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded_map_baseSmulCenter X A ρ) K _
+    (Stacks.AlgebraicGeometry.RingedSite.adicCompletionUnit_comp_derivedGlobalSectionsCompletionComparison hI h𝓘 K)
 
 /-- **The isomorphism `RΓ(𝒞, K)^∧ ≅ RΓ(𝒞, K^∧)` in `D(A)`.** -/
-def derivedGlobalSectionsCompletionIso
-    [(ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X 𝓘)).IsRightAdjoint]
+def _root_.Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsCompletionIso
+    [(ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X 𝓘)).IsRightAdjoint]
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     (Stacks.Algebraization.adicCompletionFunctor A I hI).obj
-        ((derivedGlobalSectionsOverUnbounded X A ρ).obj K) ≅
-      (derivedGlobalSectionsOverUnbounded X A ρ).obj ((derivedCompletion X 𝓘).obj K) :=
-  have := isIso_derivedGlobalSectionsCompletionComparison hI h𝓘 K
-  asIso (derivedGlobalSectionsCompletionComparison hI h𝓘 K)
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ).obj K) ≅
+      (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded X A ρ).obj ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X 𝓘).obj K) :=
+  have := Stacks.AlgebraicGeometry.RingedSite.isIso_derivedGlobalSectionsCompletionComparison hI h𝓘 K
+  asIso (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsCompletionComparison hI h𝓘 K)
 
 /-- The forward map of `derivedGlobalSectionsCompletionIso` is
 `derivedGlobalSectionsCompletionComparison`. -/
 @[simp]
-theorem derivedGlobalSectionsCompletionIso_hom
-    [(ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X 𝓘)).IsRightAdjoint]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsCompletionIso_hom
+    [(ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X 𝓘)).IsRightAdjoint]
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    (derivedGlobalSectionsCompletionIso hI h𝓘 K).hom =
-      derivedGlobalSectionsCompletionComparison hI h𝓘 K :=
+    (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsCompletionIso hI h𝓘 K).hom =
+      Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsCompletionComparison hI h𝓘 K :=
   rfl
 
 end DerivedGlobalSections
@@ -866,15 +866,15 @@ open RingedSite
 
 /-- A ring map `A ⟶ Γ(S, 𝒪_S)` read as a ring map into the compatible families of local
 sections of the structure sheaf of the small Zariski ringed site of `S`. -/
-def Scheme.zariskiSectionsRingHom (S : Scheme.{u}) {A : Type u} [CommRing A]
+def _root_.Stacks.AlgebraicGeometry.Scheme.zariskiSectionsRingHom (S : Scheme.{u}) {A : Type u} [CommRing A]
     (φ : A →+* Γ(S, ⊤)) :
     A →+* RingCat.sectionsSubring
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O).obj where
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).O).obj where
   toFun b := ⟨(Stacks.SheafOfModules.terminalSection
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O) ⊤
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).O) ⊤
       Limits.isTerminalTop (φ b)).val,
     (Stacks.SheafOfModules.terminalSection
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O) ⊤
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).O) ⊤
       Limits.isTerminalTop (φ b)).property⟩
   map_one' := by
     ext U
@@ -908,8 +908,8 @@ local sections of the structure sheaf of the small Zariski ringed site of `U`: t
 `A ≅ Γ(Spec(A), 𝒪)` with restriction to `U`. -/
 def complementBaseRingHom (𝔞 : Ideal A) :
     A →+* RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf
-      (complementZeroLocus A 𝔞 : Scheme).zariskiRingedSite.O).obj :=
-  Scheme.zariskiSectionsRingHom _
+      (AlgebraicGeometry.Scheme.zariskiRingedSite (complementZeroLocus A 𝔞 : Scheme)).O).obj :=
+  AlgebraicGeometry.Scheme.zariskiSectionsRingHom _
     ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ (complementZeroLocus A 𝔞).ι.appTop).hom
 
 /-- **`RΓ(U, F)^∧ = RΓ(U, F^∧)` in `D(A)` on the punctured spectrum.** Let `A` be a Noetherian
@@ -918,15 +918,15 @@ the derived `I`-adic completion of `RΓ(U, F)` to `RΓ(U, F^∧)`, the derived c
 `U` being taken along `I𝒪_U`, is an isomorphism. -/
 theorem isIso_complementGlobalSectionsCompletionComparison [IsNoetherianRing A] (I 𝔞 : Ideal A)
     (F : (complementZeroLocus A 𝔞 : Scheme).Modules) :
-    letI := isRightAdjoint_ι_isDerivedComplete_of_isIdealSheafGeneratedBy
-      (complementZeroLocus A 𝔞 : Scheme).zariskiRingedSite A (complementBaseRingHom A 𝔞)
-      I.fg_of_isNoetherianRing (isIdealSheafGeneratedBy_idealSheafOfIdeal _ A _ I)
-    IsIso (derivedGlobalSectionsCompletionComparison
-      (X := (complementZeroLocus A 𝔞 : Scheme).zariskiRingedSite)
+    letI := AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_of_isIdealSheafGeneratedBy
+      (AlgebraicGeometry.Scheme.zariskiRingedSite (complementZeroLocus A 𝔞 : Scheme)) A (complementBaseRingHom A 𝔞)
+      I.fg_of_isNoetherianRing (AlgebraicGeometry.RingedSite.isIdealSheafGeneratedBy_idealSheafOfIdeal _ A _ I)
+    IsIso (AlgebraicGeometry.RingedSite.derivedGlobalSectionsCompletionComparison
+      (X := (AlgebraicGeometry.Scheme.zariskiRingedSite (complementZeroLocus A 𝔞 : Scheme)))
       (ρ := complementBaseRingHom A 𝔞) I.fg_of_isNoetherianRing
-      (isIdealSheafGeneratedBy_idealSheafOfIdeal _ A _ I)
+      (AlgebraicGeometry.RingedSite.isIdealSheafGeneratedBy_idealSheafOfIdeal _ A _ I)
       ((DerivedCategory.singleFunctor (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-        (complementZeroLocus A 𝔞 : Scheme).zariskiRingedSite.O)) 0).obj F)) :=
-  isIso_derivedGlobalSectionsCompletionComparison _ _ _
+        (AlgebraicGeometry.Scheme.zariskiRingedSite (complementZeroLocus A 𝔞 : Scheme)).O)) 0).obj F)) :=
+  AlgebraicGeometry.RingedSite.isIso_derivedGlobalSectionsCompletionComparison _ _ _
 
 end Stacks.Algebraization

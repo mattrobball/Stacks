@@ -53,9 +53,10 @@ local rings: they are spectra of finite `R`-algebras, which
 `Deformation.Artin.existsUnique_hom_over_of_truncations` allows.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w w'
 
@@ -67,7 +68,7 @@ variable {𝒞 : Type*} [Category 𝒞] {F : Type v} [Category.{w} F] {q : F ⥤
 
 section Transport
 
-variable (hq : q.IsFiberedInGroupoids) {Tn T'n T' : 𝒞} (ι' : T'n ⟶ T') (π : T'n ⟶ Tn)
+variable (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {Tn T'n T' : 𝒞} (ι' : T'n ⟶ T') (π : T'n ⟶ Tn)
   {x' ξ' ξ : F} (b : ξ' ⟶ ξ) [q.IsHomLift π b] (r : ξ' ⟶ x') [q.IsHomLift ι' r]
 
 /-- **Transport along a base-changed level.** Let `r : ξ' ⟶ x'` lie over `ι' : T'n ⟶ T'` and
@@ -156,7 +157,7 @@ theorem transportAlong_trans {Y : 𝒞} (v₀ v₁ v₂ : Y ⟶ T'n) (h₀₁ : 
 end Transport
 
 /-- **The transport commutes with passing to the next level.** -/
-theorem transportAlong_succ (hq : q.IsFiberedInGroupoids) {Tn Tn₁ T'n T'n₁ T' : 𝒞}
+theorem transportAlong_succ (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {Tn Tn₁ T'n T'n₁ T' : 𝒞}
     {ι' : T'n ⟶ T'} {π : T'n ⟶ Tn} {ι'₁ : T'n₁ ⟶ T'} {π₁ : T'n₁ ⟶ Tn₁} (s : T'n ⟶ T'n₁)
     (u : Tn ⟶ Tn₁) (_hs : s ≫ ι'₁ = ι') (_hsu : s ≫ π₁ = π ≫ u)
     {x' ξ' ξ ξ'₁ ξ₁ : F} {b : ξ' ⟶ ξ} [q.IsHomLift π b] {r : ξ' ⟶ x'} [q.IsHomLift ι' r]
@@ -178,18 +179,18 @@ theorem transportAlong_succ (hq : q.IsFiberedInGroupoids) {Tn Tn₁ T'n T'n₁ T
 
 section Cover
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- A single étale surjective morphism of the big fppf site generates a covering sieve, indexed
 by a one-point type in any universe. -/
-theorem ofArrows_pUnit_mem_topology_of_etale {V U : BigFppfOver B S hS} (f : V ⟶ U)
-    [Etale ((BigFppfOver.toScheme B S hS).map f)]
-    [Surjective ((BigFppfOver.toScheme B S hS).map f)] :
+theorem ofArrows_pUnit_mem_topology_of_etale {V U : AlgebraicGeometry.BigFppfOver B S hS} (f : V ⟶ U)
+    [Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)]
+    [Surjective ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)] :
     Sieve.ofArrows (fun _ : PUnit.{w' + 1} => V) (fun _ => f) ∈
-      BigFppfOver.topology B S hS U := by
-  have h := BigFppfOver.ofArrows_mem_topology_of_etale B S hS (I := PUnit.{u + 2})
+      AlgebraicGeometry.BigFppfOver.topology B S hS U := by
+  have h := AlgebraicGeometry.BigFppfOver.ofArrows_mem_topology_of_etale B S hS (I := PUnit.{u + 2})
     (fun _ => V) (fun _ => f) (fun _ => inferInstance)
-    (fun y => ⟨PUnit.unit, ((BigFppfOver.toScheme B S hS).map f).surjective y⟩)
+    (fun y => ⟨PUnit.unit, ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f).surjective y⟩)
   simpa only [Sieve.ofArrows, Presieve.ofArrows_pUnit] using h
 
 end Cover
@@ -198,10 +199,10 @@ end Cover
 
 section Descent
 
-attribute [local instance] Space.preservesLimitsOfShape_walkingCospan_toScheme
+attribute [local instance] AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : Type v} [Category.{w} F] {p : F ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 attribute [-instance] CategoryTheory.catToReflQuiver in
 /-- **Effectivity descends along a finite étale extension of complete local bases** (the descent
@@ -211,8 +212,8 @@ whose complete local base `R` has its spectrum in the site, and `R ⊆ R'` a fin
 extension of complete local bases over `S`. If the base change of `ξ` to `R'` is realized by an
 object over `Spec R'`, then `ξ` is realized by an object over `Spec R`. -/
 theorem FormalObject.exists_realization_of_realization_baseChange
-    (hp : p.IsFiberedInGroupoids)
-    (hst : p.IsStackInGroupoids.{w'} (BigFppfOver.topology B S hS))
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hst : (CategoryTheory.Functor.IsStackInGroupoids.{w'} p (AlgebraicGeometry.BigFppfOver.topology B S hS)))
     (hI : letI : p.IsFibered := hp.isFibered; IsAlgebraicSpaceIsom p)
     (ξ : FormalObject B S hS p) (hA : B.Contains (Spec (.of ξ.base.R)))
     (A' : FormalBase S) [Algebra ξ.base.R A'.R] [IsLocalHom (algebraMap ξ.base.R A'.R)]
@@ -259,30 +260,30 @@ theorem FormalObject.exists_realization_of_realization_baseChange
     ξ'.transition_lift
   have htξ : ∀ n, p.IsHomLift (truncationOverSucc B S hS ξ.base ξ.contains n) (ξ.transition n) :=
     ξ.transition_lift
-  have hπ : (BigFppfOver.toScheme B S hS).map π =
+  have hπ : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map π =
       Spec.map (CommRingCat.ofHom (algebraMap ξ.base.R A'.R)) := rfl
-  have hπfin : IsFinite ((BigFppfOver.toScheme B S hS).map π) := by
+  have hπfin : IsFinite ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map π) := by
     have : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap ξ.base.R A'.R))) := by
       rw [IsFinite.SpecMap_iff]; exact RingHom.finite_algebraMap.2 inferInstance
     exact this
-  have hπet : Etale ((BigFppfOver.toScheme B S hS).map π) := by
+  have hπet : Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map π) := by
     have : Etale (Spec.map (CommRingCat.ofHom (algebraMap ξ.base.R A'.R))) := by
       rw [HasRingHomProperty.Spec_iff (P := @Etale)]
       exact RingHom.etale_algebraMap.2 inferInstance
     exact this
-  have hπsurj : Surjective ((BigFppfOver.toScheme B S hS).map π) := by
+  have hπsurj : Surjective ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map π) := by
     have : Module.FaithfullyFlat ξ.base.R A'.R := Module.FaithfullyFlat.of_flat_of_isLocalHom
     exact ((flat_and_surjective_SpecMap_iff _).2 (RingHom.faithfullyFlat_algebraMap_iff.2 this)).2
-  have hpbS : ∀ n, IsPullback ((BigFppfOver.toScheme B S hS).map (ι'n n))
-      ((BigFppfOver.toScheme B S hS).map (πn n)) ((BigFppfOver.toScheme B S hS).map π)
-      ((BigFppfOver.toScheme B S hS).map (ιn n)) := fun n => (hpb n).map _
-  have hπnet : ∀ n, Etale ((BigFppfOver.toScheme B S hS).map (πn n)) := fun n =>
+  have hpbS : ∀ n, IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (ι'n n))
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (πn n)) ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map π)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (ιn n)) := fun n => (hpb n).map _
+  have hπnet : ∀ n, Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (πn n)) := fun n =>
     MorphismProperty.of_isPullback (hpbS n) hπet
-  have hπnsurj : ∀ n, Surjective ((BigFppfOver.toScheme B S hS).map (πn n)) := fun n =>
+  have hπnsurj : ∀ n, Surjective ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (πn n)) := fun n =>
     MorphismProperty.of_isPullback (P := @Surjective) (hpbS n) hπsurj
-  obtain ⟨W, pr₁, pr₂, hW⟩ : ∃ (W : BigFppfOver B S hS) (pr₁ pr₂ : W ⟶ T'),
+  obtain ⟨W, pr₁, pr₂, hW⟩ : ∃ (W : AlgebraicGeometry.BigFppfOver B S hS) (pr₁ pr₂ : W ⟶ T'),
       IsPullback pr₁ pr₂ π π := ⟨_, _, _, IsPullback.of_hasPullback π π⟩
-  obtain ⟨W₃, s₁₂, s₂₃, hW₃⟩ : ∃ (W₃ : BigFppfOver B S hS) (s₁₂ s₂₃ : W₃ ⟶ W),
+  obtain ⟨W₃, s₁₂, s₂₃, hW₃⟩ : ∃ (W₃ : AlgebraicGeometry.BigFppfOver B S hS) (s₁₂ s₂₃ : W₃ ⟶ W),
       IsPullback s₁₂ s₂₃ pr₂ pr₁ := ⟨_, _, _, IsPullback.of_hasPullback pr₂ pr₁⟩
   have hW₃w : (s₁₂ ≫ pr₁) ≫ π = (s₂₃ ≫ pr₂) ≫ π := by
     simp only [Category.assoc]
@@ -292,28 +293,28 @@ theorem FormalObject.exists_realization_of_realization_baseChange
   have hs₁₃₂ : s₁₃ ≫ pr₂ = s₂₃ ≫ pr₂ := hW.lift_snd _ _ _
   let fW : W ⟶ T := pr₁ ≫ π
   let fW₃ : W₃ ⟶ T := s₁₂ ≫ fW
-  have hWS := hW.map (BigFppfOver.toScheme B S hS)
-  have hW₃S := hW₃.map (BigFppfOver.toScheme B S hS)
-  have hpr₁fin : IsFinite ((BigFppfOver.toScheme B S hS).map pr₁) :=
+  have hWS := hW.map (AlgebraicGeometry.BigFppfOver.toScheme B S hS)
+  have hW₃S := hW₃.map (AlgebraicGeometry.BigFppfOver.toScheme B S hS)
+  have hpr₁fin : IsFinite ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map pr₁) :=
     MorphismProperty.of_isPullback (P := @IsFinite) hWS.flip hπfin
-  have hpr₂fin : IsFinite ((BigFppfOver.toScheme B S hS).map pr₂) :=
+  have hpr₂fin : IsFinite ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map pr₂) :=
     MorphismProperty.of_isPullback (P := @IsFinite) hWS hπfin
-  have hs₁₂fin : IsFinite ((BigFppfOver.toScheme B S hS).map s₁₂) :=
+  have hs₁₂fin : IsFinite ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map s₁₂) :=
     MorphismProperty.of_isPullback (P := @IsFinite) hW₃S.flip hpr₁fin
-  have hfW : IsFinite ((BigFppfOver.toScheme B S hS).map fW) := by
+  have hfW : IsFinite ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map fW) := by
     simp only [fW, Functor.map_comp]; infer_instance
-  have hfW₃ : IsFinite ((BigFppfOver.toScheme B S hS).map fW₃) := by
+  have hfW₃ : IsFinite ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map fW₃) := by
     simp only [fW₃, Functor.map_comp]; infer_instance
   have := hb
   have := hr'
-  let trn : ∀ (n : ℕ) {Y : BigFppfOver B S hS} (v₀ v₁ : Y ⟶ truncationOver B S hS A' c' n)
+  let trn : ∀ (n : ℕ) {Y : AlgebraicGeometry.BigFppfOver B S hS} (v₀ v₁ : Y ⟶ truncationOver B S hS A' c' n)
       (_ : v₀ ≫ πn n = v₁ ≫ πn n) {z : F} (a : z ⟶ x') (_ : p.IsHomLift (v₀ ≫ ι'n n) a),
       z ⟶ x' := fun n _ v₀ v₁ hv _ a ha =>
     transportAlong hp (ι'n n) (πn n) (b n) (R'.r n) v₀ v₁ hv a ha
-  let qW : ∀ n, pullback fW (ιn n) ⟶ truncationOver B S hS A' c' n := fun n =>
+  let qW : ∀ n, Limits.pullback fW (ιn n) ⟶ truncationOver B S hS A' c' n := fun n =>
     (hpb n).lift (pullback.fst fW (ιn n) ≫ pr₁) (pullback.snd fW (ιn n))
       (by rw [Category.assoc]; exact pullback.condition (f := fW) (g := ιn n))
-  let qW' : ∀ n, pullback fW (ιn n) ⟶ truncationOver B S hS A' c' n := fun n =>
+  let qW' : ∀ n, Limits.pullback fW (ιn n) ⟶ truncationOver B S hS A' c' n := fun n =>
     (hpb n).lift (pullback.fst fW (ιn n) ≫ pr₂) (pullback.snd fW (ιn n))
       (by rw [Category.assoc, ← hW.w, ← Category.assoc]
           exact pullback.condition (f := fW) (g := ιn n))
@@ -323,7 +324,7 @@ theorem FormalObject.exists_realization_of_realization_baseChange
     (hpb n).lift_fst _ _ _
   have hqW'₂ : ∀ n, qW' n ≫ πn n = pullback.snd fW (ιn n) := fun n => (hpb n).lift_snd _ _ _
   have hqWπ : ∀ n, qW n ≫ πn n = qW' n ≫ πn n := fun n => by rw [hqW₂, hqW'₂]
-  have hqsucc : ∀ (pr : W ⟶ T') (q : ∀ n, pullback fW (ιn n) ⟶ truncationOver B S hS A' c' n),
+  have hqsucc : ∀ (pr : W ⟶ T') (q : ∀ n, Limits.pullback fW (ιn n) ⟶ truncationOver B S hS A' c' n),
       (∀ n, q n ≫ ι'n n = pullback.fst fW (ιn n) ≫ pr) →
       (∀ n, q n ≫ πn n = pullback.snd fW (ιn n)) → ∀ n,
       truncationPullbackSucc ξ.base hA ξ.contains fW n ≫ q (n + 1) =
@@ -337,7 +338,7 @@ theorem FormalObject.exists_realization_of_realization_baseChange
   have hqW'succ := hqsucc pr₂ qW' hqW'₁ hqW'₂
   obtain ⟨t, ρ, hρ⟩ := hp.exists_lift' pr₁ x' hx'
   have htW : p.obj t = W := IsHomLift.domain_eq p pr₁ ρ
-  have mkTz : ∀ {V : BigFppfOver B S hS} (f : V ⟶ T) {tt : F} (z : ℕ → F) (k : ∀ n, z n ⟶ tt),
+  have mkTz : ∀ {V : AlgebraicGeometry.BigFppfOver B S hS} (f : V ⟶ T) {tt : F} (z : ℕ → F) (k : ∀ n, z n ⟶ tt),
       (∀ n, p.IsHomLift (pullback.fst f (ιn n)) (k n)) → ∃ tz : ∀ n, z n ⟶ z (n + 1),
       (∀ n, p.IsHomLift (truncationPullbackSucc ξ.base hA ξ.contains f n) (tz n)) ∧
         ∀ n, tz n ≫ k (n + 1) = k n := fun {_} f {_} z k hk => by
@@ -371,10 +372,10 @@ theorem FormalObject.exists_realization_of_realization_baseChange
   have := hψl
   obtain ⟨σ, ⟨hσ, hkσ⟩, -⟩ := existsUnique_hom_over_of_truncations ξ.base hA ξ.contains fW hp hI
     htW pr₂ hx' z k tz htzk ψ hψ
-  have hWlift : ∀ (n : ℕ) {Y : BigFppfOver B S hS} (v₀ v₁ : Y ⟶ truncationOver B S hS A' c' n),
+  have hWlift : ∀ (n : ℕ) {Y : AlgebraicGeometry.BigFppfOver B S hS} (v₀ v₁ : Y ⟶ truncationOver B S hS A' c' n),
       v₀ ≫ πn n = v₁ ≫ πn n → (v₀ ≫ ι'n n) ≫ π = (v₁ ≫ ι'n n) ≫ π := fun n Y v₀ v₁ hv => by
     rw [Category.assoc, Category.assoc, ← hsq, ← Category.assoc, hv, Category.assoc]
-  have hσext : ∀ (n : ℕ) {Y : BigFppfOver B S hS} {zz : F}
+  have hσext : ∀ (n : ℕ) {Y : AlgebraicGeometry.BigFppfOver B S hS} {zz : F}
       (v₀ v₁ : Y ⟶ truncationOver B S hS A' c' n) (hv : v₀ ≫ πn n = v₁ ≫ πn n) (g : zz ⟶ t)
       (_ : p.IsHomLift (hW.lift (v₀ ≫ ι'n n) (v₁ ≫ ι'n n) (hWlift n v₀ v₁ hv)) g)
       (hgρ : p.IsHomLift (v₀ ≫ ι'n n) (g ≫ ρ)),
@@ -384,7 +385,7 @@ theorem FormalObject.exists_realization_of_realization_baseChange
       hW.lift_fst _ _ _
     have hw₂ : hW.lift (v₀ ≫ ι'n n) (v₁ ≫ ι'n n) (hWlift n v₀ v₁ hv) ≫ pr₂ = v₁ ≫ ι'n n :=
       hW.lift_snd _ _ _
-    let w' : Y ⟶ pullback fW (ιn n) :=
+    let w' : Y ⟶ Limits.pullback fW (ιn n) :=
       pullback.lift (hW.lift (v₀ ≫ ι'n n) (v₁ ≫ ι'n n) (hWlift n v₀ v₁ hv)) (v₀ ≫ πn n) (by
         simp only [fW]; rw [← Category.assoc, hw₁, Category.assoc, ← hsq, Category.assoc])
     have hw'₁ : w' ≫ pullback.fst _ _ = hW.lift (v₀ ≫ ι'n n) (v₁ ≫ ι'n n) (hWlift n v₀ v₁ hv) :=
@@ -428,7 +429,7 @@ theorem FormalObject.exists_realization_of_realization_baseChange
     have hf₁ : (s₁₂ ≫ pr₂) ≫ π = fW₃ := by simp only [fW₃, fW, Category.assoc, hW.w]
     have hf₂ : (s₂₃ ≫ pr₂) ≫ π = fW₃ := by
       rw [← hW₃w, Category.assoc, ← hf₀, Category.assoc]
-    have hu : ∀ g : W₃ ⟶ T', g ≫ π = fW₃ → ∃ u : pullback fW₃ (ιn n) ⟶ _,
+    have hu : ∀ g : W₃ ⟶ T', g ≫ π = fW₃ → ∃ u : Limits.pullback fW₃ (ιn n) ⟶ _,
         u ≫ ι'n n = pullback.fst fW₃ (ιn n) ≫ g ∧ u ≫ πn n = pullback.snd fW₃ (ιn n) :=
       fun g hg => ⟨(hpb n).lift _ _ (hcomm g hg), (hpb n).lift_fst _ _ _, (hpb n).lift_snd _ _ _⟩
     obtain ⟨u₀, hu₀, hu₀'⟩ := hu _ hf₀
@@ -437,7 +438,7 @@ theorem FormalObject.exists_realization_of_realization_baseChange
     have h₀₁ : u₀ ≫ πn n = u₁ ≫ πn n := by rw [hu₀', hu₁']
     have h₁₂' : u₁ ≫ πn n = u₂ ≫ πn n := by rw [hu₁', hu₂']
     have h₀₂ : u₀ ≫ πn n = u₂ ≫ πn n := by rw [hu₀', hu₂']
-    have hg : ∀ (m : W₃ ⟶ W) (m' : rr ⟶ t) (ua ub : pullback fW₃ (ιn n) ⟶ _)
+    have hg : ∀ (m : W₃ ⟶ W) (m' : rr ⟶ t) (ua ub : Limits.pullback fW₃ (ιn n) ⟶ _)
         (h : ua ≫ πn n = ub ≫ πn n), p.IsHomLift m m' →
         ua ≫ ι'n n = pullback.fst fW₃ (ιn n) ≫ m ≫ pr₁ →
         ub ≫ ι'n n = pullback.fst fW₃ (ιn n) ≫ m ≫ pr₂ →
@@ -486,7 +487,7 @@ theorem FormalObject.exists_realization_of_realization_baseChange
       p.IsHomLift (ιn n) rx ∧ ∀ _ : PUnit.{w' + 1}, b n ≫ rx = R'.r n ≫ ζ₀ := fun n => by
     have := hπnet n
     have := hπnsurj n
-    obtain ⟨P, q₁, q₂, hP⟩ : ∃ (P : BigFppfOver B S hS) (q₁ q₂ : P ⟶ truncationOver B S hS A' c' n),
+    obtain ⟨P, q₁, q₂, hP⟩ : ∃ (P : AlgebraicGeometry.BigFppfOver B S hS) (q₁ q₂ : P ⟶ truncationOver B S hS A' c' n),
         IsPullback q₁ q₂ (πn n) (πn n) := ⟨_, _, _, IsPullback.of_hasPullback _ _⟩
     have : ∀ _ : PUnit.{w' + 1}, p.IsHomLift (πn n) (b n) := fun _ => hb n
     have hrζ : p.IsHomLift (πn n ≫ ιn n) (R'.r n ≫ ζ₀) := by
@@ -527,8 +528,8 @@ theorem FormalObject.exists_realization_of_realization_baseChange
 /-- **Effectivity descends along a finite étale extension of complete local bases**, in terms of
 effectivity: if the base change of `ξ` to `R'` is effective, so is `ξ`. -/
 theorem FormalObject.isEffective_of_isEffective_baseChange
-    (hp : p.IsFiberedInGroupoids)
-    (hst : p.IsStackInGroupoids.{w'} (BigFppfOver.topology B S hS))
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hst : (CategoryTheory.Functor.IsStackInGroupoids.{w'} p (AlgebraicGeometry.BigFppfOver.topology B S hS)))
     (hI : letI : p.IsFibered := hp.isFibered; IsAlgebraicSpaceIsom p)
     (ξ : FormalObject B S hS p) (hA : B.Contains (Spec (.of ξ.base.R)))
     (A' : FormalBase S) [Algebra ξ.base.R A'.R] [IsLocalHom (algebraMap ξ.base.R A'.R)]
@@ -550,3 +551,4 @@ end Descent
 end Deformation.Artin
 
 end
+end Stacks

@@ -53,13 +53,15 @@ why parts (1)(b) and (2)(b) of Stacks 0GR0 go through
 * [Stacks Project, Tag 042I](https://stacks.math.columbia.edu/tag/042I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor.IsFiberedInGroupoids
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {C : Type u₁} [Category.{v₁} C] {S : Type u₂} [Category.{v₂} S] {p : S ⥤ C}
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {S : Type u₂} [CategoryTheory.Category.{v₂} S] {p : S ⥤ C}
 
 /-- **A vertical endomorphism absorbed by a morphism out of its object is the identity.** If
 `p` is fibred in groupoids, `φ : y ⟶ x` is a morphism of `𝒮` and `σ : y ⟶ y` lies over the
@@ -74,10 +76,10 @@ morphism of a category fibred in groupoids is strongly cartesian,
 taken from the `unique_lift` field directly rather than through that route because the route
 needs two `Functor.IsHomLift` instances built by hand from `hσ`, which is more work than the
 fill-in clause itself. -/
-theorem eq_id_of_comp_eq (hp : p.IsFiberedInGroupoids) {x y : S} (φ : y ⟶ x) (σ : y ⟶ y)
+theorem eq_id_of_comp_eq (hp : (IsFiberedInGroupoids p)) {x y : S} (φ : y ⟶ x) (σ : y ⟶ y)
     (hσ : p.map σ = 𝟙 (p.obj y)) (hcomp : σ ≫ φ = φ) : σ = 𝟙 y := by
-  obtain ⟨_, _, huniq⟩ := hp.unique_lift φ φ (𝟙 (p.obj y)) (Category.id_comp _)
-  exact (huniq σ ⟨hσ, hcomp⟩).trans (huniq (𝟙 y) ⟨p.map_id y, Category.id_comp φ⟩).symm
+  obtain ⟨_, _, huniq⟩ := hp.unique_lift φ φ (𝟙 (p.obj y)) (CategoryTheory.Category.id_comp _)
+  exact (huniq σ ⟨hσ, hcomp⟩).trans (huniq (𝟙 y) ⟨p.map_id y, CategoryTheory.Category.id_comp φ⟩).symm
 
 /-- **A terminal object of a category fibred in groupoids forces the vertical endomorphisms to
 be trivial.** If `p` is fibred in groupoids and `𝒮` has a terminal object, then every `σ : y ⟶ y`
@@ -85,20 +87,20 @@ lying over an identity is the identity.
 
 There is only one morphism `y ⟶ x` into a terminal object, so `σ ≫ φ = φ` for the unique
 `φ : y ⟶ x`, and `eq_id_of_comp_eq` applies. -/
-theorem eq_id_of_isTerminal (hp : p.IsFiberedInGroupoids) {x y : S} (hx : Limits.IsTerminal x)
+theorem eq_id_of_isTerminal (hp : (IsFiberedInGroupoids p)) {x y : S} (hx : CategoryTheory.Limits.IsTerminal x)
     (σ : y ⟶ y) (hσ : p.map σ = 𝟙 (p.obj y)) : σ = 𝟙 y :=
   hp.eq_id_of_comp_eq (hx.from y) σ hσ (hx.hom_ext _ _)
 
 /-- **A single nontrivial vertical endomorphism rules out a terminal object.** If `p` is fibred
 in groupoids and some object of `𝒮` carries an endomorphism over an identity which is not the
 identity, then no object of `𝒮` is terminal. -/
-theorem not_isTerminal_of_ne_id (hp : p.IsFiberedInGroupoids) {y : S} (σ : y ⟶ y)
-    (hσ : p.map σ = 𝟙 (p.obj y)) (hne : σ ≠ 𝟙 y) (x : S) : IsEmpty (Limits.IsTerminal x) :=
+theorem not_isTerminal_of_ne_id (hp : (IsFiberedInGroupoids p)) {y : S} (σ : y ⟶ y)
+    (hσ : p.map σ = 𝟙 (p.obj y)) (hne : σ ≠ 𝟙 y) (x : S) : IsEmpty (CategoryTheory.Limits.IsTerminal x) :=
   ⟨fun hx ↦ hne (hp.eq_id_of_isTerminal hx σ hσ)⟩
 
 section Faithful
 
-variable {T : Type u₃} [Category.{v₃} T] (ι : T ⥤ S) [ι.Faithful]
+variable {T : Type u₃} [CategoryTheory.Category.{v₃} T] (ι : T ⥤ S) [ι.Faithful]
 
 /-- **A terminal object of a category mapping faithfully to `𝒮` forces the vertical
 endomorphisms of that category to be trivial.** If `p` is fibred in groupoids, `ι : 𝒯 ⥤ 𝒮` is
@@ -109,8 +111,8 @@ This is the form the statement takes for a *full subcategory* `𝒯 ⊆ 𝒮` �
 lisse-étale and flat-fppf subsites of Stacks 0787: the fill-in clause is used in `𝒮`, where `p`
 is fibred in groupoids, and terminality is used in `𝒯`, where the subsite's would-be terminal
 object would live. -/
-theorem eq_id_of_isTerminal_of_faithful (hp : p.IsFiberedInGroupoids) {x y : T}
-    (hx : Limits.IsTerminal x) (σ : y ⟶ y)
+theorem eq_id_of_isTerminal_of_faithful (hp : (IsFiberedInGroupoids p)) {x y : T}
+    (hx : CategoryTheory.Limits.IsTerminal x) (σ : y ⟶ y)
     (hσ : p.map (ι.map σ) = 𝟙 (p.obj (ι.obj y))) : σ = 𝟙 y := by
   refine ι.map_injective ?_
   rw [ι.map_id]
@@ -121,9 +123,9 @@ theorem eq_id_of_isTerminal_of_faithful (hp : p.IsFiberedInGroupoids) {x y : T}
 contrapositive of `eq_id_of_isTerminal_of_faithful`: for a faithful `ι : 𝒯 ⥤ 𝒮` over a category
 fibred in groupoids `p`, one endomorphism of an object of `𝒯` which lies over an identity and is
 not the identity forbids a terminal object of `𝒯`. -/
-theorem not_isTerminal_of_faithful_of_ne_id (hp : p.IsFiberedInGroupoids) {y : T} (σ : y ⟶ y)
+theorem not_isTerminal_of_faithful_of_ne_id (hp : (IsFiberedInGroupoids p)) {y : T} (σ : y ⟶ y)
     (hσ : p.map (ι.map σ) = 𝟙 (p.obj (ι.obj y))) (hne : σ ≠ 𝟙 y) (x : T) :
-    IsEmpty (Limits.IsTerminal x) :=
+    IsEmpty (CategoryTheory.Limits.IsTerminal x) :=
   ⟨fun hx ↦ hne (hp.eq_id_of_isTerminal_of_faithful ι hx σ hσ)⟩
 
 end Faithful
@@ -131,3 +133,4 @@ end Faithful
 end CategoryTheory.Functor.IsFiberedInGroupoids
 
 end
+end Stacks

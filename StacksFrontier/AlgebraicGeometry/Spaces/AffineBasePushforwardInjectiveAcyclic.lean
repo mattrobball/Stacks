@@ -34,12 +34,13 @@ cohomology of `f_*Z` on `Y` vanishes.
 * [Stacks Project, Lemma 69.4.1 (Tag 03G8)](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 
@@ -48,8 +49,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `Ext`-groups of the abelian sheaves on the small étale site of an algebraic space, at the
 site's own morphism universe, at the spelling that goes through
@@ -100,7 +102,7 @@ theorem isZero_rightDerived_evaluation_modulePushforward_of_injective (f : X ⟶
     (Z : Modules.{u, u} B S hS X.obj X.property) (hZ : Injective Z)
     (V : SmallEtale B S hS Y.obj) (p : ℕ) (hp : 0 < p) :
     have := enoughInjectives_modules B S hS Y.obj Y.property
-    IsZero (((SheafOfModules.evaluation
+    IsZero (((_root_.SheafOfModules.evaluation
       (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)
       (op V)).rightDerived p).obj ((modulePushforward B S hS f).obj Z)) := by
   have := enoughInjectives_modules B S hS Y.obj Y.property
@@ -110,7 +112,7 @@ theorem isZero_rightDerived_evaluation_modulePushforward_of_injective (f : X ⟶
       ((Stacks.Sheaves.RingedToposModules.pushforwardModules
         (smallEtaleRingedToposModulesHom B S hS f)).obj Z)
       (isZero_sheafH'_ringedToposPushforward_of_injective B S hS f Z hZ V (q + 1) hp))
-    (((SheafOfModules.evaluation (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)
+    (((_root_.SheafOfModules.evaluation (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)
       (op V)).rightDerived (q + 1)).mapIso ((modulePushforwardIso B S hS f).app Z).symm)
 
 /-- If `Y` is an affine algebraic space, the direct image along `f : X ⟶ Y` of an injective
@@ -130,3 +132,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

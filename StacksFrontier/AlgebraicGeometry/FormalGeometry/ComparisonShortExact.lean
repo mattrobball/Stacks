@@ -281,7 +281,7 @@ coherent modules on `U = Spec(A) ∖ V(𝔞)` with `A` Noetherian, if the compar
 theorem isIso_comparisonMap_first_of_middle_and_third
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I a : Ideal A)
     (S : ShortComplex (complementZeroLocus A a : Scheme).Modules) (hS : S.ShortExact)
-    [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
     (h₂ : IsIso (comparisonMap A I a S.X₂)) (h₃ : IsIso (comparisonMap A I a S.X₃)) :
     IsIso (comparisonMap A I a S.X₁) := by
   have hBf := injective_limMap_formalSectionsMap A I a S.f hS.mono_f
@@ -312,7 +312,7 @@ for `F'` and `F''` are injective, so is the one for `F`. -/
 theorem injective_comparisonMap_middle_of_shortExact
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I a : Ideal A)
     (S : ShortComplex (complementZeroLocus A a : Scheme).Modules) (hS : S.ShortExact)
-    [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
     (h₁ : Function.Injective (ConcreteCategory.hom (comparisonMap A I a S.X₁)))
     (h₃ : Function.Injective (ConcreteCategory.hom (comparisonMap A I a S.X₃))) :
     Function.Injective (ConcreteCategory.hom (comparisonMap A I a S.X₂)) := by
@@ -332,7 +332,7 @@ theorem injective_comparisonMap_middle_of_shortExact
 theorem mono_comparisonMap_middle_of_shortExact
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I a : Ideal A)
     (S : ShortComplex (complementZeroLocus A a : Scheme).Modules) (hS : S.ShortExact)
-    [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
     (h₁ : Mono (comparisonMap A I a S.X₁)) (h₃ : Mono (comparisonMap A I a S.X₃)) :
     Mono (comparisonMap A I a S.X₂) :=
   ConcreteCategory.mono_of_injective _

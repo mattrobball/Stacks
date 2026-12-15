@@ -52,15 +52,17 @@ sequence of the differential `L^{-1} ⟶ L⁰` short exact (Stacks 03EX), and
 * [Stacks Project, Tag 08SZ](https://stacks.math.columbia.edu/tag/08SZ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat
   CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {𝒜 ℬ : Type*} [Category* 𝒜] [Category* ℬ] [Abelian 𝒜] [Abelian ℬ]
 
@@ -106,8 +108,8 @@ component is the transpose of that of `m`, the transpose of `H(m) : F(H S) ⟶ H
 theorem homEquiv_homologyMapIso_inv_comp_homologyMap {R : ℬ ⥤ 𝒜} [R.PreservesZeroMorphisms]
     (adj : F ⊣ R) {T : ShortComplex ℬ} (hr : T.LeftHomologyData) [hr.IsPreservedBy R]
     (m : S.map F ⟶ T) (m' : S ⟶ T.map R) (hm : m'.τ₂ = adj.homEquiv _ _ m.τ₂) :
-    adj.homEquiv _ _ ((homologyMapIsoOfLeftHomologyData F hl).inv ≫ homologyMap m) =
-      homologyMap m' ≫ (homologyMapIsoOfLeftHomologyData R hr).hom := by
+    adj.homEquiv _ _ ((homologyMapIsoOfLeftHomologyData F hl).inv ≫ CategoryTheory.ShortComplex.homologyMap m) =
+      CategoryTheory.ShortComplex.homologyMap m' ≫ (homologyMapIsoOfLeftHomologyData R hr).hom := by
   have : Mono (R.map T.iCycles) := by
     have := adj.rightAdjoint_preservesLimits
     infer_instance
@@ -117,34 +119,34 @@ theorem homEquiv_homologyMapIso_inv_comp_homologyMap {R : ℬ ⥤ 𝒜} [R.Prese
       Iso.inv_hom_id_assoc]
   have hi : (cyclesMapIsoOfLeftHomologyData F hl).inv ≫ (S.map F).iCycles = F.map S.iCycles := by
     rw [Iso.inv_comp_eq, cyclesMapIsoOfLeftHomologyData_hom_comp_map_iCycles]
-  have key : adj.homEquiv _ _ ((cyclesMapIsoOfLeftHomologyData F hl).inv ≫ cyclesMap m) =
-      cyclesMap m' ≫ (cyclesMapIsoOfLeftHomologyData R hr).hom := by
+  have key : adj.homEquiv _ _ ((cyclesMapIsoOfLeftHomologyData F hl).inv ≫ CategoryTheory.ShortComplex.cyclesMap m) =
+      CategoryTheory.ShortComplex.cyclesMap m' ≫ (cyclesMapIsoOfLeftHomologyData R hr).hom := by
     rw [← cancel_mono (R.map T.iCycles), ← Adjunction.homEquiv_naturality_right, Category.assoc,
-      Category.assoc, cyclesMapIsoOfLeftHomologyData_hom_comp_map_iCycles, cyclesMap_i,
-      cyclesMap_i, ← Category.assoc, hi, Adjunction.homEquiv_naturality_left, hm]
+      Category.assoc, cyclesMapIsoOfLeftHomologyData_hom_comp_map_iCycles, CategoryTheory.ShortComplex.cyclesMap_i,
+      CategoryTheory.ShortComplex.cyclesMap_i, ← Category.assoc, hi, Adjunction.homEquiv_naturality_left, hm]
   rw [← cancel_epi S.homologyπ, ← Adjunction.homEquiv_naturality_left, ← Category.assoc, hπ,
-    Category.assoc, homologyπ_naturality, ← Category.assoc,
-    Adjunction.homEquiv_naturality_right, key, homologyπ_naturality_assoc,
+    Category.assoc, CategoryTheory.ShortComplex.homologyπ_naturality, ← Category.assoc,
+    Adjunction.homEquiv_naturality_right, key, CategoryTheory.ShortComplex.homologyπ_naturality_assoc,
     homologyπ_comp_homologyMapIsoOfLeftHomologyData_hom, Category.assoc]
 
 /-- The comparison of homology with `F` is natural. -/
 theorem homologyMap_map_comp_homologyMapIsoOfLeftHomologyData_hom {S₂ : ShortComplex 𝒜}
     (hl₂ : S₂.LeftHomologyData) [hl₂.IsPreservedBy F] (φ : S ⟶ S₂) :
-    homologyMap (F.mapShortComplex.map φ) ≫ (homologyMapIsoOfLeftHomologyData F hl₂).hom =
-      (homologyMapIsoOfLeftHomologyData F hl).hom ≫ F.map (homologyMap φ) := by
+    CategoryTheory.ShortComplex.homologyMap (F.mapShortComplex.map φ) ≫ (homologyMapIsoOfLeftHomologyData F hl₂).hom =
+      (homologyMapIsoOfLeftHomologyData F hl).hom ≫ F.map (CategoryTheory.ShortComplex.homologyMap φ) := by
   have : Mono (F.map S₂.iCycles) := by
     rw [(Iso.eq_inv_comp _).2 (cyclesMapIsoOfLeftHomologyData_hom_comp_map_iCycles F hl₂)]
     infer_instance
-  rw [← cancel_epi (S.map F).homologyπ, homologyπ_naturality_assoc]
-  change cyclesMap (F.mapShortComplex.map φ) ≫ (S₂.map F).homologyπ ≫ _ = _
+  rw [← cancel_epi (S.map F).homologyπ, CategoryTheory.ShortComplex.homologyπ_naturality_assoc]
+  change CategoryTheory.ShortComplex.cyclesMap (F.mapShortComplex.map φ) ≫ (S₂.map F).homologyπ ≫ _ = _
   rw [homologyπ_comp_homologyMapIsoOfLeftHomologyData_hom,
     homologyπ_comp_homologyMapIsoOfLeftHomologyData_hom_assoc, ← F.map_comp,
-    homologyπ_naturality, F.map_comp, ← Category.assoc, ← Category.assoc]
+    CategoryTheory.ShortComplex.homologyπ_naturality, F.map_comp, ← Category.assoc, ← Category.assoc]
   congr 1
   rw [← cancel_mono (F.map S₂.iCycles), Category.assoc,
     cyclesMapIsoOfLeftHomologyData_hom_comp_map_iCycles]
-  refine (cyclesMap_i (F.mapShortComplex.map φ)).trans ?_
-  rw [Category.assoc, ← F.map_comp, cyclesMap_i, F.map_comp, ← Category.assoc,
+  refine (CategoryTheory.ShortComplex.cyclesMap_i (F.mapShortComplex.map φ)).trans ?_
+  rw [Category.assoc, ← F.map_comp, CategoryTheory.ShortComplex.cyclesMap_i, F.map_comp, ← Category.assoc,
     cyclesMapIsoOfLeftHomologyData_hom_comp_map_iCycles]
   rfl
 
@@ -161,6 +163,7 @@ theorem LeftHomologyData.isPreservedBy_of_shortExact {S : ShortComplex 𝒜} (h 
 end CategoryTheory.ShortComplex
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -315,3 +318,4 @@ theorem isLE_Q_obj_baseChangedCotangentComplex
 end CategoryTheory.Sheaf
 
 end
+end Stacks

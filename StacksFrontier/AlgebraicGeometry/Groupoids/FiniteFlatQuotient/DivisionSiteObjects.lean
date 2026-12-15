@@ -51,15 +51,17 @@ realized as a groupoid in algebraic spaces whenever the original one can.
 * [Stacks Project, Tag 04S4](https://stacks.math.columbia.edu/tag/04S4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Groupoids.GroupoidScheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Groupoids.GroupoidScheme
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {G H : Stacks.Groupoids.GroupoidScheme S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {G H : Stacks.Groupoids.GroupoidScheme S}
   {i : Stacks.Groupoids.GroupoidScheme.Hom H G} {hobj : H.objects = G.objects}
 
 /-- **A division exhibits the divided groupoid as the restriction of the descended one.** The
@@ -75,20 +77,20 @@ theorem Division.isPullback_descend_arrows (D : Division G H i hobj) :
 surjectivity of the quotient morphism through the cartesian square of
 `AlgebraicGeometry.GroupoidScheme.Division.isPullback_descend_arrows`. -/
 theorem Division.surjective_descend_mapArrows (D : Division G H i hobj) :
-    Surjective D.descend.mapArrows.left := by
-  let : MorphismProperty.IsStableUnderComposition (@Surjective.{u}) :=
+    AlgebraicGeometry.Surjective D.descend.mapArrows.left := by
+  let : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.Surjective.{u}) :=
     ⟨fun _ _ hf hg => by
       let := hf
       let := hg
       infer_instance⟩
-  exact Bootstrap04S6.property_arrows_of_fullyFaithful_groupoid (@Surjective) D.descend
+  exact Bootstrap04S6.property_arrows_of_fullyFaithful_groupoid (@AlgebraicGeometry.Surjective) D.descend
     D.descend_fullyFaithful D.surjective_descend_mapObjects
 
 /-- The map on arrows of the descent morphism of a division is flat: it inherits flatness of the
 quotient morphism, which is finite locally free, through the same cartesian square. -/
 theorem Division.flat_descend_mapArrows (D : Division G H i hobj) :
-    Flat D.descend.mapArrows.left :=
-  Bootstrap04S6.property_arrows_of_fullyFaithful_groupoid (@Flat) D.descend D.descend_fullyFaithful
+    AlgebraicGeometry.Flat D.descend.mapArrows.left :=
+  Bootstrap04S6.property_arrows_of_fullyFaithful_groupoid (@AlgebraicGeometry.Flat) D.descend D.descend_fullyFaithful
     D.flat_descend_mapObjects
 
 /-- **A big fppf site containing the object scheme of a groupoid contains the quotient of a
@@ -96,10 +98,10 @@ division of it.** The quotient morphism is finite locally free and surjective, h
 surjective. -/
 theorem Division.contains_quotient (D : Division G H i hobj) (B : BigFppfSite.{u})
     (hU : B.Contains G.objects.left) : B.Contains D.quotient.left := by
-  let : Flat D.projection.left :=
+  let : AlgebraicGeometry.Flat D.projection.left :=
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       D.projection.left).mp D.projection_finiteLocallyFree).2.1
-  let : Surjective D.projection.left := D.projection_surjective
+  let : AlgebraicGeometry.Surjective D.projection.left := D.projection_surjective
   exact B.contains_of_flat_surjective D.projection.left hU
 
 /-- The site contains the object scheme of the descended groupoid, which is the quotient. -/
@@ -120,10 +122,11 @@ theorem Division.contains_descended_arrows (D : Division G H i hobj) (B : BigFpp
 of two copies of its arrow scheme. -/
 theorem Division.contains_descended_composablePairs (D : Division G H i hobj)
     (B : BigFppfSite.{u}) (hR : B.Contains G.arrows.left) :
-    B.Contains (pullback D.descended.source D.descended.target).left :=
+    B.Contains (Limits.pullback D.descended.source D.descended.target).left :=
   B.contains_pullback_left D.descended.source D.descended.target
     (D.contains_descended_arrows B hR) (D.contains_descended_arrows B hR)
 
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

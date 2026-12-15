@@ -48,7 +48,7 @@ the isomorphism whose components are identities.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -63,10 +63,10 @@ variable (X : Scheme.{u})
 /-- `D_QCoh(𝒪_X)` is a monoidal subcategory of `D(𝒪_X)`: it contains `𝒪_X[0]` and is closed
 under the derived tensor product ([Stacks, Tag 08DX] part (1)). -/
 theorem quasiCoherent_isMonoidal :
-    @ObjectProperty.IsMonoidal _ _ (Scheme.Modules.canonicalDerivedMonoidal X)
+    @ObjectProperty.IsMonoidal _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)
       (DerivedCategoryB.derivedCategoryB (A := X.Modules)
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)) :=
-  let := Scheme.Modules.canonicalDerivedMonoidal X
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
   { prop_unit := (DerivedPushforward.derivedStructureSheaf X).property
     prop_tensor := fun K L hK hL => isQuasicoherent_homology_derivedTensor X ⟨K, hK⟩ ⟨L, hL⟩ }
 
@@ -94,10 +94,10 @@ lemma quasiCoherentDerivedTensor_map_app_hom {K K' : quasiCoherentDerivedCategor
 `(D(𝒪_X), canonicalDerivedMonoidal X)` is the lifted derived tensor product, up to the
 isomorphism whose components are identities. -/
 def quasiCoherentCurriedTensorIso :
-    letI := Scheme.Modules.canonicalDerivedMonoidal X
+    letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
     letI := quasiCoherent_isMonoidal X
     curriedTensor (quasiCoherentDerivedCategory X) ≅ quasiCoherentDerivedTensor X :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal X
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
   letI := quasiCoherent_isMonoidal X
   NatIso.ofComponents
     (fun K => NatIso.ofComponents (fun L => Iso.refl _) (fun {L L'} g => by
@@ -114,9 +114,9 @@ def quasiCoherentCurriedTensorIso :
 `Stacks.Duality.DerivedPushforward.derivedStructureSheaf X` as its unit, both on the nose. -/
 @[instance_reducible]
 def quasiCoherentDerivedMonoidal : MonoidalCategory (quasiCoherentDerivedCategory X) :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal X
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
   letI := quasiCoherent_isMonoidal X
-  @MonoidalCategory.reseat _ _ (ObjectProperty.fullMonoidalSubcategory _) _ _
+  @CategoryTheory.MonoidalCategory.reseat _ _ (ObjectProperty.fullMonoidalSubcategory _) _ _
     (quasiCoherentCurriedTensorIso X) (Iso.refl (DerivedPushforward.derivedStructureSheaf X))
 
 /-- The tensor bifunctor of `Stacks.Duality.quasiCoherentDerivedMonoidal X` is

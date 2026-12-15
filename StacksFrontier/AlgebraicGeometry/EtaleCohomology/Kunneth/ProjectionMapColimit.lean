@@ -173,7 +173,7 @@ theorem preservesColimit_singleFunctor_pushforward_homology (h : Y ⟶ X') [Quas
       pushforward Λ h ⋙ DerivedCategory.homologyFunctor _ n) ⋙ F) from
     preservesColimit_of_reflects_of_preserves _ F
   let e : (DerivedCategory.singleFunctor _ 0 ⋙ pushforward Λ h ⋙
-      DerivedCategory.homologyFunctor _ n) ⋙ F ≅ FY ⋙ P.rightDerivedPlus n :=
+      DerivedCategory.homologyFunctor _ n) ⋙ F ≅ FY ⋙ (CategoryTheory.Functor.rightDerivedPlus P n) :=
     Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (Functor.associator _ _ _) ≪≫
       Functor.isoWhiskerLeft _ (Functor.isoWhiskerLeft _
         (StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso F n).symm) ≪≫
@@ -187,20 +187,20 @@ theorem preservesColimit_singleFunctor_pushforward_homology (h : Y ⟶ X') [Quas
       (Functor.associator _ _ _).symm ≪≫
       Functor.isoWhiskerRight (Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle FY 0) _ ≪≫
       Functor.associator _ _ _
-  suffices H' : PreservesColimit K (FY ⋙ P.rightDerivedPlus n) from
+  suffices H' : PreservesColimit K (FY ⋙ (CategoryTheory.Functor.rightDerivedPlus P n)) from
     preservesColimit_of_natIso K e.symm
   rcases lt_or_ge n 0 with hn | hn
   · refine preservesColimit_of_forall_isZero K _ fun X => ?_
     let Z := (DerivedCategory.Plus.singleFunctor _ 0).obj (FY.obj X)
     have : Z.IsGE 0 := inferInstance
-    have := P.isGE_rightDerivedFunctorPlus_obj Z 0
+    have := (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj P Z 0)
     exact DerivedCategory.Plus.isZero_homology_of_isGE' _ 0 n hn
   · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hn
     have : PreservesColimitsOfShape J (P.rightDerived m) :=
       Stacks.EtaleCohomology.preservesColimitsOfShape_rightDerived_etaleAbelianDirectImage_of_qcqs.{
         0}
         h m J
-    have : PreservesColimitsOfShape J (P.rightDerivedPlus (m : ℤ)) :=
+    have : PreservesColimitsOfShape J ((CategoryTheory.Functor.rightDerivedPlus P (m : ℤ))) :=
       preservesColimitsOfShape_of_natIso (Stacks.DerivedIndexing.rightDerivedIso P m)
     infer_instance
 
@@ -316,7 +316,7 @@ theorem preservesColimit_singleFunctor_comp_homology_of_commShift {J A C : Type*
 private theorem preservesColimitsOfSize_pullbackTopos (m : ℕ) {A B : Scheme.{u}} (f : A ⟶ B) :
     PreservesColimitsOfSize.{u + 1, u + 1}
       (ringedToposHom (ULift.{u + 1} (ZMod m)) f).pullbackTopos :=
-  (RingedToposSiteHom.pullbackPushforwardAdjunctionTopos
+  (AlgebraicGeometry.RingedToposSiteHom.pullbackPushforwardAdjunctionTopos
     (ringedToposHom (ULift.{u + 1} (ZMod m)) f)).leftAdjoint_preservesColimits
 
 /-- **The cohomology of the target of the projection map commutes with filtered colimits in the

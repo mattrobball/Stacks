@@ -47,15 +47,17 @@ All names below are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0822](https://stacks.math.columbia.edu/tag/0822)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- Let `ν : Y' ⟶ Y` be a morphism of algebraic spaces, `h : X ⟶ Y'` a factorization of
@@ -144,3 +146,4 @@ end Normalization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

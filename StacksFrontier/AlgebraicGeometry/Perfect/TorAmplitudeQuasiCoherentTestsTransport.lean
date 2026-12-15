@@ -30,7 +30,7 @@ that pullback along an isomorphism of schemes preserves quasi-coherence.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open StrictlyPerfect RingedSpaceModuleAdjunction
+open _root_.Stacks.StrictlyPerfect _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.DerivedPullbackAlongIso
 open Stacks.Cohomology.TransportAlongIso (ringedSpaceIsoOfSchemeIso)

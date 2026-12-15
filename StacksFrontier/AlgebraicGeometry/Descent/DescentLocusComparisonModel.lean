@@ -38,7 +38,7 @@ section HomologyZero
 
 /-- **Degree-zero cohomology of a complex with no term in degree `-1` is the kernel of the
 differential.** -/
-def homologyZeroEquivKer {R : Type u} [CommRing R] (K : CochainComplex (ModuleCat.{u} R) ℤ)
+def _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.homologyZeroEquivKer {R : Type u} [CommRing R] (K : CochainComplex (ModuleCat.{u} R) ℤ)
     (hK : IsZero (K.X (-1))) : K.homology 0 ≃ₗ[R] LinearMap.ker (K.d 0 1).hom :=
   ((K.isoHomologyπ (-1) 0 (by simp) (hK.eq_of_src _ _)).symm ≪≫
     (K.sc 0).moduleCatCyclesIso).toLinearEquiv.trans
@@ -50,7 +50,7 @@ variable {B : Type u} [CommRing B] {X : Scheme.{u}} (f : X ⟶ Spec (.of B))
   {I : Type u} (U : I → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i) (F : X.Modules)
 
 /-- The degree-zero cocycles of the Čech model are those of the alternating Čech complex. -/
-def kerBaseEquivKerAlternating :
+def _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.kerBaseEquivKerAlternating :
     LinearMap.ker ((baseAlternatingCechComplex f U hU F).d 0 1).hom ≃ₗ[B]
       LinearMap.ker ((Stacks.Cech.alternatingCechModuleComplex f U F).d 0 1).hom where
   toFun x := ⟨(baseAlternatingCechComplexXIso f U hU F 0).hom x.val, by
@@ -71,15 +71,15 @@ def kerBaseEquivKerAlternating :
 
 /-- **Degree-zero cohomology of the Čech model is the module of global sections**, for a cover
 of the whole scheme. -/
-def homologyZeroBaseEquivSections :
+def _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.homologyZeroBaseEquivSections :
     letI := Stacks.Cech.sectionsModule f F ⊤
     (baseAlternatingCechComplex f U hU F).homology 0 ≃ₗ[B] Γ(F, ⊤) :=
   letI := Stacks.Cech.sectionsModule f F ⊤
   letI := Stacks.Cech.cochainModule f U F 0
   letI := Stacks.Cech.cochainModule f U F 1
-  (homologyZeroEquivKer _
+  (Stacks.AlgebraicGeometry.DescentLocusComparison.homologyZeroEquivKer _
       (isZero_baseAlternatingCechComplex_X_of_neg f U hU F (-1) (by norm_num))).trans
-    ((kerBaseEquivKerAlternating f U hU F).trans
+    ((Stacks.AlgebraicGeometry.DescentLocusComparison.kerBaseEquivKerAlternating f U hU F).trans
       ((LinearEquiv.ofEq _ _ (by
         rw [Stacks.Cech.alternatingCechModuleComplex_d]
         exact (Stacks.Cech.range_sectionsToAlternatingₗ f U F (fun _ => le_top) hU.le).symm)).trans
@@ -87,13 +87,13 @@ def homologyZeroBaseEquivSections :
         (Stacks.Cech.sectionsToAlternatingₗ_injective f U F (fun _ => le_top) hU.le)).symm))
 
 /-- The Čech model has no cohomology in degree `-1`. -/
-theorem isZero_homology_baseAlternatingCechComplex_neg_one :
+theorem _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.isZero_homology_baseAlternatingCechComplex_neg_one :
     IsZero ((baseAlternatingCechComplex f U hU F).homology (-1)) :=
   ShortComplex.isZero_homology_of_isZero_X₂ _
     (isZero_baseAlternatingCechComplex_X_of_neg f U hU F (-1) (by norm_num))
 
 /-- **Global sections of a trivial module over a base with `Γ(X, 𝒪_X) = B` are `B`.** -/
-def sectionsEquivOfIsoUnit {F : X.Modules} (e : F ≅ SheafOfModules.unit X.ringCatSheaf)
+def _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.sectionsEquivOfIsoUnit {F : X.Modules} (e : F ≅ SheafOfModules.unit X.ringCatSheaf)
     (hΓ : Function.Bijective (Stacks.Cech.baseRingHom f ⊤).hom) :
     letI := Stacks.Cech.sectionsModule f F ⊤
     Γ(F, ⊤) ≃ₗ[B] B :=
@@ -121,7 +121,7 @@ section PullbackMap
 identifications `a` and `b` of two complexes with extensions by zero and a morphism `ψ` of the
 unextended complexes, the component of `a ≫ ψ.extend ≫ b⁻¹` in a degree in the image of the
 embedding is `ψ`'s, read through the components of `a` and `b`. -/
-lemma extendMap_conj_f_comp {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
+lemma _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.extendMap_conj_f_comp {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
     {C : Type*} [Category C] [Preadditive C] [HasZeroObject C] (e : c.Embedding c')
     {K L : HomologicalComplex C c} {B B' : HomologicalComplex C c'} (a : B ≅ K.extend e)
     (ψ : K ⟶ L) (b : B' ≅ L.extend e) {i : ι} {i' : ι'} (h : e.f i = i')
@@ -141,7 +141,7 @@ variable {A : Type u} [CommRing A] {X X' : Scheme.{u}} (a : X' ⟶ X)
 
 /-- **The chain map of Čech models induced by `a`**: pull cochains back along `a`, refining the
 inverse-image cover by `W` through `π`. -/
-def cechModelPullbackMap :
+def _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.cechModelPullbackMap :
     baseAlternatingCechComplex f U hU F ⟶
       baseAlternatingCechComplex f' W hW ((Scheme.Modules.pullback a).obj F) :=
   (baseAlternatingCechComplexIsoExtend f U hU F).hom ≫
@@ -152,12 +152,12 @@ def cechModelPullbackMap :
 
 /-- **In a nonnegative degree the chain map of Čech models is the pullback of alternating
 cochains.** -/
-theorem cechModelPullbackMap_f_comp (m : ℕ) :
-    (cechModelPullbackMap a f f' ha U hU W hW π hWU F).f m ≫
+theorem _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.cechModelPullbackMap_f_comp (m : ℕ) :
+    (Stacks.AlgebraicGeometry.DescentLocusComparison.cechModelPullbackMap a f f' ha U hU W hW π hWU F).f m ≫
         (baseAlternatingCechComplexXIso f' W hW ((Scheme.Modules.pullback a).obj F) m).hom =
       (baseAlternatingCechComplexXIso f U hU F m).hom ≫
         (Stacks.Cech.alternatingCechModuleRefinementPullbackMap a U W π hWU F f f' ha).f m :=
-  extendMap_conj_f_comp ComplexShape.embeddingUpNat (baseAlternatingCechComplexIsoExtend f U hU F)
+  Stacks.AlgebraicGeometry.DescentLocusComparison.extendMap_conj_f_comp ComplexShape.embeddingUpNat (baseAlternatingCechComplexIsoExtend f U hU F)
     (Stacks.Cech.alternatingCechModuleRefinementPullbackMap a U W π hWU F f f' ha)
     (baseAlternatingCechComplexIsoExtend f' W hW ((Scheme.Modules.pullback a).obj F))
     (ComplexShape.embeddingUpNat_f m) _
@@ -165,12 +165,12 @@ theorem cechModelPullbackMap_f_comp (m : ℕ) :
     (baseAlternatingCechComplexIsoExtend_hom_f_comp_extendXIso f' W hW _ m)
 
 /-- The elementwise form of `cechModelPullbackMap_f_comp`. -/
-theorem cechModelPullbackMap_f_apply (m : ℕ) (x : (baseAlternatingCechComplex f U hU F).X m) :
+theorem _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.cechModelPullbackMap_f_apply (m : ℕ) (x : (baseAlternatingCechComplex f U hU F).X m) :
     (baseAlternatingCechComplexXIso f' W hW ((Scheme.Modules.pullback a).obj F) m).hom
-        ((cechModelPullbackMap a f f' ha U hU W hW π hWU F).f m x) =
+        ((Stacks.AlgebraicGeometry.DescentLocusComparison.cechModelPullbackMap a f f' ha U hU W hW π hWU F).f m x) =
       Stacks.Cech.alternatingCochainRefinementPullbackₗ a U W π hWU F f f' ha m
         ((baseAlternatingCechComplexXIso f U hU F m).hom x) :=
-  congr($(cechModelPullbackMap_f_comp a f f' ha U hU W hW π hWU F m) x)
+  congr($(Stacks.AlgebraicGeometry.DescentLocusComparison.cechModelPullbackMap_f_comp a f f' ha U hU W hW π hWU F m) x)
 
 end PullbackMap
 
@@ -193,7 +193,7 @@ omit [IsSeparated f] [IsSeparated f'] [Finite I] [Finite I'] in
 include hcomm in
 /-- **Pulling alternating cochains back along `a` and base changing them commute**, up to the
 identification `a₀^* q^* F ≅ q'^* a^* F` of `Stacks.Cech.pullbackSquareIso`. -/
-theorem alternatingCochainBaseChange_pullback (m : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.alternatingCochainBaseChange_pullback (m : ℕ)
     (s : Stacks.Cech.alternatingCechModuleObj f U F m) :
     Stacks.Cech.alternatingCechModuleObjMap f'₀ (fun k => q' ⁻¹ᵁ W k)
         (Stacks.Cech.pullbackSquareIso a q q' a₀ hcomm F).hom m
@@ -210,8 +210,8 @@ theorem alternatingCochainBaseChange_pullback (m : ℕ)
         (Stacks.Cech.alternatingCochainRefinementPullbackₗ a U W π hWU F f f' ha m s) := by
   refine Subtype.ext (funext fun k => ?_)
   exact Stacks.Cech.pullbackSquareIso_pullbackSections a q q' a₀ hcomm F
-    (V := CechCochains.inter U (π ∘ k)) (V₀ := CechCochains.inter (fun i => q ⁻¹ᵁ U i) (π ∘ k))
-    (V' := CechCochains.inter W k) (T := CechCochains.inter (fun k => q' ⁻¹ᵁ W k) k)
+    (V := Stacks.CechCochains.inter U (π ∘ k)) (V₀ := Stacks.CechCochains.inter (fun i => q ⁻¹ᵁ U i) (π ∘ k))
+    (V' := Stacks.CechCochains.inter W k) (T := Stacks.CechCochains.inter (fun k => q' ⁻¹ᵁ W k) k)
     _ _ _ _ (s.val (π ∘ k))
 
 variable [F.IsQuasicoherent] [((Scheme.Modules.pullback a).obj F).IsQuasicoherent]
@@ -220,11 +220,11 @@ include hcomm in
 /-- **The chain map of Čech models, read on the fibre**: through the base-change identifications
 of `fibreTransport`, its extension of scalars is the pullback of alternating cochains along the
 fibre `a₀ : X'₀ ⟶ X₀`, followed by `a₀^* q^* F ≅ q'^* a^* F`. -/
-theorem fibreTransport_cechModelPullbackMap (m : ℕ)
-    (x : (StacksDraft.Perfect.extendScalarsCx χ (baseAlternatingCechComplex f U hU F)).X (m : ℤ)) :
+theorem _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.fibreTransport_cechModelPullbackMap (m : ℕ)
+    (x : (Stacks.StacksDraft.Perfect.extendScalarsCx χ (baseAlternatingCechComplex f U hU F)).X (m : ℤ)) :
     (fibreTransport χ hsq' ((Scheme.Modules.pullback a).obj F) W hW hWaff m).hom
         (((ModuleCat.extendScalars.{u, u, u} χ).map
-          ((cechModelPullbackMap a f f' ha U hU W hW π hWU F).f (m : ℤ))) x) =
+          ((Stacks.AlgebraicGeometry.DescentLocusComparison.cechModelPullbackMap a f f' ha U hU W hW π hWU F).f (m : ℤ))) x) =
       Stacks.Cech.alternatingCechModuleObjMap f'₀ (fun k => q' ⁻¹ᵁ W k)
           (Stacks.Cech.pullbackSquareIso a q q' a₀ hcomm F).hom m
         (Stacks.Cech.alternatingCochainRefinementPullbackₗ a₀ (fun i => q ⁻¹ᵁ U i)
@@ -233,7 +233,7 @@ theorem fibreTransport_cechModelPullbackMap (m : ℕ)
           ((Scheme.Modules.pullback q).obj F) f₀ f'₀ ha₀ m
           ((fibreTransport χ hsq F U hU hUaff m).hom x)) := by
   have key : (ModuleCat.extendScalars.{u, u, u} χ).map
-        ((cechModelPullbackMap a f f' ha U hU W hW π hWU F).f (m : ℤ)) ≫
+        ((Stacks.AlgebraicGeometry.DescentLocusComparison.cechModelPullbackMap a f f' ha U hU W hW π hWU F).f (m : ℤ)) ≫
         (fibreTransport χ hsq' ((Scheme.Modules.pullback a).obj F) W hW hWaff m).hom =
       (fibreTransport χ hsq F U hU hUaff m).hom ≫
         (Stacks.Cech.alternatingCechModuleRefinementPullbackMap a₀ (fun i => q ⁻¹ᵁ U i)
@@ -243,26 +243,26 @@ theorem fibreTransport_cechModelPullbackMap (m : ℕ)
         Stacks.Cech.alternatingCechModuleObjMap f'₀ (fun k => q' ⁻¹ᵁ W k)
           (Stacks.Cech.pullbackSquareIso a q q' a₀ hcomm F).hom m := by
     apply ModuleCat.hom_ext
-    apply StacksDraft.Perfect.extendScalars_ext χ
+    apply Stacks.StacksDraft.Perfect.extendScalars_ext χ
     intro c
     have h1 := fibreTransport_one_tmul χ hsq' ((Scheme.Modules.pullback a).obj F) W hW hWaff m
-      ((cechModelPullbackMap a f f' ha U hU W hW π hWU F).f (m : ℤ) c)
+      ((Stacks.AlgebraicGeometry.DescentLocusComparison.cechModelPullbackMap a f f' ha U hU W hW π hWU F).f (m : ℤ) c)
     have h2 := fibreTransport_one_tmul χ hsq F U hU hUaff m c
-    have h3 := cechModelPullbackMap_f_apply a f f' ha U hU W hW π hWU F m c
-    have h4 := alternatingCochainBaseChange_pullback χ a ha hsq hsq' a₀ ha₀ hcomm U W π hWU F m
+    have h3 := Stacks.AlgebraicGeometry.DescentLocusComparison.cechModelPullbackMap_f_apply a f f' ha U hU W hW π hWU F m c
+    have h4 := Stacks.AlgebraicGeometry.DescentLocusComparison.alternatingCochainBaseChange_pullback χ a ha hsq hsq' a₀ ha₀ hcomm U W π hWU F m
       ((baseAlternatingCechComplexXIso f U hU F m).hom c)
     simp only [ConcreteCategory.comp_apply]
-    rw [StacksDraft.Perfect.map_etm, StacksDraft.Perfect.etm_eq_tmul,
-      StacksDraft.Perfect.etm_eq_tmul]
+    rw [Stacks.StacksDraft.Perfect.map_etm, Stacks.StacksDraft.Perfect.etm_eq_tmul,
+      Stacks.StacksDraft.Perfect.etm_eq_tmul]
     refine h1.trans ?_
     rw [h3, ← h4]
     exact congrArg _ (congrArg _ h2.symm)
   exact congr($key x)
 
 /-- Every Čech `0`-cochain is alternating. -/
-theorem isAlternating_zero {Y : TopCat.{u}} {J : Type u} (V : J → Opens Y)
-    (G : TopCat.Presheaf AddCommGrpCat.{u} Y) (s : CechCochains.Cochain V G 0) :
-    CechCochains.IsAlternating V G s :=
+theorem _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.isAlternating_zero {Y : TopCat.{u}} {J : Type u} (V : J → Opens Y)
+    (G : TopCat.Presheaf AddCommGrpCat.{u} Y) (s : Stacks.CechCochains.Cochain V G 0) :
+    Stacks.CechCochains.IsAlternating V G s :=
   ⟨fun i hi => absurd (fun a b _ => Fin.ext (by have := a.isLt; have := b.isLt; omega)) hi,
     fun _ a b hab => absurd (Fin.ext (by have := a.isLt; have := b.isLt; omega)) hab⟩
 
@@ -271,27 +271,27 @@ include hsq hsq' hUaff hWaff ha₀ hcomm in
 `H¹(X₀, q^* F) → H¹(X₀, a₀_* a₀^* q^* F)` induced by the unit is injective (for instance if the
 pullback map `H¹(X₀, q^* F) → H¹(X'₀, a₀^* q^* F)` of [Stacks, Tag 01FA] is), then the extension
 of scalars of the chain map of Čech models to the fibre is injective on `H¹`. -/
-theorem mono_homologyMap_one_cechModelPullbackMap
+theorem _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.mono_homologyMap_one_cechModelPullbackMap
     (hinj : Function.Injective ((((sheafSections (Opens.grothendieckTopology X₀)
       AddCommGrpCat.{u}).obj (op ⊤)).rightDerived 1).map
         (Stacks.Cech.unitAb a₀ ((Scheme.Modules.pullback q).obj F)))) :
     Mono (HomologicalComplex.homologyMap
       (((ModuleCat.extendScalars.{u, u, u} χ).mapHomologicalComplex (ComplexShape.up ℤ)).map
-        (cechModelPullbackMap a f f' ha U hU W hW π hWU F)) 1) := by
+        (Stacks.AlgebraicGeometry.DescentLocusComparison.cechModelPullbackMap a f f' ha U hU W hW π hWU F)) 1) := by
   set F₀ := (Scheme.Modules.pullback q).obj F
   set e := Stacks.Cech.pullbackSquareIso a q q' a₀ hcomm F
   set U₀ : I → X₀.Opens := fun i => q ⁻¹ᵁ U i
   set W₀ : I' → X'₀.Opens := fun k => q' ⁻¹ᵁ W k
   have hW₀U₀ := Stacks.Cech.preimage_le_preimage_of_comm a q q' a₀ hcomm U W π hWU
-  rw [HomologicalComplex.mono_homologyMap_iff_elementwise _ 0 1 2 (by simp) (by simp)]
+  rw [Stacks.HomologicalComplex.mono_homologyMap_iff_elementwise _ 0 1 2 (by simp) (by simp)]
   intro x hx y hy
   set T := fibreTransport χ hsq F U hU hUaff
   set T' := fibreTransport χ hsq' ((Scheme.Modules.pullback a).obj F) W hW hWaff
   -- the cocycle `Z` on the fibre
   set Z := (T 1).hom x
-  have hZ : CechCochains.cechD U₀ F₀.presheaf 1 Z.val = 0 := by
+  have hZ : Stacks.CechCochains.cechD U₀ F₀.presheaf 1 Z.val = 0 := by
     have h := fibreTransport_d_apply χ hsq F U hU hUaff 1 x
-    have hx' : (StacksDraft.Perfect.extendScalarsCx χ (baseAlternatingCechComplex f U hU F)).d
+    have hx' : (Stacks.StacksDraft.Perfect.extendScalarsCx χ (baseAlternatingCechComplex f U hU F)).d
         ((1 : ℕ) : ℤ) ((1 + 1 : ℕ) : ℤ) x = 0 := hx
     rw [hx', map_zero] at h
     exact congrArg Subtype.val h.symm
@@ -301,17 +301,17 @@ theorem mono_homologyMap_one_cechModelPullbackMap
       (Stacks.Cech.alternatingCochainRefinementPullbackₗ a₀ U₀ W₀ π hW₀U₀ F₀ f₀ f'₀ ha₀ 1 Z) =
       (Stacks.Cech.alternatingCechModuleComplex f'₀ W₀
         ((Scheme.Modules.pullback q').obj ((Scheme.Modules.pullback a).obj F))).d 0 (0 + 1) Y := by
-    rw [← fibreTransport_cechModelPullbackMap χ a ha hsq hsq' a₀ ha₀ hcomm U hU hUaff W hW
+    rw [← Stacks.AlgebraicGeometry.DescentLocusComparison.fibreTransport_cechModelPullbackMap χ a ha hsq hsq' a₀ ha₀ hcomm U hU hUaff W hW
       hWaff π hWU F 1 x]
     have h := fibreTransport_d_apply χ hsq' ((Scheme.Modules.pullback a).obj F) W hW hWaff 0 y
     refine Eq.trans ?_ h
     exact congrArg (T' 1).hom hy
   set t := (Stacks.Cech.alternatingCechModuleObjMap f'₀ W₀ e.inv 0 Y).val
-  have ht : CechCochains.cechD W₀ ((Scheme.Modules.pullback a₀).obj F₀).presheaf 0 t =
+  have ht : Stacks.CechCochains.cechD W₀ ((Scheme.Modules.pullback a₀).obj F₀).presheaf 0 t =
       Stacks.Cech.cochainPullback a₀ U₀ W₀ π hW₀U₀ F₀ 1 Z.val := by
     have hc := congr($((Stacks.Cech.alternatingCechModuleComplexMap f'₀ W₀ e.inv).comm 0 1) Y)
     simp only at hc
-    have h1 : CechCochains.cechD W₀ ((Scheme.Modules.pullback a₀).obj F₀).presheaf 0 t =
+    have h1 : Stacks.CechCochains.cechD W₀ ((Scheme.Modules.pullback a₀).obj F₀).presheaf 0 t =
         ((Stacks.Cech.alternatingCechModuleComplexMap f'₀ W₀ e.inv).f 1
           ((Stacks.Cech.alternatingCechModuleComplex f'₀ W₀
             ((Scheme.Modules.pullback q').obj
@@ -322,7 +322,7 @@ theorem mono_homologyMap_one_cechModelPullbackMap
     exact Stacks.Cech.iso_inv_app_hom_app e _ _
   obtain ⟨t', ht'⟩ := Stacks.Cech.exists_cechD_eq_of_cechD_eq_cochainPullback a₀ U₀ W₀ π hW₀U₀
     F₀ (top_eq_iSup_preimage q U hU) (top_eq_iSup_preimage q' W hW) hinj Z.val hZ t ht
-  refine ⟨(T 0).inv ⟨t', isAlternating_zero U₀ F₀.presheaf t'⟩, ?_⟩
+  refine ⟨(T 0).inv ⟨t', Stacks.AlgebraicGeometry.DescentLocusComparison.isAlternating_zero U₀ F₀.presheaf t'⟩, ?_⟩
   apply (ModuleCat.mono_iff_injective (T 1).hom).1 inferInstance
   refine (fibreTransport_d_apply χ hsq F U hU hUaff 0 _).trans ?_
   exact (congrArg _ (Iso.inv_hom_id_apply (T 0) _)).trans (Subtype.ext ht')

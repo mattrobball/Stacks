@@ -47,7 +47,9 @@ maximal ideal is needed. That last step rests on two elementary observations:
 * [Stacks Project, Tag 00EK](https://stacks.math.columbia.edu/tag/00EK)
 -/
 
+namespace Stacks
 namespace IsLocalizedModule.Away
+open scoped _root_.IsLocalizedModule _root_.IsLocalizedModule.Away
 
 section Uniform
 
@@ -274,6 +276,7 @@ satisfy the hypotheses, and there `M → ∏ i, M_{f i}` is far from surjective.
 -/
 
 namespace IsLocalizedModule.Away
+open scoped _root_.IsLocalizedModule _root_.IsLocalizedModule.Away
 
 variable {R : Type*} [CommSemiring R] {M : Type*} [AddCommGroup M] [Module R M]
   {ι : Type*} {f : ι → R}
@@ -335,3 +338,4 @@ public theorem injective_pi_and_exact_of_span_range_eq_top
       rw [sub_eq_zero, ← LinearMap.comp_apply, ← LinearMap.comp_apply, hlr]
 
 end IsLocalizedModule.Away
+end Stacks

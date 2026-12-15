@@ -81,9 +81,10 @@ unit visibly the same two terms.
   [Tag 05S9](https://stacks.math.columbia.edu/tag/05S9) for being defined at an object.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w w' w'' u
 
@@ -92,6 +93,7 @@ which is not an instance; it is activated here explicitly. -/
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{0} A] [Abelian A] (K : CochainComplex A ℤ)
 
@@ -108,14 +110,14 @@ of the category of quasi-isomorphisms out of the object. -/
 theorem isRightDerivable_homToDerivedCategory_of_exists_isKInjective
     (hres : ∀ X : CochainComplex A ℤ, ∃ (I : CochainComplex A ℤ) (f : X ⟶ I),
       I.IsKInjective ∧ QuasiIso f) :
-    (homToDerivedCategory A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) := by
+    (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) := by
   intro X
   obtain ⟨L, rfl⟩ := _root_.HomotopyCategory.quotient_obj_surjective X
   obtain ⟨I, f, hI, hf⟩ := hres L
   let _ := hI
   let _ := hf
-  exact (Functor.exists_isRightDerivedValueAt_and_isIso_of_isKInjective
+  exact (CategoryTheory.Functor.exists_isRightDerivedValueAt_and_isIso_of_isKInjective
     (homToDerivedCategory A K) I).2 _
     (Or.inl ⟨(_root_.HomotopyCategory.quotient A (ComplexShape.up ℤ)).map f, by
       rw [HomotopyCategory.quotient_map_mem_quasiIso_iff]; exact hf⟩)
@@ -125,8 +127,8 @@ complex in such a category has a K-injective resolution, by
 `Stacks.Injectives.exists_kInjective_resolution_of_grothendieck`. -/
 theorem isRightDerivable_homToDerivedCategory_of_isGrothendieckAbelian
     [IsGrothendieckAbelian.{w'', 0, u} A] :
-    (homToDerivedCategory A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) :=
+    (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :=
   isRightDerivable_homToDerivedCategory_of_exists_isKInjective A K
     Stacks.Injectives.exists_kInjective_resolution_of_grothendieck
 
@@ -142,14 +144,15 @@ theorem isRightDerivable_homToDerivedCategoryForget_of_exists_isKInjective
     [CategoryWithHomology A]
     (hres : ∀ X : CochainComplex A ℤ, ∃ (I : CochainComplex A ℤ) (f : X ⟶ I),
       I.IsKInjective ∧ QuasiIso f) :
-    (homToDerivedCategoryForget A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) :=
+    (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategoryForget A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :=
   isRightDerivable_homToDerivedCategoryForget_quasiIso A K
     (isRightDerivable_homToDerivedCategory_of_exists_isKInjective A K hres)
 
 end CochainComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{0} A] [Abelian A] [HasDerivedCategory.{w'} A]
   (K : CochainComplex A ℤ)
@@ -235,3 +238,4 @@ theorem derivedHomFunctor_comp_derivedForget_isRightDerivedFunctor_of_exists_isK
 end CochainComplex
 
 end
+end Stacks

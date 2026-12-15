@@ -49,16 +49,18 @@ reverse order in which Stacks 050L lists them.
 * [Stacks Project, Tag 050L](https://stacks.math.columbia.edu/tag/050L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u})) {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 050L, part (8).** If `f : 𝒳 ⟶ 𝒴` is quasi-separated and `𝒴` is quasi-separated, then
 `𝒳` is quasi-separated.
@@ -73,14 +75,15 @@ Stacks 04X5 assigns to `f`, which is quasi-separated by
 theorem isAbsolutelyQuasiSeparated_of_isQuasiSeparated (f : 𝒳 ⟶ 𝒴)
     (hY : IsAbsolutelyQuasiSeparated B S hS hZ 𝒴) (hf : IsQuasiSeparated B S hS f) :
     IsAbsolutelyQuasiSeparated B S hS hZ 𝒳 :=
-  isQuasiSeparatedOver_of_isQuasiSeparated B (⊤_ Scheme.{u}) hZ
+  isQuasiSeparatedOver_of_isQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
     (Bicategory.InducedBicategory.mkHom
-      (Stack.algebraicStackConstructionHomEquiv B S (⊤_ Scheme.{u}) hS hZ
+      (Stack.algebraicStackConstructionHomEquiv B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) 𝒳 𝒴 f).val)
     hY
-    (isQuasiSeparated_changeBase B S (⊤_ Scheme.{u}) hS hZ
+    (isQuasiSeparated_changeBase B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
       (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) f hf)
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

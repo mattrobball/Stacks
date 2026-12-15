@@ -99,7 +99,7 @@ abbrev affineOpenCohomology {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (F : 
     (d : ℕ) : ModuleCat Γ(Y, V) :=
   (ModuleCat.restrictScalars (Scheme.Opens.topIso V).inv.hom).obj
     ((ModuleCat.restrictScalars (f ∣_ V).appTop.hom).obj
-      (((moduleGlobalSections (f ⁻¹ᵁ V : Scheme)).rightDerivedPlus (d : ℤ)).obj
+      (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections (f ⁻¹ᵁ V : Scheme)) (d : ℤ))).obj
         ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)))
 
 /-- **[Stacks, Tag 01XK] over an affine open of the target, on sections.** For a quasi-compact
@@ -115,11 +115,11 @@ def affineOpenCohomologyIsoSections {X Y : Scheme.{u}} (f : X ⟶ Y)
     (F : X.Modules) [F.IsQuasicoherent] (d : ℕ) :
     affineOpenCohomology f V F d ≅
       ModuleCat.of Γ(Y, V)
-        Γ(((Scheme.Modules.pushforward f).rightDerivedPlus (d : ℤ)).obj F, V) :=
+        Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (d : ℤ))).obj F, V) :=
   (ModuleCat.restrictScalars (Scheme.Opens.topIso V).inv.hom).mapIso
       ((cohomologyIsoGlobalSectionsRightDerivedPushforward (f ∣_ V) (d : ℤ)).app
           ⟨(Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F, inferInstance⟩ ≪≫
-        (moduleGlobalSections (V : Scheme)).mapIso
+        (Cohomology.AffineBase.moduleGlobalSections (V : Scheme)).mapIso
           (rightDerivedPlusRestrictObjIso f V d F)) ≪≫
     openSectionsModuleIso _ V
 
@@ -140,7 +140,7 @@ def targetSectionsIsoCohomology
     (W : Y''.Opens) [IsAffine (W : Scheme)] :
     affineOpenCohomology f'' W ((Scheme.Modules.pullback h').obj F') S.d ≅
       ModuleCat.of Γ(Y'', W)
-        Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+        Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
           ((Scheme.Modules.pullback h').obj F'), W) :=
   have := hqc
   have := hqs
@@ -162,17 +162,17 @@ def sourceSectionsIsoTensor
     {W : Y''.Opens} (hW : IsAffineOpen W) (hWV : W ≤ h ⁻¹ᵁ V) :
     ModuleCat.of Γ(Y'', W)
         Γ((Scheme.Modules.pullback h).obj
-          (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F'), W) ≅
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F'), W) ≅
       (ModuleCat.extendScalars (h.appLE V W hWV).hom).obj
         (affineOpenCohomology S.f' V F' S.d) :=
   have := S.quasiCompact_f'
   have := S.quasiSeparated_f'
   have : IsAffine (V : Scheme) := hV
-  have : (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F').IsQuasicoherent :=
+  have : (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F').IsQuasicoherent :=
     AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_rightDerivedPlus S.f' F'
       inferInstance (S.d : ℤ)
   (affinePullbackSectionsBaseChangeIso h
-      (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F') hV hW hWV).symm ≪≫
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F') hV hW hWV).symm ≪≫
     (ModuleCat.extendScalars (h.appLE V W hWV).hom).mapIso
       (affineOpenCohomologyIsoSections S.f' V F' S.d).symm
 

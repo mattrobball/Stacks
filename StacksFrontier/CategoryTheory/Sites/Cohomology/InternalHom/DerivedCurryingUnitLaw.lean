@@ -74,11 +74,13 @@ and `Category.assoc` is then found neither by `rw` nor by `simp only`.
 * [Stacks Project, Tag 0FNG](https://stacks.math.columbia.edu/tag/0FNG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -172,3 +174,4 @@ theorem derivedStructureSheafHomIso_inv_comp_derivedCurryIso
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -56,15 +56,17 @@ arbitrary chart.
 * [Stacks Project, Tag 0EE1](https://stacks.math.columbia.edu/tag/0EE1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.IsLocalRing Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The colength of the extended maximal ideal is the same on the chart and at the geometric
 point.**  In a commuting square of étale scheme charts over `f : X ⟶ Y` carrying a lift of a
@@ -236,3 +238,4 @@ end FlatPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

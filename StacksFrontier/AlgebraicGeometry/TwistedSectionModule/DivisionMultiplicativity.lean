@@ -308,7 +308,7 @@ end Monoidal
 
 section Scheme
 
-open AlgebraicGeometry Opposite
+open _root_.AlgebraicGeometry Opposite
 open Stacks.SheafInternalHom.SliceRestriction (schemeOpenRestriction schemeOverFunctorMonoidal
   schemeOpenUnitHomAddEquiv)
 open Stacks.SheafOfModules.SliceRestriction (sliceRingPresheaf isSheaf_sliceRingPresheaf)

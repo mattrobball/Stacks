@@ -44,8 +44,9 @@ global generation.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace TopologicalSpace.IrreducibleCloseds
-open scoped AlgebraicGeometry
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite _root_.TopologicalSpace _root_.TopologicalSpace.IrreducibleCloseds
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -108,14 +109,14 @@ private def subtypeInterHomeomorph {Y : Type u} [TopologicalSpace Y]
 zero, then every point `x` of the support has an open neighbourhood meeting the support in `x`
 alone. -/
 theorem exists_open_neighborhood_meets_support_singleton
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ 0)
     (x : ↥(SheafOfModules.supp F)) :
     ∃ U : X.Opens, (x.val : X) ∈ U ∧
       ∀ y : X, y ∈ U → y ∈ SheafOfModules.supp F → y = x.val := by
   classical
   let S := SheafOfModules.supp F
-  let : F.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  let : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have hSclosed : IsClosed S := SheafOfModules.isClosed_supp F
   obtain ⟨U, hUaff, hxU, -⟩ :=
     exists_isAffineOpen_mem_and_subset (X := X) (x := x.val) (U := ⊤) (by simp)
@@ -193,7 +194,7 @@ public lemma sectionOfGlobalValue_eval_top
   simp
 
 private lemma exists_global_section_with_stalk_value
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ 0)
     (x : X) (a : F.presheaf.stalk x) :
     ∃ s : F.sections,
@@ -203,7 +204,7 @@ private lemma exists_global_section_with_stalk_value
   · obtain ⟨N, hxN, hN⟩ := exists_open_neighborhood_meets_support_singleton F hF ⟨x, hx⟩
     obtain ⟨W, hWN, hxW, sW, hsW⟩ := F.presheaf.exists_le_germ_eq a hxN
     let S := SheafOfModules.supp F
-    let : F.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+    let : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
     have hSclosed : IsClosed S := SheafOfModules.isClosed_supp F
     have hpointClosedS : IsClosed ({⟨x, hx⟩} : Set S) :=
       Stacks.Topology.Dimension.isClosed_singleton_of_topologicalKrullDim_le_zero hF ⟨x, hx⟩
@@ -268,7 +269,7 @@ clause's and the clause follows by instantiation. -/
 is weaker than the clause's `X proper over a field k` (properness gives IsLocallyNoetherian via
 LocallyOfFiniteType.isLocallyNoetherian), so the clause follows by instantiation"]
 public theorem nonempty_generatingSections_of_support_dim_le_zero
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ 0) :
     Nonempty F.GeneratingSections := by
   classical
@@ -301,3 +302,4 @@ public theorem nonempty_generatingSections_of_support_dim_le_zero
   rwa [hi] at hmem
 
 end AlgebraicGeometry
+end Stacks

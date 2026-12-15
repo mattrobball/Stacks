@@ -90,7 +90,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Cohomology.FormalFunctions
 
@@ -105,7 +105,7 @@ an epimorphism whenever the map of modules it is built from is one. -/
 public instance epi_idealPowerQuotientDrop {X : Scheme.{u}} (J : X.IdealSheafData) {m n : ℕ}
     (h : n ≤ m) (M : X.Modules) :
     Epi (idealPowerQuotientDrop J h M) :=
-  epi_idealPowerQuotientMap J J m n (Scheme.IdealSheafData.pow_le_pow_of_le J h) (𝟙 M)
+  epi_idealPowerQuotientMap J J m n (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le J h) (𝟙 M)
 
 /-- **The transition kernel of the tower of adic quotients**, `Ker(ℱ / 𝓘 ᵐ ℱ ⟶ ℱ / 𝓘 ⁿ ℱ)`.
 For `m = n + 1` this is the subquotient `𝓘 ⁿ ℱ / 𝓘 ⁿ⁺¹ ℱ`, the sheaf whose cohomology the
@@ -125,7 +125,7 @@ epimorphism and the first is its kernel. -/
 public lemma adicQuotientTransitionShortComplex_shortExact {X : Scheme.{u}}
     (J : X.IdealSheafData) {m n : ℕ} (h : n ≤ m) (M : X.Modules) :
     (adicQuotientTransitionShortComplex J h M).ShortExact :=
-  ShortComplex.shortExact_mk_kernel_ι _
+  CategoryTheory.ShortComplex.shortExact_mk_kernel_ι _
 
 /-- Lowering the exponent twice is lowering it once: both composites are determined by their
 compatibility with the quotient projection, which is an epimorphism. -/
@@ -172,7 +172,7 @@ private lemma isReesFinite_cohomologyIdealPowerSystem_of_isCoherent (A' : Type u
     (hX' : IsProper X'.hom) (F' : X'.left.Modules)
     (hF' : Stacks.SheafOfModules.IsCoherent F') (p' : ℕ) :
     IsCohomologyReesFinite I' X' F' p' :=
-  have : _root_.SheafOfModules.IsCoherent F' := ⟨hF'.isFiniteType, hF'.kernel_isFiniteType⟩
+  have : Root.SheafOfModules.IsCoherent F' := ⟨hF'.isFiniteType, hF'.kernel_isFiniteType⟩
   isCohomologyReesFinite I' X' F' p' hX'
 
 /-! ### The dévissage along the tower -/
@@ -240,7 +240,7 @@ finiteness of `H ᵖ(X, 𝒢)` over `A` is [Stacks, Tag 02O6]
 `subsingleton_cohomologyOverBase_of_subsingleton_tower`. -/
 public theorem subsingleton_cohomologyOverBase_of_isCoherent
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [IsProper f] (G : X.Modules) (hG : G.IsCoherent) (p : ℕ)
+    (f : X ⟶ Spec (.of A)) [IsProper f] (G : X.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (p : ℕ)
     (htower : ∀ n : ℕ,
       Subsingleton (adicCohomologyTower A f (IsLocalRing.maximalIdeal A) G p n)) :
     Subsingleton (cohomologyOverBase A f p G) := by
@@ -263,7 +263,7 @@ This is clause (3) of [Stacks, Tag 02OB] read in degree zero at the exponents `n
 the image of `H ⁰(X, 𝒢)`, and the hypothesis makes the former everything. -/
 public theorem surjective_adicCohomologyProj_one_of_isCoherent
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [IsProper f] (G : X.Modules) (hG : G.IsCoherent)
+    (f : X ⟶ Spec (.of A)) [IsProper f] (G : X.Modules) (hG : (Root.SheafOfModules.IsCoherent G))
     (hdrop : ∀ (m : ℕ) (h : 1 ≤ m), Function.Surjective
       (((moduleGlobalSections X).rightDerived 0).map
         (idealPowerQuotientDrop (baseIdealSheaf A (IsLocalRing.maximalIdeal A) f) h G)).hom) :
@@ -340,13 +340,13 @@ public theorem exists_subsingleton_cohomologyOverBase_adicQuotientTransitionKern
     (f : X ⟶ Spec (.of A)) [IsProper f] (L : X.Modules) [IsInvertibleModule X L]
     (hL : IsAmple (baseIdealSheaf A I f).subscheme
       (Stacks.AmpleLocallyClosed.pullbackModule (baseIdealSheaf A I f).subschemeι L))
-    (F : X.Modules) (hF : F.IsCoherent) :
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ p : ℕ, 0 < p → ∀ n : ℕ,
       Subsingleton (cohomologyOverBase A f p
         (adicQuotientTransitionKernel (baseIdealSheaf A I f) (Nat.le_succ n)
           (twistModule X L F d))) := by
   let : AlgebraicGeometry.IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
+  let : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   obtain ⟨d₀, hd₀⟩ :=
     Stacks.Coherent.exists_isZero_Hgroup_transitionKernel_tensorPowModule_of_pos A I f L hL
       ((completionFunctor X (baseIdealSheaf A I f)).obj ⟨F, hF⟩)
@@ -415,7 +415,7 @@ over `A` is [Stacks, Tag 02O6]; and Nakayama's lemma closes clause (1) while cla
 public theorem exists_subsingleton_and_surjective_twistModule
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of A)) [IsProper f]
-    (F L : X.Modules) [IsInvertibleModule X L] [F.IsCoherent]
+    (F L : X.Modules) [IsInvertibleModule X L] [(Root.SheafOfModules.IsCoherent F)]
     (hL : IsAmple (baseIdealSheaf A (IsLocalRing.maximalIdeal A) f).subscheme
       (Stacks.AmpleLocallyClosed.pullbackModule
         (baseIdealSheaf A (IsLocalRing.maximalIdeal A) f).subschemeι L)) :
@@ -424,7 +424,7 @@ public theorem exists_subsingleton_and_surjective_twistModule
         Function.Surjective (adicCohomologyProj A f (IsLocalRing.maximalIdeal A)
           (twistModule X L F d) 0 1) := by
   obtain ⟨d₀, hd₀⟩ := exists_subsingleton_cohomologyOverBase_adicQuotientTransitionKernel A
-    (IsLocalRing.maximalIdeal A) f L hL F ‹F.IsCoherent›
+    (IsLocalRing.maximalIdeal A) f L hL F ‹(Root.SheafOfModules.IsCoherent F)›
   refine ⟨d₀, fun d hd => ⟨fun p hp => ?_, ?_⟩⟩
   · exact subsingleton_cohomologyOverBase_of_isCoherent A f (twistModule X L F d)
       (AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible X F

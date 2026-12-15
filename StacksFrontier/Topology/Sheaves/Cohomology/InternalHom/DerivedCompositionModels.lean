@@ -74,9 +74,10 @@ the model statement's leading factor is seen to be invertible, and the two are i
 * [Stacks Project, Tag 08DQ](https://stacks.math.columbia.edu/tag/08DQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u d
 
@@ -268,3 +269,4 @@ theorem isIso_derivedSheafHomComposition_of_coversTop
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

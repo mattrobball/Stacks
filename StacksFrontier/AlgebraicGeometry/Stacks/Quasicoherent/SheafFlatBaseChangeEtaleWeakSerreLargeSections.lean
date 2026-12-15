@@ -28,21 +28,23 @@ docstring are in the namespace `AlgebraicGeometry.Stack`.
 * [Stacks Project, Tag 0762](https://stacks.math.columbia.edu/tag/0762)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w m
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The flat base change property of Stacks 0762 is cartesianness on flat affine arrows**, for
 a locally quasi-coherent module at module universe `max (u + 1) v w m`. -/
 theorem hasSheafFlatBaseChangePropertyUnivLE_iff_isCartesianOnFlatAffineArrows
-    {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (F : PresheafOfModules.{max (u + 1) v w m}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : IsLocallyQuasicoherent B E h S hS p hp F) :
@@ -58,7 +60,7 @@ theorem hasSheafFlatBaseChangePropertyUnivLE_iff_isCartesianOnFlatAffineArrows
 section Succ
 
 variable {𝒵 : Type (u + 1)} [Category.{u} 𝒵] (r : 𝒵 ⥤ BigFppfOver B S hS)
-  (hr : r.IsFiberedInGroupoids)
+  (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
 
 /-- **Stacks 0771 (2) for `Mod(𝒳_ét, 𝒪_𝒳)` at module universe `u + 1`**, for a category fibred in
 groupoids whose objects lie in `Type (u + 1)` and whose morphisms lie in `Type u`: the étale
@@ -66,7 +68,7 @@ sheaves of modules which are locally quasi-coherent and have the flat base chang
 Stacks 0762, read with the pullback of sheaves, form a weak Serre subcategory. -/
 theorem isWeakSerreClass_isLocallyQuasicoherentWithSheafFlatBaseChange_succ :
     letI := abelian_etaleModuleSheavesSucc B S hS r hr
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (C := SheafOfModules.{u + 1} (ringStructureSheafCore B S hS r hr (etaleTopology B)
         (etaleTopology_le_topology B)))
       (fun F => IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, u + 1, u, u + 1}
@@ -88,11 +90,12 @@ theorem isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChangeEtaleModulesSucc
     letI : Abelian (SheafOfModules.{u + 1} (FibredSite.ringStructureSheafCore B S hS
         𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .etale)) :=
       abelian_etaleModuleSheavesSucc B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-    (locallyQuasicoherentSheafFlatBaseChangeEtaleModulesUnivLE.{u, w, u + 1} B E h S hS
-      𝒳).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (locallyQuasicoherentSheafFlatBaseChangeEtaleModulesUnivLE.{u, w, u + 1} B E h S hS
+      𝒳)) :=
   isWeakSerreClass_isLocallyQuasicoherentWithSheafFlatBaseChange_succ.{u} B E h S hS 𝒳.val.val.p
     𝒳.val.isFiberedInGroupoids
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -71,9 +71,10 @@ spelling `structureSheafRing X` with `structureSheaf X.sheaf` for instance searc
 * [Stacks Project, Tag 0E2I](https://stacks.math.columbia.edu/tag/0E2I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.SheafOfModules (ringedSite)
 
 universe u
@@ -98,17 +99,17 @@ This is
 both trivialisations of `ℰom(𝒪, -)` spelled as evaluation at the unit section. -/
 def SheafHomPushforwardSectionsCore : Prop :=
   ∀ (F : SheafOfModules.{u} (structureSheafRing S.X)) (U : Opens S.X)
-    (z : ((RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)).X 0).over
+    (z : ((AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)).X 0).over
         (S.openPreimage U) ⟶
       (S.sheafHomExactSupport.obj F).over (S.openPreimage U)),
     ((S.pushforwardInternalHom.sliceEquiv
-            ((RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)).X 0) F U).symm
+            ((AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)).X 0) F U).symm
           z).val.app (op (Over.mk (𝟙 U)))
         ((structureSheafModuleHom S.i).val.app (op U)
-          (RingedSite.structureSheafOne (ringedSite S.X.sheaf) U)) =
+          (AlgebraicGeometry.RingedSite.structureSheafOne (ringedSite S.X.sheaf) U)) =
       (S.modulePushforwardSheafHomExactSupportAdjunction.counit.app F).val.app (op U)
         (z.val.app (op (Over.mk (𝟙 (S.openPreimage U))))
-          (RingedSite.structureSheafOne (ringedSite S.Z.sheaf) (S.openPreimage U)))
+          (AlgebraicGeometry.RingedSite.structureSheafOne (ringedSite S.Z.sheaf) (S.openPreimage U)))
 
 /-- **The identity of sections gives the cochain-level core of [Stacks, Tag 0E2I] at the source
 `𝒪_Z[0]`**, in the form that
@@ -121,54 +122,55 @@ evaluation at the unit section on `X`.
 Only the degree-zero component of `cu` is used, through the hypothesis that it is the unit
 `𝒪_X ⟶ i_* 𝒪_Z`. -/
 theorem cochainCore_of_sectionsCore (hs : S.SheafHomPushforwardSectionsCore)
-    (cu : RingedSite.structureSheafComplex (ringedSite S.X.sheaf) ⟶
+    (cu : AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.X.sheaf) ⟶
       ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)))
+        (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)))
     (hcu : cu.f 0 = structureSheafModuleHom S.i)
     (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) :
     (S.pushforwardSheafHomComplex.iso
-            (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) I).inv ≫
+            (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) I).inv ≫
           ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
-              (RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
+              (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite S.Z.sheaf)
                 ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) ≫
-            (Adjunction.mapHomologicalComplexAdjunction
+            (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
               S.modulePushforwardSheafHomExactSupportAdjunction
                 (ComplexShape.up ℤ)).counit.app I =
         sheafHomComplexHomMap S.X cu (𝟙 I) ≫
-          RingedSite.structureSheafHomEvaluation (ringedSite S.X.sheaf) I := by
+          AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite S.X.sheaf) I := by
   rw [Iso.inv_comp_eq]
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
   refine _root_.SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun ⟨U⟩ => ?_)
   refine ModuleCat.hom_ext (LinearMap.ext fun s => ?_)
   change (S.modulePushforwardSheafHomExactSupportAdjunction.counit.app (I.X n)).val.app (op U)
-        (RingedSite.applyHomSection (ringedSite S.Z.sheaf)
-          (RingedSite.sheafHomComplex (ringedSite S.Z.sheaf)
-            (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
+        (AlgebraicGeometry.RingedSite.applyHomSection (ringedSite S.Z.sheaf)
+          (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite S.Z.sheaf)
+            (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf))
             ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))
           (S.openPreimage U) n 0 n (zero_add n) s
-          (RingedSite.structureSheafOne (ringedSite S.Z.sheaf) (S.openPreimage U))) =
-      RingedSite.applyHomSection (ringedSite S.X.sheaf)
-        (RingedSite.sheafHomComplex (ringedSite S.X.sheaf)
-          (RingedSite.structureSheafComplex (ringedSite S.X.sheaf)) I)
+          (AlgebraicGeometry.RingedSite.structureSheafOne (ringedSite S.Z.sheaf) (S.openPreimage U))) =
+      AlgebraicGeometry.RingedSite.applyHomSection (ringedSite S.X.sheaf)
+        (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite S.X.sheaf)
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.X.sheaf)) I)
         U n 0 n (zero_add n)
-        (((RingedSite.homMap (ringedSite S.X.sheaf) cu (𝟙 I)).f n).val.app (op U)
+        (((AlgebraicGeometry.RingedSite.homMap (ringedSite S.X.sheaf) cu (𝟙 I)).f n).val.app (op U)
           ((((pushforwardSheafHomComplexIso S.pushforwardInternalHom
             (Stacks.SheafOfModules.sheafHomComplexComparison _)
-            (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) I)).hom.f n).val.app
+            (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) I)).hom.f n).val.app
               (op U) s))
-        (RingedSite.structureSheafOne (ringedSite S.X.sheaf) U)
+        (AlgebraicGeometry.RingedSite.structureSheafOne (ringedSite S.X.sheaf) U)
   refine Eq.trans ?_
-    (RingedSite.applyHomSection_homMap (ringedSite S.X.sheaf) cu (𝟙 I) U n 0 n
+    (AlgebraicGeometry.RingedSite.applyHomSection_homMap (ringedSite S.X.sheaf) cu (𝟙 I) U n 0 n
       (zero_add n) _ _).symm
   rw [hcu]
   have hv := pushforwardSheafHomComplexIso_sections_v S.pushforwardInternalHom
     (Stacks.SheafOfModules.sheafHomComplexComparison _)
-    (RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) I U n s 0 n (zero_add n)
+    (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)) I U n s 0 n (zero_add n)
   exact ((hs (I.X n) U _).symm).trans
     (congrArg (fun t => t.val.app (op (Over.mk (𝟙 U)))
       ((structureSheafModuleHom S.i).val.app (op U)
-        (RingedSite.structureSheafOne (ringedSite S.X.sheaf) U))) hv).symm
+        (AlgebraicGeometry.RingedSite.structureSheafOne (ringedSite S.X.sheaf) U))) hv).symm
 
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

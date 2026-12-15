@@ -76,7 +76,7 @@ namespace AlgebraicGeometry.GroupoidScheme
 open Stacks.Groupoids
 
 /-- Every point of a scheme has a quasi-compact open neighbourhood, namely an affine one. -/
-private theorem exists_compact_affineOpen_mem (X : Scheme.{u}) (x : X) :
+private theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.exists_compact_affineOpen_mem (X : Scheme.{u}) (x : X) :
     ∃ U : X.Opens, x ∈ U ∧ IsCompact (U : Set X) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, _⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
@@ -85,17 +85,17 @@ private theorem exists_compact_affineOpen_mem (X : Scheme.{u}) (x : X) :
 /-- **Stacks Project, Tag 03LO (1).** The saturation of any subset by the arrows of a groupoid
 scheme is invariant. -/
 @[stacks 03LO "part (1): set-theoretic invariance"]
-theorem isInvariantSet_target_image_source_preimage {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.isInvariantSet_target_image_source_preimage {S : Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) (W : Set G.objects.left) :
     IsInvariantSet G (G.target.left.base '' (G.source.left.base ⁻¹' W)) := by
   rintro r ⟨a, haW, has⟩
-  have hE : Equivalence
-      (Function.SourceTargetRel G.source.left.base G.target.left.base) := by
-    simpa [groupoidPreRelation, Stacks.Groupoids.PreRelation.target,
+  have hE : _root_.Equivalence
+      (Stacks.Function.SourceTargetRel G.source.left.base G.target.left.base) := by
+    simpa [Stacks.AlgebraicGeometry.groupoidPreRelation, Stacks.Groupoids.PreRelation.target,
       Stacks.Groupoids.PreRelation.source] using
-      PreRelation.equivalence_sourceTargetRel (groupoidPreRelation G)
-        (groupoidPreRelation_isPreEquivalenceRelation G)
-  have hR : ∀ r, Function.SourceTargetRel G.source.left.base G.target.left.base
+      Stacks.AlgebraicGeometry.PreRelation.equivalence_sourceTargetRel (Stacks.AlgebraicGeometry.groupoidPreRelation G)
+        (Stacks.AlgebraicGeometry.groupoidPreRelation_isPreEquivalenceRelation G)
+  have hR : ∀ r, Stacks.Function.SourceTargetRel G.source.left.base G.target.left.base
       (G.target.left.base r) (G.source.left.base r) := fun r => ⟨r, rfl, rfl⟩
   obtain ⟨b, hb₁, hb₂⟩ := hE.trans (hR r) (by simpa [has] using hR a)
   exact ⟨b, by simpa [hb₂] using haW, hb₁⟩
@@ -103,7 +103,7 @@ theorem isInvariantSet_target_image_source_preimage {S : Scheme.{u}}
 /-- **Stacks Project, Tag 03LO (2).** The saturation of an open set is open when the target map
 is an open map. -/
 @[stacks 03LO "part (2): invariant open saturation"]
-theorem isOpen_target_image_source_preimage {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.isOpen_target_image_source_preimage {S : Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S)
     (ht : IsOpenMap G.target.left.base)
     (W : G.objects.left.Opens) :
@@ -114,7 +114,7 @@ theorem isOpen_target_image_source_preimage {S : Scheme.{u}}
 quasi-compact, every point of the object scheme has an invariant quasi-compact open
 neighbourhood. -/
 @[stacks 03LO "part (3): invariant quasi-compact open covering"]
-theorem exists_invariant_compact_open_neighborhood {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.exists_invariant_compact_open_neighborhood {S : Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S)
     (ht : IsOpenMap G.target.left.base)
     [QuasiCompact G.source.left]
@@ -122,14 +122,14 @@ theorem exists_invariant_compact_open_neighborhood {S : Scheme.{u}}
     ∃ V : G.objects.left.Opens,
       x ∈ (V : Set G.objects.left) ∧
         IsInvariantOpen G V ∧ IsCompact (V : Set G.objects.left) := by
-  obtain ⟨W, hxW, hW⟩ := exists_compact_affineOpen_mem G.objects.left x
-  refine ⟨⟨_, isOpen_target_image_source_preimage G ht W⟩, ?_, ?_, ?_⟩
+  obtain ⟨W, hxW, hW⟩ := Stacks.AlgebraicGeometry.GroupoidScheme.exists_compact_affineOpen_mem G.objects.left x
+  refine ⟨⟨_, Stacks.AlgebraicGeometry.GroupoidScheme.isOpen_target_image_source_preimage G ht W⟩, ?_, ?_, ?_⟩
   · have h : ∀ f : G.arrows.left ⟶ G.objects.left, G.identity.left ≫ f = 𝟙 _ →
         f.base (G.identity.left.base x) = x := fun f hf => by
       rw [← Scheme.Hom.comp_apply, hf]; rfl
     exact ⟨G.identity.left.base x, by simpa [h _ (identity_left_comp_source_left G)] using hxW,
       h _ (identity_left_comp_target_left G)⟩
-  · exact isInvariantSet_target_image_source_preimage G (W : Set G.objects.left)
+  · exact Stacks.AlgebraicGeometry.GroupoidScheme.isInvariantSet_target_image_source_preimage G (W : Set G.objects.left)
   · exact (QuasiCompact.isCompact_preimage (f := G.source.left) _ W.is_open' hW).image
       (by fun_prop)
 

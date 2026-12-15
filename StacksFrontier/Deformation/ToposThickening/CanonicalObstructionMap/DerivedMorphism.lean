@@ -15,7 +15,8 @@ independence of the free representative and of the lift, the characterization
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pretriangulated CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated CategoryTheory.MonoidalCategory
 open StacksDraft.TorAmplitude
 
 attribute [local instance] HasDerivedCategory.standard
@@ -26,7 +27,7 @@ namespace Deformation.Obstruction
 
 variable {R' R : Type u} [CommRing R'] [CommRing R]
 
-open CategoryTheory.MonoidalCategory HomologicalComplex CochainComplex.DerivedTensor
+open CategoryTheory.MonoidalCategory _root_.HomologicalComplex CochainComplex.DerivedTensor
 
 /-- The comparison of the ordinary kernel tensor complex with the derived tensor product.
 It is normalized by the library's comparison on K-flat complexes. -/
@@ -51,7 +52,7 @@ lemma LiftedDifferentialCurvature.tensorComparison_after_resolution
     {f : R' →+* R} {hf : Function.Surjective f}
     {P : CochainComplex (ModuleCat.{u} R) ℤ} {L : FreeDifferentialLift f P}
     (c : LiftedDifferentialCurvature f hf P L)
-    (T : CochainComplex (ModuleCat.{u} R) ℤ) [T.IsKProjective] (hT : T.KFlat)
+    (T : CochainComplex (ModuleCat.{u} R) ℤ) [T.IsKProjective] (hT : (Stacks.CochainComplex.KFlat T))
     (q : T ⟶ kernelComplex f hf) :
     DerivedCategory.Q.map (𝟙 P ⊗ₘ q) ≫ c.tensorComparison =
       ((canonicalDerivedTensorProduct R).comparison P T c.isKFlat hT).inv ≫
@@ -100,7 +101,7 @@ lemma LiftedDifferentialCurvature.tensorComparison_after_resolution
 private lemma exists_projective_kernel_resolution
     (f : R' →+* R) (hf : Function.Surjective f) :
     ∃ (T : CochainComplex (ModuleCat.{u} R) ℤ) (q : T ⟶ kernelComplex f hf),
-      T.IsKProjective ∧ T.KFlat ∧ QuasiIso q := by
+      T.IsKProjective ∧ (Stacks.CochainComplex.KFlat T) ∧ QuasiIso q := by
   have : (kernelComplex f hf).IsStrictlyLE 0 := by
     rw [CochainComplex.isStrictlyLE_iff]
     intro i hi
@@ -328,3 +329,4 @@ noncomputable abbrev canonicalObstructionMap
     (existsUnique_isCanonicalObstructionMap f hf hzero K hK).exists.choose_spec⟩
 
 end Deformation.Obstruction
+end Stacks

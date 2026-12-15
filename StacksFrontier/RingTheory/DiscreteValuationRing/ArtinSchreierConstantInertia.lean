@@ -31,9 +31,11 @@ fixing the constants and a given finite subextension moves `y`.
   constant field extensions.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section Trace
 
@@ -1094,3 +1096,4 @@ end Data
 end IsDiscreteValuationRing
 
 end
+end Stacks

@@ -211,11 +211,11 @@ adjunction on the localized site followed by `ε_{U*}` of `cplxSheafifyCompariso
 theorem cplxUnitSquare (K : CochainComplex (PresheafOfModules.{max u v r w} R.obj) ℤ) :
     ((restrictionFunctor.{v, u, r, max u v r w} R.obj U).mapHomologicalComplex
         (ComplexShape.up ℤ)).map
-          ((Adjunction.mapHomologicalComplexAdjunction (epsilonAdjunction.{w} R)
+          ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (epsilonAdjunction.{w} R)
             (ComplexShape.up ℤ)).unit.app K) ≫
         (cplxComparison.{w} R U).hom.app
           (((epsilonPullback.{w} R).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) =
-      (Adjunction.mapHomologicalComplexAdjunction
+      (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
             (epsilonAdjunction.{w} (overRingSheaf R U)) (ComplexShape.up ℤ)).unit.app
           (((restrictionFunctor.{v, u, r, max u v r w} R.obj U).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj K) ≫
@@ -231,11 +231,11 @@ theorem htpyUnitSquare
     (X : HomotopyCategory (PresheafOfModules.{max u v r w} R.obj) (ComplexShape.up ℤ)) :
     ((restrictionFunctor.{v, u, r, max u v r w} R.obj U).mapHomotopyCategory
         (ComplexShape.up ℤ)).map
-          ((Adjunction.mapHomotopyCategoryAdjunction (epsilonAdjunction.{w} R)
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (epsilonAdjunction.{w} R)
             (ComplexShape.up ℤ)).unit.app X) ≫
         (htpyComparison.{w} R U).hom.app
           (((epsilonPullback.{w} R).mapHomotopyCategory (ComplexShape.up ℤ)).obj X) =
-      (Adjunction.mapHomotopyCategoryAdjunction (epsilonAdjunction.{w} (overRingSheaf R U))
+      (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (epsilonAdjunction.{w} (overRingSheaf R U))
             (ComplexShape.up ℤ)).unit.app
           (((restrictionFunctor.{v, u, r, max u v r w} R.obj U).mapHomotopyCategory
               (ComplexShape.up ℤ)).obj X) ≫
@@ -304,7 +304,7 @@ theorem derivedUnitSquare (M : DMod.{w} R.obj) :
     have hψ :=
         (restrictionFunctor.{v, u, r, max u v r w} R.obj
             U).mapDerivedCategoryFactorsh.hom.naturality
-      ((Adjunction.mapHomotopyCategoryAdjunction (epsilonAdjunction.{w} R)
+      ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (epsilonAdjunction.{w} R)
         (ComplexShape.up ℤ)).unit.app X)
     have hη := ((derivedEpsilonAdjunction.{w} (overRingSheaf R U)).unit.naturality
       ((restrictionFunctor.{v, u, r, max u v r w} R.obj U).mapDerivedCategoryFactorsh.hom.app

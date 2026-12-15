@@ -140,15 +140,17 @@ the kernel budget is per declaration.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {R U X Y : AlgebraicSpaces B S hS}
 
 /-! ### The two arrows, with their types in the uncomposed spelling -/
@@ -224,7 +226,7 @@ theorem modulePushforwardPresentationTail (f : X ⟶ Y) (τ : U ⟶ X) (h : R �
               (modulePushforward B S hS ρ).map
                 (modulePullbackTriangleInvApp B S hS τ h hρ F)) ≫
         (modulePushforwardTriangle B S hS hb').hom.app ((modulePullback B S hS ρ).obj F) :=
-  Functor.compIso_comp_unitArrow_tail (modulePushforwardTriangle B S hS hρ)
+  CategoryTheory.Functor.compIso_comp_unitArrow_tail (modulePushforwardTriangle B S hS hρ)
     (modulePushforwardTriangle B S hS ha) (modulePushforwardTriangle B S hS hb')
     (modulePushforwardTriangle B S hS hb) (modulePushforwardTriangle_assoc hρ ha hb hb')
     (modulePullbackUnitApp B S hS h ((modulePullback B S hS τ).obj F))
@@ -324,3 +326,4 @@ theorem modulePushforwardPresentationFork (f : X ⟶ Y) (τ : U ⟶ X) (t s : R 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

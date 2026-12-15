@@ -158,7 +158,7 @@ whose type is checked at default transparency, and the final assembly is a `cong
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.ClosedImmersion.IdealSheafAffine
 open scoped ChangeOfRings
 
@@ -202,7 +202,7 @@ def pullbackTildeΓComparison :
         ((Scheme.Modules.pushforward (Spec.map (quotHom I))).obj
           (tilde ((ModuleCat.extendScalars (quotHom I).hom).obj (ModuleCat.of R I)))) :=
   (Scheme.Modules.pushforward (Spec.map (quotHom I)) ⋙ moduleSpecΓFunctor).mapIso
-    ((pullbackTildeIso R (quotRing I) (quotHom I)).app (ModuleCat.of R I))
+    ((AlgebraicGeometry.pullbackTildeIso R (quotRing I) (quotHom I)).app (ModuleCat.of R I))
 
 /-- The global sections over `Spec R` of the pushforward along `k` of `N^~`, for an
 `R ⧸ I`-module `N`, are `N` with its scalars restricted along `R ⟶ R ⧸ I`. Both steps are the
@@ -215,7 +215,7 @@ def tildeΓIsoExtendScalars :
           (tilde ((ModuleCat.extendScalars (quotHom I).hom).obj (ModuleCat.of R I)))) ≅
       (ModuleCat.restrictScalars (quotHom I).hom).obj
         ((ModuleCat.extendScalars (quotHom I).hom).obj (ModuleCat.of R I)) :=
-  (pushforwardΓIso R (quotRing I) (quotHom I)).app _ ≪≫
+  (AlgebraicGeometry.pushforwardΓIso R (quotRing I) (quotHom I)).app _ ≪≫
     (ModuleCat.restrictScalars (quotHom I).hom).mapIso
       (tilde.toTildeΓNatIso.app
         ((ModuleCat.extendScalars (quotHom I).hom).obj (ModuleCat.of R I))).symm
@@ -270,7 +270,7 @@ theorem idealTildeΓIsoCotangent_unit_toOpen (a : I) :
             (tilde.toOpen (ModuleCat.of R I) ⊤ a)) =
       I.toCotangent a :=
   (congrArg (pullbackTildeΓIsoCotangent R I).hom.hom
-    (pullbackTildeIso_hom_app_unit_toOpen R (quotRing I) (quotHom I) (ModuleCat.of R I) a)).trans
+    (AlgebraicGeometry.pullbackTildeIso_hom_app_unit_toOpen R (quotRing I) (quotHom I) (ModuleCat.of R I) a)).trans
     (pullbackTildeΓIsoCotangent_toOpen R I a)
 
 /-! ### Passing from `I^~` to the ideal sheaf -/

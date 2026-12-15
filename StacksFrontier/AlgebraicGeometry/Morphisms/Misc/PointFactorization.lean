@@ -31,6 +31,7 @@ isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory AlgebraicGeometry
 
 universe u
@@ -41,7 +42,7 @@ namespace AlgebraicGeometry
 single point factors through the spectrum of the residue field of that point. -/
 @[stacks 0H1M]
 lemma exists_comp_fromSpecResidueField_eq {X Y : Scheme.{u}} (f : Y ⟶ X) (x : X)
-    [IsReduced Y] (hf : Set.range f.base ⊆ {x}) :
+    [AlgebraicGeometry.IsReduced Y] (hf : Set.range f.base ⊆ {x}) :
     ∃ g : Y ⟶ Spec (.of (X.residueField x)), g ≫ X.fromSpecResidueField x = f := by
   let i := X.fromSpecResidueField x
   let p := Limits.pullback.fst f i
@@ -57,3 +58,4 @@ lemma exists_comp_fromSpecResidueField_eq {X Y : Scheme.{u}} (f : Y ⟶ X) (x : 
   rw [Category.assoc, ← Limits.pullback.condition, IsIso.inv_hom_id_assoc]
 
 end AlgebraicGeometry
+end Stacks

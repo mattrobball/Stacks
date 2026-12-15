@@ -65,6 +65,7 @@ its proof that is not a citation to another lemma.
 * [Stacks Project, Tag 09AZ](https://stacks.math.columbia.edu/tag/09AZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -136,3 +137,4 @@ theorem extremallyDisconnected_connectedComponents_of_retract (X : Type u) [Topo
   exact extremallyDisconnected_of_retract hr hs hrs
 
 end
+end Stacks

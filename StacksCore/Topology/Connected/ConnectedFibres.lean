@@ -22,6 +22,7 @@ continuity assumption of Tag 0377 is redundant in the formal statement.
 
 @[expose] public section
 
+namespace Stacks
 /-- **Stacks 0377.** Let `f : X → Y` be a map of topological spaces such that all fibres of `f` are
 connected and a subset `T ⊆ Y` is closed if and only if `f ⁻¹' T` is closed. Then `f` induces a
 bijection between the sets of connected components of `X` and `Y`. -/
@@ -33,3 +34,4 @@ theorem connectedComponentsMap_bijective_of_isClosed_iff
     Function.Bijective
       ((Topology.isCoinducing_iff_isClosed.mpr hcl).continuous.connectedComponentsMap) :=
   (Topology.isCoinducing_iff_isClosed.mpr hcl).connectedComponentsMap_bijective hfib
+end Stacks

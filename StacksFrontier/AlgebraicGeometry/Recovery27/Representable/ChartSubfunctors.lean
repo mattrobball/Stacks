@@ -67,9 +67,10 @@ normalised quotients on a chart, and their identification with the functor of po
 space over `Spec ℤ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite Limits TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite Limits TopologicalSpace
 
 universe u
 
@@ -512,7 +513,7 @@ noncomputable def unitSectionsEquiv (X : Scheme.{u}) :
 
 /-- The free module of rank `m` as a biproduct of `m` copies of the structure sheaf. -/
 noncomputable def freeBicone (X : Scheme.{u}) (m : ℕ) :
-    Bicone (fun _ : ULift.{u} (Fin m) => SheafOfModules.unit X.ringCatSheaf) :=
+    Limits.Bicone (fun _ : ULift.{u} (Fin m) => SheafOfModules.unit X.ringCatSheaf) :=
   Bicone.ofColimitCocone (SheafOfModules.isColimitFreeCofan (R := X.ringCatSheaf)
     (ULift.{u} (Fin m)))
 
@@ -815,3 +816,4 @@ lemma coordinateChartPointsEquiv_naturality {S T : Scheme.{u}} (f : T ⟶ S)
 end AlgebraicGeometry.Grassmannian
 
 end
+end Stacks

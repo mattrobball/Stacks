@@ -141,19 +141,21 @@ former.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.SheafSymmetricAlgebra
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Sections
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : AlgebraicSpaces B S hS}
 
 /-- **Every local section of a zero module vanishes.**  The converse of
@@ -356,7 +358,7 @@ space of the relative Proj situation. -/
 theorem exists_affine_relativeProjChartSituation
     (hqcs : IsQuasiCompactSpace s.site s.base s.containsBase s.space.obj) :
     ∃ V : SmallEtale s.site s.base s.containsBase s.space.obj,
-      IsAffine (chartScheme V) ∧
+      AlgebraicGeometry.IsAffine (chartScheme V) ∧
         (SmallEtale.topology s.site s.base s.containsBase s.space.obj).CoversTop
           (fun _ : PUnit.{u + 2} => V) := by
   obtain ⟨V, hVaff, hcov⟩ := SmallEtale.exists_affineObject_coversTop s.site s.base
@@ -400,12 +402,12 @@ to a submodule of 𝒜_d on X — the colimit clause of Tag 0829, still \
 resting on Tag 07V9 — and the descent of the presentation to X are NOT claimed, so the existence \
 assertion of Tag 085M on X is not delivered here"]
 theorem exists_finiteType_chartDegreeSubmodule
-    (hV : _root_.AlgebraicGeometry.IsAffine (chartScheme V)) {Z : Scheme.{u}}
+    (hV : _root_.AlgebraicGeometry.IsAffine (chartScheme V)) {Z : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ (relativeProj (relativeProjChartSheafAlgebra s V)).scheme)
     [_root_.AlgebraicGeometry.IsClosedImmersion i]
     [_root_.AlgebraicGeometry.QuasiCompact
       (relativeProj (relativeProjChartSheafAlgebra s V)).toBase]
-    (hi : _root_.AlgebraicGeometry.FinitePresentation i) :
+    (hi : FinitePresentation i) :
     ∃ d : ℕ, 0 < d ∧
       ∃ ℱ : (restrictToChartScheme s.site s.base s.containsBase s.space.obj s.space.property
           (s.algebra.piece (d : ℤ)) V).Submodule,
@@ -422,3 +424,4 @@ end ChartDegreeSubmodule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

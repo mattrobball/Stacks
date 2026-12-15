@@ -66,11 +66,11 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J AddCommGrpCat.{max u v}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
-  _root_.SheafOfModules.symmetricCategorySheafTensor
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor
-  _root_.SheafOfModules.monoidalClosedSheafTensor
-  _root_.SheafOfModules.preservesColimit_tensorRight_sheafTensor
+attribute [local instance] monoidalCategorySheafTensor
+  symmetricCategorySheafTensor
+  monoidalPreadditiveSheafTensor
+  monoidalClosedSheafTensor
+  preservesColimit_tensorRight_sheafTensor
   CochainComplex.symmetricCategory
 
 /-- **The commutativity constraint of `Comp(Mod(O))` is the symmetry of the total tensor
@@ -101,7 +101,7 @@ theorem koszulBraiding_eq_tensorComplexFlipIso
   rw [hflip, CochainComplex.ιTensorObj_braiding K L p q n hn (by omega), ← Category.assoc,
     HomologicalComplex.ι_mapBifunctorNatIso_hom, Category.assoc,
     HomologicalComplex.ι_mapBifunctorFlipIso_hom, hsig,
-    _root_.SheafOfModules.braiding_eq_sheafTensorBraiding R (K.X p) (L.X q),
+    braiding_eq_sheafTensorBraiding R (K.X p) (L.X q),
     Linear.comp_units_smul]
   rfl
 

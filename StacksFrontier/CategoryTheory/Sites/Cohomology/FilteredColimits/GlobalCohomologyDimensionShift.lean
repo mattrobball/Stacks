@@ -116,7 +116,7 @@ public lemma isIso_colimit_post_deltaFunctor_succ
     {I A B : Type*} [Category* I] [Category* A] [Category* B]
     [Abelian A] [Abelian B] [HasColimitsOfShape I A] [HasColimitsOfShape I B]
     [HasExactColimitsOfShape I A] [HasExactColimitsOfShape I B]
-    (D : DeltaFunctor A B) (S : ShortComplex (I ⥤ A)) (hS : S.ShortExact) (n : ℕ)
+    (D : CategoryTheory.DeltaFunctor A B) (S : ShortComplex (I ⥤ A)) (hS : S.ShortExact) (n : ℕ)
     (hi : ∀ i, IsZero ((D.functor (n + 1)).obj (S.X₂.obj i)))
     (hc : IsZero ((D.functor (n + 1)).obj (colimit S.X₂)))
     [IsIso (colimit.post S.X₂ (D.functor n))]

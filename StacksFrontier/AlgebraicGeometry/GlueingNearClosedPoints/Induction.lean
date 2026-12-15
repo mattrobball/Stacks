@@ -61,15 +61,17 @@ carried out in `EquivalenceGeneral.lean`.
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Topology AlgebraicGeometry.GlueingNearPoint
+open _root_.CategoryTheory Topology AlgebraicGeometry.GlueingNearPoint
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {I' : Type u} [Finite I'] (s : Option I' → S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {I' : Type u} [Finite I'] (s : Option I' → S)
   (hs : ∀ i, s i ∈ closedPoints S)
 
 /-- The open complement of an `Option I'`-indexed family of closed points is the open complement
@@ -160,12 +162,12 @@ theorem preimage_complementOfClosedPoints_eq_puncturedOpen :
 along the inclusion of the open complement of the family at `some`: this is the quasi-compactness
 hypothesis the next step of the induction needs, relative to the smaller ambient scheme. -/
 theorem quasiCompact_preimage_ι_of_quasiCompact
-    (hqc : QuasiCompact (complementOfClosedPoints s hs).ι) :
-    QuasiCompact
+    (hqc : AlgebraicGeometry.QuasiCompact (complementOfClosedPoints s hs).ι) :
+    AlgebraicGeometry.QuasiCompact
       ((complementOfClosedPoints (s ∘ Option.some) (fun i' ↦ hs (some i'))).ι ⁻¹ᵁ
           complementOfClosedPoints s hs).ι :=
   MorphismProperty.of_isPullback
-    (isPullback_morphismRestrict
+    (AlgebraicGeometry.isPullback_morphismRestrict
       (complementOfClosedPoints (s ∘ Option.some) (fun i' ↦ hs (some i'))).ι
       (complementOfClosedPoints s hs))
     hqc
@@ -191,7 +193,7 @@ noncomputable def complementOfClosedPointsIsoPuncturedOpen :
       puncturedOpen (isClosed_singleton_peeledPoint s hs hinj) :=
   (S.homOfLE (complementOfClosedPoints_le_some s hs)).isoOpensRange ≪≫
     (complementOfClosedPoints (s ∘ Option.some) (fun i' ↦ hs (some i'))).toScheme.isoOfEq (by
-      rw [Scheme.opensRange_homOfLE]
+      rw [AlgebraicGeometry.Scheme.opensRange_homOfLE]
       exact preimage_complementOfClosedPoints_eq_puncturedOpen s hs hinj)
 
 /-- The comparison isomorphism of `AlgebraicGeometry.complementOfClosedPointsIsoPuncturedOpen` is
@@ -214,7 +216,7 @@ theorem complementOfClosedPointsIsoPuncturedOpen_inv_ι :
       (puncturedOpen (isClosed_singleton_peeledPoint s hs hinj)).ι ≫
         (complementOfClosedPoints (s ∘ Option.some) (fun i' ↦ hs (some i'))).ι := by
   rw [Iso.inv_comp_eq, ← Category.assoc, complementOfClosedPointsIsoPuncturedOpen_hom_ι,
-    Scheme.homOfLE_ι]
+    AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-- Restricting a scheme of finite presentation over `S` to the open complement of the whole
 family, then transporting along the comparison isomorphism into the punctured open at the
@@ -237,12 +239,12 @@ equivalence onto the corresponding category of glueing data. This supplies the o
 that the next step of the induction combines with the inductive equivalence for the family at
 `some` to assemble the general statement of Tag 0E8Q. -/
 theorem restrictionFunctorAtPoint_isEquivalence_at_peeledPoint
-    (hqc : QuasiCompact (complementOfClosedPoints s hs).ι) :
+    (hqc : AlgebraicGeometry.QuasiCompact (complementOfClosedPoints s hs).ι) :
     (restrictionFunctorAtPoint
       (complementOfClosedPoints (s ∘ Option.some) (fun i' ↦ hs (some i'))).toScheme
       (puncturedOpen (isClosed_singleton_peeledPoint s hs hinj))
       (peeledPoint s hs hinj)).IsEquivalence := by
-  have hqc' : QuasiCompact (puncturedOpen (isClosed_singleton_peeledPoint s hs hinj)).ι := by
+  have hqc' : AlgebraicGeometry.QuasiCompact (puncturedOpen (isClosed_singleton_peeledPoint s hs hinj)).ι := by
     rw [← preimage_complementOfClosedPoints_eq_puncturedOpen s hs hinj]
     exact quasiCompact_preimage_ι_of_quasiCompact s hs hqc
   exact restrictionFunctorAtPoint_isEquivalence
@@ -252,3 +254,4 @@ theorem restrictionFunctorAtPoint_isEquivalence_at_peeledPoint
 end AlgebraicGeometry
 
 end
+end Stacks

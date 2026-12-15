@@ -111,7 +111,7 @@ open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization.NonAlgebraizableExample
 
@@ -123,7 +123,7 @@ variable (k : Type u) [Field k]
 closed immersion `Spec(A/tⁿA) ⟶ Spec(A)` to `U` and its whole preimage. -/
 public instance isClosedImmersion_levelStructureMap (m : ℕ) :
     IsClosedImmersion (levelStructureMap k m) :=
-  Scheme.Hom.isClosedImmersion_resLE (levelToAmbient k m) (preimage_U_levelToAmbient k m)
+  AlgebraicGeometry.Scheme.Hom.isClosedImmersion_resLE (levelToAmbient k m) (preimage_U_levelToAmbient k m)
 
 /-- **Stacks Project, Tag 0EHE (the level scheme over `U` is cut out by `(I𝒪_U)ⁿ`).** The kernel
 ideal sheaf of the structure map `Spec(A/tⁿA) ∩ U ⟶ U` is the `n`-th power of `I𝒪_U`.
@@ -146,8 +146,8 @@ punctured spectrum `U` of `A`, is coherent: it is invertible upstairs, hence coh
 `Spec(A/tⁿA) ∩ U ⟶ U` — a finite morphism — is coherent by [Stacks, Tag 01Y6]. -/
 @[stacks 0EHE "L_n, pushed forward to U, is a coherent module"]
 public theorem isCoherent_levelModuleOnOpen (a : ℕ → PlaneRing k) (φ : ℕ → ℕ) (m : ℕ) :
-    _root_.SheafOfModules.IsCoherent.{u} (levelModuleOnOpen k a φ m) :=
-  have : _root_.SheafOfModules.IsCoherent (levelModule k a φ m) :=
+    Root.SheafOfModules.IsCoherent.{u} (levelModuleOnOpen k a φ m) :=
+  have : Root.SheafOfModules.IsCoherent (levelModule k a φ m) :=
     @Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible
       (levelOpen k m).toScheme _ (levelModule k a φ m) (isInvertibleModule_levelModule k a φ m)
   Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite
@@ -158,7 +158,7 @@ public theorem isCoherent_levelModuleOnOpen (a : ℕ → PlaneRing k) (φ : ℕ 
 `Stacks.Algebraization.isCoherentAdicSystem_of_basis_ker`. -/
 @[stacks 0EHE "the terms of the system (L_n) are coherent"]
 public theorem isCoherent_levelSystem_obj (a : ℕ → PlaneRing k) (φ : ℕ → ℕ) (n : ℕ) :
-    _root_.SheafOfModules.IsCoherent.{u} ((levelSystem k a φ).obj (op n)) :=
+    Root.SheafOfModules.IsCoherent.{u} ((levelSystem k a φ).obj (op n)) :=
   isCoherent_levelModuleOnOpen k a φ (n + 1)
 
 /-! ### The terms of the system are annihilated by the ideal powers -/

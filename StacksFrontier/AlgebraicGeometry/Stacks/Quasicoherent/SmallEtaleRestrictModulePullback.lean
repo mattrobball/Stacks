@@ -72,13 +72,15 @@ the second, which is a step in the proof of Stacks 04W8 and not a clause of any 
 * [Stacks Project, Tag 04W8](https://stacks.math.columbia.edu/tag/04W8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (a : X ⟶ Y) (b : Y ⟶ Z)
 
@@ -92,9 +94,9 @@ Stacks 03DV (2); and `AlgebraicGeometry.SmallEtale.associatedModuleObjBaseChange
 the pullback of the counit identifies that associated module with `ε_a^*𝒢`. -/
 public theorem isQuasicoherentOnSite_pullback
     (N : SheafOfModules.{u} (structureSheaf B Y.obj Y.property))
-    (hN : N.IsQuasicoherentOnSite) :
-    ((SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)).obj
-      N).IsQuasicoherentOnSite :=
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)).obj
+      N)) :=
   have h₁ : SheafOfModules.IsQuasicoherent (R := Y.obj.ringCatSheaf)
       ((restrictModule B Y.obj Y.property).obj N) :=
     isQuasicoherent_restrictModule B Y.obj Y.property N hN
@@ -120,8 +122,8 @@ It is the unit of `AlgebraicGeometry.SmallEtale.associatedModuleAdjunction` at `
 counit, which is an isomorphism by `AlgebraicGeometry.SmallEtale.isIso_counit`. -/
 public noncomputable def restrictModulePullbackObjIso
     (N : SheafOfModules.{u} (structureSheaf B Y.obj Y.property))
-    (hN : N.IsQuasicoherentOnSite) :
-    (Scheme.Modules.pullback (schemeHom B a)).obj
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
+    (AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B a)).obj
         ((restrictModule B Y.obj Y.property).obj N) ≅
       (restrictModule B X.obj X.property).obj
         ((SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)).obj N) :=
@@ -129,14 +131,14 @@ public noncomputable def restrictModulePullbackObjIso
       ((restrictModule B Y.obj Y.property).obj N) :=
     isQuasicoherent_restrictModule B Y.obj Y.property N hN
   have _hu : IsIso ((associatedModuleAdjunction B X.obj X.property).unit.app
-      ((Scheme.Modules.pullback (schemeHom B a)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B a)).obj
         ((restrictModule B Y.obj Y.property).obj N))) :=
     unitIsoOnQuasicoherent B X.obj X.property
       ⟨_, Stacks.Modules.isQuasicoherent_pullback (schemeHom B a) _ h₁⟩
   have _hc : IsIso ((associatedModuleAdjunction B Y.obj Y.property).counit.app N) :=
     isIso_counit B Y.obj Y.property N hN h₁
   asIso ((associatedModuleAdjunction B X.obj X.property).unit.app
-      ((Scheme.Modules.pullback (schemeHom B a)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B a)).obj
         ((restrictModule B Y.obj Y.property).obj N))) ≪≫
     (restrictModule B X.obj X.property).mapIso
       (associatedModuleObjBaseChangeIso B a ((restrictModule B Y.obj Y.property).obj N) ≪≫
@@ -152,7 +154,7 @@ Since the transposition is a bijection this determines the comparison, and it is
 about it that the composition law below uses. -/
 public theorem associatedModule_map_restrictModulePullbackObjIso_hom
     (N : SheafOfModules.{u} (structureSheaf B Y.obj Y.property))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     (associatedModule B X.obj X.property).map
           (restrictModulePullbackObjIso B a N hN).hom ≫
         (associatedModuleAdjunction B X.obj X.property).counit.app
@@ -163,7 +165,7 @@ public theorem associatedModule_map_restrictModulePullbackObjIso_hom
           ((associatedModuleAdjunction B Y.obj Y.property).counit.app N) := by
   rw [show (restrictModulePullbackObjIso B a N hN).hom =
       (associatedModuleAdjunction B X.obj X.property).unit.app
-          ((Scheme.Modules.pullback (schemeHom B a)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B a)).obj
             ((restrictModule B Y.obj Y.property).obj N)) ≫
         (restrictModule B X.obj X.property).map
           ((associatedModuleObjBaseChangeIso B a
@@ -177,7 +179,7 @@ the value of the inverse transposition, which is the shape in which the composit
 peels the comparison off a composite. -/
 public theorem homEquiv_symm_restrictModulePullbackObjIso_hom
     (N : SheafOfModules.{u} (structureSheaf B Y.obj Y.property))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     ((associatedModuleAdjunction B X.obj X.property).homEquiv _ _).symm
           (restrictModulePullbackObjIso B a N hN).hom =
       (associatedModuleObjBaseChangeIso B a
@@ -189,8 +191,8 @@ public theorem homEquiv_symm_restrictModulePullbackObjIso_hom
 
 /-- `AlgebraicGeometry.SmallEtale.associatedModuleObjBaseChangeIso` is natural in the module. -/
 private theorem associatedModuleObjBaseChangeIso_naturality
-    {M M' : Scheme.Modules Y.obj} (f : M ⟶ M') :
-    (associatedModule B X.obj X.property).map ((Scheme.Modules.pullback (schemeHom B a)).map f) ≫
+    {M M' : AlgebraicGeometry.Scheme.Modules Y.obj} (f : M ⟶ M') :
+    (associatedModule B X.obj X.property).map ((AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B a)).map f) ≫
         (associatedModuleObjBaseChangeIso B a M').hom =
       (associatedModuleObjBaseChangeIso B a M).hom ≫
         (SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)).map
@@ -207,8 +209,8 @@ associated-module adjunction, where it becomes the naturality of
 naturality of the counit. -/
 public theorem restrictModulePullbackObjIso_naturality
     {N N' : SheafOfModules.{u} (structureSheaf B Y.obj Y.property)}
-    (hN : N.IsQuasicoherentOnSite) (hN' : N'.IsQuasicoherentOnSite) (k : N ⟶ N') :
-    (Scheme.Modules.pullback (schemeHom B a)).map
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hN' : (SheafOfModules.IsQuasicoherentOnSite N')) (k : N ⟶ N') :
+    (AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B a)).map
           ((restrictModule B Y.obj Y.property).map k) ≫
         (restrictModulePullbackObjIso B a N' hN').hom =
       (restrictModulePullbackObjIso B a N hN).hom ≫
@@ -244,19 +246,19 @@ pullback of the counit; what is left is the naturality of that identification an
 `AlgebraicGeometry.SmallEtale.associatedModuleObjBaseChangeIso_comp`. -/
 public theorem restrictModulePullbackObjIso_comp
     (M : SheafOfModules.{u} (structureSheaf B Z.obj Z.property))
-    (hM : M.IsQuasicoherentOnSite) :
-    (Scheme.Modules.pullback (schemeHom B a)).map
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B a)).map
           (restrictModulePullbackObjIso B b M hM).hom ≫
         (restrictModulePullbackObjIso B a
           ((SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B b)).obj M)
           (isQuasicoherentOnSite_pullback B b M hM)).hom ≫
         (restrictModule B X.obj X.property).map
           ((smallEtalePullbackCompIso B a b).hom.app M) =
-      (Scheme.Modules.pullbackComp (schemeHom B a) (schemeHom B b)).hom.app
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (schemeHom B a) (schemeHom B b)).hom.app
           ((restrictModule B Z.obj Z.property).obj M) ≫
         (restrictModulePullbackObjIso B (a ≫ b) M hM).hom := by
   refine ((associatedModuleAdjunction B X.obj X.property).homEquiv _ _).symm.injective ?_
-  rw [← Category.assoc ((Scheme.Modules.pullback (schemeHom B a)).map
+  rw [← Category.assoc ((AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B a)).map
       (restrictModulePullbackObjIso B b M hM).hom),
     Adjunction.homEquiv_naturality_right_symm, Adjunction.homEquiv_naturality_left_symm,
     homEquiv_symm_restrictModulePullbackObjIso_hom B a _
@@ -283,3 +285,4 @@ public theorem restrictModulePullbackObjIso_comp
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

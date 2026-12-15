@@ -89,14 +89,16 @@ from. No exactness statement is proved by hand.
 * [Stacks Project, Tag 0660](https://stacks.math.columbia.edu/tag/0660)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Opposite Simplicial
 open scoped TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### Reading an augmented simplicial algebra in modules -/
 
@@ -512,3 +514,4 @@ end BaseChange
 end CommAlgCat
 
 end
+end Stacks

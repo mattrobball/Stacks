@@ -78,12 +78,13 @@ global sections of its spectrum.
 * [Stacks Project, Tag 01ZM](https://stacks.math.columbia.edu/tag/01ZM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
-open scoped AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -317,7 +318,7 @@ prescribed point in the base fibre. -/
 private theorem unique_fiber_open_point_maps_to
     {X S T : Scheme.{u}} (f : X ⟶ S) (b : T ⟶ S)
     (x : X) (s : T) (hxs : f x = b s)
-    (V : (pullback f b).Opens) (v : V)
+    (V : (Limits.pullback f b).Opens) (v : V)
     (hfiber : pullback.fst f b ⁻¹' {x} = {V.ι v}) :
     (V.ι ≫ pullback.snd f b) v = s := by
   obtain ⟨z, hz₁, hz₂⟩ := Scheme.Pullback.exists_preimage_pullback x s hxs
@@ -365,16 +366,16 @@ private theorem free_globalSections_pullback_of_projective
         ((Scheme.ΓSpecIso (.of A)).inv ≫ (pullback.snd h₁ ρ).appTop).hom
     Module.Free A Γ((Scheme.Modules.pullback (pullback.fst h₁ ρ)).obj M₁, ⊤) := by
   have := hA
-  let p₁ : pullback h₁ ρ ⟶ U₁ := pullback.fst h₁ ρ
-  let q : pullback h₁ ρ ⟶ Spec (.of A) := pullback.snd h₁ ρ
-  have : IsAffine (pullback h₁ ρ) := by
+  let p₁ : Limits.pullback h₁ ρ ⟶ U₁ := pullback.fst h₁ ρ
+  let q : Limits.pullback h₁ ρ ⟶ Spec (.of A) := pullback.snd h₁ ρ
+  have : IsAffine (Limits.pullback h₁ ρ) := by
     have : IsAffineHom h₁ := isAffineHom_of_isAffine h₁
     exact isAffine_of_isAffineHom q
-  let M₂ : (pullback h₁ ρ).Modules := (Scheme.Modules.pullback p₁).obj M₁
+  let M₂ : (Limits.pullback h₁ ρ).Modules := (Scheme.Modules.pullback p₁).obj M₁
   let R := Γ(V₁, ⊤)
   let B := Γ(U₁, ⊤)
   let I := Γ(Spec (.of A), ⊤)
-  let T := Γ(pullback h₁ ρ, ⊤)
+  let T := Γ(Limits.pullback h₁ ρ, ⊤)
   let σ : A ≃+* I := (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
   have : IsLocalRing I := σ.isLocalRing
   let : Algebra R B := h₁.appTop.hom.toAlgebra
@@ -431,13 +432,13 @@ private theorem free_globalSections_of_iso {X' : Scheme.{u}} (A : Type u) [CommR
 component `h`, then for every `ρ : W ⟶ V` the induced morphism `U ×_V W ⟶ X ×_S W` is étale. -/
 private theorem etale_pullbackLift_baseChange
     {X S V W U : Scheme.{u}} (f : X ⟶ S) (bV : V ⟶ S) (ρ : W ⟶ V)
-    (h : U ⟶ V) (t : U ⟶ pullback f bV) [Etale t]
+    (h : U ⟶ V) (t : U ⟶ Limits.pullback f bV) [Etale t]
     (ht : t ≫ pullback.snd f bV = h)
     (hcomm : (pullback.fst h ρ ≫ t ≫ pullback.fst f bV) ≫ f =
       pullback.snd h ρ ≫ ρ ≫ bV) :
     Etale (pullback.lift (pullback.fst h ρ ≫ t ≫ pullback.fst f bV)
       (pullback.snd h ρ) hcomm) := by
-  let a₂ : pullback h ρ ⟶ pullback (pullback.snd f bV) ρ :=
+  let a₂ : Limits.pullback h ρ ⟶ Limits.pullback (pullback.snd f bV) ρ :=
     pullback.lift (pullback.fst h ρ ≫ t) (pullback.snd h ρ) (by
       rw [Category.assoc, ht]
       exact pullback.condition)
@@ -706,7 +707,7 @@ theorem exists_etale_neighborhood_with_free_globalSections_of_isFiniteType
   have : IsAffine V₁.scheme := hAffineV₁
   obtain ⟨U₂, hU₂, ρ, hρPre, hρclosed, hρb⟩ :=
     exists_elementaryNeighborhood_stalkDescent U₀ hU₀ V₁ hV₁ hAffineV₁ hclosed₀
-  let X' : Scheme.{u} := pullback h₁ ρ
+  let X' : Scheme.{u} := Limits.pullback h₁ ρ
   obtain ⟨x', hx'₁, hx'₂⟩ :=
     Scheme.Pullback.exists_preimage_pullback (f := h₁) (g := ρ) U₁.point
       (IsLocalRing.closedPoint (U₂.scheme.presheaf.stalk U₂.point))
@@ -729,7 +730,7 @@ theorem exists_etale_neighborhood_with_free_globalSections_of_isFiniteType
     dsimp [f₀]
     rw [Category.assoc, pullback.condition]
   let b₁ : V₁.scheme ⟶ S := V₁.toBase ≫ b₀
-  let k₁ : pullback f b₁ ⟶ pullback f b₀ :=
+  let k₁ : Limits.pullback f b₁ ⟶ Limits.pullback f b₀ :=
     (pullbackLeftPullbackSndIso f b₀ V₁.toBase).inv ≫
       pullback.fst (pullback.snd f b₀) V₁.toBase
   have hk₁ : Etale k₁ := by dsimp [k₁]; infer_instance
@@ -740,7 +741,7 @@ theorem exists_etale_neighborhood_with_free_globalSections_of_isFiniteType
       _ = h₁ ≫ V₁.toBase ≫ b₀ := by
         simpa only [Category.assoc] using congrArg (fun z => z ≫ b₀) hcomp₁.symm
       _ = h₁ ≫ b₁ := rfl
-  let t₁ : U₁.scheme ⟶ pullback f b₁ :=
+  let t₁ : U₁.scheme ⟶ Limits.pullback f b₁ :=
     pullback.lift (U₁.toBase ≫ V₀.ι ≫ pullback.fst f b₀) h₁ ht₁comm
   have ht₁snd : t₁ ≫ pullback.snd f b₁ = h₁ := pullback.lift_snd _ _ _
   have ht₁fst : t₁ ≫ pullback.fst f b₁ = U₁.toBase ≫ V₀.ι ≫ pullback.fst f b₀ :=
@@ -767,8 +768,8 @@ theorem exists_etale_neighborhood_with_free_globalSections_of_isFiniteType
     simp only [Category.assoc, pullback.condition, reassoc_of% ht₁snd, pullback.condition_assoc]
   have hcomm : g ≫ f = q ≫ U₂.scheme.fromSpecStalk U₂.point ≫ U₂.toBase := by
     rw [hgt, hcomm₁, hρb₁]
-  let e₃ : pullback f (ρ ≫ b₁) ≅
-      pullback f (U₂.scheme.fromSpecStalk U₂.point ≫ U₂.toBase) :=
+  let e₃ : Limits.pullback f (ρ ≫ b₁) ≅
+      Limits.pullback f (U₂.scheme.fromSpecStalk U₂.point ≫ U₂.toBase) :=
     pullback.congrHom rfl hρb₁
   have he₃fst : e₃.hom ≫
       pullback.fst f (U₂.scheme.fromSpecStalk U₂.point ≫ U₂.toBase) =
@@ -848,3 +849,4 @@ theorem exists_etale_neighborhood_with_free_globalSections_of_isFiniteType
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -113,7 +113,7 @@ include h₁ h₂ in
 def coord₁ : Γ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁, ⊤) :=
   PresheafOfModules.Hom.app
     (pullbackCompHom (firstProj Y L₁ L₂) (lineBundleProj Y L₁) L₁).val (op ⊤)
-    (pullbackGlobalSections (firstProj Y L₁ L₂) (lineBundlePullback Y L₁) (fibreCoordinate Y L₁))
+    (AlgebraicGeometry.pullbackGlobalSections (firstProj Y L₁ L₂) (lineBundlePullback Y L₁) (fibreCoordinate Y L₁))
 
 include h₁ h₂ in
 /-- The second fibre coordinate `z₂`, as a global section of the pullback of `L₂` along the
@@ -122,7 +122,7 @@ def coord₂Pre : Γ((Scheme.Modules.pullback
     (secondProj Y L₁ L₂ ≫ lineBundleProj Y L₂)).obj L₂, ⊤) :=
   PresheafOfModules.Hom.app
     (pullbackCompHom (secondProj Y L₁ L₂) (lineBundleProj Y L₂) L₂).val (op ⊤)
-    (pullbackGlobalSections (secondProj Y L₁ L₂) (lineBundlePullback Y L₂)
+    (AlgebraicGeometry.pullbackGlobalSections (secondProj Y L₁ L₂) (lineBundlePullback Y L₂)
       (fibreCoordinate Y L₂))
 
 include h₁ h₂ in
@@ -192,7 +192,7 @@ include h₁ h₂ in
 def section₁ : Γ((Scheme.Modules.pullback (proj Y L₁ L₂ s)).obj L₁, ⊤) :=
   PresheafOfModules.Hom.app
     (pullbackCompHom (spaceι Y L₁ L₂ s) (totalProj Y L₁ L₂) L₁).val (op ⊤)
-    (pullbackGlobalSections (spaceι Y L₁ L₂ s)
+    (AlgebraicGeometry.pullbackGlobalSections (spaceι Y L₁ L₂ s)
       ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁) (coord₁ Y L₁ L₂))
 
 include h₁ h₂ in
@@ -200,7 +200,7 @@ include h₁ h₂ in
 def section₂ : Γ((Scheme.Modules.pullback (proj Y L₁ L₂ s)).obj L₂, ⊤) :=
   PresheafOfModules.Hom.app
     (pullbackCompHom (spaceι Y L₁ L₂ s) (totalProj Y L₁ L₂) L₂).val (op ⊤)
-    (pullbackGlobalSections (spaceι Y L₁ L₂ s)
+    (AlgebraicGeometry.pullbackGlobalSections (spaceι Y L₁ L₂ s)
       ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂) (coord₂ Y L₁ L₂))
 
 include h₁ h₂ in
@@ -234,7 +234,7 @@ theorem branch₂_eq_zeroScheme :
 include h₁ h₂ in
 /-- The equation vanishes on the zero scheme it cuts out. -/
 theorem pullbackGlobalSections_equation_eq_zero :
-    pullbackGlobalSections (spaceι Y L₁ L₂ s)
+    AlgebraicGeometry.pullbackGlobalSections (spaceι Y L₁ L₂ s)
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨(totalSpace Y L₁ L₂).sheaf.obj, Presheaf.isSheaf_of_isSheaf_comp _
           ((totalSpace Y L₁ L₂).sheaf.obj) (forget₂ CommRingCat RingCat)
@@ -254,14 +254,14 @@ include h₁ h₂ in
 /-- On the zero scheme of the equation the product of the two fibre coordinates agrees with the
 pullback of `s`. -/
 theorem pullbackGlobalSections_coordProduct :
-    pullbackGlobalSections (spaceι Y L₁ L₂ s)
+    AlgebraicGeometry.pullbackGlobalSections (spaceι Y L₁ L₂ s)
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨(totalSpace Y L₁ L₂).sheaf.obj, Presheaf.isSheaf_of_isSheaf_comp _
           ((totalSpace Y L₁ L₂).sheaf.obj) (forget₂ CommRingCat RingCat)
           ((totalSpace Y L₁ L₂).ringCatSheaf.property)⟩).obj
           (((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁))).obj
           (((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂)))) (coordProduct Y L₁ L₂) =
-      pullbackGlobalSections (spaceι Y L₁ L₂ s)
+      AlgebraicGeometry.pullbackGlobalSections (spaceι Y L₁ L₂ s)
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨(totalSpace Y L₁ L₂).sheaf.obj, Presheaf.isSheaf_of_isSheaf_comp _
           ((totalSpace Y L₁ L₂).sheaf.obj) (forget₂ CommRingCat RingCat)
@@ -289,9 +289,9 @@ theorem pullbackTensorSection_proj :
         (pullbackTensorSection (totalProj Y L₁ L₂) L₁ L₂ s) =
       tensorSectionsAt (spaceIdeal Y L₁ L₂ s).subscheme.sheaf.obj
         (spaceIdeal Y L₁ L₂ s).subscheme.ringCatSheaf.property (op ⊤) _ _
-        (pullbackGlobalSections (spaceι Y L₁ L₂ s)
+        (AlgebraicGeometry.pullbackGlobalSections (spaceι Y L₁ L₂ s)
           ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁) (coord₁ Y L₁ L₂))
-        (pullbackGlobalSections (spaceι Y L₁ L₂ s)
+        (AlgebraicGeometry.pullbackGlobalSections (spaceι Y L₁ L₂ s)
           ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂) (coord₂ Y L₁ L₂)) := by
     rw [Stacks.PullbackTensorIso.pullbackTensorSection,
       ← pullbackGlobalSections_coordProduct Y L₁ L₂ s, coordProduct]

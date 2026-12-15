@@ -49,28 +49,30 @@ field is the equation `he`, phrased with `AlgebraicGeometry.functionFieldAlgebra
 * [Stacks Project, Tag 0C1E](https://stacks.math.columbia.edu/tag/0C1E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Order TopologicalSpace Stacks.Divisors
+open _root_.CategoryTheory _root_.IsLocalRing _root_.Order _root_.TopologicalSpace Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Stalk
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (sX : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The local ring at a point of a scheme locally of finite type over a field is essentially of
 finite type over the field. -/
-theorem essFiniteType_stalk_of_locallyOfFiniteType [LocallyOfFiniteType sX] (x : X) :
+theorem essFiniteType_stalk_of_locallyOfFiniteType [AlgebraicGeometry.LocallyOfFiniteType sX] (x : X) :
     letI : Algebra k (X.presheaf.stalk x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
     Algebra.EssFiniteType k (X.presheaf.stalk x) := by
   rw [← specFieldStalkIso_hom_comp_stalkMap sX x]
   let e := (specFieldStalkIso (sX x)).commRingCatIsoToRingEquiv
   change RingHom.EssFiniteType _
-  exact RingHom.EssFiniteType.respectsIso.right _ e (LocallyOfFiniteType.stalkMap sX x)
+  exact RingHom.EssFiniteType.respectsIso.right _ e (AlgebraicGeometry.LocallyOfFiniteType.stalkMap sX x)
 
 /-- The generic point of a prime divisor of a curve is a closed point. -/
 theorem isClosed_singleton_genericPoint_of_isCurve [IsCurve k sX] (Z : PrimeDivisor X) :
@@ -92,7 +94,7 @@ end Stalk
 
 section Curve
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} [IsIntegral X] {sX : X ⟶ Spec (.of k)}
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {sX : X ⟶ AlgebraicGeometry.Spec (.of k)}
   {K : Type u} [Field K] [Algebra k K] {e : K ≃+* X.functionField}
 
 /-- The ring map from the local ring at a point of an integral scheme to a field identified with
@@ -134,7 +136,7 @@ theorem stalkToField_algebraMap
       e (algebraMap k K a) = @algebraMap k X.functionField _ _ (functionFieldAlgebra k sX) a)
     (x : X) (a : k) :
     stalkToField e x
-        (((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.presheaf.germ ⊤ x trivial).hom a) =
+        (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.presheaf.germ ⊤ x trivial).hom a) =
       algebraMap k K a := by
   have : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
   apply e.injective
@@ -148,12 +150,12 @@ theorem germToFunctionField_appLE
       e (algebraMap k K a) = @algebraMap k X.functionField _ _ (functionFieldAlgebra k sX) a)
     (U : X.Opens) [Nonempty U] (a : k) :
     e.symm (X.germToFunctionField U
-        (((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appLE ⊤ U le_top).hom a)) =
+        (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appLE ⊤ U le_top).hom a)) =
       algebraMap k K a := by
   have : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
   apply e.injective
   rw [RingEquiv.apply_symm_apply, he]
-  change _ = (X.presheaf.germ ⊤ _ _).hom (sX.appTop.hom ((Scheme.ΓSpecIso (.of k)).inv.hom a))
+  change _ = (X.presheaf.germ ⊤ _ _).hom (sX.appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom a))
   rw [← X.presheaf.germ_res_apply (homOfLE le_top) (genericPoint X)]
   rfl
 
@@ -172,10 +174,10 @@ theorem exists_D_stalkToField_eq_smul
       KaehlerDifferential.D k K (stalkToField e _ u) =
         stalkToField e _ h • KaehlerDifferential.D k K (stalkToField e _ s) := by
   let : Algebra k (X.presheaf.stalk Z.genericPoint) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫
       X.presheaf.germ ⊤ Z.genericPoint trivial).hom.toAlgebra
   let : Algebra k (ResidueField (X.presheaf.stalk Z.genericPoint)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.Γevaluation Z.genericPoint).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.Γevaluation Z.genericPoint).hom.toAlgebra
   have : IsScalarTower k (X.presheaf.stalk Z.genericPoint)
       (ResidueField (X.presheaf.stalk Z.genericPoint)) :=
     IsScalarTower.of_algebraMap_eq' rfl
@@ -210,7 +212,7 @@ form a `K`-vector space spanned by any nonzero element. -/
 theorem exists_eq_smul_of_ne_zero
     (he : ∀ a : k,
       e (algebraMap k K a) = @algebraMap k X.functionField _ _ (functionFieldAlgebra k sX) a)
-    [IsLocallyNoetherian X] [IsNormal X] (Z : PrimeDivisor X) {w : Ω[K⁄k]} (hw : w ≠ 0)
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (Z : PrimeDivisor X) {w : Ω[K⁄k]} (hw : w ≠ 0)
     (v : Ω[K⁄k]) : ∃ c : K, v = c • w := by
   have := Stacks.AlgebraicGeometry.UnitsNormalProper.isDiscreteValuationRing_stalk
     Z.coheight_genericPoint
@@ -227,7 +229,7 @@ end Curve
 
 section Order
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X]
 
 /-- The order of vanishing at a prime divisor of the image of an irreducible element of the
 local ring is one. -/
@@ -236,7 +238,7 @@ theorem ord_algebraMap_eq_one_of_irreducible (Z : PrimeDivisor X)
     X.ord (algebraMap _ X.functionField ϖ) Z.genericPoint = 1 := by
   have := Stacks.AlgebraicGeometry.UnitsNormalProper.isDiscreteValuationRing_stalk
     Z.coheight_genericPoint
-  exact Scheme.ord_algebraMap_irreducible hϖ
+  exact AlgebraicGeometry.Scheme.ord_algebraMap_irreducible hϖ
 
 /-- A rational function of order one at a prime divisor is the image of a generator of the
 maximal ideal of the local ring. -/
@@ -248,7 +250,7 @@ theorem exists_maximalIdeal_eq_span_of_ord_eq_one (Z : PrimeDivisor X) {f : X.fu
   have := Stacks.AlgebraicGeometry.UnitsNormalProper.isDiscreteValuationRing_stalk
     Z.coheight_genericPoint
   have : Ring.KrullDimLE 1 (X.presheaf.stalk Z.genericPoint) :=
-    krullDimLE_of_coheight_le Z.coheight_genericPoint.le
+    AlgebraicGeometry.krullDimLE_of_coheight_le Z.coheight_genericPoint.le
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible (X.presheaf.stalk Z.genericPoint)
   have hf0 : f ≠ 0 := by
     rintro rfl
@@ -256,8 +258,8 @@ theorem exists_maximalIdeal_eq_span_of_ord_eq_one (Z : PrimeDivisor X) {f : X.fu
   have hϖ1 := ord_algebraMap_eq_one_of_irreducible Z hϖ
   have hϖ0 : algebraMap _ X.functionField ϖ ≠ 0 :=
     (map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr hϖ.ne_zero
-  rw [Scheme.ord_eq_iff Z.coheight_genericPoint hϖ0] at hϖ1
-  rw [Scheme.ord_eq_iff Z.coheight_genericPoint hf0] at hf
+  rw [AlgebraicGeometry.Scheme.ord_eq_iff Z.coheight_genericPoint hϖ0] at hϖ1
+  rw [AlgebraicGeometry.Scheme.ord_eq_iff Z.coheight_genericPoint hf0] at hf
   obtain ⟨v, hv⟩ := Ring.associated_of_ordFrac_eq (R := X.presheaf.stalk Z.genericPoint) _ _
     (hϖ1.trans hf.symm)
   refine ⟨v * ϖ, (IsDiscreteValuationRing.irreducible_iff_uniformizer _).mp
@@ -280,8 +282,8 @@ end Order
 
 section Divisor
 
-variable {k : Type u} [Field k] [PerfectField k] {X : Scheme.{u}} {sX : X ⟶ Spec (.of k)}
-  [IsCurve k sX] [IsNormal X] [IsLocallyNoetherian X]
+variable {k : Type u} [Field k] [PerfectField k] {X : AlgebraicGeometry.Scheme.{u}} {sX : X ⟶ AlgebraicGeometry.Spec (.of k)}
+  [IsCurve k sX] [IsNormal X] [AlgebraicGeometry.IsLocallyNoetherian X]
   {K : Type u} [Field K] [Algebra k K] {e : K ≃+* X.functionField}
 
 /-- At every prime divisor, a rational differential is a multiple of the differential of a
@@ -334,9 +336,9 @@ theorem ord_eq_of_eq_smul_D
     apply smul_left_injective K hdt'
     simp only [mul_smul, ← hh, ← hg, ← hg']
   have hu := IsUnit.of_mul_eq_one h' hunit
-  rw [← hgg, e.map_mul, apply_stalkToField, Scheme.ord_mul (RingEquiv.map_ne_zero_iff e |>.mpr hg0)
+  rw [← hgg, e.map_mul, apply_stalkToField, AlgebraicGeometry.Scheme.ord_mul (RingEquiv.map_ne_zero_iff e |>.mpr hg0)
     ((map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr hu.ne_zero),
-    Scheme.ord_algebraMap_eq_zero_of_isUnit hu, add_zero]
+    AlgebraicGeometry.Scheme.ord_algebraMap_eq_zero_of_isUnit hu, add_zero]
 
 /-- **Uniformizers on an affine chart.** Let `U` be an affine open containing the generic point
 of a prime divisor `Z`, let `S` generate its ring of sections over `k`, and let `b₀` be a section
@@ -345,10 +347,10 @@ zero at `Z`, then `d b₀` is a unit multiple of `dt` for every `t` of order one
 theorem exists_isUnit_D_eq_smul_D
     (he : ∀ a : k,
       e (algebraMap k K a) = @algebraMap k X.functionField _ _ (functionFieldAlgebra k sX) a)
-    (Z : PrimeDivisor X) {U : X.Opens} (hU : IsAffineOpen U) (hZU : Z.genericPoint ∈ U)
+    (Z : PrimeDivisor X) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hZU : Z.genericPoint ∈ U)
     [Nonempty U] (S : Set Γ(X, U))
     (hS : letI : Algebra k Γ(X, U) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appLE ⊤ U le_top).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appLE ⊤ U le_top).hom.toAlgebra
       Algebra.adjoin k S = ⊤)
     (b₀ : Γ(X, U)) (r : Γ(X, U) → K)
     (hr : ∀ b ∈ S, KaehlerDifferential.D k K (e.symm (X.germToFunctionField U b)) =
@@ -360,14 +362,14 @@ theorem exists_isUnit_D_eq_smul_D
       KaehlerDifferential.D k K (e.symm (X.germToFunctionField U b₀)) =
         stalkToField e _ c • KaehlerDifferential.D k K t := by
   let : Algebra k Γ(X, U) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appLE ⊤ U le_top).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appLE ⊤ U le_top).hom.toAlgebra
   set w := KaehlerDifferential.D k K (e.symm (X.germToFunctionField U b₀))
   let ι := stalkToField e Z.genericPoint
   let ρ := (X.presheaf.germ U Z.genericPoint hZU).hom
   have hιρ : ∀ b, ι (ρ b) = e.symm (X.germToFunctionField U b) := fun b => by
     apply e.injective
     simp only [ι, ρ, apply_stalkToField, RingEquiv.apply_symm_apply,
-      Scheme.algebraMap_germ_eq_germToFunctionField]
+      AlgebraicGeometry.Scheme.algebraMap_germ_eq_germToFunctionField]
   let P : X.presheaf.stalk Z.genericPoint → Prop := fun o =>
     ∃ h, KaehlerDifferential.D k K (ι o) = ι h • w
   have hPmul : ∀ o₁ o₂, P o₁ → P o₂ → P (o₁ * o₂) := by
@@ -454,18 +456,18 @@ theorem mem_weilDivisor_of_isDivisorOfRationalDifferential
   rcases isEmpty_or_nonempty (PrimeDivisor X) with hX | ⟨⟨Z₀⟩⟩
   · exact ⟨Set.univ, isOpen_univ, trivial, Set.toFinite _⟩
   obtain ⟨U, hU, hxU, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : X.Opens) from trivial)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : X.Opens) from trivial)
   have : Nonempty U := ⟨⟨x, hxU⟩⟩
   let : Algebra k Γ(X, U) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appLE ⊤ U le_top).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appLE ⊤ U le_top).hom.toAlgebra
   have hftA : RingHom.FiniteType (algebraMap k Γ(X, U)) := by
-    change (((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appLE ⊤ U le_top).hom).FiniteType
-    exact (sX.finiteType_appLE (isAffineOpen_top _) hU le_top).comp
+    change (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appLE ⊤ U le_top).hom).FiniteType
+    exact (sX.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) hU le_top).comp
       (RingHom.FiniteType.of_surjective _
-        (Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv.surjective)
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv.surjective)
   have : Algebra.FiniteType k Γ(X, U) := RingHom.finiteType_algebraMap.mp hftA
   obtain ⟨S, hS⟩ := Algebra.FiniteType.out (R := k) (A := Γ(X, U))
-  have := functionField_isFractionRing_of_isAffineOpen X U hU
+  have := AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen X U hU
   obtain ⟨b₀, hb₀⟩ : ∃ b₀ : Γ(X, U),
       KaehlerDifferential.D k K (e.symm (X.germToFunctionField U b₀)) ≠ 0 := by
     by_contra! h
@@ -506,9 +508,9 @@ theorem mem_weilDivisor_of_isDivisorOfRationalDifferential
   have hωc : ω = (g₀ * stalkToField e _ c) • KaehlerDifferential.D k K t := by
     rw [hg₀, hcw, smul_smul]
   rw [hn Z t _ ht hωc, e.map_mul, apply_stalkToField,
-    Scheme.ord_mul (RingEquiv.map_ne_zero_iff e |>.mpr hg₀0)
+    AlgebraicGeometry.Scheme.ord_mul (RingEquiv.map_ne_zero_iff e |>.mpr hg₀0)
       ((map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr hc.ne_zero), h0 hZV₀,
-    Scheme.ord_algebraMap_eq_zero_of_isUnit hc, add_zero]
+    AlgebraicGeometry.Scheme.ord_algebraMap_eq_zero_of_isUnit hc, add_zero]
 
 /-- **Stacks 09U0.** A nonzero rational differential `ω` on a normal curve over a perfect field
 has a unique divisor of zeros and poles: there is exactly one Weil divisor whose coefficient at
@@ -516,8 +518,8 @@ every prime divisor `Z` is the order of vanishing at `Z` of `g`, for every prese
 `ω = g · dt` with `t` of order one at `Z`. -/
 @[stacks 09U0 "the divisor of zeros and poles of ω exists and is unique on a normal curve"]
 theorem existsUnique_isDivisorOfRationalDifferential
-    (k : Type u) [Field k] [PerfectField k] {X : Scheme.{u}} (sX : X ⟶ Spec (.of k))
-    [IsCurve k sX] [IsNormal X] [IsLocallyNoetherian X]
+    (k : Type u) [Field k] [PerfectField k] {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k sX] [IsNormal X] [AlgebraicGeometry.IsLocallyNoetherian X]
     {K : Type u} [Field K] [Algebra k K] (e : K ≃+* X.functionField)
     (he : ∀ a : k,
       e (algebraMap k K a) = @algebraMap k X.functionField _ _ (functionFieldAlgebra k sX) a)
@@ -538,8 +540,8 @@ theorem existsUnique_isDivisorOfRationalDifferential
 a divisor of zeros and poles. -/
 @[stacks 09U0 "the divisor of zeros and poles of ω exists on a normal curve"]
 theorem exists_isDivisorOfRationalDifferential_of_isCurve
-    (k : Type u) [Field k] [PerfectField k] {X : Scheme.{u}} (sX : X ⟶ Spec (.of k))
-    [IsCurve k sX] [IsNormal X] [IsLocallyNoetherian X]
+    (k : Type u) [Field k] [PerfectField k] {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k sX] [IsNormal X] [AlgebraicGeometry.IsLocallyNoetherian X]
     {K : Type u} [Field K] [Algebra k K] (e : K ≃+* X.functionField)
     (he : ∀ a : k,
       e (algebraMap k K a) = @algebraMap k X.functionField _ _ (functionFieldAlgebra k sX) a)
@@ -552,3 +554,4 @@ end Divisor
 end AlgebraicGeometry
 
 end
+end Stacks

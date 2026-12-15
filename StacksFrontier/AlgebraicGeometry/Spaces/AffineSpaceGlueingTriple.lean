@@ -62,9 +62,10 @@ is an affine morphism, which is a property of the square and not of the triple.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -74,7 +75,7 @@ namespace BeauvilleLaszlo.Space
 
 section Restrict
 
-variable {B : BigFppfSite.{u}} {U' U : Scheme.{u}} {hU' : B.Contains U'} {hU : B.Contains U}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {U' U : Scheme.{u}} {hU' : B.Contains U'} {hU : B.Contains U}
   {gU : B.obj hU' ⟶ B.obj hU}
 
 /-- **The restriction of the algebraic space of a site object is the algebraic space of its base
@@ -82,9 +83,9 @@ change.** This is `CategoryTheory.OverShriek.restrictYonedaIso`, which identifie
 of a representable presheaf with the presheaf represented by the base change of the representing
 object, transported into the category of algebraic spaces over `U'` along the fully faithful
 inclusion of that full subcategory of presheaves. -/
-noncomputable def restrictSchemeSpaceIso (A : BigFppfOver B U hU) :
-    schemeSpace ((Over.pullback gU).obj A) ≅
-      (baseChange B U' U hU' hU gU).obj (schemeSpace A) where
+noncomputable def restrictSchemeSpaceIso (A : AlgebraicGeometry.BigFppfOver B U hU) :
+    AlgebraicGeometry.schemeSpace ((Over.pullback gU).obj A) ≅
+      (baseChange B U' U hU' hU gU).obj (AlgebraicGeometry.schemeSpace A) where
   hom := ObjectProperty.homMk (CategoryTheory.OverShriek.restrictYonedaIso gU A).hom
   inv := ObjectProperty.homMk (CategoryTheory.OverShriek.restrictYonedaIso gU A).inv
   hom_inv_id := ObjectProperty.hom_ext _
@@ -94,7 +95,7 @@ noncomputable def restrictSchemeSpaceIso (A : BigFppfOver B U hU) :
 
 /-- The morphism of presheaves underlying `BeauvilleLaszlo.Space.restrictSchemeSpaceIso` is the
 comparison isomorphism of `CategoryTheory.OverShriek.restrictYonedaIso`. -/
-theorem restrictSchemeSpaceIso_hom_hom (A : BigFppfOver B U hU) :
+theorem restrictSchemeSpaceIso_hom_hom (A : AlgebraicGeometry.BigFppfOver B U hU) :
     (restrictSchemeSpaceIso (U' := U') (hU' := hU') (gU := gU) A).hom.hom =
       (CategoryTheory.OverShriek.restrictYonedaIso gU A).hom :=
   rfl
@@ -105,7 +106,7 @@ end Restrict
 
 section Triple
 
-variable (B : BigFppfSite.{u}) (U' U X' : Scheme.{u}) (hU' : B.Contains U')
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (U' U X' : Scheme.{u}) (hU' : B.Contains U')
   (hU : B.Contains U) (hX' : B.Contains X')
   (gU : B.obj hU' ⟶ B.obj hU)
   (gX' : B.obj hU' ⟶ B.obj hX')
@@ -120,23 +121,23 @@ Both structure arrows are comparison isomorphisms, hence invertible with no argu
 it is `BeauvilleLaszlo.Space.restrictSchemeSpaceIso` for `gU`, and over `X'` it is `chain`
 followed by the same comparison isomorphism for `gX'`. -/
 noncomputable def glueingDataOfRestrictionIso
-    (A : BigFppfOver B U hU) (A' : BigFppfOver B X' hX')
+    (A : AlgebraicGeometry.BigFppfOver B U hU) (A' : AlgebraicGeometry.BigFppfOver B X' hX')
     (chain : (Over.pullback gU).obj A ≅ (Over.pullback gX').obj A') :
     GlueingData B U' U X' hU' hU hX' gU gX' :=
-  ⟨⟨⟨schemeSpace ((Over.pullback gU).obj A), schemeSpace A,
+  ⟨⟨⟨AlgebraicGeometry.schemeSpace ((Over.pullback gU).obj A), AlgebraicGeometry.schemeSpace A,
       (restrictSchemeSpaceIso (U' := U') (hU' := hU') (gU := gU) A).hom⟩,
-    schemeSpace A',
-    ((schemeSpaceFunctor B U' hU').mapIso chain ≪≫
+    AlgebraicGeometry.schemeSpace A',
+    ((AlgebraicGeometry.schemeSpaceFunctor B U' hU').mapIso chain ≪≫
       restrictSchemeSpaceIso (U' := U') (hU' := hU') (gU := gX') A').hom⟩,
     ⟨inferInstanceAs (IsIso
         (restrictSchemeSpaceIso (U' := U') (hU' := hU') (gU := gU) A).hom),
-      inferInstanceAs (IsIso ((schemeSpaceFunctor B U' hU').mapIso chain ≪≫
+      inferInstanceAs (IsIso ((AlgebraicGeometry.schemeSpaceFunctor B U' hU').mapIso chain ≪≫
         restrictSchemeSpaceIso (U' := U') (hU' := hU') (gU := gX') A').hom)⟩⟩
 
 /-- The structure arrow over `U` of `BeauvilleLaszlo.Space.glueingDataOfRestrictionIso` is the
 comparison isomorphism of the restriction of `A`. -/
 theorem glueingDataOfRestrictionIso_obj_left_hom
-    (A : BigFppfOver B U hU) (A' : BigFppfOver B X' hX')
+    (A : AlgebraicGeometry.BigFppfOver B U hU) (A' : AlgebraicGeometry.BigFppfOver B X' hX')
     (chain : (Over.pullback gU).obj A ≅ (Over.pullback gX').obj A') :
     (glueingDataOfRestrictionIso B U' U X' hU' hU hX' gU gX' A A' chain).obj.left.hom =
       (restrictSchemeSpaceIso (U' := U') (hU' := hU') (gU := gU) A).hom :=
@@ -145,10 +146,10 @@ theorem glueingDataOfRestrictionIso_obj_left_hom
 /-- The structure arrow over `X'` of `BeauvilleLaszlo.Space.glueingDataOfRestrictionIso` is
 `chain` followed by the comparison isomorphism of the restriction of `A'`. -/
 theorem glueingDataOfRestrictionIso_obj_hom
-    (A : BigFppfOver B U hU) (A' : BigFppfOver B X' hX')
+    (A : AlgebraicGeometry.BigFppfOver B U hU) (A' : AlgebraicGeometry.BigFppfOver B X' hX')
     (chain : (Over.pullback gU).obj A ≅ (Over.pullback gX').obj A') :
     (glueingDataOfRestrictionIso B U' U X' hU' hU hX' gU gX' A A' chain).obj.hom =
-      schemeSpaceMap chain.hom ≫
+      AlgebraicGeometry.schemeSpaceMap chain.hom ≫
         (restrictSchemeSpaceIso (U' := U') (hU' := hU') (gU := gX') A').hom :=
   rfl
 
@@ -156,33 +157,33 @@ theorem glueingDataOfRestrictionIso_obj_hom
 algebraic space of `A`. -/
 @[simp]
 theorem overU_glueingDataOfRestrictionIso
-    (A : BigFppfOver B U hU) (A' : BigFppfOver B X' hX')
+    (A : AlgebraicGeometry.BigFppfOver B U hU) (A' : AlgebraicGeometry.BigFppfOver B X' hX')
     (chain : (Over.pullback gU).obj A ≅ (Over.pullback gX').obj A') :
     (overU B U' U X' hU' hU hX' gU gX').obj
         (glueingDataOfRestrictionIso B U' U X' hU' hU hX' gU gX' A A' chain) =
-      schemeSpace A :=
+      AlgebraicGeometry.schemeSpace A :=
   rfl
 
 /-- The middle component of `BeauvilleLaszlo.Space.glueingDataOfRestrictionIso` is the algebraic
 space of the base change of `A` to `U'`. -/
 @[simp]
 theorem overU'_glueingDataOfRestrictionIso
-    (A : BigFppfOver B U hU) (A' : BigFppfOver B X' hX')
+    (A : AlgebraicGeometry.BigFppfOver B U hU) (A' : AlgebraicGeometry.BigFppfOver B X' hX')
     (chain : (Over.pullback gU).obj A ≅ (Over.pullback gX').obj A') :
     (overU' B U' U X' hU' hU hX' gU gX').obj
         (glueingDataOfRestrictionIso B U' U X' hU' hU hX' gU gX' A A' chain) =
-      schemeSpace ((Over.pullback gU).obj A) :=
+      AlgebraicGeometry.schemeSpace ((Over.pullback gU).obj A) :=
   rfl
 
 /-- The component over `X'` of `BeauvilleLaszlo.Space.glueingDataOfRestrictionIso` is the
 algebraic space of `A'`. -/
 @[simp]
 theorem overX'_glueingDataOfRestrictionIso
-    (A : BigFppfOver B U hU) (A' : BigFppfOver B X' hX')
+    (A : AlgebraicGeometry.BigFppfOver B U hU) (A' : AlgebraicGeometry.BigFppfOver B X' hX')
     (chain : (Over.pullback gU).obj A ≅ (Over.pullback gX').obj A') :
     (overX' B U' U X' hU' hU hX' gU gX').obj
         (glueingDataOfRestrictionIso B U' U X' hU' hU hX' gU gX' A A' chain) =
-      schemeSpace A' :=
+      AlgebraicGeometry.schemeSpace A' :=
   rfl
 
 /-- **The assembled triple has affine components.** Each of the three components is the algebraic
@@ -190,11 +191,11 @@ space of an object of the big fppf category, so each is an affine algebraic spac
 that object's underlying scheme is affine, by
 `AlgebraicGeometry.Space.isAffineSpace_yoneda`. -/
 theorem affineComponents_glueingDataOfRestrictionIso
-    (A : BigFppfOver B U hU) (A' : BigFppfOver B X' hX')
+    (A : AlgebraicGeometry.BigFppfOver B U hU) (A' : AlgebraicGeometry.BigFppfOver B X' hX')
     (chain : (Over.pullback gU).obj A ≅ (Over.pullback gX').obj A')
-    (hA : IsAffine ((BigFppfOver.toScheme B U hU).obj A))
-    (hA' : IsAffine ((BigFppfOver.toScheme B X' hX').obj A'))
-    (hAU' : IsAffine ((BigFppfOver.toScheme B U' hU').obj ((Over.pullback gU).obj A))) :
+    (hA : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B U hU).obj A))
+    (hA' : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B X' hX').obj A'))
+    (hAU' : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B U' hU').obj ((Over.pullback gU).obj A))) :
     affineComponents B U' U X' hU' hU hX' gU gX'
       (glueingDataOfRestrictionIso B U' U X' hU' hU hX' gU gX' A A' chain) :=
   ⟨AlgebraicGeometry.Space.isAffineSpace_yoneda B U hU A hA,
@@ -207,18 +208,19 @@ hypotheses about the two given objects alone, the affineness of the middle compo
 supplied by `AlgebraicGeometry.BigFppfOver.isAffine_toScheme_obj_pullback` from the one extra
 input it needs: that `U' → U` is an affine morphism. -/
 theorem affineComponents_glueingDataOfRestrictionIso_of_isAffineHom
-    (A : BigFppfOver B U hU) (A' : BigFppfOver B X' hX')
+    (A : AlgebraicGeometry.BigFppfOver B U hU) (A' : AlgebraicGeometry.BigFppfOver B X' hX')
     (chain : (Over.pullback gU).obj A ≅ (Over.pullback gX').obj A')
     (hgU : IsAffineHom (B.inclusion.map gU))
-    (hA : IsAffine ((BigFppfOver.toScheme B U hU).obj A))
-    (hA' : IsAffine ((BigFppfOver.toScheme B X' hX').obj A')) :
+    (hA : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B U hU).obj A))
+    (hA' : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B X' hX').obj A')) :
     affineComponents B U' U X' hU' hU hX' gU gX'
       (glueingDataOfRestrictionIso B U' U X' hU' hU hX' gU gX' A A' chain) :=
   affineComponents_glueingDataOfRestrictionIso B U' U X' hU' hU hX' gU gX' A A' chain hA hA'
-    (BigFppfOver.isAffine_toScheme_obj_pullback B U U' hU hU' gU hgU A hA)
+    (AlgebraicGeometry.BigFppfOver.isAffine_toScheme_obj_pullback B U U' hU hU' gU hgU A hA)
 
 end Triple
 
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

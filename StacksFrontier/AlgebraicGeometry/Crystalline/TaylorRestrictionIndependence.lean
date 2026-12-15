@@ -86,6 +86,7 @@ from the pointed site to `Cris(X/S)` recorded in the "What is and is not proved"
 * [Stacks Project, Tag 07JE](https://stacks.math.columbia.edu/tag/07JE)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -95,9 +96,9 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u uI v w
 
@@ -308,3 +309,4 @@ end Series
 end Crystalline
 
 end
+end Stacks

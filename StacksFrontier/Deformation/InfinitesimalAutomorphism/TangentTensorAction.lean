@@ -51,6 +51,7 @@ cofibered in groupoids.
 * [Stacks Project, Tag 06JY](https://stacks.math.columbia.edu/tag/06JY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -58,7 +59,7 @@ namespace Deformation
 /-! ### The two descriptions of the acting group -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -93,3 +94,4 @@ end
 end Deformation
 
 end
+end Stacks

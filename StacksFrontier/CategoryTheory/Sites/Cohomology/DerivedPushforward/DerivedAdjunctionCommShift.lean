@@ -46,7 +46,7 @@ variable {A B D : Type*} [Category A] [Category B] [Category D]
 omit [HasZeroObject B] [HasBinaryBiproducts B] in
 /-- A translate of a complex which is K-flat for `F` is K-flat for `F`: the total complex of
 `F(G, K[n])` is the translate of that of `F(G, K)`. -/
-theorem kFlat_shift {K : CochainComplex B ℤ} (hK : KFlat F K) (n : ℤ) : KFlat F (K⟦n⟧) := by
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.kFlat_shift {K : CochainComplex B ℤ} (hK : Stacks.CochainComplex.KFlatBifunctor.KFlat F K) (n : ℤ) : Stacks.CochainComplex.KFlatBifunctor.KFlat F (K⟦n⟧) := by
   intro G hG
   have h := hK G hG
   rw [← HomotopyCategory.quotient_obj_mem_subcategoryAcyclic_iff_acyclic] at h ⊢
@@ -62,7 +62,7 @@ universe v u w v' u' w'
 
 namespace Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
-variable {Y : RingedSite.{u', v', w'}}
+variable {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [HasSheafify Y.J AddCommGrpCat.{w'}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}]
@@ -86,7 +86,7 @@ open AlgebraicGeometry.RingedToposHom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -113,7 +113,7 @@ instance essSurj_isKFlat_ι_comp_Qh :
 omit [IsGrothendieckAbelian.{w}
   (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))] in
 /-- The comparison map `Lf^* ∘ Q ⟶ Q ∘ f^*` is invertible on a K-flat complex with flat terms. -/
-private theorem isIso_derivedPullbackComparison_app_of_isKFlat (f : RingedToposHom X Y)
+private theorem isIso_derivedPullbackComparison_app_of_isKFlat (f : AlgebraicGeometry.RingedToposHom X Y)
     {M : HomotopyCategory
       (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))
       (ComplexShape.up ℤ)} (hM : IsKFlat M) :
@@ -123,7 +123,7 @@ private theorem isIso_derivedPullbackComparison_app_of_isKFlat (f : RingedToposH
 
 /-- Where the comparison map is invertible, the unit of `Lf^* ⊣ Rf_*` is the degreewise unit
 followed by the comparison maps of `Rf_*` and of `Lf^*`. -/
-private theorem derivedAdjunction_unit_app_eq (f : RingedToposHom X Y)
+private theorem derivedAdjunction_unit_app_eq (f : AlgebraicGeometry.RingedToposHom X Y)
     (M : HomotopyCategory
       (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))
       (ComplexShape.up ℤ)) [IsIso ((derivedPullbackComparison f).app M)] :
@@ -137,7 +137,7 @@ private theorem derivedAdjunction_unit_app_eq (f : RingedToposHom X Y)
   exact derivedPullbackPushforwardAdjunction_unit_fac f (kFlatLeftDerivedPullback f) M
 
 /-- **The unit of `Lf^* ⊣ Rf_*` commutes with the shift.** -/
-instance derivedAdjunction_unit_commShift (f : RingedToposHom X Y) :
+instance derivedAdjunction_unit_commShift (f : AlgebraicGeometry.RingedToposHom X Y) :
     NatTrans.CommShift (derivedAdjunction f).unit ℤ := by
   let P := IsKFlat (Y := Y)
   let Qh := (DerivedCategory.Qh : HomotopyCategory
@@ -163,9 +163,9 @@ instance derivedAdjunction_unit_commShift (f : RingedToposHom X Y) :
     exact NatIso.isIso_of_isIso_app _
   have : NatTrans.CommShift (inv C) ℤ := NatTrans.CommShift.of_isIso C ℤ
   have : NatTrans.CommShift (pullbackAdjPushforwardMapHomotopy f).unit ℤ :=
-    Adjunction.commShift_mapHomotopyCategory_unit (pullbackAdjPushforwardModules f)
-  refine NatTrans.commShift_of_whiskerLeft (P.ι ⋙ Qh) _ ?_
-  refine NatTrans.commShift_of_eq (θ :=
+    CategoryTheory.Adjunction.commShift_mapHomotopyCategory_unit (pullbackAdjPushforwardModules f)
+  refine CategoryTheory.NatTrans.commShift_of_whiskerLeft (P.ι ⋙ Qh) _ ?_
+  refine CategoryTheory.NatTrans.commShift_of_eq (θ :=
     (P.ι ⋙ Qh).rightUnitor.hom ≫ Functor.whiskerLeft P.ι Qh.leftUnitor.inv ≫
       Functor.whiskerLeft P.ι (Functor.whiskerRight (pullbackAdjPushforwardMapHomotopy f).unit Qh) ≫
       Functor.whiskerLeft P.ι (Functor.associator pb pf Qh).hom ≫
@@ -189,7 +189,7 @@ instance derivedAdjunction_unit_commShift (f : RingedToposHom X Y) :
 
 /-- **The adjunction `Lf^* ⊣ Rf_*` of Stacks 07A6 is compatible with the shifts** of the two
 derived categories, for the shifts `Lf^*` and `Rf_*` carry as total derived functors. -/
-instance derivedAdjunction_commShift (f : RingedToposHom X Y) :
+instance derivedAdjunction_commShift (f : AlgebraicGeometry.RingedToposHom X Y) :
     (derivedAdjunction f).CommShift ℤ :=
   Adjunction.CommShift.mk' _ _ inferInstance
 

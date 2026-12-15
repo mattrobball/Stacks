@@ -24,19 +24,21 @@ This is the form of the conclusion of Remark 0H1E, which chains several such equ
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Pretriangulated
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
 /-- **An equivalence of `R`-linear triangulated categories**: an equivalence of categories whose
 functor commutes with the shifts, is a triangulated functor and is `R`-linear. -/
-structure LinearTriangulatedEquivalence (R : Type w) [Ring R] (C : Type u₁) [Category.{v₁} C]
-    [HasZeroObject C] [Preadditive C] [HasShift C ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive]
-    [Pretriangulated C] [Linear R C]
-    (D : Type u₂) [Category.{v₂} D] [HasZeroObject D] [Preadditive D] [HasShift D ℤ]
-    [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [Linear R D] where
+structure LinearTriangulatedEquivalence (R : Type w) [Ring R] (C : Type u₁) [CategoryTheory.Category.{v₁} C]
+    [HasZeroObject C] [CategoryTheory.Preadditive C] [CategoryTheory.HasShift C ℤ] [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
+    [CategoryTheory.Pretriangulated C] [CategoryTheory.Linear R C]
+    (D : Type u₂) [CategoryTheory.Category.{v₂} D] [HasZeroObject D] [CategoryTheory.Preadditive D] [CategoryTheory.HasShift D ℤ]
+    [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D] [CategoryTheory.Linear R D] where
   /-- The underlying equivalence of categories. -/
   equivalence : C ≌ D
   /-- The functor commutes with the shifts. -/
@@ -49,18 +51,18 @@ structure LinearTriangulatedEquivalence (R : Type w) [Ring R] (C : Type u₁) [C
 namespace LinearTriangulatedEquivalence
 
 variable {R : Type w} [Ring R]
-  {C : Type u₁} [Category.{v₁} C] [HasZeroObject C] [Preadditive C] [HasShift C ℤ]
-  [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] [Linear R C]
-  {D : Type u₂} [Category.{v₂} D] [HasZeroObject D] [Preadditive D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [Linear R D]
-  {E : Type u₃} [Category.{v₃} E] [HasZeroObject E] [Preadditive E] [HasShift E ℤ]
-  [∀ n : ℤ, (shiftFunctor E n).Additive] [Pretriangulated E] [Linear R E]
+  {C : Type u₁} [CategoryTheory.Category.{v₁} C] [HasZeroObject C] [CategoryTheory.Preadditive C] [CategoryTheory.HasShift C ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C] [CategoryTheory.Linear R C]
+  {D : Type u₂} [CategoryTheory.Category.{v₂} D] [HasZeroObject D] [CategoryTheory.Preadditive D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D] [CategoryTheory.Linear R D]
+  {E : Type u₃} [CategoryTheory.Category.{v₃} E] [HasZeroObject E] [CategoryTheory.Preadditive E] [CategoryTheory.HasShift E ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor E n).Additive] [CategoryTheory.Pretriangulated E] [CategoryTheory.Linear R E]
 
 attribute [instance] commShift isTriangulated linear
 
 /-- The identity equivalence. -/
 def refl : LinearTriangulatedEquivalence R C C where
-  equivalence := Equivalence.refl
+  equivalence := CategoryTheory.Equivalence.refl
   commShift := inferInstanceAs ((𝟭 C).CommShift ℤ)
   isTriangulated := inferInstanceAs (𝟭 C).IsTriangulated
   linear := inferInstanceAs ((𝟭 C).Linear R)
@@ -75,7 +77,7 @@ def symm (e : LinearTriangulatedEquivalence R C D) : LinearTriangulatedEquivalen
   isTriangulated := by
     let := e.equivalence.commShiftInverse ℤ
     have := e.equivalence.commShift_of_functor ℤ
-    have : e.equivalence.IsTriangulated := Equivalence.IsTriangulated.mk' _ e.isTriangulated
+    have : e.equivalence.IsTriangulated := CategoryTheory.Equivalence.IsTriangulated.mk' _ e.isTriangulated
     exact inferInstanceAs e.equivalence.inverse.IsTriangulated
   linear := inferInstanceAs (e.equivalence.inverse.Linear R)
 
@@ -90,3 +92,4 @@ def trans (e : LinearTriangulatedEquivalence R C D) (e' : LinearTriangulatedEqui
 end LinearTriangulatedEquivalence
 
 end CategoryTheory
+end Stacks

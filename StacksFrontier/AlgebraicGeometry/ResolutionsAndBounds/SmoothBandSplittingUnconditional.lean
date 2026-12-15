@@ -56,11 +56,13 @@ no natural number `d` with `topologicalKrullDim (X ×_k Y) = d` exists.
 * [Stacks Project, Tag 0FZ3](https://stacks.math.columbia.edu/tag/0FZ3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -70,9 +72,9 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 section System
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) [IsAffine S] [JacobsonSpace ↥S]
-  [LocallyOfFiniteType f] [LocallyOfFiniteType g] [IsLocallyNoetherian X]
-  [IsLocallyNoetherian (Limits.pullback f g)]
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) [AlgebraicGeometry.IsAffine S] [JacobsonSpace ↥S]
+  [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.IsLocallyNoetherian X]
+  [AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback f g)]
 
 /-- **[Stacks, Tag 0FZ9] part (1) for a system of kernels.** If each member of a system of
 perfect objects of `D(𝒪_{X ×_S Y})` has cohomology vanishing above `m` and, for every coherent
@@ -85,7 +87,7 @@ public theorem isZero_homology_system_of_notInBands (cmp : FibreTensorComparison
       (X := (Limits.pullback f g).toRingedSpace) (K n))
     (hupper : ∀ (n : ℕ) (j : ℤ), (m : ℤ) < j →
       IsZero ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj (K n)))
-    (hfibreBand : ∀ F : X.Modules, F.IsCoherent →
+    (hfibreBand : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
       topologicalKrullDim (SheafOfModules.supp F) = 0 → ∀ (n : ℕ) (j : ℤ), ¬ InBands m n j →
       IsZero ((DerivedCategory.homologyFunctor Y.Modules j).obj (fibreTransform f g (K n) F)))
     (n : ℕ) (i : ℤ) (hi : ¬ InBands m n i) :
@@ -104,10 +106,10 @@ public theorem isIso_homologyMap_system_of_fibreStable (cmp : FibreTensorCompari
       (X := (Limits.pullback f g).toRingedSpace) (K n))
     (hupper : ∀ (n : ℕ) (j : ℤ), (m : ℤ) < j →
       IsZero ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj (K n)))
-    (hfibreBand : ∀ F : X.Modules, F.IsCoherent →
+    (hfibreBand : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
       topologicalKrullDim (SheafOfModules.supp F) = 0 → ∀ (n : ℕ) (j : ℤ), ¬ InBands m n j →
       IsZero ((DerivedCategory.homologyFunctor Y.Modules j).obj (fibreTransform f g (K n) F)))
-    (hfibreStable : ∀ F : X.Modules, F.IsCoherent →
+    (hfibreStable : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
       topologicalKrullDim (SheafOfModules.supp F) = 0 → ∀ (n : ℕ) (j : ℤ), 2 * m < n →
       -(m : ℤ) ≤ j → j ≤ (m : ℤ) →
       IsIso ((DerivedCategory.homologyFunctor Y.Modules j).map
@@ -138,40 +140,40 @@ carrying only the general derived-tensor comparisons as FibreTensorComparisons t
 the two hypotheses the source does not have, 0FZ3(2) as hvan (which the library's 0FZ4 itself \
 carries) and non-emptiness of the product as hne"]
 public theorem exists_stable_biprod_of_smooth_of_fibreTransforms (k : Type u) [Field k]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [QuasiCompact f] [LocallyOfFiniteType g] [QuasiCompact g]
-    [Smooth f] [Smooth g] [IsNoetherian (pullback f g)] (hne : Nonempty ↥(pullback f g))
-    (hvan : ∀ d : ℕ, SeparatedCohomologyHomVanishing (pullback f g) d)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.QuasiCompact g]
+    [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.Smooth g] [AlgebraicGeometry.IsNoetherian (Limits.pullback f g)] (hne : Nonempty ↥(Limits.pullback f g))
+    (hvan : ∀ d : ℕ, SeparatedCohomologyHomVanishing (Limits.pullback f g) d)
     (cmp : FibreTensorComparisons f g)
-    (K : ℕ → DerivedCategory (pullback f g).Modules) (t : ∀ n, K n ⟶ K (n + 1)) (m : ℕ)
+    (K : ℕ → DerivedCategory (Limits.pullback f g).Modules) (t : ∀ n, K n ⟶ K (n + 1)) (m : ℕ)
     (hperf : ∀ n, RingedSpace.IsPerfect.{u, u + 1}
-      (X := (pullback f g).toRingedSpace) (K n))
+      (X := (Limits.pullback f g).toRingedSpace) (K n))
     (hupper : ∀ (n : ℕ) (j : ℤ), (m : ℤ) < j →
       Limits.IsZero
-        ((DerivedCategory.homologyFunctor (pullback f g).Modules j).obj (K n)))
-    (hfibreBand : ∀ F : X.Modules, F.IsCoherent →
+        ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj (K n)))
+    (hfibreBand : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
       topologicalKrullDim (SheafOfModules.supp F) = 0 → ∀ (n : ℕ) (j : ℤ), ¬ InBands m n j →
       Limits.IsZero ((DerivedCategory.homologyFunctor Y.Modules j).obj
         (fibreTransform f g (K n) F)))
-    (hfibreStable : ∀ F : X.Modules, F.IsCoherent →
+    (hfibreStable : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
       topologicalKrullDim (SheafOfModules.supp F) = 0 → ∀ (n : ℕ) (j : ℤ), 2 * m < n →
       -(m : ℤ) ≤ j → j ≤ (m : ℤ) →
       IsIso ((DerivedCategory.homologyFunctor Y.Modules j).map
         ((fibreTransformFunctor f g F).map (t n)))) :
-    ∃ (N : ℕ) (A : DerivedCategory (pullback f g).Modules)
-      (C : ℕ → DerivedCategory (pullback f g).Modules),
-      RingedSpace.IsPerfect.{u, u + 1} (X := (pullback f g).toRingedSpace) A ∧
+    ∃ (N : ℕ) (A : DerivedCategory (Limits.pullback f g).Modules)
+      (C : ℕ → DerivedCategory (Limits.pullback f g).Modules),
+      RingedSpace.IsPerfect.{u, u + 1} (X := (Limits.pullback f g).toRingedSpace) A ∧
       (∀ n, N ≤ n →
-        RingedSpace.IsPerfect.{u, u + 1} (X := (pullback f g).toRingedSpace) (C n)) ∧
+        RingedSpace.IsPerfect.{u, u + 1} (X := (Limits.pullback f g).toRingedSpace) (C n)) ∧
       (∀ i : ℤ, (i < -(m : ℤ) ∨ (m : ℤ) < i) →
-        Limits.IsZero ((DerivedCategory.homologyFunctor (pullback f g).Modules i).obj A)) ∧
+        Limits.IsZero ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules i).obj A)) ∧
       (∀ n, N ≤ n → ∀ i : ℤ, (i < -(m : ℤ) - (n : ℤ) ∨ (m : ℤ) - (n : ℤ) < i) →
-        Limits.IsZero ((DerivedCategory.homologyFunctor (pullback f g).Modules i).obj (C n))) ∧
+        Limits.IsZero ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules i).obj (C n))) ∧
       ∃ e : (∀ n : ℕ, N ≤ n → (K n ≅ A ⊞ C n)),
         ∀ (n : ℕ) (hn : N ≤ n),
           ∃ (a : A ≅ A) (c : C n ⟶ C (n + 1)),
             t n ≫ (e (n + 1) (by omega)).hom = (e n hn).hom ≫ biprod.map a.hom c :=
-  have : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular
+  have : AlgebraicGeometry.IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular
     (isRegular_of_smooth_over_field f)
   exists_stable_biprod_of_smooth k f g hne hvan K t m hperf
     (isZero_homology_system_of_notInBands f g cmp K m hperf hupper hfibreBand)
@@ -182,3 +184,4 @@ public theorem exists_stable_biprod_of_smooth_of_fibreTransforms (k : Type u) [F
 end AlgebraicGeometry
 
 end
+end Stacks

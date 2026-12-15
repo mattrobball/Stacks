@@ -57,15 +57,17 @@ remains applicable.
 * [Stacks Project, Tag 06Z0](https://stacks.math.columbia.edu/tag/06Z0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Part (2) of [Stacks, Tag 0A6H], on an affine scheme, for sheafified arguments.** For `K`
 perfect and `L` arbitrary in `D(R)`, every cohomology sheaf of `R𝓗om_{𝒪_{Spec R}}(K̃, L̃)` is
@@ -77,13 +79,13 @@ that object with a sheafification, whose cohomology sheaves are quasi-coherent b
 theorem isQuasicoherent_homology_affinePerfectDerivedSheafHom (R : CommRingCat.{u})
     (K L : DerivedCategory (ModuleCat.{u} R))
     (hK : StacksDraft.Perfect.IsPerfect K) (n : ℤ) :
-    SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf
-      ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
-        (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
-            (op ((tilde.functor R).mapDerivedCategory.obj K))).obj
-              ((tilde.functor R).mapDerivedCategory.obj L))) :=
-  (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).prop_of_iso
-    ((DerivedCategory.homologyFunctor (Spec R).Modules n).mapIso
+    SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
+        (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
+            (op ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K))).obj
+              ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L))) :=
+  (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf).prop_of_iso
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).mapIso
       (affinePerfectDerivedSheafHomIso R K L hK)).symm
     (isQuasicoherent_homology_mapDerivedCategory_obj R _ n)
 
@@ -96,13 +98,14 @@ bounded below. That is the whole difference between part (2) and part (1). -/
 theorem derivedCategoryB_affinePerfectDerivedSheafHom (R : CommRingCat.{u})
     (K L : DerivedCategory (ModuleCat.{u} R))
     (hK : StacksDraft.Perfect.IsPerfect K) :
-    DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)
-      (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
-          (op ((tilde.functor R).mapDerivedCategory.obj K))).obj
-            ((tilde.functor R).mapDerivedCategory.obj L)) :=
+    DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)
+      (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
+          (op ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K))).obj
+            ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L)) :=
   fun n => isQuasicoherent_homology_affinePerfectDerivedSheafHom R K L hK n
 
 end AlgebraicGeometry
 
 end
+end Stacks

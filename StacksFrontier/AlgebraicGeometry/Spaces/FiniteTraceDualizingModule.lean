@@ -83,15 +83,17 @@ scalars layer such a structure would have to be built against.
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : AlgebraicSpaces B S hS}
 
 /-! ### The structure map `𝒪_X ⟶ π_*𝒪_Y` as a map of modules -/
@@ -144,11 +146,11 @@ def dualizingPushforward (π : Y ⟶ X) : Modules.{u, u} B S hS X.obj X.property
 finite morphism is quasi-coherent as soon as `π_*𝒪_Y` is of finite presentation — which it is
 whenever `X` is Noetherian, `π_*𝒪_Y` being of finite type by [Stacks, Tag 060Z]. -/
 theorem isQuasicoherentOnSite_dualizingPushforward (π : Y ⟶ X)
-    (hqc : (pushforwardStructureModule B S hS π).IsQuasicoherentOnSite)
-    (hfp : (pushforwardStructureModule B S hS π).IsFinitePresentationOnSite) :
-    (dualizingPushforward B S hS π).IsQuasicoherentOnSite :=
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (pushforwardStructureModule B S hS π)))
+    (hfp : (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureModule B S hS π))) :
+    (SheafOfModules.IsQuasicoherentOnSite (dualizingPushforward B S hS π)) :=
   isQuasicoherentOnSite_internalHomSheafSmall B S hS X.obj X.property _ _ hqc
-    (SheafOfModules.isQuasicoherentOnSite_unit _) hfp
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hfp
 
 /-- **Stacks 07UE for `π_*ω_{Y/X}`.**  The pushed-forward relative dualizing module of a finite
 morphism is coherent as soon as `π_*𝒪_Y` is. -/
@@ -222,3 +224,4 @@ end Trace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

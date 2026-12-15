@@ -29,9 +29,11 @@ infinitesimal automorphisms are finite-dimensional by part (1)
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation Deformation.Artin
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation Deformation.Artin
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -40,14 +42,14 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 /-- A family of curves over `Spec k`, read in the slice over `Spec ℤ`, lies over `Spec k` with
 the structure map of the trivial `k`-algebra `k`. -/
 theorem projection_obj_eq_of_curvesProjectionOver_obj_eq {k : Type u} [Field k]
-    {toS : Spec (.of k) ⟶ integerBase} {hk : B.Contains (Spec (.of k))} (x : CurveFamily B hZ)
+    {toS : AlgebraicGeometry.Spec (.of k) ⟶ integerBase} {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} (x : CurveFamily B hZ)
     (hx : (curvesProjectionOver B hZ).obj x = algebraOver k B integerBase hZ toS hk) :
     (CurveDeformation.projection B hZ).obj x =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫ toS) := by
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫ toS) := by
   change (Over.post B.inclusion).obj ((curvesProjectionOver B hZ).obj x) = _
   rw [hx]
-  have h : Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫ toS = toS := by
-    rw [Algebra.algebraMap_self, CommRingCat.ofHom_id, Spec.map_id, Category.id_comp]
+  have h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫ toS = toS := by
+    rw [Algebra.algebraMap_self, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id, Category.id_comp]
   rw [h]
   rfl
 
@@ -66,7 +68,7 @@ determined by these identifications. No condition on `k` is assumed. -/
 functor Inf_x of Stacks 07Y9 exist, and T_x(k) and Inf_x(k) are finite dimensional; both \
 are stated for every k-linear functor carrying the identifications of 07Y9"]
 theorem finiteDimensional_curves_tangentFunctor_infinitesimalAutomorphismFunctor {k : Type u}
-    [Field k] {toS : Spec (.of k) ⟶ integerBase} {hk : B.Contains (Spec (.of k))}
+    [Field k] {toS : AlgebraicGeometry.Spec (.of k) ⟶ integerBase} {hk : B.Contains (AlgebraicGeometry.Spec (.of k))}
     (x : CurveFamily B hZ)
     (hx : (curvesProjectionOver B hZ).obj x = algebraOver k B integerBase hZ toS hk) :
     (Nonempty (TangentFunctorData k B integerBase hZ toS hk (curvesProjectionOver B hZ) x hx) ∧
@@ -95,3 +97,4 @@ theorem finiteDimensional_curves_tangentFunctor_infinitesimalAutomorphismFunctor
       (curvesProjectionOver B hZ) hp x hx₀ hx I hD hI
 
 end AlgebraicGeometry
+end Stacks

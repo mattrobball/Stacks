@@ -36,9 +36,10 @@ leg.
 * [Stacks Project, Tag 07YA](https://stacks.math.columbia.edu/tag/07YA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -48,10 +49,10 @@ namespace Deformation.Artin
 
 section SquareLiftClassesWitness
 
-open CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 variable {C : Type*} [Category C] {D : Type*} [Category D] (q : D ⥤ C)
-  (c : q.ChoiceOfPullbacks) (hq : q.IsFiberedInGroupoids) {U V W Z : C}
+  (c : (CategoryTheory.Functor.ChoiceOfPullbacks q)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {U V W Z : C}
   (α : U ⟶ V) (β : U ⟶ W) (γ : V ⟶ Z) (δ : W ⟶ Z) (hc : α ≫ γ = β ≫ δ)
 
 /-- **The (RS\*) comparison on lift classes is natural in the square.** Let two commutative
@@ -117,10 +118,10 @@ end SquareLiftClassesWitness
 
 section BaseChangeNaturality
 
-open CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 variable {A A' : Type u} [CommRing A] [CommRing A'] (f : A →+* A')
-  (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (toS' : Spec (.of A') ⟶ S)
   (hA : B.Contains (Spec (.of A))) (hA' : B.Contains (Spec (.of A')))
   (hf : Spec.map (CommRingCat.ofHom f) ≫ toS = toS')
@@ -170,8 +171,8 @@ public theorem squareZeroOverBaseMap_comp_squareZeroOverMap_comm :
   congr 1
   exact CommRingCat.hom_ext (squareZeroRingBaseMap_comm f B M M' N N' ψ hψ ψ' hψ' φ φ' hcompat)
 
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hbij : Function.Bijective ψ) (hbij' : Function.Bijective ψ')
   (x : X) (hx : p.obj x = algebraOver A B S hS toS hA)
 
@@ -191,9 +192,9 @@ public theorem isPullbackOfSquareZeroLift_baseChangeLiftClassesEquiv
     (hab : IsPullbackOfSquareZeroLift A B S hS toS hA p x hx φ a b) :
     letI : p.IsFibered := hp.isFibered
     IsPullbackOfSquareZeroLift A' B S hS toS' hA' p
-      (((Functor.chosenPullbacks p).pullbackFunctor
+      (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
         (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩).val
-      (((Functor.chosenPullbacks p).pullbackFunctor
+      (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
         (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩).property φ'
       (baseChangeLiftClassesEquiv f B S hS toS toS' hA hA' hf M N ψ hψ p hp hRS hbij x hx a)
       (baseChangeLiftClassesEquiv f B S hS toS toS' hA hA' hf M' N' ψ' hψ' p hp hRS hbij' x hx
@@ -201,7 +202,7 @@ public theorem isPullbackOfSquareZeroLift_baseChangeLiftClassesEquiv
   let : p.IsFibered := hp.isFibered
   obtain ⟨a₀, b₀, ha₀, hb₀, χ, hχ, hχfac⟩ := hab
   obtain ⟨a₁, b₁, χ', ha₁, hb₁, hχ', hχ'fac⟩ :=
-    exists_isStronglyCartesian_squareLiftClassesEquiv_comm p (Functor.chosenPullbacks p) hp
+    exists_isStronglyCartesian_squareLiftClassesEquiv_comm p (CategoryTheory.Functor.chosenPullbacks p) hp
       (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)
       (squareZeroArrow A' B S hS toS' hA' N) (squareZeroArrow A B S hS toS hA M)
       (squareZeroOverBaseMap f B S hS toS toS' hf M N ψ hψ)
@@ -227,3 +228,4 @@ end BaseChangeNaturality
 end Deformation.Artin
 
 end
+end Stacks

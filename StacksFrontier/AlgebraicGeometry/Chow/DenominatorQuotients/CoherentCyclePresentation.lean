@@ -81,7 +81,7 @@ universe u
 namespace Stacks.Chow
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-  (F : X.Modules) [F.IsCoherent] (k : ℤ)
+  (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ)
 
 /-- **The index of the presentation of `[ℱ]_k`**: the points of the support of `ℱ` whose relative
 dimension over the base is `k`. Each is the generic point of an irreducible component of the
@@ -94,25 +94,25 @@ on the closure of it. -/
 def topSupportSubscheme (j : topSupportPoints C f F k) : X.IdealSheafData :=
   integralComponentAt j.val
 
-omit [LocallyOfFiniteType f] [SheafOfModules.IsCoherent F] in
+omit [LocallyOfFiniteType f] [Root.SheafOfModules.IsCoherent F] in
 /-- The member subschemes are integral. -/
 theorem isIntegral_topSupportSubscheme (j : topSupportPoints C f F k) :
-    IsIntegral (topSupportSubscheme C f F k j).subscheme :=
+    AlgebraicGeometry.IsIntegral (topSupportSubscheme C f F k j).subscheme :=
   isIntegral_integralComponentAt _
 
-omit [LocallyOfFiniteType f] [SheafOfModules.IsCoherent F] in
+omit [LocallyOfFiniteType f] [Root.SheafOfModules.IsCoherent F] in
 /-- The member subschemes are supported on the closure of the point. -/
 theorem coe_support_topSupportSubscheme (j : topSupportPoints C f F k) :
     ((topSupportSubscheme C f F k j).support : Set X) = closure {j.val} :=
   coe_support_integralComponentAt _
 
-omit [SheafOfModules.IsCoherent F] in
+omit [Root.SheafOfModules.IsCoherent F] in
 /-- The member subschemes have delta-dimension `k` over the base. -/
 theorem schemeDeltaDimension_topSupportSubscheme (j : topSupportPoints C f F k) :
     schemeDeltaDimension C ((topSupportSubscheme C f F k j).subschemeι ≫ f) = (k : EInt) :=
   schemeDeltaDimension_integralComponentAt_of_relativeDimension_eq C f j.val j.property.2
 
-omit [LocallyOfFiniteType f] [SheafOfModules.IsCoherent F] in
+omit [LocallyOfFiniteType f] [Root.SheafOfModules.IsCoherent F] in
 /-- The generic point of a member subscheme is the point it came from. -/
 theorem genericPointOf_topSupportSubscheme (j : topSupportPoints C f F k) :
     genericPointOf (topSupportSubscheme C f F k j) (isIntegral_topSupportSubscheme C f F k j) =

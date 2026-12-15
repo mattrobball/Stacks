@@ -95,9 +95,10 @@ an equivalence (`AlgebraicGeometry.SmallZariski.isEquivalence_associatedModule`)
 * [Stacks Project, Tag 0GN2](https://stacks.math.columbia.edu/tag/0GN2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.SheafOfModules.InternalHom (internalHomSecondFunctor)
 open Stacks.PresheafOfModules.InternalHom (internalHomMapLeft internalHomMapLeft_comp)
 
@@ -106,8 +107,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-- Tag 03EM's internal Hom of two `𝒪`-modules on the small Zariski site of `S` **is** the
 sheaf Hom `SheafHom_{𝒪_S}(𝓕, 𝓖)` of two `𝒪_S`-modules on the scheme `S`.
@@ -201,3 +203,4 @@ end AlgebraicGeometry.SmallZariski
 end
 
 end
+end Stacks

@@ -62,10 +62,11 @@ structure on the tensor product of the stalks.
 * [Stacks Project, Tag 02SF](https://stacks.math.columbia.edu/tag/02SF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -88,34 +89,36 @@ theorem bijective_smul_tmul {R : Type*} [CommRing R] {M N : Type*}
     intro r
     change TensorProduct.congr eM eN ((TensorProduct.lid R R).symm r) = _
     rw [TensorProduct.lid_symm_apply, TensorProduct.congr_tmul, h1]
-    exact tmul_smul r m n
+    exact TensorProduct.tmul_smul r m n
   convert e.bijective using 1
   exact funext fun r => (he r).symm
 
 end TensorProduct
 
 namespace Submodule
+open scoped _root_.Submodule
 
 /-- The pure tensor of a generator of `M` and a generator of `N` generates `M ⊗[R] N`: every
 pure tensor is a scalar multiple of it, and pure tensors generate. -/
 theorem span_singleton_tmul_eq_top {R : Type*} [CommSemiring R] {M N : Type*}
     [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N] {m : M} {n : N}
-    (hm : span R {m} = ⊤) (hn : span R {n} = ⊤) :
-    span R {m ⊗ₜ[R] n} = ⊤ := by
-  refine eq_top_iff'.2 fun z => ?_
+    (hm : Submodule.span R {m} = ⊤) (hn : Submodule.span R {n} = ⊤) :
+    Submodule.span R {m ⊗ₜ[R] n} = ⊤ := by
+  refine Submodule.eq_top_iff'.2 fun z => ?_
   induction z using TensorProduct.inductionOn with
   | add a b ha hb => exact add_mem ha hb
   | tmul a b =>
-      obtain ⟨r, hr⟩ := mem_span_singleton.1 (eq_top_iff'.1 hm a)
-      obtain ⟨s, hs⟩ := mem_span_singleton.1 (eq_top_iff'.1 hn b)
-      refine mem_span_singleton.2 ⟨r * s, ?_⟩
+      obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.1 (Submodule.eq_top_iff'.1 hm a)
+      obtain ⟨s, hs⟩ := Submodule.mem_span_singleton.1 (Submodule.eq_top_iff'.1 hn b)
+      refine Submodule.mem_span_singleton.2 ⟨r * s, ?_⟩
       exact (TensorProduct.smul_tmul_smul r s m n).symm.trans (by rw [hr, hs])
 
 end Submodule
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (L N : X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} (L N : X.Modules)
 
 /-- The tensor product `L ⊗_{𝒪_X} N` of two `𝒪_X`-modules on a scheme, read as an object of
 `AlgebraicGeometry.Scheme.Modules`. This is the tensor product of Tag 01CA that the
@@ -248,3 +251,4 @@ theorem isStalkBasis_tensorStalkTmul (x : X) {m : L.presheaf.stalk x}
 end AlgebraicGeometry
 
 end
+end Stacks

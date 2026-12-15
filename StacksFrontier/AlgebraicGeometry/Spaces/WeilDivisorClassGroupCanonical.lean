@@ -54,18 +54,20 @@ range is a subgroup with no closure taken, exactly as the source observes.
 * [Stacks Project, Tag 0ENR](https://stacks.math.columbia.edu/tag/0ENR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
 
 /-- The subgroup of *principal Weil divisors* of a locally Noetherian integral algebraic space
 `X`: the image of the homomorphism `div : R(X)^* → Div(X)`, `f ↦ div(f)`. -/
@@ -145,3 +147,4 @@ theorem weilDivisorClassGroupEquivGenericFractionEmbedding_mk (D : ↥(WeilDivis
 end AlgebraicGeometry.Space
 
 end
+end Stacks

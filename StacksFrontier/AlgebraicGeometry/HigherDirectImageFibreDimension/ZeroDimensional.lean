@@ -84,9 +84,9 @@ the theorem on formal functions nor coherence of the higher direct images enters
 theorem isZero_stalk_rightDerivedPlus_of_fiber_dimension_zero
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] [IsLocallyNoetherian Y] (y : Y)
     (hdim : topologicalKrullDim (f.fiber y) ≤ ((0 : ℕ) : WithBot ℕ∞))
-    (F : X.Modules) [F.IsCoherent] (p : ℤ) (hp : 0 < p) :
-    IsZero ((((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).presheaf.stalk y) :=
-  have : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (p : ℤ) (hp : 0 < p) :
+    IsZero ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).presheaf.stalk y) :=
+  have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   TopDegreeBaseChange.isZero_stalk_rightDerivedPlus_of_fiber_dimension_le_zero f y hdim F p hp
 
 /-- **Vanishing for a proper morphism all of whose fibres are zero-dimensional.** Here every
@@ -97,9 +97,9 @@ A sheaf of modules on a scheme whose stalks all vanish is zero
 theorem isZero_rightDerivedPlus_of_forall_fiber_dimension_zero
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] [IsLocallyNoetherian Y]
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((0 : ℕ) : WithBot ℕ∞))
-    (F : X.Modules) [F.IsCoherent] (p : ℤ) (hp : 0 < p) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) :=
-  _root_.AlgebraicGeometry.isZero_of_forall_isZero_stalk _ fun y =>
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (p : ℤ) (hp : 0 < p) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) :=
+  isZero_of_forall_isZero_stalk _ fun y =>
     isZero_stalk_rightDerivedPlus_of_fiber_dimension_zero f y (hdim y) F p hp
 
 end

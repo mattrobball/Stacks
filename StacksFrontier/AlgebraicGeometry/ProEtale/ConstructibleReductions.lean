@@ -72,19 +72,21 @@ of Tor dimension required of an object of `D_ctf(X_étale, Λ/Iⁿ)`.
 * [Stacks Project, Tag 09B1](https://stacks.math.columbia.edu/tag/09B1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.ProEtale.hasExactLimitsOfShape_discrete_nat_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
   [IsNoetherianRing Λ]
 
 /-- **Uniform Tor amplitude of the reductions of a constructible complex.** If `X` is
@@ -94,7 +96,7 @@ reduction `K ⊗_Λ^L Λ/Iⁿ` has Tor amplitude in `[a, b]`. -/
 theorem exists_hasTorAmplitude_derivedReduction_pow [CompactSpace X]
     {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K) :
-    ∃ a b : ℤ, ∀ n : ℕ, Stacks.ModuleSheaf.HasTorAmplitude (J := Scheme.ProEt.topology X)
+    ∃ a b : ℤ, ∀ n : ℕ, Stacks.ModuleSheaf.HasTorAmplitude (J := AlgebraicGeometry.Scheme.ProEt.topology X)
       ((derivedReduction.{u, w} X Λ (I ^ n)).obj K) (Set.Icc a b) := by
   obtain ⟨a, b, h⟩ := Stacks.ModuleSheaf.exists_hasTorAmplitude_of_locallyHasFiniteTorDimension
     Scheme.ProEt.isTerminal_mk_id (fun S hS => Scheme.ProEt.exists_finite_coversTop_le S hS)
@@ -121,7 +123,7 @@ section Bounds
 attribute [local instance] SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
   SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
 /-- The small pro-étale site of `X` with its affine objects with w-contractible ring of global
@@ -129,7 +131,7 @@ sections, which are weakly contractible and cover every object, ringed by the co
 coefficient ring sheaf `\underline{Λ}`. -/
 def weaklyContractibleObjectsSituation :
     Stacks.WeaklyContractible.WeaklyContractibleObjectsSituation.{max (u + 1) w, u, u + 1,
-      max (u + 1) w} X.ProEt (Scheme.ProEt.topology X) where
+      max (u + 1) w} X.ProEt (AlgebraicGeometry.Scheme.ProEt.topology X) where
   B := Scheme.ProEt.IsAffineWContractible
   isWeaklyContractible U hU _ _ φ hφ :=
     have := hU.1
@@ -141,7 +143,7 @@ def weaklyContractibleObjectsSituation :
 /-- **Countable products of sheaves of `Λ`-modules on `X_proét` are exact** (Stacks 0947 (4)). -/
 instance hasExactLimitsOfShape_discrete_nat_sheafModuleCat :
     HasExactLimitsOfShape (Discrete ℕ)
-      (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :=
+      (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :=
   HasExactLimitsOfShape.of_codomain_equivalence (Discrete ℕ)
     (constantCoefficientModuleEquiv.{u, max (u + 1) w, w} X Λ).symm
 
@@ -150,7 +152,7 @@ omit [IsNoetherianRing Λ] in
 (Stacks 0947 (3)): the Milnor difference of a tower whose transition maps are epimorphisms is an
 epimorphism. -/
 theorem epi_milnorDifference_sheafModuleCat
-    (G : ℕᵒᵖ ⥤ Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+    (G : ℕᵒᵖ ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
     (hG : ∀ n : ℕ, Epi (G.map (homOfLE (Nat.le_succ n)).op)) :
     Epi (Stacks.InverseSystem.milnorDifference (fun n : ℕ ↦ G.obj ⟨n⟩)
       (fun n : ℕ ↦ G.map (homOfLE (Nat.le_succ n)).op)) := by
@@ -168,17 +170,17 @@ object of `D_cons(X, Λ)` whose first reduction `K ⊗_Λ^L \underline{Λ/I}` ha
 theorem isDerivedLimit_derivedReductionTower_and_hasTorAmplitude_of_hasTorAmplitude
     {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K)
-    {a b : ℤ} (h : Stacks.ModuleSheaf.HasTorAmplitude (J := Scheme.ProEt.topology X)
+    {a b : ℤ} (h : Stacks.ModuleSheaf.HasTorAmplitude (J := AlgebraicGeometry.Scheme.ProEt.topology X)
       ((derivedReduction.{u, w} X Λ I).obj K) (Set.Icc a b)) :
     (NoetherianAdicCompletion.IsDerivedLimitWithProjections
           (derivedReductionTower.{u, w} X Λ I
             ((derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K))
           ((derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K)
-          (fun n ↦ (Stacks.ModuleSheaf.derivedReductionMap (Scheme.ProEt.topology X) Λ I
+          (fun n ↦ (Stacks.ModuleSheaf.derivedReductionMap (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I
             ((derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K)).app ⟨n⟩) ∧
         ∀ i : ℤ, i ∉ Set.Icc a b →
           IsZero ((DerivedCategory.homologyFunctor _ i).obj K)) ∧
-      ∀ n : ℕ, Stacks.ModuleSheaf.HasTorAmplitude (J := Scheme.ProEt.topology X)
+      ∀ n : ℕ, Stacks.ModuleSheaf.HasTorAmplitude (J := AlgebraicGeometry.Scheme.ProEt.topology X)
         ((derivedReduction.{u, w} X Λ (I ^ n)).obj K) (Set.Icc a b) := by
   have hI : I.FG := IsNoetherian.noetherian I
   let e := derivedModuleEquiv.{u, max (u + 1) w, w} X Λ
@@ -186,7 +188,7 @@ theorem isDerivedLimit_derivedReductionTower_and_hasTorAmplitude_of_hasTorAmplit
   have hc : IsDerivedComplete I K' := isDerivedComplete_derivedModuleEquiv_inverse_obj X I hK.1
   have hlim :=
     (Stacks.ModuleSheaf.isDerivedComplete_iff_isDerivedLimitWithProjections_derivedReductionTower
-      (Scheme.ProEt.topology X) Λ I K').1 hc
+      (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I K').1 hc
   refine ⟨⟨hlim, fun i hi => ?_⟩, fun n => h.derivedExtendScalars_pow I hI n⟩
   have h₂ : ∀ n : ℕ, IsZero ((DerivedCategory.homologyFunctor _ i).obj
       ((derivedReductionTower.{u, w} X Λ I K').obj ⟨n⟩)) := fun n =>
@@ -202,7 +204,7 @@ theorem isDerivedLimit_derivedReductionTower_and_hasTorAmplitude_of_hasTorAmplit
   let : E.functor.Additive := Functor.additive_of_preserves_binary_products _
   have h₄ : IsZero ((DerivedCategory.homologyFunctor _ i).obj
       (E.functor.mapDerivedCategory.obj K')) :=
-    (E.functor.map_isZero hK').of_iso ((E.functor.mapDerivedCategoryHomologyIso i).app K')
+    (E.functor.map_isZero hK').of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso E.functor i)).app K')
   exact h₄.of_iso ((DerivedCategory.homologyFunctor _ i).mapIso (e.counitIso.app K).symm)
 
 /-- Let `X` be quasi-compact and `K` an object of `D_cons(X, Λ)`, and set
@@ -224,11 +226,11 @@ theorem exists_isDerivedLimit_derivedReductionTower_and_hasTorAmplitude [Compact
           (derivedReductionTower.{u, w} X Λ I
             ((derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K))
           ((derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K)
-          (fun n ↦ (Stacks.ModuleSheaf.derivedReductionMap (Scheme.ProEt.topology X) Λ I
+          (fun n ↦ (Stacks.ModuleSheaf.derivedReductionMap (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I
             ((derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K)).app ⟨n⟩) ∧
         ∀ i : ℤ, i ∉ Set.Icc a b →
           IsZero ((DerivedCategory.homologyFunctor _ i).obj K)) ∧
-      ∀ n : ℕ, Stacks.ModuleSheaf.HasTorAmplitude (J := Scheme.ProEt.topology X)
+      ∀ n : ℕ, Stacks.ModuleSheaf.HasTorAmplitude (J := AlgebraicGeometry.Scheme.ProEt.topology X)
         ((derivedReduction.{u, w} X Λ (I ^ n)).obj K) (Set.Icc a b) := by
   obtain ⟨a, b, h⟩ := exists_hasTorAmplitude_derivedReduction_pow X Λ I hK
   exact ⟨a, b, isDerivedLimit_derivedReductionTower_and_hasTorAmplitude_of_hasTorAmplitude X Λ I hK
@@ -248,12 +250,12 @@ has `L`. -/
 theorem hasTorAmplitude_of_hasTorAmplitude_etaleInverseImage (R : Type (max (u + 1) w))
     [CommRing R]
     (L : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) w} R))) (S : Set ℤ)
-    (h : Stacks.ModuleSheaf.HasTorAmplitude (J := Scheme.ProEt.topology X)
+    (h : Stacks.ModuleSheaf.HasTorAmplitude (J := AlgebraicGeometry.Scheme.ProEt.topology X)
       ((Scheme.etaleInverseImage.{u, w} X R).mapDerivedCategory.obj L) S) :
     Stacks.ModuleSheaf.HasTorAmplitude (J := X.smallEtaleTopology) L S := by
   intro G i hi
-  let J := Scheme.ProEt.topology X
-  let G' := X.etaleToProetale
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
+  let G' := (AlgebraicGeometry.Scheme.etaleToProetale X)
   have : RepresentablyFlat G' := flat_of_preservesFiniteLimits _
   have (V : X.ProEtᵒᵖ) : IsFiltered (CostructuredArrow G'.op V) :=
     IsFiltered.of_equivalence (structuredArrowOpEquivalence G' (Opposite.unop V))
@@ -315,7 +317,7 @@ theorem exists_etaleInverseImage_iso_derivedReduction_pow [CompactSpace X]
   obtain ⟨L, ⟨e⟩⟩ := ((DerivedCategoryB.derivedCategoryBPlus_essImage_iff _
     (Scheme.etaleInverseImageAdjunction.{w} X (Λ ⧸ I ^ n))
     (fun I _ => Scheme.rightAcyclic_etaleInverseImage_obj.{w} X _ I) Kn).1 hplus).2
-  have hL : Stacks.ModuleSheaf.HasTorAmplitude (J := Scheme.ProEt.topology X)
+  have hL : Stacks.ModuleSheaf.HasTorAmplitude (J := AlgebraicGeometry.Scheme.ProEt.topology X)
       ((Scheme.etaleInverseImage.{u, w} X (Λ ⧸ I ^ n)).mapDerivedCategory.obj L) (Set.Icc a b) :=
     fun G i hi => (hT n G i hi).of_iso
       ((DerivedCategory.homologyFunctor _ i).mapIso (e ⊗ᵢ Iso.refl _))
@@ -324,7 +326,7 @@ theorem exists_etaleInverseImage_iso_derivedReduction_pow [CompactSpace X]
   rw [← isConstructibleModuleSheaf'_etaleInverseImage_iff]
   exact ObjectProperty.prop_of_iso (IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X (Λ ⧸ I ^ n))
     (((DerivedCategory.homologyFunctor _ i).mapIso e).symm ≪≫
-      ((Scheme.etaleInverseImage.{u, w} X (Λ ⧸ I ^ n)).mapDerivedCategoryHomologyIso i).app L)
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.etaleInverseImage.{u, w} X (Λ ⧸ I ^ n)) i)).app L)
     (hC i)
 
 end Etale
@@ -332,3 +334,4 @@ end Etale
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

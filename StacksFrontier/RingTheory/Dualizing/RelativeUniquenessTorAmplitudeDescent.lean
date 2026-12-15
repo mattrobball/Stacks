@@ -74,10 +74,11 @@ bound fails there, which is the same thing the refutation observes about the bas
 * [Stacks Project, Tag 06Y1](https://stacks.math.columbia.edu/tag/06Y1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -113,8 +114,8 @@ theorem isZero_homology_of_isZero_homology_mapDerivedCategory_restrictScalars
       ((ModuleCat.restrictScalars.{u} f).mapDerivedCategory.obj K))) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} T) i).obj K) :=
   isZero_of_isZero_restrictScalars f
-    ((((ModuleCat.restrictScalars.{u} f).mapDerivedCategoryCompHomologyFunctorIso
-      i).app K).isZero_iff.mp h)
+    ((((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (ModuleCat.restrictScalars.{u} f)
+      i)).app K).isZero_iff.mp h)
 
 end Reflect
 
@@ -263,3 +264,4 @@ end
 end Dualizing
 
 end
+end Stacks

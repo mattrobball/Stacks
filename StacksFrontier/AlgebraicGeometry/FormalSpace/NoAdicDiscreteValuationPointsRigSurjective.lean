@@ -61,15 +61,17 @@ algebraic spaces, as in `AlgebraicGeometry.FormalSpace.IsRigSurjective`.
 * [Stacks Project, Tag 0AN5](https://stacks.math.columbia.edu/tag/0AN5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace.FractionalPowers
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An element of `⋃_{n ≥ 1} k[t^{1/n}]` lies in the ideal `(t^n)` exactly when every exponent
 occurring in it is at least `n`. -/
@@ -226,3 +228,4 @@ theorem noAdicPoints_isRigSurjective_isDomain [TopologicalSpace (Completion k)]
 end AlgebraicGeometry.FormalSpace.FractionalPowers
 
 end
+end Stacks

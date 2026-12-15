@@ -30,13 +30,15 @@ to rational equivalence.
 * [Stacks Project, Tag 0ERU](https://stacks.math.columbia.edu/tag/0ERU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The triangular argument -/
 
@@ -116,3 +118,4 @@ end Power
 end AlgebraicGeometry.Space
 
 end
+end Stacks

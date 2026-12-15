@@ -456,7 +456,7 @@ namespace PrimeSpectrum
 generalization is open if and only if every finite flat `R`-module is finite locally free, the
 latter being spelled "finite projective" (Stacks 00NX (2) `⇔` (7)). -/
 @[stacks 052U "Finite local freeness is spelled `Module.Projective`; see the module docstring."]
-public theorem forall_isOpen_of_isClosed_of_stableUnderGeneralization_iff_forall_projective
+public theorem _root_.Stacks.PrimeSpectrum.forall_isOpen_of_isClosed_of_stableUnderGeneralization_iff_forall_projective
     (R : Type u) [CommRing R] :
     (∀ Z : Set (PrimeSpectrum R), IsClosed Z → StableUnderGeneralization Z → IsOpen Z) ↔
       ∀ (M : Type u) [AddCommGroup M] [Module R M] [Module.Finite R M] [Module.Flat R M],

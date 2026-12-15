@@ -84,13 +84,15 @@ over a local ring. They are bundled rather than taken separately for the followi
 * [Stacks Project, Tag 0BFP](https://stacks.math.columbia.edu/tag/0BFP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The carried hypothesis: flat base change followed by the Leray injection -/
 
@@ -106,9 +108,9 @@ the two steps are carried together and why
 `AlgebraicGeometry.LerayFirstCohomologyExact` does not serve in their place. -/
 public def CompletionVanishingDescends (A : Type u) [CommRing A] [IsLocalRing A] [IsDomain A]
     [IsDomain (AdicCompletion (maximalIdeal A) A)] : Prop :=
-  ∀ ⦃X Y Z : Scheme.{u}⦄ (f : X ⟶ Spec (.of A))
-      (q : Y ⟶ Spec (.of (AdicCompletion (maximalIdeal A) A)))
-      (c : Z ⟶ X) (b : Z ⟶ Spec (.of (AdicCompletion (maximalIdeal A) A))) (g : Z ⟶ Y),
+  ∀ ⦃X Y Z : AlgebraicGeometry.Scheme.{u}⦄ (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+      (q : Y ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A)))
+      (c : Z ⟶ X) (b : Z ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))) (g : Z ⟶ Y),
     IsNormal X → IsModification f → IsNormal Y → IsModification q →
       IsPullback c b f (specMapAdicCompletion A) → g ≫ q = b →
         IsZeroFirstStructureSheafCohomology X → IsZeroFirstStructureSheafCohomology Y
@@ -119,7 +121,7 @@ public def CompletionVanishingDescends (A : Type u) [CommRing A] [IsLocalRing A]
 points of the spectrum. -/
 public theorem nonempty_coe_puncturedSpectrum (A : Type u) [CommRing A] [IsLocalRing A]
     (hdim : 1 ≤ ringKrullDim A) :
-    (Stacks.puncturedSpectrum A : Set (Spec (.of A))).Nonempty :=
+    (Stacks.puncturedSpectrum A : Set (AlgebraicGeometry.Spec (.of A))).Nonempty :=
   Set.nonempty_coe_sort.mp
     ((Stacks.Divisors.nonempty_puncturedSpectrum_iff_one_le_ringKrullDim A).mpr hdim)
 
@@ -127,8 +129,8 @@ public theorem nonempty_coe_puncturedSpectrum (A : Type u) [CommRing A] [IsLocal
 modification.** It is proper, and over a nonempty open its centre misses it is birational with
 integral source. -/
 public theorem isModification_of_isAdmissibleBlowup_puncturedSpectrum (A : Type u) [CommRing A]
-    [IsLocalRing A] [IsDomain A] (hdim : 1 ≤ ringKrullDim A) {X : Scheme.{u}}
-    {f : X ⟶ Spec (.of A)}
+    [IsLocalRing A] [IsDomain A] (hdim : 1 ≤ ringKrullDim A) {X : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ AlgebraicGeometry.Spec (.of A)}
     (hadm : Stacks.Blowup.IsAdmissibleBlowup (Stacks.puncturedSpectrum A) f) :
     IsModification f :=
   have hU := nonempty_coe_puncturedSpectrum A hdim
@@ -156,7 +158,7 @@ public theorem definesRationalSingularity_adicCompletion_maximalIdeal (A : Type 
     [IsLocalRing A] [IsNormalDomain A] [IsNormalDomain (AdicCompletion (maximalIdeal A) A)]
     (hNagata : IsNagataRing A) (hdim : ringKrullDim A = 2)
     (hrat : DefinesRationalSingularity A)
-    (h081S : ∀ ⦃Y : Scheme.{u}⦄ (q : Y ⟶ Spec (.of (AdicCompletion (maximalIdeal A) A))),
+    (h081S : ∀ ⦃Y : AlgebraicGeometry.Scheme.{u}⦄ (q : Y ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))),
       IsModification q →
         StrictTransformOpenImmersion q
           (Stacks.puncturedSpectrum (AdicCompletion (maximalIdeal A) A)))
@@ -169,22 +171,23 @@ public theorem definesRationalSingularity_adicCompletion_maximalIdeal (A : Type 
     exists_isAdmissibleBlowup_isPullback_dominating_adicCompletion A hdim q hq (h081S q hq)
   have hfmod : IsModification f :=
     isModification_of_isAdmissibleBlowup_puncturedSpectrum A (by rw [hdim]; exact one_le_two) hadm
-  have hXint : IsIntegral X := hfmod.source_isIntegral
-  have hfproper : IsProper f := hfmod.isProper
+  have hXint : AlgebraicGeometry.IsIntegral X := hfmod.source_isIntegral
+  have hfproper : AlgebraicGeometry.IsProper f := hfmod.isProper
   have hfin := Stacks.AlgebraicGeometry.Normalization.finite_irreducibleComponents_of_isNagataScheme
     X (isNagataScheme_of_locallyOfFiniteType f (isNagataScheme_spec_of_isNagataRing A hNagata))
-  have hXnu : IsNormal (X.normalizationScheme hfin) := Scheme.isNormal_normalizationScheme X hfin
-  have hnumod : IsModification (X.normalization hfin ≫ f) :=
+  have hXnu : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme X hfin)) := Scheme.isNormal_normalizationScheme X hfin
+  have hnumod : IsModification ((AlgebraicGeometry.Scheme.normalization X hfin) ≫ f) :=
     isModification_normalization_comp A hNagata f hfmod hfin
-  let d : (pullback (X.normalization hfin ≫ f) (specMapAdicCompletion A) : Scheme.{u}) ⟶ Y' :=
-    hsq.lift (pullback.fst _ _ ≫ X.normalization hfin) (pullback.snd _ _)
+  let d : (Limits.pullback ((AlgebraicGeometry.Scheme.normalization X hfin) ≫ f) (specMapAdicCompletion A) : AlgebraicGeometry.Scheme.{u}) ⟶ Y' :=
+    hsq.lift (pullback.fst _ _ ≫ (AlgebraicGeometry.Scheme.normalization X hfin)) (pullback.snd _ _)
       (by rw [Category.assoc, pullback.condition])
   have hcomm : (d ≫ g) ≫ q =
-      pullback.snd (X.normalization hfin ≫ f) (specMapAdicCompletion A) := by
+      pullback.snd ((AlgebraicGeometry.Scheme.normalization X hfin) ≫ f) (specMapAdicCompletion A) := by
     rw [Category.assoc, hg, hsq.lift_snd]
-  exact hdescend (X.normalization hfin ≫ f) q _ _ (d ≫ g)
+  exact hdescend ((AlgebraicGeometry.Scheme.normalization X hfin) ≫ f) q _ _ (d ≫ g)
     hXnu hnumod hY hq (IsPullback.of_hasPullback _ _) hcomm (hrat _ _ hnumod)
 
 end AlgebraicGeometry
 
 end
+end Stacks

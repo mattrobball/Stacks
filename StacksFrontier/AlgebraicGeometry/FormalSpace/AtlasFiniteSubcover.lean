@@ -72,9 +72,10 @@ library consume.
 * [Stacks Project, Tag 0AQD](https://stacks.math.columbia.edu/tag/0AQD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -107,7 +108,7 @@ private theorem exists_mem_range_of_isLocallySurjective {X : FppfSheaf B S hS}
     {I : Type (u + 1)} (Xi : I → FppfSheaf B S hS) (f : ∀ i, Xi i ⟶ X)
     (hcover : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc f))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc f))
     {T : BigFppfOver B S hS} (c : uliftYoneda.{u + 1}.obj T ⟶ X.obj)
     {V : I → BigFppfOver B S hS} (q : ∀ i, V i ⟶ T)
     {ξ : ∀ i, uliftYoneda.{u + 1}.obj (V i) ⟶ (Xi i).obj}
@@ -166,7 +167,7 @@ theorem exists_finset_pullback_cover_of_compactSpace {X : FppfSheaf B S hS}
         (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) (f i).hom hfi)
     (hcover : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc f))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc f))
     {T : BigFppfOver B S hS} [CompactSpace ((BigFppfOver.toScheme B S hS).obj T)]
     (c : uliftYoneda.{u + 1}.obj T ⟶ X.obj) :
     ∃ (s : Finset I) (V : I → BigFppfOver B S hS) (q : ∀ i, V i ⟶ T)
@@ -262,3 +263,4 @@ theorem exists_finite_atlas_pullback_cover_of_isAffine {X : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

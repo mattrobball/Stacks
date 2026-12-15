@@ -31,19 +31,21 @@ ranks of the two terms of any presentation of the local avatar along `u` at `�
 `u(𝔭)`, where an affine chart through `u(𝔭)` shows it vanishes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory TwoTermDeterminant
+open _root_.CategoryTheory TwoTermDeterminant
 open AlgebraicGeometry.StandardModel AlgebraicGeometry.DerivedFibreBetti
 open Stacks.Cohomology.DerivedPullbackOfATilde (tildeComplex)
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A perfect object of `D(𝒪_X)` of Tor amplitude in `[-1, 0]` is pseudo-coherent. -/
 theorem isPseudoCoherent_obj (K : PerfectTwoTermAmplitude X) :
@@ -55,18 +57,18 @@ theorem isPseudoCoherent_obj (K : PerfectTwoTermAmplitude X) :
 
 /-- The sheaf of a two-term presentation `P` of the local avatar of `K` along `u` is `Lu^*K`. -/
 def tildePresentationIso (K : PerfectTwoTermAmplitude X) {A : CommRingCat.{u}}
-    (u : Spec A ⟶ X) (P : TwoTermPresentation (localComplex K u).obj) :
-    @Iso (DerivedCategory (Spec A).Modules) _ (DerivedCategory.Q.obj (tildeComplex P.complex))
+    (u : AlgebraicGeometry.Spec A ⟶ X) (P : TwoTermPresentation (localComplex K u).obj) :
+    @Iso (DerivedCategory (AlgebraicGeometry.Spec A).Modules) _ (DerivedCategory.Q.obj (tildeComplex P.complex))
       ((dpb u).obj K.obj) :=
-  ((tilde.functor A).mapDerivedCategoryFactors.app P.complex).symm ≪≫
-    (tilde.functor A).mapDerivedCategory.mapIso P.iso.symm ≪≫ localComplexIso K u
+  ((AlgebraicGeometry.tilde.functor A).mapDerivedCategoryFactors.app P.complex).symm ≪≫
+    (AlgebraicGeometry.tilde.functor A).mapDerivedCategory.mapIso P.iso.symm ≪≫ localComplexIso K u
 
 /-- **The ranks of a presentation of a local avatar are read off the derived-fibre Euler
 characteristic.** For a two-term presentation `P` of the local avatar of `K` along
 `u : Spec A ⟶ X` and a prime `𝔭` of `A`, `rank_𝔭(P⁰) - rank_𝔭(P⁻¹)` is the derived-fibre Euler
 characteristic of `K` at `u(𝔭)`. -/
 theorem rankAtStalk_sub_eq_chiDerivedFibre (K : PerfectTwoTermAmplitude X) {A : CommRingCat.{u}}
-    (u : Spec A ⟶ X) (P : TwoTermPresentation (localComplex K u).obj) (p : Spec A) :
+    (u : AlgebraicGeometry.Spec A ⟶ X) (P : TwoTermPresentation (localComplex K u).obj) (p : AlgebraicGeometry.Spec A) :
     letI := P.finite
     letI := P.projective
     (Module.rankAtStalk (P.complex.X 0) p : ℤ) - Module.rankAtStalk (P.complex.X (-1)) p =
@@ -75,19 +77,19 @@ theorem rankAtStalk_sub_eq_chiDerivedFibre (K : PerfectTwoTermAmplitude X) {A : 
   let := P.projective
   have := P.strictlyGE
   have := P.strictlyLE
-  have hperf : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (Spec A).toRingedSpace)
+  have hperf : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (AlgebraicGeometry.Spec A).toRingedSpace)
       (DerivedCategory.Q.obj (tildeComplexMod P.complex)) :=
     (isPerfect_tildeComplex_iff P.complex).2 ⟨P.complex, -1, 0, inferInstance, inferInstance,
       fun i => inferInstance, fun i => inferInstance, ⟨Iso.refl _⟩⟩
-  have hpcT : RingedSpace.IsPseudoCoherent (X := (Spec A).toRingedSpace)
+  have hpcT : RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec A).toRingedSpace)
       (DerivedCategory.Q.obj (tildeComplex P.complex)) :=
     (Stacks.Cohomology.TorAmplitude.isPseudoCoherent_iff_isPseudoCoherent'
-      (X := (Spec A).toRingedSpace) _).1
+      (X := (AlgebraicGeometry.Spec A).toRingedSpace) _).1
       (Stacks.Cohomology.TorAmplitude.isPseudoCoherent_of_isPerfect
-        (X := (Spec A).toRingedSpace) _ hperf)
+        (X := (AlgebraicGeometry.Spec A).toRingedSpace) _ hperf)
   have hpcK := isPseudoCoherent_obj K
   have h₁ := chiDerivedFibre_tildeComplex A P.complex (-1) 0 hpcT p
-  have h₂ := congrFun (chiDerivedFibre_congr (Spec A) hpcT
+  have h₂ := congrFun (chiDerivedFibre_congr (AlgebraicGeometry.Spec A) hpcT
     (isPseudoCoherent_derivedPullback u K.obj hpcK) (tildePresentationIso K u P)) p
   have h₃ := congrFun (chiDerivedFibre_derivedPullback u K.obj hpcK) p
   exact (finsum_negOnePow_rankAtStalk_of_twoTerm P.complex P.strictlyGE P.strictlyLE p).symm.trans
@@ -110,7 +112,7 @@ theorem isRankZero_of_isRankZeroOn {K : PerfectTwoTermAmplitude X} (hK : IsRankZ
   have h₁ := rankAtStalk_sub_eq_chiDerivedFibre K u P p
   obtain ⟨V, hV, hxV, -⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens)
     (show u.base p ∈ (⊤ : X.Opens) from trivial)
-  have hV' : IsAffineOpen V := hV
+  have hV' : AlgebraicGeometry.IsAffineOpen V := hV
   obtain ⟨q, hq⟩ : u.base p ∈ Set.range hV'.fromSpec.base := by
     rwa [hV'.range_fromSpec]
   obtain ⟨Q, hQ⟩ := hK ⟨V, hV⟩
@@ -129,3 +131,4 @@ theorem isRankZero_iff_isRankZeroOn (K : PerfectTwoTermAmplitude X) :
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

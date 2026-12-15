@@ -60,17 +60,19 @@ correction as the one recorded at Stacks 07US.
 * [Stacks Project, Tag 07US](https://stacks.math.columbia.edu/tag/07US)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Stacks 08AN -/
 
@@ -96,7 +98,7 @@ every module.  The three inputs that
 Stacks 07UR by `AlgebraicGeometry.Space.hasIdealDevissage_of_isCoherent`, coherence of `i_*I` by
 `AlgebraicGeometry.Space.isCoherent_modulePushforward_quasicoherentIdeal`, and Stacks 07UQ by
 `AlgebraicGeometry.Space.existsIdealInjectionDevissageStep_of_isNoetherian`. -/
-theorem property_of_coherent_of_isNoetherian (hZtop : B.Contains (⊤_ Scheme.{u}))
+theorem property_of_coherent_of_isNoetherian (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
     (P : Modules.{u, u} B S hS X.obj X.property → Prop)
     (hzero : ∀ M : Modules.{u, u} B S hS X.obj X.property, IsZero M → P M)
@@ -137,3 +139,4 @@ theorem property_of_coherent_of_isNoetherian (hZtop : B.Contains (⊤_ Scheme.{u
 end AlgebraicGeometry.Space
 
 end
+end Stacks

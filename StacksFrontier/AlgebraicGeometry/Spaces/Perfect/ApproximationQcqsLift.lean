@@ -36,6 +36,7 @@ on functions on `V` cutting out `V ∖ U ×_W V`. So `P ⊕ P[1]` lifts to a com
 * `AlgebraicGeometry.Space.exists_isPerfect_lift`: the lift.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.commShift_quasicoherentDerivedEtalePullback
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_qcohDerived
@@ -53,7 +54,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Pretriangulated
 
 universe u
 
@@ -79,7 +80,7 @@ theorem exists_isCompactObject_lift_biprod_desc_of_locallySmall
     (hK : ∀ i, IsCompactObject.{w} (K i)) (hLK : ∀ i, IsZero (L.obj (K i)))
     (hloc : ∀ E : T, (∀ i (n : ℤ) (g : (K i)⟦n⟧ ⟶ E), g = 0) → IsIso (adj.unit.app E))
     {ι₀ : Type w} [Nonempty ι₀] (G₀ : ι₀ → T) (hG₀c : ∀ j, IsCompactObject.{w} (G₀ j))
-    (hG₀ : (ObjectProperty.ofObj G₀).IsWeakTriangulatedGenerator) (P : T')
+    (hG₀ : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.ofObj G₀))) (P : T')
     (hP : IsCompactObject.{w} P) (E : T) (α : P ⟶ L.obj E) :
     ∃ (R : T) (e : L.obj R ≅ P ⊞ P⟦(1 : ℤ)⟧) (a : R ⟶ E), IsCompactObject.{w} R ∧
       L.map a = e.hom ≫ biprod.desc α 0 := by
@@ -94,11 +95,12 @@ theorem exists_isCompactObject_lift_biprod_desc_of_locallySmall
 end CategoryTheory.Pretriangulated
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Discrete limits of presheaves on the big fppf site, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -154,8 +156,8 @@ theorem isElementaryDistinguishedSquare_of_le {W V : (BigFppfOver B S hS)ᵒᵖ 
     simp [Subfunctor.fromPreimage_ι]
   have hsmall : IsPullback (Subfunctor.homOfLe hpre) (Z'.fromPreimage f) (Z.fromPreimage f)
       (Subfunctor.homOfLe hle) := by
-    refine IsPullback.of_right ?_ hcomm (Subfunctor.isPullback_preimage f Z).flip
-    simpa [Subfunctor.homOfLe_ι] using (Subfunctor.isPullback_preimage f Z').flip
+    refine IsPullback.of_right ?_ hcomm (CategoryTheory.Subfunctor.isPullback_preimage f Z).flip
+    simpa [Subfunctor.homOfLe_ι] using (CategoryTheory.Subfunctor.isPullback_preimage f Z').flip
   exact hsmall.isIso_snd_of_isIso
 
 section Lift
@@ -234,7 +236,7 @@ theorem exists_isPerfect_lift (hsq : IsElementaryDistinguishedSquare B S hS W.pr
       (asIso (derivedShriekToPushforwardEtale B S hS hsq Kd hKP)).symm
       (qcohDerived_derivedModulePushforward_obj B S hS _ hVq hVs Kd (qcohDerived_koszul l))
   let K' : QuasicoherentDerivedCategory.{u, u} B S hS W.obj W.property := ⟨_, hK'qc⟩
-  have hK' : IsCompactObject.{u} K' :=
+  have hK' : CategoryTheory.IsCompactObject.{u} K' :=
     isCompactObject_of_isQcohCompact B S hS W K' (isQcohCompact_lowerShriek _ _
       (isQcohCompact_of_isCompactObject B S hS (edsEtale B S hS hsq)
         (koszulQuasicoherent (edsEtale B S hS hsq).property l)
@@ -252,8 +254,8 @@ theorem exists_isPerfect_lift (hsq : IsElementaryDistinguishedSquare B S hS W.pr
     intro n y
     let ιV := (QcohDerived B S hS (edsEtale B S hS hsq)).ι
     let ιW := (QcohDerived B S hS W).ι
-    let adjS := (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-      (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory
+    let adjS := (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+      (isEtale_edsEtaleHom B S hS hsq)))
     let y₁ : (ιV.obj (koszulQuasicoherent (edsEtale B S hS hsq).property l))⟦n⟧ ⟶
         ιV.obj (aV.obj N) :=
       (ιV.commShiftIso n).inv.app (koszulQuasicoherent (edsEtale B S hS hsq).property l) ≫ ιV.map y
@@ -275,22 +277,22 @@ theorem exists_isPerfect_lift (hsq : IsElementaryDistinguishedSquare B S hS W.pr
     exact ιV.map_injective (h0.trans (Functor.map_zero _ _ _).symm)
   have hloc : ∀ E' : QuasicoherentDerivedCategory.{u, u} B S hS W.obj W.property,
       (∀ (_ : PUnit.{u + 1}) (n : ℤ) (g : K'⟦n⟧ ⟶ E'), g = 0) → IsIso (adjU.unit.app E') :=
-    fun E' h => isIso_unit_of_rightOrthogonal adjU K' hLK hdet E' (h PUnit.unit)
+    fun E' h => CategoryTheory.Pretriangulated.isIso_unit_of_rightOrthogonal adjU K' hLK hdet E' (h PUnit.unit)
   -- a compact generator of `D_QCoh(𝒪_W)`
   obtain ⟨G, hGc, hG⟩ := exists_isCompactObject_isWeakTriangulatedGenerator_of_qcqs B S hS hZ W
     hWqc hWqs
-  have hG₀ : (ObjectProperty.ofObj (fun _ : PUnit.{u + 1} => G)).IsWeakTriangulatedGenerator := by
+  have hG₀ : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.ofObj (fun _ : PUnit.{u + 1} => G))) := by
     have : ObjectProperty.ofObj (fun _ : PUnit.{u + 1} => G) = ObjectProperty.singleton G := by
       ext Z
       rw [ObjectProperty.ofObj_iff, ObjectProperty.singleton_iff]
       exact ⟨fun ⟨_, h⟩ => h, fun h => ⟨PUnit.unit, h⟩⟩
     rwa [this]
   -- the lift of `P ⊕ P[1]` and the roof
-  have hPc : IsCompactObject.{u} P := isCompactObject_of_isPerfect _ hUqc hUqs P hP
+  have hPc : CategoryTheory.IsCompactObject.{u} P := isCompactObject_of_isPerfect _ hUqc hUqs P hP
   have : aU.IsTriangulated := isTriangulated_quasicoherentDerivedEtalePullback B S hS _ _
   have : IsIso adjU.counit :=
     isIso_quasicoherentDerivedEtaleAdjunction_counit_of_mono B S hS _ _ _ _
-  obtain ⟨R, e, a, hR, ha⟩ := exists_isCompactObject_lift_biprod_desc_of_locallySmall adjU
+  obtain ⟨R, e, a, hR, ha⟩ := CategoryTheory.Pretriangulated.exists_isCompactObject_lift_biprod_desc_of_locallySmall adjU
     (fun _ : PUnit.{u + 1} => K') (fun _ => hK') (fun _ => hLK) hloc
     (fun _ : PUnit.{u + 1} => G) (fun _ => hGc) hG₀ P hPc E α
   exact ⟨R, e, a, isPerfect_of_isCompactObject W hWqs R hR, ha⟩
@@ -300,3 +302,4 @@ end Lift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

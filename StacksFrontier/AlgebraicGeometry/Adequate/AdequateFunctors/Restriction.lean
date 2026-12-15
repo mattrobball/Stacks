@@ -36,6 +36,7 @@ their transition maps, up to the canonical linear equivalences.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 universe w v u u'
 
@@ -309,3 +310,4 @@ public theorem IsAdequate.restrict (f : A →+* A')
 
 
 end AdequateFunctor
+end Stacks

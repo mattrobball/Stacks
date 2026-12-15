@@ -47,7 +47,7 @@ def IsQuasiregularSeq (rs : List R) (M : Type*) [AddCommGroup M] [Module R M] : 
 
 /-! ## Main statements -/
 
-open RingTheory.Sequence
+open _root_.RingTheory.Sequence
 
 /-- The empty sequence is quasi-regular: only `n = 0` contributes, the unique
 multi-index is the empty tuple, `f^∅ = 1`, and `J = (∅) = ⊥`, so the relation

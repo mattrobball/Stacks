@@ -27,6 +27,7 @@ condition in each variable, which gives two reductions used in the proof of Stac
 * `AlgebraicGeometry.Space.isPerfect_derivedModulePushforward_derivedTensor_of_affineHom`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.perfectProperty_isStableUnderRetracts
@@ -38,15 +39,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **Dévissage of the coefficient complex.** For a bounded complex `𝒢^•`, `Rf_*(E ⊗^L 𝒢^•)` is
 perfect when `Rf_*(E ⊗^L 𝒢ⁿ[-n])` is perfect for every `n`. -/
@@ -145,3 +147,4 @@ theorem isPerfect_derivedModulePushforward_derivedTensor_of_affineHom {X₀ : Al
 end AlgebraicGeometry.Space
 
 end
+end Stacks

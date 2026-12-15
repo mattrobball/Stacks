@@ -84,10 +84,10 @@ theorem isFlatteningIdeal_of_isFlatteningIdealOnAffines {J : D.S.IdealSheafData}
     (hJ : D.IsFlatteningIdealOnAffines J) : D.IsFlatteningIdeal J := by
   have key : D.IsoFactorizationCriterion J.subschemeι :=
     D.isoFactorizationCriterion_of_affineTests J.subschemeι inferInstance fun T hT ↦ by
-      rw [hJ T hT, Scheme.Hom.exists_comp_eq_iff_ker_le J.subschemeι T.hom,
+      rw [hJ T hT, AlgebraicGeometry.Scheme.Hom.exists_comp_eq_iff_ker_le J.subschemeι T.hom,
         Scheme.IdealSheafData.ker_subschemeι]
   intro T
-  rw [key T, Scheme.Hom.exists_comp_eq_iff_ker_le J.subschemeι T.hom,
+  rw [key T, AlgebraicGeometry.Scheme.Hom.exists_comp_eq_iff_ker_le J.subschemeι T.hom,
     Scheme.IdealSheafData.ker_subschemeι]
 
 /-- Testing on affine schemes over the base is no weaker than testing on all of them. -/
@@ -125,8 +125,8 @@ theorem isomorphismFunctor_representableBy_closedImmersion_of_affineTests
     (D : ModuleMapBaseChangeSituation.{u})
     [LocallyOfFinitePresentation D.f] [QuasiCompact D.f] [QuasiSeparated D.f]
     [D.F.IsFinitePresentation] [D.F.IsFiniteType] [Epi D.hom]
-    (hflat : IsFlatOver D.f.toLRSHom.toShHom D.F)
-    (hpure : IsPureRelative D.f D.F) :
+    (hflat : AlgebraicGeometry.IsFlatOver D.f.toLRSHom.toShHom D.F)
+    (hpure : AlgebraicGeometry.IsPureRelative D.f D.F) :
     ∃ W : Over D.S, IsClosedImmersion W.hom ∧
       Nonempty (D.isomorphismFunctor.RepresentableBy W) :=
   exists_closedImmersion_representableBy_isomorphismFunctor D hflat hpure
@@ -152,9 +152,9 @@ theorem finitePresentation_hom_of_representableBy_isomorphismFunctor
     [D.F.IsFiniteType] [D.G.IsFinitePresentation]
     {Z : Scheme.{u}} (i : Z ⟶ D.S) [IsClosedImmersion i]
     (e : D.isomorphismFunctor.RepresentableBy (Over.mk i)) :
-    FinitePresentation i := by
+    AlgebraicGeometry.FinitePresentation i := by
   have hlfp : LocallyOfFinitePresentation i := by
-    refine (Scheme.locallyOfFinitePresentation_iff_isLimitPreserving_yoneda i).2 ?_
+    refine (AlgebraicGeometry.Scheme.locallyOfFinitePresentation_iff_isLimitPreserving_yoneda i).2 ?_
     intro I _ _ T hT
     have hpres : PreservesColimit T.op D.isomorphismFunctor :=
       D.isomorphismFunctor_preservesColimit_of_isAffine I T hT
@@ -162,7 +162,7 @@ theorem finitePresentation_hom_of_representableBy_isomorphismFunctor
       inferInstance
     exact (preservesColimit_iff_of_natIso T.op (D.representableByULift e).toIso).2 hlift
   have hmono : Mono i := mono_hom_of_representableBy e
-  exact FinitePresentation.mk hlfp inferInstance inferInstance
+  exact AlgebraicGeometry.FinitePresentation.mk hlfp inferInstance inferInstance
 
 /-- **Stacks Project, Tag 05PF.** Let `f : X ⟶ S` be a morphism of finite presentation (locally
 of finite presentation, quasi-compact and quasi-separated, Tag 01TP) and let `u : F ⟶ G` be a
@@ -189,11 +189,11 @@ theorem exists_closedImmersion_representableBy_isomorphismFunctor_finitePresenta
     (D : ModuleMapBaseChangeSituation.{u})
     [LocallyOfFinitePresentation D.f] [QuasiCompact D.f] [QuasiSeparated D.f]
     [D.F.IsFinitePresentation] [D.F.IsFiniteType] [Epi D.hom]
-    (hflat : IsFlatOver D.f.toLRSHom.toShHom D.F)
-    (hpure : IsPureRelative D.f D.F) :
+    (hflat : AlgebraicGeometry.IsFlatOver D.f.toLRSHom.toShHom D.F)
+    (hpure : AlgebraicGeometry.IsPureRelative D.f D.F) :
     ∃ W : Over D.S, IsClosedImmersion W.hom ∧
       Nonempty (D.isomorphismFunctor.RepresentableBy W) ∧
-      (D.G.IsFinitePresentation → FinitePresentation W.hom) := by
+      (D.G.IsFinitePresentation → AlgebraicGeometry.FinitePresentation W.hom) := by
   obtain ⟨W, hW, ⟨e⟩⟩ := exists_closedImmersion_representableBy_isomorphismFunctor D hflat hpure
   refine ⟨W, hW, ⟨e⟩, fun hG ↦ ?_⟩
   have : IsClosedImmersion W.hom := hW

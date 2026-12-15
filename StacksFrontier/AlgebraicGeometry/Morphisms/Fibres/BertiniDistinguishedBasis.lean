@@ -29,7 +29,7 @@ universe u v w
 
 /-- A linearly independent family `v : ι → V` extends to a basis of `V` indexed by `ι ⊕ T`, for
 some type `T`, whose value at `Sum.inl i` is `v i`. -/
-theorem Module.Basis.exists_sumExtend {ι K : Type*} {V : Type w} [DivisionRing K]
+theorem _root_.Stacks.Module.Basis.exists_sumExtend {ι K : Type*} {V : Type w} [DivisionRing K]
     [AddCommGroup V] [Module K V] {v : ι → V} (hv : LinearIndependent K v) :
     ∃ (T : Type w) (W : Module.Basis (ι ⊕ T) K V), ∀ i, W (Sum.inl i) = v i := by
   classical

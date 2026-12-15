@@ -119,9 +119,10 @@ is carried to the scheme-theoretic fibre of
 also what turns a collinear triple of closed points into a point of the incidence variety.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory Opposite Limits _root_.TopologicalSpace _root_.AlgebraicGeometry
 open Stacks.SheafOfModules Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.AlgebraicGeometry.ProjStalkGlobalSections
 
@@ -475,3 +476,4 @@ public theorem mem_collinearLocus_iff_mem_linearSubspace_lineSubmodule [IsAlgClo
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

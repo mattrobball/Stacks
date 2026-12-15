@@ -28,9 +28,11 @@ ring isomorphisms.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private abbrev PresentationVars (n d : ℕ) :=
   Sum (Fin n) (Fin n × { E : MultiIndex n d // E.val ≠ 0 })
@@ -254,3 +256,4 @@ public theorem universalQuotientRing_polynomial (n d : ℕ) :
     (quotientMap_targetMap n d) (targetMap_quotientMap n d)⟩
 
 end AlgebraicGeometry
+end Stacks

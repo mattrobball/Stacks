@@ -64,11 +64,13 @@ this half work, the reducedness in [Stacks, Tag 0BAJ] being that of the *target*
 * [Stacks Project, Tag 0BAJ](https://stacks.math.columbia.edu/tag/0BAJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Topology
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Topology
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -77,7 +79,7 @@ universe u
 /-- The source of a birational morphism whose target has finitely many irreducible components
 again has finitely many irreducible components: generic points of components biject across a
 birational morphism, and in a scheme they correspond to the components. -/
-public theorem finite_irreducibleComponents_of_isBirational {X Y : Scheme.{u}} (f : Y ⟶ X)
+public theorem finite_irreducibleComponents_of_isBirational {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     [Finite (irreducibleComponents X)] (hf : IsBirational f) :
     Finite (irreducibleComponents Y) := by
   have hX : (genericPoints X).Finite := genericPoints.finite (Set.toFinite _)
@@ -97,7 +99,7 @@ components, and a morphism locally of finite type onto a Noetherian scheme is lo
 presentation. -/
 @[ega "I 6.5.5" "sufficiency in (ii)"]
 public theorem exists_dense_open_isIso_morphismRestrict_of_isBirational_of_isNoetherian
-    {X Y : Scheme.{u}} [IsNoetherian X] (f : Y ⟶ X) [IsSeparated f] [LocallyOfFiniteType f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : Y ⟶ X) [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f]
     (hf : IsBirational f) :
     ∃ V : X.Opens, Dense (V : Set X) ∧ IsIso (f ∣_ V) := by
   have : Finite (irreducibleComponents X) :=
@@ -112,7 +114,7 @@ isomorphism over a dense open, and a dense open of a Noetherian space contains e
 point of an irreducible component. -/
 @[ega "I 6.5.5" "sufficiency in (ii)"]
 public theorem exists_isIso_restrict_of_mem_genericPoints
-    {X Y : Scheme.{u}} [IsNoetherian X] (f : Y ⟶ X) [IsSeparated f] [LocallyOfFiniteType f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : Y ⟶ X) [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f]
     (hf : IsBirational f) (x : X) (hx : x ∈ genericPoints X) :
     ∃ V : X.Opens, x ∈ V ∧ IsIso (f ∣_ V) := by
   obtain ⟨V, hVdense, hViso⟩ :=
@@ -125,7 +127,7 @@ maximal open over which `f` is an isomorphism contains every point of codimensio
 that is, every generic point of an irreducible component of `X`. -/
 @[stacks 0BFP "item (1): a point of codimension zero, a generic point of a component"]
 public theorem mem_maximal_isomorphism_open_of_mem_genericPoints
-    {X Y : Scheme.{u}} [IsNoetherian X] (f : Y ⟶ X) [IsProper f] [IsReduced Y]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : Y ⟶ X) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsReduced Y]
     (hf : IsBirational f) (U : X.Opens)
     (hU : IsGreatest { V : X.Opens | IsIso (f ∣_ V) } U) (x : X)
     (hx : x ∈ genericPoints X) :
@@ -136,3 +138,4 @@ public theorem mem_maximal_isomorphism_open_of_mem_genericPoints
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -43,7 +43,8 @@ graded `S`-module `M` is encoded by a family `𝓜 : ℤ → Submodule R M` toge
 
 @[expose] public section
 
-open MvPolynomial
+namespace Stacks
+open _root_.MvPolynomial
 
 /-- Let `J = IS` for a maximal ideal `I` of `R`. For any `m : Fin r → M`, the kernel `K` of
 `S^r → M`, `e_i ↦ m_i`, contains finitely many elements `g_j` with `K ≤ span S {g_j} ⊔ J • S^r`. -/
@@ -468,9 +469,9 @@ lemma descent_Kpiece_finite
     rw [← hπx x hx, ← hc, map_sum]
     exact Finset.sum_congr rfl fun i _ => (key (deg i) (m i) (hm i) (c i)).symm
   have : ∀ i : Fin r, Module.Finite R (weightedHomogeneousSubmodule R w (d - deg i)) :=
-    fun i => weightedHomogeneousSubmodule_finite_of_pos R w hw (d - deg i)
+    fun i => Stacks.MvPolynomial.weightedHomogeneousSubmodule_finite_of_pos R w hw (d - deg i)
   have : ∀ i : Fin r, Module.Free R (weightedHomogeneousSubmodule R w (d - deg i)) :=
-    fun i => weightedHomogeneousSubmodule_free R w (d - deg i)
+    fun i => Stacks.MvPolynomial.weightedHomogeneousSubmodule_free R w (d - deg i)
   have hPfin : Module.Finite R (Π i : Fin r, weightedHomogeneousSubmodule R w (d - deg i)) :=
     Module.Finite.pi
   have : Module.Free R (𝓜 d) := hMfree d
@@ -1073,3 +1074,4 @@ theorem finitePresentation_of_finite_flat_of_isLocalRing
   obtain ⟨k, f, hf⟩ := Module.Finite.exists_fin' (MvPolynomial (Fin n) R) M
   refine Module.finitePresentation_of_surjective f hf ?_
   exact ker_fg_of_finite_flat_graded R n w hw M 𝓜 f hf
+end Stacks

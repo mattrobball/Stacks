@@ -111,6 +111,7 @@ is constructed.  Nothing is assumed of the sheaf `F`: neither hypothesis (1) nor
 * [Stacks Project, Tag 07J0](https://stacks.math.columbia.edu/tag/07J0)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -120,7 +121,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory Opposite AlgebraicGeometry Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory Opposite _root_.AlgebraicGeometry Simplicial
 
 universe u
 
@@ -153,8 +154,8 @@ abbrev levelEnvelopeReindex :
     letI := wholeSpaceLevelEnvelopeAlgebra hp m.len
     wholeSpaceLevelEnvelope hp n.len →ₐ[(Γ(S.S.scheme, ⊤) : Type u)]
       wholeSpaceLevelEnvelope hp m.len :=
-  _root_.Crystalline.envelopeReindexAlgHom (affineSituation S hp)
-    (_root_.Crystalline.canonicalPresentation (affineSituation S hp)) φ
+  envelopeReindexAlgHom (affineSituation S hp)
+    (canonicalPresentation (affineSituation S hp)) φ
 
 /-- **The restriction map on the section rings of the levels, as a morphism of
 `Γ(S, ⊤)`-algebras.**  The underlying ring map is the restriction map of `𝒪_{X/S}` along
@@ -183,7 +184,7 @@ identification be read against `Crystalline.completedLevelAlgHom`. -/
 theorem completedAlgHom_levelEnvelopeReindex_toRingHom :
     letI := wholeSpaceLevelEnvelopeAlgebra hp n.len
     letI := wholeSpaceLevelEnvelopeAlgebra hp m.len
-    (_root_.Crystalline.completedAlgHom (affineSituation S hp).p
+    (completedAlgHom (affineSituation S hp).p
         (levelEnvelopeReindex hp φ)).toRingHom =
       ((wholeSpaceEnvelopeRing hp).map φ).hom :=
   rfl
@@ -208,8 +209,8 @@ theorem wholeSpaceEnvelopeRingLevelAlgEquiv_naturality :
     letI := crysSectionsAlgebra (wholeSpaceLevelObj hp e m)
     (wholeSpaceEnvelopeRingLevelAlgEquiv hp m.len e).toAlgHom.comp
         (levelSectionsRestrictionAlgHom hp e φ) =
-      (_root_.Crystalline.completedLevelAlgHom (affineSituation S hp).p
-            (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
+      (completedLevelAlgHom (affineSituation S hp).p
+            (uniformLevel (affineSituation S hp) + e)
             (levelEnvelopeReindex hp φ)).comp
         (wholeSpaceEnvelopeRingLevelAlgEquiv hp n.len e).toAlgHom :=
   let := wholeSpaceLevelEnvelopeAlgebra hp n.len
@@ -227,7 +228,7 @@ theorem wholeSpaceEnvelopeRingLevelAlgEquiv_naturality :
 `(q, e)`**, with the algebra instance supplied positionally as
 `...SmallSite.levelTensorFormsDPEquiv` supplies it. -/
 abbrev levelDPForms (q : SimplexCategory) :=
-  @_root_.Crystalline.dividedPowerDifferentialForms (Γ(S.S.scheme, ⊤) : Type u)
+  @dividedPowerDifferentialForms (Γ(S.S.scheme, ⊤) : Type u)
     (Γ((wholeSpaceLevelObj hp e q).obj.thickening.target.scheme, ⊤) : Type u) _ _
     (crysTopAlgebra S (wholeSpaceLevelObj hp e q).obj) _
     (crysDividedPowers S (wholeSpaceLevelObj hp e q).obj) i
@@ -238,7 +239,7 @@ functoriality `Crystalline.mapDifferentialFormsOfDPMorphism` of
 right-hand side of the hypothesis `hPhi` of
 `Crystalline.tensorFormsLevelComposite_naturality`. -/
 abbrev levelDPFormsMap :=
-  @_root_.Crystalline.mapDifferentialFormsOfDPMorphism (Γ(S.S.scheme, ⊤) : Type u)
+  @mapDifferentialFormsOfDPMorphism (Γ(S.S.scheme, ⊤) : Type u)
     (Γ((wholeSpaceLevelObj hp e n).obj.thickening.target.scheme, ⊤) : Type u) _ _
     (crysTopAlgebra S (wholeSpaceLevelObj hp e n).obj) _
     (crysDividedPowers S (wholeSpaceLevelObj hp e n).obj)
@@ -256,7 +257,7 @@ of `F` over the level `(q, e)` with the sections of `Ω^i_{X/S}` there. -/
 abbrev levelFormsTensor (q : SimplexCategory) : Type u :=
   TensorProduct Γ((wholeSpaceLevelObj hp e q).obj.thickening.target.scheme, ⊤)
     (levelSectionsModuleTop hp F e q : Type u)
-    ((_root_.Crystalline.GlobalCrystallineSituation.crysDifferentialForms S i).obj
+    ((Crystalline.GlobalCrystallineSituation.crysDifferentialForms S i).obj
       (op (wholeSpaceLevelObj hp e q).obj) : Type u)
 
 /-- **The target of `...SmallSite.levelTensorFormsDPEquiv`**: the sections of `F` over the level
@@ -284,18 +285,18 @@ def levelSectionsRestriction :
 codomain written `Γ(T(m)_e, 𝒪)`, read on the big crystalline category where
 `...affineCrysDifferentialFormsIso` lives. -/
 def levelFormsRestriction :
-    ((_root_.Crystalline.GlobalCrystallineSituation.crysDifferentialForms S i).obj
+    ((Crystalline.GlobalCrystallineSituation.crysDifferentialForms S i).obj
         (op (wholeSpaceLevelObj hp e n).obj) : Type u) →+
-      ((_root_.Crystalline.GlobalCrystallineSituation.crysDifferentialForms S i).obj
+      ((Crystalline.GlobalCrystallineSituation.crysDifferentialForms S i).obj
         (op (wholeSpaceLevelObj hp e m).obj) : Type u) :=
-  ((_root_.Crystalline.GlobalCrystallineSituation.crysDifferentialForms S i).map
+  ((Crystalline.GlobalCrystallineSituation.crysDifferentialForms S i).map
     (levelTransition hp e φ).hom.op).hom.toAddMonoidHom
 
 /-- **The restriction map of the presheaf tensor product on a pure tensor** is the tensor of the
 two restriction maps.  This is `PresheafOfModules.Monoidal.tensorObj_map_tmul` with the two
 factors read at the renamed rings, and it holds by `rfl`. -/
 theorem levelFormsTensorRestriction_tmul (x : (levelSectionsModuleTop hp F e n : Type u))
-    (z : ((_root_.Crystalline.GlobalCrystallineSituation.crysDifferentialForms S i).obj
+    (z : ((Crystalline.GlobalCrystallineSituation.crysDifferentialForms S i).obj
       (op (wholeSpaceLevelObj hp e n).obj) : Type u)) :
     levelFormsTensorRestriction hp F i e φ (x ⊗ₜ z) =
       levelSectionsRestriction hp F e φ x ⊗ₜ levelFormsRestriction hp i e φ z := rfl
@@ -306,7 +307,7 @@ theorem levelFormsTensorRestriction_tmul (x : (levelSectionsModuleTop hp F e n :
 [Stacks, Tag 07J0] on the forms. -/
 theorem levelTensorFormsDPEquiv_tmul (q : SimplexCategory)
     (x : (levelSectionsModuleTop hp F e q : Type u))
-    (z : ((_root_.Crystalline.GlobalCrystallineSituation.crysDifferentialForms S i).obj
+    (z : ((Crystalline.GlobalCrystallineSituation.crysDifferentialForms S i).obj
       (op (wholeSpaceLevelObj hp e q).obj) : Type u)) :
     levelTensorFormsDPEquiv hp F i e q (x ⊗ₜ z) =
       (x ⊗ₜ affineCrysDifferentialFormsIso S (wholeSpaceLevelObj hp e q).obj (V := ⊤) le_rfl
@@ -376,3 +377,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

@@ -40,11 +40,13 @@ universe `u`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open CategoryTheory Opposite TopologicalSpace
+open CategoryTheory Opposite _root_.TopologicalSpace
 
 namespace TopCat
+open scoped _root_.TopCat
 
 variable (X : TopCat.{u})
 
@@ -52,7 +54,7 @@ variable (X : TopCat.{u})
 overlap of their domains. -/
 theorem locallyConstantIntPresheaf_isCompatible_apply {ι : Type u} {U : ι → Opens X}
     {sf : ∀ i, ToType ((locallyConstantIntPresheaf X).obj (op (U i)))}
-    (h : Presheaf.IsCompatible (locallyConstantIntPresheaf X) U sf) (i j : ι) (y : X)
+    (h : TopCat.Presheaf.IsCompatible (locallyConstantIntPresheaf X) U sf) (i j : ι) (y : X)
     (hi : y ∈ U i) (hj : y ∈ U j) :
     (sf i : LocallyConstant (U i : Set X) ℤ) ⟨y, hi⟩ =
       (sf j : LocallyConstant (U j : Set X) ℤ) ⟨y, hj⟩ :=
@@ -62,7 +64,7 @@ theorem locallyConstantIntPresheaf_isCompatible_apply {ι : Type u} {U : ι → 
 pointwise, and the glued function is locally constant because near each point it agrees with one
 member of the family. -/
 theorem isSheaf_locallyConstantIntPresheaf : (locallyConstantIntPresheaf X).IsSheaf := by
-  rw [Presheaf.isSheaf_iff_isSheafUniqueGluing]
+  rw [TopCat.Presheaf.isSheaf_iff_isSheafUniqueGluing]
   intro ι U sf hsf
   have hpt := locallyConstantIntPresheaf_isCompatible_apply X hsf
   have hmem : ∀ y : ((iSup U : Opens X) : Set X), ∃ i, y.val ∈ U i :=
@@ -178,3 +180,4 @@ noncomputable def constantSheafIsoLocallyConstantInt :
     (sheafificationIso (locallyConstantIntSheaf X)).symm
 
 end TopCat
+end Stacks

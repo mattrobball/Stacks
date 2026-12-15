@@ -73,15 +73,17 @@ site.
 * [Stacks Project, Tag 0DFJ](https://stacks.math.columbia.edu/tag/0DFJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DFG.** A family of morphisms of algebraic spaces over `S` with common target is
 a *ph covering* when every member is locally of finite type and every affine scheme-valued
@@ -98,11 +100,11 @@ structure IsPHCovering {I : Type v} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   /-- Every affine test scheme has a standard ph covering refining the original family after
   base change. -/
   affine_refinement : ∀ (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (a : yoneda.obj U ⟶ X),
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (a : yoneda.obj U ⟶ X),
     ∃ E : PreZeroHypercover.{u} U,
       StandardPHCovering (E.map (BigFppfOver.toScheme B S hS)).f ∧
-      Nonempty ((E.map yoneda).HomOver
-        ({ I₀ := I, X := Xᵢ, f := f } : PreZeroHypercover.{v} X) a)
+      Nonempty ((CategoryTheory.PreZeroHypercover.HomOver (E.map yoneda)
+        ({ I₀ := I, X := Xᵢ, f := f } : PreZeroHypercover.{v} X) a))
 
 /-- **Stacks 0DFJ**, the isomorphism clause. An isomorphism of algebraic spaces over `S`,
 regarded as a family indexed by a point, is a ph covering: the identity of an affine test
@@ -118,9 +120,9 @@ theorem isPHCovering_of_isIso
       (Functor.relativelyRepresentable.of_isIso yoneda _) hX
   have hLoc : IsLocallyOfFiniteType B S hS f := by
     simpa using (holdsOnEveryEtaleChart_iso_comp_iff B S hS
-        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) f (𝟙 X)).mpr
+        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f (𝟙 X)).mpr
       (holdsOnEveryEtaleChart_id_presheaf B S hS
-        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (by intro _ _ g hg; have : AlgebraicGeometry.Etale g := hg; infer_instance) X)
   refine ⟨hX, fun _ ↦ hX', fun _ ↦ hLoc, ?_⟩
   intro U hU a
@@ -170,7 +172,7 @@ theorem isPHCovering_bind_of_chowLemma
     (hE : IsPHCovering B S hS E.X E.f)
     (F : ∀ i, PreZeroHypercover.{w} (E.X i))
     (hF : ∀ i, IsPHCovering B S hS (F i).X (F i).f)
-    (hchow : ∀ (A C : Scheme.{u}) (p : A ⟶ C), IsAffine C → IsProper p →
+    (hchow : ∀ (A C : AlgebraicGeometry.Scheme.{u}) (p : A ⟶ C), AlgebraicGeometry.IsAffine C → AlgebraicGeometry.IsProper p →
       HasChowModification p) :
     IsPHCovering B S hS (E.bind F).X (E.bind F).f := by
   classical
@@ -184,9 +186,9 @@ theorem isPHCovering_bind_of_chowLemma
     let Tf := BigFppfOver.toScheme B S hS
     obtain ⟨A, hA, ⟨φ⟩⟩ := hE.affine_refinement U a
     choose C hC ψ' using fun q : A.I₀ => by
-      letI : IsAffine (Tf.obj (A.X q)) := hA.isAffine q
+      letI : AlgebraicGeometry.IsAffine (Tf.obj (A.X q)) := hA.isAffine q
       exact (hF (φ.s₀ q)).affine_refinement (A.X q) (φ.h₀ q)
-    let ψ : ∀ q, ((C q).map yoneda).HomOver (F (φ.s₀ q)) (φ.h₀ q) := fun q => (ψ' q).some
+    let ψ : ∀ q, (CategoryTheory.PreZeroHypercover.HomOver ((C q).map yoneda) (F (φ.s₀ q)) (φ.h₀ q)) := fun q => (ψ' q).some
     obtain ⟨G, hG, hδ⟩ := exists_standardPHCovering_refinement_bind_of_chowLemma
       (A.map Tf) hA (fun q => (C q).map Tf) hC hchow
     let K : PreZeroHypercover.{u} U := A.bind C
@@ -195,7 +197,7 @@ theorem isPHCovering_bind_of_chowLemma
       intro γ
       simpa [K, PreZeroHypercover.bind, PreZeroHypercover.map, Functor.map_comp] using δ.w₀ γ⟩
     obtain ⟨V, p, j, hp, -, hj, -, -⟩ := hG.exists_presentation
-    have hGSize : ∀ γ : G.I₀, (G.X γ).size < B.cutoff := by
+    have hGSize : ∀ γ : G.I₀, (AlgebraicGeometry.Scheme.size (G.X γ)) < B.cutoff := by
       intro γ
       let _ : _root_.AlgebraicGeometry.IsOpenImmersion (j γ) := hj γ
       let _ : _root_.AlgebraicGeometry.IsProper p := hp
@@ -245,14 +247,14 @@ theorem isPHCovering_bind_of_chowLemma
           B.inclusion.map (B.inclusion.preimage (gBase γ))
         rw [Functor.map_comp, B.inclusion.map_preimage, B.inclusion.map_preimage]
         exact hδ'.w₀ γ
-    let ρ : (K.map yoneda).HomOver (E.bind F) a := by
+    let ρ : (CategoryTheory.PreZeroHypercover.HomOver (K.map yoneda) (E.bind F) a) := by
       refine ⟨fun ab => ⟨φ.s₀ ab.1, (ψ ab.1).s₀ ab.2⟩, fun ab => (ψ ab.1).h₀ ab.2, ?_⟩
       intro ab
       change ((ψ ab.1).h₀ ab.2 ≫ (F (φ.s₀ ab.1)).f ((ψ ab.1).s₀ ab.2)) ≫ E.f (φ.s₀ ab.1) =
         (yoneda.map ((C ab.1).f ab.2 ≫ A.f ab.1)) ≫ a
       dsimp [PreZeroHypercover.map] at φ ψ ⊢
       rw [(ψ ab.1).w₀ ab.2, Category.assoc, φ.w₀ ab.1, ← Category.assoc, ← Functor.map_comp]
-    have δover : (Gbar.map yoneda).HomOver (K.map yoneda) (𝟙 (yoneda.obj U)) := by
+    have δover : (CategoryTheory.PreZeroHypercover.HomOver (Gbar.map yoneda) (K.map yoneda) (𝟙 (yoneda.obj U))) := by
       refine ⟨δsite.s₀, fun γ => yoneda.map (δsite.h₀ γ), ?_⟩
       intro γ
       simpa [PreZeroHypercover.map, ← Functor.map_comp] using
@@ -262,3 +264,4 @@ theorem isPHCovering_bind_of_chowLemma
 end AlgebraicGeometry.Space
 
 end
+end Stacks

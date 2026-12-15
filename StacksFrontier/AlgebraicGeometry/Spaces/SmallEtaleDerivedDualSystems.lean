@@ -57,6 +57,7 @@ biduality and Stacks 0A0A are proved on the model and transported.  The model is
 * [Stacks Project, Tag 0CRK](https://stacks.math.columbia.edu/tag/0CRK)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleModelModulesEquivalence_functor_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -67,7 +68,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
@@ -105,7 +106,7 @@ variable {D : Type*} [Category D] [Preadditive D] [HasZeroObject D] [HasShift D 
 `1 - shift` of `∐ Kₙ` to a distinguished triangle. -/
 theorem exists_isHomotopyColimitWith_of_hasCoproduct (F : ℕ ⥤ D) [HasCoproduct F.obj] :
     ∃ (L : D) (c : ∀ n, F.obj n ⟶ L), IsHomotopyColimitWith F L c := by
-  obtain ⟨L, p, q, hT⟩ := distinguished_cocone_triangle
+  obtain ⟨L, p, q, hT⟩ := Pretriangulated.distinguished_cocone_triangle
     (Limits.Sigma.desc fun n ↦ Limits.Sigma.ι F.obj n -
     F.map (homOfLE (Nat.le_succ n)) ≫ Limits.Sigma.ι F.obj (n + 1))
   exact ⟨L, fun n => Limits.Sigma.ι F.obj n ≫ p, p, q, hT, fun _ => rfl⟩
@@ -128,6 +129,7 @@ theorem IsHomotopyColimitWith.comp_strictMono {F : ℕ ⥤ D} [HasCoproduct F.ob
 end CategoryTheory.Pretriangulated
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C] [HasColimitsOfShape ℕ C]
   [HasExactColimitsOfShape ℕ C]
@@ -137,13 +139,13 @@ constant** (Stacks 0CRK): if `K = hocolim Kₙ` with coprojections `cₙ`, the c
 commutes with countable direct sums, and `Hⁱ(Kₖ) ⟶ Hⁱ(Kₖ₊₁)` is an isomorphism for every
 `k ≥ n`, then `Hⁱ(cₙ) : Hⁱ(Kₙ) ⟶ Hⁱ(K)` is an isomorphism. -/
 theorem isIso_homologyFunctor_map_coprojection {F : ℕ ⥤ DerivedCategory C} [HasCoproduct F.obj]
-    {K : DerivedCategory C} {c : ∀ n, F.obj n ⟶ K} (hK : IsHomotopyColimitWith F K c) (i : ℤ)
-    [PreservesColimitsOfShape (Discrete ℕ) (homologyFunctor C i)] (n : ℕ)
-    (h : ∀ k, n ≤ k → IsIso ((homologyFunctor C i).map (F.map (homOfLE (Nat.le_succ k))))) :
-    IsIso ((homologyFunctor C i).map (c n)) := by
+    {K : DerivedCategory C} {c : ∀ n, F.obj n ⟶ K} (hK : CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c) (i : ℤ)
+    [PreservesColimitsOfShape (Discrete ℕ) (_root_.DerivedCategory.homologyFunctor C i)] (n : ℕ)
+    (h : ∀ k, n ≤ k → IsIso ((_root_.DerivedCategory.homologyFunctor C i).map (F.map (homOfLE (Nat.le_succ k))))) :
+    IsIso ((_root_.DerivedCategory.homologyFunctor C i).map (c n)) := by
   obtain ⟨p, q, hT, hc⟩ := hK
-  obtain ⟨e, he⟩ := exists_iso_colimit_of_isHomotopyColimit F (homologyFunctor C i) p q hT
-  have hd : ∀ d (hnd : n ≤ n + d), IsIso ((F ⋙ homologyFunctor C i).map (homOfLE hnd)) := by
+  obtain ⟨e, he⟩ := CategoryTheory.Pretriangulated.exists_iso_colimit_of_isHomotopyColimit F (_root_.DerivedCategory.homologyFunctor C i) p q hT
+  have hd : ∀ d (hnd : n ≤ n + d), IsIso ((F ⋙ _root_.DerivedCategory.homologyFunctor C i).map (homOfLE hnd)) := by
     intro d
     induction d with
     | zero =>
@@ -156,13 +158,13 @@ theorem isIso_homologyFunctor_map_coprojection {F : ℕ ⥤ DerivedCategory C} [
         Subsingleton.elim _ _
       rw [hsplit, Functor.map_comp]
       exact IsIso.comp_isIso' (ih (Nat.le_add_right n d)) (h (n + d) (Nat.le_add_right n d))
-  have hev : (F ⋙ homologyFunctor C i).IsEventuallyConstantFrom n := by
+  have hev : (F ⋙ _root_.DerivedCategory.homologyFunctor C i).IsEventuallyConstantFrom n := by
     intro j f
     obtain ⟨d, rfl⟩ : ∃ d, j = n + d := ⟨j - n, by have := leOfHom f; omega⟩
     rw [show f = homOfLE (Nat.le_add_right n d) from Subsingleton.elim _ _]
     exact hd d _
-  have : IsIso (colimit.ι (F ⋙ homologyFunctor C i) n) :=
-    hev.isIso_ι_of_isColimit (colimit.isColimit (F ⋙ homologyFunctor C i))
+  have : IsIso (colimit.ι (F ⋙ _root_.DerivedCategory.homologyFunctor C i) n) :=
+    hev.isIso_ι_of_isColimit (colimit.isColimit (F ⋙ _root_.DerivedCategory.homologyFunctor C i))
   have hn := he n
   rw [hc] at hn
   rw [← hn]
@@ -171,6 +173,7 @@ theorem isIso_homologyFunctor_map_coprojection {F : ℕ ⥤ DerivedCategory C} [
 end DerivedCategory
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -229,11 +232,12 @@ theorem comp_derivedBidual
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The derived equivalence with the equi-universe model commutes with the shift. -/
 @[instance_reducible]
@@ -328,7 +332,7 @@ theorem isIso_homologyFunctor_map_coprojection_smallEtale
     {F : ℕ ⥤ DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))}
     [HasCoproduct F.obj]
     {K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))}
-    {c : ∀ n, F.obj n ⟶ K} (hK : IsHomotopyColimitWith F K c) (i : ℤ) (n : ℕ)
+    {c : ∀ n, F.obj n ⟶ K} (hK : CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c) (i : ℤ) (n : ℕ)
     (h : ∀ k, n ≤ k → IsIso ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) i).map
         (F.map (homOfLE (Nat.le_succ k))))) :
@@ -464,8 +468,8 @@ theorem isDerivedLimit_smallEtaleDerivedSheafHom_of_isHomotopyColimit_of_hasProd
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     [HasProduct fun n : ℕ => (F.op ⋙ (smallEtaleDerivedSheafHom B S hS X).flip.obj E).obj (op n)]
     {K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))}
-    (hK : IsHomotopyColimit F K) :
-    IsDerivedLimit (F.op ⋙ (smallEtaleDerivedSheafHom B S hS X).flip.obj E)
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (F.op ⋙ (smallEtaleDerivedSheafHom B S hS X).flip.obj E)
       (((smallEtaleDerivedSheafHom B S hS X).obj (op K)).obj E) := by
   have h₁ := RingedSite.isDerivedLimit_derivedSheafHom_of_isHomotopyColimit'
     (smallEtaleModelRingedSite B S hS X.obj X.property)
@@ -477,3 +481,5 @@ theorem isDerivedLimit_smallEtaleDerivedSheafHom_of_isHomotopyColimit_of_hasProd
   exact h₂
 
 end AlgebraicGeometry.Space
+end
+end Stacks

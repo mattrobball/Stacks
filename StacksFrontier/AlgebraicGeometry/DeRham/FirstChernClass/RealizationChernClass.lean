@@ -54,13 +54,14 @@ projection.
 * [Stacks Project, Tag 0FME](https://stacks.math.columbia.edu/tag/0FME)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.Leray (AbelianSheaf sectionsFunctor)
 open Stacks.Cech.Hypercohomology (truncPlus singlePlus truncSC ιTruncPlus hypercohomology
@@ -71,12 +72,13 @@ universe u
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPlus
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -380,7 +382,7 @@ end Classes
 /-- **For a morphism of schemes, logarithmic differentiation into the de Rham complex is
 logarithmic differentiation into `Ω_{X/S}` followed by the degree-one generator**
 `Ω_{X/S} ⟶ ⋀¹Ω_{X/S}`, as morphisms of sheaves of abelian groups. -/
-theorem logarithmicDifferentialSheafHom_deRhamAlgebras {Y S : Scheme.{u}} (p : Y ⟶ S) :
+theorem logarithmicDifferentialSheafHom_deRhamAlgebras {Y S : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ S) :
     logarithmicDifferentialSheafHom (Scheme.Hom.deRhamAlgebras p) =
       Scheme.Hom.logarithmicDifferentialSheafHom p ≫
         (_root_.SheafOfModules.toSheaf Y.ringCatSheaf).map
@@ -400,7 +402,7 @@ attribute [local instance] Stacks.Cohomology.Generators.picardGroupAddCommGroup 
 a scheme, the identification for ringed spaces with local stalks and the one over
 `Stacks.Picard.ofScheme` both send its class to the first-cohomology class of its torsor of
 generators. -/
-theorem h1UnitsAddEquivPicardGroup_symm_classOf_eq {Y : Scheme.{u}} (L : Y.Modules)
+theorem h1UnitsAddEquivPicardGroup_symm_classOf_eq {Y : AlgebraicGeometry.Scheme.{u}} (L : Y.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf
       (Stacks.RingedSpace.structureRingSheaf Y.toRingedSpace).property L) :
     (Stacks.Cohomology.Generators.h1UnitsAddEquivPicardGroup Y.toRingedSpace).symm
@@ -418,7 +420,7 @@ attribute [local instance] Stacks.Cohomology.Generators.picardGroupAddCommGroup 
 Hodge first Chern class**: the image of the class of an invertible module `L` in
 `H¹(X, 𝒪_X^*)` under `d log : 𝒪_X^* ⟶ Ω¹` of the de Rham complex is the Hodge first Chern class
 `c₁^{Hodge}(L) ∈ H¹(X, Ω_{X/S})` of [Stacks, Tag 0FLE] carried along `Ω_{X/S} ⟶ ⋀¹Ω_{X/S}`. -/
-theorem rightDerived_logarithmicDifferential_classOf {Y S : Scheme.{u}} (p : Y ⟶ S)
+theorem rightDerived_logarithmicDifferential_classOf {Y S : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ S)
     (D : DeRhamDifferential (Scheme.Hom.deRhamAlgebras p)) (L : Y.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf
       (Stacks.RingedSpace.structureRingSheaf Y.toRingedSpace).property L) :
@@ -442,3 +444,4 @@ theorem rightDerived_logarithmicDifferential_classOf {Y S : Scheme.{u}} (p : Y �
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

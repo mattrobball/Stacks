@@ -55,17 +55,19 @@ untagged.
 * [Stacks Project, Tag 02LK](https://stacks.math.columbia.edu/tag/02LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Morphisms
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Morphisms
   AlgebraicGeometry.ConnectedComponentSection
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The fibre product of compact schemes over a quasi-separated base is compact. -/
-private theorem compactSpace_pullback_of_compactSpace {X Y Z : Scheme.{u}} (f : X ⟶ Z)
+private theorem compactSpace_pullback_of_compactSpace {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z)
     (g : Y ⟶ Z) [CompactSpace X] [CompactSpace Y] [QuasiSeparatedSpace Z] :
     CompactSpace ↑(pullback f g) := by
   have := AlgebraicGeometry.quasiCompact_of_compactSpace f
@@ -77,22 +79,22 @@ spreads, after an affine elementary étale base change, to a quasi-compact open 
 geometrically connected fibres. -/
 theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
     (h0570 : Statement0570.{u}) (h057I : Statement057I.{u})
-    {X S : Scheme.{u}} (f : X ⟶ S) (s : S) (T : (f.fiber s).Opens)
-    (hfp : FinitePresentation f) [Flat f] [GeometricallyReduced f]
-    [GeometricallyConnected (T.ι ≫ f.fiberToSpecResidueField s)] :
-    ∃ (U : EtaleNeighborhood S s) (_ : U.IsElementary) (_ : IsAffine U.scheme)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S) (T : (f.fiber s).Opens)
+    (hfp : FinitePresentation f) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.GeometricallyReduced f]
+    [AlgebraicGeometry.GeometricallyConnected (T.ι ≫ f.fiberToSpecResidueField s)] :
+    ∃ (U : EtaleNeighborhood S s) (_ : U.IsElementary) (_ : AlgebraicGeometry.IsAffine U.scheme)
       (V : (pullback f U.toBase).Opens),
-      QuasiCompact V.ι ∧ GeometricallyConnected (V.ι ≫ pullback.snd f U.toBase) ∧
+      AlgebraicGeometry.QuasiCompact V.ι ∧ AlgebraicGeometry.GeometricallyConnected (V.ι ≫ pullback.snd f U.toBase) ∧
       ∀ x : (pullback.snd f U.toBase).fiber U.point,
         ((pullback.snd f U.toBase).fiberι U.point x ∈ V) ↔
           pullback.fst f U.toBase ((pullback.snd f U.toBase).fiberι U.point x) ∈
             f.fiberι s '' (T : Set (f.fiber s)) := by
-  let : LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
-  let : QuasiCompact f := hfp.quasiCompact
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
+  let : AlgebraicGeometry.QuasiCompact f := hfp.quasiCompact
   obtain ⟨Saff, hSaffAffine, hsaff, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := (⊤ : S.Opens)) (by simp)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : S.Opens)) (by simp)
   have hTset : (T : Set (f.fiber s)).Nonempty := by
-    let : Surjective (T.ι ≫ f.fiberToSpecResidueField s) := inferInstance
+    let : AlgebraicGeometry.Surjective (T.ι ≫ f.fiberToSpecResidueField s) := inferInstance
     obtain ⟨x, -⟩ := (T.ι ≫ f.fiberToSpecResidueField s).surjective
       (IsLocalRing.closedPoint (S.residueField s))
     exact ⟨x.val, x.property⟩
@@ -110,8 +112,8 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
       (f.fiberHomeo s).trans ((Homeomorph.setCongr hs).trans (f.fiberHomeo (f x)).symm)
     have heq : e y = f.asFiber x := by
       apply (f.fiberι (f x)).isEmbedding.injective
-      simp [e, x, Homeomorph.setCongr, Scheme.Hom.fiberHomeo_apply,
-        Scheme.Hom.fiberι_fiberHomeo_symm, Scheme.Hom.fiberι_asFiber]
+      simp [e, x, Homeomorph.setCongr, AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply,
+        AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
     have hclosed' : IsClosed (e '' ({y} : Set (f.fiber s))) := e.isClosedMap _ hyclosed'
     rw [Set.image_singleton] at hclosed'
     simpa [heq] using hclosed'
@@ -128,14 +130,14 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
           ((g.fiberHomeo (g z) w).property).trans hgx
         rw [hfiber] at hmem
         simpa using hmem
-      simp [hz', Scheme.Hom.fiberι_asFiber]
+      simp [hz', AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
     have htop : ({g.asFiber z} : Set (g.fiber (g z))) = Set.univ := by
       ext w
       simp [hpoint w]
     rw [htop]
     exact isOpen_univ
-  let : LocallyOfFinitePresentation g := hfpz
-  let : LocallyOfFiniteType g := inferInstance
+  let : AlgebraicGeometry.LocallyOfFinitePresentation g := hfpz
+  let : AlgebraicGeometry.LocallyOfFiniteType g := inferInstance
   let fin := Classical.choice (Stacks.Flatness.exists_etaleNeighborhood_finiteAt g z hzg)
   obtain ⟨Uaff, jaff, hUaff, hUaffAffine, hjaff, hjaffBase, hjaffPoint⟩ :=
     exists_isAffine_elementary_refinement fin.neighborhood fin.elementary
@@ -153,14 +155,14 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
       point := Uaff.point
       toBase := jaff ≫ fin.neighborhood.toBase
       map_point := by
-        rw [Scheme.Hom.comp_apply, hjaffPoint]
+        rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hjaffPoint]
         exact fin.neighborhood.map_point.trans hgs }
   let Naff : EtaleNeighborhood S (g z) :=
     { scheme := Uaff.scheme
       point := Uaff.point
       toBase := jaff ≫ fin.neighborhood.toBase
       map_point := by
-        rw [Scheme.Hom.comp_apply, hjaffPoint]
+        rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hjaffPoint]
         exact fin.neighborhood.map_point }
   have hNpoint : IsIso (fin.neighborhood.toBase.residueFieldMap (jaff Uaff.point)) := by
     rw [hjaffPoint]
@@ -207,8 +209,8 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
     rw [hmfpoint]
     exact hyW
   let qF : F.toScheme ⟶ Uaff.scheme := F.ι ≫ pullback.snd g Ufinal.toBase
-  let : IsFinite qF := hFfinite
-  have hqFclosed : IsClosedMap qF := Scheme.Hom.isClosedMap qF
+  let : AlgebraicGeometry.IsFinite qF := hFfinite
+  have hqFclosed : IsClosedMap qF := AlgebraicGeometry.Scheme.Hom.isClosedMap qF
   let C : Set F := {w | mf (F.ι w) ∉ B}
   have hCclosed : IsClosed C := by
     have hopen : IsOpen {w : F | mf (F.ι w) ∈ B} := B.is_open'.preimage (F.ι ≫ mf).continuous
@@ -229,7 +231,7 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
     change Naff.toBase Naff.point ∈ Saff
     rw [Naff.map_point, hgs]
     exact hsaff
-  obtain ⟨A, hAaff, hApoint, hAsub⟩ := exists_isAffineOpen_mem_and_subset (U := D₀) hD₀point
+  obtain ⟨A, hAaff, hApoint, hAsub⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := D₀) hD₀point
   have hAres : ∀ p : A.toScheme, IsIso (A.ι.residueFieldMap p) := fun p => inferInstance
   let Urel1 : EtaleNeighborhood Naff.scheme Naff.point :=
     { scheme := A.toScheme
@@ -246,24 +248,24 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
   have hU1 : U1.IsElementary := by
     rw [EtaleNeighborhood.isElementary_iff]
     exact isIso_residueFieldMap_comp A.ι Naff.toBase ⟨Naff.point, hApoint⟩ (hAres _) hNaffbase
-  have hU1aff : IsAffine U1.scheme := hAaff
+  have hU1aff : AlgebraicGeometry.IsAffine U1.scheme := hAaff
   let u0 : U1.scheme ⟶ Saff.toScheme :=
-    IsOpenImmersion.lift Saff.ι U1.toBase (by
+    AlgebraicGeometry.IsOpenImmersion.lift Saff.ι U1.toBase (by
       rintro w ⟨p, rfl⟩
       exact ⟨⟨Naff.toBase (A.ι p), (hAsub p.property).2⟩, rfl⟩)
-  have hu0 : u0 ≫ Saff.ι = U1.toBase := IsOpenImmersion.lift_fac _ _ _
+  have hu0 : u0 ≫ Saff.ι = U1.toBase := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   let w0 : W.toScheme ⟶ Saff.toScheme :=
-    IsOpenImmersion.lift Saff.ι (W.ι ≫ f) (by
+    AlgebraicGeometry.IsOpenImmersion.lift Saff.ι (W.ι ≫ f) (by
       rintro w ⟨p, rfl⟩
       exact ⟨⟨f (W.ι p), hWbase p.property⟩, rfl⟩)
-  have hw0 : w0 ≫ Saff.ι = W.ι ≫ f := IsOpenImmersion.lift_fac _ _ _
+  have hw0 : w0 ≫ Saff.ι = W.ι ≫ f := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hfinite1 :=
     Stacks.Flatness.isFiniteNeighborhoodAt_baseChange g z Naff F hfiniteNaff Urel1 hUrel1
   let Yg1 := pullback g U1.toBase
   let md : Yg1 ⟶ pullback g Naff.toBase :=
     pullback.map g U1.toBase g Naff.toBase (𝟙 Z) A.ι (𝟙 S) (by simp) (by simp [U1])
   let F1 : Yg1.Opens := md ⁻¹ᵁ F
-  have hF1finite : IsFinite (F1.ι ≫ pullback.snd g U1.toBase) := hfinite1.1
+  have hF1finite : AlgebraicGeometry.IsFinite (F1.ι ≫ pullback.snd g U1.toBase) := hfinite1.1
   let Yf1 := pullback f U1.toBase
   let m1f : Yg1 ⟶ Yf1 :=
     pullback.map g U1.toBase f U1.toBase i (𝟙 U1.scheme) (𝟙 S)
@@ -271,15 +273,15 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
   let B1 : Yf1.Opens := (pullback.fst f U1.toBase) ⁻¹ᵁ W
   let q1 : F1.toScheme ⟶ U1.scheme := F1.ι ≫ pullback.snd g U1.toBase
   let fB : B1.toScheme ⟶ U1.scheme := B1.ι ≫ pullback.snd f U1.toBase
-  let : Flat g := hflat
-  let : QuasiSeparated f := hfp.quasiSeparated
-  let : IsFinite q1 := hF1finite
+  let : AlgebraicGeometry.Flat g := hflat
+  let : AlgebraicGeometry.QuasiSeparated f := hfp.quasiSeparated
+  let : AlgebraicGeometry.IsFinite q1 := hF1finite
   have hq1FLF : IsFiniteLocallyFree q1 :=
     (isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation q1).mpr
       ⟨hF1finite, inferInstance, inferInstance⟩
   let : IsFiniteLocallyFree q1 := hq1FLF
-  let : Flat fB := inferInstance
-  let : LocallyOfFinitePresentation fB := inferInstance
+  let : AlgebraicGeometry.Flat fB := inferInstance
+  let : AlgebraicGeometry.LocallyOfFinitePresentation fB := inferInstance
   -- Compactness of `B1` is proved over the affine open `Saff`: the morphism `U1.toBase` need
   -- not be quasi-compact over an arbitrary scheme `S`.
   let P := pullback W.ι (pullback.fst f U1.toBase)
@@ -315,23 +317,23 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
     simpa only [hw0] using (pullbackRightPullbackFstIso Saff.ι U1.toBase w0)
   let eP : P ≅ pullback w0 u0 := e1.trans (e2.symm.trans (asIso mQ).symm)
   let : CompactSpace W.toScheme := isCompact_iff_compactSpace.mp hWcompact
-  let : IsAffine Saff.toScheme := hSaffAffine
+  let : AlgebraicGeometry.IsAffine Saff.toScheme := hSaffAffine
   let : CompactSpace ↥(pullback w0 u0) := compactSpace_pullback_of_compactSpace w0 u0
   let : CompactSpace P := eP.inv.homeomorph.compactSpace
   have hkPrange : Set.range kP = (B1 : Set Yf1) := by
-    rw [← Scheme.Hom.coe_opensRange]
-    simp [kP, B1, Scheme.Hom.opensRange_pullbackSnd]
+    rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange]
+    simp [kP, B1, AlgebraicGeometry.Scheme.Hom.opensRange_pullbackSnd]
   have hBcompact : IsCompact (B1 : Set Yf1) := by
     rw [← hkPrange]
     simpa [Set.image_univ] using (isCompact_univ (X := P)).image kP.continuous
   let : CompactSpace B1.toScheme := isCompact_iff_compactSpace.mp hBcompact
   let : QuasiSeparatedSpace U1.scheme := by infer_instance
-  let : QuasiCompact fB := inferInstance
-  let : QuasiSeparated fB := inferInstance
+  let : AlgebraicGeometry.QuasiCompact fB := inferInstance
+  let : AlgebraicGeometry.QuasiSeparated fB := inferInstance
   have hfBfp : FinitePresentation fB := ⟨inferInstance, inferInstance, inferInstance⟩
-  let : GeometricallyReduced fB := geometricallyReduced_comp_opens
+  let : AlgebraicGeometry.GeometricallyReduced fB := geometricallyReduced_comp_opens
     (pullback.snd f U1.toBase) B1
-  have hredB : ∀ a : U1.scheme, GeometricallyReduced (fB.fiberToSpecResidueField a) :=
+  have hredB : ∀ a : U1.scheme, AlgebraicGeometry.GeometricallyReduced (fB.fiberToSpecResidueField a) :=
     fun _ => inferInstance
   have hm1fFst : m1f ≫ pullback.fst f U1.toBase = pullback.fst g U1.toBase ≫ i :=
     pullback.lift_fst _ _ _
@@ -362,7 +364,7 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
       calc
         pullback.fst f U1.toBase (m1f (F1.ι w)) =
             (pullback.fst g U1.toBase ≫ i) (F1.ι w) := by
-              rw [← Scheme.Hom.comp_apply, hm1fFst]
+              rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hm1fFst]
         _ = (pullback.fst g Ufinal.toBase ≫ i) (F.ι wold) := congrArg i hX
         _ = (mf ≫ pullback.fst f Ufinal.toBase) (F.ι wold) := by rw [hmfFst]
         _ = pullback.fst f Ufinal.toBase (mf (F.ι wold)) := by simp
@@ -373,8 +375,8 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
     rintro q ⟨w, rfl⟩
     rw [B1.range_ι]
     exact hsectionBase w
-  let σ1 : F1.toScheme ⟶ B1.toScheme := IsOpenImmersion.lift B1.ι (F1.ι ≫ m1f) hrangeσ
-  have hσ1 : σ1 ≫ B1.ι = F1.ι ≫ m1f := IsOpenImmersion.lift_fac _ _ _
+  let σ1 : F1.toScheme ⟶ B1.toScheme := AlgebraicGeometry.IsOpenImmersion.lift B1.ι (F1.ι ≫ m1f) hrangeσ
+  have hσ1 : σ1 ≫ B1.ι = F1.ι ≫ m1f := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hσ : σ1 ≫ fB = q1 := by
     have hm1snd : m1f ≫ pullback.snd f U1.toBase = pullback.snd g U1.toBase :=
       pullback.lift_snd _ _ _
@@ -383,7 +385,7 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
   have hZ1 : Nonempty (q1.fiber U1.point) := by
     obtain ⟨v1, hv1, -⟩ := hfinite1.2.1
     exact ⟨(q1.fiberHomeo U1.point).symm ⟨v1, hv1⟩⟩
-  have hconnB1 : GeometricallyConnected (fB.fiberToSpecResidueField U1.point) := by
+  have hconnB1 : AlgebraicGeometry.GeometricallyConnected (fB.fiberToSpecResidueField U1.point) := by
     let : IsIso U1.residueFieldMap := hU1
     let pB := fiberMapOfSourceHom B1.ι (pullback.snd f U1.toBase) U1.point
     let r : fB.fiber U1.point ⟶ f.fiber s := pB ≫ (elementaryFiberIso f U1).hom
@@ -396,12 +398,12 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
           pullback.fst f U1.toBase ((pullback.snd f U1.toBase).fiberι U1.point w) :=
       fun w => congrArg (fun k : (pullback.snd f U1.toBase).fiber U1.point ⟶ X => k w)
         (elementaryFiberIso_hom_fiberι f U1)
-    have hrOpen : IsOpenImmersion r := by
-      have hpB : IsOpenImmersion pB :=
+    have hrOpen : AlgebraicGeometry.IsOpenImmersion r := by
+      have hpB : AlgebraicGeometry.IsOpenImmersion pB :=
         MorphismProperty.of_isPullback
           (fiberMapOfSourceHom_isPullback B1.ι (pullback.snd f U1.toBase) U1.point).flip
           inferInstance
-      exact IsOpenImmersion.comp _ _
+      exact AlgebraicGeometry.IsOpenImmersion.comp _ _
     have hrange : Set.range r = (T : Set (f.fiber s)) := by
       apply Set.Subset.antisymm
       · rintro w ⟨w', rfl⟩
@@ -432,26 +434,26 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
           rw [hpBfiberι w'']
           change B1.ι (fB.fiberι U1.point w'') =
             (pullback.snd f U1.toBase).fiberι U1.point w'
-          simp [w'', b, Scheme.Hom.fiberι_fiberHomeo_symm]
+          simp [w'', b, AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm]
         refine ⟨w'', ?_⟩
         change (elementaryFiberIso f U1).hom (pB w'') = w
         rw [hp, hw']
     let e : fB.fiber U1.point ≅ T.toScheme :=
-      IsOpenImmersion.isoOfRangeEq r T.ι (by simpa [Scheme.Opens.range_ι] using hrange)
+      AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq r T.ι (by simpa [AlgebraicGeometry.Scheme.Opens.range_ι] using hrange)
     have hcomm : e.hom ≫ (T.ι ≫ f.fiberToSpecResidueField s) =
-        fB.fiberToSpecResidueField U1.point ≫ Spec.map U1.residueFieldMap := by
-      have he : e.hom ≫ T.ι = r := IsOpenImmersion.isoOfRangeEq_hom_fac r T.ι _
+        fB.fiberToSpecResidueField U1.point ≫ AlgebraicGeometry.Spec.map U1.residueFieldMap := by
+      have he : e.hom ≫ T.ι = r := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac r T.ι _
       rw [← Category.assoc, he]
       change (pB ≫ (elementaryFiberIso f U1).hom) ≫ f.fiberToSpecResidueField s = _
       rw [Category.assoc, elementaryFiberIso_hom_fiberToSpecResidueField, ← Category.assoc,
         fiberMapOfSourceHom_fiberToSpecResidueField]
-    let : IsIso (Spec.map U1.residueFieldMap) := inferInstance
+    let : IsIso (AlgebraicGeometry.Spec.map U1.residueFieldMap) := inferInstance
     exact MorphismProperty.of_isPullback (IsPullback.of_horiz_isIso ⟨hcomm⟩)
-      ‹GeometricallyConnected (T.ι ≫ f.fiberToSpecResidueField s)›
+      ‹AlgebraicGeometry.GeometricallyConnected (T.ι ≫ f.fiberToSpecResidueField s)›
   obtain ⟨O, hOcompact, hOfiber, hOconn⟩ :=
     h057I fB q1 σ1 hσ U1.point hfBfp hZ1 hredB hconnB1
   let kO : O.toScheme ⟶ Yf1 := O.ι ≫ B1.ι
-  have hkO : IsOpenImmersion kO := inferInstance
+  have hkO : AlgebraicGeometry.IsOpenImmersion kO := inferInstance
   let V1 : Yf1.Opens := ⟨Set.range kO, hkO.isOpen_range⟩
   let p1 : Yf1 ⟶ U1.scheme := pullback.snd f U1.toBase
   let qO : O.toScheme ⟶ U1.scheme := O.ι ≫ fB
@@ -464,9 +466,9 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
     rw [hrangeO]
     exact hOcompact.image B1.ι.continuous
   let eO : O.toScheme ≅ V1.toScheme :=
-    IsOpenImmersion.isoOfRangeEq kO V1.ι (by
-      simpa [Scheme.Opens.range_ι] using (show Set.range kO = (V1 : Set Yf1) from rfl))
-  have heO : eO.hom ≫ V1.ι = kO := IsOpenImmersion.isoOfRangeEq_hom_fac kO V1.ι _
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq kO V1.ι (by
+      simpa [AlgebraicGeometry.Scheme.Opens.range_ι] using (show Set.range kO = (V1 : Set Yf1) from rfl))
+  have heO : eO.hom ≫ V1.ι = kO := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac kO V1.ι _
   have hqOeq : eO.hom ≫ pV1 = qO := by
     change eO.hom ≫ V1.ι ≫ p1 = O.ι ≫ B1.ι ≫ pullback.snd f U1.toBase
     rw [← Category.assoc, heO]
@@ -487,9 +489,9 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
       have hbbase : fB b = U1.point := (p1.fiberHomeo U1.point w).property
       let wb : fB.fiber U1.point := (fB.fiberHomeo U1.point).symm ⟨b, hbbase⟩
       have hbO : b ∈ O := by
-        simpa [wb, Scheme.Hom.fiberι_fiberHomeo_symm] using hzbO wb
+        simpa [wb, AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm] using hzbO wb
       exact ⟨⟨b, hbO⟩, rfl⟩
-  let : UniversallyOpen qO := inferInstance
+  let : AlgebraicGeometry.UniversallyOpen qO := inferInstance
   let img : U1.scheme.Opens :=
     ⟨Set.range qO, by
       convert qO.isOpenMap (Set.univ : Set O.toScheme) isOpen_univ using 1
@@ -504,21 +506,21 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
     change fB (fB.fiberι U1.point wb) = U1.point
     exact (fB.fiberHomeo U1.point wb).property
   obtain ⟨A2, hA2aff, hA2point, hA2subimg⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := img) hImgpoint
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := img) hImgpoint
   have hA2res : ∀ p : A2.toScheme, IsIso (A2.ι.residueFieldMap p) := fun p => inferInstance
   let qOA := pullback.snd qO A2.ι
-  have hqOAfiber : ∀ a : A2.toScheme, GeometricallyConnected (qOA.fiberToSpecResidueField a) := by
+  have hqOAfiber : ∀ a : A2.toScheme, AlgebraicGeometry.GeometricallyConnected (qOA.fiberToSpecResidueField a) := by
     intro a
     have hnon : Nonempty (qO.fiber (A2.ι a)) := by
       obtain ⟨o', ho'⟩ := hA2subimg a.property
       exact ⟨(qO.fiberHomeo (A2.ι a)).symm ⟨o', ho'⟩⟩
-    let : IsIso (Spec.map (A2.ι.residueFieldMap a)) := inferInstance
+    let : IsIso (AlgebraicGeometry.Spec.map (A2.ι.residueFieldMap a)) := inferInstance
     let : IsIso (baseChangeFiberMap qO A2.ι a) := isIso_baseChangeFiberMap qO A2.ι a
     exact MorphismProperty.of_isPullback
       (IsPullback.of_horiz_isIso ⟨baseChangeFiberMap_fiberToSpecResidueField qO A2.ι a⟩)
       (hOconn (A2.ι a) hnon)
-  have hqOA : GeometricallyConnected qOA := by
-    rw [GeometricallyConnected.iff_geometricallyConnected_fiber]
+  have hqOA : AlgebraicGeometry.GeometricallyConnected qOA := by
+    rw [AlgebraicGeometry.GeometricallyConnected.iff_geometricallyConnected_fiber]
     exact hqOAfiber
   let pVA := pullback.snd pV1 A2.ι
   let eOA : pullback qO A2.ι ⟶ pullback pV1 A2.ι :=
@@ -526,15 +528,15 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
       (by rw [hqOeq]; simp) (by simp)
   let : IsIso eO.hom := eO.isIso_hom
   let : IsIso eOA := by infer_instance
-  let : MorphismProperty.RespectsIso @GeometricallyConnected :=
+  let : MorphismProperty.RespectsIso @AlgebraicGeometry.GeometricallyConnected :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hqVA : GeometricallyConnected pVA := by
+  have hqVA : AlgebraicGeometry.GeometricallyConnected pVA := by
     have heval : eOA ≫ pVA = qOA := by
       change eOA ≫ pullback.snd pV1 A2.ι = pullback.snd qO A2.ι
       rw [pullback.lift_snd]
       simp
     refine (MorphismProperty.cancel_left_of_respectsIso
-      (P := @GeometricallyConnected) eOA pVA).mp ?_
+      (P := @AlgebraicGeometry.GeometricallyConnected) eOA pVA).mp ?_
     rw [heval]
     exact hqOA
   let U2 : EtaleNeighborhood S s :=
@@ -546,7 +548,7 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
     rw [EtaleNeighborhood.isElementary_iff]
     exact isIso_residueFieldMap_comp A2.ι U1.toBase ⟨U1.point, hA2point⟩ (hA2res _)
       ((U1.isElementary_iff).mp hU1)
-  have hU2aff : IsAffine U2.scheme := hA2aff
+  have hU2aff : AlgebraicGeometry.IsAffine U2.scheme := hA2aff
   let Yf2 := pullback f U2.toBase
   let hP1 : IsPullback (pullback.fst p1 A2.ι) (pullback.snd p1 A2.ι) p1 A2.ι :=
     IsPullback.of_hasPullback p1 A2.ι
@@ -578,19 +580,19 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
       _ = hP3overA.isoPullback.hom ≫ pullback.snd (V1.ι ≫ p1) A2.ι := by
             rw [hPVA.isoPullback_inv_snd]
       _ = jV ≫ rA := hP3overA.isoPullback_hom_snd
-  have hP3conn : GeometricallyConnected (jV ≫ rA) := by
+  have hP3conn : AlgebraicGeometry.GeometricallyConnected (jV ≫ rA) := by
     rw [← heP3VA]
     exact (MorphismProperty.cancel_left_of_respectsIso
-      (P := @GeometricallyConnected) eP3VA.hom pVA).mpr hqVA
+      (P := @AlgebraicGeometry.GeometricallyConnected) eP3VA.hom pVA).mpr hqVA
   let V2 : Yf2.Opens := m12 ⁻¹ᵁ V1
   have hV2range : Set.range jV = (V2 : Set Yf2) := by
-    rw [← Scheme.Hom.coe_opensRange, Scheme.Hom.opensRange_pullbackSnd]
+    rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange, AlgebraicGeometry.Scheme.Hom.opensRange_pullbackSnd]
     simp [V2]
   have hV2compact : IsCompact (V2 : Set Yf2) := by
     have hP3compact : IsCompact (Set.univ : Set ↥(pullback V1.ι m12)) := by
       let : CompactSpace O.toScheme := isCompact_iff_compactSpace.mp hOcompact
-      let : IsAffine U1.scheme := hU1aff
-      let : IsAffine A2.toScheme := hA2aff
+      let : AlgebraicGeometry.IsAffine U1.scheme := hU1aff
+      let : AlgebraicGeometry.IsAffine A2.toScheme := hA2aff
       let : CompactSpace ↥(pullback qO A2.ι) := compactSpace_pullback_of_compactSpace qO A2.ι
       let : CompactSpace ↥(pullback pV1 A2.ι) := eOA.homeomorph.compactSpace
       let : CompactSpace ↥(pullback V1.ι m12) := eP3VA.inv.homeomorph.compactSpace
@@ -600,17 +602,17 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
   let : CompactSpace V2.toScheme := isCompact_iff_compactSpace.mp hV2compact
   let : QuasiSeparatedSpace Yf2 :=
     AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.snd f U2.toBase)
-  have hV2qc : QuasiCompact V2.ι := AlgebraicGeometry.quasiCompact_of_compactSpace V2.ι
+  have hV2qc : AlgebraicGeometry.QuasiCompact V2.ι := AlgebraicGeometry.quasiCompact_of_compactSpace V2.ι
   let p2 : Yf2 ⟶ U2.scheme := pullback.snd f U2.toBase
   have hrA : rA = p2 := hOuter.isoPullback_inv_snd
   have hm12fst : m12 ≫ pullback.fst f U1.toBase = pullback.fst f U2.toBase :=
     hOuter.isoPullback_inv_fst
   let eV : pullback V1.ι m12 ≅ V2.toScheme :=
-    IsOpenImmersion.isoOfRangeEq jV V2.ι (by simpa [Scheme.Opens.range_ι] using hV2range)
-  have heV : eV.hom ≫ V2.ι = jV := IsOpenImmersion.isoOfRangeEq_hom_fac jV V2.ι _
-  have hV2conn : GeometricallyConnected (V2.ι ≫ p2) := by
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq jV V2.ι (by simpa [AlgebraicGeometry.Scheme.Opens.range_ι] using hV2range)
+  have heV : eV.hom ≫ V2.ι = jV := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac jV V2.ι _
+  have hV2conn : AlgebraicGeometry.GeometricallyConnected (V2.ι ≫ p2) := by
     refine (MorphismProperty.cancel_left_of_respectsIso
-      (P := @GeometricallyConnected) eV.hom (V2.ι ≫ p2)).mp ?_
+      (P := @AlgebraicGeometry.GeometricallyConnected) eV.hom (V2.ι ≫ p2)).mp ?_
     rw [← Category.assoc, heV, ← hrA]
     exact hP3conn
   refine ⟨U2, hU2, hU2aff, V2, hV2qc, hV2conn, ?_⟩
@@ -621,17 +623,17 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
   have hp1m : p1 (m12 y2) = U1.point := by
     calc
       p1 (m12 y2) = A2.ι (rA y2) := by
-        simpa [Scheme.Hom.comp_apply] using
+        simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using
           congrArg (fun k : Yf2 ⟶ U1.scheme => k y2) hOuter2.w
       _ = A2.ι (p2 y2) := by rw [hrA]
       _ = U1.point := by rw [hy2]; rfl
   let w1 : p1.fiber U1.point := (p1.fiberHomeo U1.point).symm ⟨m12 y2, hp1m⟩
   have hfiber1 : p1.fiberι U1.point w1 = m12 y2 := by
-    simp [w1, Scheme.Hom.fiberι_fiberHomeo_symm]
+    simp [w1, AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm]
   have hfst : pullback.fst f U1.toBase (m12 y2) = pullback.fst f U2.toBase y2 := by
-    simpa [Scheme.Hom.comp_apply] using congrArg (fun k : Yf2 ⟶ X => k y2) hm12fst
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k : Yf2 ⟶ X => k y2) hm12fst
   have hOrig : f.fiberι s ((elementaryFiberIso f U2).hom w2) = pullback.fst f U2.toBase y2 := by
-    simpa [y2, Scheme.Hom.comp_apply] using
+    simpa [y2, AlgebraicGeometry.Scheme.Hom.comp_apply] using
       congrArg (fun k : p2.fiber U2.point ⟶ X => k w2) (elementaryFiberIso_hom_fiberι f U2)
   have hImage : pullback.fst f U2.toBase y2 ∈ f.fiberι s '' (T : Set (f.fiber s)) ↔
       (elementaryFiberIso f U2).hom w2 ∈ T := by
@@ -670,3 +672,4 @@ theorem statement055W_of_statement0570_statement055P_statement055R
 end AlgebraicGeometry
 
 end
+end Stacks

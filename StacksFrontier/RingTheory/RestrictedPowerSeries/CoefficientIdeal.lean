@@ -33,6 +33,7 @@ and the inverse limit topology on `A{σ}` is the `I · A{σ}`-adic one.
 * [Stacks Project, Tag 0AL0](https://stacks.math.columbia.edu/tag/0AL0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace RestrictedPowerSeries
@@ -203,3 +204,4 @@ end
 end RestrictedPowerSeries
 
 end
+end Stacks

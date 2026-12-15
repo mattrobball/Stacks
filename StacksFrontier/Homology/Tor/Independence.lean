@@ -10,6 +10,7 @@ public import StacksFrontier.Homology.Tor.ChangeOfRingsSystem
 public import StacksFrontier.Homology.TwoTermComplex.BaseChange
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -73,18 +74,19 @@ for the cellular objects of a category of complexes, which is the content of the
 -/
 
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 open scoped TensorProduct
 
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 
 -- Tor independence of algebras, and its universe-change reformulations (Tag 0660).
 section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe uR uA uB
 
@@ -235,7 +237,7 @@ end
 -- Tor after flat changes of both algebras (Tag 08HW).
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 open scoped TensorProduct
 
@@ -407,7 +409,7 @@ end
 -- Tor independence after flat base change (Tag 0FXF).
 section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 open MonoidalCategory
 open scoped TensorProduct
 open scoped MonoidalCategory
@@ -625,7 +627,7 @@ end
 -- Tor independence is local (Tag 08HX).
 section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 open scoped TensorProduct
 
@@ -824,14 +826,14 @@ end
 -- Comparison of derived base changes (Tag 065Z).
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 open scoped ChangeOfRings
 
 universe uR uA uRp uAp v w
 
 namespace Resolutions
-open CategoryTheory Limits Functor LocalizerMorphism
+open _root_.CategoryTheory Limits Functor LocalizerMorphism
 
 section
 variable {C₁ C₂ D H H' : Type*} [Category* C₁] [Category* C₂]
@@ -856,7 +858,7 @@ end
 end Resolutions
 
 namespace Resolutions
-open CategoryTheory Limits Functor LocalizerMorphism
+open _root_.CategoryTheory Limits Functor LocalizerMorphism
 
 open ZeroObject StacksDraft.UnboundedLeftDerivedFunctor in
 private lemma isLeftDerivedFunctor_mapHomotopyCategory_postcomp
@@ -906,7 +908,7 @@ private lemma isLeftDerivedFunctor_mapHomotopyCategory_postcomp
 end Resolutions
 
 namespace Resolutions
-open CategoryTheory Limits Functor LocalizerMorphism
+open _root_.CategoryTheory Limits Functor LocalizerMorphism
 
 private lemma kan_postcomp_transfer {C C' D H H' : Type*}
     [Category* C] [Category* C'] [Category* D] [Category* H] [Category* H']
@@ -949,7 +951,7 @@ private lemma kan_postcomp_transfer {C C' D H H' : Type*}
 end Resolutions
 
 namespace Resolutions
-open CategoryTheory Limits Functor LocalizerMorphism
+open _root_.CategoryTheory Limits Functor LocalizerMorphism
 
 private lemma isLeftDerivedFunctor_mapHomologicalComplex_postcomp
     {A B H : Type*} [Category* A] [Category* B] [Category* H]
@@ -985,7 +987,7 @@ private lemma isLeftDerivedFunctor_mapHomologicalComplex_postcomp
 
 end Resolutions
 
-open CategoryTheory Limits Functor
+open _root_.CategoryTheory Limits Functor
 open scoped ChangeOfRings
 
 set_option backward.isDefEq.respectTransparency false in
@@ -1156,3 +1158,4 @@ end
 end RingTheory.TorIndependence
 
 end
+end Stacks

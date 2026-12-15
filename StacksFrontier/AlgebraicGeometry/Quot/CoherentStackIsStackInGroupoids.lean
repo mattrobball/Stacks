@@ -33,15 +33,17 @@ Stacks 02ZI (`CategoryTheory.Functor.IsStack.isStackInGroupoids`).
 * [Stacks Project, Tag 02ZI](https://stacks.math.columbia.edu/tag/02ZI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentSituation
 
@@ -49,12 +51,12 @@ variable (D : CoherentSituation B S hS)
 
 /-- **`Coh_{X/Y}` is a stack in the sense of Stacks 026F** over the big fppf site of `S`. -/
 theorem isStack :
-    (coherentBasedCategory D.categoryData).p.IsStack (BigFppfOver.topology B S hS) := by
+    (CategoryTheory.Functor.IsStack (coherentBasedCategory D.categoryData).p (BigFppfOver.topology B S hS)) := by
   let : Category.{u + 1} (CoherentObject D) := D.categoryData.category
   have : (coherentBasedCategory D.categoryData).p.IsFibered :=
     D.isFiberedInGroupoids_siteProjection.isFibered
   refine ⟨inferInstance, D.isMorSheaf,
-    Functor.hasEffectiveDescent_of_familyRefinements D.isMorSheaf fun U R hR => ?_⟩
+    CategoryTheory.Functor.hasEffectiveDescent_of_familyRefinements D.isMorSheaf fun U R hR => ?_⟩
   obtain ⟨L, V, f, hfR, hcov, hfpqc⟩ := exists_fpqc_family R hR
   exact ⟨L, V, f, hfR, hcov, fun E => isEffective_of_isFpqcCovering f hcov hfpqc E⟩
 
@@ -63,13 +65,14 @@ theorem isStack :
 fppf site of `S`. -/
 @[stacks 08KC]
 theorem isStackInGroupoids :
-    (coherentBasedCategory D.categoryData).p.IsStackInGroupoids.{w}
-      (BigFppfOver.topology B S hS) := by
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (coherentBasedCategory D.categoryData).p
+      (BigFppfOver.topology B S hS)) := by
   let : Category.{u + 1} (CoherentObject D) := D.categoryData.category
-  exact Functor.IsStack.isStackInGroupoids D.isStack D.isFiberedInGroupoids_siteProjection
+  exact CategoryTheory.Functor.IsStack.isStackInGroupoids D.isStack D.isFiberedInGroupoids_siteProjection
 
 end CoherentSituation
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -68,7 +68,7 @@ base-changed scheme is supplied by the second assertion.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open AlgebraicGeometry.SemistableReduction
+open _root_.Stacks.AlgebraicGeometry.SemistableReduction
 
 namespace Stacks.Models
 
@@ -85,7 +85,7 @@ private theorem pullbackRightPullbackFstIso_inv_snd_eq_map {W X Y Z : Scheme.{u}
   apply pullback.hom_ext <;> simp [pullback.map]
 
 /-- The local rings of a normal scheme are normal rings. -/
-theorem isNormalRing_stalk {Y : Scheme.{u}} (hY : IsNormal Y) (y : Y) :
+theorem isNormalRing_stalk {Y : Scheme.{u}} (hY : AlgebraicGeometry.IsNormal Y) (y : Y) :
     IsNormalRing (Y.presheaf.stalk y) := by
   let : IsDomain (Y.presheaf.stalk y) := hY.stalk_isDomain y
   let : IsIntegrallyClosed (Y.presheaf.stalk y) := hY.stalk_normal y
@@ -180,8 +180,8 @@ This is the content of the third assertion of Tag 0C2T, stated for an abstract f
 private theorem isNormalRing_adicCompletion_stalk_of_isNormal_baseChange
     (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     {X N : Scheme.{u}} (p : X ⟶ Spec (.of R)) [LocallyOfFiniteType p]
-    (ν : N ⟶ X) [IsFinite ν] (hN : IsNormal N)
-    (hNhat : IsNormal (pullback (ν ≫ p) (Spec.map (CommRingCat.ofHom
+    (ν : N ⟶ X) [IsFinite ν] (hN : AlgebraicGeometry.IsNormal N)
+    (hNhat : AlgebraicGeometry.IsNormal (pullback (ν ≫ p) (Spec.map (CommRingCat.ofHom
       (algebraMap R (AdicCompletion (IsLocalRing.maximalIdeal R) R))))))
     (x : N) :
     IsNormalRing (AdicCompletion (IsLocalRing.maximalIdeal (N.presheaf.stalk x))
@@ -235,12 +235,12 @@ over a discrete valuation ring, of a geometrically normal scheme over its fracti
 finite morphism. -/
 @[stacks 0C2T "finiteness of the normalization"]
 theorem isFinite_normalization_of_isModel {V X : Scheme.{u}}
-    (v : V ⟶ Spec (CommRingCat.of K)) (hV : IsGeometricallyNormal v)
+    (v : V ⟶ Spec (CommRingCat.of K)) (hV : AlgebraicGeometry.IsGeometricallyNormal v)
     (p : X ⟶ Spec (CommRingCat.of R))
     (e : V ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hX : IsModel v p e)
     (hfinX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    IsFinite (Scheme.normalization X hfinX) := by
+    IsFinite (AlgebraicGeometry.Scheme.normalization X hfinX) := by
   let : LocallyOfFiniteType p := hX.2.1
   exact isFinite_normalization_of_isNormal_complementSpecialFiber_completion R p
     (isNormal_complementSpecialFiber_baseChange_adicCompletion R K V X v hV p e hX.2.2.2)
@@ -251,12 +251,12 @@ base change of the normalization to the completion `R^∧` is the normalization 
 of the model, compatibly with the two normalization morphisms. -/
 @[stacks 0C2T "normalization commutes with completion"]
 theorem exists_iso_baseChange_normalization_adicCompletion_of_isModel {V X : Scheme.{u}}
-    (v : V ⟶ Spec (CommRingCat.of K)) (hV : IsGeometricallyNormal v)
+    (v : V ⟶ Spec (CommRingCat.of K)) (hV : AlgebraicGeometry.IsGeometricallyNormal v)
     (p : X ⟶ Spec (CommRingCat.of R))
     (e : V ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hX : IsModel v p e)
     (hfinX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    let ν := Scheme.normalization X hfinX
+    let ν := AlgebraicGeometry.Scheme.normalization X hfinX
     let Rhat := AdicCompletion (IsLocalRing.maximalIdeal R) R
     let i : Spec (CommRingCat.of Rhat) ⟶ Spec (CommRingCat.of R) :=
       Spec.map (CommRingCat.ofHom (algebraMap R Rhat))
@@ -264,14 +264,14 @@ theorem exists_iso_baseChange_normalization_adicCompletion_of_isModel {V X : Sch
     let νhat : pullback (ν ≫ p) i ⟶ Y :=
       pullback.map (ν ≫ p) i p i ν (𝟙 _) (𝟙 _) (by simp) (by simp)
     ∀ hfinY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite,
-      ∃ α : pullback (ν ≫ p) i ≅ Scheme.normalizationScheme Y hfinY,
-        α.hom ≫ Scheme.normalization Y hfinY = νhat := by
+      ∃ α : pullback (ν ≫ p) i ≅ AlgebraicGeometry.Scheme.normalizationScheme Y hfinY,
+        α.hom ≫ AlgebraicGeometry.Scheme.normalization Y hfinY = νhat := by
   let : LocallyOfFiniteType p := hX.2.1
   intro ν Rhat i Y νhat hfinY
   obtain ⟨α, hα⟩ :=
     exists_iso_pullback_normalization_completion_of_isNormal_complementSpecialFiber R p
       (isNormal_complementSpecialFiber_baseChange_adicCompletion R K V X v hV p e hX.2.2.2)
-  change α.hom ≫ Scheme.normalization Y hfinY = pullback.snd ν (pullback.fst p i) at hα
+  change α.hom ≫ AlgebraicGeometry.Scheme.normalization Y hfinY = pullback.snd ν (pullback.fst p i) at hα
   refine ⟨(pullbackRightPullbackFstIso p i ν).symm ≪≫ α, ?_⟩
   rw [Iso.trans_hom, Iso.symm_hom, Category.assoc, hα]
   exact pullbackRightPullbackFstIso_inv_snd_eq_map p i ν
@@ -281,20 +281,20 @@ the normalization of a model, over a discrete valuation ring, of a geometrically
 over the fraction field, the completion of the local ring is a normal ring. -/
 @[stacks 0C2T "completions of the local rings are normal"]
 theorem isNormalRing_adicCompletion_stalk_normalization_of_isModel {V X : Scheme.{u}}
-    (v : V ⟶ Spec (CommRingCat.of K)) (hV : IsGeometricallyNormal v)
+    (v : V ⟶ Spec (CommRingCat.of K)) (hV : AlgebraicGeometry.IsGeometricallyNormal v)
     (p : X ⟶ Spec (CommRingCat.of R))
     (e : V ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hX : IsModel v p e)
     (hfinX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    (x : Scheme.normalizationScheme X hfinX) :
+    (x : AlgebraicGeometry.Scheme.normalizationScheme X hfinX) :
     IsNormalRing (AdicCompletion
-      (IsLocalRing.maximalIdeal ((Scheme.normalizationScheme X hfinX).presheaf.stalk x))
-      ((Scheme.normalizationScheme X hfinX).presheaf.stalk x)) := by
+      (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Scheme.normalizationScheme X hfinX).presheaf.stalk x))
+      ((AlgebraicGeometry.Scheme.normalizationScheme X hfinX).presheaf.stalk x)) := by
   let : LocallyOfFiniteType p := hX.2.1
-  let : IsFinite (Scheme.normalization X hfinX) :=
+  let : IsFinite (AlgebraicGeometry.Scheme.normalization X hfinX) :=
     isFinite_normalization_of_isModel v hV p e hX hfinX
   refine isNormalRing_adicCompletion_stalk_of_isNormal_baseChange R p
-    (Scheme.normalization X hfinX) (Scheme.isNormal_normalizationScheme X hfinX) ?_ x
+    (AlgebraicGeometry.Scheme.normalization X hfinX) (AlgebraicGeometry.Scheme.isNormal_normalizationScheme X hfinX) ?_ x
   -- Normality of the base change of the normalization to the completion, from the second
   -- assertion: it is isomorphic to the normalization of the base change.
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
@@ -302,14 +302,14 @@ theorem isNormalRing_adicCompletion_stalk_normalization_of_isModel {V X : Scheme
       (algebraMap R (AdicCompletion (IsLocalRing.maximalIdeal R) R))))) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd p (Spec.map (CommRingCat.ofHom
       (algebraMap R (AdicCompletion (IsLocalRing.maximalIdeal R) R)))))
-  let hfinY := finite_irreducibleComponents_of_isCompact (pullback p (Spec.map
+  let hfinY := AlgebraicGeometry.finite_irreducibleComponents_of_isCompact (pullback p (Spec.map
     (CommRingCat.ofHom (algebraMap R (AdicCompletion (IsLocalRing.maximalIdeal R) R)))))
   obtain ⟨α, -⟩ :=
     exists_iso_baseChange_normalization_adicCompletion_of_isModel v hV p e hX hfinX hfinY
-  let : IsNormal (Scheme.normalizationScheme (pullback p (Spec.map (CommRingCat.ofHom
+  let : AlgebraicGeometry.IsNormal (AlgebraicGeometry.Scheme.normalizationScheme (pullback p (Spec.map (CommRingCat.ofHom
       (algebraMap R (AdicCompletion (IsLocalRing.maximalIdeal R) R))))) hfinY) :=
-    Scheme.isNormal_normalizationScheme _ hfinY
-  exact isNormal_of_iso α
+    AlgebraicGeometry.Scheme.isNormal_normalizationScheme _ hfinY
+  exact AlgebraicGeometry.isNormal_of_iso α
 
 end Stacks.Models
 

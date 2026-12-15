@@ -60,9 +60,10 @@ definition unbounded.
 * [Stacks Project, Tag 09D4](https://stacks.math.columbia.edu/tag/09D4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Algebra MvPolynomial CategoryTheory Opposite
+open _root_.Algebra MvPolynomial _root_.CategoryTheory Opposite
 open scoped Simplicial
 
 universe u v w x
@@ -220,7 +221,7 @@ the common degeneracy. The restriction of an edge to its vertex `i` is the face 
 the vertex `i`: `restrict 0` is the second face map and `restrict 1` the first. -/
 @[implicit_reducible]
 noncomputable def truncatedData :
-    SimplicialObject.OneTruncatedData (AlgCat.{max u v w x} p.A) where
+    CategoryTheory.SimplicialObject.OneTruncatedData (AlgCat.{max u v w x} p.A) where
   vertex := algP0 p
   edge := algP1 p
   restrict i := if i = 0 then AlgCat.ofHom (faceOneLift p) else AlgCat.ofHom (faceZeroLift p)
@@ -378,7 +379,7 @@ noncomputable def degreeOneCoskeleton : DegreeOneCoskeleton p := by
   classical
   letI : Algebra p.A p.B := p.algebraMap.toAlgebra
   have hε :=
-    (SimplicialObject.existsUnique_hom_const_app_zero_eq_iff (degreeOneCosk p) (algB p)
+    (CategoryTheory.SimplicialObject.existsUnique_hom_const_app_zero_eq_iff (degreeOneCosk p) (algB p)
       ((degreeOneCoskZeroIso p).hom ≫
         AlgCat.ofHom (augmentationZeroLift p))).2 (cosk_δ_comp_augmentation p)
   refine
@@ -410,7 +411,7 @@ private lemma degreeOneUnderlying_isCoskeletal :
       (C := AlgCat.{max u v w x} p.A) 1).unit.app
         ((degreeOneCoskeleton p).simplicial))
     rw [(degreeOneCoskeleton p).isCoskeleton]
-    exact (SimplicialObject.nonempty_truncCoskAdj_and_isIso_coskAdj_unit_app
+    exact (CategoryTheory.SimplicialObject.nonempty_truncCoskAdj_and_isIso_coskAdj_unit_app
       (C := AlgCat.{max u v w x} p.A) (n := 1) (m := 1) (by omega)).2.1
       ((degreeOneCoskeleton p).truncated)
   have hS : S.IsCoskeletal 1 := (SimplicialObject.isCoskeletal_iff_isIso S 1).2 hIso
@@ -722,3 +723,4 @@ theorem coskeleton_trivialKanFibration :
 end Algebra.PolynomialPresentationWithKernelGenerators.DegreeOne
 
 end
+end Stacks

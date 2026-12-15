@@ -31,11 +31,13 @@ numbers because `M` has finite length.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -98,3 +100,4 @@ theorem periodicDeterminant_self_eq_negOne_pow_half_length
   omega
 
 end AlgebraicGeometry
+end Stacks

@@ -304,9 +304,10 @@ first projection of the 2-fibre product as a base change of `f`
 * [Stacks Project, Tag 0AHD](https://stacks.math.columbia.edu/tag/0AHD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.PresheafOfCategories
 
@@ -331,10 +332,11 @@ lemma sectionOfObj_overMapElements_taut {C : Type u₁} [Category.{v₁} C] {X :
 end CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (U : BigFppfOver B S hS)
 
 /-- **An object of the big fppf site of `U`, with its structure morphism to `U` read in the big
@@ -346,7 +348,7 @@ abbrev sliceObjHom (W : BigFppfOver B U.left.obj U.left.property) :
 
 section Atlas
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
   (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
   (hy : y ⋙ 𝒴.val.p = Over.map U.hom)
   (T : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
@@ -370,25 +372,25 @@ fibred in groupoids over the slice by Stacks 02Y6
 (`CategoryTheory.PresheafOfCategories.isFiberedInGroupoids_fst_overMap_of`). -/
 theorem exists_sliceAtlasPoint
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f))
-      (presheafOfCategories (T ⋙ typeToCat)).p)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
     (W : BigFppfOver B U.left.obj U.left.property) (a : yoneda.obj W ⟶ T) :
     ∃ (c : BigFppfOver B W.left.obj W.left.property ⥤
-        TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f))
-      (_ : c ⋙ TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f) =
+        CategoryTheory.TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+      (_ : c ⋙ CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f) =
         Over.map (sliceObjHom B S hS U W).left)
       (ξ : c.obj (Over.mk (𝟙 W.left)) ≅
         StacksRepresentableCFG.objOfSection e W (a.app (op W) (𝟙 W))),
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f)).IsHomLift (𝟙 W) ξ.hom :=
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).IsHomLift (𝟙 W) ξ.hom :=
   StacksRepresentableCFG.exists_pointOverMap_of_section
-    (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor f))
-    (PresheafOfCategories.isFiberedInGroupoids_fst_overMap_of U.hom 𝒳.property 𝒴.property hy
-      (CatFiberedInGroupoids.homFunctor_comp_p f))
+    (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+    (CategoryTheory.PresheafOfCategories.isFiberedInGroupoids_fst_overMap_of U.hom 𝒳.property 𝒴.property hy
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f))
     e W a
 
 /-- **A 1-morphism into the 2-fibre product which is strictly over the slice is strictly over the
@@ -400,23 +402,23 @@ with the structure functor of the 2-fibre product, by
 theorem comp_structureFunctor_of_comp_fst
     (W : BigFppfOver B U.left.obj U.left.property)
     (c : BigFppfOver B W.left.obj W.left.property ⥤
-      TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f))
-    (hc : c ⋙ TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f) =
+      CategoryTheory.TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+    (hc : c ⋙ CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f) =
       Over.map (sliceObjHom B S hS U W).left) :
-    c ⋙ TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f) =
+    c ⋙ CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f) =
       Over.map ((Over.map U.hom).obj W).hom := by
-  rw [← TwoFibreProductOver.fst_comp_eq, ← Functor.assoc, hc]
+  rw [← CategoryTheory.TwoFibreProductOver.fst_comp_eq, ← Functor.assoc, hc]
   exact (Over.mapComp_eq W.hom U.hom).symm
 
 end Atlas
 
 section Smooth
 
-variable [IsLocallyNoetherian S]
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+variable [AlgebraicGeometry.IsLocallyNoetherian S]
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
   (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
   (hy : y ⋙ 𝒴.val.p = Over.map U.hom)
 
@@ -440,53 +442,53 @@ already registered, and the hypothesis `hc` is not one the source states separat
 theorem isSmoothOnPredeformationCategories_sliceObjHom
     (W : BigFppfOver B U.left.obj U.left.property)
     (c : BigFppfOver B W.left.obj W.left.property ⥤
-      TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f))
-    (hcfst : c ⋙ TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f) =
+      CategoryTheory.TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+    (hcfst : c ⋙ CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f) =
       Over.map (sliceObjHom B S hS U W).left)
     (hc : Deformation.Artin.IsSmoothOnPredeformationCategories B S hS
       (Over.map ((Over.map U.hom).obj W).hom)
-      (TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f))
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
       c (comp_structureFunctor_of_comp_fst B S hS U f y W c hcfst))
     (hf : Deformation.Artin.IsSmoothOnPredeformationCategories B S hS 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor_comp_p f)) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)) :
     Deformation.Artin.IsSmoothOnPredeformationCategories B S hS
       (Over.map ((Over.map U.hom).obj W).hom) (Over.map U.hom)
       (Over.map (sliceObjHom B S hS U W).left)
       (Over.mapComp_eq W.hom U.hom).symm := by
-  have hF : (c ⋙ TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f)) ⋙ Over.map U.hom =
+  have hF : (c ⋙ CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f)) ⋙ Over.map U.hom =
       Over.map ((Over.map U.hom).obj W).hom := by
-    rw [Functor.assoc, TwoFibreProductOver.fst_comp_eq]
+    rw [Functor.assoc, CategoryTheory.TwoFibreProductOver.fst_comp_eq]
     exact comp_structureFunctor_of_comp_fst B S hS U f y W c hcfst
   have hG : Over.map (sliceObjHom B S hS U W).left ⋙ Over.map U.hom =
       Over.map ((Over.map U.hom).obj W).hom := (Over.mapComp_eq W.hom U.hom).symm
   have hfst : Deformation.Artin.IsSmoothOnPredeformationCategories B S hS
-      (TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f))
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
       (Over.map U.hom)
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f))
-      TwoFibreProductOver.fst_comp_eq :=
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+      CategoryTheory.TwoFibreProductOver.fst_comp_eq :=
     Deformation.Artin.isSmoothOnPredeformationCategories_twoFibreProductFst B S hS
-      𝒳.val.p 𝒴.val.p (Over.map U.hom) (CatFiberedInGroupoids.homFunctor f) y
-      𝒳.property 𝒴.property (Functor.IsFiberedInGroupoids.over_map U.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p f) hy hf
+      𝒳.val.p 𝒴.val.p (Over.map U.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor f) y
+      𝒳.property 𝒴.property (CategoryTheory.Functor.IsFiberedInGroupoids.over_map U.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) hy hf
   have hcomp : Deformation.Artin.IsSmoothOnPredeformationCategories B S hS
       (Over.map ((Over.map U.hom).obj W).hom) (Over.map U.hom)
-      (c ⋙ TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f)) hF :=
+      (c ⋙ CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f)) hF :=
     Deformation.Artin.isSmoothOnPredeformationCategories_comp B S hS
       (Over.map ((Over.map U.hom).obj W).hom)
-      (TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f))
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
       (Over.map U.hom) c
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f))
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
       (comp_structureFunctor_of_comp_fst B S hS U f y W c hcfst)
-      TwoFibreProductOver.fst_comp_eq hc hfst
+      CategoryTheory.TwoFibreProductOver.fst_comp_eq hc hfst
   have hα : ∀ x : BigFppfOver B W.left.obj W.left.property, (Over.map U.hom).IsHomLift
       (𝟙 ((Over.map ((Over.map U.hom).obj W).hom).obj x))
       ((eqToIso hcfst).hom.app x) := by
@@ -497,8 +499,8 @@ theorem isSmoothOnPredeformationCategories_sliceObjHom
     rw [eqToHom_app, eqToHom_map, Category.id_comp, eqToHom_trans]
   exact @Deformation.Artin.isSmoothOnPredeformationCategories_of_natIso B S hS _ _ _ _
     (Over.map ((Over.map U.hom).obj W).hom) (Over.map U.hom)
-    (c ⋙ TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor f))
+    (c ⋙ CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
     (Over.map (sliceObjHom B S hS U W).left) hF hG (eqToIso hcfst) hα hcomp
 
 include hy in
@@ -516,22 +518,22 @@ that produces the smoothness of an atlas of the base change;
 into Stacks 07XX for a general 1-morphism. -/
 theorem smooth_sliceObjHom_of_isSmoothOnPredeformationCategories
     (W : BigFppfOver B U.left.obj U.left.property)
-    [LocallyOfFiniteType ((Over.map U.hom).obj W).hom.hom]
-    [LocallyOfFiniteType U.hom.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType ((Over.map U.hom).obj W).hom.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType U.hom.hom]
     (c : BigFppfOver B W.left.obj W.left.property ⥤
-      TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f))
-    (hcfst : c ⋙ TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f) =
+      CategoryTheory.TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+    (hcfst : c ⋙ CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f) =
       Over.map (sliceObjHom B S hS U W).left)
     (hc : Deformation.Artin.IsSmoothOnPredeformationCategories B S hS
       (Over.map ((Over.map U.hom).obj W).hom)
-      (TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f))
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
       c (comp_structureFunctor_of_comp_fst B S hS U f y W c hcfst))
     (hf : Deformation.Artin.IsSmoothOnPredeformationCategories B S hS 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor_comp_p f)) :
-    Smooth (sliceObjHom B S hS U W).left.hom :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)) :
+    AlgebraicGeometry.Smooth (sliceObjHom B S hS U W).left.hom :=
   Deformation.Artin.smooth_of_isSmoothOnPredeformationCategories B S hS
     ((Over.map U.hom).obj W) U (sliceObjHom B S hS U W)
     (isSmoothOnPredeformationCategories_sliceObjHom B S hS U f y hy W c hcfst hc hf)
@@ -567,7 +569,7 @@ theorem isSmooth_toYonedaId_of_smooth_atlas
     (W : BigFppfOver B U.left.obj U.left.property) (a : yoneda.obj W ⟶ F)
     (hasurj : Space.IsSurjective B U.left.obj U.left.property a)
     (hasm : Space.IsSmooth B U.left.obj U.left.property a)
-    (hW : Smooth (sliceObjHom B S hS U W).left.hom) :
+    (hW : AlgebraicGeometry.Smooth (sliceObjHom B S hS U W).left.hom) :
     Space.IsSmooth B U.left.obj U.left.property (Space.toYonedaId B U.left.obj
         U.left.property F) := by
   -- The structure morphism of `W` towards the terminal object of the big fppf site of `U`.
@@ -578,10 +580,10 @@ theorem isSmooth_toYonedaId_of_smooth_atlas
     (isAlgebraicSpace_yoneda B U.left.obj U.left.property (Over.mk (𝟙 (B.obj U.left.property))))
     a (yoneda.map φ) (Space.toYonedaId B U.left.obj U.left.property F) hyon hasurj hasm ?_
   refine Space.presheafImpliesHoldsOnEveryEtaleChart_of_etale_precomp B U.left.obj U.left.property
-    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u}) (fun i p _ hp => ?_) _
+    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (fun i p _ hp => ?_) _
     ((Space.presheaf_yoneda_map_iff B U.left.obj U.left.property
-        smooth_isStableUnderBaseChange φ).2 hW)
-  have : Smooth p := hp
+        AlgebraicGeometry.smooth_isStableUnderBaseChange φ).2 hW)
+  have : AlgebraicGeometry.Smooth p := hp
   infer_instance
 
 /-- **The relative smoothness property of Stacks 03YK at one scheme-valued point, from a smooth
@@ -597,14 +599,14 @@ theorem smoothMorphismProperty_algebraicSpaceMap_of_smooth_atlas
     (W : BigFppfOver B U.left.obj U.left.property) (a : yoneda.obj W ⟶ F)
     (hasurj : Space.IsSurjective B U.left.obj U.left.property a)
     (hasm : Space.IsSmooth B U.left.obj U.left.property a)
-    (hW : Smooth (sliceObjHom B S hS U W).left.hom) :
+    (hW : AlgebraicGeometry.Smooth (sliceObjHom B S hS U W).left.hom) :
     Space.smoothMorphismProperty B S hS (algebraicSpaceMap B S hS U
       ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)) := by
   have : (Space.smoothMorphismProperty B S hS).RespectsIso :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   exact (prop_algebraicSpaceMap_iff B S hS (Space.smoothMorphismProperty B S hS) U F hF).mpr <|
     (Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff B U.left.obj S U.left.property hS U.hom
-      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u}) F).mpr
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F).mpr
       (isSmooth_toYonedaId_of_smooth_atlas B S hS U hF W a hasurj hasm hW)
 
 end Descent
@@ -633,7 +635,7 @@ theorem isLocallyOfFiniteType_toYonedaId_of_isLocallyOfFinitePresentation_algebr
         U.left.property F) :=
   Space.isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B U.left.obj U.left.property
     ((holdsOnEveryEtaleChart_algebraicSpaceMap_iff_toYonedaId (B := B) (S := S) (hS := hS)
-      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       U F hF).mp hFfp)
 
 /-- **Every smooth atlas member of an algebraic space locally of finite type over `U` is itself
@@ -658,7 +660,7 @@ theorem locallyOfFiniteType_sliceObjHom_of_isSmooth_atlas
       (Space.toYonedaId B U.left.obj U.left.property F))
     (W : BigFppfOver B U.left.obj U.left.property) (a : yoneda.obj W ⟶ F)
     (hasm : Space.IsSmooth B U.left.obj U.left.property a) :
-    LocallyOfFiniteType (sliceObjHom B S hS U W).left.hom := by
+    AlgebraicGeometry.LocallyOfFiniteType (sliceObjHom B S hS U W).left.hom := by
   -- The structure morphism of `W` towards the terminal object of the big fppf site of `U`.
   let φ : W ⟶ Over.mk (𝟙 (B.obj U.left.property)) := Over.homMk W.hom (by simp)
   have hyon : yoneda.map φ = _ := yoneda_map_homMk_eq_comp_toYonedaId B S hS U W a
@@ -675,7 +677,7 @@ of finite type over `S`.** This is the hypothesis that
 `AlgebraicGeometry.Stack.smooth_sliceObjHom_of_isSmoothOnPredeformationCategories` carries on the
 atlas scheme, discharged from local finite presentation of the base change over the point
 (the previous two results) together with local finite type of the point itself. -/
-theorem locallyOfFiniteType_relocalize_of_isSmooth_atlas [LocallyOfFiniteType U.hom.hom]
+theorem locallyOfFiniteType_relocalize_of_isSmooth_atlas [AlgebraicGeometry.LocallyOfFiniteType U.hom.hom]
     {F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (hFfp : Space.IsLocallyOfFinitePresentation B S hS
@@ -683,33 +685,33 @@ theorem locallyOfFiniteType_relocalize_of_isSmooth_atlas [LocallyOfFiniteType U.
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom)
     (W : BigFppfOver B U.left.obj U.left.property) (a : yoneda.obj W ⟶ F)
     (hasm : Space.IsSmooth B U.left.obj U.left.property a) :
-    LocallyOfFiniteType ((Over.map U.hom).obj W).hom.hom :=
+    AlgebraicGeometry.LocallyOfFiniteType ((Over.map U.hom).obj W).hom.hom :=
   MorphismProperty.comp_mem
-    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) _ _
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) _ _
     (locallyOfFiniteType_sliceObjHom_of_isSmooth_atlas B S hS U hF
       (isLocallyOfFiniteType_toYonedaId_of_isLocallyOfFinitePresentation_algebraicSpaceMap
         B S hS U hF hFfp) W a hasm)
-    ‹LocallyOfFiniteType U.hom.hom›
+    ‹AlgebraicGeometry.LocallyOfFiniteType U.hom.hom›
 
 end AtlasFiniteType
 
 section AtlasSmooth
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
   (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
   (T : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
   (e : StacksRepresentableCFG.EquivalenceOver
-    (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor f))
-    (presheafOfCategories (T ⋙ typeToCat)).p)
+    (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+    (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
 
 /-- The identity section of `h_{W/S}` is named by the tautological object of the big fppf site of
 `W`, read through `AlgebraicGeometry.Stack.schemeSliceEquivalenceOver`. -/
 lemma sectionOfObj_schemeSliceEquivalenceOver_taut (V : BigFppfOver B S hS) :
-    PresheafOfCategories.sectionOfObj (schemeSliceEquivalenceOver B S hS V)
-        (Over.mk (𝟙 V.left)) (PresheafOfCategories.over_mk_eq V (Category.id_comp V.hom)) =
+    CategoryTheory.PresheafOfCategories.sectionOfObj (schemeSliceEquivalenceOver B S hS V)
+        (Over.mk (𝟙 V.left)) (CategoryTheory.PresheafOfCategories.over_mk_eq V (Category.id_comp V.hom)) =
       𝟙 V :=
-  PresheafOfCategories.sectionOfObj_overMapElements_taut V
+  CategoryTheory.PresheafOfCategories.sectionOfObj_overMapElements_taut V
 
 /-- **The section of `Λ_U T` named by the object a section of `T` names.** The object of the
 2-fibre product that a section `s` of `T` over `W` names (`StacksRepresentableCFG.objOfSection`)
@@ -719,23 +721,23 @@ extension `Λ_U T` carrying the structure morphism of `W` as its factorization a
 section. -/
 lemma sectionOfObj_relocalizeFibreEquivalence_objOfSection
     (W : BigFppfOver B U.left.obj U.left.property) (s : T.obj (op W))
-    (hobj : (TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f)).obj
+    (hobj : (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).obj
         (StacksRepresentableCFG.objOfSection e W s) = (Over.map U.hom).obj W) :
-    PresheafOfCategories.sectionOfObj (relocalizeFibreEquivalence B S hS U f y T e)
+    CategoryTheory.PresheafOfCategories.sectionOfObj (relocalizeFibreEquivalence B S hS U f y T e)
         (StacksRepresentableCFG.objOfSection e W s) hobj =
-      OverShriek.relocalizeMk (W := op ((Over.map U.hom).obj W)) U.hom T W.hom s rfl := by
-  rw [relocalizeFibreEquivalence, PresheafOfCategories.sectionOfObj_ofEq,
-    PresheafOfCategories.sectionOfObj_trans]
-  refine Eq.trans ?_ (PresheafOfCategories.sectionOfObj_relocalizeElementsEquivalenceOver U.hom T
-    (⟨W, Discrete.mk s⟩ : (presheafOfCategories (T ⋙ typeToCat)).obj))
-  refine PresheafOfCategories.sectionOfObj_eq_of_fiberIso _ _ _
-    (Functor.Fiber.isoMk (e.counitIso.app (⟨W, Discrete.mk s⟩ :
-      (presheafOfCategories (T ⋙ typeToCat)).obj)) ?_)
+      CategoryTheory.OverShriek.relocalizeMk (W := op ((Over.map U.hom).obj W)) U.hom T W.hom s rfl := by
+  rw [relocalizeFibreEquivalence, CategoryTheory.PresheafOfCategories.sectionOfObj_ofEq,
+    CategoryTheory.PresheafOfCategories.sectionOfObj_trans]
+  refine Eq.trans ?_ (CategoryTheory.PresheafOfCategories.sectionOfObj_relocalizeElementsEquivalenceOver U.hom T
+    (⟨W, Discrete.mk s⟩ : (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).obj))
+  refine CategoryTheory.PresheafOfCategories.sectionOfObj_eq_of_fiberIso _ _ _
+    (CategoryTheory.Functor.Fiber.isoMk (e.counitIso.app (⟨W, Discrete.mk s⟩ :
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).obj)) ?_)
   exact StacksRepresentableCFG.isHomLift_comp_of_isHomLift_id
-    (presheafOfCategories (T ⋙ typeToCat)).p (Over.map U.hom) _
+    (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p (Over.map U.hom) _
     (e.isHomLift_counitIso_hom_app (⟨W, Discrete.mk s⟩ :
-      (presheafOfCategories (T ⋙ typeToCat)).obj))
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).obj))
 
 /-- The same for any object of the 2-fibre product vertically isomorphic to the one a section of
 `T` over `W` names: objects of one fibre identified by a vertical isomorphism name the same
@@ -744,26 +746,26 @@ the first projection gives verticality for the structure functor
 (`CategoryTheory.TwoFibreProductOver.fst_comp_eq`). -/
 lemma sectionOfObj_relocalizeFibreEquivalence_of_iso
     (W : BigFppfOver B U.left.obj U.left.property) (s : T.obj (op W))
-    (x : TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor f))
-    (hx : (TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor f)).obj x = (Over.map U.hom).obj W)
+    (x : CategoryTheory.TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+    (hx : (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).obj x = (Over.map U.hom).obj W)
     (ξ : x ≅ StacksRepresentableCFG.objOfSection e W s)
-    (hξ : (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor f)).IsHomLift (𝟙 W) ξ.hom) :
-    PresheafOfCategories.sectionOfObj (relocalizeFibreEquivalence B S hS U f y T e) x hx =
-      OverShriek.relocalizeMk (W := op ((Over.map U.hom).obj W)) U.hom T W.hom s rfl := by
-  have hobj : (TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor f)).obj
+    (hξ : (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).IsHomLift (𝟙 W) ξ.hom) :
+    CategoryTheory.PresheafOfCategories.sectionOfObj (relocalizeFibreEquivalence B S hS U f y T e) x hx =
+      CategoryTheory.OverShriek.relocalizeMk (W := op ((Over.map U.hom).obj W)) U.hom T W.hom s rfl := by
+  have hobj : (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).obj
       (StacksRepresentableCFG.objOfSection e W s) = (Over.map U.hom).obj W := by
-    rw [← TwoFibreProductOver.fst_comp_eq]
+    rw [← CategoryTheory.TwoFibreProductOver.fst_comp_eq]
     exact congrArg (Over.map U.hom).obj (StacksRepresentableCFG.obj_objOfSection e W s)
-  have hξ' : (TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor f)).IsHomLift
+  have hξ' : (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).IsHomLift
       (𝟙 ((Over.map U.hom).obj W)) ξ.hom := by
-    rw [← TwoFibreProductOver.fst_comp_eq]
+    rw [← CategoryTheory.TwoFibreProductOver.fst_comp_eq]
     exact StacksRepresentableCFG.isHomLift_comp_of_isHomLift_id _ (Over.map U.hom) _ hξ
-  rw [PresheafOfCategories.sectionOfObj_eq_of_fiberIso _ hx hobj (Functor.Fiber.isoMk ξ hξ')]
+  rw [CategoryTheory.PresheafOfCategories.sectionOfObj_eq_of_fiberIso _ hx hobj (CategoryTheory.Functor.Fiber.isoMk ξ hξ')]
   exact sectionOfObj_relocalizeFibreEquivalence_objOfSection B S hS U f y T e W s hobj
 
 /-- **The morphism of representing presheaves induced by an atlas point (Stacks 04SW).** Let `ĉ`
@@ -784,40 +786,40 @@ identification, the section `(W.hom, a(id_W))` of `Λ_U T` on the target. -/
 lemma representingMap_sliceAtlasPoint (hy : y ⋙ 𝒴.val.p = Over.map U.hom)
     (W : BigFppfOver B U.left.obj U.left.property) (a : yoneda.obj W ⟶ T)
     (ĉ : schemeSlice B S hS ((Over.map U.hom).obj W) ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS U y hy) f).pt)
-    (ξ : (CatFiberedInGroupoids.homFunctor ĉ).obj (Over.mk (𝟙 W.left)) ≅
+    (ξ : (CategoryTheory.CatFiberedInGroupoids.homFunctor ĉ).obj (Over.mk (𝟙 W.left)) ≅
       StacksRepresentableCFG.objOfSection e W (a.app (op W) (𝟙 W)))
-    (hξ : (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor f)).IsHomLift (𝟙 W) ξ.hom) :
+    (hξ : (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).IsHomLift (𝟙 W) ξ.hom) :
     representingMap B S hS (schemeSlice B S hS ((Over.map U.hom).obj W))
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (schemeSliceMap B S hS U y hy) f).pt
         (yoneda.obj ((Over.map U.hom).obj W))
-        ((OverShriek.relocalizePresheafFunctor U.hom).obj T)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T)
         (schemeSliceEquivalenceOver B S hS ((Over.map U.hom).obj W))
         (relocalizeFibreEquivalence B S hS U f y T e) ĉ =
-      (OverShriek.relocalizeYonedaFactorIso (W := (Over.map U.hom).obj W) (ψ := W.hom)
+      (CategoryTheory.OverShriek.relocalizeYonedaFactorIso (W := (Over.map U.hom).obj W) (ψ := W.hom)
           U.hom rfl).hom ≫
-        (OverShriek.relocalizePresheafFunctor U.hom).map a := by
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).map a := by
   have hmain := morphismSpaceEquiv_app_sectionOfObj B S hS
     (schemeSlice B S hS ((Over.map U.hom).obj W))
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeSliceMap B S hS U y hy) f).pt
     (yoneda.obj ((Over.map U.hom).obj W))
-    ((OverShriek.relocalizePresheafFunctor U.hom).obj T)
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T)
     (schemeSliceEquivalenceOver B S hS ((Over.map U.hom).obj W))
     (relocalizeFibreEquivalence B S hS U f y T e)
-    ⟨CatFiberedInGroupoids.homFunctor ĉ, CatFiberedInGroupoids.homFunctor_comp_p ĉ⟩
+    ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor ĉ, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p ĉ⟩
     (Over.mk (𝟙 ((Over.map U.hom).obj W).left))
-    (PresheafOfCategories.over_mk_eq ((Over.map U.hom).obj W)
+    (CategoryTheory.PresheafOfCategories.over_mk_eq ((Over.map U.hom).obj W)
       (Category.id_comp ((Over.map U.hom).obj W).hom))
   rw [sectionOfObj_schemeSliceEquivalenceOver_taut] at hmain
-  have hiota : yonedaEquiv (OverShriek.relocalizeYonedaFactorIso
+  have hiota : yonedaEquiv (CategoryTheory.OverShriek.relocalizeYonedaFactorIso
       (W := (Over.map U.hom).obj W) (ψ := W.hom) U.hom rfl).hom =
-      OverShriek.relocalizeMk (W := op ((Over.map U.hom).obj W)) U.hom (yoneda.obj W) W.hom
+      CategoryTheory.OverShriek.relocalizeMk (W := op ((Over.map U.hom).obj W)) U.hom (yoneda.obj W) W.hom
         (𝟙 W) rfl := by
-    rw [OverShriek.relocalizeYonedaFactorIso_hom, OverShriek.relocalizeYonedaFactorHom]
+    rw [CategoryTheory.OverShriek.relocalizeYonedaFactorIso_hom, CategoryTheory.OverShriek.relocalizeYonedaFactorHom]
     exact Equiv.apply_symm_apply _ _
   refine yonedaEquiv.injective ?_
   rw [yonedaEquiv_comp, hiota]
@@ -832,16 +834,16 @@ an isomorphism. -/
 lemma isSmooth_relocalizeYonedaFactorIso_comp
     (W : BigFppfOver B U.left.obj U.left.property) (a : yoneda.obj W ⟶ T)
     (hasm : Space.IsSmooth B U.left.obj U.left.property a) :
-    Space.IsSmooth B S hS ((OverShriek.relocalizeYonedaFactorIso
+    Space.IsSmooth B S hS ((CategoryTheory.OverShriek.relocalizeYonedaFactorIso
         (W := (Over.map U.hom).obj W) (ψ := W.hom) U.hom rfl).hom ≫
-      (OverShriek.relocalizePresheafFunctor U.hom).map a) :=
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).map a) :=
   (Space.holdsOnEveryEtaleChart_iso_comp_iff B S hS
-      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})
-      (OverShriek.relocalizeYonedaFactorIso (W := (Over.map U.hom).obj W) (ψ := W.hom)
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (CategoryTheory.OverShriek.relocalizeYonedaFactorIso (W := (Over.map U.hom).obj W) (ψ := W.hom)
         U.hom rfl).hom
-      ((OverShriek.relocalizePresheafFunctor U.hom).map a)).mpr
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).map a)).mpr
     ((Space.holdsOnEveryEtaleChart_relocalizeMap_iff B U.left.obj S U.left.property hS U.hom
-      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u}) a).mpr hasm)
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) a).mpr hasm)
 
 /-- **An atlas point of the base change is a smooth 1-morphism in the sense of Stacks 04XB.**
 Both its source and its target are representable by algebraic spaces over `S` — the source by
@@ -855,24 +857,24 @@ theorem isRelativelySmooth_sliceAtlasPoint (hy : y ⋙ 𝒴.val.p = Over.map U.h
     (W : BigFppfOver B U.left.obj U.left.property) (a : yoneda.obj W ⟶ T)
     (hasm : Space.IsSmooth B U.left.obj U.left.property a)
     (ĉ : schemeSlice B S hS ((Over.map U.hom).obj W) ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS U y hy) f).pt)
-    (ξ : (CatFiberedInGroupoids.homFunctor ĉ).obj (Over.mk (𝟙 W.left)) ≅
+    (ξ : (CategoryTheory.CatFiberedInGroupoids.homFunctor ĉ).obj (Over.mk (𝟙 W.left)) ≅
       StacksRepresentableCFG.objOfSection e W (a.app (op W) (𝟙 W)))
-    (hξ : (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor f)).IsHomLift (𝟙 W) ξ.hom) :
+    (hξ : (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).IsHomLift (𝟙 W) ξ.hom) :
     IsRelativelySmooth B S hS ĉ := by
   have hΛ := isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom T hT
   have htgt : IsRepresentableByAlgebraicSpace B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS U y hy) f).pt :=
-    ⟨(OverShriek.relocalizePresheafFunctor U.hom).obj T, hΛ,
+    ⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T, hΛ,
       ⟨relocalizeFibreEquivalence B S hS U f y T e⟩⟩
   refine (isRelativelySmooth_iff_isSmooth_representingMap B S hS ĉ
     (isRepresentableByAlgebraicSpaces_of_isRepresentableByAlgebraicSpace B S hS ĉ
       (isRepresentableByAlgebraicSpace_schemeSlice B S hS ((Over.map U.hom).obj W)) htgt)
     (yoneda.obj ((Over.map U.hom).obj W))
-    ((OverShriek.relocalizePresheafFunctor U.hom).obj T)
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T)
     (isAlgebraicSpace_yoneda B S hS ((Over.map U.hom).obj W)) hΛ
     (schemeSliceEquivalenceOver B S hS ((Over.map U.hom).obj W))
     (relocalizeFibreEquivalence B S hS U f y T e)).mpr ?_
@@ -935,32 +937,32 @@ theorem relativelyRepresentable_relocalizeToYoneda_sliceAtlasPoint
     (hT : IsAlgebraicSpace B U.left.obj U.left.property T)
     (W : BigFppfOver B U.left.obj U.left.property)
     (ĉ : schemeSlice B S hS ((Over.map U.hom).obj W) ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS U y hy) f).pt)
     (V : BigFppfOver B S hS)
     (v : BigFppfOver B V.left.obj V.left.property ⥤
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS U y hy) f).pt.val.obj)
-    (hv : v ⋙ (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (hv : v ⋙ (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS U y hy) f).pt.val.p = Over.map V.hom)
     (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (hG : IsAlgebraicSpace B V.left.obj V.left.property G)
     (he : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
         (schemeSlice B S hS ((Over.map U.hom).obj W)).val.p
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (schemeSliceMap B S hS U y hy) f).pt.val.p v
-        (CatFiberedInGroupoids.homFunctor ĉ))
-      (presheafOfCategories (G ⋙ typeToCat)).p) :
-    yoneda.relativelyRepresentable (OverShriek.relocalizeToYoneda V.hom G) := by
-  have hΛ : IsAlgebraicSpace B S hS ((OverShriek.relocalizePresheafFunctor U.hom).obj T) :=
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor ĉ))
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) :
+    yoneda.relativelyRepresentable (CategoryTheory.OverShriek.relocalizeToYoneda V.hom G) := by
+  have hΛ : IsAlgebraicSpace B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T) :=
     isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom T hT
   exact (MorphismProperty.arrow_mk_iso_iff
     (yoneda.relativelyRepresentable.inverseImage
       (ObjectProperty.ι fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u => IsAlgebraicSpace B S hS F))
     (arrowIsoRelocalizeFibrePullback B S hS V ĉ v hv
       (yoneda.obj ((Over.map U.hom).obj W))
-      ((OverShriek.relocalizePresheafFunctor U.hom).obj T)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T)
       (schemeSliceEquivalenceOver B S hS ((Over.map U.hom).obj W))
       (relocalizeFibreEquivalence B S hS U f y T e)
       (isAlgebraicSpace_yoneda B S hS ((Over.map U.hom).obj W)) hΛ G he hG)).mp
@@ -975,24 +977,24 @@ gives it the condition of **Stacks 07XS**.
 The hypothesis `hrep` that clause carries beyond the source is discharged here by
 `AlgebraicGeometry.Stack.relativelyRepresentable_relocalizeToYoneda_sliceAtlasPoint`, so this
 statement carries no representability hypothesis of its own. -/
-theorem isSmoothOnPredeformationCategories_sliceAtlasPoint [IsLocallyNoetherian S]
+theorem isSmoothOnPredeformationCategories_sliceAtlasPoint [AlgebraicGeometry.IsLocallyNoetherian S]
     (hy : y ⋙ 𝒴.val.p = Over.map U.hom)
     (hT : IsAlgebraicSpace B U.left.obj U.left.property T)
     (W : BigFppfOver B U.left.obj U.left.property) (a : yoneda.obj W ⟶ T)
     (hasm : Space.IsSmooth B U.left.obj U.left.property a)
     (ĉ : schemeSlice B S hS ((Over.map U.hom).obj W) ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS U y hy) f).pt)
-    (ξ : (CatFiberedInGroupoids.homFunctor ĉ).obj (Over.mk (𝟙 W.left)) ≅
+    (ξ : (CategoryTheory.CatFiberedInGroupoids.homFunctor ĉ).obj (Over.mk (𝟙 W.left)) ≅
       StacksRepresentableCFG.objOfSection e W (a.app (op W) (𝟙 W)))
-    (hξ : (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor f)).IsHomLift (𝟙 W) ξ.hom) :
+    (hξ : (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).IsHomLift (𝟙 W) ξ.hom) :
     Deformation.Artin.IsSmoothOnPredeformationCategories B S hS
       (Over.map ((Over.map U.hom).obj W).hom)
-      (TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f))
-      (CatFiberedInGroupoids.homFunctor ĉ)
-      (CatFiberedInGroupoids.homFunctor_comp_p ĉ) :=
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor ĉ)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p ĉ) :=
   Deformation.Artin.isSmoothOnPredeformationCategories_of_isRelativelySmooth_of_representable
     B S hS ĉ
     (isRelativelySmooth_sliceAtlasPoint B S hS U f y T e hy hT W a hasm ĉ ξ hξ)
@@ -1004,8 +1006,8 @@ end AtlasSmooth
 
 section Assembly
 
-variable [IsLocallyNoetherian S]
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+variable [AlgebraicGeometry.IsLocallyNoetherian S]
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
 
 /-- **The smoothness condition of Stacks 07XS for `f` makes `f` smooth in the sense of
 Stacks 03YK.**
@@ -1042,7 +1044,7 @@ theorem hasRelativeProperty_smooth_of_isSmoothOnPredeformationCategories
       (terminalCFG B S hS) (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒳)))
     (hlimY : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒴)
     (hf : Deformation.Artin.IsSmoothOnPredeformationCategories B S hS 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor_comp_p f)) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)) :
     HasRelativeProperty B S hS (Space.smoothMorphismProperty B S hS) f hfrep := by
   -- the locality instance of Stacks 0429, at the index universe the relative property leaves open
   have _ : (Space.smoothMorphismProperty B S hS).IsLocalAtTarget
@@ -1057,12 +1059,12 @@ theorem hasRelativeProperty_smooth_of_isSmoothOnPredeformationCategories
     (Space.smoothMorphismProperty B S hS) f hfrep
     (isLimitPreservingOnObjects_toTerminalCFG_of_isLimitPreserving B S hS 𝒴 hlimY) ?_
   intro V _hVaff hVfp y hy F hF he
-  let : LocallyOfFinitePresentation V.hom.hom := hVfp
-  let : LocallyOfFiniteType V.hom.hom := inferInstance
+  let : AlgebraicGeometry.LocallyOfFinitePresentation V.hom.hom := hVfp
+  let : AlgebraicGeometry.LocallyOfFiniteType V.hom.hom := inferInstance
   obtain ⟨W, a, hasurj, hasm⟩ :=
     Space.exists_isSurjective_isSmooth_atlas B V.left.obj V.left.property hF
   obtain ⟨c, hcfst, ξ, hξ⟩ := exists_sliceAtlasPoint B S hS V f y hy F he.some W a
-  let : LocallyOfFiniteType ((Over.map V.hom).obj W).hom.hom :=
+  let : AlgebraicGeometry.LocallyOfFiniteType ((Over.map V.hom).obj W).hom.hom :=
     locallyOfFiniteType_relocalize_of_isSmooth_atlas B S hS V hF (hfp V y hy F hF he) W a hasm
   refine smoothMorphismProperty_algebraicSpaceMap_of_smooth_atlas B S hS V hF W a hasurj hasm
     (smooth_sliceObjHom_of_isSmoothOnPredeformationCategories B S hS V f y hy W c hcfst ?_ hf)
@@ -1096,7 +1098,7 @@ theorem isRelativelySmooth_of_isSmoothOnPredeformationCategories
       (terminalCFG B S hS) (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒳)))
     (hlimY : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒴)
     (hf : Deformation.Artin.IsSmoothOnPredeformationCategories B S hS 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor_comp_p f)) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)) :
     IsRelativelySmooth B S hS f :=
   ⟨hfrep, hasRelativeProperty_smooth_of_isSmoothOnPredeformationCategories.{u, u} B S hS f hfrep
     hlimX hlimY hf⟩
@@ -1106,3 +1108,4 @@ end Assembly
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

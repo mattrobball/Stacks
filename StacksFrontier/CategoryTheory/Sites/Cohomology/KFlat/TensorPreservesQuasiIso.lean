@@ -312,7 +312,7 @@ theorem IsKFlat.quasiIso_tensorComplex_map_app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map f) :=
     (HomotopyCategory.quotient_map_mem_quasiIso_iff f).2 hf
   exact (HomotopyCategory.quotient_map_mem_quasiIso_iff _).1
-    (MorphismProperty.of_natIso_map
+    (CategoryTheory.MorphismProperty.of_natIso_map
       (e := Stacks.SheafOfModules.Tensor.Reduction.bifunctorPhiRFactors
         (Stacks.SheafOfModules.Tensor.sheafTensor R) K)
       (IsKFlat.tensorRight_preserves_quasiIso R K hK _ h0))
@@ -330,7 +330,7 @@ theorem IsKFlat.quasiIso_tensorComplex_obj_map
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map g) :=
     (HomotopyCategory.quotient_map_mem_quasiIso_iff g).2 hg
   exact (HomotopyCategory.quotient_map_mem_quasiIso_iff _).1
-    (MorphismProperty.of_natIso_map
+    (CategoryTheory.MorphismProperty.of_natIso_map
       (e := Stacks.SheafOfModules.Tensor.Reduction.bifunctorPhiFactors
         (Stacks.SheafOfModules.Tensor.sheafTensor R) K)
       (IsKFlat.tensorLeft_preserves_quasiIso R K hK _ h0))

@@ -45,9 +45,10 @@ construction adds to `α`.
 * [Stacks Project, Tag 00YV](https://stacks.math.columbia.edu/tag/00YV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.RingedToposHom
@@ -85,3 +86,4 @@ lemma coefficientMorphism_fSharpInverseImage (α : O ⟶ O') :
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

@@ -135,7 +135,7 @@ Noetherian scheme. -/
 public instance isNoetherian_proj
     {A : Type u} {σ : Type v} [CommRing A] [IsNoetherianRing A]
     [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜] :
-    IsNoetherian (Proj 𝒜) := by
+    AlgebraicGeometry.IsNoetherian (Proj 𝒜) := by
   have : Algebra.FiniteType (𝒜 0) A := finiteType_of_isNoetherianRing 𝒜
   have : IsNoetherianRing (𝒜 0) := GradedRing.GradeZero.isNoetherianRing 𝒜
   have : IsLocallyNoetherian (Proj 𝒜) :=

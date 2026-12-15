@@ -50,15 +50,17 @@ affine chart (`AlgebraicGeometry.Space.ChartSubmodule.spanOfChart`).
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
 
 /-! ### Charts over a presheaf over `X` -/
@@ -111,9 +113,9 @@ many sections over `T₁` span it there and, by restriction, at every affine cha
 def IsSpannedAt {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : Y ⟶ X} (Q : ChartSubmoduleFamily F π)
     (T₁ : SmallEtale B S hS X) (a₁ : yoneda.obj T₁.obj.left ⟶ Y) (ha₁ : a₁ ≫ π = T₁.obj.hom) :
     Prop :=
-  IsAffine (chartScheme T₁) ∧ ∃ t : Set (F.val.obj (op T₁)), t.Finite ∧
+  AlgebraicGeometry.IsAffine (chartScheme T₁) ∧ ∃ t : Set (F.val.obj (op T₁)), t.Finite ∧
     Q T₁ a₁ ha₁ = Submodule.span _ t ∧
-    ∀ {T₂ : SmallEtale B S hS X} (h : T₂ ⟶ T₁), IsAffine (chartScheme T₂) →
+    ∀ {T₂ : SmallEtale B S hS X} (h : T₂ ⟶ T₁), AlgebraicGeometry.IsAffine (chartScheme T₂) →
       Q T₂ (yoneda.map h.hom.left ≫ a₁) (chartOver_comp h ha₁) =
         Submodule.span _ (chartRes F h '' t)
 
@@ -148,7 +150,7 @@ variable {F}
 theorem IsSpannedAt.restrict {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : Y ⟶ X}
     {Q : ChartSubmoduleFamily F π} {T₁ : SmallEtale B S hS X} {a₁ : yoneda.obj T₁.obj.left ⟶ Y}
     {ha₁ : a₁ ≫ π = T₁.obj.hom} (hQ : IsSpannedAt F Q T₁ a₁ ha₁) {T₂ : SmallEtale B S hS X}
-    (h : T₂ ⟶ T₁) (hT₂ : IsAffine (chartScheme T₂)) :
+    (h : T₂ ⟶ T₁) (hT₂ : AlgebraicGeometry.IsAffine (chartScheme T₂)) :
     IsSpannedAt F Q T₂ (yoneda.map h.hom.left ≫ a₁) (chartOver_comp h ha₁) := by
   obtain ⟨-, t, ht, -, hspan⟩ := hQ
   refine ⟨hT₂, chartRes F h '' t, ht.image _, hspan h hT₂, fun {T₃} k hT₃ => ?_⟩
@@ -174,7 +176,7 @@ theorem IsSpannedAt.of_eq {Y₁ Y₂ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {�
     {a₁ : yoneda.obj T₁.obj.left ⟶ Y₁} {ha₁ : a₁ ≫ π₁ = T₁.obj.hom}
     {a₂ : yoneda.obj T₁.obj.left ⟶ Y₂} {ha₂ : a₂ ≫ π₂ = T₁.obj.hom}
     (hsp : IsSpannedAt F Q₁ T₁ a₁ ha₁)
-    (h : ∀ {T₂ : SmallEtale B S hS X} (k : T₂ ⟶ T₁), IsAffine (chartScheme T₂) →
+    (h : ∀ {T₂ : SmallEtale B S hS X} (k : T₂ ⟶ T₁), AlgebraicGeometry.IsAffine (chartScheme T₂) →
       Q₂ T₂ (yoneda.map k.hom.left ≫ a₂) (chartOver_comp k ha₂) =
         Q₁ T₂ (yoneda.map k.hom.left ≫ a₁) (chartOver_comp k ha₁))
     (h₀ : Q₂ T₁ a₂ ha₂ = Q₁ T₁ a₁ ha₁) : IsSpannedAt F Q₂ T₁ a₂ ha₂ := by
@@ -188,10 +190,10 @@ finitely many sections lies in their span**, `F` being cartesian on affine chart
 sieve is refined to a finite jointly faithfully flat family of affine charts and the membership
 descends along it. -/
 theorem mem_span_of_forall_mem_span_restrict (hF : IsCartesianOnAffineCharts F)
-    {T : SmallEtale B S hS X} (hT : IsAffine (chartScheme T)) {t : Set (F.val.obj (op T))}
+    {T : SmallEtale B S hS X} (hT : AlgebraicGeometry.IsAffine (chartScheme T)) {t : Set (F.val.obj (op T))}
     (ht : t.Finite) {σ : F.val.obj (op T)} {R : Sieve T}
     (hR : R ∈ SmallEtale.topology B S hS X T)
-    (h : ∀ {T' : SmallEtale B S hS X} (g : T' ⟶ T), R g → IsAffine (chartScheme T') →
+    (h : ∀ {T' : SmallEtale B S hS X} (g : T' ⟶ T), R g → AlgebraicGeometry.IsAffine (chartScheme T') →
       chartRes F g σ ∈ Submodule.span (chartRing B S hS X hX T') (chartRes F g '' t)) :
     σ ∈ Submodule.span (chartRing B S hS X hX T) t := by
   obtain ⟨n, z, φ, hzaff, hzR, hff⟩ := exists_finite_affine_faithfullyFlat_pi_le B S hS X hX hT hR
@@ -206,21 +208,21 @@ theorem mem_span_of_forall_mem_span_restrict (hF : IsCartesianOnAffineCharts F)
 /-- The finite affine refinement of a covering sieve of an affine chart, with its covering and
 faithful flatness properties together. -/
 theorem exists_finite_affine_cover_le {T : SmallEtale B S hS X}
-    (hT : IsAffine (chartScheme T)) {R : Sieve T} (hR : R ∈ SmallEtale.topology B S hS X T) :
+    (hT : AlgebraicGeometry.IsAffine (chartScheme T)) {R : Sieve T} (hR : R ∈ SmallEtale.topology B S hS X T) :
     ∃ (n : ℕ) (z : Fin n → SmallEtale B S hS X) (φ : ∀ i, z i ⟶ T),
-      (∀ i, IsAffine (chartScheme (z i))) ∧ (∀ i, R (φ i)) ∧
+      (∀ i, AlgebraicGeometry.IsAffine (chartScheme (z i))) ∧ (∀ i, R (φ i)) ∧
         Sieve.ofArrows z φ ∈ SmallEtale.topology B S hS X T ∧
         (RingHom.pi fun i => chartRestrict (hF := hX) (φ i)).FaithfullyFlat := by
   obtain ⟨n, z, φ, hzaff, hzT, hcov, hpre⟩ :=
     SmallEtale.exists_finite_affine_etale_ofArrows_le B S hS X hT hR
   obtain ⟨hcov', het⟩ := Scheme.ofArrows_mem_etalePrecoverage_iff.1 hpre
   refine ⟨n, z, φ, hzaff, hzT, hcov, ?_⟩
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X).obj T)) := hT
-  have (i : Fin n) : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X).obj T)) := hT
+  have (i : Fin n) : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X).obj (z i))) := hzaff i
-  have (i : Fin n) : Flat ((BigFppfOver.toScheme B S hS).map
+  have (i : Fin n) : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS X).map (φ i))) :=
-    (Etale.iff_flat_and_formallyUnramified.1 (het i)).1
+    (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.1 (het i)).1
   exact Scheme.faithfullyFlat_pi_appTop
     (fun i => (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X).obj (z i)))
     (fun i => (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X).map (φ i)))
@@ -229,7 +231,7 @@ theorem exists_finite_affine_cover_le {T : SmallEtale B S hS X}
 /-- The affine members of a covering sieve generate a covering sieve. -/
 theorem generate_affine_mem {T : SmallEtale B S hS X} {R : Sieve T}
     (hR : R ∈ SmallEtale.topology B S hS X T) :
-    Sieve.generate (fun T' (g : T' ⟶ T) => R g ∧ IsAffine (chartScheme T')) ∈
+    Sieve.generate (fun T' (g : T' ⟶ T) => R g ∧ AlgebraicGeometry.IsAffine (chartScheme T')) ∈
       SmallEtale.topology B S hS X T := by
   refine (SmallEtale.topology B S hS X).transitive hR _ fun {T'} g hg => ?_
   refine (SmallEtale.topology B S hS X).superset_covering ?_
@@ -408,7 +410,7 @@ theorem ChartSubmodule.le_of_forall_affine {Y₁ Y₂ : (BigFppfOver B S hS)ᵒ�
     {π₁ : Y₁ ⟶ X} {π₂ : Y₂ ⟶ X} (D₁ : ChartSubmodule F π₁) (D₂ : ChartSubmodule F π₂)
     {T : SmallEtale B S hS X} (a₁ : yoneda.obj T.obj.left ⟶ Y₁) (ha₁ : a₁ ≫ π₁ = T.obj.hom)
     (a₂ : yoneda.obj T.obj.left ⟶ Y₂) (ha₂ : a₂ ≫ π₂ = T.obj.hom)
-    (h : ∀ {T' : SmallEtale B S hS X} (g : T' ⟶ T), IsAffine (chartScheme T') →
+    (h : ∀ {T' : SmallEtale B S hS X} (g : T' ⟶ T), AlgebraicGeometry.IsAffine (chartScheme T') →
       D₁.obj T' (yoneda.map g.hom.left ≫ a₁) (chartOver_comp g ha₁) ≤
         D₂.obj T' (yoneda.map g.hom.left ≫ a₂) (chartOver_comp g ha₂)) :
     D₁.obj T a₁ ha₁ ≤ D₂.obj T a₂ ha₂ := fun _ hσ =>
@@ -711,7 +713,7 @@ theorem chartSpanFamily_isStable (V₀ : SmallEtale B S hS X)
 /-- The family of spans of restrictions of the span of a finite set is spanned at every affine
 chart over `V₀`. -/
 theorem isSpannedAt_chartSpanFamily (V₀ : SmallEtale B S hS X)
-    (t : Finset (F.val.obj (op V₀))) {T : SmallEtale B S hS X} (hT : IsAffine (chartScheme T))
+    (t : Finset (F.val.obj (op V₀))) {T : SmallEtale B S hS X} (hT : AlgebraicGeometry.IsAffine (chartScheme T))
     (c : yoneda.obj T.obj.left ⟶ yoneda.obj V₀.obj.left) (hc : c ≫ V₀.obj.hom = T.obj.hom) :
     IsSpannedAt F (chartSpanFamily V₀ (Submodule.span _ (t : Set (F.val.obj (op V₀))))) T c hc := by
   refine ⟨hT, chartRes F (chartHomOfYoneda c hc) '' t, t.finite_toSet.image _,
@@ -746,7 +748,7 @@ theorem ChartSubmodule.chartSpan_le_spanOfChart (hF : IsCartesianOnAffineCharts 
 /-- Over an affine chart, `spanOfChart` is the span of the restrictions of `M`. -/
 theorem ChartSubmodule.spanOfChart_obj_of_isAffine (hF : IsCartesianOnAffineCharts F)
     (V₀ : SmallEtale B S hS X) (M : Submodule (chartRing B S hS X hX V₀) (F.val.obj (op V₀)))
-    (hM : M.FG) {T : SmallEtale B S hS X} (hT : IsAffine (chartScheme T))
+    (hM : M.FG) {T : SmallEtale B S hS X} (hT : AlgebraicGeometry.IsAffine (chartScheme T))
     (c : yoneda.obj T.obj.left ⟶ yoneda.obj V₀.obj.left) (hc : c ≫ V₀.obj.hom = T.obj.hom) :
     (spanOfChart hF V₀ M hM).obj T c hc = chartSpan F (chartHomOfYoneda c hc) M := by
   obtain ⟨t, rfl⟩ := id hM
@@ -768,13 +770,13 @@ charts, the rings of the fibre products are the tensor products, and the restric
 `𝒪(V₀) ⟶ 𝒪(R)` is flat, so it carries the kernel of the map to the product of the quotients
 `F(G m) / L m` to the corresponding kernel over `R`. -/
 theorem mem_chartSpan_of_forall_pullback (hF : IsCartesianOnAffineCharts F)
-    {V₀ R : SmallEtale B S hS X} (hV₀ : IsAffine (chartScheme V₀))
-    (hR : IsAffine (chartScheme R)) (r : R ⟶ V₀) {ι : Type*} [Finite ι]
-    (G : ι → SmallEtale B S hS X) (g : ∀ m, G m ⟶ V₀) (hG : ∀ m, IsAffine (chartScheme (G m)))
+    {V₀ R : SmallEtale B S hS X} (hV₀ : AlgebraicGeometry.IsAffine (chartScheme V₀))
+    (hR : AlgebraicGeometry.IsAffine (chartScheme R)) (r : R ⟶ V₀) {ι : Type*} [Finite ι]
+    (G : ι → SmallEtale B S hS X) (g : ∀ m, G m ⟶ V₀) (hG : ∀ m, AlgebraicGeometry.IsAffine (chartScheme (G m)))
     (L : ∀ m, Submodule (chartRing B S hS X hX (G m)) (F.val.obj (op (G m))))
     {σ : F.val.obj (op R)}
     (hσ : ∀ m, chartRes F (pullback.snd (g m) r) σ ∈
-      Submodule.span (chartRing B S hS X hX (pullback (g m) r))
+      Submodule.span (chartRing B S hS X hX (Limits.pullback (g m) r))
         (chartRes F (pullback.fst (g m) r) '' (L m : Set (F.val.obj (op (G m)))))) :
     σ ∈ chartSpan F r (⨅ m, (L m).comap (chartRes F (g m))) := by
   classical
@@ -804,10 +806,10 @@ theorem mem_chartSpan_of_forall_pullback (hF : IsCartesianOnAffineCharts F)
       (chartRing B S hS X hX R) (ψ m) z = 0 := by
     intro m
     have hpb := IsPullback.of_hasPullback (g m) r
-    set Pi := pullback (g m) r
+    set Pi := Limits.pullback (g m) r
     set pr₁ : Pi ⟶ G m := pullback.fst (g m) r
     set pr₂ : Pi ⟶ R := pullback.snd (g m) r
-    have hPiaff : IsAffine (chartScheme Pi) :=
+    have hPiaff : AlgebraicGeometry.IsAffine (chartScheme Pi) :=
       SmallEtale.isAffine_of_isPullback_charts hpb hV₀ (hG m) hR
     let : Algebra (chartRing B S hS X hX (G m)) (chartRing B S hS X hX Pi) :=
       chartAlgebra (hF := hX) pr₁
@@ -880,9 +882,9 @@ theorem mem_chartSpan_of_forall_pullback (hF : IsCartesianOnAffineCharts F)
 spanned, jointly faithfully flat over the chart. -/
 theorem ChartSubmodule.exists_spanned_cover {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {π : Y ⟶ X} (D : ChartSubmodule F π) {T : SmallEtale B S hS X}
-    (hT : IsAffine (chartScheme T)) (a : yoneda.obj T.obj.left ⟶ Y) (ha : a ≫ π = T.obj.hom) :
+    (hT : AlgebraicGeometry.IsAffine (chartScheme T)) (a : yoneda.obj T.obj.left ⟶ Y) (ha : a ≫ π = T.obj.hom) :
     ∃ (n : ℕ) (E : Fin n → SmallEtale B S hS X) (φ : ∀ i, E i ⟶ T),
-      (∀ i, IsAffine (chartScheme (E i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine (chartScheme (E i))) ∧
         (∀ i, IsSpannedAt F D.obj (E i) (yoneda.map (φ i).hom.left ≫ a)
           (chartOver_comp (φ i) ha)) ∧
         Sieve.ofArrows E φ ∈ SmallEtale.topology B S hS X T ∧
@@ -911,8 +913,8 @@ charts of `Y`, its sections over `T'` are spanned by the restrictions of its sec
 `T`. -/
 theorem ChartSubmodule.obj_eq_span (hF : IsCartesianOnAffineCharts F)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : Y ⟶ X} (D : ChartSubmodule F π)
-    {T T' : SmallEtale B S hS X} (hT : IsAffine (chartScheme T))
-    (hT' : IsAffine (chartScheme T')) (g : T' ⟶ T) (a : yoneda.obj T.obj.left ⟶ Y)
+    {T T' : SmallEtale B S hS X} (hT : AlgebraicGeometry.IsAffine (chartScheme T))
+    (hT' : AlgebraicGeometry.IsAffine (chartScheme T')) (g : T' ⟶ T) (a : yoneda.obj T.obj.left ⟶ Y)
     (ha : a ≫ π = T.obj.hom) :
     D.obj T' (yoneda.map g.hom.left ≫ a) (chartOver_comp g ha) =
       Submodule.span (chartRing B S hS X hX T')
@@ -923,13 +925,13 @@ theorem ChartSubmodule.obj_eq_span (hF : IsCartesianOnAffineCharts F)
       (fun i => D.obj (E i) (yoneda.map (φ i).hom.left ≫ a) (chartOver_comp (φ i) ha))
       (σ := σ) fun i => by
         obtain ⟨-, t, ht, h0, hspan⟩ := hsp i
-        have hP : IsAffine (chartScheme (pullback (φ i) g)) :=
+        have hP : AlgebraicGeometry.IsAffine (chartScheme (Limits.pullback (φ i) g)) :=
           SmallEtale.isAffine_of_isPullback_charts (IsPullback.of_hasPullback (φ i) g) hT
             (hE i) hT'
         have h1 := D.map (pullback.snd (φ i) g) _ _ hσ
         have h2 := hspan (pullback.fst (φ i) g) hP
         have h3 : chartRes F (pullback.snd (φ i) g) σ ∈
-            Submodule.span (chartRing B S hS X hX (pullback (φ i) g))
+            Submodule.span (chartRing B S hS X hX (Limits.pullback (φ i) g))
               (chartRes F (pullback.fst (φ i) g) '' t) := by
           rw [← h2]
           refine D.obj.mem_congr _ ?_ _ _ h1
@@ -948,7 +950,7 @@ theorem ChartSubmodule.obj_eq_span (hF : IsCartesianOnAffineCharts F)
 /-- **A chart submodule is finitely generated over affine charts.** -/
 theorem ChartSubmodule.fg_obj (hF : IsCartesianOnAffineCharts F)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : Y ⟶ X} (D : ChartSubmodule F π)
-    {T : SmallEtale B S hS X} (hT : IsAffine (chartScheme T)) (a : yoneda.obj T.obj.left ⟶ Y)
+    {T : SmallEtale B S hS X} (hT : AlgebraicGeometry.IsAffine (chartScheme T)) (a : yoneda.obj T.obj.left ⟶ Y)
     (ha : a ≫ π = T.obj.hom) : (D.obj T a ha).FG := by
   classical
   obtain ⟨n, E, φ, hE, hsp, hcov, hff⟩ := D.exists_spanned_cover hT a ha
@@ -1004,8 +1006,8 @@ theorem ChartSubmodule.fg_obj (hF : IsCartesianOnAffineCharts F)
 sections over any larger affine chart is cartesian on affine charts, `F` being so. -/
 theorem isCartesianOnAffineCharts_toSheafOfModules_of_le_span
     (hF : IsCartesianOnAffineCharts F) (N : F.Submodule)
-    (hN : ∀ {T T' : SmallEtale B S hS X}, IsAffine (chartScheme T) →
-      IsAffine (chartScheme T') → ∀ g : T' ⟶ T,
+    (hN : ∀ {T T' : SmallEtale B S hS X}, AlgebraicGeometry.IsAffine (chartScheme T) →
+      AlgebraicGeometry.IsAffine (chartScheme T') → ∀ g : T' ⟶ T,
         N.obj (op T') ≤ Submodule.span (chartRing B S hS X hX T')
           (chartRes F g '' (N.obj (op T) : Set (F.val.obj (op T))))) :
     IsCartesianOnAffineCharts N.toSheafOfModules := by
@@ -1089,3 +1091,4 @@ theorem ChartSubmodule.isFiniteTypeOnSite_toSubmodule (hF : IsCartesianOnAffineC
 end AlgebraicGeometry.Space
 
 end
+end Stacks

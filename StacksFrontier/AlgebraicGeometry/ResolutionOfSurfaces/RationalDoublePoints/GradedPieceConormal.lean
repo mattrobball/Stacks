@@ -23,11 +23,13 @@ identifies the two presentations.
   `IsLocalRing.gradedPieceMk` to the quotient map `Stacks.Conormal.toPiece`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 variable (A : Type u) [CommRing A] [IsLocalRing A] (n : ℕ)
 
@@ -35,22 +37,23 @@ variable (A : Type u) [CommRing A] [IsLocalRing A] (n : ℕ)
 as `𝔪ⁿ / 𝔪 • 𝔪ⁿ`, and the degree-`n` piece of the associated graded module of `A` with respect to
 `𝔪`. -/
 def gradedPieceEquivPiece :
-    gradedPiece A n ≃ₗ[A] AssociatedGraded.piece (M := A) (maximalIdeal A) n :=
+    gradedPiece A n ≃ₗ[A] AssociatedGraded.piece (M := A) (_root_.IsLocalRing.maximalIdeal A) n :=
   (Submodule.quotEquivOfEq _ _
-      ((Stacks.Conormal.smul_top_eq_comap (maximalIdeal A) n).trans
-        (Stacks.Conormal.ker_toPiece (maximalIdeal A) n).symm)).trans
-    ((Stacks.Conormal.toPiece (maximalIdeal A) n).quotKerEquivOfSurjective
-      (Stacks.Conormal.toPiece_surjective (maximalIdeal A) n))
+      ((Stacks.Conormal.smul_top_eq_comap (_root_.IsLocalRing.maximalIdeal A) n).trans
+        (Stacks.Conormal.ker_toPiece (_root_.IsLocalRing.maximalIdeal A) n).symm)).trans
+    ((Stacks.Conormal.toPiece (_root_.IsLocalRing.maximalIdeal A) n).quotKerEquivOfSurjective
+      (Stacks.Conormal.toPiece_surjective (_root_.IsLocalRing.maximalIdeal A) n))
 
 /-- For `y ∈ 𝔪ⁿ`, `gradedPieceEquivPiece A n` sends the class of `y` in `gradedPiece A n` to
 `Stacks.Conormal.toPiece (maximalIdeal A) n y`. -/
 @[simp]
-theorem gradedPieceEquivPiece_gradedPieceMk (y : ↥(maximalIdeal A ^ n)) :
+theorem gradedPieceEquivPiece_gradedPieceMk (y : ↥(_root_.IsLocalRing.maximalIdeal A ^ n)) :
     gradedPieceEquivPiece A n (gradedPieceMk A n y)
-      = Stacks.Conormal.toPiece (maximalIdeal A) n y :=
+      = Stacks.Conormal.toPiece (_root_.IsLocalRing.maximalIdeal A) n y :=
   LinearMap.quotKerEquivOfSurjective_apply_mk _
-    (Stacks.Conormal.toPiece_surjective (maximalIdeal A) n) y
+    (Stacks.Conormal.toPiece_surjective (_root_.IsLocalRing.maximalIdeal A) n) y
 
 end IsLocalRing
 
 end
+end Stacks

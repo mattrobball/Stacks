@@ -63,21 +63,23 @@ Each of those is representable near `s'` by Stacks 05UF.
 * [Stacks Project, Tag 05MV](https://stacks.math.columbia.edu/tag/05MV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology Stacks.Flatness
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology Stacks.Flatness
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isQuasicoherent_pullback_obj' isFiniteType_pullback_obj'
 
 attribute [local instance] isFinitePresentation_pullback_obj
 
 /-- A zero module is flat in dimensions `≥ n` over any base. -/
-theorem isFlatOverInDimensionsGE_of_isZero {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (hF : IsZero F)
+theorem isFlatOverInDimensionsGE_of_isZero {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (hF : IsZero F)
     (n : ℕ) : IsFlatOverInDimensionsGE f F n := by
   intro s
   have : IsEmpty ↥{y : f.fiber s | ¬ IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s y)} :=
@@ -87,8 +89,8 @@ theorem isFlatOverInDimensionsGE_of_isZero {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- If the fibres of `f` have dimension at most `N`, then every module is flat in dimensions
 `≥ N + 1`. -/
-theorem isFlatOverInDimensionsGE_of_fiber_le {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] {N : ℕ}
+theorem isFlatOverInDimensionsGE_of_fiber_le {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] {N : ℕ}
     (hN : ∀ s : S, topologicalKrullDim (f.fiber s) ≤ N) :
     IsFlatOverInDimensionsGE f F (N + 1) := fun s ↦
   (topologicalKrullDim_subspace_le _ _).trans_lt
@@ -97,12 +99,12 @@ theorem isFlatOverInDimensionsGE_of_fiber_le {X S : Scheme.{u}} (f : X ⟶ S)
 /-- **Purity along an associated point.** If `F` is pure along the fibre over `s`, then for
 every generalization `t` of `s` and every open `W` of `X` containing the fibre over `s`, the
 associated points of the fibre `F_t` lie in `W`. -/
-theorem associatedPoints_fiber_subset_of_isPureAlong {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [QuasiCompact f] (F : X.Modules) [F.IsQuasicoherent]
+theorem associatedPoints_fiber_subset_of_isPureAlong {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (F : X.Modules) [F.IsQuasicoherent]
     [F.IsFiniteType] {s t : S}
     (hPure : IsPureAlong ({ S := S, X := X, f := f, F := F, s := s } : PrePureSituation.{u}))
     (hst : t ⤳ s) (W : Set X) (hW : IsOpen W) (hWs : Set.range (f.fiberι s) ⊆ W) :
-    Stacks.Divisors.associatedPoints ((Scheme.Modules.pullback (f.fiberι t)).obj F) ⊆
+    Stacks.Divisors.associatedPoints ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι t)).obj F) ⊆
       f.fiberι t ⁻¹' W := by
   intro y hy
   by_contra hyW
@@ -124,11 +126,11 @@ theorem associatedPoints_fiber_subset_of_isPureAlong {X S : Scheme.{u}} (f : X �
         have hxmem : x ∈ Set.range (f.fiberι t) := ⟨y, rfl⟩
         simpa only [f.range_fiberι, Set.mem_preimage, Set.mem_singleton_iff] using hxmem }
   have hAss : x ∈ Stacks.Divisors.relativeAssassin f
-      ((Scheme.Modules.pullback (𝟙 X)).obj F) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X)).obj F) := by
     rw [Stacks.Divisors.mem_relativeAssassin]
     refine ⟨t, y, ?_, rfl⟩
     rwa [Stacks.Divisors.associatedPoints_congr
-      ((Scheme.Modules.pullback (f.fiberι t)).mapIso ((Scheme.Modules.pullbackId X).app F))]
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι t)).mapIso ((AlgebraicGeometry.Scheme.Modules.pullbackId X).app F))]
   refine hPure D inferInstance (EtaleNeighborhood.isElementary_self S s) ⟨hAss, ?_⟩
   refine Set.eq_empty_iff_forall_notMem.mpr fun z hz ↦ ?_
   obtain ⟨hzcl, ⟨z₀, rfl⟩⟩ := hz
@@ -139,8 +141,8 @@ theorem associatedPoints_fiber_subset_of_isPureAlong {X S : Scheme.{u}} (f : X �
 presentation with affine target, `F` of finite presentation and pure along the fibre over `s`,
 and let `O ⊆ X` be an open containing that fibre. Then over some open neighbourhood of `s` every
 point of the relative assassin of `F` lies in `O`. -/
-theorem exists_open_relativeAssassin_subset {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine S]
-    [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f] (F : X.Modules)
+theorem exists_open_relativeAssassin_subset {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (F : X.Modules)
     [F.IsQuasicoherent] [F.IsFinitePresentation] [F.IsFiniteType] (s : S)
     (hPure : IsPureAlong ({ S := S, X := X, f := f, F := F, s := s } : PrePureSituation.{u}))
     (O : Set X) (hO : IsOpen O) (hsO : f ⁻¹' {s} ⊆ O) :
@@ -151,7 +153,7 @@ theorem exists_open_relativeAssassin_subset {X S : Scheme.{u}} (f : X ⟶ S) [Is
       (isCompact_range (f.fiberι s).continuous) hO hKO
   let W' : X.Opens := ⟨W, hWo⟩
   have : CompactSpace W' := isCompact_iff_compactSpace.mp hWc
-  have : QuasiCompact (W'.ι ≫ f) := inferInstance
+  have : AlgebraicGeometry.QuasiCompact (W'.ι ≫ f) := inferInstance
   let E : Set S := Stacks.RelativeAssassin.fibrewiseContainment f F W'
   have hE : IsLocallyConstructible E :=
     Stacks.RelativeAssassin.isLocallyConstructible_fibrewiseContainment f
@@ -162,10 +164,10 @@ theorem exists_open_relativeAssassin_subset {X S : Scheme.{u}} (f : X ⟶ S) [Is
     mem_nhds_iff.mp (mem_nhds_of_isLocallyConstructible_of_specializes_subset hE hgen)
   refine ⟨⟨V, hVo⟩, hsV, fun x hx hxV ↦ ?_⟩
   obtain ⟨t, y, hy, rfl⟩ := (Stacks.Divisors.mem_relativeAssassin f F x).mp hx
-  exact hWO (hVE (f.apply_fiberι t y ▸ hxV) hy)
+  exact hWO (hVE ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f t y) ▸ hxV) hy)
 
 /-- Being cut out by a monomorphism of finite presentation respects equivalence of properties. -/
-private theorem isCutOutByMonoFP_congr {S : Scheme.{u}} {P Q : Over S → Prop}
+private theorem isCutOutByMonoFP_congr {S : AlgebraicGeometry.Scheme.{u}} {P Q : Over S → Prop}
     (h : ∀ T, P T ↔ Q T) : IsCutOutByMonoFP P ↔ IsCutOutByMonoFP Q :=
   ⟨fun hP ↦ hP.of_iff h, fun hQ ↦ hQ.of_iff fun T ↦ (h T).symm⟩
 
@@ -185,20 +187,20 @@ theorem rep_iff : D.Rep ↔ ∃ Z : Over D.S, Mono Z.hom ∧ FinitePresentation 
 /-- The functor of the property `IsFlatInDimensionsGEAfterBaseChange` is `F_n`, an fpqc
 sheaf. -/
 theorem isSheaf_propertyFunctor :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.over D.S)
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over D.S)
       (propertyFunctor D.IsFlatInDimensionsGEAfterBaseChange
         fun g h ↦ D.isFlatInDimensionsGEAfterBaseChange_of_hom g h) :=
   D.flatDimensionFunctor_isSheaf_fpqc
 
 /-- The condition at a scheme over the base depends only on its structure morphism. -/
-theorem isFlat_mk_congr {Y : Scheme.{u}} {a b : Y ⟶ D.S} (h : a = b) :
+theorem isFlat_mk_congr {Y : AlgebraicGeometry.Scheme.{u}} {a b : Y ⟶ D.S} (h : a = b) :
     D.IsFlatInDimensionsGEAfterBaseChange (Over.mk a) ↔
       D.IsFlatInDimensionsGEAfterBaseChange (Over.mk b) := by
   subst h
   rfl
 
 /-- Restriction along a composite is iterated restriction. -/
-theorem isCutOutByMonoFP_comp_iff {U V : Scheme.{u}} (q : U ⟶ D.S) (r : V ⟶ U) :
+theorem isCutOutByMonoFP_comp_iff {U V : AlgebraicGeometry.Scheme.{u}} (q : U ⟶ D.S) (r : V ⟶ U) :
     IsCutOutByMonoFP (fun T : Over V ↦ D.IsFlatInDimensionsGEAfterBaseChange
       ((Over.map (r ≫ q)).obj T)) ↔
     IsCutOutByMonoFP (fun T : Over V ↦ D.IsFlatInDimensionsGEAfterBaseChange
@@ -206,7 +208,7 @@ theorem isCutOutByMonoFP_comp_iff {U V : Scheme.{u}} (q : U ⟶ D.S) (r : V ⟶ 
   isCutOutByMonoFP_congr fun _ ↦ D.isFlat_mk_congr (Category.assoc _ _ _).symm
 
 /-- Restriction to schemes over `U` is the functor of the base-changed situation. -/
-theorem isCutOutByMonoFP_iff_baseChange {U : Scheme.{u}} (q : U ⟶ D.S) :
+theorem isCutOutByMonoFP_iff_baseChange {U : AlgebraicGeometry.Scheme.{u}} (q : U ⟶ D.S) :
     IsCutOutByMonoFP (fun T : Over U ↦ D.IsFlatInDimensionsGEAfterBaseChange
       ((Over.map q).obj T)) ↔ (D.baseChange q).Rep :=
   isCutOutByMonoFP_congr fun T ↦ (D.baseChange_isFlat_iff q T).symm
@@ -227,42 +229,42 @@ theorem isFlat_iff_of_moduleIso (G : D.X.Modules) [hq : G.IsQuasicoherent] [ht :
       ({ D with F := G, isQuasicoherent := hq, isFiniteType := ht } :
         FlatDimensionSituation.{u}).IsFlatInDimensionsGEAfterBaseChange T :=
   isFlatOverInDimensionsGE_iff_of_moduleIso _
-    ((Scheme.Modules.pullback (pullback.fst D.f T.hom)).mapIso e) D.n
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst D.f T.hom)).mapIso e) D.n
 
 /-- The base change of a morphism of finite presentation is of finite presentation. -/
-instance [LocallyOfFinitePresentation D.f] {U : Scheme.{u}} (q : U ⟶ D.S) :
-    LocallyOfFinitePresentation (D.baseChange q).f :=
-  inferInstanceAs (LocallyOfFinitePresentation (pullback.snd D.f q))
+instance [AlgebraicGeometry.LocallyOfFinitePresentation D.f] {U : AlgebraicGeometry.Scheme.{u}} (q : U ⟶ D.S) :
+    AlgebraicGeometry.LocallyOfFinitePresentation (D.baseChange q).f :=
+  inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd D.f q))
 
 /-- The base change of a quasi-compact morphism is quasi-compact. -/
-instance [QuasiCompact D.f] {U : Scheme.{u}} (q : U ⟶ D.S) :
-    QuasiCompact (D.baseChange q).f :=
-  inferInstanceAs (QuasiCompact (pullback.snd D.f q))
+instance [AlgebraicGeometry.QuasiCompact D.f] {U : AlgebraicGeometry.Scheme.{u}} (q : U ⟶ D.S) :
+    AlgebraicGeometry.QuasiCompact (D.baseChange q).f :=
+  inferInstanceAs (AlgebraicGeometry.QuasiCompact (pullback.snd D.f q))
 
 /-- The base change of a quasi-separated morphism is quasi-separated. -/
-instance [QuasiSeparated D.f] {U : Scheme.{u}} (q : U ⟶ D.S) :
-    QuasiSeparated (D.baseChange q).f :=
-  inferInstanceAs (QuasiSeparated (pullback.snd D.f q))
+instance [AlgebraicGeometry.QuasiSeparated D.f] {U : AlgebraicGeometry.Scheme.{u}} (q : U ⟶ D.S) :
+    AlgebraicGeometry.QuasiSeparated (D.baseChange q).f :=
+  inferInstanceAs (AlgebraicGeometry.QuasiSeparated (pullback.snd D.f q))
 
 /-- The pullback of a module of finite presentation is of finite presentation. -/
-instance [D.F.IsFinitePresentation] {U : Scheme.{u}} (q : U ⟶ D.S) :
+instance [D.F.IsFinitePresentation] {U : AlgebraicGeometry.Scheme.{u}} (q : U ⟶ D.S) :
     (D.baseChange q).F.IsFinitePresentation :=
   isFinitePresentation_pullback_obj _ _
 
 /-- **Stacks 05J7.** Purity relative to the base passes to the base change along a morphism
 locally quasi-finite and locally of finite type. -/
-theorem isPureRelative_baseChange [QuasiCompact D.f] (hpure : IsPureRelative D.f D.F)
-    {U : Scheme.{u}} (q : U ⟶ D.S) [LocallyOfFiniteType q] [LocallyQuasiFinite q] :
+theorem isPureRelative_baseChange [AlgebraicGeometry.QuasiCompact D.f] (hpure : IsPureRelative D.f D.F)
+    {U : AlgebraicGeometry.Scheme.{u}} (q : U ⟶ D.S) [AlgebraicGeometry.LocallyOfFiniteType q] [AlgebraicGeometry.LocallyQuasiFinite q] :
     IsPureRelative (D.baseChange q).f (D.baseChange q).F := fun t ↦
   isPureAlong_of_quasiFiniteAt_of_isPureAlong
     (P := { S := D.S, X := D.X, f := D.f, F := D.F, s := q t })
-    (Q := { S := U, X := pullback D.f q, f := pullback.snd D.f q
-            F := (Scheme.Modules.pullback (pullback.fst D.f q)).obj D.F, s := t })
+    (Q := { S := U, X := Limits.pullback D.f q, f := pullback.snd D.f q
+            F := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst D.f q)).obj D.F, s := t })
     q rfl (pullback.fst D.f q) (IsPullback.of_hasPullback D.f q) (Iso.refl _)
     ((forall_quasiFiniteAt_iff q).2 ⟨inferInstance, inferInstance⟩ t) (hpure (q t))
 
 /-- Changing the dimension bound commutes with base change. -/
-theorem baseChange_withN {U : Scheme.{u}} (q : U ⟶ D.S) (m : ℕ) :
+theorem baseChange_withN {U : AlgebraicGeometry.Scheme.{u}} (q : U ⟶ D.S) (m : ℕ) :
     (D.withN m).baseChange q = (D.baseChange q).withN m := rfl
 
 /-! ### The descending induction -/
@@ -270,15 +272,15 @@ theorem baseChange_withN {U : Scheme.{u}} (q : U ⟶ D.S) (m : ℕ) :
 /-- The case of Stacks 05UG in which `F` is already flat in dimensions `≥ n + 1`, for every
 situation, as a proposition. -/
 abbrev KeyCase : Prop :=
-  ∀ (E : FlatDimensionSituation.{u}) [LocallyOfFinitePresentation E.f] [QuasiCompact E.f]
-    [QuasiSeparated E.f] [E.F.IsFinitePresentation], IsPureRelative E.f E.F →
+  ∀ (E : FlatDimensionSituation.{u}) [AlgebraicGeometry.LocallyOfFinitePresentation E.f] [AlgebraicGeometry.QuasiCompact E.f]
+    [AlgebraicGeometry.QuasiSeparated E.f] [E.F.IsFinitePresentation], IsPureRelative E.f E.F →
     IsFlatOverInDimensionsGE E.f E.F (E.n + 1) → E.Rep
 
 /-- **The induction step.** If `F_{m+1}` is cut out by `Z ⟶ S`, then `F_m` is cut out by a
 monomorphism of finite presentation over `Z`, by the key case applied to `X ×_S Z`, and hence
 over `S`. -/
-theorem rep_withN_of_rep_withN_succ (hkey : KeyCase.{u}) [LocallyOfFinitePresentation D.f]
-    [QuasiCompact D.f] [QuasiSeparated D.f] [D.F.IsFinitePresentation]
+theorem rep_withN_of_rep_withN_succ (hkey : KeyCase.{u}) [AlgebraicGeometry.LocallyOfFinitePresentation D.f]
+    [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.QuasiSeparated D.f] [D.F.IsFinitePresentation]
     (hpure : IsPureRelative D.f D.F) (m : ℕ) (h : (D.withN (m + 1)).Rep) :
     (D.withN m).Rep := by
   obtain ⟨Z, hZm, hZfp, hZ⟩ := h
@@ -288,7 +290,7 @@ theorem rep_withN_of_rep_withN_succ (hkey : KeyCase.{u}) [LocallyOfFinitePresent
     (fun g h ↦ (D.withN m).isFlatInDimensionsGEAfterBaseChange_of_hom g h)
     (fun T ↦ D.isFlat_withN_mono (Nat.le_succ m) T) hZm ⟨h1, h2, h3⟩ hZ ?_
   rw [(D.withN m).isCutOutByMonoFP_iff_baseChange Z.hom]
-  have : LocallyQuasiFinite Z.hom := (isSeparated_and_locallyQuasiFinite_of_mono Z.hom).2
+  have : AlgebraicGeometry.LocallyQuasiFinite Z.hom := (isSeparated_and_locallyQuasiFinite_of_mono Z.hom).2
   refine hkey _ ((D.withN m).isPureRelative_baseChange hpure Z.hom) ?_
   have hQZ : (D.withN (m + 1)).IsFlatInDimensionsGEAfterBaseChange Z := (hZ Z).mpr ⟨𝟙 Z⟩
   have h' : ((D.withN (m + 1)).baseChange Z.hom).IsFlatInDimensionsGEAfterBaseChange
@@ -301,7 +303,7 @@ theorem rep_withN_of_rep_withN_succ (hkey : KeyCase.{u}) [LocallyOfFinitePresent
 /-- **Over a quasi-compact base**, the key case implies the theorem: the fibre dimensions are
 bounded, so `F_n` is everything for `n` large, and the induction step descends from there. -/
 theorem rep_of_compactSpace (hkey : KeyCase.{u}) [CompactSpace D.S]
-    [LocallyOfFinitePresentation D.f] [QuasiCompact D.f] [QuasiSeparated D.f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation D.f] [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.QuasiSeparated D.f]
     [D.F.IsFinitePresentation] (hpure : IsPureRelative D.f D.F) : D.Rep := by
   obtain ⟨N, hN⟩ := exists_topologicalKrullDim_fiber_le D.f
   have hbig (m : ℕ) (hm : N + 1 ≤ m) : (D.withN m).Rep :=
@@ -320,8 +322,8 @@ theorem rep_of_compactSpace (hkey : KeyCase.{u}) [CompactSpace D.S]
 /-- **The key case implies the theorem.** Representability by a monomorphism of finite
 presentation is Zariski local on the base, and over an affine open the previous result
 applies. -/
-theorem rep_of_keyCase (hkey : KeyCase.{u}) [LocallyOfFinitePresentation D.f]
-    [QuasiCompact D.f] [QuasiSeparated D.f] [D.F.IsFinitePresentation]
+theorem rep_of_keyCase (hkey : KeyCase.{u}) [AlgebraicGeometry.LocallyOfFinitePresentation D.f]
+    [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.QuasiSeparated D.f] [D.F.IsFinitePresentation]
     (hpure : IsPureRelative D.f D.F) : D.Rep := by
   refine IsCutOutByMonoFP.of_etale_local _ _ D.isSheaf_propertyFunctor fun s ↦ ?_
   obtain ⟨a, t, ht⟩ := D.S.affineCover.exists_eq s
@@ -338,11 +340,11 @@ theorem rep_of_keyCase (hkey : KeyCase.{u}) [LocallyOfFinitePresentation D.f]
 charts covering the fibre over `s`, and assume that the functor of each chart is cut out by a
 monomorphism of finite presentation over some open neighbourhood of `s`. Then the same holds for
 `F_n`, by purity and the second assertion of Stacks 05UD. -/
-theorem exists_open_of_charts (E : FlatDimensionSituation.{u}) [IsAffine E.S]
-    [LocallyOfFinitePresentation E.f] [QuasiCompact E.f] [QuasiSeparated E.f]
+theorem exists_open_of_charts (E : FlatDimensionSituation.{u}) [AlgebraicGeometry.IsAffine E.S]
+    [AlgebraicGeometry.LocallyOfFinitePresentation E.f] [AlgebraicGeometry.QuasiCompact E.f] [AlgebraicGeometry.QuasiSeparated E.f]
     [E.F.IsFinitePresentation]
-    (hpure : IsPureRelative E.f E.F) (s : E.S) {m : ℕ} {Y : Fin m → Scheme.{u}}
-    (h : ∀ i, Y i ⟶ E.X) [∀ i, Etale (h i)] (hcov : E.f ⁻¹' {s} ⊆ ⋃ i, Set.range (h i))
+    (hpure : IsPureRelative E.f E.F) (s : E.S) {m : ℕ} {Y : Fin m → AlgebraicGeometry.Scheme.{u}}
+    (h : ∀ i, Y i ⟶ E.X) [∀ i, AlgebraicGeometry.Etale (h i)] (hcov : E.f ⁻¹' {s} ⊆ ⋃ i, Set.range (h i))
     (hloc : ∀ i, ∃ W : E.S.Opens, s ∈ W ∧ IsCutOutByMonoFP (fun T : Over W.toScheme ↦
       (E.etaleChart (h i)).IsFlatInDimensionsGEAfterBaseChange ((Over.map W.ι).obj T))) :
     ∃ V : E.S.Opens, s ∈ V ∧ IsCutOutByMonoFP (fun T : Over V.toScheme ↦
@@ -365,7 +367,7 @@ theorem exists_open_of_charts (E : FlatDimensionSituation.{u}) [IsAffine E.S]
     refine ((hW i).baseChange (E.S.homOfLE (hVW i))).of_iff fun T ↦ ?_
     refine (E.etaleChart (h i)).isFlat_mk_congr ?_
     change (T.hom ≫ E.S.homOfLE (hVW i)) ≫ (W i).ι = T.hom ≫ V.ι
-    rw [Category.assoc, Scheme.homOfLE_ι]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
   refine (IsCutOutByMonoFP.finite_inf hchart).of_iff fun T ↦
     ⟨fun hT ↦ E.isFlat_of_forall_etaleChart h _ ?_ hT,
       fun hT i ↦ E.isFlat_etaleChart_of_isFlat (h i) _ hT⟩
@@ -392,9 +394,9 @@ theorem keyCase : KeyCase.{u} := by
   have hloc (i : Fin m) : ∃ W : E.S.Opens, U.point ∈ W ∧
       IsCutOutByMonoFP (fun T : Over W.toScheme ↦
         (E.etaleChart (h i)).IsFlatInDimensionsGEAfterBaseChange ((Over.map W.ι).obj T)) := by
-    let G := (Scheme.Modules.pullback (h i ≫ pullback.fst D.f U.toBase)).obj D.F
+    let G := (AlgebraicGeometry.Scheme.Modules.pullback (h i ≫ pullback.fst D.f U.toBase)).obj D.F
     let eC : (E.etaleChart (h i)).F ≅ G :=
-      (Scheme.Modules.pullbackComp (h i) (pullback.fst D.f U.toBase)).app D.F
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (h i) (pullback.fst D.f U.toBase)).app D.F
     let C : FlatDimensionSituation.{u} :=
       { E.etaleChart (h i) with F := G, isQuasicoherent := hq i, isFiniteType := ht i }
     have hiff (T : Over E.S) : (E.etaleChart (h i)).IsFlatInDimensionsGEAfterBaseChange T ↔
@@ -407,7 +409,7 @@ theorem keyCase : KeyCase.{u} := by
       exact C.isFlat_of_isFlatOverInDimensionsGE
         (isFlatOverInDimensionsGE_of_isZero C.f C.F hz C.n) _
     | nonempty data =>
-      have : IsAffine (Y i) := isAffine_source_of_devissageChain data.chain
+      have : AlgebraicGeometry.IsAffine (Y i) := isAffine_source_of_devissageChain data.chain
       have hfpC : FinitePresentation C.f :=
         FinitePresentation.mk inferInstance inferInstance inferInstance
       have hflatC : IsFlatOverInDimensionsGE C.f C.F (C.n + 1) :=
@@ -429,8 +431,8 @@ to `S`. Then `F_n` is representable by a monomorphism `Z_n ⟶ S` of finite pres
 `f` of finite presentation is spelled out as locally of finite presentation, quasi-compact and
 quasi-separated. -/
 @[stacks 05UG]
-theorem exists_mono_finitePresentation_representableBy_of_isPure [LocallyOfFinitePresentation D.f]
-    [QuasiCompact D.f] [QuasiSeparated D.f] [D.F.IsFinitePresentation]
+theorem exists_mono_finitePresentation_representableBy_of_isPure [AlgebraicGeometry.LocallyOfFinitePresentation D.f]
+    [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.QuasiSeparated D.f] [D.F.IsFinitePresentation]
     (hpure : IsPureRelative D.f D.F) :
     ∃ Z : Over D.S, Mono Z.hom ∧ FinitePresentation Z.hom ∧
       Nonempty (D.flatDimensionFunctor.RepresentableBy Z) :=
@@ -441,3 +443,4 @@ end FlatDimensionSituation
 end AlgebraicGeometry
 
 end
+end Stacks

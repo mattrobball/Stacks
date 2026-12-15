@@ -51,6 +51,7 @@ The induction of Stacks 08GP is run directly on the groups `Ext^n(E|_Y, K|_Y)`:
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -60,17 +61,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AddCommGrpCat (HasCountableCohomology)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AddCommGrpCat (HasCountableCohomology)
 open Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   [HasDerivedCategory.{w} AddCommGrpCat.{u}]
 
 section Clauses
@@ -121,7 +123,7 @@ def etaleRestrictDerivedCompIso {Z Y X : AlgebraicSpaces B S hS} (j : Z ⟶ Y) (
     (etaleModulePullback.{u, u} B S hS j hj).mapDerivedCategory.obj
         ((etaleModulePullback.{u, u} B S hS g hg).mapDerivedCategory.obj A) ≅
       (etaleModulePullback.{u, u} B S hS (j ≫ g) hjg).mapDerivedCategory.obj A :=
-  ((Functor.mapDerivedCategoryComp _ _).app A).symm ≪≫
+  ((CategoryTheory.Functor.mapDerivedCategoryComp _ _).app A).symm ≪≫
     (Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
       (etaleModulePullbackCompIso B S hS j g hj hg hjg)).app A
 
@@ -137,7 +139,7 @@ def moduleCatHomFromRingEquiv {R : Type*} [Ring R] (N : ModuleCat R) :
 /-- **The sections of a module on an affine represented algebraic space are its sections over
 the final chart**: `Γ(M) ≃ Hom_R(R, Γ(M)) ≃ Hom(𝒪, M) ≃ M(h_T)`. -/
 def representedAffineSectionsEquiv (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (M : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)) :
     (representedAffineSections B S hS T).obj M ≃ M.val.obj (op (idEtaleChart B S hS T)) :=
   (moduleCatHomFromRingEquiv _).symm.trans
@@ -150,7 +152,7 @@ omit [HasDerivedCategory.{w} AddCommGrpCat.{u}] in
 /-- **The sections of a module on an affine represented algebraic space** are countable when its
 sections over the final chart are. -/
 theorem countable_representedAffineSections_obj (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (M : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
     (h : Countable (M.val.obj (op (idEtaleChart B S hS T)))) :
     Countable ((representedAffineSections B S hS T).obj M) :=
@@ -162,7 +164,7 @@ omit [HasDerivedCategory.{w} AddCommGrpCat.{u}] in
 cohomology sheaves over the affine étale charts of `X`, the groups `Ext^n(E|_T, K|_T)` are
 countable. -/
 theorem countable_hom_shift_etaleRestrict_yoneda (X Y : AlgebraicSpaces B S hS)
-    (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (hY : Y = schemeSpace T) (g : Y ⟶ X)
     (hg : IsEtale B S hS g.hom) (E K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hE : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E) (hKq : QcohDerived B S hS X K)
@@ -190,9 +192,9 @@ theorem countable_hom_shift_etaleRestrict_yoneda (X Y : AlgebraicSpaces B S hS)
     let M := (DerivedCategory.homologyFunctor _ j).obj (K'⟦n⟧)
     have hM : Countable (M.val.obj (op (idEtaleChart B S hS T))) := by
       let e₁ := ((DerivedCategory.homologyFunctor _ 0).shiftIso n j (n + j) rfl).app K' ≪≫
-        ((etaleModulePullback.{u, u} B S hS g hg).mapDerivedCategoryHomologyIso (n + j)).app K
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS g hg) (n + j))).app K
       have := hK ((smallEtalePostcomp B S hS g hg).obj (idEtaleChart B S hS T))
-        (show IsAffine ((BigFppfOver.toScheme B S hS).obj T) from inferInstance) (n + j)
+        (show AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) from inferInstance) (n + j)
       exact @Function.Injective.countable _ _ this _
         ((PresheafOfModules.evaluation _ (op (idEtaleChart B S hS T))).mapIso
           ((SheafOfModules.forget _).mapIso e₁)).toLinearEquiv.injective
@@ -239,7 +241,7 @@ theorem countable_hom_shift_etaleRestrict_of_isAffineSpace (X Y : AlgebraicSpace
   let G := (etaleModulePullback.{u, u} B S hS e.inv he₂).mapDerivedCategory
   let F := (etaleModulePullback.{u, u} B S hS e.hom he₁).mapDerivedCategory
   let hGF : G ⋙ F ≅ 𝟭 _ :=
-    (Functor.mapDerivedCategoryComp _ _).symm ≪≫
+    (CategoryTheory.Functor.mapDerivedCategoryComp _ _).symm ≪≫
       Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
         (etaleModulePullbackCompIso B S hS e.hom e.inv he₁ he₂ he ≪≫
           etaleModulePullbackCongr B S hS he hid e.hom_inv_id ≪≫
@@ -308,7 +310,7 @@ theorem countable_ext_of_qcqs_etale_of_countable_sections (X : AlgebraicSpaces B
     (U : SpacesEtale B S hS X)
     (hUqc : IsQuasiCompactSpace B S hS U.obj.left.obj)
     (hUqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal U.obj.left.obj) (i : ℤ) :
-    Countable (DerivedCategory.Ext
+    Countable (CategoryTheory.DerivedCategory.Ext
       ((etaleModulePullback.{u, u} B S hS (Y := X) U.obj.hom U.property).mapDerivedCategory.obj E)
       ((etaleModulePullback.{u, u} B S hS (Y := X) U.obj.hom U.property).mapDerivedCategory.obj
         K.obj) i) := by
@@ -360,3 +362,4 @@ end Unconditional
 end AlgebraicGeometry.Space
 
 end
+end Stacks

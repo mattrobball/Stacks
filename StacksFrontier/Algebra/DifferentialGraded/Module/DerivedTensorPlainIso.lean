@@ -47,9 +47,10 @@ functor with the passage to homotopy classes, `Tag 09LM`
   usually verified through.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -93,3 +94,4 @@ def derivedTensorObjIsoOfTensorIso (N : Bimodule A B) (N' : Bimodule A' B)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

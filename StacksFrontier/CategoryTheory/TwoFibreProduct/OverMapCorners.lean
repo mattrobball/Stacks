@@ -39,23 +39,25 @@ of two descriptions of the same 2-fibre product arrives.
   the three functors are the forward 1-morphisms of equivalences over `𝒞`.**
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.TwoFibreProductOver
+open scoped _root_.CategoryTheory
 
 open StacksRepresentableCFG
 
 universe vC v₁ v₂ v₃ v₄ v₅ v₆ uC u₁ u₂ u₃ u₄ u₅ u₆
 
-variable {𝒞 : Type uC} [Category.{vC} 𝒞]
-  {𝒳 : Type u₁} [Category.{v₁} 𝒳] {𝒴 : Type u₂} [Category.{v₂} 𝒴]
-  {𝒮 : Type u₃} [Category.{v₃} 𝒮] {𝒳' : Type u₄} [Category.{v₄} 𝒳']
-  {𝒴' : Type u₅} [Category.{v₅} 𝒴'] {𝒮' : Type u₆} [Category.{v₆} 𝒮']
+variable {𝒞 : Type uC} [CategoryTheory.Category.{vC} 𝒞]
+  {𝒳 : Type u₁} [CategoryTheory.Category.{v₁} 𝒳] {𝒴 : Type u₂} [CategoryTheory.Category.{v₂} 𝒴]
+  {𝒮 : Type u₃} [CategoryTheory.Category.{v₃} 𝒮] {𝒳' : Type u₄} [CategoryTheory.Category.{v₄} 𝒳']
+  {𝒴' : Type u₅} [CategoryTheory.Category.{v₅} 𝒴'] {𝒮' : Type u₆} [CategoryTheory.Category.{v₆} 𝒮']
   {p𝒳 : 𝒳 ⥤ 𝒞} {p𝒴 : 𝒴 ⥤ 𝒞} {p𝒮 : 𝒮 ⥤ 𝒞} {p𝒳' : 𝒳' ⥤ 𝒞} {p𝒴' : 𝒴' ⥤ 𝒞}
   {p𝒮' : 𝒮' ⥤ 𝒞} {F : 𝒳 ⥤ 𝒮} {G : 𝒴 ⥤ 𝒮} {F' : 𝒳' ⥤ 𝒮'} {G' : 𝒴' ⥤ 𝒮'}
 
 /-- A morphism whose image under a functor over `𝒞` lies over `f` itself lies over `f`. -/
-private theorem isHomLift_of_isHomLift_map {𝒵 𝒵' : Type*} [Category 𝒵] [Category 𝒵']
+private theorem isHomLift_of_isHomLift_map {𝒵 𝒵' : Type*} [CategoryTheory.Category 𝒵] [CategoryTheory.Category 𝒵']
     {q : 𝒵 ⥤ 𝒞} {q' : 𝒵' ⥤ 𝒞} {k : 𝒵 ⥤ 𝒵'} (hk : k ⋙ q' = q) {R T : 𝒞} (f : R ⟶ T)
     {u v : 𝒵} (φ : u ⟶ v) (h : q'.IsHomLift f (k.map φ)) : q.IsHomLift f φ := by
   subst hk
@@ -63,11 +65,11 @@ private theorem isHomLift_of_isHomLift_map {𝒵 𝒵' : Type*} [Category 𝒵] 
   exact .map φ
 
 /-- The inverse of an isomorphism lying over an identity lies over that identity. -/
-private theorem isHomLift_id_inv_of_eq {𝒵 : Type*} [Category 𝒵] {q : 𝒵 ⥤ 𝒞} {X Y : 𝒵} {U : 𝒞}
+private theorem isHomLift_id_inv_of_eq {𝒵 : Type*} [CategoryTheory.Category 𝒵] {q : 𝒵 ⥤ 𝒞} {X Y : 𝒵} {U : 𝒞}
     (e : X ≅ Y) (hU : q.obj X = U) (h : q.IsHomLift (𝟙 (q.obj X)) e.hom) :
     q.IsHomLift (𝟙 U) e.inv := by
   subst hU
-  simpa using IsHomLift.lift_id_inv_isIso q (q.obj X) e.hom
+  simpa using CategoryTheory.IsHomLift.lift_id_inv_isIso q (q.obj X) e.hom
 
 section MapCorners
 
@@ -83,9 +85,9 @@ theorem mapCorners_vertical (P : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G) :
     p𝒮'.IsHomLift (𝟙 P.base) (α.inv.app P.x ≫ c.map P.iso.hom ≫ β.hom.app P.y) := by
   have hP := P.vertical
   have hF : p𝒮'.obj (c.obj (F.obj P.x)) = P.base :=
-    (Functor.congr_obj hc _).trans (IsHomLift.domain_eq p𝒮 (𝟙 P.base) P.iso.hom)
+    (CategoryTheory.Functor.congr_obj hc _).trans (CategoryTheory.IsHomLift.domain_eq p𝒮 (𝟙 P.base) P.iso.hom)
   have hG : p𝒮'.obj (c.obj (G.obj P.y)) = P.base :=
-    (Functor.congr_obj hc _).trans (IsHomLift.codomain_eq p𝒮 (𝟙 P.base) P.iso.hom)
+    (CategoryTheory.Functor.congr_obj hc _).trans (CategoryTheory.IsHomLift.codomain_eq p𝒮 (𝟙 P.base) P.iso.hom)
   have h₁ : p𝒮'.IsHomLift (𝟙 P.base) (α.inv.app P.x) :=
     isHomLift_id_inv_of_eq (α.app P.x) hF (hα P.x)
   have h₂ : p𝒮'.IsHomLift (𝟙 P.base) (c.map P.iso.hom) :=
@@ -102,8 +104,8 @@ def mapCornersObj (P : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G) :
   base := P.base
   x := a.obj P.x
   y := b.obj P.y
-  hx := (Functor.congr_obj ha P.x).trans P.hx
-  hy := (Functor.congr_obj hb P.y).trans P.hy
+  hx := (CategoryTheory.Functor.congr_obj ha P.x).trans P.hx
+  hy := (CategoryTheory.Functor.congr_obj hb P.y).trans P.hy
   iso := (α.app P.x).symm ≪≫ c.mapIso P.iso ≪≫ β.app P.y
   vertical := mapCorners_vertical hc α β hα hβ P
 
@@ -129,7 +131,7 @@ def mapCornersMap {P Q : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G} (f : P ⟶ Q
     have h₃ : c.map (F.map f.a) ≫ c.map Q.iso.hom = c.map P.iso.hom ≫ c.map (G.map f.b) := by
       rw [← c.map_comp, ← c.map_comp, f.w]
     rw [reassoc_of% h₁, reassoc_of% h₃, h₂]
-    simp only [Category.assoc]
+    simp only [CategoryTheory.Category.assoc]
 
 /-- **The functor `𝒳 ×_𝒮 𝒴 ⥤ 𝒳' ×_𝒮' 𝒴'` induced by changing the three corners of the
 cospan.** An object `(U, x, y, φ)` goes to `(U, a x, b y, β ∘ c φ ∘ α⁻¹)` and a morphism
@@ -210,17 +212,17 @@ theorem essSurj_mapCorners [c.Full] [c.Faithful] (hF' : F' ⋙ p𝒮' = p𝒳')
     rw [Q.hx] at hi
     rw [Q.hy] at hj
     have hxU : p𝒳.obj x = Q.base :=
-      (Functor.congr_obj ha x).symm.trans (IsHomLift.domain_eq p𝒳' (𝟙 Q.base) i.hom)
+      (CategoryTheory.Functor.congr_obj ha x).symm.trans (CategoryTheory.IsHomLift.domain_eq p𝒳' (𝟙 Q.base) i.hom)
     have hyU : p𝒴.obj y = Q.base :=
-      (Functor.congr_obj hb y).symm.trans (IsHomLift.domain_eq p𝒴' (𝟙 Q.base) j.hom)
+      (CategoryTheory.Functor.congr_obj hb y).symm.trans (CategoryTheory.IsHomLift.domain_eq p𝒴' (𝟙 Q.base) j.hom)
     have hαx := hα x
     have hβy := hβ y
     have hRx : p𝒮'.obj (c.obj (F.obj x)) = Q.base :=
-      (IsHomLift.codomain_eq p𝒮' (𝟙 (p𝒮'.obj (c.obj (F.obj x)))) (α.hom.app x)).symm.trans
-        ((Functor.congr_obj hF' (a.obj x)).trans ((Functor.congr_obj ha x).trans hxU))
+      (CategoryTheory.IsHomLift.codomain_eq p𝒮' (𝟙 (p𝒮'.obj (c.obj (F.obj x)))) (α.hom.app x)).symm.trans
+        ((CategoryTheory.Functor.congr_obj hF' (a.obj x)).trans ((CategoryTheory.Functor.congr_obj ha x).trans hxU))
     have hRy : p𝒮'.obj (c.obj (G.obj y)) = Q.base :=
-      (IsHomLift.codomain_eq p𝒮' (𝟙 (p𝒮'.obj (c.obj (G.obj y)))) (β.hom.app y)).symm.trans
-        ((Functor.congr_obj hG' (b.obj y)).trans ((Functor.congr_obj hb y).trans hyU))
+      (CategoryTheory.IsHomLift.codomain_eq p𝒮' (𝟙 (p𝒮'.obj (c.obj (G.obj y)))) (β.hom.app y)).symm.trans
+        ((CategoryTheory.Functor.congr_obj hG' (b.obj y)).trans ((CategoryTheory.Functor.congr_obj hb y).trans hyU))
     let ψ' : c.obj (F.obj x) ≅ c.obj (G.obj y) :=
       α.app x ≪≫ F'.mapIso i ≪≫ Q.iso ≪≫ G'.mapIso j.symm ≪≫ (β.app y).symm
     have hψ' : p𝒮'.IsHomLift (𝟙 Q.base) ψ'.hom := by
@@ -278,3 +280,4 @@ theorem isEquivalence_mapCorners (ea : EquivalenceOver p𝒳 p𝒳') (eb : Equiv
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

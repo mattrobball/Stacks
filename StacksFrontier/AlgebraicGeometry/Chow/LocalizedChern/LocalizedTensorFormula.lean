@@ -67,12 +67,12 @@ condition (3) of Situation 0GUJ holds there, as Stacks 0FE8 requires.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Finset
@@ -243,7 +243,7 @@ theorem modificationPowerSum_derivedPullback_graphObject (h : S.IsZeroOnCompleme
         (S.isZero_derivedPullback_pullbackSnd_graphZeroSubschemeι b g) =
       S.localizedPowerSum h p :=
   S.modificationPowerSum_eq_localizedPowerSum b hA _
-    (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ _
+    (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ _
       (isPerfect_graphObject S.base S.a S.E S.perfect)) hfin
     (nonempty_derivedPullback_affineChart_derivedPullback_iso S.a g hb
       S.nonempty_derivedPullback_affineChart_graphObject) p _ _ h
@@ -284,8 +284,8 @@ represented by a locally bounded complex of finite locally free modules, with `E
 in `A^p(Z₁ ∩ Z₂ ⟶ X)`. -/
 theorem localizedPowerSum_derivedTensor_of_isLocallyBoundedFiniteLocallyFree (p : ℕ) :
     ((LocalizedChernData.ofIsZero C f z E hE h 0).toSituation hc).localizedPowerSum h p =
-      ∑ q ∈ (antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
-        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := mem_antidiagonal.1 q.property; omega)
+      ∑ q ∈ (HasAntidiagonal.antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
+        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := HasAntidiagonal.mem_antidiagonal.1 q.property; omega)
           (supportedIntersectionMul C f z₁ z₂ sq z hz
             (((LocalizedChernData.ofIsZero C f z₁ E₁ hE₁ h₁ 0).toSituation hc₁).localizedPowerSum
               h₁ q.val.1)
@@ -329,9 +329,9 @@ theorem localizedPowerSum_derivedTensor_of_isLocallyBoundedFiniteLocallyFree (p 
   have hm₂ := S₂.mem_range_pullbackSnd_graphZeroSubschemeι b (pullback.snd b₁ b₂) hb₂ h₂
   have hz₁ := S₁.isZero_derivedPullback_pullbackSnd_graphZeroSubschemeι b (pullback.fst b₁ b₂)
   have hz₂ := S₂.isZero_derivedPullback_pullbackSnd_graphZeroSubschemeι b (pullback.snd b₁ b₂)
-  have hQp₁ := RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
+  have hQp₁ := AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
     (pullback.fst b₁ b₂).toLRSHom.toShHom _ (isPerfect_graphObject C f E₁ hE₁)
-  have hQp₂ := RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
+  have hQp₂ := AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
     (pullback.snd b₁ b₂).toLRSHom.toShHom _ (isPerfect_graphObject C f E₂ hE₂)
   have hF₂ := nonempty_derivedPullback_affineChart_derivedPullback_iso f (pullback.snd b₁ b₂) hb₂
     S₂.nonempty_derivedPullback_affineChart_graphObject
@@ -351,7 +351,7 @@ theorem localizedPowerSum_derivedTensor_of_isLocallyBoundedFiniteLocallyFree (p 
   have h' : S'.IsZeroOnComplement :=
     LocalizedSituation.IsZeroOnComplement.withLargerClosed (S := S) h
   have hfin : LocalizedChernFiniteness C (modificationProjection f b ≫ f)
-      (((derivedTensorProductFunctor (pullback b₁ b₂).sheaf).obj
+      (((derivedTensorProductFunctor (Limits.pullback b₁ b₂).sheaf).obj
         ((derivedPullback (pullback.fst b₁ b₂).toLRSHom.toShHom).obj (graphObject f E₁ hE₁))).obj
         ((derivedPullback (pullback.snd b₁ b₂).toLRSHom.toShHom).obj (graphObject f E₂ hE₂))) :=
     Or.inr (Or.inr (Or.inl (exists_isLocallyBoundedFiniteLocallyFree_derivedTensor hp₁ hp₂)))
@@ -363,7 +363,7 @@ theorem localizedPowerSum_derivedTensor_of_isLocallyBoundedFiniteLocallyFree (p 
     inferInstanceAs (IsClosedImmersion (reducedUnionIdeal t₁ t₂).subschemeι)
   have key := S'.modificationPowerSum_eq_localizedPowerSum b hA
     (reducedUnionIdeal t₁ t₂).subschemeι
-    (RingedSpace.isPerfect_canonicalDerivedTensorProduct (pullback b₁ b₂).toRingedSpace
+    (AlgebraicGeometry.RingedSpace.isPerfect_canonicalDerivedTensorProduct (Limits.pullback b₁ b₂).toRingedSpace
       ((derivedPullback (pullback.fst b₁ b₂).toLRSHom.toShHom).obj (graphObject f E₁ hE₁))
       ((derivedPullback (pullback.snd b₁ b₂).toLRSHom.toShHom).obj (graphObject f E₂ hE₂))
       hQp₁ hQp₂) hfin hF p
@@ -427,8 +427,8 @@ presentations of `F₁` and `F₂` the three objects are complexes, and the form
 theorem LocalizedChernData.localizedPowerSum_derivedTensorOfIsZero (p : ℕ) :
     (LocalizedChernData.derivedTensorOfIsZero C a i₁ i₂ hF₁ hF₂ h₁ h₂ 0).localizedPowerSum hE
         (isZero_derivedTensor_compl_pullback i₁ i₂ hF₁ hF₂ h₁ h₂) p =
-      ∑ q ∈ (antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
-        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := mem_antidiagonal.1 q.property; omega)
+      ∑ q ∈ (HasAntidiagonal.antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
+        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := HasAntidiagonal.mem_antidiagonal.1 q.property; omega)
           (supportedIntersectionMul C a i₁ i₂ (IsPullback.of_hasPullback i₁ i₂) _ rfl
             ((LocalizedChernData.ofIsZero C a i₁ F₁ hF₁ h₁ 0).localizedPowerSum hE₁ h₁ q.val.1)
             ((LocalizedChernData.ofIsZero C a i₂ F₂ hF₂ h₂ 0).localizedPowerSum hE₂ h₂

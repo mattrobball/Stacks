@@ -309,7 +309,7 @@ theorem associatedPoints_fiber_subset_iff_forall_relativeAssassin {X Y : Scheme.
       hsub ((mem_associatedPoints_fiber_iff_mem_relativeAssassin f F y z).mpr (hz ▸ hx))
   · intro h z hz
     exact h _ ((mem_associatedPoints_fiber_iff_mem_relativeAssassin f F y z).mp hz)
-      (f.apply_fiberι y z)
+      ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f y z))
 
 /-- **The affine chart of Stacks 05KP.** Work over an affine open `V` of the target containing a
 point `η` whose prime is the zero ideal of the domain `Γ(Y, V)`, and over an affine open `W` of
@@ -343,31 +343,31 @@ theorem exists_ne_zero_forall_mem_of_chart {X Y : Scheme.{u}} (f : X ⟶ Y) (F :
       PrimeSpectrum.comap (algebraMap Γ(Y, V) Γ(X, W)) q = ⟨⊥, Ideal.isPrime_bot⟩ →
       ∃ j, g j ∉ q.asIdeal := by
     intro q hq hq0
-    obtain ⟨⟨x, hx⟩, rfl⟩ := hW.primeIdealOf_surjective q
+    obtain ⟨⟨x, hx⟩, rfl⟩ := (AlgebraicGeometry.IsAffineOpen.primeIdealOf_surjective hW q)
     have hxass : x ∈ relativeAssassin f F :=
-      mem_relativeAssassin_of_mem_relativeAssassin_sections f F W V hW hV hWV hx hq
+      AlgebraicGeometry.mem_relativeAssassin_of_mem_relativeAssassin_sections f F W V hW hV hWV hx hq
     have hfx : f x = η := by
       have h1 : hV.primeIdealOf ⟨f x, hWV hx⟩ = hV.primeIdealOf ⟨η, hηV⟩ := by
         rw [hηprime, ← IsAffineOpen.comap_primeIdealOf_appLE V hV W hW hWV hx]
         exact hq0
-      exact congrArg Subtype.val (hV.primeIdealOf_injective h1)
+      exact congrArg Subtype.val ((AlgebraicGeometry.IsAffineOpen.primeIdealOf_injective hV h1))
     obtain ⟨j, hj⟩ := hgcov x hx (hgen x hxass hfx) hfx
-    exact ⟨j, (mem_basicOpen_iff_notMem_primeIdealOf hW (g j) ⟨x, hx⟩).mp hj⟩
+    exact ⟨j, (AlgebraicGeometry.mem_basicOpen_iff_notMem_primeIdealOf hW (g j) ⟨x, hx⟩).mp hj⟩
   obtain ⟨a, ha0, hall⟩ := exists_ne_zero_forall_relativeAssassin_exists_notMem g hassgen
   refine ⟨a, ha0, fun y hy x hx hxy hxW => ?_⟩
-  have hq := (mem_relativeAssassin_sections_iff_of_locallyNoetherian_fibers
+  have hq := (AlgebraicGeometry.mem_relativeAssassin_sections_iff_of_locallyNoetherian_fibers
     f F W V hW hV hWV hfib hxW).mpr hx
   have hay : a ∉ (PrimeSpectrum.comap (algebraMap Γ(Y, V) Γ(X, W))
       (hW.primeIdealOf ⟨x, hxW⟩)).asIdeal := by
     rw [show PrimeSpectrum.comap (algebraMap Γ(Y, V) Γ(X, W)) (hW.primeIdealOf ⟨x, hxW⟩) =
       hV.primeIdealOf ⟨f x, hWV hxW⟩ from
         IsAffineOpen.comap_primeIdealOf_appLE V hV W hW hWV hxW]
-    exact (mem_basicOpen_iff_notMem_primeIdealOf hV a ⟨f x, hWV hxW⟩).mp (hxy ▸ hy)
+    exact (AlgebraicGeometry.mem_basicOpen_iff_notMem_primeIdealOf hV a ⟨f x, hWV hxW⟩).mp (hxy ▸ hy)
   obtain ⟨j, hj⟩ := hall _ hq hay
-  exact hgU j ((mem_basicOpen_iff_notMem_primeIdealOf hW (g j) ⟨x, hxW⟩).mpr hj)
+  exact hgU j ((AlgebraicGeometry.mem_basicOpen_iff_notMem_primeIdealOf hW (g j) ⟨x, hxW⟩).mpr hj)
 
 /-- On an affine open of an integral scheme, the generic point cuts out the zero ideal. -/
-theorem primeIdealOf_eq_bot_of_isGenericPoint {Y : Scheme.{u}} [IsIntegral Y] {V : Y.Opens}
+theorem primeIdealOf_eq_bot_of_isGenericPoint {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] {V : Y.Opens}
     (hV : IsAffineOpen V) {η : Y} (hη : IsGenericPoint η Set.univ) (hηV : η ∈ V) :
     (hV.primeIdealOf ⟨η, hηV⟩).asIdeal = ⊥ := by
   have hneV : Nonempty V := ⟨⟨η, hηV⟩⟩
@@ -395,9 +395,9 @@ theorem exists_ne_zero_forall_mem_of_affine_le {X Y : Scheme.{u}} (f : X ⟶ Y) 
     ∃ a : Γ(Y, V), a ≠ 0 ∧ ∀ y ∈ Y.basicOpen a,
       ∀ x ∈ relativeAssassin f F, f x = y → x ∈ W → x ∈ U := by
   have hfib : ∀ s : Y, IsLocallyNoetherian (f.fiber s) := fun s =>
-    isLocallyNoetherian_fiber_of_locallyOfFiniteType f s
+    AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFiniteType f s
   have hnoeth : IsLocallyNoetherian (f.fiber η) := hfib η
-  have : IsNoetherian (f.fiber η) := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian (f.fiber η) := ⟨⟩
   set S : Set X := f.fiberι η '' ((f.fiberι η) ⁻¹' ((U : Set X) ∩ (W : Set X)))
   have hS : IsCompact S :=
     (TopologicalSpace.NoetherianSpace.isCompact _).image (f.fiberι η).continuous
@@ -409,7 +409,7 @@ theorem exists_ne_zero_forall_mem_of_affine_le {X Y : Scheme.{u}} (f : X ⟶ Y) 
     (fun r : {r : Γ(X, W) // X.basicOpen r ≤ U} => (X.basicOpen r.val : Set X))
     (fun r => (X.basicOpen r.val).isOpen) hcov
   refine exists_ne_zero_forall_mem_of_chart f F hV hW hWV U hηV hfib hdom hbot
-    (f.finiteType_appLE hV hW hWV) (moduleFinite_sections_on_affine F W hW) hgen
+    (f.finiteType_appLE hV hW hWV) (AlgebraicGeometry.moduleFinite_sections_on_affine F W hW) hgen
     (fun j : Fin t.card => ((t.equivFin.symm j : {r : Γ(X, W) // X.basicOpen r ≤ U})).val)
     (fun j => (t.equivFin.symm j : {r : Γ(X, W) // X.basicOpen r ≤ U}).property) ?_
   intro x hxW hxU hxη
@@ -427,7 +427,7 @@ chart contributes a nonzero section by the affine core, and the generic point li
 corresponding basic opens because its prime is the zero ideal. -/
 theorem exists_mem_open_forall_relativeAssassin_of_isIntegral {X Y : Scheme.{u}} (f : X ⟶ Y)
     (F : X.Modules) [LocallyOfFiniteType f] [QuasiCompact f] [F.IsQuasicoherent]
-    [F.IsFiniteType] [IsIntegral Y] (U : X.Opens) {η : Y} (hη : IsGenericPoint η Set.univ)
+    [F.IsFiniteType] [AlgebraicGeometry.IsIntegral Y] (U : X.Opens) {η : Y} (hη : IsGenericPoint η Set.univ)
     (hgen : ∀ x ∈ relativeAssassin f F, f x = η → x ∈ U) :
     ∃ V : Y.Opens, η ∈ V ∧ ∀ y ∈ V, ∀ x ∈ relativeAssassin f F, f x = y → x ∈ U := by
   classical
@@ -439,7 +439,7 @@ theorem exists_mem_open_forall_relativeAssassin_of_isIntegral {X Y : Scheme.{u}}
   have hdom : IsDomain Γ(Y, V₀) := IsIntegral.component_integral V₀
   have hbot := primeIdealOf_eq_bot_of_isGenericPoint hV₀ hη hηV₀
   have hnz : ∀ b : Γ(Y, V₀), b ≠ 0 → η ∈ Y.basicOpen b := fun b hb0 =>
-    (mem_basicOpen_iff_notMem_primeIdealOf hV₀ b ⟨η, hηV₀⟩).mpr
+    (AlgebraicGeometry.mem_basicOpen_iff_notMem_primeIdealOf hV₀ b ⟨η, hηV₀⟩).mpr
       (by rw [hbot]; simpa using hb0)
   have hchart : ∀ W : {W : X.affineOpens // W.val ≤ f ⁻¹ᵁ V₀},
       ∃ a : Γ(Y, V₀), a ≠ 0 ∧ ∀ y ∈ Y.basicOpen a,
@@ -486,7 +486,7 @@ theorem exists_open_associatedPoints_fiber_subset {X Y : Scheme.{u}} (f : X ⟶ 
         (f.fiberι y) ⁻¹' (U : Set X) := by
   classical
   let r : Y.nilradical.subscheme ⟶ Y := Y.nilradical.subschemeι
-  have hr : UniversalHomeomorphism r := inferInstance
+  have hr : AlgebraicGeometry.UniversalHomeomorphism r := inferInstance
   have hb : IsHomeomorph r := hr.universally_isHomeomorph _ _ _ IsPullback.of_id_snd
   let eY : Y.nilradical.subscheme ≃ₜ Y := hb.homeomorph r
   obtain ⟨η', hrη'⟩ : ∃ η' : Y.nilradical.subscheme, r η' = η :=
@@ -504,9 +504,9 @@ theorem exists_open_associatedPoints_fiber_subset {X Y : Scheme.{u}} (f : X ⟶ 
   let g : (Limits.pullback f r : Scheme.{u}) ⟶ Y.nilradical.subscheme := Limits.pullback.snd f r
   let F' : (Limits.pullback f r : Scheme.{u}).Modules := (Scheme.Modules.pullback a).obj F
   let U' : (Limits.pullback f r : Scheme.{u}).Opens := a ⁻¹ᵁ U
-  have : IsReduced Y.nilradical.subscheme := isReduced_nilradical_subscheme Y
+  have : AlgebraicGeometry.IsReduced Y.nilradical.subscheme := AlgebraicGeometry.isReduced_nilradical_subscheme Y
   have : IrreducibleSpace Y.nilradical.subscheme := eY.irreducibleSpace_iff.mpr inferInstance
-  have : IsIntegral Y.nilradical.subscheme :=
+  have : AlgebraicGeometry.IsIntegral Y.nilradical.subscheme :=
     isIntegral_of_irreducibleSpace_of_isReduced Y.nilradical.subscheme
   have : LocallyOfFiniteType g := inferInstanceAs (LocallyOfFiniteType (Limits.pullback.snd f r))
   have : QuasiCompact g := inferInstanceAs (QuasiCompact (Limits.pullback.snd f r))

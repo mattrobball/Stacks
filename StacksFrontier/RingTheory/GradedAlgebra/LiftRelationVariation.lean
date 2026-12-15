@@ -67,9 +67,10 @@ parameter avoids having to make a choice of section canonical.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open MvPolynomial TensorProduct
+open _root_.MvPolynomial TensorProduct
 
 namespace MvPolynomial
 
@@ -115,6 +116,7 @@ theorem aeval_add_of_mul_eq_zero_fin {n : ℕ} {q z : Fin n → Q}
 end MvPolynomial
 
 namespace Submodule
+open scoped _root_.Submodule
 
 variable {A Q : Type*} [CommRing A] [CommRing Q] [Algebra A Q]
 
@@ -141,8 +143,9 @@ theorem mul_eq_zero_of_mem_smul_top_of_mul_eq_bot {I : Ideal A} (hI : I * I = �
 end Submodule
 
 namespace GradedAlgebra
+open scoped _root_.GradedAlgebra
 
-open MvPolynomial
+open MvPolynomial _root_.MvPolynomial
 
 universe u v w t
 
@@ -218,3 +221,4 @@ theorem sub_eq_sum_lTensor_mulRight_of_lift_relation (θ : (↥I) ⊗[k] P →+ 
 end GradedAlgebra
 
 end
+end Stacks

@@ -178,11 +178,11 @@ theorem singleCompDerivedCompHomologyIsoRightDerived_postComp_app (n : ℕ) (X :
     (Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived (w ⋙ G)
         (Rw ⋙ G.mapDerivedCategory) (Stacks.DerivedFunctor.postcomposeUnit w G Rw α)
         hres n).hom.app X =
-      (G.mapDerivedCategoryHomologyIso (n : ℤ)).hom.app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G (n : ℤ))).hom.app
           (Rw.obj ((DerivedCategory.singleFunctor A 0).obj X)) ≫
         G.map ((Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived w Rw α
             hres n).hom.app X) ≫
-          (w.rightDerivedCompIso G n).inv.app X := by
+          ((CategoryTheory.Functor.rightDerivedCompIso w G n)).inv.app X := by
   have huwg : (Stacks.DerivedFunctor.resCompUnitIso (w ⋙ G) (Rw ⋙ G.mapDerivedCategory)
         (Stacks.DerivedFunctor.postcomposeUnit w G Rw α) hres).inv.app X =
       G.mapDerivedCategory.map ((Stacks.DerivedFunctor.resCompUnitIso w Rw α hres).inv.app X) ≫
@@ -196,22 +196,22 @@ theorem singleCompDerivedCompHomologyIsoRightDerived_postComp_app (n : ℕ) (X :
       (G.mapDerivedCategory.mapIso ((Stacks.DerivedFunctor.resCompUnitIso w Rw α hres).app X))
       (Stacks.DerivedFunctor.postcomposeUnit_app w G Rw α (resH.obj X))
   have h₁ := sq_one
-    ((G.mapDerivedCategoryHomologyIso (n : ℤ)).hom.app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G (n : ℤ))).hom.app
       (Rw.obj ((DerivedCategory.singleFunctor A 0).obj X)))
     (G.map ((DerivedCategory.homologyFunctor B (n : ℤ)).map
       (Rw.map ((Stacks.DerivedFunctor.singleIsoResCompQh (A := A)).hom.app X))))
     ((DerivedCategory.homologyFunctor C (n : ℤ)).map
       ((Rw ⋙ G.mapDerivedCategory).map
         ((Stacks.DerivedFunctor.singleIsoResCompQh (A := A)).hom.app X)))
-    ((G.mapDerivedCategoryHomologyIso (n : ℤ)).hom.app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G (n : ℤ))).hom.app
       (Rw.obj (DerivedCategory.Qh.obj (resH.obj X))))
-    ((G.mapDerivedCategoryHomologyIso (n : ℤ)).inv.app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G (n : ℤ))).inv.app
       (Rw.obj (DerivedCategory.Qh.obj (resH.obj X))))
-    ((G.mapDerivedCategoryHomologyIso (n : ℤ)).hom.naturality
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G (n : ℤ))).hom.naturality
       (Rw.map ((Stacks.DerivedFunctor.singleIsoResCompQh (A := A)).hom.app X)))
     (Iso.hom_inv_id_app _ _)
   have h₂ := sq_two
-    ((G.mapDerivedCategoryHomologyIso (n : ℤ)).inv.app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G (n : ℤ))).inv.app
       (Rw.obj (DerivedCategory.Qh.obj (resH.obj X))))
     ((DerivedCategory.homologyFunctor C (n : ℤ)).map (G.mapDerivedCategory.map
       ((Stacks.DerivedFunctor.resCompUnitIso w Rw α hres).inv.app X)))
@@ -220,19 +220,19 @@ theorem singleCompDerivedCompHomologyIsoRightDerived_postComp_app (n : ℕ) (X :
         ((w.mapHomotopyCategory (ComplexShape.up ℤ)).obj (resH.obj X))))
     (G.map ((DerivedCategory.homologyFunctor B (n : ℤ)).map
       ((Stacks.DerivedFunctor.resCompUnitIso w Rw α hres).inv.app X)))
-    ((G.mapDerivedCategoryHomologyIso (n : ℤ)).inv.app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G (n : ℤ))).inv.app
       (DerivedCategory.Qh.obj ((w.mapHomotopyCategory (ComplexShape.up ℤ)).obj (resH.obj X))))
     ((DerivedCategory.homologyFunctor C (n : ℤ)).map
       ((Stacks.DerivedFunctor.resCompUnitIso (w ⋙ G) (Rw ⋙ G.mapDerivedCategory)
         (Stacks.DerivedFunctor.postcomposeUnit w G Rw α) hres).inv.app X))
     ((congrArg (DerivedCategory.homologyFunctor C (n : ℤ)).map huwg).trans
       ((DerivedCategory.homologyFunctor C (n : ℤ)).map_comp _ _))
-    ((G.mapDerivedCategoryHomologyIso (n : ℤ)).inv.naturality
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G (n : ℤ))).inv.naturality
       ((Stacks.DerivedFunctor.resCompUnitIso w Rw α hres).inv.app X))
   have h₃ := sq_three
-    ((G.mapDerivedCategoryHomologyIso (n : ℤ)).inv.app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G (n : ℤ))).inv.app
       (DerivedCategory.Qh.obj ((w.mapHomotopyCategory (ComplexShape.up ℤ)).obj (resH.obj X))))
-    ((G.mapDerivedCategoryHomologyIso (n : ℤ)).hom.app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G (n : ℤ))).hom.app
       (DerivedCategory.Qh.obj ((w.mapHomotopyCategory (ComplexShape.up ℤ)).obj (resH.obj X))))
     ((DerivedCategory.homologyFunctor C (n : ℤ)).map
       (G.mapDerivedCategoryFactorsh.hom.app
@@ -240,23 +240,23 @@ theorem singleCompDerivedCompHomologyIsoRightDerived_postComp_app (n : ℕ) (X :
     ((DerivedCategory.homologyFunctorFactorsh C (n : ℤ)).hom.app
       ((G.mapHomotopyCategory (ComplexShape.up ℤ)).obj
         ((w.mapHomotopyCategory (ComplexShape.up ℤ)).obj (resH.obj X))))
-    ((G.mapHomotopyCategoryHomologyIso (ComplexShape.up ℤ) (n : ℤ)).hom.app
+    (((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso G (ComplexShape.up ℤ) (n : ℤ))).hom.app
       ((w.mapHomotopyCategory (ComplexShape.up ℤ)).obj (resH.obj X)))
-    ((G.mapHomotopyCategoryHomologyIso (ComplexShape.up ℤ) (n : ℤ)).inv.app
+    (((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso G (ComplexShape.up ℤ) (n : ℤ))).inv.app
       ((w.mapHomotopyCategory (ComplexShape.up ℤ)).obj (resH.obj X)))
     (G.map ((DerivedCategory.homologyFunctorFactorsh B (n : ℤ)).inv.app
       ((w.mapHomotopyCategory (ComplexShape.up ℤ)).obj (resH.obj X))))
     (G.map ((DerivedCategory.homologyFunctorFactorsh B (n : ℤ)).hom.app
       ((w.mapHomotopyCategory (ComplexShape.up ℤ)).obj (resH.obj X))))
-    (G.mapDerivedCategoryHomologyIso_hom_app_Qh (n : ℤ)
-      ((w.mapHomotopyCategory (ComplexShape.up ℤ)).obj (resH.obj X)))
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso_hom_app_Qh G (n : ℤ)
+      ((w.mapHomotopyCategory (ComplexShape.up ℤ)).obj (resH.obj X))))
     (Iso.inv_hom_id_app _ _) (Iso.hom_inv_id_app _ _)
     (map_comp_id G _ _ (Iso.inv_hom_id_app _ _))
   have h₄ := sq_four
-    ((w.rightDerivedCompIso G n).hom.app X) ((w.rightDerivedCompIso G n).inv.app X)
+    (((CategoryTheory.Functor.rightDerivedCompIso w G n)).hom.app X) (((CategoryTheory.Functor.rightDerivedCompIso w G n)).inv.app X)
     (G.map ((rightDerivedIsoRes w n).hom.app X))
     (G.map ((rightDerivedIsoRes w n).inv.app X))
-    ((G.mapHomotopyCategoryHomologyIso (ComplexShape.up ℤ) (n : ℤ)).inv.app
+    (((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso G (ComplexShape.up ℤ) (n : ℤ))).inv.app
       ((w.mapHomotopyCategory (ComplexShape.up ℤ)).obj (resH.obj X)))
     ((rightDerivedIsoRes (w ⋙ G) n).hom.app X) ((rightDerivedIsoRes (w ⋙ G) n).inv.app X)
     (rightDerivedCompIso_hom_app_comp_rightDerivedIsoRes w G n X)

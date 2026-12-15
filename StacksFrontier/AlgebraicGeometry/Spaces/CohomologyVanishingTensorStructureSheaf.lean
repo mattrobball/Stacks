@@ -123,6 +123,7 @@ are elaborated is the same through either.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.CohomologyVanishingSituation.instCommRingGlobalFunctions
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -130,7 +131,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
@@ -144,6 +145,7 @@ arbitrary `m`, which is what reaches the vanishing hypothesis of an arbitrary
 `CohomologyVanishingSituation.{u, m}`; at `m := u` they are those three. -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type (u + 1)} [Category.{u} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{u}}
@@ -153,7 +155,7 @@ of its kernel.  Both are computed objectwise. -/
 noncomputable def kerUliftForPresentationIsoAbove {M N : SheafOfModules.{u} R} (g : M ⟶ N) :
     (Submodule.ker (uliftForPresentationMap.{u + 1, u, u, u, max (u + 1) m} g)).toSheafOfModules ≅
       uliftForPresentation.{u + 1, u, u, u, max (u + 1) m} (Submodule.ker g).toSheafOfModules :=
-  (fullyFaithfulForget R).preimageIso
+  (_root_.SheafOfModules.fullyFaithfulForget R).preimageIso
     (PresheafOfModules.isoMk
       (fun _ => LinearEquiv.toModuleIso
         { toFun := fun x => ULift.up ⟨x.val.down, ULift.down_inj.2 x.property⟩
@@ -193,8 +195,8 @@ noncomputable def uliftForPresentationSectionsAbove {M : SheafOfModules.{u} R} (
 amount. -/
 theorem surjective_sectionsMap_of_uliftAbove {M N : SheafOfModules.{u} R} (g : M ⟶ N)
     (h : Function.Surjective
-      (sectionsMap (uliftForPresentationMap.{u + 1, u, u, u, max (u + 1) m} g))) :
-    Function.Surjective (sectionsMap g) := by
+      (_root_.SheafOfModules.sectionsMap (uliftForPresentationMap.{u + 1, u, u, u, max (u + 1) m} g))) :
+    Function.Surjective (_root_.SheafOfModules.sectionsMap g) := by
   intro t
   obtain ⟨s', hs'⟩ := h (uliftForPresentationSectionsAbove.{u, m} t)
   refine ⟨PresheafOfModules.sectionsMk (fun X => (s'.val X).down)
@@ -205,6 +207,7 @@ theorem surjective_sectionsMap_of_uliftAbove {M N : SheafOfModules.{u} R} (g : M
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space.CohomologyVanishingSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (T : CohomologyVanishingSituation.{u, m})
 
@@ -215,14 +218,14 @@ the universe of the sections to the one at which the vanishing hypothesis of the
 imposed, `H¹` of it vanishes. -/
 theorem surjective_sectionsMap_of_epi_of_isQuasicoherentOnSite
     ⦃M N : Modules.{u, u} T.site T.base T.containsBase T.space.obj T.space.property⦄ (g : M ⟶ N)
-    (hg : Epi g) (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
+    (hg : Epi g) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     Function.Surjective (_root_.SheafOfModules.sectionsMap g) := by
   have := isClosedUnderKernels_quasicoherentSheaves_smallEtale T.site T.base T.containsBase
     T.space.obj T.space.property
-  have hker : (_root_.SheafOfModules.Submodule.ker g).toSheafOfModules.IsQuasicoherentOnSite :=
-    _root_.SheafOfModules.IsQuasicoherentOnSite.of_iso
-      (_root_.SheafOfModules.Submodule.kerIsoKernel g).symm
-      ((_root_.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _).prop_kernel g hM hN)
+  have hker : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.SheafOfModules.Submodule.ker g).toSheafOfModules) :=
+    Stacks.SheafOfModules.IsQuasicoherentOnSite.of_iso
+      (Stacks.SheafOfModules.Submodule.kerIsoKernel g).symm
+      ((Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _).prop_kernel g hM hN)
   refine SheafOfModules.surjective_sectionsMap_of_uliftAbove.{u, m} g ?_
   have hs : HasSheafify (smallEtaleRingedSite T.site T.base T.containsBase T.space.obj
       T.space.property).J
@@ -236,45 +239,45 @@ theorem surjective_sectionsMap_of_epi_of_isQuasicoherentOnSite
     _root_.SheafOfModules.instAbelian _
   have hQ : (ShortComplex.mk
       (C := Modules.{u, max (u + 1) m} T.site T.base T.containsBase T.space.obj T.space.property)
-      (_root_.SheafOfModules.Submodule.ker
-        (_root_.SheafOfModules.uliftForPresentationMap.{u + 1, u, u, u, max (u + 1) m} g)).ι
-      (_root_.SheafOfModules.uliftForPresentationMap.{u + 1, u, u, u, max (u + 1) m} g)
-      (_root_.SheafOfModules.Submodule.ker_ι_comp _)).ShortExact :=
+      (Stacks.SheafOfModules.Submodule.ker
+        (Stacks.SheafOfModules.uliftForPresentationMap.{u + 1, u, u, u, max (u + 1) m} g)).ι
+      (Stacks.SheafOfModules.uliftForPresentationMap.{u + 1, u, u, u, max (u + 1) m} g)
+      (Stacks.SheafOfModules.Submodule.ker_ι_comp _)).ShortExact :=
     { exact := ShortComplex.exact_of_f_is_kernel _
-        (_root_.SheafOfModules.Submodule.isLimitKernelFork _)
-      mono_f := mono_of_isLimit_fork (_root_.SheafOfModules.Submodule.isLimitKernelFork _)
+        (Stacks.SheafOfModules.Submodule.isLimitKernelFork _)
+      mono_f := mono_of_isLimit_fork (Stacks.SheafOfModules.Submodule.isLimitKernelFork _)
       epi_g := SheafOfModules.epi_uliftForPresentationMap_above.{u, m} g hg }
   exact T.surjective_sectionsMap_of_shortExact hQ
-    (_root_.SheafOfModules.IsQuasicoherentOnSite.of_iso
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite.of_iso
       (SheafOfModules.kerUliftForPresentationIsoAbove.{u, m} g).symm
-      (_root_.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation' hker))
+      (Stacks.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation' hker))
 
 /-- The space of the situation viewed over `Spec ℤ`. -/
-abbrev spaceOverIntegers : AlgebraicSpaces T.site (⊤_ Scheme.{u}) T.containsTerminal :=
+abbrev spaceOverIntegers : AlgebraicSpaces T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal :=
   ⟨viewOverIntegers T.site T.base T.containsBase T.containsTerminal T.space.obj,
-    isAlgebraicSpace_relocalize T.site ⟨T.base, T.containsBase⟩ ⟨⊤_ Scheme.{u}, T.containsTerminal⟩
+    isAlgebraicSpace_relocalize T.site ⟨T.base, T.containsBase⟩ ⟨⊤_ AlgebraicGeometry.Scheme.{u}, T.containsTerminal⟩
       ⟨terminal.from T.base⟩ T.space.obj T.space.property⟩
 
 /-- The chosen small model `R ≅ A` of the global functions of `X` viewed over `Spec ℤ`. -/
 def modelOverIntegers :
-    GlobalFunctionsModel T.site (⊤_ Scheme.{u}) T.containsTerminal T.spaceOverIntegers.obj :=
-  (nonempty_globalFunctionsModel T.site (⊤_ Scheme.{u}) T.containsTerminal
+    GlobalFunctionsModel T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.spaceOverIntegers.obj :=
+  (nonempty_globalFunctionsModel T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal
     T.spaceOverIntegers).some
 
 /-- `Spec(A)`, presented as the spectrum of the small model `R ≅ A`, an object of the ambient
 big fppf site over `Spec ℤ`. -/
-abbrev specA : BigFppfOver T.site (⊤_ Scheme.{u}) T.containsTerminal :=
-  Space.specGlobalFunctions T.site (⊤_ Scheme.{u}) T.containsTerminal T.spaceOverIntegers
+abbrev specA : BigFppfOver T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal :=
+  Space.specGlobalFunctions T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.spaceOverIntegers
     T.modelOverIntegers terminalIsTerminal
 
 /-- `Spec(A)` as an algebraic space over `Spec ℤ`. -/
-abbrev specSpace : AlgebraicSpaces T.site (⊤_ Scheme.{u}) T.containsTerminal :=
-  _root_.AlgebraicGeometry.schemeSpace T.specA
+abbrev specSpace : AlgebraicSpaces T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal :=
+  schemeSpace T.specA
 
 /-- **The canonical morphism `p : X ⟶ Spec(A)` of Stacks 05Z1**, the morphism inducing the
 canonical identification `Γ(Spec A, 𝒪) = A` on global functions. -/
 def toSpecA : T.spaceOverIntegers ⟶ T.specSpace :=
-  Space.toSpecGlobalFunctions T.site (⊤_ Scheme.{u}) T.containsTerminal T.spaceOverIntegers
+  Space.toSpecGlobalFunctions T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.spaceOverIntegers
     T.modelOverIntegers terminalIsTerminal
 
 /-- In Situation 07UY the morphism of presheaves underlying `p : X ⟶ Spec(A)` is an
@@ -282,22 +285,22 @@ isomorphism: `X` has right exact global sections on quasi-coherent modules, is q
 quasi-separated, and `p` is bijective on global functions. -/
 theorem isIso_toSpecA_hom : IsIso T.toSpecA.hom := by
   let k : T.site.obj T.containsBase ⟶ T.site.obj T.containsTerminal := ⟨terminal.from T.base⟩
-  have hX' := surjective_sectionsMap_relocalize T.site T.base (⊤_ Scheme.{u}) T.containsBase
+  have hX' := surjective_sectionsMap_relocalize T.site T.base (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsBase
     T.containsTerminal k T.space.property T.spaceOverIntegers.property
     T.surjective_sectionsMap_of_epi_of_isQuasicoherentOnSite
-  have hqc' : IsQuasiCompactSpace T.site (⊤_ Scheme.{u}) T.containsTerminal
+  have hqc' : IsQuasiCompactSpace T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal
       T.spaceOverIntegers.obj :=
     isQuasiCompactSpace_relocalize T.site T.base T.containsBase T.containsTerminal k
       T.quasiCompact
-  have hqs' : IsAbsolutelyQuasiSeparated T.site (⊤_ Scheme.{u}) T.containsTerminal
+  have hqs' : IsAbsolutelyQuasiSeparated T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal
       T.containsTerminal T.spaceOverIntegers.obj :=
     isAbsolutelyQuasiSeparated_viewOverIntegers T.site T.base T.containsBase T.containsTerminal
       T.space.obj T.quasiSeparated
-  have hp : Function.Bijective (pullbackToGlobalFunctions T.site (⊤_ Scheme.{u})
+  have hp : Function.Bijective (pullbackToGlobalFunctions T.site (⊤_ AlgebraicGeometry.Scheme.{u})
       T.containsTerminal T.spaceOverIntegers T.specA T.toSpecA) := by
     rw [toSpecA, Space.pullbackToGlobalFunctions_toSpecGlobalFunctions]
     exact T.modelOverIntegers.equiv.bijective.comp
-      (Scheme.ΓSpecIso T.modelOverIntegers.ring).commRingCatIsoToRingEquiv.bijective
+      (AlgebraicGeometry.Scheme.ΓSpecIso T.modelOverIntegers.ring).commRingCatIsoToRingEquiv.bijective
   exact isIso_hom_of_bijective_pullbackToGlobalFunctions hX' hqc' T.toSpecA T.containsTerminal
     hqs' hp
 
@@ -315,8 +318,8 @@ theorem toSpecAIso_hom : T.toSpecAIso.hom = T.toSpecA := rfl
 
 /-- `p^*` is full, `p` being an isomorphism. -/
 theorem full_modulePullback_toSpecA :
-    (modulePullback T.site (⊤_ Scheme.{u}) T.containsTerminal T.toSpecA).Full :=
-  ((modulePushforwardCoherence T.site (⊤_ Scheme.{u}) T.containsTerminal).modulePullbackEquivalence
+    (modulePullback T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.toSpecA).Full :=
+  ((modulePushforwardCoherence T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal).modulePullbackEquivalence
     T.toSpecAIso).full_functor
 
 attribute [local instance]
@@ -324,8 +327,8 @@ attribute [local instance]
 
 /-- `p^*` is faithful, `p` being an isomorphism. -/
 theorem faithful_modulePullback_toSpecA :
-    (modulePullback T.site (⊤_ Scheme.{u}) T.containsTerminal T.toSpecA).Faithful :=
-  ((modulePushforwardCoherence T.site (⊤_ Scheme.{u}) T.containsTerminal).modulePullbackEquivalence
+    (modulePullback T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.toSpecA).Faithful :=
+  ((modulePushforwardCoherence T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal).modulePullbackEquivalence
     T.toSpecAIso).faithful_functor
 
 attribute [local instance]
@@ -334,7 +337,7 @@ attribute [local instance]
 /-- The identification `R ≅ A`: the small model ring is the ring of global functions of `X`
 viewed over `Spec ℤ`, which is the ring `A` of global functions of `X`. -/
 def modelRingEquiv : T.modelOverIntegers.ring ≃+* T.globalFunctions :=
-  (T.modelOverIntegers.equiv.trans (globalFunctionsRelocalizeEquiv T.site T.base (⊤_ Scheme.{u})
+  (T.modelOverIntegers.equiv.trans (globalFunctionsRelocalizeEquiv T.site T.base (⊤_ AlgebraicGeometry.Scheme.{u})
     T.containsBase T.containsTerminal ⟨terminal.from T.base⟩ T.space.obj)).trans
     T.globalFunctionsRingEquiv.symm
 
@@ -345,29 +348,29 @@ abbrev modelRingHom : T.modelOverIntegers.ring →+* T.globalFunctions :=
 /-- The equivalence `Mod(R) ≌ QCoh(Spec R)`, `N ↦ N~`, read on the small étale site of the
 algebraic space `Spec(A)`. -/
 abbrev tildeEquivalence :=
-  representedSpecQuasicoherentSheavesEquivalence T.site (⊤_ Scheme.{u}) T.containsTerminal
+  representedSpecQuasicoherentSheavesEquivalence T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal
     T.modelOverIntegers.ring T.specA rfl
 
 variable (M : ModuleCat.{u} T.globalFunctions)
 
 /-- **The quasi-coherent module `M~` on `Spec(A)`** attached to an `A`-module `M`: `M` read as
 a module over `R ≅ A`, then `N ↦ N~`. -/
-def tildeModule : Modules.{u, u} T.site (⊤_ Scheme.{u}) T.containsTerminal
+def tildeModule : Modules.{u, u} T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal
     T.specSpace.obj T.specSpace.property :=
   (T.tildeEquivalence.functor.obj ((ModuleCat.restrictScalars T.modelRingHom).obj M)).obj
 
 /-- `M~` unfolded: the tilde of `M` on `Spec R`, transported to the small étale site of the
 scheme `Spec R` (Stacks 03DX (2)) and then to that of the algebraic space `Spec(A)`. -/
 theorem tildeModule_eq : T.tildeModule M =
-    representedSmallEtaleModule T.site (⊤_ Scheme.{u}) T.containsTerminal T.specA
+    representedSmallEtaleModule T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.specA
       ((SmallEtale.associatedModule (associatedBigEtaleSite T.site) _ T.specA.left.property).obj
-        (tilde ((ModuleCat.restrictScalars T.modelRingHom).obj M))) := rfl
+        (AlgebraicGeometry.tilde ((ModuleCat.restrictScalars T.modelRingHom).obj M))) := rfl
 
 /-- **The module `M ⊗_A 𝒪_X = p^*M~`** of Situation 07UY, an `𝒪_X`-module on `X` viewed over
 `Spec ℤ`. -/
-def tensorSheaf : Modules.{u, u} T.site (⊤_ Scheme.{u}) T.containsTerminal
+def tensorSheaf : Modules.{u, u} T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal
     T.spaceOverIntegers.obj T.spaceOverIntegers.property :=
-  (modulePullback T.site (⊤_ Scheme.{u}) T.containsTerminal T.toSpecA).obj (T.tildeModule M)
+  (modulePullback T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.toSpecA).obj (T.tildeModule M)
 
 /-- **Stacks 07UZ, first assertion: `p_*(M ⊗_A 𝒪_X) = M~`.**  In Situation 07UY, for every
 `A`-module `M`, the unit `M~ ⟶ p_*p^*M~ = p_*(M ⊗_A 𝒪_X)` of the adjunction `p^* ⊣ p_*` of
@@ -378,13 +381,13 @@ and the unit is invertible. -/
 @[stacks 07UZ "first assertion: p_*(M ⊗_A 𝒪_X) = M~, the unit M~ ⟶ p_*p^*M~ of the adjunction \
 p^* ⊣ p_* being an isomorphism"]
 theorem isIso_unit_tensorSheaf :
-    IsIso ((modulePullbackAdjunction T.site (⊤_ Scheme.{u}) T.containsTerminal T.toSpecA).unit.app
+    IsIso ((modulePullbackAdjunction T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.toSpecA).unit.app
       (T.tildeModule M)) :=
   NatIso.isIso_app_of_isIso _ _
 
 /-- `p_*(M ⊗_A 𝒪_X) ≅ M~`, the inverse of the unit of `p^* ⊣ p_*` at `M~`. -/
 def pushforwardTensorSheafIso :
-    (modulePushforward T.site (⊤_ Scheme.{u}) T.containsTerminal T.toSpecA).obj
+    (modulePushforward T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.toSpecA).obj
       (T.tensorSheaf M) ≅ T.tildeModule M :=
   (@asIso _ _ _ _ _ (T.isIso_unit_tensorSheaf M)).symm
 
@@ -393,27 +396,27 @@ abbrev restrictModel : ModuleCat.{u} T.modelOverIntegers.ring :=
   (ModuleCat.restrictScalars T.modelRingHom).obj M
 
 /-- The scheme `Spec R` underlying `Spec A`. -/
-abbrev specScheme : Scheme.{u} :=
-  (BigFppfOver.toScheme T.site (⊤_ Scheme.{u}) T.containsTerminal).obj T.specA
+abbrev specScheme : AlgebraicGeometry.Scheme.{u} :=
+  (BigFppfOver.toScheme T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal).obj T.specA
 
 /-- `(M~)^a` on the small étale site of the scheme `Spec R`. -/
 abbrev assocTilde :=
   (SmallEtale.associatedModule (associatedBigEtaleSite T.site) T.specScheme
-    T.specA.left.property).obj (tilde (T.restrictModel M))
+    T.specA.left.property).obj (AlgebraicGeometry.tilde (T.restrictModel M))
 
 /-- The identity chart of `Spec A`. -/
-abbrev idChart := idEtaleChart T.site (⊤_ Scheme.{u}) T.containsTerminal T.specA
+abbrev idChart := idEtaleChart T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.specA
 
 /-- The comparison of the small étale site of the algebraic space `Spec(A)` with that of the
 scheme `Spec R`. -/
 abbrev chartEquiv :=
-  representedSmallEtaleEquivalence T.site (⊤_ Scheme.{u}) T.containsTerminal T.specA
+  representedSmallEtaleEquivalence T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.specA
 
 /-- The identity chart of `Spec(A)` and the open `⊤` of `Spec R` are both final objects of the
 small étale site of `Spec R`. -/
 def idChartIsoTop : T.chartEquiv.functor.obj T.idChart ≅
     SmallEtale.opensObj (associatedBigEtaleSite T.site) T.specScheme T.specA.left.property ⊤ :=
-  ((isTerminalIdEtaleChart T.site (⊤_ Scheme.{u}) T.containsTerminal T.specA).isTerminalObj
+  ((isTerminalIdEtaleChart T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.specA).isTerminalObj
     T.chartEquiv.functor).uniqueUpToIso
     (SmallEtale.isTerminalOpensObjTop (associatedBigEtaleSite T.site) T.specScheme
       T.specA.left.property)
@@ -423,12 +426,12 @@ the unit of the associated-module adjunction at `⊤`, and restriction to the id
 def tildeToIdChart (m : T.restrictModel M) : (T.tildeModule M).val.obj (op T.idChart) :=
   (T.assocTilde M).val.map (T.idChartIsoTop).hom.op
     ((((SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite T.site) T.specScheme
-      T.specA.left.property).unit.app (tilde (T.restrictModel M))).val.app (op ⊤)).hom
-      ((tilde.isoTop (T.restrictModel M)).hom.hom m))
+      T.specA.left.property).unit.app (AlgebraicGeometry.tilde (T.restrictModel M))).val.app (op ⊤)).hom
+      ((AlgebraicGeometry.tilde.isoTop (T.restrictModel M)).hom.hom m))
 
 /-- The structure sheaf of rings of `Spec A`. -/
 abbrev specRingSheaf :=
-  Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite T.site (⊤_ Scheme.{u})
+  Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite T.site (⊤_ AlgebraicGeometry.Scheme.{u})
     T.containsTerminal T.specSpace.obj T.specSpace.property).O
 
 /-- The ring map `R ⟶ 𝒪(identity chart)` through which `R` acts on `M~(identity chart)`. -/
@@ -437,30 +440,30 @@ def tildeRingHom : T.modelOverIntegers.ring →+* T.specRingSheaf.obj.obj (op T.
       T.specA.left.property).obj.map T.idChartIsoTop.hom.op).hom.comp
     (((SmallEtale.structureMap (associatedBigEtaleSite T.site) T.specScheme
       T.specA.left.property).hom.app (op ⊤)).hom.comp
-      (Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom)
+      (AlgebraicGeometry.Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom)
 
 /-- `tildeToIdChart` is semilinear along `tildeRingHom`. -/
 theorem tildeToIdChart_smul (r : T.modelOverIntegers.ring) (m : T.restrictModel M) :
     T.tildeToIdChart M (r • m) = T.tildeRingHom r • T.tildeToIdChart M m := by
   unfold tildeToIdChart
   rw [map_smul]
-  have h1 : ∀ y : (modulesSpecToSheaf.obj (tilde (T.restrictModel M))).presheaf.obj (op ⊤),
-      r • y = (show (Spec T.modelOverIntegers.ring).ringCatSheaf.obj.obj (op ⊤) from
-        (Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom r) •
-        (show (tilde (T.restrictModel M)).val.obj (op ⊤) from y) := by
+  have h1 : ∀ y : (AlgebraicGeometry.modulesSpecToSheaf.obj (AlgebraicGeometry.tilde (T.restrictModel M))).presheaf.obj (op ⊤),
+      r • y = (show (AlgebraicGeometry.Spec T.modelOverIntegers.ring).ringCatSheaf.obj.obj (op ⊤) from
+        (AlgebraicGeometry.Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom r) •
+        (show (AlgebraicGeometry.tilde (T.restrictModel M)).val.obj (op ⊤) from y) := by
     intro y
-    change ((Spec T.modelOverIntegers.ring).ringCatSheaf.obj.map
+    change ((AlgebraicGeometry.Spec T.modelOverIntegers.ring).ringCatSheaf.obj.map
       ((Limits.initialOpOfTerminal Limits.isTerminalTop).to (op ⊤))).hom
-      ((Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom r) •
-        (show (tilde (T.restrictModel M)).val.obj (op ⊤) from y) = _
+      ((AlgebraicGeometry.Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom r) •
+        (show (AlgebraicGeometry.tilde (T.restrictModel M)).val.obj (op ⊤) from y) = _
     rw [Subsingleton.elim ((Limits.initialOpOfTerminal Limits.isTerminalTop).to
-      (op (⊤ : (Spec T.modelOverIntegers.ring).Opens))) (𝟙 _), CategoryTheory.Functor.map_id]
+      (op (⊤ : (AlgebraicGeometry.Spec T.modelOverIntegers.ring).Opens))) (𝟙 _), CategoryTheory.Functor.map_id]
     rfl
   rw [h1]
   have h2 := (((SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite T.site) T.specScheme
-    T.specA.left.property).unit.app (tilde (T.restrictModel M))).val.app (op ⊤)).hom.map_smul
-      ((Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom r)
-      ((tilde.isoTop (T.restrictModel M)).hom.hom m)
+    T.specA.left.property).unit.app (AlgebraicGeometry.tilde (T.restrictModel M))).val.app (op ⊤)).hom.map_smul
+      ((AlgebraicGeometry.Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom r)
+      ((AlgebraicGeometry.tilde.isoTop (T.restrictModel M)).hom.hom m)
   refine (congrArg _ h2).trans ?_
   exact (T.assocTilde M).val.map_smul T.idChartIsoTop.hom.op _ _
 
@@ -468,20 +471,20 @@ theorem tildeToIdChart_smul (r : T.modelOverIntegers.ring) (m : T.restrictModel 
 the associated-module adjunction at the quasi-coherent `M~` by Stacks 03DX (2). -/
 theorem bijective_tildeToIdChart : Function.Bijective (T.tildeToIdChart M) := by
   have hu : IsIso ((SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite T.site)
-      T.specScheme T.specA.left.property).unit.app (tilde (T.restrictModel M))) :=
+      T.specScheme T.specA.left.property).unit.app (AlgebraicGeometry.tilde (T.restrictModel M))) :=
     SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite T.site) T.specScheme
       T.specA.left.property
-      ⟨tilde (T.restrictModel M), (inferInstance : (tilde (T.restrictModel M)).IsQuasicoherent)⟩
+      ⟨AlgebraicGeometry.tilde (T.restrictModel M), (inferInstance : (AlgebraicGeometry.tilde (T.restrictModel M)).IsQuasicoherent)⟩
   have hu' : Function.Bijective (((SmallEtale.associatedModuleAdjunction
       (associatedBigEtaleSite T.site) T.specScheme T.specA.left.property).unit.app
-        (tilde (T.restrictModel M))).val.app (op ⊤)).hom :=
+        (AlgebraicGeometry.tilde (T.restrictModel M))).val.app (op ⊤)).hom :=
     ConcreteCategory.bijective_of_isIso
       ((SheafOfModules.forget _ ⋙ PresheafOfModules.evaluation _ (op ⊤)).mapIso
         (@asIso _ _ _ _ _ hu)).hom
   have hc : Function.Bijective ((T.assocTilde M).val.presheaf.map T.idChartIsoTop.hom.op) :=
     ConcreteCategory.bijective_of_isIso _
   exact hc.comp (hu'.comp
-    (ConcreteCategory.bijective_of_isIso (tilde.isoTop (T.restrictModel M)).hom))
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.tilde.isoTop (T.restrictModel M)).hom))
 
 /-- `tildeToIdChart` as an additive map. -/
 def tildeToIdChartAddHom : T.restrictModel M →+ (T.tildeModule M).val.obj (op T.idChart) where
@@ -490,22 +493,22 @@ def tildeToIdChartAddHom : T.restrictModel M →+ (T.tildeModule M).val.obj (op 
     unfold tildeToIdChart
     refine (congrArg (fun z => (T.assocTilde M).val.map T.idChartIsoTop.hom.op
       ((((SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite T.site) T.specScheme
-        T.specA.left.property).unit.app (tilde (T.restrictModel M))).val.app (op ⊤)).hom z))
-      ((tilde.isoTop (T.restrictModel M)).hom.hom.map_zero)).trans ?_
+        T.specA.left.property).unit.app (AlgebraicGeometry.tilde (T.restrictModel M))).val.app (op ⊤)).hom z))
+      ((AlgebraicGeometry.tilde.isoTop (T.restrictModel M)).hom.hom.map_zero)).trans ?_
     refine (congrArg (fun z => (T.assocTilde M).val.map T.idChartIsoTop.hom.op z)
       ((((SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite T.site) T.specScheme
-        T.specA.left.property).unit.app (tilde (T.restrictModel M))).val.app
+        T.specA.left.property).unit.app (AlgebraicGeometry.tilde (T.restrictModel M))).val.app
           (op ⊤)).hom.map_zero)).trans ?_
     exact ((T.assocTilde M).val.map T.idChartIsoTop.hom.op).hom.map_zero
   map_add' x y := by
     unfold tildeToIdChart
     refine (congrArg (fun z => (T.assocTilde M).val.map T.idChartIsoTop.hom.op
       ((((SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite T.site) T.specScheme
-        T.specA.left.property).unit.app (tilde (T.restrictModel M))).val.app (op ⊤)).hom z))
-      ((tilde.isoTop (T.restrictModel M)).hom.hom.map_add x y)).trans ?_
+        T.specA.left.property).unit.app (AlgebraicGeometry.tilde (T.restrictModel M))).val.app (op ⊤)).hom z))
+      ((AlgebraicGeometry.tilde.isoTop (T.restrictModel M)).hom.hom.map_add x y)).trans ?_
     refine (congrArg (fun z => (T.assocTilde M).val.map T.idChartIsoTop.hom.op z)
       ((((SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite T.site) T.specScheme
-        T.specA.left.property).unit.app (tilde (T.restrictModel M))).val.app
+        T.specA.left.property).unit.app (AlgebraicGeometry.tilde (T.restrictModel M))).val.app
           (op ⊤)).hom.map_add _ _)).trans ?_
     exact ((T.assocTilde M).val.map T.idChartIsoTop.hom.op).hom.map_add _ _
 
@@ -516,54 +519,54 @@ def tildeIdChartAddEquiv : T.restrictModel M ≃+ (T.tildeModule M).val.obj (op 
 /-- `Γ(Spec A, 𝒪)`, the ring of global sections of the structure sheaf of `Spec A`. -/
 abbrev specGlobalRing :=
   RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite T.site
-    (⊤_ Scheme.{u}) T.containsTerminal T.specSpace.obj T.specSpace.property).O).obj
+    (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.specSpace.obj T.specSpace.property).O).obj
 
 /-- `Γ(X, 𝒪_X)` for `X` over `Spec ℤ`. -/
 abbrev spaceGlobalRing :=
   RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite T.site
-    (⊤_ Scheme.{u}) T.containsTerminal T.spaceOverIntegers.obj T.spaceOverIntegers.property).O).obj
+    (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.spaceOverIntegers.obj T.spaceOverIntegers.property).O).obj
 
 /-- `Γ(Spec A, M~)`. -/
 abbrev specSections : ModuleCat.{u + 1} T.specGlobalRing :=
   (Stacks.Cohomology.SiteModules.globalSectionsFunctor.{u + 1, u, u, u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite T.site
-      (⊤_ Scheme.{u}) T.containsTerminal T.specSpace.obj
+      (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.specSpace.obj
           T.specSpace.property).O)).obj (T.tildeModule M)
 
 /-- `Γ(X, M ⊗_A 𝒪_X)`. -/
 abbrev spaceSections : ModuleCat.{u + 1} T.spaceGlobalRing :=
   (Stacks.Cohomology.SiteModules.globalSectionsFunctor.{u + 1, u, u, u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite T.site
-      (⊤_ Scheme.{u}) T.containsTerminal T.spaceOverIntegers.obj
+      (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.spaceOverIntegers.obj
           T.spaceOverIntegers.property).O)).obj
     (T.tensorSheaf M)
 
 /-- Global sections of `M~` are its sections at the identity chart, a final object. -/
 def specSectionsAddEquiv : T.specSections M ≃+ (T.tildeModule M).val.obj (op T.idChart) :=
   { Stacks.SheafOfModules.FiniteTypeKernel.sectionsEquivOfTerminal (T.tildeModule M)
-      (isTerminalIdEtaleChart T.site (⊤_ Scheme.{u}) T.containsTerminal T.specA) with
+      (isTerminalIdEtaleChart T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.specA) with
     map_add' := fun _ _ => rfl }
 
 /-- `Γ(Spec A, M~) ≅ Γ(X, p^* M~)` as modules over `Γ(Spec A, 𝒪)`. -/
 def globalSectionsUnitIso : T.specSections M ≅
-    (globalSectionsRestrictScalars T.site (⊤_ Scheme.{u}) T.containsTerminal T.toSpecA).obj
+    (globalSectionsRestrictScalars T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.toSpecA).obj
       (T.spaceSections M) :=
   (Stacks.Cohomology.SiteModules.globalSectionsFunctor.{u + 1, u, u, u} _).mapIso
       (@asIso _ _ _ _ _ (T.isIso_unit_tensorSheaf M)) ≪≫
-    (globalSectionsPushforwardIsoSite T.site (⊤_ Scheme.{u}) T.containsTerminal T.toSpecA).app
+    (globalSectionsPushforwardIsoSite T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.toSpecA).app
       (T.tensorSheaf M)
 
 /-- The ring map `R ⟶ Γ(Spec A, 𝒪)` read through evaluation at the identity chart. -/
 def modelToSpecGlobal : T.modelOverIntegers.ring →+* T.specGlobalRing :=
-  (globalSectionsChartRingEquiv T.site (⊤_ Scheme.{u}) T.containsTerminal T.specSpace
-    (isTerminalIdEtaleChart T.site (⊤_ Scheme.{u}) T.containsTerminal T.specA)).symm.toRingHom.comp
+  (globalSectionsChartRingEquiv T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.specSpace
+    (isTerminalIdEtaleChart T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.specA)).symm.toRingHom.comp
     T.tildeRingHom
 
 /-- `modelToSpecGlobal r` takes the value `tildeRingHom r` at the identity chart. -/
 theorem modelToSpecGlobal_eval (r : T.modelOverIntegers.ring) :
     (T.modelToSpecGlobal r).val (op T.idChart) = T.tildeRingHom r :=
-  (globalSectionsChartRingEquiv T.site (⊤_ Scheme.{u}) T.containsTerminal T.specSpace
-    (isTerminalIdEtaleChart T.site (⊤_ Scheme.{u}) T.containsTerminal T.specA)).apply_symm_apply
+  (globalSectionsChartRingEquiv T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.specSpace
+    (isTerminalIdEtaleChart T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.specA)).apply_symm_apply
       (T.tildeRingHom r)
 
 /-- The additive identification `M ≃ Γ(X, M ⊗_A 𝒪_X)`:
@@ -576,7 +579,7 @@ def globalSectionsTensorAddEquiv : T.restrictModel M ≃+ T.spaceSections M :=
 theorem globalSectionsTensorAddEquiv_smul (r : T.modelOverIntegers.ring)
     (m : T.restrictModel M) :
     T.globalSectionsTensorAddEquiv M (r • m) =
-      globalSectionsRingHomSite T.site (⊤_ Scheme.{u}) T.containsTerminal T.toSpecA
+      globalSectionsRingHomSite T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.toSpecA
         (T.modelToSpecGlobal r) • T.globalSectionsTensorAddEquiv M m := by
   have h1 : (T.tildeIdChartAddEquiv M) (r • m) = T.tildeRingHom r • T.tildeIdChartAddEquiv M m :=
     T.tildeToIdChart_smul M r m
@@ -597,10 +600,10 @@ theorem globalSectionsTensorAddEquiv_smul (r : T.modelOverIntegers.ring)
 `Spec R` by the identity. -/
 theorem tildeRingHom_apply (r : T.modelOverIntegers.ring) :
     T.tildeRingHom r = (show T.specRingSheaf.obj.obj (op T.idChart) from
-      (Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom r) := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom r) := by
   unfold tildeRingHom
   simp only
-  let F := _root_.AlgebraicGeometry.SmallEtale.inclusion (associatedBigEtaleSite T.site)
+  let F := AlgebraicGeometry.SmallEtale.inclusion (associatedBigEtaleSite T.site)
     T.specScheme
     T.specA.left.property ⋙ Over.post (associatedBigEtaleSite T.site).inclusion
   have hW : (F.obj (T.chartEquiv.functor.obj T.idChart)).hom = 𝟙 _ := rfl
@@ -609,29 +612,29 @@ theorem tildeRingHom_apply (r : T.modelOverIntegers.ring) :
   have key := Over.w (F.map T.idChartIsoTop.hom)
   rw [hW, hTop] at key
   change ((F.map T.idChartIsoTop.hom).left.appTop)
-    ((Scheme.Opens.topIso (⊤ : T.specScheme.Opens)).inv
-    ((Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom r)) = _
-  have ht : (Scheme.Opens.topIso (⊤ : T.specScheme.Opens)).inv =
+    ((AlgebraicGeometry.Scheme.Opens.topIso (⊤ : T.specScheme.Opens)).inv
+    ((AlgebraicGeometry.Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom r)) = _
+  have ht : (AlgebraicGeometry.Scheme.Opens.topIso (⊤ : T.specScheme.Opens)).inv =
       (⊤ : T.specScheme.Opens).ι.appTop := by
-    rw [Scheme.Opens.topIso_inv, Scheme.Opens.ι_appTop]
+    rw [AlgebraicGeometry.Scheme.Opens.topIso_inv, AlgebraicGeometry.Scheme.Opens.ι_appTop]
     exact congrArg (fun k => T.specScheme.presheaf.map k) (Subsingleton.elim _ _)
-  have hmor := (Scheme.Hom.comp_appTop (F.map T.idChartIsoTop.hom).left
+  have hmor := (AlgebraicGeometry.Scheme.Hom.comp_appTop (F.map T.idChartIsoTop.hom).left
     (⊤ : T.specScheme.Opens).ι).symm.trans
-      ((congrArg Scheme.Hom.appTop key).trans Scheme.Hom.id_appTop)
+      ((congrArg AlgebraicGeometry.Scheme.Hom.appTop key).trans AlgebraicGeometry.Scheme.Hom.id_appTop)
   rw [ht]
   exact ConcreteCategory.congr_hom hmor _
 
 /-- The global functions of `X` over `Spec ℤ`, in the spelling of the sections of its structure
 ring sheaf. -/
 def spaceGlobalRingEquiv :
-    Space.globalFunctions T.site (⊤_ Scheme.{u}) T.containsTerminal T.spaceOverIntegers.obj ≃+*
+    Space.globalFunctions T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.spaceOverIntegers.obj ≃+*
       T.spaceGlobalRing :=
   RingEquiv.refl _
 
 /-- The chart diagram of an étale chart of `X` over the identity chart of `Spec A`. -/
-def chartDiagramIdChart (W : SmallEtale T.site (⊤_ Scheme.{u}) T.containsTerminal
+def chartDiagramIdChart (W : SmallEtale T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal
     T.spaceOverIntegers.obj) :
-    ChartDiagram T.site (⊤_ Scheme.{u}) T.containsTerminal T.spaceOverIntegers.obj T.specSpace.obj
+    ChartDiagram T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.spaceOverIntegers.obj T.specSpace.obj
       T.toSpecA.hom where
   U := W
   V := T.idChart
@@ -644,30 +647,30 @@ def chartDiagramIdChart (W : SmallEtale T.site (⊤_ Scheme.{u}) T.containsTermi
 `Γ(Spec A, 𝒪) ⟶ Γ(X, 𝒪_X)` of Stacks 0732 along `p`, after `R ⟶ Γ(Spec A, 𝒪)`, is the
 identification of `R` with the global functions of `X` from which `p` is built. -/
 theorem globalSectionsRingHomSite_modelToSpecGlobal (r : T.modelOverIntegers.ring) :
-    globalSectionsRingHomSite T.site (⊤_ Scheme.{u}) T.containsTerminal T.toSpecA
+    globalSectionsRingHomSite T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.toSpecA
         (T.modelToSpecGlobal r) = T.spaceGlobalRingEquiv (T.modelOverIntegers.equiv r) := by
   apply Subtype.ext
   funext W
-  have h1 := globalSectionsChartEval_globalSectionsRingHomSite T.site (⊤_ Scheme.{u})
+  have h1 := globalSectionsChartEval_globalSectionsRingHomSite T.site (⊤_ AlgebraicGeometry.Scheme.{u})
     T.containsTerminal T.toSpecA (T.chartDiagramIdChart W.unop) (T.modelToSpecGlobal r)
-  have h2 : globalSectionsChartEval T.site (⊤_ Scheme.{u}) T.containsTerminal T.specSpace T.idChart
-      (T.modelToSpecGlobal r) = (Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom r :=
+  have h2 : globalSectionsChartEval T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.specSpace T.idChart
+      (T.modelToSpecGlobal r) = (AlgebraicGeometry.Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom r :=
     (T.modelToSpecGlobal_eval r).trans (T.tildeRingHom_apply r)
-  have h3 := toSpecGlobalFunctions_chart T.site (⊤_ Scheme.{u}) T.containsTerminal
+  have h3 := toSpecGlobalFunctions_chart T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal
     T.spaceOverIntegers T.modelOverIntegers terminalIsTerminal W.unop
-    ((Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom r)
-  have h4 : specGlobalFunctionsGamma T.site (⊤_ Scheme.{u}) T.containsTerminal
+    ((AlgebraicGeometry.Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom r)
+  have h4 : specGlobalFunctionsGamma T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal
       T.spaceOverIntegers T.modelOverIntegers terminalIsTerminal
-      ((Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom r) = T.modelOverIntegers.equiv r :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso T.modelOverIntegers.ring).inv.hom r) = T.modelOverIntegers.equiv r :=
     congrArg T.modelOverIntegers.equiv
-      (Iso.inv_hom_id_apply (Scheme.ΓSpecIso T.modelOverIntegers.ring) r)
-  exact h1.trans ((congrArg (fun x => (Scheme.Γ.map ((BigFppfOver.toScheme T.site (⊤_ Scheme.{u})
+      (Iso.inv_hom_id_apply (AlgebraicGeometry.Scheme.ΓSpecIso T.modelOverIntegers.ring) r)
+  exact h1.trans ((congrArg (fun x => (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme T.site (⊤_ AlgebraicGeometry.Scheme.{u})
     T.containsTerminal).map (T.chartDiagramIdChart W.unop).g).op).hom x) h2).trans
       (h3.symm.trans (congrArg (fun a => a.val (op W.unop)) h4)))
 
 /-- `A = Γ(X, 𝒪_X)` is the ring of global functions of `X` viewed over `Spec ℤ`. -/
 def globalFunctionsOverIntegersEquiv : T.globalFunctions ≃+* T.spaceGlobalRing :=
-  (T.globalFunctionsRingEquiv.trans (globalFunctionsRelocalizeEquiv T.site T.base (⊤_ Scheme.{u})
+  (T.globalFunctionsRingEquiv.trans (globalFunctionsRelocalizeEquiv T.site T.base (⊤_ AlgebraicGeometry.Scheme.{u})
     T.containsBase T.containsTerminal ⟨terminal.from T.base⟩ T.space.obj).symm).trans
     T.spaceGlobalRingEquiv
 
@@ -719,3 +722,4 @@ def globalSectionsTensorLinearEquiv :
 end AlgebraicGeometry.Space.CohomologyVanishingSituation
 
 end
+end Stacks

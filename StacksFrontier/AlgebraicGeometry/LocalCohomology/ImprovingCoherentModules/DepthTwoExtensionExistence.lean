@@ -88,15 +88,17 @@ used here.  So the two are not interchangeable, and
 * [Stacks Project, Tag 0EY0](https://stacks.math.columbia.edu/tag/0EY0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Locally having a dualizing complex -/
 
@@ -109,9 +111,9 @@ interchangeable with `Stacks.Duality.IsDualizingComplex`, which asserts one glob
 complex, and it is stronger than the source's hypothesis that the members of some affine open
 cover have dualizing complexes, since the passage between the two forms is not available in this
 library.  See the implementation notes of this module. -/
-public def LocallyHasDualizingComplex (X : Scheme.{u}) [IsLocallyNoetherian X] : Prop :=
+public def LocallyHasDualizingComplex (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] : Prop :=
   ∀ U : X.affineOpens,
-    letI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+    letI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
     ∃ ω : DerivedCategory (ModuleCat.{u} Γ(X, U.val)), Dualizing.IsDualizingComplex ω
 
 /-! ### The stabilized extension across the subset -/
@@ -132,20 +134,20 @@ because `T` is stable under specialization.
 
 Note that the complement of any such `V` lying in `T` forces `V` to contain the complement of
 `T`, so the third clause pins `ψ` down on the stalks away from `T` whatever the choice of `V`. -/
-public def IsStabilizedOpenExtension {X : Scheme.{u}} (T : Set X) {F G : X.Modules}
+public def IsStabilizedOpenExtension {X : AlgebraicGeometry.Scheme.{u}} (T : Set X) {F G : X.Modules}
     (ψ : F ⟶ G) : Prop :=
-  G.IsCoherent ∧
+  (Root.SheafOfModules.IsCoherent G) ∧
     ∀ x : X, ∃ V : X.Opens, ((V : Set X)ᶜ ⊆ T) ∧ (x ∈ T → x ∉ (V : Set X)) ∧
       (∀ y : X, y ∈ (V : Set X) →
         IsIso (AlgebraicGeometry.SheafOfModules.stalkMap X.ringCatSheaf y ψ)) ∧
-      IsIso ((Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app G)
+      IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app G)
 
 /-! ### The depth-two extension -/
 
 /-- The stalk map of a morphism of sheaves of modules, read in `ModuleCat` over the stalk of
 `𝒪_X`, is invertible as soon as the induced map of abelian-group stalks is: the two are the same
 function. -/
-private lemma isIso_stalkMap_of_isIso_stalkFunctor {X : Scheme.{u}} {M N : X.Modules}
+private lemma isIso_stalkMap_of_isIso_stalkFunctor {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
     (f : M ⟶ N) (x : X)
     (h : IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map f.mapPresheaf)) :
     IsIso (AlgebraicGeometry.SheafOfModules.stalkMap X.ringCatSheaf x f) := by
@@ -156,7 +158,7 @@ private lemma isIso_stalkMap_of_isIso_stalkFunctor {X : Scheme.{u}} {M N : X.Mod
 /-! ### The depth-two extension -/
 
 /-- An isomorphism of abelian-group stalks is one of stalks over the local ring. -/
-private lemma isIso_stalkMap_of_isIso_stalkAb {X : Scheme.{u}} {M N : X.Modules}
+private lemma isIso_stalkMap_of_isIso_stalkAb {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
     (f : M ⟶ N) (x : X) (h : IsIso ((stalkAb X x).map f)) :
     IsIso (AlgebraicGeometry.SheafOfModules.stalkMap X.ringCatSheaf x f) := by
   rw [ConcreteCategory.isIso_iff_bijective] at h ⊢
@@ -170,11 +172,11 @@ of the depth bound carried below: the complement of such an open consists of poi
 where the depth of the stalk is at least two, so the Hartogs-type isomorphism
 [Stacks, Tag 0E9I] applies. -/
 @[ega "IV 19.9.9" "Case k = 2", ega "IV 21.13.4" "partial", sga "6 II 2.2.7.2" "more general"]
-public theorem isIso_unit_of_isDepthTwoExtension {X : Scheme.{u}} [IsLocallyNoetherian X]
+public theorem isIso_unit_of_isDepthTwoExtension {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     {T : Set X} {F G : X.Modules} (φ : F ⟶ G) (hφ : IsDepthTwoExtension T φ)
     (V : X.Opens) (hVT : ((V : Set X))ᶜ ⊆ T) :
-    IsIso ((Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app G) :=
-  letI : G.IsCoherent := hφ.1
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app G) :=
+  letI : (Root.SheafOfModules.IsCoherent G) := hφ.1
   isIso_unit_restrict_pushforward_of_depth_ge_two X G V fun x hx => hφ.2.2 x (hVT hx)
 
 /-- Composing a map which is an isomorphism on the stalks away from `T` with a stabilized open
@@ -186,13 +188,13 @@ depth bound outside an open, applied at an open avoiding the given point of `T`,
 [Stacks, Tag 0EY0] part (3); that part is absent from this library, so it is the hypothesis
 `hdepthOutside` rather than a theorem.  Coherence is part of the stabilized extension. -/
 public theorem isDepthTwoExtension_comp_of_isStabilizedOpenExtension
-    {X : Scheme.{u}} [IsNoetherian X] (T : Set X)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (T : Set X)
     {F F' G : X.Modules} (ρ : F ⟶ F') (ψ : F' ⟶ G)
     (hρ : ∀ x : X, x ∉ T →
       IsIso (AlgebraicGeometry.SheafOfModules.stalkMap X.ringCatSheaf x ρ))
     (hψ : IsStabilizedOpenExtension T ψ)
-    (hdepthOutside : ∀ (V : X.Opens) (H : X.Modules), H.IsCoherent →
-      IsIso ((Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app H) →
+    (hdepthOutside : ∀ (V : X.Opens) (H : X.Modules), (Root.SheafOfModules.IsCoherent H) →
+      IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app H) →
       ∀ y : X, y ∉ (V : Set X) →
         letI : Module (X.presheaf.stalk y)
             (TopCat.Presheaf.stalk (C := Ab.{u}) H.val.presheaf y) :=
@@ -243,10 +245,10 @@ has a dualizing complex by
 The map itself, the clause away from `T` and the depth clause on `T` are proved.  See the
 implementation notes of this module. -/
 public theorem exists_isDepthTwoExtension
-    (X : Scheme.{u}) [IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent]
-    (hdepthOutside : ∀ (V : X.Opens) (H : X.Modules), H.IsCoherent →
-      IsIso ((Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app H) →
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (hdepthOutside : ∀ (V : X.Opens) (H : X.Modules), (Root.SheafOfModules.IsCoherent H) →
+      IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app H) →
       ∀ y : X, y ∉ (V : Set X) →
         letI : Module (X.presheaf.stalk y)
             (TopCat.Presheaf.stalk (C := Ab.{u}) H.val.presheaf y) :=
@@ -267,3 +269,4 @@ public theorem exists_isDepthTwoExtension
 end AlgebraicGeometry
 
 end
+end Stacks

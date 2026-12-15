@@ -87,15 +87,17 @@ types.  The two spellings are bridged by `CategoryTheory.isSheaf_iff_isSheaf_of_
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The slice comparison of Stacks 04M0 on the small étale ringed sites -/
@@ -266,6 +268,7 @@ attribute [local instance]
 /-! ### The sheaf condition of Stacks 03DT in the underlying types -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 03DT, in the underlying types.** The presheaf of Tag 03DS of a quasi-coherent
 module on a scheme `T`, read in the underlying types, is a sheaf for the fpqc topology on the
@@ -275,9 +278,9 @@ This is `AlgebraicGeometry.isSheaf_presheafHom'` transported along
 `AlgebraicGeometry.quasiCoherentPresheafIsoPresheafHom`, which identifies that presheaf with the
 presheaf of module homomorphisms out of the structure sheaf; the transport happens in the
 underlying types, where the sheaf condition is the one of Tag 023T. -/
-theorem quasiCoherentPresheafForget_isSheaf_fpqc (T : Scheme.{u}) :
+theorem quasiCoherentPresheafForget_isSheaf_fpqc (T : AlgebraicGeometry.Scheme.{u}) :
     ∀ (M : T.Modules) (_ : M.IsQuasicoherent),
-      Presieve.IsSheaf (Scheme.fpqcTopology.{u}.over T)
+      Presieve.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over T)
         (quasiCoherentPresheafFunctor T M ⋙ CategoryTheory.forget AddCommGrpCat.{u}) :=
   fun M hM =>
     (CategoryTheory.isSheaf_iff_isSheaf_of_type _ _).1
@@ -286,13 +289,13 @@ theorem quasiCoherentPresheafForget_isSheaf_fpqc (T : Scheme.{u}) :
 
 namespace Space.SmallEtale
 
-open _root_.AlgebraicGeometry.Space
+open _root_.Stacks.AlgebraicGeometry.Space
 
 /-- **The presheaf of Tag 03DS of a quasi-coherent module on the scheme of an étale chart is a
 sheaf on the slice of the small étale site at that chart.**  This is
 `AlgebraicGeometry.Space.SmallEtale.isSheaf_sliceAssociatedPresheaf` with its instance of
 Stacks 03DT discharged. -/
-theorem isSheaf_sliceAssociatedPresheaf' (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isSheaf_sliceAssociatedPresheaf' (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (Y : SmallEtale B S hS F) :
     ∀ (M : (chartScheme Y).Modules) (_ : M.IsQuasicoherent),
       Presheaf.IsSheaf ((topology B S hS F).over Y)
@@ -304,9 +307,9 @@ theorem isSheaf_sliceAssociatedPresheaf' (B : BigFppfSite.{u}) (S : Scheme.{u})
 Tag 03DU of a quasi-coherent module on the chart's scheme.**  This is
 `AlgebraicGeometry.Space.SmallEtale.exists_sliceAssociatedModule_iso_free` with its instance of
 Stacks 03DT discharged. -/
-theorem exists_sliceAssociatedModule_iso_free' (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_sliceAssociatedModule_iso_free' (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-    (Y : SmallEtale B S hS F) (hY : IsAffine (chartScheme Y)) (I : Type u) :
+    (Y : SmallEtale B S hS F) (hY : AlgebraicGeometry.IsAffine (chartScheme Y)) (I : Type u) :
     ∃ (M : (chartScheme Y).Modules) (_ : M.IsQuasicoherent)
       (hM : Presheaf.IsSheaf ((topology B S hS F).over Y)
         (Stacks.Sites.associatedPresheaf (chartScheme Y) M (sliceToOver B S hS F Y))),
@@ -320,3 +323,4 @@ end Space.SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -49,15 +49,17 @@ metavariables.  With them implicit the caller would be back to solving for all e
 and sixteen maps while checking the fields, which is the cost the bundles exist to split.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped CategoryTheory.Prod
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (P : C ⥤ D)
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] (P : C ⥤ D)
   (A : C × C ⥤ C) (B : D × D ⥤ D)
 
 /-! ### The five bundles -/
@@ -148,7 +150,7 @@ lemma bifunctor_comparison_assoc_of_bundles {α : A ⋙ P ⟶ P.prod P ⋙ B} {X
     {cXYZ : B.obj (XY, Z') ⟶ XYZ} {cX_YZ : B.obj (X', YZ) ⟶ X_YZ} {gB : XYZ ⟶ X_YZ}
     {nXY : P.obj XY' ⟶ XY} {nYZ : P.obj YZ' ⟶ YZ}
     {nXYZ : P.obj XYZ' ⟶ XYZ} {nX_YZ : P.obj X_YZ' ⟶ X_YZ}
-    (hmono : Mono (B.map (nX ×ₘ (B.map (nY ×ₘ nZ) ≫ cYZ)) ≫ cX_YZ))
+    (hmono : CategoryTheory.Mono (B.map (nX ×ₘ (B.map (nY ×ₘ nZ) ≫ cYZ)) ≫ cX_YZ))
     (laws : AssocModelLaws P A B aA aB aBP nX nY nZ cA cA' cA'' cA''' gA cXY cYZ cXYZ cX_YZ gB)
     (pairs : AssocModelPairs P A B α nX nY nZ cA cA' cXY cYZ nXY nYZ)
     (left : AssocModelTripleLeft P A B α nZ cA'' cXYZ nXY nXYZ)
@@ -162,3 +164,4 @@ lemma bifunctor_comparison_assoc_of_bundles {α : A ⋙ P ⟶ P.prod P ⋙ B} {X
 end CategoryTheory
 
 end
+end Stacks

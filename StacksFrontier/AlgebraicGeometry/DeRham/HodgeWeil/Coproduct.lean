@@ -64,13 +64,13 @@ obtains it from axiom (A1).
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
 open Stacks.Cohomology.GlobalKunneth (baseRing baseSections)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule)
 open Stacks.Cohomology.LerayCupPairing (lerayCohomologyIso restrictGlobal)
 open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces (pushforwardComparisonQ)
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces (pushforwardComplex)
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent)
 
 universe u
 
@@ -261,30 +261,30 @@ sections to `ι(ι⁻¹W) = W`. -/
 theorem bijective_relativeDifferentialFormsPullback_of_le_opensRange {X Y S : Scheme.{u}}
     (ι : Y ⟶ X) [IsOpenImmersion ι] (π : X ⟶ S) (π' : Y ⟶ S) (w : ι ≫ π = π' ≫ 𝟙 S) (d : ℤ)
     (W : X.Opens) (hW : W ≤ ι.opensRange) :
-    Function.Bijective (relativeDifferentialFormsPullback ι π π' (𝟙 S) w d W) := by
+    Function.Bijective (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback ι π π' (𝟙 S) w d W) := by
   obtain rfl : π' = ι ≫ π := by simpa using w.symm
-  have := isIso_relativeDifferentialFormsMap_of_etale ι π (ι ≫ π) (𝟙 S) w d
+  have := AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale ι π (ι ≫ π) (𝟙 S) w d
   have hmap : Function.Bijective (Scheme.Modules.Hom.app
-      (relativeDifferentialFormsMap ι π (ι ≫ π) (𝟙 S) w d) (ι ⁻¹ᵁ W)) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap ι π (ι ≫ π) (𝟙 S) w d) (ι ⁻¹ᵁ W)) :=
     ConcreteCategory.bijective_of_isIso _
   have himg : ι ''ᵁ ι ⁻¹ᵁ W = W := by
     rwa [ι.image_preimage_eq_opensRange_inf, inf_eq_right]
-  have hres : Function.Bijective ((relativeDifferentialForms π d).presheaf.map
+  have hres : Function.Bijective ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d).presheaf.map
       (homOfLE (ι.image_preimage_le W)).op) := by
     rw [show homOfLE (ι.image_preimage_le W) = eqToHom himg from Subsingleton.elim _ _,
       eqToHom_op]
     exact ConcreteCategory.bijective_of_isIso _
   have he : Function.Bijective (Scheme.Modules.Hom.app
       ((Scheme.Modules.restrictFunctorIsoPullback ι).inv.app
-        (relativeDifferentialForms π d)) (ι ⁻¹ᵁ W)) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d)) (ι ⁻¹ᵁ W)) :=
     ConcreteCategory.bijective_of_isIso _
   have hcomp : (Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctorIsoPullback ι).inv.app
-      (relativeDifferentialForms π d)) (ι ⁻¹ᵁ W)) ∘
-        Stacks.Tag01VSPullbackTensor.modulesPullbackUnit ι (relativeDifferentialForms π d) W =
-      (relativeDifferentialForms π d).presheaf.map (homOfLE (ι.image_preimage_le W)).op :=
-    funext (Scheme.Modules.restrictFunctorIsoPullback_inv_unit ι _ W)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d)) (ι ⁻¹ᵁ W)) ∘
+        Stacks.Tag01VSPullbackTensor.modulesPullbackUnit ι (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d) W =
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d).presheaf.map (homOfLE (ι.image_preimage_le W)).op :=
+    funext (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_inv_unit ι _ W)
   have hunit : Function.Bijective
-      (Stacks.Tag01VSPullbackTensor.modulesPullbackUnit ι (relativeDifferentialForms π d) W) :=
+      (Stacks.Tag01VSPullbackTensor.modulesPullbackUnit ι (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d) W) :=
     (Function.Bijective.of_comp_iff' he _).mp (hcomp ▸ hres)
   exact hmap.comp hunit
 
@@ -294,46 +294,46 @@ open Scheme.Hom in
 open `W` with the pairs of forms on `U` over `U ∩ W` and on `V` over `V ∩ W`. -/
 theorem bijective_relativeDifferentialFormsPullback_prod {X S : Scheme.{u}} (π : X ⟶ S)
     {U V : X.Opens} (hdisj : U ⊓ V = ⊥) (hcov : U ⊔ V = ⊤) (d : ℤ) (W : X.Opens) :
-    Function.Bijective fun ω : Γ(relativeDifferentialForms π d, W) =>
-      (relativeDifferentialFormsPullback U.ι π (U.ι ≫ π) (𝟙 S) (Category.comp_id _).symm d W ω,
-        relativeDifferentialFormsPullback V.ι π (V.ι ≫ π) (𝟙 S) (Category.comp_id _).symm d W
+    Function.Bijective fun ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d, W) =>
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback U.ι π (U.ι ≫ π) (𝟙 S) (Category.comp_id _).symm d W ω,
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback V.ι π (V.ι ≫ π) (𝟙 S) (Category.comp_id _).symm d W
           ω) := by
   have hpre : ∀ T : X.Opens, T.ι ⁻¹ᵁ (W ⊓ T) = T.ι ⁻¹ᵁ W := fun T => by
     ext x
     exact ⟨fun hx => hx.1, fun hx => ⟨hx, x.property⟩⟩
   have hR : ∀ T : X.Opens, Function.Bijective
-      ((relativeDifferentialForms (T.ι ≫ π) d).presheaf.map
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (T.ι ≫ π) d).presheaf.map
         (homOfLE (show T.ι ⁻¹ᵁ (W ⊓ T) ≤ T.ι ⁻¹ᵁ W from fun _ hz => hz.1)).op) := fun T => by
     rw [show homOfLE (show T.ι ⁻¹ᵁ (W ⊓ T) ≤ T.ι ⁻¹ᵁ W from fun _ hz => hz.1) =
       eqToHom (hpre T) from Subsingleton.elim _ _, eqToHom_op]
     exact ConcreteCategory.bijective_of_isIso _
-  have hP : ∀ T : X.Opens, Function.Bijective (relativeDifferentialFormsPullback T.ι π
+  have hP : ∀ T : X.Opens, Function.Bijective (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback T.ι π
       (T.ι ≫ π) (𝟙 S) (Category.comp_id _).symm d (W ⊓ T)) := fun T =>
     bijective_relativeDifferentialFormsPullback_of_le_opensRange T.ι π (T.ι ≫ π)
       (Category.comp_id _).symm d (W ⊓ T) (by rw [Scheme.Opens.opensRange_ι]; exact inf_le_right)
   have hW : W ⊓ U ⊔ W ⊓ V = W := by rw [← inf_sup_left, hcov, inf_top_eq]
   have hUV : W ⊓ U ⊓ (W ⊓ V) = ⊥ := by rw [inf_inf_inf_comm, hdisj, inf_bot_eq]
   have hsplit := bijective_map_prod_of_disjoint
-    (⟨(relativeDifferentialForms π d).presheaf, (relativeDifferentialForms π d).isSheaf⟩ :
+    (⟨(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d).presheaf, (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d).isSheaf⟩ :
       TopCat.Sheaf AddCommGrpCat.{u} X) hUV hW inf_le_left inf_le_left
-  have hcomp : Prod.map ((relativeDifferentialForms (U.ι ≫ π) d).presheaf.map
+  have hcomp : Prod.map ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (U.ι ≫ π) d).presheaf.map
         (homOfLE (show U.ι ⁻¹ᵁ (W ⊓ U) ≤ U.ι ⁻¹ᵁ W from fun _ hz => hz.1)).op)
-      ((relativeDifferentialForms (V.ι ≫ π) d).presheaf.map
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (V.ι ≫ π) d).presheaf.map
         (homOfLE (show V.ι ⁻¹ᵁ (W ⊓ V) ≤ V.ι ⁻¹ᵁ W from fun _ hz => hz.1)).op) ∘
-      (fun ω : Γ(relativeDifferentialForms π d, W) =>
-        (relativeDifferentialFormsPullback U.ι π (U.ι ≫ π) (𝟙 S) (Category.comp_id _).symm d W ω,
-          relativeDifferentialFormsPullback V.ι π (V.ι ≫ π) (𝟙 S) (Category.comp_id _).symm d W
+      (fun ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d, W) =>
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback U.ι π (U.ι ≫ π) (𝟙 S) (Category.comp_id _).symm d W ω,
+          AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback V.ι π (V.ι ≫ π) (𝟙 S) (Category.comp_id _).symm d W
             ω)) =
-      Prod.map (relativeDifferentialFormsPullback U.ι π (U.ι ≫ π) (𝟙 S)
+      Prod.map (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback U.ι π (U.ι ≫ π) (𝟙 S)
           (Category.comp_id _).symm d (W ⊓ U))
-        (relativeDifferentialFormsPullback V.ι π (V.ι ≫ π) (𝟙 S)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback V.ι π (V.ι ≫ π) (𝟙 S)
           (Category.comp_id _).symm d (W ⊓ V)) ∘
-      (fun ω : Γ(relativeDifferentialForms π d, W) =>
-        ((relativeDifferentialForms π d).presheaf.map (homOfLE inf_le_left).op ω,
-          (relativeDifferentialForms π d).presheaf.map (homOfLE inf_le_left).op ω)) :=
-    funext fun ω => Prod.ext (relativeDifferentialFormsPullback_map U.ι π (U.ι ≫ π) (𝟙 S) _ d
+      (fun ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d, W) =>
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d).presheaf.map (homOfLE inf_le_left).op ω,
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d).presheaf.map (homOfLE inf_le_left).op ω)) :=
+    funext fun ω => Prod.ext (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_map U.ι π (U.ι ≫ π) (𝟙 S) _ d
         inf_le_left ω).symm
-      (relativeDifferentialFormsPullback_map V.ι π (V.ι ≫ π) (𝟙 S) _ d inf_le_left ω).symm
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_map V.ι π (V.ι ≫ π) (𝟙 S) _ d inf_le_left ω).symm
   exact (Function.Bijective.of_comp_iff' ((hR U).prodMap (hR V)) _).mp
     (hcomp ▸ ((hP U).prodMap (hP V)).comp hsplit)
 
@@ -370,9 +370,9 @@ theorem isIso_biprod_lift_formsSinglePushforward {U V : Z.Opens} (hdisj : U ⊓ 
           0).val.app W x,
         ((formsSinglePushforward V.ι (V.ι ≫ f) f (𝟙 S) (Category.comp_id _).symm p).f
           0).val.app W x)) =
-        fun ω => (Scheme.Hom.relativeDifferentialFormsPullback U.ι f (U.ι ≫ f) (𝟙 S)
+        fun ω => (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback U.ι f (U.ι ≫ f) (𝟙 S)
             (Category.comp_id _).symm (p : ℤ) W.unop ω,
-          Scheme.Hom.relativeDifferentialFormsPullback V.ι f (V.ι ≫ f) (𝟙 S)
+          AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback V.ι f (V.ι ≫ f) (𝟙 S)
             (Category.comp_id _).symm (p : ℤ) W.unop ω) :=
       funext fun x => Prod.ext (formsSinglePushforward_f_zero_val_app _ _ _ _ _ p W x)
         (formsSinglePushforward_f_zero_val_app _ _ _ _ _ p W x)
@@ -380,10 +380,10 @@ theorem isIso_biprod_lift_formsSinglePushforward {U V : Z.Opens} (hdisj : U ⊓ 
   · have h₀ := subsingleton_formsSingle_X f p hn W
     have h₁ := subsingleton_pushforwardComplex_single_X
       (inverseImageBaseMap U.ι (U.ι ≫ f) f (𝟙 S) (Category.comp_id _).symm)
-      ((Scheme.Hom.deRhamComplex (U.ι ≫ f)).X p) hn W
+      ((AlgebraicGeometry.Scheme.Hom.deRhamComplex (U.ι ≫ f)).X p) hn W
     have h₂ := subsingleton_pushforwardComplex_single_X
       (inverseImageBaseMap V.ι (V.ι ≫ f) f (𝟙 S) (Category.comp_id _).symm)
-      ((Scheme.Hom.deRhamComplex (V.ι ≫ f)).X p) hn W
+      ((AlgebraicGeometry.Scheme.Hom.deRhamComplex (V.ι ≫ f)).X p) hn W
     exact ⟨fun _ _ _ => @Subsingleton.elim _ h₀ _ _,
       fun _ => ⟨0, Prod.ext (@Subsingleton.elim _ h₁ _ _) (@Subsingleton.elim _ h₂ _ _)⟩⟩
 
@@ -392,7 +392,7 @@ theorem isIso_biprod_lift_formsSinglePushforward {U V : Z.Opens} (hdisj : U ⊓ 
 with `H^q(U, Ω^p_{U/S}) × H^q(V, Ω^p_{V/S})`. -/
 theorem bijective_hodgePullback_prod_of_disjoint {U V : Z.Opens} (hdisj : U ⊓ V = ⊥)
     (hcov : U ⊔ V = ⊤) (p : ℕ) (q : ℤ) :
-    Function.Bijective fun x : hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q =>
+    Function.Bijective fun x : hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q =>
       (hodgePullback U.ι (U.ι ≫ f) f (𝟙 S) (Category.comp_id _).symm p q x,
         hodgePullback V.ι (V.ι ≫ f) f (𝟙 S) (Category.comp_id _).symm p q x) := by
   have hc : ∀ {T T' : Z.Opens}, T ⊓ T' = ⊥ → T ⊔ T' = ⊤ → Topology.IsClosedEmbedding
@@ -424,7 +424,7 @@ theorem bijective_hodgePullback_prod_of_disjoint {U V : Z.Opens} (hdisj : U ⊓ 
 scheme the open `⊤` is disjoint from itself, so the diagonal `x ↦ (x|_⊤, x|_⊤)` is bijective,
 which forces the group to be trivial. -/
 theorem subsingleton_hodgeCohomologyComponent_of_isEmpty [IsEmpty Z] (p : ℕ) (q : ℤ) :
-    Subsingleton (hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q) := by
+    Subsingleton (hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q) := by
   have hbot : (⊤ : Z.Opens) = ⊥ := Opens.ext (Set.eq_empty_of_isEmpty _)
   have h := bijective_hodgePullback_prod_of_disjoint f (U := ⊤) (V := ⊤)
     (by rw [inf_idem, hbot]) (sup_idem _) p q
@@ -449,7 +449,7 @@ variable {X X' Y Z S : Scheme.{u}}
 the morphism itself. -/
 theorem hodgePullback_congr {S' : Scheme.{u}} {g₁ g₂ : X' ⟶ X} (hg : g₁ = g₂) (f' : X' ⟶ S')
     (f : X ⟶ S) (g : S' ⟶ S) (w₁ : g₁ ≫ f = f' ≫ g) (w₂ : g₂ ≫ f = f' ≫ g) (p : ℕ) (q : ℤ)
-    (x : hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q) :
+    (x : hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q) :
     hodgePullback g₁ f' f g w₁ p q x = hodgePullback g₂ f' f g w₂ p q x := by
   subst hg
   rfl
@@ -474,8 +474,8 @@ theorem bijective_hodgePullback_of_isIso (e : X' ⟶ X) [IsIso e] (fX : X ⟶ S)
 followed by a bijection (the pullback along the isomorphism onto the image). -/
 private theorem exists_bijective_hodgePullback_eq_comp_opensRange (f : Z ⟶ S) (fX : X ⟶ S)
     (i : X ⟶ Z) [IsOpenImmersion i] (wi : i ≫ f = fX ≫ 𝟙 S) (p : ℕ) (q : ℤ) :
-    ∃ e : hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras (i.opensRange.ι ≫ f)) p q →
-        hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras fX) p q, Function.Bijective e ∧
+    ∃ e : hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (i.opensRange.ι ≫ f)) p q →
+        hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras fX) p q, Function.Bijective e ∧
       ∀ x, hodgePullback i fX f (𝟙 S) wi p q x = e (hodgePullback i.opensRange.ι
         (i.opensRange.ι ≫ f) f (𝟙 S) (Category.comp_id _).symm p q x) := by
   have wi' : i.isoOpensRange.hom ≫ (i.opensRange.ι ≫ f) = fX ≫ 𝟙 S := by
@@ -495,7 +495,7 @@ complementary opens, and Hodge cohomology splits along such a decomposition. -/
 theorem bijective_hodgePullback_prod_of_isColimit (f : Z ⟶ S) (fX : X ⟶ S) (fY : Y ⟶ S)
     (i : X ⟶ Z) (j : Y ⟶ Z) (hc : IsColimit (BinaryCofan.mk i j))
     (wi : i ≫ f = fX ≫ 𝟙 S) (wj : j ≫ f = fY ≫ 𝟙 S) (p : ℕ) (q : ℤ) :
-    Function.Bijective fun x : hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q =>
+    Function.Bijective fun x : hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q =>
       (hodgePullback i fX f (𝟙 S) wi p q x, hodgePullback j fY f (𝟙 S) wj p q x) := by
   let e := hc.coconePointUniqueUpToIso (coprodIsCoprod X Y)
   have hi : coprod.inl ≫ e.inv = i :=
@@ -524,7 +524,7 @@ theorem bijective_hodgePullback_prod_of_isColimit (f : Z ⟶ S) (fX : X ⟶ S) (
   have hsplit := bijective_hodgePullback_prod_of_disjoint f hdisj hcov p q
   obtain ⟨ei, hei, ki⟩ := exists_bijective_hodgePullback_eq_comp_opensRange f fX i wi p q
   obtain ⟨ej, hej, kj⟩ := exists_bijective_hodgePullback_eq_comp_opensRange f fY j wj p q
-  have he : (fun x : hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q =>
+  have he : (fun x : hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q =>
       (hodgePullback i fX f (𝟙 S) wi p q x, hodgePullback j fY f (𝟙 S) wj p q x)) =
       Prod.map ei ej ∘
       fun x => (hodgePullback i.opensRange.ι (i.opensRange.ι ≫ f) f (𝟙 S)

@@ -50,7 +50,7 @@ variable {C C' : Type*} [Category C] [Abelian C] [Category C'] [Abelian C'] [Has
 
 /-- **An exact functor commuting with `G` commutes with transport along `G`.** -/
 theorem transport_map {X Y : C} {X' Y' : C'} (eX : X' ≅ G.obj X) (eY : Y' ≅ G.obj Y) {n : ℕ}
-    (y : Ext X Y n) :
+    (y : CategoryTheory.Abelian.Ext X Y n) :
     transport G (E'.map eX.hom ≫ β.inv.app X) (β.hom.app Y ≫ E'.map eY.inv) n
         (y.mapExactFunctor E) =
       (transport G eX.hom eY.inv n y).mapExactFunctor E' := by
@@ -69,7 +69,7 @@ end Abstract
 
 /-- The Yoneda product of `m • x` and `n • y` is `(m * n) • (x ∘ y)`. -/
 theorem nsmul_comp_nsmul {C : Type*} [Category C] [Abelian C] [HasExt C] {X Y Z : C} {a b c : ℕ}
-    (x : Ext X Y a) (y : Ext Y Z b) (h : a + b = c) (m n : ℕ) :
+    (x : CategoryTheory.Abelian.Ext X Y a) (y : CategoryTheory.Abelian.Ext Y Z b) (h : a + b = c) (m n : ℕ) :
     (m • x).comp (n • y) h = (m * n) • x.comp y h := by
   have h1 : (m • x).comp (n • y) h = m • x.comp (n • y) h :=
     map_nsmul ((n • y).postcomp X h) m x
@@ -84,7 +84,7 @@ variable {k : Type u} [Field k] {N : ℕ} {ζ : k} (hζ : IsPrimitiveRoot ζ N) 
 
 /-- The Kummer flag class of `d` divisor data with every unit raised to the power `e`. -/
 def kummerFlagClassPow (e : ℕ) : {d : ℕ} → (D : Fin d → DivisorDatum U) →
-    Ext (flagSheaf (N := N) D) (unitSheaf (X := U) N) (2 * d)
+    CategoryTheory.Abelian.Ext (flagSheaf (N := N) D) (unitSheaf (X := U) N) (2 * d)
   | 0, _ => Ext.mk₀ (𝟙 _)
   | d + 1, D => ((kummerFlagClassPow e (fun m => D m.succ)).mapExactFunctor
       (closedRestriction (N := N) (D 0).i)).comp

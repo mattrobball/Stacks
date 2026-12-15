@@ -53,16 +53,18 @@ exactness, which needs `f` to be a closed immersion, is not needed and is not in
   [Tag 03D3](https://stacks.math.columbia.edu/tag/03D3), its adjunction.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- The inverse image of sheaves of modules along an arbitrary morphism of algebraic spaces
@@ -159,7 +161,7 @@ the small étale site of `Y`, for an arbitrary morphism `f`. -/
 theorem injective_directImageKernelIdeal_f_val_app (f : X ⟶ Y)
     (U : (SmallEtale B S hS Y.obj)ᵒᵖ) :
     Function.Injective ((directImageKernelIdealComplex B S hS f).f.val.app U) :=
-  _root_.SheafOfModules.injective_val_app_of_isLimit_kernelFork
+  SheafOfModules.injective_val_app_of_isLimit_kernelFork
     (isLimitKernelFork_directImageKernelIdeal B S hS f) U
 
 /-- **A section of `f_*f⁻¹𝒪_Y` killed by `f_*f⁻¹(f♯)` comes from `f_*f⁻¹𝓘_f`**, for an
@@ -169,9 +171,10 @@ theorem mem_range_directImageKernelIdeal_f_val_app (f : X ⟶ Y)
     {x : (directImageKernelIdealComplex B S hS f).X₂.val.obj U}
     (hx : (directImageKernelIdealComplex B S hS f).g.val.app U x = 0) :
     x ∈ LinearMap.range ((directImageKernelIdealComplex B S hS f).f.val.app U).hom :=
-  _root_.SheafOfModules.mem_range_val_app_of_isLimit_kernelFork
+  SheafOfModules.mem_range_val_app_of_isLimit_kernelFork
     (isLimitKernelFork_directImageKernelIdeal B S hS f) U hx
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

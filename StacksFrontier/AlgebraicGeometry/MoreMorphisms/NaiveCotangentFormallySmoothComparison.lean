@@ -230,10 +230,10 @@ of [Stacks Project, Tag 0D0J]; in every other degree the target is a zero object
 No hypothesis on `g` is used: the map exists for every morphism of schemes, and formal
 smoothness enters only in `quasiIso_naiveCotangentToDifferentialsSingle`. -/
 noncomputable def naiveCotangentToDifferentialsSingle :
-    Scheme.naiveCotangentComplex g ⟶ differentialsSingle g :=
-  homToSingleHomology (Scheme.naiveCotangentComplex g) 0 1 (by simp)
-    (Scheme.naiveCotangentComplex_isZero_X g 1 (by decide) (by decide))
-    (Scheme.naiveCotangentComplexHomologyZeroIso g)
+    AlgebraicGeometry.Scheme.naiveCotangentComplex g ⟶ differentialsSingle g :=
+  homToSingleHomology (AlgebraicGeometry.Scheme.naiveCotangentComplex g) 0 1 (by simp)
+    (AlgebraicGeometry.Scheme.naiveCotangentComplex_isZero_X g 1 (by decide) (by decide))
+    (AlgebraicGeometry.Scheme.naiveCotangentComplexHomologyZeroIso g)
 
 /-- **The 0D0L input of [Stacks Project, Tag 0FV4].**  For a formally smooth morphism of schemes
 `g : P ⟶ Y` the canonical chain map `NL_{P/Y} ⟶ Ω_{P/Y}[0]` is a quasi-isomorphism: the naive

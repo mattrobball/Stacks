@@ -161,10 +161,11 @@ neither follows from 08MU or 08MR in one step:
 * [Stacks Project, Tag 08MQ](https://stacks.math.columbia.edu/tag/08MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
@@ -290,7 +291,7 @@ def IsFlatLiftCorrespondence (i : RingedToposHom X X') (t : RingedToposHom S S')
       (HasFlatLift i f' hi F → IsIso (idealTensorComparison i t f f' hi ht comm F)) ∧
         (IsIso (idealTensorComparison i t f f' hi ht comm F) →
           (HasFlatLift i f' hi F ↔
-            ∃ E : Abelian.YonedaExtension
+            ∃ E : CategoryTheory.Abelian.YonedaExtension
                 ((SheafOfModules.restrictScalars
                   (show Stacks.SheafOfModules.Tensor.ringSheaf X'.O ⟶
                       Stacks.SheafOfModules.Tensor.ringSheaf
@@ -397,3 +398,4 @@ end FlatLift
 end Deformation.ToposThickening
 
 end
+end Stacks

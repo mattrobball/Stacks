@@ -60,6 +60,7 @@ fix the spelling once, and every later statement is phrased through them.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance]
@@ -68,15 +69,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open QuasiCoherentDescent (reprSpaceMap)
+open _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent (reprSpaceMap)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The diagram of identity charts over a morphism of represented algebraic spaces. -/
 abbrev reprIdChartDiagram {T' T : BigFppfOver B S hS} (g : T' ⟶ T) :
@@ -185,10 +187,10 @@ theorem chartDiagramRestrict_reprIdChartDiagram_comp {T'' T' T : BigFppfOver B S
         (chartDiagramRestrict B S hS (reprSpaceMap B S hS g) (reprIdChartDiagram B S hS g) a) =
       chartDiagramRestrict B S hS (reprSpaceMap B S hS l) (reprIdChartDiagram B S hS l) a := by
   subst hl
-  change ((forget₂ CommRingCat RingCat).map (Scheme.Γ.map
-      ((BigFppfOver.toScheme B S hS).map g).op) ≫ (forget₂ CommRingCat RingCat).map (Scheme.Γ.map
+  change ((forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Γ.map
+      ((BigFppfOver.toScheme B S hS).map g).op) ≫ (forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Γ.map
       ((BigFppfOver.toScheme B S hS).map k).op)).hom a = ((forget₂ CommRingCat RingCat).map
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (k ≫ g)).op)).hom a
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (k ≫ g)).op)).hom a
   rw [← Functor.map_comp, ← Functor.map_comp, ← op_comp, ← Functor.map_comp]
 
 /-- The ring of regular functions on the identity chart of a represented algebraic space. -/
@@ -345,10 +347,10 @@ theorem reprBaseChange_eq {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
 /-- **The base-change comparison of a quasi-coherent module over identity charts of affine
 represented algebraic spaces is bijective.** -/
 theorem bijective_reprBaseChange {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (M : Modules.{u, u} B S hS (representedAlgebraicSpace B S hS T).obj
-      (representedAlgebraicSpace B S hS T).property) (hM : M.IsQuasicoherentOnSite) :
+      (representedAlgebraicSpace B S hS T).property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     Function.Bijective (reprBaseChange B S hS g M) := by
   have h := bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite B S hS _ M hM
     (reprIdChartDiagram B S hS g) hT' hT
@@ -517,8 +519,8 @@ abbrev reprFamilyAlgebra {U : BigFppfOver B S hS} {K : Type*} {T : K → BigFppf
 the value of a morphism of modules.** -/
 theorem exists_hom_of_linearMap_of_isTerminal {X : AlgebraicSpaces B S hS}
     {t : SmallEtale B S hS X.obj} (ht : IsTerminal t)
-    (haff : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj t))
-    {M N : Modules.{u, u} B S hS X.obj X.property} (hM : M.IsQuasicoherentOnSite)
+    (haff : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj t))
+    {M N : Modules.{u, u} B S hS X.obj X.property} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (P : M.Presentation)
     (φ : M.val.obj (op t) →ₗ[chartRing B S hS X.obj X.property t] N.val.obj (op t)) :
     ∃ u : M ⟶ N, ∀ x, u.val.app (op t) x = φ x := by
@@ -613,7 +615,7 @@ theorem conjHom_eq_reprTriangle {T'' T' T : BigFppfOver B S hS}
       (representedAlgebraicSpace B S hS T).property}
     (α : (modulePullback B S hS (reprSpaceMap B S hS g)).obj M ⟶
       (modulePullback B S hS (reprSpaceMap B S hS g)).obj N) :
-    Functor.conjHom (modulePullbackTriangle B S hS (reprSpaceMap_comp_eq B S hS k g hl)) α =
+    CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (reprSpaceMap_comp_eq B S hS k g hl)) α =
       (reprTriangle B S hS k g hl M).hom ≫ (modulePullback B S hS (reprSpaceMap B S hS k)).map α ≫
         (reprTriangle B S hS k g hl N).inv := rfl
 
@@ -623,9 +625,9 @@ variable {T : BigFppfOver B S hS}
 
 /-- **A quasi-coherent module on an affine represented algebraic space has a global
 presentation.** -/
-theorem nonempty_presentation_of_isAffine (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+theorem nonempty_presentation_of_isAffine (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (M : Modules.{u, u} B S hS (representedAlgebraicSpace B S hS T).obj
-      (representedAlgebraicSpace B S hS T).property) (hM : M.IsQuasicoherentOnSite) :
+      (representedAlgebraicSpace B S hS T).property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     Nonempty M.Presentation := by
   obtain ⟨P⟩ := nonempty_presentation_modulePullback_chartToSpace_of_isAffine B S hS
     (representedAlgebraicSpace B S hS T) M hM (idEtaleChart B S hS T) hT
@@ -658,9 +660,9 @@ theorem reprFree_hom_ext {I : Type u}
 
 /-- **A morphism of modules out of a quasi-coherent module on an affine represented algebraic
 space is determined by its value over the identity chart.** -/
-theorem reprHom_ext_of_isAffine (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+theorem reprHom_ext_of_isAffine (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     {M N : Modules.{u, u} B S hS (representedAlgebraicSpace B S hS T).obj
-      (representedAlgebraicSpace B S hS T).property} (hM : M.IsQuasicoherentOnSite) {u v : M ⟶ N}
+      (representedAlgebraicSpace B S hS T).property} (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {u v : M ⟶ N}
     (h : ∀ x, u.val.app (op (idEtaleChart B S hS T)) x = v.val.app (op (idEtaleChart B S hS T)) x) :
     u = v := by
   obtain ⟨P⟩ := nonempty_presentation_of_isAffine B S hS hT M hM
@@ -670,10 +672,10 @@ theorem reprHom_ext_of_isAffine (hT : IsAffine ((BigFppfOver.toScheme B S hS).ob
 /-- **A morphism out of the inverse image of a quasi-coherent module along a morphism of
 affine represented algebraic spaces is determined by its values on the chart sections.** -/
 theorem reprPullback_hom_ext {T' : BigFppfOver B S hS} (g : T' ⟶ T)
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     {M : Modules.{u, u} B S hS (representedAlgebraicSpace B S hS T).obj
-      (representedAlgebraicSpace B S hS T).property} (hM : M.IsQuasicoherentOnSite)
+      (representedAlgebraicSpace B S hS T).property} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     {N : Modules.{u, u} B S hS (representedAlgebraicSpace B S hS T').obj
       (representedAlgebraicSpace B S hS T').property}
     {v w : (modulePullback B S hS (reprSpaceMap B S hS g)).obj M ⟶ N}
@@ -690,13 +692,13 @@ theorem reprPullback_hom_ext {T' : BigFppfOver B S hS} (g : T' ⟶ T)
 /-- **Fpqc descent of morphisms of quasi-coherent modules along a finite family of affine
 represented morphisms into an affine represented algebraic space.**  The overlaps are given by
 affine objects `P j k` with projections whose rings are pushouts. -/
-theorem exists_hom_of_reprFamily (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+theorem exists_hom_of_reprFamily (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     {ι : Type*} [Finite ι] {U : ι → BigFppfOver B S hS}
-    (hU : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (U j))) (g : ∀ j, U j ⟶ T)
+    (hU : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U j))) (g : ∀ j, U j ⟶ T)
     (hff : letI := reprFamilyAlgebra B S hS g
       Module.FaithfullyFlat (reprRing B S hS T) (∀ j, reprRing B S hS (U j)))
     (P : ι → ι → BigFppfOver B S hS)
-    (hP : ∀ j k, IsAffine ((BigFppfOver.toScheme B S hS).obj (P j k)))
+    (hP : ∀ j k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (P j k)))
     (p : ∀ j k, P j k ⟶ U j) (q : ∀ j k, P j k ⟶ U k)
     (hpq : ∀ j k, q j k ≫ g k = p j k ≫ g j)
     (hpush : ∀ j k, letI := reprAlgebra B S hS (g j); letI := reprAlgebra B S hS (g k)
@@ -706,12 +708,12 @@ theorem exists_hom_of_reprFamily (hT : IsAffine ((BigFppfOver.toScheme B S hS).o
         (reprRestrictAlgHom B S hS (q j k) (g k) (hpq j k))))
     {M N : Modules.{u, u} B S hS (representedAlgebraicSpace B S hS T).obj
       (representedAlgebraicSpace B S hS T).property}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (α : ∀ j, (modulePullback B S hS (reprSpaceMap B S hS (g j))).obj M ⟶
       (modulePullback B S hS (reprSpaceMap B S hS (g j))).obj N)
-    (hα : ∀ j k, Functor.conjHom (modulePullbackTriangle B S hS
+    (hα : ∀ j k, CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS
         (reprSpaceMap_comp_eq B S hS (p j k) (g j) rfl)) (α j) =
-      Functor.conjHom (modulePullbackTriangle B S hS
+      CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS
         (reprSpaceMap_comp_eq B S hS (q j k) (g k) (hpq j k))) (α k)) :
     ∃ β : M ⟶ N, ∀ j, (modulePullback B S hS (reprSpaceMap B S hS (g j))).map β = α j := by
   let := reprFamilyAlgebra B S hS g
@@ -775,21 +777,21 @@ theorem exists_hom_of_reprFamily (hT : IsAffine ((BigFppfOver.toScheme B S hS).o
 
 /-- Pullback of regular functions along a flat morphism of affine represented schemes is flat. -/
 theorem flat_reprRestrict {T' : BigFppfOver B S hS} (g : T' ⟶ T)
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hg : Flat ((BigFppfOver.toScheme B S hS).map g)) :
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hg : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g)) :
     (reprRestrict B S hS g).Flat := by
   have := hT
   have := hT'
-  have h := HasRingHomProperty.appTop @Flat ((BigFppfOver.toScheme B S hS).map g) hg
+  have h := AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g) hg
   exact h
 
 /-- **The ring of a finite flat jointly surjective family of affine schemes over an affine
 scheme is faithfully flat**, through the global sections. -/
-theorem faithfullyFlat_reprFamily (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+theorem faithfullyFlat_reprFamily (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     {ι : Type*} [Finite ι] {U : ι → BigFppfOver B S hS}
-    (hU : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (U j))) (g : ∀ j, U j ⟶ T)
-    (hflat : ∀ j, Flat ((BigFppfOver.toScheme B S hS).map (g j)))
+    (hU : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U j))) (g : ∀ j, U j ⟶ T)
+    (hflat : ∀ j, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (g j)))
     (hsurj : ∀ x : (BigFppfOver.toScheme B S hS).obj T, ∃ j y,
       ((BigFppfOver.toScheme B S hS).map (g j)).base y = x) :
     letI := reprFamilyAlgebra B S hS g
@@ -802,8 +804,8 @@ theorem faithfullyFlat_reprFamily (hT : IsAffine ((BigFppfOver.toScheme B S hS).
       have := hU j
       refine ⟨j, ((BigFppfOver.toScheme B S hS).obj (U j)).isoSpec.hom.base y, ?_⟩
       have h1 := congrArg (fun φ => φ.base y)
-        (Scheme.isoSpec_hom_naturality ((BigFppfOver.toScheme B S hS).map (g j)))
-      simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h1
+        (AlgebraicGeometry.Scheme.isoSpec_hom_naturality ((BigFppfOver.toScheme B S hS).map (g j)))
+      simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] at h1
       rw [hy] at h1
       have h2 : (((BigFppfOver.toScheme B S hS).obj T).isoSpec.hom.base
           (((BigFppfOver.toScheme B S hS).obj T).isoSpec.inv.base p)) = p :=
@@ -815,20 +817,20 @@ theorem faithfullyFlat_reprFamily (hT : IsAffine ((BigFppfOver.toScheme B S hS).
 /-- The fibre product of two affine objects over an affine object of the big fppf category is
 affine. -/
 theorem isAffine_pullback_bigFppfOver {U V : BigFppfOver B S hS} (g : U ⟶ T) (g' : V ⟶ T)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (pullback g g')) := by
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Limits.pullback g g')) := by
   have := hT; have := hU; have := hV
-  exact IsAffine.of_isPullback
+  exact AlgebraicGeometry.IsAffine.of_isPullback
     ((IsPullback.of_hasPullback g g').map (BigFppfOver.toScheme B S hS))
 
 /-- **The ring of the fibre product of two affine objects over an affine object is the tensor
 product of their rings**, through the canonical map. -/
 theorem bijective_productMap_reprRestrict {U V : BigFppfOver B S hS} (g : U ⟶ T) (g' : V ⟶ T)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     letI := reprAlgebra B S hS g; letI := reprAlgebra B S hS g'
     letI := reprAlgebra B S hS (pullback.fst g g' ≫ g)
     Function.Bijective (Algebra.TensorProduct.productMap
@@ -837,7 +839,7 @@ theorem bijective_productMap_reprRestrict {U V : BigFppfOver B S hS} (g : U ⟶ 
   let := reprAlgebra B S hS g; let := reprAlgebra B S hS g'
   let := reprAlgebra B S hS (pullback.fst g g' ≫ g)
   have := hT; have := hU; have := hV
-  have h := isPushout_appTop_of_isPullback
+  have h := AlgebraicGeometry.isPushout_appTop_of_isPullback
     ((IsPullback.of_hasPullback g g').map (BigFppfOver.toScheme B S hS))
   exact Stacks.Descent.bijective_productMap_of_isPushout _ _ h
 
@@ -846,3 +848,4 @@ end Affine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

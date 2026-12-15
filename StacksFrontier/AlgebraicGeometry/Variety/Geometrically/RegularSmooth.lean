@@ -30,11 +30,13 @@ chosen morphism to the spectrum of the field. Geometric regularity is the pointw
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -138,23 +140,23 @@ regularity at a point is equivalent to smoothness of the structure morphism at t
   ega "IV 17.5.5" "base = Spec k",
   ega "IV 17.15.2" "more general", sga "1 II 5.4" "more general"]
 public lemma isGeometricallyRegularAt_iff_smoothAt
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] (x : X) :
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     IsGeometricallyRegularAt f x ↔ InfinitesimalLifting.SmoothAt f x := by
-  let R := (Spec (.of k)).presheaf.stalk (f.base x)
+  let R := (AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)
   let A := X.presheaf.stalk x
-  let : Algebra k R := StructureSheaf.stalkAlgebra k (f.base x)
+  let : Algebra k R := AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
   let : Algebra R A := (f.stalkMap x).hom.toAlgebra
   let : Algebra k A := ((f.stalkMap x).hom.comp (algebraMap k R)).toAlgebra
   have : IsScalarTower k R A := IsScalarTower.of_algebraMap_eq' rfl
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have hgeo := (geometricallyRegularAt_tfae k X f x).out 1 3
   have : (f.base x).asIdeal.IsPrime := (f.base x).isPrime
   have : IsLocalization.AtPrime R (f.base x).asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk k (f.base x)
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk k (f.base x)
   have : Algebra.FormallyEtale k R :=
     Algebra.FormallyEtale.of_isLocalization (f.base x).asIdeal.primeCompl
-  have : Algebra.EssFiniteType R A := LocallyOfFiniteType.stalkMap f x
+  have : Algebra.EssFiniteType R A := AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x
   have : Algebra.EssFiniteType k R :=
     Algebra.EssFiniteType.of_isLocalization (R := k) (S := R) (f.base x).asIdeal.primeCompl
   have : Algebra.EssFiniteType k A := Algebra.EssFiniteType.comp k R A
@@ -169,3 +171,4 @@ public lemma isGeometricallyRegularAt_iff_smoothAt
           (InfinitesimalLifting.SmoothAt.formallySmooth_stalkMap f x h)) _))
 
 end AlgebraicGeometry
+end Stacks

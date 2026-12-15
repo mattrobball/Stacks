@@ -43,17 +43,19 @@ In the case `G = F`, the diagonal of a composite is the diagonal of the first fa
 * `CategoryTheory.TwoFibreProductOver.diagonal_comp_mapBaseOver`: `Δ_{𝒳/𝒯} = Δ_{𝒳/𝒵} ⋙ Θ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.TwoFibreProductOver
+open scoped _root_.CategoryTheory
 
 
 
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
-variable {𝒳 : Type u₂} [Category.{v₂} 𝒳] {𝒴 : Type u₃} [Category.{v₃} 𝒴]
-variable {𝒵 : Type u₄} [Category.{v₄} 𝒵] {𝒯 : Type u₅} [Category.{v₅} 𝒯]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
+variable {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳] {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴]
+variable {𝒵 : Type u₄} [CategoryTheory.Category.{v₄} 𝒵] {𝒯 : Type u₅} [CategoryTheory.Category.{v₅} 𝒯]
 variable (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (p𝒵 : 𝒵 ⥤ 𝒞) (p𝒯 : 𝒯 ⥤ 𝒞)
 variable (F : 𝒳 ⥤ 𝒵) (G : 𝒴 ⥤ 𝒵) (H : 𝒵 ⥤ 𝒯)
 
@@ -85,7 +87,7 @@ def mapBaseOver :
       ha := φ.ha
       hb := φ.hb
       w := by
-        simp only [Functor.comp_map, Functor.mapIso_hom]
+        simp only [CategoryTheory.Functor.comp_map, CategoryTheory.Functor.mapIso_hom]
         rw [← H.map_comp, φ.w, H.map_comp] }
   map_id P := by apply Hom.ext' <;> rfl
   map_comp φ ψ := by apply Hom.ext' <;> rfl
@@ -112,8 +114,8 @@ def mapBothOver :
     { base := P.base
       x := F.obj P.x
       y := G.obj P.y
-      hx := (Functor.congr_obj hF P.x).trans P.hx
-      hy := (Functor.congr_obj hG P.y).trans P.hy
+      hx := (CategoryTheory.Functor.congr_obj hF P.x).trans P.hx
+      hy := (CategoryTheory.Functor.congr_obj hG P.y).trans P.hy
       iso := P.iso
       vertical := P.vertical }
   map φ := by
@@ -125,7 +127,7 @@ def mapBothOver :
         b := G.map φ.b
         ha := Functor.isHomLift_map_of_comp_eq hF φ.hbase φ.a
         hb := Functor.isHomLift_map_of_comp_eq hG φ.hbase φ.b
-        w := by simpa only [Functor.comp_map] using φ.w }
+        w := by simpa only [CategoryTheory.Functor.comp_map] using φ.w }
   map_id P := by apply Hom.ext' <;> simp
   map_comp φ ψ := by apply Hom.ext' <;> simp
 
@@ -138,7 +140,7 @@ include hF in
 /-- `CategoryTheory.TwoFibreProductOver.toBaseOver` is strictly a 1-morphism over `𝒞`. -/
 theorem toBaseOver_comp_p :
     toBaseOver p𝒳 p𝒴 p𝒵 F G ⋙ p𝒵 = structureFunctor p𝒳 p𝒴 p𝒵 F G := by
-  rw [toBaseOver, Functor.assoc, hF]
+  rw [toBaseOver, CategoryTheory.Functor.assoc, hF]
   exact fst_comp_eq
 
 variable (hH : H ⋙ p𝒯 = p𝒵)
@@ -154,21 +156,21 @@ noncomputable def relativeDiagonalSquareObjectIsoOver
   let Q := (mapBothOver p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG).obj
     ((mapBaseOver p𝒳 p𝒴 p𝒵 p𝒯 F G H hH).obj P)
   let φ := homDiagonal hH Q P.iso.hom (by rfl)
-  haveI : IsIso φ.hbase := by
-    change IsIso (eqToHom Q.hx)
+  haveI : CategoryTheory.IsIso φ.hbase := by
+    change CategoryTheory.IsIso (CategoryTheory.eqToHom Q.hx)
     infer_instance
-  haveI : IsIso φ.a := by change IsIso (𝟙 _); infer_instance
-  haveI : IsIso φ.b := by change IsIso P.iso.hom; infer_instance
+  haveI : CategoryTheory.IsIso φ.a := by change CategoryTheory.IsIso (𝟙 _); infer_instance
+  haveI : CategoryTheory.IsIso φ.b := by change CategoryTheory.IsIso P.iso.hom; infer_instance
   letI := isIso_of_components φ
-  let e := asIso φ
+  let e := CategoryTheory.asIso φ
   have ha : e.inv.a = 𝟙 _ := by
     have he := congrArg Hom.a e.hom_inv_id
     change 𝟙 _ ≫ e.inv.a = 𝟙 _ at he
-    exact (Category.id_comp _).symm.trans he
+    exact (CategoryTheory.Category.id_comp _).symm.trans he
   have hb : e.inv.b = P.iso.inv := by
     have he := congrArg Hom.b e.hom_inv_id
     change P.iso.hom ≫ e.inv.b = 𝟙 _ at he
-    exact (cancel_epi P.iso.hom).mp (he.trans P.iso.hom_inv_id.symm)
+    exact (CategoryTheory.cancel_epi P.iso.hom).mp (he.trans P.iso.hom_inv_id.symm)
   exact
     { hom := φ
       inv := { hbase := e.inv.hbase
@@ -177,15 +179,15 @@ noncomputable def relativeDiagonalSquareObjectIsoOver
                ha := by rw [← ha]; exact e.inv.ha
                hb := by rw [← hb]; exact e.inv.hb
                w := by rw [← ha, ← hb]; exact e.inv.w }
-      hom_inv_id := Hom.ext' (Category.id_comp _) P.iso.hom_inv_id
-      inv_hom_id := Hom.ext' (Category.id_comp _) P.iso.inv_hom_id }
+      hom_inv_id := Hom.ext' (CategoryTheory.Category.id_comp _) P.iso.hom_inv_id
+      inv_hom_id := Hom.ext' (CategoryTheory.Category.id_comp _) P.iso.inv_hom_id }
 
 /-- The 2-cell `π ⋙ Δ_{𝒵/𝒯} ≅ Θ ⋙ ρ` filling the square, over `𝒞`. -/
 noncomputable def relativeDiagonalSquareIsoOverSymm :
     (toBaseOver p𝒳 p𝒴 p𝒵 F G ⋙ diagonal hH) ≅
       (mapBaseOver p𝒳 p𝒴 p𝒵 p𝒯 F G H hH ⋙
         mapBothOver p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG) := by
-  refine NatIso.ofComponents
+  refine CategoryTheory.NatIso.ofComponents
     (relativeDiagonalSquareObjectIsoOver p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG hH) ?_
   intro P P' φ
   apply Hom.ext'
@@ -203,21 +205,21 @@ instance isHomLift_relativeDiagonalSquareIsoOverSymm
       (𝟙 ((structureFunctor p𝒳 p𝒴 p𝒵 F G).obj Q))
       ((relativeDiagonalSquareIsoOverSymm p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG hH).hom.app Q) := by
   have hsource : p𝒵.obj (F.obj Q.x) = Q.base :=
-    (Functor.congr_obj hF Q.x).trans Q.hx
+    (CategoryTheory.Functor.congr_obj hF Q.x).trans Q.hx
   have htarget :
       (structureFunctor p𝒵 p𝒵 p𝒯 H H).obj
           ((mapBaseOver p𝒳 p𝒴 p𝒵 p𝒯 F G H hH ⋙
             mapBothOver p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG).obj Q) = Q.base := rfl
-  apply IsHomLift.of_fac'
+  apply CategoryTheory.IsHomLift.of_fac'
     (structureFunctor p𝒵 p𝒵 p𝒯 H H) (𝟙 Q.base)
     ((relativeDiagonalSquareIsoOverSymm p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG hH).hom.app Q)
     hsource htarget
   change (homDiagonal hH
     ((mapBothOver p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG).obj
       ((mapBaseOver p𝒳 p𝒴 p𝒵 p𝒯 F G H hH).obj Q)) Q.iso.hom (by rfl)).hbase = _
-  change eqToHom hsource = _
-  change eqToHom hsource =
-    eqToHom hsource ≫ 𝟙 Q.base ≫ eqToHom (rfl : Q.base = Q.base)
+  change CategoryTheory.eqToHom hsource = _
+  change CategoryTheory.eqToHom hsource =
+    CategoryTheory.eqToHom hsource ≫ 𝟙 Q.base ≫ CategoryTheory.eqToHom (rfl : Q.base = Q.base)
   simp
 
 /-- The 2-cell `Θ ⋙ ρ ≅ π ⋙ Δ_{𝒵/𝒯}` filling the square, over `𝒞`. -/
@@ -238,7 +240,7 @@ theorem isHomLift_relativeDiagonalSquareIsoOver
       (𝟙 ((structureFunctor p𝒳 p𝒴 p𝒵 F G).obj Q))
       ((relativeDiagonalSquareIsoOverSymm p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG hH).app Q).hom :=
     isHomLift_relativeDiagonalSquareIsoOverSymm p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG hH Q
-  exact IsHomLift.lift_id_inv (structureFunctor p𝒵 p𝒵 p𝒯 H H) _
+  exact CategoryTheory.IsHomLift.lift_id_inv (structureFunctor p𝒵 p𝒵 p𝒯 H H) _
     ((relativeDiagonalSquareIsoOverSymm p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG hH).app Q)
 
 
@@ -302,10 +304,10 @@ instance full_toRelativeDiagonalPullbackOver :
           F.map φ.a.a ≫ Q.iso.hom =
               (P.iso.hom ≫ P.iso.inv) ≫ F.map φ.a.a ≫ Q.iso.hom := by simp
           _ = P.iso.hom ≫ (P.iso.inv ≫ F.map φ.a.a) ≫ Q.iso.hom := by
-            simp only [Category.assoc]
+            simp only [CategoryTheory.Category.assoc]
           _ = P.iso.hom ≫ (G.map φ.a.b ≫ Q.iso.inv) ≫ Q.iso.hom := by
             rw [← hw₂']
-          _ = P.iso.hom ≫ G.map φ.a.b := by simp [Category.assoc] }
+          _ = P.iso.hom ≫ G.map φ.a.b := by simp [CategoryTheory.Category.assoc] }
   exact ⟨k, Hom.ext' (Hom.ext' rfl rfl) h₁⟩
 
 set_option backward.isDefEq.respectTransparency false in
@@ -315,7 +317,7 @@ instance essSurj_toRelativeDiagonalPullbackOver :
     (toRelativeDiagonalPullbackOver p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG hH).EssSurj := by
   constructor
   intro P
-  rw [Functor.essImage]
+  rw [CategoryTheory.Functor.essImage]
   let L := toRelativeDiagonalPullbackOver p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG hH
   let e₁ : F.obj P.x.x ≅ P.y := (fst p𝒵 p𝒵 p𝒯 H H).mapIso P.iso
   let e₂ : G.obj P.x.y ≅ P.y := (snd p𝒵 p𝒵 p𝒯 H H).mapIso P.iso
@@ -330,43 +332,43 @@ instance essSurj_toRelativeDiagonalPullbackOver :
       vertical := by
         have h₁ : p𝒵.IsHomLift bIso.hom e₁.hom := P.iso.hom.ha
         have h₂ : p𝒵.IsHomLift bIso.hom e₂.hom := P.iso.hom.hb
-        have h₃ : p𝒵.IsHomLift bIso.inv e₂.inv := IsHomLift.inv_lift_inv p𝒵 bIso e₂
+        have h₃ : p𝒵.IsHomLift bIso.inv e₂.inv := CategoryTheory.IsHomLift.inv_lift_inv p𝒵 bIso e₂
         have hv : p𝒵.IsHomLift (bIso.hom ≫ bIso.inv) (e₁.hom ≫ e₂.inv) := inferInstance
         simpa [bIso.hom_inv_id] using hv }
   have hw := P.iso.hom.w
-  simp only [mapBothOver, diagonal, Iso.refl_hom, Category.comp_id] at hw
+  simp only [mapBothOver, diagonal, CategoryTheory.Iso.refl_hom, CategoryTheory.Category.comp_id] at hw
   have hPiso : P.x.iso.hom = H.map (e₁.hom ≫ e₂.inv) := by
-    rw [Functor.map_comp, show e₁.hom = P.iso.hom.a from rfl, hw, Category.assoc,
-      ← Functor.map_comp, show (P.iso.hom.b : _) = e₂.hom from rfl, e₂.hom_inv_id]
+    rw [CategoryTheory.Functor.map_comp, show e₁.hom = P.iso.hom.a from rfl, hw, CategoryTheory.Category.assoc,
+      ← CategoryTheory.Functor.map_comp, show (P.iso.hom.b : _) = e₂.hom from rfl, e₂.hom_inv_id]
     simp
   let a : (L.obj q).x ⟶ P.x :=
-    { hbase := eqToHom (rfl : P.x.base = P.x.base)
+    { hbase := CategoryTheory.eqToHom (rfl : P.x.base = P.x.base)
       a := 𝟙 P.x.x
       b := 𝟙 P.x.y
-      ha := IsHomLift.id q.hx
-      hb := IsHomLift.id q.hy
+      ha := CategoryTheory.IsHomLift.id q.hx
+      hb := CategoryTheory.IsHomLift.id q.hy
       w := by
         have h1 : F.map (𝟙 P.x.x) = 𝟙 (F.obj P.x.x) := F.map_id P.x.x
         have h2 : G.map (𝟙 P.x.y) = 𝟙 (G.obj P.x.y) := G.map_id P.x.y
         have h3 : H.map (𝟙 (F.obj P.x.x)) = 𝟙 (H.obj (F.obj P.x.x)) := H.map_id _
         have h4 : H.map (𝟙 (G.obj P.x.y)) = 𝟙 (H.obj (G.obj P.x.y)) := H.map_id _
-        simp only [Functor.comp_map, h1, h2, h3, h4]
-        exact (Category.id_comp _).trans (hPiso.trans (Category.comp_id _).symm) }
-  have haIso : IsIso a := by
+        simp only [CategoryTheory.Functor.comp_map, h1, h2, h3, h4]
+        exact (CategoryTheory.Category.id_comp _).trans (hPiso.trans (CategoryTheory.Category.comp_id _).symm) }
+  have haIso : CategoryTheory.IsIso a := by
     apply isIso_of_isIso_components _ _ _ _ _ a
-    · change IsIso (𝟙 P.x.x); infer_instance
-    · change IsIso (𝟙 P.x.y); infer_instance
+    · change CategoryTheory.IsIso (𝟙 P.x.x); infer_instance
+    · change CategoryTheory.IsIso (𝟙 P.x.y); infer_instance
   have hvert : (structureFunctor p𝒵 p𝒵 p𝒯 H H).IsHomLift (𝟙 P.base) P.iso.hom := P.vertical
-  have hbh : P.iso.hom.hbase = eqToHom P.hx ≫ eqToHom P.hy.symm := by
-    have hh := IsHomLift.fac' (structureFunctor p𝒵 p𝒵 p𝒯 H H) (𝟙 P.base) P.iso.hom
-    rw [Category.id_comp] at hh
+  have hbh : P.iso.hom.hbase = CategoryTheory.eqToHom P.hx ≫ CategoryTheory.eqToHom P.hy.symm := by
+    have hh := CategoryTheory.IsHomLift.fac' (structureFunctor p𝒵 p𝒵 p𝒯 H H) (𝟙 P.base) P.iso.hom
+    rw [CategoryTheory.Category.id_comp] at hh
     exact hh
   let θ : L.obj q ⟶ P := Hom.mk' a e₁.hom
     (by
-      have hlift2 : p𝒵.IsHomLift (eqToHom P.hx ≫ eqToHom P.hy.symm) e₁.hom :=
+      have hlift2 : p𝒵.IsHomLift (CategoryTheory.eqToHom P.hx ≫ CategoryTheory.eqToHom P.hy.symm) e₁.hom :=
         hbh ▸ P.iso.hom.ha
-      rw [IsHomLift.fac' p𝒵 (eqToHom P.hx ≫ eqToHom P.hy.symm) e₁.hom]
-      simp only [a, structureFunctor_map, eqToHom_trans])
+      rw [CategoryTheory.IsHomLift.fac' p𝒵 (CategoryTheory.eqToHom P.hx ≫ CategoryTheory.eqToHom P.hy.symm) e₁.hom]
+      simp only [a, structureFunctor_map, CategoryTheory.eqToHom_trans])
     (by
       apply Hom.ext'
       · change F.map (𝟙 P.x.x) ≫ P.iso.hom.a = 𝟙 _ ≫ e₁.hom
@@ -377,11 +379,11 @@ instance essSurj_toRelativeDiagonalPullbackOver :
         calc
           G.map (𝟙 P.x.y) ≫ P.iso.hom.b = P.iso.hom.b := by simp
           _ = (P.iso.hom.b ≫ P.iso.inv.a) ≫ e₁.hom := by
-            rw [show e₁.hom = P.iso.hom.a from rfl, Category.assoc, hInvA]
-            exact (Category.comp_id _).symm)
-  have hθ : IsIso θ := isIso_of_isIso_components _ _ _ _ _ θ haIso (by
-    change IsIso e₁.hom; infer_instance)
-  exact ⟨q, ⟨@asIso _ _ _ _ θ hθ⟩⟩
+            rw [show e₁.hom = P.iso.hom.a from rfl, CategoryTheory.Category.assoc, hInvA]
+            exact (CategoryTheory.Category.comp_id _).symm)
+  have hθ : CategoryTheory.IsIso θ := isIso_of_isIso_components _ _ _ _ _ θ haIso (by
+    change CategoryTheory.IsIso e₁.hom; infer_instance)
+  exact ⟨q, ⟨@CategoryTheory.asIso _ _ _ _ θ hθ⟩⟩
 
 /-- The square
 
@@ -431,8 +433,8 @@ theorem diagonal_comp_mapBaseOver :
   have hobj : ∀ x, (diagonal hFH).obj x =
       (diagonal hF ⋙ mapBaseOver p𝒳 p𝒳 p𝒵 p𝒯 F F H hH).obj x := fun x =>
     twoFibreProductOver_ext p𝒳 p𝒳 p𝒯 F F H rfl rfl rfl
-      (heq_of_eq (Functor.mapIso_refl H _).symm)
-  refine Functor.ext hobj ?_
+      (heq_of_eq (CategoryTheory.Functor.mapIso_refl H _).symm)
+  refine CategoryTheory.Functor.ext hobj ?_
   intro x y φ
   apply Hom.ext' <;> simp [mapBaseOver, diagonal]
 
@@ -443,3 +445,4 @@ end DiagonalComp
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

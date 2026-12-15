@@ -84,46 +84,48 @@ is the two of them at once, which is the content needed to transport a polynomia
 
 @[expose] public section
 
+namespace Stacks
 universe v u v' u'
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory CartesianMonoidalCategory Limits
-open scoped MonObj AddMonObj RingObj CommRingObj Obj
+open _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.CartesianMonoidalCategory _root_.CategoryTheory.Limits
+open scoped _root_.CategoryTheory.MonObj _root_.CategoryTheory.AddMonObj _root_.CategoryTheory.RingObj _root_.CategoryTheory.CommRingObj _root_.CategoryTheory.Obj
 
-variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] [BraidedCategory C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.BraidedCategory C]
 
 namespace CommRingObj
 
 /-- Precomposition with `f : A ⟶ B` is a ring homomorphism on generalized elements of a
 commutative ring object. This is Mathlib's `yonedaCommRingObj R |>.map f.op` with the
 `CommRingCat` wrapper removed, so that it composes with `MvPolynomial.eval₂Hom`. -/
-def compRingHom (R : C) [CommRingObj R] {A B : C} (f : A ⟶ B) : (B ⟶ R) →+* (A ⟶ R) where
+def compRingHom (R : C) [CategoryTheory.CommRingObj R] {A B : C} (f : A ⟶ B) : (B ⟶ R) →+* (A ⟶ R) where
   toFun g := f ≫ g
-  map_one' := MonObj.comp_one f
-  map_mul' g₁ g₂ := MonObj.comp_mul f g₁ g₂
-  map_zero' := AddMonObj.comp_zero f
-  map_add' g₁ g₂ := AddMonObj.comp_add f g₁ g₂
+  map_one' := CategoryTheory.MonObj.comp_one f
+  map_mul' g₁ g₂ := CategoryTheory.MonObj.comp_mul f g₁ g₂
+  map_zero' := CategoryTheory.AddMonObj.comp_zero f
+  map_add' g₁ g₂ := CategoryTheory.AddMonObj.comp_add f g₁ g₂
 
 /-- `compRingHom R f` sends a generalized element `g : B ⟶ R` to `f ≫ g`. -/
 @[simp]
-lemma compRingHom_apply (R : C) [CommRingObj R] {A B : C} (f : A ⟶ B) (g : B ⟶ R) :
+lemma compRingHom_apply (R : C) [CategoryTheory.CommRingObj R] {A B : C} (f : A ⟶ B) (g : B ⟶ R) :
     compRingHom R f g = f ≫ g :=
   rfl
 
 /-- A global section of a commutative ring object `R` is a generalized element of `R` of every
 shape, constant in that shape; this is a ring homomorphism. -/
-def constRingHom (R : C) [CommRingObj R] (A : C) : (𝟙_ C ⟶ R) →+* (A ⟶ R) :=
+def constRingHom (R : C) [CategoryTheory.CommRingObj R] (A : C) : (𝟙_ C ⟶ R) →+* (A ⟶ R) :=
   compRingHom R (toUnit A)
 
 /-- `constRingHom R A` sends a global section `g : 𝟙_ C ⟶ R` to the constant generalized element
 `toUnit A ≫ g`. -/
 @[simp]
-lemma constRingHom_apply (R : C) [CommRingObj R] (A : C) (g : 𝟙_ C ⟶ R) :
+lemma constRingHom_apply (R : C) [CategoryTheory.CommRingObj R] (A : C) (g : 𝟙_ C ⟶ R) :
     constRingHom R A g = toUnit A ≫ g :=
   rfl
 
-variable (R : C) [CommRingObj R] {Γ : Type*} [CommRing Γ] (c : Γ →+* (𝟙_ C ⟶ R))
+variable (R : C) [CategoryTheory.CommRingObj R] {Γ : Type*} [CommRing Γ] (c : Γ →+* (𝟙_ C ⟶ R))
 
 /-- **Polynomial evaluation as an internal operation of a ring object.** Given a commutative
 ring object `R` in a cartesian monoidal category, a ring homomorphism `c : Γ →+* (𝟙_ C ⟶ R)`
@@ -216,26 +218,27 @@ lemma zeroSystemHom_comp_π (κ : Type*) [HasProduct fun _ : κ => R] (ν : Type
 end CommRingObj
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {D : Type u'} [Category.{v'} D] [CartesianMonoidalCategory D] [BraidedCategory D]
+variable {D : Type u'} [CategoryTheory.Category.{v'} D] [CategoryTheory.CartesianMonoidalCategory D] [CategoryTheory.BraidedCategory D]
   (F : C ⥤ D) [F.Braided]
 
 /-- The image of a commutative ring object under a finite-product-preserving functor. The ring
 object structure is `CategoryTheory.Functor.ringObjObj`; commutativity of the multiplication is
 transported exactly as the commutativity of the addition is there. -/
-noncomputable abbrev commRingObjObj (R : C) [CommRingObj R] : CommRingObj (F.obj R) :=
-  letI := F.ringObjObj R
+noncomputable abbrev commRingObjObj (R : C) [CategoryTheory.CommRingObj R] : CategoryTheory.CommRingObj (F.obj R) :=
+  letI := (ringObjObj F R)
   { toIsCommMonObj :=
       { mul_comm := by
           dsimp
-          rw [← Functor.LaxBraided.braided_assoc, ← Functor.map_comp, IsCommMonObj.mul_comm] } }
+          rw [← CategoryTheory.Functor.LaxBraided.braided_assoc, ← CategoryTheory.Functor.map_comp, CategoryTheory.IsCommMonObj.mul_comm] } }
 
-scoped[CategoryTheory.Obj] attribute [instance] CategoryTheory.Functor.commRingObjObj
+scoped[CategoryTheory.Obj] attribute [instance] Stacks.CategoryTheory.Functor.commRingObjObj
 
 /-- A finite-product-preserving functor acts on the generalized elements of a ring object by a
 ring homomorphism: it is simultaneously multiplicative (`Functor.map_mul`, `Functor.map_one`)
 and additive (`Functor.map_add'`, `Functor.map_zero'`). -/
-noncomputable def mapRingHom (R : C) [RingObj R] (A : C) : (A ⟶ R) →+* (F.obj A ⟶ F.obj R) where
+noncomputable def mapRingHom (R : C) [CategoryTheory.RingObj R] (A : C) : (A ⟶ R) →+* (F.obj A ⟶ F.obj R) where
   toFun g := F.map g
   map_one' := F.map_one
   map_mul' _ _ := F.map_mul _ _
@@ -244,35 +247,35 @@ noncomputable def mapRingHom (R : C) [RingObj R] (A : C) : (A ⟶ R) →+* (F.ob
 
 /-- `F.mapRingHom R A` sends a generalized element `g : A ⟶ R` to `F.map g`. -/
 @[simp]
-lemma mapRingHom_apply (R : C) [RingObj R] (A : C) (g : A ⟶ R) :
-    F.mapRingHom R A g = F.map g :=
+lemma mapRingHom_apply (R : C) [CategoryTheory.RingObj R] (A : C) (g : A ⟶ R) :
+    (Functor.mapRingHom F R A g) = F.map g :=
   rfl
 
 /-- The global sections of a commutative ring object map along a finite-product-preserving
 functor: a global section `𝟙_ C ⟶ R` is carried to `𝟙_ D ⟶ F.obj R` by applying `F` and
 precomposing with the unit comparison `ε F`, and this is a ring homomorphism. -/
-noncomputable def mapGlobalRingHom (R : C) [CommRingObj R] :
-    letI := F.commRingObjObj R
+noncomputable def mapGlobalRingHom (R : C) [CategoryTheory.CommRingObj R] :
+    letI := (Functor.commRingObjObj F R)
     (𝟙_ C ⟶ R) →+* (𝟙_ D ⟶ F.obj R) :=
-  letI := F.commRingObjObj R
-  (CommRingObj.compRingHom (F.obj R) (Functor.LaxMonoidal.ε F)).comp (F.mapRingHom R (𝟙_ C))
+  letI := (Functor.commRingObjObj F R)
+  (CommRingObj.compRingHom (F.obj R) (CategoryTheory.Functor.LaxMonoidal.ε F)).comp ((Functor.mapRingHom F R (𝟙_ C)))
 
 /-- `F.mapGlobalRingHom R` sends a global section `g : 𝟙_ C ⟶ R` to the global section
 `Functor.LaxMonoidal.ε F ≫ F.map g` of `F.obj R`. -/
 @[simp]
-lemma mapGlobalRingHom_apply (R : C) [CommRingObj R] (g : 𝟙_ C ⟶ R) :
-    F.mapGlobalRingHom R g = Functor.LaxMonoidal.ε F ≫ F.map g :=
+lemma mapGlobalRingHom_apply (R : C) [CategoryTheory.CommRingObj R] (g : 𝟙_ C ⟶ R) :
+    (Functor.mapGlobalRingHom F R g) = CategoryTheory.Functor.LaxMonoidal.ε F ≫ F.map g :=
   rfl
 
 end Functor
 
 namespace CommRingObj
 
-variable {D : Type u'} [Category.{v'} D] [CartesianMonoidalCategory D] [BraidedCategory D]
-  (F : C ⥤ D) [F.Braided] (R : C) [CommRingObj R] {Γ : Type*} [CommRing Γ]
+variable {D : Type u'} [CategoryTheory.Category.{v'} D] [CategoryTheory.CartesianMonoidalCategory D] [CategoryTheory.BraidedCategory D]
+  (F : C ⥤ D) [F.Braided] (R : C) [CategoryTheory.CommRingObj R] {Γ : Type*} [CommRing Γ]
   (c : Γ →+* (𝟙_ C ⟶ R))
 
-open scoped Obj
+open scoped _root_.CategoryTheory.Obj
 
 /-- **Polynomial evaluation is preserved by every finite-product-preserving functor.**
 
@@ -288,8 +291,8 @@ polynomial with coefficients in `Γ(Y, 𝒪_Y)` to the evaluation of that polyno
 coefficients pushed into `Γ(X, 𝒪_X)`. -/
 theorem map_evalRingHom {A : C} {κ : Type*} (x : κ → (A ⟶ R)) (P : MvPolynomial κ Γ) :
     F.map (evalRingHom R c x P) =
-      evalRingHom (F.obj R) ((F.mapGlobalRingHom R).comp c) (fun i => F.map (x i)) P := by
-  exact map_evalRingHom_eq R c x (F.mapRingHom R A) _ (fun r => by simp) (fun i => by simp) P
+      evalRingHom (F.obj R) (((Functor.mapGlobalRingHom F R)).comp c) (fun i => F.map (x i)) P := by
+  exact map_evalRingHom_eq R c x ((Functor.mapRingHom F R A)) _ (fun r => by simp) (fun i => by simp) P
 
 /-- **The evaluation morphism of a power object is preserved by every finite-product-preserving
 functor.** The two power objects are compared by `Limits.piComparison`, which is an isomorphism
@@ -298,7 +301,7 @@ theorem map_evalPowRingHom (κ : Type*) [HasProduct fun _ : κ => R]
     [HasProduct fun _ : κ => F.obj R] (P : MvPolynomial κ Γ) :
     F.map (evalPowRingHom R c κ P) =
       piComparison F (fun _ : κ => R) ≫
-        evalPowRingHom (F.obj R) ((F.mapGlobalRingHom R).comp c) κ P := by
+        evalPowRingHom (F.obj R) (((Functor.mapGlobalRingHom F R)).comp c) κ P := by
   have hx : (fun i => F.map (Pi.π (fun _ : κ => R) i)) =
       fun i => piComparison F (fun _ : κ => R) ≫ Pi.π (fun _ : κ => F.obj R) i :=
     funext fun i => (piComparison_comp_π F (fun _ : κ => R) i).symm
@@ -318,10 +321,10 @@ theorem map_evalSystemHom (κ : Type*) [HasProduct fun _ : κ => R]
     [HasProduct fun _ : ν => F.obj R] (P : ν → MvPolynomial κ Γ) :
     F.map (evalSystemHom R c κ P) ≫ piComparison F (fun _ : ν => R) =
       piComparison F (fun _ : κ => R) ≫
-        evalSystemHom (F.obj R) ((F.mapGlobalRingHom R).comp c) κ P := by
+        evalSystemHom (F.obj R) (((Functor.mapGlobalRingHom F R)).comp c) κ P := by
   refine Pi.hom_ext _ _ fun j => ?_
-  rw [Category.assoc, piComparison_comp_π, ← F.map_comp, evalSystemHom_comp_π,
-    map_evalPowRingHom, Category.assoc, evalSystemHom_comp_π]
+  rw [CategoryTheory.Category.assoc, piComparison_comp_π, ← F.map_comp, evalSystemHom_comp_π,
+    map_evalPowRingHom, CategoryTheory.Category.assoc, evalSystemHom_comp_π]
 
 /-- **The zero row is preserved by every finite-product-preserving functor.** The companion of
 `CommRingObj.map_evalSystemHom` for the other leg of the equalizer presentation. -/
@@ -331,9 +334,10 @@ theorem map_zeroSystemHom (κ : Type*) [HasProduct fun _ : κ => R]
     F.map (zeroSystemHom R κ ν) ≫ piComparison F (fun _ : ν => R) =
       piComparison F (fun _ : κ => R) ≫ zeroSystemHom (F.obj R) κ ν := by
   refine Pi.hom_ext _ _ fun j => ?_
-  rw [Category.assoc, piComparison_comp_π, ← F.map_comp, zeroSystemHom_comp_π,
-    Category.assoc, zeroSystemHom_comp_π, F.map_zero', AddMonObj.comp_zero]
+  rw [CategoryTheory.Category.assoc, piComparison_comp_π, ← F.map_comp, zeroSystemHom_comp_π,
+    CategoryTheory.Category.assoc, zeroSystemHom_comp_π, F.map_zero', CategoryTheory.AddMonObj.comp_zero]
 
 end CommRingObj
 
 end CategoryTheory
+end Stacks

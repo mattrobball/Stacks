@@ -48,16 +48,18 @@ thickening.
 * [Stacks Project, Tag 09ZX](https://stacks.math.columbia.edu/tag/09ZX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The square-zero chart of a first-order thickening -/
 
@@ -69,17 +71,17 @@ and the projection `t : U ⟶ V` is a square-zero closed immersion of objects of
 theorem exists_squareZeroChart_of_isFirstOrderThickening {W' : AlgebraicSpaces B S hS}
     {W : Subfunctor W'.obj} (hW : IsFirstOrderThickening B S hS W' W) (V : BigFppfOver B S hS)
     (v : yoneda.obj V ⟶ W'.obj) (hv : IsEtale B S hS v)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     ∃ (U : BigFppfOver B S hS) (t : U ⟶ V) (u : yoneda.obj U ⟶ W.toFunctor),
       IsPullback (yoneda.map t) u v W.ι ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
         IsEtale B S hS u ∧ IsSquareZeroClosedImmersion B S hS t := by
   obtain ⟨U, t, u, hpb, hci, hker⟩ :=
     exists_nthOrderThickening_chart_pullback B S hS hW V v
       ((isEtale_iff_presheaf_of_yoneda B S hS v).1 hv)
   have hciU : _root_.AlgebraicGeometry.IsClosedImmersion
     ((BigFppfOver.toScheme B S hS).map t) := hci
-  exact ⟨U, t, u, hpb.flip, isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map t),
+  exact ⟨U, t, u, hpb.flip, AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map t),
     isEtale_of_isPullback_yoneda B S hS hpb.flip hv, hciU, by simpa using hker⟩
 
 /-! ### Covering a chart, and a chart through a point -/
@@ -96,8 +98,8 @@ theorem exists_squareZeroChart_cover_of_isFirstOrderThickening {W' : AlgebraicSp
         (U : I → BigFppfOver B S hS) (t : ∀ i, U i ⟶ V' i)
         (u : ∀ i, yoneda.obj (U i) ⟶ W.toFunctor),
       Sieve.generate (Presieve.ofArrows V' π) ∈ BigFppfOver.topology B S hS V ∧
-        (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (V' i))) ∧
-        (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (U i))) ∧
+        (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V' i))) ∧
+        (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U i))) ∧
         (∀ i, IsEtale B S hS (yoneda.map (π i) ≫ v)) ∧ (∀ i, IsEtale B S hS (u i)) ∧
         (∀ i, IsPullback (yoneda.map (t i)) (u i) (yoneda.map (π i) ≫ v) W.ι) ∧
         ∀ i, IsSquareZeroClosedImmersion B S hS (t i) := by
@@ -118,8 +120,8 @@ theorem exists_squareZeroChart_at_point_of_isFirstOrderThickening {W' : Algebrai
     (x : points B S hS W'.obj) :
     ∃ (V U : BigFppfOver B S hS) (v : yoneda.obj V ⟶ W'.obj) (t : U ⟶ V)
         (u : yoneda.obj U ⟶ W.toFunctor),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
         IsEtale B S hS v ∧ IsEtale B S hS u ∧
         IsPullback (yoneda.map t) u v W.ι ∧ IsSquareZeroClosedImmersion B S hS t ∧
         ∃ w : points B S hS (yoneda.obj V), pointsMap B S hS (yoneda.obj V) v w = x := by
@@ -133,3 +135,4 @@ theorem exists_squareZeroChart_at_point_of_isFirstOrderThickening {W' : Algebrai
 end AlgebraicGeometry.Space
 
 end
+end Stacks

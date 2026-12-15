@@ -67,15 +67,17 @@ of `StacksFrontier/AlgebraicGeometry/Spaces/Pushouts/FormalGlueingKernelStalkCha
 * [Stacks Project, Tag 04K1](https://stacks.math.columbia.edu/tag/04K1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An `𝒪_X`-module read as an abelian group at the universe of the abelian geometric stalk.**
 The underlying abelian sheaf of an `𝒪_X`-module, its coefficients lifted from the universe `u` of
@@ -192,3 +194,4 @@ end FormalGlueingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

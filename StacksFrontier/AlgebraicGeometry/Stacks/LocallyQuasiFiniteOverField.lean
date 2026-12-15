@@ -57,18 +57,20 @@ supplied explicitly.
 * [Stacks Project, Tag 06UC](https://stacks.math.columbia.edu/tag/06UC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
   AlgebraicGeometry.Stack.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If the 1-morphism from the algebraic stack represented by `U` to the one represented by the
 terminal object of the site is locally of finite type, then so is the structure morphism of `U`
@@ -78,7 +80,7 @@ theorem locallyOfFiniteType_structureMap
     (q : schemeStack.{u, w} B S hS U ⟶
       schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS))))
     (hq : AlgebraicStacks.IsLocallyOfFiniteType B S hS q) :
-    LocallyOfFiniteType (B.inclusion.map U.hom) := by
+    AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom) := by
   classical
   have _ := Space.isMultiplicative_presheaf_etale B S hS
   have hrep : IsRepresentableByAlgebraicSpaces B S hS q.hom.hom :=
@@ -122,7 +124,7 @@ namespace AlgebraicStacks
 `Spec(k) ⟶ S` is a field-valued point of the base presented as a scheme of the site and
 `p : 𝒳 ⟶ Spec(k)` is locally quasi-finite, then the space of points of `𝒳` is discrete. -/
 theorem discreteTopology_points_of_isLocallyQuasiFinite
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
     (p : 𝒳 ⟶ Stack.schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)))
     (hp : IsLocallyQuasiFinite B S hS p) :
@@ -173,53 +175,53 @@ finite type, let `F` be an algebraic space with two morphisms `s, t : F ⟶ U`, 
 quasi-finite, and let `r` be a point of `F` whose images under `s` and `t` are `x` and `y`. If `x`
 specializes to `y` then `x = y`. -/
 theorem eq_of_specializes_of_isLocallyQuasiFinite_pair
-    (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (U : BigFppfOver B (Spec (.of k)) hk)
-    (hU : LocallyOfFiniteType (B.inclusion.map U.hom))
-    {F : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hF : IsAlgebraicSpace B (Spec (.of k)) hk F)
+    (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)
+    (hU : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom))
+    {F : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hF : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk F)
     (s t : F ⟶ yoneda.obj U)
-    (ht : Space.IsLocallyQuasiFinite B (Spec (.of k)) hk t)
-    (r : Space.points B (Spec (.of k)) hk F)
-    (x y : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj U)
-    (hx : Space.pointsToScheme B (Spec (.of k)) hk U
-      (Space.pointsMap B (Spec (.of k)) hk F s r) = x)
-    (hy : Space.pointsToScheme B (Spec (.of k)) hk U
-      (Space.pointsMap B (Spec (.of k)) hk F t r) = y)
+    (ht : Space.IsLocallyQuasiFinite B (AlgebraicGeometry.Spec (.of k)) hk t)
+    (r : Space.points B (AlgebraicGeometry.Spec (.of k)) hk F)
+    (x y : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj U)
+    (hx : Space.pointsToScheme B (AlgebraicGeometry.Spec (.of k)) hk U
+      (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk F s r) = x)
+    (hy : Space.pointsToScheme B (AlgebraicGeometry.Spec (.of k)) hk U
+      (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk F t r) = y)
     (hxy : x ⤳ y) :
     x = y := by
   classical
   have _ := hU
-  have _ := Space.isMultiplicative_presheaf_etale B (Spec (.of k)) hk
+  have _ := Space.isMultiplicative_presheaf_etale B (AlgebraicGeometry.Spec (.of k)) hk
   obtain ⟨W, c, hcsurj, hcetale⟩ := hF.exists_atlas
-  obtain ⟨w, hw⟩ := Space.isSurjective_of_presheafSurjective B (Spec (.of k)) hk c hcsurj r
+  obtain ⟨w, hw⟩ := Space.isSurjective_of_presheafSurjective B (AlgebraicGeometry.Spec (.of k)) hk c hcsurj r
   have hm : yoneda.map (yoneda.preimage (c ≫ t)) = c ≫ t := yoneda.map_preimage _
   have hqm := ht W U c (𝟙 _) (yoneda.preimage (c ≫ t)) hcetale
     (MorphismProperty.id_mem _ _) (by rw [hm]; simp)
-  have hpt : ∀ (u : F ⟶ yoneda.obj U) (z : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj U),
-      Space.pointsToScheme B (Spec (.of k)) hk U (Space.pointsMap B (Spec (.of k)) hk F u r) = z →
-      (BigFppfOver.toScheme B (Spec (.of k)) hk).map (yoneda.preimage (c ≫ u))
-        (Space.pointsToScheme B (Spec (.of k)) hk W w) = z := by
+  have hpt : ∀ (u : F ⟶ yoneda.obj U) (z : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj U),
+      Space.pointsToScheme B (AlgebraicGeometry.Spec (.of k)) hk U (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk F u r) = z →
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (yoneda.preimage (c ≫ u))
+        (Space.pointsToScheme B (AlgebraicGeometry.Spec (.of k)) hk W w) = z := by
     intro u z hz
     rw [← Space.pointsToScheme_pointsMap, yoneda.map_preimage,
-      Space.pointsMap_comp B (Spec (.of k)) hk (yoneda.obj W) c u]
+      Space.pointsMap_comp B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj W) c u]
     simp only [Function.comp_apply, hw]
     exact hz
   have hnx := hpt s x hx
   have hmy := hpt t y hy
-  have hcomp : (BigFppfOver.toScheme B (Spec (.of k)) hk).map (yoneda.preimage (c ≫ s)) ≫
+  have hcomp : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (yoneda.preimage (c ≫ s)) ≫
       B.inclusion.map U.hom =
-      (BigFppfOver.toScheme B (Spec (.of k)) hk).map (yoneda.preimage (c ≫ t)) ≫
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (yoneda.preimage (c ≫ t)) ≫
         B.inclusion.map U.hom := by
     change B.inclusion.map (yoneda.preimage (c ≫ s)).left ≫ B.inclusion.map U.hom =
       B.inclusion.map (yoneda.preimage (c ≫ t)).left ≫ B.inclusion.map U.hom
     rw [← B.inclusion.map_comp, ← B.inclusion.map_comp, Over.w, Over.w]
-  have _ : LocallyQuasiFinite ((BigFppfOver.toScheme B (Spec (.of k)) hk).map
+  have _ : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
     (yoneda.preimage (c ≫ t))) := hqm.2
   have hres := AlgebraicGeometry.eq_of_specialization_of_common_lift_over_field
-    ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (yoneda.preimage (c ≫ s)))
-    ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (yoneda.preimage (c ≫ t)))
-    (B.inclusion.map U.hom) hcomp (Space.pointsToScheme B (Spec (.of k)) hk W w)
+    ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (yoneda.preimage (c ≫ s)))
+    ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (yoneda.preimage (c ≫ t)))
+    (B.inclusion.map U.hom) hcomp (Space.pointsToScheme B (AlgebraicGeometry.Spec (.of k)) hk W w)
     (by rw [hnx, hmy]; exact hxy)
   rwa [hnx, hmy] at hres
 
@@ -229,79 +231,79 @@ namespace AlgebraicStacks
 field, which maps by a locally quasi-finite 1-morphism representable by algebraic spaces to an
 algebraic stack with discrete space of points, is trivial. -/
 theorem eq_of_specializes_of_isLocallyQuasiFinite
-    (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    {𝒳 : Stack.AlgebraicStacks.{u, w} B (Spec (.of k)) hk}
-    (U : BigFppfOver B (Spec (.of k)) hk)
-    (hU : LocallyOfFiniteType (B.inclusion.map U.hom))
-    (f : Stack.schemeStack.{u, w} B (Spec (.of k)) hk U ⟶ 𝒳)
-    (hfrep : Stack.IsRepresentableByAlgebraicSpaces B (Spec (.of k)) hk f.hom.hom)
-    (hflqf : Stack.IsLocallyQuasiFinite B (Spec (.of k)) hk f.hom)
-    (hX : @DiscreteTopology (Stack.points B (Spec (.of k)) hk 𝒳.val.val 𝒳.val.property)
-      (Stack.pointTopology B (Spec (.of k)) hk 𝒳.val))
-    (x y : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj U) (hxy : x ⤳ y) :
+    (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    {𝒳 : Stack.AlgebraicStacks.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk}
+    (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)
+    (hU : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom))
+    (f : Stack.schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk U ⟶ 𝒳)
+    (hfrep : Stack.IsRepresentableByAlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk f.hom.hom)
+    (hflqf : Stack.IsLocallyQuasiFinite B (AlgebraicGeometry.Spec (.of k)) hk f.hom)
+    (hX : @DiscreteTopology (Stack.points B (AlgebraicGeometry.Spec (.of k)) hk 𝒳.val.val 𝒳.val.property)
+      (Stack.pointTopology B (AlgebraicGeometry.Spec (.of k)) hk 𝒳.val))
+    (x y : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj U) (hxy : x ⤳ y) :
     x = y := by
   classical
-  let _ := Stack.pointTopology B (Spec (.of k)) hk
-    (Stack.schemeFibredCategory B (Spec (.of k)) hk U)
-  let _ := Stack.pointTopology B (Spec (.of k)) hk 𝒳.val
+  let _ := Stack.pointTopology B (AlgebraicGeometry.Spec (.of k)) hk
+    (Stack.schemeFibredCategory B (AlgebraicGeometry.Spec (.of k)) hk U)
+  let _ := Stack.pointTopology B (AlgebraicGeometry.Spec (.of k)) hk 𝒳.val
   let _ := hX
-  have hcont : Continuous (fun z : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj U =>
-      Stack.pointsMap B (Spec (.of k)) hk
-        (Stack.schemeStack.{u, w} B (Spec (.of k)) hk U).val.val
-        (Stack.schemeStack.{u, w} B (Spec (.of k)) hk U).val.property 𝒳.val.property
-        f.hom.hom ((Stack.pointsHomeomorphScheme B (Spec (.of k)) hk U).symm z)) :=
-    (Stack.continuous_pointsMap B (Spec (.of k)) hk
-      (Stack.schemeStack.{u, w} B (Spec (.of k)) hk U).val 𝒳.val f.hom.hom).comp
-      (Stack.pointsHomeomorphScheme B (Spec (.of k)) hk U).symm.continuous
+  have hcont : Continuous (fun z : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj U =>
+      Stack.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk
+        (Stack.schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk U).val.val
+        (Stack.schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk U).val.property 𝒳.val.property
+        f.hom.hom ((Stack.pointsHomeomorphScheme B (AlgebraicGeometry.Spec (.of k)) hk U).symm z)) :=
+    (Stack.continuous_pointsMap B (AlgebraicGeometry.Spec (.of k)) hk
+      (Stack.schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk U).val 𝒳.val f.hom.hom).comp
+      (Stack.pointsHomeomorphScheme B (AlgebraicGeometry.Spec (.of k)) hk U).symm.continuous
   have himg := specializes_iff_eq.mp (hxy.map hcont)
-  have hQ := Stack.isTwoFibreProduct_underlying_algebraicStacks B (Spec (.of k)) hk
-    (Stack.twoFibreProductSquareAlgebraicStacks B (Spec (.of k)) hk f f)
-    (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B (Spec (.of k)) hk f f)
-  obtain ⟨r, hr1, hr2⟩ := Stack.exists_point_of_isTwoFibreProduct B (Spec (.of k)) hk
-    (Stack.twoFibreProductSquareAlgebraicStacks B (Spec (.of k)) hk f f).underlying hQ
-    ((Stack.pointsHomeomorphScheme B (Spec (.of k)) hk U).symm x)
-    ((Stack.pointsHomeomorphScheme B (Spec (.of k)) hk U).symm y) himg
+  have hQ := Stack.isTwoFibreProduct_underlying_algebraicStacks B (AlgebraicGeometry.Spec (.of k)) hk
+    (Stack.twoFibreProductSquareAlgebraicStacks B (AlgebraicGeometry.Spec (.of k)) hk f f)
+    (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B (AlgebraicGeometry.Spec (.of k)) hk f f)
+  obtain ⟨r, hr1, hr2⟩ := Stack.exists_point_of_isTwoFibreProduct B (AlgebraicGeometry.Spec (.of k)) hk
+    (Stack.twoFibreProductSquareAlgebraicStacks B (AlgebraicGeometry.Spec (.of k)) hk f f).underlying hQ
+    ((Stack.pointsHomeomorphScheme B (AlgebraicGeometry.Spec (.of k)) hk U).symm x)
+    ((Stack.pointsHomeomorphScheme B (AlgebraicGeometry.Spec (.of k)) hk U).symm y) himg
   obtain ⟨F, hF, ⟨eF⟩⟩ :=
     Stack.isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1}
-      B (Spec (.of k)) hk (Stack.schemeStack.{u, w} B (Spec (.of k)) hk U).val 𝒳.val
-      (Stack.schemeStack.{u, w} B (Spec (.of k)) hk U).val f.hom f.hom
-      (Stack.twoFibreProductSquareAlgebraicStacks B (Spec (.of k)) hk f f).underlying hQ hfrep
-      (Stack.isRepresentableByAlgebraicSpace_schemeFibredCategory B (Spec (.of k)) hk U)
-  obtain ⟨rF, hrF⟩ := (Stack.bijective_spacePointMap_representing B (Spec (.of k)) hk F
-    (Stack.twoFibreProductSquareAlgebraicStacks B (Spec (.of k)) hk f f).underlying.pt eF).2 r
-  have ht := Stack.prop_representingMap_of_hasRelativeProperty.{u, u + 1} B (Spec (.of k)) hk
-    (Space.locallyQuasiFiniteProperty B (Spec (.of k)) hk) f.hom hfrep hflqf
-    (Stack.schemeStack.{u, w} B (Spec (.of k)) hk U).val f.hom
-    (Stack.twoFibreProductSquareAlgebraicStacks B (Spec (.of k)) hk f f).underlying.swap
-    (Bicategory.isTwoFibreProduct_swap hQ)
-    F (yoneda.obj U) hF (isAlgebraicSpace_yoneda B (Spec (.of k)) hk U) eF
-    (Stack.representedChart B (Spec (.of k)) hk U)
-  have hrc : ∀ z, Stack.representedChartPointMap B (Spec (.of k)) hk U z =
-      Stack.spacePointMap B (Spec (.of k)) hk (yoneda.obj U)
-        (Stack.schemeFibredCategory B (Spec (.of k)) hk U)
-        (Stack.representingEquivalence B (Spec (.of k)) hk (yoneda.obj U)
-          (Stack.schemeFibredCategory B (Spec (.of k)) hk U)
-          (Stack.representedChart B (Spec (.of k)) hk U)).functor z :=
+      B (AlgebraicGeometry.Spec (.of k)) hk (Stack.schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk U).val 𝒳.val
+      (Stack.schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk U).val f.hom f.hom
+      (Stack.twoFibreProductSquareAlgebraicStacks B (AlgebraicGeometry.Spec (.of k)) hk f f).underlying hQ hfrep
+      (Stack.isRepresentableByAlgebraicSpace_schemeFibredCategory B (AlgebraicGeometry.Spec (.of k)) hk U)
+  obtain ⟨rF, hrF⟩ := (Stack.bijective_spacePointMap_representing B (AlgebraicGeometry.Spec (.of k)) hk F
+    (Stack.twoFibreProductSquareAlgebraicStacks B (AlgebraicGeometry.Spec (.of k)) hk f f).underlying.pt eF).2 r
+  have ht := Stack.prop_representingMap_of_hasRelativeProperty.{u, u + 1} B (AlgebraicGeometry.Spec (.of k)) hk
+    (Space.locallyQuasiFiniteProperty B (AlgebraicGeometry.Spec (.of k)) hk) f.hom hfrep hflqf
+    (Stack.schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk U).val f.hom
+    (Stack.twoFibreProductSquareAlgebraicStacks B (AlgebraicGeometry.Spec (.of k)) hk f f).underlying.swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ)
+    F (yoneda.obj U) hF (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk U) eF
+    (Stack.representedChart B (AlgebraicGeometry.Spec (.of k)) hk U)
+  have hrc : ∀ z, Stack.representedChartPointMap B (AlgebraicGeometry.Spec (.of k)) hk U z =
+      Stack.spacePointMap B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U)
+        (Stack.schemeFibredCategory B (AlgebraicGeometry.Spec (.of k)) hk U)
+        (Stack.representingEquivalence B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U)
+          (Stack.schemeFibredCategory B (AlgebraicGeometry.Spec (.of k)) hk U)
+          (Stack.representedChart B (AlgebraicGeometry.Spec (.of k)) hk U)).functor z :=
     fun _ => rfl
   have hid : ∀ (π :
-        (Stack.twoFibreProductSquareAlgebraicStacks B (Spec (.of k)) hk f f).underlying.pt ⟶
-          (Stack.schemeStack.{u, w} B (Spec (.of k)) hk U).val)
-      (z : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj U),
-      Stack.pointsMap B (Spec (.of k)) hk _ _ _ π.hom r =
-        (Stack.pointsHomeomorphScheme B (Spec (.of k)) hk U).symm z →
-      Space.pointsToScheme B (Spec (.of k)) hk U
-        (Space.pointsMap B (Spec (.of k)) hk F
-          (Stack.representingMap B (Spec (.of k)) hk
-            (Stack.twoFibreProductSquareAlgebraicStacks B (Spec (.of k)) hk f f).underlying.pt
-            (Stack.schemeStack.{u, w} B (Spec (.of k)) hk U).val F (yoneda.obj U) eF
-            (Stack.representedChart B (Spec (.of k)) hk U) π) rF) = z := by
+        (Stack.twoFibreProductSquareAlgebraicStacks B (AlgebraicGeometry.Spec (.of k)) hk f f).underlying.pt ⟶
+          (Stack.schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk U).val)
+      (z : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj U),
+      Stack.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ _ _ π.hom r =
+        (Stack.pointsHomeomorphScheme B (AlgebraicGeometry.Spec (.of k)) hk U).symm z →
+      Space.pointsToScheme B (AlgebraicGeometry.Spec (.of k)) hk U
+        (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk F
+          (Stack.representingMap B (AlgebraicGeometry.Spec (.of k)) hk
+            (Stack.twoFibreProductSquareAlgebraicStacks B (AlgebraicGeometry.Spec (.of k)) hk f f).underlying.pt
+            (Stack.schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk U).val F (yoneda.obj U) eF
+            (Stack.representedChart B (AlgebraicGeometry.Spec (.of k)) hk U) π) rF) = z := by
     intro π z hπ
-    rw [← Stack.pointsHomeomorphScheme_representedChartPointMap B (Spec (.of k)) hk U, hrc,
-      Stack.spacePointMap_representing_naturality B (Spec (.of k)) hk F (yoneda.obj U)
-        (Stack.twoFibreProductSquareAlgebraicStacks B (Spec (.of k)) hk f f).underlying.pt
-        (Stack.schemeStack.{u, w} B (Spec (.of k)) hk U).val eF
-        (Stack.representedChart B (Spec (.of k)) hk U) π rF, hrF, hπ]
-    exact (Stack.pointsHomeomorphScheme B (Spec (.of k)) hk U).apply_symm_apply z
+    rw [← Stack.pointsHomeomorphScheme_representedChartPointMap B (AlgebraicGeometry.Spec (.of k)) hk U, hrc,
+      Stack.spacePointMap_representing_naturality B (AlgebraicGeometry.Spec (.of k)) hk F (yoneda.obj U)
+        (Stack.twoFibreProductSquareAlgebraicStacks B (AlgebraicGeometry.Spec (.of k)) hk f f).underlying.pt
+        (Stack.schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk U).val eF
+        (Stack.representedChart B (AlgebraicGeometry.Spec (.of k)) hk U) π rF, hrF, hπ]
+    exact (Stack.pointsHomeomorphScheme B (AlgebraicGeometry.Spec (.of k)) hk U).apply_symm_apply z
   exact Stack.eq_of_specializes_of_isLocallyQuasiFinite_pair B k hk U hU hF _ _ ht rF x y
     (hid _ x hr1) (hid _ y hr2) hxy
 
@@ -312,29 +314,29 @@ of the algebraic stack represented by a scheme `V` of the site with structure mo
 quasi-finite as a morphism of schemes. -/
 @[stacks 06UC]
 theorem locallyQuasiFinite_of_isLocallyQuasiFinite_over_field
-    (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    {𝒳 : Stack.AlgebraicStacks.{u, w} B (Spec (.of k)) hk}
-    (p : 𝒳 ⟶ Stack.schemeStack.{u, w} B (Spec (.of k)) hk (Over.mk (𝟙 (B.obj hk))))
-    (hp : IsLocallyQuasiFinite B (Spec (.of k)) hk p)
-    (V : Scheme.{u}) (hV : B.Contains V) (g : V ⟶ Spec (.of k))
-    (f : Stack.schemeStack.{u, w} B (Spec (.of k)) hk
+    (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    {𝒳 : Stack.AlgebraicStacks.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk}
+    (p : 𝒳 ⟶ Stack.schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk (Over.mk (𝟙 (B.obj hk))))
+    (hp : IsLocallyQuasiFinite B (AlgebraicGeometry.Spec (.of k)) hk p)
+    (V : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (g : V ⟶ AlgebraicGeometry.Spec (.of k))
+    (f : Stack.schemeStack.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk
       (Over.mk (⟨g⟩ : B.obj hV ⟶ B.obj hk)) ⟶ 𝒳)
-    (hf : IsLocallyQuasiFinite B (Spec (.of k)) hk f) :
-    LocallyOfFiniteType g ∧ LocallyQuasiFinite g := by
+    (hf : IsLocallyQuasiFinite B (AlgebraicGeometry.Spec (.of k)) hk f) :
+    AlgebraicGeometry.LocallyOfFiniteType g ∧ AlgebraicGeometry.LocallyQuasiFinite g := by
   classical
-  have hgft : LocallyOfFiniteType g :=
-    Stack.locallyOfFiniteType_structureMap B (Spec (.of k)) hk
+  have hgft : AlgebraicGeometry.LocallyOfFiniteType g :=
+    Stack.locallyOfFiniteType_structureMap B (AlgebraicGeometry.Spec (.of k)) hk
       (Over.mk (⟨g⟩ : B.obj hV ⟶ B.obj hk)) (f ≫ p)
-      (isLocallyOfFiniteType_comp B (Spec (.of k)) hk f p hf.2.1 hp.2.1)
-  have hfrep : Stack.IsRepresentableByAlgebraicSpaces B (Spec (.of k)) hk f.hom.hom :=
-    Stack.isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B (Spec (.of k)) hk
+      (isLocallyOfFiniteType_comp B (AlgebraicGeometry.Spec (.of k)) hk f p hf.2.1 hp.2.1)
+  have hfrep : Stack.IsRepresentableByAlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk f.hom.hom :=
+    Stack.isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk
       𝒳.property
-      (Stack.isRepresentableByAlgebraicSpace_schemeFibredCategory B (Spec (.of k)) hk _) f.hom
-  have hflqf : Stack.IsLocallyQuasiFinite B (Spec (.of k)) hk f.hom :=
+      (Stack.isRepresentableByAlgebraicSpace_schemeFibredCategory B (AlgebraicGeometry.Spec (.of k)) hk _) f.hom
+  have hflqf : Stack.IsLocallyQuasiFinite B (AlgebraicGeometry.Spec (.of k)) hk f.hom :=
     Stack.isLocallyQuasiFinite_of_isLocallyOfFiniteType_of_discreteTopology
-      B (Spec (.of k)) hk f hfrep hf.2.1 hf.2.2
-  have hX := discreteTopology_points_of_isLocallyQuasiFinite B (Spec (.of k)) hk k hk
-    (𝟙 (Spec (.of k))) p hp
+      B (AlgebraicGeometry.Spec (.of k)) hk f hfrep hf.2.1 hf.2.2
+  have hX := discreteTopology_points_of_isLocallyQuasiFinite B (AlgebraicGeometry.Spec (.of k)) hk k hk
+    (𝟙 (AlgebraicGeometry.Spec (.of k))) p hp
   have _ := hgft
   rw [← AlgebraicGeometry.forall_quasiFiniteAt_iff g]
   exact AlgebraicGeometry.forall_quasiFiniteAt_of_specialization_eq g
@@ -346,3 +348,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

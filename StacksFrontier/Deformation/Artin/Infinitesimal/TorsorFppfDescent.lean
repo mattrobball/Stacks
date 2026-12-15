@@ -145,10 +145,11 @@ equalizer form of `CategoryTheory.Presieve.IsSheafFor` for a one-element presiev
 * [Stacks Project, Tag 0DNZ](https://stacks.math.columbia.edu/tag/0DNZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite
+open scoped _root_.TensorProduct
 
 namespace Deformation.Artin
 
@@ -350,3 +351,4 @@ end FaithfullyFlat
 end Deformation.Artin
 
 end
+end Stacks

@@ -204,7 +204,7 @@ namespace Stacks.DenominatorBlowup
 section Denominators
 
 variable (X : Scheme.{u}) (L : SheafOfModules.{u} (Stacks.DenominatorIdeal.O X))
-  (s : MeromorphicSection.{u, u} X.sheaf L)
+  (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
 
 /-- **The denominators of `s` over an open set**, as an ideal of the ring of sections there: the
 image of the inclusion of the denominator ideal in the structure sheaf. -/
@@ -239,12 +239,12 @@ private theorem exists_eq_app_of_locally {Y : Scheme.{u}}
     (hφ : ∀ U : Opens Y, Function.Injective (φ.val.app (op U)).hom) {ι : Type u} {W : Opens Y}
     (V : ι → Opens Y) (hVW : ∀ k, V k ≤ W) (hcov : W ≤ ⨆ k, V k) (g : N.val.obj (op W))
     (d : ∀ k, M.val.obj (op (V k)))
-    (hd : ∀ k, φ.val.app (op (V k)) (d k) = N.val.resLE (hVW k) g) :
+    (hd : ∀ k, φ.val.app (op (V k)) (d k) = (PresheafOfModules.resLE N.val (hVW k) g)) :
     ∃ e : M.val.obj (op W), φ.val.app (op W) e = g := by
   classical
   have key : ∀ (k : ι) (Z : Opens Y) (hZ : Z ≤ V k),
-      φ.val.app (op Z) (M.val.resLE hZ (d k)) = N.val.resLE (hZ.trans (hVW k)) g := fun k Z hZ => by
-    rw [PresheafOfModules.app_resLE, hd k, N.val.resLE_resLE]
+      φ.val.app (op Z) ((PresheafOfModules.resLE M.val hZ (d k))) = (PresheafOfModules.resLE N.val (hZ.trans (hVW k)) g) := fun k Z hZ => by
+    rw [PresheafOfModules.app_resLE, hd k, (PresheafOfModules.resLE_resLE N.val)]
   obtain ⟨e, he, -⟩ := TopCat.Sheaf.existsUnique_gluing_of_isSheafPresheaf M.isSheaf V hVW hcov d
     fun k l => hφ _ ((key k _ inf_le_left).trans (key l _ inf_le_right).symm)
   refine ⟨e, TopCat.Sheaf.eq_of_locally_eq_of_isSheafPresheaf N.isSheaf V hVW hcov fun k => ?_⟩
@@ -291,7 +291,7 @@ section Pullback
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
   (hf : AlgebraicGeometry.PullbacksMeromorphicSections f.toLRSHom)
   (N : SheafOfModules.{u} (Stacks.DenominatorIdeal.O Y))
-  (t : MeromorphicSection.{u, u} Y.sheaf N)
+  (t : AlgebraicGeometry.MeromorphicSection.{u, u} Y.sheaf N)
 
 /-- **The pullback of a denominator is a denominator.**  If `c · t` is a section of `N` over `V`,
 then `f^♯ c · f^* t` is a section of `f^* N` over `f⁻¹(V)`, namely the pullback of that
@@ -303,7 +303,7 @@ theorem app_mem_denominators (V : Opens Y) {c : Γ(Y, V)} (hc : c ∈ denominato
   obtain ⟨a, ha⟩ :=
     (DenominatorIdeal.denominatorIdeal_sections Y N t V c).mp hc
   have hba : (show Y.sheaf.presheaf.obj (op V) from c) •
-        (t : MeromorphicSection Y.toLocallyRingedSpace.sheaf N).valOver V =
+        (t : AlgebraicGeometry.MeromorphicSection Y.toLocallyRingedSpace.sheaf N).valOver V =
       ((Stacks.Divisors.toMeromorphicSectionSheaf Y.sheaf N).app (op V)).hom a := ha
   have key := AlgebraicGeometry.smul_pullbackMeromorphicSection_valOver f.toLRSHom hf N t V
     (show Y.sheaf.presheaf.obj (op V) from c) a hba
@@ -323,7 +323,7 @@ end Pullback
 section Blowup
 
 variable {X : Scheme.{u}} (L : SheafOfModules.{u} (Stacks.DenominatorIdeal.O X))
-  (s : MeromorphicSection.{u, u} X.sheaf L)
+  (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
 
 /-- The centre of the blowup: the ideal of denominators of `s`, as ideal-sheaf data. -/
 abbrev centre : X.IdealSheafData :=
@@ -340,7 +340,7 @@ abbrev pullL : SheafOfModules.{u} (Stacks.DenominatorIdeal.O (blow L s)) :=
   (RingedSpaceModuleAdjunction.modulePullback (blowHom L s).toLRSHom.toShHom).obj L
 
 /-- The pullback `b^* s`, a meromorphic section of `b^* L`. -/
-abbrev pullS : MeromorphicSection.{u, u} (blow L s).sheaf (pullL L s) :=
+abbrev pullS : AlgebraicGeometry.MeromorphicSection.{u, u} (blow L s).sheaf (pullL L s) :=
   AlgebraicGeometry.pullbackMeromorphicSection (blowHom L s).toLRSHom
     (AlgebraicGeometry.pullbacksMeromorphicSections_blowUpToBase (centre L s)) L s
 
@@ -550,7 +550,7 @@ include hL in
 Regularity passes to `b^* s` ([Stacks, Tag 02OY] part (2)), and multiplication by a regular
 meromorphic section embeds its denominator ideal in the module ([Stacks, Tag 02P0]); the
 inclusion of `ℐ_E` in that denominator ideal is itself a monomorphism. -/
-theorem mono_exceptionalToPullL (hs : IsRegularMeromorphicSection X.sheaf L s) :
+theorem mono_exceptionalToPullL (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
     Mono (exceptionalToPullL L s hL) :=
   have := mono_exceptionalToDenominatorIdeal L s hL
   have := DenominatorIdeal.denominatorIdeal_section_mono (blow L s) (pullL L s) (pullS L s)

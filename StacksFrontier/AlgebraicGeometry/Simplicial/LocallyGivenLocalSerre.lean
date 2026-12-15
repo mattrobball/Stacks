@@ -32,24 +32,24 @@ be a simplicial object of `SR(B)`, `K = u(L)`, and let `E` be an object of `D(O)
 * [Stacks Project, Tag 0DCA](https://stacks.math.columbia.edu/tag/0DCA)
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.LocallyGiven.summandRestrictionB_additive
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.LocallyGiven.summandRestrictionB_additive
 attribute [local instance]
-  AlgebraicGeometry.RingedSite.LocallyGiven.summandRestrictionB_preservesFiniteColimits
+  Stacks.AlgebraicGeometry.RingedSite.LocallyGiven.summandRestrictionB_preservesFiniteColimits
 attribute [local instance]
-  AlgebraicGeometry.RingedSite.LocallyGiven.summandRestrictionB_preservesFiniteLimits
+  Stacks.AlgebraicGeometry.RingedSite.LocallyGiven.summandRestrictionB_preservesFiniteLimits
 attribute [local instance]
-  CategoryTheory.SimplicialSemiRepresentable.hasLeftDerivedFunctor_transition
+  Stacks.CategoryTheory.SimplicialSemiRepresentable.hasLeftDerivedFunctor_transition
 attribute [local instance]
-  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
+  Stacks.CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
-  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteColimits
+  Stacks.CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteColimits
 attribute [local instance]
-  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteLimits
+  Stacks.CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteLimits
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open CategoryTheory.SimplicialSemiRepresentable Stacks.CategoryTheory.Hypercovering
+open _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable Stacks.CategoryTheory.Hypercovering
 
 universe u uB vB
 
@@ -80,18 +80,18 @@ end Stacks.Cohomology.CohomologicalDescent.LocalSerreFamily
 
 namespace AlgebraicGeometry.RingedSite.LocallyGiven
 
-attribute [local instance] LocallyGiven.category HasDerivedCategory.standard
-  CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyComponent
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.LocallyGiven.category HasDerivedCategory.standard
+  Stacks.CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyComponent
 
-variable {X : RingedSite.{u, u, u}} [X.J.toCoverage.HasPullbacks]
-  (G : LocallyGiven.{0, u, u, u, uB, vB} X) (L : SimplicialObject (FormalCoproduct.{u} G.B))
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}} [X.J.toCoverage.HasPullbacks]
+  (G : Stacks.AlgebraicGeometry.RingedSite.LocallyGiven.{0, u, u, u, uB, vB} X) (L : SimplicialObject (FormalCoproduct.{u} G.B))
   (T : Stacks.Cohomology.CohomologicalDescent.LocalSerreFamily.{u} X)
 
 /-- **The summands of the cohomology modules of a glued object lie in the family.** If every
 `E_U` has its cohomology in `A_{u(U)}`, and `E` on `(C/K)_total` restricts to `E_{U_{n,i}}` on
 the summand `C/u(U_{n,i})` of `C/K_n`, then the restriction to that summand of the restriction to
 `C/K_n` of `H^q(E)` lies in `A_{u(U_{n,i})}`. -/
-theorem summandRestriction_homology_mem
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.LocallyGiven.summandRestriction_homology_mem
     (hA : ∀ (U : G.B) (q : ℤ), T.A (G.u.obj U)
       ((DerivedCategory.homologyFunctor _ q).obj (G.obj U)))
     (E : DerivedCategory ((situation X.J (G.image L)).totalRingedTopos
@@ -104,10 +104,10 @@ theorem summandRestriction_homology_mem
   have := T.weakSerre (G.u.obj ((L.obj (op n)).obj i))
   refine (T.A _).prop_of_iso ?_ (hA _ q)
   exact (DerivedCategory.homologyFunctor _ q).mapIso (σ.iso n i).symm ≪≫
-    (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
+    (Stacks.StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
       (G.summandRestrictionB L n i) q).app _ ≪≫
     (G.summandRestrictionB L n i).mapIso
-      ((StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
+      ((Stacks.StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
         ((situation X.J (G.image L)).componentModulesRestriction (structureSheaf X (G.image L)) n)
         q).app E)
 

@@ -30,8 +30,8 @@ theorem. The same precautions about spellings apply (see the implementation note
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -90,7 +90,7 @@ theorem baseChangeQuasiIsoAt_etaleModuleBaseChange_of_forget
             ((NatIso.mapHomologicalComplex τ' (ComplexShape.up ℤ)).hom.app I.obj ≫
               ((etaleModuleForgetAb.{u, w} Λ X').mapHomologicalComplex (ComplexShape.up ℤ)).map
                 i.hom))) :
-    Functor.BaseChangeQuasiIsoAt (etaleModuleDirectImage.{u, w} Λ f')
+    CategoryTheory.Functor.BaseChangeQuasiIsoAt (etaleModuleDirectImage.{u, w} Λ f')
       (etaleModuleDirectImage.{u, w} Λ f) (etaleModuleInverseImage.{u, w} Λ g)
       (etaleModuleInverseImage.{u, w} Λ g') αm I :=
   fun T ψ hψ hT => (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).1
@@ -111,7 +111,7 @@ theorem quasiIso_etaleModuleBaseChange_comp_of_isIso_etaleAbelianDerivedBaseChan
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         (((etaleModuleForgetAb.{u, w} Λ X).mapHomologicalComplex (ComplexShape.up ℤ)).obj
           M.obj))))) :
-    Functor.BaseChangeQuasiIsoAt (etaleModuleDirectImage.{u, w} Λ f')
+    CategoryTheory.Functor.BaseChangeQuasiIsoAt (etaleModuleDirectImage.{u, w} Λ f')
       (etaleModuleDirectImage.{u, w} Λ f) (etaleModuleInverseImage.{u, w} Λ g)
       (etaleModuleInverseImage.{u, w} Λ g') (etaleModuleBaseChange Λ f f' g g' w) M := by
   -- the square enters the cube identity as `sq.w.symm`; use the same proof term in the goal
@@ -151,7 +151,7 @@ theorem quasiIso_etaleModuleBaseChange_comp_of_isProper (Λ : Type) [Ring Λ]
     (M : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) [∀ n, Injective (M.obj.X n)]
     (hM : isTorsionPlus.{u, 0} Λ X
       (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient _).obj M))) :
-    Functor.BaseChangeQuasiIsoAt (etaleModuleDirectImage.{u, 0} Λ f')
+    CategoryTheory.Functor.BaseChangeQuasiIsoAt (etaleModuleDirectImage.{u, 0} Λ f')
       (etaleModuleDirectImage.{u, 0} Λ f) (etaleModuleInverseImage.{u, 0} Λ g)
       (etaleModuleInverseImage.{u, 0} Λ g') (etaleModuleBaseChange Λ f f' g g' w) M := by
   obtain ⟨n₀, hn₀⟩ := M.property

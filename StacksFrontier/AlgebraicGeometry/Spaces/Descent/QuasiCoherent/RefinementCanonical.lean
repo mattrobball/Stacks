@@ -136,11 +136,13 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 00VT](https://stacks.math.columbia.edu/tag/00VT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory.Iso
 
 universe v₁ u₁
 
@@ -171,6 +173,7 @@ end CategoryTheory.Iso
 universe u v v'
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
 /-- The first-argument companion of
 `AlgebraicGeometry.Space.QuasiCoherentDescent.modulePullbackCompIso_eqToIso`: transporting
@@ -181,7 +184,7 @@ inverse image along the composite.
 It is stated as the commutation rather than as a composite of three equal to one transport,
 because that is the shape in which it occurs inside a longer composite of isomorphisms, where
 `CategoryTheory.Iso.subst_trans₂` consumes it. -/
-theorem modulePullbackCompIso_eqToIso_left {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem modulePullbackCompIso_eqToIso_left {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {A P T : AlgebraicSpaces B S hS} {g g' : T ⟶ P}
     (h : g = g') (p : P ⟶ A) (M : Modules.{u, u} B S hS A.obj A.property) :
     ((modulePullbackCompIso B S hS g p).app M).symm ≪≫
@@ -193,7 +196,7 @@ theorem modulePullbackCompIso_eqToIso_left {B : BigFppfSite.{u}} {S : Scheme.{u}
   apply Iso.ext
   simp
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace DescentDatum
 
@@ -274,7 +277,7 @@ variable {X Y : AlgebraicSpaces B S hS} {𝒰 : PreZeroHypercover.{v} X}
 /-- The pulled-back pairwise isomorphism of a canonical descent datum is the canonical
 comparison for the two legs composed with the `h₀`. -/
 theorem pullbackTransition_canonicalDescentDatum'
-    (Φ : 𝒰.HomOver 𝒱 g) (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite)
+    (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (i j : 𝒰.I₀) :
     pullbackTransition B S hS Φ (canonicalDescentDatum' B S hS 𝒱.X 𝒱.f M hM) i j =
       (pullbackComparison B S hS (pairFst B S hS 𝒰.X 𝒰.f i j) (Φ.h₀ i)
@@ -320,7 +323,7 @@ same obstruction the implementation notes above record.  The identification of t
 is
 `AlgebraicGeometry.Space.QuasiCoherentDescent.pullbackTransition_canonicalDescentDatum'` and is
 performed where this is consumed. -/
-theorem canonicalComparison_pullbackTransition (Φ : 𝒰.HomOver 𝒱 g)
+theorem canonicalComparison_pullbackTransition (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g))
     (M : Modules.{u, u} B S hS Y.obj Y.property) (i j : 𝒰.I₀) :
     (modulePullback B S hS (pairFst B S hS 𝒰.X 𝒰.f i j)).mapIso
           (canonicalComparison (Φ.h₀ i) (𝒰.f i) (𝒱.f (Φ.s₀ i)) g (Φ.w₀ i) M) ≪≫
@@ -341,14 +344,14 @@ theorem canonicalComparison_pullbackTransition (Φ : 𝒰.HomOver 𝒱 g)
   simp only [canonicalComparison_eq, pullbackComparison_rfl, Functor.mapIso_trans,
     Functor.mapIso_symm, modulePullback_mapIso_compIso (modulePullbackCompIsoAssoc B S hS),
     Iso.trans_symm, Iso.symm_symm_eq, Iso.trans_assoc, Iso.symm_self_id_assoc]
-  rw [Iso.subst_trans₃
+  rw [CategoryTheory.Iso.subst_trans₃
       (modulePullbackCompIso_eqToIso (pairFst B S hS 𝒰.X 𝒰.f i j) (Φ.w₀ i) M),
-    Iso.subst_trans₃
+    CategoryTheory.Iso.subst_trans₃
       (modulePullbackCompIso_eqToIso (pairSnd B S hS 𝒰.X 𝒰.f i j) (Φ.w₀ j) M),
-    Iso.subst_trans₂
+    CategoryTheory.Iso.subst_trans₂
       (modulePullbackCompIso_eqToIso_left (pair_condition B S hS 𝒰.X 𝒰.f i j) g M)]
   simp only [Iso.trans_assoc]
-  rw [Iso.subst_trans₂ (eqToIso_trans _ _), Iso.subst_trans₂ (eqToIso_trans _ _)]
+  rw [CategoryTheory.Iso.subst_trans₂ (eqToIso_trans _ _), CategoryTheory.Iso.subst_trans₂ (eqToIso_trans _ _)]
 
 /-- **The pullback of the canonical descent datum of a module along a morphism of families is
 the canonical descent datum of the inverse image of that module**, as an isomorphism in the
@@ -370,8 +373,8 @@ statement for a refinement, that is for `g = 𝟙 X`, and neither of the two sub
 instantiated at `g = 𝟙 X` this compares the pulled-back datum with the canonical descent datum
 of `(𝟙 X)^*M`, where that one compares it with the canonical descent datum of `M` itself, and
 the two comparisons of the component modules are different isomorphisms. -/
-def canonicalDescentDatumPullbackIso (Φ : 𝒰.HomOver 𝒱 g)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite) :
+def canonicalDescentDatumPullbackIso (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g))
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     pullbackDatum B S hS Φ (canonicalDescentDatum' B S hS 𝒱.X 𝒱.f M hM) ≅
       canonicalDescentDatum' B S hS 𝒰.X 𝒰.f ((modulePullback B S hS g).obj M)
         (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g M hM) :=
@@ -406,13 +409,13 @@ variable {X : AlgebraicSpaces B S hS} {𝒰 : PreZeroHypercover.{v} X}
 
 /-- The commuting triangle of a refinement: a member of the refining family maps to a member of
 the refined one over the identity of the common target. -/
-theorem refinementLeg (Φ : 𝒰.HomOver 𝒱 (𝟙 X)) (i : 𝒰.I₀) :
+theorem refinementLeg (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 (𝟙 X))) (i : 𝒰.I₀) :
     Φ.h₀ i ≫ 𝒱.f (Φ.s₀ i) = 𝒰.f i :=
   (Φ.w₀ i).trans (Category.comp_id _)
 
 /-- The comparison of the inverse image of a module along a member of the refining family with
 its iterated inverse image through the corresponding member of the refined family. -/
-def refinementComparison (Φ : 𝒰.HomOver 𝒱 (𝟙 X)) (M : Modules.{u, u} B S hS X.obj X.property)
+def refinementComparison (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 (𝟙 X))) (M : Modules.{u, u} B S hS X.obj X.property)
     (i : 𝒰.I₀) :
     (modulePullback B S hS (𝒰.f i)).obj M ≅
       (modulePullback B S hS (Φ.h₀ i)).obj
@@ -425,8 +428,8 @@ along a refinement commutes with the pairwise isomorphisms.**  This is the conte
 is the pullback along the refinement of its canonical descent datum relative to the refined
 family. -/
 theorem refinementComparison_transition
-    (Φ : 𝒰.HomOver 𝒱 (𝟙 X)) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (i j : 𝒰.I₀) :
+    (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 (𝟙 X))) (M : Modules.{u, u} B S hS X.obj X.property)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (i j : 𝒰.I₀) :
     (modulePullback B S hS (pairFst B S hS 𝒰.X 𝒰.f i j)).mapIso
           (refinementComparison B S hS Φ M i) ≪≫
         pullbackTransition B S hS Φ (canonicalDescentDatum' B S hS 𝒱.X 𝒱.f M hM) i j =
@@ -456,8 +459,8 @@ kernel is asked for no reduction here; the reconciliation with the compatibility
 `AlgebraicGeometry.Space.QuasiCoherentDescent.DescentDatum.Hom` is a projection of a structure
 literal and is performed where that field is filled. -/
 theorem refinementComparison_naturality
-    (Φ : 𝒰.HomOver 𝒱 (𝟙 X)) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (i j : 𝒰.I₀) :
+    (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 (𝟙 X))) (M : Modules.{u, u} B S hS X.obj X.property)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (i j : 𝒰.I₀) :
     (modulePullback B S hS (pairFst B S hS 𝒰.X 𝒰.f i j)).map
           (refinementComparison B S hS Φ M i).hom ≫
         (pullbackTransition B S hS Φ
@@ -474,8 +477,8 @@ morphisms.  This is
 comparisons cancelled by `CategoryTheory.Iso.inv_comp_eq_comp_inv_of_comp_eq`, whose four
 isomorphisms are supplied by name so that nothing is normalized at these types. -/
 theorem refinementComparison_inv_naturality
-    (Φ : 𝒰.HomOver 𝒱 (𝟙 X)) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (i j : 𝒰.I₀) :
+    (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 (𝟙 X))) (M : Modules.{u, u} B S hS X.obj X.property)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (i j : 𝒰.I₀) :
     (modulePullback B S hS (pairFst B S hS 𝒰.X 𝒰.f i j)).map
           (refinementComparison B S hS Φ M i).inv ≫
         (canonicalComparison (pairFst B S hS 𝒰.X 𝒰.f i j) (pairSnd B S hS 𝒰.X 𝒰.f i j)
@@ -484,7 +487,7 @@ theorem refinementComparison_inv_naturality
           (canonicalDescentDatum' B S hS 𝒱.X 𝒱.f M hM) i j).hom ≫
         (modulePullback B S hS (pairSnd B S hS 𝒰.X 𝒰.f i j)).map
           (refinementComparison B S hS Φ M j).inv :=
-  Iso.inv_comp_eq_comp_inv_of_comp_eq
+  CategoryTheory.Iso.inv_comp_eq_comp_inv_of_comp_eq
     (A := (modulePullback B S hS (pairFst B S hS 𝒰.X 𝒰.f i j)).mapIso
       (refinementComparison B S hS Φ M i))
     (E := pullbackTransition B S hS Φ (canonicalDescentDatum' B S hS 𝒱.X 𝒱.f M hM) i j)
@@ -510,8 +513,8 @@ The comparison for a morphism of families over an arbitrary morphism of the two 
 `AlgebraicGeometry.Space.QuasiCoherentDescent.canonicalDescentDatumPullbackIso`; it does not
 subsume this one, because at the identity it compares the pulled-back datum with the canonical
 descent datum of `(𝟙 X)^*M` rather than with that of `M`. -/
-def canonicalDescentDatumRefinementIso (Φ : 𝒰.HomOver 𝒱 (𝟙 X))
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) :
+def canonicalDescentDatumRefinementIso (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 (𝟙 X)))
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     canonicalDescentDatum' B S hS 𝒰.X 𝒰.f M hM ≅
       pullbackDatum B S hS Φ (canonicalDescentDatum' B S hS 𝒱.X 𝒱.f M hM) :=
   DescentDatum.isoMkOfTransitionEq B S hS (fun i => refinementComparison B S hS Φ M i)
@@ -527,7 +530,7 @@ def canonicalDescentDatumRefinementIso (Φ : 𝒰.HomOver 𝒱 (𝟙 X))
 half of the refinement transport: the pullback of the canonical descent datum of a module is the
 canonical descent datum of that module for the refining family, by
 `AlgebraicGeometry.Space.QuasiCoherentDescent.canonicalDescentDatumRefinementIso`. -/
-theorem isEffective_pullbackDatum (Φ : 𝒰.HomOver 𝒱 (𝟙 X))
+theorem isEffective_pullbackDatum (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 (𝟙 X)))
     {D : DescentDatum B S hS 𝒱.X 𝒱.f} (hD : IsEffective B S hS 𝒱.X 𝒱.f D) :
     IsEffective B S hS 𝒰.X 𝒰.f (pullbackDatum B S hS Φ D) := by
   obtain ⟨M, hM, ⟨e⟩⟩ := hD
@@ -546,7 +549,7 @@ that isomorphism back across the pullback functor.
 
 Full faithfulness of pullback along a refinement is where descent of *morphisms* enters, and it
 is the only input: nothing is assumed about either family. -/
-theorem isEffective_of_isEffective_pullbackDatum (Φ : 𝒰.HomOver 𝒱 (𝟙 X))
+theorem isEffective_of_isEffective_pullbackDatum (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 (𝟙 X)))
     (hff : (pullbackFunctor B S hS Φ).FullyFaithful)
     {D : DescentDatum B S hS 𝒱.X 𝒱.f}
     (hD : IsEffective B S hS 𝒰.X 𝒰.f (pullbackDatum B S hS Φ D)) :
@@ -556,7 +559,7 @@ theorem isEffective_of_isEffective_pullbackDatum (Φ : 𝒰.HomOver 𝒱 (𝟙 X
 
 /-- Along a refinement whose pullback functor is fully faithful, a descent datum is effective
 exactly when its pullback is. -/
-theorem isEffective_pullbackDatum_iff (Φ : 𝒰.HomOver 𝒱 (𝟙 X))
+theorem isEffective_pullbackDatum_iff (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 (𝟙 X)))
     (hff : (pullbackFunctor B S hS Φ).FullyFaithful)
     {D : DescentDatum B S hS 𝒱.X 𝒱.f} :
     IsEffective B S hS 𝒰.X 𝒰.f (pullbackDatum B S hS Φ D) ↔
@@ -569,7 +572,7 @@ functor is fully faithful.**  This is the form the reduction of Stacks 04W8 to a
 schemes consumes: an arbitrary family is refined by one whose members are schemes
 (`AlgebraicGeometry.Space.exists_fpqc_scheme_refinement`, Stacks 0419), effectivity is proved for
 the refinement, and this carries it back. -/
-theorem isEffective_of_forall_isEffective (Φ : 𝒰.HomOver 𝒱 (𝟙 X))
+theorem isEffective_of_forall_isEffective (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 (𝟙 X)))
     (hff : (pullbackFunctor B S hS Φ).FullyFaithful)
     (h : ∀ E : DescentDatum B S hS 𝒰.X 𝒰.f, IsEffective B S hS 𝒰.X 𝒰.f E)
     (D : DescentDatum B S hS 𝒱.X 𝒱.f) : IsEffective B S hS 𝒱.X 𝒱.f D :=
@@ -580,3 +583,4 @@ end Refinement
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

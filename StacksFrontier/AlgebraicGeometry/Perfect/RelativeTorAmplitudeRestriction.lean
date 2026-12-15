@@ -84,9 +84,10 @@ immersion is a separate comparison.
 * [Stacks Project, Tag 08CB](https://stacks.math.columbia.edu/tag/08CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 open StacksDraft.TorAmplitude
 open AlgebraicGeometry.BaseChangeTorAmplitude
@@ -96,29 +97,30 @@ universe d d' v u
 /-! ### Extension and restriction of scalars along a ring isomorphism -/
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
 /-- **Along a ring isomorphism, restriction of scalars undoes extension of scalars.** This is the
 composite opposite to `ModuleCat.restrictExtendScalarsSelfIso`. -/
 public def extendRestrictScalarsSelfIso (e : R ≃+* S) :
-    extendScalars.{u, u, u} e.toRingHom ⋙ restrictScalars.{u} e.toRingHom ≅
+    _root_.ModuleCat.extendScalars.{u, u, u} e.toRingHom ⋙ _root_.ModuleCat.restrictScalars.{u} e.toRingHom ≅
       𝟭 (ModuleCat.{u} R) :=
   Functor.isoWhiskerRight (extendScalarsIsoRestrictScalarsSymm e)
-      (restrictScalars.{u} e.toRingHom) ≪≫
-    (restrictScalarsComp'.{u} e.toRingHom e.symm.toRingHom
+      (_root_.ModuleCat.restrictScalars.{u} e.toRingHom) ≪≫
+    (_root_.ModuleCat.restrictScalarsComp'.{u} e.toRingHom e.symm.toRingHom
       (e.symm.toRingHom.comp e.toRingHom) rfl).symm ≪≫
-    restrictScalarsId'.{u} _ (by ext x; simp)
+    _root_.ModuleCat.restrictScalarsId'.{u} _ (by ext x; simp)
 
 /-- Extending scalars along a ring isomorphism `e` and then restricting along `τ = e ∘ σ` is
 restricting along `σ`. -/
 public def extendRestrictScalarsCompIso {A B : Type u} [CommRing A] [CommRing B]
     (σ : R →+* A) (τ : R →+* B) (e : A ≃+* B) (hτ : τ = e.toRingHom.comp σ) :
-    extendScalars.{u, u, u} e.toRingHom ⋙ restrictScalars.{u} τ ≅ restrictScalars.{u} σ :=
-  Functor.isoWhiskerLeft (extendScalars.{u, u, u} e.toRingHom)
-      (restrictScalarsComp'.{u} σ e.toRingHom τ hτ) ≪≫
+    _root_.ModuleCat.extendScalars.{u, u, u} e.toRingHom ⋙ _root_.ModuleCat.restrictScalars.{u} τ ≅ _root_.ModuleCat.restrictScalars.{u} σ :=
+  Functor.isoWhiskerLeft (_root_.ModuleCat.extendScalars.{u, u, u} e.toRingHom)
+      (_root_.ModuleCat.restrictScalarsComp'.{u} σ e.toRingHom τ hτ) ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (extendRestrictScalarsSelfIso e) (restrictScalars.{u} σ) ≪≫
+    Functor.isoWhiskerRight (extendRestrictScalarsSelfIso e) (_root_.ModuleCat.restrictScalars.{u} σ) ≪≫
     Functor.leftUnitor _
 
 end ModuleCat
@@ -213,10 +215,11 @@ end StacksDraft.PseudoCoherence
 /-! ### Restriction of Tor amplitude over the base along an open immersion -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S V : Scheme.{u}} (f : X ⟶ S) (j : V ⟶ X)
+variable {X S V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (j : V ⟶ X)
 
-variable [IsOpenImmersion j]
+variable [AlgebraicGeometry.IsOpenImmersion j]
 
 /-- The germ map of an open immersion at a point, as an isomorphism of rings. -/
 public def stalkRingEquivOfIsOpenImmersion (y : V) :
@@ -233,7 +236,7 @@ public theorem relativeStalkAmplitude_pullback_of_isOpenImmersion
       (DerivedCategory.Q.obj (relativeStalkComplex f K (j.base y))) a b) :
     HasTorAmplitudeCanonicalLift.{u, u, u}
       (DerivedCategory.Q.obj (relativeStalkComplex (j ≫ f)
-        (((Scheme.Modules.pullback j).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) y))
+        (((AlgebraicGeometry.Scheme.Modules.pullback j).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) y))
       a b := by
   have hring := hasTorAmplitudeCanonicalLift_restrictScalars_extendScalars
     (f.stalkMap (j.base y)).hom (j.stalkMap y).hom ((j ≫ f).stalkMap y).hom
@@ -262,7 +265,7 @@ public theorem hasTorAmplitudeOver_derivedPullback_of_isOpenImmersion
   have : IsIso (DerivedCategory.Q.map q) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).mpr hq
   let eK : DerivedCategory.Q.obj K ≅ E := asIso (DerivedCategory.Q.map q) ≪≫ e₀
-  refine ⟨((Scheme.Modules.pullback j).mapHomologicalComplex (ComplexShape.up ℤ)).obj K,
+  refine ⟨((AlgebraicGeometry.Scheme.Modules.pullback j).mapHomologicalComplex (ComplexShape.up ℤ)).obj K,
     ⟨(Stacks.Cohomology.derivedPullbackIsoPullbackOfKFlat j.toLRSHom.toShHom K hK).symm ≪≫
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         j.toLRSHom.toShHom).mapIso eK⟩, fun y => ?_⟩
@@ -305,10 +308,11 @@ end Standard
 /-! ### Pseudo-coherence on a ringed space, unbounded -/
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 open StrictlyPerfect
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- **The restriction of a pseudo-coherent complex to an open subspace is pseudo-coherent.** The
 unbounded form of `AlgebraicGeometry.RingedSpace.isPseudoCoherentComplexFrom_restrictComplex`. -/
@@ -349,3 +353,4 @@ public theorem IsPseudoCoherent.shift {E : DerivedCategory (OXMod.{u, u} X)}
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

@@ -92,7 +92,7 @@ theorem exists_epi_tensorObj_kernel (A L : X.Modules)
   -- `𝒦 ⊗ -` preserves epimorphisms
   have hpres : PreservesColimit (span q q)
       ((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj (kernel q)) :=
-    _root_.SheafOfModules.preservesColimitsOfSize_sheafTensor_obj X.sheaf (kernel q) _
+    SheafOfModules.preservesColimitsOfSize_sheafTensor_obj X.sheaf (kernel q) _
   have : Epi (kernel q ◁ q) := by
     rw [show kernel q ◁ q = ((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj
       (kernel q)).map q from Stacks.SheafOfModules.Strict.whiskerLeft_eq_sheafTensor X.sheaf _ q]

@@ -131,15 +131,17 @@ hypothesis is `AlgebraicGeometry.Stack.essentiallySmall_obj`'s conclusion.
 * [Stacks Project, Tag 07AK](https://stacks.math.columbia.edu/tag/07AK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 namespace LisseEtale
@@ -152,15 +154,15 @@ is that smoothness of the 1-morphisms `x : U → 𝒳` of the 2-Yoneda lemma is 
 precomposition with a smooth morphism of schemes. -/
 def ClosedUnderSmoothMorphisms : Prop :=
   ∀ ⦃x y : 𝒳.val.val.obj⦄ (f : x ⟶ y),
-    Smooth (B.inclusion.map (𝒳.val.val.p.map f).left) →
+    AlgebraicGeometry.Smooth (B.inclusion.map (𝒳.val.val.p.map f).left) →
     smoothObject.{u, w} B S hS 𝒳 y → smoothObject.{u, w} B S hS 𝒳 x
 
 /-- The topology of the lisse-étale site in the sense of the source: a family of morphisms of
 smooth objects covers exactly when its image covers in the étale site of `𝒳` (**Stacks 06TP** at
 the big étale topology of **Stacks 03FF**). -/
 abbrev inclusionTopology : GrothendieckTopology (LisseEtale.{u, w} B S hS 𝒳) :=
-  (smoothObject.{u, w} B S hS 𝒳).ι.inheritedTopology
-    (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
+  (CategoryTheory.Functor.inheritedTopology (smoothObject.{u, w} B S hS 𝒳).ι
+    (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)))
 
 /-- The image in the category of all schemes of a chosen étale covering family of a big fppf
 site is an étale covering family. -/
@@ -228,7 +230,7 @@ through a member of the family one started with. -/
 theorem inclusionTopology_le_topology
     (hclose : ClosedUnderSmoothMorphisms.{u, w} B S hS 𝒳) :
     inclusionTopology.{u, w} B S hS 𝒳 ≤ topology.{u, w} B S hS 𝒳 := by
-  rw [inclusionTopology, Functor.inheritedTopology_eq,
+  rw [inclusionTopology, CategoryTheory.Functor.inheritedTopology_eq,
     Precoverage.toGrothendieck_le_iff_le_toPrecoverage]
   intro x R hR
   rw [GrothendieckTopology.mem_toPrecoverage_iff]
@@ -239,7 +241,7 @@ theorem inclusionTopology_le_topology
     ⟨_, rfl, hEcov⟩
   have hsmooth : ∀ i, smoothObject.{u, w} B S hS 𝒳 (E.X i) := fun i => by
     refine hclose (E.f i) ?_ x.property
-    have : Etale (B.inclusion.map (𝒳.val.val.p.map (E.f i)).left) :=
+    have : AlgebraicGeometry.Etale (B.inclusion.map (𝒳.val.val.p.map (E.f i)).left) :=
       etale_of_mem_etalePrecoverage B _ hmem _ (Presieve.ofArrows.mk i)
     infer_instance
   refine (topology.{u, w} B S hS 𝒳).superset_covering ?_
@@ -348,7 +350,7 @@ noncomputable abbrev abelianInverseImage :
       Sheaf (inclusionTopology.{u, w} B S hS 𝒳) Ab.{u + 1} :=
   haveI := isContinuous_inclusion.{u, w} B S hS 𝒳 h
   haveI := isCocontinuous_inclusion.{u, w} B S hS 𝒳 h
-  gInv (smoothObject.{u, w} B S hS 𝒳).ι _ _
+  Sites.LowerShriek.FullyFaithful.gInv (smoothObject.{u, w} B S hS 𝒳).ι _ _
 
 /-- **The direct image `g_*` of Stacks 0788 (1)(a) on abelian sheaves, conditional on the
 closure property.** -/
@@ -357,7 +359,7 @@ noncomputable abbrev abelianPushforward :
       Sheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) Ab.{u + 1} :=
   haveI := isContinuous_inclusion.{u, w} B S hS 𝒳 h
   haveI := isCocontinuous_inclusion.{u, w} B S hS 𝒳 h
-  gStar (smoothObject.{u, w} B S hS 𝒳).ι _ _
+  Sites.LowerShriek.FullyFaithful.gStar (smoothObject.{u, w} B S hS 𝒳).ι _ _
 
 /-- **The lower shriek `g_!` of Stacks 0788 (1)(b) on abelian sheaves, conditional on the
 closure property**: the left adjoint of restriction, obtained from the continuous inclusion as a
@@ -455,3 +457,4 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

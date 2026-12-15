@@ -48,9 +48,10 @@ its structure map and transported to arrows by `AlgebraicGeometry.stabilizerArro
 * [Stacks Project, Tag 0DTB](https://stacks.math.columbia.edu/tag/0DTB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Stacks.Groupoids
+open _root_.AlgebraicGeometry CategoryTheory Stacks.Groupoids
 
 universe u
 
@@ -150,3 +151,4 @@ attribute [instance] SplittingSituation.sourceSeparated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

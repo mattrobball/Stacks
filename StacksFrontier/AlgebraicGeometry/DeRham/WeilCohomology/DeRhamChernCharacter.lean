@@ -73,7 +73,7 @@ the axioms of Section 45.12, and `A(X)` is a `𝐐`-algebra, so Proposition 0FI9
   category"]
 theorem existsUnique_deRhamChernCharacter :
     ∃! ch : ∀ X : (QCQSScheme specRat).FullSubcategory,
-        VectorBundleKZero X.obj.left → ℕ → evenDeRhamRing X.obj.hom,
+        AlgebraicGeometry.VectorBundleKZero X.obj.left → ℕ → evenDeRhamRing X.obj.hom,
       IsDeRhamChernCharacter (QCQSScheme specRat).ι ch :=
   (existsUnique_congr fun ch => isChernCharacterOnLocallyFree_chernSetup_iff
     (hQ := fun X => algebraRat X.obj.hom) (QCQSScheme specRat).ι

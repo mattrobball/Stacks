@@ -41,6 +41,7 @@ trivially, the `t`-adic one by the powers of `(t)` — and that condition follow
 * [Stacks Project, Tag 0AN5](https://stacks.math.columbia.edu/tag/0AN5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -56,12 +57,13 @@ theorem isCountablyGenerated_nhds_zero_tAdicPowerSeries (k : Type u) [CommRing k
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The non-representability of the first sense of **Stacks 0AN7**. Let `k` be a field with the
 discrete topology, let `k⟦t⟧`
@@ -100,3 +102,4 @@ theorem not_isRepresentableByAlgebraicSpaces_formalSpectrumMap_constants'
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

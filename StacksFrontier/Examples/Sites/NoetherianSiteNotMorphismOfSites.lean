@@ -102,22 +102,24 @@ in `StacksFrontier.Examples.Sites.NoetherianSiteNoFibreProducts`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LocallyNoetherianOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion of the locally Noetherian objects of the big fppf site over `S` into that
 site. -/
 public abbrev toBigFppfOver : LocallyNoetherianOver B S hS ⥤ BigFppfOver B S hS :=
   ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))
 
 /-- The underlying-scheme functor of the locally Noetherian site is the inclusion into the big
 fppf site over `S` followed by the underlying-scheme functor of that site. -/
@@ -232,28 +234,28 @@ private lemma hom_ext_to_perfectField_of_noetherian
     {baseField perfectField : Type u} [Field baseField] [Field perfectField]
     (p : ℕ) [Fact p.Prime] [CharP perfectField p] [PerfectRing perfectField p]
     (inclusion : baseField →+* perfectField) [IsPRadical inclusion p]
-    {sourceScheme : Scheme.{u}} [IsLocallyNoetherian sourceScheme]
-    (first second : sourceScheme ⟶ Spec (.of perfectField))
-    (agreement : first ≫ Spec.map (CommRingCat.ofHom inclusion) =
-      second ≫ Spec.map (CommRingCat.ofHom inclusion)) : first = second := by
+    {sourceScheme : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian sourceScheme]
+    (first second : sourceScheme ⟶ AlgebraicGeometry.Spec (.of perfectField))
+    (agreement : first ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom inclusion) =
+      second ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom inclusion)) : first = second := by
   apply sourceScheme.affineCover.hom_ext
   intro index
   let affineScheme := sourceScheme.affineCover.X index
   let first' := affineScheme.isoSpec.inv ≫ sourceScheme.affineCover.f index ≫ first
   let second' := affineScheme.isoSpec.inv ≫ sourceScheme.affineCover.f index ≫ second
-  have : IsLocallyNoetherian affineScheme := inferInstance
-  have : IsLocallyNoetherian (Spec Γ(affineScheme, ⊤)) :=
-    isLocallyNoetherian_of_isOpenImmersion affineScheme.isoSpec.inv
-  have : IsNoetherianRing Γ(affineScheme, ⊤) := isLocallyNoetherian_Spec.mp this
-  let firstRing := (Spec.preimage first').hom
-  let secondRing := (Spec.preimage second').hom
+  have : AlgebraicGeometry.IsLocallyNoetherian affineScheme := inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec Γ(affineScheme, ⊤)) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion affineScheme.isoSpec.inv
+  have : IsNoetherianRing Γ(affineScheme, ⊤) := AlgebraicGeometry.isLocallyNoetherian_Spec.mp this
+  let firstRing := (AlgebraicGeometry.Spec.preimage first').hom
+  let secondRing := (AlgebraicGeometry.Spec.preimage second').hom
   have hagree : firstRing.comp inclusion = secondRing.comp inclusion := by
-    have hcomp : first' ≫ Spec.map (CommRingCat.ofHom inclusion) =
-        second' ≫ Spec.map (CommRingCat.ofHom inclusion) := by
+    have hcomp : first' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom inclusion) =
+        second' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom inclusion) := by
       simpa [first', second', Category.assoc] using congrArg (fun morphism =>
         affineScheme.isoSpec.inv ≫ sourceScheme.affineCover.f index ≫ morphism) agreement
-    have h := congrArg Spec.preimage hcomp
-    rw [Spec.preimage_comp, Spec.preimage_comp, Spec.preimage_map] at h
+    have h := congrArg AlgebraicGeometry.Spec.preimage hcomp
+    rw [AlgebraicGeometry.Spec.preimage_comp, AlgebraicGeometry.Spec.preimage_comp, AlgebraicGeometry.Spec.preimage_map] at h
     exact congrArg CommRingCat.Hom.hom h
   have hequal : firstRing = secondRing := by
     rcases subsingleton_or_nontrivial Γ(affineScheme, ⊤) with _ | _
@@ -262,8 +264,8 @@ private lemma hom_ext_to_perfectField_of_noetherian
         (firstRing.charP_iff_charP p).mp inferInstance
       exact ringHom_ext_of_perfect_of_noetherian p inclusion firstRing secondRing hagree
   have hequal' : first' = second' := by
-    rw [← Spec.map_preimage first', ← Spec.map_preimage second']
-    exact congrArg Spec.map (CommRingCat.hom_ext hequal)
+    rw [← AlgebraicGeometry.Spec.map_preimage first', ← AlgebraicGeometry.Spec.map_preimage second']
+    exact congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext hequal)
   exact (cancel_epi affineScheme.isoSpec.inv).mp hequal'
 
 /-- A field of rational functions in characteristic `p` is not perfect: its coordinate has no
@@ -306,8 +308,8 @@ monomorphism over `Spec 𝐅_p(t)` in the locally Noetherian site, because a Noe
 coprojections `K ⟶ K ⊗_{𝐅_p(t)} K` are distinct. -/
 public theorem not_preservesMonomorphisms_toBigFppfOver
     (p : ℕ) [Fact p.Prime] (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (.of (ULift.{u} (ZMod p))))) :
-    ¬ (toBigFppfOver B (Spec (.of (ULift.{u} (ZMod p)))) hS).PreservesMonomorphisms := by
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p))))) :
+    ¬ (toBigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p)))) hS).PreservesMonomorphisms := by
   classical
   intro hpreserves
   let := hpreserves
@@ -318,28 +320,28 @@ public theorem not_preservesMonomorphisms_toBigFppfOver
   let : Countable baseField := countable_ratFunc
   let : Countable perfectField := (PerfectClosure.mk_surjective baseField p).countable
   let : Algebra baseField perfectField := inclusion.toAlgebra
-  have hcontains : ∀ (R : Type u) [CommRing R] [Countable R], B.Contains (Spec (.of R)) :=
+  have hcontains : ∀ (R : Type u) [CommRing R] [Countable R], B.Contains (AlgebraicGeometry.Spec (.of R)) :=
     fun R _ _ => by
-      change (Spec (.of R)).size < B.cutoff
+      change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of R))) < B.cutoff
       rw [Scheme.size_Spec]
       exact max_lt B.aleph0_lt_cutoff
         (Cardinal.mk_le_aleph0.trans_lt B.aleph0_lt_cutoff)
   let baseMap := algebraMap (ULift.{u} (ZMod p)) baseField
   let perfectMap := inclusion.comp baseMap
-  let baseObject : LocallyNoetherianOver B (Spec (.of (ULift.{u} (ZMod p)))) hS :=
+  let baseObject : LocallyNoetherianOver B (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p)))) hS :=
     ⟨Over.mk (Y := B.obj (hcontains baseField)) (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom baseMap))), by
-        change IsLocallyNoetherian (Spec (.of baseField))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom baseMap))), by
+        change AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of baseField))
         infer_instance⟩
-  let perfectObject : LocallyNoetherianOver B (Spec (.of (ULift.{u} (ZMod p)))) hS :=
+  let perfectObject : LocallyNoetherianOver B (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p)))) hS :=
     ⟨Over.mk (Y := B.obj (hcontains perfectField)) (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom perfectMap))), by
-        change IsLocallyNoetherian (Spec (.of perfectField))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom perfectMap))), by
+        change AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of perfectField))
         infer_instance⟩
   let morphism : perfectObject ⟶ baseObject := ObjectProperty.homMk
-    (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom inclusion))) (by
+    (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom inclusion))) (by
       apply ObjectProperty.hom_ext
-      exact (Spec.map_comp (CommRingCat.ofHom baseMap)
+      exact (AlgebraicGeometry.Spec.map_comp (CommRingCat.ofHom baseMap)
         (CommRingCat.ofHom inclusion)).symm))
   have hmono : Mono morphism := by
     constructor
@@ -347,15 +349,15 @@ public theorem not_preservesMonomorphisms_toBigFppfOver
     apply ObjectProperty.hom_ext
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    let : IsLocallyNoetherian testObject.obj.left.obj := testObject.property
+    let : AlgebraicGeometry.IsLocallyNoetherian testObject.obj.left.obj := testObject.property
     apply hom_ext_to_perfectField_of_noetherian p inclusion
     exact congrArg (fun map => map.hom.left.hom) agreement
-  have hbigmono := (toBigFppfOver B (Spec (.of (ULift.{u} (ZMod p)))) hS).map_mono morphism
+  have hbigmono := (toBigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p)))) hS).map_mono morphism
   change Mono morphism.hom at hbigmono
   let := hbigmono
   let tensorRing := perfectField ⊗[baseField] perfectField
   let : Countable tensorRing := by
-    change Countable (Quotient (addConGen
+    change Countable (_root_.Quotient (addConGen
       (TensorProduct.Eqv baseField perfectField perfectField)).toSetoid)
     infer_instance
   let firstRing : perfectField →+* tensorRing :=
@@ -363,9 +365,9 @@ public theorem not_preservesMonomorphisms_toBigFppfOver
   let secondRing : perfectField →+* tensorRing :=
     (Algebra.TensorProduct.includeRight : perfectField →ₐ[baseField] tensorRing).toRingHom
   let tensorMap := firstRing.comp perfectMap
-  let tensorObject : BigFppfOver B (Spec (.of (ULift.{u} (ZMod p)))) hS :=
+  let tensorObject : BigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p)))) hS :=
     Over.mk (Y := B.obj (hcontains tensorRing)) (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom tensorMap)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom tensorMap)))
   have hcoprojections : firstRing.comp inclusion = secondRing.comp inclusion := by
     ext element
     exact (Algebra.TensorProduct.includeLeft : perfectField →ₐ[baseField] tensorRing).commutes
@@ -373,30 +375,30 @@ public theorem not_preservesMonomorphisms_toBigFppfOver
       ((Algebra.TensorProduct.includeRight : perfectField →ₐ[baseField] tensorRing).commutes
         element).symm
   let first : tensorObject ⟶ perfectObject.obj :=
-    Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom firstRing))) (by
+    Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom firstRing))) (by
       apply ObjectProperty.hom_ext
-      exact (Spec.map_comp (CommRingCat.ofHom perfectMap)
+      exact (AlgebraicGeometry.Spec.map_comp (CommRingCat.ofHom perfectMap)
         (CommRingCat.ofHom firstRing)).symm)
   let second : tensorObject ⟶ perfectObject.obj :=
-    Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom secondRing))) (by
+    Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom secondRing))) (by
       apply ObjectProperty.hom_ext
-      change Spec.map (CommRingCat.ofHom secondRing) ≫
-        Spec.map (CommRingCat.ofHom perfectMap) =
-        Spec.map (CommRingCat.ofHom tensorMap)
-      rw [← Spec.map_comp]
-      exact congrArg Spec.map
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom secondRing) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom perfectMap) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom tensorMap)
+      rw [← AlgebraicGeometry.Spec.map_comp]
+      exact congrArg AlgebraicGeometry.Spec.map
         (CommRingCat.hom_ext (congrArg (fun map => map.comp baseMap) hcoprojections.symm)))
   have hcomp : first ≫ morphism.hom = second ≫ morphism.hom := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    change Spec.map (CommRingCat.ofHom firstRing) ≫ Spec.map (CommRingCat.ofHom inclusion) =
-      Spec.map (CommRingCat.ofHom secondRing) ≫ Spec.map (CommRingCat.ofHom inclusion)
-    rw [← Spec.map_comp, ← Spec.map_comp]
-    exact congrArg Spec.map (CommRingCat.hom_ext hcoprojections)
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom firstRing) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom inclusion) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom secondRing) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom inclusion)
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+    exact congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext hcoprojections)
   have hequal := (cancel_mono morphism.hom).mp hcomp
   have hring : firstRing = secondRing := by
     have hmaps : CommRingCat.ofHom firstRing = CommRingCat.ofHom secondRing :=
-      Spec.map_injective (congrArg (fun map => map.left.hom) hequal)
+      AlgebraicGeometry.Spec.map_injective (congrArg (fun map => map.left.hom) hequal)
     exact congrArg (fun map => map.hom) hmaps
   have : Algebra.IsEpi baseField perfectField :=
     (Algebra.isEpi_iff_forall_one_tmul_eq baseField perfectField).mpr
@@ -415,22 +417,22 @@ not. -/
 @[stacks 0GE9]
 public theorem not_isMorphismOfSites_toBigFppfOver
     (p : ℕ) [Fact p.Prime] (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (.of (ULift.{u} (ZMod p))))) :
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p))))) :
     ¬ IsMorphismOfSites.{u + 1}
-      (toBigFppfOver B (Spec (.of (ULift.{u} (ZMod p)))) hS)
-      (fppfTopology B (Spec (.of (ULift.{u} (ZMod p)))) hS)
-      (BigFppfOver.topology B (Spec (.of (ULift.{u} (ZMod p)))) hS) := by
+      (toBigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p)))) hS)
+      (fppfTopology B (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p)))) hS)
+      (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p)))) hS) := by
   intro _
-  have : (fppfTopology B (Spec (.of (ULift.{u} (ZMod p)))) hS).Subcanonical :=
+  have : (fppfTopology B (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p)))) hS).Subcanonical :=
     GrothendieckTopology.subcanonical_of_full_of_faithful
-      (toBigFppfOver B (Spec (.of (ULift.{u} (ZMod p)))) hS)
-      (fppfTopology B (Spec (.of (ULift.{u} (ZMod p)))) hS)
-      (BigFppfOver.topology B (Spec (.of (ULift.{u} (ZMod p)))) hS)
+      (toBigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p)))) hS)
+      (fppfTopology B (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p)))) hS)
+      (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p)))) hS)
   exact not_preservesMonomorphisms_toBigFppfOver p B hS
     (preservesMonomorphisms_of_isMorphismOfSites
-      (toBigFppfOver B (Spec (.of (ULift.{u} (ZMod p)))) hS)
-      (fppfTopology B (Spec (.of (ULift.{u} (ZMod p)))) hS)
-      (BigFppfOver.topology B (Spec (.of (ULift.{u} (ZMod p)))) hS))
+      (toBigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p)))) hS)
+      (fppfTopology B (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p)))) hS)
+      (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod p)))) hS))
 
 end LocallyNoetherianOver
 
@@ -441,23 +443,23 @@ Noetherian they would therefore be equal, making `Spec K ⟶ Spec k` a monomorph
 `k ⟶ K` an epimorphism of rings, which for a field source means surjective. It is not, the
 coordinate `t` having no `p`-th root in `k`. -/
 public theorem not_isLocallyNoetherian_pullback_perfectClosure (p : ℕ) [Fact p.Prime] :
-    ¬ IsLocallyNoetherian (pullback
-      (Spec.map (CommRingCat.ofHom (PerfectClosure.of (RatFunc (ULift.{u} (ZMod p))) p)))
-      (Spec.map (CommRingCat.ofHom (PerfectClosure.of (RatFunc (ULift.{u} (ZMod p))) p)))) := by
+    ¬ AlgebraicGeometry.IsLocallyNoetherian (pullback
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PerfectClosure.of (RatFunc (ULift.{u} (ZMod p))) p)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PerfectClosure.of (RatFunc (ULift.{u} (ZMod p))) p)))) := by
   intro _
   let baseField := RatFunc (ULift.{u} (ZMod p))
   let perfectField := PerfectClosure baseField p
   let inclusion := PerfectClosure.of baseField p
   let : Algebra baseField perfectField := inclusion.toAlgebra
-  have hmono : Mono (Spec.map (CommRingCat.ofHom inclusion)) :=
+  have hmono : Mono (AlgebraicGeometry.Spec.map (CommRingCat.ofHom inclusion)) :=
     IsKernelPair.mono_of_eq_fst_snd (IsPullback.of_hasPullback _ _)
       (hom_ext_to_perfectField_of_noetherian p inclusion _ _ pullback.condition)
   have hepi : Epi (CommRingCat.ofHom (algebraMap baseField perfectField)) :=
     ⟨fun first second agreement => by
-      apply Spec.map_injective
-      apply (cancel_mono (Spec.map (CommRingCat.ofHom inclusion))).mp
-      rw [← Spec.map_comp, ← Spec.map_comp]
-      exact congrArg Spec.map agreement⟩
+      apply AlgebraicGeometry.Spec.map_injective
+      apply (cancel_mono (AlgebraicGeometry.Spec.map (CommRingCat.ofHom inclusion))).mp
+      rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+      exact congrArg AlgebraicGeometry.Spec.map agreement⟩
   have : Algebra.IsEpi baseField perfectField := CommRingCat.epi_iff_epi.mp hepi
   exact perfectClosure_of_ratFunc_not_surjective p
     (Algebra.IsEpi.surjective_algebraMap_of_field (k := baseField) (S := perfectField))
@@ -473,11 +475,11 @@ of locally Noetherian objects need not be the ambient one, and for this very dia
 namely `Spec K` with both projections the identity, as the implementation notes explain. It
 therefore carries no `stacks` attribute. -/
 public theorem exists_pullback_not_isLocallyNoetherian :
-    ∃ (X Y S : Scheme.{u}) (f : X ⟶ S) (g : Y ⟶ S), IsLocallyNoetherian X ∧
-      IsLocallyNoetherian Y ∧ IsLocallyNoetherian S ∧
-      ¬ IsLocallyNoetherian (pullback f g) :=
-  ⟨_, _, _, Spec.map (CommRingCat.ofHom (PerfectClosure.of (RatFunc (ULift.{u} (ZMod 2))) 2)),
-    Spec.map (CommRingCat.ofHom (PerfectClosure.of (RatFunc (ULift.{u} (ZMod 2))) 2)),
+    ∃ (X Y S : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ S) (g : Y ⟶ S), AlgebraicGeometry.IsLocallyNoetherian X ∧
+      AlgebraicGeometry.IsLocallyNoetherian Y ∧ AlgebraicGeometry.IsLocallyNoetherian S ∧
+      ¬ AlgebraicGeometry.IsLocallyNoetherian (pullback f g) :=
+  ⟨_, _, _, AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PerfectClosure.of (RatFunc (ULift.{u} (ZMod 2))) 2)),
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PerfectClosure.of (RatFunc (ULift.{u} (ZMod 2))) 2)),
     inferInstance, inferInstance, inferInstance,
     not_isLocallyNoetherian_pullback_perfectClosure 2⟩
 
@@ -486,3 +488,4 @@ end AlgebraicGeometry
 add_to_stacks 0GE2 "the second assertion, for tau = fppf and S = Spec F_p: the example of \
 Examples, Section 0GE8 that the remark defers to"
   AlgebraicGeometry.LocallyNoetherianOver.not_isMorphismOfSites_toBigFppfOver
+end Stacks

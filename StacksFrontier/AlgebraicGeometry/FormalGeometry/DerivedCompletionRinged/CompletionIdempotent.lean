@@ -156,22 +156,24 @@ through the map
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open HomologicalComplex ComplexShape
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open _root_.HomologicalComplex ComplexShape
 open Stacks.Sheaves.CechFlatNeighbourhood (baseChangeFamily awayLocalizationBaseChangeIso
   tensorExtendedAlternatingCechIso)
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
-  (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  {r : ℕ} (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ CategoryTheory.forget CommRingCat.{u}))
+  (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ CategoryTheory.forget CommRingCat.{u}))
 
 /-- **The transitions of the base-changed localization system that only adjoin an invertible
 index are invertible.** If `f_j` becomes a unit in `𝒪_h` and `S ⊆ T ⊆ S ∪ {j}`, then
@@ -211,7 +213,7 @@ def tensorAwayExtendedAlternatingCechIso :
     ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).flip.obj
       (awayModule X h))).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj (extendedAlternatingCech X f) ≅
-      AlternatingCech.complex (awayLocalizationFunctor X f ⋙
+      CategoryTheory.AlternatingCech.complex (awayLocalizationFunctor X f ⋙
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).flip.obj
           (awayModule X h))) :=
   @tensorExtendedAlternatingCechIso X.C _ X.J _ _ _ _ X.O r f (awaySheaf h) (toAwaySheaf h)
@@ -228,11 +230,11 @@ theorem isZero_Q_tensorAwayModule_extendedAlternatingCech_of_isUnit (j : Fin r)
       (((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).flip.obj
         (awayModule X h))).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj (extendedAlternatingCech X f))) := by
-  have hz : IsZero (DerivedCategory.Q.obj (AlternatingCech.complex
+  have hz : IsZero (DerivedCategory.Q.obj (CategoryTheory.AlternatingCech.complex
       (awayLocalizationFunctor X f ⋙
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).flip.obj
           (awayModule X h))))) :=
-    AlternatingCech.isZero_Q_complex _ j
+    CategoryTheory.AlternatingCech.isZero_Q_complex _ j
       fun hST hTS => isIso_tensorAwayLocalizationFunctor_map X f h j hj hST hTS
   exact hz.of_iso (DerivedCategory.Q.mapIso (tensorAwayExtendedAlternatingCechIso X f h))
 
@@ -528,3 +530,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

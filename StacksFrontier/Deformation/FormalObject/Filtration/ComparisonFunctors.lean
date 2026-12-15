@@ -15,11 +15,12 @@ over `R`, and back.  They are the two halves of `filteredFormalObjectsEquivalenc
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 universe u v w uF vF
 
 
@@ -476,3 +477,4 @@ noncomputable def toIdealFunctor {F : Type uF} [Category.{vF} F]
 end
 
 end Deformation
+end Stacks

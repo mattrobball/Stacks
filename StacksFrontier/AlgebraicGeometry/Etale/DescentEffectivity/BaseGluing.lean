@@ -49,26 +49,28 @@ two pullbacks are therefore canonically isomorphic over `W ×_S W`
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-- The base change along an arbitrary morphism of an étale scheme over the base is étale. -/
-instance etale_overPullback_obj_hom {W T : Scheme.{u}} (p : T ⟶ W) (B : Over W)
-    [Etale B.hom] : Etale ((Over.pullback p).obj B).hom := by
-  change Etale (pullback.snd B.hom p)
+instance etale_overPullback_obj_hom {W T : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ W) (B : Over W)
+    [AlgebraicGeometry.Etale B.hom] : AlgebraicGeometry.Etale ((Over.pullback p).obj B).hom := by
+  change AlgebraicGeometry.Etale (pullback.snd B.hom p)
   infer_instance
 
 /-- **An étale effective descent datum carries a descended scheme which is étale over the
 base.** This is the converse of
 `AlgebraicGeometry.DescentDatum.Descended.isEtaleEffective`. -/
-theorem exists_descended_etale_of_isEtaleEffective {S X : Scheme.{u}} {f : X ⟶ S}
-    (D : DescentDatum f) [Etale D.over.hom] (h : D.IsEtaleEffective) :
-    ∃ Q : D.Descended, Etale Q.base.hom :=
+theorem exists_descended_etale_of_isEtaleEffective {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    (D : DescentDatum f) [AlgebraicGeometry.Etale D.over.hom] (h : D.IsEtaleEffective) :
+    ∃ Q : D.Descended, AlgebraicGeometry.Etale Q.base.hom :=
   ⟨DescentDatum.Descended.ofIso ((IsEtaleDescentData f).ι.mapIso h.getIso), h.witness.prop⟩
 
 namespace DescentDatum.Descended
@@ -77,7 +79,7 @@ namespace DescentDatum.Descended
 
 section IsoSquare
 
-variable {S X X' : Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S} {e : X' ⟶ X}
+variable {S X X' : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S} {e : X' ⟶ X}
   {comm : e ≫ a = a' ≫ 𝟙 S} (P : DescentData.PullbackFunctor a a' (𝟙 S) e comm)
   (D : DescentDatum a)
 
@@ -202,7 +204,7 @@ end IsoSquare
 
 section PullbackSquareNaturality
 
-variable {S S' X X' : Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S'} {h : S' ⟶ S} {p : X' ⟶ X}
+variable {S S' X X' : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S'} {h : S' ⟶ S} {p : X' ⟶ X}
   {comm : p ≫ a = a' ≫ h} (P : DescentData.PullbackFunctor a a' h p comm) {D : DescentDatum a}
 
 include comm in
@@ -231,7 +233,7 @@ end PullbackSquareNaturality
 
 section ChangeComp
 
-variable {S X T T' : Scheme.{u}} {f : X ⟶ S} {D : DescentDatum f} {g : T ⟶ S}
+variable {S X T T' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {D : DescentDatum f} {g : T ⟶ S}
 
 /-- **Transitivity of base change for a scheme descending a descent datum.** The base change
 along `g' : T' ⟶ T` of a scheme descending the base change of `D` along `g : T ⟶ S` descends the
@@ -264,16 +266,16 @@ lemma changeCongr_base {g₁ g₂ : T ⟶ S} (h : g₁ = g₂) (Q : (D.changeDat
     (changeCongr h Q).base = Q.base := rfl
 
 /-- The scheme of `changeComp` of an étale descended scheme is étale. -/
-instance etale_changeComp_base_hom (Q : (D.changeDatum g).Descended) [Etale Q.base.hom]
-    (g' : T' ⟶ T) : Etale (Q.changeComp g').base.hom := by
-  change Etale ((Over.pullback g').obj Q.base).hom
+instance etale_changeComp_base_hom (Q : (D.changeDatum g).Descended) [AlgebraicGeometry.Etale Q.base.hom]
+    (g' : T' ⟶ T) : AlgebraicGeometry.Etale (Q.changeComp g').base.hom := by
+  change AlgebraicGeometry.Etale ((Over.pullback g').obj Q.base).hom
   infer_instance
 
 /-- The scheme of `changeCongr` of an étale descended scheme is étale. -/
 instance etale_changeCongr_base_hom {g₁ g₂ : T ⟶ S} (h : g₁ = g₂)
-    (Q : (D.changeDatum g₁).Descended) [Etale Q.base.hom] :
-    Etale (changeCongr h Q).base.hom :=
-  inferInstanceAs (Etale Q.base.hom)
+    (Q : (D.changeDatum g₁).Descended) [AlgebraicGeometry.Etale Q.base.hom] :
+    AlgebraicGeometry.Etale (changeCongr h Q).base.hom :=
+  inferInstanceAs (AlgebraicGeometry.Etale Q.base.hom)
 
 /-- The projection of `changeComp` is the base-changed projection, precomposed with the
 identification of the two data and the inverse of the comparison of the underlying schemes. -/
@@ -302,7 +304,7 @@ the comparison of the two base-changed descended schemes, hence is it. -/
 lemma map_compareOfFullyFaithful
     (hff : (etaleDescentFunctor (pullback.snd f g)).FullyFaithful) (g' : T' ⟶ T)
     (hff' : (etaleDescentFunctor (pullback.snd f (g' ≫ g))).FullyFaithful)
-    (Q Q' : (D.changeDatum g).Descended) [Etale Q.base.hom] [Etale Q'.base.hom] :
+    (Q Q' : (D.changeDatum g).Descended) [AlgebraicGeometry.Etale Q.base.hom] [AlgebraicGeometry.Etale Q'.base.hom] :
     (Over.pullback g').map (compareOfFullyFaithful hff Q Q') =
       compareOfFullyFaithful hff' (Q.changeComp g') (Q'.changeComp g') :=
   eq_compareOfFullyFaithful hff' (Q.changeComp g') (Q'.changeComp g')
@@ -314,8 +316,8 @@ end ChangeComp
 
 section BaseGluing
 
-variable {S X W : Scheme.{u}} {f : X ⟶ S} [Surjective f] [IsIntegralHom f]
-  {D : DescentDatum f} {w : W ⟶ S} (Q : (D.changeDatum w).Descended) [Etale Q.base.hom]
+variable {S X W : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f]
+  {D : DescentDatum f} {w : W ⟶ S} (Q : (D.changeDatum w).Descended) [AlgebraicGeometry.Etale Q.base.hom]
 
 /-- The pullback along the first projection of `W ×_S W` of a scheme descending the base change
 of `D` along `w`, read as a scheme descending the base change of `D` along
@@ -331,20 +333,20 @@ abbrev sndPullbackDescended : (D.changeDatum (pullback.fst w w ≫ w)).Descended
 
 /-- The scheme of `fstPullbackDescended` is étale. -/
 instance etale_fstPullbackDescended_base_hom :
-    Etale (fstPullbackDescended Q).base.hom := by
-  change Etale ((Over.pullback (pullback.fst w w)).obj Q.base).hom
+    AlgebraicGeometry.Etale (fstPullbackDescended Q).base.hom := by
+  change AlgebraicGeometry.Etale ((Over.pullback (pullback.fst w w)).obj Q.base).hom
   infer_instance
 
 /-- The scheme of `sndPullbackDescended` is étale. -/
 instance etale_sndPullbackDescended_base_hom :
-    Etale (sndPullbackDescended Q).base.hom := by
-  change Etale ((Over.pullback (pullback.snd w w)).obj Q.base).hom
+    AlgebraicGeometry.Etale (sndPullbackDescended Q).base.hom := by
+  change AlgebraicGeometry.Etale ((Over.pullback (pullback.snd w w)).obj Q.base).hom
   infer_instance
 
 /-- **The étale descent functor over the self-fibre product of the base is fully faithful**, the
 morphism there being a base change of the surjective integral `f`. -/
-theorem nonempty_fullyFaithful_etaleDescentFunctor_baseSelfProduct (f : X ⟶ S) [Surjective f]
-    [IsIntegralHom f] (w : W ⟶ S) :
+theorem nonempty_fullyFaithful_etaleDescentFunctor_baseSelfProduct (f : X ⟶ S) [AlgebraicGeometry.Surjective f]
+    [AlgebraicGeometry.IsIntegralHom f] (w : W ⟶ S) :
     Nonempty (etaleDescentFunctor (pullback.snd f (pullback.fst w w ≫ w))).FullyFaithful :=
   etaleDescentFunctor_fullyFaithful_of_universallyClosed _
 
@@ -361,10 +363,10 @@ def baseGluingIso :
 /-- **The gluing isomorphism on the literal fibre products**: the isomorphism `U ×_S W ≅ W ×_S U`
 over `W ×_S W` induced by `baseGluingIso`. -/
 def baseGluingPullbackIso :
-    pullback (Q.base.hom ≫ w) w ≅ pullback w (Q.base.hom ≫ w) :=
+    Limits.pullback (Q.base.hom ≫ w) w ≅ Limits.pullback w (Q.base.hom ≫ w) :=
   DescentDatum.pullbackIsoOfBaseChangeIso w Q.base (baseGluingIso Q hff)
 
-omit [Surjective f] [IsIntegralHom f] in
+omit [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] in
 /-- The gluing isomorphism on the literal fibre products commutes with the maps to the first
 factor of `W ×_S W`. -/
 lemma baseGluingPullbackIso_hom_fst :
@@ -372,7 +374,7 @@ lemma baseGluingPullbackIso_hom_fst :
       pullback.fst (Q.base.hom ≫ w) w ≫ Q.base.hom :=
   DescentDatum.pullbackIsoOfBaseChangeIso_hom_fst w Q.base (baseGluingIso Q hff)
 
-omit [Surjective f] [IsIntegralHom f] in
+omit [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] in
 /-- The gluing isomorphism on the literal fibre products commutes with the maps to the second
 factor of `W ×_S W`. -/
 lemma baseGluingPullbackIso_hom_snd :
@@ -387,3 +389,4 @@ end DescentDatum.Descended
 end AlgebraicGeometry
 
 end
+end Stacks

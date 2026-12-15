@@ -26,11 +26,13 @@ classes of conormal homomorphisms of naive cotangent complexes are written.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [HasDerivedCategory.{w₁} C]
   {D : Type u₂} [Category.{v₂} D] [Abelian D] [HasDerivedCategory.{w₂} D]
@@ -49,9 +51,9 @@ def mapExtOne {K : CochainComplex C ℤ} {M : C}
 /-- `mapExtOne` commutes with precomposition by the image of a chain map. -/
 theorem mapExtOne_Q_map_comp {K L : CochainComplex C ℤ} {M : C} (φ : K ⟶ L)
     (z : DerivedCategory.Q.obj L ⟶ ((DerivedCategory.singleFunctor C 0).obj M)⟦(1 : ℤ)⟧) :
-    F.mapExtOne (DerivedCategory.Q.map φ ≫ z) =
+    (Functor.mapExtOne F (DerivedCategory.Q.map φ ≫ z)) =
       DerivedCategory.Q.map ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) ≫
-        F.mapExtOne z := by
+        (Functor.mapExtOne F z) := by
   simp only [mapExtOne, Functor.map_comp, Category.assoc]
   exact (F.mapDerivedCategoryFactors.inv.naturality_assoc φ _).symm
 
@@ -90,11 +92,11 @@ private theorem mapDerivedCategorySingleFunctor_hom_app_eq (n : ℤ) (M : C) :
       F.mapDerivedCategoryFactors.hom.app ((HomologicalComplex.single C (ComplexShape.up ℤ) n).obj
         M) ≫ DerivedCategory.Q.map
           ((HomologicalComplex.singleMapHomologicalComplex F (ComplexShape.up ℤ) n).hom.app M) := by
-  simp only [comp_obj, mapDerivedCategorySingleFunctor, DerivedCategory.singleFunctorIsoCompQ,
-    isoWhiskerRight_refl, isoWhiskerLeft_refl, Iso.refl_symm, Iso.refl_trans, Iso.trans_hom,
-    isoWhiskerLeft_hom, Iso.symm_hom, isoWhiskerRight_hom, Iso.refl_hom, NatTrans.comp_app,
-    associator_hom_app, whiskerLeft_app, associator_inv_app, DerivedCategory.Q_obj_single_obj,
-    whiskerRight_app, NatTrans.id_app, Category.comp_id, Category.id_comp]
+  simp only [Functor.comp_obj, Functor.mapDerivedCategorySingleFunctor, DerivedCategory.singleFunctorIsoCompQ,
+    Functor.isoWhiskerRight_refl, Functor.isoWhiskerLeft_refl, Iso.refl_symm, Iso.refl_trans, Iso.trans_hom,
+    Functor.isoWhiskerLeft_hom, Iso.symm_hom, Functor.isoWhiskerRight_hom, Iso.refl_hom, NatTrans.comp_app,
+    Functor.associator_hom_app, Functor.whiskerLeft_app, Functor.associator_inv_app, DerivedCategory.Q_obj_single_obj,
+    Functor.whiskerRight_app, NatTrans.id_app, Category.comp_id, Category.id_comp]
   exact Category.id_comp _
 
 /-- The shift comparison of the single functors of `D(C)` in degrees `-1` and `0`, on chain
@@ -110,7 +112,7 @@ theorem mapDerivedCategory_map_singleShiftIso_inv (M : C) :
   have hc := NatTrans.shift_app_comm F.mapDerivedCategoryFactors.hom (1 : ℤ)
     ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj M)
   simp only [Functor.commShiftIso_comp_hom_app, Functor.comp_obj, Category.assoc] at hc
-  have hd := congrArg DerivedCategory.Q.map (F.mapHomologicalComplex_map_singleShiftIso_inv M)
+  have hd := congrArg DerivedCategory.Q.map ((Functor.mapHomologicalComplex_map_singleShiftIso_inv F M))
   simp only [Functor.map_comp] at hd
   have hQ : DerivedCategory.Q.map
         (((HomologicalComplex.singleMapHomologicalComplex F
@@ -144,14 +146,14 @@ theorem mapDerivedCategory_map_singleShiftIso_inv (M : C) :
           ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj M))⟦(1 : ℤ)⟧') ≫
         (DerivedCategory.Q.map ((HomologicalComplex.singleMapHomologicalComplex F
           (ComplexShape.up ℤ) 0).hom.app M))⟦(1 : ℤ)⟧' := by
-        rw [singleFunctors_shiftIso_inv_app, F.mapDerivedCategorySingleFunctor_hom_app_eq]
+        rw [singleFunctors_shiftIso_inv_app, (Functor.mapDerivedCategorySingleFunctor_hom_app_eq F)]
         simp only [Functor.map_comp, Category.assoc]
         rfl
     _ = _ := by
         rw [hc]
         simp only [Category.assoc]
         rw [reassoc_of% hn, ← hQ, singleFunctors_shiftIso_inv_app,
-          F.mapDerivedCategorySingleFunctor_hom_app_eq]
+          (Functor.mapDerivedCategorySingleFunctor_hom_app_eq F)]
         simp only [Category.assoc]
         congr 1
         have hd' := congrArg (· ≫ (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app
@@ -164,15 +166,15 @@ theorem mapDerivedCategory_map_singleShiftIso_inv (M : C) :
 `F K ⟶ (F M)[-1]`.** -/
 theorem mapExtOne_Q_map_shiftIso {K : CochainComplex C ℤ} {M : C}
     (ψ : K ⟶ (HomologicalComplex.single C (ComplexShape.up ℤ) (-1)).obj M) :
-    F.mapExtOne (DerivedCategory.Q.map ψ ≫
-        ((DerivedCategory.singleFunctors C).shiftIso (1 : ℤ) (-1) 0 (by decide)).inv.app M) =
+    (Functor.mapExtOne F (DerivedCategory.Q.map ψ ≫
+        ((DerivedCategory.singleFunctors C).shiftIso (1 : ℤ) (-1) 0 (by decide)).inv.app M)) =
       DerivedCategory.Q.map ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map ψ ≫
           (HomologicalComplex.singleMapHomologicalComplex F (ComplexShape.up ℤ) (-1)).hom.app M) ≫
         ((DerivedCategory.singleFunctors D).shiftIso (1 : ℤ) (-1) 0 (by decide)).inv.app
           (F.obj M) := by
   simp only [mapExtOne, Functor.map_comp, Category.assoc]
-  rw [F.mapDerivedCategory_map_singleShiftIso_inv M,
-    F.mapDerivedCategorySingleFunctor_hom_app_eq, Category.assoc,
+  rw [(Functor.mapDerivedCategory_map_singleShiftIso_inv F M),
+    (Functor.mapDerivedCategorySingleFunctor_hom_app_eq F), Category.assoc,
     F.mapDerivedCategoryFactors_hom_naturality_assoc ψ, Iso.inv_hom_id_app_assoc]
 
 /-- An exact functor carries chain maps which become invertible in the derived category to chain
@@ -192,18 +194,19 @@ invertible in the derived category. -/
 theorem mapExtOne_inv_Q_map_comp {K L : CochainComplex C ℤ} {M : C} (φ : K ⟶ L)
     [IsIso (DerivedCategory.Q.map φ)]
     (z : DerivedCategory.Q.obj K ⟶ ((DerivedCategory.singleFunctor C 0).obj M)⟦(1 : ℤ)⟧) :
-    haveI := F.isIso_Q_map_mapHomologicalComplex_map φ
-    F.mapExtOne (CategoryTheory.inv (DerivedCategory.Q.map φ) ≫ z) =
+    haveI := (Functor.isIso_Q_map_mapHomologicalComplex_map F φ)
+    (Functor.mapExtOne F (CategoryTheory.inv (DerivedCategory.Q.map φ) ≫ z)) =
       CategoryTheory.inv
           (DerivedCategory.Q.map ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map φ)) ≫
-        F.mapExtOne z := by
-  have := F.isIso_Q_map_mapHomologicalComplex_map φ
+        (Functor.mapExtOne F z) := by
+  have := (Functor.isIso_Q_map_mapHomologicalComplex_map F φ)
   rw [IsIso.eq_inv_comp, ← mapExtOne_Q_map_comp, IsIso.hom_inv_id_assoc]
 
 /-- `mapExtOne` commutes with negation. -/
 theorem mapExtOne_neg {K : CochainComplex C ℤ} {M : C}
     (z : DerivedCategory.Q.obj K ⟶ ((DerivedCategory.singleFunctor C 0).obj M)⟦(1 : ℤ)⟧) :
-    F.mapExtOne (-z) = -F.mapExtOne z := by
+    (Functor.mapExtOne F (-z)) = -(Functor.mapExtOne F) z := by
   simp only [mapExtOne, Functor.map_neg, Preadditive.neg_comp, Preadditive.comp_neg]
 
 end CategoryTheory.Functor
+end Stacks

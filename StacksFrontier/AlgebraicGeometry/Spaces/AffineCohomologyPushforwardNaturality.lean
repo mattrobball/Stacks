@@ -28,13 +28,14 @@ natural in `𝓕`, with no flatness hypothesis.
   same for the flat form `AlgebraicGeometry.Space.cohomologyPushforwardIsoOfIsFlatOfIsAffineHom`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
@@ -43,8 +44,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **The Leray collapse along a representable morphism is natural in the coefficient.** -/
@@ -93,7 +95,7 @@ theorem cohomologyCollapseIsoOfIsAffineHom_hom_comp_map (f : X ⟶ Y)
 /-- **Stacks 0D2U as an isomorphism of `Γ(Y, 𝒪_Y)`-modules.** For an affine `f : X ⟶ Y` and a
 quasi-coherent `𝓕`, `H^i(X, 𝓕) ≅ H^i(Y, f_*𝓕)`, the left hand side read over `Γ(Y, 𝒪_Y)`. -/
 def cohomologyPushforwardLinearIsoOfIsAffineHom (f : X ⟶ Y) (haff : IsAffineHom B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) (i : ℕ) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := enoughInjectives_modules B S hS Y.obj Y.property
     ((globalSectionsRestrictScalars B S hS f).obj
@@ -113,7 +115,7 @@ def cohomologyPushforwardLinearIsoOfIsAffineHom (f : X ⟶ Y) (haff : IsAffineHo
 /-- **The isomorphism of Stacks 0D2U is natural in the quasi-coherent coefficient.** -/
 theorem cohomologyPushforwardLinearIsoOfIsAffineHom_hom_naturality (f : X ⟶ Y)
     (haff : IsAffineHom B S hS f.hom) {F F' : Modules.{u, u} B S hS X.obj X.property}
-    (hF : F.IsQuasicoherentOnSite) (hF' : F'.IsQuasicoherentOnSite) (g : F ⟶ F') (i : ℕ) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (g : F ⟶ F') (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := enoughInjectives_modules B S hS Y.obj Y.property
     (globalSectionsRestrictScalars B S hS f).map
@@ -137,7 +139,7 @@ theorem cohomologyPushforwardLinearIsoOfIsAffineHom_hom_naturality (f : X ⟶ Y)
 theorem cohomologyPushforwardIsoOfIsFlatOfIsAffineHom_hom_naturality (f : X ⟶ Y)
     (haff : IsAffineHom B S hS f.hom) (hflat : IsFlat B S hS f.hom)
     {F F' : Modules.{u, u} B S hS X.obj X.property}
-    (hF : F.IsQuasicoherentOnSite) (hF' : F'.IsQuasicoherentOnSite) (g : F ⟶ F') (i : ℕ) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (g : F ⟶ F') (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := enoughInjectives_modules B S hS Y.obj Y.property
     (globalSectionsRestrictScalars B S hS f).map
@@ -153,3 +155,5 @@ theorem cohomologyPushforwardIsoOfIsFlatOfIsAffineHom_hom_naturality (f : X ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end
+end Stacks

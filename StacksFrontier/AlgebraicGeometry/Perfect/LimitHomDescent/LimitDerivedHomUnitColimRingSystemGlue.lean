@@ -59,9 +59,9 @@ inverse of `ModuleCat.ExtendScalars.objSelfIso` for `β`, followed by extension 
 
 Both are `A'`-linear maps out of `A'`, so it is enough to compare them at `1`, where both give
 `1 ⊗ (1 ⊗ 1)`. -/
-theorem objSelfIso_inv_comp_map_objSelfIso_inv (f : R →+* A) (β : A →+* A') :
-    (objSelfIso β).inv ≫ (ModuleCat.extendScalars β).map (objSelfIso f).inv =
-      (objSelfIso (β.comp f)).inv ≫
+theorem _root_.Stacks.ModuleCat.ExtendScalars.objSelfIso_inv_comp_map_objSelfIso_inv (f : R →+* A) (β : A →+* A') :
+    (Stacks.ModuleCat.ExtendScalars.objSelfIso β).inv ≫ (ModuleCat.extendScalars β).map (Stacks.ModuleCat.ExtendScalars.objSelfIso f).inv =
+      (Stacks.ModuleCat.ExtendScalars.objSelfIso (β.comp f)).inv ≫
         (ModuleCat.extendScalarsComp f β).hom.app (ModuleCat.of R R) := by
   refine ModuleCat.hom_ext (LinearMap.ext_ring ?_)
   exact (ModuleCat.extendScalarsComp_hom_app_one_tmul f β (ModuleCat.of R R) (1 : R)).symm
@@ -70,27 +70,27 @@ theorem objSelfIso_inv_comp_map_objSelfIso_inv (f : R →+* A) (β : A →+* A')
 `ModuleCat.ExtendScalars.objSelfIso_inv_comp_map_objSelfIso_inv` read on the inverse
 isomorphisms; it is the module-level content of
 `Stacks.LimitHomDescent.Affine.extSingleSelfIso_hom_comp`. -/
-theorem map_objSelfIso_hom_comp (f : R →+* A) (β : A →+* A') :
-    (ModuleCat.extendScalars β).map (objSelfIso f).hom ≫ (objSelfIso β).hom =
+theorem _root_.Stacks.ModuleCat.ExtendScalars.map_objSelfIso_hom_comp (f : R →+* A) (β : A →+* A') :
+    (ModuleCat.extendScalars β).map (Stacks.ModuleCat.ExtendScalars.objSelfIso f).hom ≫ (Stacks.ModuleCat.ExtendScalars.objSelfIso β).hom =
       (ModuleCat.extendScalarsComp f β).inv.app (ModuleCat.of R R) ≫
-        (objSelfIso (β.comp f)).hom :=
-  (Iso.inv_eq_inv ((ModuleCat.extendScalars β).mapIso (objSelfIso f) ≪≫ objSelfIso β)
+        (Stacks.ModuleCat.ExtendScalars.objSelfIso (β.comp f)).hom :=
+  (Iso.inv_eq_inv ((ModuleCat.extendScalars β).mapIso (Stacks.ModuleCat.ExtendScalars.objSelfIso f) ≪≫ Stacks.ModuleCat.ExtendScalars.objSelfIso β)
       (((ModuleCat.extendScalarsComp f β).app (ModuleCat.of R R)).symm ≪≫
-        objSelfIso (β.comp f))).mp
-    (objSelfIso_inv_comp_map_objSelfIso_inv f β)
+        Stacks.ModuleCat.ExtendScalars.objSelfIso (β.comp f))).mp
+    (Stacks.ModuleCat.ExtendScalars.objSelfIso_inv_comp_map_objSelfIso_inv f β)
 
 /-- **`ModuleCat.ExtendScalars.map_objSelfIso_hom_comp` with a map into `R` in front and a map
 out of `A'` behind.**  This is the shape in which the degree-zero component of
 `Stacks.LimitHomDescent.Affine.extSingleSelfIso_hom_comp` consumes it: there `ι` is the
 identification of the degree-zero term of `R[0]` with `R` and `ρ` the inverse of the
 identification of the degree-zero term of `A'[0]` with `A'`. -/
-theorem map_map_comp_objSelfIso_hom (f : R →+* A) (β : A →+* A') {M : ModuleCat.{u} R}
+theorem _root_.Stacks.ModuleCat.ExtendScalars.map_map_comp_objSelfIso_hom (f : R →+* A) (β : A →+* A') {M : ModuleCat.{u} R}
     {N : ModuleCat.{u} A'} (ι : M ⟶ ModuleCat.of R R) (ρ : ModuleCat.of A' A' ⟶ N) :
     (ModuleCat.extendScalars β).map ((ModuleCat.extendScalars f).map ι) ≫
-        (ModuleCat.extendScalars β).map (objSelfIso f).hom ≫ (objSelfIso β).hom ≫ ρ =
+        (ModuleCat.extendScalars β).map (Stacks.ModuleCat.ExtendScalars.objSelfIso f).hom ≫ (Stacks.ModuleCat.ExtendScalars.objSelfIso β).hom ≫ ρ =
       (ModuleCat.extendScalarsComp f β).inv.app M ≫
-        (ModuleCat.extendScalars (β.comp f)).map ι ≫ (objSelfIso (β.comp f)).hom ≫ ρ := by
-  rw [reassoc_of% (map_objSelfIso_hom_comp f β), ← Functor.comp_map, NatTrans.naturality_assoc]
+        (ModuleCat.extendScalars (β.comp f)).map ι ≫ (Stacks.ModuleCat.ExtendScalars.objSelfIso (β.comp f)).hom ≫ ρ := by
+  rw [reassoc_of% (Stacks.ModuleCat.ExtendScalars.map_objSelfIso_hom_comp f β), ← Functor.comp_map, NatTrans.naturality_assoc]
 
 end ModuleCat.ExtendScalars
 

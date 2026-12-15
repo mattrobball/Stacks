@@ -58,7 +58,7 @@ which breaks the module instances the stalk functor produces.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open StacksDraft.PseudoCoherence
+open _root_.Stacks.StacksDraft.PseudoCoherence
 
 universe u
 
@@ -70,7 +70,7 @@ namespace Stacks.AlgebraicGeometry.DerivedStalk
 `RingCat`-valued stalk of the sheaf of rings at `x`, the ring the stalk functor on sheaves of
 modules takes its values over. -/
 theorem module_finite_stalkFunctor_obj_of_isCoherent (X : Scheme.{u})
-    (F : SheafOfModules.{u} X.ringCatSheaf) (hF : F.IsCoherent) (x : X) :
+    (F : SheafOfModules.{u} X.ringCatSheaf) (hF : (Root.SheafOfModules.IsCoherent F)) (x : X) :
     Module.Finite (ToType (TopCat.Presheaf.stalk (C := RingCat.{u}) X.ringCatSheaf.obj x))
       ((SheafOfModules.stalkFunctor X.ringCatSheaf x).obj F) := by
   have : F.IsFiniteType := hF.isFiniteType
@@ -86,7 +86,7 @@ theorem module_finite_stalkFunctor_obj_of_isCoherent (X : Scheme.{u})
 /-- **The derived stalk of a perfect complex on a Noetherian scheme is pseudo-coherent.** For `K`
 a perfect object of the derived category of `𝒪_X`-modules, the derived stalk of `K` at `x` is a
 pseudo-coherent object of the derived category of modules over the stalk ring at `x`. -/
-theorem isPseudoCoherent_derivedStalk_of_isPerfect (X : Scheme.{u}) [IsNoetherian X] (x : X)
+theorem isPseudoCoherent_derivedStalk_of_isPerfect (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (x : X)
     [IsNoetherianRing (ToType (TopCat.Presheaf.stalk (C := RingCat.{u}) X.ringCatSheaf.obj x))]
     (K : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf))
     (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K) :
@@ -99,7 +99,7 @@ theorem isPseudoCoherent_derivedStalk_of_isPerfect (X : Scheme.{u}) [IsNoetheria
         ((SheafOfModules.stalkFunctor X.ringCatSheaf x).mapDerivedCategory.obj K) ≅
       (SheafOfModules.stalkFunctor X.ringCatSheaf x).obj
         ((DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) n).obj K) :=
-    fun n => ((SheafOfModules.stalkFunctor X.ringCatSheaf x).mapDerivedCategoryHomologyIso n).app K
+    fun n => ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (SheafOfModules.stalkFunctor X.ringCatSheaf x) n)).app K
   refine (pseudoCoherent_iff_boundedAbove_finite_homology
     ((SheafOfModules.stalkFunctor X.ringCatSheaf x).mapDerivedCategory.obj K) 0
     (ToType (TopCat.Presheaf.stalk X.ringCatSheaf.obj x))).2.1.2 ⟨?_, ?_⟩
@@ -108,8 +108,8 @@ theorem isPseudoCoherent_derivedStalk_of_isPerfect (X : Scheme.{u}) [IsNoetheria
       (Functor.map_isZero (SheafOfModules.stalkFunctor X.ringCatSheaf x) (hb i hi)).of_iso
         (hiso i)⟩
   · intro i
-    have hcoh : ((DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) i).obj
-        K).IsCoherent := hbc.2 i
+    have hcoh : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) i).obj
+        K)) := hbc.2 i
     have := module_finite_stalkFunctor_obj_of_isCoherent X _ hcoh x
     exact Module.Finite.equiv (hiso i).symm.toLinearEquiv
 

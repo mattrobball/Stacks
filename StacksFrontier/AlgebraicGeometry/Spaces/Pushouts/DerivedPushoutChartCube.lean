@@ -36,24 +36,26 @@ vertical edges, and the base change maps of the four faces are invertible (Stack
 * [Stacks Project, Tag 0DL7](https://stacks.math.columbia.edu/tag/0DL7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X X' Y Y' V : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y) (f' : X' ⟶ Y') (j : Y ⟶ Y')
   (w : i ≫ f' = f ≫ j) (h : V ⟶ Y')
 
 /-- The base change `X ×_Y (Y ×_{Y'} V)` of the corner `X` of a square along `h : V ⟶ Y'`. -/
 abbrev chartCubeX : AlgebraicSpaces B S hS :=
-  pullback f (pullback.fst j h)
+  Limits.pullback f (pullback.fst j h)
 
 /-- The base change `X ×_Y (Y ×_{Y'} V) ⟶ X' ×_{Y'} V` of `i`. -/
-def chartCubeI : chartCubeX f j h ⟶ pullback f' h :=
+def chartCubeI : chartCubeX f j h ⟶ Limits.pullback f' h :=
   pullback.lift (pullback.fst f (pullback.fst j h) ≫ i)
     (pullback.snd f (pullback.fst j h) ≫ pullback.snd j h) (by
       rw [Category.assoc, w, ← Category.assoc, pullback.condition, Category.assoc,
@@ -97,3 +99,4 @@ theorem isEtale_chartCube_fst (hh : IsEtale B S hS h.hom) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

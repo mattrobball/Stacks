@@ -83,6 +83,7 @@ space" means in the source; it is used only to make the charts `W → X` quasi-c
 * [Stacks Project, Tag 03BS](https://stacks.math.columbia.edu/tag/03BS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_chartSlice
 attribute [local instance] AlgebraicGeometry.Space.hasWeakSheafify_chartSlice
 attribute [local instance] AlgebraicGeometry.Space.isCocontinuous_chartSchemeIdentification_functor
@@ -98,11 +99,12 @@ attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_chart
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules (DerivedTensorProduct)
 open Stacks.SheafOfModules.DerivedTensorProduct Stacks.SheafOfModules
@@ -113,7 +115,7 @@ attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLo
   RingedSite.sliceRestrictionPreservesFiniteLimits
   RingedSite.sliceRestrictionPreservesFiniteColimits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The representable case, on the slice at an affine chart -/
 
@@ -166,7 +168,7 @@ of the small étale ringed site of the chart's scheme. -/
 theorem isDenseSubsite_chartSchemeIdentification_inverse' :
     (chartSchemeIdentification B S hS X W).inverse.IsDenseSubsite
       ((smallEtaleRingedSite B S hS X.obj X.property).over W).J
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS X W))
         (chartOverObject B S hS X W).left.property).J :=
   isDenseSubsite_chartSchemeIdentification_inverse B S hS X W
@@ -183,17 +185,17 @@ The slice is the small étale site of the affine scheme `W₀` of the chart, by 
 identification, along which tensor products, quasi-coherence and so Tor tests transport; on the
 small étale site of `W₀` this is
 `AlgebraicGeometry.SmallEtale.hasTorAmplitude_of_hasTorAmplitudeOnQuasicoherent`. -/
-theorem hasTorAmplitude_over_of_isZero_sliceTensor (hW : IsAffine (chartScheme W))
+theorem hasTorAmplitude_over_of_isZero_sliceTensor (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (TW : DerivedTensorProduct.{u + 1, u, u, d}
         ((smallEtaleRingedSite B S hS X.obj X.property).over W))
     (EW : RingedSite.DerivedModules.{u + 1, u, u, d}
         ((smallEtaleRingedSite B S hS X.obj X.property).over W))
     (a b : ℤ)
-    (hqc : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u + 1, u, u}
-      ((smallEtaleRingedSite B S hS X.obj X.property).over W)) n).obj EW).IsQuasicoherentOnSite)
+    (hqc : ∀ n : ℤ, (IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u + 1, u, u}
+      ((smallEtaleRingedSite B S hS X.obj X.property).over W)) n).obj EW)))
     (htest : ∀ G : RingedSite.Modules.{u + 1, u, u}
         ((smallEtaleRingedSite B S hS X.obj X.property).over W),
-      G.IsQuasicoherentOnSite → ∀ i : ℤ, i ∉ Set.Icc a b →
+      (IsQuasicoherentOnSite G) → ∀ i : ℤ, i ∉ Set.Icc a b →
         IsZero ((DerivedCategory.homologyFunctor _ i).obj
           ((TW.tensor.obj EW).obj ((DerivedCategory.singleFunctor _ 0).obj G)))) :
     HasTorAmplitude TW EW a b := by
@@ -202,13 +204,13 @@ theorem hasTorAmplitude_over_of_isZero_sliceTensor (hW : IsAffine (chartScheme W
   have := wEqualsLocallyBijective_chartSlice B S hS X W
   have := isDenseSubsite_chartSchemeIdentification_inverse' B S hS X W
   let : HasDerivedCategory.{u + 1} (RingedSite.Modules
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS X W))
         (chartOverObject B S hS X W).left.property)) :=
     HasDerivedCategory.standard _
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS X W)) := hW
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS X W)) := hW
   let Φ : RingedSite.Modules.{u + 1, u, u} ((smallEtaleRingedSite B S hS X.obj X.property).over W) ≌
-      RingedSite.Modules (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      RingedSite.Modules (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS X W))
         (chartOverObject B S hS X W).left.property) :=
     SiteEquivalenceDerivedTensor.reindexMod (chartSchemeTopology B S hS X W)
@@ -220,7 +222,7 @@ theorem hasTorAmplitude_over_of_isZero_sliceTensor (hW : IsAffine (chartScheme W
           (((Tensor.sheafTensor ((smallEtaleRingedSite B S hS X.obj X.property).over W).O).obj
               a).obj b) ≅
         ((Tensor.sheafTensor
-          (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+          (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS X W))
             (chartOverObject B S hS X W).left.property).O).obj (Φ.functor.obj a)).obj
           (Φ.functor.obj b) := fun a b =>
@@ -235,7 +237,7 @@ theorem hasTorAmplitude_over_of_isZero_sliceTensor (hW : IsAffine (chartScheme W
               f).app b) ≫
           (ε a' b).hom =
         (ε a b).hom ≫ ((Tensor.sheafTensor
-          (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+          (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS X W))
             (chartOverObject B S hS X W).left.property).O).map (Φ.functor.map f)).app
           (Φ.functor.obj b) :=
@@ -250,7 +252,7 @@ theorem hasTorAmplitude_over_of_isZero_sliceTensor (hW : IsAffine (chartScheme W
               a).map g) ≫
           (ε a b').hom =
         (ε a b).hom ≫ ((Tensor.sheafTensor
-          (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+          (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS X W))
             (chartOverObject B S hS X W).left.property).O).obj (Φ.functor.obj a)).map
           (Φ.functor.map g) :=
@@ -259,26 +261,26 @@ theorem hasTorAmplitude_over_of_isZero_sliceTensor (hW : IsAffine (chartScheme W
       ((smallEtaleRingedSite B S hS X.obj X.property).over W).O a g
   -- Quasi-coherence crosses the identification in both directions.
   have hΦ : ∀ M : RingedSite.Modules ((smallEtaleRingedSite B S hS X.obj X.property).over W),
-      (Φ.functor.obj M).IsQuasicoherentOnSite ↔ M.IsQuasicoherentOnSite := fun M =>
+      (IsQuasicoherentOnSite (Φ.functor.obj M)) ↔ (IsQuasicoherentOnSite M) := fun M =>
     isQuasicoherentOnSite_reindex_iff (chartSchemeIdentification B S hS X W)
       (Tensor.ringSheaf ((smallEtaleRingedSite B S hS X.obj X.property).over W).O) M
   let TC : DerivedTensorProduct.{u + 1, u, u, u + 1}
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS X W))
         (chartOverObject B S hS X W).left.property) :=
     canonicalDerivedTensorProduct
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS X W))
         (chartOverObject B S hS X W).left.property)
   obtain ⟨K, hK, ⟨eK⟩⟩ := exists_isKFlat_iso EW
   refine (hasTorAmplitude_iff_of_equivalence Φ ε hε₁ hε₂ TW TC K hK EW eK a b).2 ?_
-  refine _root_.AlgebraicGeometry.SmallEtale.hasTorAmplitude_of_hasTorAmplitudeOnQuasicoherent
+  refine SmallEtale.hasTorAmplitude_of_hasTorAmplitudeOnQuasicoherent
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS X W))
     (chartOverObject B S hS X W).left.property TC (Φ.functor.mapDerivedCategory.obj EW) a b
     (fun n => ?_) (fun G hG i hi => ?_)
   · exact SheafOfModules.IsQuasicoherentOnSite.of_iso
-      ((Functor.mapDerivedCategoryHomologyIso Φ.functor n).app EW).symm ((hΦ _).2 (hqc n))
-  · have hG' : (Φ.inverse.obj G).IsQuasicoherentOnSite :=
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ.functor n).app EW).symm ((hΦ _).2 (hqc n))
+  · have hG' : (IsQuasicoherentOnSite (Φ.inverse.obj G)) :=
       (hΦ _).1 (SheafOfModules.IsQuasicoherentOnSite.of_iso (Φ.counitIso.app G).symm hG)
     exact ((isZero_homology_tensor_single_iff_of_equivalence Φ ε hε₁ hε₂ TW TC K hK EW eK
       (Φ.inverse.obj G) i).1 (htest _ hG' i hi)).of_iso
@@ -343,19 +345,19 @@ quasi-coherent. -/
 theorem isQuasicoherentOnSite_homology_derivedRestriction
     (E : RingedSite.DerivedModules.{u + 1, u, u, d} (smallEtaleRingedSite B S hS X.obj X.property))
     (hqc : ∀ n : ℤ,
-        ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) n).obj
-      E).IsQuasicoherentOnSite)
+        (IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) n).obj
+      E)))
     (W : (smallEtaleRingedSite B S hS X.obj X.property).C) (n : ℤ) :
-    ((DerivedCategory.homologyFunctor
+    (IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
       (RingedSite.Modules.{u + 1, u, u}
           ((smallEtaleRingedSite B S hS X.obj X.property).over W)) n).obj
-        ((RingedSite.derivedRestriction.{u + 1, u, u, d} _ W).obj E)).IsQuasicoherentOnSite := by
+        ((RingedSite.derivedRestriction.{u + 1, u, u, d} _ W).obj E))) := by
   let : Abelian (SheafOfModules.{u}
       ((Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).over W)) :=
     inferInstanceAs (Abelian
         (RingedSite.Modules ((smallEtaleRingedSite B S hS X.obj X.property).over W)))
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
-    ((Functor.mapDerivedCategoryHomologyIso
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso
       (SheafOfModules.overFunctor
           (Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)
         W) n).app E).symm
@@ -374,13 +376,13 @@ Tor amplitude descends along the covering
 categories of the slices, at the hom universe of the derived category of `X`, are what the
 descent compares with. -/
 theorem hasTorAmplitude_of_hasTorAmplitudeOnQuasicoherent_ofSlices
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (T : DerivedTensorProduct.{u + 1, u, u, d} (smallEtaleRingedSite B S hS X.obj X.property))
     (E : RingedSite.DerivedModules.{u + 1, u, u, d} (smallEtaleRingedSite B S hS X.obj X.property))
     (a b : ℤ)
     (hqc : ∀ n : ℤ,
-        ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) n).obj
-      E).IsQuasicoherentOnSite)
+        (IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) n).obj
+      E)))
     (h : HasTorAmplitudeOnQuasicoherent B S hS X.property T E a b) :
     HasTorAmplitude T E a b := by
   have := smallEtaleRingedSite_essentiallySmall B S hS X.obj X.property
@@ -431,11 +433,11 @@ Tor tests to Tor tests
 (`Stacks.SheafOfModules.DerivedTensorProduct.isZero_homology_tensor_single_iff_of_equivalence`). -/
 @[stacks 08IL]
 theorem hasTorAmplitude_iff_hasTorAmplitudeOnQuasicoherent
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ F)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ F)
     (T : DerivedTensorProduct.{u + 1, u, u, d} (smallEtaleRingedSite B S hS F hF))
     (E : RingedSite.DerivedModules.{u + 1, u, u, d} (smallEtaleRingedSite B S hS F hF))
     (hE : DerivedCategoryB.derivedCategoryB
-      (_root_.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+      (isQuasicoherentOnSite.{u + 1, u, u, u}
         (Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) E)
     (a b : ℤ) :
     HasTorAmplitude T E a b ↔ HasTorAmplitudeOnQuasicoherent B S hS hF T E a b := by
@@ -485,3 +487,4 @@ end AlgebraicGeometry.Space
 
 
 end
+end Stacks

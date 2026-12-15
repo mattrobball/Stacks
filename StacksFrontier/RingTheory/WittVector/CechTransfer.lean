@@ -51,14 +51,14 @@ omit hp in
 /-- **Čech `H⁰` for Witt vectors.** If every element of `Ω` lying in all the subrings `A i`
 lies in `A`, then every Witt vector over `Ω` whose coefficients lie in all the `A i` has its
 coefficients in `A`. -/
-theorem coeff_mem_of_forall_coeff_mem {A : Subring Ω} {Aᵢ : ι → Subring Ω}
+theorem _root_.Stacks.WittVector.coeff_mem_of_forall_coeff_mem {A : Subring Ω} {Aᵢ : ι → Subring Ω}
     (hH0 : ∀ c : Ω, (∀ i, c ∈ Aᵢ i) → c ∈ A) {x : 𝕎 Ω} (hx : ∀ i n, x.coeff n ∈ Aᵢ i) (n : ℕ) :
     x.coeff n ∈ A :=
   hH0 _ fun i => hx i n
 
 /-- A Witt vector with vanishing zeroth coefficient, shifted by `verschiebung^[n]`, vanishes
 modulo the coefficients of index `≥ n + 1`. -/
-theorem truncate_succ_iterate_verschiebung_eq_zero {x : 𝕎 Ω} (hx : x.coeff 0 = 0) (n : ℕ) :
+theorem _root_.Stacks.WittVector.truncate_succ_iterate_verschiebung_eq_zero {x : 𝕎 Ω} (hx : x.coeff 0 = 0) (n : ℕ) :
     truncate (n + 1) (verschiebung^[n] x) = 0 := by
   refine (mem_ker_truncate (n + 1) _).2 fun k hk => ?_
   rcases Nat.lt_succ_iff_lt_or_eq.1 hk with hk | rfl
@@ -70,23 +70,23 @@ theorem truncate_succ_iterate_verschiebung_eq_zero {x : 𝕎 Ω} (hx : x.coeff 0
 /-- One step of the successive approximation: a cochain solving the cocycle condition on the
 coefficients of index `< n` is corrected, without changing those coefficients, into one solving
 it on the coefficients of index `< n + 1`. -/
-private theorem exists_cech_coboundary_step {Aᵢ : ι → Subring Ω} {B : ι → ι → Subring Ω}
+private theorem _root_.Stacks.WittVector.exists_cech_coboundary_step {Aᵢ : ι → Subring Ω} {B : ι → ι → Subring Ω}
     (hA₁ : ∀ i j, Aᵢ i ≤ B i j) (hA₂ : ∀ i j, Aᵢ j ≤ B i j)
     (hH1 : ∀ b : ι → ι → Ω, (∀ i j, b i j ∈ B i j) → (∀ i j k, b i j + b j k = b i k) →
       ∃ c : ι → Ω, (∀ i, c i ∈ Aᵢ i) ∧ ∀ i j, b i j = c i - c j)
-    {b : ι → ι → 𝕎 Ω} (hb : ∀ i j, b i j ∈ coeffSubring p (B i j))
+    {b : ι → ι → 𝕎 Ω} (hb : ∀ i j, b i j ∈ Stacks.WittVector.coeffSubring p (B i j))
     (hcoc : ∀ i j k, b i j + b j k = b i k) (n : ℕ) {c : ι → 𝕎 Ω}
-    (hc : ∀ i, c i ∈ coeffSubring p (Aᵢ i))
+    (hc : ∀ i, c i ∈ Stacks.WittVector.coeffSubring p (Aᵢ i))
     (hbc : ∀ i j, truncate n (b i j - (c i - c j)) = 0) :
-    ∃ c' : ι → 𝕎 Ω, (∀ i, c' i ∈ coeffSubring p (Aᵢ i)) ∧
+    ∃ c' : ι → 𝕎 Ω, (∀ i, c' i ∈ Stacks.WittVector.coeffSubring p (Aᵢ i)) ∧
       (∀ i, truncate n (c' i) = truncate n (c i)) ∧
       ∀ i j, truncate (n + 1) (b i j - (c' i - c' j)) = 0 := by
   set e : ι → ι → 𝕎 Ω := fun i j => b i j - (c i - c j) with he
   have he_eq : ∀ i j, e i j = verschiebung^[n] ((e i j).shift n) := fun i j =>
-    eq_iterate_verschiebung_shift_of_truncate_eq_zero (hbc i j)
-  have he_mem : ∀ i j, e i j ∈ coeffSubring p (B i j) := fun i j =>
-    sub_mem (hb i j) (sub_mem (coeffSubring_mono (hA₁ i j) (hc i))
-      (coeffSubring_mono (hA₂ i j) (hc j)))
+    Stacks.WittVector.eq_iterate_verschiebung_shift_of_truncate_eq_zero (hbc i j)
+  have he_mem : ∀ i j, e i j ∈ Stacks.WittVector.coeffSubring p (B i j) := fun i j =>
+    sub_mem (hb i j) (sub_mem (Stacks.WittVector.coeffSubring_mono (hA₁ i j) (hc i))
+      (Stacks.WittVector.coeffSubring_mono (hA₂ i j) (hc j)))
   have hecoc : ∀ i j k, e i j + e j k = e i k := fun i j k => by
     simp only [he, ← hcoc i j k]
     ring
@@ -97,11 +97,11 @@ private theorem exists_cech_coboundary_step {Aᵢ : ι → Subring Ω} {B : ι �
       simpa only [← he_eq] using hecoc i j k
   obtain ⟨a, ha, hab⟩ := hH1 (fun i j => (f i j).coeff 0)
     (fun i j => by
-      simpa [hf, shift_coeff] using mem_coeffSubring_iff.1 (he_mem i j) (n + 0))
+      simpa [hf, shift_coeff] using Stacks.WittVector.mem_coeffSubring_iff.1 (he_mem i j) (n + 0))
     (fun i j k => by rw [← add_coeff_zero, hfcoc])
   refine ⟨fun i => c i + verschiebung^[n] (teichmuller p (a i)), fun i => add_mem (hc i)
-    (iterate_verschiebung_mem_coeffSubring (teichmuller_mem_coeffSubring (ha i)) n),
-    fun i => by rw [map_add, truncate_iterate_verschiebung, add_zero], fun i j => ?_⟩
+    (Stacks.WittVector.iterate_verschiebung_mem_coeffSubring (Stacks.WittVector.teichmuller_mem_coeffSubring (ha i)) n),
+    fun i => by rw [map_add, Stacks.WittVector.truncate_iterate_verschiebung, add_zero], fun i j => ?_⟩
   have key : b i j - ((c i + verschiebung^[n] (teichmuller p (a i))) -
       (c j + verschiebung^[n] (teichmuller p (a j)))) =
       verschiebung^[n] (f i j - (teichmuller p (a i) - teichmuller p (a j))) := by
@@ -109,7 +109,7 @@ private theorem exists_cech_coboundary_step {Aᵢ : ι → Subring Ω} {B : ι �
     rw [iterate_map_sub, iterate_map_sub, hfe, he]
     ring
   rw [key]
-  refine truncate_succ_iterate_verschiebung_eq_zero ?_ n
+  refine Stacks.WittVector.truncate_succ_iterate_verschiebung_eq_zero ?_ n
   rw [← constantCoeff_apply, map_sub, map_sub]
   simp only [constantCoeff_apply, teichmuller_coeff_zero, hab, sub_self]
 
@@ -118,7 +118,7 @@ private theorem exists_cech_coboundary_step {Aᵢ : ι → Subring Ω} {B : ι �
 `b i j + b j k = b i k`) is a coboundary `b i j = c i - c j` with `c i ∈ Aᵢ i`, then every Witt
 vector `1`-cocycle `b i j : 𝕎 Ω` with coefficients in `B i j` is a coboundary `b i j = c i - c j`
 of Witt vectors `c i : 𝕎 Ω` with coefficients in `Aᵢ i`. -/
-theorem exists_cech_coboundary {Aᵢ : ι → Subring Ω} {B : ι → ι → Subring Ω}
+theorem _root_.Stacks.WittVector.exists_cech_coboundary {Aᵢ : ι → Subring Ω} {B : ι → ι → Subring Ω}
     (hA₁ : ∀ i j, Aᵢ i ≤ B i j) (hA₂ : ∀ i j, Aᵢ j ≤ B i j)
     (hH1 : ∀ b : ι → ι → Ω, (∀ i j, b i j ∈ B i j) → (∀ i j k, b i j + b j k = b i k) →
       ∃ c : ι → Ω, (∀ i, c i ∈ Aᵢ i) ∧ ∀ i j, b i j = c i - c j)
@@ -129,13 +129,13 @@ theorem exists_cech_coboundary {Aᵢ : ι → Subring Ω} {B : ι → ι → Sub
   -- `P n c`: the cochain `c` has coefficients in the `Aᵢ i` and solves the cocycle condition on
   -- the coefficients of index `< n`.
   let P : ℕ → (ι → 𝕎 Ω) → Prop := fun n c =>
-    (∀ i, c i ∈ coeffSubring p (Aᵢ i)) ∧
+    (∀ i, c i ∈ Stacks.WittVector.coeffSubring p (Aᵢ i)) ∧
       ∀ i j, truncate n (b i j - (c i - c j)) = 0
   have step : ∀ n c, ∃ c' : ι → 𝕎 Ω, P n c →
       P (n + 1) c' ∧ ∀ i, truncate n (c' i) = truncate n (c i) := fun n c => by
     by_cases h : P n c
     · obtain ⟨c', hc', hagree, hsol⟩ :=
-        exists_cech_coboundary_step hA₁ hA₂ hH1 (fun i j => mem_coeffSubring_iff.2 (hb i j)) hcoc n
+        Stacks.WittVector.exists_cech_coboundary_step hA₁ hA₂ hH1 (fun i j => Stacks.WittVector.mem_coeffSubring_iff.2 (hb i j)) hcoc n
           h.1 h.2
       exact ⟨c', fun _ => ⟨⟨hc', hsol⟩, hagree⟩⟩
     · exact ⟨c, fun h' => absurd h' h⟩
@@ -148,12 +148,12 @@ theorem exists_cech_coboundary {Aᵢ : ι → Subring Ω} {B : ι → ι → Sub
     | succ n ih => exact (hg n (seq n) ih).1
   have hagree : ∀ n i, truncate n (seq (n + 1) i) = truncate n (seq n i) := fun n =>
     (hg n (seq n) (hseq n)).2
-  let c : ι → 𝕎 Ω := fun i => truncLimit p fun n => seq n i
+  let c : ι → 𝕎 Ω := fun i => Stacks.WittVector.truncLimit p fun n => seq n i
   have hc_trunc : ∀ m i, truncate m (c i) = truncate m (seq m i) := fun m i =>
-    truncate_truncLimit (fun n => hagree n i) m
+    Stacks.WittVector.truncate_truncLimit (fun n => hagree n i) m
   refine ⟨c, fun i k => ?_, fun i j => ?_⟩
-  · rw [coeff_truncLimit]
-    exact mem_coeffSubring_iff.1 ((hseq (k + 1)).1 i) k
+  · rw [Stacks.WittVector.coeff_truncLimit]
+    exact Stacks.WittVector.mem_coeffSubring_iff.1 ((hseq (k + 1)).1 i) k
   · rw [← sub_eq_zero]
     ext k
     have h := (hseq (k + 1)).2 i j

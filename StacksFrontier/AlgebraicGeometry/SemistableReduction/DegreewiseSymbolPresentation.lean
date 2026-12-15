@@ -53,13 +53,15 @@ The first two are proved; the third is not.
 * [Stacks Project, Tag 0C2K](https://stacks.math.columbia.edu/tag/0C2K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry.SemistableReduction
+open scoped _root_.AlgebraicGeometry
 
 namespace DegreewiseSymbol
 
@@ -71,12 +73,12 @@ variable {A : Type u} [CommRing A] {k : Type u} [Field k]
 `MvPolynomial.homogeneousBinaryBasis`. -/
 public theorem finiteDimensional_homogeneousSubmodule (k : Type u) [Field k] (n : ℕ) :
     FiniteDimensional k (homogeneousSubmodule (Fin 2) k n) :=
-  Module.Finite.of_basis (homogeneousBinaryBasis k n)
+  Module.Finite.of_basis (MvPolynomial.homogeneousBinaryBasis k n)
 
 /-- **The binary forms of degree `n` have dimension `n + 1`.** -/
 public theorem finrank_homogeneousSubmodule (k : Type u) [Field k] (n : ℕ) :
     Module.finrank k (homogeneousSubmodule (Fin 2) k n) = n + 1 := by
-  rw [Module.finrank_eq_card_basis (homogeneousBinaryBasis k n), Fintype.card_fin]
+  rw [Module.finrank_eq_card_basis (MvPolynomial.homogeneousBinaryBasis k n), Fintype.card_fin]
 
 /-- A `k`-vector space of dimension `n + 1` is `k`-linearly isomorphic to the binary forms of
 degree `n`. The isomorphism is a choice, and nothing below depends on which one is made. -/
@@ -160,3 +162,4 @@ end DegreewiseSymbol
 end AlgebraicGeometry.SemistableReduction
 
 end
+end Stacks

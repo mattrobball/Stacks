@@ -70,10 +70,10 @@ variable {Y₀ Y₁ Y₂ Y₃ : Scheme.{u}}
 /-- The comparison of the transposed square is the inverse comparison. -/
 theorem modulesPullbackSquareIso_symm {a : Y₃ ⟶ Y₁} {b : Y₁ ⟶ Y₀} {c : Y₃ ⟶ Y₂} {d : Y₂ ⟶ Y₀}
     (h : a ≫ b = c ≫ d) :
-    modulesPullbackSquareIso h.symm = (modulesPullbackSquareIso h).symm :=
+    AlgebraicGeometry.modulesPullbackSquareIso h.symm = (AlgebraicGeometry.modulesPullbackSquareIso h).symm :=
   Iso.ext (by
     ext E
-    simp [modulesPullbackSquareIso, Scheme.Modules.pullbackCongr])
+    simp [AlgebraicGeometry.modulesPullbackSquareIso, Scheme.Modules.pullbackCongr])
 
 /-- The comparison of a commuting square whose horizontal edges are equal to the identity is the
 unit comparison: for `P = 𝟙` and `P ≫ τ = τ ≫ P`, transporting along the square and then
@@ -81,16 +81,16 @@ identifying `P^*` with the identity agrees with identifying `P^*` with the ident
 morphism `P` is kept a variable subject to `P = 𝟙` so that the lemma applies to `id_X × 𝟙_S`. -/
 theorem modulesPullbackSquareIso_inv_app_comp_pullbackId {P τ : Y₀ ⟶ Y₀} (hP : P = 𝟙 Y₀)
     (w : P ≫ τ = τ ≫ P) (E : Y₀.Modules) :
-    (modulesPullbackSquareIso w).inv.app E ≫
+    (AlgebraicGeometry.modulesPullbackSquareIso w).inv.app E ≫
         (Scheme.Modules.pullbackCongr hP ≪≫ Scheme.Modules.pullbackId Y₀).hom.app
           ((Scheme.Modules.pullback τ).obj E) =
       (Scheme.Modules.pullback τ).map
         ((Scheme.Modules.pullbackCongr hP ≪≫ Scheme.Modules.pullbackId Y₀).hom.app E) := by
   subst hP
-  have : Epi ((modulesPullbackSquareIso w).hom.app E) :=
+  have : Epi ((AlgebraicGeometry.modulesPullbackSquareIso w).hom.app E) :=
     @IsIso.epi_of_iso _ _ _ _ _ (NatIso.hom_app_isIso _ _)
-  rw [← cancel_epi ((modulesPullbackSquareIso w).hom.app E), Iso.hom_inv_id_app_assoc,
-    modulesPullbackSquareIso_id_hom_app τ w E]
+  rw [← cancel_epi ((AlgebraicGeometry.modulesPullbackSquareIso w).hom.app E), Iso.hom_inv_id_app_assoc,
+    AlgebraicGeometry.modulesPullbackSquareIso_id_hom_app τ w E]
   simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_trans, Category.assoc,
     ← Functor.map_comp, Iso.inv_hom_id_app, Functor.id_obj, CategoryTheory.Functor.map_id,
     Category.comp_id]
@@ -103,17 +103,17 @@ theorem modulesPullbackSquareIso_inv_app_comp_pullbackComp {P₁ : Y₂ ⟶ Y₁
     {P₃ : Y₂ ⟶ Y₀} (hP : P₃ = P₁ ≫ P₂) {τ₀ : Y₀ ⟶ Y₀} {τ₁ : Y₁ ⟶ Y₁} {τ₂ : Y₂ ⟶ Y₂}
     (w₁ : P₁ ≫ τ₁ = τ₂ ≫ P₁) (w₂ : P₂ ≫ τ₀ = τ₁ ≫ P₂) (w₃ : P₃ ≫ τ₀ = τ₂ ≫ P₃)
     (E : Y₀.Modules) :
-    (modulesPullbackSquareIso w₃).inv.app E ≫
+    (AlgebraicGeometry.modulesPullbackSquareIso w₃).inv.app E ≫
         (Scheme.Modules.pullbackCongr hP ≪≫ (Scheme.Modules.pullbackComp P₁ P₂).symm).hom.app
           ((Scheme.Modules.pullback τ₀).obj E) =
       (Scheme.Modules.pullback τ₂).map
           ((Scheme.Modules.pullbackCongr hP ≪≫ (Scheme.Modules.pullbackComp P₁ P₂).symm).hom.app
             E) ≫
-        (modulesPullbackSquareIso w₁).inv.app ((Scheme.Modules.pullback P₂).obj E) ≫
-          (Scheme.Modules.pullback P₁).map ((modulesPullbackSquareIso w₂).inv.app E) := by
+        (AlgebraicGeometry.modulesPullbackSquareIso w₁).inv.app ((Scheme.Modules.pullback P₂).obj E) ≫
+          (Scheme.Modules.pullback P₁).map ((AlgebraicGeometry.modulesPullbackSquareIso w₂).inv.app E) := by
   subst hP
   have H := congrArg (fun e => e.inv.app E)
-    (modulesPullbackSquareIso_paste P₁ P₂ τ₂ τ₁ τ₀ P₁ P₂ w₁ w₂ w₃)
+    (AlgebraicGeometry.modulesPullbackSquareIso_paste P₁ P₂ τ₂ τ₁ τ₀ P₁ P₂ w₁ w₂ w₃)
   simp only [Iso.trans_inv, Iso.symm_inv, NatTrans.comp_app, Functor.isoWhiskerLeft_inv,
     Functor.isoWhiskerRight_inv, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp,
@@ -124,7 +124,7 @@ theorem modulesPullbackSquareIso_inv_app_comp_pullbackComp {P₁ : Y₂ ⟶ Y₁
 /-- `modulesPullbackSquareIso_inv_app_comp_pullbackId` for the square `τ ≫ P = P ≫ τ`. -/
 theorem modulesPullbackSquareIso_hom_app_comp_pullbackId {P τ : Y₀ ⟶ Y₀} (hP : P = 𝟙 Y₀)
     (w : τ ≫ P = P ≫ τ) (E : Y₀.Modules) :
-    (modulesPullbackSquareIso w).hom.app E ≫
+    (AlgebraicGeometry.modulesPullbackSquareIso w).hom.app E ≫
         (Scheme.Modules.pullbackCongr hP ≪≫ Scheme.Modules.pullbackId Y₀).hom.app
           ((Scheme.Modules.pullback τ).obj E) =
       (Scheme.Modules.pullback τ).map
@@ -137,14 +137,14 @@ theorem modulesPullbackSquareIso_hom_app_comp_pullbackComp {P₁ : Y₂ ⟶ Y₁
     {P₃ : Y₂ ⟶ Y₀} (hP : P₃ = P₁ ≫ P₂) {τ₀ : Y₀ ⟶ Y₀} {τ₁ : Y₁ ⟶ Y₁} {τ₂ : Y₂ ⟶ Y₂}
     (w₁ : τ₂ ≫ P₁ = P₁ ≫ τ₁) (w₂ : τ₁ ≫ P₂ = P₂ ≫ τ₀) (w₃ : τ₂ ≫ P₃ = P₃ ≫ τ₀)
     (E : Y₀.Modules) :
-    (modulesPullbackSquareIso w₃).hom.app E ≫
+    (AlgebraicGeometry.modulesPullbackSquareIso w₃).hom.app E ≫
         (Scheme.Modules.pullbackCongr hP ≪≫ (Scheme.Modules.pullbackComp P₁ P₂).symm).hom.app
           ((Scheme.Modules.pullback τ₀).obj E) =
       (Scheme.Modules.pullback τ₂).map
           ((Scheme.Modules.pullbackCongr hP ≪≫ (Scheme.Modules.pullbackComp P₁ P₂).symm).hom.app
             E) ≫
-        (modulesPullbackSquareIso w₁).hom.app ((Scheme.Modules.pullback P₂).obj E) ≫
-          (Scheme.Modules.pullback P₁).map ((modulesPullbackSquareIso w₂).hom.app E) := by
+        (AlgebraicGeometry.modulesPullbackSquareIso w₁).hom.app ((Scheme.Modules.pullback P₂).obj E) ≫
+          (Scheme.Modules.pullback P₁).map ((AlgebraicGeometry.modulesPullbackSquareIso w₂).hom.app E) := by
   rw [modulesPullbackSquareIso_symm w₃.symm, modulesPullbackSquareIso_symm w₁.symm,
     modulesPullbackSquareIso_symm w₂.symm, Iso.symm_hom, Iso.symm_hom, Iso.symm_hom]
   exact modulesPullbackSquareIso_inv_app_comp_pullbackComp hP w₁.symm w₂.symm w₃.symm E
@@ -164,7 +164,7 @@ theorem mono_pullback_productMap_map [IsSeparated X.hom] {E E' : (product X S).M
     Mono ((Scheme.Modules.pullback (productMap g)).map j) := by
   have hT : (ShortComplex.mk j (cokernel.π j) (cokernel.condition j)).ShortExact :=
     { exact := ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel j) }
-  exact Scheme.Modules.mono_pullback_map_of_shortExact_of_isFlatOver
+  exact AlgebraicGeometry.Scheme.Modules.mono_pullback_map_of_shortExact_of_isFlatOver
     (isPullback_productMap g) hT hj.isFlatOver
 
 /-- **The cokernel of a pulled-back modification is a graph line bundle.** If the cokernel of
@@ -202,7 +202,7 @@ def frobeniusTwistBaseChangeIso (g : S' ⟶ S) :
         Scheme.Modules.pullback (frobeniusTwist p f hcard X S') ≅
       Scheme.Modules.pullback (frobeniusTwist p f hcard X S) ⋙
         Scheme.Modules.pullback (productMap g) :=
-  modulesPullbackSquareIso (frobeniusTwist_comp_productMap p f hcard g)
+  AlgebraicGeometry.modulesPullbackSquareIso (frobeniusTwist_comp_productMap p f hcard g)
 
 variable [IsSeparated X.hom]
 
@@ -222,9 +222,9 @@ def baseChange (g : S' ⟶ S) (𝓔 : Shtuka p f hcard X S r) : Shtuka p f hcard
   { E := (Scheme.Modules.pullback (productMap g)).obj 𝓔.E
     E' := (Scheme.Modules.pullback (productMap g)).obj 𝓔.E'
     isFiniteLocallyFreeOfRank_E :=
-      SheafOfModules.IsFiniteLocallyFreeOfRank.pullback_scheme _ _ r 𝓔.isFiniteLocallyFreeOfRank_E
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.pullback_scheme _ _ r 𝓔.isFiniteLocallyFreeOfRank_E
     isFiniteLocallyFreeOfRank_E' :=
-      SheafOfModules.IsFiniteLocallyFreeOfRank.pullback_scheme _ _ r
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.pullback_scheme _ _ r
         𝓔.isFiniteLocallyFreeOfRank_E'
     j := (Scheme.Modules.pullback (productMap g)).map 𝓔.j
     t := (frobeniusTwistBaseChangeIso p f hcard X g).hom.app 𝓔.E ≫

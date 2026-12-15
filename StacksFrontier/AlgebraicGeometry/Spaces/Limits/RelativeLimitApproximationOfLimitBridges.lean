@@ -26,16 +26,18 @@ under which the two halves of Stacks 0CP4 hold.
 * [Stacks Project, Tag 07SD](https://stacks.math.columbia.edu/tag/07SD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Limit bridges along étale charts give the chapter's convention**, for a cofiltered inverse
 system of quasi-compact, quasi-separated algebraic spaces with affine transition morphisms whose
@@ -101,3 +103,4 @@ theorem exists_stage_eq_of_limitBridge
 end AlgebraicGeometry.Space
 
 end
+end Stacks

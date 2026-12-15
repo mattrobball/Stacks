@@ -107,7 +107,7 @@ theorem isLE_mapDerivedCategory_obj
   rw [DerivedCategory.isLE_iff]
   intro i hi
   exact (F.map_isZero (DerivedCategory.isZero_of_isLE E n i hi)).of_iso
-    ((F.mapDerivedCategoryHomologyIso i).app E)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F i)).app E)
 
 end Stacks.Homology
 

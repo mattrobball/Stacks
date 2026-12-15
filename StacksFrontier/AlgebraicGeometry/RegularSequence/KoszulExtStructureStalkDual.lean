@@ -86,7 +86,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)}
 
 /-- **The Ext sheaves of a Koszul-regular quotient at a stalk are exterior powers over the stalk
 of the quotient sheaf of rings.** At a point `x`, the stalk of `Ext^m_{O♯}(O_X, O_X)` is the `m`-th

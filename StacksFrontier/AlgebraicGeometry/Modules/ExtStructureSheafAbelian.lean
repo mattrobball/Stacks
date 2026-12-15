@@ -45,13 +45,15 @@ groups of abelian sheaves are taken in the universe of the sections, through the
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- `Ext` groups of abelian sheaves on a space, in the universe of the sections. It is not a
 global instance, following Mathlib's policy on `CategoryTheory.HasExt`; files using it make it a
@@ -62,7 +64,7 @@ abbrev hasExtAbelianSheaf (Y : TopCat.{u}) :
 
 attribute [local instance] hasExtAbelianSheaf
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- **The forgetful functor `Mod(𝒪_X) ⥤ Ab(X)`**, spelled at `X.Modules`. -/
 abbrev toAbelian : X.Modules ⥤ Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
@@ -85,8 +87,8 @@ abbrev constantZ : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
 /-- Morphisms out of the constant sheaf `ℤ` are global sections. -/
 def constantZHomEquiv (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
     (constantZ X ⟶ F) ≃ F.obj.obj (op ⊤) :=
-  (Ext.addEquiv₀ : Ext.{u} (constantZ X) F 0 ≃+ _).symm.toEquiv.trans
-    (CategoryTheory.Sheaf.H.equiv₀.{u} F (isTerminalTop : IsTerminal (⊤ : Opens X))).toEquiv
+  (Ext.addEquiv₀ : Abelian.Ext.{u} (constantZ X) F 0 ≃+ _).symm.toEquiv.trans
+    (CategoryTheory.Sheaf.H.equiv₀.{u} F (isTerminalTop : IsTerminal (⊤ : AlgebraicGeometry.Scheme.Opens X))).toEquiv
 
 variable {X}
 
@@ -95,7 +97,7 @@ theorem constantZHomEquiv_comp {F G : Sheaf (Opens.grothendieckTopology X) AddCo
     (φ : constantZ X ⟶ F) (g : F ⟶ G) :
     constantZHomEquiv X G (φ ≫ g) = g.hom.app (op ⊤) (constantZHomEquiv X F φ) := by
   have h := CategoryTheory.Sheaf.H.equiv₀_naturality.{u}
-    (isTerminalTop : IsTerminal (⊤ : Opens X)) g (Ext.mk₀ φ)
+    (isTerminalTop : IsTerminal (⊤ : AlgebraicGeometry.Scheme.Opens X)) g (Ext.mk₀ φ)
   rw [CategoryTheory.Sheaf.H.map_apply, Ext.mk₀_comp_mk₀] at h
   simp only [constantZHomEquiv, Equiv.trans_apply, AddEquiv.toEquiv_eq_coe, AddEquiv.coe_toEquiv,
     Ext.addEquiv₀_symm_apply]
@@ -129,7 +131,7 @@ theorem bijective_constantOneSection_comp (M : X.Modules) :
 /-- **The comparison `Extⁿ_{𝒪_X}(𝒪_X, M) ⟶ Hⁿ(X, M)`**: forget the module structure and precompose
 with `1 : ℤ ⟶ 𝒪_X`. -/
 def extToAbelian (M : X.Modules) (n : ℕ) :
-    Ext.{u} (unitModule X) M n →+ Ext.{u} (constantZ X) ((toAbelian X).obj M) n :=
+    Abelian.Ext.{u} (unitModule X) M n →+ Abelian.Ext.{u} (constantZ X) ((toAbelian X).obj M) n :=
   Stacks.Cohomology.ExtComparison.extMapAlong.{u, u} (toAbelian X) (constantOneSection X) M n
 
 /-- **The comparison is bijective**, in every degree. -/
@@ -151,7 +153,7 @@ theorem extToAbelian_bijective (M : X.Modules) (n : ℕ) :
 /-- **Compatibility with Yoneda products**: the image of `y ∘ e` is the image of `y` composed
 with `e` read in abelian sheaves. -/
 theorem extToAbelian_comp {M N : X.Modules} {a b c : ℕ}
-    (y : Ext.{u} (unitModule X) M a) (e : Ext.{u} M N b) (h : a + b = c) :
+    (y : Abelian.Ext.{u} (unitModule X) M a) (e : Abelian.Ext.{u} M N b) (h : a + b = c) :
     extToAbelian X N c (y.comp e h) =
       (extToAbelian X M a y).comp (e.mapExactFunctor (toAbelian X)) h := by
   simp only [extToAbelian, Stacks.Cohomology.ExtComparison.extMapAlong_apply,
@@ -161,3 +163,4 @@ theorem extToAbelian_comp {M N : X.Modules} {a b c : ℕ}
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

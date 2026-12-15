@@ -26,37 +26,37 @@ universe u
 namespace AlgebraicGeometry.GoodNeighbourhood
 
 variable {X : Scheme.{u}} (L : X.Modules)
-  [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] {c : ℕ}
+  [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] {c : ℕ}
   (v : Fin c → Γ(L, ⊤))
 
 /-- `V(∅)` is the whole scheme. -/
-theorem partialIdeal_zero : partialIdeal L v 0 = ⊥ := by
-  simp [partialIdeal]
+theorem _root_.Stacks.AlgebraicGeometry.GoodNeighbourhood.partialIdeal_zero : Stacks.AlgebraicGeometry.GoodNeighbourhood.partialIdeal L v 0 = ⊥ := by
+  simp [Stacks.AlgebraicGeometry.GoodNeighbourhood.partialIdeal]
 
 /-- Each zero scheme `V(v_j)` with `j < m` is contained in `V(v₁, …, v_m)`. -/
-private theorem zeroScheme_le_partialIdeal {m : ℕ} (j : Fin c) (hj : j.val < m) :
-    zeroScheme X L (v j) ≤ partialIdeal L v m :=
-  le_iSup₂_of_le (f := fun (j : Fin c) (_ : j.val < m) => zeroScheme X L (v j)) j hj le_rfl
+private theorem _root_.Stacks.AlgebraicGeometry.GoodNeighbourhood.zeroScheme_le_partialIdeal {m : ℕ} (j : Fin c) (hj : j.val < m) :
+    Stacks.AlgebraicGeometry.zeroScheme X L (v j) ≤ Stacks.AlgebraicGeometry.GoodNeighbourhood.partialIdeal L v m :=
+  le_iSup₂_of_le (f := fun (j : Fin c) (_ : j.val < m) => Stacks.AlgebraicGeometry.zeroScheme X L (v j)) j hj le_rfl
 
 /-- `V(v₁, …, v_{m+1}) = V(v₁, …, v_m) ∩ V(v_{m+1})`. -/
-theorem partialIdeal_succ (m : ℕ) (hm : m < c) :
-    partialIdeal L v (m + 1) = partialIdeal L v m ⊔ zeroScheme X L (v ⟨m, hm⟩) := by
+theorem _root_.Stacks.AlgebraicGeometry.GoodNeighbourhood.partialIdeal_succ (m : ℕ) (hm : m < c) :
+    Stacks.AlgebraicGeometry.GoodNeighbourhood.partialIdeal L v (m + 1) = Stacks.AlgebraicGeometry.GoodNeighbourhood.partialIdeal L v m ⊔ Stacks.AlgebraicGeometry.zeroScheme X L (v ⟨m, hm⟩) := by
   apply le_antisymm
   · refine iSup₂_le fun j hj => ?_
     rcases Nat.lt_succ_iff_lt_or_eq.mp hj with h | h
-    · exact le_sup_of_le_left (zeroScheme_le_partialIdeal L v j h)
+    · exact le_sup_of_le_left (Stacks.AlgebraicGeometry.GoodNeighbourhood.zeroScheme_le_partialIdeal L v j h)
     · obtain rfl : j = ⟨m, hm⟩ := Fin.ext h
       exact le_sup_right
-  · exact sup_le (iSup₂_le fun j hj => zeroScheme_le_partialIdeal L v j (Nat.lt_succ_of_lt hj))
-      (zeroScheme_le_partialIdeal L v ⟨m, hm⟩ m.lt_succ_self)
+  · exact sup_le (iSup₂_le fun j hj => Stacks.AlgebraicGeometry.GoodNeighbourhood.zeroScheme_le_partialIdeal L v j (Nat.lt_succ_of_lt hj))
+      (Stacks.AlgebraicGeometry.GoodNeighbourhood.zeroScheme_le_partialIdeal L v ⟨m, hm⟩ m.lt_succ_self)
 
 /-- **The partial intersections pull back to the partial intersections of the pulled-back
 sections.** -/
-theorem comap_partialIdeal {X' : Scheme.{u}} (g : X' ⟶ X) (m : ℕ) :
-    (partialIdeal L v m).comap g =
-      partialIdeal ((Scheme.Modules.pullback g).obj L)
-        (fun j => pullbackGlobalSections g L (v j)) m := by
-  simp only [partialIdeal, (Scheme.IdealSheafData.map_gc g).l_iSup,
+theorem _root_.Stacks.AlgebraicGeometry.GoodNeighbourhood.comap_partialIdeal {X' : Scheme.{u}} (g : X' ⟶ X) (m : ℕ) :
+    (Stacks.AlgebraicGeometry.GoodNeighbourhood.partialIdeal L v m).comap g =
+      Stacks.AlgebraicGeometry.GoodNeighbourhood.partialIdeal ((Scheme.Modules.pullback g).obj L)
+        (fun j => Stacks.AlgebraicGeometry.pullbackGlobalSections g L (v j)) m := by
+  simp only [Stacks.AlgebraicGeometry.GoodNeighbourhood.partialIdeal, (Scheme.IdealSheafData.map_gc g).l_iSup,
     ← Stacks.Divisors.zeroScheme_pullback g L]
 
 end AlgebraicGeometry.GoodNeighbourhood

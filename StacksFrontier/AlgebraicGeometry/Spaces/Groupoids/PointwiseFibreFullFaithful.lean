@@ -38,15 +38,17 @@ full faithfulness of the composite transfers without a comparison isomorphism.
 * [Stacks Project, Tag 044X](https://stacks.math.columbia.edu/tag/044X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pseudofunctor Opposite Deformation
+open _root_.CategoryTheory CategoryTheory.Pseudofunctor Opposite Deformation
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **Stacks 044X, part (2), read on the groupoid of points.** The functor from the groupoid of
@@ -61,7 +63,7 @@ of the stackification, which is fully faithful by part (2) of Stacks 044X. -/
 theorem fullyFaithful_pointwiseToQuotientStackFiber
     (G : GroupoidInAlgebraicSpaces C S hS B) (T : BigFppfOver C S hS) :
     Nonempty (pointwiseToQuotientStackFiber G T).FullyFaithful := by
-  obtain ⟨hlift⟩ := Functor.fullyFaithful_fiberFunctorOfCompEq
+  obtain ⟨hlift⟩ := CategoryTheory.Functor.fullyFaithful_fiberFunctorOfCompEq
     (quotientPrestackEquivalence_comp G) inferInstance inferInstance T
   obtain ⟨hstack⟩ := fullyFaithful_fiberFunctor_toQuotientStack G T
   have hincl : (Functor.Fiber.inducedFunctor (CoGrothendieck.comp_const
@@ -73,3 +75,4 @@ theorem fullyFaithful_pointwiseToQuotientStackFiber
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

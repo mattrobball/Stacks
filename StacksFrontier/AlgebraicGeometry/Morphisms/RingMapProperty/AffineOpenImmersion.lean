@@ -43,9 +43,11 @@ whole map a localization away from `r`. The two are kept apart deliberately.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 namespace RingHom
+open scoped _root_.RingHom
 
 universe u
 
@@ -79,8 +81,8 @@ private theorem exists_ringEquiv_away_of_ringEquiv {R S : Type*} [CommRing R]
 /-- Postcomposing with a ring isomorphism preserves the affine open-immersion criterion. -/
 private theorem isOpenImmersion_of_postcomp_equiv
     {R S T : Type u} [CommRing R] [CommRing S] [CommRing T]
-    (f : R →+* S) (e : S ≃+* T) (hf : f.IsOpenImmersion) :
-    ((e : S →+* T).comp f).IsOpenImmersion := by
+    (f : R →+* S) (e : S ≃+* T) (hf : (RingHom.IsOpenImmersion f)) :
+    (RingHom.IsOpenImmersion ((e : S →+* T).comp f)) := by
   intro qT hqT
   let qS : Ideal S := qT.comap (e : S →+* T)
   have : qS.IsPrime := Ideal.IsPrime.comap _
@@ -103,8 +105,8 @@ private theorem isOpenImmersion_of_postcomp_equiv
 /-- Precomposing with a ring isomorphism preserves the affine open-immersion criterion. -/
 private theorem isOpenImmersion_of_precomp_equiv
     {R S T : Type u} [CommRing R] [CommRing S] [CommRing T]
-    (f : S →+* T) (e : R ≃+* S) (hf : f.IsOpenImmersion) :
-    (f.comp (e : R →+* S)).IsOpenImmersion := by
+    (f : S →+* T) (e : R ≃+* S) (hf : (RingHom.IsOpenImmersion f)) :
+    (RingHom.IsOpenImmersion (f.comp (e : R →+* S))) := by
   intro q hq
   obtain ⟨s, hs, hloc⟩ := hf q
   let x : R := e.symm s
@@ -150,7 +152,7 @@ private theorem isOpenImmersion_of_precomp_equiv
 ring isomorphisms. -/
 private theorem isOpenImmersion_respectsIso :
     RingHom.RespectsIso (fun {R A : Type u} [CommRing R] [CommRing A] (φ : R →+* A) =>
-      φ.IsOpenImmersion) :=
+      (RingHom.IsOpenImmersion φ)) :=
   ⟨fun f e hf => isOpenImmersion_of_postcomp_equiv f e hf,
    fun f e hf => isOpenImmersion_of_precomp_equiv f e hf⟩
 
@@ -158,8 +160,8 @@ private theorem isOpenImmersion_respectsIso :
 criterion. -/
 private theorem isOpenImmersion_tensorProduct
     {R R' A : Type u} [CommRing R] [CommRing R'] [CommRing A]
-    [Algebra R R'] [Algebra R A] (hφ : (algebraMap R A).IsOpenImmersion) :
-    (algebraMap R' (R' ⊗[R] A)).IsOpenImmersion := by
+    [Algebra R R'] [Algebra R A] (hφ : (RingHom.IsOpenImmersion (algebraMap R A))) :
+    (RingHom.IsOpenImmersion (algebraMap R' (R' ⊗[R] A))) := by
   let B := TensorProduct R R' A
   let ψ : R' →+* B := algebraMap R' B
   change ∀ (q' : Ideal B) [q'.IsPrime], ∃ f : R', ψ f ∉ q' ∧ _
@@ -221,7 +223,7 @@ stable under arbitrary base change of commutative rings. -/
 theorem isOpenImmersion_isStableUnderBaseChange :
     RingHom.IsStableUnderBaseChange
       (fun {R A : Type u} [CommRing R] [CommRing A] (φ : R →+* A) =>
-        φ.IsOpenImmersion) :=
+        (RingHom.IsOpenImmersion φ)) :=
   .mk isOpenImmersion_respectsIso fun _ _ _ _ _ _ _ _ hφ => isOpenImmersion_tensorProduct hφ
 
 /-- The element of the source witnessing the criterion for a composite, together with the
@@ -260,7 +262,7 @@ is stable under composition of commutative-ring homomorphisms. -/
 theorem isOpenImmersion_stableUnderComposition :
     RingHom.StableUnderComposition
       (fun {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S) ↦
-        φ.IsOpenImmersion) := by
+        (RingHom.IsOpenImmersion φ)) := by
   intro R S T _ _ _ f g hf hg
   let : Algebra R S := f.toAlgebra
   let : Algebra S T := g.toAlgebra
@@ -427,3 +429,4 @@ theorem isOpenImmersion_stableUnderComposition :
     (AlgEquiv.ofBijective vT₂Alg hv₂V)⟩
 
 end RingHom
+end Stacks

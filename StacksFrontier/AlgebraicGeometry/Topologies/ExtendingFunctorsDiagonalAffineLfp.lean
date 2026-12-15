@@ -30,15 +30,17 @@ objects are subsingletons has subsingleton values everywhere.
 * [Stacks Project, Tag 0GE5](https://stacks.math.columbia.edu/tag/0GE5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Presheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Presheaf
 
 universe v w u
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
 
 /-- Representability of the diagonal over the affine test objects of finite presentation is
 invariant under isomorphisms of functors. -/
@@ -48,11 +50,11 @@ theorem diagRepresentableOnAffineLfp_of_iso
   intro V hV hVl a b
   obtain ⟨X, snd, hX⟩ := h V hV hVl (e.inv.app _ a) (e.inv.app _ b)
   refine ⟨X, snd, ?_⟩
-  have := (representsEqualizer_iff_of_iso e snd _ _).1 hX
+  have := (CategoryTheory.Presheaf.representsEqualizer_iff_of_iso e snd _ _).1 hX
   simpa only [← types_comp_apply (e.inv.app _) (e.hom.app _), ← NatTrans.comp_app,
     Iso.inv_hom_id, NatTrans.id_app, types_id_apply] using this
 
-variable [IsLocallyNoetherian S]
+variable [AlgebraicGeometry.IsLocallyNoetherian S]
 
 /-- **Stacks 0GE5, (3) ⇒ (2), for the diagonal of a functor on the big fppf site.** Let `F'` be a
 Zariski sheaf on the big fppf site of `S` which is limit preserving, and whose restriction to the
@@ -67,14 +69,14 @@ theorem relativelyRepresentable_diag_restriction_of_affineLfp
       ((LocallyNoetherianOver.toBigFppfOver B S hS).op ⋙ F')) :
     (uliftYoneda.{max w (u + 1)} (C := LocallyNoetherianOver B S hS)).relativelyRepresentable
       (diag ((LocallyNoetherianOver.toBigFppfOver B S hS).op ⋙ F')) := by
-  rw [uliftYoneda_relativelyRepresentable_diag_iff]
+  rw [CategoryTheory.Presheaf.uliftYoneda_relativelyRepresentable_diag_iff]
   intro V a b
   obtain ⟨X, snd, h, hlft⟩ :=
     exists_representsEqualizer_lft_of_affineLfp B hS hFs hFl hdiag _ a b
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
       ((LocallyNoetherianOver.toBigFppfOver B S hS).obj V)) := V.property
-  have hX : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj X) :=
-    LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map snd)
+  have hX : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj X) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map snd)
   refine ⟨⟨X, hX⟩, ObjectProperty.homMk snd, fun Z ψ ψ' hψ => ?_, fun Z φ => ?_⟩
   · exact ObjectProperty.hom_ext _ (h.1 _ ψ.hom ψ'.hom (congrArg (fun k => k.hom) hψ))
   · refine (h.2 _ φ.hom).trans ⟨fun ⟨ψ, hψ⟩ => ⟨ObjectProperty.homMk ψ,
@@ -95,7 +97,7 @@ theorem relativelyRepresentable_diag_of_affineLfp_of_isSheaf
     (uliftYoneda.{max w (u + 1)} (C := LocallyNoetherianOver B S hS)).relativelyRepresentable
       (diag F) := by
   obtain ⟨e⟩ := nonempty_restriction_extensionToBigFppfOver_iso hFs hFl
-  exact uliftYoneda_relativelyRepresentable_diag_of_iso e
+  exact CategoryTheory.Presheaf.uliftYoneda_relativelyRepresentable_diag_of_iso e
     (relativelyRepresentable_diag_restriction_of_affineLfp B hS
       (isCoveringSheafOnSubcategory_extensionToBigFppfOver hFs hFl)
       (limitPreserving_extensionToBigFppfOver hFs hFl)
@@ -133,7 +135,7 @@ theorem subsingleton_obj_of_isAffineOverAffineOpen {F' : (BigFppfOver B S hS)ᵒ
   have hKc : IsLimit ((bigFppfOverToOver B hS).mapCone c') :=
     IsLimit.ofIsoLimit hc (Cone.ext ci fun l => (Iso.hom_inv_id_assoc ci (c.π.app l)).symm.trans
       (congrArg (ci.hom ≫ ·) (hK.map_preimage (Y := D'.obj l) _).symm))
-  have : IsConnected Λᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected Λᵒᵖ := IsCofiltered.isConnected _
   have hc' : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c') :=
     isLimitOfPreserves (Over.forget S) hKc
   obtain ⟨hcol⟩ := hFl Λᵒᵖ D' c' hc' haff hW.1
@@ -161,3 +163,4 @@ theorem subsingleton_obj_of_subsingleton_restriction {F' : (BigFppfOver B S hS)�
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

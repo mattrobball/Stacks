@@ -20,8 +20,8 @@ universe uA uB uK uL v uK₁ uL₁ uA₁ uB₁
 
 namespace Stacks.EliminateRamification
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 /-- Compatibility over a ring determines compatibility over its localization. -/
 private theorem isScalarTower_of_isLocalization_base

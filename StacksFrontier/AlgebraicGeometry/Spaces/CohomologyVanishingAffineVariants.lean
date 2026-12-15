@@ -25,13 +25,14 @@ This is a form of clause (1) of Stacks 07V0.
 * [Stacks Project, Tag 07UY](https://stacks.math.columbia.edu/tag/07UY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 open Stacks.Cohomology.SiteModules
 
@@ -40,8 +41,9 @@ noncomputable section
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace CohomologyVanishingSituation
 
@@ -54,7 +56,7 @@ theorem isZero_firstCohomology_of_isAffineHom' (T : CohomologyVanishingSituation
     {X' : AlgebraicSpaces T.site T.base T.containsBase} (f : X' ⟶ T.space)
     (hf : IsAffineHom T.site T.base T.containsBase f.hom)
     (F : Modules.{u, u} T.site T.base T.containsBase X'.obj X'.property)
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (h07UY : FirstCohomologyVanishingAtRingUniverse T.site T.base T.containsBase T.space)
     (h03DW : ∀ n, 0 < n → ChartwiseIsZeroHigherDirectImage T.site T.base T.containsBase f
       (relativelyRepresentable_of_isAffineHom T.site T.base T.containsBase f hf) F n)
@@ -80,3 +82,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

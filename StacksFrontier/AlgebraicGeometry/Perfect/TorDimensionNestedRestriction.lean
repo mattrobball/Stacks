@@ -91,7 +91,7 @@ would not be able to call any of them.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 namespace AlgebraicGeometry.RingedSpace
@@ -101,7 +101,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 open Stacks.Cohomology.TorAmplitude
-open AlgebraicGeometry.RingedSpace.PseudoCoherence (nestedOpenIso nestedOpenIso_hom_fac)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence (nestedOpenIso nestedOpenIso_hom_fac)
 
 variable (X : RingedSpace.{u, u}) (U : Opens X.carrier)
   (W : Opens (X.restrict U.isOpenEmbedding).carrier)
@@ -114,13 +114,13 @@ Each derived restriction is the derived pullback along the inclusion of its open
 pullbacks along composable morphisms compose by Tag 0D5S, and the two routes from the
 twice-restricted space to `X` agree by
 `AlgebraicGeometry.RingedSpace.PseudoCoherence.nestedOpenIso_hom_fac`. -/
-def derivedRestrictModulesNestedIso :
-    derivedRestrictModules X (U.isOpenEmbedding.functor.obj W) ⋙
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModulesNestedIso :
+    Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules X (U.isOpenEmbedding.functor.obj W) ⋙
         derivedPullback (nestedOpenIso X U W).hom ≅
-      derivedRestrictModules X U ⋙
-        derivedRestrictModules (X.restrict U.isOpenEmbedding) W :=
+      Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules X U ⋙
+        Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules (X.restrict U.isOpenEmbedding) W :=
   Functor.isoWhiskerRight
-      (derivedRestrictModulesIsoDerivedPullback X (U.isOpenEmbedding.functor.obj W))
+      (Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModulesIsoDerivedPullback X (U.isOpenEmbedding.functor.obj W))
       (derivedPullback (nestedOpenIso X U W).hom) ≪≫
     Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
       (nestedOpenIso X U W).hom
@@ -131,10 +131,10 @@ def derivedRestrictModulesNestedIso :
     (Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
       ((X.restrict U.isOpenEmbedding).ofRestrict W.isOpenEmbedding)
       (X.ofRestrict U.isOpenEmbedding)).symm ≪≫
-    Functor.isoWhiskerRight (derivedRestrictModulesIsoDerivedPullback X U).symm
+    Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModulesIsoDerivedPullback X U).symm
       (derivedPullback ((X.restrict U.isOpenEmbedding).ofRestrict W.isOpenEmbedding)) ≪≫
-    Functor.isoWhiskerLeft (derivedRestrictModules X U)
-      (derivedRestrictModulesIsoDerivedPullback (X.restrict U.isOpenEmbedding) W).symm
+    Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules X U)
+      (Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModulesIsoDerivedPullback (X.restrict U.isOpenEmbedding) W).symm
 
 /-- **Tor amplitude passes across the nesting.** If the restriction of `E` to the image of `W` in
 `X` has Tor amplitude in `[a, b]`, then so does the restriction of `E|_U` to `W`.
@@ -142,29 +142,29 @@ def derivedRestrictModulesNestedIso :
 Tag 09U8 preserves Tor amplitude in a fixed interval along the nested comparison isomorphism, and
 `AlgebraicGeometry.RingedSpace.derivedRestrictModulesNestedIso` identifies the resulting object
 with the twice-restricted one. -/
-theorem hasTorAmplitude_derivedRestrictModules_nested
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.hasTorAmplitude_derivedRestrictModules_nested
     (E : DerivedCategory (OXMod.{u, u} X)) (a b : ℤ)
     (h : HasTorAmplitude
       (X.restrict (U.isOpenEmbedding.functor.obj W).isOpenEmbedding)
-      ((derivedRestrictModules X (U.isOpenEmbedding.functor.obj W)).obj E) a b) :
+      ((Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules X (U.isOpenEmbedding.functor.obj W)).obj E) a b) :
     HasTorAmplitude ((X.restrict U.isOpenEmbedding).restrict W.isOpenEmbedding)
-      ((derivedRestrictModules (X.restrict U.isOpenEmbedding) W).obj
-        ((derivedRestrictModules X U).obj E)) a b :=
+      ((Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules (X.restrict U.isOpenEmbedding) W).obj
+        ((Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules X U).obj E)) a b :=
   FlatOpcycles.hasTorAmplitude_of_iso.{u, u + 1}
     (Pullback.hasTorAmplitude_derivedPullback (nestedOpenIso X U W).hom _ a b h)
-    ((derivedRestrictModulesNestedIso X U W).app E).symm
+    ((Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModulesNestedIso X U W).app E).symm
 
 /-- **Finite Tor dimension passes across the nesting.** The interval is carried unchanged. -/
-theorem hasFiniteTorDimension_derivedRestrictModules_nested
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.hasFiniteTorDimension_derivedRestrictModules_nested
     (E : DerivedCategory (OXMod.{u, u} X))
     (h : HasFiniteTorDimension
       (X.restrict (U.isOpenEmbedding.functor.obj W).isOpenEmbedding)
-      ((derivedRestrictModules X (U.isOpenEmbedding.functor.obj W)).obj E)) :
+      ((Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules X (U.isOpenEmbedding.functor.obj W)).obj E)) :
     HasFiniteTorDimension ((X.restrict U.isOpenEmbedding).restrict W.isOpenEmbedding)
-      ((derivedRestrictModules (X.restrict U.isOpenEmbedding) W).obj
-        ((derivedRestrictModules X U).obj E)) := by
+      ((Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules (X.restrict U.isOpenEmbedding) W).obj
+        ((Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules X U).obj E)) := by
   obtain ⟨a, b, hab⟩ := h
-  exact ⟨a, b, hasTorAmplitude_derivedRestrictModules_nested X U W E a b hab⟩
+  exact ⟨a, b, Stacks.AlgebraicGeometry.RingedSpace.hasTorAmplitude_derivedRestrictModules_nested X U W E a b hab⟩
 
 end AlgebraicGeometry.RingedSpace
 
@@ -174,7 +174,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-open _root_.Stacks.AlgebraicGeometry AlgebraicGeometry.RingedSpace
+open _root_.Stacks.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-- **Locally finite Tor dimension is inherited by the restriction to an open subspace.** If an
 object `E` of `D(𝒪_X)` locally has finite Tor dimension — part (3) of Stacks 08CG — then so does
@@ -195,7 +195,7 @@ theorem locallyHasFiniteTorDimension_derivedRestrictModules
     (U : TopologicalSpace.Opens X.carrier) (E : DerivedCategory (OXMod.{u, u} X))
     (h : LocallyHasFiniteTorDimension X E) :
     LocallyHasFiniteTorDimension (X.restrict U.isOpenEmbedding)
-      ((derivedRestrictModules X U).obj E) := by
+      ((AlgebraicGeometry.RingedSpace.derivedRestrictModules X U).obj E) := by
   obtain ⟨I, V, hV, hfin⟩ := h
   refine ⟨I, fun i => (Opens.map (Opens.inclusion' U)).obj (V i), ?_, fun i => ?_⟩
   · refine le_antisymm le_top fun y _ => ?_
@@ -204,17 +204,17 @@ theorem locallyHasFiniteTorDimension_derivedRestrictModules
     exact Opens.mem_iSup.mpr ⟨i, hi⟩
   · have hle : U.isOpenEmbedding.functor.obj ((Opens.map (Opens.inclusion' U)).obj (V i)) ≤
         V i := leOfHom (U.isOpenEmbedding.isOpenMap.adjunction.counit.app (V i))
-    refine hasFiniteTorDimension_derivedRestrictModules_nested X U _ E ?_
-    refine (hasFiniteTorDimension_canonicalCertificate_iff
+    refine AlgebraicGeometry.RingedSpace.hasFiniteTorDimension_derivedRestrictModules_nested X U _ E ?_
+    refine (AlgebraicGeometry.RingedSpace.hasFiniteTorDimension_canonicalCertificate_iff
       (X.restrict (U.isOpenEmbedding.functor.obj
         ((TopologicalSpace.Opens.map (TopologicalSpace.Opens.inclusion' U)).obj
           (V i))).isOpenEmbedding)
-      ((derivedRestrictModules X (U.isOpenEmbedding.functor.obj
+      ((AlgebraicGeometry.RingedSpace.derivedRestrictModules X (U.isOpenEmbedding.functor.obj
         ((TopologicalSpace.Opens.map (TopologicalSpace.Opens.inclusion' U)).obj
           (V i)))).obj E)).mp ?_
-    exact finiteTorDimensionRestricts_canonicalFamily X hle E
-      ((hasFiniteTorDimension_canonicalCertificate_iff (X.restrict (V i).isOpenEmbedding)
-        ((derivedRestrictModules X (V i)).obj E)).mpr (hfin i))
+    exact AlgebraicGeometry.RingedSpace.finiteTorDimensionRestricts_canonicalFamily X hle E
+      ((AlgebraicGeometry.RingedSpace.hasFiniteTorDimension_canonicalCertificate_iff (X.restrict (V i).isOpenEmbedding)
+        ((AlgebraicGeometry.RingedSpace.derivedRestrictModules X (V i)).obj E)).mpr (hfin i))
 
 end Stacks.Cohomology.TorAmplitude
 
@@ -225,7 +225,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 open Stacks.Cohomology.TorAmplitude
-open AlgebraicGeometry.AffineRelativeTorAmplitude
+open _root_.Stacks.AlgebraicGeometry.AffineRelativeTorAmplitude
   (locallyHasFiniteTorDimension_iff_hasFiniteTorDimension)
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
@@ -263,38 +263,38 @@ Tor dimension over f^{-1}O_S then its restriction to every affine open U of X ha
 dimension over f^{-1}O_S, for the derived tensor product of Stacks 06YU. The whole three-way \
 equivalence, at the source's module-side conditions, is \
 AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_tfae"]
-theorem chartHasFiniteTorDimension_of_locallyHasFiniteTorDimension
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.chartHasFiniteTorDimension_of_locallyHasFiniteTorDimension
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (h : RingedSpace.LocallyHasFiniteTorDimension
-      (RingedSpace.inverseImage S.toRingedSpace f.base)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace f.base))
-      ((derivedScalarRestriction f).obj E))
+    (h : Stacks.AlgebraicGeometry.RingedSpace.LocallyHasFiniteTorDimension
+      (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base))
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).obj E))
     (U : TopologicalSpace.Opens
-      (RingedSpace.inverseImage S.toRingedSpace f.base).carrier)
+      (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base).carrier)
     (hU : IsAffineOpen (X := X) U) :
-    ChartHasFiniteTorDimension f
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace f.base)) E U := by
+    Stacks.AlgebraicGeometry.Scheme.Hom.ChartHasFiniteTorDimension f
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)) E U := by
   have hcpt : CompactSpace
-      ((RingedSpace.inverseImage S.toRingedSpace f.base).restrict
+      ((Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base).restrict
         U.isOpenEmbedding).carrier :=
     isCompact_iff_compactSpace.mp hU.isCompact
   have hres : LocallyHasFiniteTorDimension
-      ((RingedSpace.inverseImage S.toRingedSpace f.base).restrict U.isOpenEmbedding)
-      ((RingedSpace.derivedRestrictModules
-        (RingedSpace.inverseImage S.toRingedSpace f.base) U).obj
-          ((derivedScalarRestriction f).obj E)) :=
+      ((Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base).restrict U.isOpenEmbedding)
+      ((Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base) U).obj
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).obj E)) :=
     locallyHasFiniteTorDimension_derivedRestrictModules
-      (RingedSpace.inverseImage S.toRingedSpace f.base) U _
-      ((RingedSpace.locallyHasFiniteTorDimension_canonicalCertificate_iff
-        (RingedSpace.inverseImage S.toRingedSpace f.base)
-        ((derivedScalarRestriction f).obj E)).mp h)
-  exact (RingedSpace.hasFiniteTorDimension_canonicalCertificate_iff
-    ((RingedSpace.inverseImage S.toRingedSpace f.base).restrict U.isOpenEmbedding)
-    ((RingedSpace.derivedRestrictModules
-      (RingedSpace.inverseImage S.toRingedSpace f.base) U).obj
-        ((derivedScalarRestriction f).obj E))).mpr
+      (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base) U _
+      ((Stacks.AlgebraicGeometry.RingedSpace.locallyHasFiniteTorDimension_canonicalCertificate_iff
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).obj E)).mp h)
+  exact (Stacks.AlgebraicGeometry.RingedSpace.hasFiniteTorDimension_canonicalCertificate_iff
+    ((Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base).restrict U.isOpenEmbedding)
+    ((Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules
+      (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base) U).obj
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).obj E))).mpr
     ((locallyHasFiniteTorDimension_iff_hasFiniteTorDimension _).mp hres)
 
 end AlgebraicGeometry.Scheme.Hom

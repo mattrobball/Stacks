@@ -115,6 +115,7 @@ support in the first of those two modules.
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -122,13 +123,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- The ideal of regular functions on an étale chart `U` of `X` which annihilate every section
@@ -257,8 +259,8 @@ module there has its restriction to a smaller affine chart annihilating the sect
 sections over the smaller chart are spanned by the restrictions of the sections over the larger
 one, by Descent, Proposition 03DX(2). -/
 private theorem smul_chartRestrict_eq_zero_of_isAffine (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) {U V : SmallEtale B S hS X.obj}
-    (hU : IsAffine (chartScheme U)) (hV : IsAffine (chartScheme V)) (g : V ⟶ U)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) {U V : SmallEtale B S hS X.obj}
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (g : V ⟶ U)
     (a : chartRing B S hS X.obj X.property U) (ha : ∀ y : F.val.obj (op U), a • y = 0)
     (t : F.val.obj (op V)) :
     chartRestrict (hF := X.property) g a • t = 0 := by
@@ -282,8 +284,8 @@ module there lies in the annihilator ideal.**  Every chart over the affine chart
 affine charts, where the previous statement applies, and a section of `F` vanishing on a
 covering vanishes. -/
 theorem mem_annihilatorIdealAt_of_isAffine (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine (chartScheme U)) (a : chartRing B S hS X.obj X.property U)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (U : SmallEtale B S hS X.obj)
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (a : chartRing B S hS X.obj X.property U)
     (ha : ∀ y : F.val.obj (op U), a • y = 0) :
     a ∈ annihilatorIdealAt B S hS X F (op U) := by
   have hcd : (AffineEtale.inclusion B S hS X.obj).IsCoverDense
@@ -314,8 +316,8 @@ theorem mem_annihilatorIdealAt_of_isAffine (F : Modules.{u, u} B S hS X.obj X.pr
 /-- **On an affine étale chart the annihilator ideal of a quasi-coherent module is the
 annihilator of its module of sections.** -/
 theorem chartIdeal_annihilatorIdealSheaf_eq_annihilator (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine (chartScheme U)) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (U : SmallEtale B S hS X.obj)
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     chartIdeal B S hS X (annihilatorIdealSheaf B S hS X F) U =
       Module.annihilator (chartRing B S hS X.obj X.property U) (F.val.obj (op U)) :=
   le_antisymm
@@ -336,7 +338,7 @@ flat base change for annihilators of finite modules: the restriction map of regu
 between affine charts is flat, the sections over the larger chart form a finite module, and the
 sections over the smaller chart are their base change by Descent, Proposition 03DX(2). -/
 theorem isCartesianOnAffineCharts_annihilatorIdealSheaf (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hft : PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS X.obj X.property).J F.val) :
     IsCartesianOnAffineCharts (annihilatorIdealSheaf B S hS X F).toSheafOfModules := by
   have hcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property F hF
@@ -364,9 +366,9 @@ theorem isCartesianOnAffineCharts_annihilatorIdealSheaf (F : Modules.{u, u} B S 
 This is the converse implication of Descent, Proposition 03DX(2) applied to
 `AlgebraicGeometry.Space.isCartesianOnAffineCharts_annihilatorIdealSheaf`. -/
 theorem isQuasicoherentOnSite_annihilatorIdealSheaf (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hft : PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS X.obj X.property).J F.val) :
-    (annihilatorIdealSheaf B S hS X F).toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (annihilatorIdealSheaf B S hS X F).toSheafOfModules) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_annihilatorIdealSheaf B S hS X F hF hft)
 
@@ -431,7 +433,7 @@ The annihilator ideal sheaf is a quasi-coherent sheaf of ideals, so by the surje
 Stacks 03MB it cuts out a closed subspace, which the previous statement identifies with the
 scheme-theoretic support. -/
 theorem exists_isClosedSubspace_schemeTheoreticSupport (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hft : PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS X.obj X.property).J F.val) :
     ∃ hZ : IsClosedSubspace B S hS (schemeTheoreticSupport B S hS X F),
       definingIdealSheaf B S hS X ⟨schemeTheoreticSupport B S hS X F, hZ⟩ =
@@ -454,9 +456,9 @@ subspace is the direct image along `i` of a quasi-coherent module on it.
 This is the assertion of Stacks 04E5, part (2).  It holds for every closed immersion, by
 `AlgebraicGeometry.Space.isQuasicoherentEssImagePushforward_of_isClosedImmersion`. -/
 def IsQuasicoherentEssImagePushforward {Z : AlgebraicSpaces B S hS} (i : Z ⟶ X) : Prop :=
-  ∀ M : Modules.{u, u} B S hS X.obj X.property, M.IsQuasicoherentOnSite →
+  ∀ M : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite M) →
     AnnihilatedByKerIdeal B S hS i M →
-      ∃ G : Modules.{u, u} B S hS Z.obj Z.property, G.IsQuasicoherentOnSite ∧
+      ∃ G : Modules.{u, u} B S hS Z.obj Z.property, (SheafOfModules.IsQuasicoherentOnSite G) ∧
         Nonempty ((modulePushforward B S hS i).obj G ≅ M)
 
 /-- The inverse image of a module along a closed immersion is isomorphic to any module whose direct
@@ -518,13 +520,13 @@ annihilates `F`, and
 into the module. -/
 @[stacks 07U0 "existence of the quasi-coherent module on the scheme-theoretic support"]
 theorem exists_module_on_schemeTheoreticSupport (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hft : PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS X.obj X.property).J F.val) :
     ∃ (hZ : IsClosedSubspace B S hS (schemeTheoreticSupport B S hS X F))
       (G : Modules.{u, u} B S hS
         (closedSubspaceToSpace B S hS X ⟨schemeTheoreticSupport B S hS X F, hZ⟩).obj
         (closedSubspaceToSpace B S hS X ⟨schemeTheoreticSupport B S hS X F, hZ⟩).property),
-      G.IsQuasicoherentOnSite ∧ Nonempty ((modulePushforward B S hS
+      (SheafOfModules.IsQuasicoherentOnSite G) ∧ Nonempty ((modulePushforward B S hS
         (closedSubspaceInclusion B S hS X
           ⟨schemeTheoreticSupport B S hS X F, hZ⟩)).obj G ≅ F) := by
   obtain ⟨hZ, hid⟩ := exists_isClosedSubspace_schemeTheoreticSupport B S hS X F hF hft
@@ -600,3 +602,4 @@ theorem isFiniteTypeOnSite_module_on_closedSubspace (F : Modules.{u, u} B S hS X
 end AlgebraicGeometry.Space
 
 end
+end Stacks

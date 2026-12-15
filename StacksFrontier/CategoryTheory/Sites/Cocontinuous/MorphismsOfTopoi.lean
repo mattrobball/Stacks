@@ -33,7 +33,9 @@ public import Mathlib.Topology.Sheaves.Init
 public import StacksFrontier.CategoryTheory.Sites.Continuous
 import StacksCore.Tactic.EgaSgaAttribute
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 section
 
@@ -110,7 +112,7 @@ cocontinuous, continuous and fully faithful.
 
 @[expose] public section
 
-open CategoryTheory in
+open CategoryTheory _root_.CategoryTheory in
 /-- **Stacks 00XU**, the clause that `f^{-1}` is fully faithful. Let `(C, J)` and `(D, K)` be sites
 and let `u : C ⥤ D` be cocontinuous, continuous and fully faithful, and suppose that the inverse
 image `g^{-1}` of the associated morphism of topoi `g : Sh(C) → Sh(D)` admits a left adjoint `g_!`.
@@ -121,9 +123,9 @@ When `u` also satisfies the hypotheses of Stacks 00X6, so that it defines a morp
 @[sga "4 III 2.6" "u ff ⇒ u_! ff",
   sga "4 I 5.14" "special case"]
 public theorem full_and_faithful_sheafPullback
-    {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (u : C ⥤ D)
-    (A : Type w) [Category.{w'} A]
-    (J : GrothendieckTopology C) (K : GrothendieckTopology D)
+    {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] (u : C ⥤ D)
+    (A : Type w) [CategoryTheory.Category.{w'} A]
+    (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D)
     [u.IsCocontinuous J K] [u.IsContinuous J K] [u.Full] [u.Faithful]
     [∀ F : Cᵒᵖ ⥤ A, u.op.HasPointwiseRightKanExtension F]
     [(u.sheafPushforwardContinuous A J K).IsRightAdjoint] :
@@ -136,3 +138,4 @@ end
 end
 
 end CategoryTheory.Functor
+end Stacks

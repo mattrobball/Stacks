@@ -30,13 +30,15 @@ is étale locally on the base a scheme (Stacks 0E6F).
 * [Stacks Project, Tag 0E6F](https://stacks.math.columbia.edu/tag/0E6F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -46,8 +48,8 @@ attribute [local instance] Space.pointTopology
 `f : Y ⟶ Spec K` of finite presentation and a cartesian square along `Spec K' ⟶ Spec K`, the
 base change `g` is bijective on global functions exactly when `f` is. -/
 theorem bijective_appTop_iff_of_isPullback_field {K K' : Type u} [Field K] [Field K']
-    {Y Y' : Scheme.{u}} (f : Y ⟶ Spec (.of K)) [IsProper f] (hf : FinitePresentation f)
-    (p : Spec (.of K') ⟶ Spec (.of K)) (q : Y' ⟶ Y) (g : Y' ⟶ Spec (.of K'))
+    {Y Y' : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper f] (hf : FinitePresentation f)
+    (p : AlgebraicGeometry.Spec (.of K') ⟶ AlgebraicGeometry.Spec (.of K)) (q : Y' ⟶ Y) (g : Y' ⟶ AlgebraicGeometry.Spec (.of K'))
     (hsq : IsPullback q g f p) :
     Function.Bijective g.appTop ↔ Function.Bijective f.appTop := by
   rw [bijective_appTop_iff_derivedFiberBetti_zero_eq_one f hf K' p q g hsq
@@ -58,7 +60,7 @@ theorem bijective_appTop_iff_of_isPullback_field {K K' : Type u} [Field K] [Fiel
 
 /-! ### Global functions of represented algebraic spaces -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullback of global regular functions is bijective along `e.hom ≫ π` exactly when it is along
 `π`, for an isomorphism `e` of algebraic spaces. -/
@@ -88,7 +90,7 @@ theorem bijective_globalFunctionsMap_fiberProduct_iff_of_presentation (X : Curve
       Function.Bijective ((BigFppfOver.toScheme B integerBase hZ).map v).appTop := by
   rw [← Space.bijective_globalFunctionsMap_schemeSpaceMap_iff]
   rw [yonedaEquiv_symm_value P] at hV
-  let e₀ : yoneda.obj V ≅ pullback X.toBase.hom (schemeSpaceMap P.value).hom := hV.isoPullback
+  let e₀ : yoneda.obj V ≅ Limits.pullback X.toBase.hom (schemeSpaceMap P.value).hom := hV.isoPullback
   let e : schemeSpace V ≅
       AlgebraicSpaces.fiberProduct B integerBase hZ X.toBase (schemeSpaceMap P.value) :=
     ObjectProperty.isoMk _ e₀
@@ -249,10 +251,10 @@ over `u` has `K = H⁰` exactly when the zeroth derived-fibre Betti number of `R
 one. -/
 private theorem bijective_appTop_iff_derivedFiberBetti_eq_one_of_isPullback
     (u : (BigFppfOver.toScheme B integerBase hZ).obj U) {K : Type u} [Field K]
-    {P₀ : Spec (.of K) ⟶ (BigFppfOver.toScheme B integerBase hZ).obj U} {Y : Scheme.{u}}
-    {r₀ : Y ⟶ (BigFppfOver.toScheme B integerBase hZ).obj Z} {g : Y ⟶ Spec (.of K)}
+    {P₀ : AlgebraicGeometry.Spec (.of K) ⟶ (BigFppfOver.toScheme B integerBase hZ).obj U} {Y : AlgebraicGeometry.Scheme.{u}}
+    {r₀ : Y ⟶ (BigFppfOver.toScheme B integerBase hZ).obj Z} {g : Y ⟶ AlgebraicGeometry.Spec (.of K)}
     (hsq : IsPullback r₀ g ((BigFppfOver.toScheme B integerBase hZ).map q) P₀)
-    (pt : Spec (.of K)) (hpt : P₀.base pt = u) :
+    (pt : AlgebraicGeometry.Spec (.of K)) (hpt : P₀.base pt = u) :
     haveI := CurveFamily.isProper_toScheme_map_of_isPullback_schemeSpaceMap X sq
     haveI := CurveFamily.flat_toScheme_map_of_isPullback X sq
     Function.Bijective g.appTop ↔
@@ -302,7 +304,7 @@ theorem mem_globalFunctionsFieldLocus_curveFamilyOfIsPullback_iff_bijective
   exact (bijective_appTop_iff_derivedFiberBetti_eq_one_of_isPullback X sq u
     (isPullback_fiberι_fiberToSpecResidueField ((BigFppfOver.toScheme B integerBase hZ).map q) u)
     (IsLocalRing.closedPoint (((BigFppfOver.toScheme B integerBase hZ).obj U).residueField u))
-    (Scheme.fromSpecResidueField_apply _ _)).symm
+    (AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _)).symm
 
 /-- **The locus is open over a scheme chart.** Over a chart on which the family is a morphism of
 schemes `q : Z ⟶ U`, the locus of the base change is the set where the zeroth derived-fibre Betti
@@ -332,7 +334,7 @@ theorem isOpen_globalFunctionsFieldLocus (h0E6F : HasEtaleLocalSchemeCharts B hZ
   rw [isOpen_iff_forall_mem_open]
   intro s hs
   obtain ⟨U, Z, φ, q, p, hφ, ⟨u, hu⟩, sq⟩ := h0E6F X s
-  have : Etale (T.map φ) := hφ
+  have : AlgebraicGeometry.Etale (T.map φ) := hφ
   have hpre : globalFunctionsFieldLocus (curveFamilyOfIsPullback X φ p (schemeSpaceMap q) sq) =
       T.map φ ⁻¹' globalFunctionsFieldLocus X :=
     globalFunctionsFieldLocus_eq_preimage (curveFamilyOfIsPullbackHom X φ p (schemeSpaceMap q) sq)
@@ -360,3 +362,4 @@ theorem isOpenCurvesLocus_hasBijectiveGlobalFunctionsOnFieldFibres_of
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

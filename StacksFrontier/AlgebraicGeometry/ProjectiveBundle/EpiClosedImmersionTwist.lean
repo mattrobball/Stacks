@@ -120,10 +120,10 @@ theorem symGradedMapOfEpi_chart (x' : X) :
       ∀ x : Γ(F, U),
         φ (DirectSum.of ((schemeSheafGradedAlgebra F
               (isQuasicoherentPieces_of_isQuasicoherent F)).sectionPieces U) 1
-            ((Scheme.Modules.symmetricAlgebraGen X F).val.app (op U) x)) =
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X F).val.app (op U) x)) =
           DirectSum.of ((schemeSheafGradedAlgebra F'
               (isQuasicoherentPieces_of_isQuasicoherent F')).sectionPieces U') 1
-            ((Scheme.Modules.symmetricAlgebraGen X F').val.app (op U')
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X F').val.app (op U')
               (F'.val.map (homOfLE hUU').op
                 (((Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X)).homEquiv F F'
                   ((Scheme.Modules.pullbackId X).hom.app F ≫ u)).val.app (op U) x))) := by
@@ -142,7 +142,7 @@ theorem symGradedMapOfEpi_chart (x' : X) :
       (isQuasicoherentPieces_of_isQuasicoherent F') U x).trans ?_
     refine congrArg (fun z => DirectSum.of
       ((schemeSheafGradedAlgebra F' (isQuasicoherentPieces_of_isQuasicoherent F')).sectionPieces
-        U) 1 ((Scheme.Modules.symmetricAlgebraGen X F').val.app (op U) z)) ?_
+        U) 1 ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X F').val.app (op U) z)) ?_
     refine Eq.trans ?_ (congrArg (F'.val.map (homOfLE (le_rfl : U ≤ (𝟙 X) ⁻¹ᵁ U)).op)
       (Stacks.Chow.GenuineChern.homEquiv_pullbackId_comp_apply u U x)).symm
     change _ = F'.presheaf.map (𝟙 (op U)) _

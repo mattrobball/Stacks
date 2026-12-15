@@ -29,17 +29,19 @@ function `r`, on underlying sheaves of sets.
 * [Stacks Project, Tag 04CN](https://stacks.math.columbia.edu/tag/04CN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y U : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
   (hZ : IsFirstOrderThickening B S hS X Z.val)
   (ρ : U ≅ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) (h : X ⟶ Y)
@@ -97,7 +99,7 @@ theorem restrictedFirstOrderExtension_incl_modulePullbackGlobalSection
       SheafOfModules.unit (structureRingSheaf B S hS X)}
     (hs : s ≫ (definingIdealSheaf B S hS X Z).ι = r)
     (V : (SmallEtale B S hS U.obj)ᵒᵖ)
-    (p : (sectionsFunctor _ V).obj (⊤_ Sheaf (SmallEtale.topology B S hS U.obj) (Type u))) :
+    (p : (CategoryTheory.Sheaf.sectionsFunctor _ V).obj (⊤_ Sheaf (SmallEtale.topology B S hS U.obj) (Type u))) :
     (restrictedFirstOrderExtension B S hS Z hZ ρ h).incl
         ((modulePullbackGlobalSection B S hS ρ.hom
             (modulePullbackGlobalSection B S hS (subspaceInclusion B S hS X Z) s :
@@ -105,15 +107,15 @@ theorem restrictedFirstOrderExtension_incl_modulePullbackGlobalSection
           ((modulePullbackIsoEtaleRestrictionModule B S hS ρ.hom
             (isEtale_hom_of_iso B S hS _)).app (conormalModule B S hS X Z)).hom).val.app V
           (1 : (structureRingSheaf B S hS U).obj.obj V)) =
-      (sectionsFunctor _ V).map
-        ((smallEtaleSetRestriction B S hS ρ.hom (isEtale_hom_of_iso B S hS _)).globalSectionMap
-          ((thickeningToposHom B S hS Z).inverseImage.globalSectionMap
-            (ringOneHom (structureRingSheaf B S hS X) ≫
-              (moduleSheafFunctor (structureRingSheaf B S hS X)).map r))) p := by
+      (CategoryTheory.Sheaf.sectionsFunctor _ V).map
+        ((CategoryTheory.Functor.globalSectionMap (smallEtaleSetRestriction B S hS ρ.hom (isEtale_hom_of_iso B S hS _))
+          ((CategoryTheory.Functor.globalSectionMap (thickeningToposHom B S hS Z).inverseImage
+            (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS X) ≫
+              (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map r))))) p := by
   refine Eq.trans ?_ (sectionsFunctor_map_globalSectionMap_smallEtaleSetRestriction B S hS
-    ρ.hom (isEtale_hom_of_iso B S hS _) ((thickeningToposHom B S hS Z).inverseImage.globalSectionMap
-      (ringOneHom (structureRingSheaf B S hS X) ≫
-        (moduleSheafFunctor (structureRingSheaf B S hS X)).map r)) V p).symm
+    ρ.hom (isEtale_hom_of_iso B S hS _) ((CategoryTheory.Functor.globalSectionMap (thickeningToposHom B S hS Z).inverseImage
+      (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS X) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map r))) V p).symm
   refine Eq.trans ?_
     (Deformation.AlgebraExtension.incl_eq_of_ringOneHom_comp_map_comp_inclSheafSets_eq
       (firstOrderAlgebraExtension B S hS Z hZ h) _ _
@@ -136,18 +138,18 @@ theorem ringOneHom_comp_map_comp_restrictedFirstOrderExtension_inclSheafSets
     {r : SheafOfModules.unit (structureRingSheaf B S hS X) ⟶
       SheafOfModules.unit (structureRingSheaf B S hS X)}
     (hs : s ≫ (definingIdealSheaf B S hS X Z).ι = r) :
-    ringOneHom (structureRingSheaf B S hS U) ≫
-        (moduleSheafFunctor (structureRingSheaf B S hS U)).map
+    CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS U) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
           (modulePullbackGlobalSection B S hS ρ.hom
             (modulePullbackGlobalSection B S hS (subspaceInclusion B S hS X Z) s :
               SheafOfModules.unit _ ⟶ conormalModule B S hS X Z) ≫
           ((modulePullbackIsoEtaleRestrictionModule B S hS ρ.hom
             (isEtale_hom_of_iso B S hS _)).app (conormalModule B S hS X Z)).hom) ≫
         (restrictedFirstOrderExtension B S hS Z hZ ρ h).inclSheafSets =
-      (smallEtaleSetRestriction B S hS ρ.hom (isEtale_hom_of_iso B S hS _)).globalSectionMap
-        ((thickeningToposHom B S hS Z).inverseImage.globalSectionMap
-          (ringOneHom (structureRingSheaf B S hS X) ≫
-            (moduleSheafFunctor (structureRingSheaf B S hS X)).map r)) :=
+      (CategoryTheory.Functor.globalSectionMap (smallEtaleSetRestriction B S hS ρ.hom (isEtale_hom_of_iso B S hS _))
+        ((CategoryTheory.Functor.globalSectionMap (thickeningToposHom B S hS Z).inverseImage
+          (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS X) ≫
+            (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map r)))) :=
   Deformation.AlgebraExtension.ringOneHom_comp_map_comp_inclSheafSets_eq_of_forall
     (restrictedFirstOrderExtension B S hS Z hZ ρ h) _ _
     (restrictedFirstOrderExtension_incl_modulePullbackGlobalSection B S hS Z hZ ρ h s hs)
@@ -161,18 +163,18 @@ theorem ringOneHom_comp_map_comp_castBase_restrictedFirstOrderExtension_inclShea
     {r : SheafOfModules.unit (structureRingSheaf B S hS X) ⟶
       SheafOfModules.unit (structureRingSheaf B S hS X)}
     (hs : s ≫ (definingIdealSheaf B S hS X Z).ι = r) :
-    ringOneHom (structureRingSheaf B S hS U) ≫
-        (moduleSheafFunctor (structureRingSheaf B S hS U)).map
+    CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS U) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
           (modulePullbackGlobalSection B S hS ρ.hom
             (modulePullbackGlobalSection B S hS (subspaceInclusion B S hS X Z) s :
               SheafOfModules.unit _ ⟶ conormalModule B S hS X Z) ≫
           ((modulePullbackIsoEtaleRestrictionModule B S hS ρ.hom
             (isEtale_hom_of_iso B S hS _)).app (conormalModule B S hS X Z)).hom) ≫
         (castBase B S hS hf (restrictedFirstOrderExtension B S hS Z hZ ρ h)).inclSheafSets =
-      (smallEtaleSetRestriction B S hS ρ.hom (isEtale_hom_of_iso B S hS _)).globalSectionMap
-        ((thickeningToposHom B S hS Z).inverseImage.globalSectionMap
-          (ringOneHom (structureRingSheaf B S hS X) ≫
-            (moduleSheafFunctor (structureRingSheaf B S hS X)).map r)) := by
+      (CategoryTheory.Functor.globalSectionMap (smallEtaleSetRestriction B S hS ρ.hom (isEtale_hom_of_iso B S hS _))
+        ((CategoryTheory.Functor.globalSectionMap (thickeningToposHom B S hS Z).inverseImage
+          (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS X) ≫
+            (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map r)))) := by
   subst hf
   exact ringOneHom_comp_map_comp_restrictedFirstOrderExtension_inclSheafSets B S hS Z hZ ρ h s hs
 
@@ -233,22 +235,22 @@ to `U` and the inclusion of the ideal into the middle term `(ι⁻¹𝒪_{T'})|_
 along `ρ` of the inverse image of the global function `c`. -/
 theorem ringOneHom_comp_map_rangeConormalSection_comp_restrictedFirstOrderExtension_inclSheafSets
     (c : closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj)) :
-    ringOneHom (structureRingSheaf B S hS U) ≫
-        (moduleSheafFunctor (structureRingSheaf B S hS U)).map
+    CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS U) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
           (modulePullbackGlobalSection B S hS ρr.hom (rangeConormalSection B S hS j hj c) ≫
             ((modulePullbackIsoEtaleRestrictionModule B S hS ρr.hom
               (isEtale_hom_of_iso B S hS _)).app (rangeConormalModule B S hS j hj)).hom) ≫
         (restrictedFirstOrderExtension B S hS (rangeSubspace B S hS j hj) hZr ρr hr).inclSheafSets =
-      (smallEtaleSetRestriction B S hS ρr.hom (isEtale_hom_of_iso B S hS _)).globalSectionMap
-        ((thickeningToposHom B S hS (rangeSubspace B S hS j hj)).inverseImage.globalSectionMap
-          (ringOneHom (structureRingSheaf B S hS (schemeSpace T')) ≫
-            (moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace T'))).map
+      (CategoryTheory.Functor.globalSectionMap (smallEtaleSetRestriction B S hS ρr.hom (isEtale_hom_of_iso B S hS _))
+        ((CategoryTheory.Functor.globalSectionMap (thickeningToposHom B S hS (rangeSubspace B S hS j hj)).inverseImage
+          (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS (schemeSpace T')) ≫
+            (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace T'))).map
               (unitModuleMul B S hS (schemeSpace T')
-                (globalFunctionsOfMap (𝟙 (schemeSpace T')) c.val)))) :=
+                (globalFunctionsOfMap (𝟙 (schemeSpace T')) c.val)))))) :=
   (congrArg (fun σ : SheafOfModules.unit (structureRingSheaf B S hS U) ⟶
       restrictedConormalModule B S hS (rangeSubspace B S hS j hj) ρr =>
-    ringOneHom (structureRingSheaf B S hS U) ≫
-      (moduleSheafFunctor (structureRingSheaf B S hS U)).map σ ≫
+    CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS U) ≫
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map σ ≫
         (restrictedFirstOrderExtension B S hS (rangeSubspace B S hS j hj) hZr ρr hr).inclSheafSets)
   (modulePullbackGlobalSection_rangeConormalSection_comp_modulePullbackIsoEtaleRestrictionModule_hom
       B S hS j hj ρr c)).trans
@@ -261,3 +263,4 @@ end Range
 end AlgebraicGeometry.Space
 
 end
+end Stacks

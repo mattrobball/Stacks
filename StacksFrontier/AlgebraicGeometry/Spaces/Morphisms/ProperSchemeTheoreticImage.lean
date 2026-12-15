@@ -81,15 +81,17 @@ for the finite-type conjunct of properness.
 * [Stacks Project, Tag 0AGD](https://stacks.math.columbia.edu/tag/0AGD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -173,3 +175,4 @@ theorem isProper_schemeTheoreticImageSubfunctor_inclusion_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

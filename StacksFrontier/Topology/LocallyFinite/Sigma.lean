@@ -31,6 +31,7 @@ A locally finite collection of subsets of a topological space, Stacks 0BDS, is M
 * [Stacks Project, Tag 0BDS](https://stacks.math.columbia.edu/tag/0BDS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -54,3 +55,4 @@ theorem locallyFinite_sigma_of_subset {Y : Type u} [TopologicalSpace Y] {I : Typ
   exact Set.mem_biUnion hi ⟨j, ⟨y, hyW, Set.mem_iInter₂.1 hyV i hi⟩, rfl⟩
 
 end
+end Stacks

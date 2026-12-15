@@ -31,11 +31,13 @@ directly at the concrete pseudofunctor unfolds its fibres, which are categories 
 modules, and times out.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace CategoryTheory.Pseudofunctor.DescentData
+open scoped _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.DescentData
 
 universe t v' u' v u₀
 
@@ -55,7 +57,7 @@ def isoMkOfChosenPullback {D₁ D₂ : F.DescentData f} (sq : ∀ i₁ i₂, Cho
         D₁.hom (sq i₁ i₂).p (sq i₁ i₂).p₁ (sq i₁ i₂).p₂ ≫
           (F.map (sq i₁ i₂).p₂.op.toLoc).toFunctor.map (e i₂).hom) :
     D₁ ≅ D₂ :=
-  isoMk e (fun _ q _ _ a₁ a₂ ha₁ ha₂ =>
+  Pseudofunctor.DescentData.isoMk e (fun _ q _ _ a₁ a₂ ha₁ ha₂ =>
     comm_of_chosenPullback sq (fun i => (e i).hom) comm q a₁ a₂ ha₁ ha₂)
 
 /-- **An isomorphism from the canonical descent datum of an object**, from isomorphisms between
@@ -77,10 +79,11 @@ def toDescentDataIsoOfChosenPullback (D : F.DescentData f)
 end CategoryTheory.Pseudofunctor.DescentData
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The intersection of two opens of an object of `(Sch/S)_h` is their fibre product**, as a
 chosen pullback of the two inclusions in the site. -/
@@ -94,17 +97,18 @@ def opensChosenPullback {X : BigHOver B S hS} (V W : ((toScheme B S hS).obj X).O
     (f := opensHom B S hS (inf_le_left : V ⊓ W ≤ V))
     (g := opensHom B S hS (inf_le_right : V ⊓ W ≤ W))
     (h := opensι B S hS V) (i := opensι B S hS W)
-    (by rw [opensHom_opensι, opensHom_opensι]) (isPullback_opens_inf V W)).isLimit
+    (by rw [opensHom_opensι, opensHom_opensι]) (AlgebraicGeometry.isPullback_opens_inf V W)).isLimit
   p := opensι B S hS (V ⊓ W)
   hp₁ := opensHom_opensι B S hS inf_le_left
 
 end AlgebraicGeometry.BigHOver
 
 namespace AlgebraicGeometry.BigHOver.RingSheafSystem
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (𝓡 : RingSheafSystem B S hS)
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (𝓡 : RingSheafSystem B S hS)
 
 /-- **Recognising the canonical descent datum of a module.** Isomorphisms `e i` between the
 restrictions of a module `G` and the components of a descent datum `D` assemble into an
@@ -121,7 +125,7 @@ def toDescentDataIsoOfHomEquiv {ι' : Type u} {U : BigHOver B S hS} {X : ι' →
       (𝓡.adj (f j)).homEquiv G (D.obj j) (e j).hom ≫
         𝓡.etaG (sq i j).p₂ (f j) (sq i j).p (sq i j).hp₂ (D.obj j)) :
     (𝓡.modulePseudofunctor.toDescentData f).obj G ≅ D :=
-  Pseudofunctor.DescentData.toDescentDataIsoOfChosenPullback D sq G e (fun i j =>
+  CategoryTheory.Pseudofunctor.DescentData.toDescentDataIsoOfChosenPullback D sq G e (fun i j =>
     𝓡.comm_toDescentData f D G (sq i j).p (sq i j).p₁ (sq i j).p₂ (sq i j).hp₁ (sq i j).hp₂
       (e i).hom (e j).hom (hyp i j))
 
@@ -144,3 +148,4 @@ lemma toDescentDataIsoOfHomEquiv_hom_hom {ι' : Type u} {U : BigHOver B S hS}
 end AlgebraicGeometry.BigHOver.RingSheafSystem
 
 end
+end Stacks

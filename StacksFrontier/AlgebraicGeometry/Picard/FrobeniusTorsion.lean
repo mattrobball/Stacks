@@ -124,118 +124,118 @@ namespace AlgebraicGeometry
 
 /-- The `0`-fold absolute Frobenius is the identity. -/
 @[simp]
-theorem absoluteFrobeniusPow_zero (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
-    (hX : IsInCharacteristic X p) : absoluteFrobeniusPow X p hX 0 = 𝟙 X := by
-  simp only [absoluteFrobeniusPow, pow_zero, End.one_asHom]
+theorem _root_.Stacks.AlgebraicGeometry.absoluteFrobeniusPow_zero (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+    (hX : IsInCharacteristic X p) : Stacks.AlgebraicGeometry.absoluteFrobeniusPow X p hX 0 = 𝟙 X := by
+  simp only [Stacks.AlgebraicGeometry.absoluteFrobeniusPow, pow_zero, End.one_asHom]
 
 /-- The `n + 1`-fold absolute Frobenius is the absolute Frobenius followed by the `n`-fold
 one. -/
-theorem absoluteFrobeniusPow_succ_eq_comp (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+theorem _root_.Stacks.AlgebraicGeometry.absoluteFrobeniusPow_succ_eq_comp (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p) (n : ℕ) :
-    absoluteFrobeniusPow X p hX (n + 1) =
-      absoluteFrobenius X p hX ≫ absoluteFrobeniusPow X p hX n := by
-  simp only [absoluteFrobeniusPow, pow_succ, End.mul_asHom]
+    Stacks.AlgebraicGeometry.absoluteFrobeniusPow X p hX (n + 1) =
+      absoluteFrobenius X p hX ≫ Stacks.AlgebraicGeometry.absoluteFrobeniusPow X p hX n := by
+  simp only [Stacks.AlgebraicGeometry.absoluteFrobeniusPow, pow_succ, End.mul_asHom]
 
 /-- The `n`-fold absolute Frobenius is natural with respect to morphisms of schemes in
 characteristic `p`: the iterate of Stacks Tag 0CC7. -/
 @[ega "0 21.2.6" "more general",
   sga "3 VIIA 4.1" "more general",
   sga "4½ Rapport 1.3" "more general"]
-theorem absoluteFrobeniusPow_naturality {X Y : Scheme.{u}} (f : X ⟶ Y) (p : ℕ) [Fact p.Prime]
+theorem _root_.Stacks.AlgebraicGeometry.absoluteFrobeniusPow_naturality {X Y : Scheme.{u}} (f : X ⟶ Y) (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (n : ℕ) :
-    absoluteFrobeniusPow X p hX n ≫ f = f ≫ absoluteFrobeniusPow Y p hY n := by
+    Stacks.AlgebraicGeometry.absoluteFrobeniusPow X p hX n ≫ f = f ≫ Stacks.AlgebraicGeometry.absoluteFrobeniusPow Y p hY n := by
   induction n with
-  | zero => rw [absoluteFrobeniusPow_zero, absoluteFrobeniusPow_zero, Category.id_comp,
+  | zero => rw [Stacks.AlgebraicGeometry.absoluteFrobeniusPow_zero, Stacks.AlgebraicGeometry.absoluteFrobeniusPow_zero, Category.id_comp,
       Category.comp_id]
   | succ m ih =>
-      rw [absoluteFrobeniusPow_succ_eq_comp, absoluteFrobeniusPow_succ_eq_comp, Category.assoc,
+      rw [Stacks.AlgebraicGeometry.absoluteFrobeniusPow_succ_eq_comp, Stacks.AlgebraicGeometry.absoluteFrobeniusPow_succ_eq_comp, Category.assoc,
         ih, ← Category.assoc, absoluteFrobenius_naturality f p hX hY, Category.assoc]
 
 /-- On global sections the `n`-fold absolute Frobenius raises a section to its `p ^ n`-th
 power. -/
 @[simp]
-theorem absoluteFrobeniusPow_appTop_apply (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+theorem _root_.Stacks.AlgebraicGeometry.absoluteFrobeniusPow_appTop_apply (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p) (n : ℕ) (g : Γ(X, ⊤)) :
-    (absoluteFrobeniusPow X p hX n).appTop g = g ^ p ^ n := by
+    (Stacks.AlgebraicGeometry.absoluteFrobeniusPow X p hX n).appTop g = g ^ p ^ n := by
   induction n with
-  | zero => rw [absoluteFrobeniusPow_zero, pow_zero, pow_one, Scheme.Hom.id_appTop]; rfl
+  | zero => rw [Stacks.AlgebraicGeometry.absoluteFrobeniusPow_zero, pow_zero, pow_one, Scheme.Hom.id_appTop]; rfl
   | succ n ih =>
-      rw [absoluteFrobeniusPow_succ_eq_comp, Scheme.Hom.comp_appTop,
+      rw [Stacks.AlgebraicGeometry.absoluteFrobeniusPow_succ_eq_comp, Scheme.Hom.comp_appTop,
         CommRingCat.comp_apply, ih,
         show (absoluteFrobenius X p hX).appTop (g ^ p ^ n) = (g ^ p ^ n) ^ p from
           absoluteFrobenius_app_apply X p hX ⊤ _, ← pow_mul, ← pow_succ]
 
 /-- The spectrum of a ring in which `p` vanishes is a scheme in characteristic `p`. -/
-theorem isInCharacteristic_spec (R : Type u) [CommRing R] (p : ℕ) (hp : (p : R) = 0) :
+theorem _root_.Stacks.AlgebraicGeometry.isInCharacteristic_spec (R : Type u) [CommRing R] (p : ℕ) (hp : (p : R) = 0) :
     IsInCharacteristic (Spec (.of R)) p := by
   change (p : Γ(Spec (.of R), ⊤)) = 0
   rw [← map_natCast (Scheme.ΓSpecIso (.of R)).inv.hom p, hp, map_zero]
 
 /-- A ring endomorphism that raises every element to its `p ^ m`-th power induces the `m`-fold
 absolute Frobenius on the spectrum. -/
-theorem specMap_eq_absoluteFrobeniusPow {R : Type u} [CommRing R] (w : R →+* R)
+theorem _root_.Stacks.AlgebraicGeometry.specMap_eq_absoluteFrobeniusPow {R : Type u} [CommRing R] (w : R →+* R)
     (p m : ℕ) [Fact p.Prime] (hR : IsInCharacteristic (Spec (.of R)) p)
     (hw : ∀ a : R, w a = a ^ p ^ m) :
-    Spec.map (CommRingCat.ofHom w) = absoluteFrobeniusPow (Spec (.of R)) p hR m := by
+    Spec.map (CommRingCat.ofHom w) = Stacks.AlgebraicGeometry.absoluteFrobeniusPow (Spec (.of R)) p hR m := by
   have key : (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
       (Spec.map (CommRingCat.ofHom w)).appTop =
         (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
-          (absoluteFrobeniusPow (Spec (CommRingCat.of R)) p hR m).appTop := by
+          (Stacks.AlgebraicGeometry.absoluteFrobeniusPow (Spec (CommRingCat.of R)) p hR m).appTop := by
     rw [← Scheme.ΓSpecIso_inv_naturality]
     ext a
-    rw [CommRingCat.comp_apply, CommRingCat.comp_apply, absoluteFrobeniusPow_appTop_apply]
+    rw [CommRingCat.comp_apply, CommRingCat.comp_apply, Stacks.AlgebraicGeometry.absoluteFrobeniusPow_appTop_apply]
     change (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom (w a) = _
     rw [hw, map_pow]
   exact ext_to_Spec key
 
 /-- If `b ∘ a` raises every element of `R` to its `p ^ m`-th power, then `Spec b` followed by
 `Spec a` is the `m`-fold absolute Frobenius of `Spec R`. -/
-private theorem specMap_comp_eq_absoluteFrobeniusPow {R S : Type u} [CommRing R] [CommRing S]
+private theorem _root_.Stacks.AlgebraicGeometry.specMap_comp_eq_absoluteFrobeniusPow {R S : Type u} [CommRing R] [CommRing S]
     (a : R →+* S) (b : S →+* R) (p m : ℕ) [Fact p.Prime]
     (hR : IsInCharacteristic (Spec (.of R)) p) (h : ∀ x : R, b (a x) = x ^ p ^ m) :
     Spec.map (CommRingCat.ofHom b) ≫ Spec.map (CommRingCat.ofHom a) =
-      absoluteFrobeniusPow (Spec (.of R)) p hR m := by
+      Stacks.AlgebraicGeometry.absoluteFrobeniusPow (Spec (.of R)) p hR m := by
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-  exact specMap_eq_absoluteFrobeniusPow _ p m hR h
+  exact Stacks.AlgebraicGeometry.specMap_eq_absoluteFrobeniusPow _ p m hR h
 
 /-- **A Frobenius factorization of a base change.** Suppose the base morphism `g : T ⟶ S`
 admits `s : S ⟶ T` with the two composites `s ≫ g` and `g ≫ s` equal to the `m`-fold absolute
 Frobenius. Then every `S`-scheme `f : X ⟶ S` receives a morphism to its base change along `g`,
 the lift of the `m`-fold absolute Frobenius of `X` and of `f ≫ s`. -/
-def frobeniusBaseChangeSection {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) (s : S ⟶ T)
+def _root_.Stacks.AlgebraicGeometry.frobeniusBaseChangeSection {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) (s : S ⟶ T)
     (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p) (m : ℕ)
-    (hsg : s ≫ g = absoluteFrobeniusPow S p hS m) :
+    (hsg : s ≫ g = Stacks.AlgebraicGeometry.absoluteFrobeniusPow S p hS m) :
     X ⟶ pullback f g :=
-  pullback.lift (absoluteFrobeniusPow X p (isInCharacteristic_of_hom f p hS) m) (f ≫ s) (by
-    rw [absoluteFrobeniusPow_naturality f p (isInCharacteristic_of_hom f p hS) hS, ← hsg,
+  pullback.lift (Stacks.AlgebraicGeometry.absoluteFrobeniusPow X p (Stacks.AlgebraicGeometry.isInCharacteristic_of_hom f p hS) m) (f ≫ s) (by
+    rw [Stacks.AlgebraicGeometry.absoluteFrobeniusPow_naturality f p (Stacks.AlgebraicGeometry.isInCharacteristic_of_hom f p hS) hS, ← hsg,
       Category.assoc])
 
 /-- Composing the Frobenius section with the first projection gives the absolute Frobenius
 of the source. -/
 @[simp]
-theorem frobeniusBaseChangeSection_comp_fst {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.frobeniusBaseChangeSection_comp_fst {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
     (s : S ⟶ T) (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p) (m : ℕ)
-    (hsg : s ≫ g = absoluteFrobeniusPow S p hS m) :
-    frobeniusBaseChangeSection f g s p hS m hsg ≫ pullback.fst f g =
-      absoluteFrobeniusPow X p (isInCharacteristic_of_hom f p hS) m :=
+    (hsg : s ≫ g = Stacks.AlgebraicGeometry.absoluteFrobeniusPow S p hS m) :
+    Stacks.AlgebraicGeometry.frobeniusBaseChangeSection f g s p hS m hsg ≫ pullback.fst f g =
+      Stacks.AlgebraicGeometry.absoluteFrobeniusPow X p (Stacks.AlgebraicGeometry.isInCharacteristic_of_hom f p hS) m :=
   pullback.lift_fst _ _ _
 
 /-- Composing the first projection with the Frobenius section gives the absolute Frobenius
 of the base change. -/
-theorem fst_comp_frobeniusBaseChangeSection {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.fst_comp_frobeniusBaseChangeSection {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
     (s : S ⟶ T) (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p) (m : ℕ)
-    (hsg : s ≫ g = absoluteFrobeniusPow S p hS m)
-    (hgs : g ≫ s = absoluteFrobeniusPow T p (isInCharacteristic_of_hom g p hS) m) :
-    pullback.fst f g ≫ frobeniusBaseChangeSection f g s p hS m hsg =
-      absoluteFrobeniusPow (pullback f g) p
-        (isInCharacteristic_of_hom (pullback.fst f g ≫ f) p hS) m := by
+    (hsg : s ≫ g = Stacks.AlgebraicGeometry.absoluteFrobeniusPow S p hS m)
+    (hgs : g ≫ s = Stacks.AlgebraicGeometry.absoluteFrobeniusPow T p (Stacks.AlgebraicGeometry.isInCharacteristic_of_hom g p hS) m) :
+    pullback.fst f g ≫ Stacks.AlgebraicGeometry.frobeniusBaseChangeSection f g s p hS m hsg =
+      Stacks.AlgebraicGeometry.absoluteFrobeniusPow (pullback f g) p
+        (Stacks.AlgebraicGeometry.isInCharacteristic_of_hom (pullback.fst f g ≫ f) p hS) m := by
   apply pullback.hom_ext
-  · rw [Category.assoc, frobeniusBaseChangeSection_comp_fst,
-      absoluteFrobeniusPow_naturality (pullback.fst f g) p _ _ m]
-  · rw [absoluteFrobeniusPow_naturality (pullback.snd f g) p
-        (isInCharacteristic_of_hom (pullback.fst f g ≫ f) p hS)
-        (isInCharacteristic_of_hom g p hS) m, ← hgs,
-      Category.assoc, frobeniusBaseChangeSection, pullback.lift_snd, ← Category.assoc,
+  · rw [Category.assoc, Stacks.AlgebraicGeometry.frobeniusBaseChangeSection_comp_fst,
+      Stacks.AlgebraicGeometry.absoluteFrobeniusPow_naturality (pullback.fst f g) p _ _ m]
+  · rw [Stacks.AlgebraicGeometry.absoluteFrobeniusPow_naturality (pullback.snd f g) p
+        (Stacks.AlgebraicGeometry.isInCharacteristic_of_hom (pullback.fst f g ≫ f) p hS)
+        (Stacks.AlgebraicGeometry.isInCharacteristic_of_hom g p hS) m, ← hgs,
+      Category.assoc, Stacks.AlgebraicGeometry.frobeniusBaseChangeSection, pullback.lift_snd, ← Category.assoc,
       pullback.condition, Category.assoc]
 
 end AlgebraicGeometry
@@ -246,11 +246,11 @@ namespace Stacks.Picard
 group.** -/
 theorem schemePullbackClass_absoluteFrobeniusPow_eq_zsmul {X : Scheme.{u}} (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p) (m : ℕ) (x : ofScheme X) :
-    schemePullbackClass (absoluteFrobeniusPow X p hX m) x = ((p : ℤ) ^ m) • x := by
+    schemePullbackClass (AlgebraicGeometry.absoluteFrobeniusPow X p hX m) x = ((p : ℤ) ^ m) • x := by
   induction m with
-  | zero => rw [absoluteFrobeniusPow_zero, schemePullbackClass_id, pow_zero, one_zsmul]
+  | zero => rw [AlgebraicGeometry.absoluteFrobeniusPow_zero, schemePullbackClass_id, pow_zero, one_zsmul]
   | succ m ih =>
-      rw [absoluteFrobeniusPow_succ_eq_comp, ← schemePullbackClass_comp, ih,
+      rw [AlgebraicGeometry.absoluteFrobeniusPow_succ_eq_comp, ← schemePullbackClass_comp, ih,
         schemePullbackClass_absoluteFrobenius, smul_smul, ← pow_succ']
 
 /-- **Prime-to-`p` torsion in the Picard group is unchanged by a Frobenius factorization.**
@@ -261,8 +261,8 @@ theorem bijOn_schemePullbackClass_zsmulTorsion_of_frobenius
     {X Y : Scheme.{u}} (pr : Y ⟶ X) (φ : X ⟶ Y) (p : ℕ) [Fact p.Prime] (m : ℕ)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) {n : ℤ}
     (hn : n.natAbs.Coprime p)
-    (hXcomp : φ ≫ pr = absoluteFrobeniusPow X p hX m)
-    (hYcomp : pr ≫ φ = absoluteFrobeniusPow Y p hY m) :
+    (hXcomp : φ ≫ pr = AlgebraicGeometry.absoluteFrobeniusPow X p hX m)
+    (hYcomp : pr ≫ φ = AlgebraicGeometry.absoluteFrobeniusPow Y p hY m) :
     Set.BijOn (schemePullbackClass pr)
       {x : ofScheme X | n • x = 0} {y : ofScheme Y | n • y = 0} :=
   bijOn_zsmulTorsion_of_comp_eq_prime_pow_zsmul (A := ofScheme X) (B := ofScheme Y)
@@ -299,20 +299,20 @@ theorem bijOn_schemePullbackClass_zsmulTorsion_of_pow_mem_range
   set a : CommRingCat.of k ⟶ CommRingCat.of k' := CommRingCat.ofHom (algebraMap k k')
   set ψ : k' →+* k := Stacks.FieldTheory.powDescent k k' p m hexp
   have hsg : Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map a =
-      absoluteFrobeniusPow (Spec (CommRingCat.of k)) p hk m :=
-    specMap_comp_eq_absoluteFrobeniusPow _ _ p m hk
+      AlgebraicGeometry.absoluteFrobeniusPow (Spec (CommRingCat.of k)) p hk m :=
+    AlgebraicGeometry.specMap_comp_eq_absoluteFrobeniusPow _ _ p m hk
       (fun y => Stacks.FieldTheory.powDescent_algebraMap hexp y)
   have hgs : Spec.map a ≫ Spec.map (CommRingCat.ofHom ψ) =
-      absoluteFrobeniusPow (Spec (CommRingCat.of k')) p
-        (isInCharacteristic_of_hom (Spec.map a) p hk) m :=
-    specMap_comp_eq_absoluteFrobeniusPow _ _ p m _
+      AlgebraicGeometry.absoluteFrobeniusPow (Spec (CommRingCat.of k')) p
+        (AlgebraicGeometry.isInCharacteristic_of_hom (Spec.map a) p hk) m :=
+    AlgebraicGeometry.specMap_comp_eq_absoluteFrobeniusPow _ _ p m _
       (fun x => Stacks.FieldTheory.algebraMap_powDescent hexp x)
   exact bijOn_schemePullbackClass_zsmulTorsion_of_frobenius
     (pullback.fst f (Spec.map a))
-    (frobeniusBaseChangeSection f (Spec.map a) (Spec.map (CommRingCat.ofHom ψ)) p hk m hsg)
+    (AlgebraicGeometry.frobeniusBaseChangeSection f (Spec.map a) (Spec.map (CommRingCat.ofHom ψ)) p hk m hsg)
     p m _ _ hn
-    (frobeniusBaseChangeSection_comp_fst f (Spec.map a) _ p hk m hsg)
-    (fst_comp_frobeniusBaseChangeSection f (Spec.map a) _ p hk m hsg hgs)
+    (AlgebraicGeometry.frobeniusBaseChangeSection_comp_fst f (Spec.map a) _ p hk m hsg)
+    (AlgebraicGeometry.fst_comp_frobeniusBaseChangeSection f (Spec.map a) _ p hk m hsg hgs)
 
 end Stacks.Picard
 

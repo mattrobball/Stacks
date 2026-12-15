@@ -37,19 +37,21 @@ takes the germ of a regular function on `U'` to its value under `ε`.
 * [Stacks Project, Tag 05VP](https://stacks.math.columbia.edu/tag/05VP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `Scheme.Hom.appLE` at the top open of the target and the top open of the source is the
 action of `AlgebraicGeometry.Scheme.Γ`. -/
-theorem appLE_top_top {Z Z' : Scheme.{u}} (f : Z ⟶ Z') (e : (⊤ : Z.Opens) ≤ f ⁻¹ᵁ ⊤) :
-    f.appLE ⊤ ⊤ e = Scheme.Γ.map f.op := by
-  simp only [Scheme.Hom.appLE, Scheme.Γ_map_op, Scheme.Hom.appTop]
+theorem appLE_top_top {Z Z' : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ Z') (e : (⊤ : Z.Opens) ≤ f ⁻¹ᵁ ⊤) :
+    f.appLE ⊤ ⊤ e = AlgebraicGeometry.Scheme.Γ.map f.op := by
+  simp only [AlgebraicGeometry.Scheme.Hom.appLE, AlgebraicGeometry.Scheme.Γ_map_op, AlgebraicGeometry.Scheme.Hom.appTop]
   exact (congrArg (f.app ⊤ ≫ ·) (Z.presheaf.map_id (op (f ⁻¹ᵁ (⊤ : Z'.Opens))))).trans
     (Category.comp_id _)
 
@@ -59,42 +61,42 @@ alias appLE_of_eq := Scheme.Hom.appLE_eq_of_eq
 
 /-- A morphism of schemes factoring through `AlgebraicGeometry.IsAffineOpen.fromSpec` of an
 affine open lands in that open. -/
-theorem le_preimage_of_comp_fromSpec {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
-    {Z : Scheme.{u}} (g : Z ⟶ Spec Γ(X, U)) :
+theorem le_preimage_of_comp_fromSpec {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec Γ(X, U)) :
     (⊤ : Z.Opens) ≤ (g ≫ hU.fromSpec) ⁻¹ᵁ U :=
   fun z _ ↦ hU.range_fromSpec.le ⟨g.base z, rfl⟩
 
 /-- For an affine open `U` of a scheme `X` and a ring homomorphism `ε : Γ(X, U) ⟶ Ω`, the
 morphism of schemes `Spec Ω ⟶ X` attached to `ε` restricts sections over `U` to global sections
 of `Spec Ω` by `ε` itself, read through `AlgebraicGeometry.Scheme.ΓSpecIso`. -/
-theorem ΓSpecIso_hom_appLE_fromSpec {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+theorem ΓSpecIso_hom_appLE_fromSpec {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {Ω : CommRingCat.{u}} (ε : Γ(X, U) ⟶ Ω) (a : Γ(X, U)) :
-    (Scheme.ΓSpecIso Ω).hom.hom
-        (((Spec.map ε ≫ hU.fromSpec).appLE U ⊤
-          (le_preimage_of_comp_fromSpec hU (Spec.map ε))).hom a) = ε.hom a := by
-  have e₂ : (⊤ : (Spec Ω).Opens) ≤ Spec.map ε ⁻¹ᵁ (hU.fromSpec ⁻¹ᵁ U) :=
-    le_preimage_of_comp_fromSpec hU (Spec.map ε)
-  have e₃ : (⊤ : (Spec Ω).Opens) ≤ Spec.map ε ⁻¹ᵁ (⊤ : (Spec Γ(X, U)).Opens) := le_top
-  have key : (Spec.map ε ≫ hU.fromSpec).appLE U ⊤
-        (le_preimage_of_comp_fromSpec hU (Spec.map ε)) ≫ (Scheme.ΓSpecIso Ω).hom = ε := by
+    (AlgebraicGeometry.Scheme.ΓSpecIso Ω).hom.hom
+        (((AlgebraicGeometry.Spec.map ε ≫ hU.fromSpec).appLE U ⊤
+          (le_preimage_of_comp_fromSpec hU (AlgebraicGeometry.Spec.map ε))).hom a) = ε.hom a := by
+  have e₂ : (⊤ : (AlgebraicGeometry.Spec Ω).Opens) ≤ AlgebraicGeometry.Spec.map ε ⁻¹ᵁ (hU.fromSpec ⁻¹ᵁ U) :=
+    le_preimage_of_comp_fromSpec hU (AlgebraicGeometry.Spec.map ε)
+  have e₃ : (⊤ : (AlgebraicGeometry.Spec Ω).Opens) ≤ AlgebraicGeometry.Spec.map ε ⁻¹ᵁ (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens) := le_top
+  have key : (AlgebraicGeometry.Spec.map ε ≫ hU.fromSpec).appLE U ⊤
+        (le_preimage_of_comp_fromSpec hU (AlgebraicGeometry.Spec.map ε)) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Ω).hom = ε := by
     have s1 : hU.fromSpec.appLE U (hU.fromSpec ⁻¹ᵁ U) le_rfl ≫
-          (Spec.map ε).appLE (hU.fromSpec ⁻¹ᵁ U) ⊤ e₂ =
-        (Spec.map ε ≫ hU.fromSpec).appLE U ⊤
-          (le_preimage_of_comp_fromSpec hU (Spec.map ε)) :=
-      Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _
-    have s2 : (Spec Γ(X, U)).presheaf.map (eqToHom hU.fromSpec_preimage_self).op ≫
-          (Spec.map ε).appLE (hU.fromSpec ⁻¹ᵁ U) ⊤ e₂ =
-        (Spec.map ε).appLE ⊤ ⊤ e₃ :=
-      Scheme.Hom.map_appLE' (Spec.map ε) e₃ hU.fromSpec_preimage_self
-    rw [← s1, Scheme.Hom.appLE_eq_app, hU.fromSpec_app_self]
+          (AlgebraicGeometry.Spec.map ε).appLE (hU.fromSpec ⁻¹ᵁ U) ⊤ e₂ =
+        (AlgebraicGeometry.Spec.map ε ≫ hU.fromSpec).appLE U ⊤
+          (le_preimage_of_comp_fromSpec hU (AlgebraicGeometry.Spec.map ε)) :=
+      AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _
+    have s2 : (AlgebraicGeometry.Spec Γ(X, U)).presheaf.map (eqToHom hU.fromSpec_preimage_self).op ≫
+          (AlgebraicGeometry.Spec.map ε).appLE (hU.fromSpec ⁻¹ᵁ U) ⊤ e₂ =
+        (AlgebraicGeometry.Spec.map ε).appLE ⊤ ⊤ e₃ :=
+      AlgebraicGeometry.Scheme.Hom.map_appLE' (AlgebraicGeometry.Spec.map ε) e₃ hU.fromSpec_preimage_self
+    rw [← s1, AlgebraicGeometry.Scheme.Hom.appLE_eq_app, hU.fromSpec_app_self]
     simp only [Category.assoc]
-    rw [reassoc_of% s2, appLE_top_top, Scheme.Γ_map_op, Scheme.ΓSpecIso_naturality,
+    rw [reassoc_of% s2, appLE_top_top, AlgebraicGeometry.Scheme.Γ_map_op, AlgebraicGeometry.Scheme.ΓSpecIso_naturality,
       Iso.inv_hom_id_assoc]
   exact DFunLike.congr_fun (congrArg CommRingCat.Hom.hom key) a
 
 /-- For `U' ⊆ f ⁻¹ᵁ W'` and a point `u ∈ U'`, the stalk map of `f` at `u` carries the germ at
 `f u` of a section over `W'` to the germ at `u` of its restriction to `U'`. -/
-theorem germ_stalkMap_appLE_apply {X Y : Scheme.{u}} (f : X ⟶ Y) {W' : Y.Opens} {U' : X.Opens}
+theorem germ_stalkMap_appLE_apply {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {W' : Y.Opens} {U' : X.Opens}
     (hUW : U' ≤ f ⁻¹ᵁ W') {u : X} (hu : u ∈ U') (r : Γ(Y, W')) :
     (f.stalkMap u).hom ((Y.presheaf.germ W' (f.base u) (hUW hu)).hom r) =
       (X.presheaf.germ U' u hu).hom ((f.appLE W' U' hUW).hom r) :=
@@ -102,7 +104,7 @@ theorem germ_stalkMap_appLE_apply {X Y : Scheme.{u}} (f : X ⟶ Y) {W' : Y.Opens
 
 /-- The transport of a stalk along an equality of points carries the germ of a section over an
 open containing both to the germ of the same section. -/
-theorem eqToHom_stalk_germ {X : Scheme.{u}} {x y : X} (hxy : x = y) {U : X.Opens}
+theorem eqToHom_stalk_germ {X : AlgebraicGeometry.Scheme.{u}} {x y : X} (hxy : x = y) {U : X.Opens}
     (hx : x ∈ U) (hy : y ∈ U) (a : Γ(X, U)) :
     (eqToHom (congrArg (fun z => X.presheaf.stalk z) hxy)).hom
         (X.presheaf.germ U x hx a) = X.presheaf.germ U y hy a := by
@@ -110,17 +112,17 @@ theorem eqToHom_stalk_germ {X : Scheme.{u}} {x y : X} (hxy : x = y) {U : X.Opens
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If the composite of `σ : Spec Ω ⟶ U` with `g : U ⟶ W` is a given morphism `σW`, then the
 image under `yoneda.map g` of the geometric point of `σ` is the geometric point of `σW`, over the
 same structure morphism to the base. -/
 theorem geometricPointMap_geometricPointOfSpecHom_of_eq {U W : BigFppfOver B S hS} (g : U ⟶ W)
-    {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (hΩ : B.Contains (Spec (.of Ω)))
-    (tb : Spec (.of Ω) ⟶ S)
-    (σ : Spec (.of Ω) ⟶ (BigFppfOver.toScheme B S hS).obj U)
+    {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (hΩ : B.Contains (AlgebraicGeometry.Spec (.of Ω)))
+    (tb : AlgebraicGeometry.Spec (.of Ω) ⟶ S)
+    (σ : AlgebraicGeometry.Spec (.of Ω) ⟶ (BigFppfOver.toScheme B S hS).obj U)
     (hσ : σ ≫ B.inclusion.map U.hom = tb)
-    (σW : Spec (.of Ω) ⟶ (BigFppfOver.toScheme B S hS).obj W)
+    (σW : AlgebraicGeometry.Spec (.of Ω) ⟶ (BigFppfOver.toScheme B S hS).obj W)
     (hσW : σ ≫ (BigFppfOver.toScheme B S hS).map g = σW)
     (h : σW ≫ B.inclusion.map W.hom = tb) :
     geometricPointMap (yoneda.map g) (geometricPointOfSpecHom B S hS U hΩ tb σ hσ) =
@@ -154,7 +156,7 @@ theorem geometricEval_chartLocalRingToEtaleLocalRing_germ
     geometricEval B S hS X x
         (chartLocalRingToEtaleLocalRing B S hS X hX V
           ((chartScheme V.chart).presheaf.germ W (chartPoint B S hS X V) hw a)) =
-      (Scheme.ΓSpecIso (CommRingCat.of x.val.carrier)).hom.hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of x.val.carrier)).hom.hom
         ((((BigFppfOver.toScheme B S hS).map V.point).appLE W ⊤ hle).hom a) := by
   refine (congrArg (geometricEval B S hS X x)
     (chartLocalRingToEtaleLocalRing_germ_open B S hS hX V W hw a)).trans ?_
@@ -162,30 +164,30 @@ theorem geometricEval_chartLocalRingToEtaleLocalRing_germ
     (chartOpenNeighborhood B S hS V W hw)
     (show (structurePresheaf B S hS X).obj
       (op (chartOpenNeighborhood B S hS V W hw).chart) from W.topIso.inv a)).trans ?_
-  change (Scheme.ΓSpecIso (CommRingCat.of x.val.carrier)).hom.hom
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of x.val.carrier)).hom.hom
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (chartOpenNeighborhood B S hS V W hw).point).op).hom (W.topIso.inv a)) = _
-  refine congrArg (Scheme.ΓSpecIso (CommRingCat.of x.val.carrier)).hom.hom ?_
+  refine congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of x.val.carrier)).hom.hom ?_
   have hτ : (BigFppfOver.toScheme B S hS).map
         (chartOpenNeighborhood B S hS V W hw).point ≫ W.ι =
       (BigFppfOver.toScheme B S hS).map V.point :=
     chartOpenLift_comp B S hS V W hw
   have hiota : (W.topIso.inv : Γ(chartScheme V.chart, W) ⟶ Γ(W.toScheme, ⊤)) =
       W.ι.appLE W ⊤ W.ι_preimage_self.ge := by
-    simp only [Scheme.Opens.ι_appLE]
+    simp only [AlgebraicGeometry.Scheme.Opens.ι_appLE]
     rfl
   have hetop : (⊤ : ((BigFppfOver.toScheme B S hS).obj x.val.siteObject).Opens) =
       (BigFppfOver.toScheme B S hS).map
         (chartOpenNeighborhood B S hS V W hw).point ⁻¹ᵁ ⊤ := by
     simp
-  have hcomp := Scheme.Hom.appLE_comp_appLE
+  have hcomp := AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE
     ((BigFppfOver.toScheme B S hS).map (chartOpenNeighborhood B S hS V W hw).point) W.ι
     W ⊤ ⊤ W.ι_preimage_self.ge hetop.le
   have hcomp' := hcomp.trans (appLE_of_eq hτ _ hle)
   have hval := congrArg (fun k : Γ(chartScheme V.chart, W) ⟶ _ => k.hom a) hcomp'
   simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at hval
   rw [appLE_top_top] at hval
-  exact Eq.trans (congrArg (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  exact Eq.trans (congrArg (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (chartOpenNeighborhood B S hS V W hw).point).op).hom
     (congrArg (fun k : Γ(chartScheme V.chart, W) ⟶ Γ(W.toScheme, ⊤) => k.hom a) hiota)) hval
 
@@ -194,3 +196,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -66,14 +66,14 @@ universe u r d
 
 namespace AlgebraicGeometry
 
-attribute [local instance] SheafOfModules.hasSheafify_commRingCat
-  SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
-  SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] Stacks.AlgebraicGeometry.SheafOfModules.hasSheafify_commRingCat
+  Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_commRingCat
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
+  Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
+  Stacks.AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
 
 /-- **The restriction to a slice of a sheaf of modules with flat étale stalks is flat.** Let `F`
 be a sheaf of `Λ`-modules on the small étale site of `X` whose stalk at every geometric point is
@@ -86,47 +86,47 @@ of the geometric points of `X`, which form a conservative family of points of th
 a lift the stalk is the étale stalk of `F`, by Stacks 04H2, the two module structures differing
 by the identification `AlgebraicGeometry.constantCoefficientRingOverFiberEquiv` of the stalk of
 the restricted ring sheaf with `Λ`. -/
-public theorem isFlat_overFunctor_moduleSheafOverConstantCoefficients
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
-    (hF : ∀ s : GeometricPoint X.obj,
-      Module.Flat Λ ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj F))
-    (V : SmallEtale B X.obj X.property) :
+public theorem _root_.Stacks.AlgebraicGeometry.isFlat_overFunctor_moduleSheafOverConstantCoefficients
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
+    (hF : ∀ s : Stacks.AlgebraicGeometry.GeometricPoint X.obj,
+      Module.Flat Λ ((Stacks.AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj F))
+    (V : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property) :
     Stacks.SheafOfModules.IsFlat.{u, u + 1, max (u + 1) r, max (u + 1) r}
-      (O := ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over V).O)
+      (O := ((Stacks.AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over V).O)
       ((SheafOfModules.overFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O) V).obj
-        ((moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r, r} B X Λ).obj F)) := by
+            (Stacks.AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O) V).obj
+        ((Stacks.AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r, r} B X Λ).obj F)) := by
   let P := ObjectProperty.ofObj (fun x : ↥X.obj =>
-    (geometricSitePoint B X (.ofPoint X.obj x)).ulift.{max (u + 1) r})
+    (Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (Stacks.AlgebraicGeometry.geometricSitePoint B X (.ofPoint X.obj x))))
   have hP : P.IsConservativeFamilyOfPoints :=
-    isConservativeFamilyOfPoints_uliftGeometricSitePoint.{u, r} B X
-  have : (SmallEtale.topology B X.obj X.property).WEqualsLocallyBijective
+    Stacks.AlgebraicGeometry.isConservativeFamilyOfPoints_uliftGeometricSitePoint.{u, r} B X
+  have : (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property).WEqualsLocallyBijective
       (Type (max (u + 1) r)) :=
-    GrothendieckTopology.wEqualsLocallyBijective_type _
-  have : HasSheafify (SmallEtale.topology B X.obj X.property) (Type (max (u + 1) r)) :=
+    Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_type _
+  have : HasSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Type (max (u + 1) r)) :=
     Stacks.Sites.SheafSection.hasSheafify_type_of_essentiallySmall _
-  have : HasSheafify ((SmallEtale.topology B X.obj X.property).over V)
+  have : HasSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over V)
       (Type (max (u + 1) r)) :=
     Stacks.Sites.SheafSection.hasSheafify_type_of_essentiallySmall _
   refine Stacks.isFlat_of_forall_isFlatModuleStalk.{max (u + 1) r, u, u + 1}
-    ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over V).O _
+    ((Stacks.AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over V).O _
     (fun ψ : Σ (Φ : P.FullSubcategory), Φ.obj.fiber.obj V => ψ.1.obj.over ψ.2) (hP.over V) ?_
   rintro ⟨⟨Φ, hΦ⟩, z⟩
   obtain ⟨x⟩ := hΦ
-  let e := constantCoefficientRingOverFiberEquiv.{u, max (u + 1) r, r} B X Λ _ z
-  let g := (moduleSheafOverConstantCoefficientsOverFiberIso.{u, max (u + 1) r, r}
+  let e := Stacks.AlgebraicGeometry.constantCoefficientRingOverFiberEquiv.{u, max (u + 1) r, r} B X Λ _ z
+  let g := (Stacks.AlgebraicGeometry.moduleSheafOverConstantCoefficientsOverFiberIso.{u, max (u + 1) r, r}
     B X Λ _ z F).toLinearEquiv
-  have hflat : Module.Flat Λ ((upliftedEtaleFiberFunctor.{u, max (u + 1) r, r} B X Λ
-      ((geometricSitePoint B X (.ofPoint X.obj x)).ulift.{max (u + 1) r})).obj F) := by
+  have hflat : Module.Flat Λ ((Stacks.AlgebraicGeometry.upliftedEtaleFiberFunctor.{u, max (u + 1) r, r} B X Λ
+      ((Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (Stacks.AlgebraicGeometry.geometricSitePoint B X (.ofPoint X.obj x))))).obj F) := by
     have := hF (.ofPoint X.obj x)
     have hL : Module.Flat Λ ↑((ModuleCat.uliftFunctor.{max (u + 1) r} Λ).obj
-        ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ (.ofPoint X.obj x)).obj F)) :=
+        ((Stacks.AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ (.ofPoint X.obj x)).obj F)) :=
       Module.Flat.ulift (R := Λ)
-        (M := (etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ (.ofPoint X.obj x)).obj F)
+        (M := (Stacks.AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ (.ofPoint X.obj x)).obj F)
     exact Module.Flat.of_linearEquiv
-      (upliftedEtaleFiberIso.{u, max (u + 1) r, r} B X Λ (.ofPoint X.obj x) F).toLinearEquiv
-  refine flat_of_semilinear_equiv e.symm g.symm.toAddEquiv (fun c m => ?_)
+      (Stacks.AlgebraicGeometry.upliftedEtaleFiberIso.{u, max (u + 1) r, r} B X Λ (.ofPoint X.obj x) F).toLinearEquiv
+  refine Stacks.AlgebraicGeometry.flat_of_semilinear_equiv e.symm g.symm.toAddEquiv (fun c m => ?_)
   exact (congrArg g.symm (congrArg (· • m) (e.apply_symm_apply c).symm)).trans
     (g.symm.map_smul (e.symm c) m)
 
@@ -135,37 +135,37 @@ end AlgebraicGeometry
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
   Stacks.hasSheafCompose_forget₂_commRingCat
   AlgebraicGeometry.RingedSite.sliceHasSheafify
   AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
   AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
   AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
-  [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-    (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ))]
-  [hSliceDerived : ∀ U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U))]
-  [∀ U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+  [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+    (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ))]
+  [hSliceDerived : ∀ U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U))]
+  [∀ U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
       max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).Additive]
-  [∀ (U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C) M,
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).Additive]
+  [∀ (U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) r, max (u + 1) r,
       max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).obj M).Additive]
-  [∀ (U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C)
-    (K L : CochainComplex (RingedSite.Modules.{u + 1, u, max (u + 1) r}
-      ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U)) ℤ),
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O).obj M).Additive]
+  [∀ (U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C)
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) r}
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor
-        ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O)
+        ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U).O)
       (ComplexShape.up ℤ)]
 
 attribute [local instance] Stacks.SheafOfModules.DerivedTensorProduct.sliceDerived
@@ -187,27 +187,27 @@ applied to the projective stalks of a constructible flat sheaf), so the restrict
 object has Tor amplitude in `[a, b]` by Stacks 08G1; the maximal covering of each object then
 witnesses Stacks 08FZ (3). -/
 public theorem locallyHasFiniteTorDimension_of_isRepresentedByConstructibleFlatComplex_sliceStalks
-    (T : ∀ U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
+    (T : ∀ U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
       Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, max (u + 1) r, d}
-        ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U))
+        ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U))
     (K : DerivedCategory
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)))
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)))
     (hK : IsRepresentedByConstructibleFlatComplex.{u, max (u + 1) r, r} B X Λ K) :
-    LocallyHasFiniteTorDimension (X := constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)
-      T ((moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r, r} B X Λ
+    LocallyHasFiniteTorDimension (X := AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ)
+      T ((AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r, r} B X Λ
         ).mapDerivedCategory.obj K) := by
   obtain ⟨C, a, b, ha, hb, hC, ⟨e⟩⟩ := hK
   refine locallyHasFiniteTorDimension_of_forall T _ (fun V => ⟨a, b, ?_⟩)
-  let Φ := moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r, r} B X Λ
+  let Φ := AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) r, r} B X Λ
   let ρ := SheafOfModules.overFunctor
     (Stacks.SheafOfModules.Tensor.ringSheaf
-      (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O) V
+      (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O) V
   let C' := (ρ.mapHomologicalComplex (ComplexShape.up ℤ)).obj
     ((Φ.mapHomologicalComplex (ComplexShape.up ℤ)).obj C)
   refine hasTorAmplitude_of_flatRepresentative (T V) _ a b C' (fun i => ?_) (fun i hi => ?_) ?_
-  · exact isFlat_overFunctor_moduleSheafOverConstantCoefficients B X Λ (C.X i)
+  · exact AlgebraicGeometry.isFlat_overFunctor_moduleSheafOverConstantCoefficients B X Λ (C.X i)
       (fun s => by
-        have := etaleModuleStalk_projective_of_isConstructibleFlatModuleSheaf B X Λ (C.X i) (hC i) s
+        have := AlgebraicGeometry.etaleModuleStalk_projective_of_isConstructibleFlatModuleSheaf B X Λ (C.X i) (hC i) s
         infer_instance) V
   · simp only [Set.mem_Icc, not_and_or, not_le] at hi
     refine ρ.map_isZero (Φ.map_isZero ?_)
@@ -216,11 +216,11 @@ public theorem locallyHasFiniteTorDimension_of_isRepresentedByConstructibleFlatC
     · exact C.isZero_of_isStrictlyLE b i hi
   · let : HasDerivedCategory.{d} (SheafOfModules.{max (u + 1) r}
         ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).over V)) :=
+          (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).O).over V)) :=
       hSliceDerived V
     exact ((Functor.mapDerivedCategoryFactors.{d, d} ρ).app _).symm ≪≫
-      (RingedSite.derivedRestriction.{u + 1, u, max (u + 1) r, d}
-        (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ) V).mapIso
+      (AlgebraicGeometry.RingedSite.derivedRestriction.{u + 1, u, max (u + 1) r, d}
+        (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ) V).mapIso
         (((Functor.mapDerivedCategoryFactors.{_, d} Φ).app C).symm ≪≫
           Φ.mapDerivedCategory.mapIso e)
 
@@ -232,16 +232,16 @@ with the weak Serre property of Tag 03RZ (3)), and it locally has finite Tor dim
 hypothesis on `X` is needed. -/
 @[sga "4½ Rapport 4.6" "partial"]
 public theorem exists_constructibleFiniteTor_of_isRepresentedByConstructibleFlatComplex
-    (T : ∀ U : (constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
+    (T : ∀ U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).C,
       Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, max (u + 1) r, d}
-        ((constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U))
+        ((AlgebraicGeometry.constantCoefficientRingedSite.{u, max (u + 1) r, r} B X Λ).over U))
     (K : DerivedCategory
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)))
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)))
     (hK : IsRepresentedByConstructibleFlatComplex.{u, max (u + 1) r, r} B X Λ K) :
     ∃ L : ConstructibleFiniteTorDerivedCategory.{u, max (u + 1) r, r, d} B X Λ T,
       Nonempty (L.obj.obj ≅ K) :=
   ⟨⟨⟨K, isConstructible_of_isRepresentedByConstructibleFlatComplex B X Λ
-      (isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ) K hK⟩,
+      (AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ) K hK⟩,
     locallyHasFiniteTorDimension_of_isRepresentedByConstructibleFlatComplex_sliceStalks
       B X Λ T K hK⟩,
     ⟨Iso.refl _⟩⟩

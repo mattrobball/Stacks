@@ -47,9 +47,10 @@ a term of the complex or zero — and the proof uses nothing about the embedding
 * [Stacks Project, Tag 08CD](https://stacks.math.columbia.edu/tag/08CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 
 namespace StrictlyPerfect
 
@@ -87,12 +88,13 @@ theorem isStrictlyPerfect_stupidTrunc {ι : Type*} {c : ComplexShape ι}
 end StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 open StrictlyPerfect
 
 universe u
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- **An `m`-pseudo-coherent complex is approximated near every point by a strictly perfect
 complex with no terms below degree `m`.** The approximation provided by `m`-pseudo-coherence is
@@ -111,16 +113,17 @@ theorem exists_isZero_X_below_approximation
   obtain ⟨U, hxU, P, hP, α, hgt, hepi⟩ := hE x
   refine ⟨U, hxU, P.stupidTrunc (ComplexShape.embeddingUpIntGE m),
     isStrictlyPerfect_stupidTrunc P hP _,
-    fun j hj => P.isZero_X_stupidTrunc_embeddingUpIntGE m j hj,
+    fun j hj => (HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE P m j hj),
     P.ιStupidTrunc (ComplexShape.embeddingUpIntGE m) ≫ α, ?_, ?_⟩
   · intro j hj
     rw [HomologicalComplex.homologyMap_comp]
-    have := P.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE m j hj
+    have := (HomologicalComplex.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE P m j hj)
     have := hgt j hj
     infer_instance
   · rw [HomologicalComplex.homologyMap_comp]
-    exact epi_comp' (P.epi_homologyMap_ιStupidTrunc_embeddingUpIntGE m) hepi
+    exact epi_comp' ((HomologicalComplex.epi_homologyMap_ιStupidTrunc_embeddingUpIntGE P m)) hepi
 
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

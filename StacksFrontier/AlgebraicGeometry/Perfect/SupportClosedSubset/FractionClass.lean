@@ -37,8 +37,9 @@ complex's degree-zero term is the coefficient module and there is no preceding d
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open scoped AlgebraicGeometry
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -562,3 +563,4 @@ public lemma cokernel_π_app_eq_of_eq_mod_equations
   exact cokernel_π_app_eq_of_app_eq_sub _ _ z hz
 
 end AlgebraicGeometry.ExtendedAlternatingCech
+end Stacks

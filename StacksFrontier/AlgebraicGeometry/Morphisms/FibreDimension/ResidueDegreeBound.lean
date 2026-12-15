@@ -50,17 +50,19 @@ base change then correspond to maximal ideals of that finite-dimensional algebra
 * [Stacks Project, Tag 03J5](https://stacks.math.columbia.edu/tag/03J5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A sheaf of modules isomorphic to one that is finite locally free of rank `r` is itself
 finite locally free of rank `r`: the transported local data has the same index types. -/
-private lemma isFiniteLocallyFreeOfRank_of_iso {S : Scheme.{u}} {M N : S.Modules} (e : M ≅ N)
+private lemma isFiniteLocallyFreeOfRank_of_iso {S : AlgebraicGeometry.Scheme.{u}} {M N : S.Modules} (e : M ≅ N)
     (r : ℕ) [h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r] :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N r := by
   obtain ⟨q, hfree, hrank⟩ := h.exists_isFiniteLocallyFreeOfRankData
@@ -79,7 +81,7 @@ private lemma isFiniteLocallyFreeOfRank_of_iso {S : Scheme.{u}} {M N : S.Modules
       (q.generators i) ((SheafOfModules.overFunctor _ (q.X i)).mapIso e).hom)).mpr h
   exact { exists_isFiniteLocallyFreeOfRankData := ⟨q', hfree', hrank⟩ }
 
-private lemma isQuasicoherent_of_isFiniteLocallyFreeOfRank {X : Scheme.{u}} (M : X.Modules) (r : ℕ)
+private lemma isQuasicoherent_of_isFiniteLocallyFreeOfRank {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (r : ℕ)
     [h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r] : M.IsQuasicoherent := by
   obtain ⟨q, hfree, hrank⟩ := h.exists_isFiniteLocallyFreeOfRankData
   let : q.IsLocallyFreeData := hfree
@@ -88,7 +90,7 @@ private lemma isQuasicoherent_of_isFiniteLocallyFreeOfRank {X : Scheme.{u}} (M :
 /-- The sheaf-level finite-local-freeness of rank `r` of Tag 01C6 gives the pointwise one: a
 member of the covering through a given point, with its local free presentation rewritten as an
 isomorphism with a free sheaf on that open. -/
-private lemma isFiniteLocallyFreeOfRank_pointwise {X : Scheme.{u}} (M : X.Modules) (r : ℕ)
+private lemma isFiniteLocallyFreeOfRank_pointwise {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (r : ℕ)
     [h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r] :
     Scheme.Modules.IsFiniteLocallyFreeOfRank M r := by
   intro x
@@ -103,7 +105,7 @@ private lemma isFiniteLocallyFreeOfRank_pointwise {X : Scheme.{u}} (M : X.Module
   obtain ⟨i, hi⟩ := hmem
   let U : X.Opens := q.X i
   obtain ⟨eI⟩ := hrank i
-  let F := Scheme.Modules.overEquiv (X := X) U
+  let F := AlgebraicGeometry.Scheme.Modules.overEquiv (X := X) U
   have hFeq : F.functor.IsEquivalence := F.isEquivalence_functor
   have hdisc : Limits.PreservesColimitsOfShape (Discrete (ULift.{u, 0} (Fin r))) F.functor :=
     Limits.preservesColimitsOfShape_of_discrete F.functor
@@ -111,7 +113,7 @@ private lemma isFiniteLocallyFreeOfRank_pointwise {X : Scheme.{u}} (M : X.Module
   let eFree := @SheafOfModules.mapFreeIso _ _ _ _ _ _ _ _ _ _ _ _ F.functor
     (ULift.{u, 0} (Fin r)) hdisc (Iso.refl _)
   let eM := (F.functor.mapIso (asIso (q.generators i).π)) ≪≫
-    (Scheme.Modules.overFunctorEquiv (X := X) U).app M |>.symm
+    (AlgebraicGeometry.Scheme.Modules.overFunctorEquiv (X := X) U).app M |>.symm
   let eI' := (SheafOfModules.freeFunctor (R := X.ringCatSheaf.over U)).mapIso
     (Equiv.toIso (eI.trans ((Equiv.ulift (α := Fin r)).symm)))
   exact ⟨U, hi, ⟨eM ≪≫ F.functor.mapIso eI' ≪≫ eFree.symm⟩⟩
@@ -120,13 +122,13 @@ private lemma isFiniteLocallyFreeOfRank_pointwise {X : Scheme.{u}} (M : X.Module
 by `n`, the sum of the residue degrees at any finite family of distinct points is at most `n`. -/
 @[stacks 03J5 "sum_residue_degrees_le_bound"]
 public theorem sum_finrank_residueField_le_of_degree_le
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (n : ℕ)
-    (h : ∀ (k : Type u) [Field k] (g : Spec (.of k) ⟶ Y),
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (n : ℕ)
+    (h : ∀ (k : Type u) [Field k] (g : AlgebraicGeometry.Spec (.of k) ⟶ Y),
       ∃ r ≤ n, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.fst g f) r) :
-    ∀ (k : Type u) [Field k] (g : Spec (.of k) ⟶ Y) {t : ℕ}
-      (x : Fin t → (pullback g f : Scheme.{u})), Function.Injective x →
+    ∀ (k : Type u) [Field k] (g : AlgebraicGeometry.Spec (.of k) ⟶ Y) {t : ℕ}
+      (x : Fin t → (pullback g f : AlgebraicGeometry.Scheme.{u})), Function.Injective x →
       (∑ i,
-        letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ (pullback.fst g f).appTop ≫
+        letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (pullback.fst g f).appTop ≫
           (pullback g f).Γevaluation (x i)).hom.toAlgebra
         Module.finrank k ((pullback g f).residueField (x i))) ≤ n := by
   intro k _ g t x hx
@@ -134,10 +136,10 @@ public theorem sum_finrank_residueField_le_of_degree_le
   let p := pullback.fst g f
   obtain ⟨r, hrn, hr⟩ := h k g
   have : Stacks.Morphisms.IsFiniteLocallyFreeOfRank p r := hr
-  have : IsAffineHom p := hr.toIsAffineHom
-  have : IsAffine Z := isAffine_of_isAffineHom p
+  have : AlgebraicGeometry.IsAffineHom p := hr.toIsAffineHom
+  have : AlgebraicGeometry.IsAffine Z := AlgebraicGeometry.isAffine_of_isAffineHom p
   let A : Type u := Γ(Z, ⊤)
-  let φ : CommRingCat.of k ⟶ Γ(Z, ⊤) := (Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop
+  let φ : CommRingCat.of k ⟶ Γ(Z, ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop
   let : Algebra k A := φ.hom.toAlgebra
   have hdim := finite_and_finrank_sections_of_isFiniteLocallyFreeOfRank p r
   have : Module.Finite k A := hdim.1
@@ -153,22 +155,22 @@ public theorem sum_finrank_residueField_le_of_degree_le
       Module.finrank k (Z.residueField (x i)) = Module.finrank k (m i).asIdeal.ResidueField := by
     let : Algebra k (Z.residueField (x i)) := (φ ≫ Z.Γevaluation (x i)).hom.toAlgebra
     let e1 := (asIso (e.hom.residueFieldMap (x i))).commRingCatIsoToRingEquiv
-    let e2 := (Scheme.Spec.residueFieldIso Γ(Z, ⊤) (e.hom (x i))).commRingCatIsoToRingEquiv
+    let e2 := (AlgebraicGeometry.Scheme.Spec.residueFieldIso Γ(Z, ⊤) (e.hom (x i))).commRingCatIsoToRingEquiv
     refine Algebra.finrank_eq_of_equiv_equiv (RingEquiv.refl k) (e1.symm.trans e2) ?_
     ext a
-    have hcancel : e.hom.appTop ((Scheme.ΓSpecIso Γ(Z, ⊤)).inv (φ a)) = φ a := by
-      simp [e, Scheme.isoSpec, Scheme.toSpecΓ_appTop]
-    have hn := Scheme.Γevaluation_naturality_apply e.hom (x i)
-      ((Scheme.ΓSpecIso Γ(Z, ⊤)).inv (φ a))
+    have hcancel : e.hom.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z, ⊤)).inv (φ a)) = φ a := by
+      simp [e, AlgebraicGeometry.Scheme.isoSpec, AlgebraicGeometry.Scheme.toSpecΓ_appTop]
+    have hn := AlgebraicGeometry.Scheme.Γevaluation_naturality_apply e.hom (x i)
+      ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z, ⊤)).inv (φ a))
     rw [hcancel] at hn
-    have h₁ : e1.symm (Z.Γevaluation (x i) (φ a)) = (Spec Γ(Z, ⊤)).Γevaluation (e.hom (x i))
-        ((Scheme.ΓSpecIso Γ(Z, ⊤)).inv (φ a)) :=
+    have h₁ : e1.symm (Z.Γevaluation (x i) (φ a)) = (AlgebraicGeometry.Spec Γ(Z, ⊤)).Γevaluation (e.hom (x i))
+        ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z, ⊤)).inv (φ a)) :=
       e1.symm_apply_eq.mpr hn.symm
-    have h₂ : (Scheme.ΓSpecIso Γ(Z, ⊤)).inv ≫ (Spec Γ(Z, ⊤)).Γevaluation (e.hom (x i)) ≫
-        (Scheme.Spec.residueFieldIso Γ(Z, ⊤) (e.hom (x i))).hom =
+    have h₂ : (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z, ⊤)).inv ≫ (AlgebraicGeometry.Spec Γ(Z, ⊤)).Γevaluation (e.hom (x i)) ≫
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso Γ(Z, ⊤) (e.hom (x i))).hom =
           CommRingCat.ofHom (algebraMap Γ(Z, ⊤) (m i).asIdeal.ResidueField) := by
       rw [← Category.assoc, ← Iso.eq_comp_inv]
-      exact (Scheme.Spec.algebraMap_residueFieldIso_inv _ _).symm
+      exact (AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv _ _).symm
     change _ = e2 (e1.symm (Z.Γevaluation (x i) (φ a)))
     rw [h₁]
     exact (congrArg (fun f => f.hom (φ a)) h₂).symm
@@ -181,3 +183,4 @@ public theorem sum_finrank_residueField_le_of_degree_le
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -202,8 +202,8 @@ private theorem exists_compactOpen_openDiff_le_of_isCompact {E : Set X}
   -- The part of `Eᶜ` outside `W` is constructible and misses `W \ E`.
   set D : Set X := Eᶜ \ W with hDdef
   have hDcompact : @IsCompact X (constructibleTopology X) D :=
-    (_root_.IsConstructible.isClosed_constructibleTopology
-      (hE.compl.sdiff (hWc.isConstructible hWo))).isCompact_constructibleTopology
+    (IsClosed.isCompact_constructibleTopology (IsConstructible.isClosed_constructibleTopology
+      (hE.compl.sdiff (hWc.isConstructible hWo))))
   have hnotGen : ∀ y ∈ D, y ∉ SpectralSubset.generalizationsOf E := fun y hy hgen ↦
     hy.2 ((Set.ext_iff.1 hVeq ⟨y, hy.1⟩).1 (hV hgen))
   -- Each point of `D` is avoided by a quasi-compact open neighbourhood of `E`.
@@ -286,7 +286,7 @@ theorem initial_complementOpenNhdsFunctor {E : Set X} (hE : Topology.IsConstruct
       exact ⟨CostructuredArrow.mk ((complementOpenNhdsFunctor E).map (homOfLE hca) ≫ a.hom),
         CostructuredArrow.homMk (homOfLE hca) rfl,
         CostructuredArrow.homMk (homOfLE hcb)
-          (ObjectProperty.hom_ext _ (Subsingleton.elim _ _)), trivial⟩
+          (ObjectProperty.hom_ext _ (Subsingleton.elim _ _)), _root_.trivial⟩
     · rw [Category.id_comp, Category.id_comp]
       exact CostructuredArrow.hom_ext _ _ (Subsingleton.elim _ _)
   have : IsCofiltered (CostructuredArrow (complementOpenNhdsFunctor E) V) := IsCofiltered.mk
@@ -299,14 +299,14 @@ end Cofinal
 section Main
 
 variable {X : TopCat.{u}} [SpectralSpace X] (E : Set X)
-  [HasExt.{u} (Sheaf (Opens.grothendieckTopology (TopCat.of (Eᶜ : Set X))) AddCommGrpCat.{u})]
-  [HasExt.{u} (Sheaf (Opens.grothendieckTopology
+  [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of (Eᶜ : Set X))) AddCommGrpCat.{u})]
+  [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology
     (TopCat.of (complementGeneralizations E))) AddCommGrpCat.{u})]
 
 /-- The diagram `U ↦ H^p(U \ E, F|_{U \ E})` over the quasi-compact open neighbourhoods of `E`,
 formed inside the subspace `Eᶜ`. -/
 abbrev complementNeighborhoodCohomology
-    (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (p : ℕ) :
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (p : ℕ) :
     (SpectralSubset.CompactOpenNeighborhood E)ᵒᵖ ⥤ AddCommGrpCat.{u} :=
   (complementOpenNhdsFunctor E).op ⋙
     openNeighborhoodCohomology (complementGeneralizations E)
@@ -319,7 +319,7 @@ subset `W \ E` of the spectral space `Eᶜ`, precomposed with the passage from t
 the quasi-compact open neighbourhoods of `E` to the colimit over all open neighbourhoods of
 `W \ E` in `Eᶜ`. -/
 def cohomologyOfComplementGeneralizationsMap
-    (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (p : ℕ) :
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (p : ℕ) :
     colimit (complementNeighborhoodCohomology E F p) ⟶
       (((restrictionFunctor (TopCat.of (Eᶜ : Set X)) (complementGeneralizations E)).obj
         ((restrictionFunctor X (Eᶜ : Set X)).obj F)).cohomologyPresheaf p).obj (op ⊤) :=
@@ -338,7 +338,7 @@ specialize to a point of `E`. Then for every `p` the canonical map
 is an isomorphism. -/
 @[stacks 0A3D "cohomology_of_complements"]
 theorem isIso_cohomologyOfComplementGeneralizationsMap (hE : Topology.IsConstructible E)
-    (hEc : IsCompact E) (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (p : ℕ) :
+    (hEc : IsCompact E) (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (p : ℕ) :
     IsIso (cohomologyOfComplementGeneralizationsMap E F p) := by
   have : SpectralSpace (TopCat.of (Eᶜ : Set X)) := spectralSpace_complement hE
   have : (complementOpenNhdsFunctor E).Initial := initial_complementOpenNhdsFunctor hE hEc

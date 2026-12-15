@@ -70,14 +70,14 @@ with `i` a closed immersion and `Z`, `X'` Tor independent over `X`, the derived 
 its pushforward in degree `0`, and `Lg^*𝒪_Z[0] = 𝒪_{Z'}[0]`. -/
 def derivedPullbackSinglePushforwardUnitIsoOfTorIndependent {Z' X' Z X : Scheme.{u}}
     {i' : Z' ⟶ X'} {g : Z' ⟶ Z} {f : X' ⟶ X} {i : Z ⟶ X} (sq : IsPullback i' g f i)
-    [IsClosedImmersion i] (h : TorIndependent i f) :
+    [IsClosedImmersion i] (h : AlgebraicGeometry.TorIndependent i f) :
     (Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f.toLRSHom.toShHom).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj
           ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf))) ≅
       (DerivedCategory.singleFunctor X'.Modules 0).obj
           ((Scheme.Modules.pushforward i').obj (SheafOfModules.unit Z'.ringCatSheaf)) := by
   haveI : IsClosedImmersion i' := MorphismProperty.of_isPullback sq.flip inferInstance
-  have hiso := derivedBaseChangeIsoOfTorIndependent sq inferInstance h
+  have hiso := AlgebraicGeometry.derivedBaseChangeIsoOfTorIndependent sq inferInstance h
     ((DerivedCategory.singleFunctor Z.Modules 0).obj (SheafOfModules.unit Z.ringCatSheaf))
   exact (Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f.toLRSHom.toShHom).mapIso
       (Stacks.Thickenings.derivedPushforwardSingleIso i.toLRSHom.toShHom
@@ -137,7 +137,7 @@ theorem isPullback_vertex_lineToBlowupAtInfinity :
 /-- **`𝐏¹_Z` and `E = W_∞ ×_X Z` are Tor independent over `W`**: `E ⟶ W` is the inclusion of
 the exceptional divisor, an effective Cartier divisor pulling back to `(𝐏¹_Z)_∞`. -/
 theorem torIndependent_lineToBlowupAtInfinity_exceptionalFibre :
-    TorIndependent (lineToBlowupAtInfinity i.ker)
+    AlgebraicGeometry.TorIndependent (lineToBlowupAtInfinity i.ker)
       (pullback.fst (modificationProjectionAtInfinity f
         (blowupAtInfinityToProjectiveLineProduct i.ker f)) i ≫
           modificationInclusionAtInfinity f (blowupAtInfinityToProjectiveLineProduct i.ker f)) :=

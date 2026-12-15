@@ -39,11 +39,13 @@ rings, which is the class of **Stacks 0ANG**.
 * [Stacks Project, Tag 0ANG](https://stacks.math.columbia.edu/tag/0ANG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -85,7 +87,7 @@ theorem classIsStableUnderFinitePi_isCountablyWeaklyAdmissible :
     ClassIsStableUnderFinitePi.{u} TopologicalRing.IsCountablyWeaklyAdmissible :=
   fun A _ _ _ _ h ↦ isCountablyWeaklyAdmissible_pi A h
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The assembly of Stacks 0ANG -/
 
@@ -179,3 +181,4 @@ theorem hasProperty_tfae_of_isLocallyCountablyIndexed
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

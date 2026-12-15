@@ -45,11 +45,13 @@ cannot have `G` as its degree-`b` term unless `G` is zero.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe w v u
 
 open CategoryTheory Category Limits Pretriangulated
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 
@@ -57,19 +59,19 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 single complex on `G : A` in degree `n` is the image under `Q` of a morphism of cochain
 complexes. -/
 theorem exists_Q_map_eq_of_isStrictlyLE (M : CochainComplex A ℤ) (n : ℤ) [M.IsStrictlyLE n]
-    (G : A) (φ : Q.obj M ⟶ Q.obj ((HomologicalComplex.single A (ComplexShape.up ℤ) n).obj G)) :
-    ∃ ψ : M ⟶ (HomologicalComplex.single A (ComplexShape.up ℤ) n).obj G, Q.map ψ = φ := by
-  obtain ⟨Y, _, _, g, s, _, rfl⟩ := left_fac_of_isStrictlyLE_of_isStrictlyGE n n φ
+    (G : A) (φ : DerivedCategory.Q.obj M ⟶ DerivedCategory.Q.obj ((HomologicalComplex.single A (ComplexShape.up ℤ) n).obj G)) :
+    ∃ ψ : M ⟶ (HomologicalComplex.single A (ComplexShape.up ℤ) n).obj G, DerivedCategory.Q.map ψ = φ := by
+  obtain ⟨Y, _, _, g, s, _, rfl⟩ := DerivedCategory.left_fac_of_isStrictlyLE_of_isStrictlyGE n n φ
   obtain ⟨G', ⟨e⟩⟩ := Y.exists_iso_single n
   obtain ⟨u, hu⟩ := (CochainComplex.singleFunctor A n).map_surjective (s ≫ e.hom)
-  have : IsIso ((singleFunctor A n).map u) := by
-    change IsIso (Q.map ((CochainComplex.singleFunctor A n).map u))
-    rw [hu, Q.map_comp]
+  have : IsIso ((DerivedCategory.singleFunctor A n).map u) := by
+    change IsIso (DerivedCategory.Q.map ((CochainComplex.singleFunctor A n).map u))
+    rw [hu, DerivedCategory.Q.map_comp]
     infer_instance
-  have : IsIso u := isIso_of_fully_faithful (singleFunctor A n) u
+  have : IsIso u := isIso_of_fully_faithful (DerivedCategory.singleFunctor A n) u
   have hs : s = (CochainComplex.singleFunctor A n).map u ≫ e.inv := by simp [hu]
   refine ⟨g ≫ e.hom ≫ (CochainComplex.singleFunctor A n).map (inv u), ?_⟩
-  rw [← cancel_mono (Q.map s), assoc, IsIso.inv_hom_id, comp_id, ← Q.map_comp]
+  rw [← cancel_mono (DerivedCategory.Q.map s), assoc, IsIso.inv_hom_id, comp_id, ← DerivedCategory.Q.map_comp]
   congr 1
   simp [hs]
 
@@ -82,20 +84,20 @@ concentrated in degrees `[a, b]`, with `C^k ≅ C'^k` for `k ≤ b - 1` and `C^b
 The complex `C` is the mapping cone of a chain map `C'[-1] ⟶ G[-b]` representing the
 inverse rotation of the connecting morphism `L ⟶ G[-b][1]`. -/
 theorem exists_complex_of_distTriang_single (b : ℤ) (G : A) {K L : DerivedCategory A}
-    (f : (singleFunctor A b).obj G ⟶ K) (g : K ⟶ L)
-    (h : L ⟶ ((singleFunctor A b).obj G)⟦(1 : ℤ)⟧)
+    (f : (DerivedCategory.singleFunctor A b).obj G ⟶ K) (g : K ⟶ L)
+    (h : L ⟶ ((DerivedCategory.singleFunctor A b).obj G)⟦(1 : ℤ)⟧)
     (hT : Triangle.mk f g h ∈ distTriang _) (a : ℤ) (hab : a ≤ b) (C' : CochainComplex A ℤ)
-    [C'.IsStrictlyGE a] [C'.IsStrictlyLE (b - 1)] (e : L ≅ Q.obj C') :
+    [C'.IsStrictlyGE a] [C'.IsStrictlyLE (b - 1)] (e : L ≅ DerivedCategory.Q.obj C') :
     ∃ C : CochainComplex A ℤ, C.IsStrictlyGE a ∧ C.IsStrictlyLE b ∧
-      Nonempty (K ≅ Q.obj C) ∧ (∀ k : ℤ, k ≤ b - 1 → Nonempty (C.X k ≅ C'.X k)) ∧
+      Nonempty (K ≅ DerivedCategory.Q.obj C) ∧ (∀ k : ℤ, k ≤ b - 1 → Nonempty (C.X k ≅ C'.X k)) ∧
       Nonempty (C.X b ≅ G) := by
   have : (C'⟦(-1 : ℤ)⟧).IsStrictlyLE b := C'.isStrictlyLE_shift (b - 1) (-1) b (by omega)
-  let e₁ : Q.obj (C'⟦(-1 : ℤ)⟧) ≅ L⟦(-1 : ℤ)⟧ :=
-    (Q.commShiftIso (-1 : ℤ)).app C' ≪≫ (shiftFunctor _ (-1 : ℤ)).mapIso e.symm
+  let e₁ : DerivedCategory.Q.obj (C'⟦(-1 : ℤ)⟧) ≅ L⟦(-1 : ℤ)⟧ :=
+    (DerivedCategory.Q.commShiftIso (-1 : ℤ)).app C' ≪≫ (shiftFunctor _ (-1 : ℤ)).mapIso e.symm
   obtain ⟨ψ, hψ⟩ := exists_Q_map_eq_of_isStrictlyLE (C'⟦(-1 : ℤ)⟧) b G
     (e₁.hom ≫ (Triangle.mk f g h).invRotate.mor₁)
   obtain ⟨E, -, -⟩ := exists_iso_of_arrow_iso _ _
-    (mappingCone_triangle_distinguished ψ) (inv_rot_of_distTriang _ hT)
+    (DerivedCategory.mappingCone_triangle_distinguished ψ) (inv_rot_of_distTriang _ hT)
     (Arrow.isoMk e₁ (Iso.refl _) (hψ.symm.trans (comp_id _).symm))
   let single := HomologicalComplex.single A (ComplexShape.up ℤ) b
   have hX : ∀ k : ℤ, (CochainComplex.mappingCone ψ).X k ≅ C'.X k ⊞ (single.obj G).X k :=
@@ -116,3 +118,4 @@ theorem exists_complex_of_distTriang_single (b : ℤ) (G : A) {K L : DerivedCate
       (by omega)⟩
 
 end DerivedCategory
+end Stacks

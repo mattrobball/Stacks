@@ -53,13 +53,15 @@ for a concrete category to this one, because whiskering with the forgetful funct
 with `prod.map` up to the product comparison maps.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
@@ -70,9 +72,9 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 In sections: a pair of sections of `G₁` and `G₂` over an object of the site is, after restriction
 along a covering family, a pair of images of sections of `F₁` and `F₂`. -/
 instance isLocallySurjective_prodMap {F₁ G₁ F₂ G₂ : Cᵒᵖ ⥤ Type w} (f : F₁ ⟶ G₁) (g : F₂ ⟶ G₂)
-    [IsLocallySurjective J f] [IsLocallySurjective J g] :
-    IsLocallySurjective J (prod.map f g) := by
-  have h₁ : IsLocallySurjective J (prod.map f (𝟙 F₂)) :=
+    [CategoryTheory.Presheaf.IsLocallySurjective J f] [CategoryTheory.Presheaf.IsLocallySurjective J g] :
+    CategoryTheory.Presheaf.IsLocallySurjective J (prod.map f g) := by
+  have h₁ : CategoryTheory.Presheaf.IsLocallySurjective J (prod.map f (𝟙 F₂)) :=
     isLocallySurjective_of_isPullback J (IsPullback.of_prod_fst_with_id f F₂).flip
   have hsq : IsPullback (prod.snd : G₁ ⨯ F₂ ⟶ F₂) (prod.map (𝟙 G₁) g) g
       (prod.snd : G₁ ⨯ G₂ ⟶ G₂) := by
@@ -81,12 +83,13 @@ instance isLocallySurjective_prodMap {F₁ G₁ F₂ G₂ : Cᵒᵖ ⥤ Type w} 
         (by simpa [Category.assoc] using congrArg (· ≫ prod.fst) h₂) h₁)
       (fun _ a b h => ⟨prod.lift (b ≫ prod.fst) a, by simp, ?_⟩)
     exact prod.hom_ext (by simp) (by simpa using h)
-  have h₂ : IsLocallySurjective J (prod.map (𝟙 G₁) g) :=
+  have h₂ : CategoryTheory.Presheaf.IsLocallySurjective J (prod.map (𝟙 G₁) g) :=
     isLocallySurjective_of_isPullback J hsq.flip
   have hfac : prod.map f (𝟙 F₂) ≫ prod.map (𝟙 G₁) g = prod.map f g := by
     rw [prod.map_map, Category.comp_id, Category.id_comp]
-  exact hfac ▸ isLocallySurjective_comp J _ _
+  exact hfac ▸ CategoryTheory.Presheaf.isLocallySurjective_comp J _ _
 
 end CategoryTheory.Presheaf
 
 end
+end Stacks

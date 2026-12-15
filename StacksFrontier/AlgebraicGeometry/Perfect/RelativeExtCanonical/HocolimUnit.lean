@@ -45,9 +45,9 @@ variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShi
 
 /-- **The coprojections of a homotopy colimit are compatible with the transition maps**:
 `fₙ ≫ cₙ₊₁ = cₙ`. -/
-private theorem transition_comp_coprojection_of_isHomotopyColimitWith {F : ℕ ⥤ D}
+private theorem _root_.Stacks.CategoryTheory.Pretriangulated.transition_comp_coprojection_of_isHomotopyColimitWith {F : ℕ ⥤ D}
     [HasCoproduct F.obj] {K : D}
-    {c : ∀ n, F.obj n ⟶ K} (h : IsHomotopyColimitWith F K c) (n : ℕ) :
+    {c : ∀ n, F.obj n ⟶ K} (h : Stacks.CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c) (n : ℕ) :
     F.map (homOfLE (Nat.le_succ n)) ≫ c (n + 1) = c n := by
   obtain ⟨p, q, hT, hc⟩ := h
   have h0 := comp_distTriang_mor_zero₁₂ _ hT
@@ -60,8 +60,8 @@ private theorem transition_comp_coprojection_of_isHomotopyColimitWith {F : ℕ �
 /-- **A compatible family out of the system extends over the homotopy colimit.** If
 `xₙ : Kₙ ⟶ Y` satisfies `fₙ ≫ xₙ₊₁ = xₙ`, there is `x : K ⟶ Y` with `cₙ ≫ x = xₙ` for all `n`.
 The extension is not unique. -/
-theorem IsHomotopyColimitWith.exists_desc {F : ℕ ⥤ D} [HasCoproduct F.obj] {K : D}
-    {c : ∀ n, F.obj n ⟶ K} (h : IsHomotopyColimitWith F K c) {Y : D}
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.IsHomotopyColimitWith.exists_desc {F : ℕ ⥤ D} [HasCoproduct F.obj] {K : D}
+    {c : ∀ n, F.obj n ⟶ K} (h : Stacks.CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c) {Y : D}
     (x : ∀ n, F.obj n ⟶ Y)
     (hx : ∀ n, F.map (homOfLE (Nat.le_succ n)) ≫ x (n + 1) = x n) :
     ∃ y : K ⟶ Y, ∀ n, c n ≫ y = x n := by
@@ -81,9 +81,9 @@ theorem IsHomotopyColimitWith.exists_desc {F : ℕ ⥤ D} [HasCoproduct F.obj] {
 /-- **Isomorphic systems have isomorphic homotopy colimits, compatibly with the coprojections.**
 If `α : F ≅ F'` and `K = hocolim F`, `K' = hocolim F'` with coprojections `c`, `c'`, there is an
 isomorphism `φ : K ≅ K'` with `cₙ ≫ φ = αₙ ≫ c'ₙ`. It is not unique. -/
-theorem IsHomotopyColimitWith.exists_iso_of_iso {F F' : ℕ ⥤ D} [HasCoproduct F.obj]
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.IsHomotopyColimitWith.exists_iso_of_iso {F F' : ℕ ⥤ D} [HasCoproduct F.obj]
     [HasCoproduct F'.obj] {K K' : D} {c : ∀ n, F.obj n ⟶ K} {c' : ∀ n, F'.obj n ⟶ K'}
-    (h : IsHomotopyColimitWith F K c) (h' : IsHomotopyColimitWith F' K' c') (α : F ≅ F') :
+    (h : Stacks.CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c) (h' : Stacks.CategoryTheory.Pretriangulated.IsHomotopyColimitWith F' K' c') (α : F ≅ F') :
     ∃ φ : K ≅ K', ∀ n, c n ≫ φ.hom = α.hom.app n ≫ c' n := by
   obtain ⟨p, q, hT, hc⟩ := h
   obtain ⟨p', q', hT', hc'⟩ := h'
@@ -129,16 +129,16 @@ maps compatible with the transition maps. Then there is `u : E ⟶ Φ(L)` with
 `cₙ ≫ u = uₙ ≫ Φ(dₙ)` for all `n`. -/
 theorem exists_unit_of_isHomotopyColimitWith (Φ : D' ⥤ D)
     {FE : ℕ ⥤ D} [HasCoproduct FE.obj] {E : D} {c : ∀ n, FE.obj n ⟶ E}
-    (hE : IsHomotopyColimitWith FE E c)
+    (hE : CategoryTheory.Pretriangulated.IsHomotopyColimitWith FE E c)
     {FL : ℕ ⥤ D'} [HasCoproduct FL.obj] {L : D'} {d : ∀ n, FL.obj n ⟶ L}
-    (hL : IsHomotopyColimitWith FL L d)
+    (hL : CategoryTheory.Pretriangulated.IsHomotopyColimitWith FL L d)
     (u : ∀ n, FE.obj n ⟶ Φ.obj (FL.obj n))
     (hu : ∀ n, FE.map (homOfLE (Nat.le_succ n)) ≫ u (n + 1) =
       u n ≫ Φ.map (FL.map (homOfLE (Nat.le_succ n)))) :
     ∃ η : E ⟶ Φ.obj L, ∀ n, c n ≫ η = u n ≫ Φ.map (d n) :=
   hE.exists_desc (fun n ↦ u n ≫ Φ.map (d n)) fun n ↦ by
     rw [← Category.assoc, hu n, Category.assoc, ← Φ.map_comp,
-      transition_comp_coprojection_of_isHomotopyColimitWith hL n]
+      CategoryTheory.Pretriangulated.transition_comp_coprojection_of_isHomotopyColimitWith hL n]
 
 end Unit
 
@@ -331,7 +331,7 @@ natural in `N ∈ P`. -/
 def naturalHomEquivOfUnit (Φ : 𝒞 ⥤ 𝒟) (P : ObjectProperty 𝒞) {L : 𝒞} {E : 𝒟}
     (η : E ⟶ Φ.obj L)
     (hη : ∀ N : 𝒞, P N → Function.Bijective (fun ψ : L ⟶ N ↦ η ≫ Φ.map ψ)) :
-    ShiftedHom.NaturalHomEquiv (𝟭 𝒞) Φ L E P where
+    CategoryTheory.ShiftedHom.NaturalHomEquiv (𝟭 𝒞) Φ L E P where
   equiv N hN := Equiv.ofBijective _ (hη N hN)
   naturality _ _ g x := by
     simp only [Equiv.ofBijective_apply, Functor.id_map, Functor.map_comp, Category.assoc]
@@ -350,7 +350,7 @@ naturally in `N ∈ P`. -/
 def naturalHomEquivOfBijectiveMap {𝒟' : Type*} [Category 𝒟'] (Φ : 𝒞 ⥤ 𝒟) (R : 𝒟 ⥤ 𝒟')
     (P : ObjectProperty 𝒞) (A : 𝒟)
     (hR : ∀ N : 𝒞, P N → Function.Bijective (fun x : A ⟶ Φ.obj N ↦ R.map x)) :
-    ShiftedHom.NaturalHomEquiv (Φ ⋙ R) Φ (R.obj A) A P where
+    CategoryTheory.ShiftedHom.NaturalHomEquiv (Φ ⋙ R) Φ (R.obj A) A P where
   equiv N hN := (Equiv.ofBijective _ (hR N hN)).symm
   naturality {N N'} hN hN' g y := by
     apply (hR N' hN').1

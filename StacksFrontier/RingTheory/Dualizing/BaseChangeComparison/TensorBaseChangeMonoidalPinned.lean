@@ -64,9 +64,10 @@ covers a tag.
 * [Stacks Project, Tag 06Y1](https://stacks.math.columbia.edu/tag/06Y1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open CochainComplex.DerivedTensor
 open CochainComplex.DerivedExtensionScalars
 open CochainComplex.ExtendScalars
@@ -231,3 +232,4 @@ end IndependentUniverses
 end Dualizing
 
 end
+end Stacks

@@ -69,13 +69,13 @@ end Stacks.EtaleCohomology
 
 namespace AlgebraicGeometry.EtaleGaloisCovering
 
-variable {X : Scheme.{u}} {H : Type w} [Group H] (G : EtaleGaloisCovering X H)
+variable {X : Scheme.{u}} {H : Type w} [Group H] (G : Stacks.AlgebraicGeometry.EtaleGaloisCovering X H)
   (Λ : Type r) [Ring Λ] (N : Type (max (u + 1) v)) [AddCommGroup N] [Module Λ N]
   (ρ : H →* Module.End Λ N)
 
 /-- **The descent sheaf `D(N)` is locally constant with value `N`**: it is constant on the
 covering, which pulls back to a covering of every étale `X`-scheme. -/
-theorem isLocallyConstantWith_descentSheaf (Q : ModuleCat.{max (u + 1) v} Λ → Prop)
+theorem _root_.Stacks.AlgebraicGeometry.EtaleGaloisCovering.isLocallyConstantWith_descentSheaf (Q : ModuleCat.{max (u + 1) v} Λ → Prop)
     (hQ : Q (ModuleCat.of Λ N)) :
     Stacks.ConstantSheaf.IsLocallyConstantWith Λ X.smallEtaleTopology Q
       (G.descentSheaf Λ N ρ) := by
@@ -87,33 +87,33 @@ theorem isLocallyConstantWith_descentSheaf (Q : ModuleCat.{max (u + 1) v} Λ →
         (G.trivialization Λ N ρ)⟩⟩⟩
 
 /-- **The stalks of a descent sheaf with injective value are injective.** -/
-theorem moduleInjective_sheafFiber_descentSheaf (hN : Module.Injective Λ N)
+theorem _root_.Stacks.AlgebraicGeometry.EtaleGaloisCovering.moduleInjective_sheafFiber_descentSheaf (hN : Module.Injective Λ N)
     (p : GrothendieckTopology.Point.{max (u + 1) v} X.smallEtaleTopology) :
     Module.Injective Λ ((p.sheafFiber (A := ModuleCat.{max (u + 1) v} Λ)).obj
       (G.descentSheaf Λ N ρ)) := by
-  obtain ⟨E, hE, ⟨e⟩⟩ := AlgebraicGeometry.exists_constantValue_iso_sheafFiber p Λ
+  obtain ⟨E, hE, ⟨e⟩⟩ := Stacks.AlgebraicGeometry.exists_constantValue_iso_sheafFiber p Λ
     (fun E : ModuleCat.{max (u + 1) v} Λ ↦ Module.Injective Λ E) (G.descentSheaf Λ N ρ)
     (G.isLocallyConstantWith_descentSheaf Λ N ρ _ hN)
   exact Stacks.EtaleCohomology.moduleInjective_of_iso e hE
 
 /-- **The stalks of the descent sheaf `D(N)` are `N`.** -/
-theorem nonempty_sheafFiber_descentSheaf_iso
+theorem _root_.Stacks.AlgebraicGeometry.EtaleGaloisCovering.nonempty_sheafFiber_descentSheaf_iso
     (p : GrothendieckTopology.Point.{max (u + 1) v} X.smallEtaleTopology) :
     Nonempty ((p.sheafFiber (A := ModuleCat.{max (u + 1) v} Λ)).obj (G.descentSheaf Λ N ρ) ≅
       ModuleCat.of Λ N) := by
-  obtain ⟨E, ⟨hE⟩, ⟨e⟩⟩ := AlgebraicGeometry.exists_constantValue_iso_sheafFiber p Λ
+  obtain ⟨E, ⟨hE⟩, ⟨e⟩⟩ := Stacks.AlgebraicGeometry.exists_constantValue_iso_sheafFiber p Λ
     (fun E : ModuleCat.{max (u + 1) v} Λ ↦ Nonempty (E ≅ ModuleCat.of Λ N))
     (G.descentSheaf Λ N ρ) (G.isLocallyConstantWith_descentSheaf Λ N ρ _ ⟨Iso.refl _⟩)
   exact ⟨e.symm ≪≫ hE⟩
 
 /-- **The value of a descent sheaf isomorphic to a sheaf locally constant with projective values
 is projective**: it is a stalk of that sheaf. -/
-theorem moduleProjective_of_iso_descentSheaf [Nonempty X]
+theorem _root_.Stacks.AlgebraicGeometry.EtaleGaloisCovering.moduleProjective_of_iso_descentSheaf [Nonempty X]
     (F : Sheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) v} Λ))
     (hF : Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ X.smallEtaleTopology F)
     (eF : F ≅ G.descentSheaf Λ N ρ) : Module.Projective Λ N := by
-  let pt := Scheme.residueEtalePoint.{u, v} X (Classical.arbitrary X)
-  obtain ⟨E, hE, ⟨eE⟩⟩ := AlgebraicGeometry.exists_constantValue_iso_sheafFiber pt Λ
+  let pt := Stacks.AlgebraicGeometry.Scheme.residueEtalePoint.{u, v} X (Classical.arbitrary X)
+  obtain ⟨E, hE, ⟨eE⟩⟩ := Stacks.AlgebraicGeometry.exists_constantValue_iso_sheafFiber pt Λ
     (fun E : ModuleCat.{max (u + 1) v} Λ ↦ Module.Projective Λ E) F
     (Stacks.ConstantSheaf.isLocallyConstantWith_projective_of_isFiniteProjectiveLocallyConstant
       (F := F) Λ X.smallEtaleTopology hF)
@@ -127,7 +127,7 @@ namespace Stacks.EtaleCohomology
 
 section Descent
 
-variable {X : Scheme.{u}} {H : Type} [Group H] [Finite H] (G : EtaleGaloisCovering X H)
+variable {X : Scheme.{u}} {H : Type} [Group H] [Finite H] (G : AlgebraicGeometry.EtaleGaloisCovering X H)
   (n : ℕ) [NeZero n]
 
 /-- The group ring `(ℤ/n)[H]` is self-injective. -/
@@ -157,7 +157,7 @@ variable {R : Type} [Ring R] {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j
 /-- The stalk of a zero sheaf at the universe lift of a geometric point vanishes. -/
 private theorem isZero_uliftSheafFiber_obj {Y : Scheme.{u}} {Ω : Type u} [Field Ω] [IsSepClosed Ω]
     (s : Spec (.of Ω) ⟶ Y) {G : EtaleModules.{u, 0} R Y} (hG : IsZero G) :
-    IsZero ((((pointSmallEtale s).ulift.{max (u + 1) 0}).sheafFiber
+    IsZero ((((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) 0} (pointSmallEtale s))).sheafFiber
       (A := ModuleCat.{max (u + 1) 0} R)).obj G) :=
   -- The fibre functor preserves zero morphisms as a left adjoint, whose right adjoint (the
   -- skyscraper sheaf) needs products of these modules indexed by `Type (u + 1)`. Instance search
@@ -169,13 +169,13 @@ private theorem isZero_uliftSheafFiber_obj {Y : Scheme.{u}} {Ω : Type u} [Field
 /-- The stalk of `j_! F` at a geometric point `s ≫ j` is the stalk of `F` at `s`. -/
 def extensionByZeroSheafFiberIso {Ω : Type u} [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ U)
     (F : EtaleModules.{u, 0} R U) :
-    (((pointSmallEtale (s ≫ j)).ulift.{max (u + 1) 0}).sheafFiber
+    (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) 0} (pointSmallEtale (s ≫ j)))).sheafFiber
       (A := ModuleCat.{max (u + 1) 0} R)).obj
         ((etaleModuleExtensionByZero.{u, 0} R j).obj F) ≅
-      (((pointSmallEtale s).ulift.{max (u + 1) 0}).sheafFiber
+      (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) 0} (pointSmallEtale s))).sheafFiber
         (A := ModuleCat.{max (u + 1) 0} R)).obj F :=
   ((etaleModuleInverseImageSheafFiberIso.{u, 0} R j s).app _).symm ≪≫
-    (((pointSmallEtale s).ulift.{max (u + 1) 0}).sheafFiber
+    (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) 0} (pointSmallEtale s))).sheafFiber
       (A := ModuleCat.{max (u + 1) 0} R)).mapIso
       (((etaleModuleInverseImageRestrictionIso.{u, 0} R j).app _) ≪≫
         (asIso ((etaleModuleExtensionByZeroAdj.{u, 0} R j).unit.app F)).symm)
@@ -185,23 +185,23 @@ at a geometric point of `U` the stalk of `j_! F` is that of `F`, at a point of t
 vanishes. -/
 theorem moduleInjective_sheafFiber_extensionByZero (F : EtaleModules.{u, 0} R U)
     (hF : ∀ (Ω : Type u) [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ U),
-      Module.Injective R ((((pointSmallEtale s).ulift.{max (u + 1) 0}).sheafFiber
+      Module.Injective R ((((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) 0} (pointSmallEtale s))).sheafFiber
         (A := ModuleCat.{max (u + 1) 0} R)).obj F))
     {Ω : Type u} [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ X) :
-    Module.Injective R ((((pointSmallEtale s).ulift.{max (u + 1) 0}).sheafFiber
+    Module.Injective R ((((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) 0} (pointSmallEtale s))).sheafFiber
       (A := ModuleCat.{max (u + 1) 0} R)).obj ((etaleModuleExtensionByZero.{u, 0} R j).obj F)) := by
   by_cases hs : s.base default ∈ Set.range j.base
   · obtain ⟨w, hw⟩ := hs
-    obtain ⟨s', rfl⟩ := exists_lift_of_isPreimmersion j s w hw
+    obtain ⟨s', rfl⟩ := AlgebraicGeometry.exists_lift_of_isPreimmersion j s w hw
     exact moduleInjective_of_iso (extensionByZeroSheafFiberIso j s' F).symm (hF Ω s')
   · let C : TopologicalSpace.Closeds X :=
       ⟨(Set.range j.base)ᶜ, j.isOpenEmbedding.isOpen_range.isClosed_compl⟩
     let i := (Scheme.IdealSheafData.vanishingIdeal C).subschemeι
     have hrange : Set.range i.base = (Set.range j.base)ᶜ :=
-      Scheme.IdealSheafData.range_subschemeι_vanishingIdeal C
+      AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal C
     have hij : Set.range j.base = (Set.range i.base)ᶜ := by rw [hrange, compl_compl]
     obtain ⟨z, hz⟩ : s.base default ∈ Set.range i.base := by rwa [hrange]
-    obtain ⟨s'', rfl⟩ := exists_lift_of_isPreimmersion i s z hz
+    obtain ⟨s'', rfl⟩ := AlgebraicGeometry.exists_lift_of_isPreimmersion i s z hz
     exact moduleInjective_of_isZero (IsZero.of_iso (isZero_uliftSheafFiber_obj s''
       (isZero_etaleModuleInverseImage_extensionByZero R i j hij F))
       ((etaleModuleInverseImageSheafFiberIso.{u, 0} R i s'').app _).symm)
@@ -218,11 +218,11 @@ variable {R : Type} [Ring R] {k : Type u} [Field k] (Y : Over (Spec (.of k)))
 each term of the complex `(j_! D)[0]` pulled back to `Y_k̄` has injective stalks. -/
 theorem moduleInjective_sheafFiber_extensionByZeroComplex (D : EtaleModules.{u, 0} R U)
     (hD : ∀ (Ω : Type u) [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ U),
-      Module.Injective R ((((pointSmallEtale s).ulift.{max (u + 1) 0}).sheafFiber
+      Module.Injective R ((((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) 0} (pointSmallEtale s))).sheafFiber
         (A := ModuleCat.{max (u + 1) 0} R)).obj D))
     (x : fieldBaseChange Y kbar) (m : ℤ) :
     Module.Injective R
-      (((residueEtalePoint.{u, 0} (fieldBaseChange Y kbar) x).sheafFiber
+      (((AlgebraicGeometry.Scheme.residueEtalePoint.{u, 0} (fieldBaseChange Y kbar) x).sheafFiber
         (A := ModuleCat.{max (u + 1) 0} R)).obj
           (((etaleModuleInverseImage.{u, 0} R
             (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj
@@ -232,7 +232,7 @@ theorem moduleInjective_sheafFiber_extensionByZeroComplex (D : EtaleModules.{u, 
     (fieldBaseChangeProj Y kbar) _).app _).symm ?_
   by_cases hm : m = 0
   · subst hm
-    exact moduleInjective_of_iso (((pointSmallEtale _).ulift.{max (u + 1) 0}).sheafFiber.mapIso
+    exact moduleInjective_of_iso (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) 0} (pointSmallEtale _))).sheafFiber.mapIso
       ((etaleModuleExtensionByZero.{u, 0} R jU).mapIso
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 D))).symm
       (moduleInjective_sheafFiber_extensionByZero jU D hD _)

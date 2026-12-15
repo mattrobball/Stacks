@@ -113,16 +113,16 @@ attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 variable (X : AlgebraicGeometry.RingedSite.{u + 1, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, u} X)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X)]
   [(sheafTensor.{u + 1, u, u, u, u} X.O).Additive]
   [∀ M, ((sheafTensor.{u + 1, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} X.O) (ComplexShape.up ℤ)]
 
 /-! ### Flat and K-flat representatives bounded above -/
 
-omit [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ),
+omit [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} X.O) (ComplexShape.up ℤ)]
   [(sheafTensor.{u + 1, u, u, u, u} X.O).Additive]
@@ -131,8 +131,8 @@ omit [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ),
 with flat terms and no terms above `a`: the ladder of Stacks 05T7 applied to the flat cover of
 Stacks 03EW (3), whose module universe is that of the structure rings. -/
 theorem exists_flatRepresentative_isStrictlyLE_general
-    (K : RingedSite.DerivedModules.{u + 1, u, u, d} X) (a : ℤ) [K.IsLE a] :
-    ∃ F : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ,
+    (K : AlgebraicGeometry.RingedSite.DerivedModules.{u + 1, u, u, d} X) (a : ℤ) [K.IsLE a] :
+    ∃ F : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ,
       (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1, u, u} (O := X.O) (F.X i)) ∧
         F.IsStrictlyLE a ∧ Nonempty (DerivedCategory.Q.obj F ≅ K) := by
   obtain ⟨P, ⟨eP⟩⟩ : ∃ P, Nonempty (DerivedCategory.Q.obj P ≅ K) :=
@@ -140,7 +140,7 @@ theorem exists_flatRepresentative_isStrictlyLE_general
   have hPLE : P.IsLE a :=
     (DerivedCategory.isLE_Q_obj_iff P a).1
       (DerivedCategory.TStructure.t.isLE_of_iso eP.symm a)
-  let Pr : ObjectProperty (RingedSite.Modules.{u + 1, u, u} X) := fun M =>
+  let Pr : ObjectProperty (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) := fun M =>
     AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1, u, u} (O := X.O) M
   let _ : Pr.ContainsZero :=
     Stacks.SheafOfModules.FlatCoproduct.containsZero_isFlat_ofSize X.O
@@ -157,8 +157,8 @@ theorem exists_flatRepresentative_isStrictlyLE_general
 /-- Every object of `D^{≤ a}(O)` is represented by a K-flat complex with no terms above `a`:
 the representative with flat terms above is K-flat by Stacks 06YQ. -/
 theorem exists_kFlat_isStrictlyLE_representative_general
-    (K : RingedSite.DerivedModules.{u + 1, u, u, d} X) (a : ℤ) [K.IsLE a] :
-    ∃ F : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ,
+    (K : AlgebraicGeometry.RingedSite.DerivedModules.{u + 1, u, u, d} X) (a : ℤ) [K.IsLE a] :
+    ∃ F : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ,
       Stacks.SheafOfModules.IsKFlat X.O F ∧ F.IsStrictlyLE a ∧
         Nonempty (DerivedCategory.Q.obj F ≅ K) := by
   obtain ⟨F, hFflat, hFLE, he⟩ := exists_flatRepresentative_isStrictlyLE_general X K a
@@ -173,7 +173,7 @@ The morphism is factored as `𝒫 ⊗^{𝐋} 𝒬 ⟶ 𝒫 ⊗^{𝐋} ℬ ⟶ �
 shifts the degree of each approximation by the bound of the fixed factor. -/
 private theorem exists_approximation_derivedTensor_general
     (T : DerivedTensorProduct.{u + 1, u, u, d} X)
-    (P Q A B : RingedSite.DerivedModules.{u + 1, u, u, d} X)
+    (P Q A B : AlgebraicGeometry.RingedSite.DerivedModules.{u + 1, u, u, d} X)
     (n m a b : ℤ) (hna : n ≤ a) (hA : A.IsLE a) (hB : B.IsLE b)
     (α : P ⟶ A)
     (hαiso : ∀ j : ℤ, n < j → IsIso ((DerivedCategory.homologyFunctor _ j).map α))
@@ -222,19 +222,19 @@ private theorem exists_approximation_derivedTensor_general
 variable [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
 variable [hSliceDerived : ∀ U : X.C,
-  HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, u} (X.over U))]
+  HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} (X.over U))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory sliceDerived
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasDerivedCategory sliceDerived
 
 variable
   [∀ U : X.C, (sheafTensor.{u + 1, u, u, u, u} (X.over U).O).Additive]
   [∀ (U : X.C) M, ((sheafTensor.{u + 1, u, u, u, u} (X.over U).O).obj M).Additive]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} (X.over U).O) (ComplexShape.up ℤ)]
 
@@ -275,8 +275,8 @@ local instance pcgOverMapColimits {U V : X.C} (g : V ⟶ U) :
   Stacks.SheafOfModules.LocalCokernel.overMap_preservesFiniteColimits
     (R := Tensor.ringSheaf.{u + 1, u, u} X.O) g
 
-omit [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, u} X)]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ),
+omit [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X)]
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} X.O) (ComplexShape.up ℤ)] hSliceDerived
   [(sheafTensor.{u + 1, u, u, u, u} X.O).Additive]
@@ -299,11 +299,11 @@ private theorem kFlat_of_isStrictlyPerfect_general (V : X.C)
     fun i => Stacks.SheafOfModules.isFlat_X_of_isStrictlyPerfect_general
       (Y := X.over V) hP i
 
-omit [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, u} X)]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ),
+omit [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X)]
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} X.O) (ComplexShape.up ℤ)] hSliceDerived
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} (X.over U).O) (ComplexShape.up ℤ)]
   [(sheafTensor.{u + 1, u, u, u, u} X.O).Additive]
@@ -322,8 +322,8 @@ private theorem exists_isZero_X_of_lt_general (V : X.C)
   by_contra h
   exact absurd (hr (by simpa only [Set.mem_ofPred_eq] using h)) (by omega)
 
-omit [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, u} X)]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ),
+omit [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X)]
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} X.O) (ComplexShape.up ℤ)] hSliceDerived
   [(sheafTensor.{u + 1, u, u, u, u} X.O).Additive]
@@ -332,7 +332,7 @@ omit [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, u} X)]
 Restriction preserves the bound, being additive, and the flatness of the terms by Stacks 0E8J,
 so Stacks 06YQ applies on the slice. -/
 private theorem kFlat_restrictComplex_of_isStrictlyLE_general (V : X.C)
-    (A : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ) (a : ℤ) [A.IsStrictlyLE a]
+    (A : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ) (a : ℤ) [A.IsStrictlyLE a]
     (hflat : ∀ i : ℤ,
       AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1, u, u} (O := X.O) (A.X i)) :
     Stacks.SheafOfModules.IsKFlat (X.over V).O (X.restrictComplex A V) := by
@@ -346,7 +346,7 @@ private theorem kFlat_restrictComplex_of_isStrictlyLE_general (V : X.C)
 /-- The local datum carried by an object `V` of the site: a strictly perfect complex of
 `O|_V`-modules which approximates `K|_V` in degrees `> t` in the derived category of the
 slice. -/
-private def HasApproxG (K : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ) (t : ℤ)
+private def HasApproxG (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ) (t : ℤ)
     (V : X.C) : Prop :=
   ∃ P : CochainComplex
       (_root_.SheafOfModules.{u} ((Tensor.ringSheaf.{u + 1, u, u} X.O).over V)) ℤ,
@@ -355,11 +355,11 @@ private def HasApproxG (K : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) 
       (∀ j : ℤ, t < j → IsIso ((DerivedCategory.homologyFunctor _ j).map β)) ∧
         Epi ((DerivedCategory.homologyFunctor _ t).map β)
 
-omit [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, u} X)]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ),
+omit [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X)]
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} X.O) (ComplexShape.up ℤ)]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} (X.over U).O) (ComplexShape.up ℤ)]
   [(sheafTensor.{u + 1, u, u, u, u} X.O).Additive]
@@ -372,7 +372,7 @@ Restriction to a smaller slice is exact, so it preserves strict perfectness and 
 cohomological conditions, and it carries a complex representative of a restriction to a
 complex representative of the smaller restriction. -/
 private theorem hasApproxG_of_arrow
-    (K : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ) (t : ℤ) {V W : X.C}
+    (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ) (t : ℤ) {V W : X.C}
     (g : W ⟶ V) (h : HasApproxG X K t V) : HasApproxG X K t W := by
   obtain ⟨P, hP, β, hiso, hepi⟩ := h
   have := Stacks.SheafOfModules.LocalCokernel.overMap_preservesEpimorphisms
@@ -389,24 +389,24 @@ private theorem hasApproxG_of_arrow
       (Tensor.ringSheaf.{u + 1, u, u} X.O) g hP,
     ((_root_.SheafOfModules.overMap.{u}
       (Tensor.ringSheaf.{u + 1, u, u} X.O) g).mapDerivedCategoryFactors.app P).inv ≫
-      F.map β ≫ (RingedSite.restrictComplexOverMapIso X K g).hom, ?_, ?_⟩
+      F.map β ≫ (AlgebraicGeometry.RingedSite.restrictComplexOverMapIso X K g).hom, ?_, ?_⟩
   · intro j hj
     have := hFiso.1 j hj
     have h₁ := ((_root_.SheafOfModules.overMap.{u} (Tensor.ringSheaf.{u + 1, u, u} X.O) g
       ).mapDerivedCategoryFactors.app P).isIso_inv
-    have h₂ := (RingedSite.restrictComplexOverMapIso X K g).isIso_hom
+    have h₂ := (AlgebraicGeometry.RingedSite.restrictComplexOverMapIso X K g).isIso_hom
     rw [Functor.map_comp, Functor.map_comp]
     infer_instance
   · have := hFiso.2
-    have h₂ := (RingedSite.restrictComplexOverMapIso X K g).isIso_hom
+    have h₂ := (AlgebraicGeometry.RingedSite.restrictComplexOverMapIso X K g).isIso_hom
     rw [Functor.map_comp, Functor.map_comp]
     exact epi_comp' (IsIso.epi_of_iso _) (epi_comp' hFiso.2 (IsIso.epi_of_iso _))
 
-omit [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, u} X)]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ),
+omit [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X)]
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} X.O) (ComplexShape.up ℤ)]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} (X.over U).O) (ComplexShape.up ℤ)]
   [(sheafTensor.{u + 1, u, u, u, u} X.O).Additive]
@@ -417,7 +417,7 @@ omit [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, u} X)]
 /-- A pseudo-coherent complex has, over the members of a covering of any object, a derived
 strictly perfect approximation in the given degree. -/
 private theorem hasApproxG_of_isPseudoCoherentComplexFrom
-    (K : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ) (t : ℤ)
+    (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ) (t : ℤ)
     (hK : X.IsPseudoCoherentComplexFrom K t) (U : X.C) :
     ∃ S : Presieve U, Sieve.generate S ∈ X.J U ∧
       ∀ ⦃V : X.C⦄ (g : V ⟶ U), Sieve.generate S g → HasApproxG X K t V := by
@@ -429,11 +429,11 @@ private theorem hasApproxG_of_isPseudoCoherentComplexFrom
     Stacks.Cohomology.DerivedPullbackOnRingedTopoi.approximation_Q_map α t hiso hepi
   exact hasApproxG_of_arrow X K t u ⟨P, hP, DerivedCategory.Q.map α, h₁, h₂⟩
 
-omit [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, u} X)]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ),
+omit [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X)]
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} X.O) (ComplexShape.up ℤ)]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} (X.over U).O) (ComplexShape.up ℤ)]
   [(sheafTensor.{u + 1, u, u, u, u} X.O).Additive]
@@ -443,17 +443,17 @@ omit [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, u} X)]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- A derived approximation in degree `t` is in particular one in any degree `q ≥ t`. -/
 private theorem HasApproxG.mono
-    {K : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ} {t q : ℤ} {V : X.C}
+    {K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ} {t q : ℤ} {V : X.C}
     (h : HasApproxG X K t V) (htq : t ≤ q) : HasApproxG X K q V := by
   obtain ⟨P, hP, β, hiso, hepi⟩ := h
   exact ⟨P, hP, β, fun j hj => hiso j (by omega),
     DerivedCategory.epi_homologyMap_of_le β t q htq hiso hepi⟩
 
-omit [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, u} X)]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ),
+omit [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X)]
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} X.O) (ComplexShape.up ℤ)]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} (X.over U).O) (ComplexShape.up ℤ)]
   [(sheafTensor.{u + 1, u, u, u, u} X.O).Additive]
@@ -464,19 +464,19 @@ omit [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, u} X)]
 /-- A bound on the cohomology of the restriction of a complex to a slice descends along an
 arrow of the site, restriction between slices being exact. -/
 private theorem isLE_restrictComplex_of_hom_general
-    (K : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ) {V W : X.C} (g : W ⟶ V)
+    (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ) {V W : X.C} (g : W ⟶ V)
     (a : ℤ) (h : (DerivedCategory.Q.obj (X.restrictComplex K V)).IsLE a) :
     (DerivedCategory.Q.obj (X.restrictComplex K W)).IsLE a := by
   have := h
   have := Stacks.Homology.isLE_mapDerivedCategory_obj
     (_root_.SheafOfModules.overMap.{u} (Tensor.ringSheaf.{u + 1, u, u} X.O) g)
     (DerivedCategory.Q.obj (X.restrictComplex K V)) a
-  exact DerivedCategory.TStructure.t.isLE_of_iso (RingedSite.restrictComplexOverMapIso X K g) a
+  exact DerivedCategory.TStructure.t.isLE_of_iso (AlgebraicGeometry.RingedSite.restrictComplexOverMapIso X K g) a
 
-omit [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ),
+omit [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} X.O) (ComplexShape.up ℤ)]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} (X.over U).O) (ComplexShape.up ℤ)]
   [(sheafTensor.{u + 1, u, u, u, u} X.O).Additive]
@@ -486,7 +486,7 @@ omit [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ),
 /-- A bound on the cohomology of a complex of `O`-modules bounds that of its restriction to any
 slice, restriction being exact. -/
 private theorem isLE_restrictComplex_general
-    (K : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ) (V : X.C) (a : ℤ)
+    (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ) (V : X.C) (a : ℤ)
     (h : (DerivedCategory.Q.obj K).IsLE a) :
     (DerivedCategory.Q.obj (X.restrictComplex K V)).IsLE a := by
   have := h
@@ -522,10 +522,10 @@ private theorem exists_sieve_of_locally {C : Type*} [Category C] (J : Grothendie
   obtain ⟨V, g, g', hg', hg, rfl⟩ := hb
   exact (key g' hg').choose_spec.2 g hg
 
-omit [∀ (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ),
+omit [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} X.O) (ComplexShape.up ℤ)]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{u + 1, u, u, u, u} (X.over U).O) (ComplexShape.up ℤ)]
   [(sheafTensor.{u + 1, u, u, u, u} X.O).Additive]
@@ -539,8 +539,8 @@ coverings that
 `AlgebraicGeometry.RingedSite.exists_coveringSieve_approximation_of_derived_general` produces
 over its members, which is covering by transitivity. -/
 private theorem isPseudoCoherentFrom_of_locally_hasApproxG
-    (E : RingedSite.DerivedModules.{u + 1, u, u, d} X) (t : ℤ)
-    (K : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u + 1, u, u, d} X) (t : ℤ)
+    (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ)
     (e : DerivedCategory.Q.obj K ≅ E)
     (h : ∀ U : X.C, ∃ S : Sieve U, S ∈ X.J U ∧
       ∀ ⦃V : X.C⦄ (g : V ⟶ U), S g → HasApproxG X K t V) :
@@ -572,8 +572,8 @@ presentation: a sequential colimit of bounded above complexes of flat `O`-module
 Stacks 06YQ, and so is its restriction to any slice, each stage restricting to a bounded above
 complex of flat modules there. -/
 theorem exists_sliceKFlat_representative_general
-    (K : RingedSite.DerivedModules.{u + 1, u, u, d} X) :
-    ∃ A : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ,
+    (K : AlgebraicGeometry.RingedSite.DerivedModules.{u + 1, u, u, d} X) :
+    ∃ A : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ,
       Stacks.SheafOfModules.IsKFlat X.O A ∧
       (∀ W : X.C, Stacks.SheafOfModules.IsKFlat (X.over W).O (X.restrictComplex A W)) ∧
       Nonempty (DerivedCategory.Q.obj A ≅ K) := by
@@ -616,14 +616,14 @@ theorem exists_sliceKFlat_representative_general
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) W).mapHomologicalComplex
         (ComplexShape.up ℤ)) D).symm
 
-omit [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, u} X)] in
+omit [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X)] in
 /-- **The local step of Stacks 09J9 part (1), over one object of the site.** Over an object `W`
 carrying a strictly perfect approximation of `𝒜|_W` in degree `n` and one of `ℬ|_W` in degree
 `m`, with `𝒜|_W ∈ D^{≤ a}`, `ℬ|_W ∈ D^{≤ b}` and `n ≤ a`, the total tensor complex
 `Tot(𝒜 ⊗_O ℬ)` carries the local datum of degree `t = max (m + a) (n + b)`. -/
 private theorem hasApproxG_tensorComplex
     (TT : ∀ W : X.C, DerivedTensorProduct.{u + 1, u, u, d} (X.over W))
-    (A B : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ) (W : X.C)
+    (A B : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ) (W : X.C)
     (hAW : Stacks.SheafOfModules.IsKFlat (X.over W).O (X.restrictComplex A W))
     (hBW : Stacks.SheafOfModules.IsKFlat (X.over W).O (X.restrictComplex B W))
     (n m a b : ℤ) (hna : n ≤ a)
@@ -668,15 +668,15 @@ the derived tensor product is the total tensor complex, so that complex represen
 theorem isPseudoCoherentFrom_tensor_general
     (T : DerivedTensorProduct.{u + 1, u, u, d} X)
     (TT : ∀ W : X.C, DerivedTensorProduct.{u + 1, u, u, d} (X.over W))
-    (K L : RingedSite.DerivedModules.{u + 1, u, u, d} X) (n m a b : ℤ)
+    (K L : AlgebraicGeometry.RingedSite.DerivedModules.{u + 1, u, u, d} X) (n m a b : ℤ)
     (hK : X.IsPseudoCoherentFrom K n)
     (hKa : ∀ i : ℤ, a < i →
       IsZero ((DerivedCategory.homologyFunctor
-        (RingedSite.Modules.{u + 1, u, u} X) i).obj K))
+        (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) i).obj K))
     (hL : X.IsPseudoCoherentFrom L m)
     (hLb : ∀ j : ℤ, b < j →
       IsZero ((DerivedCategory.homologyFunctor
-        (RingedSite.Modules.{u + 1, u, u} X) j).obj L)) :
+        (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) j).obj L)) :
     X.IsPseudoCoherentFrom ((T.tensor.obj K).obj L) (max (m + a) (n + b)) := by
   have hKLE : K.IsLE a := (DerivedCategory.isLE_iff K a).2 hKa
   have hLLE : L.IsLE b := (DerivedCategory.isLE_iff L b).2 hLb
@@ -691,8 +691,8 @@ theorem isPseudoCoherentFrom_tensor_general
     have := X.isPseudoCoherentFrom_of_isLE ((T.tensor.obj K).obj L)
       (max (m + a) (n + b) - 1)
     simpa only [sub_add_cancel] using this
-  have rep : ∀ (E : RingedSite.DerivedModules.{u + 1, u, u, d} X) (c : ℤ) [E.IsLE c],
-      ∃ A : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ,
+  have rep : ∀ (E : AlgebraicGeometry.RingedSite.DerivedModules.{u + 1, u, u, d} X) (c : ℤ) [E.IsLE c],
+      ∃ A : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ,
         Stacks.SheafOfModules.IsKFlat X.O A ∧
         (∀ W : X.C, Stacks.SheafOfModules.IsKFlat (X.over W).O (X.restrictComplex A W)) ∧
         (DerivedCategory.Q.obj A).IsLE c ∧ Nonempty (DerivedCategory.Q.obj A ≅ E) := by
@@ -736,7 +736,7 @@ and `b`, and the thresholds `n = min (q - b) a` and `m = min (q - a) b` give
 theorem isPseudoCoherent_tensor_general
     (T : DerivedTensorProduct.{u + 1, u, u, d} X)
     (TT : ∀ W : X.C, DerivedTensorProduct.{u + 1, u, u, d} (X.over W))
-    (K L : RingedSite.DerivedModules.{u + 1, u, u, d} X)
+    (K L : AlgebraicGeometry.RingedSite.DerivedModules.{u + 1, u, u, d} X)
     (hK : X.IsPseudoCoherent K) (hL : X.IsPseudoCoherent L) :
     X.IsPseudoCoherent ((T.tensor.obj K).obj L) := by
   classical
@@ -752,7 +752,7 @@ theorem isPseudoCoherent_tensor_general
       (T.tensor.obj K).obj L :=
     (T.comparison A B hAk hBk).symm ≪≫ (T.tensor.mapIso eA).app _ ≪≫
       (T.tensor.obj K).mapIso eB
-  have hle : ∀ (E : CochainComplex (RingedSite.Modules.{u + 1, u, u} X) ℤ) {V : X.C},
+  have hle : ∀ (E : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} X) ℤ) {V : X.C},
       HasApproxG X E 0 V → ∃ c : ℤ, (DerivedCategory.Q.obj (X.restrictComplex E V)).IsLE c := by
     rintro E V ⟨P, hP, β, hiso, -⟩
     obtain ⟨c, hc⟩ := exists_isZero_X_of_lt_general X V P hP

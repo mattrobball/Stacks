@@ -68,9 +68,11 @@ injective hulls.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Module
+open scoped _root_.Module
 
 universe u v w
 
@@ -739,3 +741,4 @@ lemma injective_iff_isIso_essentialMono
         (((ModuleCat.mono_iff_injective i).1 hi).comp ULift.moduleEquiv.symm.injective) h
 
 end Module
+end Stacks

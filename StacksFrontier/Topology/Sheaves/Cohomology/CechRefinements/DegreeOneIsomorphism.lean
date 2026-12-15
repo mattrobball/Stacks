@@ -110,7 +110,7 @@ variable {A : Type w} [Category.{t} A] [Abelian A] {Y : A} (J : InjectiveResolut
 /-- The inclusion of an object into the degree-zero term of an injective resolution exhibits
 the object as the kernel of the first differential of the resolution. -/
 def inclusionZero_isKernel :
-    IsLimit (KernelFork.ofι J.inclusionZero
+    IsLimit (KernelFork.ofι (CategoryTheory.InjectiveResolution.inclusionZero J)
       (CategoryTheory.InjectiveResolution.inclusionZero_comp_d J)) := by
   have hzS : ∀ i j : ℤ, ((CochainComplex.singleFunctor A 0).obj Y).d i j = 0 :=
     fun i j ↦ CochainComplex.singleFunctor_obj_d Y 0 i j
@@ -139,7 +139,7 @@ def inclusionZero_isKernel :
   have hwv : IsIso wv := by
     dsimp only [wv]
     infer_instance
-  have hfac : wv ≫ J.cochainComplex.iCycles 0 = J.inclusionZero := by
+  have hfac : wv ≫ J.cochainComplex.iCycles 0 = (CategoryTheory.InjectiveResolution.inclusionZero J) := by
     dsimp only [wv, CategoryTheory.InjectiveResolution.inclusionZero]
     simp
   exact IsLimit.ofIsoLimit (J.cochainComplex.cyclesIsKernel 0 1 (by simp))
@@ -147,13 +147,13 @@ def inclusionZero_isKernel :
 
 /-- The inclusion of an object into the degree-zero term of an injective resolution is a
 monomorphism. -/
-theorem mono_inclusionZero : Mono J.inclusionZero :=
+theorem mono_inclusionZero : Mono (CategoryTheory.InjectiveResolution.inclusionZero J) :=
   mono_of_isLimit_fork (inclusionZero_isKernel J)
 
 /-- An object is the kernel of the first differential of an injective resolution: the sequence
 `Y ⟶ J⁰ ⟶ J¹` is exact. -/
 theorem inclusionZero_exact :
-    (ShortComplex.mk J.inclusionZero (J.cochainComplex.d 0 1)
+    (ShortComplex.mk (CategoryTheory.InjectiveResolution.inclusionZero J) (J.cochainComplex.d 0 1)
       (CategoryTheory.InjectiveResolution.inclusionZero_comp_d J)).Exact :=
   ShortComplex.exact_of_f_is_kernel _ (inclusionZero_isKernel J)
 
@@ -161,7 +161,7 @@ theorem inclusionZero_exact :
 first differential to a pair of composable morphisms with zero composite. -/
 private theorem map_inclusionZero_comp_map_d {B : Type*} [Category B] [Preadditive B]
     (C : A ⥤ B) [C.PreservesZeroMorphisms] :
-    C.map J.inclusionZero ≫ C.map (J.cochainComplex.d 0 1) = 0 := by
+    C.map (CategoryTheory.InjectiveResolution.inclusionZero J) ≫ C.map (J.cochainComplex.d 0 1) = 0 := by
   rw [← C.map_comp, CategoryTheory.InjectiveResolution.inclusionZero_comp_d, Functor.map_zero]
 
 end Resolution
@@ -454,10 +454,10 @@ private theorem mono_homologyMap_cechResolutionComparison_beta (U : OpenCoverSet
   have hC0 := preservesFiniteLimits_cechIntEval.{v} U 0
   have hC1 := preservesFiniteLimits_cechIntEval.{v} U 1
   have hmono := mono_inclusionZero J
-  have hf1 : Mono ((C.map J.inclusionZero).f 1) :=
+  have hf1 : Mono ((C.map (CategoryTheory.InjectiveResolution.inclusionZero J)).f 1) :=
     (C ⋙ HomologicalComplex.eval AddCommGrpCat.{max u v} (ComplexShape.up ℤ) 1).map_mono _
   exact mono_homologyMap_total_of_kernel _ (cechBicomplex_isZero_of_neg.{v} U J)
-    (C.map J.inclusionZero) (map_inclusionZero_comp_map_d J _)
+    (C.map (CategoryTheory.InjectiveResolution.inclusionZero J)) (map_inclusionZero_comp_map_d J _)
     (KernelFork.mapIsLimit _ (inclusionZero_isKernel J)
       (C ⋙ HomologicalComplex.eval AddCommGrpCat.{max u v} (ComplexShape.up ℤ) 0)) r.β r.β_f
 
@@ -495,16 +495,16 @@ theorem mono_cechCohomologyToCohomology_one (U : OpenCoverSet X)
       (DerivedCategory.homologyFunctor AddCommGrpCat.{max u v} 1).map
           (DerivedCategory.Q.map r.β) ≫
         (DerivedCategory.homologyFunctor AddCommGrpCat.{max u v} 1).map
-          (r.αIso.inv ≫ (InjectiveResolution.of G).toRightDerived
+          (r.αIso.inv ≫ (CategoryTheory.InjectiveResolution.toRightDerived (J := (InjectiveResolution.of G))
             ((sheafSections (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}).obj
-              (op (⊤ : Opens X)))) :=
+              (op (⊤ : Opens X))))) :=
     (congrArg (DerivedCategory.homologyFunctor AddCommGrpCat.{max u v} 1).map
         r.comparison).trans
       ((DerivedCategory.homologyFunctor AddCommGrpCat.{max u v} 1).map_comp _ _)
   have hm2 : Mono ((DerivedCategory.homologyFunctor AddCommGrpCat.{max u v} 1).map
-      (r.αIso.inv ≫ (InjectiveResolution.of G).toRightDerived
+      (r.αIso.inv ≫ (CategoryTheory.InjectiveResolution.toRightDerived (J := (InjectiveResolution.of G))
         ((sheafSections (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}).obj
-          (op (⊤ : Opens X))))) := inferInstance
+          (op (⊤ : Opens X)))))) := inferInstance
   rw [hcc]
   exact mono_comp' hQ hm2
 
@@ -649,7 +649,7 @@ theorem exists_cechCohomologyToCohomology_preimage
     (op (⊤ : Opens X))
   let J := InjectiveResolution.of G
   let R := (Γ.mapHomologicalComplex (ComplexShape.up ℤ)).obj J.cochainComplex
-  let ρ := J.toRightDerived Γ
+  let ρ := (CategoryTheory.InjectiveResolution.toRightDerived (J := J) Γ)
   have hΦ : IsIso (q.inv.app R ≫ H.map ρ) := inferInstance
   obtain ⟨t, ht⟩ := (AddCommGrpCat.epi_iff_surjective (R.homologyπ 1)).mp inferInstance
     (inv (q.inv.app R ≫ H.map ρ) y)
@@ -670,12 +670,12 @@ theorem exists_cechCohomologyToCohomology_preimage
   have hC2 := preservesFiniteLimits_cechIntEval.{v} U 2
   have hmono := mono_inclusionZero J
   have hf2 : Mono (((CechSite.cechComplexIntFunctor.{v} (Opens.grothendieckTopology X)
-      (hypercover U)).map J.inclusionZero).f 2) :=
+      (hypercover U)).map (CategoryTheory.InjectiveResolution.inclusionZero J)).f 2) :=
     (CechSite.cechComplexIntFunctor.{v} (Opens.grothendieckTopology X) (hypercover U) ⋙
       HomologicalComplex.eval AddCommGrpCat.{max u v} (ComplexShape.up ℤ) 2).map_mono _
   obtain ⟨x, hx⟩ := exists_homologyMap_preimage_of_vertical_lift _
     ((CechSite.cechComplexIntFunctor.{v} (Opens.grothendieckTopology X)
-      (hypercover U)).map J.inclusionZero)
+      (hypercover U)).map (CategoryTheory.InjectiveResolution.inclusionZero J))
     (map_inclusionZero_comp_map_d J _)
     ((inclusionZero_exact J).map_of_mono_of_preservesKernel
       (CechSite.cechComplexIntFunctor.{v} (Opens.grothendieckTopology X) (hypercover U) ⋙

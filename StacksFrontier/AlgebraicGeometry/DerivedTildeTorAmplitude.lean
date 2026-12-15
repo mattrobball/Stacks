@@ -85,23 +85,25 @@ exposed, so the existential form of finite Tor dimension is read off it through
 * [Stacks Project, Tag 01I8](https://stacks.math.columbia.edu/tag/01I8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R : CommRingCat.{u}}
 
 /-- The associated sheaf of an `R`-module on `Spec R` is zero exactly when the module is: the
 associated-sheaf functor is additive and faithful. -/
-private theorem isZero_tilde_iff (M : ModuleCat.{u} R) : IsZero (tilde M) ↔ IsZero M := by
-  refine ⟨fun h => ?_, fun h => Functor.map_isZero (tilde.functor R) h⟩
+private theorem isZero_tilde_iff (M : ModuleCat.{u} R) : IsZero (AlgebraicGeometry.tilde M) ↔ IsZero M := by
+  refine ⟨fun h => ?_, fun h => Functor.map_isZero (AlgebraicGeometry.tilde.functor R) h⟩
   rw [IsZero.iff_id_eq_zero]
-  refine Functor.map_injective (tilde.functor R) ?_
+  refine Functor.map_injective (AlgebraicGeometry.tilde.functor R) ?_
   rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_zero]
   exact h.eq_of_src _ _
 
@@ -113,9 +115,9 @@ private theorem tildeTensorSheafMap_id {M M' : ModuleCat.{u} R} (f : M ⟶ M')
     (N : ModuleCat.{u} R) :
     tildeTensorSheafMap R f (𝟙 N) =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (specCommRingSheaf R)).map
-        (tilde.map f)).app (tilde N) := by
+        (AlgebraicGeometry.tilde.map f)).app (AlgebraicGeometry.tilde N) := by
   unfold tildeTensorSheafMap Stacks.SheafOfModules.Tensor.sheafTensor
-  rw [tilde.map_id]
+  rw [AlgebraicGeometry.tilde.map_id]
   rfl
 
 /-- An integer lies outside `[a, b]` exactly when it is below `a` or above `b`. -/
@@ -133,7 +135,7 @@ public def tildeTensorRowIso (P : CochainComplex (ModuleCat.{u} R) ℤ)
     tildeComplexMod (StacksDraft.TorAmplitude.Termwise.tensorComplex P N) ≅
       CochainComplex.KFlatBifunctor.rowComplex
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (specCommRingSheaf R))
-        (tildeComplexMod P) (tilde N) :=
+        (tildeComplexMod P) (AlgebraicGeometry.tilde N) :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n => tildeTensorIso R (P.X n) N)
     (fun i j _ => by
@@ -150,15 +152,15 @@ Stacks 08DV, and tensoring with a complex concentrated in degree zero is termwis
 private def derivedTensorTildeIso
     (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : CochainComplex.KFlat.{u, u} P)
     (N : ModuleCat.{u} R) :
-    ((Stacks.Cohomology.TorAmplitude.derTensor (Spec R).toRingedSpace).tensor.obj
+    ((Stacks.Cohomology.TorAmplitude.derTensor (AlgebraicGeometry.Spec R).toRingedSpace).tensor.obj
           (DerivedCategory.Q.obj (tildeComplexMod P))).obj
-        ((DerivedCategory.singleFunctor (OXMod.{u} (Spec R).toRingedSpace) 0).obj (tilde N)) ≅
+        ((DerivedCategory.singleFunctor (OXMod.{u} (AlgebraicGeometry.Spec R).toRingedSpace) 0).obj (AlgebraicGeometry.tilde N)) ≅
       DerivedCategory.Q.obj
         (tildeComplexMod (StacksDraft.TorAmplitude.Termwise.tensorComplex P N)) :=
-  ((Stacks.Cohomology.TorAmplitude.derTensor (Spec R).toRingedSpace).tensor.obj
+  ((Stacks.Cohomology.TorAmplitude.derTensor (AlgebraicGeometry.Spec R).toRingedSpace).tensor.obj
         (DerivedCategory.Q.obj (tildeComplexMod P))).mapIso
-      ((DerivedCategory.singleFunctorIsoCompQ _ 0).app (tilde N)) ≪≫
-    (Stacks.Cohomology.TorAmplitude.derTensor (Spec R).toRingedSpace).comparisonLeft
+      ((DerivedCategory.singleFunctorIsoCompQ _ 0).app (AlgebraicGeometry.tilde N)) ≪≫
+    (Stacks.Cohomology.TorAmplitude.derTensor (AlgebraicGeometry.Spec R).toRingedSpace).comparisonLeft
       (tildeComplexMod P) _ (kFlat_tilde P hP) ≪≫
     DerivedCategory.Q.mapIso (CochainComplex.KFlatBifunctor.totalSingleIso _ _ _) ≪≫
     DerivedCategory.Q.mapIso (tildeTensorRowIso P N).symm
@@ -180,36 +182,36 @@ family on any quasi-separated scheme. -/
 theorem hasTorAmplitudeCanonical_of_tilde_tests
     (M : DerivedCategory (ModuleCat.{u} R)) (a b : ℤ)
     (hE : ∀ (N : ModuleCat.{u} R) (i : ℤ), i ∉ Set.Icc a b →
-      IsZero ((DerivedCategory.homologyFunctor (OXMod.{u} (Spec R).toRingedSpace) i).obj
-        (((Stacks.Cohomology.TorAmplitude.derTensor (Spec R).toRingedSpace).tensor.obj
-            ((tilde.functor R).mapDerivedCategory.obj M)).obj
-          ((DerivedCategory.singleFunctor (OXMod.{u} (Spec R).toRingedSpace) 0).obj (tilde N))))) :
+      IsZero ((DerivedCategory.homologyFunctor (OXMod.{u} (AlgebraicGeometry.Spec R).toRingedSpace) i).obj
+        (((Stacks.Cohomology.TorAmplitude.derTensor (AlgebraicGeometry.Spec R).toRingedSpace).tensor.obj
+            ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M)).obj
+          ((DerivedCategory.singleFunctor (OXMod.{u} (AlgebraicGeometry.Spec R).toRingedSpace) 0).obj (AlgebraicGeometry.tilde N))))) :
     StacksDraft.TorAmplitude.HasTorAmplitudeCanonical R M a b := by
   have hunit : ∀ i : ℤ, i ∉ Set.Icc a b →
-      IsZero ((DerivedCategory.homologyFunctor (OXMod.{u} (Spec R).toRingedSpace) i).obj
-        ((tilde.functor R).mapDerivedCategory.obj M)) := by
+      IsZero ((DerivedCategory.homologyFunctor (OXMod.{u} (AlgebraicGeometry.Spec R).toRingedSpace) i).obj
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M)) := by
     intro i hi
     refine (hE (ModuleCat.of R R) i hi).of_iso
-      ((DerivedCategory.homologyFunctor (OXMod.{u} (Spec R).toRingedSpace) i).mapIso ?_)
+      ((DerivedCategory.homologyFunctor (OXMod.{u} (AlgebraicGeometry.Spec R).toRingedSpace) i).mapIso ?_)
     exact (Stacks.Cohomology.TorAmplitude.BoundedFlatRepresentative.derivedTensorUnitIso
-        ((tilde.functor R).mapDerivedCategory.obj M)).symm ≪≫
-      (((Stacks.Cohomology.TorAmplitude.derTensor (Spec R).toRingedSpace).tensor.obj
-        ((tilde.functor R).mapDerivedCategory.obj M)).mapIso
-          ((DerivedCategory.singleFunctorIsoCompQ _ 0).app (tilde (ModuleCat.of R R))).symm)
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M)).symm ≪≫
+      (((Stacks.Cohomology.TorAmplitude.derTensor (AlgebraicGeometry.Spec R).toRingedSpace).tensor.obj
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M)).mapIso
+          ((DerivedCategory.singleFunctorIsoCompQ _ 0).app (AlgebraicGeometry.tilde (ModuleCat.of R R))).symm)
   have hMLE : M.IsLE b := by
     rw [DerivedCategory.isLE_iff]
     intro i hi
     refine (isZero_tilde_iff _).mp
       ((hunit i (notMem_Icc_iff_lt_or_lt.2 (by omega))).of_iso ?_)
     exact ((StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
-      (tilde.functor R) i).app M).symm
+      (AlgebraicGeometry.tilde.functor R) i).app M).symm
   obtain ⟨C, hCLE, ⟨eC⟩⟩ := DerivedCategory.exists_iso_Q_obj_of_isLE M b
   have := hCLE
   obtain ⟨P, m, π, hPLE, hPproj, hπ⟩ :=
     StacksDraft.TorAmplitude.exists_projective_resolution C b
   have := hPLE
   have := hπ
-  have hP : P.KFlat :=
+  have hP : (Stacks.CochainComplex.KFlat P) :=
     StacksDraft.TorAmplitude.kFlat_of_isStrictlyLE_projective P m hPproj
   have hflat : ∀ i : ℤ, Module.Flat R (P.X i) := fun i => by
     have := hPproj i; infer_instance
@@ -226,24 +228,24 @@ theorem hasTorAmplitudeCanonical_of_tilde_tests
     (StacksDraft.TorAmplitude.canonicalTensorComparison R)
     (StacksDraft.TorAmplitude.canonicalTensorIsLeftDerived R) P hbounded hflat a b]
   intro N i hi
-  have eT : (tilde.functor R).mapDerivedCategory.obj M ≅
+  have eT : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M ≅
       DerivedCategory.Q.obj (tildeComplexMod P) :=
-    (tilde.functor R).mapDerivedCategory.mapIso eP.symm ≪≫
-      (tilde.functor R).mapDerivedCategoryFactors.app P
+    (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.mapIso eP.symm ≪≫
+      (AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app P
   have hz := hE N i (notMem_Icc_iff_lt_or_lt.2 hi)
   have hz2 : IsZero ((DerivedCategory.homologyFunctor
-      (OXMod.{u} (Spec R).toRingedSpace) i).obj
+      (OXMod.{u} (AlgebraicGeometry.Spec R).toRingedSpace) i).obj
       (DerivedCategory.Q.obj
         (tildeComplexMod (StacksDraft.TorAmplitude.Termwise.tensorComplex P N)))) :=
     hz.of_iso ((DerivedCategory.homologyFunctor _ i).mapIso
       ((derivedTensorTildeIso P hP N).symm ≪≫
-        ((Stacks.Cohomology.TorAmplitude.derTensor (Spec R).toRingedSpace).tensor.mapIso
-          eT.symm).app ((DerivedCategory.singleFunctor _ 0).obj (tilde N))))
+        ((Stacks.Cohomology.TorAmplitude.derTensor (AlgebraicGeometry.Spec R).toRingedSpace).tensor.mapIso
+          eT.symm).app ((DerivedCategory.singleFunctor _ 0).obj (AlgebraicGeometry.tilde N))))
   refine (isZero_tilde_iff _).mp (hz2.of_iso ?_)
-  exact ((DerivedCategory.homologyFunctorFactors (OXMod.{u} (Spec R).toRingedSpace) i).app
+  exact ((DerivedCategory.homologyFunctorFactors (OXMod.{u} (AlgebraicGeometry.Spec R).toRingedSpace) i).app
       (tildeComplexMod (StacksDraft.TorAmplitude.Termwise.tensorComplex P N)) ≪≫
     (StacksDraft.PseudoCoherence.mapHomologicalComplexCompHomologyFunctorIso
-      (tilde.functor R) i).app
+      (AlgebraicGeometry.tilde.functor R) i).app
         (StacksDraft.TorAmplitude.Termwise.tensorComplex P N)).symm
 
 /-- **The module side of Stacks 08E9 (1) implies the sheaf side.** If `M` has Tor amplitude in
@@ -255,18 +257,18 @@ representing `M̃`, which is what Stacks 08CI asks for. -/
 private theorem hasTorAmplitude_tilde_of_hasTorAmplitudeCanonical
     (M : DerivedCategory (ModuleCat.{u} R)) (a b : ℤ)
     (hM : StacksDraft.TorAmplitude.HasTorAmplitudeCanonical R M a b) :
-    Stacks.Cohomology.TorAmplitude.HasTorAmplitude (Spec R).toRingedSpace
-      ((tilde.functor R).mapDerivedCategory.obj M) a b := by
+    Stacks.Cohomology.TorAmplitude.HasTorAmplitude (AlgebraicGeometry.Spec R).toRingedSpace
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M) a b := by
   obtain ⟨P, hPflat, hPGE, hPLE, ⟨e⟩⟩ :=
     (StacksDraft.TorAmplitude.hasTorAmplitudeCanonical_iff_hasFlatRepresentative R M a b).mp hM
   refine Stacks.TorAmplitude.FlatRepresentative.hasTorAmplitude_of_flat_representative
-    (X := (Spec R).toRingedSpace) _ a b (tildeComplexMod P) (fun i => ?_) (fun i hi => ?_)
-    (((tilde.functor R).mapDerivedCategory.mapIso e) ≪≫
-      (tilde.functor R).mapDerivedCategoryFactors.app P).symm
+    (X := (AlgebraicGeometry.Spec R).toRingedSpace) _ a b (tildeComplexMod P) (fun i => ?_) (fun i hi => ?_)
+    (((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.mapIso e) ≪≫
+      (AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app P).symm
   · exact (isFlat_tilde_iff_flat (P.X i)).2 (hPflat i)
   · rcases notMem_Icc_iff_lt_or_lt.1 hi with h | h
-    · exact Functor.map_isZero (tilde.functor R) (P.isZero_of_isStrictlyGE a i h)
-    · exact Functor.map_isZero (tilde.functor R) (P.isZero_of_isStrictlyLE b i h)
+    · exact Functor.map_isZero (AlgebraicGeometry.tilde.functor R) (P.isZero_of_isStrictlyGE a i h)
+    · exact Functor.map_isZero (AlgebraicGeometry.tilde.functor R) (P.isZero_of_isStrictlyLE b i h)
 
 /-- **The sheaf side of Stacks 08E9 (1) implies the module side.** If `M̃` has Tor amplitude in
 `[a, b]` on `Spec R`, then so does `M` over `R`. This is
@@ -274,18 +276,18 @@ private theorem hasTorAmplitude_tilde_of_hasTorAmplitudeCanonical
 sheaves `Ñ`. -/
 private theorem hasTorAmplitudeCanonical_of_hasTorAmplitude_tilde
     (M : DerivedCategory (ModuleCat.{u} R)) (a b : ℤ)
-    (hE : Stacks.Cohomology.TorAmplitude.HasTorAmplitude (Spec R).toRingedSpace
-      ((tilde.functor R).mapDerivedCategory.obj M) a b) :
+    (hE : Stacks.Cohomology.TorAmplitude.HasTorAmplitude (AlgebraicGeometry.Spec R).toRingedSpace
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M) a b) :
     StacksDraft.TorAmplitude.HasTorAmplitudeCanonical R M a b :=
-  hasTorAmplitudeCanonical_of_tilde_tests M a b fun N i hi => hE (tilde N) i hi
+  hasTorAmplitudeCanonical_of_tilde_tests M a b fun N i hi => hE (AlgebraicGeometry.tilde N) i hi
 
 /-- **Stacks 08E9 (1).** Let `X = Spec R` be an affine scheme and let `M` be an object of `D(R)`.
 Then the associated object `M̃` of `D(𝒪_X)` has Tor amplitude in `[a, b]` if and only if `M` has
 Tor amplitude in `[a, b]`. -/
 @[stacks 08E9 "part (1)"]
 theorem hasTorAmplitude_tilde_iff (M : DerivedCategory (ModuleCat.{u} R)) (a b : ℤ) :
-    Stacks.Cohomology.TorAmplitude.HasTorAmplitude (Spec R).toRingedSpace
-        ((tilde.functor R).mapDerivedCategory.obj M) a b ↔
+    Stacks.Cohomology.TorAmplitude.HasTorAmplitude (AlgebraicGeometry.Spec R).toRingedSpace
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M) a b ↔
       StacksDraft.TorAmplitude.HasTorAmplitudeCanonical R M a b :=
   ⟨hasTorAmplitudeCanonical_of_hasTorAmplitude_tilde M a b,
     hasTorAmplitude_tilde_of_hasTorAmplitudeCanonical M a b⟩
@@ -301,15 +303,15 @@ specialisation; the converse is
 `AlgebraicGeometry.hasTorAmplitudeCanonical_of_tilde_tests` followed by Stacks 08E9. No relation
 between `a` and `b` is assumed. -/
 theorem hasTorAmplitude_tilde_iff_tilde_tests (M : DerivedCategory (ModuleCat.{u} R)) (a b : ℤ) :
-    Stacks.Cohomology.TorAmplitude.HasTorAmplitude (Spec R).toRingedSpace
-        ((tilde.functor R).mapDerivedCategory.obj M) a b ↔
+    Stacks.Cohomology.TorAmplitude.HasTorAmplitude (AlgebraicGeometry.Spec R).toRingedSpace
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M) a b ↔
       ∀ (N : ModuleCat.{u} R) (i : ℤ), i ∉ Set.Icc a b →
-        IsZero ((DerivedCategory.homologyFunctor (OXMod.{u} (Spec R).toRingedSpace) i).obj
-          (((Stacks.Cohomology.TorAmplitude.derTensor (Spec R).toRingedSpace).tensor.obj
-              ((tilde.functor R).mapDerivedCategory.obj M)).obj
-            ((DerivedCategory.singleFunctor (OXMod.{u} (Spec R).toRingedSpace) 0).obj
-              (tilde N)))) :=
-  ⟨fun hE N i hi => hE (tilde N) i hi,
+        IsZero ((DerivedCategory.homologyFunctor (OXMod.{u} (AlgebraicGeometry.Spec R).toRingedSpace) i).obj
+          (((Stacks.Cohomology.TorAmplitude.derTensor (AlgebraicGeometry.Spec R).toRingedSpace).tensor.obj
+              ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M)).obj
+            ((DerivedCategory.singleFunctor (OXMod.{u} (AlgebraicGeometry.Spec R).toRingedSpace) 0).obj
+              (AlgebraicGeometry.tilde N)))) :=
+  ⟨fun hE N i hi => hE (AlgebraicGeometry.tilde N) i hi,
     fun hE => hasTorAmplitude_tilde_of_hasTorAmplitudeCanonical M a b
       (hasTorAmplitudeCanonical_of_tilde_tests M a b hE)⟩
 
@@ -318,8 +320,8 @@ Then the associated object `M̃` of `D(𝒪_X)` has finite Tor dimension if and 
 Tor dimension. -/
 @[stacks 08E9 "part (2)"]
 theorem hasFiniteTorDimension_tilde_iff (M : DerivedCategory (ModuleCat.{u} R)) :
-    Stacks.Cohomology.TorAmplitude.HasFiniteTorDimension (Spec R).toRingedSpace
-        ((tilde.functor R).mapDerivedCategory.obj M) ↔
+    Stacks.Cohomology.TorAmplitude.HasFiniteTorDimension (AlgebraicGeometry.Spec R).toRingedSpace
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M) ↔
       StacksDraft.TorAmplitude.HasFiniteTorDimensionCanonical R M :=
   (exists_congr fun a => exists_congr fun b => hasTorAmplitude_tilde_iff M a b).trans
     (StacksDraft.TorAmplitude.hasFiniteTorDimensionCanonical_iff_exists_hasTorAmplitudeCanonical
@@ -328,3 +330,4 @@ theorem hasFiniteTorDimension_tilde_iff (M : DerivedCategory (ModuleCat.{u} R)) 
 end AlgebraicGeometry
 
 end
+end Stacks

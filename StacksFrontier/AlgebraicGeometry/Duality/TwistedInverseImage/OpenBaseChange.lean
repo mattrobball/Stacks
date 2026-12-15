@@ -39,8 +39,8 @@ to `Rf'_*` of an isomorphism.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -151,7 +151,7 @@ def derivedPushforwardDerivedRestrictIso (sq : IsPullback j' f' f j) :
       (Scheme.Modules.pullback j').mapDerivedCategory ⋙ derivedPushforward f' :=
     @Stacks.Cohomology.derivedPushforwardRestrictIso _ _ _ _
       f.toLRSHom.toShHom j'.toLRSHom.toShHom j.toLRSHom.toShHom f'.toLRSHom.toShHom
-      _ _ (isPullback_toShHom j' f' f j sq) _ _ _ _
+      _ _ (AlgebraicGeometry.isPullback_toShHom j' f' f j sq) _ _ _ _
       (derivedPushforward f) (derivedPushforward f')
       (Scheme.Modules.pullback j').mapDerivedCategory
       (Scheme.Modules.pullback j).mapDerivedCategory

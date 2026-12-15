@@ -38,22 +38,24 @@ that functor is essentially surjective, for every quasi-coherent `𝒪_X`-algebr
 * [Stacks Project, Section 000H](https://stacks.math.columbia.edu/tag/000H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The global functions on an étale chart of an algebraic space are at most `2 ^ size` of the
 chart's scheme. -/
 theorem mk_sections_structureRingSheaf_le_two_pow_size (X : AlgebraicSpaces B S hS)
     (W : SmallEtale B S hS X.obj) :
     Cardinal.mk (ToType ((structureRingSheaf B S hS X).obj.obj (op W))) ≤
-      2 ^ (chartScheme W).size :=
+      2 ^ (AlgebraicGeometry.Scheme.size (chartScheme W)) :=
   Scheme.mk_sections_le_two_pow_size
     ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) ⊤
 
@@ -105,3 +107,4 @@ theorem mk_sections_lt_cutoff_of_essSurj (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

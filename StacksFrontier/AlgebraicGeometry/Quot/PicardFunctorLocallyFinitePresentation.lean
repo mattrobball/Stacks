@@ -29,13 +29,15 @@ finite presentation over `B`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section StageFunctor
 
@@ -113,3 +115,4 @@ theorem isLocallyOfFinitePresentation_of_represents_picardFunctor
 end PicardSituation
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -41,9 +41,11 @@ remainder theorem, splitting `G[ab] = G[a] × G[b]` for coprime `a` and `b`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped AddSubgroup
 
 namespace AddCommGroup
+open scoped _root_.AddCommGroup
 
 variable {M : Type*} [AddCommGroup M]
 
@@ -149,18 +151,18 @@ namespace AddSubgroup
 variable {G : Type*} [AddCommGroup G]
 
 /-- An element `x` lies in the `n`-torsion subgroup of `G` if and only if `n • x = 0`. -/
-theorem mem_torsionBy_iff_zsmul {n : ℤ} {x : G} : x ∈ torsionBy G n ↔ n • x = 0 :=
+theorem mem_torsionBy_iff_zsmul {n : ℤ} {x : G} : x ∈ _root_.AddSubgroup.torsionBy G n ↔ n • x = 0 :=
   Submodule.mem_torsionBy_iff ..
 
 /-- For coprime `a` and `b`, the `ab`-torsion of `G` is the product of its `a`- and
 `b`-torsion. -/
 noncomputable def torsionByMulAddEquivProd {a b : ℕ} (hab : a.Coprime b) :
-    torsionBy G (a * b : ℕ) ≃+ torsionBy G a × torsionBy G b :=
+    _root_.AddSubgroup.torsionBy G (a * b : ℕ) ≃+ _root_.AddSubgroup.torsionBy G a × _root_.AddSubgroup.torsionBy G b :=
   let huv : IsCoprime (a : ℤ) b := Nat.isCoprime_iff_coprime.2 hab
   let u := huv.choose
   let v := huv.choose_spec.choose
   have huv' : u * a + v * b = 1 := huv.choose_spec.choose_spec
-  have hab' : ∀ x : torsionBy G (a * b : ℕ), ((a : ℤ) * b) • (x : G) = 0 := fun x => by
+  have hab' : ∀ x : _root_.AddSubgroup.torsionBy G (a * b : ℕ), ((a : ℤ) * b) • (x : G) = 0 := fun x => by
     simp
   { toFun := fun x => (⟨(v * b) • (x : G), mem_torsionBy_iff_zsmul.2 (by
         rw [smul_smul, show (a : ℤ) * (v * b) = v * (a * b) by ring, mul_smul, hab' x,
@@ -195,9 +197,9 @@ noncomputable def torsionByMulAddEquivProd {a b : ℕ} (hab : a.Coprime b) :
 
 /-- For `d ∣ n`, the `d`-torsion of `G[n]` has as many elements as `G[d]`. -/
 theorem natCard_torsionBy_torsionBy_of_dvd {d n : ℕ} (hdn : d ∣ n) :
-    Nat.card (torsionBy (torsionBy G n) d) = Nat.card (torsionBy G d) := by
+    Nat.card (_root_.AddSubgroup.torsionBy (_root_.AddSubgroup.torsionBy G n) d) = Nat.card (_root_.AddSubgroup.torsionBy G d) := by
   refine Nat.card_congr
-    { toFun := fun x => ⟨((x : torsionBy G n) : G), ?_⟩
+    { toFun := fun x => ⟨((x : _root_.AddSubgroup.torsionBy G n) : G), ?_⟩
       invFun := fun y => ⟨⟨y, ?_⟩, ?_⟩
       left_inv := fun x => rfl
       right_inv := fun y => rfl }
@@ -210,28 +212,28 @@ theorem natCard_torsionBy_torsionBy_of_dvd {d n : ℕ} (hdn : d ∣ n) :
 /-- **Stacks Tag 03RP (7), the group-theoretic step.** If `n ≥ 1` and for every divisor `d` of
 `n` the subgroup `G[d]` has `d ^ r` elements, then `G[n] ≅ (ℤ/nℤ)^r`. -/
 theorem nonempty_torsionBy_addEquiv_pi_zmod {r n : ℕ} (hn : 0 < n)
-    (hcard : ∀ d, d ∣ n → Nat.card (torsionBy G d) = d ^ r) :
-    Nonempty (torsionBy G n ≃+ (Fin r → ZMod n)) := by
+    (hcard : ∀ d, d ∣ n → Nat.card (_root_.AddSubgroup.torsionBy G d) = d ^ r) :
+    Nonempty (_root_.AddSubgroup.torsionBy G n ≃+ (Fin r → ZMod n)) := by
   induction n using Nat.recOnPosPrimePosCoprime with
   | zero => omega
   | one =>
-    have : Subsingleton (torsionBy G (1 : ℕ)) := by
+    have : Subsingleton (_root_.AddSubgroup.torsionBy G (1 : ℕ)) := by
       refine ⟨fun x y => ?_⟩
       ext
       have hx := mem_torsionBy_iff_zsmul.1 x.property
       have hy := mem_torsionBy_iff_zsmul.1 y.property
       simp only [Nat.cast_one, one_smul] at hx hy
       rw [hx, hy]
-    have : Unique (torsionBy G (1 : ℕ)) := uniqueOfSubsingleton 0
+    have : Unique (_root_.AddSubgroup.torsionBy G (1 : ℕ)) := uniqueOfSubsingleton 0
     exact ⟨AddEquiv.ofUnique⟩
   | prime_pow p k hp hk =>
     have : Fact p.Prime := ⟨hp⟩
-    have hfin : Finite (torsionBy G (p ^ k : ℕ)) := by
+    have hfin : Finite (_root_.AddSubgroup.torsionBy G (p ^ k : ℕ)) := by
       refine Nat.finite_of_card_ne_zero ?_
       rw [hcard _ dvd_rfl]
       exact pow_ne_zero _ (pow_ne_zero _ hp.ne_zero)
     refine AddCommGroup.nonempty_addEquiv_pi_zmod_prime_pow (p := p) (k := k) (r := r)
-      (fun x => torsionBy.nsmul x) ?_ ?_
+      (fun x => _root_.AddSubgroup.torsionBy.nsmul x) ?_ ?_
     · rw [hcard _ dvd_rfl, ← pow_mul]
     · rw [natCard_torsionBy_torsionBy_of_dvd (dvd_pow_self p hk.ne'),
         hcard _ (dvd_pow_self p hk.ne')]
@@ -244,3 +246,4 @@ theorem nonempty_torsionBy_addEquiv_pi_zmod {r n : ℕ} (hn : 0 < n)
         (AddEquiv.piCongrRight fun _ => (ZMod.chineseRemainder hab).toAddEquiv.symm)))⟩
 
 end AddSubgroup
+end Stacks

@@ -60,9 +60,9 @@ structure sheaf commute; a morphism with these properties acquires a two-sided i
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -306,22 +306,22 @@ section DirectImages
 variable (n : ℕ) (S : Scheme.{u})
 
 /-- `ℙ⁰_S ⟶ S` is an isomorphism: it is the base change of `ℙ⁰_ℤ ⟶ Spec ℤ`, which is one. -/
-instance isIso_projectiveSpaceOver_zero : IsIso (projectiveSpaceOver 0 S ↘ S) := by
+instance isIso_projectiveSpaceOver_zero : IsIso (AlgebraicGeometry.projectiveSpaceOver 0 S ↘ S) := by
   have := Stacks.DeRham.isIso_terminalFrom_projectiveSpaceAtUniverse_of_zero.{u}
-  change IsIso (pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} 0)))
+  change IsIso (pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 0)))
   infer_instance
 
 /-- `R f_*(𝒪_X[0]) ≅ 𝒪_S[0]` for the isomorphism `f : ℙ⁰_S ⟶ S`. -/
 theorem nonempty_derivedPushforward_unit_iso_zero :
-    Nonempty ((Stacks.Duality.derivedPushforward (projectiveSpaceOver 0 S ↘ S)).obj
-        ((DerivedCategory.singleFunctor (projectiveSpaceOver 0 S).Modules 0).obj
-          (SheafOfModules.unit (projectiveSpaceOver 0 S).ringCatSheaf)) ≅
+    Nonempty ((Stacks.Duality.derivedPushforward (AlgebraicGeometry.projectiveSpaceOver 0 S ↘ S)).obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver 0 S).Modules 0).obj
+          (SheafOfModules.unit (AlgebraicGeometry.projectiveSpaceOver 0 S).ringCatSheaf)) ≅
       (DerivedCategory.singleFunctor S.Modules 0).obj (SheafOfModules.unit S.ringCatSheaf)) := by
-  set K := (Stacks.Duality.derivedPushforward (projectiveSpaceOver 0 S ↘ S)).obj
-    ((DerivedCategory.singleFunctor (projectiveSpaceOver 0 S).Modules 0).obj
-      (SheafOfModules.unit (projectiveSpaceOver 0 S).ringCatSheaf))
+  set K := (Stacks.Duality.derivedPushforward (AlgebraicGeometry.projectiveSpaceOver 0 S ↘ S)).obj
+    ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver 0 S).Modules 0).obj
+      (SheafOfModules.unit (AlgebraicGeometry.projectiveSpaceOver 0 S).ringCatSheaf))
   have ht := nonempty_homology_derivedPushforward_iso_rightDerived.{u}
-    (projectiveSpaceOver 0 S ↘ S) (SheafOfModules.unit (projectiveSpaceOver 0 S).ringCatSheaf)
+    (AlgebraicGeometry.projectiveSpaceOver 0 S ↘ S) (SheafOfModules.unit (AlgebraicGeometry.projectiveSpaceOver 0 S).ringCatSheaf)
   have hK : ∀ j : ℤ, j ≠ 0 → IsZero ((DerivedCategory.homologyFunctor S.Modules j).obj K) := by
     intro j hj
     rcases lt_or_gt_of_ne hj with hj | hj
@@ -341,36 +341,36 @@ theorem nonempty_derivedPushforward_unit_iso_zero :
 `nonempty_derivedPushforward_twistOver_zero_iso`; for `n = 0` the morphism `f` is an isomorphism,
 hence affine, so the higher direct images vanish ([Stacks, Tag 01XC]) and `f_* 𝒪_X = 𝒪_S`. -/
 theorem nonempty_derivedPushforward_unit_iso :
-    Nonempty ((Stacks.Duality.derivedPushforward (projectiveSpaceOver n S ↘ S)).obj
-        ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
-          (SheafOfModules.unit (projectiveSpaceOver n S).ringCatSheaf)) ≅
+    Nonempty ((Stacks.Duality.derivedPushforward (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)).obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
+          (SheafOfModules.unit (AlgebraicGeometry.projectiveSpaceOver n S).ringCatSheaf)) ≅
       (DerivedCategory.singleFunctor S.Modules 0).obj (SheafOfModules.unit S.ringCatSheaf)) := by
   rcases n with _ | m
   · exact nonempty_derivedPushforward_unit_iso_zero S
   · obtain ⟨w⟩ := nonempty_derivedPushforward_twistOver_zero_iso.{u} m S
-    exact ⟨(Stacks.Duality.derivedPushforward (projectiveSpaceOver (m + 1) S ↘ S)).mapIso
+    exact ⟨(Stacks.Duality.derivedPushforward (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S)).mapIso
       ((DerivedCategory.singleFunctor _ 0).mapIso
         (Stacks.AlgebraicGeometry.ProjTwistTensorPow.twistZeroIsoUnit (m + 1) S).symm) ≪≫ w⟩
 
 /-- **`R f_*(𝒪(-n-1)[0]) ≅ 𝒪_S[-n]`** for `f : ℙⁿ_S ⟶ S` and every `n ≥ 0`: for `n ≥ 1` this is
 `nonempty_derivedPushforward_dualizingTwist_iso`, and on `ℙ⁰_S` every twist is trivial. -/
 theorem nonempty_derivedPushforward_twistOver_neg_succ_iso :
-    Nonempty ((Stacks.Duality.derivedPushforward (projectiveSpaceOver n S ↘ S)).obj
-        ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+    Nonempty ((Stacks.Duality.derivedPushforward (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)).obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
           (twistOver n S (-(n : ℤ) - 1))) ≅
       (DerivedCategory.singleFunctor S.Modules (n : ℤ)).obj
         (SheafOfModules.unit S.ringCatSheaf)) := by
   rcases n with _ | m
   · obtain ⟨w⟩ := nonempty_derivedPushforward_unit_iso 0 S
-    exact ⟨(Stacks.Duality.derivedPushforward (projectiveSpaceOver 0 S ↘ S)).mapIso
+    exact ⟨(Stacks.Duality.derivedPushforward (AlgebraicGeometry.projectiveSpaceOver 0 S ↘ S)).mapIso
       ((DerivedCategory.singleFunctor _ 0).mapIso
         (AlgebraicGeometry.projectiveTwistingSheafZeroIsoUnit S _)) ≪≫ w⟩
   · exact nonempty_derivedPushforward_dualizingTwist_iso.{u} m S
 
 /-- `R f_*(𝒪(d)[0]) = 0` for `-n ≤ d ≤ -1`, `f : ℙⁿ_S ⟶ S`. -/
 theorem isZero_derivedPushforward_twistOver' {d : ℤ} (hd₁ : -(n : ℤ) ≤ d) (hd₂ : d < 0) :
-    IsZero ((Stacks.Duality.derivedPushforward (projectiveSpaceOver n S ↘ S)).obj
-      ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+    IsZero ((Stacks.Duality.derivedPushforward (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)).obj
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
         (twistOver n S d))) := by
   rcases n with _ | m
   · omega
@@ -388,52 +388,52 @@ variable (n : ℕ) (S : Scheme.{u})
 target is abstractly `𝒪_S[0]⟦q⟧` (`nonempty_derivedPushforward_unit_iso`) and the
 endomorphisms of `𝒪_S[0]⟦q⟧` commute. -/
 theorem isIso_shiftUnitToDerivedPushforward (q : ℤ) :
-    IsIso (shiftUnitToDerivedPushforward (projectiveSpaceOver n S ↘ S) q) := by
+    IsIso (shiftUnitToDerivedPushforward (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) q) := by
   obtain ⟨w₀⟩ := nonempty_derivedPushforward_unit_iso n S
   exact isIso_of_surjective_comp_map _ _
-    (bijective_shiftUnitToDerivedPushforward_comp_map (projectiveSpaceOver n S ↘ S) q _).2
-    (((Stacks.Duality.derivedPushforward (projectiveSpaceOver n S ↘ S)).commShiftIso q).app _ ≪≫
+    (bijective_shiftUnitToDerivedPushforward_comp_map (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) q _).2
+    (((Stacks.Duality.derivedPushforward (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)).commShiftIso q).app _ ≪≫
       (shiftFunctor _ q).mapIso w₀)
     (shift_single_unit_hom_comm q)
 
 /-- **`R f_*` is bijective on morphisms out of `𝒪_X[0]⟦q⟧`**, for `f : ℙⁿ_S ⟶ S`. -/
 theorem bijective_derivedPushforward_map_shift_unit (q : ℤ)
-    (Z : DerivedCategory (projectiveSpaceOver n S).Modules) :
+    (Z : DerivedCategory (AlgebraicGeometry.projectiveSpaceOver n S).Modules) :
     Function.Bijective fun φ : (shiftFunctor _ q).obj
-        ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
-          (SheafOfModules.unit (projectiveSpaceOver n S).ringCatSheaf)) ⟶ Z =>
-      (Stacks.Duality.derivedPushforward (projectiveSpaceOver n S ↘ S)).map φ := by
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
+          (SheafOfModules.unit (AlgebraicGeometry.projectiveSpaceOver n S).ringCatSheaf)) ⟶ Z =>
+      (Stacks.Duality.derivedPushforward (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)).map φ := by
   have := isIso_shiftUnitToDerivedPushforward n S q
   exact bijective_map_of_isIso _ _
-    (bijective_shiftUnitToDerivedPushforward_comp_map (projectiveSpaceOver n S ↘ S) q Z)
+    (bijective_shiftUnitToDerivedPushforward_comp_map (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) q Z)
 
 /-- `R f_*(𝒪(d)[0]⟦k⟧) = 0` for `-n ≤ d ≤ -1`, `f : ℙⁿ_S ⟶ S`. -/
 theorem isZero_derivedPushforward_shift_twistOver (k : ℤ) {d : ℤ} (hd₁ : -(n : ℤ) ≤ d)
     (hd₂ : d < 0) :
-    IsZero ((Stacks.Duality.derivedPushforward (projectiveSpaceOver n S ↘ S)).obj
+    IsZero ((Stacks.Duality.derivedPushforward (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)).obj
       ((shiftFunctor _ k).obj
-        ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
           (twistOver n S d)))) :=
   IsZero.of_iso (Functor.map_isZero _ (isZero_derivedPushforward_twistOver' n S hd₁ hd₂))
-    (((Stacks.Duality.derivedPushforward (projectiveSpaceOver n S ↘ S)).commShiftIso k).app _)
+    (((Stacks.Duality.derivedPushforward (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)).commShiftIso k).app _)
 
 /-- For `-n ≤ d ≤ -1` there are no nonzero morphisms `𝒪_X[0]⟦q⟧ ⟶ 𝒪(d)[0]⟦k⟧` on `ℙⁿ_S`:
 they are morphisms into `R f_*(𝒪(d)[0])⟦k⟧ = 0`. -/
 theorem subsingleton_shift_unit_hom_shift_twistOver (q k : ℤ) {d : ℤ}
     (hd₁ : -(n : ℤ) ≤ d) (hd₂ : d < 0) :
     Subsingleton ((shiftFunctor _ q).obj
-        ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
-          (SheafOfModules.unit (projectiveSpaceOver n S).ringCatSheaf)) ⟶
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
+          (SheafOfModules.unit (AlgebraicGeometry.projectiveSpaceOver n S).ringCatSheaf)) ⟶
       (shiftFunctor _ k).obj
-        ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
           (twistOver n S d))) :=
-  ⟨fun _ _ => (bijective_shiftUnitToDerivedPushforward_comp_map (projectiveSpaceOver n S ↘ S) q
+  ⟨fun _ _ => (bijective_shiftUnitToDerivedPushforward_comp_map (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) q
     _).1 ((isZero_derivedPushforward_shift_twistOver n S k hd₁ hd₂).eq_of_tgt _ _)⟩
 
 /-- The twisting sheaf `𝒪(d)` on `ℙⁿ_S` is an invertible `𝒪`-module. -/
 instance isInvertible_twistOver (d : ℤ) :
-    AlgebraicGeometry.SheafOfModules.IsInvertible (projectiveSpaceOver n S).presheaf
-      (projectiveSpaceOver n S).ringCatSheaf.property (twistOver n S d) :=
+    AlgebraicGeometry.SheafOfModules.IsInvertible (AlgebraicGeometry.projectiveSpaceOver n S).presheaf
+      (AlgebraicGeometry.projectiveSpaceOver n S).ringCatSheaf.property (twistOver n S d) :=
   Stacks.AlgebraicGeometry.ProjTwistTensorPow.isInvertibleModule_twistOver n S d
 
 /-- The multiplication isomorphism `𝒪(a) ⊗ 𝒪(b) ≅ 𝒪(a + b)`, read through the functor
@@ -447,7 +447,7 @@ def tensorTwistOverIso (a b : ℤ) :
 def tensorTwistOverNegIso (b : ℤ) :
     (Stacks.SheafOfModules.Invertible.tensorModuleFunctor (twistOver n S b)).obj
       (twistOver n S (-b)) ≅
-        SheafOfModules.unit (projectiveSpaceOver n S).ringCatSheaf :=
+        SheafOfModules.unit (AlgebraicGeometry.projectiveSpaceOver n S).ringCatSheaf :=
   tensorTwistOverIso n S (-b) b ≪≫ eqToIso (congrArg (twistOver n S) (neg_add_cancel b)) ≪≫
     Stacks.AlgebraicGeometry.ProjTwistTensorPow.twistZeroIsoUnit n S
 
@@ -457,10 +457,10 @@ Tensoring by the invertible module `𝒪(i)` carries them to morphisms
 theorem subsingleton_shift_twistOver_hom_shift_dualizingTwist (q : ℤ) (i : ℕ) (hi₁ : 1 ≤ i)
     (hi₂ : i ≤ n) :
     Subsingleton ((shiftFunctor _ q).obj
-        ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
           (twistOver n S (-(i : ℤ)))) ⟶
       (shiftFunctor _ (n : ℤ)).obj
-        ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
           (twistOver n S (-(n : ℤ) - 1)))) :=
   subsingleton_shift_single_hom_of_tensor (twistOver n S (i : ℤ))
     (tensorTwistOverNegIso n S (i : ℤ)) (tensorTwistOverIso n S _ (i : ℤ)) q _
@@ -488,17 +488,17 @@ theorem derivedCategoryB_shift_single {X : Scheme.{u}} (M : X.Modules) [M.IsQuas
 
 /-- **The relative dualizing complex of `ℙⁿ_S`**: `𝒪(-n-1)[n]`, as an object of
 `D_QCoh(𝒪_{ℙⁿ_S})`. -/
-def dualizingTwist : Stacks.Duality.quasiCoherentDerivedCategory (projectiveSpaceOver n S) :=
+def dualizingTwist : Stacks.Duality.quasiCoherentDerivedCategory (AlgebraicGeometry.projectiveSpaceOver n S) :=
   ⟨(shiftFunctor _ (n : ℤ)).obj
-    ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+    ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
       (twistOver n S (-(n : ℤ) - 1))), derivedCategoryB_shift_single _ _⟩
 
 /-- **The trace `R f_*(𝒪(-n-1)[n]) ≅ 𝒪_S`** of the proof of [Stacks, Tag 0A9W]: the higher
 direct images of `𝒪(-n-1)` vanish outside degree `n`, and the degree-`n` one is `𝒪_S`. -/
 noncomputable def dualizingTwistTrace :
-    (Stacks.Duality.derivedPushforward (projectiveSpaceOver n S ↘ S)).obj (dualizingTwist n S).obj ≅
+    (Stacks.Duality.derivedPushforward (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)).obj (dualizingTwist n S).obj ≅
       (DerivedCategory.singleFunctor S.Modules 0).obj (SheafOfModules.unit S.ringCatSheaf) :=
-  ((Stacks.Duality.derivedPushforward (projectiveSpaceOver n S ↘ S)).commShiftIso
+  ((Stacks.Duality.derivedPushforward (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)).commShiftIso
       (n : ℤ)).app _ ≪≫
     (shiftFunctor _ (n : ℤ)).mapIso
       (nonempty_derivedPushforward_twistOver_neg_succ_iso n S).some ≪≫
@@ -512,21 +512,21 @@ noncomputable def dualizingTwistTrace :
 theorem bijective_derivedPushforward_map_comp_dualizingTwistTrace (i : ℕ) (hi : i ≤ n)
     (q : ℤ) :
     Function.Bijective fun φ : (shiftFunctor _ q).obj
-        ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
           (twistOver n S (-(i : ℤ)))) ⟶ (dualizingTwist n S).obj =>
-      (Stacks.Duality.derivedPushforward (projectiveSpaceOver n S ↘ S)).map φ ≫
+      (Stacks.Duality.derivedPushforward (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)).map φ ≫
         (dualizingTwistTrace n S).hom := by
   suffices h₁ : Function.Bijective fun φ : (shiftFunctor _ q).obj
-      ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
         (twistOver n S (-(i : ℤ)))) ⟶ (dualizingTwist n S).obj =>
-      (Stacks.Duality.derivedPushforward (projectiveSpaceOver n S ↘ S)).map φ from
+      (Stacks.Duality.derivedPushforward (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)).map φ from
     (bijective_comp_right_of_isIso _ (dualizingTwistTrace n S).hom).comp h₁
   rcases Nat.eq_zero_or_pos i with rfl | hi₁
   · let e : (shiftFunctor _ q).obj
-        ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
           (twistOver n S (-((0 : ℕ) : ℤ)))) ≅ (shiftFunctor _ q).obj
-        ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
-          (SheafOfModules.unit (projectiveSpaceOver n S).ringCatSheaf)) :=
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
+          (SheafOfModules.unit (AlgebraicGeometry.projectiveSpaceOver n S).ringCatSheaf)) :=
       (shiftFunctor _ q).mapIso ((DerivedCategory.singleFunctor _ 0).mapIso
         (eqToIso (congrArg (twistOver n S) (by simp)) ≪≫
           Stacks.AlgebraicGeometry.ProjTwistTensorPow.twistZeroIsoUnit n S))
@@ -565,54 +565,54 @@ variable [IsAffine S]
 
 /-- The trace, as an isomorphism in `D_QCoh(𝒪_S)`. -/
 noncomputable def dualizingTwistTraceIso :
-    (Stacks.Duality.quasiCoherentDerivedPushforward (projectiveSpaceOver n S ↘ S)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs (projectiveSpaceOver n S ↘ S))).obj
+    (Stacks.Duality.quasiCoherentDerivedPushforward (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.projectiveSpaceOver n S ↘ S))).obj
         (dualizingTwist n S) ≅ Stacks.Duality.DerivedPushforward.derivedStructureSheaf S :=
   ObjectProperty.isoMk _ (dualizingTwistTrace n S)
 
 /-- The comparison map `c : 𝒪(-n-1)[n] ⟶ a(𝒪_S)` of the proof of [Stacks, Tag 0A9W]: the
 morphism adjoint to the trace `R f_*(𝒪(-n-1)[n]) ≅ 𝒪_S` under `R f_* ⊣ a`. -/
 noncomputable def dualizingTwistComparison :
-    dualizingTwist n S ⟶ (Stacks.Duality.twistedInverseImage (projectiveSpaceOver n S ↘ S)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs (projectiveSpaceOver n S ↘ S))).obj
+    dualizingTwist n S ⟶ (Stacks.Duality.twistedInverseImage (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.projectiveSpaceOver n S ↘ S))).obj
         (Stacks.Duality.DerivedPushforward.derivedStructureSheaf S) :=
-  (Stacks.Duality.twistedInverseImageAdjunction (projectiveSpaceOver n S ↘ S)
+  (Stacks.Duality.twistedInverseImageAdjunction (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs
-        (projectiveSpaceOver n S ↘ S))).homEquiv _ _ (dualizingTwistTraceIso n S).hom
+        (AlgebraicGeometry.projectiveSpaceOver n S ↘ S))).homEquiv _ _ (dualizingTwistTraceIso n S).hom
 
 /-- The comparison map, composed after a morphism `φ` out of a shifted twist, is the morphism
 adjoint to `tr ∘ R f_*(φ)`. -/
 theorem comp_dualizingTwistComparison_hom (T : Stacks.Duality.quasiCoherentDerivedCategory
-      (projectiveSpaceOver n S)) (φ : T.obj ⟶ (dualizingTwist n S).obj) :
+      (AlgebraicGeometry.projectiveSpaceOver n S)) (φ : T.obj ⟶ (dualizingTwist n S).obj) :
     φ ≫ (dualizingTwistComparison n S).hom =
-      ((Stacks.Duality.twistedInverseImageAdjunction (projectiveSpaceOver n S ↘ S)
+      ((Stacks.Duality.twistedInverseImageAdjunction (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
         (isQuasicoherent_homology_derivedPushforward_of_qcqs
-          (projectiveSpaceOver n S ↘ S))).homEquiv
+          (AlgebraicGeometry.projectiveSpaceOver n S ↘ S))).homEquiv
           T _ (ObjectProperty.homMk ((Stacks.Duality.derivedPushforward
-            (projectiveSpaceOver n S ↘ S)).map φ ≫ (dualizingTwistTrace n S).hom))).hom :=
+            (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)).map φ ≫ (dualizingTwistTrace n S).hom))).hom :=
   (congrArg InducedCategory.Hom.hom
-    ((Stacks.Duality.twistedInverseImageAdjunction (projectiveSpaceOver n S ↘ S)
+    ((Stacks.Duality.twistedInverseImageAdjunction (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs
-        (projectiveSpaceOver n S ↘ S))).homEquiv_naturality_left
+        (AlgebraicGeometry.projectiveSpaceOver n S ↘ S))).homEquiv_naturality_left
       (ObjectProperty.homMk φ : T ⟶ dualizingTwist n S) (dualizingTwistTraceIso n S).hom)).symm
 
 /-- For `0 ≤ i ≤ n`, composition with `c` is a bijection on morphisms out of
 `𝒪(-i)[0]⟦q⟧`: the functors `F_{i,p}` of the source's proof carry `c` to bijections. -/
 theorem bijective_comp_dualizingTwistComparison_hom (i : ℕ) (hi : i ≤ n) (q : ℤ) :
     Function.Bijective fun φ : (shiftFunctor _ q).obj
-        ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
           (twistOver n S (-(i : ℤ)))) ⟶ (dualizingTwist n S).obj =>
       φ ≫ (dualizingTwistComparison n S).hom := by
-  let T : Stacks.Duality.quasiCoherentDerivedCategory (projectiveSpaceOver n S) :=
+  let T : Stacks.Duality.quasiCoherentDerivedCategory (AlgebraicGeometry.projectiveSpaceOver n S) :=
     ⟨_, derivedCategoryB_shift_single (twistOver n S (-(i : ℤ))) q⟩
   have hfun : (fun φ : T.obj ⟶ (dualizingTwist n S).obj =>
       φ ≫ (dualizingTwistComparison n S).hom) =
       (fun ψ => ψ.hom) ∘
-        ((Stacks.Duality.twistedInverseImageAdjunction (projectiveSpaceOver n S ↘ S)
+        ((Stacks.Duality.twistedInverseImageAdjunction (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
           (isQuasicoherent_homology_derivedPushforward_of_qcqs
-            (projectiveSpaceOver n S ↘ S))).homEquiv T _) ∘ ObjectProperty.homMk ∘
+            (AlgebraicGeometry.projectiveSpaceOver n S ↘ S))).homEquiv T _) ∘ ObjectProperty.homMk ∘
         (fun φ : T.obj ⟶ (dualizingTwist n S).obj =>
-          (Stacks.Duality.derivedPushforward (projectiveSpaceOver n S ↘ S)).map φ ≫
+          (Stacks.Duality.derivedPushforward (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)).map φ ≫
             (dualizingTwistTrace n S).hom) :=
     funext fun φ => comp_dualizingTwistComparison_hom n S T φ
   change Function.Bijective (fun φ : T.obj ⟶ (dualizingTwist n S).obj =>
@@ -630,8 +630,8 @@ induces bijections on morphisms out of those; hence `Z = 0` by the generation of
 `D^+_QCoh(𝒪_{ℙⁿ_S})` by the twists. -/
 theorem isIso_dualizingTwistComparison : IsIso (dualizingTwistComparison n S) := by
   set c := dualizingTwistComparison n S
-  set P := DerivedCategoryB.derivedCategoryB (A := (projectiveSpaceOver n S).Modules)
-    (SheafOfModules.isQuasicoherent (projectiveSpaceOver n S).ringCatSheaf)
+  set P := DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.projectiveSpaceOver n S).Modules)
+    (SheafOfModules.isQuasicoherent (AlgebraicGeometry.projectiveSpaceOver n S).ringCatSheaf)
   have : P.IsTriangulated := DerivedCategoryB.derivedCategoryB_isTriangulated _
     (Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre _)
   suffices IsIso c.hom from
@@ -642,32 +642,32 @@ theorem isIso_dualizingTwistComparison : IsIso (dualizingTwistComparison n S) :=
   refine (Triangle.isZero₃_iff_isIso₁ _ hT).1 ?_
   -- the cone receives no morphism from the generators
   have hZ : ∀ i : ℕ, i ≤ n → ∀ q : ℤ, Subsingleton ((shiftFunctor _ q).obj
-      ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
         (twistOver n S (-(i : ℤ)))) ⟶ Z) := fun i hi q =>
     subsingleton_of_forall_eq 0 fun x => eq_zero_of_mem_distTriang _ hT
       (bijective_comp_dualizingTwistComparison_hom n S i hi q).2
       (injective_comp_shift_map c.hom
-        ((shiftFunctorAdd' (DerivedCategory (projectiveSpaceOver n S).Modules)
+        ((shiftFunctorAdd' (DerivedCategory (AlgebraicGeometry.projectiveSpaceOver n S).Modules)
           (q - 1) 1 q (by omega)).app _)
         (bijective_comp_dualizingTwistComparison_hom n S i hi (q - 1)).1) x
   -- the cone is bounded below
-  obtain ⟨N₀, hN₀⟩ := exists_isGE_twistedInverseImage_obj (projectiveSpaceOver n S ↘ S)
+  obtain ⟨N₀, hN₀⟩ := exists_isGE_twistedInverseImage_obj (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
   have := hN₀ (Stacks.Duality.DerivedPushforward.derivedStructureSheaf S) 0
     (isGE_singleFunctor_zero (SheafOfModules.unit S.ringCatSheaf))
   set k : ℤ := min (0 - N₀) (-(n : ℤ) - 1)
   have hN : ((shiftFunctor _ (1 : ℤ)).obj (dualizingTwist n S).obj).IsGE k :=
     have := isGE_shift_one_dualizingTwist n S
     DerivedCategory.TStructure.t.isGE_of_ge _ k _ (min_le_right _ _)
-  have hM' : ((Stacks.Duality.twistedInverseImage (projectiveSpaceOver n S ↘ S)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs (projectiveSpaceOver n S ↘ S))).obj
+  have hM' : ((Stacks.Duality.twistedInverseImage (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.projectiveSpaceOver n S ↘ S))).obj
         (Stacks.Duality.DerivedPushforward.derivedStructureSheaf S)).obj.IsGE k :=
     DerivedCategory.TStructure.t.isGE_of_ge _ k _ (min_le_left _ _)
   have hZge : Z.IsGE k :=
     DerivedCategory.TStructure.t.isGE₂ _ hT' k hM' hN
   -- the cone has quasi-coherent cohomology
   have hZqc : P Z := P.ext_of_isTriangulatedClosed₂ _ hT'
-    ((Stacks.Duality.twistedInverseImage (projectiveSpaceOver n S ↘ S)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs (projectiveSpaceOver n S ↘ S))).obj
+    ((Stacks.Duality.twistedInverseImage (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.projectiveSpaceOver n S ↘ S))).obj
         (Stacks.Duality.DerivedPushforward.derivedStructureSheaf S)).property
     (P.le_shift 1 _ (dualizingTwist n S).property)
   exact isZero_of_subsingleton_twistOver_shift_hom n S Z k hZge hZqc
@@ -684,8 +684,8 @@ the case `ℰ = 𝒪_S^{⊕ n+1}` over an affine base, which is why no tag attri
 general base and the projective bundle need the locality of `a` on the base
 ([Stacks, Tag 0A9P]), which is not in this library. -/
 theorem nonempty_twistedInverseImage_derivedStructureSheaf_iso :
-    Nonempty ((Stacks.Duality.twistedInverseImage (projectiveSpaceOver n S ↘ S)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs (projectiveSpaceOver n S ↘ S))).obj
+    Nonempty ((Stacks.Duality.twistedInverseImage (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.projectiveSpaceOver n S ↘ S))).obj
         (Stacks.Duality.DerivedPushforward.derivedStructureSheaf S) ≅ dualizingTwist n S) := by
   have := isIso_dualizingTwistComparison n S
   exact ⟨(asIso (dualizingTwistComparison n S)).symm⟩
@@ -693,14 +693,14 @@ theorem nonempty_twistedInverseImage_derivedStructureSheaf_iso :
 /-- `a(𝒪_S) ≅ 𝒪(-n-1)[n]` on `ℙⁿ_S`, `S` affine, with the right-hand side read as the module
 `𝒪(-n-1)` placed in cohomological degree `-n`. -/
 theorem nonempty_twistedInverseImage_derivedStructureSheaf_obj_iso_single :
-    Nonempty (((Stacks.Duality.twistedInverseImage (projectiveSpaceOver n S ↘ S)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs (projectiveSpaceOver n S ↘ S))).obj
+    Nonempty (((Stacks.Duality.twistedInverseImage (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.projectiveSpaceOver n S ↘ S))).obj
         (Stacks.Duality.DerivedPushforward.derivedStructureSheaf S)).obj ≅
-      (DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules (-(n : ℤ))).obj
+      (DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules (-(n : ℤ))).obj
         (twistOver n S (-(n : ℤ) - 1))) := by
   obtain ⟨e⟩ := nonempty_twistedInverseImage_derivedStructureSheaf_iso n S
   exact ⟨(ObjectProperty.ι _).mapIso e ≪≫
-    ((DerivedCategory.singleFunctors (projectiveSpaceOver n S).Modules).shiftIso (n : ℤ)
+    ((DerivedCategory.singleFunctors (AlgebraicGeometry.projectiveSpaceOver n S).Modules).shiftIso (n : ℤ)
       (-(n : ℤ)) 0 (by omega)).app _⟩
 
 end Main

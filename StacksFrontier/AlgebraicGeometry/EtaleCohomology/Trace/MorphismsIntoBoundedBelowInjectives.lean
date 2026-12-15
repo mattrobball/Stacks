@@ -35,11 +35,13 @@ whence `I` is K-injective by `CochainComplex.isKInjective_of_injective`, and the
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe w v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -57,3 +59,4 @@ theorem Qh_map_bijective_of_injective_of_plus [HasDerivedCategory.{w} A]
   exact CochainComplex.IsKInjective.Qh_map_bijective K I
 
 end CochainComplex
+end Stacks

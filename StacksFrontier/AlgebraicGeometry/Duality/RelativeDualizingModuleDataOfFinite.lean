@@ -90,7 +90,7 @@ theorem bijective_awayMap_restrict (hV : IsAffineOpen V) (hW : IsAffineOpen W) (
     (hg : (PrimeSpectrum.basicOpen g : Set (PrimeSpectrum Γ(Z, W))) ⊆
       Set.range (PrimeSpectrum.comap (Z.presheaf.map (homOfLE h).op).hom)) :
     Function.Bijective (Localization.awayMap (Z.presheaf.map (homOfLE h).op).hom g) := by
-  refine hW.bijective_awayMap_res hV.isCompact h ?_
+  refine (AlgebraicGeometry.IsAffineOpen.bijective_awayMap_res hW hV.isCompact h) ?_
   intro x hx
   obtain ⟨p, rfl⟩ : x ∈ Set.range hW.fromSpec := by
     rw [hW.range_fromSpec]
@@ -450,7 +450,7 @@ theorem isQuasicoherent_of_iso_restrict : N.IsQuasicoherent :=
 include hig t hbij e in
 /-- `N` is coherent: its sections over the source charts are finite. -/
 theorem isCoherent_ofFiniteTrace [IsLocallyNoetherian X] [IsLocallyNoetherian Y] :
-    N.IsCoherent := by
+    (Root.SheafOfModules.IsCoherent N) := by
   have := isQuasicoherent_of_iso_restrict M e
   obtain ⟨-, hft⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_cover_isFiniteTildeOn N

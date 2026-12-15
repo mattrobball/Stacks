@@ -146,19 +146,21 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03WF](https://stacks.math.columbia.edu/tag/03WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### An affine surjective étale chart of a quasi-compact algebraic space -/
 
 section Existence
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03H6, in the shape the chart system of Stacks 03WF consumes.**  A quasi-compact
 algebraic space has an *affine* scheme-valued point which is an étale chart surjective on
@@ -187,7 +189,7 @@ limit situation are algebraic spaces and quasi-compact, both by the fields of Si
 particular to the chosen stage, which is the one the chart systems of the proof of Stacks 07SI
 are built over. -/
 theorem LimitSituation.exists_affine_isSurjective_etaleChart_stage
-    {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (A : LimitSituation B S hS hZ X) (i : A.I) :
     ∃ (U : BigAffineFppf B S hS)
       (f : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U) ⟶ A.system.obj (op i)),
@@ -201,7 +203,7 @@ end Existence
 
 section Chart
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type u} [Category.{u} I] {i₀ : I}
   {D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ D.obj i₀}
@@ -307,8 +309,8 @@ end Chart
 
 namespace LimitSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X) {U₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ A.system.obj (op A.base)}
   (C : AffineChartSystem B S hS (op A.base) A.system U₀ f₀)
@@ -497,3 +499,4 @@ end LimitSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -27,9 +27,10 @@ represents `j^{-1} F`.
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.OverShriek
 
@@ -106,3 +107,4 @@ theorem isRepresentable_relocalizeRestrict_iff (F : (Over U)ᵒᵖ ⥤ Type v) :
 end CategoryTheory.OverShriek
 
 end
+end Stacks

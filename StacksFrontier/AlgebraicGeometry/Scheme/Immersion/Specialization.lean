@@ -36,6 +36,7 @@ immersion is open, hence stable under taking generalizations.
 * [Stacks Project, Tag 01KJ](https://stacks.math.columbia.edu/tag/01KJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Topology
@@ -43,6 +44,7 @@ open CategoryTheory CategoryTheory.Limits Topology
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A specialization created downstairs obstructs immersion.** Let `j : R ⟶ X` and
 `t : R ⟶ U` be morphisms of schemes, let `i : W ⟶ U` be an open immersion and let
@@ -51,10 +53,10 @@ specialize under `t` and under `j` but not in `R`, and that `t y` lies in the im
 
 Then `e ≫ j : L ⟶ X` is not an immersion. -/
 theorem not_isImmersion_comp_of_specializes_of_not_specializes
-    {R X U W L : Scheme.{u}} (j : R ⟶ X) (t : R ⟶ U) (i : W ⟶ U) [IsOpenImmersion i]
+    {R X U W L : AlgebraicGeometry.Scheme.{u}} (j : R ⟶ X) (t : R ⟶ U) (i : W ⟶ U) [AlgebraicGeometry.IsOpenImmersion i]
     (e : L ⟶ R) (p : L ⟶ W) (hsq : IsPullback e p t i)
     (x y : R) (hspec : t x ⤳ t y) (himage : j x ⤳ j y)
-    (hnot : ¬ x ⤳ y) (hy : t y ∈ Set.range i) : ¬ IsImmersion (e ≫ j) := by
+    (hnot : ¬ x ⤳ y) (hy : t y ∈ Set.range i) : ¬ AlgebraicGeometry.IsImmersion (e ≫ j) := by
   have hrange : Set.range e = t ⁻¹' Set.range i := by
     have hfac : e = hsq.isoPullback.hom ≫ pullback.fst t i := hsq.isoPullback_hom_fst.symm
     have heq : Set.range e = Set.range (pullback.fst t i) := by
@@ -65,16 +67,17 @@ theorem not_isImmersion_comp_of_specializes_of_not_specializes
       · rintro ⟨q, hq⟩
         obtain ⟨l, rfl⟩ := hsq.isoPullback.hom.homeomorph.surjective q
         exact ⟨l, by rwa [hfac]⟩
-    exact heq.trans (IsOpenImmersion.range_pullbackFst i t)
+    exact heq.trans (AlgebraicGeometry.IsOpenImmersion.range_pullbackFst i t)
   obtain ⟨y', hy'⟩ : y ∈ Set.range e := hrange ▸ hy
   obtain ⟨x', hx'⟩ : x ∈ Set.range e :=
     hrange ▸ hspec.mem_open i.isOpenEmbedding.isOpen_range hy
   intro h
   have hdown : (e ≫ j) x' ⤳ (e ≫ j) y' := by
-    simpa only [Scheme.Hom.comp_apply, hx', hy'] using himage
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, hx', hy'] using himage
   have hup := (e ≫ j).isEmbedding.isInducing.specializes_iff.mp hdown
   exact hnot (by simpa only [hx', hy'] using hup.map e.continuous)
 
 end AlgebraicGeometry
 
 end
+end Stacks

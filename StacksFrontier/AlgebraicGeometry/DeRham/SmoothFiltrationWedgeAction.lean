@@ -38,7 +38,7 @@ exactly that its coboundary is left multiplication by `da`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.Cohomology.HigherDirectImage
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.Cohomology.HigherDirectImage
 
 universe u
 
@@ -96,10 +96,10 @@ namespace SheafOfModules.DifferentialGradedAlgebra
 open Stacks.Cohomology.HigherDirectImage CochainComplex.HomComplex
 
 variable {X : RingedSpace.{u, u}} (V : Opens X)
-  (𝒜 : SheafOfModules.DifferentialGradedAlgebra.{u, u} (structureSheafRing X))
+  (𝒜 : Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.structureSheafRing X))
 
 /-- A degreewise transport between two names of the same degree is the identity up to `HEq`. -/
-private lemma XIsoOfEq_hom_app_heq {i j : ℤ} (h : i = j) (U : (Opens X)ᵒᵖ)
+private lemma _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.XIsoOfEq_hom_app_heq {i j : ℤ} (h : i = j) (U : (Opens X)ᵒᵖ)
     (x : (𝒜.complex.X i).val.obj U) : (𝒜.complex.XIsoOfEq h).hom.val.app U x ≍ x := by
   subst h
   rfl
@@ -107,7 +107,7 @@ private lemma XIsoOfEq_hom_app_heq {i j : ℤ} (h : i = j) (U : (Opens X)ᵒᵖ)
 /-- **Left multiplication by a homogeneous section `a` of degree `p` over `V`**, as a cochain of
 degree `p` on the restriction of the complex of `𝒜` to `V`: in degree `n` it is
 `x ↦ a|_W ∧ x` on the sections over `W ⊆ V`. -/
-def restrictedLeftMulCochain {p : ℤ} (a : (𝒜.complex.X p).val.obj (op V)) :
+def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.restrictedLeftMulCochain {p : ℤ} (a : (𝒜.complex.X p).val.obj (op V)) :
     Cochain (((moduleRestriction X V).mapHomologicalComplex (ComplexShape.up ℤ)).obj 𝒜.complex)
       (((moduleRestriction X V).mapHomologicalComplex (ComplexShape.up ℤ)).obj 𝒜.complex) p :=
   Cochain.mk fun n m h => restrictedLeftMul V (𝒜.mul p n) a ≫
@@ -115,19 +115,19 @@ def restrictedLeftMulCochain {p : ℤ} (a : (𝒜.complex.X p).val.obj (op V)) :
 
 /-- Over an open `W ⊆ V`, the component of `restrictedLeftMulCochain V 𝒜 a` from degree `n` to
 degree `m` sends `x` to `a|_W ∧ x`, up to the identification of degree `p + n` with `m`. -/
-lemma restrictedLeftMulCochain_v_app {p : ℤ} (a : (𝒜.complex.X p).val.obj (op V)) (n m : ℤ)
+lemma _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.restrictedLeftMulCochain_v_app {p : ℤ} (a : (𝒜.complex.X p).val.obj (op V)) (n m : ℤ)
     (h : n + p = m) (W : Opens ((Opens.toTopCat (X : TopCat)).obj V))
     (x : (𝒜.complex.X n).val.obj (op (openOfRestrict V W))) :
-    ((restrictedLeftMulCochain V 𝒜 a).v n m h).val.app (op W) x ≍
+    ((Stacks.SheafOfModules.DifferentialGradedAlgebra.restrictedLeftMulCochain V 𝒜 a).v n m h).val.app (op W) x ≍
       (𝒜.mul p n).app (op (openOfRestrict V W))
         ((𝒜.complex.X p).val.map (homOfLE (openOfRestrict_le V W)).op a) x :=
-  XIsoOfEq_hom_app_heq 𝒜 _ _ _
+  Stacks.SheafOfModules.DifferentialGradedAlgebra.XIsoOfEq_hom_app_heq 𝒜 _ _ _
 
 /-- Transporting along `gradedCast` and then `XIsoOfEq` is the same as `XIsoOfEq` alone. -/
-private lemma XIsoOfEq_hom_app_gradedCast {i j m : ℤ} (hi : i = m) (hj : j = m) (c : i = j)
+private lemma _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.XIsoOfEq_hom_app_gradedCast {i j m : ℤ} (hi : i = m) (hj : j = m) (c : i = j)
     (U : (Opens X)ᵒᵖ) (y : (𝒜.complex.X i).val.obj U) :
     (𝒜.complex.XIsoOfEq hj).hom.val.app U
-        (gradedCast (fun q ↦ (𝒜.complex.X q).val.obj U) c y) =
+        (Stacks.SheafOfModules.gradedCast (fun q ↦ (𝒜.complex.X q).val.obj U) c y) =
       (𝒜.complex.XIsoOfEq hi).hom.val.app U y := by
   subst hi hj
   rfl
@@ -135,7 +135,7 @@ private lemma XIsoOfEq_hom_app_gradedCast {i j m : ℤ} (hi : i = m) (hj : j = m
 /-- **The graded Leibniz rule, read on the degrees of a cochain**: for a section `a` of degree
 `p` and `x` of degree `n`, `d(a x) - (-1)^p a (dx) = (da) x`, all three products transported to
 the degree `m = n + p + 1`. -/
-lemma leibniz_transported {p : ℤ} (U : (Opens X)ᵒᵖ) (a : (𝒜.complex.X p).val.obj U) (n m : ℤ)
+lemma _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.leibniz_transported {p : ℤ} (U : (Opens X)ᵒᵖ) (a : (𝒜.complex.X p).val.obj U) (n m : ℤ)
     (hm : n + (p + 1) = m) (x : (𝒜.complex.X n).val.obj U) :
     (𝒜.complex.d (n + p) m).val.app U
         ((𝒜.complex.XIsoOfEq (show p + n = n + p by omega)).hom.val.app U
@@ -149,20 +149,20 @@ lemma leibniz_transported {p : ℤ} (U : (Opens X)ᵒᵖ) (a : (𝒜.complex.X p
         ((𝒜.mul p n).app U a x)) =
       (𝒜.complex.XIsoOfEq (show p + n + 1 = m by omega)).hom.val.app U
         ((𝒜.complex.d (p + n) (p + n + 1)).val.app U ((𝒜.mul p n).app U a x)) := by
-    rw [← SheafOfModules.comp_val_app_apply, HomologicalComplex.XIsoOfEq_hom_comp_d,
-      ← SheafOfModules.comp_val_app_apply, HomologicalComplex.d_comp_XIsoOfEq_hom]
+    rw [← Stacks.Root.SheafOfModules.comp_val_app_apply, HomologicalComplex.XIsoOfEq_hom_comp_d,
+      ← Stacks.Root.SheafOfModules.comp_val_app_apply, HomologicalComplex.d_comp_XIsoOfEq_hom]
   rw [hd₁, 𝒜.leibniz p n U a x, map_add, map_zsmul]
-  have e₁ := XIsoOfEq_hom_app_gradedCast 𝒜 (show p + 1 + n = m by omega)
+  have e₁ := Stacks.SheafOfModules.DifferentialGradedAlgebra.XIsoOfEq_hom_app_gradedCast 𝒜 (show p + 1 + n = m by omega)
     (show p + n + 1 = m by omega) (add_right_comm p 1 n) U
     ((𝒜.mul (p + 1) n).app U ((𝒜.complex.d p (p + 1)).val.app U a) x)
-  have e₂ := XIsoOfEq_hom_app_gradedCast 𝒜 (show p + (n + 1) = m by omega)
+  have e₂ := Stacks.SheafOfModules.DifferentialGradedAlgebra.XIsoOfEq_hom_app_gradedCast 𝒜 (show p + (n + 1) = m by omega)
     (show p + n + 1 = m by omega) (add_assoc p n 1).symm U
     ((𝒜.mul p (n + 1)).app U a ((𝒜.complex.d n (n + 1)).val.app U x))
   rw [e₁, e₂, Int.negOnePow_succ, Units.smul_def, Units.val_neg, neg_smul]
   abel
 
 omit 𝒜 in
-private lemma units_smul_val_app {R : Sheaf (Opens.grothendieckTopology X) RingCat.{u}}
+private lemma _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.units_smul_val_app {R : Sheaf (Opens.grothendieckTopology X) RingCat.{u}}
     {M N : SheafOfModules.{u} R} (e : ℤˣ) (f : M ⟶ N) (U : (Opens X)ᵒᵖ) (x : M.val.obj U) :
     (e • f).val.app U x = (e : ℤ) • f.val.app U x := by
   rcases Int.units_eq_one_or e with rfl | rfl
@@ -172,14 +172,14 @@ private lemma units_smul_val_app {R : Sheaf (Opens.grothendieckTopology X) RingC
 
 /-- **The Leibniz rule for left multiplication**: the coboundary of left multiplication by `a`
 is left multiplication by `da`. -/
-theorem δ_restrictedLeftMulCochain {p : ℤ} (a : (𝒜.complex.X p).val.obj (op V)) :
-    δ p (p + 1) (restrictedLeftMulCochain V 𝒜 a) =
-      restrictedLeftMulCochain V 𝒜 ((𝒜.complex.d p (p + 1)).val.app (op V) a) := by
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.δ_restrictedLeftMulCochain {p : ℤ} (a : (𝒜.complex.X p).val.obj (op V)) :
+    δ p (p + 1) (Stacks.SheafOfModules.DifferentialGradedAlgebra.restrictedLeftMulCochain V 𝒜 a) =
+      Stacks.SheafOfModules.DifferentialGradedAlgebra.restrictedLeftMulCochain V 𝒜 ((𝒜.complex.d p (p + 1)).val.app (op V) a) := by
   ext n m hnm W x
   rw [δ_v p (p + 1) rfl _ n m hnm (n + p) (n + 1) (by omega) rfl]
   obtain ⟨W⟩ := W
   rw [SheafOfModules.add_val, PresheafOfModules.add_app, ModuleCat.hom_add, LinearMap.add_apply,
-    units_smul_val_app]
+    Stacks.SheafOfModules.DifferentialGradedAlgebra.units_smul_val_app]
   have hda := PresheafOfModules.naturality_apply (𝒜.complex.d p (p + 1)).val
     (homOfLE (openOfRestrict_le V W)).op a
   set U : (Opens X)ᵒᵖ := op (openOfRestrict V W)
@@ -193,6 +193,6 @@ theorem δ_restrictedLeftMulCochain {p : ℤ} (a : (𝒜.complex.X p).val.obj (o
       ((𝒜.mul (p + 1) n).app U ((𝒜.complex.X (p + 1)).val.map
         (homOfLE (openOfRestrict_le V W)).op ((𝒜.complex.d p (p + 1)).val.app (op V) a)) x)
   rw [← hda]
-  exact leibniz_transported 𝒜 _ _ n m hnm x
+  exact Stacks.SheafOfModules.DifferentialGradedAlgebra.leibniz_transported 𝒜 _ _ n m hnm x
 
 end SheafOfModules.DifferentialGradedAlgebra

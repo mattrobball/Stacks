@@ -37,11 +37,13 @@ projection. The displayed triangle commutes by construction.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The normalized pullback of a finite-type scheme over a Dedekind domain along the
 integral closure in a finite fraction-field extension, as a scheme over the pullback. -/
@@ -54,10 +56,10 @@ noncomputable def normalizedBaseChange
     [Algebra A L] [IsScalarTower A K L]
     [CommRing B] [Algebra A B] [Algebra B L]
     [IsScalarTower A B L] [IsIntegralClosure B A L]
-    (X : Scheme.{u}) (p : X ⟶ Spec (.of A))
-    [Flat p] [LocallyOfFiniteType p] [QuasiCompact p] :
-    let g : Spec (.of B) ⟶ Spec (.of A) :=
-      Spec.map (CommRingCat.ofHom (algebraMap A B))
+    (X : AlgebraicGeometry.Scheme.{u}) (p : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.Flat p] [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p] :
+    let g : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))
     Over (pullback p g) := by
   have : IsDedekindDomain B :=
     (IsIntegralClosure.isDedekindDomain_and_comap_surjective_and_quasiFinite A K L B).1
@@ -65,8 +67,8 @@ noncomputable def normalizedBaseChange
   let XB := pullback p g
   have hXB : ∀ U : XB.Opens, IsCompact (U : Set XB) →
       (irreducibleComponents U).Finite := by
-    have : IsLocallyNoetherian XB :=
-      LocallyOfFiniteType.isLocallyNoetherian (pullback.snd p g)
+    have : AlgebraicGeometry.IsLocallyNoetherian XB :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd p g)
     intro U hU
     have : CompactSpace U := isCompact_iff_compactSpace.mp hU
     have : NoetherianSpace U := noetherianSpace_of_isLocallyNoetherianSpace U
@@ -84,9 +86,10 @@ noncomputable def normalizedBaseChangeOverIntegralClosure
     [Algebra A L] [IsScalarTower A K L]
     [CommRing B] [Algebra A B] [Algebra B L]
     [IsScalarTower A B L] [IsIntegralClosure B A L]
-    (X : Scheme.{u}) (p : X ⟶ Spec (.of A))
-    [Flat p] [LocallyOfFiniteType p] [QuasiCompact p] :
-    Over (Spec (.of B)) :=
+    (X : AlgebraicGeometry.Scheme.{u}) (p : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.Flat p] [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p] :
+    Over (AlgebraicGeometry.Spec (.of B)) :=
   Over.mk ((normalizedBaseChange A K L B X p).hom ≫ pullback.snd p _)
 
 end AlgebraicGeometry
+end Stacks

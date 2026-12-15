@@ -70,14 +70,16 @@ The affine edge isomorphism of `Stacks.BoundedBelowEdge` is read at that model i
 * [Stacks Project, Tag 056J](https://stacks.math.columbia.edu/tag/056J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Stacks.AlgebraicGeometry.CoherentTFAE (isQuasicoherent_isFiniteType_of_isFinitePresentation)
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence
+open scoped _root_.AlgebraicGeometry
 
 /-- **Vanishing of a base change is transported along a square of rings.** Let
 `φ ∘ ρ = ψ ∘ π` for ring maps `ρ : A ⟶ B`, `φ : B ⟶ B'`, `π : A ⟶ A'`, `ψ : A' ⟶ B'`, and let `M`
@@ -112,16 +114,16 @@ theorem isZero_extendScalars_of_comp_eq {A A' B B' : Type u} [CommRing A] [CommR
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- The homology of a pushforward of a restriction, `Hʲ(i_*(E|_U)) ≅ i_*(Hʲ(E)|_U)`. -/
-def homologyPushforwardRestrictIso {X Y : Scheme.{u}} (U : X.Opens) (i : (U : Scheme.{u}) ⟶ Y)
-    [IsClosedImmersion i] (E : DerivedCategory X.Modules) (j : ℤ) :
+def homologyPushforwardRestrictIso {X Y : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (i : (U : AlgebraicGeometry.Scheme.{u}) ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion i] (E : DerivedCategory X.Modules) (j : ℤ) :
     (DerivedCategory.homologyFunctor Y.Modules j).obj
-        ((Scheme.Modules.pushforward i).mapDerivedCategory.obj
-          ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E)) ≅
-      (Scheme.Modules.pushforward i).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E)) ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward i).obj
         (((DerivedCategory.homologyFunctor X.Modules j).obj E).restrict U.ι) :=
-  ((Scheme.Modules.pushforward i).mapDerivedCategoryHomologyIso j).app _ ≪≫
-    (Scheme.Modules.pushforward i).mapIso
-      (((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategoryHomologyIso j).app E)
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (AlgebraicGeometry.Scheme.Modules.pushforward i) j)).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pushforward i).mapIso
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι) j)).app E)
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **The top cohomology sheaf of a relatively pseudo-coherent object is of finite type**, at one
@@ -130,18 +132,18 @@ pushforward along a closed immersion `i` of `U`, and `E` has no cohomology above
 then `Hᵗ(E)|_U` is of finite type ([Stacks, Tag 08DN] on the ambient space, and
 [Stacks, Tag 01C4] for the closed immersion). Stated at the standard model, at which
 [Stacks, Tag 09UI] is. -/
-theorem isFiniteType_homology_restrict_of_isPseudoCoherentFromAfterPushforward {X Y : Scheme.{u}}
-    (U : X.Opens) (i : (U : Scheme.{u}) ⟶ Y) [IsClosedImmersion i] (E : DerivedCategory X.Modules)
+theorem isFiniteType_homology_restrict_of_isPseudoCoherentFromAfterPushforward {X Y : AlgebraicGeometry.Scheme.{u}}
+    (U : X.Opens) (i : (U : AlgebraicGeometry.Scheme.{u}) ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] (E : DerivedCategory X.Modules)
     (t : ℤ) (h : Scheme.Modules.IsPseudoCoherentFromAfterPushforward i
-      ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) t)
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) t)
     (hv : ∀ j, t < j →
       IsZero (((DerivedCategory.homologyFunctor X.Modules j).obj E).restrict U.ι)) :
     (((DerivedCategory.homologyFunctor X.Modules t).obj E).restrict U.ι).IsFiniteType := by
   rw [Scheme.Modules.isPseudoCoherentFromAfterPushforward_iff] at h
-  let E' := (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E
+  let E' := (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E
   have hft := RingedSpace.isFiniteType_homology_of_isPseudoCoherentFrom.{u, u + 1}
-    (X := Y.toRingedSpace) ((Scheme.Modules.pushforward i).mapDerivedCategory.obj E') t h
-    fun j hj => ((Scheme.Modules.pushforward i).map_isZero (hv j hj)).of_iso
+    (X := Y.toRingedSpace) ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E') t h
+    fun j hj => ((AlgebraicGeometry.Scheme.Modules.pushforward i).map_isZero (hv j hj)).of_iso
       (homologyPushforwardRestrictIso U i E j)
   rw [← Scheme.Modules.isFiniteType_pushforward_iff i]
   exact SheafOfModules.IsFiniteType.of_iso.{u, u, u} hft (homologyPushforwardRestrictIso U i E t)
@@ -153,8 +155,8 @@ variable (S : ExistenceSituation.{u})
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- The affine edge isomorphism `Hⁱ(RΓ(Y, E)) ≅ Γ(Y, Hⁱ(E))` of `Stacks.BoundedBelowEdge`, read at
 the standard model: `Y` affine over `R`, `E` bounded below with quasi-coherent cohomology. -/
-def affineEdgeIso {R : Type u} [CommRing R] {Y : Scheme.{u}} (g : Y ⟶ Spec (.of R))
-    [IsAffine Y] (E : DerivedCategory Y.Modules) (n : ℤ) [E.IsGE n]
+def affineEdgeIso {R : Type u} [CommRing R] {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.IsAffine Y] (E : DerivedCategory Y.Modules) (n : ℤ) [E.IsGE n]
     (hqc : ∀ j : ℤ, ((DerivedCategory.homologyFunctor Y.Modules j).obj E).IsQuasicoherent)
     (i : ℤ) :
     (DerivedCategory.homologyFunctor _ i).obj ((derivedGlobalSectionsOver g).obj E) ≅
@@ -175,21 +177,21 @@ def affineEdgeIso {R : Type u} [CommRing R] {Y : Scheme.{u}} (g : Y ⟶ Spec (.o
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **The cohomology of `RΓ(U, E)` over an affine open.** For `U` affine and `E` bounded below
 with quasi-coherent cohomology sheaves, `Hⁱ(RΓ(U, E)) = Γ(U, Hⁱ(E))` as `A`-modules. -/
-def homologySectionsOverIso (U : S.X.left.Opens) (hU : IsAffineOpen U)
+def homologySectionsOverIso (U : S.X.left.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (E : DerivedCategory S.X.left.Modules) (n : ℤ) [E.IsGE n]
     (hqc : ∀ j : ℤ, ((DerivedCategory.homologyFunctor S.X.left.Modules j).obj E).IsQuasicoherent)
     (i : ℤ) :
     (DerivedCategory.homologyFunctor _ i).obj ((S.sectionsOver U).obj E) ≅
       (globalSectionsOver (U.ι ≫ S.X.hom)).obj
         (((DerivedCategory.homologyFunctor S.X.left.Modules i).obj E).restrict U.ι) := by
-  haveI : IsAffine U.toScheme := hU
-  let E' := (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E
+  haveI : AlgebraicGeometry.IsAffine U.toScheme := hU
+  let E' := (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E
   let e : ∀ j, (DerivedCategory.homologyFunctor _ j).obj E' ≅
       ((DerivedCategory.homologyFunctor S.X.left.Modules j).obj E).restrict U.ι := fun j =>
-    ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategoryHomologyIso j).app E
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι) j)).app E
   haveI : E'.IsGE n := by
     rw [DerivedCategory.isGE_iff]
-    exact fun j hj => ((Scheme.Modules.restrictFunctor U.ι).map_isZero
+    exact fun j hj => ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map_isZero
       (DerivedCategory.isZero_of_isGE E n j hj)).of_iso (e j)
   have hqc' : ∀ j, ((DerivedCategory.homologyFunctor _ j).obj E').IsQuasicoherent := fun j =>
     haveI := hqc j
@@ -200,25 +202,25 @@ def homologySectionsOverIso (U : S.X.left.Opens) (hU : IsAffineOpen U)
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- `Uₙ` is affine when `U` is. -/
-theorem isAffineOpen_levelOpen (U : S.X.left.Opens) (hU : IsAffineOpen U) (n : ℕ) :
-    IsAffineOpen (S.levelOpen U n) := by
+theorem isAffineOpen_levelOpen (U : S.X.left.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (n : ℕ) :
+    AlgebraicGeometry.IsAffineOpen (S.levelOpen U n) := by
   have := S.closedSchemeProjection n
   exact hU.preimage (S.closedImmersion n)
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **The cohomology of `RΓ(Uₙ, ℱₙ)` above degree zero vanishes** for `U` affine. -/
-theorem isZero_homology_levelSectionsOver (U : S.X.left.Opens) (hU : IsAffineOpen U) (n : ℕ)
+theorem isZero_homology_levelSectionsOver (U : S.X.left.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (n : ℕ)
     (i : ℤ) (hi : i ≠ 0) :
     IsZero ((DerivedCategory.homologyFunctor _ i).obj (S.levelSectionsOver U n)) := by
-  have : IsAffine (S.levelOpen U n).toScheme := S.isAffineOpen_levelOpen U hU n
+  have : AlgebraicGeometry.IsAffine (S.levelOpen U n).toScheme := S.isAffineOpen_levelOpen U hU n
   have := S.finitelyPresented n
-  have hqcF : ((Scheme.Modules.pullback (S.levelOpen U n).ι).obj (S.F n)).IsQuasicoherent := by
+  have hqcF : ((AlgebraicGeometry.Scheme.Modules.pullback (S.levelOpen U n).ι).obj (S.F n)).IsQuasicoherent := by
     have : (S.F n).IsQuasicoherent :=
       (isQuasicoherent_isFiniteType_of_isFinitePresentation
         _ (S.finitelyPresented n)).1
     have := isQuasicoherent_restrict (S.F n) (S.levelOpen U n)
     exact (SheafOfModules.isQuasicoherent.{u} _).prop_of_iso
-      ((Scheme.Modules.restrictFunctorIsoPullback (S.levelOpen U n).ι).app (S.F n)) ‹_›
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (S.levelOpen U n).ι).app (S.F n)) ‹_›
   refine IsZero.of_iso ?_ (affineEdgeIso _ _ 0 (fun j => ?_) i)
   · exact (globalSectionsOver _).map_isZero
       (DerivedCategory.Plus.isZero_homologyFunctor_singleFunctor_obj _ hi)
@@ -231,7 +233,7 @@ theorem isZero_homology_levelSectionsOver (U : S.X.left.Opens) (hU : IsAffineOpe
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- `RΓ(U, K)` has no cohomology above `t` if `K` has none over `U`. -/
-theorem isLE_sectionsOver (d : S.DerivedLimitQCoh) (U : S.X.left.Opens) (hU : IsAffineOpen U)
+theorem isLE_sectionsOver (d : S.DerivedLimitQCoh) (U : S.X.left.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (t : ℤ) (hvan : ∀ i, t < i →
       IsZero (((DerivedCategory.homologyFunctor S.X.left.Modules i).obj d.K).restrict U.ι)) :
     ((S.sectionsOver U).obj d.K).IsLE t := by
@@ -247,7 +249,7 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 [Stacks, Tag 0CTG] at level `n` is invertible then `Γ(U, Hᵗ(K)) ⊗_A Aₙ = 0`. -/
 theorem isZero_extendScalars_of_isIso_sectionsOverComparison (d : S.DerivedLimitQCoh)
     (p : d.L ⟶ ∏ᶜ fun n : ℕ => S.derivedPushforwardSystemOfModel.obj ⟨n⟩)
-    (U : S.X.left.Opens) (hU : IsAffineOpen U) (n : ℕ) (t : ℤ) (ht : t ≠ 0)
+    (U : S.X.left.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (n : ℕ) (t : ℤ) (ht : t ≠ 0)
     (hvan : ∀ i, t < i →
       IsZero (((DerivedCategory.homologyFunctor S.X.left.Modules i).obj d.K).restrict U.ι))
     (hΦ : IsIso (S.sectionsOverComparison d p U n)) :
@@ -269,7 +271,7 @@ theorem isZero_extendScalars_of_isIso_sectionsOverComparison (d : S.DerivedLimit
         (S.homologySectionsOverIso U hU d.K 0 d.quasicoherent t)).symm
 
 /-- A module whose support misses an open restricts to zero on it. -/
-theorem isZero_restrict_of_disjoint_supp {X : Scheme.{u}} (M : X.Modules) (V : X.Opens)
+theorem isZero_restrict_of_disjoint_supp {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (V : X.Opens)
     (h : ∀ x ∈ V, x ∉ SheafOfModules.supp M) : IsZero (M.restrict V.ι) := by
   refine isZero_of_forall_isZero_stalk _ fun y => ?_
   have hy : y ∉ SheafOfModules.supp (M.restrict V.ι) := by
@@ -281,33 +283,33 @@ theorem isZero_restrict_of_disjoint_supp {X : Scheme.{u}} (M : X.Modules) (V : X
 /-- The ring map on global sections of `Uₙ ⟶ U` is its `appTop`. -/
 theorem levelOpenImmersion_appTop_eq (U : S.X.left.Opens) (n : ℕ) :
     (S.levelOpenImmersion U n).appLE ⊤ ⊤ le_top = (S.levelOpenImmersion U n).appTop :=
-  Scheme.Hom.appLE_eq_app _
+  AlgebraicGeometry.Scheme.Hom.appLE_eq_app _
 
 /-- **The pullback of `M|_U` to `U₀` vanishes** when `Γ(U, M) ⊗_A A₀ = 0`, for `U` an affine open
 and `M|_U` quasi-coherent: the pullback is quasi-coherent on the affine `U₀` and its global
 sections are the base change `Γ(U, M) ⊗_A A₀`. -/
 theorem isZero_pullback_levelOpenImmersion_of_isZero_extendScalars (U : S.X.left.Opens)
-    (hU : IsAffineOpen U) (M : S.X.left.Modules) [(M.restrict U.ι).IsQuasicoherent]
+    (hU : AlgebraicGeometry.IsAffineOpen U) (M : S.X.left.Modules) [(M.restrict U.ι).IsQuasicoherent]
     (hz : IsZero ((ModuleCat.extendScalars (limit.π S.system (op 0)).hom).obj
       ((globalSectionsOver (U.ι ≫ S.X.hom)).obj (M.restrict U.ι)))) :
-    IsZero ((Scheme.Modules.pullback (S.levelOpenImmersion U 0)).obj (M.restrict U.ι)) := by
-  have : IsAffine U.toScheme := hU
-  have : IsAffine (S.levelOpen U 0).toScheme := S.isAffineOpen_levelOpen U hU 0
+    IsZero ((AlgebraicGeometry.Scheme.Modules.pullback (S.levelOpenImmersion U 0)).obj (M.restrict U.ι)) := by
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine (S.levelOpen U 0).toScheme := S.isAffineOpen_levelOpen U hU 0
   let G := M.restrict U.ι
   let l := S.levelOpenImmersion U 0
   have hsq := globalSectionsOver_ringHom_comp_eq l (U.ι ≫ S.X.hom)
     ((S.levelOpen U 0).ι ≫ pullback.snd S.X.hom (baseProjection S.system 0))
     (limit.π S.system (op 0)).hom (S.levelOpenImmersion_comp U 0)
   have h1 := isZero_extendScalars_of_comp_eq (limit.π S.system (op 0)).hom
-    ((Scheme.ΓSpecIso (.of ↑(limit S.system))).inv ≫ (U.ι ≫ S.X.hom).appTop).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of ↑(limit S.system))).inv ≫ (U.ι ≫ S.X.hom).appTop).hom
     l.appTop.hom _ hsq _ hz
-  have h2 : IsZero ((SheafOfModules.evaluation _ (op ⊤)).obj
-      ((Scheme.Modules.pullback l).obj G)) := by
-    refine IsZero.of_iso ?_ (affinePullbackSectionsBaseChangeIso l G (isAffineOpen_top _)
-      (isAffineOpen_top _) le_top).symm
+  have h2 : IsZero ((_root_.SheafOfModules.evaluation _ (op ⊤)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback l).obj G)) := by
+    refine IsZero.of_iso ?_ (affinePullbackSectionsBaseChangeIso l G (AlgebraicGeometry.isAffineOpen_top _)
+      (AlgebraicGeometry.isAffineOpen_top _) le_top).symm
     rw [S.levelOpenImmersion_appTop_eq U 0]
     exact h1
-  have : ((Scheme.Modules.pullback l).obj G).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback l).obj G).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback l G
   exact Stacks.AlgebraicGeometry.TopDegreeBaseChange.isZero_of_isZero_sections_of_isAffine _ h2
 
@@ -317,7 +319,7 @@ theorem isZero_pullback_levelOpenImmersion_of_isZero_extendScalars (U : S.X.left
 pullback of `M|_U` to `U₀ = U ∩ X₀` has no sections, hence vanishes, so its support, which is the
 preimage of the support of `M|_U` ([Stacks, Tag 056J]), is empty. -/
 theorem exists_open_isZero_restrict_of_isZero_extendScalars (U : S.X.left.Opens)
-    (hU : IsAffineOpen U) (M : S.X.left.Modules) [(M.restrict U.ι).IsQuasicoherent]
+    (hU : AlgebraicGeometry.IsAffineOpen U) (M : S.X.left.Modules) [(M.restrict U.ι).IsQuasicoherent]
     [(M.restrict U.ι).IsFiniteType]
     (hz : IsZero ((ModuleCat.extendScalars (limit.π S.system (op 0)).hom).obj
       ((globalSectionsOver (U.ι ≫ S.X.hom)).obj (M.restrict U.ι))))
@@ -325,13 +327,13 @@ theorem exists_open_isZero_restrict_of_isZero_extendScalars (U : S.X.left.Opens)
     ∃ V : S.X.left.Opens, x ∈ V ∧ V ≤ U ∧ IsZero (M.restrict V.ι) := by
   let G := M.restrict U.ι
   let l := S.levelOpenImmersion U 0
-  have h3 : IsZero ((Scheme.Modules.pullback l).obj G) :=
+  have h3 : IsZero ((AlgebraicGeometry.Scheme.Modules.pullback l).obj G) :=
     S.isZero_pullback_levelOpenImmersion_of_isZero_extendScalars U hU M hz
   have h4 : ∀ y, l y ∉ SheafOfModules.supp G := by
     intro y hy
     rw [← Set.mem_preimage, ← Stacks.Modules.supp_pullback] at hy
     obtain ⟨a, ha⟩ := hy
-    have hst := (Scheme.Modules.toPresheaf _ ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u}
+    have hst := (AlgebraicGeometry.Scheme.Modules.toPresheaf _ ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u}
         y).map_isZero h3
     exact ha (((AddCommGrpCat.isZero_iff_subsingleton).mp hst).elim a 0)
   obtain ⟨z, rfl⟩ := hx0
@@ -339,12 +341,12 @@ theorem exists_open_isZero_restrict_of_isZero_extendScalars (U : S.X.left.Opens)
   have hxG : (⟨S.closedImmersion 0 z, hxU⟩ : U.toScheme) ∉ SheafOfModules.supp G := by
     have := h4 ⟨z, hzU⟩
     have heq : l ⟨z, hzU⟩ = (⟨S.closedImmersion 0 z, hxU⟩ : U.toScheme) :=
-      Subtype.ext (morphismRestrict_base_coe (S.closedImmersion 0) U ⟨z, hzU⟩)
+      Subtype.ext (AlgebraicGeometry.morphismRestrict_base_coe (S.closedImmersion 0) U ⟨z, hzU⟩)
     rwa [heq] at this
   let V' : U.toScheme.Opens :=
     ⟨(SheafOfModules.supp G)ᶜ, (SheafOfModules.isClosed_supp G).isOpen_compl⟩
   refine ⟨U.ι ''ᵁ V', ⟨_, hxG, rfl⟩, ?_, ?_⟩
-  · simpa [Scheme.Opens.opensRange_ι] using U.ι.image_le_opensRange V'
+  · simpa [AlgebraicGeometry.Scheme.Opens.opensRange_ι] using U.ι.image_le_opensRange V'
   · refine isZero_restrict_of_disjoint_supp M _ ?_
     rintro _ ⟨w, hw, rfl⟩ hwM
     apply hw
@@ -352,26 +354,26 @@ theorem exists_open_isZero_restrict_of_isZero_extendScalars (U : S.X.left.Opens)
     rwa [Scheme.Modules.supp_restrict U.ι M]
 
 /-- Vanishing on an open is inherited by smaller opens. -/
-theorem isZero_restrict_of_le {X : Scheme.{u}} (M : X.Modules) {W V : X.Opens} (h : W ≤ V)
+theorem isZero_restrict_of_le {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) {W V : X.Opens} (h : W ≤ V)
     (hV : IsZero (M.restrict V.ι)) : IsZero (M.restrict W.ι) :=
-  ((Scheme.Modules.restrictFunctor (X.homOfLE h)).map_isZero hV).of_iso
+  ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE h)).map_isZero hV).of_iso
     (restrictRestrictIso M h)
 
 /-- The affine pair `(U, Spec A)` of an affine open `U`. -/
-abbrev affinePairTop (U : S.X.left.Opens) (hU : IsAffineOpen U) :
+abbrev affinePairTop (U : S.X.left.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     S.X.left.affineOpens × (limitBase S.system).affineOpens :=
-  (⟨U, hU⟩, ⟨⊤, isAffineOpen_top _⟩)
+  (⟨U, hU⟩, ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **The top cohomology sheaf of `K` over an affine open is of finite type**, granted that `K` is
 pseudo-coherent relative to `A`, which is [Stacks, Tag 0CTF]. -/
 theorem isFiniteType_homology_restrict (K : DerivedCategory S.X.left.Modules)
-    (hpc : S.X.hom.IsPseudoCoherent K) (U : S.X.left.Opens) (hU : IsAffineOpen U) (t : ℤ)
+    (hpc : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherent S.X.hom K)) (U : S.X.left.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (t : ℤ)
     (hv : ∀ j, t < j →
       IsZero (((DerivedCategory.homologyFunctor S.X.left.Modules j).obj K).restrict U.ι)) :
     (((DerivedCategory.homologyFunctor S.X.left.Modules t).obj K).restrict U.ι).IsFiniteType := by
   obtain ⟨N, i, hi, -, hpc'⟩ := Scheme.Hom.isPseudoCoherentFromOnAffinePair_of_isPseudoCoherentFrom
-    S.X.hom (hpc t) ⟨U, hU⟩ ⟨⊤, isAffineOpen_top _⟩ (by simp)
+    S.X.hom (hpc t) ⟨U, hU⟩ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ (by simp)
   have := hi
   exact isFiniteType_homology_restrict_of_isPseudoCoherentFromAfterPushforward U i K t hpc' hv
 
@@ -383,13 +385,13 @@ vanish in degrees `≥ t` on a smaller affine open around `x`: `Hᵗ(K)|_U` is o
 by the Nakayama step. -/
 theorem exists_isAffineOpen_isZero_homology_restrict_le_of_lt (d : S.DerivedLimitQCoh)
     (p : d.L ⟶ ∏ᶜ fun n : ℕ => S.derivedPushforwardSystemOfModel.obj ⟨n⟩)
-    (hpc : S.X.hom.IsPseudoCoherent d.K)
-    (hG : ∀ U : S.X.left.Opens, IsAffineOpen U → IsIso (S.sectionsOverComparison d p U 0))
+    (hpc : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherent S.X.hom d.K))
+    (hG : ∀ U : S.X.left.Opens, AlgebraicGeometry.IsAffineOpen U → IsIso (S.sectionsOverComparison d p U 0))
     (x : S.X.left) (hx : x ∈ Set.range (S.closedImmersion 0)) {t : ℤ} (ht : t ≠ 0)
-    (U : S.X.left.Opens) (hU : IsAffineOpen U) (hxU : x ∈ U)
+    (U : S.X.left.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hxU : x ∈ U)
     (hv : ∀ j, t < j →
       IsZero (((DerivedCategory.homologyFunctor S.X.left.Modules j).obj d.K).restrict U.ι)) :
-    ∃ U' : S.X.left.Opens, IsAffineOpen U' ∧ x ∈ U' ∧ ∀ j : ℤ, t ≤ j →
+    ∃ U' : S.X.left.Opens, AlgebraicGeometry.IsAffineOpen U' ∧ x ∈ U' ∧ ∀ j : ℤ, t ≤ j →
       IsZero (((DerivedCategory.homologyFunctor S.X.left.Modules j).obj d.K).restrict U'.ι) := by
   have := S.isFiniteType_homology_restrict d.K hpc U hU t hv
   have : ((DerivedCategory.homologyFunctor S.X.left.Modules t).obj d.K).IsQuasicoherent :=
@@ -398,7 +400,7 @@ theorem exists_isAffineOpen_isZero_homology_restrict_le_of_lt (d : S.DerivedLimi
   have hz := S.isZero_extendScalars_of_isIso_sectionsOverComparison d p U hU 0 t ht hv (hG U hU)
   obtain ⟨V, hxV, hVU, hVz⟩ := S.exists_open_isZero_restrict_of_isZero_extendScalars U hU _
     hz x hx hxU
-  obtain ⟨U', hU', hxU', hU'V⟩ := exists_isAffineOpen_mem_and_subset hxV
+  obtain ⟨U', hU', hxU', hU'V⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hxV
   refine ⟨U', hU', hxU', fun j hj => ?_⟩
   rcases eq_or_lt_of_le hj with rfl | hjt
   · exact isZero_restrict_of_le _ hU'V hVz
@@ -411,21 +413,21 @@ pseudo-coherence of `K`) and [Stacks, Tag 0CTG] at level `0` over affine opens, 
 zero. The proof is the downward induction on the top degree of the source. -/
 theorem exists_isAffineOpen_isZero_homology_restrict (d : S.DerivedLimitQCoh)
     (p : d.L ⟶ ∏ᶜ fun n : ℕ => S.derivedPushforwardSystemOfModel.obj ⟨n⟩)
-    (hpc : S.X.hom.IsPseudoCoherent d.K)
-    (hG : ∀ U : S.X.left.Opens, IsAffineOpen U → IsIso (S.sectionsOverComparison d p U 0))
+    (hpc : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherent S.X.hom d.K))
+    (hG : ∀ U : S.X.left.Opens, AlgebraicGeometry.IsAffineOpen U → IsIso (S.sectionsOverComparison d p U 0))
     (x : S.X.left) (hx : x ∈ Set.range (S.closedImmersion 0)) :
-    ∃ U : S.X.left.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∀ j : ℤ, j ≠ 0 →
+    ∃ U : S.X.left.Opens, AlgebraicGeometry.IsAffineOpen U ∧ x ∈ U ∧ ∀ j : ℤ, j ≠ 0 →
       IsZero (((DerivedCategory.homologyFunctor S.X.left.Modules j).obj d.K).restrict U.ι) := by
   obtain ⟨hge, c, hc⟩ := d.isGE_zero_and_exists_isLE
-  have key : ∀ k : ℕ, ∃ U : S.X.left.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∀ j : ℤ,
+  have key : ∀ k : ℕ, ∃ U : S.X.left.Opens, AlgebraicGeometry.IsAffineOpen U ∧ x ∈ U ∧ ∀ j : ℤ,
       max 1 (c + 1 - k) ≤ j →
         IsZero (((DerivedCategory.homologyFunctor S.X.left.Modules j).obj d.K).restrict U.ι) := by
     intro k
     induction k with
     | zero =>
-      obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) trivial
+      obtain ⟨U, hU, hxU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) trivial
       refine ⟨U, hU, hxU, fun j hj => ?_⟩
-      exact (Scheme.Modules.restrictFunctor U.ι).map_isZero
+      exact (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map_isZero
         (DerivedCategory.isZero_of_isLE d.K c j (by omega))
     | succ k ih =>
       obtain ⟨U, hU, hxU, hvan⟩ := ih
@@ -437,32 +439,32 @@ theorem exists_isAffineOpen_isZero_homology_restrict (d : S.DerivedLimitQCoh)
   obtain ⟨U, hU, hxU, hvan⟩ := key c.toNat
   refine ⟨U, hU, hxU, fun j hj => ?_⟩
   rcases lt_or_gt_of_ne hj with hj | hj
-  · exact (Scheme.Modules.restrictFunctor U.ι).map_isZero
+  · exact (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map_isZero
       (DerivedCategory.isZero_of_isGE d.K 0 j hj)
   · exact hvan j (by omega)
 
 /-- A restriction `resLE` of a morphism locally of finite presentation is locally of finite
 presentation. -/
-private theorem locallyOfFinitePresentation_resLE_aux {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : LocallyOfFinitePresentation f) (U : X.Opens) (V : Y.Opens) (e : U ≤ f ⁻¹ᵁ V) :
-    LocallyOfFinitePresentation (f.resLE V U e) := by
-  have : LocallyOfFinitePresentation (f ∣_ V) :=
-    MorphismProperty.of_isPullback (isPullback_morphismRestrict f V).flip hf
-  delta Scheme.Hom.resLE
+private theorem locallyOfFinitePresentation_resLE_aux {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (hf : AlgebraicGeometry.LocallyOfFinitePresentation f) (U : X.Opens) (V : Y.Opens) (e : U ≤ f ⁻¹ᵁ V) :
+    AlgebraicGeometry.LocallyOfFinitePresentation (f.resLE V U e) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (f ∣_ V) :=
+    MorphismProperty.of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict f V).flip hf
+  delta AlgebraicGeometry.Scheme.Hom.resLE
   exact MorphismProperty.comp_mem _ _ _ inferInstance this
 
 /-- **A closed immersion into affine space over a base is of finite presentation** as soon as its
 composite with the projection to the base is locally of finite presentation
 ([Stacks, Tag 05B4]). -/
-theorem finitePresentation_of_isClosedImmersion_affineSpace {n : ℕ} {Z B : Scheme.{u}}
-    (i : Z ⟶ AffineSpace (ULift.{u} (Fin n)) B) [IsClosedImmersion i]
-    (h : LocallyOfFinitePresentation (i ≫ (AffineSpace.over (ULift.{u} (Fin n)) B).hom)) :
+theorem finitePresentation_of_isClosedImmersion_affineSpace {n : ℕ} {Z B : AlgebraicGeometry.Scheme.{u}}
+    (i : Z ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) B) [AlgebraicGeometry.IsClosedImmersion i]
+    (h : AlgebraicGeometry.LocallyOfFinitePresentation (i ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) B).hom)) :
     FinitePresentation i := by
   refine ⟨?_, inferInstance, inferInstance⟩
-  have hA : LocallyOfFinitePresentation (AffineSpace.over (ULift.{u} (Fin n)) B).hom :=
-    inferInstanceAs (LocallyOfFinitePresentation (𝔸(ULift.{u} (Fin n); B) ↘ B))
-  have : LocallyOfFiniteType (AffineSpace.over (ULift.{u} (Fin n)) B).hom := inferInstance
-  exact locallyOfFinitePresentation_of_comp i (AffineSpace.over (ULift.{u} (Fin n)) B).hom
+  have hA : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) B).hom :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (𝔸(ULift.{u} (Fin n); B) ↘ B))
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) B).hom := inferInstance
+  exact locallyOfFinitePresentation_of_comp i (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) B).hom
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **`H⁰(K)` is of finite presentation over an affine open on which `K` has no cohomology in
@@ -471,25 +473,25 @@ positive degrees**, granted that `K` is pseudo-coherent relative to `A` ([Stacks
 which makes its zeroth cohomology there of finite presentation ([Stacks, Tag 08DN]), and finite
 presentation descends along the closed immersion ([Stacks, Tag 05B4]). -/
 theorem isFinitePresentation_homology_zero_restrict (K : DerivedCategory S.X.left.Modules)
-    (hpc : S.X.hom.IsPseudoCoherent K)
+    (hpc : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherent S.X.hom K))
     (hqc : ((DerivedCategory.homologyFunctor S.X.left.Modules 0).obj K).IsQuasicoherent)
-    (U : S.X.left.Opens) (hU : IsAffineOpen U)
+    (U : S.X.left.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (hv : ∀ j, 0 < j →
       IsZero (((DerivedCategory.homologyFunctor S.X.left.Modules j).obj K).restrict U.ι)) :
     (((DerivedCategory.homologyFunctor S.X.left.Modules 0).obj K).restrict
         U.ι).IsFinitePresentation := by
   obtain ⟨N, i, hi, hio, hpc'⟩ :=
     Scheme.Hom.isPseudoCoherentFromOnAffinePair_of_isPseudoCoherentFrom S.X.hom (hpc (-1))
-      ⟨U, hU⟩ ⟨⊤, isAffineOpen_top _⟩ (by simp)
+      ⟨U, hU⟩ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ (by simp)
   have := hi
   rw [Scheme.Modules.isPseudoCoherentFromAfterPushforward_iff] at hpc'
-  let E' := (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj K
-  let Y := AffineSpace (ULift.{u} (Fin N)) (⊤ : (limitBase S.system).Opens).toScheme
+  let E' := (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj K
+  let Y := AlgebraicGeometry.AffineSpace (ULift.{u} (Fin N)) (⊤ : (limitBase S.system).Opens).toScheme
   have hfp := RingedSpace.isFinitePresentation_homology_of_isPseudoCoherentFrom.{u, u + 1}
-    (X := Y.toRingedSpace) ((Scheme.Modules.pushforward i).mapDerivedCategory.obj E') (-1) hpc'
-    fun j hj => ((Scheme.Modules.pushforward i).map_isZero (hv j (by omega))).of_iso
+    (X := Y.toRingedSpace) ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E') (-1) hpc'
+    fun j hj => ((AlgebraicGeometry.Scheme.Modules.pushforward i).map_isZero (hv j (by omega))).of_iso
       (homologyPushforwardRestrictIso U i K j)
-  have hfp' : ((Scheme.Modules.pushforward i).obj
+  have hfp' : ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj
       (((DerivedCategory.homologyFunctor S.X.left.Modules 0).obj K).restrict
           U.ι)).IsFinitePresentation :=
     (SheafOfModules.isFinitePresentation.{u, u, u} Y.ringCatSheaf).prop_of_iso
@@ -502,15 +504,15 @@ theorem isFinitePresentation_homology_zero_restrict (K : DerivedCategory S.X.lef
   exact (isFinitePresentation_iff_pushforward_isFinitePresentation i hfin _).mpr hfp'
 
 /-- A point of an open on which a module vanishes is not in the support of the module. -/
-theorem not_mem_supp_of_isZero_restrict {X : Scheme.{u}} (M : X.Modules) (V : X.Opens)
+theorem not_mem_supp_of_isZero_restrict {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (V : X.Opens)
     (hV : IsZero (M.restrict V.ι)) {x : X} (hx : x ∈ V) : x ∉ SheafOfModules.supp M := by
   intro hxM
-  have h := _root_.SheafOfModules.supp_eq_empty_of_isZero hV
+  have h := SheafOfModules.supp_eq_empty_of_isZero hV
   rw [Scheme.Modules.supp_restrict V.ι M] at h
   exact Set.eq_empty_iff_forall_notMem.mp h ⟨x, hx⟩ hxM
 
 /-- **Vanishing glues along a union of opens.** -/
-theorem isZero_restrict_iSup {X : Scheme.{u}} (M : X.Modules) {I : Type*} (U : I → X.Opens)
+theorem isZero_restrict_iSup {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) {I : Type*} (U : I → X.Opens)
     (hU : ∀ i, IsZero (M.restrict (U i).ι)) : IsZero (M.restrict (⨆ i, U i).ι) :=
   isZero_restrict_of_disjoint_supp M _ fun x hx => by
     obtain ⟨i, hi⟩ := Opens.mem_iSup.1 hx
@@ -518,19 +520,19 @@ theorem isZero_restrict_iSup {X : Scheme.{u}} (M : X.Modules) {I : Type*} (U : I
 
 /-- Finite presentation on a smaller open `U ≤ W` is finite presentation of the restriction to
 `W` further restricted to the preimage of `U`. -/
-theorem isFinitePresentation_restrict_preimage {X : Scheme.{u}} (M : X.Modules) {U W : X.Opens}
+theorem isFinitePresentation_restrict_preimage {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) {U W : X.Opens}
     (h : U ≤ W) [(M.restrict U.ι).IsFinitePresentation] :
     ((M.restrict W.ι).restrict (W.ι ⁻¹ᵁ U).ι).IsFinitePresentation := by
   let e : (M.restrict W.ι).restrict (W.ι ⁻¹ᵁ U).ι ≅
-      (M.restrict U.ι).restrict (Scheme.Opens.isoOfLE h).hom :=
-    ((Scheme.Modules.restrictFunctorComp (W.ι ⁻¹ᵁ U).ι W.ι).app M).symm ≪≫
-      (Scheme.Modules.restrictFunctorCongr (Scheme.Opens.isoOfLE_hom_ι h).symm).app M ≪≫
-      (Scheme.Modules.restrictFunctorComp (Scheme.Opens.isoOfLE h).hom U.ι).app M
+      (M.restrict U.ι).restrict (AlgebraicGeometry.Scheme.Opens.isoOfLE h).hom :=
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (W.ι ⁻¹ᵁ U).ι W.ι).app M).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (AlgebraicGeometry.Scheme.Opens.isoOfLE_hom_ι h).symm).app M ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (AlgebraicGeometry.Scheme.Opens.isoOfLE h).hom U.ι).app M
   exact (SheafOfModules.isFinitePresentation.{u, u, u} _).prop_of_iso e.symm
     (Stacks.AlgebraicGeometry.CoherentTFAE.isFinitePresentation_restrict _ _)
 
 /-- **Finite presentation glues along a union of opens**, for a quasi-coherent module. -/
-theorem isFinitePresentation_restrict_iSup {X : Scheme.{u}} (M : X.Modules) [M.IsQuasicoherent]
+theorem isFinitePresentation_restrict_iSup {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) [M.IsQuasicoherent]
     {I : Type*} (U : I → X.Opens) (hU : ∀ i, (M.restrict (U i).ι).IsFinitePresentation) :
     (M.restrict (⨆ i, U i).ι).IsFinitePresentation := by
   let W := ⨆ i, U i
@@ -548,8 +550,8 @@ pseudo-coherence of `K`) and [Stacks, Tag 0CTG] at level `0` over affine opens, 
 finite presentation. -/
 theorem exists_open_isZero_homology_restrict_and_isFinitePresentation (d : S.DerivedLimitQCoh)
     (p : d.L ⟶ ∏ᶜ fun n : ℕ => S.derivedPushforwardSystemOfModel.obj ⟨n⟩)
-    (hpc : S.X.hom.IsPseudoCoherent d.K)
-    (hG : ∀ U : S.X.left.Opens, IsAffineOpen U → IsIso (S.sectionsOverComparison d p U 0)) :
+    (hpc : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherent S.X.hom d.K))
+    (hG : ∀ U : S.X.left.Opens, AlgebraicGeometry.IsAffineOpen U → IsIso (S.sectionsOverComparison d p U 0)) :
     ∃ W : S.X.left.Opens, Set.range (S.closedImmersion 0) ⊆ W ∧
       (∀ j : ℤ, j ≠ 0 →
         IsZero (((DerivedCategory.homologyFunctor S.X.left.Modules j).obj d.K).restrict W.ι)) ∧
@@ -570,3 +572,4 @@ end ExistenceSituation
 end AlgebraicGeometry.GrothendieckExistence
 
 end
+end Stacks

@@ -133,13 +133,13 @@ Leibniz rule, `d(dlog t ∧ η) = -dlog t ∧ dη`, and it is the sign of the sh
 def logPairD (A : Type u) {R : Type u} [CommRing A] [CommRing R] [Algebra A R] (p : ℕ) :
     (⋀[R]^(p + 1) (Ω[R⁄A]) × ⋀[R]^p (Ω[R⁄A])) →ₗ[A]
       (⋀[R]^(p + 1 + 1) (Ω[R⁄A]) × ⋀[R]^(p + 1) (Ω[R⁄A])) :=
-  (deRhamDifferential (A := A) (p + 1)).prodMap (-deRhamDifferential (A := A) p)
+  (KaehlerDifferential.deRhamDifferential (A := A) (p + 1)).prodMap (-KaehlerDifferential.deRhamDifferential (A := A) p)
 
 /-- The differential of the pair model sends `(ω, η)` to `(dω, -dη)`. -/
 @[simp]
 theorem logPairD_apply (p : ℕ) (x : ⋀[R]^(p + 1) (Ω[R⁄A]) × ⋀[R]^p (Ω[R⁄A])) :
     logPairD A p x =
-      (deRhamDifferential (A := A) (p + 1) x.1, -deRhamDifferential (A := A) p x.2) := rfl
+      (KaehlerDifferential.deRhamDifferential (A := A) (p + 1) x.1, -KaehlerDifferential.deRhamDifferential (A := A) p x.2) := rfl
 
 /-- **The relations are stable under the differential**, so the differential of the pair model is
 well defined.  This is the computation `d(ω + dlog t ∧ η) = dω - dlog t ∧ dη`. -/
@@ -147,10 +147,10 @@ theorem logPairD_mem_logRel {t : R}
     (ht : ∀ p : ℕ, IsSMulRegular (↥(⋀[R]^p (Ω[R⁄A]))) t) (p : ℕ)
     {x : ⋀[R]^(p + 1) (Ω[R⁄A]) × ⋀[R]^p (Ω[R⁄A])} (hx : x ∈ logRel A t p) :
     logPairD A p x ∈ logRel A t (p + 1) := by
-  have hd : deRhamDifferential (A := A) (p + 1)
+  have hd : KaehlerDifferential.deRhamDifferential (A := A) (p + 1)
       (t • x.1 + exteriorPower.wedgeLeft (KaehlerDifferential.D A R t) p x.2) = 0 := by
     rw [(mem_logRel_iff A t p).mp hx, map_zero]
-  rw [map_add, deRhamDifferential_smul, deRhamDifferential_wedgeLeft_D,
+  rw [map_add, KaehlerDifferential.deRhamDifferential_smul, KaehlerDifferential.deRhamDifferential_wedgeLeft_D,
     wedgeLeft_D_fst_eq_zero_of_mem_logRel ht p hx, zero_add] at hd
   rw [mem_logRel_iff, logPairD_apply, map_neg]
   exact hd
@@ -174,7 +174,7 @@ def logFormsD {t : R} (ht : ∀ p : ℕ, IsSMulRegular (↥(⋀[R]^p (Ω[R⁄A])
     (p : ℕ) → (logFormsX A t p ⟶ logFormsX A t (p + 1))
   | 0 => ModuleCat.ofHom
       ((Submodule.restrictScalars A (logRel A t 0)).mkQ.comp
-        ((deRhamDifferential (A := A) 0).prod 0))
+        ((KaehlerDifferential.deRhamDifferential (A := A) 0).prod 0))
   | p + 1 => ModuleCat.ofHom
       (Submodule.mapQ _ _ (logPairD A p) fun _ hx ↦ logPairD_mem_logRel ht p hx)
 
@@ -184,7 +184,7 @@ theorem logFormsD_zero_apply {t : R}
     (ht : ∀ p : ℕ, IsSMulRegular (↥(⋀[R]^p (Ω[R⁄A]))) t) (ω : ⋀[R]^0 (Ω[R⁄A])) :
     (logFormsD ht 0).hom ω =
       Submodule.Quotient.mk (p := Submodule.restrictScalars A (logRel A t 0))
-        (deRhamDifferential (A := A) 0 ω, 0) := rfl
+        (KaehlerDifferential.deRhamDifferential (A := A) 0 ω, 0) := rfl
 
 /-- In degree `p + 1` the differential sends the class of `(ω, η)` to the class of
 `(dω, -dη)`. -/
@@ -211,7 +211,7 @@ def logComplex {t : R} (ht : ∀ p : ℕ, IsSMulRegular (↥(⋀[R]^p (Ω[R⁄A]
         rw [logFormsD_zero_apply, logFormsD_succ_apply]
         refine (Submodule.Quotient.mk_eq_zero _).mpr ?_
         rw [Submodule.restrictScalars_mem, mem_logRel_iff, logPairD_apply]
-        simp [deRhamDifferential_comp_self]
+        simp [KaehlerDifferential.deRhamDifferential_comp_self]
     | succ q =>
         ext z
         obtain ⟨z, rfl⟩ : ∃ y : (⋀[R]^(q + 1) (Ω[R⁄A]) × ⋀[R]^q (Ω[R⁄A])) ⧸
@@ -222,7 +222,7 @@ def logComplex {t : R} (ht : ∀ p : ℕ, IsSMulRegular (↥(⋀[R]^p (Ω[R⁄A]
         rw [logFormsD_succ_apply, logFormsD_succ_apply]
         refine (Submodule.Quotient.mk_eq_zero _).mpr ?_
         rw [Submodule.restrictScalars_mem, mem_logRel_iff, logPairD_apply, logPairD_apply]
-        simp [deRhamDifferential_comp_self]
+        simp [KaehlerDifferential.deRhamDifferential_comp_self]
 
 /-- The degree-`p` term of `logComplex` is `logFormsX A t p`. -/
 @[simp]
@@ -239,7 +239,7 @@ theorem logComplex_d {t : R} (ht : ∀ p : ℕ, IsSMulRegular (↥(⋀[R]^p (Ω[
 
 /-- The degreewise inclusion of the forms with no pole: `ω ↦ (ω, 0)`. -/
 def logInclF {t : R} (ht : ∀ p : ℕ, IsSMulRegular (↥(⋀[R]^p (Ω[R⁄A]))) t) :
-    (p : ℕ) → ((deRhamComplex A R).X p ⟶ (logComplex ht).X p)
+    (p : ℕ) → ((KaehlerDifferential.deRhamComplex A R).X p ⟶ (logComplex ht).X p)
   | 0 => ModuleCat.ofHom LinearMap.id
   | p + 1 => ModuleCat.ofHom
       ((Submodule.restrictScalars A (logRel A t p)).mkQ.comp (LinearMap.inl A _ _))
@@ -255,26 +255,26 @@ theorem logInclF_succ_apply {t : R}
 /-- **The inclusion `Ω^•_{X/S} ⊆ Ω^•_{X/S}(log Y)`**: a form with no pole is the pair
 `(ω, 0)`. -/
 def logIncl {t : R} (ht : ∀ p : ℕ, IsSMulRegular (↥(⋀[R]^p (Ω[R⁄A]))) t) :
-    deRhamComplex A R ⟶ logComplex ht :=
+    KaehlerDifferential.deRhamComplex A R ⟶ logComplex ht :=
   CochainComplex.ofHom (logInclF ht) fun p ↦ by
     cases p with
     | zero =>
         ext ω
         obtain ⟨ω, rfl⟩ : ∃ y : ⋀[R]^0 (Ω[R⁄A]), y = ω := ⟨ω, rfl⟩
-        change (logInclF ht 1).hom (((deRhamComplex A R).d 0 1).hom ω) =
+        change (logInclF ht 1).hom (((KaehlerDifferential.deRhamComplex A R).d 0 1).hom ω) =
           ((logComplex ht).d 0 1).hom ((logInclF ht 0).hom ω)
-        simp only [logComplex_d, deRhamComplex_d]
+        simp only [logComplex_d, KaehlerDifferential.deRhamComplex_d]
         rfl
     | succ q =>
         ext ω
         obtain ⟨ω, rfl⟩ : ∃ y : ⋀[R]^(q + 1) (Ω[R⁄A]), y = ω := ⟨ω, rfl⟩
-        change (logInclF ht (q + 1 + 1)).hom (((deRhamComplex A R).d (q + 1) (q + 1 + 1)).hom ω) =
+        change (logInclF ht (q + 1 + 1)).hom (((KaehlerDifferential.deRhamComplex A R).d (q + 1) (q + 1 + 1)).hom ω) =
           ((logComplex ht).d (q + 1) (q + 1 + 1)).hom ((logInclF ht (q + 1)).hom ω)
-        simp only [logComplex_d, deRhamComplex_d]
-        have hpair : ((deRhamDifferential (A := A) (q + 1) ω,
-              -deRhamDifferential (A := A) q (0 : ⋀[R]^q (Ω[R⁄A]))) :
+        simp only [logComplex_d, KaehlerDifferential.deRhamComplex_d]
+        have hpair : ((KaehlerDifferential.deRhamDifferential (A := A) (q + 1) ω,
+              -KaehlerDifferential.deRhamDifferential (A := A) q (0 : ⋀[R]^q (Ω[R⁄A]))) :
             ⋀[R]^(q + 1 + 1) (Ω[R⁄A]) × ⋀[R]^(q + 1) (Ω[R⁄A])) =
-            (deRhamDifferential (A := A) (q + 1) ω, 0) := by
+            (KaehlerDifferential.deRhamDifferential (A := A) (q + 1) ω, 0) := by
           rw [map_zero, neg_zero]
         exact (congrArg (Submodule.Quotient.mk
           (p := Submodule.restrictScalars A (logRel A t (q + 1)))) hpair).symm
@@ -410,8 +410,8 @@ def logResidue {t : R} (ht : ∀ p : ℕ, IsSMulRegular (↥(⋀[R]^p (Ω[R⁄A]
               (Submodule.Quotient.mk (p := Submodule.restrictScalars A (logRel A t q)) x))
         rw [LaurentDeRham.deRhamComplexShift_d_succ, logComplex_d]
         have key : KaehlerDifferential.mapExteriorPower A R (R ⧸ Ideal.span {t}) (q + 1)
-              (-deRhamDifferential (A := A) q x.2) =
-            -deRhamDifferential (A := A) q
+              (-KaehlerDifferential.deRhamDifferential (A := A) q x.2) =
+            -KaehlerDifferential.deRhamDifferential (A := A) q
               (KaehlerDifferential.mapExteriorPower A R (R ⧸ Ideal.span {t}) q x.2) := by
           rw [map_neg, KaehlerDifferential.mapExteriorPower_deRhamDifferential]
         exact key.symm

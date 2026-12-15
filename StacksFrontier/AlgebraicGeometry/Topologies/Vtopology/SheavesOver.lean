@@ -55,7 +55,8 @@ and preserves pullbacks, so a coproduct cofan of `Sch/S` is van Kampen as soon a
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w u v
 
@@ -573,7 +574,7 @@ private lemma preservesDiscreteOfZariski {G : (Over S)ᵒᵖ ⥤ Type w}
     (AlgebraicGeometry.sigmaOpenCover (fun i ↦ (X i).left)).exists_eq z
   have hc : IsColimit (overCofan X) := isColimitOverCofan X
   have hvk : IsVanKampenColimit (overCofan X) := isVanKampenColimit_of_isColimit hc
-  have hd : Pairwise fun i j ↦ IsPullback (initial.to _) (initial.to _)
+  have hd : _root_.Pairwise fun i j ↦ IsPullback (initial.to _) (initial.to _)
       ((overCofan X).inj i) ((overCofan X).inj j) := fun i j hij ↦
     isPullback_initial_to_of_cofan_isVanKampen hvk ⟨i⟩ ⟨j⟩ fun h ↦ hij (congrArg Discrete.as h)
   have : ∀ i, Mono ((overCofan X).inj i) := fun i ↦ mono_of_cofan_isVanKampen hvk ⟨i⟩
@@ -625,3 +626,4 @@ theorem isStandardVSheafOver_iff_singleton (G : (Over S)ᵒᵖ ⥤ Type w)
     exact (Presieve.isSheafFor_sigmaDesc_iff f hc hcu G).mp hsingle
 
 end AlgebraicGeometry.ExtendingFunctors
+end Stacks

@@ -55,15 +55,17 @@ This file constructs that composite and runs
 * [Stacks Project, Tag 06WU](https://stacks.math.columbia.edu/tag/06WU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u t
 
 namespace AlgebraicGeometry.Stack.SelfIntersection
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, t} B S hS)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
   (f : algebraicSpaceStack.{u, t} B S hS F hF ⟶ 𝒳)
@@ -84,10 +86,10 @@ theorem hasCoverProperties_of_flat
         (G : (BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u)
         (hG : IsAlgebraicSpace B T.left.obj T.left.property G),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map T.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom)
             (algebraicSpaceStack.{u, t} B S hS F hF).val.val.p 𝒳.val.val.p y
-            (CatFiberedInGroupoids.homFunctor f.hom))
-          (presheafOfCategories (G ⋙ typeToCat)).p) →
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+          (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) →
         let a := algebraicSpaceMap B S hS T
           ((spacesOverSmallerBaseFunctor B T.left.obj S T.left.property hS T.hom).obj ⟨G, hG⟩)
         (Space.IsSurjective B S hS a.hom ∧ Space.IsFlat B S hS a.hom ∧
@@ -140,7 +142,7 @@ noncomputable def flatPresentationRelation : AlgebraicSpaces B S hS :=
 noncomputable def flatPresentationRelationEquivalence :
     StacksRepresentableCFG.EquivalenceOver
       (relation B S hS (algebraicSpaceStack.{u, t} B S hS F hF).val 𝒳.val f.hom.hom).val.p
-      (presheafOfCategories ((flatPresentationRelation B S hS 𝒳 F hF f).obj ⋙ typeToCat)).p :=
+      (CategoryTheory.presheafOfCategories ((flatPresentationRelation B S hS 𝒳 F hF f).obj ⋙ typeToCat)).p :=
   Classical.choice (isRepresentableByAlgebraicSpace_relation_of_isAlgebraicStack B S hS
       (algebraicSpaceStack.{u, t} B S hS F hF).val 𝒳.val f.hom.hom 𝒳.property
       (isRepresentableByAlgebraicSpace_fibredCategory B S hS F hF)).choose_spec.2
@@ -164,7 +166,7 @@ vertical unit and counit. -/
 noncomputable def flatPresentationEquivalenceOver
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f)
     (hflat : AlgebraicStacks.IsFlat B S hS f) (hsurj : IsSurjective B S hS f) :
-    Functor.IsEquivalenceOver (quotientStack (flatPresentationGroupoid B S hS 𝒳 F hF f)).p
+    CategoryTheory.Functor.IsEquivalenceOver (quotientStack (flatPresentationGroupoid B S hS 𝒳 F hF f)).p
       𝒳.val.val.p (flatPresentation B S hS 𝒳 F hF f).canonicalMap.toFunctor :=
   Classical.choice (nonempty_isEquivalenceOver_canonicalMap (U := ⟨F, hF⟩)
     (R := flatPresentationRelation B S hS 𝒳 F hF f)
@@ -216,7 +218,7 @@ theorem nonempty_quasicoherentFlatPresentationEquivalence_functor_obj_iso
         hsurj).functor.obj ℱ).F.obj) ≅ spaceChartRestriction B S hS 𝒳 F hF f ℱ.obj) := by
   let P := flatPresentation B S hS 𝒳 F hF f
   let α : quotientStackProj (flatPresentationGroupoid B S hS 𝒳 F hF f) ⋙
-      P.canonicalMap.toFunctor ≅ CatFiberedInGroupoids.homFunctor f.hom := P.extends_f.val
+      P.canonicalMap.toFunctor ≅ CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom := P.extends_f.val
   exact FibredEquivalence.nonempty_iso_etaleRestrictedModuleInverseImage (U := ⟨F, hF⟩)
     (quotientStack (flatPresentationGroupoid B S hS 𝒳 F hF f)).p 𝒳.val.val.p
     (isFiberedInGroupoids_quotientStack (flatPresentationGroupoid B S hS 𝒳 F hF f))
@@ -225,7 +227,7 @@ theorem nonempty_quasicoherentFlatPresentationEquivalence_functor_obj_iso
     (StacksRepresentableCFG.EquivalenceOver.refl (fibredCategory B S hS F).val.p)
     P.canonicalMap.w (quotientStackProj (flatPresentationGroupoid B S hS 𝒳 F hF f))
     (isFibredOneMorphism_quotientStackProj (flatPresentationGroupoid B S hS 𝒳 F hF f))
-    (CatFiberedInGroupoids.homFunctor f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
     (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom) α P.extends_f.property ℱ.obj
 
 /-- **Stacks 0GRC.** Let `𝒳` be a locally Noetherian algebraic stack, let `U` be an algebraic
@@ -243,7 +245,7 @@ Groupoids in Spaces, Section 0GPN.  The equivalence is the restriction of
 `AlgebraicGeometry.Stack.coherentPresentationEquivalence`. -/
 @[stacks 0GRC]
 noncomputable def coherentFlatPresentationEquivalence
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f)
     (hflat : AlgebraicStacks.IsFlat B S hS f) (hsurj : IsSurjective B S hS f) :
     Coh.{u, u, t} B S hS 𝒳 ≌
@@ -257,3 +259,4 @@ noncomputable def coherentFlatPresentationEquivalence
 end AlgebraicGeometry.Stack.SelfIntersection
 
 end
+end Stacks

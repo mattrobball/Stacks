@@ -444,7 +444,7 @@ omit [HasBinaryProducts C] in
 /-- **Passing from the `(j+1)`-st step of the abutment filtration of a hypercovering of the final
 presheaf to the `j`-th does not change the inclusion into global cohomology.** -/
 lemma globalStep_comp_globalStepToAbutment (K : HypercoveringOfTerminal.{w} J) (n : ℕ) (j : ℤ) :
-    (globalFiltered.{w} J F K n).filtration.step (FilteredObject.succHom j) ≫
+    (Filtration.step (globalFiltered.{w} J F K n).filtration (FilteredObject.succHom j)) ≫
         globalStepToAbutment.{w} J F K n j = globalStepToAbutment.{w} J F K n (j + 1) :=
   (globalAbutment J K).step_comp_stepToAbutment n j F
 
@@ -557,7 +557,7 @@ each declaration and comparing two of them unfolds the cokernel's colimit data; 
 exhausts the elaborator. -/
 def globalGradedToPageInfinity (K : HypercoveringOfTerminal.{w} J) (p q : ℕ) :
     (globalFiltered.{w} J F K (p + q)).filtration.obj (op (p : ℤ)) ⟶
-      (globalSpectralSequenceAt.{w} J F K).pageInfinity (p, q) :=
+      (SpectralSequence.pageInfinity (globalSpectralSequenceAt.{w} J F K) (p, q)) :=
   FilteredObject.grMapπ (FilteredObject.succHom (p : ℤ))
       (globalFiltered.{w} J F K (p + q)) ≫
     (hypercoverPresheafGradedIso J _ K F p q).inv
@@ -610,8 +610,8 @@ lemma exists_step_apply_eq_of_grMapπ_apply_eq_zero (L : HypercoveringOfTerminal
     (hy : ConcreteCategory.hom (FilteredObject.grMapπ (FilteredObject.succHom j)
       (globalFiltered.{w} J F L n)) y = 0) :
     ∃ y' : ToType ((globalFiltered.{w} J F L n).filtration.obj (op (j + 1))),
-      ConcreteCategory.hom ((globalFiltered.{w} J F L n).filtration.step
-        (FilteredObject.succHom j)) y' = y :=
+      ConcreteCategory.hom ((Filtration.step (globalFiltered.{w} J F L n).filtration
+        (FilteredObject.succHom j))) y' = y :=
   (ShortComplex.ab_exact_iff _).1
     (FilteredObject.stepShortComplex_shortExact (FilteredObject.succHom j)
       (globalFiltered.{w} J F L n)).exact y hy

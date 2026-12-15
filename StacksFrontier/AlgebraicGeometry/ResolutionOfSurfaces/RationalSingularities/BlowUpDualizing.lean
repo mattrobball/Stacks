@@ -149,9 +149,10 @@ inside `hcurveE`; here that is part of the carried hypothesis, so `A` need only 
 * [Stacks Project, Tag 0B4R](https://stacks.math.columbia.edu/tag/0B4R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Ample Stacks.RelativeVeryAmple
 open Stacks.AlgebraicGeometry.HyperplaneTwistSequence
 open Stacks.Cohomology.FormalFunctions (cohomologyDeltaFunctor)
@@ -159,20 +160,21 @@ open Stacks.Cohomology.FormalFunctions (cohomologyDeltaFunctor)
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The blowup, its exceptional curve, and the twists -/
 
 variable (A : Type u) [CommRing A] [IsLocalRing A]
 
 /-- The ideal sheaf of the closed point of `Spec(A)`, the centre of the blowup. -/
-abbrev centre : (Spec (.of A)).IdealSheafData := (Stacks.Blowup.residuePoint A).ker
+abbrev centre : (AlgebraicGeometry.Spec (.of A)).IdealSheafData := (Stacks.Blowup.residuePoint A).ker
 
 /-- `X`, the blowup of `Spec(A)` in the maximal ideal. -/
 @[sga "6 X 7.17.4" "blow-up of Spec O_{S"]
-abbrev blowUpScheme : Scheme.{u} := blowUp (centre A)
+abbrev blowUpScheme : AlgebraicGeometry.Scheme.{u} := blowUp (centre A)
 
 /-- `E`, the exceptional divisor of the blowup. -/
-abbrev exceptionalCurve : Scheme.{u} := exceptionalDivisor (centre A)
+abbrev exceptionalCurve : AlgebraicGeometry.Scheme.{u} := exceptionalDivisor (centre A)
 
 /-- The closed immersion `i : E ⟶ X` of the exceptional divisor. -/
 abbrev exceptionalImmersion : exceptionalCurve A ⟶ blowUpScheme A :=
@@ -184,7 +186,7 @@ abbrev twistNegOne : (blowUpScheme A).Modules :=
 
 /-- `𝒪_E(-1)`, the restriction of `𝒪_X(-1)` to the exceptional curve. -/
 abbrev curveTwistNegOne : (exceptionalCurve A).Modules :=
-  (Scheme.Modules.pullback (exceptionalImmersion A)).obj (twistNegOne A)
+  (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj (twistNegOne A)
 
 /-- `ℱ(n) = ℱ ⊗ 𝒪_X(n)` for an `𝒪_X`-module `ℱ`. -/
 abbrev schemeTwist (F : (blowUpScheme A).Modules) (n : ℤ) : (blowUpScheme A).Modules :=
@@ -205,7 +207,7 @@ abbrev curveTwistSheaf (n : ℤ) : (exceptionalCurve A).Modules :=
 /-- `𝒪_E(n)` is the restriction of `𝒪_X(n)`: pullback commutes with the tensor powers of an
 invertible module. -/
 def pullbackTwistSheafIso (n : ℤ) :
-    (Scheme.Modules.pullback (exceptionalImmersion A)).obj (twistSheaf A n) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj (twistSheaf A n) ≅
       curveTwistSheaf A n :=
   pullbackTensorPowModuleIntIso (exceptionalImmersion A) (twistNegOne A) (-n)
 
@@ -288,7 +290,7 @@ abbrev exceptionalIdealModule : (blowUpScheme A).Modules :=
 
 /-- `ℐ_E|_E`, the conormal sheaf of the exceptional curve. -/
 abbrev conormalSheaf : (exceptionalCurve A).Modules :=
-  (Scheme.Modules.pullback (exceptionalImmersion A)).obj (exceptionalIdealModule A)
+  (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj (exceptionalIdealModule A)
 
 variable {A}
 
@@ -296,7 +298,7 @@ variable {A}
 `ℐ_E ≅ 𝒪_X(1)` of the ideal sheaf of the exceptional divisor with the twisting sheaf. -/
 def conormalSheafIso (hexc : exceptionalIdealModule A ≅ twistSheaf A 1) :
     conormalSheaf A ≅ curveTwistSheaf A 1 :=
-  (Scheme.Modules.pullback (exceptionalImmersion A)).mapIso hexc ≪≫ pullbackTwistSheafIso A 1
+  (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).mapIso hexc ≪≫ pullbackTwistSheafIso A 1
 
 /-- `𝒪_E(-1)` is a tensor inverse of the conormal sheaf of the exceptional curve. -/
 def conormalTensorTwistNegOneIso (hexc : exceptionalIdealModule A ≅ twistSheaf A 1) :
@@ -318,16 +320,16 @@ variable (A)
 /-- The blowup of the spectrum of a Noetherian local ring is locally Noetherian: the blowup
 morphism is proper, hence locally of finite type. -/
 theorem isLocallyNoetherian_blowUpScheme [IsNoetherianRing A] :
-    IsLocallyNoetherian (blowUpScheme A) :=
-  let : IsProper (blowUpToBase (centre A)) := isProper_blowUpToBase (centre A)
-  LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (centre A))
+    AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) :=
+  let : AlgebraicGeometry.IsProper (blowUpToBase (centre A)) := isProper_blowUpToBase (centre A)
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (centre A))
 
 /-- The exceptional curve of the blowup of the spectrum of a Noetherian local ring is locally
 Noetherian: it is a closed subscheme of the blowup. -/
 theorem isLocallyNoetherian_exceptionalCurve [IsNoetherianRing A] :
-    IsLocallyNoetherian (exceptionalCurve A) :=
-  let : IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
-  LocallyOfFiniteType.isLocallyNoetherian (exceptionalIdeal (centre A)).subschemeι
+    AlgebraicGeometry.IsLocallyNoetherian (exceptionalCurve A) :=
+  let : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (exceptionalIdeal (centre A)).subschemeι
 
 /-- **The adjunction formula for the exceptional divisor**, as [Stacks, Tag 0A9X] and
 [Stacks, Tag 0AA4] deliver it after the normalization of [Stacks, Remark 0B4R]: the dualizing
@@ -343,7 +345,7 @@ structure ExceptionalAdjunction (ωX : (blowUpScheme A).Modules)
     unitModule (exceptionalCurve A)
   /-- `ω_E ≅ ω_X|_E ⊗ 𝒩_{E/X}`. -/
   formula : ωE ≅ tensorModules (exceptionalCurve A)
-    ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) normal
+    ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) normal
 
 variable {A}
 
@@ -356,9 +358,9 @@ def curveTwistCongr (G : (exceptionalCurve A).Modules) {a b : ℤ} (h : a = b) :
 `ω_X|_E(n) ≅ ω_E(n+1)`. -/
 private theorem twist_pullback_dualizing_nonempty_iso {ωX : (blowUpScheme A).Modules}
     {ωE : (exceptionalCurve A).Modules}
-    (e : ωE ≅ curveTwist A ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (-1))
+    (e : ωE ≅ curveTwist A ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (-1))
     (n : ℤ) :
-    Nonempty (curveTwist A ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) n ≅
+    Nonempty (curveTwist A ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) n ≅
       curveTwist A ωE (n + 1)) :=
   ⟨((tensorModulesMapIso (exceptionalCurve A) e (Iso.refl _) ≪≫
     curveTwistAddIso A _ (-1) (n + 1)) ≪≫
@@ -368,8 +370,8 @@ private theorem twist_pullback_dualizing_nonempty_iso {ωX : (blowUpScheme A).Mo
 `ω_E(1)`**, read off clause (1) of [Stacks, Tag 0B64] by twisting it once. -/
 theorem nonempty_pullback_dualizing_iso_curveTwist {ωX : (blowUpScheme A).Modules}
     {ωE : (exceptionalCurve A).Modules}
-    (e : ωE ≅ curveTwist A ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (-1)) :
-    Nonempty ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX ≅
+    (e : ωE ≅ curveTwist A ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (-1)) :
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX ≅
       curveTwist A ωE 1) :=
   (twist_pullback_dualizing_nonempty_iso e 0).map fun i => (curveTwistZeroIso A _).symm ≪≫ i
 
@@ -377,9 +379,9 @@ theorem nonempty_pullback_dualizing_iso_curveTwist {ωX : (blowUpScheme A).Modul
 curve**, `ω_X|_E(n) ≅ ω_E(n+1)`: clause (1) of [Stacks, Tag 0B64], twisted. -/
 theorem nonempty_pullback_curveTwist_iso {ωX : (blowUpScheme A).Modules}
     {ωE : (exceptionalCurve A).Modules}
-    (e : ωE ≅ curveTwist A ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (-1))
+    (e : ωE ≅ curveTwist A ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (-1))
     (n : ℤ) :
-    Nonempty (curveTwist A ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) n ≅
+    Nonempty (curveTwist A ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) n ≅
       curveTwist A ωE (n + 1)) :=
   twist_pullback_dualizing_nonempty_iso e n
 
@@ -429,13 +431,13 @@ variable (A)
 eventual vanishing `heventual`. -/
 theorem isZero_firstCohomology_dualizingTwist (ωX : (blowUpScheme A).Modules)
     (f : schemeTwist A ωX 1 ⟶ ωX)
-    (g : ωX ⟶ (Scheme.Modules.pushforward (exceptionalImmersion A)).obj
-      ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX))
+    (g : ωX ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward (exceptionalImmersion A)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX))
     (w : f ≫ g = 0) (hS : (ShortComplex.mk f g w).ShortExact)
     (hqc : ∀ n : ℕ, (curveTwist A
-      ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (n : ℤ)).IsQuasicoherent)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (n : ℤ)).IsQuasicoherent)
     (hcurve : ∀ n : ℕ, IsZero (((cohomologyDeltaFunctor (exceptionalCurve A)).functor 1).obj
-      (curveTwist A ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (n : ℤ))))
+      (curveTwist A ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (n : ℤ))))
     (heventual : ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
       IsZero (((cohomologyDeltaFunctor (blowUpScheme A)).functor 1).obj (schemeTwist A ωX n)))
     (n : ℕ) :
@@ -444,7 +446,7 @@ theorem isZero_firstCohomology_dualizingTwist (ωX : (blowUpScheme A).Modules)
     IsZero (((cohomologyDeltaFunctor (blowUpScheme A)).functor 1).obj
       (schemeTwist A ωX m))) (fun m hm => ?_) heventual n
   have hSm := shortExact_twistedSequence (exceptionalImmersion A) (twistNegOne A) ωX
-    ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) f g w hS (-(m : ℤ))
+    ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) f g w hS (-(m : ℤ))
   refine isZero_deltaFunctor_middle (cohomologyDeltaFunctor (blowUpScheme A)) hSm 1 ?_ ?_
   · refine IsZero.of_iso hm (((cohomologyDeltaFunctor (blowUpScheme A)).functor 1).mapIso ?_)
     exact twistModuleCongr (blowUpScheme A) (twistNegOne A) ωX
@@ -453,8 +455,9 @@ theorem isZero_firstCohomology_dualizingTwist (ωX : (blowUpScheme A).Modules)
     exact IsZero.of_iso (Functor.map_isZero
       (ModuleCat.restrictScalars (exceptionalImmersion A).appTop.hom) (hcurve m))
       (cohomologyHyperplaneIso (exceptionalImmersion A) (twistNegOne A)
-        ((Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (-(m : ℤ)) (hqc m) 1)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX) (-(m : ℤ)) (hqc m) 1)
 
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

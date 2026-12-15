@@ -62,9 +62,10 @@ a system of open neighbourhoods of a point and the limit is `Spec` of a local ri
   surjectivity, with no hypothesis on the size of the index category.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits AlgebraicGeometry
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -97,7 +98,7 @@ noncomputable def isLimitOfCartesianCone
     (hL : IsPullback pL qL (cD.π.app i) g)
     (hc₁ : ∀ j, c.π.app j ≫ p.app j = pL ≫ cD.π.app j.left)
     (hc₂ : ∀ j, c.π.app j ≫ q.app j = qL) : IsLimit c := by
-  let : IsConnected (Over i) := IsCofiltered.isConnected _
+  let : CategoryTheory.IsConnected (Over i) := IsCofiltered.isConnected _
   let P := (Over.post D) ⋙ Over.pullback g ⋙ Over.forget T
   let e : E ≅ P := NatIso.ofComponents (fun j => (hp j).isoPullback) (by
     intro j k f
@@ -384,8 +385,8 @@ theorem eventually_eq_on_quasiCompact_source_of_isLimit
   have hh : pullback.snd (yoneda.map (cS.π.app i)) (yoneda.map a₀) ≫ q₀ ≫ f =
       pullback.snd (yoneda.map (cS.π.app i)) (yoneda.map a₀) ≫ q₀ ≫ g := by
     rw [ha₀]
-    let k : pullback (yoneda.map (cS.π.app i)) (q₀ ≫ r) ⟶
-        pullback r (yoneda.map (cS.π.app i)) :=
+    let k : Limits.pullback (yoneda.map (cS.π.app i)) (q₀ ≫ r) ⟶
+        Limits.pullback r (yoneda.map (cS.π.app i)) :=
       pullback.lift (pullback.snd (yoneda.map (cS.π.app i)) (q₀ ≫ r) ≫ q₀)
         (pullback.fst (yoneda.map (cS.π.app i)) (q₀ ≫ r))
         (by simp only [Category.assoc, pullback.condition])
@@ -401,7 +402,7 @@ theorem eventually_eq_on_quasiCompact_source_of_isLimit
       (yoneda.map (Dsite.map j.hom)) (q₀ ≫ r) := by
     rw [← ha₀]
     exact (IsPullback.of_hasPullback (Dsite.map j.hom) a₀).map yoneda
-  let p : yoneda.obj C.left ⟶ pullback r (yoneda.map (Dsite.map j.hom)) :=
+  let p : yoneda.obj C.left ⟶ Limits.pullback r (yoneda.map (Dsite.map j.hom)) :=
     pullback.lift (yoneda.map C.hom ≫ q₀) (yoneda.map Cproj)
       (by simpa only [Category.assoc] using hC.w.symm)
   have hp := isPullback_lift_of_isPullback_comp r (yoneda.map (Dsite.map j.hom)) q₀ hC
@@ -516,10 +517,10 @@ theorem chartScheme_model_of_finitePresentation
     (c : Cone (chartDiagram B S hS Dsite i a₀ ⋙ Over.forget U₀ ⋙
       AlgebraicGeometry.BigFppfOver.toScheme B S hS))
     (hc : IsLimit c) (X : Over c.pt)
-    (hFp : _root_.AlgebraicGeometry.FinitePresentation X.hom) :
+    (hFp : FinitePresentation X.hom) :
     ∃ (j : Over i) (Xⱼ : Over ((chartDiagram B S hS Dsite i a₀ ⋙ Over.forget U₀ ⋙
         AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj j)),
-      _root_.AlgebraicGeometry.FinitePresentation Xⱼ.hom ∧
+      FinitePresentation Xⱼ.hom ∧
         Nonempty (X ≅ (Over.pullback (c.π.app j)).obj Xⱼ) := by
   let E := chartDiagram B S hS Dsite i a₀ ⋙ Over.forget U₀ ⋙
     AlgebraicGeometry.BigFppfOver.toScheme B S hS
@@ -539,10 +540,10 @@ theorem chartScheme_model_of_finitePresentation_chartCone
     (a₀ : U₀ ⟶ Dsite.obj i)
     (X : Over ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
       (chartCone B S hS Dsite i a₀ cS).pt.left))
-    (hFp : _root_.AlgebraicGeometry.FinitePresentation X.hom) :
+    (hFp : FinitePresentation X.hom) :
     ∃ (j : Over i) (Xⱼ : Over ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
         ((chartDiagram B S hS Dsite i a₀).obj j).left)),
-      _root_.AlgebraicGeometry.FinitePresentation Xⱼ.hom ∧
+      FinitePresentation Xⱼ.hom ∧
         Nonempty (X ≅ (Over.pullback ((Over.forget U₀ ⋙
           AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
             ((chartCone B S hS Dsite i a₀ cS).π.app j))).obj Xⱼ) :=
@@ -562,11 +563,11 @@ theorem chartScheme_affine_model_of_finitePresentation
     (c : Cone (chartDiagram B S hS Dsite i a₀ ⋙ Over.forget U₀ ⋙
       AlgebraicGeometry.BigFppfOver.toScheme B S hS))
     (hc : IsLimit c) (X : Over c.pt)
-    (hFp : _root_.AlgebraicGeometry.FinitePresentation X.hom)
+    (hFp : FinitePresentation X.hom)
     (hXaff : IsAffine X.left) :
     ∃ (j : Over i) (Xⱼ : Over ((chartDiagram B S hS Dsite i a₀ ⋙ Over.forget U₀ ⋙
         AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj j)),
-      _root_.AlgebraicGeometry.FinitePresentation Xⱼ.hom ∧ IsAffine Xⱼ.left ∧
+      FinitePresentation Xⱼ.hom ∧ IsAffine Xⱼ.left ∧
         Nonempty (X ≅ (Over.pullback (c.π.app j)).obj Xⱼ) := by
   let E := chartDiagram B S hS Dsite i a₀ ⋙ Over.forget U₀ ⋙
     AlgebraicGeometry.BigFppfOver.toScheme B S hS
@@ -588,14 +589,14 @@ theorem eventually_etale_on_chart
     (hU₀ : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U₀))
     (a₀ : U₀ ⟶ Dsite.obj i)
     (X : Over ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U₀))
-    (hX : _root_.AlgebraicGeometry.FinitePresentation X.hom)
+    (hX : FinitePresentation X.hom)
     [Etale ((Over.pullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (chartCone B S hS Dsite i a₀ cS).pt.hom)).obj X).hom] :
     ∃ j : Over i, Etale ((Over.pullback
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         ((chartDiagram B S hS Dsite i a₀).obj j).hom)).obj X).hom := by
   let Q := AlgebraicGeometry.BigFppfOver.toScheme B S hS
-  let : IsConnected (Over i) := IsCofiltered.isConnected _
+  let : CategoryTheory.IsConnected (Over i) := IsCofiltered.isConnected _
   let E' := chartDiagram B S hS Dsite i a₀ ⋙ Over.post Q
   let sc := (Over.post Q).mapCone (chartCone B S hS Dsite i a₀ cS)
   have hAff : ∀ j : Over i, IsAffine (E'.obj j).left := fun j =>
@@ -633,7 +634,7 @@ private theorem isFinitePresentation_and_isPullback_of_chart_model
     (j : Over i) {W V : AlgebraicGeometry.BigFppfOver B S hS}
     (g : W ⟶ (chartCone B S hS D i a₀ cS).pt.left)
     (f : V ⟶ ((chartDiagram B S hS D i a₀).obj j).left) (a : W ⟶ V)
-    (hf : _root_.AlgebraicGeometry.FinitePresentation
+    (hf : FinitePresentation
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f))
     (ha : IsPullback a g f ((chartCone B S hS D i a₀ cS).π.app j).left) :
     AlgebraicGeometry.Space.IsFinitePresentation B S hS
@@ -707,7 +708,7 @@ theorem exists_site_model_on_chart
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf (yoneda.map a₀))
     (W : AlgebraicGeometry.BigFppfOver B S hS)
     (g : W ⟶ (chartCone B S hS Dsite i a₀ cS).pt.left)
-    (hg : _root_.AlgebraicGeometry.FinitePresentation
+    (hg : FinitePresentation
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g)) :
     ∃ (j : Over i) (V : AlgebraicGeometry.BigFppfOver B S hS)
       (v : yoneda.obj V ⟶ yoneda.obj (Dsite.obj j.left)) (a : W ⟶ V),
@@ -745,7 +746,7 @@ theorem exists_affine_site_model_on_chart
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf (yoneda.map a₀))
     (W : AlgebraicGeometry.BigFppfOver B S hS)
     (g : W ⟶ (chartCone B S hS Dsite i a₀ cS).pt.left)
-    (hg : _root_.AlgebraicGeometry.FinitePresentation
+    (hg : FinitePresentation
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g))
     [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W)] :
     ∃ (j : Over i) (V : AlgebraicGeometry.BigFppfOver B S hS)
@@ -919,18 +920,18 @@ theorem fst_comp_eq_lift_comp_iteratedBaseChangeIso
     {wproj : Wl ⟶ L} {wchart : Wl ⟶ Uo}
     (hW : IsPullback wproj wchart πi (q₀ ≫ Y.hom))
     (cl : Wl ⟶ Cl) (hcl₁ : cl ≫ cproj = wproj ≫ πj) (hcl₂ : cl ≫ cchart = wchart)
-    (p : Cl ⟶ pullback Y.hom Dj)
+    (p : Cl ⟶ Limits.pullback Y.hom Dj)
     (hp₁ : p ≫ pullback.fst Y.hom Dj = cchart ≫ q₀)
     (hp₂ : p ≫ pullback.snd Y.hom Dj = cproj)
-    (k : Wl ⟶ pullback Y.hom πi)
+    (k : Wl ⟶ Limits.pullback Y.hom πi)
     (hk₁ : k ≫ pullback.fst Y.hom πi = wchart ≫ q₀)
     (hk₂ : k ≫ pullback.snd Y.hom πi = wproj)
     (tF : T ⟶ Cl) (tG : T ⟶ L)
     (htc : tF ≫ p ≫ pullback.snd Y.hom Dj = tG ≫ πj)
-    (lift : T ⟶ pullback (pullback.snd Y.hom Dj) πj)
+    (lift : T ⟶ Limits.pullback (pullback.snd Y.hom Dj) πj)
     (hlift₁ : lift ≫ pullback.fst (pullback.snd Y.hom Dj) πj = tF ≫ p)
     (hlift₂ : lift ≫ pullback.snd (pullback.snd Y.hom Dj) πj = tG)
-    (g : Cl ⟶ Zl) (f : pullback Y.hom πi ⟶ Zl) (hgf : cl ≫ g = k ≫ f) :
+    (g : Cl ⟶ Zl) (f : Limits.pullback Y.hom πi ⟶ Zl) (hgf : cl ≫ g = k ≫ f) :
     tF ≫ g = lift ≫ (iteratedBaseChangeIso Dj πj πi hπ Y).hom.left ≫ f := by
   have hR : (p ≫ pullback.snd Y.hom Dj) ≫ Dj = cchart ≫ q₀ ≫ Y.hom := by
     rw [hp₂, hC.w]
@@ -970,10 +971,10 @@ theorem exists_stage_atlas_factorization_of_isLimit
     (hZalg : AlgebraicGeometry.IsAlgebraicSpace B S hS Z)
     (a : Z ⟶ yoneda.obj (Dsite.obj i))
     (ha : AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS a)
-    (f : pullback Y.hom (yoneda.map (cS.π.app i)) ⟶ Z)
+    (f : Limits.pullback Y.hom (yoneda.map (cS.π.app i)) ⟶ Z)
     (hf : f ≫ a = pullback.fst Y.hom (yoneda.map (cS.π.app i)) ≫ Y.hom) :
     ∃ (j : Over i) (U : AlgebraicGeometry.BigAffineFppf B S hS)
-      (p : yoneda.obj U.obj ⟶ pullback Y.hom (yoneda.map (Dsite.map j.hom)))
+      (p : yoneda.obj U.obj ⟶ Limits.pullback Y.hom (yoneda.map (Dsite.map j.hom)))
       (g : yoneda.obj U.obj ⟶ Z),
       (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
         (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf p ∧
@@ -1007,7 +1008,7 @@ theorem exists_stage_atlas_factorization_of_isLimit
     rw [← ha₀]
     exact (IsPullback.of_hasPullback (cS.π.app i) a₀).map yoneda
   let k : yoneda.obj (chartCone B S hS Dsite i a₀ cS).pt.left ⟶
-      pullback Y.hom (yoneda.map (cS.π.app i)) :=
+      Limits.pullback Y.hom (yoneda.map (cS.π.app i)) :=
     pullback.lift (yoneda.map (chartCone B S hS Dsite i a₀ cS).pt.hom ≫ q₀)
       (yoneda.map ((pullback.fst (cS.π.app i) a₀ :
         (chartCone B S hS Dsite i a₀ cS).pt.left ⟶ cS.pt)))
@@ -1027,7 +1028,7 @@ theorem exists_stage_atlas_factorization_of_isLimit
     exact (IsPullback.of_hasPullback (Dsite.map j.hom) a₀).map yoneda
   let U : AlgebraicGeometry.BigAffineFppf B S hS :=
     ⟨C.left, isAffine_chartDiagram_obj B S hS hAffine i hU₀ a₀ j⟩
-  let p : yoneda.obj U.obj ⟶ pullback Y.hom (yoneda.map (Dsite.map j.hom)) :=
+  let p : yoneda.obj U.obj ⟶ Limits.pullback Y.hom (yoneda.map (Dsite.map j.hom)) :=
     pullback.lift (yoneda.map C.hom ≫ q₀) (yoneda.map Cproj)
       (by simpa only [Category.assoc] using hC.w.symm)
   have hpfst : p ≫ pullback.fst Y.hom (yoneda.map (Dsite.map j.hom)) =
@@ -1071,20 +1072,20 @@ theorem lift_comp_iteratedBaseChangeIso_hom_comp_inv
     (Dj : Xj ⟶ Xi) (De : Xk ⟶ Xj) (Dd : Xk ⟶ Xi) (hDd : De ≫ Dj = Dd)
     (πi : L ⟶ Xi) (πj : L ⟶ Xj) (πk : L ⟶ Xk)
     (hπj : πj ≫ Dj = πi) (hπk : πk ≫ De = πj)
-    (p : Up ⟶ pullback Y.hom Dj) (Kproj : Kl ⟶ Xk) (Kchart : Kl ⟶ Up)
-    (q : pullback (p ≫ ((Over.pullback Dj).obj Y).hom) πj ⟶
-      pullback (((Over.pullback Dj).obj Y).hom) πj)
+    (p : Up ⟶ Limits.pullback Y.hom Dj) (Kproj : Kl ⟶ Xk) (Kchart : Kl ⟶ Up)
+    (q : Limits.pullback (p ≫ ((Over.pullback Dj).obj Y).hom) πj ⟶
+      Limits.pullback (((Over.pullback Dj).obj Y).hom) πj)
     (hq₁ : q ≫ pullback.fst (((Over.pullback Dj).obj Y).hom) πj =
       pullback.fst (p ≫ ((Over.pullback Dj).obj Y).hom) πj ≫ p)
     (hq₂ : q ≫ pullback.snd (((Over.pullback Dj).obj Y).hom) πj =
       pullback.snd (p ≫ ((Over.pullback Dj).obj Y).hom) πj)
-    (m : pullback Y.hom πi ⟶ pullback Y.hom Dd)
+    (m : Limits.pullback Y.hom πi ⟶ Limits.pullback Y.hom Dd)
     (hm₁ : m ≫ pullback.fst Y.hom Dd = pullback.fst Y.hom πi)
     (hm₂ : m ≫ pullback.snd Y.hom Dd = pullback.snd Y.hom πi ≫ πk)
-    (l : pullback (p ≫ ((Over.pullback Dj).obj Y).hom) πj ⟶ Kl)
+    (l : Limits.pullback (p ≫ ((Over.pullback Dj).obj Y).hom) πj ⟶ Kl)
     (hl₁ : l ≫ Kproj = pullback.snd (p ≫ ((Over.pullback Dj).obj Y).hom) πj ≫ πk)
     (hl₂ : l ≫ Kchart = pullback.fst (p ≫ ((Over.pullback Dj).obj Y).hom) πj)
-    (pK : Kl ⟶ pullback (((Over.pullback Dj).obj Y).hom) De)
+    (pK : Kl ⟶ Limits.pullback (((Over.pullback Dj).obj Y).hom) De)
     (hpK₁ : pK ≫ pullback.fst (((Over.pullback Dj).obj Y).hom) De = Kchart ≫ p)
     (hpK₂ : pK ≫ pullback.snd (((Over.pullback Dj).obj Y).hom) De = Kproj) :
     q ≫ (iteratedBaseChangeIso Dj πj πi hπj Y).hom.left ≫ m ≫
@@ -1145,9 +1146,9 @@ theorem exists_stage_equalizing_kernelPair
       (AlgebraicGeometry.BigFppfSite.contains_terminal B) (yoneda.obj (Dsite.obj j.left)))
     (hZfp : AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS Zᵢ.hom)
     (U : AlgebraicGeometry.BigAffineFppf B S hS)
-    (p : yoneda.obj U.obj ⟶ pullback Yᵢ.hom (yoneda.map (Dsite.map j.hom)))
+    (p : yoneda.obj U.obj ⟶ Limits.pullback Yᵢ.hom (yoneda.map (Dsite.map j.hom)))
     (g : yoneda.obj U.obj ⟶ Zᵢ.left)
-    (f₀ : pullback Yᵢ.hom (yoneda.map (cS.π.app i)) ⟶ Zᵢ.left)
+    (f₀ : Limits.pullback Yᵢ.hom (yoneda.map (cS.π.app i)) ⟶ Zᵢ.left)
     (hg : g ≫ Zᵢ.hom = p ≫ pullback.snd Yᵢ.hom (yoneda.map (Dsite.map j.hom)) ≫
       yoneda.map (Dsite.map j.hom))
     (hgf : pullback.fst (p ≫ pullback.snd Yᵢ.hom (yoneda.map (Dsite.map j.hom)))
@@ -1216,23 +1217,23 @@ theorem hom_ext_of_baseChange_atlas
     (i : I) (j : Over i) (Yᵢ : Over (yoneda.obj (Dsite.obj i)))
     (hY : AlgebraicGeometry.IsAlgebraicSpace B S hS Yᵢ.left)
     (U : AlgebraicGeometry.BigAffineFppf B S hS)
-    (p : yoneda.obj U.obj ⟶ pullback Yᵢ.hom (yoneda.map (Dsite.map j.hom)))
+    (p : yoneda.obj U.obj ⟶ Limits.pullback Yᵢ.hom (yoneda.map (Dsite.map j.hom)))
     (hs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf p)
     (he : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf p)
     {Z : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hZsh : Presheaf.IsSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) Z)
-    (q : pullback (p ≫ ((Over.pullback (yoneda.map (Dsite.map j.hom))).obj Yᵢ).hom)
+    (q : Limits.pullback (p ≫ ((Over.pullback (yoneda.map (Dsite.map j.hom))).obj Yᵢ).hom)
         (yoneda.map (cS.π.app j.left)) ⟶
-      pullback ((Over.pullback (yoneda.map (Dsite.map j.hom))).obj Yᵢ).hom
+      Limits.pullback ((Over.pullback (yoneda.map (Dsite.map j.hom))).obj Yᵢ).hom
         (yoneda.map (cS.π.app j.left)))
     (hq : IsPullback
       (pullback.fst (p ≫ ((Over.pullback (yoneda.map (Dsite.map j.hom))).obj Yᵢ).hom)
         (yoneda.map (cS.π.app j.left))) q p
       (pullback.fst ((Over.pullback (yoneda.map (Dsite.map j.hom))).obj Yᵢ).hom
         (yoneda.map (cS.π.app j.left))))
-    (x y : pullback ((Over.pullback (yoneda.map (Dsite.map j.hom))).obj Yᵢ).hom
+    (x y : Limits.pullback ((Over.pullback (yoneda.map (Dsite.map j.hom))).obj Yᵢ).hom
       (yoneda.map (cS.π.app j.left)) ⟶ Z)
     (hxy : q ≫ x = q ≫ y) : x = y := by
   classical
@@ -1267,13 +1268,13 @@ theorem comp_eq_of_stage_hom
     (hY : AlgebraicGeometry.IsAlgebraicSpace B S hS Yᵢ.left)
     (hZ' : AlgebraicGeometry.IsAlgebraicSpace B S hS Zᵢ.left)
     (U : AlgebraicGeometry.BigAffineFppf B S hS)
-    (p : yoneda.obj U.obj ⟶ pullback Yᵢ.hom (yoneda.map (Dsite.map j.hom)))
+    (p : yoneda.obj U.obj ⟶ Limits.pullback Yᵢ.hom (yoneda.map (Dsite.map j.hom)))
     (hs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf p)
     (he : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf p)
     (g : yoneda.obj U.obj ⟶ Zᵢ.left)
-    (f₀ : pullback Yᵢ.hom (yoneda.map (cS.π.app i)) ⟶ Zᵢ.left)
+    (f₀ : Limits.pullback Yᵢ.hom (yoneda.map (cS.π.app i)) ⟶ Zᵢ.left)
     (hgf : pullback.fst
           (p ≫ ((Over.pullback (yoneda.map (Dsite.map j.hom))).obj Yᵢ).hom)
           (yoneda.map (cS.π.app j.left)) ≫ g =
@@ -1316,9 +1317,9 @@ theorem comp_eq_of_stage_hom
   let d := e ≫ j.hom
   let η := iteratedBaseChangeIso (yoneda.map (Dsite.map j.hom)) (yoneda.map (Dsite.map e))
     (yoneda.map (Dsite.map d)) (yoneda_map_Dsite_comp B S hS e j.hom) Yᵢ
-  let raw : pullback Yᵢ.hom (yoneda.map (Dsite.map d)) ⟶ Zᵢ.left := η.inv.left ≫ gK
-  let m : pullback Yᵢ.hom (yoneda.map (cS.π.app i)) ⟶
-      pullback Yᵢ.hom (yoneda.map (Dsite.map d)) :=
+  let raw : Limits.pullback Yᵢ.hom (yoneda.map (Dsite.map d)) ⟶ Zᵢ.left := η.inv.left ≫ gK
+  let m : Limits.pullback Yᵢ.hom (yoneda.map (cS.π.app i)) ⟶
+      Limits.pullback Yᵢ.hom (yoneda.map (Dsite.map d)) :=
     pullback.lift (pullback.fst Yᵢ.hom (yoneda.map (cS.π.app i)))
       (pullback.snd Yᵢ.hom (yoneda.map (cS.π.app i)) ≫ yoneda.map (cS.π.app k))
       (by rw [Category.assoc, yoneda_map_cone_w B S hS d]; exact pullback.condition)
@@ -1331,8 +1332,8 @@ theorem comp_eq_of_stage_hom
       yoneda.map Kproj := pullback.lift_snd _ _ _
   have hpKg : pK ≫ gK = yoneda.map Kchart ≫ g := hgK
   change m ≫ raw = f₀
-  let q : pullback (p ≫ Yj.hom) (yoneda.map (cS.π.app j.left)) ⟶
-      pullback Yj.hom (yoneda.map (cS.π.app j.left)) :=
+  let q : Limits.pullback (p ≫ Yj.hom) (yoneda.map (cS.π.app j.left)) ⟶
+      Limits.pullback Yj.hom (yoneda.map (cS.π.app j.left)) :=
     pullback.lift
       (pullback.fst (p ≫ Yj.hom) (yoneda.map (cS.π.app j.left)) ≫ p)
       (pullback.snd (p ≫ Yj.hom) (yoneda.map (cS.π.app j.left)))
@@ -1343,7 +1344,7 @@ theorem comp_eq_of_stage_hom
       (IsPullback.of_hasPullback Yj.hom (yoneda.map (cS.π.app j.left)))
     simpa only [q, pullback.lift_snd] using
       IsPullback.of_hasPullback (p ≫ Yj.hom) (yoneda.map (cS.π.app j.left))
-  let l : pullback (p ≫ Yj.hom) (yoneda.map (cS.π.app j.left)) ⟶ yoneda.obj Kl :=
+  let l : Limits.pullback (p ≫ Yj.hom) (yoneda.map (cS.π.app j.left)) ⟶ yoneda.obj Kl :=
     hK.lift
       (pullback.snd (p ≫ Yj.hom) (yoneda.map (cS.π.app j.left)) ≫
         yoneda.map (cS.π.app k))
@@ -1403,13 +1404,13 @@ theorem exists_stage_hom_of_atlas_factorization
       (AlgebraicGeometry.BigFppfSite.contains_terminal B) (yoneda.obj (Dsite.obj j.left)))
     (hZfp : AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS Zᵢ.hom)
     (U : AlgebraicGeometry.BigAffineFppf B S hS)
-    (p : yoneda.obj U.obj ⟶ pullback Yᵢ.hom (yoneda.map (Dsite.map j.hom)))
+    (p : yoneda.obj U.obj ⟶ Limits.pullback Yᵢ.hom (yoneda.map (Dsite.map j.hom)))
     (hs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf p)
     (he : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf p)
     (g : yoneda.obj U.obj ⟶ Zᵢ.left)
-    (f₀ : pullback Yᵢ.hom (yoneda.map (cS.π.app i)) ⟶ Zᵢ.left)
+    (f₀ : Limits.pullback Yᵢ.hom (yoneda.map (cS.π.app i)) ⟶ Zᵢ.left)
     (hg : g ≫ Zᵢ.hom = p ≫ pullback.snd Yᵢ.hom (yoneda.map (Dsite.map j.hom)) ≫
       yoneda.map (Dsite.map j.hom))
     (hgf : pullback.fst (p ≫ pullback.snd Yᵢ.hom (yoneda.map (Dsite.map j.hom)))
@@ -1427,7 +1428,7 @@ theorem exists_stage_hom_of_atlas_factorization
           (yoneda.map (cS.π.app j.left)) (yoneda.map (cS.π.app i))
           (yoneda_map_cone_w B S hS j.hom) Yᵢ).hom.left ≫ f₀) :
     ∃ (k : I) (e : k ⟶ j.left)
-      (raw : pullback Yᵢ.hom (yoneda.map (Dsite.map (e ≫ j.hom))) ⟶ Zᵢ.left),
+      (raw : Limits.pullback Yᵢ.hom (yoneda.map (Dsite.map (e ≫ j.hom))) ⟶ Zᵢ.left),
       raw ≫ Zᵢ.hom = pullback.snd Yᵢ.hom (yoneda.map (Dsite.map (e ≫ j.hom))) ≫
           yoneda.map (Dsite.map (e ≫ j.hom)) ∧
         pullback.lift (pullback.fst Yᵢ.hom (yoneda.map (cS.π.app i)))
@@ -1494,9 +1495,9 @@ theorem exists_stage_hom_of_atlas_factorization
   let d := e ≫ j.hom
   let η := iteratedBaseChangeIso (yoneda.map (Dsite.map j.hom)) (yoneda.map (Dsite.map e))
     (yoneda.map (Dsite.map d)) (yoneda_map_Dsite_comp B S hS e j.hom) Yᵢ
-  let raw : pullback Yᵢ.hom (yoneda.map (Dsite.map d)) ⟶ Zᵢ.left := η.inv.left ≫ gK
-  let m : pullback Yᵢ.hom (yoneda.map (cS.π.app i)) ⟶
-      pullback Yᵢ.hom (yoneda.map (Dsite.map d)) :=
+  let raw : Limits.pullback Yᵢ.hom (yoneda.map (Dsite.map d)) ⟶ Zᵢ.left := η.inv.left ≫ gK
+  let m : Limits.pullback Yᵢ.hom (yoneda.map (cS.π.app i)) ⟶
+      Limits.pullback Yᵢ.hom (yoneda.map (Dsite.map d)) :=
     pullback.lift (pullback.fst Yᵢ.hom (yoneda.map (cS.π.app i)))
       (pullback.snd Yᵢ.hom (yoneda.map (cS.π.app i)) ≫ yoneda.map (cS.π.app k))
       (by rw [Category.assoc, yoneda_map_cone_w B S hS d]; exact pullback.condition)
@@ -1586,8 +1587,8 @@ theorem exists_morphism_after_baseChange_of_isLimit
     (yoneda.map (cS.π.app i)) (yoneda_map_cone_w B S hS d) Yᵢ
   let β := iteratedBaseChangeIso (yoneda.map (Dsite.map d)) (yoneda.map (cS.π.app k))
     (yoneda.map (cS.π.app i)) (yoneda_map_cone_w B S hS d) Zᵢ
-  let m : pullback Yᵢ.hom (yoneda.map (cS.π.app i)) ⟶
-      pullback Yᵢ.hom (yoneda.map (Dsite.map d)) :=
+  let m : Limits.pullback Yᵢ.hom (yoneda.map (cS.π.app i)) ⟶
+      Limits.pullback Yᵢ.hom (yoneda.map (Dsite.map d)) :=
     pullback.lift (pullback.fst Yᵢ.hom (yoneda.map (cS.π.app i)))
       (pullback.snd Yᵢ.hom (yoneda.map (cS.π.app i)) ≫ yoneda.map (cS.π.app k))
       (by rw [Category.assoc, yoneda_map_cone_w B S hS d]; exact pullback.condition)
@@ -1833,7 +1834,7 @@ theorem lift_comp_isoPullback_hom
     {C : Type*} [Category* C] [HasPullbacks C]
     {Xl Xm L A R : C} (p : Xm ⟶ Xl) (qm : L ⟶ Xm) (ql : L ⟶ Xl) (h : qm ≫ p = ql)
     (Z : Over Xl) {a : A ⟶ Z.left} {x : A ⟶ L}
-    (eA : A ⟶ pullback Z.hom ql) (heA₁ : eA ≫ pullback.fst Z.hom ql = a)
+    (eA : A ⟶ Limits.pullback Z.hom ql) (heA₁ : eA ≫ pullback.fst Z.hom ql = a)
     (heA₂ : eA ≫ pullback.snd Z.hom ql = x)
     {b₁ : R ⟶ Z.left} {b₂ : R ⟶ Xm} (hB : IsPullback b₁ b₂ Z.hom p)
     (am : A ⟶ R) (hfst : am ≫ b₁ = a) (hsnd : am ≫ b₂ = x ≫ qm) :
@@ -1879,9 +1880,9 @@ theorem exists_model_of_affine_stage_relation_of_isLimit
     (htm : yoneda.map tm ≫ wm = yoneda.map sm ≫ wm)
     (hWmFp : AlgebraicGeometry.Space.IsFinitePresentation B S hS wm)
     (hRmFp : AlgebraicGeometry.Space.IsFinitePresentation B S hS (yoneda.map sm ≫ wm))
-    (hSmFp : _root_.AlgebraicGeometry.FinitePresentation
+    (hSmFp : FinitePresentation
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map sm))
-    (hTmFp : _root_.AlgebraicGeometry.FinitePresentation
+    (hTmFp : FinitePresentation
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map tm))
     (awm : W ⟶ Wm) (arm : KR ⟶ Rm)
     (hWlim : IsPullback (yoneda.map awm) (w ≫ Y.hom) wm (yoneda.map (cS.π.app m)))
@@ -1963,7 +1964,7 @@ theorem exists_model_of_affine_stage_relation_of_isLimit
       (by rw [← Q.map_comp]; exact congrArg Q.map (En.map at').w) (Over.mk (Q.map tm))
   let Wn := Cn.left
   let wn := cnStage
-  let Rn := pullback sm Cn.hom
+  let Rn := Limits.pullback sm Cn.hom
   let sn : Rn ⟶ Wn := pullback.snd sm Cn.hom
   let br : Rn ⟶ Rm := pullback.fst sm Cn.hom
   let rn := yoneda.map sn ≫ wn
@@ -2390,3 +2391,4 @@ end Realised
 end AlgebraicGeometry.Space
 
 end
+end Stacks

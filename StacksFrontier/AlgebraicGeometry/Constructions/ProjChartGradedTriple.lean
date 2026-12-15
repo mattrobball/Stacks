@@ -58,7 +58,7 @@ Property (2) is stated on the global sections over `U'`: the composite
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
 open HomogeneousLocalization
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf integerGrading)
 open Stacks.GradedLocalization (gradedPiece)
 open Stacks.AlgebraicGeometry.ProjChartFullGraded (GradedSections)
 open Stacks.AlgebraicGeometry.ProjTwistAwayPiece (sectionsTwistEquivGradedPiece
@@ -68,7 +68,7 @@ open Stacks.AlgebraicGeometry.ProjChartGradedDivision (intChartSection intChartS
 open Stacks.AlgebraicGeometry.ProjChartGradedTheta (twistM)
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.NonvanishingOpen (nonvanishingOpen)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
 open Stacks.TensorPowerTrivialize (resTop res_resTop)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.AlgebraicGeometry.ProjChartGradedThetaBuild

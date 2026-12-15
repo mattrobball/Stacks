@@ -66,11 +66,13 @@ Nothing here is registered.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1783
+open scoped _root_.AlgebraicGeometry
 
 section Site
 
@@ -109,7 +111,7 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 /-- A property of a morphism of schemes holds for the underlying morphism of schemes of every
 morphism lying over it. -/
 private theorem prop_toScheme_map_of_isHomLift {𝒳 : Type*} [Category 𝒳]
-    (q : 𝒳 ⥤ BigFppfOver B integerBase hZ) {P : ∀ {X Y : Scheme.{u}}, (X ⟶ Y) → Prop}
+    (q : 𝒳 ⥤ BigFppfOver B integerBase hZ) {P : ∀ {X Y : AlgebraicGeometry.Scheme.{u}}, (X ⟶ Y) → Prop}
     {R S : BigFppfOver B integerBase hZ} (f : R ⟶ S) {x y : 𝒳} (φ : x ⟶ y) [q.IsHomLift f φ]
     (hf : P ((BigFppfOver.toScheme B integerBase hZ).map f)) :
     P ((BigFppfOver.toScheme B integerBase hZ).map (q.map φ)) := by
@@ -143,7 +145,7 @@ private theorem isHomLift_id_of_map_eq_eqToHom {𝒳 𝒞 : Type*} [Category �
 end Site
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
-  (h3Z : (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids)
+  (h3Z : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B)))
 
 /-! ### A family of curves with scheme total space and a polarization -/
 
@@ -158,16 +160,16 @@ abbrev representableTotalToBase :
   (BigFppfOver.toScheme B integerBase hZ).map (CurveFamily.totalSiteToBase hrepC)
 
 /-- The scheme representing the total space of a family of curves is proper over the base. -/
-instance : IsProper (representableTotalToBase hrepC) :=
+instance : AlgebraicGeometry.IsProper (representableTotalToBase hrepC) :=
   CurveFamily.isProper_toScheme_map_totalSiteToBase hrepC
 
 /-- The scheme representing the total space of a family of curves is flat over the base. -/
-instance : Flat (representableTotalToBase hrepC) :=
+instance : AlgebraicGeometry.Flat (representableTotalToBase hrepC) :=
   CurveFamily.flat_toScheme_map_totalSiteToBase hrepC
 
 /-- The scheme representing the total space of a family of curves is locally of finite
 presentation over the base. -/
-instance : LocallyOfFinitePresentation (representableTotalToBase hrepC) :=
+instance : AlgebraicGeometry.LocallyOfFinitePresentation (representableTotalToBase hrepC) :=
   CurveFamily.locallyOfFinitePresentation_toScheme_map_totalSiteToBase hrepC
 
 variable (L' : ((BigFppfOver.toScheme B integerBase hZ).obj (CurveFamily.totalSite hrepC)).Modules)
@@ -286,7 +288,7 @@ variable {L' hL'amp} in
 /-- The morphism of polarized families into the polarized family of a family of curves with
 scheme total space, over a morphism of families of algebraic spaces. -/
 def homToPolarizedFamilyOfRepresentableTotal
-    (eL : (Scheme.Modules.pullback (totalMapToRepresentableTotal hrepC ψ)).obj L' ≅ p.lineBundle) :
+    (eL : (AlgebraicGeometry.Scheme.Modules.pullback (totalMapToRepresentableTotal hrepC ψ)).obj L' ≅ p.lineBundle) :
     p ⟶ polarizedFamilyOfRepresentableTotal hrepC L' hL'amp where
   baseMap := ψ.hom.hom.right.left
   totalMap := totalMapToRepresentableTotal hrepC ψ
@@ -296,7 +298,7 @@ def homToPolarizedFamilyOfRepresentableTotal
 variable {L' hL'amp} in
 /-- The morphism of polarized families recovers the morphism of families of algebraic spaces. -/
 private theorem forget_map_homToPolarizedFamilyOfRepresentableTotal_comp
-    (eL : (Scheme.Modules.pullback (totalMapToRepresentableTotal hrepC ψ)).obj L' ≅ p.lineBundle) :
+    (eL : (AlgebraicGeometry.Scheme.Modules.pullback (totalMapToRepresentableTotal hrepC ψ)).obj L' ≅ p.lineBundle) :
     (forgetPolarization B).map
         (homToPolarizedFamilyOfRepresentableTotal hrepC ψ (hL'amp := hL'amp) eL) ≫
       (forgetPolarizedFamilyOfRepresentableTotalIso hrepC L' hL'amp).hom = ψ := by
@@ -335,7 +337,7 @@ end RepresentableTotal
 /-- An object of PolarizedCurves: a polarized family, a family of curves and an identification of
 their families of algebraic spaces. -/
 abbrev PolarizedCurveObj :=
-  TwoFibreProductOver (polarizedProjectionOver B hZ) (curvesProjectionOver B hZ)
+  CategoryTheory.TwoFibreProductOver (polarizedProjectionOver B hZ) (curvesProjectionOver B hZ)
     (cartesianProperFlatProjection B integerBase hZ) (forgetPolarizationUp B hZ)
     (curvesToCartesianProperFlat B hZ)
 
@@ -349,11 +351,11 @@ private theorem exists_polarizedCurveObj_lift (W : PolarizedCurveObj B hZ) (C' :
     (L' : ((BigFppfOver.toScheme B integerBase hZ).obj (CurveFamily.totalSite hrepC)).Modules)
     [Stacks.Ample.IsInvertibleModule _ L']
     (hL'amp : Stacks.RelativeAmple.IsRelativelyAmple (representableTotalToBase hrepC) L')
-    (eL : (Scheme.Modules.pullback (totalMapToRepresentableTotal hrepC
+    (eL : (AlgebraicGeometry.Scheme.Modules.pullback (totalMapToRepresentableTotal hrepC
       (W.iso.hom ≫ (curvesToCartesianProperFlat B hZ).map a))).obj L' ≅
         (ULiftHom.objDown.{u + 1, u + 1} W.x).lineBundle) :
     ∃ (W' : PolarizedCurveObj B hZ) (_ : W'.base = C'.base) (b : W ⟶ W') (c : W'.y ⟶ C'),
-      (TwoFibreProductOver.structureFunctor _ _ _ _ _).IsHomLift i b ∧
+      (CategoryTheory.TwoFibreProductOver.structureFunctor _ _ _ _ _).IsHomLift i b ∧
         (curvesProjectionOver B hZ).IsHomLift (𝟙 C'.base) c ∧ b.b ≫ c = a := by
   let ψ : (forgetPolarization B).obj (ULiftHom.objDown.{u + 1, u + 1} W.x) ⟶
       (curvesToCartesianProperFlat B hZ).obj C' :=
@@ -382,7 +384,7 @@ private theorem exists_polarizedCurveObj_lift (W : PolarizedCurveObj B hZ) (C' :
           (cartesianProperFlatProjection B integerBase hZ) i (ULift.up fpol) hfpol
       hb := ha
       w := hw0 }
-  exact ⟨W', rfl, b, 𝟙 C', IsHomLift.map (TwoFibreProductOver.structureFunctor _ _ _ _ _) b,
+  exact ⟨W', rfl, b, 𝟙 C', IsHomLift.map (CategoryTheory.TwoFibreProductOver.structureFunctor _ _ _ _ _) b,
     IsHomLift.id rfl, Category.comp_id a⟩
 
 /-- **First-order lifts of polarized curves.** Let `W` be an object of PolarizedCurves over `U`
@@ -393,12 +395,12 @@ PolarizedCurves over `U'` with family of curves `C'` and a morphism `W ⟶ W'` o
 morphism of families of curves is `a`. -/
 private theorem exists_firstOrderLift_polarizedCurve (W : PolarizedCurveObj B hZ)
     (C' : CurveFamily B hZ)
-    (i : W.base ⟶ C'.base) (hU : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj W.base))
-    (hU' : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj C'.base))
+    (i : W.base ⟶ C'.base) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj W.base))
+    (hU' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj C'.base))
     (hi : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B integerBase hZ).map i))
     (a : W.y ⟶ C') (ha : (curvesProjectionOver B hZ).IsHomLift i a) :
     ∃ (W' : PolarizedCurveObj B hZ) (_ : W'.base = C'.base) (b : W ⟶ W') (c : W'.y ⟶ C'),
-      (TwoFibreProductOver.structureFunctor _ _ _ _ _).IsHomLift i b ∧
+      (CategoryTheory.TwoFibreProductOver.structureFunctor _ _ _ _ _).IsHomLift i b ∧
         (curvesProjectionOver B hZ).IsHomLift (𝟙 C'.base) c ∧ b.b ≫ c = a := by
   let p : PolarizedFamily B := ULiftHom.objDown.{u + 1, u + 1} W.x
   let ψ : (forgetPolarization B).obj p ⟶ (curvesToCartesianProperFlat B hZ).obj C' :=
@@ -440,7 +442,7 @@ private theorem exists_firstOrderLift_polarizedCurve (W : PolarizedCurveObj B hZ
     exact_mod_cast C1590Private.CurveFamilyScheme.topologicalKrullDim_fiber_totalSiteToBase_le
       hrepC t'
   let := p.invertible
-  have hT : IsAffine (B.inclusion.obj p.base) := by
+  have hT : AlgebraicGeometry.IsAffine (B.inclusion.obj p.base) := by
     rwa [← W.hx] at hU
   have hLample : Stacks.Ample.IsAmple p.total p.lineBundle :=
     (Stacks.RelativeAmpleAffineBase.isRelativelyAmple_iff_isAmple p.toBase _).1 p.relativelyAmple
@@ -464,3 +466,4 @@ theorem hasFirstOrderObjectLifts_polarizedCurvesToCurves :
   exact ⟨⟨W', hW'⟩, b, c, hb, hc, hbc⟩
 
 end AlgebraicGeometry.C1783
+end Stacks

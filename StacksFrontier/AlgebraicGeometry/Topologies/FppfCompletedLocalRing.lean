@@ -41,13 +41,15 @@ bound: the completion is the image of the Cauchy sequences, which form a subtype
 * [Stacks Project, Tag 07YM](https://stacks.math.columbia.edu/tag/07YM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Cardinal
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An adic completion has at most as many elements as the ring's sequences. -/
 public theorem cardinal_mk_adicCompletion_le {R : Type u} [CommRing R] (I : Ideal R) :
@@ -79,26 +81,26 @@ variable (B : BigFppfSite.{u})
 
 /-- The spectrum of a ring is in the site iff `max ℵ₀ #R` is below the cutoff. -/
 private theorem contains_spec_iff {R : Type u} [CommRing R] :
-    B.Contains (Spec (.of R)) ↔ max Cardinal.aleph0 (Cardinal.mk R) < B.cutoff := by
-  change (Spec (.of R)).size < B.cutoff ↔ _
+    B.Contains (AlgebraicGeometry.Spec (.of R)) ↔ max Cardinal.aleph0 (Cardinal.mk R) < B.cutoff := by
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of R))) < B.cutoff ↔ _
   rw [Scheme.size_Spec]
 
 /-- **The spectrum of a local ring of a scheme in the site is in the site**, with no Noetherian
 hypothesis. The stalk of `X` at a point has cardinality at most the size of `X`, which is below
 the cutoff because `X` belongs to the site, and the size of an affine scheme is the cardinality
 of its ring together with `ℵ₀`. -/
-public theorem contains_spec_stalk_of_contains {X : Scheme.{u}} (hX : B.Contains X) (x : X) :
-    B.Contains (Spec (.of (X.presheaf.stalk x))) := by
+public theorem contains_spec_stalk_of_contains {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (x : X) :
+    B.Contains (AlgebraicGeometry.Spec (.of (X.presheaf.stalk x))) := by
   rw [contains_spec_iff]
   exact max_lt B.aleph0_lt_cutoff (lt_of_le_of_lt (Scheme.mk_stalk_le_size X x) hX)
 
 /-- **The spectrum of a local ring of a Noetherian scheme in the site is in the site.** The
 canonical morphism out of `Spec 𝒪_{X,x}` is a monomorphism, and it is quasi-compact because
 every open of a Noetherian scheme is. -/
-public theorem contains_spec_stalk {X : Scheme.{u}} (hX : B.Contains X) [IsNoetherian X]
-    (x : X) : B.Contains (Spec (.of (X.presheaf.stalk x))) := by
-  have : QuasiCompact (X.fromSpecStalk x) := by
-    rw [quasiCompact_iff_forall_isAffineOpen]
+public theorem contains_spec_stalk {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) [AlgebraicGeometry.IsNoetherian X]
+    (x : X) : B.Contains (AlgebraicGeometry.Spec (.of (X.presheaf.stalk x))) := by
+  have : AlgebraicGeometry.QuasiCompact (X.fromSpecStalk x) := by
+    rw [AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen]
     intro U _
     exact TopologicalSpace.NoetherianSpace.isCompact _
   exact Scheme.size_lt_of_mono_quasiCompact (X.fromSpecStalk x) hX
@@ -107,9 +109,9 @@ public theorem contains_spec_stalk {X : Scheme.{u}} (hX : B.Contains X) [IsNoeth
 site.** The completion is the image of a set of sequences in the stalk, so its cardinality is
 at most `2 ^ max ℵ₀ #𝒪_{X,x}`, which is below the cutoff because the cutoff is a strong
 prelimit. -/
-public theorem contains_spec_completedLocalRing {X : Scheme.{u}} (hX : B.Contains X)
-    [IsNoetherian X] (x : X) :
-    B.Contains (Spec (.of (AlgebraicGeometry.Scheme.completedLocalRing X x))) := by
+public theorem contains_spec_completedLocalRing {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X)
+    [AlgebraicGeometry.IsNoetherian X] (x : X) :
+    B.Contains (AlgebraicGeometry.Spec (.of (AlgebraicGeometry.Scheme.completedLocalRing X x))) := by
   have hsize := (contains_spec_iff B).1 (B.contains_spec_stalk hX x)
   rw [contains_spec_iff]
   refine max_lt B.aleph0_lt_cutoff (lt_of_le_of_lt ?_ (B.cutoff_isStrongPrelimit hsize))
@@ -121,3 +123,4 @@ end BigFppfSite
 end AlgebraicGeometry
 
 end
+end Stacks

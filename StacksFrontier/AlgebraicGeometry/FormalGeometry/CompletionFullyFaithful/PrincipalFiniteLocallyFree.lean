@@ -87,7 +87,7 @@ public theorem isCoherent_of_isFiniteLocallyFree_complement
     (E : (complementZeroLocus A a : Scheme).Modules)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := (complementZeroLocus A a : Scheme).ringCatSheaf) E) :
-    E.IsCoherent :=
+    (Root.SheafOfModules.IsCoherent E) :=
   have : IsLocallyNoetherian (complementZeroLocus A a : Scheme) :=
     AlgebraicGeometry.IsNoetherian.toIsLocallyNoetherian
   Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isFiniteLocallyFree _ E
@@ -144,7 +144,7 @@ public theorem isIso_comparisonMap_of_amplePowers
   have := hmono
   have : Fintype ιp := Fintype.ofFinite ιp
   -- finite local freeness, hence coherence, of everything in sight
-  have hEc : E.IsCoherent := isCoherent_of_isFiniteLocallyFree_complement A a E hE
+  have hEc : (Root.SheafOfModules.IsCoherent E) := isCoherent_of_isFiniteLocallyFree_complement A a E hE
   have hTwist : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := (complementZeroLocus A a : Scheme).ringCatSheaf)
       (tensorPowModule (complementZeroLocus A a : Scheme) L (-p)) :=
@@ -152,13 +152,13 @@ public theorem isIso_comparisonMap_of_amplePowers
   have hbpflf : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := (complementZeroLocus A a : Scheme).ringCatSheaf) bp.pt :=
     AlgebraicGeometry.SheafOfModules.isFiniteLocallyFree_of_isBilimit_const _ hbp
-  have hdualTwist : (dualSheaf
-      (tensorPowModule (complementZeroLocus A a : Scheme) L (-p))).IsCoherent :=
+  have hdualTwist : (Root.SheafOfModules.IsCoherent (dualSheaf
+      (tensorPowModule (complementZeroLocus A a : Scheme) L (-p)))) :=
     isCoherent_of_isFiniteLocallyFree_complement A a _
       (isFiniteLocallyFree_dualSheaf _ hTwist)
-  have hdualpt : (dualSheaf bp.pt).IsCoherent :=
+  have hdualpt : (Root.SheafOfModules.IsCoherent (dualSheaf bp.pt)) :=
     isCoherent_of_isFiniteLocallyFree_complement A a _ (isFiniteLocallyFree_dualSheaf _ hbpflf)
-  have hdualbicone : (dualBicone bp).pt.IsCoherent := hdualpt
+  have hdualbicone : (Root.SheafOfModules.IsCoherent (dualBicone bp).pt) := hdualpt
   -- the comparison for the dual of the finite sum of twists
   have hP : ∀ _i : ιp, IsIso (comparisonMap A I a
       (dualSheaf (tensorPowModule (complementZeroLocus A a : Scheme) L (-p)))) := fun _ =>

@@ -17,27 +17,29 @@ This is the cone along which the Zariski gluing of `T ↦ Hom(K_T, E_T)` is carr
 Nothing here is registered.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The inclusion of an open `W` of `Z` into itself is the identity. -/
 theorem BigFppfOver.openSubHomOfLE_self (Z : BigFppfOver B S hS) (W : Z.left.obj.Opens) :
     BigFppfOver.openSubHomOfLE B S hS Z (le_refl W) = 𝟙 _ :=
-  Over.OverMorphism.ext <| ObjectProperty.hom_ext _ <| Scheme.homOfLE_rfl _ _
+  Over.OverMorphism.ext <| ObjectProperty.hom_ext _ <| AlgebraicGeometry.Scheme.homOfLE_rfl _ _
 
 /-- The inclusions of opens `V ≤ W ≤ W'` of `Z` compose to the inclusion of `V` into `W'`. -/
 theorem BigFppfOver.openSubHomOfLE_comp_openSubHomOfLE (Z : BigFppfOver B S hS)
     {V W W' : Z.left.obj.Opens} (h : V ≤ W) (h' : W ≤ W') :
     BigFppfOver.openSubHomOfLE B S hS Z h ≫ BigFppfOver.openSubHomOfLE B S hS Z h' =
       BigFppfOver.openSubHomOfLE B S hS Z (h.trans h') :=
-  Over.OverMorphism.ext <| ObjectProperty.hom_ext _ <| Scheme.homOfLE_homOfLE _ h h'
+  Over.OverMorphism.ext <| ObjectProperty.hom_ext _ <| AlgebraicGeometry.Scheme.homOfLE_homOfLE _ h h'
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -71,7 +73,7 @@ abbrev zarSpaces (T : SchemesOver Y) {Z₀ : BigFppfOver B S hS} (h₀ : Z₀ �
 
 /-- **The cone of the base changes over the opens of `Z₀`**, over `X_{T_{Z₀}}`. -/
 def zarCone (T : SchemesOver Y) {Z₀ : BigFppfOver B S hS} (h₀ : Z₀ ⟶ T.left) :
-    PullbackData.ConeTo (zarSpaces f T h₀) (baseChangeSpace f (restrictTest T h₀)) where
+    CategoryTheory.PullbackData.ConeTo (zarSpaces f T h₀) (baseChangeSpace f (restrictTest T h₀)) where
   leg W := overBaseChangeMap f ((schemesOverToOver Y).map (zarLeg T h₀ W))
   w {V W} g := by
     have := (overBaseChangeMap_comp f ((schemesOverToOver Y).map ((zarOpensTest T h₀).map g))
@@ -126,3 +128,4 @@ instance mono_zarSpaces_map (T : SchemesOver Y) {Z₀ : BigFppfOver B S hS} (h�
 end AlgebraicGeometry.Space
 
 end
+end Stacks

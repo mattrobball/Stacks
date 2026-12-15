@@ -23,13 +23,15 @@ is strictly more general than the groupoid form it is used at; the groupoid form
 bare application.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace GroupoidInAlgebraicSpaces
 /-- A section over `T` of a pullback of presheaves of types is a pair of sections of the two
@@ -73,21 +75,21 @@ public theorem pullback_condition_app
 
 /-- First projection from the chosen fibre product of algebraic spaces. -/
 public noncomputable abbrev fiberProductFst
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {F G H : AlgebraicSpaces C S hS} (f : F ⟶ H) (g : G ⟶ H) :
     AlgebraicSpaces.fiberProduct C S hS f g ⟶ F :=
   ObjectProperty.homMk (pullback.fst f.hom g.hom)
 
 /-- Second projection from the chosen fibre product of algebraic spaces. -/
 public noncomputable abbrev fiberProductSnd
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {F G H : AlgebraicSpaces C S hS} (f : F ⟶ H) (g : G ⟶ H) :
     AlgebraicSpaces.fiberProduct C S hS f g ⟶ G :=
   ObjectProperty.homMk (pullback.snd f.hom g.hom)
 
 /-- The arrows of the restriction: an original arrow with a chosen lift of each endpoint. -/
 public noncomputable def restrictionArrows
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects) :
@@ -97,7 +99,7 @@ public noncomputable def restrictionArrows
 
 /-- The canonical projection of restricted arrows to the original arrows. -/
 public noncomputable def restrictionArrowsToArrows
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects) :
@@ -107,7 +109,7 @@ public noncomputable def restrictionArrowsToArrows
 
 /-- Source of a restricted arrow, the chosen lift of its source. -/
 public noncomputable def restrictionSource
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects) :
@@ -117,7 +119,7 @@ public noncomputable def restrictionSource
 
 /-- Target of a restricted arrow, the chosen lift of its target. -/
 public noncomputable def restrictionTarget
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects) :
@@ -128,14 +130,14 @@ public noncomputable def restrictionTarget
 /-- The defining compatibility of the two projections of
 `AlgebraicGeometry.AlgebraicSpaces.fiberProduct`. -/
 public lemma fiberProduct_condition
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {F G H : AlgebraicSpaces C S hS} (f : F ⟶ H) (g : G ⟶ H) :
     fiberProductFst f g ≫ f = fiberProductSnd f g ≫ g :=
   ObjectProperty.hom_ext _ pullback.condition
 
 /-- The lift of the source of an arrow of a restriction maps to the source of that arrow. -/
 public lemma restriction_condition
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects) :
@@ -156,7 +158,7 @@ public lemma restriction_condition
 
 /-- The lift of the target of an arrow of a restriction maps to the target of that arrow. -/
 public lemma restriction_condition'
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects) :
@@ -244,3 +246,4 @@ end GroupoidInAlgebraicSpaces
 end AlgebraicGeometry
 
 end
+end Stacks

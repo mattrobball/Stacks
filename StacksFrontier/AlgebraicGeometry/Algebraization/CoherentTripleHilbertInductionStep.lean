@@ -58,13 +58,13 @@ public theorem isQuasicoherent_tensorModules (X : Scheme.{u}) (M N : X.Modules)
 public theorem CoherentTriple.isQuasicoherent_F {A : Type u} [CommRing A] [IsLocalRing A]
     {f : A} (T : CoherentTriple A f) : T.F.IsQuasicoherent :=
   have := T.coherent_F
-  _root_.isQuasicoherent_of_isCoherent _
+  isQuasicoherent_of_isCoherent _
 
 /-- The closed-fibre member of a coherent triple is quasi-coherent. -/
 public theorem CoherentTriple.isQuasicoherent_F₀ {A : Type u} [CommRing A] [IsLocalRing A]
     {f : A} (T : CoherentTriple A f) : T.F₀.IsQuasicoherent :=
   have := T.coherent_F₀
-  _root_.isQuasicoherent_of_isCoherent _
+  isQuasicoherent_of_isCoherent _
 
 /-! ### Short exact sequences of twists -/
 
@@ -146,7 +146,7 @@ public theorem hasHilbertInductionStep (hf : f ∈ maximalIdeal A)
       (CoherentTriple.isQuasicoherent_F₀ L))
     hN₀.some hsupp
   have hdrop := (T.quotientTriple hf).dimension_drop_cokernelTriple_mulSectionTwistZ L hL
-    (Scheme.Modules.unitHomEquivTop L.F x) (Scheme.Modules.unitHomEquivTop L.F₀ x₀)
+    (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F x) (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F₀ x₀)
     (hcompat_of_eq_globalSectionsMap x x₀ hx) 0 htf hN.some
     (Stacks.NonvanishingSpelling.forall_exists_opens_mem_stalkNonvanishingLocus_unitHomEquivTop
       (Stacks.Divisors.puncturedSpectrum A).toScheme L.F x hsupp₁)

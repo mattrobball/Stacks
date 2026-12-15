@@ -47,14 +47,16 @@ isomorphism. Consequently `E ⟶ Spec(κ)` is a Cohen–Macaulay curve situation
 * [Stacks Project, Tag 0C6K](https://stacks.math.columbia.edu/tag/0C6K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.AffineBase (moduleGlobalSections)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Blowup
 
@@ -64,7 +66,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- Sections of a closed subscheme `D` of `X` lift to `X` when the first cohomology of the sheaf
 of ideals of `D` vanishes. -/
-theorem surjective_subschemeι_appTop_of_isZero_hgroup_one {X : Scheme.{u}}
+theorem surjective_subschemeι_appTop_of_isZero_hgroup_one {X : AlgebraicGeometry.Scheme.{u}}
     (D : X.IdealSheafData)
     (h : IsZero (Hgroup X.ringCatSheaf ⊤ 1 (Stacks.Divisors.idealSheafOfModules D)))
     (s : Γ(D.subscheme, ⊤)) :
@@ -116,7 +118,7 @@ theorem rationalSingularitySituationBlowUp_exceptionalIdeal :
 
 /-- `Γ(X, 𝒪_X) = A` for the blowup `X` of `Spec(A)` in the maximal ideal. -/
 theorem isIso_globalFunctions_blowUpToBase_residuePoint :
-    IsIso ((Scheme.ΓSpecIso (.of S.A)).inv ≫
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫
       (blowUpToBase (residuePoint S.A).ker).appTop) :=
   (rationalSingularitySituationBlowUp S).isIso_globalFunctions
 
@@ -124,7 +126,7 @@ theorem isIso_globalFunctions_blowUpToBase_residuePoint :
 restriction to the exceptional divisor. -/
 theorem ker_exceptionalIdeal_subschemeι_appTop :
     RingHom.ker ((exceptionalIdeal (residuePoint S.A).ker).subschemeι.appTop).hom =
-      Ideal.map ((Scheme.ΓSpecIso (.of S.A)).inv ≫
+      Ideal.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫
         (blowUpToBase (residuePoint S.A).ker).appTop).hom (IsLocalRing.maximalIdeal S.A) := by
   have h := (rationalSingularitySituationBlowUp S).idealSheafGlobalSections_exceptionalIdeal
   rw [rationalSingularitySituationBlowUp_exceptionalIdeal] at h
@@ -135,8 +137,8 @@ cohomology. -/
 theorem isZero_hgroup_one_exceptionalIdeal_residuePoint :
     IsZero (Hgroup (blowUp (residuePoint S.A).ker).ringCatSheaf ⊤ 1
       (Stacks.Divisors.idealSheafOfModules (exceptionalIdeal (residuePoint S.A).ker))) := by
-  have h : IsZero (((moduleGlobalSections (rationalSingularitySituationBlowUp S).X
-        ).rightDerivedPlus 1).obj (Stacks.Divisors.idealSheafOfModules
+  have h : IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections (rationalSingularitySituationBlowUp S).X
+        ) 1)).obj (Stacks.Divisors.idealSheafOfModules
         ((rationalSingularitySituationBlowUp S).exceptionalIdeal ^ 1))) :=
     (rationalSingularitySituationBlowUp S).isZero_firstCohomology_exceptionalIdealPow_unconditional
       1
@@ -148,40 +150,40 @@ theorem isZero_hgroup_one_exceptionalIdeal_residuePoint :
 functions, is restriction along the exceptional immersion preceded by `A ≅ Γ(X, 𝒪_X)`. -/
 theorem residue_comp_globalSections_exceptionalDivisorToCentre :
     CommRingCat.ofHom (IsLocalRing.residue S.A) ≫
-        ((Scheme.ΓSpecIso (CommRingCat.of (IsLocalRing.ResidueField S.A))).inv ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (IsLocalRing.ResidueField S.A))).inv ≫
           (exceptionalDivisorToCentre (residuePoint S.A)).appTop) =
-      ((Scheme.ΓSpecIso (.of S.A)).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫
           (blowUpToBase (residuePoint S.A).ker).appTop) ≫
         (exceptionalIdeal (residuePoint S.A).ker).subschemeι.appTop := by
   have hnat : CommRingCat.ofHom (IsLocalRing.residue S.A) ≫
-      (Scheme.ΓSpecIso (CommRingCat.of (IsLocalRing.ResidueField S.A))).inv =
-      (Scheme.ΓSpecIso (.of S.A)).inv ≫ (residuePoint S.A).appTop :=
-    Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (IsLocalRing.residue S.A))
-  rw [← Category.assoc, hnat, Category.assoc, ← Scheme.Hom.comp_appTop,
-    exceptionalDivisorToCentre_comp, Scheme.Hom.comp_appTop, Category.assoc]
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (IsLocalRing.ResidueField S.A))).inv =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫ (residuePoint S.A).appTop :=
+    AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (IsLocalRing.residue S.A))
+  rw [← Category.assoc, hnat, Category.assoc, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
+    exceptionalDivisorToCentre_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc]
 
 /-- `H⁰(E, 𝒪_E) = κ`: for a rational surface singularity `(A, 𝔪, κ)`, the canonical homomorphism
 from the residue field to the global functions on the exceptional divisor of the blowup of
 `Spec(A)` in the maximal ideal is an isomorphism. -/
 theorem isIso_globalSections_exceptionalDivisorToCentre_residuePoint :
-    IsIso ((Scheme.ΓSpecIso (CommRingCat.of (IsLocalRing.ResidueField S.A))).inv ≫
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (IsLocalRing.ResidueField S.A))).inv ≫
       (exceptionalDivisorToCentre (residuePoint S.A)).appTop) := by
   have hψ := isIso_globalFunctions_blowUpToBase_residuePoint S
-  obtain ⟨hinjψ, hsurjψ⟩ := ConcreteCategory.bijective_of_isIso ((Scheme.ΓSpecIso (.of S.A)).inv ≫
+  obtain ⟨hinjψ, hsurjψ⟩ := ConcreteCategory.bijective_of_isIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫
     (blowUpToBase (residuePoint S.A).ker).appTop)
   have hpt (a : S.A) :
-      ((Scheme.ΓSpecIso (CommRingCat.of (IsLocalRing.ResidueField S.A))).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (IsLocalRing.ResidueField S.A))).inv ≫
           (exceptionalDivisorToCentre (residuePoint S.A)).appTop).hom
             (IsLocalRing.residue S.A a) =
         ((exceptionalIdeal (residuePoint S.A).ker).subschemeι.appTop).hom
-          (((Scheme.ΓSpecIso (.of S.A)).inv ≫
+          (((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫
             (blowUpToBase (residuePoint S.A).ker).appTop).hom a) := by
     simpa only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] using
       congrArg (fun q ↦ CommRingCat.Hom.hom q a)
         (residue_comp_globalSections_exceptionalDivisorToCentre S)
-  have hcomap := Ideal.comap_map_of_surjective ((Scheme.ΓSpecIso (.of S.A)).inv ≫
+  have hcomap := Ideal.comap_map_of_surjective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫
     (blowUpToBase (residuePoint S.A).ker).appTop).hom hsurjψ (IsLocalRing.maximalIdeal S.A)
-  have hkerψ : Ideal.comap ((Scheme.ΓSpecIso (.of S.A)).inv ≫
+  have hkerψ : Ideal.comap ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫
       (blowUpToBase (residuePoint S.A).ker).appTop).hom
       (⊥ : Ideal Γ(blowUp (residuePoint S.A).ker, ⊤)) = ⊥ :=
     (RingHom.ker_eq_comap_bot _).symm.trans ((RingHom.injective_iff_ker_eq_bot _).1 hinjψ)
@@ -190,9 +192,9 @@ theorem isIso_globalSections_exceptionalDivisorToCentre_residuePoint :
   refine ⟨(injective_iff_map_eq_zero _).2 fun x hx ↦ ?_, fun y ↦ ?_⟩
   · obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective x
     rw [hpt a] at hx
-    have hmem : ((Scheme.ΓSpecIso (.of S.A)).inv ≫
+    have hmem : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫
         (blowUpToBase (residuePoint S.A).ker).appTop).hom a ∈
-        Ideal.map ((Scheme.ΓSpecIso (.of S.A)).inv ≫
+        Ideal.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫
           (blowUpToBase (residuePoint S.A).ker).appTop).hom (IsLocalRing.maximalIdeal S.A) := by
       rwa [← ker_exceptionalIdeal_subschemeι_appTop S]
     exact (IsLocalRing.residue_eq_zero_iff a).2 (hcomap ▸ Ideal.mem_comap.2 hmem)
@@ -240,3 +242,4 @@ theorem cohenMacaulayCurveSituationExceptionalDivisor_f :
 end AlgebraicGeometry
 
 end
+end Stacks

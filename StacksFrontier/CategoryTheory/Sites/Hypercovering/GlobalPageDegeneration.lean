@@ -85,7 +85,7 @@ underlying element of that cycle produces the refinement.
 
 Neither composition of refinements nor functoriality of `E` is used: the induction applies the
 inductive hypothesis at the same object and at the same bidegree. -/
-theorem exists_rel_page_apply_eq_zero {D : Type*} {Rel : D → D → Type*}
+theorem _root_.Stacks.CategoryTheory.SpectralSequence.exists_rel_page_apply_eq_zero {D : Type*} {Rel : D → D → Type*}
     (E : D → SpectralSequence AddCommGrpCat.{t} c r₀)
     (Φ : ∀ {K L : D}, Rel K L → (E K ⟶ E L)) (pq : κ)
     (hbase : ∀ (K : D) (x : ToType (((E K).page r₀ le_rfl).X pq)),
@@ -98,9 +98,9 @@ theorem exists_rel_page_apply_eq_zero {D : Type*} {Rel : D → D → Type*}
   | base => exact hbase K x
   | succ r hrr ih =>
     obtain ⟨z, hz⟩ :=
-      exists_cycles_homologyπ_eq (E K) r (r + 1) pq rfl hrr (Int.le_add_one hrr) x
+      Stacks.CategoryTheory.SpectralSequence.exists_cycles_homologyπ_eq (E K) r (r + 1) pq rfl hrr (Int.le_add_one hrr) x
     obtain ⟨L, g, hw⟩ := ih (ConcreteCategory.hom (((E K).page r hrr).iCycles pq) z)
-    exact ⟨L, g, page_apply_eq_zero_of_cycles_apply_eq_zero (Φ g) r (r + 1) pq rfl hrr
+    exact ⟨L, g, Stacks.CategoryTheory.SpectralSequence.page_apply_eq_zero_of_cycles_apply_eq_zero (Φ g) r (r + 1) pq rfl hrr
       (Int.le_add_one hrr) x z hz hw⟩
 
 /-- **Degeneration at a bidegree passes from the initial page to the infinity page**, for a
@@ -117,28 +117,28 @@ This is the form in which a degeneration statement meets the abutment of a first
 spectral sequence: the field `gradedIso` of
 `Stacks.Cohomology.Leray.FunctorialFirstQuadrantAbutsTo` identifies `E_∞^{p,q}` with the graded
 piece `gr^p H^{p+q}`. -/
-theorem exists_rel_pageInfinity_apply_eq_zero {D : Type*} {Rel : D → D → Type*}
+theorem _root_.Stacks.CategoryTheory.SpectralSequence.exists_rel_pageInfinity_apply_eq_zero {D : Type*} {Rel : D → D → Type*}
     (E : D → CohomologicalSpectralSequenceNat AddCommGrpCat.{t} r₀) (pq : ℕ × ℕ)
     (Φ : ∀ {K L : D}, Rel K L → (E K ⟶ E L))
     (hbase : ∀ (K : D) (x : ToType (((E K).page r₀ le_rfl).X pq)),
       ∃ (L : D) (g : Rel K L),
         ConcreteCategory.hom (((Φ g).hom r₀ le_rfl).f pq) x = 0)
-    (K : D) (x : ToType ((E K).pageInfinity pq)) :
+    (K : D) (x : ToType ((Stacks.CategoryTheory.SpectralSequence.pageInfinity (E K) pq))) :
     ∃ (L : D) (g : Rel K L),
-      ConcreteCategory.hom (Hom.mapPageInfinity (Φ g) pq) x = 0 := by
+      ConcreteCategory.hom (Stacks.CategoryTheory.SpectralSequence.Hom.mapPageInfinity (Φ g) pq) x = 0 := by
   set r : ℤ := max r₀ (max ((pq.1 : ℤ) + 1) ((pq.2 : ℤ) + 2)) with hrdef
   have hr₀ : r₀ ≤ r := le_max_left _ _
   have hA : (pq.1 : ℤ) + 1 ≤ r := (le_max_left _ _).trans (le_max_right _ _)
   have hB : (pq.2 : ℤ) + 2 ≤ r := (le_max_right _ _).trans (le_max_right _ _)
-  have edge : ∀ K' : D, (E K').HasEdgeMonoAtFrom pq r ∧ (E K').HasEdgeEpiAtFrom pq r := fun K' =>
-    ⟨CohomologicalSpectralSequenceNat.hasEdgeMonoAtFrom (E K') pq r hA hr₀,
-      CohomologicalSpectralSequenceNat.hasEdgeEpiAtFrom (E K') pq r hB hr₀⟩
+  have edge : ∀ K' : D, (Stacks.CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (E K') pq r) ∧ (Stacks.CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (E K') pq r) := fun K' =>
+    ⟨Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeMonoAtFrom (E K') pq r hA hr₀,
+      Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeEpiAtFrom (E K') pq r hB hr₀⟩
   obtain ⟨_, _⟩ := edge K
-  obtain ⟨L, g, hg⟩ := exists_rel_page_apply_eq_zero E Φ pq hbase r hr₀ K
-    (ConcreteCategory.hom ((E K).pageInfinityIso pq r).hom x)
+  obtain ⟨L, g, hg⟩ := Stacks.CategoryTheory.SpectralSequence.exists_rel_page_apply_eq_zero E Φ pq hbase r hr₀ K
+    (ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.pageInfinityIso (E K) pq r)).hom x)
   obtain ⟨_, _⟩ := edge L
   refine ⟨L, g, ?_⟩
-  rw [Hom.mapPageInfinity_eq (Φ g) pq r hr₀, ConcreteCategory.comp_apply,
+  rw [Stacks.CategoryTheory.SpectralSequence.Hom.mapPageInfinity_eq (Φ g) pq r hr₀, ConcreteCategory.comp_apply,
     ConcreteCategory.comp_apply, hg, map_zero]
 
 end CategoryTheory.SpectralSequence
@@ -147,7 +147,7 @@ end CategoryTheory.SpectralSequence
 
 namespace Stacks.CategoryTheory.Hypercovering
 
-open CategoryTheory.Limits.FormalCoproduct
+open _root_.CategoryTheory.Limits.FormalCoproduct
 
 variable {C : Type u} [Category.{v} C]
 

@@ -69,8 +69,8 @@ one application of `TopologicalSpace.Opens.ext`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SectionsWithSupport (openComplement)
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.ExtendedAlternatingCech
@@ -92,14 +92,14 @@ variable (Y : RingedSpace.{u, u}) (U : Opens Y.carrier)
 /-- Restriction of sheaves of modules to an open subspace is additive, being a right adjoint. -/
 public instance jStar_additive : (jStar U (structureSheafRing Y)).Additive := by
   let _ : (jStar U (structureSheafRing Y)).IsRightAdjoint :=
-    (jShriekAdjunction U (structureSheafRing Y)).isRightAdjoint
+    (ExtensionByZeroModules.jShriekAdjunction U (structureSheafRing Y)).isRightAdjoint
   exact Functor.additive_of_preserves_binary_products _
 
 /-- Restriction of sheaves of modules to an open subspace preserves cohomology: it is a right
 adjoint of extension by zero and a left adjoint of pushforward, hence exact. -/
 public instance jStar_preservesHomology : (jStar U (structureSheafRing Y)).PreservesHomology := by
   let _ : PreservesLimits (jStar U (structureSheafRing Y)) :=
-    (jShriekAdjunction U (structureSheafRing Y)).rightAdjoint_preservesLimits
+    (ExtensionByZeroModules.jShriekAdjunction U (structureSheafRing Y)).rightAdjoint_preservesLimits
   let _ : PreservesColimits (jStar U (structureSheafRing Y)) :=
     (jStarAdjunction U (structureSheafRing Y)).leftAdjoint_preservesColimits
   infer_instance

@@ -19,11 +19,13 @@ map from a Noetherian local ring to its completion. The case dichotomy
 * [Stacks Project, Tag 0BGE](https://stacks.math.columbia.edu/tag/0BGE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Case II of Section 54.12, in its normal form.** There are generators `x₁, x₂, x₃` of the
 maximal ideal with `x₃² = Σ bₚᵩᵣ xₚxᵩxᵣ`. -/
@@ -34,8 +36,8 @@ def IsCaseTwo (B : Type*) [CommRing B] [IsLocalRing B] : Prop :=
 /-- **The dichotomy of Section 54.12**: given the dimension formula
 `dim_κ 𝔪ⁿ/𝔪ⁿ⁺¹ = 2n + 1` for `n = 1, 2`, a Noetherian local ring is in case I or in case II. -/
 theorem isCaseOne_or_isCaseTwo {A : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (h1 : Module.finrank (ResidueField A) (gradedPiece A 1) = 3)
-    (h2 : Module.finrank (ResidueField A) (gradedPiece A 2) = 5) :
+    (h1 : Module.finrank (ResidueField A) (Stacks.IsLocalRing.gradedPiece A 1) = 3)
+    (h2 : Module.finrank (ResidueField A) (Stacks.IsLocalRing.gradedPiece A 2) = 5) :
     IsCaseOne A ∨ IsCaseTwo A := by
   rcases exists_sq_eq_cubicExpansion_or_not_isScalarSqLinear h1 h2 with
     ⟨x, b, hspan, hsq⟩ | ⟨x, a, b, hspan, hupper, hunit, hrel, hcase⟩
@@ -154,3 +156,4 @@ theorem HasDoubleLineRelationUnit.map (hmap : Ideal.map φ (maximalIdeal A) = ma
 end AlgebraicGeometry
 
 end
+end Stacks

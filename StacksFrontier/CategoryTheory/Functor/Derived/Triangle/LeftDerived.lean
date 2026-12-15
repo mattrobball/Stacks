@@ -23,9 +23,10 @@ by duality with the right derived functor of `Fᵒᵖ`; the statement of
 propagates along a distinguished triangle.
 -/
 
+namespace Stacks
 section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 open scoped CategoryTheory.Pretriangulated.Opposite
 
@@ -48,7 +49,7 @@ omit [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] in
 /-- Saturation (Stacks 05Q8) passes to the opposite class: the two calculi of fractions are
 exchanged and MS4 is self-dual. -/
-private lemma isSaturated_op (hW : W.IsSaturated) : W.op.IsSaturated where
+private lemma isSaturated_op (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) : (CategoryTheory.MorphismProperty.IsSaturated W.op) where
   hasLeftCalculusOfFractions := by have := hW.hasRightCalculusOfFractions; infer_instance
   hasRightCalculusOfFractions := by have := hW.hasLeftCalculusOfFractions; infer_instance
   mem_of_comp_mem_comp f g h h₁ h₂ := hW.mem_of_comp_mem_comp h.unop g.unop f.unop h₂ h₁
@@ -58,7 +59,7 @@ omit [HasZeroObject C] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive
 /-- Compatibility with the shift passes to the opposite class: the shift of `Cᵒᵖ` acts on a
 morphism as the shift of `C` by the opposite amount, up to the isomorphism
 `shiftFunctorOpIso`. -/
-private lemma isCompatibleWithShift_op (hW : W.IsSaturated) [W.IsCompatibleWithShift ℤ] :
+private lemma isCompatibleWithShift_op (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) [W.IsCompatibleWithShift ℤ] :
     W.op.IsCompatibleWithShift ℤ where
   condition a := by
     apply MorphismProperty.ext
@@ -106,7 +107,7 @@ distinguished triangles of `Cᵒᵖ` known on the first two vertices becomes, un
 in `W`; opposing it back is the required component, the third identity being read off through
 `CategoryTheory.Pretriangulated.opShiftFunctorEquivalence` exactly as in
 `CategoryTheory.Pretriangulated.Opposite.complete_distinguished_triangle_morphism`. -/
-private lemma isCompatibleWithTriangulation_op (hW : W.IsSaturated)
+private lemma isCompatibleWithTriangulation_op (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     [W.IsCompatibleWithTriangulation] : W.op.IsCompatibleWithTriangulation where
   __ := isCompatibleWithShift_op hW
   compatible_with_triangulation T₁ T₂ hT₁ hT₂ a b ha hb comm := by
@@ -195,8 +196,8 @@ functor of `F.op` relative to `W.op` at `Opposite.op X`. Both sides are the esse
 one and the same system, read once on `W.Over ⊤ X` and once on `W.op.Under ⊤ (Opposite.op X)`. -/
 private lemma isRightDerivedValueAt_op_coconeOp_iff
     (c : Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F)) :
-    F.op.IsRightDerivedValueAt W.op (Opposite.op X) (coconeOp F c) ↔
-      F.IsLeftDerivedValueAt W X c := by
+    (CategoryTheory.Functor.IsRightDerivedValueAt F.op W.op (Opposite.op X) (coconeOp F c)) ↔
+      (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c) := by
   constructor
   · rintro ⟨s₀, r, hr, hfac⟩
     refine ⟨overOfUnderOp s₀, r.unop, Quiver.Hom.op_inj hr, fun s => ?_⟩
@@ -271,20 +272,20 @@ variable {C : Type u₁} [Category.{v₁} C] [HasZeroObject C] [HasShift C ℤ] 
 /-- Tag 05SC for the left derived functor: the mirror of `solution_right`, obtained
 from it in the opposite categories. -/
 private theorem solution_left (F : C ⥤ H) [F.CommShift ℤ] [F.IsTriangulated]
-    (W : MorphismProperty C) (hW : W.IsSaturated) [W.IsCompatibleWithTriangulation]
+    (W : MorphismProperty C) (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) [W.IsCompatibleWithTriangulation]
     (T : Triangle C) (hT : T ∈ distTriang C) :
-    ((∃ c, F.IsLeftDerivedValueAt W T.obj₁ c) → (∃ c, F.IsLeftDerivedValueAt W T.obj₂ c) →
-          ∃ c, F.IsLeftDerivedValueAt W T.obj₃ c) ∧
-        ((∃ c, F.IsLeftDerivedValueAt W T.obj₂ c) → (∃ c, F.IsLeftDerivedValueAt W T.obj₃ c) →
-          ∃ c, F.IsLeftDerivedValueAt W T.obj₁ c) ∧
-        ((∃ c, F.IsLeftDerivedValueAt W T.obj₃ c) → (∃ c, F.IsLeftDerivedValueAt W T.obj₁ c) →
-          ∃ c, F.IsLeftDerivedValueAt W T.obj₂ c) ∧
+    ((∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W T.obj₁ c)) → (∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W T.obj₂ c)) →
+          ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W T.obj₃ c)) ∧
+        ((∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W T.obj₂ c)) → (∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W T.obj₃ c)) →
+          ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W T.obj₁ c)) ∧
+        ((∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W T.obj₃ c)) → (∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W T.obj₁ c)) →
+          ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W T.obj₂ c)) ∧
         ∀ (cX : Cone (MorphismProperty.Over.forget W ⊤ T.obj₁ ⋙ Over.forget T.obj₁ ⋙ F))
-          (_ : F.IsLeftDerivedValueAt W T.obj₁ cX)
+          (_ : (CategoryTheory.Functor.IsLeftDerivedValueAt F W T.obj₁ cX))
           (cY : Cone (MorphismProperty.Over.forget W ⊤ T.obj₂ ⋙ Over.forget T.obj₂ ⋙ F))
-          (_ : F.IsLeftDerivedValueAt W T.obj₂ cY)
+          (_ : (CategoryTheory.Functor.IsLeftDerivedValueAt F W T.obj₂ cY))
           (cZ : Cone (MorphismProperty.Over.forget W ⊤ T.obj₃ ⋙ Over.forget T.obj₃ ⋙ F))
-          (_ : F.IsLeftDerivedValueAt W T.obj₃ cZ),
+          (_ : (CategoryTheory.Functor.IsLeftDerivedValueAt F W T.obj₃ cZ)),
           ∃ (u : cX.pt ⟶ cY.pt) (v : cY.pt ⟶ cZ.pt) (w : cZ.pt ⟶ cX.pt⟦(1 : ℤ)⟧),
             Triangle.mk u v w ∈ distTriang H ∧
             (∀ (s : W.Over ⊤ T.obj₁) (t : W.Over ⊤ T.obj₂) (f' : s.left ⟶ t.left),
@@ -300,8 +301,8 @@ private theorem solution_left (F : C ⥤ H) [F.CommShift ℤ] [F.IsTriangulated]
   have hTop : (triangleOpEquivalence C).functor.obj (Opposite.op T) ∈ distTriang Cᵒᵖ :=
     op_distinguished T hT
   have hR := solution_right F.op W.op hWop _ hTop
-  have hiff : ∀ X : C, (∃ c, F.IsLeftDerivedValueAt W X c) ↔
-      ∃ c, F.op.IsRightDerivedValueAt W.op (Opposite.op X) c := fun X =>
+  have hiff : ∀ X : C, (∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c)) ↔
+      ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F.op W.op (Opposite.op X) c) := fun X =>
     ⟨fun ⟨c, hc⟩ => ⟨coconeOp F c, (isRightDerivedValueAt_op_coconeOp_iff F c).2 hc⟩,
       fun ⟨c, hc⟩ => ⟨coneUnop F c, (isRightDerivedValueAt_op_coconeOp_iff F (coneUnop F c)).1 hc⟩⟩
   refine ⟨fun h₁ h₂ => (hiff _).2 (hR.2.1 ((hiff _).1 h₂) ((hiff _).1 h₁)),
@@ -366,6 +367,7 @@ end LeftDerived
 end DerivedFunctorValues
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -393,20 +395,20 @@ distinguished triangle of `H`. -/
 @[stacks 05SC, sga "4 XVII 1.2.2" "(ii)"]
 public theorem exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished
     (F : C ⥤ H) [F.CommShift ℤ] [F.IsTriangulated] (W : MorphismProperty C)
-    (hW : W.IsSaturated) [W.IsCompatibleWithTriangulation]
+    (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) [W.IsCompatibleWithTriangulation]
     (T : Triangle C) (hT : T ∈ distTriang C) :
-    (((∃ c, F.IsRightDerivedValueAt W T.obj₁ c) → (∃ c, F.IsRightDerivedValueAt W T.obj₂ c) →
-          ∃ c, F.IsRightDerivedValueAt W T.obj₃ c) ∧
-        ((∃ c, F.IsRightDerivedValueAt W T.obj₂ c) → (∃ c, F.IsRightDerivedValueAt W T.obj₃ c) →
-          ∃ c, F.IsRightDerivedValueAt W T.obj₁ c) ∧
-        ((∃ c, F.IsRightDerivedValueAt W T.obj₃ c) → (∃ c, F.IsRightDerivedValueAt W T.obj₁ c) →
-          ∃ c, F.IsRightDerivedValueAt W T.obj₂ c) ∧
+    (((∃ c, (IsRightDerivedValueAt F W T.obj₁ c)) → (∃ c, (IsRightDerivedValueAt F W T.obj₂ c)) →
+          ∃ c, (IsRightDerivedValueAt F W T.obj₃ c)) ∧
+        ((∃ c, (IsRightDerivedValueAt F W T.obj₂ c)) → (∃ c, (IsRightDerivedValueAt F W T.obj₃ c)) →
+          ∃ c, (IsRightDerivedValueAt F W T.obj₁ c)) ∧
+        ((∃ c, (IsRightDerivedValueAt F W T.obj₃ c)) → (∃ c, (IsRightDerivedValueAt F W T.obj₁ c)) →
+          ∃ c, (IsRightDerivedValueAt F W T.obj₂ c)) ∧
         ∀ (cX : Cocone (MorphismProperty.Under.forget W ⊤ T.obj₁ ⋙ Under.forget T.obj₁ ⋙ F))
-          (_ : F.IsRightDerivedValueAt W T.obj₁ cX)
+          (_ : (IsRightDerivedValueAt F W T.obj₁ cX))
           (cY : Cocone (MorphismProperty.Under.forget W ⊤ T.obj₂ ⋙ Under.forget T.obj₂ ⋙ F))
-          (_ : F.IsRightDerivedValueAt W T.obj₂ cY)
+          (_ : (IsRightDerivedValueAt F W T.obj₂ cY))
           (cZ : Cocone (MorphismProperty.Under.forget W ⊤ T.obj₃ ⋙ Under.forget T.obj₃ ⋙ F))
-          (_ : F.IsRightDerivedValueAt W T.obj₃ cZ),
+          (_ : (IsRightDerivedValueAt F W T.obj₃ cZ)),
           ∃ (u : cX.pt ⟶ cY.pt) (v : cY.pt ⟶ cZ.pt) (w : cZ.pt ⟶ cX.pt⟦(1 : ℤ)⟧),
             Triangle.mk u v w ∈ distTriang H ∧
             (∀ (s : W.Under ⊤ T.obj₁) (t : W.Under ⊤ T.obj₂) (f' : s.right ⟶ t.right),
@@ -418,18 +420,18 @@ public theorem exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangl
                 cZ.ι.app r ≫ w =
                   F.map h' ≫ (F.commShiftIso (1 : ℤ)).hom.app s.right ≫
                     (cX.ι.app s)⟦(1 : ℤ)⟧') ∧
-      (((∃ c, F.IsLeftDerivedValueAt W T.obj₁ c) → (∃ c, F.IsLeftDerivedValueAt W T.obj₂ c) →
-            ∃ c, F.IsLeftDerivedValueAt W T.obj₃ c) ∧
-          ((∃ c, F.IsLeftDerivedValueAt W T.obj₂ c) → (∃ c, F.IsLeftDerivedValueAt W T.obj₃ c) →
-            ∃ c, F.IsLeftDerivedValueAt W T.obj₁ c) ∧
-          ((∃ c, F.IsLeftDerivedValueAt W T.obj₃ c) → (∃ c, F.IsLeftDerivedValueAt W T.obj₁ c) →
-            ∃ c, F.IsLeftDerivedValueAt W T.obj₂ c) ∧
+      (((∃ c, (IsLeftDerivedValueAt F W T.obj₁ c)) → (∃ c, (IsLeftDerivedValueAt F W T.obj₂ c)) →
+            ∃ c, (IsLeftDerivedValueAt F W T.obj₃ c)) ∧
+          ((∃ c, (IsLeftDerivedValueAt F W T.obj₂ c)) → (∃ c, (IsLeftDerivedValueAt F W T.obj₃ c)) →
+            ∃ c, (IsLeftDerivedValueAt F W T.obj₁ c)) ∧
+          ((∃ c, (IsLeftDerivedValueAt F W T.obj₃ c)) → (∃ c, (IsLeftDerivedValueAt F W T.obj₁ c)) →
+            ∃ c, (IsLeftDerivedValueAt F W T.obj₂ c)) ∧
           ∀ (cX : Cone (MorphismProperty.Over.forget W ⊤ T.obj₁ ⋙ Over.forget T.obj₁ ⋙ F))
-            (_ : F.IsLeftDerivedValueAt W T.obj₁ cX)
+            (_ : (IsLeftDerivedValueAt F W T.obj₁ cX))
             (cY : Cone (MorphismProperty.Over.forget W ⊤ T.obj₂ ⋙ Over.forget T.obj₂ ⋙ F))
-            (_ : F.IsLeftDerivedValueAt W T.obj₂ cY)
+            (_ : (IsLeftDerivedValueAt F W T.obj₂ cY))
             (cZ : Cone (MorphismProperty.Over.forget W ⊤ T.obj₃ ⋙ Over.forget T.obj₃ ⋙ F))
-            (_ : F.IsLeftDerivedValueAt W T.obj₃ cZ),
+            (_ : (IsLeftDerivedValueAt F W T.obj₃ cZ)),
             ∃ (u : cX.pt ⟶ cY.pt) (v : cY.pt ⟶ cZ.pt) (w : cZ.pt ⟶ cX.pt⟦(1 : ℤ)⟧),
               Triangle.mk u v w ∈ distTriang H ∧
               (∀ (s : W.Over ⊤ T.obj₁) (t : W.Over ⊤ T.obj₂) (f' : s.left ⟶ t.left),
@@ -596,7 +598,7 @@ statement about values is needed for this step.
 
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated MorphismProperty
+open CategoryTheory _root_.CategoryTheory Limits Pretriangulated _root_.CategoryTheory.MorphismProperty
 
 namespace DerivedFunctorDistTriang
 
@@ -651,14 +653,14 @@ the components of a morphism of triangles from `F(T)` to the distinguished trian
 `RF(f)`, `RF(g)`, `RF(h)` with the coprojections is exactly its three commuting squares. Two of
 the three canonical maps being isomorphisms therefore forces the third. -/
 private lemma isIso_ι_idUnder (F : C ⥤ H) [F.CommShift ℤ] [F.IsTriangulated]
-    (W : MorphismProperty C) [W.ContainsIdentities] (hW : W.IsSaturated)
+    (W : MorphismProperty C) [W.ContainsIdentities] (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     [W.IsCompatibleWithTriangulation] (T : Triangle C) (hT : T ∈ distTriang C)
-    (cX : Cocone (MorphismProperty.Under.forget W ⊤ T.obj₁ ⋙ Under.forget T.obj₁ ⋙ F))
-    (hcX : F.IsRightDerivedValueAt W T.obj₁ cX)
-    (cY : Cocone (MorphismProperty.Under.forget W ⊤ T.obj₂ ⋙ Under.forget T.obj₂ ⋙ F))
-    (hcY : F.IsRightDerivedValueAt W T.obj₂ cY)
-    (cZ : Cocone (MorphismProperty.Under.forget W ⊤ T.obj₃ ⋙ Under.forget T.obj₃ ⋙ F))
-    (hcZ : F.IsRightDerivedValueAt W T.obj₃ cZ) :
+    (cX : Cocone (MorphismProperty.Under.forget W ⊤ T.obj₁ ⋙ CategoryTheory.Under.forget T.obj₁ ⋙ F))
+    (hcX : (Functor.IsRightDerivedValueAt F W T.obj₁ cX))
+    (cY : Cocone (MorphismProperty.Under.forget W ⊤ T.obj₂ ⋙ CategoryTheory.Under.forget T.obj₂ ⋙ F))
+    (hcY : (Functor.IsRightDerivedValueAt F W T.obj₂ cY))
+    (cZ : Cocone (MorphismProperty.Under.forget W ⊤ T.obj₃ ⋙ CategoryTheory.Under.forget T.obj₃ ⋙ F))
+    (hcZ : (Functor.IsRightDerivedValueAt F W T.obj₃ cZ)) :
     (IsIso (cX.ι.app (idUnder W T.obj₁)) → IsIso (cY.ι.app (idUnder W T.obj₂)) →
         IsIso (cZ.ι.app (idUnder W T.obj₃))) ∧
       (IsIso (cY.ι.app (idUnder W T.obj₂)) → IsIso (cZ.ι.app (idUnder W T.obj₃)) →
@@ -666,8 +668,8 @@ private lemma isIso_ι_idUnder (F : C ⥤ H) [F.CommShift ℤ] [F.IsTriangulated
       (IsIso (cZ.ι.app (idUnder W T.obj₃)) → IsIso (cX.ι.app (idUnder W T.obj₁)) →
         IsIso (cY.ι.app (idUnder W T.obj₂))) := by
   obtain ⟨-, -, -, hval⟩ :=
-    (F.exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished
-      W hW T hT).1
+    ((Functor.exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished F
+      W hW T hT)).1
   obtain ⟨u, v, w, hdist, hu, hv, hw⟩ := hval cX hcX cY hcY cZ hcZ
   exact isIso_two_out_of_three (F.mapTriangle.obj T) (Triangle.mk u v w)
     (F.map_distinguished T hT) hdist
@@ -686,14 +688,14 @@ read at the identity indices, the compatibility of `LF(f)`, `LF(g)`, `LF(h)` wit
 is exactly its three commuting squares. Two of the three canonical maps being isomorphisms
 therefore forces the third. -/
 private lemma isIso_π_idOver (F : C ⥤ H) [F.CommShift ℤ] [F.IsTriangulated]
-    (W : MorphismProperty C) [W.ContainsIdentities] (hW : W.IsSaturated)
+    (W : MorphismProperty C) [W.ContainsIdentities] (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     [W.IsCompatibleWithTriangulation] (T : Triangle C) (hT : T ∈ distTriang C)
-    (cX : Cone (MorphismProperty.Over.forget W ⊤ T.obj₁ ⋙ Over.forget T.obj₁ ⋙ F))
-    (hcX : F.IsLeftDerivedValueAt W T.obj₁ cX)
-    (cY : Cone (MorphismProperty.Over.forget W ⊤ T.obj₂ ⋙ Over.forget T.obj₂ ⋙ F))
-    (hcY : F.IsLeftDerivedValueAt W T.obj₂ cY)
-    (cZ : Cone (MorphismProperty.Over.forget W ⊤ T.obj₃ ⋙ Over.forget T.obj₃ ⋙ F))
-    (hcZ : F.IsLeftDerivedValueAt W T.obj₃ cZ) :
+    (cX : Cone (MorphismProperty.Over.forget W ⊤ T.obj₁ ⋙ CategoryTheory.Over.forget T.obj₁ ⋙ F))
+    (hcX : (Functor.IsLeftDerivedValueAt F W T.obj₁ cX))
+    (cY : Cone (MorphismProperty.Over.forget W ⊤ T.obj₂ ⋙ CategoryTheory.Over.forget T.obj₂ ⋙ F))
+    (hcY : (Functor.IsLeftDerivedValueAt F W T.obj₂ cY))
+    (cZ : Cone (MorphismProperty.Over.forget W ⊤ T.obj₃ ⋙ CategoryTheory.Over.forget T.obj₃ ⋙ F))
+    (hcZ : (Functor.IsLeftDerivedValueAt F W T.obj₃ cZ)) :
     (IsIso (cX.π.app (idOver W T.obj₁)) → IsIso (cY.π.app (idOver W T.obj₂)) →
         IsIso (cZ.π.app (idOver W T.obj₃))) ∧
       (IsIso (cY.π.app (idOver W T.obj₂)) → IsIso (cZ.π.app (idOver W T.obj₃)) →
@@ -701,8 +703,8 @@ private lemma isIso_π_idOver (F : C ⥤ H) [F.CommShift ℤ] [F.IsTriangulated]
       (IsIso (cZ.π.app (idOver W T.obj₃)) → IsIso (cX.π.app (idOver W T.obj₁)) →
         IsIso (cY.π.app (idOver W T.obj₂))) := by
   obtain ⟨-, -, -, hval⟩ :=
-    (F.exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished
-      W hW T hT).2
+    ((Functor.exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished F
+      W hW T hT)).2
   obtain ⟨u, v, w, hdist, hu, hv, hw⟩ := hval cX hcX cY hcY cZ hcZ
   exact isIso_two_out_of_three (Triangle.mk u v w) (F.mapTriangle.obj T) hdist
     (F.map_distinguished T hT)
@@ -738,39 +740,40 @@ private lemma exists_and_of_two_of_three {A B Z : Sort*} (dA iA : A → Prop) (d
 objects computing `RF` forces the third to compute `RF`. -/
 private theorem computesRightDerived_of_distTriang (F : C ⥤ H)
     [F.CommShift ℤ] [F.IsTriangulated] (W : MorphismProperty C) [W.ContainsIdentities]
-    (hW : W.IsSaturated) [W.IsCompatibleWithTriangulation]
+    (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) [W.IsCompatibleWithTriangulation]
     (T : Triangle C) (hT : T ∈ distTriang C) :
-    (F.ComputesRightDerived W T.obj₁ → F.ComputesRightDerived W T.obj₂ →
-        F.ComputesRightDerived W T.obj₃) ∧
-      (F.ComputesRightDerived W T.obj₂ → F.ComputesRightDerived W T.obj₃ →
-        F.ComputesRightDerived W T.obj₁) ∧
-      (F.ComputesRightDerived W T.obj₃ → F.ComputesRightDerived W T.obj₁ →
-        F.ComputesRightDerived W T.obj₂) := by
+    ((Functor.ComputesRightDerived F W T.obj₁) → (Functor.ComputesRightDerived F W T.obj₂) →
+        (Functor.ComputesRightDerived F W T.obj₃)) ∧
+      ((Functor.ComputesRightDerived F W T.obj₂) → (Functor.ComputesRightDerived F W T.obj₃) →
+        (Functor.ComputesRightDerived F W T.obj₁)) ∧
+      ((Functor.ComputesRightDerived F W T.obj₃) → (Functor.ComputesRightDerived F W T.obj₁) →
+        (Functor.ComputesRightDerived F W T.obj₂)) := by
   obtain ⟨hZ, hX, hY, -⟩ :=
-    (F.exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished
-      W hW T hT).1
+    ((Functor.exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished F
+      W hW T hT)).1
   exact exists_and_of_two_of_three _ _ _ _ _ _ hZ hX hY (isIso_ι_idUnder F W hW T hT)
 
 /-- The three `LF` conjuncts of Stacks 05SZ: along a distinguished triangle, two of the three
 objects computing `LF` forces the third to compute `LF`. -/
 private theorem computesLeftDerived_of_distTriang (F : C ⥤ H)
     [F.CommShift ℤ] [F.IsTriangulated] (W : MorphismProperty C) [W.ContainsIdentities]
-    (hW : W.IsSaturated) [W.IsCompatibleWithTriangulation]
+    (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) [W.IsCompatibleWithTriangulation]
     (T : Triangle C) (hT : T ∈ distTriang C) :
-    (F.ComputesLeftDerived W T.obj₁ → F.ComputesLeftDerived W T.obj₂ →
-        F.ComputesLeftDerived W T.obj₃) ∧
-      (F.ComputesLeftDerived W T.obj₂ → F.ComputesLeftDerived W T.obj₃ →
-        F.ComputesLeftDerived W T.obj₁) ∧
-      (F.ComputesLeftDerived W T.obj₃ → F.ComputesLeftDerived W T.obj₁ →
-        F.ComputesLeftDerived W T.obj₂) := by
+    ((Functor.ComputesLeftDerived F W T.obj₁) → (Functor.ComputesLeftDerived F W T.obj₂) →
+        (Functor.ComputesLeftDerived F W T.obj₃)) ∧
+      ((Functor.ComputesLeftDerived F W T.obj₂) → (Functor.ComputesLeftDerived F W T.obj₃) →
+        (Functor.ComputesLeftDerived F W T.obj₁)) ∧
+      ((Functor.ComputesLeftDerived F W T.obj₃) → (Functor.ComputesLeftDerived F W T.obj₁) →
+        (Functor.ComputesLeftDerived F W T.obj₂)) := by
   obtain ⟨hZ, hX, hY, -⟩ :=
-    (F.exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished
-      W hW T hT).2
+    ((Functor.exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished F
+      W hW T hT)).2
   exact exists_and_of_two_of_three _ _ _ _ _ _ hZ hX hY (isIso_π_idOver F W hW T hT)
 
 end DerivedFunctorDistTriang
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 open DerivedFunctorDistTriang
 
@@ -794,20 +797,20 @@ are asserted as well because its applications use them (see the module docstring
 @[stacks 05SZ, sga "4 XVII 1.2.2" "(i), special case"]
 public theorem computesRightDerived_and_computesLeftDerived_of_distTriang (F : C ⥤ H)
     [F.CommShift ℤ] [F.IsTriangulated] (W : MorphismProperty C) [W.ContainsIdentities]
-    (hW : W.IsSaturated) [W.IsCompatibleWithTriangulation]
+    (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) [W.IsCompatibleWithTriangulation]
     (T : Triangle C) (hT : T ∈ distTriang C) :
-    (F.ComputesRightDerived W T.obj₁ → F.ComputesRightDerived W T.obj₂ →
-        F.ComputesRightDerived W T.obj₃) ∧
-      (F.ComputesRightDerived W T.obj₂ → F.ComputesRightDerived W T.obj₃ →
-        F.ComputesRightDerived W T.obj₁) ∧
-      (F.ComputesRightDerived W T.obj₃ → F.ComputesRightDerived W T.obj₁ →
-        F.ComputesRightDerived W T.obj₂) ∧
-      (F.ComputesLeftDerived W T.obj₁ → F.ComputesLeftDerived W T.obj₂ →
-        F.ComputesLeftDerived W T.obj₃) ∧
-      (F.ComputesLeftDerived W T.obj₂ → F.ComputesLeftDerived W T.obj₃ →
-        F.ComputesLeftDerived W T.obj₁) ∧
-      (F.ComputesLeftDerived W T.obj₃ → F.ComputesLeftDerived W T.obj₁ →
-        F.ComputesLeftDerived W T.obj₂) := by
+    ((ComputesRightDerived F W T.obj₁) → (ComputesRightDerived F W T.obj₂) →
+        (ComputesRightDerived F W T.obj₃)) ∧
+      ((ComputesRightDerived F W T.obj₂) → (ComputesRightDerived F W T.obj₃) →
+        (ComputesRightDerived F W T.obj₁)) ∧
+      ((ComputesRightDerived F W T.obj₃) → (ComputesRightDerived F W T.obj₁) →
+        (ComputesRightDerived F W T.obj₂)) ∧
+      ((ComputesLeftDerived F W T.obj₁) → (ComputesLeftDerived F W T.obj₂) →
+        (ComputesLeftDerived F W T.obj₃)) ∧
+      ((ComputesLeftDerived F W T.obj₂) → (ComputesLeftDerived F W T.obj₃) →
+        (ComputesLeftDerived F W T.obj₁)) ∧
+      ((ComputesLeftDerived F W T.obj₃) → (ComputesLeftDerived F W T.obj₁) →
+        (ComputesLeftDerived F W T.obj₂)) := by
   obtain ⟨r₁, r₂, r₃⟩ := computesRightDerived_of_distTriang F W hW T hT
   obtain ⟨l₁, l₂, l₃⟩ := computesLeftDerived_of_distTriang F W hW T hT
   exact ⟨r₁, r₂, r₃, l₁, l₂, l₃⟩
@@ -817,3 +820,4 @@ end CategoryTheory.Functor
 end
 
 end
+end Stacks

@@ -46,7 +46,8 @@ every level of `S` (`CategoryTheory.LAdicTower.LESData.verschiebung_kernel_stabl
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Preadditive Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Preadditive Opposite
 
 namespace CategoryTheory.LAdicTower
 
@@ -537,3 +538,4 @@ theorem isIso_limMap_of_proInverse {A B : ℕᵒᵖ ⥤ D} [HasLimit A] [HasLimi
 end ProIso
 
 end CategoryTheory.LAdicTower
+end Stacks

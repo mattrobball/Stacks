@@ -17,17 +17,19 @@ Supplementary declarations for
 kept in their own module.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, w})
 variable [HasSheafify X.J AddCommGrpCat.{w}]
@@ -39,9 +41,10 @@ variable [∀ U : X.C, (X.J.over U).HasSheafCompose (forget₂ RingCat.{w} AddCo
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 section Associated
 
@@ -66,7 +69,7 @@ section Model
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
 /-- A direct summand of a finite free module is a retract of a finite biproduct of copies of the
 structure sheaf, in the spelling of `AlgebraicGeometry.Space.HasStrictlyPerfectModel`. -/
 private theorem isRetractOfFiniteFree_of_isDirectSummandOfFiniteFree_aux
@@ -74,7 +77,7 @@ private theorem isRetractOfFiniteFree_of_isDirectSummandOfFiniteFree_aux
       ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩))
     (hM : IsDirectSummandOfFiniteFree (ringedToposStructureRingSheaf B S hS
       ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) M) :
-    IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS
+    CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS
       ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)) M := by
   obtain ⟨n, i, r, hir⟩ := (isDirectSummandOfFiniteFree_iff_free _ _).1 hM
   let O₁ := SheafOfModules.unit (ringedToposStructureRingSheaf B S hS
@@ -104,3 +107,4 @@ end Model
 end AlgebraicGeometry.Space
 
 end
+end Stacks

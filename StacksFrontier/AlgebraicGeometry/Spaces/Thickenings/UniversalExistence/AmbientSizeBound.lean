@@ -38,7 +38,7 @@ private lemma exists_formallyUnramified_surjectiveEtale_chart
       (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
         (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf b ∧
       yoneda.map ψ ≫ b = a ≫ h.hom ∧
-      FormallyUnramified ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ψ) :=
+      AlgebraicGeometry.FormallyUnramified ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ψ) :=
   (AlgebraicGeometry.Space.formallyUnramified_iff_surjectiveEtaleChart B S hS
     Z.property X.property h.hom).mp hh
 
@@ -61,7 +61,7 @@ private structure ChartThickening
     (@Surjective.{u} : MorphismProperty Scheme.{u})
     (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf targetChart
   comm : yoneda.map chartMap ≫ targetChart = sourceChart ≫ h.hom
-  formallyUnramified : FormallyUnramified
+  formallyUnramified : AlgebraicGeometry.FormallyUnramified
     ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map chartMap)
   thickening : Stacks.Thickenings.UniversalFirstOrderThickening
     ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map chartMap)
@@ -84,7 +84,7 @@ us extend open pieces of the relation chart to its thickened ambient scheme. -/
 private noncomputable def bridge_thickeningHomeomorph
     {Z Z' : Scheme.{u}} (i : Z ⟶ Z')
     (hi : Stacks.Thickenings.IsThickening i) : Z ≃ₜ Z' := by
-  letI : IsClosedImmersion i := hi.1
+  letI : AlgebraicGeometry.IsClosedImmersion i := hi.1
   exact (Equiv.ofBijective i.base ⟨i.isClosedEmbedding.injective, hi.2⟩)
     |>.toHomeomorphOfContinuousClosed i.continuous i.isClosedEmbedding.isClosedMap
 
@@ -105,9 +105,9 @@ private lemma bridge_preimage_thickeningOpenImage
 
 private lemma bridge_firstOrder_pullback
     {T T' V : Scheme.{u}} (j : T ⟶ T')
-    (hj : Stacks.Thickenings.IsFirstOrderThickening j) (v : V ⟶ T') [IsOpenImmersion v] :
+    (hj : Stacks.Thickenings.IsFirstOrderThickening j) (v : V ⟶ T') [AlgebraicGeometry.IsOpenImmersion v] :
     Stacks.Thickenings.IsFirstOrderThickening (Limits.pullback.fst v j) := by
-  have : IsClosedImmersion j := hj.1
+  have : AlgebraicGeometry.IsClosedImmersion j := hj.1
   refine ⟨inferInstance, ?_⟩
   rw [Scheme.IdealSheafData.ker_fst_of_isClosedImmersion]
   exact Stacks.IdealSheaf.comap_pow_eq_bot j.ker v hj.2
@@ -117,8 +117,8 @@ private lemma bridge_firstOrder_of_isPullback
     {f : X ⟶ Z} {g : Y ⟶ Z}
     (sq : IsPullback a b f g) (hf : Stacks.Thickenings.IsFirstOrderThickening f) :
     Stacks.Thickenings.IsFirstOrderThickening b := by
-  have : IsClosedImmersion f := hf.1
-  have : IsClosedImmersion b :=
+  have : AlgebraicGeometry.IsClosedImmersion f := hf.1
+  have : AlgebraicGeometry.IsClosedImmersion b :=
     MorphismProperty.of_isPullback sq hf.1
   refine ⟨inferInstance, ?_⟩
   rw [← sq.flip.isoPullback_hom_fst, Scheme.Hom.ker_comp_of_isIso,
@@ -223,7 +223,7 @@ private lemma bridge_relationPullback_firstOrder
       iP ≫ Limits.pullback.snd t' s' =
         Limits.pullback.snd t s ≫ iR ∧
       Stacks.Thickenings.IsFirstOrderThickening iP := by
-  have : IsClosedImmersion iR := hiR.1
+  have : AlgebraicGeometry.IsClosedImmersion iR := hiR.1
   have : Mono iR := inferInstance
   obtain ⟨iP, hpb, hsnd⟩ :=
     bridge_relationPullback_square s t s' t' iV iR hs ht
@@ -334,10 +334,10 @@ private lemma bridge_firstOrder_restrict
     {Z Z' : Scheme.{u}} (i : Z ⟶ Z')
     (hi : Stacks.Thickenings.IsFirstOrderThickening i) (U : Z'.Opens) :
     Stacks.Thickenings.IsFirstOrderThickening (i ∣_ U) := by
-  let : IsClosedImmersion (i ∣_ U) :=
+  let : AlgebraicGeometry.IsClosedImmersion (i ∣_ U) :=
     MorphismProperty.of_isPullback (isPullback_morphismRestrict i U).flip hi.1
   refine ⟨inferInstance, ?_⟩
-  let : IsClosedImmersion i := hi.1
+  let : AlgebraicGeometry.IsClosedImmersion i := hi.1
   apply Scheme.IdealSheafData.ext
   funext W
   let A : Z'.affineOpens := ⟨U.ι ''ᵁ W, W.property.image_of_isOpenImmersion U.ι⟩
@@ -519,15 +519,15 @@ private lemma bridge_universalThickening_restrictSource
 private lemma bridge_size_le_universalThickening
     {Z X H : Scheme.{u}} (h : Z ⟶ X) (i : Z ⟶ H) (p : H ⟶ X)
     (hi : Stacks.Thickenings.IsUniversalFirstOrderThickening h i p) :
-    H.size ≤ max Z.size X.size := by
+    (AlgebraicGeometry.Scheme.size H) ≤ max (AlgebraicGeometry.Scheme.size Z) (AlgebraicGeometry.Scheme.size X) := by
   classical
   let I := {ab : Z.affineOpens × X.affineOpens //
     ab.1.val ≤ h ⁻¹ᵁ ab.2.val}
   let W : Option I → H.Opens
     | none => ⊥
     | some ab => bridge_thickeningOpenImage i hi.isFirstOrderThickening.isThickening ab.val.1.val
-  have hW (ab : I) : ((W (some ab) : H.Opens) : Scheme).size ≤
-      max Z.size X.size := by
+  have hW (ab : I) : (AlgebraicGeometry.Scheme.size ((W (some ab) : H.Opens) : Scheme)) ≤
+      max (AlgebraicGeometry.Scheme.size Z) (AlgebraicGeometry.Scheme.size X) := by
     let A := ab.val.1.val
     let B := ab.val.2.val
     let A' := bridge_thickeningOpenImage i hi.isFirstOrderThickening.isThickening A
@@ -545,9 +545,9 @@ private lemma bridge_size_le_universalThickening
     let : IsAffine (B : Scheme) := ab.val.2.property
     have hbound := bridge_size_le_universalThickening_affine h'
       (i.resLE A' A (by rw [bridge_preimage_thickeningOpenImage])) p' hup
-    change (A' : Scheme).size ≤ max Z.size X.size
-    exact hbound.trans (max_le_max (Scheme.size_coe_opens_le Z A)
-      (Scheme.size_coe_opens_le X B))
+    change (AlgebraicGeometry.Scheme.size (A' : Scheme)) ≤ max (AlgebraicGeometry.Scheme.size Z) (AlgebraicGeometry.Scheme.size X)
+    exact hbound.trans (max_le_max (AlgebraicGeometry.Scheme.size_coe_opens_le Z A)
+      (AlgebraicGeometry.Scheme.size_coe_opens_le X B))
   have hcov : ⨆ t, W t = ⊤ := by
     ext x
     constructor
@@ -564,8 +564,8 @@ private lemma bridge_size_le_universalThickening
         change x ∈ bridge_thickeningHomeomorph i hi.isFirstOrderThickening.isThickening '' A
         exact ⟨z, hzA, hz⟩
       exact (le_iSup W (some ab)) hmem
-  have hℵ : Cardinal.aleph0 ≤ max Z.size X.size := Z.aleph0_le_size.trans (le_max_left _ _)
-  have hI : Cardinal.mk (Option I) ≤ max Z.size X.size := by
+  have hℵ : Cardinal.aleph0 ≤ max (AlgebraicGeometry.Scheme.size Z) (AlgebraicGeometry.Scheme.size X) := (AlgebraicGeometry.Scheme.aleph0_le_size Z).trans (le_max_left _ _)
+  have hI : Cardinal.mk (Option I) ≤ max (AlgebraicGeometry.Scheme.size Z) (AlgebraicGeometry.Scheme.size X) := by
     have hsub : Cardinal.mk I ≤
         Cardinal.mk (Z.affineOpens × X.affineOpens) :=
       Cardinal.mk_le_of_injective Subtype.val_injective
@@ -576,20 +576,20 @@ private lemma bridge_size_le_universalThickening
         Cardinal.mul_le_max (Cardinal.mk Z.affineOpens)
           (Cardinal.mk X.affineOpens)
     have hbase : max (max (Cardinal.mk Z.affineOpens)
-        (Cardinal.mk X.affineOpens)) Cardinal.aleph0 ≤ max Z.size X.size := by
+        (Cardinal.mk X.affineOpens)) Cardinal.aleph0 ≤ max (AlgebraicGeometry.Scheme.size Z) (AlgebraicGeometry.Scheme.size X) := by
       apply max_le
       · exact max_le
-          ((Scheme.mk_affineOpens_le_size Z).trans (le_max_left _ _))
-          ((Scheme.mk_affineOpens_le_size X).trans (le_max_right _ _))
+          ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size Z).trans (le_max_left _ _))
+          ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size X).trans (le_max_right _ _))
       · exact hℵ
-    have hle : Cardinal.mk I ≤ max Z.size X.size :=
+    have hle : Cardinal.mk I ≤ max (AlgebraicGeometry.Scheme.size Z) (AlgebraicGeometry.Scheme.size X) :=
       hsub.trans (hprod.trans hbase)
     rw [Cardinal.mk_option]
     exact (Cardinal.add_le_max _ _).trans
       (max_le (max_le hle ((by norm_num : (1 : Cardinal) ≤ Cardinal.aleph0).trans hℵ)) hℵ)
-  have hsize : H.size ≤ max (Cardinal.mk (Option I))
-      (⨆ t : Option I, ((W t : H.Opens) : Scheme).size) :=
-    Scheme.size_le_of_iSup_eq_top W hcov
+  have hsize : (AlgebraicGeometry.Scheme.size H) ≤ max (Cardinal.mk (Option I))
+      (⨆ t : Option I, (AlgebraicGeometry.Scheme.size ((W t : H.Opens) : Scheme))) :=
+    AlgebraicGeometry.Scheme.size_le_of_iSup_eq_top W hcov
   exact hsize.trans (max_le hI (ciSup_le' fun t => by
     cases t with
     | none =>
@@ -603,7 +603,7 @@ private lemma bridge_size_le_universalThickening
 fppf site lies in the site.**  If `Z` and `X` are contained in `B` and `Z ⊂ H` is a universal
 first order thickening of `h : Z ⟶ X` in the sense of Stacks 04EX, then `H` is contained in
 `B`: its size is bounded by the sizes of `Z` and `X`. -/
-theorem _root_.AlgebraicGeometry.Space.contains_ambient_of_isUniversalFirstOrderThickening
+theorem _root_.Stacks.AlgebraicGeometry.Space.contains_ambient_of_isUniversalFirstOrderThickening
     (B : AlgebraicGeometry.BigFppfSite.{u}) {Z X H : Scheme.{u}} (hZ : B.Contains Z)
     (hX : B.Contains X) (h : Z ⟶ X) (i : Z ⟶ H) (p : H ⟶ X)
     (hi : Stacks.Thickenings.IsUniversalFirstOrderThickening h i p) :

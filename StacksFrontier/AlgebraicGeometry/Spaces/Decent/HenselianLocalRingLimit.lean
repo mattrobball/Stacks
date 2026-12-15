@@ -48,15 +48,17 @@ isomorphisms `G i ≅ Spec Γ(G i)` of the affine stages.
 * [Stacks Project, Tag 0EMY](https://stacks.math.columbia.edu/tag/0EMY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
   (x : points B S hS X) (hdec : IsDecentSpace B S hS X)
   {I : Type u} [SmallCategory I] (G : I ⥤ ElementaryEtaleNeighborhood B S hS X hX x)
@@ -123,43 +125,44 @@ def isColimitHenselianCocone [G.Initial] :
     exact (congrArg m.hom (e.symm_apply_apply r)).symm.trans
       (DFunLike.congr_fun ((hext s).unique hψ' (hext s).exists.choose_spec) (e r))
 
-variable (hGaff : ∀ i, IsAffine (G.obj i).scheme.left.obj)
+variable (hGaff : ∀ i, AlgebraicGeometry.IsAffine (G.obj i).scheme.left.obj)
 
 /-- The stages are isomorphic to the spectra of their rings of global sections, naturally. -/
 def henselianStageIso :
     G ⋙ neighborhoodScheme B S hS X hX x ≅
-      (G.op ⋙ globalSections B S hS X hX x).rightOp ⋙ Scheme.Spec :=
+      (G.op ⋙ globalSections B S hS X hX x).rightOp ⋙ AlgebraicGeometry.Scheme.Spec :=
   NatIso.ofComponents (fun i => haveI := hGaff i; (G.obj i).scheme.left.obj.isoSpec) (by
     intro i j f
     have := hGaff i
     have := hGaff j
-    exact (Scheme.isoSpec_hom_naturality ((G.map f).hom.left.hom)).symm)
+    exact (AlgebraicGeometry.Scheme.isoSpec_hom_naturality ((G.map f).hom.left.hom)).symm)
 
 /-- The cone of schemes over `I` with vertex `Spec R`: the spectrum of the colimit cocone of
 rings, transported along the isomorphisms of the affine stages with the spectra of their rings
 of global sections. -/
 def henselianSchemeCone : Cone (G ⋙ neighborhoodScheme B S hS X hX x) :=
   (Cone.postcompose (henselianStageIso B S hS hX x G hGaff).inv).obj
-    (Scheme.Spec.mapCone (coneRightOpOfCocone (henselianCocone B S hS hX x hdec G e)))
+    (AlgebraicGeometry.Scheme.Spec.mapCone (coneRightOpOfCocone (henselianCocone B S hS hX x hdec G e)))
 
 /-- The vertex of the cone of schemes is `Spec R`, by definition. -/
 theorem henselianSchemeCone_pt :
-    (henselianSchemeCone B S hS hX x hdec G e hGaff).pt = Spec (CommRingCat.of R) := rfl
+    (henselianSchemeCone B S hS hX x hdec G e hGaff).pt = AlgebraicGeometry.Spec (CommRingCat.of R) := rfl
 
 /-- The projection of the cone of schemes to the stage `i` is the spectrum of the homomorphism
 `Γ(G i) ⟶ R` followed by the inverse of the isomorphism `G i ≅ Spec Γ(G i)`, by definition. -/
 theorem henselianSchemeCone_π_app (i : I) :
     (henselianSchemeCone B S hS hX x hdec G e hGaff).π.app i =
-      Spec.map (CommRingCat.ofHom (henselianLeg B S hS hX x hdec G e i)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (henselianLeg B S hS hX x hdec G e i)) ≫
         (haveI := hGaff i; (G.obj i).scheme.left.obj.isoSpec.inv) := rfl
 
 /-- **`Spec R` is the limit of the affine stages.** -/
 def isLimitHenselianSchemeCone [G.Initial] :
     IsLimit (henselianSchemeCone B S hS hX x hdec G e hGaff) :=
   (IsLimit.postcomposeInvEquiv (henselianStageIso B S hS hX x G hGaff) _).symm
-    (isLimitOfPreserves Scheme.Spec
+    (isLimitOfPreserves AlgebraicGeometry.Scheme.Spec
       (isLimitConeRightOpOfCocone _ (isColimitHenselianCocone B S hS hX x hdec G e)))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

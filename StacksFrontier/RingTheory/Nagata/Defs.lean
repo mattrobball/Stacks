@@ -87,6 +87,7 @@ test extension lives in.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- A domain `R` is **N-1** if the integral closure of `R` in its field of fractions is a finite
@@ -196,3 +197,4 @@ abbrev IsN2_032m (R K : Type u) [CommRing R] [IsDomain R] [Field K] [Algebra R K
   ∀ (L : Type u) [Field L] [Algebra K L] [FiniteDimensional K L]
     [Algebra R L] [IsScalarTower R K L],
     Module.Finite R (integralClosure R L)
+end Stacks

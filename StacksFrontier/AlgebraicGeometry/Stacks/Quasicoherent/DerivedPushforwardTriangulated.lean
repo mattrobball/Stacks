@@ -41,18 +41,20 @@ This file proves the two homological facts the diagram of **Stacks 07BC** rests 
 * [Stacks Project, Tag 07BC](https://stacks.math.columbia.edu/tag/07BC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
   [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒳)]
   [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴)]
@@ -66,8 +68,8 @@ theorem derivedPushforwardMapsDistinguished_fppfDerivedPushforwardPlusOfStacks (
     DerivedPushforwardMapsDistinguished B S hS f := by
   let := additive_fppfModuleSheafPushforwardOfStacks B S hS f
   let := enoughInjectives_fppfModulesUnivLESucc B S hS 𝒳
-  let := Functor.commShiftRightDerivedFunctorPlus (fppfModuleSheafPushforwardOfStacks B S hS f)
-  have := Functor.isTriangulated_rightDerivedFunctorPlus
+  let := DerivedIndexing.commShiftRightDerivedFunctorPlus (fppfModuleSheafPushforwardOfStacks B S hS f)
+  have := DerivedIndexing.isTriangulated_rightDerivedFunctorPlus
     (fppfModuleSheafPushforwardOfStacks B S hS f)
   intro T hT
   exact ⟨_, Functor.map_distinguished
@@ -86,11 +88,11 @@ sequence contains its abutment (**Stacks 0132** part (4)). -/
 theorem fppfDerivedPushforwardPlusOfStacks_obj_mem_of_higherDirectImage (f : 𝒳 ⟶ 𝒴)
     (P : ObjectProperty (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒳))
     [P.IsClosedUnderIsomorphisms]
-    (Q : ObjectProperty (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴)) [Q.IsWeakSerreClass]
+    (Q : ObjectProperty (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴)) [(CategoryTheory.ObjectProperty.IsWeakSerreClass Q)]
     (hPQ : ∀ M, P M → ∀ p : ℕ,
       Q ((moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS 𝒳.val.val.p
         𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
         (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf) p).obj M))
     (K : DerivedCategory.Plus (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒳))
     (hK : DerivedCategoryB.derivedCategoryB P (DerivedCategory.Plus.ι.obj K)) :
@@ -98,7 +100,7 @@ theorem fppfDerivedPushforwardPlusOfStacks_obj_mem_of_higherDirectImage (f : �
       (DerivedCategory.Plus.ι.obj ((fppfDerivedPushforwardPlusOfStacks B S hS f).obj K)) := by
   let := additive_fppfModuleSheafPushforwardOfStacks B S hS f
   let := enoughInjectives_fppfModulesUnivLESucc B S hS 𝒳
-  exact (@Functor.derivedCategoryBPlus_rightDerivedFunctorPlus_obj _ _ _
+  exact (@CategoryTheory.Functor.derivedCategoryBPlus_rightDerivedFunctorPlus_obj _ _ _
     ‹HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒳)› _ _ _ _
     ‹HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴)›
     (fppfModuleSheafPushforwardOfStacks B S hS f) _ P _ Q _ hPQ K (fun q => by exact hK q)).2
@@ -106,3 +108,4 @@ theorem fppfDerivedPushforwardPlusOfStacks_obj_mem_of_higherDirectImage (f : �
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -33,42 +33,44 @@ invariant closed subschemes of a chart.
 * [Stacks Project, Tag 01ZP](https://stacks.math.columbia.edu/tag/01ZP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Subobjects
 
-variable {I : Type u} [Category.{u} I] [IsCofiltered I] (N : I ⥤ Scheme.{u}) (c : Cone N)
-  (hc : IsLimit c) [∀ {i j : I} (e : i ⟶ j), IsAffineHom (N.map e)]
+variable {I : Type u} [Category.{u} I] [IsCofiltered I] (N : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone N)
+  (hc : IsLimit c) [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (N.map e)]
   [∀ i, CompactSpace (N.obj i)] [∀ i, QuasiSeparatedSpace (N.obj i)]
 
 /-- A morphism of finite presentation precomposed with an isomorphism is of finite
 presentation. -/
-theorem FinitePresentation.iso_comp {X X' Y : Scheme.{u}} (e : X' ≅ X) {g : X ⟶ Y}
+theorem FinitePresentation.iso_comp {X X' Y : AlgebraicGeometry.Scheme.{u}} (e : X' ≅ X) {g : X ⟶ Y}
     (hg : FinitePresentation g) : FinitePresentation (e.hom ≫ g) :=
   FinitePresentation.comp ⟨inferInstance, inferInstance, inferInstance⟩ hg
 
 /-- A closed subobject is the closed subscheme cut out by the kernel of its arrow. -/
-theorem Subobject.eq_mk_ker_subschemeι {X : Scheme.{u}} (C : Subobject X)
-    [IsClosedImmersion C.arrow] : C = Subobject.mk C.arrow.ker.subschemeι := by
+theorem Subobject.eq_mk_ker_subschemeι {X : AlgebraicGeometry.Scheme.{u}} (C : Subobject X)
+    [AlgebraicGeometry.IsClosedImmersion C.arrow] : C = Subobject.mk C.arrow.ker.subschemeι := by
   conv_lhs => rw [← Subobject.mk_arrow C]
   exact Subobject.mk_eq_mk_of_comm _ _ (asIso C.arrow.toImage) C.arrow.toImage_imageι
 
 include hc in
 /-- **A closed subobject of finite presentation of the limit comes from a stage.** -/
 theorem exists_pullback_subobject_eq_of_isLimit (C : Subobject c.pt)
-    [IsClosedImmersion C.arrow] (hC : FinitePresentation C.arrow) :
-    ∃ (i : I) (Cᵢ : Subobject (N.obj i)), IsClosedImmersion Cᵢ.arrow ∧
+    [AlgebraicGeometry.IsClosedImmersion C.arrow] (hC : FinitePresentation C.arrow) :
+    ∃ (i : I) (Cᵢ : Subobject (N.obj i)), AlgebraicGeometry.IsClosedImmersion Cᵢ.arrow ∧
       FinitePresentation Cᵢ.arrow ∧ (Subobject.pullback (c.π.app i)).obj Cᵢ = C := by
   have hK : FinitePresentation C.arrow.ker.subschemeι := by
     have h := FinitePresentation.iso_comp (asIso C.arrow.toImage).symm hC
     have he : inv C.arrow.toImage ≫ C.arrow = C.arrow.ker.subschemeι := by
-      rw [IsIso.inv_comp_eq, Scheme.Hom.toImage_imageι]
+      rw [IsIso.inv_comp_eq, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     rwa [Iso.symm_hom, asIso_inv, he] at h
   obtain ⟨i, J, hJ, hJK⟩ := Stacks.Hilbert.exists_closed_model N c hc C.arrow.ker hK
   refine ⟨i, Subobject.mk J.subschemeι, ?_, ?_, ?_⟩
@@ -118,7 +120,7 @@ end Subobjects
 
 section PullbackCone
 
-variable {I : Type u} [Category.{u} I] {T : Scheme.{u}} (D : I ⥤ Scheme.{u}) (c : Cone D)
+variable {I : Type u} [Category.{u} I] {T : AlgebraicGeometry.Scheme.{u}} (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
 
 /-- **The stages of a base changed limit cone are fibre products.** For `f : T ⟶ D i`, the leg at
 `j ≥ i` of the base change of `c` along `f` exhibits `c.pt ×_{D i} T` as the fibre product of
@@ -141,3 +143,4 @@ end PullbackCone
 end AlgebraicGeometry
 
 end
+end Stacks

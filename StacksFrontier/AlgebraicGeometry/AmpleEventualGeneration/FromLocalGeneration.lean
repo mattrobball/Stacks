@@ -60,7 +60,7 @@ The hypothesis holds for every ample invertible module, by
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
-open Stacks.Ample AlgebraicGeometry.SheafOfModules
+open Stacks.Ample _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe u
 

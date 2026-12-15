@@ -78,8 +78,8 @@ Tags covered: none.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -89,7 +89,7 @@ universe w' w v u
 
 namespace Stacks.EtaleCohomology
 
-open _root_.Stacks.AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.Stacks.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **The algebra of the level cocycle law.** The shape in which the cocycle law of the transition
 datum on the levels is assembled from the two cocycle laws it rests on: an isomorphism and its

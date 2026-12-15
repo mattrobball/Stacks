@@ -53,15 +53,17 @@ category of descent data relative to `Y → T` cannot be formed.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u v w
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type v} [Small.{u} I] [B.AdmitsCoproductIndex I]
   {X : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (f : ∀ i, X i ⟶ T) (hT : IsAlgebraicSpace B S hS T)
@@ -193,3 +195,4 @@ public def familyCoproductEquivalenceOfAdmitsCoproductIndex :
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

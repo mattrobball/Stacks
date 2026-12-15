@@ -33,15 +33,17 @@ step of the proof of Stacks 087C.
 * [Stacks Project, Tag 0863](https://stacks.math.columbia.edu/tag/0863)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -124,9 +126,9 @@ theorem isFlatteningBlowup_of_baseChange (hφ : IsEtale B S hS φ.hom)
     (hZ : IsFinitePresentation B S hS Z.val.ι)
     (hUZ : Disjoint (subspacePointSet B S hS A.obj U.val) (subspacePointSet B S hS A.obj Z.val))
     (hb : IsBlowupAlong B S hS Z b)
-    (hfp : (strictTransformSheaf B S hS (baseChangeHom f φ) v
+    (hfp : (SheafOfModules.IsFinitePresentationOnSite (strictTransformSheaf B S hS (baseChangeHom f φ) v
         ((Z.val.preimage b.hom).preimage m.hom)
-      ((modulePullback B S hS (baseChangeProj f φ)).obj F)).IsFinitePresentationOnSite)
+      ((modulePullback B S hS (baseChangeProj f φ)).obj F))))
     (hflat : IsFlatOver B S hS (strictTransformPullback B S hS (baseChangeHom f φ) v).property
       (strictTransformPullbackToBlowUp B S hS (baseChangeHom f φ) v).hom
       (strictTransformSheaf B S hS (baseChangeHom f φ) v ((Z.val.preimage b.hom).preimage m.hom)
@@ -144,8 +146,8 @@ theorem isFlatteningBlowup_of_baseChange (hφ : IsEtale B S hS φ.hom)
     (strictTransformPullbackMapBase_toSource hsq.w)
     (strictTransformPullbackMapBase_toBlowUp hsq.w)
     (range_pointsMap_preimage_ι B S hS _ (Z.val.preimage b.hom)) F
-  have hfpX : (strictTransformSheaf B S hS f b (Z.val.preimage b.hom)
-      F).IsFinitePresentationOnSite :=
+  have hfpX : (SheafOfModules.IsFinitePresentationOnSite (strictTransformSheaf B S hS f b (Z.val.preimage b.hom)
+      F)) :=
     isFinitePresentationOnSite_of_modulePullback_of_isEtale _ hcan hcans _
       (SheafOfModules.IsFinitePresentationOnSite.of_iso e.symm hfp)
   refine ⟨hZ, hUZ, hb, hfpX, ?_⟩
@@ -157,3 +159,4 @@ theorem isFlatteningBlowup_of_baseChange (hφ : IsEtale B S hS φ.hom)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

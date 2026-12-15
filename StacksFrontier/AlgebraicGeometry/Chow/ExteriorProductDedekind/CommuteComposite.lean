@@ -53,10 +53,10 @@ variable {C : ChowSituation.{u}} (hC : IsDedekindChowBase C) {X Y Z : Scheme.{u}
 `Stacks.Chow.mixedCommuteHom`, with the structure morphism of `Y ×_Z T`, the structure morphism of
 the test scheme and the test morphism of `X ×_S T` all given as morphisms equal to the canonical
 ones. -/
-def mixedCommuteHomGen {T : Scheme.{u}} (t : T ⟶ Z) (qY : pullback w t ⟶ C.S)
+def mixedCommuteHomGen {T : Scheme.{u}} (t : T ⟶ Z) (qY : Limits.pullback w t ⟶ C.S)
     (hqY : pullback.fst w t ≫ (w ≫ sZ) = qY) (qT : T ⟶ C.S) (hqT : t ≫ sZ = qT)
-    (t' : pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
-    pullback sX qY ⟶ pullback w t' :=
+    (t' : Limits.pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
+    Limits.pullback sX qY ⟶ Limits.pullback w t' :=
   pullback.lift (pullback.snd sX qY ≫ pullback.fst w t)
     (pullback.lift (pullback.fst sX qY) (pullback.snd sX qY ≫ pullback.snd w t)
       (by
@@ -72,15 +72,15 @@ omit [LocallyOfFiniteType sX] [LocallyOfFiniteType sZ] [LocallyOfFiniteType w] i
 /-- With the canonical structure morphism of `Y ×_Z T`, `mixedCommuteHomGen` is
 `mixedCommuteHomOfEq`. -/
 theorem mixedCommuteHomGen_eq {T : Scheme.{u}} (t : T ⟶ Z) (qT : T ⟶ C.S) (hqT : t ≫ sZ = qT)
-    (t' : pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
+    (t' : Limits.pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
     mixedCommuteHomGen sX sZ w t (pullback.fst w t ≫ (w ≫ sZ)) rfl qT hqT t' ht' =
       mixedCommuteHomOfEq sX sZ w t qT hqT t' ht' :=
   rfl
 
 /-- `mixedCommuteHomGen` is an isomorphism. -/
-instance isIso_mixedCommuteHomGen {T : Scheme.{u}} (t : T ⟶ Z) (qY : pullback w t ⟶ C.S)
+instance isIso_mixedCommuteHomGen {T : Scheme.{u}} (t : T ⟶ Z) (qY : Limits.pullback w t ⟶ C.S)
     (hqY : pullback.fst w t ≫ (w ≫ sZ) = qY) (qT : T ⟶ C.S) (hqT : t ≫ sZ = qT)
-    (t' : pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
+    (t' : Limits.pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
     IsIso (mixedCommuteHomGen sX sZ w t qY hqY qT hqT t' ht') := by
   subst hqY
   rw [mixedCommuteHomGen_eq]
@@ -90,9 +90,9 @@ omit [LocallyOfFiniteType sX] [LocallyOfFiniteType sZ] [LocallyOfFiniteType w] i
 /-- The composite of `mixedCommuteHomGen` with the projection to `Y` is the projection
 `X ×_S (Y ×_Z T) ⟶ Y ×_Z T ⟶ Y`. -/
 @[reassoc (attr := simp)]
-theorem mixedCommuteHomGen_fst {T : Scheme.{u}} (t : T ⟶ Z) (qY : pullback w t ⟶ C.S)
+theorem mixedCommuteHomGen_fst {T : Scheme.{u}} (t : T ⟶ Z) (qY : Limits.pullback w t ⟶ C.S)
     (hqY : pullback.fst w t ≫ (w ≫ sZ) = qY) (qT : T ⟶ C.S) (hqT : t ≫ sZ = qT)
-    (t' : pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
+    (t' : Limits.pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
     mixedCommuteHomGen sX sZ w t qY hqY qT hqT t' ht' ≫ pullback.fst w t' =
       pullback.snd sX qY ≫ pullback.fst w t :=
   pullback.lift_fst _ _ _
@@ -101,9 +101,9 @@ omit [LocallyOfFiniteType sX] [LocallyOfFiniteType sZ] [LocallyOfFiniteType w] i
 /-- The composite of `mixedCommuteHomGen` with the projection to `X` is the first projection of
 `X ×_S (Y ×_Z T)`. -/
 @[reassoc (attr := simp)]
-theorem mixedCommuteHomGen_snd_fst {T : Scheme.{u}} (t : T ⟶ Z) (qY : pullback w t ⟶ C.S)
+theorem mixedCommuteHomGen_snd_fst {T : Scheme.{u}} (t : T ⟶ Z) (qY : Limits.pullback w t ⟶ C.S)
     (hqY : pullback.fst w t ≫ (w ≫ sZ) = qY) (qT : T ⟶ C.S) (hqT : t ≫ sZ = qT)
-    (t' : pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
+    (t' : Limits.pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
     mixedCommuteHomGen sX sZ w t qY hqY qT hqT t' ht' ≫ pullback.snd w t' ≫ pullback.fst sX qT =
       pullback.fst sX qY := by
   rw [mixedCommuteHomGen, pullback.lift_snd_assoc, pullback.lift_fst]
@@ -112,9 +112,9 @@ omit [LocallyOfFiniteType sX] [LocallyOfFiniteType sZ] [LocallyOfFiniteType w] i
 /-- The composite of `mixedCommuteHomGen` with the projection to `T` is the projection
 `X ×_S (Y ×_Z T) ⟶ Y ×_Z T ⟶ T`. -/
 @[reassoc (attr := simp)]
-theorem mixedCommuteHomGen_snd_snd {T : Scheme.{u}} (t : T ⟶ Z) (qY : pullback w t ⟶ C.S)
+theorem mixedCommuteHomGen_snd_snd {T : Scheme.{u}} (t : T ⟶ Z) (qY : Limits.pullback w t ⟶ C.S)
     (hqY : pullback.fst w t ≫ (w ≫ sZ) = qY) (qT : T ⟶ C.S) (hqT : t ≫ sZ = qT)
-    (t' : pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
+    (t' : Limits.pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
     mixedCommuteHomGen sX sZ w t qY hqY qT hqT t' ht' ≫ pullback.snd w t' ≫ pullback.snd sX qT =
       pullback.snd sX qY ≫ pullback.snd w t := by
   rw [mixedCommuteHomGen, pullback.lift_snd_assoc, pullback.lift_snd]
@@ -122,8 +122,8 @@ theorem mixedCommuteHomGen_snd_snd {T : Scheme.{u}} (t : T ⟶ Z) (qY : pullback
 omit [LocallyOfFiniteType sX] [LocallyOfFiniteType sZ] [LocallyOfFiniteType w] in
 /-- `mixedCommuteHomGen` commutes with the structure morphisms to `S`. -/
 theorem mixedCommuteHomGen_comp_structureMorphism {T : Scheme.{u}} (t : T ⟶ Z)
-    (qY : pullback w t ⟶ C.S) (hqY : pullback.fst w t ≫ (w ≫ sZ) = qY) (qT : T ⟶ C.S)
-    (hqT : t ≫ sZ = qT) (t' : pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
+    (qY : Limits.pullback w t ⟶ C.S) (hqY : pullback.fst w t ≫ (w ≫ sZ) = qY) (qT : T ⟶ C.S)
+    (hqT : t ≫ sZ = qT) (t' : Limits.pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
     mixedCommuteHomGen sX sZ w t qY hqY qT hqT t' ht' ≫ (pullback.fst w t' ≫ (w ≫ sZ)) =
       pullback.fst sX qY ≫ sX := by
   rw [mixedCommuteHomGen_fst_assoc, hqY]
@@ -138,9 +138,9 @@ The identity `α × (c' ∩ β) = c' ∩ (α × β)` of
 `Y ×_Z T`, the structure morphism `qT` of the test scheme and the test morphism `t'` of `X ×_S T`
 given as morphisms equal to the canonical ones. -/
 theorem exteriorProductDedekindChowTensor_cap_comm_gen {T : Scheme.{u}} (t : T ⟶ Z)
-    [LocallyOfFiniteType t] (qY : pullback w t ⟶ C.S) [LocallyOfFiniteType qY]
+    [LocallyOfFiniteType t] (qY : Limits.pullback w t ⟶ C.S) [LocallyOfFiniteType qY]
     (hqY : pullback.fst w t ≫ (w ≫ sZ) = qY) (qT : T ⟶ C.S) [LocallyOfFiniteType qT]
-    (hqT : t ≫ sZ = qT) (t' : pullback sX qT ⟶ Z) [LocallyOfFiniteType t']
+    (hqT : t ≫ sZ = qT) (t' : Limits.pullback sX qT ⟶ Z) [LocallyOfFiniteType t']
     (ht' : pullback.snd sX qT ≫ t = t') (α : chowGroup C sX n) (β : chowGroup C (t ≫ sZ) m) :
     chowPushforwardOfIso C (pullback.fst sX qY ≫ sX) (pullback.fst w t' ≫ (w ≫ sZ))
         (mixedCommuteHomGen sX sZ w t qY hqY qT hqT t' ht')

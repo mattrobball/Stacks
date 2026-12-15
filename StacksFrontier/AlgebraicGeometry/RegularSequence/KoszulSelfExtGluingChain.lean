@@ -136,7 +136,7 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   {O R₁ R₂ : Sheaf J RingCat.{u}}
   (α₁ : O ⟶ R₁) [hα₁ : Presheaf.IsLocallySurjective J α₁.hom]
   (α₂ : O ⟶ R₂) [hα₂ : Presheaf.IsLocallySurjective J α₂.hom]
-  (θ : R₁ ⟶ R₂) (hθ : α₁ ≫ θ = α₂) (B : GradedAlgebra.{u, u} O)
+  (θ : R₁ ⟶ R₂) (hθ : α₁ ≫ θ = α₂) (B : Stacks.SheafOfModules.GradedAlgebra.{u, u} O)
   (hB₁ : ∀ (n : ℤ) (V : Cᵒᵖ) (b : O.obj.obj V), b ∈ RingHom.ker (α₁.hom.app V).hom →
     ∀ m : (B.piece n).val.obj V, b • m = 0)
   (hB₂ : ∀ (n : ℤ) (V : Cᵒᵖ) (b : O.obj.obj V), b ∈ RingHom.ker (α₂.hom.app V).hom →
@@ -155,18 +155,18 @@ the transport; both are invertible
 (`SheafOfModules.GradedAlgebra.isIso_genScalarRestrict` and
 `SheafOfModules.GradedAlgebra.isIso_descendRingIsoHom_app`), so
 `SheafOfModules.GradedAlgebra.IsExteriorAlgebra.of_id_of_isIso` supplies it. -/
-theorem isExteriorAlgebra_id_descend_of_ringIso [hθ' : Presheaf.IsLocallySurjective J θ.hom]
-    (h : IsExteriorAlgebra (descend α₁ B hB₁) (𝟙 ((descend α₁ B hB₁).piece 1))) :
-    IsExteriorAlgebra (descend α₂ B hB₂) (𝟙 ((descend α₂ B hB₂).piece 1)) := by
-  refine isExteriorAlgebra_descend_of_ringIso α₁ α₂ θ hθ B hB₁ hB₂ ?_
-  exact IsExteriorAlgebra.of_id_of_isIso _ h
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.isExteriorAlgebra_id_descend_of_ringIso [hθ' : Presheaf.IsLocallySurjective J θ.hom]
+    (h : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (Stacks.SheafOfModules.GradedAlgebra.descend α₁ B hB₁) (𝟙 ((Stacks.SheafOfModules.GradedAlgebra.descend α₁ B hB₁).piece 1))) :
+    Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (Stacks.SheafOfModules.GradedAlgebra.descend α₂ B hB₂) (𝟙 ((Stacks.SheafOfModules.GradedAlgebra.descend α₂ B hB₂).piece 1)) := by
+  refine Stacks.SheafOfModules.GradedAlgebra.isExteriorAlgebra_descend_of_ringIso α₁ α₂ θ hθ B hB₁ hB₂ ?_
+  exact Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.of_id_of_isIso _ h
 
 end RingIsoIdentity
 
 section SliceGenerator
 
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
-  {B : GradedAlgebra.{u, u} R}
+  {B : Stacks.SheafOfModules.GradedAlgebra.{u, u} R}
 
 /-- **The restricted identity generator, from the identity generator of the restriction.** The
 gluing primitive
@@ -175,13 +175,13 @@ universal property of the restriction of the target at the *restricted* generato
 of presentations delivers it at the identity generator of the restriction. The two differ by the
 restriction of an identity, which is invertible, so
 `SheafOfModules.GradedAlgebra.IsExteriorAlgebra.of_id_of_isIso` converts. -/
-theorem IsExteriorAlgebra.genOver_id (V : C)
-    (h : IsExteriorAlgebra (B.over V) (𝟙 ((B.over V).piece 1))) :
-    IsExteriorAlgebra (B.over V) (genOver (𝟙 (B.piece 1)) V) :=
-  have : IsIso (genOver (𝟙 (B.piece 1)) V) :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.genOver_id (V : C)
+    (h : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (B.over V) (𝟙 ((B.over V).piece 1))) :
+    Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (B.over V) (Stacks.SheafOfModules.GradedAlgebra.genOver (𝟙 (B.piece 1)) V) :=
+  have : IsIso (Stacks.SheafOfModules.GradedAlgebra.genOver (𝟙 (B.piece 1)) V) :=
     inferInstanceAs (IsIso ((_root_.SheafOfModules.overFunctor.{u} R V).map
       (𝟙 (B.piece 1))))
-  IsExteriorAlgebra.of_id_of_isIso _ h
+  Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.of_id_of_isIso _ h
 
 end SliceGenerator
 
@@ -207,7 +207,7 @@ variable {X : RingedSpace.{u, u}} (U : Opens X.carrier)
   [HasWeakSheafify (Opens.grothendieckTopology ↥U) CommRingCat.{u}]
   [HasWeakSheafify ((Opens.grothendieckTopology X.carrier).over U) CommRingCat.{u}]
   {r : ℕ} (f : Fin r → X.presheaf.obj (op U))
-  {A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  {A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥(openSubspace U).carrier)
     (koszulFreeSheaf (openSubspace U).sheaf r)}
   (K : KoszulChainData.{u, u, u} A
@@ -233,9 +233,9 @@ rings `Stacks.SheafOfModules.openSubspaceGradedAlgebra` produces its algebra ove
 crosses the two and instance search does not, so the scalar action on a homogeneous piece is
 found only at one of them. -/
 abbrev openSubspaceSliceAlgebra
-    (B : _root_.SheafOfModules.GradedAlgebra.{u, u}
+    (B : SheafOfModules.GradedAlgebra.{u, u}
       ((structureSheafRing X).over U)) :
-    _root_.SheafOfModules.GradedAlgebra.{u, u} (openSubspaceRing U) :=
+    SheafOfModules.GradedAlgebra.{u, u} (openSubspaceRing U) :=
   openSubspaceGradedAlgebra U B
 
 section Links
@@ -277,7 +277,7 @@ theorem smul_openSubspaceRestrictComplex_piece_eq_zero (n : ℤ) (V : (Opens ↥
     (show (structureSheaf (openSubspace U).sheaf).obj.obj V from b) • m = 0 :=
   have : IsIso ((restrictedModelComparisonUnitalOfGenerated U f K Φ hgen I hI e).app n) :=
     isIso_restrictedModelComparisonUnitalOfGenerated_app U f K Φ hgen I hI e n
-  UnitalHom.smul_piece_eq_zero
+  GradedAlgebra.UnitalHom.smul_piece_eq_zero
     (restrictedModelComparisonUnitalOfGenerated U f K Φ hgen I hI e) n
     (smul_homologyPiece_eq_zero (openSubspace U).sheaf K n V b hb) m
 
@@ -293,21 +293,21 @@ comparison, an isomorphism in every degree, and
 `SheafOfModules.GradedAlgebra.isExteriorAlgebra_id_descend_of_degreewiseIso` descends the
 transport of the universal property along it. -/
 theorem isExteriorAlgebra_id_descend_openSubspaceRestrictComplex
-    (h : IsExteriorAlgebra
-      (descend (koszulOpenSubspaceQuotient U f)
+    (h : GradedAlgebra.IsExteriorAlgebra
+      (GradedAlgebra.descend (koszulOpenSubspaceQuotient U f)
         (homologyGradedAlgebra (openSubspace U).sheaf (cochain (openSubspace U).sheaf K))
         (smul_homologyPiece_eq_zero (openSubspace U).sheaf K))
-      (𝟙 ((descend (koszulOpenSubspaceQuotient U f)
+      (𝟙 ((GradedAlgebra.descend (koszulOpenSubspaceQuotient U f)
         (homologyGradedAlgebra (openSubspace U).sheaf (cochain (openSubspace U).sheaf K))
         (smul_homologyPiece_eq_zero (openSubspace U).sheaf K)).piece 1))) :
-    IsExteriorAlgebra
-      (descend (koszulOpenSubspaceQuotient U f)
+    GradedAlgebra.IsExteriorAlgebra
+      (GradedAlgebra.descend (koszulOpenSubspaceQuotient U f)
         (homologyGradedAlgebra (openSubspace U).sheaf (openSubspaceRestrictComplex U I))
         (smul_openSubspaceRestrictComplex_piece_eq_zero U f K Φ hgen I hI e))
-      (𝟙 ((descend (koszulOpenSubspaceQuotient U f)
+      (𝟙 ((GradedAlgebra.descend (koszulOpenSubspaceQuotient U f)
         (homologyGradedAlgebra (openSubspace U).sheaf (openSubspaceRestrictComplex U I))
         (smul_openSubspaceRestrictComplex_piece_eq_zero U f K Φ hgen I hI e)).piece 1)) :=
-  isExteriorAlgebra_id_descend_of_degreewiseIso (koszulOpenSubspaceQuotient U f) _ _
+  GradedAlgebra.isExteriorAlgebra_id_descend_of_degreewiseIso (koszulOpenSubspaceQuotient U f) _ _
     (restrictedModelComparisonUnitalOfGenerated U f K Φ hgen I hI e)
     (fun n => isIso_restrictedModelComparisonUnitalOfGenerated_app U f K Φ hgen I hI e n) h
 
@@ -323,7 +323,7 @@ theorem smul_openSubspaceGradedAlgebra_piece_eq_zero (n : ℤ) (V : (Opens ↥U)
     (m : ((openSubspaceSliceAlgebra U
       ((RingedSite.homologyGradedAlgebra (ringedSite X.sheaf) I).over U)).piece n).val.obj V) :
     b • m = 0 :=
-  UnitalHom.smul_piece_eq_zero (openSubspaceHomologyGradedAlgebraOfSpaceHom U I) n
+  GradedAlgebra.UnitalHom.smul_piece_eq_zero (openSubspaceHomologyGradedAlgebraOfSpaceHom U I) n
     (smul_openSubspaceRestrictComplex_piece_eq_zero U f K Φ hgen I hI e n V b hb) m
 
 omit [HasWeakSheafify ((Opens.grothendieckTopology X.carrier).over U) CommRingCat.{u}] in
@@ -339,23 +339,23 @@ isomorphism in every degree, and
 `SheafOfModules.GradedAlgebra.isExteriorAlgebra_id_descend_of_degreewiseIso` descends the
 transport of the universal property along it. -/
 theorem isExteriorAlgebra_id_descend_openSubspaceGradedAlgebra
-    (h : IsExteriorAlgebra
-      (descend (koszulOpenSubspaceQuotient U f)
+    (h : GradedAlgebra.IsExteriorAlgebra
+      (GradedAlgebra.descend (koszulOpenSubspaceQuotient U f)
         (homologyGradedAlgebra (openSubspace U).sheaf (openSubspaceRestrictComplex U I))
         (smul_openSubspaceRestrictComplex_piece_eq_zero U f K Φ hgen I hI e))
-      (𝟙 ((descend (koszulOpenSubspaceQuotient U f)
+      (𝟙 ((GradedAlgebra.descend (koszulOpenSubspaceQuotient U f)
         (homologyGradedAlgebra (openSubspace U).sheaf (openSubspaceRestrictComplex U I))
         (smul_openSubspaceRestrictComplex_piece_eq_zero U f K Φ hgen I hI e)).piece 1))) :
-    IsExteriorAlgebra
-      (descend (koszulOpenSubspaceQuotient U f)
+    GradedAlgebra.IsExteriorAlgebra
+      (GradedAlgebra.descend (koszulOpenSubspaceQuotient U f)
         (openSubspaceSliceAlgebra U
           ((RingedSite.homologyGradedAlgebra (ringedSite X.sheaf) I).over U))
         (smul_openSubspaceGradedAlgebra_piece_eq_zero U f K Φ hgen I hI e))
-      (𝟙 ((descend (koszulOpenSubspaceQuotient U f)
+      (𝟙 ((GradedAlgebra.descend (koszulOpenSubspaceQuotient U f)
         (openSubspaceSliceAlgebra U
           ((RingedSite.homologyGradedAlgebra (ringedSite X.sheaf) I).over U))
         (smul_openSubspaceGradedAlgebra_piece_eq_zero U f K Φ hgen I hI e)).piece 1)) :=
-  isExteriorAlgebra_id_descend_of_degreewiseIso (koszulOpenSubspaceQuotient U f) _ _
+  GradedAlgebra.isExteriorAlgebra_id_descend_of_degreewiseIso (koszulOpenSubspaceQuotient U f) _ _
     (openSubspaceHomologyGradedAlgebraOfSpaceHom U I)
     (fun n => isIso_openSubspaceHomologyGradedAlgebraOfSpaceHom_app U I n) h
 
@@ -369,7 +369,7 @@ instance search; the sheaf of rings is the same one
 abbrev globalHomologyGradedAlgebra
     (Q : CochainComplex (_root_.SheafOfModules.{u}
       (structureSheafRing X)) ℤ) :
-    _root_.SheafOfModules.GradedAlgebra.{u, u} (structureSheafRing X) :=
+    SheafOfModules.GradedAlgebra.{u, u} (structureSheafRing X) :=
   RingedSite.homologyGradedAlgebra (ringedSite X.sheaf) Q
 
 variable {R' : Sheaf (Opens.grothendieckTopology X.carrier) RingCat.{u}}
@@ -382,7 +382,7 @@ variable {R' : Sheaf (Opens.grothendieckTopology X.carrier) RingCat.{u}}
   (θ : Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u}
       (quotientRingSheaf.{u, u, u} (sliceIdealOfSections U f)) ⟶ R'.over U)
   [Presheaf.IsLocallySurjective ((Opens.grothendieckTopology X.carrier).over U) θ.hom]
-  (hθ : quotientRingHom (sliceIdealOfSections U f) ≫ θ = overRingHom α U)
+  (hθ : quotientRingHom (sliceIdealOfSections U f) ≫ θ = GradedAlgebra.overRingHom α U)
 
 include K hgen hI e hθ in
 /-- **The hypothesis `hBV` of the gluing, at one member of the cover.** Let `α : O_X ↠ O_X/𝓘` be
@@ -407,16 +407,16 @@ the descent presentation that separate the open subspace from the slice site
 The conclusion is exactly the hypothesis `hBV` of
 `SheafOfModules.GradedAlgebra.IsExteriorAlgebra.isIso_desc_app_of_coversTop`, read at `V = U`. -/
 theorem isExteriorAlgebra_id_over_descend_koszulChain
-    (h : IsExteriorAlgebra
-      (descend (koszulOpenSubspaceQuotient U f)
+    (h : GradedAlgebra.IsExteriorAlgebra
+      (GradedAlgebra.descend (koszulOpenSubspaceQuotient U f)
         (homologyGradedAlgebra (openSubspace U).sheaf (cochain (openSubspace U).sheaf K))
         (smul_homologyPiece_eq_zero (openSubspace U).sheaf K))
-      (𝟙 ((descend (koszulOpenSubspaceQuotient U f)
+      (𝟙 ((GradedAlgebra.descend (koszulOpenSubspaceQuotient U f)
         (homologyGradedAlgebra (openSubspace U).sheaf (cochain (openSubspace U).sheaf K))
         (smul_homologyPiece_eq_zero (openSubspace U).sheaf K)).piece 1))) :
-    IsExteriorAlgebra
-      ((descend α (globalHomologyGradedAlgebra I) hAglob).over U)
-      (𝟙 (((descend α (globalHomologyGradedAlgebra I) hAglob).over U).piece 1)) := by
+    GradedAlgebra.IsExteriorAlgebra
+      ((GradedAlgebra.descend α (globalHomologyGradedAlgebra I) hAglob).over U)
+      (𝟙 (((GradedAlgebra.descend α (globalHomologyGradedAlgebra I) hAglob).over U).piece 1)) := by
   have hs : ∀ {R₁ R₂ : Sheaf ((Opens.grothendieckTopology X.carrier).over U) RingCat.{u}}
       (g : R₁ ⟶ R₂), Presheaf.IsLocallySurjective
         ((Opens.grothendieckTopology X.carrier).over U) g.hom →
@@ -431,18 +431,18 @@ theorem isExteriorAlgebra_id_over_descend_koszulChain
       (isExteriorAlgebra_id_descend_openSubspaceRestrictComplex U f K Φ hgen I hI e h))
   refine isExteriorAlgebra_id_over_descend_of_openSubspace α U
     (globalHomologyGradedAlgebra I) hAglob ?_
-  exact isExteriorAlgebra_id_descend_of_ringIso
+  exact GradedAlgebra.isExteriorAlgebra_id_descend_of_ringIso
     (α₁ := openSubspaceQuotientHom U (quotientRingHom (sliceIdealOfSections U f)))
-    (α₂ := openSubspaceRingHom U (overRingHom α U))
+    (α₂ := openSubspaceRingHom U (GradedAlgebra.overRingHom α U))
     (θ := (openSubspaceRingPushforward U).map θ) (hα₂ := hs _ (Presheaf.isLocallySurjective_whisker
       ((Opens.grothendieckTopology X.carrier).over U)
       (Opens.grothendieckTopology X.carrier) (Over.forget U) α.hom)) (hθ' := hs _ inferInstance)
     (hθ := ((openSubspaceRingPushforward U).map_comp _ _).symm.trans
       (congrArg (openSubspaceRingPushforward U).map hθ))
     (B := openSubspaceSliceAlgebra U ((globalHomologyGradedAlgebra I).over U))
-    (hB₂ := smul_openSubspaceGradedAlgebra_eq_zero U (overRingHom α U)
+    (hB₂ := smul_openSubspaceGradedAlgebra_eq_zero U (GradedAlgebra.overRingHom α U)
       ((globalHomologyGradedAlgebra I).over U)
-      (smul_over_eq_zero α U (globalHomologyGradedAlgebra I) hAglob))
+      (GradedAlgebra.smul_over_eq_zero α U (globalHomologyGradedAlgebra I) hAglob))
     (h := hlink2)
 
 include K hgen hI e hθ in
@@ -457,9 +457,9 @@ sections `f₁, …, f_r` whose Koszul complex is acyclic in positive degrees �
 what the quasi-isomorphism instance on `K.augmentation` records — together with the two
 identifications of the slice quotient that generation supplies. -/
 theorem isExteriorAlgebra_id_over_descend_koszul :
-    IsExteriorAlgebra
-      ((descend α (globalHomologyGradedAlgebra I) hAglob).over U)
-      (𝟙 (((descend α (globalHomologyGradedAlgebra I) hAglob).over U).piece 1)) :=
+    GradedAlgebra.IsExteriorAlgebra
+      ((GradedAlgebra.descend α (globalHomologyGradedAlgebra I) hAglob).over U)
+      (𝟙 (((GradedAlgebra.descend α (globalHomologyGradedAlgebra I) hAglob).over U).piece 1)) :=
   isExteriorAlgebra_id_over_descend_koszulChain U f K Φ hgen I hI e α hAglob θ hθ
     (KoszulChainData.isExteriorAlgebra_extSelfAlgebra (openSubspace U).sheaf K)
 
@@ -471,10 +471,10 @@ universal property of the restriction of the target algebra at the restriction o
 generator; the chain delivers it at the identity generator of the restriction, and the two differ
 by an invertible morphism. -/
 theorem isExteriorAlgebra_genOver_descend_koszul :
-    IsExteriorAlgebra
-      ((descend α (globalHomologyGradedAlgebra I) hAglob).over U)
-      (genOver (𝟙 ((descend α (globalHomologyGradedAlgebra I) hAglob).piece 1)) U) :=
-  IsExteriorAlgebra.genOver_id U
+    GradedAlgebra.IsExteriorAlgebra
+      ((GradedAlgebra.descend α (globalHomologyGradedAlgebra I) hAglob).over U)
+      (GradedAlgebra.genOver (𝟙 ((GradedAlgebra.descend α (globalHomologyGradedAlgebra I) hAglob).piece 1)) U) :=
+  GradedAlgebra.IsExteriorAlgebra.genOver_id U
     (isExteriorAlgebra_id_over_descend_koszul U f K Φ hgen I hI e α hAglob θ hθ)
 
 end Chain

@@ -23,17 +23,19 @@ Stacks 0CJU uniformly, by the size of a chart of the target stack.
 
 @[expose] public section
 
-open CategoryTheory Cardinal
+namespace Stacks
+open CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A quasi-compact scheme with a smooth surjective cover locally of finite type over `Y` is
 bounded by `Y`.** -/
-theorem Scheme.size_le_of_smooth_surjective_of_locallyOfFiniteType {Z A Y : Scheme.{u}}
-    (g : Z ⟶ A) (h : Z ⟶ Y) [Smooth g] [Surjective g] [LocallyOfFiniteType h]
-    [CompactSpace A] : A.size ≤ (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ Y.size := by
+theorem Scheme.size_le_of_smooth_surjective_of_locallyOfFiniteType {Z A Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Z ⟶ A) (h : Z ⟶ Y) [AlgebraicGeometry.Smooth g] [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.LocallyOfFiniteType h]
+    [CompactSpace A] : (size A) ≤ (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (size Y) := by
   classical
   have hcover : ∀ a : A, ∃ U : Z.affineOpens, a ∈ g.base '' (U : Set Z) := by
     intro a
@@ -49,7 +51,7 @@ theorem Scheme.size_le_of_smooth_surjective_of_locallyOfFiniteType {Z A Y : Sche
     rw [show (V : Set Z) = ⋃ U ∈ t, (U : Set Z) by simp [V]]
     exact t.isCompact_biUnion fun U _ => U.property.isCompact
   have : CompactSpace V := isCompact_iff_compactSpace.1 hVc
-  have : Surjective (V.ι ≫ g) := by
+  have : AlgebraicGeometry.Surjective (V.ι ≫ g) := by
     refine ⟨fun a => ?_⟩
     obtain ⟨U, hUt, z, hz, rfl⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_univ a))
     have hzV : z ∈ V := by
@@ -61,3 +63,4 @@ theorem Scheme.size_le_of_smooth_surjective_of_locallyOfFiniteType {Z A Y : Sche
       (power_le_power_left two_ne_zero (Scheme.size_le_of_locallyOfFiniteType (V.ι ≫ h))))
 
 end AlgebraicGeometry
+end Stacks

@@ -31,21 +31,24 @@ themselves, and henselianity is a consequence of the property.
 * [Stacks Project, Tag 07BX](https://stacks.math.columbia.edu/tag/07BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- A local ring `A` has the *approximation property* if every finite system of polynomial
 equations over `A` which has a solution in the `𝔪`-adic completion of `A` has a solution in `A`
 (Stacks, Section 16.1). -/
 def HasApproximationProperty (A : Type u) [CommRing A] [IsLocalRing A] : Prop :=
   ∀ (n m : ℕ) (f : Fin m → MvPolynomial (Fin n) A)
-    (x : Fin n → AdicCompletion (maximalIdeal A) A),
+    (x : Fin n → AdicCompletion (_root_.IsLocalRing.maximalIdeal A) A),
     (∀ j, MvPolynomial.aeval x (f j) = 0) →
       ∃ y : Fin n → A, ∀ j, MvPolynomial.aeval y (f j) = 0
 
 end IsLocalRing
 
 end
+end Stacks

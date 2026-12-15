@@ -44,9 +44,11 @@ is obtained by asking for variables indexed by `ULift.{v, w} (hpoly.indices n)` 
 * [Stacks Project, Tag 09PS](https://stacks.math.columbia.edu/tag/09PS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w z
 
@@ -139,3 +141,4 @@ public theorem nonempty_squareZeroExtensionDerivation
 end DividedPowers.TateResolution
 
 end
+end Stacks

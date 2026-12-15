@@ -20,9 +20,11 @@ in the sense of `Module.PureProjectiveResolution.IsPureProjectiveResolution`.
 * [Stacks Project, Tag 0703](https://stacks.math.columbia.edu/tag/0703)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module.PureProjectiveResolution
+open scoped _root_.Module
 
 open CategoryTheory
 
@@ -197,3 +199,4 @@ end Resolution
 end Module.PureProjectiveResolution
 
 end
+end Stacks

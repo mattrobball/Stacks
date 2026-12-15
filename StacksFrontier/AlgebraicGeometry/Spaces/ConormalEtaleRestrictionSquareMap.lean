@@ -72,8 +72,8 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {U X Z ZU : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {U X Z ZU : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The square comparison of [Stacks Project, Tag 09RR] is
 `AlgebraicGeometry.Space.squarePullbackCompIso` of the same square.**  The two definitions have
@@ -81,10 +81,10 @@ the same body: `AlgebraicGeometry.Space.modulePullbackSquareCompIso` was written
 square with an étale transverse edge and `AlgebraicGeometry.Space.squarePullbackCompIso` for an
 arbitrary commutative square, and neither uses anything but the composition comparison of
 [Stacks Project, Tag 03LU] and the commutativity. -/
-theorem modulePullbackSquareCompIso_eq (p : ZU ⟶ Z) (iU : ZU ⟶ U) (i : Z ⟶ X) (φ : U ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackSquareCompIso_eq (p : ZU ⟶ Z) (iU : ZU ⟶ U) (i : Z ⟶ X) (φ : U ⟶ X)
     (hsq : iU ≫ φ = p ≫ i) :
-    modulePullbackSquareCompIso B S hS p iU i φ hsq =
-      squarePullbackCompIso B S hS iU i p φ hsq :=
+    Stacks.AlgebraicGeometry.Space.modulePullbackSquareCompIso B S hS p iU i φ hsq =
+      Stacks.AlgebraicGeometry.Space.squarePullbackCompIso B S hS iU i p φ hsq :=
   rfl
 
 end AlgebraicGeometry.Space
@@ -136,23 +136,23 @@ end Stacks.SheafOfModules.Submodule
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {U X Z ZU : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {U X Z ZU : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- The inclusion of the étale restriction of the `n`-th power of a sheaf of ideals into `𝒪_U` is
 the étale restriction of the inclusion into `𝒪_X`: étale restriction is restriction of sections
 along `AlgebraicGeometry.Space.smallEtalePostcomp`, and it leaves an inclusion of submodules an
 inclusion of submodules. -/
-theorem etaleRestrictionIdealSheafZPowSheaf_ι (φ : U ⟶ X) (hφ : IsEtale B S hS φ.hom)
-    (𝓘 : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-    (𝓙 : (SheafOfModules.unit (structureRingSheaf B S hS U)).Submodule)
-    (h : ∀ W : SmallEtale B S hS U.obj,
-      SheafOfModules.idealAt 𝓙 (Opposite.op W) =
-        SheafOfModules.idealAt 𝓘 (Opposite.op ((smallEtalePostcomp B S hS φ hφ).obj W)))
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleRestrictionIdealSheafZPowSheaf_ι (φ : U ⟶ X) (hφ : Stacks.AlgebraicGeometry.Space.IsEtale B S hS φ.hom)
+    (𝓘 : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).Submodule)
+    (𝓙 : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U)).Submodule)
+    (h : ∀ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS U.obj,
+      Stacks.SheafOfModules.idealAt 𝓙 (Opposite.op W) =
+        Stacks.SheafOfModules.idealAt 𝓘 (Opposite.op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS φ hφ).obj W)))
     (n : ℤ) :
-    (etaleRestrictionIdealSheafZPowSheaf B S hS φ hφ 𝓘 𝓙 h n).ι =
-      (etaleModulePullback.{u, u} B S hS φ hφ).map
-        (SheafOfModules.idealSheafZPow 𝓘 n).ι :=
+    (Stacks.AlgebraicGeometry.Space.etaleRestrictionIdealSheafZPowSheaf B S hS φ hφ 𝓘 𝓙 h n).ι =
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS φ hφ).map
+        (Stacks.SheafOfModules.idealSheafZPow 𝓘 n).ι :=
   rfl
 
 /-- **The equality of the two powers of the sheaves of ideals is compatible with the inclusions
@@ -164,22 +164,22 @@ The equality of modules comes from the equality of *submodules*
 `AlgebraicGeometry.Space.etaleRestrictionIdealSheafZPowSheaf_eq`, and the transport along an
 equality of submodules carries the inclusion of the larger onto the inclusion of the smaller by
 `Stacks.SheafOfModules.Submodule.eqToHom_comp_ι`. -/
-theorem etaleModulePullback_idealSheafZPow_eqToHom_comp_ι (φ : U ⟶ X)
-    (hφ : IsEtale B S hS φ.hom)
-    (𝓘 : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-    (𝓙 : (SheafOfModules.unit (structureRingSheaf B S hS U)).Submodule)
-    (h : ∀ W : SmallEtale B S hS U.obj,
-      SheafOfModules.idealAt 𝓙 (Opposite.op W) =
-        SheafOfModules.idealAt 𝓘 (Opposite.op ((smallEtalePostcomp B S hS φ hφ).obj W)))
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleModulePullback_idealSheafZPow_eqToHom_comp_ι (φ : U ⟶ X)
+    (hφ : Stacks.AlgebraicGeometry.Space.IsEtale B S hS φ.hom)
+    (𝓘 : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).Submodule)
+    (𝓙 : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U)).Submodule)
+    (h : ∀ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS U.obj,
+      Stacks.SheafOfModules.idealAt 𝓙 (Opposite.op W) =
+        Stacks.SheafOfModules.idealAt 𝓘 (Opposite.op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS φ hφ).obj W)))
     (n : ℤ) :
-    eqToHom (etaleModulePullback_idealSheafZPow_eq B S hS φ hφ 𝓘 𝓙 h n) ≫
-        (SheafOfModules.idealSheafZPow 𝓙 n).ι =
-      (etaleModulePullback.{u, u} B S hS φ hφ).map
-        (SheafOfModules.idealSheafZPow 𝓘 n).ι :=
+    eqToHom (Stacks.AlgebraicGeometry.Space.etaleModulePullback_idealSheafZPow_eq B S hS φ hφ 𝓘 𝓙 h n) ≫
+        (Stacks.SheafOfModules.idealSheafZPow 𝓙 n).ι =
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS φ hφ).map
+        (Stacks.SheafOfModules.idealSheafZPow 𝓘 n).ι :=
   (Stacks.SheafOfModules.Submodule.eqToHom_comp_ι
-      (etaleRestrictionIdealSheafZPowSheaf_eq B S hS φ hφ 𝓘 𝓙 h n)
-      (etaleModulePullback_idealSheafZPow_eq B S hS φ hφ 𝓘 𝓙 h n)).trans
-    (etaleRestrictionIdealSheafZPowSheaf_ι B S hS φ hφ 𝓘 𝓙 h n)
+      (Stacks.AlgebraicGeometry.Space.etaleRestrictionIdealSheafZPowSheaf_eq B S hS φ hφ 𝓘 𝓙 h n)
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullback_idealSheafZPow_eq B S hS φ hφ 𝓘 𝓙 h n)).trans
+    (Stacks.AlgebraicGeometry.Space.etaleRestrictionIdealSheafZPowSheaf_ι B S hS φ hφ 𝓘 𝓙 h n)
 
 /-- **Equation 03LW at a power of the kernel ideal sheaf, transported onto the power of the
 kernel ideal sheaf of the base change, is the canonical map of the square.**
@@ -192,27 +192,27 @@ Equation 03LW, the inverse image along `φ` of the inclusion followed by Equatio
 structure sheaf, which is `AlgebraicGeometry.Space.structureModulePullbackMap` by
 `AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback_hom_app_unit_eq`; and that is what
 `AlgebraicGeometry.Space.kernelIdealSquareMap_comp_ι` says the right-hand side becomes. -/
-theorem modulePullbackIsoEtaleModulePullback_hom_app_kernelIdealSheafZPow (p : ZU ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback_hom_app_kernelIdealSheafZPow (p : ZU ⟶ Z)
     (iU : ZU ⟶ U) (i : Z ⟶ X) (φ : U ⟶ X) (sq : IsPullback p iU i φ)
-    (hφ : IsEtale B S hS φ.hom) (n : ℤ) :
-    (modulePullbackIsoEtaleModulePullback B S hS φ hφ).hom.app
-          (kernelIdealSheafZPow B S hS i n).toSheafOfModules ≫
-        eqToHom (etaleModulePullback_kernelIdealSheafZPow_eq B S hS p iU i φ sq hφ n) =
-      kernelIdealSquareMap B S hS iU i p φ sq.w.symm n := by
-  refine (cancel_mono (kernelIdealSheafZPow B S hS iU n).ι).1 ?_
+    (hφ : Stacks.AlgebraicGeometry.Space.IsEtale B S hS φ.hom) (n : ℤ) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS φ hφ).hom.app
+          (Stacks.AlgebraicGeometry.Space.kernelIdealSheafZPow B S hS i n).toSheafOfModules ≫
+        eqToHom (Stacks.AlgebraicGeometry.Space.etaleModulePullback_kernelIdealSheafZPow_eq B S hS p iU i φ sq hφ n) =
+      Stacks.AlgebraicGeometry.Space.kernelIdealSquareMap B S hS iU i p φ sq.w.symm n := by
+  refine (cancel_mono (Stacks.AlgebraicGeometry.Space.kernelIdealSheafZPow B S hS iU n).ι).1 ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (congrArg (fun m ↦
-      (modulePullbackIsoEtaleModulePullback B S hS φ hφ).hom.app
-        (kernelIdealSheafZPow B S hS i n).toSheafOfModules ≫ m)
-    (etaleModulePullback_idealSheafZPow_eqToHom_comp_ι B S hS φ hφ
-      (kernelIdealSheaf B S hS i) (kernelIdealSheaf B S hS iU)
-      (fun W ↦ kernelIdealSheaf_baseChange_obj B S hS p iU i φ sq hφ W) n)) ?_
-  refine Eq.trans ((modulePullbackIsoEtaleModulePullback B S hS φ hφ).hom.naturality
-    (kernelIdealSheafZPow B S hS i n).ι).symm ?_
-  refine Eq.trans ?_ (kernelIdealSquareMap_comp_ι B S hS iU i p φ sq.w.symm n).symm
-  exact congrArg (fun m ↦ (modulePullback B S hS φ).map
-      (kernelIdealSheafZPow B S hS i n).ι ≫ m)
-    (modulePullbackIsoEtaleModulePullback_hom_app_unit_eq B S hS φ hφ)
+      (Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS φ hφ).hom.app
+        (Stacks.AlgebraicGeometry.Space.kernelIdealSheafZPow B S hS i n).toSheafOfModules ≫ m)
+    (Stacks.AlgebraicGeometry.Space.etaleModulePullback_idealSheafZPow_eqToHom_comp_ι B S hS φ hφ
+      (Stacks.AlgebraicGeometry.Space.kernelIdealSheaf B S hS i) (Stacks.AlgebraicGeometry.Space.kernelIdealSheaf B S hS iU)
+      (fun W ↦ Stacks.AlgebraicGeometry.Space.kernelIdealSheaf_baseChange_obj B S hS p iU i φ sq hφ W) n)) ?_
+  refine Eq.trans ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS φ hφ).hom.naturality
+    (Stacks.AlgebraicGeometry.Space.kernelIdealSheafZPow B S hS i n).ι).symm ?_
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.Space.kernelIdealSquareMap_comp_ι B S hS iU i p φ sq.w.symm n).symm
+  exact congrArg (fun m ↦ (Stacks.AlgebraicGeometry.Space.modulePullback B S hS φ).map
+      (Stacks.AlgebraicGeometry.Space.kernelIdealSheafZPow B S hS i n).ι ≫ m)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback_hom_app_unit_eq B S hS φ hφ)
 
 /-- **The comparison of [Stacks Project, Tag 09RR] in degree `n`, unfolded as an isomorphism**:
 the square comparison, then the inverse image along `i_U` of Equation 03LW, then the inverse image
@@ -222,37 +222,37 @@ This is the definition, stated at the level of isomorphisms rather than of their
 The forward-map form does not fit the kernel's budget: projecting `hom` out of the composite
 drives the conversion check into the construction of the inverse image of modules, whereas the
 isomorphism-level identity is `Eq.refl`. -/
-theorem conormalAlgebraEtaleRestrictionPieceIso_eq (p : ZU ⟶ Z) (iU : ZU ⟶ U) (i : Z ⟶ X)
-    (φ : U ⟶ X) (sq : IsPullback p iU i φ) (hφ : IsEtale B S hS φ.hom) (n : ℤ) :
-    conormalAlgebraEtaleRestrictionPieceIso B S hS p iU i φ sq hφ n =
-      (squarePullbackCompIso B S hS iU i p φ sq.w.symm).app
-          (kernelIdealSheafZPow B S hS i n).toSheafOfModules ≪≫
-        (modulePullback B S hS iU).mapIso
-            ((modulePullbackIsoEtaleModulePullback B S hS φ hφ).app
-              (kernelIdealSheafZPow B S hS i n).toSheafOfModules) ≪≫
-          (modulePullback B S hS iU).mapIso
-            (eqToIso (etaleModulePullback_kernelIdealSheafZPow_eq B S hS p iU i φ sq hφ n)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalAlgebraEtaleRestrictionPieceIso_eq (p : ZU ⟶ Z) (iU : ZU ⟶ U) (i : Z ⟶ X)
+    (φ : U ⟶ X) (sq : IsPullback p iU i φ) (hφ : Stacks.AlgebraicGeometry.Space.IsEtale B S hS φ.hom) (n : ℤ) :
+    Stacks.AlgebraicGeometry.Space.conormalAlgebraEtaleRestrictionPieceIso B S hS p iU i φ sq hφ n =
+      (Stacks.AlgebraicGeometry.Space.squarePullbackCompIso B S hS iU i p φ sq.w.symm).app
+          (Stacks.AlgebraicGeometry.Space.kernelIdealSheafZPow B S hS i n).toSheafOfModules ≪≫
+        (Stacks.AlgebraicGeometry.Space.modulePullback B S hS iU).mapIso
+            ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS φ hφ).app
+              (Stacks.AlgebraicGeometry.Space.kernelIdealSheafZPow B S hS i n).toSheafOfModules) ≪≫
+          (Stacks.AlgebraicGeometry.Space.modulePullback B S hS iU).mapIso
+            (eqToIso (Stacks.AlgebraicGeometry.Space.etaleModulePullback_kernelIdealSheafZPow_eq B S hS p iU i φ sq hφ n)) :=
   rfl
 
 /-- The comparison of [Stacks Project, Tag 09RR] in degree `n`, written as the square comparison
 followed by the inverse image along `i_U` of a single morphism. -/
-theorem conormalAlgebraEtaleRestrictionPieceIso_hom (p : ZU ⟶ Z) (iU : ZU ⟶ U) (i : Z ⟶ X)
-    (φ : U ⟶ X) (sq : IsPullback p iU i φ) (hφ : IsEtale B S hS φ.hom) (n : ℤ) :
-    (conormalAlgebraEtaleRestrictionPieceIso B S hS p iU i φ sq hφ n).hom =
-      (squarePullbackCompIso B S hS iU i p φ sq.w.symm).hom.app
-          (kernelIdealSheafZPow B S hS i n).toSheafOfModules ≫
-        (modulePullback B S hS iU).map
-          ((modulePullbackIsoEtaleModulePullback B S hS φ hφ).hom.app
-              (kernelIdealSheafZPow B S hS i n).toSheafOfModules ≫
-            eqToHom (etaleModulePullback_kernelIdealSheafZPow_eq B S hS p iU i φ sq hφ n)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalAlgebraEtaleRestrictionPieceIso_hom (p : ZU ⟶ Z) (iU : ZU ⟶ U) (i : Z ⟶ X)
+    (φ : U ⟶ X) (sq : IsPullback p iU i φ) (hφ : Stacks.AlgebraicGeometry.Space.IsEtale B S hS φ.hom) (n : ℤ) :
+    (Stacks.AlgebraicGeometry.Space.conormalAlgebraEtaleRestrictionPieceIso B S hS p iU i φ sq hφ n).hom =
+      (Stacks.AlgebraicGeometry.Space.squarePullbackCompIso B S hS iU i p φ sq.w.symm).hom.app
+          (Stacks.AlgebraicGeometry.Space.kernelIdealSheafZPow B S hS i n).toSheafOfModules ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullback B S hS iU).map
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS φ hφ).hom.app
+              (Stacks.AlgebraicGeometry.Space.kernelIdealSheafZPow B S hS i n).toSheafOfModules ≫
+            eqToHom (Stacks.AlgebraicGeometry.Space.etaleModulePullback_kernelIdealSheafZPow_eq B S hS p iU i φ sq hφ n)) :=
   (congrArg Iso.hom
-        (conormalAlgebraEtaleRestrictionPieceIso_eq B S hS p iU i φ sq hφ n)).trans
-    (Stacks.CategoryTheory.trans_mapIso_trans_mapIso_hom (modulePullback B S hS iU)
-      ((squarePullbackCompIso B S hS iU i p φ sq.w.symm).app
-        (kernelIdealSheafZPow B S hS i n).toSheafOfModules)
-      ((modulePullbackIsoEtaleModulePullback B S hS φ hφ).app
-        (kernelIdealSheafZPow B S hS i n).toSheafOfModules)
-      (eqToIso (etaleModulePullback_kernelIdealSheafZPow_eq B S hS p iU i φ sq hφ n)))
+        (Stacks.AlgebraicGeometry.Space.conormalAlgebraEtaleRestrictionPieceIso_eq B S hS p iU i φ sq hφ n)).trans
+    (Stacks.CategoryTheory.trans_mapIso_trans_mapIso_hom (Stacks.AlgebraicGeometry.Space.modulePullback B S hS iU)
+      ((Stacks.AlgebraicGeometry.Space.squarePullbackCompIso B S hS iU i p φ sq.w.symm).app
+        (Stacks.AlgebraicGeometry.Space.kernelIdealSheafZPow B S hS i n).toSheafOfModules)
+      ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS φ hφ).app
+        (Stacks.AlgebraicGeometry.Space.kernelIdealSheafZPow B S hS i n).toSheafOfModules)
+      (eqToIso (Stacks.AlgebraicGeometry.Space.etaleModulePullback_kernelIdealSheafZPow_eq B S hS p iU i φ sq hφ n)))
 
 /-- **Stacks 09RR's comparison is the canonical map of [Stacks Project, Tag 04CP] of its
 cartesian square.**  For `i : Z ⟶ X`, an étale `φ : U ⟶ X` and the cartesian square it induces,
@@ -267,17 +267,17 @@ by `AlgebraicGeometry.Space.modulePullbackSquareCompIso_eq` and the two maps of 
 
 This is what makes a change of ambient space an instance of the canonical map, so that the
 composition law `AlgebraicGeometry.Space.conormalMapOfImmersions_comp` applies to it. -/
-theorem conormalAlgebraEtaleRestrictionPieceIso_hom_eq (p : ZU ⟶ Z) (iU : ZU ⟶ U) (i : Z ⟶ X)
-    (φ : U ⟶ X) (sq : IsPullback p iU i φ) (hφ : IsEtale B S hS φ.hom) (n : ℤ) :
-    (conormalAlgebraEtaleRestrictionPieceIso B S hS p iU i φ sq hφ n).hom =
-      conormalAlgebraSquarePieceMap B S hS iU i p φ sq.w.symm n :=
-  ((conormalAlgebraEtaleRestrictionPieceIso_hom B S hS p iU i φ sq hφ n).trans
-      (congrArg (fun m ↦ (squarePullbackCompIso B S hS iU i p φ sq.w.symm).hom.app
-            (kernelIdealSheafZPow B S hS i n).toSheafOfModules ≫
-          (modulePullback B S hS iU).map m)
-        (modulePullbackIsoEtaleModulePullback_hom_app_kernelIdealSheafZPow B S hS p iU i φ sq
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalAlgebraEtaleRestrictionPieceIso_hom_eq (p : ZU ⟶ Z) (iU : ZU ⟶ U) (i : Z ⟶ X)
+    (φ : U ⟶ X) (sq : IsPullback p iU i φ) (hφ : Stacks.AlgebraicGeometry.Space.IsEtale B S hS φ.hom) (n : ℤ) :
+    (Stacks.AlgebraicGeometry.Space.conormalAlgebraEtaleRestrictionPieceIso B S hS p iU i φ sq hφ n).hom =
+      Stacks.AlgebraicGeometry.Space.conormalAlgebraSquarePieceMap B S hS iU i p φ sq.w.symm n :=
+  ((Stacks.AlgebraicGeometry.Space.conormalAlgebraEtaleRestrictionPieceIso_hom B S hS p iU i φ sq hφ n).trans
+      (congrArg (fun m ↦ (Stacks.AlgebraicGeometry.Space.squarePullbackCompIso B S hS iU i p φ sq.w.symm).hom.app
+            (Stacks.AlgebraicGeometry.Space.kernelIdealSheafZPow B S hS i n).toSheafOfModules ≫
+          (Stacks.AlgebraicGeometry.Space.modulePullback B S hS iU).map m)
+        (Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback_hom_app_kernelIdealSheafZPow B S hS p iU i φ sq
           hφ n))).trans
-    (conormalAlgebraSquarePieceMap_eq_comp B S hS iU i p φ sq.w.symm n).symm
+    (Stacks.AlgebraicGeometry.Space.conormalAlgebraSquarePieceMap_eq_comp B S hS iU i p φ sq.w.symm n).symm
 
 end AlgebraicGeometry.Space
 

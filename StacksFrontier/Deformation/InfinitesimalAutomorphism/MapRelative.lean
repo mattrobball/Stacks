@@ -78,11 +78,12 @@ the shape at which the `IsHomLift` instances for pushforwards are stated.
 * [Stacks Project, Tag 06JY](https://stacks.math.columbia.edu/tag/06JY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe uC vC uA vA uB vB u₁ v₁
 
@@ -490,3 +491,4 @@ end FibreSquare
 end Deformation
 
 end
+end Stacks

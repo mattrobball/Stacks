@@ -84,13 +84,15 @@ The local instance of raised priority selects the standard model of `D(𝒪_X)`,
 * [Stacks Project, Tag 0AZT](https://stacks.math.columbia.edu/tag/0AZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.TorFormula
+open scoped _root_.AlgebraicGeometry
 
 section
 
@@ -102,26 +104,26 @@ attribute [local instance 100000] HasDerivedCategory.standard
 /-- **`- ⊗ᴸ_{𝒪_X} 𝒢`, derived tensoring by an `𝒪_X`-module `𝒢` placed in degree `0`.** This is
 the derived tensor product of [Stacks, Tag 06YU] with its second argument fixed, so it is an
 exact functor of triangulated categories; the two instances below are its two halves. -/
-abbrev derivedTensorRight (X : Scheme.{u}) (G : X.Modules) :
+abbrev derivedTensorRight (X : AlgebraicGeometry.Scheme.{u}) (G : X.Modules) :
     DerivedCategory X.Modules ⥤ DerivedCategory X.Modules :=
   (derivedTensor X).flip.obj ((DerivedCategory.singleFunctor X.Modules 0).obj G)
 
 /-- **Derived tensoring by a module commutes with the shift.** This is the `commShift_left`
 field of the derived tensor product of [Stacks, Tag 06YU]. -/
-instance commShift_derivedTensorRight (X : Scheme.{u}) (G : X.Modules) :
+instance commShift_derivedTensorRight (X : AlgebraicGeometry.Scheme.{u}) (G : X.Modules) :
     (derivedTensorRight X G).CommShift ℤ :=
   (Stacks.Cohomology.TorAmplitude.derTensor X.toRingedSpace).commShift_left _
 
 /-- **Derived tensoring by a module is triangulated**, so it carries a distinguished triangle to
 a distinguished triangle. This is the `exact_left` field of the derived tensor product of
 [Stacks, Tag 06YU]. -/
-instance isTriangulated_derivedTensorRight (X : Scheme.{u}) (G : X.Modules) :
+instance isTriangulated_derivedTensorRight (X : AlgebraicGeometry.Scheme.{u}) (G : X.Modules) :
     (derivedTensorRight X G).IsTriangulated :=
   (Stacks.Cohomology.TorAmplitude.derTensor X.toRingedSpace).exact_left _
 
 /-- Derived tensoring by `𝒢` agrees with the derived tensor product: the two spellings of
 `ℱ ⊗ᴸ_{𝒪_X} 𝒢` are the same object. -/
-theorem derivedTensorRight_obj (X : Scheme.{u}) (G : X.Modules)
+theorem derivedTensorRight_obj (X : AlgebraicGeometry.Scheme.{u}) (G : X.Modules)
     (K : DerivedCategory X.Modules) :
     (derivedTensorRight X G).obj K =
       ((derivedTensor X).obj K).obj
@@ -129,7 +131,7 @@ theorem derivedTensorRight_obj (X : Scheme.{u}) (G : X.Modules)
   rfl
 
 /-- The Tor sheaf `Tor_p^{𝒪_X}(ℱ, 𝒢)` is the `(-p)`-th cohomology sheaf of `ℱ[0] ⊗ᴸ_{𝒪_X} 𝒢`. -/
-theorem torSheaf_eq (X : Scheme.{u}) (F G : X.Modules) (p : ℕ) :
+theorem torSheaf_eq (X : AlgebraicGeometry.Scheme.{u}) (F G : X.Modules) (p : ℕ) :
     torSheaf X F G p =
       (DerivedCategory.homologyFunctor X.Modules (-(p : ℤ))).obj
         ((derivedTensorRight X G).obj ((DerivedCategory.singleFunctor X.Modules 0).obj F)) :=
@@ -137,7 +139,7 @@ theorem torSheaf_eq (X : Scheme.{u}) (F G : X.Modules) (p : ℕ) :
 
 /-! ### The triangle of a short exact sequence, tensored -/
 
-variable {X : Scheme.{u}} {S : ShortComplex X.Modules}
+variable {X : AlgebraicGeometry.Scheme.{u}} {S : ShortComplex X.Modules}
 
 /-- **The distinguished triangle `ℱ₁ ⊗ᴸ 𝒢 → ℱ₂ ⊗ᴸ 𝒢 → ℱ₃ ⊗ᴸ 𝒢 → (ℱ₁ ⊗ᴸ 𝒢)[1]`** attached to a
 short exact sequence `0 → ℱ₁ → ℱ₂ → ℱ₃ → 0` of `𝒪_X`-modules and an `𝒪_X`-module `𝒢`: the
@@ -222,7 +224,7 @@ theorem torSheaf_exact₁ (hS : S.ShortExact) (G : X.Modules) (p : ℕ) :
 /-- **`ℱ ⊗ᴸ_{𝒪_X} 𝒢` lies in `D^{≤ 0}(𝒪_X)`** when `ℱ` and `𝒢` are modules placed in degree
 `0`: right t-exactness of the derived tensor product of [Stacks, Tag 06YU], with both bounds
 `0`. -/
-theorem isLE_derivedTensorRight_singleFunctor_obj (X : Scheme.{u}) (F G : X.Modules) :
+theorem isLE_derivedTensorRight_singleFunctor_obj (X : AlgebraicGeometry.Scheme.{u}) (F G : X.Modules) :
     ((derivedTensorRight X G).obj
       ((DerivedCategory.singleFunctor X.Modules 0).obj F)).IsLE 0 := by
   have hF : ((DerivedCategory.singleFunctor X.Modules 0).obj F).IsLE 0 := inferInstance
@@ -232,7 +234,7 @@ theorem isLE_derivedTensorRight_singleFunctor_obj (X : Scheme.{u}) (F G : X.Modu
 
 /-- **The cohomology sheaves of `ℱ ⊗ᴸ_{𝒪_X} 𝒢` vanish in positive degrees** for modules `ℱ` and
 `𝒢` placed in degree `0`. Equivalently, there are no Tor sheaves in negative index. -/
-theorem isZero_homology_derivedTensorRight_of_pos (X : Scheme.{u}) (F G : X.Modules) (i : ℤ)
+theorem isZero_homology_derivedTensorRight_of_pos (X : AlgebraicGeometry.Scheme.{u}) (F G : X.Modules) (i : ℤ)
     (hi : 0 < i) :
     IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj
       ((derivedTensorRight X G).obj ((DerivedCategory.singleFunctor X.Modules 0).obj F))) :=
@@ -270,3 +272,4 @@ end
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

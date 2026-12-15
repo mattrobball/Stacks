@@ -130,7 +130,7 @@ theorem canonicalExtSpectralSequenceInto_eq (M : DerivedCategory A)
 the degree: for `e : X ≅ H⟦p⟧`, `Ext^n(M, X) = Ext^{p + n}(M, H)`. -/
 def extAddEquivOfShiftIso {M X H : DerivedCategory A} (n m p : ℤ) (hm : p + n = m)
     (e : X ≅ H⟦p⟧) :
-    DerivedCategory.Ext M X n ≃+ DerivedCategory.Ext M H m :=
+    CategoryTheory.DerivedCategory.Ext M X n ≃+ CategoryTheory.DerivedCategory.Ext M H m :=
   homCongrAddEquiv (Iso.refl M) ((shiftFunctor (DerivedCategory A) n).mapIso e ≪≫
     ((shiftFunctorAdd' (DerivedCategory A) p n m hm).app H).symm)
 
@@ -141,7 +141,7 @@ and `m = 2p + q` are arguments constrained by equations. -/
 def canonicalExtSpectralSequenceIntoE₁ (M K : DerivedCategory A) (K' : CochainComplex A ℤ)
     (e : DerivedCategory.Q.obj K' ≅ K) (p q n m : ℤ) (hn : n = -p) (hm : m = 2 * p + q) :
     ((canonicalExtSpectralSequenceInto.{w', w} M K').page 1).X (p, q) ≃+
-      DerivedCategory.Ext M ((DerivedCategory.singleFunctor A 0).obj
+      CategoryTheory.DerivedCategory.Ext M ((DerivedCategory.singleFunctor A 0).obj
         ((DerivedCategory.homologyFunctor A n).obj K)) m :=
   ((extSpectralSequenceInto.{w', w} M
       (CochainComplex.canonicalTruncationFiltration K')).2 p q).trans
@@ -158,7 +158,7 @@ sequence `(E'_r, d'_r)_{r ≥ 2}` whose differential on page `r` has bidegree `(
 def renumberedCanonicalExtSpectralSequenceInto (M : DerivedCategory A)
     (K' : CochainComplex A ℤ) :
     CohomologicalSpectralSequence AddCommGrpCat.{v} 2 :=
-  truncationRenumber (canonicalExtSpectralSequenceInto.{w', w} M K')
+  CategoryTheory.SpectralSequence.truncationRenumber (canonicalExtSpectralSequenceInto.{w', w} M K')
 
 /-- **Stacks 0G1Y.** For a representative `K^•` of `K`, the second page of the renumbered
 canonical Ext spectral sequence into `K` is `(E'_2)^{i, j} = Ext^i(M, H^j(K))`. -/
@@ -166,9 +166,9 @@ canonical Ext spectral sequence into `K` is `(E'_2)^{i, j} = Ext^i(M, H^j(K))`. 
 def renumberedCanonicalExtSpectralSequenceIntoE₂ (M K : DerivedCategory A)
     (K' : CochainComplex A ℤ) (e : DerivedCategory.Q.obj K' ≅ K) (i j : ℤ) :
     ((renumberedCanonicalExtSpectralSequenceInto.{w', w} M K').page 2).X (i, j) ≃+
-      DerivedCategory.Ext M ((DerivedCategory.singleFunctor A 0).obj
+      CategoryTheory.DerivedCategory.Ext M ((DerivedCategory.singleFunctor A 0).obj
         ((DerivedCategory.homologyFunctor A j).obj K)) i :=
-  ((truncationRenumber_pageXIso (canonicalExtSpectralSequenceInto.{w', w} M K') i j 2 1
+  ((CategoryTheory.SpectralSequence.truncationRenumber_pageXIso (canonicalExtSpectralSequenceInto.{w', w} M K') i j 2 1
       (by omega) le_rfl (by omega)).addCommGroupIsoToAddEquiv).trans
     (canonicalExtSpectralSequenceIntoE₁.{w', w} M K K' e (-j) (i + 2 * j) j i
       (by omega) (by omega))
@@ -195,7 +195,7 @@ filtration of `K^•` is `E_1^{p, q} = Ext^q(M, K^p)`. -/
 def stupidExtSpectralSequenceIntoE₁ (M : DerivedCategory A) (K' : CochainComplex A ℤ)
     (p q : ℤ) :
     ((stupidExtSpectralSequenceInto.{w', w} M K').page 1).X (p, q) ≃+
-      DerivedCategory.Ext M ((DerivedCategory.singleFunctor A 0).obj (K'.X p)) q :=
+      CategoryTheory.DerivedCategory.Ext M ((DerivedCategory.singleFunctor A 0).obj (K'.X p)) q :=
   ((extSpectralSequenceInto.{w', w} M
       (CochainComplex.stupidTruncationFiltration K')).2 p q).trans
     (extAddEquivOfShiftIso (p + q) q (-p) (by omega)
@@ -231,7 +231,7 @@ omit [IsGrothendieckAbelian.{w', v, u} A] in
 each degree once the truncation degree is large enough. -/
 private theorem stupid_subsingleton_ext (M : DerivedCategory A) (K' : CochainComplex A ℤ)
     (hM : DerivedCategory.TStructure.t.minus M) (n : ℤ) :
-    ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p → Subsingleton (DerivedCategory.Ext M (DerivedCategory.Q.obj
+    ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p → Subsingleton (CategoryTheory.DerivedCategory.Ext M (DerivedCategory.Q.obj
       ((CochainComplex.stupidTruncationFiltration K').filtration.obj (op p))) n) := by
   obtain ⟨N, hMle⟩ := hM
   refine ⟨N + n + 1, fun p hp ↦ ?_⟩
@@ -282,7 +282,7 @@ infinity page at every bidegree. -/
 theorem stupidExtSpectralSequenceInto_hasPageInfinityAt (M : DerivedCategory A)
     (K' : CochainComplex A ℤ) (hM : DerivedCategory.TStructure.t.minus M)
     (hK : CochainComplex.plus A K') (pq : ℤ × ℤ) :
-    (stupidExtSpectralSequenceInto.{w', w} M K').HasPageInfinityAt pq :=
+    (CategoryTheory.SpectralSequence.HasPageInfinityAt (stupidExtSpectralSequenceInto.{w', w} M K') pq) :=
   extSpectralSequenceInto_hasPageInfinityAt.{w', w} M
     (CochainComplex.stupidTruncationFiltration K')
     (stupid_subsingleton_ext M K' hM)
@@ -300,9 +300,9 @@ theorem stupidExtSpectralSequenceInto_convergesToExt (M : DerivedCategory A)
     let F := extIntoFiltration M (CochainComplex.stupidTruncationFiltration K')
     ∃ hF : ∀ n : ℤ, Antitone (F n),
       (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ F n a = ⊤ ∧ F n b = ⊥) ∧
-      (∀ p q : ℤ, E.HasPageInfinityAt (p, q)) ∧
+      (∀ p q : ℤ, (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q))) ∧
       ∀ p q : ℤ, Nonempty
-        ((E.pageInfinity (p, q) : Type v) ≃+
+        (((CategoryTheory.SpectralSequence.pageInfinity E (p, q) : AddCommGrpCat.{v}) : Type v) ≃+
           ((Limits.cokernel (Subobject.ofLE (F (p + q) (p + 1)) (F (p + q) p)
               (hF (p + q) (by omega))) : AddCommGrpCat.{w}) : Type w)) :=
   extSpectralSequenceInto_convergesToExt.{w', w} M
@@ -324,7 +324,7 @@ private theorem isZero_of_isLE_of_isGE (X : DerivedCategory A) (n : ℤ)
 omit [IsGrothendieckAbelian.{w'} A] in
 /-- Ext into a zero object vanishes. -/
 private theorem subsingleton_ext_of_isZero (M : DerivedCategory A) {X : DerivedCategory A}
-    (hX : Limits.IsZero X) (n : ℤ) : Subsingleton (DerivedCategory.Ext M X n) :=
+    (hX : Limits.IsZero X) (n : ℤ) : Subsingleton (CategoryTheory.DerivedCategory.Ext M X n) :=
   ⟨fun f g => ((shiftFunctor (DerivedCategory A) n).map_isZero hX).eq_of_tgt f g⟩
 
 omit [IsGrothendieckAbelian.{w'} A] in
@@ -349,7 +349,7 @@ omit [IsGrothendieckAbelian.{w'} A] in
 degree once `p` is large enough: those truncations are then zero. -/
 private theorem canonical_subsingleton_ext (M K : DerivedCategory A) (K' : CochainComplex A ℤ)
     (e : DerivedCategory.Q.obj K' ≅ K) (hK : DerivedCategory.TStructure.t.plus K) (n : ℤ) :
-    ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p → Subsingleton (DerivedCategory.Ext M (DerivedCategory.Q.obj
+    ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p → Subsingleton (CategoryTheory.DerivedCategory.Ext M (DerivedCategory.Q.obj
       ((CochainComplex.canonicalTruncationFiltration K').filtration.obj (op p))) n) := by
   obtain ⟨b, hKge⟩ := hK
   have : K.IsGE b := hKge
@@ -449,7 +449,7 @@ theorem canonicalExtSpectralSequenceInto_isBounded (M K : DerivedCategory A)
   have : K.IsGE b := hKge
   intro d
   refine (Set.finite_Icc (-a - d) (-b)).subset fun p hp => ?_
-  have hzero : Subsingleton (DerivedCategory.Ext M
+  have hzero : Subsingleton (CategoryTheory.DerivedCategory.Ext M
       ((DerivedCategory.singleFunctor A 0).obj
         ((DerivedCategory.homologyFunctor A (-p)).obj K)) (p + d)) → False := by
     intro hsub
@@ -487,9 +487,9 @@ theorem canonicalExtSpectralSequenceInto_convergesToExt (M K : DerivedCategory A
     let F := extIntoFiltration M (CochainComplex.canonicalTruncationFiltration K')
     ∃ hF : ∀ n : ℤ, Antitone (F n),
       (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ F n a = ⊤ ∧ F n b = ⊥) ∧
-      (∀ p q : ℤ, E.HasPageInfinityAt (p, q)) ∧
+      (∀ p q : ℤ, (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q))) ∧
       ∀ p q : ℤ, Nonempty
-        ((E.pageInfinity (p, q) : Type v) ≃+
+        (((CategoryTheory.SpectralSequence.pageInfinity E (p, q) : AddCommGrpCat.{v}) : Type v) ≃+
           ((Limits.cokernel (Subobject.ofLE (F (p + q) (p + 1)) (F (p + q) p)
               (hF (p + q) (by omega))) : AddCommGrpCat.{w}) : Type w)) :=
   extSpectralSequenceInto_convergesToExt.{w', w} M
@@ -505,7 +505,7 @@ theorem renumberedCanonicalExtSpectralSequenceInto_isBounded (M K : DerivedCateg
     (hM : DerivedCategory.TStructure.t.minus M)
     (hK : DerivedCategory.TStructure.t.plus K) :
     IsBounded (renumberedCanonicalExtSpectralSequenceInto.{w', w} M K') :=
-  truncationRenumber_finite_not_isZero_page_two (canonicalExtSpectralSequenceInto.{w', w} M K')
+  CategoryTheory.SpectralSequence.truncationRenumber_finite_not_isZero_page_two (canonicalExtSpectralSequenceInto.{w', w} M K')
     (canonicalExtSpectralSequenceInto_isBounded.{w', w} M K K' e hM hK)
 
 /-- **Stacks 0G1Y, convergence after renumbering.** For `M ∈ D^-(A)` and `K ∈ D^+(A)` the
@@ -521,20 +521,20 @@ theorem renumberedCanonicalExtSpectralSequenceInto_convergesToExt (M K : Derived
     let F := extIntoFiltration M (CochainComplex.canonicalTruncationFiltration K')
     ∃ hF : ∀ n : ℤ, Antitone (F n),
       (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ F n a = ⊤ ∧ F n b = ⊥) ∧
-      (∀ i j : ℤ, E.HasPageInfinityAt (i, j)) ∧
+      (∀ i j : ℤ, (CategoryTheory.SpectralSequence.HasPageInfinityAt E (i, j))) ∧
       ∀ i j : ℤ, Nonempty
-        ((E.pageInfinity (i, j) : Type v) ≃+
+        (((CategoryTheory.SpectralSequence.pageInfinity E (i, j) : AddCommGrpCat.{v}) : Type v) ≃+
           ((Limits.cokernel (Subobject.ofLE (F (i + j) (-j + 1)) (F (i + j) (-j))
               (hF (i + j) (by omega))) : AddCommGrpCat.{w}) : Type w)) := by
   obtain ⟨hF, hfinite, hpages, hgraded⟩ :=
     canonicalExtSpectralSequenceInto_convergesToExt.{w', w} M K K' e hM hK
   refine ⟨hF, hfinite, fun i j => ?_, fun i j => ?_⟩
   · have := hpages (-j) (i + 2 * j)
-    exact truncationRenumber_hasPageInfinityAt _ i j
+    exact CategoryTheory.SpectralSequence.truncationRenumber_hasPageInfinityAt _ i j
   · have := hpages (-j) (i + 2 * j)
     obtain ⟨i₀⟩ := hgraded (-j) (i + 2 * j)
     rw [show -j + (i + 2 * j) = i + j by omega] at i₀
-    exact ⟨((truncationRenumber_pageInfinityIso
+    exact ⟨((CategoryTheory.SpectralSequence.truncationRenumber_pageInfinityIso
       (canonicalExtSpectralSequenceInto.{w', w} M K') i j).addCommGroupIsoToAddEquiv).trans i₀⟩
 
 end Stacks.Injectives

@@ -51,21 +51,23 @@ construction of `𝐏(ℰ)`.
 * [Stacks Project, Tag 0ERT](https://stacks.math.columbia.edu/tag/0ERT)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 section Tower
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The projective bundle projections**: the morphisms `π : P ⟶ X` of presheaves on the big
 fppf site with `X` an algebraic space, for which there are a finite locally free `𝒪_X`-module
@@ -73,7 +75,7 @@ fppf site with `X` an algebraic space, for which there are a finite locally free
 def IsProjectiveBundleProjection : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   fun P X π => ∃ (hX : IsAlgebraicSpace B S hS X) (E : Modules.{u, u} B S hS X hX) (s : ℕ)
     (_ : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X hX) E (s + 1))
-    (hqc : E.IsQuasicoherentOnSite) (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite E)) (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
     (e : P ≅ (@projectiveBundle B S hS ⟨X, hX⟩ E hqc hfree).obj),
       e.hom ≫ (@projectiveBundleProj B S hS ⟨X, hX⟩ E hqc hfree).hom = π
 
@@ -193,3 +195,4 @@ end Step
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

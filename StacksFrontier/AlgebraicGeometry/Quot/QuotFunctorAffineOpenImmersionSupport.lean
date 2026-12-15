@@ -54,19 +54,21 @@ when `Supp(Q) ⊆ |X_T|`.
 * [Stacks Project, Tag 03LV](https://stacks.math.columbia.edu/tag/03LV)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Separatedness of the base change** (Stacks 03KL): the projection `X_T ⟶ T` of a quotient
 situation is separated when the morphism of the situation is. -/
@@ -118,10 +120,10 @@ theorem supportedInSource_directImageQuotient (T : SchemesOver D.base)
     (hK' : K' ∈ D.sourceSituation.properlySupportedQuotients T) :
     D.SupportedInSource (schemeTargetAffinePushforwardQuasicoherent B S hS) T
       (D.directImageQuotient T K') := by
-  have hm := Abelian.mono_cokernelKernelSubobjectDesc
-    (Functor.conjQuotientProjectionOfHom (D.directImageBaseChange T) K')
-  have hmono : Mono ((SheafOfModules.toSheaf _).map (Abelian.cokernelKernelSubobjectDesc
-      (Functor.conjQuotientProjectionOfHom (D.directImageBaseChange T) K'))) :=
+  have hm := CategoryTheory.Abelian.mono_cokernelKernelSubobjectDesc
+    (CategoryTheory.Functor.conjQuotientProjectionOfHom (D.directImageBaseChange T) K')
+  have hmono : Mono ((SheafOfModules.toSheaf _).map (CategoryTheory.Abelian.cokernelKernelSubobjectDesc
+      (CategoryTheory.Functor.conjQuotientProjectionOfHom (D.directImageBaseChange T) K'))) :=
     preserves_mono_of_preservesLimit _ _
   refine (@supportOfSheaf_subset_of_mono B S hS (D.directImageSituation.space T).obj
     (D.directImageSituation.space T).property _ _ _ hmono).trans ?_
@@ -149,7 +151,7 @@ def restrictionQuotient (hπ : IsOpenImmersion B S hS D.π.hom) (T : SchemesOver
     Subobject (D.sourceSituation.baseChangeModule T) :=
   have := (D.full_faithful_pushforward hπ T).1
   have := (D.full_faithful_pushforward hπ T).2
-  (modulePullbackAdjunction B S hS (D.baseChangeOfMap T)).preimageQuotient
+  (CategoryTheory.Adjunction.preimageQuotient (modulePullbackAdjunction B S hS (D.baseChangeOfMap T)))
     (D.directImageBaseChangeIso T) K
 
 /-- The quotient of `F_T` by the restriction of a quotient of `G_T` is the restriction
@@ -161,7 +163,7 @@ def restrictionQuotientCokernelIso (hπ : IsOpenImmersion B S hS D.π.hom) (T : 
         (D.directImageSituation.quotientModule T K) :=
   have := (D.full_faithful_pushforward hπ T).1
   have := (D.full_faithful_pushforward hπ T).2
-  (modulePullbackAdjunction B S hS (D.baseChangeOfMap T)).preimageQuotientCokernelIso
+  (CategoryTheory.Adjunction.preimageQuotientCokernelIso (modulePullbackAdjunction B S hS (D.baseChangeOfMap T)))
     (D.directImageBaseChangeIso T) K
 
 /-- **The restriction of a member of `Quot_{G/Y/B}(T)` supported in `X_T` is a member of
@@ -204,7 +206,7 @@ theorem directImageQuotient_restrictionQuotient (hπ : IsOpenImmersion B S hS D.
     (hsupp : D.SupportedInSource (schemeTargetAffinePushforwardQuasicoherent B S hS) T K) :
     D.directImageQuotient T (D.restrictionQuotient hπ T K) = K := by
   obtain ⟨_, _⟩ := D.full_faithful_pushforward hπ T
-  exact Adjunction.conjSubobjectOfHom_preimageQuotient
+  exact CategoryTheory.Adjunction.conjSubobjectOfHom_preimageQuotient
     (modulePullbackAdjunction B S hS (D.baseChangeOfMap T)) (D.directImageBaseChange T)
     (D.isIso_directImageBaseChange_app T) K
     (mono_modulePullbackAdjunction_unit_app B S hS (D.baseChangeOfMap T)
@@ -219,7 +221,7 @@ theorem restrictionQuotient_directImageQuotient (hπ : IsOpenImmersion B S hS D.
   have := preservesFiniteLimits_modulePullback_of_isFlat_hom B S hS (D.baseChangeOfMap T)
     (isFlat_of_isEtale B S hS (isEtale_of_isOpenImmersion B S hS
       (D.isOpenImmersion_baseChangeOfMap hπ T)))
-  exact Adjunction.preimageQuotient_conjSubobjectOfHom
+  exact CategoryTheory.Adjunction.preimageQuotient_conjSubobjectOfHom
     (modulePullbackAdjunction B S hS (D.baseChangeOfMap T)) (D.directImageBaseChange T)
     (D.isIso_directImageBaseChange_app T) K'
 
@@ -247,3 +249,4 @@ end QuotPushforwardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

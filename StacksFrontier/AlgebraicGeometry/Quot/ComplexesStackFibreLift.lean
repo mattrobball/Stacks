@@ -34,23 +34,25 @@ point and in the ringed-site spelling of `Deformation.Artin.CoefficientLiftCompa
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin Deformation.ComplexLift
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation.Artin Deformation.ComplexLift
 
 universe d u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The closed immersion `Spec A ⟶ Spec A[M]` is a square-zero closed immersion of the site.** -/
 theorem isSquareZeroClosedImmersion_squareZeroArrow (A : Type u) [CommRing A]
-    (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (M : SiteModule A B) :
+    (toS : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (M : SiteModule A B) :
     IsSquareZeroClosedImmersion B S hS (squareZeroArrow A B S hS toS hA M) :=
   isFirstOrderThickening_squareZeroArrow A toS hA M
 
@@ -80,25 +82,25 @@ attribute [local instance] complexesCategory
 
 section FibreLift
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
   (x₀ : ComplexesObject D)
   (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-  (hk : B.Contains (Spec (.of k))) {M : SiteModule k B}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) {M : SiteModule k B}
 
 /-- A lift of the base point `w₀` of the fibre over `k[M]`. -/
 abbrev FibreLift (M : SiteModule k B) : Type _ :=
-  (Under.post (TwoFibreProductOver.structureFunctor (complexesFunctor D)
+  (Under.post (CategoryTheory.TwoFibreProductOver.structureFunctor (complexesFunctor D)
     (Over.map x₀.T.left.hom) (baseProj D.Y) (complexesToBaseObjects D)
     (schemePointToBase D.Y x₀.T.left x₀.T.hom))).Fiber
     (Under.mk (eqToHom (fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk) ≫
-      squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk M))
+      squareZeroArrow k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk M))
 
 include hx₀ in
 /-- The test scheme of a field point `x₀` is `Spec k`, as the object
 `Deformation.Artin.algebraOver` of the site. -/
 theorem fieldPoint_left_eq_algebraOver :
-    x₀.T.left = algebraOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk :=
+    x₀.T.left = algebraOver k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk :=
   fieldPoint_left_eq D iΛ x₀ hx₀ hk
 
 variable {D iΛ x₀ hx₀ hk}
@@ -141,18 +143,18 @@ theorem fibreLiftSection_comp_retraction (y : FibreLift D iΛ x₀ hx₀ hk M) :
 /-- The test scheme of a lift of `w₀` over `k[M]` is `Spec k[M]`, as an object of the site. -/
 theorem fibreLiftScheme_left_eq (y : FibreLift D iΛ x₀ hx₀ hk M) :
     (fibreLiftScheme y).left =
-      squareZeroOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) M :=
+      squareZeroOver k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) M :=
   y.val.right.hx.trans (congrArg Under.right y.property)
 
 /-- **The base map of a lift of `w₀` over `k[M]` is the closed immersion `Spec k ⟶ Spec k[M]`.** -/
 theorem fibreLiftSection_conj (y : FibreLift D iΛ x₀ hx₀ hk M) :
     eqToHom (fieldPoint_left_eq_algebraOver D iΛ x₀ hx₀ hk).symm ≫ (fibreLiftSection y).left ≫
         eqToHom (fibreLiftScheme_left_eq y) =
-      squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk M := by
+      squareZeroArrow k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk M := by
   have h := Under.w (eqToHom y.property)
   rw [Under.eqToHom_right y.property.symm] at h
   exact eqToHom_conj_of_comp_eqToHom (fieldPoint_left_eq_algebraOver D iΛ x₀ hx₀ hk)
-    y.val.right.hx (congrArg Under.right y.property) _ _ _ (TwoFibreProductOver.Hom.hbase_eq
+    y.val.right.hx (congrArg Under.right y.property) _ _ _ (CategoryTheory.TwoFibreProductOver.Hom.hbase_eq
         y.val.hom) h
 
 /-- The base map of a lift of `w₀` is a square-zero closed immersion. -/
@@ -166,7 +168,7 @@ theorem isSquareZeroClosedImmersion_fibreLiftSection (y : FibreLift D iΛ x₀ h
 /-- The coefficient map of the structure sheaf of `X_T` on the site of `X₀` is the coefficient map
 `AlgebraicGeometry.Space.ComplexesSituation.fieldPointCoefficientMap` of the field point. -/
 theorem squareZeroCoefficientMap_eq_fieldPointCoefficientMap :
-    squareZeroCoefficientMap k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+    squareZeroCoefficientMap k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
         ((D.projection x₀.T).hom ≫
           yoneda.map (eqToHom (fieldPoint_left_eq_algebraOver D iΛ x₀ hx₀ hk))) =
       fieldPointCoefficientMap D iΛ x₀ hx₀ hk :=
@@ -180,7 +182,7 @@ abbrev fibreLiftRing (V : FGModuleCat.{u} k) :=
   coefficientRing (C := (smallEtaleRingedSite B S hS (D.space x₀.T).obj (D.space x₀.T).property).C)
     (J := (smallEtaleRingedSite B S hS (D.space x₀.T).obj (D.space x₀.T).property).J)
     (O₀ := (smallEtaleRingedSite B S hS (D.space x₀.T).obj (D.space x₀.T).property).O)
-    (squareZeroCoefficientMap k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+    (squareZeroCoefficientMap k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
       ((D.projection x₀.T).hom ≫
         yoneda.map (eqToHom (fieldPoint_left_eq_algebraOver D iΛ x₀ hx₀ hk)))) V
 
@@ -236,3 +238,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

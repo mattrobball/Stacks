@@ -44,7 +44,7 @@ associated sheaf of the algebraic upper shriek of a model of `E`, the model lies
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -52,7 +52,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open Stacks.AlgebraicGeometry.CoherentTFAE Stacks.AlgebraicGeometry.CoherentOfFiniteType
 
 attribute [local instance 5000] HasDerivedCategory.standard
-attribute [local instance 10000] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 universe u w w'
 
@@ -147,7 +147,7 @@ theorem isCoherent_homology_of_finiteTildeModels {X : Scheme.{u}} [IsLocallyNoet
           (tilde.functor Γ(X, U) ⋙
             Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory.obj ω))
     (i : ℤ) :
-    _root_.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K) := by
+    Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K) := by
   choose U hU hxU ω hω he using h
   set F := (DerivedCategory.homologyFunctor X.Modules i).obj K
   have hcov : IsOpenCover U := by
@@ -157,18 +157,18 @@ theorem isCoherent_homology_of_finiteTildeModels {X : Scheme.{u}} [IsLocallyNoet
     isFiniteTildeOn_homology_of_tildeModel i (hω x i) (he x)
   have _ : F.IsQuasicoherent := isQuasicoherent_of_cover_isFiniteTildeOn F U hcov hU hfin
   have _ : F.IsFiniteType := isFiniteType_of_cover_isFiniteTildeOn F U hcov hU hfin
-  exact isCoherent_of_isQuasicoherent_of_isFiniteType F
+  exact AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType F
 
 /-! ### Tag 0AU1 -/
 
 open ChartCompactification _root_.Stacks.Duality.ProjectiveSpace
-  _root_.AlgebraicGeometry.ProjectiveSpace Stacks.AlgebraicGeometry.ProjPolyChart
+  _root_.Stacks.AlgebraicGeometry.ProjectiveSpace Stacks.AlgebraicGeometry.ProjPolyChart
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 /-- The source of an object of `FTS S` is locally Noetherian when `S` is Noetherian. -/
 private theorem isLocallyNoetherian_left {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
-    (X : FTS S) : IsLocallyNoetherian X.left :=
+    (X : AlgebraicGeometry.FTS S) : IsLocallyNoetherian X.left :=
   have : IsLocallyNoetherian ((Functor.fromPUnit S).obj X.right) :=
     inferInstanceAs (IsLocallyNoetherian S)
   LocallyOfFiniteType.isLocallyNoetherian X.hom
@@ -176,9 +176,9 @@ private theorem isLocallyNoetherian_left {S : Scheme.{u}} [AlgebraicGeometry.IsN
 /-- A point of `X` has affine charts `x ∈ U ≤ f⁻¹V` with `E|_V` the associated sheaf of a complex
 `ω` with finite cohomology, when `E` has coherent cohomology. -/
 private theorem exists_chart_finiteTildeModel
-    {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
+    {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
     (E : quasiCoherentDerivedCategory Y.left)
-    (hE : ∀ n : ℤ, _root_.SheafOfModules.IsCoherent
+    (hE : ∀ n : ℤ, Root.SheafOfModules.IsCoherent
       ((DerivedCategory.homologyFunctor Y.left.Modules n).obj E.obj))
     [IsLocallyNoetherian X.left] [IsLocallyNoetherian Y.left] (x : X.left) :
     ∃ (V : Y.left.Opens) (hV : IsAffineOpen V) (U : X.left.Opens),
@@ -208,12 +208,12 @@ morphism of `FTS S`. Then `f^!` maps `D⁺_Coh(𝒪_Y)` into `D⁺_Coh(𝒪_X)`.
 an arbitrary compactification `j`. -/
 @[stacks 0AU1]
 theorem derivedCategoryBPlus_upperShriek
-    {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f.left)) (E : quasiCoherentDerivedCategory Y.left)
+    {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (E : quasiCoherentDerivedCategory Y.left)
     (hE : DerivedCategoryB.derivedCategoryBPlus
-      (fun M : Y.left.Modules ↦ _root_.SheafOfModules.IsCoherent M) E.obj) :
+      (fun M : Y.left.Modules ↦ Root.SheafOfModules.IsCoherent M) E.obj) :
     DerivedCategoryB.derivedCategoryBPlus
-      (fun M : X.left.Modules ↦ _root_.SheafOfModules.IsCoherent M)
+      (fun M : X.left.Modules ↦ Root.SheafOfModules.IsCoherent M)
       ((upperShriek f j).obj E).obj := by
   have hcharts : UpperShriekCharts f j E := upperShriekCharts f j E hE.1
   refine ⟨isBoundedBelow_upperShriek_obj f j E hE.1, fun i => ?_⟩
@@ -235,12 +235,12 @@ theorem derivedCategoryBPlus_upperShriek
 `D^b_Coh(𝒪_X)`. Here `f^!` is computed at an arbitrary compactification `j`. -/
 @[stacks 0B6U "part (d)"]
 theorem derivedCategoryBBounded_upperShriek {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
-    {X Y : FTS S} (f : X ⟶ Y) (j : CompactificationOf (Over.mk f.left)) [Perfect f.left]
+    {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) [AlgebraicGeometry.Perfect f.left]
     (E : quasiCoherentDerivedCategory Y.left)
     (hE : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : Y.left.Modules ↦ _root_.SheafOfModules.IsCoherent M) E.obj) :
+      (fun M : Y.left.Modules ↦ Root.SheafOfModules.IsCoherent M) E.obj) :
     DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules ↦ _root_.SheafOfModules.IsCoherent M)
+      (fun M : X.left.Modules ↦ Root.SheafOfModules.IsCoherent M)
       ((upperShriek f j).obj E).obj := by
   have hYn := isLocallyNoetherian_left Y
   have hXn := isLocallyNoetherian_left X
@@ -263,7 +263,7 @@ theorem derivedCategoryBBounded_upperShriek {S : Scheme.{u}} [AlgebraicGeometry.
     obtain ⟨p⟩ := Dualizing.nonempty_polynomialPresentation _ (f.left.finiteType_appLE hV hU hUV)
     exact ⟨U, hU, hxU, p.upperShriekFunctor.{u, u}.obj ω,
       Dualizing.upperShriekFunctor_derivedCategoryBBounded_of_perfect.{u, u} p
-        (HasRingHomProperty.appLE @Perfect f.left ‹_› ⟨V, hV⟩ ⟨U, hU⟩ hUV) ⟨hωb, hωfin⟩,
+        (HasRingHomProperty.appLE @AlgebraicGeometry.Perfect f.left ‹_› ⟨V, hV⟩ ⟨U, hU⟩ hUV) ⟨hωb, hωfin⟩,
       hcharts V hV U hU hUV p ω hω⟩
   exact ⟨isBounded_of_tildeModels hmodels, fun i => isCoherent_homology_of_tildeModels hmodels i⟩
 

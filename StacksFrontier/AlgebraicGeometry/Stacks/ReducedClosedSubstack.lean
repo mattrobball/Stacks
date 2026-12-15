@@ -51,15 +51,17 @@ rather than for the ones the closed-substack conditions choose, so that no choic
 * [Stacks Project, Tag 04YM](https://stacks.math.columbia.edu/tag/04YM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A reduced closed substack is contained in every closed substack carrying its points.** Let
 `P` and `Q` cut out closed substacks of an algebraic stack `𝒳` over `S`, with the one cut out by
@@ -106,3 +108,4 @@ theorem eq_of_isReducedStack_of_range_pointsMap_eq {𝒳 : AlgebraicStacks.{u, w
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

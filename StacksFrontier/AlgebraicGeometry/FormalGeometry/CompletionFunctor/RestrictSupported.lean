@@ -37,21 +37,21 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace AlgebraicGeometry.Scheme.Modules
 
 /-- The image of the preimage of `T` under the inclusion of `O` is `O ⊓ T`. -/
-private theorem image_preimage_ι_eq_inf {X : Scheme.{u}} (O T : X.Opens) :
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.image_preimage_ι_eq_inf {X : Scheme.{u}} (O T : X.Opens) :
     O.ι ''ᵁ O.ι ⁻¹ᵁ T = O ⊓ T := by
   rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
 
 /-- The sections of `Q` over an open `V ≤ O'` vanish when the restriction of `Q` to `O'` is
 zero. -/
-theorem eq_zero_of_isZero_restrict {X : Scheme.{u}} (O' : X.Opens) (Q : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.eq_zero_of_isZero_restrict {X : Scheme.{u}} (O' : X.Opens) (Q : X.Modules)
     (hQ : IsZero (Q.restrict O'.ι)) {V : X.Opens} (hV : V ≤ O') (s : Γ(Q, V)) : s = 0 := by
   have hV' : O'.ι ''ᵁ (O'.ι ⁻¹ᵁ V) = V := by
-    rw [image_preimage_ι_eq_inf]
+    rw [Stacks.AlgebraicGeometry.Scheme.Modules.image_preimage_ι_eq_inf]
     exact inf_eq_right.mpr hV
   let t : Γ(Q.restrict O'.ι, O'.ι ⁻¹ᵁ V) :=
     Q.presheaf.map (eqToHom hV').op s
@@ -68,7 +68,7 @@ theorem eq_zero_of_isZero_restrict {X : Scheme.{u}} (O' : X.Opens) (Q : X.Module
 /-- **Morphisms into a module supported in an open are determined by their restriction.** If
 `O ⊔ O' = X` and `Q` restricts to zero on `O'`, then restriction to `O` is a bijection
 `Hom(P, Q) → Hom(P|_O, Q|_O)`. -/
-theorem bijective_restrictFunctor_map_of_isZero_restrict {X : Scheme.{u}} (O O' : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.bijective_restrictFunctor_map_of_isZero_restrict {X : Scheme.{u}} (O O' : X.Opens)
     (hcov : O ⊔ O' = ⊤) (P Q : X.Modules) (hQ : IsZero (Q.restrict O'.ι)) :
     Function.Bijective (fun f : P ⟶ Q => (Scheme.Modules.restrictFunctor O.ι).map f) := by
   have hunit : IsIso ((restrictAdjunction O.ι).unit.app Q) := by
@@ -80,7 +80,7 @@ theorem bijective_restrictFunctor_map_of_isZero_restrict {X : Scheme.{u}} (O O' 
     let B : X.Opens := O' ⊓ T
     have hAT : A ≤ T := O.ι.image_preimage_le T
     have hBT : B ≤ T := inf_le_right
-    have hA : A = O ⊓ T := image_preimage_ι_eq_inf O T
+    have hA : A = O ⊓ T := Stacks.AlgebraicGeometry.Scheme.Modules.image_preimage_ι_eq_inf O T
     have hcover : T ≤ A ⊔ B := by
       intro x hx
       have : x ∈ O ⊔ O' := hcov ▸ trivial
@@ -88,8 +88,8 @@ theorem bijective_restrictFunctor_map_of_isZero_restrict {X : Scheme.{u}} (O O' 
       · exact Opens.mem_sup.mpr (Or.inl (hA ▸ ⟨h, hx⟩))
       · exact Opens.mem_sup.mpr (Or.inr ⟨h, hx⟩)
     have hB : ∀ {V : X.Opens}, V ≤ B → ∀ s t : Γ(Q, V), s = t := fun hV s t =>
-      (eq_zero_of_isZero_restrict O' Q hQ (hV.trans inf_le_left) s).trans
-        (eq_zero_of_isZero_restrict O' Q hQ (hV.trans inf_le_left) t).symm
+      (Stacks.AlgebraicGeometry.Scheme.Modules.eq_zero_of_isZero_restrict O' Q hQ (hV.trans inf_le_left) s).trans
+        (Stacks.AlgebraicGeometry.Scheme.Modules.eq_zero_of_isZero_restrict O' Q hQ (hV.trans inf_le_left) t).symm
     let F : TopCat.Sheaf Ab.{u} X := ⟨Q.presheaf, Q.isSheaf⟩
     constructor
     · rw [injective_iff_map_eq_zero]
@@ -128,7 +128,7 @@ theorem bijective_restrictFunctor_map_of_isZero_restrict {X : Scheme.{u}} (O O' 
   exact (Equiv.bijective _).comp (Equiv.bijective _)
 
 /-- A module all of whose sections over opens below `O'` vanish restricts to zero on `O'`. -/
-theorem isZero_restrict_of_eq_zero {X : Scheme.{u}} (O' : X.Opens) (Q : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isZero_restrict_of_eq_zero {X : Scheme.{u}} (O' : X.Opens) (Q : X.Modules)
     (h : ∀ (V : X.Opens), V ≤ O' → ∀ s : Γ(Q, V), s = 0) : IsZero (Q.restrict O'.ι) := by
   refine IsZero.of_iso ?_ (Iso.refl _)
   rw [IsZero.iff_id_eq_zero]
@@ -141,7 +141,7 @@ end AlgebraicGeometry.Scheme.Modules
 
 namespace Stacks.Algebraization
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- The zero subsheaf of `M` is the zero submodule over every open. -/
 theorem bot_obj_schemeModules {X : Scheme.{u}} (M : X.Modules) (U : X.Opensᵒᵖ) :
@@ -175,7 +175,7 @@ theorem isZero_restrict_of_idealPowerMultiple_eq_bot {X : Scheme.{u}} (J : X.Ide
     have hs : s ∈ J.ideal U ^ n • (⊤ : Submodule Γ(X, U) Γ(Q, U)) := by
       rw [htop]; exact Submodule.mem_top
     exact hle hs
-  refine Scheme.Modules.isZero_restrict_of_eq_zero O' Q fun V hV s => ?_
+  refine AlgebraicGeometry.Scheme.Modules.isZero_restrict_of_eq_zero O' Q fun V hV s => ?_
   let F : TopCat.Sheaf Ab.{u} X := ⟨Q.presheaf, Q.isSheaf⟩
   refine F.eq_of_locally_eq' (fun U : {U : X.affineOpens // U.val ≤ V} => U.val.val) V
     (fun U => homOfLE U.property) (fun x hx => ?_) s 0 fun U => ?_
@@ -203,7 +203,7 @@ theorem bijective_whiskerRight_restrict_coherentAdicSystems {X : Scheme.{u}}
   let R := Scheme.Modules.restrictFunctor O.ι
   have bij' : ∀ (Y : X.Modules) (m : ℕᵒᵖ), Function.Bijective
       (fun f : Y ⟶ Q.obj.obj m => R.map f) := fun Y m =>
-    Scheme.Modules.bijective_restrictFunctor_map_of_isZero_restrict O O' hcov _ _
+    AlgebraicGeometry.Scheme.Modules.bijective_restrictFunctor_map_of_isZero_restrict O O' hcov _ _
       (isZero_restrict_of_idealPowerMultiple_eq_bot J (m.unop + 1) (Q.obj.obj m)
         (Q.property.2.1 m.unop) O' hdisj)
   have bij := fun m => bij' (P.obj.obj m) m

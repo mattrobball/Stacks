@@ -26,6 +26,7 @@ This module extends `StacksFrontier.CategoryTheory.Triangulated.AdjointsForExact
 * [Stacks Project, Tag 09J1](https://stacks.math.columbia.edu/tag/09J1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 
@@ -75,3 +76,4 @@ theorem isIso_counit_app_of_fullyFaithful_of_ker_eq_zero
 end
 
 end
+end Stacks

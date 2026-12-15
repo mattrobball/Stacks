@@ -70,15 +70,17 @@ source.
 * [Stacks Project, Tag 0ANG](https://stacks.math.columbia.edu/tag/0ANG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AKX at countable indexing.** Let `X` be a formal algebraic space over `S`. Then
 every affine formal algebraic space representable étale over `X` is countably indexed if and
@@ -143,3 +145,4 @@ theorem hasEtaleRefinementOfSourceCover_isCountablyWeaklyAdmissible
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

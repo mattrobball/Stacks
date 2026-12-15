@@ -29,7 +29,7 @@ with `𝔪_V ∩ R = 𝔪_R`). If `x₁, …, x_r ∈ V` have `ℤ`-linearly ind
 
 namespace Stacks.Abhyankar
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 

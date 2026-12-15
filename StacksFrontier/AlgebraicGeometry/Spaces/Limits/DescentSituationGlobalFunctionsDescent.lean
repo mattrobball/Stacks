@@ -72,15 +72,17 @@ This is the reduction already made in
 * [Stacks Project, Tag 03MJ](https://stacks.math.columbia.edu/tag/03MJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -97,9 +99,9 @@ local instance (priority := high) hasPullback_presheaf_descentSituationGlobalFun
 /-- The base change of the spectrum of a ring map along a point of an arbitrary presheaf, in the
 relatively representable form: the property of scheme morphisms transported along the base change
 of `AlgebraicGeometry.Space.presheaf_inverseImage_schemePointsMap`. -/
-theorem presheaf_inverseImage_pullback_fst_schemePointsMap (Q : MorphismProperty Scheme.{u})
-    [Q.IsStableUnderBaseChange] {T T' : Scheme.{u}} (f : T ⟶ T')
-    [AlgebraicGeometry.IsAffineHom f] [LocallyOfFiniteType f] (hf : Q f)
+theorem presheaf_inverseImage_pullback_fst_schemePointsMap (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [Q.IsStableUnderBaseChange] {T T' : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ T')
+    [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.LocallyOfFiniteType f] (hf : Q f)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : F ⟶ schemePoints B S hS T') :
     (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf
       (pullback.fst p (schemePointsMap B S hS f)) := by
@@ -113,38 +115,38 @@ theorem presheaf_inverseImage_pullback_fst_schemePointsMap (Q : MorphismProperty
 relatively representable form. -/
 private theorem presheaf_isAffineHom_pullback_fst_schemePointsMap_Spec_map
     {R R' : CommRingCat.{u}} (φ : R ⟶ R') (hφ : RingHom.FiniteType φ.hom)
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : F ⟶ schemePoints B S hS (Spec R)) :
+    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : F ⟶ schemePoints B S hS (AlgebraicGeometry.Spec R)) :
     (MorphismProperty.inverseImage (@AlgebraicGeometry.IsAffineHom.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
-      (pullback.fst p (schemePointsMap B S hS (Spec.map φ))) := by
-  have _ : LocallyOfFiniteType (Spec.map φ) :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType.{u})).mpr hφ
+      (pullback.fst p (schemePointsMap B S hS (AlgebraicGeometry.Spec.map φ))) := by
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map φ) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})).mpr hφ
   exact presheaf_inverseImage_pullback_fst_schemePointsMap B S hS
-    (@AlgebraicGeometry.IsAffineHom.{u}) (Spec.map φ) inferInstance p
+    (@AlgebraicGeometry.IsAffineHom.{u}) (AlgebraicGeometry.Spec.map φ) inferInstance p
 
 /-- **The base change of a presheaf along the spectrum of a ring map of finite type is affine
 over it.** -/
 theorem isAffineHom_pullback_fst_schemePointsMap_Spec_map {R R' : CommRingCat.{u}} (φ : R ⟶ R')
     (hφ : RingHom.FiniteType φ.hom) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (p : F ⟶ schemePoints B S hS (Spec R)) :
-    IsAffineHom B S hS (pullback.fst p (schemePointsMap B S hS (Spec.map φ))) :=
+    (p : F ⟶ schemePoints B S hS (AlgebraicGeometry.Spec R)) :
+    IsAffineHom B S hS (pullback.fst p (schemePointsMap B S hS (AlgebraicGeometry.Spec.map φ))) :=
   isAffineHom_of_presheaf (presheaf_isAffineHom_pullback_fst_schemePointsMap_Spec_map B S hS φ hφ p)
 
 /-- **The base change of a presheaf along the spectrum of a ring map of finite presentation is
 locally of finite presentation over it.** -/
 theorem isLocallyOfFinitePresentation_pullback_fst_schemePointsMap_Spec_map
     {R R' : CommRingCat.{u}} (φ : R ⟶ R') (hφ : RingHom.FinitePresentation φ.hom)
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : F ⟶ schemePoints B S hS (Spec R)) :
+    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : F ⟶ schemePoints B S hS (AlgebraicGeometry.Spec R)) :
     IsLocallyOfFinitePresentation B S hS
-      (pullback.fst p (schemePointsMap B S hS (Spec.map φ))) := by
-  have hlfp : LocallyOfFinitePresentation (Spec.map φ) :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation.{u})).mpr hφ
+      (pullback.fst p (schemePointsMap B S hS (AlgebraicGeometry.Spec.map φ))) := by
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map φ) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u})).mpr hφ
   refine presheafImpliesHoldsOnEveryEtaleChart_of_etale_precomp B S hS _
     (fun i q hi hq => ?_) _
     (presheaf_inverseImage_pullback_fst_schemePointsMap B S hS
-      (@LocallyOfFinitePresentation.{u}) (Spec.map φ) hlfp p)
-  have _ : Etale i := hi
-  have _ : LocallyOfFinitePresentation q := hq
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) (AlgebraicGeometry.Spec.map φ) hlfp p)
+  have _ : AlgebraicGeometry.Etale i := hi
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation q := hq
   infer_instance
 
 /-- **The base change of an algebraic space along the spectrum of a ring map of finite type is an
@@ -152,10 +154,10 @@ algebraic space.** The base change is representable by objects of the site, henc
 spaces, so Stacks 02YS applies. -/
 theorem isAlgebraicSpace_pullback_schemePointsMap_Spec_map {R R' : CommRingCat.{u}} (φ : R ⟶ R')
     (hφ : RingHom.FiniteType φ.hom) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hF : IsAlgebraicSpace B S hS F) (p : F ⟶ schemePoints B S hS (Spec R)) :
-    IsAlgebraicSpace B S hS (pullback p (schemePointsMap B S hS (Spec.map φ))) := by
+    (hF : IsAlgebraicSpace B S hS F) (p : F ⟶ schemePoints B S hS (AlgebraicGeometry.Spec R)) :
+    IsAlgebraicSpace B S hS (Limits.pullback p (schemePointsMap B S hS (AlgebraicGeometry.Spec.map φ))) := by
   exact AlgebraicGeometry.isAlgebraicSpace_of_isRepresentableByAlgebraicSpaces B S hS
-    (pullback.fst p (schemePointsMap B S hS (Spec.map φ)))
+    (pullback.fst p (schemePointsMap B S hS (AlgebraicGeometry.Spec.map φ)))
     (IsRepresentableByAlgebraicSpaces.of_relativelyRepresentable
       (presheaf_isAffineHom_pullback_fst_schemePointsMap_Spec_map B S hS φ hφ p).rep)
     hF
@@ -167,8 +169,8 @@ change and the algebraic space being algebraic spaces. -/
 theorem isFinitePresentation_pullback_fst_schemePointsMap_Spec_map {R R' : CommRingCat.{u}}
     (φ : R ⟶ R') (hφ : RingHom.FinitePresentation φ.hom)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
-    (p : F ⟶ schemePoints B S hS (Spec R)) :
-    IsFinitePresentation B S hS (pullback.fst p (schemePointsMap B S hS (Spec.map φ))) := by
+    (p : F ⟶ schemePoints B S hS (AlgebraicGeometry.Spec R)) :
+    IsFinitePresentation B S hS (pullback.fst p (schemePointsMap B S hS (AlgebraicGeometry.Spec.map φ))) := by
   have hft := RingHom.FiniteType.of_finitePresentation hφ
   have hPB := isAlgebraicSpace_pullback_schemePointsMap_Spec_map B S hS φ hft hF p
   have haff := isAffineHom_pullback_fst_schemePointsMap_Spec_map B S hS φ hft p
@@ -183,7 +185,7 @@ total scheme is of finite presentation.** Étale morphisms of schemes are locall
 presentation, so the chart condition is Stacks 03XP read on the atlas; quasi-compactness is
 Stacks 073B, part (1), and quasi-separatedness is Stacks 073B, part (2), a quasi-separated
 scheme being a quasi-separated algebraic space by Stacks 03JX. -/
-theorem isFinitePresentation_etaleChart (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isFinitePresentation_etaleChart (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hFqs : IsAbsolutelyQuasiSeparated B S hS hZ F) {U : BigFppfOver B S hS}
     (hUqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj U))
@@ -202,7 +204,7 @@ theorem isFinitePresentation_etaleChart (hZ : B.Contains (⊤_ Scheme.{u}))
 
 namespace DescentSituation
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I]
   [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
 
 /-- **The morphism descent system of the proof of Stacks 07SQ.** Let `D` be a descent situation,
@@ -220,15 +222,15 @@ With `R` a `u`-model of the ring of global functions of the stage, `R'` the pres
 70.5.10.1 in the proof of Stacks 07SQ, read at the chosen stage. -/
 noncomputable def morphismDescentSystemOfSpecMap (hI : #I < B.cutoff.ord.cof)
     {R R' : CommRingCat.{u}} (φ : R ⟶ R') (hφ : RingHom.FinitePresentation φ.hom)
-    (p : D.system.obj (op D.base) ⟶ schemePoints B S hS (Spec R))
+    (p : D.system.obj (op D.base) ⟶ schemePoints B S hS (AlgebraicGeometry.Spec R))
     {U : BigFppfOver B S hS}
     (hUqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj U))
     (hUqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj U))
     {a : yoneda.obj U ⟶ D.system.obj (op D.base)} (ha : IsEtale B S hS a)
-    (f₀ : Over.mk a ⟶ Over.mk (pullback.fst p (schemePointsMap B S hS (Spec.map φ)))) :
+    (f₀ : Over.mk a ⟶ Over.mk (pullback.fst p (schemePointsMap B S hS (AlgebraicGeometry.Spec.map φ)))) :
     MorphismDescentSystem B S hS hZ I :=
   D.morphismDescentSystem hI (Over.mk a)
-    (Over.mk (pullback.fst p (schemePointsMap B S hS (Spec.map φ))))
+    (Over.mk (pullback.fst p (schemePointsMap B S hS (AlgebraicGeometry.Spec.map φ))))
     (isAlgebraicSpace_yoneda B S hS U)
     (isAlgebraicSpace_pullback_schemePointsMap_Spec_map B S hS φ
       (RingHom.FiniteType.of_finitePresentation hφ) (D.algebraicSpace D.base) p)
@@ -248,13 +250,13 @@ of `AlgebraicGeometry.Space.exists_specMap_of_globalHom`, the two verticals of t
 are the left vertical and the bottom edge of the square of Stacks 084U. -/
 noncomputable def morphismDescentSystemOfPresentation (hI : #I < B.cutoff.ord.cof)
     {A : Type u} [CommRing A] {n : ℕ} (g : Fin n → MvPolynomial (Fin n) A)
-    (p : D.system.obj (op D.base) ⟶ schemePoints B S hS (Spec (CommRingCat.of A)))
+    (p : D.system.obj (op D.base) ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of A)))
     {U : BigFppfOver B S hS}
     (hUqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj U))
     (hUqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj U))
     {a : yoneda.obj U ⟶ D.system.obj (op D.base)} (ha : IsEtale B S hS a)
     (f₀ : Over.mk a ⟶ Over.mk (pullback.fst p (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g)))))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g)))))) :
     MorphismDescentSystem B S hS hZ I :=
   D.morphismDescentSystemOfSpecMap hI (CommRingCat.ofHom (presentationStructureHom g))
     (finitePresentation_presentationStructureHom g) p hUqc hUqs ha f₀
@@ -265,15 +267,15 @@ sense of `AlgebraicGeometry.Space.MorphismDescentSituation`, which asks nothing 
 the index. -/
 noncomputable def morphismDescentSituationOfSpecMap
     {R R' : CommRingCat.{u}} (φ : R ⟶ R') (hφ : RingHom.FinitePresentation φ.hom)
-    (p : D.system.obj (op D.base) ⟶ schemePoints B S hS (Spec R))
+    (p : D.system.obj (op D.base) ⟶ schemePoints B S hS (AlgebraicGeometry.Spec R))
     {U : BigFppfOver B S hS}
     (hUqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj U))
     (hUqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj U))
     {a : yoneda.obj U ⟶ D.system.obj (op D.base)} (ha : IsEtale B S hS a)
-    (f₀ : Over.mk a ⟶ Over.mk (pullback.fst p (schemePointsMap B S hS (Spec.map φ)))) :
+    (f₀ : Over.mk a ⟶ Over.mk (pullback.fst p (schemePointsMap B S hS (AlgebraicGeometry.Spec.map φ)))) :
     MorphismDescentSituation B S hS hZ I :=
   D.morphismDescentSituation (Over.mk a)
-    (Over.mk (pullback.fst p (schemePointsMap B S hS (Spec.map φ))))
+    (Over.mk (pullback.fst p (schemePointsMap B S hS (AlgebraicGeometry.Spec.map φ))))
     (isAlgebraicSpace_yoneda B S hS U)
     (isAlgebraicSpace_pullback_schemePointsMap_Spec_map B S hS φ
       (RingHom.FiniteType.of_finitePresentation hφ) (D.algebraicSpace D.base) p)
@@ -289,13 +291,13 @@ the sense of `AlgebraicGeometry.Space.MorphismDescentSituation`, which asks noth
 of the index. -/
 noncomputable def morphismDescentSituationOfPresentation
     {A : Type u} [CommRing A] {n : ℕ} (g : Fin n → MvPolynomial (Fin n) A)
-    (p : D.system.obj (op D.base) ⟶ schemePoints B S hS (Spec (CommRingCat.of A)))
+    (p : D.system.obj (op D.base) ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of A)))
     {U : BigFppfOver B S hS}
     (hUqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj U))
     (hUqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj U))
     {a : yoneda.obj U ⟶ D.system.obj (op D.base)} (ha : IsEtale B S hS a)
     (f₀ : Over.mk a ⟶ Over.mk (pullback.fst p (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g)))))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g)))))) :
     MorphismDescentSituation B S hS hZ I :=
   D.morphismDescentSituationOfSpecMap (CommRingCat.ofHom (presentationStructureHom g))
     (finitePresentation_presentationStructureHom g) p hUqc hUqs ha f₀
@@ -305,3 +307,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

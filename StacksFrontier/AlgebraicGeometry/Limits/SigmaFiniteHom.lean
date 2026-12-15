@@ -54,6 +54,7 @@ union.
 * [Stacks Project, Tag 02RW](https://stacks.math.columbia.edu/tag/02RW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -61,13 +62,14 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {ι : Type u} {Y : ι → Scheme.{u}} {S : Scheme.{u}} (q : ∀ i, Y i ⟶ S)
+variable {ι : Type u} {Y : ι → AlgebraicGeometry.Scheme.{u}} {S : AlgebraicGeometry.Scheme.{u}} (q : ∀ i, Y i ⟶ S)
 
 /-- A locally finite family of morphisms to `S` has only finitely many members whose preimage of
 a given affine open of `S` is nonempty. -/
 theorem finite_preimage_ne_bot_of_locallyFinite
-    (hlf : LocallyFinite fun i ↦ Set.range (q i)) (U : S.Opens) (hU : IsAffineOpen U) :
+    (hlf : LocallyFinite fun i ↦ Set.range (q i)) (U : S.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     {i : ι | (q i ⁻¹ᵁ U) ≠ ⊥}.Finite := by
   refine (hlf.finite_nonempty_inter_compact hU.isCompact).subset fun i hi ↦ ?_
   obtain ⟨y, hy⟩ := (Opens.ne_bot_iff_nonempty (q i ⁻¹ᵁ U)).mp hi
@@ -75,36 +77,36 @@ theorem finite_preimage_ne_bot_of_locallyFinite
 
 /-- A coproduct of affine morphisms to a common target is affine, provided the family of images
 is locally finite. -/
-theorem isAffineHom_sigmaDesc_of_locallyFinite [∀ i, IsAffineHom (q i)]
+theorem isAffineHom_sigmaDesc_of_locallyFinite [∀ i, AlgebraicGeometry.IsAffineHom (q i)]
     (hlf : LocallyFinite fun i ↦ Set.range (q i)) :
-    IsAffineHom (Sigma.desc q) := by
+    AlgebraicGeometry.IsAffineHom (Sigma.desc q) := by
   classical
   constructor
   intro U hU
   set O : ι → (∐ Y).Opens := fun i ↦ Sigma.ι Y i ''ᵁ (q i ⁻¹ᵁ U) with hO
   set s : Set ι := {i | (Set.range (q i) ∩ (U : Set S)).Nonempty} with hs
   have hfin : s.Finite := hlf.finite_nonempty_inter_compact hU.isCompact
-  have haff : ∀ i, IsAffineOpen (O i) := fun i ↦
+  have haff : ∀ i, AlgebraicGeometry.IsAffineOpen (O i) := fun i ↦
     (hU.preimage (q i)).image_of_isOpenImmersion (Sigma.ι Y i)
   have hdisj : s.Pairwise (Function.onFun Disjoint O) := fun i _ j _ hij ↦
-    (disjoint_opensRange_sigmaι Y i j hij).mono
-      (Scheme.Hom.image_le_opensRange _ _) (Scheme.Hom.image_le_opensRange _ _)
+    (AlgebraicGeometry.disjoint_opensRange_sigmaι Y i j hij).mono
+      (AlgebraicGeometry.Scheme.Hom.image_le_opensRange _ _) (AlgebraicGeometry.Scheme.Hom.image_le_opensRange _ _)
   have heq : Sigma.desc q ⁻¹ᵁ U = ⨆ i ∈ s, O i := by
     ext x
-    obtain ⟨⟨i, y⟩, rfl⟩ := (sigmaMk Y).surjective x
-    simp only [Opens.coe_iSup, Set.mem_iUnion, sigmaMk_mk]
+    obtain ⟨⟨i, y⟩, rfl⟩ := (AlgebraicGeometry.sigmaMk Y).surjective x
+    simp only [Opens.coe_iSup, Set.mem_iUnion, AlgebraicGeometry.sigmaMk_mk]
     constructor
     · intro hx
-      have hy : q i y ∈ U := by simpa [← Scheme.Hom.comp_apply] using hx
+      have hy : q i y ∈ U := by simpa [← AlgebraicGeometry.Scheme.Hom.comp_apply] using hx
       exact ⟨i, ⟨q i y, ⟨y, rfl⟩, hy⟩, ⟨y, hy, rfl⟩⟩
     · rintro ⟨j, -, y', hy', hxy⟩
       change (Sigma.desc q) (Sigma.ι Y i _) ∈ U
       rw [← hxy]
       change (Sigma.desc q) (Sigma.ι Y j y') ∈ U
-      rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
       exact hy'
   rw [heq]
-  exact IsAffineOpen.biSup_of_disjoint hfin (fun i _ ↦ haff i) hdisj
+  exact AlgebraicGeometry.IsAffineOpen.biSup_of_disjoint hfin (fun i _ ↦ haff i) hdisj
 
 /-- A coproduct of integral morphisms to a common target is integral, provided the family of
 images is locally finite.
@@ -113,9 +115,9 @@ This is `AlgebraicGeometry.isIntegralHom_sigmaDesc` with its local-finiteness hy
 topological form.
 
 See [Stacks, Tag 01WM](https://stacks.math.columbia.edu/tag/01WM) for integral morphisms. -/
-theorem isIntegralHom_sigmaDesc_of_locallyFinite [∀ i, IsIntegralHom (q i)]
+theorem isIntegralHom_sigmaDesc_of_locallyFinite [∀ i, AlgebraicGeometry.IsIntegralHom (q i)]
     (hlf : LocallyFinite fun i ↦ Set.range (q i)) :
-    IsIntegralHom (Sigma.desc q) :=
+    AlgebraicGeometry.IsIntegralHom (Sigma.desc q) :=
   isIntegralHom_sigmaDesc q (finite_preimage_ne_bot_of_locallyFinite q hlf)
 
 /-- A coproduct of finite morphisms to a common target is finite, provided the family of images
@@ -126,16 +128,17 @@ Since a closed immersion is finite, this applies to a locally finite family of c
 of a scheme.
 
 See [Stacks, Tag 01WG](https://stacks.math.columbia.edu/tag/01WG) for finite morphisms. -/
-theorem isFinite_sigmaDesc_of_locallyFinite [∀ i, IsFinite (q i)]
+theorem isFinite_sigmaDesc_of_locallyFinite [∀ i, AlgebraicGeometry.IsFinite (q i)]
     (hlf : LocallyFinite fun i ↦ Set.range (q i)) :
-    IsFinite (Sigma.desc q) := by
-  have hint : IsIntegralHom (Sigma.desc q) := isIntegralHom_sigmaDesc_of_locallyFinite q hlf
-  have hlocal : IsZariskiLocalAtSource @LocallyOfFiniteType :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
-  have hft : LocallyOfFiniteType (Sigma.desc q) :=
-    IsZariskiLocalAtSource.sigmaDesc (P := @LocallyOfFiniteType) fun i ↦ inferInstance
-  exact (IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mpr ⟨hint, hft⟩
+    AlgebraicGeometry.IsFinite (Sigma.desc q) := by
+  have hint : AlgebraicGeometry.IsIntegralHom (Sigma.desc q) := isIntegralHom_sigmaDesc_of_locallyFinite q hlf
+  have hlocal : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.LocallyOfFiniteType :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+  have hft : AlgebraicGeometry.LocallyOfFiniteType (Sigma.desc q) :=
+    AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.LocallyOfFiniteType) fun i ↦ inferInstance
+  exact (AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mpr ⟨hint, hft⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

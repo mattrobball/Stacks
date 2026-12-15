@@ -90,7 +90,7 @@ namespace CategoryTheory.Functor
 /-- **An additive functor killing `F` kills every finite product of copies of `F`.** A limit fan
 over `Fin n` of copies of `F` is a biproduct, whose identity is the sum of the composites through
 the copies of `F`; the functor sends each of them through the zero object `E F`. -/
-theorem isZero_obj_of_isLimit_fan {A D : Type*} [Category A] [Preadditive A]
+theorem _root_.Stacks.CategoryTheory.Functor.isZero_obj_of_isLimit_fan {A D : Type*} [Category A] [Preadditive A]
     [HasFiniteProducts A] [Category D] [Preadditive D] (E : A ⥤ D) [E.Additive]
     {F P : A} {n : ℕ} (π : Fin n → (P ⟶ F)) (hP : IsLimit (Fan.mk P π))
     (hF : IsZero (E.obj F)) : IsZero (E.obj P) := by

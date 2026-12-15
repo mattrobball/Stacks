@@ -112,10 +112,10 @@ theorem range_subschemeι_componentIdealSheafData (Z : irreducibleComponents X) 
 
 /-- An irreducible component with its reduced structure is integral. -/
 theorem isIntegral_componentIdealSheafData (Z : irreducibleComponents X) :
-    IsIntegral (componentIdealSheafData Z).subscheme :=
+    AlgebraicGeometry.IsIntegral (componentIdealSheafData Z).subscheme :=
   (isIntegral_iff_irreducibleSpace_and_isReduced _).2
     ⟨Subtype.irreducibleSpace Z.property.1,
-      Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _⟩
+      AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _⟩
 
 /-- The dimension of an irreducible component is at most that of the ambient scheme. -/
 theorem topologicalKrullDim_componentIdealSheafData_le (Z : irreducibleComponents X) :
@@ -134,15 +134,15 @@ theorem isAffine_componentIdealSheafData (k : Type u) [Field k]
   set r := (componentIdealSheafData Z).subschemeι
   have hdimC : topologicalKrullDim C ≤ 1 :=
     (topologicalKrullDim_componentIdealSheafData_le Z).trans hdim
-  have _ : IsIntegral C := isIntegral_componentIdealSheafData Z
+  have _ : AlgebraicGeometry.IsIntegral C := isIntegral_componentIdealSheafData Z
   have _ : LocallyOfFiniteType (r ≫ f) := locallyOfFiniteType_comp r f
   rcases eq_or_lt_of_le hdimC with hdim1 | hdim0
-  · have hcurve : IsCurve k (r ≫ f) :=
+  · have hcurve : AlgebraicGeometry.IsCurve k (r ≫ f) :=
       { toIsVariety := { }
         topologicalKrullDim_eq_one := hdim1 }
-    rcases isAffine_or_isProjectiveMorphism k (r ≫ f) with h | h
+    rcases AlgebraicGeometry.isAffine_or_isProjectiveMorphism k (r ≫ f) with h | h
     · exact h
-    · exact absurd (isProper_of_isProjectiveMorphism (r ≫ f) h) (hprop hdim1)
+    · exact absurd (AlgebraicGeometry.isProper_of_isProjectiveMorphism (r ≫ f) h) (hprop hdim1)
   · have hzero : topologicalKrullDim C = 0 := by
       refine le_antisymm (dimension_le_zero_of_lt_one hdim0) ?_
       have _ : IrreducibleSpace C := Subtype.irreducibleSpace Z.property.1
@@ -150,7 +150,7 @@ theorem isAffine_componentIdealSheafData (k : Type u) [Field k]
       have _ : Nonempty (IrreducibleCloseds C) :=
         ⟨⟨closure {x}, isIrreducible_singleton.closure, isClosed_closure⟩⟩
       exact Order.krullDim_nonneg
-    exact isAffine_of_finiteType_of_dimension_zero k (r ≫ f) hzero
+    exact AlgebraicGeometry.isAffine_of_finiteType_of_dimension_zero k (r ≫ f) hzero
 
 /-! ### Tag 0A28 -/
 
@@ -163,7 +163,7 @@ theorem isAffine_of_topologicalKrullDim_le_one_of_forall_not_isProper (k : Type 
         ¬ IsProper ((componentIdealSheafData Z).subschemeι ≫ f)) :
     IsAffine X := by
   classical
-  have _ : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have _ : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
   have hfinite : (irreducibleComponents X).Finite := finite_irreducibleComponents_of_isNoetherian
   have _ : Finite (irreducibleComponents X) := hfinite.to_subtype
   have _ : Fintype (irreducibleComponents X) := Fintype.ofFinite _
@@ -202,7 +202,7 @@ forbids; a zero-dimensional component is affine by [Stacks, Tag 06LH]. The compo
 finitely many, their coproduct is affine, and the induced morphism to `X` is finite and
 surjective, so [Stacks, Tag 01YQ] makes `X` affine. -/
 @[stacks 0A28]
-theorem isAffine_of_topologicalKrullDim_le_one_of_forall_component_not_isProper
+theorem _root_.Stacks.AlgebraicGeometry.isAffine_of_topologicalKrullDim_le_one_of_forall_component_not_isProper
     (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
     [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]

@@ -65,9 +65,10 @@ is the variety form of the product theorem that the library carries.
 * [Stacks Project, Tag 01J3](https://stacks.math.columbia.edu/tag/01J3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -83,8 +84,8 @@ and quasi-compact. -/
 public instance isVariety_projectiveSpaceOfModuleToSpec :
     IsVariety k (projectiveSpaceOfModuleToSpec k V) := by
   have := isProper_projectiveSpaceOfModuleToSpec k V
-  have : IsReduced (projectiveSpaceOfModule k V) := isReduced_projectiveSpaceOfModule k V
-  have : IsIntegral (projectiveSpaceOfModule k V) :=
+  have : AlgebraicGeometry.IsReduced (projectiveSpaceOfModule k V) := isReduced_projectiveSpaceOfModule k V
+  have : AlgebraicGeometry.IsIntegral (projectiveSpaceOfModule k V) :=
     isIntegral_of_irreducibleSpace_of_isReduced _
   constructor
 
@@ -102,10 +103,10 @@ public theorem isVariety_closedSubschemeOfToSpec
     infer_instance
   have : IrreducibleSpace (closedSubschemeOf k V X hX) :=
     irreducibleSpace_vanishingIdeal_subscheme X hX hXirr
-  have : IsReduced (closedSubschemeOf k V X hX) :=
-    inferInstanceAs (IsReduced (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.IsReduced (closedSubschemeOf k V X hX) :=
+    inferInstanceAs (AlgebraicGeometry.IsReduced (Scheme.IdealSheafData.vanishingIdeal
       (⟨X, hX⟩ : Closeds (projectiveSpaceOfModule k V))).subscheme)
-  have : IsIntegral (closedSubschemeOf k V X hX) :=
+  have : AlgebraicGeometry.IsIntegral (closedSubschemeOf k V X hX) :=
     isIntegral_of_irreducibleSpace_of_isReduced _
   constructor
 
@@ -114,7 +115,7 @@ a product of two varieties over an algebraically closed field and so a variety i
 0AZM. -/
 public theorem isReduced_lineProductConstantProd
     (X : Set (projectiveSpaceOfModule k V)) (hX : IsClosed X) (hXirr : IsIrreducible X) :
-    IsReduced (lineProductConstantProd k V W X hX) := by
+    AlgebraicGeometry.IsReduced (lineProductConstantProd k V W X hX) := by
   have := isVariety_closedSubschemeOfToSpec k V X hX hXirr
   have := isVariety_pullback k (projectiveSpaceOfModuleToSpec k W)
     (closedSubschemeOfToSpec k V X hX)
@@ -132,10 +133,10 @@ public theorem comap_vanishingIdeal_lineProductPoint
         (⟨lineProductConstant k V W X, isClosed_lineProductConstant k V W X hX⟩ :
           Closeds (lineProduct k V W)) := by
   have := isReduced_lineProductConstantProd k V W X hX hXirr
-  have : IsReduced ((Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.IsReduced ((Scheme.IdealSheafData.vanishingIdeal
       (⟨X, hX⟩ : Closeds (projectiveSpaceOfModule k V))).comap
         (lineProductPoint k V W)).subscheme :=
-    ObjectProperty.prop_of_iso IsReduced
+    ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced
       ((Scheme.IdealSheafData.vanishingIdeal
         (⟨X, hX⟩ : Closeds (projectiveSpaceOfModule k V))).comapIso
           (lineProductPoint k V W) ≪≫ lineProductConstantIso k V W X hX).symm inferInstance
@@ -171,3 +172,4 @@ public theorem comap_vanishingIdeal_lineProductConstant
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

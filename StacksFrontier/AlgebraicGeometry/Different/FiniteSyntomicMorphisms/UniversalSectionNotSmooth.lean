@@ -40,19 +40,21 @@ nonzero nilpotent element once `d ≥ 2`.
 * [Stacks Project, Tag 033B](https://stacks.math.columbia.edu/tag/033B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry.FiniteFreeAlgebra Polynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry.FiniteFreeAlgebra _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For `d ≥ 2` the morphism `V_d = pi_d^{-1}(U_d) ⟶ U_d`, the restriction of the universal finite
 free family of rank `d` (Tag 0FKZ) over the open `U_d` of Tag 0FL0, is not smooth. -/
 theorem not_smooth_universalFamily_restrict_universalSyntomicOpen (d : ℕ) [NeZero d]
     (hd : 2 ≤ d) :
-    ¬ Smooth (universalFamily.{u} d (universalAlgebraStructure d) ∣_
+    ¬ AlgebraicGeometry.Smooth (universalFamily.{u} d (universalAlgebraStructure d) ∣_
       universalSyntomicOpen.{u} d) := by
   intro hsm
   -- the algebra `R[x]/(x^d)` on its power basis
@@ -76,21 +78,21 @@ theorem not_smooth_universalFamily_restrict_universalSyntomicOpen (d : ℕ) [NeZ
     have := Stacks.FormsTrace.syntomic_adjoinRoot R P hP
     exact Stacks.SyntomicLocus.Algebra.Syntomic.of_algEquiv (algEquivCarrierOfBasis b hb)
   have hg := (Stacks.FormsTrace.syntomic_tableOfHom_iff (ofBasis b hb).classify).mp hsyn
-  have hr : Set.range (Spec.map (CommRingCat.ofHom ((ofBasis b hb).classify.comp
+  have hr : Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((ofBasis b hb).classify.comp
       (ULift.ringEquiv.toRingHom : ULift.{u} (universalRing d) →+* universalRing d)))).base ⊆
       Set.range (universalSyntomicOpen.{u} d).ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨t, rfl⟩
     exact hg t
   set π := universalFamily.{u} d (universalAlgebraStructure d) with hπ
   set ι := (universalSyntomicOpen.{u} d).ι with hι
-  set ĝ := IsOpenImmersion.lift ι _ hr with hĝ
-  have hfac : ĝ ≫ ι = _ := IsOpenImmersion.lift_fac ι _ hr
+  set ĝ := AlgebraicGeometry.IsOpenImmersion.lift ι _ hr with hĝ
+  have hfac : ĝ ≫ ι = _ := AlgebraicGeometry.IsOpenImmersion.lift_fac ι _ hr
   -- the base change of the universal family along that point is smooth
-  have h1 : Smooth (pullback.snd π ι) := by
-    rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict]
+  have h1 : AlgebraicGeometry.Smooth (pullback.snd π ι) := by
+    rw [← AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict]
     infer_instance
-  have h2 : Smooth (pullback.snd π (ĝ ≫ ι)) := by
+  have h2 : AlgebraicGeometry.Smooth (pullback.snd π (ĝ ≫ ι)) := by
     rw [show pullback.snd π (ĝ ≫ ι) = (pullbackLeftPullbackSndIso π ι ĝ).inv ≫
       pullback.snd (pullback.snd π ι) ĝ by simp]
     infer_instance
@@ -98,7 +100,7 @@ theorem not_smooth_universalFamily_restrict_universalSyntomicOpen (d : ℕ) [NeZ
   -- so `R[x]/(x^d)` is smooth over `R`, hence reduced
   have hsmR : Algebra.Smooth R (Carrier (tableOfHom (ofBasis b hb).classify)) :=
     RingHom.smooth_algebraMap.mp
-      ((Stacks.FormsTrace.universalFamily_pullback_snd_iff (P := @Smooth)
+      ((Stacks.FormsTrace.universalFamily_pullback_snd_iff (P := @AlgebraicGeometry.Smooth)
         (ofBasis b hb).classify).mp h2)
   have hred : _root_.IsReduced (Carrier (tableOfHom (ofBasis b hb).classify)) :=
     Algebra.isReduced_of_smooth R _
@@ -123,8 +125,8 @@ pi_d of rank d of Tag 0FKZ and the open U_d of Tag 0FL0; and for d ≥ 2 the mor
 the restriction of pi_d over U_d, is not smooth. The deformation problem of the remark is \
 Algebra.exists_finite_syntomic_section_lift."]
 theorem universalSyntomicPreimage_smooth_and_not_smooth_restrict (d : ℕ) [NeZero d] :
-    Smooth (specZIsTerminal.from (universalSyntomicPreimage d).toScheme) ∧
-      (2 ≤ d → ¬ Smooth (universalFamily d (universalAlgebraStructure d) ∣_
+    AlgebraicGeometry.Smooth (AlgebraicGeometry.specZIsTerminal.from (universalSyntomicPreimage d).toScheme) ∧
+      (2 ≤ d → ¬ AlgebraicGeometry.Smooth (universalFamily d (universalAlgebraStructure d) ∣_
         universalSyntomicOpen d)) :=
   ⟨universalSyntomicPreimage_smooth d,
     not_smooth_universalFamily_restrict_universalSyntomicOpen d⟩
@@ -132,3 +134,4 @@ theorem universalSyntomicPreimage_smooth_and_not_smooth_restrict (d : ℕ) [NeZe
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -42,6 +42,7 @@ argument it follows; only the cofinality statement depends on the topology.
 * [Stacks Project, Tag 00X6](https://stacks.math.columbia.edu/tag/00X6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -53,7 +54,7 @@ attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.EtaleSlice Stacks.AffineSiteBaseChange
 open Stacks.ModulesOnACategory.QuasiCoherentEquivalence
 open Stacks.ModulesOnACategory.ChaoticComparison
@@ -62,11 +63,12 @@ open Stacks.Cohomology.SubsiteQuasiCoherentEquivalence
 
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 namespace AffineCategory
 
@@ -74,13 +76,13 @@ namespace AffineCategory
 lying over a Zariski covering of affine schemes.** The image sieve downstairs is a covering sieve
 of the big affine Zariski site, which contains a standard Zariski covering; its members are lifted
 back to `𝒳_{affine}` along the structure functor, which is fibred in groupoids. -/
-theorem exists_finite_zariski_covering (hp : p.IsFiberedInGroupoids)
+theorem exists_finite_zariski_covering (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {x : AffineCategory B S hS p} (T : Sieve x)
     (hT : T ∈ associatedAffineTopology B S hS p
       (BigAffineZariski.topology B.toBigZariskiSite S hS) x) :
     ∃ E : PreZeroHypercover.{u + 1} x, Finite E.I₀ ∧
       (E.map (toScheme B S hS p)).presieve₀ ∈
-        Scheme.precoverage @IsOpenImmersion ((toScheme B S hS p).obj x) ∧
+        AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS p).obj x) ∧
       E.sieve₀ ∈ associatedAffineTopology B S hS p
         (BigAffineZariski.topology B.toBigZariskiSite S hS) x ∧
       E.sieve₀ ≤ T := by
@@ -88,9 +90,9 @@ theorem exists_finite_zariski_covering (hp : p.IsFiberedInGroupoids)
   let q := toAffine B S hS p
   let L := BigAffineFppf.toScheme B S hS
   have hq := isFiberedInGroupoids_toAffine B S hS p hp
-  have hT' := (Functor.mem_inheritedTopology_iff_functorPushforward q
+  have hT' := (CategoryTheory.Functor.mem_inheritedTopology_iff_functorPushforward q
     (BigAffineZariski.topology B.toBigZariskiSite S hS) hq T).1 hT
-  obtain ⟨D₀, hD, hle⟩ := exists_covering_refining_sieve
+  obtain ⟨D₀, hD, hle⟩ := CategoryTheory.exists_covering_refining_sieve
     (BigAffineZariski.IsCovering B.toBigZariskiSite S hS)
     (BigAffineZariski.precoverage B.toBigZariskiSite S hS)
     (fun {_ _} hR => by obtain ⟨E, rfl, hE⟩ := hR; exact ⟨E, hE, rfl⟩)
@@ -99,9 +101,9 @@ theorem exists_finite_zariski_covering (hp : p.IsFiberedInGroupoids)
   have hcov : D.sieve₀ ∈ BigAffineZariski.topology B.toBigZariskiSite S hS (q.obj x) :=
     Precoverage.generate_mem_toGrothendieck ⟨D₀, rfl, hD⟩
   obtain ⟨hzar, hstd⟩ := hD.2
-  have hzar' : (D.map L).presieve₀ ∈ Scheme.precoverage @IsOpenImmersion (L.obj (q.obj x)) :=
+  have hzar' : (D.map L).presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.IsOpenImmersion (L.obj (q.obj x)) :=
     hzar
-  obtain ⟨hsurj, hopen⟩ := (Scheme.presieve₀_mem_precoverage_iff (D.map L)).mp hzar'
+  obtain ⟨hsurj, hopen⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (D.map L)).mp hzar'
   have hmem : ∀ k : D.I₀, ∃ (y : AffineCategory B S hS p) (g : y ⟶ x) (h : D.X k ⟶ q.obj y),
       T g ∧ D.f k = h ≫ q.map g := fun k => hle _ _ (Presieve.ofArrows.mk k)
   choose y g h hg hfac using hmem
@@ -116,23 +118,23 @@ theorem exists_finite_zariski_covering (hp : p.IsFiberedInGroupoids)
     simp
   let E : PreZeroHypercover.{u + 1} x := ⟨D.I₀, z, fun k => φ k ≫ g k⟩
   refine ⟨E, hstd.1, ?_, ?_, ?_⟩
-  · refine (Scheme.presieve₀_mem_precoverage_iff (E.map (toScheme B S hS p))).mpr ⟨?_, ?_⟩
+  · refine (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (E.map (toScheme B S hS p))).mpr ⟨?_, ?_⟩
     · intro a
       obtain ⟨k, b, rfl⟩ := hsurj a
       have := hφ k
       let c := L.map (eqToHom (IsHomLift.domain_eq q (h k) (φ k)))
-      obtain ⟨d, rfl⟩ := (inferInstance : Surjective c).surj b
+      obtain ⟨d, rfl⟩ := (inferInstance : AlgebraicGeometry.Surjective c).surj b
       refine ⟨k, d, ?_⟩
       change (L.map (q.map (φ k ≫ g k))) d = _
-      rw [hmap k, L.map_comp, Scheme.Hom.comp_apply]
+      rw [hmap k, L.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
       rfl
     · intro k
-      change IsOpenImmersion (L.map (q.map (φ k ≫ g k)))
+      change AlgebraicGeometry.IsOpenImmersion (L.map (q.map (φ k ≫ g k)))
       rw [hmap k, L.map_comp]
       have := hopen k
-      change IsOpenImmersion (L.map (D.f k)) at this
+      change AlgebraicGeometry.IsOpenImmersion (L.map (D.f k)) at this
       infer_instance
-  · apply (Functor.mem_inheritedTopology_iff_functorPushforward q _ hq _).mpr
+  · apply (CategoryTheory.Functor.mem_inheritedTopology_iff_functorPushforward q _ hq _).mpr
     refine GrothendieckTopology.superset_covering _ ?_ hcov
     rintro _ _ ⟨_, a, _, ⟨k⟩, rfl⟩
     have := hφ k
@@ -150,13 +152,13 @@ end AffineCategory
 
 /-- The underlying affine scheme of an object of the lifted Zariski affine site `X↑`. -/
 abbrev zariskiAffineLiftedToScheme :
-    (zariskiAffineLiftedSite.{u, v, w, t} B S hS p hp).C ⥤ Scheme.{u} :=
+    (zariskiAffineLiftedSite.{u, v, w, t} B S hS p hp).C ⥤ AlgebraicGeometry.Scheme.{u} :=
   AsSmall.down ⋙ AffineCategory.toScheme B S hS p
 
 /-- The underlying schemes of the objects of the lifted Zariski affine site are affine. -/
 theorem isAffine_zariskiAffineLiftedToScheme_obj
     (x : (zariskiAffineLiftedSite.{u, v, w, t} B S hS p hp).C) :
-    IsAffine ((zariskiAffineLiftedToScheme.{u, v, w, t} B S hS p hp).obj x) :=
+    AlgebraicGeometry.IsAffine ((zariskiAffineLiftedToScheme.{u, v, w, t} B S hS p hp).obj x) :=
   AffineCategory.isAffine_toScheme_obj B S hS p _
 
 attribute [local instance] AlgebraicGeometry.Stack.isAffine_zariskiAffineLiftedToScheme_obj
@@ -196,8 +198,8 @@ theorem isEtaleCofinal_zariskiAffineLiftedSite :
         (E.map (AffineCategory.toScheme B S hS p)).presieve₀ := by
       rw [PreZeroHypercover.presieve₀_map, PreZeroHypercover.presieve₀_map,
         E.presieve₀_reindex ε]
-    exact Scheme.precoverage_mono
-      (fun _ _ f (_ : IsOpenImmersion f) => (inferInstance : Etale f)) _ (hpr ▸ hzar)
+    exact AlgebraicGeometry.Scheme.precoverage_mono
+      (fun _ _ f (_ : AlgebraicGeometry.IsOpenImmersion f) => (inferInstance : AlgebraicGeometry.Etale f)) _ (hpr ▸ hzar)
   · rw [PreZeroHypercover.sieve₀, Sieve.generate_le_iff]
     rintro _ _ ⟨i⟩
     obtain ⟨Z, g, h, hg, hfac⟩ := hle _ (Sieve.le_generate _ _ _ ⟨ε i⟩)
@@ -273,7 +275,7 @@ def zariskiAffineLiftedEtaleSliceHom :
     haveI := preservesPullbacks_zariskiAffineLiftedToScheme.{u, v, w, t} B S hS p hp
     haveI := zariskiAffineLiftedEtaleSlice_isContinuous.{u, v, w, t} B S hS p hp x
     haveI := preservesPullbacks_ι (zariskiAffineLiftedToScheme.{u, v, w, t} B S hS p hp) x
-    Functor.isMorphismOfSites_of_isTerminal _ _ _ (isTerminal _ x) (isTerminal_ι_obj _ x)
+    CategoryTheory.Functor.isMorphismOfSites_of_isTerminal _ _ _ (isTerminal _ x) (isTerminal_ι_obj _ x)
   fsharp := 𝟙 _
 
 /-- The structure map of the morphism of ringed sites `X↑/x ⟶ X↑_{x, ét}` is an isomorphism. -/
@@ -286,7 +288,7 @@ attribute [local instance] AlgebraicGeometry.Stack.zariskiAffineLiftedEtaleSlice
 /-- The underlying scheme functor of the small étale site of an object of the lifted Zariski
 affine site. -/
 abbrev zariskiAffineLiftedEtaleSliceToScheme :
-    (zariskiAffineLiftedEtaleSlice.{u, v, w, t} B S hS p hp x).C ⥤ Scheme.{u} :=
+    (zariskiAffineLiftedEtaleSlice.{u, v, w, t} B S hS p hp x).C ⥤ AlgebraicGeometry.Scheme.{u} :=
   Stacks.EtaleSlice.toScheme (zariskiAffineLiftedToScheme.{u, v, w, t} B S hS p hp) x
 
 /-- The ring transport from the global functions of the underlying affine schemes to the
@@ -318,7 +320,7 @@ attribute [local instance]
 
 private theorem isAffine_zariskiAffineLiftedEtaleSliceToScheme_hp
     (Y : (zariskiAffineLiftedEtaleSlice.{u, v, w, t} B S hS p hp x).C) :
-    IsAffine ((zariskiAffineLiftedEtaleSliceToScheme.{u, v, w, t} B S hS p hp x).obj Y) :=
+    AlgebraicGeometry.IsAffine ((zariskiAffineLiftedEtaleSliceToScheme.{u, v, w, t} B S hS p hp x).obj Y) :=
   isAffine_zariskiAffineLiftedToScheme_obj.{u, v, w, t} B S hS p hp _
 
 attribute [local instance] AlgebraicGeometry.Stack.isAffine_zariskiAffineLiftedEtaleSliceToScheme_hp
@@ -354,7 +356,7 @@ theorem isPushout_zariskiAffineLiftedEtaleSlice_map
   have hpb := Functor.map_isPullback
     (zariskiAffineLiftedEtaleSliceToScheme.{u, v, w, t} B S hS p hp x)
     (IsPullback.of_hasPullback f h)
-  have h₂ := isPushout_appTop_of_isPullback hpb
+  have h₂ := AlgebraicGeometry.isPushout_appTop_of_isPullback hpb
   exact CommRingCat.isPushout_ulift.{u, max v w t} h₂
 
 end EtaleSlice
@@ -398,7 +400,7 @@ theorem isSheaf_of_isCartesianPresheaf_zariskiAffineLiftedEtaleSlice
   have : PreservesLimitsOfShape WalkingCospan
       (Over.forget U ⋙ zariskiAffineLiftedEtaleSliceToScheme.{u, v, w, t} B S hS p hp x) :=
     comp_preservesLimitsOfShape _ _
-  have : ∀ Y, IsAffine ((Over.forget U ⋙
+  have : ∀ Y, AlgebraicGeometry.IsAffine ((Over.forget U ⋙
       zariskiAffineLiftedEtaleSliceToScheme.{u, v, w, t} B S hS p hp x).obj Y) :=
     fun Y => isAffine_zariskiAffineLiftedToScheme_obj.{u, v, w, t} B S hS p hp _
   exact isSheaf_of_isCartesianPresheaf_of_ringTransport.{u, max v w t}
@@ -417,7 +419,7 @@ theorem isZero_rightDerived_evaluation_zariskiAffineLiftedEtaleSlice
       (zariskiAffineLiftedEtaleSlice.{u, v, w, t} B S hS p hp x).O))
     (hG : IsCartesianPresheaf G.val)
     (U : (zariskiAffineLiftedEtaleSlice.{u, v, w, t} B S hS p hp x).C) (n : ℕ) (hn : 0 < n) :
-    IsZero (((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
+    IsZero (((_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
       (zariskiAffineLiftedEtaleSlice.{u, v, w, t} B S hS p hp x).O) (op U)).rightDerived n).obj
         G) := by
   exact isZero_rightDerived_evaluation_of_ringTransport.{u, max v w t}
@@ -437,7 +439,7 @@ theorem isIso_comparison_of_zariskiEtaleCover
     {I : Type*} [Finite I] (obj : I → (zariskiAffineLiftedSite.{u, v, w, t} B S hS p hp).C)
     (π : ∀ i, obj i ⟶ x)
     (hπ : Sieve.ofArrows obj π ∈ (zariskiAffineLiftedSite.{u, v, w, t} B S hS p hp).J x)
-    (het : ∀ i, Etale ((zariskiAffineLiftedToScheme.{u, v, w, t} B S hS p hp).map (π i)))
+    (het : ∀ i, AlgebraicGeometry.Etale ((zariskiAffineLiftedToScheme.{u, v, w, t} B S hS p hp).map (π i)))
     (L : DerivedCategory (SheafOfModules.{max v w u t}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (zariskiAffineLiftedSite.{u, v, w, t} B S hS p hp).O))) :
@@ -470,11 +472,11 @@ theorem isIso_comparison_of_zariskiEtaleCover
   have : g.u.IsCocontinuous Sm.J (X.over x).J :=
     zariskiAffineLiftedEtaleSlice_isCocontinuous.{u, v, w, t} B S hS p hp x
   let ts : I → Sm.C := fun i => ⟨Over.mk (π i ≫ (Over.mk (𝟙 x)).hom), by
-    change Etale (Lx.map (π i ≫ 𝟙 x))
+    change AlgebraicGeometry.Etale (Lx.map (π i ≫ 𝟙 x))
     rw [Category.comp_id]
     exact het i⟩
-  let q : ∀ i, ts i ⟶ terminal Lx x := fun i => ObjectProperty.homMk (Over.homMk (π i))
-  have hcov : Sieve.ofArrows ts q ∈ Sm.J (terminal Lx x) := by
+  let q : ∀ i, ts i ⟶ EtaleSlice.terminal Lx x := fun i => ObjectProperty.homMk (Over.homMk (π i))
+  have hcov : Sieve.ofArrows ts q ∈ Sm.J (EtaleSlice.terminal Lx x) := by
     refine ofArrows_mem_topology x
       (isEtaleCofinal_zariskiAffineLiftedSite.{u, v, w, t} B S hS p hp) ts q ?_
     rw [GrothendieckTopology.mem_over_iff]
@@ -499,3 +501,5 @@ theorem isIso_comparison_of_zariskiEtaleCover
 end Descent
 
 end AlgebraicGeometry.Stack
+end
+end Stacks

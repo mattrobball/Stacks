@@ -428,28 +428,28 @@ presentation over a locally Noetherian base. -/
   sga "1 IX 4.10" "closed immersions",
   sga "1 IX 4.7" "special case",
   sga "3 V 6.1" "special case"]
-theorem finitePresentation_subschemeι_of_isLocallyNoetherian [IsLocallyNoetherian Y]
-    (I : Y.IdealSheafData) : FinitePresentation I.subschemeι :=
-  finitePresentation_of_finiteType I.subschemeι
+theorem _root_.Stacks.AlgebraicGeometry.finitePresentation_subschemeι_of_isLocallyNoetherian [IsLocallyNoetherian Y]
+    (I : Y.IdealSheafData) : Stacks.AlgebraicGeometry.FinitePresentation I.subschemeι :=
+  Stacks.AlgebraicGeometry.finitePresentation_of_finiteType I.subschemeι
 
 /-- **Properties, Tag 01PG at a sheaf of ideals, for a locally Noetherian scheme.** A
 quasi-coherent sheaf of ideals on a locally Noetherian scheme is the supremum of the sheaves of
 ideals below it cutting out finite-presentation closed subschemes — trivially so, since it is
 itself one of them. -/
-theorem isSupOfFinitePresentation_of_isLocallyNoetherian [IsLocallyNoetherian Y]
-    (K : Y.IdealSheafData) : K.IsSupOfFinitePresentation :=
-  le_antisymm (iSup_le_of_finitePresentationSubscheme K)
-    (le_iSup_of_le ⟨K, finitePresentation_subschemeι_of_isLocallyNoetherian K, le_refl K⟩ le_rfl)
+theorem _root_.Stacks.AlgebraicGeometry.isSupOfFinitePresentation_of_isLocallyNoetherian [IsLocallyNoetherian Y]
+    (K : Y.IdealSheafData) : (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsSupOfFinitePresentation K) :=
+  le_antisymm (Stacks.AlgebraicGeometry.iSup_le_of_finitePresentationSubscheme K)
+    (le_iSup_of_le ⟨K, Stacks.AlgebraicGeometry.finitePresentation_subschemeι_of_isLocallyNoetherian K, le_refl K⟩ le_rfl)
 
 /-- Limits, Tag 09ZP for a locally Noetherian target: a closed subscheme of a locally
 Noetherian scheme is the limit, in `Over Y`, of the finite-presentation closed subschemes of
 `Y` containing it. The tag itself is stated for a quasi-compact and quasi-separated target, so
 `@[stacks 09ZP]` is withheld here and placed on
 `AlgebraicGeometry.isLimit_finitePresentationCone_of_qcqs` instead. -/
-def isLimit_finitePresentationCone_of_isLocallyNoetherian {X : Scheme.{u}}
+def _root_.Stacks.AlgebraicGeometry.isLimit_finitePresentationCone_of_isLocallyNoetherian {X : Scheme.{u}}
     [IsLocallyNoetherian Y] (f : X ⟶ Y) [IsClosedImmersion f] :
-    IsLimit (finitePresentationCone f (le_refl f.ker)) :=
-  isLimit_finitePresentationCone_ker f (isSupOfFinitePresentation_of_isLocallyNoetherian f.ker)
+    IsLimit (Stacks.AlgebraicGeometry.finitePresentationCone f (le_refl f.ker)) :=
+  Stacks.AlgebraicGeometry.isLimit_finitePresentationCone_ker f (Stacks.AlgebraicGeometry.isSupOfFinitePresentation_of_isLocallyNoetherian f.ker)
 
 /-- **Properties, Tag 01PG at a sheaf of ideals.** On a quasi-compact and quasi-separated
 scheme a quasi-coherent sheaf of ideals is the supremum of the sheaves of ideals below it which
@@ -461,11 +461,11 @@ Tag 01PG; what remains is Tag 01PF read at a sheaf of ideals, supplied here by
 `Stacks.IdealSheafFiniteType.exists_le_fg_of_list` over a finite affine cover and then spread to
 every affine open by `Stacks.IdealSheafFiniteType.fg_ideal_of_fg_cover`. The first chart
 absorbed is the affine open carrying the section, with the empty family of opens to preserve. -/
-theorem isSupOfFinitePresentation_of_qcqs [CompactSpace Y] [QuasiSeparatedSpace Y]
-    (K : Y.IdealSheafData) : K.IsSupOfFinitePresentation := by
+theorem _root_.Stacks.AlgebraicGeometry.isSupOfFinitePresentation_of_qcqs [CompactSpace Y] [QuasiSeparatedSpace Y]
+    (K : Y.IdealSheafData) : (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsSupOfFinitePresentation K) := by
   classical
   obtain ⟨σ, hσ⟩ := (IsOpenCover.mk (iSup_affineOpens_eq_top Y)).exists_finite_of_compactSpace
-  refine isSupOfFinitePresentation_of_forall_mem K (fun U x hx ↦ ?_)
+  refine Stacks.AlgebraicGeometry.isSupOfFinitePresentation_of_forall_mem K (fun U x hx ↦ ?_)
   obtain ⟨J₀, hJ₀K, -, hJ₀fg, hJ₀s⟩ := Stacks.IdealSheafFiniteType.exists_le_fg_at_chart K
     (ι := Empty) (fun e ↦ e.elim) (fun e ↦ e.elim) U {x}
     (by
@@ -491,10 +491,10 @@ is the unconditional
 `AlgebraicGeometry.isCofiltered_finitePresentationSubscheme_op`, which is the other half of the
 covering set and is left untagged where it stands. -/
 @[stacks 09ZP]
-def isLimit_finitePresentationCone_of_qcqs {X : Scheme.{u}} [CompactSpace Y]
+def _root_.Stacks.AlgebraicGeometry.isLimit_finitePresentationCone_of_qcqs {X : Scheme.{u}} [CompactSpace Y]
     [QuasiSeparatedSpace Y] (f : X ⟶ Y) [IsClosedImmersion f] :
-    IsLimit (finitePresentationCone f (le_refl f.ker)) :=
-  isLimit_finitePresentationCone_ker f (isSupOfFinitePresentation_of_qcqs f.ker)
+    IsLimit (Stacks.AlgebraicGeometry.finitePresentationCone f (le_refl f.ker)) :=
+  Stacks.AlgebraicGeometry.isLimit_finitePresentationCone_ker f (Stacks.AlgebraicGeometry.isSupOfFinitePresentation_of_qcqs f.ker)
 
 end AlgebraicGeometry
 

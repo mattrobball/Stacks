@@ -52,11 +52,13 @@ so every statement of this file is at the module universe `u`.
 * [Stacks Project, Equation 075K](https://stacks.math.columbia.edu/tag/075K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -65,12 +67,12 @@ attribute [local instance] hasSheafCompose_forget_ringCat
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (e : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (X.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (X.obj ⋙ typeToCat)).p)
 
 /-! ### Equation 075K on modules is the direct image of the site presentation of `π_X` -/
 
@@ -139,8 +141,8 @@ include hp in
 carries a quasi-coherent `𝒪_X`-module to a module quasi-coherent on the inherited étale site of
 `𝒳`, at the module universe `u` of the schemes. -/
 theorem isQuasicoherentOnSite_projectionModulePullback
-    (G : Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite) :
-    ((projectionModulePullback.{u, v, w, u} B S hS X p hp e).obj G).IsQuasicoherentOnSite := by
+    (G : Modules.{u, u} B S hS X.obj X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((projectionModulePullback.{u, v, w, u} B S hS X p hp e).obj G)) := by
   let : EssentiallySmall.{u} 𝒳 := essentiallySmall_of_equivalenceOver B S hS X.obj p e
   let : EssentiallySmall.{u} (FibredSite.ringedSite B S hS p hp .etale).C :=
     essentiallySmall_of_equivalenceOver B S hS X.obj p e
@@ -202,12 +204,12 @@ end General
 
 section SmallFibred
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (e : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (X.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (X.obj ⋙ typeToCat)).p)
 
 /-- The corestriction of `π_X^*` to quasi-coherent modules, together with the invertibility of the
 unit of `π_X^* ⊣ i_X^*` at quasi-coherent `𝒪_X`-modules. -/
@@ -264,3 +266,4 @@ end SmallFibred
 end AlgebraicGeometry.Space
 
 end
+end Stacks

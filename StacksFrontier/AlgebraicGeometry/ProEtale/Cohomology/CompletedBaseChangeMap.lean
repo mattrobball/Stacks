@@ -39,13 +39,15 @@ uses `AlgebraicGeometry.ProEtale.proetaleModuleDerivedDirectImage`, which exists
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -55,21 +57,21 @@ attribute [local instance] hasSheafify_proEt_moduleCat_succ
 variable (Λ : Type (u + 1)) [CommRing Λ]
 
 /-- `D(X_proét, Λ)`: the unbounded derived category of pro-étale sheaves of `Λ`-modules. -/
-abbrev ProetaleDerivedCategory (X : Scheme.{u}) :=
-  DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ))
+abbrev ProetaleDerivedCategory (X : AlgebraicGeometry.Scheme.{u}) :=
+  DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ))
 
 /-- Colimits indexed by `ℕ` are exact in the category of pro-étale sheaves of `Λ`-modules. -/
-instance hasExactColimitsOfShape_nat_proetaleModuleSheaf (X : Scheme.{u}) :
-    HasExactColimitsOfShape ℕ (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ)) := by
+instance hasExactColimitsOfShape_nat_proetaleModuleSheaf (X : AlgebraicGeometry.Scheme.{u}) :
+    HasExactColimitsOfShape ℕ (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ)) := by
   have := isGrothendieckAbelian_proetaleModuleSheaf.{u, u + 1, 0} Λ X
   infer_instance
 
 /-- `D(X_proét, Λ)` has countable products. -/
-instance hasProductsOfShape_nat_proetaleDerivedCategory (X : Scheme.{u}) :
+instance hasProductsOfShape_nat_proetaleDerivedCategory (X : AlgebraicGeometry.Scheme.{u}) :
     HasProductsOfShape ℕ (ProetaleDerivedCategory Λ X) := by
   have := isGrothendieckAbelian_proetaleModuleSheaf.{u, u + 1, 0} Λ X
   obtain ⟨NR⟩ := Stacks.Injectives.FunctorialEnlargement.exists_functorial_quasiIso_isKInjective
-    (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ))
+    (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ))
   exact Stacks.KInjectiveProducts.hasProductsOfShape_derivedCategory_of_exists_quasiIso_isKInjective
     fun K => ⟨_, NR.inclusion.app K, NR.isKInjective K, NR.quasiIso K⟩
 
@@ -77,31 +79,31 @@ instance hasProductsOfShape_nat_proetaleDerivedCategory (X : Scheme.{u}) :
 /-! ### Linearity of the derived direct and inverse images -/
 
 /-- The direct image of pro-étale sheaves of `Λ`-modules is `Λ`-linear. -/
-instance linear_proetaleModuleDirectImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
+instance linear_proetaleModuleDirectImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
     (proetaleModuleDirectImage.{u, u + 1, 0} (Λ := Λ) g).Linear Λ where
   map_smul _ _ := rfl
 
 /-- The inverse image of pro-étale sheaves of `Λ`-modules is `Λ`-linear. -/
-instance linear_proetaleModuleInverseImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
+instance linear_proetaleModuleInverseImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
     (proetaleModuleInverseImage.{u, u + 1, 0} g Λ).Linear Λ :=
   leftAdjoint_linear_of_rightAdjoint_linear Λ
     (proetaleModuleInverseImageAdjunction.{u, u + 1, 0} Λ g)
 
 /-- The derived inverse image `g⁻¹` on `D(X_proét, Λ)` is `Λ`-linear. -/
-instance linear_proetaleModuleDerivedInverseImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
+instance linear_proetaleModuleDerivedInverseImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
     (proetaleModuleDerivedInverseImage.{u, u + 1, 0} (Λ := Λ) g).Linear Λ := by
   dsimp only [proetaleModuleDerivedInverseImage]
   infer_instance
 
 /-- The derived direct image `Rg_*` on `D(Z_proét, Λ)` is additive. -/
-instance additive_proetaleModuleDerivedDirectImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
+instance additive_proetaleModuleDerivedDirectImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
     (proetaleModuleDerivedDirectImage.{u, u + 1, 0} (Λ := Λ) g).Additive := by
   have :=
     (proetaleModuleDerivedAdjunction.{u, u + 1, 0} (Λ := Λ) g).rightAdjoint_preservesLimits.{0, 0}
   exact Functor.additive_of_preserves_binary_products _
 
 /-- The derived direct image `Rg_*` on `D(Z_proét, Λ)` is `Λ`-linear. -/
-instance linear_proetaleModuleDerivedDirectImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
+instance linear_proetaleModuleDerivedDirectImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
     (proetaleModuleDerivedDirectImage.{u, u + 1, 0} (Λ := Λ) g).Linear Λ :=
   Stacks.LocalCohomology.rightAdjoint_linear (proetaleModuleDerivedAdjunction.{u, u + 1, 0} g)
 
@@ -110,45 +112,45 @@ instance linear_proetaleModuleDerivedDirectImage {Z X : Scheme.{u}} (g : Z ⟶ X
 variable [IsNoetherianRing Λ] (I : Ideal Λ)
 
 /-- The inclusion of the derived complete objects of `D(X_proét, Λ)` is a right adjoint. -/
-instance isRightAdjoint_ι_isDerivedComplete_proetale (X : Scheme.{u}) :
+instance isRightAdjoint_ι_isDerivedComplete_proetale (X : AlgebraicGeometry.Scheme.{u}) :
     (ObjectProperty.ι
       (IsDerivedComplete I : ObjectProperty (ProetaleDerivedCategory Λ X))).IsRightAdjoint :=
   DerivedCompletionReflection.isRightAdjoint_ι_isDerivedComplete I (IsNoetherian.noetherian I)
 
 /-- The derived completion along `I`, as a left adjoint of the inclusion of the derived complete
 objects of `D(X_proét, Λ)` (Stacks 099F). -/
-def proetaleCompletionAdjunction (X : Scheme.{u}) :
+def proetaleCompletionAdjunction (X : AlgebraicGeometry.Scheme.{u}) :
     (ObjectProperty.ι
         (IsDerivedComplete I : ObjectProperty (ProetaleDerivedCategory Λ X))).leftAdjoint ⊣
       ObjectProperty.ι (IsDerivedComplete I : ObjectProperty (ProetaleDerivedCategory Λ X)) :=
   Adjunction.ofIsRightAdjoint _
 
 /-- **Derived completion** `K ↦ K^∧` on `D(X_proét, Λ)`. -/
-def proetaleDerivedCompletion (X : Scheme.{u}) :
+def proetaleDerivedCompletion (X : AlgebraicGeometry.Scheme.{u}) :
     ProetaleDerivedCategory Λ X ⥤ ProetaleDerivedCategory Λ X :=
   (ObjectProperty.ι
       (IsDerivedComplete I : ObjectProperty (ProetaleDerivedCategory Λ X))).leftAdjoint ⋙
     ObjectProperty.ι _
 
 /-- The completion map `K ⟶ K^∧`. -/
-def proetaleDerivedCompletionUnit (X : Scheme.{u}) :
+def proetaleDerivedCompletionUnit (X : AlgebraicGeometry.Scheme.{u}) :
     𝟭 _ ⟶ proetaleDerivedCompletion Λ I X :=
   (proetaleCompletionAdjunction Λ I X).unit
 
 /-- The derived completion `K^∧` is derived complete. -/
-theorem isDerivedComplete_proetaleDerivedCompletion (X : Scheme.{u})
+theorem isDerivedComplete_proetaleDerivedCompletion (X : AlgebraicGeometry.Scheme.{u})
     (K : ProetaleDerivedCategory Λ X) :
     IsDerivedComplete I ((proetaleDerivedCompletion Λ I X).obj K) :=
   ((ObjectProperty.ι (IsDerivedComplete I :
     ObjectProperty (ProetaleDerivedCategory Λ X))).leftAdjoint.obj K).property
 
 /-- **The completed pullback** `Lg^*_comp K = (g⁻¹ K)^∧`. -/
-def proetaleCompletedInverseImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
+def proetaleCompletedInverseImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
     ProetaleDerivedCategory Λ X ⥤ ProetaleDerivedCategory Λ Z :=
   proetaleModuleDerivedInverseImage.{u, u + 1, 0} g ⋙ proetaleDerivedCompletion Λ I Z
 
 /-- The derived direct image `Rg_*` preserves countable products. -/
-instance preservesProducts_proetaleModuleDerivedDirectImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
+instance preservesProducts_proetaleModuleDerivedDirectImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
     PreservesLimitsOfShape (Discrete ℕ)
       (proetaleModuleDerivedDirectImage.{u, u + 1, 0} (Λ := Λ) g) :=
   (proetaleModuleDerivedAdjunction.{u, u + 1, 0} g).rightAdjoint_preservesLimits
@@ -156,14 +158,14 @@ instance preservesProducts_proetaleModuleDerivedDirectImage {Z X : Scheme.{u}} (
 
 omit [IsNoetherianRing Λ] in
 /-- `Rf_*` preserves derived completeness (Stacks 099N (1)). -/
-theorem isDerivedComplete_proetaleModuleDerivedDirectImage {Z X : Scheme.{u}} (g : Z ⟶ X)
+theorem isDerivedComplete_proetaleModuleDerivedDirectImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X)
     {K : ProetaleDerivedCategory Λ Z} (hK : IsDerivedComplete I K) :
     IsDerivedComplete I ((proetaleModuleDerivedDirectImage.{u, u + 1, 0} g).obj K) :=
   DerivedCompletionReflection.isDerivedComplete_obj _ hK
 
 section BaseChange
 
-variable {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
+variable {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
   (w : f' ≫ g = g' ≫ f)
 
 /-- **The completed base change map** `Lg^*_comp Rf_* K ⟶ Rf'_* L(g')^*_comp K` of a commutative
@@ -200,9 +202,10 @@ end BaseChange
 /-! ### Derived reduction -/
 
 /-- **The derived reduction** `K ↦ K ⊗^L_Λ Λ/Iⁿ` on `D(X_proét, Λ)`. -/
-def proetaleDerivedReduction (X : Scheme.{u}) (n : ℕ) :
+def proetaleDerivedReduction (X : AlgebraicGeometry.Scheme.{u}) (n : ℕ) :
     ProetaleDerivedCategory Λ X ⥤ ProetaleDerivedCategory Λ X :=
-  Stacks.ConstantModuleTensor.derivedTensor (Scheme.ProEt.topology X) Λ
+  Stacks.ConstantModuleTensor.derivedTensor (AlgebraicGeometry.Scheme.ProEt.topology X) Λ
     (ModuleCat.of Λ (Λ ⧸ I ^ n))
 
 end AlgebraicGeometry.ProEtale
+end Stacks

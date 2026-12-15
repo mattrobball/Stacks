@@ -62,15 +62,17 @@ chart schemes of the fibre.
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Points of a chart scheme -/
 
@@ -93,7 +95,7 @@ Stacks 0CTX. -/
 the statement"]
 theorem isWeaklyAssociatedPoint_restrictToChart_iff_isWeaklyAssociatedPoint
     (Z : AlgebraicSpaces B S hS) (F : Modules.{u, u} B S hS Z.obj Z.property)
-    [F.IsQuasicoherentOnSite] (W : SmallEtale B S hS Z.obj) (w : chartScheme W) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (W : SmallEtale B S hS Z.obj) (w : chartScheme W) :
     Stacks.Divisors.IsWeaklyAssociatedPoint (restrictToChart B S hS Z.property F W) w ↔
       IsWeaklyAssociatedPoint B S hS Z F (chartSchemeToPoints B S hS Z.obj W w) := by
   set W₀ := (SmallEtale.toOver B S hS Z.obj).obj W with hW₀
@@ -161,7 +163,7 @@ noncomputable def IsWeaklyAssociatedOnFibreChartSchemeEvery (f : X ⟶ Y)
 quasi-coherent module, is weak association of its image in the fibre algebraic space. -/
 private theorem isWeaklyAssociatedPoint_fibreRestrictToChart_iff (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (p : FieldValuedPoint B S hS Y.obj)
-    (hF : F.IsQuasicoherentOnSite) (W : SmallEtale B S hS (fibreAtFieldValuedPoint B S hS f p).obj)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (W : SmallEtale B S hS (fibreAtFieldValuedPoint B S hS f p).obj)
     (w : chartScheme W) :
     Stacks.Divisors.IsWeaklyAssociatedPoint
         (restrictToChart B S hS (fibreAtFieldValuedPoint B S hS f p).property
@@ -177,7 +179,7 @@ private theorem isWeaklyAssociatedPoint_fibreRestrictToChart_iff (f : X ⟶ Y)
 some-point condition on the fibre algebraic space. -/
 theorem isWeaklyAssociatedOnFibreChartScheme_iff (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (p : FieldValuedPoint B S hS Y.obj)
-    (x : points B S hS X.obj) (hF : F.IsQuasicoherentOnSite) :
+    (x : points B S hS X.obj) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsWeaklyAssociatedOnFibreChartScheme B S hS f F p x ↔
       IsWeaklyAssociatedOnFibre B S hS f F p x := by
   constructor
@@ -194,7 +196,7 @@ theorem isWeaklyAssociatedOnFibreChartScheme_iff (f : X ⟶ Y)
 every-point condition on the fibre algebraic space. -/
 theorem isWeaklyAssociatedOnFibreChartSchemeEvery_iff (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (p : FieldValuedPoint B S hS Y.obj)
-    (x : points B S hS X.obj) (hF : F.IsQuasicoherentOnSite) :
+    (x : points B S hS X.obj) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsWeaklyAssociatedOnFibreChartSchemeEvery B S hS f F p x ↔
       IsWeaklyAssociatedOnFibreEvery B S hS f F p x := by
   constructor
@@ -244,7 +246,7 @@ scheme chart of `Y` is the fibre condition on the fibre algebraic space, that is
 of Stacks 0CUZ. -/
 theorem isWeaklyAssociatedOnSomeChartSchemeFibre_iff (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (x : points B S hS X.obj)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsWeaklyAssociatedOnSomeChartSchemeFibre B S hS f F x ↔
       IsWeaklyAssociatedOnSomeSchemeChartFibre B S hS f F x :=
   exists_congr fun _ => exists_congr fun _ => exists_congr fun _ => and_congr_right fun _ =>
@@ -255,7 +257,7 @@ theorem isWeaklyAssociatedOnSomeChartSchemeFibre_iff (f : X ⟶ Y)
 is condition (2) of Stacks 0CUZ. -/
 theorem isWeaklyAssociatedOnEveryChartSchemeFibre_iff (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (x : points B S hS X.obj)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsWeaklyAssociatedOnEveryChartSchemeFibre B S hS f F x ↔
       IsWeaklyAssociatedOnEverySchemeChartFibre B S hS f F x :=
   forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun _ => imp_congr_right fun _ =>
@@ -265,7 +267,7 @@ theorem isWeaklyAssociatedOnEveryChartSchemeFibre_iff (f : X ⟶ Y)
 `WeakAss_{X/Y}(F)`. -/
 theorem isRelativeWeaklyAssociatedPoint_of_someChartSchemeFibre (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) {x : points B S hS X.obj}
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (h : IsWeaklyAssociatedOnSomeChartSchemeFibre B S hS f F x) :
     IsRelativeWeaklyAssociatedPoint B S hS f F x :=
   isRelativeWeaklyAssociatedPoint_of_someSchemeChart B S hS f F
@@ -275,13 +277,13 @@ theorem isRelativeWeaklyAssociatedPoint_of_someChartSchemeFibre (f : X ⟶ Y)
 
 section IsQuasicoherentOnSite
 
-variable (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+variable (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
 
 /-- The restriction of a quasi-coherent `𝒪_X`-module to a fibre of `f` over a field-valued point
 of `Y` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_fibreRestriction (p : FieldValuedPoint B S hS Y.obj) :
-    ((modulePullback B S hS
-      (fibreAtFieldValuedPointProjection B S hS f p)).obj F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS
+      (fibreAtFieldValuedPointProjection B S hS f p)).obj F)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
     (fibreAtFieldValuedPointProjection B S hS f p) F inferInstance
 
@@ -314,3 +316,4 @@ end IsQuasicoherentOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

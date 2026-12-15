@@ -91,10 +91,11 @@ of `g⁻¹f⁻¹𝒪_ℬ`-algebras, is the case in which both base reductions ar
 * [Stacks Project, Tag 0E1Y](https://stacks.math.columbia.edu/tag/0E1Y), the base-change map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.RingedSpaceThickening (NaiveCotangentTwoTerm)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening (NaiveCotangentTwoTerm)
 open Stacks.SheafOfModules (naiveCotangentComplex baseChangeNaiveCotangentComplex
   baseChangeNaiveCotangentMap relativeNaiveCotangentComplexMap)
 
@@ -238,3 +239,4 @@ end Derived
 end Deformation.ToposThickening.LiftDiagram
 
 end
+end Stacks

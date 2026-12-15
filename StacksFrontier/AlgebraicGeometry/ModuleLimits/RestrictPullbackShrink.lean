@@ -63,7 +63,7 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.ModuleLimits
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X Y Z : Scheme.{u}}
 

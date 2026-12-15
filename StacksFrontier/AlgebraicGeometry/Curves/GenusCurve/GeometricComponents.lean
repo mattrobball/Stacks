@@ -35,13 +35,15 @@ of `X` of dimension one, each taken with its reduced closed subscheme structure.
 * [Stacks Project, Tag 07TD](https://stacks.math.columbia.edu/tag/07TD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Irreducible components and embeddings -/
 
@@ -98,29 +100,29 @@ private theorem image_mem_irreducibleComponents_of_isEmbedding {A : Type u} {Y :
 /-- Let `f : A ⟶ Y` be a closed immersion and let `Z ⊆ A` be closed with image `W ⊆ Y`.  The
 reduced closed subschemes of `A` and of `Y` cut out by `Z` and by `W` are isomorphic over `Y`. -/
 theorem exists_subschemeIso_of_image_eq
-    {A Y : Scheme.{u}} (f : A ⟶ Y) [IsClosedImmersion f]
+    {A Y : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f]
     (Z : Closeds A) (W : Closeds Y) (hW : f.base '' (Z : Set A) = W) :
-    ∃ e : (Scheme.IdealSheafData.vanishingIdeal Z).subscheme ≅
-      (Scheme.IdealSheafData.vanishingIdeal W).subscheme,
-      e.hom ≫ (Scheme.IdealSheafData.vanishingIdeal W).subschemeι =
-        (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f := by
+    ∃ e : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subscheme ≅
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal W).subscheme,
+      e.hom ≫ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal W).subschemeι =
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f := by
   classical
-  let I := Scheme.IdealSheafData.vanishingIdeal Z
-  let J := Scheme.IdealSheafData.vanishingIdeal W
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z
+  let J := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal W
   let i := I.subschemeι ≫ f
   let j := J.subschemeι
-  have himage : Scheme.IdealSheafData.map I f = J := by
-    rw [Scheme.IdealSheafData.map_vanishingIdeal]
+  have himage : AlgebraicGeometry.Scheme.IdealSheafData.map I f = J := by
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.map_vanishingIdeal]
     congr 1
     refine Closeds.ext ?_
     change closure (f.base '' (Z : Set A)) = (W : Set Y)
     rw [hW, W.isClosed.closure_eq]
   have hker : i.ker = j.ker := by
-    simpa [i, j, Scheme.IdealSheafData.map] using himage
+    simpa [i, j, AlgebraicGeometry.Scheme.IdealSheafData.map] using himage
   let e : I.subscheme ⟶ J.subscheme :=
-    IsClosedImmersion.lift j i hker.symm.le
-  have he : e ≫ j = i := IsClosedImmersion.lift_fac j i hker.symm.le
-  have : IsIso e := IsClosedImmersion.isIso_of_ker_eq i j e he hker
+    AlgebraicGeometry.IsClosedImmersion.lift j i hker.symm.le
+  have he : e ≫ j = i := AlgebraicGeometry.IsClosedImmersion.lift_fac j i hker.symm.le
+  have : IsIso e := AlgebraicGeometry.IsClosedImmersion.isIso_of_ker_eq i j e he hker
   exact ⟨asIso e, he⟩
 
 /-! ### The contribution of an irreducible component -/
@@ -128,8 +130,8 @@ theorem exists_subschemeIso_of_image_eq
 /-- The contribution of an irreducible component `C` of `X` to the genus formula: the genus of
 the normalization of `C` with its reduced structure when `C` has dimension one, and zero
 otherwise. -/
-private abbrev componentContribution (k : Type u) [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [IsProper p] (C : irreducibleComponents X) : ℕ :=
+private abbrev componentContribution (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] (C : irreducibleComponents X) : ℕ :=
   if topologicalKrullDim (irreducibleComponentIdeal C).subscheme = 1 then
     genus (normalizationOverField k ((irreducibleComponentIdeal C).subschemeι ≫ p) ≫
       ((irreducibleComponentIdeal C).subschemeι ≫ p))
@@ -137,15 +139,15 @@ private abbrev componentContribution (k : Type u) [Field k] {X : Scheme.{u}}
 
 /-- A closed immersion matches the contribution of an irreducible component of its source with
 the contribution of the corresponding irreducible component of its target. -/
-private theorem componentContribution_image {k : Type u} [Field k] {A Y : Scheme.{u}}
-    (p : Y ⟶ Spec (.of k)) [IsProper p] (f : A ⟶ Y) [IsClosedImmersion f]
+private theorem componentContribution_image {k : Type u} [Field k] {A Y : AlgebraicGeometry.Scheme.{u}}
+    (p : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] (f : A ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f]
     (D : irreducibleComponents A) (E : irreducibleComponents Y)
     (hE : f.base '' (D : Set A) = E) :
     componentContribution k (f ≫ p) D = componentContribution k p E := by
   obtain ⟨e, he⟩ := exists_subschemeIso_of_image_eq f
     ⟨D.val, isClosed_of_mem_irreducibleComponents _ D.property⟩
     ⟨E.val, isClosed_of_mem_irreducibleComponents _ E.property⟩ hE
-  have hd := IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso e).isHomeomorph
+  have hd := IsHomeomorph.topologicalKrullDim_eq _ (AlgebraicGeometry.Scheme.homeoOfIso e).isHomeomorph
   dsimp [componentContribution]
   rw [hd]
   split_ifs with h
@@ -156,44 +158,44 @@ private theorem componentContribution_image {k : Type u} [Field k] {A Y : Scheme
 
 /-- The base change of a closed subscheme `C ⊆ X` along a morphism `T ⟶ S`, as a morphism into
 the base change of `X`. -/
-private abbrev baseChangeInclusion {C X S T : Scheme.{u}}
+private abbrev baseChangeInclusion {C X S T : AlgebraicGeometry.Scheme.{u}}
     (i : C ⟶ X) (g : X ⟶ S) (s : T ⟶ S) :
-    pullback (C := Scheme.{u}) (i ≫ g) s ⟶ pullback (C := Scheme.{u}) g s :=
+    Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) (i ≫ g) s ⟶ Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g s :=
   pullback.map (i ≫ g) s g s i (𝟙 _) (𝟙 _) (by simp) (by simp)
 
 /-- The base change of a closed subscheme is compatible with the first projections. -/
-private theorem baseChangeInclusion_fst {C X S T : Scheme.{u}}
+private theorem baseChangeInclusion_fst {C X S T : AlgebraicGeometry.Scheme.{u}}
     (i : C ⟶ X) (g : X ⟶ S) (s : T ⟶ S) :
     baseChangeInclusion i g s ≫ pullback.fst g s = pullback.fst (i ≫ g) s ≫ i := by
   simp [baseChangeInclusion, pullback.map]
 
 /-- The base change of a closed subscheme is compatible with the second projections. -/
-private theorem baseChangeInclusion_snd {C X S T : Scheme.{u}}
+private theorem baseChangeInclusion_snd {C X S T : AlgebraicGeometry.Scheme.{u}}
     (i : C ⟶ X) (g : X ⟶ S) (s : T ⟶ S) :
     baseChangeInclusion i g s ≫ pullback.snd g s = pullback.snd (i ≫ g) s := by
   simp [baseChangeInclusion, pullback.map]
 
 /-- The base change of a closed immersion is a closed immersion. -/
-private theorem isClosedImmersion_baseChangeInclusion {C X S T : Scheme.{u}}
-    (i : C ⟶ X) [IsClosedImmersion i] (g : X ⟶ S) (s : T ⟶ S) :
-    IsClosedImmersion (baseChangeInclusion i g s) := by
+private theorem isClosedImmersion_baseChangeInclusion {C X S T : AlgebraicGeometry.Scheme.{u}}
+    (i : C ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (g : X ⟶ S) (s : T ⟶ S) :
+    AlgebraicGeometry.IsClosedImmersion (baseChangeInclusion i g s) := by
   have h : IsPullback (baseChangeInclusion i g s) (pullback.fst (i ≫ g) s)
       (pullback.fst g s) i :=
     .of_right (t := .flip <| .of_hasPullback ..)
       (by simpa [baseChangeInclusion_snd] using (IsPullback.of_hasPullback (i ≫ g) s).flip)
       (by simp)
-  exact (IsClosedImmersion.isStableUnderBaseChange).of_isPullback h.flip inferInstance
+  exact (AlgebraicGeometry.IsClosedImmersion.isStableUnderBaseChange).of_isPullback h.flip inferInstance
 
 /-- The base change of a closed subscheme has for underlying set the preimage of that
 subscheme. -/
-private theorem range_baseChangeInclusion {C X S T : Scheme.{u}}
+private theorem range_baseChangeInclusion {C X S T : AlgebraicGeometry.Scheme.{u}}
     (i : C ⟶ X) (g : X ⟶ S) (s : T ⟶ S) :
     Set.range (baseChangeInclusion i g s).base =
       (pullback.fst g s).base ⁻¹' Set.range i.base := by
-  simp [baseChangeInclusion, Scheme.Pullback.range_map]
+  simp [baseChangeInclusion, AlgebraicGeometry.Scheme.Pullback.range_map]
 
 /-- An irreducible component, with its reduced structure, is an irreducible scheme. -/
-private theorem irreducibleSpace_irreducibleComponentIdeal {X : Scheme.{u}}
+private theorem irreducibleSpace_irreducibleComponentIdeal {X : AlgebraicGeometry.Scheme.{u}}
     (C : irreducibleComponents X) : IrreducibleSpace (irreducibleComponentIdeal C).subscheme := by
   apply Subtype.irreducibleSpace
   simpa [irreducibleComponentIdeal] using C.property.1
@@ -202,24 +204,24 @@ private theorem irreducibleSpace_irreducibleComponentIdeal {X : Scheme.{u}}
 irreducible component of the base change of `X`. -/
 private theorem image_baseChangeInclusion_mem_irreducibleComponents
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
+    {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
     (C : irreducibleComponents X)
-    (D : irreducibleComponents (pullback (C := Scheme.{u})
+    (D : irreducibleComponents (Limits.pullback (C := AlgebraicGeometry.Scheme.{u})
       ((irreducibleComponentIdeal C).subschemeι ≫ g)
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
     (baseChangeInclusion (irreducibleComponentIdeal C).subschemeι g
-      (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' (D : Set _) ∈
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' (D : Set _) ∈
       irreducibleComponents
-        (pullback (C := Scheme.{u}) g (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
-  let s := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let Y := pullback (C := Scheme.{u}) g s
+        (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
+  let s := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let Y := Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g s
   let π := pullback.fst g s
   let j := baseChangeInclusion (irreducibleComponentIdeal C).subschemeι g s
-  have : IsNoetherian Y := {}
-  have : IsClosedImmersion j := isClosedImmersion_baseChangeInclusion _ _ _
+  have : AlgebraicGeometry.IsNoetherian Y := {}
+  have : AlgebraicGeometry.IsClosedImmersion j := isClosedImmersion_baseChangeInclusion _ _ _
   apply image_mem_irreducibleComponents_of_isEmbedding j.isClosedEmbedding.isEmbedding
     {Z : Set Y | Z ∈ irreducibleComponents Y ∧ Z ⊆ π.base ⁻¹' (C : Set X)}
-    ((finite_irreducibleComponents_of_isNoetherian (X := Y)).subset (fun _ h ↦ h.1))
+    ((AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian (X := Y)).subset (fun _ h ↦ h.1))
     (fun _ h ↦ h.1) _ D.property
   rw [range_baseChangeInclusion]
   simpa [irreducibleComponentIdeal] using
@@ -230,14 +232,14 @@ private theorem image_baseChangeInclusion_mem_irreducibleComponents
 @[ega "IV 2.3.4" "(iii), special case"]
 private theorem image_baseChangeInclusion_image_eq
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
+    {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k))
     (C : irreducibleComponents X)
-    (D : irreducibleComponents (pullback (C := Scheme.{u})
+    (D : irreducibleComponents (Limits.pullback (C := AlgebraicGeometry.Scheme.{u})
       ((irreducibleComponentIdeal C).subschemeι ≫ g)
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
-    (pullback.fst g (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base ''
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    (pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base ''
       ((baseChangeInclusion (irreducibleComponentIdeal C).subschemeι g
-        (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' (D : Set _)) = C := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' (D : Set _)) = C := by
   have := irreducibleSpace_irreducibleComponentIdeal C
   have hD := mapsTo_irreducibleComponents_baseChange k K _
     ((irreducibleComponentIdeal C).subschemeι ≫ g) D.property
@@ -246,7 +248,7 @@ private theorem image_baseChangeInclusion_image_eq
   calc
     _ = (irreducibleComponentIdeal C).subschemeι.base ''
         ((pullback.fst ((irreducibleComponentIdeal C).subschemeι ≫ g)
-          (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' (D : Set _)) := by
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' (D : Set _)) := by
       rw [← Set.image_comp, ← Set.image_comp]
       congr 1
       funext x
@@ -261,20 +263,20 @@ private theorem image_baseChangeInclusion_image_eq
 iterated sum, over the irreducible components `C` of `X`, of the contributions of the irreducible
 components of the base change of `C`. -/
 private theorem sum_componentContribution_baseChange (k K : Type u) [Field k] [Field K]
-    [Algebra k K] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
+    [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
     [Fintype (irreducibleComponents X)] :
-    let s := Spec.map (CommRingCat.ofHom (algebraMap k K))
-    let Y := pullback (C := Scheme.{u}) g s
-    let : IsNoetherian Y := {}
+    let s := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+    let Y := Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g s
+    let : AlgebraicGeometry.IsNoetherian Y := {}
     let : Finite (irreducibleComponents Y) :=
-      (finite_irreducibleComponents_of_isNoetherian (X := Y)).to_subtype
+      (AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian (X := Y)).to_subtype
     let : Fintype (irreducibleComponents Y) := Fintype.ofFinite _
     ∑ E : irreducibleComponents Y, componentContribution K (pullback.snd g s) E =
       ∑ C : irreducibleComponents X,
-        let A := pullback (C := Scheme.{u}) ((irreducibleComponentIdeal C).subschemeι ≫ g) s
-        let : IsNoetherian A := {}
+        let A := Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) ((irreducibleComponentIdeal C).subschemeι ≫ g) s
+        let : AlgebraicGeometry.IsNoetherian A := {}
         let : Finite (irreducibleComponents A) :=
-          (finite_irreducibleComponents_of_isNoetherian (X := A)).to_subtype
+          (AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian (X := A)).to_subtype
         let : Fintype (irreducibleComponents A) := Fintype.ofFinite _
         ∑ D : irreducibleComponents A,
           componentContribution K
@@ -282,14 +284,14 @@ private theorem sum_componentContribution_baseChange (k K : Type u) [Field k] [F
   classical
   intro s Y _ _ _
   let A (C : irreducibleComponents X) :=
-    pullback (C := Scheme.{u}) ((irreducibleComponentIdeal C).subschemeι ≫ g) s
+    Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) ((irreducibleComponentIdeal C).subschemeι ≫ g) s
   let j (C : irreducibleComponents X) :=
     baseChangeInclusion (irreducibleComponentIdeal C).subschemeι g s
-  have (C : irreducibleComponents X) : IsNoetherian (A C) := {}
-  have (C : irreducibleComponents X) : IsClosedImmersion (j C) :=
+  have (C : irreducibleComponents X) : AlgebraicGeometry.IsNoetherian (A C) := {}
+  have (C : irreducibleComponents X) : AlgebraicGeometry.IsClosedImmersion (j C) :=
     isClosedImmersion_baseChangeInclusion _ _ _
   let (C : irreducibleComponents X) : Finite (irreducibleComponents (A C)) :=
-    (finite_irreducibleComponents_of_isNoetherian (X := A C)).to_subtype
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian (X := A C)).to_subtype
   let (C : irreducibleComponents X) : Fintype (irreducibleComponents (A C)) :=
     Fintype.ofFinite _
   let f : (Σ C : irreducibleComponents X, irreducibleComponents (A C)) →
@@ -334,7 +336,7 @@ private theorem sum_componentContribution_baseChange (k K : Type u) [Field k] [F
 /-- The geometric genus of a proper scheme over a field is the sum of the geometric genera of all
 its irreducible components, each with its reduced closed subscheme structure. -/
 public theorem geometricGenus_eq_sum_all_components {k : Type u} [Field k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
+    {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
     [Fintype (irreducibleComponents X)] :
     geometricGenus k g = ∑ C : irreducibleComponents X,
       geometricGenus k ((irreducibleComponentIdeal C).subschemeι ≫ g) :=
@@ -346,13 +348,13 @@ the irreducible components of `X` of dimension one, each taken with its reduced 
 structure; components of dimension zero contribute nothing. -/
 @[stacks 0CE1]
 public theorem geometricGenus_eq_sum_components {k : Type u} [Field k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
+    {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
     (hX : topologicalKrullDim X ≤ 1) :
-    letI : IsNoetherian X :=
-      { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian g
-        toCompactSpace := QuasiCompact.compactSpace_of_compactSpace g }
+    letI : AlgebraicGeometry.IsNoetherian X :=
+      { toIsLocallyNoetherian := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+        toCompactSpace := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g }
     letI : Finite (irreducibleComponents X) :=
-      (finite_irreducibleComponents_of_isNoetherian (X := X)).to_subtype
+      (AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian (X := X)).to_subtype
     letI : Fintype (irreducibleComponents X) := Fintype.ofFinite _
     geometricGenus k g =
       ∑ C : irreducibleComponents X,
@@ -360,11 +362,11 @@ public theorem geometricGenus_eq_sum_components {k : Type u} [Field k]
           geometricGenus k ((irreducibleComponentIdeal C).subschemeι ≫ g)
         else 0 := by
   classical
-  let : IsNoetherian X :=
-    { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian g
-      toCompactSpace := QuasiCompact.compactSpace_of_compactSpace g }
+  let : AlgebraicGeometry.IsNoetherian X :=
+    { toIsLocallyNoetherian := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+      toCompactSpace := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g }
   let : Finite (irreducibleComponents X) :=
-    (finite_irreducibleComponents_of_isNoetherian (X := X)).to_subtype
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian (X := X)).to_subtype
   let : Fintype (irreducibleComponents X) := Fintype.ofFinite _
   rw [geometricGenus_eq_sum_all_components]
   refine Finset.sum_congr rfl fun C _ ↦ ?_
@@ -378,3 +380,4 @@ public theorem geometricGenus_eq_sum_components {k : Type u} [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

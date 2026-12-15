@@ -44,17 +44,19 @@ All declarations are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0END](https://stacks.math.columbia.edu/tag/0END)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
     (p : FieldValuedPoint B S hS Z.subspace.toFunctor)
@@ -112,12 +114,12 @@ theorem PrimeDivisor.evalRingHom_eq_genericResidueFieldToFieldPoint
     Z.genericResidueFieldEquivFunctionField_symm_toRationalMap B S hS hX hdec f j hj]
   have hspec := spec_fieldValuedPointHom B S hS Z.subspace.toFunctor p
     (Z.genericFieldPoint B S hS hX hdec) (Z.genericFieldPointFactor B S hS hX hdec p hp)
-  have hnat := ConcreteCategory.congr_hom (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom
+  have hnat := ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom
     (Z.genericResidueFieldToFieldPoint B S hS hX hdec p hp)))
     (affineLineCoordinate B S hS (op ((Z.genericFieldPoint B S hS hX hdec).siteObject B S hS
       Z.subspace.toFunctor)) (yonedaEquiv (j ≫ f.hom)))
   refine Eq.trans ?_ hnat
-  change (Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom
       ((B.inclusion.map (Z.genericFieldPointFactor B S hS hX hdec p hp).left).appTop _) = _
   rw [← hspec]
   rfl
@@ -166,3 +168,4 @@ theorem PrimeDivisor.baseChangeChartRationalReading_genericResidueFieldEquivFunc
 end AlgebraicGeometry.Space
 
 end
+end Stacks

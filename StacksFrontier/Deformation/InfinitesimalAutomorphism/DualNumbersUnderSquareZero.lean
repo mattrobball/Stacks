@@ -21,11 +21,12 @@ of `k[ε]`, and for `A = k` the structure arrow `k ⟶ k[ε]` is the inclusion.
 * `Deformation.algebrasUnder_artinianDualNumbers_hom_eq`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -127,3 +128,4 @@ theorem eqToHom_comp_dualNumbers_hom_comp_eqToHom (A X Y : ArtinianLocalAlgCat.{
 end Deformation
 
 end
+end Stacks

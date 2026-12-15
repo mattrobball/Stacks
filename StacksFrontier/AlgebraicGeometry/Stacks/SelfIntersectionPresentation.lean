@@ -34,88 +34,90 @@ comparison of that morphism with `f` compatible with descent, into one datum.
 * [Stacks Project, Tag 04T4](https://stacks.math.columbia.edu/tag/04T4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.SelfIntersection
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒰 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒰 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 variable {f : 𝒰.val ⥤ᵇ 𝒳.val}
 variable {U R : AlgebraicSpaces B S hS}
 variable
   (eU : StacksRepresentableCFG.EquivalenceOver
-    𝒰.val.p (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    𝒰.val.p (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eR : StacksRepresentableCFG.EquivalenceOver
     (relation B S hS 𝒰 𝒳 f).val.p
-    (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
 
 /-! ### The comparison with `f` -/
 
 /-- The object part of the comparison: an object of the source goes to the point of the object
 space it names, read as an object of the presentation of the quotient stack. -/
-noncomputable def objectInclusionToPrestack (hsetU : 𝒰.val.p.IsFiberedInSetoids) :
+noncomputable def objectInclusionToPrestack (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p)) :
     𝒰.val.obj ⥤ (Stack.quotientPrestack (selfIntersectionGroupoid eU eR hsetU)).obj :=
   eU.hom.functor ⋙ Stack.pointwiseObjectInclusion (selfIntersectionGroupoid eU eR hsetU) ⋙
     (Stack.quotientPrestackEquivalence (selfIntersectionGroupoid eU eR hsetU)).functor
 
 /-- The chosen equivalence `eU` of `𝒰` with the object space, followed by the projection to the
 quotient stack and by the canonical morphism `canonicalMapToStack`, is isomorphic to `f`. -/
-noncomputable def extendsFQuotient (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+noncomputable def extendsFQuotient (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     (h𝒳 : IsAlgebraicStack B S hS 𝒳.val) :
     eU.hom.functor ⋙
         (Stack.quotientStackProjection (selfIntersectionGroupoid eU eR hsetU)).toFunctor ⋙
         (canonicalMapToStack eU eR hsetU h𝒳).toFunctor ≅ f.toFunctor :=
   Functor.isoWhiskerLeft (objectInclusionToPrestack eU eR hsetU)
       (Functor.isoWhiskerRight (unitCanonicalMapUlift eU eR hsetU h𝒳)
-        (BasedCategory.uliftDown 𝒳.val)) ≪≫
+        (CategoryTheory.BasedCategory.uliftDown 𝒳.val)) ≪≫
     extendsF eU eR hsetU
 
 /-- The components of `extendsFQuotient` are the components of `unitCanonicalMapUlift`, read in
 `𝒳`, followed by the components of `extendsF`. -/
-theorem extendsFQuotient_hom_app (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem extendsFQuotient_hom_app (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     (h𝒳 : IsAlgebraicStack B S hS 𝒳.val) (z : 𝒰.val.obj) :
     (extendsFQuotient eU eR hsetU h𝒳).hom.app z =
-      (BasedCategory.uliftDown 𝒳.val).map
+      (CategoryTheory.BasedCategory.uliftDown 𝒳.val).map
           ((unitCanonicalMapUlift eU eR hsetU h𝒳).hom.app
             ((objectInclusionToPrestack eU eR hsetU).obj z)) ≫
         (extendsFApp eU z).hom := rfl
 
 /-- The inverse components of `extendsFQuotient`. -/
-theorem extendsFQuotient_inv_app (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem extendsFQuotient_inv_app (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     (h𝒳 : IsAlgebraicStack B S hS 𝒳.val) (z : 𝒰.val.obj) :
     (extendsFQuotient eU eR hsetU h𝒳).inv.app z =
       (extendsFApp eU z).inv ≫
-        (BasedCategory.uliftDown 𝒳.val).map
+        (CategoryTheory.BasedCategory.uliftDown 𝒳.val).map
           ((unitCanonicalMapUlift eU eR hsetU h𝒳).inv.app
             ((objectInclusionToPrestack eU eR hsetU).obj z)) := rfl
 
 /-- Every component of `extendsFQuotient` is vertical over the big fppf site. -/
-theorem isHomLift_extendsFQuotient_app (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem isHomLift_extendsFQuotient_app (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     (h𝒳 : IsAlgebraicStack B S hS 𝒳.val) (z : 𝒰.val.obj) :
     𝒳.val.p.IsHomLift (𝟙 (𝒰.val.p.obj z)) ((extendsFQuotient eU eR hsetU h𝒳).hom.app z) := by
-  have hdown : (BasedCategory.uliftDown 𝒳.val ⋙ 𝒳.val.p :
+  have hdown : (CategoryTheory.BasedCategory.uliftDown 𝒳.val ⋙ 𝒳.val.p :
       (stackUlift 𝒳).obj ⥤ BigFppfOver B S hS) = (stackUlift 𝒳).p :=
-    BasedCategory.uliftDown_comp 𝒳.val
+    CategoryTheory.BasedCategory.uliftDown_comp 𝒳.val
   have h1 := isHomLift_unitCanonicalMapUlift_app eU eR hsetU h𝒳
     ((objectInclusionToPrestack eU eR hsetU).obj z)
   have h2 : 𝒳.val.p.IsHomLift
       (𝟙 ((Stack.quotientPrestack (selfIntersectionGroupoid eU eR hsetU)).p.obj
         ((objectInclusionToPrestack eU eR hsetU).obj z)))
-      ((BasedCategory.uliftDown 𝒳.val).map
+      ((CategoryTheory.BasedCategory.uliftDown 𝒳.val).map
         ((unitCanonicalMapUlift eU eR hsetU h𝒳).hom.app
           ((objectInclusionToPrestack eU eR hsetU).obj z))) :=
-    Functor.isHomLift_map_of_comp_eq hdown _ _
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hdown _ _
   have h3 : 𝒳.val.p.IsHomLift (𝟙 (𝒰.val.p.obj z))
-      ((BasedCategory.uliftDown 𝒳.val).map
+      ((CategoryTheory.BasedCategory.uliftDown 𝒳.val).map
         ((unitCanonicalMapUlift eU eR hsetU h𝒳).hom.app
           ((objectInclusionToPrestack eU eR hsetU).obj z))) := by
     rwa [← Functor.congr_obj eU.hom.w z]
   rw [extendsFQuotient_hom_app]
-  exact Functor.isHomLift_comp_of_isHomLift_id 𝒳.val.p _ _ (𝟙 (𝒰.val.p.obj z)) h3
+  exact CategoryTheory.Functor.isHomLift_comp_of_isHomLift_id 𝒳.val.p _ _ (𝟙 (𝒰.val.p.obj z)) h3
     (isHomLift_extendsFApp eU z)
 
 /-! ### Descent compatibility -/
@@ -123,9 +125,9 @@ theorem isHomLift_extendsFQuotient_app (hsetU : 𝒰.val.p.IsFiberedInSetoids)
 /-- For an arrow `γ` of the pointwise groupoid fibration, `uliftDown` applied to the image under
 `toStackUliftOfPointwise` of the image of `γ` in the presentation is the image of `γ` under
 `toStackOfPointwiseGroupoid`. -/
-theorem uliftDown_toStackUliftOfPointwise_map (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem uliftDown_toStackUliftOfPointwise_map (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y : (pointwiseFibration eU eR hsetU).obj} (γ : X ⟶ Y) :
-    (BasedCategory.uliftDown 𝒳.val).map
+    (CategoryTheory.BasedCategory.uliftDown 𝒳.val).map
         ((toStackUliftOfPointwise eU eR hsetU).map
           ((Stack.quotientPrestackEquivalence (selfIntersectionGroupoid eU eR hsetU)).functor.map
             γ)) =
@@ -134,16 +136,16 @@ theorem uliftDown_toStackUliftOfPointwise_map (hsetU : 𝒰.val.p.IsFiberedInSet
 /-- The image under `canonicalMapToStack` of an arrow `γ` of the pointwise groupoid fibration,
 conjugated by the components of `unitCanonicalMapUlift` read in `𝒳`, is the image of `γ` under
 `toStackOfPointwiseGroupoid`. -/
-theorem canonicalMapToStack_conj_unit (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem canonicalMapToStack_conj_unit (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     (h𝒳 : IsAlgebraicStack B S hS 𝒳.val)
     {X Y : (pointwiseFibration eU eR hsetU).obj} (γ : X ⟶ Y) :
-    (BasedCategory.uliftDown 𝒳.val).map
+    (CategoryTheory.BasedCategory.uliftDown 𝒳.val).map
           ((unitCanonicalMapUlift eU eR hsetU h𝒳).inv.app
             ((Stack.quotientPrestackEquivalence
               (selfIntersectionGroupoid eU eR hsetU)).functor.obj X)) ≫
         (canonicalMapToStack eU eR hsetU h𝒳).toFunctor.map
           ((Stack.pointwiseToQuotientStack (selfIntersectionGroupoid eU eR hsetU)).map γ) ≫
-        (BasedCategory.uliftDown 𝒳.val).map
+        (CategoryTheory.BasedCategory.uliftDown 𝒳.val).map
           ((unitCanonicalMapUlift eU eR hsetU h𝒳).hom.app
             ((Stack.quotientPrestackEquivalence
               (selfIntersectionGroupoid eU eR hsetU)).functor.obj Y)) =
@@ -177,17 +179,17 @@ theorem canonicalMapToStack_conj_unit (hsetU : 𝒰.val.p.IsFiberedInSetoids)
           ((Stack.quotientPrestackEquivalence
             (selfIntersectionGroupoid eU eR hsetU)).functor.map γ) := by
     rw [hnat, ← Category.assoc, Iso.inv_hom_id_app, Category.id_comp]
-  have hstep : (BasedCategory.uliftDown 𝒳.val).map
+  have hstep : (CategoryTheory.BasedCategory.uliftDown 𝒳.val).map
           ((unitCanonicalMapUlift eU eR hsetU h𝒳).inv.app
             ((Stack.quotientPrestackEquivalence
               (selfIntersectionGroupoid eU eR hsetU)).functor.obj X)) ≫
         (canonicalMapToStack eU eR hsetU h𝒳).toFunctor.map
           ((Stack.pointwiseToQuotientStack (selfIntersectionGroupoid eU eR hsetU)).map γ) ≫
-        (BasedCategory.uliftDown 𝒳.val).map
+        (CategoryTheory.BasedCategory.uliftDown 𝒳.val).map
           ((unitCanonicalMapUlift eU eR hsetU h𝒳).hom.app
             ((Stack.quotientPrestackEquivalence
               (selfIntersectionGroupoid eU eR hsetU)).functor.obj Y)) =
-      (BasedCategory.uliftDown 𝒳.val).map
+      (CategoryTheory.BasedCategory.uliftDown 𝒳.val).map
         ((unitCanonicalMapUlift eU eR hsetU h𝒳).inv.app
               ((Stack.quotientPrestackEquivalence
                 (selfIntersectionGroupoid eU eR hsetU)).functor.obj X) ≫
@@ -201,7 +203,7 @@ theorem canonicalMapToStack_conj_unit (hsetU : 𝒰.val.p.IsFiberedInSetoids)
     rw [Functor.map_comp, Functor.map_comp]
     rfl
   exact hstep.trans
-    ((congrArg (fun k => (BasedCategory.uliftDown 𝒳.val).map k) hinner).trans
+    ((congrArg (fun k => (CategoryTheory.BasedCategory.uliftDown 𝒳.val).map k) hinner).trans
       (uliftDown_toStackUliftOfPointwise_map eU eR hsetU γ))
 
 /-- If `b ≫ c ≫ d = g`, then `(a ≫ b) ≫ c ≫ d ≫ e = a ≫ g ≫ e`. -/
@@ -215,7 +217,7 @@ theorem comp_assoc_conj {C : Type (u + 1)} [Category.{u} C] {P Q T V W Y : C}
 read through `sourcePresentation_pointwise_groupoid` and conjugated by the components of
 `extendsFQuotient`, is the image of `γ` under `toStackOfPointwiseGroupoid` conjugated by the
 components of `extendsFApp`. -/
-theorem extendsFQuotient_map_pointwise (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem extendsFQuotient_map_pointwise (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     (h𝒳 : IsAlgebraicStack B S hS 𝒳.val) {z z' : 𝒰.val.obj}
     (γ : (⟨(eU.hom.functor.obj z).base, Discrete.as (eU.hom.functor.obj z).fiber⟩ :
         (pointwiseFibration eU eR hsetU).obj) ⟶
@@ -246,12 +248,12 @@ groupoid fibration, between the points the source and the target name, whose sec
 space is the one `r` names, and which `toStackOfPointwiseGroupoid`, conjugated by the comparison
 isomorphisms `representingComparisonIso`, carries to the inverse of the defining isomorphism of
 `r`. -/
-theorem exists_descentArrow_of_base_eq (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem exists_descentArrow_of_base_eq (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     (r : (relation B S hS 𝒰 𝒳 f).val.obj) {Wy Wx : BigFppfOver B S hS}
     (hy : 𝒰.val.p.obj r.y = Wy) (hx : 𝒰.val.p.obj r.x = Wx) (hW : Wy = Wx) :
-    ∃ γ : (⟨Wy, PresheafOfCategories.sectionOfObj eU r.y hy⟩ :
+    ∃ γ : (⟨Wy, CategoryTheory.PresheafOfCategories.sectionOfObj eU r.y hy⟩ :
           (pointwiseFibration eU eR hsetU).obj) ⟶
-        ⟨Wx, PresheafOfCategories.sectionOfObj eU r.x hx⟩,
+        ⟨Wx, CategoryTheory.PresheafOfCategories.sectionOfObj eU r.x hx⟩,
       ∃ a b : (selfIntersectionGroupoid eU eR hsetU).toGroupoidInFunctors.Evaluation (op Wx),
       ∃ g : a ⟶ b,
         HEq γ.fiber g ∧
@@ -272,7 +274,7 @@ theorem exists_descentArrow_of_base_eq (hsetU : 𝒰.val.p.IsFiberedInSetoids)
 the points named by the images of the source and the target of `r` under `eU`, whose section of
 the arrow space is the one `r` names, and which `canonicalMapToStack`, conjugated by the
 components of `extendsFQuotient`, carries to the inverse of the defining isomorphism of `r`. -/
-theorem exists_descent_compatible_quotient (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem exists_descent_compatible_quotient (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     (h𝒳 : IsAlgebraicStack B S hS 𝒳.val) (r : (relation B S hS 𝒰 𝒳 f).val.obj) :
     ∃ γ : (⟨(eU.hom.functor.obj r.y).base, Discrete.as (eU.hom.functor.obj r.y).fiber⟩ :
           (pointwiseFibration eU eR hsetU).obj) ⟶
@@ -371,11 +373,11 @@ structure SelfIntersectionPresentation where
       ∃ γ :
           (⟨(sourcePresentation.hom.functor.obj r.y).base,
               Discrete.as (sourcePresentation.hom.functor.obj r.y).fiber⟩ :
-            (presheafOfGroupoids
+            (CategoryTheory.presheafOfGroupoids
               (Stack.evaluationGroupoidFunctor groupoid.toGroupoidInFunctors)).obj) ⟶
           (⟨(sourcePresentation.hom.functor.obj r.x).base,
               Discrete.as (sourcePresentation.hom.functor.obj r.x).fiber⟩ :
-            (presheafOfGroupoids
+            (CategoryTheory.presheafOfGroupoids
               (Stack.evaluationGroupoidFunctor groupoid.toGroupoidInFunctors)).obj),
         ∃ a b : groupoid.toGroupoidInFunctors.Evaluation
             (op (sourcePresentation.hom.functor.obj r.x).base),
@@ -422,3 +424,4 @@ noncomputable def selfIntersectionPresentation (h𝒳 : IsAlgebraicStack B S hS 
 end AlgebraicGeometry.Stack.SelfIntersection
 
 end
+end Stacks

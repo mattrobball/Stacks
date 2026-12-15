@@ -45,7 +45,7 @@ variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
 then `F.obj Y` is a left dual of `F.obj X`: the coevaluation and the evaluation are the images
 of those of `X, Y` conjugated by the unit and tensor structure maps of `F`. -/
 @[instance_reducible]
-def ExactPairing.map (F : C ⥤ D) [F.Monoidal] (X Y : C) [ExactPairing X Y] :
+def _root_.Stacks.CategoryTheory.ExactPairing.map (F : C ⥤ D) [F.Monoidal] (X Y : C) [ExactPairing X Y] :
     ExactPairing (F.obj X) (F.obj Y) where
   coevaluation' := ε F ≫ F.map (η_ X Y) ≫ δ F X Y
   evaluation' := μ F Y X ≫ F.map (ε_ X Y) ≫ η F
@@ -73,14 +73,14 @@ def ExactPairing.map (F : C ⥤ D) [F.Monoidal] (X Y : C) [ExactPairing X Y] :
       ← Functor.LaxMonoidal.right_unitality_assoc]
 
 /-- The coevaluation of the image pairing is the image of the coevaluation. -/
-theorem ExactPairing.map_coevaluation (F : C ⥤ D) [F.Monoidal] (X Y : C) [ExactPairing X Y] :
-    letI := ExactPairing.map F X Y
+theorem _root_.Stacks.CategoryTheory.ExactPairing.map_coevaluation (F : C ⥤ D) [F.Monoidal] (X Y : C) [ExactPairing X Y] :
+    letI := Stacks.CategoryTheory.ExactPairing.map F X Y
     η_ (F.obj X) (F.obj Y) = ε F ≫ F.map (η_ X Y) ≫ δ F X Y :=
   rfl
 
 /-- The evaluation of the image pairing is the image of the evaluation. -/
-theorem ExactPairing.map_evaluation (F : C ⥤ D) [F.Monoidal] (X Y : C) [ExactPairing X Y] :
-    letI := ExactPairing.map F X Y
+theorem _root_.Stacks.CategoryTheory.ExactPairing.map_evaluation (F : C ⥤ D) [F.Monoidal] (X Y : C) [ExactPairing X Y] :
+    letI := Stacks.CategoryTheory.ExactPairing.map F X Y
     ε_ (F.obj X) (F.obj Y) = μ F Y X ≫ F.map (ε_ X Y) ≫ η F :=
   rfl
 
@@ -98,7 +98,7 @@ coevaluation of a pairing in `D(O_X)` is, after restricting to a small enough op
 `Σ fᵢ ⊗ gᵢ`, hence factors through `K ⊗ Y` for any subobject `K` of `X` containing the `fᵢ`, and
 the source then reads off that `X` is a direct summand of `K`. Nothing about complexes, sheaves
 or finiteness enters here — the passage from a factorization to a retract is monoidal yoga. -/
-def ExactPairing.retractOfCoevaluationFactors {X Y K : C} [ExactPairing X Y] (f : K ⟶ X)
+def _root_.Stacks.CategoryTheory.ExactPairing.retractOfCoevaluationFactors {X Y K : C} [ExactPairing X Y] (f : K ⟶ X)
     (coev : 𝟙_ C ⟶ K ⊗ Y) (hcoev : coev ≫ f ▷ Y = η_ X Y) : Retract X K where
   i := (λ_ X).inv ≫ coev ▷ X ≫ (α_ K Y X).hom ≫ K ◁ ε_ X Y ≫ (ρ_ K).hom
   r := f
@@ -115,9 +115,9 @@ def ExactPairing.retractOfCoevaluationFactors {X Y K : C} [ExactPairing X Y] (f 
 morphism `f`, so the retract it produces is a retract *along* `f` and not along some other
 morphism of the same type. -/
 @[simp]
-theorem ExactPairing.retractOfCoevaluationFactors_r {X Y K : C} [ExactPairing X Y] (f : K ⟶ X)
+theorem _root_.Stacks.CategoryTheory.ExactPairing.retractOfCoevaluationFactors_r {X Y K : C} [ExactPairing X Y] (f : K ⟶ X)
     (coev : 𝟙_ C ⟶ K ⊗ Y) (hcoev : coev ≫ f ▷ Y = η_ X Y) :
-    (ExactPairing.retractOfCoevaluationFactors f coev hcoev).r = f :=
+    (Stacks.CategoryTheory.ExactPairing.retractOfCoevaluationFactors f coev hcoev).r = f :=
   rfl
 
 section Closed
@@ -127,7 +127,7 @@ variable [BraidedCategory C] [MonoidalClosed C]
 /-- **Tensoring on the right is left adjoint to the internal hom** in a braided monoidal closed
 category: `ihom.adjunction` states this for tensoring on the left, and the two
 differ by the braiding. -/
-def tensorRightIhomAdjunction (X : C) : tensorRight X ⊣ ihom X :=
+def _root_.Stacks.CategoryTheory.tensorRightIhomAdjunction (X : C) : tensorRight X ⊣ ihom X :=
   (ihom.adjunction X).ofNatIsoLeft (BraidedCategory.tensorLeftIsoTensorRight X)
 
 /-- **A left dual is the internal hom into the unit.** In a braided monoidal closed category, a
@@ -138,10 +138,10 @@ Both `- ⊗ Y` and `Hom(X, -)` are right adjoint to `- ⊗ X`: the first because
 second because the category is closed and braided. So they are isomorphic by uniqueness of right
 adjoints, and the isomorphism at the unit is the statement. No rigidity is assumed: only the one
 object `X` is required to have a dual. -/
-def rightDualIsoIhomUnit (X Y : C) [ExactPairing X Y] :
+def _root_.Stacks.CategoryTheory.rightDualIsoIhomUnit (X Y : C) [ExactPairing X Y] :
     Y ≅ (ihom X).obj (𝟙_ C) :=
   (λ_ Y).symm ≪≫
-    ((tensorRightAdjunction X Y).rightAdjointUniq (tensorRightIhomAdjunction X)).app (𝟙_ C)
+    ((tensorRightAdjunction X Y).rightAdjointUniq (Stacks.CategoryTheory.tensorRightIhomAdjunction X)).app (𝟙_ C)
 
 end Closed
 

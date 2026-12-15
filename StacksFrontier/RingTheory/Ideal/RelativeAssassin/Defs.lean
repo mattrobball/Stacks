@@ -4,6 +4,7 @@ public import StacksFrontier.RingTheory.Ideal.RelativeAssassin
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 
@@ -89,6 +90,7 @@ open TensorProduct
 
 
 namespace Module
+open scoped _root_.Module
 
 variable (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
   (N : Type w) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
@@ -116,3 +118,5 @@ public theorem mem_relativeAssassin_iff {q : PrimeSpectrum S} :
           q.asIdeal := Iff.rfl
 
 end Module
+end
+end Stacks

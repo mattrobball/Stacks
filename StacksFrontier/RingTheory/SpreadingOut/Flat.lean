@@ -25,10 +25,11 @@ locality of the transition maps `A i → A j`.
   stated for the pushout in `CommRingCat`, reread for the tensor product.
 -/
 
+namespace Stacks
 universe u
 
 open CategoryTheory Limits
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- If `Sj` is a localization at a prime of the pushout of `Ri → Si` and `Ri → Rj` in
 `CommRingCat`, for the algebra structure given by `pushout.desc`, then `Sj` is a localization of
@@ -83,6 +84,7 @@ public theorem CommRingCat.exists_isLocalization_tensorProduct_of_pushout
     exact this.symm
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 /-- Let `(A i → B i, N i)` be a directed system as in 00QX, with colimits `R → S` and `M`: each
 `A i` is essentially of finite type over `ℤ`, each `A i → B i` is a local homomorphism of local
@@ -289,3 +291,4 @@ public theorem exists_ge_flat_of_isColimit
     (IsLocalRing.maximalIdeal.isMaximal ↑(A.obj i)).ne_top f (hNbc hh) hflat htor⟩
 
 end Module.Flat
+end Stacks

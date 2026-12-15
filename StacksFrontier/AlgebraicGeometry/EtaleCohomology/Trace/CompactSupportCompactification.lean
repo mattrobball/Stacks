@@ -90,7 +90,7 @@ attribute [local instance] HasDerivedCategory.standard
 section BaseChange
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- The base change `X_k̄ ⟶ X̄_k̄` of the open immersion of a compactification of `X` over `k`
 along the extension `k̄` of `k`: the morphism with components `X_k̄ ⟶ X ⟶ X̄` and
@@ -137,7 +137,7 @@ is the ambient scheme the source takes `RΓ_c(X_k̄, -)` on. -/
 @[stacks 03UI "item (2): the base change X̄_k̄ of a compactification X̄ of X over k is a \
 compactification of X_k̄ over k̄, which is where RΓ_c(X_k̄, -) is formed"]
 public def compactificationFieldBaseChange :
-    CompactificationOf (Over.mk (pullback.snd f (Stacks.Frobenius.specAlgebraMap k kbar))) where
+    AlgebraicGeometry.CompactificationOf (Over.mk (pullback.snd f (Stacks.Frobenius.specAlgebraMap k kbar))) where
   obj := StructuredArrow.mk
     (Y := Over.mk (pullback.snd j.toBase (Stacks.Frobenius.specAlgebraMap k kbar)))
     (Over.homMk (compactificationFieldBaseChangeImmersion f j kbar)
@@ -153,7 +153,7 @@ section CompactSupport
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (Λ : Type r) [Ring Λ]
 
 /-- **The complex `RΓ_c(X_k̄, K) = RΓ(X̄_k̄, j_! K)`** of the source: cohomology with compact
@@ -185,7 +185,7 @@ section Independence
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j₁ j₂ j₃ : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j₁ j₂ j₃ : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (Λ : Type r) [Ring Λ]
 
 /-- The derived lower shriek functor `Rf_!` of `X_k̄` over `k̄` formed through the base change

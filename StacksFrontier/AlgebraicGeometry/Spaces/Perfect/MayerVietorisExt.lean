@@ -138,12 +138,13 @@ adjunction `AlgebraicGeometry.Space.etaleModuleLowerShriek` and
 * [Stacks Project, Tag 0149](https://stacks.math.columbia.edu/tag/0149)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
@@ -197,7 +198,7 @@ def Adjunction.shiftedHomMapDerivedCategoryEquiv (adj : shriekU ⊣ rU)
     (A : DerivedCategory AU) (F : DerivedCategory AX) (n : ℤ) :
     (shriekU.mapDerivedCategory.obj A ⟶ F⟦n⟧) ≃+
       (A ⟶ (rU.mapDerivedCategory.obj F)⟦n⟧) :=
-  (adj.mapDerivedCategory.homAddEquiv A (F⟦n⟧)).trans
+  ((mapDerivedCategory adj).homAddEquiv A (F⟦n⟧)).trans
     (Stacks.ExtensionByZero.postcompAddEquiv _ ((rU.mapDerivedCategory.commShiftIso n).app F))
 
 /-- The two identifications of `Adjunction.shiftedHomMapDerivedCategoryEquiv` for the first
@@ -208,8 +209,8 @@ private def shiftedHomMapDerivedCategoryPairEquiv (adjU : shriekU ⊣ rU) (adjV 
         (shriekV.mapDerivedCategory.obj (rV.mapDerivedCategory.obj E) ⟶ F⟦n⟧)) ≃+
       ((rU.mapDerivedCategory.obj E ⟶ (rU.mapDerivedCategory.obj F)⟦n⟧) ×
         (rV.mapDerivedCategory.obj E ⟶ (rV.mapDerivedCategory.obj F)⟦n⟧)) :=
-  (adjU.shiftedHomMapDerivedCategoryEquiv (rU.mapDerivedCategory.obj E) F n).prodCongr
-    (adjV.shiftedHomMapDerivedCategoryEquiv (rV.mapDerivedCategory.obj E) F n)
+  ((Adjunction.shiftedHomMapDerivedCategoryEquiv adjU (rU.mapDerivedCategory.obj E) F n)).prodCongr
+    ((Adjunction.shiftedHomMapDerivedCategoryEquiv adjV (rV.mapDerivedCategory.obj E) F n))
 
 /-- **The Mayer–Vietoris long exact sequence of a triangle of three exact adjunctions.**  Let
 `j_{Y!} ⊣ j_Y^*` be exact adjunctions for `Y = U, V, P` and let
@@ -246,31 +247,31 @@ theorem exists_mayerVietoris_shiftedHom_longExactSequence (adjU : shriekU ⊣ rU
         Function.Exact (difference n) (boundary n) ∧
         Function.Exact (boundary n) (restriction (n + 1)) := by
   refine ⟨fun n => ((shiftedHomMapDerivedCategoryPairEquiv adjU adjV E F n) : _ →+ _).comp
-      (shiftedHomRestriction cU cV F n),
-    fun n => ((adjP.shiftedHomMapDerivedCategoryEquiv
-        (rP.mapDerivedCategory.obj E) F n) : _ →+ _).comp
-      ((shiftedHomDifference a b F n).comp
+      (Pretriangulated.shiftedHomRestriction cU cV F n),
+    fun n => (((Adjunction.shiftedHomMapDerivedCategoryEquiv adjP
+        (rP.mapDerivedCategory.obj E) F n)) : _ →+ _).comp
+      ((Pretriangulated.shiftedHomDifference a b F n).comp
         (((shiftedHomMapDerivedCategoryPairEquiv adjU adjV E F n).symm : _ →+ _))),
-    fun n => (biprodTriangleShiftedHomδ a b cU cV d F n (n + 1) rfl).comp
-      ((adjP.shiftedHomMapDerivedCategoryEquiv
-        (rP.mapDerivedCategory.obj E) F n).symm : _ →+ _),
+    fun n => (Pretriangulated.biprodTriangleShiftedHomδ a b cU cV d F n (n + 1) rfl).comp
+      (((Adjunction.shiftedHomMapDerivedCategoryEquiv adjP
+        (rP.mapDerivedCategory.obj E) F n)).symm : _ →+ _),
     fun n => ⟨?_, ?_, ?_⟩⟩
   · refine Function.Exact.of_ladder_addEquiv_of_exact' (AddEquiv.refl _)
       (shiftedHomMapDerivedCategoryPairEquiv adjU adjV E F n).symm
-      (adjP.shiftedHomMapDerivedCategoryEquiv (rP.mapDerivedCategory.obj E) F n).symm ?_ ?_
-      (exact_shiftedHomRestriction_shiftedHomDifference a b cU cV d hT F n) <;>
+      ((Adjunction.shiftedHomMapDerivedCategoryEquiv adjP (rP.mapDerivedCategory.obj E) F n)).symm ?_ ?_
+      (Pretriangulated.exact_shiftedHomRestriction_shiftedHomDifference a b cU cV d hT F n) <;>
       exact AddMonoidHom.ext fun _ => by simp
   · refine Function.Exact.of_ladder_addEquiv_of_exact'
       (shiftedHomMapDerivedCategoryPairEquiv adjU adjV E F n).symm
-      (adjP.shiftedHomMapDerivedCategoryEquiv (rP.mapDerivedCategory.obj E) F n).symm
+      ((Adjunction.shiftedHomMapDerivedCategoryEquiv adjP (rP.mapDerivedCategory.obj E) F n)).symm
       (AddEquiv.refl _) ?_ ?_
-      (exact_shiftedHomDifference_biprodTriangleShiftedHomδ a b cU cV d hT F n (n + 1) rfl) <;>
+      (Pretriangulated.exact_shiftedHomDifference_biprodTriangleShiftedHomδ a b cU cV d hT F n (n + 1) rfl) <;>
       exact AddMonoidHom.ext fun _ => by simp
   · refine Function.Exact.of_ladder_addEquiv_of_exact'
-      (adjP.shiftedHomMapDerivedCategoryEquiv (rP.mapDerivedCategory.obj E) F n).symm
+      ((Adjunction.shiftedHomMapDerivedCategoryEquiv adjP (rP.mapDerivedCategory.obj E) F n)).symm
       (AddEquiv.refl _)
       (shiftedHomMapDerivedCategoryPairEquiv adjU adjV E F (n + 1)).symm ?_ ?_
-      (exact_biprodTriangleShiftedHomδ_shiftedHomRestriction a b cU cV d hT F n (n + 1) rfl) <;>
+      (Pretriangulated.exact_biprodTriangleShiftedHomδ_shiftedHomRestriction a b cU cV d hT F n (n + 1) rfl) <;>
       exact AddMonoidHom.ext fun _ => by simp
 
 end Derived
@@ -278,11 +279,12 @@ end Derived
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Etale
 
@@ -353,7 +355,7 @@ theorem exists_mayerVietoris_derivedHom_longExactSequence
       ∀ n : ℤ, Function.Exact (restriction n) (difference n) ∧
         Function.Exact (difference n) (boundary n) ∧
         Function.Exact (boundary n) (restriction (n + 1)) :=
-  exists_mayerVietoris_shiftedHom_longExactSequence adjU adjV adjP E F a b cU cV d hT
+  CategoryTheory.exists_mayerVietoris_shiftedHom_longExactSequence adjU adjV adjP E F a b cU cV d hT
 
 end Etale
 
@@ -455,12 +457,12 @@ theorem exists_mayerVietoris_derivedHom_longExactSequence_of_square
     (edsOpenHom B S hS hsq) (isEtale_edsOpenHom B S hS hsq)
     (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq)
     (edsInterHom B S hS hsq) (isEtale_edsInterHom B S hS hsq) adjU adjV adjP E F _ _ _ _ _
-    (mem_distTriang_biprod_of_iso
-      ((Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
+    (CategoryTheory.mem_distTriang_biprod_of_iso
+      ((CategoryTheory.Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
         (edsInterHom B S hS hsq) (isEtale_edsInterHom B S hS hsq)) shriekP).app E)
-      ((Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
+      ((CategoryTheory.Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
         (edsOpenHom B S hS hsq) (isEtale_edsOpenHom B S hS hsq)) shriekU).app E)
-      ((Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
+      ((CategoryTheory.Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS
         (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq)) shriekV).app E)
       _ _ _ _ _ δ hδ)
 
@@ -469,3 +471,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

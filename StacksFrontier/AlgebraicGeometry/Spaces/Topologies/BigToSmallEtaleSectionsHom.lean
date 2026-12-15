@@ -48,13 +48,15 @@ proper-surjective descent for `π_X⁻¹F`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (E : BigEtaleSpaceSite S) {X : E.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} (E : BigEtaleSpaceSite S) {X : E.Spaces}
 
 /-- Base change of spaces-étale sites is continuous, being a morphism of sites (Stacks 03G2). -/
 local instance spacesBaseChangeContinuous {X Y : E.Spaces} (f : X ⟶ Y) :
@@ -113,7 +115,7 @@ def smallPullbackIso {Y : E.Spaces} (f : Y ⟶ X) :
       (E.bigToSmallEtaleMorphism X).inverseImage ⋙
         (inclusionFunctor E f).sheafPushforwardContinuous (Type (u + 1))
           (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y) (E.bigEtaleTopology X) :=
-  sheafPullbackIsoOfInitial (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
+  CategoryTheory.sheafPullbackIsoOfInitial (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
     (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y) (E.bigEtaleTopology X)
     (Space.spacesBaseChange E.fppfSite S E.fppf_mem f).functor
     (inclusionFunctor E f) (Space.SpacesEtale.inclusion E.fppfSite S E.fppf_mem X)
@@ -129,7 +131,7 @@ def sectionsIso {Y : E.Spaces} (f : Y ⟶ X) :
           (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
           (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y) ⋙
         Sheaf.Γ (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y) (Type (u + 1)) :=
-  sheafPullbackSectionsIso (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
+  CategoryTheory.sheafPullbackSectionsIso (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
     (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y) (E.bigEtaleTopology X)
     (inclusionFunctor E f) (E.bigToSmallEtaleMorphism X).inverseImage _
     (smallPullbackIso E f) (Space.SpacesEtale.isTerminal_idObj E.fppfSite S E.fppf_mem Y)
@@ -138,7 +140,7 @@ def sectionsIso {Y : E.Spaces} (f : Y ⟶ X) :
 followed by the composition isomorphism of base changes, at the final object. -/
 def sectionsRestriction {Y Z : E.Spaces} (h : Z ⟶ Y) (f : Y ⟶ X)
     (F : Sheaf (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X) (Type (u + 1))) :=
-  sheafPullbackSectionsRestriction (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
+  CategoryTheory.sheafPullbackSectionsRestriction (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
     (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y)
     (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Z)
     (Space.spacesBaseChange E.fppfSite S E.fppf_mem f).functor
@@ -194,7 +196,7 @@ theorem smallPullbackIso_unit {Y : E.Spaces} (f : Y ⟶ X)
     (((E.bigToSmallEtaleMorphism X).adj.unit.app F).hom.app U ≫
       ((E.bigToSmallEtaleMorphism X).inverseImage.obj F).obj.map
         ((inclusionTransition E f).app U.unop).op) :=
-  sheafPullbackIsoOfInitial_unit (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
+  CategoryTheory.sheafPullbackIsoOfInitial_unit (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
     (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y) (E.bigEtaleTopology X)
     (Space.spacesBaseChange E.fppfSite S E.fppf_mem f).functor
     (inclusionFunctor E f) (Space.SpacesEtale.inclusion E.fppfSite S E.fppf_mem X)
@@ -206,12 +208,12 @@ are compatible with restriction along the projections `V ×_Y Z ⟶ V`. -/
 theorem smallPullbackIso_comp {Y Z : E.Spaces} (h : Z ⟶ Y) (f : Y ⟶ X)
     (F : Sheaf (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X) (Type (u + 1))) :
     (smallPullbackIso E f).hom.app F ≫
-        sheafPushforwardRestriction (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y)
+        CategoryTheory.sheafPushforwardRestriction (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y)
           (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Z) (E.bigEtaleTopology X)
           (Space.spacesBaseChange E.fppfSite S E.fppf_mem h).functor
           (inclusionFunctor E f) (inclusionFunctor E (h ≫ f))
           (inclusionFunctorTransition E h f) ((E.bigToSmallEtaleMorphism X).inverseImage.obj F) =
-      sheafPullbackRestriction (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
+      CategoryTheory.sheafPullbackRestriction (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
           (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y)
           (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Z)
           (Space.spacesBaseChange E.fppfSite S E.fppf_mem f).functor
@@ -222,7 +224,7 @@ theorem smallPullbackIso_comp {Y Z : E.Spaces} (h : Z ⟶ Y) (f : Y ⟶ X)
           (Type (u + 1)) (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y)
           (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Z)).map
           ((smallPullbackIso E (h ≫ f)).hom.app F) :=
-  sheafPullbackRestriction_comp (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
+  CategoryTheory.sheafPullbackRestriction_comp (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
     (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y)
     (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Z) (E.bigEtaleTopology X)
     (Space.spacesBaseChange E.fppfSite S E.fppf_mem f).functor
@@ -246,7 +248,7 @@ theorem sectionsIso_restriction {Y Z : E.Spaces} (h : Z ⟶ Y) (f : Y ⟶ X)
       ((E.bigToSmallEtaleMorphism X).inverseImage.obj F).obj.map
           (Over.homMk h rfl : Over.mk (h ≫ f) ⟶ Over.mk f).op ≫
         (sectionsIso E (h ≫ f)).hom.app F :=
-  sheafPullbackSectionsIso_restriction (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
+  CategoryTheory.sheafPullbackSectionsIso_restriction (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
     (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y)
     (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Z) (E.bigEtaleTopology X)
     (Space.spacesBaseChange E.fppfSite S E.fppf_mem f).functor
@@ -320,7 +322,7 @@ def homEquivSections {Y : E.Spaces} (f : Y ⟶ X)
           (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y)).obj F) ≃
     ((E.bigToSmallEtaleMorphism X).inverseImage.obj F).obj.obj (op (Over.mk f)) :=
   (Iso.homFromEquiv (pullbackTerminalIso E f).symm).trans
-    ((Sheaf.ΓEquivHomTerminal _ _).symm.trans (sectionsIsoApp E f F).symm.toEquiv)
+    ((CategoryTheory.Sheaf.ΓEquivHomTerminal _ _).symm.trans (sectionsIsoApp E f F).symm.toEquiv)
 
 /-- The defining formula of `AlgebraicGeometry.BigEtaleSpaceSite.homEquivSections`. -/
 theorem homEquivSections_apply {Y : E.Spaces} (f : Y ⟶ X)
@@ -333,7 +335,7 @@ theorem homEquivSections_apply {Y : E.Spaces} (f : Y ⟶ X)
           (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
           (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y)).obj F) :
     homEquivSections E f F φ = (sectionsIsoApp E f F).inv
-      ((Sheaf.ΓEquivHomTerminal _ _).symm ((pullbackTerminalIso E f).hom ≫ φ)) :=
+      ((CategoryTheory.Sheaf.ΓEquivHomTerminal _ _).symm ((pullbackTerminalIso E f).hom ≫ φ)) :=
   rfl
 
 /-- The comparison `f⁻¹ ⋙ h⁻¹ ≅ (h ≫ f)⁻¹` of iterated spaces-étale inverse images: the mate of the
@@ -376,7 +378,7 @@ theorem homEquivSections_naturality {Y Z : E.Spaces} (h : Z ⟶ Y) (f : Y ⟶ X)
         (Over.homMk h rfl : Over.mk (h ≫ f) ⟶ Over.mk f).op (homEquivSections E f F φ) := by
   rw [homEquivSections_apply, homEquivSections_apply, map_sectionsIsoApp_inv]
   congr 1
-  refine Eq.trans ?_ (sheafPullbackSectionsRestriction_ΓEquivHomTerminal_symm
+  refine Eq.trans ?_ (CategoryTheory.sheafPullbackSectionsRestriction_ΓEquivHomTerminal_symm
     (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)
     (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y)
     (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Z)
@@ -511,3 +513,4 @@ theorem isSheafFor_inverseImage_of_isProper_isSurjective
     (Space.isPrestackFor_of_isProper_isSurjective H f.left hp hs)
 
 end AlgebraicGeometry.BigEtaleSpaceSite
+end Stacks

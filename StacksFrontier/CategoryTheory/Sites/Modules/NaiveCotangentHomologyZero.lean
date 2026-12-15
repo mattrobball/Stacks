@@ -55,7 +55,7 @@ universe v u w z
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}]

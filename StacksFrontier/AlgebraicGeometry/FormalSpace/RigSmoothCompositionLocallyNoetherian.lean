@@ -43,18 +43,20 @@ as a hypothesis, and asks `X`, `Y`, `Z` to be locally Noetherian, as the source 
 * [Stacks Project, Tag 0GCM](https://stacks.math.columbia.edu/tag/0GCM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- **Stacks 0GCS.** Let `f : X ⟶ Y` and `g : Y ⟶ Z` be morphisms of locally Noetherian formal
 algebraic spaces over `S`. If `f` and `g` are rig-smooth, then so is `g ∘ f`. -/
 @[stacks 0GCS]
-theorem isRigSmooth_comp_of_isLocallyNoetherian (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isRigSmooth_comp_of_isLocallyNoetherian (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hX : IsLocallyNoetherian B S hS X) (hY : IsLocallyNoetherian B S hS Y)
     (hZ : IsLocallyNoetherian B S hS Z)
@@ -70,3 +72,4 @@ theorem isRigSmooth_comp_of_isLocallyNoetherian (B : BigFppfSite.{u}) (S : Schem
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

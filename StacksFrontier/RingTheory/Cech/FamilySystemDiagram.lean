@@ -69,7 +69,7 @@ along `R.map (a ≫ b)` as one taken along the composite. -/
 theorem genRingTerm_congr_ringHom {A B : Type u} [CommRing A] [CommRing B] {r s : ℕ}
     {φ ψ : A →+* B} (hφ : φ = ψ) (f : Fin r → A) (g : Fin s → B) (α : Fin s → Fin r)
     (hα : ∀ j : Fin s, ∃ n : ℕ, φ (f (α j)) ∣ g j ^ n)
-    (hψ : ∀ j : Fin s, ∃ n : ℕ, ψ (f (α j)) ∣ g j ^ n) (p : ℕ) (x : Cech.cechTerm f A p) :
+    (hψ : ∀ j : Fin s, ∃ n : ℕ, ψ (f (α j)) ∣ g j ^ n) (p : ℕ) (x : Root.Cech.cechTerm f A p) :
     Cech.genRingTerm φ f g α hα p x = Cech.genRingTerm ψ f g α hψ p x := by
   subst hφ
   rfl
@@ -83,7 +83,7 @@ variable {C : Type u} [Category.{u} C] {R : Cᵒᵖ ⥤ CommRingCat.{u}} (F : Fa
 `S`, and its transition along `S ≤ T` is the comparison map of `Cech.cechGenMap` for the
 divisibility `fam S (idxLe h k) ∣ fam T k`. -/
 def cechDiagram (V : Cᵒᵖ) : F.GenSet V ⥤ CochainComplex (ModuleCat.{u} (R.obj V)) ℕ where
-  obj S := Cech.cechComplex (fam S) (R.obj V)
+  obj S := Root.Cech.cechComplex (fam S) (R.obj V)
   map {_ _} h := Cech.cechGenMap (fam _) (fam _) (idxLe (leOfHom h))
     (exists_dvd_fam_of_le (leOfHom h)) (R.obj V)
   map_id S := by
@@ -106,7 +106,7 @@ def cechDiagram (V : Cᵒᵖ) : F.GenSet V ⥤ CochainComplex (ModuleCat.{u} (R.
 /-- The value of `cechDiagram` at `S` is the Čech complex of the product family of `S`. -/
 @[simp]
 theorem cechDiagram_obj (V : Cᵒᵖ) (S : F.GenSet V) :
-    (cechDiagram F V).obj S = Cech.cechComplex (fam S) (R.obj V) := rfl
+    (cechDiagram F V).obj S = Root.Cech.cechComplex (fam S) (R.obj V) := rfl
 
 /-- The transition of `cechDiagram` along `S ⟶ T` is the comparison map `Cech.cechGenMap`. -/
 theorem cechDiagram_map (V : Cᵒᵖ) {S T : F.GenSet V} (h : S ⟶ T) :
@@ -132,9 +132,9 @@ restriction map of `R`, followed by the same-ring comparison from the image of t
 family of `S` to the product family of the restricted index — the composite being
 `Cech.cechGenRingMap` in one step. -/
 def cechTransport {V W : Cᵒᵖ} (a : V ⟶ W) (S : F.GenSet V) :
-    Cech.cechComplex (fam S) (R.obj V) ⟶
+    Root.Cech.cechComplex (fam S) (R.obj V) ⟶
       ((ModuleCat.restrictScalars (R.map a).hom).mapHomologicalComplex (ComplexShape.up ℕ)).obj
-        (Cech.cechComplex (fam (GenSet.map a S)) (R.obj W)) :=
+        (Root.Cech.cechComplex (fam (GenSet.map a S)) (R.obj W)) :=
   Cech.cechGenRingMap (R.map a).hom (fam S) (fam (GenSet.map a S)) (idxMap a S)
     (exists_dvd_map_fam a S)
 
@@ -180,7 +180,7 @@ private theorem hom_map_comp {V W Y : Cᵒᵖ} (a : V ⟶ W) (b : W ⟶ Y) :
 inclusion `S ≤ GenSet.map (𝟙 V) S`, which is an equality of indices but only propositionally,
 `Finset.image` of the identity not being the identity on the nose. -/
 theorem cechTransport_id_apply (V : Cᵒᵖ) (S : F.GenSet V) (n : ℕ)
-    (x : Cech.cechTerm (fam S) (R.obj V) n) :
+    (x : Root.Cech.cechTerm (fam S) (R.obj V) n) :
     ((cechTransport F (𝟙 V) S).f n).hom x =
       (((cechDiagram F V).map (homOfLE (GenSet.map_id S).ge)).f n).hom x := by
   have hmap := hom_map_id (R := R) V
@@ -225,7 +225,7 @@ theorem exists_dvd_idxMap_comp {V W Y : Cᵒᵖ} (a : V ⟶ W) (b : W ⟶ Y) (S 
 /-- **The transports compose**, the first half: the composite of the two transports is a single
 comparison, taken along the composite of the two restriction maps. -/
 theorem cechTransport_comp_apply₁ {V W Y : Cᵒᵖ} (a : V ⟶ W) (b : W ⟶ Y) (S : F.GenSet V)
-    (n : ℕ) (x : Cech.cechTerm (fam S) (R.obj V) n) :
+    (n : ℕ) (x : Root.Cech.cechTerm (fam S) (R.obj V) n) :
     ((cechTransport F b (GenSet.map a S)).f n).hom (((cechTransport F a S).f n).hom x) =
       Cech.genRingTerm ((R.map b).hom.comp (R.map a).hom) (fam S)
         (fam (GenSet.map b (GenSet.map a S)))
@@ -241,7 +241,7 @@ theorem cechTransport_comp_apply₁ {V W Y : Cᵒᵖ} (a : V ⟶ W) (b : W ⟶ Y
 transport along `a ≫ b`, up to the transition of the diagram along the inclusion
 `GenSet.map (a ≫ b) S ≤ GenSet.map b (GenSet.map a S)`. -/
 theorem cechTransport_comp_apply₂ {V W Y : Cᵒᵖ} (a : V ⟶ W) (b : W ⟶ Y) (S : F.GenSet V)
-    (n : ℕ) (x : Cech.cechTerm (fam S) (R.obj V) n) :
+    (n : ℕ) (x : Root.Cech.cechTerm (fam S) (R.obj V) n) :
     Cech.genRingTerm ((R.map b).hom.comp (R.map a).hom) (fam S)
         (fam (GenSet.map b (GenSet.map a S)))
         (idxMap a S ∘ idxMap b (GenSet.map a S))
@@ -263,7 +263,7 @@ theorem cechTransport_comp_apply₂ {V W Y : Cᵒᵖ} (a : V ⟶ W) (b : W ⟶ Y
 /-- **The transports compose**, up to the transition of the diagram along the inclusion
 `GenSet.map (a ≫ b) S ≤ GenSet.map b (GenSet.map a S)`. -/
 theorem cechTransport_comp_apply {V W Y : Cᵒᵖ} (a : V ⟶ W) (b : W ⟶ Y) (S : F.GenSet V)
-    (n : ℕ) (x : Cech.cechTerm (fam S) (R.obj V) n) :
+    (n : ℕ) (x : Root.Cech.cechTerm (fam S) (R.obj V) n) :
     ((cechTransport F b (GenSet.map a S)).f n).hom (((cechTransport F a S).f n).hom x) =
       (((cechDiagram F Y).map (homOfLE (GenSet.map_map a b S).ge)).f n).hom
         (((cechTransport F (a ≫ b) S).f n).hom x) :=

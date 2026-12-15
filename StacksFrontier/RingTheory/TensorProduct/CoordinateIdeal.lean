@@ -31,9 +31,10 @@ element of `C ⊗[k] A` which is nonzero in every fibre stays nonzero in every f
   of the integral content lemma.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace TensorProduct
 
@@ -206,3 +207,4 @@ theorem not_isNilpotent_map_residueField_of_not_mem {k C A P : Type u} [Field k]
 end TensorProduct
 
 end
+end Stacks

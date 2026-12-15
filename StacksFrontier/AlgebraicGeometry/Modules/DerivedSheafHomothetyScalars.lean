@@ -52,13 +52,14 @@ lemmas in the `CategoryTheory` namespace take the instances of a category as imp
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 open TopologicalSpace
 
 universe u
@@ -94,10 +95,11 @@ theorem NatTrans.app_eq_smul_id_of_iso {R : Type*} [Ring R] {C D : Type*} [Categ
 end CategoryTheory
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The `Γ(X, ⊤)`-linear structure on sheaves of `𝒪_X`-modules, in the spelling
 `StructureSheafModules X.sheaf` of the derived internal hom and of the homothety. -/
@@ -200,10 +202,10 @@ theorem canonicalDerivedTensor_map_smul_unit_app (a : Γ(X, ⊤))
         (congrArg (fun g => (T.comparisonLeft S0 L0 hS).hom ≫ DerivedCategory.Q.map g)
           (mapBifunctorMap_smul_id X a S0 L0))).trans
         (congrArg (fun g => (T.comparisonLeft S0 L0 hS).hom ≫ g)
-          (Functor.map_smul_id' (F := DerivedCategory.Q) a _))
+          (CategoryTheory.Functor.map_smul_id' (F := DerivedCategory.Q) a _))
     simp only [Functor.map_smul, CategoryTheory.Functor.map_id, Category.id_comp] at h3
-    exact eq_smul_id_of_comp_eq_comp_smul_id inferInstance h3
-  exact NatTrans.app_eq_smul_id_of_iso _ (DerivedCategory.Q.objObjPreimageIso L) key
+    exact CategoryTheory.eq_smul_id_of_comp_eq_comp_smul_id inferInstance h3
+  exact CategoryTheory.NatTrans.app_eq_smul_id_of_iso _ (DerivedCategory.Q.objObjPreimageIso L) key
 
 end RingedSite
 
@@ -226,7 +228,7 @@ theorem derived_tensorUnit_hom_eq_smul_id
       (DerivedCategory.singleFunctor (StructureSheafModules X.sheaf) 0).obj
         (SheafOfModules.unit (structureSheaf X.sheaf)) from c)).elim fun φ hφ =>
     (unit_hom_eq_smul_id X φ).elim fun a ha =>
-      ⟨a, hφ.symm.trans ((congrArg _ ha).trans (Functor.map_smul_id' a _))⟩
+      ⟨a, hφ.symm.trans ((congrArg _ ha).trans (CategoryTheory.Functor.map_smul_id' a _))⟩
 
 open Stacks.SheafOfModules in
 /-- **An invertible homothety makes every endomorphism a scalar.** Let `K` be an object of
@@ -288,3 +290,4 @@ theorem exists_eq_smul_id_of_isIso_derivedSheafHomothety_oxMod
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

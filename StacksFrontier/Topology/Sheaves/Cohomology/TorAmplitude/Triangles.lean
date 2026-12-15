@@ -76,7 +76,7 @@ variable {M : Type*} [Category M] [Abelian M] [HasDerivedCategory M]
 and every integer `i` with `i < a` or `b < i` (i.e. `i ∉ [a, b]`), the `i`-th cohomology
 sheaf `H^i (E ⊗^L F)` of the derived tensor product is zero.  Here the derived tensor
 product `- ⊗^L F` is modeled by the triangulated endofunctor `derTensor F`. -/
-def HasTorAmplitude (E : DerivedCategory M) (a b : ℤ) : Prop :=
+def _root_.Stacks.Root.TorAmplitude.HasTorAmplitude (E : DerivedCategory M) (a b : ℤ) : Prop :=
   ∀ (F : M) (i : ℤ), (i < a ∨ b < i) →
     IsZero ((DerivedCategory.homologyFunctor M i).obj ((derTensor F).obj E))
 
@@ -86,11 +86,11 @@ def HasTorAmplitude (E : DerivedCategory M) (a b : ℤ) : Prop :=
 tor-amplitude in `[a+1, b+1]` and `L` has tor-amplitude in `[a, b]`, then `M` has
 tor-amplitude in `[a, b]`. -/
 @[stacks 08CJ "(1)", sga "6 I 5.3" "partial", sga "6 III 3.2" "Triangulatedness clause"]
-theorem hasTorAmplitude_obj₃ (T : Triangle (DerivedCategory M))
+theorem _root_.Stacks.TorAmplitude.hasTorAmplitude_obj₃ (T : Triangle (DerivedCategory M))
     (hT : T ∈ distinguishedTriangles) (a b : ℤ)
-    (hK : HasTorAmplitude derTensor T.obj₁ (a + 1) (b + 1))
-    (hL : HasTorAmplitude derTensor T.obj₂ a b) :
-    HasTorAmplitude derTensor T.obj₃ a b := by
+    (hK : Stacks.Root.TorAmplitude.HasTorAmplitude derTensor T.obj₁ (a + 1) (b + 1))
+    (hL : Stacks.Root.TorAmplitude.HasTorAmplitude derTensor T.obj₂ a b) :
+    Stacks.Root.TorAmplitude.HasTorAmplitude derTensor T.obj₃ a b := by
   intro F i hi
   set G := derTensor F
   have hT' : G.mapTriangle.obj T ∈ distinguishedTriangles :=
@@ -109,11 +109,11 @@ theorem hasTorAmplitude_obj₃ (T : Triangle (DerivedCategory M))
 /-- Stacks Tag 08CJ (2): in a distinguished triangle `K → L → M → K[1]`, if `K` and `M`
 both have tor-amplitude in `[a, b]`, then `L` has tor-amplitude in `[a, b]`. -/
 @[stacks 08CJ "(2)", sga "6 I 5.3" "partial", sga "6 III 3.2" "Triangulatedness clause"]
-theorem hasTorAmplitude_obj₂ (T : Triangle (DerivedCategory M))
+theorem _root_.Stacks.TorAmplitude.hasTorAmplitude_obj₂ (T : Triangle (DerivedCategory M))
     (hT : T ∈ distinguishedTriangles) (a b : ℤ)
-    (hK : HasTorAmplitude derTensor T.obj₁ a b)
-    (hM : HasTorAmplitude derTensor T.obj₃ a b) :
-    HasTorAmplitude derTensor T.obj₂ a b := by
+    (hK : Stacks.Root.TorAmplitude.HasTorAmplitude derTensor T.obj₁ a b)
+    (hM : Stacks.Root.TorAmplitude.HasTorAmplitude derTensor T.obj₃ a b) :
+    Stacks.Root.TorAmplitude.HasTorAmplitude derTensor T.obj₂ a b := by
   intro F i hi
   set G := derTensor F
   have hT' : G.mapTriangle.obj T ∈ distinguishedTriangles :=
@@ -132,11 +132,11 @@ theorem hasTorAmplitude_obj₂ (T : Triangle (DerivedCategory M))
 tor-amplitude in `[a+1, b+1]` and `M` has tor-amplitude in `[a, b]`, then `K` has
 tor-amplitude in `[a+1, b+1]`. -/
 @[stacks 08CJ "(3)", sga "6 I 5.3" "partial", sga "6 III 3.2" "Triangulatedness clause"]
-theorem hasTorAmplitude_obj₁ (T : Triangle (DerivedCategory M))
+theorem _root_.Stacks.TorAmplitude.hasTorAmplitude_obj₁ (T : Triangle (DerivedCategory M))
     (hT : T ∈ distinguishedTriangles) (a b : ℤ)
-    (hL : HasTorAmplitude derTensor T.obj₂ (a + 1) (b + 1))
-    (hM : HasTorAmplitude derTensor T.obj₃ a b) :
-    HasTorAmplitude derTensor T.obj₁ (a + 1) (b + 1) := by
+    (hL : Stacks.Root.TorAmplitude.HasTorAmplitude derTensor T.obj₂ (a + 1) (b + 1))
+    (hM : Stacks.Root.TorAmplitude.HasTorAmplitude derTensor T.obj₃ a b) :
+    Stacks.Root.TorAmplitude.HasTorAmplitude derTensor T.obj₁ (a + 1) (b + 1) := by
   intro F i hi
   set G := derTensor F
   have hT' : G.mapTriangle.obj T ∈ distinguishedTriangles :=

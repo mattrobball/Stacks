@@ -18,12 +18,14 @@ along `R_f ⟶ R_g`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open CochainComplex.HomComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.AffineExt
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -40,9 +42,9 @@ lemma sectionComplexIsoS_hom_f_v (f : R) (n p q : ℤ) (hpq : p + n = q)
 
 /-- The restriction maps of the section complexes of the internal Hom complex. -/
 abbrev secRestrict {f g : R} (h : basicOpen R g ≤ basicOpen R f) :
-    RingedSite.sectionComplex (Stacks.SheafOfModules.ringedSite (Spec R).sheaf) (homModel R K L).obj
+    RingedSite.sectionComplex (Stacks.SheafOfModules.ringedSite (AlgebraicGeometry.Spec R).sheaf) (homModel R K L).obj
         (basicOpen R f) ⟶
-      RingedSite.sectionComplex (Stacks.SheafOfModules.ringedSite (Spec R).sheaf) (homModel R K
+      RingedSite.sectionComplex (Stacks.SheafOfModules.ringedSite (AlgebraicGeometry.Spec R).sheaf) (homModel R K
           L).obj
         (basicOpen R g) :=
   sectionsComplexRestrict (homModel R K L).obj (homOfLE h).op
@@ -67,19 +69,19 @@ abbrev tgtCompMap {f g : R} (h : basicOpen R g ≤ basicOpen R f) :
 
 /-- **Restriction of a cocycle of sections, on Hom complexes over the localizations.** -/
 lemma cycleCocycle_restrict {f g : R} (h : basicOpen R g ≤ basicOpen R f) (n : ℤ)
-    (c : ((RingedSite.sectionComplex (Stacks.SheafOfModules.ringedSite (Spec R).sheaf)
+    (c : ((RingedSite.sectionComplex (Stacks.SheafOfModules.ringedSite (AlgebraicGeometry.Spec R).sheaf)
       (homModel R K L).obj (basicOpen R f)).cycles n : Type u)) :
-    cycleCocycle _ _ n (HomologicalComplex.cyclesMap (sectionComplexIsoS R K L g).hom n
+    Stacks.CochainComplex.HomComplex.cycleCocycle _ _ n (HomologicalComplex.cyclesMap (sectionComplexIsoS R K L g).hom n
         (HomologicalComplex.cyclesMap (secRestrict R K L h) n c)) =
-      ((Cocycle.map' (ModuleCat.extendScalars.{u, u, u} (resMap R h).hom)
-        (cycleCocycle _ _ n (HomologicalComplex.cyclesMap (sectionComplexIsoS R K L f).hom n
+      ((Stacks.CochainComplex.HomComplex.Cocycle.map' (ModuleCat.extendScalars.{u, u, u} (resMap R h).hom)
+        (Stacks.CochainComplex.HomComplex.cycleCocycle _ _ n (HomologicalComplex.cyclesMap (sectionComplexIsoS R K L f).hom n
             c))).precomp
           (srcCompMap R K h)).postcomp (tgtCompMap R L h) := by
   apply Cocycle.ext
   refine Cochain.ext _ _ fun p q hpq => ?_
-  rw [cycleCocycle_coe, Cocycle.postcomp_coe, Cocycle.precomp_coe, Cochain.comp_zero_cochain_v,
+  rw [Stacks.CochainComplex.HomComplex.cycleCocycle_coe, Cocycle.postcomp_coe, Cocycle.precomp_coe, Cochain.comp_zero_cochain_v,
     Cochain.zero_cochain_comp_v, Cochain.ofHom_v, Cochain.ofHom_v]
-  rw [Cocycle.map', Cocycle.mk_coe, Cochain.map_v, cycleCocycle_coe]
+  rw [Stacks.CochainComplex.HomComplex.Cocycle.map', Cocycle.mk_coe, Cochain.map_v, Stacks.CochainComplex.HomComplex.cycleCocycle_coe]
   have e₁ := ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i
     (sectionComplexIsoS R K L g).hom n) (HomologicalComplex.cyclesMap (secRestrict R K L h) n c)
   have e₂ := ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i
@@ -153,7 +155,7 @@ lemma srcExtIso_restrict {f g : R} (h : basicOpen R g ≤ basicOpen R f) :
 extensions of scalars. -/
 lemma tgtCompMap_tilde {f g : R} (h : basicOpen R g ≤ basicOpen R f) :
     (NatTrans.mapHomologicalComplex (baseChangeRestrict R h) (ComplexShape.up ℤ)).app
-        (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj (srcModel R L)) =
+        (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj (srcModel R L)) =
       ((ModuleCat.extendScalars.{u, u, u} (resMap R h).hom).mapHomologicalComplex
           (ComplexShape.up ℤ)).map ((NatIso.mapHomologicalComplex (tildeBasicOpenNatIso R f)
             (ComplexShape.up ℤ)).app (srcModel R L)).inv ≫
@@ -230,7 +232,7 @@ lemma tgtExtIso_restrict {f g : R} (h : basicOpen R g ≤ basicOpen R f) :
 
 /-- The section complex of the internal Hom complex over `D(f)`. -/
 abbrev secC (f : R) : CochainComplex AddCommGrpCat.{u} ℤ :=
-  RingedSite.sectionComplex (Stacks.SheafOfModules.ringedSite (Spec R).sheaf) (homModel R K L).obj
+  RingedSite.sectionComplex (Stacks.SheafOfModules.ringedSite (AlgebraicGeometry.Spec R).sheaf) (homModel R K L).obj
     (basicOpen R f)
 
 /-- The value of `sectionHomologyEquiv` on the homology class of a cycle is the shifted morphism
@@ -238,8 +240,8 @@ determined by the corresponding cocycle of the Hom complex over `R_f`. -/
 lemma sectionHomologyEquiv_homologyπ (f : R) (n : ℤ) (c : ((secC R K L f).cycles n : Type u)) :
     haveI := isKInjective_sectionsS R f (resolution R L) (isKInjective_resolution R L)
     sectionHomologyEquiv R K L f n (ConcreteCategory.hom ((secC R K L f).homologyπ n) c) =
-      (srcExtIso R K f).inv ≫ cohomologyClassAddEquivShiftedHom _ _ n
-        (CohomologyClass.mk (cycleCocycle _ _ n
+      (srcExtIso R K f).inv ≫ Stacks.CochainComplex.HomComplex.cohomologyClassAddEquivShiftedHom _ _ n
+        (CohomologyClass.mk (Stacks.CochainComplex.HomComplex.cycleCocycle _ _ n
           (HomologicalComplex.cyclesMap (sectionComplexIsoS R K L f).hom n c))) ≫
         ((tgtExtIso R L f).hom)⟦n⟧' := by
   have := isKInjective_sectionsS R f (resolution R L) (isKInjective_resolution R L)
@@ -247,14 +249,14 @@ lemma sectionHomologyEquiv_homologyπ (f : R) (n : ℤ) (c : ((secC R K L f).cyc
     (HomologicalComplex.homologyπ_naturality (sectionComplexIsoS R K L f).hom n) c
   rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply] at e
   have e' : sectionHomologyEquiv R K L f n (ConcreteCategory.hom ((secC R K L f).homologyπ n) c) =
-      ((srcExtIso R K f).inv ≫ cohomologyClassAddEquivShiftedHom _ _ n
+      ((srcExtIso R K f).inv ≫ Stacks.CochainComplex.HomComplex.cohomologyClassAddEquivShiftedHom _ _ n
         (homologyAddEquiv _ _ n (ConcreteCategory.hom
           (HomologicalComplex.homologyMap (sectionComplexIsoS R K L f).hom n)
           (ConcreteCategory.hom ((secC R K L f).homologyπ n) c)))) ≫ ((tgtExtIso R L f).hom)⟦n⟧' :=
     rfl
   rw [e', Category.assoc]
   congr 3
-  exact (congrArg (homologyAddEquiv _ _ n) e).trans (homologyAddEquiv_homologyπ _ _ n _)
+  exact (congrArg (homologyAddEquiv _ _ n) e).trans (Stacks.CochainComplex.HomComplex.homologyAddEquiv_homologyπ _ _ n _)
 
 /-- **The identification of the values of the `Ext` presheaf commutes with restriction.** For
 `D(g) ⊆ D(f)`, restricting a cohomology class of sections of the internal Hom complex from `D(f)`
@@ -272,7 +274,7 @@ theorem sectionHomologyEquiv_restrict {f g : R} (h : basicOpen R g ≤ basicOpen
     (HomologicalComplex.homologyπ_naturality (secRestrict R K L h) n) c
   rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply] at e
   rw [e, sectionHomologyEquiv_homologyπ, sectionHomologyEquiv_homologyπ, cycleCocycle_restrict,
-    cohomologyClassAddEquivShiftedHom_map]
+    Stacks.CochainComplex.HomComplex.cohomologyClassAddEquivShiftedHom_map]
   rw [localizedExtRestrict]
   simp only [Functor.map_comp, Category.assoc]
   rw [reassoc_of% (srcExtIso_restrict R K h)]
@@ -283,3 +285,4 @@ theorem sectionHomologyEquiv_restrict {f g : R} (h : basicOpen R g ≤ basicOpen
     tgtExtIso_restrict]
 
 end AlgebraicGeometry.AffineExt
+end Stacks

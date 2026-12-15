@@ -29,15 +29,17 @@ Stacks 03G2, part (3) followed by the comparison of the composite.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe v₁ u₁
 
@@ -62,7 +64,7 @@ theorem assembleCompLaw {Q : Type u₁} [Category.{v₁} Q]
   simp only [Category.assoc]
   rw [h4, ← Category.assoc v s t, ← Category.assoc x (v ≫ s) t, h5, Category.assoc]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two natural transformations out of a functor on the sheaves of sets on the small étale site of
 `X` agree as soon as they agree on the restrictions of spaces-étale sheaves along the comparison
@@ -216,3 +218,4 @@ theorem chartComparison_comp (f : X ⟶ Y) (g : Y ⟶ Z)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

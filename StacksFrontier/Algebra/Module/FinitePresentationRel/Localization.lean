@@ -43,9 +43,11 @@ and "generate the unit ideal" by the span of the range being `⊤`.
 * [The Stacks Project, Lemma 15.82.9 (065D)](https://stacks.math.columbia.edu/tag/065D)
 -/
 
+namespace Stacks
 universe u v w x
 
 namespace Module
+open scoped _root_.Module
 
 /-- Relative finite presentation is stable under localizing at an element of the algebra: if the
 `A`-module `M` is finitely presented relative to `R`, then `M_g` is finitely presented relative
@@ -85,6 +87,7 @@ theorem finitePresentationRel_away_of_away {R : Type u} [CommRing R] (f : R) {A 
 end Module
 
 namespace Module.FinitePresentationRel
+open scoped _root_.Module
 
 variable {P : Type u} [CommRing P] {A : Type v} [CommRing A] {M : Type w} [AddCommGroup M]
   [Module A M]
@@ -164,6 +167,7 @@ theorem finitePresentation_compHom_of_localizationSpan (π : P →+* A) {ι : Ty
 end Module.FinitePresentationRel
 
 namespace Module
+open scoped _root_.Module
 
 open MvPolynomial
 
@@ -257,3 +261,4 @@ theorem finitePresentationRel_iff_of_span_eq_top {R : Type u} [CommRing R] {A : 
     Module.finitePresentation_compHom_comp π.toRingHom δ.toRingHom hδ hker hPM⟩
 
 end Module
+end Stacks

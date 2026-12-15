@@ -97,7 +97,7 @@ theorem flatPullbackChow_surjective_of_isAffineSpaceBundle_of_isIntegral (C : Ch
       Function.Surjective (flatPullbackChowOfRelativeDimension C
         ((𝔸(ULift.{u} (Fin r); B) ↘ B) ≫ sB) sB (𝔸(ULift.{u} (Fin r); B) ↘ B) rfl r
         (relativeDimension_affineSpaceOver B r) j))
-    {X Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [IsIntegral Y] (f : X ⟶ Y)
+    {X Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y)
     [LocallyOfFiniteType f] [AlgebraicGeometry.Flat f] (r : ℕ)
     (hf : AlgebraicGeometry.RelativeDimension f r) (hbundle : IsAffineSpaceBundle f r) (k : ℤ)
     {n : ℤ} (hn : schemeDeltaDimension C sY = (n : EInt))

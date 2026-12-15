@@ -71,11 +71,11 @@ that into the isomorphism of limits.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry IsLocalRing
-open AlgebraicGeometry.ProEtale
+open _root_.Stacks.AlgebraicGeometry.ProEtale
 open Stacks.Cohomology.SectionsWithSupport
 open Stacks.Cohomology.ModuleComparison
 open Stacks.LocalCohomologyTilde
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance] HasDerivedCategory.standard
 

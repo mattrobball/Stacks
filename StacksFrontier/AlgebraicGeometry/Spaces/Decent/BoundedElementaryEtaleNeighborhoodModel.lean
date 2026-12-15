@@ -56,13 +56,15 @@ is the bound on the index type.
 * [Stacks Project, Tag 0BGV](https://stacks.math.columbia.edu/tag/0BGV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Cardinality of the presentations of the finite type algebras over a ring -/
 
@@ -110,8 +112,8 @@ private theorem mk_fgAlgCatSkeleton_eval_le (R : Type u) [CommRing R]
   exact h.trans (Cardinal.mk_mvPolynomial_fin_le R T.n)
 
 /-- The points of an affine scheme are at most `2 ^` the cardinality of its ring. -/
-private theorem mk_spec_le (A : CommRingCat.{u}) : #((Spec A) : Type u) ≤ 2 ^ #A := by
-  have e : #((Spec A) : Type u) = #(PrimeSpectrum A) := rfl
+private theorem mk_spec_le (A : CommRingCat.{u}) : #((AlgebraicGeometry.Spec A) : Type u) ≤ 2 ^ #A := by
+  have e : #((AlgebraicGeometry.Spec A) : Type u) = #(PrimeSpectrum A) := rfl
   rw [e, ← Cardinal.mk_set (α := (A : Type u))]
   exact Cardinal.mk_le_of_injective (f := fun p => ((p.asIdeal : Ideal (A : Type u)) : Set A))
     (fun _ _ h => PrimeSpectrum.ext (SetLike.coe_injective h))
@@ -122,7 +124,7 @@ namespace ElementaryEtaleNeighborhood
 
 section Pres
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X₀ : BigFppfOver B S hS)
 
 /-- The ring presented by a presentation datum over the ring of functions of the base. -/
@@ -149,28 +151,28 @@ end Pres
 
 section PresAffine
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X₀ : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj X₀)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (X₀ : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X₀)]
 
 /-- The spectrum of a presented ring has size at most the size of the affine base. -/
 private theorem size_spec_presRing_le
     (T : FGAlgCatSkeleton (Γ((BigFppfOver.toScheme B S hS).obj X₀, ⊤) : Type u)) :
-    (Spec (presRing B S hS X₀ T)).size ≤ ((BigFppfOver.toScheme B S hS).obj X₀).size := by
+    (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (presRing B S hS X₀ T))) ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj X₀)) := by
   rw [Scheme.size_Spec, Scheme.size_of_isAffine ((BigFppfOver.toScheme B S hS).obj X₀)]
   exact max_le (le_max_left _ _) ((mk_presRing_le B S hS X₀ T).trans le_rfl)
 
 /-- The spectrum of a presented ring belongs to the site. -/
 private theorem contains_spec_presRing
     (T : FGAlgCatSkeleton (Γ((BigFppfOver.toScheme B S hS).obj X₀, ⊤) : Type u)) :
-    B.Contains (Spec (presRing B S hS X₀ T)) :=
+    B.Contains (AlgebraicGeometry.Spec (presRing B S hS X₀ T)) :=
   lt_of_le_of_lt (size_spec_presRing_le B S hS X₀ T) X₀.left.property
 
 /-- The canonical morphism of schemes from the spectrum of a presented ring to the affine
 base. -/
 private def presSpecHom
     (T : FGAlgCatSkeleton (Γ((BigFppfOver.toScheme B S hS).obj X₀, ⊤) : Type u)) :
-    Spec (presRing B S hS X₀ T) ⟶ (BigFppfOver.toScheme B S hS).obj X₀ :=
-  Spec.map (presAlgebraMap B S hS X₀ T) ≫
+    AlgebraicGeometry.Spec (presRing B S hS X₀ T) ⟶ (BigFppfOver.toScheme B S hS).obj X₀ :=
+  AlgebraicGeometry.Spec.map (presAlgebraMap B S hS X₀ T) ≫
     ((BigFppfOver.toScheme B S hS).obj X₀).isoSpec.inv
 
 /-- The object of the site given by the spectrum of a presented ring, with the structure
@@ -193,9 +195,9 @@ end PresAffine
 
 section Model
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    (X₀ : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj X₀)]
+    (X₀ : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X₀)]
     (eX : X ≅ yoneda.obj X₀) (x : points B S hS X)
 
 /-- The canonical morphism from the presheaf represented by the object presented by a datum to
@@ -235,7 +237,7 @@ private def boundedModel (d : BoundedIndex B S hS X₀ eX x) :
 /-- **The index type of the bounded model has cardinality below the cutoff of the site.** -/
 private theorem mk_boundedIndex_lt : #(BoundedIndex B S hS X₀ eX x) < B.cutoff := by
   have hμsize : max ℵ₀ #(Γ((BigFppfOver.toScheme B S hS).obj X₀, ⊤) : Type u) =
-      ((BigFppfOver.toScheme B S hS).obj X₀).size :=
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj X₀)) :=
     (Scheme.size_of_isAffine ((BigFppfOver.toScheme B S hS).obj X₀)).symm
   have hμlt : max ℵ₀ #(Γ((BigFppfOver.toScheme B S hS).obj X₀, ⊤) : Type u) < B.cutoff := by
     rw [hμsize]
@@ -269,8 +271,8 @@ private theorem mk_boundedIndex_lt : #(BoundedIndex B S hS X₀ eX x) < B.cutoff
 /-- **The stages of the bounded model have a uniform size bound:** the size of each is at most the
 size of the affine base. -/
 private theorem size_boundedModel_le (d : BoundedIndex B S hS X₀ eX x) :
-    ((BigFppfOver.toScheme B S hS).obj (boundedModel B S hS hX X₀ eX x d).scheme).size ≤
-      ((BigFppfOver.toScheme B S hS).obj X₀).size :=
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (boundedModel B S hS hX X₀ eX x d).scheme)) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj X₀)) :=
   size_spec_presRing_le B S hS X₀ d.val.1
 
 /-- **Every elementary étale neighborhood of `x` is refined by one in the bounded model.** -/
@@ -280,13 +282,13 @@ private theorem exists_boundedIndex_hom (E : ElementaryEtaleNeighborhood B S hS 
   classical
   obtain ⟨W, j, hAff, hjOpen, w₀, hw₀⟩ :
       ∃ (W : BigFppfOver B S hS) (j : W ⟶ E.scheme),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
         _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) ∧
         ∃ w₀ : (BigFppfOver.toScheme B S hS).obj W,
           (BigFppfOver.toScheme B S hS).map j w₀ = E.point := by
     set cover := ((BigFppfOver.toScheme B S hS).obj E.scheme).affineOpenCover with hcoverDef
     obtain ⟨c₀, hc₀⟩ := cover.covers E.point
-    have hWcontains : B.Contains (Spec (cover.X (cover.idx E.point))) :=
+    have hWcontains : B.Contains (AlgebraicGeometry.Spec (cover.X (cover.idx E.point))) :=
       Scheme.size_lt_of_isOpenImmersion (cover.f (cover.idx E.point)) E.scheme.left.property
     let a : B.obj hWcontains ⟶ E.scheme.left :=
       B.inclusion.preimage (cover.f (cover.idx E.point))
@@ -295,13 +297,13 @@ private theorem exists_boundedIndex_hom (E : ElementaryEtaleNeighborhood B S hS 
     have hja : (BigFppfOver.toScheme B S hS).map j = cover.f (cover.idx E.point) :=
       B.inclusion.map_preimage _
     refine ⟨W, j, ?_, ?_, c₀, ?_⟩
-    · change IsAffine (Spec (cover.X (cover.idx E.point)))
+    · change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (cover.X (cover.idx E.point)))
       infer_instance
     · rw [hja]
       exact cover.map_prop (cover.idx E.point)
     · rw [hja]
       exact hc₀
-  have hAffW : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hAff
+  have hAffW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hAff
   have hjOpen' : _root_.AlgebraicGeometry.IsOpenImmersion
     ((BigFppfOver.toScheme B S hS).map j) := hjOpen
   let g : W ⟶ X₀ := yoneda.preimage (yoneda.map j ≫ E.toSpace ≫ eX.hom)
@@ -321,15 +323,15 @@ private theorem exists_boundedIndex_hom (E : ElementaryEtaleNeighborhood B S hS 
   have hgEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g) :=
     (presheaf_yoneda_map_etale_iff B S hS g).1 hchartg
   have hft : RingHom.FiniteType ((BigFppfOver.toScheme B S hS).map g).appTop.hom :=
-    HasRingHomProperty.appTop (P := @AlgebraicGeometry.LocallyOfFiniteType) _ inferInstance
+    AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.LocallyOfFiniteType) _ inferInstance
   obtain ⟨T, e, hcompat⟩ := hft.exists_smallRepr
   have hiso1 : IsIso (CommRingCat.ofHom e.symm.toRingHom) :=
     (RingEquiv.toCommRingCatIso e.symm).isIso_hom
-  have hSpecMapIso : IsIso (Spec.map (CommRingCat.ofHom e.symm.toRingHom)) := inferInstance
+  have hSpecMapIso : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.symm.toRingHom)) := inferInstance
   have hSpecMapOpen : _root_.AlgebraicGeometry.IsOpenImmersion
-    (Spec.map (CommRingCat.ofHom e.symm.toRingHom)) := inferInstance
-  set α : Spec (presRing B S hS X₀ T) ⟶ (BigFppfOver.toScheme B S hS).obj W :=
-    Spec.map (CommRingCat.ofHom e.symm.toRingHom) ≫
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.symm.toRingHom)) := inferInstance
+  set α : AlgebraicGeometry.Spec (presRing B S hS X₀ T) ⟶ (BigFppfOver.toScheme B S hS).obj W :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.symm.toRingHom) ≫
       ((BigFppfOver.toScheme B S hS).obj W).isoSpec.inv with hAlphaDef
   have hAlphaIso : IsIso α := by
     rw [hAlphaDef]
@@ -345,13 +347,13 @@ private theorem exists_boundedIndex_hom (E : ElementaryEtaleNeighborhood B S hS 
     CommRingCat.hom_ext hring0
   have hgfac : (BigFppfOver.toScheme B S hS).map g =
       ((BigFppfOver.toScheme B S hS).obj W).isoSpec.hom ≫
-        Spec.map (((BigFppfOver.toScheme B S hS).map g).appTop) ≫
+        AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).map g).appTop) ≫
           ((BigFppfOver.toScheme B S hS).obj X₀).isoSpec.inv := by
-    have hnat := Scheme.toSpecΓ_naturality ((BigFppfOver.toScheme B S hS).map g)
+    have hnat := AlgebraicGeometry.Scheme.toSpecΓ_naturality ((BigFppfOver.toScheme B S hS).map g)
     rw [← Category.assoc]
     change (BigFppfOver.toScheme B S hS).map g =
       (((BigFppfOver.toScheme B S hS).obj W).toSpecΓ ≫
-        Spec.map (((BigFppfOver.toScheme B S hS).map g).appTop)) ≫
+        AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).map g).appTop)) ≫
           ((BigFppfOver.toScheme B S hS).obj X₀).isoSpec.inv
     rw [← hnat, Category.assoc]
     change (BigFppfOver.toScheme B S hS).map g =
@@ -361,12 +363,12 @@ private theorem exists_boundedIndex_hom (E : ElementaryEtaleNeighborhood B S hS 
     rw [Iso.hom_inv_id, Category.comp_id]
   have hAlphaG : α ≫ (BigFppfOver.toScheme B S hS).map g = presSpecHom B S hS X₀ T := by
     have h1 : α ≫ (BigFppfOver.toScheme B S hS).map g =
-        Spec.map (CommRingCat.ofHom e.symm.toRingHom) ≫
-          Spec.map (((BigFppfOver.toScheme B S hS).map g).appTop) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.symm.toRingHom) ≫
+          AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).map g).appTop) ≫
             ((BigFppfOver.toScheme B S hS).obj X₀).isoSpec.inv := by
       conv_lhs => rw [hAlphaDef, hgfac]
       simp only [Category.assoc, Iso.inv_hom_id_assoc]
-    rw [h1, ← Spec.map_comp_assoc, hring]
+    rw [h1, ← AlgebraicGeometry.Spec.map_comp_assoc, hring]
     rfl
   let aIota : B.obj (contains_spec_presRing B S hS X₀ T) ⟶ W.left :=
     B.inclusion.preimage (X := B.obj (contains_spec_presRing B S hS X₀ T)) (Y := W.left) α
@@ -401,14 +403,14 @@ private theorem exists_boundedIndex_hom (E : ElementaryEtaleNeighborhood B S hS 
   have hinvapp : ∀ p : (BigFppfOver.toScheme B S hS).obj W,
       (BigFppfOver.toScheme B S hS).map ι
         ((BigFppfOver.toScheme B S hS).map (inv ι) p) = p := fun p => by
-    rw [← Scheme.Hom.comp_apply, ← CategoryTheory.Functor.map_comp, IsIso.inv_hom_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← CategoryTheory.Functor.map_comp, IsIso.inv_hom_id]
     simp
   let k : presObj B S hS X₀ T ⟶ E.scheme := ι ≫ j
   let pt : (presObj B S hS X₀ T).left.obj :=
     (BigFppfOver.toScheme B S hS).map (inv ι) w₀
   have hkpt : (BigFppfOver.toScheme B S hS).map k pt = E.point := by
     change (BigFppfOver.toScheme B S hS).map (ι ≫ j) pt = E.point
-    rw [Functor.map_comp, Scheme.Hom.comp_apply]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     change (BigFppfOver.toScheme B S hS).map j
       ((BigFppfOver.toScheme B S hS).map ι
         ((BigFppfOver.toScheme B S hS).map (inv ι) w₀)) = E.point
@@ -448,7 +450,7 @@ private theorem exists_boundedIndex_hom (E : ElementaryEtaleNeighborhood B S hS 
       pointsMap_presheafPoint B S hS (presObj B S hS X₀ T) E.scheme k pt _
         (B.residueField_spec_contains E.scheme.left.property (k.left.hom pt))]
     have hrw : ∀ q : E.scheme.left.obj, q = E.point →
-        ∀ hc : B.Contains (Spec (.of (E.scheme.left.obj.residueField q))),
+        ∀ hc : B.Contains (AlgebraicGeometry.Spec (.of (E.scheme.left.obj.residueField q))),
         pointsMap B S hS (yoneda.obj E.scheme) E.toSpace
           (presheafPoint B S hS E.scheme q hc) = x := by
       rintro q rfl hc
@@ -460,7 +462,7 @@ private theorem exists_boundedIndex_hom (E : ElementaryEtaleNeighborhood B S hS 
     have hmonoE : Mono (yoneda.map (residueFieldMap B S hS E.scheme (k.left.hom pt)
         (B.residueField_spec_contains E.scheme.left.property (k.left.hom pt))) ≫ E.toSpace) := by
       have hrw : ∀ q : E.scheme.left.obj, q = E.point →
-          ∀ hc : B.Contains (Spec (.of (E.scheme.left.obj.residueField q))),
+          ∀ hc : B.Contains (AlgebraicGeometry.Spec (.of (E.scheme.left.obj.residueField q))),
           Mono (yoneda.map (residueFieldMap B S hS E.scheme q hc) ≫ E.toSpace) := by
         rintro q rfl hc
         exact E.mono_residueField
@@ -478,17 +480,17 @@ private theorem exists_boundedIndex_hom (E : ElementaryEtaleNeighborhood B S hS 
 end Model
 
 /-- The bounded model functor is initial, with bounds, affine stages and full faithfulness. -/
-private theorem exists_bounded_initial_affine_model (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem exists_bounded_initial_affine_model (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hXdec : IsDecentSpace B S hS X)
-    (X₀ : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj X₀)]
+    (X₀ : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X₀)]
     (eX : X ≅ yoneda.obj X₀) (x : points B S hS X) :
     ∃ (I : Type u) (_ : SmallCategory I) (_ : IsCofiltered I)
       (G : I ⥤ ElementaryEtaleNeighborhood B S hS X hX x),
       G.Initial ∧ #I < B.cutoff ∧
         (∃ μ : Cardinal.{u}, μ < B.cutoff ∧
-          ∀ i, ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme).size ≤ μ) ∧
-        (∀ i, IsAffine (G.obj i).scheme.left.obj) ∧ G.Full ∧ G.Faithful := by
+          ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme)) ≤ μ) ∧
+        (∀ i, AlgebraicGeometry.IsAffine (G.obj i).scheme.left.obj) ∧ G.Full ∧ G.Faithful := by
   have hne : Nonempty (ElementaryEtaleNeighborhood B S hS X hX x) :=
     ⟨(exists_affine_elementaryEtaleNeighborhood' B S hS hX hXdec x).choose⟩
   have hcof : IsCofiltered (ElementaryEtaleNeighborhood B S hS X hX x) :=
@@ -505,11 +507,11 @@ private theorem exists_bounded_initial_affine_model (B : BigFppfSite.{u}) (S : S
       (boundedModel B S hS hX X₀ eX x), inferInstance, hcofI,
     inducedFunctor (boundedModel B S hS hX X₀ eX x),
     Functor.initial_of_exists_of_isCofiltered_of_fullyFaithful _ hweak, ?_,
-    ⟨((BigFppfOver.toScheme B S hS).obj X₀).size, X₀.left.property, fun i => ?_⟩, fun i => ?_,
+    ⟨(AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj X₀)), X₀.left.property, fun i => ?_⟩, fun i => ?_,
     inferInstance, inferInstance⟩
   · exact mk_boundedIndex_lt B S hS X₀ eX x
   · exact size_boundedModel_le B S hS hX X₀ eX x i
-  · change IsAffine (Spec (presRing B S hS X₀ i.val.1))
+  · change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (presRing B S hS X₀ i.val.1))
     infer_instance
 
 /-- **A cofiltered initial model with explicit cardinal bounds, over an affine base.** For a
@@ -517,16 +519,16 @@ point of a decent algebraic space presented as an affine scheme of the site, the
 elementary étale neighborhoods admits an initial functor from a `u`-small cofiltered category
 whose type of objects has cardinality below the cutoff, and all of whose stage schemes have size
 at most a single cardinal below the cutoff -- namely the size of the affine base. -/
-theorem exists_bounded_cofiltered_initial_model_of_iso (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_bounded_cofiltered_initial_model_of_iso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hXdec : IsDecentSpace B S hS X)
-    (X₀ : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj X₀)]
+    (X₀ : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X₀)]
     (eX : X ≅ yoneda.obj X₀) (x : points B S hS X) :
     ∃ (I : Type u) (_ : SmallCategory I) (_ : IsCofiltered I)
       (G : I ⥤ ElementaryEtaleNeighborhood B S hS X hX x),
       G.Initial ∧ #I < B.cutoff ∧
         ∃ μ : Cardinal.{u}, μ < B.cutoff ∧
-          ∀ i, ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme).size ≤ μ := by
+          ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme)) ≤ μ := by
   obtain ⟨I, hI₁, hI₂, G, hG, hI, hμ, -⟩ :=
     exists_bounded_initial_affine_model B S hS hX hXdec X₀ eX x
   exact ⟨I, hI₁, hI₂, G, hG, hI, hμ⟩
@@ -536,20 +538,20 @@ theorem exists_bounded_cofiltered_initial_model_of_iso (B : BigFppfSite.{u}) (S 
 stages, each the spectrum of a presented algebra over the ring of functions of the affine base, and
 the full faithfulness of the model functor. -/
 theorem exists_bounded_cofiltered_initial_affine_model_of_iso (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hXdec : IsDecentSpace B S hS X)
-    (X₀ : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj X₀)]
+    (X₀ : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X₀)]
     (eX : X ≅ yoneda.obj X₀) (x : points B S hS X) :
     ∃ (I : Type u) (_ : SmallCategory I) (_ : IsCofiltered I)
       (G : I ⥤ ElementaryEtaleNeighborhood B S hS X hX x),
       G.Initial ∧ #I < B.cutoff ∧
         (∃ μ : Cardinal.{u}, μ < B.cutoff ∧
-          ∀ i, ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme).size ≤ μ) ∧
-        (∀ i, IsAffine (G.obj i).scheme.left.obj) ∧ G.Full ∧ G.Faithful := by
+          ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme)) ≤ μ) ∧
+        (∀ i, AlgebraicGeometry.IsAffine (G.obj i).scheme.left.obj) ∧ G.Full ∧ G.Faithful := by
   exact exists_bounded_initial_affine_model B S hS hX hXdec X₀ eX x
 
 /-- **A cofiltered initial model with explicit cardinal bounds, for an affine algebraic space.** -/
-theorem exists_bounded_cofiltered_initial_model (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_bounded_cofiltered_initial_model (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hXdec : IsDecentSpace B S hS X)
     (hXaff : IsAffineSpace B S hS X) (x : points B S hS X) :
@@ -557,9 +559,9 @@ theorem exists_bounded_cofiltered_initial_model (B : BigFppfSite.{u}) (S : Schem
       (G : I ⥤ ElementaryEtaleNeighborhood B S hS X hX x),
       G.Initial ∧ #I < B.cutoff ∧
         ∃ μ : Cardinal.{u}, μ < B.cutoff ∧
-          ∀ i, ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme).size ≤ μ := by
+          ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme)) ≤ μ := by
   obtain ⟨X₀, hX₀, ⟨eX⟩⟩ := hXaff
-  have hX₀' : IsAffine ((BigFppfOver.toScheme B S hS).obj X₀) := hX₀
+  have hX₀' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X₀) := hX₀
   exact exists_bounded_cofiltered_initial_model_of_iso B S hS hX hXdec X₀ eX x
 
 end ElementaryEtaleNeighborhood
@@ -567,3 +569,4 @@ end ElementaryEtaleNeighborhood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

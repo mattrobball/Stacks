@@ -227,7 +227,7 @@ theorem sumSheafMultiplicity_cokernel_structureUnitHom_lt_of_factorization {k : 
     [IsAffineHom q] [UniversallyClosed q] [IsAffineHom u]
     (π : X ⟶ Spec (.of k)) [LocallyOfFiniteType π]
     (πW : W ⟶ Spec (.of k)) [LocallyOfFiniteType πW]
-    (hcoh : (cokernel (structureUnitHom g)).IsCoherent)
+    (hcoh : (Root.SheafOfModules.IsCoherent (cokernel (structureUnitHom g))))
     (U : X.Opens) (hUiso : IsIso (g ∣_ U)) (hUfin : Set.Finite ((U : Set X)ᶜ))
     (V : W.Opens) (hViso : IsIso (u ∣_ V)) (hVfin : Set.Finite ((V : Set W)ᶜ))
     (hmq : Mono (structureUnitHom q)) (hmu : Mono (structureUnitHom u))
@@ -298,7 +298,7 @@ such a `C` from two distinct bad points, this discharges `hsplit` whenever the b
 more than one point. -/
 theorem exists_split_isAlmostIso_measureOver_lt {k : Type u} [Field k] [IsAlgClosed k]
     {X' X : Over (Spec (.of k))} (f : X' ⟶ X) (hf : IsAlmostIso f)
-    (hcoh : (cokernel (structureUnitHom f.left)).IsCoherent)
+    (hcoh : (Root.SheafOfModules.IsCoherent (cokernel (structureUnitHom f.left))))
     (C : AlgebraSheaf.Subalg (pushforwardAlgebra f.left))
     [AlgebraSheaf.IsQuasicoherent (AlgebraSheaf.Subalg.toAlgebraSheaf C)]
     (hCfin : AlgebraSheaf.IsFinite (AlgebraSheaf.Subalg.toAlgebraSheaf C))
@@ -370,9 +370,9 @@ more than one point, and the elementary-step branch is owed only when it has exa
 `Stacks.GlueSquishFactor.exists_isGlueingTwoPoints_of_forall_isFinite_subalg` applies. -/
 theorem exists_split_isAlmostIso_measureOver_lt_of_ne {k : Type u} [Field k] [IsAlgClosed k]
     {X' X : Over (Spec (.of k))} (f : X' ⟶ X) (hf : IsAlmostIso f)
-    (hcoh : (cokernel (structureUnitHom f.left)).IsCoherent) [IsLocallyNoetherian X.left]
+    (hcoh : (Root.SheafOfModules.IsCoherent (cokernel (structureUnitHom f.left)))) [IsLocallyNoetherian X.left]
     [AlgebraSheaf.IsQuasicoherent (pushforwardAlgebra f.left)]
-    [(AlgebraSheaf.underlyingModule (pushforwardAlgebra f.left) : X.left.Modules).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule (pushforwardAlgebra f.left) : X.left.Modules))]
     {x y : X.left} (hxy : x ≠ y) (hcly : IsClosed ({y} : Set X.left))
     (hbadx : letI : Algebra (X.left.presheaf.stalk x)
                 ((f.left.base _* X'.left.presheaf).stalk x) :=

@@ -43,28 +43,30 @@ with an isomorphism, and `AlgebraicGeometry.Scheme.Hom.ker_apply` computes the i
 * [Stacks Project, Tag 0CNQ](https://stacks.math.columbia.edu/tag/0CNQ).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GoodDiagramKer
+open scoped _root_.AlgebraicGeometry
 
 /-- For a quasi-compact morphism and an affine open `U` of the target, the ideal of the
 kernel at `U`, transported along the identification of `Γ(U, ⊤)` with the sections of `U` as
 a scheme, is the kernel of the restricted morphism on global sections. -/
-theorem ker_resLE_appTop {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f]
+theorem ker_resLE_appTop {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f]
     (U : Y.affineOpens) (V : X.Opens) (hV : V = f ⁻¹ᵁ (U : Y.Opens)) :
     Ideal.map (U : Y.Opens).topIso.inv.hom (f.ker.ideal U) =
       RingHom.ker (f.resLE U V hV.le).appTop.hom := by
   subst V
   let e := (U : Y.Opens).topIso.symm.commRingCatIsoToRingEquiv
-  rw [Scheme.Hom.appTop, Scheme.Hom.resLE_app_top, CommRingCat.hom_comp, CommRingCat.hom_comp,
+  rw [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.resLE_app_top, CommRingCat.hom_comp, CommRingCat.hom_comp,
     RingHom.comp_assoc,
     RingHom.ker_comp_of_injective _
       (ConcreteCategory.bijective_of_isIso (f ⁻¹ᵁ (U : Y.Opens)).topIso.inv).1]
-  rw [← Scheme.Hom.app_eq_appLE]
+  rw [← AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
   change Ideal.map e.toRingHom (f.ker.ideal U) =
     (RingHom.ker (f.app U).hom).comap e.symm.toRingHom
   rw [f.ker_apply U]
@@ -78,11 +80,11 @@ theorem ker_resLE_appTop {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f]
 
 `AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict` identifies `f.resLE U (f⁻¹ U)` with
 `f ∣_ U`, so nothing beyond that rewriting is needed. -/
-theorem ker_morphismRestrict_appTop {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f]
+theorem ker_morphismRestrict_appTop {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f]
     (U : Y.affineOpens) :
     Ideal.map (U : Y.Opens).topIso.inv.hom (f.ker.ideal U) =
       RingHom.ker (f ∣_ (U : Y.Opens)).appTop.hom := by
-  rw [← Scheme.Hom.resLE_eq_morphismRestrict]
+  rw [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
   exact ker_resLE_appTop f U _ rfl
 
 /-- **The ideal of the kernel on an affine open is the kernel of the restricted morphism pulled
@@ -91,8 +93,8 @@ back along `AlgebraicGeometry.Scheme.Opens.topIso`.** This is
 `f.ker.ideal U` itself rather than its image; the two are interchangeable because
 `AlgebraicGeometry.Scheme.Opens.topIso` is an isomorphism of rings, so `Ideal.map` along its
 inverse is inverted by `Ideal.comap` along the same map. -/
-theorem ideal_ker_eq_comap_ker_morphismRestrict_appTop {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] (U : Y.affineOpens) :
+theorem ideal_ker_eq_comap_ker_morphismRestrict_appTop {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] (U : Y.affineOpens) :
     f.ker.ideal U =
       (RingHom.ker (f ∣_ (U : Y.Opens)).appTop.hom).comap (U : Y.Opens).topIso.inv.hom := by
   rw [← ker_morphismRestrict_appTop f U,
@@ -102,3 +104,4 @@ theorem ideal_ker_eq_comap_ker_morphismRestrict_appTop {X Y : Scheme.{u}} (f : X
 end AlgebraicGeometry.GoodDiagramKer
 
 end
+end Stacks

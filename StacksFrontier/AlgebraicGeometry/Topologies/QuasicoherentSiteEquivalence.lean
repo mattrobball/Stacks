@@ -55,8 +55,8 @@ variable (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J 
 /-- Reindexing along an equivalence of sites carries a sheaf of modules with a global presentation
 to a sheaf of modules with a global presentation. -/
 theorem hasGlobalPresentation_reindex (M : SheafOfModules.{w} R)
-    (h : M.HasGlobalPresentation) :
-    ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation M)) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M)) := by
   let φ : reindexRing J' e R ⟶
       (e.functor.sheafPushforwardContinuous RingCat.{w} J' J).obj R := 𝟙 _
   let F₀ := SheafOfModules.pushforward.{w} φ
@@ -79,8 +79,8 @@ theorem hasGlobalPresentation_reindex (M : SheafOfModules.{w} R)
 /-- If the reindexing of a sheaf of modules along an equivalence of sites has a global
 presentation, then so does the sheaf of modules. -/
 theorem hasGlobalPresentation_of_reindex (M : SheafOfModules.{w} R)
-    (h : ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-      M).HasGlobalPresentation) : M.HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+      M))) : (Stacks.SheafOfModules.HasGlobalPresentation M) := by
   let S := reindexRing J' e R
   let ψ : R ⟶ (e.inverse.sheafPushforwardContinuous RingCat.{w} J J').obj S :=
     reindexBackSharp e R
@@ -147,9 +147,9 @@ omit [e.inverse.IsContinuous J J'] in
 /-- Reindexing carries a global presentation of the restriction to `e.functor.obj V` to a global
 presentation of the restriction of the reindexing to `V`. -/
 theorem hasGlobalPresentation_over_reindex (M : SheafOfModules.{w} R) (V : C')
-    (h : (M.over (e.functor.obj V)).HasGlobalPresentation) :
-    (((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over
-      V).HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (M.over (e.functor.obj V)))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over
+      V)) := by
   rw [over_reindex_eq]
   exact hasGlobalPresentation_reindex (overSiteEquivalence e V) (R.over (e.functor.obj V))
     (M.over (e.functor.obj V)) h
@@ -180,9 +180,9 @@ omit [e.inverse.IsContinuous J J'] in
 /-- If a sheaf of modules on `(C, J, R)` is quasi-coherent, so is its reindexing along an
 equivalence of sites `e : C' ≌ C`, taken over the transported structure sheaf. -/
 theorem isQuasicoherentOnSite_reindex (M : SheafOfModules.{w} R)
-    [hM : M.IsQuasicoherentOnSite] :
-    ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-      M).IsQuasicoherentOnSite := by
+    [hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)] :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+      M)) := by
   constructor
   intro V
   obtain ⟨I, W, g, hcov, hpres⟩ := hM.locally_hasGlobalPresentation (e.functor.obj V)
@@ -196,8 +196,8 @@ omit [e.inverse.IsContinuous J J'] in
 /-- The slice case of `hasGlobalPresentation_of_reindex`: a global presentation of the restriction
 of the reindexing to `V` comes from one of the restriction to `e.functor.obj V`. -/
 theorem hasGlobalPresentation_of_over_reindex (M : SheafOfModules.{w} R) (V : C')
-    (h : (((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over
-      V).HasGlobalPresentation) : (M.over (e.functor.obj V)).HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over
+      V))) : (Stacks.SheafOfModules.HasGlobalPresentation (M.over (e.functor.obj V))) := by
   rw [over_reindex_eq] at h
   exact hasGlobalPresentation_of_reindex (overSiteEquivalence e V)
     (R.over (e.functor.obj V)) (M.over (e.functor.obj V)) h
@@ -206,8 +206,8 @@ omit [e.inverse.IsContinuous J J'] in
 /-- If the reindexing of a sheaf of modules along an equivalence of sites `e : C' ≌ C`, taken over
 the transported structure sheaf, is quasi-coherent, then so is the sheaf of modules. -/
 theorem isQuasicoherentOnSite_of_reindex (M : SheafOfModules.{w} R)
-    (hN : ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-      M).IsQuasicoherentOnSite) : M.IsQuasicoherentOnSite := by
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+      M))) : (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
   constructor
   intro U
   obtain ⟨I, V, f, hcov, hpres⟩ := hN.locally_hasGlobalPresentation (e.inverse.obj U)
@@ -221,8 +221,8 @@ omit [e.inverse.IsContinuous J J'] in
 /-- A sheaf of modules is quasi-coherent exactly when its reindexing along an equivalence of sites,
 over the transported structure sheaf, is quasi-coherent. -/
 theorem isQuasicoherentOnSite_reindex_iff (M : SheafOfModules.{w} R) :
-    ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-      M).IsQuasicoherentOnSite ↔ M.IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+      M)) ↔ (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   ⟨isQuasicoherentOnSite_of_reindex e R M, fun _ ↦ isQuasicoherentOnSite_reindex e R M⟩
 
 end Slice

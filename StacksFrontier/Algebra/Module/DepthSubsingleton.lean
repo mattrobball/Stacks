@@ -24,6 +24,7 @@ that defines `Module.depth`, so that pointing at it costs an importer nothing.
 * [Stacks Project, Tag 00LI](https://stacks.math.columbia.edu/tag/00LI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- A module with at most one element has depth `⊤` along every ideal: the ideal acts on it
@@ -34,3 +35,4 @@ public lemma depth_eq_top_of_subsingleton {R M : Type*} [CommRing R] (I : Ideal 
   simp [Module.depth, Submodule.eq_bot_of_subsingleton (p := (⊤ : Submodule R M))]
 
 end
+end Stacks

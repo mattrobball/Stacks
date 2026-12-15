@@ -70,13 +70,15 @@ presentation is of an object of `PresheafOfModules.{v} S`, over `C`.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v w u w' u' r
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section Presentation
 
@@ -198,27 +200,27 @@ the representable at `X`, and takes there the free presheaf of modules on the re
 `F.obj X`. Both corepresentations of sections are the same evaluation, so the composite
 bijection is natural in the target on the nose. -/
 def pushforwardCompCoyonedaFreeYonedaShrinkCorepresentableBy (X : C) :
-    (pushforward.{v} φ ⋙ coyoneda.obj
+    (_root_.PresheafOfModules.pushforward.{v} φ ⋙ coyoneda.obj
         (op (freeObjShrink S (yoneda.obj X) : PresheafOfModules.{v} S))).CorepresentableBy
       (freeObjShrink R (yoneda.obj (F.obj X)) : PresheafOfModules.{v} R) where
   homEquiv {M} := (freeYonedaShrinkEquiv R).trans
-    (freeYonedaShrinkEquiv (M := (pushforward.{v} φ).obj M) S).symm
+    (freeYonedaShrinkEquiv (M := (_root_.PresheafOfModules.pushforward.{v} φ).obj M) S).symm
   homEquiv_comp {M N} g f := by
-    refine (freeYonedaShrinkEquiv (M := (pushforward.{v} φ).obj N) S).injective ?_
-    have h₁ : freeYonedaShrinkEquiv (M := (pushforward.{v} φ).obj N) S
+    refine (freeYonedaShrinkEquiv (M := (_root_.PresheafOfModules.pushforward.{v} φ).obj N) S).injective ?_
+    have h₁ : freeYonedaShrinkEquiv (M := (_root_.PresheafOfModules.pushforward.{v} φ).obj N) S
           (((freeYonedaShrinkEquiv R).trans
-            (freeYonedaShrinkEquiv (M := (pushforward.{v} φ).obj N) S).symm) (f ≫ g)) =
+            (freeYonedaShrinkEquiv (M := (_root_.PresheafOfModules.pushforward.{v} φ).obj N) S).symm) (f ≫ g)) =
         freeYonedaShrinkEquiv R (f ≫ g) :=
       Equiv.apply_symm_apply _ _
-    have h₂ : freeYonedaShrinkEquiv (M := (pushforward.{v} φ).obj M) S
+    have h₂ : freeYonedaShrinkEquiv (M := (_root_.PresheafOfModules.pushforward.{v} φ).obj M) S
           (((freeYonedaShrinkEquiv R).trans
-            (freeYonedaShrinkEquiv (M := (pushforward.{v} φ).obj M) S).symm) f) =
+            (freeYonedaShrinkEquiv (M := (_root_.PresheafOfModules.pushforward.{v} φ).obj M) S).symm) f) =
         freeYonedaShrinkEquiv R f :=
       Equiv.apply_symm_apply _ _
     exact h₁.trans (congrArg (fun y ↦ g.app (op (F.obj X)) y) h₂.symm)
 
 lemma pullbackObjIsDefined_freeObjShrink_yoneda (X : C) :
-    pullbackObjIsDefined.{v} φ
+    _root_.PresheafOfModules.pullbackObjIsDefined.{v} φ
       (freeObjShrink S (yoneda.obj X) : PresheafOfModules.{v} S) :=
   (pushforwardCompCoyonedaFreeYonedaShrinkCorepresentableBy.{v} φ X).isCorepresentable
 
@@ -232,7 +234,7 @@ is a cokernel of a morphism between coproducts of free presheaves of modules on
 representables, the partial left adjoint is defined on those, and the domain of definition is
 closed under colimits. -/
 theorem pullbackObjIsDefined_eq_top_of_univLE :
-    pullbackObjIsDefined.{v} φ = ⊤ := by
+    _root_.PresheafOfModules.pullbackObjIsDefined.{v} φ = ⊤ := by
   ext M
   simp only [Pi.top_apply, Prop.top_eq_true, iff_true]
   apply Functor.leftAdjointObjIsDefined_of_isColimit
@@ -252,7 +254,7 @@ independent. Instance, so that `PresheafOfModules.pullback φ` and
 hypothesis; this is what Mathlib supplies only for small sites in a single universe. -/
 @[stacks 03D6 "part (2), presheaves of modules at independent universes"]
 instance isRightAdjoint_pushforward_of_univLE :
-    (pushforward.{v} φ).IsRightAdjoint :=
+    (_root_.PresheafOfModules.pushforward.{v} φ).IsRightAdjoint :=
   Functor.isRightAdjoint_of_leftAdjointObjIsDefined_eq_top
     (pullbackObjIsDefined_eq_top_of_univLE.{v} φ)
 
@@ -261,3 +263,4 @@ end Pullback
 end PresheafOfModules
 
 end
+end Stacks

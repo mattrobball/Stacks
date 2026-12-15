@@ -73,9 +73,10 @@ lemmas as its `RingHom` axioms.
 * [Stacks Project, Tag 00YV](https://stacks.math.columbia.edu/tag/00YV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe w w' w'' v v' v'' u u' u''
@@ -206,16 +207,16 @@ noncomputable def compApp (O : Sheaf J CommRingCat.{w}) (X : Eᵒᵖ) :
     { toFun := _root_.id
       map_add' := fun x y ↦ (ringAddObj_comp.{w'', w', w, v', u', v, u} K f.pushforward
         ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, w} (J := J)) O)
-        (g.pushforward ⋙ Sheaf.sectionsFunctor L X) x y).symm
+        (g.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor L X) x y).symm
       map_mul' := fun x y ↦ (ringMulObj_comp.{w'', w', w, v', u', v, u} K f.pushforward
         ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, w} (J := J)) O)
-        (g.pushforward ⋙ Sheaf.sectionsFunctor L X) x y).symm
+        (g.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor L X) x y).symm
       map_zero' := (ringZeroObj_comp.{w'', w', w, v', u', v, u} K f.pushforward
         ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, w} (J := J)) O)
-        (g.pushforward ⋙ Sheaf.sectionsFunctor L X)).symm
+        (g.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor L X)).symm
       map_one' := (ringOneObj_comp.{w'', w', w, v', u', v, u} K f.pushforward
         ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, w} (J := J)) O)
-        (g.pushforward ⋙ Sheaf.sectionsFunctor L X)).symm }
+        (g.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor L X)).symm }
 
 /-- The inverse of `MorphismOfTopoi.compApp`: the same identity map of sections, read as a ring
 homomorphism the other way. -/
@@ -227,16 +228,16 @@ noncomputable def compAppInv (O : Sheaf J CommRingCat.{w}) (X : Eᵒᵖ) :
     { toFun := _root_.id
       map_add' := fun x y ↦ ringAddObj_comp.{w'', w', w, v', u', v, u} K f.pushforward
         ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, w} (J := J)) O)
-        (g.pushforward ⋙ Sheaf.sectionsFunctor L X) x y
+        (g.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor L X) x y
       map_mul' := fun x y ↦ ringMulObj_comp.{w'', w', w, v', u', v, u} K f.pushforward
         ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, w} (J := J)) O)
-        (g.pushforward ⋙ Sheaf.sectionsFunctor L X) x y
+        (g.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor L X) x y
       map_zero' := ringZeroObj_comp.{w'', w', w, v', u', v, u} K f.pushforward
         ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, w} (J := J)) O)
-        (g.pushforward ⋙ Sheaf.sectionsFunctor L X)
+        (g.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor L X)
       map_one' := ringOneObj_comp.{w'', w', w, v', u', v, u} K f.pushforward
         ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, w} (J := J)) O)
-        (g.pushforward ⋙ Sheaf.sectionsFunctor L X) }
+        (g.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor L X) }
 
 /-- The direct image of a composite of morphisms of topoi agrees with the composite of the direct
 images on a single sheaf of commutative rings, by the identity on sections. -/
@@ -260,14 +261,14 @@ lemma compIsoApp_hom_forget (O : Sheaf J CommRingCat.{w}) :
     (sheafCompose L (forget CommRingCat.{w''})).map (compIsoApp f g O).hom =
       𝟙 ((sheafCompose L (forget CommRingCat.{w''})).obj
         ((g.comp f).pushforwardRing.obj O)) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- The inverse of `MorphismOfTopoi.compIsoApp` is the identity on underlying sheaves of sets. -/
 lemma compIsoApp_inv_forget (O : Sheaf J CommRingCat.{w}) :
     (sheafCompose L (forget CommRingCat.{w''})).map (compIsoApp f g O).inv =
       𝟙 ((sheafCompose L (forget CommRingCat.{w''})).obj
         ((g.comp f).pushforwardRing.obj O)) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- The direct image of a composite of morphisms of topoi is the composite of the direct images, on
 sheaves of commutative rings. -/
@@ -289,7 +290,7 @@ lemma pushforwardRingCompIso_hom_forget (O : Sheaf J CommRingCat.{w}) :
         ((f.pushforwardRingCompIso g).hom.app O) =
       𝟙 ((sheafCompose L (forget CommRingCat.{w''})).obj
         ((g.comp f).pushforwardRing.obj O)) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- The inverse composition comparison is the identity on underlying sheaves of sets. -/
 lemma pushforwardRingCompIso_inv_forget (O : Sheaf J CommRingCat.{w}) :
@@ -297,10 +298,11 @@ lemma pushforwardRingCompIso_inv_forget (O : Sheaf J CommRingCat.{w}) :
         ((f.pushforwardRingCompIso g).inv.app O) =
       𝟙 ((sheafCompose L (forget CommRingCat.{w''})).obj
         ((g.comp f).pushforwardRing.obj O)) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 end Comp
 
 end MorphismOfTopoi
 
 end
+end Stacks

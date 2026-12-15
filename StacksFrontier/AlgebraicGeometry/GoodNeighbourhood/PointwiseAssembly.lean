@@ -40,13 +40,15 @@ transport the resulting open of `W` back to `X` through `W₀ ≅ W`.
 * SGA 4, Tome 3, Exposé XI, Proposition 3.3.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.GoodNeighbourhood
+open scoped _root_.AlgebraicGeometry
 
 /-- **Elementary fibrations from good sections** (SGA 4, Exposé XI, Proposition 3.3, the
 construction). For every integral projective `X̄` over `k`, every open `W ⊆ X̄` smooth of relative
@@ -55,14 +57,14 @@ dimension `d ≥ 1` over `k`, every closed point `x ∈ W` and every family of g
 elementary fibration over an irreducible affine scheme smooth of relative dimension `d - 1` over
 `k`, compatibly with the structure morphisms. -/
 def IncidenceFromGoodSections (k : Type u) [Field k] : Prop :=
-  ∀ (X : Scheme.{u}) (p : X ⟶ Spec (.of k)) (d : ℕ), IsProjectiveMorphism p → IsIntegral X →
-    ∀ W : X.Opens, SmoothOfRelativeDimension d (W.ι ≫ p) → 1 ≤ d →
+  ∀ (X : AlgebraicGeometry.Scheme.{u}) (p : X ⟶ AlgebraicGeometry.Spec (.of k)) (d : ℕ), IsProjectiveMorphism p → AlgebraicGeometry.IsIntegral X →
+    ∀ W : X.Opens, AlgebraicGeometry.SmoothOfRelativeDimension d (W.ι ≫ p) → 1 ≤ d →
     ∀ x ∈ W, IsClosed ({x} : Set X) →
     ∀ (L : X.Modules) [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
       (v : Fin (d - 1) → Γ(L, ⊤)) (w₀ : Γ(L, ⊤)), GoodSections k p d L W x v w₀ →
-    ∃ (U : X.Opens) (S : Scheme.{u}) (q : S ⟶ Spec (.of k)) (f : U.toScheme ⟶ S),
-      U ≤ W ∧ x ∈ U ∧ IsElementaryFibration f ∧ SmoothOfRelativeDimension (d - 1) q ∧
-        IsAffine S ∧ IrreducibleSpace S ∧ f ≫ q = U.ι ≫ p
+    ∃ (U : X.Opens) (S : AlgebraicGeometry.Scheme.{u}) (q : S ⟶ AlgebraicGeometry.Spec (.of k)) (f : U.toScheme ⟶ S),
+      U ≤ W ∧ x ∈ U ∧ IsElementaryFibration f ∧ AlgebraicGeometry.SmoothOfRelativeDimension (d - 1) q ∧
+        AlgebraicGeometry.IsAffine S ∧ IrreducibleSpace S ∧ f ≫ q = U.ι ≫ p
 
 /-- **Elementary fibration neighbourhoods from good sections and the incidence construction.**
 If good sections exist (`AlgebraicGeometry.GoodNeighbourhood.ExistsGoodSections`) and give
@@ -73,33 +75,33 @@ smooth of relative dimension `d - 1` over `k`, compatibly with the structure mor
 the body of `Stacks.EtaleCohomology.ExistsElementaryFibrationNeighbourhood`. -/
 theorem exists_elementaryFibrationNeighbourhood_of_goodSections (k : Type u) [Field k]
     (hgs : ExistsGoodSections k) (hinc : IncidenceFromGoodSections k)
-    (X : Scheme.{u}) (p : X ⟶ Spec (.of k)) (d : ℕ) [SmoothOfRelativeDimension d p]
+    (X : AlgebraicGeometry.Scheme.{u}) (p : X ⟶ AlgebraicGeometry.Spec (.of k)) (d : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension d p]
     [IrreducibleSpace X] (hd : 1 ≤ d) (x : X) (hx : IsClosed ({x} : Set X)) :
-    ∃ (U : X.Opens) (S : Scheme.{u}) (q : S ⟶ Spec (.of k)) (f : U.toScheme ⟶ S),
-      x ∈ U ∧ IsElementaryFibration f ∧ SmoothOfRelativeDimension (d - 1) q ∧
-        IsAffine S ∧ IrreducibleSpace S ∧ f ≫ q = U.ι ≫ p := by
-  have : Smooth p := SmoothOfRelativeDimension.smooth d p
-  have : IsReduced X := Stacks.SectionsVanishingOnSubscheme.isReduced_of_smooth_over_field k p
-  have : IsIntegral X := isIntegral_of_irreducibleSpace_of_isReduced X
-  obtain ⟨W₀, hW₀, hxW₀⟩ : ∃ W₀ : X.Opens, IsAffineOpen W₀ ∧ x ∈ W₀ := by
+    ∃ (U : X.Opens) (S : AlgebraicGeometry.Scheme.{u}) (q : S ⟶ AlgebraicGeometry.Spec (.of k)) (f : U.toScheme ⟶ S),
+      x ∈ U ∧ IsElementaryFibration f ∧ AlgebraicGeometry.SmoothOfRelativeDimension (d - 1) q ∧
+        AlgebraicGeometry.IsAffine S ∧ IrreducibleSpace S ∧ f ≫ q = U.ι ≫ p := by
+  have : AlgebraicGeometry.Smooth p := AlgebraicGeometry.SmoothOfRelativeDimension.smooth d p
+  have : AlgebraicGeometry.IsReduced X := Stacks.SectionsVanishingOnSubscheme.isReduced_of_smooth_over_field k p
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced X
+  obtain ⟨W₀, hW₀, hxW₀⟩ : ∃ W₀ : X.Opens, AlgebraicGeometry.IsAffineOpen W₀ ∧ x ∈ W₀ := by
     obtain ⟨_, ⟨W₀, hW₀, rfl⟩, hxW₀, -⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
     exact ⟨W₀, hW₀, hxW₀⟩
-  have : IsAffine W₀.toScheme := hW₀
+  have : AlgebraicGeometry.IsAffine W₀.toScheme := hW₀
   have : Nonempty W₀.toScheme := ⟨⟨x, hxW₀⟩⟩
-  have : IsIntegral W₀.toScheme := isIntegral_of_isOpenImmersion W₀.ι
+  have : AlgebraicGeometry.IsIntegral W₀.toScheme := AlgebraicGeometry.isIntegral_of_isOpenImmersion W₀.ι
   have : IsNormal W₀.toScheme := isNormal_of_smooth_over_field (W₀.ι ≫ p)
   obtain ⟨Xb, j₀, pb, hj₀, hjp, hpb, hnorm, hint⟩ :=
     exists_isOpenImmersion_isProjectiveMorphism_isNormal k (W₀.ι ≫ p)
-  have : IsOpenImmersion j₀ := hj₀
-  have hXb : IsIntegral Xb := hint inferInstance
-  have : IsProper pb := isProper_of_isProjectiveMorphism pb hpb
+  have : AlgebraicGeometry.IsOpenImmersion j₀ := hj₀
+  have hXb : AlgebraicGeometry.IsIntegral Xb := hint inferInstance
+  have : AlgebraicGeometry.IsProper pb := isProper_of_isProjectiveMorphism pb hpb
   let W : Xb.Opens := j₀.opensRange
   have hWι : W.ι ≫ pb = j₀.isoOpensRange.inv ≫ W₀.ι ≫ p := by
-    rw [← Scheme.Hom.isoOpensRange_inv_comp j₀, Category.assoc, hjp]
-  have hsmW : SmoothOfRelativeDimension d (W.ι ≫ pb) := by
+    rw [← AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp j₀, Category.assoc, hjp]
+  have hsmW : AlgebraicGeometry.SmoothOfRelativeDimension d (W.ι ≫ pb) := by
     rw [hWι]
-    have h : SmoothOfRelativeDimension (0 + (0 + d)) (j₀.isoOpensRange.inv ≫ W₀.ι ≫ p) :=
+    have h : AlgebraicGeometry.SmoothOfRelativeDimension (0 + (0 + d)) (j₀.isoOpensRange.inv ≫ W₀.ι ≫ p) :=
       inferInstance
     simpa only [zero_add] using h
   set x' : Xb := j₀ ⟨x, hxW₀⟩
@@ -118,7 +120,7 @@ theorem exists_elementaryFibrationNeighbourhood_of_goodSections (k : Type u) [Fi
   -- transport the open `U ⊆ W` back to `X`
   let U₀ : W₀.toScheme.Opens := j₀ ⁻¹ᵁ U
   have hr : Set.range (U₀.ι ≫ j₀).base = Set.range U.ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     ext y
     constructor
     · rintro ⟨a, rfl⟩
@@ -126,8 +128,8 @@ theorem exists_elementaryFibrationNeighbourhood_of_goodSections (k : Type u) [Fi
     · intro hy
       obtain ⟨b, hb⟩ := hUW hy
       exact ⟨⟨b, show j₀ b ∈ U from hb ▸ hy⟩, hb⟩
-  let φ : U₀.toScheme ≅ U.toScheme := IsOpenImmersion.isoOfRangeEq (U₀.ι ≫ j₀) U.ι hr
-  have hφ : φ.hom ≫ U.ι = U₀.ι ≫ j₀ := IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+  let φ : U₀.toScheme ≅ U.toScheme := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (U₀.ι ≫ j₀) U.ι hr
+  have hφ : φ.hom ≫ U.ι = U₀.ι ≫ j₀ := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
   let ψ := (U₀.ι ≫ W₀.ι).isoOpensRange
   refine ⟨(U₀.ι ≫ W₀.ι).opensRange, S, q, ψ.inv ≫ φ.hom ≫ f, ?_,
     (hf.precomp_iso φ).precomp_iso ψ.symm, hq, hS, hSi, ?_⟩
@@ -136,8 +138,9 @@ theorem exists_elementaryFibrationNeighbourhood_of_goodSections (k : Type u) [Fi
           simp only [Category.assoc, hfq]
       _ = ψ.inv ≫ U₀.ι ≫ W₀.ι ≫ p := by rw [hφ, Category.assoc, hjp]
       _ = (U₀.ι ≫ W₀.ι).opensRange.ι ≫ p := by
-          rw [← Scheme.Hom.isoOpensRange_inv_comp (U₀.ι ≫ W₀.ι), Category.assoc, Category.assoc]
+          rw [← AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp (U₀.ι ≫ W₀.ι), Category.assoc, Category.assoc]
 
 end AlgebraicGeometry.GoodNeighbourhood
 
 end
+end Stacks

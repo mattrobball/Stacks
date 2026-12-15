@@ -127,8 +127,8 @@ theorem secondLiftAppLE_comm_of_comm (hi : Function.Surjective i.base)
       secondLiftAppLE hi comm_a comm_b V ≫ i.appLE (a' ⁻¹ᵁ V) (i ⁻¹ᵁ a' ⁻¹ᵁ V) le_rfl := by
   have hle : i ⁻¹ᵁ a' ⁻¹ᵁ V ≤ (a ≫ j) ⁻¹ᵁ V := by rw [← comm_a]; exact le_rfl
   rw [secondLiftAppLE, Scheme.Hom.appLE_comp_appLE, Scheme.Hom.appLE_comp_appLE,
-    Scheme.Hom.appLE_congr_hom comm_a V (i ⁻¹ᵁ a' ⁻¹ᵁ V) _ hle,
-    Scheme.Hom.appLE_congr_hom comm_b V (i ⁻¹ᵁ a' ⁻¹ᵁ V) _ hle]
+    AlgebraicGeometry.Scheme.Hom.appLE_congr_hom comm_a V (i ⁻¹ᵁ a' ⁻¹ᵁ V) _ hle,
+    AlgebraicGeometry.Scheme.Hom.appLE_congr_hom comm_b V (i ⁻¹ᵁ a' ⁻¹ᵁ V) _ hle]
 
 /-- **The difference of two lifts of a map, over an arbitrary open.** Given two morphisms of
 thickenings `(a, a')` and `(a, b')` from `i : X ⟶ X'` to `j : Y ⟶ Y'` with the same reduction
@@ -244,7 +244,7 @@ theorem mapDifferenceApp_base_eq_zero (hi : Function.Surjective i.base)
   have hcomm : q.appLE W V hV ≫ a'.appLE V (a' ⁻¹ᵁ V) le_rfl =
       q.appLE W V hV ≫ secondLiftAppLE hi comm_a comm_b V := by
     rw [secondLiftAppLE, Scheme.Hom.appLE_comp_appLE, Scheme.Hom.appLE_comp_appLE,
-      Scheme.Hom.appLE_congr_hom ha' W _ _ hp, Scheme.Hom.appLE_congr_hom hb' W _ _ hp]
+      AlgebraicGeometry.Scheme.Hom.appLE_congr_hom ha' W _ _ hp, AlgebraicGeometry.Scheme.Hom.appLE_congr_hom hb' W _ _ hp]
   refine Subtype.ext ?_
   have h := ConcreteCategory.congr_hom hcomm r
   simp only [ConcreteCategory.comp_apply] at h

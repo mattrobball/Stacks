@@ -31,7 +31,8 @@ Two pieces of the proof of Stacks 0GHF which do not involve Stacks 0GHE.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u₁ u
 
@@ -94,10 +95,11 @@ theorem isPullback_diag_of_factors_iff (F : Cᵒᵖ ⥤ Type (max w v)) {a b : C
 end CategoryTheory
 
 namespace AlgebraicGeometry.Artin.ContractionEqualizer
+open scoped _root_.AlgebraicGeometry
 
 open ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {c : ContractionSituation B S hS} {V : BigFppfOver B S hS}
     (d : ContractionEqualizer c V)
 
@@ -128,7 +130,7 @@ theorem exists_isClosedImmersion_factors_iff
     (hpE : Space.IsClosedImmersion B V.left.obj V.left.property (terminal.from E)) :
     ∃ (b : BigFppfOver B S hS) (e : b ⟶ V),
       _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map e) ∧
-      ∀ (A : BigFppfOver B S hS), IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj A) →
+      ∀ (A : BigFppfOver B S hS), AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj A) →
         ∀ φ : A ⟶ V, (∃ ψ : A ⟶ b, ψ ≫ e = φ) ↔ mapTriple c φ d.t₁ = mapTriple c φ d.t₂ := by
   let T₀ : BigFppfOver B V.left.obj V.left.property := Over.mk (𝟙 (B.obj V.left.property))
   have hT₀ : IsTerminal (yoneda.obj T₀) := Over.mkIdTerminal.isTerminalObj yoneda _
@@ -161,3 +163,4 @@ theorem exists_isClosedImmersion_factors_iff
 
 end AlgebraicGeometry.Artin.ContractionEqualizer
 
+end Stacks

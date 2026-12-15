@@ -79,7 +79,7 @@ namespace Stacks.ToposBridge
 
 /-- The ringed topos presented by a ringed space: the small Zariski site of its underlying
 topological space, together with its structure sheaf. -/
-def ringedTopos (X : RingedSpace.{u, u}) : RingedSite.{u, u, u} where
+def ringedTopos (X : RingedSpace.{u, u}) : AlgebraicGeometry.RingedSite.{u, u, u} where
   C := Opens X.carrier
   J := Opens.grothendieckTopology X.carrier
   O := X.sheaf
@@ -111,7 +111,7 @@ def commRingStructureHom :
 /-- **Stacks 01D3, part (2).** The morphism of ringed topoi presented by a morphism of ringed
 spaces. Its structure map is `f^♯`, read into the topos-level direct image of the structure sheaf
 through `Stacks.Sheaves.ToposPullback.restrictionCommRingIso`. -/
-def ringedToposHom : RingedToposHom (ringedTopos X) (ringedTopos Y) where
+def ringedToposHom : AlgebraicGeometry.RingedToposHom (ringedTopos X) (ringedTopos Y) where
   toToposHom := morphismOfTopoi f
   fSharp := commRingStructureHom f ≫
     (restrictionCommRingIso (Opens.grothendieckTopology Y.carrier)

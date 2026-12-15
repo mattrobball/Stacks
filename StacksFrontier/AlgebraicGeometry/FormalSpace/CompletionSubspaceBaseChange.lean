@@ -108,16 +108,18 @@ proved for an arbitrary subfunctor `Z` of `X`.
 * [Stacks Project, Tag 0GXV](https://stacks.math.columbia.edu/tag/0GXV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Universal `n`th-order thickenings of an object of the site -/
 
@@ -320,3 +322,4 @@ theorem isRepresentableByAlgebraicSpacesULift_completionSubspaceMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

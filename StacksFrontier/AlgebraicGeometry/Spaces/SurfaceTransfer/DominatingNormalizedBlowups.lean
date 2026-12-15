@@ -56,24 +56,26 @@ vertical arrow `h : X_n ⟶ Y`.
 * [Stacks Project, Tag 0BHM](https://stacks.math.columbia.edu/tag/0BHM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The local ring of a normal algebraic space at every point is a normal domain. -/
 theorem hasNormalLocalRingAtPoint_of_isNormal {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hXn : Space.IsNormal B S hS X) (x : points B S hS X) :
     HasNormalLocalRingAtPoint B S hS X hX x := by
   obtain ⟨U, a, ha, p, hp⟩ := exists_etale_chart_at_point B S hS X hX x
-  have : _root_.AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj U) :=
+  have : AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj U) :=
     (exists_atlas_iff_forall_etale B S hS X _ hX).mp hXn U a ha
   exact ⟨U, a, ha, p, hp, ⟨IsNormal.stalk_isDomain _, IsNormal.stalk_normal _⟩⟩
 
@@ -84,7 +86,7 @@ each `X_{i+1} ⟶ X_i` the normalized blowing up of `X_i` at a closed point — 
 `g : X_n ⟶ X`, and a morphism `h : X_n ⟶ Y` with `h ≫ f = g`. -/
 theorem exists_normalizedBlowUpChain_dominating_of_dimension_le_two
     {X Y : AlgebraicSpaces B S hS} (hXN : IsNoetherian B S hS B.contains_terminal X.obj)
-    (hXnag : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsNagataScheme T))
+    (hXnag : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T))
     (hXdim : dimension B S hS X.obj X.property ≤ 2) (f : Y ⟶ X)
     (hf : IsProper B S hS f.hom)
     (hbir : ∃ (hDY : IsDecentSpace B S hS Y.obj) (hDX : IsDecentSpace B S hS X.obj)
@@ -166,7 +168,7 @@ hypothesis and of properness rather than extra assumptions. -/
 @[stacks 0BHM]
 theorem exists_normalizedBlowUpChain_dominating {X Y : AlgebraicSpaces B S hS}
     (hXN : IsNoetherian B S hS B.contains_terminal X.obj)
-    (hXnag : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsNagataScheme T))
+    (hXnag : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T))
     (hXdim : dimension B S hS X.obj X.property = 2) (f : Y ⟶ X)
     (hf : IsProper B S hS f.hom)
     (hbir : ∃ (hDY : IsDecentSpace B S hS Y.obj) (hDX : IsDecentSpace B S hS X.obj)
@@ -180,3 +182,4 @@ theorem exists_normalizedBlowUpChain_dominating {X Y : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

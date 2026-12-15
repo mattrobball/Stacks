@@ -43,9 +43,10 @@ derived counit is the derived functor of the abelian one.
 * [Stacks Project, Tag 0D9K](https://stacks.math.columbia.edu/tag/0D9K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 namespace CategoryTheory
 
@@ -101,8 +102,8 @@ theorem derivedNatTrans_counit (adj : F ⊣ G) :
       HomologicalComplex.hom_ext _ _ fun _ => rfl]
   have hc : F.mapDerivedCategory.map (G.mapDerivedCategoryFactors.inv.app Y) ≫
       F.mapDerivedCategory.map (G.mapDerivedCategoryFactors.hom.app Y) = 𝟙 _ := by
-    rw [← Functor.map_comp, Iso.inv_hom_id_app, Functor.map_id]
-  simp only [Functor.map_id]
+    rw [← Functor.map_comp, Iso.inv_hom_id_app, map_id]
+  simp only [map_id]
   rw [reassoc_of% hc, Iso.inv_hom_id_app_assoc]
   exact comp_eq_comp_of_id _ _ (DerivedCategory.Q.map_id _) rfl
 
@@ -111,3 +112,4 @@ end Adjunction
 end CategoryTheory
 
 end
+end Stacks

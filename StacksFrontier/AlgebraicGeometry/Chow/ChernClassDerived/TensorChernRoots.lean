@@ -164,7 +164,7 @@ theorem totalChernElem_biproduct {ι : Type} [Fintype ι] (M : ι → Y.Modules)
     have : IsEmpty ι := Fintype.card_eq_zero_iff.1 h
     have := isFiniteLocallyFreeOfRank_biproduct _ rfl M r hM
     rw [Fintype.prod_empty]
-    exact Subtype.ext (Units.ext (totalChern_of_isZero C sY (isZero_biproduct_of_isEmpty M)))
+    exact Subtype.ext (Units.ext (totalChern_of_isZero C sY (CategoryTheory.Limits.isZero_biproduct_of_isEmpty M)))
   | succ n ih =>
     intro ι _ M r hM h
     obtain ⟨i⟩ : Nonempty ι := Fintype.card_pos_iff.1 (by omega)
@@ -213,14 +213,14 @@ theorem totalChern_tensorObj_invertible_eq_prod (L : Y.Modules)
     [∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property
       (N j)] (h : HasQuotients Y s E N) :
     haveI := isFiniteLocallyFreeOfRank_one_of_isInvertible L
-    totalChern C sY (Scheme.Modules.tensorObj E L) s =
+    totalChern C sY (AlgebraicGeometry.Scheme.Modules.tensorObj E L) s =
       (List.ofFn fun j ↦ 1 + (TotalChowClass.firstChernTotal C sY (N j) +
         TotalChowClass.firstChernTotal C sY L)).prod := by
   have := isFiniteLocallyFreeOfRank_one_of_isInvertible L
   have : ∀ j, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (N j) 1 :=
     fun j ↦ isFiniteLocallyFreeOfRank_one_of_isInvertible (N j)
-  rw [totalChern_eq_prod_of_hasQuotients C sY s (Scheme.Modules.tensorObj E L)
-    (fun j ↦ Scheme.Modules.tensorObj (N j) L)
+  rw [totalChern_eq_prod_of_hasQuotients C sY s (AlgebraicGeometry.Scheme.Modules.tensorObj E L)
+    (fun j ↦ AlgebraicGeometry.Scheme.Modules.tensorObj (N j) L)
     (hasQuotients_tensorObj_invertible L inferInstance s E N h)]
   congr 1
   refine List.ofFn_inj.mpr (funext fun j ↦ ?_)
@@ -238,10 +238,10 @@ theorem totalChern_tensorObj_eq_prod :
       ∀ (s t : ℕ) (F : Y.Modules)
         [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F s]
         [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-          (Scheme.Modules.tensorObj E F) t],
+          (AlgebraicGeometry.Scheme.Modules.tensorObj E F) t],
         t = r * s →
-        totalChern C sY (Scheme.Modules.tensorObj E F) t =
-          (List.ofFn fun i ↦ totalChern C sY (Scheme.Modules.tensorObj (L i) F) s).prod := by
+        totalChern C sY (AlgebraicGeometry.Scheme.Modules.tensorObj E F) t =
+          (List.ofFn fun i ↦ totalChern C sY (AlgebraicGeometry.Scheme.Modules.tensorObj (L i) F) s).prod := by
   intro r
   induction r with
   | zero =>
@@ -265,12 +265,12 @@ theorem totalChern_tensorObj_eq_prod :
       have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
           (CategoryTheory.ShortComplex.mk f' g' w').X₃ s :=
         isFiniteLocallyFreeOfRank_tensorObj_rankOneLeft (L 0) F s
-      have hw : totalChern C sY (Scheme.Modules.tensorObj E F) (r * s + s) =
-          totalChern C sY (Scheme.Modules.tensorObj Fst F) (r * s) *
-            totalChern C sY (Scheme.Modules.tensorObj (L 0) F) s :=
+      have hw : totalChern C sY (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s + s) =
+          totalChern C sY (AlgebraicGeometry.Scheme.Modules.tensorObj Fst F) (r * s) *
+            totalChern C sY (AlgebraicGeometry.Scheme.Modules.tensorObj (L 0) F) s :=
         totalChern_shortExact C sY (CategoryTheory.ShortComplex.mk f' g' w') hS' (r * s) s
-      rw [hw, (commute_totalChern C sY (Scheme.Modules.tensorObj Fst F)
-          (Scheme.Modules.tensorObj (L 0) F) (r * s) s).eq,
+      rw [hw, (commute_totalChern C sY (AlgebraicGeometry.Scheme.Modules.tensorObj Fst F)
+          (AlgebraicGeometry.Scheme.Modules.tensorObj (L 0) F) (r * s) s).eq,
         ih Fst (fun i ↦ L i.succ) hrec s (r * s) F rfl, List.ofFn_succ, List.prod_cons]
 
 /-- **The Chern roots of a tensor product are the sums of the Chern roots, on total classes.** If
@@ -280,7 +280,7 @@ theorem totalChern_tensorObj_eq_prod_prod (r s t : ℕ) (E₁ E₂ : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₁ r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₂ s]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.tensorObj E₁ E₂) t]
+      (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂) t]
     (L : Fin r → Y.Modules)
     [∀ i, AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property
       (L i)]
@@ -288,7 +288,7 @@ theorem totalChern_tensorObj_eq_prod_prod (r s t : ℕ) (E₁ E₂ : Y.Modules)
     [∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property
       (N j)]
     (h₁ : HasQuotients Y r E₁ L) (h₂ : HasQuotients Y s E₂ N) (ht : t = r * s) :
-    totalChern C sY (Scheme.Modules.tensorObj E₁ E₂) t =
+    totalChern C sY (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂) t =
       (List.ofFn fun i ↦ (List.ofFn fun j ↦ 1 + (TotalChowClass.firstChernTotal C sY (N j) +
         TotalChowClass.firstChernTotal C sY (L i))).prod).prod := by
   have : ∀ i, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (L i) 1 :=
@@ -687,7 +687,7 @@ abbrev rootsRight : List (ℤˣ × TotalChowClass C χ.T.sP) := χ.right.roots
 theorem isInvertible_tensorObj (p : ℤ) (j : Fin (complexRank (H.tensorLeft H').locallyBounded y p))
     (q : ℤ) (k : Fin (complexRank (H.tensorRight H').locallyBounded y q)) :
     AlgebraicGeometry.SheafOfModules.IsInvertible χ.T.P.sheaf.obj χ.T.P.ringCatSheaf.property
-      (Scheme.Modules.tensorObj (χ.N q k) (χ.L p j)) := by
+      (AlgebraicGeometry.Scheme.Modules.tensorObj (χ.N q k) (χ.L p j)) := by
   have := χ.isInvertible p j
   have := χ.isInvertible' q k
   infer_instance
@@ -699,8 +699,8 @@ def tensorRootElem (p : ℤ) (j : Fin (complexRank (H.tensorLeft H').locallyBoun
     chernUnitGroup C χ.T.sP :=
   haveI := χ.isInvertible_tensorObj p j q k
   haveI := isFiniteLocallyFreeOfRank_one_of_isInvertible
-    (Scheme.Modules.tensorObj (χ.N q k) (χ.L p j))
-  totalChernElem C χ.T.sP (Scheme.Modules.tensorObj (χ.N q k) (χ.L p j)) 1
+    (AlgebraicGeometry.Scheme.Modules.tensorObj (χ.N q k) (χ.L p j))
+  totalChernElem C χ.T.sP (AlgebraicGeometry.Scheme.Modules.tensorObj (χ.N q k) (χ.L p j)) 1
 
 /-- The underlying total class of `Stacks.Chow.TensorSplitChart.tensorRootElem` is
 `1 + (y_{q,k} + x_{p,j})`. -/
@@ -712,7 +712,7 @@ theorem val_tensorRootElem (p : ℤ) (j : Fin (complexRank (H.tensorLeft H').loc
   have := χ.isInvertible' q k
   have := χ.isInvertible_tensorObj p j q k
   have := isFiniteLocallyFreeOfRank_one_of_isInvertible
-    (Scheme.Modules.tensorObj (χ.N q k) (χ.L p j))
+    (AlgebraicGeometry.Scheme.Modules.tensorObj (χ.N q k) (χ.L p j))
   rw [tensorRootElem, val_val_totalChernElem, totalChern_eq_one_add_firstChernTotal,
     TotalChowClass.firstChernTotal_tensorObj]
   rfl
@@ -753,7 +753,7 @@ attribute [local instance] isFiniteLocallyFreeOfRank_tensorObj_mul in
 theorem totalChernElem_tensorObj_pullback (p q : ℤ) :
     haveI := χ.isFiniteLocallyFreeOfRank_left p
     haveI := χ.isFiniteLocallyFreeOfRank_right q
-    totalChernElem C χ.T.sP (Scheme.Modules.tensorObj
+    totalChernElem C χ.T.sP (AlgebraicGeometry.Scheme.Modules.tensorObj
         ((Scheme.Modules.pullback (χ.T.π ≫ ((H.tensorLeft H').componentOpens sX y).ι)).obj
           ((H.tensorLeft H').P.X p))
         ((Scheme.Modules.pullback (χ.T.π ≫ ((H.tensorLeft H').componentOpens sX y).ι)).obj
@@ -775,12 +775,12 @@ theorem totalChernElem_tensorObj_pullback (p q : ℤ) :
     χ.right.isFiniteLocallyFreeOfRank_pullback q
   have := χ.isInvertible
   have := χ.isInvertible'
-  have e : Scheme.Modules.tensorObj
+  have e : AlgebraicGeometry.Scheme.Modules.tensorObj
         ((Scheme.Modules.pullback (χ.T.π ≫ ((H.tensorLeft H').componentOpens sX y).ι)).obj
           ((H.tensorLeft H').P.X p))
         ((Scheme.Modules.pullback (χ.T.π ≫ ((H.tensorLeft H').componentOpens sX y).ι)).obj
           ((H.tensorRight H').P.X q)) ≅
-      Scheme.Modules.tensorObj
+      AlgebraicGeometry.Scheme.Modules.tensorObj
         ((Scheme.Modules.pullback χ.T.π).obj
           ((pullbackComplex ((H.tensorLeft H').componentOpens sX y).ι (H.tensorLeft H').P).X p))
         ((Scheme.Modules.pullback χ.T.π).obj
@@ -852,7 +852,7 @@ theorem totalChernElem_pullback_tensorTotal_X (N : ℤ) :
     (fun x : TotalFiber N ↦ ∏ j, ∏ k, χ.tensorRootElem x.val.1 j x.val.2 k)]
   refine Finset.prod_congr rfl fun x _ ↦ ?_
   have hT : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.tensorObj ((Scheme.Modules.pullback g).obj (K.X x.val.val.1))
+      (AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback g).obj (K.X x.val.val.1))
         ((Scheme.Modules.pullback g).obj (L.X x.val.val.2))) (r x) :=
     isFiniteLocallyFreeOfRank_tensorObj_mul _ _ _ _
   exact (@totalChernElem_congr C _ χ.T.sP _ _ _ _ _ (hM x) hT

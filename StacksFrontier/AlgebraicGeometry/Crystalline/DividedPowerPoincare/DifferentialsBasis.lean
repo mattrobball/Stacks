@@ -17,20 +17,22 @@ element.
 
 * [Stacks Project, Tag 07LC](https://stacks.math.columbia.edu/tag/07LC)
 -/
+namespace Stacks
 @[expose] public section
 
 universe u v w uA uW uM
 
 namespace Crystalline
+open scoped _root_.Crystalline
 
 attribute [local implicit_reducible] RestrictScalars
 
-open DividedPowers
+open _root_.DividedPowers
 open scoped TensorProduct
 
 section OrdinaryExactness
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped RightActions
 
 variable (A : Type u) [CommRing A] (W : Type w)
@@ -51,9 +53,9 @@ private noncomputable instance dividedPowerDifferentialsPolynomialModule :
     Module (DividedPowerAlgebra (↑(coefficientDividedPowerRing A))
       (W →₀ ↑(coefficientDividedPowerRing A)))
       (dividedPowerDifferentials (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers) :=
-  inferInstanceAs (Module ↑(setIndexedDividedPowerPolynomialDividedPowerRing
+  inferInstanceAs (Module ↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W) _)
 
 /-- The same module structure, with the coefficient ring `coefficientDividedPowerRing A` unfolded
@@ -61,9 +63,9 @@ to `A`. -/
 private noncomputable instance dividedPowerDifferentialsPolynomialModule' :
     Module (DividedPowerAlgebra A (W →₀ A))
       (dividedPowerDifferentials (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers) :=
-  inferInstanceAs (Module ↑(setIndexedDividedPowerPolynomialDividedPowerRing
+  inferInstanceAs (Module ↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W) _)
 
 private theorem dividedPowerDifferential_span
@@ -156,16 +158,16 @@ private noncomputable def canonicalDividedPowerDerivation
 private noncomputable def dividedPowerDifferentialsCoordinateEquivData
     (A : Type u) [CommRing A] (W : Type w) :
     { e : dividedPowerDifferentials (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W).dividedPowers ≃ₗ[
-      ↑(setIndexedDividedPowerPolynomialDividedPowerRing
+      ↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W)]
-        (W →₀ ↑(setIndexedDividedPowerPolynomialDividedPowerRing
+        (W →₀ ↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W)) //
       ∀ i : W, e (dividedPowerDifferential (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers
-        (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)) =
+        (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)) =
           Finsupp.single i 1 } := by
   classical
   let R := coefficientDividedPowerRing A
@@ -178,7 +180,7 @@ private noncomputable def dividedPowerDifferentialsCoordinateEquivData
   let c : A →+* ↑R := RingHom.id A
   let qStd : A →+* P := q.comp c
   letI : Algebra A (↑R) := c.toAlgebra
-  let S := setIndexedDividedPowerPolynomialDividedPowerRing R W
+  let S := DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing R W
   let J := S.ideal
   let hJ := S.dividedPowers
   let qS := algebraMap A (↑S)
@@ -207,10 +209,10 @@ private noncomputable def dividedPowerDifferentialsCoordinateEquivData
   let D : DividedPowerDerivation A S qS M := Classical.choose data
   have hD := Classical.choose_spec data
   have hDcoeff (a : A) :
-      D (setIndexedDividedPowerPolynomialCoefficientDPMorphism
+      D (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
         (coefficientDividedPowerRing A) W a) = 0 := hD.1 a
   have hDvar (i : W) :
-      D (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i) =
+      D (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i) =
         Finsupp.single i 1 := hD.2 i
   let liftData := dividedPowerDifferentialsLift (R := A) (S := S) (M := M) D
   let f := Classical.choose liftData
@@ -219,8 +221,8 @@ private noncomputable def dividedPowerDifferentialsCoordinateEquivData
   let g : M →ₗ[↑S] dividedPowerDifferentials (A := A) hJ :=
     Finsupp.linearCombination (↑S) (fun i ↦
       dividedPowerDifferential (A := A) hJ
-        (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i))
-  have hmap (a : A) : setIndexedDividedPowerPolynomialCoefficientDPMorphism
+        (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i))
+  have hmap (a : A) : DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
       (coefficientDividedPowerRing A) W a = qS a := by
     change (q.comp (RingHom.id A)) a = qStd a
     rfl
@@ -252,30 +254,30 @@ private noncomputable def dividedPowerDifferentialsCoordinateEquivData
     apply setIndexedDividedPowerDerivation_ext W qS E C
     · intro a
       calc
-        E (setIndexedDividedPowerPolynomialCoefficientDPMorphism
+        E (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
             (coefficientDividedPowerRing A) W a) = 0 := by
-          change g (D (setIndexedDividedPowerPolynomialCoefficientDPMorphism
+          change g (D (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
             (coefficientDividedPowerRing A) W a)) = 0
           rw [hDcoeff]
           simp
-        _ = C (setIndexedDividedPowerPolynomialCoefficientDPMorphism
+        _ = C (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
             (coefficientDividedPowerRing A) W a) := by
           change 0 = (canonicalDividedPowerDerivation (R := A) (S := S))
-            (setIndexedDividedPowerPolynomialCoefficientDPMorphism
+            (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
               (coefficientDividedPowerRing A) W a)
           rw [hmap]
           exact ((canonicalDividedPowerDerivation (R := A) (S := S)).map_ringHom a).symm
     · intro i
-      change g (D (dividedPowerPolynomialVariable
+      change g (D (DividedPowers.dividedPowerPolynomialVariable
         (coefficientDividedPowerRing A) i)) =
-        C (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)
+        C (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)
       rw [hDvar i]
       change (Finsupp.linearCombination (↑S) (fun j ↦
         dividedPowerDifferential (A := A) hJ
-          (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) j)))
+          (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) j)))
           (Finsupp.single i 1) =
         (canonicalDividedPowerDerivation (R := A) (S := S))
-          (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)
+          (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)
       rw [Finsupp.linearCombination_single]
       simp [canonicalDividedPowerDerivation, dividedPowerDifferential]
   have hspan : Submodule.span (↑S)
@@ -290,7 +292,7 @@ private noncomputable def dividedPowerDifferentialsCoordinateEquivData
     | single i a =>
       change f ((Finsupp.linearCombination (↑S) (fun j ↦
         dividedPowerDifferential (A := A) hJ
-          (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) j)))
+          (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) j)))
           (Finsupp.single i a)) = Finsupp.single i a
       rw [Finsupp.linearCombination_single, map_smul, hf, hDvar]
       exact Finsupp.smul_single_one i a
@@ -306,7 +308,7 @@ private noncomputable def dividedPowerDifferentialsCoordinateEquivData
   refine ⟨LinearEquiv.ofLinearMap f g hfg hgf, ?_⟩
   intro i
   change f (dividedPowerDifferential (A := A) hJ
-    (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)) =
+    (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)) =
       Finsupp.single i 1
   rw [hf, hDvar]
 
@@ -337,11 +339,11 @@ which is why it is public: see
 public noncomputable def dividedPowerDifferentialsCoordinateEquiv
     (A : Type u) [CommRing A] (W : Type w) :
     dividedPowerDifferentials (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W).dividedPowers ≃ₗ[
-      ↑(setIndexedDividedPowerPolynomialDividedPowerRing
+      ↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W)]
-        (W →₀ ↑(setIndexedDividedPowerPolynomialDividedPowerRing
+        (W →₀ ↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W)) :=
   (dividedPowerDifferentialsCoordinateEquivData A W).val
 
@@ -352,9 +354,9 @@ public theorem dividedPowerDifferentialsCoordinateEquiv_apply_variable
     (A : Type u) [CommRing A] (W : Type w) (i : W) :
     dividedPowerDifferentialsCoordinateEquiv A W
       (dividedPowerDifferential (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers
-        (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)) =
+        (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)) =
       Finsupp.single i 1 :=
   (dividedPowerDifferentialsCoordinateEquivData A W).property i
 
@@ -366,9 +368,9 @@ This is `Crystalline.dividedPowerDifferentialsCoordinateEquiv` read as a `Module
 @[no_expose]
 public noncomputable def dividedPowerDifferentialsBasis (A : Type u) [CommRing A] (W : Type w) :
     Module.Basis W
-      ↑(setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W)
+      ↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W)
       (dividedPowerDifferentials (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers) :=
   .ofRepr (dividedPowerDifferentialsCoordinateEquiv A W)
 
@@ -378,20 +380,20 @@ public theorem dividedPowerDifferentialsBasis_apply
     (A : Type u) [CommRing A] (W : Type w) (i : W) :
     dividedPowerDifferentialsBasis A W i =
       dividedPowerDifferential (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers
-        (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i) :=
+        (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i) :=
   (dividedPowerDifferentialsCoordinateEquiv A W).symm_apply_eq.mpr
     (dividedPowerDifferentialsCoordinateEquiv_apply_variable A W i).symm
 
 private theorem dividedPowerPolynomialVariable_mem_ideal
     (A : Type u) [CommRing A] (W : Type w) (i : W) :
-    dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i ∈
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+    DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i ∈
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W).ideal := by
   apply Ideal.mem_sup_right
   apply RingHom.mem_ker.mpr
-  simpa [dividedPowerPolynomialAugmentation, dividedPowerPolynomialVariable] using
+  simpa [DividedPowers.dividedPowerPolynomialAugmentation, DividedPowers.dividedPowerPolynomialVariable] using
     (dividedPowersBot ↑(coefficientDividedPowerRing A)).dpow_one (Ideal.zero_mem ⊥)
 
 private theorem derivation_prod
@@ -418,135 +420,135 @@ private theorem derivation_prod
 private theorem dividedPowerDerivation_variableMonomial
     (A : Type u) [CommRing A] (W : Type w)
     {M : Type*} [AddCommGroup M]
-    [Module (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+    [Module (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
       (coefficientDividedPowerRing A) W)) M]
     (D : DividedPowerDerivation A
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W)
-      (algebraMap A (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+      (algebraMap A (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W))) M)
     (i : W) (n : ℕ) :
-    let S := setIndexedDividedPowerPolynomialDividedPowerRing
+    let S := DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
       (coefficientDividedPowerRing A) W
-    D (dividedPowerPolynomialVariableMonomial
+    D (DividedPowers.dividedPowerPolynomialVariableMonomial
       (coefficientDividedPowerRing A) i (n + 1)) =
-    S.dividedPowers.dpow n (⟨dividedPowerPolynomialVariable
+    S.dividedPowers.dpow n (⟨DividedPowers.dividedPowerPolynomialVariable
       (coefficientDividedPowerRing A) i,
       dividedPowerPolynomialVariable_mem_ideal A W i⟩ : S.ideal) •
-      D (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i) := by
+      D (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i) := by
   intro S
-  let x : S.ideal := ⟨dividedPowerPolynomialVariable
+  let x : S.ideal := ⟨DividedPowers.dividedPowerPolynomialVariable
     (coefficientDividedPowerRing A) i,
     dividedPowerPolynomialVariable_mem_ideal A W i⟩
-  rw [← setIndexedDividedPowerPolynomialDividedPowers_dpow_variable
+  rw [← DividedPowers.setIndexedDividedPowerPolynomialDividedPowers_dpow_variable
     (coefficientDividedPowerRing A) i (n + 1)]
   convert D.map_dpow (n + 1) (Nat.succ_pos n) x x.property using 1 <;>
-    simp [x, S, setIndexedDividedPowerPolynomialDividedPowerRing]
+    simp [x, S, DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing]
 
 private theorem dividedPowerDerivation_monomial
     (A : Type u) [CommRing A] (W : Type w) [DecidableEq W]
     {M : Type*} [AddCommGroup M]
-    [Module (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+    [Module (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
       (coefficientDividedPowerRing A) W)) M]
     (D : DividedPowerDerivation A
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W)
-      (algebraMap A (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+      (algebraMap A (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W))) M)
     (K : W →₀ ℕ) :
-    let S := setIndexedDividedPowerPolynomialDividedPowerRing
+    let S := DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
       (coefficientDividedPowerRing A) W
-    D (dividedPowerPolynomialMonomial (coefficientDividedPowerRing A) K) =
+    D (DividedPowers.dividedPowerPolynomialMonomial (coefficientDividedPowerRing A) K) =
       ∑ i ∈ K.support,
         ((∏ j ∈ K.support.erase i,
-          dividedPowerPolynomialVariableMonomial (coefficientDividedPowerRing A) j (K j)) :
+          DividedPowers.dividedPowerPolynomialVariableMonomial (coefficientDividedPowerRing A) j (K j)) :
             ↑S) •
-          D (dividedPowerPolynomialVariableMonomial
+          D (DividedPowers.dividedPowerPolynomialVariableMonomial
             (coefficientDividedPowerRing A) i (K i)) := by
   intro S
   classical
   change (D.toDerivation)
     (∏ i ∈ K.support,
-      dividedPowerPolynomialVariableMonomial (coefficientDividedPowerRing A) i (K i)) =
+      DividedPowers.dividedPowerPolynomialVariableMonomial (coefficientDividedPowerRing A) i (K i)) =
     ∑ i ∈ K.support,
       ((∏ j ∈ K.support.erase i,
-        dividedPowerPolynomialVariableMonomial (coefficientDividedPowerRing A) j (K j)) : ↑S) •
-        D.toDerivation (dividedPowerPolynomialVariableMonomial
+        DividedPowers.dividedPowerPolynomialVariableMonomial (coefficientDividedPowerRing A) j (K j)) : ↑S) •
+        D.toDerivation (DividedPowers.dividedPowerPolynomialVariableMonomial
           (coefficientDividedPowerRing A) i (K i))
   exact derivation_prod D.toDerivation K.support
-    (fun i => dividedPowerPolynomialVariableMonomial (coefficientDividedPowerRing A) i (K i))
+    (fun i => DividedPowers.dividedPowerPolynomialVariableMonomial (coefficientDividedPowerRing A) i (K i))
 
 private theorem dividedPowerDifferential_monomial
     (A : Type u) [CommRing A] (W : Type w) [DecidableEq W] (K : W →₀ ℕ) :
-    let S := setIndexedDividedPowerPolynomialDividedPowerRing
+    let S := DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
       (coefficientDividedPowerRing A) W
     dividedPowerDifferential (A := A) S.dividedPowers
-      (dividedPowerPolynomialMonomial (coefficientDividedPowerRing A) K) =
+      (DividedPowers.dividedPowerPolynomialMonomial (coefficientDividedPowerRing A) K) =
       ∑ i ∈ K.support,
         ((∏ j ∈ K.support.erase i,
-          dividedPowerPolynomialVariableMonomial (coefficientDividedPowerRing A) j (K j)) :
+          DividedPowers.dividedPowerPolynomialVariableMonomial (coefficientDividedPowerRing A) j (K j)) :
             ↑S) •
           dividedPowerDifferential (A := A) S.dividedPowers
-            (dividedPowerPolynomialVariableMonomial
+            (DividedPowers.dividedPowerPolynomialVariableMonomial
               (coefficientDividedPowerRing A) i (K i)) := by
   intro S
   let : Algebra A (↑S) := (indexedDividedPowerPolynomialCoefficientMap A W).toAlgebra
   change (canonicalDividedPowerDerivation (R := A) (S := S))
-      (dividedPowerPolynomialMonomial (coefficientDividedPowerRing A) K) =
+      (DividedPowers.dividedPowerPolynomialMonomial (coefficientDividedPowerRing A) K) =
     ∑ i ∈ K.support,
       ((∏ j ∈ K.support.erase i,
-        dividedPowerPolynomialVariableMonomial (coefficientDividedPowerRing A) j (K j)) :
+        DividedPowers.dividedPowerPolynomialVariableMonomial (coefficientDividedPowerRing A) j (K j)) :
           ↑S) •
         (canonicalDividedPowerDerivation (R := A) (S := S))
-          (dividedPowerPolynomialVariableMonomial
+          (DividedPowers.dividedPowerPolynomialVariableMonomial
             (coefficientDividedPowerRing A) i (K i))
   exact dividedPowerDerivation_monomial A W
     (canonicalDividedPowerDerivation (R := A) (S := S)) K
 
 private theorem dividedPowerDifferential_variableMonomial
     (A : Type u) [CommRing A] (W : Type w) (i : W) (n : ℕ) :
-    let S := setIndexedDividedPowerPolynomialDividedPowerRing
+    let S := DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
       (coefficientDividedPowerRing A) W
-    let x : S.ideal := ⟨dividedPowerPolynomialVariable
+    let x : S.ideal := ⟨DividedPowers.dividedPowerPolynomialVariable
       (coefficientDividedPowerRing A) i,
       dividedPowerPolynomialVariable_mem_ideal A W i⟩
     dividedPowerDifferential (A := A) S.dividedPowers
-      (dividedPowerPolynomialVariableMonomial
+      (DividedPowers.dividedPowerPolynomialVariableMonomial
         (coefficientDividedPowerRing A) i (n + 1)) =
       S.dividedPowers.dpow n x •
         dividedPowerDifferential (A := A) S.dividedPowers x := by
   intro S x
-  rw [← setIndexedDividedPowerPolynomialDividedPowers_dpow_variable
+  rw [← DividedPowers.setIndexedDividedPowerPolynomialDividedPowers_dpow_variable
     (coefficientDividedPowerRing A) i (n + 1)]
   convert dividedPowerDifferential_dpow (A := A) S.dividedPowers x n using 1
-  simp [x, S, setIndexedDividedPowerPolynomialDividedPowerRing]
+  simp [x, S, DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing]
 
 private theorem dividedPowerPolynomialMonomial_erase_add_single
     (A : Type u) [CommRing A] {W : Type w} (K : W →₀ ℕ) (i : W) (n : ℕ) :
-    dividedPowerPolynomialMonomial A (K.erase i + Finsupp.single i n) =
-      dividedPowerPolynomialMonomial A (K.erase i) *
-        dividedPowerPolynomialVariableMonomial A i n := by
+    DividedPowers.dividedPowerPolynomialMonomial A (K.erase i + Finsupp.single i n) =
+      DividedPowers.dividedPowerPolynomialMonomial A (K.erase i) *
+        DividedPowers.dividedPowerPolynomialVariableMonomial A i n := by
   classical
   have hd : Disjoint (K.erase i).support (Finsupp.single i n).support := by
     refine Finset.disjoint_left.mpr fun a ha hna => ?_
     rw [Finsupp.support_erase, Finset.mem_erase] at ha
     rw [Finsupp.mem_support_iff, Finsupp.single_apply_ne_zero] at hna
     exact ha.1 hna.1
-  unfold dividedPowerPolynomialMonomial dividedPowerPolynomialVariableMonomial
+  unfold DividedPowers.dividedPowerPolynomialMonomial DividedPowers.dividedPowerPolynomialVariableMonomial
   rw [Finsupp.prod_add_index_of_disjoint hd,
     Finsupp.prod_single_index (by simp [DividedPowerAlgebra.dp_zero])]
 
 private theorem dividedPowerDifferential_monomial_shift
     (A : Type u) [CommRing A] (W : Type w) (K : W →₀ ℕ) :
-    let S := setIndexedDividedPowerPolynomialDividedPowerRing
+    let S := DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
       (coefficientDividedPowerRing A) W
     dividedPowerDifferential (A := A) S.dividedPowers
-      (dividedPowerPolynomialMonomial (coefficientDividedPowerRing A) K) =
+      (DividedPowers.dividedPowerPolynomialMonomial (coefficientDividedPowerRing A) K) =
       ∑ i ∈ K.support,
-        (dividedPowerPolynomialMonomial (coefficientDividedPowerRing A)
+        (DividedPowers.dividedPowerPolynomialMonomial (coefficientDividedPowerRing A)
           (K.erase i + Finsupp.single i (K i - 1)) : ↑S) •
           dividedPowerDifferential (A := A) S.dividedPowers
-            (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i) := by
+            (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i) := by
   intro S
   classical
   rw [dividedPowerDifferential_monomial]
@@ -558,12 +560,12 @@ private theorem dividedPowerDifferential_monomial_shift
   rw [dividedPowerDifferential_variableMonomial A W i (K i - 1)]
   rw [smul_smul]
   have hdp : S.dividedPowers.dpow (K i - 1)
-      (⟨dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i,
+      (⟨DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i,
         dividedPowerPolynomialVariable_mem_ideal A W i⟩ : S.ideal) =
-      dividedPowerPolynomialVariableMonomial (coefficientDividedPowerRing A) i
+      DividedPowers.dividedPowerPolynomialVariableMonomial (coefficientDividedPowerRing A) i
         (K i - 1) := by
-    simpa [S, setIndexedDividedPowerPolynomialDividedPowerRing] using
-      setIndexedDividedPowerPolynomialDividedPowers_dpow_variable
+    simpa [S, DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing] using
+      DividedPowers.setIndexedDividedPowerPolynomialDividedPowers_dpow_variable
         (coefficientDividedPowerRing A) i (K i - 1)
   rw [hdp]
   congr 1
@@ -571,21 +573,21 @@ private theorem dividedPowerDifferential_monomial_shift
       (K.erase i).prod (fun j m => DividedPowerAlgebra.dp
         (↑(coefficientDividedPowerRing A)) m (Finsupp.single j 1)) =
       ∏ j ∈ K.support.erase i,
-        dividedPowerPolynomialVariableMonomial (coefficientDividedPowerRing A) j (K j) := by
+        DividedPowers.dividedPowerPolynomialVariableMonomial (coefficientDividedPowerRing A) j (K j) := by
     rw [Finsupp.prod, Finsupp.support_erase]
     apply Finset.prod_congr rfl
     intro j hj
     have hji : j ≠ i := (Finset.mem_erase.mp hj).1
-    simp [dividedPowerPolynomialVariableMonomial, Finsupp.erase_ne hji]
+    simp [DividedPowers.dividedPowerPolynomialVariableMonomial, Finsupp.erase_ne hji]
   rw [← hprod]
   exact (dividedPowerPolynomialMonomial_erase_add_single
     (↑(coefficientDividedPowerRing A)) K i (K i - 1)).symm
 
 private theorem dividedPowerDifferentialsCoordinateEquiv_apply_dpow_variable
     (A : Type u) [CommRing A] (W : Type w) (i : W) (n : ℕ) :
-    let S := setIndexedDividedPowerPolynomialDividedPowerRing
+    let S := DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
       (coefficientDividedPowerRing A) W
-    let x : S.ideal := ⟨dividedPowerPolynomialVariable
+    let x : S.ideal := ⟨DividedPowers.dividedPowerPolynomialVariable
       (coefficientDividedPowerRing A) i,
       dividedPowerPolynomialVariable_mem_ideal A W i⟩
     dividedPowerDifferentialsCoordinateEquiv A W
@@ -601,15 +603,15 @@ private theorem dividedPowerDifferentialsCoordinateEquiv_apply_dpow_variable
 private noncomputable def dividedPowerDifferentialFormsBasis
     (A : Type u) [CommRing A] (W : Type w) (n : ℕ) :
     Module.Basis (Set.powersetCard W n)
-      (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+      (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W))
       (dividedPowerDifferentialForms (A := A)
-        (B := ↑(setIndexedDividedPowerPolynomialDividedPowerRing
+        (B := ↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W))
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers n) := by
   classical
-  let S := setIndexedDividedPowerPolynomialDividedPowerRing
+  let S := DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W
   let P : Type (max u w) := ↑S
   let Ω := dividedPowerDifferentials (A := A) S.dividedPowers
@@ -624,14 +626,14 @@ private noncomputable def dividedPowerDifferentialFormsBasis
 private theorem dividedPowerDifferentialFormsBasis_apply
     (A : Type u) [CommRing A] (W : Type w) (n : ℕ)
     (I : Set.powersetCard W n) :
-    let S := setIndexedDividedPowerPolynomialDividedPowerRing
+    let S := DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
       (coefficientDividedPowerRing A) W
     letI : DecidableRel (WellOrderingRel (α := W)) := Classical.decRel _
     letI : LinearOrder W := linearOrderOfSTO (WellOrderingRel (α := W))
     dividedPowerDifferentialFormsBasis A W n I =
       exteriorPower.ιMulti_family (↑S) n
         (fun i : W => dividedPowerDifferential (A := A) S.dividedPowers
-          (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)) I := by
+          (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)) I := by
   intro S
   classical
   let : LinearOrder W := linearOrderOfSTO WellOrderingRel
@@ -643,7 +645,7 @@ private theorem dividedPowerDifferentialFormsBasis_apply
   change (dividedPowerDifferentialsCoordinateEquiv A W).symm
     (Finsupp.single (Set.powersetCard.ofFinEmbEquiv.symm I j) 1) =
       dividedPowerDifferential (A := A) S.dividedPowers
-        (dividedPowerPolynomialVariable (coefficientDividedPowerRing A)
+        (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A)
           (Set.powersetCard.ofFinEmbEquiv.symm I j))
   rw [← dividedPowerDifferentialsCoordinateEquiv_apply_variable A W
     (Set.powersetCard.ofFinEmbEquiv.symm I j)]
@@ -654,12 +656,12 @@ private noncomputable def dividedPowerDifferentialFormsABasis
     (A : Type u) [CommRing A] (W : Type w) (n : ℕ) :
     Module.Basis ((W →₀ ℕ) × Set.powersetCard W n) A
       (dividedPowerDifferentialForms (A := A)
-        (B := ↑(setIndexedDividedPowerPolynomialDividedPowerRing
+        (B := ↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W))
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers n) := by
   classical
-  let S := setIndexedDividedPowerPolynomialDividedPowerRing
+  let S := DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W
   letI : Algebra A (↑S) := indexedDividedPowerPolynomialCoefficientMap A W |>.toAlgebra
   letI : Module A (dividedPowerDifferentialForms (A := A) S.dividedPowers n) :=
@@ -677,10 +679,10 @@ private theorem dividedPowerDifferentialFormsABasis_apply
     (A : Type u) [CommRing A] (W : Type w) (n : ℕ)
     (K : W →₀ ℕ) (I : Set.powersetCard W n) :
     dividedPowerDifferentialFormsABasis A W n (K, I) =
-    dividedPowerPolynomialMonomial A K •
+    DividedPowers.dividedPowerPolynomialMonomial A K •
         dividedPowerDifferentialFormsBasis A W n I := by
   classical
-  let S := setIndexedDividedPowerPolynomialDividedPowerRing
+  let S := DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W
   let : Algebra A (↑S) := indexedDividedPowerPolynomialCoefficientMap A W |>.toAlgebra
   let : Module A (dividedPowerDifferentialForms (A := A) S.dividedPowers n) :=
@@ -692,20 +694,20 @@ private theorem dividedPowerDifferentialFormsABasis_apply
       (dividedPowerDifferentialForms (A := A) S.dividedPowers n) :=
     IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
   unfold dividedPowerDifferentialFormsABasis
-  rw [Module.Basis.smulTower_apply, dividedPowerPolynomialMonomialBasis_apply]
+  rw [Module.Basis.smulTower_apply, DividedPowers.dividedPowerPolynomialMonomialBasis_apply]
 
 private theorem dividedPowerDifferentialFormsABasis_apply_monomial
     (A : Type u) [CommRing A] (W : Type w) (n : ℕ)
     (K : W →₀ ℕ) (I : Set.powersetCard W n) :
-    let S := setIndexedDividedPowerPolynomialDividedPowerRing
+    let S := DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
       (coefficientDividedPowerRing A) W
     letI : DecidableRel (WellOrderingRel (α := W)) := Classical.decRel _
     letI : LinearOrder W := linearOrderOfSTO (WellOrderingRel (α := W))
     dividedPowerDifferentialFormsABasis A W n (K, I) =
-      dividedPowerPolynomialMonomial A K •
+      DividedPowers.dividedPowerPolynomialMonomial A K •
         exteriorPower.ιMulti_family (↑S) n
           (fun i : W => dividedPowerDifferential (A := A) S.dividedPowers
-            (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)) I := by
+            (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)) I := by
   intro S
   classical
   let : LinearOrder W := linearOrderOfSTO WellOrderingRel
@@ -714,18 +716,18 @@ private theorem dividedPowerDifferentialFormsABasis_apply_monomial
 
 private theorem dividedPowerPolynomialMonomial_zero
     (A : Type u) [CommRing A] (W : Type w) :
-    dividedPowerPolynomialMonomial A (0 : W →₀ ℕ) = 1 := by
-  simp [dividedPowerPolynomialMonomial]
+    DividedPowers.dividedPowerPolynomialMonomial A (0 : W →₀ ℕ) = 1 := by
+  simp [DividedPowers.dividedPowerPolynomialMonomial]
 
 private theorem dividedPowerPolynomialMonomial_single
     (A : Type u) [CommRing A] {W : Type w} (i : W) (n : ℕ) :
-    dividedPowerPolynomialMonomial A (Finsupp.single i n) =
-      dividedPowerPolynomialVariableMonomial A i n := by
-  unfold dividedPowerPolynomialMonomial dividedPowerPolynomialVariableMonomial
+    DividedPowers.dividedPowerPolynomialMonomial A (Finsupp.single i n) =
+      DividedPowers.dividedPowerPolynomialVariableMonomial A i n := by
+  unfold DividedPowers.dividedPowerPolynomialMonomial DividedPowers.dividedPowerPolynomialVariableMonomial
   rw [Finsupp.prod_single_index (by simp [DividedPowerAlgebra.dp_zero])]
 
-open scoped ExteriorAlgebra
-open Module
+open scoped _root_.ExteriorAlgebra
+open _root_.Module
 
 private noncomputable def exteriorWedgeLeft
     {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
@@ -790,34 +792,34 @@ private theorem subset_support_add_finsetMultiIndex {I : Type*} (s : Finset I)
 
 private theorem dividedPowerDeRhamDifferential_monomial
     (n : ℕ) (K : W →₀ ℕ) (v : Fin n → W) :
-    let S := setIndexedDividedPowerPolynomialDividedPowerRing
+    let S := DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
       (coefficientDividedPowerRing A) W
     let dx := fun i : W => dividedPowerDifferential (A := A) S.dividedPowers
-      (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)
+      (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)
     (dividedPowerDeRhamComplex (A := A) S.dividedPowers).differential n
-      ((dividedPowerPolynomialMonomial A K : ↑S) • exteriorPower.ιMulti (↑S) n (dx ∘ v)) =
+      ((DividedPowers.dividedPowerPolynomialMonomial A K : ↑S) • exteriorPower.ιMulti (↑S) n (dx ∘ v)) =
       ∑ i ∈ K.support,
-        (dividedPowerPolynomialMonomial A (K.erase i + Finsupp.single i (K i - 1)) : ↑S) •
+        (DividedPowers.dividedPowerPolynomialMonomial A (K.erase i + Finsupp.single i (K i - 1)) : ↑S) •
           exteriorPower.ιMulti (↑S) (n + 1) (Fin.cons (dx i) (dx ∘ v)) := by
   classical
   intro S dx
   have hg := (dividedPowerDeRhamComplex (A := A) S.dividedPowers).differential_generator n
-    (Fin.cons (dividedPowerPolynomialMonomial A K)
-      (fun j => dividedPowerPolynomialVariable (coefficientDividedPowerRing A) (v j)))
+    (Fin.cons (DividedPowers.dividedPowerPolynomialMonomial A K)
+      (fun j => DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) (v j)))
   simp only [Fin.cons_zero, Fin.cons_succ] at hg
   refine hg.trans ?_
   have hc : (fun j : Fin (n + 1) => dividedPowerDifferential (A := A) S.dividedPowers
-      (Fin.cons (α := fun _ => ↑S) (dividedPowerPolynomialMonomial A K : ↑S)
+      (Fin.cons (α := fun _ => ↑S) (DividedPowers.dividedPowerPolynomialMonomial A K : ↑S)
         (fun j : Fin n =>
-          (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) (v j) : ↑S)) j)) =
+          (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) (v j) : ↑S)) j)) =
       Fin.cons (dividedPowerDifferential (A := A) S.dividedPowers
-        (dividedPowerPolynomialMonomial A K)) (dx ∘ v) := by
+        (DividedPowers.dividedPowerPolynomialMonomial A K)) (dx ∘ v) := by
     ext j
     refine Fin.cases ?_ (fun j => ?_) j <;> rfl
   have hs : dividedPowerDifferential (A := A) S.dividedPowers
-      (dividedPowerPolynomialMonomial A K) =
+      (DividedPowers.dividedPowerPolynomialMonomial A K) =
       ∑ i ∈ K.support,
-        (dividedPowerPolynomialMonomial A (K.erase i + Finsupp.single i (K i - 1)) : ↑S) •
+        (DividedPowers.dividedPowerPolynomialMonomial A (K.erase i + Finsupp.single i (K i - 1)) : ↑S) •
           dx i := dividedPowerDifferential_monomial_shift A W K
   rw [hc, hs]
   apply Subtype.ext
@@ -831,3 +833,4 @@ end OrdinaryExactness
 end Crystalline
 
 end
+end Stacks

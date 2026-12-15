@@ -96,7 +96,7 @@ prime `p` not containing `I` vanishes because some element of `I` acts invertibl
 every element of `M` is killed by a power of it. -/
 theorem cohomologySupportedOn_tilde_of_derivedPowerTorsion
     (hW : Dualizing.derivedPowerTorsionProperty A I hI W) :
-    CohomologySupportedOn (structureSheafRing (Spec A).toRingedSpace)
+    AlgebraicGeometry.CohomologySupportedOn (structureSheafRing (Spec A).toRingedSpace)
       (supportSubset (PrimeSpectrum.zeroLocus (I : Set A)))
       ((tildeSheafFunctor A).mapDerivedCategory.obj W) := by
   intro i x hx
@@ -117,7 +117,7 @@ include hI
 `V(I)` then the support of each cohomology module of `K` lies in `V(I)`, which for a finitely
 generated `I` makes that module `I`-power torsion (Tag 0953). -/
 theorem derivedPowerTorsion_of_cohomologySupportedOn_tilde
-    (hW : CohomologySupportedOn (structureSheafRing (Spec A).toRingedSpace)
+    (hW : AlgebraicGeometry.CohomologySupportedOn (structureSheafRing (Spec A).toRingedSpace)
       (supportSubset (PrimeSpectrum.zeroLocus (I : Set A)))
       ((tildeSheafFunctor A).mapDerivedCategory.obj W)) :
     Dualizing.derivedPowerTorsionProperty A I hI W := by
@@ -138,7 +138,7 @@ coreflects onto (Tag 0A6Q) and the subcategory of `D(𝒪_{Spec A})` that `i_* R
 onto (Tag 0AEF (2)). -/
 theorem derivedPowerTorsion_iff_cohomologySupportedOn_tilde :
     Dualizing.derivedPowerTorsionProperty A I hI W ↔
-      CohomologySupportedOn (structureSheafRing (Spec A).toRingedSpace)
+      AlgebraicGeometry.CohomologySupportedOn (structureSheafRing (Spec A).toRingedSpace)
         (supportSubset (PrimeSpectrum.zeroLocus (I : Set A)))
         ((tildeSheafFunctor A).mapDerivedCategory.obj W) :=
   ⟨cohomologySupportedOn_tilde_of_derivedPowerTorsion hI W,

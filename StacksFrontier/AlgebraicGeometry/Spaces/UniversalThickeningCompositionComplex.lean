@@ -42,16 +42,18 @@ complex.
 * [Stacks Project, Tag 09ZX](https://stacks.math.columbia.edu/tag/09ZX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y' Z' : AlgebraicSpaces B S hS} {Y : Subfunctor Y'.obj} {Z : Subfunctor Z'.obj}
     {pY : Y' ⟶ X} {pZ : Z' ⟶ X} (i : Z.toFunctor ⟶ Y.toFunctor)
     (hZ : IsUniversalFirstOrderThickening B S hS Z pZ)
@@ -161,7 +163,7 @@ theorem isUniversalFirstOrderThickening_comp' :
     (universalThickeningCompMap_restrict B S hS i hZ hY hfac)
     (universalThickeningCompMap_over_hom B S hS i hZ hY hfac)
     (universalThickeningCompStructure B S hS i hZ hY hfac)
-    (Subfunctor.isPullback_preimage
+    (CategoryTheory.Subfunctor.isPullback_preimage
       (universalThickeningCompMap B S hS i hZ hY hfac).hom Y)
     inferInstance
 
@@ -278,3 +280,4 @@ theorem universalThickeningConormalMap_comp_conormalMap_eq_zero :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

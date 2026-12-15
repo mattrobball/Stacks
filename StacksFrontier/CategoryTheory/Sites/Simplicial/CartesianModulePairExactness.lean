@@ -129,9 +129,10 @@ directory's abstract-helper discipline exists to avoid.
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped Simplicial
 
 universe v₁ v₂ u₁ u₂ u
@@ -411,3 +412,4 @@ end
 end CategoryTheory
 
 end
+end Stacks

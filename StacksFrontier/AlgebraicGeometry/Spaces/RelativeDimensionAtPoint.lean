@@ -67,29 +67,31 @@ charts, for an arbitrary morphism.
 * [Stacks Project, Tag 04NM](https://stacks.math.columbia.edu/tag/04NM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 04NM, dimension of the local ring of a fibre.** The local ring of the fibre of
 `f` has dimension `d` at `x`, tested on every étale chart at `x`. -/
 @[stacks 04NM "local_ring_fibre_dimension"]
-abbrev HasFiberLocalRingDimension (d : ℕ∞) (B : BigFppfSite.{u}) (S : Scheme.{u})
+abbrev HasFiberLocalRingDimension (d : ℕ∞) (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (_hF : IsAlgebraicSpace B S hS F) (_hG : IsAlgebraicSpace B S hS G)
     (f : F ⟶ G) (x : points B S hS F) : Prop :=
   HoldsOnEveryEtaleChartAtPoint B S hS
-    (@_root_.AlgebraicGeometry.HasFiberLocalRingDimension.{u} d) f x
+    (@AlgebraicGeometry.HasFiberLocalRingDimension.{u} d) f x
 
 /-- **Stacks 04NM, relative dimension at a point.** A morphism of algebraic spaces has
 relative dimension `d` at `x` if its fibre has dimension `d` at the corresponding point in
 every étale chart. -/
 @[stacks 04NM "relative_dimension_at_point"]
-abbrev HasRelativeDimensionAt (d : ℕ∞) (B : BigFppfSite.{u}) (S : Scheme.{u})
+abbrev HasRelativeDimensionAt (d : ℕ∞) (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ G) (x : points B S hS F) : Prop :=
   HoldsOnEveryEtaleChartAtPoint B S hS (@HasFiberDimensionAt.{u} d) f x
@@ -98,7 +100,7 @@ abbrev HasRelativeDimensionAt (d : ℕ∞) (B : BigFppfSite.{u}) (S : Scheme.{u}
 its image under `f` is `r`. For algebraic spaces this is equivalently tested on one or every
 étale scheme chart at `x`. -/
 @[stacks 04NM "transcendence_degree"]
-abbrev HasTranscendenceDegreeAt (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev HasTranscendenceDegreeAt (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) (x : points B S hS F) (r : ℕ∞) :
     Prop :=
   HoldsOnEveryEtaleChartAtPoint B S hS
@@ -113,7 +115,7 @@ points `u`, `v`, `w` of the three charts over the chosen point `x` of `X`, its i
 and its image under `f ≫ g`. On these charts the relative dimension and the transcendence
 degree at the corresponding point agree for `f`, for `g` and for the composite. -/
 theorem exists_compatible_etale_charts_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z)
@@ -123,17 +125,17 @@ theorem exists_compatible_etale_charts_comp
       (α : U ⟶ V) (β : V ⟶ W)
       (u : points B S hS (yoneda.obj U)) (v : points B S hS (yoneda.obj V))
       (w : points B S hS (yoneda.obj W)),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf c ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf c ∧
       yoneda.map α ≫ b = a ≫ f ∧
       yoneda.map β ≫ c = b ≫ g ∧
@@ -207,3 +209,4 @@ theorem exists_compatible_etale_charts_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

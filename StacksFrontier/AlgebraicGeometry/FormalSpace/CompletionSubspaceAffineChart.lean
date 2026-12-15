@@ -85,16 +85,18 @@ the subspace along a morphism of affine schemes and
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Discrete limits of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -157,7 +159,7 @@ theorem definingIdealAt_idChart {V : BigFppfOver B S hS} (G : Subfunctor (yoneda
         (op (idChart B S hS V)) =
       closedChartIdeal B S hS G hG := by
   rw [definingIdealAt_eq_ker B S hS ((schemeSpaceFunctor B S hS).obj V) ⟨G, hG⟩
-    (idChart B S hS V), Scheme.Γ_map_op]
+    (idChart B S hS V), AlgebraicGeometry.Scheme.Γ_map_op]
   rfl
 
 
@@ -198,7 +200,7 @@ theorem exists_isPullback_closedChartHom {V W : BigFppfOver B S hS} (g : V ⟶ W
       (G.preimage (yoneda.map g)).ι
       (inv (hG.2.rep.fst (𝟙 (yoneda.obj W))) ≫
         yoneda.map (closedChartHom B S hS G hG)) (yoneda.map g) := by
-    rw [← hGι]; exact Subfunctor.isPullback_preimage (yoneda.map g) G
+    rw [← hGι]; exact CategoryTheory.Subfunctor.isPullback_preimage (yoneda.map g) G
   have hsq1 := isPullback_iso_vertex (isPullback_comp_isIso_right hsq0)
     (asIso (hG'.2.rep.fst (𝟙 (yoneda.obj V))))
   rw [show (asIso (hG'.2.rep.fst (𝟙 (yoneda.obj V)))).hom ≫ (G.preimage (yoneda.map g)).ι =
@@ -222,8 +224,8 @@ theorem map_closedChartIdeal_le {V W : BigFppfOver B S hS} (g : V ⟶ W)
   obtain ⟨m, hsq⟩ := exists_isPullback_closedChartHom B S hS g G hG hG'
   have hmap := congrArg (BigFppfOver.toScheme B S hS).map hsq.w
   rw [Functor.map_comp, Functor.map_comp] at hmap
-  have happ := congrArg (fun t : _ ⟶ _ ↦ Scheme.Hom.appTop t) hmap
-  simp only [Scheme.Hom.comp_appTop] at happ
+  have happ := congrArg (fun t : _ ⟶ _ ↦ AlgebraicGeometry.Scheme.Hom.appTop t) hmap
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop] at happ
   refine Ideal.map_le_iff_le_comap.2 fun a ha ↦ ?_
   have ha0 : ((BigFppfOver.toScheme B S hS).map
       (closedChartHom B S hS G hG)).appTop.hom a = 0 := ha
@@ -271,8 +273,8 @@ theorem pow_closedChartIdeal_le_ker {V W : BigFppfOver B S hS} (g : V ⟶ W)
 Over affine objects of the site the inverse image of a closed subspace is cut out by the
 extension of the cutting-out ideal of the subspace. -/
 theorem closedChartIdeal_preimage_of_isAffine {V W : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (g : V ⟶ W)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (g : V ⟶ W)
     (G : Subfunctor (yoneda.obj W)) (hG : IsClosedSubspace B S hS G)
     (hG' : IsClosedSubspace B S hS (G.preimage (yoneda.map g))) :
     closedChartIdeal B S hS (G.preimage (yoneda.map g)) hG' =
@@ -293,7 +295,7 @@ inverse image a thickening of that order.** The kernel ideal sheaf is computed o
 opens of the source, over each of which the inverse image is the base change of the subspace
 along a morphism of affine schemes. -/
 theorem ker_pow_eq_bot_closedChartHom_preimage {V W : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (g : V ⟶ W)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (g : V ⟶ W)
     (G : Subfunctor (yoneda.obj W)) (hG : IsClosedSubspace B S hS G)
     (hG' : IsClosedSubspace B S hS (G.preimage (yoneda.map g))) {n : ℕ}
     (hle : closedChartIdeal B S hS G hG ^ (n + 1) ≤
@@ -308,8 +310,8 @@ theorem ker_pow_eq_bot_closedChartHom_preimage {V W : BigFppfOver B S hS}
       (closedChartHom B S hS (G.preimage (yoneda.map g)) hG')) :=
     isClosedImmersion_closedChartHom B S hS (G.preimage (yoneda.map g)) hG'
   refine Scheme.ker_pow_eq_bot_of_forall_affineOpens _ fun V₀ ↦ ?_
-  have hV₀ : IsAffine V₀.val.toScheme := V₀.property
-  refine ⟨pullback V₀.val.ι ((BigFppfOver.toScheme B S hS).map
+  have hV₀ : AlgebraicGeometry.IsAffine V₀.val.toScheme := V₀.property
+  refine ⟨Limits.pullback V₀.val.ι ((BigFppfOver.toScheme B S hS).map
       (closedChartHom B S hS (G.preimage (yoneda.map g)) hG')),
     pullback.fst _ _, pullback.snd _ _, IsPullback.of_hasPullback _ _, ?_⟩
   have hpaste := (IsPullback.of_hasPullback V₀.val.ι ((BigFppfOver.toScheme B S hS).map
@@ -319,7 +321,7 @@ theorem ker_pow_eq_bot_closedChartHom_preimage {V W : BigFppfOver B S hS}
   refine (Ideal.map_eq_bot_iff_le_ker _).2 fun a ha ↦ RingHom.mem_ker.2 ?_
   have ha' : ((BigFppfOver.toScheme B S hS).map g).appTop.hom a = 0 :=
     RingHom.mem_ker.1 (hle ha)
-  rw [Scheme.Hom.comp_appTop]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
   change V₀.val.ι.appTop.hom (((BigFppfOver.toScheme B S hS).map g).appTop.hom a) = 0
   rw [ha', map_zero]
 
@@ -343,7 +345,7 @@ theorem isRepresentedNthOrder_iff {V : BigFppfOver B S hS} (G : Subfunctor (yone
 chart, a scheme-valued point killing a power of the cutting-out ideal has inverse image a
 universal thickening of the corresponding order. -/
 theorem isUniversalNthOrderThickening_of_pow_le_ker {V W : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (g : V ⟶ W)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (g : V ⟶ W)
     (G : Subfunctor (yoneda.obj W)) (hG : IsClosedSubspace B S hS G) {n : ℕ}
     (hle : closedChartIdeal B S hS G hG ^ (n + 1) ≤
       RingHom.ker ((BigFppfOver.toScheme B S hS).map g).appTop.hom) :
@@ -361,69 +363,69 @@ open FormalSpace
 
 /-- The closed immersion of the site from the closed subscheme of an ideal `K ⊆ A` into the
 affine chart `Spec A`. -/
-def quotientToAffineOver {A : Type u} [CommRing A] (str : Spec (.of A) ⟶ S)
-    (hA : B.Contains (Spec (.of A))) (K : Ideal A) :
+def quotientToAffineOver {A : Type u} [CommRing A] (str : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (K : Ideal A) :
     (BigAffineFppf.inclusion B S hS).obj (quotientOver B S hS str hA K) ⟶
       affineOver B S hS hA str :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K))))
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K))))
     (by apply ObjectProperty.hom_ext; rfl)
 
 /-- The morphism of schemes underlying `quotientToAffineOver` is `Spec` of the quotient map
 `A → A ⧸ K`. -/
 @[simp] theorem toScheme_map_quotientToAffineOver {A : Type u} [CommRing A]
-    (str : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (K : Ideal A) :
+    (str : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (K : Ideal A) :
     (BigFppfOver.toScheme B S hS).map (quotientToAffineOver B S hS str hA K) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K)) := rfl
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K)) := rfl
 
 /-- The scheme underlying the affine chart `affineOver` of `Spec A` is affine. -/
 instance isAffine_toScheme_obj_affineOver {A : Type u} [CommRing A]
-    (str : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (affineOver B S hS hA str)) :=
-  inferInstanceAs (IsAffine (Spec (CommRingCat.of A)))
+    (str : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (affineOver B S hS hA str)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of A)))
 
 /-- The cutting-out ideal of a closed subspace of the affine chart `Spec A`, read in the ring
 of regular functions of `Spec A`. -/
-def affineClosedChartIdeal {A : Type u} [CommRing A] (str : Spec (.of A) ⟶ S)
-    (hA : B.Contains (Spec (.of A)))
+def affineClosedChartIdeal {A : Type u} [CommRing A] (str : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     (G : Subfunctor (yoneda.obj (affineOver B S hS hA str)))
-    (hG : IsClosedSubspace B S hS G) : Ideal Γ(Spec (CommRingCat.of A), ⊤) :=
+    (hG : IsClosedSubspace B S hS G) : Ideal Γ(AlgebraicGeometry.Spec (CommRingCat.of A), ⊤) :=
   closedChartIdeal B S hS G hG
 
 /-- The ideal of `A` cutting out a closed subspace of the affine chart `Spec A`. -/
-def closedChartRingIdeal {A : Type u} [CommRing A] (str : Spec (.of A) ⟶ S)
-    (hA : B.Contains (Spec (.of A)))
+def closedChartRingIdeal {A : Type u} [CommRing A] (str : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     (G : Subfunctor (yoneda.obj (affineOver B S hS hA str)))
     (hG : IsClosedSubspace B S hS G) : Ideal A :=
-  Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom
+  Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom
     (affineClosedChartIdeal B S hS str hA G hG)
 
 /-- Pulling back the `n`-th power of `closedChartRingIdeal` along the isomorphism
 `Γ(Spec A, ⊤) ≅ A` gives the `n`-th power of `affineClosedChartIdeal`. -/
-theorem comap_closedChartRingIdeal {A : Type u} [CommRing A] (str : Spec (.of A) ⟶ S)
-    (hA : B.Contains (Spec (.of A)))
+theorem comap_closedChartRingIdeal {A : Type u} [CommRing A] (str : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     (G : Subfunctor (yoneda.obj (affineOver B S hS hA str)))
     (hG : IsClosedSubspace B S hS G) (n : ℕ) :
-    Ideal.comap (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom
+    Ideal.comap (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom
         (closedChartRingIdeal B S hS str hA G hG ^ n) =
       affineClosedChartIdeal B S hS str hA G hG ^ n := by
-  have hbij := ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).hom
+  have hbij := ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom
   rw [closedChartRingIdeal, ← Ideal.map_pow,
     Ideal.comap_map_of_surjective _ hbij.2]
   refine sup_eq_left.2 fun x hx ↦ ?_
-  have hx0 : (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom x =
-      (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom 0 := by
+  have hx0 : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom x =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom 0 := by
     simpa using hx
   rw [hbij.1 hx0]
   exact Submodule.zero_mem _
 
 /-- The kernel on global sections of the closed immersion cutting out the `K`-neighbourhood is
 the cutting-out ideal of `K` read on the chart. -/
-theorem ker_appTop_quotientToAffineOver {A : Type u} [CommRing A] (str : Spec (.of A) ⟶ S)
-    (hA : B.Contains (Spec (.of A))) (K : Ideal A) :
+theorem ker_appTop_quotientToAffineOver {A : Type u} [CommRing A] (str : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (K : Ideal A) :
     RingHom.ker ((BigFppfOver.toScheme B S hS).map
         (quotientToAffineOver B S hS str hA K)).appTop.hom =
-      Ideal.comap (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom K := by
-  have h := _root_.AlgebraicGeometry.ker_appTop_spec_map
+      Ideal.comap (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom K := by
+  have h := ker_appTop_spec_map
     (CommRingCat.ofHom (Ideal.Quotient.mk K))
   simp only [CommRingCat.hom_ofHom, Ideal.mk_ker] at h
   exact h
@@ -433,7 +435,7 @@ theorem ker_appTop_quotientToAffineOver {A : Type u} [CommRing A] (str : Spec (.
 /-- **A point factoring through an infinitesimal neighbourhood lies in the completion
 subfunctor.** -/
 theorem mem_completionSubspaceSubfunctor_of_factor {A : Type u} [CommRing A]
-    (str : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
+    (str : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     (G : Subfunctor (yoneda.obj (affineOver B S hS hA str)))
     (hG : IsClosedSubspace B S hS G) {V : BigFppfOver B S hS} (n : ℕ)
     (t : V ⟶ (BigAffineFppf.inclusion B S hS).obj
@@ -454,7 +456,7 @@ theorem mem_completionSubspaceSubfunctor_of_factor {A : Type u} [CommRing A]
           (closedChartRingIdeal B S hS str hA G hG ^ (n + 1)))).appTop.hom ≤
         RingHom.ker ((BigFppfOver.toScheme B S hS).map (t ≫ quotientToAffineOver B S hS str hA
           (closedChartRingIdeal B S hS str hA G hG ^ (n + 1)))).appTop.hom := by
-      rw [Functor.map_comp, Scheme.Hom.comp_appTop]
+      rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
       intro a ha
       refine RingHom.mem_ker.2 ?_
       change ((BigFppfOver.toScheme B S hS).map t).appTop.hom
@@ -476,15 +478,15 @@ theorem mem_completionSubspaceSubfunctor_of_factor {A : Type u} [CommRing A]
 
 /-- A morphism into an affine scheme is its canonical morphism to the spectrum of its ring of
 regular functions followed by the spectrum of the induced ring map. -/
-theorem toSpecΓ_comp_specMap_appTop {X : Scheme.{u}} {R : CommRingCat.{u}} (f : X ⟶ Spec R) :
-    X.toSpecΓ ≫ Spec.map ((Scheme.ΓSpecIso R).inv ≫ f.appTop) = f := by
-  rw [Spec.map_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality, Category.assoc,
+theorem toSpecΓ_comp_specMap_appTop {X : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}} (f : X ⟶ AlgebraicGeometry.Spec R) :
+    X.toSpecΓ ≫ AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop) = f := by
+  rw [AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
     AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
 
 /-- **A point of the completion subfunctor of an affine chart factors through an infinitesimal
 neighbourhood.** -/
 theorem exists_factor_of_mem_completionSubspaceSubfunctor {A : Type u} [CommRing A]
-    (str : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
+    (str : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     (G : Subfunctor (yoneda.obj (affineOver B S hS hA str)))
     (hG : IsClosedSubspace B S hS G) {V : BigFppfOver B S hS}
     (s : V ⟶ affineOver B S hS hA str)
@@ -502,23 +504,23 @@ theorem exists_factor_of_mem_completionSubspaceSubfunctor {A : Type u} [CommRing
   have hle := pow_closedChartIdeal_le_ker B S hS s G hG hn'
   refine ⟨n, ?_⟩
   -- the ring map induced by `s`, and the ideal it kills
-  set sS : (BigFppfOver.toScheme B S hS).obj V ⟶ Spec (CommRingCat.of A) :=
+  set sS : (BigFppfOver.toScheme B S hS).obj V ⟶ AlgebraicGeometry.Spec (CommRingCat.of A) :=
     (BigFppfOver.toScheme B S hS).map s with hsS
   set φ : CommRingCat.of A ⟶ Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) :=
-    (Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ sS.appTop with hφ
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ sS.appTop with hφ
   have hK : closedChartRingIdeal B S hS str hA G hG ^ (n + 1) ≤ RingHom.ker φ.hom := by
     rw [closedChartRingIdeal, ← Ideal.map_pow]
     refine Ideal.map_le_iff_le_comap.2 fun b hb ↦ ?_
     refine RingHom.mem_ker.2 ?_
     have hb0 : sS.appTop.hom b = 0 := RingHom.mem_ker.1 (hle hb)
-    have hinv : (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
-        ((Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom b) = b := by
+    have hinv : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom b) = b := by
       rw [← RingHom.comp_apply, ← CommRingCat.hom_comp,
-        (Scheme.ΓSpecIso (CommRingCat.of A)).hom_inv_id, CommRingCat.hom_id,
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom_inv_id, CommRingCat.hom_id,
         RingHom.id_apply]
     change sS.appTop.hom
-      ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
-        ((Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom b)) = 0
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom b)) = 0
     rw [hinv, hb0]
   -- the factorization on rings, and the induced morphism of schemes
   set ψ : CommRingCat.of (A ⧸ closedChartRingIdeal B S hS str hA G hG ^ (n + 1)) ⟶
@@ -529,12 +531,12 @@ theorem exists_factor_of_mem_completionSubspaceSubfunctor {A : Type u} [CommRing
       (closedChartRingIdeal B S hS str hA G hG ^ (n + 1))) ≫ ψ = φ := by
     ext a
     rfl
-  have hfac : (((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ Spec.map ψ) ≫
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
+  have hfac : (((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
         (closedChartRingIdeal B S hS str hA G hG ^ (n + 1)))) =
       sS := by
-    rw [Category.assoc, ← Spec.map_comp, hmkψ, hφ, toSpecΓ_comp_specMap_appTop]
-  have hw : (((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ Spec.map ψ) ≫
+    rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hmkψ, hφ, toSpecΓ_comp_specMap_appTop]
+  have hw : (((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ) ≫
       B.inclusion.map ((BigAffineFppf.inclusion B S hS).obj
         (quotientOver B S hS str hA
           (closedChartRingIdeal B S hS str hA G hG ^ (n + 1)))).hom =
@@ -542,8 +544,8 @@ theorem exists_factor_of_mem_completionSubspaceSubfunctor {A : Type u} [CommRing
     have hws : sS ≫ str = B.inclusion.map V.hom := by
       rw [hsS, ← Over.w s]
       rfl
-    change (((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ Spec.map ψ) ≫
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
+    change (((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ) ≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
         (closedChartRingIdeal B S hS str hA G hG ^ (n + 1)))) ≫ str) = _
     rw [← Category.assoc, hfac]
     exact hws
@@ -551,7 +553,7 @@ theorem exists_factor_of_mem_completionSubspaceSubfunctor {A : Type u} [CommRing
     (X := V)
     (Y := (BigAffineFppf.inclusion B S hS).obj
       (quotientOver B S hS str hA (closedChartRingIdeal B S hS str hA G hG ^ (n + 1))))
-    (((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ Spec.map ψ) hw
+    (((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ) hw
   refine ⟨t, ?_⟩
   refine (BigFppfOver.toScheme B S hS).map_injective ?_
   rw [Functor.map_comp, ht, toScheme_map_quotientToAffineOver]
@@ -572,22 +574,22 @@ def presheafToSheafIsoPlusPlus :
 /-- The closed immersions of the infinitesimal neighbourhoods into the chart are compatible
 with the transitions between the neighbourhoods. -/
 theorem quotientOverTransition_comp_quotientToAffineOver {A : Type u} [CommRing A]
-    (str : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) {J K : Ideal A} (h : J ≤ K) :
+    (str : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) {J K : Ideal A} (h : J ≤ K) :
     (BigAffineFppf.inclusion B S hS).map (quotientOverTransition B S hS str hA h) ≫
         quotientToAffineOver B S hS str hA J =
       quotientToAffineOver B S hS str hA K := by
   refine (BigFppfOver.toScheme B S hS).map_injective ?_
   rw [Functor.map_comp]
-  change Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) =
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K))
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, Ideal.Quotient.factor_comp_mk]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K))
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, Ideal.Quotient.factor_comp_mk]
 
 
 /-- The closed immersions of the infinitesimal neighbourhoods into the chart are
 monomorphisms. -/
-theorem mono_quotientToAffineOver {A : Type u} [CommRing A] (str : Spec (.of A) ⟶ S)
-    (hA : B.Contains (Spec (.of A))) (K : Ideal A) :
+theorem mono_quotientToAffineOver {A : Type u} [CommRing A] (str : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (K : Ideal A) :
     Mono (quotientToAffineOver B S hS str hA K) := by
   have hci : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
       (quotientToAffineOver B S hS str hA K)) :=
@@ -599,8 +601,8 @@ theorem mono_quotientToAffineOver {A : Type u} [CommRing A] (str : Spec (.of A) 
 
 section Colimit
 
-variable {A : Type u} [CommRing A] (str : Spec (.of A) ⟶ S)
-  (hA : B.Contains (Spec (.of A)))
+variable {A : Type u} [CommRing A] (str : AlgebraicGeometry.Spec (.of A) ⟶ S)
+  (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
   (G : Subfunctor (yoneda.obj (affineOver B S hS hA str)))
   (hG : IsClosedSubspace B S hS G)
 
@@ -691,3 +693,4 @@ end Colimit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

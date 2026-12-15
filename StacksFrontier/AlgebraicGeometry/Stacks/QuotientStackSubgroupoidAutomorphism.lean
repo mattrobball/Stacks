@@ -26,11 +26,13 @@ fully faithful, induces an isomorphism between automorphism groups (Stacks 0DTW)
 * [Stacks Project, Tag 0DU4](https://stacks.math.columbia.edu/tag/0DU4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe uC vC uX vX uY vY
 
@@ -43,7 +45,7 @@ isomorphism. -/
 theorem bijective_verticalAutMap_iff_of_iso (F F' : X ⥤ Y) (hF : F ⋙ pY = pX)
     (hF' : F' ⋙ pY = pX) (ι : F ≅ F') (a : X) :
     Function.Bijective (verticalAutMap F hF a) ↔ Function.Bijective (verticalAutMap F' hF' a) := by
-  have key : (verticalAutMap F' hF' a : pX.verticalAut a → _) =
+  have key : (verticalAutMap F' hF' a : (verticalAut pX a) → _) =
       (verticalAutConj pY (ι.app a)) ∘ (verticalAutMap F hF a) := by
     funext α
     apply Subtype.ext
@@ -59,12 +61,13 @@ theorem bijective_verticalAutMap_iff_of_iso (F F' : X ⥤ Y) (hF : F ⋙ pY = pX
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Groupoids.GroupoidScheme
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The 1-morphism `𝒰 ≃ [U/H] ⟶ [U/K] ⟶ 𝒳` preserves automorphism groups at a point over
 which `H` contains the stabilizer.** Let `φ : H ⟶ K` be a morphism of groupoid schemes which is
@@ -79,9 +82,9 @@ theorem inducesIsomorphismAt_of_quotientStackMap_realization
     {H K : Stacks.Groupoids.GroupoidScheme S} (φ : Hom H K)
     [AlgebraicGeometry.IsOpenImmersion φ.mapArrows.left]
     (hHU : B.Contains H.objects.left) (hHR : B.Contains H.arrows.left)
-    (hHP : B.Contains (pullback H.source H.target).left)
+    (hHP : B.Contains (Limits.pullback H.source H.target).left)
     (hKU : B.Contains K.objects.left) (hKR : B.Contains K.arrows.left)
-    (hKP : B.Contains (pullback K.source K.target).left)
+    (hKP : B.Contains (Limits.pullback K.source K.target).left)
     (e : H.objects = K.objects) (hφ : φ.mapObjects = eqToHom e) (u : K.objects.left)
     (hstab : ∀ y : (AlgebraicGeometry.stabilizer K).left,
       (AlgebraicGeometry.stabilizer K).hom.base y = u →
@@ -92,7 +95,7 @@ theorem inducesIsomorphismAt_of_quotientStackMap_realization
     (hE : E.toFunctor.FullyFaithful)
     (F : quotientStack (K.realization B hS hKU hKR hKP) ⥤ᵇ 𝒳.val.val)
     (hF : F.toFunctor.FullyFaithful)
-    (ι : CatFiberedInGroupoids.homFunctor f.hom ≅ E.toFunctor ⋙
+    (ι : CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ≅ E.toFunctor ⋙
       (quotientStackMap (φ.realization B hS hHU hHR hHP hKU hKR hKP)).toFunctor ⋙ F.toFunctor)
     (p : FieldValuedPoint B S hS 𝒰.val.val)
     (x : (H.realization B hS hHU hHR hHP).objects.obj.obj (op p.base))
@@ -105,44 +108,45 @@ theorem inducesIsomorphismAt_of_quotientStackMap_realization
   let H' := H.realization B hS hHU hHR hHP
   let Φ := φ.realization B hS hHU hHR hHP hKU hKR hKP
   let Q := quotientStack H'
-  have hQ : Q.p.IsFiberedInGroupoids := isFiberedInGroupoids_quotientStack H'
+  have hQ : (CategoryTheory.Functor.IsFiberedInGroupoids Q.p) := isFiberedInGroupoids_quotientStack H'
   let : Q.p.IsFibered := hQ.isFibered
   refine inducesIsomorphismAt_of_isIso_pointAutomorphismSpaceMap B S hS f p ?_
   refine (isIso_pointAutomorphismSpaceMap_iff_forall B S hS f p).2 fun W => ?_
   let g := sliceObj B S hS p.base W
-  let b := Functor.pullbackFiber 𝒰.val.val.p (Functor.Fiber.mk p.over) g.hom
+  let b := CategoryTheory.Functor.pullbackFiber 𝒰.val.val.p (Functor.Fiber.mk p.over) g.hom
   let m := Functor.IsPreFibered.pullbackMap (Functor.Fiber.mk p.over).property g.hom
   have hΦF : ((quotientStackMap Φ).toFunctor ⋙ F.toFunctor) ⋙ 𝒳.val.val.p = Q.p := by
     rw [Functor.assoc, F.w, (quotientStackMap Φ).w]
   have hcomp : (E.toFunctor ⋙ (quotientStackMap Φ).toFunctor ⋙ F.toFunctor) ⋙ 𝒳.val.val.p =
       𝒰.val.val.p := by
     rw [Functor.assoc, hΦF, E.w]
-  change Function.Bijective (Functor.verticalAutMap (CatFiberedInGroupoids.homFunctor f.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom) b.val)
-  rw [Functor.bijective_verticalAutMap_iff_of_iso _ _ _ hcomp ι b.val]
-  refine Functor.bijective_verticalAutMap_comp E.toFunctor
+  change Function.Bijective (CategoryTheory.Functor.verticalAutMap (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) b.val)
+  rw [CategoryTheory.Functor.bijective_verticalAutMap_iff_of_iso _ _ _ hcomp ι b.val]
+  refine CategoryTheory.Functor.bijective_verticalAutMap_comp E.toFunctor
     ((quotientStackMap Φ).toFunctor ⋙ F.toFunctor) E.w hΦF hcomp b.val
-    (Functor.bijective_verticalAutMap_of_fullyFaithful E.toFunctor E.w hE b.val) ?_
-  refine Functor.bijective_verticalAutMap_comp (quotientStackMap Φ).toFunctor F.toFunctor
+    (CategoryTheory.Functor.bijective_verticalAutMap_of_fullyFaithful E.toFunctor E.w hE b.val) ?_
+  refine CategoryTheory.Functor.bijective_verticalAutMap_comp (quotientStackMap Φ).toFunctor F.toFunctor
     (quotientStackMap Φ).w F.w hΦF (E.obj b.val) ?_
-    (Functor.bijective_verticalAutMap_of_fullyFaithful F.toFunctor F.w hF _)
+    (CategoryTheory.Functor.bijective_verticalAutMap_of_fullyFaithful F.toFunctor F.w hF _)
   let xF := (pointwiseToQuotientStackFiber H' p.base).obj x
   have hEm : Q.p.IsHomLift g.hom (E.toFunctor.map m) :=
-    Functor.isHomLift_map_of_comp_eq E.w g.hom m
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq E.w g.hom m
   have hc1 : Q.p.IsHomLift g.hom (E.toFunctor.map m ≫ j.hom) :=
     @IsHomLift.comp_lift_id_right _ _ _ _ Q.p _ _ _ _ _ g.hom (E.toFunctor.map m) hEm j.hom hj
   have hc1' : Q.p.IsStronglyCartesian g.hom (E.toFunctor.map m ≫ j.hom) :=
     hQ.isStronglyCartesian_homLift g.hom _
   let c2 := Functor.IsPreFibered.pullbackMap xF.property g.hom
   have hc2 : Q.p.IsStronglyCartesian g.hom c2 := hQ.isStronglyCartesian_homLift g.hom c2
-  let k₁ : E.obj b.val ≅ (Functor.pullbackFiber Q.p xF g.hom).val :=
+  let k₁ : E.obj b.val ≅ (CategoryTheory.Functor.pullbackFiber Q.p xF g.hom).val :=
     Functor.IsCartesian.domainUniqueUpToIso Q.p g.hom c2 (E.toFunctor.map m ≫ j.hom)
   let k₂ := Functor.Fiber.fiberInclusion.mapIso
     (presentedPullbackIso H' p.base x xF rfl g)
-  refine Functor.bijective_verticalAutMap_of_iso' _ _ (k₁ ≪≫ k₂) ?_
+  refine CategoryTheory.Functor.bijective_verticalAutMap_of_iso' _ _ (k₁ ≪≫ k₂) ?_
   exact Hom.bijective_verticalAutMap_quotientStackMap_realization B hS φ hHU hHR hHP hKU hKR hKP
     e hφ u hstab g.left _ (Hom.isOverPoint_map B hS hHU hHR hHP _ g.hom x hx)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -27,6 +27,7 @@ diagram `F` of rings, with `s : B ⟶ R` the restriction map.  Forming the fibre
 * [Stacks Project, Tag 01Z9](https://stacks.math.columbia.edu/tag/01Z9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -66,7 +67,7 @@ theorem Localization.bijective_awayMap_comp_ringEquiv {B R R' : Type u} [CommRin
 
 namespace RingFibreProduct
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- **The fibre products over a filtered colimit presentation of the sections of a
 quasi-compact open give an open immersion at a single stage.**
@@ -95,7 +96,7 @@ theorem exists_stage_isOpenImmersion_iSup_basicOpen {X : Scheme.{u}} {A W : X.Op
         IsOpenImmersion
           ((⨆ l, PrimeSpectrum.basicOpen (f l) : (Spec (F.obj j)).Opens).ι ≫
             Spec.map ((fibreProductSystemSnd c s).app j)) := by
-  obtain ⟨n, g, hgle, hgcov, hgloc⟩ := hA.exists_basicOpen_cover_bijective_awayMap hW hWA
+  obtain ⟨n, g, hgle, hgcov, hgloc⟩ := (AlgebraicGeometry.IsAffineOpen.exists_basicOpen_cover_bijective_awayMap hA hW hWA)
   have hcomp : ((RingEquiv.ofBijective e.hom he : c.pt →+* Γ(X, W)).comp s.hom) =
       (X.presheaf.map (homOfLE hWA).op).hom := by
     ext a
@@ -112,3 +113,4 @@ theorem exists_stage_isOpenImmersion_iSup_basicOpen {X : Scheme.{u}} {A W : X.Op
 end RingFibreProduct
 
 end
+end Stacks

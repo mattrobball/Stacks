@@ -83,7 +83,7 @@ theorem fieldExtensionSection_snd (τ : k' →ₐ[k] k') :
 theorem isOpenImmersion_fieldExtensionSection [Finite k] [Module.Finite k k']
     (τ : k' →ₐ[k] k') : IsOpenImmersion (fieldExtensionSection f g hg τ) := by
   have := etale_specAlgebraMap_of_finite k k'
-  exact isOpenImmersion_of_section_of_etale (pullback.fst f (specAlgebraMap k k')) _
+  exact AlgebraicGeometry.isOpenImmersion_of_section_of_etale (pullback.fst f (specAlgebraMap k k')) _
     (fieldExtensionSection_fst f g hg τ)
 
 /-- **`s_τ` is a closed immersion**, being a section of the separated projection. -/

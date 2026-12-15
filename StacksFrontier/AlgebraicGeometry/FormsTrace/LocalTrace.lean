@@ -57,17 +57,17 @@ omit [Flat f] [LocallyOfFinitePresentation f] in
 theorem localTrace_restrict (U V : X.affineOpens) (h : V.val ≤ U.val) (hU : IsFramedOpen f U.val)
     (hV : IsFramedOpen f V.val) (p : ℕ)
     (η : ⋀[Γ(Y, f ⁻¹ᵁ U.val)]^p Ω[Γ(Y, f ⁻¹ᵁ U.val)⁄ℤ]) :
-    letI := X.restrictAlgebra h
-    letI := Y.restrictAlgebra (f.preimage_mono h)
+    letI := (AlgebraicGeometry.Scheme.restrictAlgebra X h)
+    letI := (AlgebraicGeometry.Scheme.restrictAlgebra Y (f.preimage_mono h))
     localTrace f V.val p (formsMap Γ(Y, f ⁻¹ᵁ U.val) Γ(Y, f ⁻¹ᵁ V.val) p η) =
       formsMap Γ(X, U.val) Γ(X, V.val) p (localTrace f U.val p η) := by
   let : Algebra Γ(X, U.val) Γ(Y, f ⁻¹ᵁ U.val) := (f.app U.val).hom.toAlgebra
   let : Algebra Γ(X, V.val) Γ(Y, f ⁻¹ᵁ V.val) := (f.app V.val).hom.toAlgebra
-  let : Algebra Γ(X, U.val) Γ(X, V.val) := X.restrictAlgebra h
-  let : Algebra Γ(Y, f ⁻¹ᵁ U.val) Γ(Y, f ⁻¹ᵁ V.val) := Y.restrictAlgebra (f.preimage_mono h)
+  let : Algebra Γ(X, U.val) Γ(X, V.val) := (AlgebraicGeometry.Scheme.restrictAlgebra X h)
+  let : Algebra Γ(Y, f ⁻¹ᵁ U.val) Γ(Y, f ⁻¹ᵁ V.val) := (AlgebraicGeometry.Scheme.restrictAlgebra Y (f.preimage_mono h))
   let : Algebra Γ(X, U.val) Γ(Y, f ⁻¹ᵁ V.val) :=
     (f.app U.val ≫ Y.presheaf.map (homOfLE (f.preimage_mono h)).op).hom.toAlgebra
-  have hsq := f.isPushout_app_restrict U V h
+  have hsq := (AlgebraicGeometry.Scheme.Hom.isPushout_app_restrict f U V h)
   have : IsScalarTower Γ(X, U.val) Γ(X, V.val) Γ(Y, f ⁻¹ᵁ V.val) :=
     IsScalarTower.of_algebraMap_eq fun x => by
       change (f.app U.val ≫ Y.presheaf.map (homOfLE (f.preimage_mono h)).op).hom x =

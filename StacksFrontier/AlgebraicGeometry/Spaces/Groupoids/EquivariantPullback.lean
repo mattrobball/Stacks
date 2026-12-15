@@ -58,16 +58,18 @@ spelled the way they are.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open MonoidalCategory CartesianMonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u} {hB : IsAlgebraicSpace 𝒞 S hS B}
 
 /-! ### The two commuting squares of an equivariant morphism -/
@@ -174,7 +176,7 @@ def equivariantReindexTransport (f : X ⟶ Y)
         (action (hB := hB) G X hX AX ≫ asSpaceHom hX hY f)).obj F ⟶
       (modulePullback 𝒞 S hS
         (projection (hB := hB) G X hX ≫ asSpaceHom hX hY f)).obj F :=
-  comp₃ (pullbackTransport F ha)
+  CategoryTheory.comp₃ (pullbackTransport F ha)
     (modulePullbackReindex (actionMap (hB := hB) G hX hY f)
       (a := action (hB := hB) G Y hY AY) (b := projection (hB := hB) G Y hY) (M := F) α)
     (pullbackTransport F hp.symm)
@@ -191,7 +193,7 @@ theorem equivariantReindexTransport_eq (f : X ⟶ Y)
     (α : (modulePullback 𝒞 S hS (action (hB := hB) G Y hY AY)).obj F ⟶
       (modulePullback 𝒞 S hS (projection (hB := hB) G Y hY)).obj F) :
     equivariantReindexTransport G hX hY AX AY f ha hp F α =
-      comp₃ (pullbackTransport F ha)
+      CategoryTheory.comp₃ (pullbackTransport F ha)
         (modulePullbackReindex (actionMap (hB := hB) G hX hY f)
           (a := action (hB := hB) G Y hY AY) (b := projection (hB := hB) G Y hY) (M := F) α)
         (pullbackTransport F hp.symm) :=
@@ -212,7 +214,7 @@ theorem equivariantReindexTransport_eq_comp (f : X ⟶ Y)
       pullbackTransport F ha ≫
         modulePullbackReindex (actionMap (hB := hB) G hX hY f) α ≫
         pullbackTransport F hp.symm :=
-  (equivariantReindexTransport_eq G hX hY AX AY f ha hp F α).trans (comp₃_eq _ _ _)
+  (equivariantReindexTransport_eq G hX hY AX AY f ha hp F α).trans (CategoryTheory.comp₃_eq _ _ _)
 
 /-- The transition morphism of the inverse image of an equivariant quasi-coherent module along
 an equivariant morphism `f : X ⟶ Y`: the reindexing of the given transition along `1_G × f`,
@@ -275,3 +277,4 @@ theorem modulePullbackFlatten_equivariantModulePullbackTransition (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

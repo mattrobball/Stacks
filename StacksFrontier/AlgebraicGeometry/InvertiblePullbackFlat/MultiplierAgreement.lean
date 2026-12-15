@@ -53,11 +53,11 @@ universe u
 namespace Stacks.InvertiblePullback
 
 private lemma totalQuotientSheaf_map_map {Y : Scheme.{u}} {U V Z : Y.Opens} (h1 : V ≤ U)
-    (h2 : Z ≤ V) (z : Y.totalQuotientSheaf.presheaf.obj (op U)) :
-    Y.totalQuotientSheaf.presheaf.map (homOfLE h2).op
-        (Y.totalQuotientSheaf.presheaf.map (homOfLE h1).op z)
-      = Y.totalQuotientSheaf.presheaf.map (homOfLE (h2.trans h1)).op z := by
-  rw [← ConcreteCategory.comp_apply, ← Y.totalQuotientSheaf.presheaf.map_comp,
+    (h2 : Z ≤ V) (z : (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.obj (op U)) :
+    (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.map (homOfLE h2).op
+        ((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.map (homOfLE h1).op z)
+      = (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.map (homOfLE (h2.trans h1)).op z := by
+  rw [← ConcreteCategory.comp_apply, ← (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.map_comp,
     show (homOfLE h1).op ≫ (homOfLE h2).op = (homOfLE (h2.trans h1)).op from
       Subsingleton.elim _ _]
 
@@ -72,41 +72,41 @@ This is the sheaf-axiom half of the uniqueness sentence of the penultimate parag
 exactly this step. -/
 theorem exists_isUnit_germ_restrictₛₗ_eq_smul_of_germ_eq_mul {Y : Scheme.{u}} (y : Y)
     {A₁ A₂ : Y.Opens} (hy₁ : y ∈ A₁) (hy₂ : y ∈ A₂)
-    (g₁ : (totalQuotientSheafAsModule Y).val.obj (op A₁))
-    (g₂ : (totalQuotientSheafAsModule Y).val.obj (op A₂))
+    (g₁ : (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op A₁))
+    (g₂ : (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op A₂))
     (v : Y.presheaf.stalk y) (hv : IsUnit v)
-    (hrel : Y.totalQuotientSheaf.presheaf.germ A₁ y hy₁ g₁
-      = toTotalQuotientStalk Y y v * Y.totalQuotientSheaf.presheaf.germ A₂ y hy₂ g₂) :
+    (hrel : (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.germ A₁ y hy₁ g₁
+      = AlgebraicGeometry.toTotalQuotientStalk Y y v * (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.germ A₂ y hy₂ g₂) :
     ∃ (A' : Y.Opens) (hyA : y ∈ A') (h₁ : A' ≤ A₁) (h₂ : A' ≤ A₂) (w : Γ(Y, A')),
       IsUnit (Y.presheaf.germ A' y hyA w) ∧
-        (totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE h₁).op g₁
+        (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE h₁).op g₁
           = HSMul.hSMul (α := (Stacks.Sheaves.Differentials.ringSheaf (J :=
             Opens.grothendieckTopology Y)
               Y.sheaf).obj.obj (op A')) w
-              ((totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE h₂).op g₂) := by
+              ((AlgebraicGeometry.totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE h₂).op g₂) := by
   obtain ⟨B, hxB, w, hw⟩ := Y.presheaf.exists_germ_eq v
-  have hkw : Y.totalQuotientSheaf.presheaf.germ B y hxB
-        ((Y.toTotalQuotientSheaf.hom.app (op B)).hom w)
-      = toTotalQuotientStalk Y y v := by
+  have hkw : (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.germ B y hxB
+        (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf Y).hom.app (op B)).hom w)
+      = AlgebraicGeometry.toTotalQuotientStalk Y y v := by
     rw [← hw]
     exact (TopCat.Presheaf.stalkFunctor_map_germ_apply B y hxB
-      Y.toTotalQuotientSheaf.hom w).symm
+      (AlgebraicGeometry.Scheme.toTotalQuotientSheaf Y).hom w).symm
   have hCj : A₁ ⊓ A₂ ⊓ B ≤ A₂ := fun _ hz => hz.1.2
   have hCB : A₁ ⊓ A₂ ⊓ B ≤ B := fun _ hz => hz.2
   have hyC : y ∈ A₁ ⊓ A₂ ⊓ B := ⟨⟨hy₁, hy₂⟩, hxB⟩
-  have e2 : Y.totalQuotientSheaf.presheaf.germ (A₁ ⊓ A₂ ⊓ B) y hyC
-        (Y.totalQuotientSheaf.presheaf.map (homOfLE hCj).op g₂)
-      = Y.totalQuotientSheaf.presheaf.germ A₂ y hy₂ g₂ :=
+  have e2 : (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.germ (A₁ ⊓ A₂ ⊓ B) y hyC
+        ((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.map (homOfLE hCj).op g₂)
+      = (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.germ A₂ y hy₂ g₂ :=
     TopCat.Presheaf.germ_res_apply _ (homOfLE hCj) y hyC _
-  have heq : Y.totalQuotientSheaf.presheaf.germ A₁ y hy₁ g₁
-      = Y.totalQuotientSheaf.presheaf.germ (A₁ ⊓ A₂ ⊓ B) y hyC
-          (Y.totalQuotientSheaf.presheaf.map (homOfLE hCB).op
-              ((Y.toTotalQuotientSheaf.hom.app (op B)).hom w) *
-            Y.totalQuotientSheaf.presheaf.map (homOfLE hCj).op g₂) := by
-    rwa [map_mul (ConcreteCategory.hom (Y.totalQuotientSheaf.presheaf.germ
+  have heq : (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.germ A₁ y hy₁ g₁
+      = (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.germ (A₁ ⊓ A₂ ⊓ B) y hyC
+          ((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.map (homOfLE hCB).op
+              (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf Y).hom.app (op B)).hom w) *
+            (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.map (homOfLE hCj).op g₂) := by
+    rwa [map_mul (ConcreteCategory.hom ((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.germ
         (A₁ ⊓ A₂ ⊓ B) y hyC)), TopCat.Presheaf.germ_res_apply _ (homOfLE hCB) y hyC,
       e2, hkw]
-  obtain ⟨A', hyA', iU, iV, hres⟩ := Y.totalQuotientSheaf.presheaf.germ_eq y hy₁ hyC
+  obtain ⟨A', hyA', iU, iV, hres⟩ := (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.germ_eq y hy₁ hyC
     _ _ heq
   have h₁ : A' ≤ A₁ := iU.le
   have hA'C : A' ≤ A₁ ⊓ A₂ ⊓ B := iV.le
@@ -114,14 +114,14 @@ theorem exists_isUnit_germ_restrictₛₗ_eq_smul_of_germ_eq_mul {Y : Scheme.{u}
   have hA'B : A' ≤ B := hA'C.trans hCB
   rw [show iU = homOfLE h₁ from Subsingleton.elim _ _,
     show iV = homOfLE hA'C from Subsingleton.elim _ _,
-    map_mul (ConcreteCategory.hom (Y.totalQuotientSheaf.presheaf.map (homOfLE hA'C).op)),
+    map_mul (ConcreteCategory.hom ((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.map (homOfLE hA'C).op)),
     totalQuotientSheaf_map_map hCB hA'C,
     totalQuotientSheaf_map_map hCj hA'C g₂] at hres
-  have hnat : (Y.toTotalQuotientSheaf.hom.app (op A')).hom
+  have hnat : ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf Y).hom.app (op A')).hom
         (Y.presheaf.map (homOfLE hA'B).op w)
-      = Y.totalQuotientSheaf.presheaf.map (homOfLE hA'B).op
-          ((Y.toTotalQuotientSheaf.hom.app (op B)).hom w) :=
-    ConcreteCategory.congr_hom (Y.toTotalQuotientSheaf.hom.naturality (homOfLE hA'B).op) w
+      = (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.map (homOfLE hA'B).op
+          (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf Y).hom.app (op B)).hom w) :=
+    ConcreteCategory.congr_hom ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf Y).hom.naturality (homOfLE hA'B).op) w
   rw [← hnat] at hres
   refine ⟨A', hyA', h₁, h₂, Y.presheaf.map (homOfLE hA'B).op w, ?_, hres⟩
   rwa [Y.presheaf.germ_res_apply (homOfLE hA'B) y hyA' w, hw]
@@ -130,23 +130,23 @@ theorem exists_isUnit_germ_restrictₛₗ_eq_smul_of_germ_eq_mul {Y : Scheme.{u}
 over which `t_i` and `t_j` both generate, the two multipliers agree on an open neighbourhood of
 its image up to a regular factor which is a unit there. -/
 theorem exists_isUnit_germ_restrictₛₗ_eq_smul_of_isPullMeromorphicFamily
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsIntegral X] [IsIntegral Y]
-    (L : _root_.SheafOfModules.{u} (_root_.structureSheafRing X.toRingedSpace))
-    [IsInvertible X.presheaf (_root_.structureSheafRing X.toRingedSpace).property L]
-    (s : MeromorphicSection X.sheaf L) {ι : Type*} {A : ι → Y.Opens}
-    (g : ∀ i, (totalQuotientSheafAsModule Y).val.obj (op (A i)))
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    (L : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
+    [IsInvertible X.presheaf (structureSheafRing X.toRingedSpace).property L]
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) {ι : Type*} {A : ι → Y.Opens}
+    (g : ∀ i, (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op (A i)))
     (t : ∀ i, L.val.obj (op ((f ⁻¹ᵁ A i : X.Opens) : Opens X.toRingedSpace.carrier)))
-    (hs : IsRegularMeromorphicSection X.sheaf L s)
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
     (ht : IsPullMeromorphicFamily f L s g t) :
     ∀ (i j : ι) (x : X.toRingedSpace.carrier),
       x ∈ generatingLocus L (t i) → x ∈ generatingLocus L (t j) →
       ∃ (A' : Y.Opens) (hxA : f.base x ∈ A') (hi : A' ≤ A i) (hj : A' ≤ A j) (w : Γ(Y, A')),
         IsUnit (Y.presheaf.germ A' (f.base x) hxA w) ∧
-          (totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE hi).op (g i)
+          (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE hi).op (g i)
             = HSMul.hSMul (α := (Stacks.Sheaves.Differentials.ringSheaf (J :=
               Opens.grothendieckTopology Y)
                 Y.sheaf).obj.obj (op A')) w
-                ((totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE hj).op (g j)) := by
+                ((AlgebraicGeometry.totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE hj).op (g j)) := by
   intro i j x hxi hxj
   set W : Opens X.toRingedSpace.carrier :=
     ⟨_, isOpen_inter_generatingLocus L (t i) (t j)⟩
@@ -166,17 +166,17 @@ theorem exists_isUnit_germ_restrictₛₗ_eq_smul_of_isPullMeromorphicFamily
 This is the chart datum of the family with its hypothesis on the multipliers discharged: for a
 flat morphism of integral schemes and a regular `s`, only `hex` is left to assume. -/
 theorem exists_chart_nonempty_generatorSections_of_isRegular
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsIntegral X] [IsIntegral Y]
-    (L : _root_.SheafOfModules.{u} (_root_.structureSheafRing X.toRingedSpace))
-    [IsInvertible X.presheaf (_root_.structureSheafRing X.toRingedSpace).property L]
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    (L : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
+    [IsInvertible X.presheaf (structureSheafRing X.toRingedSpace).property L]
     [IsLocallyNoetherian Y]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf).property
         L)
-    (s : MeromorphicSection X.sheaf L) {ι : Type*} {A : ι → Y.Opens}
-    (g : ∀ i, (totalQuotientSheafAsModule Y).val.obj (op (A i)))
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) {ι : Type*} {A : ι → Y.Opens}
+    (g : ∀ i, (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op (A i)))
     (t : ∀ i, L.val.obj (op ((f ⁻¹ᵁ A i : X.Opens) : Opens X.toRingedSpace.carrier)))
-    (hs : IsRegularMeromorphicSection X.sheaf L s)
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
     (ht : IsPullMeromorphicFamily f L s g t)
     (hex : ∀ z : X.toRingedSpace.carrier, ∃ i, z ∈ generatingLocus L (t i))
     (hirr : ∀ y : Y, IsIrreducible (f.base ⁻¹' {y}))

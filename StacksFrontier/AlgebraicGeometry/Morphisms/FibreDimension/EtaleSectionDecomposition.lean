@@ -74,17 +74,19 @@ import the étale descent machinery which proves that.
 * [Stacks Project, Tag 03WU](https://stacks.math.columbia.edu/tag/03WU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
 
 /-! ### The graph of a section -/
 
@@ -160,18 +162,18 @@ theorem range_section_eq_preimage_range_diagonal (hs : s ≫ f = 𝟙 Y) :
   refine Set.ext fun x => ⟨?_, ?_⟩
   · rintro ⟨y, rfl⟩
     refine ⟨s.base y, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hgraph]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hgraph]
   · rintro ⟨x', hx'⟩
     have key : ∀ g : pullback f f ⟶ X,
         (pullback.diagonal f ≫ g).base x' = (sectionGraph f s hs ≫ g).base x := fun g => by
-      rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hx']
+      rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hx']
     have hx : x' = x := by simpa using key (pullback.snd f f)
     exact ⟨f.base x, by simpa [hx] using (key (pullback.fst f f)).symm⟩
 
 /-- **The range of a section of a separated étale morphism is open and closed.** It is the
 preimage under the graph of the section of the range of the relative diagonal, which is open and
 closed by `AlgebraicGeometry.isClopen_range_diagonal`. -/
-theorem isClopen_range_section [Etale f] [IsSeparated f] (hs : s ≫ f = 𝟙 Y) :
+theorem isClopen_range_section [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsSeparated f] (hs : s ≫ f = 𝟙 Y) :
     IsClopen (Set.range s.base) := by
   rw [range_section_eq_preimage_range_diagonal f s hs]
   exact (isClopen_range_diagonal f).preimage (sectionGraph f s hs).base.hom.continuous
@@ -181,25 +183,25 @@ theorem isClopen_range_section [Etale f] [IsSeparated f] (hs : s ≫ f = 𝟙 Y)
 /-- **The off-section part of `X`.** For a separated morphism `f : X ⟶ Y` with a section `s` this
 is the open subscheme of `X` whose points are those outside the range of `s`, presented as the
 preimage of `AlgebraicGeometry.offDiagonal` along the graph of `s`. -/
-def offSection [IsSeparated f] (hs : s ≫ f = 𝟙 Y) : X.Opens :=
+def offSection [AlgebraicGeometry.IsSeparated f] (hs : s ≫ f = 𝟙 Y) : X.Opens :=
   sectionGraph f s hs ⁻¹ᵁ offDiagonal f
 
 /-- The points of `AlgebraicGeometry.offSection` are exactly those outside the range of the
 section. -/
-theorem coe_offSection [IsSeparated f] (hs : s ≫ f = 𝟙 Y) :
+theorem coe_offSection [AlgebraicGeometry.IsSeparated f] (hs : s ≫ f = 𝟙 Y) :
     (offSection f s hs : Set X) = (Set.range s.base)ᶜ := by
-  change (sectionGraph f s hs).base ⁻¹' (offDiagonal f : Set (pullback f f : Scheme.{u})) = _
+  change (sectionGraph f s hs).base ⁻¹' (offDiagonal f : Set (pullback f f : AlgebraicGeometry.Scheme.{u})) = _
   rw [coe_offDiagonal, Set.preimage_compl, range_section_eq_preimage_range_diagonal f s hs]
 
 /-- For a separated étale morphism the off-section part is closed as well as open, being the
 complement of the open range of the section. -/
-theorem isClosed_offSection [Etale f] [IsSeparated f] (hs : s ≫ f = 𝟙 Y) :
+theorem isClosed_offSection [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsSeparated f] (hs : s ≫ f = 𝟙 Y) :
     IsClosed (offSection f s hs : Set X) := by
   rw [coe_offSection, isClosed_compl_iff]
   exact (isClopen_range_section f s hs).isOpen
 
 /-- **`X` is the disjoint union of the range of the section and the off-section part.** -/
-theorem isCompl_opensRange_offSection [IsSeparated f] [IsOpenImmersion s] (hs : s ≫ f = 𝟙 Y) :
+theorem isCompl_opensRange_offSection [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.IsOpenImmersion s] (hs : s ≫ f = 𝟙 Y) :
     IsCompl s.opensRange (offSection f s hs) := by
   have hcoe : (offSection f s hs : Set X) = (Set.range s.base)ᶜ := coe_offSection f s hs
   constructor
@@ -218,12 +220,12 @@ theorem isCompl_opensRange_offSection [IsSeparated f] [IsOpenImmersion s] (hs : 
 /-- The off-section part of `X` is affine when `X` is: it is a closed subscheme of the affine
 scheme `X`, being an open subscheme whose point set is closed, and a closed immersion is
 affine. -/
-theorem isAffine_offSection [Etale f] [IsSeparated f] [IsAffine X] (hs : s ≫ f = 𝟙 Y) :
-    IsAffine (offSection f s hs).toScheme := by
-  have hci : IsClosedImmersion (offSection f s hs).ι :=
-    IsClosedImmersion.of_isPreimmersion (offSection f s hs).ι
+theorem isAffine_offSection [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.IsAffine X] (hs : s ≫ f = 𝟙 Y) :
+    AlgebraicGeometry.IsAffine (offSection f s hs).toScheme := by
+  have hci : AlgebraicGeometry.IsClosedImmersion (offSection f s hs).ι :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion (offSection f s hs).ι
       (by simpa using isClosed_offSection f s hs)
-  exact isAffine_of_isAffineHom (offSection f s hs).ι
+  exact AlgebraicGeometry.isAffine_of_isAffineHom (offSection f s hs).ι
 
 /-! ### The drop in fibre degree -/
 
@@ -237,20 +239,21 @@ The pair (`f`, `s`) is the base change along `s` of the pair
 the off-diagonal part; so this is
 `AlgebraicGeometry.boundsFiberDegrees_offDiagonal_fst` carried along the fibre square by
 Stacks 03J7. -/
-theorem boundsFiberDegrees_offSection [Etale f] [IsSeparated f] (hs : s ≫ f = 𝟙 Y) (n : ℕ)
+theorem boundsFiberDegrees_offSection [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsSeparated f] (hs : s ≫ f = 𝟙 Y) (n : ℕ)
     (h : BoundsFiberDegrees f ((n + 1 : ℕ) : ℤ)) :
     BoundsFiberDegrees ((offSection f s hs).ι ≫ f) ((n : ℕ) : ℤ) := by
   have hoff : BoundsFiberDegrees ((offDiagonal f).ι ≫ pullback.fst f f) ((n : ℕ) : ℤ) :=
     boundsFiberDegrees_offDiagonal_fst f n h
   have hsq : IsPullback (sectionGraph f s hs ∣_ offDiagonal f)
       ((offSection f s hs).ι ≫ f) ((offDiagonal f).ι ≫ pullback.fst f f) s :=
-    (isPullback_morphismRestrict (sectionGraph f s hs) (offDiagonal f)).paste_vert
+    (AlgebraicGeometry.isPullback_morphismRestrict (sectionGraph f s hs) (offDiagonal f)).paste_vert
       (isPullback_sectionGraph f s hs)
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (P := fun {_ _ : Scheme.{u}} (p : _ ⟶ _) ↦ BoundsFiberDegrees p ((n : ℕ) : ℤ)) hsq hoff
+    (P := fun {_ _ : AlgebraicGeometry.Scheme.{u}} (p : _ ⟶ _) ↦ BoundsFiberDegrees p ((n : ℕ) : ℤ)) hsq hoff
 
 end AlgebraicGeometry
 
 end
 
 end
+end Stacks

@@ -100,7 +100,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 
@@ -108,33 +108,33 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f]
 
 /-- Along an isomorphism, inverse image of ideal sheaves is inverted by inverse image along the
 inverse isomorphism. -/
-public theorem comap_comap_inv (I : Y.IdealSheafData) : (I.comap f).comap (inv f) = I := by
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.comap_comap_inv (I : Y.IdealSheafData) : (I.comap f).comap (inv f) = I := by
   rw [← comap_comp, IsIso.inv_hom_id, comap_id]
 
 /-- Along an isomorphism, inverse image of ideal sheaves is inverted by inverse image along the
 inverse isomorphism, in the other order. -/
-public theorem comap_inv_comap (K : X.IdealSheafData) : (K.comap (inv f)).comap f = K := by
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.comap_inv_comap (K : X.IdealSheafData) : (K.comap (inv f)).comap f = K := by
   rw [← comap_comp, IsIso.hom_inv_id, comap_id]
 
 /-- Inverse image of ideal sheaves along an isomorphism is injective. -/
-public theorem comap_injective : Function.Injective (fun I : Y.IdealSheafData => I.comap f) :=
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.comap_injective : Function.Injective (fun I : Y.IdealSheafData => I.comap f) :=
   fun I J h => by
-    rw [← comap_comap_inv f I, ← comap_comap_inv f J]
+    rw [← Stacks.AlgebraicGeometry.Scheme.IdealSheafData.comap_comap_inv f I, ← Stacks.AlgebraicGeometry.Scheme.IdealSheafData.comap_comap_inv f J]
     exact congrArg (fun K : X.IdealSheafData => K.comap (inv f)) h
 
 /-- Along an isomorphism, the direct image of the inverse image of an ideal sheaf is the ideal
 sheaf itself. -/
-public theorem map_comap_of_isIso (I : Y.IdealSheafData) : (I.comap f).map f = I :=
-  comap_injective f
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.map_comap_of_isIso (I : Y.IdealSheafData) : (I.comap f).map f = I :=
+  Stacks.AlgebraicGeometry.Scheme.IdealSheafData.comap_injective f
     (le_antisymm (comap_map_le (I.comap f) f) (comap_mono f (le_map_comap I f)))
 
 /-- Along an isomorphism, the inverse image of the direct image of an ideal sheaf is the ideal
 sheaf itself. -/
-public theorem comap_map_of_isIso (K : X.IdealSheafData) : (K.map f).comap f = K :=
-  have hK : (K.comap (inv f)).comap f = K := comap_inv_comap f K
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_isIso (K : X.IdealSheafData) : (K.map f).comap f = K :=
+  have hK : (K.comap (inv f)).comap f = K := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.comap_inv_comap f K
   have h1 : K.map f = K.comap (inv f) :=
     (congrArg (fun L : X.IdealSheafData => L.map f) hK).symm.trans
-      (map_comap_of_isIso f (K.comap (inv f)))
+      (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.map_comap_of_isIso f (K.comap (inv f)))
   (congrArg (fun L : Y.IdealSheafData => L.comap f) h1).trans hK
 
 end AlgebraicGeometry.Scheme.IdealSheafData
@@ -154,7 +154,7 @@ public theorem ker_liftCoborder_eq_comap :
   have hv : IsIso i.coborderRange.ι := Stacks.Divisors.isIso_coborderRange_ι i
   have he : i.liftCoborder.ker.map i.coborderRange.ι = i.ker := by
     rw [← Scheme.Hom.ker_comp, Scheme.Hom.liftCoborder_ι]
-  rw [← he, Scheme.IdealSheafData.comap_map_of_isIso]
+  rw [← he, AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_isIso]
 
 /-- **The `n`-th infinitesimal neighbourhood of a closed immersion is cut out by the `(n+1)`-st
 power of its ideal sheaf.** -/
@@ -164,7 +164,7 @@ public theorem ker_nthInfinitesimalNeighbourhoodι (n : ℕ) :
   change ((i.liftCoborder.ker ^ (n + 1)).subschemeι ≫ i.coborderRange.ι).ker = _
   rw [Scheme.Hom.ker_comp, Scheme.IdealSheafData.ker_subschemeι,
     ker_liftCoborder_eq_comap i, ← Stacks.IdealSheaf.comap_pow,
-    Scheme.IdealSheafData.map_comap_of_isIso]
+    AlgebraicGeometry.Scheme.IdealSheafData.map_comap_of_isIso]
 
 /-- The structure morphism of an infinitesimal neighbourhood of a closed immersion is a closed
 immersion. -/
@@ -380,7 +380,7 @@ open.** -/
 public theorem pullbackSectionsMap_eq_pushforwardSectionComparison {S : Scheme.{u}}
     {A B : Over S} (g : A ⟶ B) (M : S.Modules)
     (z : Γ((Scheme.Modules.pullback B.hom).obj M, (⊤ : B.left.Opens))) :
-    pullbackSectionsMap M g z =
+    AlgebraicGeometry.pullbackSectionsMap M g z =
       (pushforwardSectionComparison g.left B.hom (Over.w g) M).app ⊤ z :=
   rfl
 
@@ -429,8 +429,8 @@ global section of `G` in the ideal-power quotient corresponds to its restriction
 infinitesimal neighbourhood. -/
 public theorem infinitesimalSectionsEquiv_quotient_apply (n : ℕ) (t : Γ(G, (⊤ : X.Opens))) :
     infinitesimalSectionsEquiv i G n ((infinitesimalQuotientπ i G n).app ⊤ t) =
-      pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) G t := by
-  rw [infinitesimalSectionsEquiv_apply, pullbackGlobalSections_eq_unit]
+      AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) G t := by
+  rw [infinitesimalSectionsEquiv_apply, AlgebraicGeometry.pullbackGlobalSections_eq_unit]
   exact congrArg (fun χ => Scheme.Modules.Hom.app χ (⊤ : X.Opens) t)
     (idealQuotientPushforwardMap_π i.ker (n + 1) G (nthInfinitesimalNeighbourhoodι i n)
       (ker_nthInfinitesimalNeighbourhoodι i n))
@@ -442,7 +442,7 @@ public theorem infinitesimalSectionsEquiv_transition {n m : ℕ} (h : n ≤ m)
     (τ : idealPowerQuotient i.ker (m + 1) G ⟶ idealPowerQuotient i.ker (n + 1) G)
     (hτ : infinitesimalQuotientπ i G m ≫ τ = infinitesimalQuotientπ i G n)
     (y : Γ(idealPowerQuotient i.ker (m + 1) G, (⊤ : X.Opens))) :
-    pullbackSectionsMap G (nthInfinitesimalNeighbourhoodTransition i h)
+    AlgebraicGeometry.pullbackSectionsMap G (nthInfinitesimalNeighbourhoodTransition i h)
         (infinitesimalSectionsEquiv i G m y) =
       infinitesimalSectionsEquiv i G n (τ.app ⊤ y) := by
   have hsq : idealQuotientPushforwardMap i.ker (m + 1) G
@@ -584,7 +584,7 @@ public theorem completionTermSectionsEquiv_projection (n : ℕ)
     (t : Γ(Gc.obj, (⊤ : X.Opens))) :
     completionTermSectionsEquiv i Gc n
         (Scheme.Modules.Hom.app (completionProjection X i.ker Gc n) ⊤ t) =
-      pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) Gc.obj t := by
+      AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) Gc.obj t := by
   refine Eq.trans ?_ (infinitesimalSectionsEquiv_quotient_apply i Gc.obj n t)
   refine congrArg (infinitesimalSectionsEquiv i Gc.obj n) ?_
   exact congrArg (fun χ => Scheme.Modules.Hom.app χ (⊤ : X.Opens) t)
@@ -593,7 +593,7 @@ public theorem completionTermSectionsEquiv_projection (n : ℕ)
 /-- The comparison is compatible with the transition maps of the completion. -/
 public theorem completionTermSectionsEquiv_transition {n m : ℕ} (h : n ≤ m)
     (y : Γ(((completionFunctor X i.ker).obj Gc).obj.obj (op m), (⊤ : X.Opens))) :
-    pullbackSectionsMap Gc.obj (nthInfinitesimalNeighbourhoodTransition i h)
+    AlgebraicGeometry.pullbackSectionsMap Gc.obj (nthInfinitesimalNeighbourhoodTransition i h)
         (completionTermSectionsEquiv i Gc m y) =
       completionTermSectionsEquiv i Gc n
         (Scheme.Modules.Hom.app
@@ -633,7 +633,7 @@ public theorem homOfGlobalSection_completionTermSectionsEquiv_symm_comp_map {n m
     (h : n ≤ m)
     {t : Γ((Scheme.Modules.pullback (nthInfinitesimalNeighbourhoodι i m)).obj Gc.obj, ⊤)}
     {t' : Γ((Scheme.Modules.pullback (nthInfinitesimalNeighbourhoodι i n)).obj Gc.obj, ⊤)}
-    (ht : pullbackSectionsMap Gc.obj (nthInfinitesimalNeighbourhoodTransition i h) t = t') :
+    (ht : AlgebraicGeometry.pullbackSectionsMap Gc.obj (nthInfinitesimalNeighbourhoodTransition i h) t = t') :
     homOfGlobalSection _ ((completionTermSectionsEquiv i Gc m).symm t) ≫
         ((completionFunctor X i.ker).obj Gc).obj.map (homOfLE h).op =
       homOfGlobalSection _ ((completionTermSectionsEquiv i Gc n).symm t') := by
@@ -648,7 +648,7 @@ public theorem comp_completionProjection_eq_homOfGlobalSection_iff (n : ℕ)
     (φ : SheafOfModules.unit X.ringCatSheaf ⟶ Gc.obj)
     (y : Γ(((completionFunctor X i.ker).obj Gc).obj.obj (op n), (⊤ : X.Opens))) :
     φ ≫ completionProjection X i.ker Gc n = homOfGlobalSection _ y ↔
-      pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) Gc.obj
+      AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) Gc.obj
         (globalSectionOfHom Gc.obj φ) = completionTermSectionsEquiv i Gc n y := by
   refine (comp_eq_homOfGlobalSection_iff _ _ _ _).trans ?_
   rw [← (completionTermSectionsEquiv i Gc n).apply_eq_iff_eq,
@@ -709,7 +709,7 @@ public theorem isInfinitesimalSectionsComplete_of_completionFullyFaithful
     (Gc : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (hG : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Gc.obj) :
     Stacks.Algebraization.IsInfinitesimalSectionsComplete i Gc.obj := by
-  have : Gc.obj.IsCoherent := Gc.property
+  have : (Root.SheafOfModules.IsCoherent Gc.obj) := Gc.property
   have : Gc.obj.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent Gc.obj).1
   have hOflf := isFiniteLocallyFree_unitCoherentModule X
@@ -734,7 +734,7 @@ public theorem isInfinitesimalSectionsComplete_of_completionFullyFaithful
   have hmain : ∀ w : unitCoherentModule X ⟶ Gc,
       ((completionFunctor X i.ker).map w = completionHomLimitEquiv (I := i.ker)
           (unitCoherentModule X) ((completionFunctor X i.ker).obj Gc) f₀ ↔
-        ∀ n : ℕ, pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) Gc.obj
+        ∀ n : ℕ, AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) Gc.obj
           (globalSectionOfHom Gc.obj w.hom) = s n) := fun w =>
     ((completionFunctor_map_eq_completionHomLimitEquiv_iff i Gc w f₀).trans
       (forall_congr' fun n => Eq.congr_right (limit.lift_π cone (op n) :
@@ -746,7 +746,7 @@ public theorem isInfinitesimalSectionsComplete_of_completionFullyFaithful
       ((completionFunctor X i.ker).obj Gc) f₀)
   refine ⟨globalSectionOfHom Gc.obj w.hom, (hmain w).1 hw, fun t' ht' => ?_⟩
   have hw' := (hmain (ObjectProperty.homMk (homOfGlobalSection Gc.obj t'))).2 fun n =>
-    (congrArg (pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) Gc.obj)
+    (congrArg (AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) Gc.obj)
       (globalSectionOfHom_homOfGlobalSection Gc.obj t')).trans (ht' n)
   exact (globalSectionOfHom_homOfGlobalSection Gc.obj t').symm.trans
     (congrArg (fun v : unitCoherentModule X ⟶ Gc => globalSectionOfHom Gc.obj v.hom)

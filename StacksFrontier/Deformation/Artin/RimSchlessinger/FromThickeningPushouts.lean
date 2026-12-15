@@ -97,9 +97,10 @@ deformation-theoretic content; they are kept here because this is their only con
 * [Stacks Project, Tag 0CXN](https://stacks.math.columbia.edu/tag/0CXN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
@@ -207,54 +208,54 @@ of *first order*; and so does the morphism opposite to it, by
 `Deformation.Artin.isFirstOrderThickening_of_isPullback_appTop`. So no more than this is ever
 used. -/
 public theorem satisfiesRSStar_of_fiberSquareComparison_isEquivalence_of_isAffine_of_pair
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒜 : Type v} [Category.{w} 𝒜] (p : 𝒜 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {𝒜 : Type v} [Category.{w} 𝒜] (p : 𝒜 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hcomp :
       letI : p.IsFibered := hp.isFibered
-      ∀ {X X' Y Y' : BigFppfOver B S hS} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y')
+      ∀ {X X' Y Y' : AlgebraicGeometry.BigFppfOver B S hS} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y')
         (b : Y ⟶ Y') (w : i ≫ a = f ≫ b),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj X) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj X') →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Y) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Y') →
-        Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map i) →
-        Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map b) →
-        IsPushout ((BigFppfOver.toScheme B S hS).map i)
-            ((BigFppfOver.toScheme B S hS).map f)
-            ((BigFppfOver.toScheme B S hS).map a)
-            ((BigFppfOver.toScheme B S hS).map b) →
-          (fiberSquareComparison p (Functor.chosenPullbacks p) f i b a w.symm).IsEquivalence) :
+        IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X) →
+        IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X') →
+        IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y) →
+        IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y') →
+        Stacks.Thickenings.IsFirstOrderThickening ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) →
+        Stacks.Thickenings.IsFirstOrderThickening ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b) →
+        IsPushout ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b) →
+          (fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p) f i b a w.symm).IsEquivalence) :
     SatisfiesRSStar B S hS p hp := by
   let _ : p.IsFibered := hp.isFibered
   intro U V W Z f g i j hcomm hsq hsurj hker
-  have hU : IsAffine ((BigFppfOver.toScheme B S hS).obj
-    ((BigAffineFppf.inclusion B S hS).obj U)) := U.property
-  have hV : IsAffine ((BigFppfOver.toScheme B S hS).obj
-    ((BigAffineFppf.inclusion B S hS).obj V)) := V.property
-  have hW : IsAffine ((BigFppfOver.toScheme B S hS).obj
-    ((BigAffineFppf.inclusion B S hS).obj W)) := W.property
-  have hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj
-    ((BigAffineFppf.inclusion B S hS).obj Z)) := Z.property
-  have hw : (BigAffineFppf.inclusion B S hS).map g ≫ (BigAffineFppf.inclusion B S hS).map j =
-      (BigAffineFppf.inclusion B S hS).map f ≫ (BigAffineFppf.inclusion B S hS).map i := by
+  have hU : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+    ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj U)) := U.property
+  have hV : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+    ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj V)) := V.property
+  have hW : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+    ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj W)) := W.property
+  have hZ : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+    ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj Z)) := Z.property
+  have hw : (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map g ≫ (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map j =
+      (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map f ≫ (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map i := by
     simpa only [Functor.map_comp] using
-      (congrArg (BigAffineFppf.inclusion B S hS).map hcomm).symm
+      (congrArg (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map hcomm).symm
   have hfirst : Stacks.Thickenings.IsFirstOrderThickening
-      ((BigFppfOver.toScheme B S hS).map ((BigAffineFppf.inclusion B S hS).map g)) :=
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map g)) :=
     isFirstOrderThickening_of_surjective_appTop _ hsurj hker
   have hfirstb : Stacks.Thickenings.IsFirstOrderThickening
-      ((BigFppfOver.toScheme B S hS).map ((BigAffineFppf.inclusion B S hS).map i)) :=
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map i)) :=
     isFirstOrderThickening_of_isPullback_appTop _ _ _ _ hsq hsurj hker
   have hpush : IsPushout
-      ((BigFppfOver.toScheme B S hS).map ((BigAffineFppf.inclusion B S hS).map f))
-      ((BigFppfOver.toScheme B S hS).map ((BigAffineFppf.inclusion B S hS).map g))
-      ((BigFppfOver.toScheme B S hS).map ((BigAffineFppf.inclusion B S hS).map i))
-      ((BigFppfOver.toScheme B S hS).map ((BigAffineFppf.inclusion B S hS).map j)) :=
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map f))
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map g))
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map i))
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map j)) :=
     isPushout_of_isPullback_appTop _ _ _ _ hsq hsurj
-  exact hcomp ((BigAffineFppf.inclusion B S hS).map g)
-    ((BigAffineFppf.inclusion B S hS).map f) ((BigAffineFppf.inclusion B S hS).map j)
-    ((BigAffineFppf.inclusion B S hS).map i) hw hU hW hV hZ hfirst hfirstb hpush.flip
+  exact hcomp ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map g)
+    ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map f) ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map j)
+    ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map i) hw hU hW hV hZ hfirst hfirstb hpush.flip
 
 /-- **Condition (RS*) holds as soon as the comparison functor is an equivalence at every pushout
 square with affine corners along a first-order thickening.** Let `p` be a category fibred in
@@ -269,23 +270,23 @@ This is
 with its hypothesis asked for at squares in which only the thickening `i` is known to be of
 first order. -/
 public theorem satisfiesRSStar_of_fiberSquareComparison_isEquivalence_of_isAffine
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒜 : Type v} [Category.{w} 𝒜] (p : 𝒜 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {𝒜 : Type v} [Category.{w} 𝒜] (p : 𝒜 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hcomp :
       letI : p.IsFibered := hp.isFibered
-      ∀ {X X' Y Y' : BigFppfOver B S hS} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y')
+      ∀ {X X' Y Y' : AlgebraicGeometry.BigFppfOver B S hS} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y')
         (b : Y ⟶ Y') (w : i ≫ a = f ≫ b),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj X) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj X') →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Y) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Y') →
-        Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map i) →
-        IsPushout ((BigFppfOver.toScheme B S hS).map i)
-            ((BigFppfOver.toScheme B S hS).map f)
-            ((BigFppfOver.toScheme B S hS).map a)
-            ((BigFppfOver.toScheme B S hS).map b) →
-          (fiberSquareComparison p (Functor.chosenPullbacks p) f i b a w.symm).IsEquivalence) :
+        IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X) →
+        IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X') →
+        IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y) →
+        IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y') →
+        Stacks.Thickenings.IsFirstOrderThickening ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) →
+        IsPushout ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b) →
+          (fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p) f i b a w.symm).IsEquivalence) :
     SatisfiesRSStar B S hS p hp :=
   satisfiesRSStar_of_fiberSquareComparison_isEquivalence_of_isAffine_of_pair B S hS p hp
     fun i f a b w hX hX' hY hY' hfirst _hfirstb hpush =>
@@ -303,20 +304,20 @@ This is
 hypothesis weakened to the one asserted at an arbitrary thickening pushout: a first-order
 thickening is a thickening, and a morphism of affine schemes is affine. -/
 public theorem satisfiesRSStar_of_fiberSquareComparison_isEquivalence
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒜 : Type v} [Category.{w} 𝒜] (p : 𝒜 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {𝒜 : Type v} [Category.{w} 𝒜] (p : 𝒜 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hcomp :
       letI : p.IsFibered := hp.isFibered
-      ∀ {X X' Y Y' : BigFppfOver B S hS} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y')
+      ∀ {X X' Y Y' : AlgebraicGeometry.BigFppfOver B S hS} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y')
         (b : Y ⟶ Y') (w : i ≫ a = f ≫ b),
-        Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i) →
-        IsAffineHom ((BigFppfOver.toScheme B S hS).map f) →
-        IsPushout ((BigFppfOver.toScheme B S hS).map i)
-            ((BigFppfOver.toScheme B S hS).map f)
-            ((BigFppfOver.toScheme B S hS).map a)
-            ((BigFppfOver.toScheme B S hS).map b) →
-          (fiberSquareComparison p (Functor.chosenPullbacks p) f i b a w.symm).IsEquivalence) :
+        Stacks.Thickenings.IsThickening ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) →
+        IsAffineHom ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f) →
+        IsPushout ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b) →
+          (fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p) f i b a w.symm).IsEquivalence) :
     SatisfiesRSStar B S hS p hp :=
   satisfiesRSStar_of_fiberSquareComparison_isEquivalence_of_isAffine B S hS p hp
     fun i f a b w _hX _hX' _hY _hY' hfirst hpush =>
@@ -333,23 +334,23 @@ This is `Deformation.Artin.satisfiesRSStar_of_fiberSquareComparison_isEquivalenc
 hypothesis supplied by that assertion. Nothing beyond the assertion is used: the
 algebraic-stack condition enters only as the assertion's own hypothesis. -/
 public theorem satisfiesRSStar_of_isAlgebraicStack_of_fiberSquareComparison_isEquivalence
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hcomp : ∀ {X X' Y Y' : BigFppfOver B S hS}
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (hcomp : ∀ {X X' Y Y' : AlgebraicGeometry.BigFppfOver B S hS}
       (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y') (b : Y ⟶ Y') (w : i ≫ a = f ≫ b),
-      Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i) →
-      ∀ [IsAffineHom ((BigFppfOver.toScheme B S hS).map f)],
-        IsPushout ((BigFppfOver.toScheme B S hS).map i)
-            ((BigFppfOver.toScheme B S hS).map f)
-            ((BigFppfOver.toScheme B S hS).map a)
-            ((BigFppfOver.toScheme B S hS).map b) →
-          ∀ (𝒵 : BasedCategory.{u, u + 1} (BigFppfOver B S hS))
+      Stacks.Thickenings.IsThickening ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) →
+      ∀ [IsAffineHom ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)],
+        IsPushout ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b) →
+          ∀ (𝒵 : BasedCategory.{u, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
             (h𝒵 : AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B S hS 𝒵),
             letI : 𝒵.p.IsFibered := (Classical.choose h𝒵).isFibered
-            (fiberSquareComparison 𝒵.p (Functor.chosenPullbacks 𝒵.p)
+            (fiberSquareComparison 𝒵.p (CategoryTheory.Functor.chosenPullbacks 𝒵.p)
               f i b a w.symm).IsEquivalence)
-    (𝒳 : BasedCategory.{u, u + 1} (BigFppfOver B S hS))
+    (𝒳 : BasedCategory.{u, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
     (h𝒳 : AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B S hS 𝒳)
-    (hp : 𝒳.p.IsFiberedInGroupoids) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) :
     SatisfiesRSStar B S hS 𝒳.p hp :=
   satisfiesRSStar_of_fiberSquareComparison_isEquivalence B S hS 𝒳.p hp
     fun i f a b w hi _hf hsq => hcomp i f a b w hi hsq 𝒳 h𝒳
@@ -357,3 +358,4 @@ public theorem satisfiesRSStar_of_isAlgebraicStack_of_fiberSquareComparison_isEq
 end Deformation.Artin
 
 end
+end Stacks

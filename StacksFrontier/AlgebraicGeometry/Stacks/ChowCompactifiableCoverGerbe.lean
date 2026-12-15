@@ -31,15 +31,17 @@ the proper surjective `π` (the initial remark of the proof).
 * [Stacks Project, Tag 09YC](https://stacks.math.columbia.edu/tag/09YC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A single proper compactifiable cover of `|V|` is the conclusion of [Stacks, Tag 0CQ7] in
 the form `HasProperCompactifiableCover`. -/
@@ -69,7 +71,7 @@ theorem isGerbeOver_baseChange_preimage {Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ T
         f).fst).fst := by
   have hV' := Space.isOpenSubspace_preimage B S hS π V hY hY' hV
   let R := twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS hY' hY π) f
-  have hR : IsTwoFibreProduct R := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
   let Q := twoFibreProductSquareAlgebraicStacks B S hS
     (algebraicSpaceStackMap.{u, w} B S hS hV'.1 hY' (V.preimage π).ι) R.fst
   let θ : algebraicSpaceStackMap.{u, w} B S hS hV'.1 hV.1 (V.fromPreimage π) ≫
@@ -79,7 +81,7 @@ theorem isGerbeOver_baseChange_preimage {Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ T
     eqToIso (algebraicSpaceStackMap_comp_eq_of_eq hV'.1 hV.1 hY' hY _ _ _ _
       (Subfunctor.fromPreimage_ι V π))
   exact isGerbeOver_snd_of_isTwoFibreProduct hY f V hV hG _ _ θ (R.pasteFst Q).swap
-    (isTwoFibreProduct_swap (isTwoFibreProduct_pasteFst R hR Q
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst R hR Q
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ R.fst)))
 
 /-- **[Stacks, Tag 0CQ7].** Let `f : 𝒳 ⟶ Y` be a separated 1-morphism of finite type from an
@@ -106,15 +108,15 @@ theorem hasCompactifiableCovers_of_isGerbeOver {Y : (BigFppfOver B S hS)ᵒᵖ �
   have hT := isAlgebraicSpace_yoneda B S hS T
   have hπp : Space.IsProper B S hS π :=
     ((Space.isFinite_iff_isAffineHom_and_isProper B S hS hT hY π).1 hπf).2
-  have hTqc : Space.IsQuasiCompactSpace B S hS (yoneda.obj T) :=
+  have hTqc : Space.IsQuasiCompactSpace B S hS (CategoryTheory.yoneda.obj T) :=
     Space.isQuasiCompactSpace_source_of_isQuasiCompact B S hS hY hYqc hπp.2.1.2
-  have hTqs : Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal (yoneda.obj T) :=
+  have hTqs : Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal (CategoryTheory.yoneda.obj T) :=
     Space.isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS B.contains_terminal hT hYqs
       (Space.isQuasiSeparated_of_isSeparated B S hS hπp.1)
   let R := twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS hT hY π) f
-  have hR : IsTwoFibreProduct R := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
   have h := hasCompactifiableCovers_of_isGerbeOver_of_yoneda T hT hTqc hTqs R.fst
-    (isSeparated_baseChange_of_isTwoFibreProduct B S hS f _ R.swap (isTwoFibreProduct_swap hR) hf)
+    (isSeparated_baseChange_of_isTwoFibreProduct B S hS f _ R.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hR) hf)
     (isFiniteType_baseChange B S hS f _ R hR hft) (V.preimage π)
     (Space.isOpenSubspace_preimage B S hS π V hY hT hV)
     (Space.isQuasiCompactSpace_preimage_of_isQuasiCompact B S hS hY hT π hπp.2.1.2 hV hVqc)
@@ -129,3 +131,4 @@ theorem hasCompactifiableCovers_of_isGerbeOver {Y : (BigFppfOver B S hS)ᵒᵖ �
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

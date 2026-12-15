@@ -84,6 +84,7 @@ and it carries no `@[stacks 073K]` attribute.  The existing part-(2) carrier
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.additive_toposModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
@@ -92,23 +93,24 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] enoughInjectives_modules
 
 /-- The standard derived category of the `𝒪`-modules of an algebraic space, pinned so that it is
 the witness instance search produces.  `HasDerivedCategory` is data, so the statements composed
 here are only composable against the witness they were elaborated with. -/
-local instance degreewiseBaseChangeHasDerivedCategory (B : BigFppfSite.{u}) (S : Scheme.{u})
+local instance degreewiseBaseChangeHasDerivedCategory (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     HasDerivedCategory.{u + 1} (Modules.{u, u} B S hS F hF) :=
   HasDerivedCategory.standard (Modules.{u, u} B S hS F hF)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' Y Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
     (g' : X' ⟶ X)
     [PreservesFiniteLimits (modulePullback B S hS g)]
@@ -168,3 +170,4 @@ theorem isIso_toposModuleHomologyBaseChangeMap (comm : g' ≫ f = f' ≫ g)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

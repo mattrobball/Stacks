@@ -35,17 +35,19 @@ dual in `D_QCoh(𝒪_X)`.
 * [Stacks Project, Tag 08F5](https://stacks.math.columbia.edu/tag/08F5)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory CategoryTheory.Pretriangulated.K0
+open _root_.CategoryTheory MonoidalCategory CategoryTheory.Pretriangulated.K0
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -53,7 +55,7 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
 
 /-- The monoidal structure of Stacks 0FPT on `D(𝒪_X)`, with tensor product the derived tensor
 product `- ⊗^L_{𝒪_X} -` and unit `𝒪_X` in degree zero. -/
@@ -95,7 +97,7 @@ def quasicoherentDerivedMonoidal :
     MonoidalCategory (QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property) :=
   letI := smallEtaleDerivedMonoidal X
   haveI := qcohDerived_isMonoidal X
-  reseat (quasicoherentDerivedTensorIso X) (U :=
+  CategoryTheory.MonoidalCategory.reseat (quasicoherentDerivedTensorIso X) (U :=
       derivedStructureSheaf B S hS X.obj X.property) (Iso.refl _)
 
 /-- The tensor product of `quasicoherentDerivedMonoidal` is `quasicoherentDerivedTensor`. -/
@@ -134,10 +136,10 @@ theorem quasicoherentDerivedMonoidal_associator_hom_hom
       ((smallEtaleDerivedTensorProduct B S hS X).associatorGeneral K.obj L.obj M.obj).hom := by
   let := smallEtaleDerivedMonoidal X
   have := qcohDerived_isMonoidal X
-  have h := congrArg (fun g => g.hom) (reseat_associator (quasicoherentDerivedTensorIso X)
+  have h := congrArg (fun g => g.hom) (CategoryTheory.MonoidalCategory.reseat_associator (quasicoherentDerivedTensorIso X)
     (U := derivedStructureSheaf B S hS X.obj X.property) (Iso.refl _) K L M)
   refine h.trans ?_
-  simp only [reseatIso, Iso.app_hom, Iso.app_inv, quasicoherentDerivedTensorIso_hom_app_app,
+  simp only [CategoryTheory.MonoidalCategory.reseatIso, Iso.app_hom, Iso.app_inv, quasicoherentDerivedTensorIso_hom_app_app,
     quasicoherentDerivedTensorIso_inv_app_app]
   dsimp only [quasicoherentDerivedTensor, liftBifunctor, curriedTensor_obj_obj,
     ObjectProperty.lift_obj_obj, Functor.comp_obj, ObjectProperty.ι_obj]
@@ -154,12 +156,12 @@ theorem quasicoherentDerivedMonoidal_leftUnitor_hom_hom
   have := qcohDerived_isMonoidal X
   have h : (@MonoidalCategoryStruct.leftUnitor _ _
       (quasicoherentDerivedMonoidal X).toMonoidalCategoryStruct K).hom =
-      ((reseatIso (quasicoherentDerivedTensorIso X)
+      ((CategoryTheory.MonoidalCategory.reseatIso (quasicoherentDerivedTensorIso X)
           (derivedStructureSheaf B S hS X.obj X.property) K).inv ≫
         ((Iso.refl (derivedStructureSheaf B S hS X.obj X.property)).inv ⊗ₘ 𝟙 K)) ≫ (λ_ K).hom := by
     rfl
   refine (congrArg (fun g => g.hom) h).trans ?_
-  simp only [reseatIso, Iso.app_inv, quasicoherentDerivedTensorIso_inv_app_app, Iso.refl_inv,
+  simp only [CategoryTheory.MonoidalCategory.reseatIso, Iso.app_inv, quasicoherentDerivedTensorIso_inv_app_app, Iso.refl_inv,
     id_tensorHom_id]
   exact congrArg (fun g => g.hom)
     ((Category.id_comp _ =≫ (λ_ K).hom).trans (Category.id_comp (λ_ K).hom))
@@ -175,12 +177,12 @@ theorem quasicoherentDerivedMonoidal_rightUnitor_hom_hom
   have := qcohDerived_isMonoidal X
   have h : (@MonoidalCategoryStruct.rightUnitor _ _
       (quasicoherentDerivedMonoidal X).toMonoidalCategoryStruct K).hom =
-      ((reseatIso (quasicoherentDerivedTensorIso X) K
+      ((CategoryTheory.MonoidalCategory.reseatIso (quasicoherentDerivedTensorIso X) K
           (derivedStructureSheaf B S hS X.obj X.property)).inv ≫
         (𝟙 K ⊗ₘ (Iso.refl (derivedStructureSheaf B S hS X.obj X.property)).inv)) ≫ (ρ_ K).hom := by
     rfl
   refine (congrArg (fun g => g.hom) h).trans ?_
-  simp only [reseatIso, Iso.app_inv, quasicoherentDerivedTensorIso_inv_app_app, Iso.refl_inv,
+  simp only [CategoryTheory.MonoidalCategory.reseatIso, Iso.app_inv, quasicoherentDerivedTensorIso_inv_app_app, Iso.refl_inv,
     id_tensorHom_id]
   exact congrArg (fun g => g.hom)
     ((Category.id_comp _ =≫ (ρ_ K).hom).trans (Category.id_comp (ρ_ K).hom))
@@ -198,10 +200,11 @@ def quasicoherentDerivedExactPairing (K K' : QuasicoherentDerivedCategory.{u, u}
     @ExactPairing.ofFullyFaithful _ _ _ _ _ _ (QcohDerived B S hS X).ι _ _ _ K K' p
   @ExactPairing.ofFullyFaithful _ _ _ _ (quasicoherentDerivedMonoidal X)
     (ObjectProperty.fullMonoidalSubcategory _) (𝟭 _)
-    (reseatMonoidal (quasicoherentDerivedTensorIso X)
+    (CategoryTheory.MonoidalCategory.reseatMonoidal (quasicoherentDerivedTensorIso X)
         (U := derivedStructureSheaf B S hS X.obj X.property)
       (Iso.refl _)) _ _ K K' p₁
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

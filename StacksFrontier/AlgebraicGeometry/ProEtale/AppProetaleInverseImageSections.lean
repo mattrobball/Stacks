@@ -43,28 +43,30 @@ sections cover `Z_app`, the inverse image along `i` preserves all limits.
 * [Stacks Project, Tag 09BK](https://stacks.math.columbia.edu/tag/09BK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t w v u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 namespace AppProetale
 
-variable {S : Scheme.{u}} [IsAffine S]
+variable {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
 
 /-- A covering sieve of an object of `S_app` with w-contractible ring of global sections
 contains a finite family which is jointly surjective on underlying schemes. -/
 theorem exists_finite_jointlySurjective_of_mem {W : AppProetale S}
     (hW : ProetaleWContractible.IsWContractible.{u, u} Γ(W.obj.left, ⊤)) {R : Sieve W}
-    (hR : R ∈ (inclusion S).inducedTopology (Scheme.ProEt.topology S) W) :
+    (hR : R ∈ (inclusion S).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology S) W) :
     ∃ (n : ℕ) (T : ULift.{u} (Fin n) → AppProetale S) (f : ∀ k, T k ⟶ W),
       (∀ k, R (f k)) ∧ ∀ x : W.obj.left, ∃ k y, (f k).hom.left y = x := by
   have := appInclusion_isDenseSubsite S (hasAppCover S)
-  have hR' := ((inclusion S).functorPushforward_mem_iff _ (Scheme.ProEt.topology S)).mpr hR
-  have : IsAffine W.obj.left := W.property.1
+  have hR' := ((inclusion S).functorPushforward_mem_iff _ (AlgebraicGeometry.Scheme.ProEt.topology S)).mpr hR
+  have : AlgebraicGeometry.IsAffine W.obj.left := W.property.1
   obtain ⟨n, U, f, hdec, hf, hR''⟩ :=
     Scheme.ProEt.exists_clopenDecomposition_of_isWContractible W.obj hW _ hR'
   choose T g h hg hfac using hR''
@@ -88,15 +90,15 @@ sheaf.** Let `φ : P ⟶ Q` be a locally injective and locally surjective morphi
 sets on `S_app`, with `Q` a sheaf and `P` taking finite coproducts to products. Then `φ` is
 bijective on sections over every object whose ring of global sections is w-contractible. -/
 theorem bijective_app_of_isWContractible {P Q : (AppProetale S)ᵒᵖ ⥤ Type t} (φ : P ⟶ Q)
-    [Presheaf.IsLocallyInjective ((inclusion S).inducedTopology (Scheme.ProEt.topology S)) φ]
-    [Presheaf.IsLocallySurjective ((inclusion S).inducedTopology (Scheme.ProEt.topology S)) φ]
-    (hQ : Presieve.IsSheaf ((inclusion S).inducedTopology (Scheme.ProEt.topology S)) Q)
+    [Presheaf.IsLocallyInjective ((inclusion S).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology S)) φ]
+    [Presheaf.IsLocallySurjective ((inclusion S).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology S)) φ]
+    (hQ : Presieve.IsSheaf ((inclusion S).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology S)) Q)
     (hP : ∀ {ι : Type u} [Finite ι] {T : ι → AppProetale S} {V : AppProetale S}
       {g : ∀ k, T k ⟶ V}, IsColimit (Cofan.mk V g) →
       Function.Bijective (fun x : P.obj (op V) ↦ fun k ↦ P.map (g k).op x))
     {W : AppProetale S} (hW : ProetaleWContractible.IsWContractible.{u, u} Γ(W.obj.left, ⊤)) :
     Function.Bijective (φ.app (op W)) := by
-  let J := (inclusion S).inducedTopology (Scheme.ProEt.topology S)
+  let J := (inclusion S).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology S)
   constructor
   · intro x y hxy
     obtain ⟨n, T, f, hfE, hsurj⟩ := exists_finite_jointlySurjective_of_mem hW
@@ -134,7 +136,7 @@ theorem exists_isWContractible_cover (A : AppProetale S) :
     ∃ (V : AppProetale S) (p : V ⟶ A),
       ProetaleWContractible.IsWContractible.{u, u} Γ(V.obj.left, ⊤) ∧
         Sieve.ofArrows (fun _ : PUnit.{u + 1} ↦ V) (fun _ ↦ p) ∈
-          (inclusion S).inducedTopology (Scheme.ProEt.topology S) A := by
+          (inclusion S).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology S) A := by
   classical
   obtain ⟨D, _, f, hff, hind, hwd⟩ := exists_faithfullyFlat_ind_etale_wContractible Γ(A.obj.left, ⊤)
   let r : Γ(A.obj.left, ⊤) ⟶ CommRingCat.of D := CommRingCat.ofHom f
@@ -149,8 +151,8 @@ theorem exists_isWContractible_cover (A : AppProetale S) :
     ObjectProperty.homMk (Under.homMk (U := ((appGamma S).obj (op A)).obj) (V := B.obj) r rfl) ≫
       (appGammaObjIso S B).inv
   let p : V ⟶ A := (appGammaPreimage S g).unop
-  have : IsAffine A.obj.left := A.property.1
-  have : IsAffine V.obj.left := V.property.1
+  have : AlgebraicGeometry.IsAffine A.obj.left := A.property.1
+  have : AlgebraicGeometry.IsAffine V.obj.left := V.property.1
   have hp : p.hom.left.appTop = g.hom.right :=
     Stacks.Smooth.homEquivOfIsAffine.apply_symm_apply _
   have hbij : Function.Bijective (appGammaObjIso S B).inv.hom.right.hom :=
@@ -160,12 +162,12 @@ theorem exists_isWContractible_cover (A : AppProetale S) :
     rw [hp]
     exact RingHom.FaithfullyFlat.stableUnderComposition _ _ hff
       (RingHom.FaithfullyFlat.of_bijective hbij)
-  have hsurj : Surjective p.hom.left :=
-    ((Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine p.hom.left).mpr hffp).2
+  have hsurj : AlgebraicGeometry.Surjective p.hom.left :=
+    ((AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine p.hom.left).mpr hffp).2
   refine ⟨V, p, ProetaleWContractible.isWContractible_of_isWeaklyContractible
-    (Spec (CommRingCat.of D)) (((ProetaleWContractible.main_theorem D).out 1 2).mp hwd), ?_⟩
+    (AlgebraicGeometry.Spec (CommRingCat.of D)) (((ProetaleWContractible.main_theorem D).out 1 2).mp hwd), ?_⟩
   have := appInclusion_isDenseSubsite S (hasAppCover S)
-  refine ((inclusion S).functorPushforward_mem_iff _ (Scheme.ProEt.topology S)).mp ?_
+  refine ((inclusion S).functorPushforward_mem_iff _ (AlgebraicGeometry.Scheme.ProEt.topology S)).mp ?_
   rw [Sieve.functorPushforward_ofArrows]
   refine Scheme.ProEt.ofArrows_mem_topology_of_isAffine (fun _ : PUnit.{u + 1} ↦ V.obj)
     (fun _ ↦ p.hom) 1 (fun _ ↦ PUnit.unit) (fun _ ↦ ⊤) (fun _ ↦ by
@@ -176,8 +178,8 @@ theorem exists_isWContractible_cover (A : AppProetale S) :
 
 /-- `S_app` has enough objects with w-contractible ring of global sections. -/
 theorem hasEnoughObjects_isWContractible :
-    ((inclusion S).inducedTopology (Scheme.ProEt.topology S)).HasEnoughObjects
-      (fun V : AppProetale S ↦ ProetaleWContractible.IsWContractible.{u, u} Γ(V.obj.left, ⊤)) :=
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects ((inclusion S).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology S))
+      (fun V : AppProetale S ↦ ProetaleWContractible.IsWContractible.{u, u} Γ(V.obj.left, ⊤))) :=
   fun A ↦ by
     obtain ⟨V, p, hV, hp⟩ := exists_isWContractible_cover A
     exact ⟨PUnit, fun _ ↦ V, fun _ ↦ p, hp, fun _ ↦ hV⟩
@@ -194,7 +196,7 @@ over every object satisfying `B` form a limit cone. -/
 theorem isLimit_of_isLimit_mapCone_sheafSections {A : Type*} [Category* A]
     {FA : A → A → Type*} {CA : A → Type*} [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)]
     [ConcreteCategory A FA] [(forget A).ReflectsIsomorphisms] [J.HasSheafCompose (forget A)]
-    (hB : J.HasEnoughObjects B) {K : Type*}
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B)) {K : Type*}
     [Category* K] [HasLimitsOfShape K A] {F : K ⥤ Sheaf J A} (c : Cone F)
     (hc : ∀ U : C, B U → Nonempty (IsLimit (((sheafSections J A).obj (op U)).mapCone c))) :
     Nonempty (IsLimit c) := by
@@ -211,10 +213,10 @@ theorem isLimit_of_isLimit_mapCone_sheafSections {A : Type*} [Category* A]
     have := hφ U hU
     exact ConcreteCategory.bijective_of_isIso _
   have : Sheaf.IsLocallyInjective φ :=
-    Presheaf.isLocallyInjective_of_hasEnoughObjects_injective J φ.hom hB
+    CategoryTheory.Presheaf.isLocallyInjective_of_hasEnoughObjects_injective J φ.hom hB
       fun U hU ↦ (hbij U hU).injective
   have : Sheaf.IsLocallySurjective φ :=
-    Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective J φ.hom hB
+    CategoryTheory.Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective J φ.hom hB
       fun U hU ↦ (hbij U hU).surjective
   have : IsIso φ := (Sheaf.isLocallyBijective_iff_isIso φ).mp ⟨inferInstance, inferInstance⟩
   exact ⟨IsLimit.ofPointIso L⟩
@@ -225,27 +227,27 @@ end Limits
 
 section ClosedImmersion
 
-variable {Z X : Scheme.{u}} [IsAffine X] [IsAffine Z] (i : Z ⟶ X) [IsClosedImmersion i]
+variable {Z X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
   (Λ : Type v) [CommRing Λ]
 
 /-- The inverse image along a closed immersion of affine schemes on the sites of affine
 ind-étale objects: the sheafification of the presheaf `V ↦ 𝓕(v(V))`, for `v` the lift of
 Stacks 09BK. -/
 def appInverseImage :
-    Sheaf ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X))
+    Sheaf ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X))
         (ModuleCat.{max (u + 1) v w} Λ) ⥤
-      Sheaf ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z))
+      Sheaf ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z))
         (ModuleCat.{max (u + 1) v w} Λ) :=
-  sheafToPresheaf ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X)) _ ⋙
+  sheafToPresheaf ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X)) _ ⋙
     (Functor.whiskeringLeft _ _ _).obj (appLift i).op ⋙
-    presheafToSheaf ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z))
+    presheafToSheaf ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z))
       (ModuleCat.{max (u + 1) v w} Λ)
 
 /-- Base change along `i` is continuous for the induced topologies on the sites of affine
 ind-étale objects of `X` and `Z`. -/
 instance : (appBaseChange i).IsContinuous
-    ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X))
-    ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z)) :=
+    ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X))
+    ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z)) :=
   appBaseChange_isContinuous i _ _ (appInclusion_isDenseSubsite X (hasAppCover X))
     (appInclusion_isDenseSubsite Z (hasAppCover Z))
 
@@ -254,15 +256,15 @@ along base change. -/
 def appInverseImageAdjunction :
     appInverseImage.{w} i Λ ⊣
       (appBaseChange i).sheafPushforwardContinuous (ModuleCat.{max (u + 1) v w} Λ)
-        ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X))
-        ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z)) :=
+        ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X))
+        ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z)) :=
   Adjunction.restrictFullyFaithful
     (((appLiftAdjunction i).op.whiskerLeft (ModuleCat.{max (u + 1) v w} Λ)).comp
       (sheafificationAdjunction
-        ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z))
+        ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z))
         (ModuleCat.{max (u + 1) v w} Λ)))
     (fullyFaithfulSheafToPresheaf
-      ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X)) _)
+      ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X)) _)
     (Functor.FullyFaithful.id _) (Iso.refl _) (Iso.refl _)
 
 attribute [local instance] ModuleCat.hasLimitsOfSize in
@@ -275,43 +277,43 @@ change followed by restriction to `X_app`. -/
 def proetaleModuleInverseImageCompRestrictionIso :
     proetaleModuleInverseImage.{u, v, w} i Λ ⋙
         (AppProetale.inclusion Z).sheafPushforwardContinuous (ModuleCat.{max (u + 1) v w} Λ)
-          ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z))
-          (Scheme.ProEt.topology Z) ≅
+          ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z))
+          (AlgebraicGeometry.Scheme.ProEt.topology Z) ≅
       (AppProetale.inclusion X).sheafPushforwardContinuous (ModuleCat.{max (u + 1) v w} Λ)
-          ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X))
-          (Scheme.ProEt.topology X) ⋙ appInverseImage.{w} i Λ := by
+          ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X))
+          (AlgebraicGeometry.Scheme.ProEt.topology X) ⋙ appInverseImage.{w} i Λ := by
   have := appInclusion_isDenseSubsite X (hasAppCover X)
   have := appInclusion_isDenseSubsite Z (hasAppCover Z)
   have : HasLimitsOfSize.{u, u + 1} (ModuleCat.{max (u + 1) v w} Λ) :=
     ModuleCat.hasLimitsOfSize.{u, u + 1, max (u + 1) v w, v}
   let A := ModuleCat.{max (u + 1) v w} Λ
   let RX := (AppProetale.inclusion X).sheafPushforwardContinuous A
-    ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X)) (Scheme.ProEt.topology X)
+    ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X)) (AlgebraicGeometry.Scheme.ProEt.topology X)
   let RZ := (AppProetale.inclusion Z).sheafPushforwardContinuous A
-    ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z)) (Scheme.ProEt.topology Z)
+    ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z)) (AlgebraicGeometry.Scheme.ProEt.topology Z)
   let eX := RX.asEquivalence
   let eZ := RZ.asEquivalence
   let SG := (Scheme.proetaleBaseChange i).sheafPushforwardContinuous A
-    (Scheme.ProEt.topology X) (Scheme.ProEt.topology Z)
+    (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Z)
   let Su := (appBaseChange i).sheafPushforwardContinuous A
-    ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X))
-    ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z))
+    ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X))
+    ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z))
   have : (AppProetale.inclusion X ⋙ Scheme.proetaleBaseChange i).IsContinuous
-      ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X))
-      (Scheme.ProEt.topology Z) :=
-    Functor.isContinuous_comp _ _ _ (Scheme.ProEt.topology X) _
+      ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X))
+      (AlgebraicGeometry.Scheme.ProEt.topology Z) :=
+    Functor.isContinuous_comp _ _ _ (AlgebraicGeometry.Scheme.ProEt.topology X) _
   let PFG := (AppProetale.inclusion X ⋙ Scheme.proetaleBaseChange i).sheafPushforwardContinuous
-    A ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X))
-    (Scheme.ProEt.topology Z)
+    A ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X))
+    (AlgebraicGeometry.Scheme.ProEt.topology Z)
   have c1 : SG ⋙ RX ≅ PFG :=
     Functor.sheafPushforwardContinuousComp' (eFG := Iso.refl _) (A := A)
-      (J := ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X)))
-      (K := Scheme.ProEt.topology X) (L := Scheme.ProEt.topology Z)
+      (J := ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X)))
+      (K := AlgebraicGeometry.Scheme.ProEt.topology X) (L := AlgebraicGeometry.Scheme.ProEt.topology Z)
   have c2 : RZ ⋙ Su ≅ PFG :=
     Functor.sheafPushforwardContinuousComp' (eFG := eqToIso (appBaseChange_comp_inclusion i))
-      (A := A) (J := ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X)))
-      (K := ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z)))
-      (L := Scheme.ProEt.topology Z)
+      (A := A) (J := ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X)))
+      (K := ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z)))
+      (L := AlgebraicGeometry.Scheme.ProEt.topology Z)
   -- the right adjoint of the left side is `eZ.inverse ⋙ SG`, that of the right side
   -- `Su ⋙ eX.inverse`
   have key : eZ.inverse ⋙ SG ≅ Su ⋙ eX.inverse :=
@@ -330,57 +332,57 @@ the sections over `W` of the presheaf `V ↦ 𝓖(v(V))`, which takes finite cop
 since `v` preserves them and `𝓖` is a sheaf. -/
 def appInverseImageSectionsIso (W : AppProetale Z)
     (hW : ProetaleWContractible.IsWContractible.{u, u} Γ(W.obj.left, ⊤)) :
-    (sheafSections ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X))
+    (sheafSections ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X))
         (ModuleCat.{max (u + 1) v w} Λ)).obj (op ((appLift i).obj W)) ≅
       appInverseImage.{w} i Λ ⋙
-        (sheafSections ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z))
+        (sheafSections ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z))
           (ModuleCat.{max (u + 1) v w} Λ)).obj (op W) := by
   let A := ModuleCat.{max (u + 1) v w} Λ
-  let τ : (sheafSections ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X))
+  let τ : (sheafSections ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X))
         A).obj (op ((appLift i).obj W)) ⟶
       appInverseImage.{w} i Λ ⋙
-        (sheafSections ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z))
+        (sheafSections ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z))
           A).obj (op W) :=
-    { app G := (toSheafify ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z))
+    { app G := (toSheafify ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z))
         ((appLift i).op ⋙ G.obj)).app (op W)
       naturality G G' f := congrArg (fun η ↦ η.app (op W))
         (toSheafify_naturality ((AppProetale.inclusion Z).inducedTopology
-          (Scheme.ProEt.topology Z)) (Functor.whiskerLeft (appLift i).op f.hom)) }
+          (AlgebraicGeometry.Scheme.ProEt.topology Z)) (Functor.whiskerLeft (appLift i).op f.hom)) }
   have : ∀ G, IsIso (τ.app G) := fun G ↦ by
     let P := (appLift i).op ⋙ G.obj
     have hinj := Stacks.ConstantSheaf.isLocallyInjective_toSheafify_moduleCat.{u, u + 1, max v w, v}
-      ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z)) Λ P
+      ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z)) Λ P
     have hsurj :=
       Stacks.ConstantSheaf.isLocallySurjective_toSheafify_moduleCat.{u, u + 1, max v w, v}
-        ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z)) Λ P
+        ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z)) Λ P
     have : Presheaf.IsLocallyInjective
-        ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z))
+        ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z))
         (Functor.whiskerRight (toSheafify
-          ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z)) P) (forget A)) :=
+          ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z)) P) (forget A)) :=
       (Presheaf.isLocallyInjective_forget_iff _ _).mpr hinj
     have : Presheaf.IsLocallySurjective
-        ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z))
+        ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z))
         (Functor.whiskerRight (toSheafify
-          ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z)) P) (forget A)) :=
+          ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z)) P) (forget A)) :=
       (Presheaf.isLocallySurjective_iff_whisker_forget _ _).mp hsurj
     have hQ : Presieve.IsSheaf
-        ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z))
-        (sheafify ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z)) P ⋙
+        ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z))
+        (sheafify ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z)) P ⋙
           forget A) :=
       (isSheaf_iff_isSheaf_of_type _ _).mp
-        ((sheafCompose ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z))
+        ((sheafCompose ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z))
           (forget A)).obj ((presheafToSheaf
-            ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z)) A).obj
+            ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z)) A).obj
               P)).property
     have hG : Presieve.IsSheaf
-        ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X)) (G.obj ⋙ forget A) :=
+        ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X)) (G.obj ⋙ forget A) :=
       (isSheaf_iff_isSheaf_of_type _ _).mp ((sheafCompose
-        ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X)) (forget A)).obj
+        ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X)) (forget A)).obj
           G).property
     have := (appLiftAdjunction i).leftAdjoint_preservesColimits
     have hb := AppProetale.bijective_app_of_isWContractible.{max (u + 1) v w}
       (Functor.whiskerRight (toSheafify
-        ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z)) P) (forget A)) hQ
+        ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z)) P) (forget A)) hQ
       (fun {ι} _ {T} {V} {g} hc ↦ AppProetale.bijective_map_cofan_inj_of_isSheaf (G.obj ⋙ forget A)
         hG ((isColimitMapCoconeCofanMkEquiv (appLift i) T g) (isColimitOfPreserves _ hc))) hW
     have : IsIso ((forget A).map (τ.app G)) := (isIso_iff_bijective _).mpr hb
@@ -402,10 +404,10 @@ theorem preservesLimitsOfShape_appInverseImage (K : Type*) [Category* K]
   refine (isLimit_of_isLimit_mapCone_sheafSections
     (AppProetale.hasEnoughObjects_isWContractible (S := Z)) _ fun W hW ↦ ?_).some
   have h1 : IsLimit (((sheafSections
-      ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X)) A).obj
+      ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X)) A).obj
         (op ((appLift i).obj W))).mapCone (limit.cone F)) :=
     isLimitOfPreserves (sheafToPresheaf
-      ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X)) A ⋙
+      ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X)) A ⋙
         (evaluation _ A).obj (op ((appLift i).obj W)))
       (limit.isLimit F)
   exact ⟨IsLimit.mapConeEquiv (appInverseImageSectionsIso.{w} i Λ W hW) h1⟩
@@ -424,7 +426,7 @@ theorem preservesLimitsOfShape_proetaleModuleInverseImage_of_isClosedImmersion (
   have := preservesLimitsOfShape_appInverseImage.{w} i Λ K
   let RZ := (AppProetale.inclusion Z).sheafPushforwardContinuous
     (ModuleCat.{max (u + 1) v w} Λ)
-    ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z)) (Scheme.ProEt.topology Z)
+    ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z)) (AlgebraicGeometry.Scheme.ProEt.topology Z)
   have : PreservesLimitsOfShape K (proetaleModuleInverseImage.{u, v, w} i Λ ⋙ RZ) :=
     preservesLimitsOfShape_of_natIso (proetaleModuleInverseImageCompRestrictionIso.{w} i Λ).symm
   exact preservesLimitsOfShape_of_reflects_of_preserves _ RZ
@@ -434,3 +436,4 @@ end ClosedImmersion
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

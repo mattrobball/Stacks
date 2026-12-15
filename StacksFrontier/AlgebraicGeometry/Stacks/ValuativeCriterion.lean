@@ -47,9 +47,10 @@ reducible transparency.
 * [Stacks Project, Tag 0CLM](https://stacks.math.columbia.edu/tag/0CLM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Bicategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Bicategory
 
 universe u w u₁ u₂ v₁ v₂
 
@@ -165,7 +166,7 @@ theorem lower_compat
   have e2 : α₁.hom.toNatTrans.app (k₂.hom.toFunctor.obj A)
         ≫ F.hom.toFunctor.map (𝟙 _)
       = α₁.hom.toNatTrans.app (k₂.hom.toFunctor.obj A) := by
-    rw [Functor.map_id]
+    rw [CategoryTheory.Functor.map_id]
     exact Category.comp_id _
   refine Eq.trans (congrArg
     (fun t => y.hom.toFunctor.map (a₁.hom.toFunctor.map (c₂.hom.toNatTrans.app A)
@@ -392,11 +393,11 @@ theorem exists_of_rebase (q : ValuativeSquare B S hS f)
         (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
     (hk : k.hom.toFunctor = Over.map genericOver)
     (commute : (j ≫ a) ⟶ (k ≫ q.j))
-    (dotted : Nonempty (DottedArrow (k ≫ q.x) j f.hom (a ≫ q.y)
+    (dotted : Nonempty (CategoryTheory.DottedArrow (k ≫ q.x) j f.hom (a ≫ q.y)
       ((α_ j a q.y).inv ≫ (commute ▷ q.y) ≫ (α_ k q.j q.y).hom ≫ (k ◁ q.γ) ≫
         (α_ k q.x f.hom).inv))) :
     ∃ e : q.DominatingExtension,
-      Nonempty (DottedArrow (e.k ≫ q.x) e.j f.hom (e.a ≫ q.y) e.inducedGamma) := by
+      Nonempty (CategoryTheory.DottedArrow (e.k ≫ q.x) e.j f.hom (e.a ≫ q.y) e.inducedGamma) := by
   subst hwg
   subst hw
   exact ⟨{ R' := R₂, K' := K₂, ringMap := ringMap, fieldMap := fieldMap,
@@ -419,7 +420,7 @@ passage to a dominating valuation ring. -/
 abbrev Existence (f : 𝒳 ⟶ 𝒴) : Prop :=
   ∀ q : ValuativeSquare B S hS f,
     ∃ e : q.DominatingExtension,
-      Nonempty (DottedArrow (e.k ≫ q.x) e.j f.hom (e.a ≫ q.y) e.inducedGamma)
+      Nonempty (CategoryTheory.DottedArrow (e.k ≫ q.x) e.j f.hom (e.a ≫ q.y) e.inducedGamma)
 
 end ValuativeCriterion
 
@@ -444,7 +445,7 @@ is the extended generic point of `q`, and its special point is the diagonal of `
 @[implicit_reducible]
 noncomputable def compUpper (q : ValuativeSquare B S hS (f ≫ g))
     (e₁ : (compRight B S hS q).DominatingExtension)
-    (d₁ : DottedArrow (e₁.k ≫ (compRight B S hS q).x) e₁.j g.hom
+    (d₁ : CategoryTheory.DottedArrow (e₁.k ≫ (compRight B S hS q).x) e₁.j g.hom
       (e₁.a ≫ (compRight B S hS q).y) e₁.inducedGamma) :
     ValuativeSquare B S hS f where
   R := e₁.R'
@@ -531,7 +532,7 @@ theorem valuativeCriterionExistence_comp
       (specMap_ofHom_comp e₁.fieldMap e₂.fieldMap).symm
   · exact comp_hom_toFunctor_eq_over_map B S hS e₂.a_canonical e₁.a_canonical
   · exact comp_hom_toFunctor_eq_over_map B S hS e₂.k_canonical e₁.k_canonical
-  · refine ⟨DottedArrow.ofLowerUpper _ _ _ _ _ _
+  · refine ⟨CategoryTheory.DottedArrow.ofLowerUpper _ _ _ _ _ _
       { a := e₂.a ≫ d₁.a
         α := e₂.inducedGamma ≫ ((α_ e₂.k e₁.k q.x).inv ▷ f.hom)
         β := (α_ e₂.a e₁.a q.y).hom ≫ (e₂.a ◁ d₁.β) ≫ (α_ e₂.a d₁.a g.hom).inv
@@ -540,7 +541,7 @@ theorem valuativeCriterionExistence_comp
         α := d₂.α ≫ (α_ e₂.k e₁.k q.x).inv
         β := d₂.β
         compat := ?_ }⟩
-    · exact CatFiberedInGroupoids.lower_compat e₂.j e₂.a e₂.k e₁.j e₁.a e₁.k q.j q.x q.y
+    · exact CategoryTheory.CatFiberedInGroupoids.lower_compat e₂.j e₂.a e₂.k e₁.j e₁.a e₁.k q.j q.x q.y
         f.hom g.hom e₂.commute e₁.commute q.γ d₁.a d₁.α d₁.β d₁.compat
     · refine Eq.trans (congrArg
         (fun t => t ≫ ((α_ e₂.k e₁.k q.x).inv ▷ f.hom)) d₂.compat) ?_
@@ -552,3 +553,4 @@ theorem valuativeCriterionExistence_comp
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

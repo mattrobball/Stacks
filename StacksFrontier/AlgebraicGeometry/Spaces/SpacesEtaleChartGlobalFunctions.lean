@@ -87,15 +87,17 @@ comparison of the two structure sheaves across it, which the source does not sep
 * [Stacks Project, Tag 03G6](https://stacks.math.columbia.edu/tag/03G6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Pullback of global functions, read at an étale chart -/
 
@@ -113,7 +115,7 @@ theorem globalFunctionsMap_val_chart {U V : AlgebraicSpaces B S hS} (f : V ⟶ U
       ((SmallEtale.inclusion B S hS V.obj).obj WV).hom ≫ f.hom)
     (s : globalFunctions' B S hS U.obj) :
     (globalFunctionsMap B S hS f s).val (op WV) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ψ).op).hom (s.val (op WU)) := by
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ψ).op).hom (s.val (op WU)) := by
   have key : ∀ (Y : AlgebraicSpaces B S hS) (W : SmallEtale B S hS Y.obj)
       (t : globalFunctions' B S hS Y.obj),
       ((globalFunctionsChartEquiv B S hS Y).val t).val
@@ -122,7 +124,7 @@ theorem globalFunctionsMap_val_chart {U V : AlgebraicSpaces B S hS} (f : V ⟶ U
         ((globalFunctionsChartEquiv B S hS Y).property t)) (op W)
   let h : (CostructuredArrow.map f.hom).obj ((SmallEtale.inclusion B S hS V.obj).obj WV) ⟶
       (SmallEtale.inclusion B S hS U.obj).obj WU := CostructuredArrow.homMk ψ hψ
-  have hcompat : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ψ).op).hom
+  have hcompat : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ψ).op).hom
         (((globalFunctionsChartEquiv B S hS U).val s).val
           (op ((SmallEtale.inclusion B S hS U.obj).obj WU))) =
       ((globalFunctionsChartEquiv B S hS U).val s).val
@@ -202,3 +204,4 @@ def comparisonStructureSheafIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

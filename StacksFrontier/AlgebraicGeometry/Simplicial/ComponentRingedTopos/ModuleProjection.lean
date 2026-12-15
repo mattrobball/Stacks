@@ -86,6 +86,7 @@ transparency.
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -95,7 +96,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.SheafOfModules.Tensor
 
 universe u
@@ -208,13 +209,13 @@ theorem componentRestrictionTensorIso_inv_naturality_right (A : (S.totalRingedTo
           ((S.componentModulesRestriction O n).map f) := by
     change ((sheafTensor (S.componentRingedTopos O n).O).map
         ((S.componentModulesRestriction O n).map (𝟙 A))).app _ ≫ _ = _
-    simp only [Functor.prod_obj, Functor.prod_map, Functor.map_id, NatTrans.id_app,
+    simp only [Functor.prod_obj, Functor.prod_map, CategoryTheory.Functor.map_id, NatTrans.id_app,
       Category.id_comp]
   have e₂ : (Functor.uncurry.obj (sheafTensor (S.totalRingedTopos O).O)).map
         ((𝟙 A, f) : (A, M) ⟶ (A, N)) =
       ((sheafTensor (S.totalRingedTopos O).O).obj A).map f := by
     change ((sheafTensor (S.totalRingedTopos O).O).map (𝟙 A)).app _ ≫ _ = _
-    simp only [Functor.map_id, NatTrans.id_app, Category.id_comp]
+    simp only [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp]
   have h := (S.componentRestrictionTensorIso O n).inv.naturality
     (X := (A, M)) (Y := (A, N)) (𝟙 A, f)
   simp only [Functor.comp_map, e₁, e₂] at h
@@ -308,3 +309,4 @@ def moduleProjection
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

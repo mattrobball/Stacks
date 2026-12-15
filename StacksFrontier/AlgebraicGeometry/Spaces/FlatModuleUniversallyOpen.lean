@@ -36,15 +36,17 @@ quasi-coherent, of finite type, of full support and flat over `Y`. Then `f` is u
 * [Stacks Project, Tag 042S](https://stacks.math.columbia.edu/tag/042S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Full support on charts -/
@@ -71,7 +73,7 @@ theorem universallyOpen_map_chartDiagram_of_isFlatOver_of_fullSupport
   have := locallyOfFinitePresentation_chartDiagram B S hS hf d
   have := hqc d.U
   have := hft d.U
-  exact _root_.AlgebraicGeometry.universallyOpen_of_isFlatOver_of_supp_eq_univ
+  exact universallyOpen_of_isFlatOver_of_supp_eq_univ
     ((BigFppfOver.toScheme B S hS).map d.g) (chartModule B S hS hX F d.U) (hsupp d.U) (hflat d)
 
 /-! ### Cancelling a morphism surjective on points -/
@@ -99,11 +101,11 @@ theorem universallyOpen_of_universallyOpen_comp {X' : (BigFppfOver B S hS)ᵒᵖ
     UniversallyOpen B S hS f := by
   subst hk
   intro Z hZ g
-  have hsurj : Function.Surjective (pointsMap B S hS (pullback (pullback.snd g f) p)
+  have hsurj : Function.Surjective (pointsMap B S hS (Limits.pullback (pullback.snd g f) p)
       (pullback.fst (pullback.snd g f) p)) :=
     surjective_pointsMap_of_isPullback B S hS
       (IsPullback.of_hasPullback (pullback.snd g f) p).flip hp
-  have hcomp : IsOpenMap (pointsMap B S hS (pullback (pullback.snd g f) p)
+  have hcomp : IsOpenMap (pointsMap B S hS (Limits.pullback (pullback.snd g f) p)
       (pullback.fst (pullback.snd g f) p ≫ pullback.fst g f)) :=
     isOpenMap_pointsMap_of_comp_isIso B S hS (pullbackLeftPullbackSndIso g f p).hom
       (pullbackLeftPullbackSndIso_hom_fst g f p) (hkopen Z hZ g)
@@ -151,3 +153,4 @@ theorem universallyOpen_of_isFlatOver_of_fullSupport
 end AlgebraicGeometry.Space
 
 end
+end Stacks

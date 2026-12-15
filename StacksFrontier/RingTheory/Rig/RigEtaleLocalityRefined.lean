@@ -18,10 +18,11 @@ public import StacksFrontier.Topology.Algebra.AdicTopology.LocalPropertiesRefine
   étale localizations, descends along faithfully flat ones and is preserved by finite products.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Filter
-open scoped Topology
+open _root_.CategoryTheory Filter
+open scoped _root_.Topology
 
 namespace Rig
 
@@ -135,3 +136,4 @@ public theorem rigEtale_isLocalNoetherian'
 end Rig
 
 end
+end Stacks

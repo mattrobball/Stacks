@@ -68,6 +68,7 @@ identifies it with `D`, which is legitimate because `D` is `p`-adically complete
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Crystalline
@@ -327,3 +328,4 @@ end TorsionExample
 end Crystalline
 
 end
+end Stacks

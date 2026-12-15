@@ -61,7 +61,7 @@ namespace Stacks.Flatness
 /-- The ideal sheaves cutting out the closed subschemes that are of finite presentation over
 `X` and contain the closed subscheme cut out by `K`. -/
 abbrev FinitePresentationSubscheme {X : Scheme.{u}} (K : X.IdealSheafData) :=
-  {J : X.IdealSheafData // FinitePresentation J.subschemeι ∧ J ≤ K}
+  {J : X.IdealSheafData // AlgebraicGeometry.FinitePresentation J.subschemeι ∧ J ≤ K}
 
 /-- The inverse system over `X` of all finite-presentation closed subschemes containing the
 closed subscheme cut out by `K`. -/

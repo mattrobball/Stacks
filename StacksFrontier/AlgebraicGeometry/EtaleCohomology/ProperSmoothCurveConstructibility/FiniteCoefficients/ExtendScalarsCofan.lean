@@ -77,7 +77,7 @@ abbrev zmodToInt (G : Sheaf J (ModuleCat.{w} (ZMod ℓ))) : Sheaf J (ModuleCat.{
 
 /-- **`𝒢 ⊗_ℤ Λ̲`**, the extension of scalars along `ℤ → Λ` of a sheaf of `ℤ/ℓ`-modules. -/
 abbrev zmodExtendScalars (G : Sheaf J (ModuleCat.{w} (ZMod ℓ))) : Sheaf J (ModuleCat.{w} Λ) :=
-  (extendScalarsSheaf.{w} J ℤ Λ (Int.castRingHom Λ)).obj (zmodToInt J ℓ G)
+  (CategoryTheory.extendScalarsSheaf.{w} J ℤ Λ (Int.castRingHom Λ)).obj (zmodToInt J ℓ G)
 
 /-- The `i`-th summand of the underlying abelian sheaf of `𝒢 ⊗_ℤ Λ̲`: the unit
 `𝒢 ⟶ 𝒢 ⊗_ℤ Λ̲` followed by multiplication by `e`. -/
@@ -86,7 +86,7 @@ abbrev zmodExtendScalarsInj (G : Sheaf J (ModuleCat.{w} (ZMod ℓ))) (e : Λ) :
       (sheafCompose J (forget₂ (ModuleCat.{w} Λ) AddCommGrpCat.{w})).obj
         (zmodExtendScalars J Λ ℓ G) :=
   (sheafCompose J (forget₂ (ModuleCat.{w} ℤ) AddCommGrpCat.{w})).map
-      ((extendScalarsSheafAdj.{w} J ℤ Λ (Int.castRingHom Λ)).unit.app (zmodToInt J ℓ G)) ≫
+      ((CategoryTheory.extendScalarsSheafAdj.{w} J ℤ Λ (Int.castRingHom Λ)).unit.app (zmodToInt J ℓ G)) ≫
     (sheafCompose J (forget₂ (ModuleCat.{w} Λ) AddCommGrpCat.{w})).map
       (e • 𝟙 (zmodExtendScalars J Λ ℓ G))
 
@@ -154,11 +154,11 @@ def isColimitExtendScalarsSheafCofan (G : Sheaf J (ModuleCat.{w} (ZMod ℓ))) {�
   refine Eq.trans ?_ key.symm
   ext U m
   have hu := congrArg (fun φ ↦ (φ.app U).hom m)
-    (extendScalarsSheafAdj_unit_app_val.{w} J ℤ Λ (Int.castRingHom Λ) (zmodToInt J ℓ G))
+    (CategoryTheory.extendScalarsSheafAdj_unit_app_val.{w} J ℤ Λ (Int.castRingHom Λ) (zmodToInt J ℓ G))
   simp only [Functor.comp_obj, NatTrans.comp_app, Functor.whiskerRight_app,
     Adjunction.whiskerRight_unit_app_app] at hu
   change ((e i • 𝟙 (zmodExtendScalars J Λ ℓ G)).hom.app U).hom
-      ((((extendScalarsSheafAdj.{w} J ℤ Λ (Int.castRingHom Λ)).unit.app
+      ((((CategoryTheory.extendScalarsSheafAdj.{w} J ℤ Λ (Int.castRingHom Λ)).unit.app
         (zmodToInt J ℓ G)).hom.app U).hom m) = ((toSheafify J P).app U).hom _
   rw [hu]
   change e i • ((toSheafify J P).app U).hom ((1 : Λ) ⊗ₜ[ℤ,Int.castRingHom Λ] m) =
@@ -197,7 +197,7 @@ def zmodExtendScalarsDesc (G : Sheaf J (ModuleCat.{w} (ZMod ℓ))) {H : Sheaf J 
     (ψ : (sheafCompose J (forget₂ (ModuleCat.{w} (ZMod ℓ)) AddCommGrpCat.{w})).obj G ⟶
       (sheafCompose J (forget₂ (ModuleCat.{w} Λ) AddCommGrpCat.{w})).obj H) :
     zmodExtendScalars J Λ ℓ G ⟶ H :=
-  ((extendScalarsSheafAdj.{w} J ℤ Λ (Int.castRingHom Λ)).homEquiv _ _).symm
+  ((CategoryTheory.extendScalarsSheafAdj.{w} J ℤ Λ (Int.castRingHom Λ)).homEquiv _ _).symm
     (zmodToIntHom J Λ ℓ G ψ)
 
 omit [HasWeakSheafify J AddCommGrpCat.{w}]
@@ -212,14 +212,14 @@ theorem zmodExtendScalarsInj_comp_zmodExtendScalarsDesc (G : Sheaf J (ModuleCat.
         (sheafCompose J (forget₂ (ModuleCat.{w} Λ) AddCommGrpCat.{w})).map
           (zmodExtendScalarsDesc J Λ ℓ G ψ) =
       ψ ≫ (sheafCompose J (forget₂ (ModuleCat.{w} Λ) AddCommGrpCat.{w})).map (e • 𝟙 H) := by
-  have h₂ := (extendScalarsSheafAdj.{w} J ℤ Λ (Int.castRingHom Λ)).homEquiv_unit
+  have h₂ := (CategoryTheory.extendScalarsSheafAdj.{w} J ℤ Λ (Int.castRingHom Λ)).homEquiv_unit
     (zmodToInt J ℓ G) H (zmodExtendScalarsDesc J Λ ℓ G ψ)
   rw [zmodExtendScalarsDesc, Equiv.apply_symm_apply] at h₂
   ext1
   ext U m
   change ((zmodExtendScalarsDesc J Λ ℓ G ψ).hom.app U).hom
       (e • (show (zmodExtendScalars J Λ ℓ G).obj.obj U from
-        (((extendScalarsSheafAdj.{w} J ℤ Λ (Int.castRingHom Λ)).unit.app
+        (((CategoryTheory.extendScalarsSheafAdj.{w} J ℤ Λ (Int.castRingHom Λ)).unit.app
           (zmodToInt J ℓ G)).hom.app U).hom m)) =
       e • (show H.obj.obj U from (ψ.hom.app U).hom m)
   rw [map_smul]

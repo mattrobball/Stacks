@@ -80,9 +80,11 @@ of this is Mathlib's `Algebra.IsEffective.of_faithfullyFlat`.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 namespace Module.Descent
+open scoped _root_.Module
 
 variable (R : Type*) [CommRing R] (S : Type*) [CommRing S] [Algebra R S]
 variable (N : Type*) [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
@@ -516,3 +518,4 @@ theorem surjective_of_forall_one_tmul_mem_range (f : M →ₗ[R] M')
 end Image
 
 end Module.Descent
+end Stacks

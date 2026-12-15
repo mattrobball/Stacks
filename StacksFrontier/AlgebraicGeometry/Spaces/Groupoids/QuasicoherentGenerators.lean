@@ -46,15 +46,17 @@ of the canonical cocone.
 * [Stacks Project, Tag 0441](https://stacks.math.columbia.edu/tag/0441)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasicoherentModule
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS} {G : GroupoidInAlgebraicSpaces B S hS A}
 
 /-- The subobjects of a quasi-coherent module on a groupoid in algebraic spaces that are
@@ -118,3 +120,4 @@ theorem exists_generating_family (G : GroupoidInAlgebraicSpaces B S hS A)
 end AlgebraicGeometry.Space.QuasicoherentModule
 
 end
+end Stacks

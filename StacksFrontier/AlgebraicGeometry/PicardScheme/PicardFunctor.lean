@@ -86,21 +86,21 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable (B : BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : B.obj hX ⟶ B.obj hS)
 
 /-! ### Functoriality of the base change -/
 
 /-- The base change of the identity of a test scheme is the identity of `X_T`. -/
 @[simp]
-theorem baseChangeMap_id (T : BigFppfOver B S hS) :
+theorem baseChangeMap_id (T : AlgebraicGeometry.BigFppfOver B S hS) :
     baseChangeMap B hX hS f (𝟙 T) = 𝟙 (baseChange B hX hS f T) := by
   simp only [baseChangeMap, Over.id_left]
   exact pullback.map_id
 
 /-- The base change of a composite of morphisms of test schemes is the composite of the base
 changes. -/
-theorem baseChangeMap_comp {T U V : BigFppfOver B S hS} (g : T ⟶ U) (h : U ⟶ V) :
+theorem baseChangeMap_comp {T U V : AlgebraicGeometry.BigFppfOver B S hS} (g : T ⟶ U) (h : U ⟶ V) :
     baseChangeMap B hX hS f (g ≫ h) =
       baseChangeMap B hX hS f g ≫ baseChangeMap B hX hS f h := by
   simp only [baseChangeMap, Over.comp_left, Functor.map_comp]
@@ -111,28 +111,28 @@ theorem baseChangeMap_comp {T U V : BigFppfOver B S hS} (g : T ⟶ U) (h : U ⟶
 
 /-- The Picard group `Pic(X_T)` of the base change of `X ⟶ S` along a test scheme `T`: the
 group of isomorphism classes of invertible modules on `X ×_S T`. -/
-abbrev picardAt (T : BigFppfOver B S hS) : Type (u + 1) :=
+abbrev picardAt (T : AlgebraicGeometry.BigFppfOver B S hS) : Type (u + 1) :=
   Stacks.Picard.ofScheme (baseChange B hX hS f T)
 
 /-- Pullback of Picard classes along a morphism `g : T ⟶ U` of test schemes: pullback along the
 transition map `X_T ⟶ X_U` of the two base changes. -/
-abbrev picardMap {T U : BigFppfOver B S hS} (g : T ⟶ U) :
+abbrev picardMap {T U : AlgebraicGeometry.BigFppfOver B S hS} (g : T ⟶ U) :
     picardAt B hX hS f U → picardAt B hX hS f T :=
   Stacks.Picard.schemePullbackClass (baseChangeMap B hX hS f g)
 
 /-- Pullback of Picard classes along a morphism of test schemes is additive. -/
-theorem picardMap_add {T U : BigFppfOver B S hS} (g : T ⟶ U) (x y : picardAt B hX hS f U) :
+theorem picardMap_add {T U : AlgebraicGeometry.BigFppfOver B S hS} (g : T ⟶ U) (x y : picardAt B hX hS f U) :
     picardMap B hX hS f g (x + y) = picardMap B hX hS f g x + picardMap B hX hS f g y :=
   Stacks.Picard.schemePullbackClass_add _ x y
 
 /-- Pullback of Picard classes along a morphism of test schemes, as a homomorphism of abelian
 groups. -/
-abbrev picardMapHom {T U : BigFppfOver B S hS} (g : T ⟶ U) :
+abbrev picardMapHom {T U : AlgebraicGeometry.BigFppfOver B S hS} (g : T ⟶ U) :
     picardAt B hX hS f U →+ picardAt B hX hS f T :=
   Stacks.Picard.schemePullbackClassHom (baseChangeMap B hX hS f g)
 
 /-- Pullback of Picard classes along the identity of a test scheme is the identity. -/
-theorem picardMap_id (T : BigFppfOver B S hS) (x : picardAt B hX hS f T) :
+theorem picardMap_id (T : AlgebraicGeometry.BigFppfOver B S hS) (x : picardAt B hX hS f T) :
     picardMap B hX hS f (𝟙 T) x = x := by
   change Stacks.Picard.schemePullbackClass (baseChangeMap B hX hS f (𝟙 T)) x = x
   rw [baseChangeMap_id]
@@ -140,7 +140,7 @@ theorem picardMap_id (T : BigFppfOver B S hS) (x : picardAt B hX hS f T) :
 
 /-- Pullback of Picard classes along a composite of morphisms of test schemes is the composite
 of the pullbacks. -/
-theorem picardMap_comp {T U V : BigFppfOver B S hS} (g : T ⟶ U) (h : U ⟶ V)
+theorem picardMap_comp {T U V : AlgebraicGeometry.BigFppfOver B S hS} (g : T ⟶ U) (h : U ⟶ V)
     (x : picardAt B hX hS f V) :
     picardMap B hX hS f (g ≫ h) x = picardMap B hX hS f g (picardMap B hX hS f h x) := by
   change Stacks.Picard.schemePullbackClass (baseChangeMap B hX hS f (g ≫ h)) x = _
@@ -151,19 +151,19 @@ theorem picardMap_comp {T U V : BigFppfOver B S hS} (g : T ⟶ U) (h : U ⟶ V)
 whose fppf sheafification is the Picard functor. Its action on a morphism of test schemes is
 pullback of Picard classes. -/
 @[stacks 0B9L "the presheaf of Picard groups of the base changes"]
-def picardPresheaf : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1) where
+def picardPresheaf : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1) where
   obj T := picardAt B hX hS f T.unop
   map g := TypeCat.ofHom (picardMap B hX hS f g.unop)
   map_id T := ConcreteCategory.hom_ext _ _ (picardMap_id B hX hS f T.unop)
   map_comp g h := ConcreteCategory.hom_ext _ _ (picardMap_comp B hX hS f h.unop g.unop)
 
 /-- The value of the presheaf at a test scheme is the Picard group of the base change. -/
-theorem picardPresheaf_obj (T : BigFppfOver B S hS) :
+theorem picardPresheaf_obj (T : AlgebraicGeometry.BigFppfOver B S hS) :
     (picardPresheaf B hX hS f).obj (Opposite.op T) = picardAt B hX hS f T :=
   rfl
 
 /-- The action of the presheaf on a morphism of test schemes is pullback of Picard classes. -/
-theorem picardPresheaf_map {T U : BigFppfOver B S hS} (g : T ⟶ U) :
+theorem picardPresheaf_map {T U : AlgebraicGeometry.BigFppfOver B S hS} (g : T ⟶ U) :
     (picardPresheaf B hX hS f).map (Opposite.op g) = TypeCat.ofHom (picardMap B hX hS f g) :=
   rfl
 
@@ -173,26 +173,26 @@ theorem picardPresheaf_map {T U : BigFppfOver B S hS} (g : T ⟶ U) :
 morphism `f : X ⟶ S` of a big fppf site: the fppf sheafification of the presheaf
 `T ↦ Pic(X_T)` of isomorphism classes of invertible modules on the base changes of `X`. -/
 @[stacks 0B9L "the Picard functor", sga "6 X 2.4" "definition of Pic_{X/S}", sga "6 XIII 3.1"]
-def picardFunctor : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1) :=
-  sheafify (BigFppfOver.topology B S hS) (picardPresheaf B hX hS f)
+def picardFunctor : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1) :=
+  sheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) (picardPresheaf B hX hS f)
 
 /-- The canonical map from the presheaf of Picard groups of the base changes to the Picard
 functor: the unit of the sheafification. It sends the class of an invertible module on `X_T` to
 its class in `Pic_{X/S}(T)`. -/
 def toPicardFunctor : picardPresheaf B hX hS f ⟶ picardFunctor B hX hS f :=
-  toSheafify (BigFppfOver.topology B S hS) (picardPresheaf B hX hS f)
+  toSheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) (picardPresheaf B hX hS f)
 
 /-- The Picard functor is an fppf sheaf. -/
 theorem isSheaf_picardFunctor :
-    Presheaf.IsSheaf (BigFppfOver.topology B S hS) (picardFunctor B hX hS f) :=
-  ((presheafToSheaf (BigFppfOver.topology B S hS)
+    Presheaf.IsSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) (picardFunctor B hX hS f) :=
+  ((presheafToSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS)
     (Type (u + 1))).obj (picardPresheaf B hX hS f)).property
 
 /-! ### The group law on the values of the Picard functor -/
 
 /-- The presheaf `T ↦ Pic(X_T)` read as a presheaf of abelian groups: its values are the Picard
 groups of the base changes and its restriction maps are pullback of Picard classes. -/
-def picardAddPresheaf : (BigFppfOver B S hS)ᵒᵖ ⥤ AddCommGrpCat.{u + 1} where
+def picardAddPresheaf : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ AddCommGrpCat.{u + 1} where
   obj T := AddCommGrpCat.of (picardAt B hX hS f T.unop)
   map g := AddCommGrpCat.ofHom (picardMapHom B hX hS f g.unop)
   map_id T := by
@@ -211,41 +211,41 @@ theorem picardAddPresheaf_comp_forget :
 /-- The Picard functor formed in abelian groups: the fppf sheafification of the presheaf of
 Picard groups of the base changes, taken in abelian groups rather than in sets. -/
 @[sga "6 XIII 3.1", sga "7 IX 12.1"]
-def picardAddFunctor : (BigFppfOver B S hS)ᵒᵖ ⥤ AddCommGrpCat.{u + 1} :=
-  sheafify (BigFppfOver.topology B S hS) (picardAddPresheaf B hX hS f)
+def picardAddFunctor : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ AddCommGrpCat.{u + 1} :=
+  sheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) (picardAddPresheaf B hX hS f)
 
 /-- The canonical map from the presheaf of Picard groups of the base changes to the Picard
 functor formed in abelian groups: the unit of the sheafification taken in abelian groups. -/
 def toPicardAddFunctor : picardAddPresheaf B hX hS f ⟶ picardAddFunctor B hX hS f :=
-  toSheafify (BigFppfOver.topology B S hS) (picardAddPresheaf B hX hS f)
+  toSheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) (picardAddPresheaf B hX hS f)
 
 /-- The Picard functor is the presheaf of sets underlying the Picard functor formed in abelian
 groups: fppf sheafification commutes with forgetting the group law. -/
 def picardFunctorIsoPicardAddFunctor :
     picardFunctor B hX hS f ≅ picardAddFunctor B hX hS f ⋙ forget AddCommGrpCat.{u + 1} :=
-  sheafifyComposeIso (BigFppfOver.topology B S hS) (forget AddCommGrpCat.{u + 1})
+  sheafifyComposeIso (AlgebraicGeometry.BigFppfOver.topology B S hS) (forget AddCommGrpCat.{u + 1})
     (picardAddPresheaf B hX hS f)
 
 /-- The group law on a value of the Picard functor, transported from the Picard functor formed
 in abelian groups. -/
-instance instAddCommGroupPicardFunctorObj (T : BigFppfOver B S hS) :
+instance instAddCommGroupPicardFunctorObj (T : AlgebraicGeometry.BigFppfOver B S hS) :
     AddCommGroup ((picardFunctor B hX hS f).obj (Opposite.op T)) :=
   ((picardFunctorIsoPicardAddFunctor B hX hS f).app (Opposite.op T)).toEquiv.addCommGroup
 
 /-- The comparison with the Picard functor formed in abelian groups carries the canonical map
 from the Picard group of a base change to the sheafification unit of the latter. -/
-theorem picardFunctorIsoPicardAddFunctor_hom_app_toPicardFunctor (T : BigFppfOver B S hS)
+theorem picardFunctorIsoPicardAddFunctor_hom_app_toPicardFunctor (T : AlgebraicGeometry.BigFppfOver B S hS)
     (x : picardAt B hX hS f T) :
     (picardFunctorIsoPicardAddFunctor B hX hS f).hom.app (Opposite.op T)
         ((toPicardFunctor B hX hS f).app (Opposite.op T) x) =
       (toPicardAddFunctor B hX hS f).app (Opposite.op T) x :=
   ConcreteCategory.congr_hom (NatTrans.congr_app
-    (sheafComposeIso_hom_fac (BigFppfOver.topology B S hS) (forget AddCommGrpCat.{u + 1})
+    (sheafComposeIso_hom_fac (AlgebraicGeometry.BigFppfOver.topology B S hS) (forget AddCommGrpCat.{u + 1})
       (picardAddPresheaf B hX hS f)) (Opposite.op T)) x
 
 /-- A value of the Picard functor is isomorphic, as an abelian group, to the corresponding
 value of the Picard functor formed in abelian groups. -/
-def picardFunctorAddEquiv (T : BigFppfOver B S hS) :
+def picardFunctorAddEquiv (T : AlgebraicGeometry.BigFppfOver B S hS) :
     (picardFunctor B hX hS f).obj (Opposite.op T) ≃+
       (picardAddFunctor B hX hS f).obj (Opposite.op T) where
   toFun := ((picardFunctorIsoPicardAddFunctor B hX hS f).app (Opposite.op T)).toEquiv
@@ -257,7 +257,7 @@ def picardFunctorAddEquiv (T : BigFppfOver B S hS) :
 /-- The comparison of a value of the Picard functor with the corresponding value of the Picard
 functor formed in abelian groups carries the canonical map from the Picard group of a base
 change to the sheafification unit. -/
-theorem picardFunctorAddEquiv_toPicardFunctor (T : BigFppfOver B S hS)
+theorem picardFunctorAddEquiv_toPicardFunctor (T : AlgebraicGeometry.BigFppfOver B S hS)
     (x : picardAt B hX hS f T) :
     picardFunctorAddEquiv B hX hS f T
         ((toPicardFunctor B hX hS f).app (Opposite.op T) x) =
@@ -266,7 +266,7 @@ theorem picardFunctorAddEquiv_toPicardFunctor (T : BigFppfOver B S hS)
 
 /-- The canonical map from the Picard group of a base change to the Picard functor sends the
 trivial class to zero. -/
-theorem toPicardFunctor_app_zero (T : BigFppfOver B S hS) :
+theorem toPicardFunctor_app_zero (T : AlgebraicGeometry.BigFppfOver B S hS) :
     (toPicardFunctor B hX hS f).app (Opposite.op T) (0 : picardAt B hX hS f T) = 0 := by
   apply (picardFunctorAddEquiv B hX hS f T).injective
   rw [map_zero, picardFunctorAddEquiv_toPicardFunctor]
@@ -274,7 +274,7 @@ theorem toPicardFunctor_app_zero (T : BigFppfOver B S hS) :
 
 /-- The canonical map from the Picard group of a base change to the Picard functor is
 additive. -/
-theorem toPicardFunctor_app_add (T : BigFppfOver B S hS) (x y : picardAt B hX hS f T) :
+theorem toPicardFunctor_app_add (T : AlgebraicGeometry.BigFppfOver B S hS) (x y : picardAt B hX hS f T) :
     (toPicardFunctor B hX hS f).app (Opposite.op T) (x + y) =
       (toPicardFunctor B hX hS f).app (Opposite.op T) x +
         (toPicardFunctor B hX hS f).app (Opposite.op T) y := by
@@ -285,21 +285,21 @@ theorem toPicardFunctor_app_add (T : BigFppfOver B S hS) (x y : picardAt B hX hS
 
 /-- The canonical map `Pic(X_T) → Pic_{X/S}(T)` from the Picard group of a base change to the
 Picard functor, as a homomorphism of abelian groups. -/
-def toPicardFunctorHom (T : BigFppfOver B S hS) :
+def toPicardFunctorHom (T : AlgebraicGeometry.BigFppfOver B S hS) :
     picardAt B hX hS f T →+ (picardFunctor B hX hS f).obj (Opposite.op T) where
   toFun := (toPicardFunctor B hX hS f).app (Opposite.op T)
   map_zero' := toPicardFunctor_app_zero B hX hS f T
   map_add' := toPicardFunctor_app_add B hX hS f T
 
 /-- The canonical map `Pic(X_T) → Pic_{X/S}(T)` is the sheafification unit on elements. -/
-theorem toPicardFunctorHom_apply (T : BigFppfOver B S hS) (x : picardAt B hX hS f T) :
+theorem toPicardFunctorHom_apply (T : AlgebraicGeometry.BigFppfOver B S hS) (x : picardAt B hX hS f T) :
     toPicardFunctorHom B hX hS f T x = (toPicardFunctor B hX hS f).app (Opposite.op T) x :=
   rfl
 
 /-- The canonical map to the Picard functor commutes with restriction along a morphism of test
 schemes: pulling a Picard class of `X_U` back to `X_T` and then taking its class in the Picard
 functor is restricting its class along `T ⟶ U`. -/
-theorem toPicardFunctor_app_naturality {T U : BigFppfOver B S hS} (g : T ⟶ U)
+theorem toPicardFunctor_app_naturality {T U : AlgebraicGeometry.BigFppfOver B S hS} (g : T ⟶ U)
     (x : picardAt B hX hS f U) :
     (toPicardFunctor B hX hS f).app (Opposite.op T) (picardMap B hX hS f g x) =
       (picardFunctor B hX hS f).map (Opposite.op g)

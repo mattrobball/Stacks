@@ -42,6 +42,7 @@ is triangulated and preserves `D_QCoh`, so the cone of `φ` is zero.
 * [Stacks Project, Tag 08F4](https://stacks.math.columbia.edu/tag/08F4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_commShift
@@ -58,13 +59,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **`Lc^*` along an étale surjection detects zero objects of `D(𝒪_Y)`**: the cohomology sheaves
 of `Lc^* E` are the pullbacks `c^* Hⁿ(E)`, and `c^*` detects zero modules. -/
@@ -87,7 +89,7 @@ surjective and `f : W ⟶ T` an affine morphism to an affine scheme `T`. -/
 theorem isIso_of_isIso_representedAffineDerivedSections_map
     {W Y : AlgebraicSpaces B S hS} (c : W ⟶ Y) (hc : IsEtale B S hS c.hom)
     (hsurj : IsSurjective B S hS c.hom) {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (f : W ⟶ schemeSpace T)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (f : W ⟶ schemeSpace T)
     (hf : IsAffineHom B S hS f.hom) {E F : spaceDerivedCategory B S hS Y} (φ : E ⟶ F)
     (hE : spaceQuasicoherentProp B S hS Y E) (hF : spaceQuasicoherentProp B S hS Y F)
     (h : IsIso ((representedAffineDerivedSections B S hS T).map
@@ -127,3 +129,4 @@ theorem isIso_of_isIso_representedAffineDerivedSections_map
 end AlgebraicGeometry.Space
 
 end
+end Stacks

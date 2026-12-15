@@ -44,29 +44,31 @@ quasi-coherence on the small étale site.
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- **A function killed by a surjective morphism into a quasi-compact scheme is nilpotent.**
 Its basic open has empty preimage, hence is empty. -/
-theorem Scheme.isNilpotent_of_appTop_eq_zero_of_surjective {Z Y : Scheme.{u}} [CompactSpace Y]
+theorem Scheme.isNilpotent_of_appTop_eq_zero_of_surjective {Z Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace Y]
     (i : Z ⟶ Y) (hi : Function.Surjective i) {x : Γ(Y, ⊤)} (hx : i.appTop x = 0) :
     IsNilpotent x := by
-  rw [Scheme.isNilpotent_iff_basicOpen_eq_bot]
+  rw [AlgebraicGeometry.Scheme.isNilpotent_iff_basicOpen_eq_bot]
   refine eq_bot_iff.2 fun y hy => ?_
   obtain ⟨z, rfl⟩ := hi y
   have hz : z ∈ i ⁻¹ᵁ Y.basicOpen x := hy
-  rw [Scheme.preimage_basicOpen_top, hx, Scheme.basicOpen_zero] at hz
+  rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top, hx, AlgebraicGeometry.Scheme.basicOpen_zero] at hz
   simp at hz
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A closed subscheme of an affine object of the site is an object of the site.** For an
 ideal `J` of global functions on an object `V` with affine underlying scheme, there is an
@@ -74,21 +76,21 @@ object `Z` with a morphism `ν : Z ⟶ V` which is a closed immersion of schemes
 The closed subscheme `V(J)` is of finite type and quasi-compact over `V`, so it lies in the
 site. -/
 theorem exists_siteObject_ofIdealTop {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) :
     ∃ (Z : BigFppfOver B S hS) (ν : Z ⟶ V),
       _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map ν) ∧
         RingHom.ker ((BigFppfOver.toScheme B S hS).map ν).appTop.hom = J := by
-  set ι := (Scheme.IdealSheafData.ofIdealTop J).subschemeι
+  set ι := (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop J).subschemeι
   obtain ⟨Z, ν, e, hν⟩ := exists_siteObject_toScheme_map_eq B S hS
     (contains_of_locallyOfFiniteType_of_quasiCompact B S hS ι) ι
   refine ⟨Z, ν, ?_, ?_⟩
   · rw [hν]
     infer_instance
-  · have h := Scheme.ker_of_isAffine ((BigFppfOver.toScheme B S hS).map ν)
-    rw [hν, Scheme.Hom.ker_comp_of_isIso, Scheme.IdealSheafData.ker_subschemeι] at h
+  · have h := AlgebraicGeometry.Scheme.ker_of_isAffine ((BigFppfOver.toScheme B S hS).map ν)
+    rw [hν, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι] at h
     rw [hν]
-    exact (Scheme.IdealSheafData.equivOfIsAffine.symm.injective h).symm
+    exact (AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine.symm.injective h).symm
 
 /-- **A thickening of an affine algebraic space admits finite-order stages.** Let `X` be an
 algebraic space over `S` and let `G ⊆ X` be a thickening whose underlying algebraic space is
@@ -115,29 +117,29 @@ theorem nonempty_thickeningStageSystem (X : AlgebraicSpaces B S hS)
   set t := hrep.fst' φ
   set s := hrep.snd φ
   have hpb : IsPullback (yoneda.map t) (yoneda.map s) φ φ := hrep.isPullback' φ
-  have hR : IsAffine (F.obj R) :=
+  have hR : AlgebraicGeometry.IsAffine (F.obj R) :=
     isAffine_of_isPullback_of_isThickening B S hS hG hGaff hV φ t s hpb
   have _ := hV
   have _ := hR
   set U := chartOfSurjectiveEtale B S hS X he
-  have _ : IsAffine (F.obj U.obj.left) := hV
+  have _ : AlgebraicGeometry.IsAffine (F.obj U.obj.left) := hV
   have htop : ∀ a : Ideal Γ(F.obj V, ⊤),
-      (Scheme.IdealSheafData.ofIdealTop a).ideal ⟨⊤, isAffineOpen_top _⟩ = a := fun a =>
-    Scheme.IdealSheafData.equivOfIsAffine.apply_symm_apply a
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop a).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = a := fun a =>
+    AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine.apply_symm_apply a
   have hofmono : ∀ a b : Ideal Γ(F.obj V, ⊤), a ≤ b →
-      Scheme.IdealSheafData.ofIdealTop a ≤ Scheme.IdealSheafData.ofIdealTop b := fun a b h =>
-    (map_le_map_iff (Scheme.IdealSheafData.equivOfIsAffine (X := F.obj V)).symm).2 h
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop a ≤ AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop b := fun a b h =>
+    (map_le_map_iff (AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine (X := F.obj V)).symm).2 h
   -- The ideal `N` of `G` on the chart.
   set N : Ideal Γ(F.obj V, ⊤) := RingHom.ker (F.map (G.property.2.rep.snd φ)).appTop.hom with hN
-  have hGker : chartKer B S hS X G φ = Scheme.IdealSheafData.ofIdealTop N :=
-    Scheme.ker_of_isAffine _
+  have hGker : chartKer B S hS X G φ = AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop N :=
+    AlgebraicGeometry.Scheme.ker_of_isAffine _
   -- `N` is nil.
   have hnil : N ≤ nilradical _ := by
     intro x hx
     have hsurjG : (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) F).presheaf G.val.ι :=
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F).presheaf G.val.ι :=
       (surjective_iff_pointsMap_surjective B S hS hG.1.1 X.property G.val.ι hG.1.2.rep).2 hG.2
-    have hsj : Surjective (F.map (G.property.2.rep.snd φ)) :=
+    have hsj : AlgebraicGeometry.Surjective (F.map (G.property.2.rep.snd φ)) :=
       hsurjG.property φ _ _ (G.property.2.rep.isPullback φ)
     exact Scheme.isNilpotent_of_appTop_eq_zero_of_surjective _ hsj.surj hx
   -- `s♯(N) · Γ(R) = t♯(N) · Γ(R)`.
@@ -145,7 +147,7 @@ theorem nonempty_thickeningStageSystem (X : AlgebraicSpaces B S hS)
     have h1 := comap_chartKer B S hS X G φ t (yoneda.map t ≫ φ) rfl
     have h2 := comap_chartKer B S hS X G φ s (yoneda.map t ≫ φ) hpb.w.symm
     rw [hGker, Stacks.AlgebraicGeometry.comap_ofIdealTop] at h1 h2
-    exact Scheme.IdealSheafData.equivOfIsAffine.symm.injective (h2.trans h1.symm)
+    exact AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine.symm.injective (h2.trans h1.symm)
   -- The closed subschemes `V(J)` of the chart and their images in `X`.
   choose Z ν hνci hνker using fun J : Ideal Γ(F.obj V, ⊤) =>
     exists_siteObject_ofIdealTop B S hS (V := V) J
@@ -153,7 +155,7 @@ theorem nonempty_thickeningStageSystem (X : AlgebraicSpaces B S hS)
     (J.map (F.map t).appTop.hom).comap (F.map s).appTop.hom with hK
   have hstage : ∀ J, chartKer B S hS X
       (schemeTheoreticImage B S hS (yoneda.map (ν J) ≫ φ) X.property) φ =
-        Scheme.IdealSheafData.ofIdealTop (K J) := by
+        AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (K J) := by
     intro J
     have _ := hνci J
     have h := definingIdealAt_schemeTheoreticImage_chart B S hS hV hR hs he hpb (ν J)
@@ -173,7 +175,7 @@ theorem nonempty_thickeningStageSystem (X : AlgebraicSpaces B S hS)
   let stage : Ind → ClosedSubspaces B S hS X.obj := fun i =>
     schemeTheoreticImage B S hS (yoneda.map (ν (J i)) ≫ φ) X.property
   have hchart : ∀ i, chartKer B S hS X (stage i) φ =
-      Scheme.IdealSheafData.ofIdealTop (K (J i)) := fun i => hstage (J i)
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (K (J i)) := fun i => hstage (J i)
   have hle_of : ∀ Z W : ClosedSubspaces B S hS X.obj,
       chartKer B S hS X W φ ≤ chartKer B S hS X Z φ → Z.val ≤ W.val := fun Z W h =>
     le_of_etaleChartKer_le_of_chart B S hS X Z W U hs h
@@ -212,15 +214,15 @@ theorem nonempty_thickeningStageSystem (X : AlgebraicSpaces B S hS)
       rw [hk, Ideal.zero_eq_bot]
     refine ⟨k, isNthOrderThickening_of_chartKer_pow_eq_bot B S hS hs he (stage i) hpts k ?_⟩
     rw [hchart]
-    have h : (Scheme.IdealSheafData.equivOfIsAffine (X := F.obj V)).symm (K (J i) ^ (k + 1)) =
+    have h : (AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine (X := F.obj V)).symm (K (J i) ^ (k + 1)) =
         ⊥ := by
-      rw [hKpow, ← Ideal.zero_eq_bot, map_zero, Scheme.IdealSheafData.zero_eq_bot]
+      rw [hKpow, ← Ideal.zero_eq_bot, map_zero, AlgebraicGeometry.Scheme.IdealSheafData.zero_eq_bot]
     rw [map_pow] at h
     exact h
   · change ⨆ i, chartKer B S hS X (stage i) φ = chartKer B S hS X G φ
     rw [hGker]
-    refine Scheme.IdealSheafData.ext_of_isAffine ?_
-    rw [Scheme.IdealSheafData.ideal_iSup, iSup_apply]
+    refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine ?_
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_iSup, iSup_apply]
     simp only [hchart, htop]
     refine le_antisymm (iSup_le fun i => (hK_le _).trans (hJ_le i)) fun n hn => ?_
     have h1 : (F.map s).appTop.hom n ∈ N.map (F.map t).appTop.hom :=
@@ -242,3 +244,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

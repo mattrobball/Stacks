@@ -50,17 +50,19 @@ of a branch of codimension at least two.
 * `AlgebraicGeometry.Space.ChartBranch.false_of_branches`: the configuration is impossible.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.ChartBranch
+open scoped _root_.AlgebraicGeometry
 
 open TwistedAffineLine
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {V E : BigFppfOver B S hS} (s t : E ⟶ V)
 
 /-- The set of points of the relation scheme which relate a point of `C` to a point outside
@@ -133,7 +135,7 @@ theorem isIdempotentElem_branchIdempotent :
   Scheme.isIdempotentElem_clopenIdempotent _ _
 
 /-- The idempotent of a preimage of the branch set. -/
-theorem appTop_branchIdempotent {T : Scheme.{u}} (f : T ⟶ (BigFppfOver.toScheme B S hS).obj E) :
+theorem appTop_branchIdempotent {T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ (BigFppfOver.toScheme B S hS).obj E) :
     f.appTop (branchIdempotent B S hS s t C hBC) =
       Scheme.clopenIdempotent (f ⁻¹' branchSet B S hS s t C) (hBC.preimage f.continuous) :=
   Scheme.appTop_clopenIdempotent _ _ _
@@ -152,23 +154,23 @@ theorem apply_eq_of_comp_eq {T : Over (B.inclusion.obj (B.obj hS))} {X Y : BigFp
       (BigFppfOver.toScheme B S hS).map f' (schemeHom B S hS r' p) := by
   have h' := congrArg (schemeHom B S hS) h
   rw [schemeHom_comp, schemeHom_comp] at h'
-  rw [← Scheme.Hom.comp_apply, h', Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h', AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- The idempotent of the empty set is zero. -/
-theorem clopenIdempotent_empty {X : Scheme.{u}} (h : IsClopen (∅ : Set X)) :
+theorem clopenIdempotent_empty {X : AlgebraicGeometry.Scheme.{u}} (h : IsClopen (∅ : Set X)) :
     Scheme.clopenIdempotent (∅ : Set X) h = 0 :=
   (Scheme.eq_of_isIdempotentElem_of_basicOpen_eq (Scheme.isIdempotentElem_clopenIdempotent _ h)
     (by change (0 : Γ(X, ⊤)) * 0 = 0; rw [mul_zero])
-    (by rw [Scheme.coe_basicOpen_clopenIdempotent, Scheme.basicOpen_zero]; rfl))
+    (by rw [Scheme.coe_basicOpen_clopenIdempotent, AlgebraicGeometry.Scheme.basicOpen_zero]; rfl))
 
 /-- The idempotent of a clopen set depends only on the set. -/
-theorem clopenIdempotent_congr {X : Scheme.{u}} {U U' : Set X} (h : U = U') (hU : IsClopen U)
+theorem clopenIdempotent_congr {X : AlgebraicGeometry.Scheme.{u}} {U U' : Set X} (h : U = U') (hU : IsClopen U)
     (hU' : IsClopen U') : Scheme.clopenIdempotent U hU = Scheme.clopenIdempotent U' hU' := by
   subst h; rfl
 
 /-- The idempotent of the symmetric difference of clopen sets `U` and `U'` is `e + e' - 2 e e'`,
 where `e` and `e'` are the idempotents of `U` and `U'`. -/
-theorem clopenIdempotent_symmDiff {X : Scheme.{u}} {U U' : Set X} (hU : IsClopen U)
+theorem clopenIdempotent_symmDiff {X : AlgebraicGeometry.Scheme.{u}} {U U' : Set X} (hU : IsClopen U)
     (hU' : IsClopen U') (h : IsClopen (symmDiff U U')) :
     Scheme.clopenIdempotent (symmDiff U U') h =
       Scheme.clopenIdempotent U hU + Scheme.clopenIdempotent U' hU' -
@@ -259,7 +261,7 @@ theorem pointsEquivScheme_symm_pointsMap {U W : BigFppfOver B S hS} (h : U ⟶ W
 
 section Main
 
-open Stack.AlgebraicStacks (affineSpaceChart affineSpaceChartHom)
+open _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks (affineSpaceChart affineSpaceChartHom)
 open _root_.AlgebraicGeometry.AffineSpace
 
 attribute [local instance] pointTopology
@@ -276,9 +278,9 @@ that near every point of `E` over `Y` the two projections agree. Then no point `
 has a strict chain `x' ⤳ x₁ ⤳ y` of length two. -/
 theorem false_of_branches {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hT : IsAlgebraicSpace B S hS T) (hcat : IsUniversallyCatenary B S hS T)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [hrel : Stacks.Groupoids.IsEtaleEquivalenceRelation (Space.relation B S hS s t)]
-    (hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map s))
+    (hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map s))
     (φ : yoneda.obj V ⟶ T) (hφ : IsLocallyOfFiniteType B S hS φ)
     (hinv : yoneda.map s ≫ φ = yoneda.map t ≫ φ)
     (hφsep : ∀ a b : (BigFppfOver.toScheme B S hS).obj V, b ⤳ a →
@@ -315,11 +317,11 @@ theorem false_of_branches {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (Space.relation B S hS (twistedSource B S hS s) (twistedTarget B S hS t e))).obj with hZ_def
   have hZ : IsAlgebraicSpace B S hS Z := isAlgebraicSpace_quotient_unconditional B S hS _ _
   -- The twisted line is decent.
-  have hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj P.U) :=
-    inferInstanceAs (IsAffine 𝔸(Idx; (BigFppfOver.toScheme B S hS).obj V))
-  have hsrc : QuasiCompact ((BigFppfOver.toScheme B S hS).map P.source) := by
-    change QuasiCompact (AffineSpace.map Idx σ)
-    exact MorphismProperty.of_isPullback (AffineSpace.isPullback_map _).flip hqc
+  have hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P.U) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine 𝔸(Idx; (BigFppfOver.toScheme B S hS).obj V))
+  have hsrc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map P.source) := by
+    change AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.AffineSpace.map Idx σ)
+    exact MorphismProperty.of_isPullback (isPullback_map _).flip hqc
   have hZqs := isAbsolutelyQuasiSeparated_of_presentation B S hS hZ P B.contains_terminal
     inferInstance hsrc
   have hZdec : IsDecentSpace B S hS Z :=
@@ -331,16 +333,16 @@ theorem false_of_branches {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       affineSpaceChartHom B S hS E 1 ≫ t := by
     ext1
     apply ObjectProperty.hom_ext
-    change (twist e ≫ AffineSpace.map Idx τ) ≫ 𝔸(Idx; (BigFppfOver.toScheme B S hS).obj V) ↘ _ =
+    change (twist e ≫ AlgebraicGeometry.AffineSpace.map Idx τ) ≫ 𝔸(Idx; (BigFppfOver.toScheme B S hS).obj V) ↘ _ =
       (𝔸(Idx; (BigFppfOver.toScheme B S hS).obj E) ↘ _) ≫ τ
-    rw [Category.assoc, AffineSpace.map_over, twist_over_assoc]
+    rw [Category.assoc, map_over, twist_over_assoc]
   have hsrcp : twistedSource B S hS s ≫ affineSpaceChartHom B S hS V 1 =
       affineSpaceChartHom B S hS E 1 ≫ s := by
     ext1
     apply ObjectProperty.hom_ext
-    change AffineSpace.map Idx σ ≫ 𝔸(Idx; (BigFppfOver.toScheme B S hS).obj V) ↘ _ =
+    change AlgebraicGeometry.AffineSpace.map Idx σ ≫ 𝔸(Idx; (BigFppfOver.toScheme B S hS).obj V) ↘ _ =
       (𝔸(Idx; (BigFppfOver.toScheme B S hS).obj E) ↘ _) ≫ σ
-    rw [AffineSpace.map_over]
+    rw [map_over]
   have hkk : yoneda.map (twistedTarget B S hS t e) ≫ k =
       yoneda.map (twistedSource B S hS s) ≫ k := by
     rw [hk, ← Category.assoc, ← Category.assoc, ← Functor.map_comp, ← Functor.map_comp, htgt,
@@ -360,7 +362,7 @@ theorem false_of_branches {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     refine isLocallyOfFiniteType_comp B S hS hUalg hValg hT _ _ ?_
       hφ
     rw [isLocallyOfFiniteType_yoneda_map_iff]
-    change LocallyOfFiniteType (𝔸(Idx; (BigFppfOver.toScheme B S hS).obj V) ↘ _)
+    change AlgebraicGeometry.LocallyOfFiniteType (𝔸(Idx; (BigFppfOver.toScheme B S hS).obj V) ↘ _)
     infer_instance
   have hflft : IsLocallyOfFiniteType B S hS f :=
     isLocallyOfFiniteType_of_exists_surjective_etale_source_chart B S hS
@@ -406,7 +408,7 @@ theorem false_of_branches {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       (congrArg (pointsMap B S hS (yoneda.obj V) φ)
         (pointsEquivScheme_symm_pointsMap B S hS (affineSpaceChartHom B S hS V 1) a))
   have hrelQ : ∀ a b, Q a = Q b → ∃ ρ : 𝔸(Idx; (BigFppfOver.toScheme B S hS).obj E),
-      (twist e ≫ AffineSpace.map Idx τ) ρ = a ∧ AffineSpace.map Idx σ ρ = b := by
+      (twist e ≫ AlgebraicGeometry.AffineSpace.map Idx τ) ρ = a ∧ AlgebraicGeometry.AffineSpace.map Idx σ ρ = b := by
     intro a b hab
     obtain ⟨r, hr1, hr2⟩ := (P.pointsRelation_iff _ _).2 hab
     refine ⟨pointsEquivScheme B S hS P.R r, ?_, ?_⟩
@@ -417,18 +419,18 @@ theorem false_of_branches {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       rw [Equiv.symm_apply_apply, hr2] at h
       exact ((pointsEquivScheme B S hS P.U).symm.injective h).symm
   have hrelQ' : ∀ ρ : 𝔸(Idx; (BigFppfOver.toScheme B S hS).obj E),
-      Q ((twist e ≫ AffineSpace.map Idx τ) ρ) = Q (AffineSpace.map Idx σ ρ) := by
+      Q ((twist e ≫ AlgebraicGeometry.AffineSpace.map Idx τ) ρ) = Q (AlgebraicGeometry.AffineSpace.map Idx σ ρ) := by
     intro ρ
     refine (P.pointsRelation_iff _ _).1 ⟨(pointsEquivScheme B S hS P.R).symm ρ, ?_, ?_⟩
     · exact pointsEquivScheme_symm_pointsMap B S hS P.target ρ
     · exact pointsEquivScheme_symm_pointsMap B S hS P.source ρ
-  have hπσ : ∀ ρ, π (AffineSpace.map Idx σ ρ) = σ (πE ρ) := by
+  have hπσ : ∀ ρ, π (AlgebraicGeometry.AffineSpace.map Idx σ ρ) = σ (πE ρ) := by
     intro ρ
-    rw [← Scheme.Hom.comp_apply, AffineSpace.map_over, Scheme.Hom.comp_apply]
-  have hπτ : ∀ ρ, π ((twist e ≫ AffineSpace.map Idx τ) ρ) = τ (πE ρ) := by
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, map_over, AlgebraicGeometry.Scheme.Hom.comp_apply]
+  have hπτ : ∀ ρ, π ((twist e ≫ AlgebraicGeometry.AffineSpace.map Idx τ) ρ) = τ (πE ρ) := by
     intro ρ
-    rw [← Scheme.Hom.comp_apply, Category.assoc, AffineSpace.map_over, twist_over_assoc,
-      Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Category.assoc, map_over, twist_over_assoc,
+      AlgebraicGeometry.Scheme.Hom.comp_apply]
   /- Facts about the fibres of the affine line over `V`. -/
   have hc_over : ∀ (c : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) v,
       π (constSection c v) = v := fun c v ↦ constSection_apply_over c v
@@ -436,7 +438,7 @@ theorem false_of_branches {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       (∀ r, π r = π p → p ⤳ r) →
         p ∈ (𝔸(Idx; (BigFppfOver.toScheme B S hS).obj V)).basicOpen
           (coord ((BigFppfOver.toScheme B S hS).obj V) c₀) := fun {p} h ↦
-    (h (constSection 1 (π p)) (hc_over _ _)).mem_open (Scheme.basicOpen _ _).isOpen
+    (h (constSection 1 (π p)) (hc_over _ _)).mem_open (AlgebraicGeometry.Scheme.basicOpen _ _).isOpen
       (constSection_one_mem_basicOpen_coord _)
   have hz0_ne : ∀ {p : 𝔸(Idx; (BigFppfOver.toScheme B S hS).obj V)} {v},
       π p = v → (∀ r, π r = v → p ⤳ r) → p ≠ constSection 0 v := by
@@ -461,35 +463,35 @@ theorem false_of_branches {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   have hgε0 : gε ⤳ constSection 0 ε := hgε _ (constSection_apply_over 0 ε)
   have hgε1 : gε ⤳ constSection 1 ε := hgε _ (constSection_apply_over 1 ε)
   have hσc : ∀ c : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤),
-      AffineSpace.map Idx σ (constSection (σ.appTop c) ε) = constSection c x := by
+      AlgebraicGeometry.AffineSpace.map Idx σ (constSection (σ.appTop c) ε) = constSection c x := by
     intro c
-    rw [← Scheme.Hom.comp_apply, constSection_comp_map, Scheme.Hom.comp_apply, hσε]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, constSection_comp_map, AlgebraicGeometry.Scheme.Hom.comp_apply, hσε]
   have hσ0 := hσc 0
   have hσ1 := hσc 1
   rw [map_zero] at hσ0
   rw [map_one] at hσ1
-  have hgx_eq : AffineSpace.map Idx σ gε = gx := by
-    have hA : AffineSpace.map Idx σ gε ⤳ constSection 0 x := by
-      rw [← hσ0]; exact hgε0.map (AffineSpace.map Idx σ).continuous
-    have hB : AffineSpace.map Idx σ gε ⤳ constSection 1 x := by
-      rw [← hσ1]; exact hgε1.map (AffineSpace.map Idx σ).continuous
-    have hπg : π (AffineSpace.map Idx σ gε) = x := by rw [hπσ, hgεπ, hσε]
+  have hgx_eq : AlgebraicGeometry.AffineSpace.map Idx σ gε = gx := by
+    have hA : AlgebraicGeometry.AffineSpace.map Idx σ gε ⤳ constSection 0 x := by
+      rw [← hσ0]; exact hgε0.map (AlgebraicGeometry.AffineSpace.map Idx σ).continuous
+    have hB : AlgebraicGeometry.AffineSpace.map Idx σ gε ⤳ constSection 1 x := by
+      rw [← hσ1]; exact hgε1.map (AlgebraicGeometry.AffineSpace.map Idx σ).continuous
+    have hπg : π (AlgebraicGeometry.AffineSpace.map Idx σ gε) = x := by rw [hπσ, hgεπ, hσε]
     exact (hfib hgxπ hπg hgx fun r hr ↦ specializes_of_specializes_two hA hB
       (constSection_zero_ne_one x) ((hc_over 0 x).trans hπg.symm) ((hc_over 1 x).trans hπg.symm) r
       (hr.trans hπg.symm)).symm
   have hmemT : ∀ c : Γ((BigFppfOver.toScheme B S hS).obj E, ⊤),
-      (twist e ≫ AffineSpace.map Idx τ) (constSection c ε) ∈
+      (twist e ≫ AlgebraicGeometry.AffineSpace.map Idx τ) (constSection c ε) ∈
           (𝔸(Idx; (BigFppfOver.toScheme B S hS).obj V)).basicOpen
             (coord ((BigFppfOver.toScheme B S hS).obj V) c₀) ↔
         ε ∈ ((BigFppfOver.toScheme B S hS).obj E).basicOpen (c + e * (1 - 2 * c)) := by
     intro c
-    rw [← Scheme.Hom.comp_apply]
-    change ε ∈ (constSection c ≫ twist e ≫ AffineSpace.map Idx τ) ⁻¹ᵁ
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply]
+    change ε ∈ (constSection c ≫ twist e ≫ AlgebraicGeometry.AffineSpace.map Idx τ) ⁻¹ᵁ
       (𝔸(Idx; (BigFppfOver.toScheme B S hS).obj V)).basicOpen
         (coord ((BigFppfOver.toScheme B S hS).obj V) c₀) ↔ _
-    rw [Scheme.preimage_basicOpen_top, constSection_twist_map, homOfVector_appTop_coord]
-  have hneT : (twist e ≫ AffineSpace.map Idx τ) (constSection 0 ε) ≠
-      (twist e ≫ AffineSpace.map Idx τ) (constSection 1 ε) := by
+    rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top, constSection_twist_map, homOfVector_appTop_coord]
+  have hneT : (twist e ≫ AlgebraicGeometry.AffineSpace.map Idx τ) (constSection 0 ε) ≠
+      (twist e ≫ AlgebraicGeometry.AffineSpace.map Idx τ) (constSection 1 ε) := by
     intro heq
     have h0 := hmemT 0
     rw [heq, hmemT 1] at h0
@@ -499,18 +501,18 @@ theorem false_of_branches {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     rw [hz, ho] at h0
     by_cases hεe : ε ∈ ((BigFppfOver.toScheme B S hS).obj E).basicOpen e
     · have h' := h0.2 hεe
-      rw [Scheme.mem_basicOpen_top, map_sub, map_one,
+      rw [AlgebraicGeometry.Scheme.mem_basicOpen_top, map_sub, map_one,
         (Scheme.germ_eq_one_iff_mem_basicOpen_of_isIdempotentElem he ε).2 hεe, sub_self] at h'
       exact not_isUnit_zero h'
     · refine hεe (h0.1 ?_)
-      rw [Scheme.mem_basicOpen_top, map_sub, map_one,
+      rw [AlgebraicGeometry.Scheme.mem_basicOpen_top, map_sub, map_one,
         Scheme.germ_eq_zero_of_isIdempotentElem_of_notMem he ε hεe, sub_zero]
       exact isUnit_one
-  have hgx'_eq : (twist e ≫ AffineSpace.map Idx τ) gε = gx' := by
-    have hA := hgε0.map (twist e ≫ AffineSpace.map Idx τ).continuous
-    have hB := hgε1.map (twist e ≫ AffineSpace.map Idx τ).continuous
-    have hπg : π ((twist e ≫ AffineSpace.map Idx τ) gε) = x' := by rw [hπτ, hgεπ, hτε]
-    have hπc : ∀ c, π ((twist e ≫ AffineSpace.map Idx τ) (constSection c ε)) = x' := by
+  have hgx'_eq : (twist e ≫ AlgebraicGeometry.AffineSpace.map Idx τ) gε = gx' := by
+    have hA := hgε0.map (twist e ≫ AlgebraicGeometry.AffineSpace.map Idx τ).continuous
+    have hB := hgε1.map (twist e ≫ AlgebraicGeometry.AffineSpace.map Idx τ).continuous
+    have hπg : π ((twist e ≫ AlgebraicGeometry.AffineSpace.map Idx τ) gε) = x' := by rw [hπτ, hgεπ, hτε]
+    have hπc : ∀ c, π ((twist e ≫ AlgebraicGeometry.AffineSpace.map Idx τ) (constSection c ε)) = x' := by
       intro c
       rw [hπτ]
       change τ ((𝔸(Idx; (BigFppfOver.toScheme B S hS).obj E) ↘ _) (constSection c ε)) = x'
@@ -579,7 +581,7 @@ theorem false_of_branches {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
         rw [hbranch]; exact hbr
       have h := twist_map_notMem_basicOpen_coord_sub_one τ he hρ0 he₁
       rw [hρ1] at h
-      exact h (huz.mem_open (Scheme.basicOpen _ _).isOpen
+      exact h (huz.mem_open (AlgebraicGeometry.Scheme.basicOpen _ _).isOpen
         (constSection_zero_mem_basicOpen_coord_sub_one y))
     · have he₀ : πE ρ ∉ ((BigFppfOver.toScheme B S hS).obj E).basicOpen e := by
         intro h
@@ -617,7 +619,7 @@ theorem false_of_branches {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
         · exfalso
           have hall := specializes_of_specializes_of_ne hw'z hneq (by rw [hc_over, h])
           have hw'mem := hgen_mem hall
-          exact hu0 (huw.mem_open (Scheme.basicOpen _ _).isOpen hw'mem)
+          exact hu0 (huw.mem_open (AlgebraicGeometry.Scheme.basicOpen _ _).isOpen hw'mem)
   exact TopologicalSpace.not_isCatenarySpace_of_specializes hab hbc hab' hbc' hcov₁ hcov₂
     hap hpq hqc hap' hpq' hqc' hZcat
 
@@ -626,3 +628,4 @@ end Main
 end AlgebraicGeometry.Space.ChartBranch
 
 end
+end Stacks

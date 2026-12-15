@@ -101,14 +101,14 @@ homology object `H` of the short complex; restriction preserves homology, so the
 `H` to a member of the covering is the left homology object of the restricted short complex and
 is zero by local exactness, whence the restriction of `𝟙 H` vanishes. Vanishing of a morphism of
 coherent adic systems is local, so `𝟙 H = 0`. -/
-public theorem exact_iff_restrict_of_comp_zero {X : Scheme.{u}} [IsNoetherian X]
+public theorem exact_iff_restrict_of_comp_zero {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) {F G H : CoherentAdicSystems I} (α : F ⟶ G) (β : G ⟶ H)
     (hαβ : α ≫ β = 0) {J : Type v} (U : J → X.Opens) (hU : iSup U = ⊤) :
     (ShortComplex.mk α β hαβ).Exact ↔
       ∀ j : J, ∃ h : (restrictFunctor I (U j).ι).map α ≫ (restrictFunctor I (U j).ι).map β = 0,
         (ShortComplex.mk ((restrictFunctor I (U j).ι).map α)
           ((restrictFunctor I (U j).ι).map β) h).Exact := by
-  have hN (j : J) : IsNoetherian (U j).toScheme := isNoetherian_of_isOpenImmersion (U j).ι
+  have hN (j : J) : AlgebraicGeometry.IsNoetherian (U j).toScheme := isNoetherian_of_isOpenImmersion (U j).ι
   constructor
   · intro hS j
     exact ⟨restrictFunctor_map_comp_eq_zero I (U j).ι α β hαβ,
@@ -130,7 +130,7 @@ restrictions of `α` and `β` to `U j` form an exact sequence.
 Both the condition that the composite vanish and the exactness of the resulting short complex are
 local. -/
 @[stacks 087X "exactness may be checked on an open covering"]
-public theorem exact_iff_restrict {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData)
+public theorem exact_iff_restrict {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     {F G H : CoherentAdicSystems I} (α : F ⟶ G) (β : G ⟶ H)
     {J : Type v} (U : J → X.Opens) (hU : iSup U = ⊤) :
     (∃ h : α ≫ β = 0, (ShortComplex.mk α β h).Exact) ↔

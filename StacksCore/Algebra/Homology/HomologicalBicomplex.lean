@@ -32,6 +32,7 @@ of indices together with separate vanishing hypotheses.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits ComplexShape
 
 add_to_stacks 012Y "any complex shapes, any category with zero morphisms; the first index is outer"
@@ -47,6 +48,7 @@ add_to_stacks 0G6A "`DoubleComp(𝒜)` as complexes of complexes with outer inde
   HomologicalComplex₂.flip
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C]
 
@@ -133,3 +135,4 @@ def DoubleComplex.equivHomologicalComplex₂ (C : Type*) [Category* C] [HasZeroM
       ext; simp
 
 end HomologicalComplex₂
+end Stacks

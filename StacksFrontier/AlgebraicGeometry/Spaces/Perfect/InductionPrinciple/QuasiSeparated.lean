@@ -13,24 +13,26 @@ absolutely quasi-separated,
 `AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_yoneda_iff_quasiSeparatedSpace`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- The extension of a represented presheaf along a morphism of base schemes of the site is
 represented by the same object viewed over the new base. -/
 noncomputable def yonedaRelocalizedRepresentableBy
-    (B : BigFppfSite.{u}) (S Z : Scheme.{u})
+    (B : BigFppfSite.{u}) (S Z : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hZ : B.Contains Z)
     (f : B.obj hS ⟶ B.obj hZ)
     (U : BigFppfOver B S hS) :
-    ((OverShriek.relocalizePresheafFunctor f).obj (yoneda.obj U)).RepresentableBy
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor f).obj (yoneda.obj U)).RepresentableBy
       (Over.mk (U.hom ≫ f)) := by
   refine ⟨?_, ?_⟩
   · intro W
@@ -71,14 +73,14 @@ noncomputable def yonedaRelocalizedRepresentableBy
 
 /-- Quasi-separatedness over the base transfers along an isomorphism of presheaves. -/
 theorem qs_preserved_by_iso
-    (B : BigFppfSite.{u}) (Z : Scheme.{u}) (hZ : B.Contains Z)
+    (B : BigFppfSite.{u}) (Z : AlgebraicGeometry.Scheme.{u}) (hZ : B.Contains Z)
     {F G : (BigFppfOver B Z hZ)ᵒᵖ ⥤ Type u}
     (e : F ≅ G)
     (hF : IsQuasiSeparatedOver B Z hZ F) :
     IsQuasiSeparatedOver B Z hZ G := by
   let q := BigFppfOver.toScheme B Z hZ
   let P := (MorphismProperty.inverseImage
-    (@QuasiCompact.{u} : MorphismProperty Scheme.{u}) q).presheaf
+    (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) q).presheaf
   have he : Arrow.mk (diag F) ≅ Arrow.mk (diag G) :=
     Arrow.isoMk e (prod.mapIso e e) (by simp)
   exact (MorphismProperty.arrow_iso_iff P he).mp hF
@@ -86,8 +88,8 @@ theorem qs_preserved_by_iso
 /-- An open subspace of an absolutely quasi-separated algebraic space is absolutely
 quasi-separated. -/
 theorem openSubspace_isQuasiSeparated
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (_hF : IsAlgebraicSpace B S hS F)
     (hFqs : IsAbsolutelyQuasiSeparated B S hS hZ F)
@@ -106,7 +108,7 @@ alias immersion_of_openImmersion := isImmersion_of_isOpenImmersion
 
 /-- An open subspace whose set of points is quasi-compact is a quasi-compact algebraic space. -/
 theorem openSubspace_isQuasiCompact_of_compact_range
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F)
     (U : Subfunctor F) (hU : IsOpenSubspace B S hS U)
@@ -131,7 +133,7 @@ theorem openSubspace_isQuasiCompact_of_compact_range
 
 /-- The image on points of a morphism out of a quasi-compact algebraic space is quasi-compact. -/
 theorem pointsRange_isCompact
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G)
@@ -151,7 +153,7 @@ theorem pointsRange_isCompact
 /-- The set of points of the subfunctor cut out by an open with quasi-compact underlying
 scheme is quasi-compact. -/
 theorem representableOpen_pointsRange_isCompact
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj T).Opens)
     (hW : CompactSpace W.toScheme) :
@@ -179,20 +181,20 @@ private theorem map_diag_iff {C D : Type*} [Category C] [Category D] [HasBinaryP
 /-- Over the terminal scheme, the presheaf represented by an object is quasi-separated exactly
 when its underlying scheme is quasi-separated. -/
 private theorem isQuasiSeparated_yoneda_iff
-    (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
-    (T : BigFppfOver B (⊤_ Scheme.{u}) hZ) :
-    IsQuasiSeparatedOver B (⊤_ Scheme.{u}) hZ (yoneda.obj T) ↔
-      QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj T) := by
-  let Z := (⊤_ Scheme.{u})
+    (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (T : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) :
+    IsQuasiSeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (yoneda.obj T) ↔
+      QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj T) := by
+  let Z := (⊤_ AlgebraicGeometry.Scheme.{u})
   let q := BigFppfOver.toScheme B Z hZ
-  let Q : MorphismProperty Scheme := @QuasiCompact.{u}
+  let Q : MorphismProperty AlgebraicGeometry.Scheme := @AlgebraicGeometry.QuasiCompact.{u}
   let P := Q.inverseImage q
   let : HasPullbacks (BigFppfOver B Z hZ) := inferInstance
   let : HasTerminal (BigFppfOver B Z hZ) :=
     (Over.mkIdTerminal : IsTerminal (Over.mk (𝟙 (B.obj hZ)))).hasTerminal
   let : HasBinaryProducts (BigFppfOver B Z hZ) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
-  have hqTerminal : q.obj (⊤_ (BigFppfOver B Z hZ)) ≅ ⊤_ Scheme := by
+  have hqTerminal : q.obj (⊤_ (BigFppfOver B Z hZ)) ≅ ⊤_ AlgebraicGeometry.Scheme := by
     let Tz : BigFppfOver B Z hZ := Over.mk (𝟙 (B.obj hZ))
     let hTz : IsTerminal Tz := (Over.mkIdTerminal : IsTerminal Tz)
     let e := hTz.uniqueUpToIso
@@ -214,7 +216,7 @@ private theorem isQuasiSeparated_yoneda_iff
   let : PreservesLimit (pair T T) yoneda := inferInstance
   let : HasBinaryProducts ((BigFppfOver B Z hZ)ᵒᵖ ⥤ Type u) :=
     functorCategoryHasLimitsOfShape
-  rw [quasiSeparatedSpace_iff_quasiCompact_prod_lift]
+  rw [AlgebraicGeometry.quasiSeparatedSpace_iff_quasiCompact_prod_lift]
   change P.presheaf (diag (yoneda.obj T)) ↔ Q (diag (q.obj T))
   rw [← map_diag_iff yoneda T P.presheaf]
   exact (MorphismProperty.relative_map_iff (F := yoneda) (P := P)).trans (map_diag_iff q T Q)
@@ -224,30 +226,30 @@ private theorem isQuasiSeparated_yoneda_iff
 underlying scheme is quasi-separated. -/
 theorem isQuasiSeparated_yoneda_of_quasiSeparatedSpace
     (B : BigFppfSite.{u})
-    (hZ : B.Contains (⊤_ Scheme.{u}))
-    (T : BigFppfOver B (⊤_ Scheme.{u}) hZ)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (T : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
     (hT : QuasiSeparatedSpace
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj T)) :
-    IsQuasiSeparatedOver B (⊤_ Scheme.{u}) hZ
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj T)) :
+    IsQuasiSeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (yoneda.obj T) :=
   (isQuasiSeparated_yoneda_iff B hZ T).2 hT
 
 /-- Viewing the presheaf represented by `T` over the integers gives the presheaf represented by
 `T` with its structure morphism composed to the terminal object. -/
 private noncomputable def viewOverIntegersYonedaIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (T : BigFppfOver B S hS) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (T : BigFppfOver B S hS) :
     viewOverIntegers B S hS hZ (yoneda.obj T) ≅
       yoneda.obj (Over.mk (T.hom ≫ (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)) :
-        BigFppfOver B (⊤_ Scheme.{u}) hZ) :=
+        BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) :=
   (Functor.representableByEquiv
     (yonedaRelocalizedRepresentableBy B S _ hS hZ ⟨terminal.from S⟩ T)).symm
 
 /-- An object of the site whose represented presheaf is absolutely quasi-separated has
 quasi-separated underlying scheme. -/
 theorem quasiSeparatedSpace_of_isQuasiSeparated_yoneda
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (T : BigFppfOver B S hS)
     (hTqs : IsAbsolutelyQuasiSeparated B S hS hZ (yoneda.obj T)) :
     QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj T) :=
@@ -265,8 +267,8 @@ diagonal of the represented presheaf with the diagonal of the scheme over the te
 the reverse direction is the represented diagonal of a quasi-separated scheme, transported back
 along that identification. -/
 theorem isAbsolutelyQuasiSeparated_yoneda_iff_quasiSeparatedSpace
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (T : BigFppfOver B S hS) :
     IsAbsolutelyQuasiSeparated B S hS hZ (yoneda.obj T) ↔
       QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj T) := by
@@ -277,8 +279,8 @@ theorem isAbsolutelyQuasiSeparated_yoneda_iff_quasiSeparatedSpace
 /-- The subfunctor cut out by an open of an absolutely quasi-separated represented presheaf is
 absolutely quasi-separated. -/
 theorem representableOpenSubobject_isQuasiSeparated
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (T : BigFppfOver B S hS)
     (hTqs : IsAbsolutelyQuasiSeparated B S hS hZ (yoneda.obj T))
     (W : ((BigFppfOver.toScheme B S hS).obj T).Opens) :
@@ -292,10 +294,11 @@ theorem representableOpenSubobject_isQuasiSeparated
 -- `StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Fibres.Dimension`, which a public alias would
 -- have to import publicly into every downstream module.
 /-- An isomorphism of presheaves is étale. -/
-theorem etale_of_iso_presheaves (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem etale_of_iso_presheaves (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G) : IsEtale B S hS e.hom :=
   isEtale_of_iso B S hS e
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

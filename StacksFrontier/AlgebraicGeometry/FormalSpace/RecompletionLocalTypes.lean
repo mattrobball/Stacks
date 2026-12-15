@@ -130,15 +130,17 @@ read on the charts and with further inputs, all of which are now discharged.
 * [Stacks Project, Tag 0GXY](https://stacks.math.columbia.edu/tag/0GXY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The atlas of a completion -/
 
@@ -186,27 +188,27 @@ theorem hasAffineEtaleAtlasWithProperty_completionSheafULift {X : FppfSheaf B S 
     exact hT.preimage (Space.continuous_pointsMapULift.{u + 1} B S hS (g k).hom)
   · exact fun k ↦ isRepresentableEtale_of_isPullback B S hS (hsq k) (hg k)
   · let φ := Space.completionSheafULiftInclusion B S hS X T
-    let e : ∀ k, Space.completionSheafULift B S hS (Xi k) (Ti k) ≅ pullback (g k) φ :=
+    let e : ∀ k, Space.completionSheafULift B S hS (Xi k) (Ti k) ≅ Limits.pullback (g k) φ :=
       fun k ↦ (hsq k).isoPullback
     let t : (∐ fun k ↦ Space.completionSheafULift B S hS (Xi k) (Ti k)) ⟶
-        (∐ fun k ↦ pullback (g k) φ) :=
-      Sigma.desc fun k ↦ (e k).hom ≫ Sigma.ι (fun j ↦ pullback (g j) φ) k
+        (∐ fun k ↦ Limits.pullback (g k) φ) :=
+      Limits.Sigma.desc fun k ↦ (e k).hom ≫ Sigma.ι (fun j ↦ Limits.pullback (g j) φ) k
     have hts : IsSplitEpi t :=
-      ⟨⟨Sigma.desc fun k ↦ (e k).inv ≫ Sigma.ι
+      ⟨⟨Limits.Sigma.desc fun k ↦ (e k).inv ≫ Sigma.ι
           (fun j ↦ Space.completionSheafULift B S hS (Xi j) (Ti j)) k, by
         refine Sigma.hom_ext _ _ fun k ↦ ?_
         simp [t]⟩⟩
-    have hfac : (Sigma.desc fun k ↦
+    have hfac : (Limits.Sigma.desc fun k ↦
           Space.completionSheafMapULift B S hS (g k) (Ti k) T (hsub k)) =
-        t ≫ Sigma.desc fun k ↦ pullback.snd (g k) φ := by
+        t ≫ Limits.Sigma.desc fun k ↦ pullback.snd (g k) φ := by
       refine Sigma.hom_ext _ _ fun k ↦ ?_
       simp only [t, Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc, Category.assoc]
       exact ((hsq k).isoPullback_hom_snd).symm
     rw [hfac, Sheaf.isLocallySurjective_iff_epi]
     have _ : Epi t := hts.epi
-    have _ : Epi (Sigma.desc fun k ↦ pullback.snd (g k) φ) :=
+    have _ : Epi (Limits.Sigma.desc fun k ↦ pullback.snd (g k) φ) :=
       (Sheaf.isLocallySurjective_iff_epi _).mp
-        (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd φ g hcov)
+        (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd φ g hcov)
     exact epi_comp t _
 
 /-- The member of the atlas of `X_{/T}` cut out by a chart `f : Y ⟶ X` — the completion of `Y`
@@ -265,7 +267,7 @@ A field-valued point of the subfunctor is a section whose point-set image lies i
 the identity field-valued point of the field spectrum carrying it; conversely the section of a
 field-valued point of `X` whose class lies in `T` has point-set image in `T`, every field-valued
 point of its field spectrum restricting it to a point with the same class. -/
-theorem _root_.AlgebraicGeometry.Space.range_pointsMapULift_completionSubfunctorULift_ι
+theorem _root_.Stacks.AlgebraicGeometry.Space.range_pointsMapULift_completionSubfunctorULift_ι
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1))
     (T : Set (Space.pointsULift.{u + 1} B S hS X)) :
     Set.range (Space.pointsMapULift.{u + 1} B S hS
@@ -337,14 +339,14 @@ theorem isCompact_compl_preimage_of_isQuasiCompactULift {Z W : FppfSheaf B S hS}
   have hsq : IsPullback (pullback.fst gs ιs).hom (pullback.snd gs ιs).hom g ι :=
     (IsPullback.of_hasPullback gs ιs).map
       (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
-  have hPsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (pullback g ι) :=
-    (Presheaf.isSheaf_of_iso_iff hsq.isoPullback).mp (pullback gs ιs).property
+  have hPsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (Limits.pullback g ι) :=
+    (Presheaf.isSheaf_of_iso_iff hsq.isoPullback).mp (Limits.pullback gs ιs).property
   obtain ⟨U, a, hUc, hs, he⟩ := hqc Z.obj hZ hZqc g
-  have hPalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback g ι) :=
+  have hPalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback g ι) :=
     Space.isAlgebraicSpaceULift_of_relative_surjective_etale B S hS hPsheaf
       (Space.isAlgebraicSpaceULift_uliftYoneda B S hS U) a hs
       ((Space.isEtaleULift_iff_relative_etale B S hS a).mp he)
-  have hPc : @CompactSpace _ (Space.pointTopologyULift.{u + 1} B S hS (pullback g ι)) :=
+  have hPc : @CompactSpace _ (Space.pointTopologyULift.{u + 1} B S hS (Limits.pullback g ι)) :=
     Space.compactSpace_pointsULift_of_isQuasiCompactSpaceULift B S hS hPalg
       ⟨U, a, hUc, hs, he⟩
   have hι := Space.range_pointsMapULift_completionSubfunctorULift_ι B S hS W.obj Tᶜ
@@ -608,3 +610,4 @@ theorem isLocallyNoetherian_completionAlong {X Xred : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

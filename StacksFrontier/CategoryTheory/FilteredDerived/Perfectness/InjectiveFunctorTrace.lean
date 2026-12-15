@@ -30,7 +30,8 @@ computed by `CategoryTheory.FilteredDerived.perfectDerivedTrace_functor`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u v u' w
 
@@ -113,3 +114,4 @@ theorem perfectDerivedTrace_map_of_injective_of_baer (θ : Φ ⟶ Φ) (hR : Modu
   rw [hH, ← Functor.map_comp_assoc, ← Functor.map_comp_assoc, ← hnat]
 
 end CategoryTheory.FilteredDerived
+end Stacks

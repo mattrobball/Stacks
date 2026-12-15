@@ -32,13 +32,15 @@ are carried there as hypotheses discharged, together with the new results built 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The full inclusion of the small étale site into the big étale slice is continuous: it is
 a morphism of sites. -/
@@ -49,3 +51,4 @@ public instance smallEtaleInclusion_isContinuous_unconditional :
   (smallEtaleInclusion_isMorphismOfSites B S hS).toIsContinuous
 
 end AlgebraicGeometry
+end Stacks

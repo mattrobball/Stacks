@@ -47,9 +47,10 @@ where `ModuleSumFormula'` is defined.
 * [Stacks Project, Tag 0D74](https://stacks.math.columbia.edu/tag/0D74)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -80,3 +81,4 @@ def moduleSumFormulaA (n : SimplexCategory) : (situation C).ModuleSumFormula' P 
 end CategoryTheory.SimplicialSite
 
 end
+end Stacks

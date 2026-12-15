@@ -89,7 +89,7 @@ public theorem finite_globalSectionsLimit_of_isAdicComplete (X : Scheme.{u}) [Is
   have hzq : Module.Finite Γ(X, ⊤)
       ((limit (globalSectionsSystem F) : ModuleCat Γ(X, ⊤)) ⧸
         I • (⊤ : Submodule Γ(X, ⊤) (limit (globalSectionsSystem F) : ModuleCat Γ(X, ⊤)))) := by
-    have hcoh : (F.obj.obj (op 0)).IsCoherent := F.property.1 0
+    have hcoh : (Root.SheafOfModules.IsCoherent (F.obj.obj (op 0))) := F.property.1 0
     exact moduleLimit_zeroQuotient_finite (globalSectionsSystem F)
       (coherentSystem_globalSectionsTransition_surjective X I F)
       (coherentSystem_globalSectionsTransition_ker X I F) I.fg_of_isNoetherianRing

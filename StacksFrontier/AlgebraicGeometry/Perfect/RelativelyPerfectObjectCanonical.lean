@@ -62,15 +62,17 @@ pinned.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe d d' u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
   [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
   [HasDerivedCategory.{d'} (OXMod.{u, u} (RingedSpace.inverseImage S.toRingedSpace f.base))]
   [∀ U : TopologicalSpace.Opens
@@ -87,7 +89,7 @@ Pseudo-coherence is part (3) of Stacks 08CB, and local finiteness of the Tor dim
 of Stacks 08CG taken against the derived tensor product `- ⊗^{L}_{f^{-1}𝒪_S} -` of Stacks 06YU on
 each open subspace, the total left derived functor of the tensor product of sheaves of modules. -/
 @[stacks 0DI0]
-public def IsRelativelyPerfect [Flat f] [LocallyOfFinitePresentation f]
+public def IsRelativelyPerfect [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) : Prop :=
   RingedSpace.IsPseudoCoherent E ∧
     Stacks.Cohomology.TorAmplitude.LocallyHasFiniteTorDimension
@@ -96,9 +98,9 @@ public def IsRelativelyPerfect [Flat f] [LocallyOfFinitePresentation f]
 
 /-- `E` is perfect relative to `S` if and only if it is pseudo-coherent and its restriction of
 scalars to `f^{-1}𝒪_S` locally has finite Tor dimension. -/
-public theorem isRelativelyPerfect_iff [Flat f] [LocallyOfFinitePresentation f]
+public theorem isRelativelyPerfect_iff [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
-    f.IsRelativelyPerfect E ↔
+    (IsRelativelyPerfect f E) ↔
       RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E ∧
         Stacks.Cohomology.TorAmplitude.LocallyHasFiniteTorDimension
           (RingedSpace.inverseImage S.toRingedSpace f.base)
@@ -107,16 +109,16 @@ public theorem isRelativelyPerfect_iff [Flat f] [LocallyOfFinitePresentation f]
 
 /-- **At the canonical family of certificates the parameterised predicate is Stacks 0DI0.** The
 canonical family is the derived tensor product of Stacks 06YU on each open subspace. -/
-public theorem isPerfectRelativeTo_canonicalFamily_iff [Flat f] [LocallyOfFinitePresentation f]
+public theorem isPerfectRelativeTo_canonicalFamily_iff [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
-    f.IsPerfectRelativeTo
+    (IsPerfectRelativeTo f
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{d', u}
-          (RingedSpace.inverseImage S.toRingedSpace f.base)) E ↔
-      f.IsRelativelyPerfect E :=
+          (RingedSpace.inverseImage S.toRingedSpace f.base)) E) ↔
+      (IsRelativelyPerfect f E) :=
   Iff.rfl
 
 omit [HasDerivedCategory (OXMod X.toRingedSpace)]
-  [HasDerivedCategory (OXMod (S.toRingedSpace.inverseImage f.base))] in
+  [HasDerivedCategory (OXMod ((RingedSpace.inverseImage S.toRingedSpace f.base)))] in
 /-- **The canonical family is pinned.** Its underived half is the tensor product of sheaves of
 modules of Stacks 06YM on every open subspace, on the nose. -/
 public theorem isGenuineRelativeTensorFamily_canonicalFamily :
@@ -129,15 +131,15 @@ public theorem isGenuineRelativeTensorFamily_canonicalFamily :
 certificates whose underived tensor products are the tensor products of sheaves of modules on
 every open subspace, `AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo` agrees with
 `AlgebraicGeometry.Scheme.Hom.IsRelativelyPerfect`. -/
-public theorem isPerfectRelativeTo_iff_isRelativelyPerfect [Flat f]
-    [LocallyOfFinitePresentation f]
+public theorem isPerfectRelativeTo_iff_isRelativelyPerfect [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (D : ∀ U : TopologicalSpace.Opens
         (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{d', u}
         ((RingedSpace.inverseImage S.toRingedSpace f.base).restrict U.isOpenEmbedding))
     (hD : IsGenuineRelativeTensorFamily f D)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
-    f.IsPerfectRelativeTo D E ↔ f.IsRelativelyPerfect E :=
+    (IsPerfectRelativeTo f D E) ↔ (IsRelativelyPerfect f E) :=
   and_congr_right fun _ =>
     RingedSpace.locallyHasFiniteTorDimension_iff_of_tensor_eq _ D
       (fun U => (hD U).trans (isGenuineRelativeTensorFamily_canonicalFamily.{d', u} f U).symm) _
@@ -145,3 +147,4 @@ public theorem isPerfectRelativeTo_iff_isRelativelyPerfect [Flat f]
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

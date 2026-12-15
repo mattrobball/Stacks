@@ -90,7 +90,7 @@ open Stacks.NonvanishingOpen (nonvanishingOpen)
 open Stacks.SectionExtension (powSec)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.AlgebraicGeometry.ProjChartFromRatios
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj (toProj basicOpen_le_degreeOpen)
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal (psiSection nonvanishingOpen_psiSection)
 
@@ -157,8 +157,8 @@ the elements `g = DirectSum.of _ d a` of `S_d` are used, so the supremum over al
 bounded below rather than computed. -/
 theorem iSup_nonvanishingOpen_psiSection_eq_top (d : ℕ)
     (hcov : (⨆ a : powSections L d, nvOpen L a) = ⊤) :
-    (⨆ g : grading L d, nonvanishingOpen X (natTensorPow L d)
-        (psiSection (grading L) (sectionRingVeronese L d) g)) = ⊤ := by
+    (⨆ g : AmpleFiniteAvoidance.grading L d, nonvanishingOpen X (natTensorPow L d)
+        (psiSection (AmpleFiniteAvoidance.grading L) (sectionRingVeronese L d) g)) = ⊤ := by
   refine eq_top_of_forall_nvOpen_le L hcov fun a => ?_
   refine le_iSup_of_le ⟨DirectSum.of (powSections L) d a,
     Stacks.ExternalGrading.of_mem_summand d a⟩ ?_
@@ -166,7 +166,7 @@ theorem iSup_nonvanishingOpen_psiSection_eq_top (d : ℕ)
     Opens.ext (by
       rw [Stacks.AmpleFiniteAvoidance.coe_nvOpen, Stacks.AmpleFiniteAvoidance.coe_nvOpen,
         Stacks.SectionExtension.nvLocus_powSec_one])
-  rw [nonvanishingOpen_psiSection (grading L) (sectionRingVeronese L d), nonvanishingOpen_pow,
+  rw [nonvanishingOpen_psiSection (AmpleFiniteAvoidance.grading L) (sectionRingVeronese L d), nonvanishingOpen_pow,
     h1]
 
 /-! ### The canonical morphism factors through the degree-`d` open -/
@@ -177,11 +177,11 @@ Clause (1) of Tag 01PZ (`…projHomOfIsAmple_preimage_projBasicOpen`) identifies
 preimage of `D₊(a)`, and `D₊(a) ⊆ U_d` because `a` has degree `d`. -/
 theorem projHomOfIsAmple_preimage_degreeOpen (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (hd : 0 < d)
     (hcov : (⨆ a : powSections L d, nvOpen L a) = ⊤) :
-    Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL ⁻¹ᵁ degreeOpen (grading L) d = ⊤ := by
+    Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL ⁻¹ᵁ degreeOpen (AmpleFiniteAvoidance.grading L) d = ⊤ := by
   refine eq_top_of_forall_nvOpen_le L hcov fun a => ?_
   rw [← Stacks.SectionRingProjMorphism.projHomOfIsAmple_preimage_projBasicOpen L hL a hd]
   exact Scheme.Hom.preimage_mono _
-    (basicOpen_le_degreeOpen (grading L)
+    (basicOpen_le_degreeOpen (AmpleFiniteAvoidance.grading L)
       ⟨DirectSum.of (powSections L) d a, Stacks.ExternalGrading.of_mem_summand d a⟩)
 
 /-- **The canonical morphism of Stacks Tag 01PZ, lifted through the degree-`d` open `U_d`.** The
@@ -190,8 +190,8 @@ open immersion `U_d ⟶ Proj S` has the image of `projHomOfIsAmple` in its range
 morphism through it. This is the shape Stacks Tag 01N8's pair is stated at. -/
 def degreeLift (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (hd : 0 < d)
     (hcov : (⨆ a : powSections L d, nvOpen L a) = ⊤) :
-    X ⟶ (degreeOpen (grading L) d).toScheme :=
-  IsOpenImmersion.lift (degreeOpen (grading L) d).ι
+    X ⟶ (degreeOpen (AmpleFiniteAvoidance.grading L) d).toScheme :=
+  IsOpenImmersion.lift (degreeOpen (AmpleFiniteAvoidance.grading L) d).ι
     (Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL) (by
       rw [Scheme.Opens.range_ι]
       rintro y ⟨x, rfl⟩
@@ -201,7 +201,7 @@ def degreeLift (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (hd : 0 < d)
 canonical morphism. -/
 @[reassoc] theorem degreeLift_comp_ι (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (hd : 0 < d)
     (hcov : (⨆ a : powSections L d, nvOpen L a) = ⊤) :
-    degreeLift L hL hd hcov ≫ (degreeOpen (grading L) d).ι
+    degreeLift L hL hd hcov ≫ (degreeOpen (AmpleFiniteAvoidance.grading L) d).ι
       = Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL :=
   IsOpenImmersion.lift_fac _ _ _
 
@@ -210,7 +210,7 @@ morphism. This is `degreeLift_comp_ι` at the spelling
 `Stacks.AlgebraicGeometry.MorphismsIntoProj.toProj` that Stacks Tag 01N8's statements use. -/
 theorem toProj_degreeLift (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (hd : 0 < d)
     (hcov : (⨆ a : powSections L d, nvOpen L a) = ⊤) :
-    toProj (grading L) (degreeLift L hL hd hcov)
+    toProj (AmpleFiniteAvoidance.grading L) (degreeLift L hL hd hcov)
       = Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL :=
   degreeLift_comp_ι L hL hd hcov
 

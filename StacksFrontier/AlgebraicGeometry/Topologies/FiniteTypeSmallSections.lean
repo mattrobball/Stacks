@@ -28,6 +28,7 @@ determined by a `w`-small amount of data.
   modules of finite type on an essentially small site are small.**
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite
@@ -35,6 +36,7 @@ open CategoryTheory Opposite
 universe w u v r m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -104,3 +106,4 @@ theorem small_sections_of_isFiniteType [EssentiallySmall.{w} C]
 end SheafOfModules
 
 end
+end Stacks

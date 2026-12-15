@@ -105,15 +105,17 @@ presentation of an affine formal algebraic space.
 * [Stacks Project, Tag 0H01](https://stacks.math.columbia.edu/tag/0H01)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The category of affine formal algebraic spaces representable étale over `X` -/
 
@@ -135,20 +137,20 @@ abbrev AffineEtaleFormalCharts (X : FppfSheaf B S hS) :=
 /-- The underlying presheaf of a sheafified representable is the universe-lifted Yoneda
 presheaf, because the big fppf site of `S` is subcanonical. -/
 noncomputable def sheafifiedYonedaCompForgetIso :
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⋙
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⋙
         sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)) ≅
       uliftYoneda.{u + 1} (C := BigFppfOver B S hS) :=
   letI := bigFppfOver_subcanonical B S hS
   Functor.isoWhiskerRight
-      (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)) _ ≪≫
+      (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)) _ ≪≫
     (BigFppfOver.topology B S hS).uliftYonedaCompSheafToPresheaf
 
 /-- The sheafified Yoneda embedding of the big fppf site of `S` is fully faithful, the site
 being subcanonical. -/
 noncomputable def sheafifiedYonedaFF :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).FullyFaithful :=
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).FullyFaithful :=
   letI := bigFppfOver_subcanonical B S hS
-  Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)
+  CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)
 
 /-- A morphism whose image under a fully faithful functor is the projection of a cartesian
 square with an invertible parallel side is invertible. -/
@@ -175,7 +177,7 @@ theorem relative_of_isIso (P : MorphismProperty (BigFppfOver B S hS))
 its target: the Yoneda embedding preserves the fibre products of the site, which it has, and
 étaleness of schemes is stable under base change. -/
 theorem isEtaleChart_yoneda_map {V W : BigFppfOver B S hS} (q : W ⟶ V)
-    (hq : Etale ((BigFppfOver.toScheme B S hS).map q)) :
+    (hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) :
     Space.IsEtaleChart B S hS (yoneda.obj V) (CostructuredArrow.mk (yoneda.map q)) := by
   let _ := B.hasPullbacks_schemes
   let _ : PreservesLimitsOfShape WalkingCospan (BigFppfOver.forget B S hS) := inferInstance
@@ -183,17 +185,17 @@ theorem isEtaleChart_yoneda_map {V W : BigFppfOver B S hS} (q : W ⟶ V)
   let _ : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     comp_preservesLimitsOfShape _ _
   let _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     { of_isPullback := fun h hg ↦ by
-        change Etale ((BigFppfOver.toScheme B S hS).map _) at hg ⊢
+        change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map _) at hg ⊢
         exact MorphismProperty.of_isPullback (h.map (BigFppfOver.toScheme B S hS)) hg }
   exact MorphismProperty.relative_map (F := yoneda) hq
 
 /-- The affine étale site of an object of the big fppf site of `S` with affine underlying
 scheme is not empty: the identity is an affine étale chart. -/
 theorem nonempty_affineEtale_yoneda (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     Nonempty (Space.AffineEtale B S hS (yoneda.obj V)) := by
   refine ⟨⟨⟨CostructuredArrow.mk (yoneda.map (𝟙 V)), isEtaleChart_yoneda_map B S hS (𝟙 V) ?_⟩,
     hV⟩⟩
@@ -215,21 +217,21 @@ sheaf represented by an object `V` of the site: a representing object of the sit
 cartesian square exhibiting it as the fibre product, and the affineness and étaleness of the
 projection to `V`. -/
 structure AffineEtaleBaseChange (X : FppfSheaf B S hS) (V : BigFppfOver B S hS)
-    (i : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
+    (i : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
     (Y : AffineEtaleFormalCharts B S hS X) where
   /-- The object of the site representing the fibre product. -/
   obj : BigFppfOver B S hS
   /-- The projection to `V`. -/
   proj : obj ⟶ V
   /-- The projection to the source of the chart. -/
-  fst : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj obj ⟶ Y.obj.left
+  fst : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj obj ⟶ Y.obj.left
   /-- The square is cartesian. -/
   isPullback : IsPullback fst
-    ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map proj) Y.obj.hom i
+    ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map proj) Y.obj.hom i
   /-- The representing object is affine. -/
-  isAffine : IsAffine ((BigFppfOver.toScheme B S hS).obj obj)
+  isAffine : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj obj)
   /-- The projection to `V` is étale. -/
-  etale : Etale ((BigFppfOver.toScheme B S hS).map proj)
+  etale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map proj)
 
 /-- **The base change of a chart to an affine object of the site is an affine scheme étale over
 it.** Let `X` be an affine formal algebraic space over `S`, let `V` be an object of the site
@@ -244,8 +246,8 @@ of the representing object with the fibre product is an étale chart of it, so t
 étale relative to the Yoneda embedding, hence étale. -/
 theorem nonempty_affineEtaleBaseChange {X : FppfSheaf B S hS}
     (hX : IsAffineFormalAlgebraicSpace B S hS X) (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (i : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (i : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
     (Y : AffineEtaleFormalCharts B S hS X) :
     Nonempty (AffineEtaleBaseChange B S hS X V i Y) := by
   classical
@@ -259,11 +261,11 @@ theorem nonempty_affineEtaleBaseChange {X : FppfSheaf B S hS}
   let L := sheafToPresheaf J (Type (u + 1))
   let e := sheafifiedYonedaCompForgetIso B S hS
   let P := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
   -- the cartesian square of Stacks 0AKN, transported to presheaves and to `uliftYoneda`
-  have hpre : IsPullback ((Sheaf.sheafifiedYoneda J).map q).hom p.hom i.hom Y.obj.hom.hom :=
+  have hpre : IsPullback ((CategoryTheory.Sheaf.sheafifiedYoneda J).map q).hom p.hom i.hom Y.obj.hom.hom :=
     (hpb.map L).flip
-  have hnat : ((Sheaf.sheafifiedYoneda J).map q).hom ≫ (e.app V).hom
+  have hnat : ((CategoryTheory.Sheaf.sheafifiedYoneda J).map q).hom ≫ (e.app V).hom
       = (e.app W).hom ≫ (uliftYoneda.{u + 1}).map q := e.hom.naturality q
   have hu : IsPullback ((uliftYoneda.{u + 1}).map q) ((e.app W).inv ≫ p.hom)
       ((e.app V).inv ≫ i.hom) Y.obj.hom.hom :=
@@ -281,7 +283,7 @@ theorem nonempty_affineEtaleBaseChange {X : FppfSheaf B S hS}
   have hψ : P.relative (uliftYoneda.{u + 1}) ψ.hom := by
     refine relative_of_isIso B S hS P (fun _ _ f hf ↦ ?_) ψ.hom
     have _ : IsIso f := hf
-    change Etale ((BigFppfOver.toScheme B S hS).map f)
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f)
     infer_instance
   have hcomp : P.relative (uliftYoneda.{u + 1})
       (ψ.hom ≫ pullback.fst ((e.app V).inv ≫ i.hom) Y.obj.hom.hom) :=
@@ -293,8 +295,8 @@ theorem nonempty_affineEtaleBaseChange {X : FppfSheaf B S hS}
 `AlgebraicGeometry.FormalSpace.nonempty_affineEtaleBaseChange`. -/
 noncomputable def affineEtaleBaseChangeData {X : FppfSheaf B S hS}
     (hX : IsAffineFormalAlgebraicSpace B S hS X) (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (i : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (i : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
     (Y : AffineEtaleFormalCharts B S hS X) :
     AffineEtaleBaseChange B S hS X V i Y :=
   (nonempty_affineEtaleBaseChange B S hS hX V hV i Y).some
@@ -305,7 +307,7 @@ section Lift
 
 variable {B S hS}
 variable {X : FppfSheaf B S hS} {V : BigFppfOver B S hS}
-    {i : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
+    {i : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
     {Y Z : AffineEtaleFormalCharts B S hS X}
 
 /-- The square used to induce a morphism of base changes: the projection of the base change of
@@ -313,7 +315,7 @@ variable {X : FppfSheaf B S hS} {V : BigFppfOver B S hS}
 projection to `V`. -/
 theorem AffineEtaleBaseChange.lift_w (dY : AffineEtaleBaseChange B S hS X V i Y) (f : Y ⟶ Z) :
     (dY.fst ≫ f.hom.left) ≫ Z.obj.hom
-      = (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map dY.proj ≫ i := by
+      = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map dY.proj ≫ i := by
   rw [Category.assoc, Over.w f.hom]
   exact dY.isPullback.w
 
@@ -324,15 +326,15 @@ Yoneda embedding. -/
 noncomputable def AffineEtaleBaseChange.lift (dY : AffineEtaleBaseChange B S hS X V i Y)
     (dZ : AffineEtaleBaseChange B S hS X V i Z) (f : Y ⟶ Z) : dY.obj ⟶ dZ.obj :=
   (sheafifiedYonedaFF B S hS).preimage (dZ.isPullback.lift (dY.fst ≫ f.hom.left)
-    ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map dY.proj) (dY.lift_w f))
+    ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map dY.proj) (dY.lift_w f))
 
 /-- The sheafified Yoneda image of the induced morphism is the morphism the universal property
 of the cartesian square produces. -/
 theorem AffineEtaleBaseChange.map_lift (dY : AffineEtaleBaseChange B S hS X V i Y)
     (dZ : AffineEtaleBaseChange B S hS X V i Z) (f : Y ⟶ Z) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (dY.lift dZ f)
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (dY.lift dZ f)
       = dZ.isPullback.lift (dY.fst ≫ f.hom.left)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map dY.proj) (dY.lift_w f) :=
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map dY.proj) (dY.lift_w f) :=
   (sheafifiedYonedaFF B S hS).map_preimage _
 
 /-- The induced morphism lies over `V`. -/
@@ -345,7 +347,7 @@ theorem AffineEtaleBaseChange.lift_proj (dY : AffineEtaleBaseChange B S hS X V i
 /-- The induced morphism is compatible with the projections to the sources of the charts. -/
 theorem AffineEtaleBaseChange.lift_fst (dY : AffineEtaleBaseChange B S hS X V i Y)
     (dZ : AffineEtaleBaseChange B S hS X V i Z) (f : Y ⟶ Z) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (dY.lift dZ f) ≫ dZ.fst
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (dY.lift dZ f) ≫ dZ.fst
       = dY.fst ≫ f.hom.left := by
   rw [dY.map_lift dZ f, dZ.isPullback.lift_fst]
 
@@ -354,7 +356,7 @@ projections to the sources of the charts. -/
 theorem AffineEtaleBaseChange.lift_uniq (dY : AffineEtaleBaseChange B S hS X V i Y)
     (dZ : AffineEtaleBaseChange B S hS X V i Z) (f : Y ⟶ Z) (m : dY.obj ⟶ dZ.obj)
     (hproj : m ≫ dZ.proj = dY.proj)
-    (hfst : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫ dZ.fst
+    (hfst : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫ dZ.fst
       = dY.fst ≫ f.hom.left) :
     m = dY.lift dZ f := by
   apply (sheafifiedYonedaFF B S hS).map_injective
@@ -376,8 +378,8 @@ end Lift
 section Comparison
 
 variable {X : FppfSheaf B S hS} (hX : IsAffineFormalAlgebraicSpace B S hS X)
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (i : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (i : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
 
 /-- The projection to `V` of the chosen base change of a chart is an étale chart of the Yoneda
 presheaf of `V`, so it is an object of the small étale site of `V`; its source is affine, so it
@@ -415,7 +417,7 @@ noncomputable def affineEtaleComparison :
     exact (((affineEtaleBaseChangeData B S hS hX V hV i Y).lift_uniq
       (affineEtaleBaseChangeData B S hS hX V hV i Y) (𝟙 Y)
       (𝟙 (affineEtaleBaseChangeData B S hS hX V hV i Y).obj) (by simp)
-      (by have h : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (by have h : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
               (𝟙 (affineEtaleBaseChangeData B S hS hX V hV i Y).obj) = 𝟙 _ :=
             CategoryTheory.Functor.map_id _ _
           rw [h, Category.id_comp]
@@ -467,13 +469,14 @@ quasi-inverse is not constructed here. -/
 rather than chosen from Stacks 0AIN; the functor is not shown to be an equivalence"]
 noncomputable def reductionAffineEtaleComparison {X : FppfSheaf B S hS}
     (hX : IsAffineFormalAlgebraicSpace B S hS X) (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (i : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (i : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
     (_hred : IsReduction B S hS X
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V) i) :
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V) i) :
     AffineEtaleFormalCharts B S hS X ⥤ Space.AffineEtale B S hS (yoneda.obj V) :=
   affineEtaleComparison B S hS hX V hV i
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

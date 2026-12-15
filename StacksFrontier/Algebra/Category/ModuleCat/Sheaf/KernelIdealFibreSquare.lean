@@ -61,8 +61,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 sets.**  The target is the sheaf of sets underlying `R` itself, rather than that underlying its
 unit module. -/
 noncomputable def submoduleInclSheafSets (N : (SheafOfModules.unit R).Submodule) :
-    Sheaf.moduleSheaf R N.toSheafOfModules ⟶ Sheaf.ringSheaf R :=
-  (Sheaf.moduleSheafFunctor R).map N.ι
+    CategoryTheory.Sheaf.moduleSheaf R N.toSheafOfModules ⟶ CategoryTheory.Sheaf.ringSheaf R :=
+  (CategoryTheory.Sheaf.moduleSheafFunctor R).map N.ι
 
 /-- The inclusion of an ideal subsheaf is, on sections, the inclusion of a submodule. -/
 lemma submoduleInclSheafSets_app (N : (SheafOfModules.unit R).Submodule) (U : Cᵒᵖ)
@@ -77,13 +77,13 @@ theorem isPullback_submoduleInclSheafSets (α : R ⟶ R')
     (hN : ∀ (U : Cᵒᵖ) (a : (SheafOfModules.unit R).val.obj U),
       a ∈ N.obj U ↔ (α.hom.app U).hom a = 0) :
     IsPullback (submoduleInclSheafSets N) (terminal.from _)
-      ((sheafCompose J (forget RingCat.{w})).map α) (Sheaf.ringZeroHom R') := by
+      ((sheafCompose J (forget RingCat.{w})).map α) (CategoryTheory.Sheaf.ringZeroHom R') := by
   refine isPullback_terminal_of_sections _ _ _ ?_
     (fun _ _ _ h ↦ Subtype.val_injective h)
     (fun U a ha ↦ ⟨⟨a, (hN U a).2 ha⟩, rfl⟩)
-  refine hom_ext_sections fun U x ↦ ?_
-  rw [(Sheaf.sectionsFunctor J U).map_comp_apply, (Sheaf.sectionsFunctor J U).map_comp_apply,
-    Sheaf.sectionsFunctor_map_ringZeroHom]
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U x ↦ ?_
+  rw [(CategoryTheory.Sheaf.sectionsFunctor J U).map_comp_apply, (CategoryTheory.Sheaf.sectionsFunctor J U).map_comp_apply,
+    CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom]
   exact (hN U x.val).1 x.property
 
 end FibreSquare
@@ -96,8 +96,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- The zero morphism from a sheaf of sets to the sheaf of sets underlying a sheaf of modules:
 the unique morphism to the terminal sheaf followed by the zero section. -/
 noncomputable def zeroModuleHom (A : Sheaf J (Type w)) (R : Sheaf J RingCat.{w})
-    (G : SheafOfModules.{w} R) : A ⟶ Sheaf.moduleSheaf R G :=
-  terminal.from A ≫ Sheaf.moduleZeroHom R G
+    (G : SheafOfModules.{w} R) : A ⟶ CategoryTheory.Sheaf.moduleSheaf R G :=
+  terminal.from A ≫ CategoryTheory.Sheaf.moduleZeroHom R G
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The zero morphism transports to the transported zero along a finite-product-preserving
@@ -105,8 +105,8 @@ functor to types. -/
 lemma map_zeroModuleHom (A : Sheaf J (Type w)) (R : Sheaf J RingCat.{w})
     (G : SheafOfModules.{w} R) (P : Sheaf J (Type w) ⥤ Type t) [PreservesFiniteProducts P]
     (x : P.obj A) :
-    P.map (zeroModuleHom A R G) x = Sheaf.moduleZeroObj R G P := by
-  rw [zeroModuleHom, P.map_comp_apply, Functor.map_terminalFrom_apply, Sheaf.moduleZeroObj]
+    P.map (zeroModuleHom A R G) x = CategoryTheory.Sheaf.moduleZeroObj R G P := by
+  rw [zeroModuleHom, P.map_comp_apply, CategoryTheory.Functor.map_terminalFrom_apply, CategoryTheory.Sheaf.moduleZeroObj]
 
 end Zero
 
@@ -117,8 +117,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- **An isomorphism of sheaves of sets is injective on sections** over every object of the
 site. -/
 lemma injective_sections_of_iso {A A' : Sheaf J (Type w)} (e : A ≅ A') (U : Cᵒᵖ) :
-    Function.Injective ((Sheaf.sectionsFunctor J U).map e.hom) :=
-  ((Sheaf.sectionsFunctor J U).mapIso e).toEquiv.injective
+    Function.Injective ((CategoryTheory.Sheaf.sectionsFunctor J U).map e.hom) :=
+  ((CategoryTheory.Sheaf.sectionsFunctor J U).mapIso e).toEquiv.injective
 
 end Sections
 

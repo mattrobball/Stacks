@@ -60,6 +60,7 @@ place: the single coherence equation `concentrate_obj_self`, whose naturality is
 and the off-diagonal cases are discharged by `IsZero.eq_of_src` rather than by any transport.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v₁ u₁ v₂ u₂ v₃ u₃
@@ -442,3 +443,4 @@ end Concentrate
 end CategoryTheory.Limits
 
 end
+end Stacks

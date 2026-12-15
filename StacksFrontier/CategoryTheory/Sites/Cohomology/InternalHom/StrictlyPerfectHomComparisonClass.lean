@@ -64,9 +64,10 @@ All names are in the namespace `AlgebraicGeometry.RingedSite`.
 * [Stacks Project, Tag 0GM7](https://stacks.math.columbia.edu/tag/0GM7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 universe u
@@ -241,3 +242,4 @@ end StrictlyPerfect
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

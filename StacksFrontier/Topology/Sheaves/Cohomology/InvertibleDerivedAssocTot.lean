@@ -115,7 +115,7 @@ public def assocTotIso (P P' : CochainComplex (ModuleCat.{u} (GlobalRing Y)) ℤ
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).obj
         A).PreservesZeroMorphisms :=
     fun A => sheafTensor_obj_preservesZeroMorphisms Y A
-  Functor.mapBifunctorTotalIso (curriedTensor _)
+  CategoryTheory.Functor.mapBifunctorTotalIso (curriedTensor _)
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf)
     (assocR Y) (assocR Y) (assocR Y) (associatedSheafTensorIso Y (RingHom.id (GlobalRing Y)))
     (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)

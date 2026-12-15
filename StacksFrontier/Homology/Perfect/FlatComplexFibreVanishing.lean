@@ -25,9 +25,10 @@ its terms are projective.
 * `StacksDraft.Perfect.exists_away_isZero_homology_extendScalars_of_fibre`: the spreading out.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 universe u
 
@@ -91,3 +92,4 @@ theorem exists_away_isZero_homology_extendScalars_of_fibre {R : Type u} [CommRin
 end StacksDraft.Perfect
 
 end
+end Stacks

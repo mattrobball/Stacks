@@ -51,6 +51,7 @@ basic opens, which is what an identification of the two opens would have require
 * [Stacks Project, Tag 01Z9](https://stacks.math.columbia.edu/tag/01Z9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -58,35 +59,36 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An open immersion whose range is contained in an open `U` composes to an open immersion
 with any morphism that `U` composes to an open immersion with: it factors through `U`. -/
-theorem isOpenImmersion_comp_of_opensRange_le {V Z Y : Scheme.{u}} (g : V ⟶ Z)
-    [IsOpenImmersion g] (U : Z.Opens) (hU : g.opensRange ≤ U) (h : Z ⟶ Y)
-    (hoi : IsOpenImmersion (U.ι ≫ h)) :
-    IsOpenImmersion (g ≫ h) := by
+theorem isOpenImmersion_comp_of_opensRange_le {V Z Y : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ Z)
+    [AlgebraicGeometry.IsOpenImmersion g] (U : Z.Opens) (hU : g.opensRange ≤ U) (h : Z ⟶ Y)
+    (hoi : AlgebraicGeometry.IsOpenImmersion (U.ι ≫ h)) :
+    AlgebraicGeometry.IsOpenImmersion (g ≫ h) := by
   have hr : Set.range g.base ⊆ Set.range U.ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hU
-  have hfac : g ≫ h = IsOpenImmersion.lift U.ι g hr ≫ U.ι ≫ h := by
-    rw [← Category.assoc, IsOpenImmersion.lift_fac]
+  have hfac : g ≫ h = AlgebraicGeometry.IsOpenImmersion.lift U.ι g hr ≫ U.ι ≫ h := by
+    rw [← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac]
   rw [hfac]
   infer_instance
 
 /-- **The union of standard opens may be larger than the scheme it comes from.** If `g` is an
 open immersion into `Spec R` and the preimages of the standard opens `D(r l)` cover its source,
 then `g` composes to an open immersion with anything `⨆ l, D(r l)` does. -/
-theorem isOpenImmersion_comp_of_iSup_preimage_basicOpen_eq_top {V Y : Scheme.{u}}
-    {R : CommRingCat.{u}} (g : V ⟶ Spec R) [IsOpenImmersion g] {ι : Type*} (r : ι → R)
-    (hcov : ⨆ l, g ⁻¹ᵁ (PrimeSpectrum.basicOpen (r l) : (Spec R).Opens) = ⊤)
-    (h : Spec R ⟶ Y)
-    (hoi : IsOpenImmersion
-      ((⨆ l, PrimeSpectrum.basicOpen (r l) : (Spec R).Opens).ι ≫ h)) :
-    IsOpenImmersion (g ≫ h) := by
+theorem isOpenImmersion_comp_of_iSup_preimage_basicOpen_eq_top {V Y : AlgebraicGeometry.Scheme.{u}}
+    {R : CommRingCat.{u}} (g : V ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.IsOpenImmersion g] {ι : Type*} (r : ι → R)
+    (hcov : ⨆ l, g ⁻¹ᵁ (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec R).Opens) = ⊤)
+    (h : AlgebraicGeometry.Spec R ⟶ Y)
+    (hoi : AlgebraicGeometry.IsOpenImmersion
+      ((⨆ l, PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec R).Opens).ι ≫ h)) :
+    AlgebraicGeometry.IsOpenImmersion (g ≫ h) := by
   refine isOpenImmersion_comp_of_opensRange_le g _ ?_ h hoi
   rintro x ⟨y, rfl⟩
   obtain ⟨l, hl⟩ := TopologicalSpace.Opens.mem_iSup.mp
-    (show y ∈ ⨆ l, g ⁻¹ᵁ (PrimeSpectrum.basicOpen (r l) : (Spec R).Opens) from by
+    (show y ∈ ⨆ l, g ⁻¹ᵁ (PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec R).Opens) from by
       rw [hcov]; trivial)
   exact TopologicalSpace.Opens.mem_iSup.mpr ⟨l, hl⟩
 
@@ -98,14 +100,14 @@ corresponding standard opens does.
 This is the primed form of `AlgebraicGeometry.isOpenImmersion_toSpecΓ_comp`: that one asks in
 addition that every `V.basicOpen (r l)` be affine, and the containment argument above makes
 that hypothesis unnecessary. -/
-theorem isOpenImmersion_toSpecΓ_comp' {V Y : Scheme.{u}} [V.IsQuasiAffine]
+theorem isOpenImmersion_toSpecΓ_comp' {V Y : AlgebraicGeometry.Scheme.{u}} [V.IsQuasiAffine]
     {ι : Type*} (r : ι → Γ(V, ⊤)) (hcov : ⨆ l, V.basicOpen (r l) = ⊤)
-    (h : Spec Γ(V, ⊤) ⟶ Y)
-    (hoi : IsOpenImmersion
-      ((⨆ l, PrimeSpectrum.basicOpen (r l) : (Spec Γ(V, ⊤)).Opens).ι ≫ h)) :
-    IsOpenImmersion (V.toSpecΓ ≫ h) := by
+    (h : AlgebraicGeometry.Spec Γ(V, ⊤) ⟶ Y)
+    (hoi : AlgebraicGeometry.IsOpenImmersion
+      ((⨆ l, PrimeSpectrum.basicOpen (r l) : (AlgebraicGeometry.Spec Γ(V, ⊤)).Opens).ι ≫ h)) :
+    AlgebraicGeometry.IsOpenImmersion (V.toSpecΓ ≫ h) := by
   refine isOpenImmersion_comp_of_iSup_preimage_basicOpen_eq_top V.toSpecΓ r ?_ h hoi
-  simpa only [Scheme.toSpecΓ_preimage_basicOpen] using hcov
+  simpa only [AlgebraicGeometry.Scheme.toSpecΓ_preimage_basicOpen] using hcov
 
 /-- **A cover of the limit by basic opens of global sections of a stage already covers a
 stage.** For a cofiltered system of compact schemes with affine transition morphisms, if the
@@ -117,16 +119,17 @@ source states that step as a second application of [Stacks, Tag 01Z4] identifyin
 opens `D(g_{l, i})` with `W_i`; only this covering statement is used, and it is the single
 ingredient `AlgebraicGeometry.exists_map_eq_top` of Tag 01Z4's proof, not Tag 01Z4 itself. -/
 theorem exists_stage_iSup_basicOpen_eq_top {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     [∀ i, CompactSpace (D.obj i)] (c : Cone D) (hc : IsLimit c) {i : I}
     {ι : Type*} (r : ι → Γ(D.obj i, ⊤))
     (hcov : ⨆ l, c.pt.basicOpen ((c.π.app i).appTop (r l)) = ⊤) :
     ∃ (j : I) (fji : j ⟶ i),
       ⨆ l, (D.obj j).basicOpen ((D.map fji).appTop (r l)) = ⊤ := by
-  obtain ⟨j, fji, hj⟩ := exists_map_eq_top D c hc (⨆ l, (D.obj i).basicOpen (r l))
-    (by simp only [Scheme.Hom.preimage_iSup, Scheme.preimage_basicOpen_top]; exact hcov)
-  exact ⟨j, fji, by simpa only [Scheme.Hom.preimage_iSup, Scheme.preimage_basicOpen_top] using hj⟩
+  obtain ⟨j, fji, hj⟩ := AlgebraicGeometry.exists_map_eq_top D c hc (⨆ l, (D.obj i).basicOpen (r l))
+    (by simp only [AlgebraicGeometry.Scheme.Hom.preimage_iSup, AlgebraicGeometry.Scheme.preimage_basicOpen_top]; exact hcov)
+  exact ⟨j, fji, by simpa only [AlgebraicGeometry.Scheme.Hom.preimage_iSup, AlgebraicGeometry.Scheme.preimage_basicOpen_top] using hj⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

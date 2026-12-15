@@ -186,11 +186,12 @@ quasi-compactness and dimension is transported across it.
 * [Stacks Project, Tag 09YC](https://stacks.math.columbia.edu/tag/09YC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 attribute [local implicit_reducible] AlgebraicGeometry.curvesProjectionOver
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing Cardinal
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.Cardinal
 
 universe u
 
@@ -328,7 +329,7 @@ end
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing Cardinal
+open AlgebraicGeometry _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.Cardinal
 
 namespace AlgebraicGeometry
 
@@ -345,7 +346,7 @@ private theorem terminal_mem_of_integerBase_mem
     (B : AlgebraicGeometry.BigFppfSite.{u})
     (hZ : B.Contains AlgebraicGeometry.integerBase) :
     B.Contains (⊤_ Scheme.{u}) := by
-  change (⊤_ Scheme.{u}).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (⊤_ Scheme.{u})) < B.cutoff
   have e : (⊤_ Scheme.{u}) ≅ AlgebraicGeometry.integerBase :=
     IsTerminal.uniqueUpToIso terminalIsTerminal specULiftZIsTerminal
   rw [Scheme.size_congr e]
@@ -399,14 +400,14 @@ private def sectionMap : yoneda.obj (Over.mk (𝟙 A)) ⟶
 
 @[implicit_reducible]
 private def rebase : Over (yoneda.obj (Over.mk a)) ⥤ ((Over A)ᵒᵖ ⥤ Type v) :=
-  Over.post (OverShriek.relocalizeRestrict a) ⋙
+  Over.post (CategoryTheory.OverShriek.relocalizeRestrict a) ⋙
     Over.pullback (sectionMap a) ⋙ Over.forget _
 
 private theorem rebase_preservesPullbacks :
     PreservesLimitsOfShape WalkingCospan (rebase a) := by
   dsimp [rebase]
   have : PreservesLimitsOfShape WalkingCospan
-      (Over.post (X := yoneda.obj (Over.mk a)) (OverShriek.relocalizeRestrict a)) := by
+      (Over.post (X := yoneda.obj (Over.mk a)) (CategoryTheory.OverShriek.relocalizeRestrict a)) := by
     infer_instance
   have : PreservesLimitsOfShape WalkingCospan (Over.pullback (sectionMap a)) := by
     infer_instance
@@ -436,10 +437,10 @@ private def representedTerminalMap (b : Over A) :
 
 private theorem represented_rebase_isPullback (b : Over A) :
     IsPullback (representedRestrictionMap a b) (representedTerminalMap b)
-      ((OverShriek.relocalizeRestrict a).map (yoneda.map (representedToBase a b)))
+      ((CategoryTheory.OverShriek.relocalizeRestrict a).map (yoneda.map (representedToBase a b)))
       (sectionMap a) := by
   have hc : representedRestrictionMap a b ≫
-        (OverShriek.relocalizeRestrict a).map (yoneda.map (representedToBase a b)) =
+        (CategoryTheory.OverShriek.relocalizeRestrict a).map (yoneda.map (representedToBase a b)) =
       representedTerminalMap b ≫ sectionMap a := by
     ext W f
     apply Over.OverMorphism.ext
@@ -491,14 +492,14 @@ private def representedOverBaseMap {b c : Over A} (k : b ⟶ c) :
 private theorem representedRebaseIso_hom_restriction (b : Over A) :
     (representedRebaseIso a b).hom ≫ representedRestrictionMap a b =
       pullback.fst
-        ((OverShriek.relocalizeRestrict a).map (yoneda.map (representedToBase a b)))
+        ((CategoryTheory.OverShriek.relocalizeRestrict a).map (yoneda.map (representedToBase a b)))
         (sectionMap a) :=
   (represented_rebase_isPullback a b).isoPullback_inv_fst
 
 private theorem representedRestrictionMap_naturality {b c : Over A} (k : b ⟶ c) :
     yoneda.map k ≫ representedRestrictionMap a c =
       representedRestrictionMap a b ≫
-        (OverShriek.relocalizeRestrict a).map (yoneda.map ((Over.map a).map k)) := by
+        (CategoryTheory.OverShriek.relocalizeRestrict a).map (yoneda.map ((Over.map a).map k)) := by
   ext W x
   apply Over.OverMorphism.ext
   rfl
@@ -511,9 +512,9 @@ private theorem representedTerminal_hom_ext {F : (Over A)ᵒᵖ ⥤ Type v}
 
 private theorem rebase_map_fst {T T' : Over (yoneda.obj (Over.mk a))} (f : T ⟶ T') :
     (rebase a).map f ≫
-        pullback.fst (((Over.post (OverShriek.relocalizeRestrict a)).obj T').hom) (sectionMap a) =
-      pullback.fst (((Over.post (OverShriek.relocalizeRestrict a)).obj T).hom) (sectionMap a) ≫
-        (OverShriek.relocalizeRestrict a).map f.left := by
+        pullback.fst (((Over.post (CategoryTheory.OverShriek.relocalizeRestrict a)).obj T').hom) (sectionMap a) =
+      pullback.fst (((Over.post (CategoryTheory.OverShriek.relocalizeRestrict a)).obj T).hom) (sectionMap a) ≫
+        (CategoryTheory.OverShriek.relocalizeRestrict a).map f.left := by
   exact pullback.lift_fst _ _ _
 
 private theorem representedRebaseIso_naturality {b c : Over A} (k : b ⟶ c) :
@@ -552,31 +553,31 @@ private theorem rebase_isPullback
 private def chartOver {T : Over (yoneda.obj (Over.mk a))} {b : Over A}
     (c : yoneda.obj b ⟶ (rebase a).obj T) : representedOverBase a b ⟶ T := by
   let z : T.left.obj (Opposite.op ((Over.map a).obj b)) :=
-    (pullback.fst (((Over.post (OverShriek.relocalizeRestrict a)).obj T).hom)
+    (pullback.fst (((Over.post (CategoryTheory.OverShriek.relocalizeRestrict a)).obj T).hom)
       (sectionMap a)).app (Opposite.op b) (c.app (Opposite.op b) (𝟙 b))
   refine Over.homMk (yonedaEquiv.symm z) ?_
   change (yonedaEquiv.symm z : yoneda.obj ((Over.map a).obj b) ⟶ T.left) ≫ T.hom =
     yoneda.map (representedToBase a b)
   apply yonedaEquiv.injective
   rw [yonedaEquiv_comp, Equiv.apply_symm_apply, yonedaEquiv_yoneda_map]
-  change ((((Over.post (OverShriek.relocalizeRestrict a)).obj T).hom).app (Opposite.op b))
+  change ((((Over.post (CategoryTheory.OverShriek.relocalizeRestrict a)).obj T).hom).app (Opposite.op b))
     ((c ≫ pullback.fst _ _).app (Opposite.op b) (𝟙 b)) = _
   have h := congrArg (fun e => e.app (Opposite.op b) (𝟙 b))
     (Category.assoc c (pullback.fst
-      (((Over.post (OverShriek.relocalizeRestrict a)).obj T).hom) (sectionMap a))
-      (((Over.post (OverShriek.relocalizeRestrict a)).obj T).hom))
+      (((Over.post (CategoryTheory.OverShriek.relocalizeRestrict a)).obj T).hom) (sectionMap a))
+      (((Over.post (CategoryTheory.OverShriek.relocalizeRestrict a)).obj T).hom))
   rw [pullback.condition] at h
   exact h
 
 private theorem chartOver_restriction {T : Over (yoneda.obj (Over.mk a))} {b : Over A}
     (c : yoneda.obj b ⟶ (rebase a).obj T) :
-    representedRestrictionMap a b ≫ (OverShriek.relocalizeRestrict a).map
+    representedRestrictionMap a b ≫ (CategoryTheory.OverShriek.relocalizeRestrict a).map
         (chartOver a c).left =
-      c ≫ pullback.fst (((Over.post (OverShriek.relocalizeRestrict a)).obj T).hom)
+      c ≫ pullback.fst (((Over.post (CategoryTheory.OverShriek.relocalizeRestrict a)).obj T).hom)
         (sectionMap a) := by
   apply yonedaEquiv.injective
   change (yonedaEquiv.symm
-    ((pullback.fst (((Over.post (OverShriek.relocalizeRestrict a)).obj T).hom) (sectionMap a)).app
+    ((pullback.fst (((Over.post (CategoryTheory.OverShriek.relocalizeRestrict a)).obj T).hom) (sectionMap a)).app
       (Opposite.op b) (c.app (Opposite.op b) (𝟙 b))) :
       yoneda.obj ((Over.map a).obj b) ⟶ T.left).app
     (Opposite.op ((Over.map a).obj b)) ((Over.map a).map (𝟙 b)) = _
@@ -587,15 +588,15 @@ private theorem chartOver_rebase {T : Over (yoneda.obj (Over.mk a))} {b : Over A
     (c : yoneda.obj b ⟶ (rebase a).obj T) :
     (representedRebaseIso a b).inv ≫ (rebase a).map (chartOver a c) = c := by
   refine (IsPullback.of_hasPullback
-    (((Over.post (OverShriek.relocalizeRestrict a)).obj T).hom) (sectionMap a)).hom_ext ?_ ?_
+    (((Over.post (CategoryTheory.OverShriek.relocalizeRestrict a)).obj T).hom) (sectionMap a)).hom_ext ?_ ?_
   · rw [Category.assoc, rebase_map_fst]
     have hf : (representedRebaseIso a b).inv ≫
-        pullback.fst (((Over.post (OverShriek.relocalizeRestrict a)).obj
+        pullback.fst (((Over.post (CategoryTheory.OverShriek.relocalizeRestrict a)).obj
           (representedOverBase a b)).hom) (sectionMap a) =
         representedRestrictionMap a b :=
       (represented_rebase_isPullback a b).isoPullback_hom_fst
     exact (Category.assoc _ _ _).symm.trans
-      ((congrArg (fun t => t ≫ (OverShriek.relocalizeRestrict a).map
+      ((congrArg (fun t => t ≫ (CategoryTheory.OverShriek.relocalizeRestrict a).map
         (Over.Hom.left (chartOver a c))) hf).trans (chartOver_restriction a c))
   · exact representedTerminal_hom_ext _ _
 
@@ -780,13 +781,13 @@ private theorem exists_rebased_chart_diagram
 @[implicit_reducible]
 private def rebaseEquivalence :
     Over (yoneda.obj (Over.mk a)) ≌ ((Over A)ᵒᵖ ⥤ Type v) :=
-  (OverShriek.presheafEquivalence (U := Over.mk a)).symm.trans
+  (CategoryTheory.OverShriek.presheafEquivalence (U := Over.mk a)).symm.trans
     (Over.iteratedSliceEquiv (Over.mk a)).op.congrLeft
 
 @[implicit_reducible]
 private def fiberInclusion (T : Over (yoneda.obj (Over.mk a))) :
     (rebaseEquivalence a).functor.obj T ⟶
-      (OverShriek.relocalizeRestrict a).obj T.left where
+      (CategoryTheory.OverShriek.relocalizeRestrict a).obj T.left where
   app W := ↾fun s => s.val
   naturality := by intros; rfl
 
@@ -798,8 +799,8 @@ private def fiberTerminalMap (T : Over (yoneda.obj (Over.mk a))) :
 
 private theorem fiber_isPullback (T : Over (yoneda.obj (Over.mk a))) :
     IsPullback (fiberInclusion a T) (fiberTerminalMap a T)
-      (((Over.post (OverShriek.relocalizeRestrict a)).obj T).hom) (sectionMap a) := by
-  have hc : fiberInclusion a T ≫ ((Over.post (OverShriek.relocalizeRestrict a)).obj T).hom =
+      (((Over.post (CategoryTheory.OverShriek.relocalizeRestrict a)).obj T).hom) (sectionMap a) := by
+  have hc : fiberInclusion a T ≫ ((Over.post (CategoryTheory.OverShriek.relocalizeRestrict a)).obj T).hom =
       fiberTerminalMap a T ≫ sectionMap a := by
     ext W s
     exact s.property
@@ -826,17 +827,17 @@ private def rebaseIso : (rebaseEquivalence a).functor ≅ rebase a :=
   NatIso.ofComponents (fun T => (fiber_isPullback a T).isoPullback) (by
     intro T T' f
     refine (IsPullback.of_hasPullback
-      (((Over.post (OverShriek.relocalizeRestrict a)).obj T').hom) (sectionMap a)).hom_ext ?_ ?_
+      (((Over.post (CategoryTheory.OverShriek.relocalizeRestrict a)).obj T').hom) (sectionMap a)).hom_ext ?_ ?_
     · refine Eq.trans ((Category.assoc _ _ _).trans
         (congrArg (fun t => (rebaseEquivalence a).functor.map f ≫ t)
           (fiber_isPullback a T').isoPullback_hom_fst)) ?_
       refine Eq.trans (rfl : (rebaseEquivalence a).functor.map f ≫ fiberInclusion a T' =
-        fiberInclusion a T ≫ (OverShriek.relocalizeRestrict a).map (Over.Hom.left f)) ?_
+        fiberInclusion a T ≫ (CategoryTheory.OverShriek.relocalizeRestrict a).map (Over.Hom.left f)) ?_
       exact ((Category.assoc _ _ _).trans
         ((congrArg (fun t => (fiber_isPullback a T).isoPullback.hom ≫ t)
             (rebase_map_fst a f)).trans
           ((Category.assoc _ _ _).symm.trans
-            (congrArg (fun t => t ≫ (OverShriek.relocalizeRestrict a).map (Over.Hom.left f))
+            (congrArg (fun t => t ≫ (CategoryTheory.OverShriek.relocalizeRestrict a).map (Over.Hom.left f))
               (fiber_isPullback a T).isoPullback_hom_fst)))).symm
     · exact representedTerminal_hom_ext _ _)
 
@@ -869,3 +870,4 @@ end Rebase
 end AlgebraicGeometry
 
 end
+end Stacks

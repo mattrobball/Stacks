@@ -58,13 +58,15 @@ and the invertible module `𝒪_{P'}(1) = (g')^*𝒪_P(1)`. The square has the f
 * [Stacks Project, Tag 04NS](https://stacks.math.columbia.edu/tag/04NS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -81,7 +83,7 @@ local instance (priority := high) hasPullback_presheaf_ProjectiveBundleBaseChang
 variable (D : BaseSpaceDimensionSituation.{u})
   {X X' : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u} (sX : X ⟶ D.space)
   (hX : D.IsGood sX) (E : Modules.{u, u} D.site D.base D.base_mem X hX.1)
-  [E.IsQuasicoherentOnSite] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
+  [(SheafOfModules.IsQuasicoherentOnSite E)] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
   (g : X' ⟶ X) (hX' : D.IsGood (g ≫ sX))
 
 /-- The morphism `g : X' ⟶ X` of algebraic spaces underlying a morphism of good spaces. -/
@@ -147,7 +149,7 @@ theorem isFlat_projectiveBundleBaseChangeProj :
     IsFlat D.site D.base D.base_mem
       (pullback.snd (projectiveBundleProj (X := ⟨X, hX.1⟩) E hfree).hom g) :=
   (holdsOnEveryEtaleChart_isStableUnderBaseChange D.site D.base D.base_mem
-      (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       isEtaleLocalOnSourceAndTarget_flat).of_isPullback
     (AlgebraicSpaces.isPullback_fiberProduct D.site D.base D.base_mem
       (projectiveBundleProj (X := ⟨X, hX.1⟩) E hfree) (goodSpaceHom D sX hX g hX'))
@@ -189,3 +191,4 @@ theorem isInvertibleModule_projectiveBundleBaseChangeTwist :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

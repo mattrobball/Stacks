@@ -44,7 +44,7 @@ model `Hgroup` lives in. This file **constructs** both, for an arbitrary morphis
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRham.CohomologicalGysin
 
@@ -52,7 +52,7 @@ namespace Stacks.DeRham.GysinCohomologyBaseChange
 
 universe u
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
@@ -68,7 +68,7 @@ def singleToDerivedPushforward (a : ℤ) :
     modulePushforward G ⋙ singleFunctor (RModules X) a ⟶
       singleFunctor (RModules X') a ⋙ derivedPushforward G :=
   Functor.whiskerLeft (modulePushforward G) (singleFunctorIsoCompQh (RModules X) a).hom ≫
-    Functor.whiskerRight (Functor.mapHomotopyCategorySingleFunctor (modulePushforward G) a).inv
+    Functor.whiskerRight (CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward G) a).inv
       DerivedCategory.Qh ≫
     Functor.whiskerLeft (HomotopyCategory.singleFunctor (RModules X') a)
       (derivedPushforwardUnit G) ≫

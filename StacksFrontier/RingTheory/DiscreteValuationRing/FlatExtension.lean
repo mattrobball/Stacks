@@ -33,6 +33,7 @@ uniformizer, so it is not flat.
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 /-- **Stacks Project, Tag 024Z.** An injective ring homomorphism from a discrete valuation ring
@@ -76,3 +77,4 @@ theorem IsDiscreteValuationRing.not_flat_residue_powerSeries (R : Type*) [CommRi
       rw [smul_zero, Algebra.smul_def, mul_one]
       rw [hf, hfdef, RingHom.comp_apply, (residue_eq_zero_iff ϖ).mpr hϖ.not_isUnit, map_zero]
     exact one_ne_zero (hreg hkill)
+end Stacks

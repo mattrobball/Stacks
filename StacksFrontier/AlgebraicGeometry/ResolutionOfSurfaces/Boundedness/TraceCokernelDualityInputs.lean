@@ -89,21 +89,21 @@ theorem isReductionToRationalSingularitiesPossible_of_hom_vanishing_of_factorisa
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A] [IsNagataRing A]
     (hdim : ringKrullDim A = 2) (ωA : DerivedCategory (ModuleCat.{u} A))
     (hωA : Dualizing.IsNormalizedDualizingComplex.{u, u} ωA) (d : A) (hd : d ≠ 0)
-    (hvan : ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
-      ∀ g : (standardDerivedGlobalSectionsUnitShift f)⟦(-1 : ℤ)⟧ ⟶ ωA, g = 0)
-    (himage : ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+    (hvan : ∀ (X : Scheme.{u}) [AlgebraicGeometry.IsNormal X] (f : X ⟶ Spec (.of A)), AlgebraicGeometry.IsModification f →
+      ∀ g : (AlgebraicGeometry.standardDerivedGlobalSectionsUnitShift f)⟦(-1 : ℤ)⟧ ⟶ ωA, g = 0)
+    (himage : ∀ (X : Scheme.{u}) [AlgebraicGeometry.IsNormal X] (f : X ⟶ Spec (.of A)), AlgebraicGeometry.IsModification f →
       ∀ u : (DerivedCategory.singleFunctor (ModuleCat.{u} A) (-2)).obj (ModuleCat.of A A) ⟶
-          standardDerivedGlobalSectionsUnitShift f,
+          AlgebraicGeometry.standardDerivedGlobalSectionsUnitShift f,
         IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-2)).map u) →
         ∀ q : (DerivedCategory.singleFunctor (ModuleCat.{u} A) (-2)).obj (ModuleCat.of A A) ⟶ ωA,
-          ∃ r : standardDerivedGlobalSectionsUnitShift f ⟶ ωA, u ≫ r = q ≫ (d • 𝟙 ωA)) :
-    IsReductionToRationalSingularitiesPossible A := by
+          ∃ r : AlgebraicGeometry.standardDerivedGlobalSectionsUnitShift f ⟶ ωA, u ≫ r = q ≫ (d • 𝟙 ωA)) :
+    AlgebraicGeometry.IsReductionToRationalSingularitiesPossible A := by
   have : IsNoetherianRing A := ‹IsNagataRing A›.isNoetherianRing
   refine isReductionToRationalSingularitiesPossible_of_triangle_data A hdim ωA hωA d hd
     fun X _ f hf => ?_
   obtain ⟨hge, hle, u, hu, hfl, he⟩ :=
-    exists_triangle_data_standardDerivedGlobalSectionsUnitShift f hdim hf
-  exact ⟨standardDerivedGlobalSectionsUnitShift f, hge, hle, u, hu, hfl, he, hvan X f hf,
+    AlgebraicGeometry.exists_triangle_data_standardDerivedGlobalSectionsUnitShift f hdim hf
+  exact ⟨AlgebraicGeometry.standardDerivedGlobalSectionsUnitShift f, hge, hle, u, hu, hfl, he, hvan X f hf,
     himage X f hf u hu⟩
 
 end Inputs

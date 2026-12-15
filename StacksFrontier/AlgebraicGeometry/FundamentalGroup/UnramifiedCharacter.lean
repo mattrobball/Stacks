@@ -125,17 +125,17 @@ namespace AlgebraicGeometry
 Frobenius**: for a finite field `k` with `p ^ n` elements, a geometric point `z` of `Spec k` and
 `v ∈ ℤ_ℓˣ`, there is a continuous `λ : π₁(Spec k, z) → ℤ_ℓˣ` with `λ(Φ_z) = v` (the extension of
 `ν ↦ v ^ ν` from `ℤ` to its closure `⟨Φ_z⟩`). -/
-public theorem exists_continuous_monoidHom_finiteFieldFrobenius {k : Type u} [Field k] [Fintype k]
+public theorem _root_.Stacks.AlgebraicGeometry.exists_continuous_monoidHom_finiteFieldFrobenius {k : Type u} [Field k] [Fintype k]
     (p n : ℕ) [Fact p.Prime] [CharP k p] (hq : Fintype.card k = p ^ n)
-    (z : GeometricPoint (Spec (.of k))) (ℓ : ℕ) [Fact ℓ.Prime] (v : ℤ_[ℓ]ˣ) :
-    ∃ χ : EtaleFundamentalGroup (Spec (.of k)) z →* ℤ_[ℓ]ˣ, Continuous χ ∧
-      χ (finiteFieldFrobenius p n hq z) = v := by
-  have := compactSpace_etaleFundamentalGroup (Spec (.of k)) z
-  have := t2Space_etaleFundamentalGroup (Spec (.of k)) z
+    (z : Stacks.AlgebraicGeometry.GeometricPoint (Spec (.of k))) (ℓ : ℕ) [Fact ℓ.Prime] (v : ℤ_[ℓ]ˣ) :
+    ∃ χ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of k)) z →* ℤ_[ℓ]ˣ, Continuous χ ∧
+      χ (Stacks.AlgebraicGeometry.finiteFieldFrobenius p n hq z) = v := by
+  have := Stacks.AlgebraicGeometry.compactSpace_etaleFundamentalGroup (Spec (.of k)) z
+  have := Stacks.AlgebraicGeometry.t2Space_etaleFundamentalGroup (Spec (.of k)) z
   refine Stacks.exists_continuous_monoidHom_of_dense_zpowers _
-    (dense_zpowers_finiteFieldFrobenius p n hq z) v fun W hW => ?_
+    (Stacks.AlgebraicGeometry.dense_zpowers_finiteFieldFrobenius p n hq z) v fun W hW => ?_
   obtain ⟨N, hN, hNW⟩ := Stacks.exists_pos_forall_zpow_mul_mem_of_mem_nhds_one ℓ v hW
-  obtain ⟨O, hO, hOdvd⟩ := exists_isOpen_finiteFieldFrobenius_zpow_mem_dvd p n hq z N hN
+  obtain ⟨O, hO, hOdvd⟩ := Stacks.AlgebraicGeometry.exists_isOpen_finiteFieldFrobenius_zpow_mem_dvd p n hq z N hN
   refine ⟨O, hO.mem_nhds O.one_mem, fun j hj => ?_⟩
   obtain ⟨i, rfl⟩ := hOdvd j hj
   exact hNW i
@@ -153,23 +153,23 @@ connected scheme `X` locally of finite type over a finite field `k`, a geometric
 every closed point `y`. It is `π₁(X, x̄) → π₁(Spec k) → ℤ_ℓˣ`, the second map sending the
 Frobenius `Φ` of `k` to `u⁻¹`. -/
 public theorem exists_unramifiedCharacter {k : Type u} [Field k] [Finite k] {X : Scheme.{u}}
-    [ConnectedSpace X] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : GeometricPoint X)
+    [ConnectedSpace X] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : AlgebraicGeometry.GeometricPoint X)
     (ℓ : ℕ) [Fact ℓ.Prime] (u : ℤ_[ℓ]ˣ) :
-    ∃ χ : EtaleFundamentalGroup X x →* ℤ_[ℓ]ˣ, Continuous χ ∧
-      (∀ g ∈ (etaleFundamentalGroupMap f x).toMonoidHom.ker, χ g = 1) ∧
+    ∃ χ : AlgebraicGeometry.EtaleFundamentalGroup X x →* ℤ_[ℓ]ˣ, Continuous χ ∧
+      (∀ g ∈ (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker, χ g = 1) ∧
       ∀ y : closedPoints X, χ (geometricFrobeniusFamily f x y) = u ^ residueDegree f y.val := by
   have := Fintype.ofFinite k
   obtain ⟨n, hp, hq⟩ := FiniteField.card k (ringChar k)
   have : Fact (ringChar k).Prime := ⟨hp⟩
-  obtain ⟨χ₀, hχc, hχΦ⟩ := exists_continuous_monoidHom_finiteFieldFrobenius (ringChar k) n hq
+  obtain ⟨χ₀, hχc, hχΦ⟩ := AlgebraicGeometry.exists_continuous_monoidHom_finiteFieldFrobenius (ringChar k) n hq
     (x.map f) ℓ u⁻¹
-  refine ⟨χ₀.comp (etaleFundamentalGroupMap f x).toMonoidHom,
-    hχc.comp (etaleFundamentalGroupMap f x).continuous, fun g hg => ?_, fun y => ?_⟩
+  refine ⟨χ₀.comp (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom,
+    hχc.comp (AlgebraicGeometry.etaleFundamentalGroupMap f x).continuous, fun g hg => ?_, fun y => ?_⟩
   · rw [MonoidHom.comp_apply, MonoidHom.mem_ker.1 hg, map_one]
   · have := finite_residueField f y.val y.property
     rw [MonoidHom.comp_apply]
-    change χ₀ (etaleFundamentalGroupMap f x (geometricFrobeniusFamily f x y)) = _
-    rw [etaleFundamentalGroupMap_geometricFrobeniusFamily (ringChar k) n hq f x y, map_inv,
+    change χ₀ (AlgebraicGeometry.etaleFundamentalGroupMap f x (geometricFrobeniusFamily f x y)) = _
+    rw [AlgebraicGeometry.etaleFundamentalGroupMap_geometricFrobeniusFamily (ringChar k) n hq f x y, map_inv,
       map_pow, hχΦ, inv_pow, inv_inv]
 
 end Stacks.EtaleCohomology

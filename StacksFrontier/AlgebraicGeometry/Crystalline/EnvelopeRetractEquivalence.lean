@@ -50,6 +50,7 @@ In Situation [Stacks, Tag 07MD] let `A → P' → C` be ring maps with `A → P'
 * [Stacks Project, Tag 07J9](https://stacks.math.columbia.edu/tag/07J9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -59,8 +60,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open DividedPowers
+open _root_.CategoryTheory
+open _root_.DividedPowers
 
 universe u v w w'
 
@@ -77,11 +78,11 @@ variable (s : AffineCrystallineSituation.{u, v}) {P : Type u} [CommRing P] [Alge
 presentation `P → C` with kernel `J`, as a divided power ring: the completed divided power
 structure of [Stacks, Tag 07KD] on the completion. -/
 abbrev completedEnvelopeOfPresentation : DividedPowerRing.{u} :=
-  ⟨AdicCompletion (pAdicIdeal (A := ((presentationEnvelope s f).object : Type u)) s.p)
+  ⟨AdicCompletion (DividedPowers.pAdicIdeal (A := ((presentationEnvelope s f).object : Type u)) s.p)
       (presentationEnvelope s f).object,
-    completionIdeal (presentationEnvelope s f).object.ideal s.p
+    DividedPowers.completionIdeal (presentationEnvelope s f).object.ideal s.p
       (presentationEnvelope_prime_nilpotent s f hf),
-    (completedDividedPowers (presentationEnvelope s f).object.ideal
+    (DividedPowers.completedDividedPowers (presentationEnvelope s f).object.ideal
       (presentationEnvelope s f).object.dividedPowers s.p
       (presentationEnvelope_prime_nilpotent s f hf)).val⟩
 
@@ -91,7 +92,7 @@ abbrev completedEnvelopeOfPresentation : DividedPowerRing.{u} :=
 def algebraCompletedEnvelopeOfPresentation :
     Algebra (s.A : Type u) (completedEnvelopeOfPresentation s f hf : Type u) :=
   ((algebraMap ((presentationEnvelope s f).object : Type u)
-    (AdicCompletion (pAdicIdeal (A := ((presentationEnvelope s f).object : Type u)) s.p)
+    (AdicCompletion (DividedPowers.pAdicIdeal (A := ((presentationEnvelope s f).object : Type u)) s.p)
       (presentationEnvelope s f).object)).comp
       (presentationEnvelope s f).structureMap.toRingHom).toAlgebra
 
@@ -109,10 +110,10 @@ variable (s : AffineCrystallineSituation.{u, v}) {P : Type u} [CommRing P] [Alge
 /-- **The divided power ideal of the completed envelope is the kernel of its augmentation**
 to `C`. -/
 theorem sub_mem_completionIdeal_of_augmentation_eq
-    {x y : AdicCompletion (pAdicIdeal (A := ((presentationEnvelope s f).object : Type u)) s.p)
+    {x y : AdicCompletion (DividedPowers.pAdicIdeal (A := ((presentationEnvelope s f).object : Type u)) s.p)
       (presentationEnvelope s f).object}
     (h : completedEnvelopeAugmentation s f hf x = completedEnvelopeAugmentation s f hf y) :
-    x - y ∈ completionIdeal (presentationEnvelope s f).object.ideal s.p
+    x - y ∈ DividedPowers.completionIdeal (presentationEnvelope s f).object.ideal s.p
       (presentationEnvelope_prime_nilpotent s f hf) := by
   rw [RingHom.mem_ker, map_sub, sub_eq_zero]
   simp only [completedEnvelopeAugmentation, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
@@ -373,3 +374,4 @@ end Lemma
 end Crystalline
 
 end
+end Stacks

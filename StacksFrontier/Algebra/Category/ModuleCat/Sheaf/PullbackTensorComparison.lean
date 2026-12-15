@@ -172,7 +172,7 @@ universe u
 namespace Stacks.RingedSpace
 
 
-open RingedSpaceModuleAdjunction PresheafOfModules CategoryTheory.Sheaf
+open RingedSpaceModuleAdjunction _root_.PresheafOfModules _root_.CategoryTheory.Sheaf
 
 section Aux
 
@@ -197,7 +197,7 @@ abbreviation `CategoryTheory.Sheaf.toRingCat` so that its underlying presheaf of
 syntactically `𝒪_X ⋙ forget₂ CommRingCat RingCat`. -/
 abbrev structureRingSheaf (X : RingedSpace.{u, u}) :
     Sheaf (Opens.grothendieckTopology X.carrier) RingCat.{u} :=
-  toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf
+  CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf
 
 /-- `structureRingSheaf X` is definitionally `structureSheafRing X`. -/
 lemma structureRingSheaf_eq_ringSheaf (X : RingedSpace.{u, u}) :
@@ -258,14 +258,14 @@ lemma pullbackUnit_restrict (A : SheafOfModules.{u} (structureRingSheaf Y))
     ((pullbackFunctor f).obj A).val.restrictₛₗ ((opensMap f).op.map g)
         (pullbackUnit f A U x) =
       pullbackUnit f A V (A.val.restrictₛₗ g x) :=
-  (restrictₛₗ_naturality_apply ((pullbackAdjunction f).unit.app A).val g x).symm
+  (PresheafOfModules.restrictₛₗ_naturality_apply ((pullbackAdjunction f).unit.app A).val g x).symm
 
 /-- Naturality of the pullback-unit map in the sheaf of modules. -/
 lemma pullbackUnit_naturality {A A' : SheafOfModules.{u} (structureRingSheaf Y)} (φ : A ⟶ A')
     (U : (Opens Y.carrier)ᵒᵖ) (x : A.val.obj U) :
     Hom.app ((pullbackFunctor f).map φ).val ((opensMap f).op.obj U) (pullbackUnit f A U x) =
       pullbackUnit f A' U (Hom.app φ.val U x) :=
-  (hom_congr_apply' (congrArg (fun h ↦ SheafOfModules.Hom.val h)
+  (PresheafOfModules.hom_congr_apply' (congrArg (fun h ↦ SheafOfModules.Hom.val h)
     ((pullbackAdjunction f).unit.naturality φ)) U x).symm
 
 /-- The adjoint transpose of a morphism out of a pullback, read on sections: it is the original
@@ -355,7 +355,7 @@ lemma tensorSheaf_obj_val (Z : RingedSpace.{u, u})
       (PresheafOfModules.sheafification (𝟙 (structureRingSheaf Z).obj) ⋙
           SheafOfModules.forget (structureRingSheaf Z) ⋙
           restrictScalars (𝟙 (structureRingSheaf Z).obj)).obj
-        (tensorObj A'.val B'.val) :=
+        (PresheafOfModules.tensorObj A'.val B'.val) :=
   congrArg SheafOfModules.val (Stacks.SheafOfModules.Tensor.sheafTensor_obj_obj Z.sheaf A' B')
 
 /-- `comparisonApp` commutes with restriction of sections. -/
@@ -367,8 +367,8 @@ lemma comparisonApp_restrict {U V : (Opens Y.carrier)ᵒᵖ} (g : U ⟶ V) (x : 
           ((pullbackFunctor f).obj A, (pullbackFunctor f).obj B)).val.restrictₛₗ
         ((opensMap f).op.map g) (comparisonApp f A B U x y) := by
   rw [comparisonApp, ← pullbackUnit_restrict f A g x, ← pullbackUnit_restrict f B g y,
-    ← tensorObj_restrictₛₗ_tmul, comparisonApp]
-  exact restrictₛₗ_naturality_apply
+    ← PresheafOfModules.tensorObj_restrictₛₗ_tmul, comparisonApp]
+  exact PresheafOfModules.restrictₛₗ_naturality_apply
     ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X.sheaf).unit.app
       (PresheafOfModules.tensorObj (O := X.sheaf.obj) ((pullbackFunctor f).obj A).val
         ((pullbackFunctor f).obj B).val))
@@ -377,21 +377,21 @@ lemma comparisonApp_restrict {U V : (Opens Y.carrier)ᵒᵖ} (g : U ⟶ V) (x : 
 /-- The bilinear map `(x, y) ↦ η x ⊗ η y` of the comparison morphism, descended to the
 objectwise tensor product of the underlying presheaves of `A` and `B`. -/
 noncomputable def comparisonBilinear :
-    tensorObj (O := Y.sheaf.obj) A.val B.val ⟶
+    PresheafOfModules.tensorObj (O := Y.sheaf.obj) A.val B.val ⟶
       (SheafOfModules.forget (structureRingSheaf Y) ⋙
           restrictScalars (𝟙 (structureRingSheaf Y).obj)).obj
         ((pushforwardFunctor f).obj ((Functor.uncurry.obj
           (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
             ⟨(X).presheaf, (X).IsSheaf⟩)).obj
           ((pullbackFunctor f).obj A, (pullbackFunctor f).obj B))) :=
-  tensorMk (comparisonApp f A B) (comparisonApp_add_left f A B) (comparisonApp_smul_left f A B)
+  PresheafOfModules.tensorMk (comparisonApp f A B) (comparisonApp_add_left f A B) (comparisonApp_smul_left f A B)
     (comparisonApp_add_right f A B) (comparisonApp_smul_right f A B)
     (fun {_ _} g x y ↦ (comparisonApp_restrict f A B g x y).symm)
 
 /-- `comparisonBilinear` sends a pure tensor `x ⊗ₜ y` to `comparisonApp f A B U x y`. -/
 lemma comparisonBilinear_tmul (U : (Opens Y.carrier)ᵒᵖ) (x : A.val.obj U) (y : B.val.obj U) :
     Hom.app (comparisonBilinear f A B) U (x ⊗ₜ y) = comparisonApp f A B U x y :=
-  tensorMk_tmul _ _ _ _ _ _ _ _ _
+  PresheafOfModules.tensorMk_tmul _ _ _ _ _ _ _ _ _
 
 /-- The adjoint transpose `A ⊗ B ⟶ f_*(f^*A ⊗ f^*B)` of the comparison morphism: the descent
 of the bilinear map `(x, y) ↦ η x ⊗ η y` along the unit exhibiting `A ⊗ B` as the
@@ -404,7 +404,7 @@ noncomputable def comparisonTranspose :
         (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} ⟨(X).presheaf, (X).IsSheaf⟩)).obj
         ((pullbackFunctor f).obj A, (pullbackFunctor f).obj B)) :=
   ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Y.sheaf).homEquiv
-    (tensorObj A.val B.val) _).symm (comparisonBilinear f A B)
+    (PresheafOfModules.tensorObj A.val B.val) _).symm (comparisonBilinear f A B)
 
 /-- `comparisonTranspose` sends the sheafification-unit image of a pure tensor `x ⊗ₜ y` to
 `comparisonApp f A B U x y`. -/
@@ -414,11 +414,11 @@ lemma comparisonTranspose_unit_tmul (U : (Opens Y.carrier)ᵒᵖ) (x : A.val.obj
         (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Y.sheaf).unit.app
           (PresheafOfModules.tensorObj (O := Y.sheaf.obj) A.val
             B.val)) U (x ⊗ₜ y)) = comparisonApp f A B U x y :=
-  (hom_congr_apply
+  (PresheafOfModules.hom_congr_apply
     (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Y.sheaf).homEquiv_unit
       _ _ _).symm.trans
       (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Y.sheaf).homEquiv
-        (tensorObj A.val B.val) _).apply_symm_apply (comparisonBilinear f A B)))
+        (PresheafOfModules.tensorObj A.val B.val) _).apply_symm_apply (comparisonBilinear f A B)))
     U (x ⊗ₜ y)).trans (comparisonBilinear_tmul f A B U x y)
 
 /-- Two morphisms out of a tensor product of sheaves of modules are equal as soon as they agree
@@ -441,7 +441,7 @@ private lemma tensorSheaf_hom_ext {Z : RingedSpace.{u, u}}
     ((((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Z.sheaf).homEquiv_unit _ _ _).trans
       ?_).trans
       ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Z.sheaf).homEquiv_unit _ _ _).symm)
-  exact tensorObj_hom_ext h
+  exact PresheafOfModules.tensorObj_hom_ext h
 
 /-- **The canonical comparison morphism of Stacks 01CD**,
 `f^*(A ⊗_{𝒪_Y} B) ⟶ f^*A ⊗_{𝒪_X} f^*B`: the adjoint transpose of `comparisonTranspose`. -/
@@ -539,16 +539,16 @@ lemma tensorSheaf_map_unit_tmul {A₁ A₂ B₁ B₂ : SheafOfModules.{u} (struc
         (PresheafOfModules.tensorObj (O := Z.sheaf.obj) A₂.val
           B₂.val)) U (Hom.app u.val U x ⊗ₜ Hom.app v.val U y) := by
   have mapEquality := Stacks.SheafOfModules.Tensor.sheafTensor_uncurry_map Z.sheaf u v
-  have evaluatedEquality := hom_congr_apply'
+  have evaluatedEquality := PresheafOfModules.hom_congr_apply'
     (congrArg (fun morphism => SheafOfModules.Hom.val morphism) mapEquality) U
     (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Z.sheaf).unit.app
         (PresheafOfModules.tensorObj (O := Z.sheaf.obj) A₁.val B₁.val)) U (x ⊗ₜ y))
-  refine evaluatedEquality.trans ((hom_congr_apply'
+  refine evaluatedEquality.trans ((PresheafOfModules.hom_congr_apply'
     ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Z.sheaf).unit_naturality
-      (tensorHom (O := Z.sheaf.obj) u.val v.val)) U (x ⊗ₜ y)).trans ?_)
+      (PresheafOfModules.tensorHom (O := Z.sheaf.obj) u.val v.val)) U (x ⊗ₜ y)).trans ?_)
   exact congrArg (fun t ↦ Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
       Z.sheaf).unit.app (PresheafOfModules.tensorObj (O := Z.sheaf.obj) A₂.val B₂.val)) U t)
-    (tensorHom_tmul u.val v.val U x y)
+    (PresheafOfModules.tensorHom_tmul u.val v.val U x y)
 
 end
 

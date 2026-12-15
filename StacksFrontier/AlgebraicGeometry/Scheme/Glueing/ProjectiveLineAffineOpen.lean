@@ -57,15 +57,17 @@ coordinate ring `k[s]`.
 * [Stacks Project, Tag 01JE](https://stacks.math.columbia.edu/tag/01JE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Evaluation at `1` on the punctured affine line -/
 
@@ -144,7 +146,7 @@ variable (k : Type u) [CommRing k] [IsDomain k]
 
 /-- The point `T = 1` of the punctured affine line, represented by the kernel of evaluation at
 `1`. -/
-def laurentOne : Spec (.of (LaurentPolynomial k)) :=
+def laurentOne : AlgebraicGeometry.Spec (.of (LaurentPolynomial k)) :=
   PrimeSpectrum.comap (laurentEvalOne k) ⟨⊥, Ideal.isPrime_bot⟩
 
 /-- Every coordinate on the punctured line that restricts to evaluation at `1` on the affine line
@@ -159,7 +161,7 @@ theorem comap_laurentOne_of_comp_eq (f : Polynomial k →+* LaurentPolynomial k)
 
 /-- The point `1` of an affine-line chart, represented by the prime ideal `(X - 1)`. -/
 @[stacks 01JE "projective_line_one"]
-def affineLineOne : Spec (.of (Polynomial k)) :=
+def affineLineOne : AlgebraicGeometry.Spec (.of (Polynomial k)) :=
   ⟨Ideal.span {(Polynomial.X - 1 : Polynomial k)},
     (Ideal.span_singleton_prime (by simpa using Polynomial.X_sub_C_ne_zero (1 : k))).2
       (by simpa using Polynomial.prime_X_sub_C (1 : k))⟩
@@ -174,7 +176,7 @@ theorem projectiveLinePuncturedChart_base_laurentOne :
 /-- The coordinate of the second chart carries the point `T = 1` of the punctured line to the
 point `(y - 1)`. -/
 theorem projectiveLineOverlapInverseCoordinate_base_laurentOne :
-    (Spec.map (CommRingCat.ofHom
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (projectiveLineOverlapInverseCoordinate k).toRingHom)).base (laurentOne k) =
       affineLineOne k :=
   PrimeSpectrum.ext
@@ -557,31 +559,31 @@ an open immersion. -/
 theorem isOpenImmersion_specMap_of_equiv_comp {R A B : Type u} [CommRing R] [CommRing A]
     [CommRing B] [Algebra R A] (r : R) [IsLocalization.Away r A] (e : A ≃+* B)
     {f : R →+* B} (hf : (e : A →+* B).comp (algebraMap R A) = f) :
-    IsOpenImmersion (Spec.map (CommRingCat.ofHom f)) := by
+    AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)) := by
   have hiso : IsIso (CommRingCat.ofHom (e : A →+* B)) := by
     refine ⟨CommRingCat.ofHom (e.symm : B →+* A), ?_, ?_⟩ <;>
       · apply CommRingCat.hom_ext
         ext x
         simp
-  have hloc : IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
-    IsOpenImmersion.of_isLocalization r
-  rw [← hf, CommRingCat.ofHom_comp, Spec.map_comp]
+  have hloc : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
+    AlgebraicGeometry.IsOpenImmersion.of_isLocalization r
+  rw [← hf, CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp]
   infer_instance
 
 variable (k : Type u) [CommRing k]
 
 /-- The `x`-side piece of the third chart, `D(s) ⊂ Spec k[s]` read as `D(x-1) ⊂ X₁`. -/
 abbrev projectiveLineSXPiece :
-    Spec (.of (affineLineAwayOne k)) ⟶ Spec (.of (Polynomial k)) :=
-  Spec.map (CommRingCat.ofHom (affineLineSOnXChart k))
+    AlgebraicGeometry.Spec (.of (affineLineAwayOne k)) ⟶ AlgebraicGeometry.Spec (.of (Polynomial k)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (affineLineSOnXChart k))
 
 /-- The `y`-side piece of the third chart, `D(s+1) ⊂ Spec k[s]` read as `D(y-1) ⊂ X₂`. -/
 abbrev projectiveLineSYPiece :
-    Spec (.of (affineLineAwayOne k)) ⟶ Spec (.of (Polynomial k)) :=
-  Spec.map (CommRingCat.ofHom (affineLineSOnYChart k))
+    AlgebraicGeometry.Spec (.of (affineLineAwayOne k)) ⟶ AlgebraicGeometry.Spec (.of (Polynomial k)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (affineLineSOnYChart k))
 
 /-- The `x`-side piece of the third chart is an open immersion. -/
-instance : IsOpenImmersion (projectiveLineSXPiece k) :=
+instance : AlgebraicGeometry.IsOpenImmersion (projectiveLineSXPiece k) :=
   isOpenImmersion_specMap_of_equiv_comp Polynomial.X
     (awayEquivOfSubst Polynomial.X (Polynomial.X - 1) _ _
       (isUnit_affineLineSOnXChart_X k) (isUnit_xOnSChart_X_sub_one k)
@@ -591,7 +593,7 @@ instance : IsOpenImmersion (projectiveLineSXPiece k) :=
       (affineLineSOnXChart_hfg k) (affineLineSOnXChart_hgf k))
 
 /-- The `y`-side piece of the third chart is an open immersion. -/
-instance : IsOpenImmersion (projectiveLineSYPiece k) :=
+instance : AlgebraicGeometry.IsOpenImmersion (projectiveLineSYPiece k) :=
   isOpenImmersion_specMap_of_equiv_comp (Polynomial.X + 1)
     (awayEquivOfSubst (Polynomial.X + 1) (Polynomial.X - 1) _ _
       (isUnit_affineLineSOnYChart_X_add_one k) (isUnit_yOnSChart_X_sub_one k)
@@ -601,7 +603,7 @@ instance : IsOpenImmersion (projectiveLineSYPiece k) :=
       (affineLineSOnYChart_hfg k) (affineLineSOnYChart_hgf k))
 
 /-- The image of the `x`-side piece in `Spec k[s]` is `D(s)`. -/
-theorem mem_range_projectiveLineSXPiece (p : Spec (.of (Polynomial k))) :
+theorem mem_range_projectiveLineSXPiece (p : AlgebraicGeometry.Spec (.of (Polynomial k))) :
     p ∈ Set.range (projectiveLineSXPiece k).base ↔
       (Polynomial.X : Polynomial k) ∉ p.asIdeal := by
   have h : p ∈ Set.range (projectiveLineSXPiece k).base ↔
@@ -610,7 +612,7 @@ theorem mem_range_projectiveLineSXPiece (p : Spec (.of (Polynomial k))) :
   exact PrimeSpectrum.mem_basicOpen _ _
 
 /-- The image of the `y`-side piece in `Spec k[s]` is `D(s+1)`. -/
-theorem mem_range_projectiveLineSYPiece (p : Spec (.of (Polynomial k))) :
+theorem mem_range_projectiveLineSYPiece (p : AlgebraicGeometry.Spec (.of (Polynomial k))) :
     p ∈ Set.range (projectiveLineSYPiece k).base ↔
       (Polynomial.X + 1 : Polynomial k) ∉ p.asIdeal := by
   have h : p ∈ Set.range (projectiveLineSYPiece k).base ↔
@@ -624,17 +626,17 @@ abbrev affineLineAwayOneAwayX : Type u :=
 
 /-- The inclusion of the intersection of the two pieces into the `x`-side piece. -/
 abbrev projectiveLineSOverlapInclusion :
-    Spec (.of (affineLineAwayOneAwayX k)) ⟶ Spec (.of (affineLineAwayOne k)) :=
-  Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec (.of (affineLineAwayOneAwayX k)) ⟶ AlgebraicGeometry.Spec (.of (affineLineAwayOne k)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (algebraMap (affineLineAwayOne k) (affineLineAwayOneAwayX k)))
 
 /-- The inclusion of the intersection into the `x`-side piece is an open immersion. -/
-instance : IsOpenImmersion (projectiveLineSOverlapInclusion k) :=
-  IsOpenImmersion.of_isLocalization
+instance : AlgebraicGeometry.IsOpenImmersion (projectiveLineSOverlapInclusion k) :=
+  AlgebraicGeometry.IsOpenImmersion.of_isLocalization
     (algebraMap (Polynomial k) (affineLineAwayOne k) Polynomial.X)
 
 /-- The image of the intersection in the `x`-side piece is the locus where `x` does not vanish. -/
-theorem mem_range_projectiveLineSOverlapInclusion (b : Spec (.of (affineLineAwayOne k))) :
+theorem mem_range_projectiveLineSOverlapInclusion (b : AlgebraicGeometry.Spec (.of (affineLineAwayOne k))) :
     b ∈ Set.range (projectiveLineSOverlapInclusion k).base ↔
       algebraMap (Polynomial k) (affineLineAwayOne k) Polynomial.X ∉ b.asIdeal := by
   have h : b ∈ Set.range (projectiveLineSOverlapInclusion k).base ↔
@@ -656,11 +658,11 @@ theorem affineLineSOnXChart_X_add_one :
 
 /-- The intersection of the two pieces of the third chart, as a piece of `Spec k[s]`. -/
 abbrev projectiveLineSOverlapPiece :
-    Spec (.of (affineLineAwayOneAwayX k)) ⟶ Spec (.of (Polynomial k)) :=
+    AlgebraicGeometry.Spec (.of (affineLineAwayOneAwayX k)) ⟶ AlgebraicGeometry.Spec (.of (Polynomial k)) :=
   projectiveLineSOverlapInclusion k ≫ projectiveLineSXPiece k
 
 /-- The image of the intersection of the two pieces in `Spec k[s]` is `D(s) ∩ D(s+1)`. -/
-theorem mem_range_projectiveLineSOverlapPiece (p : Spec (.of (Polynomial k))) :
+theorem mem_range_projectiveLineSOverlapPiece (p : AlgebraicGeometry.Spec (.of (Polynomial k))) :
     p ∈ Set.range (projectiveLineSOverlapPiece k).base ↔
       (Polynomial.X : Polynomial k) ∉ p.asIdeal ∧
         (Polynomial.X + 1 : Polynomial k) ∉ p.asIdeal := by
@@ -669,7 +671,7 @@ theorem mem_range_projectiveLineSOverlapPiece (p : Spec (.of (Polynomial k))) :
     IsUnit.of_mul_eq_one
       (algebraMap (Polynomial k) (affineLineAwayOne k) (Polynomial.X - 1))
       (invSelf_mul_algebraMap _ _)
-  have key : ∀ b : Spec (.of (affineLineAwayOne k)),
+  have key : ∀ b : AlgebraicGeometry.Spec (.of (affineLineAwayOne k)),
       ((Polynomial.X + 1 : Polynomial k) ∉
           ((projectiveLineSXPiece k).base b).asIdeal ↔
         algebraMap (Polynomial k) (affineLineAwayOne k) Polynomial.X ∉ b.asIdeal) := by
@@ -740,12 +742,12 @@ open ProjectiveLineSIndex
 directed:** it suffices that the images of the members are monotone in the index and that two
 members' images have a common lower bound through every point of their intersection. -/
 @[instance_reducible]
-def coverLocallyDirectedOfInter {X : Scheme.{u}} {𝒰 : X.OpenCover} [Preorder 𝒰.I₀]
+def coverLocallyDirectedOfInter {X : AlgebraicGeometry.Scheme.{u}} {𝒰 : X.OpenCover} [Preorder 𝒰.I₀]
     (hle : ∀ {i j : 𝒰.I₀}, i ≤ j → Set.range (𝒰.f i).base ⊆ Set.range (𝒰.f j).base)
     (H : ∀ (i j : 𝒰.I₀) (a : X), a ∈ Set.range (𝒰.f i).base → a ∈ Set.range (𝒰.f j).base →
       ∃ (l : 𝒰.I₀) (_ : l ≤ i) (_ : l ≤ j) (y : 𝒰.X l), (𝒰.f l).base y = a) :
     𝒰.LocallyDirected where
-  trans {i j} hij := IsOpenImmersion.lift (𝒰.f j) (𝒰.f i) (hle (leOfHom hij))
+  trans {i j} hij := AlgebraicGeometry.IsOpenImmersion.lift (𝒰.f j) (𝒰.f i) (hle (leOfHom hij))
   trans_id i := by rw [← cancel_mono (𝒰.f i)]; simp
   trans_comp hij hjk := by rw [← cancel_mono (𝒰.f _)]; simp
   directed {i j} x := by
@@ -753,24 +755,24 @@ def coverLocallyDirectedOfInter {X : Scheme.{u}} {𝒰 : X.OpenCover} [Preorder 
       ⟨_, rfl⟩ (by rw [pullback.condition]; exact ⟨_, rfl⟩)
     refine ⟨l, homOfLE hli, homOfLE hlj, y, ?_⟩
     apply (pullback.fst (𝒰.f i) (𝒰.f j) ≫ 𝒰.f i).isOpenEmbedding.injective
-    rw [← Scheme.Hom.comp_apply, pullback.lift_fst_assoc, IsOpenImmersion.lift_fac, hy]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.lift_fst_assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac, hy]
 
 variable (k : Type u) [CommRing k]
 
 /-- **The cover `Spec k[s] = D(s) ∪ D(s+1)`**, with the intersection adjoined so that the cover
 is locally directed. The two pieces are the complement of `1` read in either chart. -/
-def projectiveLineSCover : (Spec (.of (Polynomial k))).OpenCover where
+def projectiveLineSCover : (AlgebraicGeometry.Spec (.of (Polynomial k))).OpenCover where
   I₀ := ProjectiveLineSIndex
   X i := match i with
-    | .xSide => Spec (.of (affineLineAwayOne k))
-    | .ySide => Spec (.of (affineLineAwayOne k))
-    | .overlap => Spec (.of (affineLineAwayOneAwayX k))
+    | .xSide => AlgebraicGeometry.Spec (.of (affineLineAwayOne k))
+    | .ySide => AlgebraicGeometry.Spec (.of (affineLineAwayOne k))
+    | .overlap => AlgebraicGeometry.Spec (.of (affineLineAwayOneAwayX k))
   f i := match i with
     | .xSide => projectiveLineSXPiece k
     | .ySide => projectiveLineSYPiece k
     | .overlap => projectiveLineSOverlapPiece k
   mem₀ := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun p ↦ ?_, ?_⟩
     · by_cases hX : (Polynomial.X : Polynomial k) ∈ p.asIdeal
       · have hX1 : (Polynomial.X + 1 : Polynomial k) ∉ p.asIdeal := by
@@ -904,8 +906,8 @@ theorem isUnit_yOnProjectiveLineSOverlap_X_sub_one :
 /-- The inclusion of the intersection of the two pieces into the `y`-side piece: on the
 intersection `y = 1/x`. -/
 def projectiveLineSOverlapYInclusion :
-    Spec (.of (affineLineAwayOneAwayX k)) ⟶ Spec (.of (affineLineAwayOne k)) :=
-  Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec (.of (affineLineAwayOneAwayX k)) ⟶ AlgebraicGeometry.Spec (.of (affineLineAwayOne k)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (IsLocalization.Away.lift (S := affineLineAwayOne k) (Polynomial.X - 1 : Polynomial k)
       (isUnit_yOnProjectiveLineSOverlap_X_sub_one k)))
 
@@ -934,7 +936,7 @@ theorem projectiveLineSOverlapYInclusion_comp_projectiveLineSYPiece :
     projectiveLineSOverlapYInclusion k ≫ projectiveLineSYPiece k =
       projectiveLineSOverlapPiece k := by
   rw [projectiveLineSOverlapYInclusion, projectiveLineSYPiece, projectiveLineSOverlapPiece,
-    projectiveLineSOverlapInclusion, projectiveLineSXPiece, ← Spec.map_comp, ← Spec.map_comp,
+    projectiveLineSOverlapInclusion, projectiveLineSXPiece, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp,
     ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
   congr 2
   refine Polynomial.ringHom_ext ?_ ?_
@@ -959,11 +961,11 @@ theorem projectiveLineSOverlapYInclusion_comp_projectiveLineSYPiece :
 they are the complement of `1` in either standard chart. -/
 def projectiveLineSChartMap :
     (i : ProjectiveLineSIndex) → (projectiveLineSCover k).X i ⟶ projectiveLine k
-  | .xSide => Spec.map (CommRingCat.ofHom
+  | .xSide => AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (Polynomial k) (affineLineAwayOne k))) ≫ projectiveLineXChart k
-  | .ySide => Spec.map (CommRingCat.ofHom
+  | .ySide => AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (Polynomial k) (affineLineAwayOne k))) ≫ projectiveLineYChart k
-  | .overlap => projectiveLineSOverlapInclusion k ≫ (Spec.map (CommRingCat.ofHom
+  | .overlap => projectiveLineSOverlapInclusion k ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (Polynomial k) (affineLineAwayOne k))) ≫ projectiveLineXChart k)
 
 /-- The map `k[T, T⁻¹] ⟶ k[x][1/(x(x-1))]` sending `T` to `x`: the coordinate of the first chart
@@ -1018,28 +1020,28 @@ private theorem laurentToProjectiveLineSOverlap_comp_inverseCoordinate :
 theorem projectiveLineSOverlapYInclusion_comp_projectiveLineSChartMap :
     projectiveLineSOverlapYInclusion k ≫ projectiveLineSChartMap k .ySide =
       projectiveLineSChartMap k .overlap := by
-  have hy : projectiveLineSOverlapYInclusion k ≫ Spec.map (CommRingCat.ofHom
+  have hy : projectiveLineSOverlapYInclusion k ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap (Polynomial k) (affineLineAwayOne k))) =
-      Spec.map (CommRingCat.ofHom (yOnProjectiveLineSOverlap k)) := by
-    rw [projectiveLineSOverlapYInclusion, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (yOnProjectiveLineSOverlap k)) := by
+    rw [projectiveLineSOverlapYInclusion, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
       awayOneToOverlap_comp_algebraMap]
-  have hx : projectiveLineSOverlapInclusion k ≫ Spec.map (CommRingCat.ofHom
+  have hx : projectiveLineSOverlapInclusion k ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap (Polynomial k) (affineLineAwayOne k))) =
-      Spec.map (CommRingCat.ofHom ((algebraMap (affineLineAwayOne k)
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((algebraMap (affineLineAwayOne k)
         (affineLineAwayOneAwayX k)).comp
           (algebraMap (Polynomial k) (affineLineAwayOne k)))) := by
-    rw [projectiveLineSOverlapInclusion, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-  change projectiveLineSOverlapYInclusion k ≫ Spec.map (CommRingCat.ofHom
+    rw [projectiveLineSOverlapInclusion, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
+  change projectiveLineSOverlapYInclusion k ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (Polynomial k) (affineLineAwayOne k))) ≫ projectiveLineYChart k =
-    projectiveLineSOverlapInclusion k ≫ Spec.map (CommRingCat.ofHom
+    projectiveLineSOverlapInclusion k ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (Polynomial k) (affineLineAwayOne k))) ≫ projectiveLineXChart k
   rw [← Category.assoc, ← Category.assoc, hy, hx,
     ← laurentToProjectiveLineSOverlap_comp_inverseCoordinate,
     ← laurentToProjectiveLineSOverlap_comp_toLaurent,
-    CommRingCat.ofHom_comp, CommRingCat.ofHom_comp, Spec.map_comp, Spec.map_comp,
+    CommRingCat.ofHom_comp, CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp,
     Category.assoc, Category.assoc]
-  exact congrArg (fun φ : Spec (.of (LaurentPolynomial k)) ⟶ projectiveLine k =>
-    Spec.map (CommRingCat.ofHom (laurentToProjectiveLineSOverlap k)) ≫ φ)
+  exact congrArg (fun φ : AlgebraicGeometry.Spec (.of (LaurentPolynomial k)) ⟶ projectiveLine k =>
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (laurentToProjectiveLineSOverlap k)) ≫ φ)
     (isPullback_projectiveLineCharts k).w.symm
 
 /-- The three morphisms to the projective line are compatible with the transition maps of the
@@ -1051,10 +1053,10 @@ theorem projectiveLineSChartMap_trans {i j : ProjectiveLineSIndex} (hij : i ⟶ 
       t ≫ (projectiveLineSCover k).f j = (projectiveLineSCover k).f i →
       (projectiveLineSCover k).trans hij = t := by
     intro t ht
-    have : IsOpenImmersion ((projectiveLineSCover k).f j) :=
+    have : AlgebraicGeometry.IsOpenImmersion ((projectiveLineSCover k).f j) :=
       (projectiveLineSCover k).map_prop j
     rw [← cancel_mono ((projectiveLineSCover k).f j), ht]
-    exact Scheme.Cover.trans_map _ hij
+    exact AlgebraicGeometry.Scheme.Cover.trans_map _ hij
   cases i <;> cases j
   · rw [htrans (𝟙 _) (Category.id_comp _), Category.id_comp]
   · exact absurd (leOfHom hij) (by rintro (h | h) <;> exact ProjectiveLineSIndex.noConfusion h)
@@ -1072,7 +1074,7 @@ theorem projectiveLineSChartMap_trans {i j : ProjectiveLineSIndex} (hij : i ⟶ 
 /-- The third chart of the projective line: the affine line with coordinate
 `s = 1/(x-1) = y/(1-y)`, mapping onto the complement of the point `1`. -/
 @[stacks 01JE "projective_line_affine_open_through_zero_and_infinity"]
-def projectiveLineSChart : Spec (.of (Polynomial k)) ⟶ projectiveLine k :=
+def projectiveLineSChart : AlgebraicGeometry.Spec (.of (Polynomial k)) ⟶ projectiveLine k :=
   (projectiveLineSCover k).glueMorphismsOfLocallyDirected (projectiveLineSChartMap k)
     (projectiveLineSChartMap_trans k)
 
@@ -1081,7 +1083,7 @@ equivalently, `s` restricts to `1/(x-1)` there. -/
 @[stacks 01JE "projective_line_affine_open_coordinate_ring"]
 theorem projectiveLineSXPiece_comp_projectiveLineSChart :
     projectiveLineSXPiece k ≫ projectiveLineSChart k =
-      Spec.map (CommRingCat.ofHom (algebraMap (Polynomial k) (affineLineAwayOne k))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Polynomial k) (affineLineAwayOne k))) ≫
         projectiveLineXChart k :=
   (projectiveLineSCover k).map_glueMorphismsOfLocallyDirected _ _ .xSide
 
@@ -1090,7 +1092,7 @@ equivalently, `s` restricts to `y/(1-y)` there. -/
 @[stacks 01JE "projective_line_affine_open_coordinate_ring"]
 theorem projectiveLineSYPiece_comp_projectiveLineSChart :
     projectiveLineSYPiece k ≫ projectiveLineSChart k =
-      Spec.map (CommRingCat.ofHom (algebraMap (Polynomial k) (affineLineAwayOne k))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Polynomial k) (affineLineAwayOne k))) ≫
         projectiveLineYChart k :=
   (projectiveLineSCover k).map_glueMorphismsOfLocallyDirected _ _ .ySide
 
@@ -1106,13 +1108,13 @@ variable (k : Type u) [CommRing k]
 
 /-- The inclusion `D(x - 1) ⊂ Spec k[x]` is an open immersion. -/
 instance isOpenImmersion_specMap_algebraMap_affineLineAwayOne :
-    IsOpenImmersion (Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (Polynomial k) (affineLineAwayOne k)))) :=
-  IsOpenImmersion.of_isLocalization (Polynomial.X - 1 : Polynomial k)
+  AlgebraicGeometry.IsOpenImmersion.of_isLocalization (Polynomial.X - 1 : Polynomial k)
 
 /-- Every point of `Spec k[s]` lies in one of the two pieces: `s` and `s + 1` cannot both
 vanish. -/
-theorem exists_mem_projectiveLineSPiece (p : Spec (.of (Polynomial k))) :
+theorem exists_mem_projectiveLineSPiece (p : AlgebraicGeometry.Spec (.of (Polynomial k))) :
     (∃ b, (projectiveLineSXPiece k).base b = p) ∨
       (∃ b, (projectiveLineSYPiece k).base b = p) := by
   by_cases hX : (Polynomial.X : Polynomial k) ∈ p.asIdeal
@@ -1122,16 +1124,16 @@ theorem exists_mem_projectiveLineSPiece (p : Spec (.of (Polynomial k))) :
       (by simpa using Ideal.sub_mem _ hmem hX) isUnit_one)
   · exact Or.inl ((mem_range_projectiveLineSXPiece k p).mpr hX)
 
-private theorem projectiveLineSChart_xSide (b : Spec (.of (affineLineAwayOne k))) :
+private theorem projectiveLineSChart_xSide (b : AlgebraicGeometry.Spec (.of (affineLineAwayOne k))) :
     (projectiveLineSChart k).base ((projectiveLineSXPiece k).base b) =
       (projectiveLineSChartMap k .xSide).base b := by
-  rw [← Scheme.Hom.comp_apply, projectiveLineSXPiece_comp_projectiveLineSChart]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, projectiveLineSXPiece_comp_projectiveLineSChart]
   rfl
 
-private theorem projectiveLineSChart_ySide (b : Spec (.of (affineLineAwayOne k))) :
+private theorem projectiveLineSChart_ySide (b : AlgebraicGeometry.Spec (.of (affineLineAwayOne k))) :
     (projectiveLineSChart k).base ((projectiveLineSYPiece k).base b) =
       (projectiveLineSChartMap k .ySide).base b := by
-  rw [← Scheme.Hom.comp_apply, projectiveLineSYPiece_comp_projectiveLineSChart]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, projectiveLineSYPiece_comp_projectiveLineSChart]
   rfl
 
 /-- The image of the third chart is the union of the images of the two pieces. -/
@@ -1149,7 +1151,7 @@ theorem range_projectiveLineSChart_eq_union :
     · exact ⟨_, projectiveLineSChart_ySide k b⟩
 
 /-- A point of `D(x-1)` in the first chart does not have `x - 1` in its prime ideal. -/
-private theorem X_sub_one_notMem_comap (b : Spec (.of (affineLineAwayOne k))) :
+private theorem X_sub_one_notMem_comap (b : AlgebraicGeometry.Spec (.of (affineLineAwayOne k))) :
     (Polynomial.X - 1 : Polynomial k) ∉
       (PrimeSpectrum.comap (algebraMap (Polynomial k) (affineLineAwayOne k)) b).asIdeal := by
   have hr : (PrimeSpectrum.comap (algebraMap (Polynomial k) (affineLineAwayOne k)) b) ∈
@@ -1160,7 +1162,7 @@ private theorem X_sub_one_notMem_comap (b : Spec (.of (affineLineAwayOne k))) :
   exact hr
 
 /-- Conversely, a point of the first chart off `x = 1` comes from `D(x-1)`. -/
-private theorem exists_comap_eq_of_X_sub_one_notMem (α : Spec (.of (Polynomial k)))
+private theorem exists_comap_eq_of_X_sub_one_notMem (α : AlgebraicGeometry.Spec (.of (Polynomial k)))
     (h : (Polynomial.X - 1 : Polynomial k) ∉ α.asIdeal) :
     ∃ b, PrimeSpectrum.comap (algebraMap (Polynomial k) (affineLineAwayOne k)) b = α := by
   have : α ∈ Set.range (PrimeSpectrum.comap
@@ -1227,9 +1229,9 @@ open ProjectiveLineSIndex
 variable (k : Type u) [Field k]
 
 /-- A chart of the projective line is injective on points after restricting to `D(x - 1)`. -/
-private theorem injective_base_awayOne_comp (φ : Spec (.of (Polynomial k)) ⟶ projectiveLine k)
-    [IsOpenImmersion φ] :
-    Function.Injective (Spec.map (CommRingCat.ofHom
+private theorem injective_base_awayOne_comp (φ : AlgebraicGeometry.Spec (.of (Polynomial k)) ⟶ projectiveLine k)
+    [AlgebraicGeometry.IsOpenImmersion φ] :
+    Function.Injective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (Polynomial k) (affineLineAwayOne k))) ≫ φ).base := by
   intro a b hab
   exact PrimeSpectrum.localization_comap_injective (affineLineAwayOne k)
@@ -1247,7 +1249,7 @@ theorem projectiveLineSChartMap_ySide_injective :
 
 /-- Points of the two sides with the same image in the projective line have the same image in
 `Spec k[s]`. -/
-private theorem base_xSide_eq_base_ySide {b b' : Spec (.of (affineLineAwayOne k))}
+private theorem base_xSide_eq_base_ySide {b b' : AlgebraicGeometry.Spec (.of (affineLineAwayOne k))}
     (hpq : (projectiveLineSChartMap k .xSide).base b =
       (projectiveLineSChartMap k .ySide).base b') :
     (projectiveLineSXPiece k).base b = (projectiveLineSYPiece k).base b' := by
@@ -1260,12 +1262,12 @@ private theorem base_xSide_eq_base_ySide {b b' : Spec (.of (affineLineAwayOne k)
       (projectiveLineSChartMap k .ySide).base b' := by
     refine Eq.trans ?_ (hc.trans hpq)
     exact congrArg
-      (fun φ : Spec (.of (affineLineAwayOneAwayX k)) ⟶ projectiveLine k => φ.base c)
+      (fun φ : AlgebraicGeometry.Spec (.of (affineLineAwayOneAwayX k)) ⟶ projectiveLine k => φ.base c)
       (projectiveLineSOverlapYInclusion_comp_projectiveLineSChartMap k)
   have hfin : (projectiveLineSYPiece k).base ((projectiveLineSOverlapYInclusion k).base c) =
       (projectiveLineSOverlapPiece k).base c :=
     congrArg
-      (fun φ : Spec (.of (affineLineAwayOneAwayX k)) ⟶ Spec (.of (Polynomial k)) => φ.base c)
+      (fun φ : AlgebraicGeometry.Spec (.of (affineLineAwayOneAwayX k)) ⟶ AlgebraicGeometry.Spec (.of (Polynomial k)) => φ.base c)
       (projectiveLineSOverlapYInclusion_comp_projectiveLineSYPiece k)
   rw [← projectiveLineSChartMap_xSide_injective k hx,
     ← projectiveLineSChartMap_ySide_injective k hy, hfin]
@@ -1287,12 +1289,12 @@ theorem projectiveLineSChart_base_injective :
     rw [projectiveLineSChartMap_ySide_injective k hpq]
 
 /-- The third chart `Spec k[s] ⟶ ℙ¹` is an open immersion. -/
-instance : IsOpenImmersion (projectiveLineSChart k) := by
-  have hloc : IsOpenImmersion (Spec.map (CommRingCat.ofHom
+instance : AlgebraicGeometry.IsOpenImmersion (projectiveLineSChart k) := by
+  have hloc : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (Polynomial k) (affineLineAwayOne k)))) :=
-    IsOpenImmersion.of_isLocalization (Polynomial.X - 1 : Polynomial k)
-  have hov : IsOpenImmersion (projectiveLineSOverlapInclusion k) := inferInstance
-  refine IsOpenImmersion.of_openCover_source _ (projectiveLineSCover k)
+    AlgebraicGeometry.IsOpenImmersion.of_isLocalization (Polynomial.X - 1 : Polynomial k)
+  have hov : AlgebraicGeometry.IsOpenImmersion (projectiveLineSOverlapInclusion k) := inferInstance
+  refine AlgebraicGeometry.IsOpenImmersion.of_openCover_source _ (projectiveLineSCover k)
     (projectiveLineSChart_base_injective k) ?_
   intro i
   have h : (projectiveLineSCover k).f i ≫ projectiveLineSChart k =
@@ -1300,14 +1302,14 @@ instance : IsOpenImmersion (projectiveLineSChart k) := by
     (projectiveLineSCover k).map_glueMorphismsOfLocallyDirected _ _ i
   rw [h]
   cases i <;> dsimp only [projectiveLineSChartMap]
-  · exact @IsOpenImmersion.comp _ _ _ _ _ hloc inferInstance
-  · exact @IsOpenImmersion.comp _ _ _ _ _ hloc inferInstance
-  · exact @IsOpenImmersion.comp _ _ _ _ _ hov
-      (@IsOpenImmersion.comp _ _ _ _ _ hloc inferInstance)
+  · exact @AlgebraicGeometry.IsOpenImmersion.comp _ _ _ _ _ hloc inferInstance
+  · exact @AlgebraicGeometry.IsOpenImmersion.comp _ _ _ _ _ hloc inferInstance
+  · exact @AlgebraicGeometry.IsOpenImmersion.comp _ _ _ _ _ hov
+      (@AlgebraicGeometry.IsOpenImmersion.comp _ _ _ _ _ hloc inferInstance)
 
 /-- The only point of an affine-line chart at which `x - 1` vanishes is the point `1`: the ideal
 `(X - 1)` is maximal in `k[X]`. -/
-theorem eq_affineLineOne_of_X_sub_one_mem (y : Spec (.of (Polynomial k)))
+theorem eq_affineLineOne_of_X_sub_one_mem (y : AlgebraicGeometry.Spec (.of (Polynomial k)))
     (hy : (Polynomial.X - 1 : Polynomial k) ∈ y.asIdeal) : y = affineLineOne k := by
   refine PrimeSpectrum.ext ?_
   have hmax : (Ideal.span {(Polynomial.X - 1 : Polynomial k)}).IsMaximal := by
@@ -1374,8 +1376,8 @@ theorem range_projectiveLineSChart :
 /-- `U = ℙ¹ \ {1}` is an affine open. -/
 @[stacks 01JE "projective_line_affine_open_through_zero_and_infinity"]
 theorem isAffineOpen_projectiveLineSChart :
-    IsAffineOpen (projectiveLineSChart k).opensRange :=
-  isAffineOpen_opensRange _
+    AlgebraicGeometry.IsAffineOpen (projectiveLineSChart k).opensRange :=
+  AlgebraicGeometry.isAffineOpen_opensRange _
 
 /-- The point `0` lies in `U = ℙ¹ \ {1}`. -/
 @[stacks 01JE "projective_line_affine_open_through_zero_and_infinity"]
@@ -1406,22 +1408,22 @@ theorem projectiveLineInfinity_mem_opensRange_projectiveLineSChart :
 /-- `U = ℙ¹ \ {1}` is isomorphic to `Spec k[s]`, and so `Γ(U, O_U) = k[s]`. -/
 @[stacks 01JE "projective_line_affine_open_coordinate_ring"]
 def projectiveLineSChartIso :
-    Spec (.of (Polynomial k)) ≅ ((projectiveLineSChart k).opensRange).toScheme :=
-  Scheme.Hom.isoOpensRange _
+    AlgebraicGeometry.Spec (.of (Polynomial k)) ≅ ((projectiveLineSChart k).opensRange).toScheme :=
+  AlgebraicGeometry.Scheme.Hom.isoOpensRange _
 
 /-- An isomorphism of schemes induces one on global sections. -/
-def sectionsIsoOfIso {X Y : Scheme.{u}} (e : X ≅ Y) : Γ(X, ⊤) ≅ Γ(Y, ⊤) where
+def sectionsIsoOfIso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) : Γ(X, ⊤) ≅ Γ(Y, ⊤) where
   hom := e.inv.appTop
   inv := e.hom.appTop
-  hom_inv_id := by rw [← Scheme.Hom.comp_appTop, e.hom_inv_id]; simp
-  inv_hom_id := by rw [← Scheme.Hom.comp_appTop, e.inv_hom_id]; simp
+  hom_inv_id := by rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, e.hom_inv_id]; simp
+  inv_hom_id := by rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, e.inv_hom_id]; simp
 
 /-- `Γ(U, O_U)` is the polynomial ring `k[s]`, for the coordinate `s = 1/(x-1) = y/(1-y)` of
 `AlgebraicGeometry.affineLineSOnXChart` and `AlgebraicGeometry.affineLineSOnYChart`. -/
 @[stacks 01JE "projective_line_affine_open_coordinate_ring"]
 def projectiveLineSChartSectionsIso :
     CommRingCat.of (Polynomial k) ≅ Γ(((projectiveLineSChart k).opensRange).toScheme, ⊤) :=
-  (Scheme.ΓSpecIso (.of (Polynomial k))).symm ≪≫ sectionsIsoOfIso (projectiveLineSChartIso k)
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Polynomial k))).symm ≪≫ sectionsIsoOfIso (projectiveLineSChartIso k)
 
 end Field
 
@@ -1430,3 +1432,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

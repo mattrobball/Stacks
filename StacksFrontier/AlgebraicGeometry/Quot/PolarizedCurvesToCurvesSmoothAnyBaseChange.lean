@@ -39,11 +39,13 @@ There are no new definitions.
 * [Stacks Project, Tag 0DQ0](https://stacks.math.columbia.edu/tag/0DQ0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -76,9 +78,9 @@ theorem isSmooth_polarizedCurvesToCurvesAlgebraicOfPolarized_of_exists_baseChang
       (g : Stack.schemeStack.{u, w} B integerBase hZ U ⟶ curvesAlgebraicStack B hZ h0D5A),
       Stack.AlgebraicStacks.IsSmooth B integerBase hZ g →
       Stack.IsSurjective B integerBase hZ g →
-        ∃ P : Bicategory.TwoCommSq g
+        ∃ P : CategoryTheory.Bicategory.TwoCommSq g
             (polarizedCurvesToCurvesAlgebraicOfPolarized B hZ h0D4X h0D5A),
-          Nonempty (Bicategory.IsTwoFibreProduct P) ∧
+          Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct P) ∧
             Stack.AlgebraicStacks.IsSmooth B integerBase hZ P.fst) :
     Stack.AlgebraicStacks.IsSmooth B integerBase hZ
       (polarizedCurvesToCurvesAlgebraicOfPolarized B hZ h0D4X h0D5A) :=
@@ -91,3 +93,4 @@ theorem isSmooth_polarizedCurvesToCurvesAlgebraicOfPolarized_of_exists_baseChang
 end AlgebraicGeometry
 
 end
+end Stacks

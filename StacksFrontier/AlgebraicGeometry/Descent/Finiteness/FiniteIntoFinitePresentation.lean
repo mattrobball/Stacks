@@ -22,9 +22,11 @@ finite and of finite presentation.
 * [Stacks Project, Tag 09ZN](https://stacks.math.columbia.edu/tag/09ZN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -34,20 +36,20 @@ universe u
 quasi-compact and quasi-separated factors as a closed immersion `X ⟶ X'` followed by a morphism
 `X' ⟶ S` which is finite and of finite presentation. -/
 @[stacks 01ZK]
-theorem exists_isFinite_finitePresentation_closedImmersion {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsFinite f] [CompactSpace S] [QuasiSeparatedSpace S] :
-    ∃ (X' : Scheme.{u}) (f' : X' ⟶ S) (i : X ⟶ X'),
-      IsFinite f' ∧ FinitePresentation f' ∧ IsClosedImmersion i ∧ i ≫ f' = f := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+theorem exists_isFinite_finitePresentation_closedImmersion {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsFinite f] [CompactSpace S] [QuasiSeparatedSpace S] :
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (f' : X' ⟶ S) (i : X ⟶ X'),
+      AlgebraicGeometry.IsFinite f' ∧ FinitePresentation f' ∧ AlgebraicGeometry.IsClosedImmersion i ∧ i ≫ f' = f := by
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   obtain ⟨I, _, _, _, D, t, p, hlim, hcompat, hstage, htrans, hproj⟩ :=
     exists_isLimit_finitePresentation_closedImmersion f
   have hfac : ∀ i : I, p.app (Opposite.op i) ≫ t.app (Opposite.op i) = f := fun i ↦ by
     simpa using congrArg (fun η ↦ η.app (Opposite.op i)) hcompat
   have hcs : ∀ i : I, CompactSpace (D.obj (Opposite.op i)) := fun i ↦ (hstage _).2.1
   have hqs : ∀ i : I, QuasiSeparatedSpace (D.obj (Opposite.op i)) := fun i ↦ (hstage _).2.2
-  have hft : ∀ i : I, LocallyOfFiniteType (t.app (Opposite.op i)) := fun i ↦ by
-    have : LocallyOfFinitePresentation (t.app (Opposite.op i)) :=
+  have hft : ∀ i : I, AlgebraicGeometry.LocallyOfFiniteType (t.app (Opposite.op i)) := fun i ↦ by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (t.app (Opposite.op i)) :=
       (hstage _).1.locallyOfFinitePresentation
     infer_instance
   obtain ⟨i₀, hi₀⟩ := Filter.eventually_atTop.mp
@@ -61,3 +63,4 @@ theorem exists_isFinite_finitePresentation_closedImmersion {X S : Scheme.{u}} (f
 end AlgebraicGeometry
 
 end
+end Stacks

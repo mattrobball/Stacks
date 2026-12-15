@@ -56,11 +56,13 @@ transports needed to use them.
 * [Stacks Project, Tag 0CMS](https://stacks.math.columbia.edu/tag/0CMS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite SimplicialObject
 
 namespace CategoryTheory.Cat
+open scoped _root_.CategoryTheory.Cat
 
 universe u v w
 
@@ -408,3 +410,4 @@ lemma transport_hom_of_heq {C : Type*} [Category C]
 end CategoryTheory.Cat
 
 end
+end Stacks

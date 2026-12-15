@@ -121,12 +121,14 @@ Stacks 00YL:
 * [SGA4], Exposé IV, 6.
 -/
 
+namespace Stacks
 namespace CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty _root_.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints
 
 section
 
 universe w v' v u'' u' u
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits
 
 namespace Stacks.SitePoints.StalkwiseLimits
 
@@ -245,3 +247,4 @@ end
 end
 
 end CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints
+end Stacks

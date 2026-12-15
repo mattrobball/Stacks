@@ -108,19 +108,19 @@ private theorem isIso_of_equiv_comm {A B C D : Type w} (φ : A ⟶ B) (θ : C �
 
 section Conclusion
 
-variable (B : BigEtaleSite.{u}) {X S Y T : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S Y T : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : X ⟶ S) {h : Y ⟶ X} {e : Y ⟶ T} {g : T ⟶ S}
 
 /-- The inverse image of a sheaf of sets `F` on `T` along the projection
 `Spec(O^sh_{S,f(x̄)}) ×_S T ⟶ T`. Tag 03Q9 identifies its global sections with the stalk of
 `g_* F` at `f(x̄)`, hence with the stalk of `f⁻¹ g_* F` at `x̄`. -/
 @[sga "4½ Arcata 2.3.3"]
-abbrev strictHenselizationBasePullbackSheaf (x : GeometricPoint X)
+abbrev strictHenselizationBasePullbackSheaf (x : AlgebraicGeometry.GeometricPoint X)
     (F : Sheaf (smallEtaleTopology T) (Type (max (u + 1) v))) :
     Sheaf (smallEtaleTopology (strictHenselizationPullback B hS (x.map f) g))
       (Type (max (u + 1) v)) :=
   (smallEtaleInverseImage.{u, v}
-    (pullback.snd (strictHenselizationToBase B S hS (x.map f)) g)).obj F
+    (pullback.snd (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)) g)).obj F
 
 /-- **The conclusion of Tag 03Q9 for sheaves of sets**, in the form in which the proof of Tag
 0F00 uses it. The map `ψ` is the stalk at a geometric point `x̄` of `X` of the canonical base
@@ -133,7 +133,7 @@ through those two identifications, the canonical comparison of global sections a
 The stalk map is left as the variable `ψ`, supplied by the caller, because that is all the proof
 of Tag 0F00 needs of it; see this file's implementation notes. -/
 def StalkIsSections (sq : IsPullback h e f g)
-    (F : Sheaf (smallEtaleTopology T) (Type (max (u + 1) v))) (x : GeometricPoint X)
+    (F : Sheaf (smallEtaleTopology T) (Type (max (u + 1) v))) (x : AlgebraicGeometry.GeometricPoint X)
     {A B' : Type (max (u + 1) v)} (ψ : A ⟶ B') : Prop :=
   ∃ (α : A ≃ (Sheaf.Γ (smallEtaleTopology (strictHenselizationPullback B hS (x.map f) g))
         (Type (max (u + 1) v))).obj (strictHenselizationBasePullbackSheaf B hS f x F))
@@ -151,9 +151,9 @@ along `Spec(O^sh_{X,x̄}) ×_X Y ⟶ Spec(O^sh_{S,f(x̄)}) ×_S T`, and that mor
 quasi-compact and has geometrically connected fibres, being a base change of the morphism of
 strict henselizations, so Tag 0A3H — in the form of Tag 0EZK — applies to it. -/
 private theorem isIso_of_stalkIsSections (sq : IsPullback h e f g)
-    (F : Sheaf (smallEtaleTopology T) (Type (max (u + 1) v))) (x : GeometricPoint X)
-    (hflat : Flat (strictHenselizationSquareMap B hX hS f x))
-    (hconn : GeometricallyConnected (strictHenselizationSquareMap B hX hS f x))
+    (F : Sheaf (smallEtaleTopology T) (Type (max (u + 1) v))) (x : AlgebraicGeometry.GeometricPoint X)
+    (hflat : Flat (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))
+    (hconn : GeometricallyConnected (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))
     {A B' : Type (max (u + 1) v)} (ψ : A ⟶ B')
     (hstalk : StalkIsSections.{u, v} B hX hS f sq F x ψ) : IsIso ψ := by
   obtain ⟨α, β, hcompat⟩ := hstalk
@@ -194,18 +194,18 @@ The hypothesis `h03Q9` is the conclusion of Tag 03Q9 for sheaves of sets, as rec
 `Stacks.EtaleCohomology.StalkIsSections`; see this file's implementation notes. -/
 theorem isIso_smallEtaleSetBaseChange_of_strictHenselizationStalks (sq : IsPullback h e f g)
     (F : Sheaf (smallEtaleTopology T) (Type (max (u + 1) v)))
-    (hflat : ∀ x : GeometricPoint X, Flat (strictHenselizationSquareMap B hX hS f x))
-    (hconn : ∀ x : GeometricPoint X,
-      GeometricallyConnected (strictHenselizationSquareMap B hX hS f x))
-    (h03Q9 : ∀ x : GeometricPoint X, StalkIsSections.{u, v} B hX hS f sq F x
+    (hflat : ∀ x : AlgebraicGeometry.GeometricPoint X, Flat (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))
+    (hconn : ∀ x : AlgebraicGeometry.GeometricPoint X,
+      GeometricallyConnected (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))
+    (h03Q9 : ∀ x : AlgebraicGeometry.GeometricPoint X, StalkIsSections.{u, v} B hX hS f sq F x
       ((pointSmallEtale x.hom).sheafFiber.map
         ((smallEtaleSetBaseChange.{u, v} e h g f sq.w.symm).app F))) :
     IsIso ((smallEtaleSetBaseChange.{u, v} e h g f sq.w.symm).app F) := by
-  refine isIso_of_geometricStalk_family (fun z : X ↦ (GeometricPoint.ofPoint X z).hom) ?_ _
+  refine isIso_of_geometricStalk_family (fun z : X ↦ (AlgebraicGeometry.GeometricPoint.ofPoint X z).hom) ?_ _
     fun z ↦ ?_
   · refine Set.eq_univ_iff_forall.mpr fun z ↦ Set.mem_iUnion.mpr ⟨z, default, ?_⟩
-    exact GeometricPoint.ofPoint_liesOver X z
-  · exact isIso_of_stalkIsSections B hX hS f sq F (GeometricPoint.ofPoint X z) (hflat _)
+    exact AlgebraicGeometry.GeometricPoint.ofPoint_liesOver X z
+  · exact isIso_of_stalkIsSections B hX hS f sq F (AlgebraicGeometry.GeometricPoint.ofPoint X z) (hflat _)
       (hconn _) _ (h03Q9 _)
 
 end Conclusion

@@ -51,6 +51,7 @@ and the Krull dimension of the support of a module.
 
 @[expose] public section
 
+namespace Stacks
 /-- The depth of a module `M` over a local commutative ring `R`: the supremum,
 over all `M`-regular sequences contained in the maximal ideal of `R`, of the
 length of the sequence. -/
@@ -73,3 +74,4 @@ noncomputable def ringDepth (R : Type*) [CommRing R] [IsLocalRing R] : ℕ∞ :=
 noncomputable def moduleSupportDim (R : Type*) [CommRing R]
     (M : Type*) [AddCommGroup M] [Module R M] : WithBot ℕ∞ :=
   topologicalKrullDim (Module.support R M)
+end Stacks

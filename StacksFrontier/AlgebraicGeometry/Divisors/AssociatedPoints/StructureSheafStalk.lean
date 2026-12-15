@@ -40,11 +40,13 @@ The compatibility of that transport with the two scalar actions on a stalk is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `SemilinearStalk.commStalkRingEquiv` is compatible with germs. -/
 theorem commStalkRingEquiv_germ {Y : TopCat.{u}} (R : TopCat.Presheaf CommRingCat.{u} Y)
@@ -57,12 +59,12 @@ theorem commStalkRingEquiv_germ {Y : TopCat.{u}} (R : TopCat.Presheaf CommRingCa
   exact congrArg (fun φ ↦ (ConcreteCategory.hom φ) r) h
 
 /-- The structure sheaf of a scheme, read as a module over itself. -/
-noncomputable abbrev structureSheafModule (X : Scheme.{u}) : X.Modules :=
+noncomputable abbrev structureSheafModule (X : AlgebraicGeometry.Scheme.{u}) : X.Modules :=
   SheafOfModules.unit X.ringCatSheaf
 
 /-- The stalk at `x` of the structure sheaf of `X`, read as an `𝒪_X`-module, is the local ring
 `𝒪_{X, x}`. -/
-noncomputable def structureSheafStalkLinearEquiv (X : Scheme.{u}) (x : X) :
+noncomputable def structureSheafStalkLinearEquiv (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     (TopCat.Presheaf.stalk (C := Ab.{u}) (structureSheafModule X).val.presheaf x)
       ≃ₗ[X.presheaf.stalk x] X.presheaf.stalk x := by
   let R := X.presheaf ⋙ forget₂ CommRingCat RingCat
@@ -94,3 +96,4 @@ noncomputable def structureSheafStalkLinearEquiv (X : Scheme.{u}) (x : X) :
   simp [eR, smul_eq_mul]
 
 end AlgebraicGeometry
+end Stacks

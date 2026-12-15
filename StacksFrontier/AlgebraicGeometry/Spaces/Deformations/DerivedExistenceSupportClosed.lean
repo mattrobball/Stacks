@@ -36,6 +36,7 @@ neighbourhood of `x` missing every `Supp Hʲ(K)`, `j ≥ i`.
 * [Stacks Project, Tag 068U](https://stacks.math.columbia.edu/tag/068U)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -46,12 +47,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
@@ -97,9 +99,9 @@ theorem exists_isOpen_disjoint_supportOfSheaf_homology_quasicoherentLimit (i : �
   obtain ⟨W, b, hWaff, hb, w, hw⟩ := exists_affine_etale_chart_at_point B S hS X.obj X.property x
   let U : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk b, hb⟩
   have hU : IsAffineChart B S hS X.obj U := hWaff
-  have : IsAffine (chartScheme U) := hWaff
+  have : AlgebraicGeometry.IsAffine (chartScheme U) := hWaff
   let T := (SmallEtale.toOver B S hS X.obj).obj U
-  have hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hU
+  have hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hU
   let u := representedChartToSpace X U
   let R := Γ(chartScheme U, ⊤)
   -- the chart point map and the derived sections `M = RΓ(U, K)`
@@ -140,7 +142,7 @@ theorem exists_isOpen_disjoint_supportOfSheaf_homology_quasicoherentLimit (i : �
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) j).obj M)) := by
     intro j hj
     let F := (spaceDerivedHomology B S hS X j).obj K
-    have hF : F.IsQuasicoherentOnSite := D.quasicoherentLimit.property j
+    have hF : (SheafOfModules.IsQuasicoherentOnSite F) := D.quasicoherentLimit.property j
     let G : (chartScheme U).Modules :=
       @id (chartScheme U).Modules (restrictToChart B S hS X.property F U)
     have : G.IsQuasicoherent := isQuasicoherent_restrictToChart B S hS X F hF U
@@ -211,7 +213,7 @@ theorem exists_isOpen_disjoint_supportOfSheaf_homology_quasicoherentLimit (i : �
   · rw [Set.disjoint_left]
     rintro _ ⟨z', hz'g, rfl⟩ hz'
     let F := (spaceDerivedHomology B S hS X j).obj K
-    have hF : F.IsQuasicoherentOnSite := D.quasicoherentLimit.property j
+    have hF : (SheafOfModules.IsQuasicoherentOnSite F) := D.quasicoherentLimit.property j
     have hz'supp : z' ∈ SheafOfModules.supp (restrictToChart B S hS X.property F U) := by
       rw [supp_restrictToChart_eq_preimage_supportOfSheaf_of_isQuasicoherent B S hS X U F,
         Set.mem_preimage]
@@ -253,3 +255,4 @@ end SupportedDerivedExistenceSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

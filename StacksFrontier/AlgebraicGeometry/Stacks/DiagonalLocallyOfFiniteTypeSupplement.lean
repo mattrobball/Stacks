@@ -38,16 +38,18 @@ The declarations below restate, under weaker hypotheses or at more general unive
 of this file whose statements are kept as they are above. Each carries the name of the declaration
 it generalizes with the suffix `_univ` (or `Univ` for a definition). -/
 
+namespace Stacks
 universe u₁ v₁ u₂ v₂ u₃ v₃ vI wI u v w
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS))
 
 /-- **Stacks 0CXI.** Let `𝒳` be a category fibred in groupoids over the big fppf site of a scheme
 `S` whose diagonal `Δ : 𝒳 ⟶ 𝒳 × 𝒳` is representable by algebraic spaces. If `𝒳` is limit
@@ -94,8 +96,8 @@ theorem isLocallyOfFiniteType_diagonal_univ
   have hp := 𝒳.isFiberedInGroupoids
   have hfib : 𝒳.val.p.IsFibered := hp.isFibered
   obtain ⟨e⟩ :=
-    (TwoFibreProductOver.DiagonalFibre.nonempty_equivalenceOver_fst_iff hp hy F).mp ⟨eF⟩
-  let pe := PresheafOfCategories.PointwiseEquiv.ofUliftIso e
+    (CategoryTheory.TwoFibreProductOver.DiagonalFibre.nonempty_equivalenceOver_fst_iff hp hy F).mp ⟨eF⟩
+  let pe := CategoryTheory.PresheafOfCategories.PointwiseEquiv.ofUliftIso e
   -- the system of affine schemes over `U` as a system over `S`
   have haff : ∀ i, IsAffineOver B S hS ((D ⋙ Over.map U.hom).obj i) := fun i => hDaff i
   have hcaff' : IsAffineOver B S hS ((Over.map U.hom).obj c.pt) := hcaff
@@ -122,13 +124,13 @@ theorem isLocallyOfFiniteType_diagonal_univ
       ((BigAffineFppf.inclusion B S hS).mapCone c')
   -- descend the section
   obtain ⟨k, χ, hχ⟩ :=
-    TwoFibreProductOver.DiagonalFibre.VertHom.exists_restrict_eq_of_descentHom hp
-      (TwoFibreProductOver.DiagonalFibre.h1' hy) (TwoFibreProductOver.DiagonalFibre.h2' hy)
+    CategoryTheory.TwoFibreProductOver.DiagonalFibre.VertHom.exists_restrict_eq_of_descentHom hp
+      (CategoryTheory.TwoFibreProductOver.DiagonalFibre.h1' hy) (CategoryTheory.TwoFibreProductOver.DiagonalFibre.h2' hy)
       D c hdesc ((pe.equiv (op c.pt)).symm x)
   refine ⟨colimit.ι (D.op ⋙ F) (op k) (pe.equiv (op (D.obj k)) χ), ?_, ?_⟩
   · rw [colimit.ι_desc_apply]
     refine Eq.trans ?_ ((pe.equiv (op c.pt)).apply_symm_apply x)
-    rw [← hχ, ← TwoFibreProductOver.DiagonalFibre.VertHom.presheaf_map]
+    rw [← hχ, ← CategoryTheory.TwoFibreProductOver.DiagonalFibre.VertHom.presheaf_map]
     exact (pe.naturality (c.π.app k).op χ).symm
   · have : Subsingleton (colimit (D.op ⋙ yoneda.obj (Over.mk (𝟙 (B.obj U.left.property))))) := by
       refine subsingleton_colimit _ (fun j => ?_)
@@ -138,3 +140,4 @@ theorem isLocallyOfFiniteType_diagonal_univ
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

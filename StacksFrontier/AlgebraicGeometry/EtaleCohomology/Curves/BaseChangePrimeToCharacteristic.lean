@@ -64,8 +64,8 @@ def TorsionSheafSituation.BaseChangePrimeToCharacteristic
     (S : TorsionSheafSituation.{u, v}) : Prop :=
   Stacks.Torsion.IsPrimeToCharacteristicTorsion S.X.smallEtaleTopology (ringExpChar S.k) S.F →
     ∀ (k' : Type u) [Field k'] [Algebra S.k k'] [IsAlgClosed k'],
-      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.X
-      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v}
+      haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.X
+      haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v}
         (scalarExtension S.k k' S.structureMorphism)
       ∀ [HasExt.{w} (Sheaf S.X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
         [HasExt.{w} (Sheaf (scalarExtension S.k k' S.structureMorphism).smallEtaleTopology
@@ -77,8 +77,8 @@ def TorsionSheafSituation.BaseChangePrimeToCharacteristic
 theorem TorsionSheafSituation.baseChangePrimeToCharacteristic_of_forall
     {S : TorsionSheafSituation.{u, v}}
     (h : ∀ (k' : Type u) [Field k'] [Algebra S.k k'] [IsAlgClosed k'],
-      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.X
-      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v}
+      haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.X
+      haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v}
         (scalarExtension S.k k' S.structureMorphism)
       ∀ [HasExt.{w} (Sheaf S.X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
         [HasExt.{w} (Sheaf (scalarExtension S.k k' S.structureMorphism).smallEtaleTopology
@@ -95,8 +95,8 @@ theorem TorsionSheafSituation.baseChangePrimeToCharacteristic_iff_of_ringExpChar
     {S : TorsionSheafSituation.{u, v}} (hchar : ringExpChar S.k = 1) :
     S.BaseChangePrimeToCharacteristic.{u, v, w} ↔
       ∀ (k' : Type u) [Field k'] [Algebra S.k k'] [IsAlgClosed k'],
-        haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.X
-        haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v}
+        haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} S.X
+        haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v}
           (scalarExtension S.k k' S.structureMorphism)
         ∀ [HasExt.{w} (Sheaf S.X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
           [HasExt.{w} (Sheaf (scalarExtension S.k k' S.structureMorphism).smallEtaleTopology

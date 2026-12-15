@@ -39,9 +39,9 @@ pullbacks around the square, and Stacks 0E5D at `𝒪_Y` followed by `Lg^*𝒪_Y
 * [Stacks Project, Tag 0E48](https://stacks.math.columbia.edu/tag/0E48)
 -/
 
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -87,7 +87,7 @@ namespace CategoryTheory.ObjectProperty
 
 /-- An equation between two composites of three morphisms of a full subcategory holds as soon
 as it holds for the underlying morphisms. -/
-lemma comp₃_eq_comp₃_of_hom {C : Type*} [Category C] {P : ObjectProperty C}
+lemma _root_.Stacks.CategoryTheory.ObjectProperty.comp₃_eq_comp₃_of_hom {C : Type*} [Category C] {P : ObjectProperty C}
     {X₁ X₂ X₃ X₄ Y₂ Y₃ : P.FullSubcategory} (a : X₁ ⟶ X₂) (b : X₂ ⟶ X₃) (c : X₃ ⟶ X₄)
     (d : X₁ ⟶ Y₂) (e : Y₂ ⟶ Y₃) (f : Y₃ ⟶ X₄)
     {c' : X₃.obj ⟶ X₄.obj} {d' : X₁.obj ⟶ Y₂.obj} {f' : Y₃.obj ⟶ X₄.obj} (hc : c.hom = c')
@@ -102,7 +102,7 @@ namespace CategoryTheory.NatTrans
 
 /-- Naturality of a comparison `F(T(K₂, K₁)) ⟶ T'(F K₂, F K₁)` in its first variable, for
 the exchanged uncurried bifunctors. -/
-lemma swap_uncurry_naturality_fst {C D : Type*} [Category C] [Category D] {T : C ⥤ C ⥤ C}
+lemma _root_.Stacks.CategoryTheory.NatTrans.swap_uncurry_naturality_fst {C D : Type*} [Category C] [Category D] {T : C ⥤ C ⥤ C}
     {T' : D ⥤ D ⥤ D} {F : C ⥤ D}
     (α : (CategoryTheory.Prod.swap C C ⋙ Functor.uncurry.obj T) ⋙ F ⟶
       F.prod F ⋙ (CategoryTheory.Prod.swap D D ⋙ Functor.uncurry.obj T'))
@@ -120,110 +120,110 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   (hZ : B.Contains (⊤_ Scheme.{u}))
 
 /-! ### The hexagon of Stacks 0E48 on `D_QCoh` -/
 
 section Hexagon
 
-variable {X Y X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'}
+variable {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'}
   {g' : X' ⟶ X} (sq : IsPullback g' f' f g)
-  (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
-  (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
-  (hY'qc : IsQuasiCompactSpace B S hS Y'.obj) (hY'qs : IsAbsolutelyQuasiSeparated B S hS hZ Y'.obj)
+  (hXqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS X.obj) (hXqs : Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
+  (hYqs : Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
+  (hY'qc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS Y'.obj) (hY'qs : Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ Y'.obj)
 
 /-- **The hexagon of Stacks 0E48 on `D_QCoh`** for the projection formula maps of the data of
 Stacks 0E5P along `f` and `f'` and the base change map of the square. -/
-theorem quasicoherentDualityData_projectionFormulaMap_baseChange
-    (E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property)
-    (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) :
-    (quasicoherentDerivedPullbackTensorComparison g).app
-          ((quasicoherentDualityData hZ f hXqc hXqs hYqs).pushforward.obj E, K) ≫
-        ((quasicoherentDerivedTensor B S hS Y').obj
-            ((quasicoherentDerivedModulePullback g).obj K)).map
-          ((squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs).app E) ≫
-          (quasicoherentDualityData hZ f' (isQuasiCompactSpace_of_isPullback hZ sq hXqc hYqs hY'qc)
-            (isAbsolutelyQuasiSeparated_of_isPullback hZ sq hXqs hY'qs) hY'qs).projectionFormulaMap
-            ((quasicoherentDerivedModulePullback g').obj E)
-            ((quasicoherentDerivedModulePullback g).obj K) =
-      (quasicoherentDerivedModulePullback g).map
-          ((quasicoherentDualityData hZ f hXqc hXqs hYqs).projectionFormulaMap E K) ≫
-        (squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs).app
-          (((quasicoherentDerivedTensor B S hS X).obj
-            ((quasicoherentDerivedModulePullback f).obj K)).obj E) ≫
-          (quasicoherentDualityData hZ f' (isQuasiCompactSpace_of_isPullback hZ sq hXqc hYqs hY'qc)
-            (isAbsolutelyQuasiSeparated_of_isPullback hZ sq hXqs hY'qs) hY'qs).pushforward.map
-            ((quasicoherentDerivedPullbackTensorComparison g').app
-                (E, (quasicoherentDerivedModulePullback f).obj K) ≫
-              ((quasicoherentDerivedTensor B S hS X').map
+theorem _root_.Stacks.AlgebraicGeometry.Space.quasicoherentDualityData_projectionFormulaMap_baseChange
+    (E : Stacks.AlgebraicGeometry.Space.QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property)
+    (K : Stacks.AlgebraicGeometry.Space.QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) :
+    (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedPullbackTensorComparison g).app
+          ((Stacks.AlgebraicGeometry.Space.quasicoherentDualityData hZ f hXqc hXqs hYqs).pushforward.obj E, K) ≫
+        ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedTensor B S hS Y').obj
+            ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g).obj K)).map
+          ((Stacks.AlgebraicGeometry.Space.squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs).app E) ≫
+          (Stacks.AlgebraicGeometry.Space.quasicoherentDualityData hZ f' (Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_of_isPullback hZ sq hXqc hYqs hY'qc)
+            (Stacks.AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isPullback hZ sq hXqs hY'qs) hY'qs).projectionFormulaMap
+            ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g').obj E)
+            ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g).obj K) =
+      (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g).map
+          ((Stacks.AlgebraicGeometry.Space.quasicoherentDualityData hZ f hXqc hXqs hYqs).projectionFormulaMap E K) ≫
+        (Stacks.AlgebraicGeometry.Space.squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs).app
+          (((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedTensor B S hS X).obj
+            ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback f).obj K)).obj E) ≫
+          (Stacks.AlgebraicGeometry.Space.quasicoherentDualityData hZ f' (Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_of_isPullback hZ sq hXqc hYqs hY'qc)
+            (Stacks.AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isPullback hZ sq hXqs hY'qs) hY'qs).pushforward.map
+            ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedPullbackTensorComparison g').app
+                (E, (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback f).obj K) ≫
+              ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedTensor B S hS X').map
                 (ObjectProperty.homMk
-                  ((smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w).hom.app K.obj ≫
-                    (smallEtaleDerivedModulePullbackCompIso B S hS f' g).inv.app K.obj) :
-                  (quasicoherentDerivedModulePullback g').obj
-                      ((quasicoherentDerivedModulePullback f).obj K) ⟶
-                    (quasicoherentDerivedModulePullback f').obj
-                      ((quasicoherentDerivedModulePullback g).obj K))).app
-                ((quasicoherentDerivedModulePullback g').obj E)) := by
+                  ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w).hom.app K.obj ≫
+                    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f' g).inv.app K.obj) :
+                  (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g').obj
+                      ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback f).obj K) ⟶
+                    (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback f').obj
+                      ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g).obj K))).app
+                ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g').obj E)) := by
   have h := Stacks.AffineProjectionFormula.adjunctionTensorMapSnd_baseChange_square_curried
-    (smallEtaleDerivedModuleAdjunction B S hS f) (smallEtaleDerivedModuleAdjunction B S hS f')
-    (smallEtaleDerivedModulePullbackCompIso B S hS f' g)
-    (smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w)
-    (smallEtaleDerivedTensor B S hS Y) (smallEtaleDerivedTensor B S hS Y')
-    (smallEtaleDerivedTensor B S hS X) (smallEtaleDerivedTensor B S hS X')
-    (smallEtaleDerivedPullbackTensorIso f).hom (smallEtaleDerivedPullbackTensorIso f').hom
-    (smallEtaleDerivedPullbackTensorIso g).hom (smallEtaleDerivedPullbackTensorIso g').hom
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f' g)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS Y) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS Y')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso f).hom (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso f').hom
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g).hom (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g').hom
     K.obj E.obj
-    (tensorComparisonCompatible_smallEtaleDerivedPullbackTensorIso f g f' g' sq.w K.obj _)
-  have hf : ((quasicoherentDualityData hZ f'
-      (isQuasiCompactSpace_of_isPullback hZ sq hXqc hYqs hY'qc)
-            (isAbsolutelyQuasiSeparated_of_isPullback hZ sq hXqs hY'qs) hY'qs).pushforward.map
-      ((quasicoherentDerivedPullbackTensorComparison g').app
-          (E, (quasicoherentDerivedModulePullback f).obj K) ≫
-        ((quasicoherentDerivedTensor B S hS X').map
+    (Stacks.AlgebraicGeometry.Space.tensorComparisonCompatible_smallEtaleDerivedPullbackTensorIso f g f' g' sq.w K.obj _)
+  have hf : ((Stacks.AlgebraicGeometry.Space.quasicoherentDualityData hZ f'
+      (Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_of_isPullback hZ sq hXqc hYqs hY'qc)
+            (Stacks.AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isPullback hZ sq hXqs hY'qs) hY'qs).pushforward.map
+      ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedPullbackTensorComparison g').app
+          (E, (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback f).obj K) ≫
+        ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedTensor B S hS X').map
           (ObjectProperty.homMk
-                  ((smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w).hom.app K.obj ≫
-                    (smallEtaleDerivedModulePullbackCompIso B S hS f' g).inv.app K.obj) :
-                  (quasicoherentDerivedModulePullback g').obj
-                      ((quasicoherentDerivedModulePullback f).obj K) ⟶
-                    (quasicoherentDerivedModulePullback f').obj
-                      ((quasicoherentDerivedModulePullback g).obj K))).app
-          ((quasicoherentDerivedModulePullback g').obj E))).hom =
-      (derivedModulePushforward B S hS f').map
-        (((quasicoherentDerivedPullbackTensorComparison g').app
-          (E, (quasicoherentDerivedModulePullback f).obj K)).hom ≫
-            ((smallEtaleDerivedTensor B S hS X').map
-              ((smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w).hom.app K.obj ≫
-                (smallEtaleDerivedModulePullbackCompIso B S hS f' g).inv.app K.obj)).app
-              ((quasicoherentDerivedModulePullback g').obj E).obj) :=
+                  ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w).hom.app K.obj ≫
+                    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f' g).inv.app K.obj) :
+                  (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g').obj
+                      ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback f).obj K) ⟶
+                    (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback f').obj
+                      ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g).obj K))).app
+          ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g').obj E))).hom =
+      (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f').map
+        (((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedPullbackTensorComparison g').app
+          (E, (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback f).obj K)).hom ≫
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').map
+              ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w).hom.app K.obj ≫
+                (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f' g).inv.app K.obj)).app
+              ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g').obj E).obj) :=
     rfl
-  exact ObjectProperty.comp₃_eq_comp₃_of_hom _ _ _ _ _ _
-    (quasicoherentPullbackComparisonData_projectionFormulaMap_hom f' _ _ _ _)
-    (congrArg (smallEtaleDerivedModulePullback B S hS g).map
-      (quasicoherentPullbackComparisonData_projectionFormulaMap_hom f _ _ E K)) hf h
+  exact Stacks.CategoryTheory.ObjectProperty.comp₃_eq_comp₃_of_hom _ _ _ _ _ _
+    (Stacks.AlgebraicGeometry.Space.quasicoherentPullbackComparisonData_projectionFormulaMap_hom f' _ _ _ _)
+    (congrArg (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g).map
+      (Stacks.AlgebraicGeometry.Space.quasicoherentPullbackComparisonData_projectionFormulaMap_hom f _ _ E K)) hf h
 
 omit hZ in
 /-- **Stacks 07A4 and the right unitors on `D_QCoh`**: `Lg^*(K ⊗^L 𝒪_Y) ⟶ Lg^*K ⊗^L Lg^*𝒪_Y`,
 followed by `Lg^*𝒪_Y ≅ 𝒪_{Y'}` and the unit law, is `Lg^*` of the unit law. -/
-theorem quasicoherentDerivedPullbackTensorComparison_unit
-    (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) :
-    (quasicoherentDerivedPullbackTensorComparison g).app (derivedStructureSheaf B S hS Y.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.quasicoherentDerivedPullbackTensorComparison_unit
+    (K : Stacks.AlgebraicGeometry.Space.QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) :
+    (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedPullbackTensorComparison g).app (Stacks.AlgebraicGeometry.Space.derivedStructureSheaf B S hS Y.obj
         Y.property, K) ≫
-        ((quasicoherentDerivedTensor B S hS Y').obj
-            ((quasicoherentDerivedModulePullback g).obj K)).map
+        ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedTensor B S hS Y').obj
+            ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g).obj K)).map
           (ObjectProperty.homMk
-            (smallEtaleDerivedModulePullbackUnitIso (B := B) (S := S) (hS := hS) g).hom :
-            (quasicoherentDerivedModulePullback g).obj
-                (derivedStructureSheaf B S hS Y.obj Y.property) ⟶
-              derivedStructureSheaf B S hS Y'.obj Y'.property) ≫
-          (quasicoherentDerivedTensorRightUnitor B S hS Y').hom.app
-            ((quasicoherentDerivedModulePullback g).obj K) =
-      (quasicoherentDerivedModulePullback g).map
-        ((quasicoherentDerivedTensorRightUnitor B S hS Y).hom.app K) :=
+            (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackUnitIso (B := B) (S := S) (hS := hS) g).hom :
+            (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g).obj
+                (Stacks.AlgebraicGeometry.Space.derivedStructureSheaf B S hS Y.obj Y.property) ⟶
+              Stacks.AlgebraicGeometry.Space.derivedStructureSheaf B S hS Y'.obj Y'.property) ≫
+          (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedTensorRightUnitor B S hS Y').hom.app
+            ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g).obj K) =
+      (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g).map
+        ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedTensorRightUnitor B S hS Y).hom.app K) :=
   ObjectProperty.hom_ext _
     (Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullbackTensorIso_hom_app_unit
-      (smallEtaleRingedToposHom B S hS g) (smallEtaleDerivedTensorProduct B S hS Y')
-      (smallEtaleDerivedTensorProduct B S hS Y) K.obj)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensorProduct B S hS Y')
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensorProduct B S hS Y) K.obj)
 
 end Hexagon
 
@@ -231,12 +231,12 @@ end Hexagon
 
 section CompareWithPullback
 
-variable {X Y X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'}
+variable {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'}
   {g' : X' ⟶ X} (sq : IsPullback g' f' f g)
-  (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
-  (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
-  (hY'qc : IsQuasiCompactSpace B S hS Y'.obj) (hY'qs : IsAbsolutelyQuasiSeparated B S hS hZ Y'.obj)
-  (hTor : TorIndependent X.property Y'.property Y.property f.hom g.hom)
+  (hXqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS X.obj) (hXqs : Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
+  (hYqs : Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
+  (hY'qc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS Y'.obj) (hY'qs : Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ Y'.obj)
+  (hTor : Stacks.AlgebraicGeometry.Space.TorIndependent X.property Y'.property Y.property f.hom g.hom)
 
 include hTor in
 /-- For a cartesian square of quasi-compact quasi-separated algebraic spaces
@@ -249,92 +249,92 @@ equals `L(g')^*(Lf^*K ⊗^L a(𝒪_Y)) ⟶ L(g')^*Lf^*K ⊗^L L(g')^*a(𝒪_Y) �
 ⟶ a'(Lg^*K)`: Stacks 07A4 for `g'`, the identification of the two iterated pullbacks around the
 square and Stacks 0E5D at `𝒪_Y` followed by `a'(Lg^*𝒪_Y ≅ 𝒪_{Y'})`, then Stacks 0E5P for `f'`. -/
 @[stacks 0E5R]
-theorem quasicoherentDerivedCompareWithPullback_baseChange
-    (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) :
-    (quasicoherentDerivedModulePullback g').map
-          ((quasicoherentDerivedCompareWithPullback hZ f hXqc hXqs hYqs).app K) ≫
-        (quasicoherentDerivedRightAdjointBaseChangeMap hZ sq hXqc hXqs hYqs hY'qc hY'qs
+theorem _root_.Stacks.AlgebraicGeometry.Space.quasicoherentDerivedCompareWithPullback_baseChange
+    (K : Stacks.AlgebraicGeometry.Space.QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) :
+    (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g').map
+          ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedCompareWithPullback hZ f hXqc hXqs hYqs).app K) ≫
+        (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedRightAdjointBaseChangeMap hZ sq hXqc hXqs hYqs hY'qc hY'qs
           hTor).app K =
-      (quasicoherentDerivedPullbackTensorComparison g').app
-          ((quasicoherentDerivedRightAdjoint hZ f hXqc hXqs hYqs).obj
-            (derivedStructureSheaf B S hS Y.obj Y.property),
-                (quasicoherentDerivedModulePullback f).obj K) ≫
-        ((quasicoherentDerivedTensor B S hS X').map
+      (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedPullbackTensorComparison g').app
+          ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedRightAdjoint hZ f hXqc hXqs hYqs).obj
+            (Stacks.AlgebraicGeometry.Space.derivedStructureSheaf B S hS Y.obj Y.property),
+                (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback f).obj K) ≫
+        ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedTensor B S hS X').map
             (ObjectProperty.homMk
-              ((smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w).hom.app K.obj ≫
-                (smallEtaleDerivedModulePullbackCompIso B S hS f' g).inv.app K.obj) :
-              (quasicoherentDerivedModulePullback g').obj
-                  ((quasicoherentDerivedModulePullback f).obj K) ⟶
-                (quasicoherentDerivedModulePullback f').obj
-                  ((quasicoherentDerivedModulePullback g).obj K))).app
-            ((quasicoherentDerivedModulePullback g').obj
-              ((quasicoherentDerivedRightAdjoint hZ f hXqc hXqs hYqs).obj
-                (derivedStructureSheaf B S hS Y.obj Y.property))) ≫
-          ((quasicoherentDerivedTensor B S hS X').obj ((quasicoherentDerivedModulePullback f').obj
-              ((quasicoherentDerivedModulePullback g).obj K))).map
-            ((quasicoherentDerivedRightAdjointBaseChangeMap hZ sq hXqc hXqs hYqs hY'qc hY'qs
-                hTor).app (derivedStructureSheaf B S hS Y.obj Y.property) ≫
-              (quasicoherentDerivedRightAdjoint hZ f'
-                (isQuasiCompactSpace_of_isPullback hZ sq hXqc hYqs hY'qc)
-                (isAbsolutelyQuasiSeparated_of_isPullback hZ sq hXqs hY'qs) hY'qs).map
+              ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w).hom.app K.obj ≫
+                (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f' g).inv.app K.obj) :
+              (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g').obj
+                  ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback f).obj K) ⟶
+                (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback f').obj
+                  ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g).obj K))).app
+            ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g').obj
+              ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedRightAdjoint hZ f hXqc hXqs hYqs).obj
+                (Stacks.AlgebraicGeometry.Space.derivedStructureSheaf B S hS Y.obj Y.property))) ≫
+          ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedTensor B S hS X').obj ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback f').obj
+              ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g).obj K))).map
+            ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedRightAdjointBaseChangeMap hZ sq hXqc hXqs hYqs hY'qc hY'qs
+                hTor).app (Stacks.AlgebraicGeometry.Space.derivedStructureSheaf B S hS Y.obj Y.property) ≫
+              (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedRightAdjoint hZ f'
+                (Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_of_isPullback hZ sq hXqc hYqs hY'qc)
+                (Stacks.AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isPullback hZ sq hXqs hY'qs) hY'qs).map
                 (ObjectProperty.homMk
-                  (smallEtaleDerivedModulePullbackUnitIso (B := B) (S := S) (hS := hS) g).hom :
-                  (quasicoherentDerivedModulePullback g).obj
-                      (derivedStructureSheaf B S hS Y.obj Y.property) ⟶
-                    derivedStructureSheaf B S hS Y'.obj Y'.property)) ≫
-            (quasicoherentDerivedCompareWithPullback hZ f'
-              (isQuasiCompactSpace_of_isPullback hZ sq hXqc hYqs hY'qc)
-              (isAbsolutelyQuasiSeparated_of_isPullback hZ sq hXqs hY'qs) hY'qs).app
-              ((quasicoherentDerivedModulePullback g).obj K) :=
-  have := isIso_squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs hTor
-  have hX'qc := isQuasiCompactSpace_of_isPullback hZ sq hXqc hYqs hY'qc
-  have hX'qs := isAbsolutelyQuasiSeparated_of_isPullback hZ sq hXqs hY'qs
-  CategoryTheory.Adjunction.comparison_baseChange_unit
-    (quasicoherentDualityAdjunction hZ f hXqc hXqs hYqs)
-    (quasicoherentDualityAdjunction hZ f' hX'qc hX'qs hY'qs)
-    (quasicoherentDualityData hZ f hXqc hXqs hYqs).projectionFormulaMap
-    (quasicoherentDualityData hZ f' hX'qc hX'qs hY'qs).projectionFormulaMap
-    (fun φ K => (quasicoherentDualityData hZ f' hX'qc hX'qs hY'qs)
+                  (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackUnitIso (B := B) (S := S) (hS := hS) g).hom :
+                  (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g).obj
+                      (Stacks.AlgebraicGeometry.Space.derivedStructureSheaf B S hS Y.obj Y.property) ⟶
+                    Stacks.AlgebraicGeometry.Space.derivedStructureSheaf B S hS Y'.obj Y'.property)) ≫
+            (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedCompareWithPullback hZ f'
+              (Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_of_isPullback hZ sq hXqc hYqs hY'qc)
+              (Stacks.AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isPullback hZ sq hXqs hY'qs) hY'qs).app
+              ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g).obj K) :=
+  have := Stacks.AlgebraicGeometry.Space.isIso_squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs hTor
+  have hX'qc := Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_of_isPullback hZ sq hXqc hYqs hY'qc
+  have hX'qs := Stacks.AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isPullback hZ sq hXqs hY'qs
+  Stacks.CategoryTheory.Adjunction.comparison_baseChange_unit
+    (Stacks.AlgebraicGeometry.Space.quasicoherentDualityAdjunction hZ f hXqc hXqs hYqs)
+    (Stacks.AlgebraicGeometry.Space.quasicoherentDualityAdjunction hZ f' hX'qc hX'qs hY'qs)
+    (Stacks.AlgebraicGeometry.Space.quasicoherentDualityData hZ f hXqc hXqs hYqs).projectionFormulaMap
+    (Stacks.AlgebraicGeometry.Space.quasicoherentDualityData hZ f' hX'qc hX'qs hY'qs).projectionFormulaMap
+    (fun φ K => (Stacks.AlgebraicGeometry.Space.quasicoherentDualityData hZ f' hX'qc hX'qs hY'qs)
         |>.projectionFormulaMap_naturality_right φ K)
-    (quasicoherentDerivedCompareWithPullbackTensor hZ f hXqc hXqs hYqs)
-    ((quasicoherentDualityData hZ f hXqc hXqs hYqs).map_compareWithPullbackTensor_comp_counit
-      (quasicoherentDualityAdjunction hZ f hXqc hXqs hYqs))
-    (quasicoherentDerivedCompareWithPullbackTensor hZ f' hX'qc hX'qs hY'qs)
-    ((quasicoherentDualityData hZ f' hX'qc hX'qs hY'qs)
+    (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedCompareWithPullbackTensor hZ f hXqc hXqs hYqs)
+    ((Stacks.AlgebraicGeometry.Space.quasicoherentDualityData hZ f hXqc hXqs hYqs).map_compareWithPullbackTensor_comp_counit
+      (Stacks.AlgebraicGeometry.Space.quasicoherentDualityAdjunction hZ f hXqc hXqs hYqs))
+    (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedCompareWithPullbackTensor hZ f' hX'qc hX'qs hY'qs)
+    ((Stacks.AlgebraicGeometry.Space.quasicoherentDualityData hZ f' hX'qc hX'qs hY'qs)
         |>.map_compareWithPullbackTensor_comp_counit
-      (quasicoherentDualityAdjunction hZ f' hX'qc hX'qs hY'qs))
-    (quasicoherentDerivedModulePullback g) (quasicoherentDerivedModulePullback g')
-    (fun E => (squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs).app E)
-    (fun φ => (squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs).naturality φ)
-    (fun L => (quasicoherentDerivedRightAdjointBaseChangeMap hZ sq hXqc hXqs hYqs hY'qc hY'qs
+      (Stacks.AlgebraicGeometry.Space.quasicoherentDualityAdjunction hZ f' hX'qc hX'qs hY'qs))
+    (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g) (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g')
+    (fun E => (Stacks.AlgebraicGeometry.Space.squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs).app E)
+    (fun φ => (Stacks.AlgebraicGeometry.Space.squareBaseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs).naturality φ)
+    (fun L => (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedRightAdjointBaseChangeMap hZ sq hXqc hXqs hYqs hY'qc hY'qs
       hTor).app L)
-    (quasicoherentDerivedRightAdjointBaseChangeMap_trace hZ sq hXqc hXqs hYqs hY'qc hY'qs hTor)
+    (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedRightAdjointBaseChangeMap_trace hZ sq hXqc hXqs hYqs hY'qc hY'qs hTor)
     (fun K => (ObjectProperty.homMk
-              ((smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w).hom.app K.obj ≫
-                (smallEtaleDerivedModulePullbackCompIso B S hS f' g).inv.app K.obj) :
-              (quasicoherentDerivedModulePullback g').obj
-                  ((quasicoherentDerivedModulePullback f).obj K) ⟶
-                (quasicoherentDerivedModulePullback f').obj
-                  ((quasicoherentDerivedModulePullback g).obj K)))
-    (fun K L => (quasicoherentDerivedPullbackTensorComparison g).app (L, K))
-    (fun K _ _ φ => NatTrans.swap_uncurry_naturality_fst
-      (quasicoherentDerivedPullbackTensorComparison g) K φ)
-    (fun M N => (quasicoherentDerivedPullbackTensorComparison g').app (N, M))
-    (quasicoherentDualityData_projectionFormulaMap_baseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs)
-    (derivedStructureSheaf B S hS Y.obj Y.property) (derivedStructureSheaf B S hS Y'.obj
+              ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w).hom.app K.obj ≫
+                (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f' g).inv.app K.obj) :
+              (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g').obj
+                  ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback f).obj K) ⟶
+                (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback f').obj
+                  ((Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g).obj K)))
+    (fun K L => (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedPullbackTensorComparison g).app (L, K))
+    (fun K _ _ φ => Stacks.CategoryTheory.NatTrans.swap_uncurry_naturality_fst
+      (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedPullbackTensorComparison g) K φ)
+    (fun M N => (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedPullbackTensorComparison g').app (N, M))
+    (Stacks.AlgebraicGeometry.Space.quasicoherentDualityData_projectionFormulaMap_baseChange hZ sq hXqc hXqs hYqs hY'qc hY'qs)
+    (Stacks.AlgebraicGeometry.Space.derivedStructureSheaf B S hS Y.obj Y.property) (Stacks.AlgebraicGeometry.Space.derivedStructureSheaf B S hS Y'.obj
         Y'.property)
     (ObjectProperty.homMk
-      (smallEtaleDerivedModulePullbackUnitIso (B := B) (S := S) (hS := hS) g).hom :
-      (quasicoherentDerivedModulePullback g).obj (derivedStructureSheaf B S hS Y.obj Y.property) ⟶
-        derivedStructureSheaf B S hS Y'.obj Y'.property)
-    (quasicoherentDerivedTensorRightUnitor B S hS Y).hom
-    (quasicoherentDerivedTensorRightUnitor B S hS Y').hom
-    quasicoherentDerivedPullbackTensorComparison_unit
-    (fun φ => (quasicoherentDerivedRightAdjointBaseChangeMap hZ sq hXqc hXqs hYqs hY'qc hY'qs
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackUnitIso (B := B) (S := S) (hS := hS) g).hom :
+      (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedModulePullback g).obj (Stacks.AlgebraicGeometry.Space.derivedStructureSheaf B S hS Y.obj Y.property) ⟶
+        Stacks.AlgebraicGeometry.Space.derivedStructureSheaf B S hS Y'.obj Y'.property)
+    (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedTensorRightUnitor B S hS Y).hom
+    (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedTensorRightUnitor B S hS Y').hom
+    Stacks.AlgebraicGeometry.Space.quasicoherentDerivedPullbackTensorComparison_unit
+    (fun φ => (Stacks.AlgebraicGeometry.Space.quasicoherentDerivedRightAdjointBaseChangeMap hZ sq hXqc hXqs hYqs hY'qc hY'qs
       hTor).naturality φ)
-    (fun K _ _ φ => (quasicoherentDualityData hZ f' hX'qc hX'qs hY'qs)
+    (fun K _ _ φ => (Stacks.AlgebraicGeometry.Space.quasicoherentDualityData hZ f' hX'qc hX'qs hY'qs)
         |>.compareWithPullbackTensor_naturality_right
-      (quasicoherentDualityAdjunction hZ f' hX'qc hX'qs hY'qs) K φ)
+      (Stacks.AlgebraicGeometry.Space.quasicoherentDualityAdjunction hZ f' hX'qc hX'qs hY'qs) K φ)
     K
 
 end CompareWithPullback

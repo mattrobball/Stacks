@@ -64,9 +64,10 @@ triangle of a short exact sequence.
 * [Stacks Project, Tag 0141](https://stacks.math.columbia.edu/tag/0141)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits ZeroObject HomologicalComplex StacksDraft.TotalComplexQuasiIso
+open _root_.CategoryTheory Limits ZeroObject _root_.HomologicalComplex StacksDraft.TotalComplexQuasiIso
 
 -- The arrows of cochain complexes below must be read through the category structure, not through
 -- the reflexive quiver structure every category also carries; otherwise the morphisms built here
@@ -1012,3 +1013,4 @@ end Main
 end StacksDraft.DerivedUnitSquare
 
 end
+end Stacks

@@ -74,14 +74,16 @@ universe.
 * [Stacks Project, Tag 0A3U](https://stacks.math.columbia.edu/tag/0A3U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.TwoSquare
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor CategoryTheory.TwoSquare
 open Opposite
 
 universe u v v₁ u₁
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The base change map of the big and small étale sites -/
 
@@ -198,7 +200,7 @@ pullback along `U ⟶ S` is the inverse image along `π_S` followed by restricti
 `AlgebraicGeometry.etaleSmallPullbackIso`. -/
 public def bigEtaleRestrictionPullbackSquare :
     TwoSquare (𝟭 _) LS (B.smallInverseImage U.hom A) (bigEtaleRestriction B A S U) :=
-  TwoSquare.mk _ _ _ _ (sheafPullbackIsoOfInitialValued
+  TwoSquare.mk _ _ _ _ (CategoryTheory.sheafPullbackIsoOfInitialValued
       (SmallEtale.topology B S.obj S.property)
       (SmallEtale.topology B U.left.obj U.left.property)
       (BigEtaleOver.topology B S.obj S.property)
@@ -233,7 +235,7 @@ public theorem mateEquiv_bigEtaleRestrictionPullbackSquare :
   refine Eq.trans ?_ (unit_mateEquiv_symm adjS
     (B.smallPullbackAdjunction U.hom A) (bigEtaleRestrictionCounitSquare B A S U) F)
   refine Sheaf.hom_ext (NatTrans.ext (funext fun V => ?_))
-  exact sheafPullbackIsoOfInitialValued_unit
+  exact CategoryTheory.sheafPullbackIsoOfInitialValued_unit
     (SmallEtale.topology B S.obj S.property)
     (SmallEtale.topology B U.left.obj U.left.property)
     (BigEtaleOver.topology B S.obj S.property)
@@ -407,12 +409,12 @@ public theorem isIso_of_forall_isIso_bigEtaleRestriction_map
     {F G : Sheaf (BigEtaleOver.topology B S.obj S.property) A} (φ : F ⟶ G)
     (h : ∀ U : BigEtaleOver B S.obj S.property, IsIso ((bigEtaleRestriction B A S U).map φ)) :
     IsIso φ := by
-  have key : ∀ U : BigEtaleOver B S.obj S.property, IsIso (φ.hom.app (op U)) := fun U => by
+  have key : ∀ U : BigEtaleOver B S.obj S.property, IsIso (φ.hom.app (Opposite.op U)) := fun U => by
     have := h U
     have h₁ : IsIso ((sheafToPresheaf _ _).map ((bigEtaleRestriction B A S U).map φ)) :=
       inferInstance
     have h₂ : IsIso (((bigEtaleRestriction B A S U).map φ).hom.app
-        (op (SmallEtale.final B U.left.obj U.left.property))) :=
+        (Opposite.op (SmallEtale.final B U.left.obj U.left.property))) :=
       NatIso.isIso_app_of_isIso ((sheafToPresheaf _ _).map ((bigEtaleRestriction B A S U).map φ)) _
     let e : (smallEtaleToBigEtaleFunctor B U.left S U.hom).obj
         (SmallEtale.final B U.left.obj U.left.property) ≅ U :=
@@ -497,7 +499,7 @@ the base change map `Stacks.EtaleCohomology.smallEtaleSetBaseChange` `g⁻¹ f_*
 sheaves of sets on the small étale sites is an isomorphism — for `f` proper this is proper base
 change, Stacks 0A3U — then `π_S⁻¹ ∘ f_{small,*} ⟶ f_{big,*} ∘ π_T⁻¹` is an isomorphism. -/
 public theorem isIso_bigSmallEtaleBaseChange_of_isIso_smallEtaleSetBaseChange
-    (hbc : ∀ ⦃X' Y' : Scheme.{u}⦄ (g : Y' ⟶ S.obj) (g' : X' ⟶ T.obj) (f' : X' ⟶ Y')
+    (hbc : ∀ ⦃X' Y' : AlgebraicGeometry.Scheme.{u}⦄ (g : Y' ⟶ S.obj) (g' : X' ⟶ T.obj) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' (B.inclusion.map f) g),
       IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' (B.inclusion.map f) g
         sq.w)) :
@@ -515,7 +517,7 @@ of sets on `(Sch/S)_étale`, `f_big` being the morphism of big étale topoi
 `AlgebraicGeometry.bigEtaleMorphism`. The isomorphism is the canonical base change map
 `AlgebraicGeometry.bigSmallEtaleBaseChange`. -/
 public def bigSmallEtaleDirectImageIsoOfIsIso
-    (hbc : ∀ ⦃X' Y' : Scheme.{u}⦄ (g : Y' ⟶ S.obj) (g' : X' ⟶ T.obj) (f' : X' ⟶ Y')
+    (hbc : ∀ ⦃X' Y' : AlgebraicGeometry.Scheme.{u}⦄ (g : Y' ⟶ S.obj) (g' : X' ⟶ T.obj) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' (B.inclusion.map f) g),
       IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' (B.inclusion.map f) g
         sq.w)) :
@@ -534,7 +536,7 @@ fibre squares are invertible by Stacks 0959,
 `AlgebraicGeometry.isIso_smallEtaleBaseChangeNatTrans`. This is the input "this case follows
 from part (1)" of the source's proof of part (4); the derived statement of part (4) is not proved
 here. -/
-public theorem isIso_bigSmallEtaleBaseChange_of_isFinite [IsFinite (B.inclusion.map f)] :
+public theorem isIso_bigSmallEtaleBaseChange_of_isFinite [AlgebraicGeometry.IsFinite (B.inclusion.map f)] :
     IsIso (bigSmallEtaleBaseChange B (Type (u + 1)) f (bigEtaleProjectionAdjunction B T)
       (bigEtaleProjectionAdjunction B S)) :=
   isIso_bigSmallEtaleBaseChange_of_forall_isIso B f fun U =>
@@ -547,9 +549,9 @@ public theorem isIso_bigSmallEtaleBaseChange_of_isFinite [IsFinite (B.inclusion.
 `Stacks.EtaleCohomology.smallEtaleSetBaseChange` of every cartesian square of schemes with proper
 right side is an isomorphism — the conclusion of Stacks 0A3U — then for `f` proper the base change
 map `π_S⁻¹ ∘ f_{small,*} ⟶ f_{big,*} ∘ π_T⁻¹` is an isomorphism. -/
-public theorem isIso_bigSmallEtaleBaseChange_of_properBaseChange [IsProper (B.inclusion.map f)]
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
-      (sq : IsPullback g' f' f g), IsProper f →
+public theorem isIso_bigSmallEtaleBaseChange_of_properBaseChange [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+      (sq : IsPullback g' f' f g), AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w)) :
     IsIso (bigSmallEtaleBaseChange B (Type (u + 1)) f (bigEtaleProjectionAdjunction B T)
       (bigEtaleProjectionAdjunction B S)) :=
@@ -561,3 +563,4 @@ end Main
 end AlgebraicGeometry
 
 end
+end Stacks

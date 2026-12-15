@@ -69,7 +69,7 @@ The space and the coefficient universes coincide, as the existing Čech product 
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape TopologicalSpace Opposite
-open StacksDraft.TotalComplexQuasiIso
+open _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 universe u v w
 

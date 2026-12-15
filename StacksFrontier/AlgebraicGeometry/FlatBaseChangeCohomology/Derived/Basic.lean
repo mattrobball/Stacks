@@ -50,7 +50,7 @@ an isomorphism at a quasi-coherent module when `f` is affine and the square is c
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -208,7 +208,7 @@ theorem isIso_schemeBaseChange_of_isAffineHom {X X' S S' : Scheme.{u}} {f : X âŸ
   let K := (HomotopyCategory.Plus.singleFunctor
     (_root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj F
   refine Stacks.Cohomology.RestrictionCover.isIso_app_of_iso _
-    ((Functor.singleFunctorPlusIsoCompQh 0).app F) ?_
+    ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app F) ?_
   have := isIso_pullbackUnit g'
   have hF : IsIso ((modulePushforward f.toLRSHom.toShHom).rightDerivedFunctorPlusUnith.app K) :=
     (isIso_rightDerivedFunctorPlusUnith_app_iff _ _).2
@@ -224,7 +224,7 @@ theorem isIso_schemeBaseChange_of_isAffineHom {X X' S S' : Scheme.{u}} {f : X âŸ
   have hF' : IsIso ((modulePushforward f'.toLRSHom.toShHom).rightDerivedFunctorPlusUnith.app
       ((modulePullback g'.toLRSHom.toShHom).mapHomotopyCategoryPlus.obj K)) :=
     Stacks.Cohomology.RestrictionCover.isIso_app_of_iso _
-      ((Functor.mapHomotopyCategoryPlusSingleFunctor (modulePullback g'.toLRSHom.toShHom) 0).app F)
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusSingleFunctor (modulePullback g'.toLRSHom.toShHom) 0).app F)
       hF'â‚€
   refine Stacks.Cohomology.BaseChange.isIso_derived_app_Qh_of_acyclic _ _ _ _ _ _ K hF
     (NatIso.isIso_app_of_isIso _ K) hF' (fun n => ?_)

@@ -179,9 +179,9 @@ theorem BivariantClass.toIdentityCapRule_properNaturality
     (c : BivariantClass C G sX sX (𝟙 X) (Category.id_comp sX) p) :
     IdentityCapRule.ProperNaturality C sX p (BivariantClass.toIdentityCapRule C G sX p c) := by
   intro T T' g _ h _ k hfac hfacp α
-  set e : pullback (𝟙 X) g ≅ T := identityBaseChangeIso g with he
-  set e' : pullback (𝟙 X) (h ≫ g) ≅ T' := identityBaseChangeIso (h ≫ g) with he'
-  set h' : pullback (𝟙 X) (h ≫ g) ⟶ pullback (𝟙 X) g := bivariantBaseChangeMap (𝟙 X) g h with hh'
+  set e : Limits.pullback (𝟙 X) g ≅ T := identityBaseChangeIso g with he
+  set e' : Limits.pullback (𝟙 X) (h ≫ g) ≅ T' := identityBaseChangeIso (h ≫ g) with he'
+  set h' : Limits.pullback (𝟙 X) (h ≫ g) ⟶ Limits.pullback (𝟙 X) g := bivariantBaseChangeMap (𝟙 X) g h with hh'
   have sq : IsPullback (pullback.snd (𝟙 X) (h ≫ g)) h' h (pullback.snd (𝟙 X) g) :=
     isPullback_bivariantBaseChangeMap (𝟙 X) g h
   have hprop : IsProper h' := MorphismProperty.of_isPullback sq (P := @IsProper) inferInstance
@@ -263,12 +263,12 @@ theorem BivariantClass.toIdentityCapRule_gysinNaturality
   set D := Stacks.Divisors.zeroScheme T N s with hD
   set N' := (Scheme.Modules.pullback (pullback.snd (𝟙 X) g)).obj N with hN'
   set s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd (𝟙 X) g) N s with hs'
-  set E := Stacks.Divisors.zeroScheme (pullback (𝟙 X) g) N' s' with hE
-  set e : pullback (𝟙 X) (D.subschemeι ≫ g) ≅ E.subscheme :=
+  set E := Stacks.Divisors.zeroScheme (Limits.pullback (𝟙 X) g) N' s' with hE
+  set e : Limits.pullback (𝟙 X) (D.subschemeι ≫ g) ≅ E.subscheme :=
     bivariantDivisorBaseChangeIso (𝟙 X) g N s with hee
-  set eD : pullback (𝟙 X) (D.subschemeι ≫ g) ≅ D.subscheme :=
+  set eD : Limits.pullback (𝟙 X) (D.subschemeι ≫ g) ≅ D.subscheme :=
     identityBaseChangeIso (D.subschemeι ≫ g) with heD
-  set eg : pullback (𝟙 X) g ≅ T := identityBaseChangeIso g with heg
+  set eg : Limits.pullback (𝟙 X) g ≅ T := identityBaseChangeIso g with heg
   have hbgD : eD.hom ≫ (D.subschemeι ≫ g) ≫ sX =
       pullback.fst (𝟙 X) (D.subschemeι ≫ g) ≫ sX :=
     identityBaseChangeIso_hom_comp_base C sX (D.subschemeι ≫ g)

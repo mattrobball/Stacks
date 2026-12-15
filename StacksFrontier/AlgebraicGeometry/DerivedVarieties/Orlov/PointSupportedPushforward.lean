@@ -28,16 +28,18 @@ supported at a closed point.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.DerivedTensor.RingedSite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A module supported on `Z`, placed in degree zero, has cohomology supported on `Z`.** -/
 theorem cohomologySupportedOn_singleFunctor_of_supp (𝓕 : X.Modules) {Z : Set X}
@@ -62,8 +64,8 @@ theorem cohomologySupportedOn_singleFunctor_of_supp (𝓕 : X.Modules) {Z : Set 
 /-- **`Rf_*(𝓕[0] ⊗^𝐋 K)` lies in degrees `≤ a`** when `𝓕` is quasi-coherent and supported on a
 closed subset of an open `U` over which `f` is affine, and `K` has quasi-coherent cohomology in
 degrees `≤ a`. -/
-theorem isZero_homology_dpush_dtenR_of_supp {S : Scheme.{u}} (f : X ⟶ S) {U : X.Opens}
-    [IsAffineHom (U.ι ≫ f)] {Z : Set X} (hZ : IsClosed Z) (hZU : Z ⊆ U) (𝓕 : X.Modules)
+theorem isZero_homology_dpush_dtenR_of_supp {S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {U : X.Opens}
+    [AlgebraicGeometry.IsAffineHom (U.ι ≫ f)] {Z : Set X} (hZ : IsClosed Z) (hZU : Z ⊆ U) (𝓕 : X.Modules)
     (h𝓕 : SheafOfModules.supp 𝓕 ⊆ Z) (h𝓕qc : 𝓕.IsQuasicoherent) (K : DerivedCategory X.Modules)
     (hK : IsQCohAll K) (a : ℤ) (ha : K.IsLE a) (i : ℤ) (hi : a < i) :
     IsZero ((DerivedCategory.homologyFunctor S.Modules i).obj ((dpush f).obj
@@ -85,3 +87,4 @@ theorem isZero_homology_dpush_dtenR_of_supp {S : Scheme.{u}} (f : X ⟶ S) {U : 
     (@DerivedCategory.isZero_of_isLE _ _ _ _ _ a i hi hE)
 
 end AlgebraicGeometry
+end Stacks

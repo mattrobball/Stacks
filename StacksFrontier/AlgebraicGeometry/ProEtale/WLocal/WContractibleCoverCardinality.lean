@@ -51,11 +51,13 @@ construction is carried out again here with the estimates attached, in two stage
 * [Stacks Project, Tag 0984](https://stacks.math.columbia.edu/tag/0984)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -400,3 +402,4 @@ theorem exists_small_faithfullyFlat_ind_etale_wContractible (A : Type u) [CommRi
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -35,9 +35,10 @@ unbounded derived category is zero exactly when all of its homology objects are
   of objects is zero.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂
 
@@ -53,6 +54,7 @@ def GrothendieckTopology.IsCoveringFamily (J : GrothendieckTopology C) (P : Obje
   ∀ X : C, ∃ R : Presieve X, Sieve.generate R ∈ J X ∧ ∀ ⦃Y : C⦄ ⦃f : Y ⟶ X⦄, R f → P Y
 
 namespace Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable [HasZeroMorphisms A]
 
@@ -78,7 +80,7 @@ theorem isZero_of_forall_isZero_sections (F : Sheaf J A)
 
 /-- A sheaf with no sections over the objects of a covering family is the zero sheaf. -/
 theorem isZero_of_isCoveringFamily (F : Sheaf J A) {P : ObjectProperty C}
-    (hP : J.IsCoveringFamily P) (h : ∀ Y : C, P Y → IsZero (F.obj.obj (op Y))) : IsZero F :=
+    (hP : (CategoryTheory.GrothendieckTopology.IsCoveringFamily J P)) (h : ∀ Y : C, P Y → IsZero (F.obj.obj (op Y))) : IsZero F :=
   isZero_of_forall_isZero_sections F fun X =>
     let ⟨R, hR, hRP⟩ := hP X
     isZero_sections_of_isZero_sections_of_covering F R hR fun {Y} {_} hf => h Y (hRP hf)
@@ -89,7 +91,7 @@ end Sheaf
 each of its homology sheaves has no sections over the objects of a covering family. -/
 theorem Sheaf.isZero_derived_of_isCoveringFamily [Abelian A] [HasFiniteLimits A]
     [HasSheafify J A] [HasDerivedCategory (Sheaf J A)] {P : ObjectProperty C}
-    (hP : J.IsCoveringFamily P) (K : DerivedCategory (Sheaf J A))
+    (hP : (CategoryTheory.GrothendieckTopology.IsCoveringFamily J P)) (K : DerivedCategory (Sheaf J A))
     (h : ∀ (n : ℤ) (Y : C), P Y →
       IsZero (((DerivedCategory.homologyFunctor (Sheaf J A) n).obj K).obj.obj (op Y))) :
     IsZero K :=
@@ -99,3 +101,4 @@ theorem Sheaf.isZero_derived_of_isCoveringFamily [Abelian A] [HasFiniteLimits A]
 end CategoryTheory
 
 end
+end Stacks

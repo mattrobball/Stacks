@@ -24,27 +24,30 @@ complexes.
 * `CategoryTheory.SingleFunctors.postcomp_shiftIso_hom_app_comp`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.SingleFunctors
+open scoped _root_.CategoryTheory _root_.CategoryTheory.SingleFunctors
 
-open Category
+open _root_.CategoryTheory.Category
 
-variable {C D E : Type*} [Category C] [Category D] [Category E] {A : Type*} [AddMonoid A]
-  [HasShift D A] [HasShift E A]
+variable {C D E : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] [CategoryTheory.Category E] {A : Type*} [AddMonoid A]
+  [CategoryTheory.HasShift D A] [CategoryTheory.HasShift E A]
 
 /-- **The postcomposed shift isomorphism absorbs the commutation isomorphism of `G`.** The
 shifted image under `G` of a morphism into a single object, read by the shift isomorphism of the
 postcomposed single functors, is `G` applied to the corresponding composite formed in `D`. -/
-theorem postcomp_shiftIso_hom_app_comp (F : SingleFunctors C D A) (G : D ⥤ E) [G.CommShift A]
+theorem postcomp_shiftIso_hom_app_comp (F : CategoryTheory.SingleFunctors C D A) (G : D ⥤ E) [G.CommShift A]
     (n a a' : A) (ha' : n + a = a') (M : C) {K : D} (τ : K ⟶ (F.functor a').obj M) :
     (G.commShiftIso n).hom.app K ≫
-        (shiftFunctor E n).map (G.map τ) ≫
+        (CategoryTheory.shiftFunctor E n).map (G.map τ) ≫
           ((F.postcomp G).shiftIso n a a' ha').hom.app M =
-      G.map ((shiftFunctor D n).map τ ≫ (F.shiftIso n a a' ha').hom.app M) := by
-  rw [Functor.map_comp, postcomp_shiftIso_hom_app, ← assoc, ← assoc,
-    ← G.commShiftIso_hom_naturality, assoc, assoc, Iso.hom_inv_id_app_assoc]
+      G.map ((CategoryTheory.shiftFunctor D n).map τ ≫ (F.shiftIso n a a' ha').hom.app M) := by
+  rw [CategoryTheory.Functor.map_comp, CategoryTheory.SingleFunctors.postcomp_shiftIso_hom_app, ← assoc, ← assoc,
+    ← G.commShiftIso_hom_naturality, assoc, assoc, CategoryTheory.Iso.hom_inv_id_app_assoc]
 
 end CategoryTheory.SingleFunctors
 
 end
+end Stacks

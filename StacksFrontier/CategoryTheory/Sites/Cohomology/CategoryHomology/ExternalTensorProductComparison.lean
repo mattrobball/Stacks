@@ -89,7 +89,7 @@ universe v₁ u₁ v₂ u₂
 /-- **The adjunction between the colimit and the constant diagram sends a cocone to the morphism
 it induces on the colimit.**  Composing with the colimit cocone recovers the cocone. -/
 @[reassoc]
-lemma ι_comp_colimConstAdj_homEquiv_symm {J : Type u₁} [Category.{v₁} J] {D : Type u₂}
+lemma _root_.Stacks.CategoryTheory.Limits.ι_comp_colimConstAdj_homEquiv_symm {J : Type u₁} [Category.{v₁} J] {D : Type u₂}
     [Category.{v₂} D] [HasColimitsOfShape J D] (X : J ⥤ D) (W : D)
     (φ : X ⟶ (Functor.const J).obj W) (Z : J) :
     colimit.ι X Z ≫ (colimConstAdj.homEquiv X W).symm φ = φ.app Z := by
@@ -134,7 +134,7 @@ def colimExternalTensorComparison (F : C₁ᵒᵖ ⥤ ModuleCat.{max u₁ u₂ w
     (colim : ((C₁ × C₂)ᵒᵖ ⥤ ModuleCat.{max u₁ u₂ w} B) ⥤ _).obj (externalTensor F G) ⟶
       (colim : (C₁ᵒᵖ ⥤ ModuleCat.{max u₁ u₂ w} B) ⥤ _).obj F ⊗
         (colim : (C₂ᵒᵖ ⥤ ModuleCat.{max u₁ u₂ w} B) ⥤ _).obj G :=
-  Adjunction.externalMate colimConstAdj colimConstAdj colimConstAdj
+  CategoryTheory.Adjunction.externalMate colimConstAdj colimConstAdj colimConstAdj
     (projFstInverseImage C₁ C₂ B) (projSndInverseImage C₁ C₂ B) (𝟙 _) (𝟙 _) F G
 
 /-- **The canonical comparison sends the colimit cocone of the external tensor product at
@@ -145,11 +145,11 @@ lemma ι_comp_colimExternalTensorComparison (F : C₁ᵒᵖ ⥤ ModuleCat.{max u
     (G : C₂ᵒᵖ ⥤ ModuleCat.{max u₁ u₂ w} B) (Z : (C₁ × C₂)ᵒᵖ) :
     colimit.ι (externalTensor F G) Z ≫ colimExternalTensorComparison F G =
       colimit.ι F (op Z.unop.1) ⊗ₘ colimit.ι G (op Z.unop.2) := by
-  simp only [colimExternalTensorComparison, Adjunction.externalMate, externalTensor,
-    ι_comp_colimConstAdj_homEquiv_symm]
+  simp only [colimExternalTensorComparison, CategoryTheory.Adjunction.externalMate, externalTensor,
+    CategoryTheory.Limits.ι_comp_colimConstAdj_homEquiv_symm]
   simp only [projFstInverseImage, projSndInverseImage, Functor.whiskeringLeft_obj_map,
     Functor.whiskerLeft_app, Monoidal.tensorHom_app, NatTrans.comp_app, NatTrans.id_app,
-    Functor.constMonoidal_μ_app, Functor.op_obj, Prod.fst_obj, Prod.snd_obj]
+    CategoryTheory.Functor.constMonoidal_μ_app, Functor.op_obj, Prod.fst_obj, Prod.snd_obj]
   rfl
 
 /-- **The product-formula isomorphism is the canonical comparison.**  Both are determined by

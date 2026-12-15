@@ -34,13 +34,15 @@ consumes, so it is recorded here rather than inferred at each use.
 * [The Stacks Project, Lemma 35.33.1 (04R2)](https://stacks.math.columbia.edu/tag/04R2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Pseudo-coherence of morphisms of schemes is local on the source for the étale topology: a
 morphism is pseudo-coherent exactly when its composites with the members of an étale covering of
@@ -49,10 +51,11 @@ its source are.
 Pseudo-coherence is local on the source for the syntomic topology by Tag 0698, and an étale
 covering family is a syntomic covering family. -/
 instance PseudoCoherent.isLocalAtSource_etalePrecoverage :
-    MorphismProperty.IsLocalAtSource (@PseudoCoherent.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
+    MorphismProperty.IsLocalAtSource (@PseudoCoherent.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
   MorphismProperty.IsLocalAtSource.of_le Scheme.etalePrecoverage_le_syntomicPrecoverage
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -70,30 +70,30 @@ companions) and universally injective because field-valued points of `H` lift th
 1-morphism of `B(ℤ/2)_S`, separated because `(ℤ/2)_S ⟶ S` is proper, flat and locally of finite
 presentation; and `g` is not separated because `H ⟶ S` is not. -/
 theorem not_forall_isSeparated_of_isSeparated_comp_of_universallyInjective :
-    ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-        {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵),
-        Stack.IsSurjective B S hS f →
-        Stack.AlgebraicStacks.IsFlat B S hS f →
-        Stack.AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f →
-        Stack.UniversallyInjective B S hS f →
-        Stack.AlgebraicStacks.IsSeparated B S hS (f ≫ g) →
-        Stack.AlgebraicStacks.IsSeparated B S hS g := by
+    ¬ ∀ (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+        {𝒳 𝒴 𝒵 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵),
+        AlgebraicGeometry.Stack.IsSurjective B S hS f →
+        AlgebraicGeometry.Stack.AlgebraicStacks.IsFlat B S hS f →
+        AlgebraicGeometry.Stack.AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f →
+        AlgebraicGeometry.Stack.UniversallyInjective B S hS f →
+        AlgebraicGeometry.Stack.AlgebraicStacks.IsSeparated B S hS (f ≫ g) →
+        AlgebraicGeometry.Stack.AlgebraicStacks.IsSeparated B S hS g := by
   intro H
   let k := ULift.{u} ℚ
   obtain ⟨𝒞, hS, -, -⟩ := exists_bigFppfSite_contains k
   have h₁ := isSmooth_constantZ2GroupSpace k hS
   have h₂ := isSmooth_doubledOriginGroupSpace k hS
   let φ := doubledOriginQuotientMap k hS
-  refine Stack.not_isSeparatedOver_classifyingAlgebraicStack.{u, w} _ h₂
+  refine AlgebraicGeometry.Stack.not_isSeparatedOver_classifyingAlgebraicStack.{u, w} _ h₂
     (not_isSeparated_doubledOriginGroupSpace k hS)
-    (H 𝒞 _ hS (Stack.classifyingMap.{u, w} h₁ h₂ φ)
-      (Stack.structureMorphism 𝒞 _ hS (Stack.classifyingAlgebraicStack.{u, w} _ h₂))
-      (Stack.isSurjective_classifyingMap.{u, w} h₁ h₂ φ)
-      (Stack.isFlat_classifyingMap.{u, w} h₁ h₂ φ)
-      (Stack.isLocallyOfFinitePresentation_classifyingMap.{u, w} h₁ h₂ φ)
-      (Stack.universallyInjective_classifyingMap.{u, w} h₁ h₂ φ
+    (H 𝒞 _ hS (AlgebraicGeometry.Stack.classifyingMap.{u, w} h₁ h₂ φ)
+      (AlgebraicGeometry.Stack.structureMorphism 𝒞 _ hS (AlgebraicGeometry.Stack.classifyingAlgebraicStack.{u, w} _ h₂))
+      (AlgebraicGeometry.Stack.isSurjective_classifyingMap.{u, w} h₁ h₂ φ)
+      (AlgebraicGeometry.Stack.isFlat_classifyingMap.{u, w} h₁ h₂ φ)
+      (AlgebraicGeometry.Stack.isLocallyOfFinitePresentation_classifyingMap.{u, w} h₁ h₂ φ)
+      (AlgebraicGeometry.Stack.universallyInjective_classifyingMap.{u, w} h₁ h₂ φ
         (fun K _ _ V e x => exists_lift_doubledOriginQuotientMap k hS V K e x))
-      (Stack.isSeparated_classifyingMap_comp_structureMorphism.{u, w} h₁ h₂ φ
+      (AlgebraicGeometry.Stack.isSeparated_classifyingMap_comp_structureMorphism.{u, w} h₁ h₂ φ
         (isProper_constantZ2GroupSpace k hS) (isFlat_constantZ2GroupSpace k hS)
         (isLocallyOfFinitePresentation_constantZ2GroupSpace k hS)))
 

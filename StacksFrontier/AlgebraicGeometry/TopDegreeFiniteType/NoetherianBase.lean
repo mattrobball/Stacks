@@ -126,15 +126,15 @@ theorem isFiniteType_rightDerived_of_moduleFinite_cohomology {X Y : Scheme.{u}} 
     [IsProper f] [IsLocallyNoetherian Y] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (d : ℕ)
     (h02O6 : ∀ (X₀ S₀ : Scheme.{u}) (g : X₀ ⟶ S₀), IsProper g → IsAffine S₀ →
-      IsLocallyNoetherian S₀ → ∀ G : X₀.Modules, _root_.SheafOfModules.IsCoherent G → ∀ n : ℕ,
+      IsLocallyNoetherian S₀ → ∀ G : X₀.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ,
         Module.Finite Γ(S₀, ⊤) ((ModuleCat.restrictScalars g.appTop.hom).obj
-          (((moduleGlobalSections X₀).rightDerived n).obj G))) :
+          (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived n).obj G))) :
     (((Scheme.Modules.pushforward f).rightDerived d).obj F).IsFiniteType := by
   have hXN : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hFcoh : _root_.SheafOfModules.IsCoherent F := isCoherent_of_isQuasicoherent_of_isFiniteType F
+  have hFcoh : Root.SheafOfModules.IsCoherent F := isCoherent_of_isQuasicoherent_of_isFiniteType F
   have := hFcoh
   have hplus := isCoherent_rightDerivedPlus_of_moduleFinite_cohomology f F d h02O6
-  have hnat : _root_.SheafOfModules.IsCoherent
+  have hnat : Root.SheafOfModules.IsCoherent
       (((Scheme.Modules.pushforward f).rightDerived d).obj F) :=
     have := hplus
     CoherentDevissage.isCoherent_of_iso
@@ -154,9 +154,9 @@ theorem isFiniteType_rightDerived_of_forall_topologicalKrullDim_fiber_le_of_modu
     (_hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞))
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (h02O6 : ∀ (X₀ S₀ : Scheme.{u}) (g : X₀ ⟶ S₀), IsProper g → IsAffine S₀ →
-      IsLocallyNoetherian S₀ → ∀ G : X₀.Modules, _root_.SheafOfModules.IsCoherent G → ∀ n : ℕ,
+      IsLocallyNoetherian S₀ → ∀ G : X₀.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ,
         Module.Finite Γ(S₀, ⊤) ((ModuleCat.restrictScalars g.appTop.hom).obj
-          (((moduleGlobalSections X₀).rightDerived n).obj G))) :
+          (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived n).obj G))) :
     (((Scheme.Modules.pushforward f).rightDerived d).obj F).IsFiniteType :=
   isFiniteType_rightDerived_of_moduleFinite_cohomology f F d h02O6
 
@@ -179,9 +179,9 @@ theorem moduleFinite_cohomology_of_forall_isFiniteType_rightDerived
         ∀ d : ℕ, (((Scheme.Modules.pushforward f).rightDerived d).obj F).IsFiniteType)
     (X S : Scheme.{u}) (g : X ⟶ S) (hg : IsProper g) (hS : IsAffine S)
     (hSN : IsLocallyNoetherian S) (G : X.Modules)
-    (hG : _root_.SheafOfModules.IsCoherent G) (n : ℕ) :
+    (hG : Root.SheafOfModules.IsCoherent G) (n : ℕ) :
     Module.Finite Γ(S, ⊤) ((ModuleCat.restrictScalars g.appTop.hom).obj
-      (((moduleGlobalSections X).rightDerived n).obj G)) := by
+      (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj G)) := by
   have := hg
   have := hS
   have := hSN
@@ -205,9 +205,9 @@ theorem forall_isFiniteType_rightDerived_iff_forall_moduleFinite_cohomology :
         ∀ F : X.Modules, F.IsQuasicoherent → F.IsFiniteType →
           ∀ d : ℕ, (((Scheme.Modules.pushforward f).rightDerived d).obj F).IsFiniteType) ↔
       (∀ (X S : Scheme.{u}) (g : X ⟶ S), IsProper g → IsAffine S → IsLocallyNoetherian S →
-        ∀ G : X.Modules, _root_.SheafOfModules.IsCoherent G → ∀ n : ℕ,
+        ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ,
           Module.Finite Γ(S, ⊤) ((ModuleCat.restrictScalars g.appTop.hom).obj
-            (((moduleGlobalSections X).rightDerived n).obj G))) :=
+            (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj G))) :=
   ⟨moduleFinite_cohomology_of_forall_isFiniteType_rightDerived,
     fun h X Y f hf hY F hqc hft d => by
       have := hf

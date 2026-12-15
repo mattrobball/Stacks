@@ -124,7 +124,7 @@ abbrev etaleModuleInverseImageDualExactPairing {X S : Scheme.{u}} (g : X ⟶ S)
     ExactPairing ((etaleModuleInverseImage.{u, 0} Λ g).obj N)
       ((etaleModuleInverseImage.{u, 0} Λ g).obj (etaleModuleDual N)) :=
   letI := etaleModuleDualExactPairing N hN
-  ExactPairing.map (etaleModuleInverseImage.{u, 0} Λ g) N (etaleModuleDual N)
+  CategoryTheory.ExactPairing.map (etaleModuleInverseImage.{u, 0} Λ g) N (etaleModuleDual N)
 
 /-- Tensoring with the inverse image of an étale-locally free sheaf of finite rank is additive and
 exact. -/
@@ -150,7 +150,7 @@ theorem injective_tensorRight_inverseImage_obj {X S : Scheme.{u}} (g : X ⟶ S)
     (I : EtaleModules.{u, 0} Λ X) (hI : Injective I) :
     Injective ((MonoidalCategory.tensorRight ((etaleModuleInverseImage.{u, 0} Λ g).obj N)).obj I) :=
   let := etaleModuleInverseImageDualExactPairing g N hN
-  (preservesInjectiveObjects_tensorRight_of_exactPairing _ _
+  (CategoryTheory.preservesInjectiveObjects_tensorRight_of_exactPairing _ _
     (etaleModuleInverseImageDualExactPairing g N hN)
     (BraidedCategory.exactPairing_swap _ _)).injective_obj hI
 
@@ -164,7 +164,7 @@ def etaleModuleDirectImageProjectionIso {X S : Scheme.{u}} (g : X ⟶ S)
         etaleModuleDirectImage.{u, 0} Λ g ≅
       etaleModuleDirectImage.{u, 0} Λ g ⋙ MonoidalCategory.tensorRight N :=
   letI := etaleModuleDualExactPairingSwap N hN
-  (etaleModuleInverseImageAdj.{u, 0} Λ g).tensorRightProjectionIso N (etaleModuleDual N)
+  (CategoryTheory.Adjunction.tensorRightProjectionIso (etaleModuleInverseImageAdj.{u, 0} Λ g) N (etaleModuleDual N))
 
 /-- **The projection formula for extension by zero**, `j_!(M ⊗ j⁻¹ N) ≅ j_! M ⊗ N` naturally in
 `M`, for an étale morphism `j` and a dualizable `N`. -/
@@ -173,9 +173,9 @@ def etaleModuleExtensionByZeroProjectionIso {U X : Scheme.{u}} (j : U ⟶ X) [Et
     MonoidalCategory.tensorRight ((etaleModuleInverseImage.{u, 0} Λ j).obj N) ⋙
         etaleModuleExtensionByZero.{u, 0} Λ j ≅
       etaleModuleExtensionByZero.{u, 0} Λ j ⋙ MonoidalCategory.tensorRight N :=
-  ((etaleModuleExtensionByZeroAdj.{u, 0} Λ j).ofNatIsoRight
-    (etaleModuleInverseImageRestrictionIso.{u, 0} Λ j).symm).tensorRightProjectionIsoOfMonoidalRight
-      N D
+  (CategoryTheory.Adjunction.tensorRightProjectionIsoOfMonoidalRight ((etaleModuleExtensionByZeroAdj.{u, 0} Λ j).ofNatIsoRight
+    (etaleModuleInverseImageRestrictionIso.{u, 0} Λ j).symm)
+      N D)
 
 /-- Tensoring on the right with isomorphic objects gives isomorphic functors. -/
 def tensorRightIsoOfIso {S : Scheme.{u}} {A B : EtaleModules.{u, 0} Λ S} (e : A ≅ B) :
@@ -185,7 +185,7 @@ def tensorRightIsoOfIso {S : Scheme.{u}} {A B : EtaleModules.{u, 0} Λ S} (e : A
 /-- The inverse image along `f = j ≫ f̄` is the inverse image along `f̄` followed by the one along
 the open immersion `j` of the compactification. -/
 def etaleModuleInverseImageCompactificationIso {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (N : EtaleModules.{u, 0} Λ Y) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (N : EtaleModules.{u, 0} Λ Y) :
     (etaleModuleInverseImage.{u, 0} Λ f).obj N ≅
       (etaleModuleInverseImage.{u, 0} Λ j.immersion).obj
         ((etaleModuleInverseImage.{u, 0} Λ j.toBase).obj N) :=
@@ -196,7 +196,7 @@ def etaleModuleInverseImageCompactificationIso {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- The projection formula for the extension by zero along the open immersion of a
 compactification, with the coefficient `f⁻¹ N` on the source. -/
 def etaleModuleCompactificationExtensionByZeroProjectionIso {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (N : EtaleModules.{u, 0} Λ Y)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (N : EtaleModules.{u, 0} Λ Y)
     (hN : Stacks.ConstantSheaf.IsLocallyConstantWith Λ Y.smallEtaleTopology
       (fun E => Module.Free Λ E ∧ Module.Finite Λ E) N) :
     MonoidalCategory.tensorRight ((etaleModuleInverseImage.{u, 0} Λ f).obj N) ⋙
@@ -230,7 +230,7 @@ No properness beyond that of the compactification and no torsion hypothesis is u
 `Stacks.EtaleCohomology.derivedLowerShriek` lives in the standard model
 `HasDerivedCategory.standard` of the derived category, and so does this isomorphism. -/
 def derivedLowerShriekProjectionIso {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (N : EtaleModules.{u, 0} Λ Y)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (N : EtaleModules.{u, 0} Λ Y)
     (hN : Stacks.ConstantSheaf.IsLocallyConstantWith Λ Y.smallEtaleTopology
       (fun E => Module.Free Λ E ∧ Module.Finite Λ E) N) :
     haveI := (additive_preservesFiniteLimits_preservesFiniteColimits_tensorRight_inverseImage
@@ -248,11 +248,11 @@ def derivedLowerShriekProjectionIso {X Y : Scheme.{u}} (f : X ⟶ Y)
     haveI :=
       (additive_preservesFiniteLimits_preservesFiniteColimits_tensorRight_of_isLocallyConstantWith
         N hN).2.2
-    (MonoidalCategory.tensorRight
-          ((etaleModuleInverseImage.{u, 0} Λ f).obj N)).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (MonoidalCategory.tensorRight
+          ((etaleModuleInverseImage.{u, 0} Λ f).obj N))) ⋙
         derivedLowerShriek.{u, 0} f j Λ ≅
       derivedLowerShriek.{u, 0} f j Λ ⋙
-        (MonoidalCategory.tensorRight N).mapDerivedCategoryPlus :=
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (MonoidalCategory.tensorRight N)) :=
   have hf := additive_preservesFiniteLimits_preservesFiniteColimits_tensorRight_inverseImage f N hN
   have hg := additive_preservesFiniteLimits_preservesFiniteColimits_tensorRight_inverseImage
     j.toBase N hN
@@ -267,14 +267,14 @@ def derivedLowerShriekProjectionIso {X Y : Scheme.{u}} (f : X ⟶ Y)
     (MonoidalCategory.tensorRight ((etaleModuleInverseImage.{u, 0} Λ f).obj N))
     (MonoidalCategory.tensorRight ((etaleModuleInverseImage.{u, 0} Λ j.toBase).obj N))
     jShriek jShriek (etaleModuleCompactificationExtensionByZeroProjectionIso f j N hN)
-    (fun _ _ => Functor.rightAcyclic_of_exact jShriek _)
+    (fun _ _ => CategoryTheory.Functor.rightAcyclic_of_exact jShriek _)
   let e₂ := Stacks.Cohomology.BoundedBelowComplexes.derivedBaseChangePlusIso
     (MonoidalCategory.tensorRight ((etaleModuleInverseImage.{u, 0} Λ j.toBase).obj N))
     (MonoidalCategory.tensorRight N) gStar gStar
     (etaleModuleDirectImageProjectionIso j.toBase N hN)
     (fun I hI =>
       haveI := injective_tensorRight_inverseImage_obj j.toBase N hN I hI
-      Functor.rightAcyclic_of_injective gStar _)
+      CategoryTheory.Functor.rightAcyclic_of_injective gStar _)
   (Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight e₁ gStar.rightDerivedFunctorPlus ≪≫
     Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft jShriek.rightDerivedFunctorPlus e₂ ≪≫
     (Functor.associator _ _ _).symm

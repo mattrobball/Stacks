@@ -79,16 +79,18 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 07SI](https://stacks.math.columbia.edu/tag/07SI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (M : Modules.{u, u} B S hS Y.obj Y.property)
 
@@ -125,9 +127,9 @@ private theorem chartProjection_pushforward_map_apply
       = ψ.val.app (op d.U)
         ((moduleChartProjection B S hS f d.V (indexOfChartDiagram B S hS f d)).app
           (moduleSetSheaf B S hS X A₁) t) :=
-  (Functor.natTrans_app_map_apply
+  (CategoryTheory.Functor.natTrans_app_map_apply
     (moduleChartProjection B S hS f d.V (indexOfChartDiagram B S hS f d))
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map ψ) t)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map ψ) t)
 
 /-- **The canonical section of `g^*M` over the chart of `X` of a commutative diagram `d` of
 étale scheme charts attached to a section `s` of `M` over the chart of `Y`**: the unit of the
@@ -189,11 +191,11 @@ theorem modulePullbackUnitIso_hom_val_app_modulePullbackChartSection
             (modulePullbackUnitIso B S hS f).hom).val.app (op d.V)
           (1 : (structureRingSheaf B S hS Y).obj.obj (op d.V))
         = ((smallEtaleRingedToposModulesHom B S hS f).toToposHom.pushforward.map
-              (unitTerminalHomEquiv (structureRingSheaf B S hS X)
+              (CategoryTheory.Sheaf.unitTerminalHomEquiv (structureRingSheaf B S hS X)
                 (SheafOfModules.unit (structureRingSheaf B S hS X)) (𝟙 _))).hom.app (op d.V)
             ((MorphismOfTopoi.pushforwardTerminalSection
                 (smallEtaleRingedToposModulesHom B S hS f).toToposHom).hom.app (op d.V)
-              (terminalSheafSection (SmallEtale.topology B S hS Y.obj) (op d.V))) :=
+              (CategoryTheory.Sheaf.terminalSheafSection (SmallEtale.topology B S hS Y.obj) (op d.V))) :=
     (congrArg
       (fun mm : SheafOfModules.unit (structureRingSheaf B S hS Y) ⟶
           (pushforwardModules (smallEtaleRingedToposModulesHom B S hS f)).obj
@@ -210,11 +212,11 @@ theorem modulePullbackUnitIso_hom_val_app_modulePullbackChartSection
   refine Eq.trans (congrArg
     ((moduleChartProjection B S hS f d.V (indexOfChartDiagram B S hS f d)).app
       (moduleSetSheaf B S hS X (SheafOfModules.unit (structureRingSheaf B S hS X)))) hA') ?_
-  exact (Functor.natTrans_app_map_apply
+  exact (CategoryTheory.Functor.natTrans_app_map_apply
       (moduleChartProjection B S hS f d.V (indexOfChartDiagram B S hS f d))
-      (unitTerminalHomEquiv (structureRingSheaf B S hS X)
+      (CategoryTheory.Sheaf.unitTerminalHomEquiv (structureRingSheaf B S hS X)
         (SheafOfModules.unit (structureRingSheaf B S hS X)) (𝟙 _)) _).trans
-    (unitTerminalHomEquiv_id_app_apply (structureRingSheaf B S hS X) _ _)
+    (CategoryTheory.Sheaf.unitTerminalHomEquiv_id_app_apply (structureRingSheaf B S hS X) _ _)
 
 /-- **The identification `𝒪_X ≅ g^*𝒪_Y` of Stacks 03LU carries the unit function to the chart
 section of the unit function.**
@@ -268,7 +270,7 @@ theorem modulePullbackSections_val (σ : M.sections)
     (SheafOfModules.unit (structureRingSheaf B S hS Y))
     ((SheafOfModules.unitHomEquiv M).symm σ) d _).trans ?_
   exact congrArg (modulePullbackChartSection B S hS f M d)
-    (unitHomEquiv_symm_val_app_one M σ (op d.V))
+    (CategoryTheory.Sheaf.unitHomEquiv_symm_val_app_one M σ (op d.V))
 
 /-! ### A morphism out of an inverse image, on an inverse image of a global section -/
 
@@ -302,3 +304,4 @@ theorem sectionsMap_modulePullbackSections_val (ψ : (modulePullback B S hS f).o
 end AlgebraicGeometry.Space
 
 end
+end Stacks

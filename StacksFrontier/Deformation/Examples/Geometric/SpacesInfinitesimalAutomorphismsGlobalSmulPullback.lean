@@ -31,17 +31,19 @@ precomposition: `chartDiagramPullback_pullbackToGlobalFunctions`.
   function from `T` along `f`, pulled back along `h`, is its pullback along `h ≫ f`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.structureRingSheaf_isMulCommutative
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The inverse image of multiplication by a global function is multiplication by its
 pullback.**  For `h : Y ⟶ X`, a global function `a` on `X` and a global function `b` on `Y` whose
@@ -83,10 +85,10 @@ theorem chartDiagramPullback_pullbackToGlobalFunctions {X Y : AlgebraicSpaces B 
     rw [Functor.map_comp, Functor.map_preimage, Functor.map_preimage]
     change yoneda.map d.g ≫ d.V.obj.hom ≫ f.hom = d.U.obj.hom ≫ h.hom ≫ f.hom
     rw [← Category.assoc, ← d.comm, Category.assoc]
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op).hom
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op).hom
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (yoneda.preimage (d.V.obj.hom ≫ f.hom))).op).hom r) =
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (d.U.obj.hom ≫ (h ≫ f).hom))).op).hom r
   rw [← key, Functor.map_comp, op_comp, Functor.map_comp]
   rfl
@@ -94,3 +96,4 @@ theorem chartDiagramPullback_pullbackToGlobalFunctions {X Y : AlgebraicSpaces B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

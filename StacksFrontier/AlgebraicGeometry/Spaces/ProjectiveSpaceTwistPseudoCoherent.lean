@@ -37,6 +37,7 @@ models of projective space.
 * `AlgebraicGeometry.Space.isPseudoCoherent_of_isPseudoCoherent_twist_projectiveSpace`
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -46,7 +47,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 
 universe u
@@ -55,13 +56,14 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
   isGrothendieckAbelian_ringedToposStructureRingSheaf
 
 section Iso
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- Derived pullback along an isomorphism of algebraic spaces is an equivalence, with
@@ -114,18 +116,18 @@ end Iso
 
 section Model
 
-variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
   (n : ℕ)
 
 include hA in
 /-- `Proj A[T₀, …, Tₙ]` lies in every big fppf site containing `Spec A`. -/
-theorem contains_proj_polyGrading : B.Contains (Proj (polyGrading A n)) :=
+theorem contains_proj_polyGrading : B.Contains (AlgebraicGeometry.Proj (polyGrading A n)) :=
   have := Stacks.ProjCoherentCohomologyFinite.isProper_projToSpecCoeff A n
   Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (projToSpecCoeff A n) hA
 
 /-- `Proj A[T₀, …, Tₙ]` with its structure morphism, as an object of the big fppf site over
 `Spec A`. -/
-abbrev projModelSiteObj : BigFppfOver B (Spec (CommRingCat.of A)) hA :=
+abbrev projModelSiteObj : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA :=
   siteObject B _ hA (contains_proj_polyGrading B hA n) (projToSpecCoeff A n)
 
 /-- The structure morphism of `Proj A[T₀, …, Tₙ]`, in the site. -/
@@ -133,7 +135,7 @@ def projModelSiteObjToBase : projModelSiteObj B hA n ⟶ baseSiteObj B _ hA :=
   Over.homMk (projModelSiteObj B hA n).hom (Category.comp_id _)
 
 /-- The two models of `ℙⁿ_A` are isomorphic over `Spec A`, as objects of the site. -/
-def projModelSiteObjIso (hP : B.Contains (projectiveSpaceOver n (Spec (CommRingCat.of A)))) :
+def projModelSiteObjIso (hP : B.Contains (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A)))) :
     projModelSiteObj B hA n ≅ projectiveSpaceSiteObj B _ hA n hP :=
   Over.isoMk (ObjectProperty.isoMk _ (Stacks.ProjectiveCohomology.projModelIso A n)) (by
     ext1
@@ -154,28 +156,28 @@ attribute [local instance high]
 
 /-- The canonical derived tensor product on the Zariski ringed topos of `Proj A[T₀, …, Tₙ]`. -/
 abbrev projModelZariskiTensor : Stacks.SheafOfModules.DerivedTensorProduct
-    (Proj (polyGrading A n)).zariskiRingedTopos :=
+    (AlgebraicGeometry.Scheme.zariskiRingedTopos (AlgebraicGeometry.Proj (polyGrading A n))) :=
   Stacks.SheafOfModules.canonicalDerivedTensorProduct
-    (Proj (polyGrading A n)).zariskiRingedTopos
+    (AlgebraicGeometry.Scheme.zariskiRingedTopos (AlgebraicGeometry.Proj (polyGrading A n)))
 
 /-- `Z ⊗^𝐋 𝒪(d) ≅ Z(d)` for the Zariski derived tensor product of the model. -/
 theorem nonempty_projModelZariskiTensor_twistingSheaf_iso (d : ℤ)
-    (Z : DerivedCategory (Proj (polyGrading A n)).Modules) :
+    (Z : DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules) :
     Nonempty ((((projModelZariskiTensor (A := A) n).tensor.obj Z).obj
-          ((DerivedCategory.singleFunctor (Proj (polyGrading A n)).Modules 0).obj
+          ((DerivedCategory.singleFunctor (AlgebraicGeometry.Proj (polyGrading A n)).Modules 0).obj
             (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d))) ≅
       (Stacks.AlgebraicGeometry.ProjTwistFunctor.twistModules A n d).mapDerivedCategory.obj Z) :=
   have : (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      (Proj (polyGrading A n)).zariskiRingedTopos.O).Additive :=
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos (AlgebraicGeometry.Proj (polyGrading A n))).O).Additive :=
     Stacks.SheafOfModules.Tensor.sheafTensor_additive.{u, u, u, u, u} _
   have : ∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      (Proj (polyGrading A n)).zariskiRingedTopos.O).obj M).Additive :=
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos (AlgebraicGeometry.Proj (polyGrading A n))).O).obj M).Additive :=
     fun M => Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{u, u, u, u, u} _ M
   have : ∀ (K L : CochainComplex (RingedSite.Modules.{u, u, u}
-      (Proj (polyGrading A n)).zariskiRingedTopos) ℤ),
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos (AlgebraicGeometry.Proj (polyGrading A n)))) ℤ),
       HomologicalComplex.HasMapBifunctor K L
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-          (Proj (polyGrading A n)).zariskiRingedTopos.O) (ComplexShape.up ℤ) :=
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos (AlgebraicGeometry.Proj (polyGrading A n))).O) (ComplexShape.up ℤ) :=
     fun K L => Stacks.SheafOfModules.Tensor.hasMapBifunctor_sheafTensor.{u, u, u, u, u} _ K L
   ⟨Stacks.DerivedTensor.RingedSite.DerivedTensorProduct.singleRightIsoOfExact.{u} _
     (Stacks.SheafOfModules.DerivedTensorProduct.toRingedSiteDerivedTensorProduct
@@ -192,27 +194,27 @@ theorem nonempty_projModelZariskiTensor_twistingSheaf_iso (d : ℤ)
 
 /-- **Stacks 07A4 for `ε`** at `Z` and `𝒪(d)`: `Lε^*(Z ⊗^𝐋 𝒪(d)) ≅ Lε^*Z ⊗^𝐋 Lε^*𝒪(d)`. -/
 theorem nonempty_representedZariskiDerivedPullback_projModelZariskiTensor_iso (d : ℤ)
-    (Z : DerivedCategory (Proj (polyGrading A n)).Modules) :
+    (Z : DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules) :
     Nonempty ((representedZariskiDerivedPullback B _ hA (projModelSiteObj B hA n)).obj
         (((projModelZariskiTensor (A := A) n).tensor.obj Z).obj
-          ((DerivedCategory.singleFunctor (Proj (polyGrading A n)).Modules 0).obj
+          ((DerivedCategory.singleFunctor (AlgebraicGeometry.Proj (polyGrading A n)).Modules 0).obj
             (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d))) ≅
       ((smallEtaleDerivedTensor B _ hA (representedSpace (projModelSiteObj B hA n))).obj
         ((representedZariskiDerivedPullback B _ hA (projModelSiteObj B hA n)).obj Z)).obj
         ((representedZariskiDerivedPullback B _ hA (projModelSiteObj B hA n)).obj
-          ((DerivedCategory.singleFunctor (Proj (polyGrading A n)).Modules 0).obj
+          ((DerivedCategory.singleFunctor (AlgebraicGeometry.Proj (polyGrading A n)).Modules 0).obj
             (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d)))) :=
   ⟨(Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullbackTensorIso
     (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B _ hA
       (projModelSiteObj B hA n))
     (smallEtaleDerivedTensorProduct B _ hA (representedSpace (projModelSiteObj B hA n)))
     (projModelZariskiTensor (A := A) n)).app
-      (Z, (DerivedCategory.singleFunctor (Proj (polyGrading A n)).Modules 0).obj
+      (Z, (DerivedCategory.singleFunctor (AlgebraicGeometry.Proj (polyGrading A n)).Modules 0).obj
         (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d))⟩
 
 end ZariskiTensor
 
-variable (B hA) (hP : B.Contains (projectiveSpaceOver n (Spec (CommRingCat.of A))))
+variable (B hA) (hP : B.Contains (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A))))
 
 /-- The algebraic space of `Proj A[T₀, …, Tₙ]` is the one of `ℙⁿ_A`. -/
 def projModelSpaceIso : representedSpace (projModelSiteObj B hA n) ≅
@@ -226,7 +228,7 @@ abbrev projectiveSpaceSiteTwist (d : ℤ) :
       (schemeSpace (projectiveSpaceSiteObj B _ hA n hP)).property) :=
   (smallEtaleDerivedModulePullback B _ hA (projModelSpaceIso B hA n hP).inv).obj
     ((representedZariskiDerivedPullback B _ hA (projModelSiteObj B hA n)).obj
-      ((DerivedCategory.singleFunctor (Proj (polyGrading A n)).Modules 0).obj
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.Proj (polyGrading A n)).Modules 0).obj
         (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d)))
 
 /-- The isomorphism of the two models is a morphism over `Spec A`. -/
@@ -269,7 +271,7 @@ theorem nonempty_smallEtaleDerivedModulePullback_projectiveSpaceSiteTwist_iso (d
     Nonempty ((smallEtaleDerivedModulePullback B _ hA (projModelSpaceIso B hA n hP).hom).obj
         (projectiveSpaceSiteTwist B hA n hP d) ≅
       (representedZariskiDerivedPullback B _ hA (projModelSiteObj B hA n)).obj
-        ((DerivedCategory.singleFunctor (Proj (polyGrading A n)).Modules 0).obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.Proj (polyGrading A n)).Modules 0).obj
           (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d))) :=
   ⟨(smallEtaleDerivedModulePullbackModulesEquivalence
     (projModelSpaceIso B hA n hP)).counitIso.app _⟩
@@ -294,7 +296,7 @@ private theorem isPseudoCoherent_sections_pushforward_projModel_of_iso
 /-- The test functors on the model `Proj A[T₀, …, Tₙ]` are pseudo-coherent at `Z` as soon as the
 étale `RΓ(Spec A, -)` of `Lε^*Z ⊗^𝐋 Lε^*𝒪(d)` is. -/
 theorem isPseudoCoherent_testFunctor_of_isPseudoCoherent_representedZariskiDerivedPullback
-    (Z : DerivedCategory (Proj (polyGrading A n)).Modules)
+    (Z : DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules)
     (hZ : ProjectiveSpacePseudoCoherent.quasicoherentObject A n Z) (d : ℤ)
     (h : StacksDraft.PseudoCoherence.IsPseudoCoherent
       ((representedAffineDerivedSections B _ hA (baseSiteObj B _ hA)).obj
@@ -303,7 +305,7 @@ theorem isPseudoCoherent_testFunctor_of_isPseudoCoherent_representedZariskiDeriv
           (((smallEtaleDerivedTensor B _ hA (representedSpace (projModelSiteObj B hA n))).obj
             ((representedZariskiDerivedPullback B _ hA (projModelSiteObj B hA n)).obj Z)).obj
             ((representedZariskiDerivedPullback B _ hA (projModelSiteObj B hA n)).obj
-              ((DerivedCategory.singleFunctor (Proj (polyGrading A n)).Modules 0).obj
+              ((DerivedCategory.singleFunctor (AlgebraicGeometry.Proj (polyGrading A n)).Modules 0).obj
                 (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d))))))) :
     StacksDraft.PseudoCoherence.IsPseudoCoherent
       ((ProjectiveSpacePseudoCoherent.testFunctor A n d).obj Z) := by
@@ -312,17 +314,17 @@ theorem isPseudoCoherent_testFunctor_of_isPseudoCoherent_representedZariskiDeriv
       (representedSpaceMap B _ hA (projModelSiteObjToBase B hA n)).hom :=
     isQuasiCompact_of_presheaf_quasiCompact B _ hA
       ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B _ hA _ _).2
-        (inferInstanceAs (QuasiCompact (projToSpecCoeff A n))))
+        (inferInstanceAs (AlgebraicGeometry.QuasiCompact (projToSpecCoeff A n))))
   have hfqs : IsQuasiSeparated B _ hA
       (representedSpaceMap B _ hA (projModelSiteObjToBase B hA n)).hom :=
     (isQuasiSeparated_yoneda_map_iff B _ hA _).2
-      (inferInstanceAs (QuasiSeparated (projToSpecCoeff A n)))
+      (inferInstanceAs (AlgebraicGeometry.QuasiSeparated (projToSpecCoeff A n)))
   have hZd : ∀ q : ℤ, ((DerivedCategory.homologyFunctor _ q).obj
       ((Stacks.AlgebraicGeometry.ProjTwistFunctor.twistModules A n d).mapDerivedCategory.obj
         Z)).IsQuasicoherent := fun q =>
     (SheafOfModules.isQuasicoherent _).prop_of_iso
-      (((Stacks.AlgebraicGeometry.ProjTwistFunctor.twistModules A n d).mapDerivedCategoryHomologyIso
-          q).app Z).symm
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.AlgebraicGeometry.ProjTwistFunctor.twistModules A n d)
+          q)).app Z).symm
       (Stacks.AlgebraicGeometry.Tag0B5QUniformTwistBound.isQuasicoherent_twistSheafOfModules
         (polyGrading A n) _ (hZ q) d)
   refine (isPseudoCoherent_representedAffineDerivedSections_pushforward_iff_of_eq
@@ -350,7 +352,7 @@ theorem testPseudoCoherent_of_isPseudoCoherent_representedZariskiDerivedPullback
           (((smallEtaleDerivedTensor B _ hA (representedSpace (projModelSiteObj B hA n))).obj
             ((representedZariskiDerivedPullback B _ hA (projModelSiteObj B hA n)).obj Z)).obj
             ((representedZariskiDerivedPullback B _ hA (projModelSiteObj B hA n)).obj
-              ((DerivedCategory.singleFunctor (Proj (polyGrading A n)).Modules 0).obj
+              ((DerivedCategory.singleFunctor (AlgebraicGeometry.Proj (polyGrading A n)).Modules 0).obj
                 (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d))))))) :
     ProjectiveSpacePseudoCoherent.testPseudoCoherent A n Z := by
   intro d
@@ -370,7 +372,7 @@ theorem isPseudoCoherent_of_isPseudoCoherent_twist_projModel
           (((smallEtaleDerivedTensor B _ hA
             (representedSpace (projModelSiteObj B hA n))).obj N).obj
             ((representedZariskiDerivedPullback B _ hA (projModelSiteObj B hA n)).obj
-              ((DerivedCategory.singleFunctor (Proj (polyGrading A n)).Modules 0).obj
+              ((DerivedCategory.singleFunctor (AlgebraicGeometry.Proj (polyGrading A n)).Modules 0).obj
                 (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d))))))) :
     (smallEtaleRingedSite B _ hA (representedSpace (projModelSiteObj B hA n)).obj
       (representedSpace (projModelSiteObj B hA n)).property).IsPseudoCoherent N := by
@@ -398,9 +400,9 @@ theorem isPseudoCoherent_of_isPseudoCoherent_twist_projModel
   -- make it evaluate the categories of modules.
   have hLZ := (isPseudoCoherent_representedZariskiDerivedPullback_iff (projModelSiteObj B hA n)
     ((representedZariskiDerivedPushforward B _ hA (projModelSiteObj B hA n)).obj N)).2
-      (((representedSchemeRepresentedZariskiRingedToposHom B _ hA
-        (projModelSiteObj B hA n)).isPseudoCoherentObject_iff _).1
-        (((Proj (polyGrading A n)).isPseudoCoherentObject_iff _).2
+      (((AlgebraicGeometry.Scheme.isPseudoCoherentObject_iff (representedSchemeRepresentedZariskiRingedToposHom B _ hA
+        (projModelSiteObj B hA n)) _)).1
+        (((AlgebraicGeometry.Scheme.isPseudoCoherentObject_iff (AlgebraicGeometry.Proj (polyGrading A n)) _)).2
           (ProjectiveSpacePseudoCoherent.isPseudoCoherent_of_testPseudoCoherent A n _ hZ hY)))
   exact isPseudoCoherent_of_iso_smallEtale hLZ
     (asIso ((representedZariskiDerivedAdjunction B _ hA
@@ -441,3 +443,4 @@ end Model
 end AlgebraicGeometry.Space
 
 end
+end Stacks

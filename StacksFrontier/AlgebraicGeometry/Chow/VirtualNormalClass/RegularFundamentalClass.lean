@@ -100,16 +100,16 @@ theorem isIso_specialFibreEmbedding_of_isIso (𝒩 : VirtualNormalBundle i) [IsI
     unfold surjectionDegreeOne
     exact Iso.isIso_hom (asIso 𝒩.surjection ≪≫ Stacks.Conormal.immersionConormalSheafIsoDegreeOne i)
   set e := asIso 𝒩.surjectionDegreeOne
-  have hiso : IsIso (Scheme.Modules.vectorBundleMap Z e.hom) :=
-    ⟨⟨Scheme.Modules.vectorBundleMap Z e.inv,
-      (Scheme.Modules.vectorBundleMap_comp Z e.inv e.hom).symm.trans
-        ((congrArg (Scheme.Modules.vectorBundleMap Z) e.inv_hom_id).trans
-          (Scheme.Modules.vectorBundleMap_id Z)),
-      (Scheme.Modules.vectorBundleMap_comp Z e.hom e.inv).symm.trans
-        ((congrArg (Scheme.Modules.vectorBundleMap Z) e.hom_inv_id).trans
-          (Scheme.Modules.vectorBundleMap_id Z))⟩⟩
+  have hiso : IsIso (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z e.hom) :=
+    ⟨⟨AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z e.inv,
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp Z e.inv e.hom).symm.trans
+        ((congrArg (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z) e.inv_hom_id).trans
+          (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_id Z)),
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp Z e.hom e.inv).symm.trans
+        ((congrArg (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z) e.hom_inv_id).trans
+          (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_id Z))⟩⟩
   have : IsIso 𝒩.bundleEmbedding :=
-    inferInstanceAs (IsIso ((Over.forget Z).map (Scheme.Modules.vectorBundleMap Z e.hom)))
+    inferInstanceAs (IsIso ((Over.forget Z).map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z e.hom)))
   unfold specialFibreEmbedding coneEmbedding
   infer_instance
 
@@ -139,7 +139,7 @@ variable {Z X : Scheme.{u}} [IsLocallyNoetherian Z] {i : Z ⟶ X} [IsClosedImmer
   (𝒩 : VirtualNormalBundle i) [IsIso 𝒩.surjection]
   (hQ : IsQuasiRegularImmersion i) (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] (hZ : i ≫ sX = sZ) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
     𝒩.bundle r]
 
 include 𝒩 hQ
@@ -229,7 +229,7 @@ variable {Z X : Scheme.{u}} [IsLocallyNoetherian Z] {i : Z ⟶ X} [IsClosedImmer
   (𝒩 : VirtualNormalBundle i) [IsIso 𝒩.surjection]
   (hQ : IsQuasiRegularImmersion i) (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] (hZ : i ≫ sX = sZ) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
     𝒩.bundle r]
 
 include 𝒩 hQ
@@ -253,7 +253,7 @@ theorem pushforwardClass_cap_fundamentalChowClass (k : ℤ)
     (Stacks.Deformation.deformationProjection i)
     (Stacks.Deformation.complementOpen (Stacks.Conormal.coborderIdeal i)).ι
     (Stacks.Deformation.relativeDimension_complementOpen_deformationProjection i)
-    (Scheme.unitModule (Stacks.Deformation.deformationSpace (Stacks.Conormal.coborderIdeal i)))
+    (AlgebraicGeometry.Scheme.unitModule (Stacks.Deformation.deformationSpace (Stacks.Conormal.coborderIdeal i)))
     (Stacks.Deformation.paramGlobal (Stacks.Conormal.coborderIdeal i))
     (Stacks.Deformation.range_zeroScheme_paramGlobal (Stacks.Conormal.coborderIdeal i))
     (Stacks.Chow.isTrivial_pullback_unitModule _) k hX

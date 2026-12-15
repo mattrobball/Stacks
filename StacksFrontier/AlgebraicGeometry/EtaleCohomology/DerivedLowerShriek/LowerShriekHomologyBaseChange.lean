@@ -63,9 +63,9 @@ theorem isTorsionPlus_of_nsmul_id_eq_zero {Λ : Type} [Ring Λ] {X : Scheme.{u}}
     (nsmul_id_obj_eq_zero (DerivedCategory.Plus.homologyFunctor _ i) h)
 
 variable (Λ : Type) [Ring Λ] {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X}
-  {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g) (j : CompactificationOf (Over.mk f))
+  {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   [CompactSpace Y'] [QuasiSeparatedSpace Y'] [IsSeparated f'] [LocallyOfFiniteType f']
-  [QuasiCompact f'] (j' : CompactificationOf (Over.mk f'))
+  [QuasiCompact f'] (j' : AlgebraicGeometry.CompactificationOf (Over.mk f'))
 
 include sq in
 /-- **Base change for `R^q f_!` of a torsion sheaf**: for a cartesian square `f' ≫ g = g' ≫ f`, a
@@ -84,7 +84,7 @@ theorem nonempty_lowerShriekHomology_inverseImage_iso (Q : EtaleModules.{u, 0} �
   let e₁ : DerivedCategory.Plus.Q.obj ((singlePlus (EtaleModules.{u, 0} Λ X')).obj
       ((etaleModuleInverseImage.{u, 0} Λ g').obj Q)) ≅ K' :=
     (StacksDraft.DerivedSectionsComparison.singlePlusQIso (EtaleModules.{u, 0} Λ X')).app _ ≪≫
-      ((etaleModuleInverseImage.{u, 0} Λ g').mapDerivedCategoryPlusObjSingleIso Q).symm
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleInverseImage.{u, 0} Λ g') Q)).symm
   let e₂ := (derivedLowerShriekCompactificationIso f' j' (j.baseChange sq) Λ).app
     ⟨K', isTorsionPlus_of_nsmul_id_eq_zero K' m hm hK'⟩
   have := isIso_derivedLowerShriekBaseChange_app Λ sq j K

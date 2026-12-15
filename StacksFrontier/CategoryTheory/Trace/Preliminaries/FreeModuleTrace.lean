@@ -45,6 +45,7 @@ construction is stated for an arbitrary finite index type rather than only for `
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace CategoryTheory.FilteredDerived
@@ -97,3 +98,4 @@ theorem freeModuleTrace_apply (ι : Type v) [Fintype ι]
       (∑ i, f (standardBasisVector R ι i) i) := by classical rfl
 
 end CategoryTheory.FilteredDerived
+end Stacks

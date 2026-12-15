@@ -34,6 +34,7 @@ out the closed point.
 
 @[expose] public section
 
+namespace Stacks
 /-- If the powers of `f` localize `A` to its total ring of fractions, then `f` is a
 nonzerodivisor. -/
 public theorem nonZeroDivisor_of_powerLocalization {A : Type*} [CommRing A]
@@ -74,6 +75,7 @@ public lemma localization_submonoid_le_nonZeroDivisors
     (IsLocalization.injective_iff_isRegular M (S := S)).mp hinj ⟨s, hs⟩
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- In a one-dimensional Noetherian local ring, a nonzerodivisor in the maximal ideal cuts out
 the closed point. -/
@@ -128,9 +130,9 @@ public theorem radical_span_regular_eq_maximalIdeal
 localize to the total ring of fractions cuts out the closed point. -/
 public lemma radical_span_eq_maximalIdeal_of_fractionRing_localization
     (R : Type*) [CommRing R] [IsLocalRing R] [IsReduced R]
-    (hdim : ringKrullDim R = 1) {f : R} (hf : f ∈ maximalIdeal R)
+    (hdim : ringKrullDim R = 1) {f : R} (hf : f ∈ _root_.IsLocalRing.maximalIdeal R)
     (hLoc : IsLocalization (Submonoid.powers f) (FractionRing R)) :
-    (Ideal.span {f}).radical = maximalIdeal R := by
+    (Ideal.span {f}).radical = _root_.IsLocalRing.maximalIdeal R := by
   have hreg : f ∈ nonZeroDivisors R :=
     localization_submonoid_le_nonZeroDivisors (S := FractionRing R) (Submonoid.powers f)
       (IsFractionRing.injective R (FractionRing R)) (Submonoid.mem_powers f)
@@ -147,3 +149,4 @@ public lemma radical_span_eq_maximalIdeal_of_fractionRing_localization
   · rw [IsLocalRing.eq_maximalIdeal hpmax]
 
 end IsLocalRing
+end Stacks

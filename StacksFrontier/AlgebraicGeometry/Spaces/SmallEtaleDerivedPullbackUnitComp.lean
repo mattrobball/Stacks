@@ -19,20 +19,22 @@ compatible with the composition law `Lg^* ⋙ Lf^* ≅ L(f ≫ g)^*` of Stacks 0
 * `AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso_hom_app_unit_comp`.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_smallEtaleRingedToposHomComp
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The identifications `L(-)^*(𝒪[0]) ≅ 𝒪[0]` are compatible with composition**: for
@@ -78,3 +80,4 @@ theorem smallEtaleDerivedModulePullbackUnitIso_inv_comp_compIso_inv_app (f : X �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

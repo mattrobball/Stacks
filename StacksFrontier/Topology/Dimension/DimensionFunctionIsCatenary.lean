@@ -17,9 +17,11 @@ them has no home in either; this module is that home.
   bundled dimension function satisfies the unbundled predicate.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 /-- A bundled dimension function satisfies the two conditions `IsDimensionFunctionForCatenary`
 asks for. -/
@@ -35,3 +37,4 @@ public lemma DimensionFunction.isDimensionFunctionForCatenary
 end TopologicalSpace
 
 end
+end Stacks

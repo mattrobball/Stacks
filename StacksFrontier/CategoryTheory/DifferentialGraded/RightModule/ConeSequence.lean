@@ -45,6 +45,7 @@ connecting morphism of the sequence.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 namespace RightModule
@@ -146,3 +147,4 @@ def coneSequenceOf :
 end RightModule
 
 end DGCategory
+end Stacks

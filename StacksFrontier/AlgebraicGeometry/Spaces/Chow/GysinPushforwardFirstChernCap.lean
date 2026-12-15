@@ -60,13 +60,15 @@ The off-`D` branch of the rule is phrased at
 * [Stacks Project, Tag 0ER9](https://stacks.math.columbia.edu/tag/0ER9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] Classical.propDecidable
@@ -221,3 +223,4 @@ theorem cycleClosedPushforward_gysinCycleMap_eq_firstChernCapCycleMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

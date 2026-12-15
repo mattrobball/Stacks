@@ -19,11 +19,13 @@ presentable object of `CommAlgCat R`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- Étale algebras are finitely presentable objects of `CommAlgCat R`. -/
 theorem isFinitelyPresentable_of_etale {R : Type u} [CommRing R] (A : CommAlgCat.{u} R)
@@ -34,3 +36,4 @@ theorem isFinitelyPresentable_of_etale {R : Type u} [CommRing R] (A : CommAlgCat
     ((RingHom.finitePresentation_algebraMap (A := R) (B := A)).mpr inferInstance)
 
 end CommAlgCat
+end Stacks

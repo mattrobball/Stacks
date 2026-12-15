@@ -36,24 +36,26 @@ the comparison of `F` and `𝟭 C` as two left adjoints of `G`; they agree.
   `𝟭 C` as left adjoints of `G` is that same mate.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
 universe v u
 
-variable {C : Type u} [Category.{v} C] {F G : C ⥤ C}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {F G : C ⥤ C}
 
 /-- The adjunct of the comparison `leftAdjointIdIso adj e : F ≅ 𝟭 C` of the left adjoint with
 the identity functor is the inverse of the identification `e : G ≅ 𝟭 C` of the right adjoint
 with the identity functor. -/
 @[reassoc]
 theorem unit_comp_map_leftAdjointIdIso_hom_app (adj : F ⊣ G) (e : G ≅ 𝟭 C) (X : C) :
-    adj.unit.app X ≫ G.map ((leftAdjointIdIso adj e).hom.app X) = e.inv.app X := by
+    adj.unit.app X ≫ G.map ((CategoryTheory.Adjunction.leftAdjointIdIso adj e).hom.app X) = e.inv.app X := by
   have h := adj.unit.naturality (e.inv.app X)
   dsimp at h
-  rw [leftAdjointIdIso_hom_app, Functor.map_comp]
-  simp only [← Category.assoc, ← h]
+  rw [CategoryTheory.Adjunction.leftAdjointIdIso_hom_app, CategoryTheory.Functor.map_comp]
+  simp only [← CategoryTheory.Category.assoc, ← h]
   simp
 
 /-- The unit of an adjunction `adj : F ⊣ G` whose right adjoint is identified with the identity
@@ -65,45 +67,46 @@ def unitToLeftAdjoint (adj : F ⊣ G) (e : G ≅ 𝟭 C) : 𝟭 C ⟶ F where
     have h₁ := adj.unit.naturality f
     have h₂ := e.hom.naturality (F.map f)
     dsimp at h₁ h₂ ⊢
-    rw [← Category.assoc, h₁, Category.assoc, h₂, Category.assoc]
+    rw [← CategoryTheory.Category.assoc, h₁, CategoryTheory.Category.assoc, h₂, CategoryTheory.Category.assoc]
 
 /-- The composite `X ⟶ F X ⟶ X` of the unit of `adj : F ⊣ G`, read through an identification
 `e : G ≅ 𝟭 C` of the right adjoint with the identity functor, with the induced comparison of
 the left adjoint with the identity functor, is the identity. -/
 @[reassoc (attr := simp)]
 theorem unitToLeftAdjoint_comp_leftAdjointIdIso_hom_app (adj : F ⊣ G) (e : G ≅ 𝟭 C) (X : C) :
-    (unitToLeftAdjoint adj e).app X ≫ (leftAdjointIdIso adj e).hom.app X = 𝟙 X := by
-  have h := e.hom.naturality ((leftAdjointIdIso adj e).hom.app X)
+    (unitToLeftAdjoint adj e).app X ≫ (CategoryTheory.Adjunction.leftAdjointIdIso adj e).hom.app X = 𝟙 X := by
+  have h := e.hom.naturality ((CategoryTheory.Adjunction.leftAdjointIdIso adj e).hom.app X)
   dsimp at h
-  rw [unitToLeftAdjoint_app, Category.assoc, ← h, ← Category.assoc,
+  rw [unitToLeftAdjoint_app, CategoryTheory.Category.assoc, ← h, ← CategoryTheory.Category.assoc,
     unit_comp_map_leftAdjointIdIso_hom_app]
   simp
 
 /-- `CategoryTheory.Adjunction.unitToLeftAdjoint` is a section of the comparison
 `CategoryTheory.Adjunction.leftAdjointIdIso` of the left adjoint with the identity functor. -/
 theorem unitToLeftAdjoint_comp_leftAdjointIdIso_hom (adj : F ⊣ G) (e : G ≅ 𝟭 C) :
-    unitToLeftAdjoint adj e ≫ (leftAdjointIdIso adj e).hom = 𝟙 (𝟭 C) := by
+    unitToLeftAdjoint adj e ≫ (CategoryTheory.Adjunction.leftAdjointIdIso adj e).hom = 𝟙 (𝟭 C) := by
   ext X
   simpa using unitToLeftAdjoint_comp_leftAdjointIdIso_hom_app adj e X
 
 /-- The comparison of the left adjoint with the identity functor has the unit of the adjunction
 as its inverse. -/
 theorem leftAdjointIdIso_inv_eq_unitToLeftAdjoint (adj : F ⊣ G) (e : G ≅ 𝟭 C) :
-    (leftAdjointIdIso adj e).inv = unitToLeftAdjoint adj e := by
-  rw [← Category.id_comp (leftAdjointIdIso adj e).inv,
-    ← unitToLeftAdjoint_comp_leftAdjointIdIso_hom adj e, Category.assoc, Iso.hom_inv_id,
-    Category.comp_id]
+    (CategoryTheory.Adjunction.leftAdjointIdIso adj e).inv = unitToLeftAdjoint adj e := by
+  rw [← CategoryTheory.Category.id_comp (CategoryTheory.Adjunction.leftAdjointIdIso adj e).inv,
+    ← unitToLeftAdjoint_comp_leftAdjointIdIso_hom adj e, CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id,
+    CategoryTheory.Category.comp_id]
 
 /-- The comparison of `F` with `𝟭 C` as two left adjoints of `G`, for the adjunction
 `𝟭 C ⊣ G` transported from the identity adjunction along `e : 𝟭 C ≅ G`, is the mate of `e`. -/
 theorem leftAdjointUniq_id_ofNatIsoRight (adj : F ⊣ G) (e : 𝟭 C ≅ G) :
-    leftAdjointUniq adj (Adjunction.id.ofNatIsoRight e) = leftAdjointIdIso adj e.symm := by
-  refine Iso.ext (NatTrans.ext (funext fun X ↦ ?_))
+    CategoryTheory.Adjunction.leftAdjointUniq adj (CategoryTheory.Adjunction.id.ofNatIsoRight e) = CategoryTheory.Adjunction.leftAdjointIdIso adj e.symm := by
+  refine CategoryTheory.Iso.ext (CategoryTheory.NatTrans.ext (funext fun X ↦ ?_))
   refine (adj.homEquiv X X).injective ?_
-  rw [homEquiv_unit, homEquiv_unit, unit_leftAdjointUniq_hom_app,
+  rw [CategoryTheory.Adjunction.homEquiv_unit, CategoryTheory.Adjunction.homEquiv_unit, CategoryTheory.Adjunction.unit_leftAdjointUniq_hom_app,
     unit_comp_map_leftAdjointIdIso_hom_app]
   simp
 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

@@ -46,33 +46,33 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- An object of the unbounded derived category of small-étale `Λ`-module
 sheaves has constructible cohomology in every degree. -/
-public abbrev IsConstructible (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r)
+public abbrev IsConstructible (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r)
     [Ring Λ]
-    [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)]
+    [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)]
     [∀ (S T : B.Scheme) (f : T ⟶ S),
-      ((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+      ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{w} Λ)
+        (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
     (K : DerivedCategory
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))) : Prop :=
-  ∀ i : ℤ, IsConstructibleModuleSheaf B X Λ
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))) : Prop :=
+  ∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ
     ((DerivedCategory.homologyFunctor
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) i).obj K)
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) i).obj K)
 
 /-- The full subcategory of the unbounded derived category of small-étale
 `Λ`-module sheaves with constructible cohomology sheaves. -/
 @[stacks 095W, sga "5 I App.1.1" "constant Λ coefficients", sga "5 IIIB 6.1" "D_c(-)"]
-public abbrev ConstructibleDerivedCategory (B : BigEtaleSite.{u}) (X : B.Scheme)
+public abbrev ConstructibleDerivedCategory (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
     (Λ : Type r) [Ring Λ]
-    [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)]
+    [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)]
     [∀ (S T : B.Scheme) (f : T ⟶ S),
-      ((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)] :=
+      ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{w} Λ)
+        (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)] :=
   ObjectProperty.FullSubcategory (IsConstructible B X Λ)
 
 end Stacks.EtaleCohomology

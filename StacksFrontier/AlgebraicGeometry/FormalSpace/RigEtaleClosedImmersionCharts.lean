@@ -87,15 +87,17 @@ chart homomorphism `g : A → C`, let `U' = X ×_Y V`.  Then:
 * [Stacks Project, Tag 0GHX](https://stacks.math.columbia.edu/tag/0GHX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Tautness
 
@@ -338,7 +340,7 @@ theorem isRigEtale_of_hasAnnihilatedConormalOnPullbackCharts {X Y : FppfSheaf B 
   have hRw : TopologicalRing.IsWeaklyAdmissible R := Rig.weaklyAdmissible_of_isAdicRing hRadic
   have hCw : TopologicalRing.IsWeaklyAdmissible C := Rig.weaklyAdmissible_of_isAdicRing hAdicC
   -- the chart homomorphism of the fibre product chart is rig-étale
-  obtain ⟨hsurj, I, hI, hJ⟩ := h3 V hV b hbre (pullback f b) (pullback.fst f b)
+  obtain ⟨hsurj, I, hI, hJ⟩ := h3 V hV b hbre (Limits.pullback f b) (pullback.fst f b)
     (pullback.snd f b) sq A R hAdicA hRadic hA D E' eU' eV g' ht'
   have hg' : RingHom.IsRigEtale g'.toRingHom :=
     isRigEtale_of_surjective_of_mul_ker_le_sq hAdicA g'.toRingHom hsurj
@@ -353,7 +355,7 @@ theorem isRigEtale_of_hasAnnihilatedConormalOnPullbackCharts {X Y : FppfSheaf B 
     obtain ⟨K, -, hKadic, hKcomplete⟩ := exists_idealOfDefinition_isAdicComplete hAdicC
     exact isAffineFormalAlgebraicSpace_formalSpectrum hCw E
       (hasLargeSite_of_mk_lt_cutoff E (mk_lt_cutoff_of_quotientSystem hKadic hKcomplete E))
-  let k : U ⟶ pullback f b := pullback.lift a t hcomm
+  let k : U ⟶ Limits.pullback f b := pullback.lift a t hcomm
   have hk : IsRepresentableEtale B S hS k :=
     isRepresentableEtale_of_comp B S hS k (pullback.fst f b)
       (isAffineFormalAlgebraicSpace_of_iso B S hS eU'.symm hE'aff)
@@ -439,3 +441,4 @@ theorem isRigSmooth_tfae_of_isClosedImmersion' {X Y : FppfSheaf B S hS} (f : X �
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

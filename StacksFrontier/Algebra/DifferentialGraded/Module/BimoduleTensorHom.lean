@@ -91,9 +91,10 @@ applied to the two compatibility isomorphisms that are already available, Tag 09
   homotopy-category form is [Tag 09LT](https://stacks.math.columbia.edu/tag/09LT).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DifferentialGraded.Bimodule
 
@@ -1004,3 +1005,4 @@ theorem exists_tensorHomComplexIso (N : Bimodule A B) (M : DifferentialGradedMod
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

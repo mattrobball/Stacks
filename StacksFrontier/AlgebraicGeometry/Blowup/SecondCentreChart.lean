@@ -100,127 +100,127 @@ variable {X : Scheme.{u}} (I : X.IdealSheafData)
 
 /-- The affine open of the blowup underlying the standard chart at a section `a` of `I` over an
 affine open `U` of the base. -/
-def blowUpChartOpen (U : X.affineOpens) (a : I.ideal U) : (blowUp I).affineOpens :=
-  ⟨blowUpAffineChart I U a ''ᵁ ⊤, (isAffineOpen_top _).image_of_isOpenImmersion _⟩
+def _root_.Stacks.AlgebraicGeometry.blowUpChartOpen (U : X.affineOpens) (a : I.ideal U) : (Stacks.AlgebraicGeometry.blowUp I).affineOpens :=
+  ⟨Stacks.AlgebraicGeometry.blowUpAffineChart I U a ''ᵁ ⊤, (isAffineOpen_top _).image_of_isOpenImmersion _⟩
 
 /-- A chart over the affine open `U` lies over `U`. -/
-theorem blowUpChartOpen_le (U : X.affineOpens) (a : I.ideal U) :
-    (blowUpChartOpen I U a).val ≤ blowUpToBase I ⁻¹ᵁ U.val := by
+theorem _root_.Stacks.AlgebraicGeometry.blowUpChartOpen_le (U : X.affineOpens) (a : I.ideal U) :
+    (Stacks.AlgebraicGeometry.blowUpChartOpen I U a).val ≤ Stacks.AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ U.val := by
   rintro x ⟨y, -, rfl⟩
-  change (blowUpAffineChart I U a ≫ blowUpToBase I).base y ∈ (U.val : Set X)
-  rw [blowUpAffineChart_comp_blowUpToBase I U a, U.property.isoSpec_inv_ι, Scheme.Hom.comp_apply]
+  change (Stacks.AlgebraicGeometry.blowUpAffineChart I U a ≫ Stacks.AlgebraicGeometry.blowUpToBase I).base y ∈ (U.val : Set X)
+  rw [Stacks.AlgebraicGeometry.blowUpAffineChart_comp_blowUpToBase I U a, U.property.isoSpec_inv_ι, Scheme.Hom.comp_apply]
   exact U.property.range_fromSpec.le ⟨_, rfl⟩
 
 /-- The map of sections of the blowup morphism from an affine open of the base to the chart. -/
-abbrev blowUpChartMap (U : X.affineOpens) (a : I.ideal U) :
-    Γ(X, U.val) ⟶ Γ(blowUp I, (blowUpChartOpen I U a).val) :=
-  (blowUpToBase I).appLE U.val (blowUpChartOpen I U a).val (blowUpChartOpen_le I U a)
+abbrev _root_.Stacks.AlgebraicGeometry.blowUpChartMap (U : X.affineOpens) (a : I.ideal U) :
+    Γ(X, U.val) ⟶ Γ(Stacks.AlgebraicGeometry.blowUp I, (Stacks.AlgebraicGeometry.blowUpChartOpen I U a).val) :=
+  (Stacks.AlgebraicGeometry.blowUpToBase I).appLE U.val (Stacks.AlgebraicGeometry.blowUpChartOpen I U a).val (Stacks.AlgebraicGeometry.blowUpChartOpen_le I U a)
 
 /-- **The sections of the blowup over a chart are the affine blowup algebra.** The chart is an
 open immersion of `Spec Γ(X, U)[I(U)/a]`, so it identifies the sections of the blowup over its
 image with the global sections of that spectrum. -/
-def blowUpChartRingIso (U : X.affineOpens) (a : I.ideal U) :
-    Γ(blowUp I, (blowUpChartOpen I U a).val) ≅ CommRingCat.of (blowUpAffineChartRing I U a) :=
-  (blowUpAffineChart I U a).appIso ⊤ ≪≫ Scheme.ΓSpecIso _
+def _root_.Stacks.AlgebraicGeometry.blowUpChartRingIso (U : X.affineOpens) (a : I.ideal U) :
+    Γ(Stacks.AlgebraicGeometry.blowUp I, (Stacks.AlgebraicGeometry.blowUpChartOpen I U a).val) ≅ CommRingCat.of (Stacks.AlgebraicGeometry.blowUpAffineChartRing I U a) :=
+  (Stacks.AlgebraicGeometry.blowUpAffineChart I U a).appIso ⊤ ≪≫ Scheme.ΓSpecIso _
 
 /-- **The identification of the sections over a chart is one of `Γ(X, U)`-algebras.** The map of
 sections of the blowup morphism, read through it, is the structure map of the affine blowup
 algebra. -/
-theorem blowUpChartMap_comp_ringIso (U : X.affineOpens) (a : I.ideal U) :
-    blowUpChartMap I U a ≫ (blowUpChartRingIso I U a).hom =
-      CommRingCat.ofHom (algebraMap Γ(X, U.val) (blowUpAffineChartRing I U a)) :=
-  appLE_appIso_ΓSpecIso_of_comp (blowUpAffineChart I U a) (blowUpToBase I) U.property
-    (blowUpChartOpen_le I U a) (by
-      rw [blowUpAffineChart_comp_blowUpToBase I U a, U.property.isoSpec_inv_ι])
+theorem _root_.Stacks.AlgebraicGeometry.blowUpChartMap_comp_ringIso (U : X.affineOpens) (a : I.ideal U) :
+    Stacks.AlgebraicGeometry.blowUpChartMap I U a ≫ (Stacks.AlgebraicGeometry.blowUpChartRingIso I U a).hom =
+      CommRingCat.ofHom (algebraMap Γ(X, U.val) (Stacks.AlgebraicGeometry.blowUpAffineChartRing I U a)) :=
+  Stacks.AlgebraicGeometry.appLE_appIso_ΓSpecIso_of_comp (Stacks.AlgebraicGeometry.blowUpAffineChart I U a) (Stacks.AlgebraicGeometry.blowUpToBase I) U.property
+    (Stacks.AlgebraicGeometry.blowUpChartOpen_le I U a) (by
+      rw [Stacks.AlgebraicGeometry.blowUpAffineChart_comp_blowUpToBase I U a, U.property.isoSpec_inv_ι])
 
 /-- The chart identification sends the pullback of a section of the base to its image in the
 affine blowup algebra. -/
-theorem blowUpChartRingIso_hom_blowUpChartMap (U : X.affineOpens) (a : I.ideal U)
+theorem _root_.Stacks.AlgebraicGeometry.blowUpChartRingIso_hom_blowUpChartMap (U : X.affineOpens) (a : I.ideal U)
     (r : Γ(X, U.val)) :
-    (blowUpChartRingIso I U a).hom.hom ((blowUpChartMap I U a).hom r) =
-      (CommRingCat.ofHom (algebraMap Γ(X, U.val) (blowUpAffineChartRing I U a))).hom r := by
-  rw [← blowUpChartMap_comp_ringIso I U a]
+    (Stacks.AlgebraicGeometry.blowUpChartRingIso I U a).hom.hom ((Stacks.AlgebraicGeometry.blowUpChartMap I U a).hom r) =
+      (CommRingCat.ofHom (algebraMap Γ(X, U.val) (Stacks.AlgebraicGeometry.blowUpAffineChartRing I U a))).hom r := by
+  rw [← Stacks.AlgebraicGeometry.blowUpChartMap_comp_ringIso I U a]
   rfl
 
 /-- The inverse image of an ideal sheaf of the base, read on a chart of the blowup. -/
-theorem ideal_comap_blowUpToBase_blowUpChartOpen (J : X.IdealSheafData) (U : X.affineOpens)
+theorem _root_.Stacks.AlgebraicGeometry.ideal_comap_blowUpToBase_blowUpChartOpen (J : X.IdealSheafData) (U : X.affineOpens)
     (a : I.ideal U) :
-    (J.comap (blowUpToBase I)).ideal (blowUpChartOpen I U a)
-      = (J.ideal U).map (blowUpChartMap I U a).hom :=
-  Stacks.IdealSheaf.ideal_comap_appLE J (blowUpToBase I) U _ (blowUpChartOpen_le I U a)
+    (J.comap (Stacks.AlgebraicGeometry.blowUpToBase I)).ideal (Stacks.AlgebraicGeometry.blowUpChartOpen I U a)
+      = (J.ideal U).map (Stacks.AlgebraicGeometry.blowUpChartMap I U a).hom :=
+  Stacks.IdealSheaf.ideal_comap_appLE J (Stacks.AlgebraicGeometry.blowUpToBase I) U _ (Stacks.AlgebraicGeometry.blowUpChartOpen_le I U a)
 
 /-- The image of the ideal downstairs lands in the inverse image ideal on a chart. -/
-theorem map_le_ideal_comap_blowUpChartOpen (J : X.IdealSheafData) (U : X.affineOpens)
+theorem _root_.Stacks.AlgebraicGeometry.map_le_ideal_comap_blowUpChartOpen (J : X.IdealSheafData) (U : X.affineOpens)
     (a : I.ideal U) :
-    (J.ideal U).map (blowUpChartMap I U a).hom
-      ≤ (J.comap (blowUpToBase I)).ideal (blowUpChartOpen I U a) :=
-  (ideal_comap_blowUpToBase_blowUpChartOpen I J U a).ge
+    (J.ideal U).map (Stacks.AlgebraicGeometry.blowUpChartMap I U a).hom
+      ≤ (J.comap (Stacks.AlgebraicGeometry.blowUpToBase I)).ideal (Stacks.AlgebraicGeometry.blowUpChartOpen I U a) :=
+  (Stacks.AlgebraicGeometry.ideal_comap_blowUpToBase_blowUpChartOpen I J U a).ge
 
 /-- A nonzerodivisor is reflected by a ring isomorphism: the converse direction of
 `Stacks.Blowup.mem_nonZeroDivisors_iso`, read off from it at the inverse isomorphism. -/
-private theorem mem_nonZeroDivisors_of_iso {A B : CommRingCat.{u}} (e : A ≅ B) {x : A}
+private theorem _root_.Stacks.AlgebraicGeometry.mem_nonZeroDivisors_of_iso {A B : CommRingCat.{u}} (e : A ≅ B) {x : A}
     (h : e.hom.hom x ∈ nonZeroDivisors B) : x ∈ nonZeroDivisors A := by
   have h2 := Stacks.Blowup.mem_nonZeroDivisors_iso e.symm h
   rwa [Iso.symm_hom, ← CommRingCat.comp_apply, e.hom_inv_id, CommRingCat.id_apply] at h2
 
 /-- The image of `I(U)` on a chart is generated by the pullback of the denominator. -/
-private theorem map_ideal_blowUpChartMap (U : X.affineOpens) (a : I.ideal U) :
-    (I.ideal U).map (blowUpChartMap I U a).hom =
-      Ideal.span {(blowUpChartMap I U a).hom (a : Γ(X, U.val))} := by
-  refine Stacks.IdealSheaf.ideal_map_hom_injective (blowUpChartRingIso I U a) ?_
-  rw [Ideal.map_map, Ideal.map_span, Set.image_singleton, blowUpChartRingIso_hom_blowUpChartMap,
-    show ((blowUpChartRingIso I U a).hom.hom).comp (blowUpChartMap I U a).hom
-      = algebraMap Γ(X, U.val) (blowUpAffineChartRing I U a) from
-      RingHom.ext (blowUpChartRingIso_hom_blowUpChartMap I U a)]
-  exact affineBlowup_ideal_map (I.ideal U) (a : Γ(X, U.val)) a.property
+private theorem _root_.Stacks.AlgebraicGeometry.map_ideal_blowUpChartMap (U : X.affineOpens) (a : I.ideal U) :
+    (I.ideal U).map (Stacks.AlgebraicGeometry.blowUpChartMap I U a).hom =
+      Ideal.span {(Stacks.AlgebraicGeometry.blowUpChartMap I U a).hom (a : Γ(X, U.val))} := by
+  refine Stacks.IdealSheaf.ideal_map_hom_injective (Stacks.AlgebraicGeometry.blowUpChartRingIso I U a) ?_
+  rw [Ideal.map_map, Ideal.map_span, Set.image_singleton, Stacks.AlgebraicGeometry.blowUpChartRingIso_hom_blowUpChartMap,
+    show ((Stacks.AlgebraicGeometry.blowUpChartRingIso I U a).hom.hom).comp (Stacks.AlgebraicGeometry.blowUpChartMap I U a).hom
+      = algebraMap Γ(X, U.val) (Stacks.AlgebraicGeometry.blowUpAffineChartRing I U a) from
+      RingHom.ext (Stacks.AlgebraicGeometry.blowUpChartRingIso_hom_blowUpChartMap I U a)]
+  exact Stacks.AlgebraicGeometry.affineBlowup_ideal_map (I.ideal U) (a : Γ(X, U.val)) a.property
 
 /-- **On a chart the exceptional ideal is generated by the pullback of the denominator.** -/
-theorem ideal_exceptionalIdeal_blowUpChartOpen (U : X.affineOpens) (a : I.ideal U) :
-    (exceptionalIdeal I).ideal (blowUpChartOpen I U a) =
-      Ideal.span {(blowUpChartMap I U a).hom (a : Γ(X, U.val))} :=
-  (ideal_comap_blowUpToBase_blowUpChartOpen I I U a).trans (map_ideal_blowUpChartMap I U a)
+theorem _root_.Stacks.AlgebraicGeometry.ideal_exceptionalIdeal_blowUpChartOpen (U : X.affineOpens) (a : I.ideal U) :
+    (Stacks.AlgebraicGeometry.exceptionalIdeal I).ideal (Stacks.AlgebraicGeometry.blowUpChartOpen I U a) =
+      Ideal.span {(Stacks.AlgebraicGeometry.blowUpChartMap I U a).hom (a : Γ(X, U.val))} :=
+  (Stacks.AlgebraicGeometry.ideal_comap_blowUpToBase_blowUpChartOpen I I U a).trans (Stacks.AlgebraicGeometry.map_ideal_blowUpChartMap I U a)
 
 /-- The pullback of the denominator to its chart is a nonzerodivisor. -/
-theorem blowUpChartMap_self_mem_nonZeroDivisors (U : X.affineOpens) (a : I.ideal U) :
-    (blowUpChartMap I U a).hom (a : Γ(X, U.val)) ∈
-      nonZeroDivisors Γ(blowUp I, (blowUpChartOpen I U a).val) := by
-  refine mem_nonZeroDivisors_of_iso (blowUpChartRingIso I U a) ?_
-  rw [blowUpChartRingIso_hom_blowUpChartMap]
+theorem _root_.Stacks.AlgebraicGeometry.blowUpChartMap_self_mem_nonZeroDivisors (U : X.affineOpens) (a : I.ideal U) :
+    (Stacks.AlgebraicGeometry.blowUpChartMap I U a).hom (a : Γ(X, U.val)) ∈
+      nonZeroDivisors Γ(Stacks.AlgebraicGeometry.blowUp I, (Stacks.AlgebraicGeometry.blowUpChartOpen I U a).val) := by
+  refine Stacks.AlgebraicGeometry.mem_nonZeroDivisors_of_iso (Stacks.AlgebraicGeometry.blowUpChartRingIso I U a) ?_
+  rw [Stacks.AlgebraicGeometry.blowUpChartRingIso_hom_blowUpChartMap]
   exact isRegular_iff_mem_nonZeroDivisors.mp
-    (affineBlowup_isRegular (I.ideal U) (a : Γ(X, U.val)))
+    (Stacks.AlgebraicGeometry.affineBlowup_isRegular (I.ideal U) (a : Γ(X, U.val)))
 
 /-- **Every section over a chart is a fraction.** -/
-theorem exists_mem_pow_mul_eq_blowUpChartMap (U : X.affineOpens) (a : I.ideal U)
-    (y : Γ(blowUp I, (blowUpChartOpen I U a).val)) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_mem_pow_mul_eq_blowUpChartMap (U : X.affineOpens) (a : I.ideal U)
+    (y : Γ(Stacks.AlgebraicGeometry.blowUp I, (Stacks.AlgebraicGeometry.blowUpChartOpen I U a).val)) :
     ∃ (n : ℕ) (x : Γ(X, U.val)), x ∈ (I.ideal U) ^ n ∧
-      y * (blowUpChartMap I U a).hom (a : Γ(X, U.val)) ^ n = (blowUpChartMap I U a).hom x := by
-  set e := blowUpChartRingIso I U a with he
-  set z : blowUpAffineChartRing I U a := e.hom.hom y with hz
+      y * (Stacks.AlgebraicGeometry.blowUpChartMap I U a).hom (a : Γ(X, U.val)) ^ n = (Stacks.AlgebraicGeometry.blowUpChartMap I U a).hom x := by
+  set e := Stacks.AlgebraicGeometry.blowUpChartRingIso I U a with he
+  set z : Stacks.AlgebraicGeometry.blowUpAffineChartRing I U a := e.hom.hom y with hz
   have hmem : (z : Localization.Away (a : Γ(X, U.val))) ∈
       Stacks.AffineBlowup.affineBlowupAlgebra (I.ideal U) (a : Γ(X, U.val)) a.property := by
     rw [Stacks.AffineBlowup.affineBlowupAlgebra_eq_affineBlowupAlgebraAway _ _ a.property,
-      affineBlowupAlgebraAway_eq_affineBlowupAlgebra]
+      Stacks.affineBlowupAlgebraAway_eq_affineBlowupAlgebra]
     exact z.property
   rw [Stacks.AffineBlowup.mem_affineBlowupAlgebra a.property] at hmem
   obtain ⟨n, x, hx, hxz⟩ := hmem
   refine ⟨n, x, hx, ?_⟩
-  have key : e.hom.hom (y * (blowUpChartMap I U a).hom (a : Γ(X, U.val)) ^ n)
-      = e.hom.hom ((blowUpChartMap I U a).hom x) := by
-    rw [map_mul, map_pow, he, blowUpChartRingIso_hom_blowUpChartMap,
-      blowUpChartRingIso_hom_blowUpChartMap, ← he, ← hz]
+  have key : e.hom.hom (y * (Stacks.AlgebraicGeometry.blowUpChartMap I U a).hom (a : Γ(X, U.val)) ^ n)
+      = e.hom.hom ((Stacks.AlgebraicGeometry.blowUpChartMap I U a).hom x) := by
+    rw [map_mul, map_pow, he, Stacks.AlgebraicGeometry.blowUpChartRingIso_hom_blowUpChartMap,
+      Stacks.AlgebraicGeometry.blowUpChartRingIso_hom_blowUpChartMap, ← he, ← hz]
     exact Subtype.ext (by simpa using hxz)
   exact e.commRingCatIsoToRingEquiv.injective key
 
 /-- The pullback of a section of `Iⁿ` to a chart is divisible by the `n`-th power of the
 pullback of the denominator. -/
-theorem exists_mul_eq_blowUpChartMap_of_mem_pow (U : X.affineOpens) (a : I.ideal U) {n : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.exists_mul_eq_blowUpChartMap_of_mem_pow (U : X.affineOpens) (a : I.ideal U) {n : ℕ}
     {x : Γ(X, U.val)} (hx : x ∈ (I.ideal U) ^ n) :
-    ∃ w : Γ(blowUp I, (blowUpChartOpen I U a).val),
-      (blowUpChartMap I U a).hom x =
-        (blowUpChartMap I U a).hom (a : Γ(X, U.val)) ^ n * w := by
-  have hmem : (blowUpChartMap I U a).hom x ∈
-      Ideal.span {(blowUpChartMap I U a).hom (a : Γ(X, U.val)) ^ n} := by
-    rw [← Ideal.span_singleton_pow, ← map_ideal_blowUpChartMap I U a, ← Ideal.map_pow]
+    ∃ w : Γ(Stacks.AlgebraicGeometry.blowUp I, (Stacks.AlgebraicGeometry.blowUpChartOpen I U a).val),
+      (Stacks.AlgebraicGeometry.blowUpChartMap I U a).hom x =
+        (Stacks.AlgebraicGeometry.blowUpChartMap I U a).hom (a : Γ(X, U.val)) ^ n * w := by
+  have hmem : (Stacks.AlgebraicGeometry.blowUpChartMap I U a).hom x ∈
+      Ideal.span {(Stacks.AlgebraicGeometry.blowUpChartMap I U a).hom (a : Γ(X, U.val)) ^ n} := by
+    rw [← Ideal.span_singleton_pow, ← Stacks.AlgebraicGeometry.map_ideal_blowUpChartMap I U a, ← Ideal.map_pow]
     exact Ideal.mem_map_of_mem _ hx
   obtain ⟨w, hw⟩ := Ideal.mem_span_singleton'.mp hmem
   exact ⟨w, by rw [← hw, mul_comm]⟩

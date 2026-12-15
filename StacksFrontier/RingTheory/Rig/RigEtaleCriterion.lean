@@ -78,9 +78,10 @@ bridge to the `AnnihilatesCohomology` structure is `Rig.isRigEtale_of_annihilate
 * [Stacks Project, Tag 0AJR](https://stacks.math.columbia.edu/tag/0AJR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Rig
 
@@ -230,3 +231,4 @@ public theorem isRigEtale_iff_exists_annihilator_cohomology
 end Rig
 
 end
+end Stacks

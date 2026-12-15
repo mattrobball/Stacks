@@ -136,7 +136,7 @@ private theorem relativeDimension_le_of_le (C : ChowSituation.{u}) {X : Scheme.{
 /-- The support of a coherent module has delta-dimension at most that of the scheme itself:
 every point of the scheme has relative dimension at most that bound. -/
 theorem schemeDeltaDimension_reducedSupport_le_of_le (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (p : X ⟶ C.S) [LocallyOfFiniteType p] (F : X.Modules) [F.IsCoherent] {b : ℤ}
+    (p : X ⟶ C.S) [LocallyOfFiniteType p] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {b : ℤ}
     (hX : schemeDeltaDimension C p ≤ (b : EInt)) :
     schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ p) ≤ (b : EInt) :=
   schemeDeltaDimension_reducedSupport_le C p F fun x _ => relativeDimension_le_of_le C p hX x
@@ -145,67 +145,67 @@ theorem schemeDeltaDimension_reducedSupport_le_of_le (C : ChowSituation.{u}) {X 
 
 /-- The quotient `𝒪_X/I` of the structure sheaf by the ideal of denominators of a meromorphic
 section of `𝒪_X`: the third term of the first sequence of Stacks 02SW part (1) for `L = 𝒪_X`. -/
-def denominatorQuotientUnit (X : Scheme.{u}) (s : MeromorphicSection X.sheaf (unitModule X)) :
+def denominatorQuotientUnit (X : Scheme.{u}) (s : AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X)) :
     _root_.SheafOfModules.{u} X.ringCatSheaf :=
-  cokernel (denominatorIdealι X (unitModule X) s)
+  cokernel (AlgebraicGeometry.denominatorIdealι X (unitModule X) s)
 
 /-- The quotient `𝒪_X/sI` of the structure sheaf by the image of the ideal of denominators of a
 meromorphic section `s` of `𝒪_X` under multiplication by `s`: the third term of the second
 sequence of Stacks 02SW part (1) for `L = 𝒪_X`. -/
 def denominatorSectionQuotientUnit (X : Scheme.{u})
-    (s : MeromorphicSection X.sheaf (unitModule X)) :
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X)) :
     _root_.SheafOfModules.{u} X.ringCatSheaf :=
-  cokernel (denominatorIdealMul X (unitModule X) s)
+  cokernel (AlgebraicGeometry.denominatorIdealMul X (unitModule X) s)
 
 /-- **The ideal of denominators of a meromorphic section of `𝒪_X` is coherent.** It is
 quasi-coherent by Stacks 02P0 and a submodule of the coherent module `𝒪_X`. -/
 @[ega "IV 20.2.14" "special case"]
 theorem isCoherent_denominatorIdeal_unitModule (X : Scheme.{u}) [IsLocallyNoetherian X]
-    (s : MeromorphicSection X.sheaf (unitModule X)) :
-    (denominatorIdeal X (unitModule X) s).IsCoherent := by
-  have : (denominatorIdeal X (unitModule X) s).IsQuasicoherent :=
-    denominatorIdeal_isQuasicoherent X (unitModule X) s (isInvertible_unitModule X)
-  have := mono_modules _ (mono_denominatorIdealι_unitModule X s)
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X)) :
+    (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.denominatorIdeal X (unitModule X) s)) := by
+  have : (AlgebraicGeometry.denominatorIdeal X (unitModule X) s).IsQuasicoherent :=
+    AlgebraicGeometry.denominatorIdeal_isQuasicoherent X (unitModule X) s (AlgebraicGeometry.isInvertible_unitModule X)
+  have := mono_modules _ (AlgebraicGeometry.mono_denominatorIdealι_unitModule X s)
   exact Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_mono
-    (denominatorIdealι X (unitModule X) s)
+    (AlgebraicGeometry.denominatorIdealι X (unitModule X) s)
 
 /-- The cokernel of any morphism from the ideal of denominators of a meromorphic section of `𝒪_X`
 to `𝒪_X` is coherent. -/
 private theorem isCoherent_cokernel_denominator (X : Scheme.{u}) [IsLocallyNoetherian X]
-    (s : MeromorphicSection X.sheaf (unitModule X))
-    (f : denominatorIdeal X (unitModule X) s ⟶ unitModule X) : (cokernel f).IsCoherent :=
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X))
+    (f : AlgebraicGeometry.denominatorIdeal X (unitModule X) s ⟶ unitModule X) : (Root.SheafOfModules.IsCoherent (cokernel f)) :=
   have := isCoherent_denominatorIdeal_unitModule X s
-  have : (unitModule X).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (unitModule X)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
   AlgebraicGeometry.isCoherent_cokernel f
 
 /-- **Stacks 02SW part (2) for `L = 𝒪_X`, first quotient.** The quotient of `𝒪_X` by the ideal of
 denominators of a meromorphic section of `𝒪_X` is coherent. -/
 theorem isCoherent_denominatorQuotientUnit (X : Scheme.{u}) [IsLocallyNoetherian X]
-    (s : MeromorphicSection X.sheaf (unitModule X)) :
-    (denominatorQuotientUnit X s).IsCoherent :=
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X)) :
+    (Root.SheafOfModules.IsCoherent (denominatorQuotientUnit X s)) :=
   isCoherent_cokernel_denominator X s _
 
 /-- **Stacks 02SW part (2) for `L = 𝒪_X`, second quotient.** The quotient of `𝒪_X` by the image
 of the ideal of denominators of a meromorphic section `s` of `𝒪_X` under multiplication by `s` is
 coherent. -/
 theorem isCoherent_denominatorSectionQuotientUnit (X : Scheme.{u}) [IsLocallyNoetherian X]
-    (s : MeromorphicSection X.sheaf (unitModule X)) :
-    (denominatorSectionQuotientUnit X s).IsCoherent :=
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X)) :
+    (Root.SheafOfModules.IsCoherent (denominatorSectionQuotientUnit X s)) :=
   isCoherent_cokernel_denominator X s _
 
 /-- A coherent module supported in the exceptional locus of a regular meromorphic section of
 `𝒪_X` has support of delta-dimension at most `k`, if `dim_δ(X) ≤ k + 1`. -/
 private theorem schemeDeltaDimension_reducedSupport_le_of_badLocus (C : ChowSituation.{u})
     {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-    (s : MeromorphicSection X.sheaf (unitModule X))
-    (hs : IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
-    (hdim : schemeDeltaDimension C p ≤ ((k + 1 : ℤ) : EInt)) (F : X.Modules) [F.IsCoherent]
-    (hF : ∀ x ∈ SheafOfModules.supp F, x ∈ denominatorBadLocus X (unitModule X) s) :
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X))
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
+    (hdim : schemeDeltaDimension C p ≤ ((k + 1 : ℤ) : EInt)) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (hF : ∀ x ∈ SheafOfModules.supp F, x ∈ AlgebraicGeometry.denominatorBadLocus X (unitModule X) s) :
     schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ p) ≤ (k : EInt) :=
   schemeDeltaDimension_reducedSupport_le C p F fun x hx =>
     relativeDimension_le_of_mem_denominatorBadLocus C p (unitModule X) s
-      (isInvertible_unitModule X) hs hdim (hF x hx)
+      (AlgebraicGeometry.isInvertible_unitModule X) hs hdim (hF x hx)
 
 /-- **Stacks 02SW part (2) for `L = 𝒪_X`, first quotient.** If `dim_δ(X) ≤ k + 1`, the quotient
 `𝒪_X/I` by the ideal of denominators of a regular meromorphic section of `𝒪_X` is supported in
@@ -213,8 +213,8 @@ delta-dimension at most `k`: its support is one half of the closed nowhere dense
 subset of Stacks 02P2. -/
 theorem schemeDeltaDimension_denominatorQuotientUnit_le (C : ChowSituation.{u})
     {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsLocallyNoetherian X]
-    (s : MeromorphicSection X.sheaf (unitModule X))
-    (hs : IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X))
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
     (hdim : schemeDeltaDimension C p ≤ ((k + 1 : ℤ) : EInt)) :
     schemeDeltaDimension C ((@reducedSupport X (denominatorQuotientUnit X s)
         (isCoherent_denominatorQuotientUnit X s)).subschemeι ≫ p) ≤ (k : EInt) := by
@@ -227,8 +227,8 @@ theorem schemeDeltaDimension_denominatorQuotientUnit_le (C : ChowSituation.{u})
 nowhere dense exceptional subset of Stacks 02P2. -/
 theorem schemeDeltaDimension_denominatorSectionQuotientUnit_le (C : ChowSituation.{u})
     {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsLocallyNoetherian X]
-    (s : MeromorphicSection X.sheaf (unitModule X))
-    (hs : IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X))
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
     (hdim : schemeDeltaDimension C p ≤ ((k + 1 : ℤ) : EInt)) :
     schemeDeltaDimension C ((@reducedSupport X (denominatorSectionQuotientUnit X s)
         (isCoherent_denominatorSectionQuotientUnit X s)).subschemeι ≫ p) ≤ (k : EInt) := by
@@ -261,8 +261,8 @@ theorem shortExact_shortComplexDimLE (C : ChowSituation.{u}) {X : Scheme.{u}} (p
     (f : A.obj.obj ⟶ B.obj.obj) (g : B.obj.obj ⟶ Q.obj.obj) (w : f ≫ g = 0)
     (hS : (ShortComplex.mk f g w).ShortExact) :
     (shortComplexDimLE C p b A B Q f g w).ShortExact :=
-  ShortComplex.shortExact_of_shortExact_map (coherentModulesDimLE C p b).ι
-    (ShortComplex.shortExact_of_shortExact_map
+  CategoryTheory.ShortComplex.shortExact_of_shortExact_map (coherentModulesDimLE C p b).ι
+    (CategoryTheory.ShortComplex.shortExact_of_shortExact_map
       (Stacks.SheafOfModules.coherentModules X.ringCatSheaf).ι hS)
 
 /-! ### The four objects of the presentation -/
@@ -273,7 +273,7 @@ def structureSheafDimLE (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
     [LocallyOfFiniteType p] {b : ℤ} (hdim : schemeDeltaDimension C p ≤ (b : EInt)) :
     CoherentModulesDimLE C p b :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
-  have hcoh : (unitModule X).IsCoherent :=
+  have hcoh : (Root.SheafOfModules.IsCoherent (unitModule X)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
   ⟨⟨unitModule X, AlgebraicGeometry.CoherentAbelian.stacksIsCoherent_of_isCoherent hcoh⟩,
     schemeDeltaDimension_reducedSupport_le_of_le C p (unitModule X) hdim⟩
@@ -281,20 +281,20 @@ def structureSheafDimLE (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
 /-- The ideal of denominators of a meromorphic section of `𝒪_X`, as an object of `Coh_{≤b}(X)`
 for a scheme of delta-dimension at most `b` over the base of a Chow situation. -/
 def denominatorIdealDimLE (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] (s : MeromorphicSection X.sheaf (unitModule X)) {b : ℤ}
+    [LocallyOfFiniteType p] (s : AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X)) {b : ℤ}
     (hdim : schemeDeltaDimension C p ≤ (b : EInt)) :
     CoherentModulesDimLE C p b :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
   have hcoh := isCoherent_denominatorIdeal_unitModule X s
-  ⟨⟨denominatorIdeal X (unitModule X) s,
+  ⟨⟨AlgebraicGeometry.denominatorIdeal X (unitModule X) s,
       AlgebraicGeometry.CoherentAbelian.stacksIsCoherent_of_isCoherent hcoh⟩,
-    schemeDeltaDimension_reducedSupport_le_of_le C p (denominatorIdeal X (unitModule X) s) hdim⟩
+    schemeDeltaDimension_reducedSupport_le_of_le C p (AlgebraicGeometry.denominatorIdeal X (unitModule X) s) hdim⟩
 
 /-- `𝒪_X/I` as an object of `Coh_{≤k}(X)`, where `I` is the ideal of denominators of a regular
 meromorphic section of `𝒪_X` on a scheme of delta-dimension at most `k + 1`. -/
 def denominatorQuotientUnitDimLE (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] (s : MeromorphicSection X.sheaf (unitModule X))
-    (hs : IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
+    [LocallyOfFiniteType p] (s : AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X))
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
     (hdim : schemeDeltaDimension C p ≤ ((k + 1 : ℤ) : EInt)) :
     CoherentModulesDimLE C p k :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
@@ -306,8 +306,8 @@ def denominatorQuotientUnitDimLE (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X
 /-- `𝒪_X/sI` as an object of `Coh_{≤k}(X)`, where `I` is the ideal of denominators of a regular
 meromorphic section `s` of `𝒪_X` on a scheme of delta-dimension at most `k + 1`. -/
 def denominatorSectionQuotientUnitDimLE (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] (s : MeromorphicSection X.sheaf (unitModule X))
-    (hs : IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
+    [LocallyOfFiniteType p] (s : AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X))
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
     (hdim : schemeDeltaDimension C p ≤ ((k + 1 : ℤ) : EInt)) :
     CoherentModulesDimLE C p k :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
@@ -322,33 +322,33 @@ def denominatorSectionQuotientUnitDimLE (C : ChowSituation.{u}) {X : Scheme.{u}}
 complex `0 ⟶ I ⟶ 𝒪_X ⟶ 𝒪_X/I ⟶ 0` of `Coh_{≤k+1}(X)`, with its third term the image of
 `𝒪_X/I ∈ Coh_{≤k}(X)` under the inclusion of dimension layers. -/
 def denominatorShortComplexUnit (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] (s : MeromorphicSection X.sheaf (unitModule X))
-    (hs : IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
+    [LocallyOfFiniteType p] (s : AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X))
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
     (hdim : schemeDeltaDimension C p ≤ ((k + 1 : ℤ) : EInt)) :
     ShortComplex (CoherentModulesDimLE C p (k + 1)) :=
   shortComplexDimLE C p (k + 1) (denominatorIdealDimLE C p s hdim) (structureSheafDimLE C p hdim)
     ((dimensionLayerInclusion C p k).obj (denominatorQuotientUnitDimLE C p s hs hdim))
-    (denominatorIdealι X (unitModule X) s)
-    (cokernel.π (denominatorIdealι X (unitModule X) s)) (cokernel.condition _)
+    (AlgebraicGeometry.denominatorIdealι X (unitModule X) s)
+    (cokernel.π (AlgebraicGeometry.denominatorIdealι X (unitModule X) s)) (cokernel.condition _)
 
 /-- **Stacks 02SW part (1) for `L = 𝒪_X`, second sequence, in the dimension layer.** The short
 complex `0 ⟶ I ⟶^{s} 𝒪_X ⟶ 𝒪_X/sI ⟶ 0` of `Coh_{≤k+1}(X)`, with its third term the image of
 `𝒪_X/sI ∈ Coh_{≤k}(X)` under the inclusion of dimension layers. -/
 def denominatorSectionShortComplexUnit (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] (s : MeromorphicSection X.sheaf (unitModule X))
-    (hs : IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
+    [LocallyOfFiniteType p] (s : AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X))
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
     (hdim : schemeDeltaDimension C p ≤ ((k + 1 : ℤ) : EInt)) :
     ShortComplex (CoherentModulesDimLE C p (k + 1)) :=
   shortComplexDimLE C p (k + 1) (denominatorIdealDimLE C p s hdim) (structureSheafDimLE C p hdim)
     ((dimensionLayerInclusion C p k).obj (denominatorSectionQuotientUnitDimLE C p s hs hdim))
-    (denominatorIdealMul X (unitModule X) s)
-    (cokernel.π (denominatorIdealMul X (unitModule X) s)) (cokernel.condition _)
+    (AlgebraicGeometry.denominatorIdealMul X (unitModule X) s)
+    (cokernel.π (AlgebraicGeometry.denominatorIdealMul X (unitModule X) s)) (cokernel.condition _)
 
 /-- **Stacks 02SW part (1) for `L = 𝒪_X`, first sequence.** The inclusion of the ideal of
 denominators into `𝒪_X` sits in a short exact sequence of `Coh_{≤k+1}(X)` with its cokernel. -/
 theorem shortExact_denominatorShortComplexUnit (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (p : X ⟶ C.S) [LocallyOfFiniteType p] (s : MeromorphicSection X.sheaf (unitModule X))
-    (hs : IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
+    (p : X ⟶ C.S) [LocallyOfFiniteType p] (s : AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X))
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
     (hdim : schemeDeltaDimension C p ≤ ((k + 1 : ℤ) : EInt)) :
     (denominatorShortComplexUnit C p s hs hdim).ShortExact :=
   shortExact_shortComplexDimLE C p (k + 1) _ _ _ _ _ _
@@ -358,9 +358,9 @@ theorem shortExact_denominatorShortComplexUnit (C : ChowSituation.{u}) {X : Sche
 meromorphic section of `𝒪_X` embeds its ideal of denominators into `𝒪_X` and sits in a short
 exact sequence of `Coh_{≤k+1}(X)` with its cokernel. -/
 theorem shortExact_denominatorSectionShortComplexUnit (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral X]
-    (s : MeromorphicSection X.sheaf (unitModule X))
-    (hs : IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
+    (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X]
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf (unitModule X))
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf (unitModule X) s) {k : ℤ}
     (hdim : schemeDeltaDimension C p ≤ ((k + 1 : ℤ) : EInt)) :
     (denominatorSectionShortComplexUnit C p s hs hdim).ShortExact :=
   shortExact_shortComplexDimLE C p (k + 1) _ _ _ _ _ _
@@ -375,7 +375,7 @@ theorem dimensionLayerCycle_apply_of_relativeDimension_ne (C : ChowSituation.{u}
     (Q : CoherentModulesDimLE C p k) {x : X}
     (hx : relativeDimension C.dimensionFunction p x ≠ k) :
     (dimensionLayerCycle C p k Q : AlgebraicCycle X ℤ) x = 0 :=
-  have : _root_.SheafOfModules.IsCoherent Q.obj.obj :=
+  have : Root.SheafOfModules.IsCoherent Q.obj.obj :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent Q.obj.property
   cycleAssociatedToCoherentSheaf_apply_of_relativeDimension_ne C p Q.obj.obj k Q.property hx
 
@@ -388,7 +388,7 @@ both coefficients are multiplicities and the identity is
 `AlgebraicGeometry.sheafMultiplicity_denominator_sub_eq_ord`. At any other point both
 coefficients vanish, and so does the order of vanishing. -/
 theorem dimensionLayerCycle_denominatorQuotientUnit_sub_apply (C : ChowSituation.{u})
-    {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral X]
+    {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] {k : ℤ}
     (hdim : schemeDeltaDimension C p = ((k + 1 : ℤ) : EInt)) (g : X.functionFieldˣ) (x : X) :
     (dimensionLayerCycle C p k (denominatorSectionQuotientUnitDimLE C p
@@ -422,7 +422,7 @@ This is the orientation that the distance function of Stacks 02MG gives — addi
 `𝒪_X ⊇ I, gI` reads `d(𝒪_X, gI) − d(𝒪_X, I) = d(I, gI) = ord(g)`; the source states the difference
 the other way round. -/
 theorem dimensionLayerCycle_denominatorQuotientUnit_sub_eq (C : ChowSituation.{u})
-    {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral X]
+    {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] {k : ℤ}
     (hdim : schemeDeltaDimension C p = ((k + 1 : ℤ) : EInt)) (g : X.functionFieldˣ)
     {c : CycleGroup C p k}

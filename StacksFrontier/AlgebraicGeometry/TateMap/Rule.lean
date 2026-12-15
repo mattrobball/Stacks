@@ -32,16 +32,18 @@ satisfies the two properties of Stacks 0FKD if
 
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Discriminant
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory Stacks.Discriminant
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.TateMap
+open scoped _root_.AlgebraicGeometry
 
 section ChartValue
 
-variable {X Y : Scheme.{u}} [IsLocallyNoetherian X] {f : Y ⟶ X} {hf : IsQuasiFiniteSyntomic f}
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] {f : Y ⟶ X} {hf : IsQuasiFiniteSyntomic f}
 
 /-- The value of an isomorphism `c : det(NL_{Y/X}) ≅ ω_{Y/X}` on an affine chart `(U, V)` of
 `f`: the isomorphism `det(NL_{B/A}) ≅ ω_{B/A}`, `A = Γ(X, U)`, `B = Γ(Y, V)`, induced by `c` on
@@ -65,7 +67,7 @@ end ChartValue
 /-- A candidate rule: an isomorphism `det(NL_{Y/X}) ≅ ω_{Y/X}` for every locally quasi-finite
 syntomic morphism `Y ⟶ X` with `X` locally Noetherian. -/
 abbrev TateRule :=
-  ∀ (X Y : Scheme.{u}) [IsLocallyNoetherian X] (f : Y ⟶ X) (hf : IsQuasiFiniteSyntomic f),
+  ∀ (X Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (f : Y ⟶ X) (hf : IsQuasiFiniteSyntomic f),
     detNL f hf ≅ omega f hf
 
 /-- The two properties of Stacks 0FKD in their affine-local form: `δ(NL_{Y/X})` is carried to
@@ -73,9 +75,9 @@ abbrev TateRule :=
 of `Y`, for every morphism `Y'/X' → Y/X` of the category of Section 0FKB and every compatible
 quadruple of affine charts. -/
 def IsTateRuleOnCharts (c : TateRule.{u}) : Prop :=
-  (∀ (X Y : Scheme.{u}) [IsLocallyNoetherian X] (f : Y ⟶ X) (hf : IsQuasiFiniteSyntomic f),
+  (∀ (X Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (f : Y ⟶ X) (hf : IsQuasiFiniteSyntomic f),
     (c X Y f hf).hom.app ⊤ (deltaNL f hf) = tau f hf) ∧
-  (∀ (X Y X' Y' : Scheme.{u}) [IsLocallyNoetherian X] [IsLocallyNoetherian X']
+  (∀ (X Y X' Y' : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian X']
       (f : Y ⟶ X) (f' : Y' ⟶ X') (hf : IsQuasiFiniteSyntomic f)
       (hf' : IsQuasiFiniteSyntomic f') (sq : OpenBaseChangeSquare f f')
       (U : X.affineOpens) (V : Y.affineOpens) (U' : X'.affineOpens) (V' : Y'.affineOpens)
@@ -88,8 +90,8 @@ def IsTateRuleOnCharts (c : TateRule.{u}) : Prop :=
     letI : Algebra Γ(Y, V.val) Γ(Y', V'.val) := (sq.cover.appLE V.val V'.val hV'V).hom.toAlgebra
     haveI := algebra_syntomic_appLE hf.2 U V hVU
     haveI := algebra_syntomic_appLE hf'.2 U' V' hV'U'
-    haveI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-    haveI : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
+    haveI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+    haveI : IsNoetherianRing Γ(X', U'.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U'
     ∀ (D : Stacks.TateMap.ChartBaseChange Γ(X, U.val) Γ(Y, V.val) Γ(X', U'.val) Γ(Y', V'.val))
       (F : FiniteOpenFactorization.{u, u, u} Γ(X, U.val) Γ(Y, V.val))
       (G : FiniteOpenFactorization.{u, u, u} Γ(X', U'.val) Γ(Y', V'.val)),
@@ -97,3 +99,4 @@ def IsTateRuleOnCharts (c : TateRule.{u}) : Prop :=
         chartValue (c X' Y' f' hf') U' V' hV'U' G)
 
 end AlgebraicGeometry.TateMap
+end Stacks

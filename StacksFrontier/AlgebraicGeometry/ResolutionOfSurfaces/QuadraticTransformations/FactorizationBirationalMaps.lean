@@ -133,13 +133,13 @@ public abbrev PointBlowupColengthDescent : Prop :=
     (J.support : Set A) ⊆ (W : Set A) →
     ∀ y ∈ (J.support : Set A), ∀ hy : IsClosed ({y} : Set A),
     ∀ M : A.IdealSheafData, M = Scheme.IdealSheafData.vanishingIdeal ⟨{y}, hy⟩ →
-      ∃ (d : ℕ) (W' : Finset (blowUp M)) (J' : (blowUp M).IdealSheafData),
-        exceptionalIdeal M ^ d * J' = J.comap (blowUpToBase M) ∧
-        (∀ z ∈ W', IsClosed ({z} : Set (blowUp M))) ∧
-        (∀ z ∈ W', IsRegularLocalRing ((blowUp M).presheaf.stalk z)) ∧
-        (∀ z ∈ W', ringKrullDim ((blowUp M).presheaf.stalk z) = 2) ∧
-        (J'.support : Set (blowUp M)) ⊆ (W' : Set (blowUp M)) ∧
-        (∀ z ∈ W', (blowUpToBase M).base z ∈ W) ∧
+      ∃ (d : ℕ) (W' : Finset (AlgebraicGeometry.blowUp M)) (J' : (AlgebraicGeometry.blowUp M).IdealSheafData),
+        AlgebraicGeometry.exceptionalIdeal M ^ d * J' = J.comap (AlgebraicGeometry.blowUpToBase M) ∧
+        (∀ z ∈ W', IsClosed ({z} : Set (AlgebraicGeometry.blowUp M))) ∧
+        (∀ z ∈ W', IsRegularLocalRing ((AlgebraicGeometry.blowUp M).presheaf.stalk z)) ∧
+        (∀ z ∈ W', ringKrullDim ((AlgebraicGeometry.blowUp M).presheaf.stalk z) = 2) ∧
+        (J'.support : Set (AlgebraicGeometry.blowUp M)) ⊆ (W' : Set (AlgebraicGeometry.blowUp M)) ∧
+        (∀ z ∈ W', (AlgebraicGeometry.blowUpToBase M).base z ∈ W) ∧
         totalColength J' W' < totalColength J W
 
 /-- The dominating chain of blowups that [Stacks, Tag 0C5H] consumes, supplied by the library's
@@ -169,24 +169,24 @@ complement of the point is a nonempty open. -/
 public theorem birationalOver_blowUpToBase {S W : Scheme.{u}}
     (hW : IsIntegralRegularSurface W) (w : W) (hw : IsClosed ({w} : Set W)) (sW : W ⟶ S) :
     Scheme.BirationalOver
-      (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) ≫ sW) sW := by
+      (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) ≫ sW) sW := by
   have hint := hW.isIntegral
   set M : W.IdealSheafData :=
     Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)
   have hMbot : M ≠ ⊥ := vanishingIdeal_singleton_ne_bot hW.topologicalKrullDim_eq w hw
-  have hblow : AlgebraicGeometry.IsIntegral (blowUp M) := isIntegral_blowUp M hMbot
+  have hblow : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.blowUp M) := AlgebraicGeometry.isIntegral_blowUp M hMbot
   set V : W.Opens := ⟨(M.support : Set W)ᶜ, M.support.isClosed.isOpen_compl⟩
-  have hiso : IsIso (blowUpToBase M ∣_ V) := isIso_blowUp_restrict_compl_support M
+  have hiso : IsIso (AlgebraicGeometry.blowUpToBase M ∣_ V) := AlgebraicGeometry.isIso_blowUp_restrict_compl_support M
   have hVne : (V : Set W).Nonempty :=
-    ⟨genericPoint W, genericPoint_notMem_supportSet M hMbot⟩
-  have hUne : ((blowUpToBase M ⁻¹ᵁ V : (blowUp M).Opens) : Set (blowUp M)).Nonempty := by
+    ⟨genericPoint W, AlgebraicGeometry.genericPoint_notMem_supportSet M hMbot⟩
+  have hUne : ((AlgebraicGeometry.blowUpToBase M ⁻¹ᵁ V : (AlgebraicGeometry.blowUp M).Opens) : Set (AlgebraicGeometry.blowUp M)).Nonempty := by
     obtain ⟨v, hv⟩ := hVne
-    obtain ⟨z, hz⟩ := (asIso (blowUpToBase M ∣_ V)).hom.surjective ⟨v, hv⟩
+    obtain ⟨z, hz⟩ := (asIso (AlgebraicGeometry.blowUpToBase M ∣_ V)).hom.surjective ⟨v, hv⟩
     exact ⟨z.val, z.property⟩
-  refine (birationalOver_iff_exists_nonempty_open_iso (blowUpToBase M ≫ sW) sW).mpr
-    ⟨blowUpToBase M ⁻¹ᵁ V, V, hUne, hVne, asIso (blowUpToBase M ∣_ V), ?_⟩
+  refine (AlgebraicGeometry.birationalOver_iff_exists_nonempty_open_iso (AlgebraicGeometry.blowUpToBase M ≫ sW) sW).mpr
+    ⟨AlgebraicGeometry.blowUpToBase M ⁻¹ᵁ V, V, hUne, hVne, asIso (AlgebraicGeometry.blowUpToBase M ∣_ V), ?_⟩
   simp only [asIso_hom]
-  rw [← Category.assoc, morphismRestrict_ι (blowUpToBase M) V, Category.assoc]
+  rw [← Category.assoc, morphismRestrict_ι (AlgebraicGeometry.blowUpToBase M) V, Category.assoc]
 
 /-! ### Chains of blowups at closed points of a surface -/
 
@@ -197,7 +197,7 @@ public theorem isIntegralRegularSurface_and_isProper_of_pointBlowupChain
     (blowUpSurface : ∀ (A : Scheme.{u}) (a : A) (ha : IsClosed ({a} : Set A)),
       IsIntegralRegularSurface A →
         IsIntegralRegularSurface
-          (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))))
+          (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))))
     {X Z : Scheme.{u}} {T : Set X} {p : Z ⟶ X} (hp : PointBlowupChain X T Z p)
     (hX : IsIntegralRegularSurface X) : IsIntegralRegularSurface Z ∧ IsProper p := by
   induction hp with
@@ -206,7 +206,7 @@ public theorem isIntegralRegularSurface_and_isProper_of_pointBlowupChain
     obtain ⟨hWsurface, hWproper⟩ := ih
     have hWnoetherian := hWsurface.isNoetherian
     refine ⟨blowUpSurface _ w hw hWsurface, ?_⟩
-    have hblow : IsProper (blowUpToBase
+    have hblow : IsProper (AlgebraicGeometry.blowUpToBase
       (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds _))) := inferInstance
     exact MorphismProperty.comp_mem _ _ _ hblow hWproper
 
@@ -223,7 +223,7 @@ public theorem birationalOver_comp_of_pointBlowupChain
     (blowUpSurface : ∀ (A : Scheme.{u}) (a : A) (ha : IsClosed ({a} : Set A)),
       IsIntegralRegularSurface A →
         IsIntegralRegularSurface
-          (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))))
+          (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))))
     {S X Z : Scheme.{u}} (sX : X ⟶ S) {T : Set X} {p : Z ⟶ X}
     (hp : PointBlowupChain X T Z p) (hX : IsIntegralRegularSurface X) :
     Scheme.BirationalOver (p ≫ sX) sX := by
@@ -246,7 +246,7 @@ public theorem birationalOver_comp_of_factorsAsPointBlowups
     (blowUpSurface : ∀ (A : Scheme.{u}) (a : A) (ha : IsClosed ({a} : Set A)),
       IsIntegralRegularSurface A →
         IsIntegralRegularSurface
-          (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))))
+          (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))))
     {S X Z : Scheme.{u}} (sX : X ⟶ S) (hX : IsIntegralRegularSurface X) {f : Z ⟶ X}
     (hf : FactorsAsPointBlowups X Set.univ Z f) :
     Scheme.BirationalOver (f ≫ sX) sX := by
@@ -269,21 +269,21 @@ private theorem isIntegral_source_of_partialIso {X Y : Scheme.{u}}
 /-- Birationality of a morphism of integral schemes, read at the generic point. -/
 private theorem isBirational_iff_genericPoint {X Y : Scheme.{u}}
     [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) :
-    IsBirational f ↔
+    AlgebraicGeometry.IsBirational f ↔
       f (genericPoint X) = genericPoint Y ∧ IsIso (f.stalkMap (genericPoint X)) := by
-  simp [IsBirational, genericPoints_eq_singleton, Set.bijOn_singleton]
+  simp [AlgebraicGeometry.IsBirational, genericPoints_eq_singleton, Set.bijOn_singleton]
 
 /-- An open immersion of integral schemes is birational. -/
 private theorem isBirational_of_isOpenImmersion {X Y : Scheme.{u}}
     [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y)
-    [IsOpenImmersion f] : IsBirational f :=
+    [IsOpenImmersion f] : AlgebraicGeometry.IsBirational f :=
   (isBirational_iff_genericPoint f).mpr ⟨genericPoint_eq_of_isOpenImmersion f, inferInstance⟩
 
 /-- Birationality cancels on the left: if `f` and `f ≫ g` are birational so is `g`. -/
 private theorem isBirational_of_comp_left {X Y Z : Scheme.{u}}
     [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
-    [AlgebraicGeometry.IsIntegral Z] (f : X ⟶ Y) (g : Y ⟶ Z) (hf : IsBirational f)
-    (hfg : IsBirational (f ≫ g)) : IsBirational g := by
+    [AlgebraicGeometry.IsIntegral Z] (f : X ⟶ Y) (g : Y ⟶ Z) (hf : AlgebraicGeometry.IsBirational f)
+    (hfg : AlgebraicGeometry.IsBirational (f ≫ g)) : AlgebraicGeometry.IsBirational g := by
   obtain ⟨hfη, hfiso⟩ := (isBirational_iff_genericPoint f).mp hf
   obtain ⟨hfgη, hfgiso⟩ := (isBirational_iff_genericPoint _).mp hfg
   refine (isBirational_iff_genericPoint _).mpr
@@ -298,7 +298,7 @@ is an open immersion then `f` is birational. -/
 private theorem isBirational_of_comp_isOpenImmersion_right {X Y Z : Scheme.{u}}
     [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     [AlgebraicGeometry.IsIntegral Z] (f : X ⟶ Y) (g : Y ⟶ Z) [IsOpenImmersion g]
-    (hfg : IsBirational (f ≫ g)) : IsBirational f := by
+    (hfg : AlgebraicGeometry.IsBirational (f ≫ g)) : AlgebraicGeometry.IsBirational f := by
   obtain ⟨hfgη, hfgiso⟩ := (isBirational_iff_genericPoint _).mp hfg
   refine (isBirational_iff_genericPoint _).mpr ⟨?_, ?_⟩
   · exact g.isOpenEmbedding.injective
@@ -311,7 +311,7 @@ private theorem isBirational_of_comp_isOpenImmersion_right {X Y Z : Scheme.{u}}
 itself is a birational morphism. -/
 private theorem isBirational_of_birationalOver_id {X Y : Scheme.{u}}
     [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y)
-    (h : Scheme.BirationalOver f (𝟙 Y)) : IsBirational f := by
+    (h : Scheme.BirationalOver f (𝟙 Y)) : AlgebraicGeometry.IsBirational f := by
   set p := h.partialIso f (𝟙 Y)
   have hint := isIntegral_source_of_partialIso p
   have hover : p.source.ι ≫ f = p.iso.hom ≫ p.target.ι := by
@@ -327,9 +327,9 @@ whose companion to the source of that rational map is birational, is itself bira
 private theorem isBirational_of_resolves_partialIso {X Y Z : Scheme.{u}}
     [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     [AlgebraicGeometry.IsIntegral Z] (p : X.PartialIso Y) (f : Z ⟶ X) (g : Z ⟶ Y)
-    (hf : IsBirational f)
+    (hf : AlgebraicGeometry.IsBirational f)
     (hagree : pullback.fst f p.source.ι ≫ g =
-      pullback.snd f p.source.ι ≫ p.toPartialMap.hom) : IsBirational g := by
+      pullback.snd f p.source.ι ≫ p.toPartialMap.hom) : AlgebraicGeometry.IsBirational g := by
   have hint := isIntegral_source_of_partialIso p
   have hη : genericPoint X ∈ p.source :=
     (genericPoint_specializes p.dense_source.nonempty.choose).mem_open
@@ -337,11 +337,11 @@ private theorem isBirational_of_resolves_partialIso {X Y Z : Scheme.{u}}
   obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback
     (f := f) (g := p.source.ι) (genericPoint Z) ⟨genericPoint X, hη⟩
     ((isBirational_iff_genericPoint f).mp hf).1
-  have hne2 : Nonempty (pullback f p.source.ι : Scheme) := ⟨z⟩
-  have hint2 : AlgebraicGeometry.IsIntegral (pullback f p.source.ι) :=
+  have hne2 : Nonempty (Limits.pullback f p.source.ι : Scheme) := ⟨z⟩
+  have hint2 : AlgebraicGeometry.IsIntegral (Limits.pullback f p.source.ι) :=
     isIntegral_of_isOpenImmersion (pullback.fst f p.source.ι)
   have hfst := isBirational_of_isOpenImmersion (pullback.fst f p.source.ι)
-  have hsnd : IsBirational (pullback.snd f p.source.ι) := by
+  have hsnd : AlgebraicGeometry.IsBirational (pullback.snd f p.source.ι) := by
     refine isBirational_of_comp_isOpenImmersion_right _ p.source.ι ?_
     rw [← pullback.condition]
     exact hfst.comp hf
@@ -366,9 +366,9 @@ public theorem exists_factorsAsPointBlowups_of_birationalOver
     (blowUpSurface : ∀ (A : Scheme.{u}) (a : A) (ha : IsClosed ({a} : Set A)),
       IsIntegralRegularSurface A →
         IsIntegralRegularSurface
-          (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))))
+          (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))))
     (h0C5R : ∀ (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g →
         FactorsAsPointBlowups A Set.univ B g)
     {S X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] [X.Over S] [Y.Over S]
     [IsProper (X ↘ S)] [IsProper (Y ↘ S)]
@@ -392,7 +392,7 @@ public theorem exists_factorsAsPointBlowups_of_birationalOver
   have hXnoetherian := hX.isNoetherian
   have hreg : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x) := by
     have hstalks : IsLocallyNoetherian X ∧ ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x) :=
-      ((isRegular_tfae X).out 1 2).mp hX.isRegular
+      ((AlgebraicGeometry.isRegular_tfae X).out 1 2).mp hX.isRegular
     exact hstalks.2
   set pIso := hbirational.partialIso (X ↘ S) (Y ↘ S)
   have hover := hbirational.partialIso_isOver (X ↘ S) (Y ↘ S)
@@ -404,10 +404,10 @@ public theorem exists_factorsAsPointBlowups_of_birationalOver
   obtain ⟨hZsurface, hZproper⟩ :=
     isIntegralRegularSurface_and_isProper_of_pointBlowupChain blowUpSurface hchain hX
   have hZint := hZsurface.isIntegral
-  have hpbirational : IsBirational p :=
+  have hpbirational : AlgebraicGeometry.IsBirational p :=
     isBirational_of_birationalOver_id p
       (by simpa using birationalOver_comp_of_pointBlowupChain blowUpSurface (𝟙 X) hchain hX)
-  have hqbirational : IsBirational q :=
+  have hqbirational : AlgebraicGeometry.IsBirational q :=
     isBirational_of_resolves_partialIso pIso p q hpbirational hagree
   have hqproper : IsProper q := by
     have hcomp : IsProper (p ≫ (X ↘ S)) := inferInstance

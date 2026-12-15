@@ -34,22 +34,24 @@ the one of Tag 01CS by `Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry
 * [Stacks Project, Tag 0B8M](https://stacks.math.columbia.edu/tag/0B8M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace Stacks.ModuleStalk
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace Stacks.ModuleStalk
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 02OY part (2).** Let `f : X ⟶ Y` be a morphism of locally ringed spaces for which
 pullbacks of meromorphic functions are defined and let `L` be an invertible `𝒪_Y`-module. The
 pullback of a regular meromorphic section of `L` is a regular meromorphic section of `f^* L`. -/
 @[stacks 02OY "part (2)"]
 theorem isRegularMeromorphicSection_pullbackMeromorphicSection_of_isInvertible
-    {X Y : LocallyRingedSpace.{u}} (f : X ⟶ Y) (hf : PullbacksMeromorphicSections f)
-    (L : SheafOfModules.{u} Y.ringCatSheaf)
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L)
+    {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}} (f : X ⟶ Y) (hf : PullbacksMeromorphicSections f)
+    (L : SheafOfModules.{u} (AlgebraicGeometry.LocallyRingedSpace.ringCatSheaf Y))
+    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.LocallyRingedSpace.ringCatSheaf Y).property L)
     (s : MeromorphicSection Y.sheaf L) (hs : IsRegularMeromorphicSection Y.sheaf L s) :
     IsRegularMeromorphicSection X.sheaf
       ((RingedSpaceModuleAdjunction.modulePullback f.toShHom).obj L)
@@ -66,3 +68,4 @@ theorem isRegularMeromorphicSection_pullbackMeromorphicSection_of_isInvertible
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -56,11 +56,13 @@ naturality square. The two right derived functors are unfolded to the homology o
 the chosen resolution, which is where those components live.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type*} [Category* A] [Abelian A] [HasInjectiveResolutions A]
   {B : Type*} [Category* B] [Abelian B] {B' : Type*} [Category* B'] [Abelian B']
@@ -183,3 +185,4 @@ noncomputable def rightDerivedCompIsoOfPreservesInjectiveObjects
 end CategoryTheory.Functor
 
 end
+end Stacks

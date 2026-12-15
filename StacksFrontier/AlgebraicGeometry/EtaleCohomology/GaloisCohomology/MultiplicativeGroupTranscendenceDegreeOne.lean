@@ -106,11 +106,11 @@ a finite extension of a \(C_1\) field is a \(C_1\) field, and a \(C_1\) field ha
 Brauer group by Stacks 03RC. -/
 @[sga "4½ Arcata 3.2.2" "special case"]
 theorem brauerGroup_eq_one_of_module_finite_functionField (k : Type u) [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] (K' : Type u) [Field K']
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] (K' : Type u) [Field K']
     [Algebra X.functionField K'] [Module.Finite X.functionField K'] (y : BrauerGroup K') :
     y = 1 :=
   brauerGroup_eq_one_of_isCField K'
-    (isCField_one_of_module_finite _ K' (isCField_one_functionField k f)) y
+    (isCField_one_of_module_finite _ K' (AlgebraicGeometry.isCField_one_functionField k f)) y
 
 end Stacks.EtaleCohomology
 

@@ -82,9 +82,10 @@ is not stated here.
 * [Stacks Project, Tag 073B](https://stacks.math.columbia.edu/tag/073B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 
 noncomputable section
@@ -92,22 +93,23 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The inputs of Stacks 09TJ at an affine locally Noetherian chart**, three of the four
 discharged.  Let `X` be a quasi-separated algebraic space and `j : W ⟶ X` a morphism from an
 affine locally Noetherian scheme of the site.  Granted Stacks 07U6 for `j` read in the
 quasi-coherent categories, the chart carries an
 `AlgebraicGeometry.Space.ChartArtinianPresentation`. -/
-theorem chartArtinianPresentation_of_isAffine (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem chartArtinianPresentation_of_isAffine (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (W : BigFppfOver B S hS) (j : schemeSpace W ⟶ X)
-    (hWaff : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
-    (hWnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W))
+    (hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (hWnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W))
     (hChartFilteredColimits : ∀ hqc : ∀ M : QuasicoherentSheaves.{u, u} B S hS
         (schemeSpace W).obj (schemeSpace W).property,
-        ((modulePushforward B S hS j).obj M.obj).IsQuasicoherentOnSite,
+        (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj M.obj)),
       PreservesFilteredColimitsOfSize.{u, u}
         (chartQuasicoherentPushforward B S hS j hqc)) :
     ChartArtinianPresentation B S hS X (schemeSpace W) j := by
@@ -139,17 +141,17 @@ along an affine surjective étale chart of `X` preserves filtered colimits of qu
 modules.  The unconditional form is
 `AlgebraicGeometry.Space.isZero_etaleRestrictionCohomology_of_injective_of_isNoetherian`. -/
 theorem isZero_etaleRestrictionCohomology_of_injective_of_pushforwardColimits
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X U : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X U : AlgebraicSpaces B S hS}
     (hX : IsNoetherian B S hS hZ X.obj)
     (hChartFilteredColimits : ∀ (W : BigFppfOver B S hS) (j : schemeSpace W ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
-      IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) →
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf j.hom →
       IsEtale B S hS j.hom →
       ∀ hqc : ∀ M : QuasicoherentSheaves.{u, u} B S hS
           (schemeSpace W).obj (schemeSpace W).property,
-          ((modulePushforward B S hS j).obj M.obj).IsQuasicoherentOnSite,
+          (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj M.obj)),
         PreservesFilteredColimitsOfSize.{u, u}
           (chartQuasicoherentPushforward B S hS j hqc))
     (J : QuasicoherentSheaves.{u, u} B S hS X.obj X.property) [Injective J]
@@ -173,3 +175,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

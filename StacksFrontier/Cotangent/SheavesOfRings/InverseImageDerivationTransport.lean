@@ -132,7 +132,7 @@ lemma derivationSheafHom_derivationPrecompRing (rho : P ⟶ P')
         (derivationPrecompRing M rho hbase haug DD) =
       commRingSetHom rho ≫ derivationSheafHom baseP' ((SheafOfModules.restrictScalars
         ((Stacks.forgetCommRingSheaf.{v, u, w} J).map augP')).obj M) DD :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- An isomorphism `ρ : P ≅ P'` of sheaves of commutative rings compatible with given maps from
 `A'` and to `B'` identifies the two types of `A'`-derivations with values in `M`. -/
@@ -175,7 +175,7 @@ lemma derivationSheafHom_derivationRingEquiv (rho : P ≅ P')
         (derivationRingEquiv M rho hbase haug DD) =
       commRingSetHom rho.inv ≫ derivationSheafHom baseP ((SheafOfModules.restrictScalars
         ((Stacks.forgetCommRingSheaf.{v, u, w} J).map augP)).obj M) DD :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 end RingTransport
 
@@ -191,45 +191,45 @@ open Stacks.Sheaves.RingedToposModules
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-  (f : MorphismOfTopoi (Sheaf J (Type (max u v w))) (Sheaf K (Type (max u' v' w'))))
+  (f : Stacks.MorphismOfTopoi (Sheaf J (Type (max u v w))) (Sheaf K (Type (max u' v' w'))))
   {A B : Sheaf K CommRingCat.{max u' v' w'}} (a : A ⟶ B)
 
 /-- The inverse image of sheaves of modules along `f`, as a functor from sheaves of
 `B`-modules to sheaves of `f⁻¹B`-modules. -/
-noncomputable abbrev inverseImageTargetModules :
-    targetModules.{u', v', w'} K B ⥤ targetModules.{u, v, w} J (f.inverseImageRing.obj B) :=
+noncomputable abbrev _root_.Stacks.CategoryTheory.Sheaf.inverseImageTargetModules :
+    Stacks.CategoryTheory.Sheaf.targetModules.{u', v', w'} K B ⥤ Stacks.CategoryTheory.Sheaf.targetModules.{u, v, w} J (f.inverseImageRing.obj B) :=
   inverseImageModules f ((Stacks.SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} (J := K)) B)
 
 /-- The inverse image of sheaves of modules along `f`, read as a functor from sheaves of
 `B`-modules to sheaves of `f⁻¹B`-modules, is additive. -/
-instance inverseImageTargetModules_additive :
-    (inverseImageTargetModules.{u, v, w, u', v', w'} J K f (B := B)).Additive :=
+instance _root_.Stacks.CategoryTheory.Sheaf.inverseImageTargetModules_additive :
+    (Stacks.CategoryTheory.Sheaf.inverseImageTargetModules.{u, v, w, u', v', w'} J K f (B := B)).Additive :=
   letI := f.preservesFiniteLimits
   inferInstanceAs (Stacks.Sheaves.ToposPullback.pullbackModuleFunctor J f.inverseImage
     ((Stacks.SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} (J := K)) B)).Additive
 
 /-- The comparison of the standard resolutions of `a` and of `f⁻¹a` in a simplicial degree. -/
-noncomputable def resolutionInverseImageIso (n : SimplexCategoryᵒᵖ) :
-    f.inverseImageRing.obj (resolutionTerm.{u', v', w'} K a n) ≅
-      resolutionTerm.{u, v, w} J (f.inverseImageRing.map a) n :=
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.resolutionInverseImageIso (n : SimplexCategoryᵒᵖ) :
+    f.inverseImageRing.obj (Stacks.CategoryTheory.Sheaf.resolutionTerm.{u', v', w'} K a n) ≅
+      Stacks.CategoryTheory.Sheaf.resolutionTerm.{u, v, w} J (f.inverseImageRing.map a) n :=
   (Under.forget (f.inverseImageRing.obj A)).mapIso
-    ((standardResolutionInverseImageIso.{u, v, w, u', v', w'} J K f a).app n)
+    ((Stacks.CategoryTheory.Sheaf.standardResolutionInverseImageIso.{u, v, w, u', v', w'} J K f a).app n)
 
 /-- The degreewise comparison of the standard resolutions is a map of `f⁻¹A`-algebras. -/
-lemma resolutionInverseImageIso_base (n : SimplexCategoryᵒᵖ) :
-    f.inverseImageRing.map (resolutionBase.{u', v', w'} K a n) ≫
-        (resolutionInverseImageIso.{u, v, w, u', v', w'} J K f a n).hom =
-      resolutionBase.{u, v, w} J (f.inverseImageRing.map a) n :=
-  Under.w ((standardResolutionInverseImageIso.{u, v, w, u', v', w'} J K f a).hom.app n)
+lemma _root_.Stacks.CategoryTheory.Sheaf.resolutionInverseImageIso_base (n : SimplexCategoryᵒᵖ) :
+    f.inverseImageRing.map (Stacks.CategoryTheory.Sheaf.resolutionBase.{u', v', w'} K a n) ≫
+        (Stacks.CategoryTheory.Sheaf.resolutionInverseImageIso.{u, v, w, u', v', w'} J K f a n).hom =
+      Stacks.CategoryTheory.Sheaf.resolutionBase.{u, v, w} J (f.inverseImageRing.map a) n :=
+  Under.w ((Stacks.CategoryTheory.Sheaf.standardResolutionInverseImageIso.{u, v, w, u', v', w'} J K f a).hom.app n)
 
 /-- The degreewise comparison of the standard resolutions is compatible with the
 augmentations. -/
-lemma resolutionInverseImageIso_augmentation (n : SimplexCategoryᵒᵖ) :
-    (resolutionInverseImageIso.{u, v, w, u', v', w'} J K f a n).hom ≫
-        resolutionAugmentation.{u, v, w} J (f.inverseImageRing.map a) n =
-      f.inverseImageRing.map (resolutionAugmentation.{u', v', w'} K a n) :=
+lemma _root_.Stacks.CategoryTheory.Sheaf.resolutionInverseImageIso_augmentation (n : SimplexCategoryᵒᵖ) :
+    (Stacks.CategoryTheory.Sheaf.resolutionInverseImageIso.{u, v, w, u', v', w'} J K f a n).hom ≫
+        Stacks.CategoryTheory.Sheaf.resolutionAugmentation.{u, v, w} J (f.inverseImageRing.map a) n =
+      f.inverseImageRing.map (Stacks.CategoryTheory.Sheaf.resolutionAugmentation.{u', v', w'} K a n) :=
   congrArg (fun k ↦ k.right)
-    (standardResolutionInverseImageIso_hom_app_comp_augmentation.{u, v, w, u', v', w'}
+    (Stacks.CategoryTheory.Sheaf.standardResolutionInverseImageIso_hom_app_comp_augmentation.{u, v, w, u', v', w'}
       J K f a n.unop.len)
 
 end CategoryTheory.Sheaf

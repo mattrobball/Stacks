@@ -100,13 +100,15 @@ points of the chart into a finite set covering the fibre.
 * [Stacks Project, Tag 04R6](https://stacks.math.columbia.edu/tag/04R6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The germ form of quasi-finiteness at a point of a scheme -/
 
@@ -119,12 +121,12 @@ every point of quasi-finiteness over which the morphism is locally quasi-finite,
 conversely a representative with that property restricts to one on a common open
 neighbourhood, where local quasi-finiteness is quasi-finiteness at each point. -/
 @[sga "3 VIB 1.3" "(6), special case"]
-theorem quasiFiniteAt_iff_hasRepresentativeWithProperty {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (x : X) :
+theorem quasiFiniteAt_iff_hasRepresentativeWithProperty {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     quasiFiniteAt f x ↔
       MorphismOfGerms.HasRepresentativeWithProperty
-        ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-          (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+        ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+          (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
         (MorphismOfGerms.ofSchemeHom f x) := by
   constructor
   · intro hq
@@ -140,23 +142,23 @@ theorem quasiFiniteAt_iff_hasRepresentativeWithProperty {X Y : Scheme.{u}} (f : 
             map_point := rfl } : MorphismOfGerms.Representative ⟨X, x⟩ ⟨Y, f x⟩) :=
       MorphismOfGerms.mk_eq_mk_iff.mp hr
     obtain ⟨W, hxW, hWr, hWtop, heq⟩ := hagree
-    have _ : LocallyOfFiniteType r.hom := hP.1
-    have _ : LocallyQuasiFinite r.hom := hP.2
+    have _ : AlgebraicGeometry.LocallyOfFiniteType r.hom := hP.1
+    have _ : AlgebraicGeometry.LocallyQuasiFinite r.hom := hP.2
     have hrestrict : W.ι ≫ f = X.homOfLE hWr ≫ r.hom := by
       rw [heq, ← Category.assoc]
       exact (congrArg (fun k => k ≫ f) (by simp : X.homOfLE hWtop ≫ X.topIso.hom = W.ι)).symm
-    have hW : LocallyOfFiniteType (W.ι ≫ f) ∧ LocallyQuasiFinite (W.ι ≫ f) := by
+    have hW : AlgebraicGeometry.LocallyOfFiniteType (W.ι ≫ f) ∧ AlgebraicGeometry.LocallyQuasiFinite (W.ι ≫ f) := by
       rw [hrestrict]; exact ⟨inferInstance, inferInstance⟩
     refine ⟨finiteTypeAt_of_locallyOfFiniteType f x, ?_⟩
     have hqW := (forall_quasiFiniteAt_iff (W.ι ≫ f)).mpr hW ⟨x, hxW⟩
-    exact (Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion
+    exact (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion
       (f := W.ι) (g := f) (x := ⟨x, hxW⟩)).mp hqW.2
 
 namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
@@ -205,13 +207,13 @@ theorem isOpen_setOf_isQuasiFiniteAt (f : X ⟶ Y) :
 private theorem isQuasiFiniteAt_iff_quasiFiniteAt_of_chart {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G)
     (x : points B S hS F) (c : EtaleChartAtPoint B S hS f x)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h)] :
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h)] :
     IsQuasiFiniteAt B S hS f x ↔
       quasiFiniteAt ((BigFppfOver.toScheme B S hS).map c.h) (c.sourcePoint B S hS) := by
   have hQ : MorphismOfGerms.IsEtaleLocalOnSourceAndTarget
       (MorphismOfGerms.HasRepresentativeWithProperty
-        ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-          (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))) :=
+        ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+          (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))) :=
     MorphismOfGerms.hasRepresentativeWithProperty_isEtaleLocalOnSourceAndTarget _
       locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget
   exact ⟨fun h => (quasiFiniteAt_iff_hasRepresentativeWithProperty _ _).mpr
@@ -243,21 +245,21 @@ theorem setOf_isQuasiFiniteAt_eq_preimage_of_isPullback
       pointsMap B S hS X₁.obj g'.hom ⁻¹' {x | IsQuasiFiniteAt B S hS f.hom x} := by
   let T := BigFppfOver.toScheme B S hS
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).IsStableUnderComposition :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition
   have hQbc := MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T) (F := yoneda)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T) (F := yoneda)
   have hQcomp := MorphismProperty.relative_isStableUnderComposition
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T) (F := yoneda)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T) (F := yoneda)
   obtain ⟨U, V, U', V', p, q, pU, pV', v, a, b, c, hcharts, hap, hbq, hcX, hcY,
       hvSurj, hvEtale, haSurj, haEtale, hbSurj, hbEtale, hcSurj, hcEtale⟩ :=
     exists_compatible_etale_charts B S hS f g
   -- the comparison of the given cartesian square with the chosen fibre product
   let eAs : X₁ ≅ AlgebraicSpaces.fiberProduct B S hS f g :=
     sq.isoIsPullback _ _ (AlgebraicSpaces.isPullback_fiberProduct B S hS f g)
-  let e : X₁.obj ≅ pullback f.hom g.hom :=
+  let e : X₁.obj ≅ Limits.pullback f.hom g.hom :=
     { hom := eAs.hom.hom
       inv := eAs.inv.hom
       hom_inv_id := congrArg (fun k => k.hom) eAs.hom_inv_id
@@ -276,7 +278,7 @@ theorem setOf_isQuasiFiniteAt_eq_preimage_of_isPullback
   have hAEtale := MorphismProperty.comp_mem _ a (pullback.snd v f.hom) haEtale hSndFEtale
   have hBEtale := MorphismProperty.comp_mem _ b (pullback.snd v g.hom) hbEtale hSndGEtale
   have hcXEtale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf (c ≫ e.inv) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf (c ≫ e.inv) :=
     have _ : IsIso e.inv := ⟨e.hom, e.inv_hom_id, e.hom_inv_id⟩
     MorphismProperty.RespectsIso.postcomp _ e.inv c hcEtale
   have hcommF : yoneda.map p ≫ v = (a ≫ pullback.snd v f.hom) ≫ f.hom := by
@@ -288,9 +290,9 @@ theorem setOf_isQuasiFiniteAt_eq_preimage_of_isPullback
           simpa only [Category.assoc] using hcY.symm
       _ = (c ≫ e.inv) ≫ f'.hom := by rw [← heInvSnd]; simp only [Category.assoc]
   -- local finite type of the two chart morphisms of schemes
-  have hpLFT : LocallyOfFiniteType (T.map p) :=
+  have hpLFT : AlgebraicGeometry.LocallyOfFiniteType (T.map p) :=
     hf U V (a ≫ pullback.snd v f.hom) v p hAEtale hvEtale hcommF
-  have _ : LocallyOfFiniteType (T.map pV') :=
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (T.map pV') :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hcharts hpLFT
   have hscheme : ∀ w : T.obj U',
       quasiFiniteAt (T.map pV') w ↔ quasiFiniteAt (T.map p) (T.map pU w) := fun w => by
@@ -300,10 +302,10 @@ theorem setOf_isQuasiFiniteAt_eq_preimage_of_isPullback
   ext x'
   simp only [Set.mem_ofPred_eq, Set.mem_preimage]
   -- a field-valued representative of `x'` on the chart `U'` of the fibre product
-  have hPull : IsAlgebraicSpace B S hS (pullback f.hom g.hom) :=
+  have hPull : IsAlgebraicSpace B S hS (Limits.pullback f.hom g.hom) :=
     isAlgebraicSpace_pullback B S hS f.hom g.hom X₀.property Y₁.property Y₀.property
   obtain ⟨z, hz⟩ :=
-    (surjective_iff_surjective_pointsMap B S hS (pullback f.hom g.hom) hPull U' c).mp hcSurj
+    (surjective_iff_surjective_pointsMap B S hS (Limits.pullback f.hom g.hom) hPull U' c).mp hcSurj
       (pointsMap B S hS X₁.obj e.hom x')
   obtain ⟨r, rfl⟩ := Quot.exists_rep z
   have hz' : pointsMap B S hS (yoneda.obj U') c (r.class B S hS (yoneda.obj U')) =
@@ -328,9 +330,9 @@ theorem setOf_isQuasiFiniteAt_eq_preimage_of_isPullback
               (r.class B S hS (yoneda.obj U')) := rfl
         have h₂ : pointsMap B S hS (yoneda.obj U') (c ≫ pullback.fst f.hom g.hom)
             (r.class B S hS (yoneda.obj U')) =
-            pointsMap B S hS (pullback f.hom g.hom) (pullback.fst f.hom g.hom)
+            pointsMap B S hS (Limits.pullback f.hom g.hom) (pullback.fst f.hom g.hom)
               (pointsMap B S hS (yoneda.obj U') c (r.class B S hS (yoneda.obj U'))) := rfl
-        have h₃ : pointsMap B S hS (pullback f.hom g.hom) (pullback.fst f.hom g.hom)
+        have h₃ : pointsMap B S hS (Limits.pullback f.hom g.hom) (pullback.fst f.hom g.hom)
             (pointsMap B S hS X₁.obj e.hom x') =
             pointsMap B S hS X₁.obj (e.hom ≫ pullback.fst f.hom g.hom) x' :=
           (congrFun (pointsMap_comp B S hS X₁.obj e.hom (pullback.fst f.hom g.hom)) x').symm
@@ -349,9 +351,9 @@ theorem setOf_isQuasiFiniteAt_eq_preimage_of_isPullback
       maps_to := by
         have h₁ : pointsMap B S hS (yoneda.obj U') (c ≫ e.inv)
             (r.class B S hS (yoneda.obj U')) =
-            pointsMap B S hS (pullback f.hom g.hom) e.inv
+            pointsMap B S hS (Limits.pullback f.hom g.hom) e.inv
               (pointsMap B S hS (yoneda.obj U') c (r.class B S hS (yoneda.obj U'))) := rfl
-        have h₂ : pointsMap B S hS (pullback f.hom g.hom) e.inv
+        have h₂ : pointsMap B S hS (Limits.pullback f.hom g.hom) e.inv
             (pointsMap B S hS X₁.obj e.hom x') =
             pointsMap B S hS X₁.obj (e.hom ≫ e.inv) x' :=
           (congrFun (pointsMap_comp B S hS X₁.obj e.hom e.inv) x').symm
@@ -360,7 +362,7 @@ theorem setOf_isQuasiFiniteAt_eq_preimage_of_isPullback
     change (T.map (r.value ≫ pU)) (IsLocalRing.closedPoint r.carrier) =
       T.map pU ((T.map r.value) (IsLocalRing.closedPoint r.carrier))
     rw [Functor.map_comp]
-    exact Scheme.Hom.comp_apply _ _ _
+    exact AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _
   rw [isQuasiFiniteAt_iff_quasiFiniteAt_of_chart B S hS X₁.property Y₁.property f'.hom x' chartF',
     isQuasiFiniteAt_iff_quasiFiniteAt_of_chart B S hS X₀.property Y₀.property f.hom _ chartF,
     hsource]
@@ -419,7 +421,7 @@ theorem finite_setOf_mapsTo_and_isQuasiFiniteAt
     (congrArg (FieldValuedPoint.class B S hS Y) hα).trans hpy
   -- the spectrum of a field is a one-point, hence compact, space
   have hKsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj K) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of py.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of py.carrier)))
   have hKcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj K) := inferInstance
   -- the first base change, along the field-valued point
   let AX : AlgebraicSpaces B S hS := ⟨X, hX⟩
@@ -455,11 +457,11 @@ theorem finite_setOf_mapsTo_and_isQuasiFiniteAt
     (surjective_iff_surjective_pointsMap B S hS P.obj P.property U a).mp hAsurj
   have haEtale := (isEtale_iff_presheaf_of_yoneda B S hS a).1 hAetale
   have hidK : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj K)) :=
     presheaf_etale_of_iso B S hS (Iso.refl (yoneda.obj K))
   have hidU : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj U)) :=
     presheaf_etale_of_iso B S hS (Iso.refl (yoneda.obj U))
   let m : U ⟶ K := yoneda.preimage (a ≫ pP.hom)
@@ -468,13 +470,13 @@ theorem finite_setOf_mapsTo_and_isQuasiFiniteAt
     isLocallyOfFiniteType_comp B S hS (isAlgebraicSpace_yoneda B S hS U) P.property
       AK.property a pP.hom (isLocallyOfFiniteType_of_isEtale B S hS P.property hAetale)
       hqPft.1
-  have hmLFT : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map m) :=
+  have hmLFT : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map m) :=
     hcompChart U K (𝟙 (yoneda.obj U)) (𝟙 (yoneda.obj K)) m hidU hidK (by rw [hm]; simp)
   have _ : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := by
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
     infer_instance
-  have _ : QuasiCompact ((BigFppfOver.toScheme B S hS).map m) :=
-    quasiCompact_of_compactSpace _
+  have _ : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map m) :=
+    AlgebraicGeometry.quasiCompact_of_compactSpace _
   have hfinite := finite_setOf_mapsTo_and_quasiFiniteAt ((BigFppfOver.toScheme B S hS).map m)
     (IsLocalRing.closedPoint py.carrier : (BigFppfOver.toScheme B S hS).obj K)
   refine (hfinite.image fun w => pointsMap B S hS (yoneda.obj U) (a ≫ qP.hom ≫ pF.hom)
@@ -526,3 +528,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

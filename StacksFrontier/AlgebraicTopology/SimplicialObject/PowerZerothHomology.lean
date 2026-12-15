@@ -206,7 +206,7 @@ end Stacks.SimplicialPower
 
 /-- The zeroth homology of the degreewise exterior power is the exterior power of the
 zeroth homology. -/
-public lemma nonempty_linearEquiv_homologyZero_extPowFunctor
+public lemma _root_.Stacks.nonempty_linearEquiv_homologyZero_extPowFunctor
     (B : Type u) [CommRing B] (X : SimplicialObject (ModuleCat.{u} B)) (k : ℕ) :
     Nonempty (
       (((AlgebraicTopology.alternatingFaceMapComplex (ModuleCat.{u} B)).obj

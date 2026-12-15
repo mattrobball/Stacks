@@ -129,7 +129,7 @@ instance isDenseSubsite_etaleLeftOverFunctor :
 /-- Composition with `w : W ⟶ X` is the identification `W_étale ≅ X_étale / W` followed by the
 forgetful functor of the slice. -/
 def smallEtaleComposeIsoEtaleLeftOverFunctor :
-    Scheme.Etale.smallEtaleCompose W.hom ≅ etaleLeftOverFunctor W ⋙ Over.forget W :=
+    AlgebraicGeometry.Scheme.Etale.smallEtaleCompose W.hom ≅ etaleLeftOverFunctor W ⋙ Over.forget W :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl)
 
 variable (Λ : Type r) [Ring Λ]
@@ -144,9 +144,9 @@ def etaleModuleInverseImageIsoConstantOfOverPullback
       ((smallEtaleTopology X).overPullback _ W).obj F) :
     (etaleModuleInverseImage.{u, r} Λ W.hom).obj F ≅
       (constantSheaf W.left.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)).obj M :=
-  letI : (Scheme.Etale.smallEtaleCompose W.hom).IsContinuous
+  letI : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose W.hom).IsContinuous
       W.left.smallEtaleTopology X.smallEtaleTopology :=
-    Scheme.Etale.smallEtaleCompose_isContinuous _
+    AlgebraicGeometry.Scheme.Etale.smallEtaleCompose_isContinuous _
   letI := Functor.isContinuous_comp (etaleLeftOverFunctor W) (Over.forget W)
     W.left.smallEtaleTopology ((smallEtaleTopology X).over W) X.smallEtaleTopology
   (etaleModuleInverseImageRestrictionIso.{u, r} Λ W.hom).app F ≪≫

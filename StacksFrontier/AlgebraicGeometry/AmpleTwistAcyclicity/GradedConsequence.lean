@@ -35,7 +35,7 @@ namespace Stacks.AlgebraicGeometry.GradedProperCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable {X : Scheme.{u}}
-  {𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
+  {𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
 
 /-- Let `A` be a Noetherian ring, `B` a finitely generated graded `A`-algebra, `f : X ⟶ Spec A`
 proper, and `F` a quasi-coherent graded `𝓑`-module of finite type. For `L` an ample invertible
@@ -49,17 +49,17 @@ theorem exists_isZero_pieceTwistCohomology'
     (A : Type u) [CommRing A] [IsNoetherianRing A] {B : Type u} [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] [Algebra.FiniteType A B]
     (f : X ⟶ Spec (.of A)) [IsProper f]
-    (F : _root_.SheafOfModules.GradedModule 𝓑)
+    (F : SheafOfModules.GradedModule 𝓑)
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (hft : Stacks.Coherent.IsFiniteTypeOnAffine F)
     (L : X.Modules) [IsInvertibleModule X L] (hL : IsAmple X L)
     {X' : Scheme.{u}} (f' : X' ⟶ Spec (.of B)) [IsProper f']
     (π : X' ⟶ X) [_root_.AlgebraicGeometry.IsAffineHom π]
-    (F' : X'.Modules) [F'.IsCoherent]
+    (F' : X'.Modules) [(Root.SheafOfModules.IsCoherent F')]
     (hcmp : ∀ p d : ℕ,
       IsZero ((ModuleCat.restrictScalars f'.appTop.hom).obj
           (cohomologyOf X' p
-            (tensorModules X' F'
+            (RelativeVeryAmple.tensorModules X' F'
               (tensorPowModule X' (Stacks.AmpleLocallyClosed.pullbackModule π L) (d : ℤ))))) →
         ∀ n : ℤ, IsZero (cohomologyOf X p (pieceTwist F L n (d : ℤ)))) :
     ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ∀ p : ℕ, 0 < p → ∀ n : ℤ,

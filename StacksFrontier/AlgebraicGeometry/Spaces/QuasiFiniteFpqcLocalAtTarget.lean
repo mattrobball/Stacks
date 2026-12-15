@@ -43,15 +43,17 @@ the base.
 * [Stacks Project, Tag 041L](https://stacks.math.columbia.edu/tag/041L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0427**, the locally quasi-finite case.  Local quasi-finiteness of a morphism of
 algebraic spaces over `S` is local on the base for the fpqc topology of Stacks 03YH. -/
@@ -61,11 +63,11 @@ instance isLocallyQuasiFinite_isLocalAtTarget_fpqc :
       (fun ⦃X Y : AlgebraicSpaces B S hS⦄ (f : X ⟶ Y) => IsLocallyQuasiFinite B S hS f.hom)
       (Topology.precoverage.{u, v} .fpqc B S hS) := by
   have := MorphismProperty.IsStableUnderComposition.inf
-    (P := (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}))
-    (Q := (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+    (P := (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+    (Q := (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
   have := MorphismProperty.IsStableUnderBaseChange.inf
-    (P := (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}))
-    (Q := (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+    (P := (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+    (Q := (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
   exact isLocalAtTarget_fpqc_of_schemes B S hS _
     locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget
     fun g hg => have := hg; locallyQuasiFinite_of_etale g
@@ -103,3 +105,4 @@ instance isQuasiFinite_isLocalAtTarget_fppf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

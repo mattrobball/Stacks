@@ -113,7 +113,7 @@ trivialisation of the restriction of a module to the exceptional fibre extends t
 trivialisation over a neighbourhood of it. -/
 theorem exists_isIso_restrictFunctor_map_of_isIso_pullback_isClosedImmersion (i : Z ⟶ X)
     [AlgebraicGeometry.IsClosedImmersion i] {F G : X.Modules} [F.IsFiniteType]
-    [hG : _root_.SheafOfModules.IsCoherent G]
+    [hG : Root.SheafOfModules.IsCoherent G]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) F]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) G]
     (α : F ⟶ G) (h : IsIso ((Scheme.Modules.pullback i).map α)) :
@@ -139,7 +139,7 @@ theorem exists_isIso_restrictFunctor_map_of_isIso_pullback_of_isLocallyNoetheria
     (α : F ⟶ G) (h : IsIso ((Scheme.Modules.pullback i).map α)) :
     ∃ U : X.Opens, Set.range i.base ⊆ (U : Set X) ∧
       IsIso ((Scheme.Modules.restrictFunctor U.ι).map α) := by
-  have hF : _root_.SheafOfModules.IsCoherent F := inferInstance
+  have hF : Root.SheafOfModules.IsCoherent F := inferInstance
   have : F.IsFiniteType := hF.isFiniteType
   exact exists_isIso_restrictFunctor_map_of_isIso_pullback_isClosedImmersion i α h
 

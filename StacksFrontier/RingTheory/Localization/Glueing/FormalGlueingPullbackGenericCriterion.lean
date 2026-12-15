@@ -23,6 +23,7 @@ comparison `K ≅ N ×_Q P`.  In particular `T` is bijective as soon as the gene
 * [Stacks Project, Tag 05ER](https://stacks.math.columbia.edu/tag/05ER)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TensorProduct
@@ -117,3 +118,4 @@ theorem bijective_of_isFibreProduct_transport (N : ModuleCat.{max u v w} R)
 end FormalGlueing
 
 end
+end Stacks

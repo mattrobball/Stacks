@@ -57,7 +57,7 @@ variable {X : Type u} [TopologicalSpace X]
 abbrev SH (A : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)) :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O) ⥤
       SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O) :=
-  internalHomSecondFunctor.{u, u, u, u} (Opens.grothendieckTopology X) O A
+  Stacks.SheafOfModules.InternalHom.internalHomSecondFunctor.{u, u, u, u} (Opens.grothendieckTopology X) O A
 
 /-- The complex `𝓗om(A, K^•)`. -/
 abbrev cx (A : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O))

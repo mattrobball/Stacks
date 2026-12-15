@@ -52,9 +52,10 @@ expensive conversion.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -63,8 +64,9 @@ attribute [local implicit_reducible] AlgebraicGeometry.Space.pushforwardAlgebra
   AlgebraicGeometry.Space.AlgebraSheaf.ofHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section PointChart
 
@@ -118,7 +120,7 @@ theorem pointSectionsIso_hom_apply (T : BigFppfOver B S hS) (x : X.obj.obj (op T
             (relativelyRepresentable_specPointOver B S hS T x) V)).app
         ((sheafCompose _ (forget CommRingCat.{u})).obj
           (smallEtaleRingedTopos B S hS (specPointOver B S hS T x).left).O) w :=
-  (Sheaf.hom_congr_app_apply (smallEtaleRingedToposHom_representableRing_forget B S hS
+  (CategoryTheory.Sheaf.hom_congr_app_apply (smallEtaleRingedToposHom_representableRing_forget B S hS
       (specPointOver B S hS T x).hom (relativelyRepresentable_specPointOver B S hS T x)
       (smallEtaleRingedTopos B S hS (specPointOver B S hS T x).left).O) (op V) w).trans
     (directImageChartProjection_smallEtaleRingedToposHom_representable B S hS
@@ -219,7 +221,7 @@ theorem directImageChartProjection_pushforwardAlgMap_eqToHom {A : AlgebraicSpace
     (indexOfChartDiagram B S hS y ⟨Uc, V, g, hg⟩)
     (indexOfChartDiagram B S hS P ⟨UA, Uc, a, ha⟩) z).trans ?_
   exact congrArg (fun m => (forget CommRingCat.{u}).map
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op)
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op)
       ((directImageChartProjection B S hS y V (indexOfChartDiagram B S hS y ⟨Uc, V, g, hg⟩)).app
         ((sheafCompose _ (forget CommRingCat.{u})).obj (smallEtaleRingedTopos B S hS Y).O) z))
     (chartBaseChangeMap_indexOfChartDiagram B S hS P ⟨UA, Uc, a, ha⟩)
@@ -411,3 +413,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

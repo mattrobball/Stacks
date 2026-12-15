@@ -44,6 +44,7 @@ flatness and surjectivity give exactness at `G^{(π ^ ℓ)}`.
 * [Stacks Project, Tag 0GY4](https://stacks.math.columbia.edu/tag/0GY4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Polynomial TensorProduct CategoryTheory CategoryTheory.Limits
@@ -52,6 +53,7 @@ open Polynomial TensorProduct CategoryTheory CategoryTheory.Limits
 universe u v
 
 namespace AlgebraicGeometry.MultiplicativeDeformation
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A]
 
@@ -221,32 +223,32 @@ lemma isogeny_isMonHom :
 this as `AlgebraicGeometry.braidedAlgSpec`, but instance search does not find that instance for
 the ring `CommRingCat.of A`, so it is recorded here in the form the construction below needs. -/
 @[instance_reducible]
-noncomputable def algSpecMonoidal : (algSpec (CommRingCat.of A)).Monoidal :=
-  (braidedAlgSpec (R := CommRingCat.of A)).toMonoidal
+noncomputable def algSpecMonoidal : (AlgebraicGeometry.algSpec (CommRingCat.of A)).Monoidal :=
+  (AlgebraicGeometry.braidedAlgSpec (R := CommRingCat.of A)).toMonoidal
 
 attribute [local instance] algSpecMonoidal
 
 /-- The group scheme `G^{(π)} = Spec A[x, 1/(πx + 1)]` over `Spec A`, with the group law
 `x + y = πxy + x + y` on points. -/
-noncomputable def groupScheme (π : A) : Grp (Over (Spec (.of A))) :=
+noncomputable def groupScheme (π : A) : Grp (Over (AlgebraicGeometry.Spec (.of A))) :=
   letI := coordinateGrpObj π
-  { X := (Spec (.of (coordinateRing π))).asOver (Spec (.of A))
+  { X := (AlgebraicGeometry.Spec (.of (coordinateRing π))).asOver (AlgebraicGeometry.Spec (.of A))
     grp := by
-      change GrpObj ((algSpec (.of A)).obj (Opposite.op (CommAlgCat.of A (coordinateRing π))))
-      exact ((algSpec (.of A)).mapGrp.obj
+      change GrpObj ((AlgebraicGeometry.algSpec (.of A)).obj (Opposite.op (CommAlgCat.of A (coordinateRing π))))
+      exact ((AlgebraicGeometry.algSpec (.of A)).mapGrp.obj
         ⟨Opposite.op (CommAlgCat.of A (coordinateRing π))⟩).grp }
 
 /-- The multiplication of `G^{(π)}` is, under the canonical affine fibre-product isomorphism,
 the morphism dual to the comultiplication. -/
 lemma groupScheme_mul (π : A) :
     (MonObj.mul (X := (groupScheme π).X)).left =
-      (pullbackSpecIso A (coordinateRing π) (coordinateRing π)).hom ≫
-        Spec.map (CommRingCat.ofHom (comultiplication π).toRingHom) := by
+      (AlgebraicGeometry.pullbackSpecIso A (coordinateRing π) (coordinateRing π)).hom ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (comultiplication π).toRingHom) := by
   let := coordinateGrpObj π
-  change (Functor.LaxMonoidal.μ (algSpec (.of A)) _ _ ≫
-    (algSpec (.of A)).map (MonObj.mul (X := Opposite.op
+  change (Functor.LaxMonoidal.μ (AlgebraicGeometry.algSpec (.of A)) _ _ ≫
+    (AlgebraicGeometry.algSpec (.of A)).map (MonObj.mul (X := Opposite.op
       (CommAlgCat.of A (coordinateRing π))))).left = _
-  rw [Over.comp_left, μ_algSpec_left, algSpec_map_left]
+  rw [Over.comp_left, AlgebraicGeometry.μ_algSpec_left, AlgebraicGeometry.algSpec_map_left]
   congr 2
   exact congrArg CommRingCat.ofHom (congrArg AlgHom.toRingHom (coordinateGrpObj_mul π))
 
@@ -274,17 +276,17 @@ private lemma coordinateGrpObj_one (π : A) :
 /-- The point of `algSpec` given by a morphism out of the unit is the spectrum of its dual. -/
 private lemma ε_comp_algSpec_map_left {B : Type u} [CommRing B] [Algebra A B]
     (f : 𝟙_ (CommAlgCat.{u} A)ᵒᵖ ⟶ Opposite.op (CommAlgCat.of A B)) :
-    (Functor.LaxMonoidal.ε (algSpec (.of A)) ≫ (algSpec (.of A)).map f).left =
-      Spec.map (CommRingCat.ofHom f.unop.hom.toRingHom) := by
-  rw [Over.comp_left, ε_algSpec_left]
+    (Functor.LaxMonoidal.ε (AlgebraicGeometry.algSpec (.of A)) ≫ (AlgebraicGeometry.algSpec (.of A)).map f).left =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom f.unop.hom.toRingHom) := by
+  rw [Over.comp_left, AlgebraicGeometry.ε_algSpec_left]
   refine (Category.id_comp _).trans ?_
-  rw [algSpec_map_left]
+  rw [AlgebraicGeometry.algSpec_map_left]
   rfl
 
 /-- The unit of `G^{(π)}` is the morphism dual to the counit. -/
 lemma groupScheme_one (π : A) :
     (MonObj.one (X := (groupScheme π).X)).left =
-      Spec.map (CommRingCat.ofHom (coordinateCounit π).toRingHom) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (coordinateCounit π).toRingHom) := by
   let := coordinateGrpObj π
   refine (ε_comp_algSpec_map_left
     (MonObj.one (X := Opposite.op (CommAlgCat.of A (coordinateRing π))))).trans ?_
@@ -372,18 +374,18 @@ noncomputable def isogenyGroupSchemeHom :
   letI := coordinateGrpObj (ζ - 1)
   letI := coordinateGrpObj ((ζ - 1) ^ ℓ)
   letI := isogeny_isMonHom ℓ ζ hsplit
-  exact (algSpec (.of A)).mapGrp.map
+  exact (AlgebraicGeometry.algSpec (.of A)).mapGrp.map
     (Grp.ofHom (CommAlgCat.ofHom (isogeny ℓ ζ hsplit)).op)
 
 /-- The morphism `f` of group schemes is dual to the map `isogeny` of coordinate rings. -/
 lemma isogenyGroupSchemeHom_left :
     (isogenyGroupSchemeHom ℓ ζ hsplit).hom.hom.left =
-      Spec.map (CommRingCat.ofHom (isogeny ℓ ζ hsplit).toRingHom) := rfl
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (isogeny ℓ ζ hsplit).toRingHom) := rfl
 
 private lemma isogenyGroupSchemeHom_flat_surjective :
-    Flat (isogenyGroupSchemeHom ℓ ζ hsplit).hom.hom.left ∧
-      Surjective (isogenyGroupSchemeHom ℓ ζ hsplit).hom.hom.left :=
-  (flat_and_surjective_SpecMap_iff
+    AlgebraicGeometry.Flat (isogenyGroupSchemeHom ℓ ζ hsplit).hom.hom.left ∧
+      AlgebraicGeometry.Surjective (isogenyGroupSchemeHom ℓ ζ hsplit).hom.hom.left :=
+  (AlgebraicGeometry.flat_and_surjective_SpecMap_iff
       (CommRingCat.ofHom (isogeny ℓ ζ hsplit).toRingHom)).mpr
     (isogeny_faithfullyFlat ℓ ζ hsplit)
 
@@ -393,9 +395,9 @@ private lemma constantComponentOver_left (j : Multiplicative (ZMod ℓ)) :
       pullback.lift
         (f := terminal.from
           (constantSchemeOverIntegers.{u, 0} (Multiplicative (ZMod ℓ))))
-        (g := terminal.from (Spec (.of A)))
-        (terminal.from (Spec (.of A)) ≫ Sigma.ι (fun _ : Multiplicative (ZMod ℓ) =>
-          ⊤_ Scheme.{u}) j) (𝟙 _) (by simp) := by
+        (g := terminal.from (AlgebraicGeometry.Spec (.of A)))
+        (terminal.from (AlgebraicGeometry.Spec (.of A)) ≫ Sigma.ι (fun _ : Multiplicative (ZMod ℓ) =>
+          ⊤_ AlgebraicGeometry.Scheme.{u}) j) (𝟙 _) (by simp) := by
   apply pullback.hom_ext <;> simp [constantComponentOver, Over.mapPullbackAdj]
 
 section
@@ -411,8 +413,8 @@ set_option backward.isDefEq.respectTransparency false
 private noncomputable def constantComponentsIsColimit :
     IsColimit (Cofan.mk _ (fun j : Multiplicative (ZMod ℓ) =>
       (constantComponentOver (A := A) ℓ j).left)) := by
-  let S := Spec (CommRingCat.of A)
-  let T := ⊤_ Scheme.{u}
+  let S := AlgebraicGeometry.Spec (CommRingCat.of A)
+  let T := ⊤_ AlgebraicGeometry.Scheme.{u}
   let C := constantSchemeOverIntegersObj.{u, 0} (Multiplicative (ZMod ℓ))
   have hu := FinitaryPreExtensive.isUniversal_finiteCoproducts
     (coproductIsCoproduct (fun _ : Multiplicative (ZMod ℓ) => T))
@@ -428,8 +430,8 @@ private noncomputable def constantComponentsIsColimit :
   · intro j
     simp [constantComponentOver_left, C, S]
 
-private lemma constantComponents_hom_ext {Y : Over (Spec (.of A))}
-    {f g : (constantGroupScheme (Multiplicative (ZMod ℓ)) (Spec (.of A))).X ⟶ Y}
+private lemma constantComponents_hom_ext {Y : Over (AlgebraicGeometry.Spec (.of A))}
+    {f g : (constantGroupScheme (Multiplicative (ZMod ℓ)) (AlgebraicGeometry.Spec (.of A))).X ⟶ Y}
     (h : ∀ j, constantComponentOver ℓ j ≫ f = constantComponentOver ℓ j ≫ g) : f = g := by
   apply Over.OverMorphism.ext
   apply Cofan.IsColimit.hom_ext (constantComponentsIsColimit (A := A) ℓ)
@@ -439,8 +441,8 @@ private lemma constantComponents_hom_ext {Y : Over (Spec (.of A))}
 omit [NeZero ℓ] in
 private lemma constantComponentOver_eq (j : Multiplicative (ZMod ℓ)) :
     constantComponentOver (A := A) ℓ j =
-      Functor.LaxMonoidal.ε (Over.pullback (terminal.from (Spec (.of A)))) ≫
-        (Over.pullback (terminal.from (Spec (.of A)))).map
+      Functor.LaxMonoidal.ε (Over.pullback (terminal.from (AlgebraicGeometry.Spec (.of A)))) ≫
+        (Over.pullback (terminal.from (AlgebraicGeometry.Spec (.of A)))).map
           (constantComponent.{u, 0} (Multiplicative (ZMod ℓ)) j) := by
   apply Over.OverMorphism.ext
   apply pullback.hom_ext <;>
@@ -451,41 +453,41 @@ product. -/
 private lemma lift_ε_map_comp_mul {C D : Type*} [Category C] [Category D]
     [CartesianMonoidalCategory C] [CartesianMonoidalCategory D] (F : C ⥤ D) [F.Monoidal]
     {M : C} [MonObj M] (a b : 𝟙_ C ⟶ M) :
-    lift (Functor.LaxMonoidal.ε F ≫ F.map a) (Functor.LaxMonoidal.ε F ≫ F.map b) ≫
+    CategoryTheory.CartesianMonoidalCategory.lift (Functor.LaxMonoidal.ε F ≫ F.map a) (Functor.LaxMonoidal.ε F ≫ F.map b) ≫
         (Functor.LaxMonoidal.μ F M M ≫ F.map MonObj.mul) =
-      Functor.LaxMonoidal.ε F ≫ F.map (lift a b ≫ MonObj.mul) := by
+      Functor.LaxMonoidal.ε F ≫ F.map (CategoryTheory.CartesianMonoidalCategory.lift a b ≫ MonObj.mul) := by
   rw [← comp_lift, Category.assoc, ← Functor.OplaxMonoidal.lift_δ, Category.assoc,
     Functor.Monoidal.δ_μ_assoc, ← F.map_comp]
 
 omit [NeZero ℓ] in
 private lemma constantComponentOver_mul (i j : Multiplicative (ZMod ℓ)) :
-    lift (constantComponentOver (A := A) ℓ i) (constantComponentOver ℓ j) ≫
+    CategoryTheory.CartesianMonoidalCategory.lift (constantComponentOver (A := A) ℓ i) (constantComponentOver ℓ j) ≫
       MonObj.mul = constantComponentOver ℓ (i * j) := by
-  let F := Over.pullback (terminal.from (Spec (.of A)))
+  let F := Over.pullback (terminal.from (AlgebraicGeometry.Spec (.of A)))
   let C := constantSchemeOverIntegersObj.{u, 0} (Multiplicative (ZMod ℓ))
   let c := constantComponent.{u, 0} (Multiplicative (ZMod ℓ))
-  have hc : lift (c i) (c j) ≫ MonObj.mul = c (i * j) :=
+  have hc : CategoryTheory.CartesianMonoidalCategory.lift (c i) (c j) ≫ MonObj.mul = c (i * j) :=
     (constantGroupSchemeStructure.{u, 0} (Multiplicative (ZMod ℓ))).property i j
   rw [constantComponentOver_eq, constantComponentOver_eq, constantComponentOver_eq]
-  change lift (Functor.LaxMonoidal.ε F ≫ F.map (c i))
+  change CategoryTheory.CartesianMonoidalCategory.lift (Functor.LaxMonoidal.ε F ≫ F.map (c i))
     (Functor.LaxMonoidal.ε F ≫ F.map (c j)) ≫
       (Functor.LaxMonoidal.μ F C C ≫ F.map MonObj.mul) = _
   rw [lift_ε_map_comp_mul, hc]
 
 private noncomputable def constantComponentPairsIsColimit :
     IsColimit (Cofan.mk _ (fun p : Multiplicative (ZMod ℓ) × Multiplicative (ZMod ℓ) =>
-      (lift (constantComponentOver (A := A) ℓ p.1) (constantComponentOver ℓ p.2)).left)) := by
-  let C := (constantGroupScheme (Multiplicative (ZMod ℓ)) (Spec (.of A))).X
+      (CategoryTheory.CartesianMonoidalCategory.lift (constantComponentOver (A := A) ℓ p.1) (constantComponentOver ℓ p.2)).left)) := by
+  let C := (constantGroupScheme (Multiplicative (ZMod ℓ)) (AlgebraicGeometry.Spec (.of A))).X
   have hu := FinitaryPreExtensive.isUniversal_finiteCoproducts
     (constantComponentsIsColimit (A := A) ℓ)
   have hP : ∀ (_ _ : Multiplicative (ZMod ℓ)),
-      IsPullback (𝟙 (Spec (.of A))) (𝟙 (Spec (.of A)))
-        (𝟙 (Spec (.of A))) (𝟙 (Spec (.of A))) :=
+      IsPullback (𝟙 (AlgebraicGeometry.Spec (.of A))) (𝟙 (AlgebraicGeometry.Spec (.of A)))
+        (𝟙 (AlgebraicGeometry.Spec (.of A))) (𝟙 (AlgebraicGeometry.Spec (.of A))) :=
     fun _ _ => IsPullback.of_vert_isIso ⟨rfl⟩
   apply Nonempty.some
   refine hu.nonempty_isColimit_prod_of_isPullback hu
     (fun _ => 𝟙 _) (fun _ => 𝟙 _) C.hom C.hom
-    (q₁ := fun _ _ => 𝟙 (Spec (.of A))) (q₂ := fun _ _ => 𝟙 (Spec (.of A)))
+    (q₁ := fun _ _ => 𝟙 (AlgebraicGeometry.Spec (.of A))) (q₂ := fun _ _ => 𝟙 (AlgebraicGeometry.Spec (.of A)))
     hP
     (IsPullback.of_hasPullback C.hom C.hom) (Iso.refl _) ?_ ?_ ?_ ?_
   · exact fun i => Over.w (constantComponentOver ℓ i)
@@ -498,7 +500,7 @@ private noncomputable def constantComponentPairsIsColimit :
 isomorphism. This is the Mathlib instance `AlgebraicGeometry.instIsIsoSigmaSpec` with the index
 type allowed to live in a universe of its own. -/
 private lemma sigmaSpec_isIso {ι : Type} [Finite ι] (R : ι → CommRingCat.{u}) :
-    IsIso (sigmaSpec R) := by
+    IsIso (AlgebraicGeometry.sigmaSpec R) := by
   let c := Fan.mk (CommRingCat.of (∀ i, R i))
     (fun i => CommRingCat.ofHom (Pi.evalRingHom (fun i => R i) i))
   have hc : IsLimit c := Fan.IsLimit.mk _
@@ -510,10 +512,10 @@ private lemma sigmaSpec_isIso {ι : Type} [Finite ι] (R : ι → CommRingCat.{u
       intro x
       funext i
       exact congrArg (fun f : s.pt ⟶ R i => f.hom x) (hm i))
-  have he : sigmaSpec R =
+  have he : AlgebraicGeometry.sigmaSpec R =
       (colimit.isoColimitCocone ⟨_,
         (IsColimit.precomposeHomEquiv Discrete.natIsoFunctor.symm _).symm (isColimitOfPreserves
-          Scheme.Spec (Fan.IsLimit.op hc))⟩).hom := by
+          AlgebraicGeometry.Scheme.Spec (Fan.IsLimit.op hc))⟩).hom := by
     ext1
     simp
     rfl
@@ -522,43 +524,43 @@ private lemma sigmaSpec_isIso {ι : Type} [Finite ι] (R : ι → CommRingCat.{u
 
 omit hζ hsplit in
 private lemma exists_constantSchemeIsoSpecPi :
-    ∃ σ : (constantGroupScheme (Multiplicative (ZMod ℓ)) (Spec (.of A))).X ≅
-        (Spec (.of (ZMod ℓ → A))).asOver (Spec (.of A)),
+    ∃ σ : (constantGroupScheme (Multiplicative (ZMod ℓ)) (AlgebraicGeometry.Spec (.of A))).X ≅
+        (AlgebraicGeometry.Spec (.of (ZMod ℓ → A))).asOver (AlgebraicGeometry.Spec (.of A)),
       ∀ j : Multiplicative (ZMod ℓ),
         (constantComponentOver (A := A) ℓ j).left ≫
             (σ.hom.left :
-              (constantGroupScheme (Multiplicative (ZMod ℓ)) (Spec (.of A))).X.left ⟶
-                Spec (CommRingCat.of (ZMod ℓ → A))) =
-          Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun _ : ZMod ℓ => A) j.toAdd)) := by
+              (constantGroupScheme (Multiplicative (ZMod ℓ)) (AlgebraicGeometry.Spec (.of A))).X.left ⟶
+                AlgebraicGeometry.Spec (CommRingCat.of (ZMod ℓ → A))) =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun _ : ZMod ℓ => A) j.toAdd)) := by
   let e := (constantComponentsIsColimit (A := A) ℓ).coconePointUniqueUpToIso
-    (coproductIsCoproduct (fun _ : Multiplicative (ZMod ℓ) => Spec (.of A)))
-  obtain ⟨g, hg⟩ : ∃ g : (∐ fun _ : Multiplicative (ZMod ℓ) => Spec (CommRingCat.of A)) ≅
-      Spec (CommRingCat.of (ZMod ℓ → A)),
-      g.hom = sigmaSpec (fun _ : Multiplicative (ZMod ℓ) => CommRingCat.of A) :=
-    ⟨@asIso _ _ _ _ (sigmaSpec (fun _ : Multiplicative (ZMod ℓ) => CommRingCat.of A))
+    (coproductIsCoproduct (fun _ : Multiplicative (ZMod ℓ) => AlgebraicGeometry.Spec (.of A)))
+  obtain ⟨g, hg⟩ : ∃ g : (∐ fun _ : Multiplicative (ZMod ℓ) => AlgebraicGeometry.Spec (CommRingCat.of A)) ≅
+      AlgebraicGeometry.Spec (CommRingCat.of (ZMod ℓ → A)),
+      g.hom = AlgebraicGeometry.sigmaSpec (fun _ : Multiplicative (ZMod ℓ) => CommRingCat.of A) :=
+    ⟨@asIso _ _ _ _ (AlgebraicGeometry.sigmaSpec (fun _ : Multiplicative (ZMod ℓ) => CommRingCat.of A))
       (sigmaSpec_isIso _), rfl⟩
   have hcomp : ∀ j : Multiplicative (ZMod ℓ),
       (constantComponentOver (A := A) ℓ j).left ≫ (e ≪≫ g).hom =
-        Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun _ : ZMod ℓ => A) j.toAdd)) := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun _ : ZMod ℓ => A) j.toAdd)) := by
     intro j
     have he : (constantComponentOver (A := A) ℓ j).left ≫ e.hom =
-        Sigma.ι (fun _ : Multiplicative (ZMod ℓ) => Spec (.of A)) j :=
+        Sigma.ι (fun _ : Multiplicative (ZMod ℓ) => AlgebraicGeometry.Spec (.of A)) j :=
       (constantComponentsIsColimit (A := A) ℓ).comp_coconePointUniqueUpToIso_hom _ ⟨j⟩
     refine Eq.trans (Category.assoc _ _ _).symm ?_
     rw [he, hg]
-    exact ι_sigmaSpec (fun _ : Multiplicative (ZMod ℓ) => CommRingCat.of A) j
+    exact AlgebraicGeometry.ι_sigmaSpec (fun _ : Multiplicative (ZMod ℓ) => CommRingCat.of A) j
   refine ⟨Over.isoMk (e ≪≫ g) ?_, ?_⟩
   · apply Cofan.IsColimit.hom_ext (constantComponentsIsColimit (A := A) ℓ)
     intro j
     have hw : (constantComponentOver (A := A) ℓ j).left ≫
-        ((e ≪≫ g).hom ≫ Spec.map (CommRingCat.ofHom (algebraMap A (ZMod ℓ → A)))) =
+        ((e ≪≫ g).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (ZMod ℓ → A)))) =
         (constantComponentOver (A := A) ℓ j).left ≫
-          (constantGroupScheme (Multiplicative (ZMod ℓ)) (Spec (.of A))).X.hom := by
-      rw [← Category.assoc, hcomp j, ← Spec.map_comp]
+          (constantGroupScheme (Multiplicative (ZMod ℓ)) (AlgebraicGeometry.Spec (.of A))).X.hom := by
+      rw [← Category.assoc, hcomp j, ← AlgebraicGeometry.Spec.map_comp]
       have hc : (CommRingCat.ofHom (algebraMap A (ZMod ℓ → A))) ≫
           CommRingCat.ofHom (Pi.evalRingHom (fun _ : ZMod ℓ => A) j.toAdd) =
           𝟙 (CommRingCat.of A) := rfl
-      rw [hc, Spec.map_id]
+      rw [hc, AlgebraicGeometry.Spec.map_id]
       exact (Over.w (constantComponentOver (A := A) ℓ j)).symm
     exact hw
   · exact hcomp
@@ -567,7 +569,7 @@ open scoped CategoryTheory.MonObj
 
 /-- A point `f` of a group object with `f * f = f` is the unit. -/
 private lemma eq_one_of_lift_mul_eq {C : Type*} [Category C] [CartesianMonoidalCategory C]
-    {M : C} [GrpObj M] (f : 𝟙_ C ⟶ M) (h : lift f f ≫ MonObj.mul = f) : f = MonObj.one := by
+    {M : C} [GrpObj M] (f : 𝟙_ C ⟶ M) (h : CategoryTheory.CartesianMonoidalCategory.lift f f ≫ MonObj.mul = f) : f = MonObj.one := by
   have he : f = 1 := mul_left_cancel ((by simpa only [Hom.mul_def] using h : f * f = f).trans
     (mul_one _).symm)
   simpa only [Hom.one_def, toUnit_unit, Category.id_comp] using he
@@ -585,16 +587,16 @@ private lemma pointAlgHom_generator (π : A) (x : DeformedPoint π A) :
   congrArg DeformedPoint.coord (pointAlgHom_spec π x)
 
 private noncomputable def pointSection (π : A) (x : DeformedPoint π A) :
-    𝟙_ (Over (Spec (.of A))) ⟶ (groupScheme π).X :=
-  Functor.LaxMonoidal.ε (algSpec (.of A)) ≫
-    (algSpec (.of A)).map (CommAlgCat.ofHom (pointAlgHom π x)).op
+    𝟙_ (Over (AlgebraicGeometry.Spec (.of A))) ⟶ (groupScheme π).X :=
+  Functor.LaxMonoidal.ε (AlgebraicGeometry.algSpec (.of A)) ≫
+    (AlgebraicGeometry.algSpec (.of A)).map (CommAlgCat.ofHom (pointAlgHom π x)).op
 
 private lemma pointSection_mul (π : A) (x y : DeformedPoint π A) :
-    lift (pointSection π x) (pointSection π y) ≫ MonObj.mul = pointSection π (x + y) := by
+    CategoryTheory.CartesianMonoidalCategory.lift (pointSection π x) (pointSection π y) ≫ MonObj.mul = pointSection π (x + y) := by
   let := coordinateGrpObj π
   let sx := (CommAlgCat.ofHom (pointAlgHom π x)).op
   let sy := (CommAlgCat.ofHom (pointAlgHom π y)).op
-  have hxy : lift sx sy ≫ MonObj.mul = (CommAlgCat.ofHom (pointAlgHom π (x + y))).op := by
+  have hxy : CategoryTheory.CartesianMonoidalCategory.lift sx sy ≫ MonObj.mul = (CommAlgCat.ofHom (pointAlgHom π (x + y))).op := by
     apply Quiver.Hom.unop_inj
     apply CommAlgCat.hom_ext
     apply (pointOfAlgHom_bijective π A).injective
@@ -605,15 +607,15 @@ private lemma pointSection_mul (π : A) (x y : DeformedPoint π A) :
             pointOfAlgHom π (pointAlgHom π (x + y))
     rw [coordinateGrpObj_mul, pointOfAlgHom_comp_comultiplication,
       pointAlgHom_spec, pointAlgHom_spec, pointAlgHom_spec]
-  let F := algSpec (CommRingCat.of A)
-  change lift (Functor.LaxMonoidal.ε F ≫ F.map sx)
+  let F := AlgebraicGeometry.algSpec (CommRingCat.of A)
+  change CategoryTheory.CartesianMonoidalCategory.lift (Functor.LaxMonoidal.ε F ≫ F.map sx)
     (Functor.LaxMonoidal.ε F ≫ F.map sy) ≫
     (Functor.LaxMonoidal.μ F _ _ ≫ F.map MonObj.mul) = _
   rw [lift_ε_map_comp_mul, hxy]
   rfl
 
 private lemma pointSection_zero (π : A) :
-    pointSection π 0 = (MonObj.one : 𝟙_ (Over (Spec (.of A))) ⟶ (groupScheme π).X) := by
+    pointSection π 0 = (MonObj.one : 𝟙_ (Over (AlgebraicGeometry.Spec (.of A))) ⟶ (groupScheme π).X) := by
   exact eq_one_of_lift_mul_eq _ (by simpa only [zero_add] using pointSection_mul π 0 0)
 
 omit [NeZero ℓ] in
@@ -623,7 +625,7 @@ private lemma constantComponentOver_one :
     (by simpa only [one_mul] using constantComponentOver_mul (A := A) ℓ 1 1)
 
 private noncomputable def constantPointsMap :
-    (constantGroupScheme (Multiplicative (ZMod ℓ)) (Spec (.of A))).X ⟶
+    (constantGroupScheme (Multiplicative (ZMod ℓ)) (AlgebraicGeometry.Spec (.of A))).X ⟶
       (groupScheme (ζ - 1)).X :=
   Over.homMk ((constantComponentsIsColimit (A := A) ℓ).desc (Cofan.mk _
     (fun j => (pointSection (ζ - 1) (constantPoint ℓ ζ hζ j.toAdd)).left))) (by
@@ -643,7 +645,7 @@ private lemma constantComponentOver_pointsMap (j : Multiplicative (ZMod ℓ)) :
 /-- The closed immersion of the constant group scheme of `ℤ/ℓℤ` over `Spec A` into
 `G^{(ζ - 1)}` which sends the component indexed by `i` to the point `σ_i`. -/
 private noncomputable def constantPointsGroupHom :
-    constantGroupScheme (Multiplicative (ZMod ℓ)) (Spec (.of A)) ⟶ groupScheme (ζ - 1) := by
+    constantGroupScheme (Multiplicative (ZMod ℓ)) (AlgebraicGeometry.Spec (.of A)) ⟶ groupScheme (ζ - 1) := by
   refine Grp.homMk'' (constantPointsMap ℓ ζ hζ) ?_ ?_
   · rw [← constantComponentOver_one, constantComponentOver_pointsMap]
     have hz : constantPoint ℓ ζ hζ (0 : ZMod ℓ) = 0 := by ext; simp [sigmaPoint]
@@ -668,21 +670,21 @@ private lemma constantPointsGroupHom_hom :
     (constantPointsGroupHom ℓ ζ hζ hsplit).hom.hom = constantPointsMap ℓ ζ hζ := rfl
 
 private lemma pointSection_left (π : A) (x : DeformedPoint π A) :
-    (pointSection π x).left = Spec.map (CommRingCat.ofHom (pointAlgHom π x).toRingHom) := by
+    (pointSection π x).left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (pointAlgHom π x).toRingHom) := by
   exact ε_comp_algSpec_map_left (CommAlgCat.ofHom (pointAlgHom π x)).op
 
 private lemma exists_constantKernelIso
     (e : kernelCoordinateRing ℓ ζ hsplit ≃ₐ[A] (ZMod ℓ → A))
     (he : ∀ j : ZMod ℓ,
       e (Ideal.Quotient.mk _ (coordinateGenerator (ζ - 1))) j = sigmaPoint ℓ ζ j) :
-    ∃ κ : (constantGroupScheme (Multiplicative (ZMod ℓ)) (Spec (.of A))).X ≅
-        (algSpec (.of A)).obj
+    ∃ κ : (constantGroupScheme (Multiplicative (ZMod ℓ)) (AlgebraicGeometry.Spec (.of A))).X ≅
+        (AlgebraicGeometry.algSpec (.of A)).obj
           (Opposite.op (CommAlgCat.of A (kernelCoordinateRing ℓ ζ hsplit))),
-      κ.hom ≫ (algSpec (.of A)).map (CommAlgCat.ofHom (Ideal.Quotient.mkₐ A
+      κ.hom ≫ (AlgebraicGeometry.algSpec (.of A)).map (CommAlgCat.ofHom (Ideal.Quotient.mkₐ A
           (Ideal.span {isogeny ℓ ζ hsplit (coordinateGenerator ((ζ - 1) ^ ℓ))}))).op =
         constantPointsMap ℓ ζ hζ := by
   obtain ⟨σ, hσ⟩ := exists_constantSchemeIsoSpecPi (A := A) ℓ
-  refine ⟨σ ≪≫ (algSpec (.of A)).mapIso (CommAlgCat.isoMk e).op, ?_⟩
+  refine ⟨σ ≪≫ (AlgebraicGeometry.algSpec (.of A)).mapIso (CommAlgCat.isoMk e).op, ?_⟩
   apply constantComponents_hom_ext ℓ
   intro j
   refine Eq.trans ?_ (constantComponentOver_pointsMap ℓ ζ hζ j).symm
@@ -696,16 +698,16 @@ private lemma exists_constantKernelIso
     rw [he, pointAlgHom_generator, coord_constantPoint]
   have key : (constantComponentOver (A := A) ℓ j).left ≫
       ((σ.hom.left :
-            (constantGroupScheme (Multiplicative (ZMod ℓ)) (Spec (.of A))).X.left ⟶
-              Spec (CommRingCat.of (ZMod ℓ → A))) ≫
-          Spec.map (CommRingCat.ofHom e.toAlgHom.toRingHom)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mkₐ A
+            (constantGroupScheme (Multiplicative (ZMod ℓ)) (AlgebraicGeometry.Spec (.of A))).X.left ⟶
+              AlgebraicGeometry.Spec (CommRingCat.of (ZMod ℓ → A))) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toAlgHom.toRingHom)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mkₐ A
           (Ideal.span {(isogeny ℓ ζ hsplit
             (coordinateGenerator ((ζ - 1) ^ ℓ)))})).toRingHom) =
       (pointSection (ζ - 1) (constantPoint ℓ ζ hζ j.toAdd)).left := by
     rw [Category.assoc, ← Category.assoc, hσ j, pointSection_left,
-      ← Spec.map_comp, ← Spec.map_comp]
-    exact congrArg Spec.map (CommRingCat.hom_ext (congrArg AlgHom.toRingHom hh))
+      ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+    exact congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext (congrArg AlgHom.toRingHom hh))
   exact key
 
 end
@@ -713,25 +715,25 @@ end
 private lemma constantPoints_isPullback (hℓ : ℓ.Prime) :
     IsPullback (constantPointsGroupHom ℓ ζ hζ hsplit).hom.hom (toUnit _)
       (isogenyGroupSchemeHom ℓ ζ hsplit).hom.hom
-      (MonObj.one : 𝟙_ (Over (Spec (.of A))) ⟶ (groupScheme ((ζ - 1) ^ ℓ)).X) := by
+      (MonObj.one : 𝟙_ (Over (AlgebraicGeometry.Spec (.of A))) ⟶ (groupScheme ((ζ - 1) ^ ℓ)).X) := by
   obtain ⟨e, he⟩ := kernelCoordinateRing_algEquiv_pi ℓ ζ hsplit hℓ
   obtain ⟨κ, hκ⟩ := exists_constantKernelIso ℓ ζ hζ hsplit e he
-  let : PreservesLimitsOfSize.{0, 0} (algSpec (.of A)) := preservesLimitsOfSize_algSpec
-  have hpb := (kernel_isPullback ℓ ζ hsplit).map (algSpec (.of A))
+  let : PreservesLimitsOfSize.{0, 0} (AlgebraicGeometry.algSpec (.of A)) := AlgebraicGeometry.preservesLimitsOfSize_algSpec
+  have hpb := (kernel_isPullback ℓ ζ hsplit).map (AlgebraicGeometry.algSpec (.of A))
   refine hpb.of_iso' κ (Iso.refl _)
-    (asIso (Functor.LaxMonoidal.ε (algSpec (.of A)))) (Iso.refl _) ?_ ?_ ?_ ?_
+    (asIso (Functor.LaxMonoidal.ε (AlgebraicGeometry.algSpec (.of A)))) (Iso.refl _) ?_ ?_ ?_ ?_
   · refine Eq.trans ?_ (Category.comp_id _).symm
     rw [constantPointsGroupHom_hom]
     exact hκ
-  · apply (cancel_mono (inv (Functor.LaxMonoidal.ε (algSpec (.of A))))).mp
+  · apply (cancel_mono (inv (Functor.LaxMonoidal.ε (AlgebraicGeometry.algSpec (.of A))))).mp
     exact Subsingleton.elim _ _
   · simp only [Iso.refl_hom]
     exact (Category.id_comp _).trans (Category.comp_id _).symm
   · apply Over.OverMorphism.ext
     refine Eq.trans ?_ (congrArg Over.Hom.left (Category.comp_id _)).symm
-    rw [Over.comp_left, asIso_hom, ε_algSpec_left]
+    rw [Over.comp_left, asIso_hom, AlgebraicGeometry.ε_algSpec_left]
     refine (Category.id_comp _).trans ?_
-    rw [algSpec_map_left]
+    rw [AlgebraicGeometry.algSpec_map_left]
     exact (groupScheme_one ((ζ - 1) ^ ℓ)).symm
 
 /-- The short exact sequence `0 → ℤ/ℓℤ → G^{(ζ - 1)} → G^{((ζ - 1) ^ ℓ)} → 0` is a sequence of
@@ -742,24 +744,24 @@ is pinned to the points `σ_i`, and the pullback square says that it identifies 
 group scheme with the kernel. -/
 @[stacks 0GY4]
 theorem exists_shortExactSequence_of_groupSchemes (hℓ : ℓ.Prime) :
-    ∃ (g : Grp (Over (Spec (.of A)))) (h : Grp (Over (Spec (.of A))))
-      (i : constantGroupScheme (Multiplicative (ZMod ℓ)) (Spec (.of A)) ⟶ g) (f : g ⟶ h),
-      ∃ (eg : g.X ≅ (Spec (.of (coordinateRing (ζ - 1)))).asOver (Spec (.of A)))
-        (eh : h.X ≅ (Spec (.of (coordinateRing ((ζ - 1) ^ ℓ)))).asOver (Spec (.of A))),
+    ∃ (g : Grp (Over (AlgebraicGeometry.Spec (.of A)))) (h : Grp (Over (AlgebraicGeometry.Spec (.of A))))
+      (i : constantGroupScheme (Multiplicative (ZMod ℓ)) (AlgebraicGeometry.Spec (.of A)) ⟶ g) (f : g ⟶ h),
+      ∃ (eg : g.X ≅ (AlgebraicGeometry.Spec (.of (coordinateRing (ζ - 1)))).asOver (AlgebraicGeometry.Spec (.of A)))
+        (eh : h.X ≅ (AlgebraicGeometry.Spec (.of (coordinateRing ((ζ - 1) ^ ℓ)))).asOver (AlgebraicGeometry.Spec (.of A))),
         (((eg.inv ⊗ₘ eg.inv) ≫ MonObj.mul (X := g.X) ≫ eg.hom).left =
-          (pullbackSpecIso A (coordinateRing (ζ - 1)) (coordinateRing (ζ - 1))).hom ≫
-            Spec.map (CommRingCat.ofHom (comultiplication (ζ - 1)).toRingHom)) ∧
+          (AlgebraicGeometry.pullbackSpecIso A (coordinateRing (ζ - 1)) (coordinateRing (ζ - 1))).hom ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (comultiplication (ζ - 1)).toRingHom)) ∧
         (((eh.inv ⊗ₘ eh.inv) ≫ MonObj.mul (X := h.X) ≫ eh.hom).left =
-          (pullbackSpecIso A (coordinateRing ((ζ - 1) ^ ℓ))
+          (AlgebraicGeometry.pullbackSpecIso A (coordinateRing ((ζ - 1) ^ ℓ))
             (coordinateRing ((ζ - 1) ^ ℓ))).hom ≫
-            Spec.map (CommRingCat.ofHom (comultiplication ((ζ - 1) ^ ℓ)).toRingHom)) ∧
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (comultiplication ((ζ - 1) ^ ℓ)).toRingHom)) ∧
         (CategoryTheory.IsPullback i.hom.hom (toUnit _)
-          f.hom.hom (MonObj.one : (𝟙_ (Over (Spec (.of A)))) ⟶ h.X)) ∧
-        (Flat f.hom.hom.left ∧ Surjective f.hom.hom.left) ∧
+          f.hom.hom (MonObj.one : (𝟙_ (Over (AlgebraicGeometry.Spec (.of A)))) ⟶ h.X)) ∧
+        (AlgebraicGeometry.Flat f.hom.hom.left ∧ AlgebraicGeometry.Surjective f.hom.hom.left) ∧
         (eg.inv ≫ f.hom.hom ≫ eh.hom).left =
-          Spec.map (CommRingCat.ofHom (isogeny ℓ ζ hsplit).toRingHom) ∧
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (isogeny ℓ ζ hsplit).toRingHom) ∧
         (∀ j : ZMod ℓ,
-          (Spec.preimage
+          (AlgebraicGeometry.Spec.preimage
             (constantComponentOver (A := A) ℓ (Multiplicative.ofAdd j) ≫
               i.hom.hom ≫ eg.hom).left).hom
             (coordinateGenerator (ζ - 1)) = sigmaPoint ℓ ζ j) := by
@@ -779,14 +781,15 @@ theorem exists_shortExactSequence_of_groupSchemes (hℓ : ℓ.Prime) :
       simp
     exact (congrArg Over.Hom.left h).trans (isogenyGroupSchemeHom_left ℓ ζ hsplit)
   · intro j
-    change (Spec.preimage
+    change (AlgebraicGeometry.Spec.preimage
       (constantComponentOver ℓ (Multiplicative.ofAdd j) ≫
         constantPointsMap ℓ ζ hζ ≫ 𝟙 _).left).hom
         (coordinateGenerator (ζ - 1)) = _
     rw [Category.comp_id, constantComponentOver_pointsMap, pointSection_left,
-      Spec.preimage_map]
+      AlgebraicGeometry.Spec.preimage_map]
     exact pointAlgHom_generator (ζ - 1) (constantPoint ℓ ζ hζ j)
 
 end AlgebraicGeometry.MultiplicativeDeformation
 
 end
+end Stacks

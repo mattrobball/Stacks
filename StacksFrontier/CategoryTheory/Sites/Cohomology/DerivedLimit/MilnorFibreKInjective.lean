@@ -104,8 +104,8 @@ This is what lets `NoetherianAdicCompletion.IsDerivedLimitWithProjections`
 `.comp_of_hasEventualInverses` be used as the transport of a derived-limit presentation along a
 natural isomorphism of towers, which is the one case of it where the transported projections are
 read off without any reindexing. -/
-public theorem HasEventualInverses.of_isIso_app {C : Type u} [Category.{v} C] {F G : ℕᵒᵖ ⥤ C}
-    (φ : F ⟶ G) (hφ : ∀ n : ℕ, IsIso (φ.app ⟨n⟩)) : HasEventualInverses φ := fun n => by
+public theorem _root_.Stacks.NoetherianAdicCompletion.HasEventualInverses.of_isIso_app {C : Type u} [Category.{v} C] {F G : ℕᵒᵖ ⥤ C}
+    (φ : F ⟶ G) (hφ : ∀ n : ℕ, IsIso (φ.app ⟨n⟩)) : Stacks.NoetherianAdicCompletion.HasEventualInverses φ := fun n => by
   have := hφ n
   refine ⟨n, le_rfl, inv (φ.app ⟨n⟩), ?_, ?_⟩
   · rw [IsIso.hom_inv_id, ← F.map_id]
@@ -206,7 +206,7 @@ public theorem isDerivedLimitWithProjections_Q_kInjectiveMilnorObj
 
 /-- **The named object is a derived limit of the tower**, with the projections forgotten. -/
 public theorem isDerivedLimit_Q_kInjectiveMilnorObj (F : ℕᵒᵖ ⥤ CochainComplex A ℤ) :
-    IsDerivedLimit (F ⋙ DerivedCategory.Q)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (F ⋙ DerivedCategory.Q)
       (DerivedCategory.Q.obj (kInjectiveMilnorObj A F)) :=
   NoetherianAdicCompletion.IsDerivedLimitWithProjections.isDerivedLimit
     (isDerivedLimitWithProjections_Q_kInjectiveMilnorObj A F)

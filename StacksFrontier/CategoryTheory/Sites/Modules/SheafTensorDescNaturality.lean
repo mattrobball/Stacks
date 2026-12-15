@@ -26,11 +26,13 @@ coefficient pairing of Poincaré duality in the purity half of
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Opposite
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Opposite
 
 universe w v₁ v₂ u₁ u₂ u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 section Presheaf
 
@@ -68,7 +70,7 @@ section Sheaf
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Type u} [CommRing R]
 
-attribute [local instance] monoidalCategory
+attribute [local instance] CategoryTheory.Sheaf.monoidalCategory
 
 variable [(J.W (A := ModuleCat.{max w u} R)).IsMonoidal] [HasWeakSheafify J (ModuleCat.{max w u} R)]
 
@@ -158,3 +160,4 @@ theorem denseExtensionBilinear_eq
 end Dense
 
 end CategoryTheory.Sheaf
+end Stacks

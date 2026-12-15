@@ -35,18 +35,18 @@ variable (k : Type u) [Field k]
 
 /-- **The Grassmannian `G(l, n)_k` as a smooth projective scheme over `k`.** -/
 def grassmannian (l n : ℕ) : (SmoothProjectiveScheme k).FullSubcategory :=
-  mk (Grassmannian.schemeOver.over l n (Spec (.of k))).hom inferInstance
-    (Grassmannian.isProjective_schemeOver l n _)
+  mk (AlgebraicGeometry.Grassmannian.schemeOver.over l n (Spec (.of k))).hom inferInstance
+    (AlgebraicGeometry.Grassmannian.isProjective_schemeOver l n _)
 
 /-- The underlying scheme of `grassmannian k l n` is `Grassmannian.schemeOverRing l n k`. -/
 theorem grassmannian_toScheme (l n : ℕ) :
-    (toScheme k).obj (grassmannian k l n) = Grassmannian.schemeOverRing l n (.of k) :=
+    (toScheme k).obj (grassmannian k l n) = AlgebraicGeometry.Grassmannian.schemeOverRing l n (.of k) :=
   rfl
 
 /-- The structure morphism of `G(l, n)_k` is smooth of relative dimension `l(n - l)`. -/
 instance smoothOfRelativeDimension_grassmannian (l n : ℕ) :
     SmoothOfRelativeDimension (l * (n - l)) (grassmannian k l n).obj.hom :=
-  Grassmannian.smoothOfRelativeDimension_schemeOver l n _
+  AlgebraicGeometry.Grassmannian.smoothOfRelativeDimension_schemeOver l n _
 
 end Stacks.WeilCohomology.SmoothProjectiveScheme
 

@@ -50,8 +50,8 @@ of `Stacks.Duality.quasiCoherentDerivedBaseChange` along the flat Noetherian mod
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -173,8 +173,8 @@ base and of an `S'`-perfect `E'`, `Rf'_*E'` is perfect, and `Rf_*E` is its deriv
 private theorem isPerfect_derivedPushforward_of_isAffine_aux {X S : Scheme.{u}} [IsAffine S]
     (f : X ⟶ S) [Flat f] [IsProper f] [LocallyOfFinitePresentation f]
     (E : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
-    (hE : f.IsPerfectRelativeTo
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) E) :
+    (hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f
+      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) E)) :
     IsPerfect (X := S.toRingedSpace) ((derivedPushforwardModules f).obj E) := by
   obtain ⟨S', X', _, f', _, _, _, g, g', sq, E', hE', ⟨e⟩⟩ :=
     exists_isPerfectRelativeTo_noetherianModel f E hE
@@ -201,8 +201,8 @@ property over its affine opens. -/
 private theorem isPerfect_derivedPushforward_aux {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
     [IsProper f] [LocallyOfFinitePresentation f]
     (E : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
-    (hE : f.IsPerfectRelativeTo
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) E) :
+    (hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f
+      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) E)) :
     IsPerfect (X := S.toRingedSpace) ((derivedPushforwardModules f).obj E) := by
   refine (isPerfect_derivedPushforward_iff_standard f E).2
     (isPerfect_derivedPushforward_of_isAffineOpen f E fun W hW => ?_)
@@ -216,8 +216,8 @@ private theorem isPerfect_derivedPushforward_aux {X S : Scheme.{u}} (f : X ⟶ S
   have : CompactSpace (f ⁻¹ᵁ W).toScheme := QuasiCompact.compactSpace_of_compactSpace (f ∣_ W)
   let EW := (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
     ι.toLRSHom.toShHom).obj E
-  have hEW : (f ∣_ W).IsPerfectRelativeTo
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) EW :=
+  have hEW : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo (f ∣_ W)
+      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) EW) :=
     (Scheme.Hom.isPerfectRelativeTo_baseOpen_iff (f ∣_ W) W.ι (morphismRestrict_ι f W) EW).1
       (Scheme.Hom.isPerfectRelativeTo_opens_ι f (f ⁻¹ᵁ W) E hE)
   exact isPerfect_derivedPushforward_of_iso_standard (f ∣_ W)
@@ -241,8 +241,8 @@ Lg^*Rf_*E → Rf'_*L(g')^*E of Tag 08HY is an isomorphism"]
 theorem isPerfect_derivedPushforward_and_isIso_derivedBaseChangeMap {X S : Scheme.{u}}
     (f : X ⟶ S) [Flat f] [IsProper f] [LocallyOfFinitePresentation f]
     (E : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
-    (hE : f.IsPerfectRelativeTo
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) E) :
+    (hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f
+      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) E)) :
     IsPerfect (X := S.toRingedSpace) ((derivedPushforwardModules f).obj E) ∧
       ∀ {X' S' : Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
         (sq : IsPullback g' f' f g),

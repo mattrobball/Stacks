@@ -40,8 +40,9 @@ pushforward of the universal representation to `S` into a continuous representat
 
 @[expose] public noncomputable section
 
-open IsLocalRing
-open scoped PowerSeries.WithPiTopology
+namespace Stacks
+open _root_.IsLocalRing
+open scoped _root_.PowerSeries.WithPiTopology
 
 /-- An additive homomorphism to a discrete group killing a power of an ideal `I` is continuous
 for the `I`-adic topology. -/
@@ -384,7 +385,7 @@ theorem finite_quotient_span_of_finite_image [IsTopologicalGroup π]
   -- the pushforward to `S` has finite image on `N`
   have hmk_cont : @Continuous R S _ (maximalIdeal S).adicTopology mk := by
     rw [h.isAdicTopology]
-    refine (mk.continuous_adic_iff _ _).2 ⟨1, le_rfl, fun x hx => ?_⟩
+    refine ((RingHom.continuous_adic_iff mk _ _)).2 ⟨1, le_rfl, fun x hx => ?_⟩
     rw [pow_one] at hx
     exact (h.mk_mem_maximalIdeal_quotient_iff 𝔮 x).2 hx
   have hfinS := finite_image_of_restrictScalars (ℓ := ℓ) ht0 htm htfin hk₀
@@ -414,3 +415,4 @@ theorem moduleFinite_of_finite_image [IsTopologicalGroup π]
   exact finite_quotient_span_smul_top (ℓ : ℤ_[ℓ]) (B := R) rfl
 
 end Deformation.IsUniversalFixedDeterminantDeformation
+end Stacks

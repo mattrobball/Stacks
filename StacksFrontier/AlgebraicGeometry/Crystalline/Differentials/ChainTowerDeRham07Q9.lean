@@ -29,6 +29,7 @@ by `p`, then along the whole tower they are killed by `p ^ n`.
 * [Stacks Project, Lemma 60.26.3, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -41,7 +42,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers CategoryTheory
+open _root_.DividedPowers _root_.CategoryTheory
 
 universe u
 
@@ -172,3 +173,4 @@ end PrimeTower07Q9
 end Crystalline
 
 end
+end Stacks

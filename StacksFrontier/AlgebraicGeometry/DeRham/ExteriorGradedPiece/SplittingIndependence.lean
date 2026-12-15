@@ -11,9 +11,10 @@ splitting, and for a short exact sequence it is the splitting-free comparison ou
 exterior power of the quotient, onto the graded piece and read into the quotient.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 attribute [local instance] SheafOfModules.monoidalSheaves
 attribute [local instance] Stacks.SheafOfModules.abelianOfSmallSite
@@ -22,11 +23,12 @@ attribute [local instance_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open MonoidalCategory
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F G H : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {F G H : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
   (AG : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) G)
   (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
@@ -36,7 +38,7 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
 section Splitting
 
 variable {T : ShortComplex
-    (SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))}
+    (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))}
   (AF₁ : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) T.X₁)
   (AG₃ : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) T.X₃)
   (A₂ : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) T.X₂)
@@ -65,7 +67,7 @@ theorem prodWedgeHom_comp_pieceMap_transition_comp_exteriorGradedHom (sp sp' : T
     (k m : ℕ) :
     prodWedgeHom AF₁ A₂ A₂ T.f (𝟙 T.X₂) k (1 + m) ≫
         A₂.exterior_isExteriorAlgebra.pieceMap A₂.exterior_isExteriorAlgebra
-            (sp.transition sp') ((k + (1 + m) : ℕ) : ℤ) ≫
+            ((CategoryTheory.ShortComplex.Splitting.transition sp sp')) ((k + (1 + m) : ℕ) : ℤ) ≫
           eqToHom (congrArg A₂.exterior.piece (add_assoc (k : ℤ) (1 : ℤ) (m : ℤ)).symm) ≫
             cokernel.π (prodWedgeHom AF₁ A₂ A₂ T.f (𝟙 T.X₂) (k + 1) m) =
       prodWedgeHom AF₁ A₂ A₂ T.f (𝟙 T.X₂) k (1 + m) ≫
@@ -99,7 +101,7 @@ theorem prodWedgeHom_splitting_comp_pieceMap_transition_comp_cokernelπ (sp sp' 
     (k m : ℕ) :
     prodWedgeHom AF₁ AG₃ A₂ T.f sp.s k (1 + m) ≫
         A₂.exterior_isExteriorAlgebra.pieceMap A₂.exterior_isExteriorAlgebra
-            (sp.transition sp') ((k + (1 + m) : ℕ) : ℤ) ≫
+            ((CategoryTheory.ShortComplex.Splitting.transition sp sp')) ((k + (1 + m) : ℕ) : ℤ) ≫
           eqToHom (congrArg A₂.exterior.piece (add_assoc (k : ℤ) (1 : ℤ) (m : ℤ)).symm) ≫
             cokernel.π (prodWedgeHom AF₁ A₂ A₂ T.f (𝟙 T.X₂) (k + 1) m) =
       prodWedgeHom AF₁ AG₃ A₂ T.f sp.s k (1 + m) ≫
@@ -117,12 +119,12 @@ theorem prodWedgeHom_splitting_comp_cokernelπ_eq (sp sp' : T.Splitting) (k m : 
       prodWedgeHom AF₁ AG₃ A₂ T.f sp.s k (1 + m) ≫
         eqToHom (congrArg A₂.exterior.piece (add_assoc (k : ℤ) (1 : ℤ) (m : ℤ)).symm) ≫
           cokernel.π (prodWedgeHom AF₁ A₂ A₂ T.f (𝟙 T.X₂) (k + 1) m) := by
-  have hcomp0 := prodWedgeHom_comp_pieceMap AF₁ AG₃ A₂ A₂ T.f sp.s (sp.transition sp') k (1 + m)
-  rw [sp.f_comp_transition sp', sp.s_comp_transition sp'] at hcomp0
+  have hcomp0 := prodWedgeHom_comp_pieceMap AF₁ AG₃ A₂ A₂ T.f sp.s ((CategoryTheory.ShortComplex.Splitting.transition sp sp')) k (1 + m)
+  rw [(CategoryTheory.ShortComplex.Splitting.f_comp_transition sp sp'), (CategoryTheory.ShortComplex.Splitting.s_comp_transition sp sp')] at hcomp0
   have hcomp : prodWedgeHom AF₁ AG₃ A₂ T.f sp'.s k (1 + m) =
       prodWedgeHom AF₁ AG₃ A₂ T.f sp.s k (1 + m) ≫
         A₂.exterior_isExteriorAlgebra.pieceMap A₂.exterior_isExteriorAlgebra
-          (sp.transition sp') ((k + (1 + m) : ℕ) : ℤ) := hcomp0
+          ((CategoryTheory.ShortComplex.Splitting.transition sp sp')) ((k + (1 + m) : ℕ) : ℤ) := hcomp0
   rw [hcomp, Category.assoc]
   exact prodWedgeHom_splitting_comp_pieceMap_transition_comp_cokernelπ AF₁ AG₃ A₂ sp sp' k m
 
@@ -148,7 +150,7 @@ theorem splittingToExteriorGraded_eq (sp sp' : T.Splitting) (k m : ℕ) :
 powers. They are equal but not definitionally equal, and [Stacks, Tag 01CJ] is stated at the
 second while the wedge filtration is stated at the first, so the transport is named once here. -/
 theorem exteriorPiece_one_add_eq
-    {Z : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {Z : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (B : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) Z) (m : ℕ) :
     B.exterior.piece ((1 : ℤ) + (m : ℤ)) = B.exterior.piece (((m + 1 : ℕ) : ℤ)) :=
   congrArg B.exterior.piece (by push_cast; ring)
@@ -319,3 +321,4 @@ end Splitting
 end SheafOfModules
 
 end
+end Stacks

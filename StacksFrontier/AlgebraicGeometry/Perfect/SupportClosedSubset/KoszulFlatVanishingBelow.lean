@@ -38,7 +38,7 @@ of the `fᵢ` vanish below degree `c`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.AffineCechSections
 open Stacks.Perfect.CechDerivedSupport (equationsClosedSet isClosed_equationsClosedSet)
@@ -70,18 +70,18 @@ include hflat hf in
 `ℱ` (`hflat`) and equations whose restrictions to every affine open are Koszul-regular (`hf`). -/
 public theorem exactAt_sections_of_isAffineOpen {V : X.Opens} (hV : IsAffineOpen V)
     {p : ℕ} (hp : p ≠ c) :
-    (((ExtendedAlternatingCech.moduleSectionsFunctor V).mapHomologicalComplex
+    (((AlgebraicGeometry.ExtendedAlternatingCech.moduleSectionsFunctor V).mapHomologicalComplex
       (ComplexShape.up ℕ)).obj D.complex).ExactAt p := by
   have : Module.Flat Γ(X, V) Γ(F, V) := AlgebraicGeometry.flat_sections_of_isFlat F hflat hV
-  have halg : IsZero ((_root_.Cech.cechComplex (eqn f V) Γ(F, V)).homology p) :=
-    _root_.Cech.cechComplex_homology_isZero_of_isKoszulRegular_of_flat (eqn f V) Γ(F, V)
+  have halg : IsZero ((Root.Cech.cechComplex (eqn f V) Γ(F, V)).homology p) :=
+    Cech.cechComplex_homology_isZero_of_isKoszulRegular_of_flat (eqn f V) Γ(F, V)
       (hf ⟨V, hV⟩) p hp
   have hmap : (((forget₂ (ModuleCat.{u} Γ(X, V)) AddCommGrpCat.{u}).mapHomologicalComplex
-      (ComplexShape.up ℕ)).obj (_root_.Cech.cechComplex (eqn f V) Γ(F, V))).ExactAt p := by
+      (ComplexShape.up ℕ)).obj (Root.Cech.cechComplex (eqn f V) Γ(F, V))).ExactAt p := by
     refine (HomologicalComplex.exactAt_iff_isZero_homology _ p).2 ?_
     refine IsZero.of_iso ?_ (Stacks.Perfect.CechSupportRepresentation.mapHomologyIso
       (forget₂ (ModuleCat.{u} Γ(X, V)) AddCommGrpCat.{u})
-      (_root_.Cech.cechComplex (eqn f V) Γ(F, V)) p)
+      (Root.Cech.cechComplex (eqn f V) Γ(F, V)) p)
     exact Functor.map_isZero _ halg
   exact HomologicalComplex.ExactAt.of_iso hmap (complexIso f V F hV D).symm
 
@@ -91,9 +91,9 @@ Koszul-regular family of global equations is exact in every degree other than th
 equations.** The hypotheses are the flatness `hflat` of `ℱ` and the Koszul-regularity `hf` of
 the restricted equations on every affine open. -/
 public theorem exactAt_of_ne {p : ℕ} (hp : p ≠ c) : D.complex.ExactAt p := by
-  refine (SheafOfModules.exact_iff_stalkShortComplex_exact
+  refine (AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact
     (structureSheafRing X.toRingedSpace) (D.complex.sc p)).2 fun x => ?_
-  refine ExtendedAlternatingCech.stalkExact_of_sectionExact D.complex x p fun W₀ hxW₀ => ?_
+  refine AlgebraicGeometry.ExtendedAlternatingCech.stalkExact_of_sectionExact D.complex x p fun W₀ hxW₀ => ?_
   obtain ⟨V, hVaff, hxV, hVW₀⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hxW₀
   exact ⟨V, hVW₀, hxV, exactAt_sections_of_isAffineOpen hflat hf D hVaff hp⟩
 

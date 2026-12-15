@@ -98,30 +98,30 @@ functors, read through the two derived-functor units. -/
 public theorem unit_comp_rightDerivedFunctorPlusNatIso_hom (α : G ≅ G₁)
     (M : HomotopyCategory.Plus A) :
     G.rightDerivedFunctorPlusUnith.app M ≫
-        (Functor.rightDerivedFunctorPlusNatIso α).hom.app
+        (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso α).hom.app
           (DerivedCategory.Plus.Qh.obj M) =
       DerivedCategory.Plus.Qh.map
-          ((Functor.mapHomotopyCategoryPlusNatIso α).hom.app M) ≫
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso α).hom.app M) ≫
         G₁.rightDerivedFunctorPlusUnith.app M :=
   Functor.rightDerivedNatTrans_app G.rightDerivedFunctorPlus G₁.rightDerivedFunctorPlus
     G.rightDerivedFunctorPlusUnith G₁.rightDerivedFunctorPlusUnith
     (HomotopyCategory.Plus.quasiIso A)
-    (Functor.isoWhiskerRight (Functor.mapHomotopyCategoryPlusNatIso α)
+    (Functor.isoWhiskerRight (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso α)
       DerivedCategory.Plus.Qh).hom M
 
 /-- The inverse form of `unit_comp_rightDerivedFunctorPlusNatIso_hom`. -/
 public theorem unit_comp_rightDerivedFunctorPlusNatIso_inv (α : G ≅ G₁)
     (M : HomotopyCategory.Plus A) :
     G₁.rightDerivedFunctorPlusUnith.app M ≫
-        (Functor.rightDerivedFunctorPlusNatIso α).inv.app
+        (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso α).inv.app
           (DerivedCategory.Plus.Qh.obj M) =
       DerivedCategory.Plus.Qh.map
-          ((Functor.mapHomotopyCategoryPlusNatIso α).inv.app M) ≫
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso α).inv.app M) ≫
         G.rightDerivedFunctorPlusUnith.app M :=
   Functor.rightDerivedNatTrans_app G₁.rightDerivedFunctorPlus G.rightDerivedFunctorPlus
     G₁.rightDerivedFunctorPlusUnith G.rightDerivedFunctorPlusUnith
     (HomotopyCategory.Plus.quasiIso A)
-    (Functor.isoWhiskerRight (Functor.mapHomotopyCategoryPlusNatIso α)
+    (Functor.isoWhiskerRight (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso α)
       DerivedCategory.Plus.Qh).inv M
 
 variable [PreservesFiniteLimits G] [PreservesFiniteColimits G]
@@ -131,11 +131,11 @@ variable [PreservesFiniteLimits G] [PreservesFiniteColimits G]
 degreewise one, read through the two comparisons with the degreewise action. -/
 public theorem rightDerivedFunctorPlusNatIso_hom_app_exactUnitIso_inv (α : G ≅ G₁)
     (M : HomotopyCategory.Plus A) :
-    (Functor.rightDerivedFunctorPlusNatIso α).hom.app
+    (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso α).hom.app
           (DerivedCategory.Plus.Qh.obj M) ≫ (exactUnitIso G₁).inv.app M =
       (exactUnitIso G).inv.app M ≫
         DerivedCategory.Plus.Qh.map
-          ((Functor.mapHomotopyCategoryPlusNatIso α).hom.app M) :=
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso α).hom.app M) :=
   isoCancel ((exactUnitIso G).app M) ((exactUnitIso G₁).app M) _ _
     (unit_comp_rightDerivedFunctorPlusNatIso_hom α M)
 
@@ -154,11 +154,11 @@ omit [EnoughInjectives A] [EnoughInjectives B] [EnoughInjectives C] in
 functors.** -/
 public theorem mapPlus_transport (α : G ≅ G₁) (β : G' ≅ G₁') (τ₁ : F ⋙ G₁ ⟶ G₁' ⋙ F')
     (K : HomotopyCategory.Plus A) :
-    (Functor.mapHomotopyCategoryPlusNatIso α).hom.app
+    (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso α).hom.app
           (F.mapHomotopyCategoryPlus.obj K) ≫
         (mapPlus τ₁).app K ≫
         F'.mapHomotopyCategoryPlus.map
-          ((Functor.mapHomotopyCategoryPlusNatIso β).inv.app K) =
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso β).inv.app K) =
       (mapPlus (Functor.whiskerLeft F α.hom ≫ τ₁ ≫
         Functor.whiskerRight β.inv F')).app K := by
   ext
@@ -176,30 +176,30 @@ public theorem derived_transport_app (α : G ≅ G₁) (β : G' ≅ G₁')
             (Functor.whiskerLeft F α.hom ≫ τ₁ ≫ Functor.whiskerRight β.inv F')
             (exactUnitIso G)).app (DerivedCategory.Plus.Qh.obj K) =
       (compUnit F G).app K ≫
-        (Functor.rightDerivedFunctorPlusNatIso α).hom.app
+        (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso α).hom.app
             (F.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj K)) ≫
           (derived F F' G₁ G₁' τ₁ (exactUnitIso G₁)).app
               (DerivedCategory.Plus.Qh.obj K) ≫
             F'.rightDerivedFunctorPlus.map
-              ((Functor.rightDerivedFunctorPlusNatIso β).inv.app
+              ((CategoryTheory.Functor.rightDerivedFunctorPlusNatIso β).inv.app
                 (DerivedCategory.Plus.Qh.obj K)) := by
   have h₄ : F'.rightDerivedFunctorPlus.map (G₁'.rightDerivedFunctorPlusUnith.app K) ≫
       F'.rightDerivedFunctorPlus.map
-        ((Functor.rightDerivedFunctorPlusNatIso β).inv.app
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusNatIso β).inv.app
           (DerivedCategory.Plus.Qh.obj K)) =
       F'.rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Qh.map
-            ((Functor.mapHomotopyCategoryPlusNatIso β).inv.app K)) ≫
+            ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso β).inv.app K)) ≫
         F'.rightDerivedFunctorPlus.map (G'.rightDerivedFunctorPlusUnith.app K) := by
     rw [← Functor.map_comp, ← Functor.map_comp,
       unit_comp_rightDerivedFunctorPlusNatIso_inv]
   have h₆ : DerivedCategory.Plus.Qh.map
-        ((Functor.mapHomotopyCategoryPlusNatIso α).hom.app
+        ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso α).hom.app
           (F.mapHomotopyCategoryPlus.obj K)) ≫
       DerivedCategory.Plus.Qh.map ((mapPlus τ₁).app K) ≫
         DerivedCategory.Plus.Qh.map
           (F'.mapHomotopyCategoryPlus.map
-            ((Functor.mapHomotopyCategoryPlusNatIso β).inv.app K)) =
+            ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso β).inv.app K)) =
       DerivedCategory.Plus.Qh.map
         ((mapPlus (Functor.whiskerLeft F α.hom ≫ τ₁ ≫
           Functor.whiskerRight β.inv F')).app K) :=
@@ -208,7 +208,7 @@ public theorem derived_transport_app (α : G ≅ G₁) (β : G' ≅ G₁')
         (mapPlus_transport F F' α β τ₁ K))
   rw [compUnit_app, derived_fac_app, onHomotopy_app]
   refine Eq.symm (transportAux
-      ((Functor.rightDerivedFunctorPlusNatIso α).hom.naturality
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusNatIso α).hom.naturality
         (F.rightDerivedFunctorPlusUnith.app K))
       ((derived_fac_app F F' G₁ G₁' τ₁ (exactUnitIso G₁) K).trans
         (onHomotopy_app F F' G₁ G₁' τ₁ (exactUnitIso G₁) K))
@@ -216,7 +216,7 @@ public theorem derived_transport_app (α : G ≅ G₁) (β : G' ≅ G₁')
         (F.mapHomotopyCategoryPlus.obj K))
       h₄
       (F'.rightDerivedFunctorPlusUnith.naturality
-        ((Functor.mapHomotopyCategoryPlusNatIso β).inv.app K)).symm
+        ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso β).inv.app K)).symm
       h₆)
 
 /-- **Transport of the derived comparison along isomorphisms of its two exact horizontal
@@ -230,9 +230,9 @@ public theorem derived_transport (α : G ≅ G₁) (β : G' ≅ G₁')
         (Functor.whiskerLeft F α.hom ≫ τ₁ ≫ Functor.whiskerRight β.inv F')
         (exactUnitIso G) =
       Functor.whiskerLeft F.rightDerivedFunctorPlus
-          (Functor.rightDerivedFunctorPlusNatIso α).hom ≫
+          (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso α).hom ≫
         derived F F' G₁ G₁' τ₁ (exactUnitIso G₁) ≫
-          Functor.whiskerRight (Functor.rightDerivedFunctorPlusNatIso β).inv
+          Functor.whiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso β).inv
             F'.rightDerivedFunctorPlus :=
   Functor.rightDerived_ext (F.rightDerivedFunctorPlus ⋙ G.rightDerivedFunctorPlus)
     (compUnit F G) (HomotopyCategory.Plus.quasiIso A) _ _ _

@@ -74,11 +74,13 @@ than by a keyed `rw`.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Category Limits Preadditive
+open _root_.CategoryTheory Category Limits Preadditive
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe vA vB vA' vB' uA uB uA' uB' v v' u u'
 
@@ -274,12 +276,12 @@ noncomputable def mapBifunctorTotalBifunctorIso :
       (fun {L L'} v => by
         have h := mapBifunctorTotalIso_hom_naturality F F' Φ₁ Φ₂ Φ ε (ComplexShape.up ℤ)
           (ComplexShape.up ℤ) (c := ComplexShape.up ℤ) hε₁ hε₂ K K L L' (𝟙 K) v
-        rw [Functor.map_id] at h
+        rw [CategoryTheory.Functor.map_id] at h
         exact h))
     (fun {K K'} u => NatTrans.ext (funext fun L => by
       have h := mapBifunctorTotalIso_hom_naturality F F' Φ₁ Φ₂ Φ ε (ComplexShape.up ℤ)
         (ComplexShape.up ℤ) (c := ComplexShape.up ℤ) hε₁ hε₂ K K' L L u (𝟙 L)
-      rw [Functor.map_id] at h
+      rw [CategoryTheory.Functor.map_id] at h
       exact h))
 
 -- The fields below ask for the shift structures of `(Φ₁.mapHomologicalComplex _ ⋙ _).obj K` and
@@ -335,3 +337,4 @@ end Bifunctor
 end CategoryTheory.Functor
 
 end
+end Stacks

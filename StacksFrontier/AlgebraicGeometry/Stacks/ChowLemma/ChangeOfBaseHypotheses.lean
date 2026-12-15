@@ -41,15 +41,17 @@ conclusion, this is what replacing `S` by `Spec(ℤ)` in the proof of Stacks 0CQ
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Separatedness is unchanged by postcomposition with a fully faithful 1-morphism.** The
@@ -57,11 +59,11 @@ relative diagonal of `f ≫ e` is the relative diagonal of `f` followed by the c
 `𝒳 ×_𝒴 𝒳 ⟶ 𝒳 ×_𝒵 𝒳`, which is an equivalence when `e` is fully faithful; so Stacks 0457 applies
 at the identity of `𝒳` and that comparison. -/
 theorem isSeparated_comp_of_full_of_faithful (f : 𝒳 ⟶ 𝒴) (e : 𝒴 ⟶ 𝒵)
-    [(CatFiberedInGroupoids.homFunctor e.hom).Full]
-    [(CatFiberedInGroupoids.homFunctor e.hom).Faithful]
+    [(CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).Full]
+    [(CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).Faithful]
     (hf : IsSeparated B S hS f) : IsSeparated B S hS (f ≫ e) := by
   have : Functor.IsEquivalence (mapBase B S hS f f e).hom.hom.toFunctor :=
-    TwoFibreProductOver.isEquivalence_mapBase (CatFiberedInGroupoids.homFunctor_comp_p e.hom)
+    CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p e.hom)
   have : Functor.IsEquivalence (BasedFunctor.id 𝒳.val.val).toFunctor :=
     inferInstanceAs (Functor.IsEquivalence (𝟭 𝒳.val.val.obj))
   exact Stack.relativeProperty_of_equivalences_symm B S hS
@@ -79,11 +81,11 @@ theorem isFiniteType_id (𝒴 : Stack.AlgebraicStacks.{u, w} B S hS) :
 
 /-- **A 1-morphism whose underlying functor is an equivalence is of finite type.** -/
 theorem isFiniteType_of_isEquivalence (k : 𝒳 ⟶ 𝒴)
-    (hk : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor k.hom)) :
+    (hk : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom)) :
     IsFiniteType B S hS k := by
   have h := isFiniteType_comp_of_isEquivalence B S hS k (𝟙 𝒴) hk (isFiniteType_id B S hS 𝒴)
   exact ⟨isLocallyOfFiniteType_of_twoIso B S hS
-      (Bicategory.InducedBicategory.isoHom (Bicategory.rightUnitor k)) h.1,
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom (Bicategory.rightUnitor k)) h.1,
     isQuasiCompactMorphism_of_comp_of_isSurjective B S hS (𝟙 𝒳) (k ≫ 𝟙 𝒴) k
       (Bicategory.leftUnitor _ ≪≫ Bicategory.rightUnitor k) (isSurjective_id B S hS 𝒳) h.2⟩
 
@@ -92,7 +94,7 @@ end General
 
 section ChangeOfBase
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS') {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Separatedness (Stacks 04YW) is carried along Construction A.** -/
@@ -137,12 +139,12 @@ private theorem isRelativelySmooth_changeBaseFibredCategoryInv_comp_changeBaseHo
     Stack.IsRelativelySmooth B S' hS'
       (Bicategory.InducedBicategory.mkHom (changeBaseFibredCategoryInv B S S' hS hS' g W) ≫
         changeBaseHom B S S' hS hS' g c :
-          fibredCategory B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj W) ⟶
+          fibredCategory B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj W) ⟶
             changeBaseFiberedInGroupoids B S S' hS hS' g 𝒵.val) := by
   obtain ⟨hcrep, hcrel⟩ := hc
   have hcrel' := (Stack.hasRelativeProperty_smooth_changeBaseHom_iff B S S' hS hS' g
     (@AlgebraicGeometry.Smooth) c hcrep).2 hcrel
-  let IW : fibredCategory B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj W) ⟶
+  let IW : fibredCategory B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj W) ⟶
       changeBaseFiberedInGroupoids B S S' hS hS' g (fibredCategory B S hS W) :=
     Bicategory.InducedBicategory.mkHom (changeBaseFibredCategoryInv B S S' hS hS' g W)
   have : Functor.IsEquivalence IW.hom.toFunctor :=
@@ -155,7 +157,7 @@ private theorem isRelativelySmooth_changeBaseFibredCategoryInv_comp_changeBaseHo
     (isRepresentableByAlgebraicSpace_fibredCategory B S' hS' _
       (isAlgebraicSpace_viewOver B S S' hS hS' g W hW)) _, ?_⟩
   exact Stack.relativeProperty_of_equivalences B S' hS' (Space.smoothMorphismProperty B S' hS')
-    (𝒳' := fibredCategory B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj W))
+    (𝒳' := fibredCategory B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj W))
     (𝒳 := changeBaseFiberedInGroupoids B S S' hS hS' g (fibredCategory B S hS W))
     (𝒴' := changeBaseFiberedInGroupoids B S S' hS hS' g 𝒵.val)
     (𝒴 := changeBaseFiberedInGroupoids B S S' hS hS' g 𝒵.val)
@@ -185,24 +187,24 @@ theorem isLocallyOfFiniteType_changeBase (f : 𝒳 ⟶ 𝒴) (hf : IsLocallyOfFi
       (changeBaseAlgebraicStacks.{u, w, w} B S S' hS hS' g 𝒳).property
       (changeBaseAlgebraicStacks.{u, w, w} B S S' hS hS' g 𝒴).property
       (changeBaseHomAlgebraicStacks.{u, w, w} B S S' hS hS' g f).hom).2 ?_
-  let Iu : fibredCategory B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj U) ⟶
+  let Iu : fibredCategory B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj U) ⟶
       changeBaseFiberedInGroupoids B S S' hS hS' g (fibredCategory B S hS U) :=
     Bicategory.InducedBicategory.mkHom (changeBaseFibredCategoryInv B S S' hS hS' g U)
-  let Iv : fibredCategory B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj V) ⟶
+  let Iv : fibredCategory B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj V) ⟶
       changeBaseFiberedInGroupoids B S S' hS hS' g (fibredCategory B S hS V) :=
     Bicategory.InducedBicategory.mkHom (changeBaseFibredCategoryInv B S S' hS hS' g V)
-  have hL : (associatedMap B S' hS' ((OverShriek.relocalizePresheafFunctor g).map h)).val ≫
+  have hL : (associatedMap B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map h)).val ≫
       Iv ≫ changeBaseHom B S S' hS hS' g b =
       Iu ≫ changeBaseHom B S S' hS hS' g ((associatedMap B S hS h).val ≫ b) :=
     Bicategory.InducedBicategory.hom_ext (congrArg
       (fun q => BasedFunctor.comp q (changeBaseFunctor B S S' hS hS' g b.hom))
       (associatedMap_relocalize_comp_inv B S S' hS hS' g h))
-  refine ⟨(OverShriek.relocalizePresheafFunctor g).obj U,
-    (OverShriek.relocalizePresheafFunctor g).obj V,
+  refine ⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj U,
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj V,
     isAlgebraicSpace_viewOver B S S' hS hS' g U hU,
     isAlgebraicSpace_viewOver B S S' hS hS' g V hV,
     Iu ≫ changeBaseHom B S S' hS hS' g a,
-    Iv ≫ changeBaseHom B S S' hS hS' g b, (OverShriek.relocalizePresheafFunctor g).map h,
+    Iv ≫ changeBaseHom B S S' hS hS' g b, (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map h,
     ⟨eqToIso hL ≪≫ Bicategory.whiskerLeftIso Iu (changeBaseHomIso B S S' hS hS' g η)⟩,
     isRelativelySmooth_changeBaseFibredCategoryInv_comp_changeBaseHom B S S' hS hS' g hU
       (𝒵 := 𝒳) a ha, ?_,
@@ -210,9 +212,9 @@ theorem isLocallyOfFiniteType_changeBase (f : 𝒳 ⟶ 𝒴) (hf : IsLocallyOfFi
       (𝒵 := 𝒴) b hb,
     (Space.isLocallyOfFiniteType_relocalize_iff B S hS S' hS' g h).2 hP⟩
   exact Stack.isSurjectiveOnObjects_comp B S' hS' _ _ _
-    (CatFiberedInGroupoids.homFunctor Iu)
-    (CatFiberedInGroupoids.homFunctor (changeBaseHom B S S' hS hS' g a))
-    (CatFiberedInGroupoids.homFunctor_comp_p (changeBaseHom B S S' hS hS' g a))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor Iu)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (changeBaseHom B S S' hS hS' g a))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (changeBaseHom B S S' hS hS' g a))
     (Stack.isSurjectiveOnObjects_of_isEquivalence B S' hS' Iu
       (isEquivalence_changeBaseFibredCategoryInv B S S' hS hS' g U))
     ((Stack.isSurjectiveOnObjects_changeBaseHom_iff B S S' hS hS' g a).2 has)
@@ -227,7 +229,7 @@ theorem isFiniteType_changeBase (f : 𝒳 ⟶ 𝒴) (hf : IsFiniteType B S hS f)
 lower-shriek extension has an underlying functor which is an equivalence. -/
 theorem isEquivalence_changeBaseAlgebraicSpaceStackHom {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) :
-    Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor
+    Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (changeBaseAlgebraicSpaceStackHom.{u, w} B S S' hS hS' g hY).hom) :=
   isEquivalence_changeBaseFibredCategoryHom B S S' hS hS' g Y
 
@@ -259,3 +261,4 @@ theorem isFiniteType_changeBaseToAlgebraicSpace {Y : (BigFppfOver B S hS)ᵒᵖ 
 end ChangeOfBase
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

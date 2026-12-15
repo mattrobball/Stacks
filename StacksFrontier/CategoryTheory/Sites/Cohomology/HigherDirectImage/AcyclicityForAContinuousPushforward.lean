@@ -120,10 +120,10 @@ and `f_*` is left exact, so the criterion of Stacks 015C needs nothing in degree
 theorem rightAcyclic_pushforward_of_isZero (X : SheafOfModules.{uMod} O𝒞)
     (h : ∀ (V : Dsite) (n : ℕ), 0 < n →
       IsZero (((SheafOfModules.evaluation O𝒞 (op (u.obj V))).rightDerived n).obj X)) :
-    (SheafOfModules.pushforward.{uMod} φ).rightAcyclic X := by
-  have : (moduleSheafification O𝒟 : PresheafOfModules.{uMod} O𝒟.obj ⥤ _).Additive :=
+    (CategoryTheory.Functor.rightAcyclic (SheafOfModules.pushforward.{uMod} φ) X) := by
+  have : (Root.moduleSheafification O𝒟 : PresheafOfModules.{uMod} O𝒟.obj ⥤ _).Additive :=
     sheafification_additive O𝒟
-  refine ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+  refine ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
     (SheafOfModules.pushforward.{uMod} φ) X).2 inferInstance).2 ?_
   intro i hi
   obtain ⟨n, hn⟩ : ∃ n : ℕ, i = (n : ℤ) := ⟨i.toNat, by omega⟩

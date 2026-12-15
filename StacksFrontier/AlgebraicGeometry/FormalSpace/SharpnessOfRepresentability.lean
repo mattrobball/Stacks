@@ -87,6 +87,7 @@ second sense is
 * [Stacks Project, Tag 0CBE](https://stacks.math.columbia.edu/tag/0CBE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace TopologicalRing
@@ -198,12 +199,13 @@ theorem not_isTaut_constantsToTAdicPowerSeries (k : Type u) [Field k] [Topologic
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The implication (1) ⟹ (3) of **Stacks 0AN5**, as a proposition quantified over all quotient
 systems with no condition on the site: a continuous homomorphism of weakly admissible
@@ -250,3 +252,4 @@ theorem not_isRepresentableByAlgebraicSpaces_formalSpectrumMap_constants
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

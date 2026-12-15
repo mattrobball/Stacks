@@ -48,6 +48,7 @@ parts `X_i` are the *strata* of the stratification.
 
 @[expose] public section
 
+namespace Stacks
 /-- A *stratification* of a topological space `X`, indexed by a partially ordered type `I`, is an
 indexed family `strata : I → Set X` whose members are pairwise disjoint and cover `X` (a partition
 `X = ∐_{i} X_i`), and such that the closure of each stratum is contained in the union of the
@@ -65,3 +66,4 @@ structure Stratification (X : Type*) [TopologicalSpace X]
   closure_subset_iUnion_le :
     ∀ j : I, closure (strata j) ⊆ ⋃ i ≤ j, strata i
 
+end Stacks

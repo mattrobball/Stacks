@@ -65,6 +65,7 @@ If `φ : R → S` is of finite presentation and `R_p → S_q` is bijective, then
 
 @[expose] public section
 
+namespace Stacks
 universe u v v' w w'
 
 @[expose] public section
@@ -445,3 +446,5 @@ theorem exists_away_prod_of_localRingHom_bijective (R S : Type) [CommRing R] [Co
     exists_algEquiv_prod_of_isIdempotentElem (Localization.Away f) (Localization.Away (algebraMap R
       S f)) g hg iso
   exact ⟨f, hf, C, hC, hCalg, ⟨e⟩⟩
+end
+end Stacks

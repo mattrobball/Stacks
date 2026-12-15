@@ -50,13 +50,15 @@ structure value here is what the comparison results for the h site are instances
 * [Stacks Project, Tag 0F0J](https://stacks.math.columbia.edu/tag/0F0J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Property 0EZ7 for a big h site.** Along a proper morphism `f : X ⟶ Y` of the associated big
 étale site, `R^i f_{big,*}(π_X⁻¹F) ≅ π_Y⁻¹(R^i f_{small,*}F)` for every torsion abelian sheaf `F`
@@ -98,7 +100,7 @@ public theorem hEtaleCohomologyComparison_coarseCoverage :
 @[simp]
 public theorem hEtaleCohomologyComparison_morphismProperty :
     (hEtaleCohomologyComparison B).morphismProperty =
-      fun _ _ f => IsProper ((hAssociatedBigEtaleSite B).inclusion.map f) := rfl
+      fun _ _ f => AlgebraicGeometry.IsProper ((hAssociatedBigEtaleSite B).inclusion.map f) := rfl
 
 /-- The class `𝒜'_X` of `hEtaleCohomologyComparison` consists of the sheaves `π_X⁻¹F` with `F` a
 torsion abelian sheaf on `X_étale`. -/
@@ -113,3 +115,4 @@ end Fields
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -27,13 +27,15 @@ when the scheme is reduced and the ground field perfect it is dense.
 * [Stacks Project, Tag 0B8X](https://stacks.math.columbia.edu/tag/0B8X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 0B8X "density of the smooth locus"
   AlgebraicGeometry.Scheme.Hom.dense_smoothLocus_of_perfectField
@@ -47,8 +49,8 @@ add_to_ega "IV 17.15.13" "special case"
 /-- For a scheme locally of finite type over a field, smoothness at a point is formal smoothness
 of the stalk map. -/
 private lemma smoothAt_iff_formallySmooth_stalkMap
-    (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : X) :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     InfinitesimalLifting.SmoothAt f x ↔ (f.stalkMap x).hom.FormallySmooth :=
   ⟨InfinitesimalLifting.SmoothAt.formallySmooth_stalkMap f x,
     InfinitesimalLifting.formallySmooth_stalkMap_smoothAt f x⟩
@@ -62,25 +64,25 @@ the points whose local rings are regular. -/
   ega "IV 17.15.5" "special case",
   sga "6 XIV 4.2" "Clause"]
 public theorem smoothAt_locus_eq_regular_locus
-    (k : Type u) [Field k] [PerfectField k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] :
+    (k : Type u) [Field k] [PerfectField k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] :
     {x : X | InfinitesimalLifting.SmoothAt f x} =
       {x : X | IsRegularLocalRing (X.presheaf.stalk x)} := by
   ext x
-  let U : (Spec (.of k)).Opens := ⊤
-  have hU : IsAffineOpen U := isAffineOpen_top _
+  let U : (AlgebraicGeometry.Spec (.of k)).Opens := ⊤
+  have hU : AlgebraicGeometry.IsAffineOpen U := AlgebraicGeometry.isAffineOpen_top _
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, _⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   have hVU' : V ≤ f ⁻¹ᵁ U := by simp [U]
-  let _ : Field Γ(Spec (.of k), U) :=
-    ((Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.isField
+  let _ : Field Γ(AlgebraicGeometry.Spec (.of k), U) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.isField
       (Field.toIsField k)).toField
-  have : PerfectField Γ(Spec (.of k), U) :=
+  have : PerfectField Γ(AlgebraicGeometry.Spec (.of k), U) :=
     PerfectField.of_ringEquiv
-      (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm
-  let _ : Algebra Γ(Spec (.of k), U) Γ(X, V) :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm
+  let _ : Algebra Γ(AlgebraicGeometry.Spec (.of k), U) Γ(X, V) :=
     (f.appLE U V hVU').hom.toAlgebra
-  have : Algebra.FiniteType Γ(Spec (.of k), U) Γ(X, V) :=
+  have : Algebra.FiniteType Γ(AlgebraicGeometry.Spec (.of k), U) Γ(X, V) :=
     f.finiteType_appLE hU hV hVU'
   let q := (hV.primeIdealOf ⟨x, hxV⟩).asIdeal
   have : q.IsPrime := (hV.primeIdealOf ⟨x, hxV⟩).isPrime
@@ -88,20 +90,20 @@ public theorem smoothAt_locus_eq_regular_locus
     X.presheaf.algebra_section_stalk ⟨x, hxV⟩
   have : IsLocalization.AtPrime (X.presheaf.stalk x) q :=
     hV.isLocalization_stalk ⟨x, hxV⟩
-  have : Algebra.IsTranscendentalSeparable Γ(Spec (.of k), U) q.ResidueField :=
+  have : Algebra.IsTranscendentalSeparable Γ(AlgebraicGeometry.Spec (.of k), U) q.ResidueField :=
     ⟨fun L' _ => by
       obtain ⟨s, hs, hsep⟩ :=
-        exists_isTranscendenceBasis_and_isSeparable_of_perfectField Γ(Spec (.of k), U) L'
+        exists_isTranscendenceBasis_and_isSeparable_of_perfectField Γ(AlgebraicGeometry.Spec (.of k), U) L'
       exact ⟨(s : Set L'), hs, hsep⟩⟩
   change InfinitesimalLifting.SmoothAt f x ↔ IsRegularLocalRing (X.presheaf.stalk x)
-  rw [← Algebra.isSmoothAt_iff_isRegularLocalRing (k := Γ(Spec (.of k), U)) q (X.presheaf.stalk x)]
+  rw [← Algebra.isSmoothAt_iff_isRegularLocalRing (k := Γ(AlgebraicGeometry.Spec (.of k), U)) q (X.presheaf.stalk x)]
   exact (smoothAt_iff_formallySmooth_stalkMap k f x).trans
-    (formallySmooth_stalkMap_iff U hU V hV hVU' hxV)
+    (AlgebraicGeometry.formallySmooth_stalkMap_iff U hU V hV hVU' hxV)
 
 /-- The locus where a morphism of schemes is smooth is open. -/
 @[stacks 0B8X "openness of the smooth locus"]
 public theorem isOpen_smoothAt_locus
-    {X S : Scheme.{u}} (f : X ⟶ S) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     IsOpen {x : X | InfinitesimalLifting.SmoothAt f x} :=
   isOpen_iff_forall_mem_open.mpr fun _ ⟨U, hxU, hU⟩ => ⟨U, fun _ hy => ⟨U, hy, hU⟩, U.is_open', hxU⟩
 
@@ -109,18 +111,18 @@ public theorem isOpen_smoothAt_locus
 the open subscheme `Scheme.Hom.smoothLocus` cut out by formal smoothness of the stalk maps. -/
 @[sga "4 XI 2.1" "partial"]
 private lemma smoothAt_locus_eq_coe_smoothLocus
-    (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] :
     {x : X | InfinitesimalLifting.SmoothAt f x} = (f.smoothLocus : Set X) :=
   Set.ext fun x =>
-    (smoothAt_iff_formallySmooth_stalkMap k f x).trans Scheme.Hom.mem_smoothLocus.symm
+    (smoothAt_iff_formallySmooth_stalkMap k f x).trans AlgebraicGeometry.Scheme.Hom.mem_smoothLocus.symm
 
 /-- Over a perfect field, the points where a reduced scheme locally of finite type is smooth are
 dense. -/
 @[stacks 0B8X "density of the smooth locus", sga "4½ Th_finitude 2.7" "Perfect-field clause"]
 public theorem dense_smoothAt_locus
-    (k : Type u) [Field k] [PerfectField k] {X : Scheme.{u}} [IsReduced X]
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] :
+    (k : Type u) [Field k] [PerfectField k] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] :
     Dense {x : X | InfinitesimalLifting.SmoothAt f x} := by
   rw [smoothAt_locus_eq_coe_smoothLocus k f]
   exact f.dense_smoothLocus_of_perfectField
@@ -140,8 +142,8 @@ regular, and that set is a dense open subset of `X`. -/
   sga "4½ Th_finitude 2.7" "Perfect-field clause",
   sga "6 XIV 4.2" "Clause"]
 public theorem smoothAt_locus_eq_regular_locus_and_isOpen_and_dense
-    (k : Type u) [Field k] [PerfectField k] {X : Scheme.{u}} [IsReduced X]
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] :
+    (k : Type u) [Field k] [PerfectField k] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] :
     {x : X | InfinitesimalLifting.SmoothAt f x} =
         {x : X | IsRegularLocalRing (X.presheaf.stalk x)} ∧
       IsOpen {x : X | InfinitesimalLifting.SmoothAt f x} ∧
@@ -151,3 +153,4 @@ public theorem smoothAt_locus_eq_regular_locus_and_isOpen_and_dense
 end AlgebraicGeometry
 
 end
+end Stacks

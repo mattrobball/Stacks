@@ -71,8 +71,8 @@ modules read on the sections over `V`. Both are the unit of `i^* ⊣ i_*` follow
 comparison `i^*Ω^n_{X/S} ⟶ Ω^n_{Z/S}`, so this is a definitional identity; it is stated because
 it is what lets the surjectivity of `formRestriction` be read on sections. -/
 theorem subschemeFormPullback_eq_formRestriction_app (i : Z ⟶ X) (π : X ⟶ S) (n : ℤ)
-    (V : X.Opens) (ω : Γ(relativeDifferentialForms π n, V)) :
-    subschemeFormPullback i π n V ω = (formRestriction i π n).val.app (op V) ω :=
+    (V : X.Opens) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n, V)) :
+    subschemeFormPullback i π n V ω = (AlgebraicGeometry.Scheme.Hom.formRestriction i π n).val.app (op V) ω :=
   rfl
 
 /-- **Every relative `p`-form on the closed subscheme over the preimage of an affine open is the
@@ -91,16 +91,16 @@ theorem exists_subschemeFormPullback_of_isAffineOpen (i : Z ⟶ X) [IsClosedImme
     (π : X ⟶ S) (p : ℕ) (V : X.Opens) (hV : IsAffineOpen V)
     (x : Γ(pushforwardRelativeForms i π (p : ℤ), V)) :
     ∃ ω, subschemeFormPullback i π (p : ℤ) V ω = x := by
-  have : Epi (formRestriction i π (p : ℤ)) := epi_formRestriction i π p
-  have : (relativeDifferentialForms π (p : ℤ)).IsQuasicoherent :=
-    isQuasicoherent_relativeDifferentialForms π p
-  have : (relativeDifferentialForms (i ≫ π) (p : ℤ)).IsQuasicoherent :=
-    isQuasicoherent_relativeDifferentialForms (i ≫ π) p
+  have : Epi (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)) := AlgebraicGeometry.Scheme.Hom.epi_formRestriction i π p
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms π p
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (i ≫ π) p
   have : (pushforwardRelativeForms i π (p : ℤ)).IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_pushforward_of_isAffineHom i
-      (relativeDifferentialForms (i ≫ π) (p : ℤ)) inferInstance
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) inferInstance
   exact Stacks.SectionEpiAffine.surjective_app_of_isAffineOpen X
-    (formRestriction i π (p : ℤ)) V hV x
+    (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)) V hV x
 
 /-- **A relative `p`-form on the closed subscheme is, near every point, the restriction of an
 ambient one.** The unconditional form of `exists_subschemeFormPullback_of_isAffineOpen`: no
@@ -112,15 +112,15 @@ locally surjective on sections by
 `CategoryTheory.Sheaf.isLocallySurjective_iff_epi`. -/
 theorem exists_subschemeFormPullback_restrict (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S)
     (p : ℕ) (V : X.Opens) (x : Γ(pushforwardRelativeForms i π (p : ℤ), V)) (z : X) (hz : z ∈ V) :
-    ∃ (W : X.Opens) (hWV : W ≤ V), z ∈ W ∧ ∃ ω : Γ(relativeDifferentialForms π (p : ℤ), W),
+    ∃ (W : X.Opens) (hWV : W ≤ V), z ∈ W ∧ ∃ ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), W),
       subschemeFormPullback i π (p : ℤ) W ω =
         (pushforwardRelativeForms i π (p : ℤ)).presheaf.map (homOfLE hWV).op x := by
-  have : Epi (C := SheafOfModules.{u} X.ringCatSheaf) (formRestriction i π (p : ℤ)) :=
-    epi_formRestriction i π p
-  have hepi : Epi ((SheafOfModules.toSheaf X.ringCatSheaf).map (formRestriction i π (p : ℤ))) :=
-    Stacks.SheafOfModules.EpiMono.epi_toSheaf_map (formRestriction i π (p : ℤ))
+  have : Epi (C := SheafOfModules.{u} X.ringCatSheaf) (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)) :=
+    AlgebraicGeometry.Scheme.Hom.epi_formRestriction i π p
+  have hepi : Epi ((SheafOfModules.toSheaf X.ringCatSheaf).map (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ))) :=
+    Stacks.SheafOfModules.EpiMono.epi_toSheaf_map (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ))
   have hsurj : TopCat.Presheaf.IsLocallySurjective
-      ((SheafOfModules.toSheaf X.ringCatSheaf).map (formRestriction i π (p : ℤ))).hom :=
+      ((SheafOfModules.toSheaf X.ringCatSheaf).map (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ))).hom :=
     (TopCat.Sheaf.isLocallySurjective_iff_epi _).mpr hepi
   obtain ⟨W, hWV, ⟨ω, hω⟩, hzW⟩ :=
     (TopCat.Presheaf.isLocallySurjective_iff _).mp hsurj V x z hz

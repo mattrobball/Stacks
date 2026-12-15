@@ -36,7 +36,7 @@ is, an isomorphism in the strict pro-category of `D(A)`. Here (2) is computed by
 
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.InverseSequence
+open CategoryTheory Opposite _root_.Stacks.CategoryTheory.InverseSequence
 
 namespace Stacks.LocalCohomology
 
@@ -46,8 +46,8 @@ variable {C : Type u} [Category.{v} C]
 
 /-- Uniform inverses are in particular eventual inverses: a strict pro-isomorphism is a
 pro-isomorphism. -/
-theorem _root_.CategoryTheory.InverseSequence.HasUniformInverses.hasEventualInverses
-    {X Y : Functor ℕᵒᵖ C} {φ : NatTrans X Y} (hφ : HasUniformInverses φ) :
+theorem _root_.Stacks.CategoryTheory.InverseSequence.HasUniformInverses.hasEventualInverses
+    {X Y : CategoryTheory.Functor ℕᵒᵖ C} {φ : NatTrans X Y} (hφ : HasUniformInverses φ) :
     NoetherianAdicCompletion.HasEventualInverses φ := by
   obtain ⟨c, hc⟩ := hφ
   intro n
@@ -57,7 +57,7 @@ theorem _root_.CategoryTheory.InverseSequence.HasUniformInverses.hasEventualInve
 /-- **Uniform inverses give an isomorphism of the strict pro-category.** If `φ : X ⟶ Y` has
 uniform inverses, then the strict pro-morphism it represents (with shift `0`) is an
 isomorphism. -/
-theorem isIso_proHom_of_hasUniformInverses {X Y : Functor ℕᵒᵖ C} (φ : NatTrans X Y)
+theorem isIso_proHom_of_hasUniformInverses {X Y : CategoryTheory.Functor ℕᵒᵖ C} (φ : NatTrans X Y)
     (hφ : HasUniformInverses φ) : IsIso (proHom (⟨0, φ⟩ : StrictProHomRep X Y)) := by
   obtain ⟨c, hc⟩ := hφ
   choose s hle hs₁ hs₂ using hc

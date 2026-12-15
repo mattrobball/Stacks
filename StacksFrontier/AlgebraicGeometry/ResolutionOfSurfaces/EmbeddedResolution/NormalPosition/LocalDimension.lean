@@ -65,7 +65,7 @@ private theorem topologicalKrullDim_eq_krullDim (X : Scheme.{u}) :
 
 /-- A point lies on an integral closed subscheme exactly when the generic point of the subscheme
 specializes to it. -/
-private theorem mem_support_iff_specializes (Y : W.IdealSheafData) [IsIntegral Y.subscheme]
+private theorem mem_support_iff_specializes (Y : W.IdealSheafData) [AlgebraicGeometry.IsIntegral Y.subscheme]
     (x : W) :
     x ∈ (Y.support : Set W) ↔ Y.subschemeι (genericPoint Y.subscheme) ⤳ x := by
   rw [← Y.range_subschemeι]
@@ -82,7 +82,7 @@ private theorem lt_of_specializes_of_ne {X : Scheme.{u}} {x ξ : X} (h : ξ ⤳ 
     hne (Specializes.antisymm h (Scheme.le_iff_specializes.mp hge)).eq.symm
 
 /-- A point of an integral closed subscheme lies below its generic point. -/
-private theorem le_genericPoint_of_mem_support (Y : W.IdealSheafData) [IsIntegral Y.subscheme]
+private theorem le_genericPoint_of_mem_support (Y : W.IdealSheafData) [AlgebraicGeometry.IsIntegral Y.subscheme]
     {x : W} (hx : x ∈ (Y.support : Set W)) :
     x ≤ Y.subschemeι (genericPoint Y.subscheme) :=
   Scheme.le_iff_specializes.mpr ((mem_support_iff_specializes Y x).mp hx)
@@ -90,7 +90,7 @@ private theorem le_genericPoint_of_mem_support (Y : W.IdealSheafData) [IsIntegra
 /-- A point of an integral closed subscheme other than its generic point lies strictly below
 it. -/
 private theorem lt_genericPoint_of_mem_support_of_ne (Y : W.IdealSheafData)
-    [IsIntegral Y.subscheme] {x : W} (hx : x ∈ (Y.support : Set W))
+    [AlgebraicGeometry.IsIntegral Y.subscheme] {x : W} (hx : x ∈ (Y.support : Set W))
     (hne : x ≠ Y.subschemeι (genericPoint Y.subscheme)) :
     x < Y.subschemeι (genericPoint Y.subscheme) := by
   exact lt_of_specializes_of_ne ((mem_support_iff_specializes Y x).mp hx) hne
@@ -98,9 +98,9 @@ private theorem lt_genericPoint_of_mem_support_of_ne (Y : W.IdealSheafData)
 /-- The generic point of an integral effective Cartier divisor has a one-dimensional local
 ring. -/
 private theorem coheight_genericPoint [IsLocallyNoetherian W] (Y : W.IdealSheafData)
-    [IsIntegral Y.subscheme] (hY : IsEffectiveCartierDivisor Y) :
+    [AlgebraicGeometry.IsIntegral Y.subscheme] (hY : IsEffectiveCartierDivisor Y) :
     Order.coheight (Y.subschemeι (genericPoint Y.subscheme)) = 1 := by
-  have h := ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor Y hY
+  have h := AlgebraicGeometry.ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor Y hY
     (genericPoint Y.subscheme)
     ⟨⟨Set.univ, by simp [irreducibleComponents_eq_singleton]⟩, genericPoint_spec _⟩
   rw [ringKrullDim_stalk_eq_coheight] at h
@@ -115,7 +115,7 @@ private theorem coe_two : ((2 : ℕ∞) : WithBot ℕ∞) = 2 := rfl
 it.** Both generic points have one-dimensional local rings, so neither can strictly generalize
 the other, and two reduced closed subschemes with the same support are equal. -/
 public theorem eq_of_genericPoint_mem_support [IsLocallyNoetherian W] (Y Y' : W.IdealSheafData)
-    [IsIntegral Y.subscheme] [IsIntegral Y'.subscheme] (hY : IsEffectiveCartierDivisor Y)
+    [AlgebraicGeometry.IsIntegral Y.subscheme] [AlgebraicGeometry.IsIntegral Y'.subscheme] (hY : IsEffectiveCartierDivisor Y)
     (hY' : IsEffectiveCartierDivisor Y')
     (h : Y.subschemeι (genericPoint Y.subscheme) ∈ (Y'.support : Set W)) : Y = Y' := by
   have heq : Y.subschemeι (genericPoint Y.subscheme) =
@@ -125,14 +125,14 @@ public theorem eq_of_genericPoint_mem_support [IsLocallyNoetherian W] (Y Y' : W.
     have h2 := Order.coheight_add_one_le hlt
     rw [coheight_genericPoint Y hY, coheight_genericPoint Y' hY'] at h2
     norm_num at h2
-  refine eq_of_support_eq Y Y' (SetLike.coe_injective (Set.ext fun x => ?_))
+  refine AlgebraicGeometry.eq_of_support_eq Y Y' (SetLike.coe_injective (Set.ext fun x => ?_))
   rw [mem_support_iff_specializes, mem_support_iff_specializes, heq]
 
 /-- **A non-generic point of an integral effective Cartier divisor on a surface has a
 two-dimensional local ring.** It lies strictly below the generic point, whose local ring is
 one-dimensional, and no local ring of `W` has dimension above two. -/
 public theorem ringKrullDim_stalk_eq_two_of_mem_support [IsLocallyNoetherian W]
-    (hdim : topologicalKrullDim W = 2) (Y : W.IdealSheafData) [IsIntegral Y.subscheme]
+    (hdim : topologicalKrullDim W = 2) (Y : W.IdealSheafData) [AlgebraicGeometry.IsIntegral Y.subscheme]
     (hY : IsEffectiveCartierDivisor Y) {x : W} (hx : x ∈ (Y.support : Set W))
     (hne : x ≠ Y.subschemeι (genericPoint Y.subscheme)) :
     ringKrullDim (W.presheaf.stalk x) = 2 := by
@@ -145,7 +145,7 @@ public theorem ringKrullDim_stalk_eq_two_of_mem_support [IsLocallyNoetherian W]
 /-- **A non-generic point of an integral effective Cartier divisor on a surface is a closed
 point.** Its local ring is two-dimensional, so it has no proper specialization. -/
 public theorem isClosed_singleton_of_mem_support_of_ne [IsLocallyNoetherian W]
-    (hdim : topologicalKrullDim W = 2) (Y : W.IdealSheafData) [IsIntegral Y.subscheme]
+    (hdim : topologicalKrullDim W = 2) (Y : W.IdealSheafData) [AlgebraicGeometry.IsIntegral Y.subscheme]
     (hY : IsEffectiveCartierDivisor Y) {x : W} (hx : x ∈ (Y.support : Set W))
     (hne : x ≠ Y.subschemeι (genericPoint Y.subscheme)) :
     IsClosed ({x} : Set W) := by
@@ -159,7 +159,7 @@ public theorem isClosed_singleton_of_mem_support_of_ne [IsLocallyNoetherian W]
 point of it lies below its generic point, whose height in `W` is at most one because its
 coheight is one and `W` has dimension two. -/
 public theorem topologicalKrullDim_subscheme_le_one [IsLocallyNoetherian W]
-    (hdim : topologicalKrullDim W = 2) (Y : W.IdealSheafData) [IsIntegral Y.subscheme]
+    (hdim : topologicalKrullDim W = 2) (Y : W.IdealSheafData) [AlgebraicGeometry.IsIntegral Y.subscheme]
     (hY : IsEffectiveCartierDivisor Y) :
     topologicalKrullDim Y.subscheme ≤ 1 := by
   set ξ := Y.subschemeι (genericPoint Y.subscheme)
@@ -195,7 +195,7 @@ public theorem topologicalKrullDim_subscheme_le_one [IsLocallyNoetherian W]
 /-- **An integral effective Cartier divisor on a surface with a non-generic point has dimension
 exactly one.** -/
 public theorem topologicalKrullDim_subscheme_eq_one [IsLocallyNoetherian W]
-    (hdim : topologicalKrullDim W = 2) (Y : W.IdealSheafData) [IsIntegral Y.subscheme]
+    (hdim : topologicalKrullDim W = 2) (Y : W.IdealSheafData) [AlgebraicGeometry.IsIntegral Y.subscheme]
     (hY : IsEffectiveCartierDivisor Y) {x : W} (hx : x ∈ (Y.support : Set W))
     (hne : x ≠ Y.subschemeι (genericPoint Y.subscheme)) :
     topologicalKrullDim Y.subscheme = 1 := by
@@ -214,8 +214,8 @@ many closed points, each with a two-dimensional local ring.** A common point can
 generic point of either divisor, by `Stacks.ResolutionOfSurfaces.eq_of_genericPoint_mem_support`,
 so it is a closed point with a two-dimensional local ring; a closed set of closed points of a
 Noetherian scheme is finite. -/
-public theorem finite_inter_support_of_ne [IsNoetherian W] (hdim : topologicalKrullDim W = 2)
-    (Y Y' : W.IdealSheafData) [IsIntegral Y.subscheme] [IsIntegral Y'.subscheme]
+public theorem finite_inter_support_of_ne [AlgebraicGeometry.IsNoetherian W] (hdim : topologicalKrullDim W = 2)
+    (Y Y' : W.IdealSheafData) [AlgebraicGeometry.IsIntegral Y.subscheme] [AlgebraicGeometry.IsIntegral Y'.subscheme]
     (hY : IsEffectiveCartierDivisor Y) (hY' : IsEffectiveCartierDivisor Y') (hne : Y ≠ Y') :
     ((Y.support : Set W) ∩ Y'.support).Finite ∧
       ∀ x ∈ (Y.support : Set W) ∩ Y'.support,

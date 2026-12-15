@@ -79,23 +79,25 @@ in the library without it.
 * [Stacks Project, Tag 05VS](https://stacks.math.columbia.edu/tag/05VS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.AffineLineInvolution
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)]
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)]
 
 /-- The chart of the involution quotient, read on the restricted functor of points of the
 affine line, is the projection onto the quotient sheaf precomposed with
 `AlgebraicGeometry.AffineLineInvolution.affineLinePointsIso`. -/
 private theorem affineLinePointsIso_hom_comp_quotientChart :
     (affineLinePointsIso k B hk).hom ≫ quotientChart k B hk =
-      Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+      Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
         (Over.post (X := B.obj hk) B.inclusion) (involutionRelation k) :=
   (affineLinePointsIso k B hk).hom_inv_id_assoc _
 
@@ -104,9 +106,9 @@ projection onto the quotient sheaf: the two differ by precomposition with the is
 `AlgebraicGeometry.AffineLineInvolution.affineLinePointsIso`, and a property of the form
 `CategoryTheory.MorphismProperty.presheaf` respects isomorphisms. -/
 private theorem presheaf_toQuotientSheaf_of_presheaf_quotientChart
-    (P : MorphismProperty (BigFppfOver B (Spec (.of k)) hk))
+    (P : MorphismProperty (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk))
     (hP : P.presheaf (quotientChart k B hk)) :
-    P.presheaf (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+    P.presheaf (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
       (Over.post (X := B.obj hk) B.inclusion) (involutionRelation k)) :=
   affineLinePointsIso_hom_comp_quotientChart k B hk ▸
     MorphismProperty.RespectsIso.precomp P.presheaf (affineLinePointsIso k B hk).hom
@@ -137,27 +139,27 @@ factoring through the split section of the fibre square with components the iden
 negation. -/
 @[stacks 05Z6]
 theorem nonSeparatedUniversalHomeomorphism_squaringMap (hchar : (2 : k) ≠ 0) :
-    IsAlgebraicSpace B (Spec (.of k)) hk (involutionQuotient k B hk).obj ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-            (BigFppfOver.toScheme B (Spec (.of k)) hk)).presheaf
-          (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+            (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk)).presheaf
+          (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
             (Over.post (X := B.obj hk) B.inclusion) (involutionRelation k)) ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-            (BigFppfOver.toScheme B (Spec (.of k)) hk)).presheaf
-          (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+            (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk)).presheaf
+          (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
             (Over.post (X := B.obj hk) B.inclusion) (involutionRelation k)) ∧
-      Space.UniversallyInjective B (Spec (.of k)) hk (squaringMap k B hk) ∧
-      Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+      Space.UniversallyInjective B (AlgebraicGeometry.Spec (.of k)) hk (squaringMap k B hk) ∧
+      Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
             (Over.post (X := B.obj hk) B.inclusion) (involutionRelation k) ≫
           squaringMap k B hk =
         (Over.post (X := B.obj hk) B.inclusion).op.whiskerLeft
           (yoneda.map (affineLineSquare k)) ∧
-      Space.UniversallyClosed B (Spec (.of k)) hk
-          (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+      Space.UniversallyClosed B (AlgebraicGeometry.Spec (.of k)) hk
+          (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
               (Over.post (X := B.obj hk) B.inclusion) (involutionRelation k) ≫
             squaringMap k B hk) ∧
-      Space.UniversalHomeomorphism B (Spec (.of k)) hk (squaringMap k B hk) ∧
-      ¬ Space.IsSeparated B (Spec (.of k)) hk (squaringMap k B hk) :=
+      Space.UniversalHomeomorphism B (AlgebraicGeometry.Spec (.of k)) hk (squaringMap k B hk) ∧
+      ¬ Space.IsSeparated B (AlgebraicGeometry.Spec (.of k)) hk (squaringMap k B hk) :=
   ⟨isAlgebraicSpace_involutionQuotient_of_isAffineHom k B hk hchar,
     presheaf_toQuotientSheaf_of_presheaf_quotientChart k B hk _
       (presheafSurjective_quotientChart k B hk hchar),
@@ -172,3 +174,4 @@ theorem nonSeparatedUniversalHomeomorphism_squaringMap (hchar : (2 : k) ≠ 0) :
 end AlgebraicGeometry.AffineLineInvolution
 
 end
+end Stacks

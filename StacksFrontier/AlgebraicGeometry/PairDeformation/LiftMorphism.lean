@@ -24,40 +24,43 @@ pullback.
 * [Stacks Project, Tag 07YG](https://stacks.math.columbia.edu/tag/07YG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open Deformation.Artin
 
 universe u v w
 
 namespace AlgebraicGeometry.PairDeformation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS}
 
 /-- A lift of `x` across a deformation situation `A' → A` exists if and only if `x` maps to an
 object over `Spec A'` by a morphism lying over `Spec A ⟶ Spec A'`. -/
-public theorem hasLift_iff_exists_isHomLift (hp : p.IsFiberedInGroupoids)
+public theorem hasLift_iff_exists_isHomLift (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (P : AffineObject B S hS p) (t : DeformationSituation B S hS P.alg) :
     P.HasLift hp t ↔
       ∃ (x' : p.Fiber t.top.over) (φ : P.obj.val ⟶ x'.val), p.IsHomLift t.hom.specMap φ := by
   let : p.IsFibered := hp.isFibered
   constructor
   · rintro ⟨x', ⟨e⟩⟩
-    refine ⟨x', Fiber.fiberInclusion.map e.inv ≫ p.chosenPullbacks.map t.hom.specMap x', ?_⟩
+    refine ⟨x', Fiber.fiberInclusion.map e.inv ≫ (CategoryTheory.Functor.chosenPullbacks p).map t.hom.specMap x', ?_⟩
     exact @IsHomLift.comp_lift_id_left' _ _ _ _ p _ _ _ P.alg.over _ e.inv.property _ _
-      t.hom.specMap _ (p.chosenPullbacks.isStronglyCartesian _ _).toIsHomLift
+      t.hom.specMap _ ((CategoryTheory.Functor.chosenPullbacks p).isStronglyCartesian _ _).toIsHomLift
   · rintro ⟨x', φ, hφ⟩
     have : p.IsStronglyCartesian t.hom.specMap φ := hp.isStronglyCartesian_homLift _ φ
-    have : p.IsStronglyCartesian t.hom.specMap (p.chosenPullbacks.map t.hom.specMap x') :=
-      p.chosenPullbacks.isStronglyCartesian _ _
-    exact ⟨x', ⟨fiberIsoOfCartesian t.hom.specMap (p.chosenPullbacks.map t.hom.specMap x')
+    have : p.IsStronglyCartesian t.hom.specMap ((CategoryTheory.Functor.chosenPullbacks p).map t.hom.specMap x') :=
+      (CategoryTheory.Functor.chosenPullbacks p).isStronglyCartesian _ _
+    exact ⟨x', ⟨CategoryTheory.Functor.fiberIsoOfCartesian t.hom.specMap ((CategoryTheory.Functor.chosenPullbacks p).map t.hom.specMap x')
       (z' := P.obj) φ
       (IsStronglyCartesian.isCartesian_of_isStronglyCartesian p t.hom.specMap
-        (p.chosenPullbacks.map t.hom.specMap x'))
+        ((CategoryTheory.Functor.chosenPullbacks p).map t.hom.specMap x'))
       (IsStronglyCartesian.isCartesian_of_isStronglyCartesian p t.hom.specMap φ)⟩⟩
 
 end AlgebraicGeometry.PairDeformation
 
 end
+end Stacks

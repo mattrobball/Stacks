@@ -43,15 +43,17 @@ file records two properties of that structure morphism:
 * [Stacks Project, Tag 0822](https://stacks.math.columbia.edu/tag/0822)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (hA : A.IsQuasicoherent) (V : SmallEtale B S hS X.obj)
 
@@ -66,7 +68,7 @@ def chartRelativeSpecPushforwardIso :
 
 section Lift
 
-variable {T : Scheme.{u}} (g : T ⟶ chartScheme V)
+variable {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ chartScheme V)
     (φ : chartSchemeAlgebra B S hS X A V ⟶
       Stacks.AffineAlgebraEquivalence.pushforwardAlgebra g)
 
@@ -101,7 +103,7 @@ end Lift
 /-- **A morphism of schemes over the chart into the relative spectrum is determined by the
 algebra map it induces.** -/
 @[sga "3 III 0.1.7" "0.1.7(a)"]
-theorem chartRelativeSpecLift_ext {T : Scheme.{u}} (g : T ⟶ chartScheme V)
+theorem chartRelativeSpecLift_ext {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ chartScheme V)
     {u v : Over.mk g ⟶ Over.mk (chartRelativeSpecToChart B S hS X A hA V)}
     (h : Stacks.AffineAlgebraEquivalence.pushforwardAlgebraMap u =
       Stacks.AffineAlgebraEquivalence.pushforwardAlgebraMap v) : u = v :=
@@ -110,3 +112,4 @@ theorem chartRelativeSpecLift_ext {T : Scheme.{u}} (g : T ⟶ chartScheme V)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

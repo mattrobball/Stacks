@@ -26,7 +26,7 @@ action `Stacks.Thickenings.liftsOverBaseVAddOfBase` on lifts over a base.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

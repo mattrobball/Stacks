@@ -41,16 +41,18 @@ thickenings `(Δ, Δ')`.
 * [Stacks Project, Tag 0CJ9](https://stacks.math.columbia.edu/tag/0CJ9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section RepresentableBaseChange
 
@@ -61,24 +63,24 @@ representable by schemes (**Stacks 02Y7**) and `P` is a 2-fibre product of the c
 the 2-category of algebraic stacks, then the projection `P.fst : P.pt ⟶ 𝒵` is representable by
 schemes. -/
 theorem isRepresentableMorphism_fst_of_isTwoFibreProduct
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳₀.val.val.p 𝒴₀.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom)) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)) :
     Stacks.RepresentableMorphism.IsRepresentableMorphism P.pt.val.val.p 𝒵.val.val.p
-      (CatFiberedInGroupoids.homFunctor P.fst.hom) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor P.fst.hom) := by
   have hQ := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g f
-  let d := Bicategory.twoFibreProductPreHom hQ P
-  have hd : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor d.hom.hom) :=
+  let d := CategoryTheory.Bicategory.twoFibreProductPreHom hQ P
+  have hd : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor d.hom.hom) :=
     isEquivalence_of_isTwoFibreProductAlgebraicStacks B S hS hP hQ d
-  have hb : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor (𝟙 𝒵.val)) :=
+  have hb : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor (𝟙 𝒵.val)) :=
     Functor.isEquivalence_refl (C := 𝒵.val.val.obj)
   exact (Stacks.RepresentableMorphism.isRepresentableMorphism_iff_of_equivalences
     P.fst.hom (twoFibreProductSquareAlgebraicStacks B S hS g f).fst.hom d.hom.hom (𝟙 𝒵.val)
     ((algebraicStacksTwoIsoHom B S hS d.isoFst).symm ≪≫
       (Bicategory.rightUnitor P.fst.hom).symm)).1
     (Stacks.RepresentableMorphism.isRepresentableMorphism_fst_twoFibreProductOver
-      𝒳₀.val.val.p 𝒴₀.val.val.p 𝒵.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor g.hom) f.hom.hom.w g.hom.hom.w hf)
+      𝒳₀.val.val.p 𝒴₀.val.val.p 𝒵.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) f.hom.hom.w g.hom.hom.w hf)
 
 end RepresentableBaseChange
 
@@ -112,10 +114,10 @@ representable by schemes (**Stacks 02Y7**), so is the restricted one `Δ : 𝒳 
 theorem isRepresentableMorphism_relativeDiagonal_inner_of_outer
     (hout : Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳'.val.val.p
       (AlgebraicStacks.twoFibreProduct B S hS m.outer m.outer).val.val.p
-      (CatFiberedInGroupoids.homFunctor (AlgebraicStacks.relativeDiagonal B S hS m.outer).hom)) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (AlgebraicStacks.relativeDiagonal B S hS m.outer).hom)) :
     Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳.val.val.p
       (AlgebraicStacks.twoFibreProduct B S hS m.inner m.inner).val.val.p
-      (CatFiberedInGroupoids.homFunctor
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor
         (AlgebraicStacks.relativeDiagonal B S hS m.inner).hom) :=
   isRepresentableMorphism_fst_of_isTwoFibreProduct B S hS
     (selfProductDiagonalSquare B S hS m)
@@ -126,3 +128,4 @@ end Diagonal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

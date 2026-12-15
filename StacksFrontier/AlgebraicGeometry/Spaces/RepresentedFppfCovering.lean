@@ -51,23 +51,25 @@ The index type of the family may live in any universe, as for
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03Y8** for a represented family: a family of morphisms of the big fppf site of
 `S` which is flat, locally of finite presentation and jointly surjective on the points of the
 underlying schemes is an fppf covering of algebraic spaces over `S` after applying Yoneda. -/
 theorem isFppfCovering_yoneda_map {I : Type v} {U : BigFppfOver B S hS}
     (V : I → BigFppfOver B S hS) (k : ∀ i, V i ⟶ U)
-    (hflat : ∀ i, Flat ((BigFppfOver.toScheme B S hS).map (k i)))
-    (hlfp : ∀ i, LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (k i)))
+    (hflat : ∀ i, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (k i)))
+    (hlfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (k i)))
     (hsurj : ∀ x : (BigFppfOver.toScheme B S hS).obj U, ∃ (i : I)
       (y : (BigFppfOver.toScheme B S hS).obj (V i)),
         (BigFppfOver.toScheme B S hS).map (k i) y = x) :
@@ -90,8 +92,8 @@ jointly surjective family of morphisms of the big fppf site of `S` is, after Yon
 covering family of the fppf precoverage on the algebraic spaces over `S`. -/
 theorem ofArrows_yoneda_mem_fppfPrecoverage {I : Type v} {U : BigFppfOver B S hS}
     (V : I → BigFppfOver B S hS) (k : ∀ i, V i ⟶ U)
-    (hflat : ∀ i, Flat ((BigFppfOver.toScheme B S hS).map (k i)))
-    (hlfp : ∀ i, LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (k i)))
+    (hflat : ∀ i, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (k i)))
+    (hlfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (k i)))
     (hsurj : ∀ x : (BigFppfOver.toScheme B S hS).obj U, ∃ (i : I)
       (y : (BigFppfOver.toScheme B S hS).obj (V i)),
         (BigFppfOver.toScheme B S hS).map (k i) y = x) :
@@ -110,3 +112,4 @@ theorem ofArrows_yoneda_mem_fppfPrecoverage {I : Type v} {U : BigFppfOver B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

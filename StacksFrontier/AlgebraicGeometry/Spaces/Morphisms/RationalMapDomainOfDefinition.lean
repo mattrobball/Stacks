@@ -59,17 +59,19 @@ represent `φ`.
 * [Stacks Project, Tag 0EMR](https://stacks.math.columbia.edu/tag/0EMR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The intersection of two open subspaces is an open subspace. -/
@@ -122,7 +124,7 @@ private theorem dense_range_pointsMap_homOfLe {P W : Subfunctor X}
 set is dense is the whole space. -/
 theorem schemeTheoreticImageSubfunctor_ι_eq_top_of_dense
     (hX : IsAlgebraicSpace B S hS X)
-    (hXred : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsReduced T))
+    (hXred : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (V : Subfunctor X)
     (hdense : Dense (Set.range (pointsMap B S hS V.toFunctor V.ι))) :
     schemeTheoreticImageSubfunctor B S hS V.ι = ⊤ := by
@@ -151,7 +153,7 @@ theorem schemeTheoreticImageSubfunctor_ι_eq_top_of_dense
 which agree on an open subspace with dense point set are equal. -/
 private theorem eq_of_restrict_eq_of_dense
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (hXred : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsReduced T))
+    (hXred : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (hYsep : IsSeparatedOver B S hS Y)
     (V : Subfunctor X) (hV : IsOpenSubspace B S hS V)
     (hdense : Dense (Set.range (pointsMap B S hS V.toFunctor V.ι)))
@@ -179,17 +181,17 @@ private theorem dense_range_pointsMap_ι_range_homOfLe {P W : Subfunctor X}
 /-- Reducedness passes to an open subspace. -/
 private theorem hasEtaleLocalProperty_isReduced_of_isOpenSubspace
     (hX : IsAlgebraicSpace B S hS X)
-    (hXred : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsReduced T))
+    (hXred : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (V : Subfunctor X) (hV : IsOpenSubspace B S hS V) :
-    HasEtaleLocalProperty B S hS V.toFunctor (fun T : Scheme.{u} => IsReduced T) := by
+    HasEtaleLocalProperty B S hS V.toFunctor (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) := by
   rw [exists_atlas_iff_forall_etale B S hS V.toFunctor _ hV.1]
   intro T g hg
   refine (exists_atlas_iff_forall_etale B S hS X _ hX).1 hXred T (g ≫ V.ι) ?_
   set Q := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have _ : MorphismProperty.IsStableUnderComposition
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     AlgebraicGeometry.Etale.instIsMultiplicativeScheme.toIsStableUnderComposition
   have _ : Q.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
@@ -203,7 +205,7 @@ private theorem hasEtaleLocalProperty_isReduced_of_isOpenSubspace
 separated over the base which agree on a dense open subspace `W ≤ P` are equal. -/
 private theorem eq_of_homOfLe_comp_eq
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (hXred : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsReduced T))
+    (hXred : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (hYsep : IsSeparatedOver B S hS Y) {P W : Subfunctor X} (hP : IsOpenSubspace B S hS P)
     (hWP : W ≤ P) (hW : IsDenseOpenSubspace B S hS hX W) (f f' : P.toFunctor ⟶ Y)
     (heq : Subfunctor.homOfLe hWP ≫ f = Subfunctor.homOfLe hWP ≫ f') : f = f' := by
@@ -218,7 +220,7 @@ private theorem eq_of_homOfLe_comp_eq
 space separated over the base take the same value at a common section of their domains. -/
 private theorem hom_app_eq_of_toRationalMap_eq
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (hXred : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsReduced T))
+    (hXred : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (hYsep : IsSeparatedOver B S hS Y)
     (f g : PartialMap B S hS hX Y)
     (hfg : f.toRationalMap B S hS = g.toRationalMap B S hS)
@@ -268,7 +270,7 @@ theorem isDenseOpenSubspace_of_eq_domainOfDefinition
 separated over the base which represent the same rational map are equal. -/
 private theorem hom_eq_of_toRationalMap_eq
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (hXred : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsReduced T))
+    (hXred : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (hYsep : IsSeparatedOver B S hS Y) {U : Subfunctor X}
     (hUd hUd' : IsDenseOpenSubspace B S hS hX U) (f f' : U.toFunctor ⟶ Y)
     (h : PartialMap.toRationalMap B S hS (⟨U, hUd, f⟩ : PartialMap B S hS hX Y) =
@@ -316,7 +318,7 @@ separated over the base glue to a morphism on any subfunctor of `U` all of whose
 the domain of some representative. -/
 private theorem exists_hom_of_forall_exists_rep
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (hXred : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsReduced T))
+    (hXred : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (hYsep : IsSeparatedOver B S hS Y) {φ : RationalMap B S hS hX Y} {U : Subfunctor X}
     {K : Type u} (rep : K → PartialMap B S hS hX Y)
     (hrep : ∀ o, (rep o).toRationalMap B S hS = φ) (V : Subfunctor U.toFunctor)
@@ -400,7 +402,7 @@ on the open subspace of `X` whose point set is its domain of definition. -/
 @[stacks 0EMR, ega "I 7.2.2"]
 theorem existsUnique_hom_of_eq_domainOfDefinition
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (hXred : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsReduced T))
+    (hXred : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (hYsep : IsSeparatedOver B S hS Y)
     (φ : RationalMap B S hS hX Y)
     (U : Subfunctor X) (hU : IsOpenSubspace B S hS U)
@@ -461,3 +463,4 @@ theorem existsUnique_hom_of_eq_domainOfDefinition
 end AlgebraicGeometry.Space
 
 end
+end Stacks

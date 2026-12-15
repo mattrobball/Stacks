@@ -53,15 +53,17 @@ section `a` of `L^{i+1}` and a section `b` of `L^{j+1}` is the section whose sym
 * [Stacks Project, Tag 0C4T](https://stacks.math.columbia.edu/tag/0C4T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
 
 /-! ### The filtration is complete -/
 
@@ -83,7 +85,7 @@ public theorem isCompleteFiltration_formalNeighborhoodFiltration :
 applies. -/
 public theorem surjective_thickeningRestriction_of_isZero [IsEffectiveCartierDivisor D]
     (hH1 : ∀ n : ℕ, IsZero (((Stacks.Cohomology.sectionsFunctor D.subscheme ⊤).rightDerived 1).obj
-      ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))))))
+      ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))))))
     (m : ℕ) : Function.Surjective (thickeningRestriction D m) :=
   surjective_thickeningRestriction D m
     (Stacks.Cohomology.ClosedImmersion.isZero_rightDerived_one_sectionsFunctor_pushforward
@@ -94,12 +96,12 @@ public theorem surjective_thickeningRestriction_of_isZero [IsEffectiveCartierDiv
 /-- The residue map `A ⟶ Γ(C, 𝒪_C)`: projection to the first thickening `V(D ^ 1)`, read on
 `V(D)`. -/
 public def formalNeighborhoodResidueMap : formalNeighborhoodRing D →+* Γ(D.subscheme, ⊤) :=
-  (inclusion (le_of_eq (pow_one D))).appTop.hom.comp (formalNeighborhoodProjection D 0)
+  (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_of_eq (pow_one D))).appTop.hom.comp (formalNeighborhoodProjection D 0)
 
 /-- Restricting the `(n + 1)`-st component of a compatible function to `C` gives its residue. -/
 public theorem inclusion_appTop_formalNeighborhoodProjection (n : ℕ)
     (a : formalNeighborhoodRing D) :
-    (inclusion (pow_succ_le_self D n)).appTop.hom (formalNeighborhoodProjection D n a) =
+    (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (pow_succ_le_self D n)).appTop.hom (formalNeighborhoodProjection D n a) =
       formalNeighborhoodResidueMap D a := by
   rw [formalNeighborhoodResidueMap, RingHom.comp_apply,
     ← thickeningRestrictionLE_formalNeighborhoodProjection D (Nat.zero_le n) a]
@@ -110,7 +112,7 @@ public theorem surjective_formalNeighborhoodResidueMap
     (hsurj : Function.Surjective (formalNeighborhoodProjection D 0)) :
     Function.Surjective (formalNeighborhoodResidueMap D) := by
   intro w
-  obtain ⟨a, ha⟩ := hsurj ((inclusion (pow_one D).ge).appTop.hom w)
+  obtain ⟨a, ha⟩ := hsurj ((AlgebraicGeometry.Scheme.IdealSheafData.inclusion (pow_one D).ge).appTop.hom w)
   exact ⟨a, by rw [formalNeighborhoodResidueMap, RingHom.comp_apply, ha,
     inclusion_appTop_inclusion_appTop_of_eq_symm (pow_one D) w]⟩
 
@@ -151,7 +153,7 @@ variable [IsEffectiveCartierDivisor D]
 /-- The global sections `H⁰(C, Lⁿ⁺¹)` of the `(n + 1)`-st power `𝒪_X(-D ^ (n + 1))|_C` of the
 conormal sheaf. -/
 public abbrev conormalPowSections (n : ℕ) : Type u :=
-  Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
+  Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
     (⊤ : D.subscheme.Opens))
 
 /-- The symbol of an element of `Fₙ₊₁`: the global section of `Lⁿ⁺¹ = 𝒪_X(-D ^ (n + 1))|_C`
@@ -159,7 +161,7 @@ whose image under `AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom` is
 `(n + 1)`-st component. -/
 public def gradedSymbol (n : ℕ) :
     (formalNeighborhoodFiltration D (n + 1)).toAddSubgroup →+
-      Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
         (⊤ : D.subscheme.Opens)) :=
   (AddMonoidHom.ofInjective (gradedSectionsHom_injective D n)).symm.toAddMonoidHom.comp
     (((formalNeighborhoodProjection D (n + 1)).toAddMonoidHom.comp
@@ -180,7 +182,7 @@ public theorem gradedSectionsHom_gradedSymbol (n : ℕ)
 /-- The symbol of `a` is characterized by its image under `gradedSectionsHom`. -/
 public theorem gradedSymbol_eq_iff (n : ℕ)
     (a : (formalNeighborhoodFiltration D (n + 1)).toAddSubgroup)
-    (x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
       (⊤ : D.subscheme.Opens))) :
     gradedSymbol D n a = x ↔ gradedSectionsHom D n x = formalNeighborhoodProjection D (n + 1) a :=
   ⟨fun h => h ▸ gradedSectionsHom_gradedSymbol D n a, fun h =>
@@ -220,7 +222,7 @@ transition maps are surjective; it is semilinear over `A / F₁ ≅ Γ(C, 𝒪_C
 public def gradedPieceEquiv (hsurj : ∀ m, Function.Surjective (thickeningRestriction D m))
     (n : ℕ) :
     (formalNeighborhoodFiltration D (n + 1)).toAddSubgroup ⧸ (gradedSymbol D n).ker ≃+
-      Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
         (⊤ : D.subscheme.Opens)) :=
   QuotientAddGroup.quotientKerEquivOfSurjective _ (surjective_gradedSymbol D hsurj n)
 
@@ -241,11 +243,11 @@ thickening `C_{n+1}`. By `AlgebraicGeometry.Scheme.IdealSheafData.exists_gradedS
 every pair `(a, b)` has such a product; it is `Stacks.Divisors.restrictedIdealMulSections a b`,
 by `AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHomOfEq_restrictedIdealMulSections`. -/
 public def gradedSectionsProducts {n i j : ℕ} (h : i + j + 1 = n) :
-    Set Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
+    Set Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
       (⊤ : D.subscheme.Opens)) :=
-  {y | ∃ (a : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (i + 1))),
+  {y | ∃ (a : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (i + 1))),
           (⊤ : D.subscheme.Opens)))
-        (b : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (j + 1))),
+        (b : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (j + 1))),
           (⊤ : D.subscheme.Opens))),
       ∀ u v : Γ(thickening D (n + 1), ⊤),
         thickeningRestrictionLE D (show i + 1 ≤ n + 1 by omega) u = gradedSectionsHom D i a →
@@ -255,7 +257,7 @@ public def gradedSectionsProducts {n i j : ℕ} (h : i + j + 1 = n) :
 /-- The products in `H⁰(C, Lⁿ⁺¹)` of a section of `L^{i+1}`, `i < c`, with a section of a
 complementary power. -/
 public def gradedSectionsProductsBelow (c n : ℕ) :
-    Set Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
+    Set Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
       (⊤ : D.subscheme.Opens)) :=
   {y | ∃ (i j : ℕ) (h : i + j + 1 = n), i < c ∧ y ∈ gradedSectionsProducts D h}
 
@@ -283,10 +285,10 @@ of some `L^{i+1}`, `i < c`, with a section of the complementary power, then fini
 elements `gₖ ∈ F₁` satisfy `Fₙ ⊆ (g) · F_{n-c} + Fₙ₊₁` for every `n ≥ 1`. -/
 public theorem exists_le_mul_sup_of_gradedSectionsProducts
     (hsurj : ∀ m, Function.Surjective (thickeningRestriction D m)) (c : ℕ)
-    (hfin : ∀ m < c, ∃ t : Finset Γ((Scheme.Modules.pullback D.subschemeι).obj
+    (hfin : ∀ m < c, ∃ t : Finset Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj
         (negativeTwist (D ^ (m + 1))), (⊤ : D.subscheme.Opens)),
       Submodule.span Γ(D.subscheme, ⊤) (t : Set (conormalPowSections D m)) = ⊤)
-    (hgen : ∀ n, c ≤ n → ∀ x : Γ((Scheme.Modules.pullback D.subschemeι).obj
+    (hgen : ∀ n, c ≤ n → ∀ x : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj
         (negativeTwist (D ^ (n + 1))), (⊤ : D.subscheme.Opens)),
       x ∈ AddSubgroup.closure (gradedSectionsProductsBelow D c n)) :
     ∃ (ι : Type u) (_ : Fintype ι) (g : ι → formalNeighborhoodRing D),
@@ -297,7 +299,7 @@ public theorem exists_le_mul_sup_of_gradedSectionsProducts
   have hF := isCompleteFiltration_formalNeighborhoodFiltration D
   choose t ht using hfin
   -- Lifts of the chosen generators of the graded pieces of degree `≤ c`.
-  have hlift : ∀ (m : ℕ) (x : Γ((Scheme.Modules.pullback D.subschemeι).obj
+  have hlift : ∀ (m : ℕ) (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj
       (negativeTwist (D ^ (m + 1))), (⊤ : D.subscheme.Opens))),
       ∃ a ∈ formalNeighborhoodFiltration D (m + 1),
         formalNeighborhoodProjection D (m + 1) a = gradedSectionsHom D m x := fun m x =>
@@ -363,7 +365,7 @@ public theorem exists_le_mul_sup_of_gradedSectionsProducts
     exact hlow m (by omega)
   · -- High degrees, from the generation of the section ring.
     obtain ⟨n', rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by omega⟩
-    let S : AddSubgroup Γ((Scheme.Modules.pullback D.subschemeι).obj
+    let S : AddSubgroup Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj
         (negativeTwist (D ^ (n' + 1))), (⊤ : D.subscheme.Opens)) :=
       { carrier := {x | ∃ w ∈ J * formalNeighborhoodFiltration D (n' + 1 - c),
           formalNeighborhoodProjection D (n' + 1) w = gradedSectionsHom D n' x}
@@ -410,15 +412,15 @@ public structure IsPositiveConormal (c : ℕ) : Prop where
   /-- `H¹(C, Lⁿ) = 0` for `n ≥ 1`. -/
   isZero_H1 : ∀ n : ℕ,
     IsZero (((Stacks.Cohomology.sectionsFunctor D.subscheme ⊤).rightDerived 1).obj
-      ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))))
+      ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))))
   /-- The generation degree is positive. -/
   one_le : 1 ≤ c
   /-- `H⁰(C, Lᵐ⁺¹)` is finitely generated over `H⁰(C, 𝒪_C)` for `m < c`. -/
-  fg : ∀ m < c, ∃ t : Finset Γ((Scheme.Modules.pullback D.subschemeι).obj
+  fg : ∀ m < c, ∃ t : Finset Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj
         (negativeTwist (D ^ (m + 1))), (⊤ : D.subscheme.Opens)),
       Submodule.span Γ(D.subscheme, ⊤) (t : Set (conormalPowSections D m)) = ⊤
   /-- The section ring is generated in degrees `≤ c`. -/
-  generate : ∀ n, c ≤ n → ∀ x : Γ((Scheme.Modules.pullback D.subschemeι).obj
+  generate : ∀ n, c ≤ n → ∀ x : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj
         (negativeTwist (D ^ (n + 1))), (⊤ : D.subscheme.Opens)),
       x ∈ AddSubgroup.closure (gradedSectionsProductsBelow D c n)
 
@@ -435,7 +437,7 @@ public theorem IsPositiveConormal.surjective_thickeningRestriction (m : ℕ) :
 ring of compatible functions to the thickenings are surjective. -/
 public theorem IsPositiveConormal.surjective_formalNeighborhoodProjection (n : ℕ) :
     Function.Surjective (formalNeighborhoodProjection D n) :=
-  _root_.AlgebraicGeometry.Scheme.IdealSheafData.surjective_formalNeighborhoodProjection D
+  IdealSheafData.surjective_formalNeighborhoodProjection D
     hD.surjective_thickeningRestriction n
 
 /-- Under `AlgebraicGeometry.Scheme.IdealSheafData.IsPositiveConormal`, the residue ring `A / F₁`
@@ -514,3 +516,4 @@ end Structure
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

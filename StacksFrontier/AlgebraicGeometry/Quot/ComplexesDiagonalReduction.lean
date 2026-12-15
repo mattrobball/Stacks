@@ -36,17 +36,19 @@ latter is computed by
 * [Stacks Project, Tag 0DLG](https://stacks.math.columbia.edu/tag/0DLG)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ComplexesSituation
 
@@ -76,14 +78,14 @@ theorem map_comp_fibreHom_of_isHomLift {V W : BigFppfOver B S hS}
 /-- **A section of `Isom(x, y)` over `h : T' ⟶ T` forces `g ∘ h = g' ∘ h`.** -/
 theorem map_comp_fibreHom_eq_of_isomPresheaf {U : BigFppfOver B S hS}
     (x y : (complexesFunctor D).Fiber U) (g : Over U)
-    (m : ((complexesFunctor D).isomPresheaf x y).obj (op g)) :
+    (m : ((CategoryTheory.Functor.isomPresheaf (complexesFunctor D) x y)).obj (op g)) :
     (schemeSpaceFunctor B S hS).map g.hom ≫ fibreHom x =
       (schemeSpaceFunctor B S hS).map g.hom ≫ fibreHom y := by
   have key (z) := map_comp_fibreHom_of_isHomLift
-    (Functor.pullbackFiber (complexesFunctor D) z g.hom) z g.hom
+    (CategoryTheory.Functor.pullbackFiber (complexesFunctor D) z g.hom) z g.hom
     (Functor.IsPreFibered.pullbackMap z.property g.hom) inferInstance
-  have hm := map_comp_fibreHom_of_isHomLift (Functor.pullbackFiber (complexesFunctor D) x g.hom)
-    (Functor.pullbackFiber (complexesFunctor D) y g.hom) (𝟙 g.left) m.val.val m.val.property
+  have hm := map_comp_fibreHom_of_isHomLift (CategoryTheory.Functor.pullbackFiber (complexesFunctor D) x g.hom)
+    (CategoryTheory.Functor.pullbackFiber (complexesFunctor D) y g.hom) (𝟙 g.left) m.val.val m.val.property
   rw [key x, key y, ← hm, CategoryTheory.Functor.map_id, Category.id_comp]
 
 /-- The test scheme `Z ⟶ T ⟶ Y` of a morphism `j : Z ⟶ T` into the base of an object of the
@@ -129,7 +131,7 @@ explicit one. -/
 def restrictFiberIso {U Z : BigFppfOver B S hS} (x y : (complexesFunctor D).Fiber U)
     (j : Z ⟶ U) (hj : (schemeSpaceFunctor B S hS).map j ≫ fibreHom x =
       (schemeSpaceFunctor B S hS).map j ≫ fibreHom y) :
-    Functor.pullbackFiber (complexesFunctor D) y j ≅ ⟨restrictObject x y j hj, rfl⟩ := by
+    CategoryTheory.Functor.pullbackFiber (complexesFunctor D) y j ≅ ⟨restrictObject x y j hj, rfl⟩ := by
   haveI := isHomLift_restrictObject x y j hj
   haveI : (complexesFunctor D).IsStronglyCartesian j
       (pullbackHom y.val (restrictTestHom x y j hj)
@@ -157,9 +159,9 @@ theorem exists_isomPresheaf_reduction {U : BigFppfOver B S hS}
     ∃ (Z : BigFppfOver B S hS) (j : Z ⟶ U) (_ : Mono j)
       (hj : (schemeSpaceFunctor B S hS).map j ≫ fibreHom x =
         (schemeSpaceFunctor B S hS).map j ≫ fibreHom y),
-      (∀ g : Over U, Nonempty (((complexesFunctor D).isomPresheaf x y).obj (op g)) →
+      (∀ g : Over U, Nonempty (((CategoryTheory.Functor.isomPresheaf (complexesFunctor D) x y)).obj (op g)) →
         ∃ t : g.left ⟶ Z, t ≫ j = g.hom) ∧
-      Nonempty ((Over.map j).op ⋙ (complexesFunctor D).isomPresheaf x y ≅
+      Nonempty ((Over.map j).op ⋙ (CategoryTheory.Functor.isomPresheaf (complexesFunctor D) x y) ≅
         (overSchemeTest Z).op ⋙ relativeDerivedIsomFunctor
           (D.projection (restrictTest x j)) (restrictObject x x j rfl).E
           (restrictObject x y j hj).E) := by
@@ -179,3 +181,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

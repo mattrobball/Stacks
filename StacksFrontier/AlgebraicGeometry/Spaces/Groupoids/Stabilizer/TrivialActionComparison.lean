@@ -92,20 +92,22 @@ spelling, appears — in the backwards map on arrow spaces.
 * [Stacks Project, Tag 0447](https://stacks.math.columbia.edu/tag/0447)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] ModObj.trivialAction
 attribute [local implicit_reducible] toGroupoidInFunctors AlgebraicSpaces.fiberProduct
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The stabilizer of a groupoid in algebraic spaces, read in the slice over the object space,
@@ -622,3 +624,4 @@ end TrivialAction
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

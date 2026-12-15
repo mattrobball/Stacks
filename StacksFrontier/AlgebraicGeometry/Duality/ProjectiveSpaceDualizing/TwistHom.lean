@@ -51,9 +51,9 @@ installed locally; its tensor product is the sheafified tensor product
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -72,9 +72,9 @@ variable (m : ℕ) (S : Scheme.{u})
 `-n ≤ d < 0`, there is at most one morphism `𝒪[a] ⟶ 𝒪(d)[b]` in `D(𝒪_{ℙⁿ_S})`. -/
 theorem subsingleton_hom_single_unit_twistOver {d : ℤ} (hd₁ : -((m + 1 : ℕ) : ℤ) ≤ d)
     (hd₂ : d < 0) (a b : ℤ) :
-    Subsingleton ((DerivedCategory.singleFunctor (projectiveSpaceOver (m + 1) S).Modules a).obj
-        (SheafOfModules.unit (projectiveSpaceOver (m + 1) S).ringCatSheaf) ⟶
-      (DerivedCategory.singleFunctor (projectiveSpaceOver (m + 1) S).Modules b).obj
+    Subsingleton ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).Modules a).obj
+        (SheafOfModules.unit (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).ringCatSheaf) ⟶
+      (DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).Modules b).obj
         (twistOver (m + 1) S d)) :=
   ⟨fun _ _ => (bijective_derivedPushforward_map_unit m S a _).1
     ((isZero_derivedPushforward_twistOver m S hd₁ hd₂ b).eq_of_tgt _ _)⟩
@@ -84,16 +84,16 @@ are invertible. -/
 theorem isEquivalence_tensorLeft_twistOver (e : ℤ) :
     (tensorLeft (twistOver (m + 1) S e)).IsEquivalence :=
   (AlgebraicGeometry.SheafOfModules.isInvertible_iff_isEquivalence_tensorLeft
-    (projectiveSpaceOver (m + 1) S).presheaf
+    (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).presheaf
     (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf _) _).mp inferInstance
 
 /-- **Morphisms `𝒪(i)[a] ⟶ 𝒪(j)[b]` vanish for `-n ≤ j - i ≤ -1`**: for `n = m + 1` and `i`, `j`
 with `-n ≤ j - i < 0`, there is at most one morphism `𝒪(i)[a] ⟶ 𝒪(j)[b]` in `D(𝒪_{ℙⁿ_S})`. -/
 theorem subsingleton_hom_single_twistOver {i j : ℤ} (h₁ : -((m + 1 : ℕ) : ℤ) ≤ j - i)
     (h₂ : j - i < 0) (a b : ℤ) :
-    Subsingleton ((DerivedCategory.singleFunctor (projectiveSpaceOver (m + 1) S).Modules a).obj
+    Subsingleton ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).Modules a).obj
         (twistOver (m + 1) S i) ⟶
-      (DerivedCategory.singleFunctor (projectiveSpaceOver (m + 1) S).Modules b).obj
+      (DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).Modules b).obj
         (twistOver (m + 1) S j)) := by
   let T := tensorLeft (twistOver (m + 1) S (-i))
   have := isEquivalence_tensorLeft_twistOver m S (-i)
@@ -108,15 +108,15 @@ theorem subsingleton_hom_single_twistOver {i j : ℤ} (h₁ : -((m + 1 : ℕ) : 
         (DerivedCategory.singleFunctor _ c).obj (twistOver (m + 1) S (-i + d)) := fun c d =>
     (T.mapDerivedCategorySingleFunctor c).app _ ≪≫
       (DerivedCategory.singleFunctor _ c).mapIso
-        (AlgebraicGeometry.SheafOfModules.tensorIso (projectiveSpaceOver (m + 1) S).presheaf
+        (AlgebraicGeometry.SheafOfModules.tensorIso (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).presheaf
           (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf _) _ _ ≪≫
         twistOverMulIso (m + 1) S (-i) d)
   have hsub := subsingleton_hom_single_unit_twistOver m S (d := -i + j) (by omega) (by omega) a b
   refine ⟨fun s t => T.mapDerivedCategory.map_injective ?_⟩
   refine (cancel_epi (eT a i).inv).1 ((cancel_mono (eT b j).hom).1 ?_)
-  have e0 : (DerivedCategory.singleFunctor (projectiveSpaceOver (m + 1) S).Modules a).obj
+  have e0 : (DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).Modules a).obj
       (twistOver (m + 1) S (-i + i)) ≅ (DerivedCategory.singleFunctor _ a).obj
-        (SheafOfModules.unit (projectiveSpaceOver (m + 1) S).ringCatSheaf) :=
+        (SheafOfModules.unit (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).ringCatSheaf) :=
     (DerivedCategory.singleFunctor _ a).mapIso
       (eqToIso (congrArg (twistOver (m + 1) S) (by omega)) ≪≫ twistZeroIsoUnit (m + 1) S)
   exact (cancel_epi e0.inv).1 (Subsingleton.elim _ _)

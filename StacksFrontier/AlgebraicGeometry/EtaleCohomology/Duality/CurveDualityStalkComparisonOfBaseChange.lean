@@ -61,7 +61,7 @@ variable {Λ : Type} [CommRing Λ] {S : Scheme.{u}}
 
 /-- The stalk of the underlying abelian sheaf at a geometric point `x̄` is the stalk at the
 identity of `Spec Ω` of the underlying abelian sheaf of `x̄⁻¹`. -/
-def etaleModuleUnderlyingAbelianStalkInverseImageIso (x : GeometricPoint S) :
+def etaleModuleUnderlyingAbelianStalkInverseImageIso (x : AlgebraicGeometry.GeometricPoint S) :
     etaleModuleUnderlyingAbelian S Λ ⋙ smallEtaleStalkAb (𝟙 _ ≫ x.hom) ≅
       etaleModuleInverseImage.{u, 0} Λ x.hom ⋙
         etaleModuleUnderlyingAbelian (Spec (.of x.residueField)) Λ ⋙ smallEtaleStalkAb (𝟙 _) :=
@@ -76,7 +76,7 @@ def etaleModuleUnderlyingAbelianStalkInverseImageIso (x : GeometricPoint S) :
 
 /-- A morphism of sheaves of `Λ`-modules whose inverse image along a geometric point `x̄` is
 invertible has an invertible stalk at `x̄`. -/
-theorem isIso_smallEtaleStalkAb_map_of_isIso_inverseImage (x : GeometricPoint S)
+theorem isIso_smallEtaleStalkAb_map_of_isIso_inverseImage (x : AlgebraicGeometry.GeometricPoint S)
     {F F' : EtaleModules.{u, 0} Λ S} (ψ : F ⟶ F')
     (h : IsIso ((etaleModuleInverseImage.{u, 0} Λ x.hom).map ψ)) :
     IsIso ((smallEtaleStalkAb x.hom).map ((etaleModuleUnderlyingAbelian S Λ).map ψ)) := by
@@ -99,7 +99,7 @@ private theorem isIso_map_homologyFunctor_map_mapDerivedCategory_iff
 
 /-- **The derived stalk at a geometric point `x̄` is invertible once the derived inverse image
 along `x̄` is.** -/
-theorem isIso_smallEtaleDerivedStalkAb_of_isIso_inverseImage (x : GeometricPoint S)
+theorem isIso_smallEtaleDerivedStalkAb_of_isIso_inverseImage (x : AlgebraicGeometry.GeometricPoint S)
     {M N : DerivedCategory (EtaleModules.{u, 0} Λ S)} (φ : M ⟶ N)
     (h : IsIso ((etaleModuleDerivedInverseImage.{u, 0} Λ x.hom).map φ)) :
     IsIso ((smallEtaleDerivedStalkAb x.hom).map
@@ -127,8 +127,8 @@ variable (ℓ : ℕ) [Fact ℓ.Prime]
 def CurveDualityHomComparisonIso : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k], IsUnit (ℓ : k) →
     ∀ (S X : Scheme.{u}) (q : S ⟶ Spec (.of k)) (e : ℕ) [SmoothOfRelativeDimension e q]
-      [IsAffine S] (f : X ⟶ S) [SmoothOfRelativeDimension 1 f] [GeometricallyIrreducible f],
-      IsProjectiveMorphism f → ∀ x : GeometricPoint S,
+      [IsAffine S] (f : X ⟶ S) [SmoothOfRelativeDimension 1 f] [AlgebraicGeometry.GeometricallyIrreducible f],
+      AlgebraicGeometry.IsProjectiveMorphism f → ∀ x : AlgebraicGeometry.GeometricPoint S,
         IsIso (etaleDerivedInverseImageHomComparison.{u, 0} (ZMod ℓ) x.hom (curveDualityComplex ℓ f)
           (((DerivedCategory.singleFunctor _ 0).obj (unitSheaf (X := S) ℓ))⟦(-2 : ℤ)⟧))
 
@@ -137,7 +137,7 @@ Tag 08JF at the geometric points. -/
 theorem curveDualityStalkComparison_of_curveDualityHomComparisonIso
     (hC : CurveDualityHomComparisonIso.{u} ℓ) : CurveDualityStalkComparison.{u} ℓ := by
   intro k _ _ hℓ S X q e _ _ f _ _ hf t ht x
-  have := isProper_of_isProjectiveMorphism f hf
+  have := AlgebraicGeometry.isProper_of_isProjectiveMorphism f hf
   have sq := IsPullback.of_hasPullback f x.hom
   exact ⟨curveDualityBaseChangeMultiplication ℓ f x.hom (pullback.snd f x.hom)
       (pullback.fst f x.hom) sq.w (curveDualityMultiplication ℓ f),

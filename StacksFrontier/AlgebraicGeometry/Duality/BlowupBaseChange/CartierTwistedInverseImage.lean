@@ -55,12 +55,12 @@ shift by one is moved through `R𝓗om(𝒪_D, -)`, a right adjoint of a functor
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjPolyChart
 
 universe u
@@ -117,7 +117,7 @@ theorem nonempty_derivedSheafHomExactSupport_single_iso_standard (G : W.Modules)
   let : HasDerivedCategory (SheafOfModules.{u} (structureSheafRing Q.Z)) :=
     HasDerivedCategory.standard _
   let : HasDerivedCategory
-      (RingedSite.Modules.{u, u, u} (Stacks.SheafOfModules.ringedSite W.sheaf)) :=
+      (AlgebraicGeometry.RingedSite.Modules.{u, u, u} (Stacks.SheafOfModules.ringedSite W.sheaf)) :=
     HasDerivedCategory.standard _
   let A := Q.derivedSheafHomExactSupport.obj ((DerivedCategory.singleFunctor W.Modules 0).obj G)
   let T := Stacks.SheafOfModules.canonicalDerivedTensorProduct
@@ -148,7 +148,7 @@ theorem nonempty_derivedSheafHomExactSupport_single_iso_standard (G : W.Modules)
         ((DerivedCategory.homologyFunctor _ j).mapIso e₁)
     have h2 : IsZero ((modulePushforward Q.i).obj
         ((DerivedCategory.homologyFunctor D.subscheme.Modules j).obj A)) :=
-      h1.of_iso (((modulePushforward Q.i).mapDerivedCategoryHomologyFunctorIso j).app A).symm
+      h1.of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (modulePushforward Q.i) j)).app A).symm
     exact (IsZero.iff_id_eq_zero _).2 ((modulePushforward Q.i).map_injective (h2.eq_of_src _ _))
   obtain ⟨e₂⟩ := DerivedCategory.nonempty_iso_singleFunctor_homologyFunctor_of_isZero A 1 hA
   obtain ⟨e₃⟩ := Stacks.Divisors.nonempty_homologyOne_derivedSheafHomExactSupport_iso D G
@@ -194,8 +194,8 @@ theorem exists_isInvertibleModule_twistedInverseImage_subschemeι_iso_single
       Nonempty (((twistedInverseImage D.subschemeι
         (isQuasicoherent_homology_derivedPushforward_of_qcqs D.subschemeι)).obj K).obj ≅
           (DerivedCategory.singleFunctor D.subscheme.Modules 0).obj L) := by
-  have hpc : PseudoCoherent D.subschemeι :=
-    (pseudoCoherent_iff_locallyOfFiniteType _).2 inferInstance
+  have hpc : AlgebraicGeometry.PseudoCoherent D.subschemeι :=
+    (AlgebraicGeometry.pseudoCoherent_iff_locallyOfFiniteType _).2 inferInstance
   obtain ⟨e0A9X⟩ := LocallySmall.isDerivedSheafHomRightAdjoint_of_pseudoCoherent
     D.subschemeι hpc (isQuasicoherent_homology_derivedPushforward_of_qcqs D.subschemeι) _
     (twistedInverseImageAdjunction D.subschemeι

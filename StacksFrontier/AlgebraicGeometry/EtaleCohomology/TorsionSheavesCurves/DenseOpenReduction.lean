@@ -64,9 +64,9 @@ site, matching the quantification of statements (4) and (5) in
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -110,10 +110,10 @@ theorem finite_closedComplement {k : Type u} [Field k] (π : X ⟶ Spec (.of k))
     (hd : Dense (Set.range j.base)) : Finite (closedComplement j) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian π
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace π
-  have : IsNoetherian X := { toIsLocallyNoetherian := inferInstance }
+  have : AlgebraicGeometry.IsNoetherian X := { toIsLocallyNoetherian := inferInstance }
   have hT : (Set.range (closedComplementι j).base).Finite := by
     rw [← compl_compl (Set.range _), ← range_eq_compl_range_closedComplementι j]
-    refine finite_of_isClosed_of_forall_isClosed_singleton
+    refine AlgebraicGeometry.finite_of_isClosed_of_forall_isClosed_singleton
       j.isOpenEmbedding.isOpen_range.isClosed_compl fun x hx => ?_
     exact TopologicalSpace.NoetherianSpace.isClosed_singleton_of_not_mem_of_dense hdim
       j.isOpenEmbedding.isOpen_range hd hx
@@ -166,7 +166,7 @@ theorem closedPart_subsingleton_open (U : X.Opens)
     (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{w} ((etaleAbelianInverseImage.{u, v} U.ι).obj
       ((etaleAbelianDirectImage.{u, v} (closedComplementι j)).obj G)) q) := by
-  have : Finite ↥(pullback (closedComplementι j) U.ι) :=
+  have : Finite ↥(Limits.pullback (closedComplementι j) U.ι) :=
     Finite.of_injective (pullback.fst (closedComplementι j) U.ι).base
       (pullback.fst (closedComplementι j) U.ι).isOpenEmbedding.injective
   obtain ⟨_, hcl, hsep⟩ := isAffine_and_isClosed_and_isSepClosed_of_finite
@@ -186,14 +186,14 @@ theorem closedPart_subsingleton_scalarExtension (k' : Type u) [Field k'] [Algebr
       ((etaleAbelianDirectImage.{u, v} (closedComplementι j)).obj G)) q) := by
   have := isFinite_closedComplementι_comp j π
   let g : Spec (.of k') ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k k'))
-  have hfin : Finite ↥(pullback (closedComplementι j ≫ π) g) := by
+  have hfin : Finite ↥(Limits.pullback (closedComplementι j ≫ π) g) := by
     have h := (pullback.snd (closedComplementι j ≫ π) g).finite_preimage_singleton
       (default : Spec (.of k'))
     have hu : (pullback.snd (closedComplementι j ≫ π) g) ⁻¹' {default} = Set.univ := by
       ext z
       simp [Subsingleton.elim ((pullback.snd (closedComplementι j ≫ π) g) z) default]
     rwa [hu, Set.finite_univ_iff] at h
-  have : Finite ↥(pullback (closedComplementι j) (scalarExtensionFst k k' π)) :=
+  have : Finite ↥(Limits.pullback (closedComplementι j) (scalarExtensionFst k k' π)) :=
     Finite.of_injective (pullbackRightPullbackFstIso π g (closedComplementι j)).hom.base
       (pullbackRightPullbackFstIso π g (closedComplementι j)).hom.isOpenEmbedding.injective
   obtain ⟨_, hcl, hsep⟩ := isAffine_and_isClosed_and_isSepClosed_of_finite
@@ -220,7 +220,7 @@ theorem isZero_of_isPrimePowerTorsion_of_isPrimeToCharacteristicTorsion {p : ℕ
   obtain ⟨R₁, hR₁, hk₁⟩ := h₁ U x
   obtain ⟨R₂, hR₂, hk₂⟩ := h₂ U x
   have hsep := ((isSheaf_iff_isSheaf_of_type J _).mp
-    ((sheafCompose J (forget AddCommGrpCat.{w})).obj G).property _
+    ((sheafCompose J (CategoryTheory.forget AddCommGrpCat.{w})).obj G).property _
       (J.intersection_covering hR₁ hR₂)).isSeparatedFor
   refine hsep.ext (t₁ := x) (t₂ := (0 : G.obj.obj (Opposite.op U))) fun V f hf => ?_
   obtain ⟨r, -, hr⟩ := hk₁ V f hf.1
@@ -309,7 +309,7 @@ theorem curveStatements_X₂_of_shortExact {X : Scheme.{u}} {π : X ⟶ Spec (.o
     {S : ShortComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})}
     (hS : S.ShortExact) (h : CurveStatements.{u, v, w} π S.X₁)
     (hvan : ∀ q : ℕ, 0 < q → Subsingleton (Sheaf.H.{w} S.X₃ q))
-    (hc : ∀ (B : BigEtaleSite.{u}) (hX : B.Contains X)
+    (hc : ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X)
       [∀ (T T' : B.Scheme) (f : T' ⟶ T),
         ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
           AddCommGrpCat.{max (u + 1) v}
@@ -379,7 +379,7 @@ theorem curveStatements_of_curveStatements_extensionByZero
     CurveStatements.{u, v, w} π F := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian π
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace π
-  have : IsNoetherian X := { toIsLocallyNoetherian := inferInstance }
+  have : AlgebraicGeometry.IsNoetherian X := { toIsLocallyNoetherian := inferInstance }
   obtain ⟨_, hS⟩ := shortExact_extensionByZero_etaleAbelianDirectImage.{u, v}
     (closedComplementι j) j (range_eq_compl_range_closedComplementι j) F
   refine curveStatements_X₂_of_shortExact.{u, v, w} hS h
@@ -401,7 +401,7 @@ theorem curveStatements_X₁_of_shortExact {X : Scheme.{u}} {π : X ⟶ Spec (.o
     (hpure : Stacks.Torsion.IsPrimePowerTorsion X.smallEtaleTopology (ringExpChar k) S.X₂ ∨
       Stacks.Torsion.IsPrimeToCharacteristicTorsion X.smallEtaleTopology (ringExpChar k) S.X₂)
     (hvan : ∀ q : ℕ, 0 < q → Subsingleton (Sheaf.H.{w} S.X₃ q))
-    (hc : ∀ (B : BigEtaleSite.{u}) (hX : B.Contains X)
+    (hc : ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X)
       [∀ (T T' : B.Scheme) (f : T' ⟶ T),
         ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
           AddCommGrpCat.{max (u + 1) v}
@@ -478,7 +478,7 @@ prime to, the characteristic, for an open immersion with finite closed complemen
 theorem curveStatements_extensionByZero_of_curveStatements
     [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (hF : ∀ (B : BigEtaleSite.{u}) (hX : B.Contains X)
+    (hF : ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X)
       [∀ (T T' : B.Scheme) (f : T' ⟶ T),
         ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
           AddCommGrpCat.{max (u + 1) v}
@@ -531,7 +531,7 @@ torsion is primary to, or prime to, the characteristic.** See the module docstri
 remaining case is an instance of Theorem 03SC and not of the sequence of Tag 095L. -/
 theorem curveStatements_extensionByZero_of_curveStatements_of_dense
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (hF : ∀ (B : BigEtaleSite.{u}) (hX : B.Contains X)
+    (hF : ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X)
       [∀ (T T' : B.Scheme) (f : T' ⟶ T),
         ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
           AddCommGrpCat.{max (u + 1) v}
@@ -555,7 +555,7 @@ characteristic**: statements (1) -- (8) of Situation 0A52 hold for `F` if and on
 for `j_! j^{-1} F`. -/
 theorem curveStatements_iff_extensionByZero_of_dense
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (hF : ∀ (B : BigEtaleSite.{u}) (hX : B.Contains X)
+    (hF : ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X)
       [∀ (T T' : B.Scheme) (f : T' ⟶ T),
         ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
           AddCommGrpCat.{max (u + 1) v}

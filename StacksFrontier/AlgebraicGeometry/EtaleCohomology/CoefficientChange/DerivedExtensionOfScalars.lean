@@ -74,7 +74,7 @@ variable {A B D : Type*} [Category A] [Category B] [Category D]
   [HasDerivedCategory D]
 
 /-- Two naturality squares compose vertically. -/
-theorem comp_naturality_of_squares {C : Type*} [Category C] {x x' y y' z z' : C}
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.comp_naturality_of_squares {C : Type*} [Category C] {x x' y y' z z' : C}
     {u : x ⟶ x'} {m : y ⟶ y'} {v : z ⟶ z'} {a : x ⟶ y} {a' : x' ⟶ y'} {b : y ⟶ z}
     {b' : y' ⟶ z'} (h₁ : u ≫ a' = a ≫ m) (h₂ : m ≫ b' = b ≫ v) :
     u ≫ a' ≫ b' = (a ≫ b) ≫ v := by
@@ -83,25 +83,25 @@ theorem comp_naturality_of_squares {C : Type*} [Category C] {x x' y y' z z' : C}
 /-- `Tot(F(-, G))`, read in the homotopy category and localized, is `H` localized, for any
 functor `H` on complexes identified with `Tot(F(-, G))`: `totalComplexQhIso` followed by the
 identification. -/
-def totalComplexQhFlipIso (G : CochainComplex B ℤ) {H : CochainComplex A ℤ ⥤ CochainComplex D ℤ}
+def _root_.Stacks.CochainComplex.KFlatBifunctor.totalComplexQhFlipIso (G : CochainComplex B ℤ) {H : CochainComplex A ℤ ⥤ CochainComplex D ℤ}
     (e : (F.map₂HomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)
       (ComplexShape.up ℤ)).flip.obj G ≅ H) :
     HomotopyCategory.quotient A (ComplexShape.up ℤ) ⋙
-        (homotopyBifunctor F).flip.obj ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj G) ⋙
+        (Stacks.CochainComplex.KFlatBifunctor.homotopyBifunctor F).flip.obj ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj G) ⋙
         DerivedCategory.Qh ≅ H ⋙ DerivedCategory.Q :=
-  NatIso.ofComponents (fun K => totalComplexQhIso F K G ≪≫ DerivedCategory.Q.mapIso (e.app K))
-    (fun f => comp_naturality_of_squares (totalComplexQhIso_naturality_left F f G)
+  NatIso.ofComponents (fun K => Stacks.CochainComplex.KFlatBifunctor.totalComplexQhIso F K G ≪≫ DerivedCategory.Q.mapIso (e.app K))
+    (fun f => Stacks.CochainComplex.KFlatBifunctor.comp_naturality_of_squares (Stacks.CochainComplex.KFlatBifunctor.totalComplexQhIso_naturality_left F f G)
       ((DerivedCategory.Q.map_comp _ _).symm.trans ((congrArg DerivedCategory.Q.map
         (e.hom.naturality f)).trans (DerivedCategory.Q.map_comp _ _))))
 
 /-- The component of `totalComplexQhFlipIso` at a complex `K` is `totalComplexQhIso` at `K`
 followed by the image under `DerivedCategory.Q` of the component of `e` at `K`. -/
-theorem totalComplexQhFlipIso_hom_app (G : CochainComplex B ℤ)
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.totalComplexQhFlipIso_hom_app (G : CochainComplex B ℤ)
     {H : CochainComplex A ℤ ⥤ CochainComplex D ℤ}
     (e : (F.map₂HomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)
       (ComplexShape.up ℤ)).flip.obj G ≅ H) (K : CochainComplex A ℤ) :
-    (totalComplexQhFlipIso F G e).hom.app K =
-      (totalComplexQhIso F K G).hom ≫ DerivedCategory.Q.map (e.hom.app K) := rfl
+    (Stacks.CochainComplex.KFlatBifunctor.totalComplexQhFlipIso F G e).hom.app K =
+      (Stacks.CochainComplex.KFlatBifunctor.totalComplexQhIso F K G).hom ≫ DerivedCategory.Q.map (e.hom.app K) := rfl
 
 end CochainComplex.KFlatBifunctor
 
@@ -209,7 +209,7 @@ end Sheaf
 
 section Acyclic
 
-open CochainComplex.KFlatBifunctor
+open _root_.CochainComplex.KFlatBifunctor
 
 variable (X : Scheme.{u})
 
@@ -221,11 +221,11 @@ instance etaleModuleExtendScalars_additive : (etaleModuleExtendScalarsUniv.{u, r
 degreewise. -/
 def rowComplexIsoMapTensorRight (K : CochainComplex (EtaleModules.{u, r} Λ₁ X) ℤ)
     (M : EtaleModules.{u, r} Λ₁ X) :
-    rowComplex (etaleModuleTensor.{u, r} Λ₁ X) K M ≅
+    Stacks.CochainComplex.KFlatBifunctor.rowComplex (etaleModuleTensor.{u, r} Λ₁ X) K M ≅
       ((tensorRight M).mapHomologicalComplex (ComplexShape.up ℤ)).obj K :=
   HomologicalComplex.Hom.isoOfComponents (fun _ => Iso.refl _) (by
     intro i j _
-    simp [rowComplex])
+    simp [Stacks.CochainComplex.KFlatBifunctor.rowComplex])
 
 /-- **Extension of coefficients carries an acyclic complex which is K-flat in the left variable
 of the tensor product to an acyclic complex.**  After restriction of coefficients, which detects
@@ -233,21 +233,21 @@ acyclicity, it is `K ⊗_{Λ₁} Λ̲₂`, the total complex of `K` against the 
 placed in degree zero, which is acyclic by K-flatness of `K` and a K-flat resolution of `Λ̲₂`. -/
 theorem acyclic_etaleModuleExtendScalars_of_kFlatLeft
     (K : CochainComplex (EtaleModules.{u, r} Λ₁ X) ℤ)
-    (hK : KFlatLeft (etaleModuleTensor.{u, r} Λ₁ X) K) (hKac : K.Acyclic) :
+    (hK : Stacks.CochainComplex.KFlatBifunctor.KFlatLeft (etaleModuleTensor.{u, r} Λ₁ X) K) (hKac : K.Acyclic) :
     (((etaleModuleExtendScalarsUniv.{u, r} φ X).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj K).Acyclic := by
   let F := etaleModuleTensor.{u, r} Λ₁ X
   let M := coefficientSheaf.{u} φ X
   let G := (HomologicalComplex.single (EtaleModules.{u, r} Λ₁ X) (ComplexShape.up ℤ) 0).obj M
   obtain ⟨P, q, hP, -, -, hq, -⟩ := exists_etaleModule_kFlatResolution Λ₁ X G
-  have h₁ : (totalComplex F.flip G K).Acyclic :=
-    acyclic_totalComplex_of_kFlat_of_acyclic F.flip
-      ((kFlatLeft_iff_kFlat_flip F K).1 hK) hKac q hq
-      ((kFlatLeft_iff_kFlat_flip F.flip P).2 hP)
+  have h₁ : (Stacks.CochainComplex.KFlatBifunctor.totalComplex F.flip G K).Acyclic :=
+    Stacks.CochainComplex.KFlatBifunctor.acyclic_totalComplex_of_kFlat_of_acyclic F.flip
+      ((Stacks.CochainComplex.KFlatBifunctor.kFlatLeft_iff_kFlat_flip F K).1 hK) hKac q hq
+      ((Stacks.CochainComplex.KFlatBifunctor.kFlatLeft_iff_kFlat_flip F.flip P).2 hP)
   exact (HomologicalComplex.acyclic_map_iff_of_preservesHomology _
     (etaleModuleRestrictScalarsUniv.{u, r} φ X)).1 fun i =>
     ((((((h₁ i).of_iso (HomologicalComplex.mapBifunctorFlipIso K G F (ComplexShape.up ℤ))).of_iso
-      (totalSingleIso F K M)).of_iso (rowComplexIsoMapTensorRight X K M)).of_iso
+      (Stacks.CochainComplex.KFlatBifunctor.totalSingleIso F K M)).of_iso (rowComplexIsoMapTensorRight X K M)).of_iso
       ((NatIso.mapHomologicalComplex (etaleModuleExtendRestrictScalarsIso φ X)
         (ComplexShape.up ℤ)).app K).symm).of_iso
       ((Functor.mapHomologicalComplexCompIso (Iso.refl _) (ComplexShape.up ℤ)).app K).symm)
@@ -259,18 +259,18 @@ K-flat in the left variable, and acyclic, so its extension of coefficients is ac
 morphism. -/
 theorem quasiIso_etaleModuleExtendScalars_map_of_kFlatLeft
     {K L : CochainComplex (EtaleModules.{u, r} Λ₁ X) ℤ} (f : K ⟶ L) (hf : QuasiIso f)
-    (hK : KFlatLeft (etaleModuleTensor.{u, r} Λ₁ X) K)
-    (hL : KFlatLeft (etaleModuleTensor.{u, r} Λ₁ X) L) :
+    (hK : Stacks.CochainComplex.KFlatBifunctor.KFlatLeft (etaleModuleTensor.{u, r} Λ₁ X) K)
+    (hL : Stacks.CochainComplex.KFlatBifunctor.KFlatLeft (etaleModuleTensor.{u, r} Λ₁ X) L) :
     QuasiIso (((etaleModuleExtendScalarsUniv.{u, r} φ X).mapHomologicalComplex
       (ComplexShape.up ℤ)).map f) := by
   let F := etaleModuleTensor.{u, r} Λ₁ X
-  have hC : KFlatLeft F (CochainComplex.mappingCone f) :=
-    (kFlatLeft_iff_kFlat_flip F _).2 (kFlat_obj₃_of_distTriang F.flip _ _ _
+  have hC : Stacks.CochainComplex.KFlatBifunctor.KFlatLeft F (CochainComplex.mappingCone f) :=
+    (Stacks.CochainComplex.KFlatBifunctor.kFlatLeft_iff_kFlat_flip F _).2 (Stacks.CochainComplex.KFlatBifunctor.kFlat_obj₃_of_distTriang F.flip _ _ _
       (HomotopyCategory.mappingCone_triangleh_distinguished f)
-      ((kFlatLeft_iff_kFlat_flip F K).1 hK) ((kFlatLeft_iff_kFlat_flip F L).1 hL))
-  exact (quasiIso_iff_acyclic_mappingCone _).2 fun i =>
+      ((Stacks.CochainComplex.KFlatBifunctor.kFlatLeft_iff_kFlat_flip F K).1 hK) ((Stacks.CochainComplex.KFlatBifunctor.kFlatLeft_iff_kFlat_flip F L).1 hL))
+  exact (Stacks.CochainComplex.KFlatBifunctor.quasiIso_iff_acyclic_mappingCone _).2 fun i =>
     (acyclic_etaleModuleExtendScalars_of_kFlatLeft φ X _ hC
-      ((quasiIso_iff_acyclic_mappingCone f).1 hf) i).of_iso
+      ((Stacks.CochainComplex.KFlatBifunctor.quasiIso_iff_acyclic_mappingCone f).1 hf) i).of_iso
       (CochainComplex.mappingCone.mapHomologicalComplexIso f _)
 
 end Acyclic
@@ -279,7 +279,7 @@ section Derived
 
 attribute [local instance] HasDerivedCategory.standard
 
-open CochainComplex.KFlatBifunctor CategoryTheory.LeftDerivedByResolutions
+open _root_.CochainComplex.KFlatBifunctor CategoryTheory.LeftDerivedByResolutions
 
 variable (X : Scheme.{u})
 
@@ -287,7 +287,7 @@ variable (X : Scheme.{u})
 category: the resolving class for extension of coefficients. -/
 abbrev kFlatLeftHomotopy :
     ObjectProperty (HomotopyCategory (EtaleModules.{u, r} Λ₁ X) (ComplexShape.up ℤ)) :=
-  fun K => KFlatLeft (etaleModuleTensor.{u, r} Λ₁ X) K.as
+  fun K => Stacks.CochainComplex.KFlatBifunctor.KFlatLeft (etaleModuleTensor.{u, r} Λ₁ X) K.as
 
 /-- Every object of the homotopy category of étale sheaves of `Λ₁`-modules is resolved by a
 complex K-flat in the left variable of the tensor product. -/
@@ -391,8 +391,8 @@ def etaleModuleDerivedExtendRestrictAdj :
       (Functor.whiskerRight e.inv LF ≫ (Functor.associator _ _ _).hom) W₂ :=
     Functor.isRightDerivedFunctor_of_inverts W₂ (RG ⋙ LF)
       ((Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight e LF)
-  exact ((etaleModuleExtendRestrictAdj.{u, r} φ X).mapHomotopyCategory
-    (ComplexShape.up ℤ)).derived W₁ W₂ α e.inv
+  exact ((CategoryTheory.Adjunction.mapHomotopyCategory (etaleModuleExtendRestrictAdj.{u, r} φ X)
+    (ComplexShape.up ℤ))).derived W₁ W₂ α e.inv
 
 /-! ### Restriction of derived extension of coefficients is tensoring with `Λ̲₂` -/
 
@@ -469,13 +469,13 @@ theorem totalSingleIso_trans_rowComplexIsoMapTensorRight_naturality
     {K K' : CochainComplex (EtaleModules.{u, r} Λ₁ X) ℤ} (f : K ⟶ K') :
     HomologicalComplex.mapBifunctorMap f (𝟙 (coefficientSheafComplex.{u, r} φ X))
         (etaleModuleTensor.{u, r} Λ₁ X) (ComplexShape.up ℤ) ≫
-      (totalSingleIso (etaleModuleTensor.{u, r} Λ₁ X) K' (coefficientSheaf.{u} φ X) ≪≫
+      (Stacks.CochainComplex.KFlatBifunctor.totalSingleIso (etaleModuleTensor.{u, r} Λ₁ X) K' (coefficientSheaf.{u} φ X) ≪≫
         rowComplexIsoMapTensorRight X K' (coefficientSheaf.{u} φ X)).hom =
-    (totalSingleIso (etaleModuleTensor.{u, r} Λ₁ X) K (coefficientSheaf.{u} φ X) ≪≫
+    (Stacks.CochainComplex.KFlatBifunctor.totalSingleIso (etaleModuleTensor.{u, r} Λ₁ X) K (coefficientSheaf.{u} φ X) ≪≫
         rowComplexIsoMapTensorRight X K (coefficientSheaf.{u} φ X)).hom ≫
       ((tensorRight (coefficientSheaf.{u} φ X)).mapHomologicalComplex
         (ComplexShape.up ℤ)).map f := by
-  rw [Iso.trans_hom, Iso.trans_hom, reassoc_of% (totalSingleIso_hom_naturality
+  rw [Iso.trans_hom, Iso.trans_hom, reassoc_of% (Stacks.CochainComplex.KFlatBifunctor.totalSingleIso_hom_naturality
     (etaleModuleTensor.{u, r} Λ₁ X) f (coefficientSheaf.{u} φ X)), Category.assoc]
   congr 1
 
@@ -483,7 +483,7 @@ theorem totalSingleIso_trans_rowComplexIsoMapTensorRight_naturality
 category and localized, is the degreewise tensor product with `Λ̲₂`, localized. -/
 def tensorCoefficientSheafComplexIso :
     HomotopyCategory.quotient _ _ ⋙
-        (homotopyBifunctor (etaleModuleTensor.{u, r} Λ₁ X)).flip.obj
+        (Stacks.CochainComplex.KFlatBifunctor.homotopyBifunctor (etaleModuleTensor.{u, r} Λ₁ X)).flip.obj
           ((HomotopyCategory.quotient _ _).obj (coefficientSheafComplex.{u, r} φ X)) ⋙
         DerivedCategory.Qh ≅
       (tensorRight (coefficientSheaf.{u} φ X)).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
@@ -494,7 +494,7 @@ def tensorCoefficientSheafComplexIso :
       (F := ((etaleModuleTensor.{u, r} Λ₁ X).map₂HomologicalComplex (ComplexShape.up ℤ)
         (ComplexShape.up ℤ) (ComplexShape.up ℤ)).flip.obj (coefficientSheafComplex.{u, r} φ X))
       (G := (tensorRight (coefficientSheaf.{u} φ X)).mapHomologicalComplex (ComplexShape.up ℤ))
-      (fun K => totalSingleIso (etaleModuleTensor.{u, r} Λ₁ X) K (coefficientSheaf.{u} φ X) ≪≫
+      (fun K => Stacks.CochainComplex.KFlatBifunctor.totalSingleIso (etaleModuleTensor.{u, r} Λ₁ X) K (coefficientSheaf.{u} φ X) ≪≫
         rowComplexIsoMapTensorRight X K (coefficientSheaf.{u} φ X))
       (fun f => totalSingleIso_trans_rowComplexIsoMapTensorRight_naturality φ X f))
 
@@ -506,7 +506,7 @@ theorem tensorCoefficientSheafComplexIso_hom_app
       (CochainComplex.KFlatBifunctor.totalComplexQhIso (etaleModuleTensor.{u, r} Λ₁ X) K
           (coefficientSheafComplex.{u, r} φ X)).hom ≫
         DerivedCategory.Q.map
-          (totalSingleIso (etaleModuleTensor.{u, r} Λ₁ X) K (coefficientSheaf.{u} φ X) ≪≫
+          (Stacks.CochainComplex.KFlatBifunctor.totalSingleIso (etaleModuleTensor.{u, r} Λ₁ X) K (coefficientSheaf.{u} φ X) ≪≫
             rowComplexIsoMapTensorRight X K (coefficientSheaf.{u} φ X)).hom :=
   CochainComplex.KFlatBifunctor.totalComplexQhFlipIso_hom_app _ _ _ K
 
@@ -521,31 +521,31 @@ def etaleModuleDerivedExtendRestrictScalarsIso :
   let G := coefficientSheafComplex.{u, r} φ X
   let e₀ : etaleModuleExtendScalarsHomotopy.{u, r} φ X ⋙
       etaleModuleDerivedRestrictScalars.{u, r} φ X ≅
-      (homotopyBifunctor F).flip.obj ((HomotopyCategory.quotient _ _).obj G) ⋙
+      (Stacks.CochainComplex.KFlatBifunctor.homotopyBifunctor F).flip.obj ((HomotopyCategory.quotient _ _).obj G) ⋙
         DerivedCategory.Qh :=
     Quotient.natIsoLift _
       (etaleModuleExtendScalarsRestrictComplexIso φ X ≪≫
         (tensorCoefficientSheafComplexIso φ X).symm)
-  have hc : ∀ K : (kFlatObjectsLeft F).FullSubcategory,
-      IsIso ((Functor.whiskerLeft (kFlatObjectsLeft F).ι
+  have hc : ∀ K : (Stacks.CochainComplex.KFlatBifunctor.kFlatObjectsLeft F).FullSubcategory,
+      IsIso ((Functor.whiskerLeft (Stacks.CochainComplex.KFlatBifunctor.kFlatObjectsLeft F).ι
         (etaleModuleDerivedExtendScalarsCounit.{u, r} φ X)).app K) := fun K =>
     isIso_etaleModuleDerivedExtendScalarsCounit_app φ X K.obj K.property
-  have : IsIso (Functor.whiskerLeft (kFlatObjectsLeft F).ι
+  have : IsIso (Functor.whiskerLeft (Stacks.CochainComplex.KFlatBifunctor.kFlatObjectsLeft F).ι
       (etaleModuleDerivedExtendScalarsCounit.{u, r} φ X)) := NatIso.isIso_of_isIso_app _
-  let e₁ : kFlatQLeft F ⋙ etaleModuleDerivedExtendScalars.{u, r} φ X ⋙
+  let e₁ : Stacks.CochainComplex.KFlatBifunctor.kFlatQLeft F ⋙ etaleModuleDerivedExtendScalars.{u, r} φ X ⋙
       etaleModuleDerivedRestrictScalars.{u, r} φ X ≅
-      (kFlatObjectsLeft F).ι ⋙ etaleModuleExtendScalarsHomotopy.{u, r} φ X ⋙
+      (Stacks.CochainComplex.KFlatBifunctor.kFlatObjectsLeft F).ι ⋙ etaleModuleExtendScalarsHomotopy.{u, r} φ X ⋙
         etaleModuleDerivedRestrictScalars.{u, r} φ X :=
     Functor.associator _ _ _ ≪≫ (Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight (asIso (Functor.whiskerLeft (kFlatObjectsLeft F).ι
+      Functor.isoWhiskerRight (asIso (Functor.whiskerLeft (Stacks.CochainComplex.KFlatBifunctor.kFlatObjectsLeft F).ι
         (etaleModuleDerivedExtendScalarsCounit.{u, r} φ X))) _ ≪≫ Functor.associator _ _ _
-  let e₂ : kFlatQLeft F ⋙ (etaleModuleDerivedTensor.{u, r} Λ₁ X).flip.obj
+  let e₂ : Stacks.CochainComplex.KFlatBifunctor.kFlatQLeft F ⋙ (etaleModuleDerivedTensor.{u, r} Λ₁ X).flip.obj
       (DerivedCategory.Q.obj G) ≅
-      (kFlatObjectsLeft F).ι ⋙ (homotopyBifunctor F).flip.obj
+      (Stacks.CochainComplex.KFlatBifunctor.kFlatObjectsLeft F).ι ⋙ (Stacks.CochainComplex.KFlatBifunctor.homotopyBifunctor F).flip.obj
         ((HomotopyCategory.quotient _ _).obj G) ⋙ DerivedCategory.Qh :=
-    (derivedBifunctorLeftIso F).app (DerivedCategory.Q.obj G) ≪≫
-      (derivedToDerivedLeftFac F).app G
-  exact (Localization.fullyFaithfulWhiskeringLeft (kFlatQLeft F) (kFlatQuasiIsoLeft F)
+    (Stacks.CochainComplex.KFlatBifunctor.derivedBifunctorLeftIso F).app (DerivedCategory.Q.obj G) ≪≫
+      (Stacks.CochainComplex.KFlatBifunctor.derivedToDerivedLeftFac F).app G
+  exact (Localization.fullyFaithfulWhiskeringLeft (Stacks.CochainComplex.KFlatBifunctor.kFlatQLeft F) (Stacks.CochainComplex.KFlatBifunctor.kFlatQuasiIsoLeft F)
     (DerivedCategory (EtaleModules.{u, r} Λ₁ X))).preimageIso
       (e₁ ≪≫ Functor.isoWhiskerLeft _ e₀ ≪≫ e₂.symm)
 

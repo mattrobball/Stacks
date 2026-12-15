@@ -71,9 +71,10 @@ one of the site's chosen ones.
 * [Stacks Project, Tag 02WQ](https://stacks.math.columbia.edu/tag/02WQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe v u
 
@@ -253,7 +254,7 @@ noncomputable def isColimit_yoneda_of_isColimit_toScheme
         (toScheme B S hS).map b ≫ (toScheme B S hS).map (j i') := by
       rw [← Functor.map_comp, ← Functor.map_comp]
       exact congrArg (toScheme B S hS).map (by simpa using hab)
-    exact ⟨Over.isInitialOfIsInitialLeft (Y := Y) (isInitial_schemeBelow B
+    exact ⟨CategoryTheory.Over.isInitialOfIsInitialLeft (Y := Y) (isInitial_schemeBelow B
       (isInitial_iff_isEmpty.mpr (isEmpty_of_commSq_of_isColimit_cofanMk hV hii' hab')).some)⟩
 
 /-- The hypothesis of `AlgebraicGeometry.Space.isColimit_yoneda_of_isColimit_toScheme` is
@@ -277,3 +278,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

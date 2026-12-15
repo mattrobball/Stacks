@@ -44,7 +44,8 @@ closedness of the reduced ring `E` into normality.
 
 @[expose] public section
 
-open scoped nonZeroDivisors Polynomial
+namespace Stacks
+open scoped nonZeroDivisors _root_.Polynomial
 
 universe u
 
@@ -180,3 +181,4 @@ theorem IsNormalRing.eqLocus_of_flat {P Q : Type u} [CommRing P] [CommRing Q]
     exact Subtype.ext hbs
   have h := ((isIntegrallyClosed_tfae_of_finite_minimalPrimes hEmin).out 1 2).mpr hIC
   exact isNormalRing_iff.mpr h
+end Stacks

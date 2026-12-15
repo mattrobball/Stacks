@@ -41,22 +41,24 @@ is the sections presheaf — `AlgebraicGeometry.SmallEtale.associatedModuleIsoSe
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The embedding of the size-bounded small étale site into Mathlib's, followed by the
 forgetful functor to schemes over `S`, is the forgetful functor of the bounded site.**  Both
 send an object to its underlying scheme with its structure morphism to `S`, and a morphism to
 the underlying morphism of schemes. -/
 theorem toEtaleSite_comp_etaleForget :
-    toEtaleSite B S hS ⋙ Scheme.Etale.forget S = toOver B S hS := rfl
+    toEtaleSite B S hS ⋙ AlgebraicGeometry.Scheme.Etale.forget S = toOver B S hS := rfl
 
 variable (F : S.Modules) [F.IsQuasicoherent]
 
@@ -74,3 +76,4 @@ def sheafPushforward_smallEtaleAssociatedSheafIso :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

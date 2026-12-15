@@ -41,6 +41,7 @@ then makes `M ⊗_A A_a` a finite free module in degree `1`, and affine base cha
 No declaration here carries a `stacks` attribute: these are steps of the proof of Stacks 0E1J.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.etaleModulePullback_chartToSpace_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -57,7 +58,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -124,19 +125,20 @@ end StacksDraft.Perfect
 
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.etaleModulePullback_additive
   Space.preservesFiniteLimits_etaleModulePullback Space.preservesFiniteColimits_etaleModulePullback
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A strictly perfect complex on an affine represented space in degrees `≥ n` is `M^~` for a
 bounded complex `M` of finite projective modules in degrees `≥ n`**: `M` is the complex of
 sections. -/
 theorem exists_isStrictlyGE_iso_representedAffineDerivedAssociated_of_isStrictlyPerfect
-    (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (P : CochainComplex (Modules.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U)) ℤ)
     (hP : IsStrictlyPerfect.{u + 1, u, u, u}
@@ -176,7 +178,7 @@ end Space
 
 /-- **A finite free module over a localization stays finite free after an isomorphism of rings**:
 `A' ⊗_{A_f} A_f^{⊕ r} ≅ A'^{⊕ r}`, as a coproduct of copies of `A'`. -/
-def _root_.ModuleCat.extendScalarsULiftFunIsoSigma {R R' : Type u} [CommRing R] [CommRing R']
+def _root_.Stacks.ModuleCat.extendScalarsULiftFunIsoSigma {R R' : Type u} [CommRing R] [CommRing R']
     (ψ : R →+* R') (r : ℕ) :
     (ModuleCat.extendScalars.{u, u, u} ψ).obj (ModuleCat.of R (ULift.{u} (Fin r → R))) ≅
       ∐ (fun _ : ULift.{u} (Fin r) => ModuleCat.of R' R') :=
@@ -200,7 +202,7 @@ prime `𝔭` of `A` lies in a basic open `D(a)` on whose chart
 theorem exists_notMem_iso_basicOpen_of_splitting {X : CurveFamily B hZ}
     (hbc : X.HasDerivedStructureSheafBaseChange)
     (V : Space.SmallEtale B integerBase hZ (schemeSpace X.base).obj)
-    [IsAffine (Space.chartScheme V)]
+    [AlgebraicGeometry.IsAffine (Space.chartScheme V)]
     (P : CochainComplex (Space.Modules.{u, u} B integerBase hZ
       (Space.chartSpace B integerBase hZ (schemeSpace X.base) V).obj
       (Space.chartSpace B integerBase hZ (schemeSpace X.base) V).property) ℤ)
@@ -327,7 +329,7 @@ theorem exists_notMem_iso_basicOpen_of_splitting {X : CurveFamily B hZ}
     (Space.primeResidueRingEquiv_comp B integerBase hZ (X.chartObject V) p) hvan
   refine ⟨f, hf, ULift.{u} (Fin r), inferInstance, ⟨?_⟩⟩
   -- the basic-open chart
-  have : IsAffine (Space.chartScheme (Space.openChart B integerBase hZ _ V ((Space.chartScheme
+  have : AlgebraicGeometry.IsAffine (Space.chartScheme (Space.openChart B integerBase hZ _ V ((Space.chartScheme
       V).basicOpen f))) :=
     Space.isAffine_chartScheme_openChart_basicOpen B integerBase hZ _ V inferInstance f
   let := HasDerivedCategory.standard
@@ -458,7 +460,7 @@ models of the summand live on basic opens of affine charts). -/
 def HasAffineStrictlyPerfectLocalSplitting (X : CurveFamily B hZ) : Prop :=
   ∃ (κ : Type (u + 1)) (V : κ → Space.SmallEtale B integerBase hZ (schemeSpace X.base).obj),
   (Space.SmallEtale.topology B integerBase hZ (schemeSpace X.base).obj).CoversTop V ∧
-  ∀ k : κ, IsAffine (Space.chartScheme (V k)) ∧
+  ∀ k : κ, AlgebraicGeometry.IsAffine (Space.chartScheme (V k)) ∧
   ∃ P : CochainComplex (Space.Modules.{u, u} B integerBase hZ
     (Space.chartSpace B integerBase hZ (schemeSpace X.base) (V k)).obj
     (Space.chartSpace B integerBase hZ (schemeSpace X.base) (V k)).property) ℤ,
@@ -513,7 +515,7 @@ theorem hasLocalDerivedPushforwardSplitting_of_baseChange_of_affineSplitting
   choose a ha hiso using hloc
   have hxa : ∀ (k : κ) (x : Space.chartScheme (V k)),
       x ∈ (Space.chartScheme (V k)).basicOpen (a k x) := fun k x => by
-    rw [← Scheme.toSpecΓ_preimage_basicOpen]
+    rw [← AlgebraicGeometry.Scheme.toSpecΓ_preimage_basicOpen]
     exact ha k x
   let W : (Σ k : κ, Space.chartScheme (V k)) → Space.SmallEtale B integerBase hZ (schemeSpace
       X.base).obj :=
@@ -536,7 +538,7 @@ theorem hasLocalDerivedPushforwardSplitting_of_baseChange_of_affineSplitting
     · rw [Space.toScheme_map_toOver_map_openChartInclusion]
       exact ⟨⟨x, hxa k x⟩, rfl⟩
     · rw [Space.toScheme_map_toOver_map_openChartInclusion]
-      exact (inferInstance : Etale ((Space.chartScheme (V k)).basicOpen (a k x)).ι)
+      exact (inferInstance : AlgebraicGeometry.Etale ((Space.chartScheme (V k)).basicOpen (a k x)).ι)
   refine (Space.SmallEtale.topology B integerBase hZ (schemeSpace X.base).obj).superset_covering ?_
     ((Space.SmallEtale.topology B integerBase hZ (schemeSpace X.base).obj).pullback_stable g hcov)
   intro T'' h hh
@@ -568,3 +570,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

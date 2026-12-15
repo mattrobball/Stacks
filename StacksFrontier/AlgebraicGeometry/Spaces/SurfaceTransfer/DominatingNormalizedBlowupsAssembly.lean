@@ -33,17 +33,19 @@ dominates `Y` by the equivalence of categories of Stacks 0BHB
 * [Stacks Project, Tag 0BHB](https://stacks.math.columbia.edu/tag/0BHB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ClosedPointNeighborhoods
 
@@ -61,13 +63,13 @@ theorem exists_normalizedBlowUpChain_dominating
     (hνnorm : ∃ (Dn : NormalizationData B S hS X₀.obj) (e : D.space.obj ≅ Dn.space),
       ν.hom = e.hom ≫ Dn.hom)
     (hXn : Space.IsNormal B S hS D.space.obj)
-    (hXln : HasEtaleLocalProperty B S hS D.space.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hXln : HasEtaleLocalProperty B S hS D.space.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (l : Y ⟶ D.space) (hl : IsIso (pullback.snd l.hom D.openAwayFromPoints.ι))
     (hloc : ∀ i, ∃ (U : (D.neighborhoodScheme i).Opens) (Z : Over (D.neighborhoodScheme i)),
       (∀ y, y ∉ U → y = (D.neighborhood i).point) ∧
         Relation.ReflTransGen (IsProperNormalizedBlowUpOutside U) (Over.mk (𝟙 _)) Z ∧
           ∃ (P : BigFppfOver B S hS) (qP : P ⟶ (D.neighborhood i).scheme)
-            (hP : yoneda.obj P ⟶ pullback l.hom (D.toSpaceHom i).hom)
+            (hP : yoneda.obj P ⟶ Limits.pullback l.hom (D.toSpaceHom i).hom)
             (k : Z.left ⟶ (BigFppfOver.toScheme B S hS).obj P),
             hP ≫ pullback.snd l.hom (D.toSpaceHom i).hom = yoneda.map qP ∧
               k ≫ (BigFppfOver.toScheme B S hS).map qP = Z.hom) :
@@ -109,7 +111,7 @@ theorem exists_normalizedBlowUpChain_dominating
         simpa [Finset.mem_insert, hk] using D.stageRep_of_iso k e he (hrep k)
   obtain ⟨A, g, hgood, -, hrep⟩ := claim Finset.univ
   simp only [Finset.mem_univ, ite_true] at hrep
-  have hm : ∀ i, ∃ m : pullback g.hom (D.toSpaceHom i).hom ⟶ pullback l.hom (D.toSpaceHom i).hom,
+  have hm : ∀ i, ∃ m : Limits.pullback g.hom (D.toSpaceHom i).hom ⟶ Limits.pullback l.hom (D.toSpaceHom i).hom,
       m ≫ pullback.snd l.hom (D.toSpaceHom i).hom = pullback.snd g.hom (D.toSpaceHom i).hom :=
     fun i => D.exists_pullback_hom_of_stageRep i l (hrep i) (qP i) (hP i) (hhP i) (k i) (hk i)
   choose m hm using hm
@@ -121,3 +123,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -40,31 +40,33 @@ from the tag's own hypotheses, so this is still a step of the proof rather than 
 * [Stacks Project, Tag 0B3T](https://stacks.math.columbia.edu/tag/0B3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.SheafOfModules.SheafHomStalk
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Scheme.Modules Stacks.SheafOfModules
+open _root_.AlgebraicGeometry.Scheme.Modules Stacks.SheafOfModules
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] {F F' : X.Modules} (f : F ⟶ F')
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] {F F' : X.Modules} (f : F ⟶ F')
   (r s : ℕ) (U : X.Opens)
   [F.IsQuasicoherent] [F'.IsQuasicoherent]
   [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F.over U) r]
   [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F'.over U) r]
-  [(exteriorPower F (r : ℤ)).IsFinitePresentation]
-  [(dualSheaf (exteriorPower F (r : ℤ))).IsFinitePresentation]
-  [(exteriorPower F' (r : ℤ)).IsFinitePresentation]
-  [(dualSheaf (exteriorPower F' (r : ℤ))).IsFinitePresentation]
+  [(AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ)).IsFinitePresentation]
+  [(ReflexiveModules.dualSheaf (AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ))).IsFinitePresentation]
+  [(AlgebraicGeometry.Scheme.Modules.exteriorPower F' (r : ℤ)).IsFinitePresentation]
+  [(ReflexiveModules.dualSheaf (AlgebraicGeometry.Scheme.Modules.exteriorPower F' (r : ℤ))).IsFinitePresentation]
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-    (reflexiveHull (exteriorPower F (r : ℤ)))]
+    (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ)))]
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-    (reflexiveHull (exteriorPower F' (r : ℤ)))]
+    (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F' (r : ℤ)))]
 
 /-- **The determinant line bundles of two modules of the same generic rank differ by at most
 `min s r` copies of the divisor.** The rank hypotheses of
@@ -73,7 +75,7 @@ comparison map and its stalkwise surjectivity off the divisor are all supplied f
 local freeness of rank `r` over a nonempty open together with surjectivity of the stalk maps
 of `f`. -/
 theorem exists_pow_le_min_tensorIso_detMap_of_genericRank (hU : ∃ x : X, x ∈ U)
-    (D : X.IdealSheafData) (hDint : IsIntegral D.subscheme)
+    (D : X.IdealSheafData) (hDint : AlgebraicGeometry.IsIntegral D.subscheme)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
     (Z : PrimeDivisor X) (hZ : Z.genericPoint ∈ ((D.support : Closeds X) : Set X))
     [IsDiscreteValuationRing (ringStalk X.sheaf Z.genericPoint)]
@@ -87,17 +89,18 @@ theorem exists_pow_le_min_tensorIso_detMap_of_genericRank (hU : ∃ x : X, x ∈
     ∃ k : ℕ, k ≤ min s r ∧ Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.sheaf.obj, Presheaf.isSheaf_of_isSheaf_comp _ (X.sheaf.obj) (forget₂ CommRingCat RingCat)
         (X.ringCatSheaf.property)⟩).obj ((Stacks.Divisors.invertibleSheaf' (D ^ k)))).obj
-          ((reflexiveHull (exteriorPower F (r : ℤ))))) ≅
-      reflexiveHull (exteriorPower F' (r : ℤ))) :=
+          ((reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ))))) ≅
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F' (r : ℤ))) :=
   exists_pow_le_min_tensorIso_detMap f r s D hDint hD Z hZ e
-    (finrank_quotient_torsion_modStalk_eq_of_isFiniteLocallyFreeOfRank_over F U r hU
+    (AlgebraicGeometry.Scheme.Modules.finrank_quotient_torsion_modStalk_eq_of_isFiniteLocallyFreeOfRank_over F U r hU
       Z.genericPoint)
-    (finrank_quotient_torsion_modStalk_eq_of_isFiniteLocallyFreeOfRank_over F' U r hU
+    (AlgebraicGeometry.Scheme.Modules.finrank_quotient_torsion_modStalk_eq_of_isFiniteLocallyFreeOfRank_over F' U r hU
       Z.genericPoint)
-    (detMap_ne_zero_of_surjective_stalkHom_genericPoint f r U hU hsurjη)
+    (AlgebraicGeometry.Scheme.Modules.detMap_ne_zero_of_surjective_stalkHom_genericPoint f r U hU hsurjη)
     (fun x hx ↦ surjective_mapFun_detMap_of_surjective_of_genericRank f r U hU hsurjη x
       (hsurj x hx))
 
 end AlgebraicGeometry
 
 end
+end Stacks

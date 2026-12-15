@@ -73,10 +73,11 @@ invisible to it.
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Deformation
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -133,3 +134,4 @@ theorem not_flatModuleLiftBaseChangeStatementFaithful_ulift :
 end Deformation.Examples.ArtinSchreier
 
 end
+end Stacks

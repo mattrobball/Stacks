@@ -41,15 +41,17 @@ set-theoretic condition of Stacks 0AIS as hypotheses; here each is proved:
 * [Stacks Project, Tag 0AQ8](https://stacks.math.columbia.edu/tag/0AQ8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AJI.** If `Y` is a formal algebraic space over `S` and `f : X ⟶ Y` is a morphism
 of fppf sheaves representable by algebraic spaces, then `X` is a formal algebraic space over
@@ -103,3 +105,4 @@ theorem isLocallyNoetherian_of_isPullback_of_isLocallyOfFiniteType
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

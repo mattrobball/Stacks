@@ -80,30 +80,32 @@ two models is needed to state the lemma, and none is written.
 * [Stacks Project, Definition 20.48.1 (08CG)](https://stacks.math.columbia.edu/tag/08CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
+variable {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
   (I : Ideal R)
 
 /-- The closed immersion `S₀ = Spec (R/I) ⟶ S = Spec R`. -/
-public abbrev closedBase : Spec (CommRingCat.of (R ⧸ I)) ⟶ Spec (CommRingCat.of R) :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
+public abbrev closedBase : AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I)) ⟶ AlgebraicGeometry.Spec (CommRingCat.of R) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
 
 /-- The structure morphism `X₀ = S₀ ×_S X ⟶ S₀` of the closed fibre. -/
 public abbrev closedFibreToBase :
-    pullback (closedBase I) f ⟶ Spec (CommRingCat.of (R ⧸ I)) :=
+    Limits.pullback (closedBase I) f ⟶ AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I)) :=
   pullback.fst _ _
 
 /-- The projection `X₀ = S₀ ×_S X ⟶ X`, along which the derived restriction is taken. -/
-public abbrev closedFibreToTotal : pullback (closedBase I) f ⟶ X :=
+public abbrev closedFibreToTotal : Limits.pullback (closedBase I) f ⟶ X :=
   pullback.snd _ _
 
 /-- **The specialization step of Stacks 0DJZ, on this square.** For `f` universally closed and
@@ -113,7 +115,7 @@ public abbrev closedFibreToTotal : pullback (closedBase I) f ⟶ X :=
 This is `AlgebraicGeometry.exists_specializes_mem_range_pullback_snd_quotientMk` with the
 projection spelled `closedFibreToTotal`; it is restated so that the hypothesis of
 `LocallyFiniteTorDimensionFromClosedFibre` below is visibly the same statement. -/
-public theorem exists_specializes_mem_range_closedFibreToTotal [UniversallyClosed f]
+public theorem exists_specializes_mem_range_closedFibreToTotal [AlgebraicGeometry.UniversallyClosed f]
     (hI : I ≤ (⊥ : Ideal R).jacobson) (x : X) :
     ∃ x₀ : X, x ⤳ x₀ ∧ x₀ ∈ Set.range (closedFibreToTotal f I).base :=
   exists_specializes_mem_range_pullback_snd_quotientMk f hI x
@@ -129,26 +131,26 @@ The specialization conclusion is written out as the third hypothesis rather than
 properness, so that the predicate says exactly what remains to be proved once
 `exists_specializes_mem_range_closedFibreToTotal` has been applied, and so that it carries no
 hypothesis on `f` beyond the two the definition of relative perfectness already needs. -/
-public def LocallyFiniteTorDimensionFromClosedFibre [Flat f] [LocallyOfFinitePresentation f]
+public def LocallyFiniteTorDimensionFromClosedFibre [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (D : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace f.base).carrier,
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace f.base).restrict
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace f.base).restrict
           U.isOpenEmbedding))
     (D₀ : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).restrict U.isOpenEmbedding)) : Prop :=
   ∀ E : DerivedCategory (OXMod.{u, u} X.toRingedSpace),
     RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E →
-      (closedFibreToBase f I).IsPerfectRelativeTo D₀
+      (IsPerfectRelativeTo (closedFibreToBase f I) D₀
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-          (closedFibreToTotal f I).toLRSHom.toShHom).obj E) →
+          (closedFibreToTotal f I).toLRSHom.toShHom).obj E)) →
         (∀ x : X, ∃ x₀ : X, x ⤳ x₀ ∧ x₀ ∈ Set.range (closedFibreToTotal f I).base) →
           RingedSpace.LocallyHasFiniteTorDimension
-            (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace f.base) D
+            (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace f.base) D
             ((derivedScalarRestriction f).obj E)
 
 /-- **Stacks 0DJZ, with the Tor clause carried.** Let `R` be a ring, let `I` be an ideal contained
@@ -164,28 +166,29 @@ properness and the Jacobson-radical hypothesis are consumed.
 Stacks 0DJZ with no hypothesis beyond the source's is
 `AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_of_isPerfectRelativeTo_closedFibre_of_genuine`,
 in `StacksFrontier.AlgebraicGeometry.Perfect.RelativelyPerfectJacobsonDescent`. -/
-public theorem isPerfectRelativeTo_of_isPerfectRelativeTo_closedFibre [IsProper f] [Flat f]
-    [LocallyOfFinitePresentation f] (hI : I ≤ (⊥ : Ideal R).jacobson)
+public theorem isPerfectRelativeTo_of_isPerfectRelativeTo_closedFibre [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (hI : I ≤ (⊥ : Ideal R).jacobson)
     (D : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace f.base).carrier,
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace f.base).restrict
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace f.base).restrict
           U.isOpenEmbedding))
     (D₀ : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).restrict U.isOpenEmbedding))
     (hTor : LocallyFiniteTorDimensionFromClosedFibre f I D D₀)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E)
-    (hE₀ : (closedFibreToBase f I).IsPerfectRelativeTo D₀
+    (hE₀ : (IsPerfectRelativeTo (closedFibreToBase f I) D₀
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-        (closedFibreToTotal f I).toLRSHom.toShHom).obj E)) :
-    f.IsPerfectRelativeTo D E :=
+        (closedFibreToTotal f I).toLRSHom.toShHom).obj E))) :
+    (IsPerfectRelativeTo f D E) :=
   ⟨hE, hTor E hE hE₀ fun x => exists_specializes_mem_range_closedFibreToTotal f I hI x⟩
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

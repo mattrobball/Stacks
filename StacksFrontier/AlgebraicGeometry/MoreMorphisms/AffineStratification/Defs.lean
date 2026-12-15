@@ -39,36 +39,39 @@ vanishing statements use the number directly.
 * [Stacks Project, Tag 0F2V](https://stacks.math.columbia.edu/tag/0F2V)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A locally finite stratification of `X` with affine reduced induced strata
 and affine inclusions into `X`. -/
 @[stacks 0F2S]
-structure AffineStratification (X : Scheme.{u}) (I : Type v) [PartialOrder I] where
+structure AffineStratification (X : AlgebraicGeometry.Scheme.{u}) (I : Type v) [PartialOrder I] where
   /-- The locally closed subsets comprising the stratification. -/
   strata : I → Set X
   /-- The strata form a locally finite stratification. -/
   isLocallyFiniteStratification : IsLocallyFiniteStratification strata
   /-- Each reduced induced stratum is an affine scheme. -/
-  isAffine : ∀ i, IsAffine
+  isAffine : ∀ i, AlgebraicGeometry.IsAffine
     (Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed.reducedInducedScheme (strata i)
     (isLocallyFiniteStratification.isStratification.isPartition.locallyClosed i))
   /-- Each canonical inclusion of a stratum is an affine morphism. -/
-  isAffineHom : ∀ i, IsAffineHom
+  isAffineHom : ∀ i, AlgebraicGeometry.IsAffineHom
     (Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed.reducedInducedInclusion
     (strata i) (isLocallyFiniteStratification.isStratification.isPartition.locallyClosed i))
 
 /-- The least `n` admitting an affine stratification of `X` with strata
 indexed by `0, …, n`. -/
 @[stacks 0F2V]
-noncomputable def affineStratificationNumber (X : Scheme.{u}) : ℕ :=
+noncomputable def affineStratificationNumber (X : AlgebraicGeometry.Scheme.{u}) : ℕ :=
   sInf {n : ℕ | Nonempty (AffineStratification X (Fin (n + 1)))}
 
 end AlgebraicGeometry
 
 end
+end Stacks

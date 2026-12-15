@@ -52,7 +52,7 @@ attribute [local instance] etaleModuleInverseImageSheafPullbackMonoidal
 `k`-scheme `W`, for `M` étale-locally free of finite rank on `W` (projection formula and proper
 base change). -/
 theorem nonempty_homology_derivedLowerShriek_inverseImage_affineLine_iso
-    (j : CompactificationOf (Over.mk 𝔸f)) {W P : Scheme.{u}}
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) {W P : Scheme.{u}}
     (πW : W ⟶ Spec (.of k)) {T : P ⟶ Spec (.of (Polynomial k))} {pr : P ⟶ W}
     (sq : IsPullback T pr 𝔸f πW) (M : EtaleModules.{u, 0} Λ W)
     (hM : IsLocallyFreeEtaleModule Λ M) (i : ℤ) :
@@ -65,7 +65,7 @@ theorem nonempty_homology_derivedLowerShriek_inverseImage_affineLine_iso
           ((DerivedCategory.Plus.singleFunctor _ 0).obj
             (𝟙_ (EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))))))) ⊗ M) := by
   have : IsNoetherianRing Λ := inferInstance
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   have : LocallyOfFiniteType pr :=
     MorphismProperty.of_isPullback (P := @LocallyOfFiniteType) sq inferInstance
   have : IsSeparated pr := MorphismProperty.of_isPullback (P := @IsSeparated) sq inferInstance
@@ -95,11 +95,11 @@ theorem nonempty_homology_derivedLowerShriek_inverseImage_affineLine_iso
   have := hg.1; have := hg.2.1; have := hg.2.2
   let eP := (derivedLowerShriekProjectionIso pr (j.baseChange sq) M hM).app (S.obj (𝟙_ _))
   let eL : S.obj ((I pr).obj M) ≅
-      (MonoidalCategory.tensorRight ((I pr).obj M)).mapDerivedCategoryPlus.obj (S.obj (𝟙_ _)) :=
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (MonoidalCategory.tensorRight ((I pr).obj M))).obj (S.obj (𝟙_ _)) :=
     S.mapIso (λ_ _).symm ≪≫
       ((Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle
         (MonoidalCategory.tensorRight ((I pr).obj M)) 0).app _).symm
-  let eH : H.obj ((MonoidalCategory.tensorRight M).mapDerivedCategoryPlus.obj
+  let eH : H.obj ((CategoryTheory.Functor.mapDerivedCategoryPlus (MonoidalCategory.tensorRight M)).obj
         ((derivedLowerShriek.{u, 0} pr (j.baseChange sq) Λ).obj (S.obj (𝟙_ _)))) ≅
       H.obj ((derivedLowerShriek.{u, 0} pr (j.baseChange sq) Λ).obj (S.obj (𝟙_ _))) ⊗ M :=
     H.mapIso ((Stacks.DerivedFunctor.exactMapDerivedCategoryPlusIso
@@ -111,15 +111,15 @@ theorem nonempty_homology_derivedLowerShriek_inverseImage_affineLine_iso
     H.mapIso ((derivedLowerShriek.{u, 0} pr (j.baseChange sq) Λ).mapIso eL ≪≫ eP) ≪≫ eH
   exact ⟨e ≪≫ whiskerRightIso e₀ M⟩
 
-variable (ψ : AddChar k Λ) (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+variable (ψ : AddChar k Λ) (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 /-- **`Hⁱ(Φ(Φ(F[0]))) ≅ 𝔸f⁻¹ Hⁱ(R f_! Λ) ⊗ ν⁻¹ F`** for `F` étale-locally free of finite rank on
 `𝔸¹_k`: Fourier inversion `Φ(Φ(F[0])) ≅ R pr_!(pr⁻¹(ν⁻¹ F))` on the antidiagonal, then the
 projection formula and proper base change. For `i = 2` this is `F'`. -/
 theorem nonempty_homology_fourierTransform_comp_iso_tensor (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (hF : IsLocallyFreeEtaleModule Λ F)
     (i : ℤ) :
     Nonempty ((DerivedCategory.Plus.homologyFunctor _ i).obj

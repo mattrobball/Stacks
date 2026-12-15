@@ -70,7 +70,7 @@ adjunction.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (associatedRingMap moduleSheafificationUnit unitTypes)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (associatedRingMap moduleSheafificationUnit unitTypes)
 
 universe u v w
 

@@ -33,15 +33,17 @@ Both clauses are stated together, and registered, as
 * [Stacks Project, Tag 06N3](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A nonempty locally closed subset of the point space of an algebraic stack contains a finite
 type point. -/
@@ -73,7 +75,7 @@ theorem exists_mem_finiteTypePoints_of_isLocallyClosed (𝒳 : AlgebraicStacks.{
   obtain ⟨-, ⟨V₀, hV₀, rfl⟩, hz₀V₀, hV₀O⟩ :=
     ((BigFppfOver.toScheme B S hS).obj U).isBasis_affineOpens.exists_subset_of_mem_open
       hz₀O hO
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (affChart U ⟨V₀, hV₀⟩)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (affChart U ⟨V₀, hV₀⟩)) :=
     isAffine_affChart U ⟨V₀, hV₀⟩
   set ι := (BigFppfOver.toScheme B S hS).map (affChartHom U ⟨V₀, hV₀⟩) with hιdef
   obtain ⟨v, hvZ, hvclosed⟩ :=
@@ -143,3 +145,4 @@ theorem eq_univ_of_isOpen_of_finiteTypePoints_subset (𝒳 : AlgebraicStacks.{u,
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

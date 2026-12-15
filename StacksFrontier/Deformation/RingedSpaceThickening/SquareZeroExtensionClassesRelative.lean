@@ -46,9 +46,10 @@ as the vanishing of an obstruction class over a common refinement
 * [Stacks Project, Tag 08UB](https://stacks.math.columbia.edu/tag/08UB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 
@@ -126,3 +127,4 @@ end Relative
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

@@ -75,9 +75,10 @@ packages the equivalence of (1) and (2) as
   identification of perfect with compact objects.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped ModuleCat.Algebra
 
 universe u
@@ -182,9 +183,9 @@ theorem exists_isPerfect_and_detectsZero_of_derivedEquivalence
     exists_isCompactObject_and_isWeakGenerator_of_derivedEquivalence
       (degreeZero R A) (degreeZero R B) degreeZero_grading_eq_bot G
   refine ⟨EB.functor.obj P₀, ?_, ?_, ?_,
-    ⟨ealg.trans (EB.fullyFaithfulFunctor.algEquivEndOfFullyFaithful _)⟩⟩
+    ⟨ealg.trans ((CategoryTheory.Functor.FullyFaithful.algEquivEndOfFullyFaithful EB.fullyFaithfulFunctor _))⟩⟩
   · exact (StacksDraft.Perfect.isPerfect_iff_isCompactObject _).2
-      ((isCompactObject_iff_isCompactObject_obj EB.functor P₀).1 hcompact)
+      ((CategoryTheory.isCompactObject_iff_isCompactObject_obj EB.functor P₀).1 hcompact)
   · exact (detectsZero_iff_obj EB P₀).1 fun K hK =>
       hgen K fun i f => (subsingleton_hom_iff_forall_eq_zero _ _).1 (hK i) f
   · exact fun i hi => (subsingleton_shiftHom_iff_obj EB P₀ P₀ i).1
@@ -195,3 +196,4 @@ end Rickard
 end DifferentialGradedModule
 
 end
+end Stacks

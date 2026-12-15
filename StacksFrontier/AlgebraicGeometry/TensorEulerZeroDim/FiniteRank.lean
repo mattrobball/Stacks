@@ -126,7 +126,7 @@ family of the Mathlib statement into a function. It is the rank-`n` form of
 `TensorProduct.bijective_tmul_right`
 (`StacksFrontier/AlgebraicGeometry/TwistedSheaf/ZeroDimensionalTensor.lean`), which is the same
 statement at `n = 1` with the sum and the index suppressed. -/
-theorem bijective_sum_tmul_right {R A B : Type u} [CommRing R] [AddCommGroup A]
+theorem _root_.Stacks.TensorProduct.bijective_sum_tmul_right {R A B : Type u} [CommRing R] [AddCommGroup A]
     [Module R A] [AddCommGroup B] [Module R B] {n : ℕ} (b : Fin n → B)
     (hb : Function.Bijective fun c : Fin n → R => ∑ j, c j • b j) :
     Function.Bijective fun g : Fin n → A => ∑ j, g j ⊗ₜ[R] b j := by
@@ -229,46 +229,46 @@ comparison morphisms are `n` applications of
 `AlgebraicGeometry.exists_hom_app_eq_tmulSection`, they are assembled by
 `AlgebraicGeometry.Scheme.Modules.biprodPowDesc`, and the assembled morphism is inverted
 stalkwise. -/
-theorem nonempty_tensorSheafIso_biprodPow_of_topologicalKrullDim_supp_le_zero
-    [IsLocallyNoetherian X] (G : X.Modules) [G.IsCoherent]
-    (hG : topologicalKrullDim (_root_.SheafOfModules.supp G) ≤ 0) (E : X.Modules) (n : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n] :
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_tensorSheafIso_biprodPow_of_topologicalKrullDim_supp_le_zero
+    [IsLocallyNoetherian X] (G : X.Modules) [(Stacks.Root.SheafOfModules.IsCoherent G)]
+    (hG : topologicalKrullDim (Stacks.SheafOfModules.supp G) ≤ 0) (E : X.Modules) (n : ℕ)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n] :
     Nonempty (((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
         ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G)) :
       X.Modules) ≅
-      Scheme.Modules.biprodPow G n) := by
+      Stacks.AlgebraicGeometry.Scheme.Modules.biprodPow G n) := by
   classical
-  choose N hxN hN using fun x : ↥(_root_.SheafOfModules.supp G) =>
-    exists_open_neighborhood_meets_support_singleton G hG x
-  choose T hxT a hbasis using fun x : ↥(_root_.SheafOfModules.supp G) =>
-    exists_germ_basis_of_isFiniteLocallyFreeOfRank E n ‹_› (x : X)
-  have : G.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  choose N hxN hN using fun x : ↥(Stacks.SheafOfModules.supp G) =>
+    Stacks.AlgebraicGeometry.exists_open_neighborhood_meets_support_singleton G hG x
+  choose T hxT a hbasis using fun x : ↥(Stacks.SheafOfModules.supp G) =>
+    Stacks.AlgebraicGeometry.exists_germ_basis_of_isFiniteLocallyFreeOfRank E n ‹_› (x : X)
+  have : G.IsFiniteType := Stacks.Root.SheafOfModules.IsCoherent.isFiniteType
   let C : X.Opens :=
-    ⟨(_root_.SheafOfModules.supp G)ᶜ, (SheafOfModules.isClosed_supp G).isOpen_compl⟩
-  let W : Option ↥(_root_.SheafOfModules.supp G) → X.Opens :=
+    ⟨(Stacks.SheafOfModules.supp G)ᶜ, (Stacks.SheafOfModules.isClosed_supp G).isOpen_compl⟩
+  let W : Option ↥(Stacks.SheafOfModules.supp G) → X.Opens :=
     fun i => i.elim C fun x => N x ⊓ T x
-  let A : (i : Option ↥(_root_.SheafOfModules.supp G)) → Fin n → Γ(E, W i) := fun i =>
+  let A : (i : Option ↥(Stacks.SheafOfModules.supp G)) → Fin n → Γ(E, W i) := fun i =>
     match i with
     | none => fun _ => 0
     | some x => fun j =>
         E.presheaf.map (homOfLE (inf_le_right : N x ⊓ T x ≤ T x)).op (a x j)
   have hW : ∀ y : X, ∃ i, y ∈ W i := fun y =>
-    if hy : y ∈ _root_.SheafOfModules.supp G then ⟨some ⟨y, hy⟩, hxN ⟨y, hy⟩, hxT ⟨y, hy⟩⟩
+    if hy : y ∈ Stacks.SheafOfModules.supp G then ⟨some ⟨y, hy⟩, hxN ⟨y, hy⟩, hxT ⟨y, hy⟩⟩
     else ⟨none, hy⟩
   have hdisj : ∀ i j, i ≠ j → ∀ y : X, y ∈ W i → y ∈ W j →
-      y ∉ _root_.SheafOfModules.supp G := fun i j hij y hi hj hys => by
+      y ∉ Stacks.SheafOfModules.supp G := fun i j hij y hi hj hys => by
     match i, j with
     | none, _ => exact hi hys
     | _, none => exact hj hys
     | some x, some x' =>
       exact hij (congrArg some (Subtype.ext ((hN x y hi.1 hys).symm.trans (hN x' y hj.1 hys))))
   choose ψ hψ using fun j : Fin n =>
-    exists_hom_app_eq_tmulSection G E W hW (fun i => A i j) hdisj
+    Stacks.AlgebraicGeometry.exists_hom_app_eq_tmulSection G E W hW (fun i => A i j) hdisj
   let ψ' : Fin n → (G ⟶ ((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj G).obj E) := ψ
-  have hiso : IsIso (Scheme.Modules.biprodPowDesc G (tensorModules G E) n ψ) := by
-    refine isIso_biprodPowDesc_of_bijective_sum_stalkMap G _ n ψ fun y => ?_
-    by_cases hy : y ∈ _root_.SheafOfModules.supp G
+  have hiso : IsIso (Stacks.AlgebraicGeometry.Scheme.Modules.biprodPowDesc G (Stacks.AlgebraicGeometry.tensorModules G E) n ψ) := by
+    refine Stacks.AlgebraicGeometry.isIso_biprodPowDesc_of_bijective_sum_stalkMap G _ n ψ fun y => ?_
+    by_cases hy : y ∈ Stacks.SheafOfModules.supp G
     · refine Stacks.SheafOfModules.TensorStalkRingedSpace.bijective_sum_stalkMapL_of_germ_basis
         G E ψ' (W (some ⟨y, hy⟩)) (A (some ⟨y, hy⟩))
         (fun j V h s => hψ j (some ⟨y, hy⟩) V h s) y
@@ -283,9 +283,9 @@ theorem nonempty_tensorSheafIso_biprodPow_of_topologicalKrullDim_supp_le_zero
       simpa only [hres] using hbasis ⟨y, hy⟩
     · exact Stacks.SheafOfModules.TensorStalkRingedSpace.bijective_sum_stalkMapL_of_subsingleton
         G E ψ' y
-        (SheafOfModules.subsingleton_stalk_of_notMem_supp G hy)
+        (Stacks.AlgebraicGeometry.SheafOfModules.subsingleton_stalk_of_notMem_supp G hy)
   exact ⟨(Stacks.SheafOfModules.TensorPresentations.tensorSheafSwap X.toRingedSpace E G).trans
-    (asIso (Scheme.Modules.biprodPowDesc G (tensorModules G E) n ψ)).symm⟩
+    (asIso (Stacks.AlgebraicGeometry.Scheme.Modules.biprodPowDesc G (Stacks.AlgebraicGeometry.tensorModules G E) n ψ)).symm⟩
 
 variable (k : Type u) [Field k] (f : X ⟶ Spec (.of k))
 
@@ -304,18 +304,18 @@ The isomorphism is
 the passage to Euler characteristics is
 `AlgebraicGeometry.exists_eulerCharacteristic_tensorSheaf_eq_mul_of_iso_biprodPow`; the local
 Noetherianity the isomorphism asks for comes from properness over a field. -/
-theorem exists_eulerCharacteristic_tensorSheaf_eq_mul_of_isFiniteLocallyFreeOfRank [IsProper f]
-    (E G : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
-    [SheafOfModules.IsCoherent G]
-    (hdim : topologicalKrullDim (_root_.SheafOfModules.supp G) ≤ 0) :
-    ∃ hT : ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
-        ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G))).IsCoherent,
-      @eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
+theorem _root_.Stacks.AlgebraicGeometry.exists_eulerCharacteristic_tensorSheaf_eq_mul_of_isFiniteLocallyFreeOfRank [IsProper f]
+    (E G : X.Modules) (n : ℕ) [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
+    [Stacks.Root.SheafOfModules.IsCoherent G]
+    (hdim : topologicalKrullDim (Stacks.SheafOfModules.supp G) ≤ 0) :
+    ∃ hT : (Stacks.Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
+        ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G)))),
+      @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G))) hT =
-        (n : ℤ) * eulerCharacteristic k f G :=
+        (n : ℤ) * Stacks.AlgebraicGeometry.eulerCharacteristic k f G :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  (nonempty_tensorSheafIso_biprodPow_of_topologicalKrullDim_supp_le_zero G hdim E n).elim
-    fun e => exists_eulerCharacteristic_tensorSheaf_eq_mul_of_iso_biprodPow k f E G n e
+  (Stacks.AlgebraicGeometry.nonempty_tensorSheafIso_biprodPow_of_topologicalKrullDim_supp_le_zero G hdim E n).elim
+    fun e => Stacks.AlgebraicGeometry.exists_eulerCharacteristic_tensorSheaf_eq_mul_of_iso_biprodPow k f E G n e
 
 /-- **Clause (5) of [Stacks, Tag 0AYT].** Let `k` be a field, `X` a proper scheme over `k` and
 `ℱ` a coherent sheaf with `dim Supp ℱ ≤ 0`. Then
@@ -340,49 +340,49 @@ here: clause (1) is registered on
 `AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_supp_le_zero` and on
 `AlgebraicGeometry.eulerCharacteristic_eq_finrank_cohomologyOverField_zero_of_supp_le_zero`. -/
 @[stacks 0AYT "tensor_rank"]
-theorem exists_eulerCharacteristic_tensorSheaf_eq_rank_mul [IsProper f] (F : X.Modules)
-    [SheafOfModules.IsCoherent F]
-    (hdim : topologicalKrullDim (_root_.SheafOfModules.supp F) ≤ 0) (E : X.Modules) (n : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n] :
-    ∃ h : ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
-        ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (E))).IsCoherent,
-      @eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
+theorem _root_.Stacks.AlgebraicGeometry.exists_eulerCharacteristic_tensorSheaf_eq_rank_mul [IsProper f] (F : X.Modules)
+    [Stacks.Root.SheafOfModules.IsCoherent F]
+    (hdim : topologicalKrullDim (Stacks.SheafOfModules.supp F) ≤ 0) (E : X.Modules) (n : ℕ)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n] :
+    ∃ h : (Stacks.Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
+        ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (E)))),
+      @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (E))) h =
-        (n : ℤ) * eulerCharacteristic k f F := by
+        (n : ℤ) * Stacks.AlgebraicGeometry.eulerCharacteristic k f F := by
   obtain ⟨hT, hχ⟩ :=
-    exists_eulerCharacteristic_tensorSheaf_eq_mul_of_isFiniteLocallyFreeOfRank k f E F n hdim
+    Stacks.AlgebraicGeometry.exists_eulerCharacteristic_tensorSheaf_eq_mul_of_isFiniteLocallyFreeOfRank k f E F n hdim
   have e : ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
       ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (E)) :
     X.Modules) ≅
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F)) : X.Modules) :=
     Stacks.SheafOfModules.TensorPresentations.tensorSheafSwap X.toRingedSpace F E
-  have hF : ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
-      ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (E))).IsCoherent := by
-    let P : ObjectProperty X.Modules := fun M => M.IsCoherent
-    have : P.IsWeakSerreClass := _root_.SheafOfModules.coherentModules_isWeakSerreClass
+  have hF : (Stacks.Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
+      ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (E)))) := by
+    let P : ObjectProperty X.Modules := fun M => (Stacks.Root.SheafOfModules.IsCoherent M)
+    have : (Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass P) := Stacks.Root.SheafOfModules.coherentModules_isWeakSerreClass
     exact P.prop_of_iso e.symm hT
-  exact ⟨hF, (@eulerCharacteristic_eq_of_iso k _ X f _ _ _ hF hT e).trans hχ⟩
+  exact ⟨hF, (@Stacks.AlgebraicGeometry.eulerCharacteristic_eq_of_iso k _ X f _ _ _ hF hT e).trans hχ⟩
 
 /-- **NON-VACUITY: the structure sheaf satisfies the hypothesis on `ℰ`.** Tensoring by `𝒪_X`
 multiplies the Euler characteristic by one, which is the clause at the rank-one module the
 library can always exhibit. -/
-theorem exists_eulerCharacteristic_tensorSheaf_unit_eq_mul [IsProper f] (G : X.Modules)
-    [SheafOfModules.IsCoherent G]
-    (hdim : topologicalKrullDim (_root_.SheafOfModules.supp G) ≤ 0) :
-    ∃ hT : ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
+theorem _root_.Stacks.AlgebraicGeometry.exists_eulerCharacteristic_tensorSheaf_unit_eq_mul [IsProper f] (G : X.Modules)
+    [Stacks.Root.SheafOfModules.IsCoherent G]
+    (hdim : topologicalKrullDim (Stacks.SheafOfModules.supp G) ≤ 0) :
+    ∃ hT : (Stacks.Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
         ((X.toRingedSpace)).IsSheaf⟩).obj ((_root_.SheafOfModules.unit X.ringCatSheaf))).obj
-        (G))).IsCoherent,
-      @eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
+        (G)))),
+      @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
           ((_root_.SheafOfModules.unit X.ringCatSheaf))).obj (G))) hT =
-        ((1 : ℕ) : ℤ) * eulerCharacteristic k f G :=
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+        ((1 : ℕ) : ℤ) * Stacks.AlgebraicGeometry.eulerCharacteristic k f G :=
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (_root_.SheafOfModules.unit X.ringCatSheaf) 1 :=
     (Stacks.SheafOfModules.Invertible.isFiniteLocallyFreeOfRank_one_unit
       (R := X.ringCatSheaf)).exists_isFiniteLocallyFreeOfRankData.elim
       fun q hq => { exists_isFiniteLocallyFreeOfRankData := ⟨q, hq⟩ }
-  exists_eulerCharacteristic_tensorSheaf_eq_mul_of_isFiniteLocallyFreeOfRank k f _ G 1 hdim
+  Stacks.AlgebraicGeometry.exists_eulerCharacteristic_tensorSheaf_eq_mul_of_isFiniteLocallyFreeOfRank k f _ G 1 hdim
 
 end AlgebraicGeometry
 

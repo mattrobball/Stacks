@@ -31,13 +31,15 @@ For a good integral `W` these embeddings and facts are provided by
 Stacks 0ENK, Stacks 0EQ1, Stacks 0EQ6.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -100,3 +102,4 @@ theorem isPrincipalDivisorCycleOfGood_neg (sY : Y ⟶ D.space) (hY : D.IsGood sY
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -206,7 +206,7 @@ theorem dimPartPieceGysin_chowCohomologyCapFundamentalClass (d e : ℕ) (j : ℤ
 `f^!β = f_{d,e}^*β` for `β ∈ CH_{e-j}(Y_e)`. -/
 theorem dimPartPieceGysin_heq_flatPullbackChow (d e : ℕ) (j : ℤ)
     [Flat (dimPartPieceHom sX sY f d e)] {t : ℕ}
-    (ht : RelativeDimension (dimPartPieceHom sX sY f d e) t) (htd : t + e = d)
+    (ht : AlgebraicGeometry.RelativeDimension (dimPartPieceHom sX sY f d e) t) (htd : t + e = d)
     (β : chowGroup (fieldChowSituation k) (partBase sY e) ((e : ℤ) - j)) :
     dimPartPieceGysin sX sY hf d e j β ≍
       flatPullbackChow (fieldChowSituation k) (dimPartPieceBase sX sY f d e) (partBase sY e)

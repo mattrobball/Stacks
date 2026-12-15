@@ -69,11 +69,13 @@ and the leading-coefficient argument is `constantCoeff_eq_zero_of_poleBound`, wh
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+open scoped _root_.AlgebraicGeometry
 
 variable {R : Type u} [CommRing R] (W : WeierstrassCurve R)
 
@@ -271,10 +273,10 @@ theorem laurentHom_algebraMap (a : R) :
 
 /-- The punctured formal arc is the formal arc, read through the chart `D₊(z)`. -/
 theorem SpecMap_laurentHom_chartZ :
-    Spec.map (CommRingCat.ofHom (laurentHom W)) ≫ chartZ W =
-      Spec.map (CommRingCat.ofHom (ofPS (R := R))) ≫
-        Spec.map (CommRingCat.ofHom (arcHom W)) ≫ chartY W := by
-  rw [laurentHom, SpecMap_chartZOfChartY_chartZ, ← Category.assoc, ← Spec.map_comp,
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (laurentHom W)) ≫ chartZ W =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ofPS (R := R))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (arcHom W)) ≫ chartY W := by
+  rw [laurentHom, SpecMap_chartZOfChartY_chartZ, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
     ← CommRingCat.ofHom_comp]
 
 /-! ### Pole bounds -/
@@ -775,3 +777,4 @@ theorem powerSeriesToDual_comp_arcHom : powerSeriesToDual.comp (arcHom W) = tang
     rw [RingHom.comp_apply, fst_powerSeriesToDual, ← RingHom.comp_apply, constantCoeff_arcHom]
 
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+end Stacks

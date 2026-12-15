@@ -30,6 +30,7 @@ unit; the Stacks wording is recovered from `HenselianLocalRing.TFAE`.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial IsLocalRing
 
 /-- A local ring `R` is a `HenselianLocalRing` if and only if for every monic `f ∈ R[T]` and
@@ -65,3 +66,4 @@ theorem henselianLocalRing_iff_and_strictlyHenselianLocalRing_iff (R : Type*) [C
     (StrictlyHenselianLocalRing R ↔
       HenselianLocalRing R ∧ IsSepClosed (ResidueField R)) :=
   ⟨henselianLocalRing_iff_exists_root_of_residue_root R, strictlyHenselianLocalRing_iff R⟩
+end Stacks

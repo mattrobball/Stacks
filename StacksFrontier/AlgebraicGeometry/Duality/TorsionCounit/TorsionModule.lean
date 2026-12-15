@@ -55,9 +55,10 @@ covering set of Tag 0955 is its three enumerated assertions, none of which is pr
 * [Stacks Project, Tag 0EF2](https://stacks.math.columbia.edu/tag/0EF2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -198,3 +199,4 @@ theorem isIso_derivedPowerTorsionCounit_app_singleFunctor [IsNoetherianRing A]
 end Dualizing.TorsionCounit
 
 end
+end Stacks

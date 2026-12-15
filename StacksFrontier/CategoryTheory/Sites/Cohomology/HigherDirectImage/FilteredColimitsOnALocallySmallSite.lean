@@ -93,8 +93,8 @@ theorem existsUnique_presheafCoconeDesc_of_hasEnoughObjects (K : GrothendieckTop
     (c : Cocone F) (Y : Sheaf K A)
     (η : ∀ i, F.obj i ⟶ Y.obj)
     (hη : ∀ {i j : I} (f : i ⟶ j), F.map f ≫ η j = η i)
-    (hEnough : K.HasEnoughObjects
-      (fun U => Nonempty (IsColimit (((evaluation Cᵒᵖ A).obj (op U)).mapCocone c)))) :
+    (hEnough : (CategoryTheory.GrothendieckTopology.HasEnoughObjects K
+      (fun U => Nonempty (IsColimit (((evaluation Cᵒᵖ A).obj (op U)).mapCocone c))))) :
     ∃! (δ : c.pt ⟶ Y.obj), ∀ i, c.ι.app i ≫ δ = η i := by
   classical
   let r : Cocone F := {
@@ -232,8 +232,8 @@ of presheaves which becomes a colimit cocone after evaluation at the members of 
 of every object of the site is carried by sheafification to a colimit cocone of sheaves. -/
 noncomputable def isColimit_presheafToSheaf_mapCocone_of_hasEnoughObjects
     (K : GrothendieckTopology C) [HasSheafify K A] (c : Cocone F)
-    (hEnough : K.HasEnoughObjects
-      (fun U => Nonempty (IsColimit (((evaluation Cᵒᵖ A).obj (op U)).mapCocone c)))) :
+    (hEnough : (CategoryTheory.GrothendieckTopology.HasEnoughObjects K
+      (fun U => Nonempty (IsColimit (((evaluation Cᵒᵖ A).obj (op U)).mapCocone c))))) :
     IsColimit ((presheafToSheaf K A).mapCocone c) := by
   classical
   let adj := sheafificationAdjunction K A
@@ -300,15 +300,15 @@ preserves the colimit of `F`, then the higher direct image `R^p f_*` preserves t
 `F`. -/
 theorem preservesColimit_rightDerived_sheafPushforwardContinuous_of_hasEnoughObjects
     (p : ℕ) {I : Type c} [Category.{c'} I] (F : I ⥤ Sheaf K A)
-    (h : J.HasEnoughObjects (fun V => PreservesColimit F
-      (((sheafSections K A).obj (op (u.obj V))).rightDerived p))) :
+    (h : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J (fun V => PreservesColimit F
+      (((sheafSections K A).obj (op (u.obj V))).rightDerived p)))) :
     PreservesColimit F ((u.sheafPushforwardContinuous A J K).rightDerived p) := by
   refine ⟨fun {c} hc => ?_⟩
   let a := presheafToSheaf J A
   let H := (pushforwardCohomologyPresheaf (K := K) A u).rightDerived p
-  have hEnough : J.HasEnoughObjects
+  have hEnough : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J
       (fun V => Nonempty (IsColimit
-        (((evaluation Dᵒᵖ A).obj (op V)).mapCocone (H.mapCocone c)))) := by
+        (((evaluation Dᵒᵖ A).obj (op V)).mapCocone (H.mapCocone c))))) := by
     intro V
     obtain ⟨L, Z, q, hq, hgood⟩ := h V
     refine ⟨L, Z, q, hq, fun i => ?_⟩

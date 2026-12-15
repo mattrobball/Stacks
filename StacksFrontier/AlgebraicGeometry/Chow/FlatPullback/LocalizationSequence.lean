@@ -57,7 +57,7 @@ namespace Stacks.Chow
 /-- The relative dimension of Stacks 02JW is unchanged by a morphism that induces an isomorphism
 on residue fields. -/
 theorem relativeDimension_comp_of_bijective_residueFieldMap {X Z S : Scheme.{u}}
-    (δ : DimensionFunction S) (i : Z ⟶ X) (p : X ⟶ S) (z : Z)
+    (δ : TopologicalSpace.DimensionFunction S) (i : Z ⟶ X) (p : X ⟶ S) (z : Z)
     (hz : Function.Bijective (i.residueFieldMap z).hom) :
     relativeDimension δ (i ≫ p) z = relativeDimension δ p (i.base z) := by
   let _ : Algebra (S.residueField (p.base (i.base z))) (X.residueField (i.base z)) :=
@@ -83,7 +83,7 @@ theorem relativeDimension_comp_of_bijective_residueFieldMap {X Z S : Scheme.{u}}
   rw [e.trdeg_eq]
 
 /-- The relative dimension of Stacks 02JW is unchanged by an open immersion. -/
-theorem relativeDimension_comp_isOpenImmersion {X U S : Scheme.{u}} (δ : DimensionFunction S)
+theorem relativeDimension_comp_isOpenImmersion {X U S : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction S)
     (j : U ⟶ X) [IsOpenImmersion j] (p : X ⟶ S) (z : U) :
     relativeDimension δ (j ≫ p) z = relativeDimension δ p (j.base z) :=
   relativeDimension_comp_of_bijective_residueFieldMap δ j p z
@@ -92,7 +92,7 @@ theorem relativeDimension_comp_isOpenImmersion {X U S : Scheme.{u}} (δ : Dimens
 /-- Over the base, the relative dimension at a point of `U` is that of its image under an open
 immersion `j : U ⟶ X`. -/
 private theorem relativeDimension_eq_of_isOpenImmersion_of_comp_eq {X U S : Scheme.{u}}
-    (δ : DimensionFunction S) (sX : X ⟶ S) (sU : U ⟶ S) (j : U ⟶ X) [IsOpenImmersion j]
+    (δ : TopologicalSpace.DimensionFunction S) (sX : X ⟶ S) (sU : U ⟶ S) (j : U ⟶ X) [IsOpenImmersion j]
     (hj : j ≫ sX = sU) (z : U) : relativeDimension δ sU z = relativeDimension δ sX (j.base z) := by
   subst hj
   exact relativeDimension_comp_isOpenImmersion δ j sX z
@@ -189,7 +189,7 @@ theorem cycleGroupOpensRestrict_eq_cycleGroupRestrict (C : ChowSituation.{u}) {X
 /-- **Stacks 02NJ.** An open immersion has relative dimension zero. -/
 theorem relativeDimension_of_isOpenImmersion {X U : Scheme.{u}} (j : U ⟶ X)
     [IsOpenImmersion j] : AlgebraicGeometry.RelativeDimension j 0 :=
-  (locallyQuasiFinite_iff_relativeDimension_zero _).mp inferInstance
+  (AlgebraicGeometry.locallyQuasiFinite_iff_relativeDimension_zero _).mp inferInstance
 
 /-- **Stacks 02QU.** A point of `U` occurs with multiplicity one in the scheme-theoretic inverse
 image along an open immersion `j : U ⟶ X` of the reduced closure of its image. -/
@@ -198,7 +198,7 @@ theorem flatPullbackWeight_of_isOpenImmersion (C : ChowSituation.{u}) {X U : Sch
     (hz : relativeDimension C.dimensionFunction sU z = m) :
     flatPullbackWeight C sU j m z = 1 := by
   have hcomap := comap_integralComponentAt_of_isOpenImmersion j z
-  have hint : IsIntegral (integralComponentAt z).subscheme := isIntegral_integralComponentAt z
+  have hint : AlgebraicGeometry.IsIntegral (integralComponentAt z).subscheme := isIntegral_integralComponentAt z
   have hmem : genericPoint (integralComponentAt z).subscheme ∈
       genericPoints (integralComponentAt z).subscheme :=
     genericPoint_mem_genericPoints _

@@ -39,11 +39,13 @@ All three are in the `IsRegularLocalRing` namespace.
 * [Stacks Project, Tag 0AG0](https://stacks.math.columbia.edu/tag/0AG0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace IsRegularLocalRing
+open scoped _root_.IsRegularLocalRing
 
 /-- A nonzero ideal contained in the maximal ideal of a two-dimensional regular local ring is
 principal, or has a nonzero principal factor and a proper remaining factor whose radical is the
@@ -239,3 +241,4 @@ public theorem exists_ne_zero_mem_maximalIdeal_and_eq_span_singleton_of_quotient
 end IsRegularLocalRing
 
 end
+end Stacks

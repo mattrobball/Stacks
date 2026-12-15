@@ -56,6 +56,7 @@ on homogeneous morphisms directly.
 
 @[expose] public section
 
+namespace Stacks
 namespace DifferentialGradedModule
 
 universe u v w
@@ -293,3 +294,4 @@ attribute [implicit_reducible] dgCategoryData
     ((dgCategoryData A).category.id L).val = LinearMap.id := rfl
 
 end DifferentialGradedModule
+end Stacks

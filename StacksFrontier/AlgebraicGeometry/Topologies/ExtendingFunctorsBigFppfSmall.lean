@@ -21,13 +21,15 @@ of the values on a `u`-small affine open covering.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) [IsLocallyNoetherian S]
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) [AlgebraicGeometry.IsLocallyNoetherian S]
   {F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w (u + 1))}
 
 include hS in
@@ -64,7 +66,7 @@ theorem small_obj_of_isAffineOverAffineOpen
         (hK.preimage (Y := D'.obj l) (ci.inv ≫ c.π.app l))
       rw [hK.map_preimage]
       exact (Iso.hom_inv_id_assoc ci (c.π.app l)).symm))
-  have : IsConnected Λᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected Λᵒᵖ := IsCofiltered.isConnected _
   have hc' : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c') :=
     isLimitOfPreserves (Over.forget S) hKc
   obtain ⟨hcol⟩ := hFl Λᵒᵖ D' c' hc' haff hW.1
@@ -91,3 +93,4 @@ theorem small_obj_of_small_restriction
     fun x y hxy => hsep hFs x y fun i => congrFun hxy i
 
 end AlgebraicGeometry.ExtendingFunctors
+end Stacks

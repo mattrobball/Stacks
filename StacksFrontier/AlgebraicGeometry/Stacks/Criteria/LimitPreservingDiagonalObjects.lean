@@ -54,17 +54,19 @@ spaces (Stacks 04Y5).
 * [Stacks Project, Tag 0CMV](https://stacks.math.columbia.edu/tag/0CMV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local implicit_reducible] Cat.category StrictBicategory.category
   Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete Quiver.Hom.toLoc
   Pseudofunctor.CoGrothendieck.forget BasedCategory.ofFunctor
-  PresheafOfCategories.objEquiv Functor.Fiber Functor.Fiber.fiberInclusion
-  Functor.ChoiceOfPullbacks.sliceFunctor TwoFibreProductOver.fst
+  CategoryTheory.PresheafOfCategories.objEquiv Functor.Fiber Functor.Fiber.fiberInclusion
+  CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor CategoryTheory.TwoFibreProductOver.fst
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -73,18 +75,18 @@ cofiltered system of affines in the slice over `U` which agree after restriction
 already agree after a single transition morphism, provided the structural morphism of the
 algebraic space representing `F` is relatively limit preserving. -/
 theorem exists_stage_eq_of_relativelyLimitPreserving
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (X : SpacesOverSmallerBase B U.left.obj S U.left.property hS U.hom)
-    (ι : X.obj.left ≅ (OverShriek.relocalizePresheafFunctor U.hom).obj F)
+    (ι : X.obj.left ≅ (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F)
     (hι : ∀ W t, X.obj.hom.app W (ι.inv.app W t) = Over.homMk t.val.1 t.property)
     (hrel : RelativelyLimitPreserving.{u, u, u, u} B S hS X.obj.hom)
     {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ Over U.left) (c : Cone D)
     (hc : IsLimit ((Over.forget U.left ⋙ B.inclusion).mapCone c))
-    (hD : ∀ i, IsAffine ((Over.forget U.left ⋙ B.inclusion).obj (D.obj i)))
-    (hpt : IsAffine ((Over.forget U.left ⋙ B.inclusion).obj c.pt))
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((Over.forget U.left ⋙ B.inclusion).obj (D.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine ((Over.forget U.left ⋙ B.inclusion).obj c.pt))
     (i : I) (t₁ t₂ : F.obj (op (D.obj i)))
     (h : F.map (c.π.app i).op t₁ = F.map (c.π.app i).op t₂) :
     ∃ (k : I) (a : k ⟶ i), F.map (D.map a).op t₁ = F.map (D.map a).op t₂ := by
@@ -112,8 +114,8 @@ preserving on objects is limit preserving on objects.** This is the fullness con
 Stacks 0CMV at the level of fibre categories; it has no tag of its own and follows from
 Stacks 02ZY, Stacks 06CX and Stacks 04AK. -/
 theorem isLimitPreservingOnObjects_twoFibreProductDiagonal
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
     (hp : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hlim : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u, u, u + 1} B S hS 𝒳 𝒴 f) :
     BigFppfOver.IsLimitPreservingOnObjects.{u, u, u, u, u + 1} B S hS 𝒳
@@ -122,14 +124,14 @@ theorem isLimitPreservingOnObjects_twoFibreProductDiagonal
   classical
   intro I hI hcof D c hc i w x γ hγ
   have : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
-  let Fh := CatFiberedInGroupoids.homFunctor f
-  have hFcp : Fh ⋙ 𝒴.val.p = 𝒳.val.p := CatFiberedInGroupoids.homFunctor_comp_p f
+  let Fh := CategoryTheory.CatFiberedInGroupoids.homFunctor f
+  have hFcp : Fh ⋙ 𝒴.val.p = 𝒳.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f
   let T := BigAffineFppf.inclusion B S hS
   let Ds := D ⋙ T
   let cs := T.mapCone c
   let Ui := Ds.obj i
   let q := Over.map Ui.hom
-  let cy := 𝒴.val.p.chosenPullbacks
+  let cy := (CategoryTheory.Functor.chosenPullbacks 𝒴.val.p)
   let E := nestedOverToOver Ui
   have hwbase : w.val.base = Ui := w.property
   have hy₀ : 𝒴.val.p.obj (Fh.obj w.val.y) = Ui :=
@@ -138,10 +140,10 @@ theorem isLimitPreservingOnObjects_twoFibreProductDiagonal
   let ypt := E ⋙ cy.sliceFunctor y₀
   have hyq : ypt ⋙ 𝒴.val.p = q := by
     change E ⋙ cy.sliceFunctor y₀ ⋙ 𝒴.val.p = q
-    rw [Functor.ChoiceOfPullbacks.sliceFunctor_comp]
+    rw [CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_comp]
     rfl
   obtain ⟨Fsp, hFsp, ⟨e⟩⟩ := hp Ui ypt hyq
-  let P := TwoFibreProductOver.fst q 𝒳.val.p 𝒴.val.p ypt Fh
+  let P := CategoryTheory.TwoFibreProductOver.fst q 𝒳.val.p 𝒴.val.p ypt Fh
   let X := (spacesOverSmallerBaseFunctor B Ui.left.obj S Ui.left.property hS Ui.hom).obj ⟨Fsp, hFsp⟩
   have hfp := (isLimitPreservingOnObjects_iff_isLocallyOfFinitePresentation
     B S hS 𝒳 𝒴 f hp).1 hlim Ui ypt hyq Fsp hFsp ⟨e⟩
@@ -154,9 +156,9 @@ theorem isLimitPreservingOnObjects_twoFibreProductDiagonal
   have hcs : IsLimit ((BigFppfOver.toScheme B S hS).mapCone cs) :=
     IsLimit.ofIsoLimit hc (Functor.mapConeMapCone c).symm
   have hc₀ := stageCone_isLimit B S hS Ds cs i hcs
-  have hD₀ : ∀ j, IsAffine ((Over.forget Ui.left ⋙ B.inclusion).obj (D₀.obj j)) :=
+  have hD₀ : ∀ j, AlgebraicGeometry.IsAffine ((Over.forget Ui.left ⋙ B.inclusion).obj (D₀.obj j)) :=
     fun j => (D.obj j.left).property
-  have hpt₀ : IsAffine ((Over.forget Ui.left ⋙ B.inclusion).obj c₀.pt) := c.pt.property
+  have hpt₀ : AlgebraicGeometry.IsAffine ((Over.forget Ui.left ⋙ B.inclusion).obj c₀.pt) := c.pt.property
   have hbase₀ : q.obj c₀.pt = cs.pt := by
     change Over.mk ((cs.π.app i).left ≫ Ui.hom) = cs.pt
     rw [(cs.π.app i).w]
@@ -194,14 +196,14 @@ theorem isLimitPreservingOnObjects_twoFibreProductDiagonal
     rw [hk₀]
     have : 𝒴.val.p.IsHomLift (cs.π.app i) (Fh.map γ.b : Fh.obj x.val ⟶ y₀.val) := by
       have : 𝒳.val.p.IsHomLift (cs.π.app i) γ.b := by simpa [cs, T] using ha₂
-      exact Functor.isHomLift_map_of_comp_eq hFcp (cs.π.app i) γ.b
+      exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hFcp (cs.π.app i) γ.b
     infer_instance
   obtain ⟨κ₂, _, hκ₂, hκ₂fac⟩ : ∃ θ : ypt.obj c₀.pt ⟶ Fh.obj x.val, IsIso θ ∧
       𝒴.val.p.IsHomLift (𝟙 (q.obj c₀.pt)) θ ∧ θ ≫ Fh.map γ.b = cy.map k₀ y₀ :=
     exists_vertical_iso_of_isStronglyCartesian 𝒴.val.p k₀
       (Fh.map γ.b : Fh.obj x.val ⟶ y₀.val) (cy.map k₀ y₀)
       (𝒴.isFiberedInGroupoids.isStronglyCartesian_homLift k₀ _) (cy.isStronglyCartesian k₀ y₀)
-  let C : TwoFibreProductOver q 𝒳.val.p 𝒴.val.p ypt Fh :=
+  let C : CategoryTheory.TwoFibreProductOver q 𝒳.val.p 𝒴.val.p ypt Fh :=
     ⟨q.obj c₀.pt, c₀.pt, x.val, rfl, x.property.trans hbase₀.symm, asIso κ₂, hκ₂⟩
   let j₀ : Over i := Over.mk (𝟙 i)
   have hk₁ : (E.obj (D₀.obj j₀)).hom = eqToHom (hbase₁ j₀) := by
@@ -235,9 +237,9 @@ theorem isLimitPreservingOnObjects_twoFibreProductDiagonal
     w.val.hx.trans (hwbase.trans (hbase₁ j₀).symm)
   have h₂obj : 𝒳.val.p.obj w.val.y = q.obj (D₀.obj j₀) :=
     w.val.hy.trans (hwbase.trans (hbase₁ j₀).symm)
-  let A₁ : TwoFibreProductOver q 𝒳.val.p 𝒴.val.p ypt Fh :=
+  let A₁ : CategoryTheory.TwoFibreProductOver q 𝒳.val.p 𝒴.val.p ypt Fh :=
     ⟨q.obj (D₀.obj j₀), D₀.obj j₀, w.val.x, rfl, h₁obj, asIso ι₁, hι₁⟩
-  let A₂ : TwoFibreProductOver q 𝒳.val.p 𝒴.val.p ypt Fh :=
+  let A₂ : CategoryTheory.TwoFibreProductOver q 𝒳.val.p 𝒴.val.p ypt Fh :=
     ⟨q.obj (D₀.obj j₀), D₀.obj j₀, w.val.y, rfl, h₂obj, asIso κ, hκ⟩
   have hqleg : ∀ j : Over i, q.map (c₀.π.app j) =
       eqToHom hbase₀ ≫ cs.π.app j.left ≫ eqToHom (hbase₁ j).symm := by
@@ -249,7 +251,7 @@ theorem isLimitPreservingOnObjects_twoFibreProductDiagonal
       eqToHom hbase₀ ≫ T.map (c.π.app i) ≫ eqToHom (hbase₁ j₀).symm := hqleg j₀
   have hsliceFac : ypt.map (c₀.π.app j₀) ≫ cy.map (E.obj (D₀.obj j₀)).hom y₀ =
       cy.map k₀ y₀ :=
-    Functor.ChoiceOfPullbacks.sliceFunctor_map_fac cy y₀ (E.map (c₀.π.app j₀))
+    CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_map_fac cy y₀ (E.map (c₀.π.app j₀))
   let Φ₂ : C ⟶ A₂ :=
     { hbase := q.map (c₀.π.app j₀)
       a := c₀.π.app j₀
@@ -290,7 +292,7 @@ theorem isLimitPreservingOnObjects_twoFibreProductDiagonal
       (Functor.IsHomLift.map (p := P) Φ₁)).symm.trans
       (pointOfObj_map_of_lift Fsp P e (x := Cf) (y := A₂f) (c₀.π.app j₀) Φ₂
         (Functor.IsHomLift.map (p := P) Φ₂)))
-  have hPfib : P.IsFiberedInGroupoids :=
+  have hPfib : (CategoryTheory.Functor.IsFiberedInGroupoids P) :=
     fst_isFiberedInGroupoids_overMap Ui.hom 𝒳.val.p 𝒴.val.p ypt Fh
       𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids hyq hFcp
   obtain ⟨z₁, ρ₁, hρ₁⟩ := hPfib.exists_lift (D₀.map aa) A₁ A₁f.property
@@ -340,7 +342,7 @@ theorem isLimitPreservingOnObjects_twoFibreProductDiagonal
       (𝟙 (T.obj (D.obj kk.left)) ≫ T.map (D.map aa.left)) (ψ.hom.val.b ≫ ρ₂.b))
   have hFaith : Fh.Faithful :=
     faithful_homFunctor_of_isRepresentableByAlgebraicSpaces B S hS f hp
-  let γ' : (TwoFibreProductOver.diagonal hFcp).obj x'.val ⟶ w.val :=
+  let γ' : (CategoryTheory.TwoFibreProductOver.diagonal hFcp).obj x'.val ⟶ w.val :=
     { hbase := eqToHom x'.property ≫ T.map (D.map aa.left) ≫ eqToHom hwbase.symm
       a := ρ₁.b
       b := ψ.hom.val.b ≫ ρ₂.b
@@ -379,7 +381,7 @@ theorem isLimitPreservingOnObjects_twoFibreProductDiagonal
   · exact (BigFppfOver.twoFibreProduct.{u, u, u} B S hS 𝒳 𝒴 𝒳 f
       f).property.isStronglyCartesian_homLift
       _ γ'
-  · refine TwoFibreProductOver.Hom.ext' ?_ ?_
+  · refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_
     · exact hβfac.symm
     · change δ ≫ (ψ.hom.val.b ≫ ρ₂.b) = β ≫ γ.b
       apply Fh.map_injective
@@ -390,3 +392,4 @@ theorem isLimitPreservingOnObjects_twoFibreProductDiagonal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

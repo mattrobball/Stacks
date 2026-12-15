@@ -70,11 +70,13 @@ sends a morphism to the component of its image at the fixed object — and the c
 * [Stacks Project, Tag 0CRH](https://stacks.math.columbia.edu/tag/0CRH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -84,7 +86,7 @@ variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **[Stacks, Tag 0A0E] with the projections of its derived limit named.** The Čech completion
 `K^∧ = R𝑆heafHom_𝒪(Č(f), K)` of [Stacks, Tag 099B] is a derived limit of the tower
@@ -193,3 +195,4 @@ public theorem completionUnit_app_comp_tensorDerivedDualSystem_π
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -37,14 +37,15 @@ injectivity is assumption (5)(b) of that lemma.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
 namespace Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {hp : p.IsFiberedInGroupoids}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 /-- The element of `A'` underlying an element of the kernel determines that element. -/
 public theorem DeformationSituation.kernelVal_injective {a : SiteAlgebra B S hS}
@@ -100,3 +101,4 @@ public theorem hasLift_of_injective (O : ObstructionTheory B S hS p hp)
 end ObstructionTheory
 
 end Deformation.Artin
+end Stacks

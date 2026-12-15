@@ -43,11 +43,13 @@ are the given ones permuted.
 * [Stacks Project, Tag 003Q](https://stacks.math.columbia.edu/tag/003Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe w v u
 
@@ -72,8 +74,8 @@ theorem TwoCommSq.PreHom.swap_compat {T S : TwoCommSq f g}
     (a : TwoCommSq.PreHom T S) :
     T.iso.inv ≫ (a.isoFst.hom ▷ f) ≫ (α_ a.hom S.fst f).hom
       = (a.isoSnd.hom ▷ g) ≫ (α_ a.hom S.snd g).hom ≫ (a.hom ◁ S.iso.inv) := by
-  rw [Iso.inv_comp_eq, reassoc_of% a.compat, ← whiskerLeft_comp, Iso.hom_inv_id,
-    whiskerLeft_id, Category.comp_id]
+  rw [Iso.inv_comp_eq, reassoc_of% a.compat, ← CategoryTheory.Bicategory.whiskerLeft_comp, Iso.hom_inv_id,
+    CategoryTheory.Bicategory.whiskerLeft_id, Category.comp_id]
 
 /-- A pre-morphism of 2-commutative squares (**Stacks 003O**) read on the reversed cospan: the
 same 1-morphism with its two comparison 2-cells exchanged. -/
@@ -109,3 +111,4 @@ noncomputable def isTwoFibreProduct_swap {P : TwoCommSq f g} (hP : IsTwoFibrePro
 end CategoryTheory.Bicategory
 
 end
+end Stacks

@@ -71,7 +71,7 @@ universe u v w
 
 namespace Stacks.FundamentalGroup
 
-export CategoryTheory (componentEmbedding automorphismProductTopology
+export _root_.Stacks.CategoryTheory (componentEmbedding automorphismProductTopology
   functorAutomorphismTopology functorAutomorphismIsTopologicalGroup
   isClosedEmbedding_componentEmbedding)
 
@@ -88,7 +88,7 @@ This is the `Stacks.FundamentalGroup` spelling of
 public lemma isProfiniteTop_functorAutomorphismTopology (F : C ⥤ Type w)
     [∀ X, Finite (F.obj X)] :
     @Stacks.Chapter05.Tag_0BR1.IsProfiniteTop (Aut F) (functorAutomorphismTopology F) :=
-  isProfiniteGrp_functorAutomorphismTopology F
+  CategoryTheory.isProfiniteGrp_functorAutomorphismTopology F
 
 end Stacks.FundamentalGroup
 

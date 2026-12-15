@@ -35,11 +35,13 @@ localization of the underived compositor of the inverse images of modules on rin
 * [Stacks Project, Tag 0D5S](https://stacks.math.columbia.edu/tag/0D5S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -47,11 +49,11 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Zariski
 
-variable {X Y Z : Scheme.{u}}
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- The underived compositor `g^* ⋙ f^* ≅ k^*` of inverse images of modules attached to a
 factorisation `f ≫ g = k` of morphisms of ringed spaces. -/
-def ringedSpaceFactorModulePullbackIso {X Y Z : RingedSpace.{u, u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
+def ringedSpaceFactorModulePullbackIso {X Y Z : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
     ∀ (k : X ⟶ Z), f ≫ g = k →
       (RingedSpaceModuleAdjunction.modulePullback g ⋙ RingedSpaceModuleAdjunction.modulePullback f ≅
         RingedSpaceModuleAdjunction.modulePullback k)
@@ -143,3 +145,4 @@ end Zariski
 end AlgebraicGeometry.Space
 
 end
+end Stacks

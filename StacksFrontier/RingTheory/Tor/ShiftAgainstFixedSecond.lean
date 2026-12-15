@@ -43,6 +43,7 @@ is that of the terms of the resolution of `M`. Transport between its homology an
 `lesShift.comp_naturality` with the flatness instance removed.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Limits
@@ -183,3 +184,4 @@ theorem tor_succ_map_eq_zero_of_delta
 end
 
 end
+end Stacks

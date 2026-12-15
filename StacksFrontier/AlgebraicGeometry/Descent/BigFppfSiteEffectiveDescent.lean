@@ -82,6 +82,7 @@ rather than a hypothesis.
 * [Stacks Project, Tag 0APL](https://stacks.math.columbia.edu/tag/0APL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -89,8 +90,9 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- **The target of a surjective flat morphism out of a scheme contained in a big fppf site is
 contained in that site.**
@@ -99,13 +101,13 @@ Nothing is assumed of the target: the cutoff of a big fppf site is a strong prel
 and that is what the unconditional bound
 `AlgebraicGeometry.Scheme.size_le_of_flat_of_surjective` asks for. This is the quotient
 counterpart of `AlgebraicGeometry.BigFppfSite.contains_of_mono`. -/
-theorem BigFppfSite.contains_of_flat_of_surjective (B : BigFppfSite.{u}) {X Y : Scheme.{u}}
-    (g : X ⟶ Y) [Flat g] [Surjective g] (hX : B.Contains X) : B.Contains Y :=
+theorem BigFppfSite.contains_of_flat_of_surjective (B : BigFppfSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ Y) [AlgebraicGeometry.Flat g] [AlgebraicGeometry.Surjective g] (hX : B.Contains X) : B.Contains Y :=
   Scheme.size_lt_of_flat_of_surjective_of_isStrongPrelimit B.cutoff_isStrongPrelimit g hX
 
 namespace DescentData
 
-variable {ι : Type v} {S : Scheme.{u}} {Z : ι → Scheme.{u}} {f : ∀ i, Z i ⟶ S}
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {Z : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, Z i ⟶ S}
 
 /-- A family of morphisms out of the components of a descent datum is **gluing invariant** when
 its two copies on each pairwise fibre product agree across the gluing isomorphism.
@@ -115,7 +117,7 @@ the product `Z i ×_S Z j` taken in the slice over `S`, and the two copies of th
 two product projections followed by it. On the literal fibre products of schemes this says that
 `(D.gluingPullbackIso i j).hom` carries the projection `Z i ×_S D_j ⟶ D_j` followed by `r j` to
 the projection `D_i ×_S Z j ⟶ D_i` followed by `r i`. -/
-def IsGluingInvariant (D : DescentData f) {Y : Scheme.{u}}
+def IsGluingInvariant (D : DescentData f) {Y : AlgebraicGeometry.Scheme.{u}}
     (r : ∀ i, (D.obj i).left ⟶ Y) : Prop :=
   ∀ i j, (prod.fst : (Over.map (f i)).obj (D.obj i) ⨯ Over.mk (f j) ⟶
         (Over.map (f i)).obj (D.obj i)).left ≫ r i =
@@ -125,7 +127,7 @@ def IsGluingInvariant (D : DescentData f) {Y : Scheme.{u}}
 /-- **Gluing invariance transports along an isomorphism of descent data.** Pulling a
 gluing-invariant family back along the components of an isomorphism `D ≅ E` gives a
 gluing-invariant family on `D`. -/
-lemma IsGluingInvariant.of_iso {D E : DescentData f} (ξ : D ≅ E) {Y : Scheme.{u}}
+lemma IsGluingInvariant.of_iso {D E : DescentData f} (ξ : D ≅ E) {Y : AlgebraicGeometry.Scheme.{u}}
     {r : ∀ i, (E.obj i).left ⟶ Y} (h : E.IsGluingInvariant r) :
     D.IsGluingInvariant fun i ↦ (ξ.hom.hom i).left ≫ r i := by
   intro i j
@@ -153,7 +155,7 @@ to `D_i` followed by `r i`.
 This is the form in which a construction of the gluing isomorphism delivers the condition; the
 definition is stated in the products of the slice over `S`, which is the form in which a
 morphism of descent data delivers it. -/
-lemma isGluingInvariant_iff (D : DescentData f) {Y : Scheme.{u}}
+lemma isGluingInvariant_iff (D : DescentData f) {Y : AlgebraicGeometry.Scheme.{u}}
     (r : ∀ i, (D.obj i).left ⟶ Y) :
     D.IsGluingInvariant r ↔ ∀ i j,
       (D.gluingPullbackIso i j).hom ≫ pullback.snd (f i) ((D.obj j).hom ≫ f j) ≫ r j =
@@ -168,13 +170,13 @@ end DescentData
 
 namespace CanonicalDatum
 
-variable {ι : Type v} {S : Scheme.{u}} {Z : ι → Scheme.{u}} {f : ∀ i, Z i ⟶ S}
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {Z : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, Z i ⟶ S}
 
 /-- **For the canonical descent datum of `W`, gluing invariance is agreement on the fibre
 products over `W`.** The pairwise base of the canonical datum is `W ×_S Z i ×_S Z j`, which is
 the fibre product of the two components over `W`, and the gluing isomorphism preserves the
 projection to `W`; so a gluing-invariant family agrees on that fibre product. -/
-lemma pullback_fst_comp_eq_of_isGluingInvariant {W : Over S} {Y : Scheme.{u}}
+lemma pullback_fst_comp_eq_of_isGluingInvariant {W : Over S} {Y : AlgebraicGeometry.Scheme.{u}}
     {r : ∀ i, pullback W.hom (f i) ⟶ Y}
     (h : (CanonicalDatum.datum f W).IsGluingInvariant r) (i j : ι) :
     pullback.fst (pullback.fst W.hom (f i)) (pullback.fst W.hom (f j)) ≫ r i =
@@ -257,7 +259,7 @@ end CanonicalDatum
 
 namespace DescentData
 
-variable {ι : Type v} {S : Scheme.{u}} {Z : ι → Scheme.{u}} {f : ∀ i, Z i ⟶ S}
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {Z : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, Z i ⟶ S}
 
 /-- **An effective descent datum descends a gluing-invariant family of morphisms.** If `D` is
 isomorphic to the canonical descent datum of a scheme `W` over `S`, a gluing-invariant family
@@ -269,7 +271,7 @@ consumes. The isomorphisms `γ i` are the components of the isomorphism of desce
 one is a morphism of `Z i`-schemes: `(γ i).hom.left` composed with the structure morphism of
 `D_i` is the projection `W ×_S Z i ⟶ Z i`. -/
 theorem exists_descended_of_isGluingInvariant {D : DescentData f}
-    (hD : D.IsFamilyEffective) {Y : Scheme.{u}} {r : ∀ i, (D.obj i).left ⟶ Y}
+    (hD : D.IsFamilyEffective) {Y : AlgebraicGeometry.Scheme.{u}} {r : ∀ i, (D.obj i).left ⟶ Y}
     (hr : D.IsGluingInvariant r) :
     ∃ (W : Over S) (γ : ∀ i, (Over.pullback (f i)).obj W ≅ D.obj i),
       ∀ i j, pullback.fst (pullback.fst W.hom (f i)) (pullback.fst W.hom (f j)) ≫
@@ -295,7 +297,7 @@ private theorem comp_eq_comp_of_fst_comp_eq_snd_comp {C : Type*} [Category C] {A
   simpa only [← Category.assoc, pullback.lift_fst, pullback.lift_snd] using
     pullback.lift a b hab ≫= h
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The fibre product identification transported from schemes into the big fppf category over
 `S`.**
@@ -392,7 +394,7 @@ cutoff. This is the shape in which the middle paragraph of the proof of Stacks 0
 effectivity of descent for the datum a section of an algebraic space determines. -/
 theorem exists_objectOver_iso_pullback_of_iso_pullback_toScheme
     {T T' U V : BigFppfOver B S hS} (f : T' ⟶ T) (p : V ⟶ T') (q : V ⟶ U)
-    (hff : Flat ((toScheme B S hS).map f)) (hfs : Surjective ((toScheme B S hS).map f))
+    (hff : AlgebraicGeometry.Flat ((toScheme B S hS).map f)) (hfs : AlgebraicGeometry.Surjective ((toScheme B S hS).map f))
     (W : Over ((toScheme B S hS).obj T))
     (γ : pullback ((toScheme B S hS).map f) W.hom ≅ (toScheme B S hS).obj V)
     (hγ : γ.hom ≫ (toScheme B S hS).map p = pullback.fst ((toScheme B S hS).map f) W.hom)
@@ -406,8 +408,8 @@ theorem exists_objectOver_iso_pullback_of_iso_pullback_toScheme
       α.hom ≫ p = pullback.fst f w ∧
       pullback.fst (pullback.snd f w) (pullback.snd f w) ≫ α.hom ≫ q =
         pullback.snd (pullback.snd f w) (pullback.snd f w) ≫ α.hom ≫ q := by
-  have hsurj : Surjective (pullback.snd ((toScheme B S hS).map f) W.hom) := inferInstance
-  have hflat : Flat (pullback.snd ((toScheme B S hS).map f) W.hom) := inferInstance
+  have hsurj : AlgebraicGeometry.Surjective (pullback.snd ((toScheme B S hS).map f) W.hom) := inferInstance
+  have hflat : AlgebraicGeometry.Flat (pullback.snd ((toScheme B S hS).map f) W.hom) := inferInstance
   have hWc : B.Contains W.left :=
     B.contains_of_flat_of_surjective (pullback.snd ((toScheme B S hS).map f) W.hom)
       ((Scheme.size_congr γ).trans_lt V.left.property)
@@ -439,14 +441,14 @@ canonical functor to schemes preserves fibre products and is fully faithful on m
 `T' ×_T W` over `W` with the pairwise base of the canonical datum of `W`. -/
 theorem exists_objectOver_iso_pullback_of_isFamilyEffective
     {T T' U V : BigFppfOver B S hS} (f : T' ⟶ T) (p : V ⟶ T') (q : V ⟶ U)
-    (hff : Flat ((toScheme B S hS).map f)) (hfs : Surjective ((toScheme B S hS).map f))
+    (hff : AlgebraicGeometry.Flat ((toScheme B S hS).map f)) (hfs : AlgebraicGeometry.Surjective ((toScheme B S hS).map f))
     (φ : Over.mk (prod.map (structureMap ((toScheme B S hS).map f)
           (Over.mk ((toScheme B S hS).map p)))
         (𝟙 (Over.mk ((toScheme B S hS).map f)))) ≅
       Over.mk (prod.map (𝟙 (Over.mk ((toScheme B S hS).map f)))
         (structureMap ((toScheme B S hS).map f) (Over.mk ((toScheme B S hS).map p)))))
     (cocycle : prod.map φ.hom.left (𝟙 (Over.mk ((toScheme B S hS).map f))) ≫
-        prodMapLastTwo φ.hom.left = prodMapFirstThird φ.hom.left)
+        CategoryTheory.Limits.prodMapLastTwo φ.hom.left = CategoryTheory.Limits.prodMapFirstThird φ.hom.left)
     (heff : (DescentDatum.mk' (f := (toScheme B S hS).map f)
       (Over.mk ((toScheme B S hS).map p)) φ cocycle).IsFamilyEffective)
     (hq : (DescentDatum.mk' (f := (toScheme B S hS).map f)
@@ -482,3 +484,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

@@ -46,7 +46,8 @@ derived functor of the composite is the composite of the derived functors.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+namespace Stacks
+open AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
@@ -197,3 +198,4 @@ public noncomputable def cohomologyOverModuleNatIsoRestriction (X : SheafedSpace
   Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso L G p
 
 end AlgebraicGeometry
+end Stacks

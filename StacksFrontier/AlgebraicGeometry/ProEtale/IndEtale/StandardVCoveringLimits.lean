@@ -38,13 +38,15 @@ of affine h coverings.
 * [Stacks Project, Tag 0EVP](https://stacks.math.columbia.edu/tag/0EVP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Reindexing a directed preorder by `ULift` is an equivalence of the opposite categories. -/
 @[reducible] private def uliftOppositeOrderEquiv (α : Type u) [Preorder α] :
@@ -126,38 +128,38 @@ open DirectedPresentation
 
 /-- A single morphism of affine schemes which is a V covering is a standard V covering. -/
 theorem standardVCovering_of_isVCovering_singleton
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
     (hv : IsVCovering (fun _ : Unit ↦ X) (fun _ ↦ f)) :
     IsStandardVCovering (fun _ : Unit ↦ X) (fun _ ↦ f) := by
   let U : Y.Opens := ⊤
   let T := U.toScheme
   let g : T ⟶ Y := U.ι
-  let : IsAffine T := isAffineOpen_top Y
+  let : AlgebraicGeometry.IsAffine T := AlgebraicGeometry.isAffineOpen_top Y
   let : IsIso g := by
-    refine ⟨(Scheme.topIso Y).inv, ?_, ?_⟩
-    · dsimp [g, U]; exact (Scheme.topIso Y).hom_inv_id
-    · dsimp [g, U]; exact (Scheme.topIso Y).inv_hom_id
+    refine ⟨(AlgebraicGeometry.Scheme.topIso Y).inv, ?_, ?_⟩
+    · dsimp [g, U]; exact (AlgebraicGeometry.Scheme.topIso Y).hom_inv_id
+    · dsimp [g, U]; exact (AlgebraicGeometry.Scheme.topIso Y).inv_hom_id
   let P : PreZeroHypercover T :=
     ({ I₀ := Unit, X := fun _ ↦ X, f := fun _ ↦ f } : PreZeroHypercover Y).pullback₂ g
   let : Finite P.I₀ := by change Finite Unit; infer_instance
-  let : ∀ i, IsAffine (P.X i) := by
+  let : ∀ i, AlgebraicGeometry.IsAffine (P.X i) := by
     intro i
     cases i
-    change IsAffine (pullback f g)
+    change AlgebraicGeometry.IsAffine (Limits.pullback f g)
     let : IsIso (pullback.fst f g) := inferInstance
-    exact IsAffine.of_isIso (pullback.fst f g)
+    exact AlgebraicGeometry.IsAffine.of_isIso (pullback.fst f g)
   let : IsIso (pullback.fst f g) := inferInstance
-  obtain ⟨𝒰, _, _, h𝒰, hrefine⟩ := hv U (isAffineOpen_top Y)
+  obtain ⟨𝒰, _, _, h𝒰, hrefine⟩ := hv U (AlgebraicGeometry.isAffineOpen_top Y)
   have hstd : IsStandardVCovering P.X P.f := by
     intro V _ _ _ a
     obtain ⟨W, _, _, _, e, he, k, h, hw⟩ := h𝒰 V a
     obtain ⟨r⟩ := hrefine
     refine ⟨W, inferInstance, inferInstance, inferInstance, e, he, r.s₀ k, h ≫ r.h₀ k, ?_⟩
     rw [Category.assoc, r.w₀, hw]
-  let eY : T ≅ Y := Scheme.topIso Y
+  let eY : T ≅ Y := AlgebraicGeometry.Scheme.topIso Y
   let eX (j : P.I₀) : P.X j ≅ X := by
     cases j
-    change pullback f g ≅ X
+    change Limits.pullback f g ≅ X
     exact asIso (pullback.fst f g)
   have hfactor (j : P.I₀) : (eX j).hom ≫ f = P.f j ≫ eY.hom := by
     cases j
@@ -168,46 +170,46 @@ theorem standardVCovering_of_isVCovering_singleton
   obtain ⟨W, _, _, _, e, he, j, h, hh⟩ := hstd V (k ≫ eY.inv)
   refine ⟨W, inferInstance, inferInstance, inferInstance, e, he, j, h ≫ (eX j).hom, ?_⟩
   calc
-    Spec.map (CommRingCat.ofHom e) ≫ k =
-        (Spec.map (CommRingCat.ofHom e) ≫ k ≫ eY.inv) ≫ eY.hom := by simp [Category.assoc]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom e) ≫ k =
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e) ≫ k ≫ eY.inv) ≫ eY.hom := by simp [Category.assoc]
     _ = (h ≫ P.f j) ≫ eY.hom := by rw [hh]
     _ = (h ≫ (eX j).hom) ≫ f := by rw [Category.assoc, Category.assoc, hfactor j]
 
 /-- A single morphism of affine schemes which is a standard V covering is a V covering. -/
 theorem isVCovering_of_standardVCovering_singleton
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
     (hs : IsStandardVCovering (fun _ : Unit ↦ X) (fun _ ↦ f)) :
     IsVCovering (fun _ : Unit ↦ X) (fun _ ↦ f) := by
   rw [isVCovering_iff]
   intro U hU
-  let : IsAffine U.toScheme := hU
+  let : AlgebraicGeometry.IsAffine U.toScheme := hU
   let P := ({ I₀ := Unit, X := fun _ ↦ X, f := fun _ ↦ f } : PreZeroHypercover Y).pullback₂ U.ι
   have hP := isStandardVCovering_pullback (X := fun _ : Unit ↦ X) (f := fun _ ↦ f) U.ι hs
   have hPLift : IsStandardVCovering
-      (fun _ : ULift.{u} Unit ↦ pullback f U.ι) (fun _ ↦ pullback.snd f U.ι) := by
+      (fun _ : ULift.{u} Unit ↦ Limits.pullback f U.ι) (fun _ ↦ pullback.snd f U.ι) := by
     rw [isStandardVCovering_iff] at hP ⊢
     intro V _ _ _ k
     obtain ⟨W, _, _, _, e, he, j, h, hh⟩ := hP V k
     exact ⟨W, inferInstance, inferInstance, inferInstance, e, he, ⟨()⟩, h, hh⟩
   let V : PreZeroHypercover.{u} U.toScheme :=
     { I₀ := ULift.{u} Unit
-      X := fun _ ↦ pullback f U.ι
+      X := fun _ ↦ Limits.pullback f U.ι
       f := fun _ ↦ pullback.snd f U.ι }
   let : Finite V.I₀ := inferInstance
-  let : ∀ i, IsAffine (V.X i) := fun _ ↦ inferInstance
+  let : ∀ i, AlgebraicGeometry.IsAffine (V.X i) := fun _ ↦ inferInstance
   have hV : IsStandardVCovering V.X V.f := hPLift
   have hRefine : Nonempty (V.Hom P) :=
     ⟨{ s₀ := fun _ ↦ ()
-       h₀ := fun _ ↦ 𝟙 (pullback f U.ι)
+       h₀ := fun _ ↦ 𝟙 (Limits.pullback f U.ι)
        w₀ := fun _ ↦ by simp [V, P, PreZeroHypercover.pullback₂] }⟩
   exact ⟨V, inferInstance, inferInstance, hV, hRefine⟩
 
 /-- `Spec` turns a commuting triangle of ring homomorphisms into a commuting triangle. -/
 private theorem spec_map_ofHom_comp_eq {A B C : Type u} [CommRing A] [CommRing B] [CommRing C]
     (a : A →+* B) (b : B →+* C) (c : A →+* C) (h : ∀ x, b (a x) = c x) :
-    Spec.map (CommRingCat.ofHom b) ≫ Spec.map (CommRingCat.ofHom a) =
-      Spec.map (CommRingCat.ofHom c) := by
-  rw [← Spec.map_comp]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom b) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom a) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom c) := by
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext x
   exact h x
@@ -216,24 +218,24 @@ private theorem spec_map_ofHom_comp_eq {A B C : Type u} [CommRing A] [CommRing B
 coverings is a standard V covering. -/
 @[stacks 0EVP "(2) implies (1)"]
 theorem isStandardVCovering_of_exists_isPHCovering_limit
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
     (h : ∃ (I : Type (u + 1)) (_ : Preorder I) (_ : Nonempty I)
-        (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ Scheme.{u})
+        (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
         (t : D ⟶ (Functor.const Iᵒᵖ).obj Y)
         (p : (Functor.const Iᵒᵖ).obj X ⟶ D)
         (_ : IsLimit (Cone.mk X p))
-        (_ : IsColimit ((Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
+        (_ : IsColimit ((AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
       (p ≫ t = (Functor.const Iᵒᵖ).map f) ∧
-        (∀ i, IsAffine (D.obj i)) ∧
+        (∀ i, AlgebraicGeometry.IsAffine (D.obj i)) ∧
         (∀ i, IsPHCovering (fun _ : Unit ↦ D.obj i) (fun _ ↦ t.app i))) :
     IsStandardVCovering (fun _ : Unit ↦ X) (fun _ ↦ f) := by
   obtain ⟨I, hpre, hnonempty, hdirected, D, t, p, hlim, hΓ, hcompat, haffine, hph⟩ := h
   let : Preorder I := hpre
   let : Nonempty I := hnonempty
   let : IsDirectedOrder I := hdirected
-  let : ∀ i, IsAffine (D.obj i) := haffine
-  let (i : Iᵒᵖ) : IsAffine (((Functor.const (Iᵒᵖ)).obj Y).obj i) := by
-    change IsAffine Y
+  let : ∀ i, AlgebraicGeometry.IsAffine (D.obj i) := haffine
+  let (i : Iᵒᵖ) : AlgebraicGeometry.IsAffine (((Functor.const (Iᵒᵖ)).obj Y).obj i) := by
+    change AlgebraicGeometry.IsAffine Y
     infer_instance
   let c : Cone D := Cone.mk X p
   have hStage : ∀ i, IsStandardVCovering (fun _ : Unit ↦ D.obj i) (fun _ ↦ t.app i) := by
@@ -246,24 +248,24 @@ theorem isStandardVCovering_of_exists_isPHCovering_limit
 affine h coverings is one by affine ph coverings. -/
 @[stacks 0EVP "(3) implies (2)"]
 theorem exists_isPHCovering_limit_of_exists_isHCovering_limit
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
     (h : ∃ (I : Type (u + 1)) (_ : Preorder I) (_ : Nonempty I)
-        (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ Scheme.{u})
+        (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
         (t : D ⟶ (Functor.const Iᵒᵖ).obj Y)
         (p : (Functor.const Iᵒᵖ).obj X ⟶ D)
         (_ : IsLimit (Cone.mk X p))
-        (_ : IsColimit ((Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
+        (_ : IsColimit ((AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
       (p ≫ t = (Functor.const Iᵒᵖ).map f) ∧
-        (∀ i, IsAffine (D.obj i)) ∧
+        (∀ i, AlgebraicGeometry.IsAffine (D.obj i)) ∧
         (∀ i, IsHCovering (fun _ : Unit ↦ D.obj i) (fun _ ↦ t.app i))) :
     ∃ (I : Type (u + 1)) (_ : Preorder I) (_ : Nonempty I)
-      (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ Scheme.{u})
+      (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
       (t : D ⟶ (Functor.const Iᵒᵖ).obj Y)
       (p : (Functor.const Iᵒᵖ).obj X ⟶ D)
       (_ : IsLimit (Cone.mk X p))
-      (_ : IsColimit ((Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
+      (_ : IsColimit ((AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
       (p ≫ t = (Functor.const Iᵒᵖ).map f) ∧
-        (∀ i, IsAffine (D.obj i)) ∧
+        (∀ i, AlgebraicGeometry.IsAffine (D.obj i)) ∧
         (∀ i, IsPHCovering (fun _ : Unit ↦ D.obj i) (fun _ ↦ t.app i)) := by
   obtain ⟨I, hpre, hnonempty, hdirected, D, t, p, hlim, hΓ, hcompat, haffine, hh⟩ := h
   exact ⟨I, hpre, hnonempty, hdirected, D, t, p, hlim, hΓ, hcompat, haffine,
@@ -275,26 +277,26 @@ coverings. -/
 @[stacks 0EVP "(1) implies (3); the other two implications are stated without the hard \
 direction of Stacks 0ETR and tagged separately"]
 theorem isStandardVCovering_limit_tfae_unconditional
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) :
     List.TFAE [
       IsStandardVCovering (fun _ : Unit ↦ X) (fun _ ↦ f),
       (∃ (I : Type (u + 1)) (_ : Preorder I) (_ : Nonempty I)
-          (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ Scheme.{u})
+          (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
           (t : D ⟶ (Functor.const Iᵒᵖ).obj Y)
           (p : (Functor.const Iᵒᵖ).obj X ⟶ D)
           (_ : IsLimit (Cone.mk X p))
-          (_ : IsColimit ((Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
+          (_ : IsColimit ((AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
         (p ≫ t = (Functor.const Iᵒᵖ).map f) ∧
-          (∀ i, IsAffine (D.obj i)) ∧
+          (∀ i, AlgebraicGeometry.IsAffine (D.obj i)) ∧
           (∀ i, IsPHCovering (fun _ : Unit ↦ D.obj i) (fun _ ↦ t.app i))),
       (∃ (I : Type (u + 1)) (_ : Preorder I) (_ : Nonempty I)
-          (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ Scheme.{u})
+          (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
           (t : D ⟶ (Functor.const Iᵒᵖ).obj Y)
           (p : (Functor.const Iᵒᵖ).obj X ⟶ D)
           (_ : IsLimit (Cone.mk X p))
-          (_ : IsColimit ((Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
+          (_ : IsColimit ((AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
         (p ≫ t = (Functor.const Iᵒᵖ).map f) ∧
-          (∀ i, IsAffine (D.obj i)) ∧
+          (∀ i, AlgebraicGeometry.IsAffine (D.obj i)) ∧
           (∀ i, IsHCovering (fun _ : Unit ↦ D.obj i) (fun _ ↦ t.app i)))] := by
   tfae_have 2 → 1 := isStandardVCovering_of_exists_isPHCovering_limit f
   tfae_have 3 → 2 := exists_isPHCovering_limit_of_exists_isHCovering_limit f
@@ -314,9 +316,9 @@ theorem isStandardVCovering_limit_tfae_unconditional
     let F : Λ ⥤ CommRingCat.{u} := ringDiagram G q
     let C : Cocone F := compatibleCocone G q g hg
     have hC : IsColimit C := compatibleIsColimit G q g hg hbij
-    let D₀ : Λᵒᵖ ⥤ Scheme.{u} := F.op ⋙ Scheme.Spec
-    let c₀ : Cone D₀ := Scheme.Spec.mapCone (Cocone.op C)
-    have hc₀ : IsLimit c₀ := isLimitOfPreserves Scheme.Spec hC.op
+    let D₀ : Λᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := F.op ⋙ AlgebraicGeometry.Scheme.Spec
+    let c₀ : Cone D₀ := AlgebraicGeometry.Scheme.Spec.mapCone (Cocone.op C)
+    have hc₀ : IsLimit c₀ := isLimitOfPreserves AlgebraicGeometry.Scheme.Spec hC.op
     let I := ULift.{u + 1} Λ
     let : PartialOrder I := inferInstance
     let : Nonempty I := ⟨⟨Classical.choice hNonempty⟩⟩
@@ -324,24 +326,24 @@ theorem isStandardVCovering_limit_tfae_unconditional
       obtain ⟨c, hac, hbc⟩ := hDirected.directed a.down b.down
       exact ⟨⟨c⟩, hac, hbc⟩⟩
     let eop := uliftOppositeOrderEquiv Λ
-    let D : Iᵒᵖ ⥤ Scheme.{u} := eop.functor ⋙ D₀
+    let D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := eop.functor ⋙ D₀
     let c : Cone D := Cone.whisker eop.functor c₀
     have hc : IsLimit c := hc₀.whiskerEquivalence eop
     let p : (Functor.const Iᵒᵖ).obj X ⟶ D :=
       { app i := by
-          change X ⟶ Spec (CommRingCat.of (G i.unop.down))
-          exact X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (g i.unop.down).toRingHom)
+          change X ⟶ AlgebraicGeometry.Spec (CommRingCat.of (G i.unop.down))
+          exact X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (g i.unop.down).toRingHom)
         naturality := by
           intro i j α
           have hij : j.unop.down ≤ i.unop.down := (α.unop).le
-          change X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (g j.unop.down).toRingHom) =
-            (X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (g i.unop.down).toRingHom)) ≫
-              Spec.map (CommRingCat.ofHom (q j.unop.down i.unop.down hij).toRingHom)
+          change X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (g j.unop.down).toRingHom) =
+            (X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (g i.unop.down).toRingHom)) ≫
+              AlgebraicGeometry.Spec.map (CommRingCat.ofHom (q j.unop.down i.unop.down hij).toRingHom)
           rw [Category.assoc, spec_map_ofHom_comp_eq _ _ _ (hg j.unop.down i.unop.down hij)] }
     let cX : Cone D := Cone.mk X p
     have hcX : IsLimit cX := by
       let eX : c.pt ≅ X := by
-        change Spec (CommRingCat.of A) ≅ X
+        change AlgebraicGeometry.Spec (CommRingCat.of A) ≅ X
         exact X.isoSpec.symm
       apply hc.ofIsoLimit (Cone.ext (c := c) (c' := cX) eX (by
         intro i
@@ -350,61 +352,61 @@ theorem isStandardVCovering_limit_tfae_unconditional
         rw [Iso.inv_hom_id_assoc]))
     let t : D ⟶ (Functor.const Iᵒᵖ).obj Y :=
       { app i := by
-          change Spec (CommRingCat.of (G i.unop.down)) ⟶ Y
-          exact Spec.map (CommRingCat.ofHom (algebraMap R (G i.unop.down))) ≫ Y.isoSpec.inv
+          change AlgebraicGeometry.Spec (CommRingCat.of (G i.unop.down)) ⟶ Y
+          exact AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (G i.unop.down))) ≫ Y.isoSpec.inv
         naturality := by
           intro i j α
           have hij : j.unop.down ≤ i.unop.down := (α.unop).le
-          change Spec.map (CommRingCat.ofHom (q j.unop.down i.unop.down hij).toRingHom) ≫
-              (Spec.map (CommRingCat.ofHom (algebraMap R (G j.unop.down))) ≫ Y.isoSpec.inv) =
-            (Spec.map (CommRingCat.ofHom (algebraMap R (G i.unop.down))) ≫ Y.isoSpec.inv) ≫ 𝟙 Y
+          change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (q j.unop.down i.unop.down hij).toRingHom) ≫
+              (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (G j.unop.down))) ≫ Y.isoSpec.inv) =
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (G i.unop.down))) ≫ Y.isoSpec.inv) ≫ 𝟙 Y
           rw [← Category.assoc, spec_map_ofHom_comp_eq _ _ _
             (q j.unop.down i.unop.down hij).commutes]
           simp }
     have hcompat : p ≫ t = (Functor.const Iᵒᵖ).map f := by
       ext i
       dsimp [p, t]
-      change X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (g i.unop.down).toRingHom) ≫
-          (Spec.map (CommRingCat.ofHom (algebraMap R (G i.unop.down))) ≫ Y.isoSpec.inv) = f
+      change X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (g i.unop.down).toRingHom) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (G i.unop.down))) ≫ Y.isoSpec.inv) = f
       have hbase := spec_map_ofHom_comp_eq (algebraMap R (G i.unop.down)) (g i.unop.down).toRingHom
         f.appTop.hom fun x ↦ ((g i.unop.down).commutes x).trans
           (by simp [A, RingHom.algebraMap_toAlgebra])
       have hnat : X.isoSpec.hom ≫
-          Spec.map (CommRingCat.ofHom f.appTop.hom) = f ≫ Y.isoSpec.hom := by
-        simpa using Scheme.isoSpec_hom_naturality f
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom f.appTop.hom) = f ≫ Y.isoSpec.hom := by
+        simpa using AlgebraicGeometry.Scheme.isoSpec_hom_naturality f
       calc
-        _ = (X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom f.appTop.hom)) ≫
+        _ = (X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom f.appTop.hom)) ≫
             Y.isoSpec.inv := by rw [← hbase]; simp only [Category.assoc]
         _ = f := by rw [hnat]; simp
-    let (i : Iᵒᵖ) : IsAffine (((Functor.const Iᵒᵖ).obj Y).obj i) := by
-      change IsAffine Y
+    let (i : Iᵒᵖ) : AlgebraicGeometry.IsAffine (((Functor.const Iᵒᵖ).obj Y).obj i) := by
+      change AlgebraicGeometry.IsAffine Y
       infer_instance
-    let (i : Iᵒᵖ) : IsAffine (D.obj i) := by
-      change IsAffine (Spec (CommRingCat.of (G i.unop.down)))
+    let (i : Iᵒᵖ) : AlgebraicGeometry.IsAffine (D.obj i) := by
+      change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of (G i.unop.down)))
       infer_instance
-    have hΓ : IsColimit ((Scheme.Γ ⋙ forget CommRingCat).mapCocone cX.op) := by
+    have hΓ : IsColimit ((AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat).mapCocone cX.op) := by
       let : PreservesColimitsOfShape (Iᵒᵖ)ᵒᵖ (forget CommRingCat.{u}) :=
         preservesColimitsOfShape_of_equiv eop.op.symm (forget CommRingCat.{u})
-      have (i : (Iᵒᵖ)ᵒᵖ) : IsAffine (D.op.obj i).unop := by
-        change IsAffine (D.obj i.unop)
+      have (i : (Iᵒᵖ)ᵒᵖ) : AlgebraicGeometry.IsAffine (D.op.obj i).unop := by
+        change AlgebraicGeometry.IsAffine (D.obj i.unop)
         infer_instance
-      exact isColimitOfPreserves (forget CommRingCat) (isColimitOfPreserves Scheme.Γ hcX.op)
+      exact isColimitOfPreserves (forget CommRingCat) (isColimitOfPreserves AlgebraicGeometry.Scheme.Γ hcX.op)
     have hStage : ∀ i, IsHCovering (fun _ : Unit ↦ D.obj i) (fun _ ↦ t.app i) := by
       intro i
-      have hlfpSpec : LocallyOfFinitePresentation
-          (Spec.map (CommRingCat.ofHom (algebraMap R (G i.unop.down)))) :=
-        (LocallyOfFinitePresentation.SpecMap_iff
+      have hlfpSpec : AlgebraicGeometry.LocallyOfFinitePresentation
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (G i.unop.down)))) :=
+        (AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff
           (CommRingCat.ofHom (algebraMap R (G i.unop.down)))).2 (by
             change (algebraMap R (G i.unop.down)).FinitePresentation
             rw [RingHom.finitePresentation_algebraMap]
             exact hFP i.unop.down)
-      have hlfp : LocallyOfFinitePresentation (t.app i) := by
-        change LocallyOfFinitePresentation
-          (Spec.map (CommRingCat.ofHom (algebraMap R (G i.unop.down))) ≫ Y.isoSpec.inv)
-        let : LocallyOfFinitePresentation
-            (Spec.map (CommRingCat.ofHom (algebraMap R (G i.unop.down)))) := hlfpSpec
+      have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (t.app i) := by
+        change AlgebraicGeometry.LocallyOfFinitePresentation
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (G i.unop.down))) ≫ Y.isoSpec.inv)
+        let : AlgebraicGeometry.LocallyOfFinitePresentation
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (G i.unop.down)))) := hlfpSpec
         infer_instance
-      let : ∀ _ : Unit, LocallyOfFinitePresentation (t.app i) := fun _ ↦ hlfp
+      let : ∀ _ : Unit, AlgebraicGeometry.LocallyOfFinitePresentation (t.app i) := fun _ ↦ hlfp
       have hV := isVCovering_of_standardVCovering_singleton (t.app i)
         ((ProEtale.isStandardVCovering_limit_iff D t cX hcX hΓ f hcompat).mp hStd i)
       exact ⟨fun _ ↦ hlfp,
@@ -418,29 +420,30 @@ theorem isStandardVCovering_limit_tfae_unconditional
 limit over the base of affine ph coverings, and exactly when it is such a limit of affine h
 coverings. -/
 theorem isStandardVCovering_limit_tfae
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) :
     List.TFAE [
       IsStandardVCovering (fun _ : Unit ↦ X) (fun _ ↦ f),
       (∃ (I : Type (u + 1)) (_ : Preorder I) (_ : Nonempty I)
-          (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ Scheme.{u})
+          (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
           (t : D ⟶ (Functor.const Iᵒᵖ).obj Y)
           (p : (Functor.const Iᵒᵖ).obj X ⟶ D)
           (_ : IsLimit (Cone.mk X p))
-          (_ : IsColimit ((Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
+          (_ : IsColimit ((AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
         (p ≫ t = (Functor.const Iᵒᵖ).map f) ∧
-          (∀ i, IsAffine (D.obj i)) ∧
+          (∀ i, AlgebraicGeometry.IsAffine (D.obj i)) ∧
           (∀ i, IsPHCovering (fun _ : Unit ↦ D.obj i) (fun _ ↦ t.app i))),
       (∃ (I : Type (u + 1)) (_ : Preorder I) (_ : Nonempty I)
-          (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ Scheme.{u})
+          (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
           (t : D ⟶ (Functor.const Iᵒᵖ).obj Y)
           (p : (Functor.const Iᵒᵖ).obj X ⟶ D)
           (_ : IsLimit (Cone.mk X p))
-          (_ : IsColimit ((Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
+          (_ : IsColimit ((AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
         (p ≫ t = (Functor.const Iᵒᵖ).map f) ∧
-          (∀ i, IsAffine (D.obj i)) ∧
+          (∀ i, AlgebraicGeometry.IsAffine (D.obj i)) ∧
           (∀ i, IsHCovering (fun _ : Unit ↦ D.obj i) (fun _ ↦ t.app i)))] :=
   isStandardVCovering_limit_tfae_unconditional f
 
 end AlgebraicGeometry
 
 end
+end Stacks

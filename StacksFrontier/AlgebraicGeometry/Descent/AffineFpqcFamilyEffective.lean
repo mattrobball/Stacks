@@ -43,6 +43,7 @@ The covering family is indexed in the universe of the schemes.
 * [Stacks Project, Tag 02W3](https://stacks.math.columbia.edu/tag/02W3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -50,13 +51,14 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits MorphismOfSchemeFamilies
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MorphismOfSchemeFamilies
 
 namespace DescentData
 
-variable {S : Scheme.{u}} {𝒰 : PreZeroHypercover.{u} S}
-  (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S) (D : DescentData 𝒰.f)
+variable {S : AlgebraicGeometry.Scheme.{u}} {𝒰 : PreZeroHypercover.{u} S}
+  (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) (D : DescentData 𝒰.f)
 
 section
 
@@ -76,7 +78,7 @@ theorem nonempty_chart_of_restrictBase_isFamilyEffective : Nonempty D.Chart := b
 
 end
 
-variable (hD : ∀ i, IsAffineHom (D.obj i).hom)
+variable (hD : ∀ i, AlgebraicGeometry.IsAffineHom (D.obj i).hom)
 
 include h𝒰 hD in
 /-- **A descent datum relative to a covering family for the fpqc topology whose structure
@@ -97,10 +99,10 @@ are affine. Then `D` is effective: it is isomorphic to the canonical descent dat
   sga "3 VIII 1.7.2" "more general",
   sga "3 X 5.4" "special case",
   sga "3 XXIV 3.11.2" "partial"]
-theorem DescentData.isFamilyEffective_of_isAffineHom {S : Scheme.{u}} {I : Type u}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage S) (D : DescentData f)
-    (hD : ∀ i, IsAffineHom (D.obj i).hom) :
+theorem DescentData.isFamilyEffective_of_isAffineHom {S : AlgebraicGeometry.Scheme.{u}} {I : Type u}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) (D : DescentData f)
+    (hD : ∀ i, AlgebraicGeometry.IsAffineHom (D.obj i).hom) :
     D.IsFamilyEffective :=
   (DescentData.nonempty_chart_of_isAffineHom (𝒰 := ⟨I, X, f⟩) hf D hD).elim
     fun C ↦ C.isFamilyEffective
@@ -110,3 +112,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

@@ -72,13 +72,15 @@ those at the universe of the modules.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Abstract
 
@@ -242,7 +244,7 @@ general instances at the coefficient universe `max (u + 1) z` leave instance sea
 unsolvable universe constraint. -/
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Spaces
 
@@ -506,8 +508,8 @@ of the identifications in degrees `i` and `j` followed by the morphism `Z_i^a �
 attached to `m` (`AlgebraicGeometry.Space.representedTensorChartMul`). -/
 def ZariskiReadingIsoMulCompat (T : BigFppfOver B S hS)
     (G : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS (yonedaSpace B S hS T)))
-    (i j : ℤ) (hi : (G.piece i).IsQuasicoherentOnSite) (hj : (G.piece j).IsQuasicoherentOnSite)
-    (hk : (G.piece (i + j)).IsQuasicoherentOnSite)
+    (i j : ℤ) (hi : (SheafOfModules.IsQuasicoherentOnSite (G.piece i))) (hj : (SheafOfModules.IsQuasicoherentOnSite (G.piece j)))
+    (hk : (SheafOfModules.IsQuasicoherentOnSite (G.piece (i + j))))
     (m : quasicoherentTensorObj B S hS T (zariskiReadingQcoh T (G.piece i) hi)
         (zariskiReadingQcoh T (G.piece j) hj) ⟶ zariskiReadingQcoh T (G.piece (i + j)) hk) :
     Prop :=
@@ -527,9 +529,9 @@ theorem modulePullbackTensorIso_inv_comp_map_mulSheaf_comp_zariskiReadingQuasico
     {X : AlgebraicSpaces B S hS}
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
     (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X.obj) (i j : ℤ)
-    (hi : ((etalePointAlgebra A T f).piece i).IsQuasicoherentOnSite)
-    (hj : ((etalePointAlgebra A T f).piece j).IsQuasicoherentOnSite)
-    (hk : ((etalePointAlgebra A T f).piece (i + j)).IsQuasicoherentOnSite)
+    (hi : (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra A T f).piece i)))
+    (hj : (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra A T f).piece j)))
+    (hk : (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra A T f).piece (i + j))))
     (m : quasicoherentTensorObj B S hS T
         (zariskiReadingQcoh T ((etalePointAlgebra A T f).piece i) hi)
         (zariskiReadingQcoh T ((etalePointAlgebra A T f).piece j) hj) ⟶
@@ -561,9 +563,9 @@ theorem modulePullback_mapIso_zariskiReadingQuasicoherentIso_trans_hom_mul
     {X : AlgebraicSpaces B S hS}
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
     {V U : BigFppfOver B S hS} (g : V ⟶ U) (f : yoneda.obj U ⟶ X.obj) (i j : ℤ)
-    (hi : ((etalePointAlgebra A U f).piece i).IsQuasicoherentOnSite)
-    (hj : ((etalePointAlgebra A U f).piece j).IsQuasicoherentOnSite)
-    (hk : ((etalePointAlgebra A U f).piece (i + j)).IsQuasicoherentOnSite)
+    (hi : (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra A U f).piece i)))
+    (hj : (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra A U f).piece j)))
+    (hk : (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra A U f).piece (i + j))))
     (m : quasicoherentTensorObj B S hS U
         (zariskiReadingQcoh U ((etalePointAlgebra A U f).piece i) hi)
         (zariskiReadingQcoh U ((etalePointAlgebra A U f).piece j) hj) ⟶
@@ -620,7 +622,7 @@ Zariski reading of `G_0` (`AlgebraicGeometry.Space.zariskiReadingQcoh`), `e` fol
 `𝒪 ≅ (𝒪_T)^a ⟶ Z_0^a` attached to `v` (`AlgebraicGeometry.Space.representedUnitChartHom`). -/
 def ZariskiReadingIsoOneCompat (T : BigFppfOver B S hS)
     (G : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS (yonedaSpace B S hS T)))
-    (h0 : (G.piece 0).IsQuasicoherentOnSite)
+    (h0 : (SheafOfModules.IsQuasicoherentOnSite (G.piece 0)))
     (e : SheafOfModules.unit (structureRingSheaf B S hS (yonedaSpace B S hS T)) ⟶ G.piece 0)
     (v : quasicoherentUnitObj B S hS T ⟶ zariskiReadingQcoh T (G.piece 0) h0) : Prop :=
   e ≫ (zariskiReadingQuasicoherentIso T (G.piece 0) h0).hom = representedUnitChartHom B S hS v
@@ -635,7 +637,7 @@ theorem modulePullback_mapIso_zariskiReadingQuasicoherentIso_trans_hom_one
     {X : AlgebraicSpaces B S hS}
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
     {V U : BigFppfOver B S hS} (g : V ⟶ U) (f : yoneda.obj U ⟶ X.obj)
-    (h0 : ((etalePointAlgebra A U f).piece 0).IsQuasicoherentOnSite)
+    (h0 : (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra A U f).piece 0)))
     (v : quasicoherentUnitObj B S hS U ⟶
       zariskiReadingQcoh U ((etalePointAlgebra A U f).piece 0) h0)
     (h : ZariskiReadingIsoOneCompat B S hS U (etalePointAlgebra A U f) h0
@@ -671,7 +673,7 @@ variable {B S hS} {X : AlgebraicSpaces B S hS} {P : (BigFppfOver B S hS)ᵒᵖ �
   {π : P ⟶ X.obj} (d : RelativeProjPoints B S hS π) (Px : Presentation B S hS X.obj X.property)
   (hP : IsAlgebraicSpace B S hS P)
   (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-  (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
+  (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
 
 /-- `AlgebraicGeometry.Space.RelativeProjPoints.chartPullbackIso` as an explicit composite, with
 the represented algebraic space of `U` spelled `AlgebraicGeometry.Space.yonedaSpace` (the
@@ -916,7 +918,7 @@ variable {B S hS} {X : AlgebraicSpaces B S hS} {P : (BigFppfOver B S hS)ᵒᵖ �
   {π : P ⟶ X.obj} (d : RelativeProjPoints B S hS π) (Px : Presentation B S hS X.obj X.property)
   (hP : IsAlgebraicSpace B S hS P)
   (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-  (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
+  (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
 
 include d in
 /-- Step of `AlgebraicGeometry.Space.RelativeProjPoints.chartPullbackIso_trans_hom_one`: the
@@ -1059,3 +1061,4 @@ end RelativeProjPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

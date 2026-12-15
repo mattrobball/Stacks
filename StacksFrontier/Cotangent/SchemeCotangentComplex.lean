@@ -50,14 +50,16 @@ cotangent complex of a morphism of ringed topoi.
 * [Stacks Project, Tag 08T2](https://stacks.math.columbia.edu/tag/08T2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace TopologicalSpace.Opens
+open scoped _root_.TopologicalSpace.Opens
 
 /-- Taking inverse images of open sets along a continuous map is representably flat: the opens
 of the target containing the image of a fixed open of the source are closed under finite
@@ -81,20 +83,21 @@ instance representablyFlat_map {S T : TopCat.{u}} (g : S ⟶ T) :
 sites from the site of opens of `T` to the site of opens of `S`: it is continuous and
 representably flat, so the induced pullback of sheaves of sets is exact. -/
 theorem isMorphismOfSites_map {S T : TopCat.{u}} (g : S ⟶ T) :
-    (Opens.map g).IsMorphismOfSites
-      (Opens.grothendieckTopology T) (Opens.grothendieckTopology S) :=
-  Functor.isMorphismOfSites_of_representablyFlat _ _ _
+    (CategoryTheory.Functor.IsMorphismOfSites (Opens.map g)
+      (Opens.grothendieckTopology T) (Opens.grothendieckTopology S)) :=
+  CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat _ _ _
 
 end TopologicalSpace.Opens
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- The structure map `f♯ : 𝒪_Y ⟶ f_*𝒪_X` of a morphism of schemes, read as a morphism of
 sheaves of commutative rings into the restriction of `𝒪_X` along the inverse image of opens. -/
 noncomputable def zariskiSharp :
-    Y.zariskiRingedTopos.O ⟶
+    (zariskiRingedTopos Y).O ⟶
       ((Opens.map f.base).sheafPushforwardContinuous CommRingCat.{u}
         (Opens.grothendieckTopology ↥Y) (Opens.grothendieckTopology ↥X)).obj X.sheaf :=
   ObjectProperty.homMk f.c
@@ -103,8 +106,8 @@ noncomputable def zariskiSharp :
 `(Y_Zar, 𝒪_Y)`: the morphism of topoi induced by the inverse image of opens, together with the
 structure map `f♯`. -/
 noncomputable def zariskiRingedToposHom :
-    RingedToposHom X.zariskiRingedTopos Y.zariskiRingedTopos where
-  toToposHom := (Opens.isMorphismOfSites_map f.base).morphismOfTopoi
+    RingedToposHom (zariskiRingedTopos X) (zariskiRingedTopos Y) where
+  toToposHom := (TopologicalSpace.Opens.isMorphismOfSites_map f.base).morphismOfTopoi
   fSharp := zariskiSharp f ≫ (restrictionCommRingIso
     (Opens.grothendieckTopology ↥Y) (Opens.grothendieckTopology ↥X)
     (Opens.map f.base) X.sheaf).inv
@@ -115,25 +118,26 @@ complex of sheaves of `𝒪_X`-modules. -/
 @[stacks 08T2]
 noncomputable def cotangentComplex :
     CochainComplex
-      (Sheaf.targetModules (Opens.grothendieckTopology ↥X) X.zariskiRingedTopos.O) ℤ :=
+      (CategoryTheory.Sheaf.targetModules (Opens.grothendieckTopology ↥X) (zariskiRingedTopos X).O) ℤ :=
   (zariskiRingedToposHom f).cotangentComplex
 
 /-- **Stacks 08T2.** The cotangent complex `L_{X/Y}` of a morphism of schemes, regarded as an
 object of the derived category of sheaves of `𝒪_X`-modules. -/
 @[stacks 08T2 "the derived object"]
 noncomputable abbrev cotangentComplexDerived
-    [HasDerivedCategory.{u} (Sheaf.targetModules (Opens.grothendieckTopology ↥X)
-      X.zariskiRingedTopos.O)] :
+    [HasDerivedCategory.{u} (CategoryTheory.Sheaf.targetModules (Opens.grothendieckTopology ↥X)
+      (zariskiRingedTopos X).O)] :
     DerivedCategory
-      (Sheaf.targetModules (Opens.grothendieckTopology ↥X) X.zariskiRingedTopos.O) :=
-  DerivedCategory.Q.obj f.cotangentComplex
+      (CategoryTheory.Sheaf.targetModules (Opens.grothendieckTopology ↥X) (zariskiRingedTopos X).O) :=
+  DerivedCategory.Q.obj (Hom.cotangentComplex f)
 
 /-- The cotangent complex of a morphism of schemes vanishes in positive cohomological
 degrees. -/
 theorem cotangentComplex_isZero_pos (m : ℤ) (hm : 0 < m) :
-    IsZero ((f.cotangentComplex).X m) :=
+    IsZero (((Hom.cotangentComplex f)).X m) :=
   (zariskiRingedToposHom f).cotangentComplex_isZero_pos m hm
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

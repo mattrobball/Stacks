@@ -50,16 +50,18 @@ map, and the pushforward is Mathlib's canonical pushforward of modules on scheme
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a finite morphism whose fibre over `y` is the singleton `x`, the inverse image of
 some open neighbourhood of `y` is contained in any prescribed open neighbourhood of `x`. -/
 @[stacks 05B8 "inverse_image_neighbourhoods"]
-lemma exists_open_preimage_le {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
+lemma exists_open_preimage_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f]
     (x : X) (y : Y) (hxy : f x = y) (hfiber : f ⁻¹' {y} = {x})
     (U : X.Opens) (hxU : x ∈ U) :
     ∃ V : Y.Opens, y ∈ V ∧ f ⁻¹ᵁ V ≤ U := by
@@ -104,7 +106,7 @@ private theorem finite_spec_stalkMap_of_uniqueFiber
     (q : PrimeSpectrum B)
     (hq : ∀ r : Ideal B, r.IsPrime →
       Ideal.comap φ.hom r = Ideal.comap φ.hom q.asIdeal → r = q.asIdeal) :
-    ((Spec.map φ).stalkMap q).hom.Finite := by
+    ((AlgebraicGeometry.Spec.map φ).stalkMap q).hom.Finite := by
   let : Algebra A B := φ.hom.toAlgebra
   have hAlgMap : algebraMap A B = φ.hom := rfl
   have hmod : Module.Finite A B := RingHom.finite_algebraMap.mp hφ
@@ -127,18 +129,18 @@ private theorem finite_spec_stalkMap_of_uniqueFiber
   have hpq : p = Ideal.comap (algebraMap A B) q.asIdeal := rfl
   have hlocal := localRingHom_of_uniquePrime @RingHom.Finite RingHom.finite_localizationPreserves
     RingHom.finite_respectsIso p q.asIdeal hpq hprimes hφ
-  exact (RingHom.finite_respectsIso.arrow_mk_iso_iff (Scheme.arrowStalkMapSpecIso φ q)).2 hlocal
+  exact (RingHom.finite_respectsIso.arrow_mk_iso_iff (AlgebraicGeometry.Scheme.arrowStalkMapSpecIso φ q)).2 hlocal
 
 /-- The affine case of `AlgebraicGeometry.finite_stalkMap_of_preimage_singleton`, obtained
 from the ring-theoretic statement by transporting along `Scheme.isoSpec`. -/
 private lemma finite_stalkMap_of_preimage_singleton_affine
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [IsAffine X] [IsAffine Y]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
     (x : X) (hx : f ⁻¹' {f x} = {x}) :
     (f.stalkMap x).hom.Finite := by
   let eX := X.isoSpec
   let eY := Y.isoSpec
-  let g : Spec Γ(X, ⊤) ⟶ Spec Γ(Y, ⊤) := eX.inv ≫ f ≫ eY.hom
-  let x' : Spec Γ(X, ⊤) := eX.hom x
+  let g : AlgebraicGeometry.Spec Γ(X, ⊤) ⟶ AlgebraicGeometry.Spec Γ(Y, ⊤) := eX.inv ≫ f ≫ eY.hom
+  let x' : AlgebraicGeometry.Spec Γ(X, ⊤) := eX.hom x
   have hgpoint : g x' = eY.hom (f x) := by simp [g, x']
   have hxg : g ⁻¹' {g x'} = {x'} := by
     ext z
@@ -157,39 +159,39 @@ private lemma finite_stalkMap_of_preimage_singleton_affine
       simpa [x'] using this
     · rintro rfl
       rfl
-  let cY : (Spec Γ(Y, ⊤)).presheaf.stalk (g x') ≅
-      (Spec Γ(Y, ⊤)).presheaf.stalk (eY.hom (f x)) :=
-    (Spec Γ(Y, ⊤)).presheaf.stalkCongr (.of_eq hgpoint)
+  let cY : (AlgebraicGeometry.Spec Γ(Y, ⊤)).presheaf.stalk (g x') ≅
+      (AlgebraicGeometry.Spec Γ(Y, ⊤)).presheaf.stalk (eY.hom (f x)) :=
+    (AlgebraicGeometry.Spec Γ(Y, ⊤)).presheaf.stalkCongr (.of_eq hgpoint)
   have hMorph : eX.hom ≫ g = f ≫ eY.hom := by
     simp [g]
   have hmapIso : cY.hom ≫ eY.hom.stalkMap (f x) ≫ f.stalkMap x =
       g.stalkMap x' ≫ eX.hom.stalkMap x := by
-    have h := Scheme.Hom.stalkMap_congr_hom (eX.hom ≫ g) (f ≫ eY.hom) hMorph x
-    rw [Scheme.Hom.stalkMap_comp, Scheme.Hom.stalkMap_comp] at h
-    simpa [cY, g, x', Scheme.Hom.stalkMap_comp, Category.assoc] using h.symm
+    have h := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (eX.hom ≫ g) (f ≫ eY.hom) hMorph x
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp, AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at h
+    simpa [cY, g, x', AlgebraicGeometry.Scheme.Hom.stalkMap_comp, Category.assoc] using h.symm
   have hArrow : Arrow.mk (g.stalkMap x') ≅ Arrow.mk (f.stalkMap x) := by
     refine Arrow.isoMk (asIso (cY.hom ≫ eY.hom.stalkMap (f x)))
       (asIso (eX.hom.stalkMap x)) hmapIso
-  obtain ⟨φ, hφ⟩ := Spec.map_surjective g
+  obtain ⟨φ, hφ⟩ := AlgebraicGeometry.Spec.map_surjective g
   have hφfinite : φ.hom.Finite := by
-    apply (IsFinite.SpecMap_iff φ).mp
+    apply (AlgebraicGeometry.IsFinite.SpecMap_iff φ).mp
     rw [hφ]
     infer_instance
   have hprimeUnique : ∀ r : Ideal Γ(X, ⊤), r.IsPrime →
       Ideal.comap φ.hom r = Ideal.comap φ.hom x'.asIdeal → r = x'.asIdeal := by
     intro r hr hcomap
-    let z : Spec Γ(X, ⊤) := ⟨r, hr⟩
-    have hpoints : (Spec.map φ) z = (Spec.map φ) x' := by
+    let z : AlgebraicGeometry.Spec Γ(X, ⊤) := ⟨r, hr⟩
+    have hpoints : (AlgebraicGeometry.Spec.map φ) z = (AlgebraicGeometry.Spec.map φ) x' := by
       apply PrimeSpectrum.ext
-      rw [Spec.map_apply, PrimeSpectrum.comap_asIdeal]
+      rw [AlgebraicGeometry.Spec.map_apply, PrimeSpectrum.comap_asIdeal]
       exact hcomap
     have hpoints' : g z = g x' := by simpa [hφ] using hpoints
     have hmem : z ∈ g ⁻¹' {g x'} := hpoints'
     have heq : z = x' := by
       rw [hxg] at hmem
       exact Set.mem_singleton_iff.mp hmem
-    simpa [z] using congrArg (fun z : Spec Γ(X, ⊤) => z.asIdeal) heq
-  have hmapfinite : ((Spec.map φ).stalkMap x').hom.Finite :=
+    simpa [z] using congrArg (fun z : AlgebraicGeometry.Spec Γ(X, ⊤) => z.asIdeal) heq
+  have hmapfinite : ((AlgebraicGeometry.Spec.map φ).stalkMap x').hom.Finite :=
     finite_spec_stalkMap_of_uniqueFiber φ hφfinite x' hprimeUnique
   have hgfinite : (g.stalkMap x').hom.Finite := by
     rw [← hφ]
@@ -200,7 +202,7 @@ private lemma finite_stalkMap_of_preimage_singleton_affine
 `f x` and `x` is finite. -/
 @[stacks 05B8 "finite_local_ring_map"]
 lemma finite_stalkMap_of_preimage_singleton
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f]
     (x : X) (hx : f ⁻¹' {f x} = {x}) :
     (f.stalkMap x).hom.Finite := by
   obtain ⟨U, hU, hfx, -⟩ := Opens.isBasis_iff_nbhd.mp Y.isBasis_affineOpens
@@ -216,21 +218,21 @@ lemma finite_stalkMap_of_preimage_singleton
       have hval : f z.val = f x := by
         have h : (f' z).val = (f' x').val := congrArg Subtype.val hz
         calc
-          f z.val = (f' z).val := by simp [f', morphismRestrict_base_coe]
+          f z.val = (f' z).val := by simp [f', AlgebraicGeometry.morphismRestrict_base_coe]
           _ = (f' x').val := h
           _ = f x := by
             change ((f ∣_ U) x').val = f x
-            rw [morphismRestrict_base_coe]
+            rw [AlgebraicGeometry.morphismRestrict_base_coe]
       have hmem : z.val ∈ f ⁻¹' {f x} := hval
       have hzx : z.val = x := by simpa [hx] using hmem
       simpa [x'] using hzx
     · rintro rfl
       rfl
-  let : IsFinite f' := inferInstance
-  let : IsAffine ↑U := hU
-  let : IsAffine (↑(f ⁻¹ᵁ U)) := AlgebraicGeometry.isAffine_of_isAffineHom (f := f')
+  let : AlgebraicGeometry.IsFinite f' := inferInstance
+  let : AlgebraicGeometry.IsAffine ↑U := hU
+  let : AlgebraicGeometry.IsAffine (↑(f ⁻¹ᵁ U)) := AlgebraicGeometry.isAffine_of_isAffineHom (f := f')
   exact (RingHom.finite_respectsIso.arrow_mk_iso_iff
-    (morphismRestrictStalkMap f U x')).1
+    (AlgebraicGeometry.morphismRestrictStalkMap f U x')).1
     (finite_stalkMap_of_preimage_singleton_affine f' x' hx')
 
 end FiniteStalkMap
@@ -256,14 +258,14 @@ private lemma finitePresentation_localRingHom_of_unique_prime
 `f x`, its local-ring map at `x` is of finite presentation. -/
 @[stacks 05B8 "finitely_presented_local_ring_map"]
 lemma finitePresentation_stalkMap_of_preimage_singleton
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f]
     (x : X) (hx : f ⁻¹' {f x} = {x}) (hfp : FinitePresentation f) :
     (f.stalkMap x).hom.FinitePresentation := by
   let U := (Y.affineCover.f (Y.affineCover.idx (f x))).opensRange
-  let hU : IsAffineOpen U := isAffineOpen_opensRange _
+  let hU : AlgebraicGeometry.IsAffineOpen U := AlgebraicGeometry.isAffineOpen_opensRange _
   have hyU : f x ∈ U := Y.affineCover.covers (f x)
   let V := f ⁻¹ᵁ U
-  let hV : IsAffineOpen V := hU.preimage f
+  let hV : AlgebraicGeometry.IsAffineOpen V := hU.preimage f
   have hxV : x ∈ V := by change f x ∈ U; exact hyU
   let p := (hU.primeIdealOf ⟨f x, hyU⟩).asIdeal
   let q := (hV.primeIdealOf ⟨x, hxV⟩).asIdeal
@@ -274,24 +276,24 @@ lemma finitePresentation_stalkMap_of_preimage_singleton
   have hAlg : algebraMap A B = g := RingHom.algebraMap_toAlgebra g
   have hpq : p = q.comap g := by
     simpa [p, q, g] using congrArg PrimeSpectrum.asIdeal
-      (IsAffineOpen.comap_primeIdealOf_appLE U hU V hV le_rfl hxV).symm
+      (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV le_rfl hxV).symm
   have hprimes : p.primesOver B = {q} := by
     ext r
     constructor
     · rintro ⟨hr, hrp⟩
-      let z : Spec B := ⟨r, hr⟩
+      let z : AlgebraicGeometry.Spec B := ⟨r, hr⟩
       have hcomap : r.comap g = p := by
         have hunder := hrp.over.symm
         rw [Ideal.under_def, hAlg] at hunder
         exact hunder
-      have hspec : Spec.map (f.appLE U V le_rfl) z =
+      have hspec : AlgebraicGeometry.Spec.map (f.appLE U V le_rfl) z =
           hU.primeIdealOf ⟨f x, hyU⟩ := by
         change PrimeSpectrum.comap g z = hU.primeIdealOf ⟨f x, hyU⟩
         apply PrimeSpectrum.ext
         rw [PrimeSpectrum.comap_asIdeal]
         simpa [p, g] using hcomap
-      have hchart := congrArg (fun k : Spec B ⟶ Y => k z)
-        (IsAffineOpen.SpecMap_appLE_fromSpec f hU hV le_rfl)
+      have hchart := congrArg (fun k : AlgebraicGeometry.Spec B ⟶ Y => k z)
+        (AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hU hV le_rfl)
       have hpoint : f (hV.fromSpec z) = f x := by
         simpa [hspec, hU.fromSpec_primeIdealOf] using hchart.symm
       have hz : hV.fromSpec z = x := by
@@ -306,12 +308,12 @@ lemma finitePresentation_stalkMap_of_preimage_singleton
       refine ⟨inferInstance, ⟨?_⟩⟩
       change p = Ideal.comap (algebraMap A B) q
       simpa [hAlg] using hpq
-  let : LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
   have hlocal := finitePresentation_localRingHom_of_unique_prime g p q hAlg hpq hprimes
-    (by simpa [g, Scheme.Hom.app_eq_appLE] using f.finite_app U hU)
+    (by simpa [g, AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using f.finite_app U hU)
     (f.finitePresentation_appLE hU hV le_rfl)
   exact (RingHom.finitePresentation_respectsIso.arrow_mk_iso_iff
-    (IsAffineOpen.arrowStalkMapIso f U hU V hV le_rfl hxV)).2 hlocal
+    (AlgebraicGeometry.IsAffineOpen.arrowStalkMapIso f U hU V hV le_rfl hxV)).2 hlocal
 
 end FinitePresentationStalkMap
 
@@ -321,7 +323,7 @@ section PushforwardStalk
 pushforward presheaf of abelian groups to the stalk of the presheaf itself is an isomorphism:
 the neighbourhoods of `f x` pulled back to `X` are cofinal among the neighbourhoods of `x`. -/
 private lemma stalkPushforward_iso_of_finite_singleton_fiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f]
     (x : X) (hfiber : f ⁻¹' ({f x} : Set Y) = {x})
     (G : TopCat.Presheaf Ab X) :
     IsIso (G.stalkPushforward Ab f.base x) := by
@@ -345,18 +347,18 @@ private lemma stalkPushforward_iso_of_finite_singleton_fiber
 
 /-- The module structure on a stalk of an `𝒪`-module, read off from the module structure on
 the stalks of the underlying presheaf of modules. -/
-private noncomputable abbrev stalkModule {Z : Scheme.{u}} (M : Z.Modules) (z : Z) :
+private noncomputable abbrev stalkModule {Z : AlgebraicGeometry.Scheme.{u}} (M : Z.Modules) (z : Z) :
     Module ↑(Z.presheaf.stalk z) ↑(M.presheaf.stalk z) :=
   PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
     (R := Z.presheaf) M.val z
 
 /-- The canonical map from a stalk of a pushforward to the corresponding stalk of the original
 module carries the germ of a section to the germ of the same section. -/
-private lemma germ_stalkPushforward_apply {X Y : Scheme.{u}} (f : X ⟶ Y) (F : X.Modules)
+private lemma germ_stalkPushforward_apply {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (F : X.Modules)
     (x : X) (W : Y.Opens) (hW : f x ∈ W)
-    (s : Γ((Scheme.Modules.pushforward f).obj F, W)) :
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F, W)) :
     ConcreteCategory.hom (TopCat.Presheaf.stalkPushforward Ab f.base F.presheaf x)
-        (((Scheme.Modules.pushforward f).obj F).presheaf.germ W (f x) hW s) =
+        (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).presheaf.germ W (f x) hW s) =
       F.presheaf.germ (f ⁻¹ᵁ W) x hW s :=
   ConcreteCategory.congr_hom
     (TopCat.Presheaf.stalkPushforward_germ Ab f.base F.presheaf W x hW) s
@@ -364,24 +366,24 @@ private lemma germ_stalkPushforward_apply {X Y : Scheme.{u}} (f : X ⟶ Y) (F : 
 /-- The canonical map from a stalk of a pushforward to the corresponding stalk of the original
 module is linear over the local ring of the target: both scalar actions are computed on germs
 of sections, where they agree by the definition of the pushforward. -/
-private lemma stalkPushforward_smul {X Y : Scheme.{u}} (f : X ⟶ Y) (F : X.Modules) (x : X) :
+private lemma stalkPushforward_smul {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (F : X.Modules) (x : X) :
     letI := stalkModule F x
-    letI := stalkModule ((Scheme.Modules.pushforward f).obj F) (f x)
+    letI := stalkModule ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) (f x)
     letI : Module ↑(Y.presheaf.stalk (f x)) ↑(F.presheaf.stalk x) :=
       Module.compHom _ (f.stalkMap x).hom
     ∀ (m : ↑(Y.presheaf.stalk (f x)))
-      (z : ↑(((Scheme.Modules.pushforward f).obj F).presheaf.stalk (f x))),
+      (z : ↑(((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).presheaf.stalk (f x))),
       ConcreteCategory.hom (TopCat.Presheaf.stalkPushforward Ab f.base F.presheaf x) (m • z) =
         m • ConcreteCategory.hom
           (TopCat.Presheaf.stalkPushforward Ab f.base F.presheaf x) z := by
   let := stalkModule F x
-  let := stalkModule ((Scheme.Modules.pushforward f).obj F) (f x)
+  let := stalkModule ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) (f x)
   let : Module ↑(Y.presheaf.stalk (f x)) ↑(F.presheaf.stalk x) :=
     Module.compHom _ (f.stalkMap x).hom
   intro m z
   obtain ⟨U₁, hU₁, ms, hm⟩ := TopCat.Presheaf.exists_germ_eq Y.presheaf m
   obtain ⟨U₂, hU₂, zs, hz⟩ := TopCat.Presheaf.exists_germ_eq
-    ((Scheme.Modules.pushforward f).obj F).presheaf (x := f x) z
+    ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).presheaf (x := f x) z
   let W : Y.Opens := U₁ ⊓ U₂
   have hW : f x ∈ W := ⟨hU₁, hU₂⟩
   have hWX : x ∈ f ⁻¹ᵁ W := hW
@@ -389,28 +391,28 @@ private lemma stalkPushforward_smul {X Y : Scheme.{u}} (f : X ⟶ Y) (F : X.Modu
   let i₂ : W ⟶ U₂ := homOfLE inf_le_right
   have hm' : Y.presheaf.germ W (f x) hW (Y.presheaf.map i₁.op ms) = m := by
     rw [TopCat.Presheaf.germ_res_apply Y.presheaf i₁ (f x) hW ms]; exact hm
-  have hz' : ((Scheme.Modules.pushforward f).obj F).presheaf.germ W (f x) hW
-      (((Scheme.Modules.pushforward f).obj F).presheaf.map i₂.op zs) = z := by
+  have hz' : ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).presheaf.germ W (f x) hW
+      (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).presheaf.map i₂.op zs) = z := by
     rw [TopCat.Presheaf.germ_res_apply
-      ((Scheme.Modules.pushforward f).obj F).presheaf i₂ (f x) hW zs]
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).presheaf i₂ (f x) hW zs]
     exact hz
-  have hgsG : ∀ (r : Γ(Y, W)) (s : Γ((Scheme.Modules.pushforward f).obj F, W)),
-      ((Scheme.Modules.pushforward f).obj F).presheaf.germ W (f x) hW (r • s) =
+  have hgsG : ∀ (r : Γ(Y, W)) (s : Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F, W)),
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).presheaf.germ W (f x) hW (r • s) =
         Y.presheaf.germ W (f x) hW r •
-          ((Scheme.Modules.pushforward f).obj F).presheaf.germ W (f x) hW s :=
+          ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).presheaf.germ W (f x) hW s :=
     fun _ _ => PresheafOfModules.germ_smul _ _ _ _ _ _
   have hgsF : ∀ (r : Γ(X, f ⁻¹ᵁ W)) (s : Γ(F, f ⁻¹ᵁ W)),
       F.presheaf.germ (f ⁻¹ᵁ W) x hWX (r • s) =
         X.presheaf.germ (f ⁻¹ᵁ W) x hWX r • F.presheaf.germ (f ⁻¹ᵁ W) x hWX s :=
     fun _ _ => PresheafOfModules.germ_smul _ _ _ _ _ _
   set r : Γ(Y, W) := Y.presheaf.map i₁.op ms with hr
-  set t : Γ((Scheme.Modules.pushforward f).obj F, W) :=
-    ((Scheme.Modules.pushforward f).obj F).presheaf.map i₂.op zs with ht
+  set t : Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F, W) :=
+    ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).presheaf.map i₂.op zs with ht
   rw [← hm', ← hz', ← hgsG r t, germ_stalkPushforward_apply,
     germ_stalkPushforward_apply]
   change F.presheaf.germ (f ⁻¹ᵁ W) x hWX (r • t) =
     (f.stalkMap x).hom (Y.presheaf.germ W (f x) hW r) • F.presheaf.germ (f ⁻¹ᵁ W) x hWX t
-  rw [Scheme.Hom.germ_stalkMap_apply f W x hW r, ← hgsF (f.app W r) t]
+  rw [AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply f W x hW r, ← hgsF (f.app W r) t]
   rfl
 
 /-- Let `f : X ⟶ Y` be finite and suppose that the fibre over `f x` is the singleton `{x}`.
@@ -422,7 +424,7 @@ the stalk map. The statement provides a linear equivalence whose underlying func
 canonical map. -/
 @[stacks 05B8 "pushforward_stalk"]
 theorem exists_linearEquiv_stalkPushforward_of_finite_singleton_fiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f]
     (x : X) (hfiber : f ⁻¹' ({f x} : Set Y) = {x})
     (F : X.Modules) [F.IsQuasicoherent] :
     letI : Module (X.presheaf.stalk x)
@@ -434,21 +436,21 @@ theorem exists_linearEquiv_stalkPushforward_of_finite_singleton_fiber
       Module.compHom _ (f.stalkMap x).hom
     letI : Module (Y.presheaf.stalk (f x))
         ↑(TopCat.Presheaf.stalk
-          ((Scheme.Modules.pushforward f).obj F).val.presheaf (f x)) :=
+          ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).val.presheaf (f x)) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-        (R := Y.presheaf) ((Scheme.Modules.pushforward f).obj F).val (f x)
+        (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).val (f x)
     ∃ e : ↑(TopCat.Presheaf.stalk
-          ((Scheme.Modules.pushforward f).obj F).val.presheaf (f x)) ≃ₗ[Y.presheaf.stalk (f x)]
+          ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).val.presheaf (f x)) ≃ₗ[Y.presheaf.stalk (f x)]
         ↑(TopCat.Presheaf.stalk F.val.presheaf x),
       ⇑e = ConcreteCategory.hom
         (TopCat.Presheaf.stalkPushforward Ab f.base F.val.presheaf x) := by
   let := stalkModule F x
-  let := stalkModule ((Scheme.Modules.pushforward f).obj F) (f x)
+  let := stalkModule ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) (f x)
   let : Module ↑(Y.presheaf.stalk (f x)) ↑(F.presheaf.stalk x) :=
     Module.compHom _ (f.stalkMap x).hom
   let := stalkPushforward_iso_of_finite_singleton_fiber f x hfiber F.presheaf
   let e := asIso (TopCat.Presheaf.stalkPushforward Ab f.base F.presheaf x)
-  let lin : ↑(((Scheme.Modules.pushforward f).obj F).presheaf.stalk (f x)) →ₗ[
+  let lin : ↑(((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).presheaf.stalk (f x)) →ₗ[
         Y.presheaf.stalk (f x)] ↑(F.presheaf.stalk x) :=
     { toFun := ConcreteCategory.hom e.hom
       map_add' := map_add (ConcreteCategory.hom e.hom)
@@ -462,7 +464,7 @@ as an `O_{Y,f x}`-module, is isomorphic to the stalk at `f x` of `f_* F`.
 This only records that some isomorphism exists; the form of Stacks Tag 05B8 (4) naming the
 canonical comparison map is `exists_linearEquiv_stalkPushforward_of_finite_singleton_fiber`. -/
 theorem stalk_isomorphic_pushforward_of_finite_singleton_fiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f]
     (x : X) (hfiber : f ⁻¹' ({f x} : Set Y) = {x})
     (F : X.Modules) [F.IsQuasicoherent] :
     letI : Module (X.presheaf.stalk x)
@@ -474,18 +476,19 @@ theorem stalk_isomorphic_pushforward_of_finite_singleton_fiber
       Module.compHom _ (f.stalkMap x).hom
     letI : Module (Y.presheaf.stalk (f x))
         ↑(TopCat.Presheaf.stalk
-          ((Scheme.Modules.pushforward f).obj F).val.presheaf (f x)) :=
+          ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).val.presheaf (f x)) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-        (R := Y.presheaf) ((Scheme.Modules.pushforward f).obj F).val (f x)
+        (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).val (f x)
     Nonempty
       (ModuleCat.of (Y.presheaf.stalk (f x))
           ↑(TopCat.Presheaf.stalk F.val.presheaf x) ≅
         ModuleCat.of (Y.presheaf.stalk (f x))
           ↑(TopCat.Presheaf.stalk
-            ((Scheme.Modules.pushforward f).obj F).val.presheaf (f x))) := by
+            ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).val.presheaf (f x))) := by
   obtain ⟨e, -⟩ := exists_linearEquiv_stalkPushforward_of_finite_singleton_fiber f x hfiber F
   exact ⟨e.symm.toModuleIso⟩
 
 end PushforwardStalk
 
 end AlgebraicGeometry
+end Stacks

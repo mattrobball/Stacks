@@ -220,7 +220,7 @@ theorem exists_isTriangulated_rightAdjoint_of_preservesCoproducts (bc : BaseChan
     ∃ (G : D ⥤ QC.{w} bc) (adj : F ⊣ G) (_ : G.CommShift ℤ), adj.IsTriangulated := by
   obtain ⟨ι, E, hE, hE'⟩ := exists_qc_generating_family.{w} bc hO
   have := hasCoproducts_qc.{w} bc
-  exact Pretriangulated.exists_isTriangulated_rightAdjoint_of_generating_of_factorsThroughSigma
+  exact CategoryTheory.Pretriangulated.exists_isTriangulated_rightAdjoint_of_generating_of_factorsThroughSigma
     F E hE hE'
 
 end RightAdjoint

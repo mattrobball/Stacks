@@ -128,13 +128,15 @@ sections — definitional, since the multiplication of
 * [Stacks Project, Tag 0FQX](https://stacks.math.columbia.edu/tag/0FQX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.GradedAlgebraPullback
   (toposPullbackGradedAlgebra toposPullbackGradedAlgebraFunctor)
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe t v u
 
@@ -143,20 +145,20 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 /-! ### Containment of sheaves of ideals passes to the powers -/
 
 /-- Containment of the ideals of sections of two sheaves of ideals passes to their powers. -/
-theorem idealAt_pow_le {I K : (unit R).Submodule} (h : I ≤ K) (X : Cᵒᵖ) (n : ℕ) :
+theorem idealAt_pow_le {I K : (SheafOfModules.unit R).Submodule} (h : I ≤ K) (X : Cᵒᵖ) (n : ℕ) :
     idealAt I X ^ n ≤ idealAt K X ^ n :=
   Ideal.pow_right_mono (h X) n
 
 /-- **Containment of sheaves of ideals passes to their powers.**  Membership in the `n`-th power
 is covering of the sieve of charts on which the section lies in the `n`-th power of the ideal of
 sections, and that sieve grows with the sheaf of ideals. -/
-theorem idealSheafPow_mono {I K : (unit R).Submodule} (h : I ≤ K) (n : ℕ) :
+theorem idealSheafPow_mono {I K : (SheafOfModules.unit R).Submodule} (h : I ≤ K) (n : ℕ) :
     idealSheafPow I n ≤ idealSheafPow K n :=
   fun _ _ hx => J.superset_covering (fun W _ hf => idealAt_pow_le h (op W) n hf) hx
 
 /-- **Containment of sheaves of ideals passes to the integer-indexed family of powers.**  In
 negative degrees both families are the zero sheaf of ideals. -/
-theorem idealSheafZPow_mono {I K : (unit R).Submodule} (h : I ≤ K) (n : ℤ) :
+theorem idealSheafZPow_mono {I K : (SheafOfModules.unit R).Submodule} (h : I ≤ K) (n : ℤ) :
     idealSheafZPow I n ≤ idealSheafZPow K n := by
   rcases le_or_gt 0 n with hn | hn
   · rw [idealSheafZPow_of_nonneg I hn, idealSheafZPow_of_nonneg K hn]
@@ -172,17 +174,17 @@ ideals.**  A containment `𝓘 ≤ 𝓚` induces a homomorphism of sheaves of gr
 It preserves products of homogeneous local sections because both multiplications are
 multiplication of sections of the structure sheaf and the inclusions do not change the
 underlying section. -/
-noncomputable def reesGradedAlgebraHomOfLe (I K : (unit R).Submodule)
+noncomputable def reesGradedAlgebraHomOfLe (I K : (SheafOfModules.unit R).Submodule)
     (hcomm : ∀ (X : Cᵒᵖ) (a b : ToType (R.obj.obj X)), a * b = b * a) (h : I ≤ K) :
     reesGradedAlgebra I hcomm ⟶ reesGradedAlgebra K hcomm where
   app n := ⟨PresheafOfModules.Submodule.homOfLE
-    (Submodule.le_iff.mp (idealSheafZPow_mono h n))⟩
+    (SheafOfModules.Submodule.le_iff.mp (idealSheafZPow_mono h n))⟩
   map_mul _ _ _ _ _ := rfl
 
 /-- In each degree `n`, the homomorphism `reesGradedAlgebraHomOfLe I K hcomm h` sends a local
 section of `𝓘ⁿ` to the same section of the structure sheaf, viewed as a section of `𝓚ⁿ`. -/
 @[simp]
-theorem reesGradedAlgebraHomOfLe_app_coe (I K : (unit R).Submodule)
+theorem reesGradedAlgebraHomOfLe_app_coe (I K : (SheafOfModules.unit R).Submodule)
     (hcomm : ∀ (X : Cᵒᵖ) (a b : ToType (R.obj.obj X)), a * b = b * a) (h : I ≤ K) (n : ℤ)
     (X : Cᵒᵖ) (x : (reesPiece I n).val.obj X) :
     reesVal K (((reesGradedAlgebraHomOfLe I K hcomm h).app n).val.app X x) = reesVal I x :=
@@ -191,10 +193,11 @@ theorem reesGradedAlgebraHomOfLe_app_coe (I K : (unit R).Submodule)
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Z X Z' X' : AlgebraicSpaces B S hS}
 
 /-! ### The kernel ideal sheaf of a commutative square -/
@@ -279,3 +282,4 @@ theorem conormalAlgebraCompMap_app (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z')
 end AlgebraicGeometry.Space
 
 end
+end Stacks

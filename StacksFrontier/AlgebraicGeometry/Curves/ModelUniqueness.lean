@@ -48,26 +48,28 @@ carrying `AlgebraicGeometry.IsProjectiveVariety` to `AlgebraicGeometry.IsProperV
   makes it unique.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The `k`-algebra structure on the function field of a variety over `k` and the one carried by
 a curve over `k` through its structure morphism are the same: both are the ring homomorphism
 `k ⟶ Γ(X, ⊤) ⟶ k(X)` read as an algebra. -/
 public theorem varietyFunctionFieldAlgebra_eq_functionFieldAlgebra (k : Type u) [Field k]
-    {X : Scheme.{u}} (sX : X ⟶ Spec (.of k)) [IsCurve k sX] :
+    {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k sX] :
     varietyFunctionFieldAlgebra (⟨X, sX⟩ : Variety k) = functionFieldAlgebra k sX := by
   rw [varietyFunctionFieldAlgebra_eq_germToFunctionField (⟨X, sX⟩ : Variety k)]
   rfl
 
 namespace NonsingularProjectiveModel
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} {sX : X ⟶ Spec (.of k)} [IsCurve k sX]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} {sX : X ⟶ AlgebraicGeometry.Spec (.of k)} [IsCurve k sX]
 
 /-- The underlying scheme of a nonsingular projective model is normal, being regular. -/
 public theorem isNormal (M : NonsingularProjectiveModel k X sX) : IsNormal M.Y :=
@@ -77,7 +79,7 @@ private instance (M : NonsingularProjectiveModel k X sX) : IsCurve k M.structure
 
 private instance (M : NonsingularProjectiveModel k X sX) : IsNormal M.Y := M.isNormal
 
-private instance (M : NonsingularProjectiveModel k X sX) : IsProper M.structureMap :=
+private instance (M : NonsingularProjectiveModel k X sX) : AlgebraicGeometry.IsProper M.structureMap :=
   M.isProper_structureMap
 
 /-- **Two nonsingular projective models of one curve over `k` are isomorphic over `k`**, by an
@@ -89,7 +91,7 @@ that the model "is determined up to unique isomorphism by Theorem 0BY1". The iso
 unique by `AlgebraicGeometry.NonsingularProjectiveModel.hom_ext`. -/
 public theorem exists_iso (M₁ M₂ : NonsingularProjectiveModel k X sX) :
     ∃ e : M₁.Y ≅ M₂.Y, e.hom ≫ M₂.structureMap = M₁.structureMap ∧
-      ∃ _ : IsDominant e.hom,
+      ∃ _ : AlgebraicGeometry.IsDominant e.hom,
         letI : IsCurve k M₁.structureMap := M₁.isCurve
         letI : IsCurve k M₂.structureMap := M₂.isCurve
         letI : Algebra k X.functionField := functionFieldAlgebra k sX
@@ -108,7 +110,7 @@ public theorem exists_iso (M₁ M₂ : NonsingularProjectiveModel k X sX) :
     key (M₂.functionFieldEquiv.symm.trans M₁.functionFieldEquiv)
   let := hiso
   have hleft : IsIso g.left :=
-    inferInstanceAs (IsIso ((Over.forget (Spec (.of k))).map g))
+    inferInstanceAs (IsIso ((Over.forget (AlgebraicGeometry.Spec (.of k))).map g))
   exact ⟨asIso g.left, Over.w g, hdom, hff⟩
 
 /-- A morphism over `k` between the underlying schemes of two nonsingular projective models of a
@@ -120,10 +122,10 @@ public theorem hom_ext (M₁ M₂ : NonsingularProjectiveModel k X sX)
     (hg : g ≫ M₂.structureMap = M₁.structureMap)
     (hdf : letI : IsCurve k M₁.structureMap := M₁.isCurve
            letI : IsCurve k M₂.structureMap := M₂.isCurve
-           IsDominant f)
+           AlgebraicGeometry.IsDominant f)
     (hdg : letI : IsCurve k M₁.structureMap := M₁.isCurve
            letI : IsCurve k M₂.structureMap := M₂.isCurve
-           IsDominant g)
+           AlgebraicGeometry.IsDominant g)
     (h : letI : IsCurve k M₁.structureMap := M₁.isCurve
          letI : IsCurve k M₂.structureMap := M₂.isCurve
          letI := hdf
@@ -131,9 +133,9 @@ public theorem hom_ext (M₁ M₂ : NonsingularProjectiveModel k X sX)
          functionFieldMap f = functionFieldMap g) : f = g := by
   let := hdf
   let := hdg
-  have : IsDominant (Over.homMk f hf :
+  have : AlgebraicGeometry.IsDominant (Over.homMk f hf :
       Over.mk M₁.structureMap ⟶ Over.mk M₂.structureMap).left := hdf
-  have : IsDominant (Over.homMk g hg :
+  have : AlgebraicGeometry.IsDominant (Over.homMk g hg :
       Over.mk M₁.structureMap ⟶ Over.mk M₂.structureMap).left := hdg
   have hg₁₂ := over_hom_ext_of_functionFieldMap
     (⟨M₁.Y, M₁.structureMap⟩ : Variety k) (⟨M₂.Y, M₂.structureMap⟩ : Variety k)
@@ -145,3 +147,4 @@ end NonsingularProjectiveModel
 end AlgebraicGeometry
 
 end
+end Stacks

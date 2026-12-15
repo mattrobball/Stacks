@@ -51,13 +51,15 @@ functors, and it is pinned by its compatibility with the two units
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe wA wA' wB wB' vA vA' vB vB' uA uA' uB uB'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type uA} [Category.{vA} A] [Abelian A] [HasDerivedCategory.{wA} A]
   [EnoughInjectives A]
@@ -78,10 +80,10 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 of `RF`, carried by `V`, read through the degreewise description of `V` on `D⁺`. -/
 def exactSquarePlusUnitLeft :
     F.mapHomotopyCategoryPlus ⋙ V.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ⟶
-      DerivedCategory.Plus.Qh ⋙ (F.rightDerivedFunctorPlus ⋙ V.mapDerivedCategoryPlus) :=
-  Functor.whiskerLeft F.mapHomotopyCategoryPlus V.mapDerivedCategoryPlusFactorsh.inv ≫
+      DerivedCategory.Plus.Qh ⋙ (F.rightDerivedFunctorPlus ⋙ (mapDerivedCategoryPlus V)) :=
+  Functor.whiskerLeft F.mapHomotopyCategoryPlus (mapDerivedCategoryPlusFactorsh V).inv ≫
     (Functor.associator _ _ _).inv ≫
-    Functor.whiskerRight F.rightDerivedFunctorPlusUnith V.mapDerivedCategoryPlus ≫
+    Functor.whiskerRight F.rightDerivedFunctorPlusUnith (mapDerivedCategoryPlus V) ≫
     (Functor.associator _ _ _).hom
 
 /-- The unit exhibiting `U ⋙ RF'` as a right derived functor of the degreewise `V ∘ F`: the
@@ -89,15 +91,15 @@ square `e` read degreewise, the unit of `RF'` at `U`-images, and the degreewise 
 `U` on `D⁺`. -/
 def exactSquarePlusUnitRight :
     F.mapHomotopyCategoryPlus ⋙ V.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ⟶
-      DerivedCategory.Plus.Qh ⋙ (U.mapDerivedCategoryPlus ⋙ F'.rightDerivedFunctorPlus) :=
+      DerivedCategory.Plus.Qh ⋙ ((mapDerivedCategoryPlus U) ⋙ F'.rightDerivedFunctorPlus) :=
   (Functor.associator _ _ _).inv ≫
     Functor.whiskerRight
-      ((mapHomotopyCategoryPlusCompIso e).hom ≫ (mapHomotopyCategoryPlusCompIso (Iso.refl _)).inv)
+      ((Functor.mapHomotopyCategoryPlusCompIso e).hom ≫ (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl _)).inv)
       DerivedCategory.Plus.Qh ≫
     (Functor.associator _ _ _).hom ≫
     Functor.whiskerLeft U.mapHomotopyCategoryPlus F'.rightDerivedFunctorPlusUnith ≫
     (Functor.associator _ _ _).inv ≫
-    Functor.whiskerRight U.mapDerivedCategoryPlusFactorsh.inv F'.rightDerivedFunctorPlus ≫
+    Functor.whiskerRight (mapDerivedCategoryPlusFactorsh U).inv F'.rightDerivedFunctorPlus ≫
     (Functor.associator _ _ _).hom
 
 omit [HasDerivedCategory A] [EnoughInjectives A] in
@@ -113,7 +115,7 @@ private lemma injective_localizerMorphism_obj (Y : HomotopyCategory.Plus (Inject
 /-- `RF ⋙ V` is a right derived functor of the degreewise `V ∘ F`, with unit
 `exactSquarePlusUnitLeft`. -/
 instance isRightDerivedFunctor_exactSquarePlusUnitLeft :
-    (F.rightDerivedFunctorPlus ⋙ V.mapDerivedCategoryPlus).IsRightDerivedFunctor
+    (F.rightDerivedFunctorPlus ⋙ (mapDerivedCategoryPlus V)).IsRightDerivedFunctor
       (exactSquarePlusUnitLeft F V) (HomotopyCategory.Plus.quasiIso A) :=
   LocalizerMorphism.Derives.isRightDerivedFunctor_of_isIso
     (HomotopyCategory.Plus.localizerMorphism_derives _) _ (fun Y => by
@@ -130,8 +132,8 @@ variable {F F' U V} in
 /-- Under the acyclicity hypothesis, `U ⋙ RF'` is a right derived functor of the degreewise
 `V ∘ F`, with unit `exactSquarePlusUnitRight`. -/
 theorem isRightDerivedFunctor_exactSquarePlusUnitRight
-    (hU : ∀ I : A, Injective I → F'.rightAcyclic (U.obj I)) :
-    (U.mapDerivedCategoryPlus ⋙ F'.rightDerivedFunctorPlus).IsRightDerivedFunctor
+    (hU : ∀ I : A, Injective I → (rightAcyclic F' (U.obj I))) :
+    ((mapDerivedCategoryPlus U) ⋙ F'.rightDerivedFunctorPlus).IsRightDerivedFunctor
       (exactSquarePlusUnitRight F F' U V e) (HomotopyCategory.Plus.quasiIso A) :=
   LocalizerMorphism.Derives.isRightDerivedFunctor_of_isIso
     (HomotopyCategory.Plus.localizerMorphism_derives _) _ (fun Y => by
@@ -147,8 +149,8 @@ theorem isRightDerivedFunctor_exactSquarePlusUnitRight
 /-- The component of `exactSquarePlusUnitLeft`. -/
 theorem exactSquarePlusUnitLeft_app (K : HomotopyCategory.Plus A) :
     (exactSquarePlusUnitLeft F V).app K =
-      V.mapDerivedCategoryPlusFactorsh.inv.app (F.mapHomotopyCategoryPlus.obj K) ≫
-        V.mapDerivedCategoryPlus.map (F.rightDerivedFunctorPlusUnith.app K) := by
+      (mapDerivedCategoryPlusFactorsh V).inv.app (F.mapHomotopyCategoryPlus.obj K) ≫
+        (mapDerivedCategoryPlus V).map (F.rightDerivedFunctorPlusUnith.app K) := by
   simp [exactSquarePlusUnitLeft]
 
 omit [EnoughInjectives A] [HasDerivedCategory B] [PreservesFiniteLimits V]
@@ -156,10 +158,10 @@ omit [EnoughInjectives A] [HasDerivedCategory B] [PreservesFiniteLimits V]
 /-- The component of `exactSquarePlusUnitRight`. -/
 theorem exactSquarePlusUnitRight_app (K : HomotopyCategory.Plus A) :
     (exactSquarePlusUnitRight F F' U V e).app K =
-      DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusCompIso e).hom.app K ≫
-          (mapHomotopyCategoryPlusCompIso (Iso.refl (U ⋙ F'))).inv.app K) ≫
+      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusCompIso e).hom.app K ≫
+          (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (U ⋙ F'))).inv.app K) ≫
         F'.rightDerivedFunctorPlusUnith.app (U.mapHomotopyCategoryPlus.obj K) ≫
-          F'.rightDerivedFunctorPlus.map (U.mapDerivedCategoryPlusFactorsh.inv.app K) := by
+          F'.rightDerivedFunctorPlus.map ((mapDerivedCategoryPlusFactorsh U).inv.app K) := by
   simp only [exactSquarePlusUnitRight, NatTrans.comp_app, Functor.whiskerRight_app,
     Functor.whiskerLeft_app, Functor.associator_hom_app, Functor.associator_inv_app,
     Category.id_comp, Category.comp_id]
@@ -168,9 +170,9 @@ variable {F F' U V} in
 /-- **The right derived functors on `D⁺` commute across a square with exact vertical functors**,
 `RF ⋙ V ≅ U ⋙ RF'`, when `U` carries injective objects to objects right acyclic for `F'`. -/
 def rightDerivedFunctorPlusExactSquareIso
-    (hU : ∀ I : A, Injective I → F'.rightAcyclic (U.obj I)) :
-    F.rightDerivedFunctorPlus ⋙ V.mapDerivedCategoryPlus ≅
-      U.mapDerivedCategoryPlus ⋙ F'.rightDerivedFunctorPlus :=
+    (hU : ∀ I : A, Injective I → (rightAcyclic F' (U.obj I))) :
+    F.rightDerivedFunctorPlus ⋙ (mapDerivedCategoryPlus V) ≅
+      (mapDerivedCategoryPlus U) ⋙ F'.rightDerivedFunctorPlus :=
   have := isRightDerivedFunctor_exactSquarePlusUnitRight e hU
   Functor.rightDerivedNatIso _ _ (exactSquarePlusUnitLeft F V)
     (exactSquarePlusUnitRight F F' U V e) (HomotopyCategory.Plus.quasiIso A) (Iso.refl _)
@@ -179,7 +181,7 @@ variable {F F' U V} in
 /-- **The isomorphism `RF ⋙ V ≅ U ⋙ RF'` carries the unit of the left side to that of the
 right side**, which determines it. -/
 theorem rightDerivedFunctorPlusExactSquareIso_fac
-    (hU : ∀ I : A, Injective I → F'.rightAcyclic (U.obj I)) :
+    (hU : ∀ I : A, Injective I → (rightAcyclic F' (U.obj I))) :
     exactSquarePlusUnitLeft F V ≫
         Functor.whiskerLeft DerivedCategory.Plus.Qh
           (rightDerivedFunctorPlusExactSquareIso e hU).hom =
@@ -193,14 +195,14 @@ variable {F F' U V} in
 /-- **`rightDerivedFunctorPlusExactSquareIso` at the image of a bounded below complex**, read
 through the units of `RF` and of `RF'`. -/
 theorem rightDerivedFunctorPlusExactSquareIso_hom_app_Qh
-    (hU : ∀ I : A, Injective I → F'.rightAcyclic (U.obj I)) (K : HomotopyCategory.Plus A) :
-    V.mapDerivedCategoryPlus.map (F.rightDerivedFunctorPlusUnith.app K) ≫
+    (hU : ∀ I : A, Injective I → (rightAcyclic F' (U.obj I))) (K : HomotopyCategory.Plus A) :
+    (mapDerivedCategoryPlus V).map (F.rightDerivedFunctorPlusUnith.app K) ≫
         (rightDerivedFunctorPlusExactSquareIso e hU).hom.app (DerivedCategory.Plus.Qh.obj K) =
-      V.mapDerivedCategoryPlusFactorsh.hom.app (F.mapHomotopyCategoryPlus.obj K) ≫
-        DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusCompIso e).hom.app K ≫
-          (mapHomotopyCategoryPlusCompIso (Iso.refl (U ⋙ F'))).inv.app K) ≫
+      (mapDerivedCategoryPlusFactorsh V).hom.app (F.mapHomotopyCategoryPlus.obj K) ≫
+        DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusCompIso e).hom.app K ≫
+          (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (U ⋙ F'))).inv.app K) ≫
         F'.rightDerivedFunctorPlusUnith.app (U.mapHomotopyCategoryPlus.obj K) ≫
-          F'.rightDerivedFunctorPlus.map (U.mapDerivedCategoryPlusFactorsh.inv.app K) := by
+          F'.rightDerivedFunctorPlus.map ((mapDerivedCategoryPlusFactorsh U).inv.app K) := by
   have h := NatTrans.congr_app (rightDerivedFunctorPlusExactSquareIso_fac e hU) K
   rw [NatTrans.comp_app, Functor.whiskerLeft_app, exactSquarePlusUnitLeft_app,
     exactSquarePlusUnitRight_app, Category.assoc] at h
@@ -209,3 +211,4 @@ theorem rightDerivedFunctorPlusExactSquareIso_hom_app_Qh
 end CategoryTheory.Functor
 
 end
+end Stacks

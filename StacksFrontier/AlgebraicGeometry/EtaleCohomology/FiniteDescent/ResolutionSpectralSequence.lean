@@ -91,8 +91,8 @@ what makes the spectral sequence land in `AddCommGrpCat.{u + 1}`, the universe
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -109,8 +109,8 @@ development; both are `Stacks.Injectives.homCongrAddEquiv`. -/
 private def extIsoOfIsoRight {C : Type u'} [Category.{v'} C] [Abelian C]
     [HasDerivedCategory.{w} C] (X : DerivedCategory C) {P Q : DerivedCategory C} (e : P ≅ Q)
     (n : ℤ) :
-    AddCommGrpCat.of (DerivedCategory.Ext X P n) ≅
-      AddCommGrpCat.of (DerivedCategory.Ext X Q n) :=
+    AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext X P n) ≅
+      AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext X Q n) :=
   (Stacks.Injectives.homCongrAddEquiv (Iso.refl X)
     ((shiftFunctor (DerivedCategory C) n).mapIso e)).toAddCommGrpIso
 
@@ -334,7 +334,7 @@ theorem exists_resolution_sheafH_spectralSequence :
       ⟨0, inferInstance⟩
   obtain ⟨E, e₁, Fil₀, hFil₀, hfin, hconv⟩ := hobt1
   -- the identification of the abutment of 0AVI with étale cohomology
-  have eAb : ∀ n : ℕ, AddCommGrpCat.of (DerivedCategory.Ext
+  have eAb : ∀ n : ℕ, AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (Sheaf (smallEtaleTopology Y) Ab.{u + 1}) 0).obj (constZ Y))
       (DerivedCategory.Q.obj (cechCochainComplex G d hdd)) (n : ℤ)) ≅
       AddCommGrpCat.of (Sheaf.H.{u + 1, u + 1} F n) := fun n =>

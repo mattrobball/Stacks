@@ -54,7 +54,8 @@ unit `c` in a finite local modification.
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u v
 
@@ -549,3 +550,4 @@ private theorem exists_pair_preparation_of_unit_residual_in_finite_local_extensi
     (isLocalHom_of_module_finite_local (A := A) (S := S))
 
 end AlgebraicGeometry
+end Stacks

@@ -63,9 +63,10 @@ lets the units square of the target be compared with a square on the site of the
 * [Stacks Project, Tag 04H9](https://stacks.math.columbia.edu/tag/04H9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe t w v u v' u'
@@ -200,3 +201,4 @@ theorem reflectsUnitsObj_of_isLocallyRinged (hf : f.IsLocallyRinged)
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

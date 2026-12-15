@@ -83,15 +83,15 @@ of the complexes they carry agree.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.TwoSquare Opposite
 open Stacks.Sheaves.UniverseLift AlgebraicGeometry AlgebraicGeometry.Scheme
-open AlgebraicGeometry.SmallEtale (ts_vComp_app ts_whiskerLeft_app ts_whiskerRight_app)
+open _root_.Stacks.AlgebraicGeometry.SmallEtale (ts_vComp_app ts_whiskerLeft_app ts_whiskerRight_app)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -731,9 +731,9 @@ theorem CohomologyCommutesWithBaseChange.of_univ_zero {X Y : Scheme.{u}} {f : X 
   intro X' Y' g g' f' sq F hF
   have : ∀ S : Scheme.{u},
       S.smallEtaleTopology.WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) v} :=
-    fun S ↦ wEqualsLocallyBijective_smallEtaleTopology.{u, v} S
+    fun S ↦ AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} S
   have : ∀ S : Scheme.{u}, S.smallEtaleTopology.WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
-    fun S ↦ wEqualsLocallyBijective_smallEtaleTopology.{u, 0} S
+    fun S ↦ AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, 0} S
   have : ∀ S : Scheme.{u}, S.smallEtaleTopology.HasSheafCompose
       AddCommGrpCat.uliftFunctor.{v, u + 1} := fun _ ↦ inferInstance
   have : ∀ S : Scheme.{u}, PreservesFiniteLimits
@@ -758,7 +758,7 @@ theorem CohomologyCommutesWithBaseChange.of_univ_zero {X Y : Scheme.{u}} {f : X 
   refine isIso_etaleAbelianSheafDerivedBaseChange_of_isColimit f g g' f' sq
     (smallSubpresheafSheafDiagram F) (smallSubpresheafSheafCoconeIsColimit F) (fun S ↦ ?_)
   have : X.smallEtaleTopology.WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
-    wEqualsLocallyBijective_smallEtaleTopology.{u, 0} X
+    AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, 0} X
   have hG : Stacks.Torsion.torsionSheafProperty.{u + 1, u, u + 1} X.smallEtaleTopology
       ((presheafToSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj S.shrinkPresheaf) :=
     Stacks.Torsion.torsionSheafProperty_sheafify X.smallEtaleTopology S.shrinkPresheaf

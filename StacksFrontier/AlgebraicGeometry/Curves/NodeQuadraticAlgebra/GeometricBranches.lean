@@ -41,7 +41,7 @@ namespace Stacks.Curves
 
 /-! ### A separable algebra over a field is reduced -/
 
-open Polynomial in
+open _root_.Polynomial in
 /-- A separable algebra over a field is reduced. -/
 public theorem isReduced_of_isSeparable (K : Type*) [Field K] (T : Type*) [CommRing T]
     [Algebra K T] [Algebra.IsSeparable K T] : IsReduced T := by

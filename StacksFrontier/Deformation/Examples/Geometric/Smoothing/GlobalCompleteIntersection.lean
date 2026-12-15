@@ -70,10 +70,11 @@ variables over `k⟦X⟧`.
 * [Stacks Project, Tag 0E7V](https://stacks.math.columbia.edu/tag/0E7V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -525,7 +526,7 @@ private theorem exists_localization_isRelativeGlobalCompleteIntersection
       Algebra.relativeDimensionAt R q + c ≤ n) :
     ∃ g : B, Ideal.Quotient.mk (Ideal.span {t}) g = 1 ∧
       ∃ Q : Algebra.Presentation R (Localization.Away g) (Fin (n + 1)) (Fin (c + 1)),
-        Q.IsRelativeGlobalCompleteIntersection := by
+        (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection Q) := by
   classical
   let : Algebra.FinitePresentation R B := P.finitePresentation_of_isFinite
   let U : TopologicalSpace.Opens (PrimeSpectrum B) :=
@@ -539,7 +540,7 @@ private theorem exists_localization_isRelativeGlobalCompleteIntersection
     ((Algebra.Presentation.localizationAway C g).comp P).reindex
       (Fintype.equivOfCardEq (by simp; omega))
       (Fintype.equivOfCardEq (by simp; omega))
-  refine ⟨g, hg, Q, Q.isRelativeGlobalCompleteIntersection_of_relativeDimensionAt_add_le ?_⟩
+  refine ⟨g, hg, Q, (Stacks.Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_relativeDimensionAt_add_le Q) ?_⟩
   intro q hq
   have hgq : g ∉ q.under B := fun h =>
     hq.ne_top (q.eq_top_of_isUnit_mem h (IsLocalization.Away.algebraMap_isUnit g))
@@ -669,7 +670,7 @@ public theorem exists_flat_powerSeries_specialFiber_smooth_genericFiber
         Algebra.Smooth (LaurentSeries k)
           (TensorProduct (PowerSeries k) (LaurentSeries k) B) ∧
         ∃ (n c : ℕ) (P : Algebra.Presentation (PowerSeries k) B (Fin n) (Fin c)),
-          P.IsRelativeGlobalCompleteIntersection ∧
+          (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P) ∧
             (Nontrivial A → ringKrullDim A = ((n - c : ℕ) : WithBot ℕ∞)) := by
   classical
   rcases hA with hzero | ⟨n, c, f, e, hcn, hdim⟩
@@ -679,9 +680,9 @@ public theorem exists_flat_powerSeries_specialFiber_smooth_genericFiber
       (Algebra.SubmersivePresentation.ofSubsingleton.{u, u, 0, 0}
         (PowerSeries k) B).toPresentation.reindex
         (Fintype.equivOfCardEq (by simp)) (Fintype.equivOfCardEq (by simp))
-    have hP : P.IsRelativeGlobalCompleteIntersection :=
-      P.isRelativeGlobalCompleteIntersection_of_relativeDimensionAt_add_le
-        (fun q hq => False.elim (hq.ne_top (Subsingleton.elim _ _)))
+    have hP : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P) :=
+      (Stacks.Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_relativeDimensionAt_add_le P
+        (fun q hq => False.elim (hq.ne_top (Subsingleton.elim _ _))))
     let : Algebra.IsRelativeGlobalCompleteIntersection (PowerSeries k) B := ⟨⟨1, 1, P, hP⟩⟩
     let := Algebra.Syntomic.of_isRelativeGlobalCompleteIntersection (PowerSeries k) B
     let F := B ⧸ Ideal.span {algebraMap (PowerSeries k) B PowerSeries.X}
@@ -742,3 +743,4 @@ public theorem exists_flat_powerSeries_specialFiber_smooth_genericFiber
 end Deformation.Examples.Smoothing
 
 end
+end Stacks

@@ -92,7 +92,7 @@ variable (F : Stacks.Coherent.CoherentAdicSystems (idealOnOpen S))
 
 /-- The terms of a coherent adic system are quasi-coherent, being coherent. -/
 public theorem isQuasicoherent_systemObj (n : ℕᵒᵖ) : (F.obj.obj n).IsQuasicoherent :=
-  let : (F.obj.obj n).IsCoherent := F.property.1 n.unop
+  let : (Root.SheafOfModules.IsCoherent (F.obj.obj n)) := F.property.1 n.unop
   isQuasicoherent_of_isCoherent (F.obj.obj n)
 
 /-- The sheaf on `X` associated to the `A`-module `H⁰(U, ℱₙ)` is the direct image of `ℱₙ` along

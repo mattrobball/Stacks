@@ -110,7 +110,7 @@ private theorem isAssociatedPrimeStacks_maximalIdeal_of_ringEquiv {A B : Type*} 
   exact not_congr ⟨fun hu ↦ hu.map e.toMonoidHom,
     fun hu ↦ by simpa using hu.map e.symm.toMonoidHom⟩
 
-open Module.associatedPrimes in
+open _root_.Module.associatedPrimes in
 /-- **An associated point of the structure sheaf of an open of an affine scheme sits at an
 associated prime of the ring.** Let `B` be a Noetherian ring, `V` an open subscheme of `Spec B`
 and `x` a point of `V` which is an associated point of `𝒪_V`. Then the prime of `B` at which `x`
@@ -248,9 +248,9 @@ theorem isCoherent_pushforward_structureSheaf_puncturedSpectrum_of_isPrecomplete
     [CommRing B] [IsNoetherianRing B] [IsLocalRing B] [IsPrecomplete (maximalIdeal B) B]
     (hdim : ∀ p : Ideal B, IsAssociatedPrimeStacks B B p →
       (2 : WithBot ℕ∞) ≤ ringKrullDim (B ⧸ p)) :
-    ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum B).ι).obj
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum B).ι).obj
       (SheafOfModules.unit.{u}
-        (Stacks.Divisors.puncturedSpectrum B).toScheme.ringCatSheaf)).IsCoherent :=
+        (Stacks.Divisors.puncturedSpectrum B).toScheme.ringCatSheaf))) :=
   isCoherent_pushforward_of_isNagataScheme _ _
     (AlgebraicGeometry.isNagataScheme_spec_of_isNagataRing B
       IsNagataRing.of_isPrecomplete_maximalIdeal)
@@ -312,9 +312,9 @@ theorem isCoherent_pushforward_structureSheaf_puncturedSpectrum (A : Type u) [Co
       IsAssociatedPrimeStacks (AdicCompletion (maximalIdeal A) A)
         (AdicCompletion (maximalIdeal A) A) p →
       (2 : WithBot ℕ∞) ≤ ringKrullDim (AdicCompletion (maximalIdeal A) A ⧸ p)) :
-    ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum A).ι).obj
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum A).ι).obj
       (SheafOfModules.unit.{u}
-        (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf)).IsCoherent :=
+        (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf))) :=
   isCoherent_pushforward_structureSheaf_of_adicCompletion A
     (Stacks.Divisors.puncturedSpectrum A)
     (puncturedSpectrum_adicCompletion_eq_preimage A)
@@ -334,7 +334,7 @@ complement the punctured spectrum of `𝒪_{X,z}` has coherent direct image by
 `isCoherent_pushforward_structureSheaf_puncturedSpectrum`, whose hypothesis is `hdim` at `z`. -/
 @[stacks 0BK1, ega "I 1.5.2" "special case", ega "IV 7.2.2" "(b) ⇒ (a)"]
 theorem isCoherent_pushforward_structureSheaf_of_completion_associatedPrime_dim
-    {U X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j]
+    {U X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j]
     [Nonempty U]
     (hdim : ∀ z : X, z ∉ Set.range j.base →
       ∀ p : Ideal (AdicCompletion (maximalIdeal (X.presheaf.stalk z)) (X.presheaf.stalk z)),
@@ -343,7 +343,7 @@ theorem isCoherent_pushforward_structureSheaf_of_completion_associatedPrime_dim
           (AdicCompletion (maximalIdeal (X.presheaf.stalk z)) (X.presheaf.stalk z)) p →
         (2 : WithBot ℕ∞) ≤ ringKrullDim (AdicCompletion
           (maximalIdeal (X.presheaf.stalk z)) (X.presheaf.stalk z) ⧸ p)) :
-    ((Scheme.Modules.pushforward j).obj (SheafOfModules.unit.{u} U.ringCatSheaf)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj (SheafOfModules.unit.{u} U.ringCatSheaf))) :=
   puncturedSpectrumReduction j fun z hz =>
     isCoherent_pushforward_structureSheaf_puncturedSpectrum (X.presheaf.stalk z) (hdim z hz)
 

@@ -117,7 +117,7 @@ public theorem pullbackComp_unit_apply {A B C : Scheme.{u}} (f : A ⟶ B) (b : B
           (((Scheme.Modules.pullbackPushforwardAdjunction b).unit.app M).app U t)) =
       ((Scheme.Modules.pullbackPushforwardAdjunction (f ≫ b)).unit.app M).app U t := by
   have key := ConcreteCategory.congr_hom
-    (congrArg (fun χ => Scheme.Modules.Hom.app χ U) (pullbackComp_unit f b M)) t
+    (congrArg (fun χ => Scheme.Modules.Hom.app χ U) (AlgebraicGeometry.pullbackComp_unit f b M)) t
   simp only [comp_app_apply, Scheme.Modules.pushforward_map_app,
     Scheme.Modules.pushforwardComp_hom_app_app] at key
   exact (congrArg (fun z => ((Scheme.Modules.pullbackComp f b).hom.app M).app
@@ -146,7 +146,7 @@ public theorem pullbackSectionsOn_apply {A B : Scheme.{u}} (f : A ⟶ B) (M : B.
 
 /-- Over an open whose preimage is everything this is `AlgebraicGeometry.pullbackSectionsAt`. -/
 public theorem pullbackSectionsOn_top {A B : Scheme.{u}} (f : A ⟶ B) (M : B.Modules)
-    {U : B.Opens} (hU : f ⁻¹ᵁ U = ⊤) : pullbackSectionsOn f M hU = pullbackSectionsAt f M hU :=
+    {U : B.Opens} (hU : f ⁻¹ᵁ U = ⊤) : pullbackSectionsOn f M hU = AlgebraicGeometry.pullbackSectionsAt f M hU :=
   rfl
 
 /-- The comparison of a trivial factorization is the comparison of iterated pullbacks. -/
@@ -261,18 +261,18 @@ public theorem pullbackObjFactorIso_naturality {Z V Nn Nm : Scheme.{u}} (F : Z.M
 underlying morphism, followed by the comparison `Stacks.Algebraization.pullbackObjFactorIso`. -/
 public theorem pullbackSectionsMap_apply_eq {Z : Scheme.{u}} (M : Z.Modules) {A B : Over Z}
     (g : A ⟶ B) (s : Γ((Scheme.Modules.pullback B.hom).obj M, ⊤)) :
-    pullbackSectionsMap M g s =
+    AlgebraicGeometry.pullbackSectionsMap M g s =
       (pullbackObjFactorIso M g.left (Over.w g)).hom.app ⊤
-        (pullbackSectionsAt g.left ((Scheme.Modules.pullback B.hom).obj M)
+        (AlgebraicGeometry.pullbackSectionsAt g.left ((Scheme.Modules.pullback B.hom).obj M)
           (Opens.map_top g.left.base) s) := by
-  have h1 : pullbackSectionsAt g.left ((Scheme.Modules.pullback B.hom).obj M)
+  have h1 : AlgebraicGeometry.pullbackSectionsAt g.left ((Scheme.Modules.pullback B.hom).obj M)
         (Opens.map_top g.left.base) s =
       ((Scheme.Modules.pullback g.left).obj ((Scheme.Modules.pullback B.hom).obj M)).presheaf.map
           (eqToHom (Opens.map_top g.left.base).symm).op
         (((Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.app
           ((Scheme.Modules.pullback B.hom).obj M)).app ⊤ s) :=
     ConcreteCategory.comp_apply _ _ s
-  have h2 : pullbackSectionsMap M g s =
+  have h2 : AlgebraicGeometry.pullbackSectionsMap M g s =
       ((Scheme.Modules.pullback A.hom).obj M).presheaf.map
           (eqToHom (Opens.map_top g.left.base).symm).op
         ((pullbackObjFactorIso M g.left (Over.w g)).hom.app (g.left ⁻¹ᵁ ⊤)
@@ -293,19 +293,19 @@ public theorem sectionsAt_factor_transition {Z V Nn Nm : Scheme.{u}} (F : Z.Modu
     {kn : Nn ⟶ Z} {km : Nm ⟶ Z} (hkn : fn ≫ b = kn) (hkm : fm ≫ b = km) (hgk : g ≫ km = kn)
     (sm : Γ((Scheme.Modules.pullback fm).obj ((Scheme.Modules.pullback b).obj F), ⊤)) :
     (pullbackObjFactorIso F g hgk).hom.app ⊤
-        (pullbackSectionsAt g ((Scheme.Modules.pullback km).obj F) (Opens.map_top g.base)
+        (AlgebraicGeometry.pullbackSectionsAt g ((Scheme.Modules.pullback km).obj F) (Opens.map_top g.base)
           ((pullbackObjFactorIso F fm hkm).hom.app ⊤ sm)) =
       (pullbackObjFactorIso F fn hkn).hom.app ⊤
         ((pullbackObjFactorIso ((Scheme.Modules.pullback b).obj F) g hg).hom.app ⊤
-          (pullbackSectionsAt g ((Scheme.Modules.pullback fm).obj
+          (AlgebraicGeometry.pullbackSectionsAt g ((Scheme.Modules.pullback fm).obj
             ((Scheme.Modules.pullback b).obj F)) (Opens.map_top g.base) sm)) := by
-  have hnat := pullbackSectionsAt_natural g (pullbackObjFactorIso F fm hkm).hom
+  have hnat := AlgebraicGeometry.pullbackSectionsAt_natural g (pullbackObjFactorIso F fm hkm).hom
     (Opens.map_top g.base) sm
   rw [hnat]
   exact (comp_app_apply ((Scheme.Modules.pullback g).map (pullbackObjFactorIso F fm hkm).hom)
       (pullbackObjFactorIso F g hgk).hom ⊤ _).symm.trans
     ((congrArg (fun χ => Scheme.Modules.Hom.app χ ⊤
-        (pullbackSectionsAt g ((Scheme.Modules.pullback fm).obj
+        (AlgebraicGeometry.pullbackSectionsAt g ((Scheme.Modules.pullback fm).obj
           ((Scheme.Modules.pullback b).obj F)) (Opens.map_top g.base) sm))
       (pullbackObjFactorIso_naturality F b g hg hkn hkm hgk)).trans
       (comp_app_apply _ _ ⊤ _))

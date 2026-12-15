@@ -172,6 +172,7 @@ instance explicitly rather than quantifying over it.
 * [Stacks Project, Tag 04N6](https://stacks.math.columbia.edu/tag/04N6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -179,11 +180,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u w
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- **Substituting a constant for the first of `d + 1` variables**, for a polynomial of total
 degree at most `d`: the resulting polynomial in `d` variables still has total degree at most
@@ -194,7 +196,7 @@ independent of the constant substituted, because the degree bound leaves a monom
 private theorem exists_eval_cons {d : ℕ} (Q : MvPolynomial (Fin (d + 1)) ℚ)
     (hQ : Q.totalDegree ≤ d) (a : ℚ) :
     ∃ R : MvPolynomial (Fin d) ℚ, R.totalDegree ≤ d ∧
-      (∀ v : Fin d → ℚ, eval v R = eval (Fin.cons a v) Q) ∧
+      (∀ v : Fin d → ℚ, _root_.MvPolynomial.eval v R = _root_.MvPolynomial.eval (Fin.cons a v) Q) ∧
       R.coeff (Finsupp.equivFunOnFinite.symm fun _ => 1) =
         Q.coeff (Finsupp.equivFunOnFinite.symm (Fin.cons 0 fun _ => 1)) := by
   classical
@@ -210,31 +212,31 @@ private theorem exists_eval_cons {d : ℕ} (Q : MvPolynomial (Fin (d + 1)) ℚ)
       c.sum (fun _ e => e) = c 0 + ∑ j : Fin d, c j.succ := by
     intro c
     rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_succ]
-  refine ⟨∑ c ∈ Q.support, monomial (tl c) (Q.coeff c * a ^ c 0), ?_, ?_, ?_⟩
-  · refine (totalDegree_finsetSum _ _).trans ?_
+  refine ⟨∑ c ∈ Q.support, _root_.MvPolynomial.monomial (tl c) (Q.coeff c * a ^ c 0), ?_, ?_, ?_⟩
+  · refine (_root_.MvPolynomial.totalDegree_finsetSum _ _).trans ?_
     simp only [Finset.sup_le_iff]
     intro c hc
-    refine (totalDegree_monomial_le _ _).trans ?_
+    refine (_root_.MvPolynomial.totalDegree_monomial_le _ _).trans ?_
     have h1 : (tl c).sum (fun _ e => e) = ∑ j : Fin d, c j.succ := by
       rw [Finsupp.sum_fintype _ _ (fun _ => rfl)]
       exact Finset.sum_congr rfl fun j _ => htlapp c j
-    have h3 : c.sum (fun _ e => e) ≤ d := (le_totalDegree hc).trans hQ
+    have h3 : c.sum (fun _ e => e) ≤ d := (_root_.MvPolynomial.le_totalDegree hc).trans hQ
     rw [hsum c] at h3
     refine le_trans (le_of_eq h1) ?_
     omega
   · intro v
-    rw [map_sum, eval_eq']
+    rw [map_sum, _root_.MvPolynomial.eval_eq']
     refine Finset.sum_congr rfl fun c _ => ?_
-    rw [eval_monomial, Finsupp.prod_fintype _ _ (fun _ => pow_zero _),
+    rw [_root_.MvPolynomial.eval_monomial, Finsupp.prod_fintype _ _ (fun _ => pow_zero _),
       Fin.prod_univ_succ, Fin.cons_zero]
     simp only [Fin.cons_succ, htlapp]
     ring
-  · rw [coeff_sum]
+  · rw [_root_.MvPolynomial.coeff_sum]
     have key : ∀ c ∈ Q.support,
-        (monomial (tl c) (Q.coeff c * a ^ c 0)).coeff one =
+        (_root_.MvPolynomial.monomial (tl c) (Q.coeff c * a ^ c 0)).coeff one =
           if c = c₀ then Q.coeff c else 0 := by
       intro c hc
-      rw [coeff_monomial]
+      rw [_root_.MvPolynomial.coeff_monomial]
       by_cases hfull : tl c = one
       · have hd : ∑ j : Fin d, c j.succ = d := by
           have hall : ∀ j : Fin d, c j.succ = 1 := by
@@ -243,7 +245,7 @@ private theorem exists_eval_cons {d : ℕ} (Q : MvPolynomial (Fin (d + 1)) ℚ)
             simpa [htlapp, hone] using this
           simp [hall]
         have hc0 : c 0 = 0 := by
-          have h3 : c.sum (fun _ e => e) ≤ d := (le_totalDegree hc).trans hQ
+          have h3 : c.sum (fun _ e => e) ≤ d := (_root_.MvPolynomial.le_totalDegree hc).trans hQ
           rw [hsum c, hd] at h3
           omega
         have hceq : c = c₀ := by
@@ -266,7 +268,7 @@ private theorem exists_eval_cons {d : ℕ} (Q : MvPolynomial (Fin (d + 1)) ℚ)
     · rw [ite_eq_left hmem]
     · rw [ite_eq_right hmem]
       by_contra hcc
-      exact hmem (mem_support_iff.2 fun h => hcc h.symm)
+      exact hmem (_root_.MvPolynomial.mem_support_iff.2 fun h => hcc h.symm)
 
 /-- **The mixed finite difference of a first difference vanishes below the degree of the
 squarefree monomial.**  For a polynomial `Q` in `d + 1` variables of total degree at most `d`,
@@ -284,19 +286,19 @@ so the first variable cannot occur in it. -/
 theorem sum_neg_one_pow_mul_sub_eval_cons_eq_zero {d : ℕ}
     (Q : MvPolynomial (Fin (d + 1)) ℚ) (hQ : Q.totalDegree ≤ d) :
     ∑ S : Finset (Fin d), (-1 : ℚ) ^ (d - S.card) *
-        (eval (Fin.cons 1 fun j => if j ∈ S then (1 : ℚ) else 0) Q -
-          eval (Fin.cons 0 fun j => if j ∈ S then (1 : ℚ) else 0) Q) = 0 := by
+        (_root_.MvPolynomial.eval (Fin.cons 1 fun j => if j ∈ S then (1 : ℚ) else 0) Q -
+          _root_.MvPolynomial.eval (Fin.cons 0 fun j => if j ∈ S then (1 : ℚ) else 0) Q) = 0 := by
   obtain ⟨R₁, hR₁deg, hR₁eval, hR₁coeff⟩ := exists_eval_cons Q hQ 1
   obtain ⟨R₀, hR₀deg, hR₀eval, hR₀coeff⟩ := exists_eval_cons Q hQ 0
   have h₁ := sum_neg_one_pow_mul_eval_indicator_eq_coeff_one R₁ hR₁deg
   have h₀ := sum_neg_one_pow_mul_eval_indicator_eq_coeff_one R₀ hR₀deg
   calc ∑ S : Finset (Fin d), (-1 : ℚ) ^ (d - S.card) *
-          (eval (Fin.cons 1 fun j => if j ∈ S then (1 : ℚ) else 0) Q -
-            eval (Fin.cons 0 fun j => if j ∈ S then (1 : ℚ) else 0) Q)
+          (_root_.MvPolynomial.eval (Fin.cons 1 fun j => if j ∈ S then (1 : ℚ) else 0) Q -
+            _root_.MvPolynomial.eval (Fin.cons 0 fun j => if j ∈ S then (1 : ℚ) else 0) Q)
       = (∑ S : Finset (Fin d), (-1 : ℚ) ^ (d - S.card) *
-            eval (fun j => if j ∈ S then (1 : ℚ) else 0) R₁) -
+            _root_.MvPolynomial.eval (fun j => if j ∈ S then (1 : ℚ) else 0) R₁) -
           ∑ S : Finset (Fin d), (-1 : ℚ) ^ (d - S.card) *
-            eval (fun j => if j ∈ S then (1 : ℚ) else 0) R₀ := by
+            _root_.MvPolynomial.eval (fun j => if j ∈ S then (1 : ℚ) else 0) R₀ := by
         rw [← Finset.sum_sub_distrib]
         refine Finset.sum_congr rfl fun S _ => ?_
         rw [hR₁eval, hR₀eval]
@@ -368,12 +370,13 @@ private theorem sum_indicator_split {d : ℕ} (i₀ : Fin d) (F : (Fin (d + 1) �
 end MvPolynomial
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Twisting a module by integer powers of a family of invertible modules -/
 
 section Twist
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- Prefixing an invertible module to a family of invertible modules: every member of
@@ -775,8 +778,8 @@ end Twist
 
 section IntersectionNumber
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-    (X Z : AlgebraicSpaces B (Spec (.of k)) hk)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X Z : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk)
 
 /-- **Stacks 0EDF.** The intersection number `(L₁ ⋯ L_d · Z)` of `d` invertible
 `𝒪_X`-modules against a closed subspace `i : Z ⟶ X` of dimension `d` of a proper algebraic
@@ -789,37 +792,37 @@ of that function.  This is an honest integer: only finitely many values of the f
 used, so neither polynomiality nor a choice of representing polynomial enters. -/
 @[stacks 0EDF, sga "6 X 4.4" "defn, algebraic spaces"]
 def intersectionNumber (d : ℕ) (f : X.obj ⟶ yoneda.obj (baseObject k B hk))
-    (hf : IsProper B (Spec (.of k)) hk f) (i : Z ⟶ X)
-    (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (_hd : dimension B (Spec (.of k)) hk Z.obj Z.property = d)
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f) (i : Z ⟶ X)
+    (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (_hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property = d)
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] :
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] :
     ℤ :=
-  letI : ∀ n : Fin d → ℤ, IsCoherent B (Spec (.of k)) hk X.obj X.property
-      (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-        (structureSheafPushforward B (Spec (.of k)) hk i) L n) := fun n =>
+  letI : ∀ n : Fin d → ℤ, IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+      (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+        (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L n) := fun n =>
     isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w} k B hk X Z f hf i hi L n
   ∑ T : Finset (Fin d), (-1 : ℤ) ^ (d - T.card) *
     eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-      (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-        (structureSheafPushforward B (Spec (.of k)) hk i) L fun j => if j ∈ T then 1 else 0)
+      (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+        (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L fun j => if j ∈ T then 1 else 0)
 
 /-- The defining alternating sum of the intersection number. -/
 theorem intersectionNumber_eq_sum (d : ℕ) (f : X.obj ⟶ yoneda.obj (baseObject k B hk))
-    (hf : IsProper B (Spec (.of k)) hk f) (i : Z ⟶ X)
-    (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (hd : dimension B (Spec (.of k)) hk Z.obj Z.property = d)
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f) (i : Z ⟶ X)
+    (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property = d)
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] :
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] :
     intersectionNumber.{u, w} k B hk X Z d f hf i hi hd L =
       ∑ T : Finset (Fin d), (-1 : ℤ) ^ (d - T.card) *
         @eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk i) L
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L
             fun j => if j ∈ T then 1 else 0)
     (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w} k B hk X Z f hf i hi L _) :=
   rfl
@@ -835,32 +838,32 @@ the monomial computation
 `MvPolynomial.sum_neg_one_pow_mul_eval_indicator_eq_coeff_one`. -/
 @[stacks 0EDF "the coefficient of n_1 ⋯ n_d", sga "6 X 4.4" "defn, algebraic spaces"]
 theorem intersectionNumber_eq_coeff (d : ℕ) (f : X.obj ⟶ yoneda.obj (baseObject k B hk))
-    (hf : IsProper B (Spec (.of k)) hk f) (i : Z ⟶ X)
-    (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (hd : dimension B (Spec (.of k)) hk Z.obj Z.property = d)
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f) (i : Z ⟶ X)
+    (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property = d)
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)]
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)]
     (P : MvPolynomial (Fin d) ℚ)
     (hP : ∀ n : Fin d → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P =
       ((@eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk i) L n)
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L n)
           (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w}
             k B hk X Z f hf i hi L n) : ℤ) : ℚ))
     (hdeg : P.totalDegree ≤ d) :
     ((intersectionNumber.{u, w} k B hk X Z d f hf i hi hd L : ℤ) : ℚ) =
       P.coeff (Finsupp.equivFunOnFinite.symm fun _ => 1) := by
-  let : ∀ n : Fin d → ℤ, IsCoherent B (Spec (.of k)) hk X.obj X.property
-      (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-        (structureSheafPushforward B (Spec (.of k)) hk i) L n) := fun n =>
+  let : ∀ n : Fin d → ℤ, IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+      (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+        (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L n) := fun n =>
     isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w} k B hk X Z f hf i hi L n
   have hval : ∀ T : Finset (Fin d),
       MvPolynomial.eval (fun j => if j ∈ T then (1 : ℚ) else 0) P =
         ((eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk i) L
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L
             fun j => if j ∈ T then 1 else 0) : ℤ) : ℚ) := by
     intro T
     have h := hP fun j => if j ∈ T then (1 : ℤ) else 0
@@ -886,18 +889,18 @@ finitely many integer values.
 Stacks 0EDG, where the representing polynomial is supplied by Stacks 0DN4, is
 `AlgebraicGeometry.Space.exists_eval_eq_eulerCharacteristic_and_exists_intCast_eq_coeff_one`. -/
 theorem exists_intCast_eq_coeff_one (d : ℕ) (f : X.obj ⟶ yoneda.obj (baseObject k B hk))
-    (hf : IsProper B (Spec (.of k)) hk f) (i : Z ⟶ X)
-    (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (hd : dimension B (Spec (.of k)) hk Z.obj Z.property = d)
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f) (i : Z ⟶ X)
+    (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property = d)
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)]
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)]
     (P : MvPolynomial (Fin d) ℚ)
     (hP : ∀ n : Fin d → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P =
       ((@eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk i) L n)
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L n)
           (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w}
             k B hk X Z f hf i hi L n) : ℤ) : ℚ))
     (hdeg : P.totalDegree ≤ d) :
@@ -910,13 +913,13 @@ single invertible `𝒪_X`-module `L` repeated `d` times against a closed subspa
 dimension `d`. -/
 @[stacks 0EDF "the self-intersection notation (L^d · Z)"]
 def selfIntersectionNumber (d : ℕ) (f : X.obj ⟶ yoneda.obj (baseObject k B hk))
-    (hf : IsProper B (Spec (.of k)) hk f) (i : Z ⟶ X)
-    (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (hd : dimension B (Spec (.of k)) hk Z.obj Z.property = d)
-    (L : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f) (i : Z ⟶ X)
+    (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property = d)
+    (L : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property L] :
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property L] :
     ℤ :=
   intersectionNumber.{u, w} k B hk X Z d f hf i hi hd fun _ => L
 
@@ -946,105 +949,105 @@ are proved: at the indicator tuples only the exponents `0` and `1` occur, where 
 of the sheaf tensor product suffice and no multiplication of tensor powers is needed.  See the
 implementation notes. -/
 theorem intersectionNumber_eq_add_of_iso_tensorSheaf (d : ℕ)
-    (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (Spec (.of k)) hk f)
-    (i : Z ⟶ X) (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (hd : dimension B (Spec (.of k)) hk Z.obj Z.property = d) (i₀ : Fin d)
-    (L L' L'' : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
+    (i : Z ⟶ X) (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property = d) (i₀ : Fin d)
+    (L L' L'' : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)]
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)]
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L' j)]
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L' j)]
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L'' j)]
-    [∀ n : Fin d → ℤ, IsCoherent B (Spec (.of k)) hk X.obj X.property
-      (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-        (structureSheafPushforward B (Spec (.of k)) hk i) L n)]
-    [∀ n : Fin d → ℤ, IsCoherent B (Spec (.of k)) hk X.obj X.property
-      (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-        (structureSheafPushforward B (Spec (.of k)) hk i) L' n)]
-    [∀ n : Fin d → ℤ, IsCoherent B (Spec (.of k)) hk X.obj X.property
-      (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-        (structureSheafPushforward B (Spec (.of k)) hk i) L'' n)]
-    [∀ m : Fin (d + 1) → ℤ, IsCoherent B (Spec (.of k)) hk X.obj X.property
-      (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-        (structureSheafPushforward B (Spec (.of k)) hk i) (Fin.cons (L'' i₀) L') m)]
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L'' j)]
+    [∀ n : Fin d → ℤ, IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+      (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+        (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L n)]
+    [∀ n : Fin d → ℤ, IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+      (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+        (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L' n)]
+    [∀ n : Fin d → ℤ, IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+      (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+        (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L'' n)]
+    [∀ m : Fin (d + 1) → ℤ, IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+      (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+        (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) (Fin.cons (L'' i₀) L') m)]
     (hL' : ∀ j, j ≠ i₀ → L' j = L j) (hL'' : ∀ j, j ≠ i₀ → L'' j = L j)
     (hL : L i₀ ≅ (((Stacks.SheafOfModules.Tensor.sheafTensor
-      (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).obj (L' i₀)).obj (L'' i₀) :
-        Modules.{u, u} B (Spec (.of k)) hk X.obj X.property))
+      (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).obj (L' i₀)).obj (L'' i₀) :
+        Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property))
     (Q : MvPolynomial (Fin (d + 1)) ℚ) (hQdeg : Q.totalDegree ≤ d)
     (hQ : ∀ m : Fin (d + 1) → ℤ, MvPolynomial.eval (fun p => (m p : ℚ)) Q =
       ((eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk i) (Fin.cons (L'' i₀) L') m) : ℤ) : ℚ)) :
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) (Fin.cons (L'' i₀) L') m) : ℤ) : ℚ)) :
     intersectionNumber.{u, w} k B hk X Z d f hf i hi hd L =
       intersectionNumber.{u, w} k B hk X Z d f hf i hi hd L' +
         intersectionNumber.{u, w} k B hk X Z d f hf i hi hd L'' := by
   classical
   have hsplit : ∀ S : Finset (Fin d),
       eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk i) (Fin.cons (L'' i₀) L')
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) (Fin.cons (L'' i₀) L')
             (Fin.cons (if i₀ ∈ S then 1 else 0) fun j => if j ∈ S then 1 else 0)) =
         eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk i) L
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L
             fun j => if j ∈ S then 1 else 0) := by
     intro S
     by_cases hmem : i₀ ∈ S
     · exact eulerCharacteristic_congr.{u, w} k B hk X.obj X.property f hf
-        (twistedModuleUliftIsoOfIso.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk i) (Fin.cons (L'' i₀) L')
+        (twistedModuleUliftIsoOfIso.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) (Fin.cons (L'' i₀) L')
           (Fin.cons (if i₀ ∈ S then 1 else 0) fun j => if j ∈ S then 1 else 0) L
           (fun j => if j ∈ S then 1 else 0)
-          (twistedModuleConsSplitOneIso B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk i) i₀ L L' (L'' i₀) hL' hL
+          (twistedModuleConsSplitOneIso B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) i₀ L L' (L'' i₀) hL' hL
             (fun j => if j ∈ S then 1 else 0) (by rw [ite_eq_left hmem])))
     · exact eulerCharacteristic_congr.{u, w} k B hk X.obj X.property f hf
-        (twistedModuleUliftIsoOfIso.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk i) (Fin.cons (L'' i₀) L')
+        (twistedModuleUliftIsoOfIso.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) (Fin.cons (L'' i₀) L')
           (Fin.cons (if i₀ ∈ S then 1 else 0) fun j => if j ∈ S then 1 else 0) L
           (fun j => if j ∈ S then 1 else 0)
-          (twistedModuleConsSplitZeroIso B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk i) i₀ L L' (L'' i₀) hL'
+          (twistedModuleConsSplitZeroIso B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) i₀ L L' (L'' i₀) hL'
             (fun j => if j ∈ S then 1 else 0) (by rw [ite_eq_right hmem])))
   have hsplit' : ∀ S : Finset (Fin d),
       eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk i) (Fin.cons (L'' i₀) L')
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) (Fin.cons (L'' i₀) L')
             (Fin.cons 0 fun j => if j ∈ S then 1 else 0)) =
         eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk i) L'
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L'
             fun j => if j ∈ S then 1 else 0) := fun S =>
     eulerCharacteristic_congr.{u, w} k B hk X.obj X.property f hf
-      (twistedModuleUliftIsoOfIso.{u, w} B (Spec (.of k)) hk X.obj X.property
-        (structureSheafPushforward B (Spec (.of k)) hk i) (Fin.cons (L'' i₀) L')
+      (twistedModuleUliftIsoOfIso.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+        (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) (Fin.cons (L'' i₀) L')
         (Fin.cons 0 fun j => if j ∈ S then 1 else 0) L' (fun j => if j ∈ S then 1 else 0)
-        (twistedModuleConsZeroIso B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk i) (L'' i₀) L'
+        (twistedModuleConsZeroIso B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) (L'' i₀) L'
           fun j => if j ∈ S then 1 else 0))
   have hsplit'' : ∀ S : Finset (Fin d),
       eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk i) (Fin.cons (L'' i₀) L')
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) (Fin.cons (L'' i₀) L')
             (Fin.cons (if i₀ ∈ S then 1 else 0)
               (Function.update (fun j => if j ∈ S then 1 else 0) i₀ 0))) =
         eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk i) L''
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L''
             fun j => if j ∈ S then 1 else 0) := fun S =>
     eulerCharacteristic_congr.{u, w} k B hk X.obj X.property f hf
-      (twistedModuleUliftIsoOfIso.{u, w} B (Spec (.of k)) hk X.obj X.property
-        (structureSheafPushforward B (Spec (.of k)) hk i) (Fin.cons (L'' i₀) L')
+      (twistedModuleUliftIsoOfIso.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+        (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) (Fin.cons (L'' i₀) L')
         (Fin.cons (if i₀ ∈ S then 1 else 0)
           (Function.update (fun j => if j ∈ S then 1 else 0) i₀ 0)) L''
         (fun j => if j ∈ S then 1 else 0)
-        (twistedModuleConsUpdateIso B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk i) i₀ L' L'' (L'' i₀)
+        (twistedModuleConsUpdateIso B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) i₀ L' L'' (L'' i₀)
           (fun j hj => (hL' j hj).trans (hL'' j hj).symm) rfl
           fun j => if j ∈ S then 1 else 0))
   have hiteq : ∀ (S : Finset (Fin d)) (j : Fin d),
@@ -1061,8 +1064,8 @@ theorem intersectionNumber_eq_add_of_iso_tensorSheaf (d : ℕ)
       (∀ j, (v j : ℚ) = v' j) →
       MvPolynomial.eval (Fin.cons ε' v') Q =
         ((eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk i) (Fin.cons (L'' i₀) L')
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) (Fin.cons (L'' i₀) L')
             (Fin.cons ε v)) : ℤ) : ℚ) := by
     intro ε v ε' v' hε hv
     have h := hQ (Fin.cons ε v)
@@ -1091,18 +1094,18 @@ theorem intersectionNumber_eq_add_of_iso_tensorSheaf (d : ℕ)
             (Function.update (fun j => if j ∈ S then (1 : ℚ) else 0) i₀ 0)) Q) =
       (∑ S : Finset (Fin d), (-1 : ℚ) ^ (d - S.card) *
           ((eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-            (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-              (structureSheafPushforward B (Spec (.of k)) hk i) L
+            (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+              (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L
               fun j => if j ∈ S then 1 else 0) : ℤ) : ℚ)) -
         (∑ S : Finset (Fin d), (-1 : ℚ) ^ (d - S.card) *
           ((eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-            (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-              (structureSheafPushforward B (Spec (.of k)) hk i) L'
+            (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+              (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L'
               fun j => if j ∈ S then 1 else 0) : ℤ) : ℚ)) -
         ∑ S : Finset (Fin d), (-1 : ℚ) ^ (d - S.card) *
           ((eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-            (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-              (structureSheafPushforward B (Spec (.of k)) hk i) L''
+            (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+              (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L''
               fun j => if j ∈ S then 1 else 0) : ℤ) : ℚ) := by
     rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun S _ => ?_
@@ -1120,3 +1123,4 @@ end IntersectionNumber
 end AlgebraicGeometry.Space
 
 end
+end Stacks

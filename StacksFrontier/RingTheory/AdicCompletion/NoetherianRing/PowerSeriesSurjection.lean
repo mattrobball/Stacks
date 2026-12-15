@@ -152,10 +152,10 @@ private theorem surjective_of_comp_algebraMap_eq {A B : Type*} [CommRing A] [Com
 private theorem exists_surjective_ringHom_mvPowerSeries {R : Type*} [CommRing R] {ι : Type*}
     [Finite ι] (g : ι → R) {I : Ideal R} (hI : Ideal.span (Set.range g) = I) :
     ∃ Φ : MvPowerSeries ι R →+* AdicCompletion I R, Function.Surjective Φ := by
-  have hmap : Ideal.map (eval g) (idealOfVars ι R) = I := by
+  have hmap : Ideal.map (MvPolynomial.eval g) (idealOfVars ι R) = I := by
     rw [idealOfVars, Ideal.map_span, ← Set.range_comp]
     simpa [Function.comp_def] using hI
-  obtain ⟨Ψ, hΨ⟩ := exists_ringHom_adicCompletion (eval g) (idealOfVars ι R) I hmap.le
+  obtain ⟨Ψ, hΨ⟩ := exists_ringHom_adicCompletion (MvPolynomial.eval g) (idealOfVars ι R) I hmap.le
   exact ⟨Ψ.comp (MvPowerSeries.toAdicCompletionAlgEquiv ι R).toRingEquiv.toRingHom,
     (surjective_of_comp_algebraMap_eq (fun r => ⟨C r, eval_C _⟩) (fg_idealOfVars ι R) hmap
       hΨ).comp (MvPowerSeries.toAdicCompletionAlgEquiv ι R).surjective⟩
@@ -233,7 +233,7 @@ adic completion, Noetherian ring
 `R^∧ = lim_n R/Iⁿ` of `R` with respect to `I` is Noetherian. -/
 @[stacks 0316 "Stated as an instance for `IsNoetherianRing (AdicCompletion I R)`, Mathlib's
 spelling of the completion `R^∧ = lim_n R/Iⁿ`. See the module docstring."]
-public instance AdicCompletion.isNoetherianRing {R : Type*} [CommRing R] [IsNoetherianRing R]
+public instance _root_.Stacks.AdicCompletion.isNoetherianRing {R : Type*} [CommRing R] [IsNoetherianRing R]
     (I : Ideal R) : IsNoetherianRing (AdicCompletion I R) :=
     by apply Stacks.AdicCompletion.NoetherianRing.solution
 

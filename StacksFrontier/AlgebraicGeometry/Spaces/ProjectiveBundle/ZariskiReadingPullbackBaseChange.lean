@@ -21,18 +21,20 @@ square (the hypothesis of the implication).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Sheaves.RingedToposModules
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
   (h : T' ⟶ T)
 
 set_option maxHeartbeats 400000 in
@@ -42,66 +44,66 @@ set_option maxHeartbeats 400000 in
 fixes the spelling of the categories of modules. -/
 theorem zariskiReadingPullbackHomAppAux : type_of% fun (hH : _)
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) =>
-  Adjunction.comp_homEquiv_symm_eq_of_equivalenceMate _ (representedReindexEquivalence B S hS T) _
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) =>
+  CategoryTheory.Adjunction.comp_homEquiv_symm_eq_of_equivalenceMate _ (representedReindexEquivalence B S hS T) _
     (Stacks.RingedSpace.pullbackAdjunction (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map h)))
     (representedReindexEquivalence B S hS T') _
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T') T'.left.property)
     (zariskiReadingIso T) (zariskiReadingIso T')
     (Functor.whiskerRight
       (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS h)).pushforwardModulesIso.hom
       (SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)) ≫
       zariskiDirectImageNatTrans h)
-    (SheafOfModules.pushforwardSquareIso.{u}
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+    (Root.SheafOfModules.pushforwardSquareIso.{u}
+      (SmallEtale.schemeHom (associatedBigEtaleSite B)
         h.left).toRingCatSheafHom
-      (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B) _
+      (SmallEtale.structureMap (associatedBigEtaleSite B) _
         T'.left.property)
-      (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B) _
+      (SmallEtale.structureMap (associatedBigEtaleSite B) _
         T.left.property)
-      (_root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B)
+      (SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B)
         h.left)
-      (_root_.AlgebraicGeometry.SmallEtale.baseChangeOpensIso (associatedBigEtaleSite B) h.left)
-      (_root_.AlgebraicGeometry.SmallEtale.structureMap_comp_baseChangeOpensIso
+      (SmallEtale.baseChangeOpensIso (associatedBigEtaleSite B) h.left)
+      (SmallEtale.structureMap_comp_baseChangeOpensIso
         (associatedBigEtaleSite B) h.left)) _
     (conjugateEquiv_representedSquareFactorizationIso_hom_eq_comp h)
     hH N _
-    (_root_.AlgebraicGeometry.SmallEtale.homEquiv_restrictModulePullbackObjIso_hom
+    (SmallEtale.homEquiv_restrictModulePullbackObjIso_hom
       (associatedBigEtaleSite B) h.left _
       (isQuasicoherentOnSite_representedSmallEtaleInverse B S hS T N hN)) :=
   (fun (hH : _)
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) =>
-  Adjunction.comp_homEquiv_symm_eq_of_equivalenceMate _ (representedReindexEquivalence B S hS T) _
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) =>
+  CategoryTheory.Adjunction.comp_homEquiv_symm_eq_of_equivalenceMate _ (representedReindexEquivalence B S hS T) _
     (Stacks.RingedSpace.pullbackAdjunction (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map h)))
     (representedReindexEquivalence B S hS T') _
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T') T'.left.property)
     (zariskiReadingIso T) (zariskiReadingIso T')
     (Functor.whiskerRight
       (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS h)).pushforwardModulesIso.hom
       (SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)) ≫
       zariskiDirectImageNatTrans h)
-    (SheafOfModules.pushforwardSquareIso.{u}
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+    (Root.SheafOfModules.pushforwardSquareIso.{u}
+      (SmallEtale.schemeHom (associatedBigEtaleSite B)
         h.left).toRingCatSheafHom
-      (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B) _
+      (SmallEtale.structureMap (associatedBigEtaleSite B) _
         T'.left.property)
-      (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B) _
+      (SmallEtale.structureMap (associatedBigEtaleSite B) _
         T.left.property)
-      (_root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B)
+      (SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B)
         h.left)
-      (_root_.AlgebraicGeometry.SmallEtale.baseChangeOpensIso (associatedBigEtaleSite B) h.left)
-      (_root_.AlgebraicGeometry.SmallEtale.structureMap_comp_baseChangeOpensIso
+      (SmallEtale.baseChangeOpensIso (associatedBigEtaleSite B) h.left)
+      (SmallEtale.structureMap_comp_baseChangeOpensIso
         (associatedBigEtaleSite B) h.left)) _
     (conjugateEquiv_representedSquareFactorizationIso_hom_eq_comp h)
     hH N _
-    (_root_.AlgebraicGeometry.SmallEtale.homEquiv_restrictModulePullbackObjIso_hom
+    (SmallEtale.homEquiv_restrictModulePullbackObjIso_hom
       (associatedBigEtaleSite B) h.left _
       (isQuasicoherentOnSite_representedSmallEtaleInverse B S hS T N hN)) :)
 
@@ -110,8 +112,9 @@ the sections comparison `AlgebraicGeometry.Space.zariskiDirectImageNatTrans` aga
 of `representedSquareModulePullbackIso`. -/
 theorem zariskiReadingPullbackHom_app_eq_of_sections
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     type_of% (fun hH => zariskiReadingPullbackHomAppAux h hH N hN) :=
   fun hH => zariskiReadingPullbackHomAppAux h hH N hN
 
 end AlgebraicGeometry.Space
+end Stacks

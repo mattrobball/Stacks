@@ -20,6 +20,7 @@ splitting `d = d_rel + d_base`, the `B`-linearity of `d_rel`, `d_rel² = 0`, and
 relative homotopy preserves the coefficient degree.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -29,8 +30,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe uA uB uW uM
 
@@ -103,7 +104,7 @@ variable (A : Type uA) [CommRing A] (B : DividedPowerRing.{uB}) [Algebra A B] (W
 /-- **The projection onto one summand of the bidegree decomposition of `Ωⁿ_{P/A,δ'}`**, read back
 into the forms.  It is `P`-linear, the decomposition being `P`-linear. -/
 def formsAntidiagonalProjection (n : ℕ) (kl : {ij : ℕ × ℕ // ij.1 + ij.2 = n}) :
-    dividedPowerPolynomialForms A B W n →ₗ[setIndexedDividedPowerPolynomialAlgebra B W]
+    dividedPowerPolynomialForms A B W n →ₗ[DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
       dividedPowerPolynomialForms A B W n :=
   conjugateSummandProjection (dividedPowerPolynomialFormsEquiv A B W n) kl
 
@@ -138,7 +139,7 @@ theorem formsAntidiagonalProjection_comp_eq_zero (n : ℕ)
 `πᵢ` of the proof of [Stacks, Lemma 60.21.2, Tag 07LD].  For `i > n` there is no such summand and
 the projection is zero. -/
 def formsBidegreeProjection (n i : ℕ) :
-    dividedPowerPolynomialForms A B W n →ₗ[setIndexedDividedPowerPolynomialAlgebra B W]
+    dividedPowerPolynomialForms A B W n →ₗ[DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
       dividedPowerPolynomialForms A B W n :=
   if h : i ≤ n then
     formsAntidiagonalProjection A B W n ⟨(i, n - i), Nat.add_sub_cancel' h⟩
@@ -300,11 +301,11 @@ in bidegree `(i, j + 1)`.  Neither has coefficient degree `l` for `l ∉ {i, i +
 theorem formsBidegreeProjection_dividedPowerDeRham_eq_zero (n : ℕ) {l i : ℕ} (hl : l ≠ i)
     (hl' : l ≠ i + 1) (x : dividedPowerPolynomialForms A B W n) :
     formsBidegreeProjection A B W (n + 1) l
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (formsBidegreeProjection A B W n i x)) = 0 := by
   have key : ((formsBidegreeProjection A B W (n + 1) l).restrictScalars A) ∘ₗ
       ((dividedPowerDeRhamLinearMap (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W) n) ∘ₗ
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n) ∘ₗ
         ((formsBidegreeProjection A B W n i).restrictScalars A)) =
       (0 : dividedPowerPolynomialForms A B W n →ₗ[A]
         dividedPowerPolynomialForms A B W (n + 1)) := by
@@ -330,27 +331,27 @@ coefficient degrees `i` and `i + 1`**: the projections sum to the identity and t
 vanish. -/
 theorem dividedPowerDeRham_formsBidegreeProjection_eq_add (n i : ℕ)
     (x : dividedPowerPolynomialForms A B W n) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
         (formsBidegreeProjection A B W n i x) =
       formsBidegreeProjection A B W (n + 1) i
-          (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+          (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
             (formsBidegreeProjection A B W n i x)) +
         formsBidegreeProjection A B W (n + 1) (i + 1)
-          (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+          (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
             (formsBidegreeProjection A B W n i x)) := by
   by_cases hi : i ≤ n
   · refine Eq.trans
       (formsBidegreeProjection_sum A B W (n + 1)
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (formsBidegreeProjection A B W n i x))).symm ?_
     refine Finset.sum_eq_add_of_mem i (i + 1) (Finset.mem_range.2 (by omega))
       (Finset.mem_range.2 (by omega)) (by omega) (fun c _ hc ↦ ?_)
     exact formsBidegreeProjection_dividedPowerDeRham_eq_zero A B W n hc.1 hc.2 x
   · rw [formsBidegreeProjection_of_lt A B W (Nat.not_le.1 hi), LinearMap.zero_apply,
-      show dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+      show dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
         (0 : dividedPowerPolynomialForms A B W n) = 0 from
           map_zero (dividedPowerDeRhamLinearMap (A := A)
-            (setIndexedDividedPowerPolynomialDividedPowers B W) n),
+            (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n),
       map_zero, map_zero, add_zero]
 
 /-- **The relative part of the de Rham differential of `Ωⁿ_{P/A,δ'}`, read `A`-linearly**: the sum
@@ -362,7 +363,7 @@ def formsRelDifferentialAux (n : ℕ) :
   ∑ i ∈ Finset.range (n + 1),
     ((formsBidegreeProjection A B W (n + 1) i).restrictScalars A) ∘ₗ
       ((dividedPowerDeRhamLinearMap (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W) n) ∘ₗ
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n) ∘ₗ
         ((formsBidegreeProjection A B W n i).restrictScalars A))
 
 /-- **The base part of the de Rham differential of `Ωⁿ_{P/A,δ'}`**: the sum over `i` of the
@@ -373,7 +374,7 @@ def formsBaseDifferential (n : ℕ) :
   ∑ i ∈ Finset.range (n + 1),
     ((formsBidegreeProjection A B W (n + 1) (i + 1)).restrictScalars A) ∘ₗ
       ((dividedPowerDeRhamLinearMap (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W) n) ∘ₗ
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n) ∘ₗ
         ((formsBidegreeProjection A B W n i).restrictScalars A))
 
 omit [LinearOrder W] in
@@ -381,7 +382,7 @@ omit [LinearOrder W] in
 theorem formsRelDifferentialAux_apply (n : ℕ) (x : dividedPowerPolynomialForms A B W n) :
     formsRelDifferentialAux A B W n x =
       ∑ i ∈ Finset.range (n + 1), formsBidegreeProjection A B W (n + 1) i
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (formsBidegreeProjection A B W n i x)) := by
   simp only [formsRelDifferentialAux, LinearMap.sum_apply, LinearMap.comp_apply,
     LinearMap.coe_restrictScalars, dividedPowerDeRhamLinearMap_apply]
@@ -391,7 +392,7 @@ omit [LinearOrder W] in
 theorem formsBaseDifferential_apply (n : ℕ) (x : dividedPowerPolynomialForms A B W n) :
     formsBaseDifferential A B W n x =
       ∑ i ∈ Finset.range (n + 1), formsBidegreeProjection A B W (n + 1) (i + 1)
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (formsBidegreeProjection A B W n i x)) := by
   simp only [formsBaseDifferential, LinearMap.sum_apply, LinearMap.comp_apply,
     LinearMap.coe_restrictScalars, dividedPowerDeRhamLinearMap_apply]
@@ -401,36 +402,36 @@ coefficient-degree-preserving and its coefficient-degree-raising part.  This is 
 hypothesis of `Crystalline.CompletedDeRham.exists_twistedHomotopyEquiv`. -/
 theorem dividedPowerDeRham_eq_formsRelDifferential_add (n : ℕ)
     (x : dividedPowerPolynomialForms A B W n) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n x =
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n x =
       formsRelDifferentialAux A B W n x + formsBaseDifferential A B W n x := by
   rw [formsRelDifferentialAux_apply, formsBaseDifferential_apply, ← Finset.sum_add_distrib]
   refine Eq.trans (congrArg (dividedPowerDeRham
-    (setIndexedDividedPowerPolynomialDividedPowers B W) n)
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n)
       (formsBidegreeProjection_sum A B W n x).symm) ?_
   refine Eq.trans ?_ (Finset.sum_congr rfl fun i _ ↦
     dividedPowerDeRham_formsBidegreeProjection_eq_add A B W n i x)
   simpa only [dividedPowerDeRhamLinearMap_apply] using
     map_sum (dividedPowerDeRhamLinearMap (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowers B W) n)
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n)
       (fun i ↦ formsBidegreeProjection A B W n i x) (Finset.range (n + 1))
 
 omit [LinearOrder W] in
 /-- The de Rham differential of `0`, as an equation about the unbundled differential. -/
 theorem dividedPowerDeRham_polynomial_zero (n : ℕ) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
       (0 : dividedPowerPolynomialForms A B W n) = 0 :=
   map_zero (dividedPowerDeRhamLinearMap (A := A)
-    (setIndexedDividedPowerPolynomialDividedPowers B W) n)
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n)
 
 omit [LinearOrder W] in
 /-- The de Rham differential is additive, as an equation about the unbundled differential. -/
 theorem dividedPowerDeRham_polynomial_add (n : ℕ)
     (x y : dividedPowerPolynomialForms A B W n) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n (x + y) =
-      dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n x +
-        dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n y :=
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n (x + y) =
+      dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n x +
+        dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n y :=
   map_add (dividedPowerDeRhamLinearMap (A := A)
-    (setIndexedDividedPowerPolynomialDividedPowers B W) n) x y
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n) x y
 
 omit [LinearOrder W] in
 /-- Only the summand of index `i` survives in a sum of projected differentials of the
@@ -438,10 +439,10 @@ projection `πᵢ x`, by the orthogonality of the projections. -/
 private theorem sum_formsBidegreeProjection_dividedPowerDeRham_projection (n i : ℕ) (c : ℕ → ℕ)
     (x : dividedPowerPolynomialForms A B W n) :
     ∑ m ∈ Finset.range (n + 1), formsBidegreeProjection A B W (n + 1) (c m)
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (formsBidegreeProjection A B W n m (formsBidegreeProjection A B W n i x))) =
       formsBidegreeProjection A B W (n + 1) (c i)
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (formsBidegreeProjection A B W n i x)) := by
   by_cases hi : i ≤ n
   · refine Eq.trans (Finset.sum_eq_single_of_mem i (Finset.mem_range.2 (by omega))
@@ -461,7 +462,7 @@ theorem formsRelDifferentialAux_formsBidegreeProjection (n i : ℕ)
     (x : dividedPowerPolynomialForms A B W n) :
     formsRelDifferentialAux A B W n (formsBidegreeProjection A B W n i x) =
       formsBidegreeProjection A B W (n + 1) i
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (formsBidegreeProjection A B W n i x)) :=
   (formsRelDifferentialAux_apply A B W n _).trans
     (sum_formsBidegreeProjection_dividedPowerDeRham_projection A B W n i id x)
@@ -473,7 +474,7 @@ theorem formsBaseDifferential_formsBidegreeProjection (n i : ℕ)
     (x : dividedPowerPolynomialForms A B W n) :
     formsBaseDifferential A B W n (formsBidegreeProjection A B W n i x) =
       formsBidegreeProjection A B W (n + 1) (i + 1)
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (formsBidegreeProjection A B W n i x)) :=
   (formsBaseDifferential_apply A B W n _).trans
     (sum_formsBidegreeProjection_dividedPowerDeRham_projection A B W n i (· + 1) x)
@@ -503,17 +504,17 @@ theorem formsRelDifferentialAux_formsRelDifferentialAux (n : ℕ)
   rw [formsRelDifferentialAux_formsBidegreeProjection]
   have hsplit := dividedPowerDeRham_formsBidegreeProjection_eq_add A B W n i x
   have hzero : formsBidegreeProjection A B W (n + 1 + 1) i
-      (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1)
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+      (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1)
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (formsBidegreeProjection A B W n i x))) = 0 := by
     rw [dividedPowerDeRham_dividedPowerDeRham, map_zero]
   have hgoal : formsBidegreeProjection A B W (n + 1 + 1) i
-      (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1)
+      (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1)
         (formsBidegreeProjection A B W (n + 1) i
-            (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+            (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
               (formsBidegreeProjection A B W n i x)) +
           formsBidegreeProjection A B W (n + 1) (i + 1)
-            (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+            (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
               (formsBidegreeProjection A B W n i x)))) = 0 := by
     rw [← hsplit]
     exact hzero
@@ -573,13 +574,13 @@ theorem formsRelDifferentialAux_smul (n : ℕ) (b : (B : Type uB))
     (x : dividedPowerPolynomialForms A B W n) :
     formsRelDifferentialAux A B W n (b • x) = b • formsRelDifferentialAux A B W n x := by
   have key : (formsRelDifferentialAux A B W n) ∘ₗ
-        ((LinearMap.lsmul (setIndexedDividedPowerPolynomialAlgebra B W)
+        ((LinearMap.lsmul (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
             (dividedPowerPolynomialForms A B W n)
-            (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W)
+            (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
               b)).restrictScalars A) =
-      ((LinearMap.lsmul (setIndexedDividedPowerPolynomialAlgebra B W)
+      ((LinearMap.lsmul (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
             (dividedPowerPolynomialForms A B W (n + 1))
-            (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W)
+            (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
               b)).restrictScalars A) ∘ₗ (formsRelDifferentialAux A B W n) := by
     refine dividedPowerPolynomialForms_linearMap_ext A B W n ?_
     intro i j hij L J omega
@@ -614,7 +615,7 @@ theorem formsRelDifferential_apply (n : ℕ) (x : dividedPowerPolynomialForms A 
 perturbation argument needs. -/
 theorem dividedPowerDeRham_eq_formsRelDifferential_add_formsBaseDifferential (n : ℕ)
     (x : dividedPowerPolynomialForms A B W n) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n x =
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n x =
       formsRelDifferential A B W n x + formsBaseDifferential A B W n x :=
   dividedPowerDeRham_eq_formsRelDifferential_add A B W n x
 
@@ -689,3 +690,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

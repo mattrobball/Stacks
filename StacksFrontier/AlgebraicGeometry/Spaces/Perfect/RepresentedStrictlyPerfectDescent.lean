@@ -30,6 +30,7 @@ strictly perfect complex of `𝒪_T`-modules.
 * [Stacks Project, Tag 08FL](https://stacks.math.columbia.edu/tag/08FL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -38,11 +39,12 @@ attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_represe
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w u₁ u₂ v₁ v₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
   {D : Type u₂} [Category.{v₂} D] {K : GrothendieckTopology D} {S : Sheaf K RingCat.{w}}
@@ -53,7 +55,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : S
 perfect complexes to strictly perfect complexes. -/
 theorem isStrictlyPerfect_mapHomologicalComplex_of_additive
     (F : SheafOfModules.{w} R ⥤ SheafOfModules.{w} S) [F.Additive]
-    (η : unit S ≅ F.obj (unit R)) {P : CochainComplex (SheafOfModules.{w} R) ℤ}
+    (η : SheafOfModules.unit S ≅ F.obj (SheafOfModules.unit R)) {P : CochainComplex (SheafOfModules.{w} R) ℤ}
     (hP : IsStrictlyPerfect R P) :
     IsStrictlyPerfect S ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) := by
   refine ⟨hP.bounded.subset fun i hi hz => hi (F.map_isZero hz), fun i => ?_⟩
@@ -69,8 +71,9 @@ theorem isStrictlyPerfect_mapHomologicalComplex_of_additive
 end SheafOfModules
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison of structure sheaves along the inclusion of the small Zariski site of `S` into
 its small étale site is an isomorphism. -/
@@ -104,8 +107,9 @@ theorem isStrictlyPerfect_restrictModule
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -123,7 +127,7 @@ scheme carries the structure sheaf to the structure sheaf. -/
 def representedModuleRestrictionUnitIso :
     (representedModuleRestriction B S hS U).obj
         (SheafOfModules.unit (ringStructureSheaf B S hS (yoneda.obj U))) ≅
-      SheafOfModules.unit (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+      SheafOfModules.unit (SmallEtale.structureSheaf
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property) :=
   (@asIso _ _ _ _
     (SheafOfModules.unitToPushforwardObjUnit (representedStructureMapInverse B S hS U))
@@ -150,7 +154,7 @@ theorem exists_isPerfect_representedDerivedAssociatedModule_iso
   have : R.Additive := additive_representedModuleRestriction B S hS U
   have hK' : IsStrictlyPerfect _ K' :=
     SheafOfModules.isStrictlyPerfect_map R (representedModuleRestrictionUnitIso B S hS U) hK
-  have hqc : ∀ i, (K'.X i).IsQuasicoherentOnSite := fun i =>
+  have hqc : ∀ i, (SheafOfModules.IsQuasicoherentOnSite (K'.X i)) := fun i =>
     SheafOfModules.IsQuasicoherentOnSite.of_isDirectSummandOfFiniteFree
       (hK'.termDirectSummand i)
   have hcounit : ∀ i, IsIso (adj.counit.app (K'.X i)) := fun i =>
@@ -177,3 +181,5 @@ theorem exists_isPerfect_representedDerivedAssociatedModule_iso
         DerivedCategory.Q.mapIso e⟩⟩
 
 end AlgebraicGeometry.Space
+end
+end Stacks

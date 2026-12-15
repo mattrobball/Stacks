@@ -45,6 +45,7 @@ result are stated on the underlying topological space of the scheme.
 * [Stacks Project, Tag 0G2R](https://stacks.math.columbia.edu/tag/0G2R)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry Set
@@ -70,7 +71,7 @@ namespace AlgebraicGeometry
 of that subset. -/
 @[stacks 0G2R "part (b)"]
 theorem exists_maximalPoint_specializes
-    (X : Scheme.{u}) [IsNoetherian X] (T : Set X) {x : X} (hx : x ∈ T) :
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (T : Set X) {x : X} (hx : x ∈ T) :
     ∃ y ∈ maximalPoints T, y ⤳ x := by
   obtain ⟨y, hy, hmin⟩ :=
     exists_minimalFor_of_wellFoundedLT
@@ -101,7 +102,7 @@ theorem exists_maximalPoint_specializes
 subset. -/
 @[stacks 0G2R "part (c)"]
 theorem closure_maximalPoints
-    (X : Scheme.{u}) [IsNoetherian X] (T : Set X) :
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (T : Set X) :
     closure (maximalPoints T) = closure T := by
   apply subset_antisymm
   · exact closure_mono (by rintro y ⟨hy, _⟩; exact hy)
@@ -207,7 +208,7 @@ private theorem genericPoint_has_countable_trace {T : Set S} {Y : Set S}
     · exact isClosed_closure
 
 /-- The maximal points for having a countable dense trace form a finite set. -/
-private theorem maximal_denseTrace_finite (T : Set S) [IsNoetherian S] :
+private theorem maximal_denseTrace_finite (T : Set S) [AlgebraicGeometry.IsNoetherian S] :
     (maximalPoints {x | hasCountableDenseTrace T x}).Finite := by
   classical
   let P : Set S := {x | hasCountableDenseTrace T x}
@@ -287,7 +288,7 @@ private theorem maximal_denseTrace_finite (T : Set S) [IsNoetherian S] :
 /-- An infinite dense subset of a Noetherian scheme contains a countable dense
 subset. -/
 @[stacks 0G2F]
-theorem exists_countable_dense_subset (S : Scheme.{u}) [IsNoetherian S]
+theorem exists_countable_dense_subset (S : Scheme.{u}) [AlgebraicGeometry.IsNoetherian S]
     (T : Set S) (_hT_infinite : T.Infinite) (hT_dense : Dense T) :
     ∃ E : Set S, E ⊆ T ∧ E.Countable ∧ Dense E := by
   classical
@@ -309,3 +310,4 @@ theorem exists_countable_dense_subset (S : Scheme.{u}) [IsNoetherian S]
 end AlgebraicGeometry
 
 end
+end Stacks

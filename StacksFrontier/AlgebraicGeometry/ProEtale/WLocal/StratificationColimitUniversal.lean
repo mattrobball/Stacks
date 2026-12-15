@@ -40,9 +40,11 @@ asserted of one chosen factorization, since without it the factorization is not 
 * [Stacks Project, Tag 0977](https://stacks.math.columbia.edu/tag/0977)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory TopologicalSpace
 
@@ -571,7 +573,7 @@ private theorem closedPrime_eq_of_same_contraction
   have hlift (r : PrimeSpectrum (stratificationColimitRing (A := A)))
       (hr : IsClosed ({r} : Set (PrimeSpectrum (stratificationColimitRing (A := A))))) :
       ∃ z, L.inclusion.base z = specPointEquiv _ r ∧
-        (L.inclusion ≫ Spec.map (CommRingCat.ofHom
+        (L.inclusion ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (stratificationColimitAlgebraMap (A := A)))).base z =
         specPointEquiv A (PrimeSpectrum.comap (stratificationColimitAlgebraMap (A := A)) r) := by
     have hrz : specPointEquiv _ r ∈ Set.range L.inclusion.base := by
@@ -579,15 +581,15 @@ private theorem closedPrime_eq_of_same_contraction
       exact hr
     obtain ⟨z, hz⟩ := hrz
     refine ⟨z, hz, ?_⟩
-    change (Spec.map (CommRingCat.ofHom
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (stratificationColimitAlgebraMap (A := A)))).base (L.inclusion.base z) = _
     rw [hz]
     exact specMap_specPointEquiv _ r
   obtain ⟨zp, hpzp, hmapP⟩ := hlift p hp
   obtain ⟨zq, hqzq, hmapQ⟩ := hlift q hq
-  have hpoint : (L.inclusion ≫ Spec.map (CommRingCat.ofHom
+  have hpoint : (L.inclusion ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (stratificationColimitAlgebraMap (A := A)))).base zp =
-      (L.inclusion ≫ Spec.map (CommRingCat.ofHom
+      (L.inclusion ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (stratificationColimitAlgebraMap (A := A)))).base zq := by
     rw [hmapP, hmapQ, hcontract]
   have hz : zp = zq := (stratificationLimit_closedScheme_bijective L).injective hpoint
@@ -602,12 +604,12 @@ exactly one ring map `A_w → B` whose induced map of spectra is w-local. -/
 @[stacks 0977]
 theorem existsUnique_wLocal_lift
     (A : Type u) (B : Type v) [CommRing A] [CommRing B]
-    (f : A →+* B) [WLocalSpace (Spec (.of B))] :
+    (f : A →+* B) [WLocalSpace (AlgebraicGeometry.Spec (.of B))] :
     ∃! g : stratificationColimitRing (A := A) →+* B,
       g.comp (stratificationColimitAlgebraMap (A := A)) = f ∧
         IsWLocalMap (PrimeSpectrum.comap g) := by
   classical
-  have hB : WLocalSpace (Spec (.of B)) := inferInstance
+  have hB : WLocalSpace (AlgebraicGeometry.Spec (.of B)) := inferInstance
   have : WLocalSpace (PrimeSpectrum B) := hB
   let u : stratificationColimitRing (A := A) →+* B := stratificationColimitLift f
   have hucomp : u.comp (stratificationColimitAlgebraMap (A := A)) = f :=
@@ -777,3 +779,4 @@ theorem existsUnique_wLocal_lift
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -68,7 +68,8 @@ reached through `import all` rather than restated here.
 
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated Pretriangulated.Opposite DerivedCategory
+namespace Stacks
+open _root_.CategoryTheory Limits Pretriangulated Pretriangulated.Opposite _root_.DerivedCategory _root_.Stacks.CategoryTheory.DerivedCategory
 open Pointwise
 
 attribute [local instance] HasDerivedCategory.standard
@@ -81,7 +82,7 @@ namespace Dualizing
 noncomputable abbrev moduleExtInto {A : Type u} [CommRing A]
     (M : Type v) [AddCommGroup M] [Module A M]
     (K : DerivedCategory (ModuleCat.{v} A)) (i : ℤ) :=
-  DerivedCategory.Ext
+  Ext
     ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj (ModuleCat.of A M)) K i
 
 /-- The map on Ext induced contravariantly by the quotient `M → M/fM`. -/
@@ -265,3 +266,4 @@ theorem supportDim_ext_quotient_add_one
   exact Module.supportDim_le_supportDim_quotSMulTop_succ hf
 
 end Dualizing
+end Stacks

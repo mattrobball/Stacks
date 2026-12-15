@@ -43,15 +43,17 @@ topology of the ringed topos is that one.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 0B8P on the small étale sites of algebraic spaces.**  The inverse image of an
@@ -85,3 +87,4 @@ theorem isInvertible_modulePullback_obj (f : X ⟶ Y) (L : Modules.{u, u} B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

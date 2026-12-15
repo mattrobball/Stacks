@@ -33,6 +33,7 @@ public import StacksFrontier.RingTheory.GeometricallyRegular.Defs
 public import StacksFrontier.RingTheory.Kaehler.SmoothRingMapsInTheNoetherianCase
 public import StacksFrontier.RingTheory.FormalFibres.RingMapProperty.QuasiFiniteFormalFibres
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -73,7 +74,7 @@ section
 
 section
 
-open IsLocalRing TensorProduct
+open _root_.IsLocalRing TensorProduct
 open scoped TensorProduct
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -517,3 +518,4 @@ end
 end
 
 end
+end Stacks

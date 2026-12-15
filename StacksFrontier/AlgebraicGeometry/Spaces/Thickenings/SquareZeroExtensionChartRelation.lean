@@ -150,17 +150,19 @@ either: it is applied, and its tag sits on
   algebraic spaces, whose relevant half is missing, which is why Tag 05VH is applied on charts.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Groupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace SquareZeroExtension
 
@@ -185,8 +187,8 @@ is the reason `hrel` is an argument here rather than a recorded impossibility. -
 theorem isEtaleEquivalenceRelation_chartSiteDiagram_map (hterm : IsTerminal S)
     (hcon : ∀ U : SmallEtale B S hS X.obj, B.Contains ((chartSpec B S hS E).obj U))
     {R₀ U₀ : SmallEtale B S hS X.obj} (p q : R₀ ⟶ U₀)
-    (hR₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj R₀)))
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U₀)))
+    (hR₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj R₀)))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U₀)))
     (hrel : IsEquivalenceRelation
       (yoneda.map ((chartSiteDiagram B S hS E hterm hcon).map q))
       (yoneda.map ((chartSiteDiagram B S hS E hterm hcon).map p))) :
@@ -211,8 +213,8 @@ theorem isAlgebraicSpace_quotient_chartSiteDiagram_map
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)] (hterm : IsTerminal S)
     (hcon : ∀ U : SmallEtale B S hS X.obj, B.Contains ((chartSpec B S hS E).obj U))
     {R₀ U₀ : SmallEtale B S hS X.obj} (p q : R₀ ⟶ U₀)
-    (hR₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj R₀)))
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U₀)))
+    (hR₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj R₀)))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U₀)))
     (hrel : IsEquivalenceRelation
       (yoneda.map ((chartSiteDiagram B S hS E hterm hcon).map q))
       (yoneda.map ((chartSiteDiagram B S hS E hterm hcon).map p))) :
@@ -228,3 +230,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

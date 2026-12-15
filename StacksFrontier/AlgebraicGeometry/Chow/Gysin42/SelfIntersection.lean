@@ -142,7 +142,7 @@ scheme instead of on points: the two are the same datum, by
 `Stacks.Chow.integralComponentAt_genericPointOf`. -/
 theorem gysinSelfIntersectionOnComponents_of_components
     (h : ∀ (V : (Stacks.Divisors.zeroScheme X L s).subscheme.IdealSheafData)
-      (hV : IsIntegral V.subscheme)
+      (hV : AlgebraicGeometry.IsIntegral V.subscheme)
       (hDim : schemeDeltaDimension C
         (V.subschemeι ≫ (Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) =
           ((k + 1 : ℤ) : EInt))
@@ -155,7 +155,7 @@ theorem gysinSelfIntersectionOnComponents_of_components
         V hV hDim).val y) :
     GysinSelfIntersectionOnComponents C p k L s chern chernD := by
   intro x hdim y
-  have hV : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have hV : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   have hDim : schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫
       (Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt) := by
     rw [schemeDeltaDimension_integralComponentAt C

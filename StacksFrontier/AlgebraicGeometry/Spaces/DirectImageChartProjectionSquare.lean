@@ -48,16 +48,18 @@ the default budget.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-! ### Chart projections at the index of a chart diagram -/
@@ -71,7 +73,7 @@ theorem directImageChartProjection_congr (q : A ⟶ C) (V : SmallEtale B S hS C.
     {j j' : StructuredArrow (op (chartBaseChange B S hS q V)) (comparisonFunctor B S hS A).op}
     (h : j = j') (F : Sheaf (SmallEtale.topology B S hS A.obj) (Type u))
     (a : (smallEtaleDirectImage B S hS q ⋙
-      Sheaf.sectionsFunctor (SmallEtale.topology B S hS C.obj) (op V)).obj F) :
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS C.obj) (op V)).obj F) :
     HEq ((directImageChartProjection B S hS q V j).app F a)
       ((directImageChartProjection B S hS q V j').app F a) := by
   subst h
@@ -83,7 +85,7 @@ private theorem directImageChartProjection_index_chartDiagramOfIndex (q : A ⟶ 
     (j : StructuredArrow (op (chartBaseChange B S hS q V)) (comparisonFunctor B S hS A).op)
     (F : Sheaf (SmallEtale.topology B S hS A.obj) (Type u))
     (a : (smallEtaleDirectImage B S hS q ⋙
-      Sheaf.sectionsFunctor (SmallEtale.topology B S hS C.obj) (op V)).obj F) :
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS C.obj) (op V)).obj F) :
     HEq ((directImageChartProjection B S hS q V
       (indexOfChartDiagram B S hS q (chartDiagramOfIndex B S hS q V j))).app F a)
       ((directImageChartProjection B S hS q V j).app F a) :=
@@ -172,7 +174,7 @@ theorem directImageChartProjection_pushforwardAlgMap {A₁ A₂ X : AlgebraicSpa
         ((directImageChartProjection B S hS z V j').app
           ((sheafCompose _ (forget CommRingCat.{u})).obj (smallEtaleRingedTopos B S hS A₂).O) s) :=
               by
-  have h1 := Sheaf.hom_congr_app_apply (forgetRing_pushforwardAlgMap B S hS p z) (op V) s
+  have h1 := CategoryTheory.Sheaf.hom_congr_app_apply (forgetRing_pushforwardAlgMap B S hS p z) (op V) s
   refine (congrArg _ h1).trans ?_
   refine (directImageChartProjection_smallToposMorphismTypeU_comp B S hS p z V j' k
     (structureSetSheaf B S hS A₁) _).trans ?_
@@ -364,3 +366,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

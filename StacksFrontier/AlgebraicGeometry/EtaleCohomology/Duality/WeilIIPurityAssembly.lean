@@ -47,7 +47,7 @@ derived category, which is therefore a local instance here.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian MonoidalCategory Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -63,18 +63,18 @@ local instance (Λ : Type) [CommRing Λ] (S : Scheme.{u}) :
     (S.smallEtaleTopology.W (A := ModuleCat.{u + 1} Λ)).IsMonoidal :=
   isMonoidal_W_etaleModules (Λ := Λ) S
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [IsProper f]
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
@@ -90,12 +90,12 @@ private theorem isProper_pullback_snd_specAlgebraMap {k : Type u} [Field k]
 omit [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] [LocallyOfFiniteType f] [IsSeparated f] in
 /-- **The Frobenius on the top cohomology of `X_k̄` is multiplication by `q^d`, at a rational
@@ -108,7 +108,7 @@ theorem constantExtRestriction_geometricFrobeniusBaseChange_top_of_topCohomology
     [SmoothOfRelativeDimension d (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
     [ConnectedSpace (fieldBaseChange (Over.mk f) kbar)] (hℓ : IsUnit (ℓ : kbar))
     (hpt : ∃ s : Spec (.of k) ⟶ X.obj, s ≫ f = 𝟙 _) (hTop : TopCohomologyPointClass ℓ kbar) :
-    ∀ (n : ℕ) (z : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf
+    ∀ (n : ℕ) (z : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf
         (ZMod (ℓ ^ (n + 1))) (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology)
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology) (2 * d)),
@@ -140,18 +140,18 @@ theorem LAdicSheaf.isCharpolyPureOfWeight_of_rationalPoint [IsAlgClosed kbar] (d
     [ConnectedSpace (fieldBaseChange (Over.mk f) kbar)] (hℓ : IsUnit (ℓ : kbar))
     (hpt : ∃ s : Spec (.of k) ⟶ X.obj, s ≫ f = 𝟙 _) (hPD : PoincareDualityCore ℓ kbar)
     (hTop : TopCohomologyPointClass ℓ kbar) (F F' : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
     (hP : ∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f
-        (CompactificationOf.ofProper f) kbar (LAdicSheaf.levelComplex B X ℓ F n))))
-    (hF' : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F' n))
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.levelComplex B X ℓ F n))))
+    (hF' : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F' n))
     (hP' : ∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f
-        (CompactificationOf.ofProper f) kbar (LAdicSheaf.levelComplex B X ℓ F' n))))
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.levelComplex B X ℓ F' n))))
     (μ : ∀ n, (etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1)))
-        (CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ F n) ⊗
+        (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ F n) ⊗
       (etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1)))
-        (CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ F' n) ⟶
+        (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ F' n) ⟶
       Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
         X.obj.smallEtaleTopology)
     (hlisse : ∀ n, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ (n + 1)))
@@ -159,47 +159,47 @@ theorem LAdicSheaf.isCharpolyPureOfWeight_of_rationalPoint [IsAlgClosed kbar] (d
       ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChangeProj (Over.mk f) kbar)).obj
         ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1)))
-          (CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ F' n))))
+          (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ F' n))))
     (hflat : ∀ (n : ℕ) (Ω : Type u) [Field Ω] [IsSepClosed Ω]
       (s : Spec (.of Ω) ⟶ fieldBaseChange (Over.mk f) kbar),
       Module.Flat (ZMod (ℓ ^ (n + 1)))
-        ((((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+        ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).obj
           ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
             (fieldBaseChangeProj (Over.mk f) kbar)).obj
             ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1)))
-              (CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ F' n)))))
+              (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ F' n)))))
     (hμ : ∀ (n : ℕ) (Ω : Type u) [Field Ω] [IsSepClosed Ω]
       (s : Spec (.of Ω) ⟶ fieldBaseChange (Over.mk f) kbar),
       Function.Bijective (TensorProduct.curry (Functor.LaxMonoidal.μ
-        (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+        (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))))
         ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChangeProj (Over.mk f) kbar)).obj
           ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1)))
-            (CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ F n)))
+            (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ F n)))
         ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChangeProj (Over.mk f) kbar)).obj
           ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1)))
-            (CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ F' n))) ≫
-        (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+            (AlgebraicGeometry.CompactificationOf.ofProper f).immersion).obj (LAdicSheaf.etaleLevel B X ℓ F' n))) ≫
+        (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).map
           (inverseImageConstantPairing (fieldBaseChangeProj (Over.mk f) kbar) (ℓ ^ (n + 1))
             (μ n))).hom))
     (i : ℕ) (hi : i ≤ 2 * d) (ι : ℚ_[ℓ] →+* ℂ)
     [FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f
-      (CompactificationOf.ofProper f) kbar F i)]
+      (AlgebraicGeometry.CompactificationOf.ofProper f) kbar F i)]
     [FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f
-      (CompactificationOf.ofProper f) kbar F' (2 * d - i))]
+      (AlgebraicGeometry.CompactificationOf.ofProper f) kbar F' (2 * d - i))]
     (hwt : IsCharpolyMixedOfWeightLE (p ^ q) ι i
       (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-        (CompactificationOf.ofProper f) kbar p q hcard F i).hom)
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q hcard F i).hom)
     (hwt' : IsCharpolyMixedOfWeightLE (p ^ q) ι (2 * d - i)
       (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-        (CompactificationOf.ofProper f) kbar p q hcard F' (2 * d - i)).hom) :
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q hcard F' (2 * d - i)).hom) :
     IsCharpolyPureOfWeight (p ^ q) ι i
       (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-        (CompactificationOf.ofProper f) kbar p q hcard F i).hom := by
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q hcard F i).hom := by
   have := isProper_pullback_snd_specAlgebraMap kbar f
   obtain ⟨ε, hl, hr, hε⟩ := LAdicSheaf.exists_levelPairing B X ℓ f kbar p q hcard d hℓ
     (fun _ _ => hPD) hTop
@@ -208,7 +208,7 @@ theorem LAdicSheaf.isCharpolyPureOfWeight_of_rationalPoint [IsAlgClosed kbar] (d
     (constantExtRestriction_geometricFrobeniusBaseChange_top_of_topCohomologyPointClass B X ℓ f
       kbar p q hcard d hℓ hpt hTop)
     F F' μ hlisse hflat hμ i hi
-  exact LAdicSheaf.isCharpolyPureOfWeight_of_levelPairing B X ℓ f (CompactificationOf.ofProper f)
+  exact LAdicSheaf.isCharpolyPureOfWeight_of_levelPairing B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f)
     kbar p q hcard F F' hF hP hF' hP' i d ι hwt hwt' ε hl hr hε
 
 end Stacks.EtaleCohomology

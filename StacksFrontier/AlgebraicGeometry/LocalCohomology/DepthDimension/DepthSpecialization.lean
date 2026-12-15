@@ -33,11 +33,13 @@ of the set of points of the open subset at which the strict inequality fails.
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 universe u v
 
 namespace Module
+open scoped _root_.Module
 
 /-- A list of elements of a localization can be cleared of denominators simultaneously: after
 multiplying by one common denominator it comes from a list upstairs. -/
@@ -239,3 +241,4 @@ theorem exists_open_depth_localization_ge_and_finite_exceptional
     exact hq.2 (hlen ▸ depth_strict_of_regular_and_not_associated q.val xs hmemq hregq hn)
 
 end Module
+end Stacks

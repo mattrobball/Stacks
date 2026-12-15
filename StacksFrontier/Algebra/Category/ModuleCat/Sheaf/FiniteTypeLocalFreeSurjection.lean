@@ -30,6 +30,7 @@ consumer of the surjection uses.  The index type of the covering lives in the un
 objects of the site, which is where `SheafOfModules.IsFiniteType` puts it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -37,6 +38,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- **A sheaf of modules of finite type is locally a quotient of a finite free module.**  There is
 a family of objects of the site covering the terminal object over each member of which the
@@ -60,3 +62,4 @@ public theorem exists_coversTop_epi_free_of_isFiniteType {C : Type u} [Category.
 end SheafOfModules
 
 end
+end Stacks

@@ -46,8 +46,8 @@ degree `p` to degree `p + 1`, given that `R^{p+1}g_*𝒢 = 0`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -79,10 +79,10 @@ variable {cX} (F : EtaleSheafSystem DX Ab.{u + 1})
 shape `CategoryTheory.Limits.SystemLift I` of systems over a directed set `I : Type u`. -/
 theorem hasExactColimitsOfShape_systemLift_sheaf (X : Scheme.{u}) [IsDirected I (· ≤ ·)]
     [Nonempty I] :
-    HasExactColimitsOfShape (SystemLift I) (Sheaf (smallEtaleTopology X) Ab.{u + 1}) :=
+    HasExactColimitsOfShape (CategoryTheory.Limits.SystemLift I) (Sheaf (smallEtaleTopology X) Ab.{u + 1}) :=
   have : AB5OfSize.{u, u} AddCommGrpCat.{u + 1} :=
     AB5OfSize_of_univLE.{u, u, u + 1, u + 1} AddCommGrpCat.{u + 1}
-  have : HasColimitsOfShape (SystemLift I) AddCommGrpCat.{u + 1} := inferInstance
+  have : HasColimitsOfShape (CategoryTheory.Limits.SystemLift I) AddCommGrpCat.{u + 1} := inferInstance
   Sheaf.hasExactColimitsOfShape _
 
 /-- **Every system has a colimit presentation on the limit**: the inverse images to the limit of
@@ -93,16 +93,16 @@ theorem exists_isPullbackColimitPresentation (F : EtaleSheafSystem DX Ab.{u + 1}
       (ι : ∀ i : Iᵒᵖ, (smallEtalePullbackAb (cX.π.app i)).obj (F.obj i) ⟶ 𝓕),
       IsPullbackCocone cX F ι ∧ IsPullbackColimitPresentation cX 𝓕 F ι := by
   have : HasCoproductsOfShape Iᵒᵖ (Sheaf (smallEtaleTopology cX.pt) Ab.{u + 1}) :=
-    hasColimitsOfShape_sheaf_smallEtaleTopology.{u, u + 1} cX.pt _
+    AlgebraicGeometry.Scheme.hasColimitsOfShape_sheaf_smallEtaleTopology.{u, u + 1} cX.pt _
   have : HasCoproductsOfShape (Σ i j : Iᵒᵖ, i ⟶ j) (Sheaf (smallEtaleTopology cX.pt) Ab.{u + 1}) :=
-    hasColimitsOfShape_sheaf_smallEtaleTopology.{u, u + 1} cX.pt _
+    AlgebraicGeometry.Scheme.hasColimitsOfShape_sheaf_smallEtaleTopology.{u, u + 1} cX.pt _
   let A : Iᵒᵖ → Sheaf (smallEtaleTopology cX.pt) Ab.{u + 1} :=
     fun i => (smallEtalePullbackAb (cX.π.app i)).obj (F.obj i)
   let T : ∀ {i j : Iᵒᵖ}, (i ⟶ j) → (A j ⟶ A i) := fun {i j} a =>
     (conePullbackComp cX a).inv.app (F.obj j) ≫ (smallEtalePullbackAb (cX.π.app i)).map (F.map a)
-  exact ⟨systemColimit A T, systemColimitι A T,
-    fun a => (Category.assoc _ _ _).symm.trans (systemColimitι_compatible A T a),
-    .of_isSystemColimit (isSystemColimit_systemColimit A T)⟩
+  exact ⟨CategoryTheory.Limits.systemColimit A T, CategoryTheory.Limits.systemColimitι A T,
+    fun a => (Category.assoc _ _ _).symm.trans (CategoryTheory.Limits.systemColimitι_compatible A T a),
+    .of_isSystemColimit (CategoryTheory.Limits.isSystemColimit_systemColimit A T)⟩
 
 variable {F G : EtaleSheafSystem DX Ab.{u + 1}} (α : ∀ i, F.obj i ⟶ G.obj i)
   (hα : ∀ {i j : Iᵒᵖ} (a : i ⟶ j),
@@ -138,12 +138,12 @@ theorem mono_of_isPullbackColimitPresentation [IsDirected I (· ≤ ·)] [Nonemp
     (hF : IsPullbackColimitPresentation cX 𝓕 F ιF)
     (hG : IsPullbackColimitPresentation cX 𝓖 G ιG) (u : 𝓕 ⟶ 𝓖)
     (hu : ∀ i, (smallEtalePullbackAb (cX.π.app i)).map (α i) ≫ ιG i = ιF i ≫ u) : Mono u := by
-  have : HasExactColimitsOfShape (SystemLift I) (Sheaf (smallEtaleTopology cX.pt) Ab.{u + 1}) :=
+  have : HasExactColimitsOfShape (CategoryTheory.Limits.SystemLift I) (Sheaf (smallEtaleTopology cX.pt) Ab.{u + 1}) :=
     hasExactColimitsOfShape_systemLift_sheaf cX.pt
-  have : HasColimitsOfShape (SystemLift I) (Sheaf (smallEtaleTopology cX.pt) Ab.{u + 1}) :=
-    hasColimitsOfShape_sheaf_smallEtaleTopology.{u, u + 1} cX.pt (SystemLift I)
+  have : HasColimitsOfShape (CategoryTheory.Limits.SystemLift I) (Sheaf (smallEtaleTopology cX.pt) Ab.{u + 1}) :=
+    AlgebraicGeometry.Scheme.hasColimitsOfShape_sheaf_smallEtaleTopology.{u, u + 1} cX.pt (CategoryTheory.Limits.SystemLift I)
   have : ∀ i, Mono ((smallEtalePullbackAb (cX.π.app i)).map (α i)) := fun i => inferInstance
-  exact IsSystemColimit.mono_of_isSystemColimit (F.pullbackDiagramMap_comp cX)
+  exact CategoryTheory.Limits.IsSystemColimit.mono_of_isSystemColimit (F.pullbackDiagramMap_comp cX)
     (G.pullbackDiagramMap_comp cX) (fun i => (smallEtalePullbackAb (cX.π.app i)).map (α i))
     (pullbackDiagramMap_comp_map α hα) (pullbackDiagramMap_comp_ι hιF)
     (pullbackDiagramMap_comp_ι hιG) hF.isSystemColimit hG.isSystemColimit u
@@ -238,7 +238,7 @@ theorem exists_injective_shortExact_presentation (F : EtaleSheafSystem DX Ab.{u 
       ← reassoc_of% pullbackDiagramMap_comp_map β hβ a, hv i,
       reassoc_of% pullbackDiagramMap_comp_ι hιG a, hv j]
   have hQ : IsPullbackColimitPresentation cX 𝓠 Q ιQ :=
-    .of_isSystemColimit <| IsSystemColimit.of_cokernel
+    .of_isSystemColimit <| CategoryTheory.Limits.IsSystemColimit.of_cokernel
       (A := fun i => (smallEtalePullbackAb (cX.π.app i)).obj (F.obj i))
       (B := fun i => (smallEtalePullbackAb (cX.π.app i)).obj (G.obj i))
       (C := fun i => (smallEtalePullbackAb (cX.π.app i)).obj (Q.obj i))

@@ -35,6 +35,7 @@ multiplication map `⨁_{a ∈ J} ℱ ⟶ ℱ`.
 * [Stacks Project, Tag 0D2U](https://stacks.math.columbia.edu/tag/0D2U)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.moduleToAbelianSheaf_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -45,7 +46,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TensorProduct
 open Stacks.Cohomology.SiteModules
 
 universe u v
@@ -53,6 +54,7 @@ universe u v
 /-! ### `A / J` as a cokernel -/
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {A : Type u} [CommRing A] (J : Ideal A)
 
@@ -77,7 +79,7 @@ theorem idealQuotientMk_comp_idealQuotientMul (a : A) :
 
 /-- The map `⨁_{a ∈ J} A ⟶ A` whose `a`-th component is multiplication by `a`. -/
 def sigmaIdealHom : (∐ fun _ : J => ModuleCat.of A A) ⟶ ModuleCat.of A A :=
-  Sigma.desc fun a => ModuleCat.ofHom (LinearMap.toSpanSingleton A A a)
+  Limits.Sigma.desc fun a => ModuleCat.ofHom (LinearMap.toSpanSingleton A A a)
 
 /-- The `a`-th component of `⨁_{a ∈ J} A ⟶ A` is multiplication by `a`. -/
 @[reassoc]
@@ -114,6 +116,7 @@ def isColimitCokernelCoforkIdealQuotientMk :
 end ModuleCat
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory.Iso
 
 variable {C : Type*} [Category C] {P Q P' R : C}
 
@@ -131,6 +134,7 @@ theorem symm_trans_trans_hom_comm (e₁ : P ≅ Q) (e₂ : P ≅ P') (e₃ : P' 
 end CategoryTheory.Iso
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R Γ₁ Γ₂ : Type*} [CommRing R] [Ring Γ₁] [Ring Γ₂] (φ₁ : R →+* Γ₁) (φ₂ : R →+* Γ₂)
   {M₁ : ModuleCat.{v} Γ₁} {M₂ : ModuleCat.{v} Γ₂}
@@ -141,7 +145,7 @@ def restrictScalarsLinearEquivOfForget₂Iso
     (Θ : (forget₂ (ModuleCat.{v} Γ₁) AddCommGrpCat.{v}).obj M₁ ≅
       (forget₂ (ModuleCat.{v} Γ₂) AddCommGrpCat.{v}).obj M₂)
     (h : ∀ (r : R) (x : M₁), Θ.hom (φ₁ r • x) = φ₂ r • (show M₂ from Θ.hom x)) :
-    (restrictScalars φ₁).obj M₁ ≃ₗ[R] (restrictScalars φ₂).obj M₂ :=
+    (_root_.ModuleCat.restrictScalars φ₁).obj M₁ ≃ₗ[R] (_root_.ModuleCat.restrictScalars φ₂).obj M₂ :=
   AddEquiv.toLinearEquiv Θ.addCommGroupIsoToAddEquiv h
 
 /-- An isomorphism `Θ` of underlying abelian groups commuting with endomorphisms `μ₁ r`, `μ₂ r`
@@ -160,10 +164,11 @@ theorem forget₂Iso_hom_smul_of_naturality
 end ModuleCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasInjectiveResolutions_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### `ℱ ⊗_A (A / J) ≅ ℱ / J ℱ` -/
 
@@ -404,7 +409,7 @@ attribute [local instance]
 
 section Cohomology
 
-variable {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
 
 /-- `A / J` is of finite type over `A`. -/
@@ -425,14 +430,14 @@ abbrev idealQuotientSpecMap : idealQuotientSpecObject B S hS J ⟶ V :=
 
 /-- `Spec (A / J)` is affine. -/
 instance isAffine_idealQuotientSpecObject :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (idealQuotientSpecObject B S hS J)) :=
-  inferInstanceAs (IsAffine (Spec _))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (idealQuotientSpecObject B S hS J)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
 
 /-- On global functions, `Spec (A / J) ⟶ V` is the projection `A ⟶ A / J` followed by
 `A / J ≅ Γ(Spec (A / J), 𝒪)`. -/
 theorem idealQuotientSpecMap_appTop (a : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) :
     ((BigFppfOver.toScheme B S hS).map (idealQuotientSpecMap B S hS J)).appTop a =
-      (Scheme.ΓSpecIso (.of (Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸ J))).inv
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸ J))).inv
         (Ideal.Quotient.mk J a) :=
   specAlgebraToAffine_appTop B S hS _ (RingEquiv.refl _) _ a
 
@@ -443,9 +448,9 @@ def idealQuotientSpecFunctionsIso :
   LinearEquiv.toModuleIso (X₁ := Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸ J)
     (X₂ := Γ((BigFppfOver.toScheme B S hS).obj (idealQuotientSpecObject B S hS J), ⊤))
     { toFun := fun x =>
-        (Scheme.ΓSpecIso (.of (Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸ J))).inv x
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸ J))).inv x
       invFun := fun y =>
-        (Scheme.ΓSpecIso (.of (Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸ J))).hom y
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸ J))).hom y
       map_add' := fun x y => map_add _ x y
       map_smul' := fun a x => by
         obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
@@ -455,9 +460,9 @@ def idealQuotientSpecFunctionsIso :
         rw [h, map_mul, ← idealQuotientSpecMap_appTop B S hS J a]
         rfl
       left_inv := fun x => Iso.inv_hom_id_apply
-        (Scheme.ΓSpecIso (.of (Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸ J))) x
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸ J))) x
       right_inv := fun y => Iso.hom_inv_id_apply
-        (Scheme.ΓSpecIso (.of (Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸ J))) y }
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸ J))) y }
 
 /-- The isomorphism `A / J ≅ Γ(Spec (A / J), 𝒪)` carries multiplication by `a ∈ A` to
 multiplication by the image of `a` in `Γ(Spec (A / J), 𝒪)`. -/
@@ -475,7 +480,7 @@ variable {X : AlgebraicSpaces B S hS} (p : X ⟶
 
 /-- The closed subspace `X_J = Spec (A / J) ×_V X` of `X`. -/
 abbrev idealQuotientBaseChange : AlgebraicSpaces B S hS :=
-  pullback (schemeSpaceMap (idealQuotientSpecMap B S hS J)) p
+  Limits.pullback (schemeSpaceMap (idealQuotientSpecMap B S hS J)) p
 
 /-- The pullback `ℱ_J` of `ℱ` to `X_J = Spec (A / J) ×_V X`. -/
 abbrev idealQuotientBaseChangeModule :
@@ -496,7 +501,7 @@ abbrev idealQuotientBaseChangeRingHom :
 /-- `H ⁱ (X, ℱ / J ℱ) ≅ H ⁱ (X_J, ℱ_J)` as abelian groups: `ℱ / J ℱ ≅ ℱ ⊗_A (A / J)`
 (`AlgebraicGeometry.Space.sectionsTensorIdealQuotientIso`), `A / J = Γ(Spec (A / J), 𝒪)`, and
 `AlgebraicGeometry.Space.cohomologySectionsTensorBaseChangeIso`. -/
-abbrev cohomologyIdealQuotientBaseChangeIso (hF : F.IsQuasicoherentOnSite) (i : ℕ) :
+abbrev cohomologyIdealQuotientBaseChangeIso (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ) :
     (forget₂ _ AddCommGrpCat.{u + 1}).obj ((spaceCohomology B S hS X i).obj
         (idealQuotient (baseFunctionsToGlobalSections B S hS p) F J)) ≅
       (forget₂ _ AddCommGrpCat.{u + 1}).obj ((spaceCohomology B S hS
@@ -508,7 +513,7 @@ abbrev cohomologyIdealQuotientBaseChangeIso (hF : F.IsQuasicoherentOnSite) (i : 
 
 /-- The isomorphism `H ⁱ (X, ℱ / J ℱ) ≅ H ⁱ (X_J, ℱ_J)` carries multiplication by `a ∈ A` on
 the source to multiplication by `a` on the target. -/
-theorem cohomologyIdealQuotientBaseChangeIso_hom_naturality (hF : F.IsQuasicoherentOnSite)
+theorem cohomologyIdealQuotientBaseChangeIso_hom_naturality (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (i : ℕ)
     (a : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) :
     (forget₂ _ AddCommGrpCat.{u + 1}).map ((spaceCohomology B S hS X i).map
@@ -520,7 +525,7 @@ theorem cohomologyIdealQuotientBaseChangeIso_hom_naturality (hF : F.IsQuasicoher
           (idealQuotientBaseChange B S hS J p) i).map (globalSmul _
             (idealQuotientBaseChangeRingHom B S hS J p a)
             (idealQuotientBaseChangeModule B S hS J p F))) :=
-  Iso.symm_trans_trans_hom_comm _ _ _ _ _ _ _
+  CategoryTheory.Iso.symm_trans_trans_hom_comm _ _ _ _ _ _ _
     (cohomologyIsoOfAbelianSheafIso_hom_naturality B S hS _ i _ _
       (sectionsTensorIdealQuotientIso_hom_naturality B S hS p F J a))
     (((cohomologySectionsTensor B S hS X (baseFunctionsToGlobalSections B S hS p) F i).map_comp
@@ -535,7 +540,7 @@ theorem cohomologyIdealQuotientBaseChangeIso_hom_naturality (hF : F.IsQuasicoher
 /-- **`H ⁱ (X, ℱ / J ℱ) ≅ H ⁱ (X_J, ℱ_J)` as `A`-modules**, for a quasi-coherent `ℱ` on an
 algebraic space `X` over the affine object `V`, `A = Γ(V, 𝒪)`, `J ⊆ A` an ideal and
 `X_J = Spec (A / J) ×_V X`. -/
-def cohomologyIdealQuotientBaseChangeEquiv (hF : F.IsQuasicoherentOnSite) (i : ℕ) :
+def cohomologyIdealQuotientBaseChangeEquiv (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ) :
     cohomologyRes (baseFunctionsToGlobalSections B S hS p) i
         (idealQuotient (baseFunctionsToGlobalSections B S hS p) F J) ≃ₗ[Γ((BigFppfOver.toScheme
           B S hS).obj V, ⊤)]
@@ -559,3 +564,4 @@ end Cohomology
 end AlgebraicGeometry.Space
 
 end
+end Stacks

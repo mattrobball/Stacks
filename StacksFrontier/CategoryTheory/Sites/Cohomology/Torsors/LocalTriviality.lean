@@ -106,19 +106,19 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- The restriction of a sheaf of groups on `(C, J)` to the localized site `(C/V, J.over V)`:
 its sections over an object `W → V` are the sections over `W`. -/
-def SheafOfGroups.over (𝒢 : SheafOfGroups.{t} (C := C) J) (V : C) :
-    SheafOfGroups.{t} (C := Over V) (J.over V) where
+def _root_.Stacks.SheafOfGroups.over (𝒢 : Stacks.SheafOfGroups.{t} (C := C) J) (V : C) :
+    Stacks.SheafOfGroups.{t} (C := Over V) (J.over V) where
   presheaf := (Over.forget V).op ⋙ 𝒢.presheaf
   isSheaf := ((J.overPullback (Type t) V).obj ⟨𝒢.presheaf, 𝒢.isSheaf⟩).property
   group _ := 𝒢.group _
   map_mul f a b := 𝒢.map_mul ((Over.forget V).op.map f) a b
 
-variable {𝒢 : SheafOfGroups.{t} (C := C) J}
+variable {𝒢 : Stacks.SheafOfGroups.{t} (C := C) J}
 
 /-- The restriction of a pseudo-torsor to the localized site `(C/V, J.over V)`, a pseudo-torsor
 under the restriction of the sheaf of groups. -/
-def PseudoTorsor.over (F : PseudoTorsor.{t} 𝒢) (V : C) :
-    PseudoTorsor.{t} (𝒢.over V) where
+def _root_.Stacks.PseudoTorsor.over (F : Stacks.PseudoTorsor.{t} 𝒢) (V : C) :
+    Stacks.PseudoTorsor.{t} (𝒢.over V) where
   presheaf := (Over.forget V).op ⋙ F.presheaf
   isSheaf := ((J.overPullback (Type t) V).obj ⟨F.presheaf, F.isSheaf⟩).property
   act _ g s := F.act _ g s
@@ -129,7 +129,7 @@ def PseudoTorsor.over (F : PseudoTorsor.{t} 𝒢) (V : C) :
 
 /-- The restriction of a torsor to a localized site is a torsor: a covering of the image of an
 object of `C/V` is a covering of that object. -/
-lemma PseudoTorsor.over_isTorsor (F : PseudoTorsor.{t} 𝒢) (hF : F.IsTorsor) (V : C) :
+lemma _root_.Stacks.PseudoTorsor.over_isTorsor (F : Stacks.PseudoTorsor.{t} 𝒢) (hF : F.IsTorsor) (V : C) :
     (F.over V).IsTorsor := by
   intro W
   obtain ⟨S, hS, hne⟩ := hF W.left
@@ -139,8 +139,8 @@ lemma PseudoTorsor.over_isTorsor (F : PseudoTorsor.{t} 𝒢) (hF : F.IsTorsor) (
 /-- Global sections of a presheaf restricted to a localized site are its sections over the
 object at which the site is localized: a compatible family on `C/V` is determined by its value
 at the identity, and every section over `V` extends to one by restriction. -/
-lemma nonempty_globalSections_comp_forget_iff (P : Cᵒᵖ ⥤ Type t) (V : C) :
-    Nonempty (GlobalSections ((Over.forget V).op ⋙ P)) ↔ Nonempty (P.obj (op V)) := by
+lemma _root_.Stacks.nonempty_globalSections_comp_forget_iff (P : Cᵒᵖ ⥤ Type t) (V : C) :
+    Nonempty (Stacks.GlobalSections ((Over.forget V).op ⋙ P)) ↔ Nonempty (P.obj (op V)) := by
   rw [Stacks.Cohomology.Torsors.nonempty_globalSections_iff_sectionFamily]
   constructor
   · rintro ⟨s, -⟩
@@ -154,16 +154,16 @@ lemma nonempty_globalSections_comp_forget_iff (P : Cᵒᵖ ⥤ Type t) (V : C) :
 /-- **The torsors trivial over an object.** A pseudo-torsor restricts to a trivial pseudo-torsor
 on the localized site at `V` exactly when it has a section over `V`. This is Stacks 03AI on the
 localized site, where global sections are the sections over `V`. -/
-theorem PseudoTorsor.isTrivial_over_iff (F : PseudoTorsor.{t} 𝒢) (V : C) :
+theorem _root_.Stacks.PseudoTorsor.isTrivial_over_iff (F : Stacks.PseudoTorsor.{t} 𝒢) (V : C) :
     (F.over V).IsTrivial ↔ Nonempty (F.presheaf.obj (op V)) := by
-  rw [← nonempty_globalSections_comp_forget_iff F.presheaf V]
-  exact ⟨nonempty_globalSections_of_isTrivial (F.over V),
-    isTrivial_of_nonempty_globalSections (F.over V)⟩
+  rw [← Stacks.nonempty_globalSections_comp_forget_iff F.presheaf V]
+  exact ⟨Stacks.nonempty_globalSections_of_isTrivial (F.over V),
+    Stacks.isTrivial_of_nonempty_globalSections (F.over V)⟩
 
 /-- A pseudo-torsor with a section over every object of the site is trivial. -/
-lemma PseudoTorsor.isTrivial_of_terminal_section {V : C} (hV : Limits.IsTerminal V)
-    (F : PseudoTorsor.{t} 𝒢) (x : F.presheaf.obj (op V)) : F.IsTrivial := by
-  refine isTrivial_of_nonempty_globalSections F
+lemma _root_.Stacks.PseudoTorsor.isTrivial_of_terminal_section {V : C} (hV : Limits.IsTerminal V)
+    (F : Stacks.PseudoTorsor.{t} 𝒢) (x : F.presheaf.obj (op V)) : F.IsTrivial := by
+  refine Stacks.isTrivial_of_nonempty_globalSections F
     ((Stacks.Cohomology.Torsors.nonempty_globalSections_iff_sectionFamily F.presheaf).2
       ⟨fun W ↦ F.presheaf.map (hV.from W.unop).op x, ?_⟩)
   intro W W' f

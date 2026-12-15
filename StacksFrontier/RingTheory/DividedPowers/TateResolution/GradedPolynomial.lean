@@ -35,9 +35,11 @@ is the ambient `algebraMap R A` with its values corestricted to the stage.
 * [Stacks Project, Tag 09PN](https://stacks.math.columbia.edu/tag/09PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w z
 
@@ -120,3 +122,4 @@ public structure GradedDividedPowerPolynomial
 end DividedPowers.TateResolution
 
 end
+end Stacks

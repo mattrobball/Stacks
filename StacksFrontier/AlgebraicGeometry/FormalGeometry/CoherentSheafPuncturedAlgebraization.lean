@@ -105,7 +105,7 @@ objects, so the two functors need only be compared on those.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Opposite
-open AlgebraicGeometry.ProEtale
+open _root_.Stacks.AlgebraicGeometry.ProEtale
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -219,7 +219,7 @@ theorem coherentFormalAlgebraization (I : Ideal A) (s d : ℤ)
     (hdualizing : Dualizing.IsDualizingComplex omega)
     (hcd : Stacks.LocalCohomology.cohomologicalDimension A I
       (Ideal.fg_of_isNoetherianRing I) ≤ d)
-    (F : (complementZeroLocus A (maximalIdeal A) : Scheme).Modules) [F.IsCoherent]
+    (F : (complementZeroLocus A (maximalIdeal A) : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (h2 : StalkDepthOrDimensionBound I F s d) :
     ∃ M : ModuleCat.{u} A, Module.Finite A M ∧
       Nonempty (F ≅ ((tilde.functor (CommRingCat.of A)).obj M).restrict

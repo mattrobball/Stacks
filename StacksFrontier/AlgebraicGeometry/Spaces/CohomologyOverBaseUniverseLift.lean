@@ -36,21 +36,23 @@ cohomology over the base ring of its universe lift is the universe lift of its c
 * [Stacks Project, Tag 071H](https://stacks.math.columbia.edu/tag/071H)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory Limits Stacks.Cohomology.SiteModules
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The `𝒪_F`-modules on the small étale ringed site of an algebraic space, at the universe of
 the structure rings, have a separator: they form a Grothendieck abelian category, the site being
 essentially small. -/
-theorem hasSeparator_modules_ringUniverse (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem hasSeparator_modules_ringUniverse (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     HasSeparator (Modules.{u, u} B S hS F hF) := by
   have : EssentiallySmall.{u} (smallEtaleRingedSite B S hS F hF).C := by
@@ -60,51 +62,51 @@ theorem hasSeparator_modules_ringUniverse (B : BigFppfSite.{u}) (S : Scheme.{u})
     SheafOfModules.isGrothendieckAbelian_of_essentiallySmall _
   infer_instance
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
 
 /-- **The cohomology over the base ring of the universe lift of a module is the universe lift of
 its cohomology.** For an `𝒪_X`-module `M` with sections in the universe `u` of the structure
 sheaf, `AlgebraicGeometry.Space.cohomologyOverBase` of its universe lift is, as an `A`-module, the
 universe lift of the `i`-th right derived functor of global sections at `M`, with scalars
 restricted along `AlgebraicGeometry.Space.baseRingHom`. -/
-def cohomologyOverBaseUliftForPresentationIso (M : Modules.{u, u} B (Spec (.of A)) hA X hX)
+def cohomologyOverBaseUliftForPresentationIso (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX)
     (i : ℕ) :
-    have := enoughInjectives_modules B (Spec (.of A)) hA X hX
+    have := enoughInjectives_modules B (AlgebraicGeometry.Spec (.of A)) hA X hX
     cohomologyOverBase.{u, w} A B hA X hX
         (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, max (u + 1) w} M) i ≅
       (ModuleCat.uliftFunctor.{max (u + 1) w} A).obj
         ((ModuleCat.restrictScalars (baseRingHom A B hA X hX)).obj
           (((globalSectionsFunctor.{u + 1, u, u, u}
             (Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)).rightDerived i).obj M)) := by
-  have := enoughInjectives_modules B (Spec (.of A)) hA X hX
-  have := hasSeparator_modules_ringUniverse B (Spec (.of A)) hA X hX
+              (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)).rightDerived i).obj M)) := by
+  have := enoughInjectives_modules B (AlgebraicGeometry.Spec (.of A)) hA X hX
+  have := hasSeparator_modules_ringUniverse B (AlgebraicGeometry.Spec (.of A)) hA X hX
   have := site_hasSheafify_addCommGrp.{u + 1, u, w}
-    (J := (smallEtaleRingedSite B (Spec (.of A)) hA X hX).J)
+    (J := (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).J)
   have := site_wEqualsLocallyBijective_addCommGrp.{u + 1, u, w}
-    (J := (smallEtaleRingedSite B (Spec (.of A)) hA X hX).J)
+    (J := (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).J)
   have := site_hasSheafify_addCommGrp.{u + 1, u, u}
-    (J := (smallEtaleRingedSite B (Spec (.of A)) hA X hX).J)
+    (J := (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).J)
   have := moduleSheavesEnoughInjectives.{u + 1, u, u, w}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)
+    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)
   exact (ModuleCat.restrictScalars (baseRingHom A B hA X hX)).mapIso
     ((rightDerivedGlobalSectionsUliftForPresentationIso.{w}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)
         i).app M).symm
 
 /-- Finiteness over the base ring of the cohomology of the universe lift of a module is
 finiteness of the cohomology of the module. -/
 theorem moduleFinite_cohomologyOverBase_uliftForPresentation_iff_rightDerived
-    (M : Modules.{u, u} B (Spec (.of A)) hA X hX) (i : ℕ) :
-    have := enoughInjectives_modules B (Spec (.of A)) hA X hX
+    (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) (i : ℕ) :
+    have := enoughInjectives_modules B (AlgebraicGeometry.Spec (.of A)) hA X hX
     Module.Finite A (cohomologyOverBase.{u, w} A B hA X hX
         (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, max (u + 1) w} M) i) ↔
       Module.Finite A ((ModuleCat.restrictScalars (baseRingHom A B hA X hX)).obj
         (((globalSectionsFunctor.{u + 1, u, u, u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)).rightDerived i).obj M)) := by
+            (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)).rightDerived i).obj M)) := by
   intro
   rw [Module.Finite.equiv_iff
     (cohomologyOverBaseUliftForPresentationIso.{u, w} A B hA X hX M i).toLinearEquiv]
@@ -113,34 +115,34 @@ theorem moduleFinite_cohomologyOverBase_uliftForPresentation_iff_rightDerived
 /-- Vanishing of the cohomology of the universe lift of a module is vanishing of the cohomology
 of the module. -/
 theorem isZero_cohomologyOverBase_uliftForPresentation_iff_rightDerived
-    (M : Modules.{u, u} B (Spec (.of A)) hA X hX) (i : ℕ) :
-    have := enoughInjectives_modules B (Spec (.of A)) hA X hX
+    (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) (i : ℕ) :
+    have := enoughInjectives_modules B (AlgebraicGeometry.Spec (.of A)) hA X hX
     IsZero (cohomologyOverBase.{u, w} A B hA X hX
         (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, max (u + 1) w} M) i) ↔
       IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)).rightDerived i).obj M) := by
+            (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)).rightDerived i).obj M) := by
   intro
   rw [Iso.isZero_iff (cohomologyOverBaseUliftForPresentationIso.{u, w} A B hA X hX M i),
     ModuleCat.isZero_iff_subsingleton, ModuleCat.isZero_iff_subsingleton]
   let N := ((globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)).rightDerived i).obj M
+      (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)).rightDerived i).obj M
   let e : ULift.{max (u + 1) w} N ≃ N := Equiv.ulift
   exact ⟨fun h ↦ @Equiv.subsingleton _ _ e.symm h, fun h ↦ @Equiv.subsingleton _ _ e h⟩
 
 /-- The dimension over a field of the cohomology of the universe lift of a module is the
 dimension of the cohomology of the module. -/
 theorem finrank_cohomologyOverBase_uliftForPresentation (k : Type u) [Field k]
-    (hk : B.Contains (Spec (.of k))) (Y : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hY : IsAlgebraicSpace B (Spec (.of k)) hk Y) (M : Modules.{u, u} B (Spec (.of k)) hk Y hY)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hY : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk Y) (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk Y hY)
     (i : ℕ) :
-    have := enoughInjectives_modules B (Spec (.of k)) hk Y hY
+    have := enoughInjectives_modules B (AlgebraicGeometry.Spec (.of k)) hk Y hY
     Module.finrank k (cohomologyOverBase.{u, w} k B hk Y hY
         (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, max (u + 1) w} M) i) =
       Module.finrank k ((ModuleCat.restrictScalars (baseRingHom k B hk Y hY)).obj
         (((globalSectionsFunctor.{u + 1, u, u, u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of k)) hk Y hY).O)).rightDerived i).obj M)) := by
+            (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk Y hY).O)).rightDerived i).obj M)) := by
   intro
   rw [(cohomologyOverBaseUliftForPresentationIso.{u, w} k B hk Y hY M i).toLinearEquiv.finrank_eq]
   exact ULift.moduleEquiv.finrank_eq
@@ -148,3 +150,4 @@ theorem finrank_cohomologyOverBase_uliftForPresentation (k : Type u) [Field k]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

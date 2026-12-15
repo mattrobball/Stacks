@@ -48,11 +48,13 @@ by the class of rings over which the chart condition quantifies, exactly as for 
 * [Stacks Project, Tag 0GCL](https://stacks.math.columbia.edu/tag/0GCL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -70,7 +72,7 @@ read off from the implication (1) ⟹ (2) of Section 0AQ2 at `WAdm^{adic*}`. The
 under its own name because the rig-smooth and rig-flat developments, which work over the
 Noetherian adic class, state their adicness hypotheses with it. -/
 abbrev IsAdicOnEveryAffineEtaleDiagramNoetherian
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
   HasPropertyOnEveryAffineEtaleDiagram B S hS
     (fun R ↦ TopologicalRing.IsAdic R ∧ IsNoetherianRing R)
@@ -82,7 +84,7 @@ abbrev IsAdicOnEveryAffineEtaleDiagramNoetherian
 `P` of arrows of `WAdm^{Noeth}` is stable under base change by a local property `Q`, condition
 (1) of Stacks 0ANG passes from a morphism with `P` and a morphism with `Q` to the second
 projection of their fibre product. -/
-abbrev TransfersBaseChangeOnAffineEtaleDiagrams (B : BigFppfSite.{u}) (S : Scheme.{u})
+abbrev TransfersBaseChangeOnAffineEtaleDiagrams (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : Prop :=
   ∀ (P Q : ∀ {R₁ R₂ : Type u} [CommRing R₁] [TopologicalSpace R₁] [IsTopologicalRing R₁]
       [CommRing R₂] [TopologicalSpace R₂] [IsTopologicalRing R₂], (R₁ →+* R₂) → Prop),
@@ -98,3 +100,4 @@ abbrev TransfersBaseChangeOnAffineEtaleDiagrams (B : BigFppfSite.{u}) (S : Schem
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

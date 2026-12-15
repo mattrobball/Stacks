@@ -74,24 +74,24 @@ be a cartesian square. For every object `E` of the derived category of abelian s
 public theorem isIso_etaleAbelianDerivedBaseChange_of_cohomologyCommutesWithBaseChange
     {X X' Y Y' : Scheme.{u}} {f : X ⟶ Y} (hf : CohomologyCommutesWithBaseChange.{u, v} f)
     {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g)
-    (E : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (E : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})) (n : ℤ)
-    (hE : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hE : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       E.IsGE n)
-    (hT : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hT : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Stacks.Torsion.torsionCohomologyProperty.{max (u + 1) v} X.smallEtaleTopology E) :
     IsIso ((etaleAbelianDerivedBaseChange.{u, v} f g g' f' sq.w).app E) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
-  NatTrans.isIso_app_of_isGE (etaleAbelianDerivedBaseChange.{u, v} f g g' f' sq.w)
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
+  CategoryTheory.NatTrans.isIso_app_of_isGE (etaleAbelianDerivedBaseChange.{u, v} f g g' f' sq.w)
     (fun L m hL ↦ by
       have := hL
-      exact Functor.isGE_obj_mapDerivedCategory (etaleAbelianInverseImage.{u, v} g) _ m
+      exact CategoryTheory.Functor.isGE_obj_mapDerivedCategory (etaleAbelianInverseImage.{u, v} g) _ m
         (Stacks.DerivedFunctor.isGE_totalRightDerived_obj (etaleAbelianDirectImage.{u, v} f) L m))
     (fun L m hL ↦ by
-      have := Functor.isGE_obj_mapDerivedCategory (etaleAbelianInverseImage.{u, v} g') L m hL
+      have := CategoryTheory.Functor.isGE_obj_mapDerivedCategory (etaleAbelianInverseImage.{u, v} g') L m hL
       exact Stacks.DerivedFunctor.isGE_totalRightDerived_obj (etaleAbelianDirectImage.{u, v} f')
         _ m)
     E n hE (fun q ↦ hf g g' f' sq _ (hT q))

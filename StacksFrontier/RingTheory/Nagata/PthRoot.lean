@@ -66,7 +66,7 @@ with the completion along `𝔫`, the argument evaluates the vanishing nilpotent
 
 namespace Stacks.Nagata.PthRootDescent
 
-open Polynomial IsLocalRing _root_.AdicCompletion
+open _root_.Polynomial _root_.IsLocalRing _root_.AdicCompletion
 
 /-! ### Comparison maps between adic completions -/
 
@@ -102,7 +102,7 @@ theorem factorPow_comp_quotientMapEvalₐ {A B : Type*} [CommRing A] [CommRing B
   ext y
   obtain ⟨x, hx⟩ := Ideal.Quotient.mk_surjective (evalₐ I n y)
   have hm : evalₐ I m y = Ideal.Quotient.mk (I ^ m) x := by
-    rw [← factorPow_evalₐ I hle y, ← hx, Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk]
+    rw [← Stacks.AdicCompletion.factorPow_evalₐ I hle y, ← hx, Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk]
   simp only [RingHom.coe_comp, Function.comp_apply, quotientMapEvalₐ_apply]
   rw [hm, ← hx, Ideal.quotientMap_mk, Ideal.quotientMap_mk, Ideal.Quotient.factorPow,
     Ideal.Quotient.factor_mk]
@@ -388,7 +388,7 @@ the completion `A^`. Then the completion of the local ring `B = A[X] ⧸ (X ^ p 
 reduced: the difference `β - α` of the two `p`-th roots of `a` in `B^` is a nonzero element whose
 `p`-th power is zero. It is nonzero because `𝔫 ^ N ⊆ 𝔪B` for some `N`, while the root `β` of
 `X ^ p - a` does not lie in `A + 𝔪B`. -/
-public theorem _root_.AdjoinRoot.not_isReduced_adicCompletion_of_pow_eq {A : Type*} [CommRing A]
+public theorem _root_.Stacks.AdjoinRoot.not_isReduced_adicCompletion_of_pow_eq {A : Type*} [CommRing A]
     [IsLocalRing A] [IsDomain A] [IsNoetherianRing A] {p : ℕ} [Fact p.Prime] [CharP A p] {a : A}
     [IsLocalRing (AdjoinRoot (X ^ p - C a))] {α : AdicCompletion (maximalIdeal A) A}
     (hα : α ^ p = algebraMap A (AdicCompletion (maximalIdeal A) A) a) :
@@ -476,8 +476,8 @@ characteristic assumption is on the fraction field of `A`; that is the same cond
   completion map. Noetherian is absorbed into `IsNagataRing` (Definition 032R(2)), primality of \
   `p` into `p ≠ 0` over a domain (`CharP.char_is_prime_or_zero`), and the characteristic of \
   `Frac A` is read off `A`. The completion is `AdicCompletion (maximalIdeal A) A` as in Tag 032X."]
-public theorem IsNagataRing.exists_pow_eq_iff_exists_pow_eq_adicCompletion {A : Type*}
-    [CommRing A] [IsLocalRing A] [IsDomain A] (hA : IsNagataRing A) {p : ℕ} [CharP A p]
+public theorem _root_.Stacks.IsNagataRing.exists_pow_eq_iff_exists_pow_eq_adicCompletion {A : Type*}
+    [CommRing A] [IsLocalRing A] [IsDomain A] (hA : Stacks.IsNagataRing A) {p : ℕ} [CharP A p]
     (hp : p ≠ 0) (a : A) :
     (∃ b : A, b ^ p = a) ↔
       ∃ α : AdicCompletion (IsLocalRing.maximalIdeal A) A,

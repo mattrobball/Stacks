@@ -128,7 +128,7 @@ public noncomputable def quotientEquivFiberStalkAt (y : f.fiber (f x)) (hy : y =
           (algebraMap (ToType (S.presheaf.stalk (f x))) (ToType (X.sheaf.presheaf.stalk x))))
       ≃+* ToType ((f.fiber (f x)).presheaf.stalk y) := by
   subst hy
-  exact quotientStalkEquivFiberStalk f x
+  exact AlgebraicGeometry.quotientStalkEquivFiberStalk f x
 
 /-- The local ring of the fibre as the quotient of `𝒪_{X,x}` by the extended maximal ideal of
 `𝒪_{S,f x}`, at the canonical point `Stacks.FiberCotangentIdentification.fiberPoint`. -/
@@ -148,7 +148,7 @@ public theorem quotientEquivFiberStalkAt_mk (y : f.fiber (f x)) (hy : y = f.asFi
     quotientEquivFiberStalkAt f x y hy
         (Ideal.Quotient.mk _ b) = stalkToFiberStalkAt f x y hy' b := by
   subst hy
-  exact quotientStalkEquivFiberStalk_mk f x b
+  exact AlgebraicGeometry.quotientStalkEquivFiberStalk_mk f x b
 
 /-- **The identification of the local ring of the fibre with the quotient is induced by
 `Stacks.FiberCotangentIdentification.stalkToFiberStalk`.** -/

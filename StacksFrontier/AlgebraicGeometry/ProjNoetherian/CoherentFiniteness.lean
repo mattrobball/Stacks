@@ -72,7 +72,7 @@ module `ℱ` on `Proj 𝒜`, the cohomology `Hᵖ(Proj 𝒜, ℱ)` is a finite `
 
 `Proj 𝒜 ⟶ Spec (𝒜 0)` is proper and `𝒜 0` is Noetherian, so this is [Stacks, Tag 02O6]. -/
 theorem moduleFinite_cohomology (F : (AlgebraicGeometry.Proj 𝒜).Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) (p : ℕ) :
+    (hF : Root.SheafOfModules.IsCoherent F) (p : ℕ) :
     Module.Finite (𝒜 0)
       ((ModuleCat.restrictScalars
         (Stacks.AlgebraicGeometry.GradedProperCohomology.specAlgebraRingHom (𝒜 0)

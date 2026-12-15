@@ -31,19 +31,21 @@ This is what makes the ring maps of the source compatible with the morphisms of 
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.FormalRing
+open scoped _root_.AlgebraicGeometry
 
 open Space FormalSpace FormalDictionary
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section ToCompletion
 
@@ -96,7 +98,7 @@ end ToCompletion
 /-- The section over `V` of the inverse of `sheafifiedULift (yoneda V) ≅ sheafifiedYoneda V` is
 the image of `𝟙 V` under the sheafification map. -/
 theorem sectionEquiv_sheafifiedULiftIsoYoneda_inv (V : BigFppfOver B S hS) :
-    Sheaf.sectionEquiv (BigFppfOver.topology B S hS) (sheafifiedULiftIsoYoneda V).inv =
+    CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) (sheafifiedULiftIsoYoneda V).inv =
       ((BigFppfOver.topology B S hS).toSheafify
         (yoneda.obj V ⋙ uliftFunctor.{u + 1})).app (op V) ⟨𝟙 V⟩ := by
   have h : toSheafify (BigFppfOver.topology B S hS) (yoneda.obj V ⋙ uliftFunctor.{u + 1}) ≫
@@ -116,10 +118,10 @@ theorem sectionEquiv_sheafifiedULiftIsoYoneda_inv (V : BigFppfOver B S hS) :
 theorem sectionEquiv_toCompletion {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {N : BigFppfOver B S hS}
     (t : yoneda.obj N ⟶ Y) (T : Set (points B S hS Y)) (h : ∀ x, pointsMap B S hS _ t x ∈ T)
     (ht : HasImageIn B S hS Y T N (t.app (op N) (𝟙 N))) :
-    Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
         ((sheafifiedULiftIsoYoneda N).inv ≫ toCompletion t T h) =
       presheafSection B S hS (t.app (op N) (𝟙 N)) ht := by
-  rw [Sheaf.sectionEquiv_comp, sectionEquiv_sheafifiedULiftIsoYoneda_inv]
+  rw [CategoryTheory.Sheaf.sectionEquiv_comp, sectionEquiv_sheafifiedULiftIsoYoneda_inv]
   have hnat := congrArg (fun φ => φ.app (op N) ⟨𝟙 N⟩)
     ((BigFppfOver.topology B S hS).toSheafify_naturality (toCompletionPre t T h))
   refine Eq.trans ?_ (hnat.symm.trans ?_)
@@ -133,7 +135,7 @@ local instance instTopologicalSpaceAdicCompletion'' {A : Type u} [CommRing A] (I
     TopologicalSpace (AdicCompletion I A) :=
   I.adicModuleTopology (AdicCompletion I A)
 
-variable {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
   {I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
   {Z : Set (Space.points B S hS (yoneda.obj V))}
@@ -177,7 +179,7 @@ variable (I) in
 def powStageRingHom' (n : ℕ) :
     AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) →+*
       Γ((BigFppfOver.toScheme B S hS).obj (powStage V I n), ⊤) :=
-  (Scheme.ΓSpecIso (CommRingCat.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸
     (adicCompletionPowStageIdeal I I.fg_of_isNoetherianRing n).val))).inv.hom.comp
     (Ideal.Quotient.mk _)
 
@@ -206,7 +208,7 @@ include hZI in
 `s : X ⟶ Spec (A^∧ ⧸ I^{n+1} A^∧)`, and a continuous `φ : B ⟶ A^∧`: it is
 `B ⟶ A^∧ ⟶ A^∧ ⧸ I^{n+1} A^∧ ⟶ Γ(X, 𝒪_X)`. -/
 theorem formalRingHom_toCompletion_comp_continuousHomEquiv (X : AlgebraicSpaces B S hS)
-    (hX : IsQuasiCompactSpace B S hS X.obj) (n : ℕ) (s : X.obj ⟶ yoneda.obj (powStage V I n))
+    (hX : Space.IsQuasiCompactSpace B S hS X.obj) (n : ℕ) (s : X.obj ⟶ yoneda.obj (powStage V I n))
     (h : ∀ x, pointsMap B S hS X.obj (s ≫ yoneda.map (powStageToV V I n)) x ∈ Z)
     (φ : ContinuousHom DB (completionQuotientSystem V I)) :
     formalRingHom hB X hX (toCompletion (s ≫ yoneda.map (powStageToV V I n)) Z h ≫
@@ -218,7 +220,7 @@ theorem formalRingHom_toCompletion_comp_continuousHomEquiv (X : AlgebraicSpaces 
   let sm : powStage V I n ⟶ stageObj DB (OrderDual.toDual J) :=
     (BigAffineFppf.inclusion B S hS).map (φ.stageMap J K hJ)
   have hspec : powStageIncl V I n ≫ formalSpectrumMap hB φ =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map sm ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map sm ≫
         stageIncl DB (OrderDual.toDual J) :=
     formalSpectrumMap_spec hB φ J K hJ
   have hfac : IsStageFactor X (toCompletion (s ≫ yoneda.map (powStageToV V I n)) Z h ≫
@@ -232,15 +234,16 @@ theorem formalRingHom_toCompletion_comp_continuousHomEquiv (X : AlgebraicSpaces 
   refine RingHom.ext fun b => ?_
   refine (pullbackRingHom_homMk_comp X s sm _).trans ?_
   refine congrArg (pullbackRingHom B _ (ObjectProperty.homMk s)) ?_
-  change (Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ.toRingHom hJ))).appTop
-      ((Scheme.ΓSpecIso _).inv (Ideal.Quotient.mk _ b)) =
-    (Scheme.ΓSpecIso _).inv (Ideal.Quotient.mk _ (φ.toRingHom b))
+  change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ.toRingHom hJ))).appTop
+      ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv (Ideal.Quotient.mk _ b)) =
+    (AlgebraicGeometry.Scheme.ΓSpecIso _).inv (Ideal.Quotient.mk _ (φ.toRingHom b))
   have := congrArg (fun ψ => ψ.hom (Ideal.Quotient.mk _ b))
-    (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (Ideal.quotientMap K.val φ.toRingHom hJ)))
-  exact this.symm.trans (congrArg (Scheme.ΓSpecIso _).inv.hom (Ideal.quotientMap_mk (H := hJ)))
+    (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (Ideal.quotientMap K.val φ.toRingHom hJ)))
+  exact this.symm.trans (congrArg (AlgebraicGeometry.Scheme.ΓSpecIso _).inv.hom (Ideal.quotientMap_mk (H := hJ)))
 
 end Dictionary
 
 end AlgebraicGeometry.Artin.FormalRing
 
 end
+end Stacks

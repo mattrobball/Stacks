@@ -27,20 +27,22 @@ subobject `𝒦 ⊆ 𝒪^{⊕ r}` in the proof of Stacks 0DPA.
 * [Stacks Project, Tag 0FFM](https://stacks.math.columbia.edu/tag/0FFM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 variable (n : ℕ)
 
 /-- **The twist `ℱ ↦ ℱ(d)` on `ℙⁿ_T` is an equivalence of categories**: `𝒪(d)` is invertible,
 so tensoring on the left with it is an equivalence (Stacks 0FFN ⟹ 0FFM (1)), and tensoring on the
 right is isomorphic to tensoring on the left through the braiding. -/
-instance isEquivalence_twistFunctor (T : Scheme.{u}) (d : ℤ) :
+instance isEquivalence_twistFunctor (T : AlgebraicGeometry.Scheme.{u}) (d : ℤ) :
     (twistFunctor n T d).IsEquivalence := by
   have hL : Stacks.SheafOfModules.IsInvertible (projectiveSpaceOver n T).presheaf
       (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf (projectiveSpaceOver n T))
@@ -59,20 +61,21 @@ instance isEquivalence_twistFunctor (T : Scheme.{u}) (d : ℤ) :
 variable {n}
 
 /-- The twist reflects monomorphisms. -/
-theorem mono_of_mono_twistMap {T : Scheme.{u}} (d : ℤ) {F G : (projectiveSpaceOver n T).Modules}
+theorem mono_of_mono_twistMap {T : AlgebraicGeometry.Scheme.{u}} (d : ℤ) {F G : (projectiveSpaceOver n T).Modules}
     (φ : F ⟶ G) (h : Mono ((twistFunctor n T d).map φ)) : Mono φ :=
   (twistFunctor n T d).mono_of_mono_map h
 
 /-- The twist reflects epimorphisms. -/
-theorem epi_of_epi_twistMap {T : Scheme.{u}} (d : ℤ) {F G : (projectiveSpaceOver n T).Modules}
+theorem epi_of_epi_twistMap {T : AlgebraicGeometry.Scheme.{u}} (d : ℤ) {F G : (projectiveSpaceOver n T).Modules}
     (φ : F ⟶ G) (h : Epi ((twistFunctor n T d).map φ)) : Epi φ :=
   (twistFunctor n T d).epi_of_epi_map h
 
 /-- The twist reflects isomorphisms. -/
-theorem isIso_of_isIso_twistMap {T : Scheme.{u}} (d : ℤ) {F G : (projectiveSpaceOver n T).Modules}
+theorem isIso_of_isIso_twistMap {T : AlgebraicGeometry.Scheme.{u}} (d : ℤ) {F G : (projectiveSpaceOver n T).Modules}
     (φ : F ⟶ G) (h : IsIso ((twistFunctor n T d).map φ)) : IsIso φ :=
   isIso_of_fully_faithful (twistFunctor n T d) φ
 
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

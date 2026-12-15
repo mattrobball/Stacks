@@ -62,7 +62,7 @@ theorem integralSelfMapCohomologyEndo_comp_directImage_map (N : EtaleModules.{u,
     (α : N ⟶ (etaleModuleDirectImage.{u, r} Λ φ).obj N) (ψ : N ⟶ N) (i : ℤ) :
     integralSelfMapCohomologyEndo Λ φ N (α ≫ (etaleModuleDirectImage.{u, r} Λ φ).map ψ) i =
       integralSelfMapCohomologyEndo Λ φ N α i ≫
-        ((etaleModuleGlobalSections.{u, r} Λ Y).rightDerivedPlus i).map ψ := by
+        ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, r} Λ Y) i)).map ψ := by
   rw [integralSelfMapCohomologyEndo, integralSelfMapCohomologyEndo, Functor.map_comp,
     Category.assoc, integralDirectImageCohomologyIso_hom_naturality, Category.assoc]
 
@@ -74,7 +74,7 @@ attribute [local instance] etaleModulesEnoughInjectivesZeroTraceTwist
 section Trace
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] [Smooth q] [IsProper q] (Λ : Type) [Ring Λ] [Fintype Λ]
+  [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] (Λ : Type) [Ring Λ] [Fintype Λ]
   (hn : IsUnit ((Fintype.card Λ : ℕ) : K)) {ζ : K} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ))
   {U : Scheme.{u}} (jC : U ⟶ C) [IsOpenImmersion jC] (hfin : ((Set.range jC.base)ᶜ).Finite)
 
@@ -84,32 +84,32 @@ variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec
 def curveExtensionByZeroSheafTrace (G : EtaleModules.{u, 0} Λ U)
     (hG : IsIso ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G))
     (hE : Finite ((etaleModuleGlobalSections.{u, 0} Λ U).obj G)) :
-    ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj G) ≃ₗ[Λ]
       (etaleModuleGlobalSections.{u, 0} Λ U).obj G :=
   haveI := hG
   haveI := hE
-  ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).mapIso
+  ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).mapIso
       ((etaleModuleExtensionByZero.{u, 0} Λ jC).mapIso
         (asIso ((constantSheafΓAdj U.smallEtaleTopology
           (ModuleCat.{u + 1} Λ)).counit.app G)).symm)).toLinearEquiv).trans
     (curveExtensionByZeroConstantTrace q Λ hn hζ jC hfin
       ((etaleModuleGlobalSections.{u, 0} Λ U).obj G))
 
-omit [IsCurve K q] [Smooth q] [IsProper q] in
+omit [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] in
 /-- `Stacks.EtaleCohomology.curveExtensionByZeroSheafTrace` is the trace of the constant sheaf
 after `ε⁻¹`. -/
-theorem curveExtensionByZeroSheafTrace_apply [IsCurve K q] [Smooth q] [IsProper q]
+theorem curveExtensionByZeroSheafTrace_apply [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q]
     (G : EtaleModules.{u, 0} Λ U) (hG : IsIso
       ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G))
     (hE : Finite ((etaleModuleGlobalSections.{u, 0} Λ U).obj G))
-    (w : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (w : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj G)) :
     haveI := hE
     curveExtensionByZeroSheafTrace q Λ hn hζ jC hfin G hG hE w =
       curveExtensionByZeroConstantTrace q Λ hn hζ jC hfin
         ((etaleModuleGlobalSections.{u, 0} Λ U).obj G)
-        ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
           ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
           (@inv _ _ _ _ ((constantSheafΓAdj U.smallEtaleTopology
           (ModuleCat.{u + 1} Λ)).counit.app G) hG))).hom w) := by
@@ -117,11 +117,11 @@ theorem curveExtensionByZeroSheafTrace_apply [IsCurve K q] [Smooth q] [IsProper 
   simp only [curveExtensionByZeroSheafTrace, LinearEquiv.trans_apply, Iso.toLinearEquiv_apply,
     Functor.mapIso_hom, Iso.symm_hom, asIso_inv]
 
-omit [Fintype Λ] [IsCurve K q] [IsProper q] in
+omit [Fintype Λ] [AlgebraicGeometry.IsCurve K q] [IsProper q] in
 include q hfin in
 /-- `H²(C, j_! j^{-1} H) ⟶ H²(C, H)`, induced by the counit, is an isomorphism. -/
 theorem isIso_rightDerivedPlus_two_counit_of_finite_compl' (H : EtaleModules.{u, 0} Λ C) :
-    IsIso (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+    IsIso (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
       ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app H)) :=
   isIso_rightDerivedPlus_two_counit_of_finite_compl q Λ jC hfin H
 
@@ -133,45 +133,45 @@ def curveExtensionByZeroRestrictionTrace (H : EtaleModules.{u, 0} Λ C)
     (G : EtaleModules.{u, 0} Λ U) (l : (etaleModuleRestriction.{u, 0} Λ jC).obj H ≅ G)
     (hG : IsIso ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G))
     (hE : Finite ((etaleModuleGlobalSections.{u, 0} Λ U).obj G)) :
-    ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj H ≃ₗ[Λ]
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj H ≃ₗ[Λ]
       (etaleModuleGlobalSections.{u, 0} Λ U).obj G :=
   haveI := isIso_rightDerivedPlus_two_counit_of_finite_compl' q Λ jC hfin H
   ((asIso
-    (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+    (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
     ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app H))).symm ≪≫
-    ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).mapIso
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).mapIso
     ((etaleModuleExtensionByZero.{u, 0} Λ jC).mapIso l)).toLinearEquiv.trans
     (curveExtensionByZeroSheafTrace q Λ hn hζ jC hfin G hG hE)
 
-omit [IsCurve K q] [Smooth q] [IsProper q] in
+omit [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] in
 /-- `Stacks.EtaleCohomology.curveExtensionByZeroRestrictionTrace` is
 `Stacks.EtaleCohomology.curveExtensionByZeroSheafTrace` after the inverse of the counit
 `H²(C, j_! j^{-1} H) ⟶ H²(C, H)` and `j_! l`. -/
-theorem curveExtensionByZeroRestrictionTrace_apply [IsCurve K q] [Smooth q] [IsProper q]
+theorem curveExtensionByZeroRestrictionTrace_apply [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q]
     (H : EtaleModules.{u, 0} Λ C) (G : EtaleModules.{u, 0} Λ U)
     (l : (etaleModuleRestriction.{u, 0} Λ jC).obj H ≅ G)
     (hG : IsIso ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G))
     (hE : Finite ((etaleModuleGlobalSections.{u, 0} Λ U).obj G))
-    (z : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj H) :
+    (z : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj H) :
     curveExtensionByZeroRestrictionTrace q Λ hn hζ jC hfin H G l hG hE z =
       curveExtensionByZeroSheafTrace q Λ hn hζ jC hfin G hG hE
-        ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
           ((etaleModuleExtensionByZero.{u, 0} Λ jC).map l.hom)).hom
-          ((@inv _ _ _ _ (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus
-            ((2 : ℕ) : ℤ)).map ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app H))
+          ((@inv _ _ _ _ (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C)
+            ((2 : ℕ) : ℤ))).map ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app H))
             (isIso_rightDerivedPlus_two_counit_of_finite_compl' q Λ jC hfin H)).hom z)) := by
   simp only [curveExtensionByZeroRestrictionTrace, LinearEquiv.trans_apply, Iso.toLinearEquiv_apply,
     Iso.trans_hom, Iso.symm_hom, asIso_inv, Functor.mapIso_hom, ModuleCat.hom_comp,
     LinearMap.comp_apply]
 
-omit [IsCurve K q] [Smooth q] [IsProper q] in
+omit [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] in
 /-- **`τ_G` for `ζ^b` is `b` times `τ_G` for `ζ`.** -/
-theorem curveExtensionByZeroSheafTrace_of_pow_eq [IsCurve K q] [Smooth q] [IsProper q]
+theorem curveExtensionByZeroSheafTrace_of_pow_eq [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q]
     {ζ' : K} (hζ' : IsPrimitiveRoot ζ' (Fintype.card Λ)) {b : ℕ} (hb : ζ ^ b = ζ')
     (G : EtaleModules.{u, 0} Λ U)
     (hG : IsIso ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G))
     (hE : Finite ((etaleModuleGlobalSections.{u, 0} Λ U).obj G))
-    (w : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (w : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj G)) :
     curveExtensionByZeroSheafTrace q Λ hn hζ' jC hfin G hG hE w =
       b • curveExtensionByZeroSheafTrace q Λ hn hζ jC hfin G hG hE w := by
@@ -179,15 +179,15 @@ theorem curveExtensionByZeroSheafTrace_of_pow_eq [IsCurve K q] [Smooth q] [IsPro
   rw [curveExtensionByZeroSheafTrace_apply, curveExtensionByZeroSheafTrace_apply]
   exact curveExtensionByZeroConstantTrace_of_pow_eq q Λ hn hζ hζ' hb jC hfin _ _
 
-omit [IsCurve K q] [Smooth q] [IsProper q] in
+omit [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] in
 /-- **The trace `H²(C, H) ≅ Γ(U, G)` for `ζ^b` is `b` times the one for `ζ`.** -/
-theorem curveExtensionByZeroRestrictionTrace_of_pow_eq [IsCurve K q] [Smooth q] [IsProper q]
+theorem curveExtensionByZeroRestrictionTrace_of_pow_eq [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q]
     {ζ' : K} (hζ' : IsPrimitiveRoot ζ' (Fintype.card Λ)) {b : ℕ} (hb : ζ ^ b = ζ')
     (H : EtaleModules.{u, 0} Λ C) (G : EtaleModules.{u, 0} Λ U)
     (l : (etaleModuleRestriction.{u, 0} Λ jC).obj H ≅ G)
     (hG : IsIso ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G))
     (hE : Finite ((etaleModuleGlobalSections.{u, 0} Λ U).obj G))
-    (z : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj H) :
+    (z : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj H) :
     curveExtensionByZeroRestrictionTrace q Λ hn hζ' jC hfin H G l hG hE z =
       b • curveExtensionByZeroRestrictionTrace q Λ hn hζ jC hfin H G l hG hE z := by
   rw [curveExtensionByZeroRestrictionTrace_apply, curveExtensionByZeroRestrictionTrace_apply]
@@ -206,7 +206,7 @@ theorem curveExtensionByZeroSheafTrace_integralSelfMapCohomologyEndo_of_twist
       ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G))
     (hE : Finite ((etaleModuleGlobalSections.{u, 0} Λ U).obj G))
     (β : G ⟶ (etaleModuleDirectImage.{u, 0} Λ sU).obj G)
-    (w : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (w : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj G)) :
     curveExtensionByZeroSheafTrace q Λ hn (hζ.map_of_injective τ.injective) jC hfin G hG hE
         ((integralSelfMapCohomologyEndo Λ s ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj G)
@@ -246,44 +246,44 @@ theorem curveExtensionByZeroSheafTrace_integralSelfMapCohomologyEndo_of_twist
       (N' := (etaleModuleExtensionByZero.{u, 0} Λ jC).obj G) _ _ _ hsq
     ((2 : ℕ) : ℤ)
   rw [integralSelfMapCohomologyEndo_comp_directImage_map] at hnat
-  have hinv : ∀ z, (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+  have hinv : ∀ z, (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
     ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
     (inv ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G)))).hom
-      ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+      ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
         ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G))).hom
         z) = z := by
     intro z
     rw [Functor.map_inv, Functor.map_inv]
     exact IsIso.hom_inv_id_apply _ z
-  have hinv' : ∀ z, (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+  have hinv' : ∀ z, (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
     ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
     ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G))).hom
-      ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+      ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
         (inv ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G)))).hom
         z) = z := by
     intro z
     rw [Functor.map_inv, Functor.map_inv]
     exact IsIso.inv_hom_id_apply _ z
-  have hx := congrArg (fun f => f.hom ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus
-    ((2 : ℕ) : ℤ)).map ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
+  have hx := congrArg (fun f => f.hom ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C)
+    ((2 : ℕ) : ℤ))).map ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
     (inv ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G)))).hom
     w)) hnat
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at hx
   rw [hinv'] at hx
-  have hy := congrArg (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+  have hy := congrArg (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
     ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
     (inv ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G)))).hom hx
   rw [hinv] at hy
-  have hy' : (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+  have hy' : (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
     ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
     (inv ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G)))).hom
         ((integralSelfMapCohomologyEndo Λ s ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj G)
           ((etaleModuleExtensionByZero.{u, 0} Λ jC).map β ≫
             extensionByZeroIntegralDirectImageMap Λ jC jC sU s sq G)
           ((2 : ℕ) : ℤ)).hom w) =
-      (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+      (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
         ((constantSheaf U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).map
           ((etaleModuleGlobalSections.{u, 0} Λ U).map β ≫
@@ -296,7 +296,7 @@ theorem curveExtensionByZeroSheafTrace_integralSelfMapCohomologyEndo_of_twist
             extensionByZeroIntegralDirectImageMap Λ jC jC sU s sq
               (etaleModuleConstantSheaf Λ
                 ((etaleModuleGlobalSections.{u, 0} Λ U).obj G) U)) ((2 : ℕ) : ℤ)).hom
-          ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+          ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
             ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
             (inv ((constantSheafΓAdj U.smallEtaleTopology
             (ModuleCat.{u + 1} Λ)).counit.app G)))).hom w)) :=
@@ -310,7 +310,7 @@ theorem curveExtensionByZeroSheafTrace_integralSelfMapCohomologyEndo_of_twist
     hfin ((etaleModuleGlobalSections.{u, 0} Λ U).obj G)) hy').trans ?_
   have h1 := curveExtensionByZeroConstantTrace_integralSelfMapCohomologyEndo_of_twist q Λ hn hζ jC
     hfin sU s sq τ hs ((etaleModuleGlobalSections.{u, 0} Λ U).obj G)
-      ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+      ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
       ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
       (inv ((constantSheafΓAdj U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G)))).hom w)
   have hN := curveExtensionByZeroConstantTrace_naturality q Λ hn (hζ.map_of_injective τ.injective)
@@ -324,8 +324,8 @@ theorem curveExtensionByZeroSheafTrace_integralSelfMapCohomologyEndo_of_twist
             extensionByZeroIntegralDirectImageMap Λ jC jC sU s sq
               (etaleModuleConstantSheaf Λ
                 ((etaleModuleGlobalSections.{u, 0} Λ U).obj G)
-                U)) ((2 : ℕ) : ℤ)).hom ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus
-                ((2 : ℕ) : ℤ)).map ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
+                U)) ((2 : ℕ) : ℤ)).hom ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C)
+                ((2 : ℕ) : ℤ))).map ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
                 (inv ((constantSheafΓAdj U.smallEtaleTopology
                 (ModuleCat.{u + 1} Λ)).counit.app G)))).hom w))
   convert hN.trans (congrArg ((etaleModuleGlobalSections.{u, 0} Λ U).map β ≫
@@ -347,7 +347,7 @@ theorem curveExtensionByZeroRestrictionTrace_integralSelfMapCohomologyEndo_of_tw
     (hl : (etaleModuleRestriction.{u, 0} Λ jC).map tw ≫
       (restrictionIntegralDirectImageIso Λ jC jC sU s sq).inv.app H ≫
         (etaleModuleDirectImage.{u, 0} Λ sU).map l.hom = l.hom ≫ β)
-    (z : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj H) :
+    (z : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj H) :
     curveExtensionByZeroRestrictionTrace q Λ hn
       (hζ.map_of_injective τ.injective) jC hfin H G l hG hE
         ((integralSelfMapCohomologyEndo Λ s H tw ((2 : ℕ) : ℤ)).hom z) =
@@ -370,35 +370,35 @@ theorem curveExtensionByZeroRestrictionTrace_integralSelfMapCohomologyEndo_of_tw
     (extensionByZeroIntegralTwist_comp_map_of_restriction Λ jC sU s sq H tw G β l.hom hl)
     ((2 : ℕ) : ℤ)
   have hinv : ∀ y,
-    (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+    (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
     ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app H)).hom
-    ((@inv _ _ _ _ (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+    ((@inv _ _ _ _ (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
     ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app H))
     (isIso_rightDerivedPlus_two_counit_of_finite_compl' q Λ jC hfin H)).hom y) = y := by
     intro y
     exact IsIso.inv_hom_id_apply _ y
   have hinv' : ∀ y,
     (@inv _ _ _ _
-    (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+    (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
     ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app H))
     (isIso_rightDerivedPlus_two_counit_of_finite_compl' q Λ jC hfin H)).hom
-    ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+    ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
     ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app H)).hom y) = y := by
     intro y
     exact IsIso.hom_inv_id_apply _ y
   have h1 := congrArg
-    (fun f => f.hom ((@inv _ _ _ _ (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus
-    ((2 : ℕ) : ℤ)).map ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app H))
+    (fun f => f.hom ((@inv _ _ _ _ (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C)
+    ((2 : ℕ) : ℤ))).map ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app H))
     (isIso_rightDerivedPlus_two_counit_of_finite_compl' q Λ jC hfin H)).hom z)) n1
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at h1
   rw [hinv] at h1
-  have h1' := congrArg (@inv _ _ _ _ (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus
-    ((2 : ℕ) : ℤ)).map ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app H))
+  have h1' := congrArg (@inv _ _ _ _ (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C)
+    ((2 : ℕ) : ℤ))).map ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app H))
     (isIso_rightDerivedPlus_two_counit_of_finite_compl' q Λ jC hfin H)).hom h1
   rw [hinv'] at h1'
   have h2 := congrArg
-    (fun f => f.hom ((@inv _ _ _ _ (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus
-    ((2 : ℕ) : ℤ)).map ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app H))
+    (fun f => f.hom ((@inv _ _ _ _ (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C)
+    ((2 : ℕ) : ℤ))).map ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app H))
     (isIso_rightDerivedPlus_two_counit_of_finite_compl' q Λ jC hfin H)).hom z)) n2
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at h2
   refine (curveExtensionByZeroRestrictionTrace_apply q Λ hn (hζ.map_of_injective τ.injective) jC
@@ -407,7 +407,7 @@ theorem curveExtensionByZeroRestrictionTrace_integralSelfMapCohomologyEndo_of_tw
     (etaleModuleGlobalSectionsDirectImageIso.{u, 0} sU Λ).hom.app G).hom
     (curveExtensionByZeroRestrictionTrace_apply q Λ hn hζ jC hfin H G l hG hE z)).symm
   refine (congrArg (fun t => curveExtensionByZeroSheafTrace q Λ hn (hζ.map_of_injective τ.injective)
-    jC hfin G hG hE ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+    jC hfin G hG hE ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
       ((etaleModuleExtensionByZero.{u, 0} Λ jC).map l.hom)).hom t)) h1'.symm).trans ?_
   convert (congrArg (curveExtensionByZeroSheafTrace q Λ hn (hζ.map_of_injective τ.injective)
     jC hfin G hG hE) h2).trans

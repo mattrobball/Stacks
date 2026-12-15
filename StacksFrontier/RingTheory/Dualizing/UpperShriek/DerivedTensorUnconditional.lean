@@ -81,9 +81,10 @@ is the price of naming the factor `φ^!(R)` rather than a complex.
 * [Stacks Project, Tag 0BZE](https://stacks.math.columbia.edu/tag/0BZE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex CochainComplex.DerivedTensor
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.DerivedTensor
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -157,7 +158,7 @@ read at module universe equal to the ring universe. -/
 universe equal to the ring universe; the same statement at an arbitrary module universe is \
 Dualizing.PolynomialPresentation.upperShriekFunctor_iso_derivedTensorProduct_of_perfect"]
 theorem nonempty_upperShriekFunctor_iso_derivedTensorProduct_of_perfect
-    (p : PolynomialPresentation f) (hf : f.Perfect) :
+    (p : PolynomialPresentation f) (hf : (RingHom.Perfect f)) :
     letI : MonoidalCategoryStruct (ModuleCat.{u} R) :=
       ModuleCat.liftedModuleMonoidalStruct.{u, u}
     letI : MonoidalCategory (ModuleCat.{u} R) :=
@@ -206,7 +207,7 @@ module universe equal to the ring universe; the same statement at an arbitrary m
 is Dualizing.PolynomialPresentation.upperShriekFunctor_iso_derivedTensorProduct_of_lci"]
 theorem nonempty_upperShriekFunctor_iso_derivedTensorProduct_of_lci
     (p : PolynomialPresentation f)
-    (hf : f.IsLocalCompleteIntersection) :
+    (hf : (RingHom.IsLocalCompleteIntersection f)) :
     letI : MonoidalCategoryStruct (ModuleCat.{u} R) :=
       ModuleCat.liftedModuleMonoidalStruct.{u, u}
     letI : MonoidalCategory (ModuleCat.{u} R) :=
@@ -241,3 +242,4 @@ theorem nonempty_upperShriekFunctor_iso_derivedExtensionScalars_of_bijective
 end Dualizing
 
 end
+end Stacks

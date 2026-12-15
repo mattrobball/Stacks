@@ -61,11 +61,13 @@ there.
 * [The Stacks Project, Lemma 20.46.6 (08CD)](https://stacks.math.columbia.edu/tag/08CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -109,14 +111,15 @@ public theorem isStrictlyPerfect_of_forall_isZero
 end StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- Restriction of sheaves of modules to an open subspace is additive: it does not change the
 sections of a morphism, hence not the sum of two morphisms. -/
-public instance restrictModules_additive (X : RingedSpace.{u, u}) (U : Opens X.carrier) :
+public instance restrictModules_additive (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier) :
     (restrictModules X U).Additive where
   map_add := by intros; ext _ _; rfl
 
@@ -129,7 +132,7 @@ public theorem isDirectSummandOfFiniteFree_restrictModules (U : Opens X.carrier)
     StrictlyPerfect.IsDirectSummandOfFiniteFree ((restrictModules X U).obj A) := by
   obtain ⟨n, ⟨ρ⟩⟩ := h
   exact ⟨n, ⟨(ρ.map (restrictModules X U)).trans
-    (((restrictModules X U).retractMapBiproduct
+    (((CategoryTheory.Functor.retractMapBiproduct (restrictModules X U))
         fun _ : Fin n => StrictlyPerfect.structureModule X).map
       (StrictlyPerfect.moduleULift (X.restrict U.isOpenEmbedding)))⟩⟩
 
@@ -219,3 +222,4 @@ public theorem IsPseudoCoherent.isPseudoCoherentFrom
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

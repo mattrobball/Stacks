@@ -42,14 +42,14 @@ variable {C : Type*} [Category C] [MonoidalCategory C]
 
 /-- The cancellation isomorphism `X ⊗ (X⁻¹ ⊗ L) ≅ L` for an object `X` with a two-sided tensor
 inverse. -/
-noncomputable def HasInverse.tensorCancel {X : C} (h : HasInverse X) (L : C) :
+noncomputable def _root_.Stacks.CategoryTheory.MonoidalCategory.HasInverse.tensorCancel {X : C} (h : Stacks.CategoryTheory.MonoidalCategory.HasInverse X) (L : C) :
     X ⊗ (h.inv ⊗ L) ≅ L :=
   (α_ X h.inv L).symm ≪≫ whiskerRightIso h.isoLeft L ≪≫ λ_ L
 
 /-- The tensor factorization of a morphism out of an invertible object: a morphism `φ : X ⟶ L`
 out of an object with a two-sided tensor inverse satisfies
 `X ◁ a ≫ (h.tensorCancel L).hom = (ρ_ X).hom ≫ φ` for some `a : 𝟙_ C ⟶ X⁻¹ ⊗ L`. -/
-theorem HasInverse.exists_whiskerLeft_tensorCancel {X : C} (h : HasInverse X) {L : C}
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.HasInverse.exists_whiskerLeft_tensorCancel {X : C} (h : Stacks.CategoryTheory.MonoidalCategory.HasInverse X) {L : C}
     (φ : X ⟶ L) :
     ∃ a : 𝟙_ C ⟶ h.inv ⊗ L, X ◁ a ≫ (h.tensorCancel L).hom = (ρ_ X).hom ≫ φ := by
   have : (tensorLeft X).IsEquivalence := h.tensorLeftEquivalence.isEquivalence_functor
@@ -76,16 +76,16 @@ noncomputable def tensorLeftIso (N : SheafOfModules.{u} (structureRingSheaf Z)) 
     MonoidalCategory.tensorLeft N ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
         ⟨Z.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (Z.presheaf) (forget₂ CommRingCat RingCat)
-          ((_root_.structureSheafRing Z).property)⟩).obj (N)) :=
+          ((structureSheafRing Z).property)⟩).obj (N)) :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) (by
     intro B B' g
     have h : (𝟙 N ⊗ₘ g) =
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
           ⟨Z.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (Z.presheaf)
-            (forget₂ CommRingCat RingCat) ((_root_.structureSheafRing Z).property)⟩).obj
+            (forget₂ CommRingCat RingCat) ((structureSheafRing Z).property)⟩).obj
               (N))).map g :=
       (Stacks.SheafOfModules.Strict.tensorHom_eq_sheafifyMap Z.presheaf
-        (_root_.structureSheafRing Z).property (𝟙 N) g).trans
+        (structureSheafRing Z).property (𝟙 N) g).trans
         (Stacks.SheafOfModules.Tensor.sheafTensor_obj_map _ N g).symm
     simp only [Iso.refl_hom]
     exact (MonoidalCategory.id_tensorHom N g).symm.trans h)
@@ -94,22 +94,22 @@ noncomputable def tensorLeftIso (N : SheafOfModules.{u} (structureRingSheaf Z)) 
 `Stacks.PullbackGradedAlgebra.monoidalCategory`. -/
 noncomputable def hasInverse (N : SheafOfModules.{u} (structureRingSheaf Z))
     [Stacks.SheafOfModules.IsInvertible Z.presheaf
-      (_root_.structureSheafRing Z).property N] :
-    MonoidalCategory.HasInverse N :=
+      (structureSheafRing Z).property N] :
+    CategoryTheory.MonoidalCategory.HasInverse N :=
   haveI : (MonoidalCategory.tensorLeft N).IsEquivalence :=
     (Functor.isEquivalence_iff_of_iso (tensorLeftIso Z N)).mpr
       (Stacks.SheafOfModules.tensorLeftFunctor_isEquivalence Z.presheaf
-        (_root_.structureSheafRing Z).property N)
-  MonoidalCategory.hasInverse_of_tensorLeft_isEquivalence
+        (structureSheafRing Z).property N)
+  CategoryTheory.MonoidalCategory.hasInverse_of_tensorLeft_isEquivalence
 
 /-- A sheaf of modules with a two-sided tensor inverse for the monoidal structure
 `Stacks.PullbackGradedAlgebra.monoidalCategory` is invertible. -/
 theorem isInvertible_of_tensorInverse (M : SheafOfModules.{u} (structureRingSheaf Z))
-    (h : MonoidalCategory.HasInverse M) :
+    (h : CategoryTheory.MonoidalCategory.HasInverse M) :
     Stacks.SheafOfModules.IsInvertible Z.presheaf
-      (_root_.structureSheafRing Z).property M :=
+      (structureSheafRing Z).property M :=
   (Stacks.SheafOfModules.isInvertible_iff_tensorLeftFunctor_isEquivalence Z.presheaf
-      (_root_.structureSheafRing Z).property M).mpr
+      (structureSheafRing Z).property M).mpr
     ((Functor.isEquivalence_iff_of_iso (tensorLeftIso Z M)).mp
       h.tensorLeftEquivalence.isEquivalence_functor)
 
@@ -143,15 +143,15 @@ and an isomorphism `𝒩 ⊗ ℳ ≅ 𝓛` carrying the local pure tensor `x ⊗
 open. -/
 theorem exists_tensorFactorization (N L : SheafOfModules.{u} (structureRingSheaf Z))
     [Stacks.SheafOfModules.IsInvertible Z.presheaf
-      (_root_.structureSheafRing Z).property N]
+      (structureSheafRing Z).property N]
     [Stacks.SheafOfModules.IsInvertible Z.presheaf
-      (_root_.structureSheafRing Z).property L]
+      (structureSheafRing Z).property L]
     (φ : N ⟶ L) :
     ∃ (M : SheafOfModules.{u} (structureRingSheaf Z)) (σ : M.sections)
       (e : (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Z)).presheaf, ((Z)).IsSheaf⟩).obj
         (N)).obj (M)) ≅ L),
       Stacks.SheafOfModules.IsInvertible Z.presheaf
-          (_root_.structureSheafRing Z).property M ∧
+          (structureSheafRing Z).property M ∧
         ∀ (U : (Opens Z.carrier)ᵒᵖ) (x : N.val.obj U),
           e.hom.val.app U
               (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection Z N M U

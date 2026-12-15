@@ -64,13 +64,14 @@ spaces exists only at the universe of the structure rings.
 * [Stacks Project, Tag 058K](https://stacks.math.columbia.edu/tag/058K)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u m
 
@@ -129,7 +130,7 @@ theorem CommRingCat.injective_inr_of_isPushout {A B C D : CommRingCat.{u}} {f : 
     simpa using hz 0
   have hex : Function.Exact f₁ (LinearMap.range f₁).mkQ := LinearMap.exact_map_mkQ_range f₁
   have hrT : Function.Injective (f₁.rTensor C) := by
-    have e := (hex.universallyExact_tfae h₁ (Submodule.mkQ_surjective _)).out 3 1
+    have e := ((Function.Exact.universallyExact_tfae hex h₁ (Submodule.mkQ_surjective _))).out 3 1
     refine e.mp (fun n m x y a hxy => ?_) C
     obtain ⟨z, hz⟩ := hf n m x y a fun i => by
       rw [show f (x i) = f₁ (x i) from rfl, hxy i]
@@ -147,14 +148,15 @@ theorem CommRingCat.injective_inr_of_isPushout {A B C D : CommRingCat.{u}} {f : 
     hcc'))
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of `𝒪_X`-modules surjective on every affine étale chart is an epimorphism.** -/
 theorem epi_of_surjective_val_app_of_isAffine {X : AlgebraicSpaces B S hS}
     {P Q : Modules.{u, m} B S hS X.obj X.property} (g : P ⟶ Q)
     (h : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W)) →
         Function.Surjective (g.val.app (op W))) : Epi g := by
   obtain ⟨Uc, hUc⟩ := exists_isSurjective_chart B S hS X
   refine Stacks.SheafOfModules.EpiMono.epi_of_isLocallySurjective g ⟨fun {U} s => ?_⟩
@@ -167,10 +169,10 @@ are right exact on quasi-coherent `𝒪_{X'}`-modules. -/
 theorem surjective_sectionsMap_of_isAffineHom {X X' : AlgebraicSpaces B S hS} (f : X' ⟶ X)
     (hf : IsAffineHom B S hS f.hom)
     (hX : ∀ ⦃M N : Modules.{u, u} B S hS X.obj X.property⦄ (g : M ⟶ N), Epi g →
-      M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
         Function.Surjective (SheafOfModules.sectionsMap g)) :
     ∀ ⦃M N : Modules.{u, u} B S hS X'.obj X'.property⦄ (g : M ⟶ N), Epi g →
-      M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
         Function.Surjective (SheafOfModules.sectionsMap g) := by
   intro M N g hg hM hN t
   have hrep := relativelyRepresentable_of_isAffineHom B S hS f hf
@@ -217,13 +219,13 @@ theorem unitHomEquiv_symm_val_app {X : AlgebraicSpaces B S hS}
 
 /-- A finite biproduct of copies of the unit module is quasi-coherent. -/
 private theorem isQuasicoherentOnSite_biproduct_unit (X : AlgebraicSpaces B S hS) (n : ℕ) :
-    (⨁ fun _ : Fin n => SheafOfModules.unit
+    (SheafOfModules.IsQuasicoherentOnSite (⨁ fun _ : Fin n => SheafOfModules.unit
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)
-      ).IsQuasicoherentOnSite :=
+      )) :=
   (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _).prop_of_iso
     (biproduct.isoProduct _).symm
     ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _).prop_product
-      fun _ => SheafOfModules.isQuasicoherentOnSite_unit _)
+      fun _ => Root.SheafOfModules.isQuasicoherentOnSite_unit _)
 
 /-- **Global coefficients for a local linear combination.** Let global sections be right exact on
 quasi-coherent `𝒪_X`-modules, let `M` be quasi-coherent, and let `s₁, …, sₙ, t` be global
@@ -231,10 +233,10 @@ sections of `M`.  If on a chart `U₀` covering `X` the section `t` is a combina
 `∑ rᵢ sᵢ` with coefficients `rᵢ ∈ 𝒪(U₀)`, then `t = ∑ cᵢ sᵢ` for global functions `cᵢ`. -/
 theorem exists_eq_sum_smul_of_surjective_sectionsMap {X : AlgebraicSpaces B S hS}
     (hX : ∀ ⦃M N : Modules.{u, u} B S hS X.obj X.property⦄ (g : M ⟶ N), Epi g →
-      M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
         Function.Surjective (SheafOfModules.sectionsMap g))
     {M : Modules.{u, u} B S hS X.obj X.property}
-    (hM : M.IsQuasicoherentOnSite) {n : ℕ} (s : Fin n → M.sections) (t : M.sections)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {n : ℕ} (s : Fin n → M.sections) (t : M.sections)
     (U₀ : SmallEtale B S hS X.obj)
     (hU₀ : (SmallEtale.topology B S hS X.obj).CoversTop fun _ : PUnit.{u + 2} => U₀)
     (r : Fin n → chartRing B S hS X.obj X.property U₀)
@@ -273,9 +275,9 @@ theorem exists_eq_sum_smul_of_surjective_sectionsMap {X : AlgebraicSpaces B S hS
     rw [cokernel.condition]
     rfl
   have hP := isQuasicoherentOnSite_biproduct_unit B S hS X n
-  have hC : (cokernel ψ).IsQuasicoherentOnSite :=
+  have hC : (SheafOfModules.IsQuasicoherentOnSite (cokernel ψ)) :=
     @isQuasicoherentOnSite_cokernel_unconditional B S hS X.obj X.property _ _ hP hM ψ
-  have hK : (Abelian.image ψ).IsQuasicoherentOnSite := by
+  have hK : (SheafOfModules.IsQuasicoherentOnSite (Abelian.image ψ)) := by
     have := isClosedUnderKernels_quasicoherentSheaves_smallEtale B S hS X.obj X.property
     exact (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} R).prop_kernel _ hM hC
   let g' : SheafOfModules.unit R ⟶ Abelian.image ψ := kernel.lift _ g hg
@@ -296,7 +298,7 @@ theorem exists_eq_sum_smul_of_surjective_sectionsMap {X : AlgebraicSpaces B S hS
   refine ⟨fun i => (SheafOfModules.unit R).unitHomEquiv (h ≫ biproduct.π _ i), fun V => ?_⟩
   rw [show PresheafOfModules.sections.eval t V = g.val.app V (1 : R.obj.obj V) from
     sections_eval_eq_val_app_one B S hS t V, hgh, hdec]
-  refine (_root_.SheafOfModules.sum_val_app_apply _ _ V _).trans
+  refine (SheafOfModules.sum_val_app_apply _ _ V _).trans
     (Finset.sum_congr rfl fun i _ => ?_)
   exact unitHomEquiv_symm_val_app B S hS (s i) V _
 
@@ -307,7 +309,7 @@ on a chart `U₀` covering `X` the system `x i = ∑ j, a i j * y j` has a solut
 `y j ∈ 𝒪(U₀)`, then it has a solution `z` in global functions. -/
 theorem exists_eq_sum_mul_of_surjective_sectionsMap {X : AlgebraicSpaces B S hS}
     (hX : ∀ ⦃M N : Modules.{u, u} B S hS X.obj X.property⦄ (g : M ⟶ N), Epi g →
-      M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
         Function.Surjective (SheafOfModules.sectionsMap g))
     (U₀ : SmallEtale B S hS X.obj)
     (hU₀ : (SmallEtale.topology B S hS X.obj).CoversTop fun _ : PUnit.{u + 2} => U₀)
@@ -339,7 +341,7 @@ theorem exists_eq_sum_mul_of_surjective_sectionsMap {X : AlgebraicSpaces B S hS}
           ((biproduct.π (fun _ : Fin n => SheafOfModules.unit R) i).val.app V ξ) := by
       intro ξ
       conv_lhs => rw [← show (𝟙 M : M ⟶ M).val.app V ξ = ξ from rfl, ← biproduct.total]
-      exact _root_.SheafOfModules.sum_val_app_apply _ _ V ξ
+      exact SheafOfModules.sum_val_app_apply _ _ V ξ
     rw [htot μ, htot ν]
     exact Finset.sum_congr rfl fun i _ => by rw [hμν i]
   let s : Fin m → M.sections := fun j => vec fun i => a i j
@@ -384,12 +386,12 @@ theorem pullbackToGlobalFunctions_comp_schemeSpaceMap (X : AlgebraicSpaces B S h
     (x : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) :
     pullbackToGlobalFunctions B S hS X V (f ≫ schemeSpaceMap q) x =
       pullbackToGlobalFunctions B S hS X W f
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map q).op x) := by
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map q).op x) := by
   refine Subtype.ext (funext fun j => ?_)
-  change Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (j.unop.obj.hom ≫ (f ≫ schemeSpaceMap q).hom))).op x =
-    Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (j.unop.obj.hom ≫ f.hom))).op
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map q).op x)
+    AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (j.unop.obj.hom ≫ f.hom))).op
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map q).op x)
   have h : yoneda.preimage (j.unop.obj.hom ≫ (f ≫ schemeSpaceMap q).hom) =
       yoneda.preimage (j.unop.obj.hom ≫ f.hom) ≫ q :=
     yoneda.map_injective (by
@@ -406,7 +408,7 @@ is, on the chart `U₀ ×_X X'`, a combination `∑ rᵢ μᵢ` of global functi
 coefficients `rᵢ ∈ 𝒪(U₀)`, then `a = ∑ dᵢ μᵢ` with `dᵢ` pulled back from `V`. -/
 theorem exists_eq_sum_mul_of_isAffineHom {X X' : AlgebraicSpaces B S hS}
     (hX : ∀ ⦃M N : Modules.{u, u} B S hS X.obj X.property⦄ (g : M ⟶ N), Epi g →
-      M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
         Function.Surjective (SheafOfModules.sectionsMap g))
     {V : BigFppfOver B S hS} (p : X ⟶ schemeSpace V)
     (hp : Function.Surjective (pullbackToGlobalFunctions B S hS X V p))
@@ -422,16 +424,16 @@ theorem exists_eq_sum_mul_of_isAffineHom {X X' : AlgebraicSpaces B S hS}
         (show Γ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X'.obj).obj
             ((smallBaseChange B S hS pr
               (relativelyRepresentable_of_isAffineHom B S hS pr hf)).obj U₀)), ⊤) from
-          Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+          AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             ((relativelyRepresentable_of_isAffineHom B S hS pr hf).snd U₀.obj.hom)).op (r i))) :
     ∃ d : Fin n → Γ((BigFppfOver.toScheme B S hS).obj V, ⊤),
       a = ∑ i, pullbackToGlobalFunctions B S hS X' V (pr ≫ p) (d i) * μ i := by
   set hrep := relativelyRepresentable_of_isAffineHom B S hS pr hf
   let O' := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
       X'.obj X'.property).O)
-  have hF : ((smallBaseChangeModulePushforward B S hS pr hrep).obj O').IsQuasicoherentOnSite :=
+  have hF : (SheafOfModules.IsQuasicoherentOnSite ((smallBaseChangeModulePushforward B S hS pr hrep).obj O')) :=
     isQuasicoherentOnSite_smallBaseChangeModulePushforward_of_isAffineHom pr hrep hf
-      (SheafOfModules.isQuasicoherentOnSite_unit _)
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
   let s : Fin n → ((smallBaseChangeModulePushforward B S hS pr hrep).obj O').sections :=
     fun i => sectionsSmallBaseChange B S hS pr hrep O' (μ i)
   obtain ⟨c, hc⟩ := exists_eq_sum_smul_of_surjective_sectionsMap B S hS hX hF s
@@ -441,10 +443,10 @@ theorem exists_eq_sum_mul_of_isAffineHom {X X' : AlgebraicSpaces B S hS}
           ((SmallEtale.toOver B S hS X'.obj).obj ((smallBaseChange B S hS pr hrep).obj U₀)), ⊤))
         _ _).trans rfl)
   have hcomp : ∀ (U : SmallEtale B S hS X.obj) (x : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)),
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hrep.snd U.obj.hom)).op
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hrep.snd U.obj.hom)).op
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             (yoneda.preimage (U.obj.hom ≫ p.hom))).op x) =
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             (yoneda.preimage (hrep.fst U.obj.hom ≫ (pr ≫ p).hom))).op x := by
     intro U x
     have hw : (hrep.fst U.obj.hom ≫ pr.hom) ≫ p.hom =
@@ -469,7 +471,7 @@ theorem exists_eq_sum_mul_of_isAffineHom {X X' : AlgebraicSpaces B S hS}
   rw [map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_mul]
-  change Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
     (yoneda.preimage (hrep.fst Y.unop.obj.hom ≫ (pr ≫ p).hom))).op (d i) * _ = _
   rw [← hcomp, ← hd i]
   rfl
@@ -506,8 +508,8 @@ end BaseChange
 
 /-- The base change of a morphism of the site is affine. -/
 private theorem isAffineHom_of_isPullback_schemeSpaceMap {X X' : AlgebraicSpaces B S hS}
-    {V W : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] {p : X ⟶ schemeSpace V} (q : W ⟶ V)
+    {V W : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] {p : X ⟶ schemeSpace V} (q : W ⟶ V)
     {pr' : X' ⟶ schemeSpace W} {pr : X' ⟶ X} (sq : IsPullback pr' pr (schemeSpaceMap q) p) :
     IsAffineHom B S hS pr.hom :=
   IsAffineHom.of_isPullback (AlgebraicSpaces.isPullback_hom _ _ _ sq)
@@ -517,24 +519,24 @@ private theorem isAffineHom_of_isPullback_schemeSpaceMap {X X' : AlgebraicSpaces
 change forming a pushout of those of `V` and `U₀` along those of `W`. -/
 private theorem exists_chart_isPushout_of_isPullback {X X' : AlgebraicSpaces B S hS}
     (hqc : IsQuasiCompactSpace B S hS X.obj)
-    {V W : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    {V W : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     (p : X ⟶ schemeSpace V) (q : W ⟶ V) {pr' : X' ⟶ schemeSpace W} {pr : X' ⟶ X}
     (sq : IsPullback pr' pr (schemeSpaceMap q) p) (hf : IsAffineHom B S hS pr.hom)
     (hrep : yoneda.relativelyRepresentable pr.hom) :
     ∃ U₀ : SmallEtale B S hS X.obj,
       (SmallEtale.topology B S hS X.obj).CoversTop (fun _ : PUnit.{u + 2} => U₀) ∧
-      IsPushout (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map q))
-        (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map
+      IsPushout (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map q))
+        (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map
           (yoneda.preimage (U₀.obj.hom ≫ p.hom))))
-        (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map
+        (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map
           (yoneda.preimage (hrep.fst U₀.obj.hom ≫ pr'.hom))))
-        (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map (hrep.snd U₀.obj.hom))) := by
+        (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map (hrep.snd U₀.obj.hom))) := by
   obtain ⟨U₀, hU₀aff, hU₀⟩ := SmallEtale.exists_affineObject_coversTop B S hS X.obj X.property hqc
-  have hU₀aff' : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀.obj.left) := hU₀aff
-  have hGU₀aff : IsAffine ((BigFppfOver.toScheme B S hS).obj (hrep.pullback U₀.obj.hom)) :=
+  have hU₀aff' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀.obj.left) := hU₀aff
+  have hGU₀aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hrep.pullback U₀.obj.hom)) :=
     isAffine_smallBaseChange_obj B S hS pr hrep hf U₀ hU₀aff
-  exact ⟨U₀, hU₀, isPushout_appTop_of_isPullback
+  exact ⟨U₀, hU₀, AlgebraicGeometry.isPushout_appTop_of_isPullback
     ((isPullback_smallBaseChange_of_isPullback B S hS p q sq hrep U₀).map
       (BigFppfOver.toScheme B S hS))⟩
 
@@ -548,11 +550,11 @@ In Stacks 07V0 (2) `p` is the canonical morphism `X ⟶ Spec A` and `q` is `Spec
 conclusion is that `A' ⟶ Γ(X', 𝒪_{X'})` is surjective. -/
 theorem surjective_pullbackToGlobalFunctions_of_isPullback {X X' : AlgebraicSpaces B S hS}
     (hX : ∀ ⦃M N : Modules.{u, u} B S hS X.obj X.property⦄ (g : M ⟶ N), Epi g →
-      M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
         Function.Surjective (SheafOfModules.sectionsMap g))
     (hqc : IsQuasiCompactSpace B S hS X.obj)
-    {V W : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    {V W : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     (p : X ⟶ schemeSpace V) (hp : Function.Surjective (pullbackToGlobalFunctions B S hS X V p))
     (q : W ⟶ V) {pr' : X' ⟶ schemeSpace W} {pr : X' ⟶ X}
     (sq : IsPullback pr' pr (schemeSpaceMap q) p) :
@@ -582,11 +584,11 @@ In Stacks 07V0 (2) `p` is the canonical morphism `X ⟶ Spec A` and `q` is `Spec
 conclusion is that `A' ⟶ Γ(X', 𝒪_{X'})` is injective. -/
 theorem injective_pullbackToGlobalFunctions_of_isPullback {X X' : AlgebraicSpaces B S hS}
     (hX : ∀ ⦃M N : Modules.{u, u} B S hS X.obj X.property⦄ (g : M ⟶ N), Epi g →
-      M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
         Function.Surjective (SheafOfModules.sectionsMap g))
     (hqc : IsQuasiCompactSpace B S hS X.obj)
-    {V W : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    {V W : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     (p : X ⟶ schemeSpace V) (hp : Function.Bijective (pullbackToGlobalFunctions B S hS X V p))
     (q : W ⟶ V) {pr' : X' ⟶ schemeSpace W} {pr : X' ⟶ X}
     (sq : IsPullback pr' pr (schemeSpaceMap q) p) :
@@ -610,3 +612,4 @@ theorem injective_pullbackToGlobalFunctions_of_isPullback {X X' : AlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

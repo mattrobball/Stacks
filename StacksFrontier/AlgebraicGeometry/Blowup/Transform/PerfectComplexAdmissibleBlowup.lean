@@ -63,7 +63,8 @@ on it every `H^i` of the pullback of `E` is perfect of Tor dimension at most one
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 open Stacks.Cohomology.PerfectComplexes Stacks.Cohomology.TorAmplitude
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.FittingComplex
 
@@ -85,8 +86,9 @@ theorem Module.IsFiniteLocallyFreeOfRank.eq_zero_of_subsingleton {R : Type*} [Co
   exact bot_ne_top hfit
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} {E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
+variable {X : AlgebraicGeometry.Scheme.{u}} {E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
   (hE : IsPerfect.{u, u, u + 1} E)
 
 /-- The affine charts of a perfect object cover the scheme. -/
@@ -110,7 +112,7 @@ theorem AffineChart.isFiniteLocallyFreeOfRank_homology (C : AffineChart (ofPerfe
     Module.IsFiniteLocallyFreeOfRank Γ(X, C.U)
       (C.complex.toCochainComplex.homology j) (r j) := by
   have h₁ : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.restrictFunctor U.ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) j).obj E)) (r j) :=
     Scheme.Modules.isFiniteLocallyFreeOfRankSheaf_of_iso
       (homologyDerivedPullbackIsoRestrict X U j E) (hrank j)
@@ -127,7 +129,7 @@ theorem AffineChart.isFiniteLocallyFreeOfRank_homology (C : AffineChart (ofPerfe
     ((Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ (r j)).1 h₄)
 
 /-- A bounded complex of finite free modules vanishes above some degree. -/
-theorem _root_.BoundedComplex.exists_rank_eq_zero_of_lt {A : Type*} [CommRing A]
+theorem _root_.Stacks.BoundedComplex.exists_rank_eq_zero_of_lt {A : Type*} [CommRing A]
     (M : BoundedComplex A) : ∃ b : ℤ, ∀ j, b < j → M.rank j = 0 := by
   obtain ⟨b, hb⟩ := M.bounded.bddAbove
   exact ⟨b, fun j hj => by
@@ -170,14 +172,14 @@ theorem chartFittingIdeal_alternatingRankSum_sub_one_eq_bot
     (i : ℤ) :
     chartFittingIdeal (ofPerfect X E hE) (ofPerfect_cover hE) i
       (alternatingRankSum r m i - 1) = ⊥ := by
-  have : IsSchemeTheoreticallyDominant U.ι :=
+  have : AlgebraicGeometry.IsSchemeTheoreticallyDominant U.ι :=
     Stacks.SchemeTheoreticImage.isSchemeTheoreticallyDominant_of_dense U hU
   refine Stacks.StrictTransformFittingRank.ideal_eq_bot_of_comap_eq_bot U.ι _ ?_
   let ι := {C : AffineChart (ofPerfect X E hE) // (C.U : X.Opens) ≤ U}
   let W : ι → U.toScheme.affineOpens := fun C =>
     ⟨U.ι ⁻¹ᵁ (C.val.U : X.Opens), C.val.U.property.preimage_of_isOpenImmersion U.ι
-      (by rw [Scheme.Opens.opensRange_ι]; exact C.property)⟩
-  refine le_bot_iff.mp (Scheme.IdealSheafData.le_of_iSup_eq_top W ?_ fun C => ?_)
+      (by rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]; exact C.property)⟩
+  refine le_bot_iff.mp (AlgebraicGeometry.Scheme.IdealSheafData.le_of_iSup_eq_top W ?_ fun C => ?_)
   · refine top_le_iff.mp fun y _ => ?_
     obtain ⟨C, hy, hCU⟩ := exists_affineChart_ofPerfect hE (U.ι y) U y.property
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨C, hCU⟩, hy⟩
@@ -211,7 +213,7 @@ theorem AffineChart.alternatingRankSum_le_tailEulerCharacteristic
   exact top_ne_bot h0
 
 /-- A nonempty affine open has a nontrivial ring of sections. -/
-private theorem nontrivial_sections_of_mem {V : X.Opens} (hV : IsAffineOpen V) {x : X}
+private theorem nontrivial_sections_of_mem {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {x : X}
     (hx : x ∈ V) : Nontrivial Γ(X, V) := by
   by_contra h
   have : Subsingleton Γ(X, V) := not_nontrivial_iff_subsingleton.mp h
@@ -298,7 +300,7 @@ theorem disjoint_support_fittingIdealOfRanks {m : ℤ} (hm : ∀ j, m < j → r 
 
 /-- The Fitting ideal sheaves `Fit_{i, k_i}(E)` are of finite type. -/
 theorem isFiniteType_fittingIdealOfRanks (m i : ℤ) :
-    (fittingIdealOfRanks hE r m i).IsFiniteType :=
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (fittingIdealOfRanks hE r m i)) :=
   Scheme.IdealSheafData.isFiniteType_ofAffineFamily _ _ _ _ _ fun V ⟨C, hC⟩ => by
     rw [chartFittingFamily_eq _ _ C V hC]
     exact (C.complex.fittingMinorIdeal_fg _ _).map _
@@ -345,10 +347,10 @@ theorem isEffectiveCartierDivisor_comap_fittingIdealOfRanks {m : ℤ}
   exact isEffectiveCartierDivisor_left_of_mul _ _ h
 
 /-- The empty divisor pulls back along any morphism. -/
-theorem isPullbackDefined_ofPerfect {Y : Scheme.{u}} (f : Y ⟶ X) :
+theorem isPullbackDefined_ofPerfect {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) :
     Stacks.Divisors.IsPullbackDefined f (ofPerfect X E hE).D := by
   change Stacks.Divisors.IsEffectiveCartierDivisor ((⊤ : X.IdealSheafData).comap f)
-  rw [Scheme.IdealSheafData.comap_top]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.comap_top]
   exact Stacks.Divisors.isEffectiveCartierDivisor_top
 
 include hrank in
@@ -395,7 +397,7 @@ theorem exists_affineChart_pullback_fittingMinorIdeal
         IsAffineOpen.isRegular_presheaf_map_of_le (hW i) hV (hVW i hi) (hg i), ?_⟩
       rw [hfit, ← ideal_chartFittingIdeal_self (ofPerfect_cover hE) i _ C,
         ← Stacks.IdealSheaf.ideal_comap_appLE _ b C.U ⟨V, hV⟩ hVC,
-        ← Scheme.IdealSheafData.map_ideal (U := ⟨V, hV⟩) (V := ⟨W i, hW i⟩) _ (hVW i hi),
+        ← AlgebraicGeometry.Scheme.IdealSheafData.map_ideal (U := ⟨V, hV⟩) (V := ⟨W i, hW i⟩) _ (hVW i hi),
         hgen i, Ideal.map_span, Set.image_singleton]
       rfl
     · refine ⟨1, isRegular_one, ?_⟩
@@ -443,7 +445,7 @@ theorem isPerfect_and_hasTorAmplitude_homology_pullback
 
 /-- The derived pullback of the perfect object of the situation `(X, ∅, E)` is the derived
 pullback of `E`. -/
-def derivedPullbackObjectOfPerfectIso {Y : Scheme.{u}} (f : Y ⟶ X) :
+def derivedPullbackObjectOfPerfectIso {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) :
     (ofPerfect X E hE).derivedPullbackObject f ≅ (derivedPullback f.toLRSHom.toShHom).obj E :=
   (derivedPullback f.toLRSHom.toShHom).mapIso
     ((Localization.uniq (DerivedCategory.Q (C := OXMod.{u, u} X.toRingedSpace))
@@ -475,13 +477,14 @@ end Rank
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open ComplexAndDivisorSituation
 
 /-- For a morphism `b : Y ⟶ X` and a degree `i`, the `i`-th cohomology module of the derived
 pullback of `E` along `b` is a perfect `𝒪_Y`-module of Tor dimension at most one. -/
-def IsHomologyPerfectTorLEOne {X : Scheme.{u}} (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    {Y : Scheme.{u}} (b : Y ⟶ X) (i : ℤ) : Prop :=
+def IsHomologyPerfectTorLEOne {X : AlgebraicGeometry.Scheme.{u}} (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
+    {Y : AlgebraicGeometry.Scheme.{u}} (b : Y ⟶ X) (i : ℤ) : Prop :=
   IsPerfect.{u, u, u + 1}
       ((DerivedCategory.singleFunctor (OXMod.{u, u} Y.toRingedSpace) 0).obj
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y.toRingedSpace) i).obj
@@ -492,7 +495,7 @@ def IsHomologyPerfectTorLEOne {X : Scheme.{u}} (E : DerivedCategory (OXMod.{u, u
           ((derivedPullback b.toLRSHom.toShHom).obj E))) (-1) 0
 
 /-- A nonempty affine open has a nontrivial ring of sections. -/
-theorem IsAffineOpen.nontrivial_of_mem {X : Scheme.{u}} {V : X.Opens} (hV : IsAffineOpen V)
+theorem IsAffineOpen.nontrivial_of_mem {X : AlgebraicGeometry.Scheme.{u}} {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     {x : X} (hx : x ∈ V) : Nontrivial Γ(X, V) :=
   nontrivial_sections_of_mem hV hx
 
@@ -501,19 +504,19 @@ dense open subscheme such that `H^i(E|_U)` is finite locally free of constant ra
 `i`. Then there is a `U`-admissible blowup `b : X' ⟶ X` such that `H^i(Lb^*E)` is a perfect
 `𝒪_{X'}`-module of Tor dimension at most one for every `i`. -/
 @[stacks 0ESQ]
-theorem exists_admissibleBlowup_forall_isHomologyPerfectTorLEOne {X : Scheme.{u}}
+theorem exists_admissibleBlowup_forall_isHomologyPerfectTorLEOne {X : AlgebraicGeometry.Scheme.{u}}
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) (U : X.Opens)
     (dense : Scheme.Opens.IsSchemeTheoreticallyDense U) (perfect : IsPerfect.{u, u, u + 1} E)
     (r : ℤ → ℕ)
     (homology_rank : ∀ i : ℤ, SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((DerivedCategory.homologyFunctor (OXMod.{u, u} U.toScheme.toRingedSpace) i).obj
         ((derivedPullback U.ι.toLRSHom.toShHom).obj E)) (r i)) :
-    ∃ (X' : Scheme.{u}) (b : X' ⟶ X),
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (b : X' ⟶ X),
       Stacks.Blowup.IsAdmissibleBlowup U b ∧ ∀ i : ℤ, IsHomologyPerfectTorLEOne E b i := by
   by_cases hUne : (U : Set X).Nonempty
   · obtain ⟨x, hx⟩ := hUne
     obtain ⟨C₀, hxC, hCU⟩ := exists_affineChart_ofPerfect perfect x U hx
-    have := C₀.U.property.nontrivial_of_mem hxC
+    have := (AlgebraicGeometry.IsAffineOpen.nontrivial_of_mem C₀.U.property hxC)
     obtain ⟨m, hmC⟩ := C₀.complex.exists_rank_eq_zero_of_lt
     have hm : ∀ j, m < j → r j = 0 := C₀.rank_eq_zero_of_lt perfect homology_rank hCU hmC
     have hlf := locallyFinite_support_fittingIdealOfRanks perfect homology_rank dense hm
@@ -538,8 +541,8 @@ theorem exists_admissibleBlowup_forall_isHomologyPerfectTorLEOne {X : Scheme.{u}
     · refine (Stacks.Blowup.isAdmissibleBlowup_iff U _).mpr ⟨⊤, ?_, ?_, Iso.refl _,
         Category.id_comp _⟩
       · rw [finitePresentation_subschemeι_iff_isFiniteType]
-        exact fun V => ⟨{1}, by simp [Scheme.IdealSheafData.ideal_top]⟩
-      · rw [Scheme.IdealSheafData.support_top]
+        exact fun V => ⟨{1}, by simp [AlgebraicGeometry.Scheme.IdealSheafData.ideal_top]⟩
+      · rw [AlgebraicGeometry.Scheme.IdealSheafData.support_top]
         exact disjoint_bot_right
     · have : IsEmpty (blowUp (⊤ : X.IdealSheafData)) :=
         ⟨fun y => hXe.false (blowUpToBase (⊤ : X.IdealSheafData) y)⟩
@@ -547,3 +550,4 @@ theorem exists_admissibleBlowup_forall_isHomologyPerfectTorLEOne {X : Scheme.{u}
         fun y => (IsEmpty.false y).elim
 
 end AlgebraicGeometry
+end Stacks

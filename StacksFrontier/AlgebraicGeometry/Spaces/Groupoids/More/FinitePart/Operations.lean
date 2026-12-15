@@ -90,13 +90,15 @@ cut out by all of them.
 * [Stacks Project, Tag 081Y](https://stacks.math.columbia.edu/tag/081Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -107,7 +109,7 @@ subfunctor is a monomorphism.
 
 This is the open-immersion counterpart of
 `AlgebraicGeometry.Space.isClosedImmersion_homOfLe`. -/
-theorem isOpenImmersion_homOfLe (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isOpenImmersion_homOfLe (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V W : Subfunctor A}
     (hV : IsOpenImmersion B S hS V.ι) (h : V ≤ W) :
     IsOpenImmersion B S hS (Subfunctor.homOfLe h) :=
@@ -115,7 +117,7 @@ theorem isOpenImmersion_homOfLe (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
     (IsPullback.of_horiz_isIso_mono (fst := 𝟙 V.toFunctor) (snd := Subfunctor.homOfLe h)
       (f := V.ι) (g := W.ι) ⟨by simp⟩) hV
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {T : AlgebraicSpaces B S hS}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -137,7 +139,7 @@ A pair of these, for one and the same `a`, is exactly a section of
 `AlgebraicGeometry.Space.FinitePartFibre.equivFiniteOpenSubspace`. -/
 structure FinitePartFibre (a : T ⟶ Y) where
   /-- The open subspace of the fibre product `T ×_Y X`. -/
-  subspace : Subfunctor (pullback a.hom f.hom)
+  subspace : Subfunctor (Limits.pullback a.hom f.hom)
   /-- The subfunctor is an open subspace. -/
   isOpen : IsOpenSubspace B S hS subspace
   /-- The projection of the open subspace to `T` is finite. -/
@@ -178,14 +180,14 @@ def equivFiniteOpenSubspace (a : T ⟶ Y) :
 
 /-- The set of points of `T ×_Y X` lying in a section of the finite part. -/
 def pointSet (Z : FinitePartFibre B S hS f a) :
-    Set (points B S hS (pullback a.hom f.hom)) :=
+    Set (points B S hS (Limits.pullback a.hom f.hom)) :=
   Set.range (pointsMap B S hS Z.subspace.toFunctor Z.subspace.ι)
 
 variable (B S hS f)
 
 /-- The fibre product `T ×_Y X` is an algebraic space over `S`. -/
 theorem isAlgebraicSpace_ambient (a : T ⟶ Y) :
-    IsAlgebraicSpace B S hS (pullback a.hom f.hom) :=
+    IsAlgebraicSpace B S hS (Limits.pullback a.hom f.hom) :=
   isAlgebraicSpace_pullback B S hS a.hom f.hom T.property X.property Y.property
 
 /-- If `f` is finite, then so is the projection `T ×_Y X ⟶ T`, being a base change of `f`. -/
@@ -218,29 +220,29 @@ because it is a closed subspace of `T ×_Y X` contained in the given section, he
 subspace of that section, hence finite over it by Stacks 081Y, and the given section is finite
 over `T`. -/
 def ofClopenSubset (Z : FinitePartFibre B S hS f a)
-    (W : Set (points B S hS (pullback a.hom f.hom))) (hWo : IsOpen W) (hWc : IsClosed W)
+    (W : Set (points B S hS (Limits.pullback a.hom f.hom))) (hWo : IsOpen W) (hWc : IsClosed W)
     (hsub : W ⊆ Z.pointSet) : FinitePartFibre B S hS f a where
-  subspace := openSubspaceOfPoints B S hS (pullback a.hom f.hom) W
+  subspace := openSubspaceOfPoints B S hS (Limits.pullback a.hom f.hom) W
   isOpen := isOpenSubspace_openSubspaceOfPoints B S hS
     (isAlgebraicSpace_ambient B S hS f a) W hWo
   finite_projection := by
-    have hamb : IsAlgebraicSpace B S hS (pullback a.hom f.hom) :=
+    have hamb : IsAlgebraicSpace B S hS (Limits.pullback a.hom f.hom) :=
       isAlgebraicSpace_ambient B S hS f a
-    have hRopen : IsOpenSubspace B S hS (openSubspaceOfPoints B S hS (pullback a.hom f.hom) W) :=
+    have hRopen : IsOpenSubspace B S hS (openSubspaceOfPoints B S hS (Limits.pullback a.hom f.hom) W) :=
       isOpenSubspace_openSubspaceOfPoints B S hS hamb W hWo
     have hrange : Set.range (pointsMap B S hS
-        (openSubspaceOfPoints B S hS (pullback a.hom f.hom) W).toFunctor
-        (openSubspaceOfPoints B S hS (pullback a.hom f.hom) W).ι) = W :=
+        (openSubspaceOfPoints B S hS (Limits.pullback a.hom f.hom) W).toFunctor
+        (openSubspaceOfPoints B S hS (Limits.pullback a.hom f.hom) W).ι) = W :=
       range_pointsMap_ι_openSubspaceOfPoints B S hS W
     have hRclosed : IsClosedSubspace B S hS
-        (openSubspaceOfPoints B S hS (pullback a.hom f.hom) W) :=
+        (openSubspaceOfPoints B S hS (Limits.pullback a.hom f.hom) W) :=
       ⟨hRopen.1, (isClosedImmersion_iff_isClosed_range_pointsMap B S hS hamb _
         (isImmersion_of_isOpenImmersion B S hS hRopen.2)).2 (by rw [hrange]; exact hWc)⟩
-    have hle : openSubspaceOfPoints B S hS (pullback a.hom f.hom) W ≤ Z.subspace :=
+    have hle : openSubspaceOfPoints B S hS (Limits.pullback a.hom f.hom) W ≤ Z.subspace :=
       le_of_range_pointsMap_ι_subset B S hS Z.isOpen (by rw [hrange]; exact hsub)
     have hfin : IsFinite B S hS (Subfunctor.homOfLe hle) :=
       isFinite_of_isClosedImmersion B S hS _ (isClosedImmersion_homOfLe B S hS ⟨_, hRclosed⟩ hle)
-    have heq : (openSubspaceOfPoints B S hS (pullback a.hom f.hom) W).ι ≫
+    have heq : (openSubspaceOfPoints B S hS (Limits.pullback a.hom f.hom) W).ι ≫
         pullback.fst a.hom f.hom =
           Subfunctor.homOfLe hle ≫ Z.subspace.ι ≫ pullback.fst a.hom f.hom := by
       rw [← Category.assoc, Subfunctor.homOfLe_ι]
@@ -250,7 +252,7 @@ def ofClopenSubset (Z : FinitePartFibre B S hS f a)
 /-- The point set of the section cut out by an open and closed set of points `W` is `W`. -/
 @[simp]
 theorem pointSet_ofClopenSubset (Z : FinitePartFibre B S hS f a)
-    (W : Set (points B S hS (pullback a.hom f.hom))) (hWo : IsOpen W) (hWc : IsClosed W)
+    (W : Set (points B S hS (Limits.pullback a.hom f.hom))) (hWo : IsOpen W) (hWc : IsClosed W)
     (hsub : W ⊆ Z.pointSet) :
     (Z.ofClopenSubset W hWo hWc hsub).pointSet = W :=
   range_pointsMap_ι_openSubspaceOfPoints B S hS W
@@ -262,9 +264,9 @@ It is an open subspace because the set of points is open, and its projection to 
 because it is a closed subspace of `T ×_Y X`, hence finite over `T ×_Y X`, which is finite
 over `T`. -/
 def ofClopen (hamb : IsFinite B S hS (pullback.fst a.hom f.hom))
-    (W : Set (points B S hS (pullback a.hom f.hom))) (hWo : IsOpen W) (hWc : IsClosed W) :
+    (W : Set (points B S hS (Limits.pullback a.hom f.hom))) (hWo : IsOpen W) (hWc : IsClosed W) :
     FinitePartFibre B S hS f a where
-  subspace := openSubspaceOfPoints B S hS (pullback a.hom f.hom) W
+  subspace := openSubspaceOfPoints B S hS (Limits.pullback a.hom f.hom) W
   isOpen := isOpenSubspace_openSubspaceOfPoints B S hS
     (isAlgebraicSpace_ambient B S hS f a) W hWo
   finite_projection :=
@@ -275,7 +277,7 @@ def ofClopen (hamb : IsFinite B S hS (pullback.fst a.hom f.hom))
 /-- The point set of the section cut out by an open and closed set of points `W` is `W`. -/
 @[simp]
 theorem pointSet_ofClopen (hamb : IsFinite B S hS (pullback.fst a.hom f.hom))
-    (W : Set (points B S hS (pullback a.hom f.hom))) (hWo : IsOpen W) (hWc : IsClosed W) :
+    (W : Set (points B S hS (Limits.pullback a.hom f.hom))) (hWo : IsOpen W) (hWc : IsClosed W) :
     (ofClopen hamb W hWo hWc).pointSet = W :=
   range_pointsMap_ι_openSubspaceOfPoints B S hS W
 
@@ -380,7 +382,7 @@ def zero : FinitePartFibre B S hS f a :=
 
 /-- The point set of the zero section is empty. -/
 @[simp]
-theorem pointSet_zero : (zero Z₁).pointSet = (∅ : Set (points B S hS (pullback a.hom f.hom))) :=
+theorem pointSet_zero : (zero Z₁).pointSet = (∅ : Set (points B S hS (Limits.pullback a.hom f.hom))) :=
   pointSet_ofClopenSubset _ _ _ _ _
 
 /-- **Stacks 04PI.** The open subspace of the zero section is the empty one, so `0 = (a, ∅)`.
@@ -390,7 +392,7 @@ and not the bottom subfunctor itself, whose sections over an object of the site 
 are not those of a sheaf. -/
 @[stacks 04PI "zero_is_the_empty_subspace"]
 theorem subspace_zero : (zero Z₁).subspace =
-    (⊥ : Subfunctor (pullback a.hom f.hom)).sheafify (BigFppfOver.topology B S hS) :=
+    (⊥ : Subfunctor (Limits.pullback a.hom f.hom)).sheafify (BigFppfOver.topology B S hS) :=
   openSubspaceOfPoints_empty B S hS _
 
 /-- The zero section does not depend on the section used to produce it. -/
@@ -408,7 +410,7 @@ def one (hfin : IsFinite B S hS f.hom) : FinitePartFibre B S hS f a :=
 /-- For `f` finite, the point set of the unit section is the set of all points of `T ×_Y X`. -/
 @[simp]
 theorem pointSet_one (hfin : IsFinite B S hS f.hom) :
-    (one (a := a) hfin).pointSet = (Set.univ : Set (points B S hS (pullback a.hom f.hom))) :=
+    (one (a := a) hfin).pointSet = (Set.univ : Set (points B S hS (Limits.pullback a.hom f.hom))) :=
   pointSet_ofClopen _ _ _ _
 
 /-- **Stacks 04PI, the unit of the finite case.** The open subspace of the unit is the whole
@@ -498,3 +500,4 @@ end FinitePartFibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

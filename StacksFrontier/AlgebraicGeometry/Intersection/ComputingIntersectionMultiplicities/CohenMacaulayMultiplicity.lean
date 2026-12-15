@@ -649,9 +649,9 @@ radical. Then `Tor_i^A(A ⧸ I, A ⧸ J) = 0` for every `i > 0`. Geometrically, 
 of a nonsingular variety `X` at the generic point `ξ` of an irreducible component of `V ∩ W` and
 `I`, `J` the local ideals of two closed subvarieties intersecting properly with `𝒪_{V, ξ}` and
 `𝒪_{W, ξ}` Cohen-Macaulay, only `Tor_0` contributes to `e(X, V · W, Z)`. -/
-public theorem tor_subsingleton_of_isCohenMacaulayLocalRing {A : Type u} [CommRing A]
+public theorem _root_.Stacks.Ideal.tor_subsingleton_of_isCohenMacaulayLocalRing {A : Type u} [CommRing A]
     [IsRegularLocalRing A] (I J : Ideal A) [IsLocalRing (A ⧸ I)] [IsLocalRing (A ⧸ J)]
-    (hI : IsCohenMacaulayLocalRing (A ⧸ I)) (hJ : IsCohenMacaulayLocalRing (A ⧸ J))
+    (hI : Stacks.IsCohenMacaulayLocalRing (A ⧸ I)) (hJ : Stacks.IsCohenMacaulayLocalRing (A ⧸ J))
     (hproper : ringKrullDim A ≤ ringKrullDim (A ⧸ I) + ringKrullDim (A ⧸ J))
     (hcomponent : (I ⊔ J).radical = IsLocalRing.maximalIdeal A) (i : ℕ) (hi : 0 < i) :
     Subsingleton (((Tor (ModuleCat.{u} A) i).obj (ModuleCat.of A (A ⧸ I))).obj
@@ -664,12 +664,12 @@ defining the intersection multiplicity reduces to its degree zero term, the leng
 `A ⧸ I ⊗_A A ⧸ J = A ⧸ (I ⊔ J)`. No regularity, Cohen-Macaulay or dimension hypothesis is
 needed; this is the computation behind Tag 0B02 once the higher Tor modules are known to vanish,
 whatever the reason they do. -/
-public theorem localIntersectionMultiplicity_eq_length_quotient_sup_of_tor_subsingleton
+public theorem _root_.Stacks.Ideal.localIntersectionMultiplicity_eq_length_quotient_sup_of_tor_subsingleton
     {A : Type u} [CommRing A] (I J : Ideal A)
     (hTor : ∀ i : ℕ, 0 < i → Subsingleton
       (((Tor (ModuleCat.{u} A) i).obj (ModuleCat.of A (A ⧸ I))).obj
         (ModuleCat.of A (A ⧸ J)))) :
-    I.localIntersectionMultiplicity (A ⧸ J) =
+    (Stacks.Ideal.localIntersectionMultiplicity I (A ⧸ J)) =
       ((Module.length A (A ⧸ (I ⊔ J))).toNat : ℚ) := by
   rw [localIntersectionMultiplicity_eq_length_of_tor_vanish I (A ⧸ J) hTor,
     (quotientQuotientEquivSup I J).length_eq]
@@ -693,21 +693,21 @@ dimension inequality is the proper intersection of Tag 0B1I and the radical cond
 both of its clauses, where this formula is read at the stalks of a regular scheme and joined to
 the source's final `In particular` clause,
 `AlgebraicGeometry.TorFormula.cohenMacaulayIntersectionFormula`. -/
-public theorem localIntersectionMultiplicity_eq_length_of_isCohenMacaulayLocalRing
+public theorem _root_.Stacks.Ideal.localIntersectionMultiplicity_eq_length_of_isCohenMacaulayLocalRing
     {A : Type u} [CommRing A] [IsRegularLocalRing A] (I J : Ideal A)
     [IsLocalRing (A ⧸ I)] [IsLocalRing (A ⧸ J)]
-    (hI : IsCohenMacaulayLocalRing (A ⧸ I)) (hJ : IsCohenMacaulayLocalRing (A ⧸ J))
+    (hI : Stacks.IsCohenMacaulayLocalRing (A ⧸ I)) (hJ : Stacks.IsCohenMacaulayLocalRing (A ⧸ J))
     (hproper : ringKrullDim A ≤ ringKrullDim (A ⧸ I) + ringKrullDim (A ⧸ J))
     (hcomponent : (I ⊔ J).radical = IsLocalRing.maximalIdeal A) :
-    I.localIntersectionMultiplicity (A ⧸ J) =
+    (Stacks.Ideal.localIntersectionMultiplicity I (A ⧸ J)) =
       ((Module.length A (A ⧸ (I ⊔ J))).toNat : ℚ) :=
-  localIntersectionMultiplicity_eq_length_quotient_sup_of_tor_subsingleton I J
+  Stacks.Ideal.localIntersectionMultiplicity_eq_length_quotient_sup_of_tor_subsingleton I J
     (tor_quotient_isZero_of_isCohenMacaulay I J hI hJ hproper hcomponent)
 
 /-- The length appearing in `Stacks 0B02` is finite: if `I ⊔ J` has the maximal ideal of the
 Noetherian local ring `A` as its radical, then `A ⧸ (I ⊔ J)` has finite length. This is what makes
 the conversion of that length from `ℕ∞` to `ℕ` in the multiplicity formula faithful. -/
-public theorem length_quotient_sup_ne_top_of_radical_eq_maximalIdeal {A : Type u} [CommRing A]
+public theorem _root_.Stacks.Ideal.length_quotient_sup_ne_top_of_radical_eq_maximalIdeal {A : Type u} [CommRing A]
     [IsNoetherianRing A] [IsLocalRing A] (I J : Ideal A)
     (hcomponent : (I ⊔ J).radical = IsLocalRing.maximalIdeal A) :
     Module.length A (A ⧸ (I ⊔ J)) ≠ ⊤ := by
@@ -721,7 +721,7 @@ public theorem length_quotient_sup_ne_top_of_radical_eq_maximalIdeal {A : Type u
     refine supportDim_eq_zero_of_sup_le_annihilator hcomponent _ ?_
     rw [e.annihilator_eq, Ideal.annihilator_quotient]
   have hlt : Module.length A (A ⧸ ((I ⊔ J) • (⊤ : Submodule A A))) < ⊤ :=
-    ((Ideal.idealOfDefinition_support_length_tfae (R := A) (M := A) (I ⊔ J) hMI).out 4 5).mp
+    ((Stacks.Ideal.idealOfDefinition_support_length_tfae (R := A) (M := A) (I ⊔ J) hMI).out 4 5).mp
       (le_of_eq hdim)
   rw [← e.length_eq]
   exact hlt.ne
@@ -731,9 +731,9 @@ public theorem length_quotient_sup_ne_top_of_radical_eq_maximalIdeal {A : Type u
 inequality expressing proper intersection is in fact an equality,
 `dim A = dim (A ⧸ I) + dim (A ⧸ J)`. Geometrically this says that the component `Z` has exactly
 the expected dimension `dim V + dim W - dim X`. -/
-public theorem ringKrullDim_eq_add_of_isCohenMacaulayLocalRing {A : Type u} [CommRing A]
+public theorem _root_.Stacks.Ideal.ringKrullDim_eq_add_of_isCohenMacaulayLocalRing {A : Type u} [CommRing A]
     [IsRegularLocalRing A] (I J : Ideal A) [IsLocalRing (A ⧸ I)] [IsLocalRing (A ⧸ J)]
-    (hI : IsCohenMacaulayLocalRing (A ⧸ I)) (hJ : IsCohenMacaulayLocalRing (A ⧸ J))
+    (hI : Stacks.IsCohenMacaulayLocalRing (A ⧸ I)) (hJ : Stacks.IsCohenMacaulayLocalRing (A ⧸ J))
     (hproper : ringKrullDim A ≤ ringKrullDim (A ⧸ I) + ringKrullDim (A ⧸ J))
     (hcomponent : (I ⊔ J).radical = IsLocalRing.maximalIdeal A) :
     ringKrullDim A = ringKrullDim (A ⧸ I) + ringKrullDim (A ⧸ J) :=
@@ -757,14 +757,14 @@ multiplicity of the pair is `length_A ((A ⧸ J) ⧸ I (A ⧸ J))`. The source's
 of Tag 0B04, transported to `A = 𝒪_{X, ξ}` exactly as there, with proper intersection the \
 dimension inequality of Tag 0B1I and `ξ` being the generic point of a component of `V ∩ W` the \
 vanishing of `dim (A ⧸ (I ⊔ J))`."]
-public theorem localIntersectionMultiplicity_eq_length_quotient_smul_of_isCohenMacaulayLocalRing
+public theorem _root_.Stacks.Ideal.localIntersectionMultiplicity_eq_length_quotient_smul_of_isCohenMacaulayLocalRing
     {A : Type u} [CommRing A] [IsRegularLocalRing A] {c : ℕ} (f : Fin c → A) (I J : Ideal A)
-    [IsLocalRing (A ⧸ J)] (hJ : IsCohenMacaulayLocalRing (A ⧸ J))
+    [IsLocalRing (A ⧸ J)] (hJ : Stacks.IsCohenMacaulayLocalRing (A ⧸ J))
     (hf : RingTheory.Sequence.IsRegular A (List.ofFn f))
     (hI : I = Ideal.span (Set.range f))
     (h0 : ringKrullDim (A ⧸ (I ⊔ J)) = 0)
     (hproper : ringKrullDim A ≤ ringKrullDim (A ⧸ I) + ringKrullDim (A ⧸ J)) :
-    I.localIntersectionMultiplicity (A ⧸ J) =
+    (Stacks.Ideal.localIntersectionMultiplicity I (A ⧸ J)) =
       ((Module.length A ((A ⧸ J) ⧸ I • (⊤ : Submodule A (A ⧸ J)))).toNat : ℚ) := by
   have hne : Nontrivial (A ⧸ (I ⊔ J)) := by
     refine (Module.supportDim_ne_bot_iff_nontrivial A _).mp ?_
@@ -777,7 +777,7 @@ public theorem localIntersectionMultiplicity_eq_length_quotient_smul_of_isCohenM
     IsLocalRing.of_surjective' (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
   have hrad : (I ⊔ J).radical = IsLocalRing.maximalIdeal A :=
     radical_eq_maximalIdeal_of_ringKrullDim_quotient_eq_zero (I ⊔ J) h0
-  rw [localIntersectionMultiplicity_eq_length_of_isCohenMacaulayLocalRing I J
+  rw [Stacks.Ideal.localIntersectionMultiplicity_eq_length_of_isCohenMacaulayLocalRing I J
       (isCohenMacaulayLocalRing_quotient_span_range f I hf hI hItop) hJ hproper hrad,
     ← (quotientQuotientEquivSup I J).length_eq]
 

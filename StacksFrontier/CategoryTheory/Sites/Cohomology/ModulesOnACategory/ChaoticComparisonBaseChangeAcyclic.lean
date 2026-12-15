@@ -110,12 +110,12 @@ theorem isIso_derivedEpsilonAdjunction_unit_app_of_tower
     (derivedEpsilonPushforward.{w} R) (derivedEpsilonPushforwardUnit.{w} R)
     (exists_quasiIso_isKInjective.{w} R)
     ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj Z)
-  have hunit : IsIso ((Adjunction.mapHomotopyCategoryAdjunction (epsilonAdjunction.{w} R)
+  have hunit : IsIso ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (epsilonAdjunction.{w} R)
       (ComplexShape.up ℤ)).unit.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj Z)) := by
-    rw [Adjunction.mapHomotopyCategoryAdjunction_unit_app_quotient]
-    have : ∀ n, IsIso (((Adjunction.mapHomologicalComplexAdjunction (epsilonAdjunction.{w} R)
+    rw [CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction_unit_app_quotient]
+    have : ∀ n, IsIso (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (epsilonAdjunction.{w} R)
         (ComplexShape.up ℤ)).unit.app Z).f n) := hZ
-    have : IsIso ((Adjunction.mapHomologicalComplexAdjunction (epsilonAdjunction.{w} R)
+    have : IsIso ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (epsilonAdjunction.{w} R)
         (ComplexShape.up ℤ)).unit.app Z) :=
       HomologicalComplex.Hom.isIso_of_components _
     exact Functor.map_isIso _ _
@@ -125,7 +125,7 @@ theorem isIso_derivedEpsilonAdjunction_unit_app_of_tower
     Stacks.TruncationTower.isIso_derivedUnit_of_quasiIso_map (epsilonPushforward.{w} R)
       (exists_quasiIso_isKInjective.{w} R) (derivedEpsilonPushforward.{w} R)
       (derivedEpsilonPushforwardUnit.{w} R) f hI
-  have hrhs : IsIso (DerivedCategory.Qh.map ((Adjunction.mapHomotopyCategoryAdjunction
+  have hrhs : IsIso (DerivedCategory.Qh.map ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
         (epsilonAdjunction.{w} R) (ComplexShape.up ℤ)).unit.app
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj Z)) ≫
       (derivedEpsilonPushforwardUnit.{w} R).app
@@ -151,7 +151,7 @@ theorem rightAcyclic_forget_of_isZero_rightDerived
     (F : SheafOfModules.{max u v r w} R)
     (hF : ∀ (V : C) (p : ℕ), 0 < p →
       IsZero (((SheafOfModules.evaluation R (op V)).rightDerived p).obj F)) :
-    (SheafOfModules.forget R).rightAcyclic F := by
+    (CategoryTheory.Functor.rightAcyclic (SheafOfModules.forget R) F) := by
   rw [Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived]
   intro p hp
   rw [IsZero.iff_id_eq_zero]
@@ -243,16 +243,16 @@ theorem isIso_derivedEpsilonAdjunction_unit_app_Lpullback_of_baseChange (U : C)
     ((epsilonAdjunction.{w} (overRingSheaf R U)).isIso_unit_app_iff_mem_essImage).2
       ⟨⟨_, hsheaf N⟩, ⟨Iso.refl _⟩⟩
   -- their sheafifications are acyclic for the forgetful functor
-  have hLacyc : ∀ N, (SheafOfModules.forget (overRingSheaf R U)).rightAcyclic
+  have hLacyc : ∀ N, (CategoryTheory.Functor.rightAcyclic (SheafOfModules.forget (overRingSheaf R U))
       ((baseChangePresheaf.{max u v w} (overRingPresheaf R.obj U)
-        (Over.mkIdTerminal (X := U)) ⋙ sliceEpsilonPullback.{w} R U).obj N) :=
+        (Over.mkIdTerminal (X := U)) ⋙ sliceEpsilonPullback.{w} R U).obj N)) :=
     fun N => by
       let e : (epsilonPullback.{w} (overRingSheaf R U)).obj
           ((baseChangePresheaf.{max u v w} (overRingPresheaf R.obj U)
             (Over.mkIdTerminal (X := U))).obj N) ≅ ⟨_, hsheaf N⟩ :=
         (epsilonPushforward.{w} (overRingSheaf R U)).preimageIso
           ((@asIso _ _ _ _ _ (hunit N)).symm ≪≫ Iso.refl _)
-      exact (SheafOfModules.forget (overRingSheaf R U)).rightAcyclic.prop_of_iso e.symm
+      exact (CategoryTheory.Functor.rightAcyclic (SheafOfModules.forget (overRingSheaf R U))).prop_of_iso e.symm
         (rightAcyclic_forget_of_isZero_rightDerived.{w} (overRingSheaf R U) _
           (fun V p hp => hacyc N V p hp))
   -- the tower of injective resolutions of the truncations

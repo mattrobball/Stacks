@@ -76,7 +76,7 @@ variable {ι A B σ τ : Type*} [CommRing A] [CommRing B] [SetLike σ A] [SetLik
 /-- **A surjective homomorphism of graded rings is surjective in every degree.** A preimage of a
 homogeneous element of degree `i` is given by the degree-`i` component of any preimage, because a
 graded ring homomorphism commutes with the homogeneous decomposition. -/
-theorem exists_mem_of_surjective (f : 𝒜 →+*ᵍ ℬ) (hf : Function.Surjective f) {i : ι} {b : B}
+theorem _root_.Stacks.GradedRingHom.exists_mem_of_surjective (f : 𝒜 →+*ᵍ ℬ) (hf : Function.Surjective f) {i : ι} {b : B}
     (hb : b ∈ ℬ i) : ∃ a ∈ 𝒜 i, f a = b := by
   obtain ⟨x, rfl⟩ := hf b
   refine ⟨DirectSum.decompose 𝒜 x i, Subtype.prop _, ?_⟩
@@ -99,7 +99,7 @@ def SurjectiveInLargeDegrees (f : 𝒜 →+*ᵍ ℬ) : Prop :=
 /-- A surjective homomorphism of graded rings is in particular surjective in large degrees. -/
 theorem SurjectiveInLargeDegrees.of_surjective {f : 𝒜 →+*ᵍ ℬ} (hf : Function.Surjective f) :
     SurjectiveInLargeDegrees f :=
-  ⟨0, fun _ _ _ hb ↦ f.exists_mem_of_surjective hf hb⟩
+  ⟨0, fun _ _ _ hb ↦ (GradedRingHom.exists_mem_of_surjective f hf hb)⟩
 
 end Stacks.Proj
 
@@ -116,7 +116,7 @@ variable {A B σ τ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A
 /-- Raising the exponent of the denominator of a homogeneous fraction, by multiplying the
 numerator by the same power. This is what lets an element of `Away ℬ t` be represented with a
 numerator of arbitrarily large degree. -/
-private theorem awayMk_mul_pow {d : ℕ} {t : B} (ht : t ∈ ℬ d) (n m : ℕ) {b : B}
+private theorem _root_.Stacks.AlgebraicGeometry.Proj.awayMk_mul_pow {d : ℕ} {t : B} (ht : t ∈ ℬ d) (n m : ℕ) {b : B}
     (hb : b ∈ ℬ (n • d)) (hb' : b * t ^ m ∈ ℬ ((n + m) • d)) :
     Away.mk ℬ ht (n + m) (b * t ^ m) hb' = Away.mk ℬ ht n b hb := by
   rw [HomogeneousLocalization.ext_iff_val, Away.val_mk, Away.val_mk, Localization.mk_eq_mk_iff]
@@ -127,7 +127,7 @@ positive degree, `Away 𝒜 s ⟶ Away ℬ (f s)` is surjective as soon as `f` i
 degrees: an element of the target is `b / (f s) ^ n` with `b` homogeneous of degree `n • deg s`,
 and replacing it by `b (f s) ^ D / (f s) ^ (n + D)` puts the degree of the numerator past the
 bound, since `deg s > 0`. -/
-theorem surjective_awayMap (f : 𝒜 →+*ᵍ ℬ) (hf : SurjectiveInLargeDegrees f) {i : ℕ} (hi : 0 < i)
+theorem _root_.Stacks.AlgebraicGeometry.Proj.surjective_awayMap (f : 𝒜 →+*ᵍ ℬ) (hf : SurjectiveInLargeDegrees f) {i : ℕ} (hi : 0 < i)
     (s : A) (hs : s ∈ 𝒜 i) : Function.Surjective (Away.map f s) := by
   obtain ⟨D, hD⟩ := hf
   intro y
@@ -139,7 +139,7 @@ theorem surjective_awayMap (f : 𝒜 →+*ᵍ ℬ) (hf : SurjectiveInLargeDegree
     (by simpa using (Nat.le_add_left D n).trans (Nat.le_mul_of_pos_right (n + D) hi))
     (b * f s ^ D) hb'
   refine ⟨Away.mk 𝒜 hs (n + D) a ha, ?_⟩
-  rw [Away.map_mk, ← awayMk_mul_pow (map_mem f hs) n D hb hb',
+  rw [Away.map_mk, ← Stacks.AlgebraicGeometry.Proj.awayMk_mul_pow (map_mem f hs) n D hb hb',
     HomogeneousLocalization.ext_iff_val, Away.val_mk, Away.val_mk, hfa]
 
 /-- **`Proj.map f` is a closed immersion**, provided every chart comparison is one. Being a closed
@@ -147,13 +147,13 @@ immersion is Zariski-local at the target, the standard affine charts `Spec (Away
 `Proj 𝒜`, and over each of them `Proj.map f` is the chart comparison
 `Spec (Away ℬ (f s)) ⟶ Spec (Away 𝒜 s)` by
 `AlgebraicGeometry.Proj.isPullback_awayι_map`. -/
-theorem isClosedImmersion_map (hf : ℬ₊ ≤ 𝒜₊.map f)
+theorem _root_.Stacks.AlgebraicGeometry.Proj.isClosedImmersion_map (hf : ℬ₊ ≤ 𝒜₊.map f)
     (H : ∀ {i : ℕ} (_hi : 0 < i) (s : A) (_hs : s ∈ 𝒜 i),
       IsClosedImmersion (Spec.map (CommRingCat.ofHom (Away.map f s)))) :
     IsClosedImmersion (Proj.map f hf) := by
   refine IsZariskiLocalAtTarget.of_openCover (affineOpenCover 𝒜).openCover ?_
   rintro ⟨i, a⟩
-  have hsq := (isPullback_awayι_map f hf i.property (a : A) a.property).flip
+  have hsq := (Stacks.AlgebraicGeometry.Proj.isPullback_awayι_map f hf i.property (a : A) a.property).flip
   change IsClosedImmersion (pullback.snd (Proj.map f hf) (awayι 𝒜 (a : A) a.property i.property))
   refine (MorphismProperty.cancel_left_of_respectsIso (P := @IsClosedImmersion)
     hsq.isoPullback.hom _).mp ?_
@@ -163,18 +163,18 @@ theorem isClosedImmersion_map (hf : ℬ₊ ≤ 𝒜₊.map f)
 
 /-- **Stacks tag 01N0, part (2).** If `𝒜 d ⟶ ℬ d` is surjective for all `d ≫ 0`, then
 `Proj.map f : Proj ℬ ⟶ Proj 𝒜` is a closed immersion. -/
-theorem isClosedImmersion_map_of_surjectiveInLargeDegrees (hf : ℬ₊ ≤ 𝒜₊.map f)
+theorem _root_.Stacks.AlgebraicGeometry.Proj.isClosedImmersion_map_of_surjectiveInLargeDegrees (hf : ℬ₊ ≤ 𝒜₊.map f)
     (hfd : SurjectiveInLargeDegrees f) : IsClosedImmersion (Proj.map f hf) :=
-  isClosedImmersion_map hf fun hi s hs ↦
-    IsClosedImmersion.spec_of_surjective _ (surjective_awayMap f hfd hi s hs)
+  Stacks.AlgebraicGeometry.Proj.isClosedImmersion_map hf fun hi s hs ↦
+    IsClosedImmersion.spec_of_surjective _ (Stacks.AlgebraicGeometry.Proj.surjective_awayMap f hfd hi s hs)
 
 /-- **`Proj` of a graded quotient is a closed subscheme of `Proj`.** For a surjective homomorphism
 `f : 𝒜 →+*ᵍ ℬ` of graded rings — in particular for the quotient of a graded ring by a homogeneous
 ideal — the induced morphism `Proj ℬ ⟶ Proj 𝒜` is everywhere defined and a closed immersion. -/
 @[ega "II 2.9.2" "(i), special case", ega "II 3.6.2" "(i), special case"]
-theorem isClosedImmersion_map_of_surjective (hf : ℬ₊ ≤ 𝒜₊.map f) (hfs : Function.Surjective f) :
+theorem _root_.Stacks.AlgebraicGeometry.Proj.isClosedImmersion_map_of_surjective (hf : ℬ₊ ≤ 𝒜₊.map f) (hfs : Function.Surjective f) :
     IsClosedImmersion (Proj.map f hf) :=
-  isClosedImmersion_map_of_surjectiveInLargeDegrees hf (.of_surjective hfs)
+  Stacks.AlgebraicGeometry.Proj.isClosedImmersion_map_of_surjectiveInLargeDegrees hf (.of_surjective hfs)
 
 end AlgebraicGeometry.Proj
 

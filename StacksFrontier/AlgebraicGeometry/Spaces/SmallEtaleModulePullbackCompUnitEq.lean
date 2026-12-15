@@ -102,10 +102,10 @@ end Stacks.ChartUnitEq
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {A C D : AlgebraicSpaces B S hS} (h : D ⟶ A) (g : A ⟶ C)
-    (hh : IsEtale B S hS h.hom) (hg : IsEtale B S hS g.hom)
-    (hhg : IsEtale B S hS (h ≫ g).hom)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {A C D : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (h : D ⟶ A) (g : A ⟶ C)
+    (hh : Stacks.AlgebraicGeometry.Space.IsEtale B S hS h.hom) (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS g.hom)
+    (hhg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS (h ≫ g).hom)
     (hreph : yoneda.relativelyRepresentable h.hom)
     (hrepg : yoneda.relativelyRepresentable g.hom)
     (hrephg : yoneda.relativelyRepresentable (h ≫ g).hom)
@@ -118,38 +118,38 @@ of the étale restrictions is split off the composite by
 `AlgebraicGeometry.Space.chartModProj_comp_apply`, and its chart projection is
 `AlgebraicGeometry.Space.chartModProj_etaleModulePullbackComp_comp`.  What is left under the
 projection is a threefold composite, in the spelling the unit carries. -/
-theorem chartModProj_etaleModulePullbackCompAdjunction_unit_peel_four
-    (M : Modules.{u, u} B S hS C.obj C.property) (V : SmallEtale B S hS C.obj) (x : M.val.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModProj_etaleModulePullbackCompAdjunction_unit_peel_four
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS C.obj C.property) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS C.obj) (x : M.val.obj
         (op V)) :
-    chartModProj B S hS (h ≫ g) hrephg
-        ((etaleModulePullback.{u, u} B S hS (h ≫ g) hhg).obj M) V
-        (((etaleModulePullbackCompAdjunction B S hS h g hh hg hhg).unit.app M).val.app
+    Stacks.AlgebraicGeometry.Space.chartModProj B S hS (h ≫ g) hrephg
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS (h ≫ g) hhg).obj M) V
+        (((Stacks.AlgebraicGeometry.Space.etaleModulePullbackCompAdjunction B S hS h g hh hg hhg).unit.app M).val.app
           (op V) x) =
-      chartModProj B S hS (h ≫ g) hrephg
-        ((etaleModulePullback.{u, u} B S hS g hg ⋙
-          etaleModulePullback.{u, u} B S hS h hh).obj M) V
-        ((((etaleModulePullbackAdjunction B S hS g hg).unit.app M ≫
-                (modulePushforward B S hS g).map
-                  ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-                    ((etaleModulePullback.{u, u} B S hS g hg).obj M))) ≫
-              (modulePushforwardCompIso B S hS h g).hom.app
-                ((etaleModulePullback.{u, u} B S hS g hg ⋙
-                  etaleModulePullback.{u, u} B S hS h hh).obj M)).val.app (op V) x) :=
+      Stacks.AlgebraicGeometry.Space.chartModProj B S hS (h ≫ g) hrephg
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg ⋙
+          Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj M) V
+        ((((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).unit.app M ≫
+                (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).map
+                  ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+                    ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) ≫
+              (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS h g).hom.app
+                ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg ⋙
+                  Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj M)).val.app (op V) x) :=
   (Stacks.CategoryTheory.proj_congr
-        (etaleModulePullbackCompAdjunction_unit_val_app B S hS h g hh hg hhg M V x)
-        (fun s ↦ chartModProj B S hS (h ≫ g) hrephg
-          ((etaleModulePullback.{u, u} B S hS (h ≫ g) hhg).obj M) V s)).trans
-    ((chartModProj_comp_apply B S hS (h ≫ g) hrephg
-          (((etaleModulePullbackAdjunction B S hS g hg).unit.app M ≫
-                (modulePushforward B S hS g).map
-                  ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-                    ((etaleModulePullback.{u, u} B S hS g hg).obj M))) ≫
-              (modulePushforwardCompIso B S hS h g).hom.app
-                ((etaleModulePullback.{u, u} B S hS g hg ⋙
-                  etaleModulePullback.{u, u} B S hS h hh).obj M))
-          ((modulePushforward B S hS (h ≫ g)).map
-            ((etaleModulePullbackComp B S hS h g hh hg hhg).hom.app M)) V x).trans
-      (chartModProj_etaleModulePullbackComp_comp B S hS h g hh hg hhg hrephg M V _))
+        (Stacks.AlgebraicGeometry.Space.etaleModulePullbackCompAdjunction_unit_val_app B S hS h g hh hg hhg M V x)
+        (fun s ↦ Stacks.AlgebraicGeometry.Space.chartModProj B S hS (h ≫ g) hrephg
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS (h ≫ g) hhg).obj M) V s)).trans
+    ((Stacks.AlgebraicGeometry.Space.chartModProj_comp_apply B S hS (h ≫ g) hrephg
+          (((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).unit.app M ≫
+                (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).map
+                  ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+                    ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) ≫
+              (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS h g).hom.app
+                ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg ⋙
+                  Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj M))
+          ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (h ≫ g)).map
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackComp B S hS h g hh hg hhg).hom.app M)) V x).trans
+      (Stacks.AlgebraicGeometry.Space.chartModProj_etaleModulePullbackComp_comp B S hS h g hh hg hhg hrephg M V _))
 
 /-- **The composite unit with the composition comparison of the direct images peeled off too.**
 Its chart projection is the iterated chart projection, read along the comparison
@@ -161,106 +161,106 @@ The statement writes the iterated étale restriction with the restrictions appli
 other, which is the spelling the chart projections of the two units carry, while the proof reads
 the comparison at the composite-functor spelling the unit records; this is the one place where
 the two are reconciled. -/
-theorem chartModProj_etaleModulePullbackCompAdjunction_unit_peel_three
-    (M : Modules.{u, u} B S hS C.obj C.property) (V : SmallEtale B S hS C.obj) (x : M.val.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModProj_etaleModulePullbackCompAdjunction_unit_peel_three
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS C.obj C.property) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS C.obj) (x : M.val.obj
         (op V)) :
-    chartModProj B S hS (h ≫ g) hrephg
-        ((etaleModulePullback.{u, u} B S hS (h ≫ g) hhg).obj M) V
-        (((etaleModulePullbackCompAdjunction B S hS h g hh hg hhg).unit.app M).val.app
+    Stacks.AlgebraicGeometry.Space.chartModProj B S hS (h ≫ g) hrephg
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS (h ≫ g) hhg).obj M) V
+        (((Stacks.AlgebraicGeometry.Space.etaleModulePullbackCompAdjunction B S hS h g hh hg hhg).unit.app M).val.app
           (op V) x) =
-      ((etaleModulePullback.{u, u} B S hS h hh).obj
-            ((etaleModulePullback.{u, u} B S hS g hg).obj M)).val.map
-          (chartBaseChangeCompComparison B S hS h g hreph hrepg hrephg V).op
-        (chartModProj B S hS h hreph
-            ((etaleModulePullback.{u, u} B S hS h hh).obj
-              ((etaleModulePullback.{u, u} B S hS g hg).obj M))
-            ((smallBaseChange B S hS g hrepg).obj V)
-          (chartModProj B S hS g hrepg
-              ((modulePushforward B S hS h).obj
-                ((etaleModulePullback.{u, u} B S hS h hh).obj
-                  ((etaleModulePullback.{u, u} B S hS g hg).obj M))) V
-            (((etaleModulePullbackAdjunction B S hS g hg).unit.app M ≫
-                (modulePushforward B S hS g).map
-                  ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-                    ((etaleModulePullback.{u, u} B S hS g hg).obj M))).val.app (op V) x))) :=
-  (chartModProj_etaleModulePullbackCompAdjunction_unit_peel_four B S hS h g hh hg hhg hrephg
+      ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)).val.map
+          (Stacks.AlgebraicGeometry.Space.chartBaseChangeCompComparison B S hS h g hreph hrepg hrephg V).op
+        (Stacks.AlgebraicGeometry.Space.chartModProj B S hS h hreph
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+              ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))
+            ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS g hrepg).obj V)
+          (Stacks.AlgebraicGeometry.Space.chartModProj B S hS g hrepg
+              ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS h).obj
+                ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+                  ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) V
+            (((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).unit.app M ≫
+                (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).map
+                  ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+                    ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))).val.app (op V) x))) :=
+  (Stacks.AlgebraicGeometry.Space.chartModProj_etaleModulePullbackCompAdjunction_unit_peel_four B S hS h g hh hg hhg hrephg
       M V x).trans
-    ((chartModProj_comp_apply B S hS (h ≫ g) hrephg
-          ((etaleModulePullbackAdjunction B S hS g hg).unit.app M ≫
-            (modulePushforward B S hS g).map
-              ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-                ((etaleModulePullback.{u, u} B S hS g hg).obj M)))
-          ((modulePushforwardCompIso B S hS h g).hom.app
-            ((etaleModulePullback.{u, u} B S hS g hg ⋙
-              etaleModulePullback.{u, u} B S hS h hh).obj M)) V x).trans
-      (chartModProj_modulePushforwardCompIso B S hS h g hreph hrepg hrephg
-        ((etaleModulePullback.{u, u} B S hS g hg ⋙
-          etaleModulePullback.{u, u} B S hS h hh).obj M) V _))
+    ((Stacks.AlgebraicGeometry.Space.chartModProj_comp_apply B S hS (h ≫ g) hrephg
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).unit.app M ≫
+            (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).map
+              ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+                ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))
+          ((Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS h g).hom.app
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg ⋙
+              Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj M)) V x).trans
+      (Stacks.AlgebraicGeometry.Space.chartModProj_modulePushforwardCompIso B S hS h g hreph hrepg hrephg
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg ⋙
+          Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj M) V _))
 
 /-- The chart projection along `g` of the two units: the unit at `h` moves out of the projection
 (`AlgebraicGeometry.Space.chartModProj_modulePushforward_etaleModulePullbackAdjunction_unit`) and
 the unit at `g` becomes restriction along the cartesian projection of `g`. -/
-theorem chartModProj_unit_comp_unit
-    (M : Modules.{u, u} B S hS C.obj C.property) (V : SmallEtale B S hS C.obj) (x : M.val.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModProj_unit_comp_unit
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS C.obj C.property) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS C.obj) (x : M.val.obj
         (op V)) :
-    chartModProj B S hS g hrepg
-        ((modulePushforward B S hS h).obj
-          ((etaleModulePullback.{u, u} B S hS h hh).obj
-            ((etaleModulePullback.{u, u} B S hS g hg).obj M))) V
-        (((etaleModulePullbackAdjunction B S hS g hg).unit.app M ≫
-            (modulePushforward B S hS g).map
-              ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-                ((etaleModulePullback.{u, u} B S hS g hg).obj M))).val.app (op V) x) =
-      ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-            ((etaleModulePullback.{u, u} B S hS g hg).obj M)).val.app
-          (op ((smallBaseChange B S hS g hrepg).obj V))
+    Stacks.AlgebraicGeometry.Space.chartModProj B S hS g hrepg
+        ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS h).obj
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) V
+        (((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).unit.app M ≫
+            (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).map
+              ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+                ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))).val.app (op V) x) =
+      ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)).val.app
+          (op ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS g hrepg).obj V))
         (M.val.map
-          ((smallEtalePostcompBaseChangeAdjunction B S hS g hg hrepg).counit.app V).op x) :=
-  (chartModProj_comp_apply B S hS g hrepg
-        ((etaleModulePullbackAdjunction B S hS g hg).unit.app M)
-        ((modulePushforward B S hS g).map
-          ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-            ((etaleModulePullback.{u, u} B S hS g hg).obj M))) V x).trans
-    ((chartModProj_modulePushforward_etaleModulePullbackAdjunction_unit B S hS h g hh hg hrepg
+          ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS g hg hrepg).counit.app V).op x) :=
+  (Stacks.AlgebraicGeometry.Space.chartModProj_comp_apply B S hS g hrepg
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).unit.app M)
+        ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).map
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) V x).trans
+    ((Stacks.AlgebraicGeometry.Space.chartModProj_modulePushforward_etaleModulePullbackAdjunction_unit B S hS h g hh hg hrepg
           M V _).trans
       (Stacks.CategoryTheory.proj_congr
-        (chartModProj_etaleModulePullbackAdjunction_unit B S hS g hg hrepg M V x)
-        (fun m ↦ ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-              ((etaleModulePullback.{u, u} B S hS g hg).obj M)).val.app
-            (op ((smallBaseChange B S hS g hrepg).obj V)) m)))
+        (Stacks.AlgebraicGeometry.Space.chartModProj_etaleModulePullbackAdjunction_unit B S hS g hg hrepg M V x)
+        (fun m ↦ ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+              ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)).val.app
+            (op ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS g hrepg).obj V)) m)))
 
 /-- The iterated chart projection of the two units: the chart projection along `h` of the unit at
 `h` is restriction along the cartesian projection of `h`, so the two units become the two
 cartesian restrictions, one after the other. -/
-theorem chartModProj_chartModProj_unit_comp_unit
-    (M : Modules.{u, u} B S hS C.obj C.property) (V : SmallEtale B S hS C.obj) (x : M.val.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModProj_chartModProj_unit_comp_unit
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS C.obj C.property) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS C.obj) (x : M.val.obj
         (op V)) :
-    chartModProj B S hS h hreph
-        ((etaleModulePullback.{u, u} B S hS h hh).obj
-          ((etaleModulePullback.{u, u} B S hS g hg).obj M))
-        ((smallBaseChange B S hS g hrepg).obj V)
-        (chartModProj B S hS g hrepg
-            ((modulePushforward B S hS h).obj
-              ((etaleModulePullback.{u, u} B S hS h hh).obj
-                ((etaleModulePullback.{u, u} B S hS g hg).obj M))) V
-          (((etaleModulePullbackAdjunction B S hS g hg).unit.app M ≫
-              (modulePushforward B S hS g).map
-                ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-                  ((etaleModulePullback.{u, u} B S hS g hg).obj M))).val.app (op V) x)) =
-      ((etaleModulePullback.{u, u} B S hS g hg).obj M).val.map
-          ((smallEtalePostcompBaseChangeAdjunction B S hS h hh hreph).counit.app
-            ((smallBaseChange B S hS g hrepg).obj V)).op
+    Stacks.AlgebraicGeometry.Space.chartModProj B S hS h hreph
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))
+        ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS g hrepg).obj V)
+        (Stacks.AlgebraicGeometry.Space.chartModProj B S hS g hrepg
+            ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS h).obj
+              ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+                ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) V
+          (((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).unit.app M ≫
+              (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).map
+                ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+                  ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))).val.app (op V) x)) =
+      ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M).val.map
+          ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS h hh hreph).counit.app
+            ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS g hrepg).obj V)).op
         (M.val.map
-          ((smallEtalePostcompBaseChangeAdjunction B S hS g hg hrepg).counit.app V).op x) :=
+          ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS g hg hrepg).counit.app V).op x) :=
   (Stacks.CategoryTheory.proj_congr
-        (chartModProj_unit_comp_unit B S hS h g hh hg hrepg M V x)
-        (fun m ↦ chartModProj B S hS h hreph
-          ((etaleModulePullback.{u, u} B S hS h hh).obj
-            ((etaleModulePullback.{u, u} B S hS g hg).obj M))
-          ((smallBaseChange B S hS g hrepg).obj V) m)).trans
-    (chartModProj_etaleModulePullbackAdjunction_unit B S hS h hh hreph
-      ((etaleModulePullback.{u, u} B S hS g hg).obj M)
-      ((smallBaseChange B S hS g hrepg).obj V) _)
+        (Stacks.AlgebraicGeometry.Space.chartModProj_unit_comp_unit B S hS h g hh hg hrepg M V x)
+        (fun m ↦ Stacks.AlgebraicGeometry.Space.chartModProj B S hS h hreph
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))
+          ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS g hrepg).obj V) m)).trans
+    (Stacks.AlgebraicGeometry.Space.chartModProj_etaleModulePullbackAdjunction_unit B S hS h hh hreph
+      ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)
+      ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS g hrepg).obj V) _)
 
 /-! ### The chart projection of the composite unit -/
 
@@ -270,51 +270,51 @@ along `g`.  This is
 `AlgebraicGeometry.Space.chartModProj_etaleModulePullbackCompAdjunction_unit_peel_three` with the
 iterated chart projection computed and
 `AlgebraicGeometry.Space.etaleRestriction_counit_val_map_comp` applied. -/
-theorem chartModProj_etaleModulePullbackCompAdjunction_unit_val_map
-    (M : Modules.{u, u} B S hS C.obj C.property) (V : SmallEtale B S hS C.obj) (x : M.val.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModProj_etaleModulePullbackCompAdjunction_unit_val_map
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS C.obj C.property) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS C.obj) (x : M.val.obj
         (op V)) :
-    chartModProj B S hS (h ≫ g) hrephg
-        ((etaleModulePullback.{u, u} B S hS (h ≫ g) hhg).obj M) V
-        (((etaleModulePullbackCompAdjunction B S hS h g hh hg hhg).unit.app M).val.app
+    Stacks.AlgebraicGeometry.Space.chartModProj B S hS (h ≫ g) hrephg
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS (h ≫ g) hhg).obj M) V
+        (((Stacks.AlgebraicGeometry.Space.etaleModulePullbackCompAdjunction B S hS h g hh hg hhg).unit.app M).val.app
           (op V) x) =
-      ((etaleModulePullback.{u, u} B S hS g hg).obj M).val.map
-          ((smallEtalePostcomp B S hS h hh).map
-              (chartBaseChangeCompComparison B S hS h g hreph hrepg hrephg V) ≫
-            (smallEtalePostcompBaseChangeAdjunction B S hS h hh hreph).counit.app
-              ((smallBaseChange B S hS g hrepg).obj V)).op
+      ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M).val.map
+          ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS h hh).map
+              (Stacks.AlgebraicGeometry.Space.chartBaseChangeCompComparison B S hS h g hreph hrepg hrephg V) ≫
+            (Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS h hh hreph).counit.app
+              ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS g hrepg).obj V)).op
         (M.val.map
-          ((smallEtalePostcompBaseChangeAdjunction B S hS g hg hrepg).counit.app V).op x) :=
-  (chartModProj_etaleModulePullbackCompAdjunction_unit_peel_three B S hS h g hh hg hhg hreph
+          ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS g hg hrepg).counit.app V).op x) :=
+  (Stacks.AlgebraicGeometry.Space.chartModProj_etaleModulePullbackCompAdjunction_unit_peel_three B S hS h g hh hg hhg hreph
         hrepg hrephg M V x).trans
     ((Stacks.CategoryTheory.proj_congr
-          (chartModProj_chartModProj_unit_comp_unit B S hS h g hh hg hreph hrepg M V x)
-          (fun r ↦ ((etaleModulePullback.{u, u} B S hS h hh).obj
-                ((etaleModulePullback.{u, u} B S hS g hg).obj M)).val.map
-              (chartBaseChangeCompComparison B S hS h g hreph hrepg hrephg V).op r)).trans
-      (etaleRestriction_counit_val_map_comp B S hS h g hh hg hreph hrepg hrephg M V _))
+          (Stacks.AlgebraicGeometry.Space.chartModProj_chartModProj_unit_comp_unit B S hS h g hh hg hreph hrepg M V x)
+          (fun r ↦ ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+                ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)).val.map
+              (Stacks.AlgebraicGeometry.Space.chartBaseChangeCompComparison B S hS h g hreph hrepg hrephg V).op r)).trans
+      (Stacks.AlgebraicGeometry.Space.etaleRestriction_counit_val_map_comp B S hS h g hh hg hreph hrepg hrephg M V _))
 
 /-- **The three restrictions the chart projections leave behind compose to the cartesian
 projection of `h ≫ g`**, read on `M` itself: the outer two are moved onto `M` by
 `AlgebraicGeometry.Space.etaleRestriction_val_map_apply`, and what is left is the reindexing
 identity `AlgebraicGeometry.Space.postcomp_counit_val_map`. -/
-theorem etaleRestriction_chartBaseChangeCompComparison_counit_val_map
-    (M : Modules.{u, u} B S hS C.obj C.property) (V : SmallEtale B S hS C.obj) (x : M.val.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleRestriction_chartBaseChangeCompComparison_counit_val_map
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS C.obj C.property) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS C.obj) (x : M.val.obj
         (op V)) :
-    ((etaleModulePullback.{u, u} B S hS g hg).obj M).val.map
-          ((smallEtalePostcomp B S hS h hh).map
-              (chartBaseChangeCompComparison B S hS h g hreph hrepg hrephg V) ≫
-            (smallEtalePostcompBaseChangeAdjunction B S hS h hh hreph).counit.app
-              ((smallBaseChange B S hS g hrepg).obj V)).op
+    ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M).val.map
+          ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS h hh).map
+              (Stacks.AlgebraicGeometry.Space.chartBaseChangeCompComparison B S hS h g hreph hrepg hrephg V) ≫
+            (Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS h hh hreph).counit.app
+              ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS g hrepg).obj V)).op
         (M.val.map
-          ((smallEtalePostcompBaseChangeAdjunction B S hS g hg hrepg).counit.app V).op x) =
+          ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS g hg hrepg).counit.app V).op x) =
       M.val.map
-        ((smallEtalePostcompBaseChangeAdjunction B S hS (h ≫ g) hhg hrephg).counit.app V).op x :=
-  (etaleRestriction_val_map_apply B S hS g hg M
-        ((smallEtalePostcomp B S hS h hh).map
-            (chartBaseChangeCompComparison B S hS h g hreph hrepg hrephg V) ≫
-          (smallEtalePostcompBaseChangeAdjunction B S hS h hh hreph).counit.app
-            ((smallBaseChange B S hS g hrepg).obj V)) _).trans
-    (postcomp_counit_val_map B S hS h g hh hg hhg hreph hrepg hrephg M V x)
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS (h ≫ g) hhg hrephg).counit.app V).op x :=
+  (Stacks.AlgebraicGeometry.Space.etaleRestriction_val_map_apply B S hS g hg M
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS h hh).map
+            (Stacks.AlgebraicGeometry.Space.chartBaseChangeCompComparison B S hS h g hreph hrepg hrephg V) ≫
+          (Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS h hh hreph).counit.app
+            ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS g hrepg).obj V)) _).trans
+    (Stacks.AlgebraicGeometry.Space.postcomp_counit_val_map B S hS h g hh hg hhg hreph hrepg hrephg M V x)
 
 include hreph hrepg in
 /-- **The chart projection of the unit of
@@ -322,18 +322,18 @@ include hreph hrepg in
 cartesian projection of `h ≫ g`** — the same answer
 `AlgebraicGeometry.Space.chartModProj_etaleModulePullbackAdjunction_unit` gives for the unit of
 Stacks 03LU at the composite. -/
-theorem chartModProj_etaleModulePullbackCompAdjunction_unit
-    (M : Modules.{u, u} B S hS C.obj C.property) (V : SmallEtale B S hS C.obj) (x : M.val.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartModProj_etaleModulePullbackCompAdjunction_unit
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS C.obj C.property) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS C.obj) (x : M.val.obj
         (op V)) :
-    chartModProj B S hS (h ≫ g) hrephg
-        ((etaleModulePullback.{u, u} B S hS (h ≫ g) hhg).obj M) V
-        (((etaleModulePullbackCompAdjunction B S hS h g hh hg hhg).unit.app M).val.app
+    Stacks.AlgebraicGeometry.Space.chartModProj B S hS (h ≫ g) hrephg
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS (h ≫ g) hhg).obj M) V
+        (((Stacks.AlgebraicGeometry.Space.etaleModulePullbackCompAdjunction B S hS h g hh hg hhg).unit.app M).val.app
           (op V) x) =
       M.val.map
-        ((smallEtalePostcompBaseChangeAdjunction B S hS (h ≫ g) hhg hrephg).counit.app V).op x :=
-  (chartModProj_etaleModulePullbackCompAdjunction_unit_val_map B S hS h g hh hg hhg hreph hrepg
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePostcompBaseChangeAdjunction B S hS (h ≫ g) hhg hrephg).counit.app V).op x :=
+  (Stacks.AlgebraicGeometry.Space.chartModProj_etaleModulePullbackCompAdjunction_unit_val_map B S hS h g hh hg hhg hreph hrepg
       hrephg M V x).trans
-    (etaleRestriction_chartBaseChangeCompComparison_counit_val_map B S hS h g hh hg hhg hreph
+    (Stacks.AlgebraicGeometry.Space.etaleRestriction_chartBaseChangeCompComparison_counit_val_map B S hS h g hh hg hhg hreph
       hrepg hrephg M V x)
 
 /-! ### The two units

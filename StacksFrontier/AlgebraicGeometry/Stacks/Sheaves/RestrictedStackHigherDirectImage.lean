@@ -62,13 +62,15 @@ declaration: `stackModuleHigherDirectImageObjIso` and
 * [Stacks Project, Tag 0300](https://stacks.math.columbia.edu/tag/0300)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_pushforwardModules_smallEtaleToposHom
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u t
 
@@ -81,7 +83,7 @@ attribute [local instance] hasSheafCompose_forget_ringCat
 abelian category at the universe of the schemes. Stated for algebraic spaces written as
 `⟨F, hF⟩`, as `AlgebraicGeometry.Space.additive_pushforwardModules_smallEtaleToposHom`. -/
 theorem Space.isGrothendieckAbelian_smallEtaleRingedTopos_modules (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {hF : IsAlgebraicSpace B S hS F} :
     IsGrothendieckAbelian.{u} (Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).Modules :=
   SheafOfModules.isGrothendieckAbelian_of_essentiallySmall _
@@ -92,7 +94,7 @@ attribute [local instance]
 /-- **The higher direct images `Rⁱf_{small,*}`** of sheaves of modules along a morphism of
 algebraic spaces, on the small étale sites: the right derived functors of the direct image of the
 morphism of small étale ringed topoi (Stacks 03G8). -/
-abbrev Space.smallEtaleHigherDirectImage {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+abbrev Space.smallEtaleHigherDirectImage {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS} (g : X ⟶ Y) (i : ℕ) :
     (Space.smallEtaleRingedTopos B S hS X).Modules ⥤
       (Space.smallEtaleRingedTopos B S hS Y).Modules :=
@@ -103,7 +105,7 @@ abbrev Space.smallEtaleHigherDirectImage {B : BigFppfSite.{u}} {S : Scheme.{u}} 
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Instances
 
@@ -161,9 +163,9 @@ abbrev stackModuleToposDirectImage {𝒵 𝒲 : AlgebraicStacks.{u, t} B S hS} (
     (X := FibredSite.associatedRingedTopos B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids τ)
     (Y := FibredSite.associatedRingedTopos B S hS 𝒲.val.val.p 𝒲.val.isFiberedInGroupoids τ)
     (FibredSite.ringedToposMorphism B S hS 𝒵.val.val.p 𝒲.val.val.p 𝒵.val.isFiberedInGroupoids
-      𝒲.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor g.hom)
+      𝒲.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
       (𝒲.val.isFiberedInGroupoids.isFibredOneMorphism
-        (CatFiberedInGroupoids.homFunctor_comp_p g.hom)) τ)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)) τ)
 
 /-- **The direct image of modules on the `τ`-sites along a 1-morphism of algebraic stacks is the
 direct image along its morphism of ringed topoi**: both are right adjoint to the inverse image. -/
@@ -174,9 +176,9 @@ def pushforwardModulesIsoStackModuleDirectImage {𝒵 𝒲 : AlgebraicStacks.{u,
         (Y := FibredSite.associatedRingedTopos B S hS 𝒲.val.val.p 𝒲.val.isFiberedInGroupoids τ)
         (FibredSite.ringedToposMorphism B S hS 𝒵.val.val.p
         𝒲.val.val.p 𝒵.val.isFiberedInGroupoids 𝒲.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor g.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
         (𝒲.val.isFiberedInGroupoids.isFibredOneMorphism
-          (CatFiberedInGroupoids.homFunctor_comp_p g.hom)) τ) ≅
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)) τ) ≅
       stackModuleDirectImage B S hS g τ :=
   have := hasPointwiseRightKanExtension_homFunctor_of_hasLimitsOfSize B S hS g (Type u)
   have := hasPointwiseRightKanExtension_homFunctor_of_hasLimitsOfSize B S hS g RingCat.{u}
@@ -192,7 +194,7 @@ def pushforwardModulesIsoStackModuleDirectImage {𝒵 𝒲 : AlgebraicStacks.{u,
   FibredSite.pushforwardModulesIsoModuleDirectImage B S hS 𝒵.val.val.p 𝒲.val.val.p
       𝒵.val.isFiberedInGroupoids 𝒲.val.isFiberedInGroupoids _
       (𝒲.val.isFiberedInGroupoids.isFibredOneMorphism
-        (CatFiberedInGroupoids.homFunctor_comp_p g.hom)) τ ≪≫
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)) τ ≪≫
     (StackModuleDirectImage.pushforwardIsoModuleDirectImage B S hS g τ
       (stackModuleDirectImageData.{u, t} B S hS τ)).symm
 
@@ -203,18 +205,18 @@ variable {𝒳 𝒴 : AlgebraicStacks.{u, t} B S hS} (f : 𝒳 ⟶ 𝒴) {V : Bi
 by the presheaf `yoneda.obj V`. -/
 abbrev schemeStackEquivalenceOver :
     StacksRepresentableCFG.EquivalenceOver (schemeStack.{u, t} B S hS V).val.val.p
-      (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p :=
-  PresheafOfCategories.sliceElementsEquivalenceOver V
+      (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p :=
+  CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V
 
 /-- The second projection of a 2-fibre product of algebraic stacks is a 1-morphism over the
 base. -/
 theorem isFibredOneMorphism_twoFibreProduct_snd :
-    (twoFibreProductSquareAlgebraicStacks B S hS f y).pt.val.val.p.IsFibredOneMorphism
+    (CategoryTheory.Functor.IsFibredOneMorphism (twoFibreProductSquareAlgebraicStacks B S hS f y).pt.val.val.p
       (schemeStack.{u, t} B S hS V).val.val.p
-      (CatFiberedInGroupoids.homFunctor
-        (twoFibreProductSquareAlgebraicStacks B S hS f y).snd.hom) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor
+        (twoFibreProductSquareAlgebraicStacks B S hS f y).snd.hom)) :=
   (schemeStack.{u, t} B S hS V).val.isFiberedInGroupoids.isFibredOneMorphism
-    (CatFiberedInGroupoids.homFunctor_comp_p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
       (twoFibreProductSquareAlgebraicStacks B S hS f y).snd.hom)
 
 /-- The higher direct image of `AlgebraicGeometry.Stack.stackModuleHigherDirectImage`, read as the
@@ -237,9 +239,9 @@ def stackModuleToposHigherDirectImageObjIso {𝒵 𝒲 : AlgebraicStacks.{u, t} 
      ((stackModuleToposDirectImage B S hS g .etale).rightDerived i).obj M) ≅
      ((AlgebraicGeometry.RingedToposHom.pushforwardModules
         (FibredSite.ringedToposMorphism B S hS 𝒵.val.val.p 𝒲.val.val.p 𝒵.val.isFiberedInGroupoids
-          𝒲.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor g.hom)
+          𝒲.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
           (𝒲.val.isFiberedInGroupoids.isFibredOneMorphism
-            (CatFiberedInGroupoids.homFunctor_comp_p g.hom)) .etale)).rightDerived i).obj M :=
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)) .etale)).rightDerived i).obj M :=
   Iso.refl _
 
 /-- **Stacks 075N (2) in degree `i`** for a 1-morphism `g : 𝒵 ⟶ 𝒲` of algebraic stacks whose source
@@ -248,21 +250,21 @@ image of the morphism of ringed topoi of `g`. -/
 def restrictedToposHigherDirectImageIsoOfRepresentable {𝒵 𝒲 : AlgebraicStacks.{u, t} B S hS}
     (g : 𝒵 ⟶ 𝒲) (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
     (eU : StacksRepresentableCFG.EquivalenceOver 𝒵.val.val.p
-      (presheafOfCategories (U ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (U ⋙ typeToCat)).p)
     (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hG : IsAlgebraicSpace B S hS G)
     (eG : StacksRepresentableCFG.EquivalenceOver 𝒲.val.val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p) (i : ℕ) (M : StackModules B S hS .etale 𝒵) :
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) (i : ℕ) (M : StackModules B S hS .etale 𝒵) :
     (AlgebraicGeometry.RingedToposHom.pushforwardModules (Space.projectionRingedToposHom B S hS G
         𝒲.val.val.p 𝒲.val.isFiberedInGroupoids hG eG)).obj
       (((AlgebraicGeometry.RingedToposHom.pushforwardModules
         (FibredSite.ringedToposMorphism B S hS 𝒵.val.val.p 𝒲.val.val.p 𝒵.val.isFiberedInGroupoids
-          𝒲.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor g.hom)
+          𝒲.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
           (𝒲.val.isFiberedInGroupoids.isFibredOneMorphism
-            (CatFiberedInGroupoids.homFunctor_comp_p g.hom)) .etale)).rightDerived i).obj M) ≅
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)) .etale)).rightDerived i).obj M) ≅
     ((AlgebraicGeometry.RingedToposHom.pushforwardModules (Space.smallEtaleRingedToposHom B S hS
         (Space.inducedAlgebraicSpacesHom B S hS U G 𝒵.val.val.p 𝒲.val.val.p hU hG eU eG _
           (𝒲.val.isFiberedInGroupoids.isFibredOneMorphism
-            (CatFiberedInGroupoids.homFunctor_comp_p g.hom))))).rightDerived i).obj
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom))))).rightDerived i).obj
       ((AlgebraicGeometry.RingedToposHom.pushforwardModules (Space.projectionRingedToposHom B S hS U
         𝒵.val.val.p 𝒵.val.isFiberedInGroupoids hU eU)).obj M) :=
   have := hasPointwiseRightKanExtension_homFunctor_of_hasLimitsOfSize B S hS
@@ -288,7 +290,7 @@ def restrictedToposHigherDirectImageIsoOfRepresentable {𝒵 𝒲 : AlgebraicSta
     𝒵.val.isFiberedInGroupoids
     𝒲.val.isFiberedInGroupoids hU hG eU eG _
     (𝒲.val.isFiberedInGroupoids.isFibredOneMorphism
-      (CatFiberedInGroupoids.homFunctor_comp_p g.hom)) i
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)) i
   e3.app M
 
 /-- **Stacks 075N (2) in degree `i` for a 1-morphism of algebraic stacks** `g : 𝒵 ⟶ 𝒲` whose
@@ -298,10 +300,10 @@ modules on the étale sites of the stacks. -/
 def restrictedStackModuleHigherDirectImageIsoOfRepresentable {𝒵 𝒲 : AlgebraicStacks.{u, t} B S hS}
     (g : 𝒵 ⟶ 𝒲) (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
     (eU : StacksRepresentableCFG.EquivalenceOver 𝒵.val.val.p
-      (presheafOfCategories (U ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (U ⋙ typeToCat)).p)
     (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hG : IsAlgebraicSpace B S hS G)
     (eG : StacksRepresentableCFG.EquivalenceOver 𝒲.val.val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p) (i : ℕ) (M : StackModules B S hS .etale 𝒵) :
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) (i : ℕ) (M : StackModules B S hS .etale 𝒵) :
     (AlgebraicGeometry.RingedToposHom.pushforwardModules (Space.projectionRingedToposHom B S hS G
         𝒲.val.val.p
         𝒲.val.isFiberedInGroupoids hG eG)).obj
@@ -310,7 +312,7 @@ def restrictedStackModuleHigherDirectImageIsoOfRepresentable {𝒵 𝒲 : Algebr
     ((AlgebraicGeometry.RingedToposHom.pushforwardModules (Space.smallEtaleRingedToposHom B S hS
         (Space.inducedAlgebraicSpacesHom B S hS U G 𝒵.val.val.p 𝒲.val.val.p hU hG eU eG _
           (𝒲.val.isFiberedInGroupoids.isFibredOneMorphism
-            (CatFiberedInGroupoids.homFunctor_comp_p g.hom))))).rightDerived i).obj
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom))))).rightDerived i).obj
       ((AlgebraicGeometry.RingedToposHom.pushforwardModules (Space.projectionRingedToposHom B S hS U
         𝒵.val.val.p
         𝒵.val.isFiberedInGroupoids hU eU)).obj
@@ -322,7 +324,7 @@ def restrictedStackModuleHigherDirectImageIsoOfRepresentable {𝒵 𝒲 : Algebr
   (AlgebraicGeometry.RingedToposHom.pushforwardModules (Space.projectionRingedToposHom B S hS G
       𝒲.val.val.p 𝒲.val.isFiberedInGroupoids hG eG)).mapIso
       (stackModuleHigherDirectImageObjIso B S hS g i M ≪≫
-        ((Functor.rightDerivedIsoOfNatIso e i).app M).symm ≪≫
+        ((CategoryTheory.Functor.rightDerivedIsoOfNatIso e i).app M).symm ≪≫
         stackModuleToposHigherDirectImageObjIso B S hS g i M) ≪≫
     restrictedToposHigherDirectImageIsoOfRepresentable B S hS g U hU eU G hG eG i M
 
@@ -335,22 +337,22 @@ theorem exists_isAlgebraicSpace_equivalenceOver_twoFibreProduct
     ∃ U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u, IsAlgebraicSpace B S hS U ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (twoFibreProductSquareAlgebraicStacks B S hS f y).pt.val.val.p
-        (presheafOfCategories (U ⋙ typeToCat)).p) :=
+        (CategoryTheory.presheafOfCategories (U ⋙ typeToCat)).p) :=
   isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u} B S hS 𝒳.val 𝒴.val
     (schemeStack.{u, t} B S hS V).val f.hom y.hom
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom y.hom).swap
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom y.hom).swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         f.hom y.hom))
     hf (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS V)
 
 variable (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hG : IsAlgebraicSpace B S hS G)
   (eG : StacksRepresentableCFG.EquivalenceOver (schemeStack.{u, t} B S hS V).val.val.p
-    (presheafOfCategories (G ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
   (eU : StacksRepresentableCFG.EquivalenceOver
     (twoFibreProductSquareAlgebraicStacks B S hS f y).pt.val.val.p
-    (presheafOfCategories (U ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (U ⋙ typeToCat)).p)
 
 /-- The base change `f' : U ⟶ V` of `f` along `y : V ⟶ 𝒴`, as a morphism of algebraic spaces: the
 morphism induced by the second projection of the 2-fibre product `U = V ×_𝒴 𝒳`, through the
@@ -424,3 +426,5 @@ def restrictedStackModuleHigherDirectImageIsoOfScheme (i : ℕ) (F : StackModule
 end Stack
 
 end AlgebraicGeometry
+end
+end Stacks

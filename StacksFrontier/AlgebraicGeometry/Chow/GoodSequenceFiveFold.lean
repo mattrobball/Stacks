@@ -52,6 +52,7 @@ length computation.
 * [Stacks Project, Tag 02QD](https://stacks.math.columbia.edu/tag/02QD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -59,6 +60,7 @@ noncomputable section
 universe u v w
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 /-! ### Colength at a prime in the concrete form -/
 
@@ -425,6 +427,7 @@ theorem localized_length_eq_of_isFiniteLength_quotient_span {R : Type u} [CommRi
 end Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Module.FiniteLength
 
@@ -811,3 +814,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

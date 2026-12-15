@@ -37,12 +37,12 @@ zero objects.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open HomologicalComplex
 
 universe u
@@ -86,13 +86,13 @@ def pushforwardSheafHomExactSupportIso
         (ComplexShape.up ℤ)).obj
       (((Stacks.Duality.closedQuotient i).sheafHomExactSupport.mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I) ≅
-      (RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite X.sheaf)
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite X.sheaf)
         (((modulePushforward (Stacks.Duality.closedQuotient i).i).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
-          (RingedSite.structureSheafComplex (Stacks.SheafOfModules.ringedSite Z.sheaf))) I).obj :=
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (Stacks.SheafOfModules.ringedSite Z.sheaf))) I).obj :=
   ((modulePushforward (Stacks.Duality.closedQuotient i).i).mapHomologicalComplex
       (ComplexShape.up ℤ)).mapIso
-      (RingedSite.structureSheafHomIso (Stacks.SheafOfModules.ringedSite Z.sheaf) _).symm ≪≫
+      (AlgebraicGeometry.RingedSite.structureSheafHomIso (Stacks.SheafOfModules.ringedSite Z.sheaf) _).symm ≪≫
     (Stacks.Duality.closedQuotient i).pushforwardSheafHomComplexIsoSite _ I
 
 end Stacks.Duality.KoszulRegular
@@ -107,7 +107,7 @@ variable {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
 def pushforwardStructureSheafComplexIso :
     ((modulePushforward (Stacks.Duality.closedQuotient i).i).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj
-      (RingedSite.structureSheafComplex (Stacks.SheafOfModules.ringedSite Z.sheaf)) ≅
+      (AlgebraicGeometry.RingedSite.structureSheafComplex (Stacks.SheafOfModules.ringedSite Z.sheaf)) ≅
       (HomologicalComplex.single (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
         (ComplexShape.up ℤ) 0).obj (cokernel (idealOf i).ι) :=
   (HomologicalComplex.singleMapHomologicalComplex
@@ -144,7 +144,7 @@ abbrev unitResolutionι :
 /-- `c(𝒪_X)` is represented by `ℰom(𝒪_Z, I)` for the chosen K-injective resolution `I` of
 `𝒪_X[0]`. -/
 def twistedInverseImageIsoSheafHomExactSupport [CompactSpace X] [QuasiSeparatedSpace X]
-    (hpc : PseudoCoherent i) :
+    (hpc : AlgebraicGeometry.PseudoCoherent i) :
     ((twistedInverseImage i (hpushClosedImmersion i)).obj
         (DerivedPushforward.derivedStructureSheaf X)).obj ≅
       DerivedCategory.Q.obj
@@ -180,10 +180,10 @@ def pushforwardHomologyIso
     (modulePushforward (Stacks.Duality.closedQuotient i).i).obj
         ((((Stacks.Duality.closedQuotient i).sheafHomExactSupport.mapHomologicalComplex
           (ComplexShape.up ℤ)).obj I).homology n) ≅
-      (RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite X.sheaf)
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite X.sheaf)
         (((modulePushforward (Stacks.Duality.closedQuotient i).i).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
-          (RingedSite.structureSheafComplex
+          (AlgebraicGeometry.RingedSite.structureSheafComplex
             (Stacks.SheafOfModules.ringedSite Z.sheaf))) I).obj.homology
         n :=
   ((Stacks.Homology.exactHomologyIso (modulePushforward (Stacks.Duality.closedQuotient i).i) n).app
@@ -224,10 +224,10 @@ theorem isZero_homology_sheafHomComplex_unitResolution {r : ℕ}
     (hr : ∀ x ∈ idealQuotientSupport X.toRingedSpace (idealOf i),
       ∃ d : KoszulPresentation X.toRingedSpace (idealOf i), x ∈ d.U ∧ d.r = r)
     {n : ℤ} (hn : n ≠ r) :
-    IsZero ((RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite X.sheaf)
+    IsZero ((AlgebraicGeometry.RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite X.sheaf)
         (((modulePushforward (Stacks.Duality.closedQuotient i).i).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
-          (RingedSite.structureSheafComplex (Stacks.SheafOfModules.ringedSite Z.sheaf)))
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (Stacks.SheafOfModules.ringedSite Z.sheaf)))
         (unitResolution (X := X))).obj.homology n) :=
   isZero_homology_sheafHomComplex_of_ne (idealOf i) (pushforwardStructureSheafComplexIso i)
     (unitResolution (X := X))
@@ -276,7 +276,7 @@ end Standard
 
 /-- **The cohomology sheaves of `c(𝒪_X)` vanish off the length of the Koszul presentations.** -/
 theorem isZero_homology_twistedInverseImage [CompactSpace X] [QuasiSeparatedSpace X]
-    (hpc : PseudoCoherent i) {r : ℕ}
+    (hpc : AlgebraicGeometry.PseudoCoherent i) {r : ℕ}
     (hr : ∀ x ∈ idealQuotientSupport X.toRingedSpace (idealOf i),
       ∃ d : KoszulPresentation X.toRingedSpace (idealOf i), x ∈ d.U ∧ d.r = r)
     {n : ℤ} (hn : n ≠ r) :
@@ -314,7 +314,7 @@ theorem nonempty_iso_singleFunctor_homology {C : Type*} [Category C] [Abelian C]
 /-- **`c(𝒪_X)` is concentrated in degree `r`**: it is its degree-`r` cohomology sheaf placed in
 degree `r`. -/
 theorem nonempty_iso_singleFunctor_twistedInverseImage [CompactSpace X] [QuasiSeparatedSpace X]
-    (hpc : PseudoCoherent i) {r : ℕ}
+    (hpc : AlgebraicGeometry.PseudoCoherent i) {r : ℕ}
     (hr : ∀ x ∈ idealQuotientSupport X.toRingedSpace (idealOf i),
       ∃ d : KoszulPresentation X.toRingedSpace (idealOf i), x ∈ d.U ∧ d.r = r) :
     Nonempty (((twistedInverseImage i (hpushClosedImmersion i)).obj

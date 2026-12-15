@@ -21,9 +21,10 @@ becomes one for constant coefficients on a smooth curve.
 * `AlgebraicGeometry.exists_cover_compactSupportRepresentationHomology_one_linearEquiv`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
   Stacks.Frobenius
 
 universe u
@@ -34,11 +35,12 @@ local instance (priority := 3000) etaleModulesEnoughInjectivesFirstCountX (Λ : 
   etaleModules_enoughInjectives.{u, 0} Λ Y
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] compactSpace_etaleFundamentalGroup
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (j : CompactificationOf (Over.mk f))
   [ConnectedSpace X.obj] [ConnectedSpace (fieldBaseChange (Over.mk f) kbar)] [CompactSpace X.obj]
@@ -52,9 +54,9 @@ theorem exists_cover_compactSupportRepresentationHomology_one_linearEquiv
     (H : OpenSubgroup (EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
       (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     [H.toSubgroup.Normal] :
-    ∃ (V Vb : Scheme.{u}) (qV : V ⟶ Spec (.of kbar)) (qb : Vb ⟶ Spec (.of kbar)) (jV : V ⟶ Vb)
-      (_ : IsCurve kbar qV) (_ : Smooth qV) (_ : IsCurve kbar qb) (_ : Smooth qb)
-      (_ : IsProper qb) (_ : IsOpenImmersion jV), ∀ (Λ : Type) [Ring Λ] [Finite Λ]
+    ∃ (V Vb : AlgebraicGeometry.Scheme.{u}) (qV : V ⟶ AlgebraicGeometry.Spec (.of kbar)) (qb : Vb ⟶ AlgebraicGeometry.Spec (.of kbar)) (jV : V ⟶ Vb)
+      (_ : IsCurve kbar qV) (_ : AlgebraicGeometry.Smooth qV) (_ : IsCurve kbar qb) (_ : AlgebraicGeometry.Smooth qb)
+      (_ : AlgebraicGeometry.IsProper qb) (_ : AlgebraicGeometry.IsOpenImmersion jV), ∀ (Λ : Type) [Ring Λ] [Finite Λ]
         (Q : ObjectProperty.FullSubcategory (ModuleCat.isFG.{u + 1} Λ)),
       Nonempty (((compactSupportRepresentationHomology B X _ Λ f j kbar).functor 1).obj
           ((finiteTypeContinuousModuleCoind Λ H).obj
@@ -106,3 +108,4 @@ theorem exists_cover_compactSupportRepresentationHomology_one_linearEquiv
 end AlgebraicGeometry
 
 end
+end Stacks

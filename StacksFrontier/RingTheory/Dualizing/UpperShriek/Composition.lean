@@ -35,9 +35,10 @@ on all of `D(R)`.
 * [Stacks Project, Tag 0A70](https://stacks.math.columbia.edu/tag/0A70)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -117,3 +118,4 @@ end
 end Dualizing
 
 end
+end Stacks

@@ -28,22 +28,24 @@ defined by a regular function there is annihilated by a power of that function.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The canonical map from the structure sheaf to the sheaf of total quotient rings is
 injective on sections over every open. -/
-theorem toTotalQuotientSheaf_app_injective (X : Scheme.{u}) (U : X.Opens) :
-    Function.Injective ((X.toTotalQuotientSheaf.hom.app (op U)).hom) :=
+theorem toTotalQuotientSheaf_app_injective (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) :
+    Function.Injective (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom) :=
   Stacks.SheafifyMono.injective_toTotalQuotientSheaf_app X.sheaf U
 
 private lemma exists_pow_mul_eq_zero_of_isAffineOpen
-    (X : Scheme.{u}) {U : Opens X} (hU : IsAffineOpen U)
+    (X : AlgebraicGeometry.Scheme.{u}) {U : Opens X} (hU : AlgebraicGeometry.IsAffineOpen U)
     (h : Γ(X, U)) (g : (X.presheaf.totalQuotientPresheaf).obj (op U))
-    (hg : (X.totalQuotientSheaf.presheaf.map
+    (hg : ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map
       (homOfLE (X.basicOpen_le h)).op).hom
       (((CategoryTheory.toSheafify (Opens.grothendieckTopology X)
         X.presheaf.totalQuotientPresheaf).app (op U)).hom g) = 0) :
@@ -66,7 +68,7 @@ private lemma exists_pow_mul_eq_zero_of_isAffineOpen
   let alg := (X.presheaf.toTotalQuotientPresheaf.app (op U)).hom
   let η := CategoryTheory.toSheafify (Opens.grothendieckTopology X) Q
   let α := (η.app (op U)).hom
-  let res := (X.totalQuotientSheaf.presheaf.map (homOfLE (X.basicOpen_le h)).op).hom
+  let res := ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map (homOfLE (X.basicOpen_le h)).op).hom
   have hspec : alg s * g = alg a := by
     rw [← hrep]
     exact IsLocalization.mk'_spec' (Q.obj (op U)) a s
@@ -77,9 +79,9 @@ private lemma exists_pow_mul_eq_zero_of_isAffineOpen
     (congrArg res hspecη).symm.trans <| (res.map_mul _ _).trans <| by rw [hgres, mul_zero]
   have haD : (X.presheaf.map (homOfLE (X.basicOpen_le h)).op).hom a = 0 :=
     toTotalQuotientSheaf_app_injective X (X.basicOpen h) <|
-      (NatTrans.naturality_apply X.toTotalQuotientSheaf.hom (homOfLE (X.basicOpen_le h)).op a).trans
+      (NatTrans.naturality_apply (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom (homOfLE (X.basicOpen_le h)).op a).trans
         (hresa.trans (map_zero _).symm)
-  obtain ⟨n, hn⟩ := exists_pow_mul_eq_zero_of_res_basicOpen_eq_zero_of_isAffineOpen
+  obtain ⟨n, hn⟩ := AlgebraicGeometry.exists_pow_mul_eq_zero_of_res_basicOpen_eq_zero_of_isAffineOpen
     X hU a h haD
   have hKill : α (alg (h ^ n)) * α (alg a) = 0 := by simp only [← map_mul, hn, map_zero]
   have hden : α (alg s) * (α (alg (h ^ n)) * α g) = α (alg s) * 0 := by
@@ -96,17 +98,17 @@ private lemma presheaf_res_res
   rfl
 
 private lemma exists_affine_local_annihilator
-    (X : Scheme.{u}) {W : X.Opens} (h : Γ(X, W))
-    (f : X.totalQuotientSheaf.presheaf.obj (op W))
-    (hf : X.totalQuotientSheaf.presheaf.map
+    (X : AlgebraicGeometry.Scheme.{u}) {W : X.Opens} (h : Γ(X, W))
+    (f : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op W))
+    (hf : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map
       (homOfLE (X.basicOpen_le h)).op f = 0)
     (x : W) :
     ∃ (U : X.Opens) (hUW : U ≤ W), (x : X) ∈ U ∧ ∃ n : ℕ, ∀ m : ℕ, n ≤ m →
-      (X.toTotalQuotientSheaf.hom.app (op U)).hom
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom
             (X.presheaf.map (homOfLE hUW).op h) ^ m *
-          (X.totalQuotientSheaf.presheaf.map (homOfLE hUW).op).hom f = 0 := by
+          ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map (homOfLE hUW).op).hom f = 0 := by
   let Q := X.presheaf.totalQuotientPresheaf
-  let S := X.totalQuotientSheaf
+  let S := (AlgebraicGeometry.Scheme.totalQuotientSheaf X)
   let η := CategoryTheory.toSheafify (Opens.grothendieckTopology X) Q
   have hloc : TopCat.Presheaf.IsLocallySurjective η := by
     change CategoryTheory.Presheaf.IsLocallySurjective (Opens.grothendieckTopology X) η
@@ -134,7 +136,7 @@ private lemma exists_affine_local_annihilator
       ← presheaf_res_res S.presheaf (X.basicOpen_le h) leDh leDW f, hf, map_zero]
   obtain ⟨n, hn⟩ := exists_pow_mul_eq_zero_of_isAffineOpen X hU hU' gU hgD
   refine ⟨U, hUW, hxU, n, fun m hm => ?_⟩
-  have hψ : (X.toTotalQuotientSheaf.hom.app (op U)).hom hU' ^ n =
+  have hψ : ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom hU' ^ n =
       (η.app (op U)).hom
         ((X.presheaf.toTotalQuotientPresheaf.app (op U)).hom (hU' ^ n)) := by
     simp only [map_pow]
@@ -146,39 +148,40 @@ private lemma exists_affine_local_annihilator
 regular function there is annihilated by a power of that regular function. -/
 @[stacks 08I7]
 lemma pow_mul_eq_zero_of_res_basicOpen_eq_zero
-    (X : Scheme.{u}) {W : X.Opens} (hW : IsCompact (W : Set X)) (h : Γ(X, W))
-    (f : X.totalQuotientSheaf.presheaf.obj (op W))
-    (hf : X.totalQuotientSheaf.presheaf.map
+    (X : AlgebraicGeometry.Scheme.{u}) {W : X.Opens} (hW : IsCompact (W : Set X)) (h : Γ(X, W))
+    (f : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op W))
+    (hf : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map
       (homOfLE (X.basicOpen_le h)).op f = 0) :
     ∃ n : ℕ,
-      (X.toTotalQuotientSheaf.hom.app (op W)).hom h ^ n * f = 0 := by
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op W)).hom h ^ n * f = 0 := by
   classical
   choose U hUW hx n hn using exists_affine_local_annihilator X h f hf
   obtain ⟨s, hs⟩ := hW.elim_finite_subcover (fun x : W => (U x : Set X))
     (fun x => (U x).isOpen)
     (fun z hz => Set.mem_iUnion.mpr ⟨⟨z, hz⟩, hx ⟨z, hz⟩⟩)
   refine ⟨s.sup n, ?_⟩
-  refine X.totalQuotientSheaf.eq_of_locally_eq' (fun i : s => U i) W
+  refine (AlgebraicGeometry.Scheme.totalQuotientSheaf X).eq_of_locally_eq' (fun i : s => U i) W
     (fun i => homOfLE (hUW i)) ?_ _ _ ?_
   · intro z hz
     obtain ⟨y, hy, hzy⟩ := Set.mem_iUnion₂.mp (hs hz)
     exact Opens.mem_iSup.mpr ⟨⟨y, hy⟩, hzy⟩
   · intro i
     rw [map_zero, map_mul, map_pow, ← NatTrans.naturality_apply
-      X.toTotalQuotientSheaf.hom (homOfLE (hUW i)).op h]
+      (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom (homOfLE (hUW i)).op h]
     exact hn i (s.sup n) (Finset.le_sup i.property)
 
 /-- A meromorphic function vanishing on the basic open of a global regular function is
 annihilated by a power of that regular function. -/
 @[stacks 08I7]
 lemma pow_mul_eq_zero_of_restrict_basicOpen_eq_zero
-    (X : Scheme.{u}) [CompactSpace X] (h : Γ(X, ⊤))
-    (f : X.totalQuotientSheaf.presheaf.obj (op ⊤))
-    (hf : X.totalQuotientSheaf.presheaf.map
+    (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X] (h : Γ(X, ⊤))
+    (f : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤))
+    (hf : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map
       (homOfLE (X.basicOpen_le h)).op f = 0) :
     ∃ n : ℕ,
-      (X.toTotalQuotientSheaf.hom.app (op ⊤)).hom h ^ n * f = 0 :=
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op ⊤)).hom h ^ n * f = 0 :=
   pow_mul_eq_zero_of_res_basicOpen_eq_zero X
     (by simpa only [Opens.coe_top] using isCompact_univ) h f hf
 
 end AlgebraicGeometry
+end Stacks

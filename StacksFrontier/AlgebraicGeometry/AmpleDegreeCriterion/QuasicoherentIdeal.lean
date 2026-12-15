@@ -105,7 +105,7 @@ at the top open with `R` the `structureSheafRing` spelling of the structure shea
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -162,7 +162,7 @@ variable {X : Scheme.{u}} (I : X.IdealSheafData) (U : X.affineOpens)
 /-- **The sections of the ideal sheaf of `I.subscheme` over an affine open are `I.ideal U`.**
 `Stacks.Conormal.idealSheafSectionsIso` computes them as the kernel of the map on functions, and
 Mathlib's `Scheme.IdealSheafData.ker_subschemeι_app` says that kernel is `I.ideal U`. -/
-public def idealSheafSubschemeιSectionsIso :
+public def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.idealSheafSubschemeιSectionsIso :
     (Stacks.ClosedImmersion.idealSheaf I.subschemeι.toLRSHom.toShHom).val.obj
         (op (U : X.Opens)) ≅
       ModuleCat.of Γ(X, (U : X.Opens)) ↥(I.ideal U) :=
@@ -178,7 +178,7 @@ whole remaining gap between the criterion stated over closed immersions and clau
 [Stacks, Tag 0B5P] read over Mathlib's representation of quasi-coherent ideal sheaves. It is
 not used by the criterion itself, whose hypothesis is reached from the tag's by specialisation
 and needs no identification; it is what says the two representations describe one object. -/
-public theorem mem_range_idealSheaf_subschemeι_app_iff (y : Γ(X, (U : X.Opens))) :
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.mem_range_idealSheaf_subschemeι_app_iff (y : Γ(X, (U : X.Opens))) :
     (∃ x : (Stacks.ClosedImmersion.idealSheaf I.subschemeι.toLRSHom.toShHom).val.obj
           (op (U : X.Opens)),
         ((kernel.ι (SheafOfModules.unitToPushforwardObjUnit
@@ -201,20 +201,20 @@ immersion, which is such a submodule — quasi-coherent by
 `Stacks.Conormal.isQuasicoherent_idealSheaf` and included in `𝒪_X` by `kernel.ι` — and the
 criterion `isAmple_of_forall_exists_isZero_h1_idealSheaf` then concludes. -/
 @[stacks 0B5P, ega "III 2.6.1" "c) => a), absolute"]
-public theorem isAmple_of_forall_isZero_h1_quasicoherentIdeal {X : Scheme.{u}} [CompactSpace X]
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isAmple_of_forall_isZero_h1_quasicoherentIdeal {X : Scheme.{u}} [CompactSpace X]
     (L : X.Modules)
-    [hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L]
-    (hvan : ∀ (J : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-      (ι : J ⟶ SheafOfModules.unit (structureSheafRing X.toRingedSpace)), Mono ι →
+    [hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property L]
+    (hvan : ∀ (J : SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace))
+      (ι : J ⟶ SheafOfModules.unit (Stacks.structureSheafRing X.toRingedSpace)), Mono ι →
       J.IsQuasicoherent → ∃ n : ℕ, 1 ≤ n ∧
-        IsZero (((moduleGlobalSections X).rightDerived 1).obj
+        IsZero (((Stacks.AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj
           ((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (J)).obj
             ((tensorPower X.toRingedSpace.presheaf
-              (structureSheafRing X.toRingedSpace).property L (n : ℤ))))))) :
-    IsAmple X L :=
-  isAmple_of_forall_exists_isZero_h1_idealSheaf L
+              (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ))))))) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple X L :=
+  Stacks.AlgebraicGeometry.Scheme.Modules.isAmple_of_forall_exists_isZero_h1_idealSheaf L
     (fun {Z} i hi => hvan _ (kernel.ι _) inferInstance
       (@Stacks.Conormal.isQuasicoherent_idealSheaf Z X i hi))
 
@@ -225,9 +225,9 @@ This is [Stacks, Tag 01XB] — stated in the library about `Hgroup` — carried 
 `(moduleGlobalSections X).rightDerived 1` by
 `Stacks.Cohomology.Affine.isZero_rightDerived_evaluation_of_isZero_Hgroup`. -/
 @[ega "II 5.2.1" "a ⇒ d, a ⇒ d′"]
-public theorem isZero_h1_of_isAffine_of_isQuasicoherent {X : Scheme.{u}} [IsAffine X]
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isZero_h1_of_isAffine_of_isQuasicoherent {X : Scheme.{u}} [IsAffine X]
     (F : X.Modules) [F.IsQuasicoherent] :
-    IsZero (((moduleGlobalSections X).rightDerived 1).obj F) :=
+    IsZero (((Stacks.AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj F) :=
   Stacks.Cohomology.Affine.isZero_rightDerived_evaluation_of_isZero_Hgroup
     ((Stacks.SheafOfModules.Tensor.ringSheaf (X).sheaf)) (⊤ : X.Opens) 1 F
     (Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen X F ⊤
@@ -238,18 +238,18 @@ public theorem isZero_h1_of_isAffine_of_isQuasicoherent {X : Scheme.{u}} [IsAffi
 `AlgebraicGeometry` class of Tag 01CS; `Stacks.SheafOfModules.isQuasicoherent_of_isInvertible`
 asks for the `Stacks` one, and `Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry` is the
 crossing. -/
-public theorem isQuasicoherent_tensorPower_of_isInvertible {X : Scheme.{u}} (L : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L] (n : ℤ) :
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_tensorPower_of_isInvertible {X : Scheme.{u}} (L : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property L] (n : ℤ) :
     (tensorPower X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L n).IsQuasicoherent := by
+      (Stacks.structureSheafRing X.toRingedSpace).property L n).IsQuasicoherent := by
   have hstacks : Stacks.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property
+      (Stacks.structureSheafRing X.toRingedSpace).property
       (tensorPower X.toRingedSpace.presheaf
-        (structureSheafRing X.toRingedSpace).property L n) :=
+        (Stacks.structureSheafRing X.toRingedSpace).property L n) :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).2
       (tensorPower_isInvertible X.toRingedSpace.presheaf
-        (structureSheafRing X.toRingedSpace).property L n)
+        (Stacks.structureSheafRing X.toRingedSpace).property L n)
   exact Stacks.SheafOfModules.isQuasicoherent_of_isInvertible (X := X.toRingedSpace) _
 
 /-- **The hypothesis of [Stacks, Tag 0B5P] is satisfiable.** On an affine scheme it holds for
@@ -261,27 +261,27 @@ This is a joint-satisfiability witness for `isAmple_of_forall_isZero_h1_quasicoh
 without one, that theorem could be true because nothing inhabits its hypothesis. It does not
 exercise the part of the criterion's proof that glues across a non-affine cover; see
 `isAmple_of_isAffine_of_isInvertible` for what it does establish. -/
-public theorem forall_isZero_h1_quasicoherentIdeal_of_isAffine {X : Scheme.{u}} [IsAffine X]
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.forall_isZero_h1_quasicoherentIdeal_of_isAffine {X : Scheme.{u}} [IsAffine X]
     (L : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L] :
-    ∀ (J : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-      (ι : J ⟶ SheafOfModules.unit (structureSheafRing X.toRingedSpace)), Mono ι →
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property L] :
+    ∀ (J : SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace))
+      (ι : J ⟶ SheafOfModules.unit (Stacks.structureSheafRing X.toRingedSpace)), Mono ι →
       J.IsQuasicoherent → ∃ n : ℕ, 1 ≤ n ∧
-        IsZero (((moduleGlobalSections X).rightDerived 1).obj
+        IsZero (((Stacks.AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj
           ((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (J)).obj
             ((tensorPower X.toRingedSpace.presheaf
-              (structureSheafRing X.toRingedSpace).property L (n : ℤ)))))) := by
+              (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)))))) := by
   intro J ι _ hJ
   refine ⟨1, le_refl 1, ?_⟩
   have htensor : ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (J)).obj
       ((tensorPower X.toRingedSpace.presheaf
-        (structureSheafRing X.toRingedSpace).property L ((1 : ℕ) : ℤ))))).IsQuasicoherent :=
-    @AlgebraicGeometry.tensorSheaf_isQuasicoherent X.toRingedSpace J _ hJ
-      (isQuasicoherent_tensorPower_of_isInvertible L ((1 : ℕ) : ℤ))
-  exact @isZero_h1_of_isAffine_of_isQuasicoherent X _ _ htensor
+        (Stacks.structureSheafRing X.toRingedSpace).property L ((1 : ℕ) : ℤ))))).IsQuasicoherent :=
+    @Stacks.AlgebraicGeometry.tensorSheaf_isQuasicoherent X.toRingedSpace J _ hJ
+      (Stacks.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_tensorPower_of_isInvertible L ((1 : ℕ) : ℤ))
+  exact @Stacks.AlgebraicGeometry.Scheme.Modules.isZero_h1_of_isAffine_of_isQuasicoherent X _ _ htensor
 
 /-- **The criterion fires.** Every invertible module on an affine scheme is ample, by
 [Stacks, Tag 0B5P] fed from `forall_isZero_h1_quasicoherentIdeal_of_isAffine`.
@@ -290,13 +290,13 @@ The conclusion is not new — ampleness on an affine scheme is elementary — an
 of the control: a clean `#print axioms` on
 `isAmple_of_forall_isZero_h1_quasicoherentIdeal` says nothing about whether its hypothesis can
 be met, and this exhibits a family on which it can and reads off a true conclusion. -/
-public theorem isAmple_of_isAffine_of_isInvertible {X : Scheme.{u}} [IsAffine X]
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isAmple_of_isAffine_of_isInvertible {X : Scheme.{u}} [IsAffine X]
     [CompactSpace X] (L : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L] :
-    IsAmple X L :=
-  isAmple_of_forall_isZero_h1_quasicoherentIdeal L
-    (forall_isZero_h1_quasicoherentIdeal_of_isAffine L)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property L] :
+    Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple X L :=
+  Stacks.AlgebraicGeometry.Scheme.Modules.isAmple_of_forall_isZero_h1_quasicoherentIdeal L
+    (Stacks.AlgebraicGeometry.Scheme.Modules.forall_isZero_h1_quasicoherentIdeal_of_isAffine L)
 
 end AlgebraicGeometry.Scheme.Modules
 

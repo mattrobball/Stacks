@@ -26,11 +26,13 @@ modules. It is used in Step 7 of the proof of [Stacks, Tag 03UG].
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v w
 
 namespace Module.Baer
+open scoped _root_.Module _root_.Module.Baer
 
 variable {R : Type u} [Ring R]
 
@@ -58,11 +60,12 @@ theorem of_finite_projective (hR : Module.Baer R R) (P : Type v) [AddCommGroup P
     [Module.Finite R P] [Module.Projective R P] : Module.Baer R P := by
   obtain ⟨n, f, hf⟩ := Module.Finite.exists_fin' R P
   obtain ⟨s, hs⟩ := Module.projective_lifting_property f LinearMap.id hf
-  exact (hR.pi_fin n).of_retract s f hs
+  exact (Baer.of_retract ((Baer.pi_fin hR n)) s f hs)
 
 end Module.Baer
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **A finite projective module over a self-injective ring is injective.** -/
 theorem injective_of_finite_projective {R : Type u} [Ring R] (hR : Module.Baer R R)
@@ -71,3 +74,4 @@ theorem injective_of_finite_projective {R : Type u} [Ring R] (hR : Module.Baer R
   Module.injective_object_of_injective_module R P
 
 end ModuleCat
+end Stacks

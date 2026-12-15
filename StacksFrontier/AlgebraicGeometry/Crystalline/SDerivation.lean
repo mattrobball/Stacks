@@ -94,10 +94,11 @@ supplied by name.
 * [Stacks Project, Tag 07IZ](https://stacks.math.columbia.edu/tag/07IZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -359,3 +360,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

@@ -64,9 +64,10 @@ fibre of the projection to `𝐏` over `[g]`.
 * [Stacks Project, Tag 0B2L](https://stacks.math.columbia.edu/tag/0B2L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -370,7 +371,7 @@ public theorem exists_isClosed_clauseTwo_badLocus_of_le
         ¬ IsGoodEndomorphism k V (X : Set (projectiveSpaceOfModule k V))
             (Y : Set (projectiveSpaceOfModule k V)) g →
         (p : projectiveSpaceOfModule k (ParameterModule k V)) ∈ BG) ∧
-      (∀ x ∈ BG, (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) := by
+      (∀ x ∈ BG, (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) := by
   classical
   -- the three dimensions and the threshold `e`
   have hXc : IsClosed (X : Set (projectiveSpaceOfModule k V)) := X.isClosed'
@@ -584,43 +585,43 @@ public theorem exists_isClosed_clauseTwo_badLocus_of_le
         _ = (d : WithBot ℕ∞) := by rw [hgen, hd]
         _ ≤ (e : WithBot ℕ∞) := hdcast
     · -- otherwise the closure of `x` is not maximal, and Tag 0B2L part (2c) applies
-      have hnotmax : ¬ IsMax (IrreducibleCloseds.closureSingleton x) := by
+      have hnotmax : ¬ IsMax (TopologicalSpace.IrreducibleCloseds.closureSingleton x) := by
         intro hmax
         refine hxuniv (Set.Subset.antisymm (Set.subset_univ _) ?_)
-        have hle : IrreducibleCloseds.closureSingleton x ≤
+        have hle : TopologicalSpace.IrreducibleCloseds.closureSingleton x ≤
             (⟨Set.univ, IrreducibleSpace.isIrreducible_univ _, isClosed_univ⟩ :
               IrreducibleCloseds (projectiveSpaceOfModule k (ParameterModule k V))) :=
           SetLike.coe_subset_coe.mp (Set.subset_univ _)
         have h := hmax hle
-        rw [← IrreducibleCloseds.coe_closureSingleton]
+        rw [← TopologicalSpace.IrreducibleCloseds.coe_closureSingleton]
         exact SetLike.coe_subset_coe.mpr h
-      have h1c : 1 ≤ codimension (IrreducibleCloseds.closureSingleton x) := by
+      have h1c : 1 ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) := by
         rw [codimension_eq_coheight]
         refine Order.one_le_iff_ne_zero.mpr fun h => hnotmax ?_
         exact Order.coheight_eq_zero.mp h
       -- the codimension in `Z` is the codimension in `𝐏`
       have hnep : (ZI.subschemeι.base ⁻¹'
-          (IrreducibleCloseds.closureSingleton x : Set _)).Nonempty := by
+          (TopologicalSpace.IrreducibleCloseds.closureSingleton x : Set _)).Nonempty := by
         refine ⟨z, ?_⟩
         rw [Set.mem_preimage, hz]
         exact subset_closure rfl
-      have hcomap : (IrreducibleCloseds.closureSingleton x).comapOpenEmbedding hZopen hnep =
-          IrreducibleCloseds.closureSingleton z := by
+      have hcomap : (TopologicalSpace.IrreducibleCloseds.comapOpenEmbedding (TopologicalSpace.IrreducibleCloseds.closureSingleton x) hZopen hnep) =
+          TopologicalSpace.IrreducibleCloseds.closureSingleton z := by
         refine TopologicalSpace.IrreducibleCloseds.ext ?_
         rw [TopologicalSpace.IrreducibleCloseds.coe_comapOpenEmbedding,
-          IrreducibleCloseds.coe_closureSingleton, IrreducibleCloseds.coe_closureSingleton,
+          TopologicalSpace.IrreducibleCloseds.coe_closureSingleton, TopologicalSpace.IrreducibleCloseds.coe_closureSingleton,
           hZemb.isInducing.closure_eq_preimage_closure_image, Set.image_singleton, hz]
-      have hcod : codimension (IrreducibleCloseds.closureSingleton x) =
-          codimension (IrreducibleCloseds.closureSingleton z) := by
+      have hcod : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) =
+          codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton z) := by
         rw [codimension_eq_coheight, codimension_eq_coheight,
           TopologicalSpace.IrreducibleCloseds.coheight_comapOpenEmbedding
-            (IrreducibleCloseds.closureSingleton x) hZopen hnep, hcomap]
+            (TopologicalSpace.IrreducibleCloseds.closureSingleton x) hZopen hnep, hcomap]
       have hstalk : ringKrullDim (ZI.subscheme.presheaf.stalk z) =
-          (codimension (IrreducibleCloseds.closureSingleton z) : WithBot ℕ∞) :=
+          (codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton z) : WithBot ℕ∞) :=
         ringKrullDim_stalk_eq_codimension_closureSingleton z
       by_contra hcon
-      have hc1 : codimension (IrreducibleCloseds.closureSingleton x) ≤ 1 := by
-        have hlt : codimension (IrreducibleCloseds.closureSingleton x) < 1 + 1 := by
+      have hc1 : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) ≤ 1 := by
+        have hlt : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) < 1 + 1 := by
           have h := lt_of_not_ge hcon
           norm_num at h ⊢
           exact h
@@ -683,7 +684,7 @@ public theorem exists_isClosed_clauseTwo_badLocus
         ¬ IsGoodEndomorphism k V (X : Set (projectiveSpaceOfModule k V))
             (Y : Set (projectiveSpaceOfModule k V)) g →
         (p : projectiveSpaceOfModule k (ParameterModule k V)) ∈ BG) ∧
-      (∀ x ∈ BG, (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) := by
+      (∀ x ∈ BG, (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) := by
   exact exists_isClosed_clauseTwo_badLocus_of_le k V X Y
     (le_add_of_intersectProperly k V X Y hXY hXYne) hXne
 
@@ -719,7 +720,7 @@ public theorem exists_isClosed_two_le_codimension_badParameterLocus_subset
           badParameterLocus k V (X : Set (projectiveSpaceOfModule k V))
             (Y : Set (projectiveSpaceOfModule k V)) →
         (p : projectiveSpaceOfModule k (ParameterModule k V)) ∈ B) ∧
-      (∀ x ∈ B, (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) ∧
+      (∀ x ∈ B, (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) ∧
       identityParameterPoint k V ∉ B := by
   have h2 : 2 ≤ Module.finrank k V :=
     two_le_finrank_of_isClosed_ne_univ k V X.isClosed' hXne X.isIrreducible'.nonempty
@@ -801,3 +802,4 @@ public theorem exists_isOpen_forall_closedPoint_line_isGood_of_intersectProperly
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

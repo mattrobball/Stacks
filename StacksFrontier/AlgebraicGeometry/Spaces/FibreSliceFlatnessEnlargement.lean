@@ -76,15 +76,17 @@ that point is not type correct where a definitional comparison is.
 * [Stacks Project, Tag 06MD](https://stacks.math.columbia.edu/tag/06MD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. These are `local` (not `private`) instances, with names unique
@@ -118,7 +120,7 @@ theorem exists_isOpenSubspace_isFlat_vanishingSubfunctor_of_isRegular_geometricF
     (X Y F : AlgebraicSpaces B S hS) (g : X.obj ⟶ Y.obj)
     (hgflat : IsFlat B S hS g) (hglfp : IsLocallyOfFinitePresentation B S hS g)
     {r : ℕ} (fs : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (t : yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)) ⟶ Y.obj)
     (ξ : F ⟶ X) {π : F.obj ⟶ yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS))}
     (sq : IsPullback ξ.hom π g t)
@@ -136,7 +138,7 @@ theorem exists_isOpenSubspace_isFlat_vanishingSubfunctor_of_isRegular_geometricF
   obtain ⟨V, q, hqS, hqE⟩ := Y.property.exists_atlas
   obtain ⟨z', c, ρ, hπc, hρ, himg⟩ := exists_geometricPoint_factorThroughChart B S hS V q hqS
     hk b t π z.image
-  have hF' : IsAlgebraicSpace B S hS (pullback π (yoneda.map c)) :=
+  have hF' : IsAlgebraicSpace B S hS (Limits.pullback π (yoneda.map c)) :=
     isAlgebraicSpace_pullback B S hS π (yoneda.map c) F.property
       (isAlgebraicSpace_yoneda B S hS _) (isAlgebraicSpace_yoneda B S hS _)
   obtain ⟨z'', hz''⟩ := exists_geometricPoint_pullback_fst_eq B S hS π z' c hπc
@@ -170,7 +172,7 @@ theorem exists_isOpenSubspace_isFlat_vanishingSubfunctor_of_isRegular_geometricF
   have hregF' : ∀ Nx : SmallEtaleNeighborhood
       (geometricPointMap (pullback.fst π (yoneda.map c) ≫ ξ.hom) z''),
       RingTheory.Sequence.IsRegular
-        (etaleLocalRing B S hS (pullback π (yoneda.map c)) z'')
+        (etaleLocalRing B S hS (Limits.pullback π (yoneda.map c)) z'')
         (List.ofFn fun i : Fin r =>
           etaleLocalRingMap hF' (pullback.fst π (yoneda.map c) ≫ ξ.hom) z''
             (etaleLocalRingGerm B S hS X.obj
@@ -197,7 +199,7 @@ theorem exists_isOpenSubspace_isFlat_vanishingSubfunctor_of_isRegular_geometricF
             (geometricPointMap ξ.hom (geometricPointMap (pullback.fst π (yoneda.map c)) z''))
             (op Nx) ((fs i).eval (op Nx.chart))) := List.map_ofFn
     refine (iff_of_eq (congrArg (RingTheory.Sequence.IsRegular
-      (etaleLocalRing B S hS (pullback π (yoneda.map c)) z'')) e1)).1 ?_
+      (etaleLocalRing B S hS (Limits.pullback π (yoneda.map c)) z'')) e1)).1 ?_
     refine (isRegular_map_etaleLocalRingMap_comp_iff_of_isFlatAt B S hS hF' F.property
       (pullback.fst π (yoneda.map c)) ξ.hom z'' hflatat _).2 ?_
     exact (iff_of_eq (congrArg (RingTheory.Sequence.IsRegular (etaleLocalRing B S hS F.obj
@@ -208,11 +210,11 @@ theorem exists_isOpenSubspace_isFlat_vanishingSubfunctor_of_isRegular_geometricF
     exact (IsPullback.of_hasPullback π (yoneda.map c)).paste_horiz sq
   obtain ⟨W, hW, hmem, hflat⟩ :=
     exists_isOpenSubspace_isFlat_vanishingSubfunctor_of_isRegular_fiber_factorThroughChart
-      B S hS X Y (⟨pullback π (yoneda.map c), hF'⟩ : AlgebraicSpaces B S hS) g hgflat hglfp fs
+      B S hS X Y (⟨Limits.pullback π (yoneda.map c), hF'⟩ : AlgebraicSpaces B S hS) g hgflat hglfp fs
       V q hqS hqE z'.val.contained z'.val.toBase ρ
       (ObjectProperty.homMk (pullback.fst π (yoneda.map c) ≫ ξ.hom)) hsq' z'' hregF'
   refine ⟨W, hW, ?_, hflat⟩
-  have hpt : pointsMap B S hS (pullback π (yoneda.map c))
+  have hpt : pointsMap B S hS (Limits.pullback π (yoneda.map c))
       (pullback.fst π (yoneda.map c) ≫ ξ.hom) z''.image =
       pointsMap B S hS F.obj ξ.hom z.image := by
     rw [pointsMap_comp]
@@ -224,3 +226,4 @@ theorem exists_isOpenSubspace_isFlat_vanishingSubfunctor_of_isRegular_geometricF
 end AlgebraicGeometry.Space
 
 end
+end Stacks

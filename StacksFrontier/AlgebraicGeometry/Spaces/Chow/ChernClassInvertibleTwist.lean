@@ -53,11 +53,13 @@ and the commutativity of first Chern classes (Stacks 0EQZ).
 * [Stacks Project, Tag 0EQZ](https://stacks.math.columbia.edu/tag/0EQZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-! ### The formal identity -/
 
 namespace PowerSeries
+open scoped _root_.PowerSeries
 
 section Comm
 
@@ -65,11 +67,11 @@ variable {A : Type*} [CommRing A]
 
 /-- The coefficients of `(1 + y X)^p` are `C(p, m) y^m`. -/
 theorem coeff_one_add_C_mul_X_pow (y : A) : ∀ (p m : ℕ),
-    coeff m ((1 + C y * X) ^ p) = (p.choose m : A) * y ^ m
+    PowerSeries.coeff m ((1 + PowerSeries.C y * PowerSeries.X) ^ p) = (p.choose m : A) * y ^ m
   | 0, 0 => by simp
-  | 0, m + 1 => by simp [coeff_one]
+  | 0, m + 1 => by simp [PowerSeries.coeff_one]
   | p + 1, 0 => by
-    rw [coeff_zero_eq_constantCoeff_apply, map_pow]
+    rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, map_pow]
     simp
   | p + 1, m + 1 => by
     rw [pow_succ', coeff_one_add_C_mul_X_mul, coeff_one_add_C_mul_X_pow y p,
@@ -78,7 +80,7 @@ theorem coeff_one_add_C_mul_X_pow (y : A) : ∀ (p m : ℕ),
 
 /-- The elementary symmetric functions of the `a X` are `e_j(a) X^j`. -/
 theorem esymm_map_C_mul_X (s : Multiset A) (j : ℕ) :
-    (s.map fun a => C a * X).esymm j = C (s.esymm j) * X ^ j := by
+    (s.map fun a => PowerSeries.C a * PowerSeries.X).esymm j = PowerSeries.C (s.esymm j) * PowerSeries.X ^ j := by
   rw [Multiset.esymm, Multiset.esymm, Multiset.powersetCard_map, Multiset.map_map,
     map_multiset_sum, Multiset.map_map, ← Multiset.sum_map_mul_right]
   refine congrArg Multiset.sum (Multiset.map_congr rfl fun t ht => ?_)
@@ -90,11 +92,11 @@ theorem esymm_map_C_mul_X (s : Multiset A) (j : ℕ) :
 /-- **The product of the `1 + (a + y) X`** is `∑_m e_m(a) X^m (1 + y X)^{r - m}`, for a multiset of
 `r` elements `a`. -/
 theorem prod_one_add_C_add_mul_X_eq_sum (s : Multiset A) (y : A) :
-    (s.map fun a => 1 + C (a + y) * X).prod =
+    (s.map fun a => 1 + PowerSeries.C (a + y) * PowerSeries.X).prod =
       ∑ m ∈ Finset.range (Multiset.card s + 1),
-        C (s.esymm m) * X ^ m * (1 + C y * X) ^ (Multiset.card s - m) := by
-  have h := congrArg (Polynomial.eval (1 + C y * X))
-    (Multiset.prod_X_add_C_eq_sum_esymm (s.map fun a => C a * X))
+        PowerSeries.C (s.esymm m) * PowerSeries.X ^ m * (1 + PowerSeries.C y * PowerSeries.X) ^ (Multiset.card s - m) := by
+  have h := congrArg (Polynomial.eval (1 + PowerSeries.C y * PowerSeries.X))
+    (Multiset.prod_X_add_C_eq_sum_esymm (s.map fun a => PowerSeries.C a * PowerSeries.X))
   rw [Polynomial.eval_multiset_prod, Multiset.map_map, Polynomial.eval_finsetSum] at h
   simp only [Function.comp_def, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C,
     Polynomial.eval_mul, Polynomial.eval_pow, Multiset.card_map, esymm_map_C_mul_X] at h
@@ -105,7 +107,7 @@ theorem prod_one_add_C_add_mul_X_eq_sum (s : Multiset A) (y : A) :
   ring
 
 /-- The elementary symmetric functions of a multiset vanish above its cardinality. -/
-theorem _root_.Multiset.esymm_eq_zero_of_card_lt {s : Multiset A} {m : ℕ}
+theorem _root_.Stacks.Multiset.esymm_eq_zero_of_card_lt {s : Multiset A} {m : ℕ}
     (h : Multiset.card s < m) : s.esymm m = 0 := by
   rw [Multiset.esymm, Multiset.powersetCard_eq_empty m h]
   simp
@@ -113,17 +115,17 @@ theorem _root_.Multiset.esymm_eq_zero_of_card_lt {s : Multiset A} {m : ℕ}
 /-- **The coefficients of the product of the `1 + (a + y) X`**, for a multiset of `r` elements
 `a`: `[X^i] ∏ (1 + (a + y) X) = ∑_{j ≤ i} C(r + j - i, j) e_{i-j}(a) y^j`. -/
 theorem coeff_prod_one_add_C_add_mul_X (s : Multiset A) (y : A) (i : ℕ) :
-    coeff i (s.map fun a => 1 + C (a + y) * X).prod =
+    PowerSeries.coeff i (s.map fun a => 1 + PowerSeries.C (a + y) * PowerSeries.X).prod =
       ∑ j ∈ Finset.range (i + 1),
         ((Multiset.card s + j - i).choose j : ℤ) • (s.esymm (i - j) * y ^ j) := by
   set n := Multiset.card s
   let g : ℕ → A := fun k => if k ≤ i then s.esymm k * ((n - k).choose (i - k) * y ^ (i - k))
     else 0
-  have hL : coeff i (s.map fun a => 1 + C (a + y) * X).prod =
+  have hL : PowerSeries.coeff i (s.map fun a => 1 + PowerSeries.C (a + y) * PowerSeries.X).prod =
       ∑ k ∈ Finset.range (n + 1), g k := by
     rw [prod_one_add_C_add_mul_X_eq_sum, map_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
-    rw [mul_assoc, coeff_C_mul, coeff_X_pow_mul']
+    rw [mul_assoc, PowerSeries.coeff_C_mul, PowerSeries.coeff_X_pow_mul']
     simp only [g]
     split_ifs
     · rw [coeff_one_add_C_mul_X_pow]
@@ -160,9 +162,9 @@ variable {R : Type*} [Ring R]
 `[X^i] ∏_k (1 + (x_k + y) X) = ∑_{j ≤ i} C(r + j - i, j) c_{i-j} y^j`. -/
 theorem coeff_list_prod_one_add_C_add_mul_X_of_commute (xs : List R) (y : R)
     (hc : ∀ a ∈ y :: xs, ∀ b ∈ y :: xs, Commute a b) (i : ℕ) :
-    coeff i ((xs.map fun x => 1 + C (x + y) * X).prod) =
+    PowerSeries.coeff i ((xs.map fun x => 1 + PowerSeries.C (x + y) * PowerSeries.X).prod) =
       ∑ j ∈ Finset.range (i + 1), ((xs.length + j - i).choose j : ℤ) •
-        (coeff (i - j) ((xs.map fun x => 1 + C x * X).prod) * y ^ j) := by
+        (PowerSeries.coeff (i - j) ((xs.map fun x => 1 + PowerSeries.C x * PowerSeries.X).prod) * y ^ j) := by
   obtain ⟨A, _, ι, zs, hzs⟩ := exists_commSubring_of_pairwise_commute (y :: xs) hc
   obtain ⟨y', xs', rfl, rfl⟩ : ∃ (y' : A) (xs' : List A), ι y' = y ∧ xs'.map ι = xs := by
     cases zs with
@@ -170,15 +172,15 @@ theorem coeff_list_prod_one_add_C_add_mul_X_of_commute (xs : List R) (y : R)
     | cons a zs =>
       rw [List.map_cons, List.cons.injEq] at hzs
       exact ⟨a, zs, hzs.1, hzs.2⟩
-  have h : ((xs'.map ι).map fun x => 1 + C (x + ι y') * X) =
-      (xs'.map fun x => 1 + C (x + y') * X).map (PowerSeries.map ι) := by
+  have h : ((xs'.map ι).map fun x => 1 + PowerSeries.C (x + ι y') * PowerSeries.X) =
+      (xs'.map fun x => 1 + PowerSeries.C (x + y') * PowerSeries.X).map (PowerSeries.map ι) := by
     simp [List.map_map, Function.comp_def]
-  rw [h, ← map_list_prod, coeff_map, ← Multiset.prod_coe, ← Multiset.map_coe,
+  rw [h, ← map_list_prod, PowerSeries.coeff_map, ← Multiset.prod_coe, ← Multiset.map_coe,
     coeff_prod_one_add_C_add_mul_X, map_sum]
   simp only [List.length_map, Multiset.coe_card, map_zsmul, map_mul, map_pow]
   refine Finset.sum_congr rfl fun j _ => ?_
-  have hc' : (xs'.map ι).map (fun x => 1 + C x * X) =
-      xs'.map (fun x => 1 + C (ι x) * X) := by
+  have hc' : (xs'.map ι).map (fun x => 1 + PowerSeries.C x * PowerSeries.X) =
+      xs'.map (fun x => 1 + PowerSeries.C (ι x) * PowerSeries.X) := by
     simp [List.map_map, Function.comp_def]
   rw [hc', coeff_list_prod_one_add_C_mul_X]
 
@@ -186,11 +188,12 @@ end Noncomm
 
 end PowerSeries
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable {D : BaseSpaceDimensionSituation.{u}}
 
@@ -297,6 +300,7 @@ theorem isFiniteLocallyFreeOfRank_tensorObj_of_isInvertibleModule {X : D.Ambient
 end AlgebraicGeometry.Space.PrivateChern
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open PrivateChern
 
@@ -387,3 +391,4 @@ theorem chernCap_tensorObj_of_isInvertibleModule {X : D.Ambient} {sX : X ⟶ D.s
 end AlgebraicGeometry.Space
 
 end
+end Stacks

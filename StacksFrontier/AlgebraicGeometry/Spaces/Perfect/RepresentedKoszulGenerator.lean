@@ -54,6 +54,7 @@ generates `D_{QCoh,Z}` (Stacks 09IR, `Stacks.Duality.Supported`).
   the objects of `D_QCoh(𝒪_{h_T})` that vanish on `h_{T'}`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance]
   AlgebraicGeometry.Space.additive_representedSmallEtaleModuleEquivalence_functor
@@ -76,7 +77,7 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Duality Stacks.Duality.Supported Stacks.Koszul.Truncation
 
 universe u
@@ -90,26 +91,27 @@ theorem CategoryTheory.Limits.eq_zero_of_iso_comp_comp_iso_eq_zero {C : Type*} [
 /-! ### Support off the image of an open immersion -/
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
   AlgebraicGeometry.preservesFiniteColimits_modulesPullback AlgebraicGeometry.pullback_additive
 
-variable {X Y : Scheme.{u}} (j : X ⟶ Y) [IsOpenImmersion j]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j]
 
 /-- **Vanishing under the restriction to an open is support off its image.** For an open
 immersion `j : X ⟶ Y`, an object `E` of `D(𝒪_Y)` satisfies `j^*E = 0` exactly when every
 cohomology sheaf of `E` has zero stalks at the points of the image of `j`. -/
 theorem derivedSupported_compl_range_iff (E : DerivedCategory Y.Modules) :
     derivedSupported Y.ringCatSheaf (Set.range j.base)ᶜ E ↔
-      IsZero ((Scheme.Modules.pullback j).mapDerivedCategory.obj E) := by
+      IsZero ((AlgebraicGeometry.Scheme.Modules.pullback j).mapDerivedCategory.obj E) := by
   have hH : ∀ n : ℤ, (DerivedCategory.homologyFunctor X.Modules n).obj
-      ((Scheme.Modules.pullback j).mapDerivedCategory.obj E) ≅
-        (Scheme.Modules.restrictFunctor j).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback j).mapDerivedCategory.obj E) ≅
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).obj
           ((DerivedCategory.homologyFunctor Y.Modules n).obj E) := fun n =>
-    ((Scheme.Modules.pullback j).mapDerivedCategoryHomologyIso n).app E ≪≫
-      ((Scheme.Modules.restrictFunctorIsoPullback j).app _).symm
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (AlgebraicGeometry.Scheme.Modules.pullback j) n)).app E ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j).app _).symm
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]
   refine forall_congr' fun n => ?_
   refine Iff.trans ?_ ⟨fun h => h.of_iso (hH n), fun h => h.of_iso (hH n).symm⟩
@@ -119,22 +121,23 @@ theorem derivedSupported_compl_range_iff (E : DerivedCategory Y.Modules) :
     have hy : j.base y ∉ (Set.range j.base)ᶜ := fun hc => hc ⟨y, rfl⟩
     have hpz := AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor_preservesZeroMorphisms
       Y.ringCatSheaf (j.base y)
-    exact IsZero.of_iso (h (j.base y) hy) ((Scheme.Modules.restrictStalkNatIso j y).app _)
+    exact IsZero.of_iso (h (j.base y) hy) ((AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso j y).app _)
   · obtain ⟨y, rfl⟩ := not_not.1 hx
     have hpz := AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor_preservesZeroMorphisms
       X.ringCatSheaf y
     exact IsZero.of_iso
       (Functor.map_isZero (SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf y) h)
-      ((Scheme.Modules.restrictStalkNatIso j y).app _).symm
+      ((AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso j y).app _).symm
 
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance]
-  _root_.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule
+  SmallEtale.preservesFiniteLimits_associatedModule
 
 attribute [local instance] AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
   AlgebraicGeometry.preservesFiniteColimits_modulesPullback AlgebraicGeometry.pullback_additive
@@ -154,11 +157,11 @@ theorem isZero_of_isZero_representedDerivedAssociatedModule (T : BigFppfOver B S
   have h₁ : IsZero ((representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)).obj
       ((DerivedCategory.homologyFunctor _ n).obj E)) :=
     IsZero.of_iso (Functor.map_isZero _ h)
-      (((representedAssociatedModule B S hS T
-        (isAlgebraicSpace_yoneda B S hS T)).mapDerivedCategoryHomologyIso n).app E).symm
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (representedAssociatedModule B S hS T
+        (isAlgebraicSpace_yoneda B S hS T)) n)).app E).symm
   have h₂ := IsZero.of_iso ((representedSmallEtaleModuleEquivalence B S hS T).inverse.map_isZero h₁)
     ((representedSmallEtaleModuleEquivalence B S hS T).unitIso.app _)
-  exact _root_.AlgebraicGeometry.SmallEtale.isZero_of_isZero_associatedModule_general
+  exact SmallEtale.isZero_of_isZero_associatedModule_general
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property _ h₂
 
 /-! ### Restriction to an open of the represented space -/
@@ -186,7 +189,7 @@ theorem isZero_representedDerivedPullback_associatedModule_iff
   have := etaleModulePullback_additive.{u, u} B S hS (representedSpaceMap B S hS j) hj
   have := preservesFiniteLimits_etaleModulePullback B S hS (representedSpaceMap B S hS j) hj
   have := preservesFiniteColimits_etaleModulePullback B S hS (representedSpaceMap B S hS j) hj
-  let e := Functor.mapDerivedCategorySquareIso
+  let e := CategoryTheory.Functor.mapDerivedCategorySquareIso
     (representedAssociatedModuleEtalePullbackIso B S hS j hj)
   rw [Scheme.Modules.derivedSupported_compl_range_iff]
   refine (⟨fun h => h.of_iso (e.app E).symm, fun h => h.of_iso (e.app E)⟩ :
@@ -211,7 +214,7 @@ theorem isZero_representedDerivedPullback_openSubHom_iff (T : BigFppfOver B S hS
   have hset : (Set.range ((BigFppfOver.toScheme B S hS).map (openSubHom T O)).base)ᶜ =
       (O : Set ((BigFppfOver.toScheme B S hS).obj T))ᶜ := by
     rw [toScheme_map_openSubHom]
-    exact congrArg compl (Scheme.Opens.range_ι O)
+    exact congrArg compl (AlgebraicGeometry.Scheme.Opens.range_ι O)
   exact hset ▸ isZero_representedDerivedPullback_associatedModule_iff B S hS (openSubHom T O)
     (isEtale_representedSpaceMap_openSubHom B S hS T O) E
 
@@ -220,8 +223,8 @@ theorem isZero_representedDerivedPullback_openSubHom_iff (T : BigFppfOver B S hS
 
 section Koszul
 
-variable {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
-  (p : Spec (CommRingCat.of A) ⟶ S)
+variable {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
+  (p : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ S)
 
 /-- **The pullback to `h_{Spec A}` of the sheafified Koszul complex is perfect.** It is the image
 of the complex obtained from the Koszul complex, a bounded complex of finite free `A`-modules, by
@@ -233,26 +236,26 @@ theorem isPerfect_representedDerivedAssociatedModule_koszulObject {r : ℕ} (f :
       ((representedDerivedAssociatedModule B S hS (BigFppfOver.mk B S hS hA p)).obj
         (koszulObject f)) := by
   let T := BigFppfOver.mk B S hS hA p
-  let ε : (Spec (CommRingCat.of A)).Modules ⥤
+  let ε : (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules ⥤
       Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) :=
     representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)
   let Φ : ModuleCat.{u} A ⥤
       Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) :=
-    tilde.functor (CommRingCat.of A) ⋙ ε
-  have : PreservesFiniteColimits (tilde.functor (CommRingCat.of A)) :=
+    AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ ε
+  have : PreservesFiniteColimits (AlgebraicGeometry.tilde.functor (CommRingCat.of A)) :=
     Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor (CommRingCat.of A)
-  have : (tilde.functor (CommRingCat.of A)).Additive := ⟨by intros; exact tilde.map_add _ _⟩
+  have : (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).Additive := ⟨by intros; exact AlgebraicGeometry.tilde.map_add _ _⟩
   have : ε.Additive := additive_representedAssociatedModule B S hS T _
   have : PreservesFiniteColimits ε :=
     preservesFiniteColimits_representedAssociatedModule B S hS T _
-  have : Φ.Additive := inferInstanceAs (tilde.functor (CommRingCat.of A) ⋙ ε).Additive
-  have : PreservesFiniteLimits (tilde.functor (CommRingCat.of A)) :=
+  have : Φ.Additive := inferInstanceAs (AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ ε).Additive
+  have : PreservesFiniteLimits (AlgebraicGeometry.tilde.functor (CommRingCat.of A)) :=
     AlgebraicGeometry.tilde.preservesFiniteLimits _
   have : PreservesFiniteLimits ε := preservesFiniteLimits_representedAssociatedModule B S hS T _
   have : PreservesFiniteColimits Φ := comp_preservesFiniteColimits _ _
   let e : Φ.obj (ModuleCat.of A A) ≅ SheafOfModules.unit _ :=
-    ε.mapIso tildeSelf ≪≫ (representedModulePushforward B S hS T).mapIso
-      (@asIso _ _ _ _ _ (_root_.AlgebraicGeometry.SmallEtale.isIso_pullbackObjUnitToUnit
+    ε.mapIso AlgebraicGeometry.tildeSelf ≪≫ (representedModulePushforward B S hS T).mapIso
+      (@asIso _ _ _ _ _ (SmallEtale.isIso_pullbackObjUnitToUnit
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property))
   let C := (Koszul.seqComplex f).extend ComplexShape.embeddingDownNat
   have hb : {i : ℤ | ¬ IsZero (C.X i)}.Finite := by
@@ -279,14 +282,14 @@ theorem isPerfect_representedDerivedAssociatedModule_koszulObject {r : ℕ} (f :
 `Stacks.Duality.Supported.derivedQuasiCoherent_koszulObject`, read through the comparison of the
 locally small and the standard model, which preserves cohomology objects. -/
 theorem derivedQuasiCoherent_koszulObject_standard {r : ℕ} (f : Fin r → A) :
-    Stacks.Duality.derivedQuasiCoherent (Spec (CommRingCat.of A)) (koszulObject.{u + 1} f) := by
-  let hls : HasDerivedCategory.{u} (Spec (CommRingCat.of A)).Modules :=
+    Stacks.Duality.derivedQuasiCoherent (AlgebraicGeometry.Spec (CommRingCat.of A)) (koszulObject.{u + 1} f) := by
+  let hls : HasDerivedCategory.{u} (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules :=
     AlgebraicGeometry.Scheme.Modules.hasDerivedCategory _
-  let hst := HasDerivedCategory.standard (Spec (CommRingCat.of A)).Modules
-  let P : ObjectProperty (Spec (CommRingCat.of A)).Modules :=
-    SheafOfModules.isQuasicoherent (Spec (CommRingCat.of A)).ringCatSheaf
+  let hst := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules
+  let P : ObjectProperty (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules :=
+    SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec (CommRingCat.of A)).ringCatSheaf
   let : P.IsClosedUnderIsomorphisms := inferInstanceAs (SheafOfModules.isQuasicoherent
-    (Spec (CommRingCat.of A)).ringCatSheaf).IsClosedUnderIsomorphisms
+    (AlgebraicGeometry.Spec (CommRingCat.of A)).ringCatSheaf).IsClosedUnderIsomorphisms
   exact fun n => P.prop_of_iso ((@DerivedCategory.homologyFunctor _ _ _ hst n).mapIso
     ((StacksDraft.DerivedModel.modelCompQIso hls hst).app _))
     ((StacksDraft.DerivedModel.derivedCategoryB_modelEquiv_functor_obj_iff P hls hst
@@ -301,7 +304,7 @@ theorem isZero_representedDerivedPullback_koszulObject {r : ℕ} (f : Fin r → 
     [_root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)]
     (hj : IsEtale B S hS (representedSpaceMap B S hS j).hom)
     (hrange : Set.range ((BigFppfOver.toScheme B S hS).map j).base =
-      (Stacks.Koszul.Truncation.openComplement f : Set (Spec (CommRingCat.of A)))) :
+      (Stacks.Koszul.Truncation.openComplement f : Set (AlgebraicGeometry.Spec (CommRingCat.of A)))) :
     IsZero ((representedDerivedPullback B S hS
         j hj).obj
       ((representedDerivedAssociatedModule B S hS (BigFppfOver.mk B S hS hA p)).obj
@@ -327,7 +330,7 @@ theorem isZero_of_forall_hom_representedKoszulObject_eq_zero {r : ℕ} (f : Fin 
     [_root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)]
     (hj : IsEtale B S hS (representedSpaceMap B S hS j).hom)
     (hrange : Set.range ((BigFppfOver.toScheme B S hS).map j).base =
-      (Stacks.Koszul.Truncation.openComplement f : Set (Spec (CommRingCat.of A))))
+      (Stacks.Koszul.Truncation.openComplement f : Set (AlgebraicGeometry.Spec (CommRingCat.of A))))
     (E : DerivedCategory (Modules.{u, u} B S hS (yoneda.obj (BigFppfOver.mk B S hS hA p))
       (isAlgebraicSpace_yoneda B S hS _)))
     (hE : qcohDerivedProp B S hS ⟨_, isAlgebraicSpace_yoneda B S hS (BigFppfOver.mk B S hS hA p)⟩ E)
@@ -336,29 +339,29 @@ theorem isZero_of_forall_hom_representedKoszulObject_eq_zero {r : ℕ} (f : Fin 
     (h : ∀ (n : ℤ) (g : ((representedDerivedAssociatedModule B S hS
         (BigFppfOver.mk B S hS hA p)).obj (koszulObject f))⟦n⟧ ⟶ E), g = 0) :
     IsZero E := by
-  obtain ⟨ω, hω, ⟨e⟩⟩ : ∃ ω : DerivedCategory (Spec (CommRingCat.of A)).Modules,
+  obtain ⟨ω, hω, ⟨e⟩⟩ : ∃ ω : DerivedCategory (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules,
       (∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj ω).IsQuasicoherent) ∧
         Nonempty ((representedDerivedAssociatedModule B S hS (BigFppfOver.mk B S hS hA p)).obj ω ≅
           E) :=
     exists_representedDerivedAssociatedModule_iso B S hS (BigFppfOver.mk B S hS hA p) E hE
-  have hωqc : Stacks.Duality.derivedQuasiCoherent (Spec (CommRingCat.of A)) ω := hω
+  have hωqc : Stacks.Duality.derivedQuasiCoherent (AlgebraicGeometry.Spec (CommRingCat.of A)) ω := hω
   -- `ω` is supported on the complement of `⋃ D(f_i)`.
-  have hsupp : derivedSupported (Spec (CommRingCat.of A)).ringCatSheaf
-      (((Stacks.Koszul.Truncation.openComplement f : (Spec (CommRingCat.of A)).Opens) :
-        Set (Spec (CommRingCat.of A)))ᶜ) ω := by
+  have hsupp : derivedSupported (AlgebraicGeometry.Spec (CommRingCat.of A)).ringCatSheaf
+      (((Stacks.Koszul.Truncation.openComplement f : (AlgebraicGeometry.Spec (CommRingCat.of A)).Opens) :
+        Set (AlgebraicGeometry.Spec (CommRingCat.of A)))ᶜ) ω := by
     have := (isZero_representedDerivedPullback_associatedModule_iff B S hS j hj ω).1
       (hEU.of_iso ((representedDerivedPullback B S hS _ _).mapIso e))
     rwa [hrange] at this
   -- Every morphism from a shift of the Koszul complex to `ω` vanishes.
   have hK := derivedQuasiCoherent_koszulObject_standard f
   have hWS := Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre
-    (Spec (CommRingCat.of A))
+    (AlgebraicGeometry.Spec (CommRingCat.of A))
   have := DerivedCategoryB.derivedCategoryB_isStableUnderShift _ hWS
   have hhom : ∀ (n : ℤ) (g : (koszulObject f)⟦n⟧ ⟶ ω), g = 0 := by
     intro n g
     have hKn : representedSchemeDerivedQcoh B S hS (BigFppfOver.mk B S hS hA p)
         ((koszulObject f)⟦n⟧) :=
-      ObjectProperty.le_shift (P := Stacks.Duality.derivedQuasiCoherent (Spec (CommRingCat.of A)))
+      ObjectProperty.le_shift (P := Stacks.Duality.derivedQuasiCoherent (AlgebraicGeometry.Spec (CommRingCat.of A)))
         n _ hK
     refine eq_zero_of_representedDerivedAssociatedModule_map_eq_zero B S hS
       (BigFppfOver.mk B S hS hA p) hKn hω g ?_
@@ -369,7 +372,7 @@ theorem isZero_of_forall_hom_representedKoszulObject_eq_zero {r : ℕ} (f : Fin 
       (((representedDerivedAssociatedModule B S hS (BigFppfOver.mk B S hS hA p)).commShiftIso
         n).inv.app (koszulObject f) ≫
           (representedDerivedAssociatedModule B S hS (BigFppfOver.mk B S hS hA p)).map g ≫ e.hom)
-    exact eq_zero_of_iso_comp_comp_iso_eq_zero
+    exact CategoryTheory.Limits.eq_zero_of_iso_comp_comp_iso_eq_zero
       (((representedDerivedAssociatedModule B S hS (BigFppfOver.mk B S hS hA p)).commShiftIso
         n).app (koszulObject f)).symm
       ((representedDerivedAssociatedModule B S hS (BigFppfOver.mk B S hS hA p)).map g) e h0
@@ -382,3 +385,4 @@ end Koszul
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -53,30 +53,32 @@ to a stage (Stacks 08K0, 08K2).
 * [Stacks Project, Tag 07V7](https://stacks.math.columbia.edu/tag/07V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 /-! ### Quasi-compactness and quasi-separatedness over an affine test scheme -/
 
 /-- The base change `X_T` of the situation to an affine test scheme is quasi-compact. -/
 theorem isQuasiCompactSpace_space (T : SchemesOver D.Y)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
     IsQuasiCompactSpace B S hS (D.space T).obj :=
   isQuasiCompactSpace_of_isFinitePresentation B S hS (D.projection T).hom
     ((schemeSpaceFunctor B S hS).obj T.left).property
     (isQuasiCompactSpace_yoneda_of_isAffine B S hS T.left hT) (D.isFinitePresentation_projection T)
 
 /-- The base change `X_T` of the situation to an affine test scheme is quasi-separated. -/
-theorem isAbsolutelyQuasiSeparated_space (hZ : B.Contains (⊤_ Scheme.{u})) (T : SchemesOver D.Y)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
+theorem isAbsolutelyQuasiSeparated_space (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (T : SchemesOver D.Y)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
     IsAbsolutelyQuasiSeparated B S hS hZ (D.space T).obj :=
   isAbsolutelyQuasiSeparated_of_isFinitePresentation B S hS hZ (D.space T).property
     (isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B S hS _ hZ
@@ -180,7 +182,7 @@ theorem siteContainsBaseChangeLimits_stageSpaceSystem [IsCofiltered I]
 changes of the morphisms `T_k ⟶ T_{k'}` of affine schemes. -/
 theorem isAffineHom_stageSpaceSystem_map {k k' : Over i} (m : k ⟶ k') :
     IsAffineHom B S hS ((D.stageSpaceSystem E g).map m) := by
-  have _ (k : Over i) : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ (k : Over i) : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((CostructuredArrow.proj _ D.Y).obj ((D.stageTestSystem E g).obj k))) :=
     (E.obj k.left).property
   exact IsAffineHom.of_isPullback (isPullback_testBaseChangeSystem D.f _ m).flip
@@ -197,7 +199,7 @@ theorem isQuasiCompactSpace_stageSpaceSystem (k : Over i) :
   D.isQuasiCompactSpace_space _ (E.obj k.left).property
 
 /-- The stages of the system of base changes are quasi-separated. -/
-theorem isAbsolutelyQuasiSeparated_stageSpaceSystem (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isAbsolutelyQuasiSeparated_stageSpaceSystem (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (k : Over i) :
     IsAbsolutelyQuasiSeparated B S hS hZ ((D.stageSpaceSystem E g).obj k) :=
   D.isAbsolutelyQuasiSeparated_space hZ _ (E.obj k.left).property
@@ -208,3 +210,4 @@ end Stage
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

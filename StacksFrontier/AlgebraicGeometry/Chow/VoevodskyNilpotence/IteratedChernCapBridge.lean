@@ -243,7 +243,7 @@ of `T`.
 This is `Stacks.Chow.iteratedChernCapOnChow_ofFn_eq_zero_of_topologicalKrullDim_le` through the
 bridge. -/
 theorem evalChowGraded_prod_ofFn_firstChernShift_eq_zero_of_topologicalKrullDim_le (d : ℕ)
-    {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [IsNoetherian X] (A : X.Modules)
+    {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [AlgebraicGeometry.IsNoetherian X] (A : X.Modules)
     [Stacks.Ample.IsInvertibleModule X A] (hA : Stacks.Ample.IsAmple X A)
     (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (N : Fin (d + 1) → X.Modules)
     [∀ i, AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property (N i)]
@@ -277,7 +277,7 @@ exponent exceeds `d` strictly rather than by exactly one — which is why the st
 `n ≥ d + 1` and not only at `n = d + 1`. The extra `n - (d + 1)` factors act on a class the last
 `d + 1` have already killed. -/
 theorem evalChowGraded_firstChernShift_pow_eq_zero_of_topologicalKrullDim_le (d : ℕ)
-    {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [IsNoetherian X] (A : X.Modules)
+    {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [AlgebraicGeometry.IsNoetherian X] (A : X.Modules)
     [Stacks.Ample.IsInvertibleModule X A] (hA : Stacks.Ample.IsAmple X A)
     (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (M : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
@@ -347,7 +347,7 @@ for `ℒ_i` pulled back from a curve is
 `Stacks.Chow.firstChernShift_mul_self_eq_zero_of_topologicalKrullDim_le_one`) and `hcomm`
 (Stacks 02TJ for each pair). -/
 theorem isOfFinAddOrder_evalChowGraded_listProd_of_topologicalKrullDim_le (d : ℕ)
-    {Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [IsNoetherian Y] (A : Y.Modules)
+    {Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [AlgebraicGeometry.IsNoetherian Y] (A : Y.Modules)
     [Stacks.Ample.IsInvertibleModule Y A] (hA : Stacks.Ample.IsAmple Y A)
     (hdim : topologicalKrullDim Y ≤ (d : WithBot ℕ∞)) (Mod : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property Mod]

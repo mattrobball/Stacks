@@ -44,9 +44,9 @@ attribute [local instance] hasSheafifyOpensSpace wEqualsLocallyBijectiveOpensSpa
 /-- A pseudo-coherent object of `D(𝒪_S)` lies in `D_{QCoh}(𝒪_S)` ([Stacks, Tag 08E5]). -/
 theorem qcohDerived_of_isPseudoCoherentObject {S : Scheme.{u}} (L : DStd S)
     (hL : IsPseudoCoherentObject L) : qcohDerived S L :=
-  @isQuasicoherentDerived_of_isPseudoCoherent S (HasDerivedCategory.standard _) L hL
+  @AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent S (HasDerivedCategory.standard _) L hL
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [LocallyOfFiniteType f]
+variable {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
 
 /-- **The pseudo-coherent complex `L` representing relative `Ext` is canonical.**
 Let `S` be Noetherian, `f : X ⟶ S` locally of finite type, `E ∈ D^-_{Coh}(𝒪_X)` and `𝒢` a bounded
@@ -88,7 +88,7 @@ theorem exists_iso_pseudoCoherentRepresentative (E : DStd X) (hE : IsBoundedAbov
             ((pseudoCoherentRepresentativeHomEquiv f E hE G hG).toIdentification
               (plusQCohDerived_biprod S)) n A.X₃ h₃ z)) ∧
     ∀ (L' : DStd S) (_ : qcohDerived S L')
-      (θ' : ShiftedHom.NaturalHomEquiv (𝟭 (DStd S))
+      (θ' : CategoryTheory.ShiftedHom.NaturalHomEquiv (𝟭 (DStd S))
         (pullbackTensorDerivedFunctor (isBoundedFlatOver_of_flatProperSupportComplex hG)) L' E
         (plusQCohDerived S)),
       ∃ φ : L' ≅ pseudoCoherentRepresentative f E hE G hG,

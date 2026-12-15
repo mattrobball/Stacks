@@ -63,9 +63,10 @@ formulation that also holds when there are no points.  The algebraicity hypothes
 * [Stacks Project, Tag 04TY](https://stacks.math.columbia.edu/tag/04TY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory
 
 universe u
@@ -263,3 +264,4 @@ end Torsors
 end AlgebraicGeometry.Space
 
 end
+end Stacks

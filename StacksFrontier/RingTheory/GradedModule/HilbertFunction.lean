@@ -46,6 +46,7 @@ used once local finiteness of the graded module is assumed.
 
 @[expose] public section
 
+namespace Stacks
 namespace GradedModule
 
 universe u v
@@ -100,7 +101,8 @@ function eventually agrees, on integer arguments, with a numerical polynomial. -
 @[stacks 027Y "Hilbert polynomials"]
 abbrev HasHilbertPolynomial (piece : ℤ → Submodule A M) [DirectSum.Decomposition piece]
     (hpiece : IsLocallyFinite piece) (φ : EulerPoincareFunction.{u, v} A) : Prop :=
-  ∃ P : Polynomial ℚ, P.IsNumerical ∧
+  ∃ P : Polynomial ℚ, (Polynomial.IsNumerical P) ∧
     ∀ᶠ n : ℤ in Filter.atTop, (hilbertFunction piece hpiece φ n : ℚ) = P.eval (n : ℚ)
 
 end GradedModule
+end Stacks

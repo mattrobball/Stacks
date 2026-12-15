@@ -43,8 +43,9 @@ on the target. Universality is then base change of V coverings.
 
 public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty
+open _root_.AlgebraicGeometry
 
 universe u v
 
@@ -208,3 +209,4 @@ public theorem isVCovering_universallySubmersive {T : Scheme.{u}} {I : Type v}
     (vCovering_quotientMap P gP (isVCovering_pullback X f i₂ hf))
 
 end AlgebraicGeometry
+end Stacks

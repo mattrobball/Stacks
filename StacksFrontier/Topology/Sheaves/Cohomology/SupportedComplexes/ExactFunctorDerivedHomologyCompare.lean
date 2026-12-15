@@ -49,16 +49,16 @@ omit [HasDerivedCategory C₁] [HasDerivedCategory C₂] in
 `CategoryTheory.ShortComplex.mapHomologyIso` at `K.sc n`. -/
 theorem exactFunctorHomologyIso_hom_app_eq (n : ℤ) (K : CochainComplex C₁ ℤ) :
     (exactFunctorHomologyIso F n).hom.app K =
-      (F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app K := rfl
+      ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) n)).hom.app K := rfl
 
 /-- **The third descent of "an exact functor commutes with `Hⁿ`" is the first one.** -/
 theorem exactFunctorDerivedHomologyIso_eq (n : ℤ) :
-    exactFunctorDerivedHomologyIso F n = F.mapDerivedCategoryHomologyIso n := by
+    exactFunctorDerivedHomologyIso F n = (CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n) := by
   refine Iso.ext (Localization.natTrans_ext DerivedCategory.Q
     (HomologicalComplex.quasiIso C₁ (ComplexShape.up ℤ)) fun K => ?_)
-  simp [exactFunctorDerivedHomologyIso, Functor.mapDerivedCategoryHomologyIso,
-    Functor.mapDerivedCategoryHomologyIsoAux, exactFunctorHomologyIso_hom_app_eq,
-    Functor.lifting_iso_mapDerivedCategory]
+  simp [exactFunctorDerivedHomologyIso, CategoryTheory.Functor.mapDerivedCategoryHomologyIso,
+    CategoryTheory.Functor.mapDerivedCategoryHomologyIsoAux, exactFunctorHomologyIso_hom_app_eq,
+    CategoryTheory.Functor.lifting_iso_mapDerivedCategory]
 
 end Stacks.Cohomology.SupportedComplexes
 

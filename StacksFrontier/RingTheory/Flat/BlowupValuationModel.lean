@@ -62,7 +62,8 @@ The three ingredients are all already available:
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -102,6 +103,7 @@ This is the module appearing in [Stacks, Tag 0537]. -/
 def Module.torsionFreeQuot : Type w := N ⧸ Module.baseTorsion A B N
 
 namespace Module
+open scoped _root_.Module
 
 /-- The torsion-free quotient is an additive group, being a quotient of `N`. -/
 instance instAddCommGroupTorsionFreeQuot : AddCommGroup (torsionFreeQuot A B N) :=
@@ -166,6 +168,7 @@ end Module
 
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Stacks Tag 0539.** The torsion-free quotient of `N` is flat over the valuation ring `A`. -/
 instance instFlatTorsionFreeQuot [IsDomain A] [ValuationRing A] :
@@ -189,6 +192,7 @@ end TorsionFreeQuotient
 section MvPolynomialBaseChange
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 attribute [local instance] MvPolynomial.algebraMvPolynomial
 
@@ -251,3 +255,4 @@ theorem flat_and_finitePresentation_torsionFreeQuot_moduleBaseChange [IsDomain A
 end MvPolynomial
 
 end MvPolynomialBaseChange
+end Stacks

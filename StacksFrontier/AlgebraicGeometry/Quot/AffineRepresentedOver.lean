@@ -28,22 +28,24 @@ subfunctors, with explicit bounds on the size of the representing scheme:
 * [Stacks Project, Tag 000P](https://stacks.math.columbia.edu/tag/000P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A functor on the test schemes over `Z` represented by an affine scheme of size at most
 `κ`.** -/
 def IsAffineRepresentedOver (Z : BigFppfOver B S hS) (κ : Cardinal.{u})
     (R : (SchemesOver ((schemeSpaceFunctor B S hS).obj Z))ᵒᵖ ⥤ Type (u + 1)) : Prop :=
-  ∃ (W : BigFppfOver B S hS) (w : W ⟶ Z), IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
-    ((BigFppfOver.toScheme B S hS).obj W).size ≤ κ ∧
+  ∃ (W : BigFppfOver B S hS) (w : W ⟶ Z), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤ κ ∧
       Nonempty (spacePointsOver ((schemeSpaceFunctor B S hS).map w) ⋙ uliftFunctor.{u + 1, u} ≅ R)
 
 namespace IsAffineRepresentedOver
@@ -67,18 +69,18 @@ theorem mono {κ' : Cardinal.{u}} (hκ : κ ≤ κ') (h : IsAffineRepresentedOve
 
 /-- **An algebraic space affine and of finite presentation over an affine scheme `Z` is an affine
 scheme of size at most that of `Z`** (Stacks 04T7). -/
-theorem of_isAffineFinitePresentation (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+theorem of_isAffineFinitePresentation (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
     (h : IsAffineFinitePresentationAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj Z) R) :
-    IsAffineRepresentedOver Z ((BigFppfOver.toScheme B S hS).obj Z).size R := by
+    IsAffineRepresentedOver Z (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) R := by
   obtain ⟨W, w, hw, hwfp, ψ⟩ := h.exists_scheme
-  have hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map w)
+  have hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map w)
   exact ⟨W, w, hW,
     Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact ((BigFppfOver.toScheme B S hS).map w), ψ⟩
 
 /-- A functor represented by an affine scheme over an affine scheme `Z` is an algebraic space
 affine over `Z`. -/
-theorem isAffineAlgebraicSpaceOver (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+theorem isAffineAlgebraicSpaceOver (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
     (h : IsAffineRepresentedOver Z κ R) :
     IsAffineAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj Z) R := by
   obtain ⟨W, w, hW, -, hψ⟩ := h
@@ -91,7 +93,7 @@ end IsAffineRepresentedOver
 
 section LimitPoints
 
-variable (Z : BigFppfOver B S hS) {I : Type u} [Category.{u} I] [IsConnected I]
+variable (Z : BigFppfOver B S hS) {I : Type u} [Category.{u} I] [CategoryTheory.IsConnected I]
   (V : I ⥤ BigFppfOver B S hS) (w : ∀ i, V.obj i ⟶ Z)
   (hw : ∀ {i j : I} (φ : i ⟶ j), V.map φ ≫ w j = w i)
 
@@ -106,7 +108,7 @@ def systemStructure : V ⋙ yoneda ⟶ (Functor.const I).obj
 
 variable {cV : Cone V} (hcV : IsLimit cV) (i₀ : I)
 
-omit [IsConnected I] in
+omit [CategoryTheory.IsConnected I] in
 include hcV in
 /-- The presheaf limit of the represented system is an algebraic space: it is represented by the
 limit in the site. -/
@@ -221,7 +223,7 @@ theorem nonempty_limit_representation {cV : Cone (representedSystem Z R W w ψ)}
     (c : Cone R) (hc : IsLimit c) (i₀ : I) :
     Nonempty (spacePointsOver ((schemeSpaceFunctor B S hS).map (cV.π.app i₀ ≫ w i₀)) ⋙
       uliftFunctor.{u + 1, u} ≅ c.pt) := by
-  have : IsConnected I := IsCofiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsCofiltered.isConnected I
   let V := representedSystem Z R W w ψ
   let D := V ⋙ yoneda
   let τ := systemStructure Z V w (representedSystem_map_comp Z R W w ψ)
@@ -253,17 +255,17 @@ theorem IsAffineRepresentedOver.of_isLimit_of_bounded {κ : Cardinal.{u}}
       uliftFunctor.{u + 1, u} ≅ R.obj i) := ⟨fun i => (ψ i).some⟩
   have hI' : #I < B.cutoff := (le_max_left _ _).trans_lt hI
   have hκ : κ < B.cutoff := (le_max_right _ _).trans_lt hI
-  have hs' : ∀ j, ((representedSystem Z R W w ψ' ⋙ BigFppfOver.toScheme B S hS).obj j).size ≤ κ :=
+  have hs' : ∀ j, (AlgebraicGeometry.Scheme.size ((representedSystem Z R W w ψ' ⋙ BigFppfOver.toScheme B S hS).obj j)) ≤ κ :=
     fun j => by rw [Functor.comp_obj, representedSystem_obj]; exact hs j
   have := BigFppfOver.hasLimit_of_isAffine_of_size_le _ hW hI' hκ hs'
   have := BigFppfOver.preservesLimit_toScheme_of_size_le _ hW hI' hκ hs'
   obtain ⟨i₀⟩ := IsCofiltered.nonempty (C := I)
   have hlimS := isLimitOfPreserves (BigFppfOver.toScheme B S hS)
     (limit.isLimit (representedSystem Z R W w ψ'))
-  have haff : ∀ j, IsAffine ((representedSystem Z R W w ψ' ⋙
+  have haff : ∀ j, AlgebraicGeometry.IsAffine ((representedSystem Z R W w ψ' ⋙
       BigFppfOver.toScheme B S hS).obj j) := hW
-  have h1 : IsAffine ((BigFppfOver.toScheme B S hS).obj (limit (representedSystem Z R W w ψ'))) :=
-    Scheme.isAffine_of_isLimit _ hlimS
+  have h1 : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (limit (representedSystem Z R W w ψ'))) :=
+    AlgebraicGeometry.Scheme.isAffine_of_isLimit _ hlimS
   have h2 := Scheme.size_le_of_isLimit_of_isAffine
     (representedSystem Z R W w ψ' ⋙ BigFppfOver.toScheme B S hS) haff hs' hlimS
   rw [Functor.mapCone_pt, limit.cone_x] at h2
@@ -292,7 +294,7 @@ theorem mono_hom_spacePointsOverInv {Y H H' : AlgebraicSpaces B S hS} {p : H ⟶
     (spacePointsOverInvApp_eq β x').symm.trans (hxy.trans (spacePointsOverInvApp_eq β y'))
   exact congrArg Subtype.val (hβ _ (Subtype.ext h₁))
 
-variable {Z : BigFppfOver B S hS} (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+variable {Z : BigFppfOver B S hS} (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
   {R R₀ : (SchemesOver ((schemeSpaceFunctor B S hS).obj Z))ᵒᵖ ⥤ Type (u + 1)}
 
 include hZ in
@@ -307,8 +309,8 @@ theorem IsAffineRepresentedOver.of_injective {κ : Cardinal.{u}}
   obtain ⟨H, p, hp, ⟨c⟩⟩ := h
   obtain ⟨W₀, w₀, -, hs₀, ⟨c₀⟩⟩ := h₀
   obtain ⟨W', e, P, he, hP⟩ := exists_representing_over_of_isAffineHom B S hS H.property p.hom hp
-  have hW' : IsAffine ((BigFppfOver.toScheme B S hS).obj W') :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map P)
+  have hW' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W') :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map P)
   let eS : (schemeSpaceFunctor B S hS).obj W' ≅ H :=
     { hom := ObjectProperty.homMk e.inv
       inv := ObjectProperty.homMk e.hom
@@ -339,3 +341,4 @@ end Injective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

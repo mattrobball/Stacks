@@ -74,13 +74,15 @@ not statements of the source.
 * [Stacks Project, Tag 095E](https://stacks.math.columbia.edu/tag/095E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Topology
 
 universe v w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {D : Type w} [Category.{v} D]
   [∀ (S T : B.Scheme) (f : T ⟶ S),
@@ -120,7 +122,7 @@ private theorem range_inclusion_map_comp {X Y W : B.Scheme} (f : X ⟶ Y) (g : Y
   rw [show B.inclusion.map (f ≫ g) = B.inclusion.map f ≫ B.inclusion.map g from
       Functor.map_comp _ _ _,
     show (⇑(B.inclusion.map f ≫ B.inclusion.map g)) =
-      ⇑(B.inclusion.map g) ∘ ⇑(B.inclusion.map f) from funext fun z => Scheme.Hom.comp_apply _ _ _,
+      ⇑(B.inclusion.map g) ∘ ⇑(B.inclusion.map f) from funext fun z => AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _,
     Set.range_comp]
 
 /-- **The cut part has the expected image**: the intersection of the image of the original
@@ -136,9 +138,9 @@ public theorem range_strataCutHom_comp {Y : B.Scheme} (ι : Y ⟶ Z) {L : Set Z.
 
 /-- The cut part is immersed in the ambient scheme. -/
 public theorem isImmersion_strataCutHom_comp {Y : B.Scheme} (ι : Y ⟶ Z)
-    (hι : IsImmersion (B.inclusion.map ι)) {L : Set Z.obj} (hL : IsLocallyClosed L) :
-    IsImmersion (B.inclusion.map (B.strataCutHom Z ι hL ≫ ι)) := by
-  have h1 : IsImmersion (B.inclusion.map (B.strataCutHom Z ι hL)) :=
+    (hι : AlgebraicGeometry.IsImmersion (B.inclusion.map ι)) {L : Set Z.obj} (hL : IsLocallyClosed L) :
+    AlgebraicGeometry.IsImmersion (B.inclusion.map (B.strataCutHom Z ι hL ≫ ι)) := by
+  have h1 : AlgebraicGeometry.IsImmersion (B.inclusion.map (B.strataCutHom Z ι hL)) :=
     B.isImmersion_map_locallyClosedHom Y _
   rw [Functor.map_comp]
   infer_instance
@@ -240,7 +242,7 @@ public theorem exists_constructibleStratification_image
     (P : ∀ T : B.Scheme, Sheaf (SmallEtale.topology B T.obj T.property) D → Prop)
     (hPIso : ∀ (T : B.Scheme) {F G : Sheaf (SmallEtale.topology B T.obj T.property) D},
       (F ≅ G) → P T F → P T G)
-    {Y : B.Scheme} (y : Y ⟶ Z) (hyim : IsOpenImmersion (B.inclusion.map y))
+    {Y : B.Scheme} (y : Y ⟶ Z) (hyim : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map y))
     (G : Sheaf (SmallEtale.topology B Z.obj Z.property) D)
     (Uopen : Y.obj.Opens) (Vopen : Z.obj.Opens)
     (hV : ((Vopen : Z.obj.Opens) : Set Z.obj) =
@@ -277,7 +279,7 @@ public theorem exists_constructibleStratification_image
             piece := t.piece
             inclusion := fun i => t.inclusion i ≫ y
             isImmersion := fun i => by
-              have h1 : IsImmersion (B.inclusion.map (t.inclusion i)) := t.isImmersion i
+              have h1 : AlgebraicGeometry.IsImmersion (B.inclusion.map (t.inclusion i)) := t.isImmersion i
               rw [Functor.map_comp]
               infer_instance
             contained := fun i => by
@@ -414,3 +416,4 @@ public theorem exists_constructibleStratification_of_cover
 end AlgebraicGeometry
 
 end
+end Stacks

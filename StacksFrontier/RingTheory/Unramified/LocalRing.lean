@@ -47,7 +47,9 @@ hypotheses.
 
 @[expose] public section
 
+namespace Stacks
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **Stacks 02FM.** Let `R → S` be of finite type and let `q` be a prime of `S` lying over the
 prime `p` of `R`. If `p S_q` is the maximal ideal of `S_q` and `κ(q)/κ(p)` is finite separable,
@@ -63,7 +65,8 @@ theorem exists_unramified_away_of_map_eq_maximalIdeal {R S : Type*} [CommRing R]
     (_hfin : Module.Finite p.ResidueField q.ResidueField)
     (hsep : Algebra.IsSeparable p.ResidueField q.ResidueField) :
     ∃ g ∉ q, Algebra.Unramified R (Localization.Away g) := by
-  have : IsUnramifiedAt R q := (isUnramifiedAt_iff_map_eq R p q).mpr ⟨hsep, hmax⟩
-  exact exists_unramified_of_isUnramifiedAt q
+  have : _root_.Algebra.IsUnramifiedAt R q := (_root_.Algebra.isUnramifiedAt_iff_map_eq R p q).mpr ⟨hsep, hmax⟩
+  exact _root_.Algebra.exists_unramified_of_isUnramifiedAt q
 
 end Algebra
+end Stacks

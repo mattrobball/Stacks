@@ -48,6 +48,7 @@ Everything is in the namespace `Crystalline.GlobalCrystallineSituation.SmallSite
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -60,7 +61,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w w' u
 
@@ -80,7 +81,7 @@ variable {S : GlobalCrystallineSituation.{u}}
 differentials being those of the canonical connection of `F`, becomes an isomorphism of
 `D⁺(Ab(X_{Zar}))` after `Ru_{X/S, *}`. -/
 theorem isIso_derivedZariskiDirectImage_crystalDeRhamTruncation
-    (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) :
+    (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso ((derivedZariskiDirectImageFunctor S).map
       (DerivedCategory.Plus.Qh.map
         ((HomotopyCategory.Plus.quotient _).map
@@ -107,7 +108,7 @@ extensions `m ⊗ ω ↦ ∇(m) ∧ ω + m ⊗ d ω` of the canonical connection
 Cris(X/S), Ru_{X/S,*} carries the truncation map (F → F ⊗ Ω¹ → F ⊗ Ω² → ⋯) ⟶ F[0] to an \
 isomorphism of D⁺(Ab(X_Zar)), the differentials of the complex being the extensions of the \
 canonical connection of F of 07J6; and Ru_{X/S,*}(F ⊗_{O_{X/S}} Ω^i_{X/S}) = 0 for every i > 0"]
-theorem stacks07LM (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) :
+theorem stacks07LM (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso ((derivedZariskiDirectImageFunctor S).map
         (DerivedCategory.Plus.Qh.map
           ((HomotopyCategory.Plus.quotient _).map
@@ -124,3 +125,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

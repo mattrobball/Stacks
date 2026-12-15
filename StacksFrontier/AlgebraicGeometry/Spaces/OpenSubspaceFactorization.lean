@@ -18,13 +18,15 @@ Two facts used to compare blowups over an open subspace.
   the base-changed subfunctor along the base change of `b`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 /-- **The isomorphism locus of a morphism is stable under base change.**  Let
 ```
@@ -49,35 +51,36 @@ theorem isIso_fromPreimage_of_isPullback {C : Type*} [Category C] {X Y A B' : C 
     {f : X ⟶ A} {b : B' ⟶ A} {pX : Y ⟶ X} {pB : Y ⟶ B'} (sq : IsPullback pX pB f b)
     (U : Subfunctor A) (hU : IsIso (U.fromPreimage b)) :
     IsIso ((U.preimage f).fromPreimage pX) := by
-  have hrangeToP : range (((U.preimage f).preimage pX).ι ≫ pB) ≤ U.preimage b := by
-    rw [range_comp, range_ι, image_le_iff, ← preimage_comp U pB b, ← sq.w,
-      preimage_comp]
+  have hrangeToP : CategoryTheory.Subfunctor.range (((U.preimage f).preimage pX).ι ≫ pB) ≤ U.preimage b := by
+    rw [CategoryTheory.Subfunctor.range_comp, CategoryTheory.Subfunctor.range_ι, CategoryTheory.Subfunctor.image_le_iff, ← CategoryTheory.Subfunctor.preimage_comp U pB b, ← sq.w,
+      CategoryTheory.Subfunctor.preimage_comp]
   have hcomm : (U.preimage f).fromPreimage pX ≫ U.fromPreimage f =
-      lift _ hrangeToP ≫ U.fromPreimage b := by
+      CategoryTheory.Subfunctor.lift _ hrangeToP ≫ U.fromPreimage b := by
     rw [← cancel_mono U.ι]
-    simp [fromPreimage_ι, fromPreimage_ι_assoc, sq.w]
+    simp [CategoryTheory.Subfunctor.fromPreimage_ι, CategoryTheory.Subfunctor.fromPreimage_ι_assoc, sq.w]
   have hk : (U.fromPreimage f ≫ inv (U.fromPreimage b) ≫ (U.preimage b).ι) ≫ b =
       (U.preimage f).ι ≫ f := by
-    rw [Category.assoc, Category.assoc, ← fromPreimage_ι, IsIso.inv_hom_id_assoc, fromPreimage_ι]
-  have hrange_r : range (sq.lift _ _ hk.symm) ≤ (U.preimage f).preimage pX := by
-    rw [← image_le_iff, ← range_comp, sq.lift_fst, range_ι]
+    rw [Category.assoc, Category.assoc, ← CategoryTheory.Subfunctor.fromPreimage_ι, IsIso.inv_hom_id_assoc, CategoryTheory.Subfunctor.fromPreimage_ι]
+  have hrange_r : CategoryTheory.Subfunctor.range (sq.lift _ _ hk.symm) ≤ (U.preimage f).preimage pX := by
+    rw [← CategoryTheory.Subfunctor.image_le_iff, ← CategoryTheory.Subfunctor.range_comp, sq.lift_fst, CategoryTheory.Subfunctor.range_ι]
   have heq : (U.preimage f).fromPreimage pX ≫ sq.lift _ _ hk.symm =
       ((U.preimage f).preimage pX).ι := by
-    refine sq.hom_ext (by simp [fromPreimage_ι]) ?_
+    refine sq.hom_ext (by simp [CategoryTheory.Subfunctor.fromPreimage_ι]) ?_
     simp [reassoc_of% hcomm]
-  refine ⟨lift _ hrange_r, ?_, ?_⟩
+  refine ⟨CategoryTheory.Subfunctor.lift _ hrange_r, ?_, ?_⟩
   · rw [← cancel_mono ((U.preimage f).preimage pX).ι]
     simp [heq]
   · rw [← cancel_mono (U.preimage f).ι]
-    simp [fromPreimage_ι]
+    simp [CategoryTheory.Subfunctor.fromPreimage_ι]
 
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -110,3 +113,4 @@ theorem exists_factorization_of_range_pointsMap_subset {A : (BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

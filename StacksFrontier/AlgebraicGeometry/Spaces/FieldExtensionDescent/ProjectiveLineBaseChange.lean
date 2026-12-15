@@ -57,17 +57,19 @@ projection followed by the single-factor comparison.
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (k K : Type u) [Field k] [Field K] [Algebra k K]
-  (hk : B.Contains (Spec (CommRingCat.of k)))
-  (hK : B.Contains (Spec (CommRingCat.of K)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)))
+  (hK : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of K)))
 
 /-! ### One factor -/
 
@@ -75,9 +77,9 @@ variable (B : BigFppfSite.{u}) (k K : Type u) [Field k] [Field K] [Algebra k K]
 morphisms written as such. -/
 theorem projectiveLineFieldExtensionStructureMorphism :
     projectiveSpaceFieldExtensionMap k K 1 ≫
-        (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k)) =
-      (projectiveSpaceOverRing 1 (CommRingCat.of K) ↘ Spec (CommRingCat.of K)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k K)) :=
+        (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k)) =
+      (projectiveSpaceOverRing 1 (CommRingCat.of K) ↘ AlgebraicGeometry.Spec (CommRingCat.of K)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) :=
   (isPullback_projectiveSpaceFieldExtensionMap k K 1).w
 
 variable {B k K hk hK}
@@ -85,14 +87,14 @@ variable {B k K hk hK}
 /-- A `T`-point of `ℙ¹_K` over `Spec K`, composed with the projection to `ℙ¹_k`, lies over the
 structure morphism of `T` read over `Spec k`. -/
 theorem projectiveLineFieldExtensionToFun_w
-    {T : (BigFppfOver B (Spec (CommRingCat.of K)) hK)ᵒᵖ}
+    {T : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)ᵒᵖ}
     (v : (Over.post (X := B.obj hK) B.inclusion).obj T.unop ⟶
-      Over.mk (projectiveSpaceOverRing 1 (CommRingCat.of K) ↘ Spec (CommRingCat.of K))) :
+      Over.mk (projectiveSpaceOverRing 1 (CommRingCat.of K) ↘ AlgebraicGeometry.Spec (CommRingCat.of K))) :
     (v.left ≫ projectiveSpaceFieldExtensionMap k K 1) ≫
-        (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k)) =
+        (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k)) =
       B.inclusion.map (T.unop.hom ≫ fieldExtensionMap B k K hk hK) := by
   have hw : v.left ≫ (projectiveSpaceOverRing 1 (CommRingCat.of K) ↘
-      Spec (CommRingCat.of K)) = B.inclusion.map T.unop.hom := Over.w v
+      AlgebraicGeometry.Spec (CommRingCat.of K)) = B.inclusion.map T.unop.hom := Over.w v
   rw [B.inclusion.map_comp, map_fieldExtensionMap, ← hw, Category.assoc,
     projectiveLineFieldExtensionStructureMorphism]
   exact (Category.assoc _ _ _).symm
@@ -101,27 +103,27 @@ theorem projectiveLineFieldExtensionToFun_w
 morphism of `T` agree over `Spec k`, which is what the universal property of the cartesian
 square consumes. -/
 theorem projectiveLineFieldExtensionInvFun_comm
-    {T : (BigFppfOver B (Spec (CommRingCat.of K)) hK)ᵒᵖ}
+    {T : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)ᵒᵖ}
     (u : (Over.post (X := B.obj hk) B.inclusion).obj
         ((Over.map (fieldExtensionMap B k K hk hK)).obj T.unop) ⟶
-      Over.mk (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k))) :
-    u.left ≫ (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k)) =
-      B.inclusion.map T.unop.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap k K)) := by
+      Over.mk (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k))) :
+    u.left ≫ (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k)) =
+      B.inclusion.map T.unop.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) := by
   have hu : u.left ≫ (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘
-      Spec (CommRingCat.of k)) =
+      AlgebraicGeometry.Spec (CommRingCat.of k)) =
     B.inclusion.map (T.unop.hom ≫ fieldExtensionMap B k K hk hK) := Over.w u
   rwa [B.inclusion.map_comp, map_fieldExtensionMap] at hu
 
 /-- The point of `ℙ¹_K` the universal property produces lies over the structure morphism
 of `T`. -/
 theorem projectiveLineFieldExtensionInvFun_w
-    {T : (BigFppfOver B (Spec (CommRingCat.of K)) hK)ᵒᵖ}
+    {T : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)ᵒᵖ}
     (u : (Over.post (X := B.obj hk) B.inclusion).obj
         ((Over.map (fieldExtensionMap B k K hk hK)).obj T.unop) ⟶
-      Over.mk (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k))) :
+      Over.mk (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k))) :
     (isPullback_projectiveSpaceFieldExtensionMap k K 1).lift u.left
           (B.inclusion.map T.unop.hom) (projectiveLineFieldExtensionInvFun_comm u) ≫
-        (projectiveSpaceOverRing 1 (CommRingCat.of K) ↘ Spec (CommRingCat.of K)) =
+        (projectiveSpaceOverRing 1 (CommRingCat.of K) ↘ AlgebraicGeometry.Spec (CommRingCat.of K)) =
       B.inclusion.map T.unop.hom :=
   (isPullback_projectiveSpaceFieldExtensionMap k K 1).lift_snd _ _ _
 
@@ -131,12 +133,12 @@ variable (B k K hk hK)
 projective line over `k`**, at every object of the big fppf site over `Spec K`: a `T`-point of
 `ℙ¹_K` over `Spec K` is the same datum as a `T`-point of `ℙ¹_k` over `Spec k`, by the universal
 property of the cartesian square exhibiting `ℙ¹_K` as the base change of `ℙ¹_k`. -/
-def projectiveLineFieldExtensionEquiv (T : (BigFppfOver B (Spec (CommRingCat.of K)) hK)ᵒᵖ) :
+def projectiveLineFieldExtensionEquiv (T : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)ᵒᵖ) :
     ((Over.post (X := B.obj hK) B.inclusion).obj T.unop ⟶
-        Over.mk (projectiveSpaceOverRing 1 (CommRingCat.of K) ↘ Spec (CommRingCat.of K))) ≃
+        Over.mk (projectiveSpaceOverRing 1 (CommRingCat.of K) ↘ AlgebraicGeometry.Spec (CommRingCat.of K))) ≃
       ((Over.post (X := B.obj hk) B.inclusion).obj
           ((Over.map (fieldExtensionMap B k K hk hK)).obj T.unop) ⟶
-        Over.mk (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k))) where
+        Over.mk (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k))) where
   toFun v := Over.homMk (v.left ≫ projectiveSpaceFieldExtensionMap k K 1)
     (projectiveLineFieldExtensionToFun_w v)
   invFun u := Over.homMk ((isPullback_projectiveSpaceFieldExtensionMap k K 1).lift u.left
@@ -154,7 +156,7 @@ line over `K`.** The identification is the universal property of the cartesian s
 `ℙ¹_K` as the base change of `ℙ¹_k`, read on sections; naturality holds because both sides
 restrict a section along the same morphism of schemes. -/
 def projectiveLineFieldExtensionIso :
-    (OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj
+    (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj
         (projectiveLineFunctor k B hk) ≅
       projectiveLineFunctor K B hK :=
   (NatIso.ofComponents
@@ -171,10 +173,10 @@ corresponding power of the projective line over `K`**: base change preserves lim
 carries a product to the product of the base changes, and each factor is identified by
 `AlgebraicGeometry.Space.projectiveLineFieldExtensionIso`. -/
 def projectiveLinePowerFieldExtensionIso (α : Type v) [Small.{u} α] :
-    (OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj
+    (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj
         (projectiveLinePower k B hk α) ≅
       projectiveLinePower K B hK α :=
-  PreservesProduct.iso (OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK))
+  PreservesProduct.iso (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK))
       (fun _ : α => projectiveLineFunctor k B hk) ≪≫
     Pi.mapIso fun _ : α => projectiveLineFieldExtensionIso B k K hk hK
 
@@ -184,7 +186,7 @@ identification. -/
 theorem projectiveLinePowerFieldExtensionIso_hom_comp_π (α : Type v) [Small.{u} α] (a : α) :
     (projectiveLinePowerFieldExtensionIso B k K hk hK α).hom ≫
         Pi.π (fun _ : α => projectiveLineFunctor K B hK) a =
-      (OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).map
+      (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).map
           (Pi.π (fun _ : α => projectiveLineFunctor k B hk) a) ≫
         (projectiveLineFieldExtensionIso B k K hk hK).hom := by
   rw [projectiveLinePowerFieldExtensionIso, Iso.trans_hom, Category.assoc, Pi.mapIso_hom_π,
@@ -193,17 +195,18 @@ theorem projectiveLinePowerFieldExtensionIso_hom_comp_π (α : Type v) [Small.{u
 /-- **The identification of the base change of a power of the projective line is compatible with
 the coordinate projection onto a finite subset of the coordinates.** -/
 theorem relocalizeRestrict_map_coordinateProjection (n : ℕ) (I : Finset (Fin n)) :
-    (OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).map
+    (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).map
           (coordinateProjection k B hk n I) ≫
         (projectiveLinePowerFieldExtensionIso B k K hk hK I).hom =
       (projectiveLinePowerFieldExtensionIso B k K hk hK (Fin n)).hom ≫
         coordinateProjection K B hK n I := by
   refine Pi.hom_ext _ _ fun i => ?_
   rw [Category.assoc, projectiveLinePowerFieldExtensionIso_hom_comp_π, ← Category.assoc,
-    ← (OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).map_comp,
+    ← (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).map_comp,
     Pi.map'_comp_π, Category.comp_id, Category.assoc, Pi.map'_comp_π, Category.comp_id,
     projectiveLinePowerFieldExtensionIso_hom_comp_π]
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

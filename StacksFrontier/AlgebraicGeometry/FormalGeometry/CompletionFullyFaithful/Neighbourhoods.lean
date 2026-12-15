@@ -67,7 +67,7 @@ universe u
 namespace AlgebraicGeometry
 
 /-- Two commuting squares sharing an edge paste to one. -/
-private lemma pasteSquare {C : Type*} [Category C] {X₁ X₂ X₃ Y₁ Y₂ Y₃ : C}
+private lemma _root_.Stacks.AlgebraicGeometry.pasteSquare {C : Type*} [Category C] {X₁ X₂ X₃ Y₁ Y₂ Y₃ : C}
     (u : X₁ ⟶ X₂) (r : X₂ ⟶ X₃) (d : X₁ ⟶ Y₁) (p : X₂ ⟶ Y₂) (v : Y₁ ⟶ Y₂) (q : Y₂ ⟶ Y₃)
     (c : X₃ ⟶ Y₃) (h₁ : r ≫ c = p ≫ q) (h₂ : u ≫ p = d ≫ v) :
     (u ≫ r) ≫ c = d ≫ v ≫ q := by
@@ -77,22 +77,22 @@ variable {W Y : Scheme.{u}} (f : W ⟶ Y)
 
 /-- The pullback map from the sections of a module over an open whose preimage is everything to
 the global sections of its pullback. -/
-public def pullbackSectionsAt (F : Y.Modules) {V : Y.Opens} (hV : f ⁻¹ᵁ V = ⊤) :
+public def _root_.Stacks.AlgebraicGeometry.pullbackSectionsAt (F : Y.Modules) {V : Y.Opens} (hV : f ⁻¹ᵁ V = ⊤) :
     Γ(F, V) ⟶ Γ((Scheme.Modules.pullback f).obj F, ⊤) :=
   ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).app V ≫
     ((Scheme.Modules.pullback f).obj F).presheaf.map (eqToHom hV.symm).op
 
 /-- Over the whole space the section map is the canonical map on global sections. -/
-public theorem pullbackSectionsAt_top (F : Y.Modules) :
-    pullbackSectionsAt f F (Opens.map_top f.base) =
-      pullbackGlobalSections f F :=
+public theorem _root_.Stacks.AlgebraicGeometry.pullbackSectionsAt_top (F : Y.Modules) :
+    Stacks.AlgebraicGeometry.pullbackSectionsAt f F (Opens.map_top f.base) =
+      Stacks.AlgebraicGeometry.pullbackGlobalSections f F :=
   rfl
 
 /-- Naturality of `pullbackSectionsAt` in the module, as a square of maps on sections. -/
-public theorem pullbackSectionsAt_naturality_app {F G : Y.Modules} (φ : F ⟶ G) {V : Y.Opens}
+public theorem _root_.Stacks.AlgebraicGeometry.pullbackSectionsAt_naturality_app {F G : Y.Modules} (φ : F ⟶ G) {V : Y.Opens}
     (hV : f ⁻¹ᵁ V = ⊤) :
-    pullbackSectionsAt f F hV ≫ ((Scheme.Modules.pullback f).map φ).app ⊤ =
-      φ.app V ≫ pullbackSectionsAt f G hV := by
+    Stacks.AlgebraicGeometry.pullbackSectionsAt f F hV ≫ ((Scheme.Modules.pullback f).map φ).app ⊤ =
+      φ.app V ≫ Stacks.AlgebraicGeometry.pullbackSectionsAt f G hV := by
   have h₁ : ((Scheme.Modules.pullback f).obj F).presheaf.map (eqToHom hV.symm).op ≫
         ((Scheme.Modules.pullback f).map φ).app ⊤ =
       ((Scheme.Modules.pushforward f).map ((Scheme.Modules.pullback f).map φ)).app V ≫
@@ -103,23 +103,23 @@ public theorem pullbackSectionsAt_naturality_app {F G : Y.Modules} (φ : F ⟶ G
       φ.app V ≫ ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app G).app V :=
     congrArg (fun χ => Scheme.Modules.Hom.app χ V)
       ((Scheme.Modules.pullbackPushforwardAdjunction f).unit_naturality φ)
-  exact pasteSquare _ _ _ _ _ _ _ h₁ h₂
+  exact Stacks.AlgebraicGeometry.pasteSquare _ _ _ _ _ _ _ h₁ h₂
 
 /-- Pulling back sections over a neighbourhood commutes with a morphism of modules. -/
-public theorem pullbackSectionsAt_natural {F G : Y.Modules} (φ : F ⟶ G) {V : Y.Opens}
+public theorem _root_.Stacks.AlgebraicGeometry.pullbackSectionsAt_natural {F G : Y.Modules} (φ : F ⟶ G) {V : Y.Opens}
     (hV : f ⁻¹ᵁ V = ⊤) (s : Γ(F, V)) :
-    pullbackSectionsAt f G hV (φ.app V s) =
-      ((Scheme.Modules.pullback f).map φ).app ⊤ (pullbackSectionsAt f F hV s) :=
-  (ConcreteCategory.comp_apply (φ.app V) (pullbackSectionsAt f G hV) s).symm.trans
-    ((ConcreteCategory.congr_hom (pullbackSectionsAt_naturality_app f φ hV) s).symm.trans
-      (ConcreteCategory.comp_apply (pullbackSectionsAt f F hV)
+    Stacks.AlgebraicGeometry.pullbackSectionsAt f G hV (φ.app V s) =
+      ((Scheme.Modules.pullback f).map φ).app ⊤ (Stacks.AlgebraicGeometry.pullbackSectionsAt f F hV s) :=
+  (ConcreteCategory.comp_apply (φ.app V) (Stacks.AlgebraicGeometry.pullbackSectionsAt f G hV) s).symm.trans
+    ((ConcreteCategory.congr_hom (Stacks.AlgebraicGeometry.pullbackSectionsAt_naturality_app f φ hV) s).symm.trans
+      (ConcreteCategory.comp_apply (Stacks.AlgebraicGeometry.pullbackSectionsAt f F hV)
         (((Scheme.Modules.pullback f).map φ).app ⊤) s))
 
 /-- Shrinking the open does not change the pulled-back section. -/
-public theorem pullbackSectionsAt_restrict (F : Y.Modules) {V V' : Y.Opens} (h : V' ≤ V)
+public theorem _root_.Stacks.AlgebraicGeometry.pullbackSectionsAt_restrict (F : Y.Modules) {V V' : Y.Opens} (h : V' ≤ V)
     (hV : f ⁻¹ᵁ V = ⊤) (hV' : f ⁻¹ᵁ V' = ⊤) (s : Γ(F, V)) :
-    pullbackSectionsAt f F hV' (F.presheaf.map (homOfLE h).op s) =
-      pullbackSectionsAt f F hV s := by
+    Stacks.AlgebraicGeometry.pullbackSectionsAt f F hV' (F.presheaf.map (homOfLE h).op s) =
+      Stacks.AlgebraicGeometry.pullbackSectionsAt f F hV s := by
   have hnat := NatTrans.naturality_apply
     ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).mapPresheaf (homOfLE h).op s
   have key : ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).app V'
@@ -133,7 +133,7 @@ public theorem pullbackSectionsAt_restrict (F : Y.Modules) {V V' : Y.Opens} (h :
       ((Scheme.Modules.pullback f).obj F).presheaf.map (eqToHom hV.symm).op := by
     rw [← Functor.map_comp]
     congr 1
-  rw [pullbackSectionsAt, pullbackSectionsAt]
+  rw [Stacks.AlgebraicGeometry.pullbackSectionsAt, Stacks.AlgebraicGeometry.pullbackSectionsAt]
   exact (ConcreteCategory.comp_apply _ _ _).trans
     ((congrArg (fun u => ((Scheme.Modules.pullback f).obj F).presheaf.map
         (eqToHom hV'.symm).op u) key).trans
@@ -185,7 +185,7 @@ infinitesimal neighbourhood. -/
 public def neighbourhoodSections (F : X.Modules) {V : X.Opens}
     (hV : Set.range i.base ⊆ V) (n : ℕ) :
     Γ(F, V) ⟶ Γ((Scheme.Modules.pullback (nthInfinitesimalNeighbourhoodι i n)).obj F, ⊤) :=
-  pullbackSectionsAt (nthInfinitesimalNeighbourhoodι i n) F
+  AlgebraicGeometry.pullbackSectionsAt (nthInfinitesimalNeighbourhoodι i n) F
     (nthInfinitesimalNeighbourhoodι_preimage_eq_top i hV n)
 
 /-- The colimit of the sections over the open neighbourhoods of a closed subscheme is the inverse
@@ -195,7 +195,7 @@ public def IsNeighbourhoodSectionsComplete (F : X.Modules) : Prop :=
   (∀ s : ∀ n : ℕ,
         Γ((Scheme.Modules.pullback (nthInfinitesimalNeighbourhoodι i n)).obj F, ⊤),
       (∀ (n m : ℕ) (h : n ≤ m),
-          pullbackSectionsMap F (nthInfinitesimalNeighbourhoodTransition i h) (s m) = s n) →
+          AlgebraicGeometry.pullbackSectionsMap F (nthInfinitesimalNeighbourhoodTransition i h) (s m) = s n) →
       ∃ (V : X.Opens) (hV : Set.range i.base ⊆ V) (t : Γ(F, V)),
         ∀ n : ℕ, neighbourhoodSections i F hV n t = s n) ∧
   (∀ (V W : X.Opens) (hV : Set.range i.base ⊆ V) (hW : Set.range i.base ⊆ W)
@@ -213,19 +213,19 @@ public theorem isNeighbourhoodSectionsComplete_of_iso {F G : X.Modules} (e : F �
       (fun n => ((Scheme.Modules.pullback (nthInfinitesimalNeighbourhoodι i n)).map e.inv).app ⊤
         (s n))
       (fun n m hnm =>
-        (pullbackSectionsMap_natural e.inv
+        (AlgebraicGeometry.pullbackSectionsMap_natural e.inv
             (nthInfinitesimalNeighbourhoodTransition i hnm) (s m)).trans
           (congrArg (fun u => ((Scheme.Modules.pullback
               (nthInfinitesimalNeighbourhoodι i n)).map e.inv).app ⊤ u) (hs n m hnm)))
     refine ⟨V, hV, e.hom.app V t, fun n => ?_⟩
-    refine (pullbackSectionsAt_natural _ e.hom _ t).trans ?_
+    refine (AlgebraicGeometry.pullbackSectionsAt_natural _ e.hom _ t).trans ?_
     refine (congrArg (fun u => ((Scheme.Modules.pullback
       (nthInfinitesimalNeighbourhoodι i n)).map e.hom).app ⊤ u) (ht n)).trans ?_
     exact congrArg (fun χ => Scheme.Modules.Hom.app χ ⊤ (s n))
       (((Scheme.Modules.pullback (nthInfinitesimalNeighbourhoodι i n)).mapIso e).inv_hom_id)
   · obtain ⟨V', hV', h₁, h₂, hres⟩ := hinj V W hV hW (e.inv.app V t) (e.inv.app W u) (fun n => by
-      refine (pullbackSectionsAt_natural _ e.inv _ t).trans ?_
-      refine Eq.trans ?_ (pullbackSectionsAt_natural _ e.inv _ u).symm
+      refine (AlgebraicGeometry.pullbackSectionsAt_natural _ e.inv _ t).trans ?_
+      refine Eq.trans ?_ (AlgebraicGeometry.pullbackSectionsAt_natural _ e.inv _ u).symm
       exact congrArg (fun v => ((Scheme.Modules.pullback
         (nthInfinitesimalNeighbourhoodι i n)).map e.inv).app ⊤ v) (htu n))
     refine ⟨V', hV', h₁, h₂, ?_⟩
@@ -246,7 +246,7 @@ carries an ample invertible module `L` for which the same holds for every tensor
 with `m` large enough. -/
 @[stacks 0EK2 "(1) implies (2)"]
 public theorem quasiAffine_neighbourhoodSectionsComplete_implies_amplePower
-    {X Y : Scheme.{u}} (i : Y ⟶ X) [IsClosedImmersion i] [IsNoetherian X]
+    {X Y : Scheme.{u}} (i : Y ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsNoetherian X]
     (hX : Scheme.IsQuasiAffine X)
     (h : IsNeighbourhoodSectionsComplete i (SheafOfModules.unit X.ringCatSheaf)) :
     ∃ (L : X.Modules)

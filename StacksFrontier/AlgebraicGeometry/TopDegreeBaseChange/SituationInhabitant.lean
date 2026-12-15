@@ -147,8 +147,8 @@ instance nonempty : Nonempty TopDegreeBaseChangeSituation.{u} :=
 def topDirectImageIsoPushforward {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f]
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (g' : X' ⟶ X) (f' : X' ⟶ Y') (g : Y' ⟶ Y) (sq : IsPullback g' f' f g) (F' : X'.Modules) :
-    ((Scheme.Modules.pushforward f').rightDerivedPlus
-        (((ofIsAffineHom f 0 g' f' g sq).d : ℕ) : ℤ)).obj F' ≅
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f')
+        (((ofIsAffineHom f 0 g' f' g sq).d : ℕ) : ℤ))).obj F' ≅
       (Scheme.Modules.pushforward f').obj F' :=
   Stacks.RightDerivedPlus.rightDerivedPlusZeroObjIso _ F'
 
@@ -170,8 +170,8 @@ nonzero function is nonzero. -/
 theorem not_isZero_topDirectImage_unit {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f]
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     [Nontrivial Γ(X, (⊤ : X.Opens))] :
-    ¬ IsZero (((Scheme.Modules.pushforward (ofIsAffineHomSelf f 0).f').rightDerivedPlus
-      (((ofIsAffineHomSelf f 0).d : ℕ) : ℤ)).obj (SheafOfModules.unit X.ringCatSheaf)) :=
+    ¬ IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (ofIsAffineHomSelf f 0).f')
+      (((ofIsAffineHomSelf f 0).d : ℕ) : ℤ))).obj (SheafOfModules.unit X.ringCatSheaf)) :=
   fun h => not_isZero_pushforward_unit f
     (h.of_iso (topDirectImageIsoPushforward f (𝟙 X) f (𝟙 Y)
       (IsPullback.of_horiz_isIso ⟨by simp⟩) (SheafOfModules.unit X.ringCatSheaf)).symm)
@@ -182,8 +182,8 @@ theorem isZero_topDirectImage_of_pos {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (d :
     [IsAffineHom f] [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
     [QuasiSeparatedSpace Y] (g' : X' ⟶ X) (f' : X' ⟶ Y') (g : Y' ⟶ Y)
     (sq : IsPullback g' f' f g) (F : X.Modules) [F.IsQuasicoherent] :
-    IsZero (((Scheme.Modules.pushforward (ofIsAffineHom f d g' f' g sq).f).rightDerivedPlus
-      (((ofIsAffineHom f d g' f' g sq).d : ℕ) : ℤ)).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (ofIsAffineHom f d g' f' g sq).f)
+      (((ofIsAffineHom f d g' f' g sq).d : ℕ) : ℤ))).obj F) :=
   Stacks.Cohomology.Affine.isZero_rightDerived_pushforward_of_isAffineHom f F (d : ℤ)
     (by exact_mod_cast hd)
 
@@ -193,7 +193,7 @@ theorem isZero_cohomology_of_pos {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) [IsAffin
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (g' : X' ⟶ X) (f' : X' ⟶ Y') (g : Y' ⟶ Y) (sq : IsPullback g' f' f g) [IsAffine Y']
     (i : ℤ) (hi : 0 < i) (F' : X'.Modules) [F'.IsQuasicoherent] :
-    IsZero (((moduleGlobalSections X').rightDerivedPlus i).obj F') := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X') i)).obj F') := by
   exact @isZero_cohomology_of_lt (ofIsAffineHom f 0 g' f' g sq) ‹_› i (by exact_mod_cast hi)
     F' ‹_›
 

@@ -75,9 +75,10 @@ further characterisation of it.
 * [Stacks Project, Tag 0E2A](https://stacks.math.columbia.edu/tag/0E2A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
@@ -355,9 +356,9 @@ theorem unit_comp_compComparisonOfEq_resolved
   rw [CategoryTheory.Functor.map_id, Category.id_comp]
   simp only [Category.assoc]
   have hnatg := comparisonR.naturality
-    (((ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA} (algebraMap R
-      A)).mapHomologicalComplex
-      (ComplexShape.up ℤ)).unit.app P)
+    (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA} (algebraMap R
+      A))
+      (ComplexShape.up ℤ))).unit.app P)
   dsimp only [Functor.comp_map, Functor.comp_obj] at hnatg
   slice_rhs 1 2 => rw [hnatg]
   have hphii2 := (ModuleCat.restrictScalars.{max v uR uA uRp}
@@ -473,3 +474,4 @@ theorem derivedBaseChangeSquareIso_mate_eq' :
 end Dualizing
 
 end
+end Stacks

@@ -71,7 +71,7 @@ tag records this.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction StrictlyPerfect
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedProjectionFormula (projectionFormulaMap)
 open Stacks.Cohomology.DerivedSectionsLeray
@@ -170,7 +170,7 @@ The first two fields are the source's assumptions, in the shape
 `Stacks.Cohomology.PerfectPushforward` states them. The last two are **carried, not derived**. -/
 structure ExtProjectionInput [LocallyOfFiniteType f] where
   /-- `E` is a perfect object of `D(𝒪_X)`, as in [Stacks, Tag 0DJQ]. -/
-  isPerfect : RingedSpace.IsPerfect (X := X.toRingedSpace) E
+  isPerfect : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E
   /-- `𝒢` is a bounded complex of coherent `𝒪_X`-modules, flat over `S`, with support proper
   over `S`, as in [Stacks, Tag 0DJQ]. -/
   flatProperSupport : PerfectPushforward.FlatProperSupportComplex f G

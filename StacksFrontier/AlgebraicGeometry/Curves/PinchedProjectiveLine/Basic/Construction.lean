@@ -47,28 +47,30 @@ projective line over `K`. All declarations except the general `eqToHom` lemma
 `AlgebraicGeometry.exists_pinchedProjectiveLine`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
 /-- `LocallyOfFiniteType` is local at the source. The instance is reconstructed by hand because
 the generic `HasRingHomProperty` instance leaves the ring-hom property undetermined. -/
 private theorem isZariskiLocalAtSource_locallyOfFiniteType :
-    IsZariskiLocalAtSource @LocallyOfFiniteType :=
-  HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+    AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.LocallyOfFiniteType :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
 
 attribute [local instance] isZariskiLocalAtSource_locallyOfFiniteType
 
 /-- `LocallyQuasiFinite` is local at the source, for the same reason. -/
 private theorem isZariskiLocalAtSource_locallyQuasiFinite :
-    IsZariskiLocalAtSource @LocallyQuasiFinite :=
-  HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.QuasiFinite)
+    AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.LocallyQuasiFinite :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.QuasiFinite)
 
 attribute [local instance] isZariskiLocalAtSource_locallyQuasiFinite
 
@@ -81,12 +83,12 @@ theorem eqToHom_comp_comp_eqToHom_trans {C : Type*} [Category C] {X Y Z W : C}
   simp
 
 open scoped Classical in
-private noncomputable def pinchedGluingData' : CategoryTheory.GlueData' Scheme.{u} where
+private noncomputable def pinchedGluingData' : CategoryTheory.GlueData' AlgebraicGeometry.Scheme.{u} where
   J := ULift.{u} Bool
   U i := match i with
-    | ⟨false⟩ => Spec (.of (pinchedPolynomialRing k K))
-    | ⟨true⟩ => Spec (.of (Polynomial K))
-  V _ _ _ := Spec (.of (LaurentPolynomial K))
+    | ⟨false⟩ => AlgebraicGeometry.Spec (.of (pinchedPolynomialRing k K))
+    | ⟨true⟩ => AlgebraicGeometry.Spec (.of (Polynomial K))
+  V _ _ _ := AlgebraicGeometry.Spec (.of (LaurentPolynomial K))
   f i _ _ := match i with
     | ⟨false⟩ => pinchedPuncturedChart k K
     | ⟨true⟩ => projectiveLinePuncturedChart K
@@ -125,23 +127,23 @@ private noncomputable def pinchedGluingData' : CategoryTheory.GlueData' Scheme.{
     all_goals first | exact (hij rfl).elim | exact (hik rfl).elim | exact (hjk rfl).elim
 
 private theorem pinchedGluingData'_f_open (i j : (pinchedGluingData' k K).J)
-    (h : i ≠ j) : IsOpenImmersion ((pinchedGluingData' k K).f i j h) := by
+    (h : i ≠ j) : AlgebraicGeometry.IsOpenImmersion ((pinchedGluingData' k K).f i j h) := by
   obtain ⟨i⟩ := i
   obtain ⟨j⟩ := j
   cases i <;> cases j
   · exact (h rfl).elim
   · exact isOpenImmersion_pinchedPuncturedChart k K
-  · change IsOpenImmersion
+  · change AlgebraicGeometry.IsOpenImmersion
       (projectiveLinePuncturedChart K)
     infer_instance
   · exact (h rfl).elim
 
 open scoped Classical in
-private noncomputable def pinchedGluingData : Scheme.GlueData.{u} where
+private noncomputable def pinchedGluingData : AlgebraicGeometry.Scheme.GlueData.{u} where
   toGlueData := CategoryTheory.GlueData.ofGlueData' (pinchedGluingData' k K)
   f_open := by
     intro i j
-    change IsOpenImmersion ((pinchedGluingData' k K).f' i j)
+    change AlgebraicGeometry.IsOpenImmersion ((pinchedGluingData' k K).f' i j)
     by_cases hij : i = j
     · subst j
       dsimp only [CategoryTheory.GlueData'.f']
@@ -149,7 +151,7 @@ private noncomputable def pinchedGluingData : Scheme.GlueData.{u} where
     · dsimp only [CategoryTheory.GlueData'.f']
       split_ifs with h
       · exact (hij h).elim
-      · let : IsOpenImmersion ((pinchedGluingData' k K).f i j h) :=
+      · let : AlgebraicGeometry.IsOpenImmersion ((pinchedGluingData' k K).f i j h) :=
           pinchedGluingData'_f_open k K i j h
         infer_instance
 
@@ -157,35 +159,35 @@ private abbrev pinchedIndexA : ULift.{u} Bool := ULift.up false
 
 private abbrev pinchedIndexB : ULift.{u} Bool := ULift.up true
 
-private abbrev pinchedCurve : Scheme.{u} := (pinchedGluingData k K).glued
+private abbrev pinchedCurve : AlgebraicGeometry.Scheme.{u} := (pinchedGluingData k K).glued
 
-private abbrev pinchedChartA : Spec (.of (pinchedPolynomialRing k K)) ⟶ pinchedCurve k K :=
+private abbrev pinchedChartA : AlgebraicGeometry.Spec (.of (pinchedPolynomialRing k K)) ⟶ pinchedCurve k K :=
   (pinchedGluingData k K).ι (pinchedIndexA)
 
-private abbrev pinchedChartB : Spec (.of (Polynomial K)) ⟶ pinchedCurve k K :=
+private abbrev pinchedChartB : AlgebraicGeometry.Spec (.of (Polynomial K)) ⟶ pinchedCurve k K :=
   (pinchedGluingData k K).ι (pinchedIndexB)
 
 private theorem pinchedOverlap_type :
     (pinchedGluingData k K).V
-      (pinchedIndexA, pinchedIndexB) = Spec (.of (LaurentPolynomial K)) := by
+      (pinchedIndexA, pinchedIndexB) = AlgebraicGeometry.Spec (.of (LaurentPolynomial K)) := by
   dsimp [pinchedGluingData, CategoryTheory.GlueData.ofGlueData',
     pinchedGluingData', pinchedIndexA, pinchedIndexB]
   simp
 
 private theorem pinchedOverlap_type_symm :
     (pinchedGluingData k K).V
-      (pinchedIndexB, pinchedIndexA) = Spec (.of (LaurentPolynomial K)) := by
+      (pinchedIndexB, pinchedIndexA) = AlgebraicGeometry.Spec (.of (LaurentPolynomial K)) := by
   dsimp [pinchedGluingData, CategoryTheory.GlueData.ofGlueData',
     pinchedGluingData', pinchedIndexA, pinchedIndexB]
   simp
 
 private noncomputable def pinchedOverlapIsoA :
     (pinchedGluingData k K).V (pinchedIndexA, pinchedIndexB) ≅
-      Spec (.of (LaurentPolynomial K)) := eqToIso (pinchedOverlap_type k K)
+      AlgebraicGeometry.Spec (.of (LaurentPolynomial K)) := eqToIso (pinchedOverlap_type k K)
 
 private noncomputable def pinchedOverlapIsoB :
     (pinchedGluingData k K).V (pinchedIndexB, pinchedIndexA) ≅
-      Spec (.of (LaurentPolynomial K)) := eqToIso (pinchedOverlap_type_symm k K)
+      AlgebraicGeometry.Spec (.of (LaurentPolynomial K)) := eqToIso (pinchedOverlap_type_symm k K)
 
 private theorem pinchedOverlap_f_A :
     (pinchedGluingData k K).f (pinchedIndexA) (pinchedIndexB) =
@@ -302,7 +304,7 @@ private theorem pinchedCharts_lift_isIso :
 
 /-- The compatibility condition of a family of maps out of the charts of a two-chart glue datum
 only needs to be checked for the two ordered pairs of distinct charts. -/
-private theorem glueData_compat_of_two {D : Scheme.GlueData.{u}} {Y : Scheme.{u}}
+private theorem glueData_compat_of_two {D : AlgebraicGeometry.Scheme.GlueData.{u}} {Y : AlgebraicGeometry.Scheme.{u}}
     (g : ∀ i, D.U i ⟶ Y) (a b : D.J) (hJ : ∀ i, i = a ∨ i = b)
     (hab : D.f a b ≫ g a = D.t a b ≫ D.f b a ≫ g b)
     (hba : D.f b a ≫ g b = D.t b a ≫ D.f a b ≫ g a) (ij : D.J × D.J) :
@@ -311,16 +313,16 @@ private theorem glueData_compat_of_two {D : Scheme.GlueData.{u}} {Y : Scheme.{u}
   rcases hJ i with rfl | rfl <;> rcases hJ j with rfl | rfl <;> first | assumption | simp
 
 private noncomputable def pinchedStructureMorphism :
-    { f : pinchedCurve k K ⟶ Spec (.of k) //
+    { f : pinchedCurve k K ⟶ AlgebraicGeometry.Spec (.of k) //
       pinchedChartA k K ≫ f =
-        Spec.map (CommRingCat.ofHom (pinchedPolynomialConstant k K)) ∧
-      pinchedChartB k K ≫ f = Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (pinchedPolynomialConstant k K)) ∧
+      pinchedChartB k K ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         ((Polynomial.C : K →+* Polynomial K).comp (algebraMap k K))) } := by
   let D := pinchedGluingData k K
-  let g : ∀ i : D.J, D.U i ⟶ Spec (.of k) := fun ⟨i⟩ =>
+  let g : ∀ i : D.J, D.U i ⟶ AlgebraicGeometry.Spec (.of k) := fun ⟨i⟩ =>
     match i with
-    | false => Spec.map (CommRingCat.ofHom (pinchedPolynomialConstant k K))
-    | true => Spec.map (CommRingCat.ofHom
+    | false => AlgebraicGeometry.Spec.map (CommRingCat.ofHom (pinchedPolynomialConstant k K))
+    | true => AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         ((Polynomial.C : K →+* Polynomial K).comp (algebraMap k K)))
   have hg : ∀ a : D.J × D.J,
       D.f a.1 a.2 ≫ g a.1 = D.t a.1 a.2 ≫ D.f a.2 a.1 ≫ g a.2 := by
@@ -328,24 +330,24 @@ private noncomputable def pinchedStructureMorphism :
       (by rintro ⟨_ | _⟩ <;> [exact .inl rfl; exact .inr rfl]) ?_ ?_
     · simp only [pinchedGluingData, pinchedGluingData', ne_eq, pinchedPuncturedChart,
         projectiveLinePuncturedChart, projectiveLineInversionIso, Functor.mapIso_hom,
-        Scheme.Spec_map, Functor.mapIso_inv, GlueData.ofGlueData', dite_eq_ite, GlueData'.f',
+        AlgebraicGeometry.Scheme.Spec_map, Functor.mapIso_inv, GlueData.ofGlueData', dite_eq_ite, GlueData'.f',
         ULift.up.injEq, Bool.false_eq_true, ↓reduceDIte, CommRingCat.ofHom_comp,
-        Category.assoc, ← Spec.map_comp, Bool.true_eq_false, Iso.op_hom,
+        Category.assoc, ← AlgebraicGeometry.Spec.map_comp, Bool.true_eq_false, Iso.op_hom,
         RingEquiv.toCommRingCatIso_hom, AlgEquiv.toRingEquiv_toRingHom, Quiver.Hom.unop_op,
         eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, eqToHom_comp_iff, D, g]
-      apply Spec.map_inj.mpr
+      apply AlgebraicGeometry.Spec.map_inj.mpr
       ext a
       simp [pinchedPolynomialConstant, pinchedToLaurent, Polynomial.toLaurent_C,
         LaurentPolynomial.invert_C]
     · simp only [pinchedGluingData, pinchedGluingData', ne_eq, pinchedPuncturedChart,
         projectiveLinePuncturedChart, projectiveLineInversionIso, Functor.mapIso_hom,
-        Scheme.Spec_map, Functor.mapIso_inv, GlueData.ofGlueData', dite_eq_ite, GlueData'.f',
+        AlgebraicGeometry.Scheme.Spec_map, Functor.mapIso_inv, GlueData.ofGlueData', dite_eq_ite, GlueData'.f',
         ULift.up.injEq, Bool.true_eq_false, ↓reduceDIte, CommRingCat.ofHom_comp,
-        Category.assoc, ← Spec.map_comp, Bool.false_eq_true, Iso.op_inv,
+        Category.assoc, ← AlgebraicGeometry.Spec.map_comp, Bool.false_eq_true, Iso.op_inv,
         RingEquiv.toCommRingCatIso_inv, RingEquiv.symm_mk, AlgEquiv.toEquiv_eq_coe,
         AlgEquiv.symm_toEquiv_eq_symm, LaurentPolynomial.invert_symm, Quiver.Hom.unop_op,
         eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, eqToHom_comp_iff, D, g]
-      apply Spec.map_inj.mpr
+      apply AlgebraicGeometry.Spec.map_inj.mpr
       ext a
       simp [pinchedPolynomialConstant, pinchedToLaurent, Polynomial.toLaurent_C,
         LaurentPolynomial.invert_C]
@@ -353,8 +355,8 @@ private noncomputable def pinchedStructureMorphism :
   · exact Multicoequalizer.π_desc (I := D.toGlueData.diagram) _ _ _ pinchedIndexA
   · exact Multicoequalizer.π_desc (I := D.toGlueData.diagram) _ _ _ pinchedIndexB
 
-private noncomputable def projectiveLineDesc {Y : Scheme.{u}}
-    (a b : Spec (.of (Polynomial K)) ⟶ Y)
+private noncomputable def projectiveLineDesc {Y : AlgebraicGeometry.Scheme.{u}}
+    (a b : AlgebraicGeometry.Spec (.of (Polynomial K)) ⟶ Y)
     (hab : projectiveLinePuncturedChart K ≫ a =
       (projectiveLineInversionIso K).hom ≫
         projectiveLinePuncturedChart K ≫ b) :
@@ -398,3 +400,4 @@ private noncomputable def pinchedNormalizationMorphism :
 end AlgebraicGeometry
 
 end
+end Stacks

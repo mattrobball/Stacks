@@ -43,20 +43,22 @@ property.  This file carries out the proof of the source that some `X_i` has it:
 * [Stacks Project, Tag 0GV1](https://stacks.math.columbia.edu/tag/0GV1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 variable (hSize : #I < B.cutoff.ord.cof)
@@ -78,8 +80,8 @@ noncomputable abbrev limitModulePullbackSystem :
   pbL j := modulePullback B S hS (limitProjection B S hS D hSize hHomSize hD hAffine j)
   comp e :=
     modulePullbackTriangle B S hS (limitProjection_comp B S hS D hSize hHomSize hD hAffine e)
-  P _ M := M.IsFinitePresentationOnSite
-  PL M := M.IsFinitePresentationOnSite
+  P _ M := (SheafOfModules.IsFinitePresentationOnSite M)
+  PL M := (SheafOfModules.IsFinitePresentationOnSite M)
 
 /-- The abelian structure on modules, pinned at the universes in use. -/
 noncomputable local instance (priority := high) abelianModules_limitHard
@@ -125,7 +127,7 @@ theorem exists_stage_hasResolutionProperty_of_inputs
     (hsit : ∀ (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.obj)
         (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj),
       ∃ sit : ResolutionPropertyDescentSituation B S hS hZ X hqc hqs,
-        (pushforwardStructureModule B S hS (πHom B S hS hZ sit)).IsFinitePresentationOnSite)
+        (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureModule B S hS (πHom B S hS hZ sit))))
     (hres : HasResolutionProperty.{u, u} B S hS
       (limitAlgebraicSpace B S hS D hSize hHomSize hD hAffine).obj
       (limitAlgebraicSpace B S hS D hSize hHomSize hD hAffine).property) :
@@ -188,3 +190,4 @@ theorem exists_stage_hasResolutionProperty_of_inputs
 end AlgebraicGeometry.Space
 
 end
+end Stacks

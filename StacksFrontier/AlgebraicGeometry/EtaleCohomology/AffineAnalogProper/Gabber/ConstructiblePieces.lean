@@ -36,8 +36,8 @@ basic opens suffice by quasi-compactness.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -50,36 +50,36 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] hasExt_sheaf_smallEtale_succ
 
 /-- **Finite local constancy on a reduced immersed subscheme inside a stratum.** -/
-theorem isFiniteLocallyConstant_etaleAbelianInverseImage_of_isImmersion (B : BigEtaleSite.{u})
+theorem isFiniteLocallyConstant_etaleAbelianInverseImage_of_isImmersion (B : AlgebraicGeometry.BigEtaleSite.{u})
     (X : B.Scheme) {V : Scheme.{u}} (F : Sheaf X.obj.smallEtaleTopology AddCommGrpCat.{u + 1})
-    (s : ConstructibleStratification B X ⊤)
+    (s : AlgebraicGeometry.ConstructibleStratification B X ⊤)
     (hs : ∀ i, ConstantSheaf.IsFiniteLocallyConstant
-      (SmallEtale.topology B (s.piece i).obj (s.piece i).property)
+      (AlgebraicGeometry.SmallEtale.topology B (s.piece i).obj (s.piece i).property)
       (((AlgebraicGeometry.smallEtaleBaseChange B (s.inclusion i)).sheafPullback
         AddCommGrpCat.{u + 1}
-        (SmallEtale.topology B X.obj X.property)
-        (SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj
-          ((SmallEtale.sheafEquiv B X.obj X.property AddCommGrpCat.{u + 1}).inverse.obj F)))
-    (j : V ⟶ X.obj) [IsImmersion j] [IsReduced V] (t : Fin s.n)
+        (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        (AlgebraicGeometry.SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property AddCommGrpCat.{u + 1}).inverse.obj F)))
+    (j : V ⟶ X.obj) [IsImmersion j] [AlgebraicGeometry.IsReduced V] (t : Fin s.n)
     (ht : Set.range j.base ⊆ Set.range (B.inclusion.map (s.inclusion t)).base) :
     ConstantSheaf.IsFiniteLocallyConstant V.smallEtaleTopology
       ((etaleAbelianInverseImage.{u, 0} j).obj F) := by
   have hV : B.Contains V :=
-    Scheme.size_lt_of_mono_of_isStrongPrelimit B.cutoff_isStrongPrelimit j X.property
+    AlgebraicGeometry.Scheme.size_lt_of_mono_of_isStrongPrelimit B.cutoff_isStrongPrelimit j X.property
   have := s.isImmersion t
-  obtain ⟨g, hg⟩ := Scheme.exists_comp_eq_of_isImmersion_of_isReduced
+  obtain ⟨g, hg⟩ := AlgebraicGeometry.Scheme.exists_comp_eq_of_isImmersion_of_isReduced
     (B.inclusion.map (s.inclusion t)) j ht
   let gB : B.obj V hV ⟶ s.piece t := ObjectProperty.homMk g
   let jB : B.obj V hV ⟶ X := ObjectProperty.homMk j
   have hgB : gB ≫ s.inclusion t = jB := by
     ext1
     exact hg
-  have hB := isFiniteLocallyConstant_smallEtaleSheafPullback_comp B AddCommGrpCat.{u + 1}
+  have hB := AlgebraicGeometry.isFiniteLocallyConstant_smallEtaleSheafPullback_comp B AddCommGrpCat.{u + 1}
     (s.inclusion t) gB _ (hs t)
   rw [hgB] at hB
-  rw [SmallEtale.isFiniteLocallyConstant_abelian_iff_toEtaleSite B V hV]
+  rw [AlgebraicGeometry.SmallEtale.isFiniteLocallyConstant_abelian_iff_toEtaleSite B V hV]
   exact ConstantSheaf.isFiniteLocallyConstant_congr _
-    ((SmallEtale.restrictionPullbackBaseChangeIso B AddCommGrpCat.{u + 1} jB
+    ((AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChangeIso B AddCommGrpCat.{u + 1} jB
       (etaleAbelianInverseImageDirectImageAdj.{u, 0} (B.inclusion.map jB))
       (Functor.sheafAdjunctionContinuous _ _ _ _)).app F) (hF := hB)
 
@@ -115,11 +115,11 @@ instance (L : List C) (g : C) : IsImmersion (cellImmersion L g) := by
   infer_instance
 
 /-- The quotient of `C` by the radical ideal `cellIdeal L` is reduced. -/
-instance (L : List C) : IsReduced (C ⧸ cellIdeal L) :=
+instance (L : List C) : _root_.IsReduced (C ⧸ cellIdeal L) :=
   (Ideal.isRadical_iff_quotient_reduced _).mp (Ideal.radical_isRadical _)
 
 /-- The scheme `Spec (cellRing L g)` is reduced. -/
-instance (L : List C) (g : C) : IsReduced (Spec (.of (cellRing L g))) := inferInstance
+instance (L : List C) (g : C) : AlgebraicGeometry.IsReduced (Spec (.of (cellRing L g))) := inferInstance
 
 /-- If `C` is absolutely integrally closed, then so is `cellRing L g`. -/
 theorem isAbsolutelyIntegrallyClosed_cellRing (hC : IsAbsolutelyIntegrallyClosed C)
@@ -215,7 +215,7 @@ theorem isConstantOnSet_cellSet_mul_of_iso (L : List C) (g c : C)
     obtain ⟨z, rfl⟩ := (range_cellImmersion L g).superset hxL
     exact ⟨⟨z, hO z fun h => hxc ((cellImmersion_base_mem_iff).mpr h)⟩, rfl⟩
   obtain ⟨ι', hι'⟩ :=
-    Scheme.exists_comp_eq_of_isImmersion_of_isReduced (O.ι ≫ cellImmersion L g) ι hrange
+    AlgebraicGeometry.Scheme.exists_comp_eq_of_isImmersion_of_isReduced (O.ι ≫ cellImmersion L g) ι hrange
   obtain ⟨e⟩ := e
   exact ⟨(etaleAbelianInverseImageCompIso'.{u, 0} ι' (O.ι ≫ cellImmersion L g) ι
       hι'.symm).app G ≪≫
@@ -293,8 +293,8 @@ theorem exists_goodPieces_of_isConstructibleOnEveryBigSite (hC : IsAbsolutelyInt
     (hG : IsConstructibleOnEveryBigSite G) :
     ∃ pieces, GoodPieces G pieces ∧ ∀ x : Spec (.of C), ∃ p ∈ pieces, x ∈ cellSet p.1 p.2.1 := by
   classical
-  let B := BigEtaleSite.containing (Spec (.of C))
-  have hX : B.Contains (Spec (.of C)) := BigEtaleSite.contains_containing _
+  let B := AlgebraicGeometry.BigEtaleSite.containing (Spec (.of C))
+  have hX : B.Contains (Spec (.of C)) := AlgebraicGeometry.BigEtaleSite.contains_containing _
   obtain ⟨s, hs⟩ := hG B hX ⟨⊤, isAffineOpen_top _⟩
   let S : Fin s.n → Set (Spec (.of C)) :=
     fun t => Set.range (B.inclusion.map (s.inclusion t)).base

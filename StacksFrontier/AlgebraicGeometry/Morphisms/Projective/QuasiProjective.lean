@@ -39,15 +39,17 @@ of that definition.
 * [Stacks Project, Tag 0B8L](https://stacks.math.columbia.edu/tag/0B8L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The two spellings of quasi-projectivity agree: both say that `f` is locally of finite type,
 quasi-compact, and carries an invertible module ample relative to it, the relative ampleness
@@ -76,3 +78,4 @@ theorem IsProjectiveMorphism.isQuasiProjective {f : X ⟶ S} (hf : IsProjectiveM
 end AlgebraicGeometry
 
 end
+end Stacks

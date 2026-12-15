@@ -36,6 +36,7 @@ structure morphism, and `B`-linearity is then checked on pure tensors.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -292,3 +293,4 @@ end Projective
 end AdequateFunctor
 
 end
+end Stacks

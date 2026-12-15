@@ -94,20 +94,23 @@ search does not use.
 * [Stacks Project, Tag 026F](https://stacks.math.columbia.edu/tag/026F)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂
 
 namespace Functor.TwoYoneda
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 variable {p : 𝒳 ⥤ 𝒞} {U₀ : 𝒞}
-  {G : BasedCategory.ofFunctor (Over.forget U₀) ⥤ᵇ BasedCategory.ofFunctor p}
+  {G : CategoryTheory.BasedCategory.ofFunctor (CategoryTheory.Over.forget U₀) ⥤ᵇ CategoryTheory.BasedCategory.ofFunctor p}
 
 /-! ### The restriction morphisms of a functor on a slice -/
 
@@ -115,19 +118,19 @@ variable {p : 𝒳 ⥤ 𝒞} {U₀ : 𝒞}
 image of the arrow `(Z', γ ≫ ε) ⟶ (Z, ε)` of the slice given by `γ`. -/
 def sliceRestrict {Z Z' : 𝒞} (ε : Z ⟶ U₀) (γ : Z' ⟶ Z) :
     (sliceObjFiber p (γ ≫ ε) G).val ⟶ (sliceObjFiber p ε G).val :=
-  G.map (Over.homMk γ : (Over.mk (γ ≫ ε) : Over U₀) ⟶ Over.mk ε)
+  G.map (CategoryTheory.Over.homMk γ : (CategoryTheory.Over.mk (γ ≫ ε) : CategoryTheory.Over U₀) ⟶ CategoryTheory.Over.mk ε)
 
 /-- The restriction morphism lies over `γ`. -/
 lemma isHomLift_sliceRestrict {Z Z' : 𝒞} (ε : Z ⟶ U₀) (γ : Z' ⟶ Z) :
     p.IsHomLift γ (sliceRestrict (G := G) ε γ) := by
-  let φ : (Over.mk (γ ≫ ε) : Over U₀) ⟶ Over.mk ε := Over.homMk γ
-  have : (BasedCategory.ofFunctor (Over.forget U₀)).p.IsHomLift γ φ :=
-    IsHomLift.map (p := Over.forget U₀) φ
-  exact BasedFunctor.preserves_isHomLift G γ φ
+  let φ : (CategoryTheory.Over.mk (γ ≫ ε) : CategoryTheory.Over U₀) ⟶ CategoryTheory.Over.mk ε := CategoryTheory.Over.homMk γ
+  have : (CategoryTheory.BasedCategory.ofFunctor (CategoryTheory.Over.forget U₀)).p.IsHomLift γ φ :=
+    CategoryTheory.Functor.IsHomLift.map (p := CategoryTheory.Over.forget U₀) φ
+  exact CategoryTheory.BasedFunctor.preserves_isHomLift G γ φ
 
 /-- The restriction morphism is a cartesian lift of `γ`: in a category fibred in groupoids every
 morphism lying over an arrow of the base is strongly cartesian. -/
-lemma isCartesian_sliceRestrict (hp : p.IsFiberedInGroupoids) {Z Z' : 𝒞} (ε : Z ⟶ U₀)
+lemma isCartesian_sliceRestrict (hp : (IsFiberedInGroupoids p)) {Z Z' : 𝒞} (ε : Z ⟶ U₀)
     (γ : Z' ⟶ Z) : p.IsCartesian γ (sliceRestrict (G := G) ε γ) := by
   have := isHomLift_sliceRestrict (G := G) ε γ
   have := hp.isStronglyCartesian_homLift γ (sliceRestrict (G := G) ε γ)
@@ -135,60 +138,60 @@ lemma isCartesian_sliceRestrict (hp : p.IsFiberedInGroupoids) {Z Z' : 𝒞} (ε 
 
 /-- **The chosen pullback along `γ` of the value of `G` at `(Z, ε)`, compared with the value of `G`
 at `(Z', γ ≫ ε)`**: both carry a cartesian morphism over `γ` to the first value. -/
-noncomputable def sliceRestrictIso [p.IsPreFibered] (hp : p.IsFiberedInGroupoids) {Z Z' : 𝒞}
+noncomputable def sliceRestrictIso [p.IsPreFibered] (hp : (IsFiberedInGroupoids p)) {Z Z' : 𝒞}
     (ε : Z ⟶ U₀) (γ : Z' ⟶ Z) :
     pullbackFiber p (sliceObjFiber p ε G) γ ≅ sliceObjFiber p (γ ≫ ε) G :=
-  fiberIsoOfCartesian γ (IsPreFibered.pullbackMap (sliceObjFiber p ε G).property γ)
-    (sliceRestrict (G := G) ε γ) (IsPreFibered.pullbackMap.IsCartesian _ _)
+  fiberIsoOfCartesian γ (CategoryTheory.Functor.IsPreFibered.pullbackMap (sliceObjFiber p ε G).property γ)
+    (sliceRestrict (G := G) ε γ) (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian _ _)
     (isCartesian_sliceRestrict hp ε γ)
 
 /-- The comparison followed by the restriction morphism is the chosen cartesian lift. -/
 @[reassoc]
-lemma sliceRestrictIso_hom_fac [p.IsPreFibered] (hp : p.IsFiberedInGroupoids) {Z Z' : 𝒞}
+lemma sliceRestrictIso_hom_fac [p.IsPreFibered] (hp : (IsFiberedInGroupoids p)) {Z Z' : 𝒞}
     (ε : Z ⟶ U₀) (γ : Z' ⟶ Z) :
-    Fiber.fiberInclusion.map (sliceRestrictIso (G := G) hp ε γ).hom ≫
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (sliceRestrictIso (G := G) hp ε γ).hom ≫
         sliceRestrict (G := G) ε γ =
-      IsPreFibered.pullbackMap (sliceObjFiber p ε G).property γ :=
+      CategoryTheory.Functor.IsPreFibered.pullbackMap (sliceObjFiber p ε G).property γ :=
   fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
 /-- The inverse comparison followed by the chosen cartesian lift is the restriction morphism. -/
 @[reassoc]
-lemma sliceRestrictIso_inv_fac [p.IsPreFibered] (hp : p.IsFiberedInGroupoids) {Z Z' : 𝒞}
+lemma sliceRestrictIso_inv_fac [p.IsPreFibered] (hp : (IsFiberedInGroupoids p)) {Z Z' : 𝒞}
     (ε : Z ⟶ U₀) (γ : Z' ⟶ Z) :
-    Fiber.fiberInclusion.map (sliceRestrictIso (G := G) hp ε γ).inv ≫
-        IsPreFibered.pullbackMap (sliceObjFiber p ε G).property γ = sliceRestrict (G := G) ε γ :=
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (sliceRestrictIso (G := G) hp ε γ).inv ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (sliceObjFiber p ε G).property γ = sliceRestrict (G := G) ε γ :=
   fiberIsoOfCartesian_inv_fac _ _ _ _ _
 
 /-- Three composable morphisms of a fibre, mapped into the total category, whose composite with a
 morphism `s` is computed by successively rewriting the last morphism. -/
 private theorem fiberInclusion_map_comp_comp_comp_eq {Z : 𝒞} {A B C D : p.Fiber Z} {V : 𝒳}
     {a : A ⟶ B} {b : B ⟶ C} {c : C ⟶ D} {s : D.val ⟶ V} {X : C.val ⟶ V} {Y : B.val ⟶ V}
-    {w : A.val ⟶ V} (hc : Fiber.fiberInclusion.map c ≫ s = X)
-    (hb : Fiber.fiberInclusion.map b ≫ X = Y) (ha : Fiber.fiberInclusion.map a ≫ Y = w) :
-    Fiber.fiberInclusion.map (a ≫ b ≫ c) ≫ s = w := by
-  rw [Functor.map_comp, Functor.map_comp]
-  erw [Category.assoc, Category.assoc, hc, hb, ha]
+    {w : A.val ⟶ V} (hc : CategoryTheory.Functor.Fiber.fiberInclusion.map c ≫ s = X)
+    (hb : CategoryTheory.Functor.Fiber.fiberInclusion.map b ≫ X = Y) (ha : CategoryTheory.Functor.Fiber.fiberInclusion.map a ≫ Y = w) :
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (a ≫ b ≫ c) ≫ s = w := by
+  rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp]
+  erw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hc, hb, ha]
 
 /-- **The base change along `γ` of a morphism of the values of `G`, read through the comparison
 isomorphisms, commutes with the restriction morphisms along `γ`.** -/
-lemma sliceRestrictIso_conj_sq [p.IsPreFibered] (hp : p.IsFiberedInGroupoids) {Z Z' : 𝒞}
+lemma sliceRestrictIso_conj_sq [p.IsPreFibered] (hp : (IsFiberedInGroupoids p)) {Z Z' : 𝒞}
     (ε ε' : Z ⟶ U₀) (γ : Z' ⟶ Z) (η : sliceObjFiber p ε G ⟶ sliceObjFiber p ε' G) :
-    Fiber.fiberInclusion.map ((sliceRestrictIso (G := G) hp ε γ).inv ≫
+    CategoryTheory.Functor.Fiber.fiberInclusion.map ((sliceRestrictIso (G := G) hp ε γ).inv ≫
           pullbackFiberHom η γ ≫ (sliceRestrictIso (G := G) hp ε' γ).hom) ≫
         sliceRestrict (G := G) ε' γ =
-      sliceRestrict (G := G) ε γ ≫ Fiber.fiberInclusion.map η :=
+      sliceRestrict (G := G) ε γ ≫ CategoryTheory.Functor.Fiber.fiberInclusion.map η :=
   fiberInclusion_map_comp_comp_comp_eq (sliceRestrictIso_hom_fac hp ε' γ)
     (pullbackFiberHom_fac η γ)
-    ((Category.assoc _ _ _).symm.trans (sliceRestrictIso_inv_fac_assoc hp ε γ _))
+    ((CategoryTheory.Category.assoc _ _ _).symm.trans (sliceRestrictIso_inv_fac_assoc hp ε γ _))
 
 /-- **A morphism of the values of `G` commuting with the restriction morphisms is the base change
 of the one it commutes with**, read through the comparison isomorphisms. Both sides are pinned
 down by their composite with the restriction morphism out of the target. -/
-lemma sliceRestrictIso_conj [p.IsPreFibered] (hp : p.IsFiberedInGroupoids) {Z Z' : 𝒞}
+lemma sliceRestrictIso_conj [p.IsPreFibered] (hp : (IsFiberedInGroupoids p)) {Z Z' : 𝒞}
     (ε ε' : Z ⟶ U₀) (γ : Z' ⟶ Z) (η : sliceObjFiber p ε G ⟶ sliceObjFiber p ε' G)
     (η' : sliceObjFiber p (γ ≫ ε) G ⟶ sliceObjFiber p (γ ≫ ε') G)
-    (hsq : Fiber.fiberInclusion.map η' ≫ sliceRestrict (G := G) ε' γ =
-      sliceRestrict (G := G) ε γ ≫ Fiber.fiberInclusion.map η) :
+    (hsq : CategoryTheory.Functor.Fiber.fiberInclusion.map η' ≫ sliceRestrict (G := G) ε' γ =
+      sliceRestrict (G := G) ε γ ≫ CategoryTheory.Functor.Fiber.fiberInclusion.map η) :
     (sliceRestrictIso (G := G) hp ε γ).inv ≫ pullbackFiberHom η γ ≫
         (sliceRestrictIso (G := G) hp ε' γ).hom = η' :=
   fiber_hom_ext_of_cartesian γ (sliceRestrict (G := G) ε' γ)
@@ -203,28 +206,28 @@ with `ξ`. -/
 noncomputable def sliceToPoint {ξ : p.Fiber U₀}
     (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) {Z : 𝒞} (ε : Z ⟶ U₀) :
     (sliceObjFiber p ε G).val ⟶ ξ.val :=
-  G.map (sliceToTerminal ε) ≫ Fiber.fiberInclusion.map e.hom
+  G.map (sliceToTerminal ε) ≫ CategoryTheory.Functor.Fiber.fiberInclusion.map e.hom
 
 /-- `CategoryTheory.Functor.TwoYoneda.sliceToPoint` lies over `ε`. -/
 lemma isHomLift_sliceToPoint {ξ : p.Fiber U₀}
     (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) {Z : 𝒞} (ε : Z ⟶ U₀) :
     p.IsHomLift ε (sliceToPoint e ε) :=
   have h0 : p.IsHomLift ε (G.map (sliceToTerminal ε)) :=
-    Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal p U₀ G (Over.mk ε)
-  have h1 : p.IsHomLift (𝟙 U₀) (Fiber.fiberInclusion.map e.hom) := e.hom.property
-  @IsHomLift.comp_lift_id_right' _ _ _ _ p _ _ _ _ _ ε (G.map (sliceToTerminal ε)) h0 U₀
-    (Fiber.fiberInclusion.map e.hom) h1
+    Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal p U₀ G (CategoryTheory.Over.mk ε)
+  have h1 : p.IsHomLift (𝟙 U₀) (CategoryTheory.Functor.Fiber.fiberInclusion.map e.hom) := e.hom.property
+  @CategoryTheory.IsHomLift.comp_lift_id_right' _ _ _ _ p _ _ _ _ _ ε (G.map (sliceToTerminal ε)) h0 U₀
+    (CategoryTheory.Functor.Fiber.fiberInclusion.map e.hom) h1
 
 /-- `CategoryTheory.Functor.TwoYoneda.sliceToPoint` is a strongly cartesian lift of `ε`: in a
 category fibred in groupoids every morphism lying over an arrow of the base is. -/
-lemma isStronglyCartesian_sliceToPoint (hp : p.IsFiberedInGroupoids) {ξ : p.Fiber U₀}
+lemma isStronglyCartesian_sliceToPoint (hp : (IsFiberedInGroupoids p)) {ξ : p.Fiber U₀}
     (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) {Z : 𝒞} (ε : Z ⟶ U₀) :
     p.IsStronglyCartesian ε (sliceToPoint e ε) :=
   have := isHomLift_sliceToPoint e ε
   hp.isStronglyCartesian_homLift ε (sliceToPoint e ε)
 
 /-- `CategoryTheory.Functor.TwoYoneda.sliceToPoint` is a cartesian lift of `ε`. -/
-lemma isCartesian_sliceToPoint (hp : p.IsFiberedInGroupoids) {ξ : p.Fiber U₀}
+lemma isCartesian_sliceToPoint (hp : (IsFiberedInGroupoids p)) {ξ : p.Fiber U₀}
     (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) {Z : 𝒞} (ε : Z ⟶ U₀) :
     p.IsCartesian ε (sliceToPoint e ε) := by
   have := isStronglyCartesian_sliceToPoint hp e ε
@@ -236,46 +239,46 @@ the only one there is, so it factors through the arrow given by `γ`. -/
 lemma sliceToPoint_comp {ξ : p.Fiber U₀} (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ)
     {Z Z' : 𝒞} (ε : Z ⟶ U₀) (γ : Z' ⟶ Z) :
     sliceToPoint e (γ ≫ ε) = sliceRestrict (G := G) ε γ ≫ sliceToPoint e ε :=
-  have hfac : (Over.homMk γ : (Over.mk (γ ≫ ε) : Over U₀) ⟶ Over.mk ε) ≫ sliceToTerminal ε =
-      sliceToTerminal (γ ≫ ε) := Over.mkIdTerminal.hom_ext _ _
+  have hfac : (CategoryTheory.Over.homMk γ : (CategoryTheory.Over.mk (γ ≫ ε) : CategoryTheory.Over U₀) ⟶ CategoryTheory.Over.mk ε) ≫ sliceToTerminal ε =
+      sliceToTerminal (γ ≫ ε) := CategoryTheory.Over.mkIdTerminal.hom_ext _ _
   have hmap : G.map (sliceToTerminal (γ ≫ ε)) =
       sliceRestrict (G := G) ε γ ≫ G.map (sliceToTerminal ε) :=
     (congrArg G.toFunctor.map hfac).symm.trans (G.toFunctor.map_comp _ _)
-  (congrArg (fun m => m ≫ Fiber.fiberInclusion.map e.hom) hmap).trans (Category.assoc _ _ _)
+  (congrArg (fun m => m ≫ CategoryTheory.Functor.Fiber.fiberInclusion.map e.hom) hmap).trans (CategoryTheory.Category.assoc _ _ _)
 
 /-! ### The chosen pullback compared with the value of `G` -/
 
 /-- **The chosen pullback of `ξ` along `ε`, compared with the value of `G` at `(Z, ε)`**: both
 carry a cartesian morphism over `ε` to `ξ`. -/
 noncomputable def pullbackFiberSliceIso [p.IsPreFibered] {ξ : p.Fiber U₀}
-    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : p.IsFiberedInGroupoids) {Z : 𝒞}
+    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : (IsFiberedInGroupoids p)) {Z : 𝒞}
     (ε : Z ⟶ U₀) : pullbackFiber p ξ ε ≅ sliceObjFiber p ε G :=
-  fiberIsoOfCartesian ε (IsPreFibered.pullbackMap ξ.property ε) (sliceToPoint e ε)
-    (IsPreFibered.pullbackMap.IsCartesian _ _) (isCartesian_sliceToPoint hp e ε)
+  fiberIsoOfCartesian ε (CategoryTheory.Functor.IsPreFibered.pullbackMap ξ.property ε) (sliceToPoint e ε)
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian _ _) (isCartesian_sliceToPoint hp e ε)
 
 /-- The comparison followed by the cartesian lift `G` supplies is the chosen cartesian lift. -/
 @[reassoc]
 lemma pullbackFiberSliceIso_hom_fac [p.IsPreFibered] {ξ : p.Fiber U₀}
-    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : p.IsFiberedInGroupoids) {Z : 𝒞}
+    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : (IsFiberedInGroupoids p)) {Z : 𝒞}
     (ε : Z ⟶ U₀) :
-    Fiber.fiberInclusion.map (pullbackFiberSliceIso e hp ε).hom ≫ sliceToPoint e ε =
-      IsPreFibered.pullbackMap ξ.property ε :=
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberSliceIso e hp ε).hom ≫ sliceToPoint e ε =
+      CategoryTheory.Functor.IsPreFibered.pullbackMap ξ.property ε :=
   fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
 /-- The inverse comparison followed by the chosen cartesian lift is the lift `G` supplies. -/
 @[reassoc]
 lemma pullbackFiberSliceIso_inv_fac [p.IsPreFibered] {ξ : p.Fiber U₀}
-    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : p.IsFiberedInGroupoids) {Z : 𝒞}
+    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : (IsFiberedInGroupoids p)) {Z : 𝒞}
     (ε : Z ⟶ U₀) :
-    Fiber.fiberInclusion.map (pullbackFiberSliceIso e hp ε).inv ≫
-        IsPreFibered.pullbackMap ξ.property ε = sliceToPoint e ε :=
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberSliceIso e hp ε).inv ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap ξ.property ε = sliceToPoint e ε :=
   fiberIsoOfCartesian_inv_fac _ _ _ _ _
 
 /-- **The two comparisons agree with the contraction of an iterated chosen pullback.** This is the
 identity that turns compatibility of a family with restriction into compatibility of its gluing
 isomorphisms with base change. -/
 lemma pullbackFiberSliceIso_restrict [p.IsFibered] {ξ : p.Fiber U₀}
-    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : p.IsFiberedInGroupoids)
+    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : (IsFiberedInGroupoids p))
     {Z Z' : 𝒞} (ε : Z ⟶ U₀) (γ : Z' ⟶ Z) :
     (pullbackFiberCompIso ξ ε γ).inv ≫
         pullbackFiberHom (pullbackFiberSliceIso e hp ε).hom γ ≫
@@ -285,8 +288,8 @@ lemma pullbackFiberSliceIso_restrict [p.IsFibered] {ξ : p.Fiber U₀}
     (isCartesian_sliceToPoint hp e (γ ≫ ε)) _ _ ?_
   rw [pullbackFiberSliceIso_hom_fac]
   exact fiberInclusion_map_comp_comp_comp_eq
-    ((congrArg (Fiber.fiberInclusion.map _ ≫ ·) (sliceToPoint_comp e ε γ)).trans
-      ((Category.assoc _ _ _).symm.trans (sliceRestrictIso_hom_fac_assoc hp ε γ _)))
+    ((congrArg (CategoryTheory.Functor.Fiber.fiberInclusion.map _ ≫ ·) (sliceToPoint_comp e ε γ)).trans
+      ((CategoryTheory.Category.assoc _ _ _).symm.trans (sliceRestrictIso_hom_fac_assoc hp ε γ _)))
     ((pullbackFiberHom_fac_assoc _ γ _).trans
       (congrArg (_ ≫ ·) (pullbackFiberSliceIso_hom_fac e hp ε)))
     (pullbackFiberCompIso_inv_fac ξ ε γ)
@@ -294,24 +297,24 @@ lemma pullbackFiberSliceIso_restrict [p.IsFibered] {ξ : p.Fiber U₀}
 /-- `CategoryTheory.Functor.TwoYoneda.pullbackFiberSliceIso_restrict` solved for the contraction
 followed by the base change of the comparison. -/
 lemma pullbackFiberSliceIso_restrict' [p.IsFibered] {ξ : p.Fiber U₀}
-    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : p.IsFiberedInGroupoids)
+    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : (IsFiberedInGroupoids p))
     {Z Z' : 𝒞} (ε : Z ⟶ U₀) (γ : Z' ⟶ Z) :
     (pullbackFiberCompIso ξ ε γ).inv ≫ pullbackFiberHom (pullbackFiberSliceIso e hp ε).hom γ =
       (pullbackFiberSliceIso e hp (γ ≫ ε)).hom ≫ (sliceRestrictIso (G := G) hp ε γ).inv := by
-  rw [Iso.eq_comp_inv, Category.assoc, pullbackFiberSliceIso_restrict]
+  rw [CategoryTheory.Iso.eq_comp_inv, CategoryTheory.Category.assoc, pullbackFiberSliceIso_restrict]
 
 /-- `CategoryTheory.Functor.TwoYoneda.pullbackFiberSliceIso_restrict` solved for the base change of
 the inverse comparison followed by the contraction. -/
 lemma pullbackFiberSliceIso_restrict_inv [p.IsFibered] {ξ : p.Fiber U₀}
-    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : p.IsFiberedInGroupoids)
+    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : (IsFiberedInGroupoids p))
     {Z Z' : 𝒞} (ε : Z ⟶ U₀) (γ : Z' ⟶ Z) :
     pullbackFiberHom (pullbackFiberSliceIso e hp ε).inv γ ≫ (pullbackFiberCompIso ξ ε γ).hom =
       (sliceRestrictIso (G := G) hp ε γ).hom ≫ (pullbackFiberSliceIso e hp (γ ≫ ε)).inv :=
   have h : (pullbackFiberCompIso ξ ε γ).symm ≪≫
         pullbackFiberIso (pullbackFiberSliceIso e hp ε) γ =
       (pullbackFiberSliceIso e hp (γ ≫ ε)) ≪≫ (sliceRestrictIso (G := G) hp ε γ).symm :=
-    Iso.ext (pullbackFiberSliceIso_restrict' e hp ε γ)
-  congrArg Iso.hom (congrArg Iso.symm h)
+    CategoryTheory.Iso.ext (pullbackFiberSliceIso_restrict' e hp ε γ)
+  congrArg CategoryTheory.Iso.hom (congrArg CategoryTheory.Iso.symm h)
 
 /-! ### The gluing system -/
 
@@ -319,19 +322,19 @@ lemma pullbackFiberSliceIso_restrict_inv [p.IsFibered] {ξ : p.Fiber U₀}
 is asked of the family: a morphism of a fibre of a category fibred in groupoids is an
 isomorphism. -/
 noncomputable def sliceGluingIso [p.IsFibered] {Ū : 𝒞} {q : U₀ ⟶ Ū} {ξ : p.Fiber U₀}
-    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : p.IsFiberedInGroupoids)
+    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : (IsFiberedInGroupoids p))
     (Θ : ∀ ⦃Z : 𝒞⦄ (ε ε' : Z ⟶ U₀), ε ≫ q = ε' ≫ q →
       (sliceObjFiber p ε G ⟶ sliceObjFiber p ε' G))
     {Z : 𝒞} (ε ε' : Z ⟶ U₀) (h : ε ≫ q = ε' ≫ q) :
     pullbackFiber p ξ ε ≅ pullbackFiber p ξ ε' :=
   have := hp.fiber_isGroupoid Z
-  have : IsIso (Θ ε ε' h) := IsGroupoid.all_isIso _
+  have : CategoryTheory.IsIso (Θ ε ε' h) := CategoryTheory.IsGroupoid.all_isIso _
   (pullbackFiberSliceIso e hp ε).trans
-    ((asIso (Θ ε ε' h)).trans (pullbackFiberSliceIso e hp ε').symm)
+    ((CategoryTheory.asIso (Θ ε ε' h)).trans (pullbackFiberSliceIso e hp ε').symm)
 
 /-- The forward direction of the gluing isomorphism, written out. -/
 lemma sliceGluingIso_hom [p.IsFibered] {Ū : 𝒞} {q : U₀ ⟶ Ū} {ξ : p.Fiber U₀}
-    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : p.IsFiberedInGroupoids)
+    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : (IsFiberedInGroupoids p))
     (Θ : ∀ ⦃Z : 𝒞⦄ (ε ε' : Z ⟶ U₀), ε ≫ q = ε' ≫ q →
       (sliceObjFiber p ε G ⟶ sliceObjFiber p ε' G))
     {Z : 𝒞} (ε ε' : Z ⟶ U₀) (h : ε ≫ q = ε' ≫ q) :
@@ -342,7 +345,7 @@ lemma sliceGluingIso_hom [p.IsFibered] {Ū : 𝒞} {q : U₀ ⟶ Ū} {ξ : p.Fib
 /-- **The cocycle condition of the gluing system**, from the composition law of the family: the
 two inner comparisons cancel. -/
 lemma sliceGluingIso_trans [p.IsFibered] {Ū : 𝒞} {q : U₀ ⟶ Ū} {ξ : p.Fiber U₀}
-    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : p.IsFiberedInGroupoids)
+    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : (IsFiberedInGroupoids p))
     (Θ : ∀ ⦃Z : 𝒞⦄ (ε ε' : Z ⟶ U₀), ε ≫ q = ε' ≫ q →
       (sliceObjFiber p ε G ⟶ sliceObjFiber p ε' G))
     (hΘ : ∀ ⦃Z : 𝒞⦄ (ε₁ ε₂ ε₃ : Z ⟶ U₀) (h₁₂ : ε₁ ≫ q = ε₂ ≫ q) (h₂₃ : ε₂ ≫ q = ε₃ ≫ q)
@@ -353,7 +356,7 @@ lemma sliceGluingIso_trans [p.IsFibered] {Ū : 𝒞} {q : U₀ ⟶ Ū} {ξ : p.F
       (sliceGluingIso e hp Θ ε₁ ε₃ h₁₃).hom := by
   rw [sliceGluingIso_hom, sliceGluingIso_hom, sliceGluingIso_hom,
     ← hΘ ε₁ ε₂ ε₃ h₁₂ h₂₃ h₁₃]
-  simp only [Category.assoc, Iso.inv_hom_id_assoc]
+  simp only [CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id_assoc]
 
 /-- **Compatibility of the gluing system with base change**, from compatibility of the family with
 the restriction morphisms of `G`: the two contractions are carried to those restriction morphisms
@@ -361,28 +364,28 @@ by `CategoryTheory.Functor.TwoYoneda.pullbackFiberSliceIso_restrict`, and
 `CategoryTheory.Functor.TwoYoneda.sliceRestrictIso_conj` then recognises the conjugated base change
 as the member of the family at the restricted pair. -/
 lemma sliceGluingIso_pullback [p.IsFibered] {Ū : 𝒞} {q : U₀ ⟶ Ū} {ξ : p.Fiber U₀}
-    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : p.IsFiberedInGroupoids)
+    (e : (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ) (hp : (IsFiberedInGroupoids p))
     (Θ : ∀ ⦃Z : 𝒞⦄ (ε ε' : Z ⟶ U₀), ε ≫ q = ε' ≫ q →
       (sliceObjFiber p ε G ⟶ sliceObjFiber p ε' G))
     (hΘpull : ∀ ⦃Z Z' : 𝒞⦄ (ε ε' : Z ⟶ U₀) (h : ε ≫ q = ε' ≫ q) (γ : Z' ⟶ Z)
       (h' : (γ ≫ ε) ≫ q = (γ ≫ ε') ≫ q),
-      Fiber.fiberInclusion.map (Θ (γ ≫ ε) (γ ≫ ε') h') ≫ sliceRestrict (G := G) ε' γ =
-        sliceRestrict (G := G) ε γ ≫ Fiber.fiberInclusion.map (Θ ε ε' h))
+      CategoryTheory.Functor.Fiber.fiberInclusion.map (Θ (γ ≫ ε) (γ ≫ ε') h') ≫ sliceRestrict (G := G) ε' γ =
+        sliceRestrict (G := G) ε γ ≫ CategoryTheory.Functor.Fiber.fiberInclusion.map (Θ ε ε' h))
     {Z Z' : 𝒞} (ε ε' : Z ⟶ U₀) (h : ε ≫ q = ε' ≫ q) (γ : Z' ⟶ Z) :
     (pullbackFiberCompIso ξ ε γ).inv ≫
         pullbackFiberHom (sliceGluingIso e hp Θ ε ε' h).hom γ ≫
           (pullbackFiberCompIso ξ ε' γ).hom =
       (sliceGluingIso e hp Θ (γ ≫ ε) (γ ≫ ε')
-        (by rw [Category.assoc, Category.assoc, h])).hom := by
+        (by rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, h])).hom := by
   have hconj := sliceRestrictIso_conj (G := G) hp ε ε' γ (Θ ε ε' h)
-    (Θ (γ ≫ ε) (γ ≫ ε') (by rw [Category.assoc, Category.assoc, h]))
-    (hΘpull ε ε' h γ (by rw [Category.assoc, Category.assoc, h]))
+    (Θ (γ ≫ ε) (γ ≫ ε') (by rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, h]))
+    (hΘpull ε ε' h γ (by rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, h]))
   rw [sliceGluingIso_hom, sliceGluingIso_hom, ← hconj, pullbackFiberHom_comp,
     pullbackFiberHom_comp]
-  simp only [Category.assoc]
-  rw [pullbackFiberSliceIso_restrict_inv e hp ε' γ, ← Category.assoc,
+  simp only [CategoryTheory.Category.assoc]
+  rw [pullbackFiberSliceIso_restrict_inv e hp ε' γ, ← CategoryTheory.Category.assoc,
     pullbackFiberSliceIso_restrict' e hp ε γ]
-  simp only [Category.assoc]
+  simp only [CategoryTheory.Category.assoc]
 
 /-- **A composing, restriction-compatible family of morphisms of the values of `G` descends `ξ`
 along `q`.** Let `p` be a stack over `(𝒞, J)` fibred in groupoids, let `q : U₀ ⟶ Ū` generate a
@@ -390,11 +393,11 @@ covering sieve of `Ū`, let `ξ` be an object of the fibre over `U₀` and `G` a
 the slice `𝒞/U₀` naming it. A family of morphisms of the values of `G` at the pairs of arrows into
 `U₀` agreeing after `q`, composing and commuting with the restriction morphisms of `G`, makes `ξ`
 the pullback along `q` of an object of the fibre over `Ū`. -/
-theorem exists_iso_pullbackFiber_of_sliceGluing {J : GrothendieckTopology 𝒞} {Ū : 𝒞}
-    {q : U₀ ⟶ Ū} {ξ : p.Fiber U₀} (hp : p.IsFiberedInGroupoids) (hstack : p.IsStack J)
+theorem exists_iso_pullbackFiber_of_sliceGluing {J : CategoryTheory.GrothendieckTopology 𝒞} {Ū : 𝒞}
+    {q : U₀ ⟶ Ū} {ξ : p.Fiber U₀} (hp : (IsFiberedInGroupoids p)) (hstack : (IsStack p J))
     (e : haveI := hstack.isFibered
       (Functor.twoYonedaEvaluation p U₀).obj G ≅ ξ)
-    (hq : Sieve.generate (Presieve.singleton q) ∈ J Ū)
+    (hq : CategoryTheory.Sieve.generate (CategoryTheory.Presieve.singleton q) ∈ J Ū)
     (Θ : haveI := hstack.isFibered
       ∀ ⦃Z : 𝒞⦄ (ε ε' : Z ⟶ U₀), ε ≫ q = ε' ≫ q →
         (sliceObjFiber p ε G ⟶ sliceObjFiber p ε' G))
@@ -404,8 +407,8 @@ theorem exists_iso_pullbackFiber_of_sliceGluing {J : GrothendieckTopology 𝒞} 
     (hΘpull : haveI := hstack.isFibered
       ∀ ⦃Z Z' : 𝒞⦄ (ε ε' : Z ⟶ U₀) (h : ε ≫ q = ε' ≫ q) (γ : Z' ⟶ Z)
         (h' : (γ ≫ ε) ≫ q = (γ ≫ ε') ≫ q),
-        Fiber.fiberInclusion.map (Θ (γ ≫ ε) (γ ≫ ε') h') ≫ sliceRestrict (G := G) ε' γ =
-          sliceRestrict (G := G) ε γ ≫ Fiber.fiberInclusion.map (Θ ε ε' h)) :
+        CategoryTheory.Functor.Fiber.fiberInclusion.map (Θ (γ ≫ ε) (γ ≫ ε') h') ≫ sliceRestrict (G := G) ε' γ =
+          sliceRestrict (G := G) ε γ ≫ CategoryTheory.Functor.Fiber.fiberInclusion.map (Θ ε ε' h)) :
     haveI := hstack.isFibered
     ∃ x : p.Fiber Ū, Nonempty (ξ ≅ pullbackFiber p x q) := by
   have := hstack.isFibered
@@ -419,3 +422,4 @@ end Functor.TwoYoneda
 end CategoryTheory
 
 end
+end Stacks

@@ -49,13 +49,15 @@ unification, and the six morphisms are passed explicitly so that even that one i
 * [Stacks Project, Tag 04LW](https://stacks.math.columbia.edu/tag/04LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 section CompConjugation
 
@@ -105,8 +107,9 @@ end CompConjugation
 end AlgebraicGeometry.RingedToposHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U W V : BigFppfOver B S hS)
 
 /-- **The conjugation of `AlgebraicGeometry.Space.schemeOfRepresentedRingedToposHom` is
@@ -144,3 +147,4 @@ noncomputable def schemeOfRepresentedRingedToposHomComp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

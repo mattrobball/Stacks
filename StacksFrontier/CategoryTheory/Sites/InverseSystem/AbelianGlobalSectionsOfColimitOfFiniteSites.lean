@@ -75,7 +75,6 @@ and the compatibility of the legs — is
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.Sites.InverseSystem
 open Stacks.WeakSites.ColimitSiteCohomology
 
 universe u₁ u₂ w

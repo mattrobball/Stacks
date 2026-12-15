@@ -36,15 +36,17 @@ each of which is a chart map.
 * [Stacks Project, Tag 0GD5](https://stacks.math.columbia.edu/tag/0GD5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Rig-surjectivity of a closed immersion is read off its Noetherian charts.** Let
 `f : X ⟶ Y` be a closed immersion into a locally Noetherian formal algebraic space. If every
@@ -99,3 +101,4 @@ theorem isRigSurjective_iff_hasAnnihilatedKerPow_of_isClosedImmersion {X Y : Fpp
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

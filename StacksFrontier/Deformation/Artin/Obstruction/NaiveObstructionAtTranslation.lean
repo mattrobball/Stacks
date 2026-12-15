@@ -58,7 +58,8 @@ construction.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -76,7 +77,7 @@ variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
 `CategoryTheory.ShiftedHom.homEquiv` identifies it with `E ⟶ Y`; the identification is additive
 because `CategoryTheory.ShiftedHom.mk₀` is postcomposition with a fixed morphism. -/
 public def extZeroAddEquiv (E Y : DerivedCategory C) :
-    (E ⟶ Y) ≃+ DerivedCategory.Ext E Y 0 :=
+    (E ⟶ Y) ≃+ CategoryTheory.DerivedCategory.Ext E Y 0 :=
   { ShiftedHom.homEquiv (X := E) (Y := Y) (0 : ℤ) rfl with
     map_add' := fun f g => ShiftedHom.mk₀_add (0 : ℤ) rfl f g }
 
@@ -89,7 +90,7 @@ public theorem extZeroAddEquiv_apply {E Y : DerivedCategory C} (f : E ⟶ Y) :
 /-- The identification of degree-zero `Ext` with morphisms turns the pushforward of a class
 along `g` into postcomposition with `g`. -/
 public theorem extZeroAddEquiv_symm_comp_shift {E Y Z : DerivedCategory C}
-    (α : DerivedCategory.Ext E Y 0) (g : Y ⟶ Z) :
+    (α : CategoryTheory.DerivedCategory.Ext E Y 0) (g : Y ⟶ Z) :
     (extZeroAddEquiv E Z).symm (α ≫ g⟦(0 : ℤ)⟧') = (extZeroAddEquiv E Y).symm α ≫ g := by
   change (α ≫ g⟦(0 : ℤ)⟧') ≫ (shiftFunctorZero' (DerivedCategory C) (0 : ℤ) rfl).hom.app Z =
     (α ≫ (shiftFunctorZero' (DerivedCategory C) (0 : ℤ) rfl).hom.app Y) ≫ g
@@ -110,7 +111,7 @@ variable {C₀ : Type*} [Category C₀] {D₀ : Type*} [Category D₀]
 the fibre over `V` whose pullback along `f` is isomorphic to `y` — is nonempty exactly when the
 fibre of `Under.post q` over `Under.mk (eqToHom y.2 ≫ f)` is. -/
 public theorem nonempty_pullbackIso_iff_nonempty_underFiber (q : D₀ ⥤ C₀)
-    (hq : q.IsFiberedInGroupoids) (ch : q.ChoiceOfPullbacks) {U V : C₀} (f : U ⟶ V)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (ch : (CategoryTheory.Functor.ChoiceOfPullbacks q)) {U V : C₀} (f : U ⟶ V)
     (y : q.Fiber U) :
     (∃ y' : q.Fiber V, Nonempty ((ch.pullbackFunctor f).obj y' ≅ y)) ↔
       Nonempty ((Under.post q).Fiber (Under.mk (eqToHom y.property ≫ f))) := by
@@ -123,18 +124,18 @@ public theorem nonempty_pullbackIso_iff_nonempty_underFiber (q : D₀ ⥤ C₀)
     have : IsIso t₀.obj.hom := t₀.property
     exact ⟨t₀.obj.left, ⟨asIso t₀.obj.hom⟩⟩
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- **`Deformation.Artin.AffineObject.HasLift` in the `Under.post` presentation.** The object
 `x` of a `Deformation.Artin.AffineObject` lifts across a deformation situation `A' → A` exactly
 when the fibre of `Under.post p` over the arrow `eqToHom P.obj.2 ≫ t.hom.specMap` is nonempty. -/
-public theorem hasLift_iff_nonempty_underFiber (hp : p.IsFiberedInGroupoids)
+public theorem hasLift_iff_nonempty_underFiber (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (P : AffineObject B S hS p) (t : DeformationSituation B S hS P.alg) :
     AffineObject.HasLift hp P t ↔
       Nonempty ((Under.post p).Fiber (Under.mk (eqToHom P.obj.property ≫ t.hom.specMap))) := by
   let : p.IsFibered := hp.isFibered
-  exact nonempty_pullbackIso_iff_nonempty_underFiber p hp p.chosenPullbacks t.hom.specMap P.obj
+  exact nonempty_pullbackIso_iff_nonempty_underFiber p hp (CategoryTheory.Functor.chosenPullbacks p) t.hom.specMap P.obj
 
 end LiftBridge
 
@@ -142,8 +143,8 @@ end LiftBridge
 
 section ChartedDictionary
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {c : AffineChart S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {c : AffineChart S}
 variable (P : ChartedObject B S hS p c)
 
 /-- The ring of a charted object is the carrier of its site algebra. -/
@@ -168,7 +169,7 @@ public theorem ChartedObject.naiveCotangent_eq :
     P.naiveCotangent = derivedNaiveCotangentComplex c.ring P.ring := rfl
 
 /-- The tangent functor of a charted object is the raw-variable tangent functor. -/
-public theorem ChartedObject.tangent_eq (hp : p.IsFiberedInGroupoids)
+public theorem ChartedObject.tangent_eq (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp) :
     P.tangent hp hRS = tangentFunctor P.ring B S hS P.obj.alg.toScheme P.obj.alg.mem p
       P.point P.obj.obj.property hp hRS :=
@@ -197,8 +198,8 @@ end ChartedDictionary
 
 section Lifting
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {c : AffineChart S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {c : AffineChart S}
 
 /-- A square-zero thickening of `Spec A` in the site, read as a deformation situation over the
 site algebra of a charted object. The two structures carry the same data: a surjection with
@@ -213,7 +214,7 @@ public abbrev ChartedObject.deformationSituationOfThickening (P : ChartedObject 
   surjective := D.squareZeroSurjection.1
   sq_eq_bot := D.squareZeroSurjection.2
 
-variable {hp : p.IsFiberedInGroupoids} {hRS : SatisfiesRSStar B S hS p hp}
+variable {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)} {hRS : SatisfiesRSStar B S hS p hp}
 variable {P : ChartedObject B S hS p c}
 variable {hΩ : B.Contains (Spec (squareZeroRing P.ring (differentialsModule c.ring P.ring)))}
 variable {E : DerivedCategory (ModuleCat.{u} P.ring)} {ξ : E ⟶ P.naiveCotangent}
@@ -278,9 +279,9 @@ end Lifting
 
 section Tangent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {c : AffineChart S}
-variable {hp : p.IsFiberedInGroupoids} {hRS : SatisfiesRSStar B S hS p hp}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {c : AffineChart S}
+variable {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)} {hRS : SatisfiesRSStar B S hS p hp}
 variable {P : ChartedObject B S hS p c}
 variable {hΩ : B.Contains (Spec (squareZeroRing P.ring (differentialsModule c.ring P.ring)))}
 variable {E : DerivedCategory (ModuleCat.{u} P.ring)} {ξ : E ⟶ P.naiveCotangent}
@@ -358,3 +359,4 @@ public theorem NaiveObstructionAt.exists_tangentEquiv
 end Tangent
 
 end Deformation.Artin
+end Stacks

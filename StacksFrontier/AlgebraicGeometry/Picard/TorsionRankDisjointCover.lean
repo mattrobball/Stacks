@@ -136,7 +136,7 @@ Triviality on `U i` is stated as triviality of the pullback of the module along 
 theorem nonempty_iso_unit_of_pairwise_disjoint_cover {Y : Scheme.{u}} (L : Y.Modules)
     [IsInvertible Y.presheaf (structureSheafRing Y.toRingedSpace).property L]
     {ι : Type*} (U : ι → Y.Opens) (hcover : IsOpenCover U)
-    (hdisj : Pairwise (Function.onFun Disjoint U))
+    (hdisj : _root_.Pairwise (Function.onFun Disjoint U))
     (htriv : ∀ i, Nonempty ((Scheme.Modules.pullback (U i).ι).obj L ≅
       SheafOfModules.unit (U i).toScheme.ringCatSheaf)) :
     Nonempty (L ≅ SheafOfModules.unit Y.ringCatSheaf) := by
@@ -165,7 +165,7 @@ attribute [local instance] AddSubgroup.torsionBy.zmodModule
 /-- A Picard class is zero once its representative is trivial, given that it is invertible. -/
 private theorem eq_zero_of_nonempty_iso_unit_representative {Y : Scheme.{u}} (x : ofScheme Y)
     (h : Stacks.SheafOfModules.IsInvertible Y.presheaf
-        (_root_.structureSheafRing Y.toRingedSpace).property
+        (structureSheafRing Y.toRingedSpace).property
         (picardRepresentative Y.toRingedSpace x).obj →
       Nonempty ((picardRepresentative Y.toRingedSpace x).obj ≅
         SheafOfModules.unit Y.ringCatSheaf)) : x = 0 :=
@@ -175,7 +175,7 @@ private theorem eq_zero_of_nonempty_iso_unit_representative {Y : Scheme.{u}} (x 
 cover is zero.** -/
 theorem eq_zero_of_forall_schemePullbackClass_ι_eq_zero {Y : Scheme.{u}} {ι : Type*}
     (U : ι → Y.Opens) (hcover : IsOpenCover U)
-    (hdisj : Pairwise (Function.onFun Disjoint U)) (x : ofScheme Y)
+    (hdisj : _root_.Pairwise (Function.onFun Disjoint U)) (x : ofScheme Y)
     (hx : ∀ i, schemePullbackClass (U i).ι x = 0) : x = 0 := by
   refine eq_zero_of_nonempty_iso_unit_representative x fun _ ↦ ?_
   exact Stacks.PicardGroup.nonempty_iso_unit_of_pairwise_disjoint_cover
@@ -185,7 +185,7 @@ theorem eq_zero_of_forall_schemePullbackClass_ι_eq_zero {Y : Scheme.{u}} {ι : 
 /-- **`Pic(Y) → ∏ᵢ Pic(U i)` is injective for a pairwise disjoint open cover `U` of `Y`.** -/
 theorem injective_schemePullbackClass_pi_of_pairwise_disjoint {Y : Scheme.{u}} {ι : Type*}
     (U : ι → Y.Opens) (hcover : IsOpenCover U)
-    (hdisj : Pairwise (Function.onFun Disjoint U)) :
+    (hdisj : _root_.Pairwise (Function.onFun Disjoint U)) :
     Function.Injective
       (fun x : ofScheme Y ↦ fun i ↦ schemePullbackClassHom (U i).ι x) := by
   intro x y hxy
@@ -224,9 +224,9 @@ attribute [local instance] AddSubgroup.torsionBy.zmodModule
 
 /-- **Finite-dimensionality of the `ℓ`-torsion of `Pic(Y)` from a pairwise disjoint open
 cover.** -/
-theorem finiteDimensional_picardTorsion_of_pairwise_disjoint {Y : Scheme.{u}} {ι : Type*}
+theorem _root_.Stacks.AlgebraicGeometry.finiteDimensional_picardTorsion_of_pairwise_disjoint {Y : Scheme.{u}} {ι : Type*}
     [Finite ι] (U : ι → Y.Opens) (hcover : IsOpenCover U)
-    (hdisj : Pairwise (Function.onFun Disjoint U)) (ℓ : ℕ) [Fact ℓ.Prime]
+    (hdisj : _root_.Pairwise (Function.onFun Disjoint U)) (ℓ : ℕ) [Fact ℓ.Prime]
     (hfin : ∀ i, FiniteDimensional (ZMod ℓ)
       (AddSubgroup.torsionBy (ofScheme (U i).toScheme) (ℓ : ℤ))) :
     FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme Y) (ℓ : ℤ)) :=
@@ -237,9 +237,9 @@ theorem finiteDimensional_picardTorsion_of_pairwise_disjoint {Y : Scheme.{u}} {�
 
 /-- **`dim_{F_ℓ} Pic(Y)[ℓ] ≤ ∑ᵢ dim_{F_ℓ} Pic(U i)[ℓ]` for a finite pairwise disjoint open cover
 `U` of a scheme `Y`**, the `ℓ`-torsion of each `Pic(U i)` being finite-dimensional. -/
-theorem finrank_picardTorsion_le_sum_of_pairwise_disjoint {Y : Scheme.{u}} {ι : Type*}
+theorem _root_.Stacks.AlgebraicGeometry.finrank_picardTorsion_le_sum_of_pairwise_disjoint {Y : Scheme.{u}} {ι : Type*}
     [Fintype ι] (U : ι → Y.Opens) (hcover : IsOpenCover U)
-    (hdisj : Pairwise (Function.onFun Disjoint U)) (ℓ : ℕ) [Fact ℓ.Prime]
+    (hdisj : _root_.Pairwise (Function.onFun Disjoint U)) (ℓ : ℕ) [Fact ℓ.Prime]
     (hfin : ∀ i, FiniteDimensional (ZMod ℓ)
       (AddSubgroup.torsionBy (ofScheme (U i).toScheme) (ℓ : ℤ))) :
     Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme Y) (ℓ : ℤ)) ≤

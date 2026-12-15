@@ -58,6 +58,7 @@ is `MorphismOfTopoi.sheafRelocalize` and its companions in
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 
@@ -151,3 +152,4 @@ noncomputable def relocalizeMorphismTopoiPullbackIso :
         simp [Category.id_comp, Category.assoc, hPb]
     · simp [Category.id_comp, Category.assoc]
 
+end Stacks

@@ -100,7 +100,7 @@ functoriality in `E` is proved.
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.RelativeProjBridge
@@ -157,12 +157,12 @@ a pushforward along the inverse of `AlgebraicGeometry.Scheme.Hom.appIso`, and
 written in; they are `AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback`. -/
 def chartTwistIso (D : TwistData A) (V : S.Opens) (hV : IsAffineOpen V) :
     (Scheme.Modules.pullback (RelativeProjTwistQcoh.chartIsoPreimage (A := A) V hV).hom).obj
-        (twistingSheaf (A.grading V) 1) ≅
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) 1) ≅
       (Scheme.Modules.pullback ((relativeProj A).toBase ⁻¹ᵁ V).ι).obj (D.algebra.piece 1) :=
   letI := D.chartData.chart_isOpenImmersion V hV
   ((Scheme.Modules.restrictFunctorIsoPullback
         (RelativeProjTwistQcoh.chartIsoPreimage (A := A) V hV).hom).app
-      (twistingSheaf (A.grading V) 1)).symm ≪≫
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) 1)).symm ≪≫
     (Scheme.Modules.restrictFunctor
         (RelativeProjTwistQcoh.chartIsoPreimage (A := A) V hV).hom).mapIso
       (D.chartData.chartIso V hV 1).symm ≪≫
@@ -186,7 +186,7 @@ theorem isBasisNonvanishing_preimage_of_chart (D : TwistData A)
       letI := TwistMapsInvertible.isInvertibleModule_twistingSheaf_of_adjoin
         (A.grading V) (hgen V hV) 1
       Stacks.AmpleTheory.IsBasisNonvanishing (AlgebraicGeometry.Proj (A.grading V))
-        (twistingSheaf (A.grading V) 1)) :
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) 1)) :
     letI : IsInvertibleModule (relativeProj A).scheme (D.algebra.piece 1) :=
       TwistMapsInvertible.twistData_isInvertible D hgen 1
     letI : IsInvertibleModule ((relativeProj A).toBase ⁻¹ᵁ V).toScheme
@@ -203,10 +203,10 @@ theorem isBasisNonvanishing_preimage_of_chart (D : TwistData A)
     (A.grading V) (hgen V hV) 1
   have : IsInvertibleModule ((relativeProj A).toBase ⁻¹ᵁ V).toScheme
       ((Scheme.Modules.pullback (RelativeProjTwistQcoh.chartIsoPreimage (A := A) V hV).hom).obj
-        (twistingSheaf (A.grading V) 1)) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) 1)) :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback
       (RelativeProjTwistQcoh.chartIsoPreimage (A := A) V hV).hom
-      (twistingSheaf (A.grading V) 1)
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) 1)
   have : IsInvertibleModule ((relativeProj A).toBase ⁻¹ᵁ V).toScheme
       ((modulePullback ((relativeProj A).toBase ⁻¹ᵁ V).ι.toLRSHom.toShHom).obj
         (D.algebra.piece 1)) :=
@@ -228,7 +228,7 @@ theorem hasRelativeBasisImmersion_of_twistData {X : Scheme.{u}} (f : X ⟶ S) (L
       letI := TwistMapsInvertible.isInvertibleModule_twistingSheaf_of_adjoin
         (A.grading V) (hgen V hV) 1
       Stacks.AmpleTheory.IsBasisNonvanishing (AlgebraicGeometry.Proj (A.grading V))
-        (twistingSheaf (A.grading V) 1))
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) 1))
     (i : X ⟶ (relativeProj A).scheme) (him : IsImmersion i)
     (hover : i ≫ (relativeProj A).toBase = f)
     (e : L ≅ (modulePullback i.toLRSHom.toShHom).obj (D.algebra.piece 1)) :
@@ -259,7 +259,7 @@ def ProjOneBasisClause : Prop :=
   ∀ {R : Type u} {σ : Type w} [CommRing R] [SetLike σ R] [AddSubgroupClass σ R]
     (𝒜 : ℕ → σ) [GradedRing 𝒜] (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set R)) = ⊤),
     letI := TwistMapsInvertible.isInvertibleModule_twistingSheaf_of_adjoin 𝒜 hgen 1
-    Stacks.AmpleTheory.IsBasisNonvanishing (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1)
+    Stacks.AmpleTheory.IsBasisNonvanishing (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1)
 
 /-- **Stacks Tag 01VN on the one absolute input.** -/
 theorem isRelativelyAmple_of_hasRelativeVeryAmpleTwist (hclause : ProjOneBasisClause.{u, u})

@@ -49,7 +49,7 @@ isomorphism (`Stacks.Divisors.Eta.isIso_idealSheafι_of_supportSet_eq_empty`).
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 
 open scoped CategoryTheory.Prod
 
@@ -105,9 +105,9 @@ theorem isIso_pullback_canonicalSectionHom_of_disjoint
       (Stacks.Divisors.canonicalSectionHom D)) := by
   have hι := isIso_pullback_idealSheafInclusion_of_disjoint D W hW
   have htensor : IsIso ((pullbackFunctor W.ι.toLRSHom.toShHom).map
-      (Scheme.Modules.tensorLeftMap (Stacks.Divisors.invertibleSheaf' D)
+      (AlgebraicGeometry.Scheme.Modules.tensorLeftMap (Stacks.Divisors.invertibleSheaf' D)
         (Stacks.Divisors.idealSheafInclusion D))) := by
-    have he : Scheme.Modules.tensorLeftMap (Stacks.Divisors.invertibleSheaf' D)
+    have he : AlgebraicGeometry.Scheme.Modules.tensorLeftMap (Stacks.Divisors.invertibleSheaf' D)
           (Stacks.Divisors.idealSheafInclusion D) =
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨(X).presheaf, (X).IsSheaf⟩))).map
@@ -117,11 +117,11 @@ theorem isIso_pullback_canonicalSectionHom_of_disjoint
                 (Stacks.Divisors.invertibleSheaf' D,
                   SheafOfModules.unit (structureRingSheaf X.toRingedSpace))) := by
       refine Eq.symm (Eq.trans ?_ (Category.id_comp
-        (Scheme.Modules.tensorLeftMap (Stacks.Divisors.invertibleSheaf' D)
+        (AlgebraicGeometry.Scheme.Modules.tensorLeftMap (Stacks.Divisors.invertibleSheaf' D)
           (Stacks.Divisors.idealSheafInclusion D))))
       exact congrArg (fun t => CategoryTheory.NatTrans.app t
           (Stacks.Divisors.negativeTwist' D) ≫
-        Scheme.Modules.tensorLeftMap (Stacks.Divisors.invertibleSheaf' D)
+        AlgebraicGeometry.Scheme.Modules.tensorLeftMap (Stacks.Divisors.invertibleSheaf' D)
           (Stacks.Divisors.idealSheafInclusion D))
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨(X).presheaf, (X).IsSheaf⟩).map_id (Stacks.Divisors.invertibleSheaf' D))
@@ -136,10 +136,10 @@ theorem isIso_pullback_canonicalSectionHom_of_disjoint
         (pullbackFunctor W.ι.toLRSHom.toShHom).map
           (Stacks.Divisors.canonicalSectionHom D) =
       (pullbackFunctor W.ι.toLRSHom.toShHom).map
-          (Scheme.Modules.tensorLeftMap (Stacks.Divisors.invertibleSheaf' D)
+          (AlgebraicGeometry.Scheme.Modules.tensorLeftMap (Stacks.Divisors.invertibleSheaf' D)
             (Stacks.Divisors.idealSheafInclusion D)) ≫
         (pullbackFunctor W.ι.toLRSHom.toShHom).map
-          (Scheme.Modules.tensorRightUnitor (Stacks.Divisors.invertibleSheaf' D)).hom :=
+          (AlgebraicGeometry.Scheme.Modules.tensorRightUnitor (Stacks.Divisors.invertibleSheaf' D)).hom :=
     (Functor.map_comp _ _ _).symm.trans
       ((congrArg ((pullbackFunctor W.ι.toLRSHom.toShHom).map) hpair.symm).trans
         (Functor.map_comp _ _ _))
@@ -151,7 +151,7 @@ theorem isIso_pullback_canonicalSectionHom_of_disjoint
     rw [h1]
     exact IsIso.comp_isIso' htensor
       (((pullbackFunctor W.ι.toLRSHom.toShHom).mapIso
-        (Scheme.Modules.tensorRightUnitor (Stacks.Divisors.invertibleSheaf' D))).isIso_hom)
+        (AlgebraicGeometry.Scheme.Modules.tensorRightUnitor (Stacks.Divisors.invertibleSheaf' D))).isIso_hom)
   exact @IsIso.of_isIso_comp_left _ _ _ _ _ _ _
     (((pullbackFunctor W.ι.toLRSHom.toShHom).mapIso
       (Stacks.SheafOfModules.Scheme.evaluationIso X

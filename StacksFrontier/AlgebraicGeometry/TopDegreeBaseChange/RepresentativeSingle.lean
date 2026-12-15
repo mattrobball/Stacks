@@ -59,7 +59,7 @@ open Stacks.TopSingleProjection Stacks.RepresentativeHomology
 
 namespace Stacks.RepresentativeSingle
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
 
@@ -72,16 +72,16 @@ theorem homologyFunctorFactorsh_hom_app_comp (Y : CochainComplex C ℤ) (d : ℤ
     (homologyFunctorFactorsh C d).hom.app
           ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj Y) ≫
         (HomotopyCategory.homologyFunctorFactors C (ComplexShape.up ℤ) d).hom.app Y =
-      (homologyFunctor C d).map ((quotientCompQhIso C).hom.app Y) ≫
+      (DerivedCategory.homologyFunctor C d).map ((quotientCompQhIso C).hom.app Y) ≫
         (homologyFunctorFactors C d).hom.app Y := by
   simp only [homologyFunctorFactorsh_hom_app_quotient_obj_assoc]
   refine Eq.trans (congrArg (fun t =>
-      (homologyFunctor C d).map ((quotientCompQhIso C).hom.app Y) ≫
+      (DerivedCategory.homologyFunctor C d).map ((quotientCompQhIso C).hom.app Y) ≫
         (homologyFunctorFactors C d).hom.app Y ≫ t)
     (Iso.inv_hom_id_app
       (HomotopyCategory.homologyFunctorFactors C (ComplexShape.up ℤ) d) Y)) ?_
   exact congrArg (fun t =>
-    (homologyFunctor C d).map ((quotientCompQhIso C).hom.app Y) ≫ t) (comp_id _)
+    (DerivedCategory.homologyFunctor C d).map ((quotientCompQhIso C).hom.app Y) ≫ t) (comp_id _)
 
 /-- **The cohomology class of a representative is the class of its identification.** Read
 through the identification of the derived category with the homotopy category and the
@@ -89,17 +89,17 @@ factorization of `Hᵈ` over the derived category, `classOfRepresentative P e d`
 theorem homologyMap_comp_classOfRepresentative (P : CochainComplex C ℤ)
     {K : DerivedCategory C}
     (e : Qh.obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj P) ≅ K) (d : ℤ) :
-    (homologyFunctor C d).map ((quotientCompQhIso C).hom.app P) ≫
+    (DerivedCategory.homologyFunctor C d).map ((quotientCompQhIso C).hom.app P) ≫
         (homologyFunctorFactors C d).hom.app P ≫ classOfRepresentative P e d =
-      (homologyFunctor C d).map e.hom := by
+      (DerivedCategory.homologyFunctor C d).map e.hom := by
   simp only [classOfRepresentative, homologyFunctorFactorsh_inv_app_quotient_obj_assoc]
   refine Eq.trans (congrArg (fun t =>
-      (homologyFunctor C d).map ((quotientCompQhIso C).hom.app P) ≫
+      (DerivedCategory.homologyFunctor C d).map ((quotientCompQhIso C).hom.app P) ≫
         (homologyFunctorFactors C d).hom.app P ≫ t)
     (Iso.inv_hom_id_app_assoc
       (HomotopyCategory.homologyFunctorFactors C (ComplexShape.up ℤ) d) P _)) ?_
   refine Eq.trans (congrArg (fun t =>
-      (homologyFunctor C d).map ((quotientCompQhIso C).hom.app P) ≫ t)
+      (DerivedCategory.homologyFunctor C d).map ((quotientCompQhIso C).hom.app P) ≫ t)
     (Iso.hom_inv_id_app_assoc (homologyFunctorFactors C d) P _)) ?_
   rw [← CategoryTheory.Functor.map_comp_assoc, Iso.hom_inv_id_app,
     CategoryTheory.Functor.map_id, id_comp]
@@ -113,7 +113,7 @@ instance isIso_classOfRepresentative (P : CochainComplex C ℤ) {K : DerivedCate
     ((((HomotopyCategory.homologyFunctorFactors C (ComplexShape.up ℤ) d).app P).symm ≪≫
       ((homologyFunctorFactorsh C d).app
           ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj P)).symm ≪≫
-      (homologyFunctor C d).mapIso e).hom))
+      (DerivedCategory.homologyFunctor C d).mapIso e).hom))
 
 /-- The inverse half of `Stacks.TopSingleProjection.singleFunctorIsoCompQh_hom_app`. -/
 theorem singleFunctorIsoCompQh_inv_app (M : C) (d : ℤ) :
@@ -170,7 +170,7 @@ and transported along `e` and the induced identification of `Hᵈ(P)` with `Hᵈ
 def representativeToSingle (P : CochainComplex C ℤ) (d : ℤ) [P.IsStrictlyLE d]
     {K : DerivedCategory C}
     (e : Qh.obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj P) ≅ K) :
-    K ⟶ (singleFunctor C d).obj ((homologyFunctor C d).obj K) :=
+    K ⟶ (singleFunctor C d).obj ((DerivedCategory.homologyFunctor C d).obj K) :=
   e.inv ≫ (quotientCompQhIso C).hom.app P ≫
     QToSingle (toSingleTop P d ≫ (HomologicalComplex.single C (ComplexShape.up ℤ) d).map
       (classOfRepresentative P e d))
@@ -189,30 +189,30 @@ theorem eq_truncGEπ_comp (P : CochainComplex C ℤ) (d : ℤ) [P.IsStrictlyLE d
     {K : DerivedCategory C}
     (e : Qh.obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj P) ≅ K)
     (ε : (TStructure.t.truncGE d).obj K ≅
-      (singleFunctor C d).obj ((homologyFunctor C d).obj K))
-    (hε : (homologyFunctor C d).map ((TStructure.t.truncGEπ d).app K ≫ ε.hom) ≫
-        (singleFunctorCompHomologyFunctorIso C d).hom.app ((homologyFunctor C d).obj K) =
-      𝟙 ((homologyFunctor C d).obj K)) :
+      (singleFunctor C d).obj ((DerivedCategory.homologyFunctor C d).obj K))
+    (hε : (DerivedCategory.homologyFunctor C d).map ((TStructure.t.truncGEπ d).app K ≫ ε.hom) ≫
+        (singleFunctorCompHomologyFunctorIso C d).hom.app ((DerivedCategory.homologyFunctor C d).obj K) =
+      𝟙 ((DerivedCategory.homologyFunctor C d).obj K)) :
     (TStructure.t.truncGEπ d).app K ≫ ε.hom = representativeToSingle P d e := by
   have hc : HomologicalComplex.homologyMap (toSingleTop P d) d ≫
       ((HomologicalComplex.singleObjHomologySelfIso (ComplexShape.up ℤ) d (P.homology d)).hom ≫
         classOfRepresentative P e d) = classOfRepresentative P e d :=
     (assoc _ _ _).symm.trans ((congrArg (fun t => t ≫ classOfRepresentative P e d)
       (homologyMap_toSingleTop P d)).trans (id_comp _))
-  have hΨ : (homologyFunctor C d).map ((quotientCompQhIso C).hom.app P) ≫
-        (homologyFunctor C d).map (QToSingle (toSingleTop P d ≫
+  have hΨ : (DerivedCategory.homologyFunctor C d).map ((quotientCompQhIso C).hom.app P) ≫
+        (DerivedCategory.homologyFunctor C d).map (QToSingle (toSingleTop P d ≫
           (HomologicalComplex.single C (ComplexShape.up ℤ) d).map
             (classOfRepresentative P e d))) ≫
-        (singleFunctorCompHomologyFunctorIso C d).hom.app ((homologyFunctor C d).obj K) =
-      (homologyFunctor C d).map e.hom := by
+        (singleFunctorCompHomologyFunctorIso C d).hom.app ((DerivedCategory.homologyFunctor C d).obj K) =
+      (DerivedCategory.homologyFunctor C d).map e.hom := by
     rw [homologyMap_QToSingle_comp]
     exact (congrArg (fun t =>
-        (homologyFunctor C d).map ((quotientCompQhIso C).hom.app P) ≫
+        (DerivedCategory.homologyFunctor C d).map ((quotientCompQhIso C).hom.app P) ≫
           (homologyFunctorFactors C d).hom.app P ≫ t) hc).trans
       (homologyMap_comp_classOfRepresentative P e d)
-  have hφ : (homologyFunctor C d).map (representativeToSingle P d e) ≫
-      (singleFunctorCompHomologyFunctorIso C d).hom.app ((homologyFunctor C d).obj K) =
-      𝟙 ((homologyFunctor C d).obj K) := by
+  have hφ : (DerivedCategory.homologyFunctor C d).map (representativeToSingle P d e) ≫
+      (singleFunctorCompHomologyFunctorIso C d).hom.app ((DerivedCategory.homologyFunctor C d).obj K) =
+      𝟙 ((DerivedCategory.homologyFunctor C d).obj K) := by
     rw [representativeToSingle, CategoryTheory.Functor.map_comp,
       CategoryTheory.Functor.map_comp, assoc, assoc, hΨ,
       ← CategoryTheory.Functor.map_comp, Iso.inv_hom_id,
@@ -244,31 +244,31 @@ comparison of derived functors has its components, with a trailing morphism `t` 
 that no reassociation is needed at the point of use. -/
 theorem homologyMap_Qh_map_quotient_map_comp {Y : CochainComplex D ℤ} {M Z : D} {d : ℤ}
     (w : Y ⟶ (HomologicalComplex.single D (ComplexShape.up ℤ) d).obj M) (t : M ⟶ Z) :
-    (homologyFunctor D d).map
+    (DerivedCategory.homologyFunctor D d).map
           (Qh.map ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).map w)) ≫
-        (homologyFunctor D d).map ((singleFunctorIsoCompQh D d).inv.app M) ≫
+        (DerivedCategory.homologyFunctor D d).map ((singleFunctorIsoCompQh D d).inv.app M) ≫
         (singleFunctorCompHomologyFunctorIso D d).hom.app M ≫ t =
       ((homologyFunctorFactorsh D d).hom.app
             ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).obj Y) ≫
           (HomotopyCategory.homologyFunctorFactors D (ComplexShape.up ℤ) d).hom.app Y) ≫
         HomologicalComplex.homologyMap w d ≫
         (HomologicalComplex.singleObjHomologySelfIso (ComplexShape.up ℤ) d M).hom ≫ t := by
-  have h1 : (homologyFunctor D d).map
+  have h1 : (DerivedCategory.homologyFunctor D d).map
         (Qh.map ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).map w)) ≫
-      (homologyFunctor D d).map ((singleFunctorIsoCompQh D d).inv.app M) =
-      (homologyFunctor D d).map ((quotientCompQhIso D).hom.app Y) ≫
-        (homologyFunctor D d).map (QToSingle w) :=
-    ((homologyFunctor D d).map_comp _ _).symm.trans
-      ((congrArg ((homologyFunctor D d).map)
+      (DerivedCategory.homologyFunctor D d).map ((singleFunctorIsoCompQh D d).inv.app M) =
+      (DerivedCategory.homologyFunctor D d).map ((quotientCompQhIso D).hom.app Y) ≫
+        (DerivedCategory.homologyFunctor D d).map (QToSingle w) :=
+    ((DerivedCategory.homologyFunctor D d).map_comp _ _).symm.trans
+      ((congrArg ((DerivedCategory.homologyFunctor D d).map)
           (Qh_map_quotient_map_comp_singleFunctorIsoCompQh_inv w)).trans
-        ((homologyFunctor D d).map_comp _ _))
+        ((DerivedCategory.homologyFunctor D d).map_comp _ _))
   rw [homologyFunctorFactorsh_hom_app_comp]
   refine Eq.trans (assoc _ _ _).symm ?_
   refine Eq.trans (congrArg (fun z => z ≫
       (singleFunctorCompHomologyFunctorIso D d).hom.app M ≫ t) h1) ?_
   refine Eq.trans (assoc _ _ _) ?_
   refine Eq.trans (congrArg (fun z =>
-      (homologyFunctor D d).map ((quotientCompQhIso D).hom.app Y) ≫ z)
+      (DerivedCategory.homologyFunctor D d).map ((quotientCompQhIso D).hom.app Y) ≫ z)
     ((assoc _ _ _).symm.trans ((congrArg (fun z => z ≫ t) (homologyMap_QToSingle w)).trans
       ((assoc _ _ _).trans (congrArg (fun z =>
         (homologyFunctorFactors D d).hom.app Y ≫ z) (assoc _ _ _)))))) ?_
@@ -330,7 +330,7 @@ theorem classOfRepresentative_comp_eq_mapHomology
     {K : DerivedCategory C}
     (e : Qh.obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj P) ≅ K)
     (v : P ⟶ (HomologicalComplex.single C (ComplexShape.up ℤ) d).obj
-      ((homologyFunctor C d).obj K))
+      ((DerivedCategory.homologyFunctor C d).obj K))
     (hv : v = toSingleTop P d ≫ (HomologicalComplex.single C (ComplexShape.up ℤ) d).map
       (classOfRepresentative P e d))
     (c₁ : L.obj (Qh.obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj P)) ⟶
@@ -338,35 +338,35 @@ theorem classOfRepresentative_comp_eq_mapHomology
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))
     (c₂ : L.obj (Qh.obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj
           ((HomologicalComplex.single C (ComplexShape.up ℤ) d).obj
-            ((homologyFunctor C d).obj K)))) ⟶
+            ((DerivedCategory.homologyFunctor C d).obj K)))) ⟶
       Qh.obj ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).obj
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj
           ((HomologicalComplex.single C (ComplexShape.up ℤ) d).obj
-            ((homologyFunctor C d).obj K)))))
+            ((DerivedCategory.homologyFunctor C d).obj K)))))
     (hsq : L.map (Qh.map ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).map v)) ≫ c₂ =
       c₁ ≫ Qh.map ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).map
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map v)))
-    (hdps : (homologyFunctor D d).obj
-          (L.obj ((singleFunctor C d).obj ((homologyFunctor C d).obj K))) ⟶
-      G.obj ((homologyFunctor C d).obj K))
+    (hdps : (DerivedCategory.homologyFunctor D d).obj
+          (L.obj ((singleFunctor C d).obj ((DerivedCategory.homologyFunctor C d).obj K))) ⟶
+      G.obj ((DerivedCategory.homologyFunctor C d).obj K))
     (hhdps : hdps =
-      (homologyFunctor D d).map
-          (L.map ((singleFunctorIsoCompQh C d).hom.app ((homologyFunctor C d).obj K)) ≫ c₂ ≫
+      (DerivedCategory.homologyFunctor D d).map
+          (L.map ((singleFunctorIsoCompQh C d).hom.app ((DerivedCategory.homologyFunctor C d).obj K)) ≫ c₂ ≫
             Qh.map ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).map
               ((singleMapHomologicalComplex G (ComplexShape.up ℤ) d).hom.app
-                ((homologyFunctor C d).obj K))) ≫
+                ((DerivedCategory.homologyFunctor C d).obj K))) ≫
             (singleFunctorIsoCompQh D d).inv.app
-              (G.obj ((homologyFunctor C d).obj K))) ≫
+              (G.obj ((DerivedCategory.homologyFunctor C d).obj K))) ≫
         (singleFunctorCompHomologyFunctorIso D d).hom.app
-          (G.obj ((homologyFunctor C d).obj K)))
-    (κ : K ⟶ (singleFunctor C d).obj ((homologyFunctor C d).obj K))
+          (G.obj ((DerivedCategory.homologyFunctor C d).obj K)))
+    (κ : K ⟶ (singleFunctor C d).obj ((DerivedCategory.homologyFunctor C d).obj K))
     (hκ : κ = e.inv ≫ (quotientCompQhIso C).hom.app P ≫ QToSingle v)
-    (u : G.obj ((homologyFunctor C d).obj K) ≅ (homologyFunctor D d).obj (L.obj K))
-    (hu : u.inv = (homologyFunctor D d).map (L.map κ) ≫ hdps)
-    (comparison : (homologyFunctor D d).obj (L.obj K) ⟶
+    (u : G.obj ((DerivedCategory.homologyFunctor C d).obj K) ≅ (DerivedCategory.homologyFunctor D d).obj (L.obj K))
+    (hu : u.inv = (DerivedCategory.homologyFunctor D d).map (L.map κ) ≫ hdps)
+    (comparison : (DerivedCategory.homologyFunctor D d).obj (L.obj K) ⟶
       ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P).homology d)
     (hcomparison : comparison =
-      (homologyFunctor D d).map (L.map e.inv ≫ c₁) ≫
+      (DerivedCategory.homologyFunctor D d).map (L.map e.inv ≫ c₁) ≫
         (homologyFunctorFactorsh D d).hom.app
           ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).obj
             ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) ≫
@@ -376,7 +376,7 @@ theorem classOfRepresentative_comp_eq_mapHomology
       Stacks.MapHomologyCycles.mapHomology G P d := by
   have hD : (G.mapHomologicalComplex (ComplexShape.up ℤ)).map v ≫
       (singleMapHomologicalComplex G (ComplexShape.up ℤ) d).hom.app
-        ((homologyFunctor C d).obj K) =
+        ((DerivedCategory.homologyFunctor C d).obj K) =
       mapToSingleTop G P d ≫ (HomologicalComplex.single D (ComplexShape.up ℤ) d).map
         (G.map (classOfRepresentative P e d)) := by
     rw [hv]
@@ -384,31 +384,31 @@ theorem classOfRepresentative_comp_eq_mapHomology
   have hL5 := homologyMap_eq_id G P d (classOfRepresentative P e d)
     ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map v ≫
       (singleMapHomologicalComplex G (ComplexShape.up ℤ) d).hom.app
-        ((homologyFunctor C d).obj K)) hD
-  have hcomb : (homologyFunctor D d).map (Qh.map
+        ((DerivedCategory.homologyFunctor C d).obj K)) hD
+  have hcomb : (DerivedCategory.homologyFunctor D d).map (Qh.map
           ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).map
             ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map v))) ≫
-        (homologyFunctor D d).map (Qh.map
+        (DerivedCategory.homologyFunctor D d).map (Qh.map
           ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).map
             ((singleMapHomologicalComplex G (ComplexShape.up ℤ) d).hom.app
-              ((homologyFunctor C d).obj K)))) =
-      (homologyFunctor D d).map (Qh.map
+              ((DerivedCategory.homologyFunctor C d).obj K)))) =
+      (DerivedCategory.homologyFunctor D d).map (Qh.map
         ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).map
           ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map v ≫
             (singleMapHomologicalComplex G (ComplexShape.up ℤ) d).hom.app
-              ((homologyFunctor C d).obj K)))) :=
+              ((DerivedCategory.homologyFunctor C d).obj K)))) :=
     by simp only [Functor.map_comp]
-  have key3 : (homologyFunctor D d).map (Qh.map
+  have key3 : (DerivedCategory.homologyFunctor D d).map (Qh.map
           ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).map
             ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map v))) ≫
-        (homologyFunctor D d).map (Qh.map
+        (DerivedCategory.homologyFunctor D d).map (Qh.map
           ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).map
             ((singleMapHomologicalComplex G (ComplexShape.up ℤ) d).hom.app
-              ((homologyFunctor C d).obj K)))) ≫
-        (homologyFunctor D d).map ((singleFunctorIsoCompQh D d).inv.app
-          (G.obj ((homologyFunctor C d).obj K))) ≫
+              ((DerivedCategory.homologyFunctor C d).obj K)))) ≫
+        (DerivedCategory.homologyFunctor D d).map ((singleFunctorIsoCompQh D d).inv.app
+          (G.obj ((DerivedCategory.homologyFunctor C d).obj K))) ≫
         (singleFunctorCompHomologyFunctorIso D d).hom.app
-          (G.obj ((homologyFunctor C d).obj K)) ≫
+          (G.obj ((DerivedCategory.homologyFunctor C d).obj K)) ≫
         (inv (G.map (classOfRepresentative P e d)) ≫
           Stacks.MapHomologyCycles.mapHomology G P d) =
       (homologyFunctorFactorsh D d).hom.app
@@ -418,10 +418,10 @@ theorem classOfRepresentative_comp_eq_mapHomology
           ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) := by
     refine Eq.trans (assoc _ _ _).symm ?_
     refine Eq.trans (congrArg (fun z => z ≫
-        (homologyFunctor D d).map ((singleFunctorIsoCompQh D d).inv.app
-          (G.obj ((homologyFunctor C d).obj K))) ≫
+        (DerivedCategory.homologyFunctor D d).map ((singleFunctorIsoCompQh D d).inv.app
+          (G.obj ((DerivedCategory.homologyFunctor C d).obj K))) ≫
         (singleFunctorCompHomologyFunctorIso D d).hom.app
-          (G.obj ((homologyFunctor C d).obj K)) ≫
+          (G.obj ((DerivedCategory.homologyFunctor C d).obj K)) ≫
         (inv (G.map (classOfRepresentative P e d)) ≫
           Stacks.MapHomologyCycles.mapHomology G P d)) hcomb) ?_
     refine Eq.trans (homologyMap_Qh_map_quotient_map_comp _ _) ?_
@@ -432,52 +432,52 @@ theorem classOfRepresentative_comp_eq_mapHomology
         (HomotopyCategory.homologyFunctorFactors D (ComplexShape.up ℤ) d).hom.app
           ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) ≫ z) hL5) ?_
     exact comp_id _
-  have h2a : (homologyFunctor D d).map (L.map ((quotientCompQhIso C).hom.app P ≫
+  have h2a : (DerivedCategory.homologyFunctor D d).map (L.map ((quotientCompQhIso C).hom.app P ≫
           QToSingle v)) ≫
-        (homologyFunctor D d).map (L.map
-          ((singleFunctorIsoCompQh C d).hom.app ((homologyFunctor C d).obj K))) =
-      (homologyFunctor D d).map (L.map (Qh.map
+        (DerivedCategory.homologyFunctor D d).map (L.map
+          ((singleFunctorIsoCompQh C d).hom.app ((DerivedCategory.homologyFunctor C d).obj K))) =
+      (DerivedCategory.homologyFunctor D d).map (L.map (Qh.map
         ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).map v))) :=
     by
     rw [← Functor.map_comp, ← L.map_comp, assoc]
-    exact congrArg (fun t => (homologyFunctor D d).map (L.map t))
+    exact congrArg (fun t => (DerivedCategory.homologyFunctor D d).map (L.map t))
       (quotientCompQhIso_hom_app_comp_QToSingle v)
-  have h2b : (homologyFunctor D d).map (L.map (Qh.map
+  have h2b : (DerivedCategory.homologyFunctor D d).map (L.map (Qh.map
           ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).map v))) ≫
-        (homologyFunctor D d).map c₂ =
-      (homologyFunctor D d).map c₁ ≫
-        (homologyFunctor D d).map (Qh.map
+        (DerivedCategory.homologyFunctor D d).map c₂ =
+      (DerivedCategory.homologyFunctor D d).map c₁ ≫
+        (DerivedCategory.homologyFunctor D d).map (Qh.map
           ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).map
             ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map v))) :=
     by rw [← Functor.map_comp, hsq, Functor.map_comp]
   have hhdps' : hdps =
-      (homologyFunctor D d).map
-          (L.map ((singleFunctorIsoCompQh C d).hom.app ((homologyFunctor C d).obj K))) ≫
-        (homologyFunctor D d).map c₂ ≫
-        (homologyFunctor D d).map (Qh.map
+      (DerivedCategory.homologyFunctor D d).map
+          (L.map ((singleFunctorIsoCompQh C d).hom.app ((DerivedCategory.homologyFunctor C d).obj K))) ≫
+        (DerivedCategory.homologyFunctor D d).map c₂ ≫
+        (DerivedCategory.homologyFunctor D d).map (Qh.map
           ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).map
             ((singleMapHomologicalComplex G (ComplexShape.up ℤ) d).hom.app
-              ((homologyFunctor C d).obj K)))) ≫
-        (homologyFunctor D d).map ((singleFunctorIsoCompQh D d).inv.app
-          (G.obj ((homologyFunctor C d).obj K))) ≫
+              ((DerivedCategory.homologyFunctor C d).obj K)))) ≫
+        (DerivedCategory.homologyFunctor D d).map ((singleFunctorIsoCompQh D d).inv.app
+          (G.obj ((DerivedCategory.homologyFunctor C d).obj K))) ≫
         (singleFunctorCompHomologyFunctorIso D d).hom.app
-          (G.obj ((homologyFunctor C d).obj K)) := by
+          (G.obj ((DerivedCategory.homologyFunctor C d).obj K)) := by
     rw [hhdps]
     refine Eq.trans (congrArg (fun z => z ≫
         (singleFunctorCompHomologyFunctorIso D d).hom.app
-          (G.obj ((homologyFunctor C d).obj K)))
-      (((homologyFunctor D d).map_comp _ _).trans (congrArg (fun z =>
-          (homologyFunctor D d).map (L.map ((singleFunctorIsoCompQh C d).hom.app
-            ((homologyFunctor C d).obj K))) ≫ z)
-        (((homologyFunctor D d).map_comp _ _).trans (congrArg (fun z =>
-            (homologyFunctor D d).map c₂ ≫ z)
-          ((homologyFunctor D d).map_comp _ _)))))) ?_
+          (G.obj ((DerivedCategory.homologyFunctor C d).obj K)))
+      (((DerivedCategory.homologyFunctor D d).map_comp _ _).trans (congrArg (fun z =>
+          (DerivedCategory.homologyFunctor D d).map (L.map ((singleFunctorIsoCompQh C d).hom.app
+            ((DerivedCategory.homologyFunctor C d).obj K))) ≫ z)
+        (((DerivedCategory.homologyFunctor D d).map_comp _ _).trans (congrArg (fun z =>
+            (DerivedCategory.homologyFunctor D d).map c₂ ≫ z)
+          ((DerivedCategory.homologyFunctor D d).map_comp _ _)))))) ?_
     exact assoc₄ _ _ _ _ _
-  have key2 : (homologyFunctor D d).map (L.map ((quotientCompQhIso C).hom.app P ≫
+  have key2 : (DerivedCategory.homologyFunctor D d).map (L.map ((quotientCompQhIso C).hom.app P ≫
           QToSingle v)) ≫
         hdps ≫ (inv (G.map (classOfRepresentative P e d)) ≫
           Stacks.MapHomologyCycles.mapHomology G P d) =
-      (homologyFunctor D d).map c₁ ≫
+      (DerivedCategory.homologyFunctor D d).map c₁ ≫
         (homologyFunctorFactorsh D d).hom.app
           ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).obj
             ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) ≫
@@ -485,24 +485,24 @@ theorem classOfRepresentative_comp_eq_mapHomology
           ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) := by
     rw [hhdps']
     refine Eq.trans (congrArg (fun z =>
-      (homologyFunctor D d).map (L.map ((quotientCompQhIso C).hom.app P ≫
+      (DerivedCategory.homologyFunctor D d).map (L.map ((quotientCompQhIso C).hom.app P ≫
         QToSingle v)) ≫ z) (assoc₅ _ _ _ _ _ _)) ?_
     refine Eq.trans (assoc _ _ _).symm ?_
     refine Eq.trans (congrArg (fun z => z ≫ _) h2a) ?_
     refine Eq.trans (assoc _ _ _).symm ?_
     refine Eq.trans (congrArg (fun z => z ≫ _) h2b) ?_
     refine Eq.trans (assoc _ _ _) ?_
-    exact congrArg (fun z => (homologyFunctor D d).map c₁ ≫ z) key3
-  have hXe : (homologyFunctor D d).map (L.map e.inv) ≫
-      (homologyFunctor D d).map (L.map ((quotientCompQhIso C).hom.app P ≫ QToSingle v)) =
-      (homologyFunctor D d).map (L.map κ) :=
+    exact congrArg (fun z => (DerivedCategory.homologyFunctor D d).map c₁ ≫ z) key3
+  have hXe : (DerivedCategory.homologyFunctor D d).map (L.map e.inv) ≫
+      (DerivedCategory.homologyFunctor D d).map (L.map ((quotientCompQhIso C).hom.app P ≫ QToSingle v)) =
+      (DerivedCategory.homologyFunctor D d).map (L.map κ) :=
     by rw [← Functor.map_comp, ← L.map_comp, hκ]
   have hcomp2 : comparison = u.inv ≫ (inv (G.map (classOfRepresentative P e d)) ≫
       Stacks.MapHomologyCycles.mapHomology G P d) := by
     rw [hcomparison, CategoryTheory.Functor.map_comp]
     refine Eq.trans (assoc _ _ _) ?_
     refine Eq.trans (congrArg (fun z =>
-      (homologyFunctor D d).map (L.map e.inv) ≫ z) key2.symm) ?_
+      (DerivedCategory.homologyFunctor D d).map (L.map e.inv) ≫ z) key2.symm) ?_
     refine Eq.trans (assoc _ _ _).symm ?_
     refine Eq.trans (congrArg (fun z => z ≫ hdps ≫ (inv (G.map
       (classOfRepresentative P e d)) ≫ Stacks.MapHomologyCycles.mapHomology G P d)) hXe) ?_

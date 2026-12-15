@@ -59,6 +59,7 @@ in arbitrary, possibly different, universes. Annihilation is expressed as contai
 
 /-! ### Ext and the first relations of generators of an ideal -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -529,3 +530,4 @@ end FormalGlueing
 end
 
 end
+end Stacks

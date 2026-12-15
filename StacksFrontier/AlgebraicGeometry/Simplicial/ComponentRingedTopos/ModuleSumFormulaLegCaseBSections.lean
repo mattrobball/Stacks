@@ -179,9 +179,10 @@ one object of the site and each side unfolds to the right Kan extension of the s
 * [Stacks Project, Tag 0D72](https://stacks.math.columbia.edu/tag/0D72)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open Stacks.Sites.ComponentModuleSumFormula
 
 universe u
@@ -558,3 +559,4 @@ theorem extendScalarsIdIso_inv_app_apply {D : Type u} [SmallCategory D]
 end CategoryTheory.CocontinuousSimplicialSite
 
 end
+end Stacks

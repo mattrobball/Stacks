@@ -155,7 +155,7 @@ classes along `g` followed by the transport along the canonical identification `
 both are injective. No hypothesis beyond the isomorphism case of Stacks 02TA for the Gysin
 system, which the restriction map carries already. -/
 theorem chowCohomologyRestriction_injective_of_isEnvelope
-    (hgys : G.IsNaturalUnderBaseChangeIso) (hgE : IsEnvelope g) :
+    (hgys : G.IsNaturalUnderBaseChangeIso) (hgE : AlgebraicGeometry.IsEnvelope g) :
     Function.Injective (chowCohomologyRestriction C G sX g p hgys) := by
   intro c d hcd
   refine bivariantRestrictionAddHom_injective_of_isEnvelope' C G sX sX (𝟙 X)
@@ -186,7 +186,7 @@ theorem rationalChowCohomologyRestriction_tmul (hgys : G.IsNaturalUnderBaseChang
 statement is `Stacks.Chow.chowCohomologyRestriction_injective_of_isEnvelope`, and `𝐐` is flat
 over `𝐙`, being a localization of it, so tensoring with `𝐐` preserves the injectivity. -/
 theorem rationalChowCohomologyRestriction_injective_of_isEnvelope
-    (hgys : G.IsNaturalUnderBaseChangeIso) (hgE : IsEnvelope g) :
+    (hgys : G.IsNaturalUnderBaseChangeIso) (hgE : AlgebraicGeometry.IsEnvelope g) :
     Function.Injective (rationalChowCohomologyRestriction C G sX g p hgys) := by
   have hflat : Module.Flat ℤ ℚ := IsLocalization.flat ℚ (nonZeroDivisors ℤ)
   exact Module.Flat.lTensor_preserves_injective_linearMap _

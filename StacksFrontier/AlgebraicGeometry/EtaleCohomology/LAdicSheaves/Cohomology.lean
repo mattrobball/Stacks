@@ -64,49 +64,49 @@ place of `Hⁱ`, is available, and under which these groups are finitely generat
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits AlgebraicGeometry Opposite
-  AlgebraicGeometry.SmallEtale
+  _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
 
 variable [HasExt.{u + 1}
-  (Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})]
+  (Sheaf (topology B X.obj X.property) AddCommGrpCat.{u + 1})]
 
 /-- Étale cohomology of an abelian sheaf on the small étale site of `X` in degree `i`, as a
 functor: the `Ext`-group from the constant sheaf with value `ℤ`. -/
 public abbrev etaleCohomologyFunctor (i : ℕ) :
-    Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1} ⥤
+    Sheaf (topology B X.obj X.property) AddCommGrpCat.{u + 1} ⥤
       AddCommGrpCat.{u + 1} :=
-  Sheaf.functorH.{u + 1, u + 1, u, u + 1} (SmallEtale.topology B X.obj X.property) i
+  Sheaf.functorH.{u + 1, u + 1, u, u + 1} (topology B X.obj X.property) i
 
 variable (ℓ : ℕ)
 
 /-- The abelian sheaf underlying a sheaf of `ℤ/ℓⁿ⁺¹ℤ`-modules on the small étale site. -/
 public abbrev FiniteLevelSheaf.toAbelianSheaf (n : ℕ) :
     FiniteLevelSheaf B X ℓ n ⥤
-      Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1} :=
-  sheafCompose (SmallEtale.topology B X.obj X.property)
+      Sheaf (topology B X.obj X.property) AddCommGrpCat.{u + 1} :=
+  sheafCompose (topology B X.obj X.property)
     (forget₂ (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) AddCommGrpCat.{u + 1})
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- The abelian sheaf underlying the level `n` of an ℓ-adic sheaf. -/
 public def LAdicSheaf.abelianLevel (F : LAdicSheaf B X ℓ) (n : ℕ) :
-    Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1} :=
+    Sheaf (topology B X.obj X.property) AddCommGrpCat.{u + 1} :=
   (FiniteLevelSheaf.toAbelianSheaf B X ℓ n).obj (F.level n)
 
 /-- The transition map of an ℓ-adic sheaf, read on the underlying abelian sheaves: restricting

@@ -67,6 +67,7 @@ the adjunctions.
 * [Stacks Project, Tag 08F3](https://stacks.math.columbia.edu/tag/08F3)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.quasicoherentSheaves_isWeakSerreClass_schemeUniverse
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -76,18 +77,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isGrothendieckAbelian_modules
 
 attribute [local instance] smallEtaleRingedSite_hasSheafify_addCommGrpCat
   smallEtaleRingedSite_wEqualsLocallyBijective_addCommGrpCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The predicate "every cohomology sheaf is quasi-coherent" on `D(𝒪_Z)`, for an algebraic space
 `Z`, in an arbitrary model of `D(𝒪_Z)`. -/
@@ -226,10 +228,10 @@ quasi-separated algebraic spaces the hypotheses are [Stacks, Tag 08FA] part (1),
 theorem isLeftAdjoint_liftQuasicoherentDerived_of_compact_generator
     [R.CommShift ℤ] [R.IsTriangulated] (hR : PreservesQuasicoherentDerived R)
     [∀ I : Type u, PreservesColimitsOfShape (Discrete I) (liftQuasicoherentDerived R hR)]
-    (G : QuasicoherentDerivedCategoryOfModel X) [IsCompactObject.{u} G]
-    (hG : (ObjectProperty.singleton G).IsWeakTriangulatedGenerator) :
+    (G : QuasicoherentDerivedCategoryOfModel X) [CategoryTheory.IsCompactObject.{u} G]
+    (hG : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G))) :
     (liftQuasicoherentDerived R hR).IsLeftAdjoint :=
-  Pretriangulated.isLeftAdjoint_lift_of_compact_generator (quasicoherentDerivedProperty X)
+  CategoryTheory.Pretriangulated.isLeftAdjoint_lift_of_compact_generator (quasicoherentDerivedProperty X)
     (quasicoherentDerivedProperty Y) R inferInstance inferInstance hR G hG
 
 /-! ### The right adjoint -/
@@ -257,3 +259,4 @@ end Adjoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

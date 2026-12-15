@@ -57,7 +57,7 @@ so an isomorphism in each degree is enough (`…GradedSections.homOfLE_glued_eq_
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open Stacks.RingedSpace RingedSpaceModuleAdjunction
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
@@ -265,7 +265,7 @@ theorem pullPowSection_eq_powTransport (m : ℕ) (O : Z.Opens) (x : Γ(natTensor
   have h := pullbackUnit_naturality (f := ringedSpaceHom k) (powCompare M m).hom (op O) x
   exact (congrArg (fun z => (powCompare ((Scheme.Modules.pullback k).obj M) m).inv.app (k ⁻¹ᵁ O)
     ((Stacks.TensorPowerPullback.pullbackIntPowIso (ringedSpaceHom k) M (m : ℤ)).hom.val.app
-      ((opensMap (ringedSpaceHom k)).op.obj (op O)) z)) h).symm
+      ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom k)).op.obj (op O)) z)) h).symm
 
 omit [Stacks.Ample.IsInvertibleModule Z M] in
 /-- **Two unit readings of one section along equal morphisms correspond under an isomorphism**,
@@ -312,7 +312,7 @@ theorem restrictPowSection_pullPowSection (U : Z.Opens) (m : ℕ) (x : Γ(natTen
   have h1 := Stacks.PullbackCompMonoidal.comparison_pullbackUnit (ringedSpaceHom k)
     (ringedSpaceHom (k ⁻¹ᵁ U).ι) (natTensorPow M m : Z.Modules) (op U) x
   have h2 := pullbackUnit_naturality (f := ringedSpaceHom (k ⁻¹ᵁ U).ι) (powTransport k M m).hom
-    ((opensMap (ringedSpaceHom k)).op.obj (op U))
+    ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom k)).op.obj (op U))
     (pullbackUnit (ringedSpaceHom k) (natTensorPow M m : Z.Modules) (op U) x)
   rw [restrictPowSection, pullPowSection_eq_powTransport, pullPowSection_eq_powTransport]
   refine congrArg (fun z => (natTensorPow ((Scheme.Modules.pullback (k ⁻¹ᵁ U).ι).obj
@@ -349,7 +349,7 @@ theorem pullSection_restrictPowSection (U : Z.Opens) (j : Z' ⟶ U.toScheme) (m 
   have h1 := Stacks.PullbackCompMonoidal.comparison_pullbackUnit (ringedSpaceHom U.ι)
     (ringedSpaceHom j) (natTensorPow M m : Z.Modules) (op U) x
   have h2 := pullbackUnit_naturality (f := ringedSpaceHom j) (powTransport U.ι M m).hom
-    ((opensMap (ringedSpaceHom U.ι)).op.obj (op U))
+    ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom U.ι)).op.obj (op U))
     (pullbackUnit (ringedSpaceHom U.ι) (natTensorPow M m : Z.Modules) (op U) x)
   rw [Stacks.AlgebraicGeometry.RelativeProjQcohSheaf.pullSection_eq_pullbackUnit,
     restrictPowSection, pullPowSection_eq_powTransport]

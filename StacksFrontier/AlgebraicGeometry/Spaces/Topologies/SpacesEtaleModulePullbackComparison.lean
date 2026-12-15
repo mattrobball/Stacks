@@ -53,13 +53,15 @@ with composition.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The sections of the transport `ι𝓕` are `u`-small. -/
 theorem small_toSpacesEtaleModules_obj (X : AlgebraicSpaces B S hS)
@@ -79,7 +81,7 @@ theorem small_toSpacesEtaleModules_obj (X : AlgebraicSpaces B S hS)
     exact @small_map _ _ (small_ulift _ : Small.{u} (ULift.{u + 1} (F.val.obj (op W)))) e'
   have : (comparisonFunctor B S hS X).IsCoverDense (SpacesEtale.topology B S hS X) :=
     Functor.IsDenseSubsite.isCoverDense' (J := SmallEtale.topology B S hS X.obj)
-  exact Functor.IsCoverDense.small_obj_of_small_obj_map (comparisonFunctor B S hS X) P h V.unop
+  exact CategoryTheory.Functor.IsCoverDense.small_obj_of_small_obj_map (comparisonFunctor B S hS X) P h V.unop
 
 /-- The universe lift of an `𝒪`-module on `X_{spaces,étale}` with sections in `Type u` is in the
 essential image of the transport `ι`. -/
@@ -122,8 +124,9 @@ theorem toSpacesEtaleModules_full_faithful_essImage (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 /-- Sheafification of presheaves of abelian groups in the universe of the structure rings, on
 the spaces-étale site. -/
@@ -196,7 +199,7 @@ def toSpacesEtaleModulesPullbackHom :
         (smallEtaleRingedSiteHom T f).pullbackTopos ⟶
       Space.modulePullback T.fppfSite S T.fppf_mem f ⋙
         Space.toSpacesEtaleModules T.fppfSite S T.fppf_mem Y :=
-  Adjunction.mateOfRightIso (Space.modulePullbackAdjunction T.fppfSite S T.fppf_mem f)
+  CategoryTheory.Adjunction.mateOfRightIso (Space.modulePullbackAdjunction T.fppfSite S T.fppf_mem f)
     (smallEtaleRingedSiteHom T f).pullbackPushforwardAdjunctionTopos
     (toSpacesEtaleModulesPushforwardIso T f)
 
@@ -226,7 +229,7 @@ theorem mem_essImage_pullbackTopos_toSpacesEtaleModules
 isomorphism. -/
 instance isIso_toSpacesEtaleModulesPullbackHom : IsIso (toSpacesEtaleModulesPullbackHom T f) := by
   rw [NatTrans.isIso_iff_isIso_app]
-  exact fun F => Adjunction.isIso_mateOfRightIso_app_of_mem_essImage _ _ _
+  exact fun F => CategoryTheory.Adjunction.isIso_mateOfRightIso_app_of_mem_essImage _ _ _
     (Space.fullyFaithfulToSpacesEtaleModules T.fppfSite S T.fppf_mem X)
     (Space.fullyFaithfulToSpacesEtaleModules T.fppfSite S T.fppf_mem Y)
     (mem_essImage_pullbackTopos_toSpacesEtaleModules T f F)
@@ -234,8 +237,9 @@ instance isIso_toSpacesEtaleModulesPullbackHom : IsIso (toSpacesEtaleModulesPull
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y Z : T.Spaces} (h : Z ⟶ Y) (f : Y ⟶ X)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y Z : T.Spaces} (h : Z ⟶ Y) (f : Y ⟶ X)
 
 attribute [local instance] isContinuous_smallEtaleRingedSiteHom_u
 
@@ -295,3 +299,4 @@ theorem toSpacesEtaleModulesPullbackHom_comp_app
   exact key
 
 end AlgebraicGeometry.BigEtaleSpaceSite
+end Stacks

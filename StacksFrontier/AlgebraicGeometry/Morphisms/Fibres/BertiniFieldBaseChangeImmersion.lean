@@ -71,7 +71,7 @@ sections of that basis. -/
 theorem sectionOf_baseChangeFamily_comp_baseChange {m : ℕ}
     (b : Module.Basis (Fin (m + 1)) D.k D.V) :
     (fun i => (D.baseChangeFamily K).sectionOf (b.baseChange K i)) =
-      fun i => pullbackGlobalSections (D.baseChangeToX K) D.L (D.sectionOf (b i)) := by
+      fun i => AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToX K) D.L (D.sectionOf (b i)) := by
   refine funext fun i => ?_
   rw [Module.Basis.baseChange_apply]
   exact D.sectionOf_baseChangeFamily_one_tmul K (b i)
@@ -96,7 +96,7 @@ theorem isImmersive_baseChangeFamily {m : ℕ} (b : Module.Basis (Fin (m + 1)) D
     (b.baseChange K) hb').mpr ?_
   suffices h : ∀ (t : Fin (m + 1) → Γ((D.baseChangeFamily K).L, ⊤))
       (ht : Stacks.ProjectiveFromSections.GeneratesStalks t),
-      t = (fun i => pullbackGlobalSections (D.baseChangeToX K) D.L (D.sectionOf (b i))) →
+      t = (fun i => AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToX K) D.L (D.sectionOf (b i))) →
       IsImmersion (Stacks.ProjectiveFromSections.toProjectiveSpaceOver t ht
         (D.baseChangeFamily K).toBase) from
     h _ hb' (D.sectionOf_baseChangeFamily_comp_baseChange K b)

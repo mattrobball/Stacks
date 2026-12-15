@@ -355,12 +355,12 @@ of this statement and the comparison is not available; hence the qualified claus
 public instance isQuasicoherentOnSite_tensorSheaf
     (F G : SheafOfModules.{w}
       (TensorSheafification.structureSheaf O.obj (isSheaf_structureRingPresheaf O)))
-    [F.IsQuasicoherentOnSite] [G.IsQuasicoherentOnSite] :
-    ((((Stacks.SheafOfModules.Tensor.sheafTensor
+    [(IsQuasicoherentOnSite F)] [(IsQuasicoherentOnSite G)] :
+    (IsQuasicoherentOnSite ((((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨O.obj, Presheaf.isSheaf_of_isSheaf_comp _ (O.obj) (forget₂ CommRingCat RingCat)
-        ((isSheaf_structureRingPresheaf O))⟩).obj (F)).obj (G))).IsQuasicoherentOnSite := by
-  have hF : F.IsQuasicoherent := ‹F.IsQuasicoherentOnSite›.isQuasicoherent
-  have hG : G.IsQuasicoherent := ‹G.IsQuasicoherentOnSite›.isQuasicoherent
+        ((isSheaf_structureRingPresheaf O))⟩).obj (F)).obj (G)))) := by
+  have hF : F.IsQuasicoherent := ‹(IsQuasicoherentOnSite F)›.isQuasicoherent
+  have hG : G.IsQuasicoherent := ‹(IsQuasicoherentOnSite G)›.isQuasicoherent
   exact SheafOfModules.isQuasicoherentOnSite_of_isQuasicoherent _
 
 /-- **The tensor clause of Stacks 06WV (5) and of Stacks 06WN (2), for the quasi-coherence of
@@ -377,8 +377,8 @@ strings. -/
 public instance isQuasicoherentOnSite_tensorObj
     (F G : SheafOfModules.{w}
       (TensorSheafification.structureSheaf O.obj (isSheaf_structureRingPresheaf O)))
-    [F.IsQuasicoherentOnSite] [G.IsQuasicoherentOnSite] :
-    (MonoidalCategory.tensorObj F G).IsQuasicoherentOnSite :=
+    [(IsQuasicoherentOnSite F)] [(IsQuasicoherentOnSite G)] :
+    (IsQuasicoherentOnSite (MonoidalCategory.tensorObj F G)) :=
   (SheafOfModules.isQuasicoherentOnSite
       (TensorSheafification.structureSheaf O.obj (isSheaf_structureRingPresheaf O))).prop_of_iso
     (Stacks.SheafOfModules.tensorObjIso O.obj (isSheaf_structureRingPresheaf O) F G).symm

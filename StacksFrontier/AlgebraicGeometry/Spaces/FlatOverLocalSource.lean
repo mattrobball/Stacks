@@ -63,15 +63,17 @@ from Stacks 05VW part (2) in this way.
 * [Stacks Project, Tag 0467](https://stacks.math.columbia.edu/tag/0467)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Flatness of a quasi-coherent module over its own algebraic space descends along an étale
 family surjective on points.**  Let `φ_i : U_i ⟶ X` be étale morphisms of algebraic spaces whose
@@ -85,7 +87,7 @@ vertical morphisms are identities, whose flatness hypothesis is flatness of `φ_
 theorem isFlatOver_id_of_isEtale_cover {X : AlgebraicSpaces B S hS} {ι : Type v}
     {U : ι → AlgebraicSpaces B S hS} (φ : ∀ i, U i ⟶ X)
     (hφ : ∀ i, IsEtale B S hS (φ i).hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (hcov : ∀ x : points B S hS X.obj, ∃ (i : ι) (u : points B S hS (U i).obj),
       pointsMap B S hS (U i).obj (φ i).hom u = x)
     (hflat : ∀ i, IsFlatOver B S hS (U i).property (𝟙 (U i) : U i ⟶ U i).hom
@@ -95,7 +97,7 @@ theorem isFlatOver_id_of_isEtale_cover {X : AlgebraicSpaces B S hS} {ι : Type v
   obtain ⟨i, u, hu⟩ := hcov xbar.image
   obtain ⟨ubar, -, hval⟩ := exists_geometricPoint_lift_of_isEtale B S hS (U i).property X.property
     (φ i).hom (hφ i) xbar u hu
-  have : ((modulePullback B S hS (φ i)).obj F).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (φ i)).obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS (φ i) F inferInstance
   have hsq : IsPullback (φ i) (𝟙 (U i)) (𝟙 X) (φ i) :=
     IsPullback.of_vert_isIso ⟨by rw [Category.id_comp, Category.comp_id]⟩
@@ -119,7 +121,7 @@ theorem isFlatOver_id_of_etale_cover_of_representable {T : BigFppfOver B S hS} {
     (hcov : ∀ t : (BigFppfOver.toScheme B S hS).obj T,
       ∃ k, t ∈ Set.range ((BigFppfOver.toScheme B S hS).map (p k)))
     (F : Modules.{u, u} B S hS (schemeSpace T).obj (schemeSpace T).property)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (hflat : ∀ k, IsFlatOver B S hS (schemeSpace (W k)).property
       (𝟙 (schemeSpace (W k)) : schemeSpace (W k) ⟶ schemeSpace (W k)).hom
       ((modulePullback B S hS (schemeSpaceMap (p k))).obj F)) :
@@ -140,3 +142,4 @@ theorem isFlatOver_id_of_etale_cover_of_representable {T : BigFppfOver B S hS} {
 end AlgebraicGeometry.Space
 
 end
+end Stacks

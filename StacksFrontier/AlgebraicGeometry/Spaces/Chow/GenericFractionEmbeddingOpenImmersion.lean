@@ -77,18 +77,20 @@ ring `Q(Γ(U, 𝒪_U))`, and the comparison reduces to two facts about that ring
 * [Stacks Project, Tag 0ENK](https://stacks.math.columbia.edu/tag/0ENK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Elementary étale neighbourhoods of equal points -/
 
@@ -130,7 +132,7 @@ theorem PrimeDivisor.ringEquivOfRingEquiv_neighborhoodTotalFractionRingToGeneric
     [IsLocalRing ↥(Z'.genericHenselianLocalRing B S hS hC hCdec)]
     (U : ElementaryEtaleNeighborhood B S hS A hA (Z.genericPoint B S hS A))
     (V : ElementaryEtaleNeighborhood B S hS C hC (Z'.genericPoint B S hS C))
-    [IsAffine U.scheme.left.obj] [IsAffine V.scheme.left.obj]
+    [AlgebraicGeometry.IsAffine U.scheme.left.obj] [AlgebraicGeometry.IsAffine V.scheme.left.obj]
     (σ : Γ(U.scheme.left.obj, ⊤) ≃+* Γ(V.scheme.left.obj, ⊤))
     (ψ : ↥(Z.genericHenselianLocalRing B S hS hA hAdec) ≃+*
       ↥(Z'.genericHenselianLocalRing B S hS hC hCdec))
@@ -158,8 +160,8 @@ theorem PrimeDivisor.ringEquivOfRingEquiv_neighborhoodTotalFractionRingToGeneric
     IsFractionRing.ringEquivOfRingEquiv_algebraMap, hψ]
 
 variable (hAint : IsIntegralSpace B S hS A) (hCint : IsIntegralSpace B S hS C)
-    (hAN : HasEtaleLocalProperty B S hS A (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hCN : HasEtaleLocalProperty B S hS C (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hAN : HasEtaleLocalProperty B S hS A (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hCN : HasEtaleLocalProperty B S hS C (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
 
 /-- **The two embeddings of Stacks 0ENK agree on a common chart.** Let `(U, u)` and `(V, v)` be
 affine elementary étale neighbourhoods of the generic points of prime divisors `Z ⊂ A` and
@@ -172,9 +174,9 @@ theorem PrimeDivisor.rationalFunctionsToGenericTotalFractionRing_eq_of_chart
     (Z : PrimeDivisor B S hS A) (Z' : PrimeDivisor B S hS C)
     (U : ElementaryEtaleNeighborhood B S hS A hA (Z.genericPoint B S hS A))
     (V : ElementaryEtaleNeighborhood B S hS C hC (Z'.genericPoint B S hS C))
-    [IsAffine U.scheme.left.obj] [IsReduced U.scheme.left.obj] [IsLocallyNoetherian
+    [AlgebraicGeometry.IsAffine U.scheme.left.obj] [AlgebraicGeometry.IsReduced U.scheme.left.obj] [AlgebraicGeometry.IsLocallyNoetherian
         U.scheme.left.obj]
-    [IsAffine V.scheme.left.obj] [IsReduced V.scheme.left.obj] [IsLocallyNoetherian
+    [AlgebraicGeometry.IsAffine V.scheme.left.obj] [AlgebraicGeometry.IsReduced V.scheme.left.obj] [AlgebraicGeometry.IsLocallyNoetherian
         V.scheme.left.obj]
     (σ : Γ(U.scheme.left.obj, ⊤) ≃+* Γ(V.scheme.left.obj, ⊤))
     (ψ : ↥(Z.genericHenselianLocalRing B S hS hA hAdec) ≃+*
@@ -309,7 +311,7 @@ theorem toRationalMap_preimageOfMapGenericPoint
   have hmAf := FactorsThroughDenseOpens.comp_of_map_genericPoint B S hS hA hC hAint hCint f hgen
     hmA
   have hts : (BigFppfOver.toScheme B S hS).map gsq =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (residueFieldHom B S hS A C hC hAint.2.1 hCint.2.1 f
           (genericPoint B S hS hA hAint))) := hspec
   have key : evalSiteRingHom B S hS hC hmAf (q.toRationalMap B S hS) =
@@ -321,7 +323,7 @@ theorem toRationalMap_preimageOfMapGenericPoint
   have hLHS : rationalFunctionsRingEquiv B S hS hA hAint
         ((PartialMap.preimageOfMapGenericPoint B S hS hA hC hAint hCint f hgen q).toRationalMap
           B S hS) =
-      (Scheme.ΓSpecIso (CommRingCat.of
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of
           (residueField B S hS A hAint.2.1 (genericPoint B S hS hA hAint)))).hom
         (evalSitePartial B S hS hA hmA
           (PartialMap.preimageOfMapGenericPoint B S hS hA hC hAint hCint f hgen q)) := rfl
@@ -361,7 +363,7 @@ chart.** For an étale chart `c : W ⟶ A` whose scheme is affine, reduced and l
 and with `c ≫ f` étale, the reading in `Q(Γ(W, 𝒪_W))` of the image of `g ∈ R(C)` in `R(A)` is
 the reading of `g` along `c ≫ f`. -/
 theorem rationalFunctionsToTotalFractionRing_rationalFunctionMap_eq_comp (W : BigFppfOver B S hS)
-    [IsAffine W.left.obj] [IsReduced W.left.obj] [IsLocallyNoetherian W.left.obj]
+    [AlgebraicGeometry.IsAffine W.left.obj] [AlgebraicGeometry.IsReduced W.left.obj] [AlgebraicGeometry.IsLocallyNoetherian W.left.obj]
     (c : yoneda.obj W ⟶ A) (hc : IsEtale B S hS c) (hcf : IsEtale B S hS (c ≫ f))
     (g : rationalFunctions B S hS hC) :
     rationalFunctionsToTotalFractionRing B S hS hA W c hc
@@ -456,8 +458,8 @@ theorem rationalFunctionsRingEquivOfIsOpenImmersion_eq_of_rationalFunctionMap
     hm hgen]
 
 variable (hAdec : IsDecentSpace B S hS A) (hCdec : IsDecentSpace B S hS C)
-    (hAN : HasEtaleLocalProperty B S hS A (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hCN : HasEtaleLocalProperty B S hS C (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hAN : HasEtaleLocalProperty B S hS A (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hCN : HasEtaleLocalProperty B S hS C (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
 
 /-- **The naturality of Stacks 0ENK along an open immersion.** Let `m : A ⟶ C` be an open
 immersion of decent, locally Noetherian, integral algebraic spaces and let `Z ⊂ A` and `Z' ⊂ C`
@@ -489,10 +491,10 @@ theorem PrimeDivisor.exists_rationalFunctionsToGenericTotalFractionRing_of_isOpe
   let V : ElementaryEtaleNeighborhood B S hS C hC (Z'.genericPoint B S hS C) :=
     ElementaryEtaleNeighborhood.ofPointEq B S hS
       (ElementaryEtaleNeighborhood.ofOpenImmersion B S hS hA hC hm N) h
-  have : IsAffine V.scheme.left.obj := inferInstanceAs (IsAffine N.scheme.left.obj)
-  have : IsReduced V.scheme.left.obj := inferInstanceAs (IsReduced N.scheme.left.obj)
-  have : IsLocallyNoetherian V.scheme.left.obj :=
-    inferInstanceAs (IsLocallyNoetherian N.scheme.left.obj)
+  have : AlgebraicGeometry.IsAffine V.scheme.left.obj := inferInstanceAs (AlgebraicGeometry.IsAffine N.scheme.left.obj)
+  have : AlgebraicGeometry.IsReduced V.scheme.left.obj := inferInstanceAs (AlgebraicGeometry.IsReduced N.scheme.left.obj)
+  have : AlgebraicGeometry.IsLocallyNoetherian V.scheme.left.obj :=
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian N.scheme.left.obj)
   -- the two henselian local rings, as henselizations of the stalk of the common chart
   let := henselianLocalRing_isLocalRing B S hS A hA (Z.genericPoint B S hS A) hAdec
   let := henselianLocalRing_isLocalRing B S hS C hC (Z'.genericPoint B S hS C) hCdec
@@ -547,8 +549,8 @@ theorem genericFractionEmbedding_ord_rationalFunctionMap_of_isOpenImmersion
     {Y X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hX : IsAlgebraicSpace B S hS X)
     (hintY : IsIntegralSpace B S hS Y) (hintX : IsIntegralSpace B S hS X)
-    (hNY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hNX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hNX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (p : Y ⟶ X) (hp : IsOpenImmersion B S hS p)
     (hgen : pointsMap B S hS Y p (genericPoint B S hS hY hintY) = genericPoint B S hS hX hintX)
     (P' : PrimeDivisor B S hS Y) (P : PrimeDivisor B S hS X)
@@ -611,3 +613,4 @@ theorem genericFractionEmbedding_ord_rationalFunctionMap_of_isOpenImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

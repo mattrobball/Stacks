@@ -187,7 +187,7 @@ def proj : cechTot cover P ⟶ (globalComplex P).extend ComplexShape.embeddingUp
 
 /-- **The inclusion `P(X) ⟶ Tot(Č({X}, P))`** of global sections as constant `0`-cochains. -/
 def incl : (globalComplex P).extend ComplexShape.embeddingUpNat ⟶ cechTot cover P :=
-  ComplexShape.embeddingUpNat.descExtend (incl₀ P)
+  (ComplexShape.Embedding.descExtend ComplexShape.embeddingUpNat (incl₀ P))
 
 /-- The inclusion followed by the projection is the identity of `P(X)`. -/
 theorem incl_proj : incl P ≫ proj P = 𝟙 _ := by

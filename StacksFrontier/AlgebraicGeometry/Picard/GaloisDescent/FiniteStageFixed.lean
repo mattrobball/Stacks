@@ -95,7 +95,7 @@ private lemma specMap_ofHom_comp_specMap_ofHom {A B C : Type u} [CommRing A] [Co
 /-- `Spec` of the inclusion of an intermediate field, followed by the structure morphism of the
 intermediate field, is the structure morphism of the extension. -/
 lemma specMap_algebraMap_comp_spectrumMap (E : IntermediateField k K) :
-    Spec.map (CommRingCat.ofHom (algebraMap E K)) ≫ spectrumMap k E = spectrumMap k K :=
+    Spec.map (CommRingCat.ofHom (algebraMap E K)) ≫ AlgebraicGeometry.spectrumMap k E = AlgebraicGeometry.spectrumMap k K :=
   specMap_ofHom_comp_specMap_ofHom _ _ _ (IsScalarTower.algebraMap_eq k E K).symm
 
 /-- `Spec` of the inclusion of one intermediate field in a larger one, followed by the structure
@@ -109,9 +109,9 @@ lemma specMap_inclusion_comp_specMap_algebraMap {E F : IntermediateField k K} (h
 /-- **The projection of the base change to a stage.** The morphism `X_K ⟶ X_E` which is the
 identity on the `X`-coordinate and `Spec` of the inclusion `E ⊆ K` on the other. -/
 def stageProjection (E : IntermediateField k K) :
-    SchemeOver.baseChange k K X ⟶ pullback X.hom (spectrumMap k E) :=
-  pullback.lift (pullback.fst X.hom (spectrumMap k K))
-    (pullback.snd X.hom (spectrumMap k K) ≫
+    AlgebraicGeometry.SchemeOver.baseChange k K X ⟶ Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E) :=
+  pullback.lift (pullback.fst X.hom (AlgebraicGeometry.spectrumMap k K))
+    (pullback.snd X.hom (AlgebraicGeometry.spectrumMap k K) ≫
       Spec.map (CommRingCat.ofHom (algebraMap E K)))
     (by rw [Category.assoc, specMap_algebraMap_comp_spectrumMap, pullback.condition])
 
@@ -119,27 +119,27 @@ def stageProjection (E : IntermediateField k K) :
 `X_K ⟶ X`. -/
 @[simp]
 lemma stageProjection_comp_fst (E : IntermediateField k K) :
-    stageProjection X E ≫ pullback.fst X.hom (spectrumMap k E) =
-      pullback.fst X.hom (spectrumMap k K) :=
+    stageProjection X E ≫ pullback.fst X.hom (AlgebraicGeometry.spectrumMap k E) =
+      pullback.fst X.hom (AlgebraicGeometry.spectrumMap k K) :=
   pullback.lift_fst _ _ _
 
 /-- The stage projection `X_K ⟶ X_E` followed by `X_E ⟶ Spec E` is `X_K ⟶ Spec K` followed by
 `Spec` of the inclusion `E ⊆ K`. -/
 @[simp]
 lemma stageProjection_comp_snd (E : IntermediateField k K) :
-    stageProjection X E ≫ pullback.snd X.hom (spectrumMap k E) =
-      pullback.snd X.hom (spectrumMap k K) ≫
+    stageProjection X E ≫ pullback.snd X.hom (AlgebraicGeometry.spectrumMap k E) =
+      pullback.snd X.hom (AlgebraicGeometry.spectrumMap k K) ≫
         Spec.map (CommRingCat.ofHom (algebraMap E K)) :=
   pullback.lift_snd _ _ _
 
 /-- A morphism `X_K ⟶ X_E` over `X` whose `Spec` component is the inclusion `E ⊆ K` is *the*
 stage projection. -/
 lemma eq_stageProjection (E : IntermediateField k K)
-    (p : SchemeOver.baseChange k K X ⟶ pullback X.hom (spectrumMap k E))
-    (hp₁ : p ≫ pullback.fst X.hom (spectrumMap k E) =
-      pullback.fst X.hom (spectrumMap k K))
-    (hp₂ : p ≫ pullback.snd X.hom (spectrumMap k E) =
-      pullback.snd X.hom (spectrumMap k K) ≫
+    (p : AlgebraicGeometry.SchemeOver.baseChange k K X ⟶ Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E))
+    (hp₁ : p ≫ pullback.fst X.hom (AlgebraicGeometry.spectrumMap k E) =
+      pullback.fst X.hom (AlgebraicGeometry.spectrumMap k K))
+    (hp₂ : p ≫ pullback.snd X.hom (AlgebraicGeometry.spectrumMap k E) =
+      pullback.snd X.hom (AlgebraicGeometry.spectrumMap k K) ≫
         Spec.map (CommRingCat.ofHom (algebraMap E K))) :
     p = stageProjection X E :=
   pullback.hom_ext (hp₁.trans (stageProjection_comp_fst X E).symm)
@@ -149,14 +149,14 @@ lemma eq_stageProjection (E : IntermediateField k K)
 morphism of the smaller one, is the structure morphism of the larger one. -/
 lemma specMap_inclusion_comp_spectrumMap {E F : IntermediateField k K} (h : E ≤ F) :
     Spec.map (CommRingCat.ofHom (IntermediateField.inclusion h).toRingHom) ≫
-        spectrumMap k E = spectrumMap k F :=
+        AlgebraicGeometry.spectrumMap k E = AlgebraicGeometry.spectrumMap k F :=
   specMap_ofHom_comp_specMap_ofHom _ _ _ (by ext x; rfl)
 
 /-- **The transition morphism between two stages**, `X_F ⟶ X_E` for `E ≤ F`. -/
 def stageTransition {E F : IntermediateField k K} (h : E ≤ F) :
-    pullback X.hom (spectrumMap k F) ⟶ pullback X.hom (spectrumMap k E) :=
-  pullback.lift (pullback.fst X.hom (spectrumMap k F))
-    (pullback.snd X.hom (spectrumMap k F) ≫
+    Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k F) ⟶ Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E) :=
+  pullback.lift (pullback.fst X.hom (AlgebraicGeometry.spectrumMap k F))
+    (pullback.snd X.hom (AlgebraicGeometry.spectrumMap k F) ≫
       Spec.map (CommRingCat.ofHom (IntermediateField.inclusion h).toRingHom))
     (by rw [Category.assoc, specMap_inclusion_comp_spectrumMap, pullback.condition])
 
@@ -164,11 +164,11 @@ def stageTransition {E F : IntermediateField k K} (h : E ≤ F) :
 lemma stageProjection_eq_comp_stageTransition {E F : IntermediateField k K} (h : E ≤ F) :
     stageProjection X E = stageProjection X F ≫ stageTransition X h := by
   refine (eq_stageProjection X E _ ?_ ?_).symm
-  · rw [Category.assoc, show stageTransition X h ≫ pullback.fst X.hom (spectrumMap k E) =
-      pullback.fst X.hom (spectrumMap k F) from pullback.lift_fst _ _ _,
+  · rw [Category.assoc, show stageTransition X h ≫ pullback.fst X.hom (AlgebraicGeometry.spectrumMap k E) =
+      pullback.fst X.hom (AlgebraicGeometry.spectrumMap k F) from pullback.lift_fst _ _ _,
       stageProjection_comp_fst]
-  · rw [Category.assoc, show stageTransition X h ≫ pullback.snd X.hom (spectrumMap k E) =
-      pullback.snd X.hom (spectrumMap k F) ≫
+  · rw [Category.assoc, show stageTransition X h ≫ pullback.snd X.hom (AlgebraicGeometry.spectrumMap k E) =
+      pullback.snd X.hom (AlgebraicGeometry.spectrumMap k F) ≫
         Spec.map (CommRingCat.ofHom (IntermediateField.inclusion h).toRingHom) from
       pullback.lift_snd _ _ _, ← Category.assoc, stageProjection_comp_snd, Category.assoc,
       specMap_inclusion_comp_specMap_algebraMap]
@@ -177,13 +177,13 @@ lemma stageProjection_eq_comp_stageTransition {E F : IntermediateField k K} (h :
 change of `X` to `K` and the right square is the base change of `X` to `E`, so the left square is
 a pullback. -/
 lemma isPullback_stageProjection (E : IntermediateField k K) :
-    IsPullback (stageProjection X E) (pullback.snd X.hom (spectrumMap k K))
-      (pullback.snd X.hom (spectrumMap k E))
+    IsPullback (stageProjection X E) (pullback.snd X.hom (AlgebraicGeometry.spectrumMap k K))
+      (pullback.snd X.hom (AlgebraicGeometry.spectrumMap k E))
       (Spec.map (CommRingCat.ofHom (algebraMap E K))) := by
   refine IsPullback.of_right ?_ (stageProjection_comp_snd X E)
-    (IsPullback.of_hasPullback X.hom (spectrumMap k E))
+    (IsPullback.of_hasPullback X.hom (AlgebraicGeometry.spectrumMap k E))
   rw [stageProjection_comp_fst, specMap_algebraMap_comp_spectrumMap]
-  exact IsPullback.of_hasPullback X.hom (spectrumMap k K)
+  exact IsPullback.of_hasPullback X.hom (AlgebraicGeometry.spectrumMap k K)
 
 end Stages
 
@@ -194,30 +194,30 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (Spec (.of k
 
 /-- The stage `X_E` is quasi-compact: it is affine over `X`. -/
 instance compactSpace_stage (E : IntermediateField k K) :
-    CompactSpace (pullback X.hom (spectrumMap k E) : Scheme.{u}) :=
+    CompactSpace (Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E) : Scheme.{u}) :=
   letI : MorphismProperty.IsStableUnderBaseChangeAlong (@IsAffineHom) X.hom :=
     ⟨fun sq H => isAffineHom_isStableUnderBaseChange.of_isPullback sq H⟩
-  letI : IsAffineHom (pullback.snd (spectrumMap k E) X.hom) :=
+  letI : IsAffineHom (pullback.snd (AlgebraicGeometry.spectrumMap k E) X.hom) :=
     MorphismProperty.pullback_snd _ _ inferInstance
-  letI : IsAffineHom (pullback.fst X.hom (spectrumMap k E)) :=
+  letI : IsAffineHom (pullback.fst X.hom (AlgebraicGeometry.spectrumMap k E)) :=
     MorphismProperty.pullback_fst _ _ inferInstance
   inferInstance
 
 /-- The stage `X_E` is quasi-separated: it is affine over `X`. -/
 instance quasiSeparatedSpace_stage (E : IntermediateField k K) :
-    QuasiSeparatedSpace (pullback X.hom (spectrumMap k E) : Scheme.{u}) :=
+    QuasiSeparatedSpace (Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E) : Scheme.{u}) :=
   letI : MorphismProperty.IsStableUnderBaseChangeAlong (@QuasiSeparated) X.hom :=
     ⟨fun sq H => quasiSeparated_isStableUnderBaseChange.of_isPullback sq H⟩
-  letI : QuasiSeparated (pullback.fst X.hom (spectrumMap k E)) :=
+  letI : QuasiSeparated (pullback.fst X.hom (AlgebraicGeometry.spectrumMap k E)) :=
     MorphismProperty.pullback_fst _ _ inferInstance
-  quasiSeparatedSpace_of_quasiSeparated (pullback.fst X.hom (spectrumMap k E))
+  quasiSeparatedSpace_of_quasiSeparated (pullback.fst X.hom (AlgebraicGeometry.spectrumMap k E))
 
 /-- **`H⁰(X_E, 𝒪_{X_E}) = E`.** Degree-zero flat base change (Tag 02KH) makes the square of
 global sections a pushout, and a pushout of an isomorphism is an isomorphism. -/
 lemma isIso_appTop_stage (hΓ : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop))
     (E : IntermediateField k K) :
     IsIso ((Scheme.ΓSpecIso (.of (E : IntermediateField k K))).inv ≫
-      (pullback.snd X.hom (spectrumMap k E)).appTop) := by
+      (pullback.snd X.hom (AlgebraicGeometry.spectrumMap k E)).appTop) := by
   have hfl : (algebraMap k (E : IntermediateField k K)).Flat :=
     RingHom.flat_algebraMap_iff.mpr inferInstance
   have : IsIso X.hom.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of k)).inv _
@@ -239,7 +239,7 @@ theorem injective_schemePullbackClass_stageProjection
   rw [← (isPullback_stageProjection X E).isoPullback_hom_fst]
   intro z w hzw
   refine injective_schemePullbackClass_of_globalSectionsIso
-    (algebraMap (E : IntermediateField k K) K) (pullback.snd X.hom (spectrumMap k E))
+    (algebraMap (E : IntermediateField k K) K) (pullback.snd X.hom (AlgebraicGeometry.spectrumMap k E))
     (isIso_appTop_stage X hΓ E) (hinj ?_)
   rwa [schemePullbackClass_comp, schemePullbackClass_comp]
 
@@ -259,26 +259,26 @@ lemma galoisTwist_comp_stageProjection (E : IntermediateField k K)
     galoisTwist k K X σ ≫ stageProjection X E =
       stageProjection X E ≫ galoisTwist k (E : IntermediateField k K) X
         (σ.restrictNormal (E : IntermediateField k K)) := by
-  have hring : specMapAlgAut k K σ ≫
+  have hring : AlgebraicGeometry.specMapAlgAut k K σ ≫
         Spec.map (CommRingCat.ofHom (algebraMap (E : IntermediateField k K) K)) =
       Spec.map (CommRingCat.ofHom (algebraMap (E : IntermediateField k K) K)) ≫
-        specMapAlgAut k (E : IntermediateField k K) (σ.restrictNormal E) := by
-    rw [show specMapAlgAut k (E : IntermediateField k K)
+        AlgebraicGeometry.specMapAlgAut k (E : IntermediateField k K) (σ.restrictNormal E) := by
+    rw [show AlgebraicGeometry.specMapAlgAut k (E : IntermediateField k K)
           (σ.restrictNormal (E : IntermediateField k K)) =
         Spec.map (CommRingCat.ofHom
           (σ.restrictNormal (E : IntermediateField k K)).toRingEquiv.toRingHom) from rfl,
-      show specMapAlgAut k K σ = Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) from rfl,
+      show AlgebraicGeometry.specMapAlgAut k K σ = Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) from rfl,
       ← Spec.map_comp, ← Spec.map_comp, Spec.map_inj]
     refine congrArg CommRingCat.ofHom ?_
     ext x
     exact (σ.restrictNormal_commutes (E : IntermediateField k K) x).symm
-  have hK : galoisTwist k K X σ ≫ pullback.snd X.hom (spectrumMap k K) =
-      pullback.snd X.hom (spectrumMap k K) ≫ specMapAlgAut k K σ :=
+  have hK : galoisTwist k K X σ ≫ pullback.snd X.hom (AlgebraicGeometry.spectrumMap k K) =
+      pullback.snd X.hom (AlgebraicGeometry.spectrumMap k K) ≫ AlgebraicGeometry.specMapAlgAut k K σ :=
     galoisTwist_comp_snd k K X σ
   have hE : galoisTwist k (E : IntermediateField k K) X (σ.restrictNormal E) ≫
-      pullback.snd X.hom (spectrumMap k E) =
-      pullback.snd X.hom (spectrumMap k E) ≫
-        specMapAlgAut k (E : IntermediateField k K) (σ.restrictNormal E) :=
+      pullback.snd X.hom (AlgebraicGeometry.spectrumMap k E) =
+      pullback.snd X.hom (AlgebraicGeometry.spectrumMap k E) ≫
+        AlgebraicGeometry.specMapAlgAut k (E : IntermediateField k K) (σ.restrictNormal E) :=
     galoisTwist_comp_snd k (E : IntermediateField k K) X _
   apply pullback.hom_ext
   · rw [Category.assoc, Category.assoc, stageProjection_comp_fst, galoisTwist_comp_fst,
@@ -299,9 +299,9 @@ normal closure, and the fixedness of the descended class is read off the injecti
 Tag 0CC5 (`Stacks.Picard.injective_schemePullbackClass_stageProjection`). -/
 theorem exists_finiteGaloisSubextension_galoisFixed
     (hΓ : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop))
-    (x : ofScheme (SchemeOver.baseChange k K X)) (hx : x ∈ galoisFixedClasses k K X) :
+    (x : ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X)) (hx : x ∈ galoisFixedClasses k K X) :
     ∃ (E : IntermediateField k K) (_ : FiniteDimensional k E) (_ : Normal k E)
-      (y : ofScheme (pullback X.hom (spectrumMap k E))),
+      (y : ofScheme (Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k E))),
       schemePullbackClass (stageProjection X E) y = x ∧
         ∀ τ : (E : IntermediateField k K) ≃ₐ[k] (E : IntermediateField k K),
           schemePullbackClass (galoisTwist k (E : IntermediateField k K) X τ) y = y := by

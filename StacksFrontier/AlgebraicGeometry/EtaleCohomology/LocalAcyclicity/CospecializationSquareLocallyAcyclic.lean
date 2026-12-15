@@ -54,10 +54,11 @@ of line 177).
 * [Stacks Project, Tag 0GIX](https://stacks.math.columbia.edu/tag/0GIX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -108,3 +109,4 @@ theorem specializationStalk_comp_baseChange_comp_cospecializationMap_of_isGE
 end AlgebraicGeometry
 
 end
+end Stacks

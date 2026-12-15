@@ -67,7 +67,7 @@ variable {V W : Scheme.{u}}
 
 /-- The transport of the ring of rational functions of Stacks 01RU along an isomorphism of
 integral schemes, through the identification of `R(V)` with the function field of `V`. -/
-def rationalFunctionsRingEquivOfIso (φ : V ≅ W) [IsIntegral V] [IsIntegral W] :
+def rationalFunctionsRingEquivOfIso (φ : V ≅ W) [AlgebraicGeometry.IsIntegral V] [AlgebraicGeometry.IsIntegral W] :
     rationalFunctions V ≃+* rationalFunctions W :=
   ((rationalFunctionsEquivFunctionField V).val.trans (functionFieldRingEquivOfIso φ)).trans
     (rationalFunctionsEquivFunctionField W).val.symm
@@ -76,21 +76,21 @@ def rationalFunctionsRingEquivOfIso (φ : V ≅ W) [IsIntegral V] [IsIntegral W]
 function field read through Stacks 01RU's identification of `R(V)` with the function field. -/
 @[simp]
 theorem rationalFunctionsEquivFunctionField_rationalFunctionsRingEquivOfIso (φ : V ≅ W)
-    [IsIntegral V] [IsIntegral W] (g : rationalFunctions V) :
+    [AlgebraicGeometry.IsIntegral V] [AlgebraicGeometry.IsIntegral W] (g : rationalFunctions V) :
     (rationalFunctionsEquivFunctionField W).val (rationalFunctionsRingEquivOfIso φ g) =
       functionFieldRingEquivOfIso φ ((rationalFunctionsEquivFunctionField V).val g) := by
   simp [rationalFunctionsRingEquivOfIso]
 
 /-- The transport of the units of the ring of rational functions — the nonzero rational functions
 of Stacks 02RL — along an isomorphism of integral schemes. -/
-def rationalFunctionsUnitsMulEquivOfIso (φ : V ≅ W) [IsIntegral V] [IsIntegral W] :
+def rationalFunctionsUnitsMulEquivOfIso (φ : V ≅ W) [AlgebraicGeometry.IsIntegral V] [AlgebraicGeometry.IsIntegral W] :
     (rationalFunctions V)ˣ ≃* (rationalFunctions W)ˣ :=
   Units.mapEquiv (rationalFunctionsRingEquivOfIso φ).toMulEquiv
 
 /-- The underlying rational function of the transport of a unit is the transport of its
 underlying rational function. -/
 @[simp]
-theorem rationalFunctionsUnitsMulEquivOfIso_coe (φ : V ≅ W) [IsIntegral V] [IsIntegral W]
+theorem rationalFunctionsUnitsMulEquivOfIso_coe (φ : V ≅ W) [AlgebraicGeometry.IsIntegral V] [AlgebraicGeometry.IsIntegral W]
     (g : (rationalFunctions V)ˣ) :
     ((rationalFunctionsUnitsMulEquivOfIso φ g : rationalFunctions W)) =
       rationalFunctionsRingEquivOfIso φ (g : rationalFunctions V) :=
@@ -119,7 +119,7 @@ theorem preimage_singleton_of_iso (φ : V ≅ W) (y : W) :
 
 /-! ### The principal divisor -/
 
-variable [IsIntegral V] [IsIntegral W] [IsLocallyNoetherian V] [IsLocallyNoetherian W]
+variable [AlgebraicGeometry.IsIntegral V] [AlgebraicGeometry.IsIntegral W] [IsLocallyNoetherian V] [IsLocallyNoetherian W]
 
 /-- The coefficient of the principal divisor of a rational function at a point is unchanged by
 transporting the function and the point along an isomorphism. -/

@@ -91,33 +91,33 @@ term `i_*𝒢`, so [Stacks, Tag 0B3T] applies to it verbatim; this is the use [S
 makes of that tag. -/
 theorem exists_le_min_tensorIso_reflexiveHull_exteriorPower_of_forms_iso
     {X S S₀ : Scheme.{u}} (b : X ⟶ S) (q : S ⟶ S₀)
-    [IsIntegral X] (hX : AlgebraicGeometry.IsRegular X)
+    [AlgebraicGeometry.IsIntegral X] (hX : AlgebraicGeometry.IsRegular X)
     (hXdim : topologicalKrullDim X ≤ 2)
     (D : X.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
-    [IsIntegral D.subscheme]
+    [AlgebraicGeometry.IsIntegral D.subscheme]
     (G : D.subscheme.Modules) (s : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} G s]
-    (hforms : Scheme.Hom.relativeDifferentials b ≅
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} G s]
+    (hforms : AlgebraicGeometry.Scheme.Hom.relativeDifferentials b ≅
       (Scheme.Modules.pushforward D.subschemeι).obj G)
     (r : ℕ)
-    [((Scheme.Modules.pullback b).obj (Scheme.Hom.relativeDifferentials q)).IsCoherent]
-    [(Scheme.Hom.relativeDifferentials (b ≫ q)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback b).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)))]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (b ≫ q)))]
     (U : X.Opens) (hU : ∃ x : X, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (((Scheme.Modules.pullback b).obj (Scheme.Hom.relativeDifferentials q)).over U) r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials (b ≫ q)).over U) r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (((Scheme.Modules.pullback b).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).over U) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (b ≫ q)).over U) r] :
     ∃ k : ℕ, k ≤ min s r ∧ Nonempty
       (((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨X.sheaf.obj,
               Presheaf.isSheaf_of_isSheaf_comp _ X.sheaf.obj
                 (forget₂ CommRingCat RingCat) X.ringCatSheaf.property⟩).obj
           (Stacks.Divisors.invertibleSheaf' (D ^ k))).obj
-        (reflexiveHull (exteriorPower
-          ((Scheme.Modules.pullback b).obj (Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
-      reflexiveHull (exteriorPower (Scheme.Hom.relativeDifferentials (b ≫ q)) (r : ℤ))) := by
-  obtain ⟨hzero, hexact⟩ := Scheme.Hom.toRelativeDifferentials_exact b q
-  have : Epi (b.toRelativeDifferentials q) := Scheme.Hom.toRelativeDifferentials_epi _ _
+        (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower
+          ((Scheme.Modules.pullback b).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (b ≫ q)) (r : ℤ))) := by
+  obtain ⟨hzero, hexact⟩ := AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials_exact b q
+  have : Epi ((AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials b q)) := AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials_epi _ _
   exact AlgebraicGeometry.exists_reflexiveHull_exteriorPower_iso_tensor_cartier
     X hX hXdim D hD G s (ShortComplex.mk _ _ hzero) hexact hforms r U hU
 
@@ -137,26 +137,26 @@ The exceptional divisor is an effective Cartier divisor by [Stacks, Tag 02OS], a
 `Ω_{X/S} ≅ i_*Ω_{E/Z}` is [Stacks, Tag 0B4L]; nothing else about the blowup is used. -/
 theorem exists_le_min_tensorIso_reflexiveHull_exteriorPower_blowUp
     {S Z S₀ : Scheme.{u}} (p : Z ⟶ S) [IsClosedImmersion p] (q : S ⟶ S₀)
-    [IsIntegral (Stacks.Blowup.blowUp p.ker)]
+    [AlgebraicGeometry.IsIntegral (Stacks.Blowup.blowUp p.ker)]
     (hX : AlgebraicGeometry.IsRegular (Stacks.Blowup.blowUp p.ker))
     (hXdim : topologicalKrullDim (Stacks.Blowup.blowUp p.ker) ≤ 2)
-    [IsIntegral (Stacks.Blowup.exceptionalIdeal p.ker).subscheme]
+    [AlgebraicGeometry.IsIntegral (Stacks.Blowup.exceptionalIdeal p.ker).subscheme]
     (s : ℕ)
-    (hE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (show ((Stacks.Blowup.exceptionalIdeal p.ker).subscheme).Modules from
-        Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p)) s)
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p)) s)
     (r : ℕ)
-    [((Scheme.Modules.pullback (Stacks.Blowup.blowUpToBase p.ker)).obj
-        (Scheme.Hom.relativeDifferentials q)).IsCoherent]
-    [(Scheme.Hom.relativeDifferentials
-        (Stacks.Blowup.blowUpToBase p.ker ≫ q)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (Stacks.Blowup.blowUpToBase p.ker)).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)))]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
+        (Stacks.Blowup.blowUpToBase p.ker ≫ q)))]
     (U : (Stacks.Blowup.blowUp p.ker).Opens)
     (hU : ∃ x : Stacks.Blowup.blowUp p.ker, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((Scheme.Modules.pullback (Stacks.Blowup.blowUpToBase p.ker)).obj
-        (Scheme.Hom.relativeDifferentials q)).over U) r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).over U) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (Stacks.Blowup.blowUpToBase p.ker ≫ q)).over U) r] :
     ∃ k : ℕ, k ≤ min s r ∧ Nonempty
       (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -165,10 +165,10 @@ theorem exists_le_min_tensorIso_reflexiveHull_exteriorPower_blowUp
                 (forget₂ CommRingCat RingCat)
                 (Stacks.Blowup.blowUp p.ker).ringCatSheaf.property⟩).obj
           (Stacks.Divisors.invertibleSheaf' (Stacks.Blowup.exceptionalIdeal p.ker ^ k))).obj
-        (reflexiveHull (exteriorPower ((Scheme.Modules.pullback
+        (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
           (Stacks.Blowup.blowUpToBase p.ker)).obj
-            (Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
-      reflexiveHull (exteriorPower (Scheme.Hom.relativeDifferentials
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (Stacks.Blowup.blowUpToBase p.ker ≫ q)) (r : ℤ))) := by
   have := Stacks.Blowup.isIso_relativeDifferentialsToPushforward p
   have := hE
@@ -176,7 +176,7 @@ theorem exists_le_min_tensorIso_reflexiveHull_exteriorPower_blowUp
     (Stacks.Blowup.blowUpToBase p.ker) q hX hXdim (Stacks.Blowup.exceptionalIdeal p.ker)
     (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal_reesData p.ker)
     (show ((Stacks.Blowup.exceptionalIdeal p.ker).subscheme).Modules from
-      Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p)) s
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p)) s
     (asIso (Stacks.Blowup.relativeDifferentialsToPushforward p)) r U hU
 
 /-- **The dichotomy of [Stacks, Tag 0B4T]: the twist exponent of a point blowup is `0` or `1`.**
@@ -191,25 +191,25 @@ divisor is a curve — the bound `k ≤ min 1 r` leaves only two possibilities, 
 the first alternative being `k = 1` and the second `k = 0`. -/
 theorem exists_eq_zero_or_eq_one_tensorIso_reflexiveHull_exteriorPower
     {S Z S₀ : Scheme.{u}} (p : Z ⟶ S) [IsClosedImmersion p] (q : S ⟶ S₀)
-    [IsIntegral (Stacks.Blowup.blowUp p.ker)]
+    [AlgebraicGeometry.IsIntegral (Stacks.Blowup.blowUp p.ker)]
     (hX : AlgebraicGeometry.IsRegular (Stacks.Blowup.blowUp p.ker))
     (hXdim : topologicalKrullDim (Stacks.Blowup.blowUp p.ker) ≤ 2)
-    [IsIntegral (Stacks.Blowup.exceptionalIdeal p.ker).subscheme]
-    (hE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.IsIntegral (Stacks.Blowup.exceptionalIdeal p.ker).subscheme]
+    (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (show ((Stacks.Blowup.exceptionalIdeal p.ker).subscheme).Modules from
-        Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p)) 1)
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p)) 1)
     (r : ℕ)
-    [((Scheme.Modules.pullback (Stacks.Blowup.blowUpToBase p.ker)).obj
-        (Scheme.Hom.relativeDifferentials q)).IsCoherent]
-    [(Scheme.Hom.relativeDifferentials
-        (Stacks.Blowup.blowUpToBase p.ker ≫ q)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (Stacks.Blowup.blowUpToBase p.ker)).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)))]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
+        (Stacks.Blowup.blowUpToBase p.ker ≫ q)))]
     (U : (Stacks.Blowup.blowUp p.ker).Opens)
     (hU : ∃ x : Stacks.Blowup.blowUp p.ker, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((Scheme.Modules.pullback (Stacks.Blowup.blowUpToBase p.ker)).obj
-        (Scheme.Hom.relativeDifferentials q)).over U) r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).over U) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (Stacks.Blowup.blowUpToBase p.ker ≫ q)).over U) r] :
     ∃ k : ℕ, (k = 0 ∨ k = 1) ∧ Nonempty
       (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -218,10 +218,10 @@ theorem exists_eq_zero_or_eq_one_tensorIso_reflexiveHull_exteriorPower
                 (forget₂ CommRingCat RingCat)
                 (Stacks.Blowup.blowUp p.ker).ringCatSheaf.property⟩).obj
           (Stacks.Divisors.invertibleSheaf' (Stacks.Blowup.exceptionalIdeal p.ker ^ k))).obj
-        (reflexiveHull (exteriorPower ((Scheme.Modules.pullback
+        (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
           (Stacks.Blowup.blowUpToBase p.ker)).obj
-            (Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
-      reflexiveHull (exteriorPower (Scheme.Hom.relativeDifferentials
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (Stacks.Blowup.blowUpToBase p.ker ≫ q)) (r : ℤ))) := by
   obtain ⟨k, hk, hiso⟩ := exists_le_min_tensorIso_reflexiveHull_exteriorPower_blowUp
     p q hX hXdim 1 hE r U hU
@@ -240,25 +240,25 @@ where `Ω^r` abbreviates `(⋀^r Ω)^{∨∨}` and `b^*Ω^r_S` is the hull of th
 case `𝒪_X(0 · E)` is the structure sheaf and the twist disappears. -/
 theorem nonempty_tensorIso_or_nonempty_iso_reflexiveHull_exteriorPower
     {S Z S₀ : Scheme.{u}} (p : Z ⟶ S) [IsClosedImmersion p] (q : S ⟶ S₀)
-    [IsIntegral (Stacks.Blowup.blowUp p.ker)]
+    [AlgebraicGeometry.IsIntegral (Stacks.Blowup.blowUp p.ker)]
     (hX : AlgebraicGeometry.IsRegular (Stacks.Blowup.blowUp p.ker))
     (hXdim : topologicalKrullDim (Stacks.Blowup.blowUp p.ker) ≤ 2)
-    [IsIntegral (Stacks.Blowup.exceptionalIdeal p.ker).subscheme]
-    (hE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.IsIntegral (Stacks.Blowup.exceptionalIdeal p.ker).subscheme]
+    (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (show ((Stacks.Blowup.exceptionalIdeal p.ker).subscheme).Modules from
-        Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p)) 1)
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.Blowup.exceptionalToCentre p)) 1)
     (r : ℕ)
-    [((Scheme.Modules.pullback (Stacks.Blowup.blowUpToBase p.ker)).obj
-        (Scheme.Hom.relativeDifferentials q)).IsCoherent]
-    [(Scheme.Hom.relativeDifferentials
-        (Stacks.Blowup.blowUpToBase p.ker ≫ q)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (Stacks.Blowup.blowUpToBase p.ker)).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)))]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
+        (Stacks.Blowup.blowUpToBase p.ker ≫ q)))]
     (U : (Stacks.Blowup.blowUp p.ker).Opens)
     (hU : ∃ x : Stacks.Blowup.blowUp p.ker, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((Scheme.Modules.pullback (Stacks.Blowup.blowUpToBase p.ker)).obj
-        (Scheme.Hom.relativeDifferentials q)).over U) r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).over U) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (Stacks.Blowup.blowUpToBase p.ker ≫ q)).over U) r] :
     Nonempty
       (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -267,16 +267,16 @@ theorem nonempty_tensorIso_or_nonempty_iso_reflexiveHull_exteriorPower
                 (forget₂ CommRingCat RingCat)
                 (Stacks.Blowup.blowUp p.ker).ringCatSheaf.property⟩).obj
           (Stacks.Divisors.invertibleSheaf' (Stacks.Blowup.exceptionalIdeal p.ker))).obj
-        (reflexiveHull (exteriorPower ((Scheme.Modules.pullback
+        (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
           (Stacks.Blowup.blowUpToBase p.ker)).obj
-            (Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
-      reflexiveHull (exteriorPower (Scheme.Hom.relativeDifferentials
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (Stacks.Blowup.blowUpToBase p.ker ≫ q)) (r : ℤ))) ∨
     Nonempty
-      (reflexiveHull (exteriorPower ((Scheme.Modules.pullback
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
           (Stacks.Blowup.blowUpToBase p.ker)).obj
-            (Scheme.Hom.relativeDifferentials q)) (r : ℤ)) ≅
-      reflexiveHull (exteriorPower (Scheme.Hom.relativeDifferentials
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)) (r : ℤ)) ≅
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (Stacks.Blowup.blowUpToBase p.ker ≫ q)) (r : ℤ))) := by
   obtain ⟨k, hk, ⟨e⟩⟩ := exists_eq_zero_or_eq_one_tensorIso_reflexiveHull_exteriorPower
     p q hX hXdim hE r U hU

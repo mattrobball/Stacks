@@ -141,7 +141,7 @@ This is the companion of `SheafOfModules.hasDerivedCategory` and
 `AlgebraicGeometry.Scheme.Modules.hasDerivedCategory`, and is activated the same way:
 a comparison between `D(R)` and `D(𝒪_X)` has content only when both sides are taken at a model
 where the direct-sum and representability statements hold. -/
-abbrev hasDerivedCategory {R : Type u} [Ring R] : HasDerivedCategory.{u} (ModuleCat.{u} R) :=
+abbrev _root_.Stacks.ModuleCat.hasDerivedCategory {R : Type u} [Ring R] : HasDerivedCategory.{u} (ModuleCat.{u} R) :=
   Stacks.Injectives.hasDerivedCategory_of_isGrothendieckAbelian _
 
 end ModuleCat
@@ -156,14 +156,14 @@ variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C} (R : Sheaf 
 site with `R`-modules in `Type u` form a Grothendieck abelian category which is locally small
 in `u`, so by Tag 079Q their unbounded derived category exists with morphisms again in
 `Type u`. -/
-abbrev hasDerivedCategory : HasDerivedCategory.{u} (SheafOfModules.{u} R) :=
+abbrev _root_.Stacks.SheafOfModules.hasDerivedCategory : HasDerivedCategory.{u} (SheafOfModules.{u} R) :=
   Stacks.Injectives.hasDerivedCategory_of_isGrothendieckAbelian _
 
-attribute [local instance] hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 /-- The derived category of sheaves of `R`-modules has direct sums indexed by any type in
 `Type u`, which is also its morphism universe. -/
-instance hasCoproducts_derivedCategory :
+instance _root_.Stacks.SheafOfModules.hasCoproducts_derivedCategory :
     HasCoproducts.{u} (DerivedCategory (SheafOfModules.{u} R)) :=
   Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
 
@@ -182,14 +182,14 @@ types as homotopy classes of maps into a K-injective resolution.
 
 This, and not `HasDerivedCategory.standard`, is the derived category against which the
 direct-sum and Brown-representability statements about `D(𝒪_X)` have content. -/
-abbrev hasDerivedCategory : HasDerivedCategory.{u} X.Modules :=
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory : HasDerivedCategory.{u} X.Modules :=
   Stacks.Injectives.hasDerivedCategory_of_isGrothendieckAbelian _
 
-attribute [local instance] hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 /-- `D(𝒪_X)` has direct sums indexed by any type in `Type u`, which is also its morphism
 universe. -/
-instance hasCoproducts_derivedCategory : HasCoproducts.{u} (DerivedCategory X.Modules) :=
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.hasCoproducts_derivedCategory : HasCoproducts.{u} (DerivedCategory X.Modules) :=
   Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
 
 variable {X}
@@ -204,7 +204,7 @@ Of the hypotheses of Tag 0A8G, all but compact generation are discharged by inst
 here: `D(𝒪_X)` is triangulated, and it has the direct sums indexed by `Type u`, which is its
 morphism universe because the derived category in force (by the local instance above) is the
 locally small one. -/
-theorem exists_isTriangulated_rightAdjoint_of_compactlyGenerated {Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_isTriangulated_rightAdjoint_of_compactlyGenerated {Y : Scheme.{u}}
     (F : DerivedCategory X.Modules ⥤ DerivedCategory Y.Modules)
     [F.CommShift ℤ] [F.IsTriangulated]
     [∀ α : Type u, PreservesColimitsOfShape (Discrete α) F]
@@ -215,7 +215,7 @@ theorem exists_isTriangulated_rightAdjoint_of_compactlyGenerated {Y : Scheme.{u}
       ((ofObj E).shiftClosure ℤ).rightOrthogonal K → IsZero K) :
     ∃ (G : DerivedCategory Y.Modules ⥤ DerivedCategory X.Modules) (adj : F ⊣ G)
       (_ : G.CommShift ℤ), adj.IsTriangulated :=
-  Pretriangulated.exists_isTriangulated_rightAdjoint_of_compactlyGenerated F E hE
+  Stacks.CategoryTheory.Pretriangulated.exists_isTriangulated_rightAdjoint_of_compactlyGenerated F E hE
 
 end AlgebraicGeometry.Scheme.Modules
 

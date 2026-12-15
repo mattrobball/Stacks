@@ -55,9 +55,10 @@ condition.
 * [Stacks Project, Tag 0ABP](https://stacks.math.columbia.edu/tag/0ABP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -228,3 +229,4 @@ theorem zariskiMainTheorem (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
 end AlgebraicGeometry.Space
 
 end
+end Stacks

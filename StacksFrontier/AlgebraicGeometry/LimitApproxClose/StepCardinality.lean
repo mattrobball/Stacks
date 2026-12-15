@@ -53,12 +53,12 @@ that stage, and that ring is a subring of `Γ(Y) × Γ(W_k)`, where `Γ(Y)` is b
 -/
 lemma mk_idx_le [∀ a, LocallyOfFiniteType (terminal.from (Dv.obj a))] [IsAffine (Y : Scheme.{u})]
     (hWc : ∀ a : Kᵒᵈ, IsCompact ((W a : (Dv.obj a).Opens) : Set (Dv.obj a))) :
-    Cardinal.mk (idx pv W hW hT g f hf) ≤ max (Cardinal.mk K) S.size := by
-  have hS0 : Cardinal.aleph0 ≤ S.size := S.aleph0_le_size
-  have hrng : ∀ k, Cardinal.mk ((rng pv W hW hT).obj k) ≤ S.size := by
+    Cardinal.mk (idx pv W hW hT g f hf) ≤ max (Cardinal.mk K) (AlgebraicGeometry.Scheme.size S) := by
+  have hS0 : Cardinal.aleph0 ≤ (AlgebraicGeometry.Scheme.size S) := (AlgebraicGeometry.Scheme.aleph0_le_size S)
+  have hrng : ∀ k, Cardinal.mk ((rng pv W hW hT).obj k) ≤ (AlgebraicGeometry.Scheme.size S) := by
     intro k
-    have h1 : Cardinal.mk Γ((Y : Scheme.{u}), ⊤) ≤ S.size :=
-      (Scheme.mk_globalSections_le_size (Y : Scheme.{u})).trans (S.size_coe_opens_le Y)
+    have h1 : Cardinal.mk Γ((Y : Scheme.{u}), ⊤) ≤ (AlgebraicGeometry.Scheme.size S) :=
+      (AlgebraicGeometry.Scheme.mk_globalSections_le_size (Y : Scheme.{u})).trans ((AlgebraicGeometry.Scheme.size_coe_opens_le S Y))
     have h2 : Cardinal.mk Γ((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k), ⊤) ≤
         Cardinal.aleph0 := by
       have : CompactSpace ((W (OrderDual.toDual k) : (Dv.obj (OrderDual.toDual k)).Opens) :
@@ -68,17 +68,17 @@ lemma mk_idx_le [∀ a, LocallyOfFiniteType (terminal.from (Dv.obj a))] [IsAffin
         rw [terminal.hom_ext (terminal.from _)
           ((W (OrderDual.toDual k)).ι ≫ terminal.from (Dv.obj (OrderDual.toDual k)))]
         infer_instance
-      exact Scheme.mk_globalSections_le_aleph0 _
+      exact AlgebraicGeometry.Scheme.mk_globalSections_le_aleph0 _
     calc Cardinal.mk ((rng pv W hW hT).obj k)
         ≤ Cardinal.mk (Γ((Y : Scheme.{u}), ⊤) ×
             Γ((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k), ⊤)) := Cardinal.mk_subtype_le _
       _ = Cardinal.mk Γ((Y : Scheme.{u}), ⊤) *
             Cardinal.mk Γ((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k), ⊤) := by
           rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
-      _ ≤ S.size * S.size := mul_le_mul' h1 (h2.trans hS0)
-      _ = S.size := Cardinal.mul_eq_self hS0
+      _ ≤ (AlgebraicGeometry.Scheme.size S) * (AlgebraicGeometry.Scheme.size S) := mul_le_mul' h1 (h2.trans hS0)
+      _ = (AlgebraicGeometry.Scheme.size S) := Cardinal.mul_eq_self hS0
   have hsub : ∀ k, Cardinal.mk {A : Subalgebra ℤ ((rng pv W hW hT).obj k) //
-      pred pv W hW hT g f hf k A} ≤ S.size := by
+      pred pv W hW hT g f hf k A} ≤ (AlgebraicGeometry.Scheme.size S) := by
     intro k
     refine (Cardinal.mk_le_of_injective (f := fun A => (⟨A.val, A.property.fg⟩ :
       {A : Subalgebra ℤ ((rng pv W hW hT).obj k) // A.FG})) ?_).trans ?_
@@ -88,7 +88,7 @@ lemma mk_idx_le [∀ a, LocallyOfFiniteType (terminal.from (Dv.obj a))] [IsAffin
   change Cardinal.mk (Σ k : K, {A : Subalgebra ℤ ((rng pv W hW hT).obj k) //
     pred pv W hW hT g f hf k A}) ≤ _
   rw [Cardinal.mk_sigma]
-  refine (Cardinal.sum_le_sum _ (fun _ => S.size) hsub).trans ?_
+  refine (Cardinal.sum_le_sum _ (fun _ => (AlgebraicGeometry.Scheme.size S)) hsub).trans ?_
   rw [Cardinal.sum_const, Cardinal.lift_id, Cardinal.lift_id]
   exact Cardinal.mul_le_max_of_aleph0_le_right hS0
 
@@ -140,30 +140,30 @@ theorem approximation_of_data_card {K : Type u} [Preorder K] [Nonempty K] [IsDir
     (hWlim : IsLimit (coneWp pv W hW hT g f hf))
     (hprojcof : ∀ k : K, ∃ j : idx pv W hW hT g f hf,
       k ≤ (proj (F := rng pv W hW hT) (P := pred pv W hW hT g f hf)) j) :
-    ∃ A : Scheme.FiniteTypeApproximation Dv S V pv,
+    ∃ A : AlgebraicGeometry.Scheme.FiniteTypeApproximation Dv S V pv,
       (∀ k : K, ∃ j : A.indexType, k ≤ A.index j) ∧
         Cardinal.mk A.indexType = Cardinal.mk (idx pv W hW hT g f hf) := by
   refine ⟨{ indexType := idx pv W hW hT g f hf
             index := proj (F := rng pv W hW hT) (P := pred pv W hW hT g f hf)
-            ambient := gluePairFunctor (legOpen pv W hW hT g f hf) (legSpec pv W hW hT g f hf)
+            ambient := AlgebraicGeometry.gluePairFunctor (legOpen pv W hW hT g f hf) (legSpec pv W hW hT g f hf)
             openPart := overlapDiagram Dv (pred pv W hW hT g f hf)
-            inclusion := gluePairFunctorInl _ _
+            inclusion := AlgebraicGeometry.gluePairFunctorInl _ _
             comparison := Iso.refl _
-            ambientCone := gluePairFunctorCone _ _ V Y (coneX pv W hW hT g f hf).π
+            ambientCone := AlgebraicGeometry.gluePairFunctorCone _ _ V Y (coneX pv W hW hT g f hf).π
               (coneY pv W hW hT g f hf).π (coneWp pv W hW hT g f hf).π hXW hYW hS
             openCone := (coneX pv W hW hT g f hf).π
-            transition_affine := fun u ↦ isAffineHom_gluePairFunctor_map _ _ halpha hbeta u
+            transition_affine := fun u ↦ AlgebraicGeometry.isAffineHom_gluePairFunctor_map _ _ halpha hbeta u
             locallyOfFiniteType := fun j ↦
-              locallyOfFiniteType_terminal_from_gluePairFunctor_obj _ _ j
-            quasiCompact := fun j ↦ quasiCompact_terminal_from_gluePairFunctor_obj _ _ j
+              AlgebraicGeometry.locallyOfFiniteType_terminal_from_gluePairFunctor_obj _ _ j
+            quasiCompact := fun j ↦ AlgebraicGeometry.quasiCompact_terminal_from_gluePairFunctor_obj _ _ j
             inclusion_isOpenImmersion := fun j ↦
-              isOpenImmersion_gluePairFunctorInl_app _ _ j
-            transition_isPullback := fun u ↦ isPullback_gluePairFunctorInl_app _ _ hbeta u
-            ambientCone_isLimit := isLimitGluePairFunctorCone _ _ V Y _ _ _ hXW hYW hS
+              AlgebraicGeometry.isOpenImmersion_gluePairFunctorInl_app _ _ j
+            transition_isPullback := fun u ↦ AlgebraicGeometry.isPullback_gluePairFunctorInl_app _ _ hbeta u
+            ambientCone_isLimit := AlgebraicGeometry.isLimitGluePairFunctorCone _ _ V Y _ _ _ hXW hYW hS
               halpha hbeta hXr hYr hX hYlim hWlim
             openCone_isLimit := hX
             inclusion_compatibility := fun j ↦
-              ι_gluePairFunctorCone_app_left _ _ V Y _ _ _ hXW hYW hS j
+              AlgebraicGeometry.ι_gluePairFunctorCone_app_left _ _ V Y _ _ _ hXW hYW hS j
             comparison_compatibility := fun j ↦ Category.comp_id _ }, hprojcof, rfl⟩
 
 /-- `Stacks.GluedStep.exists_approximation`, with the size of the new index bounded by those of the
@@ -195,30 +195,30 @@ theorem exists_approximation_card {K : Type u} [Preorder K] [Nonempty K] [IsDire
       IsAffineOpen (((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k)).basicOpen (f k l)))
     (hcov : ∀ k : K,
       ⨆ l, ((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k)).basicOpen (f k l) = ⊤) :
-    ∃ A : Scheme.FiniteTypeApproximation Dv S V pv,
+    ∃ A : AlgebraicGeometry.Scheme.FiniteTypeApproximation Dv S V pv,
       (∀ k : K, ∃ j : A.indexType, k ≤ A.index j) ∧
-        Cardinal.mk A.indexType ≤ max (Cardinal.mk K) S.size := by
+        Cardinal.mk A.indexType ≤ max (Cardinal.mk K) (AlgebraicGeometry.Scheme.size S) := by
   classical
   have hmc : ∀ a : Kᵒᵈ, CompactSpace ((mdl (Dv := Dv) W hW).obj a) :=
-    compactSpace_compatibleOpensDiagram_obj W hW hWc
+    AlgebraicGeometry.compactSpace_compatibleOpensDiagram_obj W hW hWc
   have hzc : CompactSpace ((V ⊓ Y : S.Opens) : Scheme.{u}) :=
     Scheme.compactSpace_of_isLimit _ _ hwlim
   have hmft : ∀ a : Kᵒᵈ, LocallyOfFiniteType (terminal.from ((mdl (Dv := Dv) W hW).obj a)) :=
-    fun a ↦ locallyOfFiniteType_terminal_from_opens (W a)
+    fun a ↦ AlgebraicGeometry.locallyOfFiniteType_terminal_from_opens (W a)
   have hqa : ∀ k : K, ((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k)).IsQuasiAffine :=
-    fun k ↦ Scheme.isQuasiAffine_of_iSup_basicOpen_eq_top _ (f k) (haff k) (hcov k)
+    fun k ↦ AlgebraicGeometry.Scheme.isQuasiAffine_of_iSup_basicOpen_eq_top _ (f k) (haff k) (hcov k)
   have hvc : ∀ a : Kᵒᵈ, CompactSpace (Dv.obj a) :=
     fun a ↦ (compactSpace_iff_quasiCompact (Dv.obj a)).mpr inferInstance
   have hoi : ∀ k : K, IsOpenImmersion (chart pv W hW hT k) := fun k ↦
-    isOpenImmersion_toSpecΓ_comp_SpecMap_snd_of_basicOpen_le
+    AlgebraicGeometry.isOpenImmersion_toSpecΓ_comp_SpecMap_snd_of_basicOpen_le
       (S.homOfLE (inf_le_right : V ⊓ Y ≤ Y)) (tau pv W hW hT) (OrderDual.toDual k) g hin
       (f k) (hf k) (haff k) (hcov k)
   have hrange : ∀ k : K, (chart pv W hW hT k).opensRange =
       (⨆ l, PrimeSpectrum.basicOpen (fam pv W hW hT g f hf k l) :
         (Spec (CommRingCat.of ((rng pv W hW hT).obj k))).Opens) := fun k ↦
-    opensRange_toSpecΓ_comp_SpecMap_snd (tau pv W hW hT) (str (V := V) (Y := Y))
+    AlgebraicGeometry.opensRange_toSpecΓ_comp_SpecMap_snd (tau pv W hW hT) (str (V := V) (Y := Y))
       (OrderDual.toDual k) g (f k) (hf k)
-      (fun l ↦ bijective_awayMap_appTop_of_basicOpen_le_opensRange
+      (fun l ↦ AlgebraicGeometry.bijective_awayMap_appTop_of_basicOpen_le_opensRange
         (S.homOfLE (inf_le_right : V ⊓ Y ≤ Y)) (g l) (hin l)) (haff k) (hcov k)
   have hrU : ∀ (k : K) (l : Fin n),
       (PrimeSpectrum.basicOpen (fam pv W hW hT g f hf k l) :
@@ -229,7 +229,7 @@ theorem exists_approximation_card {K : Type u} [Preorder K] [Nonempty K] [IsDire
         (Spec (CommRingCat.of ((rng pv W hW hT).obj k))).Opens) := fun k ↦ (hrange k).le
   have hft : ∀ (k : K) (l : Fin n),
       Algebra.FiniteType ℤ (Localization.Away (fam pv W hW hT g f hf k l)) :=
-    finiteType_localization_away_charting (Dw := mdl (Dv := Dv) W hW)
+    AlgebraicGeometry.finiteType_localization_away_charting (Dw := mdl (Dv := Dv) W hW)
       (fun k ↦ ((rng pv W hW hT).obj k)) (chart pv W hW hT) hoi (fam pv W hW hT g f hf) hrU
   have hne : Nonempty (idx pv W hW hT g f hf) :=
     nonempty_isChartedSubalgebra (rng pv W hW hT) (fam pv W hW hT g f hf) hft
@@ -262,13 +262,13 @@ theorem exists_approximation_card {K : Type u} [Preorder K] [Nonempty K] [IsDire
   have hringcol : IsColimit (ringCocone (P := pred pv W hW hT g f hf)
       (rngCocone pv W hW hT)) :=
     (nonempty_isColimit_ringCocone (rngCocone pv W hW hT) (fun _ _ h ↦ h.fg)
-      (fun k C hC ↦ exists_isChartedSubalgebra_ge (fam pv W hW hT g f hf k) (hft k) C hC)
+      (fun k C hC ↦ AlgebraicGeometry.exists_isChartedSubalgebra_ge (fam pv W hW hT g f hf k) (hft k) C hC)
       hsurj hsep).some
   have hYspec : IsLimit (Cone.mk (Spec Γ((Y : Scheme.{u}), ⊤))
       (specDiagramCone (rngCocone pv W hW hT) (pred pv W hW hT g f hf))) :=
     isLimitSpecDiagramCone _ _ hringcol
   have hYlim : IsLimit (coneY pv W hW hT g f hf) :=
-    isLimitConeExtend hYspec (asIso ((Y : Scheme.{u}).toSpecΓ))
+    AlgebraicGeometry.isLimitConeExtend hYspec (asIso ((Y : Scheme.{u}).toSpecΓ))
   -- the two legs
   have hbetaoi : ∀ j, IsOpenImmersion ((legSpec pv W hW hT g f hf).app j) := fun j ↦
     isOpenImmersion_specLeg_app (fam pv W hW hT g f hf) (chart pv W hW hT)
@@ -314,18 +314,18 @@ theorem exists_approximation_card {K : Type u} [Preorder K] [Nonempty K] [IsDire
       ⨆ l, PrimeSpectrum.basicOpen (g l) := by
       rw [opensRange_specLeg_app (fam pv W hW hT g f hf) (chart pv W hW hT)
         (fun h ↦ chart_naturality pv W hW hT h) hrU hcovr j]
-      exact (SpecMap_preimage_iSup_basicOpen _ _).trans hsup
+      exact (AlgebraicGeometry.SpecMap_preimage_iSup_basicOpen _ _).trans hsup
     refine Eq.trans (congrArg (fun U ↦ (Y : Scheme.{u}).toSpecΓ ⁻¹ᵁ U) hstep) ?_
     refine Eq.trans (Scheme.Hom.preimage_iSup _ _) ?_
     simp only [Scheme.toSpecΓ_preimage_basicOpen]
-    rw [hgrange, Scheme.opensRange_homOfLE_inf_right]
+    rw [hgrange, AlgebraicGeometry.Scheme.opensRange_homOfLE_inf_right]
   have hXW : ∀ j, S.homOfLE (inf_le_left : V ⊓ Y ≤ V) ≫ (coneX pv W hW hT g f hf).π.app j =
       (coneWp pv W hW hT g f hf).π.app j ≫ (legOpen pv W hW hT g f hf).app j := fun j ↦
-    (overlapCone_app_comp_ι V Y pv W hW hT _).symm
+    (AlgebraicGeometry.overlapCone_app_comp_ι V Y pv W hW hT _).symm
   have hYW : ∀ j, S.homOfLE (inf_le_right : V ⊓ Y ≤ Y) ≫ (coneY pv W hW hT g f hf).π.app j =
       (coneWp pv W hW hT g f hf).π.app j ≫ (legSpec pv W hW hT g f hf).app j := by
     intro j
-    rw [coneExtend_app, specDiagramCone_app, specLeg_app, ringCocone_ι_app]
+    rw [AlgebraicGeometry.coneExtend_app, specDiagramCone_app, specLeg_app, ringCocone_ι_app]
     refine Eq.trans (congrArg (fun m ↦ S.homOfLE (inf_le_right : V ⊓ Y ≤ Y) ≫
       (Y : Scheme.{u}).toSpecΓ ≫ m) (Spec.map_comp _ _)) ?_
     refine Eq.trans (keyY pv W hW hT (OrderDual.toDual (stage (OrderDual.ofDual j)))
@@ -334,10 +334,10 @@ theorem exists_approximation_card {K : Type u} [Preorder K] [Nonempty K] [IsDire
     exact congrArg (fun m ↦ (coneWp pv W hW hT g f hf).π.app j ≫ m)
       (Category.assoc _ _ _).symm
   have hX : IsLimit (coneX pv W hW hT g f hf) :=
-    isLimitWhiskerOfCofinal (proj (F := rng pv W hW hT) (P := pred pv W hW hT g f hf))
+    AlgebraicGeometry.isLimitWhiskerOfCofinal (proj (F := rng pv W hW hT) (P := pred pv W hW hT g f hf))
       hprojcof hpv
   have hWlim : IsLimit (coneWp pv W hW hT g f hf) :=
-    isLimitWhiskerOfCofinal (proj (F := rng pv W hW hT) (P := pred pv W hW hT g f hf))
+    AlgebraicGeometry.isLimitWhiskerOfCofinal (proj (F := rng pv W hW hT) (P := pred pv W hW hT g f hf))
       hprojcof hwlim
   have hxc : ∀ j : (idx pv W hW hT g f hf)ᵒᵈ,
       CompactSpace ((overlapDiagram Dv (pred pv W hW hT g f hf)).obj j) := fun _ ↦ hvc _
@@ -347,7 +347,7 @@ theorem exists_approximation_card {K : Type u} [Preorder K] [Nonempty K] [IsDire
     have : Algebra.FiniteType ℤ (sub (OrderDual.ofDual j)) :=
       (Subalgebra.fg_iff_finiteType _).mp
         (isChartedSubalgebra_sub (fam pv W hW hT g f hf) (OrderDual.ofDual j)).fg
-    exact locallyOfFiniteType_terminal_from_spec_of_finiteType _
+    exact AlgebraicGeometry.locallyOfFiniteType_terminal_from_spec_of_finiteType _
   obtain ⟨A, hA, hcard⟩ := approximation_of_data_card pv W hW hT g f hf hS halpha hbeta hXr hYr
     hXW hYW hX hYlim hWlim hprojcof
   exact ⟨A, hA, hcard ▸ mk_idx_le pv W hW hT g f hf hWc⟩

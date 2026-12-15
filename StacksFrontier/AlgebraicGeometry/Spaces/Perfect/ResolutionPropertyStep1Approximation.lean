@@ -78,15 +78,17 @@ sentence: `X` an algebraic space over the terminal scheme, quasi-compact and qua
 * [Stacks Project, Tag 03EA](https://stacks.math.columbia.edu/tag/03EA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 07SF, part (1), on a Noetherian approximation satisfying the chapter's
 convention.**  If the inverse system of a Noetherian approximation `A` of `X` satisfies the
@@ -100,19 +102,19 @@ of limit cone points, affineness being stable under composition with an isomorph
 `AlgebraicGeometry.Space.isAffineHom_noetherianApproximation_π` it asks nothing about the size
 of the index set. -/
 theorem isAffineHom_conventionalNoetherianApproximation_π
-    {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (A : NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X)
+    {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (A : NoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X)
     (hconv : letI := A.preorder; letI := A.nonempty; letI := A.isDirected
-      SiteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ A.diagram)
+      SiteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ A.diagram)
     (j : letI := A.preorder; (A.I)ᵒᵖ) :
     letI := A.preorder
-    IsAffineHom B (⊤_ Scheme.{u}) hZ (A.π.app j) := by
+    IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.π.app j) := by
   let := A.preorder
   let := A.nonempty
   let := A.isDirected
   let : IsCofiltered (A.I)ᵒᵖ := A.isCofiltered_op
-  have hlim : IsAffineHom B (⊤_ Scheme.{u}) hZ (limit.π A.diagram j) :=
-    isAffineHom_limitπ_of_siteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ A.diagram hconv
+  have hlim : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (limit.π A.diagram j) :=
+    isAffineHom_limitπ_of_siteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ A.diagram hconv
       (fun g => A.isAffineHom_map g) j
   have heq : A.π.app j =
       (A.isLimit.conePointUniqueUpToIso (limit.isLimit A.diagram)).hom ≫
@@ -132,15 +134,15 @@ the Noetherian approximation of Stacks 07SU; the projection to it is affine by S
 (1) under the chapter's convention, and the stage is Noetherian by Stacks 04ZL.  No hypothesis
 beyond the two of the source's sentence is used. -/
 theorem exists_isAffineHom_isNoetherian_of_isQuasiCompactSpace
-    {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
-    (hqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ X)
-    (hqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ X) :
-    ∃ (X₀ : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
-      (_ : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X₀) (a : X ⟶ X₀),
-      IsNoetherian B (⊤_ Scheme.{u}) hZ hZ X₀ ∧ IsAffineHom B (⊤_ Scheme.{u}) hZ a := by
+    {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+    (hqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+    (hqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X) :
+    ∃ (X₀ : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+      (_ : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X₀) (a : X ⟶ X₀),
+      IsNoetherian B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X₀ ∧ IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ a := by
   obtain ⟨U, u, -, hus, hue⟩ :=
-    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B (⊤_ Scheme.{u}) hZ X hX).mp
+    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X hX).mp
       hqc
   obtain ⟨A, hconv⟩ :=
     hasConventionalNoetherianApproximation_of_etaleAtlas hX hqc hqs U u hus hue
@@ -161,12 +163,12 @@ repackaged: the stratification predicate of Stacks 0GV6,
 `AlgebraicGeometry.Space.IsResolutionBlowupStratified`, is stated for objects and morphisms of
 that category. -/
 theorem exists_isAffineHom_isNoetherian_algebraicSpaces
-    (X : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ)
-    (hqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ X.obj)
-    (hqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ X.obj) :
-    ∃ (X₀ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ) (a : X ⟶ X₀),
-      IsNoetherian B (⊤_ Scheme.{u}) hZ hZ X₀.obj ∧
-        IsAffineHom B (⊤_ Scheme.{u}) hZ a.hom := by
+    (X : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    (hqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X.obj)
+    (hqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X.obj) :
+    ∃ (X₀ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (a : X ⟶ X₀),
+      IsNoetherian B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X₀.obj ∧
+        IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ a.hom := by
   obtain ⟨X₀, hX₀, a, hN, ha⟩ :=
     exists_isAffineHom_isNoetherian_of_isQuasiCompactSpace B hZ X.property hqc hqs
   exact ⟨⟨X₀, hX₀⟩, ObjectProperty.homMk a, hN, ha⟩
@@ -174,3 +176,4 @@ theorem exists_isAffineHom_isNoetherian_algebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -150,7 +150,7 @@ attribute [instance] Situation.mono
 section Multiplication
 
 open MonoidalCategory Opposite
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- The ideal map, with its target spelled as the monoidal unit of presheaves of modules over
 `Oₓ`.  The two spellings agree definitionally, but only a declared type reaches the implicit

@@ -75,19 +75,21 @@ file does not carry out that assembly.
 * [Stacks Project, Tag 08AI](https://stacks.math.columbia.edu/tag/08AI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₂ u₂ u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {K : Type u₂} [Category.{v₂} K] [HasColimitsOfShape K AddCommGrpCat.{u}]
   [∀ R : CommRingCat.{u}, HasColimitsOfShape K (ModuleCat.{u} R)]
-  [∀ W : Scheme.{u}, HasColimitsOfShape K W.Modules]
+  [∀ W : AlgebraicGeometry.Scheme.{u}, HasColimitsOfShape K W.Modules]
 
 /-- **The direct image along an affine morphism of algebraic spaces with representable target
 preserves colimits of quasi-coherent modules.**
@@ -98,12 +100,12 @@ of the target, the étale base-change isomorphism of Stacks 03LX, and the repres
 `AlgebraicGeometry.Space.preservesColimit_modulePushforward_representedSpaceMap`. -/
 theorem preservesColimit_modulePushforward_of_schemeTarget (V : BigFppfOver B S hS)
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace V) (hf : IsAffineHom B S hS f.hom)
-    {D : K ⥤ Modules.{u, u} B S hS X.obj X.property} (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) :
+    {D : K ⥤ Modules.{u, u} B S hS X.obj X.property} (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k))) :
     PreservesColimit D (modulePushforward B S hS f) := by
   -- The first form of Stacks 03WG: `f` is relatively representable, and its represented base
   -- changes are affine morphisms of schemes.
   have hrel : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f.hom :=
     (presheaf_isAffineHom_of_isAffineHom_of_isAlgebraicSpace B S hS X.property
       (isAlgebraicSpace_yoneda B S hS V) hf).2
@@ -121,7 +123,7 @@ theorem preservesColimit_modulePushforward_of_schemeTarget (V : BigFppfOver B S 
   have hid : IsEtale B S hS (𝟙 (schemeSpace V) : schemeSpace V ⟶ schemeSpace V).hom :=
     isEtale_of_isIso B S hS _
   have : _root_.AlgebraicGeometry.IsAffineHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) q.left) :=
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) q.left) :=
     hrel.property_snd g₀
   -- Étale restriction along `i` preserves all colimits, being a left adjoint up to isomorphism,
   -- and it preserves quasi-coherence.
@@ -153,3 +155,4 @@ theorem preservesColimit_modulePushforward_of_schemeTarget (V : BigFppfOver B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

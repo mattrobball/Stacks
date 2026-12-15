@@ -39,7 +39,7 @@ of the universal quotient; so `[𝒞_{Z/X}] = h^*(q^*[𝒬_univ] · p^*β)`. The
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.VectorBundleKZero
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.VectorBundleKZero
 
 universe u
 
@@ -57,10 +57,10 @@ theorem exists_grassmannian_classOf_conormalSheaf {Z X : Scheme.{u}} (i : Z ⟶ 
     (hL : Stacks.Ample.IsAmple X L) (r : ℕ)
     [hC : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (conormalSheaf i : Z.Modules) r] (m₀ : ℕ) :
-    ∃ m : ℕ, m₀ ≤ m ∧ r ≤ m ∧ ∃ g : Z ⟶ Grassmannian.scheme.{u} (m - r) m,
-      ∀ (P : Scheme.{u}) (p : P ⟶ X) [Smooth p] (q : P ⟶ Grassmannian.scheme.{u} (m - r) m)
+    ∃ m : ℕ, m₀ ≤ m ∧ r ≤ m ∧ ∃ g : Z ⟶ AlgebraicGeometry.Grassmannian.scheme.{u} (m - r) m,
+      ∀ (P : Scheme.{u}) (p : P ⟶ X) [Smooth p] (q : P ⟶ AlgebraicGeometry.Grassmannian.scheme.{u} (m - r) m)
         (h : Z ⟶ P) [IsImmersion h], h ≫ p = i → h ≫ q = g →
-          ∃ γ : VectorBundleKZero P,
+          ∃ γ : AlgebraicGeometry.VectorBundleKZero P,
             pullbackRingHom h γ = classOf Z (conormalSheaf h) := by
   obtain ⟨m, hm, Q, φ, hφ, hQ, β, hβ⟩ :=
     Stacks.Ample.exists_epi_free_classOf_eq_mul_pullbackRingHom L i hL
@@ -71,7 +71,7 @@ theorem exists_grassmannian_classOf_conormalSheaf {Z X : Scheme.{u}} (i : Z ⟶ 
     rwa [Nat.sub_sub_self hrm]
   have := hφ
   have := hQ'
-  obtain ⟨g, hg⟩ := Grassmannian.exists_pullbackRingHom_universalClass_eq_classOf
+  obtain ⟨g, hg⟩ := AlgebraicGeometry.Grassmannian.exists_pullbackRingHom_universalClass_eq_classOf
     (k := m - r) Q φ
   refine ⟨m, le_of_max_le_left hm, hrm, g, fun P p _ q h _ hp hq => ?_⟩
   have hCi : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Z.ringCatSheaf)
@@ -80,7 +80,7 @@ theorem exists_grassmannian_classOf_conormalSheaf {Z X : Scheme.{u}} (i : Z ⟶ 
       (@AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
         _ _ _ _ _ _ (conormalSheaf i : Z.Modules) r hC)
   refine exists_pullbackRingHom_eq_classOf_conormalSheaf_of_smooth h i p hp hCi
-    ⟨pullbackRingHom q (Grassmannian.universalClass.{u} (m - r) m) * pullbackRingHom p β, ?_⟩
+    ⟨pullbackRingHom q (AlgebraicGeometry.Grassmannian.universalClass.{u} (m - r) m) * pullbackRingHom p β, ?_⟩
   rw [map_mul, ← pullbackRingHom_comp_apply, ← pullbackRingHom_comp_apply, hq, hp, hg, hβ]
 
 end Stacks.Conormal

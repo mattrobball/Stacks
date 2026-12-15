@@ -24,9 +24,10 @@ transports this needs.
   of `E` vanishes at the other model.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w z
 
@@ -77,3 +78,4 @@ theorem forall_hom_shift_eq_zero_modelEquiv (h₁ : HasDerivedCategory.{w} C)
 end StacksDraft.DerivedModel
 
 end
+end Stacks

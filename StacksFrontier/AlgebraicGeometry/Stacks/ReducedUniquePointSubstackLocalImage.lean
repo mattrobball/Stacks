@@ -48,15 +48,17 @@ statement records both of them for the subcategory it produces.
 * [Stacks Project, Tag 06MR](https://stacks.math.columbia.edu/tag/06MR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The fully faithful presentation of a locally-of-finite-type field-valued point.** An
 algebraic stack over `S` receiving a 1-morphism from the algebraic stack of the spectrum of a field
@@ -128,3 +130,4 @@ theorem existsUnique_reducedLocallyNoetherianUniquePointSubstack_isMonomorphism
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

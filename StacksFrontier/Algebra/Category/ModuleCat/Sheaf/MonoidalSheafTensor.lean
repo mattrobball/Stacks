@@ -109,13 +109,14 @@ a consumer on a site with `max u v = u` and a sheaf of rings in `CommRingCat.{u}
 file at `w := u`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 
 
 universe v u w
 
-open CategoryTheory Limits MonoidalCategory Opposite
+open _root_.CategoryTheory Limits MonoidalCategory Opposite
 open Functor.LaxMonoidal Functor.Monoidal
 
 noncomputable section
@@ -150,6 +151,7 @@ private lemma tensorCounit_naturality_left
 end TensorCounitNaturality
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -161,13 +163,13 @@ variable (R : Sheaf J RingCat.{w}) [HasWeakSheafify J AddCommGrpCat.{w}]
 /-- The counit of the sheafification adjunction for modules, as an isomorphism: the
 sheafification of the underlying presheaf of modules of a sheaf of modules is itself. -/
 def sheafifyCounitIso (M : SheafOfModules.{w} R) :
-    (PresheafOfModules.sheafification.{w} (𝟙 R.obj)).obj ((forget R).obj M) ≅ M :=
+    (PresheafOfModules.sheafification.{w} (𝟙 R.obj)).obj ((_root_.SheafOfModules.forget R).obj M) ≅ M :=
   (asIso (PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).counit).app M
 
 /-- Naturality of `SheafOfModules.sheafifyCounitIso`. -/
 @[reassoc]
 lemma sheafifyCounitIso_naturality {M N : SheafOfModules.{w} R} (f : M ⟶ N) :
-    (PresheafOfModules.sheafification.{w} (𝟙 R.obj)).map ((forget R).map f) ≫
+    (PresheafOfModules.sheafification.{w} (𝟙 R.obj)).map ((_root_.SheafOfModules.forget R).map f) ≫
         (sheafifyCounitIso R N).hom = (sheafifyCounitIso R M).hom ≫ f :=
   (PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).counit.naturality f
 
@@ -178,7 +180,7 @@ section FreeSections
 variable (R : Sheaf J CommRingCat.{w}) [HasWeakSheafify J AddCommGrpCat.{w}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-attribute [local instance] monoidalCategory
+attribute [local instance] Root.SheafOfModules.monoidalCategory
 
 /-- The counit isomorphism `(ℱ^♭)^# ≅ ℱ`, for the spelling `Stacks.SheafOfModules.Tensor.ringSheaf
   R`. -/
@@ -187,7 +189,7 @@ def counitIso (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R)
         (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
         (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
         (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).obj
-      ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M) ≅ M :=
+      ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M) ≅ M :=
   sheafifyCounitIso (Stacks.SheafOfModules.Tensor.ringSheaf R) M
 
 /-- Naturality of `SheafOfModules.counitIso`. -/
@@ -198,7 +200,7 @@ lemma counitIso_naturality {M N : SheafOfModules.{w} (Stacks.SheafOfModules.Tens
     (PresheafOfModules.sheafification
         (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
         (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
-        (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).map ((forget
+        (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).map ((_root_.SheafOfModules.forget
       (Stacks.SheafOfModules.Tensor.ringSheaf R)).map f) ≫
         (counitIso R N).hom = (counitIso R M).hom ≫ f :=
   sheafifyCounitIso_naturality (Stacks.SheafOfModules.Tensor.ringSheaf R) f
@@ -211,7 +213,7 @@ lemma comp_counitIso_inv {M N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor
         (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
         (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
         (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).map
-      ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).map f) := by
+      ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).map f) := by
   rw [Iso.comp_inv_eq, Category.assoc, counitIso_naturality, Iso.inv_hom_id_assoc]
 
 /-- **The tensor product of `Mod(O)` is the sheafified presheaf tensor product.**  This is the
@@ -222,8 +224,8 @@ def sheafTensorIso (M N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringS
         (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
         (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
         (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).obj
-      ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M ⊗
-        (forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N) :=
+      ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M ⊗
+        (_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N) :=
   (tensorIso (counitIso R M) (counitIso R N)).symm ≪≫ μIso (PresheafOfModules.sheafification
       (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
       (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
@@ -238,15 +240,15 @@ lemma sheafTensorIso_naturality_right
           (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
           (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
           (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).map
-        ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M ◁
-          (forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).map g) := by
+        ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj M ◁
+          (_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).map g) := by
   simpa only [sheafTensorIso, Iso.trans_hom, Iso.symm_hom, tensorIso_inv, μIso_hom,
     Category.assoc] using
     tensorCounit_naturality_right (PresheafOfModules.sheafification.{w}
       (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
       (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj))
       (counitIso R M) (counitIso R N₁) (counitIso R N₂) g
-      ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).map g) (comp_counitIso_inv R g)
+      ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).map g) (comp_counitIso_inv R g)
 
 /-- Naturality of `SheafOfModules.sheafTensorIso` in the first variable. -/
 lemma sheafTensorIso_naturality_left
@@ -257,15 +259,15 @@ lemma sheafTensorIso_naturality_left
           (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
           (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
           (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).map
-        ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).map f ▷
-          (forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N) := by
+        ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).map f ▷
+          (_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj N) := by
   simpa only [sheafTensorIso, Iso.trans_hom, Iso.symm_hom, tensorIso_inv, μIso_hom,
     Category.assoc] using
     tensorCounit_naturality_left (PresheafOfModules.sheafification.{w}
       (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
       (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj))
       (counitIso R M₁) (counitIso R M₂) (counitIso R N) f
-      ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).map f) (comp_counitIso_inv R f)
+      ((_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).map f) (comp_counitIso_inv R f)
 
 /-- `ℱ ⊗ -` is `𝒢 ↦ (ℱ ⊗_{pre} 𝒢)^#` for Mathlib's sheafification
 `PresheafOfModules.sheafification`.  The target is the composite defining
@@ -275,9 +277,9 @@ lemma sheafTensorIso_naturality_left
 def sheafTensorIsoAppSheafification
     (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :
     (curriedTensor (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R))).obj M ≅
-      (forget (Stacks.SheafOfModules.Tensor.ringSheaf R) ⋙
+      (_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R) ⋙
         PresheafOfModules.tensorBifunctor R.obj ⋙
-          (Functor.whiskeringLeft _ _ _).obj (forget (Stacks.SheafOfModules.Tensor.ringSheaf R)) ⋙
+          (Functor.whiskeringLeft _ _ _).obj (_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)) ⋙
             (Functor.whiskeringRight _ _ _).obj (PresheafOfModules.sheafification
               (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
               (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
@@ -295,10 +297,10 @@ def sheafTensorNatIso :
       Stacks.SheafOfModules.Tensor.sheafTensor R :=
   NatIso.ofComponents (sheafTensorIsoAppSheafification R)
       (fun f ↦ NatTrans.ext (funext fun N ↦ sheafTensorIso_naturality_left R f N)) ≪≫
-    Functor.isoWhiskerLeft (forget (Stacks.SheafOfModules.Tensor.ringSheaf R))
+    Functor.isoWhiskerLeft (_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R))
       (Functor.isoWhiskerLeft (PresheafOfModules.tensorBifunctor R.obj)
         (Functor.isoWhiskerLeft
-          ((Functor.whiskeringLeft _ _ _).obj (forget (Stacks.SheafOfModules.Tensor.ringSheaf R)))
+          ((Functor.whiskeringLeft _ _ _).obj (_root_.SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf R)))
           ((Functor.whiskeringRight _ _ _).mapIso
             (Stacks.SheafOfModules.Tensor.sheafificationIso R))))
 
@@ -328,8 +330,8 @@ def sheafTensorIsoApp (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ring
 itself. -/
 def unitIso :
     𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R)) ≅
-      unit (Stacks.SheafOfModules.Tensor.ringSheaf R) :=
-  counitIso R (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))
+      _root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf R) :=
+  counitIso R (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf R))
 
 variable [HasBinaryBiproducts
     (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R))] in
@@ -338,18 +340,18 @@ variable [HasBinaryBiproducts
 instance monoidalPreadditiveRingSheaf :
     MonoidalPreadditive (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R)) where
   whiskerLeft_zero {_ _ _} := by
-    rw [reseat_whiskerLeft' (sheafTensorNatIso R), Functor.map_zero]
+    rw [CategoryTheory.MonoidalCategory.reseat_whiskerLeft' (sheafTensorNatIso R), Functor.map_zero]
     simp only [comp_zero, zero_comp]
   zero_whiskerRight {_ _ _} := by
-    rw [reseat_whiskerRight' (sheafTensorNatIso R), Functor.map_zero]
+    rw [CategoryTheory.MonoidalCategory.reseat_whiskerRight' (sheafTensorNatIso R), Functor.map_zero]
     simp only [NatTrans.app_zero, comp_zero, zero_comp]
   whiskerLeft_add f g := by
-    rw [reseat_whiskerLeft' (sheafTensorNatIso R), reseat_whiskerLeft' (sheafTensorNatIso R),
-      reseat_whiskerLeft' (sheafTensorNatIso R), Functor.map_add]
+    rw [CategoryTheory.MonoidalCategory.reseat_whiskerLeft' (sheafTensorNatIso R), CategoryTheory.MonoidalCategory.reseat_whiskerLeft' (sheafTensorNatIso R),
+      CategoryTheory.MonoidalCategory.reseat_whiskerLeft' (sheafTensorNatIso R), Functor.map_add]
     simp only [Preadditive.comp_add, Preadditive.add_comp]
   add_whiskerRight f g := by
-    rw [reseat_whiskerRight' (sheafTensorNatIso R), reseat_whiskerRight' (sheafTensorNatIso R),
-      reseat_whiskerRight' (sheafTensorNatIso R), Functor.map_add]
+    rw [CategoryTheory.MonoidalCategory.reseat_whiskerRight' (sheafTensorNatIso R), CategoryTheory.MonoidalCategory.reseat_whiskerRight' (sheafTensorNatIso R),
+      CategoryTheory.MonoidalCategory.reseat_whiskerRight' (sheafTensorNatIso R), Functor.map_add]
     simp only [Preadditive.comp_add, Preadditive.add_comp, NatTrans.app_add]
 
 /-- **The monoidal structure on `Mod(O)` whose tensor product is
@@ -357,34 +359,34 @@ instance monoidalPreadditiveRingSheaf :
 @[instance_reducible]
 def monoidalCategorySheafTensor :
     MonoidalCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :=
-  reseat (sheafTensorNatIso R) (unitIso R)
+  CategoryTheory.MonoidalCategory.reseat (sheafTensorNatIso R) (unitIso R)
 
 /-- The tensor product of `monoidalCategorySheafTensor` is
   `Stacks.SheafOfModules.Tensor.sheafTensor R`. -/
 lemma curriedTensor_sheafTensor :
     @curriedTensor _ _ (monoidalCategorySheafTensor R) = Stacks.SheafOfModules.Tensor.sheafTensor R
       :=
-  curriedTensor_reseat _ _
+  CategoryTheory.MonoidalCategory.curriedTensor_reseat _ _
 
 /-- The unit of `monoidalCategorySheafTensor` is `SheafOfModules.unit`. -/
 lemma tensorUnit_sheafTensor :
     @tensorUnit _ _ (monoidalCategorySheafTensor R).toMonoidalCategoryStruct =
-      unit (Stacks.SheafOfModules.Tensor.ringSheaf R) :=
-  tensorUnit_reseat _ _
+      _root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf R) :=
+  CategoryTheory.MonoidalCategory.tensorUnit_reseat _ _
 
 /-- The re-seated monoidal structure on `Mod(O)` is symmetric. -/
 @[instance_reducible]
 def symmetricCategorySheafTensor :
     @SymmetricCategory _ _ (monoidalCategorySheafTensor R) :=
-  letI := symmetricCategory R
-  reseatSymmetric (sheafTensorNatIso R) (unitIso R)
+  letI := Root.SheafOfModules.symmetricCategory R
+  CategoryTheory.MonoidalCategory.reseatSymmetric (sheafTensorNatIso R) (unitIso R)
 
 variable [HasBinaryBiproducts
     (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R))] in
 /-- The re-seated tensor product on `Mod(O)` is bilinear on morphisms. -/
 lemma monoidalPreadditiveSheafTensor :
     @MonoidalPreadditive _ _ _ (monoidalCategorySheafTensor R) :=
-  reseatMonoidalPreadditive (sheafTensorNatIso R) (unitIso R)
+  CategoryTheory.MonoidalCategory.reseatMonoidalPreadditive (sheafTensorNatIso R) (unitIso R)
 
 end FreeSections
 
@@ -394,12 +396,12 @@ variable (R : Sheaf J CommRingCat.{max u v w})
   [HasWeakSheafify J AddCommGrpCat.{max u v w}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
 
-attribute [local instance] monoidalCategory
+attribute [local instance] Root.SheafOfModules.monoidalCategory
 
 /-- The forgetful functor from sheaves of modules to presheaves of modules is fully faithful:
 the counit of the sheafification adjunction is an isomorphism. -/
 def fullyFaithfulForgetCompRestrictScalars :
-    (forget.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf R) ⋙
+    (_root_.SheafOfModules.forget.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf R) ⋙
       PresheafOfModules.restrictScalars.{max u v w}
         (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).FullyFaithful :=
   (PresheafOfModules.sheafificationAdjunction
@@ -407,20 +409,20 @@ def fullyFaithfulForgetCompRestrictScalars :
 
 /-- The forgetful functor from sheaves of modules to presheaves of modules is faithful. -/
 lemma faithful_forgetCompRestrictScalars :
-    (forget.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf R) ⋙
+    (_root_.SheafOfModules.forget.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf R) ⋙
       PresheafOfModules.restrictScalars.{max u v w}
         (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).Faithful :=
   (fullyFaithfulForgetCompRestrictScalars R).faithful
 
 /-- The forgetful functor from sheaves of modules to presheaves of modules is full. -/
 lemma full_forgetCompRestrictScalars :
-    (forget.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf R) ⋙
+    (_root_.SheafOfModules.forget.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf R) ⋙
       PresheafOfModules.restrictScalars.{max u v w}
         (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).Full :=
   (fullyFaithfulForgetCompRestrictScalars R).full
 
 attribute [local instance] faithful_forgetCompRestrictScalars full_forgetCompRestrictScalars
-  symmetricCategory
+  Root.SheafOfModules.symmetricCategory
 
 /-- **`Mod(O)` is monoidal closed.**  Sheaves of modules are a reflective subcategory of
 presheaves of modules whose reflector is monoidal, and presheaves of modules are symmetric
@@ -434,14 +436,14 @@ def monoidalClosed :
   Monoidal.Reflective.monoidalClosed
     (PresheafOfModules.sheafificationAdjunction (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj))
 
-attribute [local instance] monoidalClosed symmetricCategory
+attribute [local instance] monoidalClosed Root.SheafOfModules.symmetricCategory
 
 /-- `ℱ ⊗_O -` commutes with colimits: it is a left adjoint, `Mod(O)` being monoidal closed. -/
 instance preservesColimitsOfSize_sheafTensor_obj {K : Type*} [Category K]
     (M : SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf R))
     (F : K ⥤ SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :
     PreservesColimit F ((Stacks.SheafOfModules.Tensor.sheafTensor R).obj M) :=
-  reseatPreservesColimit_tensorLeft (sheafTensorNatIso R) F M
+  CategoryTheory.MonoidalCategory.reseatPreservesColimit_tensorLeft (sheafTensorNatIso R) F M
 
 /-- `- ⊗_O 𝒢` commutes with colimits, by symmetry. -/
 instance preservesColimitsOfSize_sheafTensor_flip_obj {K : Type*} [Category K]
@@ -450,13 +452,13 @@ instance preservesColimitsOfSize_sheafTensor_flip_obj {K : Type*} [Category K]
     PreservesColimit F ((Stacks.SheafOfModules.Tensor.sheafTensor R).flip.obj N) :=
   letI : PreservesColimit F (tensorRight N) :=
     preservesColimit_of_natIso _ (BraidedCategory.tensorLeftIsoTensorRight N)
-  reseatPreservesColimit_tensorRight (sheafTensorNatIso R) F N
+  CategoryTheory.MonoidalCategory.reseatPreservesColimit_tensorRight (sheafTensorNatIso R) F N
 
 /-- The re-seated monoidal structure on `Mod(O)` is closed. -/
 @[instance_reducible]
 def monoidalClosedSheafTensor :
     @MonoidalClosed _ _ (monoidalCategorySheafTensor R) :=
-  reseatClosed (sheafTensorNatIso R) (unitIso R)
+  CategoryTheory.MonoidalCategory.reseatClosed (sheafTensorNatIso R) (unitIso R)
 
 end Closed
 
@@ -490,3 +492,4 @@ end SheafOfModules
 end
 
 end
+end Stacks

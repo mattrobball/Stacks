@@ -44,13 +44,15 @@ functors `Γ_{V, V ⊓ U} = Γ(V, 𝒦_U(-))`, every class of `R^iΓ_{X, U}(𝓕
   Lemma 2.2 from the two inputs.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-! ### Two inequalities in `WithBot ℕ∞` -/
 
@@ -91,7 +93,7 @@ theorem lt_natCast_sub_of_add_lt {c d : WithBot ℕ∞} {q i : ℕ}
 a maximal point `η` of `X ∖ U` and an abelian sheaf `𝓖` on `U_ét` killed by `n`, the stalk of
 `R^m j_* 𝓖` at every geometric point over `η` vanishes for `m ≥ 2 dim 𝒪_{X,η}`. -/
 def PuncturedStalkVanishing (n : ℕ) : Prop :=
-  ∀ (X : Scheme.{u}) [IsNoetherian X], IsUnit (n : Γ(X, ⊤)) →
+  ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X], IsUnit (n : Γ(X, ⊤)) →
     ∀ (U : X.Opens) (η : X), η ∉ U → (∀ x : X, η ∈ closure ({x} : Set X) → x ∉ U → x = η) →
       ∀ G : Sheaf U.toScheme.smallEtaleTopology AddCommGrpCat.{u + 1},
         (∀ (T : U.toScheme.Etale) (x : G.obj.obj (op T)), n • x = 0) →
@@ -104,7 +106,7 @@ def PuncturedStalkVanishing (n : ℕ) : Prop :=
 cocone from the sections over the open neighbourhoods of `η` which is a colimit pointwise, whose
 right derived functors vanish above `c` on sheaves killed by `n` with zero stalks over `U`, and in
 every degree on sheaves with zero stalks over `U` and over `η`. -/
-structure LocalSectionsData {X : Scheme.{u}} (U : X.Opens) (η : X) (n : ℕ) (c : WithBot ℕ∞) where
+structure LocalSectionsData {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (η : X) (n : ℕ) (c : WithBot ℕ∞) where
   /-- The functor of sections over the local scheme. -/
   Ψ : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1} ⥤ AddCommGrpCat.{u + 1}
   [additive : Ψ.Additive]
@@ -138,9 +140,9 @@ attribute [instance] LocalSectionsData.additive
 /-- **The local-sections input** at every maximal point of the complement of an open subscheme of
 a Noetherian scheme. -/
 def LocalSectionsAtPoint (n : ℕ) : Prop :=
-  ∀ (X : Scheme.{u}) [IsNoetherian X], IsUnit (n : Γ(X, ⊤)) →
+  ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X], IsUnit (n : Γ(X, ⊤)) →
     ∀ (U : X.Opens) (η : X), η ∉ U → (∀ x : X, η ∈ closure ({x} : Set X) → x ∉ U → x = η) →
-      ∀ c : WithBot ℕ∞, IsTorsionVanishingBound (Spec (.of (X.residueField η))) n c →
+      ∀ c : WithBot ℕ∞, IsTorsionVanishingBound (AlgebraicGeometry.Spec (.of (X.residueField η))) n c →
         Nonempty (LocalSectionsData U η n c)
 
 /-! ### The reduction -/
@@ -148,18 +150,18 @@ def LocalSectionsAtPoint (n : ℕ) : Prop :=
 variable {n : ℕ}
 
 /-- Sections over an open, as a functor of abelian sheaves on `X_ét`. -/
-abbrev opensSections {X : Scheme.{u}} (V : X.Opens) :
+abbrev opensSections {X : AlgebraicGeometry.Scheme.{u}} (V : X.Opens) :
     Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1} ⥤ AddCommGrpCat.{u + 1} :=
   (sheafSections X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj (op ((opensToEtale X).obj V))
 
 /-- Restriction of sections to a smaller open. -/
-abbrev opensSectionsRestrict {X : Scheme.{u}} {V V' : X.Opens} (h : V' ≤ V) :
+abbrev opensSectionsRestrict {X : AlgebraicGeometry.Scheme.{u}} {V V' : X.Opens} (h : V' ≤ V) :
     opensSections V ⟶ opensSections V' :=
   (sheafSections X.smallEtaleTopology AddCommGrpCat.{u + 1}).map
     ((opensToEtale X).map (homOfLE h)).op
 
 /-- Restricting sections from `V` to `V'` and then to `V''` is restricting from `V` to `V''`. -/
-theorem opensSectionsRestrict_comp {X : Scheme.{u}} {V V' V'' : X.Opens} (h : V' ≤ V)
+theorem opensSectionsRestrict_comp {X : AlgebraicGeometry.Scheme.{u}} {V V' V'' : X.Opens} (h : V' ≤ V)
     (h' : V'' ≤ V') :
     opensSectionsRestrict h ≫ opensSectionsRestrict h' = opensSectionsRestrict (h'.trans h) := by
   rw [← Functor.map_comp, ← op_comp, ← Functor.map_comp]
@@ -167,7 +169,7 @@ theorem opensSectionsRestrict_comp {X : Scheme.{u}} {V V' V'' : X.Opens} (h : V'
 
 /-- **The colimit step**: if `R^i(Ψ ∘ 𝒦_U)(𝓕) = 0` then every class of `R^iΓ_{X,U}(𝓕)` dies in some
 `R^iΓ_{V, V ⊓ U}(𝓕)`, `V` an open neighbourhood of `η`. -/
-theorem exists_opensSupport_eq_zero_of_isZero {X : Scheme.{u}} (U : X.Opens) (η : X)
+theorem exists_opensSupport_eq_zero_of_isZero {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (η : X)
     {c : WithBot ℕ∞} (D : LocalSectionsData U η n c)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (i : ℕ)
     (hvan : IsZero (((supportedSubsheaf U ⋙ D.Ψ).rightDerived i).obj F))
@@ -211,7 +213,7 @@ theorem exists_opensSupport_eq_zero_of_isZero {X : Scheme.{u}} (U : X.Opens) (η
     exact ⟨OrderDual.toDual ⟨V', hV'⟩, h, hz⟩
   let α₀ := opensSupportIsoSupportedSubsheaf (U := U) (le_top : U ≤ ⊤) (le_refl U)
     (inf_le_right : ⊤ ⊓ U ≤ U)
-  obtain ⟨k, hk⟩ := exists_rightDerived_app_eq_zero_of_isZero (𝒦 ⋙ opensSections ⊤) Φ
+  obtain ⟨k, hk⟩ := CategoryTheory.exists_rightDerived_app_eq_zero_of_isZero (𝒦 ⋙ opensSections ⊤) Φ
     (𝒦 ⋙ D.Ψ) sₖ ρ θ' hsρ hρθ hsurj hker F i hvan ((NatTrans.rightDerived α₀.hom i).app F ξ)
   let V := (OrderDual.ofDual k).val
   let αV := opensSupportIsoSupportedSubsheaf (U := U) (inf_le_left : V ⊓ U ≤ V)
@@ -271,3 +273,4 @@ theorem localToGlobalVanishingBound_of_localInputs (h₁ : PuncturedStalkVanishi
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

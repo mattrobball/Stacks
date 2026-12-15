@@ -52,11 +52,13 @@ along the same chain of exponents.
 * [Stacks Project, Tag 0H1E](https://stacks.math.columbia.edu/tag/0H1E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 universe u
 
@@ -777,3 +779,4 @@ end Main
 end DividedPowers.TateResolution
 
 end
+end Stacks

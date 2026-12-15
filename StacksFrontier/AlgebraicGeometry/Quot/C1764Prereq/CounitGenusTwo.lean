@@ -37,16 +37,18 @@ scheme presenting the fibre `X_s`. If `H¹(V, 𝓛|_V) = 0`, then the base chang
 * [Stacks Project, Tag 02UZ](https://stacks.math.columbia.edu/tag/02UZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -87,7 +89,7 @@ theorem isZero_cohomology_baseChangeModule {X : CurveFamily B hZ}
         (CurveFamily.fibreMap B hZ X s v) (Space.baseChangeModule B integerBase hZ L V q) 1))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj V) ≤ 1)
     (n : ℕ) (hn : 0 < n) :
-    IsZero (((SheafOfModules.evaluation
+    IsZero (((_root_.SheafOfModules.evaluation
       ((BigFppfOver.toScheme B integerBase hZ).obj V).ringCatSheaf (Opposite.op ⊤)).rightDerived
         n).obj (Space.baseChangeModule B integerBase hZ L V q)) := by
   have := hq.isProper
@@ -121,10 +123,10 @@ theorem isIso_moduleBaseChangeMap_fibre_of_isZero_cohomology_one (X : CurveFamil
     IsIso ((Space.moduleBaseChangeMap X.toBase
       (schemeSpaceMap (CurveFamily.residuePointMap B hZ X s)) (schemeSpaceMap v)
       (ObjectProperty.homMk q : schemeSpace V ⟶ X.total) (isPullback_fibre hq).w).app L) := by
-  have : IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) := hq.isProper
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj
+  have : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) := hq.isProper
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj
       (CurveFamily.residuePoint B hZ X s)) :=
-    inferInstanceAs (IsAffine (Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj
       X.base).residueField s))))
   have hLfp : L.IsFinitePresentation := Space.isFinitePresentation_of_isInvertibleModule L hL
   have hqc := Space.isQuasicoherentOnSite_modulePullback_of_isFinitePresentation B integerBase hZ
@@ -162,3 +164,5 @@ theorem epi_moduleBaseChangeMap_fibre_of_isZero_cohomology_one (X : CurveFamily 
 end C1764Prereq
 
 end AlgebraicGeometry
+end
+end Stacks

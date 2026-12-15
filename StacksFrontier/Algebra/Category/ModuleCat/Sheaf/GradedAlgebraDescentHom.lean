@@ -92,7 +92,7 @@ open Stacks.SheafOfModules.ChangeOfRings
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {R R' : Sheaf J RingCat.{t}} (α : R ⟶ R') [Presheaf.IsLocallySurjective J α.hom]
-  {A B : GradedAlgebra.{t, t} R}
+  {A B : Stacks.SheafOfModules.GradedAlgebra.{t, t} R}
   (hA : ∀ (n : ℤ) (X : Cᵒᵖ) (b : R.obj.obj X), b ∈ RingHom.ker (α.hom.app X).hom →
     ∀ m : (A.piece n).val.obj X, b • m = 0)
   (hB : ∀ (n : ℤ) (X : Cᵒᵖ) (b : R.obj.obj X), b ∈ RingHom.ker (α.hom.app X).hom →
@@ -101,45 +101,45 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- The descent of a unital homomorphism of sheaves of graded algebras along a quotient of the
 ring sheaf: its components are the components of the given homomorphism, read on the descended
 pieces by `Stacks.SheafOfModules.ChangeOfRings.liftedSheafMap`. -/
-def UnitalHom.descend (g : UnitalHom A B) :
-    UnitalHom (GradedAlgebra.descend α A hA) (GradedAlgebra.descend α B hB) where
+def _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.descend (g : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) :
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom (Stacks.SheafOfModules.GradedAlgebra.descend α A hA) (Stacks.SheafOfModules.GradedAlgebra.descend α B hB) where
   app n := liftedSheafMap α (hA n) (hB n) (g.app n)
   map_mul i j U x y :=
     (liftedSheafMap_val_app α (hA (i + j)) (hB (i + j)) (g.app (i + j)) U
-      (((GradedAlgebra.descend α A hA).mul i j).app U x y)).trans <|
+      (((Stacks.SheafOfModules.GradedAlgebra.descend α A hA).mul i j).app U x y)).trans <|
     (g.map_mul i j U x y).trans <|
-      congrArg₂ (fun a b ↦ ((GradedAlgebra.descend α B hB).mul i j).app U a b)
+      congrArg₂ (fun a b ↦ ((Stacks.SheafOfModules.GradedAlgebra.descend α B hB).mul i j).app U a b)
         (liftedSheafMap_val_app α (hA i) (hB i) (g.app i) U x).symm
         (liftedSheafMap_val_app α (hA j) (hB j) (g.app j) U y).symm
   map_one U :=
     (liftedSheafMap_val_app α (hA 0) (hB 0) (g.app 0) U
-      ((GradedAlgebra.descend α A hA).one.eval U)).trans (g.map_one U)
+      ((Stacks.SheafOfModules.GradedAlgebra.descend α A hA).one.eval U)).trans (g.map_one U)
 
 /-- The components of the descended homomorphism are the lifts of the original components. -/
-@[simp] theorem UnitalHom.descend_app (g : UnitalHom A B) (n : ℤ) :
+@[simp] theorem _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.descend_app (g : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) (n : ℤ) :
     (g.descend α hA hB).app n = liftedSheafMap α (hA n) (hB n) (g.app n) :=
   rfl
 
 /-- The descended homomorphism acts on local sections exactly as the one it descends. -/
-theorem UnitalHom.descend_app_val_app (g : UnitalHom A B) (n : ℤ) (U : Cᵒᵖ)
-    (x : ((GradedAlgebra.descend α A hA).piece n).val.obj U) :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.descend_app_val_app (g : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) (n : ℤ) (U : Cᵒᵖ)
+    (x : ((Stacks.SheafOfModules.GradedAlgebra.descend α A hA).piece n).val.obj U) :
     ((g.descend α hA hB).app n).val.app U x = (g.app n).val.app U x :=
   liftedSheafMap_val_app α (hA n) (hB n) (g.app n) U x
 
 /-- The descended homomorphism is an isomorphism in every degree in which the original one
 is. -/
-instance UnitalHom.isIso_descend_app (g : UnitalHom A B) (n : ℤ) [IsIso (g.app n)] :
+instance _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.isIso_descend_app (g : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) (n : ℤ) [IsIso (g.app n)] :
     IsIso ((g.descend α hA hB).app n) :=
   isIso_liftedSheafMap α (hA n) (hB n) (g.app n)
 
 /-- The two descended algebras are isomorphic as sheaves of graded `R'`-algebras, for a unital
 homomorphism between them over `R` which is an isomorphism in every degree. -/
-def descendIso (g : UnitalHom A B) [∀ n, IsIso (g.app n)] :
-    GradedAlgebra.descend α A hA ≅ GradedAlgebra.descend α B hB where
+def _root_.Stacks.SheafOfModules.GradedAlgebra.descendIso (g : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) [∀ n, IsIso (g.app n)] :
+    Stacks.SheafOfModules.GradedAlgebra.descend α A hA ≅ Stacks.SheafOfModules.GradedAlgebra.descend α B hB where
   hom := (g.descend α hA hB).toHom
   inv := (g.descend α hA hB).inverse.toHom
-  hom_inv_id := Hom.ext fun n ↦ by simpa using IsIso.hom_inv_id ((g.descend α hA hB).app n)
-  inv_hom_id := Hom.ext fun n ↦ by simpa using IsIso.inv_hom_id ((g.descend α hA hB).app n)
+  hom_inv_id := Stacks.SheafOfModules.GradedAlgebra.Hom.ext fun n ↦ by simpa using IsIso.hom_inv_id ((g.descend α hA hB).app n)
+  inv_hom_id := Stacks.SheafOfModules.GradedAlgebra.Hom.ext fun n ↦ by simpa using IsIso.inv_hom_id ((g.descend α hA hB).app n)
 
 end SheafOfModules.GradedAlgebra
 

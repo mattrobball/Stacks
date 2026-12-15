@@ -106,14 +106,14 @@ abelian category**, with the site, ring and module universes independent. Mathli
 filtered colimits and AB5 are already universe-independent as Mathlib proves them, and the
 separator is `PresheafOfModules.hasSeparatorU`. -/
 @[sga "4 V 2.5.2" "more general"]
-theorem isGrothendieckAbelianU :
+theorem _root_.Stacks.PresheafOfModules.isGrothendieckAbelianU :
     IsGrothendieckAbelian.{max u r t} (PresheafOfModules.{max u r t} R) where
   hasFilteredColimitsOfSize := ⟨fun _ ↦ ⟨fun _ ↦ inferInstance⟩⟩
   ab5OfSize := ⟨fun J _ _ ↦ ⟨⟨fun _ _ _ ↦ ⟨fun {F} ↦
     have : PreservesLimit F (colim (J := J) ⋙ toPresheaf R) :=
       preservesLimit_of_natIso _ (preservesColimitNatIso (toPresheaf R)).symm
     preservesLimit_of_reflects_of_preserves _ (toPresheaf R)⟩⟩⟩⟩
-  hasSeparator := hasSeparatorU.{t, u, r} R
+  hasSeparator := Stacks.PresheafOfModules.hasSeparatorU.{t, u, r} R
 
 /-- **Presheaves of modules over a presheaf of rings on a small site have enough injectives**,
 with the site, ring and module universes independent: the category is Grothendieck abelian, and
@@ -122,8 +122,8 @@ a Grothendieck abelian category has enough injectives (Stacks 079H).
 Because the module universe appears as `max u r t`, universe unification cannot infer `t` from a
 goal; apply this with explicit universe arguments, in the order `t`, `u`, `r`. -/
 @[sga "3 I 3.1.2"]
-theorem enoughInjectivesU : EnoughInjectives (PresheafOfModules.{max u r t} R) :=
-  have := isGrothendieckAbelianU.{t, u, r} R
+theorem _root_.Stacks.PresheafOfModules.enoughInjectivesU : EnoughInjectives (PresheafOfModules.{max u r t} R) :=
+  have := Stacks.PresheafOfModules.isGrothendieckAbelianU.{t, u, r} R
   inferInstance
 
 end PresheafOfModules
@@ -217,7 +217,7 @@ theorem nonempty_resolutionShortComplex (S : ShortComplex (Modules.{u, r, max u 
     (hS : S.ShortExact) : Nonempty (ResolutionShortComplex.{u, r, v, w} O 𝒰 S) := by
   let _ := enoughInjectives_modules.{u, r, v, w} O 𝒰
   obtain ⟨J₁, J₂, J₃, f, g, w', hse, hcomm_f, hcomm_g, hsplit⟩ :=
-    hS.exists_injectiveResolution_shortExact
+    (CategoryTheory.ShortComplex.ShortExact.exists_injectiveResolution_shortExact hS)
   exact ⟨{ J₁ := J₁
            J₂ := J₂
            J₃ := J₃
@@ -248,7 +248,7 @@ cohomology**, at four independent universes: the δ-functor of Stacks 05TE, whos
 morphisms come from the long exact sequence of `D⁺`. This is the `derivedDeltaFunctor` field of
 `CechDerivedComparison`. -/
 def derivedDeltaFunctor [EnoughInjectives (Modules.{u, r, max u r v w} O)] :
-    DeltaFunctor (Modules.{u, r, max u r v w} O) (SectionModules.{u, r, max u r v w} O 𝒰) :=
+    CategoryTheory.DeltaFunctor (Modules.{u, r, max u r v w} O) (SectionModules.{u, r, max u r v w} O 𝒰) :=
   CechDelta.rightDerivedDeltaFunctor (cechCohomologyZeroFunctor.{u, r, v, w} O 𝒰)
 
 /-- The degree-`n` component of `derivedDeltaFunctor` is, on the nose, the `n`-th right derived
@@ -282,7 +282,7 @@ abbrev ResolutionsProperty : Prop :=
 δ-functor whose components are the right derived functors of degree-zero Čech cohomology are
 the ones computed degreewise on a short exact sequence of injective resolutions. -/
 abbrev DerivedConnectingProperty [EnoughInjectives (Modules.{u, r, max u r v w} O)]
-    (G : DeltaFunctor (Modules.{u, r, max u r v w} O) (SectionModules.{u, r, max u r v w} O 𝒰))
+    (G : CategoryTheory.DeltaFunctor (Modules.{u, r, max u r v w} O) (SectionModules.{u, r, max u r v w} O 𝒰))
     (hG : ∀ n : ℕ, G.functor n = (cechCohomologyZeroFunctor.{u, r, v, w} O 𝒰).rightDerived n) :
     Prop :=
   ∀ {S : ShortComplex (Modules.{u, r, max u r v w} O)} (hS : S.ShortExact)
@@ -294,7 +294,7 @@ abbrev DerivedConnectingProperty [EnoughInjectives (Modules.{u, r, max u r v w} 
 δ-functor of Stacks 01EK to a realization of the right derived functors is normalized when its
 degree-zero component is `CategoryTheory.Functor.toRightDerivedZero`. -/
 abbrev NormalizedProperty [EnoughInjectives (Modules.{u, r, max u r v w} O)]
-    (G : DeltaFunctor (Modules.{u, r, max u r v w} O) (SectionModules.{u, r, max u r v w} O 𝒰))
+    (G : CategoryTheory.DeltaFunctor (Modules.{u, r, max u r v w} O) (SectionModules.{u, r, max u r v w} O 𝒰))
     (hG : ∀ n : ℕ, G.functor n = (cechCohomologyZeroFunctor.{u, r, v, w} O 𝒰).rightDerived n)
     (e : CechSpectral.cechDeltaFunctor.{u, r, v, w} O 𝒰 ≅ G) : Prop :=
   eqToHom (CechSpectral.cechDeltaFunctor_functor.{u, r, v, w} O 𝒰 0).symm ≫ e.hom.app 0 ≫
@@ -315,7 +315,7 @@ a left exact functor with its zeroth right derived functor; the higher right der
 vanish on injectives, so Stacks 010T applies. -/
 instance isUniversal_derivedDeltaFunctor [EnoughInjectives (Modules.{u, r, max u r v w} O)] :
     (derivedDeltaFunctor.{u, r, v, w} O 𝒰).IsUniversal :=
-  DeltaFunctor.isUniversal_of_functor_iso_rightDerived _ fun n ↦
+  CategoryTheory.DeltaFunctor.isUniversal_of_functor_iso_rightDerived _ fun n ↦
     letI : ((cechCohomologyZeroFunctor.{u, r, v, w} O 𝒰).rightDerived 0).Additive :=
       Functor.additive_of_iso
         (Functor.rightDerivedZeroIsoSelf (cechCohomologyZeroFunctor.{u, r, v, w} O 𝒰)).symm
@@ -342,7 +342,7 @@ variable [EnoughInjectives (Modules.{u, r, max u r v w} O)]
 its effaceability. -/
 instance isUniversal_cechDeltaFunctor :
     (CechSpectral.cechDeltaFunctor.{u, r, v, w} O 𝒰).IsUniversal :=
-  DeltaFunctor.isUniversal_of_effaceable _
+  CategoryTheory.DeltaFunctor.isUniversal_of_effaceable _
 
 /-- **The Čech-to-derived comparison of Stacks 01EN at four independent universes**, granted
 effaceability of the Čech δ-functor: both δ-functors are universal, and universal δ-functors
@@ -350,12 +350,12 @@ with isomorphic degree-zero parts are isomorphic (Stacks 010U). This is the `del
 `CechDerivedComparison`. -/
 def deltaIso :
     CechSpectral.cechDeltaFunctor.{u, r, v, w} O 𝒰 ≅ derivedDeltaFunctor.{u, r, v, w} O 𝒰 :=
-  DeltaFunctor.IsUniversal.isoOfIso (deltaIsoZero.{u, r, v, w} O 𝒰)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (deltaIsoZero.{u, r, v, w} O 𝒰)
 
 /-- The comparison induces `deltaIsoZero` in degree zero. -/
 theorem deltaIso_hom_app_zero :
     (deltaIso.{u, r, v, w} O 𝒰).hom.app 0 = (deltaIsoZero.{u, r, v, w} O 𝒰).hom :=
-  DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (deltaIsoZero.{u, r, v, w} O 𝒰)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (deltaIsoZero.{u, r, v, w} O 𝒰)
 
 /-- **The comparison is normalized by `CategoryTheory.Functor.toRightDerivedZero`**, at four
 independent universes. This is the `normalized` field of `CechDerivedComparison`. -/
@@ -373,7 +373,7 @@ theorem unique_deltaIso
     (he : NormalizedProperty.{u, r, v, w} O 𝒰 (derivedDeltaFunctor.{u, r, v, w} O 𝒰)
       (derivedDeltaFunctor_functor.{u, r, v, w} O 𝒰) e) :
     e = deltaIso.{u, r, v, w} O 𝒰 :=
-  DeltaFunctor.IsUniversal.iso_ext
+  CategoryTheory.DeltaFunctor.IsUniversal.iso_ext
     ((cancel_mono (eqToHom (derivedDeltaFunctor_functor.{u, r, v, w} O 𝒰 0))).1
       ((cancel_epi
         (eqToHom (CechSpectral.cechDeltaFunctor_functor.{u, r, v, w} O 𝒰 0).symm)).1
@@ -397,7 +397,7 @@ structure CechDerivedComparison where
   sequence of injective resolutions. -/
   resolutions : ResolutionsProperty.{u, r, v, w} O 𝒰
   /-- A δ-functor realizing the right derived functors of degree-zero Čech cohomology. -/
-  derivedDeltaFunctor : DeltaFunctor (Modules.{u, r, max u r v w} O)
+  derivedDeltaFunctor : CategoryTheory.DeltaFunctor (Modules.{u, r, max u r v w} O)
     (SectionModules.{u, r, max u r v w} O 𝒰)
   /-- Its components are Mathlib's right derived functors. -/
   derivedFunctor_eq (n : ℕ) : derivedDeltaFunctor.functor n =

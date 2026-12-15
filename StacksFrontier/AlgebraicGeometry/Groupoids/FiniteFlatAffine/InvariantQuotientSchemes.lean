@@ -53,15 +53,17 @@ factorizations agree on overlaps by the same uniqueness, and glue.
 * [Stacks Project, Tag 0DUP](https://stacks.math.columbia.edu/tag/0DUP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
 
 /-! ### The affine universal property after a flat extension of the invariant ring -/
 
@@ -72,10 +74,10 @@ scheme as target rather than a spectrum. -/
 @[sga "1 V 1.9" "affine case with Z = Y"]
 theorem existsUnique_comp_objects_hom_of_flat_of_isAffine {C' : Type u} [CommRing C']
     [Algebra (invariantRing G) C'] [Module.Flat (invariantRing G) C']
-    (G' : AffineInvariantBaseChange G C') {V : Scheme.{u}} [IsAffine V]
+    (G' : AffineInvariantBaseChange G C') {V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V]
     (ψ : G'.groupoid.objects.left ⟶ V)
     (hψ : G'.groupoid.target.left ≫ ψ = G'.groupoid.source.left ≫ ψ) :
-    ∃! χ : Spec (.of C') ⟶ V, G'.groupoid.objects.hom ≫ χ = ψ := by
+    ∃! χ : AlgebraicGeometry.Spec (.of C') ⟶ V, G'.groupoid.objects.hom ≫ χ = ψ := by
   obtain ⟨χ₀, hχ₀, hu⟩ := existsUnique_comp_objects_hom_of_flat G G' Γ(V, ⊤)
     (ψ ≫ V.isoSpec.hom) (by rw [reassoc_of% hψ])
   refine ⟨χ₀ ≫ V.isoSpec.inv, ?_, fun χ hχ => ?_⟩
@@ -99,14 +101,14 @@ into an affine open `V` of `T` which coequalizes the target and source has a uni
 through `Spec C'` landing in `V`. -/
 private theorem existsUnique_objects_hom_comp_eq_of_range_subset {C' : Type u} [CommRing C']
     [Algebra (invariantRing G) C'] [Module.Flat (invariantRing G) C']
-    (G' : AffineInvariantBaseChange G C') {T : Scheme.{u}} (V : T.Opens) (hV : IsAffineOpen V)
+    (G' : AffineInvariantBaseChange G C') {T : AlgebraicGeometry.Scheme.{u}} (V : T.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
     (ψ : G'.groupoid.objects.left ⟶ T) (hψV : Set.range ψ.base ⊆ V)
     (hψ : G'.groupoid.target.left ≫ ψ = G'.groupoid.source.left ≫ ψ) :
-    ∃! f : Spec (.of C') ⟶ T, Set.range f.base ⊆ V ∧ G'.groupoid.objects.hom ≫ f = ψ := by
-  have : IsAffine V := hV
-  have hlift : ∀ {Y : Scheme.{u}} (k : Y ⟶ T), Set.range k.base ⊆ V → ∃ k' : Y ⟶ V, k' ≫ V.ι = k :=
-    fun k hk => ⟨IsOpenImmersion.lift V.ι k (by rwa [Scheme.Opens.range_ι]),
-      IsOpenImmersion.lift_fac _ _ _⟩
+    ∃! f : AlgebraicGeometry.Spec (.of C') ⟶ T, Set.range f.base ⊆ V ∧ G'.groupoid.objects.hom ≫ f = ψ := by
+  have : AlgebraicGeometry.IsAffine V := hV
+  have hlift : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (k : Y ⟶ T), Set.range k.base ⊆ V → ∃ k' : Y ⟶ V, k' ≫ V.ι = k :=
+    fun k hk => ⟨AlgebraicGeometry.IsOpenImmersion.lift V.ι k (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]),
+      AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
   obtain ⟨ψ', rfl⟩ := hlift ψ hψV
   obtain ⟨χ, hχ, hu⟩ := existsUnique_comp_objects_hom_of_flat_of_isAffine G G' ψ'
     ((cancel_mono V.ι).1 (by simpa only [Category.assoc] using hψ))
@@ -119,8 +121,8 @@ private theorem existsUnique_objects_hom_comp_eq_of_range_subset {C' : Type u} [
 two morphisms `Spec C' ⟶ T` landing in one affine open of `T` agree as soon as their composites
 with the structure morphism of the base-changed object scheme agree. -/
 theorem eq_of_objects_hom_comp_eq {C' : Type u} [CommRing C'] [Algebra (invariantRing G) C']
-    [Module.Flat (invariantRing G) C'] (G' : AffineInvariantBaseChange G C') {T : Scheme.{u}}
-    (V : T.Opens) (hV : IsAffineOpen V) (k₁ k₂ : Spec (.of C') ⟶ T)
+    [Module.Flat (invariantRing G) C'] (G' : AffineInvariantBaseChange G C') {T : AlgebraicGeometry.Scheme.{u}}
+    (V : T.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) (k₁ k₂ : AlgebraicGeometry.Spec (.of C') ⟶ T)
     (h₁ : Set.range k₁.base ⊆ V) (h₂ : Set.range k₂.base ⊆ V)
     (h : G'.groupoid.objects.hom ≫ k₁ = G'.groupoid.objects.hom ≫ k₂) : k₁ = k₂ :=
   (existsUnique_objects_hom_comp_eq_of_range_subset G G' V hV _ (fun _ ⟨z, hz⟩ => hz ▸ h₁ ⟨_, rfl⟩)
@@ -131,17 +133,17 @@ theorem eq_of_objects_hom_comp_eq {C' : Type u} [CommRing C'] [Algebra (invarian
 morphism from the base-changed object scheme to `T` which lands in one affine open of `T` and
 coequalizes the target and the source factors through `Spec C'`. -/
 theorem exists_objects_hom_comp_eq {C' : Type u} [CommRing C'] [Algebra (invariantRing G) C']
-    [Module.Flat (invariantRing G) C'] (G' : AffineInvariantBaseChange G C') {T : Scheme.{u}}
-    (V : T.Opens) (hV : IsAffineOpen V) (ψ : G'.groupoid.objects.left ⟶ T)
+    [Module.Flat (invariantRing G) C'] (G' : AffineInvariantBaseChange G C') {T : AlgebraicGeometry.Scheme.{u}}
+    (V : T.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) (ψ : G'.groupoid.objects.left ⟶ T)
     (hψV : Set.range ψ.base ⊆ V)
     (hψ : G'.groupoid.target.left ≫ ψ = G'.groupoid.source.left ≫ ψ) :
-    ∃ f : Spec (.of C') ⟶ T, G'.groupoid.objects.hom ≫ f = ψ :=
+    ∃ f : AlgebraicGeometry.Spec (.of C') ⟶ T, G'.groupoid.objects.hom ≫ f = ψ :=
   let ⟨f, ⟨_, hf⟩, _⟩ := existsUnique_objects_hom_comp_eq_of_range_subset G G' V hV ψ hψV hψ
   ⟨f, hf⟩
 
 section Quotient
 
-variable [IsAffine G.objects.left] [IsAffine G.arrows.left]
+variable [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
   [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
 
 /-- The base change of `G` along the localization of its invariant ring at one element. -/
@@ -149,18 +151,18 @@ noncomputable def localizedBaseChange (c : invariantRing G) :
     AffineInvariantBaseChange G (Localization.Away c) :=
   (exists_affineInvariantBaseChange G (Localization.Away c)).some
 
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
   [IsFiniteLocallyFree G.target.left] in
 /-- The localization of the invariant ring at one element is flat over it. -/
 instance flat_localization_away (c : invariantRing G) :
     Module.Flat (invariantRing G) (Localization.Away c) :=
   IsLocalization.flat _ (Submonoid.powers c)
 
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
   [IsFiniteLocallyFree G.target.left] in
 /-- The spectrum of a principal localization of the invariant ring is an open subscheme of `M`. -/
 instance isOpenImmersion_invariantSpectrumMap_away (c : invariantRing G) :
-    IsOpenImmersion (invariantSpectrumMap G (Localization.Away c)) := by
+    AlgebraicGeometry.IsOpenImmersion (invariantSpectrumMap G (Localization.Away c)) := by
   unfold invariantSpectrumMap
   infer_instance
 
@@ -169,31 +171,31 @@ change of the surjective `φ`. -/
 theorem surjective_objects_hom {C' : Type u} [CommRing C'] [Algebra (invariantRing G) C']
     (G' : AffineInvariantBaseChange G C') :
     Function.Surjective G'.groupoid.objects.hom.base := by
-  have : Surjective (objectsToInvariantSpectrum G) :=
+  have : AlgebraicGeometry.Surjective (objectsToInvariantSpectrum G) :=
     ⟨surjective_objectsToInvariantSpectrum G⟩
-  have h : Surjective G'.groupoid.objects.hom :=
+  have h : AlgebraicGeometry.Surjective G'.groupoid.objects.hom :=
     MorphismProperty.of_isPullback G'.objects_isPullback inferInstance
   exact h.surj
 
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
   [IsFiniteLocallyFree G.target.left] in
 /-- A point of `U` and a point of `Spec C'` with the same image in `M` come from a point of the
 object scheme of the base change. -/
 theorem exists_objects_point {C' : Type u} [CommRing C'] [Algebra (invariantRing G) C']
-    (G' : AffineInvariantBaseChange G C') (x : G.objects.left) (y : Spec (.of C'))
+    (G' : AffineInvariantBaseChange G C') (x : G.objects.left) (y : AlgebraicGeometry.Spec (.of C'))
     (h : (objectsToInvariantSpectrum G).base x = (invariantSpectrumMap G C').base y) :
     ∃ z : G'.groupoid.objects.left,
       G'.objectsProjection.base z = x ∧ G'.groupoid.objects.hom.base z = y := by
-  obtain ⟨w, hw₁, hw₂⟩ := Scheme.Pullback.exists_preimage_pullback x y h
+  obtain ⟨w, hw₁, hw₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x y h
   refine ⟨G'.objects_isPullback.isoPullback.inv.base w, ?_, ?_⟩
-  · rw [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst, hw₁]
-  · rw [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_snd, hw₂]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst, hw₁]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_snd, hw₂]
 
 /-- Two morphisms out of an open subscheme of `M` which agree after every principal localization
 of `G` agree on points. -/
-theorem base_eq_of_forall_localizedBaseChange {X T : Scheme.{u}}
-    (j : X ⟶ Spec (.of (invariantRing G))) [IsOpenImmersion j] (k₁ k₂ : X ⟶ T)
-    (h : ∀ (c : invariantRing G) (e : Spec (.of (Localization.Away c)) ⟶ X),
+theorem base_eq_of_forall_localizedBaseChange {X T : AlgebraicGeometry.Scheme.{u}}
+    (j : X ⟶ AlgebraicGeometry.Spec (.of (invariantRing G))) [AlgebraicGeometry.IsOpenImmersion j] (k₁ k₂ : X ⟶ T)
+    (h : ∀ (c : invariantRing G) (e : AlgebraicGeometry.Spec (.of (Localization.Away c)) ⟶ X),
       e ≫ j = invariantSpectrumMap G (Localization.Away c) →
         (localizedBaseChange G c).groupoid.objects.hom ≫ e ≫ k₁ =
           (localizedBaseChange G c).groupoid.objects.hom ≫ e ≫ k₂) (p : X) :
@@ -204,26 +206,26 @@ theorem base_eq_of_forall_localizedBaseChange {X T : Scheme.{u}}
   have hrange : Set.range (invariantSpectrumMap G (Localization.Away c)).base =
       (PrimeSpectrum.basicOpen c : Set (PrimeSpectrum (invariantRing G))) :=
     PrimeSpectrum.localization_away_comap_range (Localization.Away c) c
-  obtain ⟨e, he⟩ : ∃ e : Spec (.of (Localization.Away c)) ⟶ X,
+  obtain ⟨e, he⟩ : ∃ e : AlgebraicGeometry.Spec (.of (Localization.Away c)) ⟶ X,
       e ≫ j = invariantSpectrumMap G (Localization.Away c) :=
-    ⟨IsOpenImmersion.lift j _ (by rwa [hrange]), IsOpenImmersion.lift_fac _ _ _⟩
+    ⟨AlgebraicGeometry.IsOpenImmersion.lift j _ (by rwa [hrange]), AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
   obtain ⟨z, hz⟩ : j.base p ∈ Set.range (invariantSpectrumMap G (Localization.Away c)).base := by
     rwa [hrange]
   obtain ⟨w, rfl⟩ := surjective_objects_hom G (localizedBaseChange G c) z
   have hez : e.base ((localizedBaseChange G c).groupoid.objects.hom.base w) = p := by
     apply j.isOpenEmbedding.injective
-    rw [← Scheme.Hom.comp_apply, he, hz]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, he, hz]
   have := congrArg (fun k => k.base w) (h c e he)
-  simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] at this
   rwa [hez] at this
 
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
   [IsFiniteLocallyFree G.target.left] in
 /-- For an open subscheme `j : X ⟶ M` and `k : X ⟶ T`, every point of `X` has a principal open
 neighbourhood in `M` contained in the image of the inverse image of one affine open of `T`. -/
-theorem exists_basicOpen_subset_image_preimage_affineOpen {X T : Scheme.{u}}
-    (j : X ⟶ Spec (.of (invariantRing G))) [IsOpenImmersion j] (k : X ⟶ T) (p : X) :
-    ∃ (c : invariantRing G) (V : T.Opens), IsAffineOpen V ∧
+theorem exists_basicOpen_subset_image_preimage_affineOpen {X T : AlgebraicGeometry.Scheme.{u}}
+    (j : X ⟶ AlgebraicGeometry.Spec (.of (invariantRing G))) [AlgebraicGeometry.IsOpenImmersion j] (k : X ⟶ T) (p : X) :
+    ∃ (c : invariantRing G) (V : T.Opens), AlgebraicGeometry.IsAffineOpen V ∧
       j.base p ∈ PrimeSpectrum.basicOpen c ∧
       (PrimeSpectrum.basicOpen c : Set (PrimeSpectrum (invariantRing G))) ⊆
         j.base '' (k.base ⁻¹' V) := by
@@ -239,9 +241,9 @@ theorem exists_basicOpen_subset_image_preimage_affineOpen {X T : Scheme.{u}}
 principal localization of `G`.** For an open immersion `j : X ⟶ M` and `k₁ k₂ : X ⟶ T`, it is
 enough that for every `c ∈ C` and every `e : Spec C_c ⟶ X` over `M` the two composites
 `U_c ⟶ Spec C_c ⟶ X ⟶ T` from the object scheme of the localized groupoid agree. -/
-theorem ext_of_forall_localizedBaseChange {X T : Scheme.{u}}
-    (j : X ⟶ Spec (.of (invariantRing G))) [IsOpenImmersion j] (k₁ k₂ : X ⟶ T)
-    (h : ∀ (c : invariantRing G) (e : Spec (.of (Localization.Away c)) ⟶ X),
+theorem ext_of_forall_localizedBaseChange {X T : AlgebraicGeometry.Scheme.{u}}
+    (j : X ⟶ AlgebraicGeometry.Spec (.of (invariantRing G))) [AlgebraicGeometry.IsOpenImmersion j] (k₁ k₂ : X ⟶ T)
+    (h : ∀ (c : invariantRing G) (e : AlgebraicGeometry.Spec (.of (Localization.Away c)) ⟶ X),
       e ≫ j = invariantSpectrumMap G (Localization.Away c) →
         (localizedBaseChange G c).groupoid.objects.hom ≫ e ≫ k₁ =
           (localizedBaseChange G c).groupoid.objects.hom ≫ e ≫ k₂) :
@@ -253,49 +255,49 @@ theorem ext_of_forall_localizedBaseChange {X T : Scheme.{u}}
   -- the lift of a principal open contained in the image of `j`
   have hlift : ∀ c : invariantRing G,
       (PrimeSpectrum.basicOpen c : Set (PrimeSpectrum (invariantRing G))) ⊆ Set.range j →
-      ∃ e : Spec (.of (Localization.Away c)) ⟶ X,
+      ∃ e : AlgebraicGeometry.Spec (.of (Localization.Away c)) ⟶ X,
         e ≫ j = invariantSpectrumMap G (Localization.Away c) := fun c hc =>
-    ⟨IsOpenImmersion.lift j _ (by rwa [hrange c]), IsOpenImmersion.lift_fac _ _ _⟩
+    ⟨AlgebraicGeometry.IsOpenImmersion.lift j _ (by rwa [hrange c]), AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
   choose c V hV hpc hcO using exists_basicOpen_subset_image_preimage_affineOpen G j k₁
   have hcj : ∀ p, (PrimeSpectrum.basicOpen (c p) : Set (PrimeSpectrum (invariantRing G))) ⊆
       Set.range j := fun p => (hcO p).trans (Set.image_subset_range _ _)
   choose e he using fun p => hlift (c p) (hcj p)
-  have : ∀ p, IsOpenImmersion (e p) := fun p => by
-    have : IsOpenImmersion (e p ≫ j) := by rw [he p]; infer_instance
-    exact IsOpenImmersion.of_comp (e p) j
-  let 𝒰 : X.OpenCover := Scheme.Cover.mkOfCovers X (fun p => Spec (.of (Localization.Away (c p))))
+  have : ∀ p, AlgebraicGeometry.IsOpenImmersion (e p) := fun p => by
+    have : AlgebraicGeometry.IsOpenImmersion (e p ≫ j) := by rw [he p]; infer_instance
+    exact AlgebraicGeometry.IsOpenImmersion.of_comp (e p) j
+  let 𝒰 : X.OpenCover := AlgebraicGeometry.Scheme.Cover.mkOfCovers X (fun p => AlgebraicGeometry.Spec (.of (Localization.Away (c p))))
     e (fun p => by
       obtain ⟨z, hz⟩ : j.base p ∈
           Set.range (invariantSpectrumMap G (Localization.Away (c p))).base :=
         (hrange (c p)).ge (hpc p)
       refine ⟨p, z, j.isOpenEmbedding.injective ?_⟩
-      rw [← Scheme.Hom.comp_apply, he p, hz])
-  refine Scheme.Cover.hom_ext 𝒰 k₁ k₂ fun p => ?_
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, he p, hz])
+  refine AlgebraicGeometry.Scheme.Cover.hom_ext 𝒰 k₁ k₂ fun p => ?_
   change e p ≫ k₁ = e p ≫ k₂
   -- both composites land in the affine open `V p`
   have hV₁ : Set.range (e p ≫ k₁).base ⊆ V p := by
     rintro _ ⟨z, rfl⟩
     obtain ⟨q, hq, hqz⟩ : j.base ((e p).base z) ∈ j.base '' (k₁.base ⁻¹' (V p)) := hcO p (by
-      rw [← Scheme.Hom.comp_apply, he p]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, he p]
       exact (hrange (c p)).le ⟨z, rfl⟩)
     rwa [j.isOpenEmbedding.injective hqz] at hq
   have hV₂ : Set.range (e p ≫ k₂).base ⊆ V p := by
     rintro _ ⟨z, rfl⟩
     have := hV₁ ⟨z, rfl⟩
-    rwa [Scheme.Hom.comp_apply, base_eq_of_forall_localizedBaseChange G j k₁ k₂ h] at this
+    rwa [AlgebraicGeometry.Scheme.Hom.comp_apply, base_eq_of_forall_localizedBaseChange G j k₁ k₂ h] at this
   exact eq_of_objects_hom_comp_eq G (localizedBaseChange G (c p)) (V p) (hV p) _ _ hV₁ hV₂
     (by simpa only [Category.assoc] using h (c p) (e p) (he p))
 
 /-- **The quotient map `φ : U ⟶ M` is an epimorphism of schemes.** -/
-theorem ext_of_comp_objectsToInvariantSpectrum {T : Scheme.{u}}
-    (h₁ h₂ : Spec (.of (invariantRing G)) ⟶ T)
+theorem ext_of_comp_objectsToInvariantSpectrum {T : AlgebraicGeometry.Scheme.{u}}
+    (h₁ h₂ : AlgebraicGeometry.Spec (.of (invariantRing G)) ⟶ T)
     (h : objectsToInvariantSpectrum G ≫ h₁ = objectsToInvariantSpectrum G ≫ h₂) : h₁ = h₂ := by
   refine ext_of_forall_localizedBaseChange G (𝟙 _) h₁ h₂ fun c e he => ?_
   rw [Category.comp_id] at he
   rw [he, ← Category.assoc, ← (localizedBaseChange G c).objects_isPullback.w, Category.assoc, h,
     ← Category.assoc, (localizedBaseChange G c).objects_isPullback.w, Category.assoc]
 
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
   [IsFiniteLocallyFree G.target.left] in
 /-- The range of the inclusion of a principal open of `M`. -/
 theorem range_invariantSpectrumMap_away (c : invariantRing G) :
@@ -305,9 +307,9 @@ theorem range_invariantSpectrumMap_away (c : invariantRing G) :
 
 /-- The object schemes of the principal localizations at a family of elements whose principal
 opens cover `M` cover `U`. -/
-noncomputable def localizedObjectsCover (c : Spec (.of (invariantRing G)) → invariantRing G)
+noncomputable def localizedObjectsCover (c : AlgebraicGeometry.Spec (.of (invariantRing G)) → invariantRing G)
     (hmc : ∀ m, m ∈ PrimeSpectrum.basicOpen (c m)) : G.objects.left.OpenCover :=
-  Scheme.Cover.mkOfCovers _ (fun m => (localizedBaseChange G (c m)).groupoid.objects.left)
+  AlgebraicGeometry.Scheme.Cover.mkOfCovers _ (fun m => (localizedBaseChange G (c m)).groupoid.objects.left)
     (fun m => (localizedBaseChange G (c m)).objectsProjection) (fun x => by
       obtain ⟨z, hz⟩ : (objectsToInvariantSpectrum G).base x ∈ Set.range
           (invariantSpectrumMap G
@@ -321,9 +323,9 @@ noncomputable def localizedObjectsCover (c : Spec (.of (invariantRing G)) → in
 
 /-- The principal opens of a family of elements whose principal opens cover `M`, as an open cover
 of `M`. -/
-noncomputable def principalCover (c : Spec (.of (invariantRing G)) → invariantRing G)
-    (hmc : ∀ m, m ∈ PrimeSpectrum.basicOpen (c m)) : (Spec (.of (invariantRing G))).OpenCover :=
-  Scheme.Cover.mkOfCovers _ (fun m => Spec (.of (Localization.Away (c m))))
+noncomputable def principalCover (c : AlgebraicGeometry.Spec (.of (invariantRing G)) → invariantRing G)
+    (hmc : ∀ m, m ∈ PrimeSpectrum.basicOpen (c m)) : (AlgebraicGeometry.Spec (.of (invariantRing G))).OpenCover :=
+  AlgebraicGeometry.Scheme.Cover.mkOfCovers _ (fun m => AlgebraicGeometry.Spec (.of (Localization.Away (c m))))
     (fun m => invariantSpectrumMap G (Localization.Away (c m))) (fun m => by
       obtain ⟨z, hz⟩ : m ∈ Set.range
           (invariantSpectrumMap G (Localization.Away (c m))).base :=
@@ -332,11 +334,11 @@ noncomputable def principalCover (c : Spec (.of (invariantRing G)) → invariant
 
 /-- A factorization of `g` over the principal open `D(c)` is compatible with any morphism from
 another principal open `D(c')` over `M`. -/
-theorem objects_hom_comp_comp_eq_of_localizedBaseChange {T : Scheme.{u}}
-    (g : G.objects.left ⟶ T) {c c' : invariantRing G} (f : Spec (.of (Localization.Away c)) ⟶ T)
+theorem objects_hom_comp_comp_eq_of_localizedBaseChange {T : AlgebraicGeometry.Scheme.{u}}
+    (g : G.objects.left ⟶ T) {c c' : invariantRing G} (f : AlgebraicGeometry.Spec (.of (Localization.Away c)) ⟶ T)
     (hf : (localizedBaseChange G c).groupoid.objects.hom ≫ f =
       (localizedBaseChange G c).objectsProjection ≫ g)
-    (a : Spec (.of (Localization.Away c')) ⟶ Spec (.of (Localization.Away c)))
+    (a : AlgebraicGeometry.Spec (.of (Localization.Away c')) ⟶ AlgebraicGeometry.Spec (.of (Localization.Away c)))
     (ha : a ≫ invariantSpectrumMap G (Localization.Away c) =
       invariantSpectrumMap G (Localization.Away c')) :
     (localizedBaseChange G c').groupoid.objects.hom ≫ a ≫ f =
@@ -357,21 +359,21 @@ theorem objects_hom_comp_comp_eq_of_localizedBaseChange {T : Scheme.{u}}
 /-- **Gluing the local factorizations.** Given principal opens `D(c_m)` covering `M` and, on each
 of them, a factorization of `g` restricted to the object scheme of the localized groupoid, `g`
 factors through `φ`. -/
-theorem exists_comp_objectsToInvariantSpectrum_eq_of_local {T : Scheme.{u}}
+theorem exists_comp_objectsToInvariantSpectrum_eq_of_local {T : AlgebraicGeometry.Scheme.{u}}
     (g : G.objects.left ⟶ T)
-    (c : Spec (.of (invariantRing G)) → invariantRing G)
+    (c : AlgebraicGeometry.Spec (.of (invariantRing G)) → invariantRing G)
     (hmc : ∀ m, m ∈ PrimeSpectrum.basicOpen (c m))
-    (f : ∀ m, Spec (.of (Localization.Away (c m))) ⟶ T)
+    (f : ∀ m, AlgebraicGeometry.Spec (.of (Localization.Away (c m))) ⟶ T)
     (hf : ∀ m, (localizedBaseChange G (c m)).groupoid.objects.hom ≫ f m =
         (localizedBaseChange G (c m)).objectsProjection ≫ g) :
-    ∃ h : Spec (.of (invariantRing G)) ⟶ T, objectsToInvariantSpectrum G ≫ h = g := by
+    ∃ h : AlgebraicGeometry.Spec (.of (invariantRing G)) ⟶ T, objectsToInvariantSpectrum G ≫ h = g := by
   let 𝒰 := principalCover G c hmc
   have hglue : ∀ m m', pullback.fst (𝒰.f m) (𝒰.f m') ≫ f m = pullback.snd _ _ ≫ f m' := by
     intro m m'
-    have : IsOpenImmersion (𝒰.f m) :=
-      inferInstanceAs (IsOpenImmersion (invariantSpectrumMap G (Localization.Away (c m))))
-    have : IsOpenImmersion (𝒰.f m') :=
-      inferInstanceAs (IsOpenImmersion (invariantSpectrumMap G (Localization.Away (c m'))))
+    have : AlgebraicGeometry.IsOpenImmersion (𝒰.f m) :=
+      inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (invariantSpectrumMap G (Localization.Away (c m))))
+    have : AlgebraicGeometry.IsOpenImmersion (𝒰.f m') :=
+      inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (invariantSpectrumMap G (Localization.Away (c m'))))
     refine ext_of_forall_localizedBaseChange G (pullback.fst (𝒰.f m) (𝒰.f m') ≫ 𝒰.f m) _ _
       fun c' e he => ?_
     have h₁ := objects_hom_comp_comp_eq_of_localizedBaseChange G g (f m) (hf m) (c' := c')
@@ -382,27 +384,27 @@ theorem exists_comp_objectsToInvariantSpectrum_eq_of_local {T : Scheme.{u}}
     erw [Category.assoc] at h₁ h₂
     exact h₁.trans h₂.symm
   refine ⟨𝒰.glueMorphisms f hglue, ?_⟩
-  refine Scheme.Cover.hom_ext (localizedObjectsCover G c hmc) _ _ fun m => ?_
+  refine AlgebraicGeometry.Scheme.Cover.hom_ext (localizedObjectsCover G c hmc) _ _ fun m => ?_
   change (localizedBaseChange G (c m)).objectsProjection ≫ objectsToInvariantSpectrum G ≫
       𝒰.glueMorphisms f hglue = (localizedBaseChange G (c m)).objectsProjection ≫ g
   rw [← Category.assoc, (localizedBaseChange G (c m)).objects_isPullback.w, Category.assoc]
   change (localizedBaseChange G (c m)).groupoid.objects.hom ≫ 𝒰.f m ≫
     𝒰.glueMorphisms f hglue = _
   exact (congrArg (fun k => (localizedBaseChange G (c m)).groupoid.objects.hom ≫ k)
-    (Scheme.Cover.ι_glueMorphisms 𝒰 f hglue m)).trans (hf m)
+    (AlgebraicGeometry.Scheme.Cover.ι_glueMorphisms 𝒰 f hglue m)).trans (hf m)
 
 /-- **`φ : U ⟶ M` is a categorical quotient in the category of schemes.** Every morphism from the
 object scheme to a scheme which coequalizes the target and the source maps factors uniquely
 through the canonical morphism to the spectrum of the invariant ring. -/
-theorem existsUnique_comp_objectsToInvariantSpectrum_scheme {T : Scheme.{u}}
+theorem existsUnique_comp_objectsToInvariantSpectrum_scheme {T : AlgebraicGeometry.Scheme.{u}}
     (g : G.objects.left ⟶ T) (hg : G.target.left ≫ g = G.source.left ≫ g) :
-    ∃! h : Spec (.of (invariantRing G)) ⟶ T, objectsToInvariantSpectrum G ≫ h = g := by
+    ∃! h : AlgebraicGeometry.Spec (.of (invariantRing G)) ⟶ T, objectsToInvariantSpectrum G ≫ h = g := by
   classical
-  have : UniversallyClosed (objectsToInvariantSpectrum G) :=
+  have : AlgebraicGeometry.UniversallyClosed (objectsToInvariantSpectrum G) :=
     universallyClosed_objectsToInvariantSpectrum G
   -- each point of `M` has a principal neighbourhood carried by `g` into one affine open
-  have key : ∀ m : Spec (.of (invariantRing G)), ∃ (c : invariantRing G) (V : T.Opens),
-      IsAffineOpen V ∧ m ∈ PrimeSpectrum.basicOpen c ∧
+  have key : ∀ m : AlgebraicGeometry.Spec (.of (invariantRing G)), ∃ (c : invariantRing G) (V : T.Opens),
+      AlgebraicGeometry.IsAffineOpen V ∧ m ∈ PrimeSpectrum.basicOpen c ∧
       ∀ x : G.objects.left, (objectsToInvariantSpectrum G).base x ∈ PrimeSpectrum.basicOpen c →
         g.base x ∈ V := by
     intro m
@@ -418,7 +420,7 @@ theorem existsUnique_comp_objectsToInvariantSpectrum_scheme {T : Scheme.{u}}
         (base_objectsToInvariantSpectrum_eq_iff G z x₀).1 (hzm.trans hx₀.symm)
       apply hz
       change g.base z ∈ V
-      rw [← hrt, ← Scheme.Hom.comp_apply, hg, Scheme.Hom.comp_apply, hrs]
+      rw [← hrt, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hg, AlgebraicGeometry.Scheme.Hom.comp_apply, hrs]
       exact hxV
     obtain ⟨_, ⟨c, rfl⟩, hmc, hcZ⟩ :=
       PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hm hZ.isOpen_compl
@@ -427,16 +429,16 @@ theorem existsUnique_comp_objectsToInvariantSpectrum_scheme {T : Scheme.{u}}
     exact hcZ hx ⟨x, hxV', rfl⟩
   choose c V hV hmc hcV using key
   -- the local factorizations
-  have hloc : ∀ m, ∃ f : Spec (.of (Localization.Away (c m))) ⟶ T,
+  have hloc : ∀ m, ∃ f : AlgebraicGeometry.Spec (.of (Localization.Away (c m))) ⟶ T,
       (localizedBaseChange G (c m)).groupoid.objects.hom ≫ f =
         (localizedBaseChange G (c m)).objectsProjection ≫ g := by
     intro m
     refine exists_objects_hom_comp_eq G (localizedBaseChange G (c m)) (V m) (hV m) _ ?_ ?_
     · rintro _ ⟨z, rfl⟩
-      rw [Scheme.Hom.comp_apply]
+      rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
       apply hcV m
-      rw [← Scheme.Hom.comp_apply, (localizedBaseChange G (c m)).objects_isPullback.w,
-        Scheme.Hom.comp_apply]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, (localizedBaseChange G (c m)).objects_isPullback.w,
+        AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact (range_invariantSpectrumMap_away G (c m)).le ⟨_, rfl⟩
     · rw [← Category.assoc, ← (localizedBaseChange G (c m)).projection_target, Category.assoc,
         hg, ← Category.assoc, (localizedBaseChange G (c m)).projection_source, Category.assoc]
@@ -446,18 +448,18 @@ theorem existsUnique_comp_objectsToInvariantSpectrum_scheme {T : Scheme.{u}}
 
 /-- **The descent of a morphism coequalizing the target and the source along `φ`**: the unique
 morphism `M ⟶ T` through which it factors. -/
-noncomputable def invariantSpectrumDescentMap {T : Scheme.{u}} (g : G.objects.left ⟶ T)
-    (hg : G.target.left ≫ g = G.source.left ≫ g) : Spec (.of (invariantRing G)) ⟶ T :=
+noncomputable def invariantSpectrumDescentMap {T : AlgebraicGeometry.Scheme.{u}} (g : G.objects.left ⟶ T)
+    (hg : G.target.left ≫ g = G.source.left ≫ g) : AlgebraicGeometry.Spec (.of (invariantRing G)) ⟶ T :=
   (existsUnique_comp_objectsToInvariantSpectrum_scheme G g hg).exists.choose
 
 /-- The composite of `φ` with `invariantSpectrumDescentMap G g hg` is `g`. -/
 @[reassoc (attr := simp)]
-theorem objectsToInvariantSpectrum_comp_invariantSpectrumDescentMap {T : Scheme.{u}}
+theorem objectsToInvariantSpectrum_comp_invariantSpectrumDescentMap {T : AlgebraicGeometry.Scheme.{u}}
     (g : G.objects.left ⟶ T) (hg : G.target.left ≫ g = G.source.left ≫ g) :
     objectsToInvariantSpectrum G ≫ invariantSpectrumDescentMap G g hg = g :=
   (existsUnique_comp_objectsToInvariantSpectrum_scheme G g hg).exists.choose_spec
 
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
   [IsFiniteLocallyFree G.target.left] in
 /-- The structure morphism of the object scheme coequalizes the target and the source. -/
 theorem target_comp_objects_hom_eq_source_comp :
@@ -466,7 +468,7 @@ theorem target_comp_objects_hom_eq_source_comp :
 
 /-- **The spectrum of the invariant ring is a scheme over the base**: the structure morphism of
 the object scheme descends along `φ`. -/
-noncomputable def invariantSpectrumToBase : Spec (.of (invariantRing G)) ⟶ S :=
+noncomputable def invariantSpectrumToBase : AlgebraicGeometry.Spec (.of (invariantRing G)) ⟶ S :=
   invariantSpectrumDescentMap G G.objects.hom (target_comp_objects_hom_eq_source_comp G)
 
 /-- The composite of `φ` with `invariantSpectrumToBase G` is the structure morphism of the object
@@ -481,3 +483,4 @@ end Quotient
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

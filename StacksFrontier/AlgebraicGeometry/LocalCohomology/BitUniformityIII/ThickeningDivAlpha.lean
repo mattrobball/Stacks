@@ -223,7 +223,7 @@ section Local
 attribute [local instance] ProjectiveSpectrum.isPrime
 attribute [local implicit_reducible] AlgebraicGeometry.Proj
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (structureSheaf)
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj (structureSheaf)
 
 /-- **The pure tensor of the first sequence vanishes where the right factor factors twice.** If
 the restriction of a section of `𝒪_X(q)` to `V` is `r·s·c` for two scalars whose product is
@@ -288,7 +288,7 @@ theorem exists_tensorObjTmul_app_one_succ_eq_zero (n q : ℕ) (U : (blowupScheme
   refine ⟨V, hV, hxV, ?_⟩
   have hfac : ((blowupTwist I q).val.map (homOfLE hV).op)
         ((ambientTwistMap I q).val.app (op U) c) =
-      ((structureSheaf (Stacks.Blowup.reesGrading I)).obj.map (homOfLE hV).op
+      ((ProjectiveSpectrum.Proj.structureSheaf (Stacks.Blowup.reesGrading I)).obj.map (homOfLE hV).op
         (((SheafOfModules.unit (blowupScheme I).ringCatSheaf).val.map
             (homOfLE (le_top : U ≤ ⊤)).op)
           ((Stacks.Blowup.toSpec I).appTop.hom
@@ -300,7 +300,7 @@ theorem exists_tensorObjTmul_app_one_succ_eq_zero (n q : ℕ) (U : (blowupScheme
   refine tensorObjTmul_app_one_eq_zero_of_restrict_eq_smul_smul I (n + 1) q hV
     ((blowupScheme I).ringCatSheaf.obj.map (homOfLE hV).op
       (r : (blowupScheme I).ringCatSheaf.obj.obj (op U)))
-    ((structureSheaf (Stacks.Blowup.reesGrading I)).obj.map (homOfLE hV).op
+    ((ProjectiveSpectrum.Proj.structureSheaf (Stacks.Blowup.reesGrading I)).obj.map (homOfLE hV).op
       (((SheafOfModules.unit (blowupScheme I).ringCatSheaf).val.map
           (homOfLE (le_top : U ≤ ⊤)).op)
         ((Stacks.Blowup.toSpec I).appTop.hom

@@ -43,6 +43,7 @@ import StacksFrontier.RingTheory.AdicCompletion.FiniteBaseChange
 import StacksFrontier.RingTheory.Branches.Completion
 import StacksFrontier.RingTheory.Henselian.StrictHenselization.Quotient
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -74,19 +75,19 @@ universe u v w uA uB uC uN vA vB
 
 section UnramifiedNeighborhood
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 private lemma exists_henselizations (R : Type u) [CommRing R] [IsLocalRing R] :
     ∃ (Rh Rsh : Type u) (_ : CommRing Rh) (_ : CommRing Rsh)
       (_ : IsLocalRing Rh) (_ : IsLocalRing Rsh) (_ : Algebra R Rh) (_ : Algebra R Rsh),
-      IsHenselization R (ResidueField R) Rh ∧
-      IsHenselization R (SeparableClosure (ResidueField R)) Rsh := by
-  obtain ⟨Rh, _, _, _, _, hh, hi, hm, hr⟩ := exists_henselization R
+      Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh ∧
+      Stacks.IsLocalRing.IsHenselization R (SeparableClosure (ResidueField R)) Rsh := by
+  obtain ⟨Rh, _, _, _, _, hh, hi, hm, hr⟩ := Stacks.IsLocalRing.exists_henselization R
   obtain ⟨Rsh, _, _, _, _, _, _, hsh, -, hsi, -, hsres⟩ :=
-    exists_strictHenselization R Rh hi hr.2 (SeparableClosure (ResidueField R))
+    Stacks.IsLocalRing.exists_strictHenselization R Rh hi hr.2 (SeparableClosure (ResidueField R))
   refine ⟨Rh, Rsh, inferInstance, inferInstance, inferInstance, inferInstance,
-    inferInstance, inferInstance, IsHenselization.of_ind_etale.{u, u, u} hh hi ?_,
-    IsHenselization.of_ind_etale.{u, u, u} hsh hsi hsres⟩
+    inferInstance, inferInstance, Stacks.IsLocalRing.IsHenselization.of_ind_etale.{u, u, u} hh hi ?_,
+    Stacks.IsLocalRing.IsHenselization.of_ind_etale.{u, u, u} hsh hsi hsres⟩
   refine ⟨RingEquiv.ofBijective (ResidueField.map (algebraMap R Rh)) hr, ?_⟩
   intro x
   exact ResidueField.map_residue (algebraMap R Rh) x
@@ -332,3 +333,4 @@ theorem exists_etale_away_of_isGeometricallyUnibranch_of_isUnramifiedAt
 end UnramifiedNeighborhood
 
 end
+end Stacks

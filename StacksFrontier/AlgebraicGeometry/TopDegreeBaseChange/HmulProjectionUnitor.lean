@@ -50,8 +50,8 @@ itself. This is the discipline of
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
-open AlgebraicGeometry.IntegralTransformQcoh
-open RingedSpaceModuleAdjunction PresheafOfModules CategoryTheory.Sheaf
+open _root_.Stacks.AlgebraicGeometry.IntegralTransformQcoh
+open _root_.Stacks.RingedSpaceModuleAdjunction PresheafOfModules CategoryTheory.Sheaf
 open Stacks.RingedSpace
 open scoped CategoryTheory.Prod TensorProduct
 
@@ -73,7 +73,7 @@ theorem tensorSheafUnitLeftIso_sectionScalar (X : Scheme.{u}) (c : Γ(X, ⊤)) (
             ((Scheme.unitModule X, M) : _ × _) ⟶ (Scheme.unitModule X, M))) ≫
         (tensorSheafUnitLeftIso X.toRingedSpace M).hom =
       (tensorSheafUnitLeftIso X.toRingedSpace M).hom ≫ sectionScalar X c M := by
-  refine Stacks.SheafOfModules.Tensor.sheafification_hom_ext (tensorObj_hom_ext fun U r x => ?_)
+  refine Stacks.SheafOfModules.Tensor.sheafification_hom_ext (PresheafOfModules.tensorObj_hom_ext fun U r x => ?_)
   have l1 := tensorSheaf_map_unit_tmul X.toRingedSpace
     (sectionScalar X c (Scheme.unitModule X)) (𝟙 M) U r x
   have l2 := tensorSheafUnitLeftIso_hom_tensorSheafUnit_tmul X.toRingedSpace M U

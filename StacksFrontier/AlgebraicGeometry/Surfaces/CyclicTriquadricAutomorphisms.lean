@@ -77,16 +77,18 @@ ample when `𝒪_X(H)` is, and `H₁ · H₂` is the intersection number of `�
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace WehlerRelations
 
-variable {k : Type u} [Field k] {S : Scheme.{u}} {p : S ⟶ Spec (.of k)} [IsProper p]
-  [IsIntegral S] {hS : topologicalKrullDim S = (2 : ℕ)} {H : Fin 3 → S.Modules}
+variable {k : Type u} [Field k] {S : AlgebraicGeometry.Scheme.{u}} {p : S ⟶ AlgebraicGeometry.Spec (.of k)} [AlgebraicGeometry.IsProper p]
+  [AlgebraicGeometry.IsIntegral S] {hS : topologicalKrullDim S = (2 : ℕ)} {H : Fin 3 → S.Modules}
   [∀ i, SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property (H i)] {A : S.Modules}
   [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property A] {ρ σ : Aut S}
 
@@ -104,14 +106,14 @@ theorem infinite_setOf_comp_eq (h : WehlerRelations k p hS H A ρ σ) :
 and `(𝓐 · (τ^n)^*𝓐) ≥ (𝓐 · 𝓐) + n`. -/
 private theorem pow_pullback_isAmple_and_intersectionNumber
     (h : WehlerRelations k p hS H A ρ σ) (n : ℕ) :
-    Scheme.Modules.IsAmple S ((Scheme.Modules.pullback ((σ * ρ) ^ n).asIso.hom).obj A) ∧
+    Scheme.Modules.IsAmple S ((AlgebraicGeometry.Scheme.Modules.pullback ((σ * ρ) ^ n).asIso.hom).obj A) ∧
       intersectionNumber k p (𝟙 S) 2 hS.le
-          ![(Scheme.Modules.pullback ((σ * ρ) ^ n).asIso.hom).obj A,
-        (Scheme.Modules.pullback ((σ * ρ) ^ n).asIso.hom).obj A] =
+          ![(AlgebraicGeometry.Scheme.Modules.pullback ((σ * ρ) ^ n).asIso.hom).obj A,
+        (AlgebraicGeometry.Scheme.Modules.pullback ((σ * ρ) ^ n).asIso.hom).obj A] =
         intersectionNumber k p (𝟙 S) 2 hS.le ![A, A] ∧
       intersectionNumber k p (𝟙 S) 2 hS.le ![A, A] + n ≤
         intersectionNumber k p (𝟙 S) 2 hS.le
-          ![A, (Scheme.Modules.pullback ((σ * ρ) ^ n).asIso.hom).obj A] := by
+          ![A, (AlgebraicGeometry.Scheme.Modules.pullback ((σ * ρ) ^ n).asIso.hom).obj A] := by
   have : IsIso ((σ * ρ) ^ n).asIso.hom := @Iso.isIso_hom _ _ S S _
   obtain ⟨hamp, hself⟩ :=
     isAmple_pullback_and_intersectionNumber_eq k p hS _ (h.pow_hom_comp n) A h.isAmple
@@ -143,9 +145,9 @@ theorem exists_isEffectiveCartierDivisor_intersectionNumber_gt
   obtain ⟨D₁, hD₁, ⟨e₁⟩⟩ := exists_isEffectiveCartierDivisor_iso_of_mem_nonvanishingLocus A s hy
   have hy' : ((σ * ρ) ^ n).asIso.hom.base (((σ * ρ) ^ n).asIso.inv.base y) ∈
       Stacks.Ample.nonvanishingLocus A s := by
-    rw [← Scheme.Hom.comp_apply, ((σ * ρ) ^ n).asIso.inv_hom_id]; exact hy
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ((σ * ρ) ^ n).asIso.inv_hom_id]; exact hy
   obtain ⟨D₂, hD₂, ⟨e₂⟩⟩ := exists_isEffectiveCartierDivisor_iso_of_mem_nonvanishingLocus
-    ((Scheme.Modules.pullback ((σ * ρ) ^ n).asIso.hom).obj A) _
+    ((AlgebraicGeometry.Scheme.Modules.pullback ((σ * ρ) ^ n).asIso.hom).obj A) _
     (Stacks.TwistPullbackPinned.mem_nonvanishingLocus_pullbackGlobalSections _ A s hy')
   have := hD₁
   have := hD₂
@@ -203,10 +205,10 @@ theorem not_exists_hilbertFunction_bound (h : WehlerRelations k p hS H A ρ σ) 
   have : IsIso g.asIso.hom := @Iso.isIso_hom _ _ S S g.asIso
   obtain ⟨hamp, -, hgrow⟩ := h.pow_pullback_isAmple_and_intersectionNumber n
   have hB := hilbertFunction_pullback_of_isIso k p A g.asIso.hom hgp
-  have hbound := hΦ A ((Scheme.Modules.pullback g.asIso.hom).obj A) h.isAmple hamp 1
+  have hbound := hΦ A ((AlgebraicGeometry.Scheme.Modules.pullback g.asIso.hom).obj A) h.isAmple hamp 1
   rw [hB, hilbertFunction_one] at hbound
   have hAB := intersectionNumber_two_eq_eulerCharacteristic k p hS.le
-    ![A, (Scheme.Modules.pullback g.asIso.hom).obj A]
+    ![A, (AlgebraicGeometry.Scheme.Modules.pullback g.asIso.hom).obj A]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hAB
   have hB1 := congrFun hB 1
   rw [hilbertFunction_one, hilbertFunction_one] at hB1
@@ -218,36 +220,36 @@ end WehlerRelations
 namespace projectiveLineCube
 
 /-- The closed immersion of the cyclically symmetric triquadric into `ℙ¹ × ℙ¹ × ℙ¹` over `ℚ`. -/
-abbrev cyclicTriquadricι : cyclicTriquadric ⟶ projectiveLineCube (Spec (.of ℚ)) :=
-  triquadraticSurfaceι cyclicTriquadricCoefficients (Spec (.of ℚ))
+abbrev cyclicTriquadricι : cyclicTriquadric ⟶ projectiveLineCube (AlgebraicGeometry.Spec (.of ℚ)) :=
+  triquadraticSurfaceι cyclicTriquadricCoefficients (AlgebraicGeometry.Spec (.of ℚ))
 
 /-- The structure morphism of the cyclically symmetric triquadric over `ℚ`. -/
-abbrev cyclicTriquadricToBase : cyclicTriquadric ⟶ Spec (.of ℚ) :=
-  triquadraticSurfaceToBase cyclicTriquadricCoefficients (Spec (.of ℚ))
+abbrev cyclicTriquadricToBase : cyclicTriquadric ⟶ AlgebraicGeometry.Spec (.of ℚ) :=
+  triquadraticSurfaceToBase cyclicTriquadricCoefficients (AlgebraicGeometry.Spec (.of ℚ))
 
 /-- The pencil `𝓗_i`, the restriction of `pr_i^*𝒪(1)` to the cyclically symmetric triquadric. -/
 abbrev cyclicTriquadricPencil (i : Fin 3) : cyclicTriquadric.Modules :=
-  (Scheme.Modules.pullback cyclicTriquadricι).obj (lineBundle (Spec (.of ℚ)) i)
+  (AlgebraicGeometry.Scheme.Modules.pullback cyclicTriquadricι).obj (lineBundle (AlgebraicGeometry.Spec (.of ℚ)) i)
 
 /-- The ample module `𝒪(1, 1, 1)|_X` of the cyclically symmetric triquadric. -/
 abbrev cyclicTriquadricAmple : cyclicTriquadric.Modules :=
-  (Scheme.Modules.pullback cyclicTriquadricι).obj (twist (Spec (.of ℚ)) 1 1 1)
+  (AlgebraicGeometry.Scheme.Modules.pullback cyclicTriquadricι).obj (twist (AlgebraicGeometry.Spec (.of ℚ)) 1 1 1)
 
 /-- **The covering involution `σ` of the cyclically symmetric triquadric**, exchanging the two
 points of the fibres of the projection to the first two factors. -/
 abbrev cyclicTriquadricInvolution : cyclicTriquadric ≅ cyclicTriquadric :=
-  triquadraticSurfaceInvolutionIso (Spec (.of ℚ)) cyclicTriquadricCoefficients
+  triquadraticSurfaceInvolutionIso (AlgebraicGeometry.Spec (.of ℚ)) cyclicTriquadricCoefficients
     generatesStalks_triquadraticCoefficient_cyclicTriquadricCoefficients
 
 /-- **The cyclic permutation moves the pencils**: `ρ^*𝓗_i ≅ 𝓗_{i+1}`, since `ρ` is the
 restriction of the cyclic permutation of the factors of `ℙ¹ × ℙ¹ × ℙ¹`. -/
 def cyclicTriquadricRotationPencilIso (i : Fin 3) :
-    (Scheme.Modules.pullback cyclicTriquadricRotation.hom).obj (cyclicTriquadricPencil i) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback cyclicTriquadricRotation.hom).obj (cyclicTriquadricPencil i) ≅
       cyclicTriquadricPencil (i + 1) :=
-  (Scheme.Modules.pullbackComp _ _).app _ ≪≫
-    (Scheme.Modules.pullbackCongr (surfaceRotation_hom_ι _ _)).app _ ≪≫
-    ((Scheme.Modules.pullbackComp _ _).app _).symm ≪≫
-    (Scheme.Modules.pullback _).mapIso (rotationPullbackLineBundleIso _ i)
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp _ _).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (surfaceRotation_hom_ι _ _)).app _ ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp _ _).app _).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback _).mapIso (rotationPullbackLineBundleIso _ i)
 
 /-- `𝒪(1, 1, 1)|_X ≅ (𝓗_0 ⊗ 𝓗_1) ⊗ 𝓗_2`: restriction commutes with tensor products
 ([Stacks, Tag 01CD]). -/
@@ -260,13 +262,13 @@ def cyclicTriquadricAmpleIso :
       (Scheme.Modules.tensorObj (lineBundle _ 0) (lineBundle _ 1), lineBundle _ 2) :
     cyclicTriquadricAmple ≅
       Scheme.Modules.tensorObj
-        ((Scheme.Modules.pullback cyclicTriquadricι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback cyclicTriquadricι).obj
           (Scheme.Modules.tensorObj (lineBundle _ 0) (lineBundle _ 1)))
         (cyclicTriquadricPencil 2)) ≪≫
     Scheme.Modules.tensorObjCongr
       ((Stacks.RingedSpace.comparisonBifunctorIso cyclicTriquadricι.toLRSHom.toShHom).app
         (lineBundle _ 0, lineBundle _ 1) :
-        (Scheme.Modules.pullback cyclicTriquadricι).obj
+        (AlgebraicGeometry.Scheme.Modules.pullback cyclicTriquadricι).obj
           (Scheme.Modules.tensorObj (lineBundle _ 0) (lineBundle _ 1)) ≅
         Scheme.Modules.tensorObj (cyclicTriquadricPencil 0) (cyclicTriquadricPencil 1))
       (Iso.refl _)
@@ -274,23 +276,23 @@ def cyclicTriquadricAmpleIso :
 /-- `M|_X ≅ (𝓗_0 ⊗ 𝓗_0) ⊗ (𝓗_1 ⊗ 𝓗_1)` for the module `M = 𝓗_0² ⊗ 𝓗_1²` of the coefficients
 ([Stacks, Tag 01CD]). -/
 def cyclicTriquadricBiquadraticIso :
-    (Scheme.Modules.pullback cyclicTriquadricι).obj (biquadraticModule (Spec (.of ℚ))) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback cyclicTriquadricι).obj (biquadraticModule (AlgebraicGeometry.Spec (.of ℚ))) ≅
       Scheme.Modules.tensorObj
         (Scheme.Modules.tensorObj (cyclicTriquadricPencil 0) (cyclicTriquadricPencil 0))
         (Scheme.Modules.tensorObj (cyclicTriquadricPencil 1) (cyclicTriquadricPencil 1)) :=
   ((Stacks.RingedSpace.comparisonBifunctorIso cyclicTriquadricι.toLRSHom.toShHom).app
       (lineBundleSq _ 0, lineBundleSq _ 1) :
-    (Scheme.Modules.pullback cyclicTriquadricι).obj (biquadraticModule (Spec (.of ℚ))) ≅
-      Scheme.Modules.tensorObj ((Scheme.Modules.pullback cyclicTriquadricι).obj (lineBundleSq _ 0))
-        ((Scheme.Modules.pullback cyclicTriquadricι).obj (lineBundleSq _ 1))) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback cyclicTriquadricι).obj (biquadraticModule (AlgebraicGeometry.Spec (.of ℚ))) ≅
+      Scheme.Modules.tensorObj ((AlgebraicGeometry.Scheme.Modules.pullback cyclicTriquadricι).obj (lineBundleSq _ 0))
+        ((AlgebraicGeometry.Scheme.Modules.pullback cyclicTriquadricι).obj (lineBundleSq _ 1))) ≪≫
     Scheme.Modules.tensorObjCongr
       ((Stacks.RingedSpace.comparisonBifunctorIso cyclicTriquadricι.toLRSHom.toShHom).app
         (lineBundle _ 0, lineBundle _ 0) :
-        (Scheme.Modules.pullback cyclicTriquadricι).obj (lineBundleSq _ 0) ≅
+        (AlgebraicGeometry.Scheme.Modules.pullback cyclicTriquadricι).obj (lineBundleSq _ 0) ≅
         Scheme.Modules.tensorObj (cyclicTriquadricPencil 0) (cyclicTriquadricPencil 0))
       ((Stacks.RingedSpace.comparisonBifunctorIso cyclicTriquadricι.toLRSHom.toShHom).app
         (lineBundle _ 1, lineBundle _ 1) :
-        (Scheme.Modules.pullback cyclicTriquadricι).obj (lineBundleSq _ 1) ≅
+        (AlgebraicGeometry.Scheme.Modules.pullback cyclicTriquadricι).obj (lineBundleSq _ 1) ≅
         Scheme.Modules.tensorObj (cyclicTriquadricPencil 1) (cyclicTriquadricPencil 1))
 
 /-- **The cyclically symmetric triquadric carries the Wehler relations** for its three pencils,
@@ -317,7 +319,7 @@ theorem exists_mem_nonvanishingLocus_cyclicTriquadric :
       (y : cyclicTriquadric), y ∈ Stacks.Ample.nonvanishingLocus _ s := by
   obtain ⟨y, hy⟩ := exists_forall_mem_surfaceChart
   have h1 : cyclicTriquadricι y ∈ (Stacks.SheafOfModules.nonvanishingOpen
-      (X := (projectiveLineCube (Spec (.of ℚ))).toRingedSpace) (twist _ 1 1 1)
+      (X := (projectiveLineCube (AlgebraicGeometry.Spec (.of ℚ))).toRingedSpace) (twist _ 1 1 1)
       (coordinateMonomial _ 0 0 0) : Set _) := by
     rw [nonvanishingOpen_coordinateMonomial]
     exact hy originChart
@@ -402,7 +404,7 @@ The surface is the cyclically symmetric `(2, 2, 2)`-hypersurface
 statement that the boundedness argument of [Stacks, Tag 0DSQ] fails for a moduli stack of
 surfaces is not formalized. -/
 theorem exists_surface_not_bounded :
-    ∃ (S : Scheme.{0}) (p : S ⟶ Spec (.of ℚ)) (_ : IsProper p) (_ : IsIntegral S)
+    ∃ (S : AlgebraicGeometry.Scheme.{0}) (p : S ⟶ AlgebraicGeometry.Spec (.of ℚ)) (_ : AlgebraicGeometry.IsProper p) (_ : AlgebraicGeometry.IsIntegral S)
       (hS : topologicalKrullDim S = (2 : ℕ)),
       (∃ A : S.Modules, ∃ (_ : SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property A),
         Scheme.Modules.IsAmple S A) ∧
@@ -436,3 +438,4 @@ theorem exists_surface_not_bounded :
 
 
 end AlgebraicGeometry
+end Stacks

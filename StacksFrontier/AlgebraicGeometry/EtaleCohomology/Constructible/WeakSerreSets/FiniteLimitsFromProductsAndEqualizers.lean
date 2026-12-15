@@ -32,6 +32,7 @@ properties which are only available locally, such as finite local constancy of a
 * [Stacks Project, Tag 002N](https://stacks.math.columbia.edu/tag/002N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -39,6 +40,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] (P : ObjectProperty C)
 
@@ -69,3 +71,4 @@ lemma IsClosedUnderFiniteColimits.mk' [HasFiniteColimits C] [P.IsClosedUnderIsom
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

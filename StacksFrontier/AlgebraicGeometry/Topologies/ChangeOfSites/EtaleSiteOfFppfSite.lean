@@ -30,13 +30,15 @@ to a chart of an algebraic space over a big fppf site; by
 `AlgebraicGeometry.Space.commonInclusion_initial` the comparison does not depend on it.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory
+open _root_.Cardinal _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The big étale site on the schemes of a chosen big fppf site: the same size cutoff, with a
 bounded class of étale covering families chosen by Stacks 000X. -/
@@ -77,3 +79,4 @@ theorem bigEtaleSiteOfFppfSite_cutoff (B : BigFppfSite.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

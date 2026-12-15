@@ -41,12 +41,14 @@ theorem transported along a comparison of two spellings of one bifunctor togethe
 * [Stacks Project, Tag 08EH](https://stacks.math.columbia.edu/tag/08EH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 open StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
@@ -73,3 +75,4 @@ theorem isPerfect_interfaceDerivedTensorProduct (K L : DerivedCategory (OXMod.{u
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

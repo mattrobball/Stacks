@@ -41,13 +41,15 @@ Not registered: Stacks 0E74 and 0E76 are not proved here.
 * [Stacks Project, Tag 0E75](https://stacks.math.columbia.edu/tag/0E75)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CurveFamily
 
@@ -60,29 +62,29 @@ in `W` under the second projection. -/
 private theorem exists_forall_range_snd_subset_of_mem_image {X Y U : BigFppfOver B integerBase hZ}
     (t : X ⟶ Y) (φ : U ⟶ Y) (W : ((𝒯).obj U).Opens) (x : (𝒯).obj X)
     (hx : ((𝒯).map t).base x ∈ ((𝒯).map φ).base '' W) :
-    ∃ w : (𝒯).obj (pullback t φ),
-      ∀ r : (residueFieldValuedPoint B hZ (pullback t φ) w).siteObject ⟶ pullback t φ,
-        r = (residueFieldValuedPoint B hZ (pullback t φ) w).value →
+    ∃ w : (𝒯).obj (Limits.pullback t φ),
+      ∀ r : (residueFieldValuedPoint B hZ (Limits.pullback t φ) w).siteObject ⟶ Limits.pullback t φ,
+        r = (residueFieldValuedPoint B hZ (Limits.pullback t φ) w).value →
           Set.range ((𝒯).map (r ≫ pullback.snd t φ)) ⊆ W := by
   have := Space.preservesLimitsOfShape_walkingCospan_toScheme B integerBase hZ
   obtain ⟨u, huW, hu⟩ := hx
   have hP : IsPullback ((𝒯).map (pullback.fst t φ)) ((𝒯).map (pullback.snd t φ)) ((𝒯).map t)
       ((𝒯).map φ) := (IsPullback.of_hasPullback t φ).map (𝒯)
-  obtain ⟨z, -, hz₂⟩ := Scheme.Pullback.exists_preimage_pullback
+  obtain ⟨z, -, hz₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
     (f := (𝒯).map t) (g := (𝒯).map φ) x u hu.symm
-  let w : (𝒯).obj (pullback t φ) := hP.isoPullback.inv.base z
+  let w : (𝒯).obj (Limits.pullback t φ) := hP.isoPullback.inv.base z
   have hw₂ : ((𝒯).map (pullback.snd t φ)).base w = u := by
     change (hP.isoPullback.inv ≫ (𝒯).map (pullback.snd t φ)).base z = u
     rw [IsPullback.isoPullback_inv_snd, hz₂]
   refine ⟨w, fun r hr => ?_⟩
   rintro _ ⟨y, rfl⟩
-  have : Subsingleton ((𝒯).obj (residueFieldValuedPoint B hZ (pullback t φ) w).siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (.of (((𝒯).obj (pullback t φ)).residueField w))))
-  have hy₀ : y = IsLocalRing.closedPoint (((𝒯).obj (pullback t φ)).residueField w) :=
+  have : Subsingleton ((𝒯).obj (residueFieldValuedPoint B hZ (Limits.pullback t φ) w).siteObject) :=
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (.of (((𝒯).obj (Limits.pullback t φ)).residueField w))))
+  have hy₀ : y = IsLocalRing.closedPoint (((𝒯).obj (Limits.pullback t φ)).residueField w) :=
     Subsingleton.elim _ _
   have hy : ((𝒯).map r).base y = w := by
     rw [hr, hy₀]
-    exact Scheme.fromSpecResidueField_apply _ _
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
   change ((𝒯).map (pullback.snd t φ)).base (((𝒯).map r).base y) ∈ W
   rwa [hy, hw₂]
 
@@ -143,7 +145,7 @@ theorem isStableCurveFamily_of_range_subset_image_of_etale
   have := hH0
   have hglob : Function.Bijective ((𝒯).map v).appTop := by
     have : IsIso ((𝒯).map v).appTop :=
-      IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of pF.carrier)).inv ((𝒯).map v).appTop
+      IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (.of pF.carrier)).inv ((𝒯).map v).appTop
     exact (ConcreteCategory.isIso_iff_bijective _).1 inferInstance
   obtain ⟨pv, hpv⟩ : ∃ x : pF.siteObject ⟶ F.base, x = pF.value := ⟨_, rfl⟩
   have hqv : IsPullback q.hom (yoneda.map v) F.toBase.hom (yoneda.map pv) := by
@@ -153,7 +155,7 @@ theorem isStableCurveFamily_of_range_subset_image_of_etale
   obtain ⟨w, hw⟩ := exists_forall_range_snd_subset_of_mem_image t φ W
     (IsLocalRing.closedPoint pF.carrier)
     (by exact haW ⟨((𝒯).map pv).base (IsLocalRing.closedPoint pF.carrier), rfl⟩)
-  let P := pullback t φ
+  let P := Limits.pullback t φ
   -- the field-valued point over the residue field `L` of `w`
   let pw := residueFieldValuedPoint B hZ P w
   obtain ⟨rP, hrP⟩ : ∃ r : pw.siteObject ⟶ P, r = pw.value := ⟨_, rfl⟩
@@ -200,10 +202,10 @@ theorem exists_mem_forall_isStableCurveFamily_of_isPullback_of_etale
     {G : CurveFamily B hZ} (hG : IsPrestableCurveFamily B hZ G)
     {U Z : BigFppfOver B integerBase hZ} {φ : U ⟶ G.base} {p : schemeSpace Z ⟶ G.total}
     {q : Z ⟶ U} (sq : IsPullback p (schemeSpaceMap q) G.toBase (schemeSpaceMap φ))
-    (hφ : Etale ((𝒯).map φ))
+    (hφ : AlgebraicGeometry.Etale ((𝒯).map φ))
     [CompactSpace ((𝒯).obj U)] [QuasiSeparatedSpace ((𝒯).obj U)] (u : (𝒯).obj U)
-    (hu : ∃ (C₀ : Scheme.{u}) (h₀ : C₀ ⟶ (𝒯).obj Z)
-      (g₀ : C₀ ⟶ Spec (.of (((𝒯).obj U).residueField u))),
+    (hu : ∃ (C₀ : AlgebraicGeometry.Scheme.{u}) (h₀ : C₀ ⟶ (𝒯).obj Z)
+      (g₀ : C₀ ⟶ AlgebraicGeometry.Spec (.of (((𝒯).obj U).residueField u))),
       IsPullback h₀ g₀ ((𝒯).map q) (((𝒯).obj U).fromSpecResidueField u) ∧
         Function.Bijective g₀.appTop ∧
         HasGenusTwoNoRationalTailNoRationalBridge (((𝒯).obj U).residueField u) g₀) :
@@ -220,3 +222,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -92,13 +92,15 @@ structure, so that a later proof of the gluing clause discharges it in one step.
 * [Stacks Project, Tag 0AIR](https://stacks.math.columbia.edu/tag/0AIR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' v₁ v₂ u₁ u₂ u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transport of separatedness
 
@@ -138,7 +140,7 @@ end Transport
 
 /-! ### The functor of points on the big fppf site -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The functor of points `h_𝔛` of a formal scheme à la EGA, read on the big fppf site of `S`
 and with its values lifted to `Type (u + 1)`.
@@ -277,3 +279,4 @@ def IsFormalAlgebraicSpaceFormalSchemePoints (X : FormalScheme.{u}) : Prop :=
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

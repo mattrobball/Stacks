@@ -300,8 +300,8 @@ end SourceNormalization
 
 section CompletedSystem
 
-variable {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
-  (U : Y.Opens) [IsNoetherian U.toScheme] [IsNoetherian (f ⁻¹ᵁ U).toScheme]
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
+  (U : Y.Opens) [AlgebraicGeometry.IsNoetherian U.toScheme] [AlgebraicGeometry.IsNoetherian (f ⁻¹ᵁ U).toScheme]
   (J : Y.IdealSheafData)
   (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
 
@@ -319,9 +319,9 @@ public def completedDirectImageRestrictIsoApp (n : ℕ) :
       ((completionFunctor U.toScheme (J.comap U.ι)).obj
           (properPushforwardCoherent (f ∣_ U)
             (restrictCoherentModules (f ⁻¹ᵁ U).ι F))).obj.obj (op n) :=
-  haveI : F.obj.IsCoherent := F.property
+  haveI : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   haveI : F.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent F.obj
-  haveI : ((Scheme.Modules.pushforward f).obj F.obj).IsCoherent :=
+  haveI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F.obj)) :=
     (properPushforwardCoherent f F).property
   haveI : ((Scheme.Modules.pushforward f).obj F.obj).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent ((Scheme.Modules.pushforward f).obj F.obj)
@@ -347,9 +347,9 @@ public theorem completionProjection_comp_completedDirectImageRestrictIsoApp (n :
       (restrictPushforwardIso f U).hom.app F.obj ≫
         completionProjection U.toScheme (J.comap U.ι)
           (properPushforwardCoherent (f ∣_ U) (restrictCoherentModules (f ⁻¹ᵁ U).ι F)) n := by
-  have : F.obj.IsCoherent := F.property
+  have : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   have : F.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent F.obj
-  have : ((Scheme.Modules.pushforward f).obj F.obj).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F.obj)) :=
     (properPushforwardCoherent f F).property
   have : ((Scheme.Modules.pushforward f).obj F.obj).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent ((Scheme.Modules.pushforward f).obj F.obj)

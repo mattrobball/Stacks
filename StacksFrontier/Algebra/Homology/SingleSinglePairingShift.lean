@@ -28,24 +28,26 @@ identifications of shifted single complexes with single complexes.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex ZeroObject
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex ZeroObject
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂] [Category* D]
   [Preadditive C₁] [Preadditive C₂] [Preadditive D]
   [HasZeroObject C₁] [HasZeroObject C₂] [HasZeroObject D]
   (F : C₁ ⥤ C₂ ⥤ D) [F.Additive] [∀ (X₁ : C₁), (F.obj X₁).Additive]
-  [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ), HasMapBifunctor K₁ K₂ F]
+  [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ), _root_.CochainComplex.HasMapBifunctor K₁ K₂ F]
 
 omit [HasZeroObject D] in
 /-- A map out of the total complex of two single complexes is determined by its restriction to
 the summand of their degrees. -/
 theorem mapBifunctor_single_single_hom_ext (M : C₁) (N : C₂) (a b : ℤ) {W : CochainComplex D ℤ}
-    {u v : mapBifunctor ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) a).obj M)
+    {u v : _root_.CochainComplex.mapBifunctor ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) a).obj M)
       ((HomologicalComplex.single C₂ (ComplexShape.up ℤ) b).obj N) F ⟶ W}
-    (h : ιMapBifunctor _ _ F a b (a + b) rfl ≫ u.f (a + b) =
-      ιMapBifunctor _ _ F a b (a + b) rfl ≫ v.f (a + b)) : u = v := by
+    (h : _root_.CochainComplex.ιMapBifunctor _ _ F a b (a + b) rfl ≫ u.f (a + b) =
+      _root_.CochainComplex.ιMapBifunctor _ _ F a b (a + b) rfl ≫ v.f (a + b)) : u = v := by
   refine HomologicalComplex.hom_ext _ _ fun k => ?_
   by_cases hk : k = a + b
   · subst hk
@@ -59,7 +61,7 @@ theorem mapBifunctor_single_single_hom_ext (M : C₁) (N : C₂) (a b : ℤ) {W 
 
 /-- The pairing `Tot(M[-a] ⊗ N[-b]) ≅ F(M, N)[-a-b] ⟶ H[-a-b]` induced by `φ : F(M, N) ⟶ H`. -/
 def singleSinglePairing (M : C₁) (N : C₂) (a b : ℤ) {H : D} (φ : (F.obj M).obj N ⟶ H) :
-    mapBifunctor ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) a).obj M)
+    _root_.CochainComplex.mapBifunctor ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) a).obj M)
       ((HomologicalComplex.single C₂ (ComplexShape.up ℤ) b).obj N) F ⟶
       (HomologicalComplex.single D (ComplexShape.up ℤ) (a + b)).obj H :=
   (HomologicalComplex.mapBifunctorSingleSingleIso F M N a b).hom ≫
@@ -68,7 +70,7 @@ def singleSinglePairing (M : C₁) (N : C₂) (a b : ℤ) {H : D} (φ : (F.obj M
 /-- On its summand, `singleSinglePairing` is `φ` read through the identifications of terms. -/
 @[reassoc]
 theorem ι_singleSinglePairing_f (M : C₁) (N : C₂) (a b : ℤ) {H : D} (φ : (F.obj M).obj N ⟶ H) :
-    ιMapBifunctor _ _ F a b (a + b) rfl ≫ (singleSinglePairing F M N a b φ).f (a + b) =
+    _root_.CochainComplex.ιMapBifunctor _ _ F a b (a + b) rfl ≫ (singleSinglePairing F M N a b φ).f (a + b) =
       (F.map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) a M).hom).app _ ≫
         (F.obj M).map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) b N).hom ≫ φ ≫
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (a + b) H).inv := by
@@ -80,14 +82,14 @@ theorem ι_singleSinglePairing_f (M : C₁) (N : C₂) (a b : ℤ) {H : D} (φ :
 @[reassoc]
 theorem ι_singleSinglePairing_f' (M : C₁) (N : C₂) (a b k : ℤ) (hk : a + b = k) {H : D}
     (φ : (F.obj M).obj N ⟶ H) :
-    ιMapBifunctor _ _ F a b k hk ≫ (singleSinglePairing F M N a b φ).f k =
+    _root_.CochainComplex.ιMapBifunctor _ _ F a b k hk ≫ (singleSinglePairing F M N a b φ).f k =
       (F.map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) a M).hom).app _ ≫
         (F.obj M).map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) b N).hom ≫ φ ≫
         (HomologicalComplex.singleObjXIsoOfEq (ComplexShape.up ℤ) (a + b) H k hk.symm).inv := by
   subst hk
   exact ι_singleSinglePairing_f F M N a b φ
 
-omit [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ), HasMapBifunctor K₁ K₂ F] in
+omit [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ), _root_.CochainComplex.HasMapBifunctor K₁ K₂ F] in
 /-- The components of the commutation of single complexes with the shift are identities of
 equal objects. -/
 theorem singleFunctors_shiftIso_inv_app_f_eq_eqToHom (C : Type*) [Category* C] [Preadditive C]
@@ -107,13 +109,13 @@ theorem shiftedPairing_singleSinglePairing (M : C₁) (N : C₂) (a b s : ℤ) {
     mapBifunctorMap (((CochainComplex.singleFunctors C₁).shiftIso s (a - s) a (by omega)).inv.app M)
         (((CochainComplex.singleFunctors C₂).shiftIso (-s) (b + s) b (by omega)).inv.app N) F
           (ComplexShape.up ℤ) ≫
-      F.map₂CochainComplex.shiftedPairing (singleSinglePairing F M N a b φ) s (-s) (by omega) =
+      (CategoryTheory.Functor.shiftedPairing F.map₂CochainComplex (singleSinglePairing F M N a b φ) s (-s) (by omega)) =
     ((a - s) * (-s)).negOnePow • (singleSinglePairing F M N (a - s) (b + s) φ ≫
       eqToHom (congrArg (fun k => (HomologicalComplex.single D (ComplexShape.up ℤ) k).obj H)
         (by omega))) := by
   refine mapBifunctor_single_single_hom_ext F M N (a - s) (b + s) ?_
   erw [HomologicalComplex.comp_f, HomologicalComplex.ι_mapBifunctorMap_assoc]
-  have key := Functor.ι_shiftedPairing_map₂CochainComplex_f F (singleSinglePairing F M N a b φ)
+  have key := CategoryTheory.Functor.ι_shiftedPairing_map₂CochainComplex_f F (singleSinglePairing F M N a b φ)
     s (-s) (by omega) (a - s) (b + s) _ rfl a b (by omega) (by omega)
   refine (congrArg (_ ≫ _ ≫ ·) key).trans ?_
   rw [Linear.comp_units_smul, Linear.comp_units_smul, HomologicalComplex.units_smul_f_apply,
@@ -131,7 +133,7 @@ theorem shiftedPairing_singleSinglePairing (M : C₁) (N : C₂) (a b s : ℤ) {
     eqToIso.inv, HomologicalComplex.eqToHom_f, eqToHom_map, eqToHom_app, eqToHom_trans_assoc,
     eqToHom_trans]
 
-omit [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ), HasMapBifunctor K₁ K₂ F] in
+omit [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ), _root_.CochainComplex.HasMapBifunctor K₁ K₂ F] in
 /-- The components of the commutation of single complexes with the shift are identities of
 equal objects. -/
 theorem singleFunctors_shiftIso_hom_app_f_eq_eqToHom (C : Type*) [Category* C] [Preadditive C]
@@ -180,23 +182,23 @@ theorem rightShift_singleSinglePairing (M : C₁) (N : C₂) (a b m : ℤ) {H : 
             (CochainComplex.shiftFunctorObjXIso
               ((HomologicalComplex.single C₂ (ComplexShape.up ℤ) b).obj N) m (b - m) b
               (by omega)).hom ≫
-          ιMapBifunctor ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) a).obj M)
+          _root_.CochainComplex.ιMapBifunctor ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) a).obj M)
               ((HomologicalComplex.single C₂ (ComplexShape.up ℤ) b).obj N) F a b
               (a + (b - m) + m) (by omega) ≫
-            (CochainComplex.shiftFunctorObjXIso (mapBifunctor
+            (CochainComplex.shiftFunctorObjXIso (_root_.CochainComplex.mapBifunctor
               ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) a).obj M)
               ((HomologicalComplex.single C₂ (ComplexShape.up ℤ) b).obj N) F) m (a + (b - m))
               (a + (b - m) + m) rfl).inv ≫
             (singleSinglePairing F M N a b φ).f (a + (b - m) + m) ≫
                 (((CochainComplex.singleFunctors D).shiftIso m (a + b - m) (a + b)
                   (by omega)).hom.app H).f (a + (b - m)) =
-      ιMapBifunctor ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) a).obj M)
+      _root_.CochainComplex.ιMapBifunctor ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) a).obj M)
           ((HomologicalComplex.single C₂ (ComplexShape.up ℤ) (b - m)).obj N) F a (b - m)
           (a + (b - m)) rfl ≫
         (singleSinglePairing F M N a (b - m) φ).f (a + (b - m)) ≫
           (eqToHom (congrArg (fun k => (HomologicalComplex.single D (ComplexShape.up ℤ) k).obj H)
             (by omega))).f (a + (b - m)) := by
-    have hx : (CochainComplex.shiftFunctorObjXIso (mapBifunctor
+    have hx : (CochainComplex.shiftFunctorObjXIso (_root_.CochainComplex.mapBifunctor
         ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) a).obj M)
         ((HomologicalComplex.single C₂ (ComplexShape.up ℤ) b).obj N) F) m (a + (b - m))
         (a + (b - m) + m) rfl).inv = 𝟙 _ := by
@@ -216,3 +218,4 @@ theorem rightShift_singleSinglePairing (M : C₁) (N : C₂) (a b m : ℤ) {H : 
     (nice.trans (congrArg (_ ≫ ·) (HomologicalComplex.comp_f _ _ _).symm))
 
 end CochainComplex
+end Stacks

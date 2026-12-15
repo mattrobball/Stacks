@@ -55,7 +55,7 @@ filtration is built from, imports `SmoothSpectralSequence` for
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.Cohomology.FilteredComplex Stacks.DeRhamDirectImage
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.FilteredComplex Stacks.DeRhamDirectImage
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -79,7 +79,7 @@ exceeds the default instance-synthesis budget at this import surface. -/
 def gradedPiece (Z : RingedSpace.{u, u}) (p : ℤ)
     (K : CochainComplex.Filtered (SheafOfModules.{u} (structureSheafRing Z))) :
     CochainComplex (SheafOfModules.{u} (structureSheafRing Z)) ℤ :=
-  (FilteredObject.gr p).obj K
+  (CategoryTheory.FilteredObject.gr p).obj K
 
 variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 
@@ -113,9 +113,9 @@ theorem exists_boundedDeRhamSpectralSequence_of_pullback
         deRhamFirstPage f g p q)) :
     ∃ E : CohomologicalSpectralSequence
         (SheafOfModules.{u} (structureSheafRing (inverseImageBase g))) 1,
-      _root_.IsBounded E ∧
+      IsBounded E ∧
       (∀ p q : ℤ, Nonempty ((E.page 1).X (p, q) ≅ deRhamFirstPage f g p q)) ∧
-      SpectralSequence.AbutsTo E (fun n => deRhamHigherDirectImage f g n) :=
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n => deRhamHigherDirectImage f g n) :=
   exists_boundedDeRhamSpectralSequence f g (deRhamSmoothFiltration f g) rfl
     (deRhamSmoothFiltration_spec f g).2.2.2 hvanish hgr
 

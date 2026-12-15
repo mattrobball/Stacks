@@ -49,7 +49,7 @@ universe u
 namespace Stacks.EtaleCohomology
 
 variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (K : Type u) [Field K] [Algebra k K] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -59,7 +59,7 @@ naturality of the iterated absolute Frobenius. -/
 public lemma geometricFrobenius_left_comp_immersion :
     (geometricFrobenius (Over.mk f) p q hcard).left ≫ j.immersion =
       j.immersion ≫ (geometricFrobenius (Over.mk j.toBase) p q hcard).left :=
-  absoluteFrobeniusPow_naturality j.immersion p _ _ q
+  AlgebraicGeometry.absoluteFrobeniusPow_naturality j.immersion p _ _ q
 
 /-- **The geometric Frobenius on the base change of a compactification.**  The endomorphism
 `π_{X̄} × id` of `X̄_K` is an endomorphism over `Spec K` of the compactification `j_K` of `X_K`

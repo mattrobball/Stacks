@@ -72,8 +72,8 @@ K-flat complexes the equation is the degreewise identity
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
-open CochainComplex.DerivedExtensionScalars
+open CategoryTheory CategoryTheory.Functor _root_.Stacks.StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
 attribute [local instance] HasDerivedCategory.standard
@@ -82,7 +82,7 @@ universe uR uA uM
 
 namespace Dualizing
 
-attribute [local instance] extendScalarsAdditiveOfRingHom
+attribute [local instance] Stacks.Dualizing.extendScalarsAdditiveOfRingHom
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [CommRing A] (f : R →+* A)
   (F : DerivedCategory (ModuleCat.{max uR uA uM} R) ⥤
@@ -94,7 +94,7 @@ variable {R : Type uR} {A : Type uA} [CommRing R] [CommRing A] (f : R →+* A)
     (HomologicalComplex.quasiIso (ModuleCat.{max uR uA uM} R) (ComplexShape.up ℤ))]
 
 /-- Naturality of the inverse of [stacks 0E1W], for the pair of morphisms `((F a).op, b)`. -/
-private theorem map_hom_map_comp_derivedHomRestrictScalarsNatIso_inv_app
+private theorem _root_.Stacks.Dualizing.map_hom_map_comp_derivedHomRestrictScalarsNatIso_inv_app
     {Y Y' : DerivedCategory (ModuleCat.{max uR uA uM} R)}
     {Z Z' : DerivedCategory (ModuleCat.{max uR uA uM} A)} (a : Y ⟶ Y') (b : Z ⟶ Z') :
     (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.map
@@ -123,7 +123,7 @@ followed by the inverse of the change-of-rings isomorphism of [stacks 0E1W] at `
 
 This is `Dualizing.restrictScalarsDerivedLaxTensor` with the unit of [stacks 0GMT] whiskered into
 the second variable; see `Dualizing.restrictScalarsDerivedProjection_eq`. -/
-noncomputable def restrictScalarsDerivedProjection
+noncomputable def _root_.Stacks.Dualizing.restrictScalarsDerivedProjection
     (W : DerivedCategory (ModuleCat.{max uR uA uM} A))
     (Y : DerivedCategory (ModuleCat.{max uR uA uM} R)) :
     (derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).tensor.obj
@@ -149,7 +149,7 @@ noncomputable def restrictScalarsDerivedProjection
 `U RHom_A(F Y, Z) ⊗ᴸ_R Y ⟶ U Z`, the transpose over `R` of the inverse component of the
 change-of-rings isomorphism of [stacks 0E1W] at `(Y, Z)`. It is the counit of the restriction of
 scalars of an internal Hom. -/
-noncomputable def restrictScalarsDerivedEvaluation
+noncomputable def _root_.Stacks.Dualizing.restrictScalarsDerivedEvaluation
     (Y : DerivedCategory (ModuleCat.{max uR uA uM} R))
     (Z : DerivedCategory (ModuleCat.{max uR uA uM} A)) :
     (derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).tensor.obj
@@ -167,7 +167,7 @@ noncomputable def restrictScalarsDerivedEvaluation
 
 /-- The defining transpose of `Dualizing.restrictScalarsDerivedEvaluation`: it is the inverse
 component of the change-of-rings isomorphism of [stacks 0E1W]. -/
-theorem homEquiv_symm_restrictScalarsDerivedEvaluation
+theorem _root_.Stacks.Dualizing.homEquiv_symm_restrictScalarsDerivedEvaluation
     (Y : DerivedCategory (ModuleCat.{max uR uA uM} R))
     (Z : DerivedCategory (ModuleCat.{max uR uA uM} A)) :
     ((derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).homEquiv
@@ -175,7 +175,7 @@ theorem homEquiv_symm_restrictScalarsDerivedEvaluation
             ((derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).hom.obj
               (Opposite.op (F.obj Y), Z))) Y
           ((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj Z)).symm
-        (restrictScalarsDerivedEvaluation.{uR, uA, uM} f F comparison Y Z) =
+        (Stacks.Dualizing.restrictScalarsDerivedEvaluation.{uR, uA, uM} f F comparison Y Z) =
       (Stacks.DerivedHom.BaseChange.derivedHomRestrictScalarsNatIso.{uR, uA, uM} f F
         comparison).inv.app (Opposite.op Y, Z) :=
   ((derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).homEquiv
@@ -188,10 +188,10 @@ theorem homEquiv_symm_restrictScalarsDerivedEvaluation
 the restricted coevaluation of [stacks 0A63] over `A` into the first variable and following with
 `Dualizing.restrictScalarsDerivedEvaluation` gives
 `Dualizing.restrictScalarsDerivedProjection`. -/
-theorem restrictScalarsDerivedProjection_eq_evaluation
+theorem _root_.Stacks.Dualizing.restrictScalarsDerivedProjection_eq_evaluation
     (W : DerivedCategory (ModuleCat.{max uR uA uM} A))
     (Y : DerivedCategory (ModuleCat.{max uR uA uM} R)) :
-    restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison W Y =
+    Stacks.Dualizing.restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison W Y =
       (derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).tensor.map
           (((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.map
                 ((derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).tensorHomUnit
@@ -204,7 +204,7 @@ theorem restrictScalarsDerivedProjection_eq_evaluation
                     (Opposite.op (F.obj Y),
                       (derivedHomAdjunctionOverRing.{uA, max uR uA uM,
                         max uR uA uM + 1} A).tensor.obj (W, F.obj Y))), Y)) ≫
-        restrictScalarsDerivedEvaluation.{uR, uA, uM} f F comparison Y
+        Stacks.Dualizing.restrictScalarsDerivedEvaluation.{uR, uA, uM} f F comparison Y
           ((derivedHomAdjunctionOverRing.{uA, max uR uA uM,
             max uR uA uM + 1} A).tensor.obj (W, F.obj Y)) :=
   (derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).homEquiv_naturality_left
@@ -219,7 +219,7 @@ by the restriction of the transpose of `ν` over `A`.
 
 Equivalently: the projection-formula map is the universal such transpose, and every value of the
 inverse of [stacks 0E1W] factors through it. -/
-theorem homEquiv_restrictScalars_map_comp_derivedHomRestrictScalarsNatIso_inv
+theorem _root_.Stacks.Dualizing.homEquiv_restrictScalars_map_comp_derivedHomRestrictScalarsNatIso_inv
     (W Z : DerivedCategory (ModuleCat.{max uR uA uM} A))
     (Y : DerivedCategory (ModuleCat.{max uR uA uM} R))
     (nu : W ⟶ (derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).hom.obj
@@ -230,7 +230,7 @@ theorem homEquiv_restrictScalars_map_comp_derivedHomRestrictScalarsNatIso_inv
         ((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.map nu ≫
           (Stacks.DerivedHom.BaseChange.derivedHomRestrictScalarsNatIso.{uR, uA, uM} f F
             comparison).inv.app (Opposite.op Y, Z)) =
-      restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison W Y ≫
+      Stacks.Dualizing.restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison W Y ≫
         (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.map
           ((derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).homEquiv
             W (F.obj Y) Z nu) := by
@@ -251,7 +251,7 @@ theorem homEquiv_restrictScalars_map_comp_derivedHomRestrictScalarsNatIso_inv
           W (F.obj Y) Z nu)).trans
       (((derivedHomAdjunctionOverRing.{uA, max uR uA uM,
         max uR uA uM + 1} A).homEquiv W (F.obj Y) Z).symm_apply_apply nu)).symm
-  have h := map_hom_map_comp_derivedHomRestrictScalarsNatIso_inv_app.{uR, uA, uM} f F comparison
+  have h := Stacks.Dualizing.map_hom_map_comp_derivedHomRestrictScalarsNatIso_inv_app.{uR, uA, uM} f F comparison
     (𝟙 Y) ((derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).homEquiv
       W (F.obj Y) Z nu)
   simp only [CategoryTheory.Functor.map_id, op_id] at h
@@ -268,7 +268,7 @@ a morphism `g` is the transpose of the unit of [stacks 0GMT] followed by the cha
 isomorphism of [stacks 0E1W] -- holds if and only if the unit of [stacks 0GMT] at `X`, tensored
 with `Y`, followed by the projection-formula map and the restriction of `g`, is the unit at
 `X ⊗ᴸ_R Y`. -/
-theorem unit_comp_homEquiv_symm_eq_iff_unit_comp_restrictScalarsDerivedProjection
+theorem _root_.Stacks.Dualizing.unit_comp_homEquiv_symm_eq_iff_unit_comp_restrictScalarsDerivedProjection
     (X Y : DerivedCategory (ModuleCat.{max uR uA uM} R))
     (g : (derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).tensor.obj
         (F.obj X, F.obj Y) ⟶
@@ -297,7 +297,7 @@ theorem unit_comp_homEquiv_symm_eq_iff_unit_comp_restrictScalarsDerivedProjectio
                   DerivedCategory (ModuleCat.{max uR uA uM} R)) ⟶
                 ((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj (F.obj X),
                   Y)) ≫
-          restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison (F.obj X) Y ≫
+          Stacks.Dualizing.restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison (F.obj X) Y ≫
             (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.map g =
         (derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app
           ((derivedHomAdjunctionOverRing.{uR, max uR uA uM,
@@ -322,7 +322,7 @@ theorem unit_comp_homEquiv_symm_eq_iff_unit_comp_restrictScalarsDerivedProjectio
                   DerivedCategory (ModuleCat.{max uR uA uM} R)) ⟶
                 ((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj (F.obj X),
                   Y)) ≫
-          restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison (F.obj X) Y ≫
+          Stacks.Dualizing.restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison (F.obj X) Y ≫
             (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.map g := by
     refine Eq.trans (congrArg
       ((derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).homEquiv X Y
@@ -339,12 +339,12 @@ theorem unit_comp_homEquiv_symm_eq_iff_unit_comp_restrictScalarsDerivedProjectio
                 DerivedCategory (ModuleCat.{max uR uA uM} R)) ⟶
               ((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj (F.obj X),
                 Y)) ≫ z) ?_
-    refine Eq.trans (homEquiv_restrictScalars_map_comp_derivedHomRestrictScalarsNatIso_inv.{uR,
+    refine Eq.trans (Stacks.Dualizing.homEquiv_restrictScalars_map_comp_derivedHomRestrictScalarsNatIso_inv.{uR,
       uA, uM} f F comparison (F.obj X)
       (F.obj ((derivedHomAdjunctionOverRing.{uR, max uR uA uM,
         max uR uA uM + 1} R).tensor.obj (X, Y))) Y _) ?_
     exact congrArg (fun z =>
-      restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison (F.obj X) Y ≫
+      Stacks.Dualizing.restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison (F.obj X) Y ≫
         (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.map z)
       (((derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).homEquiv (F.obj X)
         (F.obj Y) (F.obj ((derivedHomAdjunctionOverRing.{uR, max uR uA uM,
@@ -381,32 +381,32 @@ theorem unit_comp_homEquiv_symm_eq_iff_unit_comp_restrictScalarsDerivedProjectio
 
 /-- **A morphism is the lax monoidal structure map of derived base change if and only if the unit
 of [stacks 0GMT] is monoidal for it**, in the half-whiskered form. -/
-theorem eq_derivedTensorBaseChange_iff_unit_comp_restrictScalarsDerivedProjection
+theorem _root_.Stacks.Dualizing.eq_derivedTensorBaseChange_iff_unit_comp_restrictScalarsDerivedProjection
     (X Y : DerivedCategory (ModuleCat.{max uR uA uM} R))
     (g : (derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).tensor.obj
         (F.obj X, F.obj Y) ⟶
       F.obj ((derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).tensor.obj
         (X, Y))) :
-    g = derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y ↔
+    g = Stacks.Dualizing.derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y ↔
       (derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).tensor.map
             (((derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app X, 𝟙 Y) :
               ((X, Y) : DerivedCategory (ModuleCat.{max uR uA uM} R) ×
                   DerivedCategory (ModuleCat.{max uR uA uM} R)) ⟶
                 ((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj (F.obj X),
                   Y)) ≫
-          restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison (F.obj X) Y ≫
+          Stacks.Dualizing.restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison (F.obj X) Y ≫
             (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.map g =
         (derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app
           ((derivedHomAdjunctionOverRing.{uR, max uR uA uM,
             max uR uA uM + 1} R).tensor.obj (X, Y)) := by
   refine Iff.intro (fun h => ?_) (fun h =>
-    eq_derivedTensorBaseChange_of_unit.{uR, uA, uM} f F comparison X Y g
-      ((unit_comp_homEquiv_symm_eq_iff_unit_comp_restrictScalarsDerivedProjection.{uR, uA, uM}
+    Stacks.Dualizing.eq_derivedTensorBaseChange_of_unit.{uR, uA, uM} f F comparison X Y g
+      ((Stacks.Dualizing.unit_comp_homEquiv_symm_eq_iff_unit_comp_restrictScalarsDerivedProjection.{uR, uA, uM}
         f F comparison X Y g).mpr h))
   subst h
-  exact (unit_comp_homEquiv_symm_eq_iff_unit_comp_restrictScalarsDerivedProjection.{uR, uA, uM}
+  exact (Stacks.Dualizing.unit_comp_homEquiv_symm_eq_iff_unit_comp_restrictScalarsDerivedProjection.{uR, uA, uM}
       f F comparison X Y _).mp
-    (unit_comp_homEquiv_symm_derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y)
+    (Stacks.Dualizing.unit_comp_homEquiv_symm_derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y)
 
 /-- **The lax monoidal structure map of derived restriction of scalars**:
 `U W ⊗ᴸ_R U W' ⟶ U (W ⊗ᴸ_A W')`, in the tensor vocabulary of [stacks 0A63].
@@ -419,7 +419,7 @@ Derived extension of scalars is left adjoint to `U` by [stacks 0GMT] and is stro
 `(U W', W ⊗ᴸ_A W')`.
 
 The chain-level counterpart is `CochainComplex.ExtendScalars.restrictScalarsLaxTensor`. -/
-noncomputable def restrictScalarsDerivedLaxTensor
+noncomputable def _root_.Stacks.Dualizing.restrictScalarsDerivedLaxTensor
     (W W' : DerivedCategory (ModuleCat.{max uR uA uM} A)) :
     (derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).tensor.obj
         ((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj W,
@@ -455,10 +455,10 @@ noncomputable def restrictScalarsDerivedLaxTensor
 Tensoring the unit of [stacks 0GMT] at `Y` into the second variable and following with
 `Dualizing.restrictScalarsDerivedLaxTensor` at `(W, F Y)` gives
 `Dualizing.restrictScalarsDerivedProjection` at `(W, Y)`. -/
-theorem restrictScalarsDerivedProjection_eq
+theorem _root_.Stacks.Dualizing.restrictScalarsDerivedProjection_eq
     (W : DerivedCategory (ModuleCat.{max uR uA uM} A))
     (Y : DerivedCategory (ModuleCat.{max uR uA uM} R)) :
-    restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison W Y =
+    Stacks.Dualizing.restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison W Y =
       (derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).tensor.map
           ((𝟙 ((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj W),
               (derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app Y) :
@@ -468,8 +468,8 @@ theorem restrictScalarsDerivedProjection_eq
               ((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj W,
                 (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj
                   (F.obj Y))) ≫
-        restrictScalarsDerivedLaxTensor.{uR, uA, uM} f F comparison W (F.obj Y) := by
-  have h := map_hom_map_comp_derivedHomRestrictScalarsNatIso_inv_app.{uR, uA, uM} f F comparison
+        Stacks.Dualizing.restrictScalarsDerivedLaxTensor.{uR, uA, uM} f F comparison W (F.obj Y) := by
+  have h := Stacks.Dualizing.map_hom_map_comp_derivedHomRestrictScalarsNatIso_inv_app.{uR, uA, uM} f F comparison
     ((derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app Y)
     (𝟙 ((derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).tensor.obj
       (W, F.obj Y)))
@@ -500,7 +500,7 @@ theorem restrictScalarsDerivedProjection_eq
           W (F.obj Y)) := by
     rw [← Functor.map_comp, Category.assoc, ← Functor.map_comp]
     simp [prod_comp, ← op_comp]
-  unfold restrictScalarsDerivedProjection restrictScalarsDerivedLaxTensor
+  unfold Stacks.Dualizing.restrictScalarsDerivedProjection Stacks.Dualizing.restrictScalarsDerivedLaxTensor
   refine Eq.trans ?_ ((derivedHomAdjunctionOverRing.{uR, max uR uA uM,
     max uR uA uM + 1} R).homEquiv_dinaturality _ _)
   congr 1
@@ -517,13 +517,13 @@ A morphism `g : F X ⊗ᴸ_A F Y ⟶ F (X ⊗ᴸ_R Y)` is the lax monoidal struc
 where `η` is the unit of [stacks 0GMT], `lax` is
 `Dualizing.restrictScalarsDerivedLaxTensor` and `U` is derived restriction of scalars.  Both sides
 are morphisms `X ⊗ᴸ_R Y ⟶ U (F (X ⊗ᴸ_R Y))`. -/
-theorem eq_derivedTensorBaseChange_iff_unit_monoidal
+theorem _root_.Stacks.Dualizing.eq_derivedTensorBaseChange_iff_unit_monoidal
     (X Y : DerivedCategory (ModuleCat.{max uR uA uM} R))
     (g : (derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).tensor.obj
         (F.obj X, F.obj Y) ⟶
       F.obj ((derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).tensor.obj
         (X, Y))) :
-    g = derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y ↔
+    g = Stacks.Dualizing.derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y ↔
       (derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).tensor.map
             (((derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app X,
                 (derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app Y) :
@@ -532,7 +532,7 @@ theorem eq_derivedTensorBaseChange_iff_unit_monoidal
                 ((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj (F.obj X),
                   (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj
                     (F.obj Y))) ≫
-          restrictScalarsDerivedLaxTensor.{uR, uA, uM} f F comparison (F.obj X) (F.obj Y) ≫
+          Stacks.Dualizing.restrictScalarsDerivedLaxTensor.{uR, uA, uM} f F comparison (F.obj X) (F.obj Y) ≫
             (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.map g =
         (derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app
           ((derivedHomAdjunctionOverRing.{uR, max uR uA uM,
@@ -587,7 +587,7 @@ theorem eq_derivedTensorBaseChange_iff_unit_monoidal
                 ((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj (F.obj X),
                   (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj
                     (F.obj Y))) ≫
-          restrictScalarsDerivedLaxTensor.{uR, uA, uM} f F comparison (F.obj X) (F.obj Y) ≫
+          Stacks.Dualizing.restrictScalarsDerivedLaxTensor.{uR, uA, uM} f F comparison (F.obj X) (F.obj Y) ≫
             (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.map g =
       (derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).tensor.map
             (((derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app X, 𝟙 Y) :
@@ -595,10 +595,10 @@ theorem eq_derivedTensorBaseChange_iff_unit_monoidal
                   DerivedCategory (ModuleCat.{max uR uA uM} R)) ⟶
                 ((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj (F.obj X),
                   Y)) ≫
-          restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison (F.obj X) Y ≫
+          Stacks.Dualizing.restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison (F.obj X) Y ≫
             (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.map g := by
     refine Eq.trans (congrArg (fun z => z ≫
-      restrictScalarsDerivedLaxTensor.{uR, uA, uM} f F comparison (F.obj X) (F.obj Y) ≫
+      Stacks.Dualizing.restrictScalarsDerivedLaxTensor.{uR, uA, uM} f F comparison (F.obj X) (F.obj Y) ≫
         (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.map g) hsplit) ?_
     refine Eq.trans (Category.assoc _ _ _) ?_
     refine congrArg (fun z =>
@@ -611,14 +611,14 @@ theorem eq_derivedTensorBaseChange_iff_unit_monoidal
     refine Eq.trans (Category.assoc _ _ _).symm ?_
     exact congrArg (fun z => z ≫
       (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.map g)
-      (restrictScalarsDerivedProjection_eq.{uR, uA, uM} f F comparison (F.obj X) Y).symm
+      (Stacks.Dualizing.restrictScalarsDerivedProjection_eq.{uR, uA, uM} f F comparison (F.obj X) Y).symm
   exact Iff.trans
-    (eq_derivedTensorBaseChange_iff_unit_comp_restrictScalarsDerivedProjection.{uR, uA, uM}
+    (Stacks.Dualizing.eq_derivedTensorBaseChange_iff_unit_comp_restrictScalarsDerivedProjection.{uR, uA, uM}
       f F comparison X Y g) (Eq.congr hmv.symm rfl)
 
 /-- The defining transpose of `Dualizing.restrictScalarsDerivedProjection`: restricted
 coevaluation followed by the inverse of the change-of-rings isomorphism of [stacks 0E1W]. -/
-theorem homEquiv_symm_restrictScalarsDerivedProjection
+theorem _root_.Stacks.Dualizing.homEquiv_symm_restrictScalarsDerivedProjection
     (W : DerivedCategory (ModuleCat.{max uR uA uM} A))
     (Y : DerivedCategory (ModuleCat.{max uR uA uM} R)) :
     ((derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).homEquiv
@@ -626,7 +626,7 @@ theorem homEquiv_symm_restrictScalarsDerivedProjection
           ((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj
             ((derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).tensor.obj
               (W, F.obj Y)))).symm
-        (restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison W Y) =
+        (Stacks.Dualizing.restrictScalarsDerivedProjection.{uR, uA, uM} f F comparison W Y) =
       (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.map
           ((derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).tensorHomUnit
             W (F.obj Y)) ≫
@@ -644,7 +644,7 @@ theorem homEquiv_symm_restrictScalarsDerivedProjection
 /-- The defining transpose of `Dualizing.restrictScalarsDerivedLaxTensor`: restricted
 coevaluation, pushed along the counit of [stacks 0GMT] into the contravariant slot, followed by
 the inverse of the change-of-rings isomorphism of [stacks 0E1W]. -/
-theorem homEquiv_symm_restrictScalarsDerivedLaxTensor
+theorem _root_.Stacks.Dualizing.homEquiv_symm_restrictScalarsDerivedLaxTensor
     (W W' : DerivedCategory (ModuleCat.{max uR uA uM} A)) :
     ((derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).homEquiv
           ((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj W)
@@ -652,7 +652,7 @@ theorem homEquiv_symm_restrictScalarsDerivedLaxTensor
           ((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj
             ((derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).tensor.obj
               (W, W')))).symm
-        (restrictScalarsDerivedLaxTensor.{uR, uA, uM} f F comparison W W') =
+        (Stacks.Dualizing.restrictScalarsDerivedLaxTensor.{uR, uA, uM} f F comparison W W') =
       (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.map
           ((derivedHomAdjunctionOverRing.{uA, max uR uA uM, max uR uA uM + 1} A).tensorHomUnit
               W W' ≫
@@ -683,12 +683,12 @@ theorem homEquiv_symm_restrictScalarsDerivedLaxTensor
 candidate `Dualizing.tensorBaseChangeMor` supplied by [stacks 068I] agrees with the lax monoidal
 structure map `Dualizing.derivedTensorBaseChange` of derived base change if and only if the unit
 of [stacks 0GMT] is monoidal for it and for the lax structure of restriction of scalars. -/
-theorem tensorBaseChangeMor_eq_iff_unit_monoidal
-    (D : CochainComplex.DerivedExtensionScalars.TotalDerivedExtensionScalars.{uR,
+theorem _root_.Stacks.Dualizing.tensorBaseChangeMor_eq_iff_unit_monoidal
+    (D : TotalDerivedExtensionScalars.{uR,
       max uR uA uM, uA, max uR uA uM + 1, max uR uA uM + 1} f)
     (X Y : DerivedCategory (ModuleCat.{max uR uA uM} R)) :
-    tensorBaseChangeMor.{uR, uA, uM} f F comparison D X Y =
-        derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y ↔
+    Stacks.Dualizing.tensorBaseChangeMor.{uR, uA, uM} f F comparison D X Y =
+        Stacks.Dualizing.derivedTensorBaseChange.{uR, uA, uM} f F comparison X Y ↔
       (derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).tensor.map
             (((derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app X,
                 (derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app Y) :
@@ -697,13 +697,13 @@ theorem tensorBaseChangeMor_eq_iff_unit_monoidal
                 ((ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj (F.obj X),
                   (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.obj
                     (F.obj Y))) ≫
-          restrictScalarsDerivedLaxTensor.{uR, uA, uM} f F comparison (F.obj X) (F.obj Y) ≫
+          Stacks.Dualizing.restrictScalarsDerivedLaxTensor.{uR, uA, uM} f F comparison (F.obj X) (F.obj Y) ≫
             (ModuleCat.restrictScalars.{max uR uA uM} f).mapDerivedCategory.map
-              (tensorBaseChangeMor.{uR, uA, uM} f F comparison D X Y) =
+              (Stacks.Dualizing.tensorBaseChangeMor.{uR, uA, uM} f F comparison D X Y) =
         (derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app
           ((derivedHomAdjunctionOverRing.{uR, max uR uA uM,
             max uR uA uM + 1} R).tensor.obj (X, Y)) :=
-  eq_derivedTensorBaseChange_iff_unit_monoidal.{uR, uA, uM} f F comparison X Y _
+  Stacks.Dualizing.eq_derivedTensorBaseChange_iff_unit_monoidal.{uR, uA, uM} f F comparison X Y _
 
 end Dualizing
 

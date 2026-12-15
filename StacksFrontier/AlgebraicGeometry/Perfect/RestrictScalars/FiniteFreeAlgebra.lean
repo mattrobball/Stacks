@@ -33,9 +33,10 @@ cutoff.
 * [Stacks Project, Tag 0CSF](https://stacks.math.columbia.edu/tag/0CSF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -133,3 +134,4 @@ theorem exists_boundedAboveFiniteFree_of_isPseudoCoherent_restrictScalars
 end StacksDraft.PseudoCoherence
 
 end
+end Stacks

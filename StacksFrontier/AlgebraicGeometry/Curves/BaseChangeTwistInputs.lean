@@ -54,14 +54,16 @@ field `k`, so that Tag 0B9Y holds with no input.
 * [Stacks Project, Tag 09ND](https://stacks.math.columbia.edu/tag/09ND)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Precomposing the first map of a complex with a morphism keeps the composite zero. -/
 theorem comp_comp_eq_zero {C : Type*} [Category C] [Preadditive C] {A A' B D : C}
@@ -79,12 +81,12 @@ theorem shortExact_mk_iso_comp {C : Type*} [Category C] [Preadditive C] {A A' B 
     e.symm (Iso.refl _) (Iso.refl _) (by simp) (by simp)) h
 
 /-- The pullback of an invertible module along a morphism of schemes is invertible. -/
-private theorem isInvertible_pullback_of_isInvertible {X X' : Scheme.{u}} (p : X' ⟶ X)
+private theorem isInvertible_pullback_of_isInvertible {X X' : AlgebraicGeometry.Scheme.{u}} (p : X' ⟶ X)
     (N : X.Modules)
     (hN : Stacks.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
       (Stacks.RingedSpace.structureIsSheaf X.toRingedSpace) N) :
     Stacks.SheafOfModules.IsInvertible X'.toRingedSpace.presheaf
-      (Stacks.RingedSpace.structureIsSheaf X'.toRingedSpace) ((Scheme.Modules.pullback p).obj N) :=
+      (Stacks.RingedSpace.structureIsSheaf X'.toRingedSpace) ((AlgebraicGeometry.Scheme.Modules.pullback p).obj N) :=
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N :=
     (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible _ _ _).mp hN
   (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible _ _ _).mpr
@@ -94,7 +96,7 @@ private theorem isInvertible_pullback_of_isInvertible {X X' : Scheme.{u}} (p : X
 
 section PicardClass
 
-variable {X X' : Scheme.{u}}
+variable {X X' : AlgebraicGeometry.Scheme.{u}}
 
 /-- The Picard class of a twist `𝓛 ⊗ p^*𝓝` is `[𝓛] + p^*[𝓝]`. -/
 theorem picardClass_baseChangeTwist (p : X' ⟶ X) (L : X'.Modules) (N : X.Modules)
@@ -114,7 +116,7 @@ theorem picardClass_baseChangeTwist (p : X' ⟶ X) (L : X'.Modules) (N : X.Modul
   have hpN := Stacks.RingedSpace.modulePullback_isInvertible_of p.toLRSHom.toShHom N hN
   have hpN' := isInvertible_pullback_of_isInvertible p N hN
   have e : Stacks.SheafOfModules.picardClass X'.toRingedSpace.presheaf
-      (Stacks.RingedSpace.structureIsSheaf X'.toRingedSpace) ((Scheme.Modules.pullback p).obj N)
+      (Stacks.RingedSpace.structureIsSheaf X'.toRingedSpace) ((AlgebraicGeometry.Scheme.Modules.pullback p).obj N)
         hpN' =
       Stacks.SheafOfModules.picardClass X'.toRingedSpace.presheaf
         (Stacks.RingedSpace.structureIsSheaf X'.toRingedSpace)
@@ -142,7 +144,7 @@ end PicardClass
 /-- **The twist by `𝓛₀ ⊗ 𝓘_C` is the ideal twist of the twist by `𝓛₀`.** For an effective Cartier
 divisor `C` on `X` whose inverse image in `X'` is one, there is an invertible `𝓛₁` on `X` with
 `𝓛 ⊗ p^*𝓛₁ ≅ 𝓘_{p^{-1}C} ⊗ (𝓛 ⊗ p^*𝓛₀)`: the two sides have the same Picard class. -/
-theorem exists_baseChangeTwist_iso_idealTwist {X X' : Scheme.{u}} (p : X' ⟶ X) (L : X'.Modules)
+theorem exists_baseChangeTwist_iso_idealTwist {X X' : AlgebraicGeometry.Scheme.{u}} (p : X' ⟶ X) (L : X'.Modules)
     (L₀ : X.Modules) (C : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor C]
     [Stacks.Divisors.IsPullbackDefined p C] [hLi : Stacks.Ample.IsInvertibleModule X' L]
     [hL₀ : Stacks.Ample.IsInvertibleModule X L₀] :
@@ -227,27 +229,27 @@ theorem exists_baseChangeTwist_iso_idealTwist {X X' : Scheme.{u}} (p : X' ⟶ X)
 section BaseChange
 
 variable (k K : Type u) [Field k] [IsSepClosed k] [Field K] [Algebra k K]
-  {X X' : Scheme.{u}} (f : X ⟶ Spec (.of k)) (f' : X' ⟶ Spec (.of K)) (p : X' ⟶ X)
-  (hp : IsPullback p f' f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-  [IsCurve k f] [Smooth f] [IsProper f]
+  {X X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (f' : X' ⟶ AlgebraicGeometry.Spec (.of K)) (p : X' ⟶ X)
+  (hp : IsPullback p f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f]
 
 include hp
 
-omit [Field K] [Algebra k K] hp [IsProper f] in
+omit [Field K] [Algebra k K] hp [AlgebraicGeometry.IsProper f] in
 /-- A smooth curve over a separably closed field is geometrically integral. -/
-theorem geometricallyIntegral_of_isCurve_of_isSepClosed : GeometricallyIntegral f :=
-  have : GeometricallyIrreducible f :=
+theorem geometricallyIntegral_of_isCurve_of_isSepClosed : AlgebraicGeometry.GeometricallyIntegral f :=
+  have : AlgebraicGeometry.GeometricallyIrreducible f :=
     geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
-  have : GeometricallyReduced f := geometricallyReduced_of_smooth f
-  GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
+  have : AlgebraicGeometry.GeometricallyReduced f := geometricallyReduced_of_smooth f
+  AlgebraicGeometry.GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
 
-omit [IsSepClosed k] [IsCurve k f] [Smooth f] in
+omit [IsSepClosed k] [IsCurve k f] [AlgebraicGeometry.Smooth f] in
 /-- The base change of the curve is proper. -/
-theorem isProper_baseChange : IsProper f' := MorphismProperty.of_isPullback hp ‹_›
+theorem isProper_baseChange : AlgebraicGeometry.IsProper f' := MorphismProperty.of_isPullback hp ‹_›
 
-omit [IsProper f] in
+omit [AlgebraicGeometry.IsProper f] in
 /-- The base change of the curve is geometrically integral. -/
-theorem geometricallyIntegral_baseChange : GeometricallyIntegral f' :=
+theorem geometricallyIntegral_baseChange : AlgebraicGeometry.GeometricallyIntegral f' :=
   have := geometricallyIntegral_of_isCurve_of_isSepClosed k f
   MorphismProperty.of_isPullback hp this
 
@@ -255,7 +257,7 @@ theorem geometricallyIntegral_baseChange : GeometricallyIntegral f' :=
 theorem isCurve_baseChange : IsCurve K f' := by
   have := isProper_baseChange k K f f' p hp
   have := geometricallyIntegral_baseChange k K f f' p hp
-  have : IsIntegral X' := GeometricallyIntegral.isIntegral_of_subsingleton f'
+  have : AlgebraicGeometry.IsIntegral X' := AlgebraicGeometry.GeometricallyIntegral.isIntegral_of_subsingleton f'
   refine isCurve_of_topologicalKrullDim_eq_one K f' ?_
   rw [topologicalKrullDim_baseChange k K p f' f hp]
   exact IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)
@@ -274,14 +276,14 @@ theorem ampleTwistStart_holds (L : X'.Modules) [Stacks.Ample.IsInvertibleModule 
     Stacks.HQuasiProjectiveDimensionOne.isNoetherian_of_finiteType_over_field f
   have : X.IsSeparated :=
     Stacks.HQuasiProjectiveDimensionOne.isSeparated_of_isSeparated_over_field f
-  have : IsProper f' := isProper_baseChange k K f f' p hp
-  have : GeometricallyIntegral f' := geometricallyIntegral_baseChange k K f f' p hp
+  have : AlgebraicGeometry.IsProper f' := isProper_baseChange k K f f' p hp
+  have : AlgebraicGeometry.GeometricallyIntegral f' := geometricallyIntegral_baseChange k K f f' p hp
   have : IsCurve K f' := isCurve_baseChange k K f f' p hp
   have hdim' : topologicalKrullDim X' = 1 := IsCurve.topologicalKrullDim_eq_one (k := K) (f := f')
-  have : IsAffineHom p := MorphismProperty.of_isPullback hp.flip inferInstance
-  have : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
-  have : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian f'
-  have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ f'.appTop) :=
+  have : AlgebraicGeometry.IsAffineHom p := MorphismProperty.of_isPullback hp.flip inferInstance
+  have : CompactSpace X' := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f'
+  have : AlgebraicGeometry.IsLocallyNoetherian X' := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f'
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ f'.appTop) :=
     isIso_globalSections_of_geometricallyIntegral K f'
   -- an ample module on `X`, and its pullback to `X_K`
   obtain ⟨A, hAinv, hAamp⟩ := Scheme.Modules.exists_isAmple_of_topologicalKrullDim_one X hdimX
@@ -289,41 +291,41 @@ theorem ampleTwistStart_holds (L : X'.Modules) [Stacks.Ample.IsInvertibleModule 
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property A :=
     hAinv
   have hA'inv : AlgebraicGeometry.SheafOfModules.IsInvertible X'.toRingedSpace.presheaf
-      (structureSheafRing X'.toRingedSpace).property ((Scheme.Modules.pullback p).obj A) :=
+      (structureSheafRing X'.toRingedSpace).property ((AlgebraicGeometry.Scheme.Modules.pullback p).obj A) :=
     Stacks.Divisors.pullback_isInvertible p A
   have hA'amp := Scheme.Modules.isAmple_pullback_of_isAffineHom p A hAamp
-  have : Stacks.Ample.IsInvertibleModule X' ((Scheme.Modules.pullback p).obj A) := hA'inv
+  have : Stacks.Ample.IsInvertibleModule X' ((AlgebraicGeometry.Scheme.Modules.pullback p).obj A) := hA'inv
   have hLinv : AlgebraicGeometry.SheafOfModules.IsInvertible X'.presheaf
       X'.ringCatSheaf.property L :=
     ‹Stacks.Ample.IsInvertibleModule X' L›
-  have : L.IsCoherent := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X' L
+  have : (Root.SheafOfModules.IsCoherent L) := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X' L
   -- Serre vanishing for the twists of `𝓛`
   obtain ⟨d₀, hd₀⟩ :=
     Stacks.AlgebraicGeometry.ProperAmpleCohomology.exists_isZero_Hgroup_tensorPowTwist
-      f' L ((Scheme.Modules.pullback p).obj A)
+      f' L ((AlgebraicGeometry.Scheme.Modules.pullback p).obj A)
       (Stacks.PowerFamilyBridge.isAmple_of_modulesIsAmple X' _ hA'amp)
   -- the exponent
   have hpos := invertibleCurveDegree_pos_of_isAmple_of_isCurve K f' hdim'.le
-    ((Scheme.Modules.pullback p).obj A) hA'amp
+    ((AlgebraicGeometry.Scheme.Modules.pullback p).obj A) hA'amp
   set d : ℕ := max d₀ (Int.toNat ((genus f' : ℤ) - invertibleCurveDegree K f' hdim'.le L)) with hd
   -- the twist, in the spelling of the degree computations
   let T := (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X'.toRingedSpace.presheaf,
     Presheaf.isSheaf_of_isSheaf_comp _ (X'.toRingedSpace.presheaf) (forget₂ CommRingCat RingCat)
       ((structureSheafRing X'.toRingedSpace).property)⟩).obj L).obj
     (Stacks.SheafOfModules.Invertible.tensorPower X'.toRingedSpace.presheaf
-      (structureSheafRing X'.toRingedSpace).property ((Scheme.Modules.pullback p).obj A) d))
+      (structureSheafRing X'.toRingedSpace).property ((AlgebraicGeometry.Scheme.Modules.pullback p).obj A) d))
   let e₁ : baseChangeTwist p L (Scheme.Modules.tensorPowerModules A (d : ℤ)) ≅ T :=
     ((Stacks.SheafOfModules.Tensor.sheafTensor _).obj L).mapIso
       (Scheme.Modules.pullbackTensorPowerIso p A d)
   let e₂ : T ≅ Stacks.RelativeVeryAmple.tensorModules X' L
-      (Stacks.Ample.tensorPowModule X' ((Scheme.Modules.pullback p).obj A) (d : ℤ)) :=
+      (Stacks.Ample.tensorPowModule X' ((AlgebraicGeometry.Scheme.Modules.pullback p).obj A) (d : ℤ)) :=
     ((Stacks.SheafOfModules.Tensor.sheafTensor _).obj L).mapIso
       (Stacks.PowerFamilyBridge.invertibleTensorPowerModuleIso X' _ (d : ℤ))
   have hP : AlgebraicGeometry.SheafOfModules.IsInvertible X'.presheaf X'.ringCatSheaf.property
       (Stacks.SheafOfModules.Invertible.tensorPower X'.toRingedSpace.presheaf
-        (structureSheafRing X'.toRingedSpace).property ((Scheme.Modules.pullback p).obj A) d) :=
+        (structureSheafRing X'.toRingedSpace).property ((AlgebraicGeometry.Scheme.Modules.pullback p).obj A) d) :=
     Stacks.SheafOfModules.Invertible.tensorPower_isInvertible X'.toRingedSpace.presheaf
-      (structureSheafRing X'.toRingedSpace).property ((Scheme.Modules.pullback p).obj A) d
+      (structureSheafRing X'.toRingedSpace).property ((AlgebraicGeometry.Scheme.Modules.pullback p).obj A) d
   have : Stacks.SheafOfModules.IsInvertible
       ((sheafToPresheaf (Opens.grothendieckTopology X') CommRingCat).obj X'.sheaf)
       (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X') L :=
@@ -332,7 +334,7 @@ theorem ampleTwistStart_holds (L : X'.Modules) [Stacks.Ample.IsInvertibleModule 
       ((sheafToPresheaf (Opens.grothendieckTopology X') CommRingCat).obj X'.sheaf)
       (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X')
       (Stacks.SheafOfModules.Invertible.tensorPower X'.toRingedSpace.presheaf
-        (structureSheafRing X'.toRingedSpace).property ((Scheme.Modules.pullback p).obj A) d) :=
+        (structureSheafRing X'.toRingedSpace).property ((AlgebraicGeometry.Scheme.Modules.pullback p).obj A) d) :=
     (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible _ _ _).mpr hP
   have hpB := isInvertible_pullback_of_isInvertible p
     (Scheme.Modules.tensorPowerModules A (d : ℤ))
@@ -346,7 +348,7 @@ theorem ampleTwistStart_holds (L : X'.Modules) [Stacks.Ample.IsInvertibleModule 
   -- its degree
   have hdegT : invertibleCurveDegree K f' hdim'.le T =
       invertibleCurveDegree K f' hdim'.le L +
-        d * invertibleCurveDegree K f' hdim'.le ((Scheme.Modules.pullback p).obj A) := by
+        d * invertibleCurveDegree K f' hdim'.le ((AlgebraicGeometry.Scheme.Modules.pullback p).obj A) := by
     rw [invertibleCurveDegree_tensorSheaf_eq_add_of_topologicalKrullDim_le_one K f' hdim'.le L _
       hLinv hP hT, invertibleCurveDegree_tensorPower_eq_mul_of_isCurve K f' hdim'.le _ (d : ℤ)]
   have hdegB : invertibleCurveDegree K f' hdim'.le
@@ -358,7 +360,7 @@ theorem ampleTwistStart_holds (L : X'.Modules) [Stacks.Ample.IsInvertibleModule 
     ((isZero_cohomologyOverField_iff_isZero_hgroup K f' _ 1).mpr
       (hd₀ d 1 (le_max_left _ _) Nat.one_pos)).of_iso (cohomologyOverFieldIso K f' (e₁ ≪≫ e₂) 1)
   -- `H⁰` is finite dimensional of positive dimension
-  have : (baseChangeTwist p L (Scheme.Modules.tensorPowerModules A (d : ℤ))).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (baseChangeTwist p L (Scheme.Modules.tensorPowerModules A (d : ℤ)))) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X' _
   have hfd := finiteDimensional_cohomologyOverField_of_isProper K f'
     (baseChangeTwist p L (Scheme.Modules.tensorPowerModules A (d : ℤ))) 0
@@ -375,7 +377,7 @@ theorem ampleTwistStart_holds (L : X'.Modules) [Stacks.Ample.IsInvertibleModule 
     have := Int.self_le_toNat ((genus f' : ℤ) - invertibleCurveDegree K f' hdim'.le L)
     omega
   have hd2 : (d : ℤ) ≤ d * invertibleCurveDegree K f' hdim'.le
-      ((Scheme.Modules.pullback p).obj A) := by nlinarith
+      ((AlgebraicGeometry.Scheme.Modules.pullback p).obj A) := by nlinarith
   have hpos0 : 0 < Module.finrank K (cohomologyOverField K f'
       (baseChangeTwist p L (Scheme.Modules.tensorPowerModules A (d : ℤ))) 0) := by omega
   refine ⟨Scheme.Modules.tensorPowerModules A (d : ℤ),
@@ -384,7 +386,7 @@ theorem ampleTwistStart_holds (L : X'.Modules) [Stacks.Ample.IsInvertibleModule 
     Scheme.Modules.algebraicGeometryIsInvertible_tensorPowerModules A (d : ℤ), hvan, hfd, ?_⟩
   omega
 
-omit [IsProper f] in
+omit [AlgebraicGeometry.IsProper f] in
 /-- **A rational point of `X` below a nonempty open of `X_K`.** Every nonempty open `V ⊆ X_K`
 contains a point above a closed point `x₀` of `X` whose residue field is `k`: the projection
 `X_K ⟶ X` is open, being a base change of `Spec K ⟶ Spec k`, and the closed points of `X` with
@@ -394,46 +396,46 @@ a residue field is `k`. -/
 theorem exists_rationalPoint_mem (V : Set X') (hVo : IsOpen V) (hVne : V.Nonempty) :
     ∃ (x₀ : X) (hx₀ : IsClosed ({x₀} : Set X)), IsIso (X.fromSpecResidueField x₀ ≫ f) ∧
       Stacks.Divisors.IsEffectiveCartierDivisor
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{x₀}, hx₀⟩ : TopologicalSpace.Closeds X)) ∧
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x₀}, hx₀⟩ : TopologicalSpace.Closeds X)) ∧
       ∃ v ∈ V, p.base v = x₀ := by
-  have : UniversallyOpen p := MorphismProperty.of_isPullback hp.flip inferInstance
+  have : AlgebraicGeometry.UniversallyOpen p := MorphismProperty.of_isPullback hp.flip inferInstance
   have hUo : IsOpen (p.base '' V) := p.isOpenMap V hVo
   obtain ⟨x₀, ⟨v, hv, rfl⟩, hcl, hfin, hsep⟩ :=
     (dense_closedPoints_with_finite_separable_residueField_of_smooth f).inter_open_nonempty _
       hUo (hVne.image _)
   let φ : CommRingCat.of k ⟶ X.residueField (p.base v) :=
-    (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (p.base v)
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (p.base v)
   let : Algebra k (X.residueField (p.base v)) := φ.hom.toAlgebra
   have hbij : Function.Bijective φ :=
     ⟨φ.hom.injective, IsSepClosed.algebraMap_surjective k (X.residueField (p.base v))⟩
   have : IsIso φ := (ConcreteCategory.isIso_iff_bijective φ).mpr hbij
-  have hφ : Spec.map φ = X.fromSpecResidueField (p.base v) ≫ f := by
-    rw [Spec.map_comp, Spec.map_comp, ← Scheme.fromSpecResidueField_toSpecΓ, Category.assoc,
-      Category.assoc, ← Scheme.toSpecΓ_naturality_assoc, toSpecΓ_SpecMap_ΓSpecIso_inv,
+  have hφ : AlgebraicGeometry.Spec.map φ = X.fromSpecResidueField (p.base v) ≫ f := by
+    rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp, ← Scheme.fromSpecResidueField_toSpecΓ, Category.assoc,
+      Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality_assoc, AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv,
       Category.comp_id]
   have hsepx : Algebra.IsTranscendentalSeparable k (X.residueField (p.base v)) :=
     Stacks.Curves.isTranscendentalSeparable_of_surjective_algebraMap hbij.2
   have h := smoothAt_closedPoint_tfae_of_isCurve_of_isSeparable k f hcl hsepx
   refine ⟨p.base v, hcl, ?_, (h (InfinitesimalLifting.SmoothAt f (p.base v)) (by simp)
     (Stacks.Divisors.IsEffectiveCartierDivisor
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{p.base v}, hcl⟩ : TopologicalSpace.Closeds X)))
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p.base v}, hcl⟩ : TopologicalSpace.Closeds X)))
       (by simp)).mp (InfinitesimalLifting.smoothAt_of_smooth f _), v, hv, rfl⟩
   rw [← hφ]
   infer_instance
 
-omit [IsSepClosed k] [IsCurve k f] [Smooth f] [IsProper f] in
+omit [IsSepClosed k] [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] in
 /-- **The inverse image in `X_K` of a rational point of `X` is a copy of `Spec K`.** If `x₀` is a
 closed point of `X` with `Spec κ(x₀) ⟶ Spec k` an isomorphism, the closed subscheme of `X_K` cut
 out by the inverse image of the reduced point `x₀` maps isomorphically to `Spec K`. -/
 theorem isIso_comap_subschemeι_comp (x₀ : X) (hx₀ : IsClosed ({x₀} : Set X))
     (hiso : IsIso (X.fromSpecResidueField x₀ ≫ f)) :
     IsIso (((X.fromSpecResidueField x₀).ker.comap p).subschemeι ≫ f') := by
-  have : IsClosedImmersion (X.fromSpecResidueField x₀) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hx₀
+  have : AlgebraicGeometry.IsClosedImmersion (X.fromSpecResidueField x₀) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hx₀
   let C := (X.fromSpecResidueField x₀).ker
   have h1 : IsIso (C.subschemeι ≫ f) := by
     have e : C.subschemeι = inv (X.fromSpecResidueField x₀).toImage ≫ X.fromSpecResidueField x₀ :=
-      by rw [IsIso.eq_inv_comp, Scheme.Hom.toImage_imageι]
+      by rw [IsIso.eq_inv_comp, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     rw [e, Category.assoc]
     infer_instance
   have sq := (IsPullback.of_hasPullback p C.subschemeι).flip.paste_vert hp
@@ -441,7 +443,7 @@ theorem isIso_comap_subschemeι_comp (x₀ : X) (hx₀ : IsClosed ({x₀} : Set 
   rw [← C.comapIso_hom_fst p, Category.assoc]
   infer_instance
 
-omit [IsSepClosed k] [IsCurve k f] [Smooth f] [IsProper f] in
+omit [IsSepClosed k] [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] in
 /-- **The sections of an invertible module on the inverse image of a rational point** form a
 one-dimensional `K`-vector space: that inverse image is `Spec K`, on which an invertible module is
 trivial. This is the clause of `AlgebraicGeometry.PointIdealTwistStep` that records the
@@ -451,7 +453,7 @@ theorem finrank_cohomologyOverField_pullback_comap_eq_one (x₀ : X) (hx₀ : Is
     [hM : Stacks.Ample.IsInvertibleModule X' M] :
     Module.finrank K (cohomologyOverField K
       (((X.fromSpecResidueField x₀).ker.comap p).subschemeι ≫ f')
-      ((Scheme.Modules.pullback ((X.fromSpecResidueField x₀).ker.comap p).subschemeι).obj M) 0)
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((X.fromSpecResidueField x₀).ker.comap p).subschemeι).obj M) 0)
       = 1 := by
   set D := (X.fromSpecResidueField x₀).ker.comap p with hD
   have hg := isIso_comap_subschemeι_comp k K f f' p hp x₀ hx₀ hiso
@@ -459,19 +461,19 @@ theorem finrank_cohomologyOverField_pullback_comap_eq_one (x₀ : X) (hx₀ : Is
     constructor
     intro z z'
     have hinj : Function.Injective (D.subschemeι ≫ f').base :=
-      (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso (asIso (D.subschemeι ≫ f')))).injective
+      (TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso (asIso (D.subschemeι ≫ f')))).injective
     exact hinj (Subsingleton.elim _ _)
   have hpb : Stacks.SheafOfModules.IsInvertible D.subscheme.presheaf
       (structureSheafRing D.subscheme.toRingedSpace).property
-      ((Scheme.Modules.pullback D.subschemeι).obj M) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj M) :=
     Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback D.subschemeι M hM
   obtain ⟨e⟩ := Stacks.SheafOfModules.nonempty_iso_unit_of_discreteTopology D.subscheme
-    ((Scheme.Modules.pullback D.subschemeι).obj M)
-  have e' : (Scheme.Modules.pullback D.subschemeι).obj M ≅
+    ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj M)
+  have e' : (AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj M ≅
       SheafOfModules.unit D.subscheme.ringCatSheaf := e
   rw [finrank_cohomologyOverField_eq_of_iso K (D.subschemeι ≫ f') e' 0]
-  have : IsIso (Scheme.Hom.appTop (D.subschemeι ≫ f')) :=
-    inferInstanceAs (IsIso (Scheme.Hom.app (D.subschemeι ≫ f') ⊤))
+  have : IsIso (AlgebraicGeometry.Scheme.Hom.appTop (D.subschemeι ≫ f')) :=
+    inferInstanceAs (IsIso (AlgebraicGeometry.Scheme.Hom.app (D.subschemeι ≫ f') ⊤))
   exact finrank_cohomologyOverField_unit_zero_eq_one (D.subschemeι ≫ f')
 
 /-- **The geometric step of the induction of [Stacks, Tag 0B9Y]**
@@ -483,10 +485,10 @@ theorem finrank_cohomologyOverField_pullback_comap_eq_one (x₀ : X) (hx₀ : Is
 theorem pointIdealTwistStep_holds (L : X'.Modules) [hLi : Stacks.Ample.IsInvertibleModule X' L] :
     PointIdealTwistStep K f' p L := by
   intro L₀ t hL₀ h
-  have : IsProper f' := isProper_baseChange k K f f' p hp
-  have : GeometricallyIntegral f' := geometricallyIntegral_baseChange k K f f' p hp
-  have : IsIntegral X' := GeometricallyIntegral.isIntegral_of_subsingleton f'
-  have : Flat p := MorphismProperty.of_isPullback hp.flip inferInstance
+  have : AlgebraicGeometry.IsProper f' := isProper_baseChange k K f f' p hp
+  have : AlgebraicGeometry.GeometricallyIntegral f' := geometricallyIntegral_baseChange k K f f' p hp
+  have : AlgebraicGeometry.IsIntegral X' := AlgebraicGeometry.GeometricallyIntegral.isIntegral_of_subsingleton f'
+  have : AlgebraicGeometry.Flat p := MorphismProperty.of_isPullback hp.flip inferInstance
   let M := baseChangeTwist p L L₀
   have hpL₀ := isInvertible_pullback_of_isInvertible p L₀ hL₀
   have hMs : Stacks.Ample.IsInvertibleModule X' M :=
@@ -512,8 +514,8 @@ theorem pointIdealTwistStep_holds (L : X'.Modules) [hLi : Stacks.Ample.IsInverti
   have hVne : (Stacks.Ample.nonvanishingLocus M s).Nonempty :=
     hbridge ▸ nonempty_nonvanishingLocus_of_ne_zero M s hs
   obtain ⟨x₀, hx₀, hiso, hCeff, v, hv, hvx⟩ := exists_rationalPoint_mem k K f f' p hp _ hVo hVne
-  have : IsClosedImmersion (X.fromSpecResidueField x₀) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hx₀
+  have : AlgebraicGeometry.IsClosedImmersion (X.fromSpecResidueField x₀) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hx₀
   let C := (X.fromSpecResidueField x₀).ker
   have hC : Stacks.Divisors.IsEffectiveCartierDivisor (X.fromSpecResidueField x₀).ker := by
     rwa [ker_fromSpecResidueField X x₀ hx₀]
@@ -526,9 +528,9 @@ theorem pointIdealTwistStep_holds (L : X'.Modules) [hLi : Stacks.Ample.IsInverti
   obtain ⟨w, hSE⟩ := Stacks.Divisors.exists_shortExact_invertibleTwist C' M hMa'
   obtain ⟨L₁, hL₁, ⟨E⟩⟩ := exists_baseChangeTwist_iso_idealTwist p L L₀ C
   obtain ⟨z, hzv⟩ : v ∈ Set.range C'.subschemeι.base := by
-    rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.support_comap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     change p.base v ∈ (C.support : Set X)
-    rw [Scheme.Hom.support_ker, Scheme.range_fromSpecResidueField, hx₀.closure_eq, hvx]
+    rw [AlgebraicGeometry.Scheme.Hom.support_ker, AlgebraicGeometry.Scheme.range_fromSpecResidueField, hx₀.closure_eq, hvx]
     rfl
   refine ⟨C'.subscheme, C'.subschemeι, inferInstance, L₁,
     E.hom ≫ (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X'.sheaf).flip.obj M).map
@@ -544,13 +546,13 @@ theorem pointIdealTwistStep_holds (L : X'.Modules) [hLi : Stacks.Ample.IsInverti
     have key := cohomologyOverFieldZeroEquivSections_cohomologyOverFieldMap K f'
       ((modulePullbackPushforwardAdjunction C'.subschemeι.toLRSHom.toShHom).unit.app M)
       ((cohomologyOverFieldZeroEquivSections K f' M).symm s)
-    exact ((congrArg (fun t => (Scheme.Modules.Hom.app
+    exact ((congrArg (fun t => (AlgebraicGeometry.Scheme.Modules.Hom.app
             ((modulePullbackPushforwardAdjunction C'.subschemeι.toLRSHom.toShHom).unit.app M) ⊤) t)
           (Equiv.apply_symm_apply (cohomologyOverFieldZeroEquivSections K f' M) s).symm).trans
         (key.symm.trans
           ((congrArg (cohomologyOverFieldZeroEquivSections K f'
-              ((Scheme.Modules.pushforward C'.subschemeι).obj
-                ((Scheme.Modules.pullback C'.subschemeι).obj M))) hc).trans
+              ((AlgebraicGeometry.Scheme.Modules.pushforward C'.subschemeι).obj
+                ((AlgebraicGeometry.Scheme.Modules.pullback C'.subschemeι).obj M))) hc).trans
             (cohomologyOverFieldZeroEquivSections_zero K f' _))))
 
 end BaseChange
@@ -558,3 +560,4 @@ end BaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

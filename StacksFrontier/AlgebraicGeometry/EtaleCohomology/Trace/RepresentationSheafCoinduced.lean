@@ -51,40 +51,40 @@ universe u
 
 namespace AlgebraicGeometry
 
-attribute [local instance] compactSpace_etaleFundamentalGroup
+attribute [local instance] Stacks.AlgebraicGeometry.compactSpace_etaleFundamentalGroup
 
-variable (B : BigEtaleSite.{u}) {X V : B.Scheme} (φ : V ⟶ X) [ConnectedSpace X.obj]
-  [ConnectedSpace V.obj] (Λ : Type) [Ring Λ] [Finite Λ] (v : GeometricPoint V.obj)
-  (H : OpenSubgroup (EtaleFundamentalGroup X.obj (v.map φ.hom)))
-  (hφ : ∀ g, etaleFundamentalGroupMap φ.hom v g ∈ H)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X V : B.Scheme} (φ : V ⟶ X) [ConnectedSpace X.obj]
+  [ConnectedSpace V.obj] (Λ : Type) [Ring Λ] [Finite Λ] (v : Stacks.AlgebraicGeometry.GeometricPoint V.obj)
+  (H : OpenSubgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj (v.map φ.hom)))
+  (hφ : ∀ g, Stacks.AlgebraicGeometry.etaleFundamentalGroupMap φ.hom v g ∈ H)
 
 /-- **Evaluation at the trivial coset**, `res (Coind_H M) ⟶ res M`, as a natural transformation
 of functors to the representations of `π₁(V, v)`, for `H` containing the image of `π₁(V, v)`. -/
-def finiteTypeContinuousModuleCoindEvalNatTrans :
+def _root_.Stacks.AlgebraicGeometry.finiteTypeContinuousModuleCoindEvalNatTrans :
     finiteTypeContinuousModuleCoind Λ H ⋙
-        finiteTypeContinuousModuleRes Λ (etaleFundamentalGroupMap φ.hom v) ⟶
-      finiteTypeContinuousModuleRes Λ (etaleFundamentalGroupMap φ.hom v) where
-  app M := finiteTypeContinuousModuleCoindEval Λ H (etaleFundamentalGroupMap φ.hom v) hφ M
+        finiteTypeContinuousModuleRes Λ (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap φ.hom v) ⟶
+      finiteTypeContinuousModuleRes Λ (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap φ.hom v) where
+  app M := finiteTypeContinuousModuleCoindEval Λ H (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap φ.hom v) hφ M
   naturality _ _ a :=
-    finiteTypeContinuousModuleCoindEval_naturality Λ H (etaleFundamentalGroupMap φ.hom v) hφ a
+    finiteTypeContinuousModuleCoindEval_naturality Λ H (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap φ.hom v) hφ a
 
 /-- **`φ^* ℱ_{Coind_H M} ⟶ φ^* ℱ_M`**: through Tag 0DV6 (`φ^* ℱ_ρ ≅ ℱ_{res ρ}`), the sheaf of the
 evaluation at the trivial coset `res (Coind_H M) ⟶ res M`. -/
-def representationSheafCoindEval :
-    finiteTypeContinuousModuleCoind Λ H ⋙ representationSheaf B X (v.map φ.hom) Λ ⋙
+def _root_.Stacks.AlgebraicGeometry.representationSheafCoindEval :
+    finiteTypeContinuousModuleCoind Λ H ⋙ Stacks.AlgebraicGeometry.representationSheaf B X (v.map φ.hom) Λ ⋙
         etaleModuleInverseImage.{u, 0} Λ φ.hom ⟶
-      representationSheaf B X (v.map φ.hom) Λ ⋙ etaleModuleInverseImage.{u, 0} Λ φ.hom where
-  app M := (representationSheafPullbackIso B φ Λ v).hom.app
+      Stacks.AlgebraicGeometry.representationSheaf B X (v.map φ.hom) Λ ⋙ etaleModuleInverseImage.{u, 0} Λ φ.hom where
+  app M := (Stacks.AlgebraicGeometry.representationSheafPullbackIso B φ Λ v).hom.app
       ((finiteTypeContinuousModuleCoind Λ H).obj M) ≫
-    (representationSheaf B V v Λ).map
-      (finiteTypeContinuousModuleCoindEval Λ H (etaleFundamentalGroupMap φ.hom v) hφ M) ≫
-    (representationSheafPullbackIso B φ Λ v).inv.app M
+    (Stacks.AlgebraicGeometry.representationSheaf B V v Λ).map
+      (finiteTypeContinuousModuleCoindEval Λ H (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap φ.hom v) hφ M) ≫
+    (Stacks.AlgebraicGeometry.representationSheafPullbackIso B φ Λ v).inv.app M
   naturality M M' a := by
-    have h1 := (representationSheafPullbackIso B φ Λ v).hom.naturality
+    have h1 := (Stacks.AlgebraicGeometry.representationSheafPullbackIso B φ Λ v).hom.naturality
       ((finiteTypeContinuousModuleCoind Λ H).map a)
-    have h2 := (representationSheafPullbackIso B φ Λ v).inv.naturality a
-    have h3 := congrArg (representationSheaf B V v Λ).map
-      (finiteTypeContinuousModuleCoindEval_naturality Λ H (etaleFundamentalGroupMap φ.hom v) hφ a)
+    have h2 := (Stacks.AlgebraicGeometry.representationSheafPullbackIso B φ Λ v).inv.naturality a
+    have h3 := congrArg (Stacks.AlgebraicGeometry.representationSheaf B V v Λ).map
+      (finiteTypeContinuousModuleCoindEval_naturality Λ H (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap φ.hom v) hφ a)
     rw [Functor.map_comp, Functor.map_comp] at h3
     dsimp only [Functor.comp_map, Functor.comp_obj] at h1 h2 ⊢
     rw [reassoc_of% h1, reassoc_of% h3, h2]
@@ -92,82 +92,82 @@ def representationSheafCoindEval :
 
 /-- **The comparison `ℱ_{Coind_H M} ⟶ φ_* φ^* ℱ_M`**, adjoint under `φ^* ⊣ φ_*` to
 `AlgebraicGeometry.representationSheafCoindEval`. -/
-def representationSheafCoindComparison :
-    finiteTypeContinuousModuleCoind Λ H ⋙ representationSheaf B X (v.map φ.hom) Λ ⟶
-      representationSheaf B X (v.map φ.hom) Λ ⋙ etaleModuleInverseImage.{u, 0} Λ φ.hom ⋙
+def _root_.Stacks.AlgebraicGeometry.representationSheafCoindComparison :
+    finiteTypeContinuousModuleCoind Λ H ⋙ Stacks.AlgebraicGeometry.representationSheaf B X (v.map φ.hom) Λ ⟶
+      Stacks.AlgebraicGeometry.representationSheaf B X (v.map φ.hom) Λ ⋙ etaleModuleInverseImage.{u, 0} Λ φ.hom ⋙
         etaleModuleDirectImage.{u, 0} Λ φ.hom where
   app M := (etaleModuleInverseImageAdj.{u, 0} Λ φ.hom).homEquiv _ _
-    ((representationSheafCoindEval B φ Λ v H hφ).app M)
+    ((Stacks.AlgebraicGeometry.representationSheafCoindEval B φ Λ v H hφ).app M)
   naturality M M' a := by
     dsimp only [Functor.comp_map, Functor.comp_obj]
     rw [← Adjunction.homEquiv_naturality_left, ← Adjunction.homEquiv_naturality_right]
-    exact congrArg _ ((representationSheafCoindEval B φ Λ v H hφ).naturality a)
+    exact congrArg _ ((Stacks.AlgebraicGeometry.representationSheafCoindEval B φ Λ v H hφ).naturality a)
 
 /-- The component of `AlgebraicGeometry.representationSheafCoindComparison` at `M` is the adjoint
 under `φ^* ⊣ φ_*` of the component of `AlgebraicGeometry.representationSheafCoindEval`. -/
-lemma representationSheafCoindComparison_app
+lemma _root_.Stacks.AlgebraicGeometry.representationSheafCoindComparison_app
     (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ
-        (EtaleFundamentalGroup X.obj (v.map φ.hom))) :
-    (representationSheafCoindComparison B φ Λ v H hφ).app M =
+        (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj (v.map φ.hom))) :
+    (Stacks.AlgebraicGeometry.representationSheafCoindComparison B φ Λ v H hφ).app M =
       (etaleModuleInverseImageAdj.{u, 0} Λ φ.hom).homEquiv _ _
-        ((representationSheafCoindEval B φ Λ v H hφ).app M) :=
+        ((Stacks.AlgebraicGeometry.representationSheafCoindEval B φ Λ v H hφ).app M) :=
   rfl
 
 /-- Under the adjunction, `ℱ_a` followed by the comparison is `φ^* ℱ_a` followed by the
 evaluation. -/
-lemma homEquiv_symm_map_comp_representationSheafCoindComparison
-    {Q M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
+lemma _root_.Stacks.AlgebraicGeometry.homEquiv_symm_map_comp_representationSheafCoindComparison
+    {Q M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
         (v.map φ.hom))}
     (a : Q ⟶ (finiteTypeContinuousModuleCoind Λ H).obj M) :
     ((etaleModuleInverseImageAdj.{u, 0} Λ φ.hom).homEquiv _ _).symm
-        ((representationSheaf B X (v.map φ.hom) Λ).map a ≫
-          (representationSheafCoindComparison B φ Λ v H hφ).app M) =
-      (representationSheafPullbackIso B φ Λ v).hom.app Q ≫
-        (representationSheaf B V v Λ).map
-          ((finiteTypeContinuousModuleRes Λ (etaleFundamentalGroupMap φ.hom v)).map a ≫
-            finiteTypeContinuousModuleCoindEval Λ H (etaleFundamentalGroupMap φ.hom v) hφ M) ≫
-        (representationSheafPullbackIso B φ Λ v).inv.app M := by
-  rw [representationSheafCoindComparison_app, Adjunction.homEquiv_naturality_left_symm]
+        ((Stacks.AlgebraicGeometry.representationSheaf B X (v.map φ.hom) Λ).map a ≫
+          (Stacks.AlgebraicGeometry.representationSheafCoindComparison B φ Λ v H hφ).app M) =
+      (Stacks.AlgebraicGeometry.representationSheafPullbackIso B φ Λ v).hom.app Q ≫
+        (Stacks.AlgebraicGeometry.representationSheaf B V v Λ).map
+          ((finiteTypeContinuousModuleRes Λ (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap φ.hom v)).map a ≫
+            finiteTypeContinuousModuleCoindEval Λ H (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap φ.hom v) hφ M) ≫
+        (Stacks.AlgebraicGeometry.representationSheafPullbackIso B φ Λ v).inv.app M := by
+  rw [Stacks.AlgebraicGeometry.representationSheafCoindComparison_app, Adjunction.homEquiv_naturality_left_symm]
   refine (congrArg _ (((etaleModuleInverseImageAdj.{u, 0} Λ φ.hom).homEquiv _ _).symm_apply_apply
     _)).trans ?_
-  dsimp only [representationSheafCoindEval]
-  have hn := (representationSheafPullbackIso B φ Λ v).hom.naturality a
+  dsimp only [Stacks.AlgebraicGeometry.representationSheafCoindEval]
+  have hn := (Stacks.AlgebraicGeometry.representationSheafPullbackIso B φ Λ v).hom.naturality a
   dsimp only [Functor.comp_map, Functor.comp_obj] at hn
   rw [reassoc_of% hn, Functor.map_comp_assoc]
 
 /-- **The unit of `φ^* ⊣ φ_*` is `ℱ` of the constant functions followed by the comparison**:
 `ℱ_M ⟶ ℱ_{Coind_H M} ⟶ φ_* φ^* ℱ_M` is the unit. -/
-theorem representationSheafCoindUnit_comp_comparison
+theorem _root_.Stacks.AlgebraicGeometry.representationSheafCoindUnit_comp_comparison
     (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ
-        (EtaleFundamentalGroup X.obj (v.map φ.hom))) :
-    (representationSheaf B X (v.map φ.hom) Λ).map (finiteTypeContinuousModuleCoindUnit Λ H M) ≫
-        (representationSheafCoindComparison B φ Λ v H hφ).app M =
+        (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj (v.map φ.hom))) :
+    (Stacks.AlgebraicGeometry.representationSheaf B X (v.map φ.hom) Λ).map (finiteTypeContinuousModuleCoindUnit Λ H M) ≫
+        (Stacks.AlgebraicGeometry.representationSheafCoindComparison B φ Λ v H hφ).app M =
       (etaleModuleInverseImageAdj.{u, 0} Λ φ.hom).unit.app
-        ((representationSheaf B X (v.map φ.hom) Λ).obj M) := by
+        ((Stacks.AlgebraicGeometry.representationSheaf B X (v.map φ.hom) Λ).obj M) := by
   rw [← Adjunction.homEquiv_id, ← Equiv.symm_apply_eq,
-    homEquiv_symm_map_comp_representationSheafCoindComparison,
+    Stacks.AlgebraicGeometry.homEquiv_symm_map_comp_representationSheafCoindComparison,
     finiteTypeContinuousModuleCoindUnit_comp_eval, CategoryTheory.Functor.map_id]
-  exact (congrArg ((representationSheafPullbackIso B φ Λ v).hom.app M ≫ ·)
-    (Category.id_comp _)).trans ((representationSheafPullbackIso B φ Λ v).hom_inv_id_app M)
+  exact (congrArg ((Stacks.AlgebraicGeometry.representationSheafPullbackIso B φ Λ v).hom.app M ≫ ·)
+    (Category.id_comp _)).trans ((Stacks.AlgebraicGeometry.representationSheafPullbackIso B φ Λ v).hom_inv_id_app M)
 
-variable (hH : ∀ h ∈ H, ∃ g, etaleFundamentalGroupMap φ.hom v g = h)
+variable (hH : ∀ h ∈ H, ∃ g, Stacks.AlgebraicGeometry.etaleFundamentalGroupMap φ.hom v g = h)
 
 include hH in
 /-- **The comparison `ℱ_{Coind_H M} ⟶ φ_* φ^* ℱ_M` is an isomorphism** when `H` is the image of
 `π₁(V, v)`, for `φ` finite étale. -/
-theorem isIso_representationSheafCoindComparison_app [IsFinite φ.hom] [Etale φ.hom]
+theorem _root_.Stacks.AlgebraicGeometry.isIso_representationSheafCoindComparison_app [IsFinite φ.hom] [Etale φ.hom]
     (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ
-        (EtaleFundamentalGroup X.obj (v.map φ.hom))) :
-    IsIso ((representationSheafCoindComparison B φ Λ v H hφ).app M) := by
+        (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj (v.map φ.hom))) :
+    IsIso ((Stacks.AlgebraicGeometry.representationSheafCoindComparison B φ Λ v H hφ).app M) := by
   let x := v.map φ.hom
-  let F := representationSheaf B X x Λ
-  let FV := representationSheaf B V v Λ
+  let F := Stacks.AlgebraicGeometry.representationSheaf B X x Λ
+  let FV := Stacks.AlgebraicGeometry.representationSheaf B V v Λ
   let A := etaleModuleInverseImageAdj.{u, 0} Λ φ.hom
-  let P := representationSheafPullbackIso B φ Λ v
-  let E := finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x Λ
-  let β := representationSheafIsoFiniteTypeLocallyConstant B X x Λ
-  let hFF := representationSheafFullyFaithful B X x Λ
-  let hFFV := representationSheafFullyFaithful B V v Λ
+  let P := Stacks.AlgebraicGeometry.representationSheafPullbackIso B φ Λ v
+  let E := Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x Λ
+  let β := Stacks.AlgebraicGeometry.representationSheafIsoFiniteTypeLocallyConstant B X x Λ
+  let hFF := Stacks.AlgebraicGeometry.representationSheafFullyFaithful B X x Λ
+  let hFFV := Stacks.AlgebraicGeometry.representationSheafFullyFaithful B V v Λ
   let FM := F.obj M
   have hFM : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ X.obj.smallEtaleTopology FM :=
     ObjectProperty.prop_of_iso
@@ -180,12 +180,12 @@ theorem isIso_representationSheafCoindComparison_app [IsFinite φ.hom] [Etale φ
       isFiniteTypeLocallyConstant_directImage_inverseImage Λ φ.hom FM hFM⟩
   let N := E.functor.obj T'
   let θ : F.obj N ≅ T'.obj := β.app N ≪≫ (ObjectProperty.ι _).mapIso (E.unitIso.app T').symm
-  let c := (representationSheafCoindComparison B φ Λ v H hφ).app M
+  let c := (Stacks.AlgebraicGeometry.representationSheafCoindComparison B φ Λ v H hφ).app M
   let g := hFF.preimage (c ≫ θ.inv)
   have hc : F.map g ≫ θ.hom = c := by
     rw [hFF.map_preimage, Category.assoc, Iso.inv_hom_id, Category.comp_id]
-  let res := finiteTypeContinuousModuleRes Λ (etaleFundamentalGroupMap φ.hom v)
-  let ev := finiteTypeContinuousModuleCoindEval Λ H (etaleFundamentalGroupMap φ.hom v) hφ M
+  let res := finiteTypeContinuousModuleRes Λ (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap φ.hom v)
+  let ev := finiteTypeContinuousModuleCoindEval Λ H (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap φ.hom v) hφ M
   suffices hgi : IsIso g by
     change IsIso c
     rw [← hc]
@@ -206,7 +206,7 @@ theorem isIso_representationSheafCoindComparison_app [IsFinite φ.hom] [Etale φ
     P.hom.app Q ≫ FV.map (res.map a ≫ ev) ≫ P.inv.app M
   have hfrob : Function.Bijective frob := by
     have h1 := bijective_finiteTypeContinuousModuleCoindEval_comp Λ H
-      (etaleFundamentalGroupMap φ.hom v) hφ hH Q M
+      (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap φ.hom v) hφ hH Q M
     have h2 : Function.Bijective (fun t : res.obj Q ⟶ res.obj M ↦ FV.map t) :=
       hFFV.map_bijective (res.obj Q) (res.obj M)
     have h3 : Function.Bijective (fun t : FV.obj (res.obj Q) ⟶ FV.obj (res.obj M) ↦
@@ -218,7 +218,7 @@ theorem isIso_representationSheafCoindComparison_app [IsFinite φ.hom] [Etale φ
     have h1 : F.map (a ≫ g) ≫ θ.hom = F.map a ≫ c := by
       rw [Functor.map_comp, Category.assoc, hc]
     exact (congrArg (A.homEquiv _ _).symm h1).trans
-      (homEquiv_symm_map_comp_representationSheafCoindComparison B φ Λ v H hφ a)
+      (Stacks.AlgebraicGeometry.homEquiv_symm_map_comp_representationSheafCoindComparison B φ Λ v H hφ a)
   exact ⟨fun a a' h ↦ hfrob.1 ((hcomp a).symm.trans ((congrArg Ψ h).trans (hcomp a'))),
     fun b ↦ (hfrob.2 (Ψ b)).imp fun a ha ↦ hΨ ((hcomp a).trans ha)⟩
 
@@ -226,20 +226,20 @@ theorem isIso_representationSheafCoindComparison_app [IsFinite φ.hom] [Etale φ
 of connected schemes, a geometric point `v` of `V` and `H` the image of `π₁(V, v)` in
 `π₁(X, φ(v))`, the sheaf of the coinduced module `Coind_H M = (π₁(X, φ(v)) ⧸ H → M)` is the direct
 image of the inverse image of `ℱ_M`. -/
-def representationSheafCoindIso [IsFinite φ.hom] [Etale φ.hom] :
-    finiteTypeContinuousModuleCoind Λ H ⋙ representationSheaf B X (v.map φ.hom) Λ ≅
-      representationSheaf B X (v.map φ.hom) Λ ⋙ etaleModuleInverseImage.{u, 0} Λ φ.hom ⋙
+def _root_.Stacks.AlgebraicGeometry.representationSheafCoindIso [IsFinite φ.hom] [Etale φ.hom] :
+    finiteTypeContinuousModuleCoind Λ H ⋙ Stacks.AlgebraicGeometry.representationSheaf B X (v.map φ.hom) Λ ≅
+      Stacks.AlgebraicGeometry.representationSheaf B X (v.map φ.hom) Λ ⋙ etaleModuleInverseImage.{u, 0} Λ φ.hom ⋙
         etaleModuleDirectImage.{u, 0} Λ φ.hom :=
-  haveI : ∀ M, IsIso ((representationSheafCoindComparison B φ Λ v H hφ).app M) :=
-    isIso_representationSheafCoindComparison_app B φ Λ v H hφ hH
-  haveI := NatIso.isIso_of_isIso_app (representationSheafCoindComparison B φ Λ v H hφ)
-  asIso (representationSheafCoindComparison B φ Λ v H hφ)
+  haveI : ∀ M, IsIso ((Stacks.AlgebraicGeometry.representationSheafCoindComparison B φ Λ v H hφ).app M) :=
+    Stacks.AlgebraicGeometry.isIso_representationSheafCoindComparison_app B φ Λ v H hφ hH
+  haveI := NatIso.isIso_of_isIso_app (Stacks.AlgebraicGeometry.representationSheafCoindComparison B φ Λ v H hφ)
+  asIso (Stacks.AlgebraicGeometry.representationSheafCoindComparison B φ Λ v H hφ)
 
 /-- The forward map of `AlgebraicGeometry.representationSheafCoindIso` is
 `AlgebraicGeometry.representationSheafCoindComparison`. -/
-lemma representationSheafCoindIso_hom [IsFinite φ.hom] [Etale φ.hom] :
-    (representationSheafCoindIso B φ Λ v H hφ hH).hom =
-      representationSheafCoindComparison B φ Λ v H hφ :=
+lemma _root_.Stacks.AlgebraicGeometry.representationSheafCoindIso_hom [IsFinite φ.hom] [Etale φ.hom] :
+    (Stacks.AlgebraicGeometry.representationSheafCoindIso B φ Λ v H hφ hH).hom =
+      Stacks.AlgebraicGeometry.representationSheafCoindComparison B φ Λ v H hφ :=
   rfl
 
 end AlgebraicGeometry

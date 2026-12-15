@@ -46,6 +46,7 @@ is a morphism over `S'` (`square_pullback_eq`).
 * [Stacks Project, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -58,7 +59,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -94,14 +95,14 @@ abbrev dominationChain (G : Sheaf (smallTopology S) (Type (u + 1))) (V : S'.X.Op
 
 /-- **The lower route `f_Zar ∘ τ_{X/S}` of the square of [Stacks, Tag 07MS]**, as a morphism of
 ringed topoi `((X/S)_cris, 𝒪_{X/S}) ⟶ (S'_Zar, 𝒪_{S'})`. -/
-abbrev squareLower : RingedToposHom (crisRingedTopos S) (zariskiRingedTopos S'.S.scheme) :=
-  RingedToposHom.comp (X := crisRingedTopos S) (Y := zariskiRingedTopos S.S.scheme)
+abbrev squareLower : AlgebraicGeometry.RingedToposHom (crisRingedTopos S) (zariskiRingedTopos S'.S.scheme) :=
+  AlgebraicGeometry.RingedToposHom.comp (X := crisRingedTopos S) (Y := zariskiRingedTopos S.S.scheme)
     (Z := zariskiRingedTopos S'.S.scheme) (zariskiRingedHom f.hom) (structureRingedHom S)
 
 /-- **The upper route `τ_{X'/S'} ∘ f_cris` of the square of [Stacks, Tag 07MS]**, as a morphism of
 ringed topoi `((X/S)_cris, 𝒪_{X/S}) ⟶ (S'_Zar, 𝒪_{S'})`. -/
-abbrev squareUpper : RingedToposHom (crisRingedTopos S) (zariskiRingedTopos S'.S.scheme) :=
-  RingedToposHom.comp (X := crisRingedTopos S) (Y := crisRingedTopos S')
+abbrev squareUpper : AlgebraicGeometry.RingedToposHom (crisRingedTopos S) (zariskiRingedTopos S'.S.scheme) :=
+  AlgebraicGeometry.RingedToposHom.comp (X := crisRingedTopos S) (Y := crisRingedTopos S')
     (Z := zariskiRingedTopos S'.S.scheme) (structureRingedHom S') (crisRingedHomComp f g h)
 
 /-- **The object of `Cris(X/S)` of a dominating pair over `X'_{V'}` lies over `X_{f⁻¹V'}`.**  Its
@@ -122,9 +123,9 @@ theorem dominationPairs_le_base_preimage (V' : S'.S.scheme.Opens)
 
 /-- The structure map of `f_Zar` on sections over `V'` is `f^♯`, its sections raised. -/
 theorem zariskiRingedHom_forgetFSharp_app {Z Z' : Scheme.{u}} (φ : Z ⟶ Z') (V' : Z'.Opens) :
-    (RingedToposHom.forgetFSharp (zariskiRingedHom φ)).hom.app (op V') =
+    (AlgebraicGeometry.RingedToposHom.forgetFSharp (zariskiRingedHom φ)).hom.app (op V') =
       (CategoryTheory.forget CommRingCat.{u + 1}).map
-        (SheafOfModules.commRingCatULift.{u, u + 1}.map (φ.app V')) :=
+        (AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}.map (φ.app V')) :=
   rfl
 
 /-- **The lower route of the square on sections.**  The structure map of
@@ -133,11 +134,11 @@ theorem zariskiRingedHom_forgetFSharp_app {Z Z' : Scheme.{u}} (φ : Z ⟶ Z') (V
 theorem squareLower_chain (V' : S'.S.scheme.Opens)
     (e : StructuredArrow (op ((Opens.map (sourceToBase S').base).obj V'))
       (dominationToOpens S S' f g h)) :
-    (RingedToposHom.forgetFSharp (squareLower f)).hom.app (op V') ≫
+    (AlgebraicGeometry.RingedToposHom.forgetFSharp (squareLower f)).hom.app (op V') ≫
       ((structureSquarePushforwardIso f g h).hom.app (crisStructureSet S)).hom.app (op V') ≫
         dominationChain f g h (crisStructureSet S) _ e =
     (CategoryTheory.forget CommRingCat.{u + 1}).map
-      (SheafOfModules.commRingCatULift.{u, u + 1}.map (f.hom.app V' ≫
+      (AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}.map (f.hom.app V' ≫
         e.right.right.unop.obj.toBase.hom.appLE (f.hom ⁻¹ᵁ V') ⊤
           (top_le_toBase_preimage (dominationPairs_le_base_preimage f g h V' e)))) := by
   have hcell := crisZariskiCell_app_hom_app_comp_ranCounitCoeff S S' f g h (Type (u + 1))
@@ -170,7 +171,7 @@ theorem squareLower_chain (V' : S'.S.scheme.Opens)
         ((crisZariskiCellCoeff S S' f g h (Type (u + 1))).app (crisStructureSet S)).hom.app
           (op ((Opens.map (sourceToBase S').base).obj V')) := rfl
   have hcomp := congrArg (fun φ ↦ φ.hom.app (op V'))
-    (RingedToposHom.forgetFSharp_comp (zariskiRingedHom f.hom) (structureRingedHom S))
+    (AlgebraicGeometry.RingedToposHom.forgetFSharp_comp (zariskiRingedHom f.hom) (structureRingedHom S))
   have hres : (S.forgetToOpens.op.ran.obj (crisStructureSet S).obj).map
         ((structureSquareOpensIso f g h).inv.app V').op ≫
       (S.forgetToOpens.op.ran.obj (crisStructureSet S).obj).map
@@ -191,7 +192,7 @@ theorem squareLower_chain (V' : S'.S.scheme.Opens)
         (homOfLE (dominationPairs_le_base_preimage f g h V' e)).op ≫
       (S.forgetToOpens.op.ranCounit.app (crisStructureSet S).obj).app (op (unop e.right.right)) =
       (CategoryTheory.forget CommRingCat.{u + 1}).map
-        (SheafOfModules.commRingCatULift.{u, u + 1}.map (f.hom.app V' ≫
+        (AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}.map (f.hom.app V' ≫
           e.right.right.unop.obj.toBase.hom.appLE (f.hom ⁻¹ᵁ V') ⊤
             (top_le_toBase_preimage (dominationPairs_le_base_preimage f g h V' e)))) := by
     refine (congrArg (· ≫ _) hcomp).trans ?_
@@ -206,10 +207,10 @@ functions along `T_A ⟶ T_{A'} ⟶ S'`. -/
 theorem squareUpper_chain (V' : S'.S.scheme.Opens)
     (e : StructuredArrow (op ((Opens.map (sourceToBase S').base).obj V'))
       (dominationToOpens S S' f g h)) :
-    (RingedToposHom.forgetFSharp (squareUpper f g h)).hom.app (op V') ≫
+    (AlgebraicGeometry.RingedToposHom.forgetFSharp (squareUpper f g h)).hom.app (op V') ≫
         dominationChain f g h (crisStructureSet S) _ e =
     (CategoryTheory.forget CommRingCat.{u + 1}).map
-      (SheafOfModules.commRingCatULift.{u, u + 1}.map (e.right.left.unop.obj.toBase.hom.appLE V' ⊤
+      (AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}.map (e.right.left.unop.obj.toBase.hom.appLE V' ⊤
           (top_le_toBase_preimage (leOfHom e.hom.unop)) ≫
         e.right.hom.unop.targetHom.hom.appTop)) := by
   -- `H` is the presheaf underlying `f_{cris, *}𝒪_{X/S}`, spelled as in `dominationChain`
@@ -217,20 +218,20 @@ theorem squareUpper_chain (V' : S'.S.scheme.Opens)
     (S.changeBase S' f g h).op.ran.obj ((CrystallineThickening.ι S).op.ran.obj
       (crisStructureSet S).obj)
   let ψ : (crisStructureSet S').obj ⟶ H :=
-    (RingedToposHom.forgetFSharp (crisRingedHomComp f g h)).hom
+    (AlgebraicGeometry.RingedToposHom.forgetFSharp (crisRingedHomComp f g h)).hom
   let τ' : (zariskiRingedTopos S'.S.scheme).forgetRing.obj (zariskiRingedTopos S'.S.scheme).O ⟶
       ((structureToposMorphism S').pushforward.obj (crisStructureSet S')) :=
-    RingedToposHom.forgetFSharp (structureRingedHom S')
-  have hcomp : (RingedToposHom.forgetFSharp (squareUpper f g h)).hom.app (op V') =
+    AlgebraicGeometry.RingedToposHom.forgetFSharp (structureRingedHom S')
+  have hcomp : (AlgebraicGeometry.RingedToposHom.forgetFSharp (squareUpper f g h)).hom.app (op V') =
       τ'.hom.app (op V') ≫ ((forgetToOpens S').op.ran.map ψ).app
         (op ((Opens.map (sourceToBase S').base).obj V')) :=
     congrArg (fun φ ↦ φ.hom.app (op V'))
-      (RingedToposHom.forgetFSharp_comp (structureRingedHom S') (crisRingedHomComp f g h))
+      (AlgebraicGeometry.RingedToposHom.forgetFSharp_comp (structureRingedHom S') (crisRingedHomComp f g h))
   have hτ : τ'.hom.app (op V') ≫
       ((forgetToOpens S').op.ran.obj (crisStructureSet S').obj).map e.hom ≫
         ((forgetToOpens S').op.ranCounit.app (crisStructureSet S').obj).app e.right.left =
       (CategoryTheory.forget CommRingCat.{u + 1}).map
-        (SheafOfModules.commRingCatULift.{u, u + 1}.map
+        (AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}.map
           (e.right.left.unop.obj.toBase.hom.appLE V' ⊤
             (top_le_toBase_preimage (leOfHom e.hom.unop)))) := by
     have he : e.hom = (homOfLE (leOfHom e.hom.unop)).op := Subsingleton.elim _ _
@@ -329,7 +330,7 @@ which the structure morphisms of the small crystalline site land, and it is reco
   power bases f and every g : X ⟶ Y over the closed fibres; the remark's printed bottom corners
   Sh((Sch/S)_Zar) are a typo for the small Zariski topoi Sh(S_Zar) in which τ lands (errata.md)"]
 def structureSquareTwoIso :
-    RingedToposHom.TwoIso (A := crisRingedTopos S) (B := zariskiRingedTopos S'.S.scheme)
+    AlgebraicGeometry.RingedToposHom.TwoIso (A := crisRingedTopos S) (B := zariskiRingedTopos S'.S.scheme)
       (squareLower f) (squareUpper f g h) where
   e := structureSquarePushforwardIso f g h
   commutes := by
@@ -346,3 +347,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

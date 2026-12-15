@@ -118,9 +118,10 @@ compatibility of `φ` with it.
 * [Stacks Project, Tag 07PS](https://stacks.math.columbia.edu/tag/07PS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing AdicCompletion
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.IsLocalRing _root_.AdicCompletion
 
 universe u
 
@@ -128,8 +129,8 @@ namespace StacksDraft.ArtinApproximation
 
 /-- The map of stalks induced at a point, with no transport, is the stalk map. -/
 private theorem stalkHomAt_rfl_eq_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
-    f.stalkHomAt (rfl : f x = f x) = (f.stalkMap x).hom := by
-  simp [Scheme.Hom.stalkHomAt]
+    (AlgebraicGeometry.Scheme.Hom.stalkHomAt f (rfl : f x = f x)) = (f.stalkMap x).hom := by
+  simp [AlgebraicGeometry.Scheme.Hom.stalkHomAt]
 
 /-- The local homomorphism attached to the morphism `Spec.map ρ ≫ fromSpecStalk x` is `ρ`. -/
 private theorem stalkCongr_comp_stalkClosedPointTo_specMap {X : Scheme.{u}} {x : X}
@@ -169,17 +170,17 @@ theorem exists_point_stalkHom_pullback {S A B : Scheme.{u}} (a : A ⟶ S) (b : B
     (R : Type u) [CommRing R] [IsLocalRing R]
     (α : A.presheaf.stalk p →+* R) (β : B.presheaf.stalk q →+* R)
     [IsLocalHom α] [IsLocalHom β]
-    (hab : α.comp (a.stalkHomAt hp) = β.comp (b.stalkHomAt hq)) :
+    (hab : α.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt a hp)) = β.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt b hq))) :
     ∃ (z : (pullback a b : Scheme.{u})) (hz₁ : pullback.fst a b z = p)
       (hz₂ : pullback.snd a b z = q)
       (γ : (pullback a b : Scheme.{u}).presheaf.stalk z →+* R),
-      IsLocalHom γ ∧ γ.comp ((pullback.fst a b).stalkHomAt hz₁) = α ∧
-        γ.comp ((pullback.snd a b).stalkHomAt hz₂) = β := by
+      IsLocalHom γ ∧ γ.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt (pullback.fst a b) hz₁)) = α ∧
+        γ.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt (pullback.snd a b) hz₂)) = β := by
   -- The canonical morphism out of the spectrum of a local ring, read through the map of local
   -- rings it induces.
   have hfsc : ∀ (A' B' : Scheme.{u}) (k : A' ⟶ B') (a' : A') (b' : B') (h : k a' = b'),
       A'.fromSpecStalk a' ≫ k =
-        Spec.map (CommRingCat.ofHom (k.stalkHomAt h)) ≫ B'.fromSpecStalk b' := by
+        Spec.map (CommRingCat.ofHom ((AlgebraicGeometry.Scheme.Hom.stalkHomAt k h))) ≫ B'.fromSpecStalk b' := by
     intro A' B' k a' b' h
     subst h
     rw [stalkHomAt_rfl_eq_stalkMap, CommRingCat.ofHom_hom]
@@ -222,7 +223,7 @@ theorem exists_point_stalkHom_pullback {S A B : Scheme.{u}} (a : A ⟶ S) (b : B
       (ρ : W.presheaf.stalk w ⟶ CommRingCat.of R), IsLocalHom ρ.hom →
       m ≫ k = Spec.map ρ ≫ W.fromSpecStalk w →
       ∀ hk : k (m (closedPoint R)) = w,
-        (Scheme.stalkClosedPointTo m).hom.comp (k.stalkHomAt hk) = ρ.hom := by
+        (Scheme.stalkClosedPointTo m).hom.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt k hk)) = ρ.hom := by
     intro W w k ρ hρ hmk hk
     let := hρ
     have hpt : (Spec.map ρ ≫ W.fromSpecStalk w) (closedPoint R) = w := hcp W w ρ hρ
@@ -262,18 +263,18 @@ theorem exists_elementaryEtaleNeighborhood_approximation_over_base
     (φ : X.presheaf.stalk x →+*
       AdicCompletion (maximalIdeal (Y.presheaf.stalk y)) (Y.presheaf.stalk y))
     (hφ : IsLocalHom φ)
-    (hφbase : φ.comp (fX.stalkHomAt hx) =
+    (hφbase : φ.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt fX hx)) =
       (algebraMap (Y.presheaf.stalk y)
           (AdicCompletion (maximalIdeal (Y.presheaf.stalk y)) (Y.presheaf.stalk y))).comp
-        ((G.stalkHomAt hy).comp (c.stalkHomAt hc))) :
-    ∃ W : EtaleNeighborhood Y y, W.IsElementary ∧
+        (((AlgebraicGeometry.Scheme.Hom.stalkHomAt G hy)).comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt c hc)))) :
+    ∃ W : AlgebraicGeometry.EtaleNeighborhood Y y, W.IsElementary ∧
       ∃ (F : W.scheme ⟶ X) (hF : F W.point = x),
         F ≫ fX = W.toBase ≫ G ≫ c ∧
         ∀ a : X.presheaf.stalk x,
           W.completionMap (φ a) -
               algebraMap (W.scheme.presheaf.stalk W.point)
                 (AdicCompletion (maximalIdeal (W.scheme.presheaf.stalk W.point))
-                  (W.scheme.presheaf.stalk W.point)) (F.stalkHomAt hF a) ∈
+                  (W.scheme.presheaf.stalk W.point)) ((AlgebraicGeometry.Scheme.Hom.stalkHomAt F hF a)) ∈
             Ideal.map
               (algebraMap (W.scheme.presheaf.stalk W.point)
                 (AdicCompletion (maximalIdeal (W.scheme.presheaf.stalk W.point))
@@ -284,19 +285,19 @@ theorem exists_elementaryEtaleNeighborhood_approximation_over_base
   have hφ' : IsLocalHom φ := hφ
   have hr := stalkHomAt_rfl_eq_stalkMap G y
   -- the structure map of the completed local ring of `𝒴` at `y` over `𝒪_{Ŝ, ŝ}`
-  have hlocG : IsLocalHom (G.stalkHomAt (rfl : G y = G y)) := by
+  have hlocG : IsLocalHom ((AlgebraicGeometry.Scheme.Hom.stalkHomAt G (rfl : G y = G y))) := by
     rw [hr]
     infer_instance
   have hlocψ : IsLocalHom ((algebraMap (Y.presheaf.stalk y)
       (AdicCompletion (maximalIdeal (Y.presheaf.stalk y)) (Y.presheaf.stalk y))).comp
-      (G.stalkHomAt (rfl : G y = G y))) := RingHom.isLocalHom_comp _ _
+      ((AlgebraicGeometry.Scheme.Hom.stalkHomAt G (rfl : G y = G y)))) := RingHom.isLocalHom_comp _ _
   -- the extension of `φ` to the base change of `X` along `c`
   obtain ⟨z, hz₁, hz₂, γ, hγloc, hγ₁, hγ₂⟩ :=
     exists_point_stalkHom_pullback fX c hx hc
       (AdicCompletion (maximalIdeal (Y.presheaf.stalk y)) (Y.presheaf.stalk y)) φ
       ((algebraMap (Y.presheaf.stalk y)
         (AdicCompletion (maximalIdeal (Y.presheaf.stalk y)) (Y.presheaf.stalk y))).comp
-        (G.stalkHomAt (rfl : G y = G y)))
+        ((AlgebraicGeometry.Scheme.Hom.stalkHomAt G (rfl : G y = G y))))
       (hφbase.trans (RingHom.comp_assoc _ _ _).symm)
   have := hγloc
   -- Tag 0CAU for `G : 𝒴 ⟶ Ŝ` and the second projection of `X ×_S Ŝ`
@@ -316,7 +317,7 @@ theorem exists_elementaryEtaleNeighborhood_approximation_over_base
   refine ⟨W, hWel, F₀ ≫ pullback.fst fX c, hFx, ?_, fun a => ?_⟩
   · rw [Category.assoc, pullback.condition, ← Category.assoc, hover, Category.assoc]
   · rw [← RingHom.congr_fun hγ₁ a,
-      RingHom.congr_fun (Scheme.Hom.stalkHomAt_comp F₀ (pullback.fst fX c) hF₀ hz₁) a]
+      RingHom.congr_fun (AlgebraicGeometry.Scheme.Hom.stalkHomAt_comp F₀ (pullback.fst fX c) hF₀ hz₁) a]
     exact hcong _
 
 /-- **The map of local rings of the morphism `Spec R ⟶ X` attached to a local homomorphism
@@ -334,12 +335,12 @@ identification on the base side, where the `V` it produces is a `Spec D`. -/
 theorem stalkHomAt_specMap_fromSpecStalk {X : Scheme.{u}} {x : X} {R : CommRingCat.{u}}
     [IsLocalRing R] (ρ : X.presheaf.stalk x ⟶ R) (hρ : IsLocalHom ρ.hom)
     (hpt : (Spec.map ρ ≫ X.fromSpecStalk x) (closedPoint R) = x) :
-    (Spec.map ρ ≫ X.fromSpecStalk x).stalkHomAt hpt =
+    (AlgebraicGeometry.Scheme.Hom.stalkHomAt (Spec.map ρ ≫ X.fromSpecStalk x) hpt) =
       (stalkClosedPointIso R).inv.hom.comp ρ.hom := by
   let := hρ
   have h0 := stalkCongr_comp_stalkClosedPointTo_specMap ρ hρ hpt
   have h0' : ((stalkClosedPointIso R).hom.hom).comp
-      ((Spec.map ρ ≫ X.fromSpecStalk x).stalkHomAt hpt) = ρ.hom := by
+      ((AlgebraicGeometry.Scheme.Hom.stalkHomAt (Spec.map ρ ≫ X.fromSpecStalk x) hpt)) = ρ.hom := by
     rw [← CommRingCat.hom_comp]
     exact congrArg CommRingCat.Hom.hom ((Category.assoc _ _ _).trans h0)
   rw [← h0', ← RingHom.comp_assoc, ← CommRingCat.hom_comp, Iso.hom_inv_id, CommRingCat.hom_id,
@@ -382,17 +383,17 @@ theorem exists_elementaryEtaleNeighborhood_algebraization
       AdicCompletion (maximalIdeal ((pullback g b : Scheme.{u}).presheaf.stalk yσ))
         ((pullback g b : Scheme.{u}).presheaf.stalk yσ))
     (hφ : IsLocalHom φ)
-    (hφbase : φ.comp (fX.stalkHomAt hx) =
+    (hφbase : φ.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt fX hx)) =
       (algebraMap ((pullback g b : Scheme.{u}).presheaf.stalk yσ)
           (AdicCompletion (maximalIdeal ((pullback g b : Scheme.{u}).presheaf.stalk yσ))
             ((pullback g b : Scheme.{u}).presheaf.stalk yσ))).comp
-        (((pullback.snd g b).stalkHomAt hvσ).comp
+        (((AlgebraicGeometry.Scheme.Hom.stalkHomAt (pullback.snd g b) hvσ)).comp
           ((stalkClosedPointIso (CommRingCat.of
                 (AdicCompletion (maximalIdeal (S.presheaf.stalk s))
                   (S.presheaf.stalk s)))).inv.hom.comp
             (algebraMap (S.presheaf.stalk s)
               (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))))) :
-    ∃ W : EtaleNeighborhood (pullback g b : Scheme.{u}) yσ, W.IsElementary ∧
+    ∃ W : AlgebraicGeometry.EtaleNeighborhood (pullback g b : Scheme.{u}) yσ, W.IsElementary ∧
       ∃ (F : W.scheme ⟶ X) (hF : F W.point = x),
         F ≫ fX = W.toBase ≫ pullback.snd g b ≫
             (Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
@@ -402,7 +403,7 @@ theorem exists_elementaryEtaleNeighborhood_algebraization
           W.completionMap (φ a) -
               algebraMap (W.scheme.presheaf.stalk W.point)
                 (AdicCompletion (maximalIdeal (W.scheme.presheaf.stalk W.point))
-                  (W.scheme.presheaf.stalk W.point)) (F.stalkHomAt hF a) ∈
+                  (W.scheme.presheaf.stalk W.point)) ((AlgebraicGeometry.Scheme.Hom.stalkHomAt F hF a)) ∈
             Ideal.map
               (algebraMap (W.scheme.presheaf.stalk W.point)
                 (AdicCompletion (maximalIdeal (W.scheme.presheaf.stalk W.point))
@@ -446,9 +447,9 @@ theorem exists_elementaryEtaleNeighborhood_algebraization
     exact isGRing_of_essFiniteType (isGRing_of_isPrecomplete_maximalIdeal
       (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))
   -- the map of local rings of `Spec 𝒪^∧_{S, s} ⟶ S` is the completion map
-  have hcstalk : (Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
+  have hcstalk : (AlgebraicGeometry.Scheme.Hom.stalkHomAt (Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
         (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))) ≫
-      S.fromSpecStalk s).stalkHomAt hc =
+      S.fromSpecStalk s) hc) =
       (stalkClosedPointIso (CommRingCat.of (AdicCompletion
         (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))).inv.hom.comp
         (algebraMap (S.presheaf.stalk s)
@@ -517,11 +518,11 @@ theorem exists_isAffineOpen_etale_appLE {Z X W : Scheme.{u}} (p : W ⟶ Z) [Etal
             (∀ b : Γ(W, UW), e ((W.presheaf.germ UW w hw).hom b) =
                 algebraMap Γ(W, UW)
                   (Localization.AtPrime (hUW.primeIdealOf ⟨w, hw⟩).asIdeal) b) ∧
-            (∀ c : Γ(Z, UZ), e (p.stalkHomAt hz ((Z.presheaf.germ UZ z hzU).hom c)) =
+            (∀ c : Γ(Z, UZ), e ((AlgebraicGeometry.Scheme.Hom.stalkHomAt p hz ((Z.presheaf.germ UZ z hzU).hom c))) =
                 algebraMap Γ(W, UW)
                   (Localization.AtPrime (hUW.primeIdealOf ⟨w, hw⟩).asIdeal)
                   ((p.appLE UZ UW hWZ).hom c)) ∧
-            (∀ a : Γ(X, UX), e (F.stalkHomAt hx ((X.presheaf.germ UX x hxU).hom a)) =
+            (∀ a : Γ(X, UX), e ((AlgebraicGeometry.Scheme.Hom.stalkHomAt F hx ((X.presheaf.germ UX x hxU).hom a))) =
                 algebraMap Γ(W, UW)
                   (Localization.AtPrime (hUW.primeIdealOf ⟨w, hw⟩).asIdeal)
                   ((F.appLE UX UW hWX).hom a)) := by
@@ -557,7 +558,7 @@ theorem exists_isAffineOpen_etale_appLE {Z X W : Scheme.{u}} (p : W ⟶ Z) [Etal
         (hUW.primeIdealOf ⟨w, hw⟩)) := by
       rw [IsAffineOpen.SpecMap_appLE_fromSpec p hUZ hUW hWZ, hcompW]
       exact IsIso.comp_isIso'
-        ((p.isIso_residueFieldMap_congr (hUW.fromSpec_primeIdealOf ⟨w, hw⟩)).mpr hres)
+        (((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_congr p (hUW.fromSpec_primeIdealOf ⟨w, hw⟩))).mpr hres)
         (hOpenW _)
     rw [hcompZ] at hA
     have : IsIso ((Spec.map (p.appLE UZ UW hWZ)).residueFieldMap
@@ -605,3 +606,4 @@ theorem exists_isAffineOpen_etale_appLE {Z X W : Scheme.{u}} (p : W ⟶ Z) [Etal
 end StacksDraft.ArtinApproximation
 
 end
+end Stacks

@@ -46,9 +46,10 @@ is `CategoryTheory.Sheaf.descendRingHom`.
 * [Stacks Project, Tag 08UC](https://stacks.math.columbia.edu/tag/08UC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal kernelIdeal_le_comap hom_of_comp_eq)
 open Stacks.Sites.FreeAlgebra (underlyingPresheaf freeAlgebraSheaf freeAlgebraSheafDesc
   freeAlgebraSheafVariable freeAlgebraSheafCoefficientMap)
@@ -353,11 +354,11 @@ theorem twist_eq_zero (U : (Opens X.carrier)ᵒᵖ) (x : (pairRing P Q).obj.obj 
 /-- **The morphism `𝒪'₁ ⟶ 𝒪'₂`**: the descent of the twisted homomorphism along the locally
 surjective `φ₁`. -/
 def descendedTwist : P.sheaf ⟶ Q.sheaf :=
-  Sheaf.descendRingHom.{u, u, u} (liftFst P Q) (twist θ) (twist_eq_zero θ hθ)
+  CategoryTheory.Sheaf.descendRingHom.{u, u, u} (liftFst P Q) (twist θ) (twist_eq_zero θ hθ)
 
 /-- The morphism `𝒪'₁ ⟶ 𝒪'₂` composed with `φ₁` is the twisted homomorphism. -/
 theorem liftFst_comp_descendedTwist : liftFst P Q ≫ descendedTwist θ hθ = twist θ :=
-  Sheaf.descendRingHom_comp.{u, u, u} (liftFst P Q) (twist θ) (twist_eq_zero θ hθ)
+  CategoryTheory.Sheaf.descendRingHom_comp.{u, u, u} (liftFst P Q) (twist θ) (twist_eq_zero θ hθ)
 
 /-- The morphism `𝒪'₁ ⟶ 𝒪'₂` sends `φ₁(x)` to `φ₂(x) + D(x)`. -/
 theorem descendedTwist_app (U : (Opens X.carrier)ᵒᵖ) (x : (pairRing P Q).obj.obj U) :
@@ -376,7 +377,7 @@ theorem twist_comp_reduction : twist θ ≫ Q.reduction = pairPresentation P Q :
 
 /-- The morphism `𝒪'₁ ⟶ 𝒪'₂` commutes with the reductions to `𝒪_X`. -/
 theorem descendedTwist_comp_reduction : descendedTwist θ hθ ≫ Q.reduction = P.reduction :=
-  Sheaf.hom_ext_of_isLocallySurjective.{u, u, u} (liftFst P Q) ((Category.assoc _ _ _).symm.trans
+  CategoryTheory.Sheaf.hom_ext_of_isLocallySurjective.{u, u, u} (liftFst P Q) ((Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ Q.reduction) (liftFst_comp_descendedTwist θ hθ)).trans
       ((twist_comp_reduction θ).trans (presentedFst P Q).lift_comp_reduction.symm)))
 
@@ -473,3 +474,4 @@ theorem classMap_injective : Function.Injective (classMap f G) := by
 end AlgebraicGeometry.RingedSpaceThickening.SquareZeroAlgebraExtension
 
 end
+end Stacks

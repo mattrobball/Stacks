@@ -114,11 +114,13 @@ carrying the tag are then stated at `d = Finset.univ.lcm e`, which is what the s
 * [Stacks Project, Tag 01N0](https://stacks.math.columbia.edu/tag/01N0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open DirectSum
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 open Stacks.HomogeneousIdeal
 
@@ -321,3 +323,4 @@ theorem setOf_forall_degreeSection_quotientGradingMk_eq_zero [IsNoetherianRing S
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

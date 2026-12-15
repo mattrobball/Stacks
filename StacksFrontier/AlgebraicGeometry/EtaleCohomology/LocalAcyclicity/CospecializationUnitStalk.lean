@@ -59,10 +59,11 @@ geometric point of `X_s` and `y` its image in `Y`.
 * [Stacks Project, Tag 03PU](https://stacks.math.columbia.edu/tag/03PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -197,7 +198,7 @@ theorem isIso_pullback_cospecializationUnit_of_derivedPushforwardStalkFormula
   have hY := contains_strictHenselizationBaseChange B hS hX f s
   refine isIso_of_forall_isIso_smallEtaleDerivedStalkAb _ fun x => ?_
   -- the stalk of `i⁻¹β` at `x` is the stalk of `β` at the image `y` of `x` (Tag 03Q1)
-  refine (NatIso.isIso_map_iff (Functor.mapDerivedCategoryCompIsoOfCompIso
+  refine (NatIso.isIso_map_iff (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
     (smallEtaleStalkPullbackAbIso (geometricFibreToStrictHenselizationBaseChange B hS f s)
       x.hom)) _).2 ?_
   set y := x.map (geometricFibreToStrictHenselizationBaseChange B hS f s)
@@ -221,8 +222,8 @@ theorem isIso_pullback_cospecializationUnit_of_derivedPushforwardStalkFormula
     · exact Functor.map_isIso _ _
   -- the map of Tag 0GIX from the stalk of `Rh_*` at `y` is an isomorphism (Tag 03Q9)
   have hX₀ := h03Q9 hY h y ((smallEtaleDerivedPullbackAb h).obj M) m
-    ((smallEtalePullbackAb h).isGE_obj_mapDerivedCategory M m
-      ((smallEtalePullbackAb _).isGE_obj_mapDerivedCategory K m hK))
+    ((CategoryTheory.Functor.isGE_obj_mapDerivedCategory (smallEtalePullbackAb h) M m
+      ((CategoryTheory.Functor.isGE_obj_mapDerivedCategory (smallEtalePullbackAb _) K m hK))))
   -- so the stalk of the unit at `y` is an isomorphism
   have key := derivedStalk_unit_comp_derivedPushforwardStalkToStrictHenselizationSections
     B hY h y M
@@ -236,3 +237,4 @@ theorem isIso_pullback_cospecializationUnit_of_derivedPushforwardStalkFormula
 end AlgebraicGeometry
 
 end
+end Stacks

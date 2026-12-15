@@ -25,19 +25,21 @@ prescribed categorical moduli space `f : 𝒳 ⟶ M` with `M` an object of the s
   prescribed categorical moduli space.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The 1-morphism attached to an isomorphism of presheaves can be cancelled on the right.** -/
 theorem cancel_associatedMap_of_iso {F F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ F')
-    {W : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {W : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (x y : W ⟶ fibredCategory B S hS F)
     (h : x ≫ (associatedMap B S hS e.hom).val = y ≫ (associatedMap B S hS e.hom).val) : x = y := by
   have key (z : W ⟶ fibredCategory B S hS F) :
@@ -50,13 +52,13 @@ theorem cancel_associatedMap_of_iso {F F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
 /-- **A 2-fibre product over the category attached to a presheaf may be read over equal legs and
 with any filler.** -/
 noncomputable def isTwoFibreProduct_congr_of_discrete
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {a a' : 𝒴 ⟶ fibredCategory B S hS F} {f f' : 𝒳 ⟶ fibredCategory B S hS F}
     (ha : a = a') (hf : f = f')
-    (P : Bicategory.TwoCommSq a f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq a f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (φ : P.fst ≫ a' ≅ P.snd ≫ f') :
-    Bicategory.IsTwoFibreProduct (⟨P.pt, P.fst, P.snd, φ⟩ : Bicategory.TwoCommSq a' f') := by
+    CategoryTheory.Bicategory.IsTwoFibreProduct (⟨P.pt, P.fst, P.snd, φ⟩ : CategoryTheory.Bicategory.TwoCommSq a' f') := by
   subst ha hf
   exact isTwoFibreProduct_of_eq_of_discrete B S hS P hP φ
 
@@ -84,9 +86,9 @@ theorem exists_moduliSquare_of_isEtale_of_isSeparated
       (f' : 𝒳' ⟶
         algebraicSpaceStack.{u, w} B S hS (yoneda.obj M') (isAlgebraicSpace_yoneda B S hS M'))
       (g : M' ⟶ M) (hcomm : f'.hom ≫ (associatedMap B S hS (yoneda.map g)).val = h.hom ≫ f.hom),
-      Etale ((BigFppfOver.toScheme B S hS).map g) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g) ∧
       _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map g) ∧
-      Nonempty (Bicategory.IsTwoFibreProduct
+      Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
         (ChartBaseChange.moduliSquare h g f.hom f'.hom hcomm)) := by
   obtain ⟨M₀, M', F, F', g, hcomm, het, hgsep, ⟨hP⟩, hF, -, -, -⟩ :=
     exists_isTwoFibreProduct_moduliSpace_of_isEtale_of_isSeparated B S hS h h𝒳 he hsep hauto
@@ -123,3 +125,4 @@ theorem exists_moduliSquare_of_isEtale_of_isSeparated
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

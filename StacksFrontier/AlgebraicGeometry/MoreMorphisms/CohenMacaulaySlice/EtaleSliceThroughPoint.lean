@@ -206,9 +206,9 @@ theorem exists_isOpenImmersion_etale_pullback_zeroScheme
       (List.ofFn fun i : Fin r => ((t.fiberι (t e)).stalkMap (t.asFiber e)).hom
         ((t.fiberι_asFiber e).symm ▸ E.presheaf.germ ⊤ e trivial (s.appTop (f i)))))
     (I : U.IdealSheafData) (hI : I = Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn f)))
-    (e' : ↥(pullback s I.subschemeι)) (he' : pullback.fst s I.subschemeι e' = e)
+    (e' : ↥(Limits.pullback s I.subschemeι)) (he' : pullback.fst s I.subschemeι e' = e)
     (hunr : UnramifiedAt (pullback.fst s I.subschemeι ≫ t) e') :
-    ∃ (P : Scheme.{u}) (p : P ⟶ pullback s I.subschemeι),
+    ∃ (P : Scheme.{u}) (p : P ⟶ Limits.pullback s I.subschemeι),
       IsOpenImmersion p ∧ e' ∈ Set.range p ∧ Etale (p ≫ pullback.fst _ _ ≫ t) := by
   obtain ⟨D, j, hj, hD, ⟨d, rfl⟩, hfl, hfp⟩ :=
     exists_affine_openImmersion_flat_zeroScheme_of_isRegular_fiber t e
@@ -219,7 +219,7 @@ theorem exists_isOpenImmersion_etale_pullback_zeroScheme
     rw [hI, comap_ofIdealTop, Ideal.map_ofList, List.map_ofFn]
     congr 2
   rw [hJ] at hfl hfp
-  let q : (I.comap (j ≫ s)).subscheme ⟶ pullback s I.subschemeι :=
+  let q : (I.comap (j ≫ s)).subscheme ⟶ Limits.pullback s I.subschemeι :=
     (I.comapIso (j ≫ s)).hom ≫ (pullbackRightPullbackFstIso s I.subschemeι j).inv ≫
       pullback.snd j (pullback.fst s I.subschemeι)
   have hq : q ≫ pullback.fst s I.subschemeι = (I.comap (j ≫ s)).subschemeι ≫ j := by

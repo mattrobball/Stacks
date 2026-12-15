@@ -33,11 +33,13 @@ isomorphism, with no further hypothesis.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 variable {C D : Type*} [Category* C] [Category* D] {E : D ⥤ C} {R : C ⥤ D} (adj : E ⊣ R)
   (TC : C ⥤ C ⥤ C) (TD : D ⥤ D ⥤ D)
-  (c : Functor.uncurry.obj TC ⋙ R ≅ R.prod R ⋙ Functor.uncurry.obj TD)
+  (c : CategoryTheory.Functor.uncurry.obj TC ⋙ R ≅ R.prod R ⋙ CategoryTheory.Functor.uncurry.obj TD)
 
 /-- **The projection map** `E(R L ⊗ Z) ⟶ L ⊗ E Z` of a left adjoint `E` along a right adjoint `R`
 compatible with tensor products: the adjoint transpose of the unit in the second factor followed
@@ -62,11 +64,11 @@ theorem extensionProjectionMapApp_naturality_right (L : C) {Z Z' : D} (z : Z ⟶
     homEquiv_extensionProjectionMapApp, homEquiv_extensionProjectionMapApp]
   have hc := c.inv.naturality ((𝟙 L, E.map z) : (L, E.obj Z) ⟶ (L, E.obj Z'))
   have hu := adj.unit.naturality z
-  simp only [Functor.comp_obj, Functor.uncurry_obj_obj, Functor.prod_obj, Functor.comp_map,
-    Functor.uncurry_obj_map, Functor.prod_map, Functor.map_id, NatTrans.id_app,
-    Category.id_comp, Functor.id_map] at hc hu
-  simp only [Iso.app_inv, Category.assoc]
-  rw [← Functor.map_comp_assoc, hu, Functor.map_comp_assoc, hc]
+  simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.uncurry_obj_obj, CategoryTheory.Functor.prod_obj, CategoryTheory.Functor.comp_map,
+    CategoryTheory.Functor.uncurry_obj_map, CategoryTheory.Functor.prod_map, CategoryTheory.Functor.map_id, CategoryTheory.NatTrans.id_app,
+    CategoryTheory.Category.id_comp, CategoryTheory.Functor.id_map] at hc hu
+  simp only [CategoryTheory.Iso.app_inv, CategoryTheory.Category.assoc]
+  rw [← CategoryTheory.Functor.map_comp_assoc, hu, CategoryTheory.Functor.map_comp_assoc, hc]
 
 /-- The projection map `E(R L ⊗ Z) ⟶ L ⊗ E Z` is natural in `L`. -/
 theorem extensionProjectionMapApp_naturality_left {L L' : C} (l : L ⟶ L') (Z : D) :
@@ -76,16 +78,16 @@ theorem extensionProjectionMapApp_naturality_left {L L' : C} (l : L ⟶ L') (Z :
   rw [adj.homEquiv_naturality_left, adj.homEquiv_naturality_right,
     homEquiv_extensionProjectionMapApp, homEquiv_extensionProjectionMapApp]
   have hc := c.inv.naturality ((l, 𝟙 (E.obj Z)) : (L, E.obj Z) ⟶ (L', E.obj Z))
-  simp only [Functor.comp_obj, Functor.uncurry_obj_obj, Functor.prod_obj, Functor.comp_map,
-    Functor.uncurry_obj_map, Functor.prod_map, Functor.map_id, Category.comp_id] at hc
-  simp only [Iso.app_inv, Category.assoc, Functor.comp_obj]
-  rw [← NatTrans.naturality_assoc, hc]
+  simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.uncurry_obj_obj, CategoryTheory.Functor.prod_obj, CategoryTheory.Functor.comp_map,
+    CategoryTheory.Functor.uncurry_obj_map, CategoryTheory.Functor.prod_map, CategoryTheory.Functor.map_id, CategoryTheory.Category.comp_id] at hc
+  simp only [CategoryTheory.Iso.app_inv, CategoryTheory.Category.assoc, CategoryTheory.Functor.comp_obj]
+  rw [← CategoryTheory.NatTrans.naturality_assoc, hc]
 
 /-- **The projection map as a natural transformation of bifunctors**,
 `(L, Z) ↦ (E(R L ⊗ Z) ⟶ L ⊗ E Z)`. -/
 noncomputable def extensionProjectionMap :
-    R ⋙ TD ⋙ (Functor.whiskeringRight D D C).obj E ⟶
-      TC ⋙ (Functor.whiskeringLeft D C C).obj E where
+    R ⋙ TD ⋙ (CategoryTheory.Functor.whiskeringRight D D C).obj E ⟶
+      TC ⋙ (CategoryTheory.Functor.whiskeringLeft D C C).obj E where
   app L :=
     { app := fun Z => extensionProjectionMapApp adj TC TD c L Z
       naturality := fun _ _ z => extensionProjectionMapApp_naturality_right adj TC TD c L z }
@@ -101,14 +103,15 @@ theorem extensionProjectionMap_app_app (L : C) (Z : D) :
 /-- **When the unit of `E ⊣ R` is an isomorphism, `R` carries the projection map to an
 isomorphism**: its transpose, the unit in the second factor followed by the comparison, is an
 isomorphism. -/
-theorem isIso_map_extensionProjectionMapApp [IsIso adj.unit] (L : C) (Z : D) :
-    IsIso (R.map (extensionProjectionMapApp adj TC TD c L Z)) := by
+theorem isIso_map_extensionProjectionMapApp [CategoryTheory.IsIso adj.unit] (L : C) (Z : D) :
+    CategoryTheory.IsIso (R.map (extensionProjectionMapApp adj TC TD c L Z)) := by
   have h : adj.unit.app _ ≫ R.map (extensionProjectionMapApp adj TC TD c L Z) =
       (TD.obj (R.obj L)).map (adj.unit.app Z) ≫ (c.app (L, E.obj Z)).inv :=
     (adj.homEquiv_unit _ _ _).symm.trans (homEquiv_extensionProjectionMapApp adj TC TD c L Z)
-  have : IsIso (adj.unit.app _ ≫ R.map (extensionProjectionMapApp adj TC TD c L Z)) := by
+  have : CategoryTheory.IsIso (adj.unit.app _ ≫ R.map (extensionProjectionMapApp adj TC TD c L Z)) := by
     rw [h]
     infer_instance
-  exact IsIso.of_isIso_comp_left (adj.unit.app _) _
+  exact CategoryTheory.IsIso.of_isIso_comp_left (adj.unit.app _) _
 
 end CategoryTheory
+end Stacks

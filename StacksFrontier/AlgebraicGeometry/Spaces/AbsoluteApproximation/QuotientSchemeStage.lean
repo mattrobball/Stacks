@@ -43,15 +43,17 @@ is computed in schemes (`AlgebraicGeometry.Space.EtaleRelationSystem.chartLimits
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Chart
 
@@ -231,11 +233,11 @@ omit [IsCofiltered J] in
 `Spec ℤ` when the object of the relation at that stage is: it has a surjective étale chart, the
 base change of the quotient map, which is étale over that object. -/
 lemma locallyOfFiniteType_of_presheaf_etale (j : J)
-    (hlft : LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (E.obj.obj j))))
+    (hlft : AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (E.obj.obj j))))
     {Z : BigFppfOver B S hS} (z : yoneda.obj Z ⟶ E.quotient.obj j)
-    (hz : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hz : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf z) :
-    LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj Z)) := by
+    AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj Z)) := by
   let T := BigFppfOver.toScheme B S hS
   have hrep : yoneda.relativelyRepresentable (E.toQuotient.app j) :=
     (E.isAlgebraicSpace_quotient_obj j).diagonal_representable.of_diag _
@@ -243,24 +245,24 @@ lemma locallyOfFiniteType_of_presheaf_etale (j : J)
   obtain ⟨b, hb⟩ := yoneda.map_surjective (hrep.fst z)
   have hsq : IsPullback (yoneda.map b) (yoneda.map a) (E.toQuotient.app j) z := by
     rw [hb]; exact hrep.isPullback z
-  have hsurj : Surjective (T.map a) :=
+  have hsurj : AlgebraicGeometry.Surjective (T.map a) :=
     (quotientMap_surjective_unconditional B S hS (E.s.app j) (E.t.app j)).property z _ a hsq
-  have haet : Etale (T.map a) :=
+  have haet : AlgebraicGeometry.Etale (T.map a) :=
     (quotientMap_etale_unconditional B S hS (E.s.app j) (E.t.app j)).property z _ a hsq
-  have hbet : Etale (T.map b) := hz.property (E.toQuotient.app j) (yoneda.map a) b hsq.flip
-  have hP : LocallyOfFiniteType (terminal.from (T.obj (hrep.pullback z))) := by
+  have hbet : AlgebraicGeometry.Etale (T.map b) := hz.property (E.toQuotient.app j) (yoneda.map a) b hsq.flip
+  have hP : AlgebraicGeometry.LocallyOfFiniteType (terminal.from (T.obj (hrep.pullback z))) := by
     rw [← terminal.comp_from (T.map b)]
     infer_instance
   refine (IsEtaleLocalOnSourceAndTarget.iff_exists_surjective_etale_diagram
     (terminal.from (T.obj Z)) isEtaleLocalOnSourceAndTarget_locallyOfFiniteType).mpr
-    ⟨T.obj (hrep.pullback z), ⊤_ Scheme.{u}, T.map a, 𝟙 _, terminal.from _, haet,
+    ⟨T.obj (hrep.pullback z), ⊤_ AlgebraicGeometry.Scheme.{u}, T.map a, 𝟙 _, terminal.from _, haet,
       inferInstance, hsurj.surj, by simp, hP⟩
 
 end EtaleRelationSystem
 
 namespace EtaleRelationSystem
 
-variable [HasSheafify (BigFppfOver.topology B S hS) (Type u)] {hZ : B.Contains (⊤_ Scheme.{u})}
+variable [HasSheafify (BigFppfOver.topology B S hS) (Type u)] {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
 
 /-- **An étale neighbourhood of the limit of a system of étale quotients descends to a scheme
 stage (proof of Stacks 07SU).** Let `E` be an inverse system of étale equivalence relations over
@@ -286,7 +288,7 @@ theorem exists_schemeStage_of_isEtale {I : Type u} [Preorder I] [Nonempty I]
     (hFp : IsFinitePresentation B S hS w) (hEt : IsEtale B S hS w) :
     ∃ (k : I) (Wk : BigFppfOver B S hS) (wk : yoneda.obj Wk ⟶ E.quotient.obj (op k))
       (g : W ⟶ Wk),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf wk ∧
       CompactSpace ((BigFppfOver.toScheme B S hS).obj Wk) ∧
       IsPullback w (yoneda.map g) (limit.π E.quotient (op k)) wk := by
@@ -302,7 +304,7 @@ theorem exists_schemeStage_of_isEtale {I : Type u} [Preorder I] [Nonempty I]
       U.map (homOfLE hbc).op ≫ U.map (homOfLE hab).op = U.map (homOfLE (hab.trans hbc)).op :=
     fun hab hbc => by rw [← U.map_comp]; rfl
   -- the representable stage `k` and its base change `W_m` to the stage `m`
-  let Pk := pullback (U.map (homOfLE hk).op) y
+  let Pk := Limits.pullback (U.map (homOfLE hk).op) y
   let ε : yoneda.obj Pk.reprX ≅ Pk := Pk.reprW
   have sqPk : IsPullback (ε.hom ≫ pullback.fst _ _) (ε.hom ≫ pullback.snd _ _)
       (U.map (homOfLE hk).op) y :=
@@ -315,7 +317,7 @@ theorem exists_schemeStage_of_isEtale {I : Type u} [Preorder I] [Nonempty I]
     have := (hrepmk.isPullback (ε.hom ≫ pullback.fst _ _)).paste_vert sqPk
     rwa [hρ hk hkm] at this
   -- `W_m ⟶ U_m` is étale, being the base change of the étale stage `i`
-  let toPi : yoneda.obj Wm ⟶ pullback (U.map (homOfLE hi).op) y :=
+  let toPi : yoneda.obj Wm ⟶ Limits.pullback (U.map (homOfLE hi).op) y :=
     pullback.lift (wm ≫ U.map (homOfLE him).op) L (by
       rw [Category.assoc, hρ hi him]
       have : hi.trans him = hk.trans hkm := rfl
@@ -340,7 +342,7 @@ theorem exists_schemeStage_of_isEtale {I : Type u} [Preorder I] [Nonempty I]
   refine ⟨m, Wm, wm, g, (isEtale_iff_presheaf_of_yoneda B S hS wm).1 hwmEt, ?_, ?_⟩
   · have hY₀qc : IsQuasiCompactSpace B S hS Y₀ :=
       isQuasiCompactSpace_source_of_isQuasiCompact B S hS (hD _) (hqc _) hyfp.2.1
-    have hPqc : IsQuasiCompactSpace B S hS (pullback (U.map (homOfLE (hk.trans hkm)).op) y) :=
+    have hPqc : IsQuasiCompactSpace B S hS (Limits.pullback (U.map (homOfLE (hk.trans hkm)).op) y) :=
       isQuasiCompactSpace_pullback B S hS hZ _ _ (hD _) (hD _) (hqc _) hY₀qc (hqs _)
     exact compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS
       (isQuasiCompactSpace_of_iso B S hS big.isoPullback.symm hPqc)
@@ -396,3 +398,4 @@ end Tail
 end AlgebraicGeometry.Space
 
 end
+end Stacks

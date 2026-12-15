@@ -61,21 +61,23 @@ The compatibility with inverse image is computed at the diagram
 * [Stacks Project, Tag 0D2A](https://stacks.math.columbia.edu/tag/0D2A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (B S hS) in
 /-- The identity chart of a scheme is terminal in the small étale site of the algebraic space it
 represents. -/
 def idEtaleChartIsTerminal (V : BigFppfOver B S hS) : IsTerminal (idEtaleChart B S hS V) :=
-  ObjectProperty.isTerminal_of_isTerminal_obj _
+  CategoryTheory.ObjectProperty.isTerminal_of_isTerminal_obj _
     (CostructuredArrow.mkIdTerminal (S := yoneda) (Y := V))
 
 /-- **Morphisms out of the structure module of a scheme are the sections over the identity
@@ -323,3 +325,4 @@ theorem structureModuleAutEquiv_conj {V V' : BigFppfOver B S hS} (g : V' ⟶ V)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

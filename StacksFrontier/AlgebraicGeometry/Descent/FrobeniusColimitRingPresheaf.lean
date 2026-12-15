@@ -57,10 +57,11 @@ the two spellings are definitionally equal, and the retyped one is the one insta
 can use.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open Stacks.Frobenius TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open Stacks.Frobenius _root_.TopologicalSpace
 
 universe u
 
@@ -116,60 +117,61 @@ lemma comp_ringPresheafEndoColimitι_succ (ψ : S ⟶ S) (n : ℕ) :
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- Frobenius on the structure sheaf, read as an endomorphism of
 `AlgebraicGeometry.Scheme.ringSheafOnOpens`. This is
 `AlgebraicGeometry.frobeniusRingCatSheafHom`; only its type is spelled differently, so that
 instance resolution can see the site and its topology. -/
-noncomputable def frobeniusRingSheafHom : X.ringSheafOnOpens ⟶ X.ringSheafOnOpens :=
+noncomputable def frobeniusRingSheafHom : (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⟶ (AlgebraicGeometry.Scheme.ringSheafOnOpens X) :=
   frobeniusRingCatSheafHom X p hX
 
 /-- The diagram `𝒪_X → 𝒪_X → ⋯` of iterates of Frobenius, read on the site of opens. -/
 noncomputable def frobeniusRingSheafDiagram :
     ℕ ⥤ Sheaf (Opens.grothendieckTopology (X : TopCat)) RingCat.{u} :=
-  endoSequence (frobeniusRingSheafHom X p hX)
+  CategoryTheory.Limits.endoSequence (frobeniusRingSheafHom X p hX)
 
 /-- **The presheaf of rings `V ↦ colim_j 𝒪_X(V)`**, the objectwise filtered colimit of the
 sections of the structure sheaf along the `p`-th power map, whose sheafification is
 `colim_F 𝒪_X`. -/
 noncomputable def frobeniusRingPresheaf : (Opens (X : TopCat))ᵒᵖ ⥤ RingCat.{u} :=
-  ringPresheafEndoColimit (frobeniusRingSheafHom X p hX)
+  CategoryTheory.Limits.ringPresheafEndoColimit (frobeniusRingSheafHom X p hX)
 
 /-- The stage-`n` coprojection `𝒪_X ⟶ colim_j 𝒪_X` of presheaves of rings. -/
 noncomputable def frobeniusRingPresheafι (n : ℕ) :
-    X.ringSheafOnOpens.obj ⟶ frobeniusRingPresheaf X p hX :=
-  ringPresheafEndoColimitι (frobeniusRingSheafHom X p hX) n
+    (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj ⟶ frobeniusRingPresheaf X p hX :=
+  CategoryTheory.Limits.ringPresheafEndoColimitι (frobeniusRingSheafHom X p hX) n
 
 /-- **`colim_F 𝒪_X` is the sheafification of the presheaf `V ↦ colim_j 𝒪_X(V)`**: this is the
 comparison morphism, and it is locally bijective. -/
 noncomputable def toFrobeniusColimitRingSheaf :
     frobeniusRingPresheaf X p hX ⟶ (frobeniusColimitRingSheaf X p hX).obj :=
-  toRingSheafEndoColimit (frobeniusRingSheafHom X p hX)
+  CategoryTheory.Limits.toRingSheafEndoColimit (frobeniusRingSheafHom X p hX)
 
 /-- The comparison `(V ↦ colim_j 𝒪_X(V)) ⟶ colim_F 𝒪_X` is locally injective. -/
 instance : Presheaf.IsLocallyInjective (Opens.grothendieckTopology (X : TopCat))
     (toFrobeniusColimitRingSheaf X p hX) :=
-  isLocallyInjective_toRingSheafEndoColimit (frobeniusRingSheafHom X p hX)
+  CategoryTheory.Limits.isLocallyInjective_toRingSheafEndoColimit (frobeniusRingSheafHom X p hX)
 
 /-- The comparison `(V ↦ colim_j 𝒪_X(V)) ⟶ colim_F 𝒪_X` is locally surjective. -/
 instance : Presheaf.IsLocallySurjective (Opens.grothendieckTopology (X : TopCat))
     (toFrobeniusColimitRingSheaf X p hX) :=
-  isLocallySurjective_toRingSheafEndoColimit (frobeniusRingSheafHom X p hX)
+  CategoryTheory.Limits.isLocallySurjective_toRingSheafEndoColimit (frobeniusRingSheafHom X p hX)
 
 /-- The stage-`n` presheaf coprojection lifts the stage-`n` coprojection of sheaves of
 rings. -/
 lemma frobeniusRingPresheafι_comp_toFrobeniusColimitRingSheaf (n : ℕ) :
     frobeniusRingPresheafι X p hX n ≫ toFrobeniusColimitRingSheaf X p hX =
       (frobeniusStageStructureMap X p hX n).hom :=
-  ringPresheafEndoColimitι_comp_toRingSheafEndoColimit (frobeniusRingSheafHom X p hX) n
+  CategoryTheory.Limits.ringPresheafEndoColimitι_comp_toRingSheafEndoColimit (frobeniusRingSheafHom X p hX) n
 
 /-- Passing from stage `n` to stage `n + 1` of the presheaf colimit absorbs one Frobenius. -/
 lemma frobenius_comp_frobeniusRingPresheafι_succ (n : ℕ) :
     (frobeniusSelfStructureMap X p hX).hom ≫ frobeniusRingPresheafι X p hX (n + 1) =
       frobeniusRingPresheafι X p hX n :=
-  comp_ringPresheafEndoColimitι_succ (frobeniusRingSheafHom X p hX) n
+  CategoryTheory.Limits.comp_ringPresheafEndoColimitι_succ (frobeniusRingSheafHom X p hX) n
 
 /-- The hypothesis of `Stacks.SheafOfModules.pullbackIsoExtendScalars` for the stage-`n`
 coprojection: restriction of scalars along the presheaf coprojection after restriction of
@@ -194,7 +196,7 @@ appear. -/
 noncomputable def frobeniusStageExtendScalarsCompToSheafIso (n : ℕ) :
     frobeniusStageExtendScalars X p hX n ⋙
         _root_.SheafOfModules.toSheaf (frobeniusColimitRingSheaf X p hX) ≅
-      _root_.SheafOfModules.forget X.ringSheafOnOpens ⋙
+      _root_.SheafOfModules.forget (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⋙
         Stacks.NoncommChangeOfRings.Presheaf.extendScalars.{u}
             (frobeniusRingPresheafι X p hX n) ⋙
           PresheafOfModules.toPresheaf (frobeniusRingPresheaf X p hX) ⋙
@@ -206,3 +208,4 @@ noncomputable def frobeniusStageExtendScalarsCompToSheafIso (n : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

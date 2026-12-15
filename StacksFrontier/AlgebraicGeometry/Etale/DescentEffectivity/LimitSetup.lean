@@ -28,24 +28,26 @@ stage of the two given systems is.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LimitDatum
 
-variable {I : Type u} [Category.{u} I] {𝒳 𝒮 : I ⥤ Scheme.{u}} (φ : 𝒳 ⟶ 𝒮)
+variable {I : Type u} [Category.{u} I] {𝒳 𝒮 : I ⥤ AlgebraicGeometry.Scheme.{u}} (φ : 𝒳 ⟶ 𝒮)
   {cX : Cone 𝒳} {cS : Cone 𝒮} (f : cX.pt ⟶ cS.pt)
   (hf : ∀ i, cX.π.app i ≫ φ.app i = f ≫ cS.π.app i)
 
 section Square
 
 /-- **The diagram of double fibre products** `i ↦ X_i ×_{S_i} X_i`. -/
-abbrev sqDiagram : I ⥤ Scheme.{u} := FibreProductLimit.diagram φ φ
+abbrev sqDiagram : I ⥤ AlgebraicGeometry.Scheme.{u} := FibreProductLimit.diagram φ φ
 
 include hf
 
@@ -74,7 +76,7 @@ def sqToBase : sqDiagram φ ⟶ 𝒮 where
     simp only [Category.assoc, FibreProductLimit.diagram_map_fst_assoc, φ.naturality e]
 
 /-- **The diagram of triple fibre products** `i ↦ (X_i ×_{S_i} X_i) ×_{S_i} X_i`. -/
-abbrev triDiagram : I ⥤ Scheme.{u} := FibreProductLimit.diagram (sqToBase φ) φ
+abbrev triDiagram : I ⥤ AlgebraicGeometry.Scheme.{u} := FibreProductLimit.diagram (sqToBase φ) φ
 
 include hf
 
@@ -102,14 +104,14 @@ end Triple
 
 section Affine
 
-variable [∀ i, IsAffine (𝒳.obj i)] [∀ i, IsAffine (𝒮.obj i)]
+variable [∀ i, AlgebraicGeometry.IsAffine (𝒳.obj i)] [∀ i, AlgebraicGeometry.IsAffine (𝒮.obj i)]
 
 /-- Each double fibre product `X_i ×_{S_i} X_i` of affine schemes is affine. -/
-instance isAffine_sqDiagram_obj (i : I) : IsAffine ((sqDiagram φ).obj i) :=
+instance isAffine_sqDiagram_obj (i : I) : AlgebraicGeometry.IsAffine ((sqDiagram φ).obj i) :=
   FibreProductLimit.isAffine_diagram_obj φ φ i
 
 /-- Each triple fibre product `X_i ×_{S_i} X_i ×_{S_i} X_i` of affine schemes is affine. -/
-instance isAffine_triDiagram_obj (i : I) : IsAffine ((triDiagram φ).obj i) :=
+instance isAffine_triDiagram_obj (i : I) : AlgebraicGeometry.IsAffine ((triDiagram φ).obj i) :=
   FibreProductLimit.isAffine_diagram_obj (sqToBase φ) φ i
 
 end Affine
@@ -119,3 +121,4 @@ end LimitDatum
 end AlgebraicGeometry
 
 end
+end Stacks

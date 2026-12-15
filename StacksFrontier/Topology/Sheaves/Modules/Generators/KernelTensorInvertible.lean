@@ -106,7 +106,7 @@ variable {R S M ι : Type*} [Ring R] [Ring S] [AddCommGroup M] [Module R M] [Mod
 
 /-- A basis of `M` over `S` is a basis of `M` over `R`, when the ring isomorphism `e : S ≃+* R`
 identifies the two scalar actions. -/
-noncomputable def ofRingEquiv (e : S ≃+* R) (he : ∀ (s : S) (m : M), e s • m = s • m)
+noncomputable def _root_.Stacks.Module.Basis.ofRingEquiv (e : S ≃+* R) (he : ∀ (s : S) (m : M), e s • m = s • m)
     (b : Module.Basis ι S M) : Module.Basis ι R M :=
   Module.Basis.ofRepr
     (AddEquiv.toLinearEquiv
@@ -119,18 +119,18 @@ noncomputable def ofRingEquiv (e : S ≃+* R) (he : ∀ (s : S) (m : M), e s •
         rw [map_smul, Finsupp.smul_apply, smul_eq_mul, map_mul, RingEquiv.apply_symm_apply]))
 
 /-- `Module.Basis.ofRingEquiv` has the same members as the basis it transports. -/
-@[simp] theorem ofRingEquiv_apply (e : S ≃+* R) (he : ∀ (s : S) (m : M), e s • m = s • m)
-    (b : Module.Basis ι S M) (i : ι) : Module.Basis.ofRingEquiv e he b i = b i := by
+@[simp] theorem _root_.Stacks.Module.Basis.ofRingEquiv_apply (e : S ≃+* R) (he : ∀ (s : S) (m : M), e s • m = s • m)
+    (b : Module.Basis ι S M) (i : ι) : Stacks.Module.Basis.ofRingEquiv e he b i = b i := by
   classical
-  have h1 : (Module.Basis.ofRingEquiv e he b).repr (b i) = Finsupp.single i (1 : R) := by
+  have h1 : (Stacks.Module.Basis.ofRingEquiv e he b).repr (b i) = Finsupp.single i (1 : R) := by
     refine Finsupp.ext fun j => ?_
     change e (b.repr (b i) j) = (Finsupp.single i (1 : R)) j
     rw [b.repr_self, Finsupp.single_apply, Finsupp.single_apply]
     by_cases hij : i = j
     · simp [hij]
     · simp [hij]
-  exact (Module.Basis.ofRingEquiv e he b).repr.injective
-    (((Module.Basis.ofRingEquiv e he b).repr_self i).trans h1.symm)
+  exact (Stacks.Module.Basis.ofRingEquiv e he b).repr.injective
+    (((Stacks.Module.Basis.ofRingEquiv e he b).repr_self i).trans h1.symm)
 
 end Module.Basis
 

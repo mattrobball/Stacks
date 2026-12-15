@@ -57,9 +57,10 @@ is `CochainComplex.filtrationSubobject` and the filtration it induces on cohomol
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -69,7 +70,7 @@ section Cone
 
 variable {C : Type*} [Category C] [Preadditive C] [HasBinaryBiproducts C]
 
-open CochainComplex
+open _root_.CochainComplex
 
 variable {K₁ L₁ K₂ L₂ : CochainComplex C ℤ} (φ₁ : K₁ ⟶ L₁) (φ₂ : K₂ ⟶ L₂)
   (a : K₁ ⟶ K₂) (b : L₁ ⟶ L₂) (comm : φ₁ ≫ b = a ≫ φ₂)
@@ -327,7 +328,7 @@ private lemma filtration_isIso_of_le {X : CochainComplex (ModuleCat.{v} A) ℤ}
     (F : Filtration X ℤᵒᵖ) {p p' : ℤ} (h : p' ≤ p) (n : ℤ)
     (hp : IsIso ((F.ι.app (op p)).f n)) : IsIso ((F.ι.app (op p')).f n) := by
   have : Epi ((F.ι.app (op p')).f n) := epi_of_epi_fac (f := (F.diagram.map (homOfLE h).op).f n)
-    (by rw [← HomologicalComplex.comp_f, Filtration.diagram_map_comp_ι_app])
+    (by rw [← HomologicalComplex.comp_f, CategoryTheory.Filtration.diagram_map_comp_ι_app])
   exact isIso_of_mono_of_epi _
 
 private lemma filtration_isZero_of_le {X : CochainComplex (ModuleCat.{v} A) ℤ}
@@ -335,11 +336,11 @@ private lemma filtration_isZero_of_le {X : CochainComplex (ModuleCat.{v} A) ℤ}
     (hq : IsZero ((F.obj (op q)).X n)) : IsZero ((F.obj (op q')).X n) := by
   have : Mono ((F.diagram.map (homOfLE h).op).f n) := mono_of_mono_fac
     (show _ ≫ (F.ι.app (op q)).f n = (F.ι.app (op q')).f n by
-      rw [← HomologicalComplex.comp_f, Filtration.diagram_map_comp_ι_app])
+      rw [← HomologicalComplex.comp_f, CategoryTheory.Filtration.diagram_map_comp_ι_app])
   exact IsZero.of_mono ((F.diagram.map (homOfLE h).op).f n) hq
 
 private lemma filtration_window {X : CochainComplex (ModuleCat.{v} A) ℤ}
-    (F : Filtration X ℤᵒᵖ) (hF : F.IsDegreewiseFinite) (n : ℤ) :
+    (F : Filtration X ℤᵒᵖ) (hF : (CategoryTheory.Filtration.IsDegreewiseFinite F)) (n : ℤ) :
     ∀ r : ℕ, ∃ p q : ℤ, p ≤ q ∧ ∀ m : ℤ, n ≤ m → m ≤ n + r →
       IsIso ((F.ι.app (op p)).f m) ∧ IsZero ((F.obj (op q)).X m)
   | 0 => by
@@ -391,7 +392,7 @@ noncomputable def filteredCompletionModel {r : ℕ} (generators : Fin r → A)
     (filtered : FilteredObject (CochainComplex (ModuleCat.{v} A) ℤ) ℤᵒᵖ) :
     CochainComplex.Filtered (ModuleCat.{v} A) where
   X := (homModel generators).obj filtered.X
-  filtration := Filtration.ofAntitone (homModelFiltration generators filtered)
+  filtration := CategoryTheory.Filtration.ofAntitone (homModelFiltration generators filtered)
     (homModelFiltration_antitone generators filtered)
 
 /-- The total complex of the filtered completion model is the telescope Hom model. -/
@@ -405,17 +406,17 @@ theorem filteredCompletionModel_X {r : ℕ} (generators : Fin r → A)
 filtration. -/
 theorem filteredCompletionModel_subobject {r : ℕ} (generators : Fin r → A)
     (filtered : FilteredObject (CochainComplex (ModuleCat.{v} A) ℤ) ℤᵒᵖ) (p : ℤ) :
-    (filteredCompletionModel generators filtered).filtration.subobject (op p) =
+    (CategoryTheory.Filtration.subobject (filteredCompletionModel generators filtered).filtration (op p)) =
       homModelFiltration generators filtered p :=
-  Filtration.subobject_ofAntitone (homModelFiltration generators filtered)
+  CategoryTheory.Filtration.subobject_ofAntitone (homModelFiltration generators filtered)
     (homModelFiltration_antitone generators filtered) p
 
 /-- If the filtration of `K` is finite in each degree, so is the filtration of the telescope
 model of `Hom(P, K)`. -/
 theorem filteredCompletionModel_isDegreewiseFinite {r : ℕ} (generators : Fin r → A)
     (filtered : FilteredObject (CochainComplex (ModuleCat.{v} A) ℤ) ℤᵒᵖ)
-    (hfinite : filtered.filtration.IsDegreewiseFinite) :
-    (filteredCompletionModel generators filtered).filtration.IsDegreewiseFinite := by
+    (hfinite : (CategoryTheory.Filtration.IsDegreewiseFinite filtered.filtration)) :
+    (CategoryTheory.Filtration.IsDegreewiseFinite (filteredCompletionModel generators filtered).filtration) := by
   intro degree
   obtain ⟨p, q, -, h⟩ := filtration_window filtered.filtration hfinite degree r
   refine ⟨p, q, ?_, ?_⟩
@@ -467,7 +468,7 @@ many antidiagonal positions, the induced filtration on each cohomology object is
 differentials vanish for large `r`, the stable cycles and boundaries exist and are the expected
 subobjects, and the associated graded of the induced filtration is the stable page. -/
 lemma converges_of_filtrationSubobject_finite (L : CochainComplex.Filtered C)
-    (hL : L.filtration.IsDegreewiseFinite) :
+    (hL : (CategoryTheory.Filtration.IsDegreewiseFinite L.filtration)) :
     let E := CochainComplex.Filtered.spectralSequenceFunctor.obj L
     (∀ n : ℤ, {p : ℤ | ¬ IsZero ((E.page 1 (by omega)).X (p, n - p))}.Finite) ∧
     (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧
@@ -518,7 +519,7 @@ lemma converges_of_filtrationSubobject_finite (L : CochainComplex.Filtered C)
         subst n
         exact CochainComplex.Filtered.pageIso L r p q hr)
   refine ⟨fun n => (hbounded n).subset fun p hp h0 => hp ?_, hfinite, hregular, hstable, ?_⟩
-  · exact E.isZero_page_of_le le_rfl _ h0 1 (by omega) _
+  · exact (CategoryTheory.SpectralSequence.isZero_page_of_le E le_rfl _ h0 1 (by omega) _)
   intro p n A N B
   obtain ⟨-, a, b, _, _, _, ha, hb, _⟩ :=
     CochainComplex.exists_epi_gradedPiece_homology_of_isGLB_isLUB L p n
@@ -529,7 +530,7 @@ lemma converges_of_filtrationSubobject_finite (L : CochainComplex.Filtered C)
       (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op) n)
     (HomologicalComplex.homologyMap (L.filtration.ι.app (op p)) n)
     (HomologicalComplex.homologyMap (L.filtration.ι.app (op (p + 1))) n) (by
-      rw [← HomologicalComplex.homologyMap_comp, Filtration.diagram_map_comp_ι_app])
+      rw [← HomologicalComplex.homologyMap_comp, CategoryTheory.Filtration.diagram_map_comp_ι_app])
   obtain ⟨e, he⟩ :=
     ((CochainComplex.exists_iso_stablePage_iff_and_isGLB_isLUB_inducedFiltration_iff
       L p n (CochainComplex.filtrationSubobject L) (fun _ _ => rfl) A rfl N B rfl rfl
@@ -549,7 +550,7 @@ end Convergence
 
 section Reflection
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 /-- If `η : X ⟶ Y` with `Y` in a reflective subcategory induces bijections on morphisms into
 every object of the subcategory, then `Y` is isomorphic to the reflection of `X`. -/
@@ -604,13 +605,13 @@ end Reflection
 
 attribute [local instance] HasDerivedCategory.standard
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- A morphism from an object on which `f` acts invertibly to an object whose derived limit
 `T(E, f)` vanishes is zero. -/
 private lemma hom_eq_zero_of_isIso_smul_of_derivedLimit_isZero
     {A : Type u} [CommRing A] [HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{v} A))]
     (f : A) {X E : DerivedCategory (ModuleCat.{v} A)} (hX : IsIso (f • 𝟙 X))
-    (hE : ∃ L, Pretriangulated.IsDerivedLimit
+    (hE : ∃ L, CategoryTheory.Pretriangulated.IsDerivedLimit
       (Functor.ofOpSequence (X := fun _ : ℕ => E) (fun _ => f • 𝟙 E)) L ∧ IsZero L)
     (g : X ⟶ E) : g = 0 := by
   obtain ⟨L, ⟨p, δ, hT⟩, hL⟩ := hE
@@ -648,7 +649,7 @@ private lemma isIso_smul_shift {A : Type u} [CommRing A] (f : A)
   rw [this]
   infer_instance
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- In a distinguished triangle `X ⟶ X ⟶ Y ⟶ X⟦1⟧` whose first map is `1 - f · s` for an
 endomorphism `s` commuting with it, `f` acts invertibly on `Y`. -/
 private lemma isIso_smul_of_distTriang {A : Type u} [CommRing A] (f : A)
@@ -794,7 +795,7 @@ end FanAlgebra
 
 section TriangleAlgebra
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 variable {A : Type u} [CommRing A]
 
 /-- In a distinguished triangle `X ⟶ X ⟶ X₃ ⟶ X⟦1⟧` whose first map is `1 - f · shift` on a
@@ -856,7 +857,7 @@ end TriangleAlgebra
 
 section Orthogonality
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 variable {A : Type u} [CommRing A]
 
@@ -927,7 +928,7 @@ variable [HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{v} A))]
 /-- Multiplication by `f` is invertible on every derived limit `T(E, f)` of the tower
 `⋯ → E → E` with transition maps multiplication by `f`. -/
 private lemma isIso_smul_of_isDerivedLimit (f : A) {E T : DerivedCategory (ModuleCat.{v} A)}
-    (hT : Pretriangulated.IsDerivedLimit
+    (hT : CategoryTheory.Pretriangulated.IsDerivedLimit
       (Functor.ofOpSequence (X := fun _ : ℕ => E) (fun _ => f • 𝟙 E)) T) :
     IsIso (f • 𝟙 T) := by
   obtain ⟨p, δ, hTr⟩ := hT
@@ -957,9 +958,9 @@ private lemma isIso_smul_of_isDerivedLimit (f : A) {E T : DerivedCategory (Modul
 /-- An `f`-orthogonal object has vanishing derived limit `T(E, f)`. -/
 private lemma IsSmulOrthogonal.exists_derivedLimit_isZero {f : A}
     {E : DerivedCategory (ModuleCat.{v} A)} (h : IsSmulOrthogonal f E) :
-    ∃ L, Pretriangulated.IsDerivedLimit
+    ∃ L, CategoryTheory.Pretriangulated.IsDerivedLimit
       (Functor.ofOpSequence (X := fun _ : ℕ => E) (fun _ => f • 𝟙 E)) L ∧ IsZero L := by
-  obtain ⟨L, hL⟩ := Pretriangulated.exists_isDerivedLimit
+  obtain ⟨L, hL⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit
     (Functor.ofOpSequence (X := fun _ : ℕ => E) (fun _ => f • 𝟙 E))
   refine ⟨L, hL, ?_⟩
   have hf := isIso_smul_of_isDerivedLimit f hL
@@ -980,7 +981,7 @@ end Orthogonality
 
 section HomStepCompletion
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 variable {A : Type u} [CommRing A]
 
@@ -1110,7 +1111,7 @@ private lemma bijective_precomp_iso {X X' Y Y' E : DerivedCategory (ModuleCat.{v
 `T(-, f)`. -/
 private lemma exists_unit_homStep (f : A) (H : CochainComplex (ModuleCat.{v} A) ℤ)
     (P : DerivedCategory (ModuleCat.{v} A) → Prop)
-    (hP : ∀ E, P E → ∃ L, Pretriangulated.IsDerivedLimit
+    (hP : ∀ E, P E → ∃ L, CategoryTheory.Pretriangulated.IsDerivedLimit
       (Functor.ofOpSequence (X := fun _ : ℕ => E) (fun _ => f • 𝟙 E)) L ∧ IsZero L) :
     ∃ η : DerivedCategory.Q.obj H ⟶ DerivedCategory.Q.obj ((homStep f).obj H),
       ∀ E, P E → Function.Bijective fun k : _ ⟶ E => η ≫ k := by
@@ -1131,7 +1132,7 @@ private lemma exists_unit_homStep (f : A) (H : CochainComplex (ModuleCat.{v} A) 
 
 private lemma exists_unit_homModel (P : DerivedCategory (ModuleCat.{v} A) → Prop) :
     ∀ {r : ℕ} (g : Fin r → A)
-    (_ : ∀ i E, P E → ∃ L, Pretriangulated.IsDerivedLimit
+    (_ : ∀ i E, P E → ∃ L, CategoryTheory.Pretriangulated.IsDerivedLimit
       (Functor.ofOpSequence (X := fun _ : ℕ => E) (fun _ => g i • 𝟙 E)) L ∧ IsZero L)
     (H : CochainComplex (ModuleCat.{v} A) ℤ),
     ∃ η : DerivedCategory.Q.obj H ⟶ DerivedCategory.Q.obj ((homModel g).obj H),
@@ -1168,7 +1169,7 @@ end HomStepCompletion
 
 section HomModelExactness
 
-open CochainComplex
+open _root_.CochainComplex
 
 section ConeExactness
 
@@ -1379,11 +1380,11 @@ pieces: the Hom model is exact, so it carries the short exact sequence presentin
 one presenting `gr^p Hom(P, K)`. -/
 lemma homModel_graded_iso {r : ℕ} (g : Fin r → A)
     (K : FilteredObject (CochainComplex (ModuleCat.{v} A) ℤ) ℤᵒᵖ) (p : ℤ) :
-    Nonempty ((FilteredObject.gr p).obj (filteredCompletionModel g K) ≅
-      (homModel g).obj ((FilteredObject.gr p).obj K)) := by
+    Nonempty ((CategoryTheory.FilteredObject.gr p).obj (filteredCompletionModel g K) ≅
+      (homModel g).obj ((CategoryTheory.FilteredObject.gr p).obj K)) := by
   let F : CochainComplex (ModuleCat.{v} A) ℤ ⥤ _ := homModel g
   let M := filteredCompletionModel g K
-  let t := K.filtration.step (FilteredObject.succHom p)
+  let t := (CategoryTheory.Filtration.step K.filtration (CategoryTheory.FilteredObject.succHom p))
   have ht : Mono t := inferInstance
   let S := ShortComplex.mk t (cokernel.π t) (cokernel.condition t)
   have hS : S.ShortExact := ShortComplex.ShortExact.mk'
@@ -1398,15 +1399,15 @@ lemma homModel_graded_iso {r : ℕ} (g : Fin r → A)
       M.filtration.ι.app (op q) := by
     have := homModel_map_mono g (K.filtration.ι.app (op q))
     exact Subobject.underlyingIso_hom_comp_eq_mk _
-  have hw : M.filtration.step (FilteredObject.succHom p) ≫ (e p).hom =
+  have hw : (CategoryTheory.Filtration.step M.filtration (CategoryTheory.FilteredObject.succHom p)) ≫ (e p).hom =
       (e (p + 1)).hom ≫ F.map t := by
     rw [← cancel_mono (F.map (K.filtration.ι.app (op p))), Category.assoc, Category.assoc,
       he p, ← F.map_comp,
       show t ≫ K.filtration.ι.app (op p) = K.filtration.ι.app (op (p + 1)) from
-        Filtration.step_comp_ι_app K.filtration (FilteredObject.succHom p),
+        CategoryTheory.Filtration.step_comp_ι_app K.filtration (CategoryTheory.FilteredObject.succHom p),
       he (p + 1)]
-    exact Filtration.step_comp_ι_app M.filtration (FilteredObject.succHom p)
-  exact ⟨cokernel.mapIso (M.filtration.step (FilteredObject.succHom p)) (F.map t)
+    exact CategoryTheory.Filtration.step_comp_ι_app M.filtration (CategoryTheory.FilteredObject.succHom p)
+  exact ⟨cokernel.mapIso ((CategoryTheory.Filtration.step M.filtration (CategoryTheory.FilteredObject.succHom p))) (F.map t)
       (e (p + 1)) (e p) hw ≪≫
     (cokernelIsCokernel (F.map t)).coconePointUniqueUpToIso hFS.gIsCokernel⟩
 
@@ -1416,3 +1417,4 @@ end HomModelExactness
 end AdicFilteredCompletion
 
 end
+end Stacks

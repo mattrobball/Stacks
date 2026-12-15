@@ -38,21 +38,23 @@ field is a closed subgroup scheme.
 * [Stacks Project, Tag 04Q9](https://stacks.math.columbia.edu/tag/04Q9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CategoryTheory.CartesianMonoidalCategory CategoryTheory.MonObj CategoryTheory.GrpObj
 open Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A group scheme as a groupoid scheme with one object -/
 
 /-- A pair of generalized points of an object of a cartesian monoidal category, lifted to the
 fibre product of two copies of the morphism to the terminal object, is the pair itself. -/
-private theorem lift_comp_liftFstSnd {S : Scheme.{u}} {X T : Over S} (f g : T ⟶ X)
+private theorem lift_comp_liftFstSnd {S : AlgebraicGeometry.Scheme.{u}} {X T : Over S} (f g : T ⟶ X)
     (w : f ≫ toUnit X = g ≫ toUnit X) :
     pullback.lift f g w ≫
       CartesianMonoidalCategory.lift (pullback.fst (toUnit X) (toUnit X))
@@ -63,7 +65,7 @@ private theorem lift_comp_liftFstSnd {S : Scheme.{u}} {X T : Over S} (f g : T �
 
 /-- Multiplying a composable pair of generalized points of a group scheme is multiplying the
 pair itself. -/
-private theorem lift_comp_liftFstSnd_mul {S : Scheme.{u}} {X T : Over S} [MonObj X]
+private theorem lift_comp_liftFstSnd_mul {S : AlgebraicGeometry.Scheme.{u}} {X T : Over S} [MonObj X]
     (f g : T ⟶ X) (w : f ≫ toUnit X = g ≫ toUnit X) :
     pullback.lift f g w ≫
         CartesianMonoidalCategory.lift (pullback.fst (toUnit X) (toUnit X))
@@ -74,7 +76,7 @@ private theorem lift_comp_liftFstSnd_mul {S : Scheme.{u}} {X T : Over S} [MonObj
 /-- A group scheme over `S`, viewed as a groupoid scheme over `S` with one object: the object
 scheme is the terminal object of the over category and the arrow scheme is the group scheme. -/
 @[implicit_reducible]
-noncomputable def groupoidSchemeOfGrp {S : Scheme.{u}} (G : Grp (Over S)) :
+noncomputable def groupoidSchemeOfGrp {S : AlgebraicGeometry.Scheme.{u}} (G : Grp (Over S)) :
     GroupoidScheme S where
   objects := 𝟙_ (Over S)
   arrows := G.X
@@ -113,7 +115,7 @@ noncomputable def groupoidSchemeOfGrp {S : Scheme.{u}} (G : Grp (Over S)) :
 /-- A homomorphism of group schemes over `S`, viewed as a morphism of the associated groupoid
 schemes; it is the identity on the one object. -/
 @[implicit_reducible]
-noncomputable def groupoidSchemeHomOfGrpHom {S : Scheme.{u}} {G H : Grp (Over S)} (f : G ⟶ H) :
+noncomputable def groupoidSchemeHomOfGrpHom {S : AlgebraicGeometry.Scheme.{u}} {G H : Grp (Over S)} (f : G ⟶ H) :
     GroupoidScheme.Hom (groupoidSchemeOfGrp G) (groupoidSchemeOfGrp H) where
   mapObjects := 𝟙 (𝟙_ (Over S))
   mapArrows := f.hom.hom
@@ -138,18 +140,19 @@ noncomputable def groupoidSchemeHomOfGrpHom {S : Scheme.{u}} {G H : Grp (Over S)
 immersion. -/
 @[stacks 047T]
 theorem isClosedImmersion_of_isImmersion {k : Type u} [Field k]
-    {G' G : Grp (Over (Spec (.of k)))} (i : G' ⟶ G)
-    [IsImmersion i.hom.hom.left] : IsClosedImmersion i.hom.hom.left := by
+    {G' G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (i : G' ⟶ G)
+    [AlgebraicGeometry.IsImmersion i.hom.hom.left] : AlgebraicGeometry.IsClosedImmersion i.hom.hom.left := by
   have hobjects : (groupoidSchemeOfGrp G').objects = (groupoidSchemeOfGrp G).objects := rfl
-  have hfield : (groupoidSchemeOfGrp G').objects.left = Spec (.of k) := rfl
+  have hfield : (groupoidSchemeOfGrp G').objects.left = AlgebraicGeometry.Spec (.of k) := rfl
   have hmapObjects : (groupoidSchemeHomOfGrpHom i).mapObjects = eqToHom hobjects := rfl
   have hlc : IsLocallyClosed
       (Set.range (groupoidSchemeHomOfGrpHom i).mapArrows.left.base) :=
-    IsImmersion.isLocallyClosed_range (f := i.hom.hom.left)
-  refine IsClosedImmersion.of_isPreimmersion _ ?_
+    AlgebraicGeometry.IsImmersion.isLocallyClosed_range (f := i.hom.hom.left)
+  refine AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ ?_
   exact isClosed_range_mapArrows_of_isLocallyClosed (groupoidSchemeHomOfGrpHom i) hobjects
     hfield hmapObjects hlc
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -65,19 +65,21 @@ vanishing subfunctor of `Y`, and deduces the finite-presentation clause of Stack
 * [Stacks Project, Tag 0CWC](https://stacks.math.columbia.edu/tag/0CWC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w w'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 namespace ModuleMapSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -97,12 +99,12 @@ spaces whose image on points contains the support of `ℱ`, the vanishing locus 
 image `g^*u` is limit preserving. -/
 def HasAffineChartZeroDescent (D : ModuleMapSituation.{u, u} B S hS) : Prop :=
   SheafOfModules.IsFiniteTypeOnSite D.F →
-  ∀ W : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+  ∀ W : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
     ∀ g : schemeSpace W ⟶ D.X, IsFlat B S hS g.hom →
       supportOfSheaf B S hS D.X.obj ((SheafOfModules.toSheaf _).obj D.F) ⊆
           Set.range (pointsMap B S hS (schemeSpace W).obj g.hom) →
-        ∀ (hF : ((modulePullback B S hS g).obj D.F).IsQuasicoherentOnSite)
-          (hG : ((modulePullback B S hS g).obj D.G).IsQuasicoherentOnSite),
+        ∀ (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.F)))
+          (hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.G))),
           LimitPreserving.{u, u, w, w'} (D.pullbackSituation g hF hG).testScheme
             ((D.pullbackSituation g hF hG).zeroFunctor (modulePullbackSystem B S hS))
 
@@ -121,10 +123,10 @@ theorem limitPreserving_zeroFunctor_of_isCompact_of_hasAffineChartZeroDescent
     exists_affine_etale_chart_of_isCompact B S hS D.X.obj D.X.property hFcompact
   let g : schemeSpace W ⟶ D.X := ObjectProperty.homMk c
   have hgflat : IsFlat B S hS g.hom := isFlat_of_presheafEtale B S hS hWetale
-  have hF : ((modulePullback B S hS g).obj D.F).IsQuasicoherentOnSite :=
+  have hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g D.F
       D.quasicoherent_F
-  have hG : ((modulePullback B S hS g).obj D.G).IsQuasicoherentOnSite :=
+  have hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.G)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g D.G
       D.quasicoherent_G
   rw [(D.injFunctor_and_zeroFunctor_pullbackSituation_eq g hF hG hgflat hFft hWsupp).2]
@@ -222,7 +224,7 @@ end Stage
 test scheme `T` over `Y`, the inverse image of the support of `ℱ` in the points of the
 base-change space `X ×_Y T` is compact. -/
 def HasQuasiCompactSupportOverTarget (D : ModuleMapSituation.{u, u} B S hS) : Prop :=
-  ∀ T : D.SchemesOver, IsAffine (D.testScheme.obj T) →
+  ∀ T : D.SchemesOver, AlgebraicGeometry.IsAffine (D.testScheme.obj T) →
     IsCompact (pointsMap B S hS (D.baseChangeTestScheme T).X.obj
         (D.baseChangeTargetProjection T.hom).hom ⁻¹'
       supportOfSheaf B S hS D.X.obj ((SheafOfModules.toSheaf _).obj D.F))
@@ -246,7 +248,7 @@ theorem isCompact_supportOfSheaf_baseChangeTestScheme
     (D : ModuleMapSituation.{u, u} B S hS)
     (hFft : SheafOfModules.IsFiniteTypeOnSite D.F)
     (hFqc : D.HasQuasiCompactSupportOverTarget)
-    (T : D.SchemesOver) (hT : IsAffine (D.testScheme.obj T)) :
+    (T : D.SchemesOver) (hT : AlgebraicGeometry.IsAffine (D.testScheme.obj T)) :
     IsCompact (supportOfSheaf B S hS (D.baseChangeTestScheme T).X.obj
       ((SheafOfModules.toSheaf _).obj (D.baseChangeTestScheme T).F)) := by
   rw [supportOfSheaf_baseChangeTestScheme_eq D hFft T]
@@ -257,7 +259,7 @@ then the support hypothesis of clause (2) holds. -/
 theorem hasQuasiCompactSupportOverTarget_of_compactSpace
     (D : ModuleMapSituation.{u, u} B S hS)
     (hFft : SheafOfModules.IsFiniteTypeOnSite D.F)
-    (hcompact : ∀ T : D.SchemesOver, IsAffine (D.testScheme.obj T) →
+    (hcompact : ∀ T : D.SchemesOver, AlgebraicGeometry.IsAffine (D.testScheme.obj T) →
       CompactSpace (points B S hS (D.baseChangeTestScheme T).X.obj)) :
     D.HasQuasiCompactSupportOverTarget := by
   intro T hT
@@ -274,12 +276,12 @@ theorem hasQuasiCompactSupportOverTarget_of_isQuasiCompact
     (hfqc : IsQuasiCompact B S hS D.f.hom) :
     D.HasQuasiCompactSupportOverTarget := by
   refine D.hasQuasiCompactSupportOverTarget_of_compactSpace hFft fun T hT => ?_
-  have haff : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) := hT
+  have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) := hT
   have haffine : ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ D.Y.obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
-        IsQuasiCompactSpace B S hS (pullback g D.f.hom) :=
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        IsQuasiCompactSpace B S hS (Limits.pullback g D.f.hom) :=
     ((isQuasiCompact_tfae B S hS D.X.property D.Y.property D.f.hom).out 1 3).mp hfqc
-  have hbc : IsQuasiCompactSpace B S hS (pullback T.hom.hom D.f.hom) :=
+  have hbc : IsQuasiCompactSpace B S hS (Limits.pullback T.hom.hom D.f.hom) :=
     haffine T.left T.hom.hom haff
   exact (isQuasiCompactSpace_iff_compactSpace_points B S hS _
     (D.baseChangeTestScheme T).X.property).mp
@@ -289,7 +291,7 @@ theorem hasQuasiCompactSupportOverTarget_of_isQuasiCompact
 `AlgebraicGeometry.Space.ModuleMapSituation.HasAffineChartZeroDescent` for the situation base
 changed to each affine test scheme. -/
 def HasAffineStageChartZeroDescent (D : ModuleMapSituation.{u, u} B S hS) : Prop :=
-  ∀ T : D.SchemesOver, IsAffine (D.testScheme.obj T) →
+  ∀ T : D.SchemesOver, AlgebraicGeometry.IsAffine (D.testScheme.obj T) →
     (D.baseChangeTestScheme T).HasAffineChartZeroDescent.{u, w, w'}
 
 /-- **Stacks 083J, clause (2).** In the situation of Stacks 083F, if `ℱ` is of finite type, the
@@ -407,7 +409,7 @@ theorem relativelyLimitPreserving_zeroSubfunctor_ι (D : ModuleMapSituation.{u, 
   have : ∀ V : (Over U)ᵒᵖ,
       Subsingleton ((sectionFiber B S hS D.zeroSubfunctor.ι U y).obj V) :=
     D.subsingleton_sectionFiber_zeroSubfunctor_ι U y
-  refine (nonempty_isColimit_mapCocone_op_iff_of_subsingleton
+  refine (CategoryTheory.nonempty_isColimit_mapCocone_op_iff_of_subsingleton
     (sectionFiber B S hS D.zeroSubfunctor.ι U y) E c).mpr fun hne => ?_
   obtain ⟨i, hi⟩ := hdesc I (E ⋙ D.zeroDiagram U y) ((D.zeroDiagram U y).mapCone c) hc hE hpt
     ((D.nonempty_sectionFiber_zeroSubfunctor_ι_iff U y c.pt).mp hne)
@@ -433,7 +435,7 @@ theorem isFinitePresentation_zeroSubfunctor_ι (D : ModuleMapSituation.{u, u} B 
     (hf : IsFinitePresentation B S hS D.f.hom)
     (hGfp : SheafOfModules.IsFinitePresentationOnSite D.G)
     (hGft : SheafOfModules.IsFiniteTypeOnSite D.G)
-    (hGflat : _root_.AlgebraicGeometry.Space.IsFlatOver B S hS D.X.property D.f.hom D.G)
+    (hGflat : IsFlatOver B S hS D.X.property D.f.hom D.G)
     (hft : IsFiniteType B S hS D.f.hom) (hdec : IsDecent B S hS D.f.hom)
     (hpure : ∀ y : points B S hS D.Y.obj,
       IsPureRelative (D.targetPrePureSituation hft hdec hGft y))
@@ -444,7 +446,7 @@ theorem isFinitePresentation_zeroSubfunctor_ι (D : ModuleMapSituation.{u, u} B 
   have hclosed : IsClosedSubspace B S hS D.zeroSubfunctor :=
     D.isClosedSubspace_zeroSubfunctor hf hGfp hGft hGflat hft hdec hpure hdev
       (zeroLocusClosedEtaleLocalOnBase B S hS)
-  exact ⟨_root_.AlgebraicGeometry.Space.isLocallyOfFinitePresentation_of_relativelyLimitPreserving
+  exact ⟨isLocallyOfFinitePresentation_of_relativelyLimitPreserving
       B S hS
       (D.relativelyLimitPreserving_zeroSubfunctor_ι_of_chart hFft
         (D.hasQuasiCompactSupportOverTarget_of_isQuasiCompact hFft hf.2.1) hchart),
@@ -477,7 +479,7 @@ theorem isFinitePresentation_zeroSubfunctor_ι_of_ringLevelZeroLocus
     (hf : IsFinitePresentation B S hS D.f.hom)
     (hGfp : SheafOfModules.IsFinitePresentationOnSite D.G)
     (hGft : SheafOfModules.IsFiniteTypeOnSite D.G)
-    (hGflat : _root_.AlgebraicGeometry.Space.IsFlatOver B S hS D.X.property D.f.hom D.G)
+    (hGflat : IsFlatOver B S hS D.X.property D.f.hom D.G)
     (hft : IsFiniteType B S hS D.f.hom) (hdec : IsDecent B S hS D.f.hom)
     (hpure : ∀ y : points B S hS D.Y.obj,
       IsPureRelative (D.targetPrePureSituation hft hdec hGft y))
@@ -496,7 +498,7 @@ theorem isFinitePresentation_zeroSubfunctor_ι_of_devissage
     (hf : IsFinitePresentation B S hS D.f.hom)
     (hGfp : SheafOfModules.IsFinitePresentationOnSite D.G)
     (hGft : SheafOfModules.IsFiniteTypeOnSite D.G)
-    (hGflat : _root_.AlgebraicGeometry.Space.IsFlatOver B S hS D.X.property D.f.hom D.G)
+    (hGflat : IsFlatOver B S hS D.X.property D.f.hom D.G)
     (hft : IsFiniteType B S hS D.f.hom) (hdec : IsDecent B S hS D.f.hom)
     (hpure : ∀ y : points B S hS D.Y.obj,
       IsPureRelative (D.targetPrePureSituation hft hdec hGft y))
@@ -511,3 +513,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

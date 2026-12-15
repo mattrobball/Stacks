@@ -41,20 +41,22 @@ isomorphism on the classified chart, these local isomorphisms glue by the Claim 
 * [Stacks Project, Tag 0FKA](https://stacks.math.columbia.edu/tag/0FKA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite
+open scoped _root_.TensorProduct
 
 open Stacks.Discriminant Stacks.AlgebraicGeometry.QuasicoherentBaseChange Stacks.TateMap
 
 universe u
 
 namespace AlgebraicGeometry.TateMap
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} [IsLocallyNoetherian X] (f : Y ⟶ X) (hf : IsQuasiFiniteSyntomic f)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (f : Y ⟶ X) (hf : IsQuasiFiniteSyntomic f)
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- The chart identification of `det(NL_{Y/X})` on a principal-open restriction square, with the
 two opens given by equations. -/
 theorem detNLChartEquiv_restrict_of_eq (U : X.affineOpens) (V : Y.affineOpens)
@@ -90,8 +92,8 @@ theorem localEquiv_restrict_of_eq (U : X.affineOpens) (V : Y.affineOpens)
     letI : Algebra Γ(X, U₀.val) Γ(Y, V₀.val) := (f.appLE U₀ V₀ hV₀U₀).hom.toAlgebra
     letI : Algebra Γ(X, U.val) Γ(X, U₀.val) := (X.presheaf.map (homOfLE hU₀).op).hom.toAlgebra
     letI : Algebra Γ(Y, V.val) Γ(Y, V₀.val) := (Y.presheaf.map (homOfLE hV₀).op).hom.toAlgebra
-    letI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-    letI : IsNoetherianRing Γ(X, U₀.val) := IsLocallyNoetherian.component_noetherian U₀
+    letI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+    letI : IsNoetherianRing Γ(X, U₀.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U₀
     haveI := algebra_syntomic_appLE hf.2 U V hVU
     haveI := isLocallyNoetherian_source f hf
     haveI := hf.1
@@ -103,7 +105,7 @@ theorem localEquiv_restrict_of_eq (U : X.affineOpens) (V : Y.affineOpens)
           ((1 : Γ(Y, V₀.val)) ⊗ₜ (omegaData f hf).localEquiv U V hVU F t) := by
   have := isLocallyNoetherian_source f hf
   have := hf.1
-  have : Flat f := AlgebraicGeometry.flat hf.2
+  have : AlgebraicGeometry.Flat f := AlgebraicGeometry.flat hf.2
   obtain ⟨U₀, hU₀'⟩ := U₀
   obtain ⟨V₀, hV₀'⟩ := V₀
   simp only at ha hb
@@ -126,8 +128,8 @@ theorem chartValue_restrict (c : detNL f hf ≅ omega f hf) (U : X.affineOpens)
     letI : Algebra Γ(X, U₀.val) Γ(Y, V₀.val) := (f.appLE U₀ V₀ hV₀U₀).hom.toAlgebra
     letI : Algebra Γ(X, U.val) Γ(X, U₀.val) := (X.presheaf.map (homOfLE hU₀).op).hom.toAlgebra
     letI : Algebra Γ(Y, V.val) Γ(Y, V₀.val) := (Y.presheaf.map (homOfLE hV₀).op).hom.toAlgebra
-    letI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-    letI : IsNoetherianRing Γ(X, U₀.val) := IsLocallyNoetherian.component_noetherian U₀
+    letI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+    letI : IsNoetherianRing Γ(X, U₀.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U₀
     haveI := algebra_syntomic_appLE hf.2 U V hVU
     haveI := algebra_syntomic_appLE hf.2 U₀ V₀ hV₀U₀
     ∀ (D : Stacks.TateMap.ChartBaseChange Γ(X, U.val) Γ(Y, V.val) Γ(X, U₀.val) Γ(Y, V₀.val))
@@ -139,8 +141,8 @@ theorem chartValue_restrict (c : detNL f hf ≅ omega f hf) (U : X.affineOpens)
   let : Algebra Γ(X, U₀.val) Γ(Y, V₀.val) := (f.appLE U₀ V₀ hV₀U₀).hom.toAlgebra
   let : Algebra Γ(X, U.val) Γ(X, U₀.val) := (X.presheaf.map (homOfLE hU₀).op).hom.toAlgebra
   let : Algebra Γ(Y, V.val) Γ(Y, V₀.val) := (Y.presheaf.map (homOfLE hV₀).op).hom.toAlgebra
-  let : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-  let : IsNoetherianRing Γ(X, U₀.val) := IsLocallyNoetherian.component_noetherian U₀
+  let : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+  let : IsNoetherianRing Γ(X, U₀.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U₀
   have := algebra_syntomic_appLE hf.2 U V hVU
   have := algebra_syntomic_appLE hf.2 U₀ V₀ hV₀U₀
   have := isLocallyNoetherian_source f hf
@@ -164,7 +166,7 @@ private theorem chartValue_restrict_source_aux (c : detNL f hf ≅ omega f hf)
       (f.appLE U (Y.basicOpen b) ((Y.basicOpen_le b).trans hVU)).hom.toAlgebra
     letI : Algebra Γ(Y, V.val) Γ(Y, Y.basicOpen b) :=
       (Y.presheaf.map (homOfLE (Y.basicOpen_le b)).op).hom.toAlgebra
-    letI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+    letI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
     haveI := algebra_syntomic_appLE hf.2 U V hVU
     haveI := algebra_syntomic_appLE hf.2 U ⟨Y.basicOpen b, V.property.basicOpen b⟩
       ((Y.basicOpen_le b).trans hVU)
@@ -187,7 +189,7 @@ theorem chartValue_restrict_source (c : detNL f hf ≅ omega f hf) (U : X.affine
       (f.appLE U (Y.basicOpen b) ((Y.basicOpen_le b).trans hVU)).hom.toAlgebra
     letI : Algebra Γ(Y, V.val) Γ(Y, Y.basicOpen b) :=
       (Y.presheaf.map (homOfLE (Y.basicOpen_le b)).op).hom.toAlgebra
-    letI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+    letI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
     haveI := algebra_syntomic_appLE hf.2 U V hVU
     haveI := algebra_syntomic_appLE hf.2 U ⟨Y.basicOpen b, V.property.basicOpen b⟩
       ((Y.basicOpen_le b).trans hVU)
@@ -200,7 +202,7 @@ theorem chartValue_restrict_source (c : detNL f hf ≅ omega f hf) (U : X.affine
     (presheaf_map_toAlgebra_eq_id _).symm
 
 include hf in
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- **Classified principal opens form a basis.** For an affine chart `(U, V)` of `f`, a point
 `y ∈ V` and a principal open `D(b₀) ∋ y` of `V`, there is a smaller principal open `D(b) ∋ y` of
 `V` such that `Γ(X, U) → Γ(Y, D(b))` is a chart base change of a quasi-finite basic chart of the
@@ -229,7 +231,7 @@ theorem exists_classified_basicOpen (U : X.affineOpens) (V : Y.affineOpens)
     exists_classification_of_syntomic (A := Γ(X, U.val)) (B := Γ(Y, V.val)) q.asIdeal b₀
       ((key b₀).1 hy)
   refine ⟨b, (key b).2 hbq, ?_, n, d, hd, k, hqf, φ.toAlgebra, ?_⟩
-  · rw [hc, Scheme.basicOpen_mul]
+  · rw [hc, AlgebraicGeometry.Scheme.basicOpen_mul]
     exact inf_le_left
   let : Algebra Γ(Y, V.val) Γ(Y, Y.basicOpen b) :=
     (Y.presheaf.map (homOfLE (Y.basicOpen_le b)).op).hom.toAlgebra
@@ -282,8 +284,8 @@ theorem chartSections_restrict (U : X.affineOpens) (V : Y.affineOpens) (hVU : V.
     letI : Algebra Γ(X, U₀.val) Γ(Y, V₀.val) := (f.appLE U₀ V₀ hV₀U₀).hom.toAlgebra
     letI : Algebra Γ(X, U.val) Γ(X, U₀.val) := (X.presheaf.map (homOfLE hU₀).op).hom.toAlgebra
     letI : Algebra Γ(Y, V.val) Γ(Y, V₀.val) := (Y.presheaf.map (homOfLE hV₀).op).hom.toAlgebra
-    letI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-    letI : IsNoetherianRing Γ(X, U₀.val) := IsLocallyNoetherian.component_noetherian U₀
+    letI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+    letI : IsNoetherianRing Γ(X, U₀.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U₀
     haveI := algebra_syntomic_appLE hf.2 U V hVU
     haveI := algebra_syntomic_appLE hf.2 U₀ V₀ hV₀U₀
     ∀ (D : Stacks.TateMap.ChartBaseChange Γ(X, U.val) Γ(Y, V.val) Γ(X, U₀.val) Γ(Y, V₀.val))
@@ -299,8 +301,8 @@ theorem chartSections_restrict (U : X.affineOpens) (V : Y.affineOpens) (hVU : V.
   let : Algebra Γ(X, U₀.val) Γ(Y, V₀.val) := (f.appLE U₀ V₀ hV₀U₀).hom.toAlgebra
   let : Algebra Γ(X, U.val) Γ(X, U₀.val) := (X.presheaf.map (homOfLE hU₀).op).hom.toAlgebra
   let : Algebra Γ(Y, V.val) Γ(Y, V₀.val) := (Y.presheaf.map (homOfLE hV₀).op).hom.toAlgebra
-  let : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-  let : IsNoetherianRing Γ(X, U₀.val) := IsLocallyNoetherian.component_noetherian U₀
+  let : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+  let : IsNoetherianRing Γ(X, U₀.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U₀
   have := algebra_syntomic_appLE hf.2 U V hVU
   have := algebra_syntomic_appLE hf.2 U₀ V₀ hV₀U₀
   have := isLocallyNoetherian_source f hf
@@ -317,10 +319,10 @@ theorem chartValue_natural (c : detNL f hf ≅ omega f hf) (U : X.affineOpens)
     (F G : letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
       FiniteOpenFactorization.{u, u, u} Γ(X, U.val) Γ(Y, V.val)) :
     letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
-    letI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+    letI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
     chartValue c U V hVU F ≪≫ₗ dualizingModuleEquiv F G = chartValue c U V hVU G := by
   let : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
-  let : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+  let : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   have := isLocallyNoetherian_source f hf
   have := hf.1
   refine LinearEquiv.ext fun x ↦ ?_
@@ -367,7 +369,7 @@ variable {f}
 abbrev source (κ : ClassifiedChart f) : Y.affineOpens :=
   ⟨Y.basicOpen κ.b, κ.chart.property.basicOpen κ.b⟩
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- The principal open of a classified chart lies over its base. -/
 theorem source_le (κ : ClassifiedChart f) : κ.source.val ≤ f ⁻¹ᵁ κ.base.val :=
   (Y.basicOpen_le κ.b).trans κ.le
@@ -393,7 +395,7 @@ def classifiedTate (κ : ClassifiedChart f) :
   letI : Algebra Γ(X, κ.base.val) Γ(Y, κ.source.val) :=
     (f.appLE κ.base κ.source κ.source_le).hom.toAlgebra
   haveI := algebra_syntomic_appLE hf.2 κ.base κ.source κ.source_le
-  haveI : IsNoetherianRing Γ(X, κ.base.val) := IsLocallyNoetherian.component_noetherian κ.base
+  haveI : IsNoetherianRing Γ(X, κ.base.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian κ.base
   haveI := κ.neZero
   haveI := κ.quasiFinite
   tateOf κ.k κ.instR κ.instC κ.data (classifiedFact f hf κ)
@@ -404,19 +406,19 @@ def classifiedEquiv (κ : ClassifiedChart f) :
   chartSections f hf κ.base κ.source κ.source_le (classifiedFact f hf κ) (classifiedTate f hf κ)
 
 include hf in
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- **The classified charts form a basis of the topology of `Y`.** -/
 theorem exists_classifiedChart (W : Y.Opens) (x : Y) (hx : x ∈ W) :
     ∃ κ : ClassifiedChart f, x ∈ κ.source.val ∧ κ.source.val ≤ W := by
   obtain ⟨U, hU, hxU, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (x := f.base x) (U := ⊤) (by simp)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := f.base x) (U := ⊤) (by simp)
   obtain ⟨V, hV, hxV, hVW⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := Y) (x := x) (U := W ⊓ f ⁻¹ᵁ U) ⟨hx, hxU⟩
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := Y) (x := x) (U := W ⊓ f ⁻¹ᵁ U) ⟨hx, hxU⟩
   obtain ⟨b, hxb, hb1, n, d, hd, k, hqf, instR, instC, ⟨D⟩⟩ :=
     exists_classified_basicOpen f hf ⟨U, hU⟩ ⟨V, hV⟩ (hVW.trans inf_le_right) x hxV 1
-      (by rwa [Scheme.basicOpen_one])
+      (by rwa [AlgebraicGeometry.Scheme.basicOpen_one])
   exact ⟨⟨⟨U, hU⟩, ⟨V, hV⟩, hVW.trans inf_le_right, b, n, d, hd, k, hqf, instR, instC, D⟩, hxb,
-    hb1.trans ((Scheme.basicOpen_one (X := Y) (U := V)).le.trans (hVW.trans inf_le_left))⟩
+    hb1.trans ((AlgebraicGeometry.Scheme.basicOpen_one (X := Y) (U := V)).le.trans (hVW.trans inf_le_left))⟩
 
 /-- Restriction of sections along two nested opens is restriction along the composite. -/
 private theorem presheaf_map_map {M : Y.Modules} {W W' W'' : Y.Opens} (h₁ : W' ≤ W)
@@ -453,16 +455,16 @@ theorem pullbackTate_classifiedTate_eq (κ l : ClassifiedChart f) (U₀ : X.affi
     haveI := algebra_syntomic_appLE hf.2 U₀ V₀ hV₀U₀
     haveI := algebra_syntomic_appLE hf.2 l.base l.source l.source_le
     haveI := algebra_syntomic_appLE hf.2 κ.base κ.source κ.source_le
-    haveI : IsNoetherianRing Γ(X, U₀.val) := IsLocallyNoetherian.component_noetherian U₀
-    haveI : IsNoetherianRing Γ(X, l.base.val) := IsLocallyNoetherian.component_noetherian l.base
-    haveI : IsNoetherianRing Γ(X, κ.base.val) := IsLocallyNoetherian.component_noetherian κ.base
+    haveI : IsNoetherianRing Γ(X, U₀.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U₀
+    haveI : IsNoetherianRing Γ(X, l.base.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian l.base
+    haveI : IsNoetherianRing Γ(X, κ.base.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian κ.base
     ∀ (Dl : ChartBaseChange Γ(X, l.base.val) Γ(Y, l.source.val) Γ(X, U₀.val) Γ(Y, V₀.val))
       (Dκ : ChartBaseChange Γ(X, κ.base.val) Γ(Y, κ.source.val) Γ(X, U₀.val) Γ(Y, V₀.val))
       (G₀ : FiniteOpenFactorization.{u, u, u} Γ(X, U₀.val) Γ(Y, V₀.val)),
       pullbackTate Dl (classifiedTate f hf l) G₀ = pullbackTate Dκ (classifiedTate f hf κ) G₀ := by
   intro Dl Dκ G₀
   let : Algebra Γ(X, U₀.val) Γ(Y, V₀.val) := (f.appLE U₀ V₀ hV₀U₀).hom.toAlgebra
-  let : IsNoetherianRing Γ(X, U₀.val) := IsLocallyNoetherian.component_noetherian U₀
+  let : IsNoetherianRing Γ(X, U₀.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U₀
   have := algebra_syntomic_appLE hf.2 U₀ V₀ hV₀U₀
   have := AlgebraicGeometry.quasiFinite_appLE hf.1 U₀ V₀ hV₀U₀
   let : Algebra Γ(X, l.base.val) Γ(Y, l.source.val) :=
@@ -475,8 +477,8 @@ theorem pullbackTate_classifiedTate_eq (κ l : ClassifiedChart f) (U₀ : X.affi
   let : Algebra Γ(Y, κ.source.val) Γ(Y, V₀.val) := (Y.presheaf.map (homOfLE hV₀κ).op).hom.toAlgebra
   have := algebra_syntomic_appLE hf.2 l.base l.source l.source_le
   have := algebra_syntomic_appLE hf.2 κ.base κ.source κ.source_le
-  have : IsNoetherianRing Γ(X, l.base.val) := IsLocallyNoetherian.component_noetherian l.base
-  have : IsNoetherianRing Γ(X, κ.base.val) := IsLocallyNoetherian.component_noetherian κ.base
+  have : IsNoetherianRing Γ(X, l.base.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian l.base
+  have : IsNoetherianRing Γ(X, κ.base.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian κ.base
   have := l.neZero
   have := l.quasiFinite
   have := κ.neZero
@@ -502,7 +504,7 @@ theorem pullbackTate_classifiedTate_eq (κ l : ClassifiedChart f) (U₀ : X.affi
   rw [tateOf_pullbackTate l.k l.instR l.instC l.data Dl (Dl.comp l.data),
     tateOf_pullbackTate κ.k κ.instR κ.instC κ.data Dκ (Dκ.comp κ.data)]
   have := isLocallyNoetherian_source f hf
-  have : IsNoetherianRing Γ(Y, V₀.val) := IsLocallyNoetherian.component_noetherian V₀
+  have : IsNoetherianRing Γ(Y, V₀.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian V₀
   exact tateOf_eq_tateOf _ _ _ _ _ _ _ _ G₀
 
 /-- **The Tate maps of two classified charts agree on their overlap**, by the Claim. -/
@@ -510,7 +512,7 @@ theorem classifiedEquiv_restrict (κ l : ClassifiedChart f) (h : l.source.val �
     (s : Γ(detNL f hf, κ.source.val)) :
     classifiedEquiv f hf l ((detNL f hf).presheaf.map (homOfLE h).op s) =
       (omega f hf).presheaf.map (homOfLE h).op (classifiedEquiv f hf κ s) := by
-  refine (Scheme.Modules.isSheaf (omega f hf)).section_ext fun y hy ↦ ?_
+  refine (AlgebraicGeometry.Scheme.Modules.isSheaf (omega f hf)).section_ext fun y hy ↦ ?_
   obtain ⟨a₁, a₂, b₁, b₂, ha, hb, hyb, hba, hbW⟩ := exists_common_basicOpen f κ.base l.base
     κ.source l.source κ.source_le l.source_le y (h hy) hy l.source.val hy
   let U₀ : X.affineOpens := ⟨X.basicOpen a₁, κ.base.property.basicOpen a₁⟩
@@ -524,7 +526,7 @@ theorem classifiedEquiv_restrict (κ l : ClassifiedChart f) (h : l.source.val �
   have hV₀U₀ : V₀.val ≤ f ⁻¹ᵁ U₀.val := hba
   refine ⟨V₀.val, hV₀l, hyb, ?_⟩
   let : Algebra Γ(X, U₀.val) Γ(Y, V₀.val) := (f.appLE U₀ V₀ hV₀U₀).hom.toAlgebra
-  let : IsNoetherianRing Γ(X, U₀.val) := IsLocallyNoetherian.component_noetherian U₀
+  let : IsNoetherianRing Γ(X, U₀.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U₀
   have := algebra_syntomic_appLE hf.2 U₀ V₀ hV₀U₀
   have := AlgebraicGeometry.quasiFinite_appLE hf.1 U₀ V₀ hV₀U₀
   have := hf.1
@@ -588,7 +590,7 @@ theorem chartValue_tateIso (U : X.affineOpens) (V : Y.affineOpens) (hVU : V.val 
       (f.appLE U (Y.basicOpen b) ((Y.basicOpen_le b).trans hVU)).hom.toAlgebra
     haveI := algebra_syntomic_appLE hf.2 U ⟨Y.basicOpen b, V.property.basicOpen b⟩
       ((Y.basicOpen_le b).trans hVU)
-    haveI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+    haveI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
     chartValue (tateIso f hf) U ⟨Y.basicOpen b,
         V.property.basicOpen b⟩ ((Y.basicOpen_le b).trans hVU)
       G = tateOf k instR instC D G := by
@@ -596,7 +598,7 @@ theorem chartValue_tateIso (U : X.affineOpens) (V : Y.affineOpens) (hVU : V.val 
     (f.appLE U (Y.basicOpen b) ((Y.basicOpen_le b).trans hVU)).hom.toAlgebra
   have := algebra_syntomic_appLE hf.2 U ⟨Y.basicOpen b, V.property.basicOpen b⟩
     ((Y.basicOpen_le b).trans hVU)
-  have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   let κ : ClassifiedChart f :=
     ⟨U, V, hVU, b, n, d, inferInstance, k, inferInstance, instR, instC, D⟩
   have h₁ : chartValue (tateIso f hf) U κ.source κ.source_le (classifiedFact f hf κ) =
@@ -609,7 +611,7 @@ theorem chartValue_tateIso (U : X.affineOpens) (V : Y.affineOpens) (hVU : V.val 
 
 /-- **Clause (1): the Tate map carries `δ(NL_{Y/X})` to `τ_{Y/X}`.** -/
 theorem tateIso_deltaNL : (tateIso f hf).hom.app ⊤ (deltaNL f hf) = tau f hf := by
-  refine (Scheme.Modules.isSheaf (omega f hf)).section_ext fun y _ ↦ ?_
+  refine (AlgebraicGeometry.Scheme.Modules.isSheaf (omega f hf)).section_ext fun y _ ↦ ?_
   obtain ⟨κ, hyκ, -⟩ := exists_classifiedChart f hf ⊤ y trivial
   refine ⟨κ.source.val, le_top, hyκ, ?_⟩
   rw [← hom_app_restrict, tateIso_app]
@@ -617,11 +619,11 @@ theorem tateIso_deltaNL : (tateIso f hf).hom.app ⊤ (deltaNL f hf) = tau f hf :
     (f.appLE κ.base κ.source κ.source_le).hom.toAlgebra
   have := algebra_syntomic_appLE hf.2 κ.base κ.source κ.source_le
   have := AlgebraicGeometry.quasiFinite_appLE hf.1 κ.base κ.source κ.source_le
-  have : IsNoetherianRing Γ(X, κ.base.val) := IsLocallyNoetherian.component_noetherian κ.base
+  have : IsNoetherianRing Γ(X, κ.base.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian κ.base
   have := isLocallyNoetherian_source f hf
-  have : IsNoetherianRing Γ(Y, κ.source.val) := IsLocallyNoetherian.component_noetherian κ.source
+  have : IsNoetherianRing Γ(Y, κ.source.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian κ.source
   have := hf.1
-  have : Flat f := AlgebraicGeometry.flat hf.2
+  have : AlgebraicGeometry.Flat f := AlgebraicGeometry.flat hf.2
   have := κ.neZero
   have := κ.quasiFinite
   apply ((omegaData f hf).localEquiv κ.base κ.source κ.source_le (classifiedFact f hf κ)).injective
@@ -634,3 +636,4 @@ theorem tateIso_deltaNL : (tateIso f hf).hom.app ⊤ (deltaNL f hf) = tau f hf :
 end AlgebraicGeometry.TateMap
 
 end
+end Stacks

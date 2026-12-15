@@ -55,9 +55,10 @@ nilpotence of `f` on the dual `Ext` modules, which is
 * [Stacks Project, Tag 0A7U](https://stacks.math.columbia.edu/tag/0A7U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated DerivedCategory
+open _root_.CategoryTheory Limits Pretriangulated _root_.DerivedCategory
 open Pointwise
 
 attribute [local instance] HasDerivedCategory.standard
@@ -271,3 +272,4 @@ end Dualizing
 end Dualizing
 
 end
+end Stacks

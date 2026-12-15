@@ -90,11 +90,11 @@ variable (S : AlgebraizationSituation.{u})
 open subscheme of the Noetherian `X = Spec(A)`, hence locally Noetherian, and its underlying
 space is a subspace of a Noetherian space, hence quasi-compact. -/
 @[ega "I 10.4.4" "special case"]
-public instance isNoetherian_U_toScheme : IsNoetherian S.U.toScheme := by
+public instance isNoetherian_U_toScheme : AlgebraicGeometry.IsNoetherian S.U.toScheme := by
   have : IsLocallyNoetherian S.U.toScheme := isLocallyNoetherian_of_isOpenImmersion S.U.ι
   have : CompactSpace S.U :=
     isCompact_iff_compactSpace.mp (NoetherianSpace.isCompact (S.U : Set S.X))
-  exact (isNoetherian_iff S.U.toScheme).2 ⟨inferInstance, inferInstance⟩
+  exact (AlgebraicGeometry.isNoetherian_iff S.U.toScheme).2 ⟨inferInstance, inferInstance⟩
 
 /-- The locus `{y ∈ U ∩ Y : δ^Y_Z(y) ≤ k}` of points of `U ∩ Y` at distance at most `k` from
 `Z`, as a subset of `U`.  A point of `U ∩ Y` is a point `y` of `U` together with a point `z` of

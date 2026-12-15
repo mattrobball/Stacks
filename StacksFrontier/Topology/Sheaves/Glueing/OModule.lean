@@ -47,11 +47,13 @@ sections over the smaller open and rewriting under it does not fail the motive c
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace TopCat.Sheaf
+open scoped _root_.TopCat _root_.TopCat.Sheaf
 
 variable {X : TopCat.{u}} {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}}
 
@@ -298,3 +300,4 @@ noncomputable def sectionsLinearEquiv (i : ι) {V : Opens X} (hV : V ≤ U i) :
 end OModuleGlueData
 
 end TopCat.Sheaf
+end Stacks

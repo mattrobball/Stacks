@@ -43,35 +43,38 @@ constructions without asking users to choose that proof.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every quasi-compact open of a scheme locally of finite type over a field has finitely many
 irreducible components. -/
 @[ega "IV 4.4.1" "partial"]
 public theorem finite_irreducibleComponents_of_locallyOfFiniteType
-    (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType p] :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType p] :
     ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
   intro U hU
   have : CompactSpace U := (isCompact_iff_compactSpace).mp (by simpa using hU)
-  have : IsNoetherian U := IsNoetherian.mk
-  exact finite_irreducibleComponents_of_isNoetherian (X := U)
+  have : AlgebraicGeometry.IsNoetherian U := AlgebraicGeometry.IsNoetherian.mk
+  exact AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian (X := U)
 
 /-- The normalization scheme of a scheme locally of finite type over a field. -/
 public noncomputable abbrev normalizationSchemeOverField
-    (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType p] : Scheme.{u} :=
-  X.normalizationScheme (finite_irreducibleComponents_of_locallyOfFiniteType k p)
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType p] : AlgebraicGeometry.Scheme.{u} :=
+  (AlgebraicGeometry.Scheme.normalizationScheme X (finite_irreducibleComponents_of_locallyOfFiniteType k p))
 
 /-- The normalization morphism of a scheme locally of finite type over a field. -/
 public noncomputable abbrev normalizationOverField
-    (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType p] : normalizationSchemeOverField k p ⟶ X :=
-  X.normalization (finite_irreducibleComponents_of_locallyOfFiniteType k p)
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType p] : normalizationSchemeOverField k p ⟶ X :=
+  (AlgebraicGeometry.Scheme.normalization X (finite_irreducibleComponents_of_locallyOfFiniteType k p))
 
 end AlgebraicGeometry
+end Stacks

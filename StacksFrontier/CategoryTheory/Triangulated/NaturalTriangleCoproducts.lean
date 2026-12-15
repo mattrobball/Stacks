@@ -28,13 +28,15 @@ the direct sum of a family of objects of `C`, so does `R_X`.
 * [Stacks Project, Tag 0CRG](https://stacks.math.columbia.edu/tag/0CRG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v v' u u'
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D] [Preadditive D]
   [HasZeroObject D] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
@@ -42,8 +44,8 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D] [Preaddit
   (δ : RP ⟶ RX ⋙ shiftFunctor D (1 : ℤ))
 
 /-- The Mayer–Vietoris-shaped triangle at an object `E`. -/
-abbrev natMVTriangle (E : C) : Triangle D :=
-  Triangle.mk (biprod.lift (fU.app E) (fV.app E)) (biprod.desc (gU.app E) (-(gV.app E)))
+abbrev natMVTriangle (E : C) : Pretriangulated.Triangle D :=
+  Pretriangulated.Triangle.mk (biprod.lift (fU.app E) (fV.app E)) (biprod.desc (gU.app E) (-(gV.app E)))
     (δ.app E)
 
 variable {J : Type w} [HasCoproductsOfShape J D] (K : J → C) [HasCoproduct K]
@@ -92,7 +94,7 @@ the family to the triangle at their direct sum. -/
 def natMVTriangleComparison :
     coproductTriangle (fun j ↦ natMVTriangle RX RU RV RP fU fV gU gV δ (K j)) ⟶
       natMVTriangle RX RU RV RP fU fV gU gV δ (∐ K) :=
-  Triangle.homMk _ _ (sigmaComparison RX K) (natMVMiddleComparison RU RV K)
+  Pretriangulated.Triangle.homMk _ _ (sigmaComparison RX K) (natMVMiddleComparison RU RV K)
     (sigmaComparison RP K)
     (by
       refine Sigma.hom_ext _ _ fun j ↦ biprod.hom_ext _ _ ?_ ?_ <;>
@@ -102,8 +104,8 @@ def natMVTriangleComparison :
         simp [coproductTriangle, Limits.Sigma.ι_map_assoc, ι_comp_sigmaComparison])
     (by
       refine Sigma.hom_ext _ _ fun j ↦ ?_
-      simp only [coproductTriangle, natMVTriangle, Triangle.mk_obj₃, Triangle.mk_obj₁,
-        Triangle.mk_mor₃, Sigma.ι_comp_desc_assoc, Category.assoc, ι_comp_sigmaComparison_assoc]
+      simp only [coproductTriangle, natMVTriangle, Pretriangulated.Triangle.mk_obj₃, Pretriangulated.Triangle.mk_obj₁,
+        Pretriangulated.Triangle.mk_mor₃, Sigma.ι_comp_desc_assoc, Category.assoc, ι_comp_sigmaComparison_assoc]
       rw [shift_ι_comp_shift_sigmaComparison]
       exact (δ.naturality (Sigma.ι K j)).symm)
 
@@ -117,7 +119,7 @@ theorem isIso_sigmaComparison_of_natTrans_distTriang
     (hP : IsIso (sigmaComparison RP K)) :
     IsIso (sigmaComparison RX K) := by
   have := isIso_natMVMiddleComparison RU RV K hU hV
-  exact isIso₁_of_isIso₂₃ (natMVTriangleComparison RX RU RV RP fU fV gU gV δ K)
+  exact Pretriangulated.isIso₁_of_isIso₂₃ (natMVTriangleComparison RX RU RV RP fU fV gU gV δ K)
     (coproductTriangle_distinguished _ fun j ↦ hT (K j)) (hT (∐ K))
     (inferInstanceAs (IsIso (natMVMiddleComparison RU RV K)))
     (inferInstanceAs (IsIso (sigmaComparison RP K)))
@@ -132,9 +134,9 @@ theorem preservesColimit_of_natTrans_distTriang
     PreservesColimit (Discrete.functor K) RX :=
   PreservesCoproduct.of_iso_comparison RX K
     (i := isIso_sigmaComparison_of_natTrans_distTriang RX RU RV RP fU fV gU gV δ K hT
-      (isIso_sigmaComparison_of_preservesColimit RU K hU)
-      (isIso_sigmaComparison_of_preservesColimit RV K hV)
-      (isIso_sigmaComparison_of_preservesColimit RP K hP))
+      (Limits.isIso_sigmaComparison_of_preservesColimit RU K hU)
+      (Limits.isIso_sigmaComparison_of_preservesColimit RV K hV)
+      (Limits.isIso_sigmaComparison_of_preservesColimit RP K hP))
 
 section Whisker
 
@@ -155,8 +157,8 @@ theorem natMVTriangle_whiskerRight_mem_distTriang
       (Functor.whiskerRight fV G) (Functor.whiskerRight gU G) (Functor.whiskerRight gV G)
       (natMVδWhisker RX RP δ G) E ∈ distTriang D' := by
   have : PreservesBinaryBiproducts G := preservesBinaryBiproducts_of_preservesBiproducts G
-  refine isomorphic_distinguished _ (G.map_distinguished _ (hT E)) _
-    (Triangle.isoMk _ _ (Iso.refl _) (G.mapBiprod (RU.obj E) (RV.obj E)).symm (Iso.refl _) ?_ ?_ ?_)
+  refine Pretriangulated.isomorphic_distinguished _ (G.map_distinguished _ (hT E)) _
+    (Pretriangulated.Triangle.isoMk _ _ (Iso.refl _) (G.mapBiprod (RU.obj E) (RV.obj E)).symm (Iso.refl _) ?_ ?_ ?_)
   · dsimp [Functor.mapTriangle]
     rw [biprod.lift_mapBiprod, Category.id_comp]
   · dsimp [Functor.mapTriangle]
@@ -169,3 +171,4 @@ end Whisker
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

@@ -62,7 +62,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 /-- The global sections of a geometrically connected proper scheme over a field form a field:
 they are reduced with irreducible spectrum, hence a domain, and integral over the base field. -/
 theorem isField_globalSections_of_geometricallyConnected
-    [GeometricallyConnected f] [IsProper f] [IsReduced X] : IsField Γ(X, ⊤) := by
+    [GeometricallyConnected f] [IsProper f] [AlgebraicGeometry.IsReduced X] : IsField Γ(X, ⊤) := by
   let alg : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   have hint : Algebra.IsIntegral k Γ(X, ⊤) := ⟨fun x => by
     rw [_root_.IsIntegral, RingHom.algebraMap_toAlgebra]
@@ -73,7 +73,7 @@ theorem isField_globalSections_of_geometricallyConnected
       (Algebra.TensorProduct.rid k k Γ(X, ⊤)).toRingEquiv).irreducibleSpace_iff.mp
       ((Algebra.isGeometricallyIrreducible_iff_irreducibleSpace_primeSpectrum_tensorProduct
         k Γ(X, ⊤)).mp (isGeometricallyIrreducible_globalSections_of_isProper k f) k)
-  have hredSpec : IsReduced (Spec Γ(X, ⊤)) := (affine_isReduced_iff _).mpr hred
+  have hredSpec : AlgebraicGeometry.IsReduced (Spec Γ(X, ⊤)) := (affine_isReduced_iff _).mpr hred
   have hirrSpec : IrreducibleSpace (Spec Γ(X, ⊤)) := hirr
   have hdom : IsDomain Γ(X, ⊤) :=
     (affine_isIntegral_iff _).mp (isIntegral_of_irreducibleSpace_of_isReduced _)
@@ -118,7 +118,7 @@ trivial. No finiteness of the global sections over k is used."]
 theorem isIso_globalSections_of_isProper
     [GeometricallyReduced f] [GeometricallyConnected f] [IsProper f] :
     IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
-  have hXred : IsReduced X := self_of_isIntegral_of_geometrically (P := IsReduced)
+  have hXred : AlgebraicGeometry.IsReduced X := self_of_isIntegral_of_geometrically (P := AlgebraicGeometry.IsReduced)
     (inferInstance : GeometricallyReduced f).geometrically_isReduced
   let alg : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   have hint : Algebra.IsIntegral k Γ(X, ⊤) := ⟨fun x => by

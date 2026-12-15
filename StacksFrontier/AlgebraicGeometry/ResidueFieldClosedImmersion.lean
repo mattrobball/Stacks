@@ -21,6 +21,7 @@ The module imports only the two Mathlib files that carry `Scheme.Hom.residueFiel
 `IsClosedImmersion`, so any module using the statement can import it at no extra cost.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -28,12 +29,13 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The residue field map of a closed immersion is an isomorphism.** It is injective because
 it is a map of fields, and surjective because a closed immersion is surjective on stalks and the
 residue field is a quotient of the stalk. -/
-public theorem residueFieldMap_isIso_of_isClosedImmersion {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsClosedImmersion f] (x : X) : IsIso (f.residueFieldMap x) :=
+public theorem residueFieldMap_isIso_of_isClosedImmersion {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f] (x : X) : IsIso (f.residueFieldMap x) :=
   (ConcreteCategory.isIso_iff_bijective (f.residueFieldMap x)).2 ⟨RingHom.injective _, by
     intro z
     obtain ⟨b, hb⟩ := IsLocalRing.residue_surjective z
@@ -46,3 +48,4 @@ public theorem residueFieldMap_isIso_of_isClosedImmersion {X Y : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

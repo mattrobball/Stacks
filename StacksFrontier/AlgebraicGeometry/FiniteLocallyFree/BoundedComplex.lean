@@ -78,7 +78,7 @@ what makes the sub-object finitely presented.
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Cohomology.PerfectComplexes Stacks.Cohomology.TorAmplitude
-open StacksDraft.CartanEilenbergResolutions
+open _root_.Stacks.StacksDraft.CartanEilenbergResolutions
 
 universe u
 

@@ -41,15 +41,17 @@ quasi-coherent module being a sheaf on the affine étale charts.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Comparison
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (T : BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (T : BigFppfOver B S hS)
   (N : SheafOfModules.{u} (structureRingSheaf B S hS (yonedaSpace B S hS T)))
 
 /-- The Zariski reading of the étale symmetric algebra has commuting degree-one sections. -/
@@ -95,9 +97,9 @@ theorem bijective_selfOpensSmallEtaleRingHom (W : ((BigFppfOver.toScheme B S hS)
   have hfun : (selfOpensSmallEtaleRingHom T W : _ → _) =
       ((representedSchemeStructureSheaf B S hS T).obj.map
         ((representedSmallEtaleEquivalence B S hS T).counit.app
-          (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+          (SmallEtale.opensObj (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property W)).op) ∘
-        ((forget₂ CommRingCat RingCat).map (Scheme.Opens.topIso W).inv) :=
+        ((forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Opens.topIso W).inv) :=
     funext fun r => selfOpensStructureMap_hom_app T W r
   rw [hfun]
   exact (ConcreteCategory.bijective_of_isIso _).comp (ConcreteCategory.bijective_of_isIso _)
@@ -105,8 +107,8 @@ theorem bijective_selfOpensSmallEtaleRingHom (W : ((BigFppfOver.toScheme B S hS)
 variable {T N} in
 /-- **Over an affine open, the comparison is bijective in every nonnegative degree.** -/
 theorem bijective_zariskiReadingSymmetricAlgebraHom_app_of_isAffineOpen
-    (hN : N.IsQuasicoherentOnSite) (k : ℕ) {W : ((BigFppfOver.toScheme B S hS).obj T).Opens}
-    (hW : IsAffineOpen W) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (k : ℕ) {W : ((BigFppfOver.toScheme B S hS).obj T).Opens}
+    (hW : AlgebraicGeometry.IsAffineOpen W) :
     Function.Bijective (((zariskiReadingSymmetricAlgebraHom T N).app (k : ℤ)).val.app (op W)) := by
   have hqc :
       ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).obj N).IsQuasicoherent :=
@@ -116,13 +118,13 @@ theorem bijective_zariskiReadingSymmetricAlgebraHom_app_of_isAffineOpen
   have hψφ : ∀ r, e.symm (φ r) = r := e.symm_apply_apply
   have hφψ : ∀ s, φ (e.symm s) = s := e.apply_symm_apply
   have hW' :
-      IsAffine (smallEtaleScheme B S hS (yoneda.obj T) ((selfOpensFunctor B S hS T).obj W)) := by
-    change IsAffine (chartScheme ((selfOpensFunctor B S hS T).obj W))
+      AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS (yoneda.obj T) ((selfOpensFunctor B S hS T).obj W)) := by
+    change AlgebraicGeometry.IsAffine (chartScheme ((selfOpensFunctor B S hS T).obj W))
     rw [selfOpensFunctor_obj B S hS T W]
     exact hW
   have hunitZ := Stacks.SymGraded.AffinePieces.bijective_sheafifyUnit_image_top
     ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).obj N) hW (k : ℤ) W
-    hW.fromSpec_image_top
+    (AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hW)
   have hunitE := bijective_symmetricAlgebra_sheafifyUnit_of_isAffine B S hS (yonedaSpace B S hS T)
     N hN k ((selfOpensFunctor B S hS T).obj W) hW'
   have hcomp := Stacks.GradedAlgebra.bijective_unitalHom_app_of_transport
@@ -162,7 +164,7 @@ theorem bijective_zariskiReadingSymmetricAlgebraHom_app_of_isAffineOpen
 
 /-- **For a quasi-coherent module the comparison `Sym(ℱ_Zar) ⟶ (Sym ℱ)_Zar` is an isomorphism in
 every degree.** -/
-theorem isIso_zariskiReadingSymmetricAlgebraHom_app (hN : N.IsQuasicoherentOnSite) (n : ℤ) :
+theorem isIso_zariskiReadingSymmetricAlgebraHom_app (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (n : ℤ) :
     IsIso ((zariskiReadingSymmetricAlgebraHom T N).app n) := by
   refine Stacks.Algebraization.isIso_of_affine_sections_bijective
     (X := (BigFppfOver.toScheme B S hS).obj T) _ fun W => ?_
@@ -188,3 +190,4 @@ theorem isIso_zariskiReadingSymmetricAlgebraHom_app (hN : N.IsQuasicoherentOnSit
 end Comparison
 
 end AlgebraicGeometry.Space
+end Stacks

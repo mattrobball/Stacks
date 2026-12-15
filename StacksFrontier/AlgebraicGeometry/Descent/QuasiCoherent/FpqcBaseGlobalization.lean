@@ -49,13 +49,15 @@ hypothesis is part of a citation.
 * [Stacks Project, Tag 023T](https://stacks.math.columbia.edu/tag/023T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace QuasicoherentDescentData
 
@@ -76,8 +78,8 @@ family by a `Type u`-indexed fpqc refinement, the refinement transport carries e
 along it, and `sigmaEssSurjOverAnyBase` collapses the refinement to its one-element coproduct
 family. -/
 public theorem isEffective_fpqcPrecoverage_of_sigmaFamily
-    (hsig : EffectiveSigmaFamilyOverAnyBase.{u}) {S : Scheme.{u}}
-    (𝒰 : PreZeroHypercover.{v} S) (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S)
+    (hsig : EffectiveSigmaFamilyOverAnyBase.{u}) {S : AlgebraicGeometry.Scheme.{u}}
+    (𝒰 : PreZeroHypercover.{v} S) (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S)
     (D : QuasicoherentDescentData 𝒰.f) : D.IsEffective :=
   isEffective_of_mem_fpqcPrecoverage_of_sigma sigmaEssSurjOverAnyBase hsig 𝒰 h𝒰 D
 
@@ -98,8 +100,8 @@ universe `u`; the backward one is
 `AlgebraicGeometry.QuasicoherentDescentData.effectiveSigmaFamilyOverAnyBase_of_forall`. -/
 public theorem effectiveSigmaFamilyOverAnyBase_iff :
     EffectiveSigmaFamilyOverAnyBase.{u} ↔
-      ∀ {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S),
-        𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S →
+      ∀ {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S),
+        𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S →
           ∀ D : QuasicoherentDescentData 𝒰.f, D.IsEffective :=
   ⟨fun hsig _ 𝒰 h𝒰 D ↦ isEffective_fpqcPrecoverage_of_sigmaFamily hsig 𝒰 h𝒰 D,
     effectiveSigmaFamilyOverAnyBase_of_forall⟩
@@ -109,3 +111,4 @@ end QuasicoherentDescentData
 end AlgebraicGeometry
 
 end
+end Stacks

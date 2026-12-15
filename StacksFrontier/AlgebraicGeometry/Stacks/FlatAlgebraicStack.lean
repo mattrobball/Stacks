@@ -64,15 +64,17 @@ by a subtype, so its underlying 1-morphism is its first component.
 * [Stacks Project, Tag 06PW](https://stacks.math.columbia.edu/tag/06PW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06PW.** A 1-morphism of algebraic stacks over `S` is *flat* when it passes the
 existential smooth-diagram test of Stacks 06FM at flatness of morphisms of algebraic spaces:
@@ -94,7 +96,7 @@ abbrev IsFlat {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ �
           (Space.smoothMorphismProperty B S hS) a ha) ∧
       Stack.IsSurjectiveOnObjects B S hS
         (Stack.fibredCategory B S hS U).val.p 𝒳.val.val.p
-        (CatFiberedInGroupoids.homFunctor a) ∧
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor a) ∧
       (∃ hb : Stack.IsRepresentableByAlgebraicSpaces B S hS b.hom,
         Stack.HasRelativeProperty.{u, u, u + 1, u + 1} B S hS
           (Space.smoothMorphismProperty B S hS) b hb) ∧
@@ -103,3 +105,4 @@ abbrev IsFlat {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ �
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

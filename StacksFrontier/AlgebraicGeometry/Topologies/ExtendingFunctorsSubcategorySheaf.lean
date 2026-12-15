@@ -68,15 +68,17 @@ scheme live and which is the universe in which
 * [Stacks Project, Tag 0GDW](https://stacks.math.columbia.edu/tag/0GDW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe w u v
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Sections of a sheaf for a family of arrows -/
 
@@ -189,12 +191,12 @@ type. -/
 theorem hasCoveringPullbacks_isLocallyNoetherianOver (τ : CoveringTopology) :
     HasCoveringPullbacks τ (IsLocallyNoetherianOver (S := S)) := by
   intro X Y Z p q hY _hZ hq
-  have : IsLocallyNoetherian Y.left := hY
-  have : LocallyOfFinitePresentation (pullback.fst p q).left :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation)
+  have : AlgebraicGeometry.IsLocallyNoetherian Y.left := hY
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (pullback.fst p q).left :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
       ((IsPullback.of_hasPullback p q).map (Over.forget S)).flip
       (locallyOfFinitePresentation_of_coveringMorphismProperty τ hq)
-  exact LocallyOfFiniteType.isLocallyNoetherian (pullback.fst p q).left
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.fst p q).left
 
 /-- **The restriction of a sheaf on `(Sch/S)_τ` is a sheaf on the site `(𝒞)_τ`**, as soon as the
 full subcategory contains the fibre products of the members of its `τ`-coverings.
@@ -241,3 +243,4 @@ theorem preservesAffineLimitsOnSubcategory_of_preservesAffineLimits
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

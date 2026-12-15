@@ -39,27 +39,29 @@ along `D` are factorial, and in particular when `X` is regular.
 * [Stacks Project, Tag 0BCP](https://stacks.math.columbia.edu/tag/0BCP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Divisors TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Divisors _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A nonzerodivisor of the sections over a nonempty compact open of a scheme has nonempty basic
 open. -/
-private theorem basicOpen_ne_bot_of_isRegular {X : Scheme.{u}} {U : X.Opens}
+private theorem basicOpen_ne_bot_of_isRegular {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
     (hU : IsCompact (U : Set X)) {f : Γ(X, U)} (hf : _root_.IsRegular f)
     (hne : U ≠ ⊥) : X.basicOpen f ≠ ⊥ := by
   intro hbot
-  obtain ⟨n, hn⟩ := (Scheme.isNilpotent_iff_basicOpen_eq_bot_of_isCompact hU f).mpr hbot
+  obtain ⟨n, hn⟩ := (AlgebraicGeometry.Scheme.isNilpotent_iff_basicOpen_eq_bot_of_isCompact hU f).mpr hbot
   have hone : (1 : Γ(X, U)) = 0 := (hf.left.pow n) (by simp [hn])
-  exact hne (by rw [← X.basicOpen_one (U := U), hone, Scheme.basicOpen_zero])
+  exact hne (by rw [← X.basicOpen_one (U := U), hone, AlgebraicGeometry.Scheme.basicOpen_zero])
 
 /-- The restriction of a nonzerodivisor on an affine open to a basic open of it is a
 nonzerodivisor. -/
-private theorem isRegular_restrict_basicOpen {X : Scheme.{u}} {U W : X.affineOpens}
+private theorem isRegular_restrict_basicOpen {X : AlgebraicGeometry.Scheme.{u}} {U W : X.affineOpens}
     (hUW : (W : X.Opens) ≤ (U : X.Opens)) (g f : Γ(X, U))
     (e : W.val = X.basicOpen g) (hf : _root_.IsRegular f) :
     _root_.IsRegular ((X.presheaf.map (homOfLE hUW).op).hom f) := by
@@ -73,7 +75,7 @@ private theorem isRegular_restrict_basicOpen {X : Scheme.{u}} {U W : X.affineOpe
 
 /-- The support of an effective Cartier divisor on a scheme is nowhere dense. -/
 theorem isNowhereDense_supportSet_of_isEffectiveCartierDivisor
-    {X : Scheme.{u}} (I : X.IdealSheafData) (hI : IsEffectiveCartierDivisor I) :
+    {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (hI : IsEffectiveCartierDivisor I) :
     IsNowhereDense (I.supportSet : Set X) := by
   rw [IsNowhereDense, I.isClosed_supportSet.closure_eq]
   refine Set.eq_empty_iff_forall_notMem.mpr fun x hxInt => ?_
@@ -90,7 +92,7 @@ theorem isNowhereDense_supportSet_of_isEffectiveCartierDivisor
   obtain ⟨g, hgV, hxg⟩ := hU.exists_basicOpen_le (V := V) ⟨x, ⟨hxInt, hxU⟩⟩ hxU
   have hWU : X.basicOpen g ≤ U := X.basicOpen_le g
   have hle : X.basicOpen ((X.presheaf.map (homOfLE hWU).op).hom f) ≤
-      X.basicOpen g ⊓ X.basicOpen f := le_of_eq (Scheme.basicOpen_res _ _ _)
+      X.basicOpen g ⊓ X.basicOpen f := le_of_eq (AlgebraicGeometry.Scheme.basicOpen_res _ _ _)
   refine basicOpen_ne_bot_of_isRegular (hU.basicOpen g).isCompact
     (isRegular_restrict_basicOpen (U := ⟨U, hU⟩)
       (W := X.affineBasicOpen (U := ⟨U, hU⟩) g) hWU g f rfl hf)
@@ -102,8 +104,8 @@ theorem isNowhereDense_supportSet_of_isEffectiveCartierDivisor
 ring there. -/
 @[ega "IV 21.6.2" "partial", sga "1 II 5.9" "partial"]
 private theorem codimension_closureSingleton_eq_ringKrullDim_stalk
-    {X : Scheme.{u}} (x : X) :
-    (codimension (IrreducibleCloseds.closureSingleton x) : WithBot ℕ∞) =
+    {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
+    (codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) : WithBot ℕ∞) =
       ringKrullDim (X.presheaf.stalk x) := by
   rw [codimension_eq_coheight, AlgebraicGeometry.ringKrullDim_stalk_eq_coheight,
     ← Order.coheight_orderIso (irreducibleSetEquivPoints (α := X)).symm x]
@@ -111,32 +113,32 @@ private theorem codimension_closureSingleton_eq_ringKrullDim_stalk
 
 /-- If the closed subscheme `I` is cut out on an affine open `U` by a single section `f`, then on
 any smaller affine open it is cut out by the restriction of `f`. -/
-private theorem ideal_eq_span_restrict_of_chart {X : Scheme.{u}} (I : X.IdealSheafData)
+private theorem ideal_eq_span_restrict_of_chart {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     {U W : X.affineOpens} (hWU : W ≤ U) (f : Γ(X, U))
-    (e : pullback I.subschemeι U.val.ι ≅ Spec (.of (Γ(X, U.val) ⧸ Ideal.span {f})))
+    (e : Limits.pullback I.subschemeι U.val.ι ≅ AlgebraicGeometry.Spec (.of (Γ(X, U.val) ⧸ Ideal.span {f})))
     (he : pullback.snd I.subschemeι U.val.ι ≫ U.property.isoSpec.hom =
-      e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {f})))) :
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {f})))) :
     I.ideal W = Ideal.span {(X.presheaf.map (homOfLE hWU).op).hom f} := by
   rw [← I.map_ideal hWU, ideal_eq_quotient_of_chart I U.val U.property (Ideal.span {f}) e he,
     Ideal.map_span]
   simp
 
 /-- The support of a product of ideal sheaves contains the support of each factor. -/
-private theorem mem_supportSet_mul_right {X : Scheme.{u}} (E J : X.IdealSheafData) {x : X}
+private theorem mem_supportSet_mul_right {X : AlgebraicGeometry.Scheme.{u}} (E J : X.IdealSheafData) {x : X}
     (hx : x ∈ J.supportSet) : x ∈ (E * J).supportSet := by
   change x ∈ ((E * J).support : Set X)
-  rw [Scheme.IdealSheafData.support_mul]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.support_mul]
   exact Or.inr (by simpa using hx)
 
 /-- If `I = E · J` with `E` an effective Cartier divisor, and `E` and `I` agree over an open `V`,
 then no point of `V` lies in the support of `J`. -/
-private theorem notMem_supportSet_of_comap_eq {X : Scheme.{u}} (E I J : X.IdealSheafData)
+private theorem notMem_supportSet_of_comap_eq {X : AlgebraicGeometry.Scheme.{u}} (E I J : X.IdealSheafData)
     (hE : IsEffectiveCartierDivisor E) (V : X.Opens) (hIE : E.comap V.ι = I.comap V.ι)
     (hIJ : I = E * J) {x : X} (hxJ : x ∈ J.supportSet) (hxV : x ∈ V) : False := by
   have hxI : x ∈ I.supportSet := hIJ ▸ mem_supportSet_mul_right E J hxJ
   have hsup : (E.support.preimage V.ι.continuous : Set V.toScheme) =
       (I.support.preimage V.ι.continuous : Set V.toScheme) := by
-    simpa only [Scheme.IdealSheafData.support_comap] using
+    simpa only [AlgebraicGeometry.Scheme.IdealSheafData.support_comap] using
       congrArg (fun K : V.toScheme.IdealSheafData => (K.support : Set V.toScheme)) hIE
   have hxE : x ∈ E.supportSet := (Set.ext_iff.mp hsup ⟨x, hxV⟩).mpr (show
       (⟨x, hxV⟩ : V.toScheme) ∈ (I.support.preimage V.ι.continuous : Set V.toScheme) from hxI)
@@ -157,12 +159,12 @@ private theorem notMem_supportSet_of_comap_eq {X : Scheme.{u}} (E I J : X.IdealS
   have hEspan : E.ideal W = Ideal.span {fW} :=
     ideal_eq_span_restrict_of_chart E hWV₀ f e he
   have hWcomp : E.comap W.val.ι = I.comap W.val.ι := by
-    simpa only [← Scheme.homOfLE_ι X hWV, Scheme.IdealSheafData.comap_comp] using
+    simpa only [← AlgebraicGeometry.Scheme.homOfLE_ι X hWV, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp] using
       congrArg (fun K => K.comap (X.homOfLE hWV)) hIE
   have hWideal : E.ideal W = I.ideal W :=
     eq_of_heq ((ideal_comap_top_heq E W).symm.trans
       ((heq_of_eq (congrArg
-        (fun K : W.val.toScheme.IdealSheafData => K.ideal ⟨⊤, isAffineOpen_top W.val⟩)
+        (fun K : W.val.toScheme.IdealSheafData => K.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top W.val⟩)
         hWcomp)).trans (ideal_comap_top_heq I W)))
   have hprincipal : Ideal.span {fW} = Ideal.span {fW} * J.ideal W := by
     calc Ideal.span {fW} = E.ideal W := hEspan.symm
@@ -180,10 +182,10 @@ private theorem notMem_supportSet_of_comap_eq {X : Scheme.{u}} (E I J : X.IdealS
 
 /-- Every point of the support of an effective Cartier divisor on a locally Noetherian scheme is
 a specialisation of a point of the support whose closure has codimension one. -/
-private theorem exists_specializes_codimension_eq_one {X : Scheme.{u}} [IsLocallyNoetherian X]
+private theorem exists_specializes_codimension_eq_one {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (I : X.IdealSheafData) (hI : IsEffectiveCartierDivisor I) {x : X} (hx : x ∈ I.supportSet) :
     ∃ y ∈ I.supportSet, y ⤳ x ∧
-      codimension (IrreducibleCloseds.closureSingleton y) = 1 := by
+      codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton y) = 1 := by
   obtain ⟨ξ, hξ⟩ : x ∈ Set.range I.subschemeι := by rw [I.range_subschemeι]; exact hx
   let c : irreducibleComponents I.subscheme :=
     ⟨irreducibleComponent ξ, irreducibleComponent_mem_irreducibleComponents ξ⟩
@@ -200,18 +202,18 @@ private theorem exists_specializes_codimension_eq_one {X : Scheme.{u}} [IsLocall
 
 /-- If `I = E · J` with `E` and `J` effective Cartier divisors, `E` and `I` agree over an open `V`,
 and `V` contains every point of `I` whose closure has codimension one, then `I = E`. -/
-private theorem eq_of_mul_eq_of_codimension_one_mem {X : Scheme.{u}} [IsLocallyNoetherian X]
+private theorem eq_of_mul_eq_of_codimension_one_mem {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (E I J : X.IdealSheafData) (hE : IsEffectiveCartierDivisor E)
     (hJ : IsEffectiveCartierDivisor J) (hIJ : I = E * J) (V : X.Opens)
     (hIE : E.comap V.ι = I.comap V.ι)
-    (hV : ∀ y ∈ I.supportSet, codimension (IrreducibleCloseds.closureSingleton y) = 1 → y ∈ V) :
+    (hV : ∀ y ∈ I.supportSet, codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton y) = 1 → y ∈ V) :
     I = E := by
   have hJempty : J.supportSet = ∅ := by
     refine Set.eq_empty_iff_forall_notMem.mpr fun x hxJ => ?_
     obtain ⟨y, hyJ, -, hycod⟩ := exists_specializes_codimension_eq_one J hJ hxJ
     have hyI : y ∈ I.supportSet := hIJ ▸ mem_supportSet_mul_right E J hyJ
     exact notMem_supportSet_of_comap_eq E I J hE V hIE hIJ hyJ (hV y hyI hycod)
-  rw [hIJ, (Scheme.IdealSheafData.support_eq_bot_iff (I := J)).mp (SetLike.coe_injective hJempty)]
+  rw [hIJ, (AlgebraicGeometry.Scheme.IdealSheafData.support_eq_bot_iff (I := J)).mp (SetLike.coe_injective hJempty)]
   simp
 
 /-- Let `X` be a Noetherian scheme and `D` an effective Cartier divisor on `X` whose points are
@@ -220,10 +222,10 @@ combination of the `Dᵢ`: there is a finitely supported `a : ι →₀ ℕ` wit
 `ℐ_D = Π ℐ_{Dᵢ}^{aᵢ}`. -/
 @[stacks 0BCP "decomposition"]
 theorem exists_finsupp_eq_prod_of_support_cover
-    {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (hI : IsEffectiveCartierDivisor I)
     {ι : Type v} (D : ι → X.IdealSheafData)
-    (hD : ∀ i, IsIntegral (D i).subscheme ∧ IsEffectiveCartierDivisor (D i))
+    (hD : ∀ i, AlgebraicGeometry.IsIntegral (D i).subscheme ∧ IsEffectiveCartierDivisor (D i))
     (hcover : ∀ x ∈ I.supportSet, ∃ i, x ∈ (D i).supportSet) :
     ∃ a : ι →₀ ℕ, I = a.prod fun i n => D i ^ n := by
   classical
@@ -243,11 +245,11 @@ theorem exists_finsupp_eq_prod_of_support_cover
 /-- On a locally Noetherian scheme, an effective Cartier divisor supported on an integral
 effective Cartier divisor `D` is a power of `D`. -/
 theorem exists_pow_eq_of_supportSet_subset
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (I D : X.IdealSheafData)
-    (hI : IsEffectiveCartierDivisor I) (hDint : IsIntegral D.subscheme)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (I D : X.IdealSheafData)
+    (hI : IsEffectiveCartierDivisor I) (hDint : AlgebraicGeometry.IsIntegral D.subscheme)
     (hD : IsEffectiveCartierDivisor D) (hsub : I.supportSet ⊆ D.supportSet) :
     ∃ k : ℕ, I = D ^ k := by
-  let _ : IsIntegral D.subscheme := hDint
+  let _ : AlgebraicGeometry.IsIntegral D.subscheme := hDint
   obtain ⟨k, hDk, hle, U, hUeq, hU⟩ :=
     exists_le_pow_comap_eq_of_supportSet_subset I D hD hsub
   obtain ⟨J, hJeff, hIJ⟩ := exists_isEffectiveCartierDivisor_mul_eq_of_le (D ^ k) I hDk hI hle
@@ -259,12 +261,12 @@ of `X` at the points of `D` are unique factorization domains — in particular i
 then there is a family of integral effective Cartier divisors covering the points of `D`. -/
 @[stacks 0BCP "existence of the covering divisors"]
 theorem exists_integral_effectiveCartierDivisors_cover_supportSet
-    {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (hI : IsEffectiveCartierDivisor I)
     (h : (∀ x : X, x ∈ I.supportSet → UniqueFactorizationMonoid (X.presheaf.stalk x)) ∨
       IsRegular X) :
     ∃ S : Set X.IdealSheafData,
-      (∀ J ∈ S, IsIntegral J.subscheme ∧ IsEffectiveCartierDivisor J) ∧
+      (∀ J ∈ S, AlgebraicGeometry.IsIntegral J.subscheme ∧ IsEffectiveCartierDivisor J) ∧
       (∀ x ∈ I.supportSet, ∃ J ∈ S, x ∈ J.supportSet) := by
   obtain ⟨D, Z, hD, hZ, hcover⟩ :=
     exists_integral_effectiveCartierDivisors_cover X I
@@ -281,3 +283,4 @@ theorem exists_integral_effectiveCartierDivisors_cover_supportSet
 end AlgebraicGeometry
 
 end
+end Stacks

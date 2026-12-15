@@ -21,9 +21,10 @@ it is defined at a stage, becomes an étale equivalence relation at a later stag
 presents a finite-presentation model of the space.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -483,7 +484,7 @@ private theorem exists_model_of_stage_relation_of_limitFacts
     rw [hcmpOdef, htOOdef]
     simp only [Category.assoc, Iso.inv_hom_id_assoc, reassoc_of% hrcOt,
       Functor.map_comp, reassoc_of% hζsnd]
-  let cmpSite : pullback tO sO ⟶ RO := yoneda.preimage cmpO.left
+  let cmpSite : Limits.pullback tO sO ⟶ RO := yoneda.preimage cmpO.left
   have hcmpSite₁ : cmpSite ≫ sO = pullback.fst tO sO ≫ sO :=
     yoneda.map_injective (by
       simpa [cmpSite, hsOl, htOl, cfstₒ] using congrArg (fun z => z.left) hcmpS)
@@ -594,3 +595,4 @@ private theorem exists_model_of_stage_relation_of_limitFacts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

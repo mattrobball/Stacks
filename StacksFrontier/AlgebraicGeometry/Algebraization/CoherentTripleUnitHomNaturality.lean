@@ -54,7 +54,7 @@ private theorem adjunction_homEquiv_app_top {X Y : Scheme.{u}} (g : X ⟶ Y)
     (x : Γ(M, ⊤)) :
     N.presheaf.map (eqToHom (show (⊤ : X.Opens) = g ⁻¹ᵁ ⊤ by simp)).op
         (((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv M N k).app ⊤ x) =
-      k.app ⊤ (pullbackGlobalSections g M x) := by
+      k.app ⊤ (AlgebraicGeometry.pullbackGlobalSections g M x) := by
   rw [Adjunction.homEquiv_unit, Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply,
     Scheme.Modules.pushforward_map_app]
   exact (moduleHom_app_restrict k
@@ -67,11 +67,11 @@ is the morphism attached to `k` applied to the pullback of `x`. -/
 private theorem unitHomEquivTop_naturality {X Y : Scheme.{u}} (g : X ⟶ Y)
     {M : Y.Modules} {N : X.Modules} (k : (Scheme.Modules.pullback g).obj M ⟶ N)
     (x : Γ(M, ⊤)) :
-    (Scheme.Modules.pullbackUnitIso g).hom ≫
-        Scheme.Modules.unitHomEquivTop N (k.app ⊤ (pullbackGlobalSections g M x)) =
-      (Scheme.Modules.pullback g).map (Scheme.Modules.unitHomEquivTop M x) ≫ k := by
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom ≫
+        AlgebraicGeometry.Scheme.Modules.unitHomEquivTop N (k.app ⊤ (AlgebraicGeometry.pullbackGlobalSections g M x)) =
+      (Scheme.Modules.pullback g).map (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M x) ≫ k := by
   rw [← adjunction_homEquiv_app_top g k x]
-  exact Scheme.Modules.pullbackUnitIso_sections_naturality g M N k x
+  exact AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_sections_naturality g M N k x
 
 /-- **`hcompat` reduces to an equation of global sections.** Given `x : Γ(L.F, ⊤)` and
 `x₀ : Γ(L.F₀, ⊤)` whose images under `Stacks.Algebraization.globalSectionsMap A f L` and
@@ -82,13 +82,13 @@ public theorem hcompat_of_eq_globalSectionsMap {A : Type u} [CommRing A] [IsLoca
     {f : A} {L : CoherentTriple A f}
     (x : Γ(L.F, ⊤)) (x₀ : Γ(L.F₀, ⊤))
     (hx : globalSectionsMap A f L x =
-      pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀) :
-    ((Scheme.Modules.pullbackUnitIso (puncturedClosedFibreRestriction A f)).inv ≫
+      AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀) :
+    ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (puncturedClosedFibreRestriction A f)).inv ≫
           (Scheme.Modules.pullback (puncturedClosedFibreRestriction A f)).map
-            (Scheme.Modules.unitHomEquivTop L.F x)) ≫ L.alpha.hom =
-        (Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
+            (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F x)) ≫ L.alpha.hom =
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
           (Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map
-            (Scheme.Modules.unitHomEquivTop L.F₀ x₀) := by
+            (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F₀ x₀) := by
   have h1 := unitHomEquivTop_naturality (puncturedClosedFibreRestriction A f) L.alpha.hom x
   rw [← globalSectionsMap_apply] at h1
   have h2 := unitHomEquivTop_naturality (puncturedClosedFibre A f).ι

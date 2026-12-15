@@ -74,7 +74,7 @@ a route that does not use this file.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (exists_quasiIso_isKInjective)
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.HypercohomologyEdge.HomologyComparison (derivedHomologyComparison)
@@ -82,7 +82,7 @@ open Stacks.Cohomology.HypercohomologyEdge.HomologyComparison (derivedHomologyCo
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
-attribute [local instance] RingedSpaceModuleAdjunction.preservesLimits_modulePushforward
+attribute [local instance] preservesLimits_modulePushforward
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange

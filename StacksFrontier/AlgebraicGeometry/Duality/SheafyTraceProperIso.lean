@@ -62,10 +62,10 @@ attribute [local instance] Stacks.AssociatedSheaf.hasModuleSheafify
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- **`Rf_*` of a proper morphism preserves pseudo-coherence**, at the standard model. -/
-theorem isPseudoCoherent_derivedPushforward_standard_of_isProper [IsNoetherian Y] [IsProper f]
+theorem isPseudoCoherent_derivedPushforward_standard_of_isProper [AlgebraicGeometry.IsNoetherian Y] [IsProper f]
     (E : DerivedCategory X.Modules)
-    (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
-    RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) ((derivedPushforward f).obj E) :=
+    (hE : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) ((derivedPushforward f).obj E) :=
   AlgebraicGeometry.ProperSupportCoherent.isPseudoCoherent_derivedPushforwardModules_of_isProper
     f E hE
 
@@ -117,9 +117,9 @@ theorem isIso_coherator_map_sheafyTrace_of_adjunction (L : quasiCoherentDerivedC
 of Noetherian schemes, `a` a right adjoint of `Rf_* : D_QCoh(𝒪_X) ⥤ D_QCoh(𝒪_Y)`,
 `L ∈ D^-_Coh(𝒪_X)` and `K ∈ D^+_QCoh(𝒪_Y)`. Then the map
 `Rf_*R𝓗om_{𝒪_X}(L, a(K)) ⟶ R𝓗om_{𝒪_Y}(Rf_*L, K)` of [Stacks, Tag 0B6H] is an isomorphism. -/
-theorem isIso_sheafyTrace_of_isProper_of_adjunction [IsProper f] [IsNoetherian X]
-    [IsNoetherian Y] (L : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y)
-    (hL : DerivedCategoryB.derivedCategoryBMinus (fun N : X.Modules => N.IsCoherent) L.obj)
+theorem isIso_sheafyTrace_of_isProper_of_adjunction [IsProper f] [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] (L : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y)
+    (hL : DerivedCategoryB.derivedCategoryBMinus (fun N : X.Modules => (Root.SheafOfModules.IsCoherent N)) L.obj)
     (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
     IsIso (sheafyTrace f
       (derivedTensorHomAdjunction (Stacks.SheafOfModules.ringedSite X.sheaf))
@@ -138,9 +138,9 @@ end Adjunction
 `Rf_*R𝓗om_{𝒪_X}(L, a(K)) ⟶ R𝓗om_{𝒪_Y}(Rf_*L, K)` of [Stacks, Tag 0B6H], for `a` the right
 adjoint of `Rf_* : D_QCoh(𝒪_X) ⥤ D_QCoh(𝒪_Y)`, is an isomorphism. -/
 @[stacks 0GEW]
-theorem isIso_sheafyTrace_of_isProper_of_derivedCategoryBMinus [IsProper f] [IsNoetherian X]
-    [IsNoetherian Y] (L : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y)
-    (hL : DerivedCategoryB.derivedCategoryBMinus (fun N : X.Modules => N.IsCoherent) L.obj)
+theorem isIso_sheafyTrace_of_isProper_of_derivedCategoryBMinus [IsProper f] [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] (L : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y)
+    (hL : DerivedCategoryB.derivedCategoryBMinus (fun N : X.Modules => (Root.SheafOfModules.IsCoherent N)) L.obj)
     (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
     IsIso (sheafyTrace f
       (derivedTensorHomAdjunction (Stacks.SheafOfModules.ringedSite X.sheaf))

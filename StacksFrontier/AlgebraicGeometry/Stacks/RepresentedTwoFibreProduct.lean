@@ -49,52 +49,54 @@ site.
 * [Stacks Project, Tag 04SW](https://stacks.math.columbia.edu/tag/04SW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section RepresentingMap
 
-variable (𝒳 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS))
+variable (𝒳 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS))
   (F H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eF : StacksRepresentableCFG.EquivalenceOver
-    𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+    𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eH : StacksRepresentableCFG.EquivalenceOver
-    𝒵.val.p (presheafOfCategories (H ⋙ typeToCat)).p)
+    𝒵.val.p (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
 
 /-- **Stacks 04SW**, as a map of representing presheaves: the morphism `F ⟶ H` of representing
 presheaves induced by a 1-morphism `f : 𝒳 ⟶ 𝒵` over the site. -/
 noncomputable abbrev representingMap (f : 𝒳 ⟶ 𝒵) : F ⟶ H :=
   morphismSpaceEquiv B S hS 𝒳 𝒵 F H eF eH
-    (Quotient.mk _ ⟨CatFiberedInGroupoids.homFunctor f,
-      CatFiberedInGroupoids.homFunctor_comp_p f⟩)
+    (Quotient.mk _ ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor f,
+      CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f⟩)
 
 end RepresentingMap
 
-variable (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 variable (F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 variable (eF : StacksRepresentableCFG.EquivalenceOver
-    𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+    𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver
-    𝒴.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+    𝒴.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
   (eH : StacksRepresentableCFG.EquivalenceOver
-    𝒵.val.p (presheafOfCategories (H ⋙ typeToCat)).p)
+    𝒵.val.p (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
 variable (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵)
 
 /-- The structure functor of the 2-fibre product of `f` and `g` taken in the categories over the
 site. -/
 abbrev twoFibreProductStructureFunctor :
-    TwoFibreProductOver 𝒳.val.p 𝒴.val.p 𝒵.val.p
-        (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor g) ⥤
+    CategoryTheory.TwoFibreProductOver 𝒳.val.p 𝒴.val.p 𝒵.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor g) ⥤
       BigFppfOver B S hS :=
-  TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒴.val.p 𝒵.val.p
-    (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor g)
+  CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒴.val.p 𝒵.val.p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor g)
 
 /-- **Stacks 04SD for represented stacks.** The isomorphism classes in the fibre over `U` of the
 2-fibre product `𝒳 ×_𝒵 𝒴` are the sections over `U` of the fibre product `F ×_H G` of the
@@ -102,27 +104,27 @@ representing presheaves. -/
 noncomputable def twoFibreProductIsoClassSectionEquiv (U : BigFppfOver B S hS) :
     _root_.Quotient (isIsomorphicSetoid
         ((twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g).Fiber U)) ≃
-      (Presheaf.fibreProduct (representingMap B S hS 𝒳 𝒵 F H eF eH f)
+      (CategoryTheory.Presheaf.fibreProduct (representingMap B S hS 𝒳 𝒵 F H eF eH f)
         (representingMap B S hS 𝒴 𝒵 G H eG eH g)).obj (op U) := by
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
-  let : 𝒵.val.p.IsFiberedInSetoids :=
+  let : (CategoryTheory.Functor.IsFiberedInSetoids 𝒵.val.p) :=
     StacksRepresentableCFG.isFiberedInSetoids_of_equivalenceOver eH
-      (PresheafOfCategories.isFiberedInSetoids_discreteProjection H)
-  refine (Functor.twoFibreProductIsoClassEquiv
-    (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒵.property
-      (CatFiberedInGroupoids.homFunctor_comp_p f))
-    (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒵.property
-      (CatFiberedInGroupoids.homFunctor_comp_p g)) U).trans
-    ((Equiv.prodCongr (PresheafOfCategories.isoClassSectionEquiv eF U)
-      (PresheafOfCategories.isoClassSectionEquiv eG U)).subtypeEquiv ?_)
+      (CategoryTheory.PresheafOfCategories.isFiberedInSetoids_discreteProjection H)
+  refine (CategoryTheory.Functor.twoFibreProductIsoClassEquiv
+    (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒵.property
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f))
+    (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒵.property
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g)) U).trans
+    ((Equiv.prodCongr (CategoryTheory.PresheafOfCategories.isoClassSectionEquiv eF U)
+      (CategoryTheory.PresheafOfCategories.isoClassSectionEquiv eG U)).subtypeEquiv ?_)
   intro ab
   have hf := morphismSpaceEquiv_app_isoClassSection B S hS 𝒳 𝒵 F H eF eH
-    ⟨CatFiberedInGroupoids.homFunctor f, CatFiberedInGroupoids.homFunctor_comp_p f⟩ U ab.1
+    ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor f, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f⟩ U ab.1
   have hg := morphismSpaceEquiv_app_isoClassSection B S hS 𝒴 𝒵 G H eG eH
-    ⟨CatFiberedInGroupoids.homFunctor g, CatFiberedInGroupoids.homFunctor_comp_p g⟩ U ab.2
-  refine ⟨fun h => ?_, fun h => PresheafOfCategories.isoClassSection_injective eH U ?_⟩
-  · exact hf.trans ((congrArg (PresheafOfCategories.isoClassSection eH U) h).trans hg.symm)
+    ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor g, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g⟩ U ab.2
+  refine ⟨fun h => ?_, fun h => CategoryTheory.PresheafOfCategories.isoClassSection_injective eH U ?_⟩
+  · exact hf.trans ((congrArg (CategoryTheory.PresheafOfCategories.isoClassSection eH U) h).trans hg.symm)
   · exact hf.symm.trans (h.trans hg)
 
 /-- The section of `F` in the pair attached to a class in the fibre of the 2-fibre product over
@@ -135,11 +137,11 @@ theorem twoFibreProductIsoClassSectionEquiv_val_fst
       ((twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g).Fiber U))) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     (twoFibreProductIsoClassSectionEquiv B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g U c).val.1 =
-      PresheafOfCategories.isoClassSection eF U
-        ((Functor.isoClassMap (p := twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g)
+      CategoryTheory.PresheafOfCategories.isoClassSection eF U
+        ((CategoryTheory.Functor.isoClassMap (p := twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g)
           (q := 𝒳.val.p)
-          (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.property
-            TwoFibreProductOver.fst_comp_eq)).app (op U) c) := by
+          (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.property
+            CategoryTheory.TwoFibreProductOver.fst_comp_eq)).app (op U) c) := by
   induction c using _root_.Quotient.ind with
   | _ x => rfl
 
@@ -152,26 +154,26 @@ theorem twoFibreProductIsoClassSectionEquiv_naturality
     (c : _root_.Quotient (isIsomorphicSetoid
       ((twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g).Fiber U))) :
     (twoFibreProductIsoClassSectionEquiv B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g V
-        ((twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g).isoClassPresheaf.map k.op c)).val =
+        ((CategoryTheory.Functor.isoClassPresheaf (twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g)).map k.op c)).val =
       (F.map k.op
           (twoFibreProductIsoClassSectionEquiv B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g U c).val.1,
         G.map k.op
           (twoFibreProductIsoClassSectionEquiv B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g U c).val.2) := by
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
-  let : 𝒵.val.p.IsFiberedInSetoids :=
+  let : (CategoryTheory.Functor.IsFiberedInSetoids 𝒵.val.p) :=
     StacksRepresentableCFG.isFiberedInSetoids_of_equivalenceOver eH
-      (PresheafOfCategories.isFiberedInSetoids_discreteProjection H)
-  have hnat := Functor.twoFibreProductIsoClassMap_naturality
-    (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒵.property
-      (CatFiberedInGroupoids.homFunctor_comp_p f))
-    (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒵.property
-      (CatFiberedInGroupoids.homFunctor_comp_p g)) k c
+      (CategoryTheory.PresheafOfCategories.isFiberedInSetoids_discreteProjection H)
+  have hnat := CategoryTheory.Functor.twoFibreProductIsoClassMap_naturality
+    (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒵.property
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f))
+    (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒵.property
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g)) k c
   refine Prod.ext ?_ ?_
-  · exact (congrArg (PresheafOfCategories.isoClassSection eF V) (congrArg Prod.fst hnat)).trans
-      (PresheafOfCategories.isoClassSection_map eF k _)
-  · exact (congrArg (PresheafOfCategories.isoClassSection eG V) (congrArg Prod.snd hnat)).trans
-      (PresheafOfCategories.isoClassSection_map eG k _)
+  · exact (congrArg (CategoryTheory.PresheafOfCategories.isoClassSection eF V) (congrArg Prod.fst hnat)).trans
+      (CategoryTheory.PresheafOfCategories.isoClassSection_map eF k _)
+  · exact (congrArg (CategoryTheory.PresheafOfCategories.isoClassSection eG V) (congrArg Prod.snd hnat)).trans
+      (CategoryTheory.PresheafOfCategories.isoClassSection_map eG k _)
 
 /-- Naturality of `AlgebraicGeometry.Stack.twoFibreProductIsoClassSectionEquiv`, read as an
 equality of sections of the fibre product of presheaves. -/
@@ -181,8 +183,8 @@ theorem twoFibreProductIsoClassSectionEquiv_map
     (c : _root_.Quotient (isIsomorphicSetoid
       ((twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g).Fiber U))) :
     twoFibreProductIsoClassSectionEquiv B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g V
-        ((twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g).isoClassPresheaf.map k.op c) =
-      (Presheaf.fibreProduct (representingMap B S hS 𝒳 𝒵 F H eF eH f)
+        ((CategoryTheory.Functor.isoClassPresheaf (twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g)).map k.op c) =
+      (CategoryTheory.Presheaf.fibreProduct (representingMap B S hS 𝒳 𝒵 F H eF eH f)
           (representingMap B S hS 𝒴 𝒵 G H eG eH g)).map k.op
         (twoFibreProductIsoClassSectionEquiv B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g U c) :=
   Subtype.ext
@@ -194,37 +196,37 @@ variable [(twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g).IsFibered]
   (T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eT : StacksRepresentableCFG.EquivalenceOver
     (twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g)
-    (presheafOfCategories (T ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
 
 /-- **Stacks 04SD for represented stacks.** A presheaf `T` representing the 2-fibre product
 `𝒳 ×_𝒵 𝒴` over the site is the fibre product `F ×_H G` of the representing presheaves of the two
 factors: over each object both are the isomorphism classes in the fibre of the 2-fibre product,
 by naming sections. -/
 noncomputable def fibreProductIsoRepresenting :
-    Presheaf.fibreProduct (representingMap B S hS 𝒳 𝒵 F H eF eH f)
+    CategoryTheory.Presheaf.fibreProduct (representingMap B S hS 𝒳 𝒵 F H eF eH f)
         (representingMap B S hS 𝒴 𝒵 G H eG eH g) ≅ T := by
   refine NatIso.ofComponents
     (fun V => ((twoFibreProductIsoClassSectionEquiv B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g
-      V.unop).symm.trans (PresheafOfCategories.isoClassSectionEquiv eT V.unop)).toIso) ?_
+      V.unop).symm.trans (CategoryTheory.PresheafOfCategories.isoClassSectionEquiv eT V.unop)).toIso) ?_
   intro V V' k
   ext s
   have hs : (twoFibreProductIsoClassSectionEquiv B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g V'.unop).symm
-        ((Presheaf.fibreProduct (representingMap B S hS 𝒳 𝒵 F H eF eH f)
+        ((CategoryTheory.Presheaf.fibreProduct (representingMap B S hS 𝒳 𝒵 F H eF eH f)
           (representingMap B S hS 𝒴 𝒵 G H eG eH g)).map k s) =
-      (twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g).isoClassPresheaf.map k.unop.op
+      (CategoryTheory.Functor.isoClassPresheaf (twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g)).map k.unop.op
         ((twoFibreProductIsoClassSectionEquiv B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g V.unop).symm s) := by
     rw [Equiv.symm_apply_eq, twoFibreProductIsoClassSectionEquiv_map, Equiv.apply_symm_apply]
     rfl
-  exact (congrArg (PresheafOfCategories.isoClassSection eT V'.unop) hs).trans
-    (PresheafOfCategories.isoClassSection_map eT k.unop _)
+  exact (congrArg (CategoryTheory.PresheafOfCategories.isoClassSection eT V'.unop) hs).trans
+    (CategoryTheory.PresheafOfCategories.isoClassSection_map eT k.unop _)
 
 /-- The isomorphism of `AlgebraicGeometry.Stack.fibreProductIsoRepresenting` carries a section of
 the fibre product to the section of `T` named by the isomorphism class it belongs to. -/
 theorem fibreProductIsoRepresenting_hom_app (V : (BigFppfOver B S hS)ᵒᵖ)
-    (s : (Presheaf.fibreProduct (representingMap B S hS 𝒳 𝒵 F H eF eH f)
+    (s : (CategoryTheory.Presheaf.fibreProduct (representingMap B S hS 𝒳 𝒵 F H eF eH f)
       (representingMap B S hS 𝒴 𝒵 G H eG eH g)).obj V) :
     (fibreProductIsoRepresenting B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g T eT).hom.app V s =
-      PresheafOfCategories.isoClassSection eT V.unop
+      CategoryTheory.PresheafOfCategories.isoClassSection eT V.unop
         ((twoFibreProductIsoClassSectionEquiv B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g V.unop).symm s) :=
   rfl
 
@@ -233,3 +235,4 @@ end Representing
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -60,8 +60,8 @@ theorem exists_elementaryEtaleNeighborhood_cartier_piece (g : W ⟶ S) [Flat g]
       IsEffectiveCartierDivisor ((Z.comap (g.fiberι (g w))).comap V.ι))
     (z : Z.subscheme) (hz : Z.subschemeι z = w) (hqf : (Z.subschemeι ≫ g).QuasiFiniteAt z) :
     ∃ V : W.Opens, w ∈ V ∧ IsAffineOpen V ∧
-      ∃ (U : EtaleNeighborhood S (g w)) (_ : U.IsElementary)
-        (N : (pullback (V.ι ≫ g) U.toBase).Opens) (J : N.toScheme.IdealSheafData),
+      ∃ (U : AlgebraicGeometry.EtaleNeighborhood S (g w)) (_ : U.IsElementary)
+        (N : (Limits.pullback (V.ι ≫ g) U.toBase).Opens) (J : N.toScheme.IdealSheafData),
         J = ((Z.comap V.ι).comap (pullback.fst (V.ι ≫ g) U.toBase)).comap N.ι ∧
         IsEffectiveCartierDivisor J ∧
         IsFinite (J.subschemeι ≫ N.ι ≫ pullback.snd (V.ι ≫ g) U.toBase) ∧
@@ -78,7 +78,7 @@ theorem exists_elementaryEtaleNeighborhood_cartier_piece (g : W ⟶ S) [Flat g]
   -- the pullback of `Z ∩ V` to `V ×_S U` is an effective Cartier divisor
   have hZ' : IsEffectiveCartierDivisor Z' := isPullbackDefined_of_flat pr₁ Z₀ hrel.1
   -- `(Z ∩ V) ×_S U` is the closed subscheme `Z'`
-  let Φ : pullback (Z₀.subschemeι ≫ V.ι ≫ g) Ue.toBase ≅ Z'.subscheme :=
+  let Φ : Limits.pullback (Z₀.subschemeι ≫ V.ι ≫ g) Ue.toBase ≅ Z'.subscheme :=
     (pullbackRightPullbackFstIso (V.ι ≫ g) Ue.toBase Z₀.subschemeι).symm ≪≫
       pullbackSymmetry _ _ ≪≫ (Z₀.comapIso pr₁).symm
   have hΦ : Φ.hom ≫ Z'.subschemeι =
@@ -135,9 +135,9 @@ end Stacks.Divisors
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-local notation "𝒯" => BigFppfOver.toScheme B S hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 open Stacks.Divisors in
 /-- **The finite piece of a chart divisor in the big fppf site, with its Cartier data.** Let
@@ -150,7 +150,7 @@ subscheme `P` (a scheme of the site) is finite and flat over `U`, maps to `W ×_
 immersion, and has all its points over the point `u` of `U` lying over `w`, and at least one
 such point. The neighbourhood is elementary: the residue field map of `φ` at `u` is an
 isomorphism. -/
-theorem exists_etale_cartier_piece_of_chart {S₀ W : BigFppfOver B S hS} (gW : W ⟶ S₀)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_etale_cartier_piece_of_chart {S₀ W : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (gW : W ⟶ S₀)
     [Flat ((𝒯).map gW)] [LocallyOfFinitePresentation ((𝒯).map gW)] [IsAffine ((𝒯).obj W)]
     (Z : ((𝒯).obj W).IdealSheafData) (w : (𝒯).obj W) (hw : w ∈ Z.support)
     (hprin : ∃ V : ((𝒯).obj W).affineOpens, w ∈ (V : ((𝒯).obj W).Opens) ∧ (Z.ideal V).IsPrincipal)
@@ -158,7 +158,7 @@ theorem exists_etale_cartier_piece_of_chart {S₀ W : BigFppfOver B S hS} (gW : 
       IsEffectiveCartierDivisor ((Z.comap (((𝒯).map gW).fiberι ((𝒯).map gW w))).comap V.ι))
     (z : Z.subscheme) (hz : Z.subschemeι z = w)
     (hqf : (Z.subschemeι ≫ (𝒯).map gW).QuasiFiniteAt z) :
-    ∃ (U N P : BigFppfOver B S hS) (φ : U ⟶ S₀) (u : (𝒯).obj U) (ι : N ⟶ pullback gW φ)
+    ∃ (U N P : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (φ : U ⟶ S₀) (u : (𝒯).obj U) (ι : N ⟶ pullback gW φ)
       (j : P ⟶ N),
       Etale ((𝒯).map φ) ∧ IsAffine ((𝒯).obj U) ∧ (𝒯).map φ u = (𝒯).map gW w ∧
       IsIso (((𝒯).map φ).residueFieldMap u) ∧ Etale ((𝒯).map ι) ∧
@@ -179,9 +179,9 @@ theorem exists_etale_cartier_piece_of_chart {S₀ W : BigFppfOver B S hS} (gW : 
     (U := ⊤) trivial
   have : IsAffine (U₁ : Scheme.{u}) := hU₁
   have hcU : B.Contains (U₁ : Scheme.{u}) :=
-    BigFppfSite.contains_of_locallyOfFinitePresentation B (U₁.ι ≫ Ue.toBase) S₀.left.property
-  let U : BigFppfOver B S hS := BigFppfOver.siteObjectOver B S hS S₀ hcU (U₁.ι ≫ Ue.toBase)
-  let φ : U ⟶ S₀ := BigFppfOver.siteMapOver B S hS S₀ hcU (U₁.ι ≫ Ue.toBase)
+    Stacks.AlgebraicGeometry.BigFppfSite.contains_of_locallyOfFinitePresentation B (U₁.ι ≫ Ue.toBase) S₀.left.property
+  let U : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Stacks.AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS S₀ hcU (U₁.ι ≫ Ue.toBase)
+  let φ : U ⟶ S₀ := Stacks.AlgebraicGeometry.BigFppfOver.siteMapOver B S hS S₀ hcU (U₁.ι ≫ Ue.toBase)
   let u : (𝒯).obj U := (⟨Ue.point, hpt⟩ : (U₁ : Scheme.{u}))
   -- the part `N₁` of `N` over `U₁`, as a scheme of the site étale over `W ×_{S₀} U`
   let N₁ : N.toScheme.Opens := (N.ι ≫ pr₂) ⁻¹ᵁ U₁
@@ -221,9 +221,9 @@ theorem exists_etale_cartier_piece_of_chart {S₀ W : BigFppfOver B S hS} (gW : 
       · simpa only [Category.assoc, hb] using hb' =≫ U₁.ι
     exact (cancel_mono N₁.ι).1 ((cancel_mono N.ι).1 (by simpa only [Category.assoc] using h1))⟩
   have hcN : B.Contains N₁.toScheme :=
-    Scheme.size_lt_of_mono_locallyOfFinitePresentation m (pullback gW φ).left.property
-  let Nsite : BigFppfOver B S hS := BigFppfOver.siteObjectOver B S hS (pullback gW φ) hcN m
-  let ι : Nsite ⟶ pullback gW φ := BigFppfOver.siteMapOver B S hS (pullback gW φ) hcN m
+    Stacks.AlgebraicGeometry.Scheme.size_lt_of_mono_locallyOfFinitePresentation m (pullback gW φ).left.property
+  let Nsite : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Stacks.AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (pullback gW φ) hcN m
+  let ι : Nsite ⟶ pullback gW φ := Stacks.AlgebraicGeometry.BigFppfOver.siteMapOver B S hS (pullback gW φ) hcN m
   have hιm : (𝒯).map ι = m := rfl
   -- the divisor on `N₁` and its closed subscheme, the part of `J` over `N₁`
   let J₁ := J.comap N₁.ι
@@ -260,10 +260,10 @@ theorem exists_etale_cartier_piece_of_chart {S₀ W : BigFppfOver B S hS} (gW : 
   have hflatQ : Flat bQ := by
     change Flat ((J.subscheme.isoOfEq hQ).hom ≫ q ∣_ U₁)
     infer_instance
-  have hcP : B.Contains Q.toScheme := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact bQ hcU
-  let Psite : BigFppfOver B S hS :=
-    BigFppfOver.siteObjectOver B S hS Nsite hcP (ε₀.hom ≫ J₁.subschemeι)
-  let jsite : Psite ⟶ Nsite := BigFppfOver.siteMapOver B S hS Nsite hcP (ε₀.hom ≫ J₁.subschemeι)
+  have hcP : B.Contains Q.toScheme := Stacks.AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact bQ hcU
+  let Psite : Stacks.AlgebraicGeometry.BigFppfOver B S hS :=
+    Stacks.AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS Nsite hcP (ε₀.hom ≫ J₁.subschemeι)
+  let jsite : Psite ⟶ Nsite := Stacks.AlgebraicGeometry.BigFppfOver.siteMapOver B S hS Nsite hcP (ε₀.hom ≫ J₁.subschemeι)
   have hjm : (𝒯).map jsite = ε₀.hom ≫ J₁.subschemeι := rfl
   have hjs : (𝒯).map (jsite ≫ ι ≫ pullback.snd gW φ) = bQ := by
     change (ε₀.hom ≫ J₁.subschemeι) ≫ m ≫ (𝒯).map (pullback.snd gW φ) = bQ
@@ -280,7 +280,7 @@ theorem exists_etale_cartier_piece_of_chart {S₀ W : BigFppfOver B S hS} (gW : 
   have hres : IsIso (((𝒯).map φ).residueFieldMap u) := by
     let u₁ : (U₁ : Scheme.{u}) := ⟨Ue.point, hpt⟩
     have h1 : IsIso (Ue.toBase.residueFieldMap (U₁.ι u₁)) :=
-      (EtaleNeighborhood.isElementary_iff Ue).1 hUe
+      (Stacks.AlgebraicGeometry.EtaleNeighborhood.isElementary_iff Ue).1 hUe
     have h2 : IsIso (U₁.ι.residueFieldMap u₁) :=
       (IsLocalRing.ResidueField.mapEquiv
         (asIso (U₁.ι.stalkMap u₁)).commRingCatIsoToRingEquiv).toCommRingCatIso.isIso_hom

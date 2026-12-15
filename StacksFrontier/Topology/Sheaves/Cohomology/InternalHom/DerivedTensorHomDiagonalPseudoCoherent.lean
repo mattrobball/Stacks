@@ -87,18 +87,20 @@ below.
 * [Stacks Project, Lemma 013D (Tag 05TC)](https://stacks.math.columbia.edu/tag/05TC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.SheafOfModules.Tensor
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
@@ -206,7 +208,7 @@ public theorem isIso_homologyMap_derivedTensorHomDiagonal_of_approximation
     IsIso ((DerivedCategory.homologyFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) n).map
       (derivedTensorHomDiagonal X K L M)) := by
-  obtain ⟨Z, g, h, hT⟩ := distinguished_cocone_triangle α
+  obtain ⟨Z, g, h, hT⟩ := Pretriangulated.distinguished_cocone_triangle α
   have hZ : Z.IsLE (m - 1) :=
     DerivedCategory.triangle_obj₃_isLE_of_approximation _ hT m hiso hepi
   have hKL : (((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj K).obj L).IsGE
@@ -487,3 +489,4 @@ end Assembly
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

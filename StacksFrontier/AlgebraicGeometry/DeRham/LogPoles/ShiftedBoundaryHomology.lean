@@ -45,7 +45,7 @@ variable {C B : Type*} [Category* C] [Category* B] [Abelian B] [HasDerivedCatego
 /-- The connecting map on cohomology of a morphism `Y ⟶ Z[1]`, at a functor commuting with the
 shift, is the induced map followed by `H⁰(G(Z[1])) = H¹(G Z)`. -/
 theorem shiftMap_mapδ_eq {Y Z : C} (f : Y ⟶ Z⟦(1 : ℤ)⟧) :
-    (homologyFunctor B 0).shiftMap (Functor.mapδ G f) 0 1 (by omega) =
+    (homologyFunctor B 0).shiftMap (CategoryTheory.Functor.mapδ G f) 0 1 (by omega) =
       (homologyFunctor B 0).map (G.map f) ≫ (shiftHomologyIsoU G Z 1 0 1 (by omega)).hom := by
   change (homologyFunctor B 0).map (G.map f ≫ (G.commShiftIso (1 : ℤ)).hom.app Z) ≫ _ =
     _ ≫ (homologyFunctor B 0).map ((G.commShiftIso (1 : ℤ)).hom.app Z) ≫ _
@@ -99,7 +99,7 @@ map `N ⟶ P[2]` is the connecting map `H⁰(G N) ⟶ H¹(G(P[1]))` of the seque
 theorem homology_boundary_comp_shiftHomologyIsoU :
     (homologyFunctor B 0).map (G.map S.boundary) ≫
         (shiftHomologyIsoU G (Q.obj P) 2 0 2 (by omega)).hom =
-      (homologyFunctor B 0).shiftMap (Functor.mapδ G (triangleOfSESδ S.shortExact)) 0 1
+      (homologyFunctor B 0).shiftMap (CategoryTheory.Functor.mapδ G (triangleOfSESδ S.shortExact)) 0 1
           (by omega) ≫
         (homologyFunctor B 1).map (G.map ((Q.commShiftIso (1 : ℤ)).hom.app P)) ≫
           (shiftHomologyIsoU G (Q.obj P) 1 1 2 (by omega)).hom := by

@@ -57,11 +57,12 @@ read as a `g⁻¹𝒪₁`-module through `g^♯`. The first equality of the sour
 * [Stacks Project, Tag 03D3](https://stacks.math.columbia.edu/tag/03D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
-open AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sheaves.RingedToposModules (inverseImageModules directImageModules
   inverseImageAdjDirectImageModules inverseImageDifferentialsIso)
@@ -138,7 +139,7 @@ equivalence: Stacks 0GQ8 in degree `0`, `Ext⁰(NL, 𝒢) = Hom(Ω, 𝒢)` on `�
 NL_{O_1/O_{B_1}}, G_2) = Hom_{O_1}(Omega_{O_1/O_{B_1}}, g_* G_2), as an additive equivalence, \
 for genuine morphisms of ringed topoi"]
 def extZeroEquiv :
-    @DerivedCategory.Ext _ _ _ (HasDerivedCategory.standard _)
+    @CategoryTheory.DerivedCategory.Ext _ _ _ (HasDerivedCategory.standard _)
       ((Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullback D.g).obj
         ((@DerivedCategory.Q _ _ _ (HasDerivedCategory.standard _)).obj
           (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u} X₁.J
@@ -201,3 +202,4 @@ theorem existsUnique_translate (p q : CompatibleLift D) :
 end Deformation.ToposThickening.RingedToposLiftDiagram
 
 end
+end Stacks

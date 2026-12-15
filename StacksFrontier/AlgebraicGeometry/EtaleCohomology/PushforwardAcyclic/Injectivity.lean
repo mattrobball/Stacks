@@ -38,11 +38,13 @@ presheaves is fully faithful and right adjoint to sheafification.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
   (I : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
@@ -94,3 +96,4 @@ public theorem injective_smallEtalePushforward [Injective I] :
     (injective_smallEtalePushforward_obj B f I)
 
 end AlgebraicGeometry
+end Stacks

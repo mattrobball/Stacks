@@ -56,9 +56,10 @@ whose left leg is the structural morphism
 * [Stacks Project, Tag 045B](https://stacks.math.columbia.edu/tag/045B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite CategoryTheory.Limits
 
 namespace CategoryTheory.OverShriek
 
@@ -223,3 +224,4 @@ theorem isPullback_relocalizeFibreOfSectionMap :
 end CategoryTheory.OverShriek
 
 end
+end Stacks

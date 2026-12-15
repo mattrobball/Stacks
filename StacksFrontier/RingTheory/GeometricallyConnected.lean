@@ -51,17 +51,17 @@ open scoped TensorProduct
 the Zariski topology, is a connected topological space. A connected space is nonempty, so the zero
 ring does not have connected spectrum. -/
 @[ega "I 2.1.8" "special case"]
-def IsConnectedSpec (R : Type*) [CommRing R] : Prop :=
+def _root_.Stacks.IsConnectedSpec (R : Type*) [CommRing R] : Prop :=
   ConnectedSpace (PrimeSpectrum R)
 
 /-- A `k`-algebra `S` is geometrically connected over `k` exactly when, for every field
 extension `k'/k` in the universe of `k`, the base change `S ⊗[k] k'` has connected spectrum. -/
-private theorem isGeometricallyConnected_iff_forall_isConnectedSpec
+private theorem _root_.Stacks.isGeometricallyConnected_iff_forall_isConnectedSpec
     (k : Type u) (S : Type v) [Field k] [CommRing S] [Algebra k S] :
-    Algebra.IsGeometricallyConnected k S ↔
-      ∀ (k' : Type u) [Field k'] [Algebra k k'], IsConnectedSpec (S ⊗[k] k') :=
+    Stacks.Algebra.IsGeometricallyConnected k S ↔
+      ∀ (k' : Type u) [Field k'] [Algebra k k'], Stacks.IsConnectedSpec (S ⊗[k] k') :=
   have swap : ∀ (k' : Type u) [Field k'] [Algebra k k'],
-      (IsConnectedSpec (S ⊗[k] k') ↔ ConnectedSpace (PrimeSpectrum (k' ⊗[k] S))) :=
+      (Stacks.IsConnectedSpec (S ⊗[k] k') ↔ ConnectedSpace (PrimeSpectrum (k' ⊗[k] S))) :=
     fun k' _ _ ↦ (PrimeSpectrum.homeomorphOfRingEquiv
       (Algebra.TensorProduct.comm k S k').toRingEquiv).connectedSpace_iff
   ⟨fun h k' _ _ ↦ (swap k').mpr (h.connectedSpace_primeSpectrum_tensorProduct k'),
@@ -71,25 +71,25 @@ private theorem isGeometricallyConnected_iff_forall_isConnectedSpec
 (`Nontrivial`) and has no nontrivial idempotents (the only `e` with `e ^ 2 = e` are `0` and
 `1`). -/
 @[ega "III 7.8.6.1" "affine case Z = Spec R"]
-theorem isConnectedSpec_iff (R : Type*) [CommRing R] :
-    IsConnectedSpec R ↔ (Nontrivial R ∧ ∀ e : R, e ^ 2 = e → e = 0 ∨ e = 1) := by
+theorem _root_.Stacks.isConnectedSpec_iff (R : Type*) [CommRing R] :
+    Stacks.IsConnectedSpec R ↔ (Nontrivial R ∧ ∀ e : R, e ^ 2 = e → e = 0 ∨ e = 1) := by
   have key : PreconnectedSpace (PrimeSpectrum R) ↔ ∀ e : R, e ^ 2 = e → e = 0 ∨ e = 1 := by
-    simp only [PrimeSpectrum.preconnectedSpace_iff_isIdempotentElem, isIdempotentElem_iff, sq]
-  rw [IsConnectedSpec, ← key, ← PrimeSpectrum.nonempty_iff_nontrivial]
+    simp only [Stacks.PrimeSpectrum.preconnectedSpace_iff_isIdempotentElem, isIdempotentElem_iff, sq]
+  rw [Stacks.IsConnectedSpec, ← key, ← PrimeSpectrum.nonempty_iff_nontrivial]
   exact ⟨fun h ↦ ⟨h.toNonempty, h.toPreconnectedSpace⟩,
     fun ⟨h₁, h₂⟩ ↦ @ConnectedSpace.mk _ _ h₂ h₁⟩
 
 /-- Connected spectrum is reflected along an injective ring hom, given nontriviality of
 the source. -/
-theorem isConnectedSpec_of_injective {A B : Type*} [CommRing A] [CommRing B]
-    [Nontrivial A] (f : A →+* B) (hf : Function.Injective f) (hB : IsConnectedSpec B) :
-    IsConnectedSpec A := by
-  rw [isConnectedSpec_iff] at hB ⊢
+theorem _root_.Stacks.isConnectedSpec_of_injective {A B : Type*} [CommRing A] [CommRing B]
+    [Nontrivial A] (f : A →+* B) (hf : Function.Injective f) (hB : Stacks.IsConnectedSpec B) :
+    Stacks.IsConnectedSpec A := by
+  rw [Stacks.isConnectedSpec_iff] at hB ⊢
   exact ⟨inferInstance, fun e he ↦ (hB.2 (f e) (by rw [← map_pow, he])).imp
     (fun h ↦ hf (by rw [h, map_zero])) fun h ↦ hf (by rw [h, map_one])⟩
 
 /-- Base change of the inclusion of a subalgebra along a field extension is injective. -/
-theorem subalgebra_baseChange_injective
+theorem _root_.Stacks.subalgebra_baseChange_injective
     (k : Type u) (S : Type v) [Field k] [CommRing S] [Algebra k S]
     (R : Subalgebra k S) (k' : Type u) [Field k'] [Algebra k k'] :
     Function.Injective
@@ -98,13 +98,13 @@ theorem subalgebra_baseChange_injective
     (AlgHom.id k k') Subtype.val_injective fun _ _ h ↦ h
 
 /-- A ring hom sends `0` or `1` to `0` or `1`. -/
-private theorem map_eq_zero_or_one {A B F : Type*} [Semiring A] [Semiring B] [FunLike F A B]
+private theorem _root_.Stacks.map_eq_zero_or_one {A B F : Type*} [Semiring A] [Semiring B] [FunLike F A B]
     [RingHomClass F A B] (f : F) {e : A} (h : e = 0 ∨ e = 1) : f e = 0 ∨ f e = 1 := by
   rcases h with rfl | rfl <;> simp
 
 /-- If `F` maps into `S ⊗[k] k'` and each term of a finite-sum decomposition of `x` is in the range
 of `F`, then so is `x`. -/
-private theorem exists_eq_of_forall_tmul {k : Type u} {S M k' : Type*} [Field k] [CommRing S]
+private theorem _root_.Stacks.exists_eq_of_forall_tmul {k : Type u} {S M k' : Type*} [Field k] [CommRing S]
     [Algebra k S] [AddCommMonoid M] [Field k'] [Algebra k k'] {G : Type*}
     [FunLike G M (S ⊗[k] k')] [AddMonoidHomClass G M (S ⊗[k] k')] (F : G) (x : S ⊗[k] k')
     (T : Finset (S × k')) (hT : x = ∑ p ∈ T, p.1 ⊗ₜ[k] p.2)
@@ -114,49 +114,49 @@ private theorem exists_eq_of_forall_tmul {k : Type u} {S M k' : Type*} [Field k]
 /-- If `S` is geometrically connected over `k`, then every `k`-subalgebra `R ⊆ S` is
 geometrically connected over `k`. -/
 @[stacks 037V "(1)"]
-theorem geometricallyConnected_of_subalgebra
+theorem _root_.Stacks.geometricallyConnected_of_subalgebra
     (k : Type u) (S : Type v) [Field k] [CommRing S] [Algebra k S]
-    (hS : Algebra.IsGeometricallyConnected k S) (R : Subalgebra k S) :
-    Algebra.IsGeometricallyConnected k R := by
-  rw [isGeometricallyConnected_iff_forall_isConnectedSpec] at hS ⊢
+    (hS : Stacks.Algebra.IsGeometricallyConnected k S) (R : Subalgebra k S) :
+    Stacks.Algebra.IsGeometricallyConnected k R := by
+  rw [Stacks.isGeometricallyConnected_iff_forall_isConnectedSpec] at hS ⊢
   intro k' _ _
   let F : (R ⊗[k] k') →+* (S ⊗[k] k') := Algebra.TensorProduct.map (R.val) (AlgHom.id k k')
-  have : Nontrivial (S ⊗[k] k') := ((isConnectedSpec_iff _).mp (hS k')).1
+  have : Nontrivial (S ⊗[k] k') := ((Stacks.isConnectedSpec_iff _).mp (hS k')).1
   have : Nontrivial (R ⊗[k] k') := F.domain_nontrivial
-  exact isConnectedSpec_of_injective F (subalgebra_baseChange_injective k S R k') (hS k')
+  exact Stacks.isConnectedSpec_of_injective F (Stacks.subalgebra_baseChange_injective k S R k') (hS k')
 
 /-- If every finitely generated `k`-subalgebra of `S` is geometrically connected over `k`,
 then `S` is geometrically connected over `k`. -/
 @[stacks 037V "(2)"]
-theorem geometricallyConnected_of_forall_fg
+theorem _root_.Stacks.geometricallyConnected_of_forall_fg
     (k : Type u) (S : Type v) [Field k] [CommRing S] [Algebra k S]
-    (h : ∀ R : Subalgebra k S, R.FG → Algebra.IsGeometricallyConnected k R) :
-    Algebra.IsGeometricallyConnected k S := by
+    (h : ∀ R : Subalgebra k S, R.FG → Stacks.Algebra.IsGeometricallyConnected k R) :
+    Stacks.Algebra.IsGeometricallyConnected k S := by
   classical
-  simp only [isGeometricallyConnected_iff_forall_isConnectedSpec] at h ⊢
+  simp only [Stacks.isGeometricallyConnected_iff_forall_isConnectedSpec] at h ⊢
   intro k' _ _
-  rw [isConnectedSpec_iff]
+  rw [Stacks.isConnectedSpec_iff]
   have : Nontrivial ((⊥ : Subalgebra k S) ⊗[k] k') :=
-    ((isConnectedSpec_iff _).mp (h ⊥ Subalgebra.fg_bot k')).1
-  refine ⟨(subalgebra_baseChange_injective k S ⊥ k').nontrivial, fun x hx ↦ ?_⟩
+    ((Stacks.isConnectedSpec_iff _).mp (h ⊥ Subalgebra.fg_bot k')).1
+  refine ⟨(Stacks.subalgebra_baseChange_injective k S ⊥ k').nontrivial, fun x hx ↦ ?_⟩
   obtain ⟨T, hT⟩ := TensorProduct.exists_finset x
   set R : Subalgebra k S := Algebra.adjoin k ((T.image Prod.fst : Finset S) : Set S)
   set F : (R ⊗[k] k') →ₐ[k] (S ⊗[k] k') :=
     Algebra.TensorProduct.map (R.val) (AlgHom.id k k') with hFdef
-  have hFinj : Function.Injective F := subalgebra_baseChange_injective k S R k'
+  have hFinj : Function.Injective F := Stacks.subalgebra_baseChange_injective k S R k'
   have hmem : ∀ p ∈ T, p.fst ∈ R := fun p hp ↦
     Algebra.subset_adjoin (Finset.mem_coe.mpr (Finset.mem_image_of_mem Prod.fst hp))
-  obtain ⟨y, hFy⟩ := exists_eq_of_forall_tmul F x T hT fun p hp ↦
+  obtain ⟨y, hFy⟩ := Stacks.exists_eq_of_forall_tmul F x T hT fun p hp ↦
     ⟨(⟨p.1, hmem p hp⟩ : R) ⊗ₜ[k] p.2, by simp [hFdef]⟩
   rw [← hFy]
-  exact map_eq_zero_or_one F (((isConnectedSpec_iff _).mp (h R ⟨T.image Prod.fst, rfl⟩ k')).2 y
+  exact Stacks.map_eq_zero_or_one F (((Stacks.isConnectedSpec_iff _).mp (h R ⟨T.image Prod.fst, rfl⟩ k')).2 y
     (hFinj (by rw [map_pow, hFy, hx])))
 
 /-- A filtered colimit of rings with connected spectrum again has connected spectrum. The
 colimit is presented elementarily by its universal property: a directed index set `ι` and a
 cocone `g i : T i →+* T` that is *jointly surjective* and *detects equality at a finite
 stage* via the transition maps `f`. -/
-theorem isConnectedSpec_of_directedColimit_core
+theorem _root_.Stacks.isConnectedSpec_of_directedColimit_core
     (ι : Type w) [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     (T : ι → Type v) [(i : ι) → CommRing (T i)]
     (f : (i j : ι) → i ≤ j → (T i →+* T j))
@@ -166,21 +166,21 @@ theorem isConnectedSpec_of_directedColimit_core
     (hsurj : ∀ x : U, ∃ (i : ι) (y : T i), g i y = x)
     (hsep : ∀ (i : ι) (y z : T i), g i y = g i z →
       ∃ (j : ι) (hij : i ≤ j), f i j hij y = f i j hij z)
-    (hconn : ∀ i, IsConnectedSpec (T i)) :
-    IsConnectedSpec U := by
-  rw [isConnectedSpec_iff]
+    (hconn : ∀ i, Stacks.IsConnectedSpec (T i)) :
+    Stacks.IsConnectedSpec U := by
+  rw [Stacks.isConnectedSpec_iff]
   refine ⟨?_, fun ε hε ↦ ?_⟩
   · let i₀ := Classical.arbitrary ι
     refine nontrivial_of_ne (0 : U) 1 fun h01 ↦ ?_
     obtain ⟨j, hij, hfe⟩ := hsep i₀ 0 1 (by rw [map_zero, map_one, h01])
-    have : Nontrivial (T j) := ((isConnectedSpec_iff (T j)).mp (hconn j)).1
+    have : Nontrivial (T j) := ((Stacks.isConnectedSpec_iff (T j)).mp (hconn j)).1
     rw [map_zero, map_one] at hfe
     exact zero_ne_one hfe
   · obtain ⟨i, e₀, rfl⟩ := hsurj ε
     obtain ⟨j, hij, hfe⟩ := hsep i (e₀ ^ 2) e₀ (by rw [map_pow, hε])
     have htrans : g j (f i j hij e₀) = g i e₀ := RingHom.congr_fun (hg i j hij) e₀
     rw [← htrans]
-    exact map_eq_zero_or_one (g j) (((isConnectedSpec_iff (T j)).mp (hconn j)).2 (f i j hij e₀)
+    exact Stacks.map_eq_zero_or_one (g j) (((Stacks.isConnectedSpec_iff (T j)).mp (hconn j)).2 (f i j hij e₀)
       (by rw [← map_pow, hfe]))
 
 /-- A directed colimit of geometrically connected `k`-algebras is geometrically connected
@@ -189,7 +189,7 @@ over `k`. The colimit `S` of the directed system `(S_i, φ_{ij})` with cocone ma
 surjective, and `ψ_i y = ψ_i z` holds only if `y` and `z` become equal after some transition map
 `φ_{ij}`. -/
 @[stacks 037V "(3)"]
-theorem geometricallyConnected_of_directedColimit
+theorem _root_.Stacks.geometricallyConnected_of_directedColimit
     (k : Type u) [Field k]
     (ι : Type w) [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     (Sfun : ι → Type v) [(i : ι) → CommRing (Sfun i)] [(i : ι) → Algebra k (Sfun i)]
@@ -202,9 +202,9 @@ theorem geometricallyConnected_of_directedColimit
     (hsurj : ∀ x : S, ∃ (i : ι) (y : Sfun i), ψ i y = x)
     (hsep : ∀ (i : ι) (y z : Sfun i), ψ i y = ψ i z →
       ∃ (j : ι) (hij : i ≤ j), φ i j hij y = φ i j hij z)
-    (hgc : ∀ i, Algebra.IsGeometricallyConnected k (Sfun i)) :
-    Algebra.IsGeometricallyConnected k S := by
-  simp only [isGeometricallyConnected_iff_forall_isConnectedSpec] at hgc ⊢
+    (hgc : ∀ i, Stacks.Algebra.IsGeometricallyConnected k (Sfun i)) :
+    Stacks.Algebra.IsGeometricallyConnected k S := by
+  simp only [Stacks.isGeometricallyConnected_iff_forall_isConnectedSpec] at hgc ⊢
   intro k' _ _
   set φ' : (i j : ι) → i ≤ j → ((Sfun i ⊗[k] k') →ₐ[k] (Sfun j ⊗[k] k')) :=
     fun i j h ↦ Algebra.TensorProduct.map (φ i j h) (AlgHom.id k k') with hφ'def
@@ -222,7 +222,7 @@ theorem geometricallyConnected_of_directedColimit
       fun p ↦ (hsurj p.fst).choose_spec.choose_spec
     obtain ⟨j, hj⟩ := Finset.exists_le (T.image idx)
     have hidxle : ∀ p ∈ T, idx p ≤ j := fun p hp ↦ hj (idx p) (Finset.mem_image_of_mem idx hp)
-    refine ⟨j, exists_eq_of_forall_tmul (ψ' j) x T hT fun p hp ↦
+    refine ⟨j, Stacks.exists_eq_of_forall_tmul (ψ' j) x T hT fun p hp ↦
       ⟨φ (idx p) j (hidxle p hp) (wit p) ⊗ₜ[k] p.snd, by
         rw [hψ'def, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq]
         congr 1
@@ -292,7 +292,7 @@ theorem geometricallyConnected_of_directedColimit
       have hcv0 : cv b = 0 :=
         Finsupp.notMem_support_iff.mp (fun h ↦ hb (Finset.mem_union_right _ h))
       rw [hcu0, hcv0]
-  refine isConnectedSpec_of_directedColimit_core ι (fun i ↦ Sfun i ⊗[k] k')
+  refine Stacks.isConnectedSpec_of_directedColimit_core ι (fun i ↦ Sfun i ⊗[k] k')
     (fun i j hij ↦ (φ' i j hij : (Sfun i ⊗[k] k') →+* (Sfun j ⊗[k] k')))
     (S ⊗[k] k') (fun i ↦ (ψ' i : (Sfun i ⊗[k] k') →+* (S ⊗[k] k')))
     (fun i j hij ↦ ?_) hsurj' hsep' fun i ↦ hgc i k'
@@ -330,7 +330,7 @@ end Stacks.RingTheory.SepClosedConnected
 algebraically closed field and let `R` be a `k`-algebra. Then `R` is geometrically connected
 over `k` if and only if `Spec R` is connected. -/
 @[stacks 037U]
-public theorem Algebra.isGeometricallyConnected_iff_connectedSpace_primeSpectrum
+public theorem _root_.Stacks.Algebra.isGeometricallyConnected_iff_connectedSpace_primeSpectrum
     (k : Type u) (R : Type v) [Field k] [IsSepClosed k] [CommRing R] [Algebra k R] :
-    Algebra.IsGeometricallyConnected k R ↔ ConnectedSpace (PrimeSpectrum R) :=
+    Stacks.Algebra.IsGeometricallyConnected k R ↔ ConnectedSpace (PrimeSpectrum R) :=
   Stacks.RingTheory.SepClosedConnected.solution k R

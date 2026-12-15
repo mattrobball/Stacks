@@ -98,7 +98,7 @@ unfolding, against every statement about `restrictFunctor`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.Duality.OpenImmersion (derivedRestrict)
 
 universe u u₁ u₂ u₃ v₁ v₂ v₃ w₁ w₂ w₃
@@ -198,7 +198,7 @@ category. -/
 abbrev derivedRestrictHomologyIso (n : ℤ) :
     derivedRestrict f ⋙ DerivedCategory.homologyFunctor X.Modules n ≅
       DerivedCategory.homologyFunctor Y.Modules n ⋙ Scheme.Modules.restrictFunctor f :=
-  (Scheme.Modules.restrictFunctor f).mapDerivedCategoryHomologyIso n
+  (CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor f) n)
 
 /-- The restriction of a bounded complex with quasi-coherent cohomology along an open
 immersion is again bounded with quasi-coherent cohomology. -/
@@ -383,7 +383,7 @@ Serre vanishing. -/
 theorem isLE_derivedGlobalSectionsOver_obj [IsAffine X]
     (E : DerivedCategory X.Modules) (b : ℤ) (hE : E.IsLE b)
     (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent) :
-    ((derivedGlobalSectionsOver f).obj E).IsLE b := by
+    ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj E).IsLE b := by
   have key := AlgebraicGeometry.isLE_rightDerivedFunctor_obj_of_isZero_rightDerivedPlus
     X (AlgebraicGeometry.secsOver f) (AlgebraicGeometry.derSecs f)
     (AlgebraicGeometry.derSecsUnit f) 1
@@ -418,7 +418,7 @@ theorem exists_projective_tilde_iso (R : CommRingCat.{u}) (F : (Spec R).Modules)
     (AlgebraicGeometry.moduleSpecΓFunctor.obj F)).mp
       ((tilde_isFiniteLocallyFree_iff (R : Type u)
         (AlgebraicGeometry.moduleSpecΓFunctor.obj F)).mp
-        ((Scheme.Modules.isFiniteLocallyFree_iff _).mpr h₁))).2
+        ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mpr h₁))).2
 
 /-- Morphisms from a projective module placed in degree zero into the `n`-th shift of a complex
 concentrated in degrees `≤ b` vanish as soon as `b < n`. -/

@@ -62,7 +62,7 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
-  Functor.commShiftRightDerivedFunctorPlus Functor.isTriangulated_rightDerivedFunctorPlus
+  DerivedIndexing.commShiftRightDerivedFunctorPlus DerivedIndexing.isTriangulated_rightDerivedFunctorPlus
 
 -- `AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives` has a free universe; with it in scope
 -- the instance problems `EnoughInjectives (EtaleModules Λ X)` get stuck on a universe constraint.
@@ -142,7 +142,7 @@ section Factorization
 variable (N : ℕ) [NeZero N] {U S Xbar : Scheme.{u}} (f : U ⟶ S) (j : U ⟶ Xbar)
   [IsOpenImmersion j] (fbar : Xbar ⟶ S) (hjf : j ≫ fbar = f) [IsProper fbar]
   [CompactSpace S] [QuasiSeparatedSpace S] [IsSeparated f] [LocallyOfFiniteType f]
-  [QuasiCompact f] (jf : CompactificationOf (Over.mk f))
+  [QuasiCompact f] (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- The independence of the compactification (Tag 0F7I) inside `R^q f_!(f⁻¹ -)`. -/
 def lowerShriekHomologyFactorizationIso₁ (q : ℤ) :
@@ -219,7 +219,7 @@ variable (N : ℕ) [NeZero N] {U S Xbar Z : Scheme.{u}} (f : U ⟶ S) (j : U ⟶
   (i : Z ⟶ Xbar) [IsClosedImmersion i] (hij : Set.range j.base = (Set.range i.base)ᶜ)
   [IsFinite (i ≫ fbar)]
   [CompactSpace S] [QuasiSeparatedSpace S] [IsSeparated f] [LocallyOfFiniteType f]
-  [QuasiCompact f] (jf : CompactificationOf (Over.mk f))
+  [QuasiCompact f] (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- `H^q(Φ(X[0]))` is `Hᵠ` of `Φ` along `singlePlus`, for a triangulated `Φ`. -/
 def singleHomologyPlusSingleIso {A B : Type*} [Category* A] [Abelian A] [HasDerivedCategory A]
@@ -259,7 +259,7 @@ theorem isZero_lowerShriekHomology_zero_of_factorization [Flat fbar] [Geometrica
   have := preservesFiniteLimits_etaleModuleDirectImage N fbar
   let ε : singleHomology Φ 0 ≅ etaleModuleDirectImage.{u, 0} (ZMod N) fbar :=
     singleHomologyPlusSingleIso Φ 0 ≪≫
-      ((etaleModuleDirectImage.{u, 0} (ZMod N) fbar).isoRightDerivedPlusSingle 0).symm
+      ((CategoryTheory.Functor.isoRightDerivedPlusSingle (etaleModuleDirectImage.{u, 0} (ZMod N) fbar) 0)).symm
   have hm : Mono ((etaleModuleDirectImage.{u, 0} (ZMod N) fbar).map SC.g) :=
     mono_etaleModuleDirectImage_map_inverseImageAdj_unit N i fbar G
   have hcomp : Mono ((singleHomology Φ 0).map SC.g ≫ ε.hom.app SC.X₃) :=
@@ -317,7 +317,7 @@ theorem isFiniteTypeLocallyConstant_lowerShriekHomology_of_factorization [Etale 
   · subst hp
     have := preservesFiniteLimits_etaleModuleDirectImage N fbar
     refine P.prop_of_iso
-      (((etaleModuleDirectImage.{u, 0} (ZMod N) fbar).isoRightDerivedPlusSingle 0).app SC.X₃) ?_
+      (((CategoryTheory.Functor.isoRightDerivedPlusSingle (etaleModuleDirectImage.{u, 0} (ZMod N) fbar) 0)).app SC.X₃) ?_
     exact P.prop_of_iso ((etaleModuleDirectImageComp.{u, 0} (ZMod N) i fbar (i ≫ fbar) rfl).app
       ((etaleModuleInverseImage.{u, 0} (ZMod N) i).obj F)).symm
       (Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_finiteEtalePushforward_modules.{u, 0, 0}

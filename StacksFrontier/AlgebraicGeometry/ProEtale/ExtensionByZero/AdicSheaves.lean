@@ -43,6 +43,7 @@ also applies to arbitrary commutative rings.
 * [Stacks Project, Tag 09BT](https://stacks.math.columbia.edu/tag/09BT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -50,6 +51,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u v w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The tower of quotient modules `M / IⁿM`, with the canonical transition maps. -/
 @[implicit_reducible]
@@ -64,28 +66,29 @@ def adicQuotientModuleSystem (Λ : Type v) [CommRing Λ] (I : Ideal Λ)
 This is the object that part (3) of [Stacks, Tag 09BT] is stated in terms of, not one of that
 definition's four numbered parts, so it carries no registration of its own: part (3) is
 `IsAdicLisse` below, which states the whole of it. -/
-abbrev completedConstantSheaf (X : Scheme.{u}) (Λ : Type v) [CommRing Λ] (I : Ideal Λ)
+abbrev completedConstantSheaf (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type v) [CommRing Λ] (I : Ideal Λ)
     (M : ModuleCat.{w} Λ)
-    [HasWeakSheafify (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)] :
-    Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ) :=
+    [HasWeakSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)] :
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ) :=
   limit (adicQuotientModuleSystem Λ I M ⋙
-    constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
+    constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
 
 /-- A sheaf which is pro-étale locally the completed constant sheaf of a fixed
 `I`-adically complete module with finite quotient modulo `I`. -/
 @[stacks 09BT "adic_lisse_sheaf"]
-abbrev IsAdicLisse (X : Scheme.{u}) (Λ : Type v) [CommRing Λ] (I : Ideal Λ)
-    [HasWeakSheafify (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)]
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)) : Prop :=
+abbrev IsAdicLisse (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type v) [CommRing Λ] (I : Ideal Λ)
+    [HasWeakSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)]
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)) : Prop :=
   ∃ M : ModuleCat.{w} Λ, IsAdicComplete I M ∧
     Module.Finite Λ (M ⧸ (I • ⊤ : Submodule Λ M)) ∧
-    ∀ U : Scheme.ProEt X, ∃ (K : Type (u + 1)) (V : K → Scheme.ProEt X)
-      (f : ∀ k, V k ⟶ U), Sieve.ofArrows V f ∈ Scheme.ProEt.topology X U ∧
+    ∀ U : AlgebraicGeometry.Scheme.ProEt X, ∃ (K : Type (u + 1)) (V : K → AlgebraicGeometry.Scheme.ProEt X)
+      (f : ∀ k, V k ⟶ U), Sieve.ofArrows V f ∈ AlgebraicGeometry.Scheme.ProEt.topology X U ∧
         ∀ k, Nonempty
-          (((Scheme.ProEt.topology X).overPullback (ModuleCat.{w} Λ) (V k)).obj F ≅
-            ((Scheme.ProEt.topology X).overPullback (ModuleCat.{w} Λ) (V k)).obj
+          (((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{w} Λ) (V k)).obj F ≅
+            ((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{w} Λ) (V k)).obj
               (completedConstantSheaf X Λ I M))
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -71,7 +71,7 @@ subscheme of `Spec(A)`, `A = k[x,y][[t]]`, is trivial: `A` is a unique factoriza
 @[stacks 0EHE "Pic of every open of Spec(k[x,y][[t]]) is trivial"]
 public theorem subsingleton_picardGroup_ambientOpen
     (V : (Spec (CommRingCat.of (AmbientRing k))).Opens) :
-    Subsingleton V.toScheme.picardGroup := by
+    Subsingleton (AlgebraicGeometry.Scheme.picardGroup V.toScheme) := by
   have : UniqueFactorizationMonoid (AmbientRing k) := uniqueFactorizationMonoid_ambientRing k
   exact Stacks.PicardUFD.subsingleton_picardGroup_open_spectrum (AmbientRing k) V
 
@@ -81,15 +81,15 @@ algebraizing coherent module becomes invertible — is isomorphic to the structu
 @[stacks 0EHE "an invertible module on an open of Spec(k[x,y][[t]]) is trivial"]
 public theorem isTrivial_of_isInvertible_ambientOpen
     {V : (Spec (CommRingCat.of (AmbientRing k))).Opens} (L : V.toScheme.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible V.toScheme.presheaf V.toScheme.ringCatIsSheaf L) :
-    Stacks.SheafOfModules.IsTrivial V.toScheme.presheaf V.toScheme.ringCatIsSheaf L := by
+    (hL : Stacks.SheafOfModules.IsInvertible V.toScheme.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf V.toScheme) L) :
+    Stacks.SheafOfModules.IsTrivial V.toScheme.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf V.toScheme) L := by
   have := subsingleton_picardGroup_ambientOpen k V
-  exact (Scheme.picardClass_eq_zero_iff _ L hL).1 (Subsingleton.elim _ _)
+  exact (AlgebraicGeometry.Scheme.picardClass_eq_zero_iff _ L hL).1 (Subsingleton.elim _ _)
 
 /-- The vanishing of `Pic` for an open of the ambient scheme of the situation, in particular for
 the punctured spectrum `U` itself. -/
 public theorem subsingleton_picardGroup_situationOpen (V : (situation k).X.Opens) :
-    Subsingleton V.toScheme.picardGroup :=
+    Subsingleton (AlgebraicGeometry.Scheme.picardGroup V.toScheme) :=
   subsingleton_picardGroup_ambientOpen k V
 
 end Stacks.Algebraization.NonAlgebraizableExample

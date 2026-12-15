@@ -48,22 +48,24 @@ of Stacks 0DHA mentions no derived category, and its proof uses any model.
 * [Stacks Project, Tag 0DE7](https://stacks.math.columbia.edu/tag/0DE7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open scoped Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open SimplicialSiteSituation.Augmentation in
+open _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation in
 attribute [local instance] additive_totalInverseImageAb_etaleAugmentation
   preservesFiniteLimits_totalInverseImageAb_etaleAugmentation
   preservesFiniteColimits_totalInverseImageAb_etaleAugmentation
   additive_abelianTotalPushforward_etaleAugmentation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
 /-- **`RΓ(X_étale, K) = RΓ(U_étale, a⁻¹K)` for an fppf hypercovering** (the content of
@@ -79,17 +81,17 @@ def IsFppfHypercovering.derivedPlusGlobalSectionsIso (hA : IsFppfHypercovering A
     [HasDerivedCategory (Sheaf (etaleSituation A).totalTopology AddCommGrpCat.{u + 1})]
     [HasDerivedCategory AddCommGrpCat.{u + 1}] :
     (Sheaf.Γ (SpacesEtale.topology B S hS A.right) AddCommGrpCat.{u + 1}).rightDerivedFunctorPlus ≅
-      (SimplicialSiteSituation.Augmentation.totalInverseImageAb (etaleSituation A) _ _
+      (CategoryTheory.SimplicialSiteSituation.Augmentation.totalInverseImageAb (etaleSituation A) _ _
           (etaleAugmentation A)).rightDerivedFunctorPlus ⋙
         (Sheaf.Γ (etaleSituation A).totalTopology AddCommGrpCat.{u + 1}).rightDerivedFunctorPlus :=
-  have : ∀ K, IsIso ((SimplicialSiteSituation.Augmentation.derivedPlusGlobalSectionsComparison
+  have : ∀ K, IsIso ((CategoryTheory.SimplicialSiteSituation.Augmentation.derivedPlusGlobalSectionsComparison
       (etaleSituation A) _ _ (etaleAugmentation A)).app K) := fun K ↦
     have := hA.isIso_abelianTotalAdjunction_rightDerivedFunctorPlus_unit_app K
-    SimplicialSiteSituation.Augmentation.isIso_derivedPlusGlobalSectionsComparison_app _ _ _ _ K
+    CategoryTheory.SimplicialSiteSituation.Augmentation.isIso_derivedPlusGlobalSectionsComparison_app _ _ _ _ K
   have := NatIso.isIso_of_isIso_app
-    (SimplicialSiteSituation.Augmentation.derivedPlusGlobalSectionsComparison
+    (CategoryTheory.SimplicialSiteSituation.Augmentation.derivedPlusGlobalSectionsComparison
       (etaleSituation A) _ _ (etaleAugmentation A))
-  asIso (SimplicialSiteSituation.Augmentation.derivedPlusGlobalSectionsComparison
+  asIso (CategoryTheory.SimplicialSiteSituation.Augmentation.derivedPlusGlobalSectionsComparison
     (etaleSituation A) _ _ (etaleAugmentation A))
 
 /-- The isomorphism `RΓ(X_étale, K) = RΓ(U_étale, a⁻¹K)` is the comparison
@@ -99,7 +101,7 @@ theorem IsFppfHypercovering.derivedPlusGlobalSectionsIso_hom (hA : IsFppfHyperco
     [HasDerivedCategory (Sheaf (etaleSituation A).totalTopology AddCommGrpCat.{u + 1})]
     [HasDerivedCategory AddCommGrpCat.{u + 1}] :
     hA.derivedPlusGlobalSectionsIso.hom =
-      SimplicialSiteSituation.Augmentation.derivedPlusGlobalSectionsComparison
+      CategoryTheory.SimplicialSiteSituation.Augmentation.derivedPlusGlobalSectionsComparison
         (etaleSituation A) _ _ (etaleAugmentation A) :=
   rfl
 
@@ -122,10 +124,10 @@ theorem IsFppfHypercovering.etaleSpectralSequence_pageOne_abutsTo (hA : IsFppfHy
     (F : Sheaf (SpacesEtale.topology B S hS A.right) AddCommGrpCat.{u + 1}) :
     (∀ p q : ℕ, Nonempty ((((etaleSpectralSequence A).obj F).page 1 le_rfl).X ((p : ℤ), (q : ℤ)) ≅
       (Sheaf.functorH.{u + 1, u + 1} (SpacesEtale.topology B S hS (A.left.obj (op ⦋p⦌))) q).obj
-        ((Sites.abelianInverseImage (EtaleComponent.baseChangeMorphism (A := A) ⦋p⦌)).obj F))) ∧
+        ((CategoryTheory.Sites.abelianInverseImage (EtaleComponent.baseChangeMorphism (A := A) ⦋p⦌)).obj F))) ∧
     (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((((etaleSpectralSequence A).obj F).page 1 le_rfl).X
       (p, q))) ∧
-    SpectralSequence.AbutsTo ((etaleSpectralSequence A).obj F)
+    CategoryTheory.SpectralSequence.AbutsTo ((etaleSpectralSequence A).obj F)
       (fun n => if 0 ≤ n then Sheaf.functorH.{u + 1, u + 1}
           (SpacesEtale.topology B S hS A.right) n.toNat |>.obj F
         else AddCommGrpCat.of PUnit) := by
@@ -141,3 +143,4 @@ theorem IsFppfHypercovering.etaleSpectralSequence_pageOne_abutsTo (hA : IsFppfHy
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -103,9 +103,10 @@ modules with `Rlim` of the underlying inverse system of abelian groups.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 namespace ModuleSheafCohomology
 
@@ -554,7 +555,7 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [HasExt.{w} A]
 
 /-- Ext in the second variable, precomposed with an exact functor, is a delta functor. -/
 @[sga "4 V 2.1.1" "more general"]
-public def extDeltaFunctor : DeltaFunctor B Ab.{w} where
+public def extDeltaFunctor : CategoryTheory.DeltaFunctor B Ab.{w} where
   functor n := F ⋙ extFunctorObj X n
   δ hS n := by
     have := hS.mono_f
@@ -608,7 +609,7 @@ public def extDeltaFunctor : DeltaFunctor B Ab.{w} where
 public lemma extDeltaFunctor_isUniversal [EnoughInjectives B]
     (h : ∀ (I : B) [Injective I] (n : ℕ) (e : Ext X (F.obj I) (n + 1)), e = 0) :
     (extDeltaFunctor F X).IsUniversal := by
-  apply DeltaFunctor.isUniversal_of_isZero_injective
+  apply CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective
   intro n I hI
   have : Subsingleton (Ext X (F.obj I) (n + 1)) :=
     subsingleton_of_forall_eq 0 (h I n)
@@ -665,7 +666,7 @@ public def extComparisonIso [EnoughInjectives B]
   let e₀ : D.functor 0 ≅ E.functor 0 :=
     Functor.leftUnitor _ ≪≫ extZeroIsoCoyoneda Y ≪≫ e ≪≫
       Functor.isoWhiskerLeft F (extZeroIsoCoyoneda X).symm
-  let α : D ≅ E := DeltaFunctor.IsUniversal.isoOfIso e₀
+  let α : D ≅ E := CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso e₀
   exact (Functor.leftUnitor _).symm ≪≫
     { hom := α.hom.app n
       inv := α.inv.app n
@@ -1119,3 +1120,4 @@ public theorem moduleSheafCohomologyIsoUnderlying (R : Sheaf J RingCat.{u}) :
 end ModuleSheafCohomology
 
 end
+end Stacks

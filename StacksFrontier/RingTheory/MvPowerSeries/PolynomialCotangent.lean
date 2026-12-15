@@ -72,7 +72,7 @@ theorem map_idealOfVars_eq_maximalIdeal :
     (MvPolynomial.idealOfVars (Fin n) k).map
         (MvPolynomial.coeToMvPowerSeries.ringHom (σ := Fin n) (R := k)) =
       maximalIdeal (_root_.MvPowerSeries (Fin n) k) := by
-  rw [_root_.MvPowerSeries.maximalIdeal_eq_span_range_X k n, MvPolynomial.idealOfVars,
+  rw [maximalIdeal_eq_span_range_X k n, MvPolynomial.idealOfVars,
     Ideal.map_span, ← Set.range_comp]
   congr 2
   funext i
@@ -149,7 +149,7 @@ theorem exists_polynomial_sub_mem_pow_maximalIdeal (t : ℕ)
     (f : _root_.MvPowerSeries (Fin n) k) :
     ∃ p : MvPolynomial (Fin n) k, f - MvPolynomial.coeToMvPowerSeries.ringHom p ∈
       maximalIdeal (_root_.MvPowerSeries (Fin n) k) ^ t := by
-  rw [_root_.MvPowerSeries.maximalIdeal_eq_span_range_X k n]
+  rw [maximalIdeal_eq_span_range_X k n]
   exact exists_polynomial_sub_mem_pow_span_range_X t f
 
 /-- A power-series combination of elements of an ideal of `k[x_1, …, x_n]` inside the ideal of

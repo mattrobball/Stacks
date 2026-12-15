@@ -49,6 +49,7 @@ The contracting homotopy has components `(-1) ^ n • s n`, where Mathlib's zero
 than `δ 0`, and so contributes `(-1) ^ (n + 1)` rather than `1` to the alternating sum.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite Simplicial AlgebraicTopology
@@ -56,6 +57,7 @@ open CategoryTheory CategoryTheory.Limits Opposite Simplicial AlgebraicTopology
 universe v v' u u'
 
 namespace CategoryTheory.SimplicialObject.Augmented
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Augmented
 
 variable {C : Type u} [Category.{v} C]
 
@@ -88,22 +90,22 @@ attribute [reassoc (attr := simp)] s'_comp_ε s_comp_δ_last
 of its augmentation. -/
 private lemma whiskering_obj_obj_hom_app {D : Type u'} [Category.{v'} D]
     (X : SimplicialObject.Augmented C) (F : C ⥤ D) (n : SimplexCategoryᵒᵖ) :
-    (((whiskering C D).obj F).obj X).hom.app n = F.map (X.hom.app n) := by
-  dsimp [whiskering, whiskeringObj]
+    (((SimplicialObject.Augmented.whiskering C D).obj F).obj X).hom.app n = F.map (X.hom.app n) := by
+  dsimp [SimplicialObject.Augmented.whiskering, SimplicialObject.Augmented.whiskeringObj]
   simp
 
 /-- The faces of the image of an augmented simplicial object under a functor are the images of
 its faces. -/
 private lemma whiskering_obj_obj_left_δ {D : Type u'} [Category.{v'} D]
     (X : SimplicialObject.Augmented C) (F : C ⥤ D) {n : ℕ} (i : Fin (n + 2)) :
-    (((whiskering C D).obj F).obj X).left.δ i = F.map (X.left.δ i) := rfl
+    (((SimplicialObject.Augmented.whiskering C D).obj F).obj X).left.δ i = F.map (X.left.δ i) := rfl
 
 /-- If `ed` is an extra degeneracy at the last face for `X : SimplicialObject.Augmented C` and
 `F : C ⥤ D` is a functor, then `ed.map F` is an extra degeneracy at the last face for the
 augmented simplicial object in `D` obtained by applying `F` to `X`. -/
 public def map {D : Type u'} [Category.{v'} D] {X : SimplicialObject.Augmented C}
     (ed : ExtraDegeneracyLast X) (F : C ⥤ D) :
-    ExtraDegeneracyLast (((whiskering C D).obj F).obj X) where
+    ExtraDegeneracyLast (((SimplicialObject.Augmented.whiskering C D).obj F).obj X) where
   s' := F.map ed.s'
   s n := F.map (ed.s n)
   s'_comp_ε := by
@@ -134,8 +136,8 @@ in `C` that has an extra degeneracy at the last face, then the augmentation on t
 face map complex of `X` is a homotopy equivalence. -/
 public noncomputable def homotopyEquiv {X : SimplicialObject.Augmented C}
     (ed : ExtraDegeneracyLast X) :
-    HomotopyEquiv (AlgebraicTopology.AlternatingFaceMapComplex.obj (drop.obj X))
-      ((ChainComplex.single₀ C).obj (point.obj X)) where
+    HomotopyEquiv (AlgebraicTopology.AlternatingFaceMapComplex.obj (SimplicialObject.Augmented.drop.obj X))
+      ((ChainComplex.single₀ C).obj (SimplicialObject.Augmented.point.obj X)) where
   hom := AlternatingFaceMapComplex.ε.app X
   inv := (ChainComplex.fromSingle₀Equiv _ _).symm (by exact ed.s')
   homotopyInvHomId := Homotopy.ofEq (by
@@ -173,3 +175,4 @@ end ExtraDegeneracyLast
 end CategoryTheory.SimplicialObject.Augmented
 
 end
+end Stacks

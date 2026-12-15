@@ -98,10 +98,11 @@ along the identification, not a new argument.
 * [Stacks Project, Tag 0A3J](https://stacks.math.columbia.edu/tag/0A3J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -111,13 +112,13 @@ namespace AlgebraicGeometry
 `AddCommGrpCat.{u}`.**  Its sections over an étale `X`-scheme `U` are the global functions
 `Γ(U.left, 𝒪)` themselves, with no `ULift`: this is `Stacks.ArtinSchreier.additivePresheaf` with
 the universe-raising factor of `Stacks.ArtinSchreier.additiveCoefficients` omitted. -/
-def additivePresheafBase (X : Scheme.{u}) : X.Etaleᵒᵖ ⥤ AddCommGrpCat.{u} :=
+def additivePresheafBase (X : AlgebraicGeometry.Scheme.{u}) : X.Etaleᵒᵖ ⥤ AddCommGrpCat.{u} :=
   Stacks.ArtinSchreier.globalFunctionsPresheaf X ⋙ forget₂ CommRingCat RingCat ⋙
     forget₂ RingCat AddCommGrpCat
 
 /-- Sections of `AlgebraicGeometry.additivePresheafBase` over `U` are the global functions on
 `U`. -/
-theorem additivePresheafBase_obj (X : Scheme.{u}) (U : X.Etale) :
+theorem additivePresheafBase_obj (X : AlgebraicGeometry.Scheme.{u}) (U : X.Etale) :
     ToType ((additivePresheafBase X).obj (op U)) = Γ(U.left, ⊤) :=
   rfl
 
@@ -129,11 +130,11 @@ site, hence a sheaf: that functor is representable and the small étale site is 
 This is the proof of `Stacks.ArtinSchreier.isSheaf_forget_additivePresheaf` with the
 `Equiv.ulift.symm` factor dropped from the natural equivalence, the coefficients here not being
 raised. -/
-theorem isSheaf_forget_additivePresheafBase (X : Scheme.{u}) :
+theorem isSheaf_forget_additivePresheafBase (X : AlgebraicGeometry.Scheme.{u}) :
     Presieve.IsSheaf X.smallEtaleTopology
       (additivePresheafBase X ⋙ CategoryTheory.forget AddCommGrpCat) := by
   have hrep : Presieve.IsSheaf X.smallEtaleTopology
-      ((Scheme.Etale.forget X).op ⋙ globalSectionsAdditive X ⋙ forget GrpCat) :=
+      ((AlgebraicGeometry.Scheme.Etale.forget X).op ⋙ globalSectionsAdditive X ⋙ forget GrpCat) :=
     have : (globalSectionsAdditive X ⋙ forget GrpCat).IsRepresentable :=
       (additiveGroupBaseChangeRepresentableBy X).isRepresentable
     Scheme.isSheaf_smallEtale_comp_of_isRepresentable X _
@@ -148,7 +149,7 @@ sheaf of abelian groups whose sections over an étale `X`-scheme `U` are the glo
 This is `Stacks.ArtinSchreier.additiveSheaf` one coefficient universe down, which is the universe
 the quasi-coherent comparison of [Stacks, Tag 03P2] is stated at; the two are related by
 `AlgebraicGeometry.additiveSheafBaseUliftIso`. -/
-def additiveSheafBase (X : Scheme.{u}) : Sheaf X.smallEtaleTopology AddCommGrpCat.{u} :=
+def additiveSheafBase (X : AlgebraicGeometry.Scheme.{u}) : Sheaf X.smallEtaleTopology AddCommGrpCat.{u} :=
   ⟨additivePresheafBase X, Stacks.Sites.isSheaf_addCommGrpCat_of_isSheaf_forget _ _
     (isSheaf_forget_additivePresheafBase X)⟩
 
@@ -158,15 +159,15 @@ def additiveSheafBase (X : Scheme.{u}) : Sheaf X.smallEtaleTopology AddCommGrpCa
 `Stacks.ArtinSchreier.additiveCoefficients.{u, u + 1}` already ends in
 `AddCommGrpCat.uliftFunctor.{u + 1, u}`, so the two underlying presheaves differ only by
 associativity of `⋙` and the isomorphism is the identity. -/
-def additiveSheafBaseUliftIso (X : Scheme.{u}) :
+def additiveSheafBaseUliftIso (X : AlgebraicGeometry.Scheme.{u}) :
     (CategoryTheory.sheafCompose X.smallEtaleTopology AddCommGrpCat.uliftFunctor.{u + 1, u}).obj
         (additiveSheafBase X) ≅ Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} X :=
   (CategoryTheory.fullyFaithfulSheafToPresheaf _ _).preimageIso (CategoryTheory.Iso.refl _)
 
 /-- Equal morphisms of modules have equal components at every open. -/
-private theorem modules_hom_app_congr {X : Scheme.{u}} {M N : X.Modules} {φ ψ : M ⟶ N}
+private theorem modules_hom_app_congr {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} {φ ψ : M ⟶ N}
     (h : φ = ψ) (U : X.Opens) : φ.app U = ψ.app U :=
-  congrArg (fun χ => Scheme.Modules.Hom.app χ U) h
+  congrArg (fun χ => AlgebraicGeometry.Scheme.Modules.Hom.app χ U) h
 
 /-- **Pulling a section back is natural in the module.**  For `f : Y ⟶ X` and `φ : M ⟶ N` of
 modules on `X`, pulling a section of `M` back to `Y` and then applying `f^* φ` is the same as
@@ -174,38 +175,38 @@ applying `φ` first.
 
 This is naturality of the unit of `f^* ⊣ f_*` at `φ`, followed by naturality of `f^* φ` for the
 restriction from `f ⁻¹ᵁ U` to `V`. -/
-theorem pullbackSectionHom_comp_pullback_map_app {X Y : Scheme.{u}} (f : Y ⟶ X) {M N : X.Modules}
+theorem pullbackSectionHom_comp_pullback_map_app {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) {M N : X.Modules}
     (φ : M ⟶ N) (U : X.Opens) (V : Y.Opens) (h : V ≤ f ⁻¹ᵁ U) :
-    pullbackSectionHom f M U V h ≫ ((Scheme.Modules.pullback f).map φ).app V =
+    pullbackSectionHom f M U V h ≫ ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ).app V =
       φ.app U ≫ pullbackSectionHom f N U V h := by
-  have hnat : ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).app U ≫
-      ((Scheme.Modules.pullback f).map φ).app (f ⁻¹ᵁ U) =
-      φ.app U ≫ ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app N).app U := by
+  have hnat : ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).app U ≫
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ).app (f ⁻¹ᵁ U) =
+      φ.app U ≫ ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app N).app U := by
     have h1 := modules_hom_app_congr
-      ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.naturality φ) U
-    simp only [Scheme.Modules.Hom.comp_app, Functor.comp_map, Functor.id_map,
-      Scheme.Modules.pushforward_map_app] at h1
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.naturality φ) U
+    simp only [AlgebraicGeometry.Scheme.Modules.Hom.comp_app, Functor.comp_map, Functor.id_map,
+      AlgebraicGeometry.Scheme.Modules.pushforward_map_app] at h1
     exact h1.symm
-  have hres : ((Scheme.Modules.pullback f).obj M).presheaf.map (homOfLE h).op ≫
-      ((Scheme.Modules.pullback f).map φ).app V =
-      ((Scheme.Modules.pullback f).map φ).app (f ⁻¹ᵁ U) ≫
-        ((Scheme.Modules.pullback f).obj N).presheaf.map (homOfLE h).op := by
+  have hres : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M).presheaf.map (homOfLE h).op ≫
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ).app V =
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ).app (f ⁻¹ᵁ U) ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj N).presheaf.map (homOfLE h).op := by
     ext x
     exact Scheme.Modules.Hom.app_presheaf_map _ (homOfLE h) x
-  calc pullbackSectionHom f M U V h ≫ ((Scheme.Modules.pullback f).map φ).app V
-      = ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).app U ≫
-        ((Scheme.Modules.pullback f).obj M).presheaf.map (homOfLE h).op ≫
-          ((Scheme.Modules.pullback f).map φ).app V := Category.assoc _ _ _
-    _ = ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).app U ≫
-        ((Scheme.Modules.pullback f).map φ).app (f ⁻¹ᵁ U) ≫
-          ((Scheme.Modules.pullback f).obj N).presheaf.map (homOfLE h).op :=
+  calc pullbackSectionHom f M U V h ≫ ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ).app V
+      = ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).app U ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M).presheaf.map (homOfLE h).op ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ).app V := Category.assoc _ _ _
+    _ = ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).app U ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ).app (f ⁻¹ᵁ U) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj N).presheaf.map (homOfLE h).op :=
         congrArg _ hres
-    _ = (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).app U ≫
-          ((Scheme.Modules.pullback f).map φ).app (f ⁻¹ᵁ U)) ≫
-          ((Scheme.Modules.pullback f).obj N).presheaf.map (homOfLE h).op :=
+    _ = (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).app U ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ).app (f ⁻¹ᵁ U)) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj N).presheaf.map (homOfLE h).op :=
         (Category.assoc _ _ _).symm
-    _ = (φ.app U ≫ ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app N).app U) ≫
-          ((Scheme.Modules.pullback f).obj N).presheaf.map (homOfLE h).op :=
+    _ = (φ.app U ≫ ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app N).app U) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj N).presheaf.map (homOfLE h).op :=
         congrArg (fun k => k ≫ _) hnat
     _ = φ.app U ≫ pullbackSectionHom f N U V h := Category.assoc _ _ _
 
@@ -217,13 +218,13 @@ with the pullback along the composite.
 This is `AlgebraicGeometry.pullbackSectionsMap_eq_comp` with the two comparison components
 collected into one morphism of modules, which is the shape
 `AlgebraicGeometry.pullbackUnitIso_comparison` is stated at. -/
-theorem pullbackSectionsMap_apply_eq {X : Scheme.{u}} (F : X.Modules) {V W : Over X} (g : W ⟶ V)
+theorem pullbackSectionsMap_apply_eq {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) {V W : Over X} (g : W ⟶ V)
     (h : (⊤ : W.left.Opens) ≤ g.left ⁻¹ᵁ ⊤)
-    (s : Γ((Scheme.Modules.pullback V.hom).obj F, ⊤)) :
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback V.hom).obj F, ⊤)) :
     pullbackSectionsMap F g s =
-      ((Scheme.Modules.pullbackComp g.left V.hom).hom.app F ≫
-          (Scheme.Modules.pullbackCongr (Over.w g)).hom.app F).app ⊤
-        (pullbackSectionHom g.left ((Scheme.Modules.pullback V.hom).obj F) ⊤ ⊤ h s) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp g.left V.hom).hom.app F ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Over.w g)).hom.app F).app ⊤
+        (pullbackSectionHom g.left ((AlgebraicGeometry.Scheme.Modules.pullback V.hom).obj F) ⊤ ⊤ h s) :=
   pullbackSectionsMap_eq_comp F g h s
 
 /-- **The identifications `f^* 𝒪 ≅ 𝒪` are compatible with the comparison of iterated
@@ -233,11 +234,11 @@ identifying `V.hom^* 𝒪_X` with `𝒪_{V.left}` first.
 
 This is `AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_comp_eq` with the comparison moved to
 the other side of the equation. -/
-theorem pullbackUnitIso_comparison {X : Scheme.{u}} {V W : Over X} (g : W ⟶ V) :
-    ((Scheme.Modules.pullbackComp g.left V.hom).hom.app (Scheme.unitModule X) ≫
-        (Scheme.Modules.pullbackCongr (Over.w g)).hom.app (Scheme.unitModule X)) ≫
+theorem pullbackUnitIso_comparison {X : AlgebraicGeometry.Scheme.{u}} {V W : Over X} (g : W ⟶ V) :
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp g.left V.hom).hom.app (Scheme.unitModule X) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Over.w g)).hom.app (Scheme.unitModule X)) ≫
       (Scheme.Modules.pullbackUnitIso W.hom).hom =
-      (Scheme.Modules.pullback g.left).map (Scheme.Modules.pullbackUnitIso V.hom).hom ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback g.left).map (Scheme.Modules.pullbackUnitIso V.hom).hom ≫
         (Scheme.Modules.pullbackUnitIso g.left).hom := by
   conv_lhs => rw [← Scheme.Modules.pullbackUnitIso_comp_eq g.left V.hom W.hom (Over.w g)]
   simp
@@ -251,24 +252,24 @@ the pullback--pushforward adjunction, by
 `AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_homEquiv`, and that morphism acts on sections
 as `f` itself.  The restriction from `f ⁻¹ᵁ ⊤` to `⊤` is the identity, those two opens being
 equal. -/
-theorem pullbackUnitIso_hom_app_top_pullbackSectionHom {X Y : Scheme.{u}} (f : Y ⟶ X)
+theorem pullbackUnitIso_hom_app_top_pullbackSectionHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (h : (⊤ : Y.Opens) ≤ f ⁻¹ᵁ ⊤) (x : Γ(Scheme.unitModule X, ⊤)) :
     (Scheme.Modules.pullbackUnitIso f).hom.app ⊤
         (pullbackSectionHom f (Scheme.unitModule X) ⊤ ⊤ h x) = f.appTop x := by
   have h1 : (Scheme.Modules.pullbackUnitIso f).hom.app (f ⁻¹ᵁ ⊤)
-        (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
           (Scheme.unitModule X)).app ⊤ x) =
       (Scheme.Modules.unitToPushforwardUnit f).app ⊤ x := by
     have h0 := Scheme.Modules.pullbackUnitIso_homEquiv f
     rw [Adjunction.homEquiv_unit] at h0
     have h0' := modules_hom_app_congr h0 (⊤ : X.Opens)
-    simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforward_map_app] at h0'
+    simp only [AlgebraicGeometry.Scheme.Modules.Hom.comp_app, AlgebraicGeometry.Scheme.Modules.pushforward_map_app] at h0'
     exact congr($h0' x)
   have h2 : (Scheme.Modules.pullbackUnitIso f).hom.app ⊤
         (pullbackSectionHom f (Scheme.unitModule X) ⊤ ⊤ h x) =
       (Scheme.unitModule Y).presheaf.map (homOfLE h).op
         ((Scheme.Modules.pullbackUnitIso f).hom.app (f ⁻¹ᵁ ⊤)
-          (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+          (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
             (Scheme.unitModule X)).app ⊤ x)) :=
     Scheme.Modules.Hom.app_presheaf_map _ (homOfLE h) _
   have h3 : (Scheme.unitModule Y).presheaf.map (homOfLE h).op = 𝟙 _ :=
@@ -288,32 +289,32 @@ map as a pullback of sections followed by the comparison of iterated pullbacks;
 `V.hom^* 𝒪_X ≅ 𝒪_{V.left}` past both; and
 `AlgebraicGeometry.pullbackUnitIso_hom_app_top_pullbackSectionHom`, which evaluates what is
 left. -/
-theorem pullbackUnitIso_hom_app_top_pullbackSectionsMap {X : Scheme.{u}} {V W : Over X}
-    (g : W ⟶ V) (s : Γ((Scheme.Modules.pullback V.hom).obj (Scheme.unitModule X), ⊤)) :
+theorem pullbackUnitIso_hom_app_top_pullbackSectionsMap {X : AlgebraicGeometry.Scheme.{u}} {V W : Over X}
+    (g : W ⟶ V) (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback V.hom).obj (Scheme.unitModule X), ⊤)) :
     (Scheme.Modules.pullbackUnitIso W.hom).hom.app ⊤
         (pullbackSectionsMap (Scheme.unitModule X) g s) =
       g.left.appTop ((Scheme.Modules.pullbackUnitIso V.hom).hom.app ⊤ s) := by
   have h : (⊤ : W.left.Opens) ≤ g.left ⁻¹ᵁ ⊤ := by simp
   have e1 : pullbackSectionsMap (Scheme.unitModule X) g s =
-      ((Scheme.Modules.pullbackComp g.left V.hom).hom.app (Scheme.unitModule X) ≫
-          (Scheme.Modules.pullbackCongr (Over.w g)).hom.app (Scheme.unitModule X)).app ⊤
-        (pullbackSectionHom g.left ((Scheme.Modules.pullback V.hom).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp g.left V.hom).hom.app (Scheme.unitModule X) ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Over.w g)).hom.app (Scheme.unitModule X)).app ⊤
+        (pullbackSectionHom g.left ((AlgebraicGeometry.Scheme.Modules.pullback V.hom).obj
           (Scheme.unitModule X)) ⊤ ⊤ h s) :=
     pullbackSectionsMap_apply_eq (Scheme.unitModule X) g h s
   have e2 : (Scheme.Modules.pullbackUnitIso W.hom).hom.app ⊤
-        (((Scheme.Modules.pullbackComp g.left V.hom).hom.app (Scheme.unitModule X) ≫
-            (Scheme.Modules.pullbackCongr (Over.w g)).hom.app (Scheme.unitModule X)).app ⊤
-          (pullbackSectionHom g.left ((Scheme.Modules.pullback V.hom).obj
+        (((AlgebraicGeometry.Scheme.Modules.pullbackComp g.left V.hom).hom.app (Scheme.unitModule X) ≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Over.w g)).hom.app (Scheme.unitModule X)).app ⊤
+          (pullbackSectionHom g.left ((AlgebraicGeometry.Scheme.Modules.pullback V.hom).obj
             (Scheme.unitModule X)) ⊤ ⊤ h s)) =
       (Scheme.Modules.pullbackUnitIso g.left).hom.app ⊤
-        (((Scheme.Modules.pullback g.left).map
+        (((AlgebraicGeometry.Scheme.Modules.pullback g.left).map
             (Scheme.Modules.pullbackUnitIso V.hom).hom).app ⊤
-          (pullbackSectionHom g.left ((Scheme.Modules.pullback V.hom).obj
+          (pullbackSectionHom g.left ((AlgebraicGeometry.Scheme.Modules.pullback V.hom).obj
             (Scheme.unitModule X)) ⊤ ⊤ h s)) :=
     congr($(modules_hom_app_congr (pullbackUnitIso_comparison g) (⊤ : W.left.Opens)) _)
-  have e3 : ((Scheme.Modules.pullback g.left).map
+  have e3 : ((AlgebraicGeometry.Scheme.Modules.pullback g.left).map
         (Scheme.Modules.pullbackUnitIso V.hom).hom).app ⊤
-      (pullbackSectionHom g.left ((Scheme.Modules.pullback V.hom).obj
+      (pullbackSectionHom g.left ((AlgebraicGeometry.Scheme.Modules.pullback V.hom).obj
         (Scheme.unitModule X)) ⊤ ⊤ h s) =
       pullbackSectionHom g.left (Scheme.unitModule V.left) ⊤ ⊤ h
         ((Scheme.Modules.pullbackUnitIso V.hom).hom.app ⊤ s) :=
@@ -328,22 +329,22 @@ component at an étale `X`-scheme `U` is the identification of the global sectio
 `U.hom^* 𝒪_X` with the global functions on `U.left`, and naturality is
 `AlgebraicGeometry.pullbackUnitIso_hom_app_top_pullbackSectionsMap`, which holds over all of
 `Over X`. -/
-def associatedPresheafToAdditivePresheafBase (X : Scheme.{u}) :
-    (Scheme.Etale.forget X).op ⋙ quasiCoherentPresheafFunctor X (Scheme.unitModule X) ⟶
+def associatedPresheafToAdditivePresheafBase (X : AlgebraicGeometry.Scheme.{u}) :
+    (AlgebraicGeometry.Scheme.Etale.forget X).op ⋙ quasiCoherentPresheafFunctor X (Scheme.unitModule X) ⟶
       additivePresheafBase X where
-  app U := (Scheme.Modules.pullbackUnitIso ((Scheme.Etale.forget X).obj U.unop).hom).hom.app ⊤
+  app U := (Scheme.Modules.pullbackUnitIso ((AlgebraicGeometry.Scheme.Etale.forget X).obj U.unop).hom).hom.app ⊤
   naturality {A B} h := by
     ext s
-    exact pullbackUnitIso_hom_app_top_pullbackSectionsMap ((Scheme.Etale.forget X).map h.unop) s
+    exact pullbackUnitIso_hom_app_top_pullbackSectionsMap ((AlgebraicGeometry.Scheme.Etale.forget X).map h.unop) s
 
 /-- **The comparison is an isomorphism**, each component being the action on sections of the
 isomorphism `AlgebraicGeometry.Scheme.Modules.pullbackUnitIso`. -/
-theorem isIso_associatedPresheafToAdditivePresheafBase (X : Scheme.{u}) :
+theorem isIso_associatedPresheafToAdditivePresheafBase (X : AlgebraicGeometry.Scheme.{u}) :
     IsIso (associatedPresheafToAdditivePresheafBase X) := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro U
   exact inferInstanceAs (IsIso ((Scheme.Modules.pullbackUnitIso
-    ((Scheme.Etale.forget X).obj U.unop).hom).hom.app ⊤))
+    ((AlgebraicGeometry.Scheme.Etale.forget X).obj U.unop).hom).hom.app ⊤))
 
 /-- **[Stacks, Tag 03P6]: `𝐆_a` is the associated abelian sheaf of the structure module.**  On
 the small étale site of a scheme `X` the sheaf `𝐆_a` of global functions agrees with
@@ -356,7 +357,7 @@ The two underlying presheaves are compared by
 `CategoryTheory.fullyFaithfulSheafToPresheaf`.  `CategoryTheory.asIso` is applied with its
 `CategoryTheory.IsIso` argument given explicitly, instance search not finding it at the natural
 transformation. -/
-def additiveSheafBaseIsoSmallEtaleAssociatedSheaf (X : Scheme.{u}) :
+def additiveSheafBaseIsoSmallEtaleAssociatedSheaf (X : AlgebraicGeometry.Scheme.{u}) :
     additiveSheafBase X ≅ smallEtaleAssociatedSheaf X (Scheme.unitModule X) :=
   ((fullyFaithfulSheafToPresheaf X.smallEtaleTopology AddCommGrpCat.{u}).preimageIso
     (X := smallEtaleAssociatedSheaf X (Scheme.unitModule X)) (Y := additiveSheafBase X)
@@ -378,12 +379,12 @@ by hand rather than through `CategoryTheory.Sheaf.functorH`: `CategoryTheory.She
 inverse is a retraction of `CategoryTheory.Sheaf.H.map` of the isomorphism, which is all a
 `Subsingleton` transfer needs. -/
 @[sga "1 XI 6.9" "partial"]
-theorem subsingleton_sheafH_additiveSheafBase_of_isAffine (X : Scheme.{u}) [IsAffine X]
+theorem subsingleton_sheafH_additiveSheafBase_of_isAffine (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (q : ℕ) (hq : 0 < q) :
     Subsingleton (CategoryTheory.Sheaf.H.{u, u} (additiveSheafBase X) q) := by
   have hvan : Limits.IsZero (Hgroup X.ringCatSheaf ⊤ q (Scheme.unitModule X)) :=
     Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen X (Scheme.unitModule X) ⊤
-      (isAffineOpen_top X) q hq
+      (AlgebraicGeometry.isAffineOpen_top X) q hq
   have h0 := subsingleton_sheafH_smallEtaleAssociatedSheaf_of_isZero_hgroup X
     (Scheme.unitModule X) q hq hvan
   have key : ∀ y : CategoryTheory.Sheaf.H.{u, u} (additiveSheafBase X) q,
@@ -398,3 +399,4 @@ theorem subsingleton_sheafH_additiveSheafBase_of_isAffine (X : Scheme.{u}) [IsAf
 end AlgebraicGeometry
 
 end
+end Stacks

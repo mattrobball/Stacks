@@ -128,7 +128,7 @@ theorem bivariantCommute_of_integralFundamentalChowClass
       (pullback.snd f₂ f₁) f₁
       (pullbackSnd_comp_structureMorphism_eq C (f₂ ≫ sX) sX f₂ rfl f₁) rfl hpp p₂ p₁
       (bivariantRestriction C G (f₂ ≫ sX) sX f₂ rfl f₁ p₂ hgys c₂) c₁ d₂)
-    (key : ∀ {T : Scheme.{u}} (t : T ⟶ X) (_ : LocallyOfFiniteType t) (_ : IsIntegral T) (k : ℤ),
+    (key : ∀ {T : Scheme.{u}} (t : T ⟶ X) (_ : LocallyOfFiniteType t) (_ : AlgebraicGeometry.IsIntegral T) (k : ℤ),
       chowPushforwardOfIso C (pullback.fst f₁ (pullback.fst f₂ t ≫ f₂) ≫ (f₁ ≫ sX))
           (pullback.fst f₂ (pullback.fst f₁ t ≫ f₁) ≫ (f₂ ≫ sX)) (commuteComparisonHom f₁ f₂ t)
           (commuteComparisonHom_comp_structureMorphism C sX f₁ f₂ t) ((k - p₂) - p₁)
@@ -262,7 +262,7 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {X X₁ X₂ Y : Scheme.{u}
 along an integral test scheme `t : T ⟶ X` is surjective, the two iterated cap operations of
 `cloc` and `c` agree on the fundamental class of `T`. -/
 theorem localizedClass_bivariantIteratedCap_eq_of_range_fst {T : Scheme.{u}} (t : T ⟶ X)
-    [LocallyOfFiniteType t] [IsIntegral T]
+    [LocallyOfFiniteType t] [AlgebraicGeometry.IsIntegral T]
     (hloc : IsClosedCoverLocalizedClass C G sX (i₁ ≫ sX) (i₂ ≫ sX) i₁ rfl i₂ rfl p κ cloc)
     (h₁ : Set.range (pullback.snd i₁ t).base = Set.univ) (k : ℤ) :
     chowPushforwardOfIso C (pullback.fst i₂ (pullback.fst f t ≫ f) ≫ (i₂ ≫ sX))
@@ -346,7 +346,7 @@ member of the cover fills the integral test scheme `t : T ⟶ X`: it is the push
 base change of `i₂` to `Y ×_X T` of the class `c ∩ [X₂ ×_X T]`, carried along the bracketing
 isomorphism `Y ×_X (X₂ ×_X T) ≅ X₂ ×_X (Y ×_X T)`. -/
 theorem chowGroupCongr_cap_fundamentalChowClass_eq_closedCoverPushforward {T : Scheme.{u}}
-    (t : T ⟶ X) [LocallyOfFiniteType t] [IsIntegral T]
+    (t : T ⟶ X) [LocallyOfFiniteType t] [AlgebraicGeometry.IsIntegral T]
     (h₂ : Set.range (pullback.snd i₂ t).base = Set.univ) (k : ℤ) :
     chowGroupCongr C (Category.assoc (pullback.fst f t) f sX).symm (k - r)
         (c.cap t k (fundamentalChowClass C (t ≫ sX) k)) =
@@ -434,7 +434,7 @@ theorem chowGroupCongr_cap_fundamentalChowClass_eq_closedCoverPushforward {T : S
 along an integral test scheme `t : T ⟶ X` is surjective and `κ` commutes with `c`, the two
 iterated cap operations of `cloc` and `c` agree on the fundamental class of `T`. -/
 theorem localizedClass_bivariantIteratedCap_eq_of_range_snd {T : Scheme.{u}} (t : T ⟶ X)
-    [LocallyOfFiniteType t] [IsIntegral T]
+    [LocallyOfFiniteType t] [AlgebraicGeometry.IsIntegral T]
     (hloc : IsClosedCoverLocalizedClass C G sX (i₁ ≫ sX) (i₂ ≫ sX) i₁ rfl i₂ rfl p κ cloc)
     (hcomm : ChowCohomologyCommutesWith C G sX i₂ f p r κ c)
     (h₂ : Set.range (pullback.snd i₂ t).base = Set.univ) (k : ℤ) :

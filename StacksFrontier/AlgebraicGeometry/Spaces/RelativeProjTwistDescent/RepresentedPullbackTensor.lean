@@ -133,10 +133,10 @@ variable {X : AlgebraicGeometry.RingedSite.{uX, vX, wX}}
   (φ₂ : RingedToposHom X Y₂) (ψ₂ : RingedToposHom Y₂ Z) (χ : RingedToposHom X Z)
   (τ₁ : φ₁.toToposHom.pushforward ⋙ ψ₁.toToposHom.pushforward ≅ χ.toToposHom.pushforward)
   (hτ₁ : fSharpSetComp φ₁ ψ₁ ≫
-    τ₁.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
+    τ₁.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
   (τ₂ : φ₂.toToposHom.pushforward ⋙ ψ₂.toToposHom.pushforward ≅ χ.toToposHom.pushforward)
   (hτ₂ : fSharpSetComp φ₂ ψ₂ ≫
-    τ₂.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
+    τ₂.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
   {Lφ₁ : _root_.SheafOfModules.{wA} (Tensor.ringSheaf Y₁.O) ⥤
     _root_.SheafOfModules.{wX} (Tensor.ringSheaf X.O)}
   {Lψ₁ : _root_.SheafOfModules.{wZ} (Tensor.ringSheaf Z.O) ⥤
@@ -200,39 +200,39 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The reindexing of the small étale ringed topos of the scheme underlying `U` to the small étale
 ringed topos of the representable algebraic space `yoneda.obj U`, along the comparison of Stacks
 04M0, as a morphism of ringed topoi.  Its pullback of modules is the functor of
 `AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence`, by
 `Stacks.SheafOfModules.pullbackModulesReindexIso`. -/
-abbrev representedReindexHom (U : BigFppfOver B S hS) :
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedReindexHom (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
     Stacks.Sheaves.RingedToposModules.RingedToposHom
-      (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) U.left.obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩)
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) U.left.obj
         U.left.property).toRingedTopos :=
-  Stacks.SheafOfModules.reindexRingedToposModulesHom (SmallEtale.topology B S hS (yoneda.obj U))
-    (representedSmallEtaleEquivalence B S hS U) (representedSchemeCommRingStructureSheaf B S hS U)
+  Stacks.SheafOfModules.reindexRingedToposModulesHom (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U))
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U) (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U)
 
-variable {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
+variable {T' T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : T' ⟶ T)
   (hg : yoneda.relativelyRepresentable (yoneda.map g))
 
 /-- Small étale base change of schemes along the morphism underlying `g`, as a morphism of ringed
 topoi.  Its pullback of modules is
 `SheafOfModules.pullback (AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g)`, by
 `AlgebraicGeometry.SmallEtale.pullbackModulesBaseChangeIso`. -/
-abbrev representedSchemeBaseChangeHom :=
-  _root_.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom (associatedBigEtaleSite B)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom :=
+  Stacks.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
     g.left
 
 /-- The diagonal of the square of ringed topoi of `g`: the reindexing of `T'` followed by small
 étale base change of schemes along `g`. -/
-abbrev representedSquareHom :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedSquareHom :=
   Stacks.Sheaves.RingedToposModules.RingedToposHom.comp.{u, u, u + 1, u, u + 1, u, u + 1}
-    (representedSchemeBaseChangeHom B S hS g) (representedReindexHom B S hS T')
+    (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g) (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T')
 
-attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 /-- **The square of site functors of `g`, read with the inverses of the comparisons of Stacks
 04M0.**  Passing from an étale scheme over `T` to the étale chart of `yoneda.obj T` it is, and base
@@ -241,56 +241,56 @@ of `yoneda.obj T'`.
 
 This is `AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso`, stated with the functors of
 the comparisons, conjugated by the unit and counit of the two comparison equivalences. -/
-def representedEquivInverseBaseChangeIso :
-    (representedSmallEtaleEquivalence B S hS T).inverse ⋙
-        smallBaseChange B S hS (representedSpaceMap B S hS g) hg ≅
-      representedSchemeBaseChange B S hS g ⋙ (representedSmallEtaleEquivalence B S hS T').inverse :=
+def _root_.Stacks.AlgebraicGeometry.Space.representedEquivInverseBaseChangeIso :
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).inverse ⋙
+        Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg ≅
+      Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS g ⋙ (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T').inverse :=
   (Functor.rightUnitor _).symm ≪≫
-    Functor.isoWhiskerLeft _ (representedSmallEtaleEquivalence B S hS T').unitIso ≪≫
+    Functor.isoWhiskerLeft _ (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T').unitIso ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (Functor.associator _ _ _ ≪≫
-      Functor.isoWhiskerLeft _ (representedSmallEtaleBaseChangeIso B S hS g hg) ≪≫
+      Functor.isoWhiskerLeft _ (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS g hg) ≪≫
       (Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight (representedSmallEtaleEquivalence B S hS T).counitIso _ ≪≫
+      Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).counitIso _ ≪≫
       Functor.leftUnitor _) _
 
 /-- Base change of schemes along `g` followed by the inverse of the comparison of Stacks 04M0 for
 `T'` is a continuous functor. -/
-instance isContinuous_representedSchemeBaseChange_comp_inverse :
-    (representedSchemeBaseChange B S hS g ⋙
-        (representedSmallEtaleEquivalence B S hS T').inverse).IsContinuous
-      (representedSchemeSmallEtaleTopology B S hS T)
-      (SmallEtale.topology B S hS (yoneda.obj T')) :=
+instance _root_.Stacks.AlgebraicGeometry.Space.isContinuous_representedSchemeBaseChange_comp_inverse :
+    (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS g ⋙
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T').inverse).IsContinuous
+      (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS T)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj T')) :=
   @Functor.isContinuous_comp _ _ _ _ _ _ _ _ _ _ _
-    (isContinuous_representedSchemeBaseChange B S hS g) inferInstance
+    (Stacks.AlgebraicGeometry.Space.isContinuous_representedSchemeBaseChange B S hS g) inferInstance
 
 /-- Base change of schemes along `g` is continuous, with the topologies spelled as the projections
 of the ringed sites the direct images of `representedReindexHom` and
 `representedSchemeBaseChangeHom` are stated at. -/
-theorem isContinuous_representedSchemeBaseChange_ringedSite :
-    (representedSchemeBaseChange B S hS g).IsContinuous
-      (Stacks.SheafOfModules.siteRingedSite (representedSchemeSmallEtaleTopology B S hS T)
-        (representedSchemeCommRingStructureSheaf B S hS T)).J
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) T'.left.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.isContinuous_representedSchemeBaseChange_ringedSite :
+    (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS g).IsContinuous
+      (Stacks.SheafOfModules.siteRingedSite (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS T)
+        (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS T)).J
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) T'.left.obj
         T'.left.property).J :=
-  isContinuous_representedSchemeBaseChange B S hS g
+  Stacks.AlgebraicGeometry.Space.isContinuous_representedSchemeBaseChange B S hS g
 
 attribute [local instance]
-  AlgebraicGeometry.Space.isContinuous_representedSchemeBaseChange_ringedSite
+  Stacks.AlgebraicGeometry.Space.isContinuous_representedSchemeBaseChange_ringedSite
 
 /-- The inverse of the comparison of Stacks 04M0 is continuous, with the topology of the scheme
 spelled as the projection of its small étale ringed site. -/
-theorem isContinuous_representedSmallEtaleEquivalence_inverse_ringedSite
-    (U : BigFppfOver B S hS) :
-    (representedSmallEtaleEquivalence B S hS U).inverse.IsContinuous
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) U.left.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.isContinuous_representedSmallEtaleEquivalence_inverse_ringedSite
+    (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.IsContinuous
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) U.left.obj
         U.left.property).J
-      (SmallEtale.topology B S hS (yoneda.obj U)) :=
-  inferInstanceAs ((representedSmallEtaleEquivalence B S hS U).inverse.IsContinuous
-    (representedSchemeSmallEtaleTopology B S hS U) (SmallEtale.topology B S hS (yoneda.obj U)))
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U)) :=
+  inferInstanceAs ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse.IsContinuous
+    (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS U) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U)))
 
 attribute [local instance]
-  AlgebraicGeometry.Space.isContinuous_representedSmallEtaleEquivalence_inverse_ringedSite
+  Stacks.AlgebraicGeometry.Space.isContinuous_representedSmallEtaleEquivalence_inverse_ringedSite
 
 /-- **The geometric direct images of the two routes round the square of `g` agree.**  On sheaves
 of sets on the small étale site of `yoneda.obj T'`, the direct image of Stacks 03G8 along `φ`
@@ -304,93 +304,93 @@ and the two composite site functors agree by
 `AlgebraicGeometry.Space.representedEquivInverseBaseChangeIso`.  This is the comparison `τ` of
 direct images that the comparison `Stacks.Sheaves.RingedToposModules.pullbackModulesCompIso` of
 pullbacks along the upper route is taken at. -/
-def representedSquareDirectImageIso :
-    (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g)).toToposHom.pushforward ⋙
-        (representedReindexHom B S hS T).toToposHom.pushforward ≅
-      (representedSquareHom B S hS g).toToposHom.pushforward :=
-  Functor.isoWhiskerRight (smallEtaleDirectImageRanIso B S hS (representedSpaceMap B S hS g) ≪≫
-      chartRanIso B S hS (representedSpaceMap B S hS g) hg) _ ≪≫
-    Functor.sheafPushforwardContinuousComp' (representedEquivInverseBaseChangeIso B S hS g hg)
+def _root_.Stacks.AlgebraicGeometry.Space.representedSquareDirectImageIso :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).toToposHom.pushforward ⋙
+        (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T).toToposHom.pushforward ≅
+      (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g).toToposHom.pushforward :=
+  Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) ≪≫
+      Stacks.AlgebraicGeometry.Space.chartRanIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg) _ ≪≫
+    Functor.sheafPushforwardContinuousComp' (Stacks.AlgebraicGeometry.Space.representedEquivInverseBaseChangeIso B S hS g hg)
       _ _ _ _ ≪≫
     (Functor.sheafPushforwardContinuousComp _ _ _ _ _ _).symm
 
 /-- On sections, the direct image under the reindexing of `T` of the structure map of `φ` is the
 structure map of the two-field morphism of Stacks 03G8 over the chart `e_T⁻¹ W`. -/
-private theorem pushforward_map_fSharpSet_apply
-    (W : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj T) T.left.property)ᵒᵖ) (y) :
-    (Sheaf.sectionsFunctor (representedSchemeSmallEtaleTopology B S hS T) W).map
-      ((representedReindexHom B S hS T).toToposHom.pushforward.map
-      (fSharpSet (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g)))) y =
-      (Sheaf.sectionsFunctor _
-        (Opposite.op ((representedSmallEtaleEquivalence B S hS T).inverse.obj W.unop))).map
-        ((AlgebraicGeometry.RingedSite.forgetRing _).map
-          (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS g)).fSharp) y :=
-    congrArg (fun f => (Sheaf.sectionsFunctor _ W).map
-      ((representedReindexHom B S hS T).toToposHom.pushforward.map f) y)
-      (AlgebraicGeometry.RingedToposHom.ringFsharp_forget
-        (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS g)))
+private theorem _root_.Stacks.AlgebraicGeometry.Space.pushforward_map_fSharpSet_apply
+    (W : (Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) T.left.property)ᵒᵖ) (y) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS T) W).map
+      ((Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T).toToposHom.pushforward.map
+      (fSharpSet (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)))) y =
+      (Stacks.CategoryTheory.Sheaf.sectionsFunctor _
+        (Opposite.op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).inverse.obj W.unop))).map
+        ((Stacks.AlgebraicGeometry.RingedSite.forgetRing _).map
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).fSharp) y :=
+    congrArg (fun f => (Stacks.CategoryTheory.Sheaf.sectionsFunctor _ W).map
+      ((Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T).toToposHom.pushforward.map f) y)
+      (Stacks.AlgebraicGeometry.RingedToposHom.ringFsharp_forget
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)))
 
 /-- On sections over `W`, the comparison `representedSquareDirectImageIso` is the chart
 comparison over `e_T⁻¹ W` followed by restriction along the inverse of
 `representedEquivInverseBaseChangeIso`. -/
-private theorem representedSquareDirectImageIso_hom_app_apply
-    (W : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj T) T.left.property)ᵒᵖ) (z) :
-    (Sheaf.sectionsFunctor (representedSchemeSmallEtaleTopology B S hS T) W).map
-      ((representedSquareDirectImageIso B S hS g hg).hom.app
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedTopos B S hS ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩).O))) z =
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedTopos B S hS
-            ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩).O)).obj.map
-        ((representedEquivInverseBaseChangeIso B S hS g hg).inv.app W.unop).op
-        ((Sheaf.sectionsFunctor _
-        (Opposite.op ((representedSmallEtaleEquivalence B S hS T).inverse.obj W.unop))).map
-          ((smallEtaleDirectImageRanIso B S hS (representedSpaceMap B S hS g) ≪≫
-            chartRanIso B S hS (representedSpaceMap B S hS g) hg).hom.app
-            (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedTopos B S hS
-                ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩).O))) z) :=
+private theorem _root_.Stacks.AlgebraicGeometry.Space.representedSquareDirectImageIso_hom_app_apply
+    (W : (Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) T.left.property)ᵒᵖ) (z) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS T) W).map
+      ((Stacks.AlgebraicGeometry.Space.representedSquareDirectImageIso B S hS g hg).hom.app
+        (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj T', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩).O))) z =
+      (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS
+            ⟨yoneda.obj T', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩).O)).obj.map
+        ((Stacks.AlgebraicGeometry.Space.representedEquivInverseBaseChangeIso B S hS g hg).inv.app W.unop).op
+        ((Stacks.CategoryTheory.Sheaf.sectionsFunctor _
+        (Opposite.op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).inverse.obj W.unop))).map
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) ≪≫
+            Stacks.AlgebraicGeometry.Space.chartRanIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg).hom.app
+            (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS
+                ⟨yoneda.obj T', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩).O))) z) :=
   rfl
 
 /-- On sections over a chart `V`, the structure map of Stacks 03G8 read through the chart
 comparison is pullback of regular functions along base change of charts
 (`AlgebraicGeometry.Space.structureSharp_comp_chartRanIso`). -/
-private theorem chartRanIso_apply_fSharp (V : SmallEtale B S hS (yoneda.obj T)) (y) :
-    (Sheaf.sectionsFunctor _ (Opposite.op V)).map
-          ((smallEtaleDirectImageRanIso B S hS (representedSpaceMap B S hS g) ≪≫
-            chartRanIso B S hS (representedSpaceMap B S hS g) hg).hom.app
-            (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedTopos B S hS ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩).O)))
-      ((Sheaf.sectionsFunctor _ (Opposite.op V)).map
-        ((AlgebraicGeometry.RingedSite.forgetRing _).map
-          (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS g)).fSharp) y) =
-      (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg).hom.app
+private theorem _root_.Stacks.AlgebraicGeometry.Space.chartRanIso_apply_fSharp (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj T)) (y) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor _ (Opposite.op V)).map
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) ≪≫
+            Stacks.AlgebraicGeometry.Space.chartRanIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg).hom.app
+            (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj T', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩).O)))
+      ((Stacks.CategoryTheory.Sheaf.sectionsFunctor _ (Opposite.op V)).map
+        ((Stacks.AlgebraicGeometry.RingedSite.forgetRing _).map
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).fSharp) y) =
+      (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg).hom.app
         (Opposite.op V) y := by
-  have h := structureSharp_comp_chartRanIso B S hS (representedSpaceMap B S hS g) hg
-  rw [← forgetCommRingSheaf_map_fSharp] at h
+  have h := Stacks.AlgebraicGeometry.Space.structureSharp_comp_chartRanIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg
+  rw [← Stacks.AlgebraicGeometry.Space.forgetCommRingSheaf_map_fSharp] at h
   exact ConcreteCategory.congr_hom (NatTrans.congr_app (congrArg (·.hom) h) (Opposite.op V)) y
 
 /-- On sections over a chart `V`, pullback along base change of charts is pullback along base
 change of schemes followed by restriction along `representedSmallEtaleBaseChangeIso`
 (`AlgebraicGeometry.Space.representedStructureMapRing_square`). -/
-private theorem smallBaseChangeSharp_apply_eq (V : SmallEtale B S hS (yoneda.obj T))
-    (x : (representedSchemeStructureSheaf B S hS T).obj.obj
-      (Opposite.op ((representedSmallEtaleEquivalence B S hS T).functor.obj V))) :
-    (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg).hom.app (Opposite.op V) x =
-      (representedSchemeStructureSheaf B S hS T').obj.map
-        ((representedSmallEtaleBaseChangeIso B S hS g hg).hom.app V).op
-        ((representedSchemeStructureMapRing B S hS g).hom.app
-          (Opposite.op ((representedSmallEtaleEquivalence B S hS T).functor.obj V)) x) :=
+private theorem _root_.Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp_apply_eq (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj T))
+    (x : (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS T).obj.obj
+      (Opposite.op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).functor.obj V))) :
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg).hom.app (Opposite.op V) x =
+      (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS T').obj.map
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS g hg).hom.app V).op
+        ((Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g).hom.app
+          (Opposite.op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).functor.obj V)) x) :=
   (ConcreteCategory.congr_hom (NatTrans.congr_app
-    (congrArg (·.hom) (representedStructureMapRing_square B S hS g hg)) (Opposite.op V)) x).symm
+    (congrArg (·.hom) (Stacks.AlgebraicGeometry.Space.representedStructureMapRing_square B S hS g hg)) (Opposite.op V)) x).symm
 
 /-- For an isomorphism `r : F ⋙ e_C ≅ e_A ⋙ G` conjugated by two equivalences, as in
 `AlgebraicGeometry.Space.representedEquivInverseBaseChangeIso`, the functor of `e_C` carries the
 inverse of the conjugate, followed by `r` and `G` of the counit of `e_A`, to the counit of
 `e_C`. -/
-private theorem equivInverseConj_inv_app {A A' C C' : Type*} [Category A] [Category A']
+private theorem _root_.Stacks.AlgebraicGeometry.Space.equivInverseConj_inv_app {A A' C C' : Type*} [Category A] [Category A']
     [Category C] [Category C'] (eA : A ≌ A') (eC : C ≌ C') (F : A ⥤ C) (G : A' ⥤ C')
     (r : F ⋙ eC.functor ≅ eA.functor ⋙ G) (W : A') :
     eC.functor.map (((Functor.rightUnitor _).symm ≪≫
@@ -407,129 +407,129 @@ private theorem equivInverseConj_inv_app {A A' C C' : Type*} [Category A] [Categ
 /-- The comparison functor of `T'` carries the inverse of `representedEquivInverseBaseChangeIso` at
 `W`, followed by `representedSmallEtaleBaseChangeIso` and base change of the counit, to the
 counit. -/
-private theorem map_representedEquivInverseBaseChangeIso_inv_app
-    (W : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj T) T.left.property) :
-    (representedSmallEtaleEquivalence B S hS T').functor.map
-        ((representedEquivInverseBaseChangeIso B S hS g hg).inv.app W) ≫
-      (representedSmallEtaleBaseChangeIso B S hS g hg).hom.app
-        ((representedSmallEtaleEquivalence B S hS T).inverse.obj W) ≫
-        (representedSchemeBaseChange B S hS g).map
-          ((representedSmallEtaleEquivalence B S hS T).counit.app W) =
-      (representedSmallEtaleEquivalence B S hS T').counit.app
-        ((representedSchemeBaseChange B S hS g).obj W) :=
-  equivInverseConj_inv_app _ _ _ _ _ W
+private theorem _root_.Stacks.AlgebraicGeometry.Space.map_representedEquivInverseBaseChangeIso_inv_app
+    (W : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) T.left.property) :
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T').functor.map
+        ((Stacks.AlgebraicGeometry.Space.representedEquivInverseBaseChangeIso B S hS g hg).inv.app W) ≫
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS g hg).hom.app
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).inverse.obj W) ≫
+        (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS g).map
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).counit.app W) =
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T').counit.app
+        ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS g).obj W) :=
+  Stacks.AlgebraicGeometry.Space.equivInverseConj_inv_app _ _ _ _ _ W
 
 /-- `map_representedEquivInverseBaseChangeIso_inv_app` read on regular functions. -/
-private theorem restrict_representedEquivInverseBaseChangeIso_inv_app
-    (W : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
-    (z : (representedSchemeStructureSheaf B S hS T').obj.obj
-      (Opposite.op ((representedSchemeBaseChange B S hS g).obj W))) :
-    (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedTopos B S hS
-            ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩).O)).obj.map
-        ((representedEquivInverseBaseChangeIso B S hS g hg).inv.app W).op
-      ((representedSchemeStructureSheaf B S hS T').obj.map
-        ((representedSmallEtaleBaseChangeIso B S hS g hg).hom.app
-          ((representedSmallEtaleEquivalence B S hS T).inverse.obj W)).op
-        ((representedSchemeStructureSheaf B S hS T').obj.map
-          ((representedSchemeBaseChange B S hS g).map
-            ((representedSmallEtaleEquivalence B S hS T).counit.app W)).op z)) =
-      (representedSchemeStructureSheaf B S hS T').obj.map
-        ((representedSmallEtaleEquivalence B S hS T').counit.app
-          ((representedSchemeBaseChange B S hS g).obj W)).op z := by
-  have hz := congrArg (fun k => (representedSchemeStructureSheaf B S hS T').obj.map k.op z)
-    (map_representedEquivInverseBaseChangeIso_inv_app B S hS g hg W)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.restrict_representedEquivInverseBaseChangeIso_inv_app
+    (W : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) T.left.property)
+    (z : (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS T').obj.obj
+      (Opposite.op ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS g).obj W))) :
+    (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS
+            ⟨yoneda.obj T', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩).O)).obj.map
+        ((Stacks.AlgebraicGeometry.Space.representedEquivInverseBaseChangeIso B S hS g hg).inv.app W).op
+      ((Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS T').obj.map
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS g hg).hom.app
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).inverse.obj W)).op
+        ((Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS T').obj.map
+          ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS g).map
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).counit.app W)).op z)) =
+      (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS T').obj.map
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T').counit.app
+          ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS g).obj W)).op z := by
+  have hz := congrArg (fun k => (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS T').obj.map k.op z)
+    (Stacks.AlgebraicGeometry.Space.map_representedEquivInverseBaseChangeIso_inv_app B S hS g hg W)
   simp only [op_comp, CategoryTheory.Functor.map_comp, ConcreteCategory.comp_apply] at hz
   exact hz
 
 /-- On sections, the structure map of the reindexing of `U` is restriction along the counit. -/
-private theorem fSharpSet_representedReindexHom_apply (U : BigFppfOver B S hS)
-    (W : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj U) U.left.property)ᵒᵖ)
-    (x : (representedSchemeStructureSheaf B S hS U).obj.obj W) :
-    (Sheaf.sectionsFunctor (representedSchemeSmallEtaleTopology B S hS U) W).map
-        (fSharpSet (representedReindexHom B S hS U)) x =
-      (representedSchemeStructureSheaf B S hS U).obj.map
-        ((representedSmallEtaleEquivalence B S hS U).counit.app W.unop).op x :=
-  congrArg (fun f => (Sheaf.sectionsFunctor _ W).map f x)
-    (show fSharpSet (representedReindexHom B S hS U) = _ from
-      AlgebraicGeometry.RingedToposHom.ringFsharp_forget.{u, u + 1, u, u, u + 1, u} _)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.fSharpSet_representedReindexHom_apply (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (W : (Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property)ᵒᵖ)
+    (x : (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS U).obj.obj W) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS U) W).map
+        (fSharpSet (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS U)) x =
+      (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS U).obj.map
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).counit.app W.unop).op x :=
+  congrArg (fun f => (Stacks.CategoryTheory.Sheaf.sectionsFunctor _ W).map f x)
+    (show fSharpSet (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS U) = _ from
+      Stacks.AlgebraicGeometry.RingedToposHom.ringFsharp_forget.{u, u + 1, u, u, u + 1, u} _)
 
 /-- On sections, the structure map of base change of schemes is
 `representedSchemeStructureMapRing`. -/
-private theorem fSharpSet_representedSchemeBaseChangeHom_apply
-    (W : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj T) T.left.property)ᵒᵖ)
-    (x : (representedSchemeStructureSheaf B S hS T).obj.obj W) :
-    (Sheaf.sectionsFunctor (representedSchemeSmallEtaleTopology B S hS T) W).map
-        (fSharpSet (representedSchemeBaseChangeHom B S hS g)) x =
-      (representedSchemeStructureMapRing B S hS g).hom.app W x :=
-  congrArg (fun f => (Sheaf.sectionsFunctor _ W).map f x)
-    (show fSharpSet (representedSchemeBaseChangeHom B S hS g) = _ from
-      AlgebraicGeometry.RingedToposHom.ringFsharp_forget.{u, u + 1, u, u, u + 1, u} _)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.fSharpSet_representedSchemeBaseChangeHom_apply
+    (W : (Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) T.left.property)ᵒᵖ)
+    (x : (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS T).obj.obj W) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS T) W).map
+        (fSharpSet (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g)) x =
+      (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g).hom.app W x :=
+  congrArg (fun f => (Stacks.CategoryTheory.Sheaf.sectionsFunctor _ W).map f x)
+    (show fSharpSet (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g) = _ from
+      Stacks.AlgebraicGeometry.RingedToposHom.ringFsharp_forget.{u, u + 1, u, u, u + 1, u} _)
 
 /-- Naturality of `representedSchemeStructureMapRing` along the counit of the comparison for
 `T`. -/
-private theorem representedSchemeStructureMapRing_apply_counit
-    (W : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
-    (x : (representedSchemeStructureSheaf B S hS T).obj.obj (Opposite.op W)) :
-    (representedSchemeStructureMapRing B S hS g).hom.app
-        (Opposite.op ((representedSmallEtaleEquivalence B S hS T).functor.obj
-          ((representedSmallEtaleEquivalence B S hS T).inverse.obj W)))
-        ((representedSchemeStructureSheaf B S hS T).obj.map
-          ((representedSmallEtaleEquivalence B S hS T).counit.app W).op x) =
-      (representedSchemeStructureSheaf B S hS T').obj.map
-        ((representedSchemeBaseChange B S hS g).map
-          ((representedSmallEtaleEquivalence B S hS T).counit.app W)).op
-        ((representedSchemeStructureMapRing B S hS g).hom.app (Opposite.op W) x) :=
-  ConcreteCategory.congr_hom ((representedSchemeStructureMapRing B S hS g).hom.naturality
-    ((representedSmallEtaleEquivalence B S hS T).counit.app W).op) x
+private theorem _root_.Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing_apply_counit
+    (W : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) T.left.property)
+    (x : (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS T).obj.obj (Opposite.op W)) :
+    (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g).hom.app
+        (Opposite.op ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).functor.obj
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).inverse.obj W)))
+        ((Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS T).obj.map
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).counit.app W).op x) =
+      (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS T').obj.map
+        ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS g).map
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).counit.app W)).op
+        ((Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g).hom.app (Opposite.op W) x) :=
+  ConcreteCategory.congr_hom ((Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g).hom.naturality
+    ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).counit.app W).op) x
 
 /-- On sections, the composite structure map of the upper route of the square, read through
 `representedSquareDirectImageIso`. -/
-private theorem fSharpSetComp_representedSquareDirectImageIso_apply
-    (W : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj T) T.left.property)ᵒᵖ)
-    (x : (representedSchemeStructureSheaf B S hS T).obj.obj W) :
-    (Sheaf.sectionsFunctor (representedSchemeSmallEtaleTopology B S hS T) W).map
-        (fSharpSetComp (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g))
-          (representedReindexHom B S hS T) ≫
-        (representedSquareDirectImageIso B S hS g hg).hom.app
-          (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedTopos B S hS
-              ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩).O))) x =
-      (representedSchemeStructureSheaf B S hS T').obj.map
-        ((representedSmallEtaleEquivalence B S hS T').counit.app
-          ((representedSchemeBaseChange B S hS g).obj W.unop)).op
-        ((representedSchemeStructureMapRing B S hS g).hom.app W x) :=
-  (congrArg (fun w => (Sheaf.sectionsFunctor (representedSchemeSmallEtaleTopology B S hS T) W).map
-      ((representedSquareDirectImageIso B S hS g hg).hom.app
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedTopos B S hS ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩).O)))
-      ((Sheaf.sectionsFunctor (representedSchemeSmallEtaleTopology B S hS T) W).map
-        ((representedReindexHom B S hS T).toToposHom.pushforward.map
-          (fSharpSet (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g)))) w))
-    (fSharpSet_representedReindexHom_apply B S hS T W x)).trans <|
-  (congrArg (fun w => (Sheaf.sectionsFunctor (representedSchemeSmallEtaleTopology B S hS T) W).map
-      ((representedSquareDirectImageIso B S hS g hg).hom.app
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedTopos B S hS ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩).O))) w)
-    (pushforward_map_fSharpSet_apply B S hS g W _)).trans <|
-  (representedSquareDirectImageIso_hom_app_apply B S hS g hg W _).trans <|
-  (congrArg ((Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedTopos B S hS
-            ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩).O)).obj.map
-        ((representedEquivInverseBaseChangeIso B S hS g hg).inv.app W.unop).op)
-    ((chartRanIso_apply_fSharp B S hS g hg _ _).trans
-      ((smallBaseChangeSharp_apply_eq B S hS g hg _ _).trans
-      (congrArg ((representedSchemeStructureSheaf B S hS T').obj.map
-        ((representedSmallEtaleBaseChangeIso B S hS g hg).hom.app
-          ((representedSmallEtaleEquivalence B S hS T).inverse.obj W.unop)).op)
-        (representedSchemeStructureMapRing_apply_counit B S hS g W.unop x))))).trans <|
-  restrict_representedEquivInverseBaseChangeIso_inv_app B S hS g hg W.unop _
+private theorem _root_.Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareDirectImageIso_apply
+    (W : (Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) T.left.property)ᵒᵖ)
+    (x : (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS T).obj.obj W) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS T) W).map
+        (fSharpSetComp (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+          (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T) ≫
+        (Stacks.AlgebraicGeometry.Space.representedSquareDirectImageIso B S hS g hg).hom.app
+          (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS
+              ⟨yoneda.obj T', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩).O))) x =
+      (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS T').obj.map
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T').counit.app
+          ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS g).obj W.unop)).op
+        ((Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g).hom.app W x) :=
+  (congrArg (fun w => (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS T) W).map
+      ((Stacks.AlgebraicGeometry.Space.representedSquareDirectImageIso B S hS g hg).hom.app
+        (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj T', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩).O)))
+      ((Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS T) W).map
+        ((Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T).toToposHom.pushforward.map
+          (fSharpSet (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)))) w))
+    (Stacks.AlgebraicGeometry.Space.fSharpSet_representedReindexHom_apply B S hS T W x)).trans <|
+  (congrArg (fun w => (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS T) W).map
+      ((Stacks.AlgebraicGeometry.Space.representedSquareDirectImageIso B S hS g hg).hom.app
+        (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj T', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩).O))) w)
+    (Stacks.AlgebraicGeometry.Space.pushforward_map_fSharpSet_apply B S hS g W _)).trans <|
+  (Stacks.AlgebraicGeometry.Space.representedSquareDirectImageIso_hom_app_apply B S hS g hg W _).trans <|
+  (congrArg ((Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS
+            ⟨yoneda.obj T', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩).O)).obj.map
+        ((Stacks.AlgebraicGeometry.Space.representedEquivInverseBaseChangeIso B S hS g hg).inv.app W.unop).op)
+    ((Stacks.AlgebraicGeometry.Space.chartRanIso_apply_fSharp B S hS g hg _ _).trans
+      ((Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp_apply_eq B S hS g hg _ _).trans
+      (congrArg ((Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS T').obj.map
+        ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS g hg).hom.app
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).inverse.obj W.unop)).op)
+        (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing_apply_counit B S hS g W.unop x))))).trans <|
+  Stacks.AlgebraicGeometry.Space.restrict_representedEquivInverseBaseChangeIso_inv_app B S hS g hg W.unop _
 
 /-- **The comparison of direct images of the square of `g` carries the composite structure map of
 the upper route to the structure map of the diagonal.**  The structure map of `φ` followed by the
@@ -544,86 +544,86 @@ which is pullback along base change of charts
 (`AlgebraicGeometry.Space.structureSharp_comp_chartRanIso`), and base change of charts is base
 change of schemes up to `AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso`
 (`AlgebraicGeometry.Space.representedStructureMapRing_square`). -/
-theorem fSharpSetComp_representedSquareDirectImageIso :
-    fSharpSetComp (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g))
-        (representedReindexHom B S hS T) ≫
-      (representedSquareDirectImageIso B S hS g hg).hom.app
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedTopos B S hS ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩).O)) =
-      fSharpSet (representedSquareHom B S hS g) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareDirectImageIso :
+    fSharpSetComp (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+        (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T) ≫
+      (Stacks.AlgebraicGeometry.Space.representedSquareDirectImageIso B S hS g hg).hom.app
+        (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj T', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩).O)) =
+      fSharpSet (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g) := by
   refine Eq.trans ?_ (RingedToposHom.fSharpSetComp_comp.{u, u, u + 1, u, u + 1, u, u + 1}
-    (representedSchemeBaseChangeHom B S hS g) (representedReindexHom B S hS T'))
-  refine Sheaf.hom_ext_sections fun W x ↦
-    (fSharpSetComp_representedSquareDirectImageIso_apply B S hS g hg W x).trans ?_
-  exact ((congrArg (fun y => (Sheaf.sectionsFunctor _
-      (Opposite.op ((representedSchemeBaseChange B S hS g).obj W.unop))).map
-        (fSharpSet (representedReindexHom B S hS T')) y)
-      (fSharpSet_representedSchemeBaseChangeHom_apply B S hS g W x)).trans
-    (fSharpSet_representedReindexHom_apply B S hS T' _ _)).symm
+    (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g) (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T'))
+  refine Stacks.CategoryTheory.Sheaf.hom_ext_sections fun W x ↦
+    (Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareDirectImageIso_apply B S hS g hg W x).trans ?_
+  exact ((congrArg (fun y => (Stacks.CategoryTheory.Sheaf.sectionsFunctor _
+      (Opposite.op ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS g).obj W.unop))).map
+        (fSharpSet (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T')) y)
+      (Stacks.AlgebraicGeometry.Space.fSharpSet_representedSchemeBaseChangeHom_apply B S hS g W x)).trans
+    (Stacks.AlgebraicGeometry.Space.fSharpSet_representedReindexHom_apply B S hS T' _ _)).symm
 
 
 /-- The structure map of `AlgebraicGeometry.Space.representedSquareHom` is the composite structure
 map of the lower route (`Stacks.Sheaves.RingedToposModules.RingedToposHom.fSharpSetComp_comp`). -/
-theorem fSharpSetComp_representedSquareHom :
-    fSharpSetComp (representedReindexHom B S hS T') (representedSchemeBaseChangeHom B S hS g) ≫
-      (Iso.refl ((representedReindexHom B S hS T').toToposHom.pushforward ⋙
-        (representedSchemeBaseChangeHom B S hS g).toToposHom.pushforward)).hom.app
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedTopos B S hS ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩).O)) =
-      fSharpSet (representedSquareHom B S hS g) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareHom :
+    fSharpSetComp (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T') (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g) ≫
+      (Iso.refl ((Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T').toToposHom.pushforward ⋙
+        (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g).toToposHom.pushforward)).hom.app
+        (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj T', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩).O)) =
+      fSharpSet (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g) :=
   RingedToposHom.fSharpSetComp_comp.{u, u, u + 1, u, u + 1, u, u + 1}
-    (representedSchemeBaseChangeHom B S hS g) (representedReindexHom B S hS T')
+    (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g) (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T')
 
 /-- The comparison of pullbacks of modules along the lower route of the square of `g`: the pullback
 along the diagonal `AlgebraicGeometry.Space.representedSquareHom` is the pullback along base
 change of schemes followed by the pullback along the reindexing of `T'`
 (`Stacks.Sheaves.RingedToposModules.pullbackModulesCompIso`, the diagonal being the composite). -/
-noncomputable abbrev representedSchemeRoutePullbackCompIso :=
-  pullbackModulesCompIso (representedReindexHom B S hS T') (representedSchemeBaseChangeHom B S hS g)
-    (representedSquareHom B S hS g) (Iso.refl _) (fSharpSetComp_representedSquareHom B S hS g)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedSchemeRoutePullbackCompIso :=
+  pullbackModulesCompIso (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T') (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g)
+    (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g) (Iso.refl _) (Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareHom B S hS g)
 
 /-- The comparison of pullbacks of modules along the upper route of the square of `g`: the pullback
 along the diagonal is the pullback along the reindexing of `T` followed by the inverse image of
 Stacks 03LU along `φ`, through the comparison of direct images
 `AlgebraicGeometry.Space.representedSquareDirectImageIso`. -/
-noncomputable abbrev representedSpaceRoutePullbackCompIso :=
-  pullbackModulesCompIso (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g))
-    (representedReindexHom B S hS T) (representedSquareHom B S hS g)
-    (representedSquareDirectImageIso B S hS g hg)
-    (fSharpSetComp_representedSquareDirectImageIso B S hS g hg)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedSpaceRoutePullbackCompIso :=
+  pullbackModulesCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+    (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T) (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g)
+    (Stacks.AlgebraicGeometry.Space.representedSquareDirectImageIso B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareDirectImageIso B S hS g hg)
 
 
 section Reindex
 
-attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite
 
 /-- The equivalence of Stacks 04M0 between sheaves of modules on the small étale site of the
 scheme underlying `U` and on the small étale site of `yoneda.obj U`
 (`AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence`), with the two categories
 spelled as the sides of `AlgebraicGeometry.Space.representedReindexHom`. -/
-noncomputable abbrev representedReindexEquivalence (U : BigFppfOver B S hS) : @Equivalence
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedReindexEquivalence (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS) : @CategoryTheory.Equivalence
     (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) U.left.obj
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) U.left.obj
         U.left.property).toRingedTopos.O))
     (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O)) _ _ :=
-  representedSmallEtaleModuleEquivalence B S hS U
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).O)) _ _ :=
+  Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U
 
 /-- The direct image of modules along the reindexing of `U` is the inverse of the comparison of
 Stacks 04M0: both are restriction along the inverse of the comparison of sites, and the two
 agree on underlying sheaves of sets
 (`AlgebraicGeometry.RingedSite.HomGeneral.pushforwardModulesToposIsoGeneral`). -/
-noncomputable abbrev representedReindexPushforwardIso (U : BigFppfOver B S hS) :
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedReindexPushforwardIso (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
     @Iso ((_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O)) ⥤
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).O)) ⥤
       (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) U.left.obj
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) U.left.obj
         U.left.property).toRingedTopos.O))) _
-      (pushforwardModules.{u, u, u, u + 1, u, u + 1} (representedReindexHom B S hS U))
-      (representedReindexEquivalence B S hS U).inverse :=
-  (Stacks.SheafOfModules.reindexRingedSiteHom (SmallEtale.topology B S hS (yoneda.obj U))
-      (representedSmallEtaleEquivalence B S hS U)
-      (representedSchemeCommRingStructureSheaf B S hS U)).pushforwardModulesToposIsoGeneral
+      (pushforwardModules.{u, u, u, u + 1, u, u + 1} (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS U))
+      (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS U).inverse :=
+  (Stacks.SheafOfModules.reindexRingedSiteHom (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U))
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
+      (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U)).pushforwardModulesToposIsoGeneral
 
 /-- The pullback of modules along the reindexing of `U` is the functor of the comparison of
 Stacks 04M0: both are left adjoints of the inverse of that comparison, the pullback through
@@ -632,13 +632,13 @@ Stacks 04M0: both are left adjoints of the inverse of that comparison, the pullb
 `AlgebraicGeometry.Space.representedReindexHom`; it is built from the adjunction of the pullback
 along `AlgebraicGeometry.Space.representedReindexHom` itself, so that its mate is
 `AlgebraicGeometry.Space.representedReindexPushforwardIso` with no change of spelling. -/
-noncomputable abbrev representedReindexPullbackIso (U : BigFppfOver B S hS) :
-    (representedReindexHom B S hS U).pullbackModules ≅
-      (representedSmallEtaleModuleEquivalence B S hS U).functor :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedReindexPullbackIso (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS U).pullbackModules ≅
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).functor :=
   Adjunction.leftAdjointUniq
-    ((pullbackAdjPushforwardModules (representedReindexHom B S hS U)).ofNatIsoRight
-      (representedReindexPushforwardIso B S hS U))
-    (representedReindexEquivalence B S hS U).toAdjunction
+    ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS U)).ofNatIsoRight
+      (Stacks.AlgebraicGeometry.Space.representedReindexPushforwardIso B S hS U))
+    (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS U).toAdjunction
 
 end Reindex
 
@@ -649,21 +649,21 @@ followed by the inverse image of Stacks 03LU along `φ`: both are the pullback o
 the diagonal `AlgebraicGeometry.Space.representedSquareHom`, by the comparisons of pullbacks
 `AlgebraicGeometry.Space.representedSchemeRoutePullbackCompIso` and
 `AlgebraicGeometry.Space.representedSpaceRoutePullbackCompIso` of the two factorizations. -/
-noncomputable def representedSquareModulePullbackIso :
-    SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS g) ⋙
-        (representedSmallEtaleModuleEquivalence B S hS T').functor ≅
-      (representedSmallEtaleModuleEquivalence B S hS T).functor ⋙
-        (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g)).pullbackModules :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representedSquareModulePullbackIso :
+    SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g) ⋙
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS T').functor ≅
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS T).functor ⋙
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).pullbackModules :=
   Stacks.SheafOfModules.factorizationPullbackIso
-    (representedReindexHom B S hS T') (representedSchemeBaseChangeHom B S hS g)
-    (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g))
-    (representedReindexHom B S hS T) (representedSquareHom B S hS g) (Iso.refl _)
-    (fSharpSetComp_representedSquareHom B S hS g)
-    (representedSquareDirectImageIso B S hS g hg)
-    (fSharpSetComp_representedSquareDirectImageIso B S hS g hg)
-    (representedReindexPullbackIso B S hS T')
-    (SmallEtale.pullbackModulesBaseChangeIso (associatedBigEtaleSite B) g.left)
-    (representedReindexPullbackIso B S hS T)
+    (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T') (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+    (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T) (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g) (Iso.refl _)
+    (Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareHom B S hS g)
+    (Stacks.AlgebraicGeometry.Space.representedSquareDirectImageIso B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareDirectImageIso B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.representedReindexPullbackIso B S hS T')
+    (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesBaseChangeIso (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) g.left)
+    (Stacks.AlgebraicGeometry.Space.representedReindexPullbackIso B S hS T)
 
 
 
@@ -681,28 +681,28 @@ The statement is that of
 of `g`; it is written through `type_of%` so that it is that statement verbatim: a separately
 written copy differs from it in the spelling of the categories of modules, and comparing the two
 spellings exhausts the elaboration budget. -/
-theorem representedSquare_pullbackTensorIsoTransport
-    (M N : SheafOfModules.{u} (representedSchemeStructureSheaf B S hS T)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSquare_pullbackTensorIsoTransport
+    (M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS T)) :
     type_of% (Stacks.SheafOfModules.pullbackTensorIsoTransport_square_factorizationPullbackIso
-      (representedReindexHom B S hS T') (representedSchemeBaseChangeHom B S hS g)
-      (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g))
-      (representedReindexHom B S hS T) (representedSquareHom B S hS g) (Iso.refl _)
-      (fSharpSetComp_representedSquareHom B S hS g)
-      (representedSquareDirectImageIso B S hS g hg)
-      (fSharpSetComp_representedSquareDirectImageIso B S hS g hg)
-      (representedReindexPullbackIso B S hS T')
-      (SmallEtale.pullbackModulesBaseChangeIso (associatedBigEtaleSite B) g.left)
-      (representedReindexPullbackIso B S hS T) M N) :=
+      (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T') (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+      (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T) (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g) (Iso.refl _)
+      (Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareHom B S hS g)
+      (Stacks.AlgebraicGeometry.Space.representedSquareDirectImageIso B S hS g hg)
+      (Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareDirectImageIso B S hS g hg)
+      (Stacks.AlgebraicGeometry.Space.representedReindexPullbackIso B S hS T')
+      (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesBaseChangeIso (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) g.left)
+      (Stacks.AlgebraicGeometry.Space.representedReindexPullbackIso B S hS T) M N) :=
   Stacks.SheafOfModules.pullbackTensorIsoTransport_square_factorizationPullbackIso
-    (representedReindexHom B S hS T') (representedSchemeBaseChangeHom B S hS g)
-    (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g))
-    (representedReindexHom B S hS T) (representedSquareHom B S hS g) (Iso.refl _)
-    (fSharpSetComp_representedSquareHom B S hS g)
-    (representedSquareDirectImageIso B S hS g hg)
-    (fSharpSetComp_representedSquareDirectImageIso B S hS g hg)
-    (representedReindexPullbackIso B S hS T')
-    (SmallEtale.pullbackModulesBaseChangeIso (associatedBigEtaleSite B) g.left)
-    (representedReindexPullbackIso B S hS T) M N
+    (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T') (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+    (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T) (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g) (Iso.refl _)
+    (Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareHom B S hS g)
+    (Stacks.AlgebraicGeometry.Space.representedSquareDirectImageIso B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareDirectImageIso B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.representedReindexPullbackIso B S hS T')
+    (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesBaseChangeIso (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) g.left)
+    (Stacks.AlgebraicGeometry.Space.representedReindexPullbackIso B S hS T) M N
 
 end AlgebraicGeometry.Space
 

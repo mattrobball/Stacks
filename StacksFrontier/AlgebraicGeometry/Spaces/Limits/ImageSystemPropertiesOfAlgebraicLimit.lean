@@ -29,18 +29,20 @@ The forms carrying the bound `#I < B.cutoff.ord.cof` are in
 * [Stacks Project, Tag 0CP8](https://stacks.math.columbia.edu/tag/0CP8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section SiteIndex
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
     [IsDirectedOrder I]
 
 /-- **The limit of a directed inverse system of Noetherian algebraic spaces with affine
@@ -73,8 +75,8 @@ namespace GoodDiagram
 
 section SiteIndex
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
     [IsDirectedOrder I] {D : NoetherianLimitSystem B S hS hZ I}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ D.limitCone.pt}
     (G : GoodDiagram B S hS hZ D f)
@@ -97,7 +99,7 @@ theorem imageSystem_hasMonomorphicCodimensionZeroPoints_of_algebraicLimit
   have hqcp : IsQuasiCompact B S hS (fieldMorphism B S hS X p) :=
     isQuasiCompact_of_isQuasiCompactSpace B S hS (hZ := hZ) hX hqs
       (isQuasiCompactSpace_yoneda_of_isAffine B S hS (p.siteObject B S hS X)
-        ((inferInstance : IsAffine (Spec (CommRingCat.of p.carrier)))))
+        ((inferInstance : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))))
       (fieldMorphism B S hS X p)
   have hqci : IsQuasiCompact B S hS (toSchemeTheoreticImage B S hS (stageMap G j)) :=
     isQuasiCompact_of_comp_mono B S hS _ _
@@ -141,3 +143,4 @@ end GoodDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

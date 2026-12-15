@@ -31,6 +31,7 @@ the forgetful functor, the adjoint functor theorem then gives sheafification
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite Limits
 
 universe a t w v u
@@ -201,7 +202,7 @@ theorem exists_bounded_subsheaf_factorization_of_closedSubobjects [HasClosedSubo
     { obj U := sub (G.obj.obj U) (T U.unop) (hT U.unop)
       map {U V} g := mapG' U V g
       map_id U := by
-        rw [← cancel_mono (subι (G.obj.obj U) (T U.unop) (hT U.unop)), hmapι, Functor.map_id,
+        rw [← cancel_mono (subι (G.obj.obj U) (T U.unop) (hT U.unop)), hmapι, CategoryTheory.Functor.map_id,
           Category.comp_id, Category.id_comp]
       map_comp {U V W} g h := by
         rw [← cancel_mono (subι (G.obj.obj W) (T W.unop) (hT W.unop))]
@@ -315,7 +316,7 @@ theorem hasWeakSheafify_of_closedSubobjects [HasClosedSubobjects A] [inst : HasS
     let S : ModelPresheaf (C := C) (A := A) κ :=
       { obj := mo
         map {X Y} g := (e X).hom ≫ H'.obj.map g ≫ (e Y).inv
-        map_id' X := by rw [Functor.map_id, Category.id_comp, Iso.hom_inv_id]
+        map_id' X := by rw [CategoryTheory.Functor.map_id, Category.id_comp, Iso.hom_inv_id]
         map_comp' f g := by
           rw [Functor.map_comp]
           simp only [Category.assoc, Iso.inv_hom_id_assoc] }
@@ -333,3 +334,4 @@ theorem hasWeakSheafify_of_closedSubobjects [HasClosedSubobjects A] [inst : HasS
 end
 
 end CategoryTheory
+end Stacks

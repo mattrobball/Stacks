@@ -69,7 +69,8 @@ ring that is an integral domain (in particular nonzero).
 
 @[expose] public section
 
-open AlgebraicGeometry
+namespace Stacks
+open _root_.AlgebraicGeometry
 open scoped nonZeroDivisors
 universe u v
 
@@ -386,3 +387,4 @@ theorem isUniversallyJapanese_of_isEssentiallyOfFiniteType (R : Type u) [CommRin
   -- It remains to show that a domain `S` essentially of finite type over a
   -- universally Japanese ring `R` is N-2 — the core lemma above.
   exact isN2_of_essFiniteType_of_universallyJapanese R S hR
+end Stacks

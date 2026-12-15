@@ -67,13 +67,13 @@ Derived sheafification is fully faithful
 (`AlgebraicGeometry.StandardModel.mapDerivedCategoryFullyFaithful`) and computes the class of
 the degreewise sheafification (`CategoryTheory.Functor.mapDerivedCategoryFactors`), so the given
 isomorphism is the image of a unique isomorphism of `D(R)`. -/
-def derivedIsoOfTildeDerivedIso (K L : CochainComplex (ModuleCat.{u} R) ℤ)
+def _root_.Stacks.AlgebraicGeometry.StandardModel.derivedIsoOfTildeDerivedIso (K L : CochainComplex (ModuleCat.{u} R) ℤ)
     (e : DerivedCategory.Q.obj
           (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≅
         DerivedCategory.Q.obj
           (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj L)) :
     DerivedCategory.Q.obj K ≅ DerivedCategory.Q.obj L :=
-  (mapDerivedCategoryFullyFaithful R).preimageIso
+  (Stacks.AlgebraicGeometry.StandardModel.mapDerivedCategoryFullyFaithful R).preimageIso
     ((tilde.functor R).mapDerivedCategoryFactors.app K ≪≫ e ≪≫
       ((tilde.functor R).mapDerivedCategoryFactors.app L).symm)
 

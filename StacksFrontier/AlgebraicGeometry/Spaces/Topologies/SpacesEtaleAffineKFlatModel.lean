@@ -49,13 +49,13 @@ sections, `AlgebraicGeometry.BigFppfSpaceSite.affinePointHom`.
 * [Stacks Project, Tag 0G7E](https://stacks.math.columbia.edu/tag/0G7E)
 -/
 
-attribute [local instance] AlgebraicGeometry.BigFppfSpaceSite.affinePointHom_hasLeftDerivedFunctor
+attribute [local instance] Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHom_hasLeftDerivedFunctor
 attribute [local instance]
-  AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteColimits_affinePointHom_pullbackTopos
+  Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteColimits_affinePointHom_pullbackTopos
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -66,15 +66,15 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-attribute [local instance] AlgebraicGeometry.Space.enoughInjectives_spacesEtaleModules
+attribute [local instance] Stacks.AlgebraicGeometry.Space.enoughInjectives_spacesEtaleModules
 
 /- The sheafification instance of `AddCommGrpCat.{u}`-valued presheaves on the spaces-étale site
 is removed: every module category here is at the universe `u + 1` of the site, and instance
 search would select that instance for `AddCommGrpCat.{u + 1}`, producing an ill-typed
 term. -/
-attribute [-instance] AlgebraicGeometry.Space.hasSheafify_spacesEtale_addCommGrp
+attribute [-instance] Stacks.AlgebraicGeometry.Space.hasSheafify_spacesEtale_addCommGrp
 
 /-! ### K-flat models out of an invertible counit -/
 
@@ -87,7 +87,7 @@ attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 variable {X Y : AlgebraicGeometry.RingedSite.{w, w, w}}
   [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
   [PreservesFiniteLimits f.pullbackTopos] [PreservesFiniteColimits f.pullbackTopos]
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
@@ -141,20 +141,20 @@ end Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Y : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-! ### The images of the affine charts cover the spaces-étale site -/
 
 /-- An object of the spaces-étale site represented by an affine scheme is the image of an affine
 chart. -/
-theorem SpacesEtale.mem_affineChartImages_of_isAffineScheme {U : SpacesEtale B S hS Y}
-    (hU : SpacesEtale.IsAffineScheme B S hS Y U) :
-    U ∈ SpacesEtale.affineChartImages B S hS Y := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.SpacesEtale.mem_affineChartImages_of_isAffineScheme {U : Stacks.AlgebraicGeometry.Space.SpacesEtale B S hS Y}
+    (hU : Stacks.AlgebraicGeometry.Space.SpacesEtale.IsAffineScheme B S hS Y U) :
+    U ∈ Stacks.AlgebraicGeometry.Space.SpacesEtale.affineChartImages B S hS Y := by
   obtain ⟨W, hW, ⟨e⟩⟩ := hU
-  have het : IsEtale B S hS (e.hom.hom ≫ U.obj.hom.hom) :=
-    isEtale_comp B S hS (isEtale_of_isIso B S hS e.hom.hom) U.property
-  let Wc : SmallEtale B S hS Y.obj :=
-    ⟨CostructuredArrow.mk (e.hom.hom ≫ U.obj.hom.hom), isEtaleChart_of_isEtale B S hS _ het⟩
+  have het : Stacks.AlgebraicGeometry.Space.IsEtale B S hS (e.hom.hom ≫ U.obj.hom.hom) :=
+    Stacks.AlgebraicGeometry.Space.isEtale_comp B S hS (Stacks.AlgebraicGeometry.Space.isEtale_of_isIso B S hS e.hom.hom) U.property
+  let Wc : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj :=
+    ⟨CostructuredArrow.mk (e.hom.hom ≫ U.obj.hom.hom), Stacks.AlgebraicGeometry.Space.isEtaleChart_of_isEtale B S hS _ het⟩
   refine ⟨Wc, hW, ⟨ObjectProperty.isoMk _ (Over.isoMk e.symm ?_)⟩⟩
   apply ObjectProperty.hom_ext
   change e.inv.hom ≫ e.hom.hom ≫ U.obj.hom.hom = U.obj.hom.hom
@@ -163,14 +163,14 @@ theorem SpacesEtale.mem_affineChartImages_of_isAffineScheme {U : SpacesEtale B S
   rw [h, Category.id_comp]
 
 /-- **Every object of the spaces-étale site is covered by images of affine charts.** -/
-theorem SpacesEtale.exists_preZeroHypercover_affineChartImages (U : SpacesEtale B S hS Y) :
-    ∃ 𝒰 : PreZeroHypercover.{u + 1} U, 𝒰.sieve₀ ∈ SpacesEtale.topology B S hS Y U ∧
-      ∀ i, 𝒰.X i ∈ SpacesEtale.affineChartImages B S hS Y := by
-  refine ⟨⟨Σ V : SpacesEtale B S hS Y, {g : V ⟶ U // SpacesEtale.IsAffineScheme B S hS Y V},
+theorem _root_.Stacks.AlgebraicGeometry.Space.SpacesEtale.exists_preZeroHypercover_affineChartImages (U : Stacks.AlgebraicGeometry.Space.SpacesEtale B S hS Y) :
+    ∃ 𝒰 : PreZeroHypercover.{u + 1} U, 𝒰.sieve₀ ∈ Stacks.AlgebraicGeometry.Space.SpacesEtale.topology B S hS Y U ∧
+      ∀ i, 𝒰.X i ∈ Stacks.AlgebraicGeometry.Space.SpacesEtale.affineChartImages B S hS Y := by
+  refine ⟨⟨Σ V : Stacks.AlgebraicGeometry.Space.SpacesEtale B S hS Y, {g : V ⟶ U // Stacks.AlgebraicGeometry.Space.SpacesEtale.IsAffineScheme B S hS Y V},
     fun i ↦ i.1, fun i ↦ i.2.val⟩, ?_,
-    fun i ↦ SpacesEtale.mem_affineChartImages_of_isAffineScheme B S hS Y i.2.property⟩
+    fun i ↦ Stacks.AlgebraicGeometry.Space.SpacesEtale.mem_affineChartImages_of_isAffineScheme B S hS Y i.2.property⟩
   refine GrothendieckTopology.superset_covering _ ?_
-    (SpacesEtale.generate_affineSchemePresieve_mem B S hS Y U)
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.generate_affineSchemePresieve_mem B S hS Y U)
   rw [Sieve.generate_le_iff]
   intro V g hg
   exact (Sieve.mem_ofArrows_iff _ _ _).2 ⟨⟨V, ⟨g, hg⟩⟩, 𝟙 V, (Category.id_comp g).symm⟩
@@ -181,22 +181,22 @@ attribute [local instance] Stacks.DerivedLimit.hasProduct_truncGETower
 
 /-- **An object of `D(𝒪_Y)` on the spaces-étale site with quasi-coherent cohomology is the
 derived limit of the tower `n ↦ τ_{≥ -n} K` of its truncations from below.** -/
-theorem isDerivedLimit_truncGETower_of_isQuasicoherentOnSite
+theorem _root_.Stacks.AlgebraicGeometry.Space.isDerivedLimit_truncGETower_of_isQuasicoherentOnSite
     (E : DerivedCategory (SheafOfModules.{u + 1}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS Y).O)))
-    (hE : ∀ q : ℤ, ((DerivedCategory.homologyFunctor _ q).obj E).IsQuasicoherentOnSite) :
-    IsDerivedLimit (Stacks.DerivedLimit.truncGETower _ E) E := by
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS Y).O)))
+    (hE : ∀ q : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ q).obj E))) :
+    Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit (Stacks.DerivedLimit.truncGETower _ E) E := by
   refine
     Stacks.DerivedCategory.AdjunctionUnitTruncations.isDerivedLimit_truncGETower_of_forall_isIso
       E (fun L c q hL hc ↦ ?_)
   exact Stacks.Cohomology.UniformBound.isIso_to_isDerivedLimit_truncGETower_of_vanishing_uniform.{
       u + 1, u + 1, u + 1, 0}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS Y).O) E 0 le_rfl
-    (SpacesEtale.affineChartImages B S hS Y)
-    (SpacesEtale.exists_preZeroHypercover_affineChartImages B S hS Y)
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS Y).O) E 0 le_rfl
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.affineChartImages B S hS Y)
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.exists_preZeroHypercover_affineChartImages B S hS Y)
     (fun V hV p hp q _ ↦ by
       unfold Stacks.Cohomology.moduleCohomology
-      exact isZero_rightDerived_evaluation_spacesEtale_of_isQuasicoherentOnSite B S hS Y _ (hE q) V
+      exact Stacks.AlgebraicGeometry.Space.isZero_rightDerived_evaluation_spacesEtale_of_isQuasicoherentOnSite B S hS Y _ (hE q) V
         hV p (by exact_mod_cast hp))
     L c q hL hc
 
@@ -206,73 +206,73 @@ namespace AlgebraicGeometry.BigFppfSpaceSite
 
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) {X : T.Spaces} (V₀ : T.Schemes)
-  (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
-  (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ X)
+variable {S : Scheme.{u}} (T : Stacks.AlgebraicGeometry.BigFppfSpaceSite S) {X : T.Spaces} (V₀ : T.Schemes)
+  (hV₀ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+  (e : (Stacks.AlgebraicGeometry.schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ X)
 
 /-! ### Global sections over the point, as abelian groups -/
 
 omit T in
 /-- The forgetful functor from modules to abelian groups preserves finite colimits, at the
 universe `u + 1`. -/
-theorem preservesFiniteColimits_forget₂_moduleCat (R : Type (u + 1)) [Ring R] :
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteColimits_forget₂_moduleCat (R : Type (u + 1)) [Ring R] :
     PreservesFiniteColimits (forget₂ (ModuleCat.{u + 1} R) AddCommGrpCat.{u + 1}) :=
   have := ModuleCat.forget₂PreservesColimitsOfSize.{u + 1, u + 1, 0, 0} R
   PreservesColimitsOfSize.preservesFiniteColimits _
 
 /-- The modules on the ringed point of global sections of `X`. -/
-abbrev AffinePointModules :=
+abbrev _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffinePointModules :=
   SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
-    (RingedSite.globalPoint (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X)
-      (affinePoint T V₀ hV₀ e)).O)
+    (Stacks.AlgebraicGeometry.RingedSite.globalPoint (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X)
+      (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePoint T V₀ hV₀ e)).O)
 
 /-- **Global sections over the point, as abelian groups.** -/
-abbrev affinePointSectionsAb : AffinePointModules T V₀ hV₀ e ⥤ AddCommGrpCat.{u + 1} :=
-  RingedSite.globalPointEvaluation _ _ ⋙ forget₂ (ModuleCat.{u + 1} _) AddCommGrpCat.{u + 1}
+abbrev _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointSectionsAb : Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffinePointModules T V₀ hV₀ e ⥤ AddCommGrpCat.{u + 1} :=
+  Stacks.AlgebraicGeometry.RingedSite.globalPointEvaluation _ _ ⋙ forget₂ (ModuleCat.{u + 1} _) AddCommGrpCat.{u + 1}
 
 /-- Evaluation at the point is an equivalence. -/
-theorem isEquivalence_affinePoint_globalPointEvaluation :
-    (RingedSite.globalPointEvaluation (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X)
-      (affinePoint T V₀ hV₀ e)).IsEquivalence := by
-  rw [← RingedSite.globalPointEvaluationEquivalence_functor (isTerminal_affinePoint T V₀ hV₀ e)
-    (affineAssociatedAdjunction T V₀ hV₀ e) (affineAssociatedFullyFaithful T V₀ hV₀ e)]
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isEquivalence_affinePoint_globalPointEvaluation :
+    (Stacks.AlgebraicGeometry.RingedSite.globalPointEvaluation (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X)
+      (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePoint T V₀ hV₀ e)).IsEquivalence := by
+  rw [← Stacks.AlgebraicGeometry.RingedSite.globalPointEvaluationEquivalence_functor (Stacks.AlgebraicGeometry.BigFppfSpaceSite.isTerminal_affinePoint T V₀ hV₀ e)
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociatedAdjunction T V₀ hV₀ e) (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociatedFullyFaithful T V₀ hV₀ e)]
   infer_instance
 
 /-- Global sections over the point, as abelian groups, preserve finite limits. -/
-theorem preservesFiniteLimits_affinePointSectionsAb :
-    PreservesFiniteLimits (affinePointSectionsAb T V₀ hV₀ e) := by
-  have := isEquivalence_affinePoint_globalPointEvaluation T V₀ hV₀ e
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteLimits_affinePointSectionsAb :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointSectionsAb T V₀ hV₀ e) := by
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.isEquivalence_affinePoint_globalPointEvaluation T V₀ hV₀ e
   exact comp_preservesFiniteLimits _ _
 
 /-- Global sections over the point, as abelian groups, preserve finite colimits. -/
-theorem preservesFiniteColimits_affinePointSectionsAb :
-    PreservesFiniteColimits (affinePointSectionsAb T V₀ hV₀ e) := by
-  have := isEquivalence_affinePoint_globalPointEvaluation T V₀ hV₀ e
-  have := preservesFiniteColimits_forget₂_moduleCat
-    ((spacesEtaleRing T X).obj.obj (op (affinePoint T V₀ hV₀ e)))
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteColimits_affinePointSectionsAb :
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointSectionsAb T V₀ hV₀ e) := by
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.isEquivalence_affinePoint_globalPointEvaluation T V₀ hV₀ e
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteColimits_forget₂_moduleCat
+    ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleRing T X).obj.obj (op (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePoint T V₀ hV₀ e)))
   exact comp_preservesFiniteColimits _ _
 
 /-- Global sections over the point, as abelian groups, is additive. -/
-theorem additive_affinePointSectionsAb : (affinePointSectionsAb T V₀ hV₀ e).Additive :=
-  have := preservesFiniteLimits_affinePointSectionsAb T V₀ hV₀ e
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.additive_affinePointSectionsAb : (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointSectionsAb T V₀ hV₀ e).Additive :=
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteLimits_affinePointSectionsAb T V₀ hV₀ e
   Functor.additive_of_preserves_binary_products _
 
 /-- Sections over `X` of the direct image along `p`, as abelian groups, commute with countable
 products. -/
-theorem preservesLimitsOfShape_pushforward_comp_affinePointSectionsAb :
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesLimitsOfShape_pushforward_comp_affinePointSectionsAb :
     PreservesLimitsOfShape (Discrete ℕ)
-      ((affinePointHom T V₀ hV₀ e).pushforwardTopos ⋙ affinePointSectionsAb T V₀ hV₀ e) := by
-  have := isEquivalence_affinePoint_globalPointEvaluation T V₀ hV₀ e
+      ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHom T V₀ hV₀ e).pushforwardTopos ⋙ Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointSectionsAb T V₀ hV₀ e) := by
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.isEquivalence_affinePoint_globalPointEvaluation T V₀ hV₀ e
   have :=
-    (affinePointHom T V₀ hV₀ e).pullbackPushforwardAdjunctionTopos.rightAdjoint_preservesLimits
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHom T V₀ hV₀ e).pullbackPushforwardAdjunctionTopos.rightAdjoint_preservesLimits
   infer_instance
 
 /-- Global sections over the point, as abelian groups, reflect zero objects. -/
-theorem isZero_of_isZero_affinePointSectionsAb {Z : AffinePointModules T V₀ hV₀ e}
-    (h : IsZero ((affinePointSectionsAb T V₀ hV₀ e).obj Z)) : IsZero Z := by
-  have := isEquivalence_affinePoint_globalPointEvaluation T V₀ hV₀ e
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isZero_of_isZero_affinePointSectionsAb {Z : Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffinePointModules T V₀ hV₀ e}
+    (h : IsZero ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointSectionsAb T V₀ hV₀ e).obj Z)) : IsZero Z := by
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.isEquivalence_affinePoint_globalPointEvaluation T V₀ hV₀ e
   rw [IsZero.iff_id_eq_zero]
-  refine (affinePointSectionsAb T V₀ hV₀ e).map_injective ?_
+  refine (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointSectionsAb T V₀ hV₀ e).map_injective ?_
   rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_zero]
   exact (IsZero.iff_id_eq_zero _).mp h
 
@@ -280,51 +280,51 @@ theorem isZero_of_isZero_affinePointSectionsAb {Z : AffinePointModules T V₀ hV
 
 include hV₀ e in
 /-- Quasi-coherence on the spaces-étale site of `X` contains a zero object. -/
-theorem containsZero_isQuasicoherentOnSite :
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
-      (spacesEtaleRing T X)).ContainsZero :=
-  have := (affineAssociatedAdjunction T V₀ hV₀ e).left_adjoint_additive
-  ⟨⟨(affineAssociated T V₀ hV₀ e).obj (ModuleCat.of _ PUnit),
-    (affineAssociated T V₀ hV₀ e).map_isZero
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.containsZero_isQuasicoherentOnSite :
+    (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
+      (Stacks.AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleRing T X)).ContainsZero :=
+  have := (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociatedAdjunction T V₀ hV₀ e).left_adjoint_additive
+  ⟨⟨(Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociated T V₀ hV₀ e).obj (ModuleCat.of _ PUnit),
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineAssociated T V₀ hV₀ e).map_isZero
       (ModuleCat.isZero_of_subsingleton (ModuleCat.of _ PUnit)),
-    isQuasicoherentOnSite_affineAssociated_obj T V₀ hV₀ e _⟩⟩
+    Stacks.AlgebraicGeometry.BigFppfSpaceSite.isQuasicoherentOnSite_affineAssociated_obj T V₀ hV₀ e _⟩⟩
 
 /-- **`Rp_*` keeps `D^{≤ c}` on objects with quasi-coherent cohomology**, with no lower
 bound. -/
-theorem isLE_affinePointHom_derivedPushforward_obj
-    (E : DerivedCategory (SheafOfModules.{u + 1} (spacesEtaleRing T X)))
-    (hE : ∀ q : ℤ, ((DerivedCategory.homologyFunctor _ q).obj E).IsQuasicoherentOnSite)
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isLE_affinePointHom_derivedPushforward_obj
+    (E : DerivedCategory (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleRing T X)))
+    (hE : ∀ q : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ q).obj E)))
     (c : ℤ) (hc : E.IsLE c) :
-    ((derivedPushforward (affinePointHom T V₀ hV₀ e)).obj E).IsLE c := by
-  have := containsZero_isQuasicoherentOnSite T V₀ hV₀ e
-  have := additive_affinePointSectionsAb T V₀ hV₀ e
-  have := preservesFiniteLimits_affinePointSectionsAb T V₀ hV₀ e
-  have := preservesFiniteColimits_affinePointSectionsAb T V₀ hV₀ e
-  have := preservesLimitsOfShape_pushforward_comp_affinePointSectionsAb T V₀ hV₀ e
-  exact isLE_derivedPushforward_obj_of_isDerivedLimit (affinePointHom T V₀ hV₀ e)
-    (affinePointSectionsAb T V₀ hV₀ e)
-    (fun Z hZ ↦ isZero_of_isZero_affinePointSectionsAb T V₀ hV₀ e hZ)
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1} (spacesEtaleRing T X))
-    (fun M hM p hp ↦ isZero_homology_affinePointHom_derivedPushforward_single T V₀ hV₀ e M hM p hp)
-    (fun E hE ↦ Space.isDerivedLimit_truncGETower_of_isQuasicoherentOnSite _ _ _ X E hE)
+    ((derivedPushforward (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHom T V₀ hV₀ e)).obj E).IsLE c := by
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.containsZero_isQuasicoherentOnSite T V₀ hV₀ e
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.additive_affinePointSectionsAb T V₀ hV₀ e
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteLimits_affinePointSectionsAb T V₀ hV₀ e
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteColimits_affinePointSectionsAb T V₀ hV₀ e
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesLimitsOfShape_pushforward_comp_affinePointSectionsAb T V₀ hV₀ e
+  exact isLE_derivedPushforward_obj_of_isDerivedLimit (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHom T V₀ hV₀ e)
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointSectionsAb T V₀ hV₀ e)
+    (fun Z hZ ↦ Stacks.AlgebraicGeometry.BigFppfSpaceSite.isZero_of_isZero_affinePointSectionsAb T V₀ hV₀ e hZ)
+    (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleRing T X))
+    (fun M hM p hp ↦ Stacks.AlgebraicGeometry.BigFppfSpaceSite.isZero_homology_affinePointHom_derivedPushforward_single T V₀ hV₀ e M hM p hp)
+    (fun E hE ↦ Stacks.AlgebraicGeometry.Space.isDerivedLimit_truncGETower_of_isQuasicoherentOnSite _ _ _ X E hE)
     E hE c hc
 
 /-! ### The counit of `Lp^* ⊣ Rp_*` on `D_QCoh` -/
 
 /-- **The counit `Lp^* Rp_* K ⟶ K` is invertible for every `K` with quasi-coherent
 cohomology.** -/
-theorem isIso_affinePointDerivedAdjunction_counit_app
-    (K : DerivedCategory (SheafOfModules.{u + 1} (spacesEtaleRing T X)))
-    (hK : ∀ q : ℤ, ((DerivedCategory.homologyFunctor _ q).obj K).IsQuasicoherentOnSite) :
-    IsIso ((affinePointDerivedAdjunction T V₀ hV₀ e).counit.app K) :=
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isIso_affinePointDerivedAdjunction_counit_app
+    (K : DerivedCategory (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleRing T X)))
+    (hK : ∀ q : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ q).obj K))) :
+    IsIso ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointDerivedAdjunction T V₀ hV₀ e).counit.app K) :=
   isIso_derivedPullbackPushforwardAdjunctionOfExact_counit_app_of_homologyIn
-    (affinePointHom T V₀ hV₀ e)
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1} (spacesEtaleRing T X))
-    (fun M hM n ↦ isIso_affinePointDerivedAdjunction_counit_app_singleFunctor T V₀ hV₀ e M hM n)
-    (fun Y hY c hc ↦ isLE_affinePointHom_derivedPushforward_obj T V₀ hV₀ e Y
-      (fun q ↦ (hY q).elim id (fun hz ↦ SheafOfModules.IsQuasicoherentOnSite.of_iso
-        ((containsZero_isQuasicoherentOnSite T V₀ hV₀ e).exists_zero.choose_spec.1.iso hz)
-        (containsZero_isQuasicoherentOnSite T V₀ hV₀ e).exists_zero.choose_spec.2)) c hc)
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHom T V₀ hV₀ e)
+    (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleRing T X))
+    (fun M hM n ↦ Stacks.AlgebraicGeometry.BigFppfSpaceSite.isIso_affinePointDerivedAdjunction_counit_app_singleFunctor T V₀ hV₀ e M hM n)
+    (fun Y hY c hc ↦ Stacks.AlgebraicGeometry.BigFppfSpaceSite.isLE_affinePointHom_derivedPushforward_obj T V₀ hV₀ e Y
+      (fun q ↦ (hY q).elim id (fun hz ↦ Stacks.SheafOfModules.IsQuasicoherentOnSite.of_iso
+        ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.containsZero_isQuasicoherentOnSite T V₀ hV₀ e).exists_zero.choose_spec.1.iso hz)
+        (Stacks.AlgebraicGeometry.BigFppfSpaceSite.containsZero_isQuasicoherentOnSite T V₀ hV₀ e).exists_zero.choose_spec.2)) c hc)
     K (fun q ↦ Or.inl (hK q))
 
 end AlgebraicGeometry.BigFppfSpaceSite
@@ -334,26 +334,26 @@ end AlgebraicGeometry.BigFppfSpaceSite
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- There are a cardinal `κ` and a limit ordinal `α` such that the `κ`-bounded fppf covering
 families of algebraic spaces over `S` form a site and every fppf covering family is combinatorially
 equivalent to a `κ`-bounded one (Stacks 000X, with no initial coverings and index sets in the
 universe used by big fppf sites of algebraic spaces). -/
-theorem exists_covBounded_isSite_isFppfCoveringFamily_of_schemeSite :
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_covBounded_isSite_isFppfCoveringFamily_of_schemeSite :
     ∃ (κ : Cardinal.{u + 2}) (α : Ordinal.{u + 2}), Order.IsSuccLimit α ∧
-      (∀ 𝒰 ∈ (∅ : Set (Covering.{_, _, u + 2} (AlgebraicSpaces B S hS))),
-        CovBounded (IsFppfCoveringFamily B S hS) κ 𝒰) ∧
-      IsSite (CovBounded (IsFppfCoveringFamily B S hS) κ) ∧
-      (∀ 𝒰 : Covering (AlgebraicSpaces B S hS), IsFppfCoveringFamily B S hS 𝒰 →
-          ∃ 𝒰', CovBounded (IsFppfCoveringFamily B S hS) κ 𝒰' ∧ Covering.CombEquiv 𝒰 𝒰') :=
-  exists_covBounded_isSite_of_univ.{_, _, u + 2} (IsFppfCoveringFamily B S hS)
-    (isSite_isFppfCoveringFamily B S hS) ∅ (by intro U hU; cases hU)
+      (∀ 𝒰 ∈ (∅ : Set (Stacks.Covering.{_, _, u + 2} (Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))),
+        Stacks.CovBounded (Stacks.AlgebraicGeometry.Space.IsFppfCoveringFamily B S hS) κ 𝒰) ∧
+      Stacks.IsSite (Stacks.CovBounded (Stacks.AlgebraicGeometry.Space.IsFppfCoveringFamily B S hS) κ) ∧
+      (∀ 𝒰 : Stacks.Covering (Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS), Stacks.AlgebraicGeometry.Space.IsFppfCoveringFamily B S hS 𝒰 →
+          ∃ 𝒰', Stacks.CovBounded (Stacks.AlgebraicGeometry.Space.IsFppfCoveringFamily B S hS) κ 𝒰' ∧ Stacks.Covering.CombEquiv 𝒰 𝒰') :=
+  Stacks.exists_covBounded_isSite_of_univ.{_, _, u + 2} (Stacks.AlgebraicGeometry.Space.IsFppfCoveringFamily B S hS)
+    (Stacks.AlgebraicGeometry.Space.isSite_isFppfCoveringFamily B S hS) ∅ (by intro U hU; cases hU)
 
 /-- **A big fppf site of algebraic spaces over the big fppf site of schemes `B`**, with no
 initial coverings and the covering bound of Stacks 000X. -/
-noncomputable def bigFppfSpaceSiteOfSchemeSite : BigFppfSpaceSite S :=
-  let h := exists_covBounded_isSite_isFppfCoveringFamily_of_schemeSite B S hS
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.bigFppfSpaceSiteOfSchemeSite : Stacks.AlgebraicGeometry.BigFppfSpaceSite S :=
+  let h := Stacks.AlgebraicGeometry.Space.exists_covBounded_isSite_isFppfCoveringFamily_of_schemeSite B S hS
   { schemeSite := B
     scheme_mem := hS
     initialCoverings := ∅
@@ -372,46 +372,46 @@ the universe `u + 1` of the spaces-étale site. Let `Y` be an algebraic space ov
 algebraic space of an affine scheme `W`, and let `K` be an object of the derived category of
 `𝒪_Y`-modules on the spaces-étale site of `Y` all of whose cohomology sheaves are quasi-coherent.
 Then `K` is represented by a K-flat complex of flat quasi-coherent `𝒪_Y`-modules. -/
-theorem exists_kFlat_isQuasicoherentOnSite_model_spacesEtale (Y : AlgebraicSpaces B S hS)
-    (hY : ∃ W : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
-      Nonempty ((schemeSpaceFunctor B S hS).obj W ≅ Y))
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_kFlat_isQuasicoherentOnSite_model_spacesEtale (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (hY : ∃ W : Stacks.AlgebraicGeometry.BigFppfOver B S hS, IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W) ∧
+      Nonempty ((Stacks.AlgebraicGeometry.schemeSpaceFunctor B S hS).obj W ≅ Y))
     (K : DerivedCategory (SheafOfModules.{u + 1}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.spacesEtaleRingedSite B S hS Y).O)))
-    (hK : ∀ q, ((DerivedCategory.homologyFunctor _ q).obj K).IsQuasicoherentOnSite) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS Y).O)))
+    (hK : ∀ q, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ q).obj K))) :
     ∃ C : CochainComplex (SheafOfModules.{u + 1}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (Space.spacesEtaleRingedSite B S hS Y).O)) ℤ,
-      (∀ n, (C.X n).IsQuasicoherentOnSite) ∧
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS Y).O)) ℤ,
+      (∀ n, (Stacks.SheafOfModules.IsQuasicoherentOnSite (C.X n))) ∧
       (letI := Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{u + 1, u + 1, u + 1, u + 1,
-          u + 1} (Space.spacesEtaleRingedSite B S hS Y).O;
-        @CochainComplex.KFlatBifunctor.KFlat
+          u + 1} (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS Y).O;
+        @Stacks.CochainComplex.KFlatBifunctor.KFlat
           (_root_.SheafOfModules.{u + 1}
-            (Stacks.SheafOfModules.Tensor.ringSheaf (Space.spacesEtaleRingedSite B S hS Y).O))
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS Y).O))
           (_root_.SheafOfModules.{u + 1}
-            (Stacks.SheafOfModules.Tensor.ringSheaf (Space.spacesEtaleRingedSite B S hS Y).O))
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS Y).O))
           (_root_.SheafOfModules.{u + 1}
-            (Stacks.SheafOfModules.Tensor.ringSheaf (Space.spacesEtaleRingedSite B S hS Y).O))
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS Y).O))
           inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u + 1, u + 1, u + 1, u + 1}
-            (Space.spacesEtaleRingedSite B S hS Y).O)
+            (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS Y).O)
           (Stacks.SheafOfModules.Tensor.sheafTensor_additive.{u + 1, u + 1, u + 1, u + 1, u + 1}
-            (Space.spacesEtaleRingedSite B S hS Y).O)
+            (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS Y).O)
           (Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{u + 1, u + 1, u + 1, u + 1,
-            u + 1} (Space.spacesEtaleRingedSite B S hS Y).O)
+            u + 1} (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS Y).O)
           inferInstance C) ∧
-      (∀ i : ℤ, SheafOfModules.IsFlat.{u + 1, u + 1, u + 1, u + 1}
-        (O := (Space.spacesEtaleRingedSite B S hS Y).O) (C.X i)) ∧
+      (∀ i : ℤ, Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u + 1, u + 1, u + 1, u + 1}
+        (O := (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS Y).O) (C.X i)) ∧
       Nonempty (DerivedCategory.Q.obj C ≅ K) := by
   obtain ⟨W, hW, ⟨e⟩⟩ := hY
-  let T := bigFppfSpaceSiteOfSchemeSite B S hS
-  have := BigFppfSpaceSite.preservesFiniteLimits_affinePointHom_pullbackTopos T (X := Y) W hW e
-  have := BigFppfSpaceSite.preservesFiniteColimits_affinePointHom_pullbackTopos T (X := Y) W hW e
-  have := BigFppfSpaceSite.affinePointHom_hasLeftDerivedFunctor T (X := Y) W hW e
-  have := BigFppfSpaceSite.isIso_affinePointDerivedAdjunction_counit_app T (X := Y) W hW e K hK
-  exact exists_kFlat_model_of_isIso_counit (BigFppfSpaceSite.affinePointHom T (X := Y) W hW e)
-    (RingedSite.Hom.isMorphismOfSites_toRingedToposSiteHom
-      (RingedSite.toGlobalPoint (BigFppfSpaceSite.isTerminal_affinePoint T (X := Y) W hW e)))
-    SheafOfModules.IsQuasicoherentOnSite
-    (BigFppfSpaceSite.isQuasicoherentOnSite_affinePointHom_pullbackTopos_obj T (X := Y) W hW e)
+  let T := Stacks.AlgebraicGeometry.Space.bigFppfSpaceSiteOfSchemeSite B S hS
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteLimits_affinePointHom_pullbackTopos T (X := Y) W hW e
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.preservesFiniteColimits_affinePointHom_pullbackTopos T (X := Y) W hW e
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHom_hasLeftDerivedFunctor T (X := Y) W hW e
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.isIso_affinePointDerivedAdjunction_counit_app T (X := Y) W hW e K hK
+  exact exists_kFlat_model_of_isIso_counit (Stacks.AlgebraicGeometry.BigFppfSpaceSite.affinePointHom T (X := Y) W hW e)
+    (Stacks.AlgebraicGeometry.RingedSite.Hom.isMorphismOfSites_toRingedToposSiteHom
+      (Stacks.AlgebraicGeometry.RingedSite.toGlobalPoint (Stacks.AlgebraicGeometry.BigFppfSpaceSite.isTerminal_affinePoint T (X := Y) W hW e)))
+    Stacks.SheafOfModules.IsQuasicoherentOnSite
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.isQuasicoherentOnSite_affinePointHom_pullbackTopos_obj T (X := Y) W hW e)
     K inferInstance
 
 end AlgebraicGeometry.Space

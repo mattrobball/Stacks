@@ -42,25 +42,27 @@ affine syntomic inclusions (Stacks 020W and 06VD).
 * [Stacks Project, Tag 06VC](https://stacks.math.columbia.edu/tag/06VC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AffineCategory
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- **Stacks 0H0B** for the étale topology: the inclusion of the affine subcategory into a
 category fibred in groupoids is special cocontinuous from the associated affine étale site to
 the associated étale site, and so induces an equivalence of the sheaf topoi. -/
 @[stacks 0H0B "the étale topology"]
-theorem inclusion_isSpecialCocontinuous_etale (hp : p.IsFiberedInGroupoids) :
+theorem inclusion_isSpecialCocontinuous_etale (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     IsSpecialCocontinuous
       (associatedAffineTopology B S hS p (BigAffineEtale.topology B.toBigEtaleSite S hS))
-      (p.inheritedTopology (BigEtaleOver.topology B.toBigEtaleSite S hS))
+      ((CategoryTheory.Functor.inheritedTopology p (BigEtaleOver.topology B.toBigEtaleSite S hS)))
       (inclusion B S hS p) :=
   inclusion_isSpecialCocontinuous B S hS p hp _ _
     (BigAffineEtale.inclusion_isSpecialCocontinuous B.toBigEtaleSite S hS).2
@@ -69,10 +71,10 @@ theorem inclusion_isSpecialCocontinuous_etale (hp : p.IsFiberedInGroupoids) :
 category fibred in groupoids is special cocontinuous from the associated affine smooth site to
 the associated smooth site, and so induces an equivalence of the sheaf topoi. -/
 @[stacks 0H0B "the smooth topology"]
-theorem inclusion_isSpecialCocontinuous_smooth (hp : p.IsFiberedInGroupoids) :
+theorem inclusion_isSpecialCocontinuous_smooth (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     IsSpecialCocontinuous
       (associatedAffineTopology B S hS p (BigAffineSmooth.topology B.toBigSmoothSite S hS))
-      (p.inheritedTopology (BigSmoothOver.topology B.toBigSmoothSite S hS))
+      ((CategoryTheory.Functor.inheritedTopology p (BigSmoothOver.topology B.toBigSmoothSite S hS)))
       (inclusion B S hS p) :=
   inclusion_isSpecialCocontinuous B S hS p hp _ _
     (BigAffineSmooth.inclusion_isSpecialCocontinuous B.toBigSmoothSite S hS).2
@@ -80,3 +82,4 @@ theorem inclusion_isSpecialCocontinuous_smooth (hp : p.IsFiberedInGroupoids) :
 end AlgebraicGeometry.Stack.AffineCategory
 
 end
+end Stacks

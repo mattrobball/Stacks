@@ -41,15 +41,17 @@ is unchanged, the index type of a family being lifted along `ULift` with the sam
 * [Stacks Project, Tag 03X9](https://stacks.math.columbia.edu/tag/03X9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v w u
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (W : SmallEtale B S hS F)
 
 /-- A family of morphisms of étale charts with target `W`, indexed in any universe, read as a
@@ -77,15 +79,15 @@ index universe, with the same proof: joint surjectivity is
 `AlgebraicGeometry.Space.SmallEtale.iUnion_range_eq_univ_of_sieve₀_mem_topology`, which is
 already stated at a free index universe, and étaleness of a morphism of charts over `W` is
 `AlgebraicGeometry.Space.SmallEtale.etale_sliceToOver_obj_hom`. -/
-theorem isStandardCovering_sliceHypercoverFreeIndex_map (hW : IsAffine (chartScheme W))
+theorem isStandardCovering_sliceHypercoverFreeIndex_map (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (E : PreZeroHypercover.{v} W) (hfin : Finite E.I₀)
-    (haff : ∀ i, IsAffine (chartScheme (E.X i)))
+    (haff : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i)))
     (hcov : E.sieve₀ ∈ topology B S hS F W) :
-    letI : IsAffine ((sliceToOver B S hS F W).obj (Over.mk (𝟙 W))).left := hW
+    letI : AlgebraicGeometry.IsAffine ((sliceToOver B S hS F W).obj (Over.mk (𝟙 W))).left := hW
     IsStandardCovering .etale
       (fun i ↦ (((sliceHypercoverFreeIndex B S hS F W E).map (sliceToOver B S hS F W)).X i).left)
       (fun i ↦ (((sliceHypercoverFreeIndex B S hS F W E).map (sliceToOver B S hS F W)).f i).left) :=
-  let : IsAffine ((sliceToOver B S hS F W).obj (Over.mk (𝟙 W))).left := hW
+  let : AlgebraicGeometry.IsAffine ((sliceToOver B S hS F W).obj (Over.mk (𝟙 W))).left := hW
   { finite_index := hfin
     affine_source := haff
     jointly_surjective := iUnion_range_eq_univ_of_sieve₀_mem_topology B S hS F E hcov
@@ -101,11 +103,11 @@ free index universe: the refinement of
 `AlgebraicGeometry.Space.SmallEtale.exists_finite_affine_refinement` with its index type lifted
 to `Type w`.  The lifted family has the same arrows, hence the same generated sieve. -/
 theorem exists_finite_affine_preZeroHypercover_freeIndex (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     (R : Sieve W) (hR : R ∈ SmallEtale.topology B S hS F W) :
     ∃ E : PreZeroHypercover.{w} W,
       (Finite E.I₀ ∧
-          (∀ i, IsAffine
+          (∀ i, AlgebraicGeometry.IsAffine
             ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (E.X i))) ∧
           E.sieve₀ ∈ SmallEtale.topology B S hS F W) ∧
         E.sieve₀ ≤ R := by
@@ -126,3 +128,4 @@ theorem exists_finite_affine_preZeroHypercover_freeIndex (W : SmallEtale B S hS 
 end AlgebraicGeometry.Space.SmallEtale
 
 end
+end Stacks

@@ -62,9 +62,10 @@ with `SectionsOver` on the nose.
 * [Stacks Project, Tag 05XR](https://stacks.math.columbia.edu/tag/05XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u₁ u
 
@@ -83,8 +84,9 @@ theorem small_hom_prod_yoneda {C : Type u₁} [Category.{v, u₁} C] (X Y : C)
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (U : Scheme.{u}) (hU : B.Contains U)
+variable (B : BigFppfSite.{u}) (U : AlgebraicGeometry.Scheme.{u}) (hU : B.Contains U)
 
 /-- A section of `W_T → Z_T`, expressed as a morphism `Z_T → W` over `Z`. This form is
 equivalent to a section of `W_T → Z_T` itself. -/
@@ -214,3 +216,4 @@ theorem sectionSpaceEquiv_map (Z T T' : BigFppfOver B U hU)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

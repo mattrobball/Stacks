@@ -46,6 +46,7 @@ reduces the invertibility of the map of Stacks 08JF,
 * [Stacks Project, Tag 07A4](https://stacks.math.columbia.edu/tag/07A4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
@@ -54,11 +55,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The standard model of the derived category: the derived functors this file uses (derived
 pullback, pushforward, tensor product and internal Hom on ringed sites and topoi) are stated
@@ -72,7 +74,7 @@ attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqual
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X X' : AlgebraicSpaces B S hS}
 
 /-- Extension by zero along an étale morphism, on unbounded derived categories, written between
@@ -86,7 +88,7 @@ abbrev smallEtaleDerivedLowerShriek (a : X' ⟶ X) (ha : IsEtale B S hS a.hom) :
 `a_! ⊣ La^*` on unbounded derived categories, from `a_! ⊣ a^*` and `La^* ≅ (a^*)_D`. -/
 def smallEtaleDerivedLowerShriekAdjunction (a : X' ⟶ X) (ha : IsEtale B S hS a.hom) :
     smallEtaleDerivedLowerShriek a ha ⊣ smallEtaleDerivedModulePullback B S hS a :=
-  (etaleModuleLowerShriekAdjunction B S hS a ha).mapDerivedCategory.ofNatIsoRight
+  (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS a ha)).ofNatIsoRight
     (smallEtaleDerivedModulePullbackIsoEtale B S hS a ha).symm
 
 /-- **The canonical projection map** `a_!(Z ⊗^L La^*M) ⟶ a_!Z ⊗^L M` along an étale morphism:
@@ -99,7 +101,7 @@ abbrev smallEtaleDerivedLowerShriekProjectionMap (a : X' ⟶ X) (ha : IsEtale B 
         (((smallEtaleDerivedTensor B S hS X').obj Z).obj
           ((smallEtaleDerivedModulePullback B S hS a).obj M)) ⟶
       ((smallEtaleDerivedTensor B S hS X).obj ((smallEtaleDerivedLowerShriek a ha).obj Z)).obj M :=
-  PullbackInternalHom.leftAdjointProjectionMap (smallEtaleDerivedLowerShriekAdjunction a ha)
+  CategoryTheory.PullbackInternalHom.leftAdjointProjectionMap (smallEtaleDerivedLowerShriekAdjunction a ha)
     (smallEtaleDerivedTensor B S hS X) (smallEtaleDerivedTensor B S hS X')
     (smallEtaleDerivedPullbackTensorIso a) Z M
 
@@ -113,7 +115,7 @@ theorem isIso_smallEtaleDerivedPullbackSheafHomMap_of_isIso_projectionMap
     (hp : ∀ Z, IsIso (smallEtaleDerivedLowerShriekProjectionMap a ha Z M)) :
     IsIso (smallEtaleDerivedPullbackSheafHomMap a M K) := by
   rw [smallEtaleDerivedPullbackSheafHomMap_eq]
-  exact PullbackInternalHom.isIso_pullbackHomMap_of_isIso_leftAdjointProjectionMap
+  exact CategoryTheory.PullbackInternalHom.isIso_pullbackHomMap_of_isIso_leftAdjointProjectionMap
     (smallEtaleDerivedLowerShriekAdjunction a ha) _ _ _ _ _ _ _ M K hp
 
 /-- **The module-level projection map** `a_!(A ⊗ a^*M) ⟶ a_!A ⊗ M` of extension by zero along an
@@ -127,7 +129,7 @@ abbrev etaleModuleLowerShriekProjectionMap (a : X' ⟶ X) (ha : IsEtale B S hS a
           ((etaleModulePullback.{u, u} B S hS a ha).obj M)) ⟶
       ((Stacks.SheafOfModules.Tensor.sheafTensor (smallEtaleRingedTopos B S hS X).O).obj
         ((etaleModuleLowerShriek B S hS a ha).obj A)).obj M :=
-  PullbackInternalHom.leftAdjointProjectionMap (etaleModuleLowerShriekAdjunction B S hS a ha)
+  CategoryTheory.PullbackInternalHom.leftAdjointProjectionMap (etaleModuleLowerShriekAdjunction B S hS a ha)
     (Stacks.SheafOfModules.Tensor.sheafTensor (smallEtaleRingedTopos B S hS X).O)
     (Stacks.SheafOfModules.Tensor.sheafTensor (smallEtaleRingedTopos B S hS X').O)
     (Stacks.Cohomology.DerivedPullbackOfToposHom.pullbackTensorIsoOfIso
@@ -169,3 +171,4 @@ theorem isIso_smallEtaleDerivedPullbackSheafHomMap_of_isIso_etaleModuleLowerShri
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -57,17 +57,19 @@ same argument with Stacks 03SA (3), Stacks 03RZ (3) and Stacks 09YS (3).
 * [Stacks Project, Tag 005K](https://stacks.math.columbia.edu/tag/005K)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.IsFiltered
+open scoped _root_.CategoryTheory.IsFiltered
 
 /-- In a filtered category, finitely many properties of arrows out of `i`, each stable under
 postcomposition and each satisfied by some arrow out of `i`, are satisfied by one arrow. -/
@@ -122,6 +124,7 @@ public theorem exists_map_eq_zero_of_isColimit_of_isZero {I : Type*} [Category I
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
@@ -137,7 +140,7 @@ public theorem addGroupFG_smallEtaleGeometricStalk_of_isConstructibleAbelianShea
   have hQ := isConstructibleModuleSheaf_moduleCatIntEquivalence B X F hF
   have hfg := isFG_etaleStalk_of_isConstructibleModuleSheaf.{u, 0} B ℤ X _ hQ p
   have iso : etaleStalk B X.obj X.property p
-      ((Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property) e).functor.obj
+      ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property) e).functor.obj
         F).obj ≅ e.functor.obj ((smallEtaleGeometricStalkFunctor B X p).obj F) :=
     ((geometricPointSitePoint B X.obj X.property p).sheafFiberCompIso e.functor).app F
   rw [ModuleCat.isFG_iff] at hfg
@@ -174,7 +177,7 @@ public theorem exists_smallEtaleGeometricStalkFunctor_map_eq_zero
   let S := smallEtaleGeometricStalkFunctor B X p
   obtain ⟨_, T, -, hT⟩ := AddGroup.fg_iff'.mp
     (addGroupFG_smallEtaleGeometricStalk_of_isConstructibleAbelianSheaf B X (D.obj i) (hD i) p)
-  exact exists_map_eq_zero_of_isColimit_of_isZero (K := D ⋙ S)
+  exact CategoryTheory.Limits.exists_map_eq_zero_of_isColimit_of_isZero (K := D ⋙ S)
     (isColimitOfPreserves S hc) hstalk i T
     fun g h hgh => ConcreteCategory.hom_ext _ _ fun x => DFunLike.congr_fun
       (AddMonoidHom.eq_of_eqOn_dense hT (f := g.hom) (g := h.hom) hgh) x
@@ -279,7 +282,7 @@ public theorem exists_smallEtaleGeometricStalkModuleFunctor_map_eq_zero
   have hfg := isFG_etaleStalk_of_isConstructibleModuleSheaf.{u, u + 1} B Λ X _ (hD i) p
   rw [ModuleCat.isFG_iff] at hfg
   obtain ⟨T, hT⟩ := hfg.fg_top
-  exact exists_map_eq_zero_of_isColimit_of_isZero (K := D ⋙ S)
+  exact CategoryTheory.Limits.exists_map_eq_zero_of_isColimit_of_isZero (K := D ⋙ S)
     (isColimitOfPreserves S hc) hstalk i T
     fun g h hgh => ConcreteCategory.hom_ext _ _ fun x => LinearMap.congr_fun
       (LinearMap.ext_on hT (f := g.hom) (g := h.hom) hgh) x
@@ -329,8 +332,8 @@ public theorem exists_isFilteredColimit_isConstructibleModuleSheaf_support_notMe
     hc hD hstalk
   set P : ObjectProperty (Arrow I) := fun a => S.map (D.map a.hom) = 0
   have hφ' : ∀ i, P (Arrow.mk (φ i)) := hφ
-  have : IsFiltered P.FullSubcategory := isFiltered_arrowFullSubcategory P φ hφ'
-  obtain ⟨hcolim⟩ := isColimitArrowImageCocone P D φ hφ' hc
+  have : IsFiltered P.FullSubcategory := CategoryTheory.Limits.isFiltered_arrowFullSubcategory P φ hφ'
+  obtain ⟨hcolim⟩ := CategoryTheory.Limits.isColimitArrowImageCocone P D φ hφ' hc
   have hconstr : ∀ a : P.FullSubcategory,
       IsConstructibleModuleSheaf B X Λ (Limits.image (D.map a.obj.hom)) := fun a =>
     ObjectProperty.prop_of_iso
@@ -339,8 +342,8 @@ public theorem exists_isFilteredColimit_isConstructibleModuleSheaf_support_notMe
       (Abelian.imageIsoImage (D.map a.obj.hom))
       (ObjectProperty.prop_kernel _ (cokernel.π (D.map a.obj.hom)) (hD _)
         (ObjectProperty.prop_cokernel _ (D.map a.obj.hom) (hD _) (hD _)))
-  refine ⟨P.FullSubcategory, inferInstance, inferInstance, arrowImageDiagram P D,
-    (arrowImageCocone P D (Cocone.mk ℱ ι)).ι, ⟨hcolim⟩, hconstr, fun a => ?_⟩
+  refine ⟨P.FullSubcategory, inferInstance, inferInstance, CategoryTheory.Limits.arrowImageDiagram P D,
+    (CategoryTheory.Limits.arrowImageCocone P D (Cocone.mk ℱ ι)).ι, ⟨hcolim⟩, hconstr, fun a => ?_⟩
   have hzero : IsZero (etaleStalk B X.obj X.property p (Limits.image (D.map a.obj.hom)).obj) :=
     isZero_etaleStalk_of_moduleStalk_map_eq_zero B X Λ p (factorThruImage (D.map a.obj.hom))
       (Limits.image.ι (D.map a.obj.hom)) (by rw [Limits.image.fac]; exact a.property)
@@ -356,3 +359,5 @@ public theorem exists_isFilteredColimit_isConstructibleModuleSheaf_support_notMe
 end Modules
 
 end AlgebraicGeometry
+end
+end Stacks

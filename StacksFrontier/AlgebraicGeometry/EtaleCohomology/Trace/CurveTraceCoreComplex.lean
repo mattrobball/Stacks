@@ -39,7 +39,7 @@ are defined there.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
@@ -52,7 +52,7 @@ attribute [local instance] HasDerivedCategory.standard
 variable {Λ : Type} [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k] {kbar : Type u}
   [Field kbar] [Algebra k kbar] {p q : ℕ} [Fact p.Prime] [CharP k p]
   {hcard : Fintype.card k = p ^ q} {X : Scheme.{u}} {f : X ⟶ Spec (.of k)}
-  {J : CompactificationOf (Over.mk f)}
+  {J : AlgebraicGeometry.CompactificationOf (Over.mk f)}
 
 /-- A sheaf placed in degree `a`, as a bounded below complex. -/
 abbrev singleDegreePlus (F : EtaleModules.{u, 0} Λ X) (a : ℤ) :
@@ -159,7 +159,7 @@ subscheme `V ⟶ X` with image `Z` and every compactification of `V`. -/
 theorem compactSupportTraceVanishes_of_curveTraceCore_of_bounded [IsAlgClosed kbar] [CharP kbar p]
     [Algebra.IsAlgebraic k kbar] {hΛ : (Nat.card Λ : k) ≠ 0}
     (hcore : CurveTraceCore Λ k hΛ kbar p q hcard) {X : Scheme.{u}} (fX : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType fX] [IsSeparated fX] (Z : X.Opens) [IsIntegral Z] [IsAffine Z]
+    [LocallyOfFiniteType fX] [IsSeparated fX] (Z : X.Opens) [AlgebraicGeometry.IsIntegral Z] [IsAffine Z]
     (hZdim : topologicalKrullDim Z = 1) [Smooth (Z.ι ≫ fX)]
     (hZrat : IsEmpty (rationalPoints (Z.ι ≫ fX)))
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) (a : ℤ) (N : ℕ)
@@ -168,7 +168,7 @@ theorem compactSupportTraceVanishes_of_curveTraceCore_of_bounded [IsAlgClosed kb
       Set.range e.base ⊆ Z → Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
         V.smallEtaleTopology ((etaleModuleRestriction.{u, 0} Λ e).obj (K.obj.X n)))
     (V : Scheme.{u}) (e : V ⟶ X) [IsOpenImmersion e] (he : Set.range e.base = Z)
-    (g : V ⟶ Spec (.of k)) (hg : g = e ≫ fX) (J : CompactificationOf (Over.mk g)) :
+    (g : V ⟶ Spec (.of k)) (hg : g = e ≫ fX) (J : AlgebraicGeometry.CompactificationOf (Over.mk g)) :
     CompactSupportTraceVanishes Λ kbar p q hcard g J
       ((etaleModuleRestriction.{u, 0} Λ e).mapCochainComplexPlus.obj K) := by
   let P : EtaleModules.{u, 0} Λ V → Prop := fun M => ∃ F : EtaleModules.{u, 0} Λ X,

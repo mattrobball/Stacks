@@ -141,12 +141,12 @@ of `Tot(L^{•,•})^n`: composing with the target projector does not change `To
 those summands. -/
 lemma totalProjector_total_map (φ : K ⟶ L) (P : ℤ → ℤ → Prop) [∀ i j, Decidable (P i j)]
     (n : ℤ) :
-    K.totalProjector P n ≫ (total.map φ (ComplexShape.up ℤ)).f n ≫ L.totalProjector P n =
-      K.totalProjector P n ≫ (total.map φ (ComplexShape.up ℤ)).f n := by
+    (Stacks.HomologicalComplex₂.totalProjector K P n) ≫ (total.map φ (ComplexShape.up ℤ)).f n ≫ (Stacks.HomologicalComplex₂.totalProjector L P n) =
+      (Stacks.HomologicalComplex₂.totalProjector K P n) ≫ (total.map φ (ComplexShape.up ℤ)).f n := by
   refine total.hom_ext _ fun i j h => ?_
-  rw [ι_totalProjector_assoc, ι_totalProjector_assoc]
+  rw [Stacks.HomologicalComplex₂.ι_totalProjector_assoc, Stacks.HomologicalComplex₂.ι_totalProjector_assoc]
   split_ifs with hP
-  · rw [ιTotal_map_assoc, ιTotal_map, ι_totalProjector, ite_eq_left hP]
+  · rw [ιTotal_map_assoc, ιTotal_map, Stacks.HomologicalComplex₂.ι_totalProjector, ite_eq_left hP]
   · rw [zero_comp, zero_comp]
 
 variable (w : ℤ → ℤ → ℤ) (h₁ : ∀ i j, w i j ≤ w (i + 1) j) (h₂ : ∀ i j, w i j ≤ w i (j + 1))
@@ -154,24 +154,24 @@ variable (w : ℤ → ℤ → ℤ) (h₁ : ∀ i j, w i j ≤ w (i + 1) j) (h₂
 /-- The morphism `F_w^p Tot(K^{•,•}) ⟶ F_w^p Tot(L^{•,•})` of filtration steps induced by a
 morphism `φ : K^{•,•} ⟶ L^{•,•}` of double complexes. -/
 noncomputable def totalFiltrationStepMap (φ : K ⟶ L) (p : ℤ) :
-    K.totalFiltrationStep w h₁ h₂ p ⟶ L.totalFiltrationStep w h₁ h₂ p :=
+    (Stacks.HomologicalComplex₂.totalFiltrationStep K w h₁ h₂ p) ⟶ (Stacks.HomologicalComplex₂.totalFiltrationStep L w h₁ h₂ p) :=
   subcomplexMap (total.map φ (ComplexShape.up ℤ)) _ _ _ _ fun n =>
-    imageSubobject_factors_arrow_comp_of_comp_eq _ _ _ (totalProjector_total_map φ _ n)
+    CategoryTheory.Limits.imageSubobject_factors_arrow_comp_of_comp_eq _ _ _ (totalProjector_total_map φ _ n)
 
 /-- On the `p`-th filtration step in degree `n`, the morphism induced by `φ` is the restriction
 of `Tot(φ)`. -/
 @[reassoc (attr := simp)]
 lemma totalFiltrationStepMap_f_arrow (φ : K ⟶ L) (p n : ℤ) :
     (totalFiltrationStepMap w h₁ h₂ φ p).f n ≫
-        (imageSubobject (L.totalProjector (fun i j => p ≤ w i j) n)).arrow =
-      (imageSubobject (K.totalProjector (fun i j => p ≤ w i j) n)).arrow ≫
+        (imageSubobject ((Stacks.HomologicalComplex₂.totalProjector L (fun i j => p ≤ w i j) n))).arrow =
+      (imageSubobject ((Stacks.HomologicalComplex₂.totalProjector K (fun i j => p ≤ w i j) n))).arrow ≫
         (total.map φ (ComplexShape.up ℤ)).f n :=
   subcomplexMap_f_arrow _ _ _ _ _ _ _
 
 /-- The morphism of filtered complexes `Tot(K^{•,•}) ⟶ Tot(L^{•,•})`, for the filtrations by the
 weight `w`, induced by a morphism `φ : K^{•,•} ⟶ L^{•,•}` of double complexes. -/
 noncomputable def totalFiltrationMap (φ : K ⟶ L) :
-    K.totalFiltration w h₁ h₂ ⟶ L.totalFiltration w h₁ h₂ :=
+    (Stacks.HomologicalComplex₂.totalFiltration K w h₁ h₂) ⟶ (Stacks.HomologicalComplex₂.totalFiltration L w h₁ h₂) :=
   FilteredObject.homMk (total.map φ (ComplexShape.up ℤ))
     (fun p => totalFiltrationStepMap w h₁ h₂ φ p.unop) fun p => by
       ext n
@@ -191,7 +191,7 @@ differentials, as a functor of the double complex. -/
 noncomputable def totalFiltrationFunctor :
     HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ) ⥤
       FilteredObject (CochainComplex C ℤ) ℤᵒᵖ where
-  obj K := K.totalFiltration w h₁ h₂
+  obj K := (Stacks.HomologicalComplex₂.totalFiltration K w h₁ h₂)
   map φ := totalFiltrationMap w h₁ h₂ φ
   map_id K := by ext; simp
   map_comp φ ψ := by ext; simp
@@ -242,7 +242,7 @@ complex filtered by the first coordinate; so [Stacks, Tag 0130] identifies its p
 lemma totalSpectralSequence₁Functor_obj
     (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)) :
     (totalSpectralSequence₁Functor C).obj K =
-      CochainComplex.filteredSpectralSequence K.totalFiltration₁ := rfl
+      CochainComplex.filteredSpectralSequence (Stacks.HomologicalComplex₂.totalFiltration₁ K) := rfl
 
 /-- The second spectral sequence of a double complex is the spectral sequence of its total
 complex filtered by the second coordinate; so [Stacks, Tag 0130] identifies its pages and
@@ -250,7 +250,7 @@ complex filtered by the second coordinate; so [Stacks, Tag 0130] identifies its 
 lemma totalSpectralSequence₂Functor_obj
     (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)) :
     (totalSpectralSequence₂Functor C).obj K =
-      CochainComplex.filteredSpectralSequence K.totalFiltration₂ := rfl
+      CochainComplex.filteredSpectralSequence (Stacks.HomologicalComplex₂.totalFiltration₂ K) := rfl
 
 /-- **[Stacks, Tag 0130] (5) for the functorial first spectral sequence.** The second page of
 `totalSpectralSequence₁Functor` at `K^{•,•}` is `'E_2^{p,q} = H^p_I(H^q_{II}(K^{•,•}))`. -/
@@ -260,9 +260,9 @@ theorem totalSpectralSequence₁Functor_pageTwo
       (((HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) q).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K).homology p) := by
   obtain ⟨e, -, hδ, -, -, -⟩ := CochainComplex.exists_iso_spectralSequence_page
-    K.totalFiltration₁ _ (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
-  obtain ⟨-, -, h2⟩ := K.exists_iso_pages_totalFiltration₁ _ (fun _ _ => rfl) _
-    (fun _ _ _ => rfl) _ (fun _ _ _ => rfl) ((totalSpectralSequence₁Functor C).obj K) e hδ
+    (Stacks.HomologicalComplex₂.totalFiltration₁ K) _ (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
+  obtain ⟨-, -, h2⟩ := (Stacks.HomologicalComplex₂.exists_iso_pages_totalFiltration₁ K _ (fun _ _ => rfl) _
+    (fun _ _ _ => rfl) _ (fun _ _ _ => rfl) ((totalSpectralSequence₁Functor C).obj K) e hδ)
   exact h2 p q
 
 /-- **[Stacks, Tag 0130] (6) for the functorial second spectral sequence.** The second page of
@@ -272,9 +272,9 @@ theorem totalSpectralSequence₂Functor_pageTwo
     Nonempty ((((totalSpectralSequence₂Functor C).obj K).page 2 zero_le_two).X (p, q) ≅
       (K.homology q).homology p) := by
   obtain ⟨e, -, hδ, -, -, -⟩ := CochainComplex.exists_iso_spectralSequence_page
-    K.totalFiltration₂ _ (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
-  obtain ⟨-, -, h2⟩ := K.exists_iso_pages_totalFiltration₂ _ (fun _ _ => rfl) _
-    (fun _ _ _ => rfl) _ (fun _ _ _ => rfl) ((totalSpectralSequence₂Functor C).obj K) e hδ
+    (Stacks.HomologicalComplex₂.totalFiltration₂ K) _ (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
+  obtain ⟨-, -, h2⟩ := (Stacks.HomologicalComplex₂.exists_iso_pages_totalFiltration₂ K _ (fun _ _ => rfl) _
+    (fun _ _ _ => rfl) _ (fun _ _ _ => rfl) ((totalSpectralSequence₂Functor C).obj K) e hδ)
   exact h2 p q
 
 /-- **[Stacks, Tag 0132] for the functorial second spectral sequence.** If every antidiagonal of
@@ -289,10 +289,10 @@ theorem totalSpectralSequence₂Functor_isBounded
     ∀ p q : ℤ, ∃ b : ℤ, ∀ (r : ℤ) (hr : 0 ≤ r), b ≤ r →
       (((totalSpectralSequence₂Functor C).obj K).page r hr).d (p, q) (p + r, q - r + 1) = 0 := by
   obtain ⟨e, -, -, -, -, -⟩ := CochainComplex.exists_iso_spectralSequence_page
-    K.totalFiltration₂ _ (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
-  obtain ⟨c₁, -, c₃, -, -⟩ := K.isBounded_and_converges_totalFiltration₂ hK _ (fun _ _ => rfl) _
+    (Stacks.HomologicalComplex₂.totalFiltration₂ K) _ (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
+  obtain ⟨c₁, -, c₃, -, -⟩ := (Stacks.HomologicalComplex₂.isBounded_and_converges_totalFiltration₂ K hK _ (fun _ _ => rfl) _
     (fun _ _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ => rfl)
-    ((totalSpectralSequence₂Functor C).obj K) e
+    ((totalSpectralSequence₂Functor C).obj K) e)
   exact ⟨c₁, c₃⟩
 
 end Functor

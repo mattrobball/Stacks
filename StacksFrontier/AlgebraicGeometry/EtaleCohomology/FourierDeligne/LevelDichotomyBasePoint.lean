@@ -173,18 +173,18 @@ theorem additive_of_equivalence_finiteTypeContinuousModule {C : Type*} [Category
 /-- **The level dichotomy of the monodromy modules is independent of the base point**: for `X`
 connected and `F` locally constant of finite type, the dichotomy at one geometric point `x₀`
 gives it at every geometric point `x`. -/
-theorem continuousModuleLevelDichotomy_of_basePoint (B : BigEtaleSite.{u}) (X : B.Scheme)
-    [ConnectedSpace X.obj] (x₀ x : GeometricPoint X.obj) {F : EtaleModules.{u, 0} Λ X.obj}
+theorem continuousModuleLevelDichotomy_of_basePoint (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
+    [ConnectedSpace X.obj] (x₀ x : AlgebraicGeometry.GeometricPoint X.obj) {F : EtaleModules.{u, 0} Λ X.obj}
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ X.obj.smallEtaleTopology F)
     {ℓ N c₀ : ℕ}
     (h₀ : ContinuousModuleLevelDichotomy
-      ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x₀ Λ).functor.obj ⟨F, hF⟩)
+      ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x₀ Λ).functor.obj ⟨F, hF⟩)
       ℓ N c₀) :
     ContinuousModuleLevelDichotomy
-      ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x Λ).functor.obj ⟨F, hF⟩)
+      ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x Λ).functor.obj ⟨F, hF⟩)
       ℓ N c₀ := by
-  let E₀ := finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x₀ Λ
-  let E := finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x Λ
+  let E₀ := AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x₀ Λ
+  let E := AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x Λ
   let FX : ObjectProperty.FullSubcategory
       (fun F => Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ X.obj.smallEtaleTopology F) :=
     ⟨F, hF⟩
@@ -211,10 +211,10 @@ theorem continuousModuleLevelDichotomy_of_basePoint (B : BigEtaleSite.{u}) (X : 
       exact E₀.functor.map_injective <| by
         rwa [Functor.map_nsmul, CategoryTheory.Functor.map_id, Functor.map_zero]
   have : Mono (show E₀.functor.obj (E.inverse.obj MW) ⟶ (finiteTypeContinuousModuleRes Λ
-      (ContinuousMonoidHom.id (EtaleFundamentalGroup X.obj x₀))).obj (E₀.functor.obj FX) from
+      (ContinuousMonoidHom.id (AlgebraicGeometry.EtaleFundamentalGroup X.obj x₀))).obj (E₀.functor.obj FX) from
       E₀.functor.map κ) := E₀.functor.map_mono κ
   obtain ⟨r₀, hr₀⟩ := exists_comp_eq_nsmul_of_forall_submodule
-    (ContinuousMonoidHom.id (EtaleFundamentalGroup X.obj x₀))
+    (ContinuousMonoidHom.id (AlgebraicGeometry.EtaleFundamentalGroup X.obj x₀))
     Function.surjective_id (M := E₀.functor.obj FX) (E₀.functor.map κ) ℓ N c₀ h₀ hK₀
   obtain ⟨r, hr'⟩ : ∃ r : FX ⟶ E.inverse.obj MW, E₀.functor.map r = r₀ :=
     ⟨E₀.functor.preimage (X := FX) (Y := E.inverse.obj MW) r₀, E₀.functor.map_preimage _⟩

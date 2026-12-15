@@ -24,9 +24,10 @@ the cohomology objects: `Hⁿ(RB(K)) ≅ B(Hⁿ(K))`.
   invertible on `Hⁿ` to one which is invertible on `Hⁿ`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace StacksDraft.DerivedUnitSquare
 
@@ -69,8 +70,9 @@ lemma isIso_homologyFunctor_map_map {M N : DerivedCategory C} (α : M ⟶ N) (n 
     IsIso ((DerivedCategory.homologyFunctor D n).map (RB.map α)) :=
   (NatIso.isIso_map_iff (Functor.isoWhiskerRight (isoMapDerivedCategory B u hu)
     (DerivedCategory.homologyFunctor D n)) α).2
-    ((B.isIso_homologyFunctor_map_mapDerivedCategory_map_iff α n).2 inferInstance)
+    (((CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff B α n)).2 inferInstance)
 
 end StacksDraft.DerivedUnitSquare
 
 end
+end Stacks

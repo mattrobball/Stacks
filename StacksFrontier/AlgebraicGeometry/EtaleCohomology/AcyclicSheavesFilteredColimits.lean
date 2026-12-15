@@ -72,14 +72,14 @@ instance coming from `EnoughInjectives` is given precedence, as in
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open scoped AlgebraicGeometry.Scheme.SmallEtaleColimits
+open scoped Stacks.AlgebraicGeometry.Scheme.SmallEtaleColimits
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
@@ -98,13 +98,13 @@ colimit of the zero objects `RᵖF(K j)`. -/
 theorem rightAcyclic_of_isColimit (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F]
     {J : Type*} [Category* J] {K : J ⥤ A} {c : Cocone K} (hc : IsColimit c)
     (hpres : ∀ p : ℕ, 0 < p → PreservesColimit K (F.rightDerived p))
-    (hK : ∀ j, F.rightAcyclic (K.obj j)) :
-    F.rightAcyclic c.pt := by
-  rw [rightAcyclic_iff_isZero_rightDerived]
+    (hK : ∀ j, (CategoryTheory.Functor.rightAcyclic F (K.obj j))) :
+    (CategoryTheory.Functor.rightAcyclic F c.pt) := by
+  rw [CategoryTheory.rightAcyclic_iff_isZero_rightDerived]
   intro p hp
   have := hpres p hp
   exact (isColimitOfPreserves (F.rightDerived p) hc).isZero_pt
-    (Functor.isZero _ fun j ↦ (rightAcyclic_iff_isZero_rightDerived F (K.obj j)).1 (hK j) p hp)
+    (Functor.isZero _ fun j ↦ (CategoryTheory.rightAcyclic_iff_isZero_rightDerived F (K.obj j)).1 (hK j) p hp)
 
 end Stacks.DerivedFunctor
 
@@ -130,9 +130,9 @@ theorem preservesColimitsOfShape_Γ_smallEtale (I : Type (max (u + 1) v)) [Small
 scheme is `Γ(X, -)`-acyclic**, cohomology commuting with filtered colimits (Stacks 03Q5). -/
 theorem rightAcyclic_Γ_colimit_smallEtale {I : Type (max (u + 1) v)} [SmallCategory I]
     [IsFiltered I] (F : I ⥤ Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (hF : ∀ i, (Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).rightAcyclic
-      (F.obj i)) :
-    (Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).rightAcyclic (colimit F) :=
+    (hF : ∀ i, (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
+      (F.obj i))) :
+    (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (colimit F)) :=
   Stacks.DerivedFunctor.rightAcyclic_of_isColimit _ (colimit.isColimit F)
     (fun p _ ↦ have := preservesColimitsOfShape_rightDerived_Γ_smallEtale.{v} X p I
       inferInstance) hF
@@ -141,8 +141,8 @@ theorem rightAcyclic_Γ_colimit_smallEtale {I : Type (max (u + 1) v)} [SmallCate
 is `Γ(X, -)`-acyclic**, cohomology commuting with direct sums. -/
 theorem rightAcyclic_Γ_sigma_smallEtale {α : Type (max (u + 1) v)}
     (F : α → Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (hF : ∀ a, (Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).rightAcyclic (F a)) :
-    (Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).rightAcyclic (∐ F) :=
+    (hF : ∀ a, (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (F a))) :
+    (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (∐ F)) :=
   Stacks.DerivedFunctor.rightAcyclic_of_isColimit _ (coproductIsCoproduct F)
     (fun p _ ↦ have := preservesColimitsOfShape_discrete_rightDerived_Γ_smallEtale.{v} X p α
       inferInstance) fun j ↦ hF j.as
@@ -169,8 +169,8 @@ quasi-compact and quasi-separated: higher direct images commute with filtered co
 theorem rightAcyclic_etaleAbelianDirectImage_colimit {I : Type (max (u + 1) v)}
     [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (hF : ∀ i, (etaleAbelianDirectImage.{u, v} f).rightAcyclic (F.obj i)) :
-    (etaleAbelianDirectImage.{u, v} f).rightAcyclic (colimit F) :=
+    (hF : ∀ i, (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f) (F.obj i))) :
+    (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f) (colimit F)) :=
   Stacks.DerivedFunctor.rightAcyclic_of_isColimit _ (colimit.isColimit F)
     (fun p _ ↦ have := preservesColimitsOfShape_rightDerived_etaleAbelianDirectImage.{v} f p I
       inferInstance) hF
@@ -179,8 +179,8 @@ theorem rightAcyclic_etaleAbelianDirectImage_colimit {I : Type (max (u + 1) v)}
 quasi-separated: higher direct images commute with direct sums. -/
 theorem rightAcyclic_etaleAbelianDirectImage_sigma {α : Type (max (u + 1) v)}
     (F : α → Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (hF : ∀ a, (etaleAbelianDirectImage.{u, v} f).rightAcyclic (F a)) :
-    (etaleAbelianDirectImage.{u, v} f).rightAcyclic (∐ F) :=
+    (hF : ∀ a, (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f) (F a))) :
+    (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f) (∐ F)) :=
   Stacks.DerivedFunctor.rightAcyclic_of_isColimit _ (coproductIsCoproduct F)
     (fun p _ ↦
       have := preservesColimitsOfShape_discrete_rightDerived_etaleAbelianDirectImage.{v} f p α
@@ -202,8 +202,8 @@ def rightDerivedEtaleAbelianDirectImageCompΓIso (n : ℕ) :
     (etaleAbelianDirectImage.{u, v} f').rightDerived n ⋙
         Sheaf.Γ (Spec (.of Ω)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ≅
       (Sheaf.Γ X'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).rightDerived n :=
-  (Functor.rightDerivedCompIso _ _ n).symm ≪≫
-    Functor.rightDerivedIsoOfNatIso (etaleAbelianDirectImageCompGlobalSectionsIsoUniv.{u, v} f') n
+  (CategoryTheory.Functor.rightDerivedCompIso _ _ n).symm ≪≫
+    CategoryTheory.Functor.rightDerivedIsoOfNatIso (etaleAbelianDirectImageCompGlobalSectionsIsoUniv.{u, v} f') n
 
 /-- **Over a separably closed field, `f'_*`-acyclicity is `Γ(X', -)`-acyclicity.** For
 `f' : X' ⟶ Spec Ω`, `Ω` separably closed, an abelian sheaf `M` on `X'_étale` is acyclic for `f'_*`
@@ -211,10 +211,10 @@ if and only if it is acyclic for `Γ(X', -)`: `Γ(Spec Ω, Rⁿf'_* M) ≅ Hⁿ(
 `Γ(Spec Ω, -)` is an equivalence, so it detects zero objects. -/
 theorem rightAcyclic_etaleAbelianDirectImage_iff_of_isSepClosed
     (M : Sheaf X'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :
-    (etaleAbelianDirectImage.{u, v} f').rightAcyclic M ↔
-      (Sheaf.Γ X'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).rightAcyclic M := by
+    (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f') M) ↔
+      (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ X'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) M) := by
   have := isEquivalence_globalSections_of_isSepClosed Ω AddCommGrpCat.{max (u + 1) v}
-  rw [rightAcyclic_iff_isZero_rightDerived, rightAcyclic_iff_isZero_rightDerived]
+  rw [CategoryTheory.rightAcyclic_iff_isZero_rightDerived, CategoryTheory.rightAcyclic_iff_isZero_rightDerived]
   refine forall₂_congr fun p _ ↦ ?_
   rw [← ((rightDerivedEtaleAbelianDirectImageCompΓIso.{v} f' p).app M).isZero_iff]
   exact ⟨fun h ↦ Functor.map_isZero

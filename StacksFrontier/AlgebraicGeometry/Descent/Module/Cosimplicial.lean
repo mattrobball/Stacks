@@ -38,6 +38,7 @@ ordering in the source.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe u v w
@@ -77,3 +78,4 @@ abbrev Cartesian (M : CosimplicialModule A) : Prop :=
 end CosimplicialModule
 
 end CategoryTheory
+end Stacks

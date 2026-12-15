@@ -84,10 +84,11 @@ that, and every use of `HomologicalComplex.stupidTruncXIso` below goes through i
 * [Stacks Project, Lemma 20.49.2 (Tag 09VA)](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.TopologicalSpace StrictlyPerfect
 
 universe d d' u v₁ u₁
 
@@ -124,6 +125,7 @@ public theorem epi_homologyFunctor_map_Q_map {C : Type u₁} [Category.{v₁} C]
 end CategoryTheory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C]
 
@@ -199,15 +201,16 @@ public theorem exists_distTriang_single_stupidTruncLE (L : CochainComplex C ℤ)
       · exact (ShortComplex.Splitting.ofIsZeroOfIsIso _
           (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) b (L.X b) i hi)
           (hπ i hi)).shortExact
-  exact ⟨_, _, _, Pretriangulated.mem_distTriang_mk_of_iso_obj₁ _
+  exact ⟨_, _, _, CategoryTheory.Pretriangulated.mem_distTriang_mk_of_iso_obj₁ _
     (DerivedCategory.triangleOfSES_distinguished hSE)
     ((DerivedCategory.singleFunctorIsoCompQ C b).app (L.X b))⟩
 
 end CochainComplex
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X : RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
 
 /-- An `𝒪_X`-module which is `(m - j)`-pseudo-coherent in degree zero is `m`-pseudo-coherent
 when placed in degree `j`: placing it in degree `j` is shifting by `-j`, and shifting by `-j`
@@ -324,9 +327,9 @@ public theorem isPseudoCoherentFrom_Q_of_boundedAbove (m : ℤ)
     · exact (hK i).ofIso ((DerivedCategory.singleFunctor (OXMod.{u, u} X) i).mapIso
         (hiso i him).symm)
     · exact isPseudoCoherentFrom_single_of_isZero _ i m (hzero i (by omega))
-  · exact isIso_homologyFunctor_map_Q_map _ j
+  · exact CategoryTheory.isIso_homologyFunctor_map_Q_map _ j
       (CochainComplex.isIso_homologyMap_stupidTruncGEIncl K m j hj)
-  · exact epi_homologyFunctor_map_Q_map _ m (CochainComplex.epi_homologyMap_stupidTruncGEIncl K m)
+  · exact CategoryTheory.epi_homologyFunctor_map_Q_map _ m (CochainComplex.epi_homologyMap_stupidTruncGEIncl K m)
 
 /-! ### The locally bounded above case -/
 
@@ -399,3 +402,4 @@ public theorem isPseudoCoherentComplexFrom_of_locally_boundedAbove (m : ℤ)
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

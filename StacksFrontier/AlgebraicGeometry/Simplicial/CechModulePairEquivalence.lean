@@ -46,14 +46,16 @@ data carry and pairs do not, is a consequence of the cocycle condition and inver
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped Simplicial
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-! ### Pairs on `(X/S)_•` and descent data relative to `{f}` -/
 
@@ -106,18 +108,18 @@ def ofSchXHom {M N : CechObj f} (φ : toSchX M ⟶ toSchX N) : M ⟶ N := φ
 
 /-- A transition, read as a morphism `pr_0^* M ⟶ pr_1^* N` of sheaves of modules on `(X/S)_1`. -/
 def schemeHomX {M N : CechObj f} (γ : CechHom f M N) :
-    (Scheme.Modules.pullback (proj f 1 0)).obj (toSchX M) ⟶
-      (Scheme.Modules.pullback (proj f 1 1)).obj (toSchX N) := γ
+    (AlgebraicGeometry.Scheme.Modules.pullback (proj f 1 0)).obj (toSchX M) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback (proj f 1 1)).obj (toSchX N) := γ
 
 /-- A morphism `pr_0^* M ⟶ pr_1^* N` of sheaves of modules on `(X/S)_1`, read as a transition. -/
 def ofSchemeHomX {M N : CechObj f}
-    (γ : (Scheme.Modules.pullback (proj f 1 0)).obj (toSchX M) ⟶
-      (Scheme.Modules.pullback (proj f 1 1)).obj (toSchX N)) : CechHom f M N := γ
+    (γ : (AlgebraicGeometry.Scheme.Modules.pullback (proj f 1 0)).obj (toSchX M) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback (proj f 1 1)).obj (toSchX N)) : CechHom f M N := γ
 
 /-- Reading a morphism `pr_0^* M ⟶ pr_1^* N` as a transition and back returns it unchanged. -/
 @[simp] theorem schemeHomX_ofSchemeHomX {M N : CechObj f}
-    (γ : (Scheme.Modules.pullback (proj f 1 0)).obj (toSchX M) ⟶
-      (Scheme.Modules.pullback (proj f 1 1)).obj (toSchX N)) :
+    (γ : (AlgebraicGeometry.Scheme.Modules.pullback (proj f 1 0)).obj (toSchX M) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback (proj f 1 1)).obj (toSchX N)) :
     schemeHomX (ofSchemeHomX γ) = γ := rfl
 
 /-- Reading a morphism of sheaves of modules on `X` in `CechObj f` and back returns it
@@ -142,13 +144,13 @@ theorem schemeHomX_injective {M N : CechObj f} {γ γ' : CechHom f M N} :
 
 /-- Pulling back a morphism and composing with a transition, in the two spellings. -/
 theorem map_toSchXHom_comp_schemeHomX {M M' N : CechObj f} (φ : M ⟶ M') (γ : CechHom f M' N) :
-    (Scheme.Modules.pullback (proj f 1 0)).map (toSchXHom φ) ≫ schemeHomX γ =
+    (AlgebraicGeometry.Scheme.Modules.pullback (proj f 1 0)).map (toSchXHom φ) ≫ schemeHomX γ =
       schemeHomX ((modulePullbackPseudofunctor.map
         (cechSq f PUnit.unit PUnit.unit).p₁.op.toLoc).toFunctor.map φ ≫ γ) := rfl
 
 /-- Composing a transition with a pulled back morphism, in the two spellings. -/
 theorem schemeHomX_comp_map_toSchXHom {M N N' : CechObj f} (γ : CechHom f M N) (φ : N ⟶ N') :
-    schemeHomX γ ≫ (Scheme.Modules.pullback (proj f 1 1)).map (toSchXHom φ) =
+    schemeHomX γ ≫ (AlgebraicGeometry.Scheme.Modules.pullback (proj f 1 1)).map (toSchXHom φ) =
       schemeHomX (γ ≫ (modulePullbackPseudofunctor.map
         (cechSq f PUnit.unit PUnit.unit).p₂.op.toLoc).toFunctor.map φ) := rfl
 
@@ -170,9 +172,9 @@ instance CechDescentData.isIso_hom (D : CechDescentData f) (i j : PUnit.{1}) :
 `γ : pr_0^* M ≅ pr_1^* M`, where `pr : (X/S)_0 ⟶ X` is the vertex. -/
 def cechIso {M : CechObj f} (γ : CechHom f M M) [IsIso γ] :
     ((zariskiModuleFamily (simplicialScheme f)).map (SimplexCategory.δ (1 : Fin 2))).obj
-        ((Scheme.Modules.pullback (proj f 0 0)).obj (toSchX M)) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj (toSchX M)) ≅
       ((zariskiModuleFamily (simplicialScheme f)).map (SimplexCategory.δ (0 : Fin 2))).obj
-        ((Scheme.Modules.pullback (proj f 0 0)).obj (toSchX M)) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj (toSchX M)) :=
   asIso (cechTransport (schemeHomX γ))
 
 /-- The forward morphism of `cechIso γ` is the transport of `schemeHomX γ`. -/
@@ -195,7 +197,7 @@ theorem pullHom_cocycle_iff_isCocycle (M : CechObj f) (γ : CechHom f M M) [IsIs
         (cechSq₃ f PUnit.unit PUnit.unit PUnit.unit).p₃
         (ChosenPullback₃.p₁₃_p₁ _) (ChosenPullback₃.p₁₃_p₃ _) ↔
     (zariskiModuleFamily (simplicialScheme f)).IsCocycle
-      ((Scheme.Modules.pullback (proj f 0 0)).obj (toSchX M)) (cechIso γ) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj (toSchX M)) (cechIso γ) := by
   rw [pullHom_comp_iff_reindexCocycle]
   exact (isCocycle_cechTransport_iff_reindexCocycle (schemeHomX γ)).symm
 
@@ -208,14 +210,14 @@ module to `(X/S)_0` along the vertex `pr`, with its transition transported to th
 `(X/S)_1 ⟶ (X/S)_0`. -/
 def CechDescentData.toPair (D : CechDescentData f) :
     (zariskiModuleFamily (simplicialScheme f)).Pair where
-  obj := (Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (D.obj PUnit.unit))
+  obj := (AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (D.obj PUnit.unit))
   iso := cechIso (D.hom PUnit.unit PUnit.unit)
   cocycle := (pullHom_cocycle_iff_isCocycle (D.obj PUnit.unit) (D.hom PUnit.unit PUnit.unit)).1
-    (D.pullHom_comp_eq PUnit.unit)
+    ((CategoryTheory.Pseudofunctor.DescentData'.pullHom_comp_eq D PUnit.unit))
 
 /-- The module of the pair of `D` is the pullback of the module of `D` along the vertex. -/
 theorem CechDescentData.toPair_obj (D : CechDescentData f) :
-    D.toPair.obj = (Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (D.obj PUnit.unit)) := rfl
+    D.toPair.obj = (AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (D.obj PUnit.unit)) := rfl
 
 /-- The isomorphism of the pair of `D` is the transport of the transition of `D`. -/
 theorem CechDescentData.toPair_iso (D : CechDescentData f) :
@@ -226,20 +228,20 @@ with the transitions. -/
 theorem cechIso_comm_iff {M₁ M₂ : CechObj f} (γ₁ : CechHom f M₁ M₁) (γ₂ : CechHom f M₂ M₂)
     [IsIso γ₁] [IsIso γ₂] (φ : M₁ ⟶ M₂) :
     ((zariskiModuleFamily (simplicialScheme f)).map (SimplexCategory.δ (1 : Fin 2))).map
-          ((Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom φ)) ≫ (cechIso γ₂).hom =
+          ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom φ)) ≫ (cechIso γ₂).hom =
         (cechIso γ₁).hom ≫
           ((zariskiModuleFamily (simplicialScheme f)).map (SimplexCategory.δ (0 : Fin 2))).map
-            ((Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom φ)) ↔
+            ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom φ)) ↔
       (modulePullbackPseudofunctor.map (cechSq f PUnit.unit PUnit.unit).p₁.op.toLoc).toFunctor.map
           φ ≫ γ₂ =
         γ₁ ≫ (modulePullbackPseudofunctor.map
           (cechSq f PUnit.unit PUnit.unit).p₂.op.toLoc).toFunctor.map φ := by
   rw [cechIso_hom, cechIso_hom]
-  change (Scheme.Modules.pullback ((simplicialScheme f).map (SimplexCategory.δ (1 : Fin 2)).op)).map
-      ((Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom φ)) ≫ cechTransport (schemeHomX γ₂) =
+  change (AlgebraicGeometry.Scheme.Modules.pullback ((simplicialScheme f).map (SimplexCategory.δ (1 : Fin 2)).op)).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom φ)) ≫ cechTransport (schemeHomX γ₂) =
     cechTransport (schemeHomX γ₁) ≫
-      (Scheme.Modules.pullback ((simplicialScheme f).map (SimplexCategory.δ (0 : Fin 2)).op)).map
-        ((Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom φ)) ↔ _
+      (AlgebraicGeometry.Scheme.Modules.pullback ((simplicialScheme f).map (SimplexCategory.δ (0 : Fin 2)).op)).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom φ)) ↔ _
   rw [← map_comp_transportHom, ← transportHom_comp_map, map_toSchXHom_comp_schemeHomX,
     schemeHomX_comp_map_toSchXHom, ← schemeHomX_injective]
   exact ⟨fun h => transportHom_injective _ _ h, fun h => by rw [h]⟩
@@ -247,14 +249,14 @@ theorem cechIso_comm_iff {M₁ M₂ : CechObj f} (γ₁ : CechHom f M₁ M₁) (
 /-- The morphism of pairs of a morphism of descent data. -/
 def CechDescentData.toPairMap {D₁ D₂ : CechDescentData f} (φ : D₁ ⟶ D₂) :
     D₁.toPair ⟶ D₂.toPair where
-  map := (Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom (φ.hom PUnit.unit))
+  map := (AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom (φ.hom PUnit.unit))
   comm := (cechIso_comm_iff _ _ (φ.hom PUnit.unit)).2 (φ.comm PUnit.unit PUnit.unit)
 
 /-- The morphism of modules underlying `CechDescentData.toPairMap φ` is the pullback of `φ`
 along the vertex. -/
 theorem CechDescentData.toPairMap_map {D₁ D₂ : CechDescentData f} (φ : D₁ ⟶ D₂) :
     (CechDescentData.toPairMap φ).map =
-      (Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom (φ.hom PUnit.unit)) := rfl
+      (AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom (φ.hom PUnit.unit)) := rfl
 
 variable (f) in
 /-- **The functor from descent data relative to `{f}` to pairs on `(X/S)_•`.** -/
@@ -262,32 +264,32 @@ def cechDescentDataToPair :
     CechDescentData f ⥤ (zariskiModuleFamily (simplicialScheme f)).Pair where
   obj D := D.toPair
   map φ := CechDescentData.toPairMap φ
-  map_id D := SimplicialPseudoFamily.Pair.hom_ext (by
+  map_id D := CategoryTheory.SimplicialPseudoFamily.Pair.hom_ext (by
     rw [CechDescentData.toPairMap_map]
-    exact (congrArg (Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom_id _)).trans
-      ((Scheme.Modules.pullback (proj f 0 0)).map_id _))
-  map_comp φ ψ := SimplicialPseudoFamily.Pair.hom_ext (by
+    exact (congrArg (AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom_id _)).trans
+      ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).map_id _))
+  map_comp φ ψ := CategoryTheory.SimplicialPseudoFamily.Pair.hom_ext (by
     rw [CechDescentData.toPairMap_map]
-    exact (congrArg (Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom_comp _ _)).trans
-      ((Scheme.Modules.pullback (proj f 0 0)).map_comp _ _))
+    exact (congrArg (AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom_comp _ _)).trans
+      ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).map_comp _ _))
 
 /-- The functor `cechDescentDataToPair f` is faithful. -/
 instance : (cechDescentDataToPair f).Faithful where
   map_injective {D₁ D₂} {φ ψ} h := by
     ext i
     cases i
-    have h' : (Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom (φ.hom PUnit.unit)) =
-        (Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom (ψ.hom PUnit.unit)) :=
-      congrArg SimplicialPseudoFamily.Pair.Hom.map h
-    exact toSchXHom_injective.1 ((Scheme.Modules.pullback (proj f 0 0)).map_injective h')
+    have h' : (AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom (φ.hom PUnit.unit)) =
+        (AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom (ψ.hom PUnit.unit)) :=
+      congrArg CategoryTheory.SimplicialPseudoFamily.Pair.Hom.map h
+    exact toSchXHom_injective.1 ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).map_injective h')
 
 /-- The functor `cechDescentDataToPair f` is full. -/
 instance : (cechDescentDataToPair f).Full where
   map_surjective {D₁ D₂} g := by
-    let g₀ : (Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (D₁.obj PUnit.unit)) ⟶
-        (Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (D₂.obj PUnit.unit)) := g.map
-    let φ₀ := (Scheme.Modules.pullback (proj f 0 0)).preimage g₀
-    have hφ₀ : (Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom (ofSchXHom φ₀)) = g₀ := by
+    let g₀ : (AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (D₁.obj PUnit.unit)) ⟶
+        (AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (D₂.obj PUnit.unit)) := g.map
+    let φ₀ := (AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).preimage g₀
+    have hφ₀ : (AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).map (toSchXHom (ofSchXHom φ₀)) = g₀ := by
       rw [toSchXHom_ofSchXHom, Functor.map_preimage]
     refine ⟨{ hom := fun _ => ofSchXHom φ₀, comm := ?_ }, ?_⟩
     · rintro ⟨⟩ ⟨⟩
@@ -295,7 +297,7 @@ instance : (cechDescentDataToPair f).Full where
         (ofSchXHom φ₀)).1 ?_
       rw [hφ₀]
       exact g.comm
-    · exact SimplicialPseudoFamily.Pair.hom_ext hφ₀
+    · exact CategoryTheory.SimplicialPseudoFamily.Pair.hom_ext hφ₀
 
 section EssSurj
 
@@ -303,20 +305,20 @@ variable (A : (zariskiModuleFamily (simplicialScheme f)).Pair)
 
 /-- The module on `X` of a pair on `(X/S)_•`: the pullback of its module along the inverse of the
 vertex `(X/S)_0 ⟶ X`. -/
-def pairModule : CechObj f := ofSchX ((Scheme.Modules.pullback (inv (proj f 0 0))).obj A.obj)
+def pairModule : CechObj f := ofSchX ((AlgebraicGeometry.Scheme.Modules.pullback (inv (proj f 0 0))).obj A.obj)
 
 /-- The pullback of `pairModule A` to `(X/S)_0` is the module of the pair. -/
 def pairModuleIso :
-    (Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (pairModule A)) ≅ A.obj :=
+    (AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (pairModule A)) ≅ A.obj :=
   pullbackPasteOfEq (proj f 0 0) (inv (proj f 0 0)) (𝟙 _) (IsIso.hom_inv_id _) A.obj ≪≫
-    (Scheme.Modules.pullbackId _).app A.obj
+    (AlgebraicGeometry.Scheme.Modules.pullbackId _).app A.obj
 
 /-- The isomorphism of the pair, conjugated to the pullback of `pairModule A`. -/
 def pairConjIso :
     ((zariskiModuleFamily (simplicialScheme f)).map (SimplexCategory.δ (1 : Fin 2))).obj
-        ((Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (pairModule A))) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (pairModule A))) ≅
       ((zariskiModuleFamily (simplicialScheme f)).map (SimplexCategory.δ (0 : Fin 2))).obj
-        ((Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (pairModule A))) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (pairModule A))) :=
   ((zariskiModuleFamily (simplicialScheme f)).map (SimplexCategory.δ (1 : Fin 2))).mapIso
       (pairModuleIso A) ≪≫ A.iso ≪≫
     ((zariskiModuleFamily (simplicialScheme f)).map (SimplexCategory.δ (0 : Fin 2))).mapIso
@@ -325,9 +327,9 @@ def pairConjIso :
 /-- The conjugated isomorphism `pairConjIso A` satisfies the cocycle condition. -/
 theorem isCocycle_pairConjIso :
     (zariskiModuleFamily (simplicialScheme f)).IsCocycle
-      ((Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (pairModule A))) (pairConjIso A) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (pairModule A))) (pairConjIso A) := by
   unfold pairConjIso
-  exact SimplicialPseudoFamily.isCocycle_conj (P := zariskiModuleFamily (simplicialScheme f))
+  exact CategoryTheory.SimplicialPseudoFamily.isCocycle_conj (P := zariskiModuleFamily (simplicialScheme f))
     (pairModuleIso A) A.cocycle
 
 /-- The transition of the descent datum of a pair. -/
@@ -384,7 +386,7 @@ theorem map_hom_comp_eq_conj {𝒞 𝒟 : Type*} [Category 𝒞] [Category 𝒟]
 
 /-- The pair of the descent datum of a pair is the pair. -/
 def pairDescentDataToPairIso : (pairDescentData A).toPair ≅ A :=
-  SimplicialPseudoFamily.Pair.isoMk (pairModuleIso A) (by
+  CategoryTheory.SimplicialPseudoFamily.Pair.isoMk (pairModuleIso A) (by
     change _ = (cechIso (pairHom A)).hom ≫ _
     rw [cechIso_pairHom]
     exact map_hom_comp_eq_conj _ _ (pairModuleIso A) A.iso.hom)
@@ -417,13 +419,13 @@ def descentDataEquivPair :
 
 /-- A sheaf of modules on `X` is quasi-coherent exactly when its pullback to `(X/S)_0` is. -/
 theorem isQuasicoherent_iff_pullback_proj (M : X.Modules) :
-    M.IsQuasicoherent ↔ ((Scheme.Modules.pullback (proj f 0 0)).obj M).IsQuasicoherent := by
+    M.IsQuasicoherent ↔ ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj M).IsQuasicoherent := by
   refine ⟨fun _ => Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ _,
     fun h => ?_⟩
-  have e : (Scheme.Modules.pullback (inv (proj f 0 0))).obj
-      ((Scheme.Modules.pullback (proj f 0 0)).obj M) ≅ M :=
+  have e : (AlgebraicGeometry.Scheme.Modules.pullback (inv (proj f 0 0))).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj M) ≅ M :=
     pullbackPasteOfEq (inv (proj f 0 0)) (proj f 0 0) (𝟙 _) (IsIso.inv_hom_id _) M ≪≫
-      (Scheme.Modules.pullbackId _).app M
+      (AlgebraicGeometry.Scheme.Modules.pullbackId _).app M
   exact (SheafOfModules.isQuasicoherent _).prop_of_iso e
     (Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ _)
 
@@ -456,9 +458,9 @@ instance : (quasicoherentDescentDataToPair f).EssSurj where
     let e : (descentDataEquivPair f).functor.obj D ≅ A.obj :=
       (descentDataEquivPair f).counitIso.app A.obj
     have h0 :
-        ((Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (D.obj PUnit.unit))).IsQuasicoherent :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (proj f 0 0)).obj (toSchX (D.obj PUnit.unit))).IsQuasicoherent :=
       (SheafOfModules.isQuasicoherent _).prop_of_iso
-        (SimplicialPseudoFamily.Pair.objIso e.symm) A.property
+        (CategoryTheory.SimplicialPseudoFamily.Pair.objIso e.symm) A.property
     exact ⟨⟨D, fun ⟨⟩ => (isQuasicoherent_iff_pullback_proj (toSchX (D.obj PUnit.unit))).2 h0⟩,
       ⟨ObjectProperty.isoMk _ e⟩⟩
 
@@ -486,3 +488,4 @@ def quasicoherentDescentDataEquivZariski :
 end Pair
 
 end AlgebraicGeometry.SimplicialScheme
+end Stacks

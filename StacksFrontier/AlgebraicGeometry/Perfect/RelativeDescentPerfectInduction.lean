@@ -95,10 +95,11 @@ are given explicitly for that reason.
 * [Stacks Project, Definition 20.48.1 (Tag 08CG)](https://stacks.math.columbia.edu/tag/08CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry StrictlyPerfect
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -221,3 +222,4 @@ theorem isCompact_top_X₀ : IsCompact ((⊤ : D.X₀.left.Opens) : Set D.X₀.l
 end AlgebraicGeometry.RelativeDescentSituation
 
 end
+end Stacks

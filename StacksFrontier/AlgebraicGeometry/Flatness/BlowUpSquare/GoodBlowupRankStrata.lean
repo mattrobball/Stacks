@@ -61,13 +61,15 @@ between them.
 * [Stacks Project, Tag 0GTY](https://stacks.math.columbia.edu/tag/0GTY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.TopologicalSpace StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -99,7 +101,7 @@ being formalized in both its parts; plus `hbd`, the local boundedness of the fam
 Stacks.Cohomology.PerfectComplexes.cohomologyFiniteFreeLocus rather than over the open \
 subscheme `W` built from AlgebraicGeometry.RingedSpace.cohomologyFiniteFreeLocus"]
 theorem exists_isClopen_rankStratum_goodBlowupToBase
-    {T : Scheme.{u}} (i : T ⟶ (S.D.comap S.goodBlowupToBase).subscheme) (ρ : ℤ → ℕ)
+    {T : AlgebraicGeometry.Scheme.{u}} (i : T ⟶ (S.D.comap S.goodBlowupToBase).subscheme) (ρ : ℤ → ℕ)
     (hQ : ∀ n : ℤ, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (S.etaDerivedPullbackRestrictHomology S.goodBlowupToBase
         S.isPullbackDefined_goodBlowupToBase
@@ -143,3 +145,4 @@ theorem exists_isClopen_rankStratum_goodBlowupToBase
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

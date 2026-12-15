@@ -98,15 +98,17 @@ exactly an arrow of the evaluated groupoid.
 * [Stacks Project, Tag 04P6](https://stacks.math.columbia.edu/tag/04P6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
   {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
 
 universe u₀ v₀ w₀ v₁ w₁
@@ -144,19 +146,19 @@ noncomputable def liftedQuotientStackTwoArrow
 noncomputable def quotientStackSquare
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     let J := BigFppfOver.topology C S hS
-    let U : StackInGroupoids (BigFppfOver C S hS) J :=
+    let U : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
       ⟨liftedFibredCategory G.objects,
         isStackInGroupoids_liftedFibredCategory G.objects⟩
-    let Q : StackInGroupoids (BigFppfOver C S hS) J :=
+    let Q : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
       ⟨quotientStack G,
         isStackInGroupoids_quotientStack G⟩
-    Bicategory.TwoCommSq
+    CategoryTheory.Bicategory.TwoCommSq
       (Bicategory.InducedBicategory.mkHom
         (liftedQuotientStackProjection G) : U ⟶ Q)
       (Bicategory.InducedBicategory.mkHom
         (liftedQuotientStackProjection G) : U ⟶ Q) := by
   let J := BigFppfOver.topology C S hS
-  let R : StackInGroupoids (BigFppfOver C S hS) J :=
+  let R : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
     ⟨liftedFibredCategory G.arrows,
       isStackInGroupoids_liftedFibredCategory G.arrows⟩
   let α := liftedQuotientStackTwoArrow G
@@ -187,28 +189,28 @@ noncomputable def quotientStackSquare
 private theorem morSection_eq_pullbackFiberHom
     {D : Type u₀} [Category.{v₀} D] {E : Type w₀} [Category.{v₁} E]
     (p : E ⥤ D) [p.IsFibered] {U : D} {x y : p.Fiber U} (f : x ⟶ y) :
-    p.morSection x y f = Functor.pullbackFiberHom f (𝟙 U) := by
-  unfold Functor.morSection
-  rw [← Category.assoc, ← Functor.pullbackFiberHom_id_base f]
+    (CategoryTheory.Functor.morSection p x y f) = CategoryTheory.Functor.pullbackFiberHom f (𝟙 U) := by
+  unfold CategoryTheory.Functor.morSection
+  rw [← Category.assoc, ← CategoryTheory.Functor.pullbackFiberHom_id_base f]
   simp
 
 private theorem fullyFaithful_of_iso_morPresheafMap
     {D : Type u₀} [Category.{v₀} D] {E : Type w₀} [Category.{v₁} E]
     {E' : Type w₁} [Category.{v₁} E']
     (p : E ⥤ D) (q : E' ⥤ D) [p.IsFibered] [q.IsFibered]
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (F : E ⥤ E') (hF : p.IsFibredOneMorphism q F)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (F : E ⥤ E') (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
     (h : ∀ U (x y : p.Fiber U), IsIso (hF.morPresheafMap x y)) :
     F.Full ∧ F.Faithful := by
   let := hp.isFibered
   let := hq.isFibered
-  apply (Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber
+  apply (CategoryTheory.Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber
     p q hp hq F hF.comp_eq).mpr
   intro U
-  let K := Functor.fiberFunctorOfCompEq hF.comp_eq U
+  let K := CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U
   have hm {x y : p.Fiber U} (f : x ⟶ y) :
       (hF.morPresheafMap x y).app (Opposite.op (Over.mk (𝟙 U)))
-        (p.morSection x y f) = q.morSection (K.obj x) (K.obj y) (K.map f) := by
+        ((CategoryTheory.Functor.morSection p x y f)) = (CategoryTheory.Functor.morSection q (K.obj x) (K.obj y) (K.map f)) := by
     rw [morSection_eq_pullbackFiberHom, morSection_eq_pullbackFiberHom]
     exact hF.morMapAt_pullbackFiberHom f (𝟙 U)
   have hi (x y : p.Fiber U) :
@@ -218,14 +220,14 @@ private theorem fullyFaithful_of_iso_morPresheafMap
   have hf : K.Full := by
     constructor
     intro x y f
-    obtain ⟨a, ha⟩ := (hi x y).2 (q.morSection (K.obj x) (K.obj y) f)
-    refine ⟨p.morOfSection x y a, ?_⟩
-    apply q.morSection_injective
-    rw [← hm, Functor.morSection_morOfSection, ha]
+    obtain ⟨a, ha⟩ := (hi x y).2 ((CategoryTheory.Functor.morSection q (K.obj x) (K.obj y) f))
+    refine ⟨(CategoryTheory.Functor.morOfSection p x y a), ?_⟩
+    apply (CategoryTheory.Functor.morSection_injective q)
+    rw [← hm, CategoryTheory.Functor.morSection_morOfSection, ha]
   have hfaith : K.Faithful := by
     constructor
     intro x y a b hab
-    apply p.morSection_injective
+    apply (CategoryTheory.Functor.morSection_injective p)
     apply (hi x y).1
     rw [hm, hm, hab]
   exact ⟨hf, hfaith⟩
@@ -250,7 +252,7 @@ private theorem pointwiseToQuotientStack_fullyFaithful
 
 private abbrev pointwiseCategory
     (G : GroupoidInAlgebraicSpaces C S hS B) :=
-  (presheafOfGroupoids
+  (CategoryTheory.presheafOfGroupoids
     (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj
 
 private theorem pointwise_hom_ext
@@ -316,7 +318,7 @@ it lies over an identity of the site. -/
 noncomputable def arrowToRelativeProduct
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (liftedFibredCategory G.arrows).obj ⥤
-      TwoFibreProductOver
+      CategoryTheory.TwoFibreProductOver
         (liftedFibredCategory G.objects).p
         (liftedFibredCategory G.objects).p
         (quotientStack G).p
@@ -340,7 +342,7 @@ noncomputable def arrowToRelativeProduct
   let t : H ⋙ F ≅ K ⋙ F :=
     NatIso.ofComponents (fun x => asIso (α.app x))
       (by intro x y f; exact α.naturality f)
-  exact TwoFibreProductOver.lift X.p X.p Q.p F F A.p H K
+  exact CategoryTheory.TwoFibreProductOver.lift X.p X.p Q.p F F A.p H K
     (liftedAssociatedMap G.source).w (liftedAssociatedMap G.target).w t
     (fun x => α.isHomLift' x)
 
@@ -384,7 +386,7 @@ private theorem pointwise_value_eq_of_map_heq
 
 private abbrev relativeProduct
     (G : GroupoidInAlgebraicSpaces C S hS B) :=
-  TwoFibreProductOver (liftedFibredCategory G.objects).p
+  CategoryTheory.TwoFibreProductOver (liftedFibredCategory G.objects).p
     (liftedFibredCategory G.objects).p (quotientStack G).p
     (liftedQuotientStackProjection G).toFunctor
     (liftedQuotientStackProjection G).toFunctor
@@ -488,11 +490,11 @@ private theorem comparison_obj_surjective
     dsimp only [f]; infer_instance
   have hgm : (quotientStack G).p.IsHomLift (𝟙 T) (F.map g) := hg.symm ▸ hf
   let := hgm
-  have hgl := Functor.isHomLift_of_isHomLift_map
+  have hgl := CategoryTheory.Functor.isHomLift_of_isHomLift_map
     (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq (𝟙 T) g
   have hgb : g.base = 𝟙 T := by
     let := hgl
-    have hh := IsHomLift.fac' (presheafOfGroupoids
+    have hh := IsHomLift.fac' (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p (𝟙 T) g
     change g.base = eqToHom (rfl : T = T) ≫ 𝟙 T ≫ eqToHom (rfl : T = T) at hh
     simpa using hh
@@ -554,7 +556,7 @@ private theorem liftedPoints_eq_of_vertical
 read as a category over the site. -/
 noncomputable abbrev relativeProjection
     (G : GroupoidInAlgebraicSpaces C S hS B) :=
-  TwoFibreProductOver.structureFunctor (liftedFibredCategory G.objects).p
+  CategoryTheory.TwoFibreProductOver.structureFunctor (liftedFibredCategory G.objects).p
     (liftedFibredCategory G.objects).p (quotientStack G).p
     (liftedQuotientStackProjection G).toFunctor
     (liftedQuotientStackProjection G).toFunctor
@@ -566,7 +568,7 @@ private theorem relativeProjection_faithful
   constructor
   intro P Q a b h
   change a.hbase = b.hbase at h
-  apply TwoFibreProductOver.Hom.ext'
+  apply CategoryTheory.TwoFibreProductOver.Hom.ext'
   · have := a.ha
     have : (liftedFibredCategory G.objects).p.IsHomLift a.hbase b.a := h.symm ▸ b.ha
     exact hom_eq_of_lift (liftedFibredCategory G.objects).p a.hbase a.a b.a
@@ -588,14 +590,14 @@ private theorem relativeProduct_eq_of_vertical
   let := hf
   let := liftedFibredCategory_faithful G.objects
   have hfa : (liftedFibredCategory G.objects).p.IsHomLift (𝟙 T) f.a :=
-    Functor.isHomLift_map_of_comp_eq
-    (TwoFibreProductOver.fst_comp_eq (p𝒳 := (liftedFibredCategory G.objects).p)
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq
+    (CategoryTheory.TwoFibreProductOver.fst_comp_eq (p𝒳 := (liftedFibredCategory G.objects).p)
       (p𝒴 := (liftedFibredCategory G.objects).p) (p𝒮 := (quotientStack G).p)
       (F := (liftedQuotientStackProjection G).toFunctor)
       (G := (liftedQuotientStackProjection G).toFunctor)) (𝟙 T) f
   have hfb : (liftedFibredCategory G.objects).p.IsHomLift (𝟙 T) f.b :=
-    Functor.isHomLift_map_of_comp_eq
-    (TwoFibreProductOver.snd_comp_eq (p𝒳 := (liftedFibredCategory G.objects).p)
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq
+    (CategoryTheory.TwoFibreProductOver.snd_comp_eq (p𝒳 := (liftedFibredCategory G.objects).p)
       (p𝒴 := (liftedFibredCategory G.objects).p) (p𝒮 := (quotientStack G).p)
       (F := (liftedQuotientStackProjection G).toFunctor)
       (G := (liftedQuotientStackProjection G).toFunctor)) (𝟙 T) f
@@ -621,7 +623,7 @@ private theorem full_of_injective_on_objects
     {D : Type u₀} [Category.{v₀} D] {E : Type w₀} [Category.{v₁} E]
     {E' : Type w₁} [Category.{v₁} E']
     (p : E ⥤ D) (q : E' ⥤ D) [q.Faithful]
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (F : E ⥤ E') (hF : F ⋙ q = p) (hi : Function.Injective F.obj)
     (hs : ∀ (U : D) {x y : E'} (f : x ⟶ y), q.IsHomLift (𝟙 U) f → x = y) :
     F.Full := by
@@ -648,7 +650,7 @@ private theorem full_of_injective_on_objects
 private theorem comparison_comp_projection
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     arrowToRelativeProduct G ⋙ relativeProjection G = (liftedFibredCategory G.arrows).p :=
-  TwoFibreProductOver.lift_comp_structureFunctor _ _ _ _ _ _ _ _
+  CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor _ _ _ _ _ _ _ _
     (liftedAssociatedMap G.source).w (liftedAssociatedMap G.target).w _ _
 
 /-- The comparison of Stacks 04M9 is strictly over the big fppf site of `S`.
@@ -662,8 +664,8 @@ alias arrowToRelativeProduct_comp_relativeProjection := comparison_comp_projecti
 site of `S`. -/
 private theorem relativeProjection_isFiberedInGroupoids
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (relativeProjection G).IsFiberedInGroupoids :=
-  TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
+    (CategoryTheory.Functor.IsFiberedInGroupoids (relativeProjection G)) :=
+  CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
     (isFiberedInGroupoids_uliftHom _
       (fibredCategory C S hS G.objects.obj).property)
     (isFiberedInGroupoids_uliftHom _
@@ -697,9 +699,9 @@ theorem isEquivalence_arrowToRelativeProduct
 
 private noncomputable def comparisonEquivalence
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    BasedCategory.Equivalence (liftedFibredCategory G.arrows)
+    CategoryTheory.BasedCategory.Equivalence (liftedFibredCategory G.arrows)
       (BasedCategory.ofFunctor (relativeProjection G)) := by
-  let h := Functor.IsFiberedInGroupoids.isEquivalence_over
+  let h := CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over
     (liftedFibredCategory G.arrows).p (relativeProjection G)
     (isFiberedInGroupoids_uliftHom _
       (fibredCategory C S hS G.arrows.obj).property)
@@ -719,29 +721,29 @@ private noncomputable def comparisonEquivalence
 over the site, to the stack in groupoids `𝒮_R` of the arrow space. -/
 theorem relativeProjection_isStackInGroupoids
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (relativeProjection G).IsStackInGroupoids (BigFppfOver.topology C S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids (relativeProjection G) (BigFppfOver.topology C S hS)) :=
   ((comparisonEquivalence G).isStack _ (liftedFibredCategory_isStack G.arrows)).isStackInGroupoids
     (relativeProjection_isFiberedInGroupoids G)
 
-attribute [local implicit_reducible] StackInGroupoids.bicategory
+attribute [local implicit_reducible] CategoryTheory.StackInGroupoids.bicategory
   Bicategory.InducedBicategory Bicategory.InducedBicategory.forget
   BasedNatTrans.forgetful
 
 section Terminality
 
-open TwoFibreProductOver
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver
 
 universe w₂
 
 variable {D : Type (u + 1)} [Category.{u} D] {J : GrothendieckTopology D}
-  {X₀ V₀ Y₀ : StackInGroupoids.{w₂, u, u + 1, u + 1, u + 1} D J}
+  {X₀ V₀ Y₀ : CategoryTheory.StackInGroupoids.{w₂, u, u + 1, u + 1, u + 1} D J}
   (h₀ : X₀ ⟶ Y₀) (s₀ : V₀ ⟶ Y₀)
-  (hprod : (structureFunctor X₀.toBasedCategory.p V₀.toBasedCategory.p Y₀.toBasedCategory.p
-    h₀.hom.toFunctor s₀.hom.toFunctor).IsStackInGroupoids J)
+  (hprod : (CategoryTheory.Functor.IsStackInGroupoids (structureFunctor X₀.toBasedCategory.p V₀.toBasedCategory.p Y₀.toBasedCategory.p
+    h₀.hom.toFunctor s₀.hom.toFunctor) J))
 
 /-- The relative product, packaged as a square in categories fibred in groupoids. -/
-noncomputable def relativeProductSquare : Bicategory.TwoCommSq h₀ s₀ := by
-  let Q : StackInGroupoids.{w₂, u, u + 1, u + 1, u + 1} D J :=
+noncomputable def relativeProductSquare : CategoryTheory.Bicategory.TwoCommSq h₀ s₀ := by
+  let Q : CategoryTheory.StackInGroupoids.{w₂, u, u + 1, u + 1, u + 1} D J :=
     ⟨BasedCategory.ofFunctor
       (structureFunctor X₀.toBasedCategory.p V₀.toBasedCategory.p Y₀.toBasedCategory.p
         h₀.hom.toFunctor s₀.hom.toFunctor), hprod⟩
@@ -762,14 +764,14 @@ noncomputable def relativeProductSquare : Bicategory.TwoCommSq h₀ s₀ := by
 
 
 /-- The relative product receives a compatible morphism from every cone. -/
-noncomputable def relativeProductPreHom (T : Bicategory.TwoCommSq h₀ s₀) :
-    Bicategory.TwoCommSq.PreHom T (relativeProductSquare h₀ s₀ hprod) := by
+noncomputable def relativeProductPreHom (T : CategoryTheory.Bicategory.TwoCommSq h₀ s₀) :
+    CategoryTheory.Bicategory.TwoCommSq.PreHom T (relativeProductSquare h₀ s₀ hprod) := by
   let t : T.fst.hom.toFunctor ⋙ h₀.hom.toFunctor ≅
       T.snd.hom.toFunctor ⋙ s₀.hom.toFunctor :=
     (BasedNatTrans.forgetful T.pt.toBasedCategory Y₀.toBasedCategory).mapIso
       ((Bicategory.InducedBicategory.forget.mapFunctor T.pt Y₀).mapIso T.iso)
   let F : T.pt.toBasedCategory.obj ⥤
-      TwoFibreProductOver X₀.toBasedCategory.p V₀.toBasedCategory.p Y₀.toBasedCategory.p
+      CategoryTheory.TwoFibreProductOver X₀.toBasedCategory.p V₀.toBasedCategory.p Y₀.toBasedCategory.p
       h₀.hom.toFunctor s₀.hom.toFunctor :=
     lift X₀.toBasedCategory.p V₀.toBasedCategory.p Y₀.toBasedCategory.p
         h₀.hom.toFunctor s₀.hom.toFunctor
@@ -795,7 +797,7 @@ bicategory of stacks the base object of the 2-fibre product and the base object 
 projection are only definitionally equal and `rw` cannot see through that. -/
 lemma isHomLift_of_isHomLift_a {E 𝒜 ℬ 𝒮 : Type*} [Category E] [Category 𝒜] [Category ℬ]
     [Category 𝒮] {p𝒜 : 𝒜 ⥤ E} {pℬ : ℬ ⥤ E} {p𝒮 : 𝒮 ⥤ E} {Fx : 𝒜 ⥤ 𝒮} {Gy : ℬ ⥤ 𝒮}
-    {P Q : TwoFibreProductOver p𝒜 pℬ p𝒮 Fx Gy} (Φ : P ⟶ Q) {R S : E} (u : R ⟶ S)
+    {P Q : CategoryTheory.TwoFibreProductOver p𝒜 pℬ p𝒮 Fx Gy} (Φ : P ⟶ Q) {R S : E} (u : R ⟶ S)
     (hΦ : p𝒜.IsHomLift u Φ.a) : (structureFunctor p𝒜 pℬ p𝒮 Fx Gy).IsHomLift u Φ := by
   have := hΦ
   have hdom : p𝒜.obj P.x = R := IsHomLift.domain_eq p𝒜 u Φ.a
@@ -817,13 +819,13 @@ lemma comp_iso_transpose {E : Type*} [Category E] {x y z v : E}
   rw [hf, α.hom_inv_id_assoc]
 
 attribute [local implicit_reducible] BasedFunctor.comp relativeProductSquare
-  TwoFibreProductOver.fst TwoFibreProductOver.snd BasedCategory.ofFunctor
+  CategoryTheory.TwoFibreProductOver.fst CategoryTheory.TwoFibreProductOver.snd BasedCategory.ofFunctor
 
 /-- Every pre-morphism of squares from `T` to the relative product `relativeProductSquare` is
 equivalent, in the sense of `Bicategory.TwoCommSq.PreHom.Rel`, to `relativeProductPreHom`. -/
-theorem relativeProductPreHom_rel (T : Bicategory.TwoCommSq h₀ s₀)
-    (F : Bicategory.TwoCommSq.PreHom T (relativeProductSquare h₀ s₀ hprod)) :
-    Bicategory.TwoCommSq.PreHom.Rel F
+theorem relativeProductPreHom_rel (T : CategoryTheory.Bicategory.TwoCommSq h₀ s₀)
+    (F : CategoryTheory.Bicategory.TwoCommSq.PreHom T (relativeProductSquare h₀ s₀ hprod)) :
+    CategoryTheory.Bicategory.TwoCommSq.PreHom.Rel F
       (relativeProductPreHom h₀ s₀ hprod T) := by
   let γ := F.hom.hom.toFunctor
   let a := (BasedNatTrans.forgetful T.pt.toBasedCategory X₀.toBasedCategory).mapIso
@@ -872,7 +874,7 @@ theorem relativeProductPreHom_rel (T : Bicategory.TwoCommSq h₀ s₀)
 every 2-commutative square, uniquely up to the 2-cell equivalence, so it is terminal in the
 category of 2-commutative squares over the cospan. -/
 noncomputable def relativeProductIsTerminal :
-    Bicategory.IsTwoFibreProduct (relativeProductSquare h₀ s₀ hprod) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (relativeProductSquare h₀ s₀ hprod) :=
   Limits.IsTerminal.ofUniqueHom (fun T => Quotient.mk _ (relativeProductPreHom h₀ s₀ hprod T))
     fun T q => Quotient.inductionOn q fun F =>
       Quotient.sound (relativeProductPreHom_rel h₀ s₀ hprod T F)
@@ -892,8 +894,8 @@ theorem legsDetectTwoCells_relativeProductSquare :
 of stacks in groupoids: a final object of the 2-category of 2-commutative diagrams over the
 cospan, any two 1-morphisms into it being isomorphic by a unique 2-morphism. -/
 noncomputable def isFinalTwoCommSq_relativeProductSquare :
-    Bicategory.IsFinalTwoCommSq (relativeProductSquare h₀ s₀ hprod) :=
-  Bicategory.isFinalTwoCommSq_of_legsDetect (relativeProductIsTerminal h₀ s₀ hprod)
+    CategoryTheory.Bicategory.IsFinalTwoCommSq (relativeProductSquare h₀ s₀ hprod) :=
+  CategoryTheory.Bicategory.isFinalTwoCommSq_of_legsDetect (relativeProductIsTerminal h₀ s₀ hprod)
     (legsDetectTwoCells_relativeProductSquare h₀ s₀ hprod)
 
 variable {h₀ s₀} in
@@ -902,9 +904,9 @@ the two notions of 2-fibre product agree**: every terminal object of the quotien
 2-commutative squares over the cospan is a final object of the 2-category of 2-commutative
 diagrams (Stacks 003Q). -/
 noncomputable def isFinalTwoCommSq_of_isTwoFibreProduct_of_isStackInGroupoids
-    {P : Bicategory.TwoCommSq h₀ s₀}
-    (hP : Bicategory.IsTwoFibreProduct P) : Bicategory.IsFinalTwoCommSq P :=
-  Bicategory.isFinalTwoCommSq_of_isTwoFibreProduct_of_legsDetect hP
+    {P : CategoryTheory.Bicategory.TwoCommSq h₀ s₀}
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) : CategoryTheory.Bicategory.IsFinalTwoCommSq P :=
+  CategoryTheory.Bicategory.isFinalTwoCommSq_of_isTwoFibreProduct_of_legsDetect hP
     (relativeProductIsTerminal h₀ s₀ hprod) (legsDetectTwoCells_relativeProductSquare h₀ s₀ hprod)
 
 end Terminality
@@ -913,8 +915,8 @@ open Bicategory
 
 private def reversePreHomOfRetraction {B : Type*} [Bicategory B]
     {x y z : B} {f : x ⟶ z} {g : y ⟶ z}
-    {P Q : TwoCommSq f g} (a : TwoCommSq.PreHom P Q)
-    (b : Q.pt ⟶ P.pt) (ε : b ≫ a.hom ≅ 𝟙 Q.pt) : TwoCommSq.PreHom Q P := by
+    {P Q : CategoryTheory.Bicategory.TwoCommSq f g} (a : CategoryTheory.Bicategory.TwoCommSq.PreHom P Q)
+    (b : Q.pt ⟶ P.pt) (ε : b ≫ a.hom ≅ 𝟙 Q.pt) : CategoryTheory.Bicategory.TwoCommSq.PreHom Q P := by
   refine { hom := b, isoFst := ?_, isoSnd := ?_, compat := ?_ }
   · exact (λ_ Q.fst).symm ≪≫ whiskerRightIso ε.symm Q.fst ≪≫
       (α_ b a.hom Q.fst) ≪≫ whiskerLeftIso b a.isoFst.symm
@@ -970,10 +972,10 @@ attribute [local implicit_reducible] Bicategory.Equivalence.mkOfAdjointifyCounit
 
 private def terminalOfEquivalencePreHom {B : Type*} [Bicategory B]
     {x y z : B} {f : x ⟶ z} {g : y ⟶ z}
-    {P Q : TwoCommSq f g} (a : TwoCommSq.PreHom P Q)
+    {P Q : CategoryTheory.Bicategory.TwoCommSq f g} (a : CategoryTheory.Bicategory.TwoCommSq.PreHom P Q)
     (b : Q.pt ⟶ P.pt) (η : 𝟙 P.pt ≅ a.hom ≫ b)
-    (ε : b ≫ a.hom ≅ 𝟙 Q.pt) (hQ : IsTwoFibreProduct Q) :
-    IsTwoFibreProduct P := by
+    (ε : b ≫ a.hom ≅ 𝟙 Q.pt) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) :
+    CategoryTheory.Bicategory.IsTwoFibreProduct P := by
   let e := Bicategory.Equivalence.mkOfAdjointifyCounit η ε
   let c := reversePreHomOfRetraction a b e.counit
   have htri := congrArg Iso.inv e.left_triangle
@@ -1021,17 +1023,17 @@ private def terminalOfEquivalencePreHom {B : Type*} [Bicategory B]
         simp only [← Category.assoc]
         rw [leftUnitor_inv_naturality d.hom]
         simp
-  have h₁ : TwoCommSq.PreHom.Rel (a.comp c) (TwoCommSq.PreHom.id P) := by
+  have h₁ : CategoryTheory.Bicategory.TwoCommSq.PreHom.Rel (a.comp c) (CategoryTheory.Bicategory.TwoCommSq.PreHom.id P) := by
     refine ⟨e.unit.symm, ?_, ?_⟩
-    all_goals dsimp [TwoCommSq.PreHom.comp, TwoCommSq.PreHom.id, c,
+    all_goals dsimp [CategoryTheory.Bicategory.TwoCommSq.PreHom.comp, CategoryTheory.Bicategory.TwoCommSq.PreHom.id, c,
       reversePreHomOfRetraction]
     all_goals simp only [whiskerLeftIso_hom, Iso.trans_hom, Iso.symm_hom,
       whiskerRightIso_hom, whiskerLeft_comp, Category.assoc]
     · exact hconj a.isoFst
     · exact hconj a.isoSnd
-  have h₂ : TwoCommSq.PreHom.Rel (c.comp a) (TwoCommSq.PreHom.id Q) := by
+  have h₂ : CategoryTheory.Bicategory.TwoCommSq.PreHom.Rel (c.comp a) (CategoryTheory.Bicategory.TwoCommSq.PreHom.id Q) := by
     refine ⟨e.counit, ?_, ?_⟩
-    all_goals dsimp [TwoCommSq.PreHom.comp, TwoCommSq.PreHom.id, c,
+    all_goals dsimp [CategoryTheory.Bicategory.TwoCommSq.PreHom.comp, CategoryTheory.Bicategory.TwoCommSq.PreHom.id, c,
       reversePreHomOfRetraction]
     all_goals simp
   let i : P ≅ Q :=
@@ -1044,15 +1046,15 @@ private def terminalOfEquivalencePreHom {B : Type*} [Bicategory B]
 
 private theorem quotientStackSquare_isTerminal
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Nonempty (Bicategory.IsTwoFibreProduct (quotientStackSquare G)) := by
+    Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (quotientStackSquare G)) := by
   let J := BigFppfOver.topology C S hS
-  let U : StackInGroupoids (BigFppfOver C S hS) J :=
+  let U : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
     ⟨liftedFibredCategory G.objects, isStackInGroupoids_liftedFibredCategory G.objects⟩
-  let Q : StackInGroupoids (BigFppfOver C S hS) J :=
+  let Q : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
     ⟨quotientStack G, isStackInGroupoids_quotientStack G⟩
   let π : U ⟶ Q := Bicategory.InducedBicategory.mkHom (liftedQuotientStackProjection G)
   let P := quotientStackSquare G
-  have hprod : (relativeProjection G).IsStackInGroupoids J :=
+  have hprod : (CategoryTheory.Functor.IsStackInGroupoids (relativeProjection G) J) :=
     relativeProjection_isStackInGroupoids G
   let R := relativeProductSquare π π hprod
   let k := relativeProductPreHom π π hprod P
@@ -1068,7 +1070,7 @@ stacks in groupoids over the big fppf site. -/
 @[stacks 04M9]
 noncomputable def quotientStack_twoFibreProduct
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Bicategory.IsTwoFibreProduct (quotientStackSquare G) := by
+    CategoryTheory.Bicategory.IsTwoFibreProduct (quotientStackSquare G) := by
   exact Classical.choice (by exact quotientStackSquare_isTerminal G)
 
 /-- **The 2-cartesian square `R ⇉ U → [U/R]`.** Take the square whose apex is the arrow space
@@ -1080,21 +1082,22 @@ Stacks 044S. That 2-arrow is invertible, so the square 2-commutes through it, an
 theorem quotientStack_twoCartesian_source_target
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     let J := BigFppfOver.topology C S hS
-    let R : StackInGroupoids (BigFppfOver C S hS) J :=
+    let R : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
       ⟨liftedFibredCategory G.arrows, isStackInGroupoids_liftedFibredCategory G.arrows⟩
-    let U : StackInGroupoids (BigFppfOver C S hS) J :=
+    let U : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
       ⟨liftedFibredCategory G.objects, isStackInGroupoids_liftedFibredCategory G.objects⟩
-    let Q : StackInGroupoids (BigFppfOver C S hS) J :=
+    let Q : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
       ⟨quotientStack G, isStackInGroupoids_quotientStack G⟩
     let s : R ⟶ U := Bicategory.InducedBicategory.mkHom (liftedAssociatedMap G.source)
     let t : R ⟶ U := Bicategory.InducedBicategory.mkHom (liftedAssociatedMap G.target)
     let π : U ⟶ Q := Bicategory.InducedBicategory.mkHom (liftedQuotientStackProjection G)
     ∃ γ : s ≫ π ≅ t ≫ π,
       γ.hom = Bicategory.InducedBicategory.mkHom₂ (liftedQuotientStackTwoArrow G) ∧
-      Nonempty (Bicategory.IsTwoFibreProduct
-        ({ pt := R, fst := s, snd := t, iso := γ } : Bicategory.TwoCommSq π π)) :=
+      Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
+        ({ pt := R, fst := s, snd := t, iso := γ } : CategoryTheory.Bicategory.TwoCommSq π π)) :=
   ⟨(quotientStackSquare G).iso, rfl, ⟨quotientStack_twoFibreProduct G⟩⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

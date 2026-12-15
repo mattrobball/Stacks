@@ -122,23 +122,23 @@ exact.** This is `Stacks.EtaleCohomology.smallEtaleAbSheafPullback_preservesFini
 `Stacks.Sites.LowerShriek.gShriek_preservesFiniteLimits` applies verbatim: the small étale site
 has fibre products and equalizers, base change preserves them, and the left Kan extension along
 base change is pointwise. -/
-public theorem preservesFiniteLimits_smallEtaleBaseChange_sheafPullback_ab
-    (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) :
+public theorem _root_.Stacks.AlgebraicGeometry.preservesFiniteLimits_smallEtaleBaseChange_sheafPullback_ab
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) :
     PreservesFiniteLimits
-      ((smallEtaleBaseChange B f).sheafPullback Ab.{u + 1}
-        (SmallEtale.topology B Y.obj Y.property)
-        (SmallEtale.topology B X.obj X.property)) :=
+      ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback Ab.{u + 1}
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)) :=
   have : PreservesFiniteLimits
-      (Functor.sheafPullbackConstruction.sheafPullback (smallEtaleBaseChange B f) Ab.{u + 1}
-        (SmallEtale.topology B Y.obj Y.property)
-        (SmallEtale.topology B X.obj X.property)) :=
+      (Functor.sheafPullbackConstruction.sheafPullback (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f) Ab.{u + 1}
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)) :=
     Stacks.Sites.LowerShriek.gShriek_preservesFiniteLimits.{u + 1, u, u, u + 1, u + 1}
-      (smallEtaleBaseChange B f) (SmallEtale.topology B Y.obj Y.property)
-      (SmallEtale.topology B X.obj X.property)
+      (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f) (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
   preservesFiniteLimits_of_natIso
-    (Functor.sheafPullbackConstruction.sheafPullbackIso (smallEtaleBaseChange B f) Ab.{u + 1}
-      (SmallEtale.topology B Y.obj Y.property)
-      (SmallEtale.topology B X.obj X.property)).symm
+    (Functor.sheafPullbackConstruction.sheafPullbackIso (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f) Ab.{u + 1}
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).symm
 
 /-- **The direct image on abelian sheaves of the small étale sites of a big étale site preserves
 injective objects.** It is the right adjoint of the inverse image, which is left exact by
@@ -150,20 +150,20 @@ monomorphisms; this is Stacks 015Z in the form
 for the bare `Scheme` spelling of the small étale site; the two sites are different categories, so
 neither implies the other. -/
 @[sga "4½ Arcata 2.3.3"]
-public theorem preservesInjectiveObjects_smallEtaleBaseChange_sheafPushforward_ab
-    (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) :
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous Ab.{u + 1}
-        (SmallEtale.topology B Y.obj Y.property)
-        (SmallEtale.topology B X.obj X.property)).PreservesInjectiveObjects :=
-  have := preservesFiniteLimits_smallEtaleBaseChange_sheafPullback_ab B f
+public theorem _root_.Stacks.AlgebraicGeometry.preservesInjectiveObjects_smallEtaleBaseChange_sheafPushforward_ab
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) :
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous Ab.{u + 1}
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).PreservesInjectiveObjects :=
+  have := Stacks.AlgebraicGeometry.preservesFiniteLimits_smallEtaleBaseChange_sheafPullback_ab B f
   Stacks.Cohomology.SheafifiedHigherDirectImage.preservesInjectiveObjects_pushforwardOfContinuous
-    Ab.{u + 1} (smallEtaleBaseChange B f)
+    Ab.{u + 1} (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f)
 
 end AlgebraicGeometry
 
 namespace Stacks.EtaleCohomology.TransitionBaseChange
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 open Stacks.EtaleCohomology.BaseChangeAlgebraSystem
 
 attribute [local instance] hasSheafify_smallEtale enoughInjectives_smallEtale hasExt_smallEtale
@@ -194,7 +194,7 @@ This discharges the instance hypothesis
 `Stacks.EtaleCohomology.TransitionBaseChange.edge_levelEtaleSquare`. -/
 public theorem preservesInjectiveObjects_stagePush {i j : E.system.I} (a : i ⟶ j) :
     (stagePush E Ab.{max u v + 1} a).PreservesInjectiveObjects :=
-  preservesInjectiveObjects_smallEtaleBaseChange_sheafPushforward_ab B (stageMap E a)
+  AlgebraicGeometry.preservesInjectiveObjects_smallEtaleBaseChange_sheafPushforward_ab B (stageMap E a)
 
 /-- **The image in the small étale site of the stage of a terminal object of a level is terminal,
 when the stage is affine.** A level is the small *affine* étale site of its stage through the

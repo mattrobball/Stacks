@@ -87,15 +87,17 @@ quasi-finite, and both are stated.
 * [Stacks Project, Tag 045F](https://stacks.math.columbia.edu/tag/045F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.CatFiberedInGroupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.CatFiberedInGroupoids
 
 universe u v w t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A property of morphisms of algebraic spaces local at the target for the fpqc precoverage is
 local at the target for the fppf precoverage. -/
@@ -130,16 +132,16 @@ algebraic spaces *have `P`* in the sense of Stacks 03YK
 theorem representableMorphismProperties :
     (∀ (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
         [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, t} B S hS)],
-      (∀ (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+      (∀ (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
             (BigFppfOver B S hS))
-          (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴) (R : Bicategory.TwoCommSq g f)
-          (_ : Bicategory.IsTwoFibreProduct R)
+          (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴) (R : CategoryTheory.Bicategory.TwoCommSq g f)
+          (_ : CategoryTheory.Bicategory.IsTwoFibreProduct R)
           (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom),
           HasRelativeProperty.{u, _, _, t} B S hS P f hf →
           ∃ h : IsRepresentableByAlgebraicSpaces B S hS R.fst.hom,
             HasRelativeProperty.{u, _, _, t} B S hS P R.fst h) ∧
       (P.IsStableUnderComposition →
-        (∀ (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+        (∀ (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
             (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
             (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
             (hg : IsRepresentableByAlgebraicSpaces B S hS g.hom),
@@ -147,7 +149,7 @@ theorem representableMorphismProperties :
             HasRelativeProperty.{u, _, _, t} B S hS P g hg →
             ∃ h : IsRepresentableByAlgebraicSpaces B S hS (f ≫ g).hom,
               HasRelativeProperty.{u, _, _, t} B S hS P (f ≫ g) h) ∧
-        (∀ (𝒳₁ 𝒳₂ 𝒴₁ 𝒴₂ : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+        (∀ (𝒳₁ 𝒳₂ 𝒴₁ 𝒴₂ : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
               (BigFppfOver B S hS))
             (f₁ : 𝒳₁ ⟶ 𝒴₁) (f₂ : 𝒳₂ ⟶ 𝒴₂)
             (hf₁ : IsRepresentableByAlgebraicSpaces B S hS f₁.hom)
@@ -161,7 +163,7 @@ theorem representableMorphismProperties :
         [P'.IsStableUnderBaseChange]
         [P'.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, t} B S hS)],
       P ≤ P' →
-      ∀ (𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
+      ∀ (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
         (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom),
         HasRelativeProperty.{u, _, _, t} B S hS P f hf →
         HasRelativeProperty.{u, _, _, t} B S hS P' f hf) ∧
@@ -291,3 +293,4 @@ theorem representableMorphismProperties :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

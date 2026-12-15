@@ -63,9 +63,10 @@ choice the consumer makes, as everywhere else in the library.
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 attribute [local instance] AddCommGrpCat.monoidalCategory
   AddCommGrpCat.uliftIntEquivalenceInverseMonoidal
@@ -76,6 +77,7 @@ attribute [local instance] AddCommGrpCat.monoidalCategory
 universe w v
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-- **Stacks 06Y4 for abelian groups.** Every cochain complex of abelian groups receives a
 quasi-isomorphism from a complex which is K-flat for the tensor product of abelian groups.
@@ -126,3 +128,4 @@ compatibly with their tensor product. -/
 end AddCommGrpCat
 
 end
+end Stacks

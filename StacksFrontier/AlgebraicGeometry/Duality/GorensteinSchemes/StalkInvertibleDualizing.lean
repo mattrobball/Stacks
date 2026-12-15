@@ -96,7 +96,7 @@ public theorem isGorensteinLocalRing_stalk_iff_isInvertible_localizedDualizing
       (Localization.AtPrime (hU.primeIdealOf x).asIdeal)
     ∀ ω : DerivedCategory (ModuleCat.{u} Γ(X, U)), Dualizing.IsDualizingComplex ω →
       (Dualizing.IsGorensteinLocalRing (X.presheaf.stalk x.val) ↔
-        MonoidalCategory.IsInvertible
+        CategoryTheory.MonoidalCategory.IsInvertible
           ((StacksDraft.PseudoCoherence.derivedExtensionScalars
               (algebraMap Γ(X, U)
                 (Localization.AtPrime (hU.primeIdealOf x).asIdeal))).obj ω)) := by
@@ -146,7 +146,7 @@ public theorem isGorensteinLocalRing_stalk_iff_isInvertible_localizedDualizingMo
           Nonempty ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj K ≅
             (tilde.functor Γ(X, U) ⋙
               Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory.obj ω) ∧
-            MonoidalCategory.IsInvertible
+            CategoryTheory.MonoidalCategory.IsInvertible
               ((StacksDraft.PseudoCoherence.derivedExtensionScalars
                   (algebraMap Γ(X, U)
                     (Localization.AtPrime (hU.primeIdealOf x).asIdeal))).obj ω) := by

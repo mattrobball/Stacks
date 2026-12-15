@@ -54,8 +54,8 @@ isomorphism; `RΓ(X, -) = RΓ(P, Rf_* -)` is [Stacks, Tag 01EZ].
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -98,19 +98,19 @@ image of abelian sheaves along an affine morphism**, for any model of the derive
 degree `p ≥ 0` the term is the abelian sheaf underlying the quasi-coherent module `Ω^p_{X/S}`,
 acyclic by [Stacks, Tag 01XC]; in negative degrees the term is zero. -/
 theorem rightAcyclic_abelianPushforward_deRhamTermInt_of_isAffineHom (n : ℤ) :
-    (abelianPushforward.{u, u} f.base).rightAcyclic
-      ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexInt (deRhamAlgebras sX)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (deRhamAlgebras sX))).X n) := by
+    (CategoryTheory.Functor.rightAcyclic (abelianPushforward.{u, u} f.base)
+      ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexInt (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sX)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sX))).X n)) := by
   rcases Int.lt_or_le n 0 with hn | hn
   · exact Stacks.RightAcyclicProduct.rightAcyclic_of_isZero _
       (HomologicalComplex.isZero_extend_X _ _ n (fun i hi => by
         have hi' : (i : ℤ) = n := hi
         omega))
   · obtain ⟨p, rfl⟩ := Int.eq_ofNat_of_zero_le hn
-    have h : (abelianPushforward.{u, u} f.base).rightAcyclic
+    have h : (CategoryTheory.Functor.rightAcyclic (abelianPushforward.{u, u} f.base)
         ((_root_.SheafOfModules.toSheaf.{u} X.ringCatSheaf).obj
-          (relativeDifferentialForms sX (p : ℤ))) :=
-      have := isQuasicoherent_relativeDifferentialForms sX p
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms sX (p : ℤ)))) :=
+      have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms sX p
       (Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived _ _).2
         (isZero_rightDerived_abelianPushforward_toSheaf_of_isAffineHom f _)
     exact Stacks.RightAcyclicProduct.rightAcyclic_of_iso _
@@ -120,31 +120,31 @@ theorem rightAcyclic_abelianPushforward_deRhamTermInt_of_isAffineHom (n : ℤ) :
 `AlgebraicGeometry.Scheme.Hom.deRhamPushforwardToDerived` is an isomorphism, by Leray's
 acyclicity lemma applied to the degreewise acyclicity above. -/
 theorem isIso_deRhamPushforwardToDerived_of_isAffineHom :
-    IsIso (deRhamPushforwardToDerived f sX) := by
+    IsIso (AlgebraicGeometry.Scheme.Hom.deRhamPushforwardToDerived f sX) := by
   let := HasDerivedCategory.standard (AbelianSheaf X.toRingedSpace.carrier)
   let := HasDerivedCategory.standard (AbelianSheaf P.toRingedSpace.carrier)
   have : IsIso ((abelianPushforward.{u, u} f.base).rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.quotient (AbelianSheaf X.toRingedSpace.carrier)).obj
-        (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (deRhamAlgebras sX)
-          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (deRhamAlgebras sX))))) :=
+        (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sX)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sX))))) :=
     CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _
       (rightAcyclic_abelianPushforward_deRhamTermInt_of_isAffineHom f sX)
-  delta deRhamPushforwardToDerived
+  delta AlgebraicGeometry.Scheme.Hom.deRhamPushforwardToDerived
   infer_instance
 
 end Affine
 
 /-! ### The trace map on derived global sections and on de Rham cohomology -/
 
-variable {X P S : Scheme.{u}} (f : X ⟶ P) (sP : P ⟶ S) [IsFinite f] (hf : Syntomic f) (e : ℕ)
+variable {X P S : Scheme.{u}} (f : X ⟶ P) (sP : P ⟶ S) [IsFinite f] (hf : AlgebraicGeometry.Syntomic f) (e : ℕ)
 
 /-- **The trace map of de Rham complexes as a morphism of bounded below complexes**
 `f_*Ω^•_{X/S} ⟶ Ω^•_{P/S}` of abelian sheaves on `P`: `Stacks.WeilDeRham.deRhamAbelianTraceMap`
 extended by zero to negative degrees. -/
 def deRhamAbelianTraceMapPlus :
-    deRhamPushforwardPlus f (f ≫ sP) ⟶
-      AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (deRhamAlgebras sP)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (deRhamAlgebras sP)) :=
+    AlgebraicGeometry.Scheme.Hom.deRhamPushforwardPlus f (f ≫ sP) ⟶
+      AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sP)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sP)) :=
   ⟨(HomologicalComplex.mapHomologicalComplexExtendIso
       (abelianPushforward.{u, u} f.base) _ ComplexShape.embeddingUpNat).inv ≫
     (ComplexShape.embeddingUpNat.extendFunctor _).map (deRhamAbelianTraceMap f sP hf)⟩
@@ -161,13 +161,13 @@ theorem deRhamAbelianPushforwardMapPlus_comp_deRhamAbelianTraceMapPlus
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pushforward f).obj (_root_.SheafOfModules.unit X.ringCatSheaf)) e]
     (hcomm : f ≫ sP = (f ≫ sP) ≫ 𝟙 S) :
-    deRhamAbelianPushforwardMapPlus f sP (f ≫ sP) (𝟙 S) hcomm ≫
+    AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMapPlus f sP (f ≫ sP) (𝟙 S) hcomm ≫
         deRhamAbelianTraceMapPlus f sP hf = e • 𝟙 _ := by
   apply (CochainComplex.Plus.ι _).map_injective
   rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_nsmul,
     CategoryTheory.Functor.map_id]
   change (((ComplexShape.embeddingUpNat.extendFunctor _).map
-      (deRhamAbelianPushforwardMap f sP (f ≫ sP) (𝟙 S) hcomm) ≫
+      (AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMap f sP (f ≫ sP) (𝟙 S) hcomm) ≫
     (HomologicalComplex.mapHomologicalComplexExtendIso
       (abelianPushforward.{u, u} f.base) _ ComplexShape.embeddingUpNat).hom) ≫
     ((HomologicalComplex.mapHomologicalComplexExtendIso
@@ -186,23 +186,23 @@ def deRhamDerivedSectionsTrace :
     letI := HasDerivedCategory.standard AddCommGrpCat.{u}
     (sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.obj
         (DerivedCategory.Plus.Q.obj
-          (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (deRhamAlgebras (f ≫ sP))
+          (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ sP))
             (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-              (deRhamAlgebras (f ≫ sP))))) ⟶
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ sP))))) ⟶
       (sectionsFunctor P.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.obj
         (DerivedCategory.Plus.Q.obj
-          (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (deRhamAlgebras sP)
-            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (deRhamAlgebras sP)))) :=
+          (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sP)
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sP)))) :=
   letI := HasDerivedCategory.standard (AbelianSheaf X.toRingedSpace.carrier)
   letI := HasDerivedCategory.standard (AbelianSheaf P.toRingedSpace.carrier)
   letI := HasDerivedCategory.standard AddCommGrpCat.{u}
   haveI := isIso_deRhamPushforwardToDerived_of_isAffineHom f (f ≫ sP)
-  (derivedSectionsPushforwardIso f).hom.app
+  (AlgebraicGeometry.Scheme.Hom.derivedSectionsPushforwardIso f).hom.app
       (DerivedCategory.Plus.Q.obj
-        (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (deRhamAlgebras (f ≫ sP))
-          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (deRhamAlgebras (f ≫ sP))))) ≫
+        (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ sP))
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ sP))))) ≫
     (sectionsFunctor P.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
-      (inv (deRhamPushforwardToDerived f (f ≫ sP))) ≫
+      (inv (AlgebraicGeometry.Scheme.Hom.deRhamPushforwardToDerived f (f ≫ sP))) ≫
     (sectionsFunctor P.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
       (DerivedCategory.Plus.Q.map (deRhamAbelianTraceMapPlus f sP hf))
 
@@ -210,7 +210,7 @@ def deRhamDerivedSectionsTrace :
 syntomic `f : X ⟶ P` over `sP : P ⟶ S`, in every degree `n`: the map induced on cohomology by
 `Stacks.WeilDeRham.deRhamDerivedSectionsTrace`. -/
 def deRhamCohomologyTrace (n : ℤ) :
-    deRhamCohomology (f ≫ sP) n ⟶ deRhamCohomology sP n :=
+    AlgebraicGeometry.Scheme.Hom.deRhamCohomology (f ≫ sP) n ⟶ AlgebraicGeometry.Scheme.Hom.deRhamCohomology sP n :=
   letI := HasDerivedCategory.standard AddCommGrpCat.{u}
   (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n).map
     (deRhamDerivedSectionsTrace f sP hf)
@@ -222,7 +222,7 @@ theorem deRhamDerivedSectionsPullback_comp_deRhamDerivedSectionsTrace
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pushforward f).obj (_root_.SheafOfModules.unit X.ringCatSheaf)) e]
     (hcomm : f ≫ sP = (f ≫ sP) ≫ 𝟙 S) :
-    deRhamDerivedSectionsPullback f sP (f ≫ sP) (𝟙 S) hcomm ≫
+    AlgebraicGeometry.Scheme.Hom.deRhamDerivedSectionsPullback f sP (f ≫ sP) (𝟙 S) hcomm ≫
         deRhamDerivedSectionsTrace f sP hf = e • 𝟙 _ := by
   let := HasDerivedCategory.standard (AbelianSheaf X.toRingedSpace.carrier)
   let := HasDerivedCategory.standard (AbelianSheaf P.toRingedSpace.carrier)
@@ -240,7 +240,7 @@ theorem deRhamDerivedSectionsPullback_comp_deRhamDerivedSectionsTrace
     inferInstance
   have := isIso_deRhamPushforwardToDerived_of_isAffineHom f (f ≫ sP)
   have key := deRhamAbelianPushforwardMapPlus_comp_deRhamAbelianTraceMapPlus f sP hf e hcomm
-  unfold deRhamDerivedSectionsPullback deRhamDerivedSectionsTrace
+  unfold AlgebraicGeometry.Scheme.Hom.deRhamDerivedSectionsPullback deRhamDerivedSectionsTrace
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc, ← CategoryTheory.Functor.map_comp_assoc,
     IsIso.hom_inv_id, Category.comp_id]
   exact map_comp_eq_nsmul_id _ (map_comp_eq_nsmul_id _ key)
@@ -250,7 +250,7 @@ theorem deRhamCohomologyPullback_comp_deRhamCohomologyTrace
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pushforward f).obj (_root_.SheafOfModules.unit X.ringCatSheaf)) e]
     (hcomm : f ≫ sP = (f ≫ sP) ≫ 𝟙 S) (n : ℤ) :
-    deRhamCohomologyPullback f sP (f ≫ sP) (𝟙 S) hcomm n ≫
+    AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback f sP (f ≫ sP) (𝟙 S) hcomm n ≫
         deRhamCohomologyTrace f sP hf n = e • 𝟙 _ :=
   let := HasDerivedCategory.standard AddCommGrpCat.{u}
   map_comp_eq_nsmul_id _
@@ -265,9 +265,9 @@ pullback of the square `f ≫ sP = (f ≫ sP) ≫ 𝟙 S`. -/
 theorem deRhamCohomologyTrace_deRhamCohomologyPullback
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pushforward f).obj (_root_.SheafOfModules.unit X.ringCatSheaf)) e]
-    (hcomm : f ≫ sP = (f ≫ sP) ≫ 𝟙 S) (n : ℤ) (x : deRhamCohomology sP n) :
+    (hcomm : f ≫ sP = (f ≫ sP) ≫ 𝟙 S) (n : ℤ) (x : AlgebraicGeometry.Scheme.Hom.deRhamCohomology sP n) :
     (deRhamCohomologyTrace f sP hf n).hom
-        ((deRhamCohomologyPullback f sP (f ≫ sP) (𝟙 S) hcomm n).hom x) = e • x :=
+        ((AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback f sP (f ≫ sP) (𝟙 S) hcomm n).hom x) = e • x :=
   ConcreteCategory.congr_hom
     (deRhamCohomologyPullback_comp_deRhamCohomologyTrace f sP hf e hcomm n) x
 
@@ -280,8 +280,8 @@ theorem exists_deRhamCohomologyTrace
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pushforward f).obj (_root_.SheafOfModules.unit X.ringCatSheaf)) e]
     (sX : X ⟶ S) (hcomm : f ≫ sP = sX ≫ 𝟙 S) (n : ℤ) :
-    ∃ Θ : deRhamCohomology sX n ⟶ deRhamCohomology sP n, ∀ x : deRhamCohomology sP n,
-      Θ.hom ((deRhamCohomologyPullback f sP sX (𝟙 S) hcomm n).hom x) = e • x := by
+    ∃ Θ : AlgebraicGeometry.Scheme.Hom.deRhamCohomology sX n ⟶ AlgebraicGeometry.Scheme.Hom.deRhamCohomology sP n, ∀ x : AlgebraicGeometry.Scheme.Hom.deRhamCohomology sP n,
+      Θ.hom ((AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback f sP sX (𝟙 S) hcomm n).hom x) = e • x := by
   obtain rfl : sX = f ≫ sP := (Category.comp_id sX).symm.trans hcomm.symm
   exact ⟨deRhamCohomologyTrace f sP hf n,
     deRhamCohomologyTrace_deRhamCohomologyPullback f sP hf e hcomm n⟩
@@ -295,11 +295,11 @@ theorem exists_deRhamCohomologyTrace
 realizations, which is additive), and `m • z` is the action of the image of `m` in
 `Γ(T, 𝒪_T)`; if that image is a unit, `m • z = 0` forces `z = 0`. -/
 theorem eq_zero_of_nsmul_eq_zero {Y T : Scheme.{u}} (p : Y ⟶ T) (n : ℤ) {m : ℕ}
-    (hm : IsUnit (m : T.sheaf.obj.obj (Opposite.op ⊤))) {z : deRhamCohomology p n}
+    (hm : IsUnit (m : T.sheaf.obj.obj (Opposite.op ⊤))) {z : AlgebraicGeometry.Scheme.Hom.deRhamCohomology p n}
     (hz : m • z = 0) : z = 0 := by
   let φ := AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-    (deRhamAlgebras p) (AlgebraicGeometry.SheafOfModules.deRhamDifferential (deRhamAlgebras p)) n
-  let w : deRhamCohomologyBaseModule p n := φ.hom.hom z
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p) (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) n
+  let w : AlgebraicGeometry.Scheme.Hom.deRhamCohomologyBaseModule p n := φ.hom.hom z
   have hw : w = 0 := hm.smul_eq_zero.mp <| by
     rw [Nat.cast_smul_eq_nsmul]
     exact (map_nsmul φ.hom.hom m z).symm.trans ((congrArg φ.hom.hom hz).trans (map_zero _))
@@ -316,7 +316,7 @@ theorem injective_deRhamCohomologyPullback
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pushforward f).obj (_root_.SheafOfModules.unit X.ringCatSheaf)) e]
     (sX : X ⟶ S) (hcomm : f ≫ sP = sX ≫ 𝟙 S) (he : IsUnit (e : S.sheaf.obj.obj (Opposite.op ⊤)))
-    (n : ℤ) : Function.Injective (deRhamCohomologyPullback f sP sX (𝟙 S) hcomm n).hom := by
+    (n : ℤ) : Function.Injective (AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback f sP sX (𝟙 S) hcomm n).hom := by
   obtain ⟨Θ, hΘ⟩ := exists_deRhamCohomologyTrace f sP hf e sX hcomm n
   refine (injective_iff_map_eq_zero _).2 fun x hx => eq_zero_of_nsmul_eq_zero sP n he ?_
   rw [← hΘ x, hx, map_zero]
@@ -340,7 +340,7 @@ theorem injective_deRhamCohomologyPullback_of_charZero {k : Type u} [Field k] [C
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pushforward f).obj (_root_.SheafOfModules.unit X.ringCatSheaf)) e]
     (sX : X ⟶ Spec (CommRingCat.of k)) (hcomm : f ≫ sP = sX ≫ 𝟙 _) (he : 1 ≤ e) (n : ℤ) :
-    Function.Injective (deRhamCohomologyPullback f sP sX (𝟙 _) hcomm n).hom :=
+    Function.Injective (AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback f sP sX (𝟙 _) hcomm n).hom :=
   injective_deRhamCohomologyPullback f sP hf e sX hcomm
     (isUnit_natCast_spec_globalSections k (Nat.one_le_iff_ne_zero.mp he)) n
 

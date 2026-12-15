@@ -56,15 +56,17 @@ Stacks 01WR.
   sheaf of ideals.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (E : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : E.Contains T) (I : T.IdealSheafData)
+variable (E : BigEtaleSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : E.Contains T) (I : T.IdealSheafData)
   (W : (SmallEtale E T hT)ᵒᵖ)
 
 /-- The Stacks 03DS reading of a section of `ε^*𝓕` over an étale chart as a global section of the
@@ -78,7 +80,7 @@ public noncomputable abbrev chartSectionsIso (F : T.Modules) [F.IsQuasicoherent]
 /-- The map on sections over an étale chart induced by `ε^*` of the inclusion of a sheaf of
 ideals into the structure sheaf. -/
 public noncomputable abbrev associatedIdealSectionsMap :
-    ((associatedModule E T hT).obj I.unitSubmodule.toSheafOfModules).val.presheaf.obj W ⟶
+    ((associatedModule E T hT).obj (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules).val.presheaf.obj W ⟶
       ((associatedModule E T hT).obj (Scheme.unitModule T)).val.presheaf.obj W :=
   ((PresheafOfModules.toPresheaf (structureSheaf E T hT).obj).map
     ((SheafOfModules.forget (structureSheaf E T hT)).map
@@ -91,17 +93,17 @@ global section of `g^*𝒪_T`, under the Stacks 03DS identification
 public theorem exists_associatedModule_map_idealIota_app_eq_iff
     (a : ToType (((associatedModule E T hT).obj (Scheme.unitModule T)).val.presheaf.obj W)) :
     (∃ m, ConcreteCategory.hom (associatedIdealSectionsMap E T hT I W) m = a) ↔
-      ∃ n, ConcreteCategory.hom (Scheme.Modules.Hom.app ((Scheme.Modules.pullback
+      ∃ n, ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pullback
             ((toOver E T hT).obj W.unop).hom).map (Stacks.ClosedSubscheme.idealIota I)) ⊤) n =
         ConcreteCategory.hom
           (chartSectionsIso E T hT W (Scheme.unitModule T)).hom a := by
   have hsq : ∀ m, ConcreteCategory.hom
         (chartSectionsIso E T hT W (Scheme.unitModule T)).hom
         (ConcreteCategory.hom (associatedIdealSectionsMap E T hT I W) m) =
-      ConcreteCategory.hom (Scheme.Modules.Hom.app ((Scheme.Modules.pullback
+      ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pullback
           ((toOver E T hT).obj W.unop).hom).map (Stacks.ClosedSubscheme.idealIota I)) ⊤)
         (ConcreteCategory.hom
-          (chartSectionsIso E T hT W I.unitSubmodule.toSheafOfModules).hom m) := fun m =>
+          (chartSectionsIso E T hT W (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules).hom m) := fun m =>
     ConcreteCategory.congr_hom
       (associatedModulePresheafIso_hom_naturality_module E T hT
         (Stacks.ClosedSubscheme.idealIota I) W) m
@@ -115,15 +117,15 @@ public theorem exists_associatedModule_map_idealIota_app_eq_iff
       fun x => ConcreteCategory.congr_hom
         (chartSectionsIso E T hT W (Scheme.unitModule T)).hom_inv_id x
     have hmn : ∀ x, ConcreteCategory.hom
-          (chartSectionsIso E T hT W I.unitSubmodule.toSheafOfModules).hom
+          (chartSectionsIso E T hT W (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules).hom
           (ConcreteCategory.hom
-            (chartSectionsIso E T hT W I.unitSubmodule.toSheafOfModules).inv x) = x :=
+            (chartSectionsIso E T hT W (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules).inv x) = x :=
       fun x => ConcreteCategory.congr_hom
-        (chartSectionsIso E T hT W I.unitSubmodule.toSheafOfModules).inv_hom_id x
+        (chartSectionsIso E T hT W (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules).inv_hom_id x
     refine ⟨ConcreteCategory.hom
-      (chartSectionsIso E T hT W I.unitSubmodule.toSheafOfModules).inv n, ?_⟩
-    have hboth := ((hsq _).trans (congrArg (ConcreteCategory.hom (Scheme.Modules.Hom.app
-      ((Scheme.Modules.pullback ((toOver E T hT).obj W.unop).hom).map
+      (chartSectionsIso E T hT W (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules).inv n, ?_⟩
+    have hboth := ((hsq _).trans (congrArg (ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((toOver E T hT).obj W.unop).hom).map
         (Stacks.ClosedSubscheme.idealIota I)) ⊤)) (hmn n))).trans hn
     exact (hinj _).symm.trans ((congrArg (ConcreteCategory.hom
       (chartSectionsIso E T hT W (Scheme.unitModule T)).inv) hboth).trans (hinj a))
@@ -135,46 +137,47 @@ sheaf of ideals `I·𝒪_W` of Stacks 01WR. -/
 public theorem exists_associatedModule_map_idealIota_app_eq_iff_mem
     (a : ToType (((associatedModule E T hT).obj (Scheme.unitModule T)).val.presheaf.obj W)) :
     (∃ m, ConcreteCategory.hom (associatedIdealSectionsMap E T hT I W) m = a) ↔
-      ConcreteCategory.hom (Scheme.Modules.Hom.app
+      ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app
           (Scheme.Modules.pullbackUnitIso ((toOver E T hT).obj W.unop).hom).hom ⊤)
         (ConcreteCategory.hom
           (chartSectionsIso E T hT W (Scheme.unitModule T)).hom a) ∈
-        ((I.comap ((toOver E T hT).obj W.unop).hom).unitSubmodule).toSubmodule.obj (op ⊤) := by
-  have hetale : Etale ((toOver E T hT).obj W.unop).hom :=
+        ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I.comap ((toOver E T hT).obj W.unop).hom))).toSubmodule.obj (op ⊤) := by
+  have hetale : AlgebraicGeometry.Etale ((toOver E T hT).obj W.unop).hom :=
     etale_structureMorphism E T hT W.unop
   have hflat : AlgebraicGeometry.Flat ((toOver E T hT).obj W.unop).hom := inferInstance
   rw [exists_associatedModule_map_idealIota_app_eq_iff E T hT I W a,
     ← Stacks.ClosedSubscheme.exists_pullbackIdealMap_app_eq_iff_mem
       ((toOver E T hT).obj W.unop).hom I ⊤ _]
-  have hfac : ∀ n, ConcreteCategory.hom (Scheme.Modules.Hom.app
+  have hfac : ∀ n, ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app
         (Stacks.ClosedSubscheme.pullbackIdealMap ((toOver E T hT).obj W.unop).hom I) ⊤) n =
-      ConcreteCategory.hom (Scheme.Modules.Hom.app
+      ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app
           (Scheme.Modules.pullbackUnitIso ((toOver E T hT).obj W.unop).hom).hom ⊤)
-        (ConcreteCategory.hom (Scheme.Modules.Hom.app ((Scheme.Modules.pullback
+        (ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pullback
           ((toOver E T hT).obj W.unop).hom).map (Stacks.ClosedSubscheme.idealIota I)) ⊤) n) :=
     fun n => ConcreteCategory.congr_hom
-      (Scheme.Modules.Hom.comp_app ((Scheme.Modules.pullback
+      (AlgebraicGeometry.Scheme.Modules.Hom.comp_app ((AlgebraicGeometry.Scheme.Modules.pullback
           ((toOver E T hT).obj W.unop).hom).map (Stacks.ClosedSubscheme.idealIota I))
         (Scheme.Modules.pullbackUnitIso ((toOver E T hT).obj W.unop).hom).hom) n
-  have happ : Scheme.Modules.Hom.app
+  have happ : AlgebraicGeometry.Scheme.Modules.Hom.app
         (Scheme.Modules.pullbackUnitIso ((toOver E T hT).obj W.unop).hom).hom ⊤ ≫
-      Scheme.Modules.Hom.app
+      AlgebraicGeometry.Scheme.Modules.Hom.app
         (Scheme.Modules.pullbackUnitIso ((toOver E T hT).obj W.unop).hom).inv ⊤ = 𝟙 _ := by
-    rw [← Scheme.Modules.Hom.comp_app, Iso.hom_inv_id, Scheme.Modules.Hom.id_app]
-  have hinj : ∀ x, ConcreteCategory.hom (Scheme.Modules.Hom.app
+    rw [← AlgebraicGeometry.Scheme.Modules.Hom.comp_app, Iso.hom_inv_id, AlgebraicGeometry.Scheme.Modules.Hom.id_app]
+  have hinj : ∀ x, ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app
         (Scheme.Modules.pullbackUnitIso ((toOver E T hT).obj W.unop).hom).inv ⊤)
-      (ConcreteCategory.hom (Scheme.Modules.Hom.app
+      (ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app
         (Scheme.Modules.pullbackUnitIso ((toOver E T hT).obj W.unop).hom).hom ⊤) x) = x :=
     fun x => ConcreteCategory.congr_hom happ x
   constructor
   · rintro ⟨n, hn⟩
-    exact ⟨n, (hfac n).trans (congrArg (ConcreteCategory.hom (Scheme.Modules.Hom.app
+    exact ⟨n, (hfac n).trans (congrArg (ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app
       (Scheme.Modules.pullbackUnitIso ((toOver E T hT).obj W.unop).hom).hom ⊤)) hn)⟩
   · rintro ⟨n, hn⟩
-    exact ⟨n, (hinj _).symm.trans ((congrArg (ConcreteCategory.hom (Scheme.Modules.Hom.app
+    exact ⟨n, (hinj _).symm.trans ((congrArg (ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app
       (Scheme.Modules.pullbackUnitIso ((toOver E T hT).obj W.unop).hom).inv ⊤))
       ((hfac n).symm.trans hn)).trans (hinj _))⟩
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

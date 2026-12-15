@@ -41,11 +41,13 @@ to is `A ⧸ p`, which lives in `A`'s universe. The hypothesis reaches it as
 
 @[expose] public section
 
-open IrreducibleClosedsCodim TopologicalSpace
+namespace Stacks
+open IrreducibleClosedsCodim _root_.TopologicalSpace
 
 universe u v
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-! The private `ring_isCatenary_to_catenaryRing` that used to sit here restated
 `Ring.IsCatenary.isCatenaryOrder` of
@@ -165,3 +167,4 @@ theorem quotient_height_eq_of_finite_integral
   simpa [htrdeg, hres] using height_add_trdeg_residue_eq hinj hcat q' Q'
 
 end Ideal
+end Stacks

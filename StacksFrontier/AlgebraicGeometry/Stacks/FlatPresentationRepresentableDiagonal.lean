@@ -51,11 +51,13 @@ is representable by algebraic spaces.
 * [Stacks Project, Tag 05XW](https://stacks.math.columbia.edu/tag/05XW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe w v₁ u₁ u₂
 
@@ -65,38 +67,38 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 𝒯 : Type u₂} [Cate
 /-- The map of `Type w` models of the presheaves of isomorphism classes induced by a functor
 `G` over `𝒞` between two categories fibred in setoids: on classes it is `[x] ↦ [G x]`. -/
 noncomputable def isoClassPresheafModelMap (p : 𝒮 ⥤ 𝒞) (q : 𝒯 ⥤ 𝒞)
-    [p.IsFibered] [q.IsFibered] [p.IsFiberedInSetoids] [q.IsFiberedInSetoids]
-    [FunctorToTypes.Small.{w} p.isoClassPresheaf]
-    [FunctorToTypes.Small.{w} q.isoClassPresheaf]
+    [p.IsFibered] [q.IsFibered] [(IsFiberedInSetoids p)] [(IsFiberedInSetoids q)]
+    [FunctorToTypes.Small.{w} (isoClassPresheaf p)]
+    [FunctorToTypes.Small.{w} (isoClassPresheaf q)]
     {G : 𝒮 ⥤ 𝒯} (hG : G ⋙ q = p) :
     isoClassPresheafModel.{w} p ⟶ isoClassPresheafModel.{w} q where
   app U := ↾fun z => isoClassPresheafModelEquiv.{w} q U
-    ((isoClassMapOfCompEq hG : p.isoClassPresheaf ⟶ q.isoClassPresheaf).app U
+    ((isoClassMapOfCompEq hG : (isoClassPresheaf p) ⟶ (isoClassPresheaf q)).app U
       ((isoClassPresheafModelEquiv.{w} p U).symm z))
   naturality U V f := by
     ext z
     have h₁ : (isoClassPresheafModelEquiv.{w} p V).symm
         ((isoClassPresheafModel.{w} p).map f z)
-        = p.isoClassPresheaf.map f ((isoClassPresheafModelEquiv.{w} p U).symm z) := by
+        = (isoClassPresheaf p).map f ((isoClassPresheafModelEquiv.{w} p U).symm z) := by
       rw [Equiv.symm_apply_eq, isoClassPresheafModelEquiv_naturality.{w} p f,
         Equiv.apply_symm_apply]
     change isoClassPresheafModelEquiv.{w} q V
-        ((isoClassMapOfCompEq hG : p.isoClassPresheaf ⟶ q.isoClassPresheaf).app V
+        ((isoClassMapOfCompEq hG : (isoClassPresheaf p) ⟶ (isoClassPresheaf q)).app V
           ((isoClassPresheafModelEquiv.{w} p V).symm ((isoClassPresheafModel.{w} p).map f z)))
       = (isoClassPresheafModel.{w} q).map f
           (isoClassPresheafModelEquiv.{w} q U
-            ((isoClassMapOfCompEq hG : p.isoClassPresheaf ⟶ q.isoClassPresheaf).app U
+            ((isoClassMapOfCompEq hG : (isoClassPresheaf p) ⟶ (isoClassPresheaf q)).app U
               ((isoClassPresheafModelEquiv.{w} p U).symm z)))
     rw [h₁, ← isoClassPresheafModelEquiv_naturality.{w} q f,
       NatTrans.naturality_apply
-        (isoClassMapOfCompEq hG : p.isoClassPresheaf ⟶ q.isoClassPresheaf) f]
+        (isoClassMapOfCompEq hG : (isoClassPresheaf p) ⟶ (isoClassPresheaf q)) f]
 
 /-- `CategoryTheory.Functor.isoClassPresheafModelMap` sends the model of the class of `x` to
 the model of the class of the image of `x` under the induced functor of fibres. -/
 theorem isoClassPresheafModelMap_app_isoClassMk (p : 𝒮 ⥤ 𝒞) (q : 𝒯 ⥤ 𝒞)
-    [p.IsFibered] [q.IsFibered] [p.IsFiberedInSetoids] [q.IsFiberedInSetoids]
-    [FunctorToTypes.Small.{w} p.isoClassPresheaf]
-    [FunctorToTypes.Small.{w} q.isoClassPresheaf]
+    [p.IsFibered] [q.IsFibered] [(IsFiberedInSetoids p)] [(IsFiberedInSetoids q)]
+    [FunctorToTypes.Small.{w} (isoClassPresheaf p)]
+    [FunctorToTypes.Small.{w} (isoClassPresheaf q)]
     {G : 𝒮 ⥤ 𝒯} (hG : G ⋙ q = p) {U : 𝒞} (x : p.Fiber U) :
     (isoClassPresheafModelMap.{w} p q hG).app (op U)
         (isoClassPresheafModelEquiv.{w} p (op U) (isoClassMk p x))
@@ -105,7 +107,7 @@ theorem isoClassPresheafModelMap_app_isoClassMk (p : 𝒮 ⥤ 𝒞) (q : 𝒯 �
   have h : (isoClassPresheafModelMap.{w} p q hG).app (op U)
       (isoClassPresheafModelEquiv.{w} p (op U) (isoClassMk p x))
       = isoClassPresheafModelEquiv.{w} q (op U)
-        ((isoClassMapOfCompEq hG : p.isoClassPresheaf ⟶ q.isoClassPresheaf).app (op U)
+        ((isoClassMapOfCompEq hG : (isoClassPresheaf p) ⟶ (isoClassPresheaf q)).app (op U)
           (isoClassMk p x)) := by
     simp [isoClassPresheafModelMap]
   rw [h, isoClassMap_app_isoClassMk]
@@ -114,35 +116,36 @@ theorem isoClassPresheafModelMap_app_isoClassMk (p : 𝒮 ⥤ 𝒞) (q : 𝒯 �
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] Space.isFlat_isStableUnderBaseChange
   Space.isLocallyOfFinitePresentation_isStableUnderBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The `Type u` model of the presheaf of isomorphism classes of a stack in setoids over the big
 fppf site of `S` is a sheaf. -/
 theorem isSheaf_isoClassPresheafModel {D : Type (u + 1)} [Category.{u} D]
-    (p : D ⥤ BigFppfOver B S hS) [p.IsFiberedInSetoids]
-    [CategoryTheory.FunctorToTypes.Small.{u} p.isoClassPresheaf]
-    (h : p.IsStackInSetoids (BigFppfOver.topology B S hS)) :
+    (p : D ⥤ BigFppfOver B S hS) [(CategoryTheory.Functor.IsFiberedInSetoids p)]
+    [CategoryTheory.FunctorToTypes.Small.{u} (CategoryTheory.Functor.isoClassPresheaf p)]
+    (h : (CategoryTheory.Functor.IsStackInSetoids p (BigFppfOver.topology B S hS))) :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS)
       (CategoryTheory.Functor.isoClassPresheafModel.{u} p) := by
-  have : (BasedCategory.ofFunctor.{u, u + 1, u, u + 1} p).p.IsFiberedInSetoids :=
-    inferInstanceAs p.IsFiberedInSetoids
-  have : (presheafOfCategories
-      (CategoryTheory.Functor.isoClassPresheafModel.{u} p ⋙ typeToCat)).p.IsFiberedInSets :=
-    PresheafOfCategories.isFiberedInSets_discreteProjection _
-  have h' := (BasedCategory.isStackInSetoids_iff_isSheaf_objPresheaf_of_equivalence
-      (StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence
-        (𝒴 := presheafOfCategories
+  have : (CategoryTheory.Functor.IsFiberedInSetoids (BasedCategory.ofFunctor.{u, u + 1, u, u + 1} p).p) :=
+    inferInstanceAs (CategoryTheory.Functor.IsFiberedInSetoids p)
+  have : (CategoryTheory.Functor.IsFiberedInSets (CategoryTheory.presheafOfCategories
+      (CategoryTheory.Functor.isoClassPresheafModel.{u} p ⋙ typeToCat)).p) :=
+    CategoryTheory.PresheafOfCategories.isFiberedInSets_discreteProjection _
+  have h' := (CategoryTheory.BasedCategory.isStackInSetoids_iff_isSheaf_objPresheaf_of_equivalence
+      (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence
+        (𝒴 := CategoryTheory.presheafOfCategories
           (CategoryTheory.Functor.isoClassPresheafModel.{u} p ⋙ typeToCat))
         (𝒳 := BasedCategory.ofFunctor p) (isoClassEquivalenceOverModel B S hS p))
       (BigFppfOver.topology B S hS)).1 h
   rwa [Presheaf.isSheaf_of_iso_iff
-      (PresheafOfCategories.objPresheafIso
+      (CategoryTheory.PresheafOfCategories.objPresheafIso
         (CategoryTheory.Functor.isoClassPresheafModel.{u} p)),
     isSheaf_iff_isSheaf_of_type, Presieve.isSheaf_comp_uliftFunctor_iff,
     ← isSheaf_iff_isSheaf_of_type] at h'
@@ -164,7 +167,7 @@ abbrev Bootstrap04S6Spaces : Prop :=
             Space.IsLocallyOfFinitePresentation B S hS k.hom) g hg →
         IsAlgebraicSpace B S hS F
 
-variable {𝒰 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒰 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- Let `u : 𝒰 ⟶ 𝒳` be a 1-morphism of categories fibred in groupoids over the
 big fppf site of `S` with `𝒳` a stack, `𝒰` representable by an algebraic space and `u`
@@ -172,7 +175,7 @@ representable by algebraic spaces, surjective, flat and locally of finite presen
 the diagonal of `𝒳` is representable by algebraic spaces. -/
 @[stacks 05XW]
 theorem hasRepresentableDiagonal_of_flatPresentation (u : 𝒰 ⟶ 𝒳)
-    (h𝒳 : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS))
+    (h𝒳 : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)))
     (h𝒰 : IsRepresentableByAlgebraicSpace B S hS 𝒰)
     (hu : IsRepresentableByAlgebraicSpaces B S hS u.hom)
     (hsurj : HasRelativeProperty B S hS (Space.surjectiveMorphismProperty B S hS) u hu)
@@ -196,9 +199,9 @@ theorem hasRepresentableDiagonal_of_flatPresentation (u : 𝒰 ⟶ 𝒳)
       (Space.fppfPrecoverage_le_fpqcPrecoverage B S hS)
   refine hasRepresentableDiagonal_of_hasAlgebraicSpaceSchemePointProducts B S hS 𝒳 ?_
   intro U V x y
-  let 𝒯₁ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  let 𝒯₁ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
     schemeFibredCategory B S hS U
-  let 𝒯₂ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  let 𝒯₂ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
     schemeFibredCategory B S hS V
   let x' : 𝒯₁ ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom x
   let y' : 𝒯₂ ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom y
@@ -215,40 +218,40 @@ theorem hasRepresentableDiagonal_of_flatPresentation (u : 𝒰 ⟶ 𝒳)
     isRepresentableByAlgebraicSpaces_schemePointProductBaseChange B S hS u x' y' hu
   obtain ⟨hRset, hRiso⟩ := (isRepresentableByAlgebraicSpace_iff B S hS
     (schemePointProductBaseChangeSquare B S hS u x' y').pt).1 hℛ
-  have hPstack : (twoFibreProduct B S hS 𝒳 𝒯₁ 𝒯₂ x y).val.p.IsStackInSetoids
-      (BigFppfOver.topology B S hS) :=
-    Functor.isStackInSetoids_twoFibreProduct_of_isStackInSetoids
+  have hPstack : (CategoryTheory.Functor.IsStackInSetoids (twoFibreProduct B S hS 𝒳 𝒯₁ 𝒯₂ x y).val.p
+      (BigFppfOver.topology B S hS)) :=
+    CategoryTheory.Functor.isStackInSetoids_twoFibreProduct_of_isStackInSetoids
       (BigFppfOver.topology B S hS)
       (isStackInSetoids_of_isRepresentableByAlgebraicSpace B S hS 𝒯₁ h𝒯₁)
       (isStackInSetoids_of_isRepresentableByAlgebraicSpace B S hS 𝒯₂ h𝒯₂) h𝒳
-      (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.isFiberedInGroupoids x.w)
-      (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.isFiberedInGroupoids y.w)
-  have hPset : (twoFibreProduct B S hS 𝒳 𝒯₁ 𝒯₂ x y).val.p.IsFiberedInSetoids :=
+      (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.isFiberedInGroupoids x.w)
+      (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.isFiberedInGroupoids y.w)
+  have hPset : (CategoryTheory.Functor.IsFiberedInSetoids (twoFibreProduct B S hS 𝒳 𝒯₁ 𝒯₂ x y).val.p) :=
     ⟨(twoFibreProduct B S hS 𝒳 𝒯₁ 𝒯₂ x y).isFiberedInGroupoids, hPstack.fiber_isThin⟩
   have : (twoFibreProduct B S hS 𝒳 𝒯₁ 𝒯₂ x y).val.p.IsFibered :=
     (twoFibreProduct B S hS 𝒳 𝒯₁ 𝒯₂ x y).isFiberedInGroupoids.isFibered
   have : CategoryTheory.FunctorToTypes.Small.{u}
-      (twoFibreProduct B S hS 𝒳 𝒯₁ 𝒯₂ x y).val.p.isoClassPresheaf :=
+      (CategoryTheory.Functor.isoClassPresheaf (twoFibreProduct B S hS 𝒳 𝒯₁ 𝒯₂ x y).val.p) :=
     small_isoClassPresheaf_twoFibreProduct_schemePoints B S hS U V x y
   have : (schemePointProductBaseChangeSquare B S hS u x' y').pt.val.p.IsFibered :=
     (schemePointProductBaseChangeSquare B S hS u x' y').pt.isFiberedInGroupoids.isFibered
   have : CategoryTheory.FunctorToTypes.Small.{u}
-      (schemePointProductBaseChangeSquare B S hS u x' y').pt.val.p.isoClassPresheaf :=
+      (CategoryTheory.Functor.isoClassPresheaf (schemePointProductBaseChangeSquare B S hS u x' y').pt.val.p) :=
     small_isoClassPresheaf_of_isAlgebraicSpaceIsoClassPresheaf B S hS _ hRiso
   have hRmodel : IsAlgebraicSpace B S hS (CategoryTheory.Functor.isoClassPresheafModel.{u}
       (schemePointProductBaseChangeSquare B S hS u x' y').pt.val.p) :=
     (isAlgebraicSpaceIsoClassPresheaf_iff_isAlgebraicSpace_isoClassPresheafModel B S hS _).1 hRiso
   have hPsheaf := isSheaf_isoClassPresheafModel B S hS
     (twoFibreProduct B S hS 𝒳 𝒯₁ 𝒯₂ x y).val.p hPstack
-  let Pset : CatFiberedInSetoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInSetoids.mk (twoFibreProduct B S hS 𝒳 𝒯₁ 𝒯₂ x y).val hPset
-  let Rset : CatFiberedInSetoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInSetoids.mk
+  let Pset : CategoryTheory.CatFiberedInSetoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInSetoids.mk (twoFibreProduct B S hS 𝒳 𝒯₁ 𝒯₂ x y).val hPset
+  let Rset : CategoryTheory.CatFiberedInSetoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInSetoids.mk
       (schemePointProductBaseChangeSquare B S hS u x' y').pt.val hRset
   let qset : Rset ⟶ Pset := Bicategory.InducedBicategory.mkHom
     (schemePointProductBaseChangeSquare B S hS u x' y').fst.hom
   let a := CategoryTheory.Functor.isoClassPresheafModelMap.{u} Rset.val.p Pset.val.p
-    (CatFiberedInGroupoids.homFunctor_comp_p qset)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p qset)
   have ha : IsoClassCompatible B S hS qset
       (CategoryTheory.Functor.isoClassPresheafModel.{u} Rset.val.p)
       (CategoryTheory.Functor.isoClassPresheafModel.{u} Pset.val.p)
@@ -256,7 +259,7 @@ theorem hasRepresentableDiagonal_of_flatPresentation (u : 𝒰 ⟶ 𝒳)
       (CategoryTheory.Functor.isoClassPresheafModelEquiv.{u} Pset.val.p) a := fun W z =>
     CategoryTheory.Functor.isoClassPresheafModelMap_app_isoClassMk.{u} Rset.val.p Pset.val.p _ z
   have hqrep : IsRepresentableByAlgebraicSpaces B S hS
-      (CatFiberedInSetoids.inclusion.map qset).hom := hq
+      (CategoryTheory.CatFiberedInSetoids.inclusion.map qset).hom := hq
   have harep := (isoClassMap_isRepresentableByAlgebraicSpaces_iff_model.{u, u, u + 1}
     B S hS qset a ha).2 hqrep
   have key : ∀ (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
@@ -272,3 +275,4 @@ theorem hasRepresentableDiagonal_of_flatPresentation (u : 𝒰 ⟶ 𝒳)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

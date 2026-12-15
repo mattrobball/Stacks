@@ -65,7 +65,7 @@ variable {X X' Y Y' : Scheme.{u}} {i : X ⟶ X'} {f : X ⟶ Y} {f' : X' ⟶ Y'} 
 /-- If the square `(i, f, f', j)` is cartesian, `j` is a thickening, `f'` is locally of finite
 type and `f` is unramified, then `f'` is unramified. -/
 theorem IsThickening.unramified_of_isPullback (hj : IsThickening j)
-    (h : IsPullback i f f' j) [LocallyOfFiniteType f'] [Unramified f] : Unramified f' := by
+    (h : IsPullback i f f' j) [LocallyOfFiniteType f'] [AlgebraicGeometry.Unramified f] : AlgebraicGeometry.Unramified f' := by
   have : IsClosedImmersion j := hj.1
   refine AlgebraicGeometry.unramified_of_fibres f' fun y' ↦ ?_
   obtain ⟨y, rfl⟩ := hj.2 y'
@@ -73,9 +73,9 @@ theorem IsThickening.unramified_of_isPullback (hj : IsThickening j)
     isIso_residueFieldMap_of_surjective_stalkMap j y (j.stalkMap_surjective y)
   have hcomm : Y.fromSpecResidueField y ≫ j =
       Spec.map (j.residueFieldMap y) ≫ Y'.fromSpecResidueField (j y) := by simp
-  have hfib : Unramified (f.fiberToSpecResidueField y) := by
-    change Unramified (pullback.snd f (Y.fromSpecResidueField y))
-    exact unramified_isStableUnderBaseChange.of_isPullback
+  have hfib : AlgebraicGeometry.Unramified (f.fiberToSpecResidueField y) := by
+    change AlgebraicGeometry.Unramified (pullback.snd f (Y.fromSpecResidueField y))
+    exact AlgebraicGeometry.unramified_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback f (Y.fromSpecResidueField y)) inferInstance
   have hfiberMap : IsIso (pullback.map f (Y.fromSpecResidueField y) f'
       (Y'.fromSpecResidueField (j y)) i (Spec.map (j.residueFieldMap y)) j h.w.symm hcomm) :=
@@ -84,16 +84,16 @@ theorem IsThickening.unramified_of_isPullback (hj : IsThickening j)
       Arrow.mk (f'.fiberToSpecResidueField (j y)) :=
     Arrow.isoMk (@asIso _ _ _ _ _ hfiberMap)
       (asIso (Spec.map (j.residueFieldMap y))) (pullback.lift_snd _ _ _)
-  have : MorphismProperty.RespectsIso (@Unramified.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Unramified.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  exact (unramified_iff_iso_coproduct_spectra_finite_separable (Y'.residueField (j y))
+  exact (AlgebraicGeometry.unramified_iff_iso_coproduct_spectra_finite_separable (Y'.residueField (j y))
     (f'.fiberToSpecResidueField (j y))).mp
-    ((MorphismProperty.arrow_mk_iso_iff (P := @Unramified.{u}) hiso).1 hfib)
+    ((MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.Unramified.{u}) hiso).1 hfib)
 
 /-- If the square `(i, f, f', j)` is cartesian, `j` is a thickening and `f'` is locally of
 finite type, then `f` is unramified exactly when `f'` is. -/
 theorem IsThickening.unramified_iff_of_isPullback (hj : IsThickening j)
-    (h : IsPullback i f f' j) [LocallyOfFiniteType f'] : Unramified f ↔ Unramified f' :=
+    (h : IsPullback i f f' j) [LocallyOfFiniteType f'] : AlgebraicGeometry.Unramified f ↔ AlgebraicGeometry.Unramified f' :=
   ⟨fun _ ↦ hj.unramified_of_isPullback h,
     fun hf' ↦ AlgebraicGeometry.unramified_isStableUnderBaseChange.of_isPullback h hf'⟩
 
@@ -101,7 +101,7 @@ theorem IsThickening.unramified_iff_of_isPullback (hj : IsThickening j)
 thickenings. -/
 @[stacks 0BPG "unramified"]
 theorem CartesianFiniteTypeMorphism.unramified_iff (S : CartesianFiniteTypeMorphism.{u}) :
-    Unramified S.f ↔ Unramified S.f' :=
+    AlgebraicGeometry.Unramified S.f ↔ AlgebraicGeometry.Unramified S.f' :=
   S.targetThickening.unramified_iff_of_isPullback S.cartesian.flip
 
 end Stacks.Thickenings
@@ -110,16 +110,16 @@ end Stacks.Thickenings
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- Being unramified is invariant under a cartesian morphism of thickenings of algebraic spaces
 whose two component maps are locally of finite type. -/
 @[stacks 0BPJ "unramified"]
-theorem isUnramified_iff_of_cartesianMorphismOfThickenings
-    (T : CartesianLocallyFiniteTypeMorphismOfThickenings B S hS) :
-    IsUnramified B S hS T.f ↔ IsUnramified B S hS T.f' :=
-  holdsOnEveryEtaleChart_iff_of_cartesianMorphismOfThickenings B S hS T _
-    unramified_isEtaleLocalOnSourceAndTarget fun E => E.unramified_iff
+theorem _root_.Stacks.AlgebraicGeometry.Space.isUnramified_iff_of_cartesianMorphismOfThickenings
+    (T : Stacks.AlgebraicGeometry.Space.CartesianLocallyFiniteTypeMorphismOfThickenings B S hS) :
+    Stacks.AlgebraicGeometry.Space.IsUnramified B S hS T.f ↔ Stacks.AlgebraicGeometry.Space.IsUnramified B S hS T.f' :=
+  Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_iff_of_cartesianMorphismOfThickenings B S hS T _
+    Stacks.AlgebraicGeometry.unramified_isEtaleLocalOnSourceAndTarget fun E => E.unramified_iff
 
 end AlgebraicGeometry.Space
 

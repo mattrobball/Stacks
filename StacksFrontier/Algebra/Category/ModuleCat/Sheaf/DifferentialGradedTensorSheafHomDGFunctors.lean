@@ -55,11 +55,13 @@ The ringed site has a single universe `u`, the universe of the hom complexes of
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   {A B : DifferentialGradedAlgebra.{u, u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
@@ -71,8 +73,8 @@ abbrev dgTensorRightData (N : DifferentialGradedBimodule.{u, u, u} A B) :
     TensorFunctorData.{u, u, u, u, u} A B N :=
   letI := X.hasSheafCompose_forget₂_ringCat
   RelativeTensor.tensorFunctorDataDgTensorRight
-    (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)))
-    (B := (B : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))) N
+    (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)))
+    (B := (B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))) N
 
 /-- **`- ⊗_A N` as a functor of differential graded categories**: the functor
 `Mod(A, d) ⥤ Mod(B, d)` of the tensor product with a differential graded `(A, B)`-bimodule `N`,
@@ -115,3 +117,4 @@ def dgTensorRightSheafHomAdjunction (N : DifferentialGradedBimodule.{u, u, u} A 
   tensorSheafHomAdjunction (dgTensorRightData N) (sheafHomFunctorData N)
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

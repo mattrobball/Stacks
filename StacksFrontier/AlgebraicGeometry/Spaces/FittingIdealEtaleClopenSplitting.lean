@@ -57,9 +57,10 @@ formula of Stacks 07ZA finish the computation.
 * [Stacks Project, Tag 07ZA](https://stacks.math.columbia.edu/tag/07ZA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -149,18 +150,18 @@ variable {X W Z : AlgebraicSpaces B S hS} (φ : W ⟶ X) (τ : Z ⟶ X)
 
 /-- The fibre product `W ×_X Z` of two morphisms of algebraic spaces is an algebraic space. -/
 theorem isAlgebraicSpace_pullback_hom :
-    IsAlgebraicSpace B S hS (pullback φ.hom τ.hom) :=
+    IsAlgebraicSpace B S hS (Limits.pullback φ.hom τ.hom) :=
   isAlgebraicSpace_pullback B S hS φ.hom τ.hom W.property Z.property X.property
 
 /-- The open subspace of `W ×_X Z` cut out by an open set `T` of its points, as an algebraic
 space. -/
-abbrev fibrePiece (T : Set (points B S hS (pullback φ.hom τ.hom))) (hT : IsOpen T) :
+abbrev fibrePiece (T : Set (points B S hS (Limits.pullback φ.hom τ.hom))) (hT : IsOpen T) :
     AlgebraicSpaces B S hS :=
   ⟨(openSubspaceOfPoints B S hS _ T).toFunctor,
     (isOpenSubspace_openSubspaceOfPoints B S hS (isAlgebraicSpace_pullback_hom φ τ) T hT).1⟩
 
 /-- The projection to `W` of the open subspace of `W ×_X Z` cut out by an open set of points. -/
-abbrev fibrePieceHom (T : Set (points B S hS (pullback φ.hom τ.hom))) (hT : IsOpen T) :
+abbrev fibrePieceHom (T : Set (points B S hS (Limits.pullback φ.hom τ.hom))) (hT : IsOpen T) :
     fibrePiece φ τ T hT ⟶ W :=
   ObjectProperty.homMk ((openSubspaceOfPoints B S hS _ T).ι ≫ pullback.fst φ.hom τ.hom)
 
@@ -177,7 +178,7 @@ variable {X W Z : AlgebraicSpaces B S hS} (φ : W ⟶ X)
 /-- Over an étale chart `V` of `W`, the canonical morphism from the chart `V ×_X Z` of `Z` to the
 fibre product `W ×_X Z`. -/
 noncomputable def chartToFibre :
-    yoneda.obj (hτ.pullback (V.obj.hom ≫ φ.hom)) ⟶ pullback φ.hom τ.hom :=
+    yoneda.obj (hτ.pullback (V.obj.hom ≫ φ.hom)) ⟶ Limits.pullback φ.hom τ.hom :=
   pullback.lift (yoneda.map (hτ.snd (V.obj.hom ≫ φ.hom)) ≫ V.obj.hom)
     (hτ.fst (V.obj.hom ≫ φ.hom)) (by rw [hτ.w, Category.assoc])
 
@@ -205,7 +206,7 @@ theorem isPullback_chartToFibre :
   rw [chartToFibre_snd]
   exact hτ.isPullback (V.obj.hom ≫ φ.hom)
 
-variable (T : Set (points B S hS (pullback φ.hom τ.hom))) (hT : IsOpen T)
+variable (T : Set (points B S hS (Limits.pullback φ.hom τ.hom))) (hT : IsOpen T)
   (hk : yoneda.relativelyRepresentable (fibrePieceHom φ τ T hT).hom)
 
 /-- Over an étale chart `V` of `W`, the morphism from the chart `V ×_W P_T` of the piece `P_T` of
@@ -284,7 +285,7 @@ section Split
 variable {X W Z : AlgebraicSpaces B S hS} (φ : W ⟶ X)
   (τ : Z ⟶ X) (hτ : yoneda.relativelyRepresentable τ.hom)
   (V : SmallEtale B S hS W.obj)
-  (T : Set (points B S hS (pullback φ.hom τ.hom))) (hT : IsClopen T)
+  (T : Set (points B S hS (Limits.pullback φ.hom τ.hom))) (hT : IsClopen T)
   (hk₁ : yoneda.relativelyRepresentable (fibrePieceHom φ τ T hT.isOpen).hom)
   (hk₂ : yoneda.relativelyRepresentable (fibrePieceHom φ τ Tᶜ hT.isClosed.isOpen_compl).hom)
 
@@ -378,11 +379,11 @@ theorem isCartesianOnAffineCharts_finiteDirectImageUnit (f : Z ⟶ X)
     IsCartesianOnAffineCharts (finiteDirectImageUnit f hf) :=
   isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property _
     (isQuasicoherentOnSite_smallBaseChangeModulePushforward B S hS f hf _
-      (SheafOfModules.isQuasicoherentOnSite_unit _))
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _))
 
 variable (φ : W ⟶ X) (hφ : IsEtale B S hS φ.hom) (hrep : yoneda.relativelyRepresentable φ.hom)
   (τ : Z ⟶ X) (hτ : IsFinite B S hS τ.hom)
-  (T : Set (points B S hS (pullback φ.hom τ.hom))) (hT : IsClopen T)
+  (T : Set (points B S hS (Limits.pullback φ.hom τ.hom))) (hT : IsClopen T)
   (he₁ : IsClosedImmersion B S hS (fibrePieceHom φ τ T hT.isOpen).hom)
   (he₂ : IsFinite B S hS (fibrePieceHom φ τ Tᶜ hT.isClosed.isOpen_compl).hom)
 
@@ -463,3 +464,4 @@ end Fitting
 end AlgebraicGeometry.Space
 
 end
+end Stacks

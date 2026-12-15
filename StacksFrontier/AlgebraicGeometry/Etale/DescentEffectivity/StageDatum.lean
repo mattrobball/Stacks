@@ -44,29 +44,31 @@ projections of the base changes it is iterated from.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Morphisms into an iterated base change -/
 
 /-- Cancelling the inverse of an isomorphism of an over category against an equation between
 composites of the first components. -/
-lemma overIso_inv_left_comp {C : Scheme.{u}} {A B : Over C} (ξ : A ≅ B) {Z : Scheme.{u}}
+lemma overIso_inv_left_comp {C : AlgebraicGeometry.Scheme.{u}} {A B : Over C} (ξ : A ≅ B) {Z : AlgebraicGeometry.Scheme.{u}}
     {g : B.left ⟶ Z} {h : A.left ⟶ Z} (hgh : ξ.hom.left ≫ g = h) : ξ.inv.left ≫ h = g := by
   rw [← hgh, ← Category.assoc, ← Over.comp_left, ξ.inv_hom_id, Over.id_left, Category.id_comp]
 
 /-- A morphism into a base change lies over the base, read through the second projection. -/
-private lemma left_comp_pullback_snd_eq_hom {T S : Scheme.{u}} {r : S ⟶ T} {W : Over T}
+private lemma left_comp_pullback_snd_eq_hom {T S : AlgebraicGeometry.Scheme.{u}} {r : S ⟶ T} {W : Over T}
     {A : Over S} (m : A ⟶ (Over.pullback r).obj W) : m.left ≫ pullback.snd W.hom r = A.hom := by
   simpa only [Over.pullback_obj_hom] using Over.w m
 
 /-- The first projection of a morphism into a twice-iterated base change lies over the base. -/
-lemma overPullback_comp_fst_comp_hom {T S S' : Scheme.{u}} (p : S ⟶ T) (q : S' ⟶ S) (W : Over T)
+lemma overPullback_comp_fst_comp_hom {T S S' : AlgebraicGeometry.Scheme.{u}} (p : S ⟶ T) (q : S' ⟶ S) (W : Over T)
     {A : Over S'} (m : A ⟶ (Over.pullback q).obj ((Over.pullback p).obj W)) :
     m.left ≫ pullback.fst ((Over.pullback p).obj W).hom q ≫ pullback.snd W.hom p =
       A.hom ≫ q := by
@@ -77,7 +79,7 @@ lemma overPullback_comp_fst_comp_hom {T S S' : Scheme.{u}} (p : S ⟶ T) (q : S'
 
 /-- A morphism into a twice-iterated base change is determined by the composite of the two first
 projections. -/
-lemma overPullback_comp_hom_ext {T S S' : Scheme.{u}} {p : S ⟶ T} {q : S' ⟶ S} {W : Over T}
+lemma overPullback_comp_hom_ext {T S S' : AlgebraicGeometry.Scheme.{u}} {p : S ⟶ T} {q : S' ⟶ S} {W : Over T}
     {A : Over S'} {m n : A ⟶ (Over.pullback q).obj ((Over.pullback p).obj W)}
     (h : m.left ≫ pullback.fst ((Over.pullback p).obj W).hom q ≫ pullback.fst W.hom p =
       n.left ≫ pullback.fst ((Over.pullback p).obj W).hom q ≫ pullback.fst W.hom p) :
@@ -90,7 +92,7 @@ lemma overPullback_comp_hom_ext {T S S' : Scheme.{u}} {p : S ⟶ T} {q : S' ⟶ 
 
 /-- The second of the three first projections of a morphism into a thrice-iterated base change
 lies over the base. -/
-lemma overPullback_comp₃_fst_comp_hom {T₀ T S S' : Scheme.{u}} (o : T ⟶ T₀) (p : S ⟶ T)
+lemma overPullback_comp₃_fst_comp_hom {T₀ T S S' : AlgebraicGeometry.Scheme.{u}} (o : T ⟶ T₀) (p : S ⟶ T)
     (q : S' ⟶ S) (W : Over T₀) {A : Over S'}
     (m : A ⟶ (Over.pullback q).obj ((Over.pullback p).obj ((Over.pullback o).obj W))) :
     m.left ≫ pullback.fst ((Over.pullback p).obj ((Over.pullback o).obj W)).hom q ≫
@@ -103,7 +105,7 @@ lemma overPullback_comp₃_fst_comp_hom {T₀ T S S' : Scheme.{u}} (o : T ⟶ T�
 
 /-- A morphism into a thrice-iterated base change is determined by the composite of the three first
 projections. -/
-lemma overPullback_comp₃_hom_ext {T₀ T S S' : Scheme.{u}} {o : T ⟶ T₀} {p : S ⟶ T} {q : S' ⟶ S}
+lemma overPullback_comp₃_hom_ext {T₀ T S S' : AlgebraicGeometry.Scheme.{u}} {o : T ⟶ T₀} {p : S ⟶ T} {q : S' ⟶ S}
     {W : Over T₀} {A : Over S'}
     {m n : A ⟶ (Over.pullback q).obj ((Over.pullback p).obj ((Over.pullback o).obj W))}
     (h : m.left ≫ pullback.fst ((Over.pullback p).obj ((Over.pullback o).obj W)).hom q ≫
@@ -129,14 +131,14 @@ comparison morphism `W ⟶ V` is equivariant for the two actions that
 
 /-- The comparison morphism `W ⟶ V` of a model lies over the base. -/
 @[reassoc]
-lemma modelComparison_comp_hom {T₀ T : Scheme.{u}} (r : T ⟶ T₀) (V : Over T₀) (W : Over T)
+lemma modelComparison_comp_hom {T₀ T : AlgebraicGeometry.Scheme.{u}} (r : T ⟶ T₀) (V : Over T₀) (W : Over T)
     (e : W ≅ (Over.pullback r).obj V) :
     e.hom.left ≫ pullback.fst V.hom r ≫ V.hom = W.hom ≫ r := by
   rw [pullback.condition, ← Category.assoc, left_comp_pullback_snd_eq_hom e.hom]
 
 /-- The universal pair of a point of the modelled scheme and a point of its base lying over one
 point of `B` lies, after comparison with the model, over one point of `B₀`. -/
-lemma modelComparison_universal_cond {T₀ B₀ T B : Scheme.{u}} (a : T₀ ⟶ B₀) (b : T ⟶ B)
+lemma modelComparison_universal_cond {T₀ B₀ T B : AlgebraicGeometry.Scheme.{u}} (a : T₀ ⟶ B₀) (b : T ⟶ B)
     (r : T ⟶ T₀) (s : B ⟶ B₀) (comm : r ≫ a = b ≫ s) (V : Over T₀) (W : Over T)
     (e : W ≅ (Over.pullback r).obj V) :
     (pullback.fst (W.hom ≫ b) b ≫ e.hom.left ≫ pullback.fst V.hom r) ≫ V.hom ≫ a =
@@ -149,9 +151,9 @@ lemma modelComparison_universal_cond {T₀ B₀ T B : Scheme.{u}} (a : T₀ ⟶ 
 /-- The comparison with a model is equivariant at the universal pair of points: acting with the
 gluing isomorphism of the modelled scheme and then comparing with the model is comparing with the
 model and then acting with the model's gluing isomorphism. -/
-lemma actPullback_modelComparison_universal {T₀ B₀ T B : Scheme.{u}} (a : T₀ ⟶ B₀) (b : T ⟶ B)
+lemma actPullback_modelComparison_universal {T₀ B₀ T B : AlgebraicGeometry.Scheme.{u}} (a : T₀ ⟶ B₀) (b : T ⟶ B)
     (r : T ⟶ T₀) (s : B ⟶ B₀) (comm : r ≫ a = b ≫ s) (V : Over T₀) (W : Over T)
-    (e : W ≅ (Over.pullback r).obj V) (q : pullback b b ⟶ pullback a a)
+    (e : W ≅ (Over.pullback r).obj V) (q : Limits.pullback b b ⟶ Limits.pullback a a)
     (hqfst : q ≫ pullback.fst a a = pullback.fst b b ≫ r)
     (hqsnd : q ≫ pullback.snd a a = pullback.snd b b ≫ r)
     (ψ : (Over.pullback (pullback.fst a a)).obj V ≅ (Over.pullback (pullback.snd a a)).obj V)
@@ -230,9 +232,9 @@ lemma actPullback_modelComparison_universal {T₀ B₀ T B : Scheme.{u}} (a : T�
   rw [← reassoc_of% hpt, hmfst, reassoc_of% hΓ]
 
 /-- The comparison with a model is equivariant, at an arbitrary pair of points. -/
-lemma actPullback_modelComparison {T₀ B₀ T B : Scheme.{u}} (a : T₀ ⟶ B₀) (b : T ⟶ B)
+lemma actPullback_modelComparison {T₀ B₀ T B : AlgebraicGeometry.Scheme.{u}} (a : T₀ ⟶ B₀) (b : T ⟶ B)
     (r : T ⟶ T₀) (s : B ⟶ B₀) (comm : r ≫ a = b ≫ s) (V : Over T₀) (W : Over T)
-    (e : W ≅ (Over.pullback r).obj V) (q : pullback b b ⟶ pullback a a)
+    (e : W ≅ (Over.pullback r).obj V) (q : Limits.pullback b b ⟶ Limits.pullback a a)
     (hqfst : q ≫ pullback.fst a a = pullback.fst b b ≫ r)
     (hqsnd : q ≫ pullback.snd a a = pullback.snd b b ≫ r)
     (ψ : (Over.pullback (pullback.fst a a)).obj V ≅ (Over.pullback (pullback.snd a a)).obj V)
@@ -252,7 +254,7 @@ lemma actPullback_modelComparison {T₀ B₀ T B : Scheme.{u}} (a : T₀ ⟶ B�
     (hm : (Over.pullback q).map ψ.hom =
       Lfst.hom ≫ (Over.pullback (pullback.fst b b)).map e.inv ≫ χ.hom ≫
         (Over.pullback (pullback.snd b b)).map e.hom ≫ Lsnd.inv)
-    {Z : Scheme.{u}} (v : Z ⟶ W.left) (x : Z ⟶ T) (hvx : v ≫ W.hom ≫ b = x ≫ b)
+    {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ W.left) (x : Z ⟶ T) (hvx : v ≫ W.hom ≫ b = x ≫ b)
     (hvx' : (v ≫ e.hom.left ≫ pullback.fst V.hom r) ≫ V.hom ≫ a = (x ≫ r) ≫ a) :
     DescentDatum.actPullback V (DescentDatum.pullbackIsoOfBaseChangeIso a V ψ).hom
         (v ≫ e.hom.left ≫ pullback.fst V.hom r) (x ≫ r) hvx' =
@@ -283,20 +285,20 @@ lemma actPullback_modelComparison {T₀ B₀ T B : Scheme.{u}} (a : T₀ ⟶ B�
 equivariant: a generalized point of the base change of `V` along the first projection of
 `T₀ ×_{B₀} T₀ ×_{B₀} T₀`, whose three components come from a point of the corresponding scheme for
 `W` through `ε`, is acted on the same way on either side. -/
-lemma triAct_comp_comparison {T₀ B₀ T B : Scheme.{u}} (a : T₀ ⟶ B₀) (b : T ⟶ B) (r : T ⟶ T₀)
+lemma triAct_comp_comparison {T₀ B₀ T B : AlgebraicGeometry.Scheme.{u}} (a : T₀ ⟶ B₀) (b : T ⟶ B) (r : T ⟶ T₀)
     (s : B ⟶ B₀) (comm : r ≫ a = b ≫ s) (V : Over T₀) (W : Over T) (ε : W.left ⟶ V.left)
     (hε : ε ≫ V.hom = W.hom ≫ r)
-    (τ : pullback (V.hom ≫ a) a ⟶ pullback a (V.hom ≫ a))
+    (τ : Limits.pullback (V.hom ≫ a) a ⟶ Limits.pullback a (V.hom ≫ a))
     (hτ : τ ≫ pullback.snd a (V.hom ≫ a) ≫ V.hom = pullback.snd (V.hom ≫ a) a)
-    (ι : pullback (W.hom ≫ b) b ⟶ pullback b (W.hom ≫ b))
+    (ι : Limits.pullback (W.hom ≫ b) b ⟶ Limits.pullback b (W.hom ≫ b))
     (hι : ι ≫ pullback.snd b (W.hom ≫ b) ≫ W.hom = pullback.snd (W.hom ≫ b) b)
-    (hequiv : ∀ {Y : Scheme.{u}} (v : Y ⟶ W.left) (x : Y ⟶ T)
+    (hequiv : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (v : Y ⟶ W.left) (x : Y ⟶ T)
       (hvx : v ≫ W.hom ≫ b = x ≫ b)
       (hvx' : (v ≫ ε) ≫ V.hom ≫ a = (x ≫ r) ≫ a),
       DescentDatum.actPullback V τ (v ≫ ε) (x ≫ r) hvx' =
         DescentDatum.actPullback W ι v x hvx ≫ ε)
-    {Z : Scheme.{u}} (G : Z ⟶ pullback V.hom (DescentDatum.tripleBaseFst a))
-    (H : Z ⟶ pullback W.hom (DescentDatum.tripleBaseFst b))
+    {Z : AlgebraicGeometry.Scheme.{u}} (G : Z ⟶ Limits.pullback V.hom (DescentDatum.tripleBaseFst a))
+    (H : Z ⟶ Limits.pullback W.hom (DescentDatum.tripleBaseFst b))
     (v : Z ⟶ W.left) (x y : Z ⟶ T)
     (hHv : H ≫ pullback.fst W.hom (DescentDatum.tripleBaseFst b) = v)
     (hHx : H ≫ pullback.snd W.hom (DescentDatum.tripleBaseFst b) ≫
@@ -334,7 +336,7 @@ lemma triAct_comp_comparison {T₀ B₀ T B : Scheme.{u}} (a : T₀ ⟶ B₀) (b
 
 namespace LimitDatum
 
-variable {I : Type u} [Category.{u} I] {𝒳 𝒮 : I ⥤ Scheme.{u}} (φ : 𝒳 ⟶ 𝒮)
+variable {I : Type u} [Category.{u} I] {𝒳 𝒮 : I ⥤ AlgebraicGeometry.Scheme.{u}} (φ : 𝒳 ⟶ 𝒮)
   {cX : Cone 𝒳} {cS : Cone 𝒮} (f : cX.pt ⟶ cS.pt)
   (hf : ∀ i, cX.π.app i ≫ φ.app i = f ≫ cS.π.app i)
 
@@ -541,7 +543,7 @@ lemma isStageModel_reindex (D : DescentDatum f) {i : I} (V : Over (𝒳.obj i))
 
 /-- A descent datum whose underlying scheme is of finite presentation has a model at some stage. -/
 theorem exists_stageModel [IsCofiltered I] [EssentiallySmall.{u} I]
-    [∀ i, IsAffine (𝒳.obj i)] [∀ i, IsAffine (𝒮.obj i)]
+    [∀ i, AlgebraicGeometry.IsAffine (𝒳.obj i)] [∀ i, AlgebraicGeometry.IsAffine (𝒮.obj i)]
     (hX : IsLimit cX) (hS : IsLimit cS) (D : DescentDatum f)
     (hD : FinitePresentation D.over.hom) :
     ∃ (i : I) (V : Over (𝒳.obj i))
@@ -549,12 +551,12 @@ theorem exists_stageModel [IsCofiltered I] [EssentiallySmall.{u} I]
         (Over.pullback (pullback.snd (φ.app i) (φ.app i))).obj V)
       (e : D.over ≅ (Over.pullback (cX.π.app i)).obj V),
       FinitePresentation V.hom ∧ IsStageModel φ f hf D i V ψ e := by
-  have {i j : I} (m : i ⟶ j) : IsAffineHom (𝒳.map m) := inferInstance
+  have {i j : I} (m : i ⟶ j) : AlgebraicGeometry.IsAffineHom (𝒳.map m) := inferInstance
   have (i : I) : CompactSpace (𝒳.obj i) := inferInstance
   have (i : I) : QuasiSeparatedSpace (𝒳.obj i) := inferInstance
   obtain ⟨i₀, V₀, hV₀, ⟨e₀⟩⟩ :=
     LimitFPObjectDescent.exists_model_of_finitePresentation 𝒳 cX hX D.over hD
-  have {i j : I} (m : i ⟶ j) : IsAffineHom ((sqDiagram φ).map m) := inferInstance
+  have {i j : I} (m : i ⟶ j) : AlgebraicGeometry.IsAffineHom ((sqDiagram φ).map m) := inferInstance
   have (i : I) : CompactSpace ((sqDiagram φ).obj i) := inferInstance
   have (i : I) : QuasiSeparatedSpace ((sqDiagram φ).obj i) := inferInstance
   obtain ⟨j, m, χ, α, β, hα, hβ, hcomm⟩ :=
@@ -601,7 +603,7 @@ lemma actPullback_stageComparison_universal (hm : IsStageModel φ f hf D i V ψ 
 
 /-- The comparison with a stage model is equivariant, at an arbitrary pair of points. -/
 lemma actPullback_stageComparison (hm : IsStageModel φ f hf D i V ψ e)
-    {Z : Scheme.{u}} (v : Z ⟶ D.over.left) (x : Z ⟶ cX.pt)
+    {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ D.over.left) (x : Z ⟶ cX.pt)
     (hvx : v ≫ D.over.hom ≫ f = x ≫ f)
     (hvx' : (v ≫ e.hom.left ≫ pullback.fst V.hom (cX.π.app i)) ≫ V.hom ≫ φ.app i =
       (x ≫ cX.π.app i) ≫ φ.app i) :
@@ -624,3 +626,4 @@ end LimitDatum
 end AlgebraicGeometry
 
 end
+end Stacks

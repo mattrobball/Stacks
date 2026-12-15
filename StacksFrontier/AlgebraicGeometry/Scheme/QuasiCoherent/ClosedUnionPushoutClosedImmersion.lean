@@ -39,6 +39,7 @@ immersion into the ambient scheme, which is a monomorphism.
 * [Stacks Project, Tag 0C4J](https://stacks.math.columbia.edu/tag/0C4J)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -46,6 +47,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The source of a closed immersion is canonically isomorphic, over the target, to the closed
 subscheme cut out by its sheaf of ideals.**
@@ -53,25 +55,25 @@ subscheme cut out by its sheaf of ideals.**
 The isomorphism is the universal property of the closed immersion `K.subschemeι` applied to `j`,
 which is an isomorphism because the two have the same sheaf of ideals,
 `AlgebraicGeometry.IsClosedImmersion.isIso_lift`. -/
-noncomputable def kerIsoSubscheme {R V : Scheme.{u}} (j : R ⟶ V) [IsClosedImmersion j]
+noncomputable def kerIsoSubscheme {R V : AlgebraicGeometry.Scheme.{u}} (j : R ⟶ V) [AlgebraicGeometry.IsClosedImmersion j]
     (K : V.IdealSheafData) (h : j.ker = K) : R ≅ K.subscheme :=
   haveI hle : K.subschemeι.ker = j.ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι, h]
-  haveI : IsIso (IsClosedImmersion.lift K.subschemeι j hle.le) :=
-    IsClosedImmersion.isIso_lift _ _ hle
-  asIso (IsClosedImmersion.lift K.subschemeι j hle.le)
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, h]
+  haveI : IsIso (AlgebraicGeometry.IsClosedImmersion.lift K.subschemeι j hle.le) :=
+    AlgebraicGeometry.IsClosedImmersion.isIso_lift _ _ hle
+  asIso (AlgebraicGeometry.IsClosedImmersion.lift K.subschemeι j hle.le)
 
 /-- `AlgebraicGeometry.kerIsoSubscheme` is an isomorphism over the ambient scheme. -/
 @[reassoc (attr := simp)]
-theorem kerIsoSubscheme_hom_subschemeι {R V : Scheme.{u}} (j : R ⟶ V) [IsClosedImmersion j]
+theorem kerIsoSubscheme_hom_subschemeι {R V : AlgebraicGeometry.Scheme.{u}} (j : R ⟶ V) [AlgebraicGeometry.IsClosedImmersion j]
     (K : V.IdealSheafData) (h : j.ker = K) :
     (kerIsoSubscheme j K h).hom ≫ K.subschemeι = j :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 /-- The inverse of `AlgebraicGeometry.kerIsoSubscheme` carries the given closed immersion to the
 inclusion of the closed subscheme cut out by its sheaf of ideals. -/
 @[reassoc (attr := simp)]
-theorem kerIsoSubscheme_inv_comp {R V : Scheme.{u}} (j : R ⟶ V) [IsClosedImmersion j]
+theorem kerIsoSubscheme_inv_comp {R V : AlgebraicGeometry.Scheme.{u}} (j : R ⟶ V) [AlgebraicGeometry.IsClosedImmersion j]
     (K : V.IdealSheafData) (h : j.ker = K) :
     (kerIsoSubscheme j K h).inv ≫ j = K.subschemeι :=
   (Iso.inv_comp_eq _).2 (kerIsoSubscheme_hom_subschemeι j K h).symm
@@ -85,9 +87,9 @@ intersection.
 
 This is `AlgebraicGeometry.Scheme.IdealSheafData.isPushout_subscheme_inf` transported along the
 four isomorphisms `AlgebraicGeometry.kerIsoSubscheme`. -/
-theorem isPushout_of_ker_eq_inf {V R₁ R₂ R₃ R₄ : Scheme.{u}}
+theorem isPushout_of_ker_eq_inf {V R₁ R₂ R₃ R₄ : AlgebraicGeometry.Scheme.{u}}
     (j₁ : R₁ ⟶ V) (j₂ : R₂ ⟶ V) (j₃ : R₃ ⟶ V) (j₄ : R₄ ⟶ V)
-    [IsClosedImmersion j₁] [IsClosedImmersion j₂] [IsClosedImmersion j₃] [IsClosedImmersion j₄]
+    [AlgebraicGeometry.IsClosedImmersion j₁] [AlgebraicGeometry.IsClosedImmersion j₂] [AlgebraicGeometry.IsClosedImmersion j₃] [AlgebraicGeometry.IsClosedImmersion j₄]
     (a₁ : R₃ ⟶ R₁) (a₂ : R₃ ⟶ R₂) (b₁ : R₁ ⟶ R₄) (b₂ : R₂ ⟶ R₄)
     (ha₁ : a₁ ≫ j₁ = j₃) (ha₂ : a₂ ≫ j₂ = j₃) (hb₁ : b₁ ≫ j₄ = j₁) (hb₂ : b₂ ≫ j₄ = j₂)
     (h₃ : j₃.ker = j₁.ker ⊔ j₂.ker) (h₄ : j₄.ker = j₁.ker ⊓ j₂.ker) :
@@ -104,3 +106,4 @@ theorem isPushout_of_ker_eq_inf {V R₁ R₂ R₃ R₄ : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

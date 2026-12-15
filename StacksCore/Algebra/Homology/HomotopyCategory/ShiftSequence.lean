@@ -36,6 +36,7 @@ and the witness for the shifted sequence is `(-1)^k` times the witness for the o
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Category Limits ComplexShape HomologicalComplex
 
 universe v u
@@ -49,6 +50,7 @@ on homology by an isomorphism of short complexes whose middle component is unsig
   CochainComplex.ShiftSequence.shiftIso_hom_app
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -97,7 +99,7 @@ lemma liftCycles_homologyπ_shiftIso_hom_app (K : CochainComplex C ℤ) {A : C} 
       K.liftCycles (f ≫ (K.shiftFunctorObjXIso n i i' (by lia)).hom) j' hj' hf' ≫
         K.homologyπ i' := by
   rw [K.liftCycles_shift_homologyπ_assoc f j hj hf i' hi' j' hj', Iso.inv_hom_id_app]
-  simp [homologyFunctor_shift]
+  simp [_root_.CochainComplex.homologyFunctor_shift]
 
 /-- `ShortComplex.ShortExact.δ_eq` for `S`, read off from witnesses living on the shifted sequence
 `S⟦k⟧`: transporting the witnesses of `δ` for `S⟦k⟧` gives witnesses of `δ` for `S`, except that
@@ -114,14 +116,14 @@ private lemma δ_eq_of_shift (S : ShortComplex (CochainComplex C ℤ)) (hS : S.S
     (hx₁z : x₁ ≫ (S.X₁⟦k⟧).d j (j + 1) = 0) :
     S.X₃.liftCycles (x₃ ≫ (S.X₃.shiftFunctorObjXIso k i (i + k) rfl).hom) (j + k)
           ((up ℤ).next_eq' hij')
-          (S.X₃.d_shift_transport_eq_zero k i j (i + k) (j + k) rfl rfl x₃ hx₃) ≫
+          ((Stacks.CochainComplex.d_shift_transport_eq_zero S.X₃ k i j (i + k) (j + k) rfl rfl x₃ hx₃)) ≫
         S.X₃.homologyπ (i + k) ≫ hS.δ (i + k) (j + k) hij' =
       k.negOnePow • (S.X₁.liftCycles (x₁ ≫ (S.X₁.shiftFunctorObjXIso k j (j + k) rfl).hom)
             (j + k + 1) (by simp)
-            (S.X₁.d_shift_transport_eq_zero k j (j + 1) (j + k) (j + k + 1) rfl (by lia)
-              x₁ hx₁z) ≫
+            ((Stacks.CochainComplex.d_shift_transport_eq_zero S.X₁ k j (j + 1) (j + k) (j + k + 1) rfl (by lia)
+              x₁ hx₁z)) ≫
           S.X₁.homologyπ (j + k)) := by
-  have hz := S.X₁.d_shift_transport_eq_zero k j (j + 1) (j + k) (j + k + 1) rfl (by lia) x₁ hx₁z
+  have hz := (Stacks.CochainComplex.d_shift_transport_eq_zero S.X₁ k j (j + 1) (j + k) (j + k + 1) rfl (by lia) x₁ hx₁z)
   have hx₂' : (x₂ ≫ (S.X₂.shiftFunctorObjXIso k i (i + k) rfl).hom) ≫ S.g.f (i + k)
       = x₃ ≫ (S.X₃.shiftFunctorObjXIso k i (i + k) rfl).hom := by
     rw [map_shift_transport S.g k i (i + k) rfl, hx₂]
@@ -182,15 +184,15 @@ theorem shiftIso_hom_app_comp_δ (S : ShortComplex (CochainComplex C ℤ)) (hS :
   rw [← hlift]
   simp only [Linear.comp_units_smul, Category.assoc]
   rw [-- left: move the class down to `S.X₃`, then read off `δ` of `S` — and with it the sign
-    S.X₃.liftCycles_homologyπ_shiftIso_hom_app_assoc x₃ j ((up ℤ).next_eq' hij) hx₃ (i + k) hi'
+    (liftCycles_homologyπ_shiftIso_hom_app_assoc S.X₃ x₃ j ((up ℤ).next_eq' hij) hx₃ (i + k) hi'
       (j + k) ((up ℤ).next_eq' hij')
-      (S.X₃.d_shift_transport_eq_zero k i j (i + k) (j + k) rfl rfl x₃ hx₃),
+      ((Stacks.CochainComplex.d_shift_transport_eq_zero S.X₃ k i j (i + k) (j + k) rfl rfl x₃ hx₃))),
     δ_eq_of_shift S hS k i j hij' x₃ hx₃ x₂ hx₂.symm x₁ hx₁ hx₁z,
     -- right: read off `δ` of `S⟦k⟧`, then move the class down to `S.X₁`
-    reassoc_of% (dsimp% hS'.δ_eq i j hij x₃ hx₃ x₂ hx₂.symm x₁ hx₁ (j + 1) (next ℤ j)),
-    S.X₁.liftCycles_homologyπ_shiftIso_hom_app x₁ (j + 1) (next ℤ j) hx₁z (j + k) hj' (j + k + 1)
-      (next ℤ (j + k)) (S.X₁.d_shift_transport_eq_zero k j (j + 1) (j + k) (j + k + 1) rfl (by lia)
-        x₁ hx₁z)]
+    reassoc_of% (dsimp% hS'.δ_eq i j hij x₃ hx₃ x₂ hx₂.symm x₁ hx₁ (j + 1) (_root_.CochainComplex.next ℤ j)),
+    (Stacks.CochainComplex.liftCycles_homologyπ_shiftIso_hom_app S.X₁ x₁ (j + 1) (_root_.CochainComplex.next ℤ j) hx₁z (j + k) hj' (j + k + 1)
+      (_root_.CochainComplex.next ℤ (j + k)) ((Stacks.CochainComplex.d_shift_transport_eq_zero S.X₁ k j (j + 1) (j + k) (j + k + 1) rfl (by lia)
+        x₁ hx₁z)))]
 
 /-- **Stacks 0117**, third clause, with the short exactness of the shifted sequence produced
 internally rather than assumed. -/
@@ -205,3 +207,4 @@ lemma shiftIso_hom_app_comp_δ' (S : ShortComplex (CochainComplex C ℤ)) (hS : 
   shiftIso_hom_app_comp_δ S hS k i j i' j' hij hij' hi' hj' _
 
 end CochainComplex
+end Stacks

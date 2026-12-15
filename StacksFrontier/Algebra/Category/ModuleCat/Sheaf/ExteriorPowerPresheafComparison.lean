@@ -154,8 +154,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
   (F : PresheafOfModules.{w} (Osharp.obj ⋙ forget₂ CommRingCat RingCat))
-  (A : GradedAlgebra.{w, w} (toRingCat J Osharp))
-  (g : (moduleSheafification J (𝟙 Osharp.obj)).obj F ⟶ A.piece 1)
+  (A : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
+  (g : (Stacks.PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).obj F ⟶ A.piece 1)
   (gen : F ⟶ (A.piece 1).val)
 
 /-- **The comparison homomorphism of sheaves of graded algebras** from the sheafified sectionwise
@@ -166,36 +166,36 @@ This is `SheafOfModules.exteriorDesc` with the source presheaf no longer require
 presheaf of sections of a sheaf of modules; there the transport along
 `SheafOfModules.sheafifySectionsIso` is what makes `A` an exterior algebra of the sheafification,
 and here that is the hypothesis `hA`. -/
-noncomputable def exteriorDescPresheaf (hA : GradedAlgebra.IsExteriorAlgebra A g) :
-    GradedAlgebra.UnitalHom (sectionwiseExteriorAlgebra J (𝟙 Osharp.obj) F) A :=
-  (isExteriorAlgebra_sectionwiseExteriorAlgebra J (𝟙 Osharp.obj) F).desc A g hA.1
+noncomputable def _root_.Stacks.SheafOfModules.exteriorDescPresheaf (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A g) :
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom (Stacks.SheafOfModules.sectionwiseExteriorAlgebra J (𝟙 Osharp.obj) F) A :=
+  (Stacks.SheafOfModules.isExteriorAlgebra_sectionwiseExteriorAlgebra J (𝟙 Osharp.obj) F).desc A g hA.1
 
 /-- **The degreewise isomorphism** between the sheafified sectionwise exterior powers of a
 presheaf of modules `F` and the homogeneous pieces of an exterior algebra of the sheafification of
 `F`: two sheaves of graded algebras universal for square-zeroness of the degree-one generator are
 isomorphic in every degree. -/
-noncomputable def exteriorPieceIsoPresheaf (hA : GradedAlgebra.IsExteriorAlgebra A g) (n : ℤ) :
-    (sectionwiseExteriorAlgebra J (𝟙 Osharp.obj) F).piece n ≅ A.piece n :=
-  (isExteriorAlgebra_sectionwiseExteriorAlgebra J (𝟙 Osharp.obj) F).pieceIso hA n
+noncomputable def _root_.Stacks.SheafOfModules.exteriorPieceIsoPresheaf (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A g) (n : ℤ) :
+    (Stacks.SheafOfModules.sectionwiseExteriorAlgebra J (𝟙 Osharp.obj) F).piece n ≅ A.piece n :=
+  (Stacks.SheafOfModules.isExteriorAlgebra_sectionwiseExteriorAlgebra J (𝟙 Osharp.obj) F).pieceIso hA n
 
 /-- The forward map of `SheafOfModules.exteriorPieceIsoPresheaf` in degree `n` is the degree-`n`
 component of `SheafOfModules.exteriorDescPresheaf`. -/
-theorem exteriorPieceIsoPresheaf_hom (hA : GradedAlgebra.IsExteriorAlgebra A g) (n : ℤ) :
-    (exteriorPieceIsoPresheaf F A g hA n).hom = (exteriorDescPresheaf F A g hA).app n := rfl
+theorem _root_.Stacks.SheafOfModules.exteriorPieceIsoPresheaf_hom (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A g) (n : ℤ) :
+    (Stacks.SheafOfModules.exteriorPieceIsoPresheaf F A g hA n).hom = (Stacks.SheafOfModules.exteriorDescPresheaf F A g hA).app n := rfl
 
 /-- The comparison homomorphism carries the degree-one generator of the sheafified sectionwise
 exterior algebra to the degree-one generator of `A`, on the unit-image of a local section of the
 source presheaf. -/
-theorem exteriorDescPresheaf_gen (hA : GradedAlgebra.IsExteriorAlgebra A g)
+theorem _root_.Stacks.SheafOfModules.exteriorDescPresheaf_gen (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A g)
     (hcompat : ∀ (X : Cᵒᵖ) (m : F.obj X),
-      g.val.app X (Hom.app (sheafifyUnit (toRingCatMap J (𝟙 Osharp.obj)) F) X m) = gen.app X m)
+      g.val.app X (Hom.app (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J (𝟙 Osharp.obj)) F) X m) = gen.app X m)
     (X : Cᵒᵖ) (m : F.obj X) :
-    ((exteriorDescPresheaf F A g hA).app 1).val.app X
-        ((sectionwiseExteriorAlgebraGen J (𝟙 Osharp.obj) F).val.app X
-          (Hom.app (sheafifyUnit (toRingCatMap J (𝟙 Osharp.obj)) F) X m)) =
+    ((Stacks.SheafOfModules.exteriorDescPresheaf F A g hA).app 1).val.app X
+        ((Stacks.SheafOfModules.sectionwiseExteriorAlgebraGen J (𝟙 Osharp.obj) F).val.app X
+          (Hom.app (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J (𝟙 Osharp.obj)) F) X m)) =
       gen.app X m :=
-  (_root_.SheafOfModules.hom_congr_app_apply
-    ((isExteriorAlgebra_sectionwiseExteriorAlgebra J (𝟙 Osharp.obj) F).desc_extends A g hA.1)
+  (Stacks.SheafOfModules.hom_congr_app_apply
+    ((Stacks.SheafOfModules.isExteriorAlgebra_sectionwiseExteriorAlgebra J (𝟙 Osharp.obj) F).desc_extends A g hA.1)
     X _).trans (hcompat X m)
 
 /-- **The comparison morphism of Tag 01CG out of an arbitrary presheaf of modules is the
@@ -212,27 +212,27 @@ other (`SheafOfModules.exteriorDescPresheaf_gen`).
 
 This is `SheafOfModules.extPowCmp_eq_sheafifyUnit_comp` for a source presheaf that need not be
 the presheaf of sections of a sheaf of modules. -/
-theorem extCmp_eq_sheafifyUnit_comp
+theorem _root_.Stacks.SheafOfModules.extCmp_eq_sheafifyUnit_comp
     (hgen : Stacks.GradedAlgebra.GenSquareZero A.toPresheafGradedAlgebra gen)
-    (hA : GradedAlgebra.IsExteriorAlgebra A g)
+    (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A g)
     (hcompat : ∀ (X : Cᵒᵖ) (m : F.obj X),
-      g.val.app X (Hom.app (sheafifyUnit (toRingCatMap J (𝟙 Osharp.obj)) F) X m) = gen.app X m)
+      g.val.app X (Hom.app (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J (𝟙 Osharp.obj)) F) X m) = gen.app X m)
     (n : ℕ) :
     A.toPresheafGradedAlgebra.extCmp gen hgen n =
-      sheafifyUnit (toRingCatMap J (𝟙 Osharp.obj)) (extPow n F) ≫
-        (_root_.SheafOfModules.forget (toRingCat J Osharp)).map
-          (exteriorPieceIsoPresheaf F A g hA (n : ℤ)).hom := by
+      Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J (𝟙 Osharp.obj)) (Stacks.PresheafOfModules.extPow n F) ≫
+        (_root_.SheafOfModules.forget (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)).map
+          (Stacks.SheafOfModules.exteriorPieceIsoPresheaf F A g hA (n : ℤ)).hom := by
   refine PresheafOfModules.hom_ext fun X => ModuleCat.hom_ext ?_
-  refine ExteriorAlgebra.powExtₛₗ fun s => ?_
+  refine Stacks.ExteriorAlgebra.powExtₛₗ fun s => ?_
   refine Eq.trans (Stacks.GradedAlgebra.extCmpSections_ιMulti A.toPresheafGradedAlgebra gen
     hgen n X s) ?_
   refine Eq.symm (Eq.trans (congrArg
-    (fun z => ((exteriorDescPresheaf F A g hA).app (n : ℤ)).val.app X z)
-    (sheafifyUnit_extPow_ιMulti (𝟙 Osharp.obj) F n X s)) ?_)
-  refine Eq.trans (GradedAlgebra.UnitalHom.app_homogeneousProd
-    (exteriorDescPresheaf F A g hA) X n _) ?_
+    (fun z => ((Stacks.SheafOfModules.exteriorDescPresheaf F A g hA).app (n : ℤ)).val.app X z)
+    (Stacks.SheafOfModules.sheafifyUnit_extPow_ιMulti (𝟙 Osharp.obj) F n X s)) ?_)
+  refine Eq.trans (Stacks.SheafOfModules.GradedAlgebra.UnitalHom.app_homogeneousProd
+    (Stacks.SheafOfModules.exteriorDescPresheaf F A g hA) X n _) ?_
   exact congrArg (A.toPresheafGradedAlgebra.homogeneousProd X n)
-    (funext fun i => exteriorDescPresheaf_gen F A g gen hA hcompat X (s i))
+    (funext fun i => Stacks.SheafOfModules.exteriorDescPresheaf_gen F A g gen hA hcompat X (s i))
 
 /-- **The comparison morphism of Tag 01CG out of an arbitrary presheaf of modules is locally
 injective.** A sheafification unit is locally injective and an isomorphism is locally injective,
@@ -241,29 +241,29 @@ so the factorization `SheafOfModules.extCmp_eq_sheafifyUnit_comp` gives it.
 This does not follow from the local surjectivity of the comparison, which is a spanning argument:
 local injectivity is a genuinely different statement, and the factorization is what supplies
 it. -/
-theorem isLocallyInjective_extCmp
+theorem _root_.Stacks.SheafOfModules.isLocallyInjective_extCmp
     (hgen : Stacks.GradedAlgebra.GenSquareZero A.toPresheafGradedAlgebra gen)
-    (hA : GradedAlgebra.IsExteriorAlgebra A g)
+    (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A g)
     (hcompat : ∀ (X : Cᵒᵖ) (m : F.obj X),
-      g.val.app X (Hom.app (sheafifyUnit (toRingCatMap J (𝟙 Osharp.obj)) F) X m) = gen.app X m)
+      g.val.app X (Hom.app (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J (𝟙 Osharp.obj)) F) X m) = gen.app X m)
     (n : ℕ) :
     Presheaf.IsLocallyInjective J
-      ((toPresheaf (toRingCat J Osharp).obj).map
+      ((toPresheaf (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj).map
         (A.toPresheafGradedAlgebra.extCmp gen hgen n)) := by
-  have hfac : (toPresheaf (toRingCat J Osharp).obj).map
-        (sheafifyUnit (toRingCatMap J (𝟙 Osharp.obj)) (extPow n F)) ≫
-      (toPresheaf (toRingCat J Osharp).obj).map
-        ((_root_.SheafOfModules.forget (toRingCat J Osharp)).map
-          (exteriorPieceIsoPresheaf F A g hA (n : ℤ)).hom) =
-      (toPresheaf (toRingCat J Osharp).obj).map
+  have hfac : (toPresheaf (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj).map
+        (Stacks.PresheafOfModules.sheafifyUnit (Stacks.CategoryTheory.Sheaf.toRingCatMap J (𝟙 Osharp.obj)) (Stacks.PresheafOfModules.extPow n F)) ≫
+      (toPresheaf (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj).map
+        ((_root_.SheafOfModules.forget (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)).map
+          (Stacks.SheafOfModules.exteriorPieceIsoPresheaf F A g hA (n : ℤ)).hom) =
+      (toPresheaf (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj).map
         (A.toPresheafGradedAlgebra.extCmp gen hgen n) :=
-    ((toPresheaf (toRingCat J Osharp).obj).map_comp _ _).symm.trans
-      (congrArg (fun h => (toPresheaf (toRingCat J Osharp).obj).map h)
-        (extCmp_eq_sheafifyUnit_comp F A g gen hgen hA hcompat n).symm)
+    ((toPresheaf (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj).map_comp _ _).symm.trans
+      (congrArg (fun h => (toPresheaf (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj).map h)
+        (Stacks.SheafOfModules.extCmp_eq_sheafifyUnit_comp F A g gen hgen hA hcompat n).symm)
   have hiso : Presheaf.IsLocallyInjective J
-      ((toPresheaf (toRingCat J Osharp).obj).map
-        ((_root_.SheafOfModules.forget (toRingCat J Osharp)).map
-          (exteriorPieceIsoPresheaf F A g hA (n : ℤ)).hom)) := inferInstance
+      ((toPresheaf (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj).map
+        ((_root_.SheafOfModules.forget (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)).map
+          (Stacks.SheafOfModules.exteriorPieceIsoPresheaf F A g hA (n : ℤ)).hom)) := inferInstance
   exact Stacks.TensorCoherence.isLocallyInjective_of_fac _ _ hfac inferInstance hiso
 
 end PresheafComparison

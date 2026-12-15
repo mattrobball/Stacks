@@ -206,7 +206,7 @@ variable [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
 /-- **`Ext^i_Λ(Λ_X, M) →+ Hⁱ(X, U M)`**: apply the exact forgetful functor `U` to an `Ext` class
 and precompose with `ℤ_X ⟶ U Λ_X`. -/
 def extForgetSheafH (M : EtaleModules.{u, 0} Λ X) (i : ℕ) :
-    Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology)
+    Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology)
         M i →+
       Sheaf.H.{u + 1} ((etaleModuleUnderlyingAbelian X Λ).obj M) i where
   toFun a := (Ext.mk₀ (etaleModuleUnderlyingAbelianConstantMap Λ X)).comp
@@ -216,7 +216,7 @@ def extForgetSheafH (M : EtaleModules.{u, 0} Λ X) (i : ℕ) :
 
 /-- The value of `extForgetSheafH` on an `Ext` class `a` is `(ℤ_X ⟶ U Λ_X) ∘ U a`. -/
 theorem extForgetSheafH_apply (M : EtaleModules.{u, 0} Λ X) {i : ℕ}
-    (a : Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
+    (a : Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
       X.smallEtaleTopology) M i) :
     extForgetSheafH Λ X M i a = (Ext.mk₀ (etaleModuleUnderlyingAbelianConstantMap Λ X)).comp
       (a.mapExactFunctor (etaleModuleUnderlyingAbelian X Λ)) (zero_add i) :=
@@ -232,7 +232,7 @@ theorem extForgetSheafH_mk₀ {M : EtaleModules.{u, 0} Λ X}
 
 /-- The map is natural in `M`. -/
 theorem extForgetSheafH_comp_mk₀ {M N : EtaleModules.{u, 0} Λ X} (g : M ⟶ N) {i : ℕ}
-    (a : Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
+    (a : Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
       X.smallEtaleTopology) M i) :
     extForgetSheafH Λ X N i (a.comp (Ext.mk₀ g) (add_zero i)) =
       (extForgetSheafH Λ X M i a).comp
@@ -243,7 +243,7 @@ theorem extForgetSheafH_comp_mk₀ {M N : EtaleModules.{u, 0} Λ X} (g : M ⟶ N
 /-- The map commutes with the connecting morphisms. -/
 theorem extForgetSheafH_comp_extClass {S : ShortComplex (EtaleModules.{u, 0} Λ X)}
     (hS : S.ShortExact) {n : ℕ}
-    (a : Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
+    (a : Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
       X.smallEtaleTopology) S.X₃ n) :
     extForgetSheafH Λ X S.X₁ (n + 1) (a.comp hS.extClass rfl) =
       (extForgetSheafH Λ X S.X₃ n a).comp
@@ -303,7 +303,7 @@ theorem extForgetSheafH_bijective (n : ℕ) : ∀ M : EtaleModules.{u, 0} Λ X,
       hinj (hn S.X₃)
       (fun x₁ ↦ Ext.covariant_sequence_exact₁ _ hS x₁ (by subsingleton) rfl)
       (fun y₁ ↦ by
-        have : Subsingleton (Ext.{u + 1} ((constantSheaf X.smallEtaleTopology
+        have : Subsingleton (Abelian.Ext.{u + 1} ((constantSheaf X.smallEtaleTopology
             AddCommGrpCat.{u + 1}).obj (AddCommGrpCat.of (ULift.{u + 1} ℤ)))
             (S.map (etaleModuleUnderlyingAbelian X Λ)).X₂ (n + 1)) :=
           subsingleton_sheafH_underlying_of_injective Λ X S.X₂ n
@@ -311,7 +311,7 @@ theorem extForgetSheafH_bijective (n : ℕ) : ∀ M : EtaleModules.{u, 0} Λ X,
 
 /-- **`Ext^i_Λ(Λ_X, M) ≃+ Hⁱ(X, U M)`**, through the forgetful functor. -/
 def extForgetSheafHAddEquiv (M : EtaleModules.{u, 0} Λ X) (i : ℕ) :
-    Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology)
+    Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology)
         M i ≃+
       Sheaf.H.{u + 1} ((etaleModuleUnderlyingAbelian X Λ).obj M) i :=
   AddEquiv.ofBijective (extForgetSheafH Λ X M i) (extForgetSheafH_bijective Λ X i M)
@@ -492,9 +492,9 @@ attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
 `Ext^i_Λ(Λ_X, M) →+ Ext^i_Λ(Λ_Y, g^{-1} M)`, apply the exact inverse image and precompose with
 `Λ_Y ≅ g^{-1} Λ_X`. -/
 def etaleModuleExtRestriction (M : EtaleModules.{u, 0} Λ X) (i : ℕ) :
-    Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology)
+    Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology)
         M i →+
-      Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
+      Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
         ((etaleModuleInverseImage.{u, 0} Λ g).obj M) i where
   toFun a := (Ext.mk₀ ((etaleModuleInverseImageConstantIso.{u, 0} Λ g).inv.app
     (ModuleCat.of Λ (ULift.{u + 1} Λ)))).comp
@@ -505,7 +505,7 @@ def etaleModuleExtRestriction (M : EtaleModules.{u, 0} Λ X) (i : ℕ) :
 /-- The value of `etaleModuleExtRestriction` on an `Ext` class `a` is
 `(Λ_Y ≅ g^{-1} Λ_X) ∘ g^{-1} a`. -/
 theorem etaleModuleExtRestriction_apply (M : EtaleModules.{u, 0} Λ X) {i : ℕ}
-    (a : Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
+    (a : Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
       X.smallEtaleTopology) M i) :
     etaleModuleExtRestriction Λ g M i a = (Ext.mk₀
       ((etaleModuleInverseImageConstantIso.{u, 0} Λ g).inv.app
@@ -514,14 +514,14 @@ theorem etaleModuleExtRestriction_apply (M : EtaleModules.{u, 0} Λ X) {i : ℕ}
   rfl
 
 private lemma mk₀_comp_mk₀_comp {𝒞 : Type*} [Category* 𝒞] [Abelian 𝒞] [HasExt.{u + 1} 𝒞]
-    {A B C D : 𝒞} (f : A ⟶ B) (f' : B ⟶ C) {i : ℕ} (x : Ext.{u + 1} C D i) :
+    {A B C D : 𝒞} (f : A ⟶ B) (f' : B ⟶ C) {i : ℕ} (x : Abelian.Ext.{u + 1} C D i) :
     (Ext.mk₀ f).comp ((Ext.mk₀ f').comp x (zero_add i)) (zero_add i) =
       (Ext.mk₀ (f ≫ f')).comp x (zero_add i) := by
   rw [← Ext.mk₀_comp_mk₀, Ext.comp_assoc_of_second_deg_zero]
 
 /-- Restriction on `Ext` is natural in the sheaf of modules. -/
 theorem etaleModuleExtRestriction_comp_mk₀ {M N : EtaleModules.{u, 0} Λ X} (h : M ⟶ N) {i : ℕ}
-    (a : Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
+    (a : Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
       X.smallEtaleTopology) M i) :
     etaleModuleExtRestriction Λ g N i (a.comp (Ext.mk₀ h) (add_zero i)) =
       (etaleModuleExtRestriction Λ g M i a).comp
@@ -538,7 +538,7 @@ restriction of `Ext` classes of sheaves of `Λ`-modules along `g : Y ⟶ X` is t
 `Stacks.EtaleCohomology.etaleCohomologyRestrictionMap` of the underlying abelian sheaves,
 followed by `g^{-1}(U M) ≅ U(g^{-1} M)`. -/
 theorem extForgetSheafH_etaleModuleExtRestriction (M : EtaleModules.{u, 0} Λ X) {i : ℕ}
-    (a : Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
+    (a : Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
       X.smallEtaleTopology) M i) :
     extForgetSheafH Λ Y _ i (etaleModuleExtRestriction Λ g M i a) =
       (etaleCohomologyRestrictionMap.{u, 0, u + 1} g ((etaleModuleUnderlyingAbelian X Λ).obj M) i

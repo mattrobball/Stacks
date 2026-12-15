@@ -44,6 +44,7 @@ it waits on.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Category ComplexShape Limits HomologicalComplex CochainComplex
 
 universe v u
@@ -55,6 +56,7 @@ add_to_stacks 011J "its components, `δ^n = π^{n+1} ∘ d_B^n ∘ s^n` read in 
   CochainComplex.homOfDegreewiseSplit_f
 
 namespace CategoryTheory.ShortComplex.Splitting
+open scoped _root_.CategoryTheory.ShortComplex _root_.CategoryTheory.ShortComplex.Splitting
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] {S : ShortComplex C} (σ σ' : S.Splitting)
 
@@ -98,7 +100,7 @@ end CategoryTheory.ShortComplex.Splitting
 
 namespace CochainComplex
 
-open HomComplex CategoryTheory.ShortComplex.Splitting
+open HomComplex CategoryTheory.ShortComplex.Splitting _root_.CategoryTheory.ShortComplex.Splitting
 
 section
 
@@ -225,3 +227,4 @@ theorem homologyMap_homOfDegreewiseSplit (S : ShortComplex (CochainComplex C ℤ
   simp [cocycleOfDegreewiseSplit, homologyFunctor_shift]
 
 end CochainComplex
+end Stacks

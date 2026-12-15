@@ -90,31 +90,31 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 is the unbounded one.** Both sides compare the two readings of a bounded-below cochain complex
 in the derived category; the bounded-below one is obtained from the unbounded one by cancelling
 the fully faithful embedding, so its image under that embedding is the unbounded one. -/
-lemma ι_map_quotientCompQhIso_hom_app (K : CochainComplex.Plus A) :
+lemma _root_.Stacks.DerivedCategory.Plus.ι_map_quotientCompQhIso_hom_app (K : CochainComplex.Plus A) :
     DerivedCategory.Plus.ι.map ((quotientCompQhIso A).hom.app K) =
       (DerivedCategory.quotientCompQhIso A).hom.app K.obj :=
   rfl
 
 /-- The inverse form of `DerivedCategory.Plus.ι_map_quotientCompQhIso_hom_app`. -/
-lemma ι_map_quotientCompQhIso_inv_app (K : CochainComplex.Plus A) :
+lemma _root_.Stacks.DerivedCategory.Plus.ι_map_quotientCompQhIso_inv_app (K : CochainComplex.Plus A) :
     DerivedCategory.Plus.ι.map ((quotientCompQhIso A).inv.app K) =
       (DerivedCategory.quotientCompQhIso A).inv.app K.obj := by
   refine (cancel_epi (DerivedCategory.Plus.ι.map ((quotientCompQhIso A).hom.app K))).mp ?_
   rw [← DerivedCategory.Plus.ι.map_comp, Iso.hom_inv_id_app, DerivedCategory.Plus.ι.map_id,
-    ι_map_quotientCompQhIso_hom_app]
+    Stacks.DerivedCategory.Plus.ι_map_quotientCompQhIso_hom_app]
   exact ((DerivedCategory.quotientCompQhIso A).hom_inv_id_app K.obj).symm
 
 /-- **The bounded-below factorization of the single functor through the homotopy category is
 the unbounded one**, read through the fully faithful embedding of the bounded-below derived
 category. -/
-lemma ι_map_singleFunctorIsoCompQh_hom_app (Z : A) :
-    DerivedCategory.Plus.ι.map ((singleFunctorIsoCompQh A 0).hom.app Z) =
+lemma _root_.Stacks.DerivedCategory.Plus.ι_map_singleFunctorIsoCompQh_hom_app (Z : A) :
+    DerivedCategory.Plus.ι.map ((Stacks.DerivedCategory.Plus.singleFunctorIsoCompQh A 0).hom.app Z) =
       (DerivedCategory.singleFunctorIsoCompQh A 0).hom.app Z := by
-  have hstep : DerivedCategory.Plus.ι.map ((singleFunctorIsoCompQh A 0).hom.app Z) =
+  have hstep : DerivedCategory.Plus.ι.map ((Stacks.DerivedCategory.Plus.singleFunctorIsoCompQh A 0).hom.app Z) =
       𝟙 _ ≫ (DerivedCategory.singleFunctorIsoCompQh A 0).hom.app Z ≫
         DerivedCategory.Qh.map
           ((HomotopyCategory.Plus.singleFunctorCompιIso A 0).inv.app Z) ≫ 𝟙 _ := by
-    rw [singleFunctorIsoCompQh, Functor.fullyFaithfulCancelRight_hom_app,
+    rw [Stacks.DerivedCategory.Plus.singleFunctorIsoCompQh, Functor.fullyFaithfulCancelRight_hom_app,
       CategoryTheory.Functor.map_preimage]
     rfl
   have hz : DerivedCategory.Qh.map
@@ -128,13 +128,13 @@ derived category, is its image under the unbounded localization functor.** This 
 `DerivedCategory.Plus.qhHomMk` down, and is how the comparison of a sheaf of modules with an
 injective resolution used by [Stacks, Tag 01EQ] is identified with the one used by
 [Stacks, Tag 01FB]. -/
-lemma ι_map_qhHomMk (Z : A) {K : CochainComplex A ℤ} (hK : CochainComplex.plus A K)
+lemma _root_.Stacks.DerivedCategory.Plus.ι_map_qhHomMk (Z : A) {K : CochainComplex A ℤ} (hK : CochainComplex.plus A K)
     (u : (CochainComplex.singleFunctor A 0).obj Z ⟶ K) :
-    DerivedCategory.Plus.ι.map (qhHomMk Z hK u) ≫
+    DerivedCategory.Plus.ι.map (Stacks.DerivedCategory.Plus.qhHomMk Z hK u) ≫
         (DerivedCategory.quotientCompQhIso A).hom.app K =
       DerivedCategory.Q.map u := by
-  have h1 := ι_map_singleFunctorIsoCompQh_hom_app (A := A) Z
-  have h4 : DerivedCategory.Plus.ι.map (qhHomMk Z hK u) =
+  have h1 := Stacks.DerivedCategory.Plus.ι_map_singleFunctorIsoCompQh_hom_app (A := A) Z
+  have h4 : DerivedCategory.Plus.ι.map (Stacks.DerivedCategory.Plus.qhHomMk Z hK u) =
       (DerivedCategory.singleFunctorIsoCompQh A 0).hom.app Z ≫
         DerivedCategory.Qh.map ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).map u) :=
     (DerivedCategory.Plus.ι.map_comp _ _).trans
@@ -175,30 +175,30 @@ the right derived functor of `w⁻¹`, is the inverse of
 This is the identification required by [Stacks, Tag 01FD]: the comparison of the Čech complex
 with derived global sections of [Stacks, Tag 01EQ] is built from this unit, and the comparisons
 of [Stacks, Tag 01FB] from `rightDerivedFunctorPlusInjectiveResolutionIso`. -/
-lemma mapCochainComplexPlusDerivedUnit_app_comp_map_eq_resolutionIso_inv
+lemma _root_.Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app_comp_map_eq_resolutionIso_inv
     (T : A ⥤ B) [T.Additive] (Z : A)
-    (I : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor A 0).obj Z))
+    (I : Stacks.CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor A 0).obj Z))
     (w : (DerivedCategory.Plus.singleFunctor A 0).obj Z ≅
       DerivedCategory.Plus.Q.obj ⟨I.cocomplex, I.boundedBelow⟩)
     (hw : DerivedCategory.Plus.ι.map w.hom = DerivedCategory.Q.map I.ι) :
-    DerivedCategory.Plus.ι.map ((mapCochainComplexPlusDerivedUnit T).app
+    DerivedCategory.Plus.ι.map ((Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit T).app
           ⟨I.cocomplex, I.boundedBelow⟩ ≫ T.rightDerivedFunctorPlus.map w.inv) =
-      (T.rightDerivedFunctorPlusInjectiveResolutionIso Z I).inv := by
-  have hwhom : w.hom = (CochainComplex.InjectiveResolution.qhIso Z I).hom ≫
+      ((Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso T Z I)).inv := by
+  have hwhom : w.hom = (Stacks.CochainComplex.InjectiveResolution.qhIso Z I).hom ≫
       (DerivedCategory.Plus.quotientCompQhIso A).hom.app ⟨I.cocomplex, I.boundedBelow⟩ := by
     refine DerivedCategory.Plus.ι.map_injective (hw.trans ?_)
     refine Eq.symm ((DerivedCategory.Plus.ι.map_comp _ _).trans ?_)
     refine Eq.trans (congrArg (fun z => DerivedCategory.Plus.ι.map
-        (CochainComplex.InjectiveResolution.qhIso Z I).hom ≫ z)
-      (DerivedCategory.Plus.ι_map_quotientCompQhIso_hom_app
+        (Stacks.CochainComplex.InjectiveResolution.qhIso Z I).hom ≫ z)
+      (Stacks.DerivedCategory.Plus.ι_map_quotientCompQhIso_hom_app
         (⟨I.cocomplex, I.boundedBelow⟩ : CochainComplex.Plus A))) ?_
-    exact DerivedCategory.Plus.ι_map_qhHomMk Z I.boundedBelow I.ι
+    exact Stacks.DerivedCategory.Plus.ι_map_qhHomMk Z I.boundedBelow I.ι
   have hwinv : w.inv = (DerivedCategory.Plus.quotientCompQhIso A).inv.app
         ⟨I.cocomplex, I.boundedBelow⟩ ≫
-      (CochainComplex.InjectiveResolution.qhIso Z I).inv := by
+      (Stacks.CochainComplex.InjectiveResolution.qhIso Z I).inv := by
     have h1 : w.hom ≫ ((DerivedCategory.Plus.quotientCompQhIso A).inv.app
         ⟨I.cocomplex, I.boundedBelow⟩ ≫
-          (CochainComplex.InjectiveResolution.qhIso Z I).inv) = 𝟙 _ := by
+          (Stacks.CochainComplex.InjectiveResolution.qhIso Z I).inv) = 𝟙 _ := by
       rw [hwhom]
       simp
     exact (IsIso.inv_eq_of_hom_inv_id w.hom_inv_id).symm.trans
@@ -209,29 +209,29 @@ lemma mapCochainComplexPlusDerivedUnit_app_comp_map_eq_resolutionIso_inv
       T.rightDerivedFunctorPlus.map
         ((DerivedCategory.Plus.quotientCompQhIso A).inv.app
             ⟨I.cocomplex, I.boundedBelow⟩ ≫
-          (CochainComplex.InjectiveResolution.qhIso Z I).inv) =
-      T.rightDerivedFunctorPlus.map (CochainComplex.InjectiveResolution.qhIso Z I).inv := by
+          (Stacks.CochainComplex.InjectiveResolution.qhIso Z I).inv) =
+      T.rightDerivedFunctorPlus.map (Stacks.CochainComplex.InjectiveResolution.qhIso Z I).inv := by
     rw [← CategoryTheory.Functor.map_comp, ← Category.assoc,
       (DerivedCategory.Plus.quotientCompQhIso A).hom_inv_id_app, Category.id_comp]
-  have hA : (mapCochainComplexPlusDerivedUnit T).app ⟨I.cocomplex, I.boundedBelow⟩ ≫
+  have hA : (Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit T).app ⟨I.cocomplex, I.boundedBelow⟩ ≫
         T.rightDerivedFunctorPlus.map w.inv =
       (DerivedCategory.Plus.quotientCompQhIso B).inv.app
           (T.mapCochainComplexPlus.obj ⟨I.cocomplex, I.boundedBelow⟩) ≫
         T.rightDerivedFunctorPlusUnith.app
             ((HomotopyCategory.Plus.quotient A).obj ⟨I.cocomplex, I.boundedBelow⟩) ≫
           T.rightDerivedFunctorPlus.map
-            (CochainComplex.InjectiveResolution.qhIso Z I).inv := by
-    rw [mapCochainComplexPlusDerivedUnit_app, hwinv]
+            (Stacks.CochainComplex.InjectiveResolution.qhIso Z I).inv := by
+    rw [Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app, hwinv]
     refine (Category.assoc _ _ _).trans ?_
     refine congrArg (fun z => (DerivedCategory.Plus.quotientCompQhIso B).inv.app
         (T.mapCochainComplexPlus.obj ⟨I.cocomplex, I.boundedBelow⟩) ≫ z)
       ((Category.assoc _ _ _).trans (congrArg (fun z =>
         T.rightDerivedFunctorPlusUnith.app
           ((HomotopyCategory.Plus.quotient A).obj ⟨I.cocomplex, I.boundedBelow⟩) ≫ z) hcancel))
-  have hQh : (T.mapHomologicalComplexQhIso I.boundedBelow).inv =
+  have hQh : ((Stacks.CategoryTheory.Functor.mapHomologicalComplexQhIso T I.boundedBelow)).inv =
       (DerivedCategory.quotientCompQhIso B).inv.app
         ((T.mapHomologicalComplex (ComplexShape.up ℤ)).obj I.cocomplex) := by
-    have hstep : (T.mapHomologicalComplexQhIso I.boundedBelow).inv =
+    have hstep : ((Stacks.CategoryTheory.Functor.mapHomologicalComplexQhIso T I.boundedBelow)).inv =
         (DerivedCategory.quotientCompQhIso B).inv.app
             ((T.mapHomologicalComplex (ComplexShape.up ℤ)).obj I.cocomplex) ≫
           DerivedCategory.Qh.map ((T.mapHomotopyCategoryFactors
@@ -245,28 +245,28 @@ lemma mapCochainComplexPlusDerivedUnit_app_comp_map_eq_resolutionIso_inv
   refine Eq.trans (congrArg (fun z => z ≫ DerivedCategory.Plus.ι.map
     (T.rightDerivedFunctorPlusUnith.app
         ((HomotopyCategory.Plus.quotient A).obj ⟨I.cocomplex, I.boundedBelow⟩) ≫
-      T.rightDerivedFunctorPlus.map (CochainComplex.InjectiveResolution.qhIso Z I).inv))
-    ((DerivedCategory.Plus.ι_map_quotientCompQhIso_inv_app
+      T.rightDerivedFunctorPlus.map (Stacks.CochainComplex.InjectiveResolution.qhIso Z I).inv))
+    ((Stacks.DerivedCategory.Plus.ι_map_quotientCompQhIso_inv_app
       (T.mapCochainComplexPlus.obj ⟨I.cocomplex, I.boundedBelow⟩)).trans hQh.symm)) ?_
-  refine Eq.trans (congrArg (fun z => (T.mapHomologicalComplexQhIso I.boundedBelow).inv ≫ z)
+  refine Eq.trans (congrArg (fun z => ((Stacks.CategoryTheory.Functor.mapHomologicalComplexQhIso T I.boundedBelow)).inv ≫ z)
     (DerivedCategory.Plus.ι.map_comp _ _)) ?_
   exact (Category.assoc _ _ _).symm
 
 /-- **The derived-functor unit at an injective resolution, followed by the resolution
 comparison, is the identity.** This is the form in which [Stacks, Tag 01FD] consumes
 `CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app_comp_map_eq_resolutionIso_inv`. -/
-lemma mapCochainComplexPlusDerivedUnit_app_comp_resolutionIso_hom
+lemma _root_.Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app_comp_resolutionIso_hom
     (T : A ⥤ B) [T.Additive] (Z : A)
-    (I : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor A 0).obj Z))
+    (I : Stacks.CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor A 0).obj Z))
     (w : (DerivedCategory.Plus.singleFunctor A 0).obj Z ≅
       DerivedCategory.Plus.Q.obj ⟨I.cocomplex, I.boundedBelow⟩)
     (hw : DerivedCategory.Plus.ι.map w.hom = DerivedCategory.Q.map I.ι) :
-    DerivedCategory.Plus.ι.map ((mapCochainComplexPlusDerivedUnit T).app
+    DerivedCategory.Plus.ι.map ((Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit T).app
           ⟨I.cocomplex, I.boundedBelow⟩ ≫ T.rightDerivedFunctorPlus.map w.inv) ≫
-        (T.rightDerivedFunctorPlusInjectiveResolutionIso Z I).hom = 𝟙 _ :=
-  (congrArg (fun z => z ≫ (T.rightDerivedFunctorPlusInjectiveResolutionIso Z I).hom)
-    (mapCochainComplexPlusDerivedUnit_app_comp_map_eq_resolutionIso_inv T Z I w hw)).trans
-    (T.rightDerivedFunctorPlusInjectiveResolutionIso Z I).inv_hom_id
+        ((Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso T Z I)).hom = 𝟙 _ :=
+  (congrArg (fun z => z ≫ ((Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso T Z I)).hom)
+    (Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app_comp_map_eq_resolutionIso_inv T Z I w hw)).trans
+    ((Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso T Z I)).inv_hom_id
 
 end CategoryTheory.Functor
 
@@ -308,7 +308,7 @@ lemma injectiveResolutionToDerivedGlobalSections_eq_derivedUnit
     (F : SheafOfModules.{u} O) (J : InjectiveResolution F) :
     injectiveResolutionToDerivedGlobalSections O U F J =
       DerivedCategory.Plus.ι.map
-        ((Functor.mapCochainComplexPlusDerivedUnit
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
               (SheafOfModules.evaluation.{u} O (op U))).app
             ⟨J.cochainComplex, 0, inferInstance⟩ ≫
           (SheafOfModules.evaluation.{u} O (op U)).rightDerivedFunctorPlus.map
@@ -326,7 +326,7 @@ lemma injectiveResolutionToDerivedGlobalSections_eq_derivedUnit
           (ComplexShape.up ℤ)).obj J.cochainComplex)) :=
     ObjectProperty.hom_ext _ (DerivedCategory.Plus.ι_map_quotientCompQhIso_inv_app _)
   symm
-  rw [Functor.mapCochainComplexPlusDerivedUnit_app, h1, h2]
+  rw [CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app, h1, h2]
   exact assoc₄ _ _ _ _
 
 /-- **The identification of the sections of an injective resolution with derived sections
@@ -334,13 +334,13 @@ inverts the resolution comparison of [Stacks, Tag 01FB].** -/
 lemma injectiveResolutionToDerivedGlobalSections_comp_resolutionIso
     (F : SheafOfModules.{u} O) (J : InjectiveResolution F) :
     injectiveResolutionToDerivedGlobalSections O U F J ≫
-        ((SheafOfModules.evaluation.{u} O (op U)).rightDerivedFunctorPlusInjectiveResolutionIso F
-          (CategoryTheory.InjectiveResolution.toCochainComplex F J)).hom = 𝟙 _ :=
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso (SheafOfModules.evaluation.{u} O (op U)) F
+          (CategoryTheory.InjectiveResolution.toCochainComplex F J))).hom = 𝟙 _ :=
   (congrArg (fun z => z ≫
-      ((SheafOfModules.evaluation.{u} O (op U)).rightDerivedFunctorPlusInjectiveResolutionIso F
-        (CategoryTheory.InjectiveResolution.toCochainComplex F J)).hom)
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso (SheafOfModules.evaluation.{u} O (op U)) F
+        (CategoryTheory.InjectiveResolution.toCochainComplex F J))).hom)
     (injectiveResolutionToDerivedGlobalSections_eq_derivedUnit O U F J)).trans
-    (Functor.mapCochainComplexPlusDerivedUnit_app_comp_resolutionIso_hom
+    (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app_comp_resolutionIso_hom
       (SheafOfModules.evaluation.{u} O (op U)) F
       (CategoryTheory.InjectiveResolution.toCochainComplex F J)
       (injectiveResolutionIso O F J) (ι_map_injectiveResolutionIso_hom O F J))
@@ -457,17 +457,17 @@ theorem scalarRestrictionUnit_resolution (F : Modules X) (J : InjectiveResolutio
             ⟨J.cochainComplex, 0, inferInstance⟩) ⟶
           (derivedModuleGlobalSections X).obj
             ((DerivedCategory.Plus.singleFunctor (Modules X) 0).obj F)) =
-      (Functor.mapCochainComplexPlusDerivedUnit (moduleGlobalSections X)).app
+      (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (moduleGlobalSections X)).app
           ⟨J.cochainComplex, 0, inferInstance⟩ ≫
         (moduleGlobalSections X).rightDerivedFunctorPlus.map
           (CechDerived.injectiveResolutionIso (ringCatSheaf X) F J).inv :=
     ObjectProperty.hom_ext _ (CechDerived.injectiveResolutionToDerivedGlobalSections_eq_derivedUnit
       (ringCatSheaf X) ⊤ F J)
-  have hcomp := Functor.mapCochainComplexPlusDerivedUnit_comp (moduleGlobalSections X)
+  have hcomp := CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_comp (moduleGlobalSections X)
     (restrictGlobalScalars f)
-    (Functor.rightDerivedFunctorPlusComp (moduleGlobalSections X)
+    (CategoryTheory.Functor.rightDerivedFunctorPlusComp (moduleGlobalSections X)
       (restrictGlobalScalars f))
-    (Functor.rightDerivedFunctorPlusComp_fac (moduleGlobalSections X)
+    (CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac (moduleGlobalSections X)
       (restrictGlobalScalars f))
     (⟨J.cochainComplex, 0, inferInstance⟩ : CochainComplex.Plus (Modules X))
   have hnat := (derivedSectionsScalarComparison f).inv.naturality
@@ -481,7 +481,7 @@ theorem scalarRestrictionUnit_resolution (F : Modules X) (J : InjectiveResolutio
             (ringCatSheaf X) ⊤ F J)) ≫
         (derivedSectionsScalarComparison f).hom.app
           ((DerivedCategory.Plus.singleFunctor (Modules X) 0).obj F) =
-      (Functor.mapCochainComplexPlusDerivedUnit
+      (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
             (moduleGlobalSections X ⋙ restrictGlobalScalars f)).app
           ⟨J.cochainComplex, 0, inferInstance⟩ ≫
         (moduleGlobalSections X ⋙ restrictGlobalScalars f).rightDerivedFunctorPlus.map
@@ -498,7 +498,7 @@ theorem scalarRestrictionUnit_resolution (F : Modules X) (J : InjectiveResolutio
         (derivedSectionsScalarComparison f).hom.app
           ((DerivedCategory.Plus.singleFunctor (Modules X) 0).obj F))
       (CategoryTheory.Functor.map_comp (restrictGlobalScalars f).rightDerivedFunctorPlus
-        ((Functor.mapCochainComplexPlusDerivedUnit (moduleGlobalSections X)).app
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (moduleGlobalSections X)).app
           ⟨J.cochainComplex, 0, inferInstance⟩)
         ((moduleGlobalSections X).rightDerivedFunctorPlus.map
           (CechDerived.injectiveResolutionIso (ringCatSheaf X) F J).inv))) ?_
@@ -506,7 +506,7 @@ theorem scalarRestrictionUnit_resolution (F : Modules X) (J : InjectiveResolutio
   refine Eq.trans (congrArg (fun z => z.hom ≫
     (derivedModuleGlobalSectionsAlongResolutionIso f
       (CategoryTheory.InjectiveResolution.toCochainComplex F J)).hom) hplus) ?_
-  exact Functor.mapCochainComplexPlusDerivedUnit_app_comp_resolutionIso_hom
+  exact CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app_comp_resolutionIso_hom
     (moduleGlobalSections X ⋙ restrictGlobalScalars f) F
     (CategoryTheory.InjectiveResolution.toCochainComplex F J)
     (CechDerived.injectiveResolutionIso (ringCatSheaf X) F J)
@@ -618,7 +618,7 @@ private lemma scalarRestrictionUnit_cechResolution
     refine Eq.trans ?_ (Category.assoc _ _ _).symm
     exact congrArg (fun z => DerivedCategory.Q.map cX.β ≫ z ≫
       CechDerived.injectiveResolutionToDerivedGlobalSections (ringCatSheaf X) ⊤ F JX) hi0.symm
-  have hr := Functor.mapCochainComplexPlusDerivedUnit_roof (restrictGlobalScalars f)
+  have hr := CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_roof (restrictGlobalScalars f)
     (ObjectProperty.homMk cX.α :
       (moduleGlobalSections X).mapCochainComplexPlus.obj
           ⟨JX.cochainComplex, 0, inferInstance⟩ ⟶

@@ -41,7 +41,7 @@ variable {Y : Scheme.{u}} {S : ShortComplex (Sheaf Y.smallEtaleTopology AddCommG
 
 /-- The final object of the small étale site of `W.left`, composed with `W ⟶ Y`, maps to `W`. -/
 def composeTerminalHom (W : Y.Etale) :
-    (smallEtaleCompose W.hom).obj (etaleSiteTerminal W.left) ⟶ W :=
+    (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose W.hom).obj (etaleSiteTerminal W.left) ⟶ W :=
   MorphismProperty.Over.homMk (𝟙 W.left) rfl
 
 /-- The section `c`, read as a morphism from the constant sheaf `ℤ` on the small étale site of
@@ -81,11 +81,11 @@ theorem exists_lift_of_restrictedBoundaryClass {W' : Y.Etale} (r : W' ⟶ W)
   let E : W.left.Etale := Scheme.Etale.mk r.left
   obtain ⟨s, hs⟩ := exists_lift_of_mapExactFunctor_etaleRestriction_eq_zero
     (hS.map_of_exact (etaleRestriction.{u, 0} W.hom)) (restrictedSection c) E h
-  have hs' : S.g.hom.app (op ((smallEtaleCompose W.hom).obj E)) s =
-      S.X₃.obj.map ((smallEtaleCompose W.hom).map ((etaleSiteTerminalIsTerminal W.left).from E)).op
+  have hs' : S.g.hom.app (op ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose W.hom).obj E)) s =
+      S.X₃.obj.map ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose W.hom).map ((etaleSiteTerminalIsTerminal W.left).from E)).op
         (S.X₃.obj.map (composeTerminalHom W).op c) :=
     hs.trans (congrArg _ (restrictedSection_app_one c))
-  let j : W' ⟶ (smallEtaleCompose W.hom).obj E :=
+  let j : W' ⟶ (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose W.hom).obj E :=
     MorphismProperty.Over.homMk (𝟙 W'.left) (by
       change 𝟙 W'.left ≫ (r.left ≫ W.hom) = W'.hom
       rw [Category.id_comp, MorphismProperty.Over.w r])

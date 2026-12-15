@@ -78,7 +78,7 @@ pullback, and the alternative (d) is preserved by composing with `f`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -92,8 +92,8 @@ section GraphLift
 attribute [local instance 10000] HasDerivedCategory.standard
 
 variable {S X X' : Scheme.{u}} (a : X ⟶ S) (h : X' ⟶ X) (E : DerivedCategory X.Modules)
-  (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) (E' : DerivedCategory X'.Modules)
-  (hE' : RingedSpace.IsPerfect (X := X'.toRingedSpace) E')
+  (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E) (E' : DerivedCategory X'.Modules)
+  (hE' : AlgebraicGeometry.RingedSpace.IsPerfect (X := X'.toRingedSpace) E')
   (e : (derivedPullback h.toLRSHom.toShHom).obj E ≅ E')
 
 include e in
@@ -152,7 +152,7 @@ theorem isGoodOver_graphBlowupToBase_comp_familyBaseChange :
     (congrArg Stacks.Divisors.IsEffectiveCartierDivisor hD).mpr hb'.isGoodOver.pullbackDefined
   obtain ⟨eM⟩ := nonempty_derivedPullbackObject_graphTriple_iso a h E hE E' hE' e
   exact { pullbackDefined := hpd
-          isGoodTriple := ComplexAndDivisorSituation.isGoodTriple_pullback_of_comap_eq
+          isGoodTriple := AlgebraicGeometry.ComplexAndDivisorSituation.isGoodTriple_pullback_of_comap_eq
             (graphTriple (h ≫ a) E' hE') (graphTriple a E hE) _ _ hb'.isGoodOver.pullbackDefined
             hpd hD.symm eM hb'.isGoodOver.isGoodTriple }
 
@@ -172,11 +172,11 @@ theorem exists_lift_graphBlowupToBase_and_iso :
           graphObject (h ≫ a) E' hE') := by
   have hgood := isGoodOver_graphBlowupToBase_comp_familyBaseChange a h E hE E' hE' e
   obtain ⟨k, hk, ⟨e₂⟩⟩ :=
-    ComplexAndDivisorSituation.exists_lift_and_nonempty_etaDerivedPullbackObject_iso_of_isGoodOver
+    AlgebraicGeometry.ComplexAndDivisorSituation.exists_lift_and_nonempty_etaDerivedPullbackObject_iso_of_isGoodOver
       (graphTriple a E hE) (graphBlowupToBase a E hE) (isGoodBlowup_graphBlowupToBase a E hE) _
       hgood
   obtain ⟨eM⟩ := nonempty_derivedPullbackObject_graphTriple_iso a h E hE E' hE' e
-  obtain ⟨e₃⟩ := ComplexAndDivisorSituation.nonempty_etaDerivedPullbackObject_iso_of_comap_eq
+  obtain ⟨e₃⟩ := AlgebraicGeometry.ComplexAndDivisorSituation.nonempty_etaDerivedPullbackObject_iso_of_comap_eq
     (graphTriple a E hE) (graphTriple (h ≫ a) E' hE') _ (graphBlowupToBase (h ≫ a) E' hE')
     hgood.pullbackDefined
     (isGoodBlowup_graphBlowupToBase (h ≫ a) E' hE').isGoodOver.pullbackDefined
@@ -291,8 +291,8 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 variable (C : ChowSituation.{u}) {X X' Z T T' : Scheme.{u}} (a : X ⟶ C.S) [LocallyOfFiniteType a]
   (h : X' ⟶ X) [LocallyOfFiniteType h] (E : DerivedCategory X.Modules)
-  (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) (E' : DerivedCategory X'.Modules)
-  (hE' : RingedSpace.IsPerfect (X := X'.toRingedSpace) E') (z : Z ⟶ X) [IsClosedImmersion z]
+  (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E) (E' : DerivedCategory X'.Modules)
+  (hE' : AlgebraicGeometry.RingedSpace.IsPerfect (X := X'.toRingedSpace) E') (z : Z ⟶ X) [IsClosedImmersion z]
   (k : graphBlowup (h ≫ a) E' hE' ⟶ graphBlowup a E hE)
   (hk : k ≫ graphBlowupToBase a E hE = graphBlowupToBase (h ≫ a) E' hE' ≫ familyBaseChange a h)
   (eQ : (derivedPullback k.toLRSHom.toShHom).obj (graphObject a E hE) ≅ graphObject (h ≫ a) E' hE')
@@ -327,10 +327,10 @@ attached to any closed subscheme `T' ⊆ W'_∞` with the properties of Stacks 0
 restriction (Remark 0F9Z) of the class `P_p(Z ⟶ X, E)` attached to `T ⊆ W_∞`. -/
 theorem bivariantRestriction_graphPowerSumClass_of_iso
     (hrk : ∀ τ : T, modificationProjectionAtInfinity a (graphBlowupToBase a E hE) (t τ) ∉
-      Set.range z → ∀ n : ℤ, @Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0)
+      Set.range z → ∀ n : ℤ, @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0)
     (hrk' : ∀ τ : T', modificationProjectionAtInfinity (h ≫ a)
       (graphBlowupToBase (h ≫ a) E' hE') (t' τ) ∉ Set.range (pullback.snd z h) →
-        ∀ n : ℤ, @Scheme.Modules.finiteLocallyFreeRank T' _ (hH' n) τ = 0) :
+        ∀ n : ℤ, @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T' _ (hH' n) τ = 0) :
     bivariantClassCongrBase C (gysinSystemOfInvertible C) (pullback.snd z h)
         (pullbackSnd_comp_structureMorphism_eq C (z ≫ a) a z rfl h).symm rfl
         (hv := pullbackSnd_comp_structureMorphism_eq C (z ≫ a) a z rfl h) (hv' := rfl) p
@@ -351,12 +351,12 @@ restriction (Remark 0F9Z) of the class `c_p(Z ⟶ X, E)` attached to `T ⊆ W_�
 theorem bivariantRestriction_graphChernClass_of_iso
     (hrk : ∀ τ : T, modificationProjectionAtInfinity a (graphBlowupToBase a E hE) (t τ) ∉
       Set.range z →
-        (∀ n : ℤ, n ≠ 0 → @Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0) ∧
-          @Scheme.Modules.finiteLocallyFreeRank T _ (hH 0) τ < p)
+        (∀ n : ℤ, n ≠ 0 → @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0) ∧
+          @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH 0) τ < p)
     (hrk' : ∀ τ : T', modificationProjectionAtInfinity (h ≫ a)
       (graphBlowupToBase (h ≫ a) E' hE') (t' τ) ∉ Set.range (pullback.snd z h) →
-        (∀ n : ℤ, n ≠ 0 → @Scheme.Modules.finiteLocallyFreeRank T' _ (hH' n) τ = 0) ∧
-          @Scheme.Modules.finiteLocallyFreeRank T' _ (hH' 0) τ < p) :
+        (∀ n : ℤ, n ≠ 0 → @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T' _ (hH' n) τ = 0) ∧
+          @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T' _ (hH' 0) τ < p) :
     bivariantClassCongrBase C (gysinSystemOfInvertible C) (pullback.snd z h)
         (pullbackSnd_comp_structureMorphism_eq C (z ≫ a) a z rfl h).symm rfl
         (hv := pullbackSnd_comp_structureMorphism_eq C (z ≫ a) a z rfl h) (hv' := rfl) p
@@ -448,7 +448,7 @@ abbrev pullback : LocalizedChernData.{u} where
   i := Limits.pullback.snd D.i f
   E := (derivedPullback f.toLRSHom.toShHom).obj D.E
   p := D.p
-  perfect := RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ D.perfect
+  perfect := AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ D.perfect
   restriction := D.restriction_pullback f
 
 variable {D f}
@@ -520,7 +520,7 @@ abbrev pullback : LocalizedSituation.{u} where
   i := Limits.pullback.snd S.i f
   E := (derivedPullback f.toLRSHom.toShHom).obj S.E
   p := S.p
-  perfect := RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ S.perfect
+  perfect := AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ S.perfect
   restriction := S.restriction_pullback f
   finiteness := S.finiteness_pullback f
 

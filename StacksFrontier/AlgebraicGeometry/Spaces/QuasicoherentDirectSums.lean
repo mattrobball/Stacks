@@ -42,24 +42,26 @@ No `@[stacks 03M1]` attribute is attached, since every statement is conditional 
 * [Stacks Project, Tag 0GNB](https://stacks.math.columbia.edu/tag/0GNB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w m u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- At module universe `u`, if every quasi-coherent `𝒪_F`-module is cartesian on affine charts,
 then an `𝒪_F`-module is quasi-coherent if and only if it is cartesian on affine charts. -/
 theorem isQuasicoherentOnSite_iff_isCartesianOnAffineCharts_of_imp
     (h03DX : ∀ G : Modules.{u, u} B S hS F hF,
-      G.IsQuasicoherentOnSite → IsCartesianOnAffineCharts G) :
+      (SheafOfModules.IsQuasicoherentOnSite G) → IsCartesianOnAffineCharts G) :
     ∀ G : Modules.{u, u} B S hS F hF,
-      G.IsQuasicoherentOnSite ↔ IsCartesianOnAffineCharts G :=
+      (SheafOfModules.IsQuasicoherentOnSite G) ↔ IsCartesianOnAffineCharts G :=
   fun G => ⟨h03DX G, isQuasicoherentOnSite_of_isCartesianOnAffineCharts G⟩
 
 /-- **Clause (1) of Stacks 03M1 at a free module universe.**  The vertex of a colimiting cofan on
@@ -67,10 +69,10 @@ a family of quasi-coherent `𝒪_F`-modules is quasi-coherent, granted Descent,
 Proposition 03DX(2) for the small étale site of `F` at the module universe in question. -/
 theorem isQuasicoherentOnSite_of_isColimit_cofan_of_h03DX
     (h03DX : ∀ G : Modules.{u, m} B S hS F hF,
-      G.IsQuasicoherentOnSite ↔ IsCartesianOnAffineCharts G)
+      (SheafOfModules.IsQuasicoherentOnSite G) ↔ IsCartesianOnAffineCharts G)
     {ι : Type w} {G : ι → Modules.{u, m} B S hS F hF} (c : Cofan G) (hc : IsColimit c)
-    (hG : ∀ i, (G i).IsQuasicoherentOnSite) :
-    c.pt.IsQuasicoherentOnSite :=
+    (hG : ∀ i, (SheafOfModules.IsQuasicoherentOnSite (G i))) :
+    (SheafOfModules.IsQuasicoherentOnSite c.pt) :=
   (h03DX _).2 (isCartesianOnAffineCharts_coproduct B S hS F hF c hc
     fun i => (h03DX _).1 (hG i))
 
@@ -79,13 +81,14 @@ sum of quasi-coherent `𝒪_F`-modules is quasi-coherent, granted Descent, Propo
 module universe in question. -/
 theorem isQuasicoherentOnSite_sigma_of_h03DX
     (h03DX : ∀ G : Modules.{u, m} B S hS F hF,
-      G.IsQuasicoherentOnSite ↔ IsCartesianOnAffineCharts G)
+      (SheafOfModules.IsQuasicoherentOnSite G) ↔ IsCartesianOnAffineCharts G)
     {ι : Type w} (G : ι → Modules.{u, m} B S hS F hF) [HasCoproduct G]
-    (hG : ∀ i, (G i).IsQuasicoherentOnSite) :
-    (∐ G).IsQuasicoherentOnSite :=
+    (hG : ∀ i, (SheafOfModules.IsQuasicoherentOnSite (G i))) :
+    (SheafOfModules.IsQuasicoherentOnSite (∐ G)) :=
   isQuasicoherentOnSite_of_isColimit_cofan_of_h03DX B S hS F hF h03DX _
     (coproductIsCoproduct G) hG
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

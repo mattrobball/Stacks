@@ -44,34 +44,36 @@ structure of `D` (tag 02MS) is not an assumption: a proof that needs it takes th
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.ObjectProperty.SerreClassLocalization
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty _root_.CategoryTheory.ObjectProperty.SerreClassLocalization
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 section Faithful
 
-variable {C D B : Type*} [Category* C] [Category* D] [Category* B] [Abelian C] [Abelian B]
-  (L : C ⥤ D) (P : ObjectProperty C) [P.IsSerreClass] [L.IsLocalization P.isoModSerre]
-  [Preadditive D] [L.Additive] {F : C ⥤ B}
+variable {C D B : Type*} [Category* C] [Category* D] [Category* B] [CategoryTheory.Abelian C] [CategoryTheory.Abelian B]
+  (L : C ⥤ D) (P : CategoryTheory.ObjectProperty C) [P.IsSerreClass] [L.IsLocalization P.isoModSerre]
+  [CategoryTheory.Preadditive D] [L.Additive] {F : C ⥤ B}
   [PreservesFiniteLimits F] [PreservesFiniteColimits F] (G : D ⥤ B) (e : L ⋙ G ≅ F)
 
 /-- An exact functor killing `f` kills the image of `f`: the image injects into the target after
 applying `F`, and that mono is zero because it is preceded by the epi `F.map (factorThruImage f)`
 onto it. -/
 lemma isZero_obj_image_of_map_eq_zero {X Y : C} (f : X ⟶ Y) (hf : F.map f = 0) :
-    IsZero (F.obj (Abelian.image f)) := by
-  have : Mono (F.map (Abelian.image.ι f)) := F.map_mono _
-  refine IsZero.of_mono_eq_zero (F.map (Abelian.image.ι f)) ?_
-  rw [← cancel_epi (F.map (Abelian.factorThruImage f)), comp_zero, ← F.map_comp,
-    Abelian.image.fac, hf]
+    IsZero (F.obj (CategoryTheory.Abelian.image f)) := by
+  have : CategoryTheory.Mono (F.map (CategoryTheory.Abelian.image.ι f)) := F.map_mono _
+  refine IsZero.of_mono_eq_zero (F.map (CategoryTheory.Abelian.image.ι f)) ?_
+  rw [← CategoryTheory.cancel_epi (F.map (CategoryTheory.Abelian.factorThruImage f)), comp_zero, ← F.map_comp,
+    CategoryTheory.Abelian.image.fac, hf]
 
 omit [PreservesFiniteColimits F] in
 include L P e in
 /-- A lift of an exact functor through the localization is additive. -/
 lemma additive_of_iso : G.Additive := by
   have : F.Additive := F.additive_of_preserves_binary_products
-  have : (L ⋙ G).Additive := Functor.additive_of_iso e.symm
-  exact (Localization.functor_additive_iff L P.isoModSerre G).2 inferInstance
+  have : (L ⋙ G).Additive := CategoryTheory.Functor.additive_of_iso e.symm
+  exact (CategoryTheory.Localization.functor_additive_iff L P.isoModSerre G).2 inferInstance
 
 include L P e in
 /-- **Stacks 06XK**, for an arbitrary lift `G` of `F` through `L`.
@@ -86,25 +88,25 @@ lies in `Ker F = P`, and `map_eq_zero_iff` gives `L f = 0`. -/
 theorem faithful_iff : G.Faithful ↔ P = F.kernel := by
   have hG : G.Additive := additive_of_iso L P G e
   have hinv : P.isoModSerre.IsInvertedBy F := by
-    rw [← MorphismProperty.IsInvertedBy.iff_of_iso _ e]
-    exact MorphismProperty.IsInvertedBy.of_comp _ _ (Localization.inverts L _) _
+    rw [← CategoryTheory.MorphismProperty.IsInvertedBy.iff_of_iso _ e]
+    exact CategoryTheory.MorphismProperty.IsInvertedBy.of_comp _ _ (CategoryTheory.Localization.inverts L _) _
   have hle : P ≤ F.kernel := P.le_kernel_of_isoModSerre_isInvertedBy F hinv
   constructor
   · intro _
     refine le_antisymm hle (fun X hX ↦ ?_)
-    rw [← isZero_obj_iff L P, IsZero.iff_id_eq_zero]
+    rw [← CategoryTheory.ObjectProperty.SerreClassLocalization.isZero_obj_iff L P, IsZero.iff_id_eq_zero]
     refine (G.map_injective_iff _ _).1 ?_
     rw [G.map_id, G.map_zero]
-    exact ((e.app X).isZero_iff.2 ((prop_inverseImage_iff _ _ _).1 hX)).eq_of_src _ _
+    exact ((e.app X).isZero_iff.2 ((CategoryTheory.ObjectProperty.prop_inverseImage_iff _ _ _).1 hX)).eq_of_src _ _
   · intro hP
-    refine Functor.faithful_of_comp_cancel_zero_of_hasLeftCalculusOfFractions L P.isoModSerre G
+    refine CategoryTheory.Functor.faithful_of_comp_cancel_zero_of_hasLeftCalculusOfFractions L P.isoModSerre G
       (fun X Y f hf ↦ ?_)
     have hFf : F.map f = 0 := by
       have h := e.inv.naturality f
-      rw [Functor.comp_map, hf, comp_zero] at h
-      rw [← cancel_mono (e.inv.app Y), h, zero_comp]
-    rw [map_eq_zero_iff L P]
-    exact hP.ge _ ((prop_inverseImage_iff _ _ _).2 (isZero_obj_image_of_map_eq_zero f hFf))
+      rw [CategoryTheory.Functor.comp_map, hf, comp_zero] at h
+      rw [← CategoryTheory.cancel_mono (e.inv.app Y), h, zero_comp]
+    rw [CategoryTheory.ObjectProperty.SerreClassLocalization.map_eq_zero_iff L P]
+    exact hP.ge _ ((CategoryTheory.ObjectProperty.prop_inverseImage_iff _ _ _).2 (isZero_obj_image_of_map_eq_zero f hFf))
 
 section CanonicalLift
 
@@ -114,11 +116,11 @@ variable (F)
 turns `P ≤ F.kernel` into `P.isoModSerre.IsInvertedBy F`, which is what `Localization.lift`
 wants. -/
 noncomputable def liftOfLeKernel (hP : P ≤ F.kernel) : D ⥤ B :=
-  Localization.lift F ((P.isoModSerre_isInvertedBy_iff F).2 hP) L
+  CategoryTheory.Localization.lift F ((P.isoModSerre_isInvertedBy_iff F).2 hP) L
 
 /-- The induced functor does lift `F`, that is `L ⋙ F̄ ≅ F`. -/
 noncomputable def liftOfLeKernelFac (hP : P ≤ F.kernel) : L ⋙ liftOfLeKernel L P F hP ≅ F :=
-  Localization.fac F _ L
+  CategoryTheory.Localization.fac F _ L
 
 /-- **Stacks 06XK.** For an exact `F : A ⥤ B` and a Serre subcategory `C ⊂ A` contained in `Ker F`,
 the induced functor `F̄ : A/C ⥤ B` is faithful exactly when `C` is all of `Ker F`. -/
@@ -133,18 +135,18 @@ end Faithful
 
 section ShortExact
 
-variable {C D : Type*} [Category* C] [Category* D] [Abelian C]
-  (L : C ⥤ D) (P : ObjectProperty C) [P.IsSerreClass] [L.IsLocalization P.isoModSerre]
-  [Preadditive D] [L.Additive]
+variable {C D : Type*} [Category* C] [Category* D] [CategoryTheory.Abelian C]
+  (L : C ⥤ D) (P : CategoryTheory.ObjectProperty C) [P.IsSerreClass] [L.IsLocalization P.isoModSerre]
+  [CategoryTheory.Preadditive D] [L.Additive]
 
 include P in
 /-- The localization functor `L` sends short exact sequences to short exact sequences, since it
 is exact (`preservesFiniteLimits` and `preservesFiniteColimits`, part of Stacks 02MS). The short
 complex `S` is strict-implicit, so that `shortExact_map L P` is itself a proof of
 `∀ ⦃S⦄, S.ShortExact → (S.map L).ShortExact`. -/
-lemma shortExact_map ⦃S : ShortComplex C⦄ (hS : S.ShortExact) : (S.map L).ShortExact := by
-  have := preservesFiniteLimits L P
-  have := preservesFiniteColimits L P
+lemma shortExact_map ⦃S : CategoryTheory.ShortComplex C⦄ (hS : S.ShortExact) : (S.map L).ShortExact := by
+  have := CategoryTheory.ObjectProperty.SerreClassLocalization.preservesFiniteLimits L P
+  have := CategoryTheory.ObjectProperty.SerreClassLocalization.preservesFiniteColimits L P
   exact hS.map_of_exact L
 
 include P in
@@ -156,13 +158,13 @@ By `epi_iff`, the arrow `S.g` is isomorphic to `L.map g` for an epimorphism `g` 
 kernel of `g` followed by `g` is short exact, and so is its image under `L`, which is then
 isomorphic to `S` because a short exact sequence is determined up to isomorphism by its second
 arrow (`ShortComplex.ShortExact.isoMk`). -/
-lemma exists_shortExact_map_iso (S : ShortComplex D) (hS : S.ShortExact) :
-    ∃ T : ShortComplex C, T.ShortExact ∧ Nonempty (T.map L ≅ S) := by
-  let := abelian L P
-  obtain ⟨X, Y, g, _, ⟨e⟩⟩ := (epi_iff L P S.g).1 hS.epi_g
+lemma exists_shortExact_map_iso (S : CategoryTheory.ShortComplex D) (hS : S.ShortExact) :
+    ∃ T : CategoryTheory.ShortComplex C, T.ShortExact ∧ Nonempty (T.map L ≅ S) := by
+  let := CategoryTheory.ObjectProperty.SerreClassLocalization.abelian L P
+  obtain ⟨X, Y, g, _, ⟨e⟩⟩ := (CategoryTheory.ObjectProperty.SerreClassLocalization.epi_iff L P S.g).1 hS.epi_g
   have hT := ShortComplex.shortExact_mk_kernel_ι g
-  exact ⟨_, hT, ⟨(shortExact_map L P hT).isoMk hS ⟨e.hom.left, e.inv.left, by simp, by simp⟩
-    ⟨e.hom.right, e.inv.right, by simp, by simp⟩ (Arrow.w_mk e.hom)⟩⟩
+  exact ⟨_, hT, ⟨(CategoryTheory.ShortComplex.ShortExact.isoMk (shortExact_map L P hT) hS ⟨e.hom.left, e.inv.left, by simp, by simp⟩
+    ⟨e.hom.right, e.inv.right, by simp, by simp⟩ (CategoryTheory.Arrow.w_mk e.hom))⟩⟩
 
 /-- **Stacks 02MX (2)**, exactness in the quotient: a short complex `T` becomes exact after
 applying `L` if and only if its homology satisfies `P`.
@@ -173,14 +175,16 @@ For a 2-periodic complex `(M, φ, ψ)` (Stacks 02MW), that is `φ ψ : M ⟶ M` 
 complexes, this lemma is the "in other words" of 02MX (2): `(M, φ, ψ)` becomes exact in the
 quotient if and only if `H⁰(M, φ, ψ)` and `H¹(M, φ, ψ)` satisfy `P`. -/
 @[stacks 02MX "(2): `(M, φ, ψ)` becomes exact in `D` iff its homology satisfies `P`"]
-lemma exact_map_iff (T : ShortComplex C) : (T.map L).Exact ↔ P T.homology := by
-  have := preservesFiniteLimits L P
-  have := preservesFiniteColimits L P
-  rw [ShortComplex.exact_iff_isZero_homology, (T.mapHomologyIso L).isZero_iff,
-    isZero_obj_iff L P]
+lemma exact_map_iff (T : CategoryTheory.ShortComplex C) : (T.map L).Exact ↔ P T.homology := by
+  have := CategoryTheory.ObjectProperty.SerreClassLocalization.preservesFiniteLimits L P
+  have := CategoryTheory.ObjectProperty.SerreClassLocalization.preservesFiniteColimits L P
+  rw [CategoryTheory.ShortComplex.exact_iff_isZero_homology, (T.mapHomologyIso L).isZero_iff,
+    CategoryTheory.ObjectProperty.SerreClassLocalization.isZero_obj_iff L P]
 
 end ShortExact
 
 end SerreClassLocalization
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
 end CategoryTheory.ObjectProperty
+end Stacks

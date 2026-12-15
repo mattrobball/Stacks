@@ -41,8 +41,9 @@ closed subschemes of `Proj_T(𝒜|_T)` and the scheme case Stacks 0801 applies.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 open Stacks.AlgebraicGeometry.RelativeProjMapDomain
@@ -104,7 +105,7 @@ theorem surjectiveOnAffineSections_quotientHomPoints (T : BigFppfOver s.site s.b
     ((J.quotientHomPoints.hom T f).app (n : ℤ)) W hW
 
 /-- A section killed by `φ` is killed by any morphism factoring through `φ`. -/
-theorem _root_.AlgebraicGeometry.Scheme.Modules.Hom.app_eq_zero_of_eq_comp {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.Hom.app_eq_zero_of_eq_comp {X : Scheme.{u}}
     {M N K : X.Modules} (φ : M ⟶ N) (ψ : N ⟶ K) (χ : M ⟶ K) (h : χ = φ ≫ ψ) (W : X.Opens)
     (a : Γ(M, W)) (ha : φ.app W a = 0) : χ.app W a = 0 := by
   subst h
@@ -203,7 +204,7 @@ theorem quasiCompact_relativeProj_toBase
 
 /-- Composing two closed immersions with an isomorphism of their target preserves the inclusion
 of their ideal sheaves. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.ker_comp_le_ker_comp_of_isIso {Y₁ Y₂ W W' : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.ker_comp_le_ker_comp_of_isIso {Y₁ Y₂ W W' : Scheme.{u}}
     (a : Y₁ ⟶ W) (b : Y₂ ⟶ W) (e : W ⟶ W') [AlgebraicGeometry.IsClosedImmersion a]
     (h : a.ker ≤ b.ker) : (a ≫ e).ker ≤ (b ≫ e).ker := by
   rw [← AlgebraicGeometry.IsClosedImmersion.lift_fac a b h, Category.assoc]
@@ -323,3 +324,4 @@ theorem exists_iso_quotientProjHom_of_chart (T : BigFppfOver s.site s.base s.con
       (ker_eq_ker_projQuotientHom_twistKer _ _ _).symm)
 
 end AlgebraicGeometry.Space.RelativeProjSituation
+end Stacks

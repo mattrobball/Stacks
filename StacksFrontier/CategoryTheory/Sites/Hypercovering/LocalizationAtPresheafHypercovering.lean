@@ -478,7 +478,7 @@ end Conditions
 
 section Coskeleton
 
-open SimplicialObject
+open _root_.SimplicialObject _root_.CategoryTheory.SimplicialObject
 
 /-- **A functor preserving the limits that define `cosk_n` commutes with `cosk_n`, compatibly
 with the unit of the coskeleton adjunction.** The comparison is the canonical isomorphism of
@@ -627,7 +627,7 @@ theorem isLocallySurjective_higherMatchingMap_iff
   let := hasPositiveCoskeleta.{w} (C := C) n hn
   have : NeZero n := ⟨by omega⟩
   have hconn : ∀ c : SimplexCategoryᵒᵖ,
-      IsConnected (StructuredArrow c (SimplexCategory.Truncated.inclusion n).op) :=
+      CategoryTheory.IsConnected (StructuredArrow c (SimplexCategory.Truncated.inclusion n).op) :=
     fun c ↦ Functor.Final.out c
   obtain ⟨e, he⟩ := exists_coskAdj_unit_comp_eq (forgetSR.{w} G) n K
   rw [higherMatchingMap_eq, higherMatchingMap_eq, isLocallySurjective_map_iff J J' hJ']

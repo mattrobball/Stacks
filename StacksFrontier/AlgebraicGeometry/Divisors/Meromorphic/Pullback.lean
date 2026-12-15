@@ -50,16 +50,18 @@ opens are represented intrinsically by their rings of sections.
 
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A section of the structure sheaf on `U`, regarded as a global section of the unit module
 of the locally ringed space restricted to `U`. -/
 noncomputable abbrev structureSheafSectionOver
-    (X : LocallyRingedSpace.{u}) (U : Opens X) (s : X.presheaf.obj (op U)) : (SheafOfModules.unit
+    (X : AlgebraicGeometry.LocallyRingedSpace.{u}) (U : Opens X) (s : X.presheaf.obj (op U)) : (SheafOfModules.unit
       (Stacks.SheafOfModules.TensorSheafification.structureSheaf (X.restrict
         U.isOpenEmbedding).presheaf
         ((Presheaf.isSheaf_iff_isSheaf_comp _ (X.restrict U.isOpenEmbedding).presheaf
@@ -79,21 +81,21 @@ noncomputable abbrev structureSheafSectionOver
 of the original space. -/
 @[simp]
 theorem structureSheafSectionOver_val
-    (X : LocallyRingedSpace.{u}) (U : Opens X) (s : X.presheaf.obj (op U))
+    (X : AlgebraicGeometry.LocallyRingedSpace.{u}) (U : Opens X) (s : X.presheaf.obj (op U))
     (W : Opens U) (h : U.isOpenEmbedding.functor.obj W ≤ U) :
     (structureSheafSectionOver X U s).val (op W) = X.presheaf.map (homOfLE h).op s := rfl
 
 /-- A section of the structure sheaf is regular on `U` when multiplication by all of its
 restrictions is a monomorphism on the locally ringed space restricted to `U`. -/
 noncomputable abbrev IsRegularSectionOn
-    (X : LocallyRingedSpace.{u}) (U : Opens X) (s : X.presheaf.obj (op U)) : Prop :=
+    (X : AlgebraicGeometry.LocallyRingedSpace.{u}) (U : Opens X) (s : X.presheaf.obj (op U)) : Prop :=
   IsRegularSection (X.restrict U.isOpenEmbedding).presheaf
     ((Presheaf.isSheaf_iff_isSheaf_comp _ (X.restrict U.isOpenEmbedding).presheaf
       (forget₂ CommRingCat RingCat)).mp (X.restrict U.isOpenEmbedding).IsSheaf)
     (structureSheafSectionOver X U s)
 
 /-- Pull a section on `V` back to an open `U` contained in the inverse image of `V`. -/
-noncomputable abbrev pullbackSection {X Y : LocallyRingedSpace.{u}} (f : X ⟶ Y)
+noncomputable abbrev pullbackSection {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}} (f : X ⟶ Y)
     (U : Opens X) (V : Opens Y) (h : U ≤ (Opens.map f.base).obj V)
     (s : Y.presheaf.obj (op V)) : X.presheaf.obj (op U) :=
   X.presheaf.map (homOfLE h).op (f.c.app (op V) s)
@@ -103,7 +105,7 @@ pair of opens sends regular sections of the target structure sheaf to regular se
 source structure sheaf. -/
 @[stacks 02OT, ega "IV 20.1.11" "M_f = M_X condition"]
 noncomputable abbrev PullbacksMeromorphicSections
-    {X Y : LocallyRingedSpace.{u}} (f : X ⟶ Y) : Prop :=
+    {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}} (f : X ⟶ Y) : Prop :=
   ∀ (U : Opens X) (V : Opens Y) (h : U ≤ (Opens.map f.base).obj V) (s : Y.presheaf.obj (op V)),
     IsRegularSectionOn Y V s → IsRegularSectionOn X U (pullbackSection f U V h s)
 
@@ -122,7 +124,7 @@ private lemma isSMulRegular_iff_of_ringIso
 /-- The germ of `structureSheafSectionOver X U s` at a point of `U`, transported along the
 isomorphism identifying the stalks of `X` and of its restriction to `U`, is the germ of `s`. -/
 private lemma structureSheafSectionOver_germ_map
-    (X : LocallyRingedSpace.{u}) (U : Opens X) (s : X.presheaf.obj (op U))
+    (X : AlgebraicGeometry.LocallyRingedSpace.{u}) (U : Opens X) (s : X.presheaf.obj (op U))
     (x : U) :
     (X.restrictStalkIso U.isOpenEmbedding x).hom
         ((X.restrict U.isOpenEmbedding).presheaf.germ ⊤ x trivial
@@ -142,7 +144,7 @@ private lemma structureSheafSectionOver_germ_map
   have hval := structureSheafSectionOver_val X U s W hW
   have hmapId : homOfLE hW = eqToHom htop := Subsingleton.elim _ _
   have h' := congrArg (fun φ => φ (sec.val (.op W)))
-    (PresheafedSpace.restrictStalkIso_hom_eq_germ
+    (AlgebraicGeometry.PresheafedSpace.restrictStalkIso_hom_eq_germ
       X.toPresheafedSpace U.isOpenEmbedding W x' trivial)
   rw [hval, hmapId] at h'
   have hres := X.presheaf.germ_res_apply (eqToHom htop) (U.inclusion' x') hxW s
@@ -157,7 +159,7 @@ regular on `U` exactly when its germ at every point of `U` is a nonzerodivisor. 
 `AlgebraicGeometry.isRegularSection_iff_stalk` for the restriction to `U`, whose stalks are
 those of the ambient space. -/
 theorem isRegularSectionOn_iff_forall_isSMulRegular_germ
-    (X : LocallyRingedSpace.{u}) (U : Opens X) (s : X.presheaf.obj (op U)) :
+    (X : AlgebraicGeometry.LocallyRingedSpace.{u}) (U : Opens X) (s : X.presheaf.obj (op U)) :
     IsRegularSectionOn X U s ↔
       ∀ (z : X) (hz : z ∈ U),
         IsSMulRegular (X.presheaf.stalk z) (X.presheaf.germ U z hz s) := by
@@ -171,33 +173,33 @@ end AffineCriterion
 
 /-- If the maps on rings of sections over every compatible pair of affine opens preserve
 nonzerodivisors, then pullbacks of meromorphic functions are defined. -/
-theorem pullbacksMeromorphicSections_of_affine {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hregular : ∀ (V : Opens Y) (U : Opens X), IsAffineOpen V → IsAffineOpen U →
+theorem pullbacksMeromorphicSections_of_affine {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (hregular : ∀ (V : Opens Y) (U : Opens X), AlgebraicGeometry.IsAffineOpen V → AlgebraicGeometry.IsAffineOpen U →
       ∀ (h : U ≤ (Opens.map f.base).obj V) (s : Y.presheaf.obj (op V)),
         IsSMulRegular (Y.presheaf.obj (op V)) s →
           IsSMulRegular (X.presheaf.obj (op U))
             (pullbackSection f.toLRSHom U V h s)) :
     PullbacksMeromorphicSections f.toLRSHom := by
   intro U V h s hs
-  have key : ∀ {y : Y} (hy : y ∈ V), ∃ (V₀ : Opens Y) (hV₀V : V₀ ≤ V), IsAffineOpen V₀ ∧
+  have key : ∀ {y : Y} (hy : y ∈ V), ∃ (V₀ : Opens Y) (hV₀V : V₀ ≤ V), AlgebraicGeometry.IsAffineOpen V₀ ∧
       y ∈ V₀ ∧ IsSMulRegular (Y.presheaf.obj (op V₀)) (Y.presheaf.map (homOfLE hV₀V).op s) := by
     intro y hy
-    let y' : Scheme.Opens.toScheme V := ⟨y, hy⟩
+    let y' : AlgebraicGeometry.Scheme.Opens.toScheme V := ⟨y, hy⟩
     obtain ⟨W, hW, hyW, _⟩ :=
-      exists_isAffineOpen_mem_and_subset (U := ⊤) (by simp : y' ∈ (⊤ : Opens _))
-    have : IsAffine W.toScheme := hW
-    let g : W.toScheme ⟶ Y := Scheme.Opens.ι W ≫ Scheme.Opens.ι V
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (by simp : y' ∈ (⊤ : Opens _))
+    have : AlgebraicGeometry.IsAffine W.toScheme := hW
+    let g : W.toScheme ⟶ Y := AlgebraicGeometry.Scheme.Opens.ι W ≫ AlgebraicGeometry.Scheme.Opens.ι V
     let V₀ : Opens Y := V.isOpenEmbedding.functor.obj W
     have hV₀eq : g.opensRange = V₀ := by
       dsimp only [g, V₀]
-      rw [Scheme.Hom.opensRange_comp, Scheme.Opens.opensRange_ι]
+      rw [AlgebraicGeometry.Scheme.Hom.opensRange_comp, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
       rfl
     have hV₀V : V₀ ≤ V := by
       dsimp only [V₀]
       change Set.image (ConcreteCategory.hom V.inclusion') W.carrier ⊆ V.carrier
       rintro z ⟨w, hw, rfl⟩
       exact w.property
-    refine ⟨V₀, hV₀V, by rw [← hV₀eq]; exact isAffineOpen_opensRange g, ⟨y', hyW, rfl⟩, ?_⟩
+    refine ⟨V₀, hV₀V, by rw [← hV₀eq]; exact AlgebraicGeometry.isAffineOpen_opensRange g, ⟨y', hyW, rfl⟩, ?_⟩
     rw [← structureSheafSectionOver_val Y.toLocallyRingedSpace V s W hV₀V]
     exact (isRegularSection_iff_forall_isSMulRegular
       (Y.toLocallyRingedSpace.restrict V.isOpenEmbedding).toSheafedSpace
@@ -205,7 +207,7 @@ theorem pullbacksMeromorphicSections_of_affine {X Y : Scheme.{u}} (f : X ⟶ Y)
   refine (isRegularSectionOn_iff_forall_isSMulRegular_germ X.toLocallyRingedSpace U _).2
     fun z hz => ?_
   obtain ⟨V₀, hV₀V, hV₀, hzV₀, ht⟩ := key (h hz)
-  obtain ⟨T, hT, hzT, hTO⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨T, hT, hzT, hTO⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show z ∈ U ⊓ (Opens.map f.base).obj V₀ from ⟨hz, hzV₀⟩)
   have hTU : T ≤ U := fun z hz => (hTO hz).1
   have hTV₀ : T ≤ (Opens.map f.base).obj V₀ := fun z hz => (hTO hz).2
@@ -227,3 +229,4 @@ theorem pullbacksMeromorphicSections_of_affine {X Y : Scheme.{u}} (f : X ⟶ Y)
   exact isSMulRegular_germ_of_isAffineOpen X hT (hregular V₀ T hV₀ hT hTV₀ _ ht) ⟨z, hzT⟩
 
 end AlgebraicGeometry
+end Stacks

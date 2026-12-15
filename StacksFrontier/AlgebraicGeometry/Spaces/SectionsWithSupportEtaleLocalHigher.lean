@@ -190,15 +190,17 @@ here, exactly as in the degree-zero file, and is therefore not assumed.
 * [Stacks Project, Tag 0A4P](https://stacks.math.columbia.edu/tag/0A4P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 03FV for charts.** Let `f : X ⟶ Y` be an étale morphism of algebraic spaces and let
@@ -443,9 +445,9 @@ def higherSectionsWithSupportEtaleRestrictionIso
   haveI := preservesFiniteColimits_etaleAbelianRestriction B S hS f hf
   haveI := preservesInjectiveObjects_etaleAbelianRestriction B S hS f hf
   haveI : (etaleAbelianRestriction.{u + 1} B S hS f hf).PreservesHomology := inferInstance
-  (Functor.rightDerivedCompIso (sectionsWithSupport.{u + 1} B S hS Y.obj T)
+  (CategoryTheory.Functor.rightDerivedCompIso (sectionsWithSupport.{u + 1} B S hS Y.obj T)
       (etaleAbelianRestriction.{u + 1} B S hS f hf) q).symm ≪≫
-    Functor.rightDerivedIsoOfNatIso
+    CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (sectionsWithSupportEtaleRestrictionIso.{u + 1} B S hS f hf T) q ≪≫
     Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso
       (etaleAbelianRestriction.{u + 1} B S hS f hf)
@@ -482,3 +484,4 @@ def closedHigherSectionsWithSupportEtaleRestrictionIso {W Z : AlgebraicSpaces B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

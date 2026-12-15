@@ -56,15 +56,17 @@ chart and let `R = h_U ×_F h_U`. Stacks 040U states that the following are equi
 * [Stacks Project, Tag 0ACK](https://stacks.math.columbia.edu/tag/0ACK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -84,12 +86,12 @@ theorem finite_points_fieldFibre_of_isFinite {F : (BigFppfOver B S hS)ᵒᵖ ⥤
     (p : FieldValuedPoint B S hS F) {U : BigFppfOver B S hS} (φ : yoneda.obj U ⟶ F)
     (hfin : IsFinite B S hS (pullback.fst (fieldMorphism B S hS F p) φ)) :
     Finite (points B S hS (fieldFibre B S hS φ p)) := by
-  have hpaff : IsAffine ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of p.carrier)))
+  have hpaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   obtain ⟨V, pr, i, hVaff, hprfin, hsq⟩ := hfin p.siteObject hpaff (𝟙 _)
   have : IsIso i := hsq.isIso_fst_of_isIso
   have : Subsingleton ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   have hVfin : Finite ((BigFppfOver.toScheme B S hS).obj V) := by
     rcases isEmpty_or_nonempty ((BigFppfOver.toScheme B S hS).obj V) with _ | hne
     · exact Finite.of_subsingleton
@@ -113,11 +115,11 @@ theorem presheaf_isFinite_pullback_fst_fieldMorphism_of_finite_points
     {U : BigFppfOver B S hS} {φ : yoneda.obj U ⟶ F} (hφ : IsEtale B S hS φ)
     (hfin : Finite (points B S hS (fieldFibre B S hS φ p))) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
       (pullback.fst (fieldMorphism B S hS F p) φ) := by
   have hφp : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ := presheaf_etale_of_isEtale B S hS hφ
   have sqW := hφp.rep.isPullback (fieldMorphism B S hS F p)
   have hWet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
@@ -134,7 +136,7 @@ theorem presheaf_isFinite_pullback_fst_fieldMorphism_of_finite_points
     isFinite_of_etale_of_finite p.carrier ((BigFppfOver.toScheme B S hS).map
       (hφp.rep.snd (fieldMorphism B S hS F p)))
   set Q := MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have hQbc : Q.IsStableUnderBaseChange := by
     constructor
@@ -169,7 +171,7 @@ theorem finite_relationFibre_of_finite_chartFibre (F : (BigFppfOver B S hS)ᵒ�
     (relationFibre B S hS F φ x).Finite := by
   have hUalg : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
   let D : PointsFibresDiagram B S hS :=
-    { W := pullback φ φ
+    { W := Limits.pullback φ φ
       Z := yoneda.obj U
       X := yoneda.obj U
       Y := F
@@ -187,16 +189,16 @@ theorem finite_relationFibre_of_finite_chartFibre (F : (BigFppfOver B S hS)ᵒ�
       (isLocallyQuasiFinite_of_isEtale B S hS hF hφ) b
   have hsub : relationFibre B S hS F φ x ⊆
       ⋃ a ∈ chartFibre B S hS F φ x, ⋃ b ∈ chartFibre B S hS F φ x,
-        {r : points B S hS (pullback φ φ) |
-          pointsMap B S hS (pullback φ φ) (pullback.fst φ φ) r = a ∧
-          pointsMap B S hS (pullback φ φ) (pullback.snd φ φ) r = b} := by
+        {r : points B S hS (Limits.pullback φ φ) |
+          pointsMap B S hS (Limits.pullback φ φ) (pullback.fst φ φ) r = a ∧
+          pointsMap B S hS (Limits.pullback φ φ) (pullback.snd φ φ) r = b} := by
     intro r hr
     have ha : pointsMap B S hS (yoneda.obj U) φ
-        (pointsMap B S hS (pullback φ φ) (pullback.fst φ φ) r) = x := by
+        (pointsMap B S hS (Limits.pullback φ φ) (pullback.fst φ φ) r) = x := by
       rw [← pointsMap_comp_apply]
       exact hr
     have hb : pointsMap B S hS (yoneda.obj U) φ
-        (pointsMap B S hS (pullback φ φ) (pullback.snd φ φ) r) = x := by
+        (pointsMap B S hS (Limits.pullback φ φ) (pullback.snd φ φ) r) = x := by
       rw [← pointsMap_comp_apply, ← pullback.condition, pointsMap_comp_apply]
       exact ha
     exact Set.mem_biUnion ha (Set.mem_biUnion hb ⟨rfl, rfl⟩)
@@ -246,7 +248,7 @@ theorem finiteFibres_of_mono_isFinite_fieldFibre (F : (BigFppfOver B S hS)ᵒᵖ
     (h : ∃ p : FieldValuedPoint B S hS F, p.class B S hS F = x ∧
       Mono (fieldMorphism B S hS F p) ∧
       IsFinite B S hS (pullback.fst (fieldMorphism B S hS F p) φ) ∧
-      Nonempty (points B S hS (pullback (fieldMorphism B S hS F p) φ))) :
+      Nonempty (points B S hS (Limits.pullback (fieldMorphism B S hS F p) φ))) :
     (∃ a : points B S hS (yoneda.obj U), pointsMap B S hS (yoneda.obj U) φ a = x) ∧
       (chartFibre B S hS F φ x).Finite ∧ (relationFibre B S hS F φ x).Finite := by
   obtain ⟨p, hpx, hmono, hIsFin, hne⟩ := h
@@ -272,15 +274,15 @@ theorem exists_mono_isFinite_fieldFibre_of_finiteFibres
     ∃ p : FieldValuedPoint B S hS F, p.class B S hS F = x ∧
       Mono (fieldMorphism B S hS F p) ∧
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf
         (pullback.fst (fieldMorphism B S hS F p) φ) ∧
-      Nonempty (points B S hS (pullback (fieldMorphism B S hS F p) φ)) := by
+      Nonempty (points B S hS (Limits.pullback (fieldMorphism B S hS F p) φ)) := by
   obtain ⟨⟨a, ha⟩, hchart, hrel⟩ := h
   have h1 : HasFiniteRelationFiberAt B S hS F x := by
     refine ⟨U, φ, a, a, hφ, ha, ha, hrel.subset ?_⟩
     rintro r ⟨hra, -⟩
-    change pointsMap B S hS (pullback φ φ) (pullback.fst φ φ ≫ φ) r = x
+    change pointsMap B S hS (Limits.pullback φ φ) (pullback.fst φ φ ≫ φ) r = x
     rw [pointsMap_comp, Function.comp_apply, hra, ha]
   obtain ⟨p, hpx, hmono⟩ :=
     HasFiniteRelationFiberAtEveryEtaleChart.hasMonomorphicFieldRepresentative B S hS F hF
@@ -309,10 +311,10 @@ theorem finiteFibres_iff_exists_mono_isFinite_fieldFibre
       ∃ p : FieldValuedPoint B S hS F, p.class B S hS F = x ∧
         Mono (fieldMorphism B S hS F p) ∧
         (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf
           (pullback.fst (fieldMorphism B S hS F p) φ) ∧
-        Nonempty (points B S hS (pullback (fieldMorphism B S hS F p) φ)) := by
+        Nonempty (points B S hS (Limits.pullback (fieldMorphism B S hS F p) φ)) := by
   refine ⟨exists_mono_isFinite_fieldFibre_of_finiteFibres B S hS F hF hφ, ?_⟩
   rintro ⟨p, hpx, hmono, hpre, hnonempty⟩
   exact finiteFibres_of_mono_isFinite_fieldFibre B S hS F hF hφ
@@ -341,3 +343,4 @@ theorem hasMonomorphicFieldRepresentative_of_everyEtaleChart_yoneda
 end AlgebraicGeometry.Space
 
 end
+end Stacks

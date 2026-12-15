@@ -67,7 +67,7 @@ attribute [local instance] Stacks.SheafOfModules.openSubspaceEquivalenceFunctorI
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe v u
 

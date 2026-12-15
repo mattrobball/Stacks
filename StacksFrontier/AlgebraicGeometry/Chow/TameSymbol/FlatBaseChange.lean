@@ -43,7 +43,7 @@ of the determinant (0GSY) and 0GSZ again it is the right side.
 
 @[expose] public section
 
-open IsLocalRing AlgebraicGeometry
+open IsLocalRing _root_.Stacks.AlgebraicGeometry
 
 open scoped TensorProduct
 
@@ -89,14 +89,14 @@ variable {A : Type u} {A' : Type v} [CommRing A] [CommRing A'] [IsNoetherianRing
   [IsLocalHom (algebraMap A A')] {B : Type w} [CommRing B] [Algebra A B] {r : ℕ} {a : Fin r → A}
 
 /-- The maximal ideal of `B` under a maximal ideal of `A' ⊗_A B`. -/
-noncomputable def underPoint (P : TameSymbolPreparation a B) (Q : MaximalSpectrum (A' ⊗[A] B)) :
+noncomputable def underPoint (P : AlgebraicGeometry.TameSymbolPreparation a B) (Q : MaximalSpectrum (A' ⊗[A] B)) :
     MaximalSpectrum B :=
-  ⟨TameSymbolPreparation.underIdeal Q.asIdeal, P.underIdeal_isMaximal Q.asIdeal⟩
+  ⟨AlgebraicGeometry.TameSymbolPreparation.underIdeal Q.asIdeal, P.underIdeal_isMaximal Q.asIdeal⟩
 
 /-- A quotient of a localization of a finite extension of a one-dimensional Noetherian local
 ring by a nonzerodivisor has finite length over that localization. -/
 theorem isFiniteLength_quotient_localization [Ring.KrullDimLE 1 A]
-    (P : TameSymbolPreparation a B) (q : Ideal B) [q.IsMaximal] {π : Localization.AtPrime q}
+    (P : AlgebraicGeometry.TameSymbolPreparation a B) (q : Ideal B) [q.IsMaximal] {π : Localization.AtPrime q}
     (hπ : IsRegular π) :
     IsFiniteLength (Localization.AtPrime q) (Localization.AtPrime q ⧸ Ideal.span {π}) := by
   let := P.finite
@@ -111,7 +111,7 @@ theorem isFiniteLength_quotient_localization [Ring.KrullDimLE 1 A]
 the length of `B_𝔮 / π`. -/
 private theorem exists_det_eq_norm_pow_length_quotient {R : Type*} {S : Type*} [CommRing R]
     [CommRing S] [IsNoetherianRing R] [IsLocalRing R] [Algebra R S] [Ring.KrullDimLE 1 R] {n : ℕ}
-    {c : Fin n → R} (P : TameSymbolPreparation c S) (q : MaximalSpectrum S)
+    {c : Fin n → R} (P : AlgebraicGeometry.TameSymbolPreparation c S) (q : MaximalSpectrum S)
     [IsLocalHom (algebraMap R (Localization.AtPrime q.asIdeal))]
     (y : Localization.AtPrime q.asIdeal) :
     ∃ hM : IsFiniteLength R (Localization.AtPrime q.asIdeal ⧸ Ideal.span {P.parameter q.asIdeal}),
@@ -133,7 +133,7 @@ and `y` a family of elements of the local rings of `B`. With `m = length_{A'}(A'
 
 under `κ → κ'`, the product over the maximal ideals `𝔮'` of `B' = A' ⊗_A B` over `𝔮`. -/
 theorem map_norm_pow_eq_prod_fibre (hdim : ringKrullDim A = 1) (hdim' : ringKrullDim A' = 1)
-    (P : TameSymbolPreparation a B) (hnot : ¬ ∀ i, IsUnit (a i)) (q : MaximalSpectrum B)
+    (P : AlgebraicGeometry.TameSymbolPreparation a B) (hnot : ¬ ∀ i, IsUnit (a i)) (q : MaximalSpectrum B)
     (y : ∀ (p : Ideal B) [p.IsMaximal], Localization.AtPrime p)
     [Fintype (MaximalSpectrum (A' ⊗[A] B))] [DecidableEq (MaximalSpectrum B)]
     [∀ q : MaximalSpectrum B, IsLocalHom (algebraMap A (Localization.AtPrime q.asIdeal))]
@@ -146,10 +146,10 @@ theorem map_norm_pow_eq_prod_fibre (hdim : ringKrullDim A = 1) (hdim' : ringKrul
       ∏ Q : MaximalSpectrum (A' ⊗[A] B) with underPoint P Q = q,
         haveI := P.underIdeal_isMaximal Q.asIdeal
         Algebra.norm (ResidueField A') (residue (Localization.AtPrime Q.asIdeal)
-            (P.localMap Q.asIdeal (y (TameSymbolPreparation.underIdeal Q.asIdeal)))) ^
+            (P.localMap Q.asIdeal (y (AlgebraicGeometry.TameSymbolPreparation.underIdeal Q.asIdeal)))) ^
           (Ring.ord (Localization.AtPrime Q.asIdeal)
             (P.localMap Q.asIdeal
-              (P.parameter (TameSymbolPreparation.underIdeal Q.asIdeal)))).toNat := by
+              (P.parameter (AlgebraicGeometry.TameSymbolPreparation.underIdeal Q.asIdeal)))).toNat := by
   classical
   have : Ring.KrullDimLE 1 A := krullDimLE_one_of_ringKrullDim_eq_one hdim
   have : Ring.KrullDimLE 1 A' := krullDimLE_one_of_ringKrullDim_eq_one hdim'
@@ -157,39 +157,39 @@ theorem map_norm_pow_eq_prod_fibre (hdim : ringKrullDim A = 1) (hdim' : ringKrul
   have hm : Module.length A' (A' ⧸ Ideal.map (algebraMap A A') (maximalIdeal A)) = m :=
     (ENat.natCast_toNat (Module.length_ne_top_iff.mpr (isFiniteLength_closedFibre hdim hdim'))).symm
   obtain ⟨hMA, h0⟩ := exists_det_eq_norm_pow_length_quotient (R := A) P q (y q.asIdeal)
-  obtain ⟨hV, hbase⟩ := TameSymbolPreparation.map_det_pow_eq_det_fibreRing m hm
+  obtain ⟨hV, hbase⟩ := AlgebraicGeometry.TameSymbolPreparation.map_det_pow_eq_det_fibreRing m hm
     (P.parameter q.asIdeal) (y q.asIdeal) hMA
-  have hV' : IsFiniteLength A' (TameSymbolPreparation.FibreRing A' P q.asIdeal) := hV
-  have : IsArtinianRing (TameSymbolPreparation.FibreRing A' P q.asIdeal) :=
+  have hV' : IsFiniteLength A' (AlgebraicGeometry.TameSymbolPreparation.FibreRing A' P q.asIdeal) := hV
+  have : IsArtinianRing (AlgebraicGeometry.TameSymbolPreparation.FibreRing A' P q.asIdeal) :=
     isArtinianRing_iff.mpr (isArtinian_of_tower A'
       (isFiniteLength_iff_isNoetherian_isArtinian.mp hV').2)
-  let := Fintype.ofFinite (MaximalSpectrum (TameSymbolPreparation.FibreRing A' P q.asIdeal))
+  let := Fintype.ofFinite (MaximalSpectrum (AlgebraicGeometry.TameSymbolPreparation.FibreRing A' P q.asIdeal))
   have hsplit := FiniteLengthEndomorphism.det_lsmul_eq_prod_localization hV'
-    (Ideal.Quotient.mk (TameSymbolPreparation.fibreIdeal A' P q.asIdeal)
+    (Ideal.Quotient.mk (AlgebraicGeometry.TameSymbolPreparation.fibreIdeal A' P q.asIdeal)
       (Algebra.TensorProduct.includeRight (y q.asIdeal)))
-  let E := Equiv.ofBijective _ (TameSymbolPreparation.fibrePoint_bijective (P := P) hV' hnot)
-  have hfac (p : MaximalSpectrum (TameSymbolPreparation.FibreRing A' P q.asIdeal)) :
+  let E := Equiv.ofBijective _ (AlgebraicGeometry.TameSymbolPreparation.fibrePoint_bijective (P := P) hV' hnot)
+  have hfac (p : MaximalSpectrum (AlgebraicGeometry.TameSymbolPreparation.FibreRing A' P q.asIdeal)) :
       FiniteLengthEndomorphism.det A' (FiniteLengthEndomorphism.isFiniteLength_localization hV' p)
         ((LinearMap.lsmul (Localization.AtPrime p.asIdeal) (Localization.AtPrime p.asIdeal)
-          (algebraMap (TameSymbolPreparation.FibreRing A' P q.asIdeal)
+          (algebraMap (AlgebraicGeometry.TameSymbolPreparation.FibreRing A' P q.asIdeal)
             (Localization.AtPrime p.asIdeal)
-            (Ideal.Quotient.mk (TameSymbolPreparation.fibreIdeal A' P q.asIdeal)
+            (Ideal.Quotient.mk (AlgebraicGeometry.TameSymbolPreparation.fibreIdeal A' P q.asIdeal)
               (Algebra.TensorProduct.includeRight (y q.asIdeal))))).restrictScalars A') =
       have := P.underIdeal_isMaximal (E p).val.asIdeal
       Algebra.norm (ResidueField A') (residue (Localization.AtPrime (E p).val.asIdeal)
-          (P.localMap (E p).val.asIdeal (y (TameSymbolPreparation.underIdeal (E p).val.asIdeal)))) ^
+          (P.localMap (E p).val.asIdeal (y (AlgebraicGeometry.TameSymbolPreparation.underIdeal (E p).val.asIdeal)))) ^
         (Ring.ord (Localization.AtPrime (E p).val.asIdeal)
           (P.localMap (E p).val.asIdeal
-            (P.parameter (TameSymbolPreparation.underIdeal (E p).val.asIdeal)))).toNat := by
+            (P.parameter (AlgebraicGeometry.TameSymbolPreparation.underIdeal (E p).val.asIdeal)))).toNat := by
     set Q := (E p).val
     have := P.underIdeal_isMaximal Q.asIdeal
     let P' := P.baseChange (fun i ↦ algebraMap A A' (a i)) (fun _ ↦ rfl)
       (exists_maximalIdeal_pow_le_closedFibre hdim hdim')
     obtain ⟨_, h1⟩ := exists_det_eq_norm_pow_length_quotient (R := A') P' Q
-      (P.localMap Q.asIdeal (y (TameSymbolPreparation.underIdeal Q.asIdeal)))
-    exact (TameSymbolPreparation.det_localization_fibreRing hV' p Q rfl y _).trans h1
+      (P.localMap Q.asIdeal (y (AlgebraicGeometry.TameSymbolPreparation.underIdeal Q.asIdeal)))
+    exact (AlgebraicGeometry.TameSymbolPreparation.det_localization_fibreRing hV' p Q rfl y _).trans h1
   rw [Finset.prod_subtype (Finset.univ.filter fun Q ↦ underPoint P Q = q)
-    (p := fun Q ↦ TameSymbolPreparation.underIdeal Q.asIdeal = q.asIdeal)
+    (p := fun Q ↦ AlgebraicGeometry.TameSymbolPreparation.underIdeal Q.asIdeal = q.asIdeal)
     (fun Q ↦ by simp [underPoint, MaximalSpectrum.ext_iff])]
   rw [← Fintype.prod_equiv E _ _ fun _ ↦ rfl, ← Finset.prod_congr rfl fun p _ ↦ hfac p,
     ← hsplit]
@@ -255,15 +255,15 @@ theorem map_tameSymbolFormula_pow_eq (hdim : ringKrullDim A = 1) (hdim' : ringKr
           (ResidueField A')ˣ) : ResidueField A') =
         have := P.underIdeal_isMaximal Q.asIdeal
         Algebra.norm (ResidueField A') (residue (Localization.AtPrime Q.asIdeal)
-            (P.localMap Q.asIdeal (y (TameSymbolPreparation.underIdeal Q.asIdeal)))) ^
+            (P.localMap Q.asIdeal (y (AlgebraicGeometry.TameSymbolPreparation.underIdeal Q.asIdeal)))) ^
           (Ring.ord (Localization.AtPrime Q.asIdeal)
             (P.localMap Q.asIdeal
-              (P.parameter (TameSymbolPreparation.underIdeal Q.asIdeal)))).toNat := by
+              (P.parameter (AlgebraicGeometry.TameSymbolPreparation.underIdeal Q.asIdeal)))).toNat := by
     have := P.underIdeal_isMaximal Q.asIdeal
     have hsym : ((symbolUnit (P'.factorUnit Q.asIdeal 0) (P'.factorUnit Q.asIdeal 1)
         (P'.exponent Q.asIdeal 0) (P'.exponent Q.asIdeal 1) : (Localization.AtPrime Q.asIdeal)ˣ) :
           Localization.AtPrime Q.asIdeal) =
-        P.localMap Q.asIdeal (y (TameSymbolPreparation.underIdeal Q.asIdeal)) :=
+        P.localMap Q.asIdeal (y (AlgebraicGeometry.TameSymbolPreparation.underIdeal Q.asIdeal)) :=
       congrArg Units.val (map_symbolUnit (P.localMap Q.asIdeal) _ _ _ _).symm
     rw [coe_map_norm_factorizationValue, hsym]
     rfl
@@ -273,27 +273,27 @@ theorem map_tameSymbolFormula_pow_eq (hdim : ringKrullDim A = 1) (hdim' : ringKr
       = ∏ q : MaximalSpectrum B, ResidueField.map (algebraMap A A')
           ((Algebra.norm (ResidueField A) (residue _ (y q.asIdeal)) ^
             (Ring.ord _ (P.parameter q.asIdeal)).toNat) ^ m) := by
-        simp only [TameSymbolPreparation.symbolValue, Units.coe_map, Units.val_pow_eq_pow_val,
+        simp only [AlgebraicGeometry.TameSymbolPreparation.symbolValue, Units.coe_map, Units.val_pow_eq_pow_val,
           Units.coe_prod, ← hF, Finset.prod_pow, map_prod, map_pow]
         rfl
     _ = ∏ q : MaximalSpectrum B, ∏ Q : MaximalSpectrum (A' ⊗[A] B) with underPoint P Q = q,
           have := P.underIdeal_isMaximal Q.asIdeal
           Algebra.norm (ResidueField A') (residue (Localization.AtPrime Q.asIdeal)
-              (P.localMap Q.asIdeal (y (TameSymbolPreparation.underIdeal Q.asIdeal)))) ^
+              (P.localMap Q.asIdeal (y (AlgebraicGeometry.TameSymbolPreparation.underIdeal Q.asIdeal)))) ^
             (Ring.ord (Localization.AtPrime Q.asIdeal)
               (P.localMap Q.asIdeal
-                (P.parameter (TameSymbolPreparation.underIdeal Q.asIdeal)))).toNat :=
+                (P.parameter (AlgebraicGeometry.TameSymbolPreparation.underIdeal Q.asIdeal)))).toNat :=
         Finset.prod_congr rfl fun q _ ↦ map_norm_pow_eq_prod_fibre hdim hdim' P hnot q y
     _ = ∏ Q : MaximalSpectrum (A' ⊗[A] B),
           have := P.underIdeal_isMaximal Q.asIdeal
           Algebra.norm (ResidueField A') (residue (Localization.AtPrime Q.asIdeal)
-              (P.localMap Q.asIdeal (y (TameSymbolPreparation.underIdeal Q.asIdeal)))) ^
+              (P.localMap Q.asIdeal (y (AlgebraicGeometry.TameSymbolPreparation.underIdeal Q.asIdeal)))) ^
             (Ring.ord (Localization.AtPrime Q.asIdeal)
               (P.localMap Q.asIdeal
-                (P.parameter (TameSymbolPreparation.underIdeal Q.asIdeal)))).toNat :=
+                (P.parameter (AlgebraicGeometry.TameSymbolPreparation.underIdeal Q.asIdeal)))).toNat :=
         Finset.prod_fiberwise _ _ _
     _ = ((P'.symbolValue 0 1 : (ResidueField A')ˣ) : ResidueField A') := by
-        simp only [TameSymbolPreparation.symbolValue, Units.coe_prod, hG]
+        simp only [AlgebraicGeometry.TameSymbolPreparation.symbolValue, Units.coe_prod, hG]
 
 end FlatBaseChange
 

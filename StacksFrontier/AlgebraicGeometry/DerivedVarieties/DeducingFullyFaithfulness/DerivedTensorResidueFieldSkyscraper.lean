@@ -67,9 +67,10 @@ synthesis cannot assemble the module structure at the stalk ring in place.
 * [Stacks Project, Tag 0FXU](https://stacks.math.columbia.edu/tag/0FXU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StacksDraft.Perfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StacksDraft.Perfect
 
 universe u
 
@@ -78,6 +79,7 @@ attribute [local instance] Stacks.AssociatedSheaf.hasModuleSheafify
   Stacks.AssociatedSheaf.moduleSheafifyWEqualsLocallyBijective
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue field `κ(p)` of a prime ideal, as a module over the ring. -/
 public def residueFieldModuleCat {R : Type u} [CommRing R] (p : Ideal R) [p.IsPrime] :
@@ -87,19 +89,19 @@ public def residueFieldModuleCat {R : Type u} [CommRing R] (p : Ideal R) [p.IsPr
 /-- The residue field `κ(x) = 𝒪_{X,x}/𝔪_x` at a point of a scheme, as a module over the stalk at
 `x` of the sheaf of rings, which is the ring over which the derived stalk of a sheaf of modules is
 a module. -/
-public def residueFieldStalkModule (X : Scheme.{u}) (x : X) :
+public def residueFieldStalkModule (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     ModuleCat.{u} (ToType (StacksDraft.StalkRingComparison.stalkRing X x)) :=
   residueFieldModuleCat
     (IsLocalRing.maximalIdeal (ToType (StacksDraft.StalkRingComparison.stalkRing X x)))
 
 /-- The skyscraper sheaf `𝒪_x` of `𝒪_X`-modules at `x` with value the residue field `κ(x)`. -/
-public def residueFieldSkyscraperSheaf (X : Scheme.{u}) (x : X) :
+public def residueFieldSkyscraperSheaf (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     SheafOfModules.{u} X.ringCatSheaf :=
   SheafOfModules.skyscraperObj X.ringCatSheaf x (residueFieldStalkModule X x)
 
 /-- The derived tensor product `K ⊗^𝐋_{𝒪_X} 𝒪_x` of `K` with the residue-field skyscraper at
 `x`, formed with the derived tensor product of [Stacks, Tag 06YU]. -/
-public def derivedTensorResidueFieldSkyscraper (X : Scheme.{u}) (x : X)
+public def derivedTensorResidueFieldSkyscraper (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (K : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf)) :
     DerivedCategory (SheafOfModules.{u} X.ringCatSheaf) :=
   ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf).obj K).obj
@@ -111,7 +113,7 @@ cohomology of `K_x ⊗^𝐋_{𝒪_{X,x}} κ(x)`: the derived form of [Stacks, Ta
 tensor product into the tensor product over the stalk ring, and the skyscraper at `x` into its
 value. -/
 private theorem isZero_homology_derivedTensor_residueField_of_derivedStalk
-    (X : Scheme.{u}) (x : X) (K : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf)) (i : ℤ)
+    (X : AlgebraicGeometry.Scheme.{u}) (x : X) (K : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf)) (i : ℤ)
     (h : IsZero ((DerivedCategory.homologyFunctor
       (ModuleCat.{u} (ToType (StacksDraft.StalkRingComparison.stalkRing X x))) i).obj
         ((SheafOfModules.stalkFunctor X.ringCatSheaf x).mapDerivedCategory.obj
@@ -140,7 +142,7 @@ private theorem isZero_homology_derivedTensor_residueField_of_derivedStalk
 /-- A coherent cohomology sheaf of `K` with vanishing stalk at `x` has vanishing stalks on a whole
 neighbourhood of `x`, by [Stacks, Tag 01Y3]. -/
 private theorem exists_mem_forall_isZero_stalkObj
-    (X : Scheme.{u}) [IsNoetherian X] (x : X)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (x : X)
     (K : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf))
     (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K) (i : ℤ)
     (hx : IsZero (SheafOfModules.stalkObj X.ringCatSheaf x
@@ -148,11 +150,11 @@ private theorem exists_mem_forall_isZero_stalkObj
     ∃ U : Opens X.carrier, x ∈ U ∧ ∀ y : X, y ∈ U →
       IsZero (SheafOfModules.stalkObj X.ringCatSheaf y
         ((DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) i).obj K)) := by
-  have hcoh : ((DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) i).obj
-      K).IsCoherent :=
+  have hcoh : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) i).obj
+      K)) :=
     (Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect X K hK).2 i
   have hft : ((DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) i).obj
-      K).IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+      K).IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   obtain ⟨U, hxU, hU⟩ :=
     Stacks.AlgebraicGeometry.Tag01Y3LocalIso.exists_forall_stalk_isZero_of_stalk_isZero
       (R := X.ringCatSheaf)
@@ -170,7 +172,7 @@ closed, is
 `exists_mem_isZero_stalkHomology_of_isZero_homology_globalSections_derivedTensor`,
 which reduces to this one. -/
 public theorem exists_mem_isZero_stalkHomology_of_derivedTensor_residueField
-    (X : Scheme.{u}) [IsNoetherian X] (x : X)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (x : X)
     (K : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf))
     (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K) (i : ℤ)
     (h : IsZero ((DerivedCategory.homologyFunctor
@@ -193,7 +195,7 @@ public theorem exists_mem_isZero_stalkHomology_of_derivedTensor_residueField
     (R := ToType (StacksDraft.StalkRingComparison.stalkRing X x))
     ((SheafOfModules.stalkFunctor X.ringCatSheaf x).mapDerivedCategory.obj K) hpc i hfib
   refine exists_mem_forall_isZero_stalkObj X x K hK i (IsZero.of_iso hzero ?_)
-  exact (((SheafOfModules.stalkFunctor X.ringCatSheaf x).mapDerivedCategoryHomologyIso i).app
+  exact (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (SheafOfModules.stalkFunctor X.ringCatSheaf x) i)).app
     K).symm
 
 /-- **The derived-stalk form of [Stacks, Tag 0G03] part (6).** In the situation of
@@ -204,7 +206,7 @@ form with `H^i(X, K ⊗^𝐋_{𝒪_X} 𝒪_x)`, for `x` closed, is
 `exists_mem_forall_isZero_stalkHomology_of_isZero_homology_globalSections_derivedTensor`.
 -/
 public theorem exists_mem_forall_isZero_stalkHomology_of_derivedTensor_residueField
-    (X : Scheme.{u}) [IsNoetherian X] (x : X)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (x : X)
     (K : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf))
     (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K)
     (h : ∀ i : ℤ, IsZero ((DerivedCategory.homologyFunctor
@@ -235,3 +237,4 @@ public theorem exists_mem_forall_isZero_stalkHomology_of_derivedTensor_residueFi
 end AlgebraicGeometry
 
 end
+end Stacks

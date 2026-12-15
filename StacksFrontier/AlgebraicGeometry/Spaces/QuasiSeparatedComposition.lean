@@ -32,15 +32,17 @@ The other two cases of Stacks 03KQ, the separated case and the locally separated
 * [Stacks Project, Tag 045B](https://stacks.math.columbia.edu/tag/045B)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Quasi-separatedness of morphisms of algebraic spaces over `S`, as the property
 `AlgebraicGeometry.Space.quasiSeparatedProperty`, is stable under composition.
@@ -55,3 +57,4 @@ instance quasiSeparatedProperty_isStableUnderComposition :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

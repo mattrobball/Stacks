@@ -64,6 +64,7 @@ stratification.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 /-- A *partition* of a topological space `X`: an indexed family of pairwise disjoint locally closed
@@ -539,3 +540,4 @@ theorem main_theorem09Y5 (X : Type u) [TopologicalSpace X]
     rw [he_val]
     exact haQ
 
+end Stacks

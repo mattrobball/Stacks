@@ -37,13 +37,15 @@ That object is the square above, and `W'` is affine because `W ⟶ W'` is a thic
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0CKI (Emerton).** Let `ι : 𝒳 ⟶ 𝒳'` be a first order thickening of algebraic stacks,
 let `W` be affine and let `x : W ⟶ 𝒳` be smooth. Then there are an affine `W'`, a morphism
@@ -61,12 +63,13 @@ theorem exists_smooth_affine_lift_of_isFirstOrderThickening {𝒳 𝒳' : Algebr
       (x' : (algebraicSpaceStackFunctor B S hS).obj W' ⟶ 𝒳')
       (α : x ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map i ≫ x'),
       IsSmooth B S hS x' ∧
-        Nonempty (IsTwoFibreProduct
+        Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
           (⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
-            (algebraicSpaceStackFunctor B S hS).map i, α⟩ : TwoCommSq ι x')) ∧
+            (algebraicSpaceStackFunctor B S hS).map i, α⟩ : CategoryTheory.Bicategory.TwoCommSq ι x')) ∧
         Space.IsAffineSpace B S hS W'.obj :=
   EtaleSmoothLift.exists_lift_of_band_isQuasicoherent
     (hι := isThickening_of_isFirstOrderThickening hι₁) (hx := hx) hW
     (EtaleSmoothLift.exists_band_isQuasicoherent hι₁)
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

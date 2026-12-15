@@ -91,9 +91,10 @@ inductive hypothesis to the complement of that open subset.
 * [Stacks Project, Tag 0GTF](https://stacks.math.columbia.edu/tag/0GTF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -112,7 +113,7 @@ namespace EventualFibreDimension
 /-- Evaluation on a finite type algebra is a morphism locally of finite type. -/
 private lemma locallyOfFiniteType_specMapAeval
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
-    [Algebra.FiniteType R S] (a : S) : LocallyOfFiniteType (specMapAeval (R := R) a) := by
+    [Algebra.FiniteType R S] (a : S) : LocallyOfFiniteType (AlgebraicGeometry.specMapAeval (R := R) a) := by
   apply (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mpr
   apply RingHom.FiniteType.of_comp_finiteType (f := Polynomial.C)
   have hc : (Polynomial.aeval a).toRingHom.comp Polynomial.C = algebraMap R S := by
@@ -153,7 +154,7 @@ private lemma topologicalKrullDim_le_of_irreducibleComponents
   calc
     (Order.height Z : WithBot ℕ∞) ≤ (Order.height W' : WithBot ℕ∞) := by
       exact_mod_cast Order.height_mono (show Z ≤ W' from hZW)
-    _ ≤ topologicalKrullDim W := height_le_topologicalKrullDim W'
+    _ ≤ topologicalKrullDim W := AlgebraicGeometry.height_le_topologicalKrullDim W'
     _ ≤ d := h W hW
 
 /-- A finite closed cover bounds the dimension of the whole space. -/
@@ -335,7 +336,7 @@ private lemma topologicalKrullDim_le_of_open_compl
           k X f y]
         exact le_iSup_of_le Z (le_iSup_of_le ⟨hZ'.1, hyZ⟩ le_rfl)
       _ = topologicalKrullDimAt U ⟨y, hyU⟩ :=
-        U.isOpen.isOpenEmbedding_subtypeVal.topologicalKrullDimAt_eq ⟨y, hyU⟩
+        (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq U.isOpen.isOpenEmbedding_subtypeVal ⟨y, hyU⟩)
       _ ≤ topologicalKrullDim U := topologicalKrullDimAt_le_topologicalKrullDim _
       _ ≤ d := hU
   · have hsub : Z ⊆ (Uᶜ : Set X) := by
@@ -403,12 +404,12 @@ private lemma exists_open_nowhereDense_compl_fibers
     (U : X.Opens) (hU : Dense (U : Set X)) :
     ∃ V : Set Y, IsOpen V ∧ V.Nonempty ∧
       ∀ y ∈ V, IsNowhereDense ((f.fiberι y) ⁻¹' (Uᶜ : Set X)) := by
-  have hη : f (genericPoint X) = genericPoint Y := map_genericPoint_of_isDominant f
+  have hη : f (genericPoint X) = genericPoint Y := AlgebraicGeometry.map_genericPoint_of_isDominant f
   have hZ : IsNowhereDense
       ((f.fiberι (genericPoint Y)) ⁻¹' (Uᶜ : Set X)) := by
     rw [← hη]
     exact nowhereDense_compl_open_generic_fiber f U hU.nonempty
-  exact exists_open_isNowhereDense_fiber f
+  exact AlgebraicGeometry.exists_open_isNowhereDense_fiber f
     (Uᶜ : Set X) U.isOpen.isClosed_compl
     (genericPoint Y) (genericPoint_spec Y) hZ
 
@@ -554,7 +555,7 @@ private lemma topologicalKrullDim_le_of_discrete_target
   calc
     topologicalKrullDimAt X x =
         topologicalKrullDimAt ↥(f ⁻¹' {f x}) ⟨x, rfl⟩ :=
-      hU.isOpenEmbedding_subtypeVal.topologicalKrullDimAt_eq ⟨x, rfl⟩
+      (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hU.isOpenEmbedding_subtypeVal ⟨x, rfl⟩)
     _ = topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) :=
       topologicalKrullDimAt_eq_of_homeomorph (f.fiberHomeo (f x)).symm ⟨x, rfl⟩
     _ ≤ topologicalKrullDim (f.fiber (f x)) :=
@@ -579,7 +580,7 @@ private lemma isPullback_specMapAeval_of_isPushout
     [IsScalarTower R A T] [IsScalarTower R S T] [Algebra.IsPushout R A S T]
     (a : S) :
     IsPullback (Spec.map (CommRingCat.ofHom (algebraMap S T)))
-      (specMapAeval (R := A) (algebraMap S T a)) (specMapAeval (R := R) a)
+      (AlgebraicGeometry.specMapAeval (R := A) (algebraMap S T a)) (AlgebraicGeometry.specMapAeval (R := R) a)
       (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap R A)))) := by
   let : Algebra (Polynomial R) (Polynomial A) := Polynomial.algebra R A
   have htop := CommRingCat.isPushout_of_isPushout R A (Polynomial R) (Polynomial A)
@@ -613,9 +614,9 @@ private lemma fiber_dimension_evaluation_le_of_isPushout
     [IsScalarTower R A T] [IsScalarTower R S T] [Algebra.IsPushout R A S T]
     [Algebra.FiniteType R S] (a : S) (d : WithBot ℕ∞)
     (ha : ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ d) :
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ d) :
     ∀ q : Spec (.of (Polynomial A)),
-      topologicalKrullDim ((specMapAeval (algebraMap S T a)).fiber q) ≤ d := by
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (algebraMap S T a)).fiber q) ≤ d := by
   have := locallyOfFiniteType_specMapAeval (R := R) a
   exact fiber_dimension_le_of_isPullback _ _ _ _
     (isPullback_specMapAeval_of_isPushout (A := A) (T := T) a) d ha
@@ -627,9 +628,9 @@ private lemma eventually_fiber_dimension_le_of_isPushout
     [IsScalarTower R A T] [IsScalarTower R S T] [Algebra.IsPushout R A S T]
     [Algebra.FiniteType R S] (d : ℕ) (a b : S)
     (h : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤ (d : WithBot ℕ∞)) :
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤ (d : WithBot ℕ∞)) :
     ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ q : Spec (.of (Polynomial A)),
-      topologicalKrullDim ((specMapAeval
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval
         ((algebraMap S T a) ^ n + algebraMap S T b)).fiber q) ≤ (d : WithBot ℕ∞) := by
   obtain ⟨N, hN⟩ := h
   refine ⟨N, fun n hn q => ?_⟩
@@ -663,7 +664,7 @@ private lemma topologicalKrullDimAt_fiber_le_of_flat_factorization
     (d : ℕ) (h₀ : ∀ y : Y, topologicalKrullDim (f₀.fiber y) ≤ (d : WithBot ℕ∞))
     (x : X) (hflat : AlgebraicGeometry.IsFlatAt f₁.toLRSHom.toShHom x) :
     topologicalKrullDimAt (f₁.fiber (f₁ x)) (f₁.asFiber x) ≤ (d : WithBot ℕ∞) := by
-  have hle := topologicalKrullDimAt_fiber_comp_le_add f₀ g x
+  have hle := AlgebraicGeometry.topologicalKrullDimAt_fiber_comp_le_add f₀ g x
   have heq := AlgebraicGeometry.topologicalKrullDimAt_fiber_comp_eq_add_of_isFlatAt f₁ g x hflat
   rw [hg] at hle
   rw [hg, ← hcomp] at heq
@@ -693,7 +694,7 @@ private lemma topologicalKrullDimAt_comp_fiber_le_of_locallyQuasiFinite
   calc
     _ ≤ topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) +
         topologicalKrullDimAt (g.fiber (g (f x))) (g.asFiber (f x)) :=
-      topologicalKrullDimAt_fiber_comp_le_add f g x
+      AlgebraicGeometry.topologicalKrullDimAt_fiber_comp_le_add f g x
     _ ≤ topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) + 0 :=
       add_le_add_right hg _
     _ = _ := by simp
@@ -746,7 +747,7 @@ private lemma isEmbedding_SpecMap_fiber_includeRight
 /-- Evaluation followed by the affine-line projection is the structure morphism. -/
 private lemma specMapAeval_comp_polynomialSpecMap
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] (a : S) :
-    specMapAeval (R := R) a ≫
+    AlgebraicGeometry.specMapAeval (R := R) a ≫
       Spec.map (CommRingCat.ofHom (Polynomial.C : R →+* Polynomial R)) =
         Spec.map (CommRingCat.ofHom (algebraMap R S)) := by
   rw [← Spec.map_comp]
@@ -761,33 +762,33 @@ private lemma fiber_dimension_structure_le_add_one
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FiniteType R S] (d : ℕ) (a : S)
     (ha : ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞))
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞))
     (p : Spec (.of R)) :
     topologicalKrullDim
       ((Spec.map (CommRingCat.ofHom (algebraMap R S))).fiber p) ≤
         ((d + 1 : ℕ) : WithBot ℕ∞) := by
   let g := Spec.map (CommRingCat.ofHom (Polynomial.C : R →+* Polynomial R))
-  have : LocallyOfFiniteType (specMapAeval (R := R) a) :=
+  have : LocallyOfFiniteType (AlgebraicGeometry.specMapAeval (R := R) a) :=
     locallyOfFiniteType_specMapAeval a
   have : LocallyOfFiniteType g := locallyOfFiniteType_specMap_algebraMap R (Polynomial R)
   have h : ∀ p : Spec (.of R),
-      topologicalKrullDim ((specMapAeval a ≫ g).fiber p) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a ≫ g).fiber p) ≤
         ((d + 1 : ℕ) : WithBot ℕ∞) := by
     apply (forall_fiber_dimension_le_iff _ _).mpr
     intro x
     calc
-      topologicalKrullDimAt ((specMapAeval a ≫ g).fiber
-        ((specMapAeval a ≫ g) x)) ((specMapAeval a ≫ g).asFiber x) ≤
-      topologicalKrullDimAt ((specMapAeval a).fiber
-        (specMapAeval a x)) ((specMapAeval a).asFiber x) +
-      topologicalKrullDimAt (g.fiber (g (specMapAeval a x)))
-        (g.asFiber (specMapAeval a x)) :=
-            topologicalKrullDimAt_fiber_comp_le_add _ _ x
+      topologicalKrullDimAt ((AlgebraicGeometry.specMapAeval a ≫ g).fiber
+        ((AlgebraicGeometry.specMapAeval a ≫ g) x)) ((AlgebraicGeometry.specMapAeval a ≫ g).asFiber x) ≤
+      topologicalKrullDimAt ((AlgebraicGeometry.specMapAeval a).fiber
+        (AlgebraicGeometry.specMapAeval a x)) ((AlgebraicGeometry.specMapAeval a).asFiber x) +
+      topologicalKrullDimAt (g.fiber (g (AlgebraicGeometry.specMapAeval a x)))
+        (g.asFiber (AlgebraicGeometry.specMapAeval a x)) :=
+            AlgebraicGeometry.topologicalKrullDimAt_fiber_comp_le_add _ _ x
       _ ≤ (d : WithBot ℕ∞) + 1 := by
         rw [topologicalKrullDimAt_fiber_polynomialSpec]
         exact add_le_add
           ((topologicalKrullDimAt_le_topologicalKrullDim _).trans
-            (ha (specMapAeval a x))) le_rfl
+            (ha (AlgebraicGeometry.specMapAeval a x))) le_rfl
       _ = ((d + 1 : ℕ) : WithBot ℕ∞) := by simp
   rw [← specMapAeval_comp_polynomialSpecMap a]
   exact h p
@@ -815,13 +816,13 @@ private lemma fiber_dimension_evaluation_le_of_flat
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FiniteType R S] (d : ℕ) (a c : S)
     (ha : ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞))
-    [Flat (specMapAeval (R := R) c)] :
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞))
+    [Flat (AlgebraicGeometry.specMapAeval (R := R) c)] :
     ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval c).fiber q) ≤ (d : WithBot ℕ∞) := by
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval c).fiber q) ≤ (d : WithBot ℕ∞) := by
   have := locallyOfFiniteType_specMapAeval (R := R) a
   have := locallyOfFiniteType_specMapAeval (R := R) c
-  exact fiber_dimension_le_of_flat_of_comp_eq (specMapAeval a) (specMapAeval c)
+  exact fiber_dimension_le_of_flat_of_comp_eq (AlgebraicGeometry.specMapAeval a) (AlgebraicGeometry.specMapAeval c)
     ((specMapAeval_comp_polynomialSpecMap a).trans
       (specMapAeval_comp_polynomialSpecMap c).symm) d ha
 
@@ -831,24 +832,24 @@ private lemma fiber_dimension_restrict_evaluation_le_of_flat
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FiniteType R S] (d : ℕ) (a c : S) (U : (Spec (.of S)).Opens)
     (ha : ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞))
-    [Flat (U.ι ≫ specMapAeval (R := R) c)] :
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞))
+    [Flat (U.ι ≫ AlgebraicGeometry.specMapAeval (R := R) c)] :
     ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((U.ι ≫ specMapAeval c).fiber q) ≤ (d : WithBot ℕ∞) := by
+      topologicalKrullDim ((U.ι ≫ AlgebraicGeometry.specMapAeval c).fiber q) ≤ (d : WithBot ℕ∞) := by
   have := locallyOfFiniteType_specMapAeval (R := R) a
   have := locallyOfFiniteType_specMapAeval (R := R) c
-  refine fiber_dimension_le_of_flat_of_comp_eq (U.ι ≫ specMapAeval a)
-    (U.ι ≫ specMapAeval c) (by simp only [Category.assoc,
+  refine fiber_dimension_le_of_flat_of_comp_eq (U.ι ≫ AlgebraicGeometry.specMapAeval a)
+    (U.ι ≫ AlgebraicGeometry.specMapAeval c) (by simp only [Category.assoc,
       specMapAeval_comp_polynomialSpecMap]) d fun q => ?_
-  exact (topologicalKrullDim_comp_fiber_le_of_isInducing U.ι (specMapAeval a)
+  exact (topologicalKrullDim_comp_fiber_le_of_isInducing U.ι (AlgebraicGeometry.specMapAeval a)
     U.ι.isOpenEmbedding.isInducing q).trans (ha q)
 
 /-- Evaluation commutes with homomorphisms of algebras. -/
 private lemma specMap_comp_specMapAeval
     {R S T : Type u} [CommRing R] [CommRing S] [CommRing T]
     [Algebra R S] [Algebra R T] (φ : S →ₐ[R] T) (a : S) :
-    Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ specMapAeval (R := R) a =
-      specMapAeval (R := R) (φ a) := by
+    Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ AlgebraicGeometry.specMapAeval (R := R) a =
+      AlgebraicGeometry.specMapAeval (R := R) (φ a) := by
   rw [← Spec.map_comp]
   congr 1
   apply CommRingCat.hom_ext
@@ -859,9 +860,9 @@ therefore its evaluation fibres detect the dimension of the source. -/
 private lemma topologicalKrullDim_le_of_isIntegral
     {R k S : Type u} [CommRing R] [Field k] [CommRing S]
     [Algebra R k] [Algebra R S] [Algebra k S] [IsScalarTower R k S]
-    (a : S) (ha : IsIntegral k a) (d : WithBot ℕ∞)
+    (a : S) (ha : _root_.IsIntegral k a) (d : WithBot ℕ∞)
     (hd : ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ d) :
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ d) :
     topologicalKrullDim (Spec (.of S)) ≤ d := by
   let B := Algebra.adjoin k ({a} : Set S)
   have : Module.Finite k B := Algebra.finite_adjoin_simple_of_isIntegral ha
@@ -871,9 +872,9 @@ private lemma topologicalKrullDim_le_of_isIntegral
   let f := Spec.map (CommRingCat.ofHom φ.toRingHom)
   apply topologicalKrullDim_le_of_discrete_target f d
   intro q
-  have hcomp : f ≫ specMapAeval (R := R) aB = specMapAeval (R := R) a :=
+  have hcomp : f ≫ AlgebraicGeometry.specMapAeval (R := R) aB = AlgebraicGeometry.specMapAeval (R := R) a :=
     specMap_comp_specMapAeval φ aB
-  exact (topologicalKrullDim_fiber_le_comp f (specMapAeval (R := R) aB) q).trans
+  exact (topologicalKrullDim_fiber_le_comp f (AlgebraicGeometry.specMapAeval (R := R) aB) q).trans
     (by rw [hcomp]; exact hd _)
 
 /-- Injective integral extensions of algebras preserve evaluation fibre dimensions. -/
@@ -882,8 +883,8 @@ private lemma fiber_dimension_evaluation_eq_of_integral_injective
     [Algebra R S] [Algebra R T] (φ : S →ₐ[R] T)
     (hint : φ.toRingHom.IsIntegral) (hinj : Function.Injective φ)
     (a : S) (q : Spec (.of (Polynomial R))) :
-    topologicalKrullDim ((specMapAeval (φ a)).fiber q) =
-      topologicalKrullDim ((specMapAeval a).fiber q) := by
+    topologicalKrullDim ((AlgebraicGeometry.specMapAeval (φ a)).fiber q) =
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) := by
   have : IsIntegralHom (Spec.map (CommRingCat.ofHom φ.toRingHom)) :=
     IsIntegralHom.SpecMap_iff.mpr hint
   have : Surjective (Spec.map (CommRingCat.ofHom φ.toRingHom)) :=
@@ -898,14 +899,14 @@ private lemma eventually_fiber_dimension_le_iff_of_integral_injective
     (hint : φ.toRingHom.IsIntegral) (hinj : Function.Injective φ)
     (d : ℕ) (a b : S) :
     (∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (φ a ^ n + φ b)).fiber q) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (φ a ^ n + φ b)).fiber q) ≤
         (d : WithBot ℕ∞)) ↔
     (∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤
         (d : WithBot ℕ∞)) := by
   have heq (n : ℕ) (q : Spec (.of (Polynomial R))) :
-      topologicalKrullDim ((specMapAeval (φ a ^ n + φ b)).fiber q) =
-        topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) := by
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (φ a ^ n + φ b)).fiber q) =
+        topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) := by
     rw [← map_pow φ, ← map_add φ]
     exact fiber_dimension_evaluation_eq_of_integral_injective φ hint hinj _ q
   simp_rw [heq]
@@ -915,8 +916,8 @@ private lemma fiber_dimension_evaluation_le_of_surjective
     {R S T : Type u} [CommRing R] [CommRing S] [CommRing T]
     [Algebra R S] [Algebra R T] (φ : S →ₐ[R] T) (hφ : Function.Surjective φ)
     (a : S) (q : Spec (.of (Polynomial R))) :
-    topologicalKrullDim ((specMapAeval (φ a)).fiber q) ≤
-      topologicalKrullDim ((specMapAeval a).fiber q) := by
+    topologicalKrullDim ((AlgebraicGeometry.specMapAeval (φ a)).fiber q) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) := by
   rw [← specMap_comp_specMapAeval φ a]
   have : IsClosedImmersion (Spec.map (CommRingCat.ofHom φ.toRingHom)) :=
     IsClosedImmersion.spec_of_surjective _ hφ
@@ -930,8 +931,8 @@ private lemma fiber_dimension_evaluation_eq_of_nilpotent_quotient
     [Algebra R S] [Algebra R T] (φ : S →ₐ[R] T)
     (hφ : Function.Surjective φ) (hker : RingHom.ker φ.toRingHom ≤ nilradical S)
     (a : S) (q : Spec (.of (Polynomial R))) :
-    topologicalKrullDim ((specMapAeval (φ a)).fiber q) =
-      topologicalKrullDim ((specMapAeval a).fiber q) := by
+    topologicalKrullDim ((AlgebraicGeometry.specMapAeval (φ a)).fiber q) =
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) := by
   have hint : IsIntegralHom (Spec.map (CommRingCat.ofHom φ.toRingHom)) :=
     IsIntegralHom.SpecMap_iff.mpr (RingHom.isIntegral_of_surjective _ hφ)
   have hsurj : Surjective (Spec.map (CommRingCat.ofHom φ.toRingHom)) := by
@@ -951,14 +952,14 @@ private lemma eventually_fiber_dimension_le_iff_of_nilpotent_quotient
     (hφ : Function.Surjective φ) (hker : RingHom.ker φ.toRingHom ≤ nilradical S)
     (d : ℕ) (a b : S) :
     (∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (φ a ^ n + φ b)).fiber q) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (φ a ^ n + φ b)).fiber q) ≤
         (d : WithBot ℕ∞)) ↔
     (∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤
         (d : WithBot ℕ∞)) := by
   have heq (n : ℕ) (q : Spec (.of (Polynomial R))) :
-      topologicalKrullDim ((specMapAeval (φ a ^ n + φ b)).fiber q) =
-        topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) := by
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (φ a ^ n + φ b)).fiber q) =
+        topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) := by
     rw [← map_pow φ, ← map_add φ]
     exact fiber_dimension_evaluation_eq_of_nilpotent_quotient φ hφ hker _ q
   simp_rw [heq]
@@ -969,9 +970,9 @@ private lemma eventually_fiber_dimension_le_of_surjective
     [Algebra R S] [Algebra R T] (φ : S →ₐ[R] T) (hφ : Function.Surjective φ)
     (d : ℕ) (a b : S)
     (h : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤ (d : WithBot ℕ∞)) :
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤ (d : WithBot ℕ∞)) :
     ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (φ a ^ n + φ b)).fiber q) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (φ a ^ n + φ b)).fiber q) ≤
         (d : WithBot ℕ∞) := by
   obtain ⟨N, hN⟩ := h
   refine ⟨N, fun n hn q => ?_⟩
@@ -997,9 +998,9 @@ private lemma topologicalKrullDim_fiber_eq_comp_of_injective
 private lemma specMapAeval_comp_specMap_mapRingHom
     {R A S : Type u} [CommRing R] [CommRing A] [CommRing S]
     [Algebra R A] [Algebra R S] [Algebra A S] [IsScalarTower R A S] (a : S) :
-    specMapAeval (R := A) a ≫
+    AlgebraicGeometry.specMapAeval (R := A) a ≫
       Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap R A))) =
-        specMapAeval (R := R) a := by
+        AlgebraicGeometry.specMapAeval (R := R) a := by
   rw [← Spec.map_comp]
   congr 1
   apply CommRingCat.hom_ext
@@ -1011,8 +1012,8 @@ private lemma fiber_dimension_evaluation_eq_of_surjective_base
     [Algebra R A] [Algebra R S] [Algebra A S] [IsScalarTower R A S]
     (hRA : Function.Surjective (algebraMap R A)) (a : S)
     (q : Spec (.of (Polynomial A))) :
-    topologicalKrullDim ((specMapAeval (R := A) a).fiber q) =
-      topologicalKrullDim ((specMapAeval (R := R) a).fiber
+    topologicalKrullDim ((AlgebraicGeometry.specMapAeval (R := A) a).fiber q) =
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (R := R) a).fiber
         (Spec.map (CommRingCat.ofHom
           (Polynomial.mapRingHom (algebraMap R A))) q)) := by
   let ψ := Polynomial.mapRingHom (algebraMap R A)
@@ -1030,21 +1031,21 @@ private lemma fiber_dimension_evaluation_le_of_surjective_base
     (hRA : Function.Surjective (algebraMap R A)) (a : S)
     (d : WithBot ℕ∞)
     (hA : ∀ q : Spec (.of (Polynomial A)),
-      topologicalKrullDim ((specMapAeval (R := A) a).fiber q) ≤ d) :
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (R := A) a).fiber q) ≤ d) :
     ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (R := R) a).fiber q) ≤ d := by
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (R := R) a).fiber q) ≤ d := by
   let ψ := Polynomial.mapRingHom (algebraMap R A)
   let g := Spec.map (CommRingCat.ofHom ψ)
-  have hcomp : specMapAeval (R := A) a ≫ g = specMapAeval (R := R) a :=
+  have hcomp : AlgebraicGeometry.specMapAeval (R := A) a ≫ g = AlgebraicGeometry.specMapAeval (R := R) a :=
     specMapAeval_comp_specMap_mapRingHom a
   apply (forall_fiber_dimension_le_iff _ d).mpr
   intro x
-  let q : Spec (.of (Polynomial A)) := specMapAeval (R := A) a x
-  have hq : specMapAeval (R := R) a x = g q :=
+  let q : Spec (.of (Polynomial A)) := AlgebraicGeometry.specMapAeval (R := A) a x
+  have hq : AlgebraicGeometry.specMapAeval (R := R) a x = g q :=
     congrArg (fun f : Spec (.of S) ⟶ Spec (.of (Polynomial R)) => f x) hcomp |>.symm
   have hdim : topologicalKrullDim
-      ((specMapAeval (R := R) a).fiber
-        (specMapAeval (R := R) a x)) ≤ d := by
+      ((AlgebraicGeometry.specMapAeval (R := R) a).fiber
+        (AlgebraicGeometry.specMapAeval (R := R) a x)) ≤ d := by
     rw [hq]
     exact (fiber_dimension_evaluation_eq_of_surjective_base hRA a q).symm.le.trans
       (hA q)
@@ -1057,10 +1058,10 @@ private lemma eventually_fiber_dimension_le_of_surjective_base
     [Algebra R A] [Algebra R S] [Algebra A S] [IsScalarTower R A S]
     (hRA : Function.Surjective (algebraMap R A)) (d : ℕ) (a b : S)
     (h : ∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial A)),
-      topologicalKrullDim ((specMapAeval (R := A) (a ^ n + b)).fiber q) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (R := A) (a ^ n + b)).fiber q) ≤
         (d : WithBot ℕ∞)) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (R := R) (a ^ n + b)).fiber q) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (R := R) (a ^ n + b)).fiber q) ≤
         (d : WithBot ℕ∞) := by
   obtain ⟨N, hN⟩ := h
   exact ⟨N, fun n hn => fiber_dimension_evaluation_le_of_surjective_base
@@ -1073,10 +1074,10 @@ private lemma eventually_fiber_dimension_le_iff_of_surjective_base
     [Algebra R A] [Algebra R S] [Algebra A S] [IsScalarTower R A S]
     (hRA : Function.Surjective (algebraMap R A)) (d : ℕ) (a b : S) :
     (∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (R := R) (a ^ n + b)).fiber q) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (R := R) (a ^ n + b)).fiber q) ≤
         (d : WithBot ℕ∞)) ↔
     (∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial A)),
-      topologicalKrullDim ((specMapAeval (R := A) (a ^ n + b)).fiber q) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (R := A) (a ^ n + b)).fiber q) ≤
         (d : WithBot ℕ∞)) := by
   constructor
   · rintro ⟨N, hN⟩
@@ -1126,7 +1127,7 @@ private theorem planeEvaluationMap_comp_powerAddProjection
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] (a b : S) (n : ℕ) :
     Spec.map (CommRingCat.ofHom (planeEvaluationRingMap (R := R) a b)) ≫
         Spec.map (CommRingCat.ofHom (powerAddProjectionRingMap (R := R) n)) =
-      specMapAeval (a ^ n + b) := by
+      AlgebraicGeometry.specMapAeval (a ^ n + b) := by
   rw [← Spec.map_comp]
   congr 1
   apply CommRingCat.hom_ext
@@ -1142,7 +1143,7 @@ private theorem planeEvaluationMap_comp_powerAddProjection
 private lemma flat_specMapAeval_pow_add
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] (a b : S)
     (hflat : Flat (Spec.map (CommRingCat.ofHom (planeEvaluationRingMap (R := R) a b))))
-    (n : ℕ) : Flat (specMapAeval (R := R) (a ^ n + b)) := by
+    (n : ℕ) : Flat (AlgebraicGeometry.specMapAeval (R := R) (a ^ n + b)) := by
   have : Flat (Spec.map (CommRingCat.ofHom (powerAddProjectionRingMap (R := R) n))) :=
     Flat.SpecMap_iff.mpr (powerAddProjectionRingMap_flat n)
   rw [← planeEvaluationMap_comp_powerAddProjection]
@@ -1154,10 +1155,10 @@ private lemma fiber_dimension_pow_add_le_of_plane_flat
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FiniteType R S] (d : ℕ) (a b : S)
     (ha : ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞))
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞))
     (hflat : Flat (Spec.map (CommRingCat.ofHom (planeEvaluationRingMap (R := R) a b))))
     (n : ℕ) : ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤ (d : WithBot ℕ∞) := by
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤ (d : WithBot ℕ∞) := by
   have := flat_specMapAeval_pow_add a b hflat n
   exact fiber_dimension_evaluation_le_of_flat d a _ ha
 
@@ -1165,7 +1166,7 @@ private lemma fiber_dimension_pow_add_le_of_plane_flat
 /-- A dominant morphism from an irreducible scheme to a reduced scheme is flat on a
 dense open of its source. -/
 private lemma exists_dense_open_flat_of_isDominant
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace X] [IsReduced Y]
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace X] [AlgebraicGeometry.IsReduced Y]
     [LocallyOfFiniteType f] [QuasiCompact f] [IsDominant f] :
     ∃ U : X.Opens, Dense (U : Set X) ∧ Flat (U.ι ≫ f) := by
   have : Nonempty Y := Nonempty.map f inferInstance
@@ -1237,11 +1238,11 @@ private lemma exists_dense_open_fiber_dimension_pow_add_le_of_dominant
     {R S : Type u} [CommRing R] [CommRing S] [IsDomain R] [IsDomain S] [Algebra R S]
     [Algebra.FiniteType R S] (d : ℕ) (a b : S)
     (ha : ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞))
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞))
     [IsDominant (Spec.map (CommRingCat.ofHom (planeEvaluationRingMap (R := R) a b)))] :
     ∃ U : (Spec (.of S)).Opens, Dense (U : Set (Spec (.of S))) ∧
       ∀ n : ℕ, ∀ q : Spec (.of (Polynomial R)),
-        topologicalKrullDim ((U.ι ≫ specMapAeval (a ^ n + b)).fiber q) ≤
+        topologicalKrullDim ((U.ι ≫ AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤
           (d : WithBot ℕ∞) := by
   have := locallyOfFiniteType_planeEvaluationRingMap (R := R) a b
   obtain ⟨U, hU, hflat⟩ := exists_dense_open_flat_of_isDominant
@@ -1249,7 +1250,7 @@ private lemma exists_dense_open_fiber_dimension_pow_add_le_of_dominant
   refine ⟨U, hU, fun n => ?_⟩
   have : Flat (Spec.map (CommRingCat.ofHom (powerAddProjectionRingMap (R := R) n))) :=
     Flat.SpecMap_iff.mpr (powerAddProjectionRingMap_flat n)
-  have : Flat (U.ι ≫ specMapAeval (R := R) (a ^ n + b)) := by
+  have : Flat (U.ι ≫ AlgebraicGeometry.specMapAeval (R := R) (a ^ n + b)) := by
     rw [← planeEvaluationMap_comp_powerAddProjection, ← Category.assoc]
     exact Flat.comp _ _
   exact fiber_dimension_restrict_evaluation_le_of_flat d a _ U ha
@@ -1353,7 +1354,7 @@ rescaling. -/
 private lemma isIntegral_of_isUnit_leadingCoeff_of_aeval_eq_zero
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     (p : Polynomial R) (a : S) (hp : IsUnit p.leadingCoeff)
-    (ha : Polynomial.aeval a p = 0) : IsIntegral R a := by
+    (ha : Polynomial.aeval a p = 0) : _root_.IsIntegral R a := by
   refine ⟨hp.unit⁻¹ • p, Polynomial.monic_of_isUnit_leadingCoeff_inv_smul hp, ?_⟩
   change p.eval₂ (algebraMap R S) a = 0 at ha
   simp [Units.smul_def, Polynomial.eval₂_smul, ha]
@@ -1367,7 +1368,7 @@ private lemma exists_eventually_isIntegral_of_polynomial_relation
         [Algebra A S] [IsScalarTower R A S],
         IsUnit (algebraMap R A c) → ∀ (a b : S),
           g.eval₂ (Polynomial.aeval a).toRingHom b = 0 →
-            ∀ n ≥ n₀, ∀ r : A, algebraMap A S r = a ^ n + b → IsIntegral A a := by
+            ∀ n ≥ n₀, ∀ r : A, algebraMap A S r = a ^ n + b → _root_.IsIntegral A a := by
   obtain ⟨c, hc, N, hN⟩ := exists_leadingCoeff_map_eval_C_sub_X_pow g hg
   refine ⟨c, hc, N, ?_⟩
   intro A S _ _ _ _ _ _ hunit a b hab n hn r hr
@@ -1404,10 +1405,10 @@ private lemma exists_fiber_dimension_pow_add_le_of_polynomial_relation
     (d : ℕ) (a b : S) (g : Polynomial (Polynomial R)) (hg : g ≠ 0)
     (hab : g.eval₂ (Polynomial.aeval a).toRingHom b = 0)
     (ha : ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) :
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) :
     ∃ c : R, c ≠ 0 ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial R)),
       Polynomial.C c ∉ q.asIdeal →
-      topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤ (d : WithBot ℕ∞) := by
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤ (d : WithBot ℕ∞) := by
   obtain ⟨c, hc, N, hN⟩ := exists_eventually_isIntegral_of_polynomial_relation g hg
   refine ⟨c, hc, N, ?_⟩
   intro n hn q hcq
@@ -1455,13 +1456,13 @@ private lemma exists_fiber_dimension_pow_add_le_of_polynomial_relation
       IsScalarTower.algebraMap_apply P S T]
     change φ (Polynomial.aeval (R := R) (a ^ n + b) Polynomial.X) = _
     simp
-  have hint : IsIntegral k (φ a) := hN hunit (φ a) (φ b) hab' n hn _ hr
+  have hint : _root_.IsIntegral k (φ a) := hN hunit (φ a) (φ b) hab' n hn _ hr
   have hd : ∀ p : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (φ a)).fiber p) ≤ (d : WithBot ℕ∞) := by
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (φ a)).fiber p) ≤ (d : WithBot ℕ∞) := by
     intro p
     rw [← specMap_comp_specMapAeval φ a]
     exact (topologicalKrullDim_comp_fiber_le_of_isInducing
-      (Spec.map (CommRingCat.ofHom φ.toRingHom)) (specMapAeval (R := R) a)
+      (Spec.map (CommRingCat.ofHom φ.toRingHom)) (AlgebraicGeometry.specMapAeval (R := R) a)
       (isEmbedding_SpecMap_fiber_includeRight (R := P) (S := S) q).isInducing p).trans (ha p)
   change topologicalKrullDim ((Spec.map (CommRingCat.ofHom (algebraMap P S))).fiber q) ≤ _
   exact (topologicalKrullDim_fiber_SpecMap (R := P) (S := S) q).trans_le
@@ -1473,11 +1474,11 @@ private lemma exists_dense_open_eventually_fiber_dimension_pow_add_le
     {R S : Type u} [CommRing R] [CommRing S] [IsDomain R] [IsDomain S]
     [Algebra R S] [Algebra.FiniteType R S] (d : ℕ) (a b : S)
     (ha : ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) :
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) :
     ∃ U : (Spec (.of S)).Opens, Dense (U : Set (Spec (.of S))) ∧
       ∃ c : R, c ≠ 0 ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial R)),
         Polynomial.C c ∉ q.asIdeal →
-          topologicalKrullDim ((U.ι ≫ specMapAeval (a ^ n + b)).fiber q) ≤
+          topologicalKrullDim ((U.ι ≫ AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤
             (d : WithBot ℕ∞) := by
   let φ := Spec.map (CommRingCat.ofHom (planeEvaluationRingMap (R := R) a b))
   by_cases hdom : IsDominant φ
@@ -1492,7 +1493,7 @@ private lemma exists_dense_open_eventually_fiber_dimension_pow_add_le
     · simp
     · intro n hn q hcq
       exact (topologicalKrullDim_comp_fiber_le_of_isInducing
-        (⊤ : (Spec (.of S)).Opens).ι (specMapAeval (a ^ n + b))
+        (⊤ : (Spec (.of S)).Opens).ι (AlgebraicGeometry.specMapAeval (a ^ n + b))
         (⊤ : (Spec (.of S)).Opens).ι.isOpenEmbedding.isInducing q).trans
         (hbound n hn q hcq)
 
@@ -1504,13 +1505,13 @@ private lemma exists_open_eventually_fiber_dimension_le_of_domain
     (hinj : Function.Injective (algebraMap R S))
     (d : ℕ) (a b : S)
     (ha : ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) :
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) :
     ∃ c : R, c ≠ 0 ∧ ∃ N : ℕ, ∃ V : Set (Spec (.of R)),
       IsOpen V ∧ V.Nonempty ∧
       ∀ n ≥ N, ∀ q : Spec (.of (Polynomial R)),
         (Spec.map (CommRingCat.ofHom (Polynomial.C : R →+* Polynomial R))) q ∈ V →
         Polynomial.C c ∉ q.asIdeal →
-        topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤
+        topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤
           (d : WithBot ℕ∞) := by
   let s : Spec (.of S) ⟶ Spec (.of R) :=
     Spec.map (CommRingCat.ofHom (algebraMap R S))
@@ -1526,18 +1527,18 @@ private lemma exists_open_eventually_fiber_dimension_le_of_domain
     exists_open_nowhereDense_compl_fibers s U hUdense
   refine ⟨c, hc, N, V, hVopen, hVne, ?_⟩
   intro n hn q hq hcq
-  have : LocallyOfFiniteType (specMapAeval (R := R) (a ^ n + b)) :=
+  have : LocallyOfFiniteType (AlgebraicGeometry.specMapAeval (R := R) (a ^ n + b)) :=
     locallyOfFiniteType_specMapAeval (a ^ n + b)
-  have hs_n : specMapAeval (R := R) (a ^ n + b) ≫ π = s :=
+  have hs_n : AlgebraicGeometry.specMapAeval (R := R) (a ^ n + b) ≫ π = s :=
     specMapAeval_comp_polynomialSpecMap (a ^ n + b)
   have hstructure : ∀ p : Spec (.of R),
       topologicalKrullDim
-        (((specMapAeval (a ^ n + b)) ≫ π).fiber p) ≤
+        (((AlgebraicGeometry.specMapAeval (a ^ n + b)) ≫ π).fiber p) ≤
           ((d + 1 : ℕ) : WithBot ℕ∞) := by
     rw [specMapAeval_comp_polynomialSpecMap]
     exact fiber_dimension_structure_le_add_one d a ha
   exact fiber_dimension_le_of_open_nowhereDense
-    (specMapAeval (a ^ n + b)) π U d hstructure q (hN n hn q hcq)
+    (AlgebraicGeometry.specMapAeval (a ^ n + b)) π U d hstructure q (hN n hn q hcq)
     (by rw [hs_n]; exact hVnd (π q) hq)
 
 /-- The generic bound for an injective map of domains holds above one nonempty
@@ -1548,11 +1549,11 @@ private lemma exists_principal_open_eventually_fiber_dimension_le_of_domain
     (hinj : Function.Injective (algebraMap R S))
     (d : ℕ) (a b : S)
     (ha : ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) :
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) :
     ∃ t : R, t ≠ 0 ∧ ∃ N : ℕ, ∀ n ≥ N,
       ∀ q : Spec (.of (Polynomial R)),
         Polynomial.C t ∉ q.asIdeal →
-          topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤
+          topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤
             (d : WithBot ℕ∞) := by
   obtain ⟨c, hc, N, V, hVopen, hVne, hN⟩ :=
     exists_open_eventually_fiber_dimension_le_of_domain hinj d a b ha
@@ -1676,7 +1677,7 @@ private lemma eventually_transcendental_pow_add_finite
 in one variable over a field. -/
 private lemma flat_specMapAeval_of_transcendental
     {k S : Type u} [Field k] [CommRing S] [IsDomain S] [Algebra k S]
-    (a : S) (ha : Transcendental k a) : Flat (specMapAeval (R := k) a) := by
+    (a : S) (ha : Transcendental k a) : Flat (AlgebraicGeometry.specMapAeval (R := k) a) := by
   let : Algebra (Polynomial k) S := (Polynomial.aeval (R := k) a).toRingHom.toAlgebra
   have : Module.IsTorsionFree (Polynomial k) S :=
     Module.isTorsionFree_iff_algebraMap_injective.mpr (transcendental_iff_injective.mp ha)
@@ -1690,14 +1691,14 @@ private lemma fiber_dimension_pow_add_le_of_isAlgebraic
     {k S : Type u} [Field k] [CommRing S] [Algebra k S]
     (d : ℕ) (a b : S) (halg : IsAlgebraic k a)
     (ha : ∀ q : Spec (.of (Polynomial k)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞))
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞))
     (n : ℕ) (q : Spec (.of (Polynomial k))) :
-    topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤
+    topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤
       (d : WithBot ℕ∞) := by
   have hd := topologicalKrullDim_le_of_isIntegral (R := k) (k := k) a
     halg.isIntegral _ ha
   have hle := (Scheme.Hom.isEmbedding
-    ((specMapAeval (a ^ n + b)).fiberι q)).isInducing.topologicalKrullDim_le
+    ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiberι q)).isInducing.topologicalKrullDim_le
   exact hle.trans hd
 
 /-- The assertion for a domain of finite type over a field. -/
@@ -1705,9 +1706,9 @@ private lemma eventually_fiber_dimension_le_of_pow_add_of_field_of_isDomain
     {k S : Type u} [Field k] [CommRing S] [IsDomain S] [Algebra k S]
     [Algebra.FiniteType k S] (d : ℕ) (a b : S)
     (ha : ∀ q : Spec (.of (Polynomial k)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) :
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial k)),
-      topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤ (d : WithBot ℕ∞) := by
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤ (d : WithBot ℕ∞) := by
   by_cases h : IsAlgebraic k a
   · exact ⟨0, fun n _ q => fiber_dimension_pow_add_le_of_isAlgebraic d a b h ha n q⟩
   · obtain ⟨N, hN⟩ := eventually_transcendental_pow_add a b h
@@ -1738,9 +1739,9 @@ private lemma eventually_fiber_dimension_le_of_minimalPrimes
       ∀ q : Spec (.of (Polynomial R)),
         topologicalKrullDim
           ((Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk i.val)) ≫
-            specMapAeval (a ^ n + b)).fiber q) ≤ (d : WithBot ℕ∞)) :
+            AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤ (d : WithBot ℕ∞)) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤
         (d : WithBot ℕ∞) := by
   classical
   let ι := minimalPrimes S
@@ -1750,10 +1751,10 @@ private lemma eventually_fiber_dimension_le_of_minimalPrimes
     Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk i.val))
   obtain ⟨N, hN⟩ := eventually_forall_finite
     (fun i n => ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim (((g i) ≫ specMapAeval (a ^ n + b)).fiber q) ≤
+      topologicalKrullDim (((g i) ≫ AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤
         (d : WithBot ℕ∞)) h
   refine ⟨N, fun n hn => ?_⟩
-  apply fiber_dimension_le_of_finite_closed_cover W g (specMapAeval (a ^ n + b))
+  apply fiber_dimension_le_of_finite_closed_cover W g (AlgebraicGeometry.specMapAeval (a ^ n + b))
   · intro i
     have : IsClosedImmersion (g i) := by
       change IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk i.val)))
@@ -1779,9 +1780,9 @@ private lemma eventually_fiber_dimension_le_of_pow_add_of_field
     {k S : Type u} [Field k] [CommRing S] [Algebra k S]
     [Algebra.FiniteType k S] (d : ℕ) (a b : S)
     (ha : ∀ q : Spec (.of (Polynomial k)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) :
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial k)),
-      topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤
         (d : WithBot ℕ∞) := by
   classical
   let : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing k S
@@ -1791,7 +1792,7 @@ private lemma eventually_fiber_dimension_le_of_pow_add_of_field
   let g : ∀ i : ι, W i ⟶ Spec (.of S) := fun i =>
     Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk i.val))
   have hN : ∀ i : ι, ∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial k)),
-      topologicalKrullDim (((g i) ≫ specMapAeval (a ^ n + b)).fiber q) ≤
+      topologicalKrullDim (((g i) ≫ AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤
         (d : WithBot ℕ∞) := by
     intro i
     have : i.val.IsPrime := i.property.1.1
@@ -1801,7 +1802,7 @@ private lemma eventually_fiber_dimension_le_of_pow_add_of_field
         (Ideal.Quotient.mkₐ_surjective k i.val)
     let φ : S →ₐ[k] S ⧸ i.val := Ideal.Quotient.mkₐ k i.val
     have hi : ∀ q : Spec (.of (Polynomial k)),
-        topologicalKrullDim ((specMapAeval (φ a)).fiber q) ≤
+        topologicalKrullDim ((AlgebraicGeometry.specMapAeval (φ a)).fiber q) ≤
           (d : WithBot ℕ∞) := by
       intro q
       exact (fiber_dimension_evaluation_le_of_surjective φ
@@ -1811,7 +1812,7 @@ private lemma eventually_fiber_dimension_le_of_pow_add_of_field
     refine ⟨N, fun n hn q => ?_⟩
     change topologicalKrullDim
       ((Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
-        specMapAeval (a ^ n + b)).fiber q) ≤ _
+        AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤ _
     rw [specMap_comp_specMapAeval φ, map_add, map_pow]
     exact hN n hn q
   exact eventually_fiber_dimension_le_of_minimalPrimes d a b hN
@@ -1822,7 +1823,7 @@ private lemma fiber_dimension_le_of_finite_algebra
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [Module.Finite R S] (a : S)
     (q : Spec (.of (Polynomial R))) :
-    topologicalKrullDim ((specMapAeval a).fiber q) ≤ (0 : WithBot ℕ∞) := by
+    topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (0 : WithBot ℕ∞) := by
   have hcomp : (Polynomial.aeval (R := R) a).toRingHom.comp Polynomial.C =
       algebraMap R S := by
     ext r
@@ -1831,11 +1832,11 @@ private lemma fiber_dimension_le_of_finite_algebra
     apply RingHom.Finite.of_comp_finite (f := Polynomial.C)
     rw [hcomp]
     exact RingHom.finite_algebraMap.mpr inferInstance
-  have : LocallyQuasiFinite (specMapAeval a) :=
+  have : LocallyQuasiFinite (AlgebraicGeometry.specMapAeval a) :=
     (HasRingHomProperty.Spec_iff (P := @LocallyQuasiFinite)).mpr
       (RingHom.QuasiFinite.of_finite hfinite)
-  have : IsLocallyArtinian ((specMapAeval a).fiber q) := inferInstance
-  have : DiscreteTopology ((specMapAeval a).fiber q) := inferInstance
+  have : IsLocallyArtinian ((AlgebraicGeometry.specMapAeval a).fiber q) := inferInstance
+  have : DiscreteTopology ((AlgebraicGeometry.specMapAeval a).fiber q) := inferInstance
   exact topologicalKrullDim_zero_of_discreteTopology _
 
 /-- A finite algebra has a uniform zero-dimensional bound for every perturbation. -/
@@ -1843,7 +1844,7 @@ private lemma eventually_fiber_dimension_le_of_finite_algebra
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [Module.Finite R S] (d : ℕ) (a b : S) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤
         (d : WithBot ℕ∞) := by
   refine ⟨0, fun n _ q => ?_⟩
   exact (fiber_dimension_le_of_finite_algebra (a ^ n + b) q).trans (by simp)
@@ -1875,12 +1876,12 @@ private lemma fiber_dimension_evaluation_quotient_eq_of_mem
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     (c : R) (a : S) (q : Spec (.of (Polynomial R)))
     (hc : Polynomial.C c ∈ q.asIdeal) :
-    topologicalKrullDim ((specMapAeval (R := R)
+    topologicalKrullDim ((AlgebraicGeometry.specMapAeval (R := R)
       (Ideal.Quotient.mk (Ideal.span {algebraMap R S c}) a)).fiber q) =
-      topologicalKrullDim ((specMapAeval (R := R) a).fiber q) := by
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (R := R) a).fiber q) := by
   let J : Ideal S := Ideal.span {algebraMap R S c}
   let φ : S →ₐ[R] S ⧸ J := Ideal.Quotient.mkₐ R J
-  change topologicalKrullDim ((specMapAeval (R := R) (φ a)).fiber q) = _
+  change topologicalKrullDim ((AlgebraicGeometry.specMapAeval (R := R) (φ a)).fiber q) = _
   rw [← specMap_comp_specMapAeval φ a]
   apply topologicalKrullDim_comp_fiber_eq_of_range
   · exact (PrimeSpectrum.isClosedEmbedding_comap_of_surjective _ _
@@ -1892,7 +1893,7 @@ private lemma fiber_dimension_evaluation_quotient_eq_of_mem
     apply Ideal.span_le.mpr
     intro s hs
     obtain rfl : s = algebraMap R S c := Set.mem_singleton_iff.mp hs
-    have hx' : specMapAeval a x = q := hx
+    have hx' : AlgebraicGeometry.specMapAeval a x = q := hx
     rw [← hx'] at hc
     change Polynomial.aeval a (Polynomial.C c) ∈ x.asIdeal at hc
     simpa using hc
@@ -1923,14 +1924,14 @@ private lemma eventually_fiber_dimension_le_of_domain_of_quotients
     [IsNoetherianRing R] [Algebra.FiniteType R S] [IsDomain S]
     (d : ℕ) (a b : S)
     (ha : ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞))
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞))
     (hquot : ∀ J : Ideal S, J ≠ ⊥ →
       ∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial R)),
-        topologicalKrullDim ((specMapAeval (R := R)
+        topologicalKrullDim ((AlgebraicGeometry.specMapAeval (R := R)
           ((Ideal.Quotient.mk J a) ^ n + Ideal.Quotient.mk J b)).fiber q) ≤
             (d : WithBot ℕ∞)) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤
         (d : WithBot ℕ∞) := by
   let A := (algebraMap R S).range
   let : Algebra R A := (algebraMap R S).rangeRestrict.toAlgebra
@@ -1942,7 +1943,7 @@ private lemma eventually_fiber_dimension_le_of_domain_of_quotients
   have : Algebra.FiniteType A S := Algebra.FiniteType.of_restrictScalars_finiteType R A S
   have : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing R S
   have haA : ∀ q : Spec (.of (Polynomial A)),
-      topologicalKrullDim ((specMapAeval (R := A) a).fiber q) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (R := A) a).fiber q) ≤
         (d : WithBot ℕ∞) := by
     intro q
     rw [fiber_dimension_evaluation_eq_of_surjective_base hRA]
@@ -1966,7 +1967,7 @@ private lemma eventually_fiber_dimension_le_of_domain_of_quotients
     have hdim := hbound (Spec.map (CommRingCat.ofHom
       (Polynomial.mapRingHom (algebraMap R A))) q)
     rw [← fiber_dimension_evaluation_eq_of_surjective_base (S := S ⧸ J) hRA] at hdim
-    change topologicalKrullDim ((specMapAeval (R := A)
+    change topologicalKrullDim ((AlgebraicGeometry.specMapAeval (R := A)
       (Ideal.Quotient.mk J (a ^ n + b))).fiber q) ≤ _
     rw [map_add, map_pow]
     exact hdim
@@ -1979,18 +1980,18 @@ private lemma eventually_fiber_dimension_le_of_pow_add_of_noetherian
     [IsNoetherianRing R] [Algebra.FiniteType R S]
     (d : ℕ) (a b : S)
     (ha : ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) :
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤
         (d : WithBot ℕ∞) := by
   have : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing R S
   have H : ∀ I : Ideal S, ∀ (T : Type u) [CommRing T] [Algebra R T]
       (φ : S →ₐ[R] T), Function.Surjective φ → RingHom.ker φ.toRingHom = I →
       ∀ a b : T,
       (∀ q : Spec (.of (Polynomial R)),
-        topologicalKrullDim ((specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) →
+        topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) →
       ∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial R)),
-        topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤
+        topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤
           (d : WithBot ℕ∞) := by
     intro I
     induction I using
@@ -2006,7 +2007,7 @@ private lemma eventually_fiber_dimension_le_of_pow_add_of_noetherian
       have hψ : Function.Surjective ψ := Ideal.Quotient.mk_surjective
       have : Algebra.FiniteType R (T ⧸ p.val) := Algebra.FiniteType.of_surjective ψ hψ
       have hpa : ∀ q : Spec (.of (Polynomial R)),
-          topologicalKrullDim ((specMapAeval (ψ a)).fiber q) ≤
+          topologicalKrullDim ((AlgebraicGeometry.specMapAeval (ψ a)).fiber q) ≤
             (d : WithBot ℕ∞) := fun q =>
         (fiber_dimension_evaluation_le_of_surjective ψ hψ a q).trans (ha q)
       obtain ⟨N, hN⟩ := eventually_fiber_dimension_le_of_domain_of_quotients d
@@ -2022,19 +2023,19 @@ private lemma eventually_fiber_dimension_le_of_pow_add_of_noetherian
             exact hle.trans_lt (ker_lt_ker_quotient_comp (ψ.comp φ).toRingHom
               (hψ.comp hφ) J hJ)
           have hqa : ∀ q : Spec (.of (Polynomial R)),
-              topologicalKrullDim ((specMapAeval (χ (ψ a))).fiber q) ≤
+              topologicalKrullDim ((AlgebraicGeometry.specMapAeval (χ (ψ a))).fiber q) ≤
                 (d : WithBot ℕ∞) := fun q =>
             (fiber_dimension_evaluation_le_of_surjective χ hχ (ψ a) q).trans (hpa q)
           exact ih _ hlt _ (χ.comp (ψ.comp φ)) (hχ.comp (hψ.comp hφ)) rfl
             (χ (ψ a)) (χ (ψ b)) hqa)
       refine ⟨N, fun n hn q => ?_⟩
       change topologicalKrullDim ((Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫
-        specMapAeval (a ^ n + b)).fiber q) ≤ _
+        AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤ _
       rw [specMap_comp_specMapAeval ψ, map_add, map_pow]
       exact hN n hn q
   exact H _ S (AlgHom.id R S) Function.surjective_id rfl a b ha
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 /-- The diagram of commutative rings `i ↦ A i` given by a monotone family of subrings of `R`,
 with the inclusions as transition maps. -/
@@ -2050,7 +2051,7 @@ def subringCocone {I : Type u} [Preorder I] {R : Type u} [CommRing R]
   pt := .of R
   ι := { app := fun i ↦ CommRingCat.ofHom (A i).subtype }
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 /-- A directed family of subrings of `R` whose union is `R` exhibits `R` as the colimit of
 the subrings. -/
 noncomputable def subringCoconeIsColimit {I : Type u} [Preorder I]
@@ -2066,7 +2067,7 @@ noncomputable def subringCoconeIsColimit {I : Type u} [Preorder I]
   · intro i x y hxy
     exact ⟨i, 𝟙 i, Subtype.ext hxy⟩
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 /-- For a directed family of subrings of `R` whose union is `R`, `Spec R` is the limit of the
 schemes `Spec (A i)`. -/
 noncomputable def subringSpecIsLimit {I : Type u} [Preorder I]
@@ -2479,7 +2480,7 @@ theorem exists_coefficient_stage_fiberDimension_le
     rw [coefficientSpec_limitMap_eq (s : Set S)]
     exact hdim
   obtain ⟨i, hi⟩ :=
-    @exists_forall_topologicalKrullDim_fiber_le_of_isLimit_of_essentiallySmall.{u, u, u}
+    @AlgebraicGeometry.exists_forall_topologicalKrullDim_fiber_le_of_isLimit_of_essentiallySmall.{u, u, u}
     (Finset R)ᵒᵖ
     (inferInstance) (inferInstance) (inferInstance) G F f instAffine instCompact
     instQuasiSeparated instFiniteType instQuasiCompact instTransition cB hcB cA hcA d hdimLimit
@@ -2690,7 +2691,7 @@ private lemma coefficientEvaluationSpec_limitMap_eq
     (s : Set S) (a : S) (ha : a ∈ s) :
     (polynomialCoefficientSpecConeIsLimit R).lift
       ((Cone.postcompose (coefficientEvaluationSpecMap s a ha)).obj
-        (coefficientSpecCone (algebraMap R S) s)) = specMapAeval (R := R) a := by
+        (coefficientSpecCone (algebraMap R S) s)) = AlgebraicGeometry.specMapAeval (R := R) a := by
   apply (polynomialCoefficientSpecConeIsLimit R).hom_ext
   intro i
   rw [IsLimit.fac]
@@ -2698,7 +2699,7 @@ private lemma coefficientEvaluationSpec_limitMap_eq
   change Spec.map (CommRingCat.ofHom
       (coefficientSubalgebra (algebraMap R S) s i.unop).toSubring.subtype) ≫
       Spec.map (CommRingCat.ofHom (coefficientEvaluationMap s a ha i.unop)) =
-    specMapAeval (R := R) a ≫ Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.specMapAeval (R := R) a ≫ Spec.map (CommRingCat.ofHom
       (Polynomial.mapRingHom
         (coefficientSubalgebra (RingHom.id R) ∅ i.unop).toSubring.subtype))
   rw [← Spec.map_comp, ← Spec.map_comp]
@@ -2722,7 +2723,7 @@ private lemma exists_coefficient_stage_evaluation_fiber_dimension_le
     (s : Finset S) (hs : Algebra.adjoin R (s : Set S) = ⊤)
     (a : S) (has : a ∈ s) (d : ℕ)
     (ha : ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) :
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ (d : WithBot ℕ∞)) :
     ∃ i : Finset R,
       ∀ q : Spec (.of (Polynomial (coefficientSubalgebra (RingHom.id R) ∅ i))),
         topologicalKrullDim ((Spec.map (CommRingCat.ofHom
@@ -2777,7 +2778,7 @@ private lemma exists_coefficient_stage_evaluation_fiber_dimension_le
     rw [coefficientEvaluationSpec_limitMap_eq]
     exact ha
   obtain ⟨i, hi⟩ :=
-    @exists_forall_topologicalKrullDim_fiber_le_of_isLimit_of_essentiallySmall.{u, u, u}
+    @AlgebraicGeometry.exists_forall_topologicalKrullDim_fiber_le_of_isLimit_of_essentiallySmall.{u, u, u}
     (Finset R)ᵒᵖ
     (inferInstance) (inferInstance) (inferInstance) G F f instAffine instCompact
     instQuasiSeparated instFiniteType instQuasiCompact instTransition cB hcB cA hcA d hdimLimit
@@ -2790,9 +2791,9 @@ private lemma fiber_dimension_evaluation_le_of_adjoin_eq_top
     (B : Subalgebra A S) [Algebra.FiniteType A B]
     (hB : Algebra.adjoin R (B : Set S) = ⊤) (a : B) (d : WithBot ℕ∞)
     (ha : ∀ q : Spec (.of (Polynomial A)),
-      topologicalKrullDim ((specMapAeval a).fiber q) ≤ d) :
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a).fiber q) ≤ d) :
     ∀ q : Spec (.of (Polynomial R)),
-      topologicalKrullDim ((specMapAeval (R := R) (a : S)).fiber q) ≤ d := by
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval (R := R) (a : S)).fiber q) ≤ d := by
   let e := (Polynomial.aeval (R := R) (a : S)).toRingHom
   have hgen : Subring.closure (Set.range B.val.toRingHom ∪ Set.range e) = ⊤ := by
     let T : Subring S := Subring.closure (Set.range B.val.toRingHom ∪ Set.range e)
@@ -2839,7 +2840,7 @@ evaluation map of that stage. -/
 private lemma specMapAeval_coefficientAlgebra_eq
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     (t : Set S) (a : S) (hat : a ∈ t) (i : Finset R) :
-    specMapAeval (⟨a, mem_coefficientAlgebra _ _ (Algebra.subset_adjoin (Or.inr hat))⟩ :
+    AlgebraicGeometry.specMapAeval (⟨a, mem_coefficientAlgebra _ _ (Algebra.subset_adjoin (Or.inr hat))⟩ :
         coefficientAlgebra (R := R) t i) =
       Spec.map (CommRingCat.ofHom (coefficientEvaluationMap t a hat i)) := by
   have hring : (Polynomial.aeval
@@ -2856,7 +2857,7 @@ private lemma fiber_dimension_specMapAeval_coefficientAlgebra
       topologicalKrullDim ((Spec.map (CommRingCat.ofHom
         (coefficientEvaluationMap t a hat i))).fiber q) ≤ (d : WithBot ℕ∞)) :
     ∀ q : Spec (.of (Polynomial (coefficientSubalgebra (RingHom.id R) ∅ i))),
-      topologicalKrullDim ((specMapAeval
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval
           (⟨a, mem_coefficientAlgebra _ _ (Algebra.subset_adjoin (Or.inr hat))⟩ :
             coefficientAlgebra (R := R) t i)).fiber q) ≤ (d : WithBot ℕ∞) := by
   intro q
@@ -2876,7 +2877,7 @@ private lemma eventually_fiber_dimension_le_of_pow_add_of_stage
         (coefficientEvaluationMap (t : Set S) a hat i))).fiber q) ≤ (d : WithBot ℕ∞)) :
     ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
       ∀ q : Spec (.of (Polynomial R)),
-        topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤
+        topologicalKrullDim ((AlgebraicGeometry.specMapAeval (a ^ n + b)).fiber q) ≤
           (d : WithBot ℕ∞) := by
   classical
   let A := coefficientSubalgebra (RingHom.id R) ∅ i
@@ -2889,7 +2890,7 @@ private lemma eventually_fiber_dimension_le_of_pow_add_of_stage
   let a₀ : B := ⟨a, mem_coefficientAlgebra _ _ (Algebra.subset_adjoin (Or.inr hat))⟩
   let b₀ : B := ⟨b, mem_coefficientAlgebra _ _ (Algebra.subset_adjoin (Or.inr hbt))⟩
   have ha₀ : ∀ q : Spec (.of (Polynomial A)),
-      topologicalKrullDim ((specMapAeval a₀).fiber q) ≤ (d : WithBot ℕ∞) :=
+      topologicalKrullDim ((AlgebraicGeometry.specMapAeval a₀).fiber q) ≤ (d : WithBot ℕ∞) :=
     fiber_dimension_specMapAeval_coefficientAlgebra (t : Set S) a hat i d hi
   obtain ⟨N, hN⟩ := eventually_fiber_dimension_le_of_pow_add_of_noetherian d a₀ b₀ ha₀
   refine ⟨N, fun n hn => ?_⟩
@@ -2934,12 +2935,13 @@ public theorem eventually_fiberDimension_specMapAeval_pow_add_le
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FiniteType R S] (d : ℕ) (a b : S)
     (ha : ∀ q : Spec (.of (Polynomial R)),
-      (specMapAeval a).fiberDimension q ≤ (d : WithBot ℕ∞)) :
+      (AlgebraicGeometry.Scheme.Hom.fiberDimension (specMapAeval a) q) ≤ (d : WithBot ℕ∞)) :
     ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
       ∀ q : Spec (.of (Polynomial R)),
-        (specMapAeval (a ^ n + b)).fiberDimension q ≤ (d : WithBot ℕ∞) :=
+        (AlgebraicGeometry.Scheme.Hom.fiberDimension (specMapAeval (a ^ n + b)) q) ≤ (d : WithBot ℕ∞) :=
   eventually_topologicalKrullDim_fiber_specMapAeval_pow_add_le d a b ha
 
 end AlgebraicGeometry
 
 end
+end Stacks

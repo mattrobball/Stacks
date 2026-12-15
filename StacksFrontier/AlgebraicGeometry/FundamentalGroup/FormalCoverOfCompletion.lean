@@ -42,7 +42,7 @@ namespace Stacks.FundamentalGroup.InfinitesimalLift
 
 open Stacks.Algebraization
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (A : FiniteEtaleOver Z)
+variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (A : AlgebraicGeometry.FiniteEtaleOver Z)
 
 /-- The formal cover as an object of `Coh(X, J)`, for any ideal sheaf `J` equal to that of `i`. -/
 public def adicSystemOfKer [IsLocallyNoetherian X] (J : X.IdealSheafData) (hJ : i.ker = J) :
@@ -74,21 +74,21 @@ compatible with the maps induced by a morphism over `V`. -/
 private theorem underlyingModuleMap_pushforwardAlgebraHomOfEq_comp {C C' : Scheme.{u}}
     (t : C ⟶ C') (p : C ⟶ V.toScheme) (p' : C' ⟶ V.toScheme) (ht : t ≫ p' = p)
     (q : C ⟶ X) (q' : C' ⟶ X) (hq : q = p ≫ V.ι) (hq' : q' = p' ≫ V.ι) (hqt : t ≫ q' = q) :
-    AlgebraSheaf.underlyingModuleMap (AdicFiniteAlgebra.pushforwardAlgebraHomOfEq q q' t hqt) ≫
+    AlgebraSheaf.underlyingModuleMap (AlgebraicGeometry.AdicFiniteAlgebra.pushforwardAlgebraHomOfEq q q' t hqt) ≫
         ((Scheme.Modules.pushforwardCongr hq).app (SheafOfModules.unit _) ≪≫
           ((Scheme.Modules.pushforwardComp p V.ι).app (SheafOfModules.unit _)).symm).hom =
       ((Scheme.Modules.pushforwardCongr hq').app (SheafOfModules.unit _) ≪≫
           ((Scheme.Modules.pushforwardComp p' V.ι).app (SheafOfModules.unit _)).symm).hom ≫
         (Scheme.Modules.pushforward V.ι).map (AlgebraSheaf.underlyingModuleMap
-          (AdicFiniteAlgebra.pushforwardAlgebraHomOfEq p p' t ht)) := by
+          (AlgebraicGeometry.AdicFiniteAlgebra.pushforwardAlgebraHomOfEq p p' t ht)) := by
   subst hq hq'
   refine Scheme.Modules.hom_ext _ _ fun U => ?_
   ext x
-  have h1 := AdicFiniteAlgebra.pushforwardAlgebraHomOfEq_app (p ≫ V.ι) (p' ≫ V.ι) t hqt U
-  have h2 := AdicFiniteAlgebra.pushforwardAlgebraHomOfEq_app p p' t ht (V.ι ⁻¹ᵁ U)
-  change ((C.presheaf.map (eqToHom rfl).op) ((AdicFiniteAlgebra.pushforwardAlgebraHomOfEq
+  have h1 := AlgebraicGeometry.AdicFiniteAlgebra.pushforwardAlgebraHomOfEq_app (p ≫ V.ι) (p' ≫ V.ι) t hqt U
+  have h2 := AlgebraicGeometry.AdicFiniteAlgebra.pushforwardAlgebraHomOfEq_app p p' t ht (V.ι ⁻¹ᵁ U)
+  change ((C.presheaf.map (eqToHom rfl).op) ((AlgebraicGeometry.AdicFiniteAlgebra.pushforwardAlgebraHomOfEq
       (p ≫ V.ι) (p' ≫ V.ι) t hqt).right.hom.app (op U) x) : Γ(C, p ⁻¹ᵁ V.ι ⁻¹ᵁ U)) =
-    (AdicFiniteAlgebra.pushforwardAlgebraHomOfEq p p' t ht).right.hom.app (op (V.ι ⁻¹ᵁ U))
+    (AlgebraicGeometry.AdicFiniteAlgebra.pushforwardAlgebraHomOfEq p p' t ht).right.hom.app (op (V.ι ⁻¹ᵁ U))
       (C'.presheaf.map (eqToHom rfl).op x)
   rw [h1, h2]
   simp only [eqToHom_refl, op_id, CategoryTheory.Functor.map_id]
@@ -183,7 +183,7 @@ public def formalDatumOfCompletion [IsLocallyNoetherian X] (J : X.IdealSheafData
       epi_completionProjection _ _ _ n
     have hψ : Epi (e.app (op n) ≪≫ restrictModuleIso i A V hV n).hom :=
       IsIso.epi_of_iso _
-    exact @surjective_app_of_epi_of_isAffineOpen V.toScheme G.obj (openModule i A V hV n) hG
+    exact @AlgebraicGeometry.surjective_app_of_epi_of_isAffineOpen V.toScheme G.obj (openModule i A V hV n) hG
       (isQuasicoherent_openModule i A V hV n) _ (@epi_comp _ _ _ _ _ _ hc _ hψ) U.val U.property
   mem_of_eq_zero n U s hs := by
     have hG : G.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent G.obj

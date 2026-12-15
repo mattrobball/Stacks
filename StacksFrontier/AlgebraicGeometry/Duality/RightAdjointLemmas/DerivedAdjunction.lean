@@ -126,8 +126,8 @@ theorem hasPointwiseRightDerivedFunctor_of_exists_isKInjective
     (hA : ∀ K : CochainComplex A ℤ, ∃ (I : CochainComplex A ℤ) (q : K ⟶ I),
       I.IsKInjective ∧ QuasiIso q) :
     Φ.HasPointwiseRightDerivedFunctor (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) :=
-  (Φ.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v₁,
-    v₃, v₃, u₁, u₃, u₃} hA).1
+  (_root_.Stacks.CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v₁,
+    v₃, v₃, u₁, u₃, u₃} Φ hA).1
 
 /-- **A right derived functor computed by K-injective resolutions is absolute.** If every
 cochain complex in `A` admits a quasi-isomorphism into a K-injective complex, then composing a
@@ -222,7 +222,7 @@ noncomputable def derivedAdjunction : G.mapDerivedCategory ⊣ RF :=
   have := isLeftDerivedFunctor_mapDerivedCategory G
   have := isLeftDerivedFunctor_mapDerivedCategory_comp G RF
   have := isRightDerivedFunctor_comp_mapDerivedCategory F RF β G hA
-  (Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).derived
+  (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).derived
     (HomotopyCategory.quasiIso B (ComplexShape.up ℤ))
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) G.mapDerivedCategoryFactorsh.hom β
 
@@ -232,12 +232,12 @@ theorem derivedAdjunction_unit_app (M : HomotopyCategory B (ComplexShape.up ℤ)
     (derivedAdjunction adj RF β hA).unit.app (DerivedCategory.Qh.obj M) ≫
         RF.map (G.mapDerivedCategoryFactorsh.hom.app M) =
       DerivedCategory.Qh.map
-          ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app M) ≫
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app M) ≫
         β.app ((G.mapHomotopyCategory (ComplexShape.up ℤ)).obj M) :=
   have := isLeftDerivedFunctor_mapDerivedCategory G
   have := isLeftDerivedFunctor_mapDerivedCategory_comp G RF
   have := isRightDerivedFunctor_comp_mapDerivedCategory F RF β G hA
-  (Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).derivedη_fac_app
+  (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).derivedη_fac_app
     (HomotopyCategory.quasiIso B (ComplexShape.up ℤ)) G.mapDerivedCategoryFactorsh.hom β M
 
 /-- The counit of the derived adjunction is the one induced by the counit of the given
@@ -248,11 +248,11 @@ theorem derivedAdjunction_counit_app (K : HomotopyCategory A (ComplexShape.up �
       G.mapDerivedCategoryFactorsh.hom.app
           ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
         DerivedCategory.Qh.map
-          ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).counit.app K) :=
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).counit.app K) :=
   have := isLeftDerivedFunctor_mapDerivedCategory G
   have := isLeftDerivedFunctor_mapDerivedCategory_comp G RF
   have := isRightDerivedFunctor_comp_mapDerivedCategory F RF β G hA
-  (Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).derivedε_fac_app
+  (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).derivedε_fac_app
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) G.mapDerivedCategoryFactorsh.hom β K
 
 end Adjunction

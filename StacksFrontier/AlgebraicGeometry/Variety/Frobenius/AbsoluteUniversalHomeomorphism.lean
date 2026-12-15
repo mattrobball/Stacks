@@ -37,6 +37,7 @@ a separate choice.
 * [Stacks Project, Tag 0CC8](https://stacks.math.columbia.edu/tag/0CC8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty
@@ -45,6 +46,7 @@ open Stacks.Frobenius
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A ring endomorphism given by a positive power map is integral: every element is a root of
 `T ^ p - x`. -/
@@ -57,22 +59,22 @@ private lemma isIntegral_of_power_map {R : Type*} [CommRing R] (p : ℕ)
   simpa only [← hf x] using f.isIntegralElem_map
 
 /-- On stalks, the absolute Frobenius is again the `p`-th power map. -/
-private lemma absoluteFrobenius_stalkMap_apply (X : Scheme.{u}) (p : ℕ)
+private lemma absoluteFrobenius_stalkMap_apply (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
     [Fact p.Prime] (hX : IsInCharacteristic X p) (x : X)
     (s : X.presheaf.stalk x) :
     (absoluteFrobenius X p hX).stalkMap x s = s ^ p := by
   obtain ⟨U, hxU, g, rfl⟩ := X.presheaf.exists_germ_eq s
-  have h := Scheme.Hom.germ_stalkMap_apply (absoluteFrobenius X p hX) U x hxU g
+  have h := AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply (absoluteFrobenius X p hX) U x hxU g
   rw [absoluteFrobenius_app_apply] at h
   simp only [absoluteFrobenius_apply, absoluteFrobenius_preimage] at h
   exact h.trans (map_pow (X.presheaf.germ U x hxU).hom g p)
 
 /-- The absolute Frobenius is integral, since it is affine and the power map on sections is. -/
 private theorem absoluteFrobenius_isIntegralHom_aux
-    (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p) :
-    IsIntegralHom (absoluteFrobenius X p hX) := by
+    (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p) :
+    AlgebraicGeometry.IsIntegralHom (absoluteFrobenius X p hX) := by
   let f := absoluteFrobenius X p hX
-  have : IsAffineHom f := ⟨fun U hU => by simpa [f] using hU⟩
+  have : AlgebraicGeometry.IsAffineHom f := ⟨fun U hU => by simpa [f] using hU⟩
   constructor
   intro U hU
   exact isIntegral_of_power_map p (Fact.out : p.Prime).pos
@@ -81,14 +83,14 @@ private theorem absoluteFrobenius_isIntegralHom_aux
 /-- Each residue field of a scheme in characteristic `p` is purely inseparable over its image
 under the absolute Frobenius, because that image contains every `p`-th power. -/
 private theorem absoluteFrobenius_residueFieldMap_isPurelyInseparable_aux
-    (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+    (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
     (x : X) :
     ((absoluteFrobenius X p hX).residueFieldMap x).hom.IsPurelyInseparable := by
   let f := absoluteFrobenius X p hX
   have hf : ∀ a : X.residueField x, (f.residueFieldMap x) a = a ^ p := by
     intro a
     obtain ⟨s, rfl⟩ := X.residue_surjective x a
-    have h := congrArg (fun g => g s) (Scheme.residue_residueFieldMap f x)
+    have h := congrArg (fun g => g s) (AlgebraicGeometry.Scheme.residue_residueFieldMap f x)
     change f.residueFieldMap x (X.residue x s) = X.residue x (f.stalkMap x s) at h
     rw [h, absoluteFrobenius_stalkMap_apply, map_pow]
   have hp0 : (p : X.residueField x) = 0 := by
@@ -107,37 +109,37 @@ private theorem absoluteFrobenius_residueFieldMap_isPurelyInseparable_aux
 homeomorphism. -/
 @[stacks 0CC8]
 instance absoluteFrobenius_universalHomeomorphism
-    (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p) :
+    (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p) :
     UniversalHomeomorphism (absoluteFrobenius X p hX) := by
   let f := absoluteFrobenius X p hX
-  have : IsIntegralHom f := absoluteFrobenius_isIntegralHom_aux X p hX
-  have : UniversallyInjective f := by
-    apply ((tfae_universallyInjective f).out 1 3).mpr
+  have : AlgebraicGeometry.IsIntegralHom f := absoluteFrobenius_isIntegralHom_aux X p hX
+  have : AlgebraicGeometry.UniversallyInjective f := by
+    apply ((AlgebraicGeometry.tfae_universallyInjective f).out 1 3).mpr
     exact ⟨(fun _ _ h => by simpa [f] using h),
       absoluteFrobenius_residueFieldMap_isPurelyInseparable_aux X p hX⟩
-  have : Surjective f := ⟨fun x => ⟨x, by simp [f]⟩⟩
-  have : UniversallyClosed f :=
-    (IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp ‹IsIntegralHom f›).1
+  have : AlgebraicGeometry.Surjective f := ⟨fun x => ⟨x, by simp [f]⟩⟩
+  have : AlgebraicGeometry.UniversallyClosed f :=
+    (AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp ‹AlgebraicGeometry.IsIntegralHom f›).1
   constructor
   intro X' Y' i₁ i₂ f' H
-  have : Surjective f' :=
+  have : AlgebraicGeometry.Surjective f' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback H.flip inferInstance
   exact isHomeomorph_iff_continuous_isClosedMap_bijective.mpr
-    ⟨Scheme.Hom.continuous f', UniversallyClosed.universally_isClosedMap _ _ _ H,
-     ⟨UniversallyInjective.universally_injective _ _ _ H, f'.surjective⟩⟩
+    ⟨AlgebraicGeometry.Scheme.Hom.continuous f', AlgebraicGeometry.UniversallyClosed.universally_isClosedMap _ _ _ H,
+     ⟨AlgebraicGeometry.UniversallyInjective.universally_injective _ _ _ H, f'.surjective⟩⟩
 
 /-- The absolute Frobenius of a scheme in positive prime characteristic is integral. -/
 @[stacks 0CC8]
 instance absoluteFrobenius_isIntegralHom
-    (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p) :
-    IsIntegralHom (absoluteFrobenius X p hX) :=
+    (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p) :
+    AlgebraicGeometry.IsIntegralHom (absoluteFrobenius X p hX) :=
   absoluteFrobenius_isIntegralHom_aux X p hX
 
 /-- The map on residue fields induced by the absolute Frobenius is purely inseparable at every
 point. -/
 @[stacks 0CC8]
 theorem absoluteFrobenius_residueFieldMap_isPurelyInseparable
-    (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+    (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
     (x : X) :
     ((absoluteFrobenius X p hX).residueFieldMap x).hom.IsPurelyInseparable :=
   absoluteFrobenius_residueFieldMap_isPurelyInseparable_aux X p hX x
@@ -145,3 +147,4 @@ theorem absoluteFrobenius_residueFieldMap_isPurelyInseparable
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -78,9 +78,10 @@ exactly what the source asks.
 * [Stacks Project, Tag 0D77](https://stacks.math.columbia.edu/tag/0D77)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped Simplicial
 
 universe u
@@ -88,12 +89,13 @@ universe u
 /-! ### The product totalization as a functor -/
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {K L M : HomologicalComplex₂ AddCommGrpCat.{u} (ComplexShape.up ℕ) (ComplexShape.up ℤ)}
 
 /-- The degree-`n` term of the map of product total complexes induced by a map of double
 complexes: the component in column `p` and row `q` is the component of the map. -/
-def productTotalXMap (φ : K ⟶ L) (n : ℤ) : K.productTotalX n ⟶ L.productTotalX n :=
+def productTotalXMap (φ : K ⟶ L) (n : ℤ) : (productTotalX K n) ⟶ (productTotalX L n) :=
   AddCommGrpCat.ofHom
     { toFun x i := (φ.f i.val.1).f i.val.2 (x i)
       map_zero' := funext fun _ => map_zero _
@@ -102,7 +104,7 @@ def productTotalXMap (φ : K ⟶ L) (n : ℤ) : K.productTotalX n ⟶ L.productT
 /-- The component of the map of product total complexes in column `p` and row `q` is the
 component of the map of double complexes. -/
 @[simp]
-lemma productTotalXMap_apply (φ : K ⟶ L) (n : ℤ) (x : K.productTotalX n)
+lemma productTotalXMap_apply (φ : K ⟶ L) (n : ℤ) (x : (productTotalX K n))
     (i : {pq : ℕ × ℤ // (pq.1 : ℤ) + pq.2 = n}) :
     productTotalXMap φ n x i = (φ.f i.val.1).f i.val.2 (x i) :=
   rfl
@@ -118,13 +120,13 @@ private lemma hom_d_f_apply (φ : K ⟶ L) (p p' : ℕ) (q : ℤ) (x : (K.X p).X
 
 /-- The map of product total complexes commutes with the differentials. -/
 lemma productTotalXMap_comm (φ : K ⟶ L) (n : ℤ) :
-    productTotalXMap φ n ≫ L.productTotalD n =
-      K.productTotalD n ≫ productTotalXMap φ (n + 1) := by
+    productTotalXMap φ n ≫ (productTotalD L n) =
+      (productTotalD K n) ≫ productTotalXMap φ (n + 1) := by
   ext x
   funext i
   obtain ⟨⟨p, q⟩, h⟩ := i
-  change L.productTotalDComp n (productTotalXMap φ n x) p q h =
-    (φ.f p).f q (K.productTotalDComp n x p q h)
+  change (productTotalDComp L n (productTotalXMap φ n x) p q h) =
+    (φ.f p).f q ((productTotalDComp K n x p q h))
   cases p with
   | zero =>
     rw [productTotalDComp_zero_left, productTotalDComp_zero_left]
@@ -140,7 +142,7 @@ lemma productTotalXMap_comm (φ : K ⟶ L) (n : ℤ) :
 def productTotalFunctor :
     HomologicalComplex₂ AddCommGrpCat.{u} (ComplexShape.up ℕ) (ComplexShape.up ℤ) ⥤
       CochainComplex AddCommGrpCat.{u} ℤ where
-  obj K := K.productTotal
+  obj K := (productTotal K)
   map {K L} φ :=
     { f := productTotalXMap φ
       comm' := by
@@ -257,7 +259,7 @@ def sectionsProductSpectralSequencePageOneAddEquiv
           (integerSheaf (S.componentTopology ⦋p⦌)) ⟶
         ((S.componentRestrictionDerived ⦋p⦌).obj (DerivedCategory.Q.obj I))⟦q⟧) :=
   haveI := isKInjective_componentRestriction S ⦋p⦌ I
-  (((S.sectionsProductDoubleComplex I).productTotalColumnOnePageIso p q ≪≫
+  (((HomologicalComplex₂.productTotalColumnOnePageIso (S.sectionsProductDoubleComplex I) p q) ≪≫
         HomologicalComplex.homologyMapIso
           (S.sectionsProductColumnIsoCoyoneda I p) q).addCommGroupIsoToAddEquiv.trans
       (CochainComplex.coyonedaComplexHomologyEquiv (integerSheaf (S.componentTopology ⦋p⦌))
@@ -410,3 +412,4 @@ def unboundedProductTotalHomologyAddEquiv
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

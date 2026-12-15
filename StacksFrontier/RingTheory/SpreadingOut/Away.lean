@@ -38,6 +38,7 @@ Then there exists `g ∈ S` with `g ∉ q` such that the induced `R`-algebra map
 
 @[expose] public section
 
+namespace Stacks
 variable {R : Type*} [CommRing R] (I : Ideal R)
 variable {S : Type*} [CommRing S] [Algebra R S]
 variable {S' : Type*} [CommRing S'] [Algebra R S']
@@ -416,3 +417,4 @@ theorem isomorphism_of_flat_surjective_087P
       rw [mul_add, ha, hb, add_zero]
     · intro a b _ hb
       rw [mul_smul_comm, hb, smul_zero]
+end Stacks

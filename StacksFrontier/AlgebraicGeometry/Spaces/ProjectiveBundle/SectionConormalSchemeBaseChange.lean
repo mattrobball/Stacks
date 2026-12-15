@@ -25,18 +25,20 @@ with this base change.
   with base change.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section SchemeSide
 
-variable {Y Y' : Scheme.{u}} (r : Y' ⟶ Y) (F : Y.Modules) [F.IsQuasicoherent] (F' : Y'.Modules)
-  [F'.IsQuasicoherent] (e : F' ≅ (Scheme.Modules.pullback r).obj F)
+variable {Y Y' : AlgebraicGeometry.Scheme.{u}} (r : Y' ⟶ Y) (F : Y.Modules) [F.IsQuasicoherent] (F' : Y'.Modules)
+  [F'.IsQuasicoherent] (e : F' ≅ (AlgebraicGeometry.Scheme.Modules.pullback r).obj F)
 
 /-- The identification `situationProjectiveBundleIso` carries the base change of relative Proj
 along `r^*Sym(ℱ) ≅ Sym(ℱ')` to the base-change morphism of projective bundles. -/
@@ -57,9 +59,9 @@ theorem situationProjectiveBundleIso_hom_comp_projectiveBundleBaseChange :
 
 end SchemeSide
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (hb : SymmetricAlgebraBounded X E)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (hb : SymmetricAlgebraBounded X E)
 
 /-- **The sections of Stacks 084B at two scheme points `g` and `g ∘ h` lie over each other** along
 the base change of relative Proj. -/
@@ -140,7 +142,7 @@ theorem sectionPointBundleSection_baseChange {T T' : BigFppfOver B S hS}
 
 /-- The pullback `x^*ℒ` of the invertible module of `q` to a scheme point is quasi-coherent. -/
 theorem isQuasicoherentOnSite_pointPullback_L (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) :
-    ((modulePullback B S hS (pointHom x)).obj Q.L).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (pointHom x)).obj Q.L)) :=
   isQuasicoherentOnSite_of_isInvertibleModule (yonedaSpace B S hS T) _
     (Q.baseChange (pointHom x) (Iso.refl _)).invertible
 
@@ -150,7 +152,7 @@ Zariski reading. -/
 def sectionPointQuotientBaseChangeL {T T' : BigFppfOver B S hS} (x : yoneda.obj T ⟶ X.obj)
     (h : T' ⟶ T) :
     (sectionPointQuotient X E hE Q T' (yoneda.map h ≫ x)).L ≅
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
         (sectionPointQuotient X E hE Q T x).L :=
   (zariskiReadingFunctor T').mapIso ((modulePullbackCompIso B S hS
       (representedSpaceMap B S hS h : yonedaSpace B S hS T' ⟶ yonedaSpace B S hS T)
@@ -188,7 +190,7 @@ theorem sectionPointQuotient_baseChange_q {T T' : BigFppfOver B S hS} (x : yoned
     (sectionPointQuotient X E hE Q T' (yoneda.map h ≫ x)).q ≫
         (sectionPointQuotientBaseChangeL X E hE Q x h).hom =
       (pointZariskiModuleBaseChangeIso X E hE x h).hom ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
           (sectionPointQuotient X E hE Q T x).q := by
   have hIL := isIso_zariskiReadingPullbackHom_app h ((modulePullback B S hS (pointHom x)).obj Q.L)
     (isQuasicoherentOnSite_pointPullback_L X E Q T x)
@@ -231,7 +233,7 @@ theorem sectionPointConormalIso_baseChange
         (sectionPointQuotientBaseChangeL X E hE Q x h)
         (sectionPointQuotient_baseChange_q X E hE Q x h)).hom ≫
         (sectionPointConormalIso X E hE hb σ hσ Q hQ T' (yoneda.map h ≫ x)).hom =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
           (sectionPointConormalIso X E hE hb σ hσ Q hQ T x).hom ≫
         Stacks.Conormal.conormalBaseChangeMap
           (sectionPointBundleSection_baseChange X E hE hb σ hσ x h) :=
@@ -254,3 +256,4 @@ theorem sectionPointConormalIso_baseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

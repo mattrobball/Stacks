@@ -63,10 +63,11 @@ The parameter index `Fin (n + 1)` uses `0` for the constant coefficient and `i.s
 coefficient of `x i`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -502,3 +503,4 @@ private theorem jacobian_full_rank_at_good_parameter {k F : Type u}
 end Deformation.Examples.Smoothing
 
 end
+end Stacks

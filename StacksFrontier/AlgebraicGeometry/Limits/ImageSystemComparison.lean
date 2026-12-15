@@ -53,11 +53,13 @@ module documentation of
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LimitNoetherianSituation
 
@@ -70,7 +72,7 @@ namespace MorphismAt
 /-- A morphism of image systems starting at `i₀` restricts to one starting at a later stage
 `i₁`. -/
 noncomputable def restrict (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     {i₀ i₁ : I} (k : i₀ ≤ i₁) {hX : GX.index ≤ i₀} {hY : GY.index ≤ i₀}
     (F : MorphismAt D f GX GY i₀ hX hY) :
@@ -131,7 +133,7 @@ noncomputable def restrict (D : LimitNoetherianSituation.{v, u} I)
 
 /-- The identity morphism of the image system of a good diagram. -/
 noncomputable def id (D : LimitNoetherianSituation.{v, u} I)
-    {X : Scheme.{u}} {p : X ⟶ D.limitScheme}
+    {X : AlgebraicGeometry.Scheme.{u}} {p : X ⟶ D.limitScheme}
     (G : GoodDiagram D p) (i₀ : I) (h : G.index ≤ i₀) :
     MorphismAt D (𝟙 X) G G i₀ h h where
   maps := 𝟙 _
@@ -145,7 +147,7 @@ noncomputable def id (D : LimitNoetherianSituation.{v, u} I)
 
 /-- Composition of morphisms of image systems. -/
 noncomputable def comp (D : LimitNoetherianSituation.{v, u} I)
-    {X Y Z : Scheme.{u}} {pX : X ⟶ D.limitScheme}
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme}
     {pY : Y ⟶ D.limitScheme} {pZ : Z ⟶ D.limitScheme}
     (f : X ⟶ Y) (g : Y ⟶ Z) (GX : GoodDiagram D pX)
     (GY : GoodDiagram D pY) (GZ : GoodDiagram D pZ)
@@ -184,7 +186,7 @@ end MorphismAt
 
 /-- A morphism of image systems over `f` is one over any `f'` equal to `f`, with the same maps. -/
 private noncomputable def MorphismAt.ofEq (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     {f f' : X ⟶ Y} (e : f = f') {GX : GoodDiagram D pX} {GY : GoodDiagram D pY}
     {i₀ : I} {hX : GX.index ≤ i₀} {hY : GY.index ≤ i₀} (F : MorphismAt D f GX GY i₀ hX hY) :
     MorphismAt D f' GX GY i₀ hX hY :=
@@ -198,8 +200,8 @@ the identity of `X` and lying over the base system. -/
 @[stacks 0CNS "eventual isomorphism"]
 theorem exists_eventual_iso_imageSystem [FinallySmall.{u} I]
     (D : LimitNoetherianSituation.{v, u} I)
-    {X : Scheme.{u}} (p : X ⟶ D.limitScheme)
-    [QuasiSeparated p] [LocallyOfFiniteType p] [QuasiCompact p]
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ D.limitScheme)
+    [AlgebraicGeometry.QuasiSeparated p] [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p]
     (G₁ G₂ : GoodDiagram D p) :
     ∃ (i₀ : I) (h₁ : G₁.index ≤ i₀) (h₂ : G₂.index ≤ i₀)
       (F : MorphismAt D (𝟙 X) G₁ G₂ i₀ h₁ h₂)
@@ -256,9 +258,9 @@ of good diagrams commutes, eventually, with any morphism of schemes over the lim
 @[stacks 0CNS "naturality"]
 theorem eventually_natural_imageSystem_comparison [FinallySmall.{u} I]
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme}
     {pY : Y ⟶ D.limitScheme} (f : X ⟶ Y)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
     (GX₁ GX₂ : GoodDiagram D pX) (GY₁ GY₂ : GoodDiagram D pY)
     (i₀ : I) (hX₁ : GX₁.index ≤ i₀) (hX₂ : GX₂.index ≤ i₀)
     (hY₁ : GY₁.index ≤ i₀) (hY₂ : GY₂.index ≤ i₀)
@@ -284,3 +286,4 @@ theorem eventually_natural_imageSystem_comparison [FinallySmall.{u} I]
 end LimitNoetherianSituation
 
 end AlgebraicGeometry
+end Stacks

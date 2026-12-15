@@ -96,13 +96,15 @@ hypothesis and is stated for an arbitrary sheaf of rings on an arbitrary site.
 * [Stacks Project, Tag 0FR1](https://stacks.math.columbia.edu/tag/0FR1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe m w v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-! ### Generic auxiliaries on bilinear maps and transports -/
 
@@ -181,7 +183,7 @@ variable {D : Type u₁} [Category.{v₁} D] {K : GrothendieckTopology D} {R : S
 objects of the slice site. -/
 noncomputable def DifferentialGradedAlgebra.over (A : DifferentialGradedAlgebra.{t, a} R)
     (U : D) : DifferentialGradedAlgebra.{t, a} (R.over U) where
-  complex := ((overFunctor.{a} R U).mapHomologicalComplex (ComplexShape.up ℤ)).obj A.complex
+  complex := ((_root_.SheafOfModules.overFunctor.{a} R U).mapHomologicalComplex (ComplexShape.up ℤ)).obj A.complex
   mul i j :=
     { app V := (A.mul i j).app (op V.unop.left)
       map_smul_left V r x y := (A.mul i j).map_smul_left (op V.unop.left) r x y
@@ -201,7 +203,7 @@ theorem DifferentialGradedAlgebra.over_complex_X (A : DifferentialGradedAlgebra.
 /-- The differential of `A_U` is the restriction of the differential of `A`. -/
 @[simp]
 theorem DifferentialGradedAlgebra.over_complex_d (A : DifferentialGradedAlgebra.{t, a} R) (U : D)
-    (n i : ℤ) : (A.over U).complex.d n i = (overFunctor.{a} R U).map (A.complex.d n i) := rfl
+    (n i : ℤ) : (A.over U).complex.d n i = (_root_.SheafOfModules.overFunctor.{a} R U).map (A.complex.d n i) := rfl
 
 /-- The multiplication of `A_U` on sections over `V` is that of `A` on sections over the
 underlying object of `V`. -/
@@ -223,7 +225,7 @@ variable {A : DifferentialGradedAlgebra.{t, a} R}
 graded `A_U`-module. -/
 noncomputable def over (M : DifferentialGradedModule.{t, a, m₁} A) (U : D) :
     DifferentialGradedModule.{t, a, m₁} (A.over U) where
-  complex := ((overFunctor.{m₁} R U).mapHomologicalComplex (ComplexShape.up ℤ)).obj M.complex
+  complex := ((_root_.SheafOfModules.overFunctor.{m₁} R U).mapHomologicalComplex (ComplexShape.up ℤ)).obj M.complex
   mul n i :=
     { app V := (M.mul n i).app (op V.unop.left)
       map_smul_left V r x y := (M.mul n i).map_smul_left (op V.unop.left) r x y
@@ -242,7 +244,7 @@ theorem over_complex_X (M : DifferentialGradedModule.{t, a, m₁} A) (U : D) (n 
 /-- The differential of the restriction of `M` is the restriction of the differential of `M`. -/
 @[simp]
 theorem over_complex_d (M : DifferentialGradedModule.{t, a, m₁} A) (U : D) (n i : ℤ) :
-    (M.over U).complex.d n i = (overFunctor.{m₁} R U).map (M.complex.d n i) := rfl
+    (M.over U).complex.d n i = (_root_.SheafOfModules.overFunctor.{m₁} R U).map (M.complex.d n i) := rfl
 
 /-- The action on the restriction of `M` on sections over `V` is that of `M` on sections over
 the underlying object of `V`. -/
@@ -260,14 +262,14 @@ theorem over_ofDifferentialGraded (M : DifferentialGradedModule.{t, a, m₁} A) 
 noncomputable def overMap {M N : DifferentialGradedModule.{t, a, m₁} A} (f : M ⟶ N) (U : D) :
     M.over U ⟶ N.over U where
   toHomologicalComplex :=
-    ((overFunctor.{m₁} R U).mapHomologicalComplex (ComplexShape.up ℤ)).map f.toHomologicalComplex
+    ((_root_.SheafOfModules.overFunctor.{m₁} R U).mapHomologicalComplex (ComplexShape.up ℤ)).map f.toHomologicalComplex
   map_mul n i V := f.map_mul n i (op V.unop.left)
 
 /-- In each degree, the restriction of `f` is the restriction of the component of `f`. -/
 @[simp]
 theorem overMap_f {M N : DifferentialGradedModule.{t, a, m₁} A} (f : M ⟶ N) (U : D) (n : ℤ) :
     (overMap f U).toHomologicalComplex.f n =
-      (overFunctor.{m₁} R U).map (f.toHomologicalComplex.f n) := rfl
+      (_root_.SheafOfModules.overFunctor.{m₁} R U).map (f.toHomologicalComplex.f n) := rfl
 
 /-- The restriction functor `j^* : Mod^dg(A, d) ⥤ Mod^dg(A_U, d)` on right differential graded
 modules. -/
@@ -300,7 +302,7 @@ variable {A : DifferentialGradedAlgebra.{t, a} R}
 `A_U`-module. -/
 noncomputable def over (N : LeftDifferentialGradedModule.{t, a, m₁} A) (U : D) :
     LeftDifferentialGradedModule.{t, a, m₁} (A.over U) where
-  complex := ((overFunctor.{m₁} R U).mapHomologicalComplex (ComplexShape.up ℤ)).obj N.complex
+  complex := ((_root_.SheafOfModules.overFunctor.{m₁} R U).mapHomologicalComplex (ComplexShape.up ℤ)).obj N.complex
   mul i n :=
     { app V := (N.mul i n).app (op V.unop.left)
       map_smul_left V r x y := (N.mul i n).map_smul_left (op V.unop.left) r x y
@@ -319,7 +321,7 @@ theorem over_complex_X (N : LeftDifferentialGradedModule.{t, a, m₁} A) (U : D)
 /-- The differential of the restriction of `N` is the restriction of the differential of `N`. -/
 @[simp]
 theorem over_complex_d (N : LeftDifferentialGradedModule.{t, a, m₁} A) (U : D) (n i : ℤ) :
-    (N.over U).complex.d n i = (overFunctor.{m₁} R U).map (N.complex.d n i) := rfl
+    (N.over U).complex.d n i = (_root_.SheafOfModules.overFunctor.{m₁} R U).map (N.complex.d n i) := rfl
 
 /-- The action on the restriction of `N` on sections over `V` is that of `N` on sections over
 the underlying object of `V`. -/
@@ -337,14 +339,14 @@ theorem over_ofDifferentialGraded (N : LeftDifferentialGradedModule.{t, a, m₁}
 noncomputable def overMap {M N : LeftDifferentialGradedModule.{t, a, m₁} A} (f : M ⟶ N) (U : D) :
     M.over U ⟶ N.over U where
   toHomologicalComplex :=
-    ((overFunctor.{m₁} R U).mapHomologicalComplex (ComplexShape.up ℤ)).map f.toHomologicalComplex
+    ((_root_.SheafOfModules.overFunctor.{m₁} R U).mapHomologicalComplex (ComplexShape.up ℤ)).map f.toHomologicalComplex
   map_mul i n V := f.map_mul i n (op V.unop.left)
 
 /-- In each degree, the restriction of `f` is the restriction of the component of `f`. -/
 @[simp]
 theorem overMap_f {M N : LeftDifferentialGradedModule.{t, a, m₁} A} (f : M ⟶ N) (U : D) (n : ℤ) :
     (overMap f U).toHomologicalComplex.f n =
-      (overFunctor.{m₁} R U).map (f.toHomologicalComplex.f n) := rfl
+      (_root_.SheafOfModules.overFunctor.{m₁} R U).map (f.toHomologicalComplex.f n) := rfl
 
 /-- The restriction functor `j^*` on left differential graded modules. -/
 noncomputable def overFunctor (A : DifferentialGradedAlgebra.{t, a} R) (U : D) :
@@ -483,12 +485,12 @@ theorem dgExtendedAction_leibniz (n i : ℤ) (V : Cᵒᵖ)
         ((extendSheafAdjunction.{m} O U).unit.app (M.complex.X k)).val.app W p +
           ((extendSheafAdjunction.{m} O U).unit.app (M.complex.X k)).val.app W q :=
     fun k p q =>
-      map_add (homSections ((extendSheafAdjunction.{m} O U).unit.app (M.complex.X k)) W) p q
+      map_add (Root.SheafOfModules.homSections ((extendSheafAdjunction.{m} O U).unit.app (M.complex.X k)) W) p q
   have hzsmul : ∀ (k c : ℤ) (p : (M.complex.X k).val.obj W),
       ((extendSheafAdjunction.{m} O U).unit.app (M.complex.X k)).val.app W (c • p) =
         c • ((extendSheafAdjunction.{m} O U).unit.app (M.complex.X k)).val.app W p :=
     fun k c p =>
-      map_zsmul (homSections ((extendSheafAdjunction.{m} O U).unit.app (M.complex.X k)) W) c p
+      map_zsmul (Root.SheafOfModules.homSections ((extendSheafAdjunction.{m} O U).unit.app (M.complex.X k)) W) c p
   have hcast : ∀ {p q : ℤ} (h : p = q) (w : (M.complex.X p).val.obj W),
       castHom (fun k ↦ (extendSheaf.{m} O U).obj (M.complex.X k)) h (op W.unop.left)
           (((extendSheafAdjunction.{m} O U).unit.app (M.complex.X p)).val.app W w) =
@@ -618,7 +620,7 @@ theorem homEquiv_comm
     (φ : ∀ n, (extendSheaf.{m} O U).obj (K.X n) ⟶ L.X n)
     (hφ : ∀ i j, φ i ≫ L.d i j = (extendSheaf.{m} O U).map (K.d i j) ≫ φ j) (i j : ℤ) :
     (extendSheafAdjunction.{m} O U).homEquiv (K.X i) (L.X i) (φ i) ≫
-        (overFunctor.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).map
+        (_root_.SheafOfModules.overFunctor.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).map
           (L.d i j) =
       K.d i j ≫ (extendSheafAdjunction.{m} O U).homEquiv (K.X j) (L.X j) (φ j) := by
   rw [← (extendSheafAdjunction.{m} O U).homEquiv_naturality_right, hφ i j,
@@ -632,9 +634,9 @@ theorem homEquiv_symm_comm
     (L : CochainComplex
       (SheafOfModules.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)) ℤ)
     (ψ : ∀ n, K.X n ⟶
-      (overFunctor.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).obj (L.X n))
+      (_root_.SheafOfModules.overFunctor.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).obj (L.X n))
     (hψ : ∀ i j, ψ i ≫
-      (overFunctor.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).map
+      (_root_.SheafOfModules.overFunctor.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).map
         (L.d i j) =
       K.d i j ≫ ψ j) (i j : ℤ) :
     ((extendSheafAdjunction.{m} O U).homEquiv (K.X i) (L.X i)).symm (ψ i) ≫ L.d i j =
@@ -751,7 +753,7 @@ theorem homEquiv_hom_complex_differential
     (extendSheafAdjunction.{m} O U).homEquiv P Q'
         (a ≫ δ - c • ((extendSheaf.{m} O U).map e ≫ b)) =
       (extendSheafAdjunction.{m} O U).homEquiv P Q a ≫
-          (overFunctor.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).map δ -
+          (_root_.SheafOfModules.overFunctor.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U).map δ -
         c • (e ≫ (extendSheafAdjunction.{m} O U).homEquiv P' Q' b) := by
   rw [homEquiv_sub_zsmul, (extendSheafAdjunction.{m} O U).homEquiv_naturality_right,
     (extendSheafAdjunction.{m} O U).homEquiv_naturality_left]
@@ -787,3 +789,4 @@ theorem dgHomOfDegreeExtendEquiv_isHomComplexDifferential
 end SheafOfModules
 
 end
+end Stacks

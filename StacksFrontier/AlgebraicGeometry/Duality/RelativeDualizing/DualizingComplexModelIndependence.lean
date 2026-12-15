@@ -32,7 +32,7 @@ standard) model of `D(𝒪_U)`, and that functor commutes with the comparison by
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StacksDraft.DerivedModel
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StacksDraft.DerivedModel
 
 universe u w z
 

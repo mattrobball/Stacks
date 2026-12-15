@@ -29,14 +29,16 @@ its tangent space at `e` vanishes (Stacks 02G5, 047I, 0B2D), its tangent vectors
 * [Stacks Project, Tag 047I](https://stacks.math.columbia.edu/tag/047I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Deformation Deformation.Examples
 
@@ -46,21 +48,21 @@ over a field `k`, and `X` a scheme over `k` with a first-order deformation `P` o
 total space of `P` over its base that restrict to the identity of `X`, then `G` is unramified over
 `k` if and only if every `k`-derivation of `𝒪_X` into itself vanishes. -/
 theorem unramified_iff_subsingleton_derivations_of_equiv {Λ k : Type u} [CommRing Λ] [Field k]
-    [Algebra Λ k] {X : Over (Spec (.of k))} (G : Over (Spec (.of k))) [GrpObj G]
-    [LocallyOfFiniteType G.hom] (P : SchemeDeformationCategory (Λ := Λ) (k := k) X)
+    [Algebra Λ k] {X : Over (AlgebraicGeometry.Spec (.of k))} (G : Over (AlgebraicGeometry.Spec (.of k))) [GrpObj G]
+    [AlgebraicGeometry.LocallyOfFiniteType G.hom] (P : SchemeDeformationCategory (Λ := Λ) (k := k) X)
     (coordinate : P.base ≃ₐ[Λ] DualNumber k)
-    (φ : { α : Spec (.of (DualNumber k)) ⟶ G.left // α ≫ G.hom = dualNumberToBase k ∧
-        Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k)) ≫ α = (η[G]).left } ≃
+    (φ : { α : AlgebraicGeometry.Spec (.of (DualNumber k)) ⟶ G.left // α ≫ G.hom = dualNumberToBase k ∧
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k)) ≫ α = (η[G]).left } ≃
       { e : P.scheme ⟶ P.scheme // e ≫ P.toBase = P.toBase ∧ P.specialMap ≫ e = P.specialMap }) :
     Unramified G.hom ↔
       Subsingleton (schemeMorphismDerivations (Λ := Λ) (k := k) (𝟙 X.left) X.hom) := by
-  have hσ : (η[G]).left ≫ G.hom = 𝟙 (Spec (.of k)) := Over.w (η[G])
-  have hι : Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k)) ≫ dualNumberToBase k =
+  have hσ : (η[G]).left ≫ G.hom = 𝟙 (AlgebraicGeometry.Spec (.of k)) := Over.w (η[G])
+  have hι : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k)) ≫ dualNumberToBase k =
       𝟙 _ := by
-    rw [dualNumberToBase, ← Spec.map_comp, ← Spec.map_id]
+    rw [dualNumberToBase, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_id]
     congr 1
-  let α₀ : { α : Spec (.of (DualNumber k)) ⟶ G.left // α ≫ G.hom = dualNumberToBase k ∧
-      Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k)) ≫ α = (η[G]).left } :=
+  let α₀ : { α : AlgebraicGeometry.Spec (.of (DualNumber k)) ⟶ G.left // α ≫ G.hom = dualNumberToBase k ∧
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k)) ≫ α = (η[G]).left } :=
     ⟨dualNumberToBase k ≫ (η[G]).left, by rw [Category.assoc, hσ, Category.comp_id],
       by rw [← Category.assoc, hι, Category.id_comp]⟩
   rw [unramified_iff_forall_dualNumber_point_eq_unit,
@@ -74,3 +76,4 @@ theorem unramified_iff_subsingleton_derivations_of_equiv {Λ k : Type u} [CommRi
 end AlgebraicGeometry
 
 end
+end Stacks

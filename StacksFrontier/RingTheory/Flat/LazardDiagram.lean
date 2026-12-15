@@ -31,6 +31,7 @@ filtered as a category (`CategoryTheory.isFiltered_of_directed_le_nonempty`).
 * [Stacks Project, Tag 058G](https://stacks.math.columbia.edu/tag/058G)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -94,3 +95,4 @@ theorem exists_isFiltered_diagram_free_finite_colimit_eq_of_flat {R : Type u} [C
 end
 
 end
+end Stacks

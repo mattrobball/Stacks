@@ -62,9 +62,10 @@ colimits and the existence of a separator; it then has enough injectives and all
 * [Stacks Project, Tag 06WG](https://stacks.math.columbia.edu/tag/06WG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -72,7 +73,7 @@ namespace AlgebraicGeometry.FibredSite
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The category `QCoh(𝒪_𝒳)` of quasi-coherent modules on the associated fppf site of a category
 fibred in groupoids is a Grothendieck abelian category, provided quasi-coherence is closed under
@@ -225,7 +226,7 @@ namespace AlgebraicGeometry.Stack
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The inclusion `i : QCoh(𝒪_𝒳) → LQCoh^fbc(𝒪_𝒳)`.** A quasi-coherent module on the
 associated fppf site of `𝒳`, restricted by `AlgebraicGeometry.FibredSite.toSiteModules` to a
@@ -321,3 +322,4 @@ def flatBaseChangeQuasicoheratorCompInclusionIsoId
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

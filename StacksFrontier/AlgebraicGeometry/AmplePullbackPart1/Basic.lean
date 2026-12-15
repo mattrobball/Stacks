@@ -162,7 +162,7 @@ and `Stacks.AmplePullbackPart1.sectionOfRestrictGlobalSection` in the sibling fi
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory MonoidalCategory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleTheory
 open Stacks.NonvanishingOpen (nonvanishingOpen coe_nonvanishingOpen)
 

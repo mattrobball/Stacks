@@ -41,17 +41,19 @@ The zero morphisms of modules on the small étale site are taken from the abelia
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] smallEtaleModulesAbelian
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The global section of the zero morphism out of the structure sheaf is zero. -/
 theorem unitHomEquiv_zero {X : AlgebraicSpaces B S hS} (M : Modules.{u, u} B S hS X.obj
@@ -90,7 +92,7 @@ injective on morphisms out of a quasi-coherent module and carries zero to zero, 
 vanishing. -/
 theorem representedZariski_map_eq_zero_iff {T : BigFppfOver B S hS}
     {M N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hM : M.IsQuasicoherentOnSite) (φ : M ⟶ N) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (φ : M ⟶ N) :
     (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
       ((representedSmallEtaleModuleEquivalence B S hS T).inverse.map φ) = 0 ↔ φ = 0 := by
@@ -110,10 +112,10 @@ morphism of schemes `g` of the reading of `φ` on the scheme `T` does. -/
 theorem modulePullback_representedSpaceMap_map_eq_zero_iff {T' T : BigFppfOver B S hS}
     (g : T' ⟶ T)
     {M N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N) :
     (modulePullback B S hS (representedSpaceMap B S hS g)).map φ = 0 ↔
-      (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).map
         ((SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
           ((representedSmallEtaleModuleEquivalence B S hS T).inverse.map φ)) = 0 := by
@@ -158,3 +160,4 @@ theorem mem_zeroScheme_iff_modulePullback_map_eq_zero (X : AlgebraicSpaces B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

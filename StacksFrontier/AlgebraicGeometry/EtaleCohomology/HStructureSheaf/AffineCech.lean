@@ -50,13 +50,15 @@ covering of an affine is exact in positive degrees (Stacks 03FJ, by the Amitsur 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Commutative rings to abelian groups, with the universe raised to `u + 1`, the universe of
 the objects of the big site and of its coefficients. -/
@@ -91,7 +93,7 @@ theorem isZero_cechCohomology_sections {U : BigHOver B S hS} {E : PreZeroHyperco
   let := schemeSizeBelow_isClosedUnderLimitsOfShape_walkingCospan B.cutoff
   obtain ⟨hU, hstd⟩ := hE
   let Φ := toOverS B S hS
-  have : IsAffine (Φ.obj U).left := hU
+  have : AlgebraicGeometry.IsAffine (Φ.obj U).left := hU
   have hcomp : ∀ (p : ℕ) (i : Fin (p + 1) → E.I₀),
       IsIso (Stacks.CechSite.cechProductMapOfFunctor Φ E p i) := by
     intro p i
@@ -129,19 +131,19 @@ variable (p : ℕ) [Fact p.Prime] (hSp : Stacks.Frobenius.IsInCharacteristic S p
 the Frobenius colimit vanishes is nilpotent: the absolute weak normalization is surjective, so
 the basic open of the function is empty. -/
 theorem isNilpotent_of_awnStageFun_eq_zero {X : BigHOver B S hS}
-    (hX : IsAffine ((BigHOver.toScheme B S hS).obj X)) (n : ℕ)
+    (hX : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X)) (n : ℕ)
     (a : Γ((BigHOver.toScheme B S hS).obj X, ⊤)) (h : awnStageFun B S hS p hSp n X a = 0) :
     IsNilpotent a := by
   let Z := (BigHOver.toScheme B S hS).obj X
-  have h0 : Z.absoluteWeakNormalizationHom.appTop a = 0 := by
+  have h0 : (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z).appTop a = 0 := by
     rw [← awnStageFun_pow B S hS p hSp n X a, h,
       zero_pow (pow_ne_zero n (Fact.out : p.Prime).ne_zero)]
-  rw [Scheme.isNilpotent_iff_basicOpen_eq_bot]
+  rw [AlgebraicGeometry.Scheme.isNilpotent_iff_basicOpen_eq_bot]
   refine eq_bot_iff.mpr fun x hx ↦ ?_
   obtain ⟨y, rfl⟩ := ((universalHomeomorphism_iff_integral_universallyInjective_surjective _).mp
     (universalHomeomorphism_absoluteWeakNormalizationHom Z)).2.2.surj x
-  have hy : y ∈ Z.absoluteWeakNormalizationHom ⁻¹ᵁ Z.basicOpen a := hx
-  rwa [Scheme.preimage_basicOpen_top, h0, Scheme.basicOpen_zero] at hy
+  have hy : y ∈ (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Z) ⁻¹ᵁ Z.basicOpen a := hx
+  rwa [AlgebraicGeometry.Scheme.preimage_basicOpen_top, h0, AlgebraicGeometry.Scheme.basicOpen_zero] at hy
 
 variable (B S hS)
 
@@ -228,7 +230,7 @@ theorem exists_perfectionTower_ι_app_eq (X : (BigHOver B S hS)ᵒᵖ)
 Frobenius tower to the abelian presheaf underlying `X ↦ Γ(Xᵃʷⁿ, 𝒪)` is invertible on every
 object with affine underlying scheme. -/
 theorem isIso_perfectionTowerDesc_app (X : BigHOver B S hS)
-    (hX : IsAffine ((BigHOver.toScheme B S hS).obj X)) :
+    (hX : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X)) :
     IsIso ((perfectionTowerDesc B S hS p hSp).app (op X)) := by
   rw [ConcreteCategory.isIso_iff_bijective]
   refine ⟨?_, fun y ↦ ?_⟩
@@ -281,3 +283,4 @@ theorem isZero_cechCohomology_awn {U : BigHOver B S hS} {E : PreZeroHypercover.{
 end Perfection
 
 end AlgebraicGeometry.BigHOver
+end Stacks

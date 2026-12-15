@@ -49,23 +49,25 @@ shorter name would be ambiguous in any file with `open AlgebraicGeometry`.
 * [Stacks Project, Tag 0BNC](https://stacks.math.columbia.edu/tag/0BNC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The fibre of a finite étale cover at a geometric point, as the set of lifts of the point to
 the cover. -/
-public abbrev finiteEtaleFiber {X : Scheme.{u}} (x : GeometricPoint X)
+public abbrev finiteEtaleFiber {X : AlgebraicGeometry.Scheme.{u}} (x : GeometricPoint X)
     (Y : FiniteEtaleOver X) :=
   { f : (x.source ⟶ Y.left) // f ≫ Y.hom = x.hom }
 
 /-- The fibre functor on finite étale covers associated to a geometric point. -/
 @[implicit_reducible]
-public def finiteEtaleFiberFunctor {X : Scheme.{u}} (x : GeometricPoint X) :
+public def finiteEtaleFiberFunctor {X : AlgebraicGeometry.Scheme.{u}} (x : GeometricPoint X) :
     FiniteEtaleOver X ⥤ Type u where
   obj Y := finiteEtaleFiber x Y
   map {Y Z} f := ↾ (fun y ↦ ⟨y.val ≫ f.left, by
@@ -77,32 +79,32 @@ public def finiteEtaleFiberFunctor {X : Scheme.{u}} (x : GeometricPoint X) :
 geometric point is the automorphism group of its finite-étale fibre functor, endowed with the
 topology induced by its actions on all fibres. -/
 @[stacks 0BNC]
-public def EtaleFundamentalGroup (X : Scheme.{u}) [ConnectedSpace X]
+public def EtaleFundamentalGroup (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (x : GeometricPoint X) : Type (u + 1) :=
   Aut (finiteEtaleFiberFunctor x)
 
 /-- The étale fundamental group is a group, being an automorphism group. -/
-public instance etaleFundamentalGroupGroup (X : Scheme.{u}) [ConnectedSpace X]
+public instance etaleFundamentalGroupGroup (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (x : GeometricPoint X) :
     Group (EtaleFundamentalGroup X x) :=
   inferInstanceAs (Group (Aut (finiteEtaleFiberFunctor x)))
 
 /-- The topology on the étale fundamental group induced by evaluation on every finite étale
 cover. -/
-public instance etaleFundamentalGroupTopologicalSpace (X : Scheme.{u}) [ConnectedSpace X]
+public instance etaleFundamentalGroupTopologicalSpace (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (x : GeometricPoint X) :
     TopologicalSpace (EtaleFundamentalGroup X x) :=
-  Stacks.FundamentalGroup.functorAutomorphismTopology (finiteEtaleFiberFunctor x)
+  CategoryTheory.functorAutomorphismTopology (finiteEtaleFiberFunctor x)
 
 /-- The canonical topology makes the étale fundamental group a topological group. -/
-public instance etaleFundamentalGroupIsTopologicalGroup (X : Scheme.{u}) [ConnectedSpace X]
+public instance etaleFundamentalGroupIsTopologicalGroup (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (x : GeometricPoint X) :
     IsTopologicalGroup (EtaleFundamentalGroup X x) :=
-  Stacks.FundamentalGroup.functorAutomorphismIsTopologicalGroup (finiteEtaleFiberFunctor x)
+  CategoryTheory.functorAutomorphismIsTopologicalGroup (finiteEtaleFiberFunctor x)
 
 /-- The fundamental group acts on the fibre of every finite étale cover by evaluating natural
 automorphisms on that cover. -/
-public instance etaleFundamentalGroupMulAction (X : Scheme.{u}) [ConnectedSpace X]
+public instance etaleFundamentalGroupMulAction (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (x : GeometricPoint X) (Y : FiniteEtaleOver X) :
     MulAction (EtaleFundamentalGroup X x) ((finiteEtaleFiberFunctor x).obj Y) where
   smul σ y := (σ.asIso.app Y).hom y
@@ -111,7 +113,7 @@ public instance etaleFundamentalGroupMulAction (X : Scheme.{u}) [ConnectedSpace 
 
 /-- If all geometric fibres are finite, the canonical topology on the fundamental group is
 compact. -/
-public instance etaleFundamentalGroupCompactSpace (X : Scheme.{u}) [ConnectedSpace X]
+public instance etaleFundamentalGroupCompactSpace (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (x : GeometricPoint X)
     [∀ Y, Finite ((finiteEtaleFiberFunctor x).obj Y)] :
     CompactSpace (EtaleFundamentalGroup X x) :=
@@ -120,7 +122,7 @@ public instance etaleFundamentalGroupCompactSpace (X : Scheme.{u}) [ConnectedSpa
 
 /-- If all geometric fibres are finite, the canonical topology on the fundamental group is
 Hausdorff. -/
-public instance etaleFundamentalGroupT2Space (X : Scheme.{u}) [ConnectedSpace X]
+public instance etaleFundamentalGroupT2Space (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (x : GeometricPoint X)
     [∀ Y, Finite ((finiteEtaleFiberFunctor x).obj Y)] :
     T2Space (EtaleFundamentalGroup X x) :=
@@ -129,7 +131,7 @@ public instance etaleFundamentalGroupT2Space (X : Scheme.{u}) [ConnectedSpace X]
 
 /-- If all geometric fibres are finite, the canonical topology on the fundamental group is
 totally disconnected. -/
-public instance etaleFundamentalGroupTotallyDisconnectedSpace (X : Scheme.{u})
+public instance etaleFundamentalGroupTotallyDisconnectedSpace (X : AlgebraicGeometry.Scheme.{u})
     [ConnectedSpace X] (x : GeometricPoint X)
     [∀ Y, Finite ((finiteEtaleFiberFunctor x).obj Y)] :
     TotallyDisconnectedSpace (EtaleFundamentalGroup X x) :=
@@ -139,3 +141,4 @@ public instance etaleFundamentalGroupTotallyDisconnectedSpace (X : Scheme.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

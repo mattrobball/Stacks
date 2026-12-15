@@ -76,10 +76,11 @@ documentation of `StacksFrontier/RingTheory/Dualizing/RelativeBaseChange.lean`.
 * [Stacks Project, Tag 064K](https://stacks.math.columbia.edu/tag/064K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -292,3 +293,4 @@ end
 end Dualizing
 
 end
+end Stacks

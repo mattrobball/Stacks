@@ -55,15 +55,17 @@ degree square of `h` is Guitart exact.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
 section RingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The ringed site `(X_{spaces,étale}, 𝒪_X)` of a simplicial algebraic space; its ringed topos
 is `ringedTopos X`. -/
@@ -75,7 +77,7 @@ abbrev ringedSite (X : SimplicialObject (AlgebraicSpaces B S hS)) :
 
 end RingedSite
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
   (a : U ⟶ (SimplicialObject.const T.Spaces).obj X)
 
 section Restriction
@@ -92,12 +94,12 @@ inclusion of the spaces-étale site of `X_n` is continuous and cocontinuous (Sta
 theorem isQuasicoherentOnSite_degreeRestrictModules_obj
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (ringedSite U).O))
-    [hG : G.IsQuasicoherentOnSite] : ((degreeRestrictModules n).obj G).IsQuasicoherentOnSite := by
+    [hG : (SheafOfModules.IsQuasicoherentOnSite G)] : (SheafOfModules.IsQuasicoherentOnSite ((degreeRestrictModules n).obj G)) := by
   have : ∀ V : SpacesEtale T.schemeSite S T.scheme_mem (U.obj (op n)),
       (Over.post (X := V) (degreeInclusion U n)).IsContinuous
         ((SpacesEtale.topology T.schemeSite S T.scheme_mem (U.obj (op n))).over V)
         ((topology U).over ((degreeInclusion U n).obj V)) :=
-    fun V ↦ Functor.isContinuous_overPost _ _ _ V
+    fun V ↦ CategoryTheory.Functor.isContinuous_overPost _ _ _ V
   exact Stacks.SheafOfModules.SiteTransport.isQuasicoherentOnSite_pushforward_ofUniv.{u + 1, u + 1,
     u + 1, u + 1, u + 1, u + 1} (J := topology U)
     (K := SpacesEtale.topology T.schemeSite S T.scheme_mem (U.obj (op n)))
@@ -120,12 +122,12 @@ theorem isIso_of_forall_isIso_degreeRestrictModules_map
     (h : ∀ n, IsIso ((degreeRestrictModules (U := U) n).map φ)) : IsIso φ := by
   refine Stacks.Sheaves.PushforwardEssentialImage.isIso_of_isIso_moduleSheafFunctor_map φ ?_
   have hp : IsIso ((sheafToPresheaf _ _).map
-      ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
         (ringedSite U).O)).map φ)) := by
     rw [NatTrans.isIso_iff_isIso_app]
     intro V
     have h1 := h V.unop.degree
-    have h2 : IsIso ((sheafToPresheaf _ _).map ((Sheaf.moduleSheafFunctor
+    have h2 : IsIso ((sheafToPresheaf _ _).map ((CategoryTheory.Sheaf.moduleSheafFunctor
         (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1}
           (J := ((ringedSite U).restrictRestrictionSquarePullbackMate
             (SpacesEtale.topology T.schemeSite S T.scheme_mem (U.obj (op V.unop.degree)))
@@ -143,8 +145,8 @@ end Restriction
 /-- The ringed site `((Spaces/U)_{fppf,total}, 𝒪_{big,total})`; its ringed topos is
 `bigFppfTotalRingedTopos a`. -/
 abbrev bigFppfTotalRingedSite : RingedSite.{u + 1, u + 1, u + 1} where
-  C := Grothendieck (SimplicialOver.slices U)
-  J := SimplicialOver.totalTopology T.topology U
+  C := Grothendieck (CategoryTheory.SimplicialOver.slices U)
+  J := CategoryTheory.SimplicialOver.totalTopology T.topology U
   O := bigFppfTotalStructureSheaf a
 
 /-- **The morphism of ringed sites of `h`** of Stacks 0DHC: the functor `u : V/U_n ↦ V/U_n`
@@ -226,7 +228,7 @@ attribute [local instance]
 
 /-- A presheaf on the total site maps the components of the degree square to identities. -/
 theorem comp_map_degreeHomSquare_app {D : Type*} [Category* D]
-    (P : (Grothendieck (SimplicialOver.slices U))ᵒᵖ ⥤ D)
+    (P : (Grothendieck (CategoryTheory.SimplicialOver.slices U))ᵒᵖ ⥤ D)
     (V : SpacesEtale T.schemeSite S T.scheme_mem (U.obj (op n))) {W : D}
     (x : W ⟶ P.obj (op ((slicesι U n).obj
       ((SpacesEtale.inclusion T.schemeSite S T.scheme_mem (U.obj (op n))).obj V)))) :
@@ -285,19 +287,19 @@ theorem bigFppfTotalStructureSheaf_map_slicesι {V W : Over (U.obj (op n))} (g :
     (bigFppfTotalStructureSheaf a).obj.map ((slicesι U n).map g).op =
       (BigFppfSpaceSite.structureSheaf T (U.obj (op n))).obj.map g.op := by
   change (BigFppfSpaceSite.structureSheaf T X).obj.map
-    ((SimplicialOver.augmentationFunctor U a).map ((slicesι U n).map g)).op = _
+    ((CategoryTheory.SimplicialOver.augmentationFunctor U a).map ((slicesι U n).map g)).op = _
   rw [BigFppfSpaceSite.structureSheaf_map, BigFppfSpaceSite.structureSheaf_map]
   exact congrArg
     (fun k ↦ CommRingCat.ofHom (Space.globalFunctionsMap T.schemeSite S T.scheme_mem k))
-    ((SimplicialOver.augmentationFunctor_map_left_overSimplicialObjectAugmentationFunctorLeft
-      a _).trans (SimplicialOver.overMap_ι_map_fiber_left_simplicialSmallEtaleBigFppf U (op n) g))
+    ((CategoryTheory.SimplicialOver.augmentationFunctor_map_left_overSimplicialObjectAugmentationFunctorLeft
+      a _).trans (CategoryTheory.SimplicialOver.overMap_ι_map_fiber_left_simplicialSmallEtaleBigFppf U (op n) g))
 
 /-- The restriction of `𝒪_{big,total}` to degree `n` is the big structure sheaf of `U_n`: both
 assign to `V/U_n` the ring `Γ(V, 𝒪_V)`. -/
 def degreeRingIso :
     ((slicesι U n).sheafPushforwardContinuous CommRingCat.{u + 1}
         (BigFppfSpaceOver.topology T (U.obj (op n)))
-        (SimplicialOver.totalTopology T.topology U)).obj
+        (CategoryTheory.SimplicialOver.totalTopology T.topology U)).obj
         (bigFppfTotalStructureSheaf a) ≅
       BigFppfSpaceSite.structureSheaf T (U.obj (op n)) :=
   ObjectProperty.isoMk _ (NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun g ↦
@@ -330,7 +332,7 @@ theorem isIso_degreeRingedSiteHom_unit_app_iff
         (degreeRingedSiteHom a n).ringedToposHom).unit.app G) ↔
       IsIso ((BigFppfSpaceSite.fppfToSpacesEtaleRingedSiteHom T
         (U.obj (op n))).toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos.unit.app G) := by
-  have h1 := Adjunction.isIso_unit_app_iff_of_iso_right
+  have h1 := CategoryTheory.Adjunction.isIso_unit_app_iff_of_iso_right
     (RingedToposHom.pullbackAdjPushforwardModules.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
       (degreeRingedSiteHom a n).ringedToposHom)
     (degreeRingedSiteHom a n).toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos
@@ -354,7 +356,7 @@ theorem isIso_degreeRingedSiteHom_unit_app
         (degreeInclusion U n)).J)
       ((ringedSite U).restrictRestrictionSquarePullbackMate
         (SpacesEtale.topology T.schemeSite S T.scheme_mem (U.obj (op n)))
-        (degreeInclusion U n)).O)) [G.IsQuasicoherentOnSite] :
+        (degreeInclusion U n)).O)) [(SheafOfModules.IsQuasicoherentOnSite G)] :
     IsIso ((RingedToposHom.pullbackAdjPushforwardModules.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
         (degreeRingedSiteHom a n).ringedToposHom).unit.app G) :=
   (isIso_degreeRingedSiteHom_unit_app_iff a n G).mpr
@@ -374,7 +376,7 @@ restricts to the unit of `a_{U_n}` at the quasi-coherent module `G|_{U_n}`. -/
 theorem isIso_bigFppfTotalRingedHom_unit_app
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (ringedSite U).O))
-    [G.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite G)] :
     IsIso ((RingedToposHom.pullbackAdjPushforwardModules.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
       (bigFppfTotalRingedHom a)).unit.app G) := by
   rw [bigFppfTotalRingedHom_eq_ringedToposHom]
@@ -384,3 +386,4 @@ theorem isIso_bigFppfTotalRingedHom_unit_app
     (isIso_degreeRingedSiteHom_unit_app a n _)
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+end Stacks

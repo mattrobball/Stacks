@@ -15,7 +15,7 @@ along derived pullback.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces RingedSpaceModuleAdjunction
+open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -102,12 +102,12 @@ theorem isZero_derivedPullback_derivedPushforward
     IsZero ((derivedPullback (S.ofRestrict V.isOpenEmbedding)).obj
       ((derivedPushforward π).obj
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj L)))) := by
-  refine IsZero.of_iso ?_ ((DerivedChow.derivedPushforwardRestrictIsoOfStandard π
+  refine IsZero.of_iso ?_ ((AlgebraicGeometry.DerivedChow.derivedPushforwardRestrictIsoOfStandard π
     (Y.ofRestrict (preimageOpen π V).isOpenEmbedding) (S.ofRestrict V.isOpenEmbedding)
     (restrictPreimage π V) (isPullback_restrictPreimage π V)).app _)
   have := (derivedAdjunction (restrictPreimage π V)).right_adjoint_additive
   refine Functor.map_isZero (derivedPushforward (restrictPreimage π V)) ?_
-  have := DerivedChow.isIso_derivedPullbackComparison_of_isOpenImmersion
+  have := AlgebraicGeometry.DerivedChow.isIso_derivedPullbackComparison_of_isOpenImmersion
     (Y.ofRestrict (preimageOpen π V).isOpenEmbedding)
   refine IsZero.of_iso ?_ (asIso ((derivedPullbackComparison
     (Y.ofRestrict (preimageOpen π V).isOpenEmbedding)).app

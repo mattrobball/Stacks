@@ -52,9 +52,10 @@ projection and therefore an open immersion, so the family is an étale covering.
 * [Stacks Project, Tag 02Z5](https://stacks.math.columbia.edu/tag/02Z5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -93,6 +94,7 @@ theorem exists_isGalois_of_finiteDimensional_of_isSeparable (K E : Type u) [Fiel
     ⟨(normalClosure.algHomEquiv K E A).symm φ⟩⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Spectra of field extensions -/
 
@@ -100,17 +102,17 @@ namespace AlgebraicGeometry
 action of an automorphism of `L/K` on `Spec L`. -/
 theorem specMap_algEquiv_comp_specMap_algebraMap (K L : Type u) [Field K] [Field L]
     [Algebra K L] (σ : L ≃ₐ[K] L) :
-    Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap K L)) =
-      Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-  exact congrArg Spec.map (CommRingCat.hom_ext (RingHom.ext σ.commutes))
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
+  exact congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext (RingHom.ext σ.commutes))
 
 /-- The morphism of spectra induced by a finite separable extension of fields is étale. -/
 theorem etale_specMap_algebraMap (K L : Type u) [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [Algebra.IsSeparable K L] :
-    Etale (Spec.map (CommRingCat.ofHom (algebraMap K L))) := by
-  rw [HasRingHomProperty.Spec_iff (P := @Etale)]
+    AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)]
   change (algebraMap K L).Etale
   rw [RingHom.etale_algebraMap]
   exact ⟨Algebra.FormallyEtale.of_isSeparable K L,
@@ -119,39 +121,39 @@ theorem etale_specMap_algebraMap (K L : Type u) [Field K] [Field L] [Algebra K L
 /-- Two morphisms into the spectrum of a normal extension `L/K` which agree after projection
 to `Spec K` differ by an automorphism of `L/K`. -/
 theorem exists_algEquiv_specMap_eq (K L M : Type u) [Field K] [Field L] [Field M]
-    [Algebra K L] [Normal K L] (p q : Spec (.of M) ⟶ Spec (.of L))
-    (h : p ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) =
-      q ≫ Spec.map (CommRingCat.ofHom (algebraMap K L))) :
-    ∃ σ : L ≃ₐ[K] L, p = q ≫ Spec.map (CommRingCat.ofHom σ.toRingHom) := by
-  obtain ⟨p, rfl⟩ := Spec.map_surjective p
-  obtain ⟨q, rfl⟩ := Spec.map_surjective q
+    [Algebra K L] [Normal K L] (p q : AlgebraicGeometry.Spec (.of M) ⟶ AlgebraicGeometry.Spec (.of L))
+    (h : p ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) =
+      q ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))) :
+    ∃ σ : L ≃ₐ[K] L, p = q ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom) := by
+  obtain ⟨p, rfl⟩ := AlgebraicGeometry.Spec.map_surjective p
+  obtain ⟨q, rfl⟩ := AlgebraicGeometry.Spec.map_surjective q
   let : Algebra K M := (q.hom.comp (algebraMap K L)).toAlgebra
   have hp : p.hom.comp (algebraMap K L) = q.hom.comp (algebraMap K L) :=
-    congrArg CommRingCat.Hom.hom (Spec.map_injective
-      (show Spec.map (CommRingCat.ofHom (algebraMap K L) ≫ p) =
-          Spec.map (CommRingCat.ofHom (algebraMap K L) ≫ q) by
-        simpa only [Spec.map_comp] using h))
+    congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective
+      (show AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L) ≫ p) =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L) ≫ q) by
+        simpa only [AlgebraicGeometry.Spec.map_comp] using h))
   obtain ⟨σ, hσ⟩ := AlgHom.exists_algEquiv_comp_eq_of_normal K L M
     { p.hom with commutes' x := congrArg (fun f : K →+* M => f x) hp }
     { q.hom with commutes' _ := rfl }
   refine ⟨σ, ?_⟩
-  rw [← Spec.map_comp]
-  exact congrArg Spec.map (CommRingCat.hom_ext (congrArg AlgHom.toRingHom hσ).symm)
+  rw [← AlgebraicGeometry.Spec.map_comp]
+  exact congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext (congrArg AlgHom.toRingHom hσ).symm)
 
 /-- A morphism from the spectrum of a finite Galois extension `L/K` to a scheme which is
 invariant under the Galois group factors through `Spec K`. -/
 theorem exists_specMap_comp_eq_of_isGaloisInvariant (K L : Type u) [Field K] [Field L]
-    [Algebra K L] [FiniteDimensional K L] [IsGalois K L] (X : Scheme.{u})
-    (f : Spec (.of L) ⟶ X)
-    (hf : ∀ σ : L ≃ₐ[K] L, Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ f = f) :
-    ∃ g : Spec (.of K) ⟶ X, Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ g = f := by
-  let z := Scheme.SpecToEquivOfField L X f
-  have hz : Spec.map z.2 ≫ X.fromSpecResidueField z.1 = f :=
-    (Scheme.SpecToEquivOfField L X).symm_apply_apply f
+    [Algebra K L] [FiniteDimensional K L] [IsGalois K L] (X : AlgebraicGeometry.Scheme.{u})
+    (f : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (hf : ∀ σ : L ≃ₐ[K] L, AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ f = f) :
+    ∃ g : AlgebraicGeometry.Spec (.of K) ⟶ X, AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ g = f := by
+  let z := AlgebraicGeometry.Scheme.SpecToEquivOfField L X f
+  have hz : AlgebraicGeometry.Spec.map z.2 ≫ X.fromSpecResidueField z.1 = f :=
+    (AlgebraicGeometry.Scheme.SpecToEquivOfField L X).symm_apply_apply f
   have hfix (σ : L ≃ₐ[K] L) : σ.toRingHom.comp z.2.hom = z.2.hom := by
     have h := hf σ
-    rw [← hz, ← Category.assoc, ← Spec.map_comp, cancel_mono] at h
-    exact congrArg CommRingCat.Hom.hom (Spec.map_injective h)
+    rw [← hz, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, cancel_mono] at h
+    exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective h)
   let e := RingEquiv.ofBijective (algebraMap K L).rangeRestrict
     ⟨fun _ _ h => (algebraMap K L).injective (congrArg Subtype.val h),
       (algebraMap K L).rangeRestrict_surjective⟩
@@ -159,8 +161,8 @@ theorem exists_specMap_comp_eq_of_isGaloisInvariant (K L : Type u) [Field K] [Fi
     (z.2.hom.codRestrict (algebraMap K L).range fun x =>
       (IsGalois.mem_range_algebraMap_iff_fixed (F := K) (E := L) _).mpr fun σ =>
         congrArg (fun φ : X.residueField z.1 →+* L => φ x) (hfix σ))
-  refine ⟨Spec.map (CommRingCat.ofHom p) ≫ X.fromSpecResidueField z.1, ?_⟩
-  rw [← Category.assoc, ← Spec.map_comp, ← hz]
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom p) ≫ X.fromSpecResidueField z.1, ?_⟩
+  rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← hz]
   congr 2
   exact CommRingCat.hom_ext (RingHom.ext fun x =>
     congrArg Subtype.val (e.apply_symm_apply ⟨z.2.hom x, _⟩))
@@ -169,19 +171,19 @@ theorem exists_specMap_comp_eq_of_isGaloisInvariant (K L : Type u) [Field K] [Fi
 self-product of `Spec L` over `Spec K`: every point of `Spec L ×_{Spec K} Spec L` lies in the
 image of the graph of some `σ : L ≃ₐ[K] L`. -/
 theorem exists_graph_eq_of_isGalois (K L : Type u) [Field K] [Field L] [Algebra K L]
-    [FiniteDimensional K L] [IsGalois K L] (r : Spec (.of L) ⟶ Spec (.of K))
-    (hr : r = Spec.map (CommRingCat.ofHom (algebraMap K L)))
-    (aut : (L ≃ₐ[K] L) → (Spec (.of L) ⟶ Spec (.of L)))
-    (haut : ∀ σ, aut σ = Spec.map (CommRingCat.ofHom σ.toRingHom))
-    (har : ∀ σ, aut σ ≫ r = r) (x : (pullback r r : Scheme)) :
-    ∃ (σ : L ≃ₐ[K] L) (y : Spec (.of L)),
+    [FiniteDimensional K L] [IsGalois K L] (r : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of K))
+    (hr : r = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)))
+    (aut : (L ≃ₐ[K] L) → (AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of L)))
+    (haut : ∀ σ, aut σ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom))
+    (har : ∀ σ, aut σ ≫ r = r) (x : (pullback r r : AlgebraicGeometry.Scheme)) :
+    ∃ (σ : L ≃ₐ[K] L) (y : AlgebraicGeometry.Spec (.of L)),
       (pullback.lift (f := r) (g := r) (aut σ) (𝟙 _) (by simp [har])) y = x := by
   let t := (pullback r r).fromSpecResidueField x
   have ht : (t ≫ pullback.fst r r) ≫ r = (t ≫ pullback.snd r r) ≫ r := by
     simp [pullback.condition]
   obtain ⟨σ, hσ⟩ := exists_algEquiv_specMap_eq K L ((pullback r r).residueField x)
     (t ≫ pullback.fst r r) (t ≫ pullback.snd r r) (by simpa [hr] using ht)
-  let g : Spec (.of L) ⟶ pullback r r :=
+  let g : AlgebraicGeometry.Spec (.of L) ⟶ pullback r r :=
     pullback.lift (aut σ) (𝟙 _) (by simp [har])
   have htg : (t ≫ pullback.snd r r) ≫ g = t := by
     apply pullback.hom_ext
@@ -190,12 +192,12 @@ theorem exists_graph_eq_of_isGalois (K L : Type u) [Field K] [Field L] [Algebra 
   refine ⟨σ, (t ≫ pullback.snd r r) default, ?_⟩
   change ((t ≫ pullback.snd r r) ≫ g) default = x
   rw [htg]
-  exact Scheme.fromSpecResidueField_apply x default
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply x default
 
 /-- The canonical identification of a field with the residue field of its spectrum at the
 unique point. -/
 private def specResidueFieldRingEquiv (K : Type u) [Field K] :
-    K ≃+* (Spec (.of K)).residueField (default : Spec (.of K)) := by
+    K ≃+* (AlgebraicGeometry.Spec (.of K)).residueField (default : AlgebraicGeometry.Spec (.of K)) := by
   let R₀ := (⊥ : Ideal K).ResidueField
   let Q := K ⧸ (⊥ : Ideal K)
   letI : Algebra K R₀ := ((algebraMap Q R₀).comp (algebraMap K Q)).toAlgebra
@@ -203,11 +205,11 @@ private def specResidueFieldRingEquiv (K : Type u) [Field K] :
   letI : IsFractionRing K R₀ :=
     IsFractionRing.of_ringEquiv_left (RingEquiv.quotientBot K).symm fun x => rfl
   exact (IsFractionRing.algEquiv K K R₀).toRingEquiv.trans
-    (Scheme.Spec.residueFieldIso (.of K)
-      (default : Spec (.of K))).commRingCatIsoToRingEquiv.symm
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K)
+      (default : AlgebraicGeometry.Spec (.of K))).commRingCatIsoToRingEquiv.symm
 
 private theorem specResidueFieldIso_inv_comp_algebraMap (K : Type u) [Field K] :
-    (Scheme.Spec.residueFieldIso (CommRingCat.of K) default).inv.hom.comp
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of K) default).inv.hom.comp
       (algebraMap K (⊥ : Ideal K).ResidueField) = (specResidueFieldRingEquiv K).toRingHom := by
   ext t
   rfl
@@ -219,23 +221,23 @@ morphisms.
 The fibre of an étale morphism over the unique point of `Spec K` is a coproduct of spectra of
 finite separable extensions of the residue field there, which is `K` itself; a point of the
 scheme singles out one summand. -/
-theorem Etale.exists_finiteSeparable_point (K : Type u) [Field K] {X : Scheme.{u}}
-    (q : X ⟶ Spec (.of K)) [Etale q] (hne : Nonempty X) :
+theorem Etale.exists_finiteSeparable_point (K : Type u) [Field K] {X : AlgebraicGeometry.Scheme.{u}}
+    (q : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.Etale q] (hne : Nonempty X) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : Module.Finite K L)
-      (_ : Algebra.IsSeparable K L) (f : Spec (.of L) ⟶ X),
-      f ≫ q = Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
+      (_ : Algebra.IsSeparable K L) (f : AlgebraicGeometry.Spec (.of L) ⟶ X),
+      f ≫ q = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
   classical
-  let y : Spec (.of K) := default
+  let y : AlgebraicGeometry.Spec (.of K) := default
   obtain ⟨I, L, hField, hAlg, hFinite, hSeparable, e, he⟩ :=
     Etale.exists_iso_fiber_coproduct_spectra_finite_separable q y
   obtain ⟨x⟩ := hne
   have hqx : q x = y := Subsingleton.elim _ _
-  let z : q.fiber y := hqx ▸ (q.asFiberHom x) (default : Spec (X.residueField x))
-  let i := ((AlgebraicGeometry.sigmaMk fun i : I => Spec (.of (L i))).symm (e.hom z)).1
-  let f₀ : Spec (.of (L i)) ⟶ q.fiber y := Sigma.ι (fun i : I => Spec (.of (L i))) i ≫ e.inv
+  let z : q.fiber y := hqx ▸ (q.asFiberHom x) (default : AlgebraicGeometry.Spec (X.residueField x))
+  let i := ((AlgebraicGeometry.sigmaMk fun i : I => AlgebraicGeometry.Spec (.of (L i))).symm (e.hom z)).1
+  let f₀ : AlgebraicGeometry.Spec (.of (L i)) ⟶ q.fiber y := Sigma.ι (fun i : I => AlgebraicGeometry.Spec (.of (L i))) i ≫ e.inv
   let f := f₀ ≫ q.fiberι y
   let eK := specResidueFieldRingEquiv K
-  let K₀ := (Spec (.of K)).residueField y
+  let K₀ := (AlgebraicGeometry.Spec (.of K)).residueField y
   let : Algebra K K₀ := eK.toRingHom.toAlgebra
   let : Algebra K (L i) := ((algebraMap K₀ (L i)).comp eK.toRingHom).toAlgebra
   have : IsScalarTower K K₀ (L i) := IsScalarTower.of_algebraMap_eq' rfl
@@ -250,17 +252,18 @@ theorem Etale.exists_finiteSeparable_point (K : Type u) [Field K] {X : Scheme.{u
       exact congrArg (algebraMap K₀ (L i)) (eK.apply_symm_apply x))
   refine ⟨L i, hField i, inferInstance, inferInstance, inferInstance, f, ?_⟩
   have hcomponent : f₀ ≫ q.fiberToSpecResidueField y =
-      Spec.map (CommRingCat.ofHom (algebraMap ((Spec (.of K)).residueField y) (L i))) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ((AlgebraicGeometry.Spec (.of K)).residueField y) (L i))) := by
     rw [← he]
     simp [f₀]
   change f₀ ≫ q.fiberι y ≫ q = _
   rw [q.fiber_fac, ← Category.assoc, hcomponent,
-    ← Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField, ← Spec.map_comp,
-    ← Spec.map_comp]
-  exact congrArg Spec.map (CommRingCat.hom_ext (RingHom.ext fun x =>
+    ← AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField, ← AlgebraicGeometry.Spec.map_comp,
+    ← AlgebraicGeometry.Spec.map_comp]
+  exact congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext (RingHom.ext fun x =>
     congrArg (algebraMap K₀ (L i))
       (congrArg (fun φ : K →+* K₀ => φ x) (specResidueFieldIso_inv_comp_algebraMap K))))
 
 end AlgebraicGeometry
 
 end
+end Stacks

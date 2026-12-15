@@ -81,10 +81,10 @@ namespace CategoryTheory
 
 /-- In a natural transformation which is invertible at the two objects of a morphism, the two
 images of that morphism are invertible together. -/
-theorem isIso_map_iff_of_isIso_app {C E : Type*} [Category C] [Category E] {L R : C ⥤ E}
+theorem _root_.Stacks.CategoryTheory.isIso_map_iff_of_isIso_app {C E : Type*} [Category C] [Category E] {L R : C ⥤ E}
     (α : L ⟶ R) {M N : C} (φ : M ⟶ N) (hM : IsIso (α.app M)) (hN : IsIso (α.app N)) :
     IsIso (L.map φ) ↔ IsIso (R.map φ) :=
-  isIso_iff_of_sq_of_isIso hM hN (α.naturality φ).symm
+  Stacks.CategoryTheory.isIso_iff_of_sq_of_isIso hM hN (α.naturality φ).symm
 
 end CategoryTheory
 
@@ -94,12 +94,12 @@ namespace AlgebraicGeometry
 morphism is affine, the inverse image along the base change of the direct image of a homomorphism
 of quasi-coherent modules is invertible exactly when the direct image of its inverse image is.
 This is Tag 02KG applied at the source and the target of the homomorphism. -/
-theorem isIso_pullback_pushforward_iff {X' X S' S : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+theorem _root_.Stacks.AlgebraicGeometry.isIso_pullback_pushforward_iff {X' X S' S : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'}
     {f : X ⟶ S} {g : S' ⟶ S} (hw : IsPullback g' f' f g) [IsAffineHom f] {F G : X.Modules}
     [F.IsQuasicoherent] [G.IsQuasicoherent] (φ : F ⟶ G) :
     IsIso ((Scheme.Modules.pullback g).map ((Scheme.Modules.pushforward f).map φ)) ↔
       IsIso ((Scheme.Modules.pushforward f').map ((Scheme.Modules.pullback g').map φ)) :=
-  isIso_map_iff_of_isIso_app (Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans hw.w)
+  Stacks.CategoryTheory.isIso_map_iff_of_isIso_app (Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans hw.w)
     φ (Stacks.AlgebraicGeometry.AffineBaseChangeIso.isIso_baseChangeNatTrans_of_isAffineHom hw F)
     (Stacks.AlgebraicGeometry.AffineBaseChangeIso.isIso_baseChangeNatTrans_of_isAffineHom hw G)
 
@@ -107,7 +107,7 @@ theorem isIso_pullback_pushforward_iff {X' X S' S : Scheme.{u}} {g' : X' ⟶ X} 
 global sections: the counit of the associated-sheaf adjunction is invertible at a quasi-coherent
 module, so the associated sheaf of the homomorphism of global sections is the homomorphism up to
 isomorphism, and the associated-sheaf functor reflects epimorphisms. -/
-theorem epi_moduleSpecΓ_map {A : CommRingCat.{u}} {F G : (Spec A).Modules}
+theorem _root_.Stacks.AlgebraicGeometry.epi_moduleSpecΓ_map {A : CommRingCat.{u}} {F G : (Spec A).Modules}
     [F.IsQuasicoherent] [G.IsQuasicoherent] (φ : F ⟶ G) [Epi φ] :
     Epi (moduleSpecΓFunctor.map φ) := by
   have : IsIso ((tilde.adjunction (R := A)).counit.app F) :=
@@ -126,10 +126,10 @@ theorem epi_moduleSpecΓ_map {A : CommRingCat.{u}} {F G : (Spec A).Modules}
 
 /-- Over the spectrum of a ring a homomorphism of quasi-coherent modules is invertible exactly
 when its homomorphism of modules of global sections is. -/
-theorem isIso_iff_isIso_moduleSpecΓ_map {A : CommRingCat.{u}} {F G : (Spec A).Modules}
+theorem _root_.Stacks.AlgebraicGeometry.isIso_iff_isIso_moduleSpecΓ_map {A : CommRingCat.{u}} {F G : (Spec A).Modules}
     [F.IsQuasicoherent] [G.IsQuasicoherent] (φ : F ⟶ G) :
     IsIso φ ↔ IsIso (moduleSpecΓFunctor.map φ) :=
-  (isIso_map_iff_of_isIso_app (tilde.adjunction (R := A)).counit φ
+  (Stacks.CategoryTheory.isIso_map_iff_of_isIso_app (tilde.adjunction (R := A)).counit φ
       (Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent F)
       (Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent G)).symm.trans
     (isIso_iff_of_reflects_iso _ (tilde.functor A))
@@ -137,7 +137,7 @@ theorem isIso_iff_isIso_moduleSpecΓ_map {A : CommRingCat.{u}} {F G : (Spec A).M
 /-- An inverse image of a homomorphism of quasi-coherent modules on the spectrum of a ring is
 invertible exactly when the inverse image of the associated sheaf of its homomorphism of modules
 of global sections is. -/
-theorem isIso_pullback_iff_isIso_pullback_tilde_sections {A : CommRingCat.{u}} {T : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isIso_pullback_iff_isIso_pullback_tilde_sections {A : CommRingCat.{u}} {T : Scheme.{u}}
     (q : T ⟶ Spec A) {F G : (Spec A).Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
     (φ : F ⟶ G) :
     IsIso ((Scheme.Modules.pullback q).map φ) ↔
@@ -147,7 +147,7 @@ theorem isIso_pullback_iff_isIso_pullback_tilde_sections {A : CommRingCat.{u}} {
     Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent F
   have : IsIso ((tilde.adjunction (R := A)).counit.app G) :=
     Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent G
-  exact (isIso_map_iff_of_isIso_app
+  exact (Stacks.CategoryTheory.isIso_map_iff_of_isIso_app
     (Functor.whiskerRight (tilde.adjunction (R := A)).counit (Scheme.Modules.pullback q)) φ
     (Functor.map_isIso _ _) (Functor.map_isIso _ _)).symm
 
@@ -155,11 +155,11 @@ theorem isIso_pullback_iff_isIso_pullback_tilde_sections {A : CommRingCat.{u}} {
 of a homomorphism of modules is invertible exactly when the extension of scalars of that
 homomorphism is.  This is Tag 01I9 together with the fact that the associated-sheaf functor
 reflects isomorphisms. -/
-theorem isIso_tilde_pullback_iff_isIso_extendScalars {A B : CommRingCat.{u}} (φ : A ⟶ B)
+theorem _root_.Stacks.AlgebraicGeometry.isIso_tilde_pullback_iff_isIso_extendScalars {A B : CommRingCat.{u}} (φ : A ⟶ B)
     {M N : ModuleCat.{u} A} (v : M ⟶ N) :
     IsIso ((Scheme.Modules.pullback (Spec.map φ)).map ((tilde.functor A).map v)) ↔
       IsIso ((ModuleCat.extendScalars φ.hom).map v) :=
-  (NatIso.isIso_map_iff (pullbackTildeIso A B φ) v).trans
+  (NatIso.isIso_map_iff (Stacks.AlgebraicGeometry.pullbackTildeIso A B φ) v).trans
     (isIso_iff_of_reflects_iso _ (tilde.functor B))
 
 end AlgebraicGeometry
@@ -168,7 +168,7 @@ namespace Module
 
 /-- Tensoring a linear map on the left and on the right are bijective together: the commutativity
 isomorphism of the tensor product exchanges them. -/
-theorem bijective_lTensor_iff_bijective_rTensor {A : Type*} [CommRing A] {M N B : Type*}
+theorem _root_.Stacks.Module.bijective_lTensor_iff_bijective_rTensor {A : Type*} [CommRing A] {M N B : Type*}
     [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] [AddCommGroup B] [Module A B]
     (v : M →ₗ[A] N) :
     Function.Bijective (v.lTensor B) ↔ Function.Bijective (v.rTensor B) := by
@@ -189,57 +189,57 @@ namespace AlgebraicGeometry
 whose source is projective there is an ideal of that ring which, for every ring map out of it,
 vanishes in the target exactly when the inverse image of the associated sheaf of the surjection
 along the induced morphism of spectra is invertible. -/
-theorem exists_ideal_isIso_tilde_pullback_iff (A : CommRingCat.{u}) (M N : ModuleCat.{u} A)
+theorem _root_.Stacks.AlgebraicGeometry.exists_ideal_isIso_tilde_pullback_iff (A : CommRingCat.{u}) (M N : ModuleCat.{u} A)
     (v : M ⟶ N) (hv : Function.Surjective v.hom) [Module.Projective A M] :
     ∃ I : Ideal A, ∀ (B : CommRingCat.{u}) (φ : A ⟶ B),
       IsIso ((Scheme.Modules.pullback (Spec.map φ)).map ((tilde.functor A).map v)) ↔
         Ideal.map φ.hom I = ⊥ := by
-  obtain ⟨I, hI⟩ := Module.exists_ideal_bijective_rTensor_iff_map_eq_bot A M N v.hom hv
+  obtain ⟨I, hI⟩ := Stacks.Module.exists_ideal_bijective_rTensor_iff_map_eq_bot A M N v.hom hv
   refine ⟨I, fun B φ ↦ ?_⟩
   let _ : Algebra A B := φ.hom.toAlgebra
-  rw [isIso_tilde_pullback_iff_isIso_extendScalars, ConcreteCategory.isIso_iff_bijective]
+  rw [Stacks.AlgebraicGeometry.isIso_tilde_pullback_iff_isIso_extendScalars, ConcreteCategory.isIso_iff_bijective]
   change Function.Bijective (v.hom.lTensor B) ↔ _
-  rw [Module.bijective_lTensor_iff_bijective_rTensor]
+  rw [Stacks.Module.bijective_lTensor_iff_bijective_rTensor]
   exact hI B
 
 /-- **Tag 05PE for quasi-coherent modules on the spectrum of a ring.**  For a surjection of
 quasi-coherent modules on `Spec A` whose source has projective module of global sections there is
 an ideal of `A` which, for every ring map out of `A`, vanishes in the target exactly when the
 inverse image of the surjection along the induced morphism of spectra is invertible. -/
-theorem exists_ideal_isIso_pullback_iff (A : CommRingCat.{u}) {F G : (Spec A).Modules}
+theorem _root_.Stacks.AlgebraicGeometry.exists_ideal_isIso_pullback_iff (A : CommRingCat.{u}) {F G : (Spec A).Modules}
     [F.IsQuasicoherent] [G.IsQuasicoherent] (φ : F ⟶ G)
     (hφ : Function.Surjective (moduleSpecΓFunctor.map φ).hom)
     [Module.Projective A (moduleSpecΓFunctor.obj F)] :
     ∃ I : Ideal A, ∀ (B : CommRingCat.{u}) (ψ : A ⟶ B),
       IsIso ((Scheme.Modules.pullback (Spec.map ψ)).map φ) ↔ Ideal.map ψ.hom I = ⊥ := by
-  obtain ⟨I, hI⟩ := exists_ideal_isIso_tilde_pullback_iff A (moduleSpecΓFunctor.obj F)
+  obtain ⟨I, hI⟩ := Stacks.AlgebraicGeometry.exists_ideal_isIso_tilde_pullback_iff A (moduleSpecΓFunctor.obj F)
     (moduleSpecΓFunctor.obj G) (moduleSpecΓFunctor.map φ) hφ
   refine ⟨I, fun B ψ ↦ ?_⟩
-  rw [isIso_pullback_iff_isIso_pullback_tilde_sections]
+  rw [Stacks.AlgebraicGeometry.isIso_pullback_iff_isIso_pullback_tilde_sections]
   exact hI B ψ
 
 /-- The direct image along the isomorphism of an affine scheme with the spectrum of its ring of
 global sections is an equivalence. -/
-private theorem isEquivalence_pushforward_isoSpec (X : Scheme.{u}) [IsAffine X] :
+private theorem _root_.Stacks.AlgebraicGeometry.isEquivalence_pushforward_isoSpec (X : Scheme.{u}) [IsAffine X] :
     (Scheme.Modules.pushforward X.isoSpec.hom).IsEquivalence :=
-  (_root_.AlgebraicGeometry.Scheme.Modules.pushforwardEquivOfIso X.isoSpec).isEquivalence_functor
+  (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardEquivOfIso X.isoSpec).isEquivalence_functor
 
 /-- On an affine scheme a homomorphism of quasi-coherent modules is invertible exactly when it is
 invertible on global sections. -/
-theorem isIso_iff_isIso_appTop_of_isAffine {X : Scheme.{u}} [IsAffine X] {F G : X.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.isIso_iff_isIso_appTop_of_isAffine {X : Scheme.{u}} [IsAffine X] {F G : X.Modules}
     [F.IsQuasicoherent] [G.IsQuasicoherent] (φ : F ⟶ G) : IsIso φ ↔ IsIso (φ.app ⊤) := by
-  have := isEquivalence_pushforward_isoSpec X
+  have := Stacks.AlgebraicGeometry.isEquivalence_pushforward_isoSpec X
   rw [← isIso_iff_of_reflects_iso φ (Scheme.Modules.pushforward X.isoSpec.hom),
-    isIso_iff_isIso_moduleSpecΓ_map, ConcreteCategory.isIso_iff_bijective,
+    Stacks.AlgebraicGeometry.isIso_iff_isIso_moduleSpecΓ_map, ConcreteCategory.isIso_iff_bijective,
     ConcreteCategory.isIso_iff_bijective]
   rfl
 
 /-- On an affine scheme a surjection of quasi-coherent modules is surjective on global
 sections. -/
-theorem epi_appTop_of_isAffine {X : Scheme.{u}} [IsAffine X] {F G : X.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.epi_appTop_of_isAffine {X : Scheme.{u}} [IsAffine X] {F G : X.Modules}
     [F.IsQuasicoherent] [G.IsQuasicoherent] (φ : F ⟶ G) [Epi φ] : Epi (φ.app ⊤) := by
-  have := isEquivalence_pushforward_isoSpec X
-  have := epi_moduleSpecΓ_map ((Scheme.Modules.pushforward X.isoSpec.hom).map φ)
+  have := Stacks.AlgebraicGeometry.isEquivalence_pushforward_isoSpec X
+  have := Stacks.AlgebraicGeometry.epi_moduleSpecΓ_map ((Scheme.Modules.pushforward X.isoSpec.hom).map φ)
   rw [AddCommGrpCat.epi_iff_surjective]
   exact (ModuleCat.epi_iff_surjective
     (moduleSpecΓFunctor.map ((Scheme.Modules.pushforward X.isoSpec.hom).map φ))).mp inferInstance
@@ -247,11 +247,11 @@ theorem epi_appTop_of_isAffine {X : Scheme.{u}} [IsAffine X] {F G : X.Modules}
 /-- For a morphism out of an affine scheme a homomorphism of quasi-coherent modules is invertible
 exactly when its direct image is: the direct image is tested on global sections, and on an affine
 scheme global sections detect invertibility. -/
-theorem isIso_iff_isIso_pushforward_of_isAffine {X S : Scheme.{u}} [IsAffine X] (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.isIso_iff_isIso_pushforward_of_isAffine {X S : Scheme.{u}} [IsAffine X] (f : X ⟶ S)
     {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] (φ : F ⟶ G) :
     IsIso φ ↔ IsIso ((Scheme.Modules.pushforward f).map φ) := by
   refine ⟨fun h ↦ Functor.map_isIso _ _, fun h ↦ ?_⟩
-  refine (isIso_iff_isIso_appTop_of_isAffine φ).mpr ?_
+  refine (Stacks.AlgebraicGeometry.isIso_iff_isIso_appTop_of_isAffine φ).mpr ?_
   exact Scheme.Modules.Hom.isIso_iff_isIso_app.mp h ⊤
 
 end AlgebraicGeometry
@@ -295,9 +295,9 @@ theorem isIsomorphismAfterBaseChange_iff_pullback_pushforward [IsAffine D.X] [Is
       (pullback.snd D.f (Spec.map φ ≫ e.inv)) (D.f ≫ e.hom) (Spec.map φ) :=
     (IsPullback.of_hasPullback D.f (Spec.map φ ≫ e.inv)).of_iso (Iso.refl _) (Iso.refl _)
       (Iso.refl _) e (by simp) (by simp) (by simp) (by simp)
-  exact (isIso_iff_isIso_pushforward_of_isAffine (pullback.snd D.f (Spec.map φ ≫ e.inv))
+  exact (AlgebraicGeometry.isIso_iff_isIso_pushforward_of_isAffine (pullback.snd D.f (Spec.map φ ≫ e.inv))
     ((Scheme.Modules.pullback (pullback.fst D.f (Spec.map φ ≫ e.inv))).map D.hom)).trans
-      (isIso_pullback_pushforward_iff hs D.hom).symm
+      (AlgebraicGeometry.isIso_pullback_pushforward_iff hs D.hom).symm
 
 /-- A morphism from the spectrum of a ring to the spectrum of another factors through the
 spectrum of a quotient exactly when the ideal maps to zero. -/
@@ -357,8 +357,8 @@ theorem exists_closedImmersion_representableBy_of_projective_pushforward [IsAffi
       Nonempty (D.isomorphismFunctor.RepresentableBy W) := by
   have hsurj : Function.Surjective (moduleSpecΓFunctor.map
       ((Scheme.Modules.pushforward (D.f ≫ e.hom)).map D.hom)).hom := by
-    exact (AddCommGrpCat.epi_iff_surjective _).mp (epi_appTop_of_isAffine D.hom)
-  obtain ⟨I, hI⟩ := exists_ideal_isIso_pullback_iff A
+    exact (AddCommGrpCat.epi_iff_surjective _).mp (AlgebraicGeometry.epi_appTop_of_isAffine D.hom)
+  obtain ⟨I, hI⟩ := AlgebraicGeometry.exists_ideal_isIso_pullback_iff A
     ((Scheme.Modules.pushforward (D.f ≫ e.hom)).map D.hom) hsurj
   refine D.exists_closedImmersion_representableBy_of_specIdealCriterion A e I fun B φ ↦ ?_
   exact (D.isIsomorphismAfterBaseChange_iff_pullback_pushforward A e B φ).trans (hI B φ)
@@ -372,7 +372,7 @@ an affine base, for the action obtained by restricting along the structure morph
 projectivity of the module of global sections of its direct image to the spectrum of that ring:
 the two modules have the same elements and the two actions differ by the canonical identification
 of a ring with the global sections of its spectrum. -/
-theorem projective_moduleSpecΓ_pushforward {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.projective_moduleSpecΓ_pushforward {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
     (F : X.Modules)
     (h : letI : Module Γ(S, ⊤) Γ(F, ⊤) := Module.compHom Γ(F, ⊤) f.appTop.hom
       Module.Projective Γ(S, ⊤) Γ(F, ⊤)) :
@@ -421,7 +421,7 @@ theorem isomorphismFunctor_representableBy_closedImmersion_of_projective_section
       Module.Projective Γ(D.S, ⊤) Γ(D.F, ⊤)) :
     ∃ W : Over D.S, IsClosedImmersion W.hom ∧
       Nonempty (D.isomorphismFunctor.RepresentableBy W) :=
-  have := projective_moduleSpecΓ_pushforward D.f D.F hproj
+  have := AlgebraicGeometry.projective_moduleSpecΓ_pushforward D.f D.F hproj
   D.exists_closedImmersion_representableBy_of_projective_pushforward Γ(D.S, ⊤) D.S.isoSpec
 
 end Stacks.Flatness

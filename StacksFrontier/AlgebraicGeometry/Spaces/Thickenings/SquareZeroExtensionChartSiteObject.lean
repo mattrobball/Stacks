@@ -141,15 +141,17 @@ charts without an extra argument.
   of schemes from unramifiedness and universal injectivity.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace SquareZeroExtension
 
@@ -212,9 +214,9 @@ theorem etale_toScheme_map_chartSiteObjectHom {U V : SmallEtale B S hS X.obj} (h
     (hconV : B.Contains ((chartSpec B S hS E).obj V))
     (gU : (chartSpec B S hS E).obj U ⟶ S) (gV : (chartSpec B S hS E).obj V ⟶ S)
     (w : (chartSpec B S hS E).map h ≫ gV = gU)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V))) :
-    Etale ((BigFppfOver.toScheme B S hS).map
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V))) :
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
       (chartSiteObjectHom B S hS E h hconU hconV gU gV w)) :=
   etale_chartSpec_map_of_isAffine B S hS E h hU hV
 
@@ -265,9 +267,9 @@ the remaining field still asks for is set out in the implementation notes of thi
 theorem etale_toScheme_map_chartSiteDiagram_map (hterm : IsTerminal S)
     (hcon : ∀ U : SmallEtale B S hS X.obj, B.Contains ((chartSpec B S hS E).obj U))
     {U V : SmallEtale B S hS X.obj} (h : U ⟶ V)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V))) :
-    Etale ((BigFppfOver.toScheme B S hS).map ((chartSiteDiagram B S hS E hterm hcon).map h)) :=
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V))) :
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ((chartSiteDiagram B S hS E hterm hcon).map h)) :=
   etale_chartSpec_map_of_isAffine B S hS E h hU hV
 
 end SquareZeroExtension
@@ -275,3 +277,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

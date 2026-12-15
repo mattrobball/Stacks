@@ -39,6 +39,7 @@ may be transported along isomorphisms of its outer terms
 `CategoryTheory.Limits.isCokernelEpiComp`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -114,6 +115,7 @@ noncomputable def isColimitCokernelCoforkIsoComp
 end CategoryTheory.Limits
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁, u₁} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{u}}
@@ -128,13 +130,13 @@ noncomputable def Presentation.biprod
     {A B : SheafOfModules.{u} R} (P : A.Presentation) [P.IsFinite]
     (Q : B.Presentation) [Q.IsFinite]
     [HasBinaryBiproduct A B]
-    [HasBinaryBiproduct (free (R := R) P.relations.I) (free (R := R) Q.relations.I)]
-    [HasBinaryBiproduct (free (R := R) P.generators.I) (free (R := R) Q.generators.I)] :
+    [HasBinaryBiproduct (_root_.SheafOfModules.free (R := R) P.relations.I) (_root_.SheafOfModules.free (R := R) Q.relations.I)]
+    [HasBinaryBiproduct (_root_.SheafOfModules.free (R := R) P.generators.I) (_root_.SheafOfModules.free (R := R) Q.generators.I)] :
     (A ⊞ B).Presentation := by
-  set fP : free P.relations.I ⟶ free P.generators.I := P.relations.π ≫ kernel.ι _ with hfP
-  set pP : free P.generators.I ⟶ A := P.generators.π with hpP
-  set fQ : free Q.relations.I ⟶ free Q.generators.I := Q.relations.π ≫ kernel.ι _ with hfQ
-  set pQ : free Q.generators.I ⟶ B := Q.generators.π with hpQ
+  set fP : _root_.SheafOfModules.free P.relations.I ⟶ _root_.SheafOfModules.free P.generators.I := P.relations.π ≫ kernel.ι _ with hfP
+  set pP : _root_.SheafOfModules.free P.generators.I ⟶ A := P.generators.π with hpP
+  set fQ : _root_.SheafOfModules.free Q.relations.I ⟶ _root_.SheafOfModules.free Q.generators.I := Q.relations.π ≫ kernel.ι _ with hfQ
+  set pQ : _root_.SheafOfModules.free Q.generators.I ⟶ B := Q.generators.π with hpQ
   have hfgP : fP ≫ pP = 0 := by rw [hfP, hpP, Category.assoc, kernel.condition, comp_zero]
   have hfgQ : fQ ≫ pQ = 0 := by rw [hfQ, hpQ, Category.assoc, kernel.condition, comp_zero]
   have cP : IsColimit (CokernelCofork.ofπ pP hfgP) := P.isColimit
@@ -142,20 +144,20 @@ noncomputable def Presentation.biprod
   have hbig : biprod.map fP fQ ≫ biprod.map pP pQ = 0 := by
     apply biprod.hom_ext' <;> simp [reassoc_of% hfgP, reassoc_of% hfgQ]
   have cBig : IsColimit (CokernelCofork.ofπ (biprod.map pP pQ) hbig) :=
-    isColimitCokernelCoforkBiprodMapOfPresentations fP pP _ cP fQ pQ _ cQ hbig
-  have eGen : ((free P.generators.I : SheafOfModules R) ⊞
-      (free Q.generators.I : SheafOfModules R)) ≅
-      (free (P.generators.I ⊕ Q.generators.I) : SheafOfModules R) :=
-    biprod.isoCoprod _ _ ≪≫ freeSumIso _ _
-  have eRel : ((free P.relations.I : SheafOfModules R) ⊞
-      (free Q.relations.I : SheafOfModules R)) ≅
-      (free (P.relations.I ⊕ Q.relations.I) : SheafOfModules R) :=
-    biprod.isoCoprod _ _ ≪≫ freeSumIso _ _
+    CategoryTheory.Limits.isColimitCokernelCoforkBiprodMapOfPresentations fP pP _ cP fQ pQ _ cQ hbig
+  have eGen : ((_root_.SheafOfModules.free P.generators.I : SheafOfModules R) ⊞
+      (_root_.SheafOfModules.free Q.generators.I : SheafOfModules R)) ≅
+      (_root_.SheafOfModules.free (P.generators.I ⊕ Q.generators.I) : SheafOfModules R) :=
+    biprod.isoCoprod _ _ ≪≫ _root_.SheafOfModules.freeSumIso _ _
+  have eRel : ((_root_.SheafOfModules.free P.relations.I : SheafOfModules R) ⊞
+      (_root_.SheafOfModules.free Q.relations.I : SheafOfModules R)) ≅
+      (_root_.SheafOfModules.free (P.relations.I ⊕ Q.relations.I) : SheafOfModules R) :=
+    biprod.isoCoprod _ _ ≪≫ _root_.SheafOfModules.freeSumIso _ _
   have cMid : IsColimit (CokernelCofork.ofπ (eGen.symm.hom ≫ biprod.map pP pQ)
       (show (biprod.map fP fQ ≫ eGen.symm.inv) ≫
         (eGen.symm.hom ≫ biprod.map pP pQ) = 0 by simp [Category.assoc, hbig])) :=
-    isColimitCokernelCoforkIsoComp eGen.symm (biprod.map fP fQ) (biprod.map pP pQ) hbig cBig
-  refine presentationOfIsCokernelFree
+    CategoryTheory.Limits.isColimitCokernelCoforkIsoComp eGen.symm (biprod.map fP fQ) (biprod.map pP pQ) hbig cBig
+  refine _root_.SheafOfModules.presentationOfIsCokernelFree
     (eRel.symm.hom ≫ (biprod.map fP fQ ≫ eGen.symm.inv))
     (eGen.symm.hom ≫ biprod.map pP pQ)
     (show (eRel.symm.hom ≫ (biprod.map fP fQ ≫ eGen.symm.inv)) ≫
@@ -170,9 +172,9 @@ theorem Presentation.isFinite_biprod
     {A B : SheafOfModules.{u} R} (P : A.Presentation) [P.IsFinite]
     (Q : B.Presentation) [Q.IsFinite]
     [HasBinaryBiproduct A B]
-    [HasBinaryBiproduct (free (R := R) P.relations.I) (free (R := R) Q.relations.I)]
-    [HasBinaryBiproduct (free (R := R) P.generators.I) (free (R := R) Q.generators.I)] :
-    (P.biprod Q).IsFinite := by
+    [HasBinaryBiproduct (_root_.SheafOfModules.free (R := R) P.relations.I) (_root_.SheafOfModules.free (R := R) Q.relations.I)]
+    [HasBinaryBiproduct (_root_.SheafOfModules.free (R := R) P.generators.I) (_root_.SheafOfModules.free (R := R) Q.generators.I)] :
+    ((biprod P Q)).IsFinite := by
   constructor
   · constructor
     change Finite (P.generators.I ⊕ Q.generators.I)
@@ -184,3 +186,4 @@ theorem Presentation.isFinite_biprod
 end SheafOfModules
 
 end
+end Stacks

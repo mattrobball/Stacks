@@ -22,7 +22,7 @@ compared with the weights over `k` in the reduction of the weight bound of Weil 
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -32,8 +32,8 @@ namespace Stacks.EtaleCohomology
 followed by the map from `k'`. -/
 theorem fieldToResidue_comp_specMap {k k' : Type u} [Field k] [Field k'] {X : Scheme.{u}}
     (f' : X ⟶ Spec (.of k')) (φ : CommRingCat.of k ⟶ CommRingCat.of k') (x : X) :
-    fieldToResidue (f' ≫ Spec.map φ) x = φ ≫ fieldToResidue f' x := by
-  unfold fieldToResidue fieldToStalk
+    AlgebraicGeometry.fieldToResidue (f' ≫ Spec.map φ) x = φ ≫ AlgebraicGeometry.fieldToResidue f' x := by
+  unfold AlgebraicGeometry.fieldToResidue AlgebraicGeometry.fieldToStalk
   simp only [Scheme.Hom.comp_appTop, Category.assoc]
   rw [← Category.assoc (Scheme.ΓSpecIso _).inv (Scheme.Hom.appTop (Spec.map φ)),
     ← Scheme.ΓSpecIso_inv_naturality]
@@ -45,12 +45,12 @@ theorem residueDegree_comp_specMap {k k' : Type u} [Field k] [Field k'] [Finite 
     [LocallyOfFiniteType f'] (x : X) (hx : IsClosed ({x} : Set X)) :
     residueDegree (f' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k'))) x =
       Module.finrank k k' * residueDegree f' x := by
-  let : Algebra k' (X.residueField x) := (fieldToResidue f' x).hom.toAlgebra
+  let : Algebra k' (X.residueField x) := (AlgebraicGeometry.fieldToResidue f' x).hom.toAlgebra
   let : Algebra k (X.residueField x) :=
-    (fieldToResidue (f' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k'))) x).hom.toAlgebra
+    (AlgebraicGeometry.fieldToResidue (f' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k'))) x).hom.toAlgebra
   have : IsScalarTower k k' (X.residueField x) := IsScalarTower.of_algebraMap_eq fun c => by
-    change (fieldToResidue (f' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k'))) x).hom c =
-      (fieldToResidue f' x).hom (algebraMap k k' c)
+    change (AlgebraicGeometry.fieldToResidue (f' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k'))) x).hom c =
+      (AlgebraicGeometry.fieldToResidue f' x).hom (algebraMap k k' c)
     rw [fieldToResidue_comp_specMap]
     rfl
   have := finite_residueField f' x hx
@@ -59,18 +59,18 @@ theorem residueDegree_comp_specMap {k k' : Type u} [Field k] [Field k'] [Finite 
 
 section LAdic
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- **Pointwise mixedness over a finite extension of the base field.** If `X` is locally of finite
 type over `k'` and over `k`, and `F` is pointwise `ι`-mixed of weights `≤ w` over `k` (with `q`

@@ -16,13 +16,15 @@ the structure morphism again is the identity, on the nose:
   `Spec(ℤ)` and reading a scheme of the site over `Spec(ℤ)` again is the identity functor.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
@@ -34,7 +36,7 @@ theorem schemeOverIntegers_obj_forget (V : BigFppfOver B integerBase B.contains_
   change Over.mk _ = Over.mk hom
   congr 1
   apply ObjectProperty.hom_ext
-  exact specULiftZIsTerminal.hom_ext _ _
+  exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
 
 /-- The underlying morphism of `eqToHom h` between objects of an over category is `eqToHom` of
 the induced equality of underlying objects. -/
@@ -56,3 +58,4 @@ theorem forget_comp_schemeOverIntegers :
 end AlgebraicGeometry
 
 end
+end Stacks

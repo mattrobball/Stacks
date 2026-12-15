@@ -837,7 +837,7 @@ open Stacks.Sites.Conormal Stacks.Sites.FreeAlgebra
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}]
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-variable (A : Sheaf J CommRingCat.{w}) (E₁ E₂ : Functor Cᵒᵖ (Type w)) (h h' : E₁ ⟶ E₂)
+variable (A : Sheaf J CommRingCat.{w}) (E₁ E₂ : CategoryTheory.Functor Cᵒᵖ (Type w)) (h h' : E₁ ⟶ E₂)
   (B : Sheaf J CommRingCat.{w}) (a : A ⟶ B)
   (α₁ : E₁ ⟶ underlyingPresheaf J B) (α₂ : E₂ ⟶ underlyingPresheaf J B)
   [Presheaf.IsLocallySurjective J (presentation J A B a E₁ α₁).hom]

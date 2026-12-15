@@ -48,8 +48,8 @@ universe u
 
 /-- **A closed immersion followed by a projective morphism is projective** (Stacks 01W8): a
 closed immersion into a projective bundle precomposed with a closed immersion is one. -/
-theorem AlgebraicGeometry.IsProjective.isClosedImmersion_comp {X Y Z : Scheme.{u}} (i : Z ⟶ Y)
-    [IsClosedImmersion i] {g : Y ⟶ X} (hg : IsProjective g) : IsProjective (i ≫ g) := by
+theorem _root_.Stacks.AlgebraicGeometry.IsProjective.isClosedImmersion_comp {X Y Z : Scheme.{u}} (i : Z ⟶ Y)
+    [IsClosedImmersion i] {g : Y ⟶ X} (hg : Stacks.AlgebraicGeometry.IsProjective g) : Stacks.AlgebraicGeometry.IsProjective (i ≫ g) := by
   obtain ⟨E, hq, hft, hqc, k, _, rfl⟩ := hg
   exact ⟨E, hq, hft, hqc, i ≫ k, inferInstance, Category.assoc _ _ _⟩
 
@@ -63,12 +63,12 @@ variable {X Y : Scheme.{u}}
 Let `g : Y ⟶ X` be projective, `ℱ` a finite locally free `𝒪_Y`-module, `ℒ` an invertible
 `𝒪_Y`-module and `𝒢` a quasi-coherent `𝒪_X`-module of finite type with an epimorphism
 `g^*𝒢 ⟶ ℱ ⊗ ℒ`. Then `𝐏(ℱ) ⟶ Y ⟶ X` is projective (Stacks 01W8). -/
-theorem isProjective_bundleProj_comp {g : Y ⟶ X} (hg : IsProjective g) (F : Y.Modules)
+theorem isProjective_bundleProj_comp {g : Y ⟶ X} (hg : AlgebraicGeometry.IsProjective g) (F : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F] (G : X.Modules)
     [G.IsQuasicoherent] (hG : G.IsFiniteType) (L : Y.Modules)
     [Stacks.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property L]
     (p : (Scheme.Modules.pullback g).obj G ⟶ Stacks.SymTwistChart.tensorObj F L) [Epi p] :
-    IsProjective (bundleProj F ≫ g) := by
+    AlgebraicGeometry.IsProjective (bundleProj F ≫ g) := by
   have : F.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree F
   have : ((Scheme.Modules.pullback g).obj G).IsQuasicoherent :=
@@ -106,9 +106,9 @@ def IsTwistedPullbackQuotient (g : Y ⟶ X) (F : Y.Modules) : Prop :=
 
 /-- **The projective bundle of a twisted quotient of a pullback is projective over the base**, in
 terms of `Stacks.Chow.IsTwistedPullbackQuotient`. -/
-theorem IsTwistedPullbackQuotient.isProjective_bundleProj_comp {g : Y ⟶ X} (hg : IsProjective g)
+theorem IsTwistedPullbackQuotient.isProjective_bundleProj_comp {g : Y ⟶ X} (hg : AlgebraicGeometry.IsProjective g)
     {F : Y.Modules} [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F]
-    (h : IsTwistedPullbackQuotient g F) : IsProjective (bundleProj F ≫ g) := by
+    (h : IsTwistedPullbackQuotient g F) : AlgebraicGeometry.IsProjective (bundleProj F ≫ g) := by
   obtain ⟨G, _, hft, L, _, p, _⟩ := h
   exact Stacks.Chow.isProjective_bundleProj_comp hg F G hft L p
 
@@ -150,7 +150,7 @@ private theorem epi_whiskerLeft_strict {Z : Scheme.{u}} (D : Z.Modules) {B C : Z
   rw [show D ◁ f = ((Stacks.SheafOfModules.Tensor.sheafTensor Z.sheaf).obj D).map f
     from Stacks.SheafOfModules.Strict.whiskerLeft_eq_sheafTensor Z.sheaf D f]
   exact @preserves_epi_of_preservesColimit _ _ _ _ _ _ _ f
-    (_root_.SheafOfModules.preservesColimitsOfSize_sheafTensor_obj Z.sheaf D _) _
+    (SheafOfModules.preservesColimitsOfSize_sheafTensor_obj Z.sheaf D _) _
 
 /-- Right whiskering preserves epimorphisms for the strict tensor product of `𝒪_Z`-modules. -/
 private theorem epi_whiskerRight_strict {Z : Scheme.{u}} (D : Z.Modules) {B C : Z.Modules}

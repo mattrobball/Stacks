@@ -33,11 +33,13 @@ the persistence under base change.
 * [Stacks Project, Tag 0E7L](https://stacks.math.columbia.edu/tag/0E7L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -78,3 +80,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

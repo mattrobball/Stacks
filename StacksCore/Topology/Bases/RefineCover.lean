@@ -18,6 +18,7 @@ public import Mathlib.Topology.Bases
 
 @[expose] public section
 
+namespace Stacks
 /-- **Stacks 004Q.** A basis refines any open covering of an open set: given a topological basis
 `ℬ` of `X` and an open covering `𝓤` of an open `U ⊆ X`, the set `V` of basis elements contained in
 some `𝓤 i` satisfies `⋃₀ V = U`. -/
@@ -38,3 +39,4 @@ theorem refine_open_cover_by_basis
   refine ⟨fun ⟨_, ⟨_, i, hvi⟩, hxv⟩ ↦ ⟨i, hvi hxv⟩, fun ⟨i, hxi⟩ ↦ ?_⟩
   obtain ⟨B, hBℬ, hxB, hBUi⟩ := hℬ.exists_subset_of_mem_open hxi (h𝓤 i)
   exact ⟨B, ⟨hBℬ, i, hBUi⟩, hxB⟩
+end Stacks

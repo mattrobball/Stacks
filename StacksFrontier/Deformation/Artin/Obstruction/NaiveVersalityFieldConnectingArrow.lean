@@ -38,18 +38,19 @@ connecting the canonical tangent map to the lifting description of
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
 universe u v
 
 variable (Λ A k : Type u) [CommRing Λ] [CommRing A] [Field k] [Algebra Λ A] [Algebra A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (hAk : B.Contains (Spec (.of k)))
-variable {X : Type v} [Category X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hΩ : B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))))
   (hkk : B.Contains (Spec (squareZeroRing k (ModuleCat.of k k))))
   (baseMap : Spec (.of Λ) ⟶ S)
@@ -68,7 +69,7 @@ public def canonicalDualNumbersConnectingArrow (θ : Ω[A⁄Λ] →ₗ[A] k) (y 
       (canonicalDualNumbersArrow Λ A k B S hS toS hA p x hx hp hRS hΩ hkk baseMap
         baseFactorization θ) φ) :
     letI : p.IsFibered := hp.isFibered
-    (((Functor.chosenPullbacks p).pullbackFunctor
+    (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
       (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
         (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
             ⟨x, hx⟩).val ⟶ y := by
@@ -81,16 +82,16 @@ public def canonicalDualNumbersConnectingArrow (θ : Ω[A⁄Λ] →ₗ[A] k) (y 
   have hSC : p.IsStronglyCartesian
       (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
         (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)
-      ((Functor.chosenPullbacks p).map
+      ((CategoryTheory.Functor.chosenPullbacks p).map
         (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
           (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩) :=
-    (Functor.chosenPullbacks p).isStronglyCartesian
+    (CategoryTheory.Functor.chosenPullbacks p).isStronglyCartesian
       (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
         (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩
   haveI : p.IsHomLift
       (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
         (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)
-      ((Functor.chosenPullbacks p).map
+      ((CategoryTheory.Functor.chosenPullbacks p).map
         (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
           (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩) :=
     hSC.toIsHomLift
@@ -111,7 +112,7 @@ public def canonicalDualNumbersConnectingArrow (θ : Ω[A⁄Λ] →ₗ[A] k) (y 
   exact @Functor.IsStronglyCartesian.map _ _ _ _ p _ _ _ _
     (canonicalDualNumbersArrow Λ A k B S hS toS hA p x hx hp hRS hΩ hkk baseMap
       baseFactorization θ) φ _ _ _ _ _ hfa
-    ((Functor.chosenPullbacks p).map
+    ((CategoryTheory.Functor.chosenPullbacks p).map
       (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
         (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩)
     hSC.toIsHomLift
@@ -126,7 +127,7 @@ private theorem canonicalDualNumbersConnectingArrow_fac_and_isStronglyCartesian
     letI : p.IsFibered := hp.isFibered
     canonicalDualNumbersConnectingArrow Λ A k B S hS toS hA hAk p x hx hp hRS hΩ hkk baseMap
         baseFactorization θ y φ hφ ≫ φ =
-      (Functor.chosenPullbacks p).map
+      (CategoryTheory.Functor.chosenPullbacks p).map
         (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
           (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩ ∧
     p.IsStronglyCartesian
@@ -140,7 +141,7 @@ private theorem canonicalDualNumbersConnectingArrow_fac_and_isStronglyCartesian
       (canonicalDualNumbersArrow Λ A k B S hS toS hA p x hx hp hRS hΩ hkk baseMap
         baseFactorization θ) φ :=
     hp.isStronglyCartesian_homLift _ φ
-  have hSC := (Functor.chosenPullbacks p).isStronglyCartesian
+  have hSC := (CategoryTheory.Functor.chosenPullbacks p).isStronglyCartesian
     (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
       (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩
   have hfa := (squareZeroArrow_comp_canonicalDualNumbersArrow Λ A k B S hS toS hA hAk p x hx hp
@@ -152,7 +153,7 @@ private theorem canonicalDualNumbersConnectingArrow_fac_and_isStronglyCartesian
   have hfac := @Functor.IsStronglyCartesian.fac _ _ _ _ p _ _ _ _
     (canonicalDualNumbersArrow Λ A k B S hS toS hA p x hx hp hRS hΩ hkk baseMap
       baseFactorization θ) φ _ _ _ _ _ hfa
-    ((Functor.chosenPullbacks p).map
+    ((CategoryTheory.Functor.chosenPullbacks p).map
       (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
         (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩)
     hSC.toIsHomLift
@@ -162,7 +163,7 @@ private theorem canonicalDualNumbersConnectingArrow_fac_and_isStronglyCartesian
     @Functor.IsStronglyCartesian.map_isHomLift _ _ _ _ p _ _ _ _
     (canonicalDualNumbersArrow Λ A k B S hS toS hA p x hx hp hRS hΩ hkk baseMap
       baseFactorization θ) φ _ _ _ _ _ hfa
-    ((Functor.chosenPullbacks p).map
+    ((CategoryTheory.Functor.chosenPullbacks p).map
       (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
         (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩)
     hSC.toIsHomLift
@@ -190,7 +191,7 @@ public theorem canonicalDualNumbersConnectingArrow_fac (θ : Ω[A⁄Λ] →ₗ[A
     letI : p.IsFibered := hp.isFibered
     canonicalDualNumbersConnectingArrow Λ A k B S hS toS hA hAk p x hx hp hRS hΩ hkk baseMap
         baseFactorization θ y φ hφ ≫ φ =
-      (Functor.chosenPullbacks p).map
+      (CategoryTheory.Functor.chosenPullbacks p).map
         (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
           (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩ :=
   (canonicalDualNumbersConnectingArrow_fac_and_isStronglyCartesian Λ A k B S hS toS hA hAk p x
@@ -220,3 +221,4 @@ public theorem isStronglyCartesian_canonicalDualNumbersConnectingArrow (θ : Ω[
     hx hp hRS hΩ hkk baseMap baseFactorization θ y φ hφ).2
 
 end Deformation.Artin
+end Stacks

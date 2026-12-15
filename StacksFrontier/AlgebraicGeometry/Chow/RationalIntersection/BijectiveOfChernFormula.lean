@@ -112,7 +112,7 @@ def derivedPullbackSinglePushforwardUnitIso :
           ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf))) ≅
       (DerivedCategory.singleFunctor U.Modules 0).obj
         ((Scheme.Modules.pushforward (pullback.snd i v)).obj
-          (SheafOfModules.unit (pullback i v).ringCatSheaf)) :=
+          (SheafOfModules.unit (Limits.pullback i v).ringCatSheaf)) :=
   AlgebraicGeometry.derivedPullbackSingleIsoOfPreservesHomology v.toLRSHom.toShHom _ ≪≫
     (DerivedCategory.singleFunctor U.Modules 0).mapIso
       ((AlgebraicGeometry.baseChangeIsoOfKernelAnnihilates (IsPullback.of_hasPullback i v).flip.w
@@ -236,7 +236,7 @@ end Irreducible
 namespace LocalizedSituation
 
 variable (S : LocalizedSituation.{u}) {X' : Scheme.{u}} (f : X' ⟶ S.X)
-  [LocallyOfFiniteType f] [Perfect (Limits.pullback.snd S.i f)]
+  [LocallyOfFiniteType f] [AlgebraicGeometry.Perfect (Limits.pullback.snd S.i f)]
   (hX' : CompactSpace X' ∨ ∀ T ∈ irreducibleComponents X', IsCompact T)
   (e : (Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f.toLRSHom.toShHom).obj S.E ≅
     (DerivedCategory.singleFunctor X'.Modules 0).obj
@@ -313,7 +313,7 @@ include e in
 theorem perfectRank_derivedPullback_eq_one_of_isIso :
     perfectRank ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         S.i.toLRSHom.toShHom).obj S.E)
-      (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ S.perfect) =
+      (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ S.perfect) =
       LocallyConstant.const S.Z 1 := by
   have := Stacks.ClosedImmersion.full_pushforward S.i
   have := Stacks.ClosedImmersion.faithful_pushforward S.i
@@ -326,16 +326,16 @@ theorem perfectRank_derivedPullback_eq_one_of_isIso :
       (DerivedCategory.singleFunctor S.Z.Modules 0).mapIso
         ((asIso (Scheme.Modules.pullbackPushforwardAdjunction S.i).counit).app
           (SheafOfModules.unit S.Z.ringCatSheaf))
-  have hpc := DerivedFibreBetti.isPseudoCoherent_of_isPerfect _
-    (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback S.i.toLRSHom.toShHom _ S.perfect)
-  have hpc' : RingedSpace.IsPseudoCoherent (X := S.Z.toRingedSpace)
+  have hpc := AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect _
+    (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback S.i.toLRSHom.toShHom _ S.perfect)
+  have hpc' : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := S.Z.toRingedSpace)
       ((DerivedCategory.singleFunctor _ 0).obj (SheafOfModules.unit S.Z.ringCatSheaf)) := by
     obtain ⟨P, hP, ⟨v⟩⟩ := hpc
     exact ⟨P, hP, ⟨v ≪≫ e₂⟩⟩
-  have hr : SheafOfModules.IsFiniteLocallyFreeOfRank
+  have hr : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank
       (R := StrictlyPerfect.structureSheafOfRings
         (S.Z.toRingedSpace.restrict (⊤ : S.Z.Opens).isOpenEmbedding))
-      ((RingedSpace.PseudoCoherence.restrictModules S.Z.toRingedSpace ⊤).obj
+      ((AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules S.Z.toRingedSpace ⊤).obj
         (SheafOfModules.unit S.Z.ringCatSheaf)) 1 :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       (((Stacks.AlgebraicGeometry.PerfectCohomology.restrictModulesIsoRestrict S.Z ⊤).app _ ≪≫
@@ -345,8 +345,8 @@ theorem perfectRank_derivedPullback_eq_one_of_isIso :
       (AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_unit _)
   ext z
   refine (perfectRank_apply _ _ z).trans ?_
-  refine (congrFun (DerivedFibreBetti.chiDerivedFibre_congr _ _ hpc' e₂) z).trans ?_
-  exact DerivedFibreBetti.chiDerivedFibre_singleFunctor_eq_of_restrict S.Z _ hpc' ⊤ 1 hr z trivial
+  refine (congrFun (AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_congr _ _ hpc' e₂) z).trans ?_
+  exact AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_singleFunctor_eq_of_restrict S.Z _ hpc' ⊤ 1 hr z trivial
 
 include e in
 /-- **Stacks 0FEH (3), (4) in codimension `0`.** In Situation 0GUJ with `E|_{X ∖ Z}` zero, let
@@ -389,7 +389,7 @@ theorem hasFundamentalDegreePart_of_isIso (k : ℤ)
           (1 : TotalChowClass S.base (S.i ≫ S.a)) 0 := by
         change perfectPowerSum S.base _ hEZ 0 0 = _
         rw [perfectPowerSum_zero_eq_ofLocallyConstant S.base _ hEZ
-          (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ S.perfect), hrank,
+          (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ S.perfect), hrank,
           TotalChowClass.ofLocallyConstant_const, Int.cast_one]
       rw [h1, TotalChowClass.one_apply_zero]
       refine eq_of_heq ((chowGroupDegreeEquiv_heq S.base _ hm' _).trans
@@ -425,7 +425,7 @@ for the base change of `𝒪_{Z_ξ}[0]` to `V`, which is `𝒪_{Z_ξ ∩ V}[0]`
 (`Stacks.Chow.LocalizedSituation.isRegularImmersionChernFormula_pullback`); for `r = 0`,
 `ξ` is the generic point of `V` and `Z_ξ ∩ V = V`
 (`Stacks.Chow.LocalizedSituation.hasFundamentalDegreePart_of_isIso`). -/
-theorem isDiagonalOnIntegralNear_of_isRegularImmersionChernFormula [IsNoetherian X]
+theorem isDiagonalOnIntegralNear_of_isRegularImmersionChernFormula [AlgebraicGeometry.IsNoetherian X]
     (hX : AlgebraicGeometry.IsRegular X)
     (h0FEG : ∀ {Z Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [CompactSpace Y]
       (i : Z ⟶ Y) [IsClosedImmersion i] {r : ℕ} (hreg : IsRegularClosedImmersionOfCodim i r)
@@ -470,7 +470,7 @@ theorem isDiagonalOnIntegralNear_of_isRegularImmersionChernFormula [IsNoetherian
     have hP := IsPullback.of_hasPullback V₀.ι I.subschemeι
     have H := (IsPullback.of_hasPullback I.subschemeι V.ι).flip
     have hreg₀ := hV₀ (pullback.fst V₀.ι I.subschemeι) (pullback.snd V₀.ι I.subschemeι) hP
-    set a : pullback I.subschemeι V.ι ⟶ pullback V₀.ι I.subschemeι :=
+    set a : Limits.pullback I.subschemeι V.ι ⟶ Limits.pullback V₀.ι I.subschemeι :=
       pullback.lift (pullback.snd I.subschemeι V.ι ≫ ι) (pullback.fst I.subschemeι V.ι) (by
         rw [Category.assoc, hι]; exact H.w)
     have sq : IsPullback a (pullback.snd I.subschemeι V.ι) (pullback.fst V₀.ι I.subschemeι) ι := by
@@ -499,7 +499,7 @@ theorem isDiagonalOnIntegralNear_of_isRegularImmersionChernFormula [IsNoetherian
   have e : (Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       V.ι.toLRSHom.toShHom).obj S.E ≅ (DerivedCategory.singleFunctor V.toScheme.Modules 0).obj
         ((Scheme.Modules.pushforward (pullback.snd I.subschemeι V.ι)).obj
-          (SheafOfModules.unit (pullback I.subschemeι V.ι).ringCatSheaf)) :=
+          (SheafOfModules.unit (Limits.pullback I.subschemeι V.ι).ringCatSheaf)) :=
     (Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback V.ι.toLRSHom.toShHom).mapIso eK ≪≫
       derivedPullbackSinglePushforwardUnitIso I.subschemeι V.ι
   have : CompactSpace V.toScheme :=
@@ -513,7 +513,7 @@ theorem isDiagonalOnIntegralNear_of_isRegularImmersionChernFormula [IsNoetherian
       simp only [δ, h0] at hδV
       omega
     have hsub : (V : Set X) ⊆ closure {ξ} := fun x hx => hηξ ▸ hgV.def ▸ subset_closure hx
-    have : AlgebraicGeometry.IsReduced X := isReduced_of_isRegular hX
+    have : AlgebraicGeometry.IsReduced X := AlgebraicGeometry.isReduced_of_isRegular hX
     have : Surjective (pullback.snd I.subschemeι V.ι) := ⟨fun v => by
       have : v ∈ Set.range (pullback.snd I.subschemeι V.ι) := by
         rw [Scheme.Pullback.range_snd, Set.mem_preimage, Scheme.IdealSheafData.range_subschemeι,
@@ -523,7 +523,7 @@ theorem isDiagonalOnIntegralNear_of_isRegularImmersionChernFormula [IsNoetherian
     have : IsIso (pullback.snd I.subschemeι V.ι) := isIso_of_isClosedImmersion_of_surjective _
     exact (S.pullback V.ι).hasFundamentalDegreePart_of_isIso hS.pullback e _
       (fun W => (hpure W).trans (by simp [δ, h0])) N
-  · have := perfect_of_isRegularImmersion _ hreg.isRegularImmersion
+  · have := AlgebraicGeometry.perfect_of_isRegularImmersion _ hreg.isRegularImmersion
     have hF := S.isRegularImmersionChernFormula_pullback V.ι (Or.inl inferInstance) e hS hreg hpos
       (h0FEG (V.ι ≫ sX) _ hreg hpos)
     exact LocalizedSituation.hasFundamentalDegreePart_of_isRegularImmersionChernFormula _ _
@@ -536,7 +536,7 @@ end Near
 section Bijective
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-  [IsNoetherian X] [IsAffineHom (pullback.diagonal (terminal.from X))]
+  [AlgebraicGeometry.IsNoetherian X] [IsAffineHom (pullback.diagonal (terminal.from X))]
 
 /-- **Stacks 0FEY, given Stacks 0FEG.** Let `X` be a regular scheme of finite type over the base
 (that is, locally of finite type and Noetherian), with affine diagonal and `δ_{X/S}` bounded

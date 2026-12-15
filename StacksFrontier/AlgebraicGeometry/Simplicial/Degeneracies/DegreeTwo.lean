@@ -55,9 +55,10 @@ face lemmas inside the default elaboration budget.
 * [Stacks Project, Tag 09D4](https://stacks.math.columbia.edu/tag/09D4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Algebra MvPolynomial CategoryTheory Opposite Limits
+open _root_.Algebra MvPolynomial _root_.CategoryTheory Opposite Limits
 open scoped Simplicial
 
 universe u v w x
@@ -663,7 +664,7 @@ theorem matchingTriple_exists
       (coskeletonFaceOf p d 0 a, coskeletonFaceOf p d 1 a,
         coskeletonFaceOf p d 2 a) = g := by
   let fam := matchingFamily p d g
-  have he := (SimplicialObject.Truncated.existsUnique_cone_app_δ_eq_iff
+  have he := (CategoryTheory.SimplicialObject.Truncated.existsUnique_cone_app_δ_eq_iff
     (n := 0) d.truncated (algFreeOne p) fam).2
       (matchingFamily_compatible p d g hg)
   let π := Classical.choose he
@@ -1041,7 +1042,7 @@ noncomputable abbrev degreeTwoPolynomialCone
     (d : DegreeOne.DegreeOneCoskeleton p) :
     Cone (degreeTwoSlice p d) := by
   let fam := polynomialMatchingFamily p d
-  have hc := (SimplicialObject.Truncated.existsUnique_cone_app_δ_eq_iff
+  have hc := (CategoryTheory.SimplicialObject.Truncated.existsUnique_cone_app_δ_eq_iff
     (n := 0) d.truncated (algP2 p) fam).2
       (polynomialMatchingFamily_compatible p d)
   let π := Classical.choose hc
@@ -1066,7 +1067,7 @@ theorem degreeTwoPolynomialCone_face
       polynomialMatchingFamily p d i := by
   classical
   let fam := polynomialMatchingFamily p d
-  have he := (SimplicialObject.Truncated.existsUnique_cone_app_δ_eq_iff
+  have he := (CategoryTheory.SimplicialObject.Truncated.existsUnique_cone_app_δ_eq_iff
     (n := 0) d.truncated (algP2 p) fam).2
       (polynomialMatchingFamily_compatible p d)
   have hπ := (Classical.choose_spec he).1
@@ -1531,3 +1532,4 @@ theorem degreeTwoToCoskeleton_surjective :
 end Algebra.PolynomialPresentationWithKernelGenerators.DegreeTwo
 
 end
+end Stacks

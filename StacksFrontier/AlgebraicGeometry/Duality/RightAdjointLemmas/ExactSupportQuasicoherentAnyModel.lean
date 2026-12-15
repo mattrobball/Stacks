@@ -101,7 +101,7 @@ instances agree by `rfl`, repackages it.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe w u
 
@@ -156,7 +156,7 @@ theorem isIso_derivedSheafHomExactSupportComparison_app_of_isKInjective
     IsIso ((derivedSheafHomExactSupportComparison.{w} S).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing S.X))
         (ComplexShape.up ℤ)).obj J)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (S.sheafHomExactSupport.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (fun K => Stacks.DerivedFunctor.exists_quasiIso_isKInjective K)).2
     DerivedCategory.Qh (derivedSheafHomExactSupport.{w} S)
@@ -228,7 +228,7 @@ image with the object represented by `ℰom(𝒪_Z, J)`. Separating the statemen
 category is what lets it be used at a model other than
 `CategoryTheory.HasDerivedCategory.standard`; see the module documentation. -/
 theorem exists_isZero_isQuasicoherent_homology_sheafHomExactSupport
-    {Z W : Scheme.{u}} (i : Z ⟶ W) [IsClosedImmersion i] (hi : PseudoCoherent i)
+    {Z W : Scheme.{u}} (i : Z ⟶ W) [IsClosedImmersion i] (hi : AlgebraicGeometry.PseudoCoherent i)
     {K J : CochainComplex (SheafOfModules.{u} (structureSheafRing W.toRingedSpace)) ℤ}
     (hqc : ∀ n : ℤ, (K.homology n).IsQuasicoherent)
     (b : ℤ) (hb : ∀ n : ℤ, n < b → IsZero (K.homology n))
@@ -275,7 +275,7 @@ object represented by `ℰom(𝒪_Z, J)` for a K-injective resolution `K ⟶ J`;
 of that complex are quasi-coherent and vanish in low degrees by the model-free
 `Stacks.Duality.exists_isZero_isQuasicoherent_homology_sheafHomExactSupport`. -/
 theorem isBoundedBelow_isQuasicoherent_derivedSheafHomExactSupport_obj
-    {Z W : Scheme.{u}} (i : Z ⟶ W) [IsClosedImmersion i] (hi : PseudoCoherent i)
+    {Z W : Scheme.{u}} (i : Z ⟶ W) [IsClosedImmersion i] (hi : AlgebraicGeometry.PseudoCoherent i)
     [HasDerivedCategory.{w} (SheafOfModules.{u} (structureSheafRing
       (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion i).X))]
     [HasDerivedCategory.{w} (SheafOfModules.{u} (structureSheafRing

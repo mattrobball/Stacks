@@ -50,13 +50,15 @@ augmentation `𝒪 ⟶ B̲` identifies its degree-zero homology with `B`.
 * [Stacks Project, Tag 08QI](https://stacks.math.columbia.edu/tag/08QI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 
@@ -238,3 +240,4 @@ instance isIso_smallPolynomialStructureModuleMooreAugmentationHomologyZero :
 end CommAlgCat
 
 end
+end Stacks

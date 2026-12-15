@@ -48,10 +48,12 @@ category and carries no sheaf-theoretic hypotheses.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Category
 open CategoryTheory.Pretriangulated CategoryTheory.Triangulated
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 universe w v u
 
@@ -60,10 +62,11 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 /-- `α : P ⟶ E` approximates `E` from `m`: the induced map on `H^i` is an isomorphism for
 `i > m` and an epimorphism for `i = m`. -/
 def ApproximatesFrom {P E : DerivedCategory C} (α : P ⟶ E) (m : ℤ) : Prop :=
-  (∀ i : ℤ, m < i → IsIso ((homologyFunctor C i).map α)) ∧
-    Epi ((homologyFunctor C m).map α)
+  (∀ i : ℤ, m < i → IsIso ((_root_.DerivedCategory.homologyFunctor C i).map α)) ∧
+    Epi ((_root_.DerivedCategory.homologyFunctor C m).map α)
 
 namespace HomologySequence
+open scoped _root_.DerivedCategory.HomologySequence
 
 omit [HasDerivedCategory.{w} C] in
 /-- An object receiving an epimorphism which is the zero morphism is zero. -/
@@ -74,22 +77,22 @@ theorem isZero_of_epi_zero {A B : C} (h : Epi (0 : A ⟶ B)) : IsZero B := by
 /-- If the connecting map `H^i(T.obj₃) ⟶ H^{i+1}(T.obj₁)` vanishes and `H^i(T.mor₁)` is an
 epimorphism, then `H^i(T.obj₃)` is zero. -/
 private theorem isZero_homology_obj₃_of_δ_eq_zero_of_epi (T : Triangle (DerivedCategory C))
-    (hT : T ∈ distTriang _) (i : ℤ) (hδ : HomologySequence.δ T i (i + 1) rfl = 0)
-    (hmor₁ : Epi ((homologyFunctor C i).map T.mor₁)) :
-    IsZero ((homologyFunctor C i).obj T.obj₃) :=
+    (hT : T ∈ distTriang _) (i : ℤ) (hδ : _root_.DerivedCategory.HomologySequence.δ T i (i + 1) rfl = 0)
+    (hmor₁ : Epi ((_root_.DerivedCategory.homologyFunctor C i).map T.mor₁)) :
+    IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj T.obj₃) :=
   isZero_of_epi_zero (C := C)
-    ((HomologySequence.epi_homologyMap_mor₁_iff T hT i).1 hmor₁ ▸
-      (HomologySequence.epi_homologyMap_mor₂_iff T hT i (i + 1) rfl).2 hδ)
+    ((_root_.DerivedCategory.HomologySequence.epi_homologyMap_mor₁_iff T hT i).1 hmor₁ ▸
+      (_root_.DerivedCategory.HomologySequence.epi_homologyMap_mor₂_iff T hT i (i + 1) rfl).2 hδ)
 
 /-- **The cone of a top-degree surjection.** If the first two vertices of a distinguished
 triangle have vanishing cohomology in degrees `> t`, and the first morphism is surjective on
 `H^t`, then the third vertex has vanishing cohomology in every degree `≥ t`. -/
 theorem isZero_homology_obj₃_of_epi_top (T : Triangle (DerivedCategory C))
     (hT : T ∈ distTriang _) (t : ℤ)
-    (h₁ : ∀ i : ℤ, t < i → IsZero ((homologyFunctor C i).obj T.obj₁))
-    (h₂ : ∀ i : ℤ, t < i → IsZero ((homologyFunctor C i).obj T.obj₂))
-    (hepi : Epi ((homologyFunctor C t).map T.mor₁)) :
-    ∀ i : ℤ, t ≤ i → IsZero ((homologyFunctor C i).obj T.obj₃) := by
+    (h₁ : ∀ i : ℤ, t < i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj T.obj₁))
+    (h₂ : ∀ i : ℤ, t < i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj T.obj₂))
+    (hepi : Epi ((_root_.DerivedCategory.homologyFunctor C t).map T.mor₁)) :
+    ∀ i : ℤ, t ≤ i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj T.obj₃) := by
   intro i hi
   refine isZero_homology_obj₃_of_δ_eq_zero_of_epi T hT i ((h₁ (i + 1) (by lia)).eq_of_tgt _ _) ?_
   rcases eq_or_lt_of_le hi with h | h
@@ -104,41 +107,41 @@ vanishing cohomology in every degree `≥ m`. -/
 theorem approximatesFrom_iff_isZero_homology_obj₃ (T : Triangle (DerivedCategory C))
     (hT : T ∈ distTriang _) (m : ℤ) :
     ApproximatesFrom T.mor₁ m ↔
-      ∀ i : ℤ, m ≤ i → IsZero ((homologyFunctor C i).obj T.obj₃) := by
+      ∀ i : ℤ, m ≤ i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj T.obj₃) := by
   constructor
   · rintro ⟨hiso, hepi⟩ i hi
-    have hmono : Mono ((homologyFunctor C (i + 1)).map T.mor₁) := by
+    have hmono : Mono ((_root_.DerivedCategory.homologyFunctor C (i + 1)).map T.mor₁) := by
       have := hiso (i + 1) (by lia)
       infer_instance
     refine HomologySequence.isZero_homology_obj₃_of_δ_eq_zero_of_epi T hT i
-      ((HomologySequence.mono_homologyMap_mor₁_iff T hT i (i + 1) rfl).1 hmono) ?_
+      ((_root_.DerivedCategory.HomologySequence.mono_homologyMap_mor₁_iff T hT i (i + 1) rfl).1 hmono) ?_
     rcases eq_or_lt_of_le hi with h | h
     · exact h ▸ hepi
     · have := hiso i h
       infer_instance
   · intro hvan
     refine ⟨fun i hi => ?_, ?_⟩
-    · have hepi : Epi ((homologyFunctor C i).map T.mor₁) :=
-        (HomologySequence.epi_homologyMap_mor₁_iff T hT i).2
+    · have hepi : Epi ((_root_.DerivedCategory.homologyFunctor C i).map T.mor₁) :=
+        (_root_.DerivedCategory.HomologySequence.epi_homologyMap_mor₁_iff T hT i).2
           ((hvan i hi.le).eq_of_tgt _ _)
-      have hmono : Mono ((homologyFunctor C i).map T.mor₁) :=
-        (HomologySequence.mono_homologyMap_mor₁_iff T hT (i - 1) i (by lia)).2
+      have hmono : Mono ((_root_.DerivedCategory.homologyFunctor C i).map T.mor₁) :=
+        (_root_.DerivedCategory.HomologySequence.mono_homologyMap_mor₁_iff T hT (i - 1) i (by lia)).2
           ((hvan (i - 1) (by lia)).eq_of_src _ _)
       exact isIso_of_mono_of_epi _
-    · exact (HomologySequence.epi_homologyMap_mor₁_iff T hT m).2
+    · exact (_root_.DerivedCategory.HomologySequence.epi_homologyMap_mor₁_iff T hT m).2
         ((hvan m le_rfl).eq_of_tgt _ _)
 
 /-- The cohomology functors of the derived category form a shift sequence; this is the
 resulting comparison `H^i(X⟦1⟧) ≅ H^{i+1}(X)`. -/
 noncomputable def homologyShiftIso (i : ℤ) :
-    shiftFunctor (DerivedCategory C) (1 : ℤ) ⋙ homologyFunctor C i ≅
-      homologyFunctor C (i + 1) :=
-  (homologyFunctor C 0).shiftIso 1 i (i + 1) (by lia)
+    shiftFunctor (DerivedCategory C) (1 : ℤ) ⋙ _root_.DerivedCategory.homologyFunctor C i ≅
+      _root_.DerivedCategory.homologyFunctor C (i + 1) :=
+  (_root_.DerivedCategory.homologyFunctor C 0).shiftIso 1 i (i + 1) (by lia)
 
 /-- `H^i(X⟦1⟧)` is zero if and only if `H^{i+1}(X)` is zero. -/
 theorem isZero_homology_shift_iff (X : DerivedCategory C) (i : ℤ) :
-    IsZero ((homologyFunctor C i).obj (X⟦(1 : ℤ)⟧)) ↔
-      IsZero ((homologyFunctor C (i + 1)).obj X) :=
+    IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj (X⟦(1 : ℤ)⟧)) ↔
+      IsZero ((_root_.DerivedCategory.homologyFunctor C (i + 1)).obj X) :=
   ⟨fun h => h.of_iso ((homologyShiftIso i).app X).symm,
     fun h => h.of_iso ((homologyShiftIso i).app X)⟩
 
@@ -146,31 +149,31 @@ theorem isZero_homology_shift_iff (X : DerivedCategory C) (i : ℤ) :
 theorem approximatesFrom_shift_one_iff {P E : DerivedCategory C} (f : P ⟶ E) (m : ℤ) :
     ApproximatesFrom (f⟦(1 : ℤ)⟧') m ↔ ApproximatesFrom f (m + 1) := by
   have key : ∀ i : ℤ,
-      ((IsIso ((homologyFunctor C i).map (f⟦(1 : ℤ)⟧')) ↔
-          IsIso ((homologyFunctor C (i + 1)).map f)) ∧
-        (Epi ((homologyFunctor C i).map (f⟦(1 : ℤ)⟧')) ↔
-          Epi ((homologyFunctor C (i + 1)).map f))) := by
+      ((IsIso ((_root_.DerivedCategory.homologyFunctor C i).map (f⟦(1 : ℤ)⟧')) ↔
+          IsIso ((_root_.DerivedCategory.homologyFunctor C (i + 1)).map f)) ∧
+        (Epi ((_root_.DerivedCategory.homologyFunctor C i).map (f⟦(1 : ℤ)⟧')) ↔
+          Epi ((_root_.DerivedCategory.homologyFunctor C (i + 1)).map f))) := by
     intro i
     have hsq := (homologyShiftIso (C := C) i).hom.naturality f
     set u := (homologyShiftIso (C := C) i).hom.app P with hu
     set v := (homologyShiftIso (C := C) i).hom.app E with hv
     have hiu : IsIso u := by rw [hu]; infer_instance
     have hiv : IsIso v := by rw [hv]; infer_instance
-    have hfac : (homologyFunctor C i).map (f⟦(1 : ℤ)⟧') =
-        u ≫ (homologyFunctor C (i + 1)).map f ≫ inv v := by
+    have hfac : (_root_.DerivedCategory.homologyFunctor C i).map (f⟦(1 : ℤ)⟧') =
+        u ≫ (_root_.DerivedCategory.homologyFunctor C (i + 1)).map f ≫ inv v := by
       rw [← Category.assoc, ← hsq]
       simp
     refine ⟨?_, ?_⟩
     · rw [hfac]
       refine ⟨fun h => ?_, fun h => ?_⟩
-      · have h' : IsIso ((homologyFunctor C (i + 1)).map f ≫ inv v) :=
+      · have h' : IsIso ((_root_.DerivedCategory.homologyFunctor C (i + 1)).map f ≫ inv v) :=
           IsIso.of_isIso_comp_left u _
         exact IsIso.of_isIso_comp_right _ (inv v)
       · infer_instance
     · rw [hfac]
       refine ⟨fun h => ?_, fun h => ?_⟩
-      · have h' : Epi ((homologyFunctor C (i + 1)).map f ≫ inv v) := epi_of_epi u _
-        have := epi_comp ((homologyFunctor C (i + 1)).map f ≫ inv v) v
+      · have h' : Epi ((_root_.DerivedCategory.homologyFunctor C (i + 1)).map f ≫ inv v) := epi_of_epi u _
+        have := epi_comp ((_root_.DerivedCategory.homologyFunctor C (i + 1)).map f ≫ inv v) v
         simpa using this
       · infer_instance
   constructor
@@ -210,7 +213,7 @@ theorem exists_approximatesFrom_of_triangle [IsTriangulated (DerivedCategory C)]
   have hrot : Triangle.mk oct.m₃ ((-T.mor₂⟦(1 : ℤ)⟧') ≫ v₁₂⟦(1 : ℤ)⟧')
       (-oct.m₁⟦(1 : ℤ)⟧') ∈ distTriang (DerivedCategory C) :=
     rot_of_distTriang _ oct.mem
-  have hCα : ∀ i : ℤ, m ≤ i → IsZero ((homologyFunctor C i).obj Cα) :=
+  have hCα : ∀ i : ℤ, m ≤ i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj Cα) :=
     (approximatesFrom_iff_isZero_homology_obj₃ (Triangle.mk α v₁₂ w₁₂) h₁₂ m).1 hα
   have hshift : ApproximatesFrom oct.m₃ (m - 1) := by
     refine (approximatesFrom_iff_isZero_homology_obj₃ _ hrot (m - 1)).2 ?_
@@ -229,18 +232,18 @@ theorem exists_approximatesFrom_of_triangle [IsTriangulated (DerivedCategory C)]
 `m`. -/
 theorem approximatesFrom_iso_comp_iff {P P' E : DerivedCategory C} (e : P' ≅ P) (f : P ⟶ E)
     (m : ℤ) : ApproximatesFrom (e.hom ≫ f) m ↔ ApproximatesFrom f m := by
-  have h : ∀ i : ℤ, (homologyFunctor C i).map (e.hom ≫ f) =
-      ((homologyFunctor C i).mapIso e).hom ≫ (homologyFunctor C i).map f := fun i =>
-    (homologyFunctor C i).map_comp _ _
+  have h : ∀ i : ℤ, (_root_.DerivedCategory.homologyFunctor C i).map (e.hom ≫ f) =
+      ((_root_.DerivedCategory.homologyFunctor C i).mapIso e).hom ≫ (_root_.DerivedCategory.homologyFunctor C i).map f := fun i =>
+    (_root_.DerivedCategory.homologyFunctor C i).map_comp _ _
   constructor
   · rintro ⟨hiso, hepi⟩
     refine ⟨fun i hi => ?_, ?_⟩
     · have := hiso i hi
       rw [h] at this
-      exact IsIso.of_isIso_comp_left ((homologyFunctor C i).mapIso e).hom
-        ((homologyFunctor C i).map f)
+      exact IsIso.of_isIso_comp_left ((_root_.DerivedCategory.homologyFunctor C i).mapIso e).hom
+        ((_root_.DerivedCategory.homologyFunctor C i).map f)
     · rw [h] at hepi
-      exact epi_of_epi ((homologyFunctor C m).mapIso e).hom ((homologyFunctor C m).map f)
+      exact epi_of_epi ((_root_.DerivedCategory.homologyFunctor C m).mapIso e).hom ((_root_.DerivedCategory.homologyFunctor C m).map f)
   · rintro ⟨hiso, hepi⟩
     refine ⟨fun i hi => ?_, ?_⟩
     · have := hiso i hi
@@ -251,19 +254,19 @@ theorem approximatesFrom_iso_comp_iff {P P' E : DerivedCategory C} (e : P' ≅ P
 `m`. -/
 theorem approximatesFrom_comp_iso_iff {P E E' : DerivedCategory C} (f : P ⟶ E) (e : E ≅ E')
     (m : ℤ) : ApproximatesFrom (f ≫ e.hom) m ↔ ApproximatesFrom f m := by
-  have h : ∀ i : ℤ, (homologyFunctor C i).map (f ≫ e.hom) =
-      (homologyFunctor C i).map f ≫ ((homologyFunctor C i).mapIso e).hom := fun i =>
-    (homologyFunctor C i).map_comp _ _
+  have h : ∀ i : ℤ, (_root_.DerivedCategory.homologyFunctor C i).map (f ≫ e.hom) =
+      (_root_.DerivedCategory.homologyFunctor C i).map f ≫ ((_root_.DerivedCategory.homologyFunctor C i).mapIso e).hom := fun i =>
+    (_root_.DerivedCategory.homologyFunctor C i).map_comp _ _
   constructor
   · rintro ⟨hiso, hepi⟩
     refine ⟨fun i hi => ?_, ?_⟩
     · have := hiso i hi
       rw [h] at this
-      exact IsIso.of_isIso_comp_right ((homologyFunctor C i).map f)
-        ((homologyFunctor C i).mapIso e).hom
+      exact IsIso.of_isIso_comp_right ((_root_.DerivedCategory.homologyFunctor C i).map f)
+        ((_root_.DerivedCategory.homologyFunctor C i).mapIso e).hom
     · rw [h] at hepi
-      have := epi_comp ((homologyFunctor C m).map f ≫ ((homologyFunctor C m).mapIso e).hom)
-        ((homologyFunctor C m).mapIso e).inv
+      have := epi_comp ((_root_.DerivedCategory.homologyFunctor C m).map f ≫ ((_root_.DerivedCategory.homologyFunctor C m).mapIso e).hom)
+        ((_root_.DerivedCategory.homologyFunctor C m).mapIso e).inv
       simpa using this
   · rintro ⟨hiso, hepi⟩
     refine ⟨fun i hi => ?_, ?_⟩
@@ -274,8 +277,8 @@ theorem approximatesFrom_comp_iso_iff {P E E' : DerivedCategory C} (f : P ⟶ E)
 /-- A morphism between objects whose cohomology vanishes in all degrees `≥ m` approximates
 from `m`, there being nothing to check. -/
 theorem approximatesFrom_of_isZero {P E : DerivedCategory C} (α : P ⟶ E) (m : ℤ)
-    (hP : ∀ i : ℤ, m ≤ i → IsZero ((homologyFunctor C i).obj P))
-    (hE : ∀ i : ℤ, m ≤ i → IsZero ((homologyFunctor C i).obj E)) :
+    (hP : ∀ i : ℤ, m ≤ i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj P))
+    (hE : ∀ i : ℤ, m ≤ i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj E)) :
     ApproximatesFrom α m :=
   ⟨fun i hi => ⟨⟨0, (hP i hi.le).eq_of_src _ _, (hE i hi.le).eq_of_tgt _ _⟩⟩,
     ⟨fun g₁ g₂ _ => (hE m le_rfl).eq_of_src g₁ g₂⟩⟩
@@ -301,15 +304,15 @@ theorem exists_approximatesFrom_of_step [IsTriangulated (DerivedCategory C)]
     (hQ : ∀ T : Triangle (DerivedCategory C), T ∈ distTriang (DerivedCategory C) →
       R T.obj₁ → Q T.obj₂ → Q T.obj₃)
     (hstep : ∀ (E : DerivedCategory C), Q E → ∀ t : ℤ, m ≤ t →
-      (∀ i : ℤ, t < i → IsZero ((homologyFunctor C i).obj E)) →
+      (∀ i : ℤ, t < i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj E)) →
       ∃ P : DerivedCategory C, R P ∧
-        (∀ i : ℤ, t < i → IsZero ((homologyFunctor C i).obj P)) ∧
-        ∃ α : P ⟶ E, Epi ((homologyFunctor C t).map α))
+        (∀ i : ℤ, t < i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj P)) ∧
+        ∃ α : P ⟶ E, Epi ((_root_.DerivedCategory.homologyFunctor C t).map α))
     (E : DerivedCategory C) (hE : Q E) (t : ℤ)
-    (hvan : ∀ i : ℤ, t < i → IsZero ((homologyFunctor C i).obj E)) :
+    (hvan : ∀ i : ℤ, t < i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj E)) :
     ∃ P : DerivedCategory C, R P ∧ ∃ α : P ⟶ E, ApproximatesFrom α m := by
   suffices H : ∀ n : ℕ, ∀ s : ℤ, s < m + n → ∀ F : DerivedCategory C, Q F →
-      (∀ i : ℤ, s < i → IsZero ((homologyFunctor C i).obj F)) →
+      (∀ i : ℤ, s < i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj F)) →
       ∃ P : DerivedCategory C, R P ∧ ∃ α : P ⟶ F, ApproximatesFrom α m by
     refine H (t + 1 - m).toNat t ?_ E hE hvan
     have : (t + 1 - m : ℤ) ≤ ((t + 1 - m).toNat : ℤ) := Int.self_le_toNat _
@@ -330,7 +333,7 @@ theorem exists_approximatesFrom_of_step [IsTriangulated (DerivedCategory C)]
       lia
     obtain ⟨P, hP, hPvan, α, hαepi⟩ := hstep F hF s hsm hvanF
     obtain ⟨F', g, h, hTri⟩ := distinguished_cocone_triangle α
-    have hF'van : ∀ i : ℤ, s ≤ i → IsZero ((homologyFunctor C i).obj F') :=
+    have hF'van : ∀ i : ℤ, s ≤ i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj F') :=
       HomologySequence.isZero_homology_obj₃_of_epi_top (Triangle.mk α g h) hTri s
         hPvan hvanF hαepi
     have hQF' : Q F' := hQ (Triangle.mk α g h) hTri hP hF
@@ -341,3 +344,4 @@ theorem exists_approximatesFrom_of_step [IsTriangulated (DerivedCategory C)]
     exact ⟨P'', hR _ _ _ u v _ hTri'' hP hP', φ, hφ⟩
 
 end DerivedCategory
+end Stacks

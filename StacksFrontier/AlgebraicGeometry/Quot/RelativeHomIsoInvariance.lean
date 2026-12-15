@@ -25,15 +25,17 @@ isomorphic.
 * [Stacks Project, Tag 08K6](https://stacks.math.columbia.edu/tag/08K6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' Y : AlgebraicSpaces B S hS}
 
 /-- Precomposing with the image of an isomorphism and then with the image of its inverse
@@ -73,10 +75,10 @@ def moduleHomOverCongrSource (hc : ModulePushforwardCoherence B S hS)
     moduleHomOver hc F G ≅ moduleHomOver hc F₂ G :=
   NatIso.ofComponents (fun Z ↦ moduleHomOverSourceIso a G Z.unop)
     (fun {Z Z'} m ↦ ofHom_comp_eq_comp
-      (Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)))
+      (CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)))
       (fun α ↦ (modulePullback B S hS (Opposite.unop Z').hom).map a.inv ≫ α)
       (fun α ↦ (modulePullback B S hS (Opposite.unop Z).hom).map a.inv ≫ α)
-      (Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)))
+      (CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)))
       fun α ↦ (CategoryTheory.Functor.conjHom_map_comp
         (modulePullbackTriangle B S hS (Over.w m.unop)) a.inv α).symm)
 
@@ -119,3 +121,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

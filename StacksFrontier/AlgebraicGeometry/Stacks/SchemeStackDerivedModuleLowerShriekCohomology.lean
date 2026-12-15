@@ -48,7 +48,7 @@ lisse-étale site, which is the affine step of **Stacks 07B3** (1).
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.Stack.LisseEtale.hasPointwiseLeftDerivedFunctor_moduleLowerShriek_standard
+  Stacks.AlgebraicGeometry.Stack.LisseEtale.hasPointwiseLeftDerivedFunctor_moduleLowerShriek_standard
 
 @[expose] public noncomputable section
 
@@ -68,7 +68,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} (R : S
 /-- **On a site with a terminal object `T`, a free module is a direct sum of copies of
 `j_{T!} O_T`**. -/
 theorem isSumOfExtensionByZeroUnits_of_isFree {T : C} (hT : IsTerminal T)
-    {M : SheafOfModules.{w} R} (hM : M.IsFree) : IsSumOfExtensionByZeroUnits R M := by
+    {M : SheafOfModules.{w} R} (hM : (Stacks.SheafOfModules.IsFree M)) : IsSumOfExtensionByZeroUnits R M := by
   obtain ⟨I, ι, ⟨hc⟩⟩ := hM
   exact ⟨I, fun _ => T, ⟨Sigma.mapIso (fun _ =>
     Stacks.Sites.ExtensionByZero.extensionByZeroUnitIsoUnitOfTerminal J R T hT) ≪≫
@@ -87,7 +87,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
 /-- **Lower shriek along a final functor of sites carries free modules to free modules.** -/
 theorem isFree_lowerShriekModules_obj [f.Final] {M : SheafOfModules.{w} (inverseImageRing J K f O)}
-    (hM : M.IsFree) : ((lowerShriekModules J K f O).obj M).IsFree := by
+    (hM : (Stacks.SheafOfModules.IsFree M)) : (Stacks.SheafOfModules.IsFree ((lowerShriekModules J K f O).obj M)) := by
   obtain ⟨I, ι, ⟨hc⟩⟩ := hM
   exact Stacks.Sheaves.QcohTypeComparison.isFree_of_iso
     ((lowerShriekModules J K f O).mapIso
@@ -105,19 +105,19 @@ universe u w
 
 open Stacks.Cohomology.DerivedLowerShriek
 
-attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget_commRingCat
-  Stacks.hasSheafCompose_forget₂_commRingCat isContinuous_inclusion_topology
-  isCocontinuous_inclusion_topology hasSheafify_addCommGrpCat
-  wEqualsLocallyBijective_addCommGrpCat hasSheafify_fppf_addCommGrpCat
-  wEqualsLocallyBijective_fppf_addCommGrpCat hasSheafify_associatedTopology_ab
-  wEqualsLocallyBijective_fppfTopology_addCommGrpCat Stacks.essentiallySmall_over
+attribute [local instance] Stacks.AlgebraicGeometry.hasSheafCompose_forget_ringCat Stacks.AlgebraicGeometry.hasSheafCompose_forget_commRingCat
+  Stacks.hasSheafCompose_forget₂_commRingCat Stacks.AlgebraicGeometry.Stack.FlatFppf.isContinuous_inclusion_topology
+  Stacks.AlgebraicGeometry.Stack.FlatFppf.isCocontinuous_inclusion_topology Stacks.AlgebraicGeometry.Stack.FlatFppf.hasSheafify_addCommGrpCat
+  Stacks.AlgebraicGeometry.Stack.FlatFppf.wEqualsLocallyBijective_addCommGrpCat Stacks.AlgebraicGeometry.Stack.FlatFppf.hasSheafify_fppf_addCommGrpCat
+  Stacks.AlgebraicGeometry.Stack.FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat Stacks.AlgebraicGeometry.Stack.FlatFppf.hasSheafify_associatedTopology_ab
+  Stacks.AlgebraicGeometry.Stack.FlatFppf.wEqualsLocallyBijective_fppfTopology_addCommGrpCat Stacks.essentiallySmall_over
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- If `F → H[0]` is a quasi-isomorphism from a bounded above complex of free modules along which
 `Lg_!` is computed degreewise, then every `H^p(Lg_! H)` lies in a weak Serre class containing the
 free modules. -/
-private theorem prop_homology_totalLeftDerivedLowerShriek_of_quasiIso_isFree
+private theorem _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.prop_homology_totalLeftDerivedLowerShriek_of_quasiIso_isFree
     {C : Type (w + 1)} [Category.{w} C] {D : Type (w + 1)} [Category.{w} D]
     (J : GrothendieckTopology C) (K : GrothendieckTopology D) (f : C ⥤ D)
     [f.IsContinuous J K] (O : Sheaf K RingCat.{w}) [f.Final]
@@ -128,19 +128,19 @@ private theorem prop_homology_totalLeftDerivedLowerShriek_of_quasiIso_isFree
     [HasDerivedCategory (SheafOfModules.{w} O)]
     [(lowerShriekOnHomotopy J K f O ⋙ DerivedCategory.Qh).HasPointwiseLeftDerivedFunctor
       (sourceQuasiIso J K f O)]
-    (P : ObjectProperty (SheafOfModules.{w} O)) [P.IsWeakSerreClass]
-    (hP : ∀ M : SheafOfModules.{w} O, M.IsFree → P M)
+    (P : ObjectProperty (SheafOfModules.{w} O)) [(Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
+    (hP : ∀ M : SheafOfModules.{w} O, (Stacks.SheafOfModules.IsFree M) → P M)
     {H : SheafOfModules.{w} (inverseImageRing J K f O)}
     (F : CochainComplex (SheafOfModules.{w} (inverseImageRing J K f O)) ℤ)
-    (hfree : ∀ n, (F.X n).IsFree) (π : F ⟶ (CochainComplex.singleFunctor _ 0).obj H)
+    (hfree : ∀ n, (Stacks.SheafOfModules.IsFree (F.X n))) (π : F ⟶ (CochainComplex.singleFunctor _ 0).obj H)
     (hπ : QuasiIso π)
     [IsIso ((totalLeftDerivedLowerShriekCounit J K f O).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj F))] (p : ℤ) :
     P ((DerivedCategory.homologyFunctor _ p).obj
       ((totalLeftDerivedLowerShriek J K f O).obj ((DerivedCategory.singleFunctor _ 0).obj H))) := by
   let G := ((lowerShriekModules J K f O).mapHomologicalComplex (ComplexShape.up ℤ)).obj F
-  have hG : P (G.homology p) := P.prop_homology G p
-    (fun n => hP _ (isFree_lowerShriekModules_obj J K f O (hfree n)))
+  have hG : P (G.homology p) := (Stacks.CategoryTheory.ObjectProperty.prop_homology P G p
+    (fun n => hP _ (isFree_lowerShriekModules_obj J K f O (hfree n))))
   have : IsIso (DerivedCategory.Q.map π) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso (φ := π)).2 hπ
   let e₁ : DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj F) ≅
@@ -160,71 +160,71 @@ private theorem prop_homology_totalLeftDerivedLowerShriek_of_quasiIso_isFree
 
 section Derived
 
-variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
+variable (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
 
-attribute [local instance] abelianFppfModules abelianFlatFppfModules
-  AlgebraicGeometry.Stack.abelianFppfModules abelianFlatFppfModulesSpelling
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.FlatFppf.abelianFppfModules Stacks.AlgebraicGeometry.Stack.FlatFppf.abelianFlatFppfModules
+  Stacks.AlgebraicGeometry.Stack.abelianFppfModules Stacks.AlgebraicGeometry.Stack.FlatFppf.abelianFlatFppfModulesSpelling
 
 /-- **The cohomology of `Lg_!` of a module with a free resolution, over a flat-fppf site with a
 terminal object.** Let `T` be a terminal object of the flat-fppf site of `𝒳` whose image in `𝒳`
 is terminal, let `P` be a weak Serre class of `Mod(𝒪_𝒳)` containing the free modules, and let
 `F → H[0]` be a quasi-isomorphism from a bounded above complex of free modules. Then every
 `H^p(Lg_! H)` lies in `P`. -/
-theorem prop_homology_derivedModuleLowerShriek_of_quasiIso_isFree
-    {T : FlatFppf B S hS 𝒳} (hT : IsTerminal T)
-    (hT' : IsTerminal ((objectProperty B S hS 𝒳).ι.obj T))
-    (P : ObjectProperty (fppfModules B S hS 𝒳)) [P.IsWeakSerreClass]
-    (hP : ∀ F : fppfModules B S hS 𝒳, F.IsFree → P F)
-    (H : SheafOfModules.{u} (inverseImageRing (topology B S hS 𝒳) (fppfTopology B S hS 𝒳)
-      (objectProperty B S hS 𝒳).ι
-      (SmallModel.targetRing (fppfTopology B S hS 𝒳) (ambientStructureSheaf B S hS 𝒳))))
-    (F : CochainComplex (SheafOfModules.{u} (inverseImageRing (topology B S hS 𝒳)
-      (fppfTopology B S hS 𝒳) (objectProperty B S hS 𝒳).ι
-      (SmallModel.targetRing (fppfTopology B S hS 𝒳) (ambientStructureSheaf B S hS 𝒳)))) ℤ)
-    (hF : F.IsStrictlyLE 0) (hfree : ∀ n, (F.X n).IsFree)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.prop_homology_derivedModuleLowerShriek_of_quasiIso_isFree
+    {T : Stacks.AlgebraicGeometry.Stack.FlatFppf B S hS 𝒳} (hT : IsTerminal T)
+    (hT' : IsTerminal ((Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳).ι.obj T))
+    (P : ObjectProperty (Stacks.AlgebraicGeometry.Stack.fppfModules B S hS 𝒳)) [(Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
+    (hP : ∀ F : Stacks.AlgebraicGeometry.Stack.fppfModules B S hS 𝒳, (Stacks.SheafOfModules.IsFree F) → P F)
+    (H : SheafOfModules.{u} (inverseImageRing (Stacks.AlgebraicGeometry.Stack.FlatFppf.topology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳)
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳).ι
+      (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientStructureSheaf B S hS 𝒳))))
+    (F : CochainComplex (SheafOfModules.{u} (inverseImageRing (Stacks.AlgebraicGeometry.Stack.FlatFppf.topology B S hS 𝒳)
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳).ι
+      (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientStructureSheaf B S hS 𝒳)))) ℤ)
+    (hF : F.IsStrictlyLE 0) (hfree : ∀ n, (Stacks.SheafOfModules.IsFree (F.X n)))
     (π : F ⟶ (CochainComplex.singleFunctor _ 0).obj H) (hπ : QuasiIso π) (p : ℤ) :
-    letI := HasDerivedCategory.standard (flatFppfModules B S hS 𝒳)
-    letI := HasDerivedCategory.standard (fppfModules B S hS 𝒳)
+    letI := HasDerivedCategory.standard (Stacks.AlgebraicGeometry.Stack.FlatFppf.flatFppfModules B S hS 𝒳)
+    letI := HasDerivedCategory.standard (Stacks.AlgebraicGeometry.Stack.fppfModules B S hS 𝒳)
     P ((DerivedCategory.homologyFunctor _ p).obj
-      ((derivedModuleLowerShriek B S hS 𝒳).obj ((DerivedCategory.singleFunctor _ 0).obj H))) := by
-  let := HasDerivedCategory.standard (flatFppfModules B S hS 𝒳)
-  let := HasDerivedCategory.standard (fppfModules B S hS 𝒳)
-  let := HasDerivedCategory.standard (SheafOfModules.{u} (inverseImageRing (topology B S hS 𝒳)
-    (fppfTopology B S hS 𝒳) (objectProperty B S hS 𝒳).ι
-    (SmallModel.targetRing (fppfTopology B S hS 𝒳) (ambientStructureSheaf B S hS 𝒳))))
+      ((Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedModuleLowerShriek B S hS 𝒳).obj ((DerivedCategory.singleFunctor _ 0).obj H))) := by
+  let := HasDerivedCategory.standard (Stacks.AlgebraicGeometry.Stack.FlatFppf.flatFppfModules B S hS 𝒳)
+  let := HasDerivedCategory.standard (Stacks.AlgebraicGeometry.Stack.fppfModules B S hS 𝒳)
+  let := HasDerivedCategory.standard (SheafOfModules.{u} (inverseImageRing (Stacks.AlgebraicGeometry.Stack.FlatFppf.topology B S hS 𝒳)
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳).ι
+    (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientStructureSheaf B S hS 𝒳))))
   let := HasDerivedCategory.standard (SheafOfModules.{u}
-    (SmallModel.targetRing (fppfTopology B S hS 𝒳) (ambientStructureSheaf B S hS 𝒳)))
-  have := Functor.final_of_isTerminal_obj _ hT hT'
-  have hiso := isIso_derivedModuleLowerShriekComparison_app B S hS 𝒳 F
+    (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientStructureSheaf B S hS 𝒳)))
+  have := Stacks.CategoryTheory.Functor.final_of_isTerminal_obj _ hT hT'
+  have hiso := Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_derivedModuleLowerShriekComparison_app B S hS 𝒳 F
     (fun n => isSumOfExtensionByZeroUnits_of_isFree.{u} _ hT (hfree n))
-  have : ObjectProperty.IsWeakSerreClass (C := SheafOfModules.{u} (SmallModel.targetRing
-    (fppfTopology B S hS 𝒳) (ambientStructureSheaf B S hS 𝒳))) P := ‹_›
-  exact prop_homology_totalLeftDerivedLowerShriek_of_quasiIso_isFree _
-    (fppfTopology B S hS 𝒳) _
-    (SmallModel.targetRing (fppfTopology B S hS 𝒳) (ambientStructureSheaf B S hS 𝒳))
+  have : Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (C := SheafOfModules.{u} (SmallModel.targetRing
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientStructureSheaf B S hS 𝒳))) P := ‹_›
+  exact Stacks.AlgebraicGeometry.Stack.FlatFppf.prop_homology_totalLeftDerivedLowerShriek_of_quasiIso_isFree _
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳) _
+    (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientStructureSheaf B S hS 𝒳))
     P hP F hfree π hπ p
 
 /-- **The affine step of Stacks 07B3 (2).** Let `U` be an affine scheme and `H` a sheaf of modules
 with a global presentation on the flat-fppf site of `(Sch/U)_{fppf}`. Then for every `p` the
 sheaf `H^p(Lg_! H)` lies in every weak Serre class `P` of `Mod(𝒪)` containing the free
 modules. -/
-theorem prop_homology_derivedModuleLowerShriek_schemeStack (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (P : ObjectProperty (fppfModules B S hS (schemeStack.{u, w} B S hS U)))
-    [@ObjectProperty.IsWeakSerreClass _ _ (AlgebraicGeometry.Stack.abelianFppfModules B S hS _) P]
-    (hP : ∀ F : fppfModules B S hS (schemeStack.{u, w} B S hS U), F.IsFree → P F)
-    (H : flatFppfModules B S hS (schemeStack.{u, w} B S hS U))
-    (hH : H.IsPresentedByGlobalSections) (p : ℤ) :
-    letI := AlgebraicGeometry.Stack.abelianFppfModules B S hS (schemeStack.{u, w} B S hS U)
-    letI := abelianFlatFppfModulesSpelling B S hS (schemeStack.{u, w} B S hS U)
-    letI := HasDerivedCategory.standard (flatFppfModules B S hS (schemeStack.{u, w} B S hS U))
-    letI := HasDerivedCategory.standard (fppfModules B S hS (schemeStack.{u, w} B S hS U))
+theorem _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.prop_homology_derivedModuleLowerShriek_schemeStack (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hU : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U))
+    (P : ObjectProperty (Stacks.AlgebraicGeometry.Stack.fppfModules B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)))
+    [@Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass _ _ (Stacks.AlgebraicGeometry.Stack.abelianFppfModules B S hS _) P]
+    (hP : ∀ F : Stacks.AlgebraicGeometry.Stack.fppfModules B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U), (Stacks.SheafOfModules.IsFree F) → P F)
+    (H : Stacks.AlgebraicGeometry.Stack.FlatFppf.flatFppfModules B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U))
+    (hH : (Stacks.SheafOfModules.IsPresentedByGlobalSections H)) (p : ℤ) :
+    letI := Stacks.AlgebraicGeometry.Stack.abelianFppfModules B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)
+    letI := Stacks.AlgebraicGeometry.Stack.FlatFppf.abelianFlatFppfModulesSpelling B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)
+    letI := HasDerivedCategory.standard (Stacks.AlgebraicGeometry.Stack.FlatFppf.flatFppfModules B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U))
+    letI := HasDerivedCategory.standard (Stacks.AlgebraicGeometry.Stack.fppfModules B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U))
     P ((DerivedCategory.homologyFunctor _ p).obj
-      ((derivedModuleLowerShriek B S hS (schemeStack.{u, w} B S hS U)).obj
+      ((Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedModuleLowerShriek B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)).obj
         ((DerivedCategory.singleFunctor _ 0).obj H))) := by
-  obtain ⟨F, π, hF, hπ, hfree⟩ := exists_quasiIso_isFree_schemeStack.{u, w} B S hS U hU H hH
-  exact prop_homology_derivedModuleLowerShriek_of_quasiIso_isFree B S hS _
-    (isTerminalFlatObjectSchemeStackId.{u, w} B S hS U) Over.mkIdTerminal P hP H F hF hfree π hπ p
+  obtain ⟨F, π, hF, hπ, hfree⟩ := Stacks.AlgebraicGeometry.Stack.FlatFppf.exists_quasiIso_isFree_schemeStack.{u, w} B S hS U hU H hH
+  exact Stacks.AlgebraicGeometry.Stack.FlatFppf.prop_homology_derivedModuleLowerShriek_of_quasiIso_isFree B S hS _
+    (Stacks.AlgebraicGeometry.Stack.isTerminalFlatObjectSchemeStackId.{u, w} B S hS U) Over.mkIdTerminal P hP H F hF hfree π hπ p
 
 end Derived
 
@@ -236,133 +236,133 @@ universe u w
 
 open Stacks.Cohomology.DerivedLowerShriek
 
-attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.LisseEtale.isContinuous_inclusion' Stacks.AlgebraicGeometry.Stack.LisseEtale.isCocontinuous_inclusion'
   Stacks.hasSheafCompose_forget₂_commRingCat Stacks.essentiallySmall_over
-  preservesCoveringPullbacks_inclusion
+  Stacks.AlgebraicGeometry.Stack.LisseEtale.preservesCoveringPullbacks_inclusion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Derived
 
-variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
+variable (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
 
-attribute [local instance] abelianEtaleModules abelianLisseEtaleModules
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.LisseEtale.abelianEtaleModules Stacks.AlgebraicGeometry.Stack.LisseEtale.abelianLisseEtaleModules
 
 /-- **The cohomology of `Lg_!` of a module with a free resolution, over a lisse-étale site with a
 terminal object.** Let `T` be a terminal object of the lisse-étale site of `𝒳` whose image in
 `𝒳` is terminal, let `P` be a weak Serre class of `Mod(𝒳_étale, 𝒪_𝒳)` containing the free
 modules, and let `F → H[0]` be a quasi-isomorphism from a bounded above complex of free modules.
 Then every `H^p(Lg_! H)` lies in `P`. -/
-theorem prop_homology_derivedModuleLowerShriek_of_quasiIso_isFree
-    {T : (smoothObject.{u, w} B S hS 𝒳).FullSubcategory} (hT : IsTerminal T)
-    (hT' : IsTerminal ((smoothObject.{u, w} B S hS 𝒳).ι.obj T))
+theorem _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.prop_homology_derivedModuleLowerShriek_of_quasiIso_isFree
+    {T : (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳).FullSubcategory} (hT : IsTerminal T)
+    (hT' : IsTerminal ((Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳).ι.obj T))
     (P : ObjectProperty (SheafOfModules.{u}
-      (SmallModel.targetRing (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
-        (associatedRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (etaleTopology B)
-          (etaleTopology_le_topology B)).O))) [P.IsWeakSerreClass]
-    (hP : ∀ F, SheafOfModules.IsFree F → P F)
-    (H : SheafOfModules.{u} (inverseImageRing (subsiteTopology B S hS 𝒳.val.val.p
-      (etaleTopology B) (smoothObject.{u, w} B S hS 𝒳))
-      (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) (smoothObject.{u, w} B S hS 𝒳).ι
-      (SmallModel.targetRing (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
-        (associatedRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (etaleTopology B)
-          (etaleTopology_le_topology B)).O)))
-    (F : CochainComplex (SheafOfModules.{u} (inverseImageRing (subsiteTopology B S hS
-      𝒳.val.val.p (etaleTopology B) (smoothObject.{u, w} B S hS 𝒳))
-      (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) (smoothObject.{u, w} B S hS 𝒳).ι
-      (SmallModel.targetRing (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
-        (associatedRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (etaleTopology B)
-          (etaleTopology_le_topology B)).O))) ℤ)
-    (hF : F.IsStrictlyLE 0) (hfree : ∀ n, (F.X n).IsFree)
+      (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B))
+        (Stacks.AlgebraicGeometry.Stack.associatedRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (Stacks.AlgebraicGeometry.etaleTopology B)
+          (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).O))) [(Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
+    (hP : ∀ F, Stacks.SheafOfModules.IsFree F → P F)
+    (H : SheafOfModules.{u} (inverseImageRing (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒳.val.val.p
+      (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳))
+      (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B)) (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳).ι
+      (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B))
+        (Stacks.AlgebraicGeometry.Stack.associatedRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (Stacks.AlgebraicGeometry.etaleTopology B)
+          (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).O)))
+    (F : CochainComplex (SheafOfModules.{u} (inverseImageRing (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS
+      𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳))
+      (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B)) (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳).ι
+      (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B))
+        (Stacks.AlgebraicGeometry.Stack.associatedRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (Stacks.AlgebraicGeometry.etaleTopology B)
+          (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).O))) ℤ)
+    (hF : F.IsStrictlyLE 0) (hfree : ∀ n, (Stacks.SheafOfModules.IsFree (F.X n)))
     (π : F ⟶ (CochainComplex.singleFunctor _ 0).obj H) (hπ : QuasiIso π) (p : ℤ) :
     letI := HasDerivedCategory.standard (SheafOfModules.{u} (inverseImageRing
-        (subsiteTopology B S hS 𝒳.val.val.p (etaleTopology B) (smoothObject.{u, w} B S hS 𝒳))
-        (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) (smoothObject.{u, w} B S hS 𝒳).ι
-        (SmallModel.targetRing (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
-          (associatedRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (etaleTopology B)
-            (etaleTopology_le_topology B)).O)))
+        (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳))
+        (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B)) (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳).ι
+        (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B))
+          (Stacks.AlgebraicGeometry.Stack.associatedRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (Stacks.AlgebraicGeometry.etaleTopology B)
+            (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).O)))
     letI := HasDerivedCategory.standard (SheafOfModules.{u}
-        (SmallModel.targetRing (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
-          (associatedRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (etaleTopology B)
-            (etaleTopology_le_topology B)).O))
+        (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B))
+          (Stacks.AlgebraicGeometry.Stack.associatedRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (Stacks.AlgebraicGeometry.etaleTopology B)
+            (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).O))
     P ((DerivedCategory.homologyFunctor _ p).obj
-      ((derivedModuleLowerShriek B S hS 𝒳).obj ((DerivedCategory.singleFunctor _ 0).obj H))) := by
+      ((Stacks.AlgebraicGeometry.Stack.LisseEtale.derivedModuleLowerShriek B S hS 𝒳).obj ((DerivedCategory.singleFunctor _ 0).obj H))) := by
   let := HasDerivedCategory.standard (SheafOfModules.{u} (inverseImageRing
-      (subsiteTopology B S hS 𝒳.val.val.p (etaleTopology B) (smoothObject.{u, w} B S hS 𝒳))
-      (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) (smoothObject.{u, w} B S hS 𝒳).ι
-      (SmallModel.targetRing (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
-        (associatedRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (etaleTopology B)
-          (etaleTopology_le_topology B)).O)))
+      (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳))
+      (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B)) (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳).ι
+      (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B))
+        (Stacks.AlgebraicGeometry.Stack.associatedRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (Stacks.AlgebraicGeometry.etaleTopology B)
+          (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).O)))
   let := HasDerivedCategory.standard (SheafOfModules.{u}
-      (SmallModel.targetRing (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
-        (associatedRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (etaleTopology B)
-          (etaleTopology_le_topology B)).O))
-  have := Functor.final_of_isTerminal_obj _ hT hT'
-  have hiso := isIso_derivedModuleLowerShriekComparison_app B S hS 𝒳 F
+      (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B))
+        (Stacks.AlgebraicGeometry.Stack.associatedRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (Stacks.AlgebraicGeometry.etaleTopology B)
+          (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).O))
+  have := Stacks.CategoryTheory.Functor.final_of_isTerminal_obj _ hT hT'
+  have hiso := Stacks.AlgebraicGeometry.Stack.LisseEtale.isIso_derivedModuleLowerShriekComparison_app B S hS 𝒳 F
     (fun n => isSumOfExtensionByZeroUnits_of_isFree.{u} _ hT (hfree n))
-  exact FlatFppf.prop_homology_totalLeftDerivedLowerShriek_of_quasiIso_isFree _
-    (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) _
-    (SmallModel.targetRing (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
-      (associatedRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (etaleTopology B)
-        (etaleTopology_le_topology B)).O) P hP F hfree π hπ p
+  exact Stacks.AlgebraicGeometry.Stack.FlatFppf.prop_homology_totalLeftDerivedLowerShriek_of_quasiIso_isFree _
+    (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B)) _
+    (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B))
+      (Stacks.AlgebraicGeometry.Stack.associatedRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).O) P hP F hfree π hπ p
 
 /-- The inclusion of the lisse-étale site of the stack of a scheme is continuous. -/
-local instance isContinuous_inclusion_schemeStack (U : BigFppfOver B S hS) :
-    (smoothObject.{u, w} B S hS (schemeStack.{u, w} B S hS U)).ι.IsContinuous
-      (subsiteTopology B S hS (schemeStack.{u, w} B S hS U).val.val.p (etaleTopology B)
-        (smoothObject.{u, w} B S hS (schemeStack.{u, w} B S hS U)))
-      (associatedTopology B S hS (schemeStack.{u, w} B S hS U).val.val.p (etaleTopology B)) :=
-  isContinuous_inclusion'.{u, w} B S hS _
+local instance _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.isContinuous_inclusion_schemeStack (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)).ι.IsContinuous
+      (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.val.p (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)))
+      (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.val.p (Stacks.AlgebraicGeometry.etaleTopology B)) :=
+  Stacks.AlgebraicGeometry.Stack.LisseEtale.isContinuous_inclusion'.{u, w} B S hS _
 
 /-- **The affine step of Stacks 07B3 (1).** Let `U` be an affine scheme and `H` a sheaf of
 modules with a global presentation on the lisse-étale site of `(Sch/U)_{fppf}`. Then for every
 `p` the sheaf `H^p(Lg_! H)` lies in every weak Serre class `P` of `Mod((Sch/U)_étale, 𝒪)`
 containing the free modules. -/
-theorem prop_homology_derivedModuleLowerShriek_schemeStack (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+theorem _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.prop_homology_derivedModuleLowerShriek_schemeStack (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hU : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U))
     (P : ObjectProperty (SheafOfModules.{u}
-      (SmallModel.targetRing (associatedTopology B S hS
-        (schemeStack.{u, w} B S hS U).val.val.p (etaleTopology B))
-        (associatedRingedTopos B S hS (schemeStack.{u, w} B S hS U).val.val.p
-          (schemeStack.{u, w} B S hS U).val.isFiberedInGroupoids (etaleTopology B)
-          (etaleTopology_le_topology B)).O)))
-    [@ObjectProperty.IsWeakSerreClass _ _ (abelianEtaleModules B S hS _) P]
-    (hP : ∀ F, SheafOfModules.IsFree F → P F)
-    (H : SheafOfModules.{u} (inverseImageRing (subsiteTopology B S hS
-      (schemeStack.{u, w} B S hS U).val.val.p (etaleTopology B)
-      (smoothObject.{u, w} B S hS (schemeStack.{u, w} B S hS U)))
-      (associatedTopology B S hS (schemeStack.{u, w} B S hS U).val.val.p (etaleTopology B))
-      (smoothObject.{u, w} B S hS (schemeStack.{u, w} B S hS U)).ι
-      (SmallModel.targetRing (associatedTopology B S hS
-        (schemeStack.{u, w} B S hS U).val.val.p (etaleTopology B))
-        (associatedRingedTopos B S hS (schemeStack.{u, w} B S hS U).val.val.p
-          (schemeStack.{u, w} B S hS U).val.isFiberedInGroupoids (etaleTopology B)
-          (etaleTopology_le_topology B)).O)))
-    (hH : H.IsPresentedByGlobalSections) (p : ℤ) :
-    letI := abelianEtaleModules B S hS (schemeStack.{u, w} B S hS U)
-    letI := abelianLisseEtaleModules B S hS (schemeStack.{u, w} B S hS U)
+      (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS
+        (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.val.p (Stacks.AlgebraicGeometry.etaleTopology B))
+        (Stacks.AlgebraicGeometry.Stack.associatedRingedTopos B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.val.p
+          (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.isFiberedInGroupoids (Stacks.AlgebraicGeometry.etaleTopology B)
+          (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).O)))
+    [@Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass _ _ (Stacks.AlgebraicGeometry.Stack.LisseEtale.abelianEtaleModules B S hS _) P]
+    (hP : ∀ F, Stacks.SheafOfModules.IsFree F → P F)
+    (H : SheafOfModules.{u} (inverseImageRing (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS
+      (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.val.p (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)))
+      (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.val.p (Stacks.AlgebraicGeometry.etaleTopology B))
+      (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)).ι
+      (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS
+        (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.val.p (Stacks.AlgebraicGeometry.etaleTopology B))
+        (Stacks.AlgebraicGeometry.Stack.associatedRingedTopos B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.val.p
+          (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.isFiberedInGroupoids (Stacks.AlgebraicGeometry.etaleTopology B)
+          (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).O)))
+    (hH : (Stacks.SheafOfModules.IsPresentedByGlobalSections H)) (p : ℤ) :
+    letI := Stacks.AlgebraicGeometry.Stack.LisseEtale.abelianEtaleModules B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)
+    letI := Stacks.AlgebraicGeometry.Stack.LisseEtale.abelianLisseEtaleModules B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)
     letI := HasDerivedCategory.standard (SheafOfModules.{u} (inverseImageRing
-        (subsiteTopology B S hS (schemeStack.{u, w} B S hS U).val.val.p
-          (etaleTopology B) (smoothObject.{u, w} B S hS (schemeStack.{u, w} B S hS U)))
-        (associatedTopology B S hS (schemeStack.{u, w} B S hS U).val.val.p (etaleTopology B))
-        (smoothObject.{u, w} B S hS (schemeStack.{u, w} B S hS U)).ι
-        (SmallModel.targetRing (associatedTopology B S hS
-            (schemeStack.{u, w} B S hS U).val.val.p (etaleTopology B))
-          (associatedRingedTopos B S hS (schemeStack.{u, w} B S hS U).val.val.p
-            (schemeStack.{u, w} B S hS U).val.isFiberedInGroupoids (etaleTopology B)
-            (etaleTopology_le_topology B)).O)))
+        (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.val.p
+          (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)))
+        (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.val.p (Stacks.AlgebraicGeometry.etaleTopology B))
+        (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)).ι
+        (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS
+            (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.val.p (Stacks.AlgebraicGeometry.etaleTopology B))
+          (Stacks.AlgebraicGeometry.Stack.associatedRingedTopos B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.val.p
+            (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.isFiberedInGroupoids (Stacks.AlgebraicGeometry.etaleTopology B)
+            (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).O)))
     letI := HasDerivedCategory.standard (SheafOfModules.{u}
-        (SmallModel.targetRing (associatedTopology B S hS
-            (schemeStack.{u, w} B S hS U).val.val.p (etaleTopology B))
-          (associatedRingedTopos B S hS (schemeStack.{u, w} B S hS U).val.val.p
-            (schemeStack.{u, w} B S hS U).val.isFiberedInGroupoids (etaleTopology B)
-            (etaleTopology_le_topology B)).O))
+        (SmallModel.targetRing (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS
+            (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.val.p (Stacks.AlgebraicGeometry.etaleTopology B))
+          (Stacks.AlgebraicGeometry.Stack.associatedRingedTopos B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.val.p
+            (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.isFiberedInGroupoids (Stacks.AlgebraicGeometry.etaleTopology B)
+            (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).O))
     P ((DerivedCategory.homologyFunctor _ p).obj
-      ((derivedModuleLowerShriek B S hS (schemeStack.{u, w} B S hS U)).obj
+      ((Stacks.AlgebraicGeometry.Stack.LisseEtale.derivedModuleLowerShriek B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)).obj
         ((DerivedCategory.singleFunctor _ 0).obj H))) := by
-  obtain ⟨F, π, hF, hπ, hfree⟩ := exists_quasiIso_isFree_schemeStack.{u, w} B S hS U hU H hH
-  exact prop_homology_derivedModuleLowerShriek_of_quasiIso_isFree B S hS _
-    (isTerminalSmoothObjectSchemeStackId.{u, w} B S hS U) Over.mkIdTerminal P hP H F hF hfree π
+  obtain ⟨F, π, hF, hπ, hfree⟩ := Stacks.AlgebraicGeometry.Stack.LisseEtale.exists_quasiIso_isFree_schemeStack.{u, w} B S hS U hU H hH
+  exact Stacks.AlgebraicGeometry.Stack.LisseEtale.prop_homology_derivedModuleLowerShriek_of_quasiIso_isFree B S hS _
+    (Stacks.AlgebraicGeometry.Stack.isTerminalSmoothObjectSchemeStackId.{u, w} B S hS U) Over.mkIdTerminal P hP H F hF hfree π
     hπ p
 
 end Derived

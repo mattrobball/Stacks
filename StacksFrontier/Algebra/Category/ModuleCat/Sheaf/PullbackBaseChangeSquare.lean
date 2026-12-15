@@ -37,13 +37,13 @@ universe v₁ u₁ u v₂ u₂ v₃ u₃
 namespace CategoryTheory
 
 /-- If `f = g ≫ eqToHom h`, then `g = f ≫ eqToHom h.symm`. -/
-lemma eq_comp_eqToHom_symm {D : Type u₂} [Category.{v₂} D] {X Y Z : D} {f : X ⟶ Z} {g : X ⟶ Y}
+lemma _root_.Stacks.CategoryTheory.eq_comp_eqToHom_symm {D : Type u₂} [Category.{v₂} D] {X Y Z : D} {f : X ⟶ Z} {g : X ⟶ Y}
     (h : Y = Z) (hfg : f = g ≫ eqToHom h) : g = f ≫ eqToHom h.symm := by
   subst h
   simpa using hfg.symm
 
 /-- The image under `Φ` of `eqToHom h`, followed by an `eqToHom`, is an `eqToHom`. -/
-lemma Functor.map_eqToHom_comp_eqToHom_eq {D : Type u₂} [Category.{v₂} D] {E : Type u₃}
+lemma _root_.Stacks.CategoryTheory.Functor.map_eqToHom_comp_eqToHom_eq {D : Type u₂} [Category.{v₂} D] {E : Type u₃}
     [Category.{v₃} E] (Φ : D ⥤ E) {X Y : D} (h : X = Y) {Z : E} (h' : Φ.obj Y = Z)
     (h'' : Φ.obj X = Z) :
     Φ.map (eqToHom h) ≫ eqToHom h' = eqToHom h'' := by
@@ -51,7 +51,7 @@ lemma Functor.map_eqToHom_comp_eqToHom_eq {D : Type u₂} [Category.{v₂} D] {E
   rw [eqToHom_refl, CategoryTheory.Functor.map_id, Category.id_comp]
 
 /-- An `eqToHom` followed by the image under `Φ` of `eqToHom h'` is an `eqToHom`. -/
-lemma Functor.eqToHom_comp_map_eqToHom_eq {D : Type u₂} [Category.{v₂} D] {E : Type u₃}
+lemma _root_.Stacks.CategoryTheory.Functor.eqToHom_comp_map_eqToHom_eq {D : Type u₂} [Category.{v₂} D] {E : Type u₃}
     [Category.{v₃} E] (Φ : D ⥤ E) {W : E} {X Y : D} (h : W = Φ.obj X) (h' : X = Y)
     (h'' : W = Φ.obj Y) :
     eqToHom h ≫ Φ.map (eqToHom h') = eqToHom h'' := by
@@ -137,7 +137,7 @@ theorem unit_comp_map_sheafificationHomEquiv_comp :
           ((_root_.SheafOfModules.forget R' ⋙
             PresheafOfModules.restrictScalars α').obj
               ((_root_.SheafOfModules.pullback.{u} φ').obj G))) hδ.symm) := by
-  have s0 := eq_comp_eqToHom_symm _
+  have s0 := CategoryTheory.eq_comp_eqToHom_symm _
     (forget_map_pullbackPushforwardAdjunction_unit_app φ α ν hres G)
   have hA2' := forget_map_pullbackPushforwardAdjunction_unit_app φ' α' δ hres' G
   have hstep : (_root_.SheafOfModules.forget S).map
@@ -260,7 +260,7 @@ theorem toSheaf_map_comp_baseChangeTo_of_pushforward :
     refine Eq.trans (congrArg (fun q ↦ q ≫ (PresheafOfModules.restrictScalars ν).map
         (eqToHom (Functor.congr_obj hψres
           ((_root_.SheafOfModules.pullback.{u} φ').obj G)).symm))
-      (Functor.eqToHom_comp_map hres.symm t)) ?_
+      (CategoryTheory.Functor.eqToHom_comp_map hres.symm t)) ?_
     exact Category.assoc _ _ _
   · refine Eq.trans (CategoryTheory.Functor.map_comp
       (PresheafOfModules.toPresheaf R₀) _ _) ?_

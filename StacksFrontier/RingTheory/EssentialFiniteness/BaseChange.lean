@@ -23,14 +23,16 @@ of `M`, while finite presentation of `A` base changes to finite presentation of 
   `R → T`, read through `RingHom.toAlgebra`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 add_to_stacks 0AUF "(1)" RingHom.EssFiniteType.isStableUnderBaseChange
 add_to_ega "IV 1.3.9" RingHom.EssFiniteType.isStableUnderBaseChange
 
 namespace RingHom.EssentiallyOfFinitePresentation
+open scoped _root_.RingHom
 
 universe u v w
 
@@ -47,8 +49,8 @@ localization of `S ⊗[R] A` at the image of `M`
 (`Algebra.FinitePresentation.baseChange`). -/
 theorem baseChange_algebraMap {R : Type u} {S : Type v} {T : Type w}
     [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra R T]
-    (h : (algebraMap R T).EssentiallyOfFinitePresentation) :
-    (algebraMap S (S ⊗[R] T)).EssentiallyOfFinitePresentation := by
+    (h : (RingHom.EssentiallyOfFinitePresentation (algebraMap R T))) :
+    (RingHom.EssentiallyOfFinitePresentation (algebraMap S (S ⊗[R] T))) := by
   obtain ⟨A, instA, algRA, algAT, towerRAT, fpRA, M, locMT⟩ := h
   let := instA
   let := algRA
@@ -83,13 +85,14 @@ any other model of the base change. -/
 @[stacks 0AUF "(2)"]
 theorem baseChange {R : Type u} {S : Type v} {T : Type w}
     [CommRing R] [CommRing S] [CommRing T] [Algebra R S]
-    (f : R →+* T) (h : f.EssentiallyOfFinitePresentation) :
+    (f : R →+* T) (h : (RingHom.EssentiallyOfFinitePresentation f)) :
     letI := f.toAlgebra
     ((Algebra.TensorProduct.includeLeft (R := R) (S := S) (A := S) (B := T)).toRingHom)
-      |>.EssentiallyOfFinitePresentation := by
+      |>(RingHom.EssentiallyOfFinitePresentation (f := ·)) := by
   let : Algebra R T := f.toAlgebra
   exact baseChange_algebraMap (S := S) h
 
 end RingHom.EssentiallyOfFinitePresentation
 
 end
+end Stacks

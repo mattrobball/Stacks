@@ -82,13 +82,15 @@ immediate.
 * [Stacks Project, Tag 0AF6](https://stacks.math.columbia.edu/tag/0AF6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Generalities -/
 
@@ -194,9 +196,9 @@ theorem exists_overIso_of_leg {C : Type*} [Category C] [HasPullbacks C] {X X' U 
 the fibre product `X' ×_X U` with an isomorphism. -/
 theorem exists_isIso_eq_comp_of_isPullback {C : Type*} [Category C] [HasPullbacks C]
     {X X' U U' A : C} {ι : U ⟶ X} {ι' : U' ⟶ X'} {gU : U' ⟶ U} {q : X' ⟶ X}
-    (sq : IsPullback gU ι' ι q) (ℓ : A ⟶ U') (m : A ⟶ pullback q ι)
+    (sq : IsPullback gU ι' ι q) (ℓ : A ⟶ U') (m : A ⟶ Limits.pullback q ι)
     (h₁ : ℓ ≫ gU = m ≫ pullback.snd q ι) (h₂ : ℓ ≫ ι' = m ≫ pullback.fst q ι) :
-    ∃ e : pullback q ι ⟶ U', IsIso e ∧ ℓ = m ≫ e :=
+    ∃ e : Limits.pullback q ι ⟶ U', IsIso e ∧ ℓ = m ≫ e :=
   ⟨sq.flip.isoPullback.inv, inferInstance, sq.hom_ext
     (by rw [h₁, Category.assoc, sq.flip.isoPullback_inv_snd])
     (by rw [h₂, Category.assoc, sq.flip.isoPullback_inv_fst])⟩
@@ -204,7 +206,7 @@ theorem exists_isIso_eq_comp_of_isPullback {C : Type*} [Category C] [HasPullback
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullback_presheaf_FormalGlueingSpacesGraphBaseChange
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (Limits.functorCategoryHasLimitsOfShape :
@@ -212,11 +214,11 @@ local instance (priority := high) hasPullback_presheaf_FormalGlueingSpacesGraphB
 
 /-- Pullbacks in presheaves on `BigFppfOver B S hS`, given directly (see above). -/
 local instance (priority := high) hasPullbacks_presheaf_FormalGlueingSpacesGraphBaseChange
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The comparison `restrictionComparison D` commutes with the projections to the space being
 restricted. -/
@@ -303,7 +305,7 @@ theorem exists_isIso_overlap (D D' : FormalGlueingSituation B S hS) {q : D'.X �
     (restrictionComparison_hom_app_left_fst_fst D _) G.obj.hom ψl ψr hψw
   have : IsIso G.obj.hom := G.property.1
   have : IsIso G.obj.hom.left := Functor.map_isIso (Over.forget _) G.obj.hom
-  obtain ⟨m, hmdef, hmiso⟩ : ∃ m : pullback ℓU (D'.U.fromPreimage D'.f) ⟶ pullback ℓY D'.V.ι,
+  obtain ⟨m, hmdef, hmiso⟩ : ∃ m : Limits.pullback ℓU (D'.U.fromPreimage D'.f) ⟶ Limits.pullback ℓY D'.V.ι,
       m = big₁.isoPullback.hom ≫ G.obj.hom.left ≫ big₂.isoPullback.inv ∧ IsIso m :=
     ⟨_, rfl, inferInstance⟩
   have hm : m ≫ pullback.snd ℓY D'.V.ι = pullback.snd ℓU (D'.U.fromPreimage D'.f) := by
@@ -337,7 +339,7 @@ theorem exists_isIso_overlap (D D' : FormalGlueingSituation B S hS) {q : D'.X �
 immersion into `U'`, with the same components. -/
 private theorem exists_closedImmersion_leg {X X' U U' A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {ι : U ⟶ X} {ι' : U' ⟶ X'} {gU : U' ⟶ U} {q : X' ⟶ X} (sq : IsPullback gU ι' ι q)
-    (m : A ⟶ pullback q ι) (hm : IsClosedImmersion B S hS m) (a : A ⟶ U)
+    (m : A ⟶ Limits.pullback q ι) (hm : IsClosedImmersion B S hS m) (a : A ⟶ U)
     (ha : m ≫ pullback.snd q ι = a) :
     ∃ ℓ : A ⟶ U', ℓ ≫ gU = a ∧ ℓ ≫ ι' = m ≫ pullback.fst q ι ∧ IsClosedImmersion B S hS ℓ := by
   have : (closedImmersionPresheaf B S hS).RespectsIso :=
@@ -448,9 +450,9 @@ theorem closedSliceRealization_of_essSurj (D : FormalGlueingSituation B S hS)
   have hYsq := IsPullback.of_hasPullback D.f Qq.obj.hom
   obtain ⟨T', hT', θU, θY, hθU, hθY⟩ :=
     exists_iso_restrictionDiagram_of_closedLegs D (D.baseChangeAlong Qq.property Qq.obj.hom)
-      hYsq (Subfunctor.isPullback_mapOfEqPreimage D.U Qq.obj.hom hU)
-      (Subfunctor.isPullback_mapOfEqPreimage D.V (pullback.fst D.f Qq.obj.hom) hV)
-      (Subfunctor.mapOfEqPreimage_comm D.U hYsq hU hV)
+      hYsq (CategoryTheory.Subfunctor.isPullback_mapOfEqPreimage D.U Qq.obj.hom hU)
+      (CategoryTheory.Subfunctor.isPullback_mapOfEqPreimage D.V (pullback.fst D.f Qq.obj.hom) hV)
+      (CategoryTheory.Subfunctor.mapOfEqPreimage_comm D.U hYsq hU hV)
       (hess _) G ψ.hom.left ψ.hom.right ψ.hom.w hl hr
   have : Mono ψ.hom.right.left := mono_of_isClosedImmersion B S hS _ hr
   exact exists_iso_formalGlueingFunctor_of_legs D ψ T' hT' θU θY hθU hθY
@@ -481,3 +483,4 @@ theorem bijective_formalGlueingFunctor_map_of_essSurj (D : FormalGlueingSituatio
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

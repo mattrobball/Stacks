@@ -25,17 +25,19 @@ preserving solution of the contraction problem whose open part is the complement
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
 
 /-- **Artin's theorem with the diagonal from the bootstrap.** With the diagonal of `F` obtained
@@ -44,7 +46,7 @@ of `X'` or `W`, the axioms `[1]`, `[4]`, `[5]` give a limit preserving solution 
 the complement of `T`. -/
 theorem exists_solution_of_solutions
     (hG : ∀ s : S, IsFiniteTypePoint s → IsGRing (S.presheaf.stalk s))
-    (hsol : ∀ {V : Scheme.{u}} {hV : B.Contains V} (c' : ContractionSituation B V hV),
+    (hsol : ∀ {V : AlgebraicGeometry.Scheme.{u}} {hV : B.Contains V} (c' : ContractionSituation B V hV),
       (∀ v : V, IsFiniteTypePoint v → IsGRing (V.presheaf.stalk v)) →
       Space.IsSeparated B V hV (terminal.from c'.X') →
       FormalSpace.IsSeparatedMorphism B V hV (terminal.from c'.W) →
@@ -76,7 +78,7 @@ diagonal of the contraction functor of `c` is relatively representable, a soluti
 the complement of `T` exists when `c` has completion algebraization, and one exists when `X'` is
 separated. -/
 theorem separatednessRemark_of
-    (halgSep : ∀ {V : Scheme.{u}} {hV : B.Contains V} (c' : ContractionSituation B V hV),
+    (halgSep : ∀ {V : AlgebraicGeometry.Scheme.{u}} {hV : B.Contains V} (c' : ContractionSituation B V hV),
       Space.IsSeparated B V hV (terminal.from c'.X') → c'.HasCompletionAlgebraization)
     (hG : ∀ s : S, IsFiniteTypePoint s → IsGRing (S.presheaf.stalk s)) :
     (uliftYoneda.{u + 1} (C := LocallyNoetherianOver B S hS)).relativelyRepresentable
@@ -85,7 +87,7 @@ theorem separatednessRemark_of
         (s : Solution c X), Set.range (Space.pointsMap B S hS s.U.toFunctor s.U.ι) = s.Tᶜ) ∧
       (Space.IsSeparated B S hS (terminal.from c.X') → ∃ (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
         (s : Solution c X), Set.range (Space.pointsMap B S hS s.U.toFunctor s.U.ι) = s.Tᶜ) := by
-  have hsol : ∀ {V : Scheme.{u}} {hV : B.Contains V} (c' : ContractionSituation B V hV),
+  have hsol : ∀ {V : AlgebraicGeometry.Scheme.{u}} {hV : B.Contains V} (c' : ContractionSituation B V hV),
       (∀ v : V, IsFiniteTypePoint v → IsGRing (V.presheaf.stalk v)) →
       Space.IsSeparated B V hV (terminal.from c'.X') →
       FormalSpace.IsSeparatedMorphism B V hV (terminal.from c'.W) →
@@ -108,3 +110,4 @@ theorem separatednessRemark_of
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

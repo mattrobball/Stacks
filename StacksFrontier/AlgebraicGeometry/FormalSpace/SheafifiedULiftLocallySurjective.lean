@@ -59,13 +59,15 @@ second factor.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The sheafification unit of the universe lift of a presheaf of `Type u`, read as a morphism
 into `AlgebraicGeometry.Space.sheafifiedULift`. -/
@@ -136,3 +138,4 @@ theorem isLocallySurjective_sigmaDesc_sheafifiedULiftMap
     exact whiskerRight_comp_toSheafifiedULift B S hS (f i)
 
 end AlgebraicGeometry.Space
+end Stacks

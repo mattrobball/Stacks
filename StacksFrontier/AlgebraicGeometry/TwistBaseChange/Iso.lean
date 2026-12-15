@@ -120,16 +120,16 @@ variable {A B : Type u} {σ : Type w} {τ : Type w'}
 typed as a morphism of `𝒪`-modules on the scheme `Proj 𝒜`. -/
 @[ega "II 8.12.4" "special case"]
 public abbrev adjointTwistMap (n : ℤ) :
-    Scheme.Modules.Hom (X := AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 n)
+    Scheme.Modules.Hom (X := AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
       ((Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).obj
-        ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n))) :=
+        ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))) :=
   twistPushforwardMap 𝒜 ℬ ψ n
 
 /-- The comparison map on the `n`-th twist, transported from the pullback to the restriction
 along the open immersion `mapHom`. -/
 public def restrictTwistMap (n : ℤ) :
-    (Scheme.Modules.restrictFunctor (mapHom 𝒜 ℬ ψ)).obj (twistingSheaf 𝒜 n) ⟶
-      (Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n) :=
+    (Scheme.Modules.restrictFunctor (mapHom 𝒜 ℬ ψ)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ⟶
+      (Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) :=
   ((Scheme.Modules.restrictAdjunction (mapHom 𝒜 ℬ ψ)).homEquiv _ _).symm
     (adjointTwistMap 𝒜 ℬ ψ n)
 
@@ -140,19 +140,19 @@ public theorem restrictTwistMap_app (n : ℤ) (V : (mapDomain 𝒜 ℬ ψ).toSch
     (restrictTwistMap 𝒜 ℬ ψ n).app V =
       (adjointTwistMap 𝒜 ℬ ψ n).app (mapHom 𝒜 ℬ ψ ''ᵁ V) ≫
         ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj
-          (twistingSheaf ℬ n)).presheaf.map
+          (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)).presheaf.map
             (eqToHom ((mapHom 𝒜 ℬ ψ).preimage_image_eq V).symm).op := by
   have h : restrictTwistMap 𝒜 ℬ ψ n =
       (Scheme.Modules.restrictFunctor (mapHom 𝒜 ℬ ψ)).map (adjointTwistMap 𝒜 ℬ ψ n) ≫
         (Scheme.Modules.restrictAdjunction (mapHom 𝒜 ℬ ψ)).counit.app
-          ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n)) :=
+          ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) :=
     Adjunction.homEquiv_counit _ _ _ _
   rw [h, Scheme.Modules.Hom.comp_app, Scheme.Modules.restrictAdjunction_counit_app_app]
   rfl
 
 /-- The pointwise formula for the restricted comparison map on sections. -/
 public theorem restrictTwistMap_app_val (n : ℤ) (V : (mapDomain 𝒜 ℬ ψ).toScheme.Opens)
-    (s : (twistingSheaf 𝒜 n).val.obj (.op (mapHom 𝒜 ℬ ψ ''ᵁ V)))
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (.op (mapHom 𝒜 ℬ ψ ''ᵁ V)))
     (w : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ V)) :
     (((restrictTwistMap 𝒜 ℬ ψ n).app V) s).val w =
       twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ w)
@@ -226,12 +226,12 @@ public theorem epi_restrictTwistMap (hlift : FractionLift 𝒜 ℬ ψ) (n : ℤ)
   obtain ⟨U, hU⟩ := exists_preimage_opens_of_isInducing (mapHom 𝒜 ℬ ψ) hind V
   subst hU
   obtain ⟨V₁, hV₁U, hyV₁, s, hs⟩ := exists_fractionSection_eq 𝒜 ℬ ψ hlift hind n U
-    (show (twistingSheaf ℬ n).val.obj
+    (show (ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val.obj
       (.op ((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) from t) y hy
   have himg : mapHom 𝒜 ℬ ψ ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ V₁) ≤ V₁ :=
     (mapHom 𝒜 ℬ ψ).image_preimage_le V₁
   refine ⟨mapHom 𝒜 ℬ ψ ⁻¹ᵁ V₁, fun p hp => hV₁U hp,
-    ⟨(twistingSheaf 𝒜 n).val.presheaf.map (homOfLE himg).op s, ?_⟩, hyV₁⟩
+    ⟨(ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.presheaf.map (homOfLE himg).op s, ?_⟩, hyV₁⟩
   refine Subtype.ext (funext fun w => ?_)
   exact Eq.trans (restrictTwistMap_app_val 𝒜 ℬ ψ n (mapHom 𝒜 ℬ ψ ⁻¹ᵁ V₁) _ w) (hs w _)
 
@@ -259,7 +259,7 @@ public theorem isIso_twistMap_of_inputs
     (Scheme.Modules.pullbackPushforwardAdjunction (mapHom 𝒜 ℬ ψ)) (adjointTwistMap 𝒜 ℬ ψ n)
     (isIso_restrictTwistMap 𝒜 ℬ ψ hfib hlift n)
   have h5 : IsIso ((Scheme.Modules.restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι).hom.app
-      (twistingSheaf ℬ n)) := NatIso.isIso_app_of_isIso _ _
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) := NatIso.isIso_app_of_isIso _ _
   rw [twistMap]
   infer_instance
 

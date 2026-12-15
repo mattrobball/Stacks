@@ -438,7 +438,7 @@ point of the base, phrased as a point whose image specializes to every point of 
 def GenericDecompositionHolds (C : ChowSituation.{u}) (r : ℕ) (k : ℤ) : Prop :=
   ∀ {A B : Scheme.{u}} (sA : A ⟶ C.S) [LocallyOfFiniteType sA] (sB : B ⟶ C.S)
     [LocallyOfFiniteType sB] (q : A ⟶ B) [LocallyOfFiniteType q] [Flat q] (hq : q ≫ sB = sA)
-    (hr : AlgebraicGeometry.RelativeDimension q r), IsAffineSpaceBundle q r → IsIntegral B →
+    (hr : AlgebraicGeometry.RelativeDimension q r), IsAffineSpaceBundle q r → AlgebraicGeometry.IsIntegral B →
     ∀ w : A, relativeDimension C.dimensionFunction sA w = k + (r : ℤ) →
       (∀ b : B, q.base w ⤳ b) → HasGenericDecomposition C sA sB q hq r hr k w
 

@@ -67,7 +67,7 @@ term free the elaborator may choose it by reducing the inverse image functor and
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open Stacks.RingedSpace PresheafOfModules RingedSpaceModuleAdjunction
+open Stacks.RingedSpace PresheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 open Stacks.AlgebraicGeometry.ProjMapCard Stacks.AlgebraicGeometry.ProjTwistCompare
@@ -91,27 +91,27 @@ variable {S : Scheme.{u}} (A : SheafGradedAlgebra S) (U V : S.Opens) (h : U ≤ 
 /-- Equal pairs of comparison maps give equal tensor-then-multiply composites. -/
 private theorem tensorMap_comp_twistMultiplicationMap_congr
     {a a' : (Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-      (twistingSheaf (A.grading V) n) ⟶ twistingSheaf (A.grading U) n}
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n) ⟶ ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n}
     {b b' : (Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-      (twistingSheaf (A.grading V) m) ⟶ twistingSheaf (A.grading U) m}
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) m) ⟶ ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) m}
     (ha : a = a') (hb : b = b') :
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨(AlgebraicGeometry.Proj (A.grading U)).toRingedSpace.presheaf,
             (AlgebraicGeometry.Proj (A.grading U)).toRingedSpace.IsSheaf⟩)).map
           (X := ((Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-            (twistingSheaf (A.grading V) n),
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n),
             (Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-              (twistingSheaf (A.grading V) m)))
-          (Y := (twistingSheaf (A.grading U) n, twistingSheaf (A.grading U) m))
+              (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) m)))
+          (Y := (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n, ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) m))
           ((a, b) : (_, _) ⟶ (_, _))) ≫ twistMultiplicationMap (A.grading U) n m =
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨(AlgebraicGeometry.Proj (A.grading U)).toRingedSpace.presheaf,
             (AlgebraicGeometry.Proj (A.grading U)).toRingedSpace.IsSheaf⟩)).map
           (X := ((Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-            (twistingSheaf (A.grading V) n),
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n),
             (Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-              (twistingSheaf (A.grading V) m)))
-          (Y := (twistingSheaf (A.grading U) n, twistingSheaf (A.grading U) m))
+              (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) m)))
+          (Y := (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n, ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) m))
           ((a', b') : (_, _) ⟶ (_, _))) ≫ twistMultiplicationMap (A.grading U) n m := by
   subst ha hb
   rfl
@@ -140,10 +140,10 @@ public theorem projInclusionTwistMap_preserves_products :
           ⟨(((AlgebraicGeometry.Proj (A.grading U)).toRingedSpace)).presheaf,
             (((AlgebraicGeometry.Proj (A.grading U)).toRingedSpace)).IsSheaf⟩)).map
           (X := ((Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-            (twistingSheaf (A.grading V) n),
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n),
             (Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-              (twistingSheaf (A.grading V) m)))
-          (Y := (twistingSheaf (A.grading U) n, twistingSheaf (A.grading U) m))
+              (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) m)))
+          (Y := (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n, ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) m))
           (((ProjInclusionTwist.projInclusionTwistMap A U V h hU hV n),
             (ProjInclusionTwist.projInclusionTwistMap A U V h hU hV m)) :
               (_, _) ⟶ (_, _))) ≫
@@ -183,10 +183,10 @@ public theorem projInclusionTwistIso_preserves_products :
           ⟨(((AlgebraicGeometry.Proj (A.grading U)).toRingedSpace)).presheaf,
             (((AlgebraicGeometry.Proj (A.grading U)).toRingedSpace)).IsSheaf⟩)).map
           (X := ((Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-            (twistingSheaf (A.grading V) n),
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n),
             (Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-              (twistingSheaf (A.grading V) m)))
-          (Y := (twistingSheaf (A.grading U) n, twistingSheaf (A.grading U) m))
+              (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) m)))
+          (Y := (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n, ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) m))
           (((projInclusionTwistIso A U V h hU hV n).hom,
             (projInclusionTwistIso A U V h hU hV m).hom) : (_, _) ⟶ (_, _))) ≫
         twistMultiplicationMap (A.grading U) n m :=
@@ -217,10 +217,10 @@ example (A : SheafGradedAlgebra S) (U V : S.Opens) (h : U ≤ V) (hU : IsAffineO
           ⟨(((AlgebraicGeometry.Proj (A.grading U)).toRingedSpace)).presheaf,
             (((AlgebraicGeometry.Proj (A.grading U)).toRingedSpace)).IsSheaf⟩)).map
           (X := ((Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-            (twistingSheaf (A.grading V) n),
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n),
             (Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-              (twistingSheaf (A.grading V) m)))
-          (Y := (twistingSheaf (A.grading U) n, twistingSheaf (A.grading U) m))
+              (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) m)))
+          (Y := (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n, ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) m))
           (((@asIso _ _ _ _ _ (isIso_projInclusionTwistMap A U V h hU hV n)).hom,
             (@asIso _ _ _ _ _ (isIso_projInclusionTwistMap A U V h hU hV m)).hom) :
               (_, _) ⟶ (_, _))) ≫
@@ -236,10 +236,10 @@ example (A : SheafGradedAlgebra S) (U V : S.Opens) (h : U ≤ V) (hU : IsAffineO
           ⟨(AlgebraicGeometry.Proj (A.grading U)).toRingedSpace.presheaf,
             (AlgebraicGeometry.Proj (A.grading U)).toRingedSpace.IsSheaf⟩)).map
           (X := ((Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-            (twistingSheaf (A.grading V) n),
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n),
             (Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-              (twistingSheaf (A.grading V) m)))
-          (Y := (twistingSheaf (A.grading U) n, twistingSheaf (A.grading U) m)))
+              (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) m)))
+          (Y := (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n, ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) m)))
         (Prod.ext (@asIso_hom _ _ _ _ (ProjInclusionTwist.projInclusionTwistMap A U V h hU hV n)
           (isIso_projInclusionTwistMap A U V h hU hV n)).symm
           (@asIso_hom _ _ _ _ (ProjInclusionTwist.projInclusionTwistMap A U V h hU hV m)

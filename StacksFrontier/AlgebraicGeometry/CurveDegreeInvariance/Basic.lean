@@ -58,15 +58,17 @@ consequence of the support condition this computation uses.
 * [Stacks Project, Tag 0AYW](https://stacks.math.columbia.edu/tag/0AYW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The computation of [Stacks, Tag 0AYU].** Let `ℰ` be finite locally free of rank `n` on a
 proper `X` of dimension at most one over `k`, and let
@@ -83,20 +85,20 @@ The middle object `𝒥` cancels: the two tensored sequences give
 `χ(𝒥 ⊗ ℰ) = χ(ℰ) − χ(𝒦 ⊗ ℰ)` and `χ(𝒫 ⊗ ℰ) = χ(𝒥 ⊗ ℰ) + χ(𝒬 ⊗ ℰ)`, the two untensored ones give
 the same two identities without `ℰ`, and substituting the two clause-(5) equations leaves
 `χ(ℰ) − n·χ(𝒪_X)`. -/
-theorem eulerCharacteristic_tensorSheaf_sub_eq_curveDegree_of_shortExact_pair [IsProper f]
+theorem eulerCharacteristic_tensorSheaf_sub_eq_curveDegree_of_shortExact_pair [AlgebraicGeometry.IsProper f]
     (hX : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     (Kr J Q P : X.Modules)
-    (hKr : SheafOfModules.IsCoherent Kr) (hJ : SheafOfModules.IsCoherent J)
-    (hQ : SheafOfModules.IsCoherent Q) (hP : SheafOfModules.IsCoherent P)
-    (hE : SheafOfModules.IsCoherent E)
-    (hOX : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))
+    (hKr : Root.SheafOfModules.IsCoherent Kr) (hJ : Root.SheafOfModules.IsCoherent J)
+    (hQ : Root.SheafOfModules.IsCoherent Q) (hP : Root.SheafOfModules.IsCoherent P)
+    (hE : Root.SheafOfModules.IsCoherent E)
+    (hOX : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))
     (a : Kr ⟶ SheafOfModules.unit X.ringCatSheaf)
     (b : SheafOfModules.unit X.ringCatSheaf ⟶ J) (wab : a ≫ b = 0)
     (hS₁ : (ShortComplex.mk a b wab).ShortExact)
     (c : J ⟶ P) (d : P ⟶ Q) (wcd : c ≫ d = 0)
     (hS₂ : (ShortComplex.mk c d wcd).ShortExact)
-    (h02O6 : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (h02O6 : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m, FiniteDimensional k (cohomologyOverField k f G m))
     (h0AYTK : @eulerCharacteristic k _ X f _
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
@@ -123,9 +125,9 @@ theorem eulerCharacteristic_tensorSheaf_sub_eq_curveDegree_of_shortExact_pair [I
       (C := TopologicalSpace.Opens X.toTopCat)
       (J := Opens.grothendieckTopology X.toTopCat) (O := X.sheaf) E :=
     @Scheme.Modules.isFlat_of_isFiniteLocallyFree X E hfl
-  have tc : ∀ (M : X.Modules), SheafOfModules.IsCoherent M →
-      ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
-        ((X.toRingedSpace)).IsSheaf⟩).obj (M)).obj (E))).IsCoherent :=
+  have tc : ∀ (M : X.Modules), Root.SheafOfModules.IsCoherent M →
+      (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
+        ((X.toRingedSpace)).IsSheaf⟩).obj (M)).obj (E)))) :=
         fun M hM =>
     @SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace M E hM hE
   -- additivity along the two sequences
@@ -193,24 +195,24 @@ The left-hand side of
 `AlgebraicGeometry.eulerCharacteristic_tensorSheaf_sub_eq_curveDegree_of_shortExact_pair` at
 `𝒫 = i_*𝒪_Z` is `χ(Z, ℰ|_Z) − n·χ(Z, 𝒪_Z)`, by the projection formula and the cohomology
 comparison along a closed immersion, and that is `deg(ℰ|_Z)`. -/
-theorem curveDegree_eq_of_isClosedImmersion_of_shortExact_pair [IsProper f]
-    [IsLocallyNoetherian X] (i : Z ⟶ X) [IsClosedImmersion i]
+theorem curveDegree_eq_of_isClosedImmersion_of_shortExact_pair [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.IsLocallyNoetherian X] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (hX : topologicalKrullDim X ≤ 1) (hZ : topologicalKrullDim Z ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     (Kr J Q : X.Modules)
-    (hKr : SheafOfModules.IsCoherent Kr) (hJ : SheafOfModules.IsCoherent J)
-    (hQ : SheafOfModules.IsCoherent Q)
-    (hE : SheafOfModules.IsCoherent E)
-    (hOX : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))
-    (hOZ : SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf))
-    (hEZ : SheafOfModules.IsCoherent ((Scheme.Modules.pullback i).obj E))
+    (hKr : Root.SheafOfModules.IsCoherent Kr) (hJ : Root.SheafOfModules.IsCoherent J)
+    (hQ : Root.SheafOfModules.IsCoherent Q)
+    (hE : Root.SheafOfModules.IsCoherent E)
+    (hOX : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))
+    (hOZ : Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf))
+    (hEZ : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback i).obj E))
     (a : Kr ⟶ SheafOfModules.unit X.ringCatSheaf)
     (b : SheafOfModules.unit X.ringCatSheaf ⟶ J) (wab : a ≫ b = 0)
     (hS₁ : (ShortComplex.mk a b wab).ShortExact)
-    (c : J ⟶ (Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf))
-    (d : (Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf) ⟶ Q)
+    (c : J ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf))
+    (d : (AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf) ⟶ Q)
     (wcd : c ≫ d = 0) (hS₂ : (ShortComplex.mk c d wcd).ShortExact)
-    (h02O6 : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (h02O6 : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m, FiniteDimensional k (cohomologyOverField k f G m))
     (h0AYTK : @eulerCharacteristic k _ X f _
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
@@ -223,28 +225,28 @@ theorem curveDegree_eq_of_isClosedImmersion_of_shortExact_pair [IsProper f]
           (@SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace Q E hQ hE) =
         (n : ℤ) * @eulerCharacteristic k _ X f _ Q hQ) :
     curveDegree k f hX E n =
-      @curveDegree k _ Z (i ≫ f) _ hZ ((Scheme.Modules.pullback i).obj E) n
+      @curveDegree k _ Z (i ≫ f) _ hZ ((AlgebraicGeometry.Scheme.Modules.pullback i).obj E) n
         (isFiniteLocallyFreeOfRank_pullback i E n) := by
-  have hpushOZ : SheafOfModules.IsCoherent
-      ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)) :=
+  have hpushOZ : Root.SheafOfModules.IsCoherent
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)) :=
     @isCoherent_pushforward_of_isClosedImmersion Z X i _ _ _ hOZ
   have hmain := eulerCharacteristic_tensorSheaf_sub_eq_curveDegree_of_shortExact_pair k f hX E n
     Kr J Q _ hKr hJ hQ hpushOZ hE hOX a b wab hS₁ c d wcd hS₂ h02O6 h0AYTK h0AYTQ
   have htens : @eulerCharacteristic k _ X f _
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj
-            (((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)))).obj (E)))
+            (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)))).obj (E)))
         (@SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace _ E hpushOZ hE) =
-      @eulerCharacteristic k _ Z (i ≫ f) _ ((Scheme.Modules.pullback i).obj E) hEZ :=
+      @eulerCharacteristic k _ Z (i ≫ f) _ ((AlgebraicGeometry.Scheme.Modules.pullback i).obj E) hEZ :=
     eulerCharacteristic_tensorSheaf_pushforward_unit_of_isClosedImmersion k i f E hE hOZ
       hpushOZ hEZ
   have hbase : @eulerCharacteristic k _ X f _
-        ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)) hpushOZ =
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)) hpushOZ =
       @eulerCharacteristic k _ Z (i ≫ f) _ (SheafOfModules.unit Z.ringCatSheaf) hOZ :=
     eulerCharacteristic_pushforward_of_isClosedImmersion k i f _ hOZ hpushOZ
-  have hdegZ : @curveDegree k _ Z (i ≫ f) _ hZ ((Scheme.Modules.pullback i).obj E) n
+  have hdegZ : @curveDegree k _ Z (i ≫ f) _ hZ ((AlgebraicGeometry.Scheme.Modules.pullback i).obj E) n
         (isFiniteLocallyFreeOfRank_pullback i E n) =
-      @eulerCharacteristic k _ Z (i ≫ f) _ ((Scheme.Modules.pullback i).obj E) hEZ -
+      @eulerCharacteristic k _ Z (i ≫ f) _ ((AlgebraicGeometry.Scheme.Modules.pullback i).obj E) hEZ -
         (n : ℤ) * @eulerCharacteristic k _ Z (i ≫ f) _
           (SheafOfModules.unit Z.ringCatSheaf) hOZ :=
     @curveDegree_eq_eulerCharacteristic_sub k _ Z (i ≫ f) _ hZ _ n
@@ -254,3 +256,4 @@ theorem curveDegree_eq_of_isClosedImmersion_of_shortExact_pair [IsProper f]
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -96,7 +96,7 @@ The functor `pU : U ⥤ C` along which the first factor lies over `C` is any fun
 `f ⋙ p`; for a 1-morphism of categories fibred in groupoids it is the structure functor of the
 source, which agrees with `f ⋙ p` only propositionally. -/
 def nerveToFibreProduct (pU : U ⥤ C) (hpU : f ⋙ p = pU) (n : ℕ) :
-    Tuple p f (n + 1) ⥤ TwoFibreProductOver pU (Tuple.projection p f n ⋙ p) p f
+    Tuple p f (n + 1) ⥤ CategoryTheory.TwoFibreProductOver pU (Tuple.projection p f n ⋙ p) p f
       (Tuple.projection p f n) where
   obj A :=
     haveI := A.comparison_lift 0
@@ -119,13 +119,13 @@ def nerveToFibreProduct (pU : U ⥤ C) (hpU : f ⋙ p = pU) (n : ℕ) :
       hb := IsHomLift.map (Tuple.projection p f n ⋙ p)
         ((Tuple.reindex p f (Fin.succ : Fin (n + 1) → Fin (n + 2))).map g)
       w := Tuple.Hom.comparison_naturality g 0 }
-  map_id _ := TwoFibreProductOver.Hom.ext' rfl rfl
-  map_comp _ _ := TwoFibreProductOver.Hom.ext' rfl rfl
+  map_id _ := CategoryTheory.TwoFibreProductOver.Hom.ext' rfl rfl
+  map_comp _ _ := CategoryTheory.TwoFibreProductOver.Hom.ext' rfl rfl
 
 /-- Splitting off the first coordinate is strictly over the base: the base object of the image
 of a tuple is the image of its common target. -/
 theorem nerveToFibreProduct_comp_structureFunctor (pU : U ⥤ C) (hpU : f ⋙ p = pU) (n : ℕ) :
-    nerveToFibreProduct p f pU hpU n ⋙ TwoFibreProductOver.structureFunctor pU
+    nerveToFibreProduct p f pU hpU n ⋙ CategoryTheory.TwoFibreProductOver.structureFunctor pU
         (Tuple.projection p f n ⋙ p) p f (Tuple.projection p f n) =
       Tuple.projection p f (n + 1) ⋙ p :=
   rfl
@@ -196,17 +196,17 @@ open Stacks.RelativeCech
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The source of a 1-morphism of algebraic stacks, presented by the morphism's functor followed
 by the structure functor of the target, is an algebraic stack: the presentation is the structure
 functor of the source. -/
-theorem isAlgebraicStack_homFunctor_comp {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) :
-    IsAlgebraicStack.{u, w} B S hS
-      (BasedCategory.ofFunctor (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒳.val.val.p)) := by
-  have h : BasedCategory.ofFunctor (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒳.val.val.p) =
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isAlgebraicStack_homFunctor_comp {𝒰 𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) :
+    Stacks.AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B S hS
+      (BasedCategory.ofFunctor (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒳.val.val.p)) := by
+  have h : BasedCategory.ofFunctor (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒳.val.val.p) =
       𝒰.val.val :=
-    congrArg BasedCategory.ofFunctor (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    congrArg BasedCategory.ofFunctor (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
   rw [h]
   exact 𝒰.property
 
@@ -218,198 +218,198 @@ By induction on `n`: the degree `0` term is `𝒰` (**Stacks 06X3**), and the de
 the 2-fibre product `𝒰 ×_𝒳 U_n` (**Stacks 06X3**), an algebraic stack by **Stacks 04TF**;
 algebraicity transports along both equivalences, which are strictly over the base
 (**Stacks 03YQ**). -/
-theorem isAlgebraicStack_tuple {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) (n : ℕ) :
-    IsAlgebraicStack.{u, w} B S hS (BasedCategory.ofFunctor
-      (Tuple.projection 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom) n ⋙
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isAlgebraicStack_tuple {𝒰 𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B S hS (BasedCategory.ofFunctor
+      (Tuple.projection 𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙
         𝒳.val.val.p)) := by
-  have h𝒰 := isAlgebraicStack_homFunctor_comp B S hS f
-  have hfib : (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒳.val.val.p).IsFiberedInGroupoids :=
+  have h𝒰 := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isAlgebraicStack_homFunctor_comp B S hS f
+  have hfib : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒳.val.val.p)) :=
     h𝒰.1
-  have htup : ∀ m, (Tuple.projection 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom) m ⋙
-      𝒳.val.val.p).IsFiberedInGroupoids := fun m =>
+  have htup : ∀ m, (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids (Tuple.projection 𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) m ⋙
+      𝒳.val.val.p)) := fun m =>
     tuple_isFiberedInGroupoids 𝒳.val.val.p _ hfib 𝒳.val.isFiberedInGroupoids m
   induction n with
   | zero =>
-    let a : BasedCategory.ofFunctor (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒳.val.val.p) ⥤ᵇ
+    let a : BasedCategory.ofFunctor (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒳.val.val.p) ⥤ᵇ
         BasedCategory.ofFunctor (Tuple.projection 𝒳.val.val.p
-          (CatFiberedInGroupoids.homFunctor f.hom) 0 ⋙ 𝒳.val.val.p) :=
-      { toFunctor := toTupleZero 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
+          (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) 0 ⋙ 𝒳.val.val.p) :=
+      { toFunctor := toTupleZero 𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
         w := rfl }
-    exact (isAlgebraicStack_iff_of_isEquivalence.{u, u, u + 1, w} B S hS a hfib (htup 0)
+    exact (Stacks.AlgebraicGeometry.Stack.isAlgebraicStack_iff_of_isEquivalence.{u, u, u + 1, w} B S hS a hfib (htup 0)
       (isEquivalence_toTupleZero _ _)).1 h𝒰
   | succ n ih =>
     obtain ⟨_, h𝒳stack, h𝒳diag, -⟩ := 𝒳.property
-    have hP := isAlgebraicStack_twoFibreProduct B S hS
-      (BasedCategory.ofFunctor (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒳.val.val.p))
+    have hP := Stacks.AlgebraicGeometry.Stack.isAlgebraicStack_twoFibreProduct B S hS
+      (BasedCategory.ofFunctor (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒳.val.val.p))
       (BasedCategory.ofFunctor (Tuple.projection 𝒳.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p)) 𝒳.val.val
-      { toFunctor := CatFiberedInGroupoids.homFunctor f.hom, w := rfl }
-      { toFunctor := Tuple.projection 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom) n,
+        (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p)) 𝒳.val.val
+      { toFunctor := Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom, w := rfl }
+      { toFunctor := Tuple.projection 𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n,
         w := rfl }
       h𝒳stack h𝒳diag h𝒰 ih
     let a : BasedCategory.ofFunctor (Tuple.projection 𝒳.val.val.p
-          (CatFiberedInGroupoids.homFunctor f.hom) (n + 1) ⋙ 𝒳.val.val.p) ⥤ᵇ
-        BasedCategory.ofFunctor (TwoFibreProductOver.structureFunctor
-          (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒳.val.val.p)
-          (Tuple.projection 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom) n ⋙
-            𝒳.val.val.p) 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
-          (Tuple.projection 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom) n)) :=
-      { toFunctor := nerveToFibreProduct 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
+          (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (n + 1) ⋙ 𝒳.val.val.p) ⥤ᵇ
+        BasedCategory.ofFunctor (Stacks.CategoryTheory.TwoFibreProductOver.structureFunctor
+          (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒳.val.val.p)
+          (Tuple.projection 𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙
+            𝒳.val.val.p) 𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+          (Tuple.projection 𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n)) :=
+      { toFunctor := nerveToFibreProduct 𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
           _ rfl n
         w := rfl }
-    exact (isAlgebraicStack_iff_of_isEquivalence.{u, u, u + 1, w} B S hS a (htup (n + 1)) hP.1
+    exact (Stacks.AlgebraicGeometry.Stack.isAlgebraicStack_iff_of_isEquivalence.{u, u, u + 1, w} B S hS a (htup (n + 1)) hP.1
       (isEquivalence_nerveToFibreProduct _ _ _ rfl n)).2 hP
 
 /-- **The degree `n` term of the Čech nerve of `f : 𝒰 ⟶ 𝒳`, as an algebraic stack.** Its
 underlying category is `Stacks.RelativeCech.Tuple` and its structure functor is the projection to
 `𝒳` followed by the structure functor of `𝒳`. -/
-def cechNerveTerm {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) (n : ℕ) :
-    AlgebraicStacks.{u, w} B S hS :=
-  ⟨CatFiberedInGroupoids.mk (BasedCategory.ofFunctor
-      (Tuple.projection 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p))
-    (isAlgebraicStack_tuple B S hS f n).1,
-    isAlgebraicStack_tuple B S hS f n⟩
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveTerm {𝒰 𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS :=
+  ⟨Stacks.CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor
+      (Tuple.projection 𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p))
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isAlgebraicStack_tuple B S hS f n).1,
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isAlgebraicStack_tuple B S hS f n⟩
 
 /-- **The projection of the degree `n` term of the Čech nerve of `f : 𝒰 ⟶ 𝒳` to `𝒳`**, as a
 1-morphism of algebraic stacks; its underlying functor is
 `Stacks.RelativeCech.Tuple.projection`. -/
-def cechNerveProjection {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) (n : ℕ) :
-    cechNerveTerm B S hS f n ⟶ 𝒳 :=
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection {𝒰 𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveTerm B S hS f n ⟶ 𝒳 :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := Tuple.projection 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom) n
+    { toFunctor := Tuple.projection 𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n
       w := rfl })
 
 /-- The functor `𝒰 ⥤ U_0` sending an object to its one-term tuple, as a 1-morphism of algebraic
 stacks `𝒰 ⟶ U_0` over `𝒳`. Its underlying functor is an equivalence, and followed by the
 projection of `U_0` it is `f` on the nose. -/
-def toCechNerveTermZero {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) :
-    𝒰 ⟶ cechNerveTerm B S hS f 0 :=
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.toCechNerveTermZero {𝒰 𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) :
+    𝒰 ⟶ Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveTerm B S hS f 0 :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := toTupleZero 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
-      w := CatFiberedInGroupoids.homFunctor_comp_p f.hom })
+    { toFunctor := toTupleZero 𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      w := Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom })
 
 /-- The one-term tuple of an object of `𝒰`, followed by the projection, is `f`. -/
-theorem toCechNerveTermZero_comp_cechNerveProjection {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS}
-    (f : 𝒰 ⟶ 𝒳) : toCechNerveTermZero B S hS f ≫ cechNerveProjection B S hS f 0 = f :=
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.toCechNerveTermZero_comp_cechNerveProjection {𝒰 𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS}
+    (f : 𝒰 ⟶ 𝒳) : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.toCechNerveTermZero B S hS f ≫ Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection B S hS f 0 = f :=
   rfl
 
 /-- The canonical 2-fibre product `𝒰 ×_𝒳 U_n` of `f` with the projection of the degree `n` term of
 its Čech nerve. -/
-abbrev cechNerveSquare {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳)
-    (n : ℕ) : Bicategory.TwoCommSq f (cechNerveProjection B S hS f n) :=
-  twoFibreProductSquareAlgebraicStacks B S hS f (cechNerveProjection B S hS f n)
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveSquare {𝒰 𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳)
+    (n : ℕ) : Stacks.CategoryTheory.Bicategory.TwoCommSq f (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection B S hS f n) :=
+  Stacks.AlgebraicGeometry.Stack.twoFibreProductSquareAlgebraicStacks B S hS f (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection B S hS f n)
 
 /-- Splitting off the first coordinate, as a 1-morphism of algebraic stacks from the degree
 `n + 1` term of the Čech nerve to the canonical 2-fibre product `𝒰 ×_𝒳 U_n`. -/
-noncomputable def cechNerveSplit {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) (n : ℕ) :
-    cechNerveTerm B S hS f (n + 1) ⟶ (cechNerveSquare B S hS f n).pt :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveSplit {𝒰 𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveTerm B S hS f (n + 1) ⟶ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveSquare B S hS f n).pt :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := nerveToFibreProduct 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
-        𝒰.val.val.p (CatFiberedInGroupoids.homFunctor_comp_p f.hom) n
+    { toFunctor := nerveToFibreProduct 𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        𝒰.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) n
       w := rfl })
 
 /-- **The degree `n + 1` term of the Čech nerve is a 2-fibre product `𝒰 ×_𝒳 U_n`** (Stacks 06X3,
 in the 2-category of algebraic stacks): the canonical square `𝒰 ×_𝒳 U_n` reindexed along
 `AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveSplit`, whose underlying functor is an
 equivalence. -/
-noncomputable def isTwoFibreProduct_cechNerveSquare_precompose
-    {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) (n : ℕ) :
-    Bicategory.IsTwoFibreProduct
-      ((cechNerveSquare B S hS f n).precompose (cechNerveSplit B S hS f n)) :=
-  Bicategory.isTwoFibreProduct_of_underlying
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_to
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
-        f.hom (cechNerveProjection B S hS f n).hom)
-      (Bicategory.TwoCommSq.PreHom.ofPrecompose _ (cechNerveSplit B S hS f n)).underlying
-      (isEquivalence_nerveToFibreProduct _ _ _ (CatFiberedInGroupoids.homFunctor_comp_p f.hom) n))
+noncomputable def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isTwoFibreProduct_cechNerveSquare_precompose
+    {𝒰 𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) (n : ℕ) :
+    Stacks.CategoryTheory.Bicategory.IsTwoFibreProduct
+      ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveSquare B S hS f n).precompose (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveSplit B S hS f n)) :=
+  Stacks.CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (Stacks.CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+      (Stacks.CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+        f.hom (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection B S hS f n).hom)
+      (Stacks.CategoryTheory.Bicategory.TwoCommSq.PreHom.ofPrecompose _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveSplit B S hS f n)).underlying
+      (isEquivalence_nerveToFibreProduct _ _ _ (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) n))
 
 /-- The projection of the degree `n + 1` term of the Čech nerve is the second leg of the 2-fibre
 product `𝒰 ×_𝒳 U_n` followed by the projection of the degree `n` term. -/
-theorem cechNerveProjection_succ {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) (n : ℕ) :
-    cechNerveProjection B S hS f (n + 1) =
-      ((cechNerveSquare B S hS f n).precompose (cechNerveSplit B S hS f n)).snd ≫
-        cechNerveProjection B S hS f n :=
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection_succ {𝒰 𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection B S hS f (n + 1) =
+      ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveSquare B S hS f n).precompose (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveSplit B S hS f n)).snd ≫
+        Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection B S hS f n :=
   rfl
 
 /-- **A property of 1-morphisms of algebraic stacks which is stable under base change and
 composition, and which holds for `f`, holds for every projection of the Čech nerve of `f`**,
 provided it holds for the projection of the degree `0` term. The base change clause is asked of
 the second leg of a 2-fibre product, along the first. -/
-theorem cechNerveProjection_induction (P : ∀ {𝒜 ℬ : AlgebraicStacks.{u, w} B S hS}, (𝒜 ⟶ ℬ) → Prop)
-    (hbc : ∀ {𝒜 ℬ 𝒞 : AlgebraicStacks.{u, w} B S hS} (a : 𝒜 ⟶ 𝒞) (b : ℬ ⟶ 𝒞)
-      (Q : Bicategory.TwoCommSq a b), Bicategory.IsTwoFibreProduct Q → P a → P Q.snd)
-    (hcomp : ∀ {𝒜 ℬ 𝒞 : AlgebraicStacks.{u, w} B S hS} (a : 𝒜 ⟶ ℬ) (b : ℬ ⟶ 𝒞),
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection_induction (P : ∀ {𝒜 ℬ : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS}, (𝒜 ⟶ ℬ) → Prop)
+    (hbc : ∀ {𝒜 ℬ 𝒞 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (a : 𝒜 ⟶ 𝒞) (b : ℬ ⟶ 𝒞)
+      (Q : Stacks.CategoryTheory.Bicategory.TwoCommSq a b), Stacks.CategoryTheory.Bicategory.IsTwoFibreProduct Q → P a → P Q.snd)
+    (hcomp : ∀ {𝒜 ℬ 𝒞 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (a : 𝒜 ⟶ ℬ) (b : ℬ ⟶ 𝒞),
       P a → P b → P (a ≫ b))
-    {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) (hf : P f)
-    (h0 : P (cechNerveProjection B S hS f 0)) (n : ℕ) :
-    P (cechNerveProjection B S hS f n) := by
+    {𝒰 𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒰 ⟶ 𝒳) (hf : P f)
+    (h0 : P (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection B S hS f 0)) (n : ℕ) :
+    P (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection B S hS f n) := by
   induction n with
   | zero => exact h0
   | succ n ih =>
-    rw [cechNerveProjection_succ]
-    exact hcomp _ _ (hbc _ _ _ (isTwoFibreProduct_cechNerveSquare_precompose B S hS f n) hf) ih
+    rw [Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection_succ]
+    exact hcomp _ _ (hbc _ _ _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isTwoFibreProduct_cechNerveSquare_precompose B S hS f n) hf) ih
 
 /-- The functor of the one-term tuple has a quasi-inverse which is a 1-morphism of algebraic
 stacks `U_0 ⟶ 𝒰`, and the projection of `U_0` is 2-isomorphic to it followed by `f`. -/
-theorem exists_cechNerveProjection_zero_iso {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.exists_cechNerveProjection_zero_iso {𝒰 𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒰 ⟶ 𝒳) :
-    ∃ j : cechNerveTerm B S hS f 0 ⟶ 𝒰,
-      Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor j.hom) ∧
-        Nonempty (j ≫ f ≅ cechNerveProjection B S hS f 0) := by
+    ∃ j : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveTerm B S hS f 0 ⟶ 𝒰,
+      Functor.IsEquivalence (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom) ∧
+        Nonempty (j ≫ f ≅ Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection B S hS f 0) := by
   obtain ⟨F, hF, η, ε, hη, hε⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over 𝒰.val.val.p
-      (cechNerveTerm B S hS f 0).val.val.p 𝒰.val.isFiberedInGroupoids
-      (cechNerveTerm B S hS f 0).val.isFiberedInGroupoids
-      (toTupleZero 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom))
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom) (isEquivalence_toTupleZero _ _)
-  let j : cechNerveTerm B S hS f 0 ⟶ 𝒰 :=
+    Stacks.CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒰.val.val.p
+      (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveTerm B S hS f 0).val.val.p 𝒰.val.isFiberedInGroupoids
+      (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveTerm B S hS f 0).val.isFiberedInGroupoids
+      (toTupleZero 𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+      (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) (isEquivalence_toTupleZero _ _)
+  let j : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveTerm B S hS f 0 ⟶ 𝒰 :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom ⟨F, hF⟩)
   refine ⟨j, (CategoryTheory.Equivalence.mk
-    (toTupleZero 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)) F η.symm
+    (toTupleZero 𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)) F η.symm
       ε).isEquivalence_inverse, ⟨?_⟩⟩
-  let e : F ⋙ CatFiberedInGroupoids.homFunctor f.hom ≅
-      Tuple.projection 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom) 0 :=
+  let e : F ⋙ Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ≅
+      Tuple.projection 𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) 0 :=
     Functor.isoWhiskerRight ε
-      (Tuple.projection 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom) 0)
+      (Tuple.projection 𝒳.val.val.p (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) 0)
   exact Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk
     (BasedNatIso.mkNatIso e fun x =>
-      (Functor.isHomLift_comp_iff _ 𝒳.val.val.p _ _).1 (hε x)))
+      (Stacks.CategoryTheory.Functor.isHomLift_comp_iff _ 𝒳.val.val.p _ _).1 (hε x)))
 
 /-- **The projections of the Čech nerve of a quasi-compact 1-morphism are quasi-compact.** -/
-theorem isQuasiCompactMorphism_cechNerveProjection {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS}
-    (f : 𝒰 ⟶ 𝒳) (hf : IsQuasiCompactMorphism B S hS f) (n : ℕ) :
-    IsQuasiCompactMorphism B S hS (cechNerveProjection B S hS f n) := by
-  refine cechNerveProjection_induction B S hS (fun g => IsQuasiCompactMorphism B S hS g)
-    (fun a b Q hQ ha => isQuasiCompactMorphism_baseChange B S hS a b Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQ) ha)
-    (fun a b ha hb => isQuasiCompactMorphism_comp B S hS a b ha hb) f hf ?_ n
-  exact isQuasiCompactMorphism_of_comp_of_isSurjective B S hS (toCechNerveTermZero B S hS f) f
-    (cechNerveProjection B S hS f 0) (Iso.refl _)
-    (isSurjective_of_isEquivalenceFunctor B S hS _ (isEquivalence_toTupleZero _ _)) hf
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isQuasiCompactMorphism_cechNerveProjection {𝒰 𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS}
+    (f : 𝒰 ⟶ 𝒳) (hf : Stacks.AlgebraicGeometry.Stack.IsQuasiCompactMorphism B S hS f) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Stack.IsQuasiCompactMorphism B S hS (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection B S hS f n) := by
+  refine Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection_induction B S hS (fun g => Stacks.AlgebraicGeometry.Stack.IsQuasiCompactMorphism B S hS g)
+    (fun a b Q hQ ha => Stacks.AlgebraicGeometry.Stack.isQuasiCompactMorphism_baseChange B S hS a b Q.swap
+      (Stacks.CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) ha)
+    (fun a b ha hb => Stacks.AlgebraicGeometry.Stack.isQuasiCompactMorphism_comp B S hS a b ha hb) f hf ?_ n
+  exact Stacks.AlgebraicGeometry.Stack.isQuasiCompactMorphism_of_comp_of_isSurjective B S hS (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.toCechNerveTermZero B S hS f) f
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection B S hS f 0) (Iso.refl _)
+    (Stacks.AlgebraicGeometry.Stack.isSurjective_of_isEquivalenceFunctor B S hS _ (isEquivalence_toTupleZero _ _)) hf
 
 /-- **The projections of the Čech nerve of a quasi-separated 1-morphism are quasi-separated.** -/
-theorem isQuasiSeparated_cechNerveProjection {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS}
-    (f : 𝒰 ⟶ 𝒳) (hf : AlgebraicStacks.IsQuasiSeparated B S hS f) (n : ℕ) :
-    AlgebraicStacks.IsQuasiSeparated B S hS (cechNerveProjection B S hS f n) := by
-  refine cechNerveProjection_induction B S hS
-    (fun g => AlgebraicStacks.IsQuasiSeparated B S hS g)
-    (fun a b Q hQ ha => isQuasiSeparated_baseChange_of_isTwoFibreProduct B S hS a b Q hQ ha)
-    (fun a b ha hb => isQuasiSeparated_comp B S hS a b ha hb) f hf ?_ n
-  obtain ⟨j, hj, ⟨e⟩⟩ := exists_cechNerveProjection_zero_iso B S hS f
-  exact isQuasiSeparated_of_equivalence B S hS f (cechNerveProjection B S hS f 0) j.hom.hom
-    (Bicategory.InducedBicategory.isoHom (Bicategory.InducedBicategory.isoHom e)) hj hf
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isQuasiSeparated_cechNerveProjection {𝒰 𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS}
+    (f : 𝒰 ⟶ 𝒳) (hf : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsQuasiSeparated B S hS f) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsQuasiSeparated B S hS (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection B S hS f n) := by
+  refine Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection_induction B S hS
+    (fun g => Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsQuasiSeparated B S hS g)
+    (fun a b Q hQ ha => Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isQuasiSeparated_baseChange_of_isTwoFibreProduct B S hS a b Q hQ ha)
+    (fun a b ha hb => Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isQuasiSeparated_comp B S hS a b ha hb) f hf ?_ n
+  obtain ⟨j, hj, ⟨e⟩⟩ := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.exists_cechNerveProjection_zero_iso B S hS f
+  exact Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isQuasiSeparated_of_equivalence B S hS f (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection B S hS f 0) j.hom.hom
+    (Stacks.CategoryTheory.Bicategory.InducedBicategory.isoHom (Stacks.CategoryTheory.Bicategory.InducedBicategory.isoHom e)) hj hf
 
 /-- **The projections of the Čech nerve of a smooth 1-morphism are smooth.** -/
-theorem isSmooth_cechNerveProjection {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS}
-    (f : 𝒰 ⟶ 𝒳) (hf : AlgebraicStacks.IsSmooth B S hS f) (n : ℕ) :
-    AlgebraicStacks.IsSmooth B S hS (cechNerveProjection B S hS f n) := by
-  refine cechNerveProjection_induction B S hS (fun g => AlgebraicStacks.IsSmooth B S hS g)
-    (fun a b Q hQ ha => AlgebraicStacks.isSmooth_baseChange B S hS a b Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQ) ha)
-    (fun a b ha hb => AlgebraicStacks.isSmooth_comp B S hS a b ha hb) f hf ?_ n
-  obtain ⟨j, hj, ⟨e⟩⟩ := exists_cechNerveProjection_zero_iso B S hS f
-  exact AlgebraicStacks.isSmooth_of_twoIso B S hS e (AlgebraicStacks.isSmooth_comp B S hS j f
-    (AlgebraicStacks.isSmooth_of_isEquivalence B S hS j hj) hf)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isSmooth_cechNerveProjection {𝒰 𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS}
+    (f : 𝒰 ⟶ 𝒳) (hf : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS f) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection B S hS f n) := by
+  refine Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.cechNerveProjection_induction B S hS (fun g => Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS g)
+    (fun a b Q hQ ha => Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isSmooth_baseChange B S hS a b Q.swap
+      (Stacks.CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) ha)
+    (fun a b ha hb => Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isSmooth_comp B S hS a b ha hb) f hf ?_ n
+  obtain ⟨j, hj, ⟨e⟩⟩ := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.exists_cechNerveProjection_zero_iso B S hS f
+  exact Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isSmooth_of_twoIso B S hS e (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isSmooth_comp B S hS j f
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isSmooth_of_isEquivalence B S hS j hj) hf)
 
 
 end AlgebraicGeometry.Stack.AlgebraicStacks

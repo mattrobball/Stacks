@@ -78,6 +78,7 @@ under which the coordinatewise `φ`-map is post-composition with `φ`, viewing `
 `R`-algebra via `φ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped Classical in
@@ -491,3 +492,4 @@ theorem bijOn_solutions_of_etale
     exact surjOn_solutions_of_etale φ hφ n P
 
 end
+end Stacks

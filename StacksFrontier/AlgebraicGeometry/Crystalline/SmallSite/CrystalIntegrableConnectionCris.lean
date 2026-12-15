@@ -50,6 +50,7 @@ identification `(F ⊗ Ω_{X/S})_T = F_T ⊗_{𝒪_T} Ω_{T/S,δ}` of `...SmallS
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -61,7 +62,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -197,3 +198,5 @@ theorem crystalConnectionCris_isIntegrableConnection (hF : IsSheafCrystal F) :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

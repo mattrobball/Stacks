@@ -75,15 +75,17 @@ of the closed set cut out by an ideal, which is `openComplement`.
 * [Stacks Project, Tag 0AS2](https://stacks.math.columbia.edu/tag/0AS2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The open complement of a closed subspace: a section lies in it if every
 restriction of that section which factors through the closed subspace is over
@@ -207,3 +209,4 @@ noncomputable def baseChangeFunctor {V W : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

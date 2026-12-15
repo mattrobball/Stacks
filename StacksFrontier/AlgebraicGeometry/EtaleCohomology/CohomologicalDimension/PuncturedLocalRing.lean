@@ -43,15 +43,18 @@ The induction hypothesis `hIH` is Stacks 0F0V in dimension at most `m`, in the f
 * [Stacks Project, Tag 04GU](https://stacks.math.columbia.edu/tag/04GU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Polynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -104,19 +107,19 @@ private theorem trdeg_ratFunc_eq_one (L₀ : Type u) [Field L₀] :
 /-- The field of rational functions in one variable over a separably closed field has étale
 cohomological dimension at most one. -/
 public theorem etaleCohomologicalDimension_spec_ratFunc_le_one (L₀ : Type u) [Field L₀]
-    [IsSepClosed L₀] : etaleCohomologicalDimension (Spec (.of (RatFunc L₀))) ≤ 1 := by
+    [IsSepClosed L₀] : etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of (RatFunc L₀))) ≤ 1 := by
   refine (etaleCohomologicalDimension_spec_le_one_add_of_trdeg_le_one
     (trdeg_ratFunc_eq_one L₀).le).trans ?_
   have h0 := etaleCohomologicalDimension_spec_le_zero_of_isSepClosed L₀
-  calc 1 + etaleCohomologicalDimension (Spec (.of L₀)) ≤ 1 + 0 := by gcongr
+  calc 1 + etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of L₀)) ≤ 1 + 0 := by gcongr
     _ = 1 := add_zero 1
 
 /-- The spectrum of a nontrivial algebra of finite type over a field `E` has dimension at most
 its transcendence degree over `E`. -/
 public theorem topologicalKrullDim_spec_le_of_trdeg_le {E A : Type u} [Field E] [CommRing A]
     [Nontrivial A] [Algebra E A] [Algebra.FiniteType E A] {m : ℕ}
-    (hA : Algebra.trdeg E A ≤ m) : topologicalKrullDim (Spec (.of A)) ≤ m := by
-  rw [show topologicalKrullDim (Spec (.of A)) = ringKrullDim A from
+    (hA : Algebra.trdeg E A ≤ m) : topologicalKrullDim (AlgebraicGeometry.Spec (.of A)) ≤ m := by
+  rw [show topologicalKrullDim (AlgebraicGeometry.Spec (.of A)) = ringKrullDim A from
     PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim A]
   obtain ⟨k, φ, hk, hφ, -⟩ := noether_normalization_global (k := E) (T := A)
   have h := lift_trdeg_le_of_injective φ hφ
@@ -136,10 +139,10 @@ public theorem etaleCohomologicalDimension_spec_away_le_of_isSepClosed
     {L₀ O : Type u} [Field L₀] [IsSepClosed L₀] [CommRing O] [IsDomain O] [IsLocalRing O]
     [Algebra L₀ O] (m : ℕ) (hO : Algebra.trdeg L₀ O ≤ 1 + m)
     (f : O) (hf : f ∈ maximalIdeal O) (hf0 : f ≠ 0)
-    (hIH : ∀ ⦃E : Type u⦄ [Field E] ⦃Y : Scheme.{u}⦄ [IsAffine Y] (g : Y ⟶ Spec (.of E))
-      [LocallyOfFiniteType g], topologicalKrullDim Y ≤ m →
-        etaleCohomologicalDimension Y ≤ m + etaleCohomologicalDimension (Spec (.of E))) :
-    etaleCohomologicalDimension (Spec (.of (Localization.Away f))) ≤ m + 1 := by
+    (hIH : ∀ ⦃E : Type u⦄ [Field E] ⦃Y : AlgebraicGeometry.Scheme.{u}⦄ [AlgebraicGeometry.IsAffine Y] (g : Y ⟶ AlgebraicGeometry.Spec (.of E))
+      [AlgebraicGeometry.LocallyOfFiniteType g], topologicalKrullDim Y ≤ m →
+        etaleCohomologicalDimension Y ≤ m + etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of E))) :
+    etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of (Localization.Away f))) ≤ m + 1 := by
   classical
   let Of := Localization.Away f
   let E := RatFunc L₀
@@ -179,10 +182,10 @@ public theorem etaleCohomologicalDimension_spec_away_le_of_isSepClosed
   let A := Algebra.adjoin E ((s.unop : Finset Of) : Set Of)
   have : Algebra.FiniteType E A :=
     (Subalgebra.fg_iff_finiteType _).1 (Subalgebra.fg_adjoin_finset s.unop)
-  have hg : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap E A))) := by
-    rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+  have hg : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E A))) := by
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
     exact RingHom.finiteType_algebraMap.mpr inferInstance
-  exact (hIH (Spec.map (CommRingCat.ofHom (algebraMap E A)))
+  exact (hIH (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E A)))
     (topologicalKrullDim_spec_le_of_trdeg_le
       ((trdeg_le_of_injective A.val Subtype.val_injective).trans hEOf))).trans
     (add_le_add le_rfl (etaleCohomologicalDimension_spec_ratFunc_le_one L₀))
@@ -203,10 +206,10 @@ public theorem etaleCohomologicalDimension_spec_away_le
     [IsSepClosed (ResidueField O)] [Algebra K O] [Field F] [Algebra K F] (ψ : F →ₐ[K] O)
     (a m : ℕ) (ha : (a : Cardinal) ≤ Algebra.trdeg K F) (hO : Algebra.trdeg K O ≤ a + 1 + m)
     (f : O) (hf : f ∈ maximalIdeal O) (hf0 : f ≠ 0)
-    (hIH : ∀ ⦃E : Type u⦄ [Field E] ⦃Y : Scheme.{u}⦄ [IsAffine Y] (g : Y ⟶ Spec (.of E))
-      [LocallyOfFiniteType g], topologicalKrullDim Y ≤ m →
-        etaleCohomologicalDimension Y ≤ m + etaleCohomologicalDimension (Spec (.of E))) :
-    etaleCohomologicalDimension (Spec (.of (Localization.Away f))) ≤ m + 1 := by
+    (hIH : ∀ ⦃E : Type u⦄ [Field E] ⦃Y : AlgebraicGeometry.Scheme.{u}⦄ [AlgebraicGeometry.IsAffine Y] (g : Y ⟶ AlgebraicGeometry.Spec (.of E))
+      [AlgebraicGeometry.LocallyOfFiniteType g], topologicalKrullDim Y ≤ m →
+        etaleCohomologicalDimension Y ≤ m + etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of E))) :
+    etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of (Localization.Away f))) ≤ m + 1 := by
   let : Algebra F O := ψ.toRingHom.toAlgebra
   have : IsScalarTower K F O := .of_algebraMap_eq fun k => (ψ.commutes k).symm
   have : FaithfulSMul K F := faithfulSMul_of_field K F
@@ -232,3 +235,4 @@ end Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

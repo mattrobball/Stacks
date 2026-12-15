@@ -28,9 +28,10 @@ This file records that reduction at the exact shape in which Stacks 0BZM needs i
 * [Stacks Project, Tag 0E2A](https://stacks.math.columbia.edu/tag/0E2A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open scoped ChangeOfRings
 
 attribute [local instance] HasDerivedCategory.standard
@@ -95,3 +96,4 @@ theorem isIso_derivedHomBaseChange_app_of_restrictScalars
 end Dualizing
 
 end
+end Stacks

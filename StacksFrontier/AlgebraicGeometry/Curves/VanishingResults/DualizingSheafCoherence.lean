@@ -58,15 +58,17 @@ that a very ample module of degree at least two exists, so no attribute of that 
 * [Stacks Project, Tag 0B5D](https://stacks.math.columbia.edu/tag/0B5D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.Invertible (tensorPowerModule)
 open Stacks.AlgebraicGeometry.ComponentDegrees
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayCurveSituation
 
@@ -111,8 +113,8 @@ theorem finiteDimensional_cohomologyOverField_zero_dualizingSheafOverField :
       (cohomologyOverField S.k S.f (Stacks.Duality.dualizingSheafOverField S.f) 0) := by
   let := Scheme.Modules.linearOverBase S.f
   let : Functor.Linear S.k (globalSectionsOver S.f) := globalSectionsOver_linear_linearOverBase S.f
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
-  have : (Stacks.Ample.unitModule S.X).IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : (Root.SheafOfModules.IsCoherent (Stacks.Ample.unitModule S.X)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent S.X
   have : FiniteDimensional S.k (cohomologyOverField S.k S.f (Stacks.Ample.unitModule S.X) 1) :=
     finiteDimensional_cohomologyOverField_of_isProper S.k S.f _ 1
@@ -133,7 +135,7 @@ private theorem nonempty_linearEquiv_cohomologyOverField_zero_tensorSheaf (G : S
       (tensorPowerModule L (-1) ⟶ G)) := by
   let := Scheme.Modules.linearOverBase S.f
   let : Functor.Linear S.k (globalSectionsOver S.f) := globalSectionsOver_linear_linearOverBase S.f
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   have := S.proper
   have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (tensorPowerModule L (-1)) 1 :=
     inferInstance
@@ -157,13 +159,13 @@ private theorem finrank_hom_tensorPowerModule_neg_one_dualizingSheafOverField
         Module.finrank S.k (cohomologyOverField S.k S.f (tensorPowerModule L (-1)) 1) := by
   let := Scheme.Modules.linearOverBase S.f
   let : Functor.Linear S.k (globalSectionsOver S.f) := globalSectionsOver_linear_linearOverBase S.f
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   have := S.proper
   let N := tensorPowerModule L (-1)
   have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N 1 := inferInstance
   have : SheafOfModules.IsFiniteLocallyFree.{u, u, u} N :=
     SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree N 1
-  have : N.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent N) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank S.k S.f N 1
   have : FiniteDimensional S.k (cohomologyOverField S.k S.f N 1) :=
     finiteDimensional_cohomologyOverField_of_isProper S.k S.f _ 1
@@ -212,18 +214,18 @@ section Degree
 variable (L : S.X.Modules) [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
 
 /-- `ℒ` is coherent, being finite locally free of rank one. -/
-theorem isCoherent_of_isInvertible' : L.IsCoherent :=
+theorem isCoherent_of_isInvertible' : (Root.SheafOfModules.IsCoherent L) :=
   have := S.proper
   Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank S.k S.f L 1
 
 /-- **The degree of a coherent `ℱ` along `ℒ`**, `χ(ℱ ⊗ ℒ) - χ(ℱ)`: the quantity of
 [Stacks, Tag 0AYU] at `ℱ` with `ℰ = ℒ`. -/
-abbrev twistDegree (F : S.X.Modules) (hF : F.IsCoherent) : ℤ :=
+abbrev twistDegree (F : S.X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) : ℤ :=
   eulerCharacteristicTensorSheafSub S.k S.f L (S.isCoherent_of_isInvertible' L) 1 F hF
 
 open Stacks.AlgebraicGeometry.ComponentDegreeDevissage in
 /-- `χ(ℱ ⊗ ℒ) - χ(ℱ) = Σ_ξ length_ξ(ℱ) · deg(ℒ|_{C_ξ})` over the one-dimensional components. -/
-theorem twistDegree_eq_sum [Fintype (genericPointsOne S.X)] (F : S.X.Modules) (hF : F.IsCoherent) :
+theorem twistDegree_eq_sum [Fintype (genericPointsOne S.X)] (F : S.X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
     S.twistDegree L F hF = ∑ ξ : genericPointsOne S.X,
       (stalkLengthNat F ξ.val : ℤ) *
         Stacks.AlgebraicGeometry.ComponentDegrees.componentDegree S.k S.f
@@ -236,10 +238,10 @@ variable {L} (hL : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple S.f L)
 
 include hL in
 /-- For a very ample `ℒ` the degree of every coherent module along `ℒ` is nonnegative. -/
-theorem twistDegree_nonneg (F : S.X.Modules) (hF : F.IsCoherent) : 0 ≤ S.twistDegree L F hF := by
+theorem twistDegree_nonneg (F : S.X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) : 0 ≤ S.twistDegree L F hF := by
   classical
   have := S.proper
-  have : IsNoetherian S.X := S.isNoetherian
+  have : AlgebraicGeometry.IsNoetherian S.X := S.isNoetherian
   have : Fintype (genericPointsOne S.X) :=
     @Fintype.ofFinite _
       (Stacks.AlgebraicGeometry.ComponentDegrees.finite_genericPointsOne S.X).to_subtype
@@ -250,12 +252,12 @@ theorem twistDegree_nonneg (F : S.X.Modules) (hF : F.IsCoherent) : 0 ≤ S.twist
 include hL in
 /-- **A coherent module of degree zero along a very ample `ℒ` has zero-dimensional support**:
 its length vanishes at every generic point of a one-dimensional component. -/
-theorem supp_dim_le_zero_of_twistDegree_eq_zero (F : S.X.Modules) (hF : F.IsCoherent)
+theorem supp_dim_le_zero_of_twistDegree_eq_zero (F : S.X.Modules) (hF : (Root.SheafOfModules.IsCoherent F))
     (h0 : S.twistDegree L F hF = 0) :
     topologicalKrullDim (SheafOfModules.supp F) ≤ 0 := by
   classical
   have := S.proper
-  have : IsNoetherian S.X := S.isNoetherian
+  have : AlgebraicGeometry.IsNoetherian S.X := S.isNoetherian
   have : Fintype (genericPointsOne S.X) :=
     @Fintype.ofFinite _
       (Stacks.AlgebraicGeometry.ComponentDegrees.finite_genericPointsOne S.X).to_subtype
@@ -288,7 +290,7 @@ variable (L : S.X.Modules) [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCat
 
 /-- `ℒ^{⊗ (n + 1)}`, the tensor power of [Stacks, Tag 01CK] in degree `n + 1`. -/
 abbrev succPow (n : ℕ) : S.X.Modules :=
-  _root_.SheafOfModules.tensorPower (Opens.grothendieckTopology S.X) L (n + 1)
+  SheafOfModules.tensorPower (Opens.grothendieckTopology S.X) L (n + 1)
 
 omit [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L] in
 /-- `ℒ^{⊗ 1} = ℒ`. -/
@@ -337,20 +339,20 @@ theorem nonempty_generatingSections_succPow (σ : L.GeneratingSections) (n : ℕ
   ⟨(Stacks.SheafOfModules.exists_generatingSections_tensorPower _ σ (n + 1)).choose⟩
 
 /-- The tensor product of two coherent modules on the curve, as an instance-free statement. -/
-theorem isCoherent_tensorSheaf' (F G : S.X.Modules) (hF : F.IsCoherent) (hG : G.IsCoherent) :
-    ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf,
+theorem isCoherent_tensorSheaf' (F G : S.X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) (hG : (Root.SheafOfModules.IsCoherent G)) :
+    (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf,
       Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf) (forget₂ CommRingCat RingCat)
-      (S.X.ringCatSheaf.property)⟩).obj F).obj G)).IsCoherent :=
+      (S.X.ringCatSheaf.property)⟩).obj F).obj G))) :=
   @SheafOfModules.tensorSheaf_isCoherent S.X.toRingedSpace F G hF hG
 
 /-- The positive tensor powers `ℒ^{⊗ (n + 1)}` of an invertible module are coherent. -/
-theorem isCoherent_succPow (n : ℕ) : (S.succPow L n).IsCoherent :=
+theorem isCoherent_succPow (n : ℕ) : (Root.SheafOfModules.IsCoherent (S.succPow L n)) :=
   @isCoherent_of_isInvertible' S (S.succPow L n) (S.isInvertible_succPow L n)
 
 /-- **`χ(𝒢 ⊗ ℒ^{⊗ (n + 1)}) = χ(𝒢) + (n + 1)(χ(𝒢 ⊗ ℒ) - χ(𝒢))`** for coherent `𝒢`: the Euler
 characteristic is additive in the invertible factor ([Stacks, Tag 0AYX] in the form
 `AlgebraicGeometry.eulerCharacteristic_tensorSheaf_tensorSheaf_add_of_isCoherent`). -/
-theorem eulerCharacteristic_tensorSheaf_succPow (G : S.X.Modules) (hG : G.IsCoherent) :
+theorem eulerCharacteristic_tensorSheaf_succPow (G : S.X.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) :
     ∀ n : ℕ,
     @eulerCharacteristic S.k _ S.X S.f _ (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf,
       Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf) (forget₂ CommRingCat RingCat)
@@ -437,7 +439,7 @@ dim H¹(ℒ^{⊗ -(n+1)})`, and `H⁰(ℒ^{⊗ -(n+1)}) = 0` because `ℒ^{⊗ (
 and not trivial, so the last dimension is `deg(ℒ^{⊗ (n+1)}) - χ(𝒪_X)` by Riemann–Roch. -/
 theorem eulerCharacteristic_add_mul_twistDegree_le (σ : L.GeneratingSections)
     (hd : 2 ≤ invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) L)
-    (G : S.X.Modules) (hG : G.IsCoherent) (ι : G ⟶ Stacks.Duality.dualizingSheafOverField S.f)
+    (G : S.X.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (ι : G ⟶ Stacks.Duality.dualizingSheafOverField S.f)
     [Mono ι] (n : ℕ) :
     @eulerCharacteristic S.k _ S.X S.f _ G hG + ((n : ℤ) + 1) * S.twistDegree L G hG ≤
       ((n : ℤ) + 1) * invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) L -
@@ -452,10 +454,10 @@ theorem eulerCharacteristic_add_mul_twistDegree_le (σ : L.GeneratingSections)
   have hinv : Subsingleton Γ(tensorPowerModule M (-1), (⊤ : S.X.Opens)) :=
     subsingleton_globalSections_inverse_of_generatingSections M σM
       (S.not_isTrivial_of_two_le_invertibleCurveDegree M hdM)
-  have hNcoh : (tensorPowerModule M (-1)).IsCoherent :=
+  have hNcoh : (Root.SheafOfModules.IsCoherent (tensorPowerModule M (-1))) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank S.k S.f
       (tensorPowerModule M (-1)) 1
-  have hunit : (SheafOfModules.unit S.X.ringCatSheaf).IsCoherent :=
+  have hunit : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit S.X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k S.f
   have hinverse := eulerCharacteristic_eq_sub_of_isZero S.k S.f (tensorPowerModule M (-1))
     (fun m hm => S.isZero_cohomologyOverField_of_two_le _ m hm)
@@ -544,7 +546,7 @@ generated `ℒ` of degree at least two: let `n → ∞` in
 `eulerCharacteristic_add_mul_twistDegree_le`. -/
 theorem twistDegree_le_of_mono (σ : L.GeneratingSections)
     (hd : 2 ≤ invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) L)
-    (G : S.X.Modules) (hG : G.IsCoherent) (ι : G ⟶ Stacks.Duality.dualizingSheafOverField S.f)
+    (G : S.X.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (ι : G ⟶ Stacks.Duality.dualizingSheafOverField S.f)
     [Mono ι] :
     S.twistDegree L G hG ≤ invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) L := by
   by_contra hlt
@@ -564,7 +566,7 @@ theorem twistDegree_le_of_mono (σ : L.GeneratingSections)
   nlinarith
 
 /-- **`χ(𝒢) ≤ dim_k H⁰(X, ω_X)`** for a coherent submodule `𝒢 ⊆ ω_X`. -/
-theorem eulerCharacteristic_le_of_mono (G : S.X.Modules) (hG : G.IsCoherent)
+theorem eulerCharacteristic_le_of_mono (G : S.X.Modules) (hG : (Root.SheafOfModules.IsCoherent G))
     (ι : G ⟶ Stacks.Duality.dualizingSheafOverField S.f) [Mono ι] :
     @eulerCharacteristic S.k _ S.X S.f _ G hG ≤
       (Module.finrank S.k (cohomologyOverField S.k S.f
@@ -593,8 +595,8 @@ variable {L} in
 /-- **A step of the stabilization**: for coherent `A ⊆ B ⊆ ω_X` the quotient `B/A` is coherent,
 `χ` and the degree along `ℒ` are additive, and `B ≤ A` as soon as `B/A = 0`. -/
 theorem exists_quotient_of_le {A B : Subobject (Stacks.Duality.dualizingSheafOverField S.f)}
-    (h : A ≤ B) (hA : (A : S.X.Modules).IsCoherent) (hB : (B : S.X.Modules).IsCoherent) :
-    ∃ (C : S.X.Modules) (hC : C.IsCoherent), (IsZero C → B ≤ A) ∧
+    (h : A ≤ B) (hA : (Root.SheafOfModules.IsCoherent (A : S.X.Modules))) (hB : (Root.SheafOfModules.IsCoherent (B : S.X.Modules))) :
+    ∃ (C : S.X.Modules) (hC : (Root.SheafOfModules.IsCoherent C)), (IsZero C → B ≤ A) ∧
       @eulerCharacteristic S.k _ S.X S.f _ _ hB =
         @eulerCharacteristic S.k _ S.X S.f _ _ hA + @eulerCharacteristic S.k _ S.X S.f _ C hC ∧
       S.twistDegree L _ hB = S.twistDegree L _ hA + S.twistDegree L C hC := by
@@ -609,9 +611,9 @@ theorem exists_quotient_of_le {A B : Subobject (Stacks.Duality.dualizingSheafOve
   · have : Epi ι := (Preadditive.epi_iff_isZero_cokernel ι).mpr hz
     have : IsIso ι := isIso_of_mono_of_epi ι
     exact Subobject.le_of_comm (inv ι) (by rw [IsIso.inv_comp_eq, Subobject.ofLE_arrow])
-  · have : T.X₁.IsCoherent := hA
-    have : T.X₂.IsCoherent := hB
-    have : T.X₃.IsCoherent := hC
+  · have : (Root.SheafOfModules.IsCoherent T.X₁) := hA
+    have : (Root.SheafOfModules.IsCoherent T.X₂) := hB
+    have : (Root.SheafOfModules.IsCoherent T.X₃) := hC
     exact eulerCharacteristic_add_of_shortExact S.k S.f hT
   · exact eulerCharacteristicTensorSheafSub_add_of_shortExact S.k S.f L
       (S.isCoherent_of_isInvertible' L) 1 hT hA hB hC
@@ -619,7 +621,7 @@ theorem exists_quotient_of_le {A B : Subobject (Stacks.Duality.dualizingSheafOve
 
 /-- `χ(𝒞) = dim_k H⁰(X, 𝒞)` for a coherent `𝒞` with zero-dimensional support. -/
 private theorem eulerCharacteristic_eq_finrank_zero_of_supp_dim_le_zero (C : S.X.Modules)
-    (hC : C.IsCoherent) (hsupp : topologicalKrullDim (SheafOfModules.supp C) ≤ 0) :
+    (hC : (Root.SheafOfModules.IsCoherent C)) (hsupp : topologicalKrullDim (SheafOfModules.supp C) ≤ 0) :
     @eulerCharacteristic S.k _ S.X S.f _ C hC =
       Module.finrank S.k (cohomologyOverField S.k S.f C 0) := by
   rw [@eulerCharacteristic_eq_sub_of_isZero S.k _ S.X S.f _ C hC
@@ -646,13 +648,13 @@ then `χ` contains all others (`exists_forall_le_of_bddAbove_of_monotone`), and 
 theorem isCoherent_dualizingSheafOverField_of_generatingSections
     (hL : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple S.f L) (σ : L.GeneratingSections)
     (hd : 2 ≤ invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) L) :
-    (Stacks.Duality.dualizingSheafOverField S.f).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f)) := by
   set ω := Stacks.Duality.dualizingSheafOverField S.f with hωdef
   have hωq : ω.IsQuasicoherent := Stacks.Duality.isQuasicoherent_dualizingSheafOverField S.f
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
-  have : IsNoetherian S.X := S.isNoetherian
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : AlgebraicGeometry.IsNoetherian S.X := S.isNoetherian
   let Q := {A : Subobject ω // (A : S.X.Modules).IsQuasicoherent ∧ (A : S.X.Modules).IsFiniteType}
-  have coh : ∀ A : Q, (A.val : S.X.Modules).IsCoherent := fun A =>
+  have coh : ∀ A : Q, (Root.SheafOfModules.IsCoherent (A.val : S.X.Modules)) := fun A =>
     have := A.property.1
     have := A.property.2
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType _
@@ -735,9 +737,9 @@ theorem isCoherent_dualizingSheafOverField (L : S.X.Modules)
     [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
     (hL : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple S.f L)
     (hd : 2 ≤ invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) L) :
-    (Stacks.Duality.dualizingSheafOverField S.f).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f)) := by
   let K := AlgebraicClosure S.k
-  let L' := (Scheme.Modules.pullback (S.baseChangeProj K)).obj L
+  let L' := (AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj L
   let : SheafOfModules.IsInvertible (S.baseChange K).X.presheaf
       (S.baseChange K).X.ringCatSheaf.property L' :=
     S.isInvertible_pullback_baseChangeProj K L
@@ -751,28 +753,28 @@ theorem isCoherent_dualizingSheafOverField (L : S.X.Modules)
     (S.baseChange K).isCoherent_dualizingSheafOverField_of_generatingSections L' hL' σ hd'
   have hftK : (Stacks.Duality.dualizingSheafOverField (S.baseChange K).f).IsFiniteType :=
     have := hcohK
-    SheafOfModules.IsCoherent.isFiniteType
-  have hft' : ((Scheme.Modules.pullback (S.baseChangeProj K)).obj
+    Root.SheafOfModules.IsCoherent.isFiniteType
+  have hft' : ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj
       (Stacks.Duality.dualizingSheafOverField S.f)).IsFiniteType :=
     Stacks.Coherent.isFiniteType_of_iso_local (S.pullbackDualizingSheafOverFieldIso K).symm hftK
   have := Stacks.Duality.isQuasicoherent_dualizingSheafOverField S.f
   have hφ : (CommRingCat.ofHom (algebraMap S.k K)).hom.FaithfullyFlat :=
     RingHom.faithfullyFlat_algebraMap_iff.2 inferInstance
-  have : Flat (Spec.map (CommRingCat.ofHom (algebraMap S.k K))) :=
-    ((flat_and_surjective_SpecMap_iff _).2 hφ).1
-  have : Surjective (Spec.map (CommRingCat.ofHom (algebraMap S.k K))) :=
-    ((flat_and_surjective_SpecMap_iff _).2 hφ).2
-  have : Flat (S.baseChangeProj K) :=
-    Flat.isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback _ _).flip inferInstance
-  have : Surjective (S.baseChangeProj K) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Surjective)
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S.k K))) :=
+    ((AlgebraicGeometry.flat_and_surjective_SpecMap_iff _).2 hφ).1
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S.k K))) :=
+    ((AlgebraicGeometry.flat_and_surjective_SpecMap_iff _).2 hφ).2
+  have : AlgebraicGeometry.Flat (S.baseChangeProj K) :=
+    AlgebraicGeometry.Flat.isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback _ _).flip inferInstance
+  have : AlgebraicGeometry.Surjective (S.baseChangeProj K) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Surjective)
       (IsPullback.of_hasPullback _ _).flip inferInstance
-  have : QuasiCompact (S.baseChangeProj K) :=
+  have : AlgebraicGeometry.QuasiCompact (S.baseChangeProj K) :=
     have := S.isAffineHom_baseChangeProj K
     inferInstance
   have hft : (Stacks.Duality.dualizingSheafOverField S.f).IsFiniteType :=
     isFiniteType_of_pullback_of_flat_surjective (S.baseChangeProj K) _ hft'
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   exact
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType _
 
@@ -806,3 +808,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

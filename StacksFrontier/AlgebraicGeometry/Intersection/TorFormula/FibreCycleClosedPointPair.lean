@@ -35,7 +35,7 @@ the assembly.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
   TopologicalSpace
 
 universe u
@@ -99,7 +99,7 @@ pair of points themselves."]
 theorem tag_0B07 (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
     [LocallyOfFiniteType p] (Kf : Type u) [Field Kf] [IsAlgClosed Kf]
     (hC : C.S = AlgebraicGeometry.Spec (CommRingCat.of Kf))
-    [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)] (hX : IsRegular X) (k : ℤ)
+    [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)] (hX : AlgebraicGeometry.IsRegular X) (k : ℤ)
     (a b : relativeProjectiveLine C.S) (ha : IsClosed {a}) (hb : IsClosed {b}) (hab : a ≠ b) :
     haveI : IsLocallyNoetherian (projectiveLineProduct p) :=
       LocallyOfFiniteType.isLocallyNoetherian
@@ -108,7 +108,7 @@ theorem tag_0B07 (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
             pullback.snd p (relativeProjectiveLine C.S ↘ C.S)) x = a) ∧
         ∀ x : X, (closedPointSection Kf hC b hb p ≫
           pullback.snd p (relativeProjectiveLine C.S ↘ C.S)) x = b) ∧
-      (∀ W : (projectiveLineProduct p).IdealSheafData, IsIntegral W.subscheme →
+      (∀ W : (projectiveLineProduct p).IdealSheafData, AlgebraicGeometry.IsIntegral W.subscheme →
         (∀ ξ : genericPoints W.subscheme,
           relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1) →
         ∀ hWD : schemeDeltaDimension C

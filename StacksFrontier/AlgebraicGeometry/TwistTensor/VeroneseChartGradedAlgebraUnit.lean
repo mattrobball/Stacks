@@ -117,7 +117,7 @@ instead, at no extra cost.
 universe u
 
 open CategoryTheory MonoidalCategory AlgebraicGeometry TopologicalSpace Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open Stacks.Ample Stacks.RelativeVeryAmple
 open Stacks.AmpleFiniteAvoidance (grading)
 open Stacks.AlgebraicGeometry.HyperplaneTwistSequence
@@ -202,7 +202,7 @@ variable {X : Scheme.{u}} (L : X.Modules) [IsInvertibleModule X L]
 the spelling `Stacks.AlgebraicGeometry.TwistTensor.pullbackTwistUnit` and the unit laws of the
 pulled-back multiplication of [Stacks, Tag 01MO] are stated at. -/
 abbrev projHomRS :
-    X.toRingedSpace ⟶ (AlgebraicGeometry.Proj (grading L)).toRingedSpace :=
+    X.toRingedSpace ⟶ (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).toRingedSpace :=
   (Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL).toLRSHom.toShHom
 
 /-! ### The unit of the source algebra -/
@@ -215,12 +215,12 @@ This is `Stacks.AlgebraicGeometry.TwistTensor.pullbackTwistUnit`, which exists f
 morphism of ringed spaces into `Proj 𝒮`, read at the `X.Modules` spelling; the ascription is the
 whole content, and `pbTwistUnit_eq` records that it changes no term. -/
 def pbTwistUnit : 𝟙_ X.Modules ⟶ pbTwist L hL 0 :=
-  Stacks.AlgebraicGeometry.TwistTensor.pullbackTwistUnit (grading L) (projHomRS L hL)
+  Stacks.AlgebraicGeometry.TwistTensor.pullbackTwistUnit (AmpleFiniteAvoidance.grading L) (projHomRS L hL)
 
 /-- **The retyping changes no term.** -/
 theorem pbTwistUnit_eq :
     pbTwistUnit L hL =
-      Stacks.AlgebraicGeometry.TwistTensor.pullbackTwistUnit (grading L) (projHomRS L hL) :=
+      Stacks.AlgebraicGeometry.TwistTensor.pullbackTwistUnit (AmpleFiniteAvoidance.grading L) (projHomRS L hL) :=
   rfl
 
 /-- **The source multiplication is the pulled-back multiplication of the twists**, at the
@@ -233,15 +233,15 @@ This is the mirror of
 same boundary on [Stacks, Tag 01MU]'s open `W₁`. -/
 theorem pbTwistMul_eq_pullbackTwistMul (n m : ℤ) :
     pbTwistMul L hL n m =
-      Stacks.AlgebraicGeometry.TwistTensor.pullbackTwistMulRS (grading L) (projHomRS L hL) n m := by
+      Stacks.AlgebraicGeometry.TwistTensor.pullbackTwistMulRS (AmpleFiniteAvoidance.grading L) (projHomRS L hL) n m := by
   have hinv : inv (pullbackTensorComparison (projHomRS L hL)
-        (Stacks.AlgebraicGeometry.TwistTensor.twist (grading L) n)
-        (Stacks.AlgebraicGeometry.TwistTensor.twist (grading L) m)) =
+        (Stacks.AlgebraicGeometry.TwistTensor.twist (AmpleFiniteAvoidance.grading L) n)
+        (Stacks.AlgebraicGeometry.TwistTensor.twist (AmpleFiniteAvoidance.grading L) m)) =
       (pullbackTensorModulesIso (Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL)
-        (twistingSheaf (grading L) n) (twistingSheaf (grading L) m)).inv :=
+        (twistingSheaf (AmpleFiniteAvoidance.grading L) n) (twistingSheaf (AmpleFiniteAvoidance.grading L) m)).inv :=
     IsIso.inv_eq_of_hom_inv_id
       (pullbackTensorModulesIso (Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL)
-        (twistingSheaf (grading L) n) (twistingSheaf (grading L) m)).hom_inv_id
+        (twistingSheaf (AmpleFiniteAvoidance.grading L) n) (twistingSheaf (AmpleFiniteAvoidance.grading L) m)).hom_inv_id
   rw [pbTwistMul_eq, Stacks.AlgebraicGeometry.TwistTensor.pullbackTwistMulRS_eq,
     Stacks.AlgebraicGeometry.TwistTensor.pullbackTwistMul, hinv]
   rfl
@@ -258,7 +258,7 @@ theorem pbTwistUnit_pbTwistMul (m : ℤ) :
       (λ_ (pbTwist L hL m)).hom ≫ eqToHom (congrArg (pbTwist L hL) (zero_add m).symm) := by
   rw [pbTwistMul_eq_pullbackTwistMul, pbTwistUnit_eq]
   refine Eq.trans (Stacks.AlgebraicGeometry.TwistTensor.pullbackTwistMul_one_left
-    (grading L) (projHomRS L hL) m) ?_
+    (AmpleFiniteAvoidance.grading L) (projHomRS L hL) m) ?_
   rw [eqToHom_map]
   rfl
 
@@ -274,7 +274,7 @@ theorem pbTwistMul_pbTwistUnit (n : ℤ) :
       (ρ_ (pbTwist L hL n)).hom ≫ eqToHom (congrArg (pbTwist L hL) (add_zero n).symm) := by
   rw [pbTwistMul_eq_pullbackTwistMul, pbTwistUnit_eq]
   refine Eq.trans (Stacks.AlgebraicGeometry.TwistTensor.pullbackTwistMul_one_right
-    (grading L) (projHomRS L hL) n) ?_
+    (AmpleFiniteAvoidance.grading L) (projHomRS L hL) n) ?_
   rw [eqToHom_map]
   rfl
 

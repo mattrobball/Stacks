@@ -109,14 +109,14 @@ theorem isLocallyFree_coprod_of_small {ι : Type w} [Small.{u} ι]
     (∐ P).IsLocallyFree := by
   have H : ∀ i : I, ∃ D : Type u, Nonempty ((∐ P).over (X i) ≅
       _root_.SheafOfModules.free (R := R.over (X i)) D) := fun i => by
-    obtain ⟨e⟩ := _root_.SheafOfModules.nonempty_iso_free_coprod
+    obtain ⟨e⟩ := nonempty_iso_free_coprod
       (O := R.over (X i))
       (P := fun j : Shrink.{u} ι => (P ((equivShrink ι).symm j)).over (X i))
       (fun j => K i ((equivShrink ι).symm j))
       (fun j => E i ((equivShrink ι).symm j))
     exact ⟨_, ⟨(_root_.SheafOfModules.overFunctor R (X i)).mapIso
-        (_root_.SheafOfModules.sigmaShrinkIso (P := P)).symm ≪≫
-      (_root_.SheafOfModules.overSigmaIso
+        (sigmaShrinkIso (P := P)).symm ≪≫
+      (overSigmaIso
         (fun j : Shrink.{u} ι => P ((equivShrink ι).symm j)) (X i)).symm ≪≫ e⟩⟩
   choose D hD using H
   exact isLocallyFree_of_forall_iso_free X hX D fun i => (hD i).some
@@ -135,8 +135,8 @@ variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
   [∀ U : C, HasSheafify (J.over U) AddCommGrpCat.{u}]
   [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasBinaryProducts C]
-  {F : _root_.SheafOfModules.{u} (Sheaf.toRingCat J Osharp)} [hF : F.IsLocallyFree]
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F)
+  {F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)} [hF : F.IsLocallyFree]
+  (A : TensorExteriorSymmetricAlgebras J F)
 
 /-- **The symmetric algebra of a locally free sheaf of modules is locally free.** The covering
 family is the one that trivialises `F`; no degree needs a smaller object of the site, because
@@ -180,7 +180,7 @@ theorem isLocallyFree_tensorAlgebraSheaf_of_isLocallyFree :
   obtain ⟨q, hq⟩ := hF.exists_isLocallyFreeData
   have H : ∀ (i : q.I) (n : ℕ), ∃ K : Type u,
       Nonempty ((A.tensor.piece (n : ℤ)).over (q.X i) ≅
-        _root_.SheafOfModules.free (R := (Sheaf.toRingCat J Osharp).over (q.X i)) K) := by
+        _root_.SheafOfModules.free (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over (q.X i)) K) := by
     intro i n
     have : IsIso (q.generators i).π := hq.isIso i
     exact exists_nonempty_iso_free_tensorPowerOver A (q.X i) n ((q.generators i).I)

@@ -21,13 +21,16 @@ of the unit of an adjunction at `X`.
   reflects isomorphic objects.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] {E : Type*} [Category* E]
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Bijectivity of a functor on the morphisms `Y ⟶ X` is invariant under isomorphism of
 functors. -/
@@ -37,7 +40,7 @@ theorem bijective_map_iff_of_natIso_unitIsoMapBijective {L L' : C ⥤ D} (e : L 
   have h : (fun f : Y ⟶ X ↦ L'.map f) =
       ((e.app Y).homCongr (e.app X)) ∘ (fun f : Y ⟶ X ↦ L.map f) := by
     funext f
-    simp [Iso.homCongr_apply]
+    simp [CategoryTheory.Iso.homCongr_apply]
   rw [h, ((e.app Y).homCongr (e.app X)).bijective.of_comp_iff']
 
 /-- A composite `L ⋙ L'` is bijective on the morphisms `Y ⟶ X` exactly when `L` is, provided
@@ -63,3 +66,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

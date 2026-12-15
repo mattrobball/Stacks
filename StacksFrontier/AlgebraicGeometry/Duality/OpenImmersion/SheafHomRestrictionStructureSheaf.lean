@@ -54,27 +54,27 @@ variable {S : Scheme.{u}} (U : S.Opens)
 
 /-- **The canonical morphism `𝒪_U ⟶ 𝒪_S|_U`** in `D(𝒪_U)`. -/
 def derivedUnitRestrictHom :
-    derivedUnitObject U.toScheme ⟶
-      (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj (derivedUnitObject S) :=
+    AlgebraicGeometry.derivedUnitObject U.toScheme ⟶
+      (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj (AlgebraicGeometry.derivedUnitObject S) :=
   letI := Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits
     (R := S.ringCatSheaf) U
   letI := Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits
     (R := S.ringCatSheaf) U
-  RingedSite.siteEquivDerivedStructureSheafHom (X := (ringedSite S.sheaf).over U)
+  AlgebraicGeometry.RingedSite.siteEquivDerivedStructureSheafHom (X := (ringedSite S.sheaf).over U)
       (Y := ringedSite U.toScheme.sheaf) U.overEquivalence.symm (schemeOpenPhi U)
       (hlim := inferInstanceAs (PreservesFiniteLimits (Scheme.Modules.overEquiv U).functor))
       (hcolim := inferInstanceAs (PreservesFiniteColimits (Scheme.Modules.overEquiv U).functor)) ≫
     ((Scheme.Modules.overEquiv U).functor).mapDerivedCategory.map
-      (RingedSite.derivedStructureSheafRestrictIso (ringedSite S.sheaf) U).inv ≫
-    (derivedOverFunctorEquiv U).hom.app (derivedUnitObject S)
+      (AlgebraicGeometry.RingedSite.derivedStructureSheafRestrictIso (ringedSite S.sheaf) U).inv ≫
+    (derivedOverFunctorEquiv U).hom.app (AlgebraicGeometry.derivedUnitObject S)
 
 /-- [Stacks, Tag 08DL] for the open subscheme `U`, `R𝓗om(K, L)|_U ≅ R𝓗om(K|_U, L|_U)`
 (`Stacks.SheafOfModules.derivedSheafHomSchemeRestrictionIso`), with the exactness of restriction to
 the slice site supplied. -/
 def restrictDerivedSheafHomIso (K L : DerivedCategory S.Modules) :
     (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj
-        (((RingedSite.derivedSheafHomBifunctor (ringedSite S.sheaf)).flip.obj L).obj (op K)) ≅
-      ((RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).flip.obj
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite S.sheaf)).flip.obj L).obj (op K)) ≅
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).flip.obj
         ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj L)).obj
           (op ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj K)) :=
   letI := Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits
@@ -86,17 +86,17 @@ def restrictDerivedSheafHomIso (K L : DerivedCategory S.Modules) :
 /-- `R𝓗om(𝒪_S, M) ≅ M` (`AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso`), in the
 scheme's spelling of `D(𝒪_S)`. -/
 def schemeStructureSheafHomIso (T : Scheme.{u}) (M : DerivedCategory T.Modules) :
-    ((RingedSite.derivedSheafHomBifunctor (ringedSite T.sheaf)).flip.obj M).obj
-        (op (derivedUnitObject T)) ≅ M :=
-  RingedSite.derivedStructureSheafHomIso (ringedSite T.sheaf) M
+    ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite T.sheaf)).flip.obj M).obj
+        (op (AlgebraicGeometry.derivedUnitObject T)) ≅ M :=
+  AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite T.sheaf) M
 
 /-- `R𝓗om(𝒪_T, M) ≅ M` is natural in `M`. -/
 theorem schemeStructureSheafHomIso_naturality (T : Scheme.{u}) {M N : DerivedCategory T.Modules}
     (φ : M ⟶ N) :
-    ((RingedSite.derivedSheafHomBifunctor (ringedSite T.sheaf)).flip.map φ).app
-        (op (derivedUnitObject T)) ≫ (schemeStructureSheafHomIso T N).hom =
+    ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite T.sheaf)).flip.map φ).app
+        (op (AlgebraicGeometry.derivedUnitObject T)) ≫ (schemeStructureSheafHomIso T N).hom =
       (schemeStructureSheafHomIso T M).hom ≫ φ :=
-  RingedSite.derivedStructureSheafHomIso_naturality (Z := M) (W := N) (ringedSite T.sheaf) φ
+  AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso_naturality (Z := M) (W := N) (ringedSite T.sheaf) φ
 
 /-- The diagram chase of `Stacks.SheafOfModules.restrictDerivedSheafHomIso_structureSheaf`, in
 one abstract category: given the commuting squares `H₁`–`H₇` and `a ≫ βA = 𝟙`, the composite
@@ -130,8 +130,8 @@ theorem bifunctor_mapIso_symm_op_app_comp {C D E : Type*} [Category C] [Category
 /-- **Restriction to an open subscheme carries `R𝓗om(𝒪_S, M) ≅ M` to `R𝓗om(𝒪_U, M|_U) ≅ M|_U`**,
 under [Stacks, Tag 08DL] and the canonical morphism `𝒪_U ⟶ 𝒪_S|_U`. -/
 theorem restrictDerivedSheafHomIso_structureSheaf (M : DerivedCategory S.Modules) :
-    (restrictDerivedSheafHomIso U (derivedUnitObject S) M).hom ≫
-        ((RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).flip.obj
+    (restrictDerivedSheafHomIso U (AlgebraicGeometry.derivedUnitObject S) M).hom ≫
+        ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).flip.obj
           ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj M)).map
             (derivedUnitRestrictHom U).op ≫
         (schemeStructureSheafHomIso U.toScheme
@@ -146,44 +146,44 @@ theorem restrictDerivedSheafHomIso_structureSheaf (M : DerivedCategory S.Modules
   let hc : PreservesFiniteColimits (Scheme.Modules.overEquiv U).functor := inferInstance
   let F₁ := derivedRestrict S.sheaf U
   let F₂ := ((Scheme.Modules.overEquiv U).functor).mapDerivedCategory
-  let εs := RingedSite.derivedStructureSheafRestrictIso (ringedSite S.sheaf) U
+  let εs := AlgebraicGeometry.RingedSite.derivedStructureSheafRestrictIso (ringedSite S.sheaf) U
   refine restrictDerivedSheafHomIso_structureSheaf_chase F₂ _ _ _ _ _ _ _
-    (((RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).map
+    (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).map
       (derivedUnitRestrictHom U).op).app (F₂.obj (F₁.obj M)))
-    (((RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).obj
-      (op (derivedUnitObject U.toScheme))).map ((derivedOverFunctorEquiv U).hom.app M))
+    (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).obj
+      (op (AlgebraicGeometry.derivedUnitObject U.toScheme))).map ((derivedOverFunctorEquiv U).hom.app M))
     (schemeStructureSheafHomIso U.toScheme (F₂.obj (F₁.obj M))).hom
     ((derivedOverFunctorEquiv U).hom.app M)
-    (((RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).map
+    (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).map
       (F₂.map εs.inv).op).app (F₂.obj (F₁.obj M)))
-    (((RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).map
-      (RingedSite.siteEquivDerivedStructureSheafHom (X := (ringedSite S.sheaf).over U)
+    (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).map
+      (AlgebraicGeometry.RingedSite.siteEquivDerivedStructureSheafHom (X := (ringedSite S.sheaf).over U)
         (Y := ringedSite U.toScheme.sheaf) U.overEquivalence.symm (schemeOpenPhi U)
         (hlim := hl)
         (hcolim := hc)).op).app
       (F₂.obj (F₁.obj M)))
-    (((RingedSite.derivedSheafHomBifunctor ((ringedSite S.sheaf).over U)).map εs.inv.op).app
+    (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite S.sheaf).over U)).map εs.inv.op).app
       (F₁.obj M))
-    (RingedSite.siteEquivDerivedSheafHomIsoOfIso (X := (ringedSite S.sheaf).over U)
+    (AlgebraicGeometry.RingedSite.siteEquivDerivedSheafHomIsoOfIso (X := (ringedSite S.sheaf).over U)
         (Y := ringedSite U.toScheme.sheaf) U.overEquivalence.symm (schemeOpenPhi U)
         (hφ := isIso_schemeOpenPhi U)
         (hlim := hl)
         (hcolim := hc)
-        (RingedSite.derivedStructureSheaf ((ringedSite S.sheaf).over U)) (F₁.obj M)).hom
-    (@Iso.hom _ _ _ _ (RingedSite.derivedStructureSheafHomIso ((ringedSite S.sheaf).over U)
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf ((ringedSite S.sheaf).over U)) (F₁.obj M)).hom
+    (@Iso.hom _ _ _ _ (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso ((ringedSite S.sheaf).over U)
       (F₁.obj M)))
     (F₁.map (schemeStructureSheafHomIso S M).hom)
     ((derivedOverFunctorEquiv U).hom.app _) _ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · exact ((RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).map
+  · exact ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).map
       (derivedUnitRestrictHom U).op).naturality ((derivedOverFunctorEquiv U).hom.app M)
-  · exact RingedSite.derivedStructureSheafHomIso_naturality (ringedSite U.toScheme.sheaf) _
+  · exact AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso_naturality (ringedSite U.toScheme.sheaf) _
   · exact bifunctor_mapIso_symm_op_app_comp _ _ _ _ _ rfl _
   · exact (derivedSheafHomSchemeOpenIso_natural_left U _ εs.inv).symm
-  · exact RingedSite.siteEquivDerivedSheafHomIsoOfIso_structureSheaf _ _
+  · exact AlgebraicGeometry.RingedSite.siteEquivDerivedSheafHomIsoOfIso_structureSheaf _ _
       (hφ := isIso_schemeOpenPhi U)
       (hlim := hl)
       (hcolim := hc) _
-  · exact RingedSite.derivedStructureSheafHomIso_restrict (ringedSite S.sheaf) U M
+  · exact AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso_restrict (ringedSite S.sheaf) U M
   · exact (derivedOverFunctorEquiv U).hom.naturality _
   · exact Iso.inv_hom_id_app (derivedOverFunctorEquiv U) _
 

@@ -43,6 +43,7 @@ over the base is pseudo-coherent", carried along a base change.
 * `AlgebraicGeometry.Space.isPseudoCoherent_derivedModulePushforward_of_noetherianModel`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -53,18 +54,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The derived direct image of a perfect object with support proper over a Noetherian model.**
 Let `f₀ : X₀ ⟶ Y₀` be flat and of finite presentation with `Y₀` affine and Noetherian, `T₀ ⊆ |X₀|`
@@ -152,3 +154,4 @@ theorem isPseudoCoherent_derivedModulePushforward_of_noetherianModel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

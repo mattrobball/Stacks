@@ -59,15 +59,17 @@ change, which is `AlgebraicGeometry.Space.IsRepresentableByAlgebraicSpaces.of_is
 * [Stacks Project, Tag 05LA](https://stacks.math.columbia.edu/tag/05LA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 03Y1.** A composition of morphisms of presheaves on the big fppf site of `S` which
 are representable by algebraic spaces is representable by algebraic spaces.
@@ -118,3 +120,4 @@ theorem HasProperty.of_isPullback {P : MorphismProperty (AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

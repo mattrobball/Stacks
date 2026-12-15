@@ -54,21 +54,23 @@ preserves, so the base change of a finite étale morphism is read off in schemes
 * [Stacks Project, Tag 0BLZ](https://stacks.math.columbia.edu/tag/0BLZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Being finite and étale on underlying schemes, as a morphism property of the big fppf
 category over `S`. -/
 @[ega "IV 18.10.9"]
 def finiteEtaleHom : MorphismProperty (BigFppfOver B S hS) :=
-  ((@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u})).inverseImage
+  ((@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})).inverseImage
     (BigFppfOver.toScheme B S hS)
 
 /-- The category `FÉt` of Stacks 0BLY over a big fppf site: an object is a finite étale
@@ -100,10 +102,10 @@ morphism of schemes are stable under base change. -/
 instance finiteEtaleHom_isStableUnderBaseChange :
     (finiteEtaleHom B S hS).IsStableUnderBaseChange where
   of_isPullback sq hg := by
-    have : (@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u}).IsStableUnderBaseChange :=
+    have : (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}).IsStableUnderBaseChange :=
       MorphismProperty.IsStableUnderBaseChange.inf
     exact MorphismProperty.of_isPullback
-      (P := (@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u}))
+      (P := (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (sq.map (BigFppfOver.toScheme B S hS)) hg
 
 /-- A commutative square of finite étale covers lifts the morphism of bases it is built from. -/
@@ -223,7 +225,7 @@ over a covering sieve of that base are equal: the covering sieve pulls back to a
 of the total space of the source, and the fppf topology is subcanonical, so a morphism out of
 the total space is determined by its restrictions along that sieve. -/
 theorem finiteEtaleProjection_eq_of_locallyEqual {x a : FiniteEtaleCovers B S hS} {F G : x ⟶ a}
-    (h : (finiteEtaleProjection B S hS).LocallyEqual (BigFppfOver.topology B S hS) F G) :
+    (h : (CategoryTheory.Functor.LocallyEqual (finiteEtaleProjection B S hS) (BigFppfOver.topology B S hS) F G)) :
     F = G := by
   obtain ⟨hbase, R, hR, hloc⟩ := h
   refine MorphismProperty.Arrow.Hom.ext ?_ hbase
@@ -250,3 +252,4 @@ theorem finiteEtaleProjection_eq_of_locallyEqual {x a : FiniteEtaleCovers B S hS
 end AlgebraicGeometry
 
 end
+end Stacks

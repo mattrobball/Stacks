@@ -207,7 +207,7 @@ extended Čech complex shifted by one. -/
 def alternatingCechXIso (M : ModuleCat.{u} A) (p : ℕ) :
     (Stacks.Cech.alternatingCechComplex (cechStandardOpen fam) (associatedAbPresheaf M)).X p ≅
       (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).obj
-        ((_root_.Cech.cechComplex fam (M : Type u)).X (p + 1)) :=
+        ((Root.Cech.cechComplex fam (M : Type u)).X (p + 1)) :=
   (HomologicalComplex.eval _ _ p).mapIso
       (Stacks.Cech.orderedIsoAlternatingCechComplex (cechStandardOpen fam)
         (associatedAbPresheaf M)).symm ≪≫ ordCechXIso fam M p
@@ -216,7 +216,7 @@ def alternatingCechXIso (M : ModuleCat.{u} A) (p : ℕ) :
 theorem alternatingCechXIso_comm (M : ModuleCat.{u} A) (p : ℕ) :
     (alternatingCechXIso fam M p).hom ≫
         (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).map
-          ((_root_.Cech.cechComplex fam (M : Type u)).d (p + 1) (p + 2)) =
+          ((Root.Cech.cechComplex fam (M : Type u)).d (p + 1) (p + 2)) =
       (Stacks.Cech.alternatingCechComplex (cechStandardOpen fam) (associatedAbPresheaf M)).d
           p (p + 1) ≫ (alternatingCechXIso fam M (p + 1)).hom := by
   simp only [alternatingCechXIso, Iso.trans_hom, Functor.mapIso_hom, Category.assoc,
@@ -381,8 +381,8 @@ bounded-below derived functor. -/
 def rightDerivedEvaluationIsoRightDerivedPlus (p : ℕ) :
     (_root_.SheafOfModules.evaluation (Spec (CommRingCat.of A)).ringCatSheaf
           (op (complementZeroLocus A I))).rightDerived p ⋙ forget₂ _ AddCommGrpCat.{u} ≅
-      (_root_.SheafOfModules.evaluation (Spec (CommRingCat.of A)).ringCatSheaf
-          (op (complementZeroLocus A I))).rightDerivedPlus (p : ℤ) ⋙ forget₂ _ AddCommGrpCat.{u} :=
+      (CategoryTheory.Functor.rightDerivedPlus (_root_.SheafOfModules.evaluation (Spec (CommRingCat.of A)).ringCatSheaf
+          (op (complementZeroLocus A I))) (p : ℤ)) ⋙ forget₂ _ AddCommGrpCat.{u} :=
   Functor.isoWhiskerRight
       (Stacks.Cohomology.HigherDirectImagePresheaf.derivedPlusToStandard
         (_root_.SheafOfModules.evaluation (Spec (CommRingCat.of A)).ringCatSheaf
@@ -391,12 +391,12 @@ def rightDerivedEvaluationIsoRightDerivedPlus (p : ℕ) :
 /-- The cohomology of the bounded-below derived functor of sections over `U` is the cohomology
 of `Stacks.Cohomology.CechDerived.derivedGlobalSectionsFunctor`. -/
 def rightDerivedPlusIsoDerivedGlobalSections (p : ℕ) :
-    (_root_.SheafOfModules.evaluation (Spec (CommRingCat.of A)).ringCatSheaf
-          (op (complementZeroLocus A I))).rightDerivedPlus (p : ℤ) ≅
+    (CategoryTheory.Functor.rightDerivedPlus (_root_.SheafOfModules.evaluation (Spec (CommRingCat.of A)).ringCatSheaf
+          (op (complementZeroLocus A I))) (p : ℤ)) ≅
       Stacks.Cohomology.CechDerived.derivedGlobalSectionsFunctor
           (Spec (CommRingCat.of A)).ringCatSheaf (complementZeroLocus A I) ⋙
           DerivedCategory.Plus.homologyFunctor _ (p : ℤ) := by
-  unfold Functor.rightDerivedPlus Stacks.Cohomology.CechDerived.derivedGlobalSectionsFunctor
+  unfold CategoryTheory.Functor.rightDerivedPlus Stacks.Cohomology.CechDerived.derivedGlobalSectionsFunctor
   exact (Functor.associator _ _ _).symm
 
 /-- **Stacks 01EQ and 01ET for the standard covering.** The canonical map from Čech cohomology
@@ -483,14 +483,14 @@ shifted by one. -/
 def alternatingXIso (M : ModuleCat.{u} A) (p : ℕ) :
     ((alternatingCechFunctor fam).obj M).X p ≅
       (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).obj
-        ((_root_.Cech.cechComplex fam (M : Type u)).X (p + 1)) :=
+        ((Root.Cech.cechComplex fam (M : Type u)).X (p + 1)) :=
   alternatingCechXIso fam M p
 
 /-- `alternatingXIso` commutes with the differentials. -/
 theorem alternatingXIso_comm (M : ModuleCat.{u} A) (p : ℕ) :
     (alternatingXIso fam M p).hom ≫
         (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).map
-          ((_root_.Cech.cechComplex fam (M : Type u)).d (p + 1) (p + 2)) =
+          ((Root.Cech.cechComplex fam (M : Type u)).d (p + 1) (p + 2)) =
       ((alternatingCechFunctor fam).obj M).d p (p + 1) ≫ (alternatingXIso fam M (p + 1)).hom :=
   alternatingCechXIso_comm fam M p
 
@@ -522,7 +522,7 @@ def alternatingScIso (M : ModuleCat.{u} A) (q : ℕ) :
         (q + 2)).obj ((alternatingCechFunctor fam).obj M) ≅
       (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).mapShortComplex.obj
         ((HomologicalComplex.shortComplexFunctor' (ModuleCat.{u} A) (ComplexShape.up ℕ) (q + 1)
-          (q + 2) (q + 3)).obj (_root_.Cech.cechComplex fam (M : Type u))) :=
+          (q + 2) (q + 3)).obj (Root.Cech.cechComplex fam (M : Type u))) :=
   ShortComplex.isoMk (alternatingXIso fam M q) (alternatingXIso fam M (q + 1))
     (alternatingXIso fam M (q + 2)) (alternatingXIso_comm fam M q)
     (alternatingXIso_comm fam M (q + 1))
@@ -543,14 +543,14 @@ with coefficients in `M̃` is the degree-`q + 2` cohomology of `C^•(f₁, …,
 def alternatingHomologyIso (M : ModuleCat.{u} A) (q : ℕ) :
     ((alternatingCechFunctor fam).obj M).homology (q + 1) ≅
       (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).obj
-        ((_root_.Cech.cechComplex fam (M : Type u)).homology (q + 2)) :=
+        ((Root.Cech.cechComplex fam (M : Type u)).homology (q + 2)) :=
   ((alternatingCechFunctor fam).obj M).homologyIsoSc' q (q + 1) (q + 2) (by simp) (by simp) ≪≫
     ShortComplex.homologyMapIso (alternatingScIso fam M q) ≪≫
     ShortComplex.mapHomologyIso ((HomologicalComplex.shortComplexFunctor' (ModuleCat.{u} A)
-      (ComplexShape.up ℕ) (q + 1) (q + 2) (q + 3)).obj (_root_.Cech.cechComplex fam (M : Type u)))
+      (ComplexShape.up ℕ) (q + 1) (q + 2) (q + 3)).obj (Root.Cech.cechComplex fam (M : Type u)))
       (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}) ≪≫
     (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).mapIso
-      ((_root_.Cech.cechComplex fam (M : Type u)).homologyIsoSc' (q + 1) (q + 2) (q + 3)
+      ((Root.Cech.cechComplex fam (M : Type u)).homologyIsoSc' (q + 1) (q + 2) (q + 3)
         (by simp) (by simp)).symm
 
 /-- `alternatingHomologyIso` is natural in the module. -/
@@ -581,9 +581,9 @@ theorem alternatingHomologyIso_naturality {M N : ModuleCat.{u} A} (g : M ⟶ N) 
   have h5 : ShortComplex.homologyMap
       ((HomologicalComplex.shortComplexFunctor' (ModuleCat.{u} A) (ComplexShape.up ℕ) (q + 1)
         (q + 2) (q + 3)).map (cechComplexMap fam g)) ≫
-      ((_root_.Cech.cechComplex fam (N : Type u)).homologyIsoSc' (q + 1) (q + 2) (q + 3)
+      ((Root.Cech.cechComplex fam (N : Type u)).homologyIsoSc' (q + 1) (q + 2) (q + 3)
         (by simp) (by simp)).inv =
-      ((_root_.Cech.cechComplex fam (M : Type u)).homologyIsoSc' (q + 1) (q + 2) (q + 3)
+      ((Root.Cech.cechComplex fam (M : Type u)).homologyIsoSc' (q + 1) (q + 2) (q + 3)
         (by simp) (by simp)).inv ≫
       HomologicalComplex.homologyMap (cechComplexMap fam g) (q + 2) := by
     refine (Iso.comp_inv_eq _).2 ?_

@@ -37,16 +37,19 @@ This is Mathlib-level infrastructure about Mathlib-only notions and belongs upst
 `Mathlib/Algebra/Homology/ShortComplex/PreservesHomology.lean`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits
 
 namespace ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C D : Type*} [Category* C] [Category* D] [HasZeroMorphisms C] [HasZeroMorphisms D]
-  (S : ShortComplex C) (F : C ⥤ D) [F.PreservesZeroMorphisms]
+  (S : CategoryTheory.ShortComplex C) (F : C ⥤ D) [F.PreservesZeroMorphisms]
 
 /-- The comparison isomorphism `S.mapHomologyIso F : (S.map F).homology ≅ F.obj S.homology` is
 compatible with the projection `homologyπ` from cycles to homology and with the comparison
@@ -57,10 +60,10 @@ lemma homologyπ_comp_mapHomologyIso_hom [S.HasHomology] [(S.map F).HasHomology]
     (S.map F).homologyπ ≫ (S.mapHomologyIso F).hom =
       (S.mapCyclesIso F).hom ≫ F.map S.homologyπ := by
   have hiso : S.leftHomologyData.homologyIso.inv = S.leftHomologyIso.hom :=
-    congrArg Iso.inv (LeftHomologyData.homologyIso_leftHomologyData S)
+    congrArg CategoryTheory.Iso.inv (CategoryTheory.ShortComplex.LeftHomologyData.homologyIso_leftHomologyData S)
   have e : (S.mapHomologyIso F).hom =
       (S.leftHomologyData.map F).homologyIso.hom ≫ F.map S.leftHomologyIso.hom :=
-    (congrArg Iso.hom (S.leftHomologyData.mapHomologyIso_eq F)).trans
+    (congrArg CategoryTheory.Iso.hom (S.leftHomologyData.mapHomologyIso_eq F)).trans
       (congrArg (fun g => (S.leftHomologyData.map F).homologyIso.hom ≫ F.map g) hiso)
   calc (S.map F).homologyπ ≫ (S.mapHomologyIso F).hom
       = (S.map F).homologyπ ≫
@@ -71,7 +74,7 @@ lemma homologyπ_comp_mapHomologyIso_hom [S.HasHomology] [(S.map F).HasHomology]
     _ = ((S.leftHomologyData.map F).cyclesIso.hom ≫ (S.leftHomologyData.map F).π) ≫
           F.map S.leftHomologyIso.hom :=
         congrArg (fun g => g ≫ F.map S.leftHomologyIso.hom)
-          (LeftHomologyData.homologyπ_comp_homologyIso_hom (S.map F)
+          (CategoryTheory.ShortComplex.LeftHomologyData.homologyπ_comp_homologyIso_hom (S.map F)
             (S.leftHomologyData.map F))
     _ = (S.leftHomologyData.map F).cyclesIso.hom ≫
           (S.leftHomologyData.map F).π ≫ F.map S.leftHomologyIso.hom := assoc _ _ _
@@ -80,7 +83,7 @@ lemma homologyπ_comp_mapHomologyIso_hom [S.HasHomology] [(S.map F).HasHomology]
         congrArg
           (fun g => (S.leftHomologyData.map F).cyclesIso.hom ≫
             g ≫ F.map S.leftHomologyIso.hom)
-          (LeftHomologyData.map_π S.leftHomologyData F)
+          (CategoryTheory.ShortComplex.LeftHomologyData.map_π S.leftHomologyData F)
     _ = (S.mapCyclesIso F).hom ≫ F.map S.homologyπ :=
         congrArg (fun g => (S.leftHomologyData.map F).cyclesIso.hom ≫ g)
           (F.map_comp S.leftHomologyπ S.leftHomologyIso.hom).symm
@@ -91,7 +94,7 @@ of the inclusion of the cycles of `S`. -/
 @[reassoc]
 lemma mapCyclesIso_inv_comp_iCycles [S.HasLeftHomology] [F.PreservesLeftHomologyOf S] :
     (S.mapCyclesIso F).inv ≫ (S.map F).iCycles = F.map S.iCycles := by
-  rw [← mapCyclesIso_hom_iCycles S F, Iso.inv_hom_id_assoc]
+  rw [← CategoryTheory.ShortComplex.mapCyclesIso_hom_iCycles S F, CategoryTheory.Iso.inv_hom_id_assoc]
 
 /-- The inverse form of `ShortComplex.homologyπ_comp_mapHomologyIso_hom`, on the cycles side. -/
 @[reassoc]
@@ -99,7 +102,7 @@ lemma mapCyclesIso_inv_comp_homologyπ [S.HasHomology] [(S.map F).HasHomology]
     [F.PreservesLeftHomologyOf S] :
     (S.mapCyclesIso F).inv ≫ (S.map F).homologyπ ≫ (S.mapHomologyIso F).hom =
       F.map S.homologyπ := by
-  rw [homologyπ_comp_mapHomologyIso_hom, Iso.inv_hom_id_assoc]
+  rw [homologyπ_comp_mapHomologyIso_hom, CategoryTheory.Iso.inv_hom_id_assoc]
 
 /-- The inverse form of `ShortComplex.homologyπ_comp_mapHomologyIso_hom`, on the homology side. -/
 @[reassoc]
@@ -107,11 +110,12 @@ lemma π_comp_mapHomologyIso_inv [S.HasHomology] [(S.map F).HasHomology]
     [F.PreservesLeftHomologyOf S] :
     F.map S.homologyπ ≫ (S.mapHomologyIso F).inv =
       (S.mapCyclesIso F).inv ≫ (S.map F).homologyπ := by
-  rw [← cancel_mono (S.mapHomologyIso F).hom, assoc, assoc, Iso.inv_hom_id, comp_id,
-    homologyπ_comp_mapHomologyIso_hom, Iso.inv_hom_id_assoc]
+  rw [← CategoryTheory.cancel_mono (S.mapHomologyIso F).hom, assoc, assoc, CategoryTheory.Iso.inv_hom_id, comp_id,
+    homologyπ_comp_mapHomologyIso_hom, CategoryTheory.Iso.inv_hom_id_assoc]
 
 end ShortComplex
 
 end CategoryTheory
 
 end
+end Stacks

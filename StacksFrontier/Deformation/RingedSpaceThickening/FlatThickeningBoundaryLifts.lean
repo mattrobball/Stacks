@@ -44,8 +44,9 @@ with the remaining inputs of the boundary computation of **Stacks 08VT**.
 
 @[expose] public section
 
-open TensorProduct
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -727,3 +728,4 @@ theorem baseToSourceIdeal_transition₂₁ :
 end FlatShortExactThickeningDiagram
 
 end AlgebraicGeometry.RingedSpaceThickening
+end Stacks

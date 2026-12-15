@@ -41,17 +41,17 @@ namespace Stacks.Sites.CoverDescent
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
   {𝒴 : Type u₃} [Category.{v₃} 𝒴]
-  (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴) {y : 𝒴} (D : p𝒴.CartesianSliceDatum y)
+  (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴) {y : 𝒴} (D : (CategoryTheory.Functor.CartesianSliceDatum p𝒴 y))
 
 /-- The projection of the 2-fibre product `(𝒞/V) ×_𝒴 𝒳` to `𝒳`. -/
 abbrev sliceTwoFibreProductSnd :
-    TwoFibreProductOver (Over.forget (p𝒴.obj y)) p𝒳 p𝒴 D.sliceMor f ⥤ 𝒳 :=
-  TwoFibreProductOver.snd (Over.forget (p𝒴.obj y)) p𝒳 p𝒴 D.sliceMor f
+    CategoryTheory.TwoFibreProductOver (Over.forget (p𝒴.obj y)) p𝒳 p𝒴 D.sliceMor f ⥤ 𝒳 :=
+  CategoryTheory.TwoFibreProductOver.snd (Over.forget (p𝒴.obj y)) p𝒳 p𝒴 D.sliceMor f
 
 /-- The arrow `f(x) ⟶ y` attached to an arrow `x ⟶ ζ.y` into an object of the 2-fibre product. -/
 abbrev sliceArrowHom {x : 𝒳}
     (a : StructuredArrow x (sliceTwoFibreProductSnd p𝒳 p𝒴 f D)) : f.obj x ⟶ y :=
-  f.map a.hom ≫ ((Presheaf.pushforwardIndexFunctor p𝒳 p𝒴 f D).obj a.right).hom
+  f.map a.hom ≫ ((CategoryTheory.Presheaf.pushforwardIndexFunctor p𝒳 p𝒴 f D).obj a.right).hom
 
 /-- The arrow attached to an arrow into the 2-fibre product is constant along morphisms. -/
 lemma sliceArrowHom_eq_of_hom {x : 𝒳}
@@ -60,9 +60,9 @@ lemma sliceArrowHom_eq_of_hom {x : 𝒳}
   have hw' : f.map b.hom =
       f.map a.hom ≫ f.map ((sliceTwoFibreProductSnd p𝒳 p𝒴 f D).map m.right) := by
     rw [← StructuredArrow.w m, Functor.map_comp]
-  have hc := CostructuredArrow.w ((Presheaf.pushforwardIndexFunctor p𝒳 p𝒴 f D).map m.right)
+  have hc := CostructuredArrow.w ((CategoryTheory.Presheaf.pushforwardIndexFunctor p𝒳 p𝒴 f D).map m.right)
   exact (congrArg (fun t => f.map a.hom ≫ t) hc.symm).trans ((Category.assoc _ _ _).symm.trans
-    (congrArg (· ≫ ((Presheaf.pushforwardIndexFunctor p𝒳 p𝒴 f D).obj b.right).hom) hw'.symm))
+    (congrArg (· ≫ ((CategoryTheory.Presheaf.pushforwardIndexFunctor p𝒳 p𝒴 f D).obj b.right).hom) hw'.symm))
 
 /-- The arrow attached to an arrow into the 2-fibre product is constant on components. -/
 lemma sliceArrowHom_eq_of_zigzag {x : 𝒳}
@@ -97,24 +97,24 @@ lemma twoFibreProductHomPresheafHom_mk {x : 𝒳} {ζ}
     (φ : x ⟶ (sliceTwoFibreProductSnd p𝒳 p𝒴 f D).obj ζ) :
     (twoFibreProductHomPresheafHom p𝒳 p𝒴 f D).app (op x)
       (componentMk (sliceTwoFibreProductSnd p𝒳 p𝒴 f D) φ) =
-      ULift.up (f.map φ ≫ ((Presheaf.pushforwardIndexFunctor p𝒳 p𝒴 f D).obj ζ).hom) := rfl
+      ULift.up (f.map φ ≫ ((CategoryTheory.Presheaf.pushforwardIndexFunctor p𝒳 p𝒴 f D).obj ζ).hom) := rfl
 
-variable (h𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳)
+variable (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳)
 
 /-- The object of the 2-fibre product attached to an arrow `g : f(x) ⟶ y`, with the identity of
 `x` as the arrow into its second component. -/
 def sliceArrowOfHom {x : 𝒳} (g : f.obj x ⟶ y) :
     StructuredArrow x (sliceTwoFibreProductSnd p𝒳 p𝒴 f D) :=
-  StructuredArrow.mk (Y := Presheaf.pushforwardIndexInverseObj p𝒳 p𝒴 f D h𝒴 hf
+  StructuredArrow.mk (Y := CategoryTheory.Presheaf.pushforwardIndexInverseObj p𝒳 p𝒴 f D h𝒴 hf
     (CostructuredArrow.mk g)) (𝟙 x)
 
 /-- The arrow attached to the object of the 2-fibre product determined by `g` is `g`. -/
 lemma sliceArrowHom_sliceArrowOfHom {x : 𝒳} (g : f.obj x ⟶ y) :
     sliceArrowHom p𝒳 p𝒴 f D (sliceArrowOfHom p𝒳 p𝒴 f D h𝒴 hf g) = g := by
-  change f.map (𝟙 x) ≫ (Presheaf.pushforwardIndexInverseObj p𝒳 p𝒴 f D h𝒴 hf
-      (CostructuredArrow.mk g)).iso.inv ≫ D.cone (Presheaf.pushforwardIndexInverseObj p𝒳 p𝒴 f D
+  change f.map (𝟙 x) ≫ (CategoryTheory.Presheaf.pushforwardIndexInverseObj p𝒳 p𝒴 f D h𝒴 hf
+      (CostructuredArrow.mk g)).iso.inv ≫ D.cone (CategoryTheory.Presheaf.pushforwardIndexInverseObj p𝒳 p𝒴 f D
         h𝒴 hf (CostructuredArrow.mk g)).x = g
-  simpa using Presheaf.pushforwardIndexInverseObj_iso_inv_comp_cone p𝒳 p𝒴 f D h𝒴 hf
+  simpa using CategoryTheory.Presheaf.pushforwardIndexInverseObj_iso_inv_comp_cone p𝒳 p𝒴 f D h𝒴 hf
     (CostructuredArrow.mk g)
 
 /-- Every arrow into the 2-fibre product is connected to the one determined by its attached
@@ -127,11 +127,11 @@ lemma componentMk_eq_sliceArrowOfHom {x : 𝒳}
       Quotient.mk (Zigzag.setoid _)
         (sliceArrowOfHom p𝒳 p𝒴 f D h𝒴 hf (sliceArrowHom p𝒳 p𝒴 f D a)) := by
   let ψ : CostructuredArrow.mk (sliceArrowHom p𝒳 p𝒴 f D a) ⟶
-      (Presheaf.pushforwardIndexFunctor p𝒳 p𝒴 f D).obj a.right :=
+      (CategoryTheory.Presheaf.pushforwardIndexFunctor p𝒳 p𝒴 f D).obj a.right :=
     CostructuredArrow.homMk a.hom rfl
   let m : (sliceArrowOfHom p𝒳 p𝒴 f D h𝒴 hf (sliceArrowHom p𝒳 p𝒴 f D a)).right ⟶ a.right :=
-    (Presheaf.pushforwardIndexInverse p𝒳 p𝒴 f D h𝒴 hf).map ψ ≫
-      Presheaf.pushforwardIndexUnitHom p𝒳 p𝒴 f D h𝒴 hf a.right
+    (CategoryTheory.Presheaf.pushforwardIndexInverse p𝒳 p𝒴 f D h𝒴 hf).map ψ ≫
+      CategoryTheory.Presheaf.pushforwardIndexUnitHom p𝒳 p𝒴 f D h𝒴 hf a.right
   have hm : (sliceArrowOfHom p𝒳 p𝒴 f D h𝒴 hf (sliceArrowHom p𝒳 p𝒴 f D a)).hom ≫
       (sliceTwoFibreProductSnd p𝒳 p𝒴 f D).map m = a.hom :=
     (Category.id_comp _).trans (Category.comp_id a.hom)
@@ -163,12 +163,12 @@ on its first factor**: the presheaf of components of the first projection of `�
 the second projection of `𝒵 ×_𝒮 𝒳`, the exchange of factors being an isomorphism of categories
 compatible with the two projections on the nose. -/
 def componentPresheafSwapIso :
-    componentPresheaf (TwoFibreProductOver.fst pA pB pS F G) ≅
-      componentPresheaf (TwoFibreProductOver.snd pB pA pS G F) where
-  hom := componentPresheafMap (TwoFibreProductOver.snd pB pA pS G F)
-    (TwoFibreProductOver.swap pA pB pS F G)
-  inv := componentPresheafMap (TwoFibreProductOver.fst pA pB pS F G)
-    (TwoFibreProductOver.swap pB pA pS G F)
+    componentPresheaf (CategoryTheory.TwoFibreProductOver.fst pA pB pS F G) ≅
+      componentPresheaf (CategoryTheory.TwoFibreProductOver.snd pB pA pS G F) where
+  hom := componentPresheafMap (CategoryTheory.TwoFibreProductOver.snd pB pA pS G F)
+    (CategoryTheory.TwoFibreProductOver.swap pA pB pS F G)
+  inv := componentPresheafMap (CategoryTheory.TwoFibreProductOver.fst pA pB pS F G)
+    (CategoryTheory.TwoFibreProductOver.swap pB pA pS G F)
   hom_inv_id := by
     ext x c
     induction c using Quotient.inductionOn
@@ -183,7 +183,7 @@ end Swap
 /-- **The presheaf represented by the projection of `𝒳 ×_𝒴 (𝒞/V)` to `𝒳` is
 `x ↦ Hom_𝒴(f(x), y)`**, for the 2-fibre product written with `𝒳` as its first factor. -/
 def twoFibreProductFstHomPresheafIso :
-    componentPresheaf (TwoFibreProductOver.fst p𝒳 (Over.forget (p𝒴.obj y)) p𝒴 f D.sliceMor) ≅
+    componentPresheaf (CategoryTheory.TwoFibreProductOver.fst p𝒳 (Over.forget (p𝒴.obj y)) p𝒴 f D.sliceMor) ≅
       f.op ⋙ uliftYoneda.{max u₁ u₂ v₁ v₂}.obj y :=
   componentPresheafSwapIso p𝒳 (Over.forget (p𝒴.obj y)) p𝒴 f D.sliceMor ≪≫
     twoFibreProductHomPresheafIso p𝒳 p𝒴 f D h𝒴 hf

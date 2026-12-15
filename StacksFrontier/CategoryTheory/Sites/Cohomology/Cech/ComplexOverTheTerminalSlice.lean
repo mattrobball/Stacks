@@ -38,7 +38,7 @@ universe w v v' u u'
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 /-- **The projection of the slice at a terminal object is an equivalence.** -/
 public theorem isEquivalence_forget_of_isTerminal {C : Type u} [Category.{v} C] {U : C}

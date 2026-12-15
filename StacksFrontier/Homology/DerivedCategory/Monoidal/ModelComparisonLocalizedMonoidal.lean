@@ -17,14 +17,16 @@ Declarations built on
 * `modelComparisonMonoidal`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 open CochainComplex.KFlatBifunctor
 
 universe w₁ w₂ v u
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 attribute [local instance] homotopyMonoidal
 
@@ -39,7 +41,7 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [BraidedCategory (CochainComplex A ℤ)]
   (h₁ : HasDerivedCategory.{w₁} A) (h₂ : HasDerivedCategory.{w₂} A)
   (hres : ∀ G : CochainComplex A ℤ, ∃ (P : CochainComplex A ℤ) (f : P ⟶ G),
-    _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P ∧ QuasiIso f)
+    KFlatBifunctor.KFlat (curriedTensor A) P ∧ QuasiIso f)
   (Φ : @DerivedCategory A _ _ h₁ ⥤ @DerivedCategory A _ _ h₂)
   (e : @DerivedCategory.Qh A _ _ h₁ ⋙ Φ ≅ @DerivedCategory.Qh A _ _ h₂)
 
@@ -94,3 +96,4 @@ def modelComparisonMonoidal :
 end CochainComplex.KFlatMonoidal
 
 end
+end Stacks

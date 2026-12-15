@@ -63,15 +63,17 @@ subtraction — which is `0` exactly when `j + 1 ≤ k`, as the source's sum ove
 * [Stacks Project, Tag 07Z7](https://stacks.math.columbia.edu/tag/07Z7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Divisors Stacks.FittingFiltration
+open _root_.CategoryTheory Stacks.Divisors Stacks.FittingFiltration
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (F : X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
 
 /-- The sections of a product of quasi-coherent ideal sheaves on an affine open are the product
 of their sections. -/
@@ -123,7 +125,7 @@ theorem exists_affineOpen_forall_fittingIdeal_eq_prod [F.IsFinitePresentation]
     ⟨_, fun _ => rfl⟩
   have htopV : ∀ k : ℕ, N ≤ k → (fittingIdeal F (k : ℤ)).ideal V = ⊤ := by
     intro k hk
-    rw [← Scheme.IdealSheafData.map_ideal (fittingIdeal F (k : ℤ)) hVU, hN k hk, Ideal.map_top]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.map_ideal (fittingIdeal F (k : ℤ)) hVU, hN k hk, Ideal.map_top]
   have hgen : ∀ k : ℕ, (fittingIdeal F (k : ℤ)).ideal V = Ideal.span {g k} := by
     intro k
     rw [hgdef k]
@@ -142,7 +144,7 @@ theorem exists_affineOpen_forall_fittingIdeal_eq_prod [F.IsFinitePresentation]
     exact isUnit_one
   have hfin : Module.Finite Γ(X, V.val) Γ(F,
       V.val) := moduleFinite_sections_on_affine F V.val V.property
-  have hfitM : ∀ k : ℕ, _root_.fittingIdeal (M := Γ(F, V.val)) (k : ℤ) = Ideal.span {g k} :=
+  have hfitM : ∀ k : ℕ, Stacks.fittingIdeal (M := Γ(F, V.val)) (k : ℤ) = Ideal.span {g k} :=
     fun k => (fittingIdeal_ideal F (k : ℤ) V).symm.trans (hgen k)
   obtain ⟨e, hemem, heunit, heprod⟩ :=
     exists_equations_of_forall_fittingIdeal_eq_span_singleton
@@ -171,16 +173,16 @@ theorem fittingIdeal_mul_fittingIdeal_le [F.IsFinitePresentation]
   have hqc : F.IsQuasicoherent := SheafOfModules.instIsQuasicoherentOfIsFinitePresentation F
   choose V hxV N e hemem heunit hprin heprod using
     exists_affineOpen_forall_fittingIdeal_eq_prod F hcart
-  refine Scheme.IdealSheafData.le_of_iSup_eq_top V
+  refine AlgebraicGeometry.Scheme.IdealSheafData.le_of_iSup_eq_top V
     (eq_top_iff.mpr fun z _ => TopologicalSpace.Opens.mem_iSup.mpr ⟨z, hxV z⟩) fun y => ?_
   have hfin : Module.Finite Γ(X, (V y).val) Γ(F, (V y).val) :=
     moduleFinite_sections_on_affine F (V y).val (V y).property
   have hfitM : ∀ j : ℕ, ∃ c ∈ nonZeroDivisors Γ(X, (V y).val),
-      _root_.fittingIdeal (M := Γ(F, (V y).val)) (j : ℤ) = Ideal.span {c} := by
+      Stacks.fittingIdeal (M := Γ(F, (V y).val)) (j : ℤ) = Ideal.span {c} := by
     intro j
     obtain ⟨c, hc, hcj⟩ := hprin y j
     exact ⟨c, hc, (fittingIdeal_ideal F (j : ℤ) (V y)).symm.trans hcj⟩
-  simp only [Scheme.IdealSheafData.ideal_mul, Pi.mul_apply]
+  simp only [AlgebraicGeometry.Scheme.IdealSheafData.ideal_mul, Pi.mul_apply]
   rw [fittingIdeal_ideal F (k : ℤ) (V y), fittingIdeal_ideal F ((k + 2 : ℕ) : ℤ) (V y),
     fittingIdeal_ideal F ((k + 1 : ℕ) : ℤ) (V y)]
   exact Stacks.FittingFiltration.fittingIdeal_mul_fittingIdeal_le (M := Γ(F, (V y).val)) hfitM k
@@ -230,7 +232,7 @@ theorem exists_divisors_locallyFiniteSum_eq_fittingIdeal [F.IsFinitePresentation
   -- Monotonicity of the Fitting ideals, tag 07Z7, at the level of ideal sheaves.
   have hmono : ∀ k : ℕ, fittingIdeal F (k : ℤ) ≤ fittingIdeal F ((k + 1 : ℕ) : ℤ) := by
     intro k
-    refine Scheme.IdealSheafData.le_def.mpr fun U => ?_
+    refine AlgebraicGeometry.Scheme.IdealSheafData.le_def.mpr fun U => ?_
     have hfin : Module.Finite Γ(X, U.val) Γ(F,
         U.val) := moduleFinite_sections_on_affine F U.val U.property
     rw [fittingIdeal_ideal F (k : ℤ) U, fittingIdeal_ideal F ((k + 1 : ℕ) : ℤ) U]
@@ -250,7 +252,7 @@ theorem exists_divisors_locallyFiniteSum_eq_fittingIdeal [F.IsFinitePresentation
   -- The tail sums decrease, which is log-concavity.
   have hGmono : ∀ k : ℕ, G k ≤ G (k + 1) := by
     intro k
-    refine Scheme.IdealSheafData.le_of_iSup_eq_top V hcover fun y => ?_
+    refine AlgebraicGeometry.Scheme.IdealSheafData.le_of_iSup_eq_top V hcover fun y => ?_
     rw [hGideal y k, hGideal y (k + 1)]
     rcases le_or_gt (k + 1) (N y) with hk | hk
     · rw [equationTail_succ (e y) hk]
@@ -293,7 +295,7 @@ theorem exists_divisors_locallyFiniteSum_eq_fittingIdeal [F.IsFinitePresentation
     exact ideal_eq_top_of_mul_eq U (hDeq i) h2 h1
   refine ⟨D, hDcart, hlf, fun k => ?_,
     fun y => ⟨V y, hxV y, N y, e y, hDideal y, hDtop y, hemem y, heunit y, heprod y⟩⟩
-  refine Scheme.IdealSheafData.ext_of_iSup_eq_top V hcover fun y => ?_
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top V hcover fun y => ?_
   have htop : ∀ i ∉ Finset.range (N y), (D i).ideal (V y) = ⊤ :=
     fun i hi => hDtop y i (by simpa using hi)
   rw [locallyFiniteSum_ideal_eq_finsetProd hlf _ (V y) htop,
@@ -334,12 +336,12 @@ which produces the blowup and the divisors `E_k`, to
 `AlgebraicGeometry.exists_divisors_locallyFiniteSum_eq_fittingIdeal`, which extracts the `D_j`
 from them. -/
 theorem exists_isAdmissibleBlowup_divisors [F.IsFinitePresentation] (U : X.Opens)
-    (hzero : CategoryTheory.Limits.IsZero ((Scheme.Modules.pullback U.ι).obj F)) :
-    ∃ (X' : Scheme.{u}) (b : X' ⟶ X), Stacks.Blowup.IsAdmissibleBlowup U b ∧
+    (hzero : CategoryTheory.Limits.IsZero ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F)) :
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (b : X' ⟶ X), Stacks.Blowup.IsAdmissibleBlowup U b ∧
       ∃ D : ℕ → X'.IdealSheafData,
         (∀ j, IsEffectiveCartierDivisor (D j)) ∧
         IsLocallyFiniteFamily D ∧
-        (∀ k : ℕ, fittingIdeal ((Scheme.Modules.pullback b).obj F) (k : ℤ) =
+        (∀ k : ℕ, fittingIdeal ((AlgebraicGeometry.Scheme.Modules.pullback b).obj F) (k : ℤ) =
           locallyFiniteSum D fun j => (j + 1) - k) ∧
         (∀ x : X', ∃ V : X'.affineOpens, x ∈ (V.val : Set X') ∧
           ∃ (N : ℕ) (e : ℕ → Γ(X', V.val)),
@@ -347,14 +349,15 @@ theorem exists_isAdmissibleBlowup_divisors [F.IsFinitePresentation] (U : X.Opens
             (∀ j, N ≤ j → (D j).ideal V = ⊤) ∧
             (∀ j, e j ∈ nonZeroDivisors Γ(X', V.val)) ∧
             (∀ j, N < j → IsUnit (e j)) ∧
-            (∀ k : ℕ, (fittingIdeal ((Scheme.Modules.pullback b).obj F) (k : ℤ)).ideal V =
+            (∀ k : ℕ, (fittingIdeal ((AlgebraicGeometry.Scheme.Modules.pullback b).obj F) (k : ℤ)).ideal V =
               ∏ j ∈ Finset.Icc (k + 1) N, Ideal.span {e j} ^ (j - k))) := by
   obtain ⟨X', b, hb, hcart⟩ :=
     exists_isAdmissibleBlowup_isEffectiveCartierDivisor_fittingIdeal_pullback F U hzero
-  have : ((Scheme.Modules.pullback b).obj F).IsFinitePresentation :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback b).obj F).IsFinitePresentation :=
     @Stacks.SheafOfModules.modulePullback_isFinitePresentation _ _ b.toLRSHom.toShHom F ‹_›
   exact ⟨X', b, hb, exists_divisors_locallyFiniteSum_eq_fittingIdeal _ hcart⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -89,12 +89,12 @@ image of such an equalizer as the set of solutions over the transported ring.  N
 between the coefficients downstairs and the coefficients upstairs is used: that compatibility is
 what one uses to *prove* `hbij`, not to state it. -/
 theorem bijective_map_of_comp_forkι
-    (hι : ι ≫ CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P =
-      ι ≫ CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν)
+    (hι : ι ≫ CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf K O) c κ P =
+      ι ≫ CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf K O) κ ν)
     (hs : IsLimit (Fork.ofι ι hι))
     {T : Sheaf J (Type w)} {ι' : T ⟶ ∏ᶜ fun _ : κ => Stacks.underlyingRingSheaf J O'}
-    (h' : ι' ≫ CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O') c' κ P =
-      ι' ≫ CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O') κ ν)
+    (h' : ι' ≫ CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O') c' κ P =
+      ι' ≫ CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O') κ ν)
     (hl' : IsLimit (Fork.ofι ι' h'))
     (m : f.inverseImage.obj H ⟶ T)
     (hm : m ≫ ι' = inverseImageCoordinates f O α κ ι)

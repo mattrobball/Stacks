@@ -81,7 +81,7 @@ that.
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace
-open AlgebraicGeometry RingTheory.Sequence
+open AlgebraicGeometry _root_.Stacks.RingTheory.Sequence
 
 universe u
 

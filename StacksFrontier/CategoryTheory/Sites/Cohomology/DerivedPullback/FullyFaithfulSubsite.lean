@@ -69,13 +69,13 @@ attribute [local instance] AlgebraicGeometry.RingedSite.Hom.pushforwardTopos_add
 
 /-- The inverse image of sheaves of modules along a morphism of ringed sites is additive, being
 a left adjoint; instantiated at the universes of a morphism of ringed sites. -/
-local instance additive_pullbackTopos {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+local instance additive_pullbackTopos {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
     [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] :
     f.toRingedToposSiteHom.pullbackTopos.Additive :=
   Adjunction.left_adjoint_additive
-    (RingedToposSiteHom.pullbackPushforwardAdjunctionTopos f.toRingedToposSiteHom)
+    (AlgebraicGeometry.RingedToposSiteHom.pullbackPushforwardAdjunctionTopos f.toRingedToposSiteHom)
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -89,7 +89,7 @@ limits, being a right adjoint. -/
 theorem preservesFiniteLimits_pushforwardTopos :
     PreservesFiniteLimits f.toRingedToposSiteHom.pushforwardTopos :=
   letI := f.toRingedToposSiteHom.isContinuous
-  SheafOfModules.preservesFiniteLimits_pushforward _
+  Root.SheafOfModules.preservesFiniteLimits_pushforward _
 
 attribute [local instance]
   Stacks.Cohomology.FullyFaithfulSubsite.preservesFiniteLimits_pushforwardTopos
@@ -212,16 +212,16 @@ theorem isIso_derivedAdjunction_unit_app_of_isKFlat
   have hunit :
       IsIso ((homotopyPullbackPushforwardAdjunction f.toRingedToposSiteHom).unit.app M) := by
     obtain ⟨N, rfl⟩ := HomotopyCategory.quotient_obj_surjective M
-    have : ∀ n : ℤ, IsIso (((Adjunction.mapHomologicalComplexAdjunction
+    have : ∀ n : ℤ, IsIso (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
         f.toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos
         (ComplexShape.up ℤ)).unit.app N).f n) := fun n ↦
       inferInstanceAs (IsIso
         (f.toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos.unit.app (N.X n)))
-    have : IsIso ((Adjunction.mapHomologicalComplexAdjunction
+    have : IsIso ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
         f.toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos
         (ComplexShape.up ℤ)).unit.app N) := HomologicalComplex.Hom.isIso_of_components _
     exact inferInstanceAs (IsIso ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
-      ((Adjunction.mapHomologicalComplexAdjunction
+      ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
         f.toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos
         (ComplexShape.up ℤ)).unit.app N)))
   have : IsIso ((derivedAdjunction f.toRingedToposSiteHom

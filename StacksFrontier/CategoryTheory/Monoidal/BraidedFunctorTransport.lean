@@ -18,28 +18,31 @@ is the one for `F` together with the naturality of `i` and of the braiding.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category MonoidalCategory
+open _root_.CategoryTheory.Category _root_.CategoryTheory.MonoidalCategory
 
-variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
-  [BraidedCategory C] [BraidedCategory D]
+variable {C D : Type*} [Category* C] [Category* D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D]
+  [CategoryTheory.BraidedCategory C] [CategoryTheory.BraidedCategory D]
 
 /-- **A braided functor structure transported along a natural isomorphism** `i : F ≅ G`: the
 monoidal structure is `CategoryTheory.Functor.Monoidal.transport i`, and it is braided because
 that of `F` is. -/
 @[instance_reducible]
 def Functor.Braided.transport {F G : C ⥤ D} [F.Braided] (i : F ≅ G) : G.Braided :=
-  letI := Functor.Monoidal.transport i
+  letI := CategoryTheory.Functor.Monoidal.transport i
   { braided X Y := by
-      rw [Functor.Monoidal.transport_μ, Functor.Monoidal.transport_μ, assoc, assoc,
-        ← i.hom.naturality, Functor.LaxBraided.braided_assoc,
-        BraidedCategory.braiding_naturality_assoc] }
+      rw [CategoryTheory.Functor.Monoidal.transport_μ, CategoryTheory.Functor.Monoidal.transport_μ, assoc, assoc,
+        ← i.hom.naturality, CategoryTheory.Functor.LaxBraided.braided_assoc,
+        CategoryTheory.BraidedCategory.braiding_naturality_assoc] }
 
 /-- The monoidal structure underlying `CategoryTheory.Functor.Braided.transport` is
 `CategoryTheory.Functor.Monoidal.transport`. -/
 theorem Functor.Braided.transport_toMonoidal {F G : C ⥤ D} [F.Braided] (i : F ≅ G) :
-    (Functor.Braided.transport i).toMonoidal = Functor.Monoidal.transport i :=
+    (Functor.Braided.transport i).toMonoidal = CategoryTheory.Functor.Monoidal.transport i :=
   rfl
 
 end CategoryTheory
+end Stacks

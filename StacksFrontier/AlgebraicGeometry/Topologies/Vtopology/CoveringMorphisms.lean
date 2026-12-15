@@ -45,7 +45,8 @@ requires heterogeneous equality.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe a w' w v u
 
@@ -368,3 +369,4 @@ theorem exists_familyHom_after_baseChange
   exact hL.trans ((heq_of_eq hleft).trans hR)
 
 end AlgebraicGeometry
+end Stacks

@@ -32,12 +32,13 @@ of `D(V)`, `V ⊆ U` affine; its sections over an affine open `V` are `D(V)`.
   `D(V)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory TopologicalSpace Opposite TwoTermDeterminant
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite TwoTermDeterminant
+open scoped _root_.TensorProduct
 
 namespace TwoTermDeterminant
 
@@ -214,12 +215,13 @@ theorem IsBaseChangeAlong.isBaseChange [Algebra R S] {σ : R →+* S}
 end TwoTermDeterminant
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A compatible system of modules on the affine opens of a scheme**, with restriction maps
 exhibiting each module as the base change of the module on any larger affine open. -/
-structure AffineLineSystem (X : Scheme.{u}) where
+structure AffineLineSystem (X : AlgebraicGeometry.Scheme.{u}) where
   /-- The module over an affine open. -/
   obj (V : X.affineOpens) : ModuleCat.{u} Γ(X, V)
   /-- The restriction map to a smaller affine open. -/
@@ -663,3 +665,4 @@ end AffineLineSystem
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -111,7 +111,7 @@ the two ring maps whose algebra structures the condition is stated against are l
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -191,12 +191,12 @@ namespace AlgebraicGeometry
 /-- **Tor independence of two algebras over a base transports along equalities of the two
 structure maps.**  The condition is stated against the algebra structures the two ring maps
 induce, so replacing the maps by equal ones replaces those instances. -/
-private theorem torIndependent_congr_appLE {R A B : CommRingCat.{u}} {a a' : R ⟶ A} {b b' : R ⟶ B}
+private theorem _root_.Stacks.AlgebraicGeometry.torIndependent_congr_appLE {R A B : CommRingCat.{u}} {a a' : R ⟶ A} {b b' : R ⟶ B}
     (ha : a = a') (hb : b = b')
     (h : letI := a'.hom.toAlgebra; letI := b'.hom.toAlgebra
-      Algebra.TorIndependent R A B) :
+      Stacks.Algebra.TorIndependent R A B) :
     letI := a.hom.toAlgebra; letI := b.hom.toAlgebra
-    Algebra.TorIndependent R A B := by
+    Stacks.Algebra.TorIndependent R A B := by
   subst ha
   subst hb
   exact h
@@ -214,14 +214,14 @@ definition the sections over the affine open.  Moreover the two ring maps the co
 against coincide, by `AlgebraicGeometry.Scheme.Hom.resLE_appLE`, so the restricted condition *is*
 the original one. -/
 @[sga "6 III 1.5" "restriction to opens"]
-theorem torIndependent_resLE {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (htor : TorIndependent f g) {V : S.Opens} {U : X.Opens} {W : Y.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.torIndependent_resLE {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+    (htor : Stacks.AlgebraicGeometry.TorIndependent f g) {V : S.Opens} {U : X.Opens} {W : Y.Opens}
     (hU : U ≤ f ⁻¹ᵁ V) (hW : W ≤ g ⁻¹ᵁ V) :
-    TorIndependent (f.resLE V U hU) (g.resLE V W hW) := by
-  have h2 := ((torIndependent_tfae f g).out 1 2).mp htor
-  refine ((torIndependent_tfae (f.resLE V U hU) (g.resLE V W hW)).out 2 1).mp ?_
+    Stacks.AlgebraicGeometry.TorIndependent (f.resLE V U hU) (g.resLE V W hW) := by
+  have h2 := ((Stacks.AlgebraicGeometry.torIndependent_tfae f g).out 1 2).mp htor
+  refine ((Stacks.AlgebraicGeometry.torIndependent_tfae (f.resLE V U hU) (g.resLE V W hW)).out 2 1).mp ?_
   intro A hA B hB O hO hAO hBO
-  exact torIndependent_congr_appLE (Scheme.Hom.resLE_appLE f hU O A hAO)
+  exact Stacks.AlgebraicGeometry.torIndependent_congr_appLE (Scheme.Hom.resLE_appLE f hU O A hAO)
     (Scheme.Hom.resLE_appLE g hW O B hBO)
     (h2 (U.ι ''ᵁ A) (U.ι.isAffineOpen_iff_of_isOpenImmersion.mpr hA)
       (W.ι ''ᵁ B) (W.ι.isAffineOpen_iff_of_isOpenImmersion.mpr hB)
@@ -232,11 +232,11 @@ theorem torIndependent_resLE {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 /-- **Tor independence of the restriction of `f` to the preimage of an open with the restriction
 of `g` to an open over it.**  This is `torIndependent_resLE` read at
 `AlgebraicGeometry.morphismRestrict`, the form in which the restricted square is Cartesian. -/
-theorem torIndependent_morphismRestrict_resLE {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (htor : TorIndependent f g) {V : S.Opens} {W : Y.Opens} (hW : W ≤ g ⁻¹ᵁ V) :
-    TorIndependent (f ∣_ V) (g.resLE V W hW) := by
+theorem _root_.Stacks.AlgebraicGeometry.torIndependent_morphismRestrict_resLE {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+    (htor : Stacks.AlgebraicGeometry.TorIndependent f g) {V : S.Opens} {W : Y.Opens} (hW : W ≤ g ⁻¹ᵁ V) :
+    Stacks.AlgebraicGeometry.TorIndependent (f ∣_ V) (g.resLE V W hW) := by
   rw [← Scheme.Hom.resLE_eq_morphismRestrict]
-  exact torIndependent_resLE f g htor le_rfl hW
+  exact Stacks.AlgebraicGeometry.torIndependent_resLE f g htor le_rfl hW
 
 /-! ### The refined affine cover of `S'` -/
 
@@ -246,7 +246,7 @@ together with an affine open `V s' ⊆ S` containing its image under `g`.  The `
 Around `g(s')` take an affine open `V` of `S`, then inside `g ⁻¹ᵁ V` an affine open of `S'` around
 `s'`; both exist because the affine opens form a basis.  The choice is then made at every point at
 once. -/
-theorem exists_affineOpens_cover_le_preimage {S S' : Scheme.{u}} (g : S' ⟶ S) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_affineOpens_cover_le_preimage {S S' : Scheme.{u}} (g : S' ⟶ S) :
     ∃ (V' : S' → S'.affineOpens) (V : S' → S.affineOpens),
       (∀ s', (V' s' : S'.Opens) ≤ g ⁻¹ᵁ (V s' : S.Opens)) ∧
         (⨆ s', (V' s' : S'.Opens)) = ⊤ := by
@@ -270,10 +270,10 @@ theorem exists_affineOpens_cover_le_preimage {S S' : Scheme.{u}} (g : S' ⟶ S) 
 `AlgebraicGeometry.DerivedBaseChangeIsIsoOnQuasicoherent` with `IsAffine S` and `IsAffine S'`
 added; it is the form in which the affine chart comparison of [Stacks, Tag 0DJ8] can be fed to the
 globalization of [Stacks, Tag 0DJ9]. -/
-abbrev DerivedBaseChangeIsIsoOverAffineBase : Prop :=
+abbrev _root_.Stacks.AlgebraicGeometry.DerivedBaseChangeIsIsoOverAffineBase : Prop :=
   ∀ {X' X S' S : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S) (g : S' ⟶ S),
     IsAffine S → IsAffine S' →
-    IsPullback g' f' f g → QuasiCompact f → QuasiSeparated f → TorIndependent f g →
+    IsPullback g' f' f g → QuasiCompact f → QuasiSeparated f → Stacks.AlgebraicGeometry.TorIndependent f g →
       ∀ (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
           f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom) (K : DerivedCategory X.Modules),
         (∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj K).IsQuasicoherent) →
@@ -283,7 +283,7 @@ abbrev DerivedBaseChangeIsIsoOverAffineBase : Prop :=
 /-! ### The localization step -/
 
 /-- The commutativity of a square of schemes, read on the underlying ringed spaces. -/
-private theorem toShHom_w {Z A B C : Scheme.{u}} {a : Z ⟶ A} {b : A ⟶ C} {c : Z ⟶ B} {d : B ⟶ C}
+private theorem _root_.Stacks.AlgebraicGeometry.toShHom_w {Z A B C : Scheme.{u}} {a : Z ⟶ A} {b : A ⟶ C} {c : Z ⟶ B} {d : B ⟶ C}
     (w : a ≫ b = c ≫ d) :
     a.toLRSHom.toShHom ≫ b.toLRSHom.toShHom = c.toLRSHom.toShHom ≫ d.toLRSHom.toShHom :=
   congrArg (fun φ : Z ⟶ C => φ.toLRSHom.toShHom) w
@@ -297,11 +297,11 @@ Two applications of the horizontal pasting of [Stacks, Tag 0ATM] around the rect
 `V' ⟶ S`: one factoring its bottom arrow as `V' ⟶ S' ⟶ S`, the other as `V' ⟶ V ⟶ S`.  The two
 inner squares over open immersions contribute unconditionally invertible maps; the remaining
 square is the base change of `f ⁻¹ᵁ V ⟶ V` along `V' ⟶ V`, whose two bases are affine. -/
-theorem isIso_derivedPullback_map_derivedBaseChangeMap_of_affineOpens
-    (H : DerivedBaseChangeIsIsoOverAffineBase.{u})
+theorem _root_.Stacks.AlgebraicGeometry.isIso_derivedPullback_map_derivedBaseChangeMap_of_affineOpens
+    (H : Stacks.AlgebraicGeometry.DerivedBaseChangeIsIsoOverAffineBase.{u})
     {X' X S' S : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S}
     (hsq : IsPullback g' f' f g) (hqc : QuasiCompact f) (hqs : QuasiSeparated f)
-    (htor : TorIndependent f g)
+    (htor : Stacks.AlgebraicGeometry.TorIndependent f g)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
     (K : DerivedCategory X.Modules)
@@ -348,7 +348,7 @@ theorem isIso_derivedPullback_map_derivedBaseChangeMap_of_affineOpens
     (pullback.snd (f ∣_ (V : S.Opens)) (g.resLE _ _ hle)).toLRSHom.toShHom
     (f ∣_ (V : S.Opens)).toLRSHom.toShHom f.toLRSHom.toShHom
     (g.resLE (V : S.Opens) (V' : S'.Opens) hle).toLRSHom.toShHom
-    (V : S.Opens).ι.toLRSHom.toShHom (toShHom_w hXV.w) (toShHom_w hZ.w) (toShHom_w hR.w) K
+    (V : S.Opens).ι.toLRSHom.toShHom (Stacks.AlgebraicGeometry.toShHom_w hXV.w) (Stacks.AlgebraicGeometry.toShHom_w hZ.w) (Stacks.AlgebraicGeometry.toShHom_w hR.w) K
     (@Functor.map_isIso _ _ _ _ _ _ _ _
       (Stacks.Cohomology.DerivedBaseChange.isIso_derivedBaseChangeMap_of_isOpenImmersion
         (f ⁻¹ᵁ (V : S.Opens)).ι (f ∣_ (V : S.Opens)) f (V : S.Opens).ι hXV K))
@@ -357,21 +357,21 @@ theorem isIso_derivedPullback_map_derivedBaseChangeMap_of_affineOpens
       (g.resLE (V : S.Opens) (V' : S'.Opens) hle) V.property V'.property hZ
       (MorphismProperty.of_isPullback (P := @QuasiCompact) hXV hqc)
       (MorphismProperty.of_isPullback (P := @QuasiSeparated) hXV hqs)
-      (torIndependent_morphismRestrict_resLE f g htor hle) (toShHom_w hZ.w) _
+      (Stacks.AlgebraicGeometry.torIndependent_morphismRestrict_resLE f g htor hle) (Stacks.AlgebraicGeometry.toShHom_w hZ.w) _
       fun j => Stacks.Duality.isQuasicoherent_homology_derivedPullback_anyModel
         (f ⁻¹ᵁ (V : S.Opens)).ι K hK j)
   -- the same rectangle read over `V' ⟶ S' ⟶ S`
   have houter := (Stacks.Cohomology.DerivedBaseChange.isIso_derivedBaseChangeMap_congr
     (f' := (pullback.snd (f ∣_ (V : S.Opens)) (g.resLE _ _ hle)).toLRSHom.toShHom)
     (f := f.toLRSHom.toShHom)
-    (toShHom_w hr₁).symm (toShHom_w hgV) (toShHom_w hR.w)
-    (Stacks.Cohomology.DerivedBaseChange.hcomp_square _ _ _ _ _ _ _ sq (toShHom_w hr₂)) K).mp
+    (Stacks.AlgebraicGeometry.toShHom_w hr₁).symm (Stacks.AlgebraicGeometry.toShHom_w hgV) (Stacks.AlgebraicGeometry.toShHom_w hR.w)
+    (Stacks.Cohomology.DerivedBaseChange.hcomp_square _ _ _ _ _ _ _ sq (Stacks.AlgebraicGeometry.toShHom_w hr₂)) K).mp
     houterV
   exact Stacks.Cohomology.DerivedBaseChange.isIso_derivedPullback_map_derivedBaseChangeMap_hpaste
     (hsq.lift _ _ hw).toLRSHom.toShHom g'.toLRSHom.toShHom
     (pullback.snd (f ∣_ (V : S.Opens)) (g.resLE _ _ hle)).toLRSHom.toShHom
     f'.toLRSHom.toShHom f.toLRSHom.toShHom (V' : S'.Opens).ι.toLRSHom.toShHom
-    g.toLRSHom.toShHom sq (toShHom_w hr₂) _ K houter
+    g.toLRSHom.toShHom sq (Stacks.AlgebraicGeometry.toShHom_w hr₂) _ K houter
     (Stacks.Cohomology.DerivedBaseChange.isIso_derivedBaseChangeMap_of_isOpenImmersion
       (hsq.lift _ _ hw) (pullback.snd (f ∣_ (V : S.Opens)) (g.resLE _ _ hle)) f'
       (V' : S'.Opens).ι hL _)
@@ -398,14 +398,14 @@ over an affine open of `S`; over such a member the statement is
 `isIso_derivedPullback_map_derivedBaseChangeMap_of_affineOpens`.  This is the source's step "to
 check this is an isomorphism we may work locally on `S'`", with `S` shrunk alongside `S'` so that
 the affine case applies. -/
-theorem derivedBaseChangeIsIsoOnQuasicoherent_of_overAffineBase
-    (H : DerivedBaseChangeIsIsoOverAffineBase.{u}) :
-    AlgebraicGeometry.DerivedBaseChangeIsIsoOnQuasicoherent.{u} := by
+theorem _root_.Stacks.AlgebraicGeometry.derivedBaseChangeIsIsoOnQuasicoherent_of_overAffineBase
+    (H : Stacks.AlgebraicGeometry.DerivedBaseChangeIsIsoOverAffineBase.{u}) :
+    Stacks.AlgebraicGeometry.DerivedBaseChangeIsIsoOnQuasicoherent.{u} := by
   intro X' X S' S g' f' f g hsq hqc hqs htor sq K hK
-  obtain ⟨V', V, hle, hsup⟩ := exists_affineOpens_cover_le_preimage g
+  obtain ⟨V', V, hle, hsup⟩ := Stacks.AlgebraicGeometry.exists_affineOpens_cover_le_preimage g
   refine Stacks.Cohomology.isIso_of_isIso_derivedPullback_ofRestrict
     (fun s' => ((V' s' : S'.Opens) : Opens S'.toRingedSpace.carrier)) hsup _ fun s' => ?_
-  exact isIso_derivedPullback_map_derivedBaseChangeMap_of_affineOpens H hsq hqc hqs htor sq K hK
+  exact Stacks.AlgebraicGeometry.isIso_derivedPullback_map_derivedBaseChangeMap_of_affineOpens H hsq hqc hqs htor sq K hK
     (V s') (V' s') (hle s')
 
 end AlgebraicGeometry

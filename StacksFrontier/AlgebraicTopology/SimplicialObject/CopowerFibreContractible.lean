@@ -80,17 +80,17 @@ the simplicial set `S` admits a homotopy equivalence onto the constant simplicia
 singleton: the projection factors as the morphism of products induced by such a homotopy
 equivalence `f : S ⟶ ∗`, which is a homotopy equivalence because multiplying by `P` preserves
 them, followed by the projection out of the product with `∗`, which is an isomorphism. -/
-theorem homotopyEquivalences_copowerProj {A : Type*} [Category* A] [HasCoproducts.{w} A]
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences_copowerProj {A : Type*} [Category* A] [HasCoproducts.{w} A]
     (P : SimplicialObject A) {S : SimplicialObject (Type w)}
     {f : S ⟶ (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{w + 1}}
-    (hf : homotopyEquivalences (Type w) f) :
-    homotopyEquivalences A (P.copowerProj S) := by
-  have he : Functor.copowerMap (𝟙 P) f ≫
-      P.copowerProj ((Functor.const _).obj PUnit.{w + 1}) = P.copowerProj S := by
-    simpa only [Category.comp_id] using Functor.copowerMap_comp_copowerProj (𝟙 P) f
-  have h := homotopyEquivalences_iso_comp_iso (Iso.refl _) (Functor.copowerMap (𝟙 P) f)
-    (Functor.copowerConstPUnitIso.{w} P) (homotopyEquivalences_copowerMap_id P hf)
-  rwa [Iso.refl_hom, Category.id_comp, Functor.copowerConstPUnitIso_hom, he] at h
+    (hf : Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences (Type w) f) :
+    Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences A ((Stacks.CategoryTheory.Functor.copowerProj P S)) := by
+  have he : Stacks.CategoryTheory.Functor.copowerMap (𝟙 P) f ≫
+      (Stacks.CategoryTheory.Functor.copowerProj P ((Functor.const _).obj PUnit.{w + 1})) = (Stacks.CategoryTheory.Functor.copowerProj P S) := by
+    simpa only [Category.comp_id] using Stacks.CategoryTheory.Functor.copowerMap_comp_copowerProj (𝟙 P) f
+  have h := Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences_iso_comp_iso (Iso.refl _) (Stacks.CategoryTheory.Functor.copowerMap (𝟙 P) f)
+    (Stacks.CategoryTheory.Functor.copowerConstPUnitIso.{w} P) (Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences_copowerMap_id P hf)
+  rwa [Iso.refl_hom, Category.id_comp, Stacks.CategoryTheory.Functor.copowerConstPUnitIso_hom, he] at h
 
 end CategoryTheory.SimplicialObject
 
@@ -108,13 +108,13 @@ abbrev fibreIndexFamily (X : SimplexCategory × C) (V : C) (j : SimplexCategory�
 /-- **The morphism out of the copower**: the point `g : V ⟶ X₂` of the summand indexed by a
 `Δ`-simplex `α : ⦋m⦌ ⟶ X₁` is sent to the morphism `(α, g) : (⦋m⦌, V) ⟶ X` of `Δ × C`. -/
 def fibreIndexDown (X : SimplexCategory × C) (V : C) :
-    ((Functor.const SimplexCategoryᵒᵖ).obj (ULift.{u} (V ⟶ X.2))).copower
-        ((SSet.stdSimplex.{u}).obj X.1) ⟶
-      (Functor.prodSectionFst V).op ⋙ uliftYoneda.{u}.obj X where
+    (CategoryTheory.Functor.copower ((Functor.const SimplexCategoryᵒᵖ).obj (ULift.{u} (V ⟶ X.2)))
+        ((SSet.stdSimplex.{u}).obj X.1)) ⟶
+      (CategoryTheory.Functor.prodSectionFst V).op ⋙ uliftYoneda.{u}.obj X where
   app j := Sigma.desc fun α => ↾ fun g => ULift.up (α.down, g.down)
   naturality j k f := by
     refine Sigma.hom_ext _ _ fun α => ?_
-    rw [Functor.copower_map, Sigma.ι_comp_map'_assoc, Sigma.ι_comp_desc, Sigma.ι_comp_desc_assoc]
+    rw [CategoryTheory.Functor.copower_map, Sigma.ι_comp_map'_assoc, Sigma.ι_comp_desc, Sigma.ι_comp_desc_assoc]
     refine ConcreteCategory.hom_ext _ _ fun g => ?_
     refine congrArg ULift.up (CategoryTheory.Prod.hom_ext ?_ ?_)
     · rfl
@@ -156,9 +156,9 @@ is the product of [Stacks, Tag 017C] of the standard simplex on `X₁` with the 
 set on `Mor_C(V, X₂)`: a morphism `(⦋m⦌, V) ⟶ X` is a pair consisting of its `Δ`-component, which
 indexes the summand, and its `C`-component, which is the point of that summand. -/
 def fibreIndexIso (X : SimplexCategory × C) (V : C) :
-    (Functor.prodSectionFst V).op ⋙ uliftYoneda.{u}.obj X ≅
-      ((Functor.const SimplexCategoryᵒᵖ).obj (ULift.{u} (V ⟶ X.2))).copower
-        ((SSet.stdSimplex.{u}).obj X.1) :=
+    (CategoryTheory.Functor.prodSectionFst V).op ⋙ uliftYoneda.{u}.obj X ≅
+      (CategoryTheory.Functor.copower ((Functor.const SimplexCategoryᵒᵖ).obj (ULift.{u} (V ⟶ X.2)))
+        ((SSet.stdSimplex.{u}).obj X.1)) :=
   (asIso (fibreIndexDown X V)).symm
 
 /-- The inverse of `Stacks.SimplicialSite.fibreIndexIso` is
@@ -190,7 +190,7 @@ lemma prodProjIndex_app (X : SimplexCategory × C) (Y : (SimplexCategory × C)�
 set `⦋m⦌ ↦ Mor_C(V, W)`, whose structure maps are composition with `id_V`, is the constant
 simplicial set on `Mor_C(V, W)`. -/
 def prodSectionSndIsoConst (V W : C) :
-    (Functor.prodSectionFst V).op ⋙ (CategoryTheory.Prod.snd SimplexCategory C).op ⋙
+    (CategoryTheory.Functor.prodSectionFst V).op ⋙ (CategoryTheory.Prod.snd SimplexCategory C).op ⋙
         uliftYoneda.{u}.obj W ≅
       (Functor.const SimplexCategoryᵒᵖ).obj (ULift.{u} (V ⟶ W)) :=
   NatIso.ofComponents (fun _ => Iso.refl _) (by
@@ -212,12 +212,12 @@ copower.** Forgetting the `Δ`-component of a morphism `(⦋m⦌, V) ⟶ X` is, 
 in. -/
 lemma fibreIndexIso_inv_comp_prodProjIndex (X : SimplexCategory × C) (V : C) :
     (fibreIndexIso X V).inv ≫
-        Functor.whiskerLeft (Functor.prodSectionFst V).op (prodProjIndex X) =
-      Functor.copowerProj ((Functor.const SimplexCategoryᵒᵖ).obj (ULift.{u} (V ⟶ X.2)))
+        Functor.whiskerLeft (CategoryTheory.Functor.prodSectionFst V).op (prodProjIndex X) =
+      CategoryTheory.Functor.copowerProj ((Functor.const SimplexCategoryᵒᵖ).obj (ULift.{u} (V ⟶ X.2)))
           ((SSet.stdSimplex.{u}).obj X.1) ≫ (prodSectionSndIsoConst V X.2).inv := by
   refine NatTrans.ext (funext fun j => Sigma.hom_ext _ _ fun α => ?_)
   rw [NatTrans.comp_app, NatTrans.comp_app, fibreIndexIso_inv, ι_fibreIndexDown_app_assoc]
-  simp only [Functor.copowerProj, Sigma.ι_comp_desc_assoc]
+  simp only [CategoryTheory.Functor.copowerProj, Sigma.ι_comp_desc_assoc]
   refine ConcreteCategory.hom_ext _ _ fun g => ?_
   rfl
 
@@ -227,18 +227,18 @@ isomorphisms on both sides, the projection of the product of the standard simple
 constant simplicial set on `Mor_C(V, X₂)` onto the second factor; the standard simplices are
 contractible ([Stacks, Tag 08QD]), so that projection is a homotopy equivalence. -/
 theorem homotopyEquivalences_prodProjIndex_fibre (X : SimplexCategory × C) (V : C) :
-    SimplicialObject.homotopyEquivalences (Type u)
-      (Functor.whiskerLeft (Functor.prodSectionFst V).op (prodProjIndex X)) := by
-  have hcontr : SimplicialObject.homotopyEquivalences (Type u)
-      (Functor.copowerProj ((Functor.const SimplexCategoryᵒᵖ).obj (ULift.{u} (V ⟶ X.2)))
+    CategoryTheory.SimplicialObject.homotopyEquivalences (Type u)
+      (Functor.whiskerLeft (CategoryTheory.Functor.prodSectionFst V).op (prodProjIndex X)) := by
+  have hcontr : CategoryTheory.SimplicialObject.homotopyEquivalences (Type u)
+      (CategoryTheory.Functor.copowerProj ((Functor.const SimplexCategoryᵒᵖ).obj (ULift.{u} (V ⟶ X.2)))
         ((SSet.stdSimplex.{u}).obj X.1)) :=
-    SimplicialObject.homotopyEquivalences_copowerProj _
-      (SimplicialObject.homotopyEquivalences_iso_comp_iso (Iso.refl _)
+    CategoryTheory.SimplicialObject.homotopyEquivalences_copowerProj _
+      (CategoryTheory.SimplicialObject.homotopyEquivalences_iso_comp_iso (Iso.refl _)
         ((SSet.stdSimplex.{u}).map (default : X.1 ⟶ SimplexCategory.mk 0))
         Stacks.SimplicialModules.stdSimplexZeroIsoConst
         ((SSet.stdSimplex.homotopyEquivalences_hom_obj₀ X.1.len).1 _))
   rw [(Iso.inv_comp_eq _).mp (fibreIndexIso_inv_comp_prodProjIndex X V)]
-  exact SimplicialObject.homotopyEquivalences_iso_comp_iso (fibreIndexIso X V) _
+  exact CategoryTheory.SimplicialObject.homotopyEquivalences_iso_comp_iso (fibreIndexIso X V) _
     (prodSectionSndIsoConst V X.2).symm hcontr
 
 /-- **The product of the restriction of `prodProjIndex` to the fibre over `V` with an arbitrary
@@ -248,9 +248,9 @@ simplicial object is a homotopy equivalence.** This is the input of the proof of
 `Stacks.SimplicialSite.homotopyEquivalences_prodProjIndex_fibre`. -/
 theorem homotopyEquivalences_copowerMap_prodProjIndex_fibre {A : Type*} [Category* A]
     [HasCoproducts.{u} A] (P : SimplicialObject A) (X : SimplexCategory × C) (V : C) :
-    SimplicialObject.homotopyEquivalences A (Functor.copowerMap (𝟙 P)
-      (Functor.whiskerLeft (Functor.prodSectionFst V).op (prodProjIndex X))) :=
-  SimplicialObject.homotopyEquivalences_copowerMap_id P
+    CategoryTheory.SimplicialObject.homotopyEquivalences A (CategoryTheory.Functor.copowerMap (𝟙 P)
+      (Functor.whiskerLeft (CategoryTheory.Functor.prodSectionFst V).op (prodProjIndex X))) :=
+  CategoryTheory.SimplicialObject.homotopyEquivalences_copowerMap_id P
     (homotopyEquivalences_prodProjIndex_fibre X V)
 
 end Stacks.SimplicialSite

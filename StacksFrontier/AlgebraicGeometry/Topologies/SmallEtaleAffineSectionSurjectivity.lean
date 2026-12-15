@@ -36,15 +36,17 @@ Nothing is asked of the middle or the right term.
 * [Stacks Project, Tag 03FJ](https://stacks.math.columbia.edu/tag/03FJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The underlying sequence of abelian sheaves -/
 
@@ -65,7 +67,7 @@ theorem shortExact_map_toSheaf
 a covering family along which the first Čech cohomology of a quasi-coherent `𝒪`-module
 vanishes.** -/
 theorem exists_sieve₀_le_isZero_cechCohomology_one_toSheaf
-    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : G.IsQuasicoherentOnSite)
+    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
     (W : SmallEtale B S hS)
     (hW : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj W))
     {R : Sieve W} (hR : R ∈ topology B S hS W) :
@@ -103,7 +105,7 @@ affine total space.**
 Nothing is asked of the middle or of the right term. -/
 theorem surjective_g_val_app_of_shortExact
     {T : ShortComplex (SheafOfModules.{u} (structureSheaf B S hS))} (hT : T.ShortExact)
-    (h₁ : T.X₁.IsQuasicoherentOnSite) (W : SmallEtale B S hS)
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) (W : SmallEtale B S hS)
     (hW : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj W)) :
     Function.Surjective (T.g.val.app (op W)) :=
   Stacks.CechSite.surjective_on_sections_of_isZero_cechCohomology.{u, u, u + 1, u}
@@ -119,3 +121,4 @@ theorem surjective_g_val_app_of_shortExact
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -35,13 +35,15 @@ termination half of [Stacks, Tag 0BGE].
   well-foundedness from the case I propagation alone.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Transfer
 
@@ -114,7 +116,7 @@ private theorem exists_closed_singular_point_not_acc (hL : RationalDoublePointBl
 /-- `NotAccWith R Y q s`: the local ring of `Y` at `q` is isomorphic to the ring of a
 non-accessible situation, in which the element corresponding to `s` satisfies the coordinate
 predicate `R`. -/
-def NotAccWith (R : ∀ (B : Type u) [CommRing B] [IsLocalRing B], B → Prop) (Y : Scheme.{u})
+def NotAccWith (R : ∀ (B : Type u) [CommRing B] [IsLocalRing B], B → Prop) (Y : AlgebraicGeometry.Scheme.{u})
     (q : Y) (s : Y.presheaf.stalk q) : Prop :=
   ∃ (T : RationalDoublePointSituation.{u}) (e : T.A ≃+* Y.presheaf.stalk q),
     ¬ Acc BlowUpRel T ∧ R T.A (e.symm s)
@@ -144,26 +146,26 @@ theorem exists_next_notAccWith_of_isClosed (hL : RationalDoublePointBlowUpProper
     (R : ∀ (B : Type u) [CommRing B] [IsLocalRing B], B → Prop)
     (hRequiv : ∀ (B B' : Type u) [CommRing B] [IsLocalRing B] [CommRing B'] [IsLocalRing B']
       (ρ : B ≃+* B') (b : B), R B b → R B' (ρ b))
-    (hstep : CoordinatePropagates R) {Y : Scheme.{u}} (y : Y) (hy : IsClosed ({y} : Set Y))
+    (hstep : CoordinatePropagates R) {Y : AlgebraicGeometry.Scheme.{u}} (y : Y) (hy : IsClosed ({y} : Set Y))
     (s₀ : Y.presheaf.stalk y) (hs₀ : NotAccWith R Y y s₀) :
-    ∃ q : blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
-      ∃ hq : blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) q = y,
+    ∃ q : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
+      ∃ hq : blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) q = y,
       IsClosed ({q} : Set (blowUp
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)))) ∧
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)))) ∧
       IsIso ((blowUpToBase
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).residueFieldMap q) ∧
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).residueFieldMap q) ∧
       Ideal.map ((blowUpToBase
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).stalkMap q).hom
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).stalkMap q).hom
           (hq.symm ▸ IsLocalRing.maximalIdeal (Y.presheaf.stalk y)) =
         Ideal.span
           {((blowUpToBase
-              (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).stalkMap q).hom
+              (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).stalkMap q).hom
               (hq.symm ▸ s₀)} ∧
-      NotAccWith R (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) q
+      NotAccWith R (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) q
         (((blowUpToBase
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).stalkMap q).hom
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).stalkMap q).hom
             (hq.symm ▸ s₀)) := by
-  set I := Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) with hI
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) with hI
   obtain ⟨T, e, hT, hR⟩ := hs₀
   obtain ⟨x, hx, hxc, hxo, T', e', hT'⟩ := exists_closed_singular_point_not_acc hL T hT
   obtain ⟨hmap, hres, hRx⟩ := hstep T (e.symm s₀) hR x hx ⟨T', ⟨e'⟩, hT'⟩
@@ -222,9 +224,9 @@ theorem acc_of_coordinate (hL : RationalDoublePointBlowUpProperties.{u})
     AdicCompletion.maximalIdeal_eq_map.symm (AdicCompletion.residueField_map_bijective T.A) g hg
   let t : PointBlowupStep.{u} (NotAccWith R) := PointBlowupStep.ofForallExists fun d =>
     exists_next_notAccWith_of_isClosed hL R hRequiv hstep d.point d.point_closed d.elem d.prop
-  let ι := (stalkClosedPointIso (.of Tc.A)).commRingCatIsoToRingEquiv
+  let ι := (AlgebraicGeometry.stalkClosedPointIso (.of Tc.A)).commRingCatIsoToRingEquiv
   let d₀ : PointBlowupStage.{u} (NotAccWith R) :=
-    { scheme := Spec (.of Tc.A)
+    { scheme := AlgebraicGeometry.Spec (.of Tc.A)
       point := IsLocalRing.closedPoint Tc.A
       point_closed := IsLocalRing.isClosed_singleton_closedPoint Tc.A
       elem := ι.symm gc
@@ -329,3 +331,4 @@ end RationalDoublePointSituation
 end AlgebraicGeometry
 
 end
+end Stacks

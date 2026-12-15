@@ -54,7 +54,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -63,7 +63,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 omit [Y.J.HasSheafCompose (forget RingCat.{u})]
     [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
@@ -88,7 +88,7 @@ theorem isIso_projectionFormulaMap_of_localizations {ι : Type*} (G : ι → Y.T
     (hcons : ∀ {A B : DerivedCategory (SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))} (φ : A ⟶ B),
       (∀ k, IsIso ((derivedPullback (Y.sheafLocalizationMorphism (G k))).map φ)) → IsIso φ)
-    (hb : ∀ k E, IsIso (squareBaseChangeMap (RingedToposHom.localizedRingedToposSquare f (G k)) E))
+    (hb : ∀ k E, IsIso (squareBaseChangeMap (AlgebraicGeometry.RingedToposHom.localizedRingedToposSquare f (G k)) E))
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     (hK : ∀ k, ∃ P : CochainComplex (SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf (Y.localizedRingedTopos (G k)).O)) ℤ,
@@ -101,7 +101,7 @@ theorem isIso_projectionFormulaMap_of_localizations {ι : Type*} (G : ι → Y.T
   refine hcons _ fun k => ?_
   obtain ⟨P, hP, ⟨e⟩⟩ := hK k
   refine isIso_derivedPullback_map_projectionFormulaMap
-    (RingedToposHom.localizedRingedToposSquare f (G k)) (hb k) E K ?_
+    (AlgebraicGeometry.RingedToposHom.localizedRingedToposSquare f (G k)) (hb k) E K ?_
   refine ((projectionFormulaNatTrans _ _).isIso_app_iff_of_iso
     (e ≪≫ (shiftFunctorZero _ ℤ).symm.app _)).2 ?_
   exact isIso_projectionFormulaMap_of_isStrictlyPerfect _ _ P hP 0

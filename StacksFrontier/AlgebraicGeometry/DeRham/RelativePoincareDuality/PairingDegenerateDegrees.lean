@@ -17,8 +17,8 @@ perfect. For `f` smooth of relative dimension `n` this is the case for `p < 0` a
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -42,29 +42,29 @@ namespace AlgebraicGeometry.Scheme.Hom
 variable {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- `Rf_*` carries zero objects to zero objects: it is a right adjoint. -/
-theorem isZero_derivedPushforward_of_isZero {K : DerivedCategory X.Modules} (hK : IsZero K) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isZero_derivedPushforward_of_isZero {K : DerivedCategory X.Modules} (hK : IsZero K) :
     IsZero ((Stacks.Duality.derivedPushforward f).obj K) := by
   rw [IsZero.iff_id_eq_zero]
   exact ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedAdjunction
     f.toLRSHom.toShHom).homEquiv _ _).symm.injective (hK.eq_of_tgt _ _)
 
 /-- A zero sheaf of forms gives a zero object in degree zero. -/
-theorem isZero_formsInDegreeZero {a : ℤ} (ha : IsZero (relativeDifferentialForms f a)) :
-    IsZero (formsInDegreeZero f a) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isZero_formsInDegreeZero {a : ℤ} (ha : IsZero (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a)) :
+    IsZero (Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f a) :=
   Functor.map_isZero _ (Functor.map_isZero _ ha)
 
 /-- **The pairings in the degrees where both sheaves of forms vanish are perfect**: they are
 pairings between zero objects. This covers the degrees `p < 0` and `p > n` of
 [Stacks, Tag 0G8I] for `f` smooth of relative dimension `n`. -/
-theorem isPerfectDerivedPairing_relativeHodgePairing_of_isZero (DY : DerivedTensorHomAdjunction S)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isPerfectDerivedPairing_relativeHodgePairing_of_isZero (DY : Stacks.AlgebraicGeometry.DerivedTensorHomAdjunction S)
     (n p q : ℤ) (h : p + q = n)
-    (t : (Stacks.Duality.derivedPushforward f).obj ((formsInDegreeZero f n)⟦n⟧) ⟶
+    (t : (Stacks.Duality.derivedPushforward f).obj ((Stacks.AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f n)⟦n⟧) ⟶
       (Stacks.Duality.derivedStructureSheafInDegree S 0).obj)
-    (hp : IsZero (relativeDifferentialForms f p)) (hq : IsZero (relativeDifferentialForms f q)) :
-    IsPerfectDerivedPairing DY (f.relativeHodgePairing n p q h t) := by
-  have h₁ := isZero_derivedPushforward_of_isZero f (isZero_formsInDegreeZero f hp)
-  have h₂ := isZero_derivedPushforward_of_isZero f
-    (Functor.map_isZero (shiftFunctor _ n) (isZero_formsInDegreeZero f hq))
+    (hp : IsZero (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p)) (hq : IsZero (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f q)) :
+    Stacks.AlgebraicGeometry.IsPerfectDerivedPairing DY ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeHodgePairing f n p q h t)) := by
+  have h₁ := Stacks.AlgebraicGeometry.Scheme.Hom.isZero_derivedPushforward_of_isZero f (Stacks.AlgebraicGeometry.Scheme.Hom.isZero_formsInDegreeZero f hp)
+  have h₂ := Stacks.AlgebraicGeometry.Scheme.Hom.isZero_derivedPushforward_of_isZero f
+    (Functor.map_isZero (shiftFunctor _ n) (Stacks.AlgebraicGeometry.Scheme.Hom.isZero_formsInDegreeZero f hq))
   refine ⟨Stacks.Cohomology.PerfectTriangulatedSubcategory.isPerfect_of_isZero h₁,
     Stacks.Cohomology.PerfectTriangulatedSubcategory.isPerfect_of_isZero h₂, ?_⟩
   · exact isIso_of_source_target_iso_zero _ h₁.isoZero

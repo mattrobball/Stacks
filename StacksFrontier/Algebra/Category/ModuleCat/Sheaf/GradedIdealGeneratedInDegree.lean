@@ -42,13 +42,15 @@ span; stability under left multiplication then follows from commutativity.
 * [Stacks Project, Tag 0802](https://stacks.math.columbia.edu/tag/0802)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u v' u'
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   {A : GradedAlgebra.{u, v} R} {d : ℤ} (ℱ : (A.piece d).Submodule)
@@ -201,3 +203,4 @@ theorem Ideal.ofDegree_le
 end SheafOfModules.GradedAlgebra
 
 end
+end Stacks

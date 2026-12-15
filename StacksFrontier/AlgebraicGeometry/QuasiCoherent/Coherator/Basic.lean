@@ -31,9 +31,10 @@ has enough injectives.
 * [Stacks Project, Tag 077P](https://stacks.math.columbia.edu/tag/077P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -76,3 +77,4 @@ instance quasicoherentModules_enoughInjectives (X : Scheme.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

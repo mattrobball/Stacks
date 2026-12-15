@@ -62,15 +62,17 @@ small étale site, because that is what Stacks 03DN
 * [Stacks Project, Tag 03EM](https://stacks.math.columbia.edu/tag/03EM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A globally presented module on `S_étale` is an associated module -/
 
@@ -101,7 +103,7 @@ public theorem essImage_associatedModule_of_presentation
 /-- **A module on `S_étale` with a global presentation is an associated module**, with no
 hypothesis. -/
 public theorem essImage_associatedModule_of_hasGlobalPresentation
-    {G : SheafOfModules.{u} (structureSheaf B S hS)} (h : G.HasGlobalPresentation) :
+    {G : SheafOfModules.{u} (structureSheaf B S hS)} (h : (Stacks.SheafOfModules.HasGlobalPresentation G)) :
     (associatedModuleQcoh B S hS).essImage G :=
   essImage_associatedModule_of_presentation B S hS
     (Stacks.SheafOfModules.nonempty_presentation_of_hasGlobalPresentation h).some
@@ -114,7 +116,7 @@ global presentation is the associated module `𝓕^a` of a quasi-coherent `𝒪_
 public abbrev EssImageAssociatedModuleGlue : Prop :=
   ∀ (G : SheafOfModules.{u} (structureSheaf B S hS)) (I : Type (u + 1))
       (X : I → SmallEtale B S hS), (topology B S hS).CoversTop X →
-      (∀ i, (G.over (X i)).HasGlobalPresentation) →
+      (∀ i, (Stacks.SheafOfModules.HasGlobalPresentation (G.over (X i)))) →
     (associatedModuleQcoh B S hS).essImage G
 
 /-- **Stacks 03DX (2) at `τ = étale`, essential surjectivity, over the globalization step.**
@@ -149,8 +151,8 @@ public theorem presieve₀_mem_etalePrecoverage_of_coversTop {I : Type w}
     (X : I → SmallEtale B S hS) (hX : (topology B S hS).CoversTop X) :
     Presieve.ofArrows (fun i => (toScheme B S hS).obj (X i))
         (fun i => (toScheme B S hS).map ((finalIsTerminal B S hS).from (X i))) ∈
-      Scheme.etalePrecoverage ((toScheme B S hS).obj (final B S hS)) := by
-  refine (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).2
+      AlgebraicGeometry.Scheme.etalePrecoverage ((toScheme B S hS).obj (final B S hS)) := by
+  refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).2
     ⟨fun x => ?_, fun i => etale_toScheme_map B S hS _⟩
   obtain ⟨E, hE, hle⟩ := exists_isCovering_sieve₀_le B S hS (hX (final B S hS))
   obtain ⟨k, hk⟩ := jointlySurjective_of_isCovering B S hS hE x
@@ -173,10 +175,11 @@ public theorem presieve₀_mem_fpqcPrecoverage_of_coversTop {I : Type w}
     (X : I → SmallEtale B S hS) (hX : (topology B S hS).CoversTop X) :
     Presieve.ofArrows (fun i => (toScheme B S hS).obj (X i))
         (fun i => (toScheme B S hS).map ((finalIsTerminal B S hS).from (X i))) ∈
-      Scheme.fpqcPrecoverage ((toScheme B S hS).obj (final B S hS)) :=
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((toScheme B S hS).obj (final B S hS)) :=
   Scheme.etalePrecoverage_le_fpqcPrecoverage _
     (presieve₀_mem_etalePrecoverage_of_coversTop B S hS X hX)
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

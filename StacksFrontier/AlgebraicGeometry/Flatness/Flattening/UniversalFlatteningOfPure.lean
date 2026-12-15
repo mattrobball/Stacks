@@ -63,13 +63,15 @@ restricts the statement.
 * [Stacks Project, Tag 05MW](https://stacks.math.columbia.edu/tag/05MW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Flatness Stacks.AlgebraicGeometry.CoherentTFAE
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Flatness Stacks.AlgebraicGeometry.CoherentTFAE
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 05UH, part (1).** Let `f : X ⟶ S` be of finite
 presentation and let `F` be an `𝒪_X`-module of finite presentation which is pure relative to
@@ -77,8 +79,8 @@ presentation and let `F` be an `𝒪_X`-module of finite presentation which is p
 presentation. -/
 @[stacks 05UH "part (1)"]
 theorem exists_mono_finitePresentation_representableBy_of_isPureRelative
-    {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f]
+    {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] [F.IsFinitePresentation]
     (hpure : IsPureRelative f F) :
     ∃ Z : Over S, Mono Z.hom ∧ FinitePresentation Z.hom ∧
@@ -98,8 +100,8 @@ presentation and let `X` be pure relative to `S`. Then the universal flattening 
 exists and is a monomorphism of finite presentation. -/
 @[stacks 05UH "part (2)"]
 theorem exists_mono_finitePresentation_representableBy_of_isSchemePureRelative
-    {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f]
+    {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (hpure : IsSchemePureRelative f) :
     ∃ Z : Over S, Mono Z.hom ∧ FinitePresentation Z.hom ∧
       Nonempty ((structureSheafFlatnessSituation f).flatFunctor.RepresentableBy Z) := by
@@ -113,8 +115,8 @@ and of finite presentation and let `F` be an `𝒪_X`-module of finite presentat
 universal flattening `Z ⟶ S` of `F` exists and is a monomorphism of finite presentation. -/
 @[stacks 05UH "part (3)"]
 theorem exists_mono_finitePresentation_representableBy_of_isProper
-    {X S : Scheme.{u}}
-    (f : X ⟶ S) [IsProper f] [LocallyOfFinitePresentation f] (F : X.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.LocallyOfFinitePresentation f] (F : X.Modules)
     [F.IsQuasicoherent] [F.IsFinitePresentation] :
     ∃ Z : Over S, Mono Z.hom ∧ FinitePresentation Z.hom ∧
       Nonempty (Functor.RepresentableBy
@@ -129,8 +131,8 @@ and of finite presentation. Then the universal flattening `Z ⟶ S` of `X` exist
 monomorphism of finite presentation. -/
 @[stacks 05UH "part (4)"]
 theorem exists_mono_finitePresentation_representableBy_structureSheaf_of_isProper
-    {X S : Scheme.{u}}
-    (f : X ⟶ S) [IsProper f] [LocallyOfFinitePresentation f] :
+    {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     ∃ Z : Over S, Mono Z.hom ∧ FinitePresentation Z.hom ∧
       Nonempty ((structureSheafFlatnessSituation f).flatFunctor.RepresentableBy Z) :=
   exists_mono_finitePresentation_representableBy_of_isSchemePureRelative f
@@ -140,3 +142,4 @@ theorem exists_mono_finitePresentation_representableBy_structureSheaf_of_isPrope
 end AlgebraicGeometry
 
 end
+end Stacks

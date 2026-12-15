@@ -30,13 +30,15 @@ attached to `x`.
 * [Stacks Project, Tag 03Q1](https://stacks.math.columbia.edu/tag/03Q1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The scheme underlying a small étale base change is the chosen fibre product. -/
 public theorem smallEtaleBaseChange_toScheme_obj_eq (B : BigEtaleSite.{u})
@@ -356,3 +358,4 @@ public def geometricPointFiberBaseChangeIso (B : BigEtaleSite.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

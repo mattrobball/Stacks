@@ -74,13 +74,15 @@ ideals are equal by `Rig.map_map_algebraMap_completedAway`, and
 * [Stacks Project, Tag 0GBG](https://stacks.math.columbia.edu/tag/0GBG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 section NaiveReduction
 
@@ -224,3 +226,4 @@ end NaiveReduction
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

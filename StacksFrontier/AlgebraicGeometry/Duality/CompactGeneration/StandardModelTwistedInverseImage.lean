@@ -36,7 +36,7 @@ is the same object at the two models.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -51,7 +51,7 @@ variable {A B A' B' : Type*} [Category* A] [Category* B] [Category* A'] [Categor
 
 /-- **Right adjoints of conjugate left adjoints are conjugate.** If equivalences `EA`, `EB`
 intertwine the left adjoints `F ⊣ G` and `F' ⊣ G'`, then they intertwine the right adjoints. -/
-def rightAdjointConjugateIso (adj : F ⊣ G) (adj' : F' ⊣ G') (EA : A ≌ A') (EB : B ≌ B')
+def _root_.Stacks.CategoryTheory.Adjunction.rightAdjointConjugateIso (adj : F ⊣ G) (adj' : F' ⊣ G') (EA : A ≌ A') (EB : B ≌ B')
     (e : F ⋙ EB.functor ≅ EA.functor ⋙ F') : G ⋙ EA.functor ≅ EB.functor ⋙ G' :=
   let eL : EA.inverse ⋙ F ⋙ EB.functor ≅ F' :=
     Functor.isoWhiskerLeft EA.inverse e ≪≫ (Functor.associator _ _ _).symm ≪≫
@@ -93,7 +93,7 @@ def twistedInverseImageModelIso :
       (quasiCoherentModelEquiv X).functor ≅
     (quasiCoherentModelEquiv Y).functor ⋙
       twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f) :=
-  Adjunction.rightAdjointConjugateIso
+  CategoryTheory.Adjunction.rightAdjointConjugateIso
     (@twistedInverseImageAdjunction X Y f (HasDerivedCategory.standard X.Modules)
       (HasDerivedCategory.standard Y.Modules) (isQuasicoherent_homology_derivedPushforward f)
       (isLeftAdjoint_quasiCoherentDerivedPushforward f))
@@ -109,7 +109,7 @@ def structureSheafModelIso :
       DerivedPushforward.derivedStructureSheaf Y :=
   (fullyFaithfulι _).preimageIso
     ((StacksDraft.DerivedModel.modelSingleFunctorIso (HasDerivedCategory.standard Y.Modules)
-      (Scheme.Modules.hasDerivedCategory Y) 0).app (SheafOfModules.unit Y.ringCatSheaf))
+      (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y) 0).app (SheafOfModules.unit Y.ringCatSheaf))
 
 /-- **The relative dualizing complex `a(𝒪_Y)` at the two models**
 ([Stacks, Remark 0B6S]): the comparison of `D_QCoh(𝒪_X)` carries `a(𝒪_Y)` at the standard model

@@ -155,7 +155,7 @@ theorem singleDerivedPullback_comm (q : ℤ) (Z : C) :
   have htrans : NatTrans.CommShift (rightDerivedPlusCompTrans P Q) ℤ :=
     natTransCommShift_rightDerivedPlusCompTrans P Q
   have ht : NatTrans.CommShift (rightDerivedPlusCompIso P Q).hom ℤ :=
-    NatTrans.commShift_of_eq (θ := rightDerivedPlusCompTrans P Q) rfl
+    CategoryTheory.NatTrans.commShift_of_eq (θ := rightDerivedPlusCompTrans P Q) rfl
   have h2 : (shiftFunctor (DerivedCategory.Plus E) (-q)).map
           ((rightDerivedPlusCompIso P Q).inv.app
             ((DerivedCategory.Plus.singleFunctor C 0).obj Z)) ≫

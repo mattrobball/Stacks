@@ -42,6 +42,7 @@ module structure is faithful and preserves monomorphisms.
   acyclic for `Γ(CRIS(X/S_e), -)`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -54,7 +55,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w w' u
 
@@ -142,9 +143,11 @@ theorem rightAcyclic_levelPullback_obj
     [HasDerivedCategory.{w'} (BigModuleSheaf (S.levelSituation he))]
     [HasDerivedCategory.{w} (ModuleCat.{u + 1} Γ((S.levelSituation he).S.scheme, ⊤))]
     (N : BigModuleSheaf S) [Injective N] :
-    (bigBaseModuleGlobalSections (S.levelSituation he)).rightAcyclic
-      ((S.levelPullback he).obj N) :=
+    (CategoryTheory.Functor.rightAcyclic (bigBaseModuleGlobalSections (S.levelSituation he))
+      ((S.levelPullback he).obj N)) :=
   have := S.injective_levelPullback_obj he N
-  Functor.rightAcyclic_of_injective _ _
+  CategoryTheory.Functor.rightAcyclic_of_injective _ _
 
 end Crystalline.GlobalCrystallineSituation
+end
+end Stacks

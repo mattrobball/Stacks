@@ -29,11 +29,13 @@ morphism surjective on points induces an epimorphism of representable sheaves.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) [J.Subcanonical]
   [HasSheafify J (Type v)]
@@ -82,8 +84,9 @@ theorem ofArrows_mem_of_jointlyEpi {Q : C} {K : Type w} {P : K → C} (a : ∀ k
 end CategoryTheory.GrothendieckTopology
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
 
 /-- **A covering sieve of the spaces-étale site contains a covering family**: a jointly
 point-surjective family of the spaces-étale site all of whose members lie in the sieve. -/
@@ -140,7 +143,7 @@ theorem exists_points_of_jointlyEpi {Q : SpacesEtale B S hS X} {K : Type w}
     ∃ (k : K) (y : points B S hS ((toSpaces B S hS X).obj (P k)).obj),
       pointsMap B S hS _ ((toSpaces B S hS X).map (a k)).hom y = x := by
   obtain ⟨V, g, ⟨W, b, c, ⟨k⟩, rfl⟩, y, hy⟩ := exists_points_of_mem_topology B S hS
-    ((topology B S hS X).ofArrows_mem_of_jointlyEpi a h) x
+    ((CategoryTheory.GrothendieckTopology.ofArrows_mem_of_jointlyEpi (topology B S hS X) a h)) x
   refine ⟨k, pointsMap B S hS _ ((toSpaces B S hS X).map b).hom y, ?_⟩
   simp [← hy]
 
@@ -160,3 +163,4 @@ theorem epi_yoneda_map_of_surjective {P Q : SpacesEtale B S hS X} (a : P ⟶ Q)
   infer_instance
 
 end AlgebraicGeometry.Space.SpacesEtale
+end Stacks

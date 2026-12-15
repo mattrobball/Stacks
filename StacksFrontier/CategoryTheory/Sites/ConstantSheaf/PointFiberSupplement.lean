@@ -13,13 +13,15 @@ the point is that object.
 * `CategoryTheory.GrothendieckTopology.Point.not_isZero_constantSheaf`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w vC uC vA uA
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
 /-- **A site with a point has nonzero constant sheaves**: the fiber of the constant sheaf on a
 nonzero object is that object. -/
@@ -29,8 +31,9 @@ public theorem not_isZero_constantSheaf
     [HasWeakSheafify J A] [HasProducts.{w} A] [HasColimitsOfSize.{w, w} A]
     (p : GrothendieckTopology.Point.{w} J) {M : A} (hM : ¬ IsZero M) :
     ¬ IsZero ((constantSheaf J A).obj M) := fun h =>
-  hM ((p.sheafFiber.map_isZero h).of_iso (p.constantFiberIso J A M).symm)
+  hM ((p.sheafFiber.map_isZero h).of_iso ((constantFiberIso (p := p) J A M)).symm)
 
 end CategoryTheory.GrothendieckTopology.Point
 
 end
+end Stacks

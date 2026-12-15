@@ -34,6 +34,7 @@ which is `IPowerTorsion.baseChange_bijective_iff_quotientMap_bijective`.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe u
@@ -147,3 +148,4 @@ theorem exists_eq_tmul_one_add_of_rTensor_eq_zero (hflat : Module.Flat R S)
   rfl
 
 end FormalGlueing
+end Stacks

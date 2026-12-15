@@ -55,15 +55,17 @@ conclusion is phrased with.
 * [Stacks Project, Tag 082H](https://stacks.math.columbia.edu/tag/082H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A section of a presheaf lies in the sheafification of the bottom subfunctor exactly when
 the empty sieve covers the object it lives on: the sieve of the section cut out by the bottom
@@ -100,12 +102,12 @@ theorem Sheaf.range_inf_range_eq_sheafify_bot {I : Type w}
   · rintro ⟨W⟩ x hx
     rw [mem_sheafify_bot_iff] at hx
     have hone (k : I) : x ∈ (Subfunctor.range (ι k).hom).obj (op W) := by
-      obtain ⟨z⟩ := (hsheaf (F k)).nonempty_obj_of_bot_mem _ hx
-      exact ⟨z, ((hsheaf P).subsingleton_obj_of_bot_mem _ hx).elim _ _⟩
+      obtain ⟨z⟩ := (CategoryTheory.Presieve.IsSheaf.nonempty_obj_of_bot_mem (hA := (hsheaf (F k))) _ hx)
+      exact ⟨z, ((CategoryTheory.Presieve.IsSheaf.subsingleton_obj_of_bot_mem (hA := (hsheaf P)) _ hx)).elim _ _⟩
     exact ⟨hone i, hone j⟩
 
 /-- Sheafification of subfunctors is monotone: it enlarges the sieve cut out by a section. -/
-theorem _root_.CategoryTheory.Subfunctor.sheafify_le_sheafify {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Subfunctor.sheafify_le_sheafify {C : Type*} [Category C]
     (J : GrothendieckTopology C) {F : Cᵒᵖ ⥤ Type w} {G G' : Subfunctor F} (h : G ≤ G') :
     G.sheafify J ≤ G'.sheafify J := fun _ _ hx =>
   J.superset_covering (fun _ _ hf => h _ hf) hx
@@ -125,7 +127,7 @@ theorem Sheaf.sheafify_eq_top_of_range_le_of_isColimit_cofan {I : Type w}
     T.sheafify (BigFppfOver.topology B S hS) = ⊤ :=
   top_le_iff.1 (le_of_eq_of_le
     (CategoryTheory.Sheaf.sheafify_iSup_range_eq_top (BigFppfOver.topology B S hS) ι hP).symm
-    (Subfunctor.sheafify_le_sheafify _ (iSup_le hT)))
+    (CategoryTheory.Subfunctor.sheafify_le_sheafify _ (iSup_le hT)))
 
 /-- **The two pieces of a binary coproduct of algebraic spaces locally cover it.** The ranges of
 the two legs of a coproduct cocone of sheaves on the big fppf site over `S` indexed by `Bool`
@@ -145,3 +147,4 @@ theorem Sheaf.sheafify_sup_range_eq_top_of_isColimit_cofan
 end AlgebraicGeometry
 
 end
+end Stacks

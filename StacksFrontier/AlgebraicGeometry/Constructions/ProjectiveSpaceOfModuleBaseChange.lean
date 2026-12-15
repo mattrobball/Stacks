@@ -167,7 +167,7 @@ public theorem irrelevant_le_map_symBaseChangeGraded :
 
 /-- **The morphism of projective spaces induced by a base change of the module**,
 `𝐏_S(S ⊗_R M) ⟶ 𝐏_R(M)`. -/
-public def map : projectiveSpaceOfModule S (S ⊗[R] M) ⟶ projectiveSpaceOfModule R M :=
+public def map : AlgebraicGeometry.projectiveSpaceOfModule S (S ⊗[R] M) ⟶ AlgebraicGeometry.projectiveSpaceOfModule R M :=
   Proj.map (symBaseChangeGraded R S M) (irrelevant_le_map_symBaseChangeGraded R S M)
 
 /-! ### The degree-zero identification -/
@@ -196,8 +196,8 @@ This is Stacks tag 01N2 for the graded algebra `Sym_R(M)`, transported along the
 comparison of symmetric algebras read as an isomorphism of graded rings. -/
 @[ega "II 4.1.3" "special case"]
 public theorem isPullback_projectiveSpaceOfModuleToSpec :
-    IsPullback (map R S M) (projectiveSpaceOfModuleToSpec S (S ⊗[R] M))
-      (projectiveSpaceOfModuleToSpec R M)
+    IsPullback (map R S M) (AlgebraicGeometry.projectiveSpaceOfModuleToSpec S (S ⊗[R] M))
+      (AlgebraicGeometry.projectiveSpaceOfModuleToSpec R M)
       (Spec.map (CommRingCat.ofHom (algebraMap R S))) := by
   have H := Stacks.ProjBaseChange.isPullback_map_of_baseChange
     (fun n => SymPow.symmetricPower n R M) S
@@ -205,7 +205,7 @@ public theorem isPullback_projectiveSpaceOfModuleToSpec :
     (e := symBaseChangeGradedHom R S M) (irrelevant_le_map_symBaseChangeGradedHom R S M)
     (e' := symBaseChangeGradedInv R S M) (irrelevant_le_map_symBaseChangeGradedInv R S M)
     (symBaseChangeGradedInv_comp_hom R S M) (symBaseChangeGradedHom_comp_inv R S M) rfl
-  rw [Proj.map_toSpecZero_assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+  rw [AlgebraicGeometry.Proj.map_toSpecZero_assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
     gradedZeroRingHom_symBaseChangeGradedHom_comp_algebraMap] at H
   exact H
 
@@ -213,8 +213,8 @@ public theorem isPullback_projectiveSpaceOfModuleToSpec :
 `𝐏_S(S ⊗_R M) ≅ 𝐏_R(M) ×_{Spec R} Spec S` carried by
 `Stacks.ProjectiveSpaceBaseChange.isPullback_projectiveSpaceOfModuleToSpec`. -/
 public def isoPullback :
-    projectiveSpaceOfModule S (S ⊗[R] M) ≅
-      pullback (projectiveSpaceOfModuleToSpec R M)
+    AlgebraicGeometry.projectiveSpaceOfModule S (S ⊗[R] M) ≅
+      pullback (AlgebraicGeometry.projectiveSpaceOfModuleToSpec R M)
         (Spec.map (CommRingCat.ofHom (algebraMap R S))) :=
   (isPullback_projectiveSpaceOfModuleToSpec R S M).isoPullback
 
@@ -223,7 +223,7 @@ the morphism `map R S M : 𝐏_S(S ⊗_R M) ⟶ 𝐏_R(M)`. -/
 @[reassoc]
 public theorem isoPullback_hom_fst :
     (isoPullback R S M).hom ≫
-        pullback.fst (projectiveSpaceOfModuleToSpec R M)
+        pullback.fst (AlgebraicGeometry.projectiveSpaceOfModuleToSpec R M)
           (Spec.map (CommRingCat.ofHom (algebraMap R S))) =
       map R S M :=
   (isPullback_projectiveSpaceOfModuleToSpec R S M).isoPullback_hom_fst
@@ -233,9 +233,9 @@ the structure morphism `𝐏_S(S ⊗_R M) ⟶ Spec S`. -/
 @[reassoc]
 public theorem isoPullback_hom_snd :
     (isoPullback R S M).hom ≫
-        pullback.snd (projectiveSpaceOfModuleToSpec R M)
+        pullback.snd (AlgebraicGeometry.projectiveSpaceOfModuleToSpec R M)
           (Spec.map (CommRingCat.ofHom (algebraMap R S))) =
-      projectiveSpaceOfModuleToSpec S (S ⊗[R] M) :=
+      AlgebraicGeometry.projectiveSpaceOfModuleToSpec S (S ⊗[R] M) :=
   (isPullback_projectiveSpaceOfModuleToSpec R S M).isoPullback_hom_snd
 
 end Stacks.ProjectiveSpaceBaseChange

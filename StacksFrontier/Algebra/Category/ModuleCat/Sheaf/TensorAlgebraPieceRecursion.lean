@@ -65,13 +65,15 @@ the same remark in
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u w a
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
   (F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat))
@@ -101,17 +103,17 @@ algebra of the sections. -/
 theorem tensorAlgebraPieceVal_mul_app (i j k : ℕ) (h : i + j = k) (X : Cᵒᵖ)
     (x : (tensorAlgebraPiece (i : ℤ) F).obj X) (y : (tensorAlgebraPiece (j : ℤ) F).obj X) :
     tensorAlgebraPieceVal (k : ℤ) F X
-        (Hom.app (tensorAlgebraPieceMul F i j k h) X (x ⊗ₜ y)) =
+        (PresheafOfModules.Hom.app (tensorAlgebraPieceMul F i j k h) X (x ⊗ₜ y)) =
       tensorAlgebraPieceVal (i : ℤ) F X x * tensorAlgebraPieceVal (j : ℤ) F X y := rfl
 
 /-- **Multiplication of homogeneous pieces is bijective on sections.**  This is the sectionwise
 content of the tensor-power recursion, and the one place the module-level bridge
 `TensorAlgebra.powRangeMulEquivOfEq` is used. -/
 theorem tensorAlgebraPieceMul_app_bijective (i j k : ℕ) (h : i + j = k) (X : Cᵒᵖ) :
-    Function.Bijective (Hom.app (tensorAlgebraPieceMul F i j k h) X) := by
+    Function.Bijective (PresheafOfModules.Hom.app (tensorAlgebraPieceMul F i j k h) X) := by
   set e := TensorAlgebra.powRangeMulEquivOfEq (R := (O ⋙ forget₂ _ RingCat).obj X)
     (M := F.obj X) h
-  have key : ∀ z, Hom.app (tensorAlgebraPieceMul F i j k h) X z = e z := by
+  have key : ∀ z, PresheafOfModules.Hom.app (tensorAlgebraPieceMul F i j k h) X z = e z := by
     intro z
     refine TensorProduct.inductionOn z ?_ ?_
     · exact fun u v => Subtype.ext rfl
@@ -130,7 +132,7 @@ noncomputable def tensorAlgebraPieceTensorIso (i j k : ℕ) (h : i + j = k) :
   have hiso : ∀ X : Cᵒᵖ, IsIso ((tensorAlgebraPieceMul F i j k h).app X) := fun X =>
     (ConcreteCategory.isIso_iff_bijective _).mpr
       (tensorAlgebraPieceMul_app_bijective F i j k h X)
-  refine isoMk (fun X => asIso ((tensorAlgebraPieceMul F i j k h).app X)) ?_
+  refine PresheafOfModules.isoMk (fun X => asIso ((tensorAlgebraPieceMul F i j k h).app X)) ?_
   intro X Y f
   exact (tensorAlgebraPieceMul F i j k h).naturality f
 
@@ -156,10 +158,11 @@ theorem tensorAlgebraPieceVal_tensorAlgebraPieceRecursion_inv (n : ℕ) (X : C�
     (x : (tensorAlgebraPiece ((1 : ℕ) : ℤ) F).obj X)
     (y : (tensorAlgebraPiece ((n + 1 : ℕ) : ℤ) F).obj X) :
     tensorAlgebraPieceVal ((n + 2 : ℕ) : ℤ) F X
-        (Hom.app (tensorAlgebraPieceRecursion F n).inv X (x ⊗ₜ y)) =
+        (PresheafOfModules.Hom.app (tensorAlgebraPieceRecursion F n).inv X (x ⊗ₜ y)) =
       tensorAlgebraPieceVal ((1 : ℕ) : ℤ) F X x *
         tensorAlgebraPieceVal ((n + 1 : ℕ) : ℤ) F X y := rfl
 
 end PresheafOfModules
 
 end
+end Stacks

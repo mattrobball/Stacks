@@ -53,29 +53,31 @@ is (Stacks 05YJ).
 * [Stacks Project, Tag 05YJ](https://stacks.math.columbia.edu/tag/05YJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big fppf site of `S`, regarded as a category over itself through the identity functor. -/
 abbrev baseCategory : BasedCategory.{u, u + 1} (BigFppfOver B S hS) :=
   BasedCategory.ofFunctor (𝟭 (BigFppfOver B S hS))
 
 /-- **The big fppf site of `S` is a stack in groupoids over itself.** -/
-def baseStack : StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+def baseStack : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS) where
   toBasedCategory := baseCategory B S hS
-  isStackInGroupoids := Functor.isStackInGroupoids_id _ _
+  isStackInGroupoids := CategoryTheory.Functor.isStackInGroupoids_id _ _
 
 variable {B S hS}
 
-variable (𝒳 : StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+variable (𝒳 : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
   (BigFppfOver.topology B S hS)) (d : ℕ)
 
 /-- The structure 1-morphism of a stack in groupoids over the big fppf site of `S`, read as a
@@ -106,8 +108,8 @@ theorem forgetRelativeStructure_base_faithful :
     have hf : φ.f = ψ.f := congrArg (fun t => t.cover.f) h
     refine FiniteHilbert.Hom.ext hf (congrArg (fun t => t.cover.g) h) ?_
       (congrArg AbsoluteHilbert.Hom.a h)
-    rw [Functor.eq_of_isHomLift_id_over P.y_over Q.y_over φ.b_over,
-      Functor.eq_of_isHomLift_id_over P.y_over Q.y_over ψ.b_over, hf]
+    rw [CategoryTheory.Functor.eq_of_isHomLift_id_over P.y_over Q.y_over φ.b_over,
+      CategoryTheory.Functor.eq_of_isHomLift_id_over P.y_over Q.y_over ψ.b_over, hf]
 
 /-- **Forgetting the object of the base and the identification is full.** -/
 theorem forgetRelativeStructure_base_full :
@@ -118,7 +120,7 @@ theorem forgetRelativeStructure_base_full :
               g := χ.cover.g
               square := χ.cover.square
               b := eqToHom P.y_over ≫ χ.cover.f ≫ eqToHom Q.y_over.symm
-              b_over := Functor.isHomLift_idFunctor_eqToHom P.y_over Q.y_over χ.cover.f
+              b_over := CategoryTheory.Functor.isHomLift_idFunctor_eqToHom P.y_over Q.y_over χ.cover.f
               a := χ.a
               a_over := χ.a_over
               compatible := ?_ }, rfl⟩
@@ -127,8 +129,8 @@ theorem forgetRelativeStructure_base_full :
       have := χ.a_over
       exact CategoryTheory.IsHomLift.fac' 𝒳.toBasedCategory.p χ.cover.g χ.a
     change 𝒳.toBasedCategory.p.map χ.a ≫ Q.α = P.α ≫ _
-    rw [ha, Functor.eq_of_isHomLift_id_over P.x_over P.y_over P.α_over,
-      Functor.eq_of_isHomLift_id_over Q.x_over Q.y_over Q.α_over]
+    rw [ha, CategoryTheory.Functor.eq_of_isHomLift_id_over P.x_over P.y_over P.α_over,
+      CategoryTheory.Functor.eq_of_isHomLift_id_over Q.x_over Q.y_over Q.α_over]
     exact eqToHom_comp_square P.x_over Q.x_over P.y_over Q.y_over χ.cover.square.w
 
 /-- **Forgetting the object of the base and the identification is essentially surjective.** -/
@@ -145,7 +147,7 @@ theorem forgetRelativeStructure_base_essSurj :
        x := R.x
        x_over := R.x_over
        α := eqToHom R.x_over ≫ R.q ≫ eqToHom (rfl : (𝟭 (BigFppfOver B S hS)).obj R.U = R.U).symm
-       α_over := Functor.isHomLift_idFunctor_eqToHom R.x_over rfl R.q }, ⟨Iso.refl _⟩⟩
+       α_over := CategoryTheory.Functor.isHomLift_idFunctor_eqToHom R.x_over rfl R.q }, ⟨Iso.refl _⟩⟩
 
 /-- **The forgetful 1-morphism `ℋ_d(𝒳/S) ⟶ ℋ_d(𝒳)` is an equivalence.** -/
 theorem forgetRelativeStructure_base_isEquivalence :
@@ -166,10 +168,10 @@ theorem forgetRelativeToFiniteCover_base_faithful :
     have hf : φ.f = ψ.f := congrArg FiniteCover.Hom.f h
     have hg : φ.g = ψ.g := congrArg FiniteCover.Hom.g h
     refine FiniteHilbert.Hom.ext hf hg ?_ ?_
-    · rw [Functor.eq_of_isHomLift_id_over P.y_over Q.y_over φ.b_over,
-        Functor.eq_of_isHomLift_id_over P.y_over Q.y_over ψ.b_over, hf]
-    · rw [Functor.eq_of_isHomLift_id_over P.x_over Q.x_over φ.a_over,
-        Functor.eq_of_isHomLift_id_over P.x_over Q.x_over ψ.a_over, hg]
+    · rw [CategoryTheory.Functor.eq_of_isHomLift_id_over P.y_over Q.y_over φ.b_over,
+        CategoryTheory.Functor.eq_of_isHomLift_id_over P.y_over Q.y_over ψ.b_over, hf]
+    · rw [CategoryTheory.Functor.eq_of_isHomLift_id_over P.x_over Q.x_over φ.a_over,
+        CategoryTheory.Functor.eq_of_isHomLift_id_over P.x_over Q.x_over ψ.a_over, hg]
 
 /-- **Reading off the cover is full on `ℋ_d(S/S)`.** -/
 theorem forgetRelativeToFiniteCover_base_full :
@@ -181,13 +183,13 @@ theorem forgetRelativeToFiniteCover_base_full :
               g := χ.g
               square := χ.square
               b := eqToHom P.y_over ≫ χ.f ≫ eqToHom Q.y_over.symm
-              b_over := Functor.isHomLift_idFunctor_eqToHom P.y_over Q.y_over χ.f
+              b_over := CategoryTheory.Functor.isHomLift_idFunctor_eqToHom P.y_over Q.y_over χ.f
               a := eqToHom P.x_over ≫ χ.g ≫ eqToHom Q.x_over.symm
-              a_over := Functor.isHomLift_idFunctor_eqToHom P.x_over Q.x_over χ.g
+              a_over := CategoryTheory.Functor.isHomLift_idFunctor_eqToHom P.x_over Q.x_over χ.g
               compatible := ?_ }, rfl⟩
     change (eqToHom P.x_over ≫ χ.g ≫ eqToHom Q.x_over.symm) ≫ Q.α = P.α ≫ _
-    rw [Functor.eq_of_isHomLift_id_over P.x_over P.y_over P.α_over,
-      Functor.eq_of_isHomLift_id_over Q.x_over Q.y_over Q.α_over]
+    rw [CategoryTheory.Functor.eq_of_isHomLift_id_over P.x_over P.y_over P.α_over,
+      CategoryTheory.Functor.eq_of_isHomLift_id_over Q.x_over Q.y_over Q.α_over]
     exact eqToHom_comp_square P.x_over Q.x_over P.y_over Q.y_over χ.square.w
 
 /-- **Reading off the cover is essentially surjective on `ℋ_d(S/S)`.** -/
@@ -206,7 +208,7 @@ theorem forgetRelativeToFiniteCover_base_essSurj :
        x_over := rfl
        α := eqToHom (rfl : (𝟭 (BigFppfOver B S hS)).obj C.Z = C.Z) ≫ C.q ≫
          eqToHom (rfl : (𝟭 (BigFppfOver B S hS)).obj C.U = C.U).symm
-       α_over := Functor.isHomLift_idFunctor_eqToHom rfl rfl C.q }, ⟨Iso.refl _⟩⟩
+       α_over := CategoryTheory.Functor.isHomLift_idFunctor_eqToHom rfl rfl C.q }, ⟨Iso.refl _⟩⟩
 
 /-- **The forgetful 1-morphism `ℋ_d(S/S) ⟶ ℋ_d` is an equivalence.** -/
 theorem forgetRelativeToFiniteCover_base_isEquivalence :
@@ -232,18 +234,18 @@ theorem isRepresentableByAlgebraicSpaces_forgetAbsoluteStructure
     (F := 𝟙 (baseCategory B S hS)) (𝒳' := 𝒳) (F' := toBaseStack 𝒳) (G := toBaseStack 𝒳)
     (Iso.refl _) h𝒳
   refine (isRepresentableByAlgebraicSpaces_iff_of_equivalences B S hS
-    (𝒳' := CatFiberedInGroupoids.mk
+    (𝒳' := CategoryTheory.CatFiberedInGroupoids.mk
       (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := baseStack B S hS)
         (F := toBaseStack 𝒳) (d := d))
       isFiberedInGroupoids_finiteHilbertProjection)
-    (𝒳 := CatFiberedInGroupoids.mk
+    (𝒳 := CategoryTheory.CatFiberedInGroupoids.mk
       (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳))
       isFiberedInGroupoids_absoluteHilbertProjection)
-    (𝒴' := CatFiberedInGroupoids.mk
+    (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk
       (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := baseStack B S hS)
         (𝒴 := baseStack B S hS) (F := 𝟙 (baseCategory B S hS)) (d := d))
       isFiberedInGroupoids_finiteHilbertProjection)
-    (𝒴 := CatFiberedInGroupoids.mk
+    (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk
       (finiteCoverCategory (B := B) (S := S) (hS := hS) (d := d))
       isFiberedInGroupoids_finiteCoverProjection)
     (mapRelative B S hS d 𝒳 (baseStack B S hS) (baseStack B S hS) (baseStack B S hS)
@@ -264,11 +266,11 @@ theorem isRepresentableByAlgebraicSpaces_forgetAbsoluteStructure
 representable by algebraic spaces.** -/
 theorem isRepresentableByAlgebraicSpaces_toBaseStack
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS
-      (CatFiberedInGroupoids.mk 𝒳.toBasedCategory
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒳.toBasedCategory
         𝒳.isStackInGroupoids.isFiberedInGroupoids)) :
     IsRepresentableByAlgebraicSpaces B S hS (toBaseStack 𝒳) :=
   isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B S hS
-    (𝒴 := CatFiberedInGroupoids.mk (baseCategory B S hS) Functor.isFiberedInGroupoids_id)
+    (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk (baseCategory B S hS) CategoryTheory.Functor.isFiberedInGroupoids_id)
     (isAlgebraicStack_terminal.{u, u} B S hS) h𝒳
     (Bicategory.InducedBicategory.mkHom (toBaseStack 𝒳))
 
@@ -276,7 +278,7 @@ theorem isRepresentableByAlgebraicSpaces_toBaseStack
 representable by an algebraic space over `S`. -/
 theorem isRepresentableByAlgebraicSpaces_forgetAbsoluteStructure_of_space
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS
-      (CatFiberedInGroupoids.mk 𝒳.toBasedCategory
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒳.toBasedCategory
         𝒳.isStackInGroupoids.isFiberedInGroupoids)) :
     IsRepresentableByAlgebraicSpaces B S hS
       (forgetAbsoluteStructure (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)) :=
@@ -287,16 +289,16 @@ theorem isRepresentableByAlgebraicSpaces_forgetAbsoluteStructure_of_space
 
 /-- The absolute finite Hilbert category `ℋ_d(𝒳)` as an object of the 2-category of categories
 fibred in groupoids over the big fppf site of `S`. -/
-abbrev absoluteHilbertFibered : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk
+abbrev absoluteHilbertFibered : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk
     (absoluteHilbertCategory (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳))
     isFiberedInGroupoids_absoluteHilbertProjection
 
 variable (B S hS) in
 /-- The category `ℋ_d` of degree-`d` finite locally free covers as an object of the 2-category of
 categories fibred in groupoids over the big fppf site of `S`. -/
-abbrev finiteCoverFibered : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (finiteCoverCategory (B := B) (S := S) (hS := hS) (d := d))
+abbrev finiteCoverFibered : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (finiteCoverCategory (B := B) (S := S) (hS := hS) (d := d))
     isFiberedInGroupoids_finiteCoverProjection
 
 /-- The forgetful 1-morphism `ℋ_d(𝒳) ⟶ ℋ_d` of Stacks 05WD, read as a 1-morphism of categories
@@ -310,3 +312,4 @@ abbrev forgetAbsoluteStructureFibered :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -22,17 +22,19 @@ space `yoneda.obj T` intertwines the two pullbacks of modules along `g`.
   isomorphism between the two composites of an equivalence with a pullback along `g`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 section Represented
@@ -64,3 +66,4 @@ end Represented
 end AlgebraicGeometry.Space
 
 end
+end Stacks

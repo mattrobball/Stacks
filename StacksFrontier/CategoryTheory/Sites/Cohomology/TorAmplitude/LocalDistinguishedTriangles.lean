@@ -77,7 +77,7 @@ makes stability under shifts — read off the contractible triangles — uncondi
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated _root_.Stacks.AlgebraicGeometry
 
 universe u v w d
 

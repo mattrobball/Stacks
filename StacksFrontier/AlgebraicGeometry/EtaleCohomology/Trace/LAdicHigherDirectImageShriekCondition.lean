@@ -33,8 +33,8 @@ Stacks 0GL0 gives.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.LAdicTower
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.LAdicTower
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -57,33 +57,33 @@ theorem isNoetherianObject_of_isNoetherianObject_map {C D : Type*} [Category* C]
 
 /-- **A constructible sheaf of `ℤ_ℓ`-modules on Mathlib's small étale site is a Noetherian
 object**: Stacks 09YV on the small étale site of Stacks 021B, transported along the equivalence. -/
-theorem isNoetherianObject_of_isConstructibleEtaleModule (B : BigEtaleSite.{u}) (X : B.Scheme)
-    [IsNoetherian X.obj] (ℓ : ℕ) [Fact ℓ.Prime] (P : EtaleModules.{u, 0} ℤ_[ℓ] X.obj)
+theorem isNoetherianObject_of_isConstructibleEtaleModule (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
+    [AlgebraicGeometry.IsNoetherian X.obj] (ℓ : ℕ) [Fact ℓ.Prime] (P : EtaleModules.{u, 0} ℤ_[ℓ] X.obj)
     (hP : IsBigSiteConstructibleEtaleModule.{u, 0} B X ℤ_[ℓ] P) : IsNoetherianObject P := by
-  let _ := SmallEtale.hasSheafify_moduleCat.{u, 0, u + 1} B X ℤ_[ℓ]
+  let _ := hasSheafify_moduleCat.{u, 0, u + 1} B X ℤ_[ℓ]
   have : IsNoetherianObject ((etaleModulesToSmallEtale.{u, 0} B X ℤ_[ℓ]).obj P) :=
-    isNoetherianObject_of_isConstructibleModuleSheaf' B ℤ_[ℓ] X _ hP
+    AlgebraicGeometry.isNoetherianObject_of_isConstructibleModuleSheaf' B ℤ_[ℓ] X _ hP
   exact isNoetherianObject_of_isNoetherianObject_map (etaleModulesToSmallEtale.{u, 0} B X ℤ_[ℓ]) P
 
 section Condition
 
 attribute [local instance] HasDerivedCategory.standard
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  hasWeakSheafify_over_moduleCat_ring
+  isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {U W : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] (g : U ⟶ W)
-  (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+  {U W : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] (g : U ⟶ W)
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
 
 /-- **The hypotheses of `R^r g_! G` from constructibility over `ℤ_ℓ`**: if every `R^r g_! G'ₙ` and
 `R^{r+1} g_! G'₀` is a constructible sheaf of `ℤ_ℓ`-modules, then `R^{r+1} g_! G'₀` is a Noetherian
@@ -92,36 +92,36 @@ object, and the stable images of `n ↦ R^r g_! G'ₙ`, subsheaves of constructi
 theorem LAdicSheaf.higherDirectImageShriekCondition_of_isConstructibleEtaleModule
     (G : LAdicSheaf B U ℓ) (r : ℕ)
     (h₀ : ∀ n, IsBigSiteConstructibleEtaleModule.{u, 0} B W ℤ_[ℓ]
-      (towerObj (LAdicSheaf.lowerShriekTower B ℓ g jg G r) n))
+      (CategoryTheory.towerObj (LAdicSheaf.lowerShriekTower B ℓ g jg G r) n))
     (h₁ : IsBigSiteConstructibleEtaleModule.{u, 0} B W ℤ_[ℓ]
-      (towerObj (LAdicSheaf.lowerShriekTower B ℓ g jg G ((r : ℤ) + 1)) 0)) :
+      (CategoryTheory.towerObj (LAdicSheaf.lowerShriekTower B ℓ g jg G ((r : ℤ) + 1)) 0)) :
     LAdicSheaf.HigherDirectImageShriekCondition B ℓ g jg G r := by
   have := isNoetherianObject_of_isConstructibleEtaleModule B W ℓ _ h₁
   refine ⟨inferInstance, fun n => isConstructibleModuleSheaf_strictTowerLevel _ _ n ?_⟩
-  let _ := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B W ℤ_[ℓ]
-  exact isConstructibleModuleSheaf_of_mono' B ℤ_[ℓ] W
+  let _ := hasSheafify_moduleCat.{u, 0, 0} B W ℤ_[ℓ]
+  exact AlgebraicGeometry.isConstructibleModuleSheaf_of_mono' B ℤ_[ℓ] W
     ((etaleModulesToSmallEtale.{u, 0} B W ℤ_[ℓ]).map
       ((LAdicSheaf.lowerShriekTowerLES B ℓ g jg G r).stableImageι.app (op n))) (h₀ n)
 
 variable {B ℓ} in
 /-- **The levels of an ℓ-adic sheaf are constructible sheaves of `ℤ_ℓ`-modules**: restriction of
 scalars along the surjection `ℤ_ℓ → ℤ/ℓⁿ⁺¹ℤ` preserves constructibility. -/
-theorem LAdicSheaf.isConstructibleEtaleModule_padicTower {X : B.Scheme} [IsNoetherian X.obj]
+theorem LAdicSheaf.isConstructibleEtaleModule_padicTower {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj]
     (F : LAdicSheaf B X ℓ) (n : ℕ) :
     IsBigSiteConstructibleEtaleModule.{u, 0} B X ℤ_[ℓ]
-      (towerObj (LAdicSheaf.padicTower B X ℓ F) n) := by
-  let _ := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X ℤ_[ℓ]
+      (CategoryTheory.towerObj (LAdicSheaf.padicTower B X ℓ F) n) := by
+  let _ := hasSheafify_moduleCat.{u, 0, 0} B X ℤ_[ℓ]
   exact AlgebraicGeometry.isConstructibleModuleSheaf_congr B ℤ_[ℓ] X
-    ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).unitIso.app
+    ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).unitIso.app
       (LAdicSheaf.padicLevel B X ℓ F n))
     (isConstructibleModuleSheaf_restrictScalars.{u, u + 1} B X ℤ_[ℓ] (ZMod (ℓ ^ (n + 1)))
       (PadicInt.toZModPow (n + 1)) (ZMod.ringHom_surjective _) (F.level n) (F.constructible n))
 
 variable {B ℓ} in
 /-- The levels of an ℓ-adic sheaf, as sheaves of `ℤ_ℓ`-modules, are torsion. -/
-theorem LAdicSheaf.isTorsionEtaleModule_padicTower {X : B.Scheme} [IsNoetherian X.obj]
+theorem LAdicSheaf.isTorsionEtaleModule_padicTower {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj]
     (F : LAdicSheaf B X ℓ) (n : ℕ) :
-    IsTorsionEtaleModule.{u, 0} ℤ_[ℓ] X.obj (towerObj (LAdicSheaf.padicTower B X ℓ F) n) :=
+    IsTorsionEtaleModule.{u, 0} ℤ_[ℓ] X.obj (CategoryTheory.towerObj (LAdicSheaf.padicTower B X ℓ F) n) :=
   isTorsionEtaleModule_of_nsmul_id_eq_zero_typeZero _ (ℓ ^ (n + 1))
     (pow_pos (Fact.out : ℓ.Prime).pos _) (LAdicSheaf.padicTower_annihilated B X ℓ F n)
 

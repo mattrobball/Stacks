@@ -86,14 +86,16 @@ clauses.
 * [Stacks Project, Tag 05F4](https://stacks.math.columbia.edu/tag/05F4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Filter
 open scoped ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Support
 
@@ -164,7 +166,7 @@ Tag 05F4 the image of a later stage, where Tag 03PU makes the inverse image of t
 zero. -/
 @[stacks 09YU "clause (2), the faithfulness assertion"]
 public theorem smallEtaleStagesFaithful_isConstructibleAbelianSheaf (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesFaithful B AddCommGrpCat.{u + 1} Dg c hX
@@ -192,7 +194,7 @@ public theorem smallEtaleStagesFaithful_isConstructibleAbelianSheaf (hc : IsLimi
   let P : ObjectProperty (Sheaf (SmallEtale.topology B (Dg.obj (op i)).obj
       (Dg.obj (op i)).property) AddCommGrpCat.{u + 1}) :=
     fun H => IsConstructibleAbelianSheaf B (Dg.obj (op i)) H
-  let _ : P.IsWeakSerreClass := constructibleAbelianSheaf_isWeakSerreClass B (Dg.obj (op i))
+  let _ : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) := constructibleAbelianSheaf_isWeakSerreClass B (Dg.obj (op i))
   have hE : P (Abelian.image (a - b)) :=
     P.prop_kernel (cokernel.π (a - b)) hG (P.prop_cokernel (a - b) hF hG)
   -- the locus where it has a nonzero stalk is constructible and misses the image of the vertex
@@ -281,3 +283,4 @@ end Descent
 end AlgebraicGeometry
 
 end
+end Stacks

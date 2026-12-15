@@ -87,11 +87,13 @@ separate argument.
 * [Stacks Project, Tag 0238](https://stacks.math.columbia.edu/tag/0238)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 namespace Module.Descent
+open scoped _root_.Module
 
 /-- **Cancelling a base change against a self-product of rings.**  Let `A` be a base ring, `B` and
 `C` two `A`-algebras, and `D` a `C`-algebra identified with `B ⊗[A] C` by a ring isomorphism `ψ`
@@ -330,6 +332,7 @@ theorem span_pi_apply_eq_top {ι : Type*} (Bi : ι → Type*) [∀ i, Semiring (
 end Module.Descent
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe uC vC r m
 
@@ -349,7 +352,7 @@ theorem sectionSpan_eq_top_of_span_eq_top {V W : C} (f : W ⟶ V) (N : SheafOfMo
     (B : Type*) [Semiring B] [Module B (N.val.obj (op W))] (ψ : B →+* R.obj.obj (op W))
     (hψ : ∀ (b : B) (n : N.val.obj (op W)), b • n = ψ b • n)
     (hspan : _root_.Submodule.span B (Set.range (N.val.restrictₛₗ f.op)) = ⊤) :
-    N.sectionSpan f = ⊤ := by
+    (Root.SheafOfModules.sectionSpan N f) = ⊤ := by
   refine _root_.Submodule.eq_top_iff'.2 fun n => ?_
   have hn : n ∈ _root_.Submodule.span B (Set.range (N.val.restrictₛₗ f.op)) :=
     _root_.Submodule.eq_top_iff'.1 hspan n
@@ -399,7 +402,7 @@ theorem sectionSpan_eq_top_of_family_datum {T : C} {ι : Type*} {Y : ι → C} (
     (hmem : ∀ u, p u = q u → u ∈ LinearMap.range ρ)
     (ψ : ∀ i, Bi i →+* R.obj.obj (op (Y i)))
     (hψ : ∀ (i : ι) (b : Bi i) (n : N.val.obj (op (Y i))), b • n = ψ i b • n) (i : ι) :
-    N.sectionSpan (g i) = ⊤ := by
+    (Root.SheafOfModules.sectionSpan N (g i)) = ⊤ := by
   refine sectionSpan_eq_top_of_span_eq_top (g i) N (Bi i) (ψ i) (hψ i) ?_
   have h := Module.Descent.span_range_eq_top_of_comparison A (∀ i, Bi i) d e he p q hp hq ρ hmem
   have h2 := Module.Descent.span_pi_apply_eq_top Bi (fun i => N.val.obj (op (Y i))) h i
@@ -413,3 +416,4 @@ theorem sectionSpan_eq_top_of_family_datum {T : C} {ι : Type*} {Y : ι → C} (
 end SheafOfModules
 
 end
+end Stacks

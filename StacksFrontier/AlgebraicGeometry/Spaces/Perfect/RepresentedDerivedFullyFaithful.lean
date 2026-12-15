@@ -35,22 +35,24 @@ Stacks 09IV, 09IY and 0AEC: "we will use Lemma 75.4.2 for the representable alge
 * [Stacks Project, Tag 09IY](https://stacks.math.columbia.edu/tag/09IY)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_representedSmallEtaleModuleEquivalence_functor
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance]
-  _root_.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule
+  SmallEtale.preservesFiniteLimits_associatedModule
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -70,30 +72,30 @@ the equivalence of Stacks 071Q followed by the inclusion of `D_QCoh(T_étale, �
 def representedDerivedAssociatedModuleFullyFaithful :
     ((representedSchemeDerivedQcoh B S hS T).ι ⋙
       representedDerivedAssociatedModule B S hS T).FullyFaithful := by
-  haveI := _root_.AlgebraicGeometry.SmallEtale.derivedAssociatedModule_isEquivalence.{u + 1}
+  haveI := SmallEtale.derivedAssociatedModule_isEquivalence.{u + 1}
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property
-  haveI : (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  haveI : (SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
         (representedSmallEtaleModuleEquivalence B S hS T).functor).Additive :=
     additive_representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)
-  haveI : PreservesFiniteLimits (_root_.AlgebraicGeometry.SmallEtale.associatedModule
+  haveI : PreservesFiniteLimits (SmallEtale.associatedModule
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
         (representedSmallEtaleModuleEquivalence B S hS T).functor) :=
     preservesFiniteLimits_representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)
-  haveI : PreservesFiniteColimits (_root_.AlgebraicGeometry.SmallEtale.associatedModule
+  haveI : PreservesFiniteColimits (SmallEtale.associatedModule
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
         (representedSmallEtaleModuleEquivalence B S hS T).functor) :=
     preservesFiniteColimits_representedAssociatedModule B S hS T
       (isAlgebraicSpace_yoneda B S hS T)
   exact (((Functor.FullyFaithful.ofFullyFaithful
-      (_root_.AlgebraicGeometry.SmallEtale.derivedAssociatedModule.{u + 1}
+      (SmallEtale.derivedAssociatedModule.{u + 1}
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T)
         T.left.property)).comp (ObjectProperty.fullyFaithfulι _)).comp
       (representedDerivedModuleEquivalence B S hS T).fullyFaithfulFunctor).ofIso
     (Functor.isoWhiskerRight (ObjectProperty.liftCompιIso _ _ _) _ ≪≫
       Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _
         (Stacks.DerivedGlueing.mapDerivedCategoryCompIso
-          (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          (SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
           (representedSmallEtaleModuleEquivalence B S hS T).functor))
 
@@ -139,3 +141,4 @@ theorem eq_zero_of_representedDerivedAssociatedModule_map_eq_zero
 end AlgebraicGeometry.Space
 
 end
+end Stacks

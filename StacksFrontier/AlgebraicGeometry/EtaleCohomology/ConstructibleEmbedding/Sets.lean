@@ -88,7 +88,7 @@ of the free module sheaf adjunction is a monomorphism. Sectionwise the free modu
 generators, and sheafification is locally injective, so the unit is locally injective; a map out of
 a sheaf which is locally injective is injective. -/
 @[sga "4 I 7.13" "more general"]
-theorem mono_adjunction_free_unit (F : Sheaf J (Type (max u' v'))) :
+theorem _root_.Stacks.CategoryTheory.Sheaf.mono_adjunction_free_unit (F : Sheaf J (Type (max u' v'))) :
     Mono ((Sheaf.adjunction J (ModuleCat.adj Λ)).unit.app F) := by
   have h₁ : Presheaf.IsLocallyInjective J
       (((ModuleCat.adj Λ).whiskerRight Cᵒᵖ).unit.app F.obj) :=
@@ -116,9 +116,9 @@ into constructible locally closed subschemes its inverse images are finite local
 @[sga "4 IX 2.3"]
 abbrev IsConstructibleEtaleSetSheaf {X : Scheme.{u}}
     (F : Sheaf X.smallEtaleTopology (Type (u + 1))) : Prop :=
-  IsConstructibleSetSheaf (BigEtaleSite.containing X)
-    ((BigEtaleSite.containing X).obj X (BigEtaleSite.contains_containing X))
-    ((SmallEtale.sheafEquiv (BigEtaleSite.containing X) X (BigEtaleSite.contains_containing X)
+  AlgebraicGeometry.IsConstructibleSetSheaf (AlgebraicGeometry.BigEtaleSite.containing X)
+    ((AlgebraicGeometry.BigEtaleSite.containing X).obj X (AlgebraicGeometry.BigEtaleSite.contains_containing X))
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv (AlgebraicGeometry.BigEtaleSite.containing X) X (AlgebraicGeometry.BigEtaleSite.contains_containing X)
       (Type (u + 1))).inverse.obj F)
 
 attribute [local instance] moduleCat_hasLimitsOfSize
@@ -133,20 +133,20 @@ theorem isConstructibleEtaleModule_composeAndSheafify_free {X : Scheme.{u}}
     (F : Sheaf X.smallEtaleTopology (Type (u + 1))) (hF : IsConstructibleEtaleSetSheaf F) :
     IsConstructibleEtaleModule Λ
       ((Sheaf.composeAndSheafify X.smallEtaleTopology (ModuleCat.free Λ)).obj F) := by
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   have : ∀ (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{u + 1} Λ)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint := fun _ _ f =>
-    SmallEtale.isRightAdjointPushforward_moduleCat.{u, u + 1, u + 1} B Λ f
-  have : ∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint := fun _ _ f =>
+    AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat.{u, u + 1, u + 1} B Λ f
+  have : ∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} Λ) := fun T V =>
-    SmallEtale.hasWeakSheafifyOver_moduleCat.{u, u + 1, u + 1} B Λ T V
-  let K := SmallEtale.topology B X hX
-  let E := SmallEtale.sheafEquiv B X hX (Type (u + 1))
-  let EM := SmallEtale.sheafEquiv B X hX (ModuleCat.{u + 1} Λ)
+    AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat.{u, u + 1, u + 1} B Λ T V
+  let K := AlgebraicGeometry.SmallEtale.topology B X hX
+  let E := AlgebraicGeometry.SmallEtale.sheafEquiv B X hX (Type (u + 1))
+  let EM := AlgebraicGeometry.SmallEtale.sheafEquiv B X hX (ModuleCat.{u + 1} Λ)
   let adj₁ := E.toAdjunction.comp (Sheaf.adjunction X.smallEtaleTopology (ModuleCat.adj Λ))
   let adj₂ := (Sheaf.adjunction K (ModuleCat.adj Λ)).comp EM.toAdjunction
   let e : EM.inverse ⋙ sheafCompose K (forget (ModuleCat.{u + 1} Λ)) ≅
@@ -155,8 +155,8 @@ theorem isConstructibleEtaleModule_composeAndSheafify_free {X : Scheme.{u}}
   let i := adj₁.leftAdjointUniq (adj₂.ofNatIsoRight e)
   let G := (Sheaf.composeAndSheafify K (ModuleCat.free Λ)).obj (E.inverse.obj F)
   have hEG : IsConstructibleEtaleModule Λ (EM.functor.obj G) :=
-    isConstructibleModuleSheaf_congr B Λ (B.obj X hX) (EM.unitIso.app G)
-      (isConstructibleModuleSheaf_composeAndSheafify_free B (B.obj X hX) Λ _ hF)
+    AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ (B.obj X hX) (EM.unitIso.app G)
+      (AlgebraicGeometry.isConstructibleModuleSheaf_composeAndSheafify_free B (B.obj X hX) Λ _ hF)
   exact (IsConstructibleEtaleModule Λ).prop_of_iso
     (((Sheaf.composeAndSheafify X.smallEtaleTopology (ModuleCat.free Λ)).mapIso
       (E.counitIso.app F)).symm ≪≫ i.app (E.inverse.obj F)).symm hEG
@@ -173,13 +173,13 @@ of `Zᵢ` (`AlgebraicGeometry.IsGenericallyFiniteEtaleOntoImage`).
 The sheaves of sets take values in `Type (u + 1)`, the universe of
 `AlgebraicGeometry.IsConstructibleSetSheaf`. -/
 @[stacks 09Z6 "(1)", sga "4 IX 2.14" "(ii), special case"]
-theorem exists_mono_pi_smallEtalePushforward_constantSheaf {X : Scheme.{u}} [IsNoetherian X]
+theorem exists_mono_pi_smallEtalePushforward_constantSheaf {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (F : Sheaf X.smallEtaleTopology (Type (u + 1))) (hF : IsConstructibleEtaleSetSheaf F) :
     ∃ (n : ℕ) (Y : Fin n → Scheme.{u}) (f : ∀ k, Y k ⟶ X) (_ : ∀ k, IsFinite (f k))
-      (_ : ∀ k, FinitePresentation (f k)) (E : Fin n → Type (u + 1)) (_ : ∀ k, Finite (E k))
+      (_ : ∀ k, AlgebraicGeometry.FinitePresentation (f k)) (E : Fin n → Type (u + 1)) (_ : ∀ k, Finite (E k))
       (φ : F ⟶ ∏ᶜ fun k => (smallEtalePushforward (f k) (Type (u + 1))).obj
         ((constantSheaf (Y k).smallEtaleTopology (Type (u + 1))).obj (E k))),
-      Mono φ ∧ ∀ k, IsGenericallyFiniteEtaleOntoImage (f k) := by
+      Mono φ ∧ ∀ k, AlgebraicGeometry.IsGenericallyFiniteEtaleOntoImage (f k) := by
   let Λ := ULift.{u + 1} (ZMod 2)
   let J := X.smallEtaleTopology
   obtain ⟨n, Y, f, hf, hfp, M, hM, φ, hφ, -, hgen⟩ :=
@@ -208,7 +208,7 @@ theorem exists_mono_pi_smallEtalePushforward_constantSheaf {X : Scheme.{u}} [IsN
           (forget (ModuleCat.{u + 1} Λ))).app (M k))
   have hu : Mono ((Sheaf.adjunction J (ModuleCat.adj Λ)).unit.app F) :=
     have := hpres X
-    Sheaf.mono_adjunction_free_unit J Λ F
+    CategoryTheory.Sheaf.mono_adjunction_free_unit J Λ F
   have hφ' : Mono ((Fo X).map φ) := Functor.map_mono _ _
   refine ⟨n, Y, f, hf, hfp, fun k => M k, fun k => ?_,
     (Sheaf.adjunction J (ModuleCat.adj Λ)).unit.app F ≫ (Fo X).map φ ≫ e₁.hom ≫

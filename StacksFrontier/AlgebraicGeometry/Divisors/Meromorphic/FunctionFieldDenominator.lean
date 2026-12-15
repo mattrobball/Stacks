@@ -66,14 +66,16 @@ function field.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Ample (unitModule)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) [IsIntegral X] (g : X.functionFieldˣ)
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (g : X.functionFieldˣ)
 
 /-! ### The canonical map `𝒪_X ⟶ K_X` on sections -/
 
@@ -87,7 +89,7 @@ private theorem val_app_apply_eq_of_eq {C : Type*} [Category C] {J : Grothendiec
     (z : M.val.obj U) : f.val.app U z = f'.val.app U z :=
   ConcreteCategory.congr_hom (congrArg (fun q => q.val.app U) h) z
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- The canonical `𝒪_X`-linear map `𝒪_X ⟶ K_X` is, on the sections over an open set, the
 canonical ring map to the sheaf of meromorphic functions: it is multiplication by the section
 `1`. -/
@@ -271,7 +273,7 @@ theorem exists_denominatorIdealι_app_eq_of_germ_mul (U : X.Opens) [Nonempty U] 
 denominators is `g` times the stalk of the inclusion, read in the function field. This is the
 hypothesis `g · i(m) = j(m)` of the length computation in the proof of Stacks 0FDS. -/
 theorem mul_algebraMap_unitStalkLinearMap_denominatorIdealι (x : X)
-    (m : (Scheme.Modules.presheaf (denominatorIdeal X (unitModule X)
+    (m : (AlgebraicGeometry.Scheme.Modules.presheaf (denominatorIdeal X (unitModule X)
       (meromorphicSectionOfFunctionField X g))).stalk x) :
     (g : X.functionField) * algebraMap (X.presheaf.stalk x) X.functionField
         (Scheme.Modules.unitStalkLinearMap x
@@ -280,7 +282,7 @@ theorem mul_algebraMap_unitStalkLinearMap_denominatorIdealι (x : X)
         (Scheme.Modules.unitStalkLinearMap x
           (denominatorIdealMul X (unitModule X) (meromorphicSectionOfFunctionField X g)) m) := by
   obtain ⟨U, hx, d, rfl⟩ := TopCat.Presheaf.exists_germ_eq
-    (Scheme.Modules.presheaf (denominatorIdeal X (unitModule X)
+    (AlgebraicGeometry.Scheme.Modules.presheaf (denominatorIdeal X (unitModule X)
       (meromorphicSectionOfFunctionField X g))) m
   have hne : Nonempty U := ⟨⟨x, hx⟩⟩
   exact (congrArg
@@ -332,7 +334,7 @@ theorem exists_unitStalkLinearMap_denominatorIdealι_ne_zero (x : X) :
         (X.algebraMap_germ_eq_germToFunctionField hxW _).symm).trans
       ((mul_comm _ _).trans (key.trans (X.algebraMap_germ_eq_germToFunctionField hxW _)))
   obtain ⟨d, hd⟩ := exists_denominatorIdealι_app_eq_of_germ_mul X g (U ⊓ V) _ _ hab
-  refine ⟨(Scheme.Modules.presheaf (denominatorIdeal X (unitModule X)
+  refine ⟨(AlgebraicGeometry.Scheme.Modules.presheaf (denominatorIdeal X (unitModule X)
     (meromorphicSectionOfFunctionField X g))).germ (U ⊓ V) x hxW d, ?_⟩
   refine (((Scheme.Modules.unitStalkLinearMap_germ x _ (U ⊓ V) hxW d).trans
     (congrArg (X.presheaf.germ (U ⊓ V) x hxW) hd)).trans hb') ▸ ?_
@@ -340,3 +342,4 @@ theorem exists_unitStalkLinearMap_denominatorIdealι_ne_zero (x : X) :
     (IsLocalization.sec (nonZeroDivisors (X.presheaf.stalk x)) (g : X.functionField)).2.property
 
 end AlgebraicGeometry
+end Stacks

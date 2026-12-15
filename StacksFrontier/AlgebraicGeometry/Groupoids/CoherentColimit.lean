@@ -83,20 +83,22 @@ transported from its small model.
 * [Stacks Project, Tag 0GN6](https://stacks.math.columbia.edu/tag/0GN6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 open Stacks.Groupoids.GroupoidScheme
 
 universe v v₂ w w₂ u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transport of coherence along an isomorphism -/
 
 /-- Coherence of a module on a locally Noetherian scheme is invariant under isomorphism. -/
-theorem isCoherent_of_iso {X : Scheme.{u}} [IsLocallyNoetherian X] {F H : X.Modules}
-    (e : F ≅ H) (hF : F.IsCoherent) : H.IsCoherent := by
+theorem isCoherent_of_iso {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] {F H : X.Modules}
+    (e : F ≅ H) (hF : (Root.SheafOfModules.IsCoherent F)) : (Root.SheafOfModules.IsCoherent H) := by
   refine ((Stacks.AlgebraicGeometry.CoherentTFAE.coherent_tfae X H).out 3 1).mp ?_
   exact (SheafOfModules.isFinitePresentation X.ringCatSheaf).prop_of_iso e
     (((Stacks.AlgebraicGeometry.CoherentTFAE.coherent_tfae X F).out 1 3).mp hF)
@@ -105,15 +107,15 @@ theorem isCoherent_of_iso {X : Scheme.{u}} [IsLocallyNoetherian X] {F H : X.Modu
 
 /-- The comparison of the direct image of modules with the direct image of the underlying
 sheaves of abelian groups. -/
-noncomputable def pushforwardToSheafIso {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Scheme.Modules.pushforward f ⋙ SheafOfModules.toSheaf Y.ringCatSheaf ≅
+noncomputable def pushforwardToSheafIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ SheafOfModules.toSheaf Y.ringCatSheaf ≅
       SheafOfModules.toSheaf X.ringCatSheaf ⋙
         TopCat.Sheaf.pushforward AddCommGrpCat.{u} f.base :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
 
 /-- The forgetful functor from modules on a scheme to sheaves of abelian groups preserves
 filtered colimits. -/
-theorem toSheaf_preservesFilteredColimits (X : Scheme.{u}) :
+theorem toSheaf_preservesFilteredColimits (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFilteredColimits (SheafOfModules.toSheaf.{u, u, u, u} X.ringCatSheaf) := by
   refine ⟨fun I _ _ => ?_⟩
   refine ⟨?_⟩
@@ -152,9 +154,9 @@ theorem toSheaf_preservesFilteredColimits (X : Scheme.{u}) :
 /-- The direct image of modules along a quasi-compact and quasi-separated morphism of schemes
 preserves filtered colimits.  This is Tag 07TB in degree zero, read on modules. -/
 @[sga "4 VI 8.5.11" "special case"]
-theorem pushforward_preservesFilteredColimits {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f] :
-    PreservesFilteredColimits (Scheme.Modules.pushforward f) := by
+theorem pushforward_preservesFilteredColimits {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] :
+    PreservesFilteredColimits (AlgebraicGeometry.Scheme.Modules.pushforward f) := by
   refine ⟨fun I _ _ => ?_⟩
   have hsource : PreservesColimitsOfShape I (SheafOfModules.toSheaf.{u, u, u, u} X.ringCatSheaf) :=
     (toSheaf_preservesFilteredColimits X).preserves_filtered_colimits I
@@ -168,7 +170,7 @@ theorem pushforward_preservesFilteredColimits {X Y : Scheme.{u}} (f : X ⟶ Y)
     exact preservesColimitsOfShape_of_natIso
       (Functor.rightDerivedZeroIsoSelf (TopCat.Sheaf.pushforward AddCommGrpCat.{u} f.base))
   have hcomp : PreservesColimitsOfShape I
-      (Scheme.Modules.pushforward f ⋙ SheafOfModules.toSheaf.{u, u, u, u} Y.ringCatSheaf) := by
+      (AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ SheafOfModules.toSheaf.{u, u, u, u} Y.ringCatSheaf) := by
     refine (preservesColimitsOfShape_iff_of_natIso (pushforwardToSheafIso f)).mpr ?_
     refine ⟨fun {D} => ⟨fun {c} hc => ?_⟩⟩
     have hc' : IsColimit ((SheafOfModules.toSheaf.{u, u, u, u} X.ringCatSheaf).mapCocone c) :=
@@ -179,41 +181,41 @@ theorem pushforward_preservesFilteredColimits {X Y : Scheme.{u}} (f : X ⟶ Y)
   refine ⟨fun {D} => ⟨fun {c} hc => ?_⟩⟩
   exact this.reflectsColimit.reflects
       (isColimitOfPreserves
-        (Scheme.Modules.pushforward f ⋙ SheafOfModules.toSheaf.{u, u, u, u} Y.ringCatSheaf) hc)
+        (AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ SheafOfModules.toSheaf.{u, u, u, u} Y.ringCatSheaf) hc)
 
 /-! ### Flatness of the projections of the scheme of composable arrows -/
 
-variable {S : Scheme.{u}} {G : Stacks.Groupoids.GroupoidScheme S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {G : Stacks.Groupoids.GroupoidScheme S}
 
 /-- The second projection of the scheme of composable arrows is flat, being a base change of
 the source map. -/
-theorem flat_snd_left [Flat G.source.left] : Flat (pullback.snd G.source G.target).left := by
-  have h : Flat ((overPullbackLeftIso G.source G.target).hom ≫
+theorem flat_snd_left [AlgebraicGeometry.Flat G.source.left] : AlgebraicGeometry.Flat (pullback.snd G.source G.target).left := by
+  have h : AlgebraicGeometry.Flat ((overPullbackLeftIso G.source G.target).hom ≫
     pullback.snd G.source.left G.target.left) := inferInstance
   rwa [overPullbackLeftIso_hom_snd] at h
 
 /-- Inverse image of modules along the composite of the composition morphism with the source is
 left exact: that composite is the composite of the second projection with the source. -/
-theorem preservesFiniteLimits_pullback_comp_source [Flat G.source.left] :
-    PreservesFiniteLimits (Scheme.Modules.pullback (G.comp.left ≫ G.source.left)) := by
-  let : Flat (pullback.snd G.source G.target).left := flat_snd_left
+theorem preservesFiniteLimits_pullback_comp_source [AlgebraicGeometry.Flat G.source.left] :
+    PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback (G.comp.left ≫ G.source.left)) := by
+  let : AlgebraicGeometry.Flat (pullback.snd G.source G.target).left := flat_snd_left
   let : PreservesFiniteLimits
-      (Scheme.Modules.pullback (pullback.snd G.source G.target).left) :=
+      (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd G.source G.target).left) :=
     preservesFiniteLimits_modulesPullback_of_flat _
-  let : PreservesFiniteLimits (Scheme.Modules.pullback G.source.left) :=
+  let : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback G.source.left) :=
     preservesFiniteLimits_modulesPullback_of_flat _
-  have hcomp : PreservesFiniteLimits (Scheme.Modules.pullback
+  have hcomp : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback
       ((pullback.snd G.source G.target).left ≫ G.source.left)) :=
-    preservesFiniteLimits_of_natIso (Scheme.Modules.pullbackComp
+    preservesFiniteLimits_of_natIso (AlgebraicGeometry.Scheme.Modules.pullbackComp
       (pullback.snd G.source G.target).left G.source.left)
   exact preservesFiniteLimits_of_natIso
-    (Scheme.Modules.pullbackCongr (congrArg Over.Hom.left G.source_comp).symm)
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (congrArg Over.Hom.left G.source_comp).symm)
 
 /-! ### Restriction of a descent morphism to a submodule -/
 
 /-- Inverse image of modules along a flat morphism preserves monomorphisms. -/
-private theorem mono_modulesPullback_map_of_flat {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
-    {N N' : Y.Modules} (j : N ⟶ N') [Mono j] : Mono ((Scheme.Modules.pullback f).map j) :=
+private theorem mono_modulesPullback_map_of_flat {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f]
+    {N N' : Y.Modules} (j : N ⟶ N') [Mono j] : Mono ((AlgebraicGeometry.Scheme.Modules.pullback f).map j) :=
   have := preservesFiniteLimits_modulesPullback_of_flat f
   preserves_mono_of_preservesLimit _ j
 
@@ -221,21 +223,21 @@ private theorem mono_modulesPullback_map_of_flat {X Y : Scheme.{u}} (f : X ⟶ Y
 scheme, equipped with a descent morphism compatible with the inclusion, is a quasi-coherent
 module on the groupoid scheme: the cocycle condition and the normalization along the identity
 section are inherited from those of the ambient module by cancelling the monomorphism. -/
-noncomputable def descentSubmodule [Flat G.source.left] (M : QuasicoherentModule G)
+noncomputable def descentSubmodule [AlgebraicGeometry.Flat G.source.left] (M : QuasicoherentModule G)
     (K : G.objects.left.Modules) [K.IsQuasicoherent] (i : K ⟶ M.module) [Mono i]
-    (a : (Scheme.Modules.pullback G.target.left).obj K ⟶
-      (Scheme.Modules.pullback G.source.left).obj K)
-    (ha : a ≫ (Scheme.Modules.pullback G.source.left).map i =
-      (Scheme.Modules.pullback G.target.left).map i ≫ M.alpha) :
+    (a : (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj K ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj K)
+    (ha : a ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map i =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map i ≫ M.alpha) :
     QuasicoherentModule G where
   module := K
   isQuasicoherent := inferInstance
   alpha := a
   cocycle := by
     let := preservesFiniteLimits_pullback_comp_source (G := G)
-    have : Mono ((Scheme.Modules.pullback (G.comp.left ≫ G.source.left)).map i) :=
+    have : Mono ((AlgebraicGeometry.Scheme.Modules.pullback (G.comp.left ≫ G.source.left)).map i) :=
       preserves_mono_of_preservesLimit _ i
-    refine (cancel_mono ((Scheme.Modules.pullback (G.comp.left ≫ G.source.left)).map i)).1 ?_
+    refine (cancel_mono ((AlgebraicGeometry.Scheme.Modules.pullback (G.comp.left ≫ G.source.left)).map i)).1 ?_
     rw [successiveDescent_naturality G a M.alpha i ha,
       reindexHom_naturality G.comp.left a M.alpha i ha, M.cocycle]
   identity := by
@@ -245,23 +247,23 @@ noncomputable def descentSubmodule [Flat G.source.left] (M : QuasicoherentModule
 
 /-- The underlying module of `descentSubmodule M K i a ha` is `K`. -/
 @[simp]
-theorem descentSubmodule_module [Flat G.source.left] (M : QuasicoherentModule G)
+theorem descentSubmodule_module [AlgebraicGeometry.Flat G.source.left] (M : QuasicoherentModule G)
     (K : G.objects.left.Modules) [K.IsQuasicoherent] (i : K ⟶ M.module) [Mono i]
-    (a : (Scheme.Modules.pullback G.target.left).obj K ⟶
-      (Scheme.Modules.pullback G.source.left).obj K)
-    (ha : a ≫ (Scheme.Modules.pullback G.source.left).map i =
-      (Scheme.Modules.pullback G.target.left).map i ≫ M.alpha) :
+    (a : (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj K ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj K)
+    (ha : a ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map i =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map i ≫ M.alpha) :
     (descentSubmodule M K i a ha).module = K :=
   rfl
 
 /-- The descent morphism of `descentSubmodule M K i a ha` is `a`. -/
 @[simp]
-theorem descentSubmodule_alpha [Flat G.source.left] (M : QuasicoherentModule G)
+theorem descentSubmodule_alpha [AlgebraicGeometry.Flat G.source.left] (M : QuasicoherentModule G)
     (K : G.objects.left.Modules) [K.IsQuasicoherent] (i : K ⟶ M.module) [Mono i]
-    (a : (Scheme.Modules.pullback G.target.left).obj K ⟶
-      (Scheme.Modules.pullback G.source.left).obj K)
-    (ha : a ≫ (Scheme.Modules.pullback G.source.left).map i =
-      (Scheme.Modules.pullback G.target.left).map i ≫ M.alpha) :
+    (a : (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj K ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj K)
+    (ha : a ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map i =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map i ≫ M.alpha) :
     (descentSubmodule M K i a ha).alpha = a :=
   rfl
 
@@ -269,19 +271,19 @@ theorem descentSubmodule_alpha [Flat G.source.left] (M : QuasicoherentModule G)
 inclusions into `M` commutes with the restricted descent morphisms. -/
 theorem descentSubmodule_hom_comm (M : QuasicoherentModule G)
     {K K' : G.objects.left.Modules} (i : K ⟶ M.module) (i' : K' ⟶ M.module)
-    [Mono ((Scheme.Modules.pullback G.source.left).map i')]
-    {a : (Scheme.Modules.pullback G.target.left).obj K ⟶
-      (Scheme.Modules.pullback G.source.left).obj K}
-    {a' : (Scheme.Modules.pullback G.target.left).obj K' ⟶
-      (Scheme.Modules.pullback G.source.left).obj K'}
-    (ha : a ≫ (Scheme.Modules.pullback G.source.left).map i =
-      (Scheme.Modules.pullback G.target.left).map i ≫ M.alpha)
-    (ha' : a' ≫ (Scheme.Modules.pullback G.source.left).map i' =
-      (Scheme.Modules.pullback G.target.left).map i' ≫ M.alpha)
+    [Mono ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map i')]
+    {a : (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj K ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj K}
+    {a' : (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj K' ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj K'}
+    (ha : a ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map i =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map i ≫ M.alpha)
+    (ha' : a' ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map i' =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map i' ≫ M.alpha)
     (k : K ⟶ K') (hk : k ≫ i' = i) :
-    a ≫ (Scheme.Modules.pullback G.source.left).map k =
-      (Scheme.Modules.pullback G.target.left).map k ≫ a' := by
-  refine (cancel_mono ((Scheme.Modules.pullback G.source.left).map i')).1 ?_
+    a ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map k =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map k ≫ a' := by
+  refine (cancel_mono ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map i')).1 ?_
   rw [Category.assoc, Category.assoc, ← Functor.map_comp, hk, ha, ha', ← Category.assoc,
     ← Functor.map_comp, hk]
 
@@ -291,16 +293,16 @@ theorem descentSubmodule_hom_comm (M : QuasicoherentModule G)
 groupoid scheme: the unit of `s^* ⊣ s_*` followed by the direct image of the inverse of the
 descent morphism. -/
 noncomputable def coinductionUnitHom (M : QuasicoherentModule G) :
-    M.module ⟶ (Scheme.Modules.pushforward G.source.left).obj
-      ((Scheme.Modules.pullback G.target.left).obj M.module) :=
-  (Scheme.Modules.pullbackPushforwardAdjunction G.source.left).unit.app M.module ≫
-    (Scheme.Modules.pushforward G.source.left).map (inv M.alpha)
+    M.module ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj M.module) :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction G.source.left).unit.app M.module ≫
+    (AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map (inv M.alpha)
 
 /-- The canonical morphism `coinductionUnitHom M` followed by the direct image along the source of
 the descent morphism of `M` is the unit of `s^* ⊣ s_*` at the underlying module of `M`. -/
 theorem coinductionUnitHom_comp_pushforward_alpha (M : QuasicoherentModule G) :
-    coinductionUnitHom M ≫ (Scheme.Modules.pushforward G.source.left).map M.alpha =
-      (Scheme.Modules.pullbackPushforwardAdjunction G.source.left).unit.app M.module := by
+    coinductionUnitHom M ≫ (AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map M.alpha =
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction G.source.left).unit.app M.module := by
   rw [coinductionUnitHom, Category.assoc, ← Functor.map_comp, IsIso.inv_hom_id,
     CategoryTheory.Functor.map_id]
   simp
@@ -309,17 +311,17 @@ theorem coinductionUnitHom_comp_pushforward_alpha (M : QuasicoherentModule G) :
 
 /-- The source map of a groupoid scheme is surjective: the identity section is a section of
 it. -/
-theorem surjective_source_left : Surjective G.source.left := by
+theorem surjective_source_left : AlgebraicGeometry.Surjective G.source.left := by
   refine ⟨fun x => ⟨G.identity.left.base x, ?_⟩⟩
   simpa using congrArg (fun f : G.objects.left ⟶ G.objects.left => f.base x)
     (congrArg Over.Hom.left G.source_identity)
 
 /-- The direct image along the source of the inverse image along the target of a monomorphism
 is a monomorphism. -/
-theorem mono_pushforwardSource_pullbackTarget [Flat G.target.left]
+theorem mono_pushforwardSource_pullbackTarget [AlgebraicGeometry.Flat G.target.left]
     {N N' : G.objects.left.Modules} (j : N ⟶ N') [Mono j] :
-    Mono ((Scheme.Modules.pushforward G.source.left).map
-      ((Scheme.Modules.pullback G.target.left).map j)) := by
+    Mono ((AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map j)) := by
   have := mono_modulesPullback_map_of_flat G.target.left j
   infer_instance
 
@@ -328,9 +330,9 @@ theorem mono_pushforwardSource_pullbackTarget [Flat G.target.left]
 image along the source of the inverse image along the target of `j`. -/
 noncomputable def approxModule (M : QuasicoherentModule G) {N : G.objects.left.Modules}
     (j : N ⟶ M.module) : G.objects.left.Modules :=
-  pullback (coinductionUnitHom M)
-    ((Scheme.Modules.pushforward G.source.left).map
-      ((Scheme.Modules.pullback G.target.left).map j))
+  Limits.pullback (coinductionUnitHom M)
+    ((AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map j))
 
 /-- The inclusion of the coherent approximation into the ambient module. -/
 noncomputable def approxι (M : QuasicoherentModule G) {N : G.objects.left.Modules}
@@ -340,8 +342,8 @@ noncomputable def approxι (M : QuasicoherentModule G) {N : G.objects.left.Modul
 /-- The second projection of the coherent approximation. -/
 noncomputable def approxπ (M : QuasicoherentModule G) {N : G.objects.left.Modules}
     (j : N ⟶ M.module) :
-    approxModule M j ⟶ (Scheme.Modules.pushforward G.source.left).obj
-      ((Scheme.Modules.pullback G.target.left).obj N) :=
+    approxModule M j ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj N) :=
   pullback.snd _ _
 
 /-- The defining square of the coherent approximation commutes: `approxι M j` followed by the
@@ -350,8 +352,8 @@ the source of the inverse image along the target of `j`. -/
 theorem approxι_comp_coinductionUnitHom (M : QuasicoherentModule G)
     {N : G.objects.left.Modules} (j : N ⟶ M.module) :
     approxι M j ≫ coinductionUnitHom M =
-      approxπ M j ≫ (Scheme.Modules.pushforward G.source.left).map
-        ((Scheme.Modules.pullback G.target.left).map j) :=
+      approxπ M j ≫ (AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map j) :=
   pullback.condition
 
 /-- The defining square of the coherent approximation, with sides `approxι M j`, `approxπ M j`,
@@ -360,101 +362,101 @@ target of `j`, is cartesian. -/
 theorem isPullback_approx (M : QuasicoherentModule G) {N : G.objects.left.Modules}
     (j : N ⟶ M.module) :
     IsPullback (approxι M j) (approxπ M j) (coinductionUnitHom M)
-      ((Scheme.Modules.pushforward G.source.left).map
-        ((Scheme.Modules.pullback G.target.left).map j)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map j)) :=
   IsPullback.of_hasPullback _ _
 
 /-- If the target map is flat and `j` is a monomorphism, then the inclusion `approxι M j` of the
 coherent approximation into the ambient module is a monomorphism. -/
-theorem mono_approxι [Flat G.target.left] (M : QuasicoherentModule G)
+theorem mono_approxι [AlgebraicGeometry.Flat G.target.left] (M : QuasicoherentModule G)
     {N : G.objects.left.Modules} (j : N ⟶ M.module) [Mono j] : Mono (approxι M j) := by
   have := mono_pushforwardSource_pullbackTarget (G := G) j
   exact inferInstanceAs (Mono (pullback.fst (coinductionUnitHom M)
-    ((Scheme.Modules.pushforward G.source.left).map
-      ((Scheme.Modules.pullback G.target.left).map j))))
+    ((AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map j))))
 
 /-- If the source map is quasi-compact and quasi-separated and `N` is quasi-coherent, then the
 underlying module `approxModule M j` of the coherent approximation is quasi-coherent. -/
-theorem isQuasicoherent_approxModule [QuasiCompact G.source.left] [QuasiSeparated G.source.left]
+theorem isQuasicoherent_approxModule [AlgebraicGeometry.QuasiCompact G.source.left] [AlgebraicGeometry.QuasiSeparated G.source.left]
     (M : QuasicoherentModule G) {N : G.objects.left.Modules} (hN : N.IsQuasicoherent)
     (j : N ⟶ M.module) : (approxModule M j).IsQuasicoherent := by
   have := hN
   have := isQuasicoherent_pushforwardSource_pullbackTarget G N
   have := isQuasicoherent_pushforwardSource_pullbackTarget G M.module
-  exact inferInstanceAs (pullback (coinductionUnitHom M)
-    ((Scheme.Modules.pushforward G.source.left).map
-      ((Scheme.Modules.pullback G.target.left).map j))).IsQuasicoherent
+  exact inferInstanceAs (Limits.pullback (coinductionUnitHom M)
+    ((AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map j))).IsQuasicoherent
 
 /-- After inverse image along the source the defining square of the coherent approximation is
 still cartesian, because the source map is flat. -/
-theorem isPullback_pullbackSource_approx [Flat G.source.left] (M : QuasicoherentModule G)
+theorem isPullback_pullbackSource_approx [AlgebraicGeometry.Flat G.source.left] (M : QuasicoherentModule G)
     {N : G.objects.left.Modules} (j : N ⟶ M.module) :
-    IsPullback ((Scheme.Modules.pullback G.source.left).map (approxι M j))
-      ((Scheme.Modules.pullback G.source.left).map (approxπ M j))
-      ((Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M))
-      ((Scheme.Modules.pullback G.source.left).map
-        ((Scheme.Modules.pushforward G.source.left).map
-          ((Scheme.Modules.pullback G.target.left).map j))) := by
-  have : PreservesFiniteLimits (Scheme.Modules.pullback G.source.left) :=
+    IsPullback ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (approxι M j))
+      ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (approxπ M j))
+      ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M))
+      ((AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map
+        ((AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map j))) := by
+  have : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback G.source.left) :=
     preservesFiniteLimits_modulesPullback_of_flat _
-  exact (Scheme.Modules.pullback G.source.left).map_isPullback (isPullback_approx M j)
+  exact (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map_isPullback (isPullback_approx M j)
 
 /-- The descent morphism of the coherent approximation: the inverse image along the target of
 its inclusion followed by `β`, and the inverse image along the target of its second projection
 followed by the canonical isomorphism `α` of Tag 07TR, agree over `s^* s_* t^* ℱ`, so they
 factor through the inverse image along the source of the approximation. -/
-noncomputable def approxDescent [Flat G.source.left] [Flat G.target.left]
-    [QuasiCompact G.source.left] [QuasiSeparated G.source.left] (M : QuasicoherentModule G)
+noncomputable def approxDescent [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.Flat G.target.left]
+    [AlgebraicGeometry.QuasiCompact G.source.left] [AlgebraicGeometry.QuasiSeparated G.source.left] (M : QuasicoherentModule G)
     {N : G.objects.left.Modules} (hN : N.IsQuasicoherent) (j : N ⟶ M.module)
-    (hu : M.alpha ≫ (Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
-      (Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
+    (hu : M.alpha ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
         (coinductionAlpha G M.module).hom) :
-    (Scheme.Modules.pullback G.target.left).obj (approxModule M j) ⟶
-      (Scheme.Modules.pullback G.source.left).obj (approxModule M j) :=
+    (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj (approxModule M j) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).obj (approxModule M j) :=
   have : N.IsQuasicoherent := hN
   (isPullback_pullbackSource_approx M j).lift
-    ((Scheme.Modules.pullback G.target.left).map (approxι M j) ≫ M.alpha)
-    ((Scheme.Modules.pullback G.target.left).map (approxπ M j) ≫ (coinductionAlpha G N).hom)
+    ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (approxι M j) ≫ M.alpha)
+    ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (approxπ M j) ≫ (coinductionAlpha G N).hom)
     (by
       have hnat := coinductionAlpha_naturality G (𝒢 := N) (𝒢' := M.module) j
-      calc ((Scheme.Modules.pullback G.target.left).map (approxι M j) ≫ M.alpha) ≫
-              (Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M)
-          = (Scheme.Modules.pullback G.target.left).map (approxι M j) ≫
-              (Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
+      calc ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (approxι M j) ≫ M.alpha) ≫
+              (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M)
+          = (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (approxι M j) ≫
+              (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
                 (coinductionAlpha G M.module).hom := by rw [Category.assoc, hu]
-        _ = (Scheme.Modules.pullback G.target.left).map (approxπ M j) ≫
-              (Scheme.Modules.pullback G.target.left).map
-                  ((Scheme.Modules.pushforward G.source.left).map
-                    ((Scheme.Modules.pullback G.target.left).map j)) ≫
+        _ = (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (approxπ M j) ≫
+              (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map
+                  ((AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map
+                    ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map j)) ≫
                 (coinductionAlpha G M.module).hom := by
               rw [← Category.assoc, ← Functor.map_comp, approxι_comp_coinductionUnitHom,
                 Functor.map_comp, Category.assoc]
-        _ = ((Scheme.Modules.pullback G.target.left).map (approxπ M j) ≫
+        _ = ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (approxπ M j) ≫
               (coinductionAlpha G N).hom) ≫
-              (Scheme.Modules.pullback G.source.left).map
-                ((Scheme.Modules.pushforward G.source.left).map
-                  ((Scheme.Modules.pullback G.target.left).map j)) := by
+              (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map
+                ((AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map
+                  ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map j)) := by
               rw [Category.assoc, hnat])
 
 /-- The descent morphism `approxDescent M hN j hu` is compatible with the inclusion `approxι M j`
 and the descent morphism of `M`. -/
-theorem approxDescent_comp_approxι [Flat G.source.left] [Flat G.target.left]
-    [QuasiCompact G.source.left] [QuasiSeparated G.source.left] (M : QuasicoherentModule G)
+theorem approxDescent_comp_approxι [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.Flat G.target.left]
+    [AlgebraicGeometry.QuasiCompact G.source.left] [AlgebraicGeometry.QuasiSeparated G.source.left] (M : QuasicoherentModule G)
     {N : G.objects.left.Modules} (hN : N.IsQuasicoherent) (j : N ⟶ M.module)
-    (hu : M.alpha ≫ (Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
-      (Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
+    (hu : M.alpha ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
         (coinductionAlpha G M.module).hom) :
-    approxDescent M hN j hu ≫ (Scheme.Modules.pullback G.source.left).map (approxι M j) =
-      (Scheme.Modules.pullback G.target.left).map (approxι M j) ≫ M.alpha :=
+    approxDescent M hN j hu ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (approxι M j) =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (approxι M j) ≫ M.alpha :=
   (isPullback_pullbackSource_approx M j).lift_fst _ _ _
 
 /-- **The coherent approximation of `(ℱ, β)` attached to a submodule `𝒩 ⊆ ℱ`**, as a
 quasi-coherent module on the groupoid scheme. -/
-noncomputable def approxObj [Flat G.source.left] [Flat G.target.left]
-    [QuasiCompact G.source.left] [QuasiSeparated G.source.left] (M : QuasicoherentModule G)
+noncomputable def approxObj [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.Flat G.target.left]
+    [AlgebraicGeometry.QuasiCompact G.source.left] [AlgebraicGeometry.QuasiSeparated G.source.left] (M : QuasicoherentModule G)
     {N : G.objects.left.Modules} (hN : N.IsQuasicoherent) (j : N ⟶ M.module) [Mono j]
-    (hu : M.alpha ≫ (Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
-      (Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
+    (hu : M.alpha ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
         (coinductionAlpha G M.module).hom) :
     QuasicoherentModule G :=
   have : Mono (approxι M j) := mono_approxι M j
@@ -464,22 +466,22 @@ noncomputable def approxObj [Flat G.source.left] [Flat G.target.left]
 
 /-- The underlying module of `approxObj M hN j hu` is `approxModule M j`. -/
 @[simp]
-theorem approxObj_module [Flat G.source.left] [Flat G.target.left]
-    [QuasiCompact G.source.left] [QuasiSeparated G.source.left] (M : QuasicoherentModule G)
+theorem approxObj_module [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.Flat G.target.left]
+    [AlgebraicGeometry.QuasiCompact G.source.left] [AlgebraicGeometry.QuasiSeparated G.source.left] (M : QuasicoherentModule G)
     {N : G.objects.left.Modules} (hN : N.IsQuasicoherent) (j : N ⟶ M.module) [Mono j]
-    (hu : M.alpha ≫ (Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
-      (Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
+    (hu : M.alpha ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
         (coinductionAlpha G M.module).hom) :
     (approxObj M hN j hu).module = approxModule M j :=
   rfl
 
 /-- The descent morphism of `approxObj M hN j hu` is `approxDescent M hN j hu`. -/
 @[simp]
-theorem approxObj_alpha [Flat G.source.left] [Flat G.target.left]
-    [QuasiCompact G.source.left] [QuasiSeparated G.source.left] (M : QuasicoherentModule G)
+theorem approxObj_alpha [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.Flat G.target.left]
+    [AlgebraicGeometry.QuasiCompact G.source.left] [AlgebraicGeometry.QuasiSeparated G.source.left] (M : QuasicoherentModule G)
     {N : G.objects.left.Modules} (hN : N.IsQuasicoherent) (j : N ⟶ M.module) [Mono j]
-    (hu : M.alpha ≫ (Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
-      (Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
+    (hu : M.alpha ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
         (coinductionAlpha G M.module).hom) :
     (approxObj M hN j hu).alpha = approxDescent M hN j hu :=
   rfl
@@ -488,59 +490,59 @@ theorem approxObj_alpha [Flat G.source.left] [Flat G.target.left]
 
 /-- **Stacks Project, Tag 07TT** applied to the source map of the groupoid scheme: the coherent
 approximation attached to a coherent submodule of `ℱ` is coherent. -/
-theorem isCoherent_approxModule [IsNoetherian G.objects.left] [IsNoetherian G.arrows.left]
-    [Flat G.source.left] [Flat G.target.left] [QuasiCompact G.source.left]
-    [QuasiSeparated G.source.left] (M : QuasicoherentModule G)
-    {N : G.objects.left.Modules} (hN : N.IsQuasicoherent) (hNcoh : N.IsCoherent)
-    (j : N ⟶ M.module) [Mono j] : (approxModule M j).IsCoherent := by
+theorem isCoherent_approxModule [AlgebraicGeometry.IsNoetherian G.objects.left] [AlgebraicGeometry.IsNoetherian G.arrows.left]
+    [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.Flat G.target.left] [AlgebraicGeometry.QuasiCompact G.source.left]
+    [AlgebraicGeometry.QuasiSeparated G.source.left] (M : QuasicoherentModule G)
+    {N : G.objects.left.Modules} (hN : N.IsQuasicoherent) (hNcoh : (Root.SheafOfModules.IsCoherent N))
+    (j : N ⟶ M.module) [Mono j] : (Root.SheafOfModules.IsCoherent (approxModule M j)) := by
   have := hN
   have hNqcft : N.IsQuasicoherent ∧ N.IsFiniteType :=
     ((Stacks.AlgebraicGeometry.CoherentTFAE.coherent_tfae G.objects.left N).out 1 2).mp hNcoh
   have hNft : N.IsFiniteType := hNqcft.2
-  have hTqc : ((Scheme.Modules.pullback G.target.left).obj N).IsQuasicoherent :=
+  have hTqc : ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj N).IsQuasicoherent :=
     isQuasicoherent_pullbackTarget G N
-  have hTft : ((Scheme.Modules.pullback G.target.left).obj N).IsFiniteType :=
+  have hTft : ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj N).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType G.target.left.toLRSHom.toShHom N
-  have hTcoh : ((Scheme.Modules.pullback G.target.left).obj N).IsCoherent := by
+  have hTcoh : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj N)) := by
     refine ((Stacks.AlgebraicGeometry.CoherentTFAE.coherent_tfae G.arrows.left
-      ((Scheme.Modules.pullback G.target.left).obj N)).out 2 1).mp ?_
+      ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj N)).out 2 1).mp ?_
     exact ⟨hTqc, hTft⟩
   have hmonoj := mono_modulesPullback_map_of_flat G.target.left j
   have : Mono M.alpha := @IsIso.mono_of_iso _ _ _ _ _ (QuasicoherentModule.alpha_isIso M)
-  have hmono : Mono ((Scheme.Modules.pullback G.target.left).map j ≫ M.alpha) :=
+  have hmono : Mono ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map j ≫ M.alpha) :=
     mono_comp _ _
-  have : Surjective G.source.left := surjective_source_left
+  have : AlgebraicGeometry.Surjective G.source.left := surjective_source_left
   have h07TT := isCoherent_pullback_pushforward G.source.left M.module
-    ((Scheme.Modules.pullback G.target.left).obj N)
-    ((Scheme.Modules.pullback G.target.left).map j ≫ M.alpha)
-  have heq₁ : coinductionUnitHom M ≫ (Scheme.Modules.pushforward G.source.left).map M.alpha =
+    ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).obj N)
+    ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map j ≫ M.alpha)
+  have heq₁ : coinductionUnitHom M ≫ (AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map M.alpha =
       𝟙 M.module ≫
-        (Scheme.Modules.pullbackPushforwardAdjunction G.source.left).unit.app M.module := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction G.source.left).unit.app M.module := by
     rw [Category.id_comp]
     exact coinductionUnitHom_comp_pushforward_alpha M
-  have heq₂ : (Scheme.Modules.pushforward G.source.left).map
-        ((Scheme.Modules.pullback G.target.left).map j) ≫
-        (Scheme.Modules.pushforward G.source.left).map M.alpha =
-      𝟙 _ ≫ (Scheme.Modules.pushforward G.source.left).map
-        ((Scheme.Modules.pullback G.target.left).map j ≫ M.alpha) := by
+  have heq₂ : (AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map j) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map M.alpha =
+      𝟙 _ ≫ (AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map j ≫ M.alpha) := by
     rw [Category.id_comp, Functor.map_comp]
-  have : IsIso ((Scheme.Modules.pushforward G.source.left).map M.alpha) := inferInstance
+  have : IsIso ((AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map M.alpha) := inferInstance
   have hiso : IsIso (pullback.map (coinductionUnitHom M)
-      ((Scheme.Modules.pushforward G.source.left).map
-        ((Scheme.Modules.pullback G.target.left).map j))
-      ((Scheme.Modules.pullbackPushforwardAdjunction G.source.left).unit.app M.module)
-      ((Scheme.Modules.pushforward G.source.left).map
-        ((Scheme.Modules.pullback G.target.left).map j ≫ M.alpha))
-      (𝟙 _) (𝟙 _) ((Scheme.Modules.pushforward G.source.left).map M.alpha) heq₁ heq₂) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map j))
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction G.source.left).unit.app M.module)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map j ≫ M.alpha))
+      (𝟙 _) (𝟙 _) ((AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map M.alpha) heq₁ heq₂) :=
     inferInstance
   exact isCoherent_of_iso (asIso (pullback.map _ _ _ _ (𝟙 _) (𝟙 _)
-    ((Scheme.Modules.pushforward G.source.left).map M.alpha) heq₁ heq₂)).symm h07TT
+    ((AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map M.alpha) heq₁ heq₂)).symm h07TT
 
 /-! ### Colimits of quasi-coherent modules on a groupoid scheme -/
 
 /-- Quasi-coherence of a coherent module on a locally Noetherian scheme. -/
-theorem isQuasicoherent_of_isCoherent {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules)
-    (hF : F.IsCoherent) : F.IsQuasicoherent := by
+theorem isQuasicoherent_of_isCoherent {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules)
+    (hF : (Root.SheafOfModules.IsCoherent F)) : F.IsQuasicoherent := by
   have h : F.IsQuasicoherent ∧ F.IsFiniteType :=
     ((Stacks.AlgebraicGeometry.CoherentTFAE.coherent_tfae X F).out 1 2).mp hF
   exact h.1
@@ -551,19 +553,19 @@ target. -/
 noncomputable def isColimitOfUnderlying {I : Type (u + 1)} [Category.{v} I]
     (F : I ⥤ QuasicoherentModule G) (c : Cocone F)
     (hc : IsColimit ((QuasicoherentModule.forget G).mapCocone c))
-    (hct : IsColimit ((Scheme.Modules.pullback G.target.left).mapCocone
+    (hct : IsColimit ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).mapCocone
       ((QuasicoherentModule.forget G).mapCocone c))) : IsColimit c := by
   have hfac (s : Cocone F) (i : I) :
       (c.ι.app i).hom ≫ hc.desc ((QuasicoherentModule.forget G).mapCocone s) =
         (s.ι.app i).hom :=
     hc.fac ((QuasicoherentModule.forget G).mapCocone s) i
   have hcomm (i : I) : (F.obj i).alpha ≫
-      (Scheme.Modules.pullback G.source.left).map (c.ι.app i).hom =
-      (Scheme.Modules.pullback G.target.left).map (c.ι.app i).hom ≫ c.pt.alpha :=
+      (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (c.ι.app i).hom =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (c.ι.app i).hom ≫ c.pt.alpha :=
     (c.ι.app i).comm
   have hcommS (s : Cocone F) (i : I) : (F.obj i).alpha ≫
-      (Scheme.Modules.pullback G.source.left).map (s.ι.app i).hom =
-      (Scheme.Modules.pullback G.target.left).map (s.ι.app i).hom ≫ s.pt.alpha :=
+      (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (s.ι.app i).hom =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (s.ι.app i).hom ≫ s.pt.alpha :=
     (s.ι.app i).comm
   refine
     { desc := fun s =>
@@ -572,18 +574,18 @@ noncomputable def isColimitOfUnderlying {I : Type (u + 1)} [Category.{v} I]
       fac := ?_
       uniq := ?_ }
   · refine hct.hom_ext fun i => ?_
-    calc (Scheme.Modules.pullback G.target.left).map (c.ι.app i).hom ≫ c.pt.alpha ≫
-            (Scheme.Modules.pullback G.source.left).map
+    calc (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (c.ι.app i).hom ≫ c.pt.alpha ≫
+            (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map
               (hc.desc ((QuasicoherentModule.forget G).mapCocone s))
-        = (F.obj i).alpha ≫ (Scheme.Modules.pullback G.source.left).map
+        = (F.obj i).alpha ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map
             ((c.ι.app i).hom ≫ hc.desc ((QuasicoherentModule.forget G).mapCocone s)) := by
           rw [Functor.map_comp, ← Category.assoc, ← hcomm i, Category.assoc]
-      _ = (F.obj i).alpha ≫ (Scheme.Modules.pullback G.source.left).map (s.ι.app i).hom := by
+      _ = (F.obj i).alpha ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (s.ι.app i).hom := by
           rw [hfac]
-      _ = (Scheme.Modules.pullback G.target.left).map (s.ι.app i).hom ≫ s.pt.alpha :=
+      _ = (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (s.ι.app i).hom ≫ s.pt.alpha :=
           hcommS s i
-      _ = (Scheme.Modules.pullback G.target.left).map (c.ι.app i).hom ≫
-            (Scheme.Modules.pullback G.target.left).map
+      _ = (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (c.ι.app i).hom ≫
+            (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map
               (hc.desc ((QuasicoherentModule.forget G).mapCocone s)) ≫ s.pt.alpha := by
           rw [← hfac s i, Functor.map_comp, Category.assoc]
   · intro s i
@@ -598,7 +600,7 @@ noncomputable def isColimitOfUnderlying {I : Type (u + 1)} [Category.{v} I]
 colimits are exact, has colimit the fibre product of the colimits.  Here the right-hand column
 is constant, so the colimit of the diagram is the source of the fixed morphism. -/
 noncomputable def isColimitOfPullback {C : Type w} [Category.{v} C] {J : Type w₂}
-    [Category.{v₂} J] [IsConnected J] [HasColimitsOfShape J C] [HasExactColimitsOfShape J C]
+    [Category.{v₂} J] [CategoryTheory.IsConnected J] [HasColimitsOfShape J C] [HasExactColimitsOfShape J C]
     {D E : J ⥤ C} {M N : C} (p : D ⟶ (Functor.const J).obj M) (q : D ⟶ E) (f : M ⟶ N)
     (b : E ⟶ (Functor.const J).obj N) (hb : IsColimit (Cocone.mk N b))
     (h : ∀ j, IsPullback (p.app j) (q.app j) f (b.app j)) :
@@ -645,8 +647,8 @@ private noncomputable def approxMap (M : QuasicoherentModule G) {N N' : G.object
     {j : N ⟶ M.module} {j' : N' ⟶ M.module} (k : N ⟶ N') (hk : k ≫ j' = j) :
     approxModule M j ⟶ approxModule M j' :=
   pullback.lift (approxι M j)
-    (approxπ M j ≫ (Scheme.Modules.pushforward G.source.left).map
-      ((Scheme.Modules.pullback G.target.left).map k)) (by
+    (approxπ M j ≫ (AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map k)) (by
     rw [Category.assoc, ← Functor.map_comp, ← Functor.map_comp, hk]
     exact approxι_comp_coinductionUnitHom M j)
 
@@ -662,8 +664,8 @@ private theorem approxMap_approxι (M : QuasicoherentModule G) {N N' : G.objects
 private theorem approxMap_approxπ (M : QuasicoherentModule G) {N N' : G.objects.left.Modules}
     {j : N ⟶ M.module} {j' : N' ⟶ M.module} (k : N ⟶ N') (hk : k ≫ j' = j) :
     approxMap M k hk ≫ approxπ M j' =
-      approxπ M j ≫ (Scheme.Modules.pushforward G.source.left).map
-        ((Scheme.Modules.pullback G.target.left).map k) :=
+      approxπ M j ≫ (AlgebraicGeometry.Scheme.Modules.pushforward G.source.left).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map k) :=
   pullback.lift_snd _ _ _
 
 /-- Two morphisms into a coherent approximation agree as soon as they agree after `approxι` and
@@ -676,12 +678,12 @@ private theorem approxModule_hom_ext (M : QuasicoherentModule G) {N : G.objects.
 
 /-- The morphism of coherent approximations induced by a morphism of submodules of `ℱ` over
 `ℱ`, as a morphism of quasi-coherent modules on the groupoid scheme. -/
-private noncomputable def approxObjMap [Flat G.source.left] [Flat G.target.left]
-    [QuasiCompact G.source.left] [QuasiSeparated G.source.left] (M : QuasicoherentModule G)
+private noncomputable def approxObjMap [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.Flat G.target.left]
+    [AlgebraicGeometry.QuasiCompact G.source.left] [AlgebraicGeometry.QuasiSeparated G.source.left] (M : QuasicoherentModule G)
     {N N' : G.objects.left.Modules} (hN : N.IsQuasicoherent) (hN' : N'.IsQuasicoherent)
     {j : N ⟶ M.module} {j' : N' ⟶ M.module} [Mono j] [Mono j'] (k : N ⟶ N') (hk : k ≫ j' = j)
-    (hu : M.alpha ≫ (Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
-      (Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
+    (hu : M.alpha ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
         (coinductionAlpha G M.module).hom) :
     approxObj M hN j hu ⟶ approxObj M hN' j' hu where
   hom := approxMap M k hk
@@ -694,11 +696,11 @@ private noncomputable def approxObjMap [Flat G.source.left] [Flat G.target.left]
 
 /-- The diagram of the coherent approximations of `(ℱ, β)`, indexed by the coherent submodules
 of `ℱ`. -/
-private noncomputable def approxDiagram [IsLocallyNoetherian G.objects.left] [Flat G.source.left]
-    [Flat G.target.left] [QuasiCompact G.source.left] [QuasiSeparated G.source.left]
+private noncomputable def approxDiagram [AlgebraicGeometry.IsLocallyNoetherian G.objects.left] [AlgebraicGeometry.Flat G.source.left]
+    [AlgebraicGeometry.Flat G.target.left] [AlgebraicGeometry.QuasiCompact G.source.left] [AlgebraicGeometry.QuasiSeparated G.source.left]
     (M : QuasicoherentModule G)
-    (hu : M.alpha ≫ (Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
-      (Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
+    (hu : M.alpha ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
         (coinductionAlpha G M.module).hom) :
     CoherentSubobject M.module ⥤ QuasicoherentModule G where
   obj H := approxObj M (isQuasicoherent_of_isCoherent _ H.property) H.obj.arrow hu
@@ -716,11 +718,11 @@ private noncomputable def approxDiagram [IsLocallyNoetherian G.objects.left] [Fl
 
 /-- The cocone of the coherent approximations of `(ℱ, β)`, whose legs are their inclusions
 into `ℱ`. -/
-private noncomputable def approxDiagramι [IsLocallyNoetherian G.objects.left] [Flat G.source.left]
-    [Flat G.target.left] [QuasiCompact G.source.left] [QuasiSeparated G.source.left]
+private noncomputable def approxDiagramι [AlgebraicGeometry.IsLocallyNoetherian G.objects.left] [AlgebraicGeometry.Flat G.source.left]
+    [AlgebraicGeometry.Flat G.target.left] [AlgebraicGeometry.QuasiCompact G.source.left] [AlgebraicGeometry.QuasiSeparated G.source.left]
     (M : QuasicoherentModule G)
-    (hu : M.alpha ≫ (Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
-      (Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
+    (hu : M.alpha ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
         (coinductionAlpha G M.module).hom) :
     approxDiagram M hu ⟶ (Functor.const _).obj M where
   app H :=
@@ -733,35 +735,35 @@ private noncomputable def approxDiagramι [IsLocallyNoetherian G.objects.left] [
 
 /-- On a Noetherian object scheme, a quasi-coherent module `(ℱ, β)` on the groupoid scheme is
 the colimit of its coherent approximations. -/
-private noncomputable def isColimitApproxDiagram [IsNoetherian G.objects.left] [Flat G.source.left]
-    [Flat G.target.left] [QuasiCompact G.source.left] [QuasiSeparated G.source.left]
+private noncomputable def isColimitApproxDiagram [AlgebraicGeometry.IsNoetherian G.objects.left] [AlgebraicGeometry.Flat G.source.left]
+    [AlgebraicGeometry.Flat G.target.left] [AlgebraicGeometry.QuasiCompact G.source.left] [AlgebraicGeometry.QuasiSeparated G.source.left]
     (M : QuasicoherentModule G)
-    (hu : M.alpha ≫ (Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
-      (Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
+    (hu : M.alpha ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
         (coinductionAlpha G M.module).hom) :
     IsColimit (Cocone.mk M (approxDiagramι M hu)) := by
   let TP : G.objects.left.Modules ⥤ G.objects.left.Modules :=
-    Scheme.Modules.pullback G.target.left ⋙ Scheme.Modules.pushforward G.source.left
+    AlgebraicGeometry.Scheme.Modules.pullback G.target.left ⋙ AlgebraicGeometry.Scheme.Modules.pushforward G.source.left
   let U := QuasicoherentModule.forget G
   let ψ : approxDiagram M hu ⋙ U ⟶ coherentSubobjectFunctor M.module ⋙ TP :=
     { app := fun H => approxπ M H.obj.arrow
       naturality := fun {_ _} f =>
         approxMap_approxπ M (Subobject.underlying.map f.hom) (Subobject.underlying_arrow f.hom) }
-  have : IsConnected (CoherentSubobject M.module) := IsFiltered.isConnected _
+  have : CategoryTheory.IsConnected (CoherentSubobject M.module) := IsFiltered.isConnected _
   let eI := equivSmallModel.{u} (CoherentSubobject M.module)
   have : IsFiltered (SmallModel.{u} (CoherentSubobject M.module)) := IsFiltered.of_equivalence eI
   have : HasColimitsOfShape (CoherentSubobject M.module) G.objects.left.Modules :=
     hasColimitsOfShape_of_equivalence eI.symm
   have : HasExactColimitsOfShape (CoherentSubobject M.module) G.objects.left.Modules :=
     HasExactColimitsOfShape.of_domain_equivalence _ eI.symm
-  have : PreservesFilteredColimits (Scheme.Modules.pushforward G.source.left) :=
+  have : PreservesFilteredColimits (AlgebraicGeometry.Scheme.Modules.pushforward G.source.left) :=
     pushforward_preservesFilteredColimits _
   have : PreservesColimitsOfShape (CoherentSubobject M.module)
-      (Scheme.Modules.pushforward G.source.left) :=
+      (AlgebraicGeometry.Scheme.Modules.pushforward G.source.left) :=
     preservesColimitsOfShape_of_equiv eI.symm _
   have : PreservesColimitsOfShape (CoherentSubobject M.module)
-      (Scheme.Modules.pullback G.target.left) :=
-    (Scheme.Modules.pullbackPushforwardAdjunction
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       G.target.left).leftAdjoint_preservesColimits.preservesColimitsOfShape
   have : PreservesColimitsOfShape (CoherentSubobject M.module) TP := inferInstance
   have hcD : IsColimit (U.mapCocone (Cocone.mk M (approxDiagramι M hu))) :=
@@ -770,7 +772,7 @@ private noncomputable def isColimitApproxDiagram [IsNoetherian G.objects.left] [
       (isColimitOfPreserves TP (isColimit_coherentSubobjectCocone M.module))
       fun H => isPullback_approx M H.obj.arrow
   exact isColimitOfUnderlying _ _ hcD
-    (isColimitOfPreserves (Scheme.Modules.pullback G.target.left) hcD)
+    (isColimitOfPreserves (AlgebraicGeometry.Scheme.Modules.pullback G.target.left) hcD)
 
 /-! ### Tag 07TU -/
 
@@ -786,19 +788,19 @@ The hypothesis `hu` is the equation `β ≫ s^* u = t^* u ≫ α` for the canoni
 `u : ℱ ⟶ s_* t^* ℱ` of `coinductionUnitHom` and the canonical isomorphism `α` of Tag 07TR; it is
 discharged in `exists_filtered_diagram_of_isCoherent` below. -/
 theorem exists_filtered_diagram_isCoherent_of_coinductionUnitComm
-    [IsNoetherian G.objects.left] [IsNoetherian G.arrows.left]
-    [Flat G.source.left] [Flat G.target.left]
-    [QuasiCompact G.source.left] [QuasiCompact G.target.left]
-    [QuasiSeparated G.source.left] [QuasiSeparated G.target.left]
+    [AlgebraicGeometry.IsNoetherian G.objects.left] [AlgebraicGeometry.IsNoetherian G.arrows.left]
+    [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.Flat G.target.left]
+    [AlgebraicGeometry.QuasiCompact G.source.left] [AlgebraicGeometry.QuasiCompact G.target.left]
+    [AlgebraicGeometry.QuasiSeparated G.source.left] [AlgebraicGeometry.QuasiSeparated G.target.left]
     (M : QuasicoherentModule G)
-    (hu : M.alpha ≫ (Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
-      (Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
+    (hu : M.alpha ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
         (coinductionAlpha G M.module).hom) :
     ∃ (I : Type (u + 1)) (inst : SmallCategory I),
       let _ := inst
       ∃ (_ : IsFiltered I) (D : I ⥤ QuasicoherentModule G)
         (φ : D ⟶ (Functor.const I).obj M),
-        (∀ i, (D.obj i).module.IsCoherent) ∧
+        (∀ i, (Root.SheafOfModules.IsCoherent (D.obj i).module)) ∧
           Nonempty (IsColimit (Cocone.mk M φ)) := by
   refine ⟨CoherentSubobject M.module, inferInstance, inferInstance, approxDiagram M hu,
     approxDiagramι M hu, fun H => ?_, ⟨isColimitApproxDiagram M hu⟩⟩
@@ -809,10 +811,10 @@ theorem exists_filtered_diagram_isCoherent_of_coinductionUnitComm
 `u : ℱ ⟶ s_* t^* ℱ` intertwines the descent morphism `β` of `(ℱ, β)` with the canonical
 isomorphism `α` of `s_* t^* ℱ`: it is the unit of the coinduction adjunction, hence a morphism
 of quasi-coherent modules on the groupoid scheme. -/
-theorem coinductionUnitHom_comm [Flat G.source.left] [Flat G.target.left]
-    [QuasiCompact G.source.left] [QuasiSeparated G.source.left] (M : QuasicoherentModule G) :
-    M.alpha ≫ (Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
-      (Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
+theorem coinductionUnitHom_comm [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.Flat G.target.left]
+    [AlgebraicGeometry.QuasiCompact G.source.left] [AlgebraicGeometry.QuasiSeparated G.source.left] (M : QuasicoherentModule G) :
+    M.alpha ≫ (AlgebraicGeometry.Scheme.Modules.pullback G.source.left).map (coinductionUnitHom M) =
+      (AlgebraicGeometry.Scheme.Modules.pullback G.target.left).map (coinductionUnitHom M) ≫
         (coinductionAlpha G M.module).hom := by
   have h := ((coinductionAdjunction G).unit.app M).comm
   rwa [coinductionAdjunction_unit_app] at h
@@ -824,19 +826,20 @@ quasi-coherent modules on the groupoid scheme whose underlying modules on `U` ar
 @[stacks 07TU "every quasi-coherent module on the groupoid scheme is the colimit of a filtered \
 diagram of quasi-coherent modules on the groupoid scheme with coherent underlying modules"]
 theorem exists_filtered_diagram_of_isCoherent
-    [IsNoetherian G.objects.left] [IsNoetherian G.arrows.left]
-    [Flat G.source.left] [Flat G.target.left]
-    [QuasiCompact G.source.left] [QuasiCompact G.target.left]
-    [QuasiSeparated G.source.left] [QuasiSeparated G.target.left]
+    [AlgebraicGeometry.IsNoetherian G.objects.left] [AlgebraicGeometry.IsNoetherian G.arrows.left]
+    [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.Flat G.target.left]
+    [AlgebraicGeometry.QuasiCompact G.source.left] [AlgebraicGeometry.QuasiCompact G.target.left]
+    [AlgebraicGeometry.QuasiSeparated G.source.left] [AlgebraicGeometry.QuasiSeparated G.target.left]
     (M : QuasicoherentModule G) :
     ∃ (I : Type (u + 1)) (inst : SmallCategory I),
       let _ := inst
       ∃ (_ : IsFiltered I) (D : I ⥤ QuasicoherentModule G)
         (φ : D ⟶ (Functor.const I).obj M),
-        (∀ i, (D.obj i).module.IsCoherent) ∧
+        (∀ i, (Root.SheafOfModules.IsCoherent (D.obj i).module)) ∧
           Nonempty (IsColimit (Cocone.mk M φ)) :=
   exists_filtered_diagram_isCoherent_of_coinductionUnitComm M (coinductionUnitHom_comm M)
 
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

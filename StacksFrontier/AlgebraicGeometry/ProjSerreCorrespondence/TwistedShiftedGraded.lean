@@ -56,7 +56,7 @@ homogeneous elements cover `X`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (associatedModuleSheaf associatedModuleSheafSectionsEquiv twistedGlobalSections)
 open Stacks.AlgebraicGeometry.ProjCoherentII
   (twistedToShiftedComponent twistedToShiftedSections twistedToShiftedSections_component

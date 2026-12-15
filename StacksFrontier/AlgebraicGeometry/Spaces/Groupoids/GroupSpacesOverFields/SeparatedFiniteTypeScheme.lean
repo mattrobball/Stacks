@@ -32,13 +32,15 @@ with absolute separatedness, by
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.GroupOverField
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} {k : Type u} [Field k]
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S} {k : Type u} [Field k]
 
 /-- **A separated group algebraic space locally of finite type over a field is a scheme.** Let
 `G` be a group algebraic space over `S ≅ Spec k` which is separated over `k` and locally of
@@ -47,7 +49,7 @@ finite type over `k`. Then `G` is representable.
 Being separated over `k`, the space `G` is locally separated over `k`, hence decent, and a decent
 group algebraic space locally of finite type over a field is a scheme. -/
 @[stacks 0B8F]
-theorem isRepresentable_of_isSeparatedOver_of_isLocallyOfFiniteType (e : S ≅ Spec (.of k))
+theorem isRepresentable_of_isSeparatedOver_of_isLocallyOfFiniteType (e : S ≅ AlgebraicGeometry.Spec (.of k))
     (G : GroupAlgebraicSpace C S hS (yoneda.obj (⊤_ (BigFppfOver C S hS)))
       (isAlgebraicSpace_yoneda C S hS _))
     (hsep : IsSeparatedOver C S hS G.obj.X.left)
@@ -60,3 +62,4 @@ theorem isRepresentable_of_isSeparatedOver_of_isLocallyOfFiniteType (e : S ≅ S
     hlft
 
 end AlgebraicGeometry.Space.GroupOverField
+end Stacks

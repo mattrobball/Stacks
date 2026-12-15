@@ -67,8 +67,8 @@ variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] 
 omit [Stacks.Ample.IsInvertibleModule X L] in
 /-- The section `f` lies in the irrelevant ideal. -/
 theorem sectionElt_mem_irrelevant :
-    sectionElt L s ∈ (HomogeneousIdeal.irrelevant (grading L)).toIdeal :=
-  HomogeneousIdeal.mem_irrelevant_of_mem (grading L) Nat.one_pos (sectionElt_mem L s)
+    sectionElt L s ∈ (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal :=
+  HomogeneousIdeal.mem_irrelevant_of_mem (AmpleFiniteAvoidance.grading L) Nat.one_pos (sectionElt_mem L s)
 
 /-- **The algebraization situation of the proof of Stacks 0EL5**: the section ring
 `A = Γ_*(X, L)`, the ideal `I = (f)` of the section `f ∈ A₁` and `𝔞 = A₊`. -/
@@ -76,11 +76,11 @@ abbrev coneSituation [IsNoetherianRing (sectionRing L)] :
     Stacks.Algebraization.AlgebraizationSituation.{u} where
   A := sectionRing L
   I := Ideal.span {sectionElt L s}
-  a := (HomogeneousIdeal.irrelevant (grading L)).toIdeal
+  a := (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal
   I_le_a := (Ideal.span_singleton_le_iff_mem _).2 (sectionElt_mem_irrelevant L s)
 
 /-- The powers of `(f)` times a submodule decrease. -/
-theorem pow_succ_smul_top_le_comap {N N' : GradedModuleCat.{u, u, u} (grading L)} (φ : N ⟶ N')
+theorem pow_succ_smul_top_le_comap {N N' : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)} (φ : N ⟶ N')
     {n m : ℕ} (h : n ≤ m) :
     Ideal.span {sectionElt L s} ^ (m + 1) • (⊤ : Submodule (sectionRing L) N.carrier) ≤
       (Ideal.span {sectionElt L s} ^ (n + 1) •
@@ -89,7 +89,7 @@ theorem pow_succ_smul_top_le_comap {N N' : GradedModuleCat.{u, u, u} (grading L)
     (Submodule.comap_mono (Submodule.smul_mono_left (Ideal.pow_le_pow_right (Nat.succ_le_succ h))))
 
 /-- The map `N / fᵐ⁺¹N ⟶ N' / fⁿ⁺¹N'` induced by a degree-preserving map, for `n ≤ m`. -/
-def powQuotientMap {N N' : GradedModuleCat.{u, u, u} (grading L)} (φ : N ⟶ N') {n m : ℕ}
+def powQuotientMap {N N' : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)} (φ : N ⟶ N') {n m : ℕ}
     (h : n ≤ m) : powQuotient L s N (m + 1) ⟶ powQuotient L s N' (n + 1) where
   toLinearMap := Submodule.mapQ _ _ φ.toLinearMap (pow_succ_smul_top_le_comap L s φ h)
   map_grade := by
@@ -97,15 +97,15 @@ def powQuotientMap {N N' : GradedModuleCat.{u, u, u} (grading L)} (φ : N ⟶ N'
     exact ⟨φ.toLinearMap x, φ.map_grade _ x hx, rfl⟩
 
 /-- The map `powQuotientMap L s φ h` sends the class of `x` to the class of `φ x`. -/
-theorem powQuotientMap_mk {N N' : GradedModuleCat.{u, u, u} (grading L)} (φ : N ⟶ N') {n m : ℕ}
+theorem powQuotientMap_mk {N N' : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)} (φ : N ⟶ N') {n m : ℕ}
     (h : n ≤ m) (x : N.carrier) :
     (powQuotientMap L s φ h).toLinearMap (Submodule.Quotient.mk x) =
       Submodule.Quotient.mk (φ.toLinearMap x) :=
   rfl
 
 /-- **The system `(Tₙ / fⁿ⁺¹ Tₙ)`.** -/
-def truncatedSystem (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (grading L)) :
-    ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (grading L) where
+def truncatedSystem (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)) :
+    ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L) where
   obj n := powQuotient L s (T.obj n) (n.unop + 1)
   map {n m} f := powQuotientMap L s (T.map f) (leOfHom f.unop)
   map_id n := GradedModuleCat.hom_ext (Submodule.linearMap_qext _ (LinearMap.ext fun x => by
@@ -121,7 +121,7 @@ def truncatedSystem (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (grading L)) :
 
 /-- A transition of `truncatedSystem L s T` sends the class of `x` to the class of the image of
 `x` under the corresponding transition of `T`. -/
-theorem truncatedSystem_map_mk (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (grading L)) {n m : ℕᵒᵖ}
+theorem truncatedSystem_map_mk (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)) {n m : ℕᵒᵖ}
     (f : n ⟶ m) (x : (T.obj n).carrier) :
     ((truncatedSystem L s T).map f).toLinearMap (Submodule.Quotient.mk x) =
       Submodule.Quotient.mk ((T.map f).toLinearMap x) :=
@@ -148,14 +148,14 @@ theorem mkQ_mem_pow_smul_top {R M : Type*} [CommRing R] [AddCommGroup M] [Module
 include hL in
 /-- The primes off `V(A₊)` miss the products of the charts of consecutive degrees. -/
 theorem exists_mem_range_gR_notMem (p : Ideal (sectionRing L)) (hp : p.IsPrime)
-    (hnot : ¬ (HomogeneousIdeal.irrelevant (grading L)).toIdeal ≤ p) :
+    (hnot : ¬ (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal ≤ p) :
     ∃ g ∈ Set.range (fun ch : ConsecutiveChart L => ch.gR), g ∉ p := by
   obtain ⟨ch, hch⟩ := exists_consecutiveChart_notMem hL p hp hnot
   exact ⟨_, ⟨ch, rfl⟩, hch⟩
 
 /-- **Surjectivity of a transition up to a power of `g`.** -/
-theorem exists_pow_smul_mem_range_transition (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (grading L))
-    (hT : Stacks.Coherent.IsCoherentAdicSystem (zeroScheme X L s)
+theorem exists_pow_smul_mem_range_transition (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L))
+    (hT : Stacks.Coherent.IsCoherentAdicSystem (AlgebraicGeometry.zeroScheme X L s)
       (T ⋙ restrictedTildeFunctor L hL)) (n : ℕ) (ch : ConsecutiveChart L)
     (y : (T.obj (op n)).carrier) :
     ∃ q : ℕ, ch.gR ^ q • y ∈
@@ -169,8 +169,8 @@ theorem exists_pow_smul_mem_range_transition (T : ℕᵒᵖ ⥤ GradedModuleCat.
 
 /-- **The kernel of a transition up to a power of `g`.** -/
 theorem exists_pow_smul_mem_of_transition_eq_zero
-    (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (grading L))
-    (hT : Stacks.Coherent.IsCoherentAdicSystem (zeroScheme X L s)
+    (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L))
+    (hT : Stacks.Coherent.IsCoherentAdicSystem (AlgebraicGeometry.zeroScheme X L s)
       (T ⋙ restrictedTildeFunctor L hL)) (n : ℕ) (ch : ConsecutiveChart L)
     {x : (T.obj (op (n + 1))).carrier}
     (hx : (T.map (homOfLE (Nat.le_succ n)).op).toLinearMap x = 0) :
@@ -187,12 +187,12 @@ theorem exists_pow_smul_mem_of_transition_eq_zero
 inverse system `(Tₙ)` of finite graded modules whose sheaves on `X` form a coherent adic system
 along the zero scheme of `s`. -/
 public theorem isFiniteModuleModel_truncatedSystem [IsNoetherianRing (sectionRing L)]
-    (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (grading L))
-    (hT : Stacks.Coherent.IsCoherentAdicSystem (zeroScheme X L s)
+    (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L))
+    (hT : Stacks.Coherent.IsCoherentAdicSystem (AlgebraicGeometry.zeroScheme X L s)
       (T ⋙ restrictedTildeFunctor L hL))
     (hfin : ∀ n : ℕ, Module.Finite (sectionRing L) (T.obj (op n)).carrier) :
     Stacks.Algebraization.IsFiniteModuleModel (coneSituation L s)
-      (truncatedSystem L s T ⋙ GradedModuleCat.toModuleCat (grading L)) := by
+      (truncatedSystem L s T ⋙ GradedModuleCat.toModuleCat (AmpleFiniteAvoidance.grading L)) := by
   set J : Ideal (sectionRing L) := Ideal.span {sectionElt L s} with hJ
   refine ⟨fun n => ?_, fun n => ?_, fun n => ?_⟩
   · have := hfin n

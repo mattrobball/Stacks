@@ -14,6 +14,7 @@ conditions (`geometrically_irreducible_tfae`, Stacks Tag 037K). It is part of
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe u
@@ -790,3 +791,4 @@ theorem geometrically_irreducible_tfae
   -- (4) ⇒ (1): common-overfield embedding + base-change descent of the unique minimal prime.
   tfae_have 4 → 1 := geomIrred_step_4_1 k R
   tfae_finish
+end Stacks

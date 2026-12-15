@@ -40,9 +40,10 @@ canonical truncation maps.
 * [Stacks Project, Tag 0BK7](https://stacks.math.columbia.edu/tag/0BK7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open TopologicalSpace
 
 universe u
@@ -50,13 +51,14 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace TopologicalSpace.Opens
+open scoped _root_.TopologicalSpace.Opens
 
 /-- If `B` is a basis of the opens of a space `T`, then the site of opens of `T` has enough
 `B`-objects in the sense of [Stacks, Tag 090L]: every open is covered by the members of `B`
 contained in it. -/
 theorem hasEnoughObjects_of_isBasis {T : Type u} [TopologicalSpace T] {B : Set (Opens T)}
     (hB : Opens.IsBasis B) :
-    (Opens.grothendieckTopology T).HasEnoughObjects (· ∈ B) := by
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects (Opens.grothendieckTopology T) (· ∈ B)) := by
   intro U
   refine ⟨{V : Opens T // V ∈ B ∧ V ≤ U}, fun i ↦ i.val, fun i ↦ homOfLE i.property.2, ?_,
     fun i ↦ i.property.1⟩
@@ -67,18 +69,19 @@ theorem hasEnoughObjects_of_isBasis {T : Type u} [TopologicalSpace T] {B : Set (
 end TopologicalSpace.Opens
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The higher right derived functors of sections over an affine open of a scheme, as modules
 over the sections of the structure sheaf, vanish on a quasi-coherent module. -/
-theorem isZero_rightDerived_evaluation_of_isAffineOpen (X : Scheme.{u}) (F : X.Modules)
-    [F.IsQuasicoherent] (U : X.Opens) (hU : IsAffineOpen U) (p : ℕ) (hp : 0 < p) :
+theorem isZero_rightDerived_evaluation_of_isAffineOpen (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules)
+    [F.IsQuasicoherent] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (p : ℕ) (hp : 0 < p) :
     IsZero (((SheafOfModules.evaluation X.ringCatSheaf (op U)).rightDerived p).obj F) :=
   ModuleCat.isZero_iff_subsingleton.2 (AddCommGrpCat.subsingleton_of_isZero
     (IsZero.of_iso (Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen X F U hU p hp)
       ((Stacks.Cohomology.ModuleComparison.rightDerivedEvaluationForgetIso
         X.ringCatSheaf U p).app F)))
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The vanishing hypothesis of Spaltenstein's criterion for a complex with quasi-coherent
 cohomology on a scheme: on an affine open every cohomology sheaf of `E` is acyclic. -/
@@ -118,7 +121,7 @@ theorem isIso_of_isDerivedLimit_truncGETower
   have := Stacks.Cohomology.HypercohomologyEdge.hasProduct_truncGETower X.ringCatSheaf E
   exact Stacks.Cohomology.AcyclicCover.isIso_to_isDerivedLimit_truncGETower_of_acyclic
     X.ringCatSheaf E (· ∈ X.affineOpens)
-    (Opens.hasEnoughObjects_of_isBasis X.isBasis_affineOpens)
+    (Stacks.TopologicalSpace.Opens.hasEnoughObjects_of_isBasis X.isBasis_affineOpens)
     (isZero_rightDerived_evaluation_homologyFunctor_of_isAffineOpen X E hE)
     L c p δ hL hc
 
@@ -128,7 +131,7 @@ theorem exists_isDerivedLimit_truncGETower_of_isQuasicoherent
     (E : DerivedCategory X.Modules)
     (hE : ∀ q : ℤ, ((DerivedCategory.homologyFunctor X.Modules q).obj E).IsQuasicoherent) :
     ∃ _ : HasProduct fun n : ℕ ↦ (Stacks.DerivedLimit.truncGETower X.Modules E).obj ⟨n⟩,
-      IsDerivedLimit (Stacks.DerivedLimit.truncGETower X.Modules E) E := by
+      CategoryTheory.Pretriangulated.IsDerivedLimit (Stacks.DerivedLimit.truncGETower X.Modules E) E := by
   have : EnoughInjectives X.Modules := IsGrothendieckAbelian.enoughInjectives
   obtain ⟨hprod, -⟩ := DerivedCategory.exists_isDerivedLimit_of_forall_isGE
     (Stacks.DerivedLimit.truncGETower X.Modules E)
@@ -145,3 +148,4 @@ theorem exists_isDerivedLimit_truncGETower_of_isQuasicoherent
 end AlgebraicGeometry
 
 end
+end Stacks

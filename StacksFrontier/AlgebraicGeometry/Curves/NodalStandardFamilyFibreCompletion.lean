@@ -51,7 +51,7 @@ morphism `Spec A ⟶ S` read through
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Stacks.NodalChart
-open StacksDraft.ArtinApproximation
+open _root_.Stacks.StacksDraft.ArtinApproximation
 
 universe u
 
@@ -60,8 +60,8 @@ namespace Stacks.NodalEtaleLocalStructure
 /-- The map on local rings read out of a morphism at a point, with the trivial transport, is the
 stalk map. -/
 private theorem stalkHomAt_rfl {X Z : Scheme.{u}} {x : X} (m : X ⟶ Z) :
-    m.stalkHomAt (rfl : m x = m x) = (m.stalkMap x).hom := by
-  simp [Scheme.Hom.stalkHomAt]
+    (AlgebraicGeometry.Scheme.Hom.stalkHomAt m (rfl : m x = m x)) = (m.stalkMap x).hom := by
+  simp [AlgebraicGeometry.Scheme.Hom.stalkHomAt]
 
 /-- **The point of the formal fibre of the standard nodal family, and its completed local
 ring.** Let `S` be a scheme with a point `s`, let `A` be a complete Noetherian local ring with a
@@ -76,7 +76,7 @@ public theorem exists_point_ringEquiv_adicCompletion_pullback_standard
     {S : Scheme.{u}} {s : S} (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     [IsAdicComplete (maximalIdeal A) A] (h : A) (hh : h ∈ maximalIdeal A)
     (φ : S.presheaf.stalk s ⟶ CommRingCat.of A) [IsLocalHom φ.hom] :
-    ∃ y : ↥(pullback (standardNodalFamily (ULift.{u} ℤ))
+    ∃ y : ↥(Limits.pullback (standardNodalFamily (ULift.{u} ℤ))
         (Spec.map (CommRingCat.ofHom (Scheme.stalkClosedPointTo
             (nodalParameterMap (intRingHom A) h)).hom) ≫
           (Spec (.of (Polynomial (ULift.{u} ℤ)))).fromSpecStalk
@@ -92,12 +92,12 @@ public theorem exists_point_ringEquiv_adicCompletion_pullback_standard
                 (Spec (.of (Polynomial (ULift.{u} ℤ)))).fromSpecStalk
                   ((nodalParameterMap (intRingHom A) h) (closedPoint A))) ≫
               Spec.map φ ≫ S.fromSpecStalk s) y = s,
-          ∃ Ψ : AdicCompletion (maximalIdeal ((pullback (standardNodalFamily (ULift.{u} ℤ))
+          ∃ Ψ : AdicCompletion (maximalIdeal ((Limits.pullback (standardNodalFamily (ULift.{u} ℤ))
                   (Spec.map (CommRingCat.ofHom (Scheme.stalkClosedPointTo
                       (nodalParameterMap (intRingHom A) h)).hom) ≫
                     (Spec (.of (Polynomial (ULift.{u} ℤ)))).fromSpecStalk
                       ((nodalParameterMap (intRingHom A) h) (closedPoint A)))).presheaf.stalk y))
-                ((pullback (standardNodalFamily (ULift.{u} ℤ))
+                ((Limits.pullback (standardNodalFamily (ULift.{u} ℤ))
                   (Spec.map (CommRingCat.ofHom (Scheme.stalkClosedPointTo
                       (nodalParameterMap (intRingHom A) h)).hom) ≫
                     (Spec (.of (Polynomial (ULift.{u} ℤ)))).fromSpecStalk
@@ -105,12 +105,12 @@ public theorem exists_point_ringEquiv_adicCompletion_pullback_standard
               (MvPowerSeries (Fin 2) A ⧸ Ideal.span
                 {MvPowerSeries.X 0 * MvPowerSeries.X 1 - MvPowerSeries.C h}),
             ∀ z : S.presheaf.stalk s,
-              Ψ (algebraMap _ _ ((pullback.snd (standardNodalFamily (ULift.{u} ℤ))
+              Ψ (algebraMap _ _ ((AlgebraicGeometry.Scheme.Hom.stalkHomAt (pullback.snd (standardNodalFamily (ULift.{u} ℤ))
                   (Spec.map (CommRingCat.ofHom (Scheme.stalkClosedPointTo
                       (nodalParameterMap (intRingHom A) h)).hom) ≫
                     (Spec (.of (Polynomial (ULift.{u} ℤ)))).fromSpecStalk
                       ((nodalParameterMap (intRingHom A) h) (closedPoint A))) ≫
-                  Spec.map φ ≫ S.fromSpecStalk s).stalkHomAt hbase z)) =
+                  Spec.map φ ≫ S.fromSpecStalk s) hbase z))) =
                 algebraMap A (MvPowerSeries (Fin 2) A ⧸ Ideal.span
                   {MvPowerSeries.X 0 * MvPowerSeries.X 1 - MvPowerSeries.C h}) (φ.hom z) := by
   -- the morphism along which the fibre product is formed is the classifying map of `h`
@@ -162,13 +162,13 @@ public theorem exists_point_ringEquiv_adicCompletion_pullback_standard
       (specMap_fromSpecStalk_closedPoint φ)
   -- the local rings at the two points agree, and so do their completions
   set Θs := (asIso (ι.hom.stalkMap (chartOriginPt A hh))).commRingCatIsoToRingEquiv with hΘsdef
-  have hΘsapp : ∀ v, Θs v = (ι.hom.stalkHomAt
-      (rfl : ι.hom (chartOriginPt A hh) = ι.hom (chartOriginPt A hh))) v := fun v => by
+  have hΘsapp : ∀ v, Θs v = ((AlgebraicGeometry.Scheme.Hom.stalkHomAt ι.hom
+      (rfl : ι.hom (chartOriginPt A hh) = ι.hom (chartOriginPt A hh)))) v := fun v => by
     rw [stalkHomAt_rfl]; rfl
   obtain ⟨EP, hEP⟩ := exists_ringEquiv_adicCompletion_stalk_chartOriginPt A h hh
   obtain ⟨Θc, hΘc⟩ :=
     Stacks.AdicCompletionFibreUniverse.exists_adicCompletion_ringEquiv_of_map_eq Θs
-      (maximalIdeal ((pullback (standardNodalFamily (ULift.{u} ℤ))
+      (maximalIdeal ((Limits.pullback (standardNodalFamily (ULift.{u} ℤ))
         (Spec.map (CommRingCat.ofHom (Scheme.stalkClosedPointTo
             (nodalParameterMap (intRingHom A) h)).hom) ≫
           (Spec (.of (Polynomial (ULift.{u} ℤ)))).fromSpecStalk
@@ -180,7 +180,7 @@ public theorem exists_point_ringEquiv_adicCompletion_pullback_standard
   -- the structure map from the local ring of the base, computed through the chart
   have hβ : (Spec.map φ ≫ S.fromSpecStalk s) (closedPoint A) = s :=
     specMap_fromSpecStalk_closedPoint φ
-  have hstalkβ : (Spec.map φ ≫ S.fromSpecStalk s).stalkHomAt hβ z =
+  have hstalkβ : (AlgebraicGeometry.Scheme.Hom.stalkHomAt (Spec.map φ ≫ S.fromSpecStalk s) hβ z) =
       (stalkClosedPointIso (CommRingCat.of A)).inv.hom (φ.hom z) :=
     RingHom.congr_fun (congrArg CommRingCat.Hom.hom
       (ofHom_stalkHomAt_of_eq_specMap_fromSpecStalk φ (Spec.map φ ≫ S.fromSpecStalk s) rfl hβ)) z
@@ -193,33 +193,33 @@ public theorem exists_point_ringEquiv_adicCompletion_pullback_standard
       Spec.map (CommRingCat.ofHom (algebraMap A (nodalChartRing A h))) ≫
         Spec.map φ ≫ S.fromSpecStalk s := by
     rw [← Category.assoc, hιsnd]
-  have hkey : Θs ((pullback.snd (standardNodalFamily (ULift.{u} ℤ))
+  have hkey : Θs ((AlgebraicGeometry.Scheme.Hom.stalkHomAt (pullback.snd (standardNodalFamily (ULift.{u} ℤ))
         (Spec.map (CommRingCat.ofHom (Scheme.stalkClosedPointTo
             (nodalParameterMap (intRingHom A) h)).hom) ≫
           (Spec (.of (Polynomial (ULift.{u} ℤ)))).fromSpecStalk
             ((nodalParameterMap (intRingHom A) h) (closedPoint A))) ≫
-        Spec.map φ ≫ S.fromSpecStalk s).stalkHomAt hbase z) =
-      ((Spec.map (CommRingCat.ofHom (algebraMap A (nodalChartRing A h)))).stalkHomAt
-        (specMap_algebraMap_chartOriginPt A hh))
+        Spec.map φ ≫ S.fromSpecStalk s) hbase z)) =
+      ((AlgebraicGeometry.Scheme.Hom.stalkHomAt (Spec.map (CommRingCat.ofHom (algebraMap A (nodalChartRing A h))))
+        (specMap_algebraMap_chartOriginPt A hh)))
           ((stalkClosedPointIso (CommRingCat.of A)).inv.hom (φ.hom z)) := by
     rw [hΘsapp]
-    have h1 : (ι.hom.stalkHomAt
-          (rfl : ι.hom (chartOriginPt A hh) = ι.hom (chartOriginPt A hh)))
-        ((pullback.snd (standardNodalFamily (ULift.{u} ℤ)) _ ≫
-          Spec.map φ ≫ S.fromSpecStalk s).stalkHomAt hbase z) =
-        (ι.hom ≫ (pullback.snd (standardNodalFamily (ULift.{u} ℤ)) _ ≫
-          Spec.map φ ≫ S.fromSpecStalk s)).stalkHomAt hbase z :=
-      (RingHom.congr_fun (Scheme.Hom.stalkHomAt_comp ι.hom
+    have h1 : ((AlgebraicGeometry.Scheme.Hom.stalkHomAt ι.hom
+          (rfl : ι.hom (chartOriginPt A hh) = ι.hom (chartOriginPt A hh))))
+        ((AlgebraicGeometry.Scheme.Hom.stalkHomAt (pullback.snd (standardNodalFamily (ULift.{u} ℤ)) _ ≫
+          Spec.map φ ≫ S.fromSpecStalk s) hbase z)) =
+        (AlgebraicGeometry.Scheme.Hom.stalkHomAt (ι.hom ≫ (pullback.snd (standardNodalFamily (ULift.{u} ℤ)) _ ≫
+          Spec.map φ ≫ S.fromSpecStalk s)) hbase z) :=
+      (RingHom.congr_fun (AlgebraicGeometry.Scheme.Hom.stalkHomAt_comp ι.hom
         (pullback.snd (standardNodalFamily (ULift.{u} ℤ)) _ ≫
           Spec.map φ ≫ S.fromSpecStalk s) rfl hbase) z).symm
     rw [h1, stalkHomAt_congr hmorph hbase
       (by rw [← hmorph]; exact hbase),
-      Scheme.Hom.stalkHomAt_comp (Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Scheme.Hom.stalkHomAt_comp (Spec.map (CommRingCat.ofHom
         (algebraMap A (nodalChartRing A h)))) (Spec.map φ ≫ S.fromSpecStalk s)
         (specMap_algebraMap_chartOriginPt A hh) hβ]
-    exact congrArg (fun w => ((Spec.map (CommRingCat.ofHom
-      (algebraMap A (nodalChartRing A h)))).stalkHomAt
-        (specMap_algebraMap_chartOriginPt A hh)) w) hstalkβ
+    exact congrArg (fun w => ((AlgebraicGeometry.Scheme.Hom.stalkHomAt (Spec.map (CommRingCat.ofHom
+      (algebraMap A (nodalChartRing A h))))
+        (specMap_algebraMap_chartOriginPt A hh))) w) hstalkβ
   rw [RingEquiv.trans_apply, hΘc, hkey, hEP]
 
 /-- **The isomorphism of completed local rings of Tag 0CBX is one of algebras over the local ring
@@ -251,7 +251,7 @@ public theorem comp_algebraMap_stalkHomAt_eq_of_ringEquiv
     (hΨ : ∀ z : S.presheaf.stalk (f x),
       Ψ (algebraMap (Z.presheaf.stalk w)
           (AdicCompletion (maximalIdeal (Z.presheaf.stalk w)) (Z.presheaf.stalk w))
-          (M.stalkHomAt hM z)) =
+          ((AlgebraicGeometry.Scheme.Hom.stalkHomAt M hM z))) =
         algebraMap (AdicCompletion (maximalIdeal (S.presheaf.stalk (f x)))
             (S.presheaf.stalk (f x))) _
           (algebraMap (S.presheaf.stalk (f x))
@@ -260,14 +260,14 @@ public theorem comp_algebraMap_stalkHomAt_eq_of_ringEquiv
     (E.symm.trans Ψ.symm).toRingHom.comp
         ((algebraMap (X.presheaf.stalk x)
           (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))).comp
-          (f.stalkHomAt (rfl : f x = f x))) =
+          ((AlgebraicGeometry.Scheme.Hom.stalkHomAt f (rfl : f x = f x)))) =
       (algebraMap (Z.presheaf.stalk w)
         (AdicCompletion (maximalIdeal (Z.presheaf.stalk w)) (Z.presheaf.stalk w))).comp
-        (M.stalkHomAt hM) := by
+        ((AlgebraicGeometry.Scheme.Hom.stalkHomAt M hM)) := by
   refine RingHom.ext fun z => ?_
   have h1 : algebraMap (X.presheaf.stalk x)
         (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))
-        (f.stalkHomAt (rfl : f x = f x) z) =
+        ((AlgebraicGeometry.Scheme.Hom.stalkHomAt f (rfl : f x = f x) z)) =
       adicCompletionMap (f.stalkMap x).hom (maximalIdeal (S.presheaf.stalk (f x)))
         (maximalIdeal (X.presheaf.stalk x))
         (IsLocalRing.map_maximalIdeal_le (f.stalkMap x).hom)
@@ -291,7 +291,7 @@ public theorem comp_algebraMap_stalkHomAt_eq_of_ringEquiv
             (S.presheaf.stalk (f x))) z) :=
     E.symm_apply_eq.mpr (hE _).symm
   change Ψ.symm (E.symm (algebraMap (X.presheaf.stalk x) _
-    (f.stalkHomAt (rfl : f x = f x) z))) = _
+    ((AlgebraicGeometry.Scheme.Hom.stalkHomAt f (rfl : f x = f x) z)))) = _
   rw [h1, h3]
   exact (Ψ.symm_apply_eq).mpr (hΨ z).symm
 
@@ -347,7 +347,7 @@ public theorem nonempty_standardNodalDiagram_of_exists_algEquiv_adicCompletion
       (CommRingCat.ofHom (algebraMap (S.presheaf.stalk (f x))
         (AdicCompletion (maximalIdeal (S.presheaf.stalk (f x))) (S.presheaf.stalk (f x)))))
   obtain ⟨V, -, τ, hτ, yτ, -, -, W, -, F, hF, hFet, -, hFcomm⟩ :=
-    exists_elementaryEtaleNeighborhood_absoluteApproximation_full f
+    AlgebraicGeometry.exists_elementaryEtaleNeighborhood_absoluteApproximation_full f
       (standardNodalFamily (ULift.{u} ℤ)) locallyOfFiniteType_from_nodalParameterBase x (f x) rfl
       ((nodalParameterMap (intRingHom
         (AdicCompletion (maximalIdeal (S.presheaf.stalk (f x))) (S.presheaf.stalk (f x)))) h)

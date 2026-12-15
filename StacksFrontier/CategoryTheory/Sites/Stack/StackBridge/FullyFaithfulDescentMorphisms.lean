@@ -19,19 +19,22 @@ faithful.
   a compatible family of morphisms along such a family.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe w v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 variable {p : 𝒳 ⥤ 𝒞} [p.IsFibered]
 
 /-- The converse of `CategoryTheory.Functor.baseChangeFiberMor_eq_of_comparison`: if two
@@ -48,8 +51,8 @@ lemma comparison_comm_of_baseChangeFiberMor_eq {S : 𝒞} {x y : p.Fiber S} {V W
       (pullbackFiberComparison x ε ε' heq).hom ≫ pullbackFiberHom ψ' ε' := by
   rw [← pullbackFiberCompIso'_hom_comp_inv p x fx fy ε ε' q h₁ h₂ heq,
     ← pullbackFiberCompIso'_hom_comp_inv p y fx fy ε ε' q h₁ h₂ heq]
-  rw [baseChangeFiberMor, baseChangeFiberMor, Iso.inv_comp_eq] at hb
-  rw [← Category.assoc, hb]
+  rw [baseChangeFiberMor, baseChangeFiberMor, CategoryTheory.Iso.inv_comp_eq] at hb
+  rw [← CategoryTheory.Category.assoc, hb]
   simp
 
 /-- **Descent of morphisms along a family along which the descent-data functor is fully
@@ -82,9 +85,9 @@ theorem existsUnique_fiberHom_of_fullyFaithful_toDescentData {S : 𝒞} {I : Typ
       (((IsFibered.pullbackPseudofunctor p).toDescentData f).map m).hom i :=
     pullbackPseudofunctor_map_map p (f i) m
   refine ⟨hff.preimage ξ, fun i ↦ ?_, fun m hm ↦ hff.map_injective ?_⟩
-  · exact (key i _).trans (congrArg (fun η ↦ Pseudofunctor.DescentData.Hom.hom η i)
+  · exact (key i _).trans (congrArg (fun η ↦ CategoryTheory.Pseudofunctor.DescentData.Hom.hom η i)
       (hff.map_preimage ξ))
-  · refine (Pseudofunctor.DescentData.hom_ext fun i ↦ ?_).trans (hff.map_preimage ξ).symm
+  · refine (CategoryTheory.Pseudofunctor.DescentData.hom_ext fun i ↦ ?_).trans (hff.map_preimage ξ).symm
     exact (key i m).trans (hm i)
 
 end Functor
@@ -92,3 +95,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

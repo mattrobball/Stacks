@@ -44,15 +44,17 @@ given by restricting along the projection `π : U ⟶ [U/R]` of Stacks 044R.
 * [Stacks Project, Tag 0DUH](https://stacks.math.columbia.edu/tag/0DUH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The target map of the pre-equivalence relation a groupoid in algebraic spaces cuts out is the
@@ -92,13 +94,13 @@ spaces `U ⟶ Y`: the morphism of presheaves
 `CategoryTheory.PresheafOfCategories.natTransOfBasedFunctor` of the composite `U ⟶ [U/R] ⟶ Y`. -/
 noncomputable def restrictedMorphism : G.objects ⟶ Y :=
   ObjectProperty.homMk
-    (PresheafOfCategories.natTransOfBasedFunctor
+    (CategoryTheory.PresheafOfCategories.natTransOfBasedFunctor
       (restrictedBasedFunctor G f).toFunctor (restrictedBasedFunctor G f).w)
 
 /-- The category fibred in sets of an algebraic space is fibred in sets. -/
 private instance isFiberedInSets_fibredCategory_p (Y : AlgebraicSpaces C S hS) :
-    (fibredCategory C S hS Y.obj).val.p.IsFiberedInSets :=
-  inferInstanceAs (PresheafOfCategories.discreteProjection Y.obj).IsFiberedInSets
+    (CategoryTheory.Functor.IsFiberedInSets (fibredCategory C S hS Y.obj).val.p) :=
+  inferInstanceAs (CategoryTheory.Functor.IsFiberedInSets (CategoryTheory.PresheafOfCategories.discreteProjection Y.obj))
 
 /-- A 1-morphism between the categories fibred in sets of two presheaves sends an object to the
 pair of its base and the section that its morphism of presheaves names. -/
@@ -107,18 +109,18 @@ theorem obj_eq_mk_natTransOfBasedFunctor
     (θ : (fibredCategory C S hS F).val ⥤ᵇ (fibredCategory C S hS Y').val)
     (x : (fibredCategory C S hS F).val.obj) :
     θ.obj x =
-      ⟨x.base, Discrete.mk ((PresheafOfCategories.natTransOfBasedFunctor
+      ⟨x.base, Discrete.mk ((CategoryTheory.PresheafOfCategories.natTransOfBasedFunctor
         θ.toFunctor θ.w).app (op x.base) (Discrete.as x.fiber))⟩ :=
-  PresheafOfCategories.obj_eq_of_elementOf_eq (Functor.congr_obj θ.w x) rfl
-    (PresheafOfCategories.elementOf_mk _ _ _).symm
+  CategoryTheory.PresheafOfCategories.obj_eq_of_elementOf_eq (Functor.congr_obj θ.w x) rfl
+    (CategoryTheory.PresheafOfCategories.elementOf_mk _ _ _).symm
 
 /-- A 1-morphism `[U/R] ⟶ Y` composed with the projection is the 1-morphism attached by Stacks 0458
 to its restriction, on the nose. -/
 theorem restrictedMorphism_spec :
     BasedFunctor.comp (quotientStackProjection G) f =
       (associatedMap C S hS (restrictedMorphism G f).hom).val.hom := by
-  refine BasedCategory.BasedFunctor.ext' ?_
-  refine Functor.IsFiberedInSets.eq_of_obj_eq
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
+  refine CategoryTheory.Functor.IsFiberedInSets.eq_of_obj_eq
     (fibredCategory C S hS G.objects.obj).val.p (fibredCategory C S hS Y.obj).val.p _ _
     (restrictedBasedFunctor G f).w (associatedMap C S hS (restrictedMorphism G f).hom).val.hom.w
     (fun x => ?_)
@@ -129,13 +131,13 @@ theorem restrictedMorphism_spec :
 `a` itself. -/
 theorem natTransOfBasedFunctor_associatedMap
     {F Y' : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ Y') :
-    PresheafOfCategories.natTransOfBasedFunctor (associatedMap C S hS a).val.hom.toFunctor
+    CategoryTheory.PresheafOfCategories.natTransOfBasedFunctor (associatedMap C S hS a).val.hom.toFunctor
       (associatedMap C S hS a).val.hom.w = a := by
   ext T g
-  refine (PresheafOfCategories.elementOf_congr (F := Y') _ rfl
+  refine (CategoryTheory.PresheafOfCategories.elementOf_congr (F := Y') _ rfl
     (associatedMap_obj C S hS a
       (⟨T.unop, Discrete.mk g⟩ : (fibredCategory C S hS F).val.obj))).trans ?_
-  exact PresheafOfCategories.elementOf_mk Y' T.unop (a.app T g)
+  exact CategoryTheory.PresheafOfCategories.elementOf_mk Y' T.unop (a.app T g)
 
 /-- The restriction along the projection `π : U ⟶ [U/R]` of the 1-morphism `[U/R] ⟶ Y` which
 `AlgebraicGeometry.Stack.quotientStackOfInvariant` attaches to an invariant `φ : U ⟶ Y` is `φ`. -/
@@ -146,7 +148,7 @@ theorem restrictedMorphism_quotientStackOfInvariant (φ : G.objects ⟶ Y)
   have h := congrArg
     (fun θ : (fibredCategory C S hS G.objects.obj).val ⥤ᵇ
         (fibredCategory C S hS Y.obj).val =>
-      PresheafOfCategories.natTransOfBasedFunctor θ.toFunctor θ.w)
+      CategoryTheory.PresheafOfCategories.natTransOfBasedFunctor θ.toFunctor θ.w)
     (quotientStackProjection_comp_quotientStackOfInvariant G φ hφ)
   rwa [natTransOfBasedFunctor_associatedMap] at h
 
@@ -162,7 +164,7 @@ theorem obj_quotientStackProjection_source_eq_target
   have : (fibredCategory C S hS Y.obj).val.p.IsHomLift
       (𝟙 ((fibredCategory C S hS G.arrows.obj).val.p.obj x))
       (f.toFunctor.map ((quotientStackTwoArrow G).app x)) :=
-    Functor.isHomLift_map_of_comp_eq f.w _ _
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq f.w _ _
   have : (fibredCategory C S hS Y.obj).val.p.IsHomLift
       (𝟙 ((fibredCategory C S hS G.arrows.obj).val.p.obj x))
       (𝟙 (f.obj ((BasedFunctor.comp (associatedMap C S hS G.target.hom).val.hom
@@ -171,7 +173,7 @@ theorem obj_quotientStackProjection_source_eq_target
       (BasedFunctor.comp
         (BasedFunctor.comp (associatedMap C S hS G.target.hom).val.hom
           (quotientStackProjection G)) f) x)
-  exact (Functor.IsFiberedInSets.eq_of_isHomLift (fibredCategory C S hS Y.obj).val.p
+  exact (CategoryTheory.Functor.IsFiberedInSets.eq_of_isHomLift (fibredCategory C S hS Y.obj).val.p
     (𝟙 ((fibredCategory C S hS G.arrows.obj).val.p.obj x))
     (f.toFunctor.map ((quotientStackTwoArrow G).app x))
     (𝟙 (f.obj ((BasedFunctor.comp (associatedMap C S hS G.target.hom).val.hom
@@ -196,7 +198,7 @@ theorem restrictedMorphism_isInvariant :
         (⟨T.unop, Discrete.mk (G.target.hom.app T a)⟩ :
           (fibredCategory C S hS G.objects.obj).val.obj) :=
     congrArg (quotientStackProjection G).obj (associatedMap_obj C S hS G.target.hom x)
-  refine PresheafOfCategories.elementOf_congr (F := Y.obj) _ _ ?_
+  refine CategoryTheory.PresheafOfCategories.elementOf_congr (F := Y.obj) _ _ ?_
   exact ((congrArg f.obj htgt).symm.trans
     (obj_quotientStackProjection_source_eq_target G f x).symm).trans (congrArg f.obj hsrc)
 
@@ -219,22 +221,22 @@ restriction: the image of a chosen pullback is a pullback of the image. -/
 theorem discreteFiberEquiv_fiberImage_pullback
     (L : quotientStack G ⥤ᵇ (fibredCategory C S hS Y.obj).val)
     {T V : BigFppfOver C S hS} (x : (quotientStack G).p.Fiber T) (g : V ⟶ T) :
-    PresheafOfCategories.discreteFiberEquiv Y.obj V
-        (fiberImage G L V (Functor.pullbackFiber (quotientStack G).p x g)) =
-      Y.obj.map g.op (PresheafOfCategories.discreteFiberEquiv Y.obj T (fiberImage G L T x)) :=
-  PresheafOfCategories.discreteFiberEquiv_eq_map_of_isHomLift Y.obj g _ _
+    CategoryTheory.PresheafOfCategories.discreteFiberEquiv Y.obj V
+        (fiberImage G L V (CategoryTheory.Functor.pullbackFiber (quotientStack G).p x g)) =
+      Y.obj.map g.op (CategoryTheory.PresheafOfCategories.discreteFiberEquiv Y.obj T (fiberImage G L T x)) :=
+  CategoryTheory.PresheafOfCategories.discreteFiberEquiv_eq_map_of_isHomLift Y.obj g _ _
     (L.toFunctor.map (Functor.IsPreFibered.pullbackMap x.property g))
-    (Functor.isHomLift_map_of_comp_eq L.w g _)
+    (CategoryTheory.Functor.isHomLift_map_of_comp_eq L.w g _)
 
 /-- A morphism of a fibre of `[U/R]` is carried by a 1-morphism into `Y` to an equality. -/
 theorem fiberImage_eq_of_hom
     (L : quotientStack G ⥤ᵇ (fibredCategory C S hS Y.obj).val)
     {T : BigFppfOver C S hS} {x y : (quotientStack G).p.Fiber T} (m : x ⟶ y) :
     fiberImage G L T x = fiberImage G L T y := by
-  refine (PresheafOfCategories.isDiscrete_fiber_discreteProjection Y.obj T).eq_of_hom ?_
+  refine (CategoryTheory.PresheafOfCategories.isDiscrete_fiber_discreteProjection Y.obj T).eq_of_hom ?_
   refine ⟨L.toFunctor.map m.val, ?_⟩
   have := m.property
-  exact Functor.isHomLift_map_of_comp_eq L.w (𝟙 T) m.val
+  exact CategoryTheory.Functor.isHomLift_map_of_comp_eq L.w (𝟙 T) m.val
 
 /-- Two 1-morphisms `[U/R] ⟶ Y` which agree after composing with the projection `π : U ⟶ [U/R]` are
 equal. -/
@@ -244,10 +246,10 @@ theorem restriction_injective
       BasedFunctor.comp (quotientStackProjection G) K) : F = K := by
   have hpre : ∀ (T : BigFppfOver C S hS) (a : (quotientPrestack G).p.Fiber T),
       fiberImage G F T
-          ((Functor.fiberFunctorOfCompEq
+          ((CategoryTheory.Functor.fiberFunctorOfCompEq
             (isFibredOneMorphism_toQuotientStack G).comp_eq T).obj a) =
         fiberImage G K T
-          ((Functor.fiberFunctorOfCompEq
+          ((CategoryTheory.Functor.fiberFunctorOfCompEq
             (isFibredOneMorphism_toQuotientStack G).comp_eq T).obj a) := by
     intro T a
     refine Subtype.ext ?_
@@ -267,16 +269,16 @@ theorem restriction_injective
       fiberImage G F T x = fiberImage G K T x := by
     intro T x
     obtain ⟨R, hR, hr⟩ := essImage_toQuotientStack G T x
-    refine (PresheafOfCategories.discreteFiberEquiv Y.obj T).injective ?_
+    refine (CategoryTheory.PresheafOfCategories.discreteFiberEquiv Y.obj T).injective ?_
     refine ((isSheaf_iff_isSheaf_of_type _ _).mp Y.property.isSheaf R hR).isSeparatedFor.ext
       fun V g hg ↦ ?_
     rw [← discreteFiberEquiv_fiberImage_pullback G F x g,
       ← discreteFiberEquiv_fiberImage_pullback G K x g]
     obtain ⟨a, ⟨i⟩⟩ := hr hg
-    exact congrArg (PresheafOfCategories.discreteFiberEquiv Y.obj V) <|
+    exact congrArg (CategoryTheory.PresheafOfCategories.discreteFiberEquiv Y.obj V) <|
       (fiberImage_eq_of_hom G F i.inv).trans ((hpre V a).trans (fiberImage_eq_of_hom G K i.hom))
-  refine BasedCategory.BasedFunctor.ext' ?_
-  refine Functor.IsFiberedInSets.eq_of_obj_eq
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
+  refine CategoryTheory.Functor.IsFiberedInSets.eq_of_obj_eq
     (quotientStack G).p (fibredCategory C S hS Y.obj).val.p _ _ F.w K.w (fun x => ?_)
   exact congrArg Subtype.val (hfiber ((quotientStack G).p.obj x) ⟨x, rfl⟩)
 
@@ -311,7 +313,7 @@ noncomputable def quotientStackHomEquivInvariant :
       exact (congrArg
         (fun θ : (fibredCategory C S hS G.objects.obj).val ⥤ᵇ
             (fibredCategory C S hS Y.obj).val =>
-          PresheafOfCategories.natTransOfBasedFunctor θ.toFunctor θ.w)
+          CategoryTheory.PresheafOfCategories.natTransOfBasedFunctor θ.toFunctor θ.w)
         (quotientStackProjection_comp_quotientStackOfInvariant G ψ.val
           ((isInvariant_iff G ψ.val).1 ψ.property))).trans
         (natTransOfBasedFunctor_associatedMap ψ.val.hom)⟩
@@ -331,3 +333,4 @@ end Equivalence
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

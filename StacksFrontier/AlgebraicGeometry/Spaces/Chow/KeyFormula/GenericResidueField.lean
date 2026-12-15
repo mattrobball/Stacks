@@ -61,17 +61,19 @@ is a ring isomorphism `R(Z) ≅ κ(u)` by Stacks 0END; its inverse is `θ_Z`.
 * [Stacks Project, Tag 03JJ](https://stacks.math.columbia.edu/tag/03JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
 
@@ -206,7 +208,7 @@ theorem PrimeDivisor.genericResidueFieldEquivFunctionField_symm_toRationalMap
     (hj : j ≫ f.domain.ι =
       fieldMorphism B S hS Z.subspace.toFunctor (Z.genericFieldPoint B S hS hX hdec)) :
     (Z.genericResidueFieldEquivFunctionField B S hS hX hdec).symm (f.toRationalMap B S hS) =
-      (Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).hom.hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).hom.hom
         (affineLineCoordinate B S hS (op ((Z.genericFieldPoint B S hS hX hdec).siteObject
           B S hS Z.subspace.toFunctor)) (yonedaEquiv (j ≫ f.hom))) :=
   evalPartial_eq B S hS Z.closed.1 Z.integral _ (Z.class_genericFieldPoint B S hS hX hdec) f j hj
@@ -222,7 +224,7 @@ theorem PrimeDivisor.genericResidueFieldEquivFunctionField_symm_eq_appTop
     (hg : yoneda.map g ≫ γ ≫ f.domain.ι =
       fieldMorphism B S hS Z.subspace.toFunctor (Z.genericFieldPoint B S hS hX hdec)) :
     (Z.genericResidueFieldEquivFunctionField B S hS hX hdec).symm (f.toRationalMap B S hS) =
-      (Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).hom.hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).hom.hom
         (((BigFppfOver.toScheme B S hS).map g).appTop
           (affineLineCoordinate B S hS (op C) (yonedaEquiv (γ ≫ f.hom)))) :=
   evalRingHom_eq_appTop B S hS Z.closed.1 Z.integral _ (Z.class_genericFieldPoint B S hS hX hdec)
@@ -326,3 +328,4 @@ theorem PrimeDivisor.henselianResidueFieldEquivFunctionField_residue
 end AlgebraicGeometry.Space
 
 end
+end Stacks

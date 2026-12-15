@@ -107,9 +107,10 @@ subcanonical so that a section of a stage is a morphism of the site.
 * [Stacks Project, Tag 0AQU](https://stacks.math.columbia.edu/tag/0AQU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Cardinal
+open _root_.Cardinal
 
 universe u
 
@@ -176,15 +177,15 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
   {W : Type u} [CommRing W] [IsLocalRing W]
 
 /-- The weak ideal of definition `I ^ (n + 1)` of a ring with the `I`-adic topology. -/
-private def powIndex {I : Ideal R} (hRadic : IsAdic I) (n : ℕ) :
+private def powIndex {I : Ideal R} (hRadic : _root_.IsAdic I) (n : ℕ) :
     WeakIdealOfDefinitionIndex R :=
   ⟨I ^ (n + 1), TopologicalRing.isWeakIdealOfDefinition_pow_of_isAdic hRadic n⟩
 
 /-- The extension to `A` of the `(n+1)`-st power of the defining ideal is carried by `g` into
 the `n`-th power of the maximal ideal of `W`. -/
-private theorem stageLe {I : Ideal R} (hRadic : IsAdic I) (f : R →+* A) (g : A →+* W)
+private theorem stageLe {I : Ideal R} (hRadic : _root_.IsAdic I) (f : R →+* A) (g : A →+* W)
     (hgle : (I.map f).map g ≤ IsLocalRing.maximalIdeal W) (n : ℕ) :
-    extendedIdeal f (powIndex hRadic n) ≤
+    TopologicalRing.extendedIdeal f (powIndex hRadic n) ≤
       Ideal.comap g (IsLocalRing.maximalIdeal W ^ n) := by
   refine Ideal.map_le_iff_le_comap.mp ?_
   have h1 : I.map (g.comp f) ≤ IsLocalRing.maximalIdeal W := by rwa [← Ideal.map_map]
@@ -195,13 +196,13 @@ private theorem stageLe {I : Ideal R} (hRadic : IsAdic I) (f : R →+* A) (g : A
 
 /-- The `n`-th stage of a ring map to a local ring whose maximal ideal receives the defining
 ideal of the source. -/
-private def stageHom {I : Ideal R} (hRadic : IsAdic I) (f : R →+* A) (g : A →+* W)
+private def stageHom {I : Ideal R} (hRadic : _root_.IsAdic I) (f : R →+* A) (g : A →+* W)
     (hgle : (I.map f).map g ≤ IsLocalRing.maximalIdeal W) (n : ℕ) :
     CompletionOver f →+* W ⧸ IsLocalRing.maximalIdeal W ^ n :=
   (Ideal.quotientMap (IsLocalRing.maximalIdeal W ^ n) g
     (stageLe hRadic f g hgle n)).comp (projection f (powIndex hRadic n))
 
-private theorem stageHom_apply {I : Ideal R} (hRadic : IsAdic I) (f : R →+* A) (g : A →+* W)
+private theorem stageHom_apply {I : Ideal R} (hRadic : _root_.IsAdic I) (f : R →+* A) (g : A →+* W)
     (hgle : (I.map f).map g ≤ IsLocalRing.maximalIdeal W) (n : ℕ) (x : CompletionOver f) :
     stageHom hRadic f g hgle n x =
       Ideal.quotientMap (IsLocalRing.maximalIdeal W ^ n) g (stageLe hRadic f g hgle n)
@@ -215,8 +216,8 @@ The stages `A ⧸ I^{n+1}A → W ⧸ m_W^n` of `g` form a compatible family, whi
 property of `m_W`-adic completeness lifts to `A^∧ → W`; continuity holds because the preimage
 of `m_W^n` contains the open kernel of the projection of `A^∧` to its `I^{n+1}`-stage. -/
 theorem exists_continuous_ringHom_completionOver [TopologicalSpace W] [IsTopologicalRing W]
-    [IsAdicComplete (IsLocalRing.maximalIdeal W) W] {I : Ideal R} (hRadic : IsAdic I)
-    (hWadic : IsAdic (IsLocalRing.maximalIdeal W)) (f : R →+* A) (g : A →+* W)
+    [IsAdicComplete (IsLocalRing.maximalIdeal W) W] {I : Ideal R} (hRadic : _root_.IsAdic I)
+    (hWadic : _root_.IsAdic (IsLocalRing.maximalIdeal W)) (f : R →+* A) (g : A →+* W)
     (hgle : (I.map f).map g ≤ IsLocalRing.maximalIdeal W) :
     ∃ G : CompletionOver f →+* W, Continuous G ∧ G.comp (ofTarget f) = g := by
   have hcompat : ∀ {m n : ℕ} (hle : m ≤ n),
@@ -269,7 +270,7 @@ end Lift
 
 section Geometry
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.FormalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry AlgebraicGeometry.FormalSpace
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -292,16 +293,16 @@ over an object with a point has itself a point: the big fppf topology is subcano
 section is a morphism of the site. -/
 private theorem nonempty_of_section_sheafifiedYoneda {U T : BigFppfOver B S hS}
     (t : (BigFppfOver.toScheme B S hS).obj T)
-    (s : ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj.obj
+    (s : ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj.obj
       (Opposite.op T)) :
     Nonempty ((BigFppfOver.toScheme B S hS).obj U) := by
   let _ : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
   let _ : (BigFppfOver.topology B S hS).Subcanonical := inferInstance
-  have hmor : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U :=
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm s
+  have hmor : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U :=
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm s
   have hg : T ⟶ U :=
-    Sheaf.representingHom (C := BigFppfOver B S hS) (J := BigFppfOver.topology B S hS) hmor
+    CategoryTheory.Sheaf.representingHom (C := BigFppfOver B S hS) (J := BigFppfOver.topology B S hS) hmor
   exact ⟨((BigFppfOver.toScheme B S hS).map hg).base t⟩
 
 /-- The formal spectrum of a local ring carrying its maximal-adic topology has a point: the
@@ -312,7 +313,7 @@ private theorem nonempty_section_stage
     (J : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I }) :
     Nonempty ((formalSpectrum D).obj.obj
       (Opposite.op ((BigAffineFppf.inclusion B S hS).obj (D.stage J)))) :=
-  ⟨Sheaf.sectionEquiv (C := BigFppfOver B S hS)
+  ⟨CategoryTheory.Sheaf.sectionEquiv (C := BigFppfOver B S hS)
     (X := (BigAffineFppf.inclusion B S hS).obj (D.stage J)) (F := formalSpectrum D)
     (BigFppfOver.topology B S hS) (formalSpectrumInclusion D J)⟩
 
@@ -351,7 +352,7 @@ private theorem exists_section_of_pointsULift_of_isLocallySurjective
   obtain ⟨z⟩ := hZ
   induction z using Quot.ind with
   | _ q => ?_
-  obtain ⟨Sv, hSv, hcov⟩ := (Sheaf.isLocallySurjective_sigmaDesc_iff a).1 ha q.value
+  obtain ⟨Sv, hSv, hcov⟩ := (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff a).1 ha q.value
   obtain ⟨W, g, hg, hWne⟩ := exists_nonempty_mem_of_mem_topology B S hS
     (T := q.siteObject B S hS Z.obj) (IsLocalRing.closedPoint q.carrier) hSv
   obtain ⟨i, t, -⟩ := hcov g hg
@@ -378,7 +379,7 @@ private theorem nontrivial_of_section_formalSpectrum
     have hK : c (ULift.up K) ≫ f₁ = c (ULift.up K) ≫ f₂ := by
       rw [← Limits.Sigma.ι_comp_desc c (ULift.up K), Category.assoc, Category.assoc, h]
     exact hK
-  obtain ⟨Sv, hSv, hcov⟩ := (Sheaf.isLocallySurjective_sigmaDesc_iff c).1 hls s
+  obtain ⟨Sv, hSv, hcov⟩ := (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff c).1 hls s
   obtain ⟨W, g, hg, ⟨w⟩⟩ := exists_nonempty_mem_of_mem_topology B S hS t hSv
   obtain ⟨j, x, -⟩ := hcov g hg
   obtain ⟨p⟩ := nonempty_of_section_sheafifiedYoneda B S hS
@@ -397,7 +398,7 @@ end Geometry
 
 section Nontriviality
 
-open AlgebraicGeometry AlgebraicGeometry.FormalSpace
+open AlgebraicGeometry _root_.AlgebraicGeometry AlgebraicGeometry.FormalSpace
 
 /-- A ring map out of a ring with the `I`-adic topology whose extension of `I` is everything has
 a trivial completion: every quotient stage is then trivial, and the completion is a subring of
@@ -427,7 +428,7 @@ end Nontriviality
 
 section Main
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -473,3 +474,4 @@ end AlgebraicGeometry.FormalSpace
 end Main
 
 end
+end Stacks

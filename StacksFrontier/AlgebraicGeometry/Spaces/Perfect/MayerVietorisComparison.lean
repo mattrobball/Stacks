@@ -75,9 +75,10 @@ through `U`, which holds by definition of `j_P`, and the second from the factori
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ u
 
@@ -129,8 +130,9 @@ end FactorComparison
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Factor
 
@@ -223,7 +225,7 @@ def edsShriekOpenComparison :
           (isEtale_edsInterHom B S hS hsq) ⋙ shriekP ⟶
       etaleModulePullback.{u, u} B S hS (edsOpenHom B S hS hsq)
           (isEtale_edsOpenHom B S hS hsq) ⋙ shriekU :=
-  Adjunction.factorLeftAdjointComparison _ _ _ (edsFactorIsoOpen B S hS hsq) adjP adjU
+  CategoryTheory.Adjunction.factorLeftAdjointComparison _ _ _ (edsFactorIsoOpen B S hS hsq) adjP adjU
 
 /-- **The comparison `j_{P!}(F|_P) ⟶ j_{V!}(F|_V)` of an elementary distinguished square**,
 attached to the factorization of the morphism from the intersection through the étale
@@ -233,19 +235,19 @@ def edsShriekEtaleComparison :
           (isEtale_edsInterHom B S hS hsq) ⋙ shriekP ⟶
       etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq)
           (isEtale_edsEtaleHom B S hS hsq) ⋙ shriekV :=
-  Adjunction.factorLeftAdjointComparison _ _ _ (edsFactorIsoEtale B S hS hsq) adjP adjV
+  CategoryTheory.Adjunction.factorLeftAdjointComparison _ _ _ (edsFactorIsoEtale B S hS hsq) adjP adjV
 
 /-- The comparison through the open subspace, followed by the counit
 `j_{U!}(F|_U) ⟶ F`, is the counit `j_{P!}(F|_P) ⟶ F` of the intersection. -/
 theorem edsShriekOpenComparison_comp_counit :
     edsShriekOpenComparison B S hS hsq adjU adjP ≫ adjU.counit = adjP.counit :=
-  Adjunction.factorLeftAdjointComparison_comp_counit _ _ _ _ adjP adjU
+  CategoryTheory.Adjunction.factorLeftAdjointComparison_comp_counit _ _ _ _ adjP adjU
 
 /-- The comparison through the étale algebraic space, followed by the counit
 `j_{V!}(F|_V) ⟶ F`, is the counit `j_{P!}(F|_P) ⟶ F` of the intersection. -/
 theorem edsShriekEtaleComparison_comp_counit :
     edsShriekEtaleComparison B S hS hsq adjV adjP ≫ adjV.counit = adjP.counit :=
-  Adjunction.factorLeftAdjointComparison_comp_counit _ _ _ _ adjP adjV
+  CategoryTheory.Adjunction.factorLeftAdjointComparison_comp_counit _ _ _ _ adjP adjV
 
 section Complex
 
@@ -298,3 +300,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

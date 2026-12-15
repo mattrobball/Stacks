@@ -97,9 +97,10 @@ cocycle — needed for the cover map to be a chain map).
 * [Stacks Project, Tag 09JT](https://stacks.math.columbia.edu/tag/09JT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u v
 
@@ -967,3 +968,4 @@ theorem exists_cover (A : DifferentialGradedAlgebra R) (N : LeftModule A) :
 end DifferentialGraded.LeftModule
 
 end
+end Stacks

@@ -88,7 +88,7 @@ variable {C : Type*} {_ : Category C} {P : ObjectProperty C}
 /-- **An equation of composites in a full subcategory from an equation of the underlying
 morphisms written in other spellings**: each underlying morphism of the conclusion is identified
 with the corresponding morphism of `h` by its own equation. -/
-theorem comp_comp_eq_comp_of_hom_eq {A B D E F : P.FullSubcategory} (x : A ⟶ B) (y : B ⟶ D)
+theorem _root_.Stacks.AlgebraicGeometry.Space.comp_comp_eq_comp_of_hom_eq {A B D E F : P.FullSubcategory} (x : A ⟶ B) (y : B ⟶ D)
     (z : D ⟶ E) (w : A ⟶ F) (t : F ⟶ E) {x' : A.obj ⟶ B.obj} {y' : B.obj ⟶ D.obj}
     {z' : D.obj ⟶ E.obj} {w' : A.obj ⟶ F.obj} {t' : F.obj ⟶ E.obj}
     (h : x' ≫ y' ≫ z' = w' ≫ t') (hx : x.hom = x') (hy : y.hom = y') (hz : z.hom = z')
@@ -99,7 +99,7 @@ theorem comp_comp_eq_comp_of_hom_eq {A B D E F : P.FullSubcategory} (x : A ⟶ B
   exact ObjectProperty.hom_ext _ h
 
 /-- The unit companion of `AlgebraicGeometry.Space.comp_comp_eq_comp_of_hom_eq`. -/
-theorem comp_comp_eq_of_hom_eq {A B D E : P.FullSubcategory} (x : A ⟶ B) (y : B ⟶ D)
+theorem _root_.Stacks.AlgebraicGeometry.Space.comp_comp_eq_of_hom_eq {A B D E : P.FullSubcategory} (x : A ⟶ B) (y : B ⟶ D)
     (z : D ⟶ E) (t : A ⟶ E) {x' : A.obj ⟶ B.obj} {y' : B.obj ⟶ D.obj} {z' : D.obj ⟶ E.obj}
     {t' : A.obj ⟶ E.obj} (h : x' ≫ y' ≫ z' = t') (hx : x.hom = x') (hy : y.hom = y')
     (hz : z.hom = z') (ht : t.hom = t') :
@@ -110,7 +110,7 @@ theorem comp_comp_eq_of_hom_eq {A B D E : P.FullSubcategory} (x : A ⟶ B) (y : 
 
 /-- The tensor product of two morphisms of a full subcategory, through a bifunctor on the ambient
 category, is that of the underlying morphisms. -/
-theorem map_app_comp_obj_map_homMk_hom_eq {E : Type*} {_ : Category E} (F : C ⥤ C ⥤ E)
+theorem _root_.Stacks.AlgebraicGeometry.Space.map_app_comp_obj_map_homMk_hom_eq {E : Type*} {_ : Category E} (F : C ⥤ C ⥤ E)
     {M M' N N' : P.FullSubcategory} (a : M.obj ⟶ M'.obj) (b : N.obj ⟶ N'.obj)
     {w' : (F.obj M.obj).obj N.obj ⟶ (F.obj M'.obj).obj N'.obj}
     (hw : (F.map a).app N.obj ≫ (F.obj M'.obj).map b = w') :
@@ -119,7 +119,7 @@ theorem map_app_comp_obj_map_homMk_hom_eq {E : Type*} {_ : Category E} (F : C �
   hw
 
 /-- A bifunctor on a pair of morphisms, rewritten along equations of the morphisms. -/
-theorem map_app_comp_obj_map_congr {D E : Type*} {_ : Category D} {_ : Category E}
+theorem _root_.Stacks.AlgebraicGeometry.Space.map_app_comp_obj_map_congr {D E : Type*} {_ : Category D} {_ : Category E}
     (F : C ⥤ D ⥤ E) {X X' : C} {Y Y' : D} {a a' : X ⟶ X'} {b b' : Y ⟶ Y'} (ha : a = a')
     (hb : b = b') :
     (F.map a).app Y ≫ (F.obj X').map b = (F.map a').app Y ≫ (F.obj X').map b' := by
@@ -133,46 +133,46 @@ homomorphism of sheaves of graded algebras carries the pulled-back unit to the u
 to the unit, the family `fh^*G_n ≅ k^*h^*G_n ⟶ k^*D_n` carries the unit of `G`, pulled back along
 `fh` and read through Stacks 03LU, to the unit of `k^*D`.  The unit companion of
 `AlgebraicGeometry.Space.pullbackTensorIso_inv_comp_map_mulSheaf_comp_of_hom`. -/
-theorem pullbackUnitIso_inv_comp_map_oneHom_comp_of_hom {W P' S' : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackUnitIso_inv_comp_map_oneHom_comp_of_hom {W P' S' : Scheme.{u}}
     (fh : W ⟶ S') (k : W ⟶ P') (h : P' ⟶ S') (e : fh = k ≫ h)
-    (G : SheafOfModules.GradedAlgebra.{u, u}
+    (G : Stacks.SheafOfModules.GradedAlgebra.{u, u}
       (Stacks.RingedSpace.structureRingSheaf S'.toRingedSpace))
     (D' : Stacks.AlgebraicGeometry.RelativeProjTwists.SchemeGradedAlgebra P')
     (φ : Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.pbAlgS h G ⟶ D')
-    (hφ : SheafOfModules.GradedAlgebra.oneHom
+    (hφ : Stacks.SheafOfModules.GradedAlgebra.oneHom
         (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.pbAlgS h G) ≫ φ.app 0 =
-      SheafOfModules.GradedAlgebra.oneHom D')
+      Stacks.SheafOfModules.GradedAlgebra.oneHom D')
     (ψ' : ∀ n, (Scheme.Modules.pullback fh).obj (G.piece n) ⟶
       (Scheme.Modules.pullback k).obj (D'.piece n))
     (hψ' : ψ' = fun n => (Scheme.Modules.pullbackCongr e).hom.app (G.piece n) ≫
       (Scheme.Modules.pullbackComp k h).inv.app (G.piece n) ≫
         (Scheme.Modules.pullback k).map (φ.app n)) :
-    (Scheme.Modules.pullbackUnitIso fh).inv ≫
-        (Scheme.Modules.pullback fh).map (SheafOfModules.GradedAlgebra.oneHom G) ≫ ψ' 0 =
-      SheafOfModules.GradedAlgebra.oneHom
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackUnitIso fh).inv ≫
+        (Scheme.Modules.pullback fh).map (Stacks.SheafOfModules.GradedAlgebra.oneHom G) ≫ ψ' 0 =
+      Stacks.SheafOfModules.GradedAlgebra.oneHom
         (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.pbAlgS k D') := by
   subst hψ'
   subst e
-  have h0 := oneHom_pullbackGradedAlgebra_eq_pullbackUnitIso (k ≫ h) G
-  have h1 := oneHom_comp_iso_hom_app_zero
+  have h0 := Stacks.AlgebraicGeometry.Space.oneHom_pullbackGradedAlgebra_eq_pullbackUnitIso (k ≫ h) G
+  have h1 := Stacks.AlgebraicGeometry.Space.oneHom_comp_iso_hom_app_zero
     (Stacks.AlgebraicGeometry.GradedAlgebraPullbackComp.pullbackGradedAlgebraCongrIso G
       (rfl : k ≫ h = k ≫ h))
-  have h2 := oneHom_comp_iso_hom_app_zero
+  have h2 := Stacks.AlgebraicGeometry.Space.oneHom_comp_iso_hom_app_zero
     (Stacks.AlgebraicGeometry.GradedAlgebraPullbackComp.pullbackGradedAlgebraCompIso G k h).symm
-  have h3 : SheafOfModules.GradedAlgebra.oneHom
+  have h3 : Stacks.SheafOfModules.GradedAlgebra.oneHom
         (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.pbAlgS k
           (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.pbAlgS h G)) ≫
         (Scheme.Modules.pullback k).map (φ.app 0) =
-      SheafOfModules.GradedAlgebra.oneHom
+      Stacks.SheafOfModules.GradedAlgebra.oneHom
         (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.pbAlgS k D') := by
     refine (congrArg (· ≫ (Scheme.Modules.pullback k).map (φ.app 0))
-      (oneHom_pullbackGradedAlgebra_eq_pullbackUnitIso k
+      (Stacks.AlgebraicGeometry.Space.oneHom_pullbackGradedAlgebra_eq_pullbackUnitIso k
         (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.pbAlgS h G))).trans ?_
     refine (Category.assoc _ _ _).trans ?_
-    refine (congrArg ((Scheme.Modules.pullbackUnitIso k).inv ≫ ·)
+    refine (congrArg ((Stacks.AlgebraicGeometry.Scheme.Modules.pullbackUnitIso k).inv ≫ ·)
       (((Scheme.Modules.pullback k).map_comp _ _).symm.trans
         (congrArg (Scheme.Modules.pullback k).map hφ))).trans ?_
-    exact (oneHom_pullbackGradedAlgebra_eq_pullbackUnitIso k D').symm
+    exact (Stacks.AlgebraicGeometry.Space.oneHom_pullbackGradedAlgebra_eq_pullbackUnitIso k D').symm
   beta_reduce
   refine ((Category.assoc _ _ _).symm.trans (congrArg (fun z => z ≫ _) h0.symm)).trans ?_
   refine ((reassoc_of% h1) _).trans ?_
@@ -185,7 +185,7 @@ twists `D` of `Proj_{S'}(𝒜)`, `k : W ⟶ Proj_{S'}(𝒜)` and `fh = k ≫ π`
 `fh^*𝒜_0 ≅ k^*π^*𝒜_0 ⟶ k^*𝒪(0)` of transposes of `ψ` carries the unit of `𝒜`, pulled back along
 `fh` and read through Stacks 03LU, to the unit of `k^*⨁ 𝒪(n)`.  The unit companion of
 `AlgebraicGeometry.Space.pullbackTensorIso_inv_comp_map_mulSheaf_comp_psi`. -/
-theorem pullbackUnitIso_inv_comp_map_oneHom_comp_psi {S' W : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackUnitIso_inv_comp_map_oneHom_comp_psi {S' W : Scheme.{u}}
     {A : Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra.{u} S'}
     (D : Stacks.AlgebraicGeometry.RelativeProjTwists.TwistData A) (fh : W ⟶ S')
     (k : W ⟶ (relativeProj A).scheme) (e : fh = k ≫ (relativeProj A).toBase)
@@ -196,13 +196,13 @@ theorem pullbackUnitIso_inv_comp_map_oneHom_comp_psi {S' W : Scheme.{u}}
       (Scheme.Modules.pullback k).map
         (((Scheme.Modules.pullbackPushforwardAdjunction (relativeProj A).toBase).homEquiv _ _).symm
           (D.ψ 0))) :
-    (Scheme.Modules.pullbackUnitIso fh).inv ≫
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackUnitIso fh).inv ≫
         (Scheme.Modules.pullback fh).map
-          (SheafOfModules.GradedAlgebra.oneHom (situationAlgebra A)) ≫ χ =
-      SheafOfModules.GradedAlgebra.oneHom
+          (Stacks.SheafOfModules.GradedAlgebra.oneHom (situationAlgebra A)) ≫ χ =
+      Stacks.SheafOfModules.GradedAlgebra.oneHom
         (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.pbAlgS k D.algebra) := by
   subst hχ
-  exact pullbackUnitIso_inv_comp_map_oneHom_comp_of_hom fh k (relativeProj A).toBase e
+  exact Stacks.AlgebraicGeometry.Space.pullbackUnitIso_inv_comp_map_oneHom_comp_of_hom fh k (relativeProj A).toBase e
     (situationAlgebra A) D.algebra D.psiTransposePullbackHom
     D.oneHom_comp_psiTransposePullbackHom_app_zero _ rfl
 
@@ -210,24 +210,24 @@ theorem pullbackUnitIso_inv_comp_map_oneHom_comp_psi {S' W : Scheme.{u}}
 unit of the twists**: for `f = ι ≫ π`, `AlgebraicGeometry.Space.pullbackAdjointPsi A ι f hf 0`
 carries the unit of `A`, pulled back along `f` and read through Stacks 03LU, to the unit of
 `ι^*⨁ 𝒪(n)`. -/
-theorem pullbackUnitIso_inv_comp_pullbackAdjointPsi {X Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackUnitIso_inv_comp_pullbackAdjointPsi {X Y : Scheme.{u}}
     (A : Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra.{u} Y)
     (ι : X ⟶ (relativeProj A).scheme) (f : X ⟶ Y) (hf : f = ι ≫ (relativeProj A).toBase) :
-    (Scheme.Modules.pullbackUnitIso f).inv ≫
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f).inv ≫
         (Scheme.Modules.pullback f).map
-          (SheafOfModules.GradedAlgebra.oneHom (situationAlgebra A)) ≫
-        pullbackAdjointPsi A ι f hf 0 =
-      SheafOfModules.GradedAlgebra.oneHom
+          (Stacks.SheafOfModules.GradedAlgebra.oneHom (situationAlgebra A)) ≫
+        Stacks.AlgebraicGeometry.Space.pullbackAdjointPsi A ι f hf 0 =
+      Stacks.SheafOfModules.GradedAlgebra.oneHom
         (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.pbAlgS ι
           (Tag07ZGTwist.twistAlgebra A)) :=
-  pullbackUnitIso_inv_comp_map_oneHom_comp_psi (GluedTwistAlgebra.twistDataOfGradedAlgebra A)
-    f ι hf (pullbackAdjointPsi A ι f hf 0) rfl
+  Stacks.AlgebraicGeometry.Space.pullbackUnitIso_inv_comp_map_oneHom_comp_psi (GluedTwistAlgebra.twistDataOfGradedAlgebra A)
+    f ι hf (Stacks.AlgebraicGeometry.Space.pullbackAdjointPsi A ι f hf 0) rfl
 
 /-- `AlgebraicGeometry.Space.pullbackTensorIso_inv_comp_pullbackAdjointPsi` with the tensor product
 of `ψ_i` and `ψ_j` spelled through the tensor product of sheaves of modules on the Zariski ringed
 site of `X`, and every composite taken in the category of sheaves of modules over
 `X.ringCatSheaf` (the spelling of the quasi-coherent modules on schemes), at free variables. -/
-theorem pullbackTensorIso_inv_comp_pullbackAdjointPsi_zariskiRingedSite {X Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackTensorIso_inv_comp_pullbackAdjointPsi_zariskiRingedSite {X Y : Scheme.{u}}
     (A : Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra.{u} Y)
     (ι : X ⟶ (relativeProj A).scheme) (f : X ⟶ Y) (hf : f = ι ≫ (relativeProj A).toBase)
     (i j : ℕ) :
@@ -236,55 +236,55 @@ theorem pullbackTensorIso_inv_comp_pullbackAdjointPsi_zariskiRingedSite {X Y : S
           (A.piece (j : ℤ))).inv
         (@CategoryStruct.comp (SheafOfModules X.ringCatSheaf) _ _ _ _
           ((Scheme.Modules.pullback f).map
-            (SheafOfModules.GradedAlgebra.mulSheaf (situationAlgebra A) (i : ℤ) (j : ℤ)))
-          (pullbackAdjointPsi A ι f hf (i + j))) =
+            (Stacks.SheafOfModules.GradedAlgebra.mulSheaf (situationAlgebra A) (i : ℤ) (j : ℤ)))
+          (Stacks.AlgebraicGeometry.Space.pullbackAdjointPsi A ι f hf (i + j))) =
       @CategoryStruct.comp (SheafOfModules X.ringCatSheaf) _ _ _ _
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            X.zariskiRingedSite.toRingedTopos.O).map (pullbackAdjointPsi A ι f hf i)).app
+            (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O).map (Stacks.AlgebraicGeometry.Space.pullbackAdjointPsi A ι f hf i)).app
               ((Scheme.Modules.pullback f).obj (A.piece (j : ℤ))) ≫
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            X.zariskiRingedSite.toRingedTopos.O).obj
+            (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O).obj
               ((Scheme.Modules.pullback ι).obj ((Tag07ZGTwist.twistAlgebra A).piece (i : ℤ)))).map
-            (pullbackAdjointPsi A ι f hf j))
-        (SheafOfModules.GradedAlgebra.mulSheaf
+            (Stacks.AlgebraicGeometry.Space.pullbackAdjointPsi A ι f hf j))
+        (Stacks.SheafOfModules.GradedAlgebra.mulSheaf
           (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.pbAlgS ι
               (Tag07ZGTwist.twistAlgebra A))
           (i : ℤ) (j : ℤ)) :=
-  pullbackTensorIso_inv_comp_pullbackAdjointPsi A ι f hf i j
+  Stacks.AlgebraicGeometry.Space.pullbackTensorIso_inv_comp_pullbackAdjointPsi A ι f hf i j
 
 namespace RelativeProjSituation
 
-variable (s : RelativeProjSituation.{u, m})
+variable (s : Stacks.AlgebraicGeometry.Space.RelativeProjSituation.{u, m})
 
 /-- **`ψ` on the scheme of `V ×_X P` carries the pulled-back unit of `v^*𝒜` to the unit of the
 twists**: the identification of Stacks 03LU, followed by the pullback along `V ×_X P ⟶ V` of the
 unit of `v^*𝒜` and by `ψ_0`
 (`AlgebraicGeometry.Space.RelativeProjSituation.psiChartSchemeHomOfAdjoint`), is the unit
 `𝒪 ⟶ 𝒪(0)` of the twists on `V ×_X P`. -/
-theorem pullbackUnitIso_inv_comp_psiChartSchemeHomOfAdjoint
-    (V : BigFppfOver s.site s.base s.containsBase) (v : yoneda.obj V ⟶ s.space.obj) :
-    type_of% (pullbackUnitIso_inv_comp_pullbackAdjointPsi (s.shrink.pointAlgebra V v)
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pullbackUnitIso_inv_comp_psiChartSchemeHomOfAdjoint
+    (V : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase) (v : yoneda.obj V ⟶ s.space.obj) :
+    type_of% (Stacks.AlgebraicGeometry.Space.pullbackUnitIso_inv_comp_pullbackAdjointPsi (s.shrink.pointAlgebra V v)
       (s.toRelativeProj V v) (s.fibreToBase V v) (s.fibreToBase_eq V v)) :=
-  pullbackUnitIso_inv_comp_pullbackAdjointPsi (s.shrink.pointAlgebra V v) (s.toRelativeProj V v)
+  Stacks.AlgebraicGeometry.Space.pullbackUnitIso_inv_comp_pullbackAdjointPsi (s.shrink.pointAlgebra V v) (s.toRelativeProj V v)
     (s.fibreToBase V v) (s.fibreToBase_eq V v)
 
 /-- `RelativeProjSituation.pullbackTensorIso_inv_comp_psiChartSchemeHomOfAdjoint`
 with the tensor product of `ψ_i` and `ψ_j` spelled through the tensor product of sheaves of
 modules on the Zariski ringed site of the scheme of `V ×_X P`. -/
-theorem pullbackTensorIso_inv_comp_psiChartSchemeHomOfAdjoint_zariskiRingedSite
-    (V : BigFppfOver s.site s.base s.containsBase) (v : yoneda.obj V ⟶ s.space.obj) (i j : ℕ) :
-    type_of% (pullbackTensorIso_inv_comp_pullbackAdjointPsi_zariskiRingedSite
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pullbackTensorIso_inv_comp_psiChartSchemeHomOfAdjoint_zariskiRingedSite
+    (V : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase) (v : yoneda.obj V ⟶ s.space.obj) (i j : ℕ) :
+    type_of% (Stacks.AlgebraicGeometry.Space.pullbackTensorIso_inv_comp_pullbackAdjointPsi_zariskiRingedSite
       (s.shrink.pointAlgebra V v) (s.toRelativeProj V v) (s.fibreToBase V v)
       (s.fibreToBase_eq V v) i j) :=
-  pullbackTensorIso_inv_comp_pullbackAdjointPsi_zariskiRingedSite (s.shrink.pointAlgebra V v)
+  Stacks.AlgebraicGeometry.Space.pullbackTensorIso_inv_comp_pullbackAdjointPsi_zariskiRingedSite (s.shrink.pointAlgebra V v)
     (s.toRelativeProj V v) (s.fibreToBase V v) (s.fibreToBase_eq V v) i j
 
 /-- `AlgebraicGeometry.Space.RelativeProjSituation.psiChartSchemeHomOfAdjoint` is
 `AlgebraicGeometry.Space.pullbackAdjointPsi` at the point, by definition. -/
-theorem psiChartSchemeHomOfAdjoint_eq (V : BigFppfOver s.site s.base s.containsBase)
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.psiChartSchemeHomOfAdjoint_eq (V : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase)
     (v : yoneda.obj V ⟶ s.space.obj) (n : ℕ) :
     s.psiChartSchemeHomOfAdjoint V v n =
-      pullbackAdjointPsi (s.shrink.pointAlgebra V v) (s.toRelativeProj V v) (s.fibreToBase V v)
+      Stacks.AlgebraicGeometry.Space.pullbackAdjointPsi (s.shrink.pointAlgebra V v) (s.toRelativeProj V v) (s.fibreToBase V v)
         (s.fibreToBase_eq V v) n :=
   rfl
 
@@ -293,166 +293,166 @@ section ChartScheme
 attribute [local irreducible] CategoryTheory.yoneda
 
 /- The sheafification instances of the small étale site at the universe of the modules. -/
-attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
+attribute [local instance 5000] Stacks.AlgebraicGeometry.Space.SmallEtale.instHasSheafify Stacks.AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 section Aux
 
 /- The statements below spell the proof that the presentation's space is algebraic as a variable
 `hX` in the projections of `Px`, so that they can be matched with statements whose elaboration
 abstracted that proof into an auxiliary lemma. -/
-variable {hX : IsAlgebraicSpace s.site s.base s.containsBase s.space.obj}
-  (Px : Presentation s.site s.base s.containsBase s.space.obj s.space.property)
+variable {hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace s.site s.base s.containsBase s.space.obj}
+  (Px : Stacks.AlgebraicGeometry.Space.Presentation s.site s.base s.containsBase s.space.obj s.space.property)
 
 /-! The factors of the quasi-coherent statements, read in the scheme-level spelling. -/
 
 /- The tensor product of sheaves of modules is compared through its arguments only. -/
 attribute [local irreducible] Stacks.SheafOfModules.Tensor.sheafTensor
 
-private theorem quasicoherentTensorHom_psiChartSchemeHomOfAdjoint_hom_eq (i j : ℕ) :
-    (quasicoherentTensorHom s.site s.base s.containsBase
+private theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.quasicoherentTensorHom_psiChartSchemeHomOfAdjoint_hom_eq (i j : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.quasicoherentTensorHom s.site s.base s.containsBase
         (s.relativeProjPoints.fibre
-            (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-            (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+            (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+            (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
         (ObjectProperty.homMk (s.psiChartSchemeHomOfAdjoint
-            (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-            (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) i) :
-          quasicoherentPullbackObj s.site s.base s.containsBase (s.relativeProjPoints.fibreHom
-              (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-                  (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
-              (presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent (i : ℤ)) ⟶
-            s.twistPieceQcoh (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-                (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) (i : ℤ))
+            (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+            (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) i) :
+          Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj s.site s.base s.containsBase (s.relativeProjPoints.fibreHom
+              (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+                  (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+              (Stacks.AlgebraicGeometry.Space.presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent (i : ℤ)) ⟶
+            s.twistPieceQcoh (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+                (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) (i : ℤ))
         (ObjectProperty.homMk (s.psiChartSchemeHomOfAdjoint
-            (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-            (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) j) :
-          quasicoherentPullbackObj s.site s.base s.containsBase (s.relativeProjPoints.fibreHom
-              (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-                  (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
-              (presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent (j : ℤ)) ⟶
-            s.twistPieceQcoh (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-                (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)
+            (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+            (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) j) :
+          Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj s.site s.base s.containsBase (s.relativeProjPoints.fibreHom
+              (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+                  (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+              (Stacks.AlgebraicGeometry.Space.presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent (j : ℤ)) ⟶
+            s.twistPieceQcoh (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+                (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)
                 (j : ℤ))).hom =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((BigFppfOver.toScheme s.site s.base s.containsBase).obj
+        (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).obj
           (s.relativeProjPoints.fibre
-              (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX
-              Px))).zariskiRingedSite.toRingedTopos.O).map
-          (pullbackAdjointPsi (s.shrink.pointAlgebra
-              (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
-          (s.toRelativeProj (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
-              (s.fibreToBase (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
-          (s.fibreToBase_eq (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)) i)).app
+              (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX
+              Px)))).toRingedTopos.O).map
+          (Stacks.AlgebraicGeometry.Space.pullbackAdjointPsi (s.shrink.pointAlgebra
+              (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+          (s.toRelativeProj (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+              (s.fibreToBase (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+          (s.fibreToBase_eq (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)) i)).app
           ((Scheme.Modules.pullback (s.fibreToBase
-              (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))).obj
+              (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))).obj
               ((s.shrink.pointAlgebra
-              (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)).piece
+              (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)).piece
               (j : ℤ))) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((BigFppfOver.toScheme s.site s.base s.containsBase).obj
+        (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).obj
           (s.relativeProjPoints.fibre
-              (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX
-              Px))).zariskiRingedSite.toRingedTopos.O).obj
+              (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX
+              Px)))).toRingedTopos.O).obj
           ((Scheme.Modules.pullback (s.toRelativeProj
-              (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))).obj
+              (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))).obj
             ((Tag07ZGTwist.twistAlgebra (s.shrink.pointAlgebra
-                (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-                (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))).piece
+                (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+                (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))).piece
                 (i : ℤ)))).map
-          (pullbackAdjointPsi (s.shrink.pointAlgebra
-              (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
-          (s.toRelativeProj (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
-              (s.fibreToBase (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
-          (s.fibreToBase_eq (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)) j) := by
-  refine (ObjectProperty.homMk_hom _).trans (map_app_comp_obj_map_homMk_hom_eq _ _ _ ?_)
-  exact map_app_comp_obj_map_congr _ (s.psiChartSchemeHomOfAdjoint_eq
-    (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-    (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) i)
+          (Stacks.AlgebraicGeometry.Space.pullbackAdjointPsi (s.shrink.pointAlgebra
+              (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+          (s.toRelativeProj (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+              (s.fibreToBase (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+          (s.fibreToBase_eq (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)) j) := by
+  refine (ObjectProperty.homMk_hom _).trans (Stacks.AlgebraicGeometry.Space.map_app_comp_obj_map_homMk_hom_eq _ _ _ ?_)
+  exact Stacks.AlgebraicGeometry.Space.map_app_comp_obj_map_congr _ (s.psiChartSchemeHomOfAdjoint_eq
+    (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+    (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) i)
     (s.psiChartSchemeHomOfAdjoint_eq
-        (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-        (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) j)
+        (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+        (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) j)
 
-private theorem psiChartSchemeMulCompat_aux (i j : ℕ) :
-    ((quasicoherentPullbackTensorIso s.site s.base s.containsBase
+private theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.psiChartSchemeMulCompat_aux (i j : ℕ) :
+    ((Stacks.AlgebraicGeometry.Space.quasicoherentPullbackTensorIso s.site s.base s.containsBase
         (s.relativeProjPoints.fibreHom
-            (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-            (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
-        (presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent (i : ℤ))
-        (presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent (j : ℤ))).inv ≫
-      quasicoherentPullbackMap s.site s.base s.containsBase
+            (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+            (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+        (Stacks.AlgebraicGeometry.Space.presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent (i : ℤ))
+        (Stacks.AlgebraicGeometry.Space.presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent (j : ℤ))).inv ≫
+      Stacks.AlgebraicGeometry.Space.quasicoherentPullbackMap s.site s.base s.containsBase
         (s.relativeProjPoints.fibreHom
-            (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-            (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
-        (ObjectProperty.homMk (SheafOfModules.GradedAlgebra.mulSheaf
-            (zariskiReading (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (etalePointAlgebra s.shrink.algebra
-                  (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-                  (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)))
+            (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+            (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+        (ObjectProperty.homMk (Stacks.SheafOfModules.GradedAlgebra.mulSheaf
+            (Stacks.AlgebraicGeometry.Space.zariskiReading (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (Stacks.AlgebraicGeometry.Space.etalePointAlgebra s.shrink.algebra
+                  (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+                  (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)))
             (i : ℤ) (j : ℤ)) :
-          quasicoherentTensorObj s.site s.base s.containsBase
-              (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent (i : ℤ))
-              (presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent (j : ℤ)) ⟶
-            presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent
+          Stacks.AlgebraicGeometry.Space.quasicoherentTensorObj s.site s.base s.containsBase
+              (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (Stacks.AlgebraicGeometry.Space.presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent (i : ℤ))
+              (Stacks.AlgebraicGeometry.Space.presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent (j : ℤ)) ⟶
+            Stacks.AlgebraicGeometry.Space.presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent
               ((i : ℤ) + (j : ℤ)))) ≫
       (ObjectProperty.homMk (s.psiChartSchemeHomOfAdjoint
-          (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-          (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)
+          (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+          (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)
           (i + j)) :
-        quasicoherentPullbackObj s.site s.base s.containsBase
+        Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj s.site s.base s.containsBase
             (s.relativeProjPoints.fibreHom
-                (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-                (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
-            (presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent
+                (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+                (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+            (Stacks.AlgebraicGeometry.Space.presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent
               ((i + j : ℕ) : ℤ)) ⟶
-          s.twistPieceQcoh (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)
+          s.twistPieceQcoh (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)
               ((i + j : ℕ) : ℤ)) =
-      quasicoherentTensorHom s.site s.base s.containsBase
+      Stacks.AlgebraicGeometry.Space.quasicoherentTensorHom s.site s.base s.containsBase
           (s.relativeProjPoints.fibre
-              (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+              (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
           (ObjectProperty.homMk (s.psiChartSchemeHomOfAdjoint
-              (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)
               i) :
-            quasicoherentPullbackObj s.site s.base s.containsBase
+            Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj s.site s.base s.containsBase
                 (s.relativeProjPoints.fibreHom
-                    (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-                    (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
-                (presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent (i : ℤ)) ⟶
-              s.twistPieceQcoh (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-                  (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) (i : ℤ))
+                    (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+                    (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+                (Stacks.AlgebraicGeometry.Space.presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent (i : ℤ)) ⟶
+              s.twistPieceQcoh (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+                  (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) (i : ℤ))
           (ObjectProperty.homMk (s.psiChartSchemeHomOfAdjoint
-              (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-              (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+              (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)
               j) :
-            quasicoherentPullbackObj s.site s.base s.containsBase
+            Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj s.site s.base s.containsBase
                 (s.relativeProjPoints.fibreHom
-                    (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-                    (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
-                (presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent (j : ℤ)) ⟶
-              s.twistPieceQcoh (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-                  (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) (j : ℤ)) ≫
-        s.twistPieceMul (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-            (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) (i : ℤ)
+                    (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+                    (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+                (Stacks.AlgebraicGeometry.Space.presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent (j : ℤ)) ⟶
+              s.twistPieceQcoh (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+                  (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) (j : ℤ)) ≫
+        s.twistPieceMul (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+            (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) (i : ℤ)
             (j : ℤ) := by
-  refine comp_comp_eq_comp_of_hom_eq _ _ _ _ _
+  refine Stacks.AlgebraicGeometry.Space.comp_comp_eq_comp_of_hom_eq _ _ _ _ _
     (s.pullbackTensorIso_inv_comp_psiChartSchemeHomOfAdjoint_zariskiRingedSite
-        (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-      (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)
+        (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+      (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)
       i j)
     ?_ ?_ ?_ ?_ ?_
   · rfl
@@ -461,42 +461,42 @@ private theorem psiChartSchemeMulCompat_aux (i j : ℕ) :
   · exact s.quasicoherentTensorHom_psiChartSchemeHomOfAdjoint_hom_eq Px i j
   · rfl
 
-private theorem psiChartSchemeUnitCompat_aux :
-    ((quasicoherentPullbackUnitIso s.site s.base s.containsBase
+private theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.psiChartSchemeUnitCompat_aux :
+    ((Stacks.AlgebraicGeometry.Space.quasicoherentPullbackUnitIso s.site s.base s.containsBase
         (s.relativeProjPoints.fibreHom
-            (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-            (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))).inv ≫
-      quasicoherentPullbackMap s.site s.base s.containsBase
+            (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+            (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))).inv ≫
+      Stacks.AlgebraicGeometry.Space.quasicoherentPullbackMap s.site s.base s.containsBase
         (s.relativeProjPoints.fibreHom
-            (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-            (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
-        (ObjectProperty.homMk (SheafOfModules.GradedAlgebra.oneHom
-          (zariskiReading (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-            (etalePointAlgebra s.shrink.algebra
-                (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-                (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)))) :
-          quasicoherentUnitObj s.site s.base s.containsBase
-              (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px) ⟶
-            presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent 0)) ≫
+            (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+            (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+        (ObjectProperty.homMk (Stacks.SheafOfModules.GradedAlgebra.oneHom
+          (Stacks.AlgebraicGeometry.Space.zariskiReading (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+            (Stacks.AlgebraicGeometry.Space.etalePointAlgebra s.shrink.algebra
+                (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+                (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)))) :
+          Stacks.AlgebraicGeometry.Space.quasicoherentUnitObj s.site s.base s.containsBase
+              (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px) ⟶
+            Stacks.AlgebraicGeometry.Space.presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent 0)) ≫
       (ObjectProperty.homMk (s.psiChartSchemeHomOfAdjoint
-          (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-          (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)
+          (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+          (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)
           0) :
-          quasicoherentPullbackObj s.site s.base s.containsBase
+          Stacks.AlgebraicGeometry.Space.quasicoherentPullbackObj s.site s.base s.containsBase
               (s.relativeProjPoints.fibreHom
-                  (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-                  (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
-              (presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent
+                  (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+                  (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+              (Stacks.AlgebraicGeometry.Space.presentationPointPieceQcoh Px s.shrink.algebra s.shrink.isQuasicoherent
                 ((0 : ℕ) : ℤ)) ⟶
-            s.twistPieceQcoh (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-                (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)
+            s.twistPieceQcoh (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+                (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px)
                 ((0 : ℕ) : ℤ)) =
-      s.twistPieceUnit (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-          (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) := by
-  refine comp_comp_eq_of_hom_eq _ _ _ _
+      s.twistPieceUnit (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+          (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px) := by
+  refine Stacks.AlgebraicGeometry.Space.comp_comp_eq_of_hom_eq _ _ _ _
     (s.pullbackUnitIso_inv_comp_psiChartSchemeHomOfAdjoint
-        (@Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
-      (@Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
+        (@Stacks.AlgebraicGeometry.Space.Presentation.U s.site s.base s.containsBase s.space.obj hX Px)
+      (@Stacks.AlgebraicGeometry.Space.Presentation.toSpace s.site s.base s.containsBase s.space.obj hX Px))
     ?_ ?_ ?_ ?_
   · rfl
   · rfl
@@ -505,35 +505,35 @@ private theorem psiChartSchemeUnitCompat_aux :
 
 end Aux
 
-variable (Px : Presentation s.site s.base s.containsBase s.space.obj s.space.property)
+variable (Px : Stacks.AlgebraicGeometry.Space.Presentation s.site s.base s.containsBase s.space.obj s.space.property)
 
 /-- **`ψ` of Tag 01NR on the scheme of `U ×_X P` is multiplicative, as morphisms of quasi-coherent
 modules** (for the atlas `u : U ⟶ X` of a presentation): for the Zariski readings `Z_n` of
 `u^*𝒜_n`, the inverse comparison of Stacks 01CD along `π_U : U ×_X P ⟶ U`, followed by the pullback
 of the multiplication `Z_i ⊗ Z_j ⟶ Z_{i+j}` of the Zariski reading of `u^*𝒜` and by `ψ_{i+j}`, is
 `ψ_i ⊗ ψ_j` followed by the multiplication of the twists. -/
-theorem psiChartSchemeMulCompat (i j : ℕ) : s.PsiChartSchemeMulCompat Px i j := by
-  unfold PsiChartSchemeMulCompat
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.psiChartSchemeMulCompat (i j : ℕ) : s.PsiChartSchemeMulCompat Px i j := by
+  unfold Stacks.AlgebraicGeometry.Space.RelativeProjSituation.PsiChartSchemeMulCompat
   exact s.psiChartSchemeMulCompat_aux Px i j
 
 /-- **`ψ` of Tag 01NR on the scheme of `U ×_X P` is unital, as morphisms of quasi-coherent
 modules** (for the atlas `u : U ⟶ X` of a presentation): the identification `𝒪 ≅ π_U^*𝒪_U` of
 Stacks 03LU, followed by the pullback along `π_U : U ×_X P ⟶ U` of the unit `𝒪_U ⟶ Z_0` of the
 Zariski reading of `u^*𝒜` and by `ψ_0`, is the unit of the twists. -/
-theorem psiChartSchemeUnitCompat : s.PsiChartSchemeUnitCompat Px := by
-  unfold PsiChartSchemeUnitCompat
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.psiChartSchemeUnitCompat : s.PsiChartSchemeUnitCompat Px := by
+  unfold Stacks.AlgebraicGeometry.Space.RelativeProjSituation.PsiChartSchemeUnitCompat
   exact s.psiChartSchemeUnitCompat_aux Px
 
 section Psi
 
 open MonoidalCategory
 
-attribute [local instance] modulesMonoidalCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulesMonoidalCategory
 
 /-- **`ψ : π^*𝒜 ⟶ ⨁_{n ≥ 0} 𝒪_P(n)` of Stacks 084D is multiplicative**:
 `π^*𝒜_i ⊗ π^*𝒜_j ≅ π^*(𝒜_i ⊗ 𝒜_j) ⟶ π^*𝒜_{i+j}` followed by `ψ_{i+j}` is `ψ_i ⊗ ψ_j` followed
 by the multiplication `𝒪_P(i) ⊗ 𝒪_P(j) ⟶ 𝒪_P(i + j)` of the twists. -/
-theorem psiSourceMul_comp_psiTwistHom (i j : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.psiSourceMul_comp_psiTwistHom (i j : ℕ) :
     s.psiSourceMul (i : ℤ) (j : ℤ) ≫ s.psiTwistHom Px (i + j) =
       (s.psiTwistHom Px i ⊗ₘ s.psiTwistHom Px j) ≫ s.twistAlgebraMul Px (i : ℤ) (j : ℤ) :=
   s.psiSourceMul_comp_psiTwistHom_of_psiChartSchemeMulCompat Px i j
@@ -541,7 +541,7 @@ theorem psiSourceMul_comp_psiTwistHom (i j : ℕ) :
 
 /-- **`ψ : π^*𝒜 ⟶ ⨁_{n ≥ 0} 𝒪_P(n)` of Stacks 084D is unital**: `𝒪_P ≅ π^*𝒪_X ⟶ π^*𝒜_0`
 followed by `ψ_0` is the unit `𝒪_P ⟶ 𝒪_P(0)` of the twists. -/
-theorem psiSourceUnit_comp_psiTwistHom :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.psiSourceUnit_comp_psiTwistHom :
     s.psiSourceUnit ≫ s.psiTwistHom Px 0 = s.twistAlgebraUnit Px :=
   s.psiSourceUnit_comp_psiTwistHom_of_psiChartSchemeUnitCompat Px (s.psiChartSchemeUnitCompat Px)
 

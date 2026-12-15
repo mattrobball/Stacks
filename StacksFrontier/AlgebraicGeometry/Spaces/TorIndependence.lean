@@ -28,17 +28,19 @@ definition without choosing maps using an additional existence theorem.
 * [Stacks Project, Tag 08IP](https://stacks.math.columbia.edu/tag/08IP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A map of étale local rings is induced by a morphism if it commutes with
 the germ maps for compatible diagrams of étale scheme charts. -/
-public def IsEtaleLocalRingMap {B : BigFppfSite.{u}} {S : Scheme.{u}}
+public def IsEtaleLocalRingMap {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {F H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ H) (x : GeometricPoint B S hS F)
     (φ : etaleLocalRing B S hS H (geometricPointMap f x) →+*
@@ -48,14 +50,14 @@ public def IsEtaleLocalRingMap {B : BigFppfSite.{u}} {S : Scheme.{u}}
     (g : U.chart.obj.left ⟶ V.chart.obj.left),
     U.chart.obj.hom ≫ f = yoneda.map g ≫ V.chart.obj.hom → U.point ≫ g = V.point →
     (etaleLocalRingGerm B S hS F x (Opposite.op U)).comp
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom) =
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom) =
     φ.comp (etaleLocalRingGerm B S hS H (geometricPointMap f x) (Opposite.op V))
 
 /-- **Stacks 08IP.** Two algebraic spaces are Tor independent over a base when the geometric
 étale local rings at every compatible pair of points are Tor independent
 for the homomorphisms induced on germs by their structure morphisms. -/
 @[stacks 08IP]
-public def TorIndependent {B : BigFppfSite.{u}} {S : Scheme.{u}}
+public def TorIndependent {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (_hF : IsAlgebraicSpace B S hS F) (_hG : IsAlgebraicSpace B S hS G)
     (_hH : IsAlgebraicSpace B S hS H)
@@ -77,3 +79,4 @@ public def TorIndependent {B : BigFppfSite.{u}} {S : Scheme.{u}}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

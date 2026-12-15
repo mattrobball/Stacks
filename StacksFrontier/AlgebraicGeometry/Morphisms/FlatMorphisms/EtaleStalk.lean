@@ -36,6 +36,7 @@ descends along any flat ring map.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- For a weakly étale algebra `A → B`, a `B`-module is flat over `A` if and only if it is flat
@@ -48,13 +49,14 @@ theorem Module.flat_iff_of_weaklyEtale (A B : Type*) [CommRing A] [CommRing B] [
     fun _ ↦ Module.Flat.trans A B M⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S T : Scheme.{u}} (f : T ⟶ S)
+variable {S T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S)
 
 /-- Let `f : T ⟶ S` be weakly étale and `t : T`. A module over `𝒪_{T,t}` is flat over
 `𝒪_{S,f(t)}`, acting through the map of local rings, if and only if it is flat over
 `𝒪_{T,t}`. -/
-theorem flat_stalk_iff_of_weaklyEtale [WeaklyEtale f] (t : T) (M : Type*) [AddCommGroup M]
+theorem flat_stalk_iff_of_weaklyEtale [AlgebraicGeometry.WeaklyEtale f] (t : T) (M : Type*) [AddCommGroup M]
     [Module (T.presheaf.stalk t) M] :
     letI : Module (S.presheaf.stalk (f t)) M := Module.compHom M (f.stalkMap t).hom
     Module.Flat (S.presheaf.stalk (f t)) M ↔ Module.Flat (T.presheaf.stalk t) M := by
@@ -70,10 +72,11 @@ theorem flat_stalk_iff_of_weaklyEtale [WeaklyEtale f] (t : T) (M : Type*) [AddCo
 flat over `𝒪_{S,f(t)}`, acting through the map of local rings, if and only if it is flat over
 `𝒪_{T,t}`. -/
 @[stacks 05BA]
-theorem flat_stalk_iff_of_etale [Etale f] (t : T) (M : Type*) [AddCommGroup M]
+theorem flat_stalk_iff_of_etale [AlgebraicGeometry.Etale f] (t : T) (M : Type*) [AddCommGroup M]
     [Module (T.presheaf.stalk t) M] :
     letI : Module (S.presheaf.stalk (f t)) M := Module.compHom M (f.stalkMap t).hom
     Module.Flat (S.presheaf.stalk (f t)) M ↔ Module.Flat (T.presheaf.stalk t) M :=
   flat_stalk_iff_of_weaklyEtale f t M
 
 end AlgebraicGeometry
+end Stacks

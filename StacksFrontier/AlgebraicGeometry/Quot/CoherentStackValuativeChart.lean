@@ -111,6 +111,7 @@ when the two are in one tree the import should replace the copy.
 * [Stacks Project, Tag 0DLR](https://stacks.math.columbia.edu/tag/0DLR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped nonZeroDivisors
@@ -284,3 +285,4 @@ example (R : Type u) [CommRing R] [IsDomain R] [ValuationRing R] :
 end StacksDraft.CoherentGenericFibre
 
 end
+end Stacks

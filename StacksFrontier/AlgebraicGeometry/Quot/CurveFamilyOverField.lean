@@ -32,13 +32,15 @@ the point `x₀ : Spec k ⟶ Curves` classifying `X`.
 * [Stacks Project, Tag 0D4Z](https://stacks.math.columbia.edu/tag/0D4Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section
 
@@ -48,9 +50,9 @@ variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 fppf site of the integers which is flat, proper and locally of finite presentation, and whose
 source has dimension at most one, is a family of curves ([Stacks, Tag 0D4Z]). -/
 def curveFamilyOfProperFlatMorphism {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
     CurveFamily B hZ :=
   curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp
@@ -59,11 +61,11 @@ def curveFamilyOfProperFlatMorphism {T U : BigFppfOver B integerBase hZ} (g : T 
     ((Space.isQuasiSeparated_yoneda_map_iff B integerBase hZ g).2 inferInstance) hdim
 
 /-- A scheme of the site, as a scheme over the integers. -/
-abbrev integerSiteObject {T : Scheme.{u}} (hT : B.Contains T) : BigFppfOver B integerBase hZ :=
+abbrev integerSiteObject {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) : BigFppfOver B integerBase hZ :=
   (schemeOverIntegers B).obj (B.obj hT)
 
 /-- A morphism of schemes of the site, as a morphism of schemes over the integers. -/
-abbrev integerSiteMap {T T' : Scheme.{u}} (hT : B.Contains T) (hT' : B.Contains T')
+abbrev integerSiteMap {T T' : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hT' : B.Contains T')
     (f : T ⟶ T') : integerSiteObject B hZ hT ⟶ integerSiteObject B hZ hT' :=
   (schemeOverIntegers B).map (ObjectProperty.homMk f)
 
@@ -72,13 +74,14 @@ end
 /-- **The family of curves of a proper scheme `X` of dimension at most one over a field `k`**: its
 structure morphism `X ⟶ Spec k`, in a big fppf site containing `Spec k`. This is the point
 `x₀ : Spec k ⟶ Curves` classifying `X`. -/
-def curveFamilyOfScheme {k : Type u} [Field k] (X : Over (Spec (.of k))) [IsProper X.hom]
-    (B : BigFppfSite.{u}) (hZ : B.Contains integerBase) (hk : B.Contains (Spec (.of k)))
+def curveFamilyOfScheme {k : Type u} [Field k] (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
+    (B : BigFppfSite.{u}) (hZ : B.Contains integerBase) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
     (hdim : topologicalKrullDim X.left ≤ 1) : CurveFamily B hZ :=
   curveFamilyOfProperFlatMorphism B hZ
     (integerSiteMap B hZ (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hk) hk X.hom)
-    (inferInstance : Flat X.hom) ‹_› (inferInstance : LocallyOfFinitePresentation X.hom) hdim
+    (inferInstance : AlgebraicGeometry.Flat X.hom) ‹_› (inferInstance : AlgebraicGeometry.LocallyOfFinitePresentation X.hom) hdim
 
 end AlgebraicGeometry
 
 end
+end Stacks

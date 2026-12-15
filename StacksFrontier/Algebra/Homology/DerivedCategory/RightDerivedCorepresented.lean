@@ -171,7 +171,7 @@ end Complexes
 
 section Derived
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 variable [HasDerivedCategory.{w} A] [HasDerivedCategory.{w'} AddCommGrpCat.{v}]
   (R : DerivedCategory A ⥤ DerivedCategory AddCommGrpCat.{v})

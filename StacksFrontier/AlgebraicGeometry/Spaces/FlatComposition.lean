@@ -48,15 +48,17 @@ same chart-level lemma family; this file is its composition counterpart.
 * [Stacks Project, Tag 04R3](https://stacks.math.columbia.edu/tag/04R3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03MN.** A composition of flat morphisms of algebraic spaces over `S` is flat. -/
 @[stacks 03MN]
@@ -67,7 +69,7 @@ theorem isFlat_comp
     (f : F ⟶ G) (g : G ⟶ H)
     (hf : IsFlat B S hS f) (hg : IsFlat B S hS g) :
     IsFlat B S hS (f ≫ g) :=
-  holdsOnEveryEtaleChart_comp B S hS (@Flat.{u} : MorphismProperty Scheme.{u})
+  holdsOnEveryEtaleChart_comp B S hS (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     Flat.isEtaleLocalOnSourceAndTarget hF hG hH f g hf hg
 
 /-- **An étale chart of an algebraic space followed by a flat morphism is flat.** An étale
@@ -78,7 +80,7 @@ theorem isFlat_comp_of_etale_chart
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     {T : BigFppfOver B S hS} (e : yoneda.obj T ⟶ F)
     (he : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf e)
     (a : F ⟶ G) (ha : IsFlat B S hS a) : IsFlat B S hS (e ≫ a) :=
   isFlat_comp B S hS (isAlgebraicSpace_yoneda B S hS T) hF hG e a
@@ -96,3 +98,4 @@ instance isFlat_isStableUnderComposition :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

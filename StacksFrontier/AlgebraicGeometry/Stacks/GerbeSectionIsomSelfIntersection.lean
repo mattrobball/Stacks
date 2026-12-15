@@ -99,18 +99,20 @@ Stacks 06QG, not the statement of a tag.
 * [Stacks Project, Tag 06QG](https://stacks.math.columbia.edu/tag/06QG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
@@ -216,7 +218,7 @@ noncomputable def isomToRelation (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶
       (SelfIntersection.relation B S hS (algebraicSpaceStack.{u, w} B S hS Z hZ).val
         𝒳.val x.hom.hom).val where
   toFunctor :=
-    TwoFibreProductOver.lift (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p
+    CategoryTheory.TwoFibreProductOver.lift (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p
       (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p 𝒳.val.val.p
       x.hom.hom.toFunctor x.hom.hom.toFunctor
       (fibredCategory B S hS (isomSpaceOverSpace B S hS Z hZ x x)).val.p
@@ -224,7 +226,7 @@ noncomputable def isomToRelation (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶
       (isomProjFunctor_comp_p B S hS Z hZ x) (isomProjFunctor_comp_p B S hS Z hZ x)
       (isomTautologicalIso B S hS Z hZ x)
       (fun P => (isomObjSection B S hS Z hZ x P).2.val.property)
-  w := TwoFibreProductOver.lift_comp_structureFunctor ..
+  w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor ..
 
 /-- The comparison preserves the base of an object. -/
 @[simp] lemma isomToRelation_obj_base (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳)
@@ -315,8 +317,8 @@ lemma isomToRelation_hom_fst (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ �
       (isomToRelation B S hS Z hZ x).toFunctor.obj Q) :
     (isomObjSection B S hS Z hZ x P).1 =
       Z.map m.a.base.op (isomObjSection B S hS Z hZ x Q).1 :=
-  PresheafOfCategories.elementOf_eq_map (P := Z) rfl rfl m.a.base m.a
-    (PresheafOfCategories.isHomLift_base m.a)
+  CategoryTheory.PresheafOfCategories.elementOf_eq_map (P := Z) rfl rfl m.a.base m.a
+    (CategoryTheory.PresheafOfCategories.isHomLift_base m.a)
 
 /-- The two components of a morphism out of the image of the comparison lie over the same
 morphism of the site, since both lie over its base morphism. -/
@@ -342,7 +344,7 @@ lemma isomToRelation_hom_a (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳)
     m.a = spacePointHom.{u, w} B S hS Z hZ m.a.base.op
       (isomObjSection B S hS Z hZ x Q).1 (isomObjSection B S hS Z hZ x P).1
       (isomToRelation_hom_fst B S hS Z hZ x m) :=
-  PresheafOfCategories.elements_hom_ext _ _ rfl
+  CategoryTheory.PresheafOfCategories.elements_hom_ext _ _ rfl
 
 /-- The second component of a morphism out of the image of the comparison is *the* morphism of
 the category of elements of `Z` over the base of its first component. -/
@@ -353,15 +355,15 @@ lemma isomToRelation_hom_b (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳)
     m.b = spacePointHom.{u, w} B S hS Z hZ m.a.base.op
       (isomObjSection B S hS Z hZ x Q).1 (isomObjSection B S hS Z hZ x P).1
       (isomToRelation_hom_fst B S hS Z hZ x m) :=
-  PresheafOfCategories.elements_hom_ext _ _ (isomToRelation_hom_b_base B S hS Z hZ x m)
+  CategoryTheory.PresheafOfCategories.elements_hom_ext _ _ (isomToRelation_hom_b_base B S hS Z hZ x m)
 
 /-- **The comparison is faithful.** A morphism of the category of elements of `Isom_𝒳(x, x)` is
 determined by its base, and the comparison keeps the base. -/
 instance isomToRelation_faithful (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) :
     (isomToRelation B S hS Z hZ x).toFunctor.Faithful where
   map_injective {_ _} f g h :=
-    PresheafOfCategories.elements_hom_ext f g
-      (congrArg TwoFibreProductOver.Hom.hbase h)
+    CategoryTheory.PresheafOfCategories.elements_hom_ext f g
+      (congrArg CategoryTheory.TwoFibreProductOver.Hom.hbase h)
 
 /-- **The comparison is full.** A morphism `(z, z, φ) ⟶ (z', z', φ')` of the self-intersection
 has both components equal to the morphism of the category of elements of `Z` over its base, and
@@ -381,9 +383,9 @@ instance isomToRelation_full (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ �
         (isomToRelation_hom_fst B S hS Z hZ x m)
         (isomObjSection B S hS Z hZ x P).2.val (isomObjSection B S hS Z hZ x P).2.property hw.symm
     refine ⟨{ base := (m.a.base : P.base ⟶ Q.base), fiber := Discrete.eqToHom hsec }, ?_⟩
-    refine TwoFibreProductOver.Hom.ext'
-      (PresheafOfCategories.elements_hom_ext _ _ ?_)
-      (PresheafOfCategories.elements_hom_ext _ _ ?_)
+    refine CategoryTheory.TwoFibreProductOver.Hom.ext'
+      (CategoryTheory.PresheafOfCategories.elements_hom_ext _ _ ?_)
+      (CategoryTheory.PresheafOfCategories.elements_hom_ext _ _ ?_)
     · exact rfl
     · exact (isomToRelation_hom_b_base B S hS Z hZ x m).symm
 
@@ -410,14 +412,14 @@ theorem relation_x_eq_y_of_section (x : algebraicSpaceStack.{u, w} B S hS Z hZ �
       ((BasedFunctor.w_obj x.hom.hom a).trans h)
   have h1 : (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p.IsHomLift (𝟙 P.base)
       (hx.inv.hom.hom.toNatTrans.app P.x) :=
-    P.hx ▸ CatFiberedInGroupoids.isHomLift_app hx.inv.hom P.x
+    P.hx ▸ CategoryTheory.CatFiberedInGroupoids.isHomLift_app hx.inv.hom P.x
   have h3 : (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p.IsHomLift (𝟙 P.base)
       (hx.hom.hom.hom.toNatTrans.app P.y) :=
-    P.hy ▸ CatFiberedInGroupoids.isHomLift_app hx.hom.hom P.y
+    P.hy ▸ CategoryTheory.CatFiberedInGroupoids.isHomLift_app hx.hom.hom P.y
   have h2 : (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p.IsHomLift (𝟙 P.base)
       (π.hom.hom.toFunctor.map P.iso.hom) := by
     have := P.vertical
-    exact Functor.isHomLift_map_of_comp_eq π.hom.hom.w (𝟙 P.base) P.iso.hom
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq π.hom.hom.w (𝟙 P.base) P.iso.hom
   -- The three vertical morphisms, composed in the fibre of the stack of `Z` over `P.base`.
   let m1 : (Functor.Fiber.mk P.hx :
       (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p.Fiber P.base) ⟶
@@ -428,8 +430,8 @@ theorem relation_x_eq_y_of_section (x : algebraicSpaceStack.{u, w} B S hS Z hZ �
   let m3 : (Functor.Fiber.mk (hπ _ P.hy) :
       (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p.Fiber P.base) ⟶
       Functor.Fiber.mk P.hy := ⟨hx.hom.hom.hom.toNatTrans.app P.y, h3⟩
-  refine PresheafOfCategories.obj_eq_of_elementOf_eq (P := Z) P.hx P.hy ?_
-  refine (PresheafOfCategories.elementOf_eq_map (P := Z) P.hx P.hy (𝟙 P.base)
+  refine CategoryTheory.PresheafOfCategories.obj_eq_of_elementOf_eq (P := Z) P.hx P.hy ?_
+  refine (CategoryTheory.PresheafOfCategories.elementOf_eq_map (P := Z) P.hx P.hy (𝟙 P.base)
     (m1 ≫ m2 ≫ m3).val (m1 ≫ m2 ≫ m3).property).trans ?_
   simp
 
@@ -453,7 +455,7 @@ theorem exists_eq_isomToRelation_obj (x : algebraicSpaceStack.{u, w} B S hS Z hZ
   subst hxa
   refine ⟨⟨_, Discrete.mk ⟨(show Discrete (Z.obj (Opposite.op a.base)) from a.fiber).as,
       ⟨⟨iso.hom, vert⟩, isIso_fiberHom B S hS 𝒳 _⟩⟩⟩,
-    (isomToRelation_obj_eq_mk B S hS Z hZ x _).trans (TwoFibreProductOver.obj_ext ?_)⟩
+    (isomToRelation_obj_eq_mk B S hS Z hZ x _).trans (CategoryTheory.TwoFibreProductOver.obj_ext ?_)⟩
   exact Iso.ext rfl
 
 /-- **The comparison is essentially surjective**, for a section: every object of the
@@ -492,7 +494,7 @@ theorem nonempty_equivalenceOver_relation_isomSpaceOverSpace
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (algebraicSpaceStack.{u, w} B S hS Z hZ).val
         𝒳.val x.hom.hom).val.p
-      (presheafOfCategories (isomSpaceOverSpace B S hS Z hZ x x ⋙ typeToCat)).p) := by
+      (CategoryTheory.presheafOfCategories (isomSpaceOverSpace B S hS Z hZ x x ⋙ typeToCat)).p) := by
   obtain ⟨e⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
     (fibredCategory B S hS (isomSpaceOverSpace B S hS Z hZ x x)).isFiberedInGroupoids
     (SelfIntersection.relation B S hS (algebraicSpaceStack.{u, w} B S hS Z hZ).val
@@ -504,3 +506,4 @@ theorem nonempty_equivalenceOver_relation_isomSpaceOverSpace
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

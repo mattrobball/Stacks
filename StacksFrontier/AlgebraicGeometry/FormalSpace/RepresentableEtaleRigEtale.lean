@@ -29,22 +29,24 @@ identity, then gives rig-étaleness.
 * [Stacks Project, Tag 0AQM](https://stacks.math.columbia.edu/tag/0AQM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The covering of a sheaf by its identity is locally surjective. -/
 theorem isLocallySurjective_sigmaDesc_id (X : FppfSheaf B S hS) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    Sheaf.IsLocallySurjective (Sigma.desc (fun _ : PUnit.{u + 2} ↦ (𝟙 X : X ⟶ X))) := by
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc (fun _ : PUnit.{u + 2} ↦ (𝟙 X : X ⟶ X))) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-  have hsplit : IsSplitEpi (Sigma.desc (fun _ : PUnit.{u + 2} ↦ (𝟙 X : X ⟶ X))) :=
+  have hsplit : IsSplitEpi (Limits.Sigma.desc (fun _ : PUnit.{u + 2} ↦ (𝟙 X : X ⟶ X))) :=
     ⟨⟨Sigma.ι (fun _ : PUnit.{u + 2} ↦ X) PUnit.unit, by simp⟩⟩
   have _ := hsplit
   exact (Sheaf.isLocallySurjective_iff_epi _).mpr inferInstance
@@ -102,3 +104,4 @@ theorem isRigEtale_of_isRepresentableEtale {X Y : FppfSheaf B S hS} (f : X ⟶ Y
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

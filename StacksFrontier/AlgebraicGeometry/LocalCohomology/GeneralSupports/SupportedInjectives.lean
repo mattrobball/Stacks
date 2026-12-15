@@ -43,13 +43,15 @@ interface stays universe-polymorphic.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped DirectSum
 open Stacks.LocalCohomology
 
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 private lemma essentialMono_of_subobject_le
     {C : Type*} [Category C] [HasZeroObject C] [HasPullbacks C]
@@ -113,14 +115,14 @@ limits. -/
 local instance (A : Type u) [CommRing A] (T : Set (PrimeSpectrum A)) :
     PreservesFiniteLimits (supportModuleProperty A T :
       ObjectProperty (ModuleCat.{v} A)).ι :=
-  ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
 
 /-- The inclusion of the full subcategory of `A`-modules supported in `T` preserves finite
 colimits. -/
 local instance (A : Type u) [CommRing A] (T : Set (PrimeSpectrum A)) :
     PreservesFiniteColimits (supportModuleProperty A T :
       ObjectProperty (ModuleCat.{v} A)).ι :=
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
 
 private lemma injective_range_of_idempotent
     {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
@@ -181,3 +183,4 @@ lemma supportedModule_has_ambientInjective_envelope
   exists_injective_supported_envelope.{u, v} T hT X
 
 end Module
+end Stacks

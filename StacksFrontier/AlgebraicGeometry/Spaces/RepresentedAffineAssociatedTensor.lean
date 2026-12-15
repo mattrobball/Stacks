@@ -46,6 +46,7 @@ commute with colimits in `M`, so it is invertible everywhere
 (`Stacks.EilenbergWatts.isIso_app_of_isIso_app_unit`).
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -53,14 +54,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- The tensor product of `𝒪`-modules on the small étale site of `yoneda.obj U`, the bifunctor
 the derived tensor product of the space is built from. -/
@@ -104,7 +106,7 @@ attribute [local instance] AlgebraicGeometry.Space.faithful_representedAffineAss
 /-- The counit `Γ(𝓜)^~ ⟶ 𝓜` is invertible at a quasi-coherent `𝓜`. -/
 theorem isIso_representedAffineAssociatedAdjunction_counit_app_tensor
     (M : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     IsIso ((representedAffineAssociatedAdjunction B S hS U).counit.app M) :=
   (representedAffineAssociatedAdjunction B S hS U).isIso_counit_app_of_iso
     ((ObjectProperty.ι _).mapIso
@@ -306,7 +308,7 @@ theorem representedAffineTensorSectionsMap_naturality
 
 /-- The natural map `M ⊗_R N ⟶ Γ(M^~ ⊗ N^~)`, `a ⊗ n ↦ H(a)(n)`. -/
 def representedAffineTensorSectionsNatTrans :
-    tensorRight N ⟶ representedAffineTensorSections B S hS U N where
+    MonoidalCategory.tensorRight N ⟶ representedAffineTensorSections B S hS U N where
   app M := representedAffineTensorSectionsMap B S hS U N M
   naturality _ _ f := representedAffineTensorSectionsMap_naturality B S hS U N f
 
@@ -341,7 +343,7 @@ instance isIso_representedAffineTensorSectionsNatTrans_app_unit :
 /-- The comparison `(M ⊗_R N)^~ ⟶ M^~ ⊗ N^~`, adjoint to `a ⊗ n ↦ H(a)(n)` through the
 counit at the quasi-coherent module `M^~ ⊗ N^~`. -/
 def representedAffineAssociatedTensorHom :
-    tensorRight N ⋙ representedAffineAssociated B S hS U ⟶
+    MonoidalCategory.tensorRight N ⋙ representedAffineAssociated B S hS U ⟶
       representedAffineAssociated B S hS U ⋙
         (representedAffineTensor B S hS U).flip.obj
           ((representedAffineAssociated B S hS U).obj N) where
@@ -362,8 +364,8 @@ def representedAffineAssociatedTensorHom :
 /-- The tensor product `M^~ ⊗ N^~` of two associated modules is quasi-coherent. -/
 theorem isQuasicoherentOnSite_representedAffineTensor_obj
     (M : ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
-    (((representedAffineTensor B S hS U).obj ((representedAffineAssociated B S hS U).obj M)).obj
-      ((representedAffineAssociated B S hS U).obj N)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (((representedAffineTensor B S hS U).obj ((representedAffineAssociated B S hS U).obj M)).obj
+      ((representedAffineAssociated B S hS U).obj N))) :=
   Stacks.SheafOfModules.DerivedTensorProduct.isQuasicoherentOnSite_sheafTensor
     (X := smallEtaleRingedSite B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)) _ _
     (isQuasicoherentOnSite_representedAffineAssociated_obj B S hS U M)
@@ -377,7 +379,7 @@ instance isIso_representedAffineAssociatedTensorHom :
     (smallEtaleRingedSite B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)).O
     ((representedAffineAssociated B S hS U).obj N)
   have : PreservesColimitsOfSize.{u, u}
-      (tensorRight N : ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) ⥤ _) :=
+      (MonoidalCategory.tensorRight N : ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) ⥤ _) :=
     preservesColimits_of_natIso (BraidedCategory.tensorLeftIsoTensorRight N)
   have : IsIso ((representedAffineAssociatedTensorHom B S hS U N).app
       (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
@@ -395,7 +397,7 @@ instance isIso_representedAffineAssociatedTensorHom :
 `(M ⊗_R N)^~ ≅ M^~ ⊗_𝒪 N^~` naturally in the `R`-module `M`, on the small étale site of the
 affine algebraic space `yoneda.obj U`. -/
 def representedAffineAssociatedTensorIso :
-    tensorRight N ⋙ representedAffineAssociated B S hS U ≅
+    MonoidalCategory.tensorRight N ⋙ representedAffineAssociated B S hS U ≅
       representedAffineAssociated B S hS U ⋙
         (representedAffineTensor B S hS U).flip.obj
           ((representedAffineAssociated B S hS U).obj N) :=
@@ -464,3 +466,4 @@ end Flat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

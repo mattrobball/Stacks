@@ -36,13 +36,15 @@ localization sequence (Stacks 0EQ7) `β = π^*α₀ + i_*γ`; by the hypothesis 
 * [Stacks Project, Tag 0ERG](https://stacks.math.columbia.edu/tag/0ERG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Divisor
 
@@ -290,3 +292,4 @@ end Divisor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

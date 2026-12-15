@@ -95,10 +95,11 @@ the outer ones in degrees `p - 1` through `p + 1`, so a single degree is not a p
 * [Stacks Project, Tag 02O4](https://stacks.math.columbia.edu/tag/02O4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 open Stacks.Cohomology.AffineBase
 
 universe u
@@ -136,10 +137,10 @@ theorem higherDirectImageIsCoherentOverAffineBase_of_integralIdeals
   have : IsAffine S := hS
   have : IsLocallyNoetherian S := hN
   have : IsProper f := hf
-  have : IsNoetherian X := isNoetherian_of_isProper_of_isAffine f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_of_isAffine f
   exact Stacks.AlgebraicGeometry.CoherentDevissage.property_of_isCoherent X
     (fun G => ∀ q : ℕ,
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj G).IsCoherent)
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj G)))
     (isCoherent_higherDirectImage_terminal f)
     (fun _ hT _ _ _ hP₁ hP₃ => isCoherent_higherDirectImage_X₂_of_shortExact f hT hP₁ hP₃)
     (fun i _ _ I hI q => hideal X S f ‹_› ‹_› ‹_› i ‹_› ‹_› I hI q)
@@ -188,7 +189,7 @@ The scalars are restricted along `f.appTop`, which is the spelling [Stacks, Tag 
 moves the conclusion to a ring base `A` with `S = Spec A`, which is the tag's own. -/
 theorem moduleFinite_cohomology_of_integralIdeals
     (hideal : HigherDirectImageIsCoherentOnIntegralIdeals.{u}) {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [IsAffine S] [IsLocallyNoetherian S] (F : X.Modules) [F.IsCoherent] (i : ℕ) :
+    [IsProper f] [IsAffine S] [IsLocallyNoetherian S] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (i : ℕ) :
     Module.Finite Γ(S, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
       (((moduleGlobalSections X).rightDerived i).obj F)) :=
   forall_isCoherent_rightDerivedPlus_iff_forall_moduleFinite_cohomology.1
@@ -206,7 +207,7 @@ single obligation and names it: coherence of the higher direct images of the dir
 quasi-coherent ideal sheaf on an integral closed subscheme. -/
 theorem forall_moduleFinite_cohomology_iff_integralIdeals :
     (∀ (X S : Scheme.{u}) (f : X ⟶ S), IsProper f → IsAffine S → IsLocallyNoetherian S →
-        ∀ F : X.Modules, F.IsCoherent → ∀ i : ℕ,
+        ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → ∀ i : ℕ,
           Module.Finite Γ(S, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
             (((moduleGlobalSections X).rightDerived i).obj F))) ↔
       HigherDirectImageIsCoherentOnIntegralIdeals.{u} := by
@@ -218,9 +219,10 @@ theorem forall_moduleFinite_cohomology_iff_integralIdeals :
   · have : IsProper f := hf
     have : IsAffine S := hS
     have : IsLocallyNoetherian S := hN
-    have : F.IsCoherent := hF
+    have : (Root.SheafOfModules.IsCoherent F) := hF
     exact moduleFinite_cohomology_of_integralIdeals hideal f F i
 
 end AlgebraicGeometry.ProperCoherenceFrontier
 
 end
+end Stacks

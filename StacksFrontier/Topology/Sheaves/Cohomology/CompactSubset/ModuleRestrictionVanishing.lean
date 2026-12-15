@@ -69,7 +69,7 @@ variable {X : TopCat.{u}}
 of a sheaf of modules and of its underlying abelian sheaf are the same functions. -/
 @[ega "0 12.2.1" "partial", sga "4 V 4.6" "special case"]
 theorem isFlasque_toSheaf_of_injective
-    (R : Sheaf (Opens.grothendieckTopology X) RingCat.{u})
+    (R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u})
     (M : SheafOfModules.{u} R) [Injective M] :
     TopCat.Sheaf.IsFlasque ((SheafOfModules.toSheaf R).obj M) := by
   constructor
@@ -83,7 +83,7 @@ quasi-compact subset with separated points vanishes.** This is the vanishing
 `H^p(Z, M|_Z) = 0` for `p > 0` that [Stacks, Tag 09V5] needs of the fibre of a separated
 morphism of ringed spaces with quasi-compact fibre. -/
 theorem isZero_cohomologyPresheaf_pullback_toSheaf_of_injective
-    (R : Sheaf (Opens.grothendieckTopology X) RingCat.{u})
+    (R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u})
     (M : SheafOfModules.{u} R) [Injective M] {Z : Set X}
     (hZ : IsCompact Z)
     (hSep : ∀ x ∈ Z, ∀ y ∈ Z, x ≠ y →
@@ -93,7 +93,7 @@ theorem isZero_cohomologyPresheaf_pullback_toSheaf_of_injective
       (Stacks.subsetInclusion X Z)).obj
         ((SheafOfModules.toSheaf R).obj M)).cohomologyPresheaf p).obj (op ⊤)) := by
   let : HasDerivedCategory.{u + 1}
-      (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u}) :=
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u}) :=
     HasDerivedCategory.standard _
   let : HasDerivedCategory.{u + 1} AddCommGrpCat.{u} := HasDerivedCategory.standard _
   have := isFlasque_toSheaf_of_injective R M

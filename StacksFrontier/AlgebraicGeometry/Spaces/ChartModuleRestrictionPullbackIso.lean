@@ -137,15 +137,17 @@ registered elsewhere.
 * [Stacks Project, Tag 03LY](https://stacks.math.columbia.edu/tag/03LY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### The presheaf the chart restriction sheafifies is already a sheaf -/
@@ -259,7 +261,7 @@ of modules on a scheme follows from invertibility of its components on a basis. 
 theorem isIso_restrictToChartSchemePullbackComparison_of_forall_isAffineOpen
     (M : Modules.{u, u} B S hS F hF) {U V : SmallEtale B S hS F} (g : V ⟶ U)
     (h : ∀ (O : (chartScheme U).Opens) (O' : (chartScheme V).Opens),
-      IsAffineOpen O → IsAffineOpen O' → O' ≤ chartSchemeMap g ⁻¹ᵁ O →
+      AlgebraicGeometry.IsAffineOpen O → AlgebraicGeometry.IsAffineOpen O' → O' ≤ chartSchemeMap g ⁻¹ᵁ O →
       IsIso ((restrictToChartSchemePullbackComparison B S hS F hF M g).val.app (op O'))) :
     IsIso (restrictToChartSchemePullbackComparison B S hS F hF M g) :=
   Stacks.LeibnizDerivation.isIso_of_isIso_app_basis
@@ -270,3 +272,4 @@ theorem isIso_restrictToChartSchemePullbackComparison_of_forall_isAffineOpen
 end AlgebraicGeometry.Space
 
 end
+end Stacks

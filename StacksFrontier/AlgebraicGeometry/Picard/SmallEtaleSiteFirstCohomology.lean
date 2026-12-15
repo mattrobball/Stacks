@@ -63,18 +63,18 @@ universe t u
 
 namespace Stacks.Picard.SmallEtaleSite
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The abelian group structure on the Picard group of the small étale ringed site of a scheme,
 named because instance search does not find it through the universe constraints of a ringed
 site. -/
 local instance etalePicardGroupAddCommGroup :
-    AddCommGroup (Stacks.SheafOfModules.Picard.PicardGroup (smallEtaleRingedSite B S hS).O.obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O).property) :=
-  Stacks.SheafOfModules.Picard.instAddCommGroupPicardGroup (smallEtaleRingedSite B S hS).O.obj
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O).property
+    AddCommGroup (Stacks.SheafOfModules.Picard.PicardGroup (AlgebraicGeometry.smallEtaleRingedSite B S hS).O.obj
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS).O).property) :=
+  Stacks.SheafOfModules.Picard.instAddCommGroupPicardGroup (AlgebraicGeometry.smallEtaleRingedSite B S hS).O.obj
+    (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS).O).property
 
-variable [HasExt.{t} (Sheaf (smallEtaleRingedSite B S hS).J AddCommGrpCat.{u})]
+variable [HasExt.{t} (Sheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS).J AddCommGrpCat.{u})]
 
 /-- **Stacks Project, Tag 040E, at `τ = étale` on the small site.** For a scheme `S` in a big
 étale site containing it there is a canonical isomorphism of abelian groups
@@ -82,11 +82,11 @@ variable [HasExt.{t} (Sheaf (smallEtaleRingedSite B S hS).J AddCommGrpCat.{u})]
 @[stacks 040E "the identification H¹_étale(S, 𝐆_m) = Pic(𝒪_étale), on the small étale site"]
 def etaleH1UnitsAddEquivPicardGroup :
     Sheaf.H
-        (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (smallEtaleRingedSite B S hS)) 1 ≃+
-      Stacks.SheafOfModules.Picard.PicardGroup (smallEtaleRingedSite B S hS).O.obj
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O).property :=
+        (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS)) 1 ≃+
+      Stacks.SheafOfModules.Picard.PicardGroup (AlgebraicGeometry.smallEtaleRingedSite B S hS).O.obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS).O).property :=
   Stacks.Cohomology.Torsors.Generators.h1UnitsAddEquivPicardGroup'
-    (smallEtaleRingedSite B S hS) (smallEtaleRingedSite_isLocallyRinged B S hS)
+    (AlgebraicGeometry.smallEtaleRingedSite B S hS) (AlgebraicGeometry.smallEtaleRingedSite_isLocallyRinged B S hS)
 
 /-- **Stacks Project, Tag 040E at `τ = étale`, the identification is the canonical one.** Its
 inverse sends the class of an invertible `𝒪_étale`-module to the first cohomology class of its
@@ -94,20 +94,20 @@ torsor of local generators. -/
 @[stacks 040E "the étale identification is normalized on invertible modules"]
 theorem etaleH1UnitsAddEquivPicardGroup_symm_classOf
     (L : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O))
-    (hL : Stacks.SheafOfModules.IsInvertible (smallEtaleRingedSite B S hS).O.obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O).property L) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS).O))
+    (hL : Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.smallEtaleRingedSite B S hS).O.obj
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS).O).property L) :
     (etaleH1UnitsAddEquivPicardGroup B S hS).symm
-        (Stacks.SheafOfModules.Picard.classOf (smallEtaleRingedSite B S hS).O.obj
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O).property L hL) =
+        (Stacks.SheafOfModules.Picard.classOf (AlgebraicGeometry.smallEtaleRingedSite B S hS).O.obj
+          (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS).O).property L hL) =
       Stacks.Cohomology.Torsors.torsorIsoClassesEquivH1
-        (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (smallEtaleRingedSite B S hS))
+        (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS))
         (Quotient.mk (Stacks.Cohomology.Torsors.torsorSetoid
-            (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (smallEtaleRingedSite B S hS)))
-          (Stacks.Cohomology.Torsors.Generators.generatorTorsor' (smallEtaleRingedSite B S hS)
-            (smallEtaleRingedSite_isLocallyRinged B S hS) L hL).torsor) :=
+            (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS)))
+          (Stacks.Cohomology.Torsors.Generators.generatorTorsor' (AlgebraicGeometry.smallEtaleRingedSite B S hS)
+            (AlgebraicGeometry.smallEtaleRingedSite_isLocallyRinged B S hS) L hL).torsor) :=
   Stacks.Cohomology.Torsors.Generators.h1UnitsAddEquivPicardGroup_symm_classOf'
-    (smallEtaleRingedSite B S hS) (smallEtaleRingedSite_isLocallyRinged B S hS) L hL
+    (AlgebraicGeometry.smallEtaleRingedSite B S hS) (AlgebraicGeometry.smallEtaleRingedSite_isLocallyRinged B S hS) L hL
 
 end Stacks.Picard.SmallEtaleSite
 

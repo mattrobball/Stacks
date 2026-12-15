@@ -65,7 +65,7 @@ theorem isZero_homology_derivedPushforward_relativeDualizingComplex (i : ℤ) (h
   have h1 : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace)
       (𝟙_ (DerivedCategory X.Modules)) := by
     have hp := Stacks.SheafOfModules.isPerfect_derivedStructureSheaf_space.{u} X.toRingedSpace
-    rw [show 𝟙_ (DerivedCategory X.Modules) = RingedSite.derivedStructureSheaf
+    rw [show 𝟙_ (DerivedCategory X.Modules) = AlgebraicGeometry.RingedSite.derivedStructureSheaf
       (Stacks.SheafOfModules.ringedSite X.sheaf) from
         Stacks.SheafOfModules.tensorUnit_derivedMonoidalStructure X.sheaf]
     exact hp
@@ -75,17 +75,17 @@ theorem isZero_homology_derivedPushforward_relativeDualizingComplex (i : ℤ) (h
     exactPairingDual _ h1
   let eD : dual (𝟙_ (DerivedCategory X.Modules)) ≅ 𝟙_ (DerivedCategory X.Modules) :=
     rightDualIso (exactPairingDual _ h1) exactPairingUnit
-  let eP : (schemeDerivedPushforward f).obj
-      (DerivedCategory.Q.obj (ProperFlatBaseChange.singleDegreeComplex
+  let eP : (AlgebraicGeometry.schemeDerivedPushforward f).obj
+      (DerivedCategory.Q.obj (AlgebraicGeometry.ProperFlatBaseChange.singleDegreeComplex
         (SheafOfModules.unit X.ringCatSheaf))) ≅ P :=
-    (schemeDerivedPushforward f).mapIso
+    (AlgebraicGeometry.schemeDerivedPushforward f).mapIso
       ((DerivedCategory.singleFunctorIsoCompQ X.Modules 0).app _).symm ≪≫
       (derivedPushforward f).mapIso eD.symm
-  let P₀ := (schemeDerivedPushforward f).obj
-      (DerivedCategory.Q.obj (ProperFlatBaseChange.singleDegreeComplex
+  let P₀ := (AlgebraicGeometry.schemeDerivedPushforward f).obj
+      (DerivedCategory.Q.obj (AlgebraicGeometry.ProperFlatBaseChange.singleDegreeComplex
         (SheafOfModules.unit X.ringCatSheaf)))
   have hP₀ : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.toRingedSpace) P₀ :=
-    isPerfect_of_iso_scheme eP.symm hP
+    AlgebraicGeometry.isPerfect_of_iso_scheme eP.symm hP
   have htor : ∀ V : Y.affineOpens, ∃ b : ℤ,
       Stacks.Cohomology.TorAmplitude.HasTorAmplitude
         (Y.toRingedSpace.restrict (V : Y.Opens).isOpenEmbedding)
@@ -94,7 +94,7 @@ theorem isZero_homology_derivedPushforward_relativeDualizingComplex (i : ℤ) (h
       open Stacks.AlgebraicGeometry.VanishingHigherDirectImages in
       exists_hasTorAmplitude_restrict_derivedPushforward_single
         f ⟨inferInstance, inferInstance, inferInstance⟩ (SheafOfModules.unit X.ringCatSheaf)
-        inferInstance (isFlatOver_unit_of_flat f) V
+        inferInstance (AlgebraicGeometry.isFlatOver_unit_of_flat f) V
   have hD := isZero_homology_derivedDual_of_hasTorAmplitude P₀ hP₀ 0 htor i (by omega)
   let := monoidal Y
   let : ExactPairing P (dual P) := exactPairingDual P hP

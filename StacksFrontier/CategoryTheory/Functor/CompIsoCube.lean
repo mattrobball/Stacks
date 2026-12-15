@@ -36,6 +36,7 @@ isomorphisms `Ψ` are compatible.
   through a natural transformation and for transports along equalities of objects.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor
@@ -168,3 +169,4 @@ theorem map_eqToHom_comp_eqToHom {C D : Type*} [Category* C] [Category* D] (G : 
 end CategoryTheory.CompIsoCube
 
 end
+end Stacks

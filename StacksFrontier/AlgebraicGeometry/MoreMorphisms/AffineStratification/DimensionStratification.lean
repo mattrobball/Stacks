@@ -31,18 +31,20 @@ number, which excludes infinite dimension; the empty scheme is allowed.
 * [Stacks Project, Tag 0F2X](https://stacks.math.columbia.edu/tag/0F2X)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A Noetherian scheme of dimension at most `d` has an affine stratification indexed by
 `0, …, d`; that is, its affine stratification number is at most `d` in the sense of
 [Stacks, Tag 0F2V]. -/
 @[stacks 0F2X "an affine stratification indexed by 0, …, d exists"]
-theorem nonempty_affineStratification_of_topologicalKrullDim_le (X : Scheme.{u})
-    [IsNoetherian X] (d : ℕ) (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) :
+theorem nonempty_affineStratification_of_topologicalKrullDim_le (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsNoetherian X] (d : ℕ) (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) :
     Nonempty (AffineStratification X (Fin (d + 1))) :=
   (affineStratificationNumber_le_iff X d).1
     (affineStratificationNumber_le_of_topologicalKrullDim X d hdim)
@@ -50,3 +52,4 @@ theorem nonempty_affineStratification_of_topologicalKrullDim_le (X : Scheme.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

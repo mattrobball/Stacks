@@ -151,7 +151,7 @@ theorem sections_restriction_stalks_functorial_exact :
           (ProjectiveSpectrum.Proj.awayToSection 𝒮 f).hom
             (HomogeneousLocalization.fromZeroRingHom 𝒮 (Submonoid.powers f) a)) ∧
       (∀ (x : ProjectiveSpectrum.top 𝒮) (a : 𝒮 0),
-        Proj.stalkIso' 𝒮 x ((ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.germ ⊤ x trivial
+        Proj.stalkIso' 𝒮 x ((ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.germ ⊤ x _root_.trivial
             (ProjStalkGlobalSections.degreeZeroRingToGlobalSections 𝒮 a)) =
           HomogeneousLocalization.fromZeroRingHom 𝒮 x.asHomogeneousIdeal.toIdeal.primeCompl a) ∧
       Nonempty
@@ -166,7 +166,7 @@ theorem sections_restriction_stalks_functorial_exact :
           ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf 0 m.val (mem_zero_nsmul 𝒨 d m)) ∧
       (∀ (x : ProjectiveSpectrum.top 𝒮) (m : 𝒨 0),
         ((ProjStalkGlobalSections.associatedModuleSheafStalkEquiv 𝒮 𝒨 x
-              (ProjStalkGlobalSections.associatedModuleSheafGerm 𝒮 𝒨 x ⊤ trivial
+              (ProjStalkGlobalSections.associatedModuleSheafGerm 𝒮 𝒨 x ⊤ _root_.trivial
                 (ProjStalkGlobalSections.degreeZeroToGlobalSections 𝒮 𝒨 m)) :
             ProjStalkGlobalSections.degreeZeroModuleAt 𝒮 𝒨 x) :
               ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒮 x) =

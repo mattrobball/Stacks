@@ -75,16 +75,18 @@ algebraic spaces, of the topologies coinduced from the point topologies of the a
 * [Stacks Project, Tag 04XL](https://stacks.math.columbia.edu/tag/04XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Pseudofunctor.CoGrothendieck
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The canonical map from the points of an algebraic space -/
 
@@ -109,23 +111,23 @@ theorem hasCommonExtension_spaceFieldValuedPoint
     FieldValuedPoint.HasCommonExtension
       (spaceFieldValuedPoint B S hS F p) (spaceFieldValuedPoint B S hS F q) := by
   obtain ⟨r, ⟨a, ha⟩, ⟨b, hb⟩⟩ := h
-  let H := (F ⋙ typeToGrpd) ⋙ Grpd.forgetToCat
+  let H := (F ⋙ CategoryTheory.typeToGrpd) ⋙ Grpd.forgetToCat
   have arrow₁ :
       (⟨r.siteObject, Discrete.mk r.value⟩ : ∫ᶜ H.toPseudofunctor') ⟶
         ⟨p.siteObject, Discrete.mk p.value⟩ :=
-    (PresheafOfCategories.homEquiv H _ _).symm
+    (CategoryTheory.PresheafOfCategories.homEquiv H _ _).symm
       ⟨a, eqToHom (congrArg Discrete.mk ha.symm)⟩
   have arrow₂ :
       (⟨r.siteObject, Discrete.mk r.value⟩ : ∫ᶜ H.toPseudofunctor') ⟶
         ⟨q.siteObject, Discrete.mk q.value⟩ :=
-    (PresheafOfCategories.homEquiv H _ _).symm
+    (CategoryTheory.PresheafOfCategories.homEquiv H _ _).symm
       ⟨b, eqToHom (congrArg Discrete.mk hb.symm)⟩
   exact ⟨spaceFieldValuedPoint B S hS F r, ⟨arrow₁⟩, ⟨arrow₂⟩⟩
 
 /-- The point of a stack obtained by composing a point of an algebraic space with a
 1-morphism from the space to the stack. -/
 noncomputable def spacePointMap (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (f : (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val) :
     Space.points B S hS F → points B S hS 𝒳.val 𝒳.property :=
   fun p => pointClass B S hS 𝒳.val 𝒳.property
@@ -136,7 +138,7 @@ noncomputable def spacePointMap (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 image as any field-valued representative of the point. -/
 @[stacks 04XL "canonical map on points"]
 theorem spacePointMap_class (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (f : (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val)
     (p : Space.FieldValuedPoint B S hS F) :
     spacePointMap B S hS F 𝒳 f (p.class B S hS F) =
@@ -153,7 +155,7 @@ theorem spacePointMap_class (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 transporting a point of `F` along the morphism of presheaves underlying `a` and then comparing it
 with the points of the stack gives the same class as comparing first and transporting after. -/
 public theorem spacePointMap_presheafMapOfBasedFunctor
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : (fibredCategory B S hS F).val ⥤ᵇ (fibredCategory B S hS G).val)
     (p : Space.points B S hS F) :
@@ -175,7 +177,7 @@ public theorem spacePointMap_presheafMapOfBasedFunctor
 
 /-- The identity 1-morphism is the identity on points. -/
 theorem pointsMap_basedFunctorId {𝒜 : BasedCategory.{u, u + 1} (BigFppfOver B S hS)}
-    (h𝒜 : 𝒜.p.IsFiberedInGroupoids) (x : points B S hS 𝒜 h𝒜) :
+    (h𝒜 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒜.p)) (x : points B S hS 𝒜 h𝒜) :
     pointsMap B S hS 𝒜 h𝒜 h𝒜 (BasedFunctor.id 𝒜) x = x := by
   induction x using Quotient.inductionOn with
   | h p => rfl
@@ -184,8 +186,8 @@ theorem pointsMap_basedFunctorId {𝒜 : BasedCategory.{u, u + 1} (BigFppfOver B
 `S`. -/
 noncomputable def pointsEquivOfBasedEquivalence
     {𝒜 𝒞 : BasedCategory.{u, u + 1} (BigFppfOver B S hS)}
-    (h𝒜 : 𝒜.p.IsFiberedInGroupoids) (h𝒞 : 𝒞.p.IsFiberedInGroupoids)
-    (e : BasedCategory.Equivalence 𝒜 𝒞) :
+    (h𝒜 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒜.p)) (h𝒞 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒞.p))
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒜 𝒞) :
     points B S hS 𝒜 h𝒜 ≃ points B S hS 𝒞 h𝒞 where
   toFun := pointsMap B S hS 𝒜 h𝒜 h𝒞 e.functor
   invFun := pointsMap B S hS 𝒞 h𝒞 h𝒜 e.inverse
@@ -201,7 +203,7 @@ noncomputable def pointsEquivOfBasedEquivalence
 /-- The canonical map from the points of an algebraic space is compatible with postcomposition
 by a 1-morphism of the target. -/
 theorem spacePointMap_comp (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (f : (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val) (g : 𝒳.val ⥤ᵇ 𝒴.val) :
     spacePointMap B S hS F 𝒴 (f.comp g) =
       pointsMap B S hS 𝒳.val 𝒳.property 𝒴.property g ∘ spacePointMap B S hS F 𝒳 f := by
@@ -224,9 +226,9 @@ private noncomputable def spacePointRepresentative
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (p : FieldValuedPoint B S hS (fibredCategory B S hS F).val) :
     Space.FieldValuedPoint B S hS F := by
-  have hK : B.Contains (Spec (.of p.carrier)) := by
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of p.carrier)) := by
     have h := p.base.left.property
-    change ((BigFppfOver.toScheme B S hS).obj p.base).size < B.cutoff at h
+    change (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj p.base)) < B.cutoff at h
     rwa [Scheme.size_congr p.isSpec] at h
   let toBase := p.isSpec.inv ≫ B.inclusion.map p.base.hom
   let V : BigFppfOver B S hS := Over.mk (⟨toBase⟩ : B.obj hK ⟶ B.obj hS)
@@ -246,7 +248,7 @@ private theorem spacePointRepresentative_arrow (F : (BigFppfOver B S hS)ᵒᵖ �
       (spacePointRepresentative B S hS F p)).obj ⟶ p.obj) := by
   unfold spacePointRepresentative
   dsimp only
-  exact ⟨(PresheafOfCategories.homEquiv _ _ _).symm ⟨_, 𝟙 _⟩⟩
+  exact ⟨(CategoryTheory.PresheafOfCategories.homEquiv _ _ _).symm ⟨_, 𝟙 _⟩⟩
 
 /-- An arrow between the images of two field-valued points of a presheaf in its category of
 elements is a domination of the two points. -/
@@ -283,39 +285,39 @@ theorem spacePointMap_id_bijective (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
 category of elements of that presheaf. -/
 def spaceEquivalenceOver (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     StacksRepresentableCFG.EquivalenceOver (fibredCategory B S hS F).val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p :=
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p :=
   StacksRepresentableCFG.EquivalenceOver.refl _
 
 /-- The 1-morphism from the category of elements of `F` to a category over the site
 represented by `F`, given by the inverse of a chosen representing equivalence. -/
 def representationMap (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val :=
   { toFunctor := e.inv.functor, w := e.inv.w }
 
 /-- The canonical map of a representing chart is bijective. -/
 private theorem representationMap_bijective (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     Function.Bijective (spacePointMap B S hS F 𝒳 (representationMap B S hS F 𝒳 e)) := by
   rw [show representationMap B S hS F 𝒳 e =
     (BasedFunctor.id _).comp (representationMap B S hS F 𝒳 e) from rfl, spacePointMap_comp]
   exact (pointsEquivOfBasedEquivalence B S hS (fibredCategory B S hS F).property 𝒳.property
-    ((spaceEquivalenceOver B S hS F).trans e.symm).toBasedEquivalence).bijective.comp
+    (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence ((spaceEquivalenceOver B S hS F).trans e.symm))).bijective.comp
     (spacePointMap_id_bijective B S hS F)
 
 /-- The canonical map is natural in the chart: the morphism of representing presheaves induced
 by a 1-morphism of represented categories acts on points the way the 1-morphism does. -/
 theorem representationMap_naturality
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (eX : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eY : StacksRepresentableCFG.EquivalenceOver 𝒴.val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒳 ⟶ 𝒴) (x : Space.points B S hS F) :
     spacePointMap B S hS G 𝒴 (representationMap B S hS G 𝒴 eY)
         (Space.pointsMap B S hS F (representingMap B S hS 𝒳 𝒴 F G eX eY f) x) =
@@ -325,16 +327,16 @@ theorem representationMap_naturality
   | h p =>
     rw [Space.pointsMap_class, spacePointMap_class, spacePointMap_class, pointsMap_class]
     have h := morphismSpaceEquiv_map B S hS 𝒳 𝒴 F G eX eY
-      ⟨CatFiberedInGroupoids.homFunctor f, CatFiberedInGroupoids.homFunctor_comp_p f⟩
+      ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor f, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f⟩
       p.siteObject p.value
-    obtain ⟨i⟩ := Functor.exists_iso_of_isoClassMk_eq h
+    obtain ⟨i⟩ := CategoryTheory.Functor.exists_iso_of_isoClassMk_eq h
     exact (class_eq_class_iff_hasCommonExtension B S hS _ _ _ _).mpr ⟨_, ⟨i.hom.val⟩, ⟨𝟙 _⟩⟩
 
 /-! ### The topology -/
 
 /-- A chart of a category fibred in groupoids over the big fppf site of `S` by an algebraic
 space: an algebraic space over `S` together with a 1-morphism from its category of elements. -/
-abbrev SpaceChart (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :=
+abbrev SpaceChart (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :=
   Σ F : {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u // IsAlgebraicSpace B S hS F},
     (fibredCategory B S hS F.val).val ⥤ᵇ 𝒳.val
 
@@ -343,7 +345,7 @@ the supremum, over all charts by algebraic spaces, of the topologies coinduced f
 topologies of the algebraic spaces along the canonical maps. -/
 @[instance_reducible, stacks 04Y8 "the underlying topological space of an algebraic stack"]
 noncomputable def pointTopology
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
     TopologicalSpace (points B S hS 𝒳.val 𝒳.property) :=
   ⨆ c : SpaceChart B S hS 𝒳,
     TopologicalSpace.coinduced (spacePointMap B S hS c.1.val 𝒳 c.2)
@@ -352,7 +354,7 @@ noncomputable def pointTopology
 /-- The open sets of `AlgebraicGeometry.Stack.pointTopology` are exactly those whose preimage
 along every chart by an algebraic space is open. -/
 theorem isOpen_pointTopology_iff
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (W : Set (points B S hS 𝒳.val 𝒳.property)) :
     @IsOpen _ (pointTopology B S hS 𝒳) W ↔
       ∀ c : SpaceChart B S hS 𝒳,
@@ -364,7 +366,7 @@ theorem isOpen_pointTopology_iff
 /-- Every 1-morphism of categories fibred in groupoids over the big fppf site of `S` is
 continuous on points for `AlgebraicGeometry.Stack.pointTopology`. -/
 theorem continuous_pointsMap
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (f : 𝒳.val ⥤ᵇ 𝒴.val) :
     @Continuous _ _ (pointTopology B S hS 𝒳) (pointTopology B S hS 𝒴)
       (pointsMap B S hS 𝒳.val 𝒳.property 𝒴.property f) := by
@@ -377,7 +379,7 @@ theorem continuous_pointsMap
 fibred in groupoids is continuous for `AlgebraicGeometry.Stack.pointTopology`. -/
 theorem continuous_spacePointMap (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (f : (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val) :
     @Continuous _ _ (Space.pointTopology B S hS F) (pointTopology B S hS 𝒳)
       (spacePointMap B S hS F 𝒳 f) :=
@@ -391,7 +393,7 @@ finite presentation. Then the canonical map on points is open for
 `AlgebraicGeometry.Stack.pointTopology`. -/
 theorem isOpenMap_spacePointMap (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (f : (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val)
     (hbase : ∀ (U : BigFppfOver B S hS)
@@ -400,9 +402,9 @@ theorem isOpenMap_spacePointMap (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
       (G : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hG : IsAlgebraicSpace B U.left.obj U.left.property G),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
           (fibredCategory B S hS F).val.p 𝒳.val.p y f.toFunctor)
-        (presheafOfCategories (G ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) →
       (let g := (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨G, hG⟩)).hom
        Space.IsFlat B S hS g ∧ Space.IsLocallyOfFinitePresentation B S hS g)) :
@@ -416,9 +418,9 @@ theorem isOpenMap_spacePointMap (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   let Fcfg := fibredCategory B S hS F
   let g : Acfg ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom gb
   let fm : Fcfg ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom f
-  let Q := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g fm
+  let Q := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g fm
   let hQ :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g fm
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g fm
   let eA := spaceEquivalenceOver B S hS A
   let eF := spaceEquivalenceOver B S hS F
   have hArep : IsRepresentableByAlgebraicSpace B S hS Acfg := ⟨A, hA, ⟨eA⟩⟩
@@ -507,11 +509,11 @@ continuous on points, and a 1-morphism from an algebraic space all of whose repr
 changes are flat and locally of finite presentation is continuous and open on points. -/
 structure PointTopologyFamily where
   /-- The topology assigned to each algebraic stack. -/
-  topology : ∀ (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+  topology : ∀ (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
       (_h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val),
     TopologicalSpace (points B S hS 𝒳.val 𝒳.property)
   /-- Every 1-morphism of algebraic stacks is continuous on points. -/
-  continuous : ∀ (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+  continuous : ∀ (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
       (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
       (h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.val) (f : 𝒳 ⟶ 𝒴),
     @Continuous _ _ (topology 𝒳 h𝒳) (topology 𝒴 h𝒴)
@@ -519,7 +521,7 @@ structure PointTopologyFamily where
   /-- The canonical map from the points of an algebraic space is continuous. -/
   space_continuous : ∀ (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
       (_hF : IsAlgebraicSpace B S hS F)
-      (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+      (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
       (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
       (f : (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val),
     @Continuous _ _ (Space.pointTopology B S hS F) (topology 𝒳 h𝒳)
@@ -528,7 +530,7 @@ structure PointTopologyFamily where
   represented base changes are flat and locally of finite presentation is open. -/
   space_open : ∀ (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
       (_hF : IsAlgebraicSpace B S hS F)
-      (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+      (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
       (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
       (f : (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val),
     (∀ (U : BigFppfOver B S hS)
@@ -537,9 +539,9 @@ structure PointTopologyFamily where
       (G : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hG : IsAlgebraicSpace B U.left.obj U.left.property G),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
           (fibredCategory B S hS F).val.p 𝒳.val.p y f.toFunctor)
-        (presheafOfCategories (G ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) →
       (let g := (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨G, hG⟩)).hom
        Space.IsFlat B S hS g ∧ Space.IsLocallyOfFinitePresentation B S hS g)) →
@@ -557,7 +559,7 @@ noncomputable def pointTopologyFamily : PointTopologyFamily.{u, w} B S hS where
 /-- Every set open for the topology that a family of topologies with the two characterizing
 properties assigns to an algebraic stack is open for `AlgebraicGeometry.Stack.pointTopology`. -/
 theorem isOpen_pointTopology_of_family (t : PointTopologyFamily.{u, w} B S hS)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (W : Set (points B S hS 𝒳.val 𝒳.property))
     (hW : @IsOpen _ (t.topology 𝒳 h𝒳) W) :
@@ -574,7 +576,7 @@ private theorem isOpen_of_surjective_isOpenMap {α β : Type*} [TopologicalSpace
 /-- Every family of topologies with the two characterizing properties assigns to an algebraic
 stack the constructed topology `AlgebraicGeometry.Stack.pointTopology`. -/
 theorem PointTopologyFamily.topology_eq (t : PointTopologyFamily.{u, w} B S hS)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     t.topology 𝒳 h𝒳 = pointTopology B S hS 𝒳 := by
   classical
@@ -583,7 +585,7 @@ theorem PointTopologyFamily.topology_eq (t : PointTopologyFamily.{u, w} B S hS)
   obtain ⟨_hFib, -, -, U, fU, hfU, hAtlas⟩ := id h𝒳
   let hU := isAlgebraicSpace_yoneda B S hS U
   let Ucfg := schemeFibredCategory B S hS U
-  let e := PresheafOfCategories.sliceElementsEquivalenceOver U
+  let e := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   let aU := representationMap B S hS (yoneda.obj U) Ucfg e
   let fa : Ucfg ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom fU
   let Xalg : AlgebraicStacks.{u, w} B S hS := ⟨𝒳, h𝒳⟩
@@ -643,7 +645,7 @@ noncomputable def chosenPointTopologyFamily : PointTopologyFamily.{u, w} B S hS 
 /-- The topology that `AlgebraicGeometry.Stack.chosenPointTopologyFamily` assigns to an
 algebraic stack is the constructed topology `AlgebraicGeometry.Stack.pointTopology`. -/
 theorem chosenPointTopologyFamily_topology_eq
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     (chosenPointTopologyFamily.{u, w} B S hS).topology 𝒳 h𝒳 = pointTopology B S hS 𝒳 :=
   PointTopologyFamily.topology_eq B S hS _ 𝒳 h𝒳
@@ -667,3 +669,4 @@ add_to_stacks 04XE "agreement with the points of an algebraic space (Definition 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

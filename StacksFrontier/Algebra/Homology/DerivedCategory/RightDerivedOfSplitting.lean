@@ -31,12 +31,14 @@ summand of the sum decomposition used in the proof of [Stacks, Tag 0BEF].
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 attribute [local instance] CategoryTheory.Functor.commShiftRightDerivedFunctorPlus
   CategoryTheory.Functor.isTriangulated_rightDerivedFunctorPlus
 
 namespace DerivedCategory.Plus
+open scoped _root_.DerivedCategory _root_.DerivedCategory.Plus
 
 variable {A B C : Type*} [Category* A] [Category* B] [Category* C] [Abelian A] [Abelian B]
   [Abelian C] [EnoughInjectives A] [EnoughInjectives B] [HasDerivedCategory A]
@@ -49,8 +51,8 @@ variable (E : B ⥤ C) [E.Additive]
 /-- **`Hⁿ(RE(M[-a])) ≅ RᵇE(M)`** for `a + b = n`, natural in `M`, where `RE` is the right
 derived functor of `E` on bounded below derived categories. -/
 def rightDerivedSingleHomologyIso (a b n : ℤ) (h : a + b = n) :
-    singleFunctor B a ⋙ E.rightDerivedFunctorPlus ⋙ homologyFunctor C n ≅
-      E.rightDerivedPlus b :=
+    DerivedCategory.Plus.singleFunctor B a ⋙ E.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.homologyFunctor C n ≅
+      (CategoryTheory.Functor.rightDerivedPlus E b) :=
   eqToIso (by rw [← h, add_comm]) ≪≫
     singleFunctorCompHomologyFunctorShiftIso E.rightDerivedFunctorPlus b a
 
@@ -59,19 +61,20 @@ variable (T : A ⥤ B) [T.Additive] [PreservesFiniteLimits T] [PreservesFiniteCo
 /-- **`Hⁿ(RE(RT(V[-a]))) ≅ RᵇE(T(V))`** for `a + b = n` and an exact functor `T`, natural
 in `V`. -/
 def singleDerivedHomologyIso (a b n : ℤ) (h : a + b = n) :
-    singleFunctor A a ⋙ (T.rightDerivedFunctorPlus ⋙ E.rightDerivedFunctorPlus) ⋙
-        homologyFunctor C n ≅ T ⋙ E.rightDerivedPlus b :=
-  calc singleFunctor A a ⋙ (T.rightDerivedFunctorPlus ⋙ E.rightDerivedFunctorPlus) ⋙
-        homologyFunctor C n
-    _ ≅ (singleFunctor A a ⋙ T.rightDerivedFunctorPlus) ⋙
-        E.rightDerivedFunctorPlus ⋙ homologyFunctor C n :=
+    DerivedCategory.Plus.singleFunctor A a ⋙ (T.rightDerivedFunctorPlus ⋙ E.rightDerivedFunctorPlus) ⋙
+        DerivedCategory.Plus.homologyFunctor C n ≅ T ⋙ (CategoryTheory.Functor.rightDerivedPlus E b) :=
+  calc DerivedCategory.Plus.singleFunctor A a ⋙ (T.rightDerivedFunctorPlus ⋙ E.rightDerivedFunctorPlus) ⋙
+        DerivedCategory.Plus.homologyFunctor C n
+    _ ≅ (DerivedCategory.Plus.singleFunctor A a ⋙ T.rightDerivedFunctorPlus) ⋙
+        E.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.homologyFunctor C n :=
       Functor.isoWhiskerLeft _ (Functor.associator _ _ _) ≪≫ (Functor.associator _ _ _).symm
-    _ ≅ (T ⋙ singleFunctor B a) ⋙ E.rightDerivedFunctorPlus ⋙ homologyFunctor C n :=
+    _ ≅ (T ⋙ DerivedCategory.Plus.singleFunctor B a) ⋙ E.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.homologyFunctor C n :=
       Functor.isoWhiskerRight
         (Stacks.DerivedFunctor.exactSingleFunctorRightDerivedPlusIso T a).symm _
-    _ ≅ T ⋙ E.rightDerivedPlus b :=
+    _ ≅ T ⋙ (CategoryTheory.Functor.rightDerivedPlus E b) :=
       Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft T (rightDerivedSingleHomologyIso E a b n h)
 
 end Single
 
 end DerivedCategory.Plus
+end Stacks

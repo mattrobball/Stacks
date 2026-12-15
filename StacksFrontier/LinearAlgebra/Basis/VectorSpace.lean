@@ -18,6 +18,7 @@ that registration should be removed when these statements are promoted.
 
 @[expose] public section
 
+namespace Stacks
 section Field
 
 variable {k M N P : Type*} [Field k] [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
@@ -74,3 +75,4 @@ theorem Function.Exact.split_of_field (h : Function.Exact f g) (hf : Function.In
   exact ⟨(tfae.out 1 2).mp hs, hs, (tfae.out 1 3).mp hs⟩
 
 end Field
+end Stacks

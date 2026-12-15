@@ -74,15 +74,17 @@ covering-set rule inverted; registering it under 0514 is that rule applied.
 * [Stacks Project, Tag 04T2](https://stacks.math.columbia.edu/tag/04T2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0514.** Universal closedness is stable under base change: let `f : 𝒳 ⟶ 𝒴` be a
 universally closed 1-morphism of algebraic stacks over `S` and let `R` be a 2-fibre product
@@ -94,7 +96,7 @@ The square is arbitrary, so this applies to any square a consumer has already ex
 @[stacks 0514]
 theorem universallyClosed_baseChange_of_isTwoFibreProduct
     {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ 𝒴}
-    (R : Bicategory.TwoCommSq g f) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq g f) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : UniversallyClosed B S hS f) :
     UniversallyClosed B S hS R.fst := by
   intro 𝒵 h
@@ -104,7 +106,7 @@ theorem universallyClosed_baseChange_of_isTwoFibreProduct
     (Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS _
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS (h ≫ g) f))
     (Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS _
-      (Bicategory.isTwoFibreProduct_pasteFst R hR
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst R hR
         (twoFibreProductSquareAlgebraicStacks B S hS h R.fst)
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS h R.fst)))
     (hf 𝒵 (h ≫ g))
@@ -112,3 +114,4 @@ theorem universallyClosed_baseChange_of_isTwoFibreProduct
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

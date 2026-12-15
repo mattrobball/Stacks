@@ -314,7 +314,7 @@ set_option backward.isDefEq.respectTransparency false in
 (via `comap` of `σ ⊗ id_K`) carries `Q` to `P`. A separable algebraic closure of `k`, the case
 the source states, is Galois over `k`. -/
 @[stacks 04KP, sga "1 V 1.1" "(ii), special case"]
-theorem gal_acts_transitively_on_primes_of_isGalois
+theorem _root_.Stacks.gal_acts_transitively_on_primes_of_isGalois
     {k K kbar : Type*}
     [Field k] [Field K] [Field kbar]
     [Algebra k K] [Algebra k kbar] [IsGalois k kbar] :
@@ -374,7 +374,7 @@ Separability, on the other hand, is not needed: `kbar` is purely inseparable ove
 closure `ks` of `k` in it, so `Spec (kbar ⊗[k] K) ⟶ Spec (ks ⊗[k] K)` is a homeomorphism, and
 every `k`-automorphism of `ks` extends to one of `kbar` because `kbar/k` is normal. -/
 @[sga "1 V 1.1" "(ii), special case"]
-theorem gal_acts_transitively_on_primes_of_normal
+theorem _root_.Stacks.gal_acts_transitively_on_primes_of_normal
     {k K kbar : Type*}
     [Field k] [Field K] [Field kbar]
     [Algebra k K] [Algebra k kbar] [Normal k kbar] :
@@ -393,7 +393,7 @@ theorem gal_acts_transitively_on_primes_of_normal
     PrimeSpectrum.isHomeomorph_comap_tensorProductMap_of_isPurelyInseparable
       ↥(separableClosure k kbar) k K kbar
   obtain ⟨σ₀, hσ₀⟩ :=
-    gal_acts_transitively_on_primes_of_isGalois (k := k) (K := K)
+    Stacks.gal_acts_transitively_on_primes_of_isGalois (k := k) (K := K)
       (kbar := ↥(separableClosure k kbar))
       (PrimeSpectrum.comap u.toRingHom P) (PrimeSpectrum.comap u.toRingHom Q)
   refine ⟨σ₀.liftNormal kbar, hu.bijective.injective ?_⟩

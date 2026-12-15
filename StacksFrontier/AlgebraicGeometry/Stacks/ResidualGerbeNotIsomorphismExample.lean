@@ -154,12 +154,14 @@ assumed: it is `AlgebraicGeometry.hasSheafify_bigFppfOver`, used as a local inst
 * [Stacks Project, Tag 06MS](https://stacks.math.columbia.edu/tag/06MS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.RationalGaloisQuotient
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 06MS.** The self-fibre-product `U = Spec(ℚ̄) ×_{Spec(ℚ)} Spec(ℚ̄)`, as a scheme
 over `Spec(ℚ̄)` through its second projection. -/
@@ -218,8 +220,8 @@ private theorem not_isNoetherianRing_qbarTensor : ¬ IsNoetherianRing qbarTensor
 
 /-- The self-fibre-product is the spectrum of `ℚ̄ ⊗_ℚ ℚ̄`. -/
 def selfFiberProductIsoSpec :
-    selfFiberProduct.left ≅ Spec (.of qbarTensor) :=
-  pullbackSpecIso ℚ (AlgebraicClosure ℚ) (AlgebraicClosure ℚ)
+    selfFiberProduct.left ≅ AlgebraicGeometry.Spec (.of qbarTensor) :=
+  AlgebraicGeometry.pullbackSpecIso ℚ (AlgebraicClosure ℚ) (AlgebraicClosure ℚ)
 
 /-- **Stacks 06MS.** The self-fibre-product `U` is not locally Noetherian: `ℚ̄ ⊗_ℚ ℚ̄` is a
 ring of Krull dimension zero, so a Noetherian one would be Artinian and have finitely many
@@ -227,18 +229,18 @@ primes, whereas the infinite group `Gal(ℚ̄/ℚ)` injects into its primes. -/
 @[stacks 06MS "the cover U is not locally Noetherian, the source's non-noetherianity of X \
 read on its atlas"]
 theorem not_isLocallyNoetherian_selfFiberProduct :
-    ¬ IsLocallyNoetherian selfFiberProduct.left := by
+    ¬ AlgebraicGeometry.IsLocallyNoetherian selfFiberProduct.left := by
   intro h
-  have hspec : IsLocallyNoetherian (Spec (.of qbarTensor)) :=
-    isLocallyNoetherian_of_isOpenImmersion selfFiberProductIsoSpec.inv
-  exact not_isNoetherianRing_qbarTensor (isLocallyNoetherian_Spec.mp hspec)
+  have hspec : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of qbarTensor)) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion selfFiberProductIsoSpec.inv
+  exact not_isNoetherianRing_qbarTensor (AlgebraicGeometry.isLocallyNoetherian_Spec.mp hspec)
 
 /-- The self-fibre-product `U` is reduced, because `ℚ̄` is separable over `ℚ` and therefore
 geometrically reduced. -/
-theorem isReduced_selfFiberProduct : IsReduced selfFiberProduct.left := by
+theorem isReduced_selfFiberProduct : AlgebraicGeometry.IsReduced selfFiberProduct.left := by
   have : _root_.IsReduced qbarTensor := isReduced_algebraicClosure_tensorProduct_rat
-  have : IsReduced (Spec (.of qbarTensor)) := (affine_isReduced_iff _).mpr inferInstance
-  exact isReduced_of_isOpenImmersion selfFiberProductIsoSpec.hom
+  have : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of qbarTensor)) := (AlgebraicGeometry.affine_isReduced_iff _).mpr inferInstance
+  exact AlgebraicGeometry.isReduced_of_isOpenImmersion selfFiberProductIsoSpec.hom
 
 /-- **Stacks 06MS.** Every point of the self-fibre-product `U` is closed: `ℚ̄ ⊗_ℚ ℚ̄` is
 integral over the field `ℚ̄`, so each of its primes is maximal. -/
@@ -246,7 +248,7 @@ integral over the field `ℚ̄`, so each of its primes is maximal. -/
 theorem isClosed_singleton_selfFiberProduct (x : selfFiberProduct.left) :
     IsClosed ({x} : Set selfFiberProduct.left) := by
   have := isIntegral_qbarTensor
-  let e := Scheme.homeoOfIso selfFiberProductIsoSpec
+  let e := AlgebraicGeometry.Scheme.homeoOfIso selfFiberProductIsoSpec
   let q : PrimeSpectrum qbarTensor := e x
   let := q.isPrime
   rw [← e.isClosed_image, Set.image_singleton]
@@ -311,7 +313,7 @@ private theorem comap_tensorAut_tensorPrime (σ τ : galoisGroup) :
 absolute Galois group"]
 def galoisGroupEquivSelfFiberProduct : galoisGroup ≃ selfFiberProduct.left :=
   (Equiv.ofBijective tensorPrime ⟨tensorPrime_injective, tensorPrime_surjective⟩).trans
-    (Scheme.homeoOfIso selfFiberProductIsoSpec).symm.toEquiv
+    (AlgebraicGeometry.Scheme.homeoOfIso selfFiberProductIsoSpec).symm.toEquiv
 
 universe w
 
@@ -366,21 +368,21 @@ private theorem selfFiberProductAction_hom_left_snd (σ : galoisGroup) :
 `σ⁻¹ ⊗ 1`: both are morphisms to a fibre product, and they agree after either projection. -/
 private theorem selfFiberProductAction_hom_left_eq (σ : galoisGroup) :
     (selfFiberProductAction B₀ hQ hK σ).asIso.hom.left =
-      selfFiberProductIsoSpec.hom ≫ Spec.map (CommRingCat.ofHom (tensorAut σ).toRingHom) ≫
+      selfFiberProductIsoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (tensorAut σ).toRingHom) ≫
         selfFiberProductIsoSpec.inv := by
   have hinvfst : selfFiberProductIsoSpec.inv ≫ pullback.fst cover.hom cover.hom =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom
         (R := ℚ) (A := AlgebraicClosure ℚ) (B := AlgebraicClosure ℚ))) :=
-    pullbackSpecIso_inv_fst ℚ (AlgebraicClosure ℚ) (AlgebraicClosure ℚ)
+    AlgebraicGeometry.pullbackSpecIso_inv_fst ℚ (AlgebraicClosure ℚ) (AlgebraicClosure ℚ)
   have hinvsnd : selfFiberProductIsoSpec.inv ≫ pullback.snd cover.hom cover.hom =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight
         (R := ℚ) (A := AlgebraicClosure ℚ) (B := AlgebraicClosure ℚ)).toRingHom) :=
-    pullbackSpecIso_inv_snd ℚ (AlgebraicClosure ℚ) (AlgebraicClosure ℚ)
+    AlgebraicGeometry.pullbackSpecIso_inv_snd ℚ (AlgebraicClosure ℚ) (AlgebraicClosure ℚ)
   have hgal : (galoisAction B₀ hQ hK σ).asIso.hom.left =
-      Spec.map (CommRingCat.ofHom (σ⁻¹ : galoisGroup).toRingEquiv.toRingHom) := rfl
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (σ⁻¹ : galoisGroup).toRingEquiv.toRingHom) := rfl
   apply pullback.hom_ext
   · rw [selfFiberProductAction_hom_left_fst, Category.assoc, Category.assoc, hinvfst,
-      ← Spec.map_comp, hgal]
+      ← AlgebraicGeometry.Spec.map_comp, hgal]
     have hring : CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom ≫
         CommRingCat.ofHom (tensorAut σ).toRingHom =
         CommRingCat.ofHom (σ⁻¹ : galoisGroup).toRingEquiv.toRingHom ≫
@@ -388,10 +390,10 @@ private theorem selfFiberProductAction_hom_left_eq (σ : galoisGroup) :
             (R := ℚ) (A := AlgebraicClosure ℚ) (B := AlgebraicClosure ℚ)) := by
       ext x
       simp [tensorAut]
-    rw [hring, Spec.map_comp, ← hinvfst]
+    rw [hring, AlgebraicGeometry.Spec.map_comp, ← hinvfst]
     exact congrArg (· ≫ _) (Iso.hom_inv_id_assoc selfFiberProductIsoSpec _).symm
   · rw [selfFiberProductAction_hom_left_snd, Category.assoc, Category.assoc, hinvsnd,
-      ← Spec.map_comp]
+      ← AlgebraicGeometry.Spec.map_comp]
     have hring : CommRingCat.ofHom (Algebra.TensorProduct.includeRight
         (R := ℚ) (A := AlgebraicClosure ℚ) (B := AlgebraicClosure ℚ)).toRingHom ≫
         CommRingCat.ofHom (tensorAut σ).toRingHom =
@@ -411,14 +413,14 @@ theorem selfFiberProductAction_transitive (x y : selfFiberProduct.left) :
   obtain ⟨τ₁, h₁⟩ := tensorPrime_surjective (e.hom x)
   obtain ⟨τ₂, h₂⟩ := tensorPrime_surjective (e.hom y)
   refine ⟨τ₂⁻¹ * τ₁, ?_⟩
-  rw [selfFiberProductAction_hom_left_eq, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, ← h₁]
+  rw [selfFiberProductAction_hom_left_eq, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, ← h₁]
   change e.inv (PrimeSpectrum.comap (tensorAut (τ₂⁻¹ * τ₁)).toRingHom (tensorPrime τ₁)) = y
   rw [comap_tensorAut_tensorPrime, mul_inv_rev, inv_inv, mul_inv_cancel_left, h₂]
-  exact (Scheme.homeoOfIso e).symm_apply_apply y
+  exact (AlgebraicGeometry.Scheme.homeoOfIso e).symm_apply_apply y
 
 section ConstantGroupSchemeAction
 
-open CategoryTheory.MonoidalCategory CategoryTheory.CartesianMonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory CategoryTheory.CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 /-- **Stacks 06MS.** The action of `G`, viewed as the constant group scheme over `Spec(ℚ̄)` of
@@ -557,7 +559,7 @@ private theorem quotientProjection_eq :
 /-- The projection `U ⟶ X` is étale, by **Stacks 02WW**. -/
 theorem etale_quotientProjection :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{0} : MorphismProperty Scheme.{0})
+      (@AlgebraicGeometry.Etale.{0} : MorphismProperty AlgebraicGeometry.Scheme.{0})
       (BigFppfOver.toScheme B cover.left hS))) (quotientProjection B₀ hQ hK B hS hU) := by
   have := isEtaleEquivalenceRelation_relation B₀ hQ hK B hS hU
   rw [quotientProjection_eq]
@@ -567,7 +569,7 @@ theorem etale_quotientProjection :
 /-- The projection `U ⟶ X` is surjective, by **Stacks 02WW**. -/
 theorem surjective_quotientProjection :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{0} : MorphismProperty Scheme.{0})
+      (@AlgebraicGeometry.Surjective.{0} : MorphismProperty AlgebraicGeometry.Scheme.{0})
       (BigFppfOver.toScheme B cover.left hS))) (quotientProjection B₀ hQ hK B hS hU) := by
   have := isEtaleEquivalenceRelation_relation B₀ hQ hK B hS hU
   rw [quotientProjection_eq]
@@ -581,7 +583,7 @@ all, while `U` is not locally Noetherian. -/
 theorem not_isLocallyNoetherian_galoisSelfProductQuotient :
     ¬ Space.HasEtaleLocalProperty B cover.left hS
       (galoisSelfProductQuotient B₀ hQ hK B hS hU)
-      (fun T : Scheme.{0} ↦ IsLocallyNoetherian T) := by
+      (fun T : AlgebraicGeometry.Scheme.{0} ↦ AlgebraicGeometry.IsLocallyNoetherian T) := by
   intro h
   exact not_isLocallyNoetherian_selfFiberProduct
     ((Space.exists_atlas_iff_forall_etale B cover.left hS _ _
@@ -604,16 +606,16 @@ theorem not_isIso_canonicalPoint : ¬ IsIso (canonicalPoint B₀ hQ hK B hS hU) 
   intro h
   exact not_isLocallyNoetherian_galoisSelfProductQuotient B₀ hQ hK B hS hU <|
     (Space.exists_atlas_iff_of_representable B cover.left hS _
-      (fun T : Scheme.{0} ↦ IsLocallyNoetherian T) (Space.baseTerminal B cover.left hS)
+      (fun T : AlgebraicGeometry.Scheme.{0} ↦ AlgebraicGeometry.IsLocallyNoetherian T) (Space.baseTerminal B cover.left hS)
       (asIso (canonicalPoint B₀ hQ hK B hS hU)).symm).mpr
-      (isLocallyNoetherian_Spec.mpr (inferInstance : IsNoetherianRing (AlgebraicClosure ℚ)))
+      (AlgebraicGeometry.isLocallyNoetherian_Spec.mpr (inferInstance : IsNoetherianRing (AlgebraicClosure ℚ)))
 
 /-- **Stacks 06MS.** `X` is reduced, witnessed by the reduced étale atlas `U ⟶ X`. -/
 @[stacks 06MS "X is reduced"]
 theorem isReduced_galoisSelfProductQuotient :
     Space.HasEtaleLocalProperty B cover.left hS
       (galoisSelfProductQuotient B₀ hQ hK B hS hU)
-      (fun T : Scheme.{0} ↦ IsReduced T) :=
+      (fun T : AlgebraicGeometry.Scheme.{0} ↦ AlgebraicGeometry.IsReduced T) :=
   ⟨siteSelfFiberProduct B hS hU, quotientProjection B₀ hQ hK B hS hU,
     surjective_quotientProjection B₀ hQ hK B hS hU,
     etale_quotientProjection B₀ hQ hK B hS hU, isReduced_selfFiberProduct⟩
@@ -621,7 +623,7 @@ theorem isReduced_galoisSelfProductQuotient :
 /-- **Stacks 06MS.** `X` is not a Noetherian algebraic space in the sense of **Stacks 03EA**,
 because it is not locally Noetherian. -/
 @[stacks 06MS "X is non-noetherian"]
-theorem not_isNoetherian_galoisSelfProductQuotient (hZ : B.Contains (⊤_ Scheme.{0})) :
+theorem not_isNoetherian_galoisSelfProductQuotient (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{0})) :
     ¬ Space.IsNoetherian B cover.left hS hZ (galoisSelfProductQuotient B₀ hQ hK B hS hU) :=
   fun h ↦ not_isLocallyNoetherian_galoisSelfProductQuotient B₀ hQ hK B hS hU h.2.2
 
@@ -739,8 +741,8 @@ abbrev quotientStack : Stack.AlgebraicStacks.{0, w} B cover.left hS :=
     (isAlgebraicSpace_galoisSelfProductQuotient B₀ hQ hK B hS hU)
 
 private instance isLocal_isLocallyNoetherian_smooth :
-    ObjectProperty.IsLocal (fun X : Scheme.{0} ↦ IsLocallyNoetherian X)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{0})) :=
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{0} ↦ AlgebraicGeometry.IsLocallyNoetherian X)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{0})) :=
   ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
 
 /-- `X`, as an algebraic stack, is not locally Noetherian: a smooth scheme atlas with locally
@@ -752,7 +754,7 @@ theorem not_isLocallyNoetherianStack_quotientStack :
   intro h
   exact not_isLocallyNoetherian_galoisSelfProductQuotient B₀ hQ hK B hS hU
     ((Stack.scheme_atlas_iff_etaleLocalProperty B cover.left hS
-      (fun X : Scheme.{0} ↦ IsLocallyNoetherian X)
+      (fun X : AlgebraicGeometry.Scheme.{0} ↦ AlgebraicGeometry.IsLocallyNoetherian X)
       (galoisSelfProductQuotient B₀ hQ hK B hS hU)
       (isAlgebraicSpace_galoisSelfProductQuotient B₀ hQ hK B hS hU)).mp h)
 
@@ -778,7 +780,7 @@ theorem not_isEquivalence_substackInclusion
     (P : ObjectProperty (quotientStack.{w} B₀ hQ hK B hS hU).val.val.obj)
     (hP : Stack.IsReducedLocallyNoetherianUniquePointSubstack.{0, w} B cover.left hS
       (quotientStack.{w} B₀ hQ hK B hS hU) P) :
-    ¬ Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor
+    ¬ Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (Stack.fullSubcategoryInclusion (quotientStack.{w} B₀ hQ hK B hS hU) P
         hP.2.choose).hom) := by
   intro he
@@ -800,7 +802,7 @@ theorem isReducedWithUniquePoint_quotientStack :
   have hsub := subsingleton_points_galoisSelfProductQuotient B₀ hQ hK B hS hU
   obtain ⟨p⟩ := nonempty_points_galoisSelfProductQuotient B₀ hQ hK B hS hU
   exact ⟨(Stack.scheme_atlas_iff_etaleLocalProperty B cover.left hS
-      (fun X : Scheme.{0} ↦ IsReduced X) (galoisSelfProductQuotient B₀ hQ hK B hS hU)
+      (fun X : AlgebraicGeometry.Scheme.{0} ↦ AlgebraicGeometry.IsReduced X) (galoisSelfProductQuotient B₀ hQ hK B hS hU)
       (isAlgebraicSpace_galoisSelfProductQuotient B₀ hQ hK B hS hU)).mpr
       (isReduced_galoisSelfProductQuotient B₀ hQ hK B hS hU), ⟨e p⟩, e.symm.subsingleton⟩
 
@@ -823,7 +825,7 @@ def canonicalPointStack :
 
 /-- The functor of categories of elements underlying `canonicalPointStack` is full. -/
 theorem full_canonicalPointStack :
-    (CatFiberedInGroupoids.homFunctor (canonicalPointStack.{w} B₀ hQ hK B hS hU).hom).Full := by
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (canonicalPointStack.{w} B₀ hQ hK B hS hU).hom).Full := by
   have := mono_canonicalPoint B₀ hQ hK B hS hU
   exact Stack.full_presentationBasedFunctor_of_mono B cover.left hS
     (Space.baseTerminal B cover.left hS)
@@ -831,7 +833,7 @@ theorem full_canonicalPointStack :
 
 /-- The functor of categories of elements underlying `canonicalPointStack` is faithful. -/
 theorem faithful_canonicalPointStack :
-    (CatFiberedInGroupoids.homFunctor (canonicalPointStack.{w} B₀ hQ hK B hS hU).hom).Faithful :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (canonicalPointStack.{w} B₀ hQ hK B hS hU).hom).Faithful :=
   Stack.faithful_presentationBasedFunctor B cover.left hS (Space.baseTerminal B cover.left hS)
     (canonicalPoint B₀ hQ hK B hS hU)
 
@@ -857,7 +859,7 @@ def canonicalStackPoint :
 /-- The strictly full subcategory of `X` cut out by `x : Spec(ℚ̄) ⟶ X`: the essential image of
 the 1-morphism `x`. -/
 abbrev canonicalPointSubstack : ObjectProperty (quotientStack.{w} B₀ hQ hK B hS hU).val.val.obj :=
-  (CatFiberedInGroupoids.homFunctor (canonicalPointStack.{w} B₀ hQ hK B hS hU).hom).essImage
+  (CategoryTheory.CatFiberedInGroupoids.homFunctor (canonicalPointStack.{w} B₀ hQ hK B hS hU).hom).essImage
 
 /-- **Stacks 06MS: `x` is the morphism constructed in Lemma 06MR.** The strictly full
 subcategory of `X` cut out by `x : Spec(ℚ̄) ⟶ X` is a substack of the kind **Stacks 06MR**
@@ -880,11 +882,11 @@ theorem isReducedLocallyNoetherianUniquePointSubstack_canonicalPointSubstack :
         ∃ t : Stack.schemeStack.{0, w} B cover.left hS (baseFieldSpectrum B hS).base ⟶
             Stack.fullSubcategoryAlgebraicStack (quotientStack.{w} B₀ hQ hK B hS hU)
               (canonicalPointSubstack.{w} B₀ hQ hK B hS hU) hP,
-          Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor t.hom) ∧
+          Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor t.hom) ∧
             Nonempty (t ≫ Stack.fullSubcategoryInclusion (quotientStack.{w} B₀ hQ hK B hS hU)
               (canonicalPointSubstack.{w} B₀ hQ hK B hS hU) hP ≅
                 canonicalPointStack.{w} B₀ hQ hK B hS hU ≫ 𝟙 _) ∧
-          ¬ Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor
+          ¬ Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor
             (Stack.fullSubcategoryInclusion (quotientStack.{w} B₀ hQ hK B hS hU)
               (canonicalPointSubstack.{w} B₀ hQ hK B hS hU) hP).hom) := by
   obtain ⟨hP, hcov, t, ht, hκ⟩ := Stack.exists_isEquivalence_essImage_of_full_of_faithful.{0, w}
@@ -967,9 +969,9 @@ theorem isResidualGerbeAt_canonicalPointSubstack :
 @[stacks 06MS "x : Spec(ℚ̄) ⟶ U ⟶ X is locally of finite type"]
 theorem isLocallyOfFiniteType_canonicalPoint :
     Space.IsLocallyOfFiniteType B cover.left hS (canonicalPoint B₀ hQ hK B hS hU) := by
-  have hdiag : LocallyOfFiniteType
+  have hdiag : AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme B cover.left hS).map (siteDiagonal B hS hU)) := by
-    change LocallyOfFiniteType (pullback.diagonal cover.hom)
+    change AlgebraicGeometry.LocallyOfFiniteType (pullback.diagonal cover.hom)
     infer_instance
   exact Space.isLocallyOfFiniteType_comp' B cover.left hS _ _
     (isAlgebraicSpace_yoneda B cover.left hS _)
@@ -992,28 +994,28 @@ private theorem top_isReducedUniquePointSubstackAt :
   classical
   set 𝒳 := quotientStack.{w} B₀ hQ hK B hS hU
   set i : 𝒳 ⟶ 𝒳 := 𝟙 𝒳
-  have hid : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor i.hom) :=
+  have hid : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom) :=
     Stack.AlgebraicStacks.isEquivalence_basedFunctorId (𝒳 := 𝒳)
-  have htop : (CatFiberedInGroupoids.homFunctor i.hom).essImage = ⊤ := by
+  have htop : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage = ⊤ := by
     funext X
     exact propext ⟨fun _ ↦ trivial,
-      fun _ ↦ (CatFiberedInGroupoids.homFunctor i.hom).obj_mem_essImage X⟩
+      fun _ ↦ (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).obj_mem_essImage X⟩
   have hequiv : Functor.IsEquivalence (Stack.AlgebraicStacks.toEssImageBased i).toFunctor :=
     Stack.isEquivalence_toEssImageBased_of_full_of_faithful B cover.left hS i inferInstance
       inferInstance
   obtain ⟨e, -⟩ := Stack.exists_basedEquivalence_functor_eq B cover.left hS 𝒳.val
     (Stack.AlgebraicStacks.essImageFibered i) (Stack.AlgebraicStacks.toEssImageBased i) hequiv
   have hP : Stack.IsAlgebraicStack.{0, w} B cover.left hS
-      (Stack.fullSubcategoryBased 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage) :=
+      (Stack.fullSubcategoryBased 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage) :=
     (Stack.isAlgebraicStack_iff_of_equivalence B cover.left hS e).mp 𝒳.property
   set t : 𝒳 ⟶ Stack.fullSubcategoryAlgebraicStack 𝒳
-      (CatFiberedInGroupoids.homFunctor i.hom).essImage hP :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP :=
     Bicategory.InducedBicategory.mkHom
       (Bicategory.InducedBicategory.mkHom (Stack.AlgebraicStacks.toEssImageBased i))
-  have ht : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor t.hom) := hequiv
+  have ht : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor t.hom) := hequiv
   have htsurj := Stack.isSurjective_of_isEquivalenceFunctor B cover.left hS t ht
   have hκ : t ≫ Stack.fullSubcategoryInclusion 𝒳
-      (CatFiberedInGroupoids.homFunctor i.hom).essImage hP ≅ i ≫ 𝟙 𝒳 :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP ≅ i ≫ 𝟙 𝒳 :=
     Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk
       (Stack.AlgebraicStacks.toEssImageBasedSquareIso i))
   have h𝒳 := isReducedWithUniquePoint_quotientStack.{w} B₀ hQ hK B hS hU
@@ -1026,12 +1028,12 @@ private theorem top_isReducedUniquePointSubstackAt :
     rw [h𝒳.2.2.elim y (canonicalStackPoint.{w} B₀ hQ hK B hS hU)]
   · calc Stack.AlgebraicStacks.pointsMap B cover.left hS
             (Stack.fullSubcategoryInclusion 𝒳
-              (CatFiberedInGroupoids.homFunctor i.hom).essImage hP)
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP)
             (Stack.AlgebraicStacks.pointsMap B cover.left hS t
               (canonicalStackPoint.{w} B₀ hQ hK B hS hU))
         = Stack.AlgebraicStacks.pointsMap B cover.left hS
             (t ≫ Stack.fullSubcategoryInclusion 𝒳
-              (CatFiberedInGroupoids.homFunctor i.hom).essImage hP)
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP)
             (canonicalStackPoint.{w} B₀ hQ hK B hS hU) := by
           simp only [Stack.AlgebraicStacks.pointsMap_comp, Function.comp_apply]
       _ = Stack.AlgebraicStacks.pointsMap B cover.left hS (i ≫ 𝟙 𝒳)
@@ -1041,8 +1043,8 @@ private theorem top_isReducedUniquePointSubstackAt :
           simp only [Stack.AlgebraicStacks.pointsMap_comp, Function.comp_apply,
             Stack.AlgebraicStacks.pointsMap_id, id_eq, i]
   · obtain ⟨V, a, hasurj, hasmooth, hV⟩ := hln
-    set j := Stack.fullSubcategoryInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage hT
-    have hj : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor j.hom) :=
+    set j := Stack.fullSubcategoryInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hT
+    have hj : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom) :=
       ObjectProperty.isEquivalence_ι htop
     refine not_isLocallyNoetherianStack_quotientStack.{w} B₀ hQ hK B hS hU
       ⟨V, a ≫ j, ?_, Stack.AlgebraicStacks.isSmooth_comp B cover.left hS a j hasmooth
@@ -1093,3 +1095,4 @@ end Quotient
 end AlgebraicGeometry.RationalGaloisQuotient
 
 end
+end Stacks

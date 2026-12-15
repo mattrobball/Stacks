@@ -113,7 +113,7 @@ end Stacks.Tag01VSPullbackTensor
 
 namespace AlgebraicGeometry
 
-attribute [local instance] hasColimits_sheafOfModules_toRingCat
+attribute [local instance] Stacks.AlgebraicGeometry.hasColimits_sheafOfModules_toRingCat
 attribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts
 
 namespace Scheme.Hom
@@ -123,19 +123,19 @@ variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 /-- **The pullback `pr₁^*ω` of a local differential form on `X` along the first projection of
 `X ×_S Y`**, read over the base `S`: the canonical map of [Stacks, Tag 0FL5] for the commutative
 square whose vertical arrows are `pr₁ ≫ a` and the identity of `S`. -/
-noncomputable abbrev deRhamBoxLeftPullback (n : ℤ) (U : X.Opens)
-    (ω : Γ(relativeDifferentialForms a n, U)) :
-    Γ(relativeDifferentialForms (pullback.fst a b ≫ a) n, pullback.fst a b ⁻¹ᵁ U) :=
-  relativeDifferentialFormsPullback (pullback.fst a b) a (pullback.fst a b ≫ a) (𝟙 S)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxLeftPullback (n : ℤ) (U : X.Opens)
+    (ω : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms a n, U)) :
+    Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst a b ≫ a) n, pullback.fst a b ⁻¹ᵁ U) :=
+  Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback (pullback.fst a b) a (pullback.fst a b ≫ a) (𝟙 S)
     (Category.comp_id (pullback.fst a b ≫ a)).symm n U ω
 
 /-- **The pullback `pr₂^*η` of a local differential form on `Y` along the second projection of
 `X ×_S Y`**, read over the base `S`: the canonical map of [Stacks, Tag 0FL5] for the commutative
 square whose vertical arrows are `pr₁ ≫ a` and the identity of `S`. -/
-noncomputable abbrev deRhamBoxRightPullback (n : ℤ) (V : Y.Opens)
-    (η : Γ(relativeDifferentialForms b n, V)) :
-    Γ(relativeDifferentialForms (pullback.fst a b ≫ a) n, pullback.snd a b ⁻¹ᵁ V) :=
-  relativeDifferentialFormsPullback (pullback.snd a b) b (pullback.fst a b ≫ a) (𝟙 S)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxRightPullback (n : ℤ) (V : Y.Opens)
+    (η : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms b n, V)) :
+    Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst a b ≫ a) n, pullback.snd a b ⁻¹ᵁ V) :=
+  Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback (pullback.snd a b) b (pullback.fst a b ≫ a) (𝟙 S)
     ((IsPullback.of_hasPullback a b).w.symm.trans
       (Category.comp_id (pullback.fst a b ≫ a)).symm) n V η
 
@@ -143,40 +143,40 @@ noncomputable abbrev deRhamBoxRightPullback (n : ℤ) (V : Y.Opens)
 comparison of [Stacks, Tag 01CI] followed by the functorial map on exterior powers of the
 canonical map `pr₁^*Ω_{X/S} ⟶ Ω_{X ×_S Y/S}` is the factorization
 `AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap` is defined by. -/
-theorem pieceMap_deRhamBoxLeftMap_modulesPullbackUnit (p : ℕ) (U : X.Opens)
-    (ω : Γ(relativeDifferentialForms a (p : ℤ), U)) :
-    (SheafOfModules.GradedAlgebra.IsExteriorAlgebra.pieceMap
-        (deRhamBoxAlgebrasLeft a b).exterior_isExteriorAlgebra
-        (deRhamAlgebras (pullback.fst a b ≫ a)).exterior_isExteriorAlgebra
-        (deRhamBoxLeftMap a b) (p : ℤ)).val.app (op (pullback.fst a b ⁻¹ᵁ U))
-      ((Scheme.Modules.exteriorPowerPullbackIso (pullback.fst a b)
-          (relativeDifferentials a) (p : ℤ)).hom.val.app (op (pullback.fst a b ⁻¹ᵁ U))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pieceMap_deRhamBoxLeftMap_modulesPullbackUnit (p : ℕ) (U : X.Opens)
+    (ω : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms a (p : ℤ), U)) :
+    (Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.pieceMap
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxAlgebrasLeft a b).exterior_isExteriorAlgebra
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)).exterior_isExteriorAlgebra
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxLeftMap a b) (p : ℤ)).val.app (op (pullback.fst a b ⁻¹ᵁ U))
+      ((Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerPullbackIso (pullback.fst a b)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials a) (p : ℤ)).hom.val.app (op (pullback.fst a b ⁻¹ᵁ U))
         (modulesPullbackUnit (pullback.fst a b)
-          (relativeDifferentialForms a (p : ℤ)) U ω)) =
-      deRhamBoxLeftPullback a b (p : ℤ) U ω :=
-  (relativeDifferentialFormsPullback_eq (pullback.fst a b) a (pullback.fst a b ≫ a) (𝟙 S)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms a (p : ℤ)) U ω)) =
+      Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxLeftPullback a b (p : ℤ) U ω :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_eq (pullback.fst a b) a (pullback.fst a b ≫ a) (𝟙 S)
     (Category.comp_id (pullback.fst a b ≫ a)).symm (p : ℤ) U ω).symm
 
 /-- **The right leg of the Künneth comparison on a pullback unit is the pullback of a form**, the
 statement of `AlgebraicGeometry.Scheme.Hom.pieceMap_deRhamBoxLeftMap_modulesPullbackUnit` for the
 second projection. -/
-theorem pieceMap_deRhamBoxRightMap_modulesPullbackUnit (q : ℕ) (V : Y.Opens)
-    (η : Γ(relativeDifferentialForms b (q : ℤ), V)) :
-    (SheafOfModules.GradedAlgebra.IsExteriorAlgebra.pieceMap
-        (deRhamBoxAlgebrasRight a b).exterior_isExteriorAlgebra
-        (deRhamAlgebras (pullback.fst a b ≫ a)).exterior_isExteriorAlgebra
-        (deRhamBoxRightMap a b) (q : ℤ)).val.app (op (pullback.snd a b ⁻¹ᵁ V))
-      ((Scheme.Modules.exteriorPowerPullbackIso (pullback.snd a b)
-          (relativeDifferentials b) (q : ℤ)).hom.val.app (op (pullback.snd a b ⁻¹ᵁ V))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pieceMap_deRhamBoxRightMap_modulesPullbackUnit (q : ℕ) (V : Y.Opens)
+    (η : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms b (q : ℤ), V)) :
+    (Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.pieceMap
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxAlgebrasRight a b).exterior_isExteriorAlgebra
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)).exterior_isExteriorAlgebra
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxRightMap a b) (q : ℤ)).val.app (op (pullback.snd a b ⁻¹ᵁ V))
+      ((Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerPullbackIso (pullback.snd a b)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials b) (q : ℤ)).hom.val.app (op (pullback.snd a b ⁻¹ᵁ V))
         (modulesPullbackUnit (pullback.snd a b)
-          (relativeDifferentialForms b (q : ℤ)) V η)) =
-      deRhamBoxRightPullback a b (q : ℤ) V η :=
-  (relativeDifferentialFormsPullback_eq (pullback.snd a b) b (pullback.fst a b ≫ a) (𝟙 S)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms b (q : ℤ)) V η)) =
+      Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxRightPullback a b (q : ℤ) V η :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_eq (pullback.snd a b) b (pullback.fst a b ≫ a) (𝟙 S)
     ((IsPullback.of_hasPullback a b).w.symm.trans
       (Category.comp_id (pullback.fst a b ≫ a)).symm) (q : ℤ) V η).symm
 
 /-- A composite of two morphisms of presheaves of modules commutes with restriction. -/
-private theorem comp_app_map_apply {C : Type*} [Category C] {R : Cᵒᵖ ⥤ RingCat}
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.comp_app_map_apply {C : Type*} [Category C] {R : Cᵒᵖ ⥤ RingCat}
     {M₁ M₂ M₃ : _root_.PresheafOfModules R} (f : M₁ ⟶ M₂) (g : M₂ ⟶ M₃) {X Y : Cᵒᵖ} (i : X ⟶ Y)
     (x : M₁.obj X) :
     g.app Y (f.app Y (M₁.map i x)) = M₃.map i (g.app X (f.app X x)) := by
@@ -185,88 +185,88 @@ private theorem comp_app_map_apply {C : Type*} [Category C] {R : Cᵒᵖ ⥤ Rin
 /-- `AlgebraicGeometry.Scheme.Hom.pieceMap_deRhamBoxLeftMap_modulesPullbackUnit` on a pullback
 unit restricted to a smaller open of the fibre product: both factors are morphisms of sheaves, so
 the restriction passes through them. -/
-theorem pieceMap_deRhamBoxLeftMap_restrict (p : ℕ) {U : X.Opens}
-    (ω : Γ(relativeDifferentialForms a (p : ℤ), U)) (W : (pullback a b).Opens)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pieceMap_deRhamBoxLeftMap_restrict (p : ℕ) {U : X.Opens}
+    (ω : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms a (p : ℤ), U)) (W : (pullback a b).Opens)
     (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U) :
-    (SheafOfModules.GradedAlgebra.IsExteriorAlgebra.pieceMap
-        (deRhamBoxAlgebrasLeft a b).exterior_isExteriorAlgebra
-        (deRhamAlgebras (pullback.fst a b ≫ a)).exterior_isExteriorAlgebra
-        (deRhamBoxLeftMap a b) (p : ℤ)).val.app (op W)
-      ((Scheme.Modules.exteriorPowerPullbackIso (pullback.fst a b)
-          (relativeDifferentials a) (p : ℤ)).hom.val.app (op W)
+    (Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.pieceMap
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxAlgebrasLeft a b).exterior_isExteriorAlgebra
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)).exterior_isExteriorAlgebra
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxLeftMap a b) (p : ℤ)).val.app (op W)
+      ((Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerPullbackIso (pullback.fst a b)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials a) (p : ℤ)).hom.val.app (op W)
         (((Scheme.Modules.pullback (pullback.fst a b)).obj
-            (relativeDifferentialForms a (p : ℤ))).presheaf.map (homOfLE hW₁).op
+            (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms a (p : ℤ))).presheaf.map (homOfLE hW₁).op
           (modulesPullbackUnit (pullback.fst a b)
-            (relativeDifferentialForms a (p : ℤ)) U ω))) =
-      (relativeDifferentialForms (pullback.fst a b ≫ a) (p : ℤ)).presheaf.map (homOfLE hW₁).op
-        (deRhamBoxLeftPullback a b (p : ℤ) U ω) := by
-  exact (comp_app_map_apply _ _ (homOfLE hW₁).op _).trans
-    (congrArg _ (pieceMap_deRhamBoxLeftMap_modulesPullbackUnit a b p _ _))
+            (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms a (p : ℤ)) U ω))) =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst a b ≫ a) (p : ℤ)).presheaf.map (homOfLE hW₁).op
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxLeftPullback a b (p : ℤ) U ω) := by
+  exact (Stacks.AlgebraicGeometry.Scheme.Hom.comp_app_map_apply _ _ (homOfLE hW₁).op _).trans
+    (congrArg _ (Stacks.AlgebraicGeometry.Scheme.Hom.pieceMap_deRhamBoxLeftMap_modulesPullbackUnit a b p _ _))
 
 /-- `AlgebraicGeometry.Scheme.Hom.pieceMap_deRhamBoxRightMap_modulesPullbackUnit` on a pullback
 unit restricted to a smaller open of the fibre product. -/
-theorem pieceMap_deRhamBoxRightMap_restrict (q : ℕ) {V : Y.Opens}
-    (η : Γ(relativeDifferentialForms b (q : ℤ), V)) (W : (pullback a b).Opens)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pieceMap_deRhamBoxRightMap_restrict (q : ℕ) {V : Y.Opens}
+    (η : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms b (q : ℤ), V)) (W : (pullback a b).Opens)
     (hW₂ : W ≤ pullback.snd a b ⁻¹ᵁ V) :
-    (SheafOfModules.GradedAlgebra.IsExteriorAlgebra.pieceMap
-        (deRhamBoxAlgebrasRight a b).exterior_isExteriorAlgebra
-        (deRhamAlgebras (pullback.fst a b ≫ a)).exterior_isExteriorAlgebra
-        (deRhamBoxRightMap a b) (q : ℤ)).val.app (op W)
-      ((Scheme.Modules.exteriorPowerPullbackIso (pullback.snd a b)
-          (relativeDifferentials b) (q : ℤ)).hom.val.app (op W)
+    (Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.pieceMap
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxAlgebrasRight a b).exterior_isExteriorAlgebra
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)).exterior_isExteriorAlgebra
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxRightMap a b) (q : ℤ)).val.app (op W)
+      ((Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerPullbackIso (pullback.snd a b)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials b) (q : ℤ)).hom.val.app (op W)
         (((Scheme.Modules.pullback (pullback.snd a b)).obj
-            (relativeDifferentialForms b (q : ℤ))).presheaf.map (homOfLE hW₂).op
+            (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms b (q : ℤ))).presheaf.map (homOfLE hW₂).op
           (modulesPullbackUnit (pullback.snd a b)
-            (relativeDifferentialForms b (q : ℤ)) V η))) =
-      (relativeDifferentialForms (pullback.fst a b ≫ a) (q : ℤ)).presheaf.map (homOfLE hW₂).op
-        (deRhamBoxRightPullback a b (q : ℤ) V η) := by
-  exact (comp_app_map_apply _ _ (homOfLE hW₂).op _).trans
-    (congrArg _ (pieceMap_deRhamBoxRightMap_modulesPullbackUnit a b q _ _))
+            (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms b (q : ℤ)) V η))) =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst a b ≫ a) (q : ℤ)).presheaf.map (homOfLE hW₂).op
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxRightPullback a b (q : ℤ) V η) := by
+  exact (Stacks.AlgebraicGeometry.Scheme.Hom.comp_app_map_apply _ _ (homOfLE hW₂).op _).trans
+    (congrArg _ (Stacks.AlgebraicGeometry.Scheme.Hom.pieceMap_deRhamBoxRightMap_modulesPullbackUnit a b q _ _))
 
 /-- **The degreewise de Rham Künneth comparison on a pure external tensor section is the wedge
 product of the two pullbacks.** On the `(p, q)` summand it carries the section of
 `Ω^p_{X/S} ⊠ Ω^q_{Y/S}` attached to a local `p`-form `ω` on `X` and a local `q`-form `η` on `Y`
 to `pr₁^*ω ∧ pr₂^*η`, the product being taken in the exterior algebra `Ω^•_{X ×_S Y/S}`. -/
-theorem prodWedgeHom_deRhamBoxSummandIso_inv_externalTensorSection (n : ℕ)
-    (j : deRhamBoxIndex n) {U : X.Opens} {V : Y.Opens}
-    (ω : Γ(relativeDifferentialForms a (j.val.1 : ℤ), U))
-    (η : Γ(relativeDifferentialForms b (j.val.2 : ℤ), V))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.prodWedgeHom_deRhamBoxSummandIso_inv_externalTensorSection (n : ℕ)
+    (j : Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxIndex n) {U : X.Opens} {V : Y.Opens}
+    (ω : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms a (j.val.1 : ℤ), U))
+    (η : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms b (j.val.2 : ℤ), V))
     (W : (pullback a b).Opens) (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U)
     (hW₂ : W ≤ pullback.snd a b ⁻¹ᵁ V) :
-    (SheafOfModules.prodWedgeHom (deRhamBoxAlgebrasLeft a b) (deRhamBoxAlgebrasRight a b)
-          (deRhamAlgebras (pullback.fst a b ≫ a)) (deRhamBoxLeftMap a b)
-          (deRhamBoxRightMap a b) j.val.1 j.val.2).val.app (op W)
-        ((deRhamBoxSummandIso a b n j).inv.val.app (op W)
-          (externalTensorSection a b (relativeDifferentialForms a (j.val.1 : ℤ))
-            (relativeDifferentialForms b (j.val.2 : ℤ)) ω η W hW₁ hW₂)) =
-      SheafOfModules.formProduct (deRhamAlgebras (pullback.fst a b ≫ a)) j.val.1 j.val.2 (op W)
-        ((relativeDifferentialForms (pullback.fst a b ≫ a) (j.val.1 : ℤ)).presheaf.map
-          (homOfLE hW₁).op (deRhamBoxLeftPullback a b (j.val.1 : ℤ) U ω))
-        ((relativeDifferentialForms (pullback.fst a b ≫ a) (j.val.2 : ℤ)).presheaf.map
-          (homOfLE hW₂).op (deRhamBoxRightPullback a b (j.val.2 : ℤ) V η)) := by
+    (Stacks.SheafOfModules.prodWedgeHom (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxAlgebrasLeft a b) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxAlgebrasRight a b)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxLeftMap a b)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxRightMap a b) j.val.1 j.val.2).val.app (op W)
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxSummandIso a b n j).inv.val.app (op W)
+          (externalTensorSection a b (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms a (j.val.1 : ℤ))
+            (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms b (j.val.2 : ℤ)) ω η W hW₁ hW₂)) =
+      Stacks.AlgebraicGeometry.SheafOfModules.formProduct (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)) j.val.1 j.val.2 (op W)
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst a b ≫ a) (j.val.1 : ℤ)).presheaf.map
+          (homOfLE hW₁).op (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxLeftPullback a b (j.val.1 : ℤ) U ω))
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst a b ≫ a) (j.val.2 : ℤ)).presheaf.map
+          (homOfLE hW₂).op (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxRightPullback a b (j.val.2 : ℤ) V η)) := by
   refine Eq.trans (congrArg (fun z =>
-    (SheafOfModules.prodWedgeHom (deRhamBoxAlgebrasLeft a b) (deRhamBoxAlgebrasRight a b)
-        (deRhamAlgebras (pullback.fst a b ≫ a)) (deRhamBoxLeftMap a b)
-        (deRhamBoxRightMap a b) j.val.1 j.val.2).val.app (op W)
-      ((deRhamBoxSummandIso a b n j).inv.val.app (op W) z))
-    (externalTensorSection_eq_tensorSheafUnit a b (relativeDifferentialForms a (j.val.1 : ℤ))
-      (relativeDifferentialForms b (j.val.2 : ℤ)) ω η W hW₁ hW₂)) ?_
+    (Stacks.SheafOfModules.prodWedgeHom (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxAlgebrasLeft a b) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxAlgebrasRight a b)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxLeftMap a b)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxRightMap a b) j.val.1 j.val.2).val.app (op W)
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxSummandIso a b n j).inv.val.app (op W) z))
+    (externalTensorSection_eq_tensorSheafUnit a b (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms a (j.val.1 : ℤ))
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms b (j.val.2 : ℤ)) ω η W hW₁ hW₂)) ?_
   refine Eq.trans (congrArg (fun z =>
-    (SheafOfModules.prodWedgeHom (deRhamBoxAlgebrasLeft a b) (deRhamBoxAlgebrasRight a b)
-        (deRhamAlgebras (pullback.fst a b ≫ a)) (deRhamBoxLeftMap a b)
-        (deRhamBoxRightMap a b) j.val.1 j.val.2).val.app (op W) z)
+    (Stacks.SheafOfModules.prodWedgeHom (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxAlgebrasLeft a b) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxAlgebrasRight a b)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxLeftMap a b)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxRightMap a b) j.val.1 j.val.2).val.app (op W) z)
     (tensorSheafMapIso_inv_val_app_tensorSheafUnit
-      (Scheme.Modules.exteriorPowerPullbackIso (pullback.fst a b)
-        (relativeDifferentials a) (j.val.1 : ℤ)).symm
-      (Scheme.Modules.exteriorPowerPullbackIso (pullback.snd a b)
-        (relativeDifferentials b) (j.val.2 : ℤ)).symm (op W) _ _)) ?_
-  refine Eq.trans (SheafOfModules.prodWedgeHom_unit (deRhamBoxAlgebrasLeft a b)
-    (deRhamBoxAlgebrasRight a b) (deRhamAlgebras (pullback.fst a b ≫ a))
-    (deRhamBoxLeftMap a b) (deRhamBoxRightMap a b) j.val.1 j.val.2 (op W) _ _) ?_
-  exact congrArg₂ (fun u v => ((deRhamAlgebras (pullback.fst a b ≫ a)).exterior.mul
+      (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerPullbackIso (pullback.fst a b)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials a) (j.val.1 : ℤ)).symm
+      (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerPullbackIso (pullback.snd a b)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials b) (j.val.2 : ℤ)).symm (op W) _ _)) ?_
+  refine Eq.trans (Stacks.SheafOfModules.prodWedgeHom_unit (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxAlgebrasLeft a b)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxAlgebrasRight a b) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+    (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxLeftMap a b) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamBoxRightMap a b) j.val.1 j.val.2 (op W) _ _) ?_
+  exact congrArg₂ (fun u v => ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)).exterior.mul
       (j.val.1 : ℤ) (j.val.2 : ℤ)).app (op W) u v)
-    (pieceMap_deRhamBoxLeftMap_restrict a b j.val.1 ω W hW₁)
-    (pieceMap_deRhamBoxRightMap_restrict a b j.val.2 η W hW₂)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.pieceMap_deRhamBoxLeftMap_restrict a b j.val.1 ω W hW₁)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.pieceMap_deRhamBoxRightMap_restrict a b j.val.2 η W hW₂)
 
 end Scheme.Hom
 

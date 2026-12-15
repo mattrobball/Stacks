@@ -61,15 +61,17 @@ small étale neighbourhood lies over the image of the geometric point
 * [Stacks Project, Tag 06NF](https://stacks.math.columbia.edu/tag/06NF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The flatness half of Stacks 06LW for a fibre over a field factoring through a chart.**
 Let `g : X ⟶ Y` be a flat, locally finitely presented morphism of algebraic spaces over `S`, let
@@ -87,12 +89,12 @@ theorem exists_isOpenSubspace_isFlat_vanishingSubfunctor_of_isRegular_fiber_fact
     {r : ℕ} (fs : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     (V : BigFppfOver B S hS) (q : yoneda.obj V ⟶ Y.obj)
     (hqS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
     (hqE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
-    {k' : Type u} [Field k'] (hk' : B.Contains (Spec (.of k'))) (b' : Spec (.of k') ⟶ S)
+    {k' : Type u} [Field k'] (hk' : B.Contains (AlgebraicGeometry.Spec (.of k'))) (b' : AlgebraicGeometry.Spec (.of k') ⟶ S)
     (ρ : (Over.mk (⟨b'⟩ : B.obj hk' ⟶ B.obj hS) : BigFppfOver B S hS) ⟶ V)
     (ξ : F ⟶ X) {π : F.obj ⟶ yoneda.obj (Over.mk (⟨b'⟩ : B.obj hk' ⟶ B.obj hS))}
     (sq : IsPullback ξ.hom π g (yoneda.map ρ ≫ q))
@@ -136,3 +138,4 @@ theorem exists_isOpenSubspace_isFlat_vanishingSubfunctor_of_isRegular_fiber_fact
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -64,9 +64,10 @@ locally of finite type, so that hypothesis is carried here as an explicit argume
 * [Stacks Project, Tag 03FP](https://stacks.math.columbia.edu/tag/03FP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂ u
 
@@ -276,8 +277,8 @@ theorem isAlgebraicSpace_sheafPullback_of_descent (B B' : BigFppfSite.{u})
     (quotientMap_etale B' S hS' (i.map t) (i.map s) hrep)
   let : PreservesColimits (i.sheafPullback (Type u) J K) :=
     (i.sheafAdjunctionContinuous (Type u) J K).leftAdjoint_preservesColimits
-  let e := coequalizerIsoOfNatIso J.yoneda (i ⋙ K.yoneda) (i.sheafPullback (Type u) J K)
-    (pullbackYonedaIso i J K) s t
+  let e := CategoryTheory.coequalizerIsoOfNatIso J.yoneda (i ⋙ K.yoneda) (i.sheafPullback (Type u) J K)
+    (CategoryTheory.pullbackYonedaIso i J K) s t
     (show J.yoneda.obj U ⟶ (⟨F, hF.isSheaf⟩ : Sheaf J (Type u)) from ⟨q⟩)
     (by apply Sheaf.hom_ext; exact hR.w)
     (show (i ⋙ K.yoneda).obj U ⟶ Q from ⟨q'⟩)
@@ -287,3 +288,4 @@ theorem isAlgebraicSpace_sheafPullback_of_descent (B B' : BigFppfSite.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -70,7 +70,8 @@ applied as terms.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open ExtensionByZeroModules Stacks.DerivedGlueing
 
@@ -79,6 +80,7 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-! ### Diagram chases -/
 
@@ -170,13 +172,13 @@ theorem conj_compat {𝒞 𝒟 : Type*} [Category* 𝒞] [Category* 𝒟] (P : �
 
 end Chases
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The comparison of derived pullbacks along two inclusions of opens -/
 
 /-- The composition comparison of Stacks 0D5S read through an equality of composites is the
 comparison attached to the factorization. -/
-theorem derivedPullbackCompObj_trans_congrObj {Y Z T : Scheme.{u}} (a : Y ⟶ Z) (b : Z ⟶ T)
+theorem derivedPullbackCompObj_trans_congrObj {Y Z T : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ Z) (b : Z ⟶ T)
     (c : Y ⟶ T) (h : a ≫ b = c) (K : DerivedCategory T.Modules) :
     Scheme.derivedPullbackCompObj a b K ≪≫ Scheme.derivedPullbackCongrObj h K =
       (Stacks.DerivedPullback.schemeFactorIso a b c h).app K := by
@@ -235,7 +237,7 @@ subscheme `⊤` to `D(𝒪_X)`; an equivalence (`Stacks.DerivedGlueing.topExtens
 -/
 def topExtension :
     DerivedCategory (⊤ : X.Opens).toScheme.Modules ⥤ DerivedCategory X.Modules :=
-  (jShriek (⊤ : X.Opens) (underlyingRingSheaf X.toRingedSpace)).mapDerivedCategory
+  (jShriek (⊤ : X.Opens) (DerivedGlueing.underlyingRingSheaf X.toRingedSpace)).mapDerivedCategory
 
 /-- Restriction from `U` to `V` in the model of Situation 0D67: extension by zero followed by
 restriction of complexes. -/
@@ -262,9 +264,9 @@ theorem openResComp_pentagon (W T O U : X.Opens) (hWT : W ≤ T) (hTO : T ≤ O)
 followed by restriction to `U`. -/
 def openResTopIsoJStar (U : X.Opens) : openRes (le_top : U ≤ ⊤) ≅ topExtension X ⋙ jStarDerived U :=
   (mapDerivedCategoryCongr (eqToIso (openModuleRestriction_top_eq U))).symm ≪≫
-    (mapDerivedCategoryCompIso (jShriek (⊤ : X.Opens) (underlyingRingSheaf X.toRingedSpace))
-      (SheafOfModules.overFunctor.{u} (underlyingRingSheaf X.toRingedSpace) U ⋙
-        sliceToSubspace (underlyingRingSheaf X.toRingedSpace) U)).symm
+    (mapDerivedCategoryCompIso (jShriek (⊤ : X.Opens) (DerivedGlueing.underlyingRingSheaf X.toRingedSpace))
+      (SheafOfModules.overFunctor.{u} (DerivedGlueing.underlyingRingSheaf X.toRingedSpace) U ⋙
+        sliceToSubspace (DerivedGlueing.underlyingRingSheaf X.toRingedSpace) U)).symm
 
 /-- Restriction from `⊤` to `U` in the model of Situation 0D67 is extension by zero along `⊤`
 followed by derived pullback along `U ⟶ X`. -/
@@ -287,8 +289,8 @@ theorem openResTop_isLocalization (U : X.Opens) :
       (topExtensionDerivedEquivalence (X := X.toRingedSpace)).symm.fullyFaithfulFunctor
   have := hff.full
   have := hff.faithful
-  have adj := (Adjunction.mapDerivedCategory
-    (jShriekAdjunction U (structureSheafRing X.toRingedSpace))).comp
+  have adj := (CategoryTheory.Adjunction.mapDerivedCategory
+    (ExtensionByZeroModules.jShriekAdjunction U (structureSheafRing X.toRingedSpace))).comp
       (topExtensionDerivedEquivalence (X := X.toRingedSpace)).symm.toAdjunction
   have h : (topExtension X ⋙ jStarDerived U).IsLocalization (openResTopW U) :=
     adj.isLocalization'
@@ -510,3 +512,4 @@ theorem existsUnique_iso_of_derivedPullback_opens (hcover : sSup B = ⊤)
 end Glueing
 
 end AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing
+end Stacks

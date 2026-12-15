@@ -18,9 +18,11 @@ a weak Serre class of it.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 universe v₁ v₂ u₁ u₂
 
@@ -59,7 +61,7 @@ image of the whole category under the left adjoint. -/
 theorem isIso_counit_app_iff_prop_top_map {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
     [L.Full] [L.Faithful] (Y : D) :
     IsIso (adj.counit.app Y) ↔ ((⊤ : ObjectProperty C).map L) Y := by
-  rw [prop_map_iff, adj.isIso_counit_app_iff_mem_essImage]
+  rw [CategoryTheory.ObjectProperty.prop_map_iff, adj.isIso_counit_app_iff_mem_essImage]
   exact ⟨fun ⟨A, h⟩ => ⟨A, trivial, h⟩, fun ⟨A, _, h⟩ => ⟨A, h⟩⟩
 
 /-- **The image of a weak Serre class under a fully faithful exact left adjoint with an exact
@@ -75,19 +77,20 @@ theorem isWeakSerreClass_map {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
     [L.Full] [L.Faithful] [L.Additive] [R.Additive]
     [PreservesFiniteLimits L] [PreservesFiniteColimits L]
     [PreservesFiniteLimits R] [PreservesFiniteColimits R]
-    (P : ObjectProperty C) [P.IsWeakSerreClass] :
-    (P.map L).IsWeakSerreClass := by
+    (P : ObjectProperty C) [(IsWeakSerreClass P)] :
+    (IsWeakSerreClass (P.map L)) := by
   have := isWeakSerreClass_map_top adj
   refine (isWeakSerreClass_iff_prop_obj₂_of_exact _).2 ⟨?_, ?_⟩
-  · obtain ⟨X, hX⟩ := P.exists_prop_of_isWeakSerreClass
+  · obtain ⟨X, hX⟩ := (exists_prop_of_isWeakSerreClass P)
     exact ⟨L.obj X, X, hX, ⟨Iso.refl _⟩⟩
   intro S hS h₀ h₁ h₃ h₄
   simp only [prop_map_iff_of_adjunction adj P, isIso_counit_app_iff_prop_top_map adj]
     at h₀ h₁ h₃ h₄ ⊢
-  exact ⟨P.prop_obj₂_of_exact (ComposableArrows.mk₄ (R.map (S.map' 0 1)) (R.map (S.map' 1 2))
+  exact ⟨(prop_obj₂_of_exact P (ComposableArrows.mk₄ (R.map (S.map' 0 1)) (R.map (S.map' 1 2))
       (R.map (S.map' 2 3)) (R.map (S.map' 3 4)))
       (exact_mk₄ ((hS.exact' 0 1 2).map R) ((hS.exact' 1 2 3).map R) ((hS.exact' 2 3 4).map R))
-      h₀.1 h₁.1 h₃.1 h₄.1,
-    ((⊤ : ObjectProperty C).map L).prop_obj₂_of_exact S hS h₀.2 h₁.2 h₃.2 h₄.2⟩
+      h₀.1 h₁.1 h₃.1 h₄.1),
+    (prop_obj₂_of_exact ((⊤ : ObjectProperty C).map L) S hS h₀.2 h₁.2 h₃.2 h₄.2)⟩
 
 end CategoryTheory.ObjectProperty
+end Stacks

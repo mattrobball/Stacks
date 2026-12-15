@@ -14,6 +14,7 @@ then `IsAdic (I.map (Ideal.Quotient.mk J))`. Two modules proved this privately; 
 * `isAdic_map_quotient_mk`
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Topology
@@ -37,3 +38,4 @@ public theorem isAdic_map_quotient_mk {R : Type*} [CommRing R] [TopologicalSpace
     exact hn hx
 
 end
+end Stacks

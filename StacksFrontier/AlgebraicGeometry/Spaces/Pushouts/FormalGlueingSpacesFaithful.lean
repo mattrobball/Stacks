@@ -64,13 +64,15 @@ at every step.
 * [Stacks Project, Tag 0AF6](https://stacks.math.columbia.edu/tag/0AF6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Generalities -/
 
@@ -101,8 +103,8 @@ private theorem isIso_baseChange_fst_of_isPullback
     {X W T T₂ Q E : C} (g : W ⟶ X) (t : T ⟶ X)
     {p : E ⟶ T} {q : E ⟶ T₂} {m : T ⟶ Q} {d : T₂ ⟶ Q} [Mono d]
     (hpb : IsPullback p q m d)
-    (c : pullback t g ⟶ T₂) (hc : pullback.fst t g ≫ m = c ≫ d)
-    (κ : pullback (p ≫ t) g ⟶ pullback t g)
+    (c : Limits.pullback t g ⟶ T₂) (hc : pullback.fst t g ≫ m = c ≫ d)
+    (κ : Limits.pullback (p ≫ t) g ⟶ Limits.pullback t g)
     (hκfst : κ ≫ pullback.fst t g = pullback.fst (p ≫ t) g ≫ p)
     (hκsnd : κ ≫ pullback.snd t g = pullback.snd (p ≫ t) g) :
     IsIso κ := by
@@ -159,7 +161,7 @@ private theorem isIso_overPullback_map_homMk {C : Type*} [Category C] [HasPullba
     {X W : C} (g : W ⟶ X) {T₁ T₂ : Over X} {Q E : C}
     {m : T₁.left ⟶ Q} {d : T₂.left ⟶ Q} [Mono d]
     {p : E ⟶ T₁.left} {q : E ⟶ T₂.left} (hpb : IsPullback p q m d)
-    (c : pullback T₁.hom g ⟶ T₂.left) (hc : pullback.fst T₁.hom g ≫ m = c ≫ d) :
+    (c : Limits.pullback T₁.hom g ⟶ T₂.left) (hc : pullback.fst T₁.hom g ≫ m = c ≫ d) :
     IsIso ((Over.pullback g).map (Over.homMk p rfl : Over.mk (p ≫ T₁.hom) ⟶ T₁)) := by
   have : IsIso ((Over.forget W).map
       ((Over.pullback g).map (Over.homMk p rfl : Over.mk (p ≫ T₁.hom) ⟶ T₁))) :=
@@ -170,7 +172,7 @@ private theorem isIso_overPullback_map_homMk {C : Type*} [Category C] [HasPullba
 
 /-! ### Faithfulness -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -193,7 +195,7 @@ private theorem eq_of_overPullback_map_eq (D : FormalGlueingSituation B S hS)
     (hY : (Over.pullback D.f).map a₀ = (Over.pullback D.f).map b₀) :
     a₀ = b₀ := by
   -- the relative diagonal of `T₂`, kept opaque
-  obtain ⟨d, hdfst, hdsnd⟩ : ∃ d : T₂.left ⟶ pullback T₂.hom T₂.hom,
+  obtain ⟨d, hdfst, hdsnd⟩ : ∃ d : T₂.left ⟶ Limits.pullback T₂.hom T₂.hom,
       d ≫ pullback.fst T₂.hom T₂.hom = 𝟙 T₂.left ∧
         d ≫ pullback.snd T₂.hom T₂.hom = 𝟙 T₂.left :=
     ⟨pullback.lift (𝟙 T₂.left) (𝟙 T₂.left) rfl, pullback.lift_fst _ _ _,
@@ -201,7 +203,7 @@ private theorem eq_of_overPullback_map_eq (D : FormalGlueingSituation B S hS)
   have : IsSplitMono d := IsSplitMono.mk' ⟨pullback.fst T₂.hom T₂.hom, hdfst⟩
   have : Mono d := IsSplitMono.mono d
   -- the pair `(a₀, b₀)`, kept opaque
-  obtain ⟨m, hmfst, hmsnd⟩ : ∃ m : T₁.left ⟶ pullback T₂.hom T₂.hom,
+  obtain ⟨m, hmfst, hmsnd⟩ : ∃ m : T₁.left ⟶ Limits.pullback T₂.hom T₂.hom,
       m ≫ pullback.fst T₂.hom T₂.hom = a₀.left ∧
         m ≫ pullback.snd T₂.hom T₂.hom = b₀.left :=
     ⟨pullback.lift a₀.left b₀.left (by rw [Over.w, Over.w]), pullback.lift_fst _ _ _,
@@ -209,7 +211,7 @@ private theorem eq_of_overPullback_map_eq (D : FormalGlueingSituation B S hS)
   -- the relative equalizer, kept opaque
   obtain ⟨E, p, q, hpb, hE⟩ : ∃ (E : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (p : E ⟶ T₁.left)
       (q : E ⟶ T₂.left), IsPullback p q m d ∧ IsAlgebraicSpace B S hS E :=
-    ⟨pullback m d, pullback.fst m d, pullback.snd m d, IsPullback.of_hasPullback m d,
+    ⟨Limits.pullback m d, pullback.fst m d, pullback.snd m d, IsPullback.of_hasPullback m d,
       isAlgebraicSpace_pullback B S hS m d h₁ h₂
         (isAlgebraicSpace_pullback B S hS T₂.hom T₂.hom h₂ h₂ D.algebraicSpace_X)⟩
   -- the equalizer is where the two morphisms agree
@@ -278,3 +280,4 @@ instance faithful_formalGlueingFunctor (D : FormalGlueingSituation B S hS) :
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

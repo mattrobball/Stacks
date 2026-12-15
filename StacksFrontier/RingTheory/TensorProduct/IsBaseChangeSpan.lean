@@ -15,7 +15,9 @@ spans `N` over `S`.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsBaseChange
+open scoped _root_.IsBaseChange
 
 /-- If `N` is the base change of `M` along `R → S`, the image of `M` spans `N` over `S`. -/
 theorem span_range_eq_top {R S M N : Type*} [CommRing R] [CommRing S] [Algebra R S]
@@ -28,3 +30,4 @@ theorem span_range_eq_top {R S M N : Type*} [CommRing R] [CommRing S] [Algebra R
       (fun s _ hn => Submodule.smul_mem _ s hn) (fun _ _ => Submodule.add_mem _)
 
 end IsBaseChange
+end Stacks

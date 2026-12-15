@@ -37,11 +37,13 @@ presheaves of modules between the sectionwise cotangent complexes
 * [Stacks Project, Tag 08QX](https://stacks.math.columbia.edu/tag/08QX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -174,3 +176,4 @@ noncomputable def sectionwiseTowerBaseChangeComplexMap :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

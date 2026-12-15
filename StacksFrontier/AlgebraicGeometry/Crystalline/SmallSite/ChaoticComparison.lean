@@ -44,6 +44,7 @@ Everything below lives in the namespace `Crystalline.GlobalCrystallineSituation.
 * [Stacks Project, Tag 07GE](https://stacks.math.columbia.edu/tag/07GE)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -53,8 +54,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Abelian _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -102,7 +103,7 @@ def lerayRightDerivedGlobalSectionsIso (F : Sheaf (affineTopology S) AddCommGrpC
   haveI := SmallSite.preservesInjectiveObjects_restrictAffineToWhole hp
   Stacks.Cohomology.RightDerivedEdgeIso.edgeAppIso (restrictAffineToWhole S)
       (chaoticGlobalSections S) F j hF ≪≫
-    (Functor.rightDerivedIsoOfNatIso (gammaRestrictAffineToWholeIso hp) j).app F
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso (gammaRestrictAffineToWholeIso hp) j).app F
 
 include hp in
 /-- In Situation [Stacks, Tag 07MF] with `X` and `S` affine, let
@@ -143,3 +144,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

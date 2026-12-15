@@ -230,11 +230,11 @@ theorem yonedaSheaf_preservesFiniteColimits : PreservesFiniteColimits (yonedaShe
 points. -/
 @[stacks 05PN "enough points"]
 theorem epiPretopology_hasEnoughPoints :
-    GrothendieckTopology.HasConservativeFamily.{max u v}
+    CategoryTheory.GrothendieckTopology.HasConservativeFamily.{max u v}
       (epiPretopology 𝒜).toGrothendieck := by
   have : GrothendieckTopology.HasEnoughPoints.{max u v}
       (epiPretopology 𝒜).toGrothendieck := by
-    apply GrothendieckTopology.hasEnoughPoints_of_exists_finite_refinement
+    apply CategoryTheory.GrothendieckTopology.hasEnoughPoints_of_exists_finite_refinement
     intro X S hS
     obtain ⟨R, hR, hRS⟩ := (Pretopology.mem_toGrothendieck _ _ _).mp hS
     obtain ⟨V, f, hf, rfl⟩ := (epiPretopology_coverings 𝒜 X) ▸ hR
@@ -247,6 +247,6 @@ theorem epiPretopology_hasEnoughPoints :
       · exact (epiPretopology_coverings 𝒜 X).symm ▸ ⟨V, f, hf, rfl⟩
       · rintro Z q ⟨⟩
         exact Sieve.ofArrows_mk _ _ ()
-  exact GrothendieckTopology.HasConservativeFamily.of_hasEnoughPoints _
+  exact CategoryTheory.GrothendieckTopology.HasConservativeFamily.of_hasEnoughPoints _
 
 end Stacks.Injectives

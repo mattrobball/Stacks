@@ -70,7 +70,7 @@ theorem isFlasque_pushforward_of_spec_field (N : (Spec (.of K)).Modules) :
 
 /-- **The higher cohomology of a module pushed forward from a point vanishes.** -/
 theorem isZero_H_pushforward_of_spec_field (N : (Spec (.of K)).Modules) (i : ℕ) (hi : 0 < i) :
-    IsZero (((moduleGlobalSections X).rightDerived i).obj ((Scheme.Modules.pushforward x).obj N)) :=
+    IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived i).obj ((Scheme.Modules.pushforward x).obj N)) :=
   Stacks.Cech.Flasque.isZero_rightDerived_evaluation_of_isFlasque X.toTopCat X.ringCatSheaf ⊤ _
     (isFlasque_pushforward_of_spec_field x N) i hi
 
@@ -79,10 +79,10 @@ vanishes**: if `i ≫ π = g ≫ x` with `x` out of the spectrum of a field, the
 `Hⁿ(X, π_* i_* N) = 0` for `n > 0`. -/
 theorem isZero_H_pushforward_pushforward_of_comp_eq {Z T : Scheme.{u}} (i : Z ⟶ T) (π : T ⟶ X)
     (g : Z ⟶ Spec (.of K)) (h : i ≫ π = g ≫ x) (N : Z.Modules) (n : ℕ) (hn : 0 < n) :
-    IsZero (((moduleGlobalSections X).rightDerived n).obj
+    IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived n).obj
       ((Scheme.Modules.pushforward π).obj ((Scheme.Modules.pushforward i).obj N))) :=
   (isZero_H_pushforward_of_spec_field x ((Scheme.Modules.pushforward g).obj N) n hn).of_iso
-    (((moduleGlobalSections X).rightDerived n).mapIso
+    (((AlgebraicGeometry.moduleGlobalSections X).rightDerived n).mapIso
       ((Scheme.Modules.pushforwardComp i π).app N ≪≫
         (Scheme.Modules.pushforwardCongr h).app N ≪≫
         ((Scheme.Modules.pushforwardComp g x).app N).symm))

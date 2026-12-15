@@ -88,7 +88,7 @@ open Stacks.AlgebraicGeometry.ProjChartSections
 open Stacks.NonvanishingOpen (nonvanishingOpen)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (imageSectionsIso imageSectionsIso_smul)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (imageSectionsIso imageSectionsIso_smul)
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules

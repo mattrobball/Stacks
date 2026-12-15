@@ -90,7 +90,7 @@ namespace CompleteIntersection
 
 /-- A local ring that is a localization of `T` at a submonoid `M` is the localization of `T` at
 the prime lying under its maximal ideal. -/
-theorem isLocalization_primeCompl_under {T : Type*} [CommRing T] {S : Type*} [CommRing S]
+theorem _root_.Stacks.CompleteIntersection.isLocalization_primeCompl_under {T : Type*} [CommRing T] {S : Type*} [CommRing S]
     [Algebra T S] [IsLocalRing S] (M : Submonoid T) (hM : IsLocalization M S) :
     IsLocalization ((maximalIdeal S).comap (algebraMap T S)).primeCompl S := by
   have := hM
@@ -112,7 +112,7 @@ theorem isLocalization_primeCompl_under {T : Type*} [CommRing T] {S : Type*} [Co
         exact mul_mem c.property s.property⟩
 
 /-- `IsLocalization` read through an isomorphism of the base ring. -/
-theorem isLocalization_comap_of_ringEquiv {T T₀ : Type*} [CommRing T] [CommRing T₀] {B : Type*}
+theorem _root_.Stacks.CompleteIntersection.isLocalization_comap_of_ringEquiv {T T₀ : Type*} [CommRing T] [CommRing T₀] {B : Type*}
     [CommRing B] [Algebra T₀ B] [Algebra T B] (e : T ≃+* T₀)
     (he : ∀ x, algebraMap T₀ B (e x) = algebraMap T B x) (M : Submonoid T₀) [IsLocalization M B] :
     IsLocalization (Submonoid.comap (e : T →+* T₀) M) B
@@ -135,7 +135,7 @@ theorem isLocalization_comap_of_ringEquiv {T T₀ : Type*} [CommRing T] [CommRin
 /-- A local `k`-algebra essentially of finite type over `k` is the localization at a prime of a
 quotient of a polynomial ring over `k`. -/
 @[ega "IV 1.3.11" "base ring is a field"]
-theorem exists_finiteType_isLocalization_atPrime (k : Type u) [Field k] (S : Type v) [CommRing S]
+theorem _root_.Stacks.CompleteIntersection.exists_finiteType_isLocalization_atPrime (k : Type u) [Field k] (S : Type v) [CommRing S]
     [Algebra k S] [IsLocalRing S] [Algebra.EssFiniteType k S] :
     ∃ (n : ℕ) (J : Ideal (MvPolynomial (Fin n) k)) (_ : Algebra (MvPolynomial (Fin n) k ⧸ J) S) (_
       : IsScalarTower k (MvPolynomial (Fin n) k ⧸ J) S) (p : Ideal (MvPolynomial (Fin n) k ⧸ J)) (_
@@ -156,20 +156,20 @@ theorem exists_finiteType_isLocalization_atPrime (k : Type u) [Field k] (S : Typ
     exact IsScalarTower.algebraMap_apply k (Algebra.EssFiniteType.subalgebra k S) S x
   have : IsScalarTower k T S := IsScalarTower.of_algebraMap_eq hts
   have hloc :=
-    isLocalization_comap_of_ringEquiv (T₀ := Algebra.EssFiniteType.subalgebra k S) (B := S) (T :=
+    Stacks.CompleteIntersection.isLocalization_comap_of_ringEquiv (T₀ := Algebra.EssFiniteType.subalgebra k S) (B := S) (T :=
       T) (e : T ≃+* _) he (Algebra.EssFiniteType.submonoid k S)
   exact
     ⟨n, RingHom.ker F, algTS, inferInstance, (maximalIdeal S).comap (algebraMap T S),
-      inferInstance, isLocalization_primeCompl_under _ hloc⟩
+      inferInstance, Stacks.CompleteIntersection.isLocalization_primeCompl_under _ hloc⟩
 
 /-- A local `k`-algebra essentially of finite type over `k` is a quotient of a localization of a
 polynomial ring over `k` at a prime. -/
 @[ega "IV 1.3.11" "base ring is a field"]
-theorem exists_atPrime_surjective (k : Type u) [Field k] (S : Type v) [CommRing S] [Algebra k S]
+theorem _root_.Stacks.CompleteIntersection.exists_atPrime_surjective (k : Type u) [Field k] (S : Type v) [CommRing S] [Algebra k S]
     [IsLocalRing S] [Algebra.EssFiniteType k S] :
     ∃ (n : ℕ) (q : Ideal (MvPolynomial (Fin n) k)) (_ : q.IsPrime) (f :
       Localization.AtPrime q →ₐ[k] S), Function.Surjective f := by
-  obtain ⟨n, J, algTS, twr, p, hp, hL⟩ := exists_finiteType_isLocalization_atPrime k S
+  obtain ⟨n, J, algTS, twr, p, hp, hL⟩ := Stacks.CompleteIntersection.exists_finiteType_isLocalization_atPrime k S
   set P₀ := MvPolynomial (Fin n) k with hP₀
   set T := P₀ ⧸ J with hT
   have hgs : Function.Surjective (algebraMap P₀ T) := Ideal.Quotient.mk_surjective
@@ -203,20 +203,20 @@ theorem exists_atPrime_surjective (k : Type u) [Field k] (S : Type v) [CommRing 
   · exact IsLocalization.map_surjective_of_surjective q.primeCompl (Localization.AtPrime q) S hgs
 
 /-- `RingHom.ker` of a `k`-algebra map and of its underlying ring map are the same ideal. -/
-theorem ker_coe_algHom {k : Type u} [Field k] {S : Type v} [CommRing S] [Algebra k S] {A : Type*}
+theorem _root_.Stacks.CompleteIntersection.ker_coe_algHom {k : Type u} [Field k] {S : Type v} [CommRing S] [Algebra k S] {A : Type*}
     [CommRing A] [Algebra k A] (f : A →ₐ[k] S) : RingHom.ker ((f : A →+* S)) = RingHom.ker f := by
   ext x; simp [RingHom.mem_ker]
 
 /-- `RingHom.ker` of a composite of `k`-algebra maps and of the composite of the underlying ring
 maps are the same ideal. -/
-theorem ker_comp_coe_algHom {k : Type u} [Field k] {S : Type v} [CommRing S] [Algebra k S]
+theorem _root_.Stacks.CompleteIntersection.ker_comp_coe_algHom {k : Type u} [Field k] {S : Type v} [CommRing S] [Algebra k S]
     {A B : Type*} [CommRing A] [CommRing B] [Algebra k A] [Algebra k B] (f : B →ₐ[k] S)
     (ψ : A →ₐ[k] B) : RingHom.ker ((f : B →+* S).comp (ψ : A →+* B)) = RingHom.ker (f.comp ψ) := by
   ext x; simp [RingHom.mem_ker]
 
 /-- Given a `k`-algebra `T` with a prime `p` and a localization `Sq` of `T` at `p`, and an element
 `h ∉ p`, the localization `T_h` is again a `k`-algebra having `Sq` as a localization at a prime. -/
-theorem exists_isLocalization_atPrime_localizationAway {k : Type u} [Field k] {T : Type*}
+theorem _root_.Stacks.CompleteIntersection.exists_isLocalization_atPrime_localizationAway {k : Type u} [Field k] {T : Type*}
     [CommRing T] [Algebra k T] {Sq : Type*} [CommRing Sq] [Algebra k Sq] [Algebra T Sq]
     [IsScalarTower k T Sq] (p : Ideal T) [p.IsPrime] [IsLocalization.AtPrime Sq p] {h : T}
     (hh : h ∉ p) :
@@ -242,12 +242,12 @@ theorem exists_isLocalization_atPrime_localizationAway {k : Type u} [Field k] {T
       p.primeCompl (Submonoid.powers_le.mpr hh)
   exact
     ⟨algL, inferInstance, (maximalIdeal Sq).comap (algebraMap (Localization.Away h) Sq),
-      inferInstance, isLocalization_primeCompl_under _ hSloc⟩
+      inferInstance, Stacks.CompleteIntersection.isLocalization_primeCompl_under _ hSloc⟩
 
 /-- For a surjection `R ↠ S`, a prime `q ⊆ S` and a localization `A` of `R` at `q' = q ∩ R`, the
 natural map `A → S_q` is a surjection of `k`-algebras with kernel `(Ker(R → S))·A`. In other words
 `A/(Ker(R → S))·A` is the local ring `S_q`. -/
-theorem exists_surjective_algHom_ker_eq_map_ker {k : Type u} [Field k] {R : Type*} [CommRing R]
+theorem _root_.Stacks.CompleteIntersection.exists_surjective_algHom_ker_eq_map_ker {k : Type u} [Field k] {R : Type*} [CommRing R]
     [Algebra k R] {S : Type v} [CommRing S] [Algebra k S] [Algebra R S] [IsScalarTower k R S]
     (hf : Function.Surjective (algebraMap R S)) (q : Ideal S) [q.IsPrime] (A : Type*) [CommRing A]
     [Algebra R A] [Algebra k A] [IsScalarTower k R A]
@@ -321,19 +321,19 @@ end CompleteIntersection
 /-! ### Global and local complete intersections -/
 
 /-- A global complete intersection over `k` is a local one, the covering family being `{1}`. -/
-theorem IsGlobalCompleteIntersection.isLocalCompleteIntersection {k : Type u} [Field k] {A : Type*}
-    [CommRing A] [Algebra k A] (hA : IsGlobalCompleteIntersection k A) :
-    IsLocalCompleteIntersection k A :=
+theorem _root_.Stacks.IsGlobalCompleteIntersection.isLocalCompleteIntersection {k : Type u} [Field k] {A : Type*}
+    [CommRing A] [Algebra k A] (hA : Stacks.IsGlobalCompleteIntersection k A) :
+    Stacks.IsLocalCompleteIntersection k A :=
   ⟨{1}, by simp, fun g hg ↦ by
     rw [Set.mem_singleton_iff] at hg
-    exact hg ▸ isGlobalCompleteIntersection_localization k A 1 hA⟩
+    exact hg ▸ Stacks.isGlobalCompleteIntersection_localization k A 1 hA⟩
 
 /-- In a local complete intersection `A` over `k`, every proper ideal misses some `g` with `A_g` a
 global complete intersection over `k`. -/
-theorem IsLocalCompleteIntersection.exists_notMem_isGlobalCompleteIntersection {k : Type u}
-    [Field k] {A : Type*} [CommRing A] [Algebra k A] (hA : IsLocalCompleteIntersection k A)
+theorem _root_.Stacks.IsLocalCompleteIntersection.exists_notMem_isGlobalCompleteIntersection {k : Type u}
+    [Field k] {A : Type*} [CommRing A] [Algebra k A] (hA : Stacks.IsLocalCompleteIntersection k A)
     {p : Ideal A} (hp : p ≠ ⊤) :
-    ∃ g ∉ p, IsGlobalCompleteIntersection k (Localization.Away g) := by
+    ∃ g ∉ p, Stacks.IsGlobalCompleteIntersection k (Localization.Away g) := by
   obtain ⟨s, hspan, hgci⟩ := hA
   have hex : ∃ g ∈ s, g ∉ p := by
     by_contra hc
@@ -347,11 +347,11 @@ theorem IsLocalCompleteIntersection.exists_notMem_isGlobalCompleteIntersection {
 /-- A surjection onto `S` from a regular local `k`-algebra essentially of finite type over `k`
 whose kernel is generated by a regular sequence exhibits `S` as a complete intersection over
 `k`. -/
-theorem isCompleteIntersection_of_ker_eq_ofList {k : Type u} [Field k] {S : Type v} [CommRing S]
+theorem _root_.Stacks.isCompleteIntersection_of_ker_eq_ofList {k : Type u} [Field k] {S : Type v} [CommRing S]
     [Algebra k S] {A : Type u} [CommRing A] [Algebra k A] [IsRegularLocalRing A]
     [Algebra.EssFiniteType k A] {f : A →ₐ[k] S} (hf : Function.Surjective f) {rs : List A}
-    (hrs : IsRegular A rs) (hker : Ideal.ofList rs = RingHom.ker f) :
-    IsCompleteIntersection k S := by
+    (hrs : RingTheory.Sequence.IsRegular A rs) (hker : Ideal.ofList rs = RingHom.ker f) :
+    Stacks.IsCompleteIntersection k S := by
   refine
     ⟨A, ‹CommRing A›, ‹Algebra k A›, ‹IsRegularLocalRing A›, ‹Algebra.EssFiniteType k A›, rs, hrs,
       ⟨?_⟩⟩
@@ -363,7 +363,7 @@ theorem isCompleteIntersection_of_ker_eq_ofList {k : Type u} [Field k] {S : Type
 /-- For a presentation `S = k[x_i]/I` in finitely many variables and a prime `q ⊆ S`, the
 corresponding prime `q'` of `k[x_i]` has finite height at least that of `q`, so the codimension
 `c` with `height q' = height q + c` exists. -/
-theorem Algebra.Generators.exists_height_comap_eq {k : Type u} [Field k] {S : Type v} [CommRing S]
+theorem _root_.Stacks.Algebra.Generators.exists_height_comap_eq {k : Type u} [Field k] {S : Type v} [CommRing S]
     [Algebra k S] {ι : Type w} [Finite ι] (P : Algebra.Generators k S ι) (q : Ideal S)
     [q.IsPrime] : ∃ c : ℕ, (q.comap (algebraMap P.Ring S)).height = q.height + c := by
   set q' := q.comap (algebraMap P.Ring S) with hq'
@@ -377,7 +377,7 @@ theorem Algebra.Generators.exists_height_comap_eq {k : Type u} [Field k] {S : Ty
     ringKrullDim
         ((Localization.AtPrime q') ⧸ P.ker.map (algebraMap P.Ring (Localization.AtPrime q'))) =
       (q.height : WithBot ℕ∞) :=
-    ringKrullDim_quotient_map_ker_eq_height (algebraMap P.Ring S) P.algebraMap_surjective q _
+    Stacks.ringKrullDim_quotient_map_ker_eq_height (algebraMap P.Ring S) P.algebraMap_surjective q _
   obtain ⟨d, hdd⟩ : ∃ d : ℕ, ringKrullDim (Localization.AtPrime q') = (d : WithBot ℕ∞) := by
     obtain ⟨d, hd'⟩ :=
       ENat.ne_top_iff_exists.1
@@ -407,25 +407,25 @@ namespace CompleteIntersection
 /-- If the local ring `S_q` of a finite type `k`-algebra `S` at a
 prime `q` is also the local ring at a prime of a *global* complete intersection `B` over `k`, then
 `S_g` is a global complete intersection over `k` for some `g ∉ q`. -/
-theorem exists_notMem_isGlobalCompleteIntersection_of_atPrime {k : Type u} [Field k] {S : Type v}
+theorem _root_.Stacks.CompleteIntersection.exists_notMem_isGlobalCompleteIntersection_of_atPrime {k : Type u} [Field k] {S : Type v}
     [CommRing S] [Algebra k S] [Algebra.FiniteType k S] (q : Ideal S) [q.IsPrime] (Sq : Type*)
     [CommRing Sq] [Algebra S Sq] [IsLocalization.AtPrime Sq q] [Algebra k Sq]
     [IsScalarTower k S Sq] {B : Type*} [CommRing B] [Algebra k B] [Algebra B Sq]
     [IsScalarTower k B Sq] (b : Ideal B) [b.IsPrime] [IsLocalization.AtPrime Sq b]
-    (hB : IsGlobalCompleteIntersection k B) :
-    ∃ g ∉ q, IsGlobalCompleteIntersection k (Localization.Away g) := by
-  have hBft : Algebra.FiniteType k B := IsGlobalCompleteIntersection.finiteType k hB
+    (hB : Stacks.IsGlobalCompleteIntersection k B) :
+    ∃ g ∉ q, Stacks.IsGlobalCompleteIntersection k (Localization.Away g) := by
+  have hBft : Algebra.FiniteType k B := Stacks.IsGlobalCompleteIntersection.finiteType k hB
   have : Algebra.FinitePresentation k B := Algebra.FinitePresentation.of_finiteType.mp hBft
   have : Algebra.FinitePresentation k S := Algebra.FinitePresentation.of_finiteType.mp ‹_›
   obtain ⟨g₁, hg₁, g, hg, ⟨e⟩⟩ :=
-    Algebra.FinitePresentation.exists_algEquiv_localizationAway_of_algEquiv_atPrime b q Sq Sq
+    Stacks.Algebra.FinitePresentation.exists_algEquiv_localizationAway_of_algEquiv_atPrime b q Sq Sq
       (AlgEquiv.refl (R := k) (A₁ := Sq))
-  exact ⟨g, hg, gci_transport k e (isGlobalCompleteIntersection_localization k B g₁ hB)⟩
+  exact ⟨g, hg, Stacks.gci_transport k e (Stacks.isGlobalCompleteIntersection_localization k B g₁ hB)⟩
 
 /-- A surjection from a localization `k[y_1, …, y_m]_𝔭` of a polynomial ring onto a local ring `Sq`
 presents `Sq` as the local ring at a prime `p` of a finite type `k`-algebra `T` generated by `m`
 elements, the kernel of the surjection being generated by the kernel of the presentation. -/
-private theorem exists_generators_isLocalization_atPrime_of_surjective {k : Type u} [Field k]
+private theorem _root_.Stacks.CompleteIntersection.exists_generators_isLocalization_atPrime_of_surjective {k : Type u} [Field k]
     {m : ℕ} {𝔭 : Ideal (MvPolynomial (Fin m) k)} [𝔭.IsPrime] {Sq : Type*} [CommRing Sq]
     [Algebra k Sq] [IsLocalRing Sq] (F : Localization.AtPrime 𝔭 →ₐ[k] Sq)
     (hF : Function.Surjective F) :
@@ -475,7 +475,7 @@ private theorem exists_generators_isLocalization_atPrime_of_surjective {k : Type
   set p : Ideal T := (maximalIdeal Sq).comap (algebraMap T Sq) with hp
   have hpprime : p.IsPrime := inferInstance
   have : IsLocalization.AtPrime Sq p :=
-    isLocalization_primeCompl_under (Submonoid.map (algebraMap P₀ T) 𝔭.primeCompl) hSloc
+    Stacks.CompleteIntersection.isLocalization_primeCompl_under (Submonoid.map (algebraMap P₀ T) 𝔭.primeCompl) hSloc
   have hae :
     (MvPolynomial.aeval (fun i ↦ algebraMap P₀ T (MvPolynomial.X i)) : P₀ →ₐ[k] T) =
       IsScalarTower.toAlgHom k P₀ T := by
@@ -518,32 +518,32 @@ private theorem exists_generators_isLocalization_atPrime_of_surjective {k : Type
     ⟨T, inferInstance, inferInstance, inferInstance, algTS, inferInstance, p, hpprime,
       inferInstance, P, inferInstance, by
       rw [hPker, show (algebraMap P.Ring Rq : P₀ →+* Rq) = algebraMap P₀ Rq from RingHom.ext fun x ↦
-        rfl, hkerI, ker_coe_algHom F]⟩
+        rfl, hkerI, Stacks.CompleteIntersection.ker_coe_algHom F]⟩
 
 /-- Suppose the local ring `S_q` of a finite type `k`-algebra `S`
 is a quotient of a localization `k[y_1, …, y_m]_𝔭` of a polynomial ring at a prime by an ideal
 generated by a regular sequence. Then `S_g` is a global complete intersection over `k` for some
 `g ∉ q`. -/
-theorem exists_notMem_isGlobalCompleteIntersection_of_exists_isRegular {k : Type u} [Field k]
+theorem _root_.Stacks.CompleteIntersection.exists_notMem_isGlobalCompleteIntersection_of_exists_isRegular {k : Type u} [Field k]
     {S : Type v} [CommRing S] [Algebra k S] [Algebra.FiniteType k S] (q : Ideal S) [q.IsPrime]
     (Sq : Type*) [CommRing Sq] [Algebra S Sq] [IsLocalization.AtPrime Sq q] [Algebra k Sq]
     [IsScalarTower k S Sq] {m : ℕ} {𝔭 : Ideal (MvPolynomial (Fin m) k)} [𝔭.IsPrime]
     (F : Localization.AtPrime 𝔭 →ₐ[k] Sq) (hF : Function.Surjective F)
     (hreg :
       ∃ rs : List (Localization.AtPrime 𝔭),
-        IsRegular (Localization.AtPrime 𝔭) rs ∧ Ideal.ofList rs = RingHom.ker F) :
-    ∃ g ∉ q, IsGlobalCompleteIntersection k (Localization.Away g) := by
+        RingTheory.Sequence.IsRegular (Localization.AtPrime 𝔭) rs ∧ Ideal.ofList rs = RingHom.ker F) :
+    ∃ g ∉ q, Stacks.IsGlobalCompleteIntersection k (Localization.Away g) := by
   have hlocSq : IsLocalRing Sq := IsLocalization.AtPrime.isLocalRing Sq q
   obtain ⟨T, _, _, _, _, _, p, _, _, P, _, hPker⟩ :=
-    exists_generators_isLocalization_atPrime_of_surjective F hF
-  obtain ⟨c, hc⟩ := Algebra.Generators.exists_height_comap_eq P p
+    Stacks.CompleteIntersection.exists_generators_isLocalization_atPrime_of_surjective F hF
+  obtain ⟨c, hc⟩ := Stacks.Algebra.Generators.exists_height_comap_eq P p
   obtain ⟨rs, hrs, hker⟩ := hreg
-  have htfae := (Algebra.Generators.tfae_isGlobalCompleteIntersection_away k T P p c hc
+  have htfae := (Stacks.Algebra.Generators.tfae_isGlobalCompleteIntersection_away k T P p c hc
     (Localization.AtPrime 𝔭)).out 5 1
   obtain ⟨h, hh, hgci⟩ := htfae.mp ⟨rs, hrs, hker.trans hPker.symm⟩
   obtain ⟨_, _, p', _, _⟩ :=
-    exists_isLocalization_atPrime_localizationAway (k := k) (T := T) (Sq := Sq) p hh
-  exact exists_notMem_isGlobalCompleteIntersection_of_atPrime q Sq p' hgci
+    Stacks.CompleteIntersection.exists_isLocalization_atPrime_localizationAway (k := k) (T := T) (Sq := Sq) p hh
+  exact Stacks.CompleteIntersection.exists_notMem_isGlobalCompleteIntersection_of_atPrime q Sq p' hgci
 
 end CompleteIntersection
 
@@ -554,13 +554,13 @@ prime of `S`. Then: the local ring `S_q` is a complete intersection over `k`; `S
 complete intersection over `k` for some `g ∉ q`; `S_g` is a global complete intersection over `k`
 for some `g ∉ q`; and, for every presentation `S = k[x_i]/I` in finitely many variables, the
 ideal `I_{q'}` of `k[x_i]_{q'}` is generated by a regular sequence — are all equivalent. -/
-public theorem IsCompleteIntersection.localization_atPrime_tfae (k : Type u) [Field k] (S : Type v)
+public theorem _root_.Stacks.IsCompleteIntersection.localization_atPrime_tfae (k : Type u) [Field k] (S : Type v)
     [CommRing S] [Algebra k S] [Algebra.FiniteType k S] (q : Ideal S) [q.IsPrime] (Sq : Type*)
     [CommRing Sq] [Algebra S Sq] [IsLocalization.AtPrime Sq q] [Algebra k Sq]
     [IsScalarTower k S Sq] :
     List.TFAE
-      [IsCompleteIntersection k Sq, ∃ g ∉ q, IsLocalCompleteIntersection k (Localization.Away g),
-        ∃ g ∉ q, IsGlobalCompleteIntersection k (Localization.Away g),
+      [Stacks.IsCompleteIntersection k Sq, ∃ g ∉ q, Stacks.IsLocalCompleteIntersection k (Localization.Away g),
+        ∃ g ∉ q, Stacks.IsGlobalCompleteIntersection k (Localization.Away g),
         ∀ (ι : Type w) [Finite ι] (P : Algebra.Generators k S ι) (A : Type (max u w)) [CommRing A]
           [Algebra P.Ring A] [IsLocalization.AtPrime A (q.comap (algebraMap P.Ring S))],
           ∃ rs : List A,
@@ -577,37 +577,37 @@ public theorem IsCompleteIntersection.localization_atPrime_tfae (k : Type u) [Fi
       simp only [RingHom.mem_ker]
       change eqv.symm (Ideal.Quotient.mk (Ideal.ofList fs) x) = 0 ↔ x ∈ Ideal.ofList fs
       rw [map_eq_zero_iff _ eqv.symm.injective, Ideal.Quotient.eq_zero_iff_mem]
-    obtain ⟨m, 𝔭, h𝔭, f₀, hf₀⟩ := CompleteIntersection.exists_atPrime_surjective k R₀
+    obtain ⟨m, 𝔭, h𝔭, f₀, hf₀⟩ := Stacks.CompleteIntersection.exists_atPrime_surjective k R₀
     have hrlB : IsRegularLocalRing (Localization.AtPrime 𝔭) :=
-      IsRegularRing.isRegularLocalRing_of_isLocalization 𝔭 _
+      Stacks.IsRegularRing.isRegularLocalRing_of_isLocalization 𝔭 _
     refine
-      CompleteIntersection.exists_notMem_isGlobalCompleteIntersection_of_exists_isRegular q Sq
+      Stacks.CompleteIntersection.exists_notMem_isGlobalCompleteIntersection_of_exists_isRegular q Sq
         (g₀.comp f₀) (hg₀s.comp hf₀) ?_
     have h00SE :=
-      (IsRegularLocalRing.exists_isRegular_ker_tfae (f := (f₀ : Localization.AtPrime 𝔭 →+* R₀))
+      (Stacks.IsRegularLocalRing.exists_isRegular_ker_tfae (f := (f₀ : Localization.AtPrime 𝔭 →+* R₀))
             (g := (g₀ : R₀ →+* Sq)) hf₀ hg₀s).out
         3 1
     obtain ⟨rs, hrs, hrsker⟩ :=
-      h00SE.mp ⟨fs, hfs, by rw [CompleteIntersection.ker_coe_algHom g₀, hg₀ker]⟩
-    exact ⟨rs, hrs, by rw [hrsker, CompleteIntersection.ker_comp_coe_algHom g₀ f₀]⟩
+      h00SE.mp ⟨fs, hfs, by rw [Stacks.CompleteIntersection.ker_coe_algHom g₀, hg₀ker]⟩
+    exact ⟨rs, hrs, by rw [hrsker, Stacks.CompleteIntersection.ker_comp_coe_algHom g₀ f₀]⟩
   tfae_have 3 → 2 := by
     rintro ⟨g, hg, hgci⟩
     exact ⟨g, hg, hgci.isLocalCompleteIntersection⟩
   tfae_have 2 → 3 := by
     rintro ⟨g, hg, hlci⟩
     obtain ⟨algL, twrL, pL, hpL, hlocL⟩ :=
-      CompleteIntersection.exists_isLocalization_atPrime_localizationAway (k := k) (T := S) (Sq :=
+      Stacks.CompleteIntersection.exists_isLocalization_atPrime_localizationAway (k := k) (T := S) (Sq :=
         Sq) q hg
     obtain ⟨h, hh, hgci⟩ := hlci.exists_notMem_isGlobalCompleteIntersection hpL.ne_top
     obtain ⟨algM, twrM, pM, hpM, hlocM⟩ :=
-      CompleteIntersection.exists_isLocalization_atPrime_localizationAway (k := k) (T :=
+      Stacks.CompleteIntersection.exists_isLocalization_atPrime_localizationAway (k := k) (T :=
         Localization.Away g) (Sq := Sq) pL hh
-    exact CompleteIntersection.exists_notMem_isGlobalCompleteIntersection_of_atPrime q Sq pM hgci
+    exact Stacks.CompleteIntersection.exists_notMem_isGlobalCompleteIntersection_of_atPrime q Sq pM hgci
   tfae_have 3 → 4 := by
     intro h3 ι _ P A _ _ _
-    obtain ⟨c, hc⟩ := Algebra.Generators.exists_height_comap_eq P q
+    obtain ⟨c, hc⟩ := Stacks.Algebra.Generators.exists_height_comap_eq P q
     exact
-      ((Algebra.Generators.tfae_isGlobalCompleteIntersection_away k S P q c hc A).out 1 5).mp h3
+      ((Stacks.Algebra.Generators.tfae_isGlobalCompleteIntersection_away k S P q c hc A).out 1 5).mp h3
   tfae_have 4 → 3 := by
     intro h4
     obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp ‹Algebra.FiniteType k S›
@@ -623,9 +623,9 @@ public theorem IsCompleteIntersection.localization_atPrime_tfae (k : Type u) [Fi
       Algebra.Generators.ofSurjective (fun i ↦ F (MvPolynomial.X i))
         (by
           rw [hFe]; exact hFs)
-    obtain ⟨c, hc⟩ := Algebra.Generators.exists_height_comap_eq P q
+    obtain ⟨c, hc⟩ := Stacks.Algebra.Generators.exists_height_comap_eq P q
     exact
-      ((Algebra.Generators.tfae_isGlobalCompleteIntersection_away k S P q c hc
+      ((Stacks.Algebra.Generators.tfae_isGlobalCompleteIntersection_away k S P q c hc
                 (Localization.AtPrime (q.comap (algebraMap P.Ring S)))).out
             5 1).mp
         (h4 (ULift.{w} (Fin n)) P (Localization.AtPrime (q.comap (algebraMap P.Ring S))))
@@ -641,18 +641,18 @@ public theorem IsCompleteIntersection.localization_atPrime_tfae (k : Type u) [Fi
           rw [hfe]; exact hf)
     have hq'p : (q.comap (algebraMap P.Ring S)).IsPrime := Ideal.comap_isPrime _ _
     have hrlA : IsRegularLocalRing (Localization.AtPrime (q.comap (algebraMap P.Ring S))) :=
-      IsRegularRing.isRegularLocalRing_of_isLocalization (q.comap (algebraMap P.Ring S)) _
-    obtain ⟨c, hc⟩ := Algebra.Generators.exists_height_comap_eq P q
+      Stacks.IsRegularRing.isRegularLocalRing_of_isLocalization (q.comap (algebraMap P.Ring S)) _
+    obtain ⟨c, hc⟩ := Stacks.Algebra.Generators.exists_height_comap_eq P q
     obtain ⟨rs, hrs, hrsker⟩ :=
-      ((Algebra.Generators.tfae_isGlobalCompleteIntersection_away k S P q c hc
+      ((Stacks.Algebra.Generators.tfae_isGlobalCompleteIntersection_away k S P q c hc
                 (Localization.AtPrime (q.comap (algebraMap P.Ring S)))).out
             1 5).mp
         h3
     obtain ⟨θ, hθ, hθker⟩ :=
-      CompleteIntersection.exists_surjective_algHom_ker_eq_map_ker (k := k) (R := P.Ring)
+      Stacks.CompleteIntersection.exists_surjective_algHom_ker_eq_map_ker (k := k) (R := P.Ring)
         P.algebraMap_surjective q (Localization.AtPrime (q.comap (algebraMap P.Ring S))) Sq
     exact
-      isCompleteIntersection_of_ker_eq_ofList hθ hrs
+      Stacks.isCompleteIntersection_of_ker_eq_ofList hθ hrs
         (by
           rw [hrsker, hθker]; rfl)
   tfae_finish
@@ -681,17 +681,17 @@ presentation `Algebra.Generators k S ι` with `ι` finite, every localization `A
 in the form of `Algebra.Generators.tfae_isGlobalCompleteIntersection_away`. Entries 5-9 state
 item (4) for each one of the conditions (1)-(5) of 00SC separately, so item (4) holds whichever
 of the equivalent conditions is chosen. See the module docstring.", ega "IV 19.3.2" "special case"]
-public theorem IsCompleteIntersection.localization_atPrime_tfae_generators (k : Type u) [Field k]
+public theorem _root_.Stacks.IsCompleteIntersection.localization_atPrime_tfae_generators (k : Type u) [Field k]
     (S : Type v) [CommRing S] [Algebra k S] [Algebra.FiniteType k S] (q : Ideal S) [q.IsPrime]
     (Sq : Type*) [CommRing Sq] [Algebra S Sq] [IsLocalization.AtPrime Sq q] [Algebra k Sq]
     [IsScalarTower k S Sq] :
     List.TFAE
-      [IsCompleteIntersection k Sq, ∃ g ∉ q, IsLocalCompleteIntersection k (Localization.Away g),
-        ∃ g ∉ q, IsGlobalCompleteIntersection k (Localization.Away g),
+      [Stacks.IsCompleteIntersection k Sq, ∃ g ∉ q, Stacks.IsLocalCompleteIntersection k (Localization.Away g),
+        ∃ g ∉ q, Stacks.IsGlobalCompleteIntersection k (Localization.Away g),
         ∀ (ι : Type w) [Finite ι] (P : Algebra.Generators k S ι) (A : Type (max u w)) [CommRing A]
           [Algebra P.Ring A] [IsLocalization.AtPrime A (q.comap (algebraMap P.Ring S))] (c : ℕ),
           (q.comap (algebraMap P.Ring S)).height = q.height + c →
-            (∃ g ∉ q, IsGlobalCompleteIntersection k (Localization.Away g)) ∧
+            (∃ g ∉ q, Stacks.IsGlobalCompleteIntersection k (Localization.Away g)) ∧
             Submodule.spanFinrank (P.ker.map (algebraMap P.Ring A)) ≤ c ∧
             (⊤ : Submodule (A ⧸ P.ker.map (algebraMap P.Ring A))
                 (P.ker.map (algebraMap P.Ring A)).Cotangent).spanFinrank ≤ c ∧
@@ -705,7 +705,7 @@ public theorem IsCompleteIntersection.localization_atPrime_tfae_generators (k : 
         ∀ (ι : Type w) [Finite ι] (P : Algebra.Generators k S ι) (A : Type (max u w)) [CommRing A]
           [Algebra P.Ring A] [IsLocalization.AtPrime A (q.comap (algebraMap P.Ring S))] (c : ℕ),
           (q.comap (algebraMap P.Ring S)).height = q.height + c →
-            ∃ g ∉ q, IsGlobalCompleteIntersection k (Localization.Away g),
+            ∃ g ∉ q, Stacks.IsGlobalCompleteIntersection k (Localization.Away g),
         ∀ (ι : Type w) [Finite ι] (P : Algebra.Generators k S ι) (A : Type (max u w)) [CommRing A]
           [Algebra P.Ring A] [IsLocalization.AtPrime A (q.comap (algebraMap P.Ring S))] (c : ℕ),
           (q.comap (algebraMap P.Ring S)).height = q.height + c →
@@ -728,12 +728,12 @@ public theorem IsCompleteIntersection.localization_atPrime_tfae_generators (k : 
             ∃ rs : List A,
               RingTheory.Sequence.IsRegular A rs ∧
                 Ideal.ofList rs = P.ker.map (algebraMap P.Ring A)] := by
-  have old := IsCompleteIntersection.localization_atPrime_tfae.{u, v, w} k S q Sq
+  have old := Stacks.IsCompleteIntersection.localization_atPrime_tfae.{u, v, w} k S q Sq
   tfae_have 1 ↔ 2 := old.out 1 2
   tfae_have 1 ↔ 3 := old.out 1 3
   tfae_have 3 → 4 := by
     intro h3 ι _ P A _ _ _ c hc
-    have T := Algebra.Generators.tfae_isGlobalCompleteIntersection_away k S P q c hc A
+    have T := Stacks.Algebra.Generators.tfae_isGlobalCompleteIntersection_away k S P q c hc A
     exact ⟨h3, (T.out 1 2).mp h3, (T.out 1 3).mp h3, (T.out 1 4).mp h3, (T.out 1 5).mp h3⟩
   tfae_have 4 → 5 := by
     intro h ι _ P A _ _ _ c hc
@@ -752,25 +752,25 @@ public theorem IsCompleteIntersection.localization_atPrime_tfae_generators (k : 
     exact (h ι P A c hc).2.2.2.2
   tfae_have 5 → 9 := by
     intro h ι _ P A _ _ _ c hc
-    exact ((Algebra.Generators.tfae_isGlobalCompleteIntersection_away k S P q c hc A).out 1 5).mp
+    exact ((Stacks.Algebra.Generators.tfae_isGlobalCompleteIntersection_away k S P q c hc A).out 1 5).mp
       (h ι P A c hc)
   tfae_have 6 → 9 := by
     intro h ι _ P A _ _ _ c hc
-    exact ((Algebra.Generators.tfae_isGlobalCompleteIntersection_away k S P q c hc A).out 2 5).mp
+    exact ((Stacks.Algebra.Generators.tfae_isGlobalCompleteIntersection_away k S P q c hc A).out 2 5).mp
       (h ι P A c hc)
   tfae_have 7 → 9 := by
     intro h ι _ P A _ _ _ c hc
-    exact ((Algebra.Generators.tfae_isGlobalCompleteIntersection_away k S P q c hc A).out 3 5).mp
+    exact ((Stacks.Algebra.Generators.tfae_isGlobalCompleteIntersection_away k S P q c hc A).out 3 5).mp
       (h ι P A c hc)
   tfae_have 8 → 9 := by
     intro h ι _ P A _ _ _ c hc
-    exact ((Algebra.Generators.tfae_isGlobalCompleteIntersection_away k S P q c hc A).out 4 5).mp
+    exact ((Stacks.Algebra.Generators.tfae_isGlobalCompleteIntersection_away k S P q c hc A).out 4 5).mp
       (h ι P A c hc)
   tfae_have 9 → 3 := by
     intro h
     refine (old.out 4 3).mp ?_
     intro ι _ P A _ _ _
-    obtain ⟨c, hc⟩ := Algebra.Generators.exists_height_comap_eq P q
+    obtain ⟨c, hc⟩ := Stacks.Algebra.Generators.exists_height_comap_eq P q
     exact h ι P A c hc
   tfae_finish
 
@@ -778,12 +778,12 @@ public theorem IsCompleteIntersection.localization_atPrime_tfae_generators (k : 
 
 /-- A `k`-algebra `S` is a local complete intersection over `k` if and only if every maximal ideal
 `m` of `S` admits a `g ∉ m` with `S_g` a global complete intersection over `k`. -/
-theorem isLocalCompleteIntersection_iff_forall_isMaximal {k : Type u} [Field k] {S : Type v}
+theorem _root_.Stacks.isLocalCompleteIntersection_iff_forall_isMaximal {k : Type u} [Field k] {S : Type v}
     [CommRing S] [Algebra k S] :
-    IsLocalCompleteIntersection k S ↔
-      ∀ m : Ideal S, m.IsMaximal → ∃ g ∉ m, IsGlobalCompleteIntersection k (Localization.Away g) :=
+    Stacks.IsLocalCompleteIntersection k S ↔
+      ∀ m : Ideal S, m.IsMaximal → ∃ g ∉ m, Stacks.IsGlobalCompleteIntersection k (Localization.Away g) :=
   ⟨fun hS m hm ↦ hS.exists_notMem_isGlobalCompleteIntersection hm.ne_top, fun h ↦ by
-    refine ⟨{g : S | IsGlobalCompleteIntersection k (Localization.Away g)}, ?_, fun g hg ↦ hg⟩
+    refine ⟨{g : S | Stacks.IsGlobalCompleteIntersection k (Localization.Away g)}, ?_, fun g hg ↦ hg⟩
     by_contra hne
     obtain ⟨m, hm, hle⟩ := Ideal.exists_le_maximal _ hne
     obtain ⟨g, hgm, hgci⟩ := h m hm
@@ -815,16 +815,16 @@ universe of `S` with the `k`-algebra structure induced from `S` — the hypothes
 it, as `ℚ(x)` over `ℚ` shows. The source's appeal to quasi-compactness of `Spec S` is absent,
 `IsLocalCompleteIntersection` asking for a covering by an arbitrary set of elements generating
 the unit ideal. See the module docstring."]
-public theorem IsLocalCompleteIntersection.tfae (k : Type u) [Field k] (S : Type v) [CommRing S]
+public theorem _root_.Stacks.IsLocalCompleteIntersection.tfae (k : Type u) [Field k] (S : Type v) [CommRing S]
     [Algebra k S] [Algebra.FiniteType k S] :
     List.TFAE
-      [IsLocalCompleteIntersection k S,
+      [Stacks.IsLocalCompleteIntersection k S,
         ∀ (q : Ideal S) [q.IsPrime] (Sq : Type v) [CommRing Sq] [Algebra S Sq]
           [IsLocalization.AtPrime Sq q] [Algebra k Sq] [IsScalarTower k S Sq],
-          IsCompleteIntersection k Sq,
+          Stacks.IsCompleteIntersection k Sq,
         ∀ (m : Ideal S) [m.IsMaximal] (Sm : Type v) [CommRing Sm] [Algebra S Sm]
           [IsLocalization.AtPrime Sm m] [Algebra k Sm] [IsScalarTower k S Sm],
-          IsCompleteIntersection k Sm] := by
+          Stacks.IsCompleteIntersection k Sm] := by
   open Stacks.CompleteIntersection.LocalRings in
   tfae_have 1 → 2 := by
     intro hS q _ Sq _ _ _ _ _
@@ -836,7 +836,7 @@ public theorem IsLocalCompleteIntersection.tfae (k : Type u) [Field k] (S : Type
     have := hm.isPrime
     exact h m Sm
   tfae_have 3 → 1 := fun h ↦
-    isLocalCompleteIntersection_iff_forall_isMaximal.mpr fun m hm ↦
+    Stacks.isLocalCompleteIntersection_iff_forall_isMaximal.mpr fun m hm ↦
       have := hm.isPrime
       (isCompleteIntersection_iff_exists_notMem_isGlobalCompleteIntersection k S m
             (Localization.AtPrime m)).mp
@@ -850,7 +850,7 @@ intersection over `k`; every local ring of `S` is a complete intersection over `
 localization of `S` at a maximal ideal is a complete intersection over `k`.
 
 Alias of `IsLocalCompleteIntersection.tfae`. -/
-public alias solution := _root_.IsLocalCompleteIntersection.tfae
+public alias solution := Stacks.IsLocalCompleteIntersection.tfae
 
 end Stacks.CompleteIntersection.LocalRings
 
@@ -858,7 +858,7 @@ end Stacks.CompleteIntersection.LocalRings
 
 namespace Stacks.CompleteIntersection.Independence
 
-open RingTheory.Sequence IsLocalRing
+open _root_.RingTheory.Sequence IsLocalRing
 
 section Helpers
 
@@ -870,8 +870,8 @@ produces one generating `Ker f`. -/
 private theorem exists_isRegular_ker_of_algEquiv {A B : Type*} [CommRing A] [CommRing B]
     [Algebra k A] [Algebra k B] (e : A ≃ₐ[k] B) {f : A →ₐ[k] S} {g : B →ₐ[k] S}
     (hfg : ∀ x, g (e x) = f x)
-    (h : ∃ rs : List B, IsRegular B rs ∧ Ideal.ofList rs = RingHom.ker g) :
-    ∃ rs : List A, IsRegular A rs ∧ Ideal.ofList rs = RingHom.ker f := by
+    (h : ∃ rs : List B, RingTheory.Sequence.IsRegular B rs ∧ Ideal.ofList rs = RingHom.ker g) :
+    ∃ rs : List A, RingTheory.Sequence.IsRegular A rs ∧ Ideal.ofList rs = RingHom.ker f := by
   obtain ⟨rs, hrs, hker⟩ := h
   let φ : B →+* A := (e.symm : B →ₐ[k] A).toRingHom
   have hφ : ∀ b, e (φ b) = b := fun b ↦ e.apply_symm_apply b
@@ -903,7 +903,7 @@ private theorem exists_finiteType_isLocalization_atPrime (k : Type u) [Field k] 
     ∃ (n : ℕ) (J : Ideal (MvPolynomial (Fin n) k)) (_ : Algebra (MvPolynomial (Fin n) k ⧸ J) S) (_
       : IsScalarTower k (MvPolynomial (Fin n) k ⧸ J) S) (p : Ideal (MvPolynomial (Fin n) k ⧸ J)) (_
       : p.IsPrime), IsLocalization.AtPrime S p :=
-  _root_.CompleteIntersection.exists_finiteType_isLocalization_atPrime k S
+  CompleteIntersection.exists_finiteType_isLocalization_atPrime k S
 
 /-- A local `k`-algebra essentially of finite type over `k` is a quotient of a localization of a
 polynomial ring over `k` at a prime. -/
@@ -912,7 +912,7 @@ private theorem exists_atPrime_surjective (k : Type u) [Field k] (S : Type v) [C
     [Algebra k S] [IsLocalRing S] [Algebra.EssFiniteType k S] :
     ∃ (n : ℕ) (q : Ideal (MvPolynomial (Fin n) k)) (_ : q.IsPrime) (f :
       Localization.AtPrime q →ₐ[k] S), Function.Surjective f :=
-  _root_.CompleteIntersection.exists_atPrime_surjective k S
+  CompleteIntersection.exists_atPrime_surjective k S
 
 /-- `IsCompleteIntersection.localization_atPrime_tfae` with the presentations of item (4) indexed
 by types in `Type`. -/
@@ -924,7 +924,7 @@ private theorem localization_atPrime_tfae₀ (k : Type u) [Field k] (T : Type u�
         ∃ g ∉ p, IsGlobalCompleteIntersection k (Localization.Away g),
         ∀ (ι : Type) [Finite ι] (P : Algebra.Generators k T ι) (A : Type u) [CommRing A]
           [Algebra P.Ring A] [IsLocalization.AtPrime A (p.comap (algebraMap P.Ring T))],
-          ∃ rs : List A, IsRegular A rs ∧ Ideal.ofList rs = P.ker.map (algebraMap P.Ring A)] :=
+          ∃ rs : List A, RingTheory.Sequence.IsRegular A rs ∧ Ideal.ofList rs = P.ker.map (algebraMap P.Ring A)] :=
   IsCompleteIntersection.localization_atPrime_tfae k T p S
 
 /-- If `S` is a complete intersection over `k`, the kernel of any
@@ -935,13 +935,13 @@ private theorem exists_isRegular_ker_of_isCompleteIntersection [IsLocalRing S]
     (f : Localization.AtPrime q →ₐ[k] S) (hf : Function.Surjective f)
     (h : IsCompleteIntersection k S) :
     ∃ rs : List (Localization.AtPrime q),
-      IsRegular (Localization.AtPrime q) rs ∧ Ideal.ofList rs = RingHom.ker f := by
+      RingTheory.Sequence.IsRegular (Localization.AtPrime q) rs ∧ Ideal.ofList rs = RingHom.ker f := by
   obtain ⟨T, _, _, _, _, _, p, _, _, P, _, hPker⟩ :=
     CompleteIntersection.exists_generators_isLocalization_atPrime_of_surjective f hf
   have h14 :
     ∀ (ι : Type) [Finite ι] (P : Algebra.Generators k T ι) (A : Type u) [CommRing A]
       [Algebra P.Ring A] [IsLocalization.AtPrime A (p.comap (algebraMap P.Ring T))],
-      ∃ rs : List A, IsRegular A rs ∧ Ideal.ofList rs = P.ker.map (algebraMap P.Ring A) :=
+      ∃ rs : List A, RingTheory.Sequence.IsRegular A rs ∧ Ideal.ofList rs = P.ker.map (algebraMap P.Ring A) :=
     ((localization_atPrime_tfae₀ k T p S).out 1 4).mp h
   obtain ⟨rs, hrs, hrsker⟩ := h14 (Fin n) P (Localization.AtPrime q)
   exact ⟨rs, hrs, hrsker.trans hPker⟩
@@ -1008,10 +1008,10 @@ proof of (2) ⇒ (1), which a free `Type w` would not. The existential items (3)
 witnesses in the universe of `k`, where the source's are. The hypothesis that the surjections be
 local ring homomorphisms is omitted, being a consequence of surjectivity. See the module
 docstring.", ega "IV 19.3.2" "ess. f.t. over a field"]
-public theorem IsCompleteIntersection.tfae (k : Type u) [Field k] (S : Type v) [CommRing S]
+public theorem _root_.Stacks.IsCompleteIntersection.tfae (k : Type u) [Field k] (S : Type v) [CommRing S]
     [Algebra k S] [IsLocalRing S] [Algebra.EssFiniteType k S] :
     List.TFAE
-      [IsCompleteIntersection k S,
+      [Stacks.IsCompleteIntersection k S,
         ∀ (R : Type (max u w)) (_ : CommRing R) (_ : Algebra k R) (_ : IsRegularLocalRing R)
           (_ : Algebra.EssFiniteType k R) (f : R →ₐ[k] S),
           Function.Surjective f →
@@ -1021,10 +1021,10 @@ public theorem IsCompleteIntersection.tfae (k : Type u) [Field k] (S : Type v) [
           Function.Surjective f ∧ ringKrullDim S + (RingHom.ker f).spanFinrank = ringKrullDim R,
         ∃ (A : Type u) (_ : CommRing A) (_ : Algebra k A) (_ : Algebra A S) (_ :
           IsScalarTower k A S) (a : Ideal A) (_ : a.IsPrime),
-          IsGlobalCompleteIntersection k A ∧ IsLocalization.AtPrime S a,
+          Stacks.IsGlobalCompleteIntersection k A ∧ IsLocalization.AtPrime S a,
         ∃ (A : Type u) (_ : CommRing A) (_ : Algebra k A) (_ : Algebra A S) (_ :
           IsScalarTower k A S) (a : Ideal A) (_ : a.IsPrime),
-          IsLocalCompleteIntersection k A ∧ IsLocalization.AtPrime S a] := by
+          Stacks.IsLocalCompleteIntersection k A ∧ IsLocalization.AtPrime S a] := by
   open Stacks.CompleteIntersection.Independence in
   tfae_have 1 → 3 := by
     rintro ⟨R, iR, iRk, ireg, iess, fs, hfs, ⟨e⟩⟩
@@ -1035,23 +1035,23 @@ public theorem IsCompleteIntersection.tfae (k : Type u) [Field k] (S : Type v) [
       simp [F, RingHom.mem_ker, map_eq_zero_iff _ e.symm.injective, Ideal.Quotient.eq_zero_iff_mem]
     refine ⟨R, iR, iRk, ireg, iess, F, hFs, ?_⟩
     have h :=
-      IsRegularLocalRing.exists_isRegular_ker_tfae (A := R) (B := R) (C := S) (f := RingHom.id R)
+      Stacks.IsRegularLocalRing.exists_isRegular_ker_tfae (A := R) (B := R) (C := S) (f := RingHom.id R)
         (g := (F : R →+* S)) Function.surjective_id hFs
-    have h3 : ∃ rs : List R, IsRegular R rs ∧ Ideal.ofList rs = RingHom.ker (F : R →+* S) :=
+    have h3 : ∃ rs : List R, RingTheory.Sequence.IsRegular R rs ∧ Ideal.ofList rs = RingHom.ker (F : R →+* S) :=
       ⟨fs, hfs, hker.symm⟩
     have h34 := (h.out 3 4).mp h3
-    rw [← CompleteIntersection.ker_coe_algHom F]
+    rw [← Stacks.CompleteIntersection.ker_coe_algHom F]
     exact h34
   tfae_have 3 → 1 := by
     rintro ⟨R, iR, iRk, ireg, iess, f, hf, hdim⟩
     have h :=
-      IsRegularLocalRing.exists_isRegular_ker_tfae (A := R) (B := R) (C := S) (f := RingHom.id R)
+      Stacks.IsRegularLocalRing.exists_isRegular_ker_tfae (A := R) (B := R) (C := S) (f := RingHom.id R)
         (g := (f : R →+* S)) Function.surjective_id hf
-    rw [← CompleteIntersection.ker_coe_algHom f] at hdim
+    rw [← Stacks.CompleteIntersection.ker_coe_algHom f] at hdim
     obtain ⟨rs, hrs, hker⟩ := (h.out 4 3).mp hdim
-    rw [CompleteIntersection.ker_coe_algHom f] at hker
+    rw [Stacks.CompleteIntersection.ker_coe_algHom f] at hker
     exact
-      isCompleteIntersection_of_ker_eq_ofList hf hrs hker
+      Stacks.isCompleteIntersection_of_ker_eq_ofList hf hrs hker
   tfae_have 1 → 4 := exists_isGlobalCompleteIntersection_atPrime
   tfae_have 4 → 5 := by
     rintro ⟨A, i1, i2, i3, i4, a, ha, hgci, hloc⟩
@@ -1060,16 +1060,16 @@ public theorem IsCompleteIntersection.tfae (k : Type u) [Field k] (S : Type v) [
         hloc⟩
   tfae_have 5 → 2 := by
     rintro ⟨A, i1, i2, i3, i4, a, ha, hlci, hloc⟩ R iR iRk ireg iess f hf
-    have h1 : IsCompleteIntersection k S :=
+    have h1 : Stacks.IsCompleteIntersection k S :=
       isCompleteIntersection_of_isLocalCompleteIntersection a hlci
     obtain ⟨n, q, hq, ψ, hψ⟩ := exists_atPrime_surjective k R
     have hrs := exists_isRegular_ker_of_isCompleteIntersection (f.comp ψ) (hf.comp hψ) h1
-    rw [← CompleteIntersection.ker_comp_coe_algHom f ψ] at hrs
+    rw [← Stacks.CompleteIntersection.ker_comp_coe_algHom f ψ] at hrs
     have h :=
-      IsRegularLocalRing.exists_isRegular_ker_tfae (A := Localization.AtPrime q) (B := R) (C := S)
+      Stacks.IsRegularLocalRing.exists_isRegular_ker_tfae (A := Localization.AtPrime q) (B := R) (C := S)
         (f := (ψ : Localization.AtPrime q →+* R)) (g := (f : R →+* S)) hψ hf
     have h13 := (h.out 1 3).mp hrs
-    rw [← CompleteIntersection.ker_coe_algHom f]
+    rw [← Stacks.CompleteIntersection.ker_coe_algHom f]
     exact h13
   tfae_have 2 → 1 := by
     intro h2
@@ -1086,7 +1086,7 @@ public theorem IsCompleteIntersection.tfae (k : Type u) [Field k] (S : Type v) [
       exists_isRegular_ker_of_algEquiv u.symm (f := φ) (g := φ.comp u.toAlgHom)
         (fun x ↦ by simp) h
     exact
-      isCompleteIntersection_of_ker_eq_ofList hφ hrs hker
+      Stacks.isCompleteIntersection_of_ker_eq_ofList hφ hrs hker
   tfae_finish
 
 namespace Stacks.CompleteIntersection.Independence
@@ -1098,7 +1098,7 @@ surjection `f : R →ₐ[k] S`, `dim S + spanFinrank (Ker f) = dim R`; and `S` i
 prime of a global, resp. local, complete intersection over `k`.
 
 Alias of `IsCompleteIntersection.tfae`. -/
-public alias solution := _root_.IsCompleteIntersection.tfae
+public alias solution := Stacks.IsCompleteIntersection.tfae
 
 end Stacks.CompleteIntersection.Independence
 

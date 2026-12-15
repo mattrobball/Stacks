@@ -93,15 +93,17 @@ the assembly cheap.
 * [Stacks Project, Tag 0BGV](https://stacks.math.columbia.edu/tag/0BGV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (x : points B S hS X)
 
@@ -124,7 +126,7 @@ theorem map_liftedPoint (V : ElementaryEtaleNeighborhood B S hS X hX x)
   have h := congrArg
     (fun k : residueFieldObject B S hS V.scheme V.point V.residueField_contained ⟶ V.scheme ↦
       k.left.hom (IsLocalRing.closedPoint (V.scheme.left.obj.residueField V.point))) hm
-  exact h.trans (Scheme.fromSpecResidueField_apply _ _)
+  exact h.trans (AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _)
 
 /-- The homomorphism of residue fields which the étale morphism induces at the lifted point. -/
 def liftedResidueFieldHom (V : ElementaryEtaleNeighborhood B S hS X hX x)
@@ -143,33 +145,33 @@ theorem specMap_liftedResidueFieldHom (V : ElementaryEtaleNeighborhood B S hS X 
     (P : BigFppfOver B S hS) (q : P ⟶ V.scheme)
     (m : residueFieldObject B S hS V.scheme V.point V.residueField_contained ⟶ P)
     (hm : m ≫ q = residueFieldMap B S hS V.scheme V.point V.residueField_contained) :
-    Spec.map (liftedResidueFieldHom B S hS X hX x V P q m hm) ≫
+    AlgebraicGeometry.Spec.map (liftedResidueFieldHom B S hS X hX x V P q m hm) ≫
         V.scheme.left.obj.fromSpecResidueField V.point =
       P.left.obj.fromSpecResidueField (liftedPoint B S hS X hX x V P m) ≫ q.left.hom := by
   have hqu := map_liftedPoint B S hS X hX x V P q m hm
-  have hCongr : Spec.map (V.scheme.left.obj.residueFieldCongr hqu).inv ≫
+  have hCongr : AlgebraicGeometry.Spec.map (V.scheme.left.obj.residueFieldCongr hqu).inv ≫
       V.scheme.left.obj.fromSpecResidueField V.point =
       V.scheme.left.obj.fromSpecResidueField (q.left.hom (liftedPoint B S hS X hX x V P m)) := by
-    have h := Scheme.residueFieldCongr_fromSpecResidueField hqu
+    have h := AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField hqu
     calc
-      Spec.map (V.scheme.left.obj.residueFieldCongr hqu).inv ≫
+      AlgebraicGeometry.Spec.map (V.scheme.left.obj.residueFieldCongr hqu).inv ≫
           V.scheme.left.obj.fromSpecResidueField V.point =
-          Spec.map (V.scheme.left.obj.residueFieldCongr hqu).inv ≫
-            (Spec.map (V.scheme.left.obj.residueFieldCongr hqu).hom ≫
+          AlgebraicGeometry.Spec.map (V.scheme.left.obj.residueFieldCongr hqu).inv ≫
+            (AlgebraicGeometry.Spec.map (V.scheme.left.obj.residueFieldCongr hqu).hom ≫
               V.scheme.left.obj.fromSpecResidueField
                 (q.left.hom (liftedPoint B S hS X hX x V P m))) := by rw [← h]
-      _ = (Spec.map (V.scheme.left.obj.residueFieldCongr hqu).inv ≫
-            Spec.map (V.scheme.left.obj.residueFieldCongr hqu).hom) ≫
+      _ = (AlgebraicGeometry.Spec.map (V.scheme.left.obj.residueFieldCongr hqu).inv ≫
+            AlgebraicGeometry.Spec.map (V.scheme.left.obj.residueFieldCongr hqu).hom) ≫
             V.scheme.left.obj.fromSpecResidueField
               (q.left.hom (liftedPoint B S hS X hX x V P m)) := by rw [Category.assoc]
       _ = V.scheme.left.obj.fromSpecResidueField
             (q.left.hom (liftedPoint B S hS X hX x V P m)) := by simp
-  have hmap : Spec.map (liftedResidueFieldHom B S hS X hX x V P q m hm) =
-      Spec.map (q.left.hom.residueFieldMap (liftedPoint B S hS X hX x V P m)) ≫
-        Spec.map (V.scheme.left.obj.residueFieldCongr hqu).inv := by
-    rw [liftedResidueFieldHom, ← Spec.map_comp]
+  have hmap : AlgebraicGeometry.Spec.map (liftedResidueFieldHom B S hS X hX x V P q m hm) =
+      AlgebraicGeometry.Spec.map (q.left.hom.residueFieldMap (liftedPoint B S hS X hX x V P m)) ≫
+        AlgebraicGeometry.Spec.map (V.scheme.left.obj.residueFieldCongr hqu).inv := by
+    rw [liftedResidueFieldHom, ← AlgebraicGeometry.Spec.map_comp]
   rw [hmap, Category.assoc, hCongr]
-  exact Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField (f := q.left.hom)
+  exact AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField (f := q.left.hom)
     (liftedPoint B S hS X hX x V P m)
 
 /-- The morphism of schemes underlying a lift of the residue-field point factors the canonical
@@ -190,48 +192,48 @@ theorem isIso_liftedResidueFieldHom (V : ElementaryEtaleNeighborhood B S hS X hX
     (m : residueFieldObject B S hS V.scheme V.point V.residueField_contained ⟶ P)
     (hm : m ≫ q = residueFieldMap B S hS V.scheme V.point V.residueField_contained) :
     IsIso (liftedResidueFieldHom B S hS X hX x V P q m hm) := by
-  obtain ⟨φ, hφ⟩ : ∃ φ : Spec (.of (V.scheme.left.obj.residueField V.point)) ⟶
-      Spec (.of (P.left.obj.residueField (liftedPoint B S hS X hX x V P m))),
+  obtain ⟨φ, hφ⟩ : ∃ φ : AlgebraicGeometry.Spec (.of (V.scheme.left.obj.residueField V.point)) ⟶
+      AlgebraicGeometry.Spec (.of (P.left.obj.residueField (liftedPoint B S hS X hX x V P m))),
       φ ≫ P.left.obj.fromSpecResidueField (liftedPoint B S hS X hX x V P m) = m.left.hom := by
-    obtain ⟨φ, hφ, -⟩ := _root_.AlgebraicGeometry.FieldValuedPoint.canonical_isSmallest
+    obtain ⟨φ, hφ, -⟩ := FieldValuedPoint.canonical_isSmallest
       (X := P.left.obj) (liftedPoint B S hS X hX x V P m)
       ⟨V.scheme.left.obj.residueField V.point, m.left.hom⟩
-      (Scheme.fromSpecResidueField_apply _ _).symm
+      (AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _).symm
     exact ⟨φ, hφ⟩
-  have hsmall := _root_.AlgebraicGeometry.FieldValuedPoint.canonical_isSmallest
+  have hsmall := FieldValuedPoint.canonical_isSmallest
     (X := V.scheme.left.obj) V.point
-    (_root_.AlgebraicGeometry.FieldValuedPoint.canonical V.scheme.left.obj V.point) rfl
-  have hone : φ ≫ Spec.map (liftedResidueFieldHom B S hS X hX x V P q m hm) = 𝟙 _ := by
+    (FieldValuedPoint.canonical V.scheme.left.obj V.point) rfl
+  have hone : φ ≫ AlgebraicGeometry.Spec.map (liftedResidueFieldHom B S hS X hX x V P q m hm) = 𝟙 _ := by
     refine hsmall.unique ?_ (Category.id_comp _)
-    change (φ ≫ Spec.map (liftedResidueFieldHom B S hS X hX x V P q m hm)) ≫
+    change (φ ≫ AlgebraicGeometry.Spec.map (liftedResidueFieldHom B S hS X hX x V P q m hm)) ≫
       V.scheme.left.obj.fromSpecResidueField V.point =
       V.scheme.left.obj.fromSpecResidueField V.point
     rw [Category.assoc, specMap_liftedResidueFieldHom B S hS X hX x V P q m hm,
       ← Category.assoc, hφ]
     exact left_comp_liftedPoint B S hS X hX x V P q m hm
-  have hψα : liftedResidueFieldHom B S hS X hX x V P q m hm ≫ Spec.preimage φ = 𝟙 _ := by
-    apply Spec.map_injective
-    rw [Spec.map_comp, Spec.map_id, Spec.map_preimage]
+  have hψα : liftedResidueFieldHom B S hS X hX x V P q m hm ≫ AlgebraicGeometry.Spec.preimage φ = 𝟙 _ := by
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_id, AlgebraicGeometry.Spec.map_preimage]
     exact hone
-  have hinj : Function.Injective (Spec.preimage φ).hom := (Spec.preimage φ).hom.injective
-  have hαψ : Spec.preimage φ ≫ liftedResidueFieldHom B S hS X hX x V P q m hm = 𝟙 _ := by
+  have hinj : Function.Injective (AlgebraicGeometry.Spec.preimage φ).hom := (AlgebraicGeometry.Spec.preimage φ).hom.injective
+  have hαψ : AlgebraicGeometry.Spec.preimage φ ≫ liftedResidueFieldHom B S hS X hX x V P q m hm = 𝟙 _ := by
     ext z
     apply hinj
     exact congrArg (fun k : CommRingCat.of (V.scheme.left.obj.residueField V.point) ⟶
       CommRingCat.of (V.scheme.left.obj.residueField V.point) ↦
-        k.hom ((Spec.preimage φ).hom z)) hψα
-  exact ⟨Spec.preimage φ, hψα, hαψ⟩
+        k.hom ((AlgebraicGeometry.Spec.preimage φ).hom z)) hψα
+  exact ⟨AlgebraicGeometry.Spec.preimage φ, hψα, hαψ⟩
 
 /-- The residue-field spectrum at the lifted point belongs to the chosen big site. -/
 theorem contains_liftedResidueField (V : ElementaryEtaleNeighborhood B S hS X hX x)
     (P : BigFppfOver B S hS) (q : P ⟶ V.scheme)
     (m : residueFieldObject B S hS V.scheme V.point V.residueField_contained ⟶ P)
     (hm : m ≫ q = residueFieldMap B S hS V.scheme V.point V.residueField_contained) :
-    B.Contains (Spec (.of (P.left.obj.residueField (liftedPoint B S hS X hX x V P m)))) := by
+    B.Contains (AlgebraicGeometry.Spec (.of (P.left.obj.residueField (liftedPoint B S hS X hX x V P m)))) := by
   have := isIso_liftedResidueFieldHom B S hS X hX x V P q m hm
-  have : IsIso (Spec.map (liftedResidueFieldHom B S hS X hX x V P q m hm)) := inferInstance
-  change (Spec (.of (P.left.obj.residueField (liftedPoint B S hS X hX x V P m)))).size < B.cutoff
-  rw [Scheme.size_congr (asIso (Spec.map (liftedResidueFieldHom B S hS X hX x V P q m hm)))]
+  have : IsIso (AlgebraicGeometry.Spec.map (liftedResidueFieldHom B S hS X hX x V P q m hm)) := inferInstance
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of (P.left.obj.residueField (liftedPoint B S hS X hX x V P m))))) < B.cutoff
+  rw [Scheme.size_congr (asIso (AlgebraicGeometry.Spec.map (liftedResidueFieldHom B S hS X hX x V P q m hm)))]
   exact V.residueField_contained
 
 /-- The morphism of residue-field points of the site which the étale morphism induces at the
@@ -256,7 +258,7 @@ theorem isIso_liftedResidueFieldObjectMap (V : ElementaryEtaleNeighborhood B S h
   have := isIso_liftedResidueFieldHom B S hS X hX x V P q m hm
   have : IsIso ((BigFppfOver.toScheme B S hS).map
       (liftedResidueFieldObjectMap B S hS X hX x V P q m hm)) := by
-    change IsIso (Spec.map (liftedResidueFieldHom B S hS X hX x V P q m hm))
+    change IsIso (AlgebraicGeometry.Spec.map (liftedResidueFieldHom B S hS X hX x V P q m hm))
     infer_instance
   exact isIso_of_reflects_iso _ (BigFppfOver.toScheme B S hS)
 
@@ -280,7 +282,7 @@ point lies above `x`, and the residue field there is the residue field of `V` at
 distinguished point, so the canonical morphism into the space is again monic. -/
 def ofResidueFieldLift (V : ElementaryEtaleNeighborhood B S hS X hX x)
     (P : BigFppfOver B S hS) (q : P ⟶ V.scheme)
-    (hq : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     (m : residueFieldObject B S hS V.scheme V.point V.residueField_contained ⟶ P)
     (hm : m ≫ q = residueFieldMap B S hS V.scheme V.point V.residueField_contained) :
     ElementaryEtaleNeighborhood B S hS X hX x where
@@ -332,7 +334,7 @@ def ofResidueFieldLift (V : ElementaryEtaleNeighborhood B S hS X hX x)
 /-- A refinement maps to the elementary étale neighborhood it refines. -/
 def ofResidueFieldLiftHom (V : ElementaryEtaleNeighborhood B S hS X hX x)
     (P : BigFppfOver B S hS) (q : P ⟶ V.scheme)
-    (hq : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     (m : residueFieldObject B S hS V.scheme V.point V.residueField_contained ⟶ P)
     (hm : m ≫ q = residueFieldMap B S hS V.scheme V.point V.residueField_contained) :
     ofResidueFieldLift B S hS X hX x V P q hq m hm ⟶ V where
@@ -354,7 +356,7 @@ theorem map_liftedPoint_comp (V W : ElementaryEtaleNeighborhood B S hS X hX x)
     (fun k : residueFieldObject B S hS V.scheme V.point V.residueField_contained ⟶ W.scheme ↦
       k.left.hom (IsLocalRing.closedPoint (V.scheme.left.obj.residueField V.point))) h
   refine h'.trans ?_
-  exact Scheme.fromSpecResidueField_apply W.point
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply W.point
     (g.left.hom (IsLocalRing.closedPoint (V.scheme.left.obj.residueField V.point)))
 
 end ResidueFieldLift
@@ -365,7 +367,7 @@ section Cofiltered
 with étale represented base changes. -/
 theorem presheaf_toSpace (V : ElementaryEtaleNeighborhood B S hS X hX x) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf V.toSpace :=
   (isEtale_iff_presheaf_of_yoneda B S hS V.toSpace).1 V.etale_toSpace
 
@@ -464,7 +466,7 @@ theorem residueFieldMap_comp_eq {V W : ElementaryEtaleNeighborhood B S hS X hX x
 
 /-- A morphism of the site is étale after Yoneda iff its underlying morphism of schemes is. -/
 private theorem isEtale_yoneda_map_iff {U V : BigFppfOver B S hS} (q : U ⟶ V) :
-    IsEtale B S hS (yoneda.map q) ↔ Etale ((BigFppfOver.toScheme B S hS).map q) :=
+    IsEtale B S hS (yoneda.map q) ↔ AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) :=
   (isEtale_iff_presheaf_of_yoneda B S hS _).trans (presheaf_yoneda_map_etale_iff B S hS q)
 
 /-- **The self-product of a neighborhood over the space.** The fibre product of the scheme of an
@@ -570,3 +572,4 @@ end ElementaryEtaleNeighborhood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

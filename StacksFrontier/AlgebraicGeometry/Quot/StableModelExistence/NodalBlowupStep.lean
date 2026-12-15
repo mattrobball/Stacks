@@ -92,7 +92,7 @@ theorem topologicalKrullDim_fiber_le_one_of_comp {X Y S : Scheme.{u}} (c : X ⟶
 /-- The structure sheaf, as a sheaf of modules, is quasi-coherent. -/
 private instance isQuasicoherent_unit_ringCatSheaf (Z : Scheme.{u}) :
     (SheafOfModules.unit Z.ringCatSheaf).IsQuasicoherent :=
-  inferInstanceAs (Scheme.unitModule Z).IsQuasicoherent
+  inferInstanceAs (AlgebraicGeometry.Scheme.unitModule Z).IsQuasicoherent
 
 /-! ### Flat base change in degree one -/
 
@@ -113,8 +113,8 @@ theorem isZero_firstDirectImage_iff_of_isPullback (H : IsPullback g' f' f g) [Fl
       firstDirectImageStructureSheaf f' :=
     Stacks.AlgebraicGeometry.FlatBaseChangeDerived.higherBaseChangeIso H
       (SheafOfModules.unit X.ringCatSheaf) 1 ≪≫
-    ((Scheme.Modules.pushforward f').rightDerivedPlus 1).mapIso
-      (Scheme.Modules.pullbackUnitIso g')
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') 1)).mapIso
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g')
   exact e.isZero_iff.symm
 
 end BaseChange
@@ -126,9 +126,9 @@ section Model
 variable {R' : Type u} [CommRing R'] [IsDomain R'] [IsDiscreteValuationRing R'] {π : R'}
 
 /-- For `π ≠ 0`, the standard nodal model `Spec R'[x, y]/(xy - πⁿ)` is integral. -/
-instance isIntegral_nodalModel [Fact (π ≠ 0)] (n : ℕ) : IsIntegral (nodalModel R' π n) :=
+instance isIntegral_nodalModel [Fact (π ≠ 0)] (n : ℕ) : AlgebraicGeometry.IsIntegral (nodalModel R' π n) :=
   haveI := isDomain_nodalChartRing (R := R') (pow_ne_zero n (Fact.out : π ≠ 0))
-  inferInstanceAs (IsIntegral (Spec (CommRingCat.of (nodalChartRing R' (π ^ n)))))
+  inferInstanceAs (AlgebraicGeometry.IsIntegral (Spec (CommRingCat.of (nodalChartRing R' (π ^ n)))))
 
 /-- The standard nodal model `Spec R'[x, y]/(xy - πⁿ)` is affine. -/
 instance isAffine_nodalModel (n : ℕ) : IsAffine (nodalModel R' π n) :=
@@ -161,7 +161,7 @@ theorem vanishingIdeal_nodalModelOriginPoint_ne_bot :
         Closeds (nodalModel R' π n)) ≠ ⊥ := by
   have := isDomain_nodalChartRing (R := R') (pow_ne_zero n hπ.ne_zero)
   have : Fact (π ≠ 0) := ⟨hπ.ne_zero⟩
-  refine vanishingIdeal_singleton_ne_bot _ _ (y := ⟨⊥, Ideal.isPrime_bot⟩) fun h => ?_
+  refine AlgebraicGeometry.vanishingIdeal_singleton_ne_bot _ _ (y := ⟨⊥, Ideal.isPrime_bot⟩) fun h => ?_
   have h' : (⊥ : Ideal (nodalChartRing R' (π ^ n))) = nodalModelOrigin R' π n :=
     congrArg PrimeSpectrum.asIdeal h
   have hmem : algebraMap R' (nodalChartRing R' (π ^ n)) π ∈ nodalModelOrigin R' π n :=
@@ -173,7 +173,7 @@ include hn in
 /-- **`𝒪_{X₀} = b_*𝒪_{X'₀}` for the blowup of the local model in its origin**: it is a
 modification of the spectrum of a normal domain. -/
 theorem isIso_unitToPushforwardUnit_blowUp_nodalModelOriginPoint :
-    IsIso (Scheme.Modules.unitToPushforwardUnit (blowUpToBase (vanishingIdeal
+    IsIso (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit (AlgebraicGeometry.blowUpToBase (vanishingIdeal
       (⟨{nodalModelOriginPoint (isMaximal_span_singleton_of_irreducible hπ)
           (by omega : 1 ≤ n)}, isClosed_singleton_nodalModelOriginPoint
           (isMaximal_span_singleton_of_irreducible hπ) (by omega : 1 ≤ n)⟩ :
@@ -182,20 +182,20 @@ theorem isIso_unitToPushforwardUnit_blowUp_nodalModelOriginPoint :
   have := isDomain_nodalChartRing (R := R') (pow_ne_zero n hπ.ne_zero)
   have : Fact (π ≠ 0) := ⟨hπ.ne_zero⟩
   have h0 := vanishingIdeal_nodalModelOriginPoint_ne_bot hπ hn
-  have hmod : IsModification (blowUpToBase (vanishingIdeal
+  have hmod : AlgebraicGeometry.IsModification (AlgebraicGeometry.blowUpToBase (vanishingIdeal
       (⟨{nodalModelOriginPoint (isMaximal_span_singleton_of_irreducible hπ)
           (by omega : 1 ≤ n)}, isClosed_singleton_nodalModelOriginPoint
           (isMaximal_span_singleton_of_irreducible hπ) (by omega : 1 ≤ n)⟩ :
         Closeds (nodalModel R' π n)))) :=
-    ⟨isBirational_blowUpToBase _ h0, inferInstance, isIntegral_blowUp _ h0⟩
+    ⟨AlgebraicGeometry.isBirational_blowUpToBase _ h0, inferInstance, AlgebraicGeometry.isIntegral_blowUp _ h0⟩
   exact (Stacks.AlgebraicGeometry.ProperFlatFamilyUnit.isIso_c_iff_isIso_unitToPushforwardObjUnit
-    _).1 (IsModification.isIso_c hmod)
+    _).1 (AlgebraicGeometry.IsModification.isIso_c hmod)
 
 include hn in
 /-- **`R¹b_*𝒪_{X'₀} = 0` for the blowup of the local model in its origin**: the base is affine
 and `H¹(X'₀, 𝒪) = 0`. -/
 theorem isZero_firstDirectImage_blowUp_nodalModelOriginPoint :
-    IsZero (firstDirectImageStructureSheaf (blowUpToBase (vanishingIdeal
+    IsZero (firstDirectImageStructureSheaf (AlgebraicGeometry.blowUpToBase (vanishingIdeal
       (⟨{nodalModelOriginPoint (isMaximal_span_singleton_of_irreducible hπ)
           (by omega : 1 ≤ n)}, isClosed_singleton_nodalModelOriginPoint
           (isMaximal_span_singleton_of_irreducible hπ) (by omega : 1 ≤ n)⟩ :
@@ -216,14 +216,14 @@ variable {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 /-- **The blowup of a nodal family in a singular point with a chart of exponent `n ≥ 2` is
 structurally acyclic**: `𝒪_X = b_*𝒪_{X'}` and `Rⁱb_*𝒪_{X'} = 0` for `i > 0`. -/
 theorem isStructurallyAcyclic_blowUpToBase_of_nodalChartAt {X : Scheme.{u}}
-    {f : X ⟶ Spec (.of R)} (hf : IsAtWorstNodalOfRelativeDimensionOne f) {x : X}
+    {f : X ⟶ Spec (.of R)} (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f) {x : X}
     (hx : IsClosed ({x} : Set X)) {n : ℕ} (c₀ : NodalChartAt f x n) (hn : 2 ≤ n) :
-    (blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).IsStructurallyAcyclic := by
+    (AlgebraicGeometry.Scheme.Hom.IsStructurallyAcyclic (AlgebraicGeometry.blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)))) := by
   obtain ⟨c, hcX, hcM⟩ := c₀.exists_preimage_eq_singleton
   have := c.etale_toX
   have := c.etale_toModel
   set M := vanishingIdeal (⟨{x}, hx⟩ : Closeds X)
-  set b := blowUpToBase M
+  set b := AlgebraicGeometry.blowUpToBase M
   have hmax : (Ideal.span {c.π}).IsMaximal := isMaximal_span_singleton_of_irreducible c.irreducible
   have h1 : 1 ≤ n := by omega
   have hoC := isClosed_singleton_nodalModelOriginPoint hmax h1
@@ -231,38 +231,38 @@ theorem isStructurallyAcyclic_blowUpToBase_of_nodalChartAt {X : Scheme.{u}}
   set Mo := vanishingIdeal (⟨{nodalModelOriginPoint hmax h1}, hoC⟩ :
     Closeds (nodalModel c.R' c.π n))
   have hcomap : M.comap c.toX = Mo.comap c.toModel := by
-    rw [comap_vanishingIdeal_of_smooth c.toX _
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.comap_vanishingIdeal_of_smooth c.toX _
         ⟨c.toX.base ⁻¹' {x}, hx.preimage c.toX.continuous⟩ rfl,
-      comap_vanishingIdeal_of_smooth c.toModel _
+      AlgebraicGeometry.Scheme.IdealSheafData.comap_vanishingIdeal_of_smooth c.toModel _
         ⟨c.toModel.base ⁻¹' {nodalModelOriginPoint hmax h1}, hoC.preimage c.toModel.continuous⟩
         rfl]
     congr 1
     ext1
     change c.toX.base ⁻¹' {x} = c.toModel.base ⁻¹' {nodalModelOriginPoint hmax h1}
     rw [hcX, ← hwo, hcM]
-  obtain ⟨h₁, sq₁⟩ := exists_isPullback_blowUpToBase_comap c.toX M
+  obtain ⟨h₁, sq₁⟩ := AlgebraicGeometry.exists_isPullback_blowUpToBase_comap c.toX M
   obtain ⟨h₂, sq₂⟩ : ∃ h₂ : AlgebraicGeometry.blowUp (M.comap c.toX) ⟶ AlgebraicGeometry.blowUp Mo,
-      IsPullback (blowUpToBase (M.comap c.toX)) h₂ c.toModel (blowUpToBase Mo) := by
+      IsPullback (AlgebraicGeometry.blowUpToBase (M.comap c.toX)) h₂ c.toModel (AlgebraicGeometry.blowUpToBase Mo) := by
     rw [hcomap]
-    exact exists_isPullback_blowUpToBase_comap c.toModel Mo
-  have : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1.1
+    exact AlgebraicGeometry.exists_isPullback_blowUpToBase_comap c.toModel Mo
+  have : LocallyOfFinitePresentation f := AlgebraicGeometry.locallyOfFinitePresentation hf.1.1
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsIso (Scheme.Modules.unitToPushforwardUnit (blowUpToBase Mo)) :=
+  have : IsIso (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit (AlgebraicGeometry.blowUpToBase Mo)) :=
     isIso_unitToPushforwardUnit_blowUp_nodalModelOriginPoint c.irreducible hn
   let V : X.Opens := ⟨{x}ᶜ, hx.isOpen_compl⟩
-  have : IsIso (b ∣_ V) := isIso_blowUpToBase_restrict_of_subset_compl_support _ _ <| by
+  have : IsIso (b ∣_ V) := AlgebraicGeometry.isIso_blowUpToBase_restrict_of_subset_compl_support _ _ <| by
     rw [coe_support_vanishingIdeal]
     exact fun z hz => hz
   have hcov : ∀ z : X, z ∈ Set.range c.toX.base ∨ z ∈ Set.range V.ι.base := fun z =>
     (eq_or_ne z x).imp (fun hz => ⟨c.pt, c.pt_mem.trans hz.symm⟩) fun hz => ⟨⟨z, hz⟩, rfl⟩
   have sqV := (isPullback_morphismRestrict b V).flip
-  have h0 : IsIso (Scheme.Modules.unitToPushforwardUnit b) :=
+  have h0 : IsIso (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit b) :=
     AlgebraicGeometry.DualizingDivisor.isIso_of_isIso_pullback_map_of_cover c.toX V.ι hcov _
       ((isIso_unitToPushforwardUnit_iff_of_isPullback sq₁.flip).1
         ((isIso_unitToPushforwardUnit_iff_of_isPullback sq₂.flip).2 inferInstance))
       ((isIso_unitToPushforwardUnit_iff_of_isPullback sqV).1
         (Stacks.Models.SpecialFibreIso.isIso_unitToPushforwardUnit_of_isIso _))
-  refine Scheme.Hom.isStructurallyAcyclic_of_isZero_rightDerived_one b
+  refine AlgebraicGeometry.Scheme.Hom.isStructurallyAcyclic_of_isZero_rightDerived_one b
     (topologicalKrullDim_fiber_le_one_of_comp b f
       (topologicalKrullDim_fiber_le_one_of_isAtWorstNodal _ (blowUp_nodalChartAt hx hf c₀ hn).1))
     h0 ((Stacks.Models.SpecialFibreIso.isZero_firstDirectImageStructureSheaf_iff b).1 ?_)

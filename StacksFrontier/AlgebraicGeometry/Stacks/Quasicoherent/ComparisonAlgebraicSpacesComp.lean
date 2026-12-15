@@ -52,31 +52,33 @@ agree; it is a statement about named morphisms of `𝒳` which each caller verif
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v v' v'' v''' w w' w'' w'''
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W U V : AlgebraicSpaces B S hS}
   {𝒲 : Type v'''} [Category.{w'''} 𝒲]
   {𝒰 : Type v} [Category.{w} 𝒰] {𝒱 : Type v'} [Category.{w'} 𝒱]
   {𝒳 : Type v''} [Category.{w''} 𝒳]
   (p₀ : 𝒲 ⥤ BigFppfOver B S hS) (p : 𝒰 ⥤ BigFppfOver B S hS) (q : 𝒱 ⥤ BigFppfOver B S hS)
   (r : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp₀ : p₀.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp₀ : (CategoryTheory.Functor.IsFiberedInGroupoids p₀)) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (eW : StacksRepresentableCFG.EquivalenceOver p₀
-    (presheafOfCategories (W.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (W.obj ⋙ typeToCat)).p)
   (eU : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eV : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (V.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (V.obj ⋙ typeToCat)).p)
   (b : 𝒲 ⥤ 𝒰) (a : 𝒰 ⥤ 𝒱) (c : 𝒲 ⥤ 𝒱) (h : 𝒲 ⥤ 𝒳) (f : 𝒰 ⥤ 𝒳) (g : 𝒱 ⥤ 𝒳)
-  (hh : p₀.IsFibredOneMorphism r h) (hf : p.IsFibredOneMorphism r f)
-  (hg : q.IsFibredOneMorphism r g)
+  (hh : (CategoryTheory.Functor.IsFibredOneMorphism p₀ r h)) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f))
+  (hg : (CategoryTheory.Functor.IsFibredOneMorphism q r g))
   (ψ : b ⋙ f ≅ h) (φ : a ⋙ g ≅ f) (χ : c ⋙ g ≅ h)
   (bSpace : W ⟶ U) (aSpace : U ⟶ V)
   (hb : schemeChartFunctor B S hS W.obj p₀ eW ⋙ b ≅
@@ -85,7 +87,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     CostructuredArrow.map aSpace.hom ⋙ schemeChartFunctor B S hS V.obj q eV)
   (hc : schemeChartFunctor B S hS W.obj p₀ eW ⋙ c ≅
     CostructuredArrow.map (bSpace ≫ aSpace).hom ⋙ schemeChartFunctor B S hS V.obj q eV)
-  (hr : r.IsFiberedInGroupoids)
+  (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
   (hψ : ∀ X : 𝒲, r.IsHomLift (𝟙 (r.obj (h.obj X))) (ψ.inv.app X))
   (hφ : ∀ X : 𝒰, r.IsHomLift (𝟙 (r.obj (f.obj X))) (φ.inv.app X))
   (hχ : ∀ X : 𝒲, r.IsHomLift (𝟙 (r.obj (h.obj X))) (χ.inv.app X))
@@ -101,7 +103,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- Restriction along two composable morphisms is restriction along a morphism equal to their
 composite. -/
-theorem _root_.PresheafOfModules.map_op_map_op_eq {C : Type*} [Category C] {R : Cᵒᵖ ⥤ RingCat.{u}}
+theorem _root_.Stacks.PresheafOfModules.map_op_map_op_eq {C : Type*} [Category C] {R : Cᵒᵖ ⥤ RingCat.{u}}
     (K : PresheafOfModules.{u} R) {X₁ X₂ X₃ : C} (k₁ : X₁ ⟶ X₂) (k₂ : X₂ ⟶ X₃) (k : X₁ ⟶ X₃)
     (hk : k = k₁ ≫ k₂) (t : K.obj (op X₃)) :
     K.map k₁.op (K.map k₂.op t) = K.map k.op t := by
@@ -195,3 +197,4 @@ theorem comparisonAlgebraicSpacesModules_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

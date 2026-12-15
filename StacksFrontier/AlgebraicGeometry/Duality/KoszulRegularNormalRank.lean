@@ -79,9 +79,9 @@ A `B`-module `M` identified with `I/I²` compatibly with the scalar actions thro
 rank `c`: the classes of the `fⱼ` span `I/I²`, and a relation `∑ aⱼ fⱼ ∈ I²` forces every `aⱼ`
 into `I`. -/
 @[sga "7 VI 4.14" "partial"]
-theorem nonempty_basis_of_isQuasiRegular {A B M : Type*} [CommRing A] [CommRing B]
+theorem _root_.Stacks.RingTheory.Sequence.nonempty_basis_of_isQuasiRegular {A B M : Type*} [CommRing A] [CommRing B]
     [AddCommGroup M] [Module B M] (φ : A →+* B) (hφ : Function.Surjective φ) {r : ℕ}
-    (f : Fin r → A) (hf : IsQuasiRegular A (List.ofFn f)) {I : Ideal A}
+    (f : Fin r → A) (hf : Stacks.RingTheory.Sequence.IsQuasiRegular A (List.ofFn f)) {I : Ideal A}
     (hI : Ideal.span (Set.range f) = I) (hker : RingHom.ker φ = I)
     (ψ : M ≃+ I.Cotangent) (hψ : ∀ (a : A) (m : M), ψ (φ a • m) = a • ψ m) :
     Nonempty (Module.Basis (Fin r) B M) := by
@@ -104,7 +104,7 @@ theorem nonempty_basis_of_isQuasiRegular {A B M : Type*} [CommRing A] [CommRing 
       simp only [ha, hc, map_zero]
     rw [hsum, Ideal.toCotangent_eq_zero] at h0
     rw [← ha k, ← RingHom.mem_ker, hker, ← hI]
-    exact hf.coeff_mem_Jid a (by rwa [Jid, hI]) k
+    exact hf.coeff_mem_Jid a (by rwa [Stacks.Jid, hI]) k
   · intro m _
     obtain ⟨x, hx⟩ := I.toCotangent_surjective (ψ m)
     obtain ⟨a, ha⟩ := (Submodule.mem_span_range_iff_exists_fun A).mp (hI ▸ x.property :
@@ -125,10 +125,10 @@ namespace AlgebraicGeometry.Scheme.Modules
 /-- **The fibre rank on a trivializing open.** If the restriction of `M` to the slice site over an
 open `U` is free on a finite index type `I`, the fibre rank of `M` at every point of `U` is the
 cardinality of `I`. -/
-theorem fiberRank_eq_card_of_freeIsoOver {X : Scheme.{u}} (M : X.Modules) {U : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank_eq_card_of_freeIsoOver {X : Scheme.{u}} (M : X.Modules) {U : X.Opens}
     (I : Type u) [Finite I]
     (e : _root_.SheafOfModules.free (R := X.ringCatSheaf.over U) I ≅ M.over U)
-    {x : X} (hx : x ∈ U) : fiberRank M x = Nat.card I := by
+    {x : X} (hx : x ∈ U) : Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank M x = Nat.card I := by
   let G := (_root_.SheafOfModules.free.generatingSections I).ofEpi e.hom
   have hG : IsIso G.π := by
     rw [_root_.SheafOfModules.GeneratingSections.ofEpi_π,
@@ -136,29 +136,29 @@ theorem fiberRank_eq_card_of_freeIsoOver {X : Scheme.{u}} (M : X.Modules) {U : X
     exact IsIso.comp_isIso' (IsIso.id _) inferInstance
   have h : Finite (Stacks.StalkFreeBridge.trivializationOfGeneratingSections U M G).ι :=
     inferInstanceAs (Finite I)
-  exact fiberRank_eq_card_of_trivialization M x hx
+  exact Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank_eq_card_of_trivialization M x hx
     (Stacks.StalkFreeBridge.trivializationOfGeneratingSections U M G)
 
 /-- **A finite locally free module and its dual have the same fibre rank.** Near every point the
 module is free on a finite index type, and there its dual is free on the same index type. -/
-theorem fiberRank_dualSheaf {X : Scheme.{u}} (E : X.Modules)
-    (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank_dualSheaf {X : Scheme.{u}} (E : X.Modules)
+    (hE : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := X.ringCatSheaf) E) (x : X) :
-    fiberRank (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf E) x = fiberRank E x := by
+    Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf E) x = Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank E x := by
   obtain ⟨q, hq, hqf⟩ := hE.exists_isFiniteLocallyFreeData
   obtain ⟨idx, hxi⟩ := ((Opens.coversTop_iff _ q.X).1 q.coversTop).exists_mem x
   have hiso : IsIso (q.generators idx).π := hq.isIso idx
   have hfin : Finite (q.generators idx).I := (hqf.isFiniteType idx).finite
-  exact (fiberRank_eq_card_of_freeIsoOver (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf E)
+  exact (Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank_eq_card_of_freeIsoOver (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf E)
       _ (Stacks.AlgebraicGeometry.ReflexiveModules.freeIsoDualSheafOver X (q.X idx) E
         (asIso (q.generators idx).π)) hxi).trans
-    (fiberRank_eq_card_of_freeIsoOver E _ (asIso (q.generators idx).π) hxi).symm
+    (Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank_eq_card_of_freeIsoOver E _ (asIso (q.generators idx).π) hxi).symm
 
 end AlgebraicGeometry.Scheme.Modules
 
 namespace Stacks.Conormal
 
-open AlgebraicGeometry.Scheme.Modules RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry.Scheme.Modules RingedSpaceModuleAdjunction
 
 /-- **The fibre rank of the conormal sheaf on a quasi-regular chart.** Let `i : Z ⟶ X` be an
 immersion and `V` an affine open of `X` inside the coborder of the image of `i` on which the
@@ -170,7 +170,7 @@ theorem fiberRank_conormalSheaf_eq_of_isQuasiRegular {Z X : Scheme.{u}} (i : Z �
     [IsImmersion i] {V : X.Opens} (hV : IsAffineOpen V) (hVc : V ≤ i.coborderRange) {r : ℕ}
     (f : Fin r → Γ(X, V)) (hf : RingTheory.Sequence.IsQuasiRegular Γ(X, V) (List.ofFn f))
     (hker : RingHom.ker (i.app V).hom = Ideal.span (Set.range f)) {z : Z} (hz : z ∈ i ⁻¹ᵁ V) :
-    fiberRank (conormalSheaf i) z = r := by
+    AlgebraicGeometry.Scheme.Modules.fiberRank (conormalSheaf i) z = r := by
   obtain ⟨I, e, he⟩ := Stacks.Immersion.exists_affineModel_of_le_coborderRange i V hV hVc
   have hI : RingHom.ker (i.app V).hom = I := by
     have hk := ker_appLE_eq_of_affineModel i V hV I e he
@@ -202,15 +202,15 @@ theorem fiberRank_conormalSheaf_eq_of_isQuasiRegular {Z X : Scheme.{u}} (i : Z �
   have := AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_free_of_equiv
     (X := Spec Γ(Z, i ⁻¹ᵁ V)) (ULift.{u} (Fin r)) r Equiv.ulift
   rw [← Stacks.FiniteLocallyFree.Reduced.fiberRank_restrict hU.fromSpec,
-    ← fiberRank_eq_of_iso (Stacks.Modules.tildeIsoRestrictFromSpec C hU),
-    fiberRank_eq_of_iso t]
-  exact fiberRank_eq_rank_of_isFiniteLocallyFreeOfRank _ r y
+    ← AlgebraicGeometry.Scheme.Modules.fiberRank_eq_of_iso (Stacks.Modules.tildeIsoRestrictFromSpec C hU),
+    AlgebraicGeometry.Scheme.Modules.fiberRank_eq_of_iso t]
+  exact AlgebraicGeometry.Scheme.Modules.fiberRank_eq_rank_of_isFiniteLocallyFreeOfRank _ r y
 
 end Stacks.Conormal
 
 namespace Stacks.Duality.KoszulRegular
 
-open Stacks.AlgebraicGeometry.RegularIdealSheaf AlgebraicGeometry.Scheme.Modules
+open Stacks.AlgebraicGeometry.RegularIdealSheaf _root_.AlgebraicGeometry.Scheme.Modules
 open ExtensionByZeroModules
 
 variable {X Y : Scheme.{u}} (i : X ⟶ Y) [IsClosedImmersion i]
@@ -224,11 +224,11 @@ private theorem exists_koszulRegular_chart (hi : IsKoszulRegularImmersion i) (x 
       localGeneratorCount (Y := Y.toRingedSpace) (definingIdealOfHom i) (i x) = r ∧
       V.val ≤ rankLocus (Y := Y.toRingedSpace) (definingIdealOfHom i) r := by
   have hcl : i x ∈ closure (Set.range i.base) := subset_closure ⟨x, rfl⟩
-  have hyS := (mem_idealQuotientSupport_definingIdealOfHom_iff i (i x)).mpr hcl
-  obtain ⟨V, hxV, r, f, hker, hreg⟩ := (isKoszulRegularIdealSheaf_iff_kerGeneratedBy i).mp
+  have hyS := (AlgebraicGeometry.mem_idealQuotientSupport_definingIdealOfHom_iff i (i x)).mpr hcl
+  obtain ⟨V, hxV, r, f, hker, hreg⟩ := (AlgebraicGeometry.isKoszulRegularIdealSheaf_iff_kerGeneratedBy i).mp
     (isKoszulRegularIdealSheaf_definingIdealOfHom i hi) (i x) hcl
   have hK := (isKoszulSequenceExactOn_iff_forall_germ_isKoszulRegular _ V.val f).mpr
-    ((forall_isKoszulRegular_germFamily_iff Y V.property f).mpr hreg)
+    ((AlgebraicGeometry.forall_isKoszulRegular_germFamily_iff Y V.property f).mpr hreg)
   have hG := Stacks.AlgebraicGeometry.isGeneratedByOn_definingIdealOfHom_of_ker_app_eq_span i
     V.property f hker
   exact ⟨V, r, f, hxV, hker, hreg, localGeneratorCount_eq hK hG (i x) hxV hyS,
@@ -250,10 +250,10 @@ theorem normalRank_eq_localGeneratorCount (hi : IsKoszulRegularImmersion i) (x :
   have hC := isFiniteLocallyFree_conormalSheaf_of_isQuasiRegularImmersion i
     (isQuasiRegularImmersion_of_isH1RegularImmersion i
       (isH1RegularImmersion_of_isKoszulRegularImmersion i hi))
-  calc normalRank i hi x = fiberRank (Stacks.Divisors.normalSheaf i) x :=
+  calc normalRank i hi x = AlgebraicGeometry.Scheme.Modules.fiberRank (Stacks.Divisors.normalSheaf i) x :=
         (@Stacks.Chow.fiberRank_eq_moduleRank X (Stacks.Divisors.normalSheaf i)
           (isFiniteLocallyFree_normalSheaf i hi) x).symm
-    _ = fiberRank (Stacks.Conormal.conormalSheaf i) x := fiberRank_dualSheaf _ hC x
+    _ = AlgebraicGeometry.Scheme.Modules.fiberRank (Stacks.Conormal.conormalSheaf i) x := AlgebraicGeometry.Scheme.Modules.fiberRank_dualSheaf _ hC x
     _ = r := Stacks.Conormal.fiberRank_conormalSheaf_eq_of_isQuasiRegular i V.property
         (le_top.trans_eq (Stacks.Conormal.coborderRange_eq_top i).symm) f hq hker hxV
 
@@ -267,7 +267,7 @@ theorem preimage_rankLocus_definingIdealOfHom (hi : IsKoszulRegularImmersion i) 
   change i x ∈ rankLocus (Y := Y.toRingedSpace) (definingIdealOfHom i) n ↔
     x ∈ normalRankLocus i hi n
   rw [mem_normalRankLocus, normalRank_eq_localGeneratorCount i hi x]
-  have hyS := (mem_idealQuotientSupport_definingIdealOfHom_iff i (i x)).mpr
+  have hyS := (AlgebraicGeometry.mem_idealQuotientSupport_definingIdealOfHom_iff i (i x)).mpr
     (subset_closure ⟨x, rfl⟩)
   refine ⟨fun h => localGeneratorCount_eq_of_mem_rankLocus h hyS, fun h => ?_⟩
   obtain ⟨V, r, f, hxV, -, -, hcount, hle⟩ := exists_koszulRegular_chart i hi x

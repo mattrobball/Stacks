@@ -35,9 +35,11 @@ This file carries out the three-component case of the classification of
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The classification for three components -/
 
@@ -464,3 +466,4 @@ public lemma isMinimal_and_genus_eq_one_iff_of_componentCount_eq_three (T : Nume
     isMinimal_and_genus_eq_one_of_isGenusOneConfiguration T⟩
 
 end AlgebraicGeometry.NumericalType
+end Stacks

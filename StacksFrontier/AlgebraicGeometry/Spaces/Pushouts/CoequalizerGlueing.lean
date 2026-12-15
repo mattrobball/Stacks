@@ -93,13 +93,15 @@ that identification is not carried out here.
 * [Stacks Project, Tag 0AGH](https://stacks.math.columbia.edu/tag/0AGH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The source of the glueing and its morphism to the target -/
 
@@ -145,7 +147,7 @@ theorem inr_comp_glueMap :
   congrArg (fun m : T.closedSpace ⟶ T.targetSpace => m.hom) T.inr_glueMap
 
 /-- The kernel pair `R = Y ×_X Y` of the glueing morphism. -/
-abbrev relation : AlgebraicSpaces T.B T.S T.hS := pullback T.glueMap T.glueMap
+abbrev relation : AlgebraicSpaces T.B T.S T.hS := Limits.pullback T.glueMap T.glueMap
 
 /-- The projection `t : R ⟶ Y`. -/
 abbrev leftProjection : T.relation ⟶ T.glueSource := pullback.fst T.glueMap T.glueMap
@@ -162,7 +164,7 @@ theorem leftProjection_comp_glueMap :
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullback_presheaf_CoequalizerGlueing {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z)
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z)
     (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (Limits.functorCategoryHasLimitsOfShape :
@@ -201,7 +203,7 @@ end CoequalizerGlueSituation
 
 /-! ### Coequalizers of kernel pairs -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A coequalizer of the kernel pair of a morphism `g : Y ⟶ X` of algebraic spaces over `S`,
 together with the morphism to `X` through which `g` factors. -/
@@ -228,32 +230,32 @@ The statement holds: it is `AlgebraicGeometry.Space.properKernelPairCoequalizers
 structure ProperKernelPairCoequalizers : Prop where
   /-- A coequalizer of the kernel pair exists. -/
   nonempty_coequalizer : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
-    HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} => IsLocallyNoetherian W) →
+    HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) →
     IsProper B S hS g.hom → Nonempty (KernelPairCoequalizer B S hS g)
   /-- Part (1): the morphism from the coequalizer to `X` is finite. -/
   isFinite_toTarget : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
-    HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} => IsLocallyNoetherian W) →
+    HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) →
     IsProper B S hS g.hom → ∀ D : KernelPairCoequalizer B S hS g,
       IsFinite B S hS D.toTarget.hom
   /-- Part (2): the quotient morphism is proper. -/
   isProper_π : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
-    HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} => IsLocallyNoetherian W) →
+    HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) →
     IsProper B S hS g.hom → ∀ D : KernelPairCoequalizer B S hS g,
       IsProper B S hS D.π.hom
   /-- Part (3): the quotient morphism is surjective. -/
   isSurjective_π : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
-    HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} => IsLocallyNoetherian W) →
+    HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) →
     IsProper B S hS g.hom → ∀ D : KernelPairCoequalizer B S hS g,
       IsSurjective B S hS D.π.hom
   /-- Part (4): the morphism from the coequalizer to `X` is universally injective. -/
   universallyInjective_toTarget : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
-    HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} => IsLocallyNoetherian W) →
+    HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) →
     IsProper B S hS g.hom → ∀ D : KernelPairCoequalizer B S hS g,
       UniversallyInjective B S hS D.toTarget.hom
   /-- Part (5): if `g` is surjective, the morphism from the coequalizer to `X` is a universal
   homeomorphism. -/
   universalHomeomorphism_toTarget : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
-    HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} => IsLocallyNoetherian W) →
+    HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) →
     IsProper B S hS g.hom → IsSurjective B S hS g.hom →
     ∀ D : KernelPairCoequalizer B S hS g,
       UniversalHomeomorphism B S hS D.toTarget.hom
@@ -345,8 +347,8 @@ theorem sourceStep_comp_glueMapAt (n : ℕ) :
 
 /-- The morphism `R_n ⟶ R_{n+1}` of kernel pairs induced by `Y_n ⟶ Y_{n+1}`. -/
 def relationStep (n : ℕ) :
-    pullback (N.glueMapAt n) (N.glueMapAt n) ⟶
-      pullback (N.glueMapAt (n + 1)) (N.glueMapAt (n + 1)) :=
+    Limits.pullback (N.glueMapAt n) (N.glueMapAt n) ⟶
+      Limits.pullback (N.glueMapAt (n + 1)) (N.glueMapAt (n + 1)) :=
   pullback.lift (pullback.fst _ _ ≫ N.sourceStep n) (pullback.snd _ _ ≫ N.sourceStep n)
     (by rw [Category.assoc, Category.assoc, N.sourceStep_comp_glueMapAt,
       pullback.condition])
@@ -404,3 +406,4 @@ end CoequalizerGlueSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

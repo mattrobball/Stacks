@@ -189,7 +189,7 @@ include hρ in
 finite. -/
 theorem isIso_coefficientMate_extensionByZero_homFunctor [Module.Finite R M] {U X : Scheme.{u}}
     (j : U ⟶ X) [Etale j] (G : EtaleModules.{u, 0} R U) :
-    IsIso ((coefficientMate (Scheme.Etale.smallEtaleCompose j)
+    IsIso ((coefficientMate (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
       (etaleModuleExtensionByZeroAdj.{u, 0} R j) (etaleModuleExtensionByZero.{u, 0} Λ j)
       (etaleModuleExtensionByZeroAdj.{u, 0} Λ j) (homFunctor M ρ)).app G) :=
   isIso_coefficientMate_homFunctor_of_central M ρ hρ _ _ _
@@ -275,7 +275,7 @@ theorem isAcyclicEverywhere_etaleModuleHom_of_injective_of_central [Module.Finit
     Functor.isoWhiskerLeft _ e₁ ≪≫ (Functor.associator _ _ _).symm ≪≫
       Functor.isoWhiskerRight (homFunctorCentralIso M ρ hρ).symm
         (ModuleCat.restrictScalars.{u + 1} (Int.castRingHom A))
-  exact (Functor.rightAcyclic _).prop_of_iso ((sheafComposeIso Y e).app I).symm (h U)
+  exact (CategoryTheory.Functor.rightAcyclic _).prop_of_iso ((sheafComposeIso Y e).app I).symm (h U)
 
 end Acyclic
 

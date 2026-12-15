@@ -42,13 +42,15 @@ density of such an open subspace is preserved under inverse image along flat mor
 * [Stacks Project, Tag 089E](https://stacks.math.columbia.edu/tag/089E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Precomposing with an epimorphism does not change the range of a morphism of presheaves of
 types. -/
@@ -57,7 +59,7 @@ private theorem range_comp_eq_range_of_epi {C : Type*} [Category C] {F G H : C �
     Subfunctor.range (e ≫ f) = Subfunctor.range f := by
   rw [Subfunctor.range_comp, Subfunctor.range_eq_top, Subfunctor.image_top]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -84,10 +86,10 @@ private theorem schemeTheoreticClosure_preimage_eq_image_pullback_snd
     {V X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (U : Subfunctor X) (φ : V ⟶ X) :
     schemeTheoreticClosure B S hS (U.preimage φ) =
       schemeTheoreticImageSubfunctor B S hS (pullback.snd U.ι φ) := by
-  rw [schemeTheoreticClosure, ← (Subfunctor.isPullback_preimage φ U).isoIsPullback_hom_snd _ _
+  rw [schemeTheoreticClosure, ← (CategoryTheory.Subfunctor.isPullback_preimage φ U).isoIsPullback_hom_snd _ _
     (IsPullback.of_hasPullback U.ι φ)]
   exact @schemeTheoreticImageSubfunctor_comp_of_epi B S hS _ _ _ _
-    (IsIso.epi_of_iso ((Subfunctor.isPullback_preimage φ U).isoIsPullback _ _
+    (IsIso.epi_of_iso ((CategoryTheory.Subfunctor.isPullback_preimage φ U).isoIsPullback _ _
       (IsPullback.of_hasPullback U.ι φ)).hom) _
 
 /-- **The scheme-theoretic closure of a quasi-compact open subspace commutes with étale
@@ -163,3 +165,4 @@ end FlatDensity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

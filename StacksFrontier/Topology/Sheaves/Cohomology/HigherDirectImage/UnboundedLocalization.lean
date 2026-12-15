@@ -58,13 +58,13 @@ All in the namespace `Stacks.Cohomology.HigherDirectImage`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -80,7 +80,7 @@ variable {C D H : Type*} [Category* C] [Category* D] [Category* H]
 
 /-- **The transformation of right derived functors induced by a transformation commuting with the
 shifts commutes with the shifts**, when both units do. -/
-theorem rightDerivedNatTrans_commShift (τ : F ⟶ F') [NatTrans.CommShift τ A] :
+theorem _root_.Stacks.CategoryTheory.Functor.rightDerivedNatTrans_commShift (τ : F ⟶ F') [NatTrans.CommShift τ A] :
     NatTrans.CommShift (rightDerivedNatTrans RF RF' α α' W τ) A where
   shift_comm a := by
     apply rightDerived_ext _ (IsRightDerivedFunctor.precomposeShiftNatTrans RF α a) W
@@ -106,7 +106,7 @@ omit [HasShift C A] [HasShift D A] [HasShift H A] in
 functors, in the abstract: `R`, `jD`, `jD'`, `R'` commute with the shifts, `Φ : R ⋙ jD ≅ jD' ⋙ R'`
 does too, and `μ` compares the shift sequences `G` and `G₂` through `jD` and `j` compatibly with
 the shifts. -/
-theorem shiftSequence_comparison_shift (R : D₁ ⥤ D₂) (jD : D₂ ⥤ D₄) (jD' : D₁ ⥤ D₃)
+theorem _root_.Stacks.CategoryTheory.Functor.shiftSequence_comparison_shift (R : D₁ ⥤ D₂) (jD : D₂ ⥤ D₄) (jD' : D₁ ⥤ D₃)
     (R' : D₃ ⥤ D₄) [R.CommShift ℤ] [jD.CommShift ℤ] [jD'.CommShift ℤ] [R'.CommShift ℤ]
     (Φ : R ⋙ jD ≅ jD' ⋙ R') [NatTrans.CommShift Φ.hom ℤ]
     (G : D₄ ⥤ B₄) [G.ShiftSequence ℤ] (G₂ : D₂ ⥤ B₂) [G₂.ShiftSequence ℤ] (j : B₂ ⥤ B₄)
@@ -326,7 +326,7 @@ instance commShift_pushforwardRestrictHomotopyIso :
 /-- The comparison `derivedPushforwardRestrictIso` commutes with the shifts. -/
 instance commShift_derivedPushforwardRestrictIso :
     NatTrans.CommShift (derivedPushforwardRestrictIso f V).hom ℤ :=
-  Functor.rightDerivedNatTrans_commShift _ _ (pushforwardRestrictUnit f V)
+  CategoryTheory.Functor.rightDerivedNatTrans_commShift _ _ (pushforwardRestrictUnit f V)
     (restrictPushforwardUnit f V)
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X)) (ComplexShape.up ℤ))
     ℤ (pushforwardRestrictHomotopyIso f V).hom
@@ -344,7 +344,7 @@ noncomputable def derivedPushforwardHomologyRestrictIso (n : ℤ) :
           DerivedCategory.homologyFunctor
             (SheafOfModules.{u} (structureSheafRing (restrictToOpen Y V))) n :=
   Functor.isoWhiskerLeft (totalDerivedPushforward f)
-      ((moduleRestriction Y V).mapDerivedCategoryHomologyIso n).symm ≪≫
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (moduleRestriction Y V) n)).symm ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (derivedPushforwardRestrictIso f V)
       (DerivedCategory.homologyFunctor
@@ -375,18 +375,18 @@ theorem derivedPushforwardHomologyRestrictIso_shift
         (derivedPushforwardHomologyRestrictIso f V n').hom.app M := by
   have e₁ : ∀ k (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing X))),
       (derivedPushforwardHomologyRestrictIso f V k).hom.app L =
-        ((moduleRestriction Y V).mapDerivedCategoryHomologyIso k).inv.app
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (moduleRestriction Y V) k)).inv.app
             ((totalDerivedPushforward f).obj L) ≫
           (DerivedCategory.homologyFunctor _ k).map
             ((derivedPushforwardRestrictIso f V).hom.app L) := by
     intro k L
     simp [derivedPushforwardHomologyRestrictIso]
   simp only [e₁]
-  exact Functor.shiftSequence_comparison_shift (totalDerivedPushforward f)
+  exact CategoryTheory.Functor.shiftSequence_comparison_shift (totalDerivedPushforward f)
     (derivedModuleRestriction Y V) (derivedModuleRestriction X (preimageOpen f V))
     (totalDerivedPushforward (restrictedMorphism f V)) (derivedPushforwardRestrictIso f V)
     (DerivedCategory.homologyFunctor _ 0) (DerivedCategory.homologyFunctor _ 0)
-    (moduleRestriction Y V) (fun k => (moduleRestriction Y V).mapDerivedCategoryHomologyIso k)
+    (moduleRestriction Y V) (fun k => (CategoryTheory.Functor.mapDerivedCategoryHomologyIso (moduleRestriction Y V) k))
     (fun Y' s n n' h => Stacks.Cohomology.RealizationShift.mapDerivedCategoryHomologyIso_shift
       (moduleRestriction Y V) Y' s n n' h) M s n n' h
 

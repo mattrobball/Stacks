@@ -80,18 +80,20 @@ the chart site, which is written out so that its continuity is found by instance
 * [Stacks Project, Tag 03CZ](https://stacks.math.columbia.edu/tag/03CZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (CommRingCat.of Λ)))
-  (X : (BigFppfOver B (Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X)
+  (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
 
 attribute [local instance] hasSheafify_addCommGrpCat_topology wEqualsLocallyBijective_topology
 
@@ -108,22 +110,22 @@ def affineSectionsAlgEquiv (P : PolynomialChart Λ B hS X hX) :
     (({ hom := P.affineEquiv.inv.appTop
         inv := P.affineEquiv.hom.appTop
         hom_inv_id := by
-          rw [← Scheme.Hom.comp_appTop, Iso.hom_inv_id, Scheme.Hom.id_appTop]
+          rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, Iso.hom_inv_id, AlgebraicGeometry.Scheme.Hom.id_appTop]
         inv_hom_id := by
-          rw [← Scheme.Hom.comp_appTop, Iso.inv_hom_id, Scheme.Hom.id_appTop] } :
+          rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, Iso.inv_hom_id, AlgebraicGeometry.Scheme.Hom.id_appTop] } :
           Γ(P.affineSpace, ⊤) ≅
-            Γ(Spec (CommRingCat.of (MvPolynomial P.variableIndex Λ)), ⊤)) ≪≫
-      Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial P.variableIndex Λ))).commRingCatIsoToRingEquiv
+            Γ(AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial P.variableIndex Λ)), ⊤)) ≪≫
+      AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial P.variableIndex Λ))).commRingCatIsoToRingEquiv
     (fun x => by
       have hc : P.affineEquiv.hom.appTop ≫ P.affineEquiv.inv.appTop = 𝟙 _ := by
-        rw [← Scheme.Hom.comp_appTop, Iso.inv_hom_id, Scheme.Hom.id_appTop]
-      have key : (Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
-          (Spec.map (CommRingCat.ofHom
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, Iso.inv_hom_id, AlgebraicGeometry.Scheme.Hom.id_appTop]
+      have key : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (MvPolynomial.C : Λ →+* MvPolynomial P.variableIndex Λ))).appTop ≫
             P.affineEquiv.hom.appTop ≫ P.affineEquiv.inv.appTop ≫
-              (Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial P.variableIndex Λ))).hom =
+              (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial P.variableIndex Λ))).hom =
           CommRingCat.ofHom (MvPolynomial.C : Λ →+* MvPolynomial P.variableIndex Λ) := by
-        rw [reassoc_of% hc, Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc]
+        rw [reassoc_of% hc, AlgebraicGeometry.Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc]
       exact ConcreteCategory.congr_hom key x)
 
 /-- **`Ω_{𝒪/Λ̲}` is a flat sheaf of `𝒪`-modules**, the flatness on which Tag 08VM rests. By
@@ -313,3 +315,4 @@ end BaseChange
 end AlgebraicGeometry.Space.PolynomialChart
 
 end
+end Stacks

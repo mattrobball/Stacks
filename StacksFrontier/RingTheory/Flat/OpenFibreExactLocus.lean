@@ -86,7 +86,7 @@ lemma depth_top_self : Module.depth B ⊤ B = ⊤ := by
 `B`-regular sequence of length greater than `k`. -/
 lemma exists_isRegular_of_le_depth {I : Ideal B} (hI : I ≠ ⊤) {k : ℕ}
     (h : ((k + 1 : ℕ) : ℕ∞) ≤ Module.depth B I B) :
-    ∃ rs : List B, (∀ r ∈ rs, r ∈ I) ∧ IsRegular B rs ∧ k < rs.length := by
+    ∃ rs : List B, (∀ r ∈ rs, r ∈ I) ∧ RingTheory.Sequence.IsRegular B rs ∧ k < rs.length := by
   have hI' : I • (⊤ : Submodule B B) ≠ ⊤ := by simpa using hI
   simp only [Module.depth, hI', ↓reduceIte] at h
   have hlt : ((k : ℕ) : ℕ∞) < _ := lt_of_lt_of_le (by exact_mod_cast Nat.lt_succ_self k) h
@@ -148,8 +148,8 @@ lemma isWeaklyRegular_of_forall₂ {M : Type*} [AddCommGroup M] [Module B M] {rs
 /-- If each term of `rs'` is a unit multiple of the corresponding term of `rs` and `rs` is
 `M`-regular, then so is `rs'`. -/
 lemma isRegular_of_forall₂ {M : Type*} [AddCommGroup M] [Module B M] {rs rs' : List B}
-    (h : List.Forall₂ (fun (a b : B) => ∃ u : Bˣ, b = (u : B) * a) rs rs') (hrs : IsRegular M rs) :
-    IsRegular M rs' := by
+    (h : List.Forall₂ (fun (a b : B) => ∃ u : Bˣ, b = (u : B) * a) rs rs') (hrs : RingTheory.Sequence.IsRegular M rs) :
+    RingTheory.Sequence.IsRegular M rs' := by
   rw [RingTheory.Sequence.isRegular_iff] at hrs ⊢
   exact ⟨isWeaklyRegular_of_forall₂ h hrs.1, by rw [ofList_eq_of_forall₂ h]; exact hrs.2⟩
 
@@ -440,7 +440,7 @@ lemma eventually_le_depth_map [Algebra.FiniteType R S] (d : ℕ)
       Algebra.isOpen_setOf_isRegular_fiber_of_isMaximalCohenMacaulay_of_equidimensional d hfib ys
     obtain ⟨O, hO, hOW⟩ := isOpen_induced_iff.mp hopen
     have hmem : ∀ q' : PrimeSpectrum S, (∀ y ∈ ys, y ∈ q'.asIdeal) →
-        (q' ∈ O ↔ IsRegular (Fib R q') (ys.map (algebraMap S (Fib R q')))) := fun q' hq' =>
+        (q' ∈ O ↔ RingTheory.Sequence.IsRegular (Fib R q') (ys.map (algebraMap S (Fib R q')))) := fun q' hq' =>
       Set.ext_iff.mp hOW ⟨q', by
         rw [PrimeSpectrum.mem_zeroLocus, SetLike.coe_subset_coe]
         exact Ideal.span_le.mpr fun y hy => hq' y hy⟩
@@ -586,13 +586,13 @@ This is Stacks 00RB under the stronger fibre hypothesis of Stacks 00RA (equidime
 by the source's route through 00N1 and 00RA. Stacks 00RB as stated, for fibres Cohen–Macaulay of
 dimension `d`, is
 `Algebra.isOpen_setOf_exact_baseChange_fiber_of_flat_of_isMaximalCohenMacaulay`. -/
-public theorem Algebra.isOpen_setOf_injective_and_exact_baseChange_fiber
+public theorem _root_.Stacks.Algebra.isOpen_setOf_injective_and_exact_baseChange_fiber
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [IsNoetherianRing R]
     [Algebra.FiniteType R S] [Module.Flat R S] (d : ℕ)
     (hfib : ∀ (p : Ideal R) [p.IsPrime], Nontrivial (p.Fiber S) →
       (∀ (Q : Ideal (p.Fiber S)) [Q.IsPrime],
-          Module.IsMaximalCohenMacaulay (Localization.AtPrime Q) (Localization.AtPrime Q)) ∧
-        TopologicalSpace.Equidimensional (PrimeSpectrum (p.Fiber S)) ∧
+          Stacks.Module.IsMaximalCohenMacaulay (Localization.AtPrime Q) (Localization.AtPrime Q)) ∧
+        Stacks.TopologicalSpace.Equidimensional (PrimeSpectrum (p.Fiber S)) ∧
         ringKrullDim (p.Fiber S) = (d : WithBot ℕ∞))
     (e : ℕ) (n : ℕ → ℕ) (φ : ∀ i, (Fin (n (i + 1)) → S) →ₗ[S] (Fin (n i) → S))
     (hφ : ∀ k < e, φ k ∘ₗ φ (k + 1) = 0) :
@@ -617,7 +617,7 @@ public theorem Algebra.isOpen_setOf_injective_and_exact_baseChange_fiber
       ↔ ∀ k ≤ e, 0 ≤ s k ∧
         IsGreatest {j : ℕ | exteriorPower.map j ((M k).map (algebraMap S (Fib R q))).mulVecLin ≠ 0}
           (s k).toNat ∧
-        ((k + 1 : ℕ) : ℕ∞) ≤ Module.depth (Fib R q)
+        ((k + 1 : ℕ) : ℕ∞) ≤ Stacks.Module.depth (Fib R q)
           ((Ideal.span (Stacks.DeterminantalRank.minorSet (M k) (s k).toNat)).map
             (algebraMap S (Fib R q))) (Fib R q) := fun q => by
     have := isLocalRing_fib (R := R) q
@@ -650,7 +650,7 @@ public theorem Algebra.isOpen_setOf_injective_and_exact_baseChange_fiber
         ⟨_, ⟨ρ, γ, rfl⟩, hne⟩ hmap
     exact eventually_algebraMap_fib_eq_zero (R := R) q hzero
   have hE2 : ∀ᶠ q' in 𝓝 q, ∀ k : Fin (e + 1),
-      ((k + 1 : ℕ) : ℕ∞) ≤ Module.depth (Fib R q')
+      ((k + 1 : ℕ) : ℕ∞) ≤ Stacks.Module.depth (Fib R q')
         ((Ideal.span (Stacks.DeterminantalRank.minorSet (M k) (s k).toNat)).map
           (algebraMap S (Fib R q'))) (Fib R q') :=
     Filter.eventually_all.mpr fun k =>
@@ -669,7 +669,7 @@ public theorem Algebra.isOpen_setOf_injective_and_exact_baseChange_fiber
       exact hall
   · obtain ⟨x, ⟨ρ, γ, rfl⟩, hne⟩ :=
       (Stacks.DeterminantalRank.exteriorPower_map_ne_zero_iff_exists_minor _ _).mp hj
-    have hjn : j ≤ n k := StacksComplex.rankSet_le_n _ ⟨ρ, γ, hne⟩
+    have hjn : j ≤ n k := Stacks.StacksComplex.rankSet_le_n _ ⟨ρ, γ, hne⟩
     by_contra hlt
     rw [not_le] at hlt
     rw [det_submatrix_map] at hne

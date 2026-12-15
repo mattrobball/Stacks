@@ -68,7 +68,7 @@ public theorem classifyingTrivialisationOfSection_hom_pullbackSection_top
     (hf : V.ι ⁻¹ᵁ V ≤ sectionChartMap V σ hσ hV ⁻¹ᵁ ⊤)
     (ht : (⊤ : V.toScheme.Opens) ≤ sectionChartMap V σ hσ hV ⁻¹ᵁ ⊤) (x : Γ(F, V)) :
     (classifyingTrivialisationOfSection V hV e σ hσ α).hom.val.app (op ⊤)
-        (Scheme.Modules.pullbackSection (sectionChartMap V σ hσ hV)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (sectionChartMap V σ hσ hV)
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
             ((schemeSheafGradedAlgebra F
               (isQuasicoherentPieces_of_isQuasicoherent F)).grading V) 1) ⊤ ⊤ ht
@@ -170,7 +170,7 @@ open Stacks.AlgebraicGeometry.ProjF1Dehomogenization
 open Stacks.AlgebraicGeometry.ProjF1DegreeOneChart (chartHomEquiv)
 open Stacks.Chow.GenuineChern (resTop)
 open Stacks.SymGraded
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf degreeSection)
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
@@ -254,9 +254,9 @@ public theorem chartHomEquiv_sectionChartMap_localDegreeOne
     (localDegreeOne V m).property (localDegreeOne V m₀).property (sectionChartMap V σ hσ hV) hg
   have huv := fun x : Γ(F, V) =>
     (congrArg
-        (Scheme.Modules.pullbackSection (sectionChartMap V σ hσ hV) _ ⊤ ⊤ ht)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (sectionChartMap V σ hσ hV) _ ⊤ ⊤ ht)
         (chartDegreeOneSection_eq_degreeSection_localDegreeOne V hV x)).trans
-      (Scheme.Modules.pullbackSection_res (sectionChartMap V σ hσ hV) _ le_top ⊤ hg.ge _).symm
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection_res (sectionChartMap V σ hσ hV) _ le_top ⊤ hg.ge _).symm
   exact (mul_one _).symm.trans
     (eq_of_smul_frame_app _ (classifyingTrivialisationOfSection V hV e σ hσ α)
       hsm (huv m) (huv m₀)
@@ -293,15 +293,15 @@ public theorem exists_localDegreeOne_eq (V : X.Opens)
       (isQuasicoherentPieces_of_isQuasicoherent F)).grading V 1) :
     ∃ m : Γ(F, V), (localDegreeOne V m).val = z := by
   obtain ⟨y, rfl⟩ := hz
-  refine ⟨(Scheme.Modules.symmetricAlgebraGenIso X F).inv.val.app (op V) y,
+  refine ⟨(AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGenIso X F).inv.val.app (op V) y,
     congrArg (DirectSum.of _ 1) ?_⟩
   exact (SheafOfModules.comp_val_app_apply
-      (Scheme.Modules.symmetricAlgebraGenIso X F).inv
-      (Scheme.Modules.symmetricAlgebraGen X F) (op V) y).symm.trans
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGenIso X F).inv
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X F) (op V) y).symm.trans
     (congrArg
-      (fun φ : (Scheme.Modules.symmetricAlgebra X F).piece 1 ⟶
-          (Scheme.Modules.symmetricAlgebra X F).piece 1 => φ.val.app (op V) y)
-      (Scheme.Modules.symmetricAlgebraGenIso X F).inv_hom_id)
+      (fun φ : (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).piece 1 ⟶
+          (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).piece 1 => φ.val.app (op V) y)
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGenIso X F).inv_hom_id)
 
 /-- **Two sections of `π : 𝐏(ℰ) ⟶ X` classifying the same invertible quotient agree over an
 affine open on which the quotient is trivialised.**

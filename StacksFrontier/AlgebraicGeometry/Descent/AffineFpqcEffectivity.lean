@@ -28,13 +28,15 @@ case itself, `AlgebraicGeometry.DescentDatum.isEffective_of_isAffineHom_of_affin
 * [Stacks Project, Tag 0AP4](https://stacks.math.columbia.edu/tag/0AP4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.DescentDatum
+open scoped _root_.AlgebraicGeometry
 
 /-- **Effective descent for affine morphisms along a single quasi-compact fpqc covering.** A
 descent datum relative to a surjective flat quasi-compact morphism `f : X ⟶ S` whose structure
@@ -46,12 +48,13 @@ morphism `V ⟶ X` is affine is effective: it is the canonical descent datum of 
   sga "3 VIII 1.7.2" "more general",
   sga "3 X 5.4" "special case",
   sga "3 XXIV 3.11.2" "partial"]
-theorem isEffective_of_isAffineHom {S X : Scheme.{u}} {f : X ⟶ S}
-    [Surjective f] [Flat f] [QuasiCompact f] (D : DescentDatum f)
-    (haff : IsAffineHom D.over.hom) : DescentData.IsEffective D :=
+theorem isEffective_of_isAffineHom {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] (D : DescentDatum f)
+    (haff : AlgebraicGeometry.IsAffineHom D.over.hom) : DescentData.IsEffective D :=
   isEffective_of_isAffineHom_of_affineBaseCase
     (fun _ _ _ _ _ _ _ D' h' ↦ isEffective_of_isAffineHom_of_affineBase D' h') D haff
 
 end AlgebraicGeometry.DescentDatum
 
 end
+end Stacks

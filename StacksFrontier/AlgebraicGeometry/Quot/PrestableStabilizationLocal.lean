@@ -56,13 +56,15 @@ image (`AlgebraicGeometry.CurveFamily.isStableCurveFamily_of_range_subset_image_
 * [Stacks Project, Tag 0E6F](https://stacks.math.columbia.edu/tag/0E6F)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -89,12 +91,12 @@ theorem isPullback_toBase_of_comp_eqToHom_refl (Y : CurveFamily B hZ)
   simpa only [eqToHom_refl, Category.comp_id] using h
 
 /-- A morphism `Spec K ⟶ X` sending the closed point to `z` factors through `Spec κ(z)`. -/
-private theorem _root_.AlgebraicGeometry.Scheme.exists_comp_fromSpecResidueField_eq_of_closedPoint
-    {X : Scheme.{u}} {K : Type u} [Field K] (t : Spec (.of K) ⟶ X) {z : X}
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.exists_comp_fromSpecResidueField_eq_of_closedPoint
+    {X : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K] (t : AlgebraicGeometry.Spec (.of K) ⟶ X) {z : X}
     (hz : t.base (IsLocalRing.closedPoint K) = z) :
-    ∃ d : Spec (.of K) ⟶ Spec (.of (X.residueField z)), d ≫ X.fromSpecResidueField z = t := by
+    ∃ d : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of (X.residueField z)), d ≫ X.fromSpecResidueField z = t := by
   subst hz
-  exact ⟨_, Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField _ _ _⟩
+  exact ⟨_, AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField _ _ _⟩
 
 /-- **Lifting a field-valued point along a factorization.** If the value `p.value : Spec K ⟶ S`
 of a field-valued point of `S` factors as `w ≫ φ` through `φ : W ⟶ S`, then `p` is the image of a
@@ -112,7 +114,7 @@ theorem exists_map_eq_of_comp_eq {W S : BigFppfOver B integerBase hZ} (φ : W �
 /-- A morphism of the site is determined by its image in schemes. -/
 private theorem hom_ext_of_map_eq {A A' : BigFppfOver B integerBase hZ} {f g : A ⟶ A'}
     (h : (𝒯).map f = (𝒯).map g) : f = g :=
-  (BigFppfOver.fullyFaithfulToScheme B integerBase hZ specULiftZIsTerminal).map_injective h
+  (BigFppfOver.fullyFaithfulToScheme B integerBase hZ AlgebraicGeometry.specULiftZIsTerminal).map_injective h
 
 /-- If a cartesian square factors through a second one, the induced map is cartesian over the
 factor. -/
@@ -208,8 +210,8 @@ private theorem exists_map_eq_of_mem_range_residueField {S U : BigFppfOver B int
   let j : W₁ ⟶ U := homOfScheme O.ι
   obtain ⟨wp, hwp⟩ : ∃ w : p.siteObject ⟶ S, w = p.value := ⟨_, rfl⟩
   obtain ⟨y, hy⟩ := hp
-  let t : Spec (.of p.carrier) ⟶ S.left.obj := (𝒯).map wp
-  have hsubK : Subsingleton (Spec (.of p.carrier)) := inferInstance
+  let t : AlgebraicGeometry.Spec (.of p.carrier) ⟶ S.left.obj := (𝒯).map wp
+  have hsubK : Subsingleton (AlgebraicGeometry.Spec (.of p.carrier)) := inferInstance
   have hyt : t.base (IsLocalRing.closedPoint p.carrier) = s := by
     have e1 : t.base (IsLocalRing.closedPoint p.carrier) = ((𝒯).map p.value).base y := by
       rw [← hwp]
@@ -223,11 +225,11 @@ private theorem exists_map_eq_of_mem_range_residueField {S U : BigFppfOver B int
     exact hr
   let r' : (𝒯).obj p.siteObject ⟶ U.left.obj := (𝒯).map (rS ≫ ū)
   have hsub : Set.range r'.base ⊆ Set.range O.ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨z, rfl⟩
     exact hūO _
-  let lft := IsOpenImmersion.lift O.ι r' hsub
-  have hlft : lft ≫ O.ι = r' := IsOpenImmersion.lift_fac _ _ _
+  let lft := AlgebraicGeometry.IsOpenImmersion.lift O.ι r' hsub
+  have hlft : lft ≫ O.ι = r' := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hval : (homOfScheme lft : p.siteObject ⟶ W₁) ≫ j ≫ e = wp := by
     apply hom_ext_of_map_eq
     rw [Functor.map_comp, Functor.map_comp, ← Category.assoc]
@@ -249,7 +251,7 @@ private theorem exists_comp_eq_of_isIso_residueFieldMap {S U V : BigFppfOver B i
       (residueFieldValuedPoint B hZ S s).siteObject, r ≫ ū = k := by
   let p₀ := residueFieldValuedPoint B hZ S s
   let pt : p₀.siteObject.left.obj := IsLocalRing.closedPoint (S.left.obj.residueField s)
-  let t : Spec (.of (V.left.obj.residueField v)) ⟶ U.left.obj := (𝒯).map k
+  let t : AlgebraicGeometry.Spec (.of (V.left.obj.residueField v)) ⟶ U.left.obj := (𝒯).map k
   obtain ⟨d, hd⟩ := Scheme.exists_comp_fromSpecResidueField_eq_of_closedPoint t hk
   have := hres
   let ι₀ := Space.residueFieldObjectMap B integerBase hZ p₀.siteObject U ū pt
@@ -270,7 +272,7 @@ private theorem exists_comp_eq_of_isIso_residueFieldMap {S U V : BigFppfOver B i
 étale scheme chart whose source is affine. -/
 private theorem exists_isAffine_etale_schemeChart (Y : CurveFamily B hZ) (y : Y.base.left.obj) :
     ∃ (Uc Zc : BigFppfOver B integerBase hZ) (φ : Uc ⟶ Y.base) (pc : schemeSpace Zc ⟶ Y.total)
-      (qc : Zc ⟶ Uc), IsAffine ((𝒯).obj Uc) ∧ Etale ((𝒯).map φ) ∧
+      (qc : Zc ⟶ Uc), AlgebraicGeometry.IsAffine ((𝒯).obj Uc) ∧ AlgebraicGeometry.Etale ((𝒯).map φ) ∧
       IsPullback pc (schemeSpaceMap qc) Y.toBase (schemeSpaceMap φ) ∧
       ∃ uc : (𝒯).obj Uc, ((𝒯).map φ).base uc = y := by
   obtain ⟨Uc, φc, uc, hφc, huc, Z, pZ, qZ, sqZ⟩ := hasEtaleSchemeChartAt Y y
@@ -284,10 +286,10 @@ private theorem exists_isAffine_etale_schemeChart (Y : CurveFamily B hZ) (y : Y.
   have hφ'eq : gV ≫ φc = φ' :=
     hom_ext_of_map_eq (by rw [Functor.map_comp]; rfl)
   refine ⟨Uc', _, φ', schemeSpaceMap (pullback.fst qZ gV) ≫ pZ, pullback.snd qZ gV,
-    (hV : IsAffineOpen V), ?_, ?_, ⟨uc, hucV⟩, huc⟩
+    (hV : AlgebraicGeometry.IsAffineOpen V), ?_, ?_, ⟨uc, hucV⟩, huc⟩
   · have := hφc
-    have : Etale V.ι := inferInstance
-    exact Etale.etale_comp ((𝒯).map φc) (f := V.ι)
+    have : AlgebraicGeometry.Etale V.ι := inferInstance
+    exact AlgebraicGeometry.Etale.etale_comp ((𝒯).map φc) (f := V.ι)
   · exact (congrArg (IsPullback (schemeSpaceMap (pullback.fst qZ gV) ≫ pZ)
       (schemeSpaceMap (pullback.snd qZ gV)) Y.toBase)
       ((schemeSpaceMap_comp gV φc).symm.trans (congrArg schemeSpaceMap hφ'eq)).symm).mpr
@@ -315,8 +317,8 @@ private theorem exists_isPullback_bijective_appTop_of_isStableCurveFamily_fibre
     (uc : Uc.left.obj)
     (huc : ((𝒯).map j₂).base (((𝒯).map φ').base uc) =
       ū.left.hom (IsLocalRing.closedPoint (S.left.obj.residueField s))) :
-    ∃ (C₀ : Scheme.{u}) (h₀ : C₀ ⟶ (𝒯).obj Zc)
-      (g₀ : C₀ ⟶ Spec (.of (((𝒯).obj Uc).residueField uc))),
+    ∃ (C₀ : AlgebraicGeometry.Scheme.{u}) (h₀ : C₀ ⟶ (𝒯).obj Zc)
+      (g₀ : C₀ ⟶ AlgebraicGeometry.Spec (.of (((𝒯).obj Uc).residueField uc))),
       IsPullback h₀ g₀ ((𝒯).map qc) (((𝒯).obj Uc).fromSpecResidueField uc) ∧
         Function.Bijective g₀.appTop ∧
         HasGenusTwoNoRationalTailNoRationalBridge (((𝒯).obj Uc).residueField uc) g₀ := by
@@ -333,7 +335,7 @@ private theorem exists_isPullback_bijective_appTop_of_isStableCurveFamily_fibre
   have ht : ((𝒯).map (c ≫ φ' ≫ j₂)).base (IsLocalRing.closedPoint (Uc.left.obj.residueField uc)) =
       ū.left.hom (IsLocalRing.closedPoint (S.left.obj.residueField s)) := by
     have h₁ : ((𝒯).map c).base (IsLocalRing.closedPoint (Uc.left.obj.residueField uc)) = uc :=
-      Scheme.fromSpecResidueField_apply _ _
+      AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
     have h₂ : ((𝒯).map (c ≫ φ' ≫ j₂)).base
         (IsLocalRing.closedPoint (Uc.left.obj.residueField uc)) =
         ((𝒯).map j₂).base (((𝒯).map φ').base
@@ -371,10 +373,10 @@ private theorem exists_isPullback_bijective_appTop_of_isStableCurveFamily_fibre
       (q' := ℓ.hom) ((congrArg (IsPullback ℓ.hom (yoneda.map (pullback.snd qc c))
         (schemeSpaceMap tG).hom) hPr).mpr hq₂) hgen₁
   have hglobc : Function.Bijective ((𝒯).map (pullback.snd qc c)).appTop := by
-    have : IsIso ((Scheme.ΓSpecIso (.of pG.carrier)).inv ≫
+    have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of pG.carrier)).inv ≫
         ((𝒯).map (pullback.snd qc c)).appTop) := hH0c
     have : IsIso ((𝒯).map (pullback.snd qc c)).appTop :=
-      IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of pG.carrier)).inv _
+      IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (.of pG.carrier)).inv _
     exact ConcreteCategory.bijective_of_isIso _
   exact ⟨_, _, _, (IsPullback.of_hasPullback qc c).map (𝒯), hglobc, hgenc⟩
 
@@ -382,7 +384,7 @@ private theorem exists_isPullback_bijective_appTop_of_isStableCurveFamily_fibre
 and `Ω` an open of `W₂` over which the base change of `Y'` along `j₂` is stable. Every family of
 curves mapping to `Y'` over the image of `Ω` is stable. -/
 private theorem isStableCurveFamily_of_forall_mem_image_of_isOpenImmersion {Y' : CurveFamily B hZ}
-    {W₂ : BigFppfOver B integerBase hZ} (j₂ : W₂ ⟶ Y'.base) (hj₂ : IsOpenImmersion ((𝒯).map j₂))
+    {W₂ : BigFppfOver B integerBase hZ} (j₂ : W₂ ⟶ Y'.base) (hj₂ : AlgebraicGeometry.IsOpenImmersion ((𝒯).map j₂))
     (Ω : ((𝒯).obj (Y'.baseChangeAlong j₂).base).Opens)
     (hΩ : ∀ (F : CurveFamily B hZ) (a : F ⟶ Y'.baseChangeAlong j₂),
       Set.range ((𝒯).map a.baseMap) ⊆ Ω → IsStableCurveFamily B hZ F)
@@ -397,8 +399,8 @@ private theorem isStableCurveFamily_of_forall_mem_image_of_isOpenImmersion {Y' :
     rintro _ ⟨x, rfl⟩
     obtain ⟨y, -, hy⟩ := ha x
     exact ⟨y, hy⟩
-  let lftF := IsOpenImmersion.lift ((𝒯).map j₂) ((𝒯).map a.baseMap) hsubF
-  have hlftF : lftF ≫ (𝒯).map j₂ = (𝒯).map a.baseMap := IsOpenImmersion.lift_fac _ _ _
+  let lftF := AlgebraicGeometry.IsOpenImmersion.lift ((𝒯).map j₂) ((𝒯).map a.baseMap) hsubF
+  have hlftF : lftF ≫ (𝒯).map j₂ = (𝒯).map a.baseMap := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   let b₂ : F.base ⟶ W₂ := homOfScheme lftF
   have hb₂ : b₂ ≫ j₂ = a.baseMap :=
     hom_ext_of_map_eq ((Functor.map_comp _ _ _).trans hlftF)
@@ -449,7 +451,7 @@ private theorem exists_mem_forall_isStableCurveFamily_of_fibre {X Y' : CurveFami
     Scheme.size_lt_of_isOpenImmersion U₂.ι Y'.base.left.property
   let W₂ : BigFppfOver B integerBase hZ := ofScheme U₂.toScheme hU₂
   let j₂ : W₂ ⟶ Y'.base := homOfScheme U₂.ι
-  have hj₂ : IsOpenImmersion ((𝒯).map j₂) := inferInstanceAs (IsOpenImmersion U₂.ι)
+  have hj₂ : AlgebraicGeometry.IsOpenImmersion ((𝒯).map j₂) := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion U₂.ι)
   have hj₂W : ∀ y, ((𝒯).map j₂).base y ∈ U₂ := fun y => y.property
   let Y₂ := Y'.baseChangeAlong j₂
   have sqY₂ := AlgebraicSpaces.isPullback_fiberProduct B integerBase hZ Y'.toBase
@@ -492,7 +494,7 @@ curves of genus `g ≥ 2` and `s ∈ S`. There are an étale morphism
 theorem exists_local_stabilization
     {X : CurveFamily B hZ} (hX : IsPrestableCurveFamily B hZ X) {g : ℕ} (hg : 2 ≤ g)
     (hgen : X.HasFibresOfGenus g) (s : X.base.left.obj) :
-    ∃ (W : BigFppfOver B integerBase hZ) (φ : W ⟶ X.base), Etale ((𝒯).map φ) ∧
+    ∃ (W : BigFppfOver B integerBase hZ) (φ : W ⟶ X.base), AlgebraicGeometry.Etale ((𝒯).map φ) ∧
       s ∈ Set.range ((𝒯).map φ) ∧
       (∀ p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj,
         s ∈ Set.range ((𝒯).map (p.value : p.siteObject ⟶ X.base)) →
@@ -520,7 +522,7 @@ theorem exists_local_stabilization
   have hgenus : 2 ≤ genus ((𝒯).map vX) := ((hgen p₀).genus_eq vX qX.hom hqX').symm ▸ hg
   obtain ⟨Y₀, gY₀, c₀, hst₀⟩ := (Stacks.Curves.StableModel.existsUnique_isStableContraction
     ((𝒯).map vX) hdim hgenus hnodal).1
-  have : IsProper gY₀ := hst₀.isProper
+  have : AlgebraicGeometry.IsProper gY₀ := hst₀.isProper
   -- its extension over an elementary étale neighbourhood (Stacks 0E7C)
   obtain ⟨U, e, ū, he, hū, -, Yp, XU, gp, pXU, fXU, h, hYalg, hXUalg, hfl, hpr, hfp, hrd, sqXU,
     hhg, iXU, G, tG, iG, φ, a, hiXU, hiXUp, hiG, hφ, hat, hcomp, ha⟩ :=
@@ -546,12 +548,12 @@ theorem exists_local_stabilization
       ((𝒯).map a) := by
     have := hst₀.of_iso φ ((𝒯).map a) ha
     rwa [hφ] at this
-  have : IsProper ((𝒯).map tG) := hstA.isProper
-  have : IsProper ((𝒯).map a) := by
-    have : IsProper ((𝒯).map a ≫ (𝒯).map tG) := by
+  have : AlgebraicGeometry.IsProper ((𝒯).map tG) := hstA.isProper
+  have : AlgebraicGeometry.IsProper ((𝒯).map a) := by
+    have : AlgebraicGeometry.IsProper ((𝒯).map a ≫ (𝒯).map tG) := by
       rw [← Functor.map_comp, hat]
       exact hprop
-    exact IsProper.of_comp ((𝒯).map a) ((𝒯).map tG)
+    exact AlgebraicGeometry.IsProper.of_comp ((𝒯).map a) ((𝒯).map tG)
   have hA : Space.IsStructureContraction B integerBase hZ (schemeSpaceMap a) :=
     (isStructureContraction_schemeSpaceMap_iff_unit a).2
       ⟨hstA.isIso_unitToPushforwardObjUnit, hstA.isZero_rightDerived_one⟩
@@ -584,7 +586,7 @@ theorem exists_local_stabilization
   obtain ⟨Wn, huWn, hover⟩ := hasUniversalStructureContractionNear_of_hasEtaleSchemeChartAt XUf Y'
     rfl h' hc' u (hasEtaleSchemeChartAt _ _) (hasEtaleSchemeChartAt _ _) hs
   -- every point of `Spec κ(s)` maps to `u`
-  have hsub : Subsingleton (Spec (.of (X.base.left.obj.residueField s))) := inferInstance
+  have hsub : Subsingleton (AlgebraicGeometry.Spec (.of (X.base.left.obj.residueField s))) := inferInstance
   have hū_pt : ∀ y : p₀.siteObject.left.obj, ū.left.hom y = u := fun y =>
     (congrArg ū.left.hom (@Subsingleton.elim _ hsub y pt)).trans hu
   -- the fibre of `Y'` at `u` is stable
@@ -619,15 +621,15 @@ theorem exists_local_stabilization
   have hjW : ∀ y, ((𝒯).map j).base y ∈ U₁ := fun y => y.property
   refine ⟨W₁, j ≫ e, ?_, ?_, ?_, ?_⟩
   · rw [Functor.map_comp, hj𝒯]
-    have : Etale U₁.ι := inferInstance
+    have : AlgebraicGeometry.Etale U₁.ι := inferInstance
     have := he
-    exact Etale.etale_comp ((𝒯).map e) (f := U₁.ι)
+    exact AlgebraicGeometry.Etale.etale_comp ((𝒯).map e) (f := U₁.ι)
   · refine ⟨⟨u, huU₁⟩, ?_⟩
     change ((𝒯).map e).base u = s
     rw [← hu]
     change (ū.left.hom ≫ e.left.hom).base pt = s
     rw [h𝒯]
-    exact Scheme.fromSpecResidueField_apply _ _
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
   · -- field-valued points over `s` lift
     exact fun p hp => exists_map_eq_of_mem_range_residueField e ū hū U₁ hU₁
       (fun y => by rw [hū_pt y]; exact huU₁) p hp
@@ -649,3 +651,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

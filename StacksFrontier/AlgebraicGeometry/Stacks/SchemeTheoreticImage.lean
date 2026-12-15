@@ -98,15 +98,17 @@ factorizations, since factoring through a substack is an existential statement.
 * [Stacks Project, Tag 0CPV](https://stacks.math.columbia.edu/tag/0CPV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A 1-morphism of algebraic stacks *factors through* the full subcategory of its target cut out
 by a property of the objects when it does so over the big fppf site of `S` and up to a
@@ -205,9 +207,9 @@ theorem forall_prop_of_forall_comp {𝒲 𝒳 𝒴 : AlgebraicStacks.{u, w} B S 
   intro V k hk
   obtain ⟨W, α, hα⟩ := hloc hk
   have : 𝒴.val.val.p.IsHomLift k (f.hom.hom.toFunctor.map α) :=
-    Functor.isHomLift_map_of_comp_eq f.hom.hom.w k α
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq f.hom.hom.w k α
   have := 𝒴.val.property.isStronglyCartesian_homLift k (f.hom.hom.toFunctor.map α)
-  exact Functor.isoOverId_pullbackFiber 𝒴.val.val.p P
+  exact CategoryTheory.Functor.isoOverId_pullbackFiber 𝒴.val.val.p P
     ⟨f.hom.hom.obj X, f.hom.hom.w_obj X⟩ k (f.hom.hom.toFunctor.map α) inferInstance (h W)
 
 /-- Factoring through a fixed closed substack of the target is unchanged by precomposition with a
@@ -280,7 +282,7 @@ property `P` of the objects of `𝒴₂` under a 1-morphism `b : 𝒴₁ ⟶ �
 pair `(X, b X)` with identity comparison isomorphism. -/
 def inverseImageToTwoFibreProduct (b : 𝒴₁ ⟶ 𝒴₂) (P : ObjectProperty 𝒴₂.val.val.obj) :
     (P.inverseImage b.hom.hom.toFunctor).FullSubcategory ⥤
-      TwoFibreProductOver 𝒴₁.val.val.p (P.ι ⋙ 𝒴₂.val.val.p) 𝒴₂.val.val.p
+      CategoryTheory.TwoFibreProductOver 𝒴₁.val.val.p (P.ι ⋙ 𝒴₂.val.val.p) 𝒴₂.val.val.p
         b.hom.hom.toFunctor P.ι where
   obj X :=
     { base := 𝒴₁.val.val.p.obj X.obj
@@ -291,22 +293,22 @@ def inverseImageToTwoFibreProduct (b : 𝒴₁ ⟶ 𝒴₂) (P : ObjectProperty 
       iso := Iso.refl _
       vertical := IsHomLift.id (Functor.congr_obj b.hom.hom.w X.obj) }
   map {X Y} φ :=
-    TwoFibreProductOver.Hom.mk' φ.hom (ObjectProperty.homMk (b.hom.hom.toFunctor.map φ.hom))
+    CategoryTheory.TwoFibreProductOver.Hom.mk' φ.hom (ObjectProperty.homMk (b.hom.hom.toFunctor.map φ.hom))
       (by
         have h := Functor.congr_hom b.hom.hom.w φ.hom
         simp only [Functor.comp_map] at h
         simp [h])
       (by simp)
-  map_id X := TwoFibreProductOver.Hom.ext' rfl (ObjectProperty.hom_ext P (by simp))
+  map_id X := CategoryTheory.TwoFibreProductOver.Hom.ext' rfl (ObjectProperty.hom_ext P (by simp))
   map_comp {X Y Z} φ ψ :=
-    TwoFibreProductOver.Hom.ext' rfl (ObjectProperty.hom_ext P (by simp))
+    CategoryTheory.TwoFibreProductOver.Hom.ext' rfl (ObjectProperty.hom_ext P (by simp))
 
 /-- The comparison functor back: an object of the 2-fibre product of `𝒴₁` with the full
 subcategory of `𝒴₂` cut out by `P` has its `𝒴₁`-component in the preimage of `P`, by the
 comparison isomorphism. -/
 def twoFibreProductToInverseImage (b : 𝒴₁ ⟶ 𝒴₂) (P : ObjectProperty 𝒴₂.val.val.obj)
     [P.IsClosedUnderIsomorphisms] :
-    TwoFibreProductOver 𝒴₁.val.val.p (P.ι ⋙ 𝒴₂.val.val.p) 𝒴₂.val.val.p
+    CategoryTheory.TwoFibreProductOver 𝒴₁.val.val.p (P.ι ⋙ 𝒴₂.val.val.p) 𝒴₂.val.val.p
         b.hom.hom.toFunctor P.ι ⥤ (P.inverseImage b.hom.hom.toFunctor).FullSubcategory where
   obj T := ⟨T.x, P.prop_of_iso T.iso.symm T.y.property⟩
   map φ := ObjectProperty.homMk φ.a
@@ -317,7 +319,7 @@ def twoFibreProductToInverseImage (b : 𝒴₁ ⟶ 𝒴₂) (P : ObjectProperty 
 1-morphism `b : 𝒴₁ ⟶ 𝒴₂`, as a category over the big fppf site of `S`. -/
 abbrev inverseImageTwoFibreProduct (b : 𝒴₁ ⟶ 𝒴₂) (P : ObjectProperty 𝒴₂.val.val.obj) :
     BasedCategory.{u, u + 1} (BigFppfOver B S hS) :=
-  BasedCategory.ofFunctor (TwoFibreProductOver.structureFunctor 𝒴₁.val.val.p
+  BasedCategory.ofFunctor (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒴₁.val.val.p
     (P.ι ⋙ 𝒴₂.val.val.p) 𝒴₂.val.val.p b.hom.hom.toFunctor P.ι)
 
 /-- `AlgebraicGeometry.Stack.inverseImageToTwoFibreProduct` as a 1-morphism over the big fppf
@@ -345,7 +347,7 @@ def twoFibreProductToInverseImageBased (b : 𝒴₁ ⟶ 𝒴₂) (P : ObjectProp
 pair `(T.x, b T.x)`, which is isomorphic to `T` by the comparison isomorphism of `T`. -/
 def twoFibreProductInverseImageIso (b : 𝒴₁ ⟶ 𝒴₂) (P : ObjectProperty 𝒴₂.val.val.obj)
     [P.IsClosedUnderIsomorphisms]
-    (T : TwoFibreProductOver 𝒴₁.val.val.p (P.ι ⋙ 𝒴₂.val.val.p) 𝒴₂.val.val.p
+    (T : CategoryTheory.TwoFibreProductOver 𝒴₁.val.val.p (P.ι ⋙ 𝒴₂.val.val.p) 𝒴₂.val.val.p
       b.hom.hom.toFunctor P.ι) :
     (inverseImageToTwoFibreProduct b P).obj ((twoFibreProductToInverseImage b P).obj T) ≅ T where
   hom :=
@@ -359,7 +361,7 @@ def twoFibreProductInverseImageIso (b : 𝒴₁ ⟶ 𝒴₂) (P : ObjectProperty
           IsHomLift.of_fac' 𝒴₂.val.val.p (eqToHom T.hx) T.iso.hom
             (Functor.congr_obj b.hom.hom.w T.x) T.hy (by
               rw [IsHomLift.fac' 𝒴₂.val.val.p (𝟙 T.base) T.iso.hom]; simp)
-        exact (Functor.isHomLift_comp_iff P.ι 𝒴₂.val.val.p (eqToHom T.hx) _).2 h
+        exact (CategoryTheory.Functor.isHomLift_comp_iff P.ι 𝒴₂.val.val.p (eqToHom T.hx) _).2 h
       w := by
         change b.hom.hom.toFunctor.map (𝟙 T.x) ≫ T.iso.hom = 𝟙 _ ≫ T.iso.hom
         simp }
@@ -375,14 +377,14 @@ def twoFibreProductInverseImageIso (b : 𝒴₁ ⟶ 𝒴₂) (P : ObjectProperty
           IsHomLift.of_fac' 𝒴₂.val.val.p (eqToHom T.hx.symm) T.iso.inv
             T.hy (Functor.congr_obj b.hom.hom.w T.x) (by
               rw [IsHomLift.fac' 𝒴₂.val.val.p (𝟙 T.base) T.iso.inv]; simp)
-        exact (Functor.isHomLift_comp_iff P.ι 𝒴₂.val.val.p (eqToHom T.hx.symm) _).2 h
+        exact (CategoryTheory.Functor.isHomLift_comp_iff P.ι 𝒴₂.val.val.p (eqToHom T.hx.symm) _).2 h
       w := by
         change b.hom.hom.toFunctor.map (𝟙 T.x) ≫ 𝟙 _ = T.iso.hom ≫ T.iso.inv
         simp }
   hom_inv_id :=
-    TwoFibreProductOver.Hom.ext' (Category.comp_id _) (ObjectProperty.hom_ext P T.iso.hom_inv_id)
+    CategoryTheory.TwoFibreProductOver.Hom.ext' (Category.comp_id _) (ObjectProperty.hom_ext P T.iso.hom_inv_id)
   inv_hom_id :=
-    TwoFibreProductOver.Hom.ext' (Category.comp_id _) (ObjectProperty.hom_ext P T.iso.inv_hom_id)
+    CategoryTheory.TwoFibreProductOver.Hom.ext' (Category.comp_id _) (ObjectProperty.hom_ext P T.iso.inv_hom_id)
 
 /-- The full subcategory of `𝒴₁` cut out by the preimage of `P` under `b` is equivalent, over the
 big fppf site of `S`, to the 2-fibre product of `𝒴₁` with the full subcategory of `𝒴₂` cut out by
@@ -390,13 +392,13 @@ big fppf site of `S`, to the 2-fibre product of `𝒴₁` with the full subcateg
 `AlgebraicGeometry.Stack.twoFibreProductInverseImageIso`. -/
 def inverseImageEquivalence (b : 𝒴₁ ⟶ 𝒴₂) (P : ObjectProperty 𝒴₂.val.val.obj)
     [P.IsClosedUnderIsomorphisms] :
-    BasedCategory.Equivalence (inverseImageTwoFibreProduct b P)
+    CategoryTheory.BasedCategory.Equivalence (inverseImageTwoFibreProduct b P)
       (fullSubcategoryBased 𝒴₁ (P.inverseImage b.hom.hom.toFunctor)) where
   functor := twoFibreProductToInverseImageBased b P
   inverse := inverseImageToTwoFibreProductBased b P
   unitIso := BasedNatIso.mkNatIso
     (NatIso.ofComponents (fun T => twoFibreProductInverseImageIso b P T) (fun {T T'} φ =>
-      TwoFibreProductOver.Hom.ext'
+      CategoryTheory.TwoFibreProductOver.Hom.ext'
         ((Category.comp_id φ.a).trans (Category.id_comp φ.a).symm)
         (ObjectProperty.hom_ext P φ.w)))
     (fun T => IsHomLift.of_fac' (inverseImageTwoFibreProduct b P).p (𝟙 T.base)
@@ -423,7 +425,7 @@ the 1-morphism sending `X` to `b X`, and the two composites to `𝒴₂` agree o
 def inverseImageSquare (b : 𝒴₁ ⟶ 𝒴₂) (P : ObjectProperty 𝒴₂.val.val.obj)
     [P.IsClosedUnderIsomorphisms]
     (hPalg : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒴₂ P)) :
-    Bicategory.TwoCommSq b (fullSubcategoryInclusion 𝒴₂ P hPalg) where
+    CategoryTheory.Bicategory.TwoCommSq b (fullSubcategoryInclusion 𝒴₂ P hPalg) where
   pt := fullSubcategoryAlgebraicStack 𝒴₁ (P.inverseImage b.hom.hom.toFunctor)
     (isAlgebraicStack_inverseImage b P hPalg)
   fst := fullSubcategoryInclusion 𝒴₁ (P.inverseImage b.hom.hom.toFunctor)
@@ -446,12 +448,12 @@ agree on objects and their morphisms have the same two components. -/
 def liftInverseImageSquareIso (b : 𝒴₁ ⟶ 𝒴₂) (P : ObjectProperty 𝒴₂.val.val.obj)
     [P.IsClosedUnderIsomorphisms]
     (hPalg : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒴₂ P)) :
-    (CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1} b.hom
+    (CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1} b.hom
         (fullSubcategoryInclusion 𝒴₂ P hPalg).hom
         (inverseImageSquare b P hPalg).underlying).hom.toFunctor ≅
       inverseImageToTwoFibreProduct b P :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun φ =>
-    TwoFibreProductOver.Hom.ext'
+    CategoryTheory.TwoFibreProductOver.Hom.ext'
       ((Category.comp_id φ.hom).trans (Category.id_comp φ.hom).symm)
       (ObjectProperty.hom_ext P ((Category.comp_id _).trans (Category.id_comp _).symm)))
 
@@ -463,14 +465,14 @@ is the square itself. -/
 noncomputable def isTwoFibreProduct_inverseImageSquare (b : 𝒴₁ ⟶ 𝒴₂)
     (P : ObjectProperty 𝒴₂.val.val.obj) [P.IsClosedUnderIsomorphisms]
     (hPalg : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒴₂ P)) :
-    Bicategory.IsTwoFibreProduct (inverseImageSquare b P hPalg) := by
+    CategoryTheory.Bicategory.IsTwoFibreProduct (inverseImageSquare b P hPalg) := by
   haveI hequiv : (inverseImageToTwoFibreProduct b P).IsEquivalence :=
     (inverseImageEquivalence b P).symm.equiv.isEquivalence_functor
-  refine Bicategory.isTwoFibreProduct_of_underlying
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_to
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  refine CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         b.hom (fullSubcategoryInclusion 𝒴₂ P hPalg).hom)
-      (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} b.hom
+      (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} b.hom
         (fullSubcategoryInclusion 𝒴₂ P hPalg).hom (inverseImageSquare b P hPalg).underlying)
       ?_)
   exact (Functor.isEquivalence_iff_of_iso (liftInverseImageSquareIso b P hPalg)).2 hequiv
@@ -531,11 +533,11 @@ def twoIsoOfCompInclusion {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (BasedNatIso.mkNatIso
       (NatIso.ofComponents
         (fun X => ObjectProperty.isoMk P
-          ((CatFiberedInGroupoids.underlyingIso (algebraicStacksTwoIsoHom B S hS e)).app X))
+          ((CategoryTheory.CatFiberedInGroupoids.underlyingIso (algebraicStacksTwoIsoHom B S hS e)).app X))
         (fun φ => ObjectProperty.hom_ext P
-          ((CatFiberedInGroupoids.underlyingIso
+          ((CategoryTheory.CatFiberedInGroupoids.underlyingIso
             (algebraicStacksTwoIsoHom B S hS e)).hom.naturality φ)))
-      (fun X => (Functor.isHomLift_comp_iff P.ι 𝒴.val.val.p (𝟙 (𝒳.val.val.p.obj X)) _).2
+      (fun X => (CategoryTheory.Functor.isHomLift_comp_iff P.ι 𝒴.val.val.p (𝟙 (𝒳.val.val.p.obj X)) _).2
         (e.hom.hom.hom.isHomLift' X))))
 
 end InverseImage
@@ -554,7 +556,7 @@ theorem factorsThroughSubstack_inverseImage {f₁ : 𝒳₁ ⟶ 𝒴₁} {f₂ :
   rw [factorsThroughSubstack_iff_forall]
   intro X
   exact P₂.prop_of_iso
-    ((CatFiberedInGroupoids.underlyingIso (algebraicStacksTwoIsoHom B S hS sq)).app X).symm
+    ((CategoryTheory.CatFiberedInGroupoids.underlyingIso (algebraicStacksTwoIsoHom B S hS sq)).app X).symm
     ((factorsThroughSubstack_iff_forall f₂).1 h₂ (a.hom.hom.obj X))
 
 /-- **Stacks 0CPV**, the containment that induces the morphism. Let a commutative square of
@@ -632,3 +634,4 @@ end SchemeTheoreticImageMap
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

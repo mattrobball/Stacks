@@ -38,17 +38,19 @@ an equivalence as soon as it is essentially surjective, that is, over
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The functor of Stacks 03DX (1)** for `τ = fppf`: `𝓕 ↦ 𝓕^a` as a functor
 `QCoh(𝒪_S) ⥤ QCoh((Sch/S)_fppf, 𝒪)`. -/
@@ -95,3 +97,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

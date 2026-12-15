@@ -40,6 +40,7 @@ condition (o) of Stacks 0E0E for `dim H⁰ ≤ 1` on the fibres of a family of c
 Nothing here is registered: the results are the inputs of Stacks 0E6I and 0E6K.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -49,7 +50,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.Space.ProperFlatStein
 
 universe u
@@ -71,13 +72,14 @@ theorem StacksDraft.PseudoCoherence.moduleFinite_homology_of_isPseudoCoherent {R
   exact Module.Finite.equiv (e2.symm.trans e1)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {X : AlgebraicSpaces B S hS}
   (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
-  {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (t : T ⟶ U)
+  {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (t : T ⟶ U)
 
 /-- **`H⁰` of the cohomology of the base change of `𝒪_X` is `Γ(T, f'_*𝒪_{X_T})`**, for
 `f' : X_T = X ×_U T ⟶ T` quasi-compact and quasi-separated over an affine `T`. -/
@@ -88,7 +90,7 @@ def homologyZeroBaseChangeDerivedSectionsIso
         (baseChangeDerivedSections f t (structureModule X)) ≅
       (representedAffineSections B S hS T).obj
         ((modulePushforward B S hS (pullback.snd f (representedSpaceMap B S hS t))).obj
-          (structureModule (pullback f (representedSpaceMap B S hS t)))) :=
+          (structureModule (Limits.pullback f (representedSpaceMap B S hS t)))) :=
   (DerivedCategory.homologyFunctor _ 0).mapIso ((representedAffineDerivedSections B S hS T).mapIso
       ((derivedModulePushforward B S hS (pullback.snd f (representedSpaceMap B S hS t))).mapIso
         ((DerivedCategory.singleFunctor _ 0).mapIso
@@ -102,24 +104,24 @@ def homologyZeroBaseChangeDerivedSectionsIso
       ((derivedModulePushforwardSingleHomologyZeroIso B S hS
         (pullback.snd f (representedSpaceMap B S hS t))).app _)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- `Γ(Spec k, 𝒪) = k` is a field, for the object of the site of a field-valued point. -/
 theorem isField_siteObject (p : FieldValuedPoint B S hS (yoneda.obj U)) :
     IsField Γ((BigFppfOver.toScheme B S hS).obj (p.siteObject B S hS _), ⊤) :=
-  (Scheme.ΓSpecIso (.of p.carrier)).commRingCatIsoToRingEquiv.toMulEquiv.isField
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of p.carrier)).commRingCatIsoToRingEquiv.toMulEquiv.isField
     (Field.toIsField _)
 
 /-- The object of the site of a field-valued point is affine. -/
 instance isAffine_siteObject (p : FieldValuedPoint B S hS (yoneda.obj U)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (p.siteObject B S hS _)) :=
-  inferInstanceAs (IsAffine (Spec _))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.siteObject B S hS _)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
 
 /-- The object of the site of a field-valued point is affine, in the unfolded spelling
 of the source of its section. -/
 instance isAffine_siteObject' (p : FieldValuedPoint B S hS (yoneda.obj U)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (Opposite.unop (Opposite.op
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Opposite.unop (Opposite.op
       (Over.mk (⟨p.toBase⟩ : B.obj p.contained ⟶ B.obj hS))))) :=
-  inferInstanceAs (IsAffine (Spec _))
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
 
 /-- **The `0`-th Betti number at the image of a field-valued point is the dimension of `H⁰` of the
 fibre formed over that point.** -/
@@ -171,11 +173,11 @@ theorem moduleFinite_homology_baseChangeDerivedSections (hf : IsProper B S hS f.
   have hFfp : (structureSheafModule B S hS X).IsFinitePresentation := inferInstance
   have hF := isFlatOver_structureSheafModule B S hS f hfl
   have hF'fp := isFinitePresentation_modulePullback (pullback.fst f gS) _ hFfp
-  have : (structureSheafModule B S hS X).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite (structureSheafModule B S hS X)) :=
     @SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite _ _ _ _ _
       (isFinitePresentationOnSite_of_isFinitePresentation' _ hFfp)
-  have : ((modulePullback B S hS (pullback.fst f gS)).obj
-      (structureSheafModule B S hS X)).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (pullback.fst f gS)).obj
+      (structureSheafModule B S hS X))) :=
     @SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite _ _ _ _ _
       (isFinitePresentationOnSite_of_isFinitePresentation' _ hF'fp)
   have hF' := isFlatOver_modulePullback B S hS hpb _ hF
@@ -190,7 +192,7 @@ theorem moduleFinite_homology_baseChangeDerivedSections (hf : IsProper B S hS f.
     infer_instance
   exact StacksDraft.PseudoCoherence.moduleFinite_homology_of_isPseudoCoherent hM i
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- The global functions of an algebraic space without points form the zero ring. -/
 theorem subsingleton_globalFunctions'_of_isEmpty {Z : AlgebraicSpaces B S hS}
     (hZ : IsEmpty (points B S hS Z.obj)) : Subsingleton (globalFunctions' B S hS Z.obj) := by
@@ -200,20 +202,20 @@ theorem subsingleton_globalFunctions'_of_isEmpty {Z : AlgebraicSpaces B S hS}
       (surjective_pointsToScheme B S hS W.unop.obj.left y).choose)⟩
   exact Subsingleton.elim (α := Γ((BigFppfOver.toScheme B S hS).obj W.unop.obj.left, ⊤)) _ _
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- The fibre `X ×_U Spec k` of `h0Fibre` is the pullback of `f` along `Spec k ⟶ U`. -/
 noncomputable def h0FibreIsoPullback (p : FieldValuedPoint B S hS (yoneda.obj U)) :
-    h0Fibre B S hS f p ≅ pullback f (representedSpaceMap B S hS p.value) :=
+    h0Fibre B S hS f p ≅ Limits.pullback f (representedSpaceMap B S hS p.value) :=
   (AlgebraicSpaces.isPullback_fiberProduct B S hS f (schemeSpaceMap p.value)).isoPullback
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- The comparison `h0FibreIsoPullback` lies over `Spec k`. -/
 theorem h0FibreIsoPullback_hom_snd (p : FieldValuedPoint B S hS (yoneda.obj U)) :
     (h0FibreIsoPullback f p).hom ≫ pullback.snd f (representedSpaceMap B S hS p.value) =
       h0FibreProj B S hS f p :=
   (AlgebraicSpaces.isPullback_fiberProduct B S hS f (schemeSpaceMap p.value)).isoPullback_hom_snd
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- **`β₀ ≤ 1` at the image of a field-valued point gives `dim_k H⁰(X_k, 𝒪) ≤ 1`.** -/
 theorem h0FibreRank_le_one_of_fibreBetti_le_one (hf : IsProper B S hS f.hom)
     (hfl : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
@@ -224,7 +226,7 @@ theorem h0FibreRank_le_one_of_fibreBetti_le_one (hf : IsProper B S hS f.hom)
   let f' := pullback.snd f gS
   obtain ⟨-, -, hfp'⟩ := isProper_isFlat_isFinitePresentation_pullback_snd f p.value hf hfl hfp
   let e := h0FibreIsoPullback f p
-  by_cases hx : Nonempty (points B S hS (pullback f gS).obj)
+  by_cases hx : Nonempty (points B S hS (Limits.pullback f gS).obj)
   · obtain ⟨x⟩ := hx
     let E := homologyZeroBaseChangeDerivedSectionsIso f p.value hfp'.2.1 hfp'.2.2
     have hfin := moduleFinite_homology_baseChangeDerivedSections f p.value hf hfl hfp
@@ -256,7 +258,7 @@ theorem h0FibreRank_le_one_of_fibreBetti_le_one (hf : IsProper B S hS f.hom)
     rw [rank_subsingleton']
     simp
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- **`dim_k H⁰(X_k, 𝒪) ≤ 1` at all field-valued points over `y` gives `β₀(y) ≤ 1`.** -/
 theorem fibreBetti_le_one_of_forall_h0FibreRank_le_one (hf : IsProper B S hS f.hom)
     (hfl : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
@@ -276,22 +278,22 @@ theorem fibreBetti_le_one_of_forall_h0FibreRank_le_one (hf : IsProper B S hS f.h
   have hT : ∀ a b : points B S hS (yoneda.obj (residueFieldSiteObj B S hS U y)), a = b := fun a b =>
     injective_pointsToScheme B S hS (residueFieldSiteObj B S hS U y)
       (Subsingleton.elim
-        (α := Spec (.of (((BigFppfOver.toScheme B S hS).obj U).residueField y))) _ _)
+        (α := AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B S hS).obj U).residueField y))) _ _)
   have : Nontrivial Γ((BigFppfOver.toScheme B S hS).obj (residueFieldSiteObj B S hS U y), ⊤) :=
     ⟨(isField_residueFieldSiteObj U y).exists_pair_ne⟩
-  by_cases hx : Nonempty (points B S hS (pullback f (representedSpaceMap B S hS
+  by_cases hx : Nonempty (points B S hS (Limits.pullback f (representedSpaceMap B S hS
       (residueFieldSiteHom B S hS U y))).obj)
   · obtain ⟨x⟩ := hx
     have hfib : ∀ q : FieldValuedPoint B S hS (yoneda.obj (residueFieldSiteObj B S hS U y)),
         Function.Bijective
-        (algebraMap q.carrier (globalFunctions B (Spec (.of q.carrier)) q.contained
+        (algebraMap q.carrier (globalFunctions B (AlgebraicGeometry.Spec (.of q.carrier)) q.contained
           (fibreOverFieldValuedPoint B S hS (pullback.snd f (representedSpaceMap B S hS
               (residueFieldSiteHom B S hS U y))).hom q))) := by
       intro q
       let q' := q.map B S hS _ (representedSpaceMap B S hS (residueFieldSiteHom B S hS U y)).hom
       have hq' : schemePoint B S hS U q' = y := by
         refine (schemePoint_map_yoneda B S hS (residueFieldSiteHom B S hS U y) q).trans ?_
-        exact Scheme.fromSpecResidueField_apply (X := (BigFppfOver.toScheme B S hS).obj U) y _
+        exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply (X := (BigFppfOver.toScheme B S hS).obj U) y _
       have hne : ∃ x' : points B S hS X.obj,
           pointsMap B S hS X.obj f.hom x' = q'.class B S hS (yoneda.obj U) := by
         refine ⟨pointsMap B S hS _ (pullback.fst f (representedSpaceMap B S hS
@@ -302,7 +304,7 @@ theorem fibreBetti_le_one_of_forall_h0FibreRank_le_one (hf : IsProper B S hS f.h
             (pullback.snd f (representedSpaceMap B S hS (residueFieldSiteHom B S hS U y))).hom ≫
               (representedSpaceMap B S hS (residueFieldSiteHom B S hS U y)).hom from
             congrArg
-              (fun k : pullback f (representedSpaceMap B S hS (residueFieldSiteHom B S hS U y)) ⟶
+              (fun k : Limits.pullback f (representedSpaceMap B S hS (residueFieldSiteHom B S hS U y)) ⟶
                 ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ => k.hom)
               (pullback.condition (f := f)
                 (g := representedSpaceMap B S hS (residueFieldSiteHom B S hS U y))),
@@ -319,7 +321,7 @@ theorem fibreBetti_le_one_of_forall_h0FibreRank_le_one (hf : IsProper B S hS f.h
       exact (bijective_algebraMap_globalFunctions_congr B
         (isAlgebraicSpace_fibreOverFieldValuedPoint B S hS
           (pullback.snd f (representedSpaceMap B S hS (residueFieldSiteHom B S hS U y))).hom
-          (pullback f (representedSpaceMap B S hS (residueFieldSiteHom B S hS U y))).property
+          (Limits.pullback f (representedSpaceMap B S hS (residueFieldSiteHom B S hS U y))).property
           (isAlgebraicSpace_yoneda B S hS (residueFieldSiteObj B S hS U y)) q)
         (isAlgebraicSpace_fibreOverFieldValuedPoint B S hS f.hom X.property
           (isAlgebraicSpace_yoneda B S hS U) q')
@@ -341,6 +343,7 @@ theorem fibreBetti_le_one_of_forall_h0FibreRank_le_one (hf : IsProper B S hS f.h
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -348,7 +351,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The Betti numbers of a family depend on the module only up to isomorphism. -/
 theorem fibreBetti_congr {U : BigFppfOver B S hS} {X : AlgebraicSpaces B S hS}
@@ -439,7 +442,7 @@ theorem isOpenCurvesLocus_hasH0RankLeOneOnFieldFibres_of_fibreBetti :
       let e : (Space.modulePullback B integerBase hZ (pullback.fst G.toBase
           (Space.representedSpaceMap B integerBase hZ a.baseMap))).obj
           (Space.structureSheafModule B integerBase hZ G.total) ≅
-          Space.structureModule (pullback G.toBase (Space.representedSpaceMap B integerBase hZ
+          Space.structureModule (Limits.pullback G.toBase (Space.representedSpaceMap B integerBase hZ
               a.baseMap)) :=
         (Stacks.Sheaves.RingedToposModules.pullbackModulesObjUnitIso
           (Space.smallEtaleRingedToposModulesHom B integerBase hZ (pullback.fst G.toBase
@@ -468,3 +471,5 @@ theorem isOpenCurvesLocus_isH01CurveFamily :
 end CurveFamily
 
 end AlgebraicGeometry
+end
+end Stacks

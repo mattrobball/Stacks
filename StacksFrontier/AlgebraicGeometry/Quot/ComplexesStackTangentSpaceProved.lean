@@ -26,19 +26,21 @@ automorphisms `Inf(𝓕_{𝒳,k,x₀})` of Artin's Axioms, Section 07WY, are fin
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation Deformation.Artin Deformation.ComplexLift
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation Deformation.Artin Deformation.ComplexLift
 
 universe u
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
   AlgebraicGeometry.Space.inverseImageRingedSite_wEqualsLocallyBijective_over
@@ -92,19 +94,19 @@ theorem finiteDimensional_tangentSpaceModuleOfSatisfiesRS_proved
     [_root_.AlgebraicGeometry.IsLocallyNoetherian S]
     (hft : Space.IsLocallyOfFiniteType B S hS (terminal.from D.Y.obj))
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
     (x₀ : ComplexesObject D)
     (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hqc : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
     FiniteDimensional k (tangentSpaceModuleOfSatisfiesRS B S hS (complexesFunctor D)
         (complexesFunctor_isFiberedInGroupoids D) (satisfiesRS_complexesFunctor_proved D) iΛ x₀
         hx₀ hfinite hqc) ∧
       ∀ x P, FiniteDimensional k (infinitesimalAutomorphismModuleOfSatisfiesRS B S hS
         (complexesFunctor D) (complexesFunctor_isFiberedInGroupoids D)
         (satisfiesRS_complexesFunctor_proved D) iΛ x₀ hx₀ hfinite hqc x P) := by
-  have hk : B.Contains (Spec (.of k)) := contains_spec_of_fieldPoint hx₀
+  have hk : B.Contains (AlgebraicGeometry.Spec (.of k)) := contains_spec_of_fieldPoint hx₀
   have hT𝒲 : FibreTangentFinite D iΛ x₀ hx₀ :=
     fibreTangentFinite_of_fibreLiftClassPullback_finiteExt D
       (complexesFunctor_isFiberedInGroupoids D) (satisfiesRSStar_complexesFunctor_proved D) iΛ x₀
@@ -128,3 +130,4 @@ end TangentSpace
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

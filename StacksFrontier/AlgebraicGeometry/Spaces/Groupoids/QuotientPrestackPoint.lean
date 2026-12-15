@@ -26,15 +26,17 @@ records that every object of the fibre arises this way.
 * [Stacks Project, Tag 044Q](https://stacks.math.columbia.edu/tag/044Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Bs : AlgebraicSpaces C S hS}
 
 /-- The object of the fibre of the pointwise groupoid fibration over a test object determined by
@@ -57,3 +59,4 @@ lemma exists_prestackPoint (G : GroupoidInAlgebraicSpaces C S hS Bs)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

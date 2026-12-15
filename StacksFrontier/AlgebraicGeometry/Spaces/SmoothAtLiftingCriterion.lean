@@ -41,17 +41,19 @@ condition to smoothness at `x` are `AlgebraicGeometry.Space.LiftsAt.mono` and
 * [Stacks Project, Tag 0APN](https://stacks.math.columbia.edu/tag/0APN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A formally smooth morphism of algebraic spaces has the lifting property at every point of
 its source, against every class of square-zero surjections of local rings: the test spectra
@@ -69,8 +71,8 @@ theorem FormallySmooth.liftsAt
   have hsq : InfinitesimalLifting.IsSquareZeroSurjection φ := hextension φ hφ
   have hsite : IsSquareZeroClosedImmersion B S hS i :=
     isSquareZeroClosedImmersion_of_specMap B S hS φ hsq.2.2.1 hsq.2.2.2 T T' i e e' hi
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := IsAffine.of_isIso e.hom
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T') := IsAffine.of_isIso e'.hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := AlgebraicGeometry.IsAffine.of_isIso e.hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') := AlgebraicGeometry.IsAffine.of_isIso e'.hom
   have hab : f.app (op T) (yonedaEquiv α) = Y.map i.op (yonedaEquiv β) := by
     calc
       f.app (op T) (yonedaEquiv α) = yonedaEquiv (α ≫ f) := (yonedaEquiv_comp α f).symm
@@ -156,7 +158,7 @@ The implication from (1) to (2) is `AlgebraicGeometry.Space.IsSmoothAt.liftsAt`,
 theorem tfae_isSmoothAt_liftsAt
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (x : points B S hS X)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
     (hFiniteType : IsLocallyOfFiniteType B S hS f) :
     [IsSmoothAt B S hS f x,
       LiftsAt B S hS f x fun ⦃_ _⦄ φ => InfinitesimalLifting.IsSquareZeroSurjection φ,
@@ -173,3 +175,4 @@ theorem tfae_isSmoothAt_liftsAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

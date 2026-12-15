@@ -203,13 +203,13 @@ private noncomputable def pushforwardIdIso (E : Object B S hS) :
 base: the module map followed by the identification of the module with its pushforward along the
 identity. -/
 private noncomputable def fiberHom
-    (K : ((BigFppfOver.toScheme B S hS).obj A.base).Modules)
+    (K : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A.base).Modules)
     (hK : K.IsQuasicoherent) (γ : A.module ⟶ K) : FMap ⟨A.base, K, hK⟩ A :=
   ⟨𝟙 A.base, γ ≫ (pushforwardIdIso (⟨A.base, K, hK⟩ : Object B S hS)).hom⟩
 
 /-- Composing with an `f`-map over the identity of the base pushes the module map forward. -/
 private lemma fiberHom_comp
-    (K : ((BigFppfOver.toScheme B S hS).obj A.base).Modules)
+    (K : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A.base).Modules)
     (hK : K.IsQuasicoherent) (γ : A.module ⟶ K) (n : FMap A C) :
     FMap.comp (fiberHom K hK γ) n =
       ⟨n.1, n.2 ≫ (Scheme.Modules.pushforward (Object.schemeMap n.1)).map γ⟩ := by
@@ -221,13 +221,13 @@ private lemma fiberHom_comp
 
 /-- Different module maps give different `f`-maps over the identity of the base. -/
 private lemma fiberHom_injective
-    (K : ((BigFppfOver.toScheme B S hS).obj A.base).Modules)
+    (K : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A.base).Modules)
     (hK : K.IsQuasicoherent) : Function.Injective (fiberHom (A := A) K hK) :=
   fun _ _ h => (Iso.cancel_iso_hom_right _ _ _).mp (sigma_mk_injective h :)
 
 /-- Every `f`-map over the identity of the base comes from a module map. -/
 private lemma exists_fiberHom
-    (K : ((BigFppfOver.toScheme B S hS).obj A.base).Modules)
+    (K : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A.base).Modules)
     (hK : K.IsQuasicoherent) (χ : FMap ⟨A.base, K, hK⟩ A)
     (hχ : χ.1 = 𝟙 A.base) : ∃ γ, fiberHom K hK γ = χ := by
   rcases χ with ⟨g, φ⟩
@@ -241,7 +241,7 @@ module. -/
 private lemma existsUnique_moduleFactor
     (hsc : (projection (B := B) (S := S) (hS := hS)).IsStronglyCartesian
       ((projection (B := B) (S := S) (hS := hS)).map m) m)
-    (K : ((BigFppfOver.toScheme B S hS).obj A.base).Modules)
+    (K : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A.base).Modules)
     (hK : K.IsQuasicoherent)
     (δ : (Scheme.Modules.pullback (Object.schemeMap
       (homEquivPullbackHom A C m).1)).obj C.module ⟶ K) :

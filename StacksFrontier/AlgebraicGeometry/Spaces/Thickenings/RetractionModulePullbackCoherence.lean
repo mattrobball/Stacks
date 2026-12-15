@@ -25,7 +25,8 @@ Nothing here is registered.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
 
@@ -77,3 +78,4 @@ theorem squareZeroLeftAdjoint_coherence_of_conjugateEquiv (cI : Lg ⋙ LW ⟶ LV
   simp
 
 end AlgebraicGeometry.Space
+end Stacks

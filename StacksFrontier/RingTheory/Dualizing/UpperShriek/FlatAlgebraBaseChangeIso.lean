@@ -51,11 +51,12 @@ left-derived models.
 * [Stacks Project, Tag 08YU](https://stacks.math.columbia.edu/tag/08YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedTensor
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -287,3 +288,4 @@ end BaseChange
 end Dualizing
 
 end
+end Stacks

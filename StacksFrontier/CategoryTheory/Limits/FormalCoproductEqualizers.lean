@@ -50,6 +50,7 @@ relates them.
 * [Stacks Project, Tag 01G2](https://stacks.math.columbia.edu/tag/01G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
@@ -57,6 +58,7 @@ universe w v u
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Limits.FormalCoproduct
+open scoped _root_.CategoryTheory.Limits.FormalCoproduct
 
 variable {C : Type u} [Category.{v} C] [HasEqualizers C]
 
@@ -74,7 +76,7 @@ noncomputable def equalizerFork : Fork f g :=
       (⟨{i : X.I // f.f i = g.f i},
           fun i ↦ equalizer (f.φ i.val) (g.φ i.val ≫ eqToHom (by rw [i.property]))⟩ :
         FormalCoproduct.{w} C) ⟶ X)
-    (hom_ext (funext fun i ↦ i.property) fun i ↦ by
+    (Limits.FormalCoproduct.hom_ext (funext fun i ↦ i.property) fun i ↦ by
       rw [comp_eqToHom_iff]
       simpa [Category.assoc] using equalizer.condition (f.φ i.val)
         (g.φ i.val ≫ eqToHom (by rw [i.property])))
@@ -82,29 +84,29 @@ noncomputable def equalizerFork : Fork f g :=
 /-- `equalizerFork f g` is an equalizer of `f` and `g`. -/
 noncomputable def isLimitEqualizerFork : IsLimit (equalizerFork f g) := by
   refine Fork.IsLimit.mk (equalizerFork f g) (fun s ↦ ?_) ?_ ?_
-  · exact ⟨fun i ↦ ⟨(Fork.ι s).f i, congrFun (congrArg Hom.f s.condition) i⟩,
+  · exact ⟨fun i ↦ ⟨(Fork.ι s).f i, congrFun (congrArg Limits.FormalCoproduct.Hom.f s.condition) i⟩,
       fun i ↦ equalizer.lift ((Fork.ι s).φ i) (by
         rw [← Category.assoc, ← comp_eqToHom_iff]
-        simpa [Category.assoc] using ((hom_ext_iff _ _).1 s.condition).2 i)⟩
+        simpa [Category.assoc] using ((Limits.FormalCoproduct.hom_ext_iff _ _).1 s.condition).2 i)⟩
   · intro s
     dsimp [equalizerFork]
-    refine hom_ext (funext fun i ↦ rfl) ?_
+    refine Limits.FormalCoproduct.hom_ext (funext fun i ↦ rfl) ?_
     intro i
     simp
   · intro s m hm
-    refine hom_ext (funext fun i ↦ Subtype.ext (congrFun ((hom_ext_iff _ _).1 hm).1 i)) ?_
+    refine Limits.FormalCoproduct.hom_ext (funext fun i ↦ Subtype.ext (congrFun ((Limits.FormalCoproduct.hom_ext_iff _ _).1 hm).1 i)) ?_
     intro i
     apply equalizer.hom_ext
-    obtain ⟨h₁, h₂⟩ := (hom_ext_iff _ _).1 hm
+    obtain ⟨h₁, h₂⟩ := (Limits.FormalCoproduct.hom_ext_iff _ _).1 hm
     have hmf : (m.f i).val = (Fork.ι s).f i := congrFun h₁ i
-    have hmi : m.f i = ⟨(Fork.ι s).f i, congrFun (congrArg Hom.f s.condition) i⟩ :=
+    have hmi : m.f i = ⟨(Fork.ι s).f i, congrFun (congrArg Limits.FormalCoproduct.Hom.f s.condition) i⟩ :=
       Subtype.ext hmf
     have hz := eqToHom_naturality
       (fun k : {i : X.I // f.f i = g.f i} ↦
         equalizer.ι (f.φ k.val) (g.φ k.val ≫ eqToHom (by rw [k.property]))) hmi
     have hh := h₂ i
-    dsimp [category] at hh
-    simpa [equalizerFork, category, hmf, Category.assoc, ← eqToHom_naturality, hz] using hh
+    dsimp [Limits.FormalCoproduct.category] at hh
+    simpa [equalizerFork, Limits.FormalCoproduct.category, hmf, Category.assoc, ← eqToHom_naturality, hz] using hh
 
 end Equalizer
 
@@ -121,3 +123,4 @@ instance instHasEqualizers : HasEqualizers (FormalCoproduct.{w} C) :=
 end CategoryTheory.Limits.FormalCoproduct
 
 end
+end Stacks

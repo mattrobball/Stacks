@@ -25,11 +25,13 @@ is parasitic by item (10), and a quasi-coherent parasitic module is zero.
 * [Stacks Project, Tag 0GQS](https://stacks.math.columbia.edu/tag/0GQS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} [Category C] [Abelian C] {D : Type*} [Category D] [Abelian D]
 
@@ -59,12 +61,13 @@ theorem acyclic_mapHomologicalComplex_iff (F : C ⥤ D) [F.PreservesZeroMorphism
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 open Opposite
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
   (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
@@ -100,3 +103,4 @@ theorem isZero_of_isParasitic (G : AlgebraicStacks.quasicoherentModules B S hS �
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

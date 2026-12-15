@@ -40,14 +40,15 @@ semi-representable object `K`" in the proof of Stacks 0DCA.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open CategoryTheory.SemiRepresentable
 
 universe u
 
 namespace CategoryTheory.SimplicialSemiRepresentable
 
-variable (X : RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
   (K : SimplicialObject (FormalCoproduct.{u} X.C))
 
 /-- The relocalization functor `r_φ : C/K_n ⥤ C/K_m` of a simplex map `φ : [m] ⟶ [n]`, between
@@ -244,3 +245,4 @@ theorem forget_map_transitionRestrictionAdjunction_unit_app {m n : SimplexCatego
     (congrArg (fun k => _ ≫ k) (Category.id_comp _))
 
 end CategoryTheory.SimplicialSemiRepresentable
+end Stacks

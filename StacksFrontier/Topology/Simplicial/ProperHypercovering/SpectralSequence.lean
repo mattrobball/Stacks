@@ -78,7 +78,7 @@ def opensMapTopoi {A B : TopCat.{u}} (g : A ⟶ B) :
       (Sheaf (Opens.grothendieckTopology B) (Type u)) :=
   haveI : PreservesFiniteLimits ((Opens.map g).op.lan :
       ((Opens B)ᵒᵖ ⥤ Type u) ⥤ (Opens A)ᵒᵖ ⥤ Type u) :=
-    lan_preservesFiniteLimits_of_representablyFlat.{u, u, u, u, u} (Opens.map g)
+    CategoryTheory.lan_preservesFiniteLimits_of_representablyFlat.{u, u, u, u, u} (Opens.map g)
   { pushforward := (Opens.map g).sheafPushforwardContinuous (Type u)
       (Opens.grothendieckTopology B) (Opens.grothendieckTopology A)
     inverseImage := (Opens.map g).sheafPullback (Type u)
@@ -90,7 +90,7 @@ def opensMapTopoi {A B : TopCat.{u}} (g : A ⟶ B) :
 /-- The abelian inverse image of the morphism of topoi of a continuous map is the topological
 pullback of abelian sheaves. -/
 def abelianInverseImageOpensMapTopoiIso {A B : TopCat.{u}} (g : A ⟶ B) :
-    Sites.abelianInverseImage (opensMapTopoi g) ≅ TopCat.Sheaf.pullback AddCommGrpCat.{u} g :=
+    CategoryTheory.Sites.abelianInverseImage (opensMapTopoi g) ≅ TopCat.Sheaf.pullback AddCommGrpCat.{u} g :=
   haveI : ((Opens.map g).sheafPushforwardContinuous (Type u)
       (Opens.grothendieckTopology B) (Opens.grothendieckTopology A)).IsRightAdjoint :=
     (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (Opens.map g) (Type u)
@@ -113,12 +113,12 @@ def smallLocalizationTopoi {X Y : S.category} (f : Y ⟶ X) :
     (Type u) (S.qcSite.smallOverTopology Y) (S.qcSite.smallOverTopology X)
   adj := (Over.map (S.qcSite.smallEquivalence.functor.map f)).sheafAdjunctionCocontinuous (Type u)
     (S.qcSite.smallOverTopology Y) (S.qcSite.smallOverTopology X)
-  preservesFiniteLimits := Functor.preservesFiniteLimits_sheafPushforwardContinuous _ _ _ (Type u)
+  preservesFiniteLimits := CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous _ _ _ (Type u)
 
 /-- The abelian inverse image of the localization is restriction of abelian sheaves along
 `Over.map f`. -/
 def abelianInverseImageSmallLocalizationTopoiIso {X Y : S.category} (f : Y ⟶ X) :
-    Sites.abelianInverseImage (smallLocalizationTopoi S f) ≅
+    CategoryTheory.Sites.abelianInverseImage (smallLocalizationTopoi S f) ≅
       (Over.map (S.qcSite.smallEquivalence.functor.map f)).sheafPushforwardContinuous
         AddCommGrpCat.{u} (S.qcSite.smallOverTopology Y) (S.qcSite.smallOverTopology X) :=
   letI : ((Over.map (S.qcSite.smallEquivalence.functor.map f)).sheafPushforwardContinuous (Type u)
@@ -126,7 +126,7 @@ def abelianInverseImageSmallLocalizationTopoiIso {X Y : S.category} (f : Y ⟶ X
     (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
       (Over.map (S.qcSite.smallEquivalence.functor.map f)) (Type u)
       (S.qcSite.smallOverTopology Y) (S.qcSite.smallOverTopology X)).isRightAdjoint
-  Sites.abelianInverseImageIsoSheafPushforwardContinuous _ _ _ _ (Iso.refl _)
+  CategoryTheory.Sites.abelianInverseImageIsoSheafPushforwardContinuous _ _ _ _ (Iso.refl _)
 
 /-! ### Stacks 0D92 on the small model -/
 
@@ -198,8 +198,8 @@ def qcSmallComparisonSquareIso :
 def qcSmallComparisonSquareAbIso :
     TopCat.Sheaf.pullback AddCommGrpCat.{u}
         ((S.qcSite.inclusion ⋙ locallyQuasiCompactHausdorffToTop).map f) ⋙
-        Sites.abelianInverseImage (qcSmallBottomMorphism S Y) ≅
-      Sites.abelianInverseImage (qcSmallBottomMorphism S X) ⋙
+        CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphism S Y) ≅
+      CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphism S X) ⋙
         (Over.map (S.qcSite.smallEquivalence.functor.map f)).sheafPushforwardContinuous
           AddCommGrpCat.{u} (S.qcSite.smallOverTopology Y) (S.qcSite.smallOverTopology X) :=
   Functor.isoWhiskerRight (abelianInverseImageOpensMapTopoiIso _).symm _ ≪≫
@@ -219,7 +219,7 @@ variable {X : S.category} (U : SimplicialObject S.category)
 
 /-- The total site `(LC_qc/K)_total` of the hypercovering `K_n = {U_n → X}`, formed in the small
 model of `LC_qc`. -/
-abbrev qcHypercoverTotal : SimplicialSiteSituation.{u} :=
+abbrev qcHypercoverTotal : CategoryTheory.SimplicialSiteSituation.{u} :=
   totalSituation S.qcSite.smallPretopology (U ⋙ S.qcSite.smallEquivalence.functor)
     (S.qcSite.smallAugmentation U a)
 
@@ -228,8 +228,8 @@ total site `(LC_qc/K)_total`. -/
 abbrev qcHypercoverTotalInverseImage :
     Sheaf (Opens.grothendieckTopology X.obj.obj) AddCommGrpCat.{u} ⥤
       Sheaf (qcHypercoverTotal S U a).totalTopology AddCommGrpCat.{u} :=
-  Sites.abelianInverseImage (qcSmallBottomMorphism S X) ⋙
-    SimplicialSiteSituation.Augmentation.totalInverseImageAb (qcHypercoverTotal S U a)
+  CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphism S X) ⋙
+    CategoryTheory.SimplicialSiteSituation.Augmentation.totalInverseImageAb (qcHypercoverTotal S U a)
       (Cat.of (Over (S.qcSite.smallEquivalence.functor.obj X)))
       (S.qcSite.smallPretopology.toGrothendieck.over (S.qcSite.smallEquivalence.functor.obj X))
       (augmentationAugmented S.qcSite.smallPretopology (U ⋙ S.qcSite.smallEquivalence.functor)
@@ -269,7 +269,7 @@ hypercovering of `X` in `LC_qc`. -/
 theorem qcHypercoverSpectralSequence_abutsTo
     (h : IsHypercoveringAugmentation S.qcSite.pretopology U a)
     (F : Sheaf (Opens.grothendieckTopology X.obj.obj) AddCommGrpCat.{u}) :
-    SpectralSequence.AbutsTo ((qcHypercoverSpectralSequence S U a).obj F) (cohomologyZ F) := by
+    CategoryTheory.SpectralSequence.AbutsTo ((qcHypercoverSpectralSequence S U a).obj F) (cohomologyZ F) := by
   have hK := (S.qcSite.isHypercoveringAugmentation_smallAugmentation U a h).isHypercovering
     S.qcSite.smallPretopology (U ⋙ S.qcSite.smallEquivalence.functor)
       (S.qcSite.smallAugmentation U a)
@@ -321,7 +321,7 @@ structure ProperHypercoveringSpectralSequence where
           AddCommGrpCat.{u}).obj (op ⊤)).rightDerived q
   /-- The convergence: the spectral sequence abuts to `H^{p+q}(T, F)`. -/
   abutsTo (F : Sheaf (Opens.grothendieckTopology T.obj) AddCommGrpCat.{u}) :
-    SpectralSequence.AbutsTo (sequence.obj F) (cohomologyZ F)
+    CategoryTheory.SpectralSequence.AbutsTo (sequence.obj F) (cohomologyZ F)
 
 variable {Y T b} in
 /-- Let `U` be a simplicial object of the category `LC` of Hausdorff, locally quasi-compact spaces
@@ -338,7 +338,7 @@ its first page is identified with `H^q(U_p, F_p)` naturally in `F`, and it abuts
 (`SpectralSequence.AbutsTo`, the convergence of Stacks 01F2). -/
 @[stacks 09XB]
 def properHypercoveringSpectralSequence
-    (hyp : MorphismProperty.IsHypercovering ProperHypercovering.properSurjective ⟨Y, T, b⟩) :
+    (hyp : CategoryTheory.MorphismProperty.IsHypercovering ProperHypercovering.properSurjective ⟨Y, T, b⟩) :
     ProperHypercoveringSpectralSequence Y T b :=
   let S := chosenQcSite Y T
   have hY : ∀ n, S.qcSite.Contains (Y.obj n) := fun n ↦

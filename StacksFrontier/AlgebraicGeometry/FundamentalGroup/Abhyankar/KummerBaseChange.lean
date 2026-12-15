@@ -24,12 +24,14 @@ For a ring map `R → T`, `φ ∈ R` and `e : ℕ`, the localized standard tamel
 
 @[expose] public noncomputable section
 
-open Polynomial
-open scoped TensorProduct
+namespace Stacks
+open _root_.Polynomial
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Abhyankar
+open scoped _root_.AlgebraicGeometry
 
 variable {R : Type u} [CommRing R] (φ : R) (e : ℕ) (T : Type u) [CommRing T] [Algebra R T]
 
@@ -203,3 +205,4 @@ def kummerAwayPiBaseChange {n : ℕ} (e : Fin n → ℕ) :
     (AlgEquiv.piCongrRight fun i ↦ kummerAwayBaseChange φ (e i) T)
 
 end AlgebraicGeometry.Abhyankar
+end Stacks

@@ -5,6 +5,7 @@ public import Mathlib.RingTheory.MvPowerSeries.Basic
 public import Mathlib.Algebra.Module.FinitePresentation
 
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -138,3 +139,4 @@ theorem Module.flat_and_mittagLeffler_mvPowerSeries (R : Type u) [CommRing R]
   exact ⟨Module.Flat.of_linearEquiv e, Module.mittagLeffler_of_linearEquiv e hML⟩
 
 end
+end Stacks

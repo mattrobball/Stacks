@@ -32,24 +32,26 @@ integral over `S` is integral, because integral morphisms are separated
 * [Stacks Project, Tag 0DV7](https://stacks.math.columbia.edu/tag/0DV7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {I : Type u} [Category.{u} I] {S : Scheme.{u}} (D : I ⥤ Scheme.{u})
+variable {I : Type u} [Category.{u} I] {S : AlgebraicGeometry.Scheme.{u}} (D : I ⥤ AlgebraicGeometry.Scheme.{u})
   (p : ∀ i, D.obj i ⟶ S) (hp : ∀ ⦃i j : I⦄ (a : i ⟶ j), D.map a ≫ p j = p i)
-  [∀ i, IsIntegralHom (p i)]
+  [∀ i, AlgebraicGeometry.IsIntegralHom (p i)]
 
 include hp in
 /-- A transition morphism of an inverse system of schemes integral over `S` is integral. -/
 theorem isIntegralHom_map_of_isIntegralHom_comp {i j : I} (a : i ⟶ j) :
-    IsIntegralHom (D.map a) := by
-  have : IsIntegralHom (D.map a ≫ p j) := by rw [hp a]; infer_instance
-  exact IsIntegralHom.of_comp (D.map a) (p j)
+    AlgebraicGeometry.IsIntegralHom (D.map a) := by
+  have : AlgebraicGeometry.IsIntegralHom (D.map a ≫ p j) := by rw [hp a]; infer_instance
+  exact AlgebraicGeometry.IsIntegralHom.of_comp (D.map a) (p j)
 
 include hp in
 /-- **A cofiltered limit of schemes integral over `S` is integral over `S`.** Let `{ Xᵢ }` be an
@@ -57,30 +59,30 @@ inverse system of schemes indexed by a cofiltered category, with compatible inte
 `p i : Xᵢ ⟶ S`, and let `c` be a limit cone. Then the induced morphism
 `c.π.app i ≫ p i : lim Xᵢ ⟶ S` (which does not depend on `i`) is integral. -/
 theorem isIntegralHom_of_isLimit [IsCofiltered I] (c : Cone D) (hc : IsLimit c) (i : I) :
-    IsIntegralHom (c.π.app i ≫ p i) := by
-  have : ∀ {j k : I} (a : j ⟶ k), IsAffineHom (D.map a) := fun a =>
+    AlgebraicGeometry.IsIntegralHom (c.π.app i ≫ p i) := by
+  have : ∀ {j k : I} (a : j ⟶ k), AlgebraicGeometry.IsAffineHom (D.map a) := fun a =>
     (isIntegralHom_map_of_isIntegralHom_comp D p hp a).toIsAffineHom
-  have := isAffineHom_π_app D c hc i
+  have := AlgebraicGeometry.isAffineHom_π_app D c hc i
   refine { isIntegral_app := ?_ }
   intro U hU s
-  have hW : IsAffineOpen (p i ⁻¹ᵁ U) := hU.preimage (p i)
+  have hW : AlgebraicGeometry.IsAffineOpen (p i ⁻¹ᵁ U) := hU.preimage (p i)
   obtain ⟨j, a, t, ht⟩ := exists_appLE_π_eq_of_isAffineOpen_of_isLimit D c hc i hW s
   have hpre : D.map a ⁻¹ᵁ (p i ⁻¹ᵁ U) = p j ⁻¹ᵁ U := by
-    rw [← Scheme.Hom.comp_preimage, hp a]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hp a]
   have hle := hpre.le
   have hint : ((p j).appLE U (D.map a ⁻¹ᵁ (p i ⁻¹ᵁ U)) hle).hom.IsIntegral := by
-    rw [Scheme.Hom.appLE_congr _ hle rfl hpre (fun f => f.hom.IsIntegral),
-      Scheme.Hom.appLE_eq_app]
-    exact IsIntegralHom.isIntegral_app _ U hU
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_congr _ hle rfl hpre (fun f => f.hom.IsIntegral),
+      AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
+    exact AlgebraicGeometry.IsIntegralHom.isIntegral_app _ U hU
   have hcomp : c.π.app j ≫ p j = c.π.app i ≫ p i := by rw [← hp a, ← Category.assoc, c.w]
   have key : ∀ (f₁ f₂ : c.pt ⟶ S) (_ : f₁ = f₂) (V : c.pt.Opens) (e₁ : V ≤ f₁ ⁻¹ᵁ U)
       (e₂ : V ≤ f₂ ⁻¹ᵁ U), f₁.appLE U V e₁ = f₂.appLE U V e₂ := by
     rintro f₁ _ rfl V e₁ e₂; rfl
   have hπ : c.π.app i ⁻¹ᵁ (p i ⁻¹ᵁ U) ≤ c.π.app j ⁻¹ᵁ (D.map a ⁻¹ᵁ (p i ⁻¹ᵁ U)) :=
-    le_of_eq (by rw [← Scheme.Hom.comp_preimage (c.π.app j), c.w])
+    le_of_eq (by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage (c.π.app j), c.w])
   have heq : (p j).appLE U _ hle ≫ (c.π.app j).appLE _ (c.π.app i ⁻¹ᵁ (p i ⁻¹ᵁ U)) hπ =
       (c.π.app i ≫ p i).app U := by
-    rw [Scheme.Hom.appLE_comp_appLE, ← Scheme.Hom.appLE_eq_app]
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE, ← AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
     exact key _ _ hcomp _ _ _
   have hs := (hint t).map ((c.π.app j).appLE _ _ hπ).hom
   rwa [ht, ← CommRingCat.hom_comp, heq] at hs
@@ -88,3 +90,4 @@ theorem isIntegralHom_of_isLimit [IsCofiltered I] (c : Cone D) (hc : IsLimit c) 
 end AlgebraicGeometry
 
 end
+end Stacks

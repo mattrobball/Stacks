@@ -224,7 +224,7 @@ is [Stacks, Tag 02KH] part (1) along `Spec 𝒪_{Y,y} ⟶ Y`, which in positive 
 this library. -/
 public theorem exists_subsingleton_and_surjective_twistModule_stalkBaseChange (f : X ⟶ Y)
     [IsProper f] [AlgebraicGeometry.IsLocallyNoetherian Y] (y : Y) (F L : X.Modules)
-    [IsInvertibleModule X L] [F.IsCoherent]
+    [IsInvertibleModule X L] [(Root.SheafOfModules.IsCoherent F)]
     (hL : IsAmple (f.fiber y) (pullbackModule (f.fiberι y) L)) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
       (∀ p : ℕ, 0 < p → Subsingleton (cohomologyOverBase (Y.presheaf.stalk y)
@@ -239,7 +239,7 @@ public theorem exists_subsingleton_and_surjective_twistModule_stalkBaseChange (f
   have hnoe : IsNoetherianRing ↥(Y.presheaf.stalk y) := inferInstance
   let _ : AlgebraicGeometry.IsLocallyNoetherian (stalkBaseChange f y) :=
     LocallyOfFiniteType.isLocallyNoetherian (stalkBaseChangeStructure f y)
-  let _ : (pullbackModule (stalkBaseChangeι f y) F).IsCoherent :=
+  let _ : (Root.SheafOfModules.IsCoherent (pullbackModule (stalkBaseChangeι f y) F)) :=
     AlgebraicGeometry.isCoherent_pullback (stalkBaseChangeι f y) F
   exact @exists_subsingleton_and_surjective_twistModule ↥(Y.presheaf.stalk y) _ hloc hnoe _
     (stalkBaseChangeStructure f y) _ (pullbackModule (stalkBaseChangeι f y) F)

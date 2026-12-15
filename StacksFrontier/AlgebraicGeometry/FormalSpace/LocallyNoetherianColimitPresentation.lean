@@ -67,17 +67,19 @@ leg at `0`.
 * [Stacks Project, Tag 04EX](https://stacks.math.columbia.edu/tag/04EX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [-instance] CategoryTheory.catToReflQuiver
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] sheaf_hasColimits
 
@@ -88,27 +90,27 @@ with every represented base change a thickening, is a representable thickening r
 universe-lifted Yoneda embedding of presheaves. -/
 theorem isRepresentableThickeningULift_of_relative_sheafifiedYoneda {X Y : FppfSheaf B S hS}
     {f : X ⟶ Y}
-    (h : MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (h : MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) f) :
     Space.IsRepresentableThickeningULift.{u + 1} B S hS f.hom := by
   let JT := BigFppfOver.topology B S hS
   let _ : JT.Subcanonical := bigFppfOver_subcanonical B S hS
   have : MorphismProperty.RespectsIso
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u}) :=
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     isThickening_isStableUnderBaseChange.respectsIso
   have : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
-  let ε : Sheaf.sheafifiedYoneda JT ⋙ sheafToPresheaf JT (Type (u + 1)) ≅
+  let ε : CategoryTheory.Sheaf.sheafifiedYoneda JT ⋙ sheafToPresheaf JT (Type (u + 1)) ≅
       uliftYoneda.{u + 1} (C := BigFppfOver B S hS) :=
-    Functor.isoWhiskerRight (Sheaf.sheafifiedYonedaIsoUliftYoneda' JT)
+    Functor.isoWhiskerRight (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' JT)
         (sheafToPresheaf JT (Type (u + 1))) ≪≫ JT.uliftYonedaCompSheafToPresheaf
   apply MorphismProperty.relative.of_exists
   intro a g
-  let g' : (Sheaf.sheafifiedYoneda JT).obj a ⟶ Y := ⟨(ε.app a).hom ≫ g⟩
+  let g' : (CategoryTheory.Sheaf.sheafifiedYoneda JT).obj a ⟶ Y := ⟨(ε.app a).hom ≫ g⟩
   obtain ⟨b, snd, fst, sq⟩ := h.rep g'
   refine ⟨b, (ε.app b).inv ≫ fst.hom, snd, ?_, h.property g' fst snd sq⟩
   exact (sq.map (sheafToPresheaf JT (Type (u + 1)))).of_iso
@@ -126,10 +128,10 @@ theorem isRepresentableThickeningULift_colimitι_of_chain (E : ℕ ⥤ BigAffine
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (E.map f)))
     {Y : FppfSheaf B S hS}
     (e : colimit (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ Y) (n : ℕ) :
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ Y) (n : ℕ) :
     Space.IsRepresentableThickeningULift.{u + 1} B S hS
       (colimit.ι (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) n ≫ e.hom).hom := by
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) n ≫ e.hom).hom := by
   let L := ULift.{u + 1} ℕ
   let eOrder : ℕ ≃o L := { toEquiv := Equiv.ulift.symm, map_rel_iff' := Iff.rfl }
   let eL : ℕ ≌ L := eOrder.equivalence
@@ -137,14 +139,14 @@ theorem isRepresentableThickeningULift_colimitι_of_chain (E : ℕ ⥤ BigAffine
     ⟨ULift.up (max a.down b.down), (le_max_left a.down b.down : _),
       (le_max_right a.down b.down : _)⟩⟩
   let G := E ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let e' : colimit ((eL.inverse ⋙ E) ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ Y :=
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ Y :=
     Functor.Final.colimitIso eL.inverse G ≪≫ e
   have h := isThickening_colimitι B S hS (eL.inverse ⋙ E)
     (fun _ _ f ↦ hE (eL.inverse.map f)) Y e' (ULift.up n)
   have heq : colimit.ι ((eL.inverse ⋙ E) ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (ULift.up n) ≫ e'.hom =
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (ULift.up n) ≫ e'.hom =
         colimit.ι G n ≫ e.hom := by
     change colimit.ι (eL.inverse ⋙ G) (ULift.up n) ≫
       (Functor.Final.colimitIso eL.inverse G).hom ≫ e.hom = _
@@ -161,8 +163,8 @@ thickening, and the stages covering `Y` locally. -/
 theorem exists_chain_of_isNoetherian (Y : FppfSheaf B S hS) (hY : IsNoetherian B S hS Y) :
     ∃ (E : ℕ ⥤ BigFppfOver B S hS) (ρ : ∀ n, uliftYoneda.{u + 1}.obj (E.obj n) ⟶ Y.obj),
       (∀ n, Space.IsRepresentableThickeningULift.{u + 1} B S hS (ρ n)) ∧
-      (∀ n, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj n))) ∧
-      IsReduced ((BigFppfOver.toScheme B S hS).obj (E.obj 0)) ∧
+      (∀ n, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj n))) ∧
+      AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj (E.obj 0)) ∧
       (∀ n, AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (E.obj n))) ∧
       (∀ (n m : ℕ) (h : n ≤ m), uliftYoneda.{u + 1}.map (E.map (homOfLE h)) ≫ ρ m = ρ n) ∧
       (∀ (n m : ℕ) (h : n ≤ m), AlgebraicGeometry.IsClosedImmersion
@@ -178,18 +180,18 @@ theorem exists_chain_of_isNoetherian (Y : FppfSheaf B S hS) (hY : IsNoetherian B
   let D := P.quotientSystem
   obtain ⟨E₀, hred, hnoethE, hthick, hkerE, ⟨eF⟩⟩ :=
     exists_finiteOrderThickening_presentation_formalSpectrum hI D
-  let G := E₀ ⋙ BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda JT
+  let G := E₀ ⋙ BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda JT
   let e : colimit G ≅ Y := (P.formalSpectrumIso ≪≫ eF).symm
   let E := E₀ ⋙ BigAffineFppf.inclusion B S hS
   let ι (n : ℕ) := (sheafifiedYonedaObjIso B S hS (E.obj n)).hom
   let ρ (n : ℕ) : uliftYoneda.{u + 1}.obj (E.obj n) ⟶ Y.obj := ι n ≫ (colimit.ι G n ≫ e.hom).hom
   have : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}
         (C := BigFppfOver B S hS)) |>.RespectsIso :=
     (MorphismProperty.relative_isStableUnderBaseChange (F := uliftYoneda.{u + 1})
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).respectsIso
   have hρ (n : ℕ) : Space.IsRepresentableThickeningULift.{u + 1} B S hS (ρ n) :=
     MorphismProperty.RespectsIso.precomp _ (ι n) _
@@ -203,10 +205,10 @@ theorem exists_chain_of_isNoetherian (Y : FppfSheaf B S hS) (hY : IsNoetherian B
       dsimp [BigFppfOver.toScheme]
       infer_instance
     have : Mono (E.map f) := (BigFppfOver.toScheme B S hS).mono_of_mono_map inferInstance
-    have : PreservesLimitsOfShape WalkingCospan (Sheaf.sheafifiedYoneda JT) := by
-      dsimp [Sheaf.sheafifiedYoneda]
+    have : PreservesLimitsOfShape WalkingCospan (CategoryTheory.Sheaf.sheafifiedYoneda JT) := by
+      dsimp [CategoryTheory.Sheaf.sheafifiedYoneda]
       infer_instance
-    change Mono ((Sheaf.sheafifiedYoneda JT).map (E.map f))
+    change Mono ((CategoryTheory.Sheaf.sheafifiedYoneda JT).map (E.map f))
     infer_instance
   refine ⟨E, ρ, hρ, fun n ↦ (E₀.obj n).property, hred, hnoethE, ?_, fun n m h ↦ (hthick _).1,
     hkerE, ?_⟩
@@ -243,12 +245,12 @@ theorem hasEtaleLocalPropertyULift_isLocallyNoetherian_of_etale_charts {R : Fppf
     (U : I → BigFppfOver B S hS)
     (hU : ∀ j, AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (U j)))
     (c : ∀ j, uliftYoneda.{u + 1}.obj (U j) ⟶ R.obj)
-    (hc : ∀ j, (MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u})
+    (hc : ∀ j, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} (c j))
     (hcov : ∀ (T : BigFppfOver B S hS) (x : R.obj.obj (op T)),
       (⨆ j, Presheaf.imageSieve (c j) x) ∈ BigFppfOver.topology B S hS T) :
     Space.HasEtaleLocalPropertyULift.{u + 1} B S hS R.obj
-      (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) := by
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) := by
   classical
   obtain ⟨W, q, hqs, hqe⟩ := halg.exists_atlas
   refine ⟨W, q, hqs, hqe, ?_⟩
@@ -257,15 +259,15 @@ theorem hasEtaleLocalPropertyULift_isLocallyNoetherian_of_etale_charts {R : Fppf
   let P (j : I) : BigFppfOver B S hS := (hc j).rep.pullback q
   let s (j : I) : P j ⟶ W := (hc j).rep.snd q
   let h (j : I) : P j ⟶ U j := Y.preimage ((hc j).rep.fst q)
-  have hs (j : I) : Etale (G.map (s j)) := (hc j).property q _ _ ((hc j).rep.isPullback q)
-  have hh (j : I) : Etale (G.map (h j)) := by
+  have hs (j : I) : AlgebraicGeometry.Etale (G.map (s j)) := (hc j).property q _ _ ((hc j).rep.isPullback q)
+  have hh (j : I) : AlgebraicGeometry.Etale (G.map (h j)) := by
     refine hqe.property (c j) (Y.map (s j)) (h j) ?_
     rw [Y.map_preimage]
     exact ((hc j).rep.isPullback q).flip
   have hP (j : I) : AlgebraicGeometry.IsLocallyNoetherian (G.obj (P j)) := by
     have := hU j
     have := hh j
-    exact LocallyOfFiniteType.isLocallyNoetherian (G.map (h j))
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (G.map (h j))
   have hpoint : ∀ w : W.left.obj, ∃ j, w ∈ Set.range (s j).left.hom := by
     have hmem := hcov W (uliftYonedaEquiv.{u + 1} q)
     rw [GrothendieckTopology.mem_over_iff] at hmem
@@ -273,7 +275,7 @@ theorem hasEtaleLocalPropertyULift_isLocallyNoetherian_of_etale_charts {R : Fppf
     have hEF := B.isFppfCovering_of_isCovering hE
     rw [AlgebraicGeometry.IsFppfCovering, Precoverage.mem_comap_iff,
       PreZeroHypercover.presieve₀, Presieve.map_ofArrows,
-      Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at hEF
+      AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hEF
     intro w
     obtain ⟨i, y, hy⟩ := hEF.1 w
     let T' : BigFppfOver B S hS := Over.mk (E.f i ≫ W.hom)
@@ -291,12 +293,12 @@ theorem hasEtaleLocalPropertyULift_isLocallyNoetherian_of_etale_charts {R : Fppf
       rw [Y.map_comp, Y.map_preimage]
       exact ((hc j).rep.isPullback q).lift_snd _ _ _
     refine ⟨j, a.left.hom y, ?_⟩
-    rwa [← Scheme.Hom.comp_apply, ← show (a ≫ s j).left.hom =
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← show (a ≫ s j).left.hom =
       a.left.hom ≫ (s j).left.hom from rfl, hab]
   choose idx hidx using hpoint
-  refine ObjectProperty.IsLocal.of_presieve (K := Scheme.etalePrecoverage)
+  refine ObjectProperty.IsLocal.of_presieve (K := AlgebraicGeometry.Scheme.etalePrecoverage)
     (R := Presieve.ofArrows (fun w ↦ G.obj (P (idx w))) (fun w ↦ G.map (s (idx w)))) ?_ ?_
-  · exact (Scheme.ofArrows_mem_precoverage_iff _).2 ⟨fun w ↦ ⟨w, hidx w⟩, fun w ↦ hs (idx w)⟩
+  · exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).2 ⟨fun w ↦ ⟨w, hidx w⟩, fun w ↦ hs (idx w)⟩
   · rintro _ _ ⟨w⟩
     exact hP (idx w)
 
@@ -319,7 +321,7 @@ theorem exists_finiteOrderThickening_presentation_of_isLocallyNoetherian
     ∃ E : ℕ ⥤ FppfSheaf B S hS,
       (∀ n, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (E.obj n).obj) ∧
       (∀ n, Space.HasEtaleLocalPropertyULift.{u + 1} B S hS (E.obj n).obj
-        (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) ∧
+        (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) ∧
       (∀ ⦃n m : ℕ⦄ (f : n ⟶ m), Space.HasSchemePropertyULift.{u + 1} B S hS
         (fun _ _ k ↦ Stacks.Thickenings.IsNthOrderThickening m k) (E.map f).hom) ∧
       (∀ (n m : ℕ) (hnm : n ≤ m) {a b c : BigFppfOver B S hS}
@@ -374,7 +376,7 @@ theorem exists_finiteOrderThickening_presentation_of_isLocallyNoetherian
   have hX_n : ∀ n : ℕ, Space.IsAlgebraicSpaceULift.{u + 1} B S hS
       (neighbourhoodSheaf hi n).obj ∧
       Space.HasEtaleLocalPropertyULift.{u + 1} B S hS (neighbourhoodSheaf hi n).obj
-        (fun T : Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) := by
+        (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) := by
     intro n
     let Rsp (j : I) : FppfSheaf B S hS := yonedaSheaf B S hS ((E j).obj n)
     let jj (j : I) : Rsp j ⟶ Xi j := ObjectProperty.homMk (ρ j n)
@@ -391,7 +393,7 @@ theorem exists_finiteOrderThickening_presentation_of_isLocallyNoetherian
           (fun T y hy ↦ (hmemj j n y).mp hy)
       exact IsPullback.of_map (sheafToPresheaf JT (Type (u + 1)))
         ((sheafToPresheaf JT (Type (u + 1))).map_injective hpre.w) hpre
-    have hcoverR : Sheaf.IsLocallySurjective (Sigma.desc kk) := by
+    have hcoverR : Sheaf.IsLocallySurjective (Limits.Sigma.desc kk) := by
       constructor
       intro T x
       refine JT.superset_covering ?_ (family_imageSieve_mem JT Xi X f hcover T x.val)
@@ -403,8 +405,8 @@ theorem exists_finiteOrderThickening_presentation_of_isLocallyNoetherian
       obtain ⟨z, hz⟩ := hyn
       refine ⟨(Sigma.ι (fun j ↦ Rsp j) j).hom.app (op V) z, ?_⟩
       apply Subtype.ext
-      change ((Sigma.ι (fun j ↦ Rsp j) j ≫ Sigma.desc kk).hom.app (op V) z).val = _
-      rw [show Sigma.ι (fun j ↦ Rsp j) j ≫ Sigma.desc kk = kk j from Sigma.ι_comp_desc _ _]
+      change ((Sigma.ι (fun j ↦ Rsp j) j ≫ Limits.Sigma.desc kk).hom.app (op V) z).val = _
+      rw [show Sigma.ι (fun j ↦ Rsp j) j ≫ Limits.Sigma.desc kk = kk j from Sigma.ι_comp_desc _ _]
       change (f j).hom.app (op V) ((ρ j n).app (op V) z) = _
       rw [hz, hy]
       rfl
@@ -434,3 +436,4 @@ theorem exists_finiteOrderThickening_presentation_of_isLocallyNoetherian
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

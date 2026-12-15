@@ -32,13 +32,15 @@ which is the shape of the `full` field of
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type*} [Category C] [HasPullbacks C] {X Y T : C} {a : X ⟶ Y} {b : Y ⟶ T}
   {c : X ⟶ T}
@@ -67,6 +69,7 @@ theorem eq_pullbackFactorObjIso_inv_of_fst (h : a ≫ b = c) (A : Over T)
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The fullness clause of Stacks 07SK, with the comparison isomorphisms named.** This is
 `AlgebraicGeometry.Space.exists_morphism_after_baseChange_of_isLimit` with its two existential
@@ -80,7 +83,7 @@ what a consumer reading the clause into the `full` field of
 `AlgebraicGeometry.FinitePresentationSpacesOver.IsFinitePresentationColimit` needs. No hypothesis
 on the size of the index category enters, here or in the clause. -/
 theorem exists_morphism_canonical_after_baseChange_of_isLimit
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Category.{u} I] [IsCofiltered I]
     {Dsite : I ⥤ AlgebraicGeometry.BigFppfOver B S hS}
     (hAffine : ∀ {i j : I} (f : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom
@@ -101,17 +104,18 @@ theorem exists_morphism_canonical_after_baseChange_of_isLimit
     ∃ (j : I) (e : j ⟶ i)
       (g : (Over.pullback (yoneda.map (Dsite.map e))).obj Yᵢ ⟶
         (Over.pullback (yoneda.map (Dsite.map e))).obj Zᵢ),
-      (Over.pullbackFactorObjIso (yoneda_map_cone_w B S hS e) Yᵢ).hom ≫
+      (CategoryTheory.Over.pullbackFactorObjIso (yoneda_map_cone_w B S hS e) Yᵢ).hom ≫
           (Over.pullback (yoneda.map (cS.π.app j))).map g =
-        f ≫ (Over.pullbackFactorObjIso (yoneda_map_cone_w B S hS e) Zᵢ).hom := by
+        f ≫ (CategoryTheory.Over.pullbackFactorObjIso (yoneda_map_cone_w B S hS e) Zᵢ).hom := by
   obtain ⟨j, e, g, α, β, hα', hβ', heq⟩ :=
     exists_morphism_after_baseChange_of_isLimit B S hS hAffine hcS hQc hQs i Yᵢ Zᵢ
       hY hZ' hYfp hZfp f
-  rw [Over.eq_pullbackFactorObjIso_inv_of_fst (yoneda_map_cone_w B S hS e) Yᵢ _ hα',
-    Over.eq_pullbackFactorObjIso_inv_of_fst (yoneda_map_cone_w B S hS e) Zᵢ _ hβ',
+  rw [CategoryTheory.Over.eq_pullbackFactorObjIso_inv_of_fst (yoneda_map_cone_w B S hS e) Yᵢ _ hα',
+    CategoryTheory.Over.eq_pullbackFactorObjIso_inv_of_fst (yoneda_map_cone_w B S hS e) Zᵢ _ hβ',
     Iso.inv_comp_eq] at heq
   exact ⟨j, e, g, by rw [heq]; simp⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

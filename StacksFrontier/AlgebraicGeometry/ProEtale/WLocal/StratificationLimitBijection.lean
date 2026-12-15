@@ -23,9 +23,11 @@ The composite `Z ⟶ X_w ⟶ Spec A` is a bijection on points.
 * [Stacks Project, Tag 0975](https://stacks.math.columbia.edu/tag/0975)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -37,17 +39,17 @@ variable {A : Type u} [CommRing A]
 @[stacks 0975 "bijection_on_z"]
 theorem stratificationLimit_closedScheme_bijective (L : StratificationLimit A) :
     Function.Bijective (L.inclusion ≫
-      Spec.map (CommRingCat.ofHom (stratificationColimitAlgebraMap (A := A)))).base := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationColimitAlgebraMap (A := A)))).base := by
   classical
   let D := L.closedDiagram
-  let : ∀ {i j : (Finset A)ᵒᵖ} (f : i ⟶ j), IsAffineHom (D.map f) :=
+  let : ∀ {i j : (Finset A)ᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f) :=
     closedDiagram_hasAffineTransitions L
-  let : PreservesLimit D Scheme.forget :=
+  let : PreservesLimit D AlgebraicGeometry.Scheme.forget :=
     preservesLimit_forget_of_isCofiltered_of_isAffineHom D
   let c : Cone D := Cone.mk L.closedScheme L.closedProjection
-  have hlim : IsLimit (Scheme.forget.mapCone c) :=
-    isLimitOfPreserves Scheme.forget L.closedIsLimit
-  let stageEquiv (E : Finset A) : closedStrata E ≃ Spec (.of A) :=
+  have hlim : IsLimit (AlgebraicGeometry.Scheme.forget.mapCone c) :=
+    isLimitOfPreserves AlgebraicGeometry.Scheme.forget L.closedIsLimit
+  let stageEquiv (E : Finset A) : closedStrata E ≃ AlgebraicGeometry.Spec (.of A) :=
     Equiv.ofBijective (closedStrataToBase E).base (bijective_closedStrataToBase E)
   let yStage (p : PrimeSpectrum A) (E : Finset A) : closedStrata E :=
     (stageEquiv E).symm (specPointEquiv A p)
@@ -57,10 +59,10 @@ theorem stratificationLimit_closedScheme_bijective (L : StratificationLimit A) :
   have htransition (p : PrimeSpectrum A) (E₁ E₂ : Finset A) (h : E₁ ⊆ E₂) :
       (closedStrataTransition E₁ E₂ h).val.base (yStage p E₂) = yStage p E₁ := by
     refine (bijective_closedStrataToBase E₁).1 ?_
-    have heq := congrArg (fun g : closedStrata E₂ ⟶ Spec (.of A) => g.base (yStage p E₂))
+    have heq := congrArg (fun g : closedStrata E₂ ⟶ AlgebraicGeometry.Spec (.of A) => g.base (yStage p E₂))
       (closedStrataTransition_comp_closedStrataToBase E₁ E₂ h)
     rw [hyStage p E₁, ← hyStage p E₂]
-    simpa [Scheme.Hom.comp_apply] using heq
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using heq
   let zStage (p : PrimeSpectrum A) (E : Finset A) : D.obj (Opposite.op E) :=
     (L.closedStage E).inv.base (yStage p E)
   have hzStage (p : PrimeSpectrum A) {i j : (Finset A)ᵒᵖ} (f : i ⟶ j) :
@@ -78,11 +80,11 @@ theorem stratificationLimit_closedScheme_bijective (L : StratificationLimit A) :
     simpa [E₁, E₂, zStage, Iso.hom_inv_id_apply, htransition p E₁ E₂ h] using hcomm
   have hstageValue (x : L.closedScheme) (E : Finset A) :
       (L.inclusion ≫
-          Spec.map (CommRingCat.ofHom (stratificationColimitAlgebraMap (A := A)))).base x =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationColimitAlgebraMap (A := A)))).base x =
         (closedStrataToBase E).base
           ((L.closedStage E).hom.base ((L.closedProjection.app (Opposite.op E)).base x)) := by
-    simpa [closedStrataToBase, Scheme.Hom.comp_apply] using
-      congrArg (fun g : L.closedScheme ⟶ Spec (.of A) => g.base x) (inclusion_stage_factor L E)
+    simpa [closedStrataToBase, AlgebraicGeometry.Scheme.Hom.comp_apply] using
+      congrArg (fun g : L.closedScheme ⟶ AlgebraicGeometry.Spec (.of A) => g.base x) (inclusion_stage_factor L E)
   let T := ULift.{u, 0} Unit
   constructor
   · intro x y hxy
@@ -92,20 +94,20 @@ theorem stratificationLimit_closedScheme_bijective (L : StratificationLimit A) :
       refine schemeIso_base_injective (L.closedStage E)
         ((bijective_closedStrataToBase E).1 ?_)
       rw [← hstageValue x E, ← hstageValue y E, hxy]
-    let fx : T ⟶ Scheme.forget.obj L.closedScheme := TypeCat.ofHom fun _ => x
-    let fy : T ⟶ Scheme.forget.obj L.closedScheme := TypeCat.ofHom fun _ => y
+    let fx : T ⟶ AlgebraicGeometry.Scheme.forget.obj L.closedScheme := TypeCat.ofHom fun _ => x
+    let fy : T ⟶ AlgebraicGeometry.Scheme.forget.obj L.closedScheme := TypeCat.ofHom fun _ => y
     have hfx : ∀ E : Finset A,
-        fx ≫ Scheme.forget.map (L.closedProjection.app (Opposite.op E)) =
-          fy ≫ Scheme.forget.map (L.closedProjection.app (Opposite.op E)) := fun E => by
+        fx ≫ AlgebraicGeometry.Scheme.forget.map (L.closedProjection.app (Opposite.op E)) =
+          fy ≫ AlgebraicGeometry.Scheme.forget.map (L.closedProjection.app (Opposite.op E)) := fun E => by
       ext
       exact hcoord E
     have hxy' : fx = fy := by
       refine hlim.hom_ext fun i => ?_
       simpa [fx, fy] using hfx i.unop
     simpa [fx, fy] using congrArg
-      (fun g : T ⟶ Scheme.forget.obj L.closedScheme => TypeCat.Hom.hom g (ULift.up ())) hxy'
+      (fun g : T ⟶ AlgebraicGeometry.Scheme.forget.obj L.closedScheme => TypeCat.Hom.hom g (ULift.up ())) hxy'
   · intro p
-    let t : Cone (D ⋙ Scheme.forget) :=
+    let t : Cone (D ⋙ AlgebraicGeometry.Scheme.forget) :=
       { pt := T
         π :=
           { app := fun i => TypeCat.ofHom fun _ => zStage p i.unop
@@ -116,14 +118,14 @@ theorem stratificationLimit_closedScheme_bijective (L : StratificationLimit A) :
     have hycoord (E : Finset A) :
         (L.closedProjection.app (Opposite.op E)).base y = zStage p E := by
       simpa [y, t, zStage] using congrArg
-        (fun g : T ⟶ Scheme.forget.obj (D.obj (Opposite.op E)) =>
+        (fun g : T ⟶ AlgebraicGeometry.Scheme.forget.obj (D.obj (Opposite.op E)) =>
           TypeCat.Hom.hom g (ULift.up ())) (hlim.fac t (Opposite.op E))
     refine ⟨y, ?_⟩
     rw [hstageValue y (∅ : Finset A), hycoord]
     change (closedStrataToBase (∅ : Finset A)).base
       ((L.closedStage (∅ : Finset A)).hom.base
         ((L.closedStage (∅ : Finset A)).inv.base (yStage p ∅))) = _
-    rw [Scheme.inv_hom_apply]
+    rw [AlgebraicGeometry.Scheme.inv_hom_apply]
     exact hyStage p (∅ : Finset A)
 
 /-- The morphism `X_w → X` induces a bijection from the limiting closed subscheme `Z` onto
@@ -131,9 +133,10 @@ theorem stratificationLimit_closedScheme_bijective (L : StratificationLimit A) :
 @[stacks 0975 "bijection_on_z"]
 theorem bijective_stratificationLimitClosedScheme_toBase :
     Function.Bijective (stratificationLimitInclusion (A := A) ≫
-      Spec.map (CommRingCat.ofHom (stratificationColimitAlgebraMap (A := A)))).base :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationColimitAlgebraMap (A := A)))).base :=
   stratificationLimit_closedScheme_bijective (stratificationLimit (A := A))
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -42,26 +42,28 @@ the nose. Essential surjectivity is therefore `Iso.refl`, and fullness and faith
 a family of maps of complexes assembles to one map of complexes in the product, uniquely.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Pi
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pi
 
 universe w t v u
 
-variable {I : Type w} {A : I → Type u} [∀ i, Category.{v} (A i)] [∀ i, Preadditive (A i)]
+variable {I : Type w} {A : I → Type u} [∀ i, CategoryTheory.Category.{v} (A i)] [∀ i, CategoryTheory.Preadditive (A i)]
 variable {ι : Type t} (c : ComplexShape ι)
 
 /-- Evaluation at an index, read on complexes: a complex in a product of preadditive categories
 has an underlying complex in each factor. -/
 def evalHomologicalComplex (i : I) :
     HomologicalComplex (∀ i, A i) c ⥤ HomologicalComplex (A i) c :=
-  (Pi.eval A i).mapHomologicalComplex c
+  (CategoryTheory.Pi.eval A i).mapHomologicalComplex c
 
 /-- **Reading a complex in a product index by index**, as one functor to the product of the
 categories of complexes in the factors. -/
 def homologicalComplexFunctor :
     HomologicalComplex (∀ i, A i) c ⥤ ∀ i, HomologicalComplex (A i) c :=
-  Functor.pi' fun i => evalHomologicalComplex c i
+  CategoryTheory.Functor.pi' fun i => evalHomologicalComplex c i
 
 /-- The objects of the complex read off at an index are the components of the objects. -/
 @[simp]
@@ -129,7 +131,7 @@ instance homologicalComplexFunctor_full : (homologicalComplexFunctor (A := A) c)
 /-- Reading a complex index by index is essentially surjective. -/
 instance homologicalComplexFunctor_essSurj :
     (homologicalComplexFunctor (A := A) c).EssSurj where
-  mem_essImage K := ⟨(homologicalComplexInverse c).obj K, ⟨Iso.refl K⟩⟩
+  mem_essImage K := ⟨(homologicalComplexInverse c).obj K, ⟨CategoryTheory.Iso.refl K⟩⟩
 
 /-- Reading a complex index by index is an equivalence. -/
 instance homologicalComplexFunctor_isEquivalence :
@@ -166,3 +168,4 @@ theorem homologicalComplexEquivalence_functor :
 end CategoryTheory.Pi
 
 end
+end Stacks

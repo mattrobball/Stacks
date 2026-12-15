@@ -53,8 +53,8 @@ the cohomology of `N`, read as a `ℤ`-module, is the cohomology of the underlyi
 `ℤ`-modules. -/
 def rightDerivedPlusRestrictScalarsIntIso (N : EtaleModules.{u, 0} Λ Y) (i : ℤ) :
     (ModuleCat.restrictScalars.{u + 1} (Int.castRingHom Λ)).obj
-        (((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus i).obj N) ≅
-      ((etaleModuleGlobalSections.{u, 0} ℤ Y).rightDerivedPlus i).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) i)).obj N) ≅
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ Y) i)).obj
         ((etaleModuleRestrictScalars (Int.castRingHom Λ) Y).obj N) :=
   ((Stacks.DerivedFunctor.derivedHomologyIso
       (ModuleCat.restrictScalars.{u + 1} (Int.castRingHom Λ)) i).app
@@ -64,7 +64,7 @@ def rightDerivedPlusRestrictScalarsIntIso (N : EtaleModules.{u, 0} Λ Y) (i : �
       ((etaleModuleDerivedGlobalSectionsRestrictScalars (Int.castRingHom Λ) Y).app
         ((DerivedCategory.Plus.singleFunctor _ 0).obj N) ≪≫
       (etaleModuleDerivedGlobalSections.{u, 0} ℤ Y).mapIso
-        (Functor.mapDerivedCategoryPlusObjSingleIso
+        (CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso
           (etaleModuleRestrictScalars (Int.castRingHom Λ) Y) N))
 
 /-- **Multiplication by `a : Λ`, as a natural endomorphism of restriction of scalars to `ℤ`.**
@@ -93,7 +93,7 @@ theorem rightDerivedPlusRestrictScalarsIntIso_hom_smul (N : EtaleModules.{u, 0} 
     (a : Λ) :
     (restrictScalarsIntSMul a).app _ ≫ (rightDerivedPlusRestrictScalarsIntIso Y N i).hom =
       (rightDerivedPlusRestrictScalarsIntIso Y N i).hom ≫
-        ((etaleModuleGlobalSections.{u, 0} ℤ Y).rightDerivedPlus i).map
+        ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ Y) i)).map
           ((etaleModuleRestrictScalarsNatTrans (Int.castRingHom Λ) (restrictScalarsIntSMul a) Y).app
             N) := by
   have h1 := congr_app (derivedHomologyIso_naturality (restrictScalarsIntSMul (Λ := Λ) a) i)
@@ -124,15 +124,15 @@ theorem rightDerivedPlusRestrictScalarsIntIso_hom_smul (N : EtaleModules.{u, 0} 
         ((etaleModuleDerivedGlobalSectionsRestrictScalars (Int.castRingHom Λ) Y).hom.app
           ((DerivedCategory.Plus.singleFunctor _ 0).obj N) ≫
         (etaleModuleDerivedGlobalSections.{u, 0} ℤ Y).map
-          ((etaleModuleRestrictScalars (Int.castRingHom Λ) Y).mapDerivedCategoryPlusObjSingleIso
-            N).hom) =
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleRestrictScalars (Int.castRingHom Λ) Y)
+            N)).hom) =
       (DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} ℤ) i).map
         ((etaleModuleDerivedGlobalSectionsRestrictScalars (Int.castRingHom Λ) Y).hom.app
           ((DerivedCategory.Plus.singleFunctor _ 0).obj N) ≫
         (etaleModuleDerivedGlobalSections.{u, 0} ℤ Y).map
-          ((etaleModuleRestrictScalars (Int.castRingHom Λ) Y).mapDerivedCategoryPlusObjSingleIso
-            N).hom) ≫
-      ((etaleModuleGlobalSections.{u, 0} ℤ Y).rightDerivedPlus i).map
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleRestrictScalars (Int.castRingHom Λ) Y)
+            N)).hom) ≫
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ Y) i)).map
           ((etaleModuleRestrictScalarsNatTrans (Int.castRingHom Λ) (restrictScalarsIntSMul a) Y).app
             N) := by
     change (DerivedCategory.Plus.homologyFunctor _ i).map
@@ -152,10 +152,10 @@ theorem rightDerivedPlusRestrictScalarsIntIso_hom_smul (N : EtaleModules.{u, 0} 
 theorem rightDerivedPlusRestrictScalarsIntIso_hom_naturality {N N' : EtaleModules.{u, 0} Λ Y}
     (g : N ⟶ N') (i : ℤ) :
     (ModuleCat.restrictScalars.{u + 1} (Int.castRingHom Λ)).map
-        (((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus i).map g) ≫
+        (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) i)).map g) ≫
       (rightDerivedPlusRestrictScalarsIntIso Y N' i).hom =
     (rightDerivedPlusRestrictScalarsIntIso Y N i).hom ≫
-      ((etaleModuleGlobalSections.{u, 0} ℤ Y).rightDerivedPlus i).map
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ Y) i)).map
         ((etaleModuleRestrictScalars (Int.castRingHom Λ) Y).map g) := by
   have h1 := (Stacks.DerivedFunctor.derivedHomologyIso
     (ModuleCat.restrictScalars.{u + 1} (Int.castRingHom Λ)) i).inv.naturality
@@ -173,18 +173,18 @@ theorem rightDerivedPlusRestrictScalarsIntIso_hom_naturality {N N' : EtaleModule
         ((etaleModuleDerivedGlobalSectionsRestrictScalars (Int.castRingHom Λ) Y).hom.app
           ((DerivedCategory.Plus.singleFunctor _ 0).obj N') ≫
         (etaleModuleDerivedGlobalSections.{u, 0} ℤ Y).map
-          ((etaleModuleRestrictScalars (Int.castRingHom Λ) Y).mapDerivedCategoryPlusObjSingleIso
-            N').hom) =
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleRestrictScalars (Int.castRingHom Λ) Y)
+            N')).hom) =
       (DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} ℤ) i).map
         ((etaleModuleDerivedGlobalSectionsRestrictScalars (Int.castRingHom Λ) Y).hom.app
           ((DerivedCategory.Plus.singleFunctor _ 0).obj N) ≫
         (etaleModuleDerivedGlobalSections.{u, 0} ℤ Y).map
-          ((etaleModuleRestrictScalars (Int.castRingHom Λ) Y).mapDerivedCategoryPlusObjSingleIso
-            N).hom) ≫
-      ((etaleModuleGlobalSections.{u, 0} ℤ Y).rightDerivedPlus i).map
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleRestrictScalars (Int.castRingHom Λ) Y)
+            N)).hom) ≫
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ Y) i)).map
         ((etaleModuleRestrictScalars (Int.castRingHom Λ) Y).map g) := by
     change (DerivedCategory.Plus.homologyFunctor _ i).map
-        ((ModuleCat.restrictScalars.{u + 1} (Int.castRingHom Λ)).mapDerivedCategoryPlus.map
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (Int.castRingHom Λ))).map
           ((etaleModuleDerivedGlobalSections.{u, 0} Λ Y).map
             ((DerivedCategory.Plus.singleFunctor _ 0).map g))) ≫ _ =
       _ ≫ (DerivedCategory.Plus.homologyFunctor _ i).map
@@ -203,7 +203,7 @@ variable [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})]
 cohomology computed in sheaves of `Λ`-modules is Mathlib's sheaf cohomology of the underlying
 abelian sheaf. -/
 def etaleModuleCohomologyAddEquivSheafH (N : EtaleModules.{u, 0} Λ Y) (i : ℕ) :
-    ((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj N ≃+
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj N ≃+
       Sheaf.H.{u + 1} ((etaleModuleUnderlyingAbelian Y ℤ).obj
         ((etaleModuleRestrictScalars (Int.castRingHom Λ) Y).obj N)) i :=
   ((forget₂ (ModuleCat.{u + 1} ℤ) AddCommGrpCat.{u + 1}).mapIso
@@ -217,7 +217,7 @@ sheaf is natural in the sheaf. -/
 theorem etaleModuleRightDerivedPlusIsoExt_hom_naturality {M M' : EtaleModules.{u, 0} ℤ Y}
     (g : M ⟶ M') (i : ℕ) :
     (forget₂ (ModuleCat.{u + 1} ℤ) AddCommGrpCat.{u + 1}).map
-        (((etaleModuleGlobalSections.{u, 0} ℤ Y).rightDerivedPlus (i : ℤ)).map g) ≫
+        (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ Y) (i : ℤ))).map g) ≫
       (etaleModuleRightDerivedPlusIsoExt ℤ Y M' i).hom =
     (etaleModuleRightDerivedPlusIsoExt ℤ Y M i).hom ≫
       (extFunctorObj (Stacks.Cohomology.GlobalSections.constantModuleSheaf ℤ
@@ -260,15 +260,15 @@ comparison with `Hⁱ(Y, res_ℤ N)`, then they correspond under `Hⁱ(Y, N) ≃
 private theorem etaleModuleCohomologyAddEquivSheafH_apply_eq {N N' : EtaleModules.{u, 0} Λ Y}
     (i : ℕ)
     (f : (ModuleCat.restrictScalars.{u + 1} (Int.castRingHom Λ)).obj
-        (((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj N) ⟶
+        (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj N) ⟶
       (ModuleCat.restrictScalars.{u + 1} (Int.castRingHom Λ)).obj
-        (((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj N'))
+        (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj N'))
     (φ : (etaleModuleRestrictScalars (Int.castRingHom Λ) Y).obj N ⟶
       (etaleModuleRestrictScalars (Int.castRingHom Λ) Y).obj N')
     (hf : f ≫ (rightDerivedPlusRestrictScalarsIntIso Y N' i).hom =
       (rightDerivedPlusRestrictScalarsIntIso Y N i).hom ≫
-        ((etaleModuleGlobalSections.{u, 0} ℤ Y).rightDerivedPlus (i : ℤ)).map φ)
-    (x : ((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj N) :
+        ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ Y) (i : ℤ))).map φ)
+    (x : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj N) :
     etaleModuleCohomologyAddEquivSheafH Y N' i (f.hom x) =
       Sheaf.H.map ((etaleModuleUnderlyingAbelian Y ℤ).map φ) i
         (etaleModuleCohomologyAddEquivSheafH Y N i x) := by
@@ -287,7 +287,7 @@ private theorem etaleModuleCohomologyAddEquivSheafH_apply_eq {N N' : EtaleModule
 multiplication by `a` on the underlying abelian sheaf.**  This is what makes the comparison
 `Λ`-equivariant, for the `Λ`-module structure on the abelian side given by functoriality. -/
 theorem etaleModuleCohomologyAddEquivSheafH_smul (N : EtaleModules.{u, 0} Λ Y) (i : ℕ) (a : Λ)
-    (x : ((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj N) :
+    (x : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj N) :
     etaleModuleCohomologyAddEquivSheafH Y N i (a • x) =
       Sheaf.H.map ((etaleModuleUnderlyingAbelian Y ℤ).map
           ((etaleModuleRestrictScalarsNatTrans (Int.castRingHom Λ) (restrictScalarsIntSMul a)
@@ -299,9 +299,9 @@ theorem etaleModuleCohomologyAddEquivSheafH_smul (N : EtaleModules.{u, 0} Λ Y) 
 /-- **`Hⁱ(Y, N) ≃+ Hⁱ(Y, N_ab)` is natural in `N`.** -/
 theorem etaleModuleCohomologyAddEquivSheafH_naturality {N N' : EtaleModules.{u, 0} Λ Y}
     (g : N ⟶ N') (i : ℕ)
-    (x : ((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj N) :
+    (x : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj N) :
     etaleModuleCohomologyAddEquivSheafH Y N' i
-        ((((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).map g).hom x) =
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).map g).hom x) =
       Sheaf.H.map ((etaleModuleUnderlyingAbelian Y ℤ).map
           ((etaleModuleRestrictScalars (Int.castRingHom Λ) Y).map g)) i
         (etaleModuleCohomologyAddEquivSheafH Y N i x) :=
@@ -313,7 +313,7 @@ theorem etaleModuleCohomologyAddEquivSheafH_naturality {N N' : EtaleModules.{u, 
 theorem isZero_rightDerivedPlus_of_subsingleton_sheafH (N : EtaleModules.{u, 0} Λ Y) (i : ℕ)
     (h : Subsingleton (Sheaf.H.{u + 1} ((etaleModuleUnderlyingAbelian Y ℤ).obj
       ((etaleModuleRestrictScalars (Int.castRingHom Λ) Y).obj N)) i)) :
-    IsZero (((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj N) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj N) := by
   rw [ModuleCat.isZero_iff_subsingleton]
   exact (etaleModuleCohomologyAddEquivSheafH Y N i).injective.subsingleton
 

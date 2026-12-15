@@ -58,12 +58,14 @@ detects colimits because the rank-one free module corepresents the forgetful fun
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped ZeroObject
 
 universe u v w x
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (A : Type u) [Ring A]
 
@@ -639,3 +641,4 @@ public lemma filteredColimitExtension_functor_preservesCoproducts (J : Type (max
 end Extension
 
 end ModuleCat
+end Stacks

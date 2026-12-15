@@ -34,14 +34,17 @@ abbreviation, so it carries that field structure.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- The *function field*, or *field of rational functions*, of an integral scheme `X`: the ring
 `R(X)` of rational functions on `X`, which is a field because `X` is integral. -/
 @[stacks 01RW]
-abbrev functionFieldOfRationalFunctions (X : Scheme.{u}) [IsIntegral X] : Type u :=
-  X.rationalFunctions
+abbrev functionFieldOfRationalFunctions (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] : Type u :=
+  (rationalFunctions X)
 
 end AlgebraicGeometry.Scheme
+end Stacks

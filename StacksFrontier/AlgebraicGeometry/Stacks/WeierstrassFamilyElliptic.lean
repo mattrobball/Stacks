@@ -49,33 +49,35 @@ The fibres are plane cubics over a field, for which no hypothesis on the discrim
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+open scoped _root_.AlgebraicGeometry
 
 variable {R : Type u} [CommRing R] (C : WeierstrassCurve R)
 
 /-- The ring map `R → κ(s)` to the residue field at a point `s` of `Spec R`, whose spectrum is the
 inclusion of that point. -/
-def residueMapOf (s : Spec (CommRingCat.of R)) :
-    R →+* (Spec (CommRingCat.of R)).residueField s :=
-  (Spec.preimage ((Spec (CommRingCat.of R)).fromSpecResidueField s)).hom
+def residueMapOf (s : AlgebraicGeometry.Spec (CommRingCat.of R)) :
+    R →+* (AlgebraicGeometry.Spec (CommRingCat.of R)).residueField s :=
+  (AlgebraicGeometry.Spec.preimage ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField s)).hom
 
 /-- `Spec` of `residueMapOf s` is the inclusion `Spec κ(s) ⟶ Spec R` of the point `s`. -/
-theorem SpecMap_residueMapOf (s : Spec (CommRingCat.of R)) :
-    Spec.map (CommRingCat.ofHom (residueMapOf s)) =
-      (Spec (CommRingCat.of R)).fromSpecResidueField s := by
-  rw [residueMapOf, CommRingCat.ofHom_hom, Spec.map_preimage]
+theorem SpecMap_residueMapOf (s : AlgebraicGeometry.Spec (CommRingCat.of R)) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueMapOf s)) =
+      (AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField s := by
+  rw [residueMapOf, CommRingCat.ofHom_hom, AlgebraicGeometry.Spec.map_preimage]
 
 /-- The image of `a ∈ R` in the residue field at `x` is a unit exactly when `a ∉ x`. -/
-theorem isUnit_residueMapOf_iff (x : Spec (CommRingCat.of R)) (a : R) :
+theorem isUnit_residueMapOf_iff (x : AlgebraicGeometry.Spec (CommRingCat.of R)) (a : R) :
     IsUnit (residueMapOf x a) ↔ a ∉ x.asIdeal := by
   have hx : x.asIdeal = RingHom.ker (residueMapOf x) := by
-    obtain ⟨pt⟩ : Nonempty (Spec ((Spec (CommRingCat.of R)).residueField x)) := inferInstance
-    have h := Scheme.fromSpecResidueField_apply (X := Spec (CommRingCat.of R)) x pt
-    rw [← SpecMap_residueMapOf, Spec.map_base] at h
+    obtain ⟨pt⟩ : Nonempty (AlgebraicGeometry.Spec ((AlgebraicGeometry.Spec (CommRingCat.of R)).residueField x)) := inferInstance
+    have h := AlgebraicGeometry.Scheme.fromSpecResidueField_apply (X := AlgebraicGeometry.Spec (CommRingCat.of R)) x pt
+    rw [← SpecMap_residueMapOf, AlgebraicGeometry.Spec.map_base] at h
     have h2 : x.asIdeal = Ideal.comap (residueMapOf x) pt.asIdeal :=
       (congrArg PrimeSpectrum.asIdeal h).symm
     rw [h2, (Ideal.eq_bot_or_top pt.asIdeal).resolve_right pt.isPrime.ne_top]
@@ -85,20 +87,20 @@ theorem isUnit_residueMapOf_iff (x : Spec (CommRingCat.of R)) (a : R) :
 /-- **The fibre of the plane cubic at a point is the plane cubic of the residue equation.** The
 square formed by `mapMap C (residueMapOf s)`, the two projections and
 `Spec κ(s) ⟶ Spec R` is cartesian. -/
-theorem isPullback_fromSpecResidueField (s : Spec (CommRingCat.of R)) :
+theorem isPullback_fromSpecResidueField (s : AlgebraicGeometry.Spec (CommRingCat.of R)) :
     IsPullback (mapMap C (residueMapOf s)) (projectionOf (C.map (residueMapOf s)))
-      (projectionOf C) ((Spec (CommRingCat.of R)).fromSpecResidueField s) := by
+      (projectionOf C) ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField s) := by
   have h := isPullback_mapMap C (residueMapOf s)
   rwa [SpecMap_residueMapOf] at h
 
 /-- The dimension of `Hⁿ` of the structure sheaf of the fibre of the plane cubic at `s` is that of
 the plane cubic of `C.map (residueMapOf s)` over `κ(s)`. -/
-theorem finrank_structureSheafCohomology_fiberToSpecResidueField (s : Spec (CommRingCat.of R))
+theorem finrank_structureSheafCohomology_fiberToSpecResidueField (s : AlgebraicGeometry.Spec (CommRingCat.of R))
     (n : ℕ) :
-    Module.finrank ((Spec (CommRingCat.of R)).residueField s)
-        (structureSheafCohomology (R := (Spec (CommRingCat.of R)).residueField s)
+    Module.finrank ((AlgebraicGeometry.Spec (CommRingCat.of R)).residueField s)
+        (structureSheafCohomology (R := (AlgebraicGeometry.Spec (CommRingCat.of R)).residueField s)
           ((projectionOf C).fiberToSpecResidueField s) n) =
-      Module.finrank ((Spec (CommRingCat.of R)).residueField s)
+      Module.finrank ((AlgebraicGeometry.Spec (CommRingCat.of R)).residueField s)
         (structureSheafCohomology (projectionOf (C.map (residueMapOf s))) n) := by
   have h := isPullback_fromSpecResidueField C s
   have e : (projectionOf C).fiberToSpecResidueField s =
@@ -124,3 +126,4 @@ theorem isElliptic_familyOf [C.IsElliptic] : (familyOf C).IsElliptic := by
 theorem isElliptic_family : family.{u}.IsElliptic := isElliptic_familyOf curve
 
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+end Stacks

@@ -27,7 +27,8 @@ Morphisms compose left-to-right: the Stacks-style composite `g ∘ f` is written
 
 @[expose] public section
 
-open CategoryTheory Limits CategoryTheory.EssentiallyConstantInd
+namespace Stacks
+open _root_.CategoryTheory Limits CategoryTheory.EssentiallyConstantInd
 
 /-
 ## Background: Definition 1 (Filtered index category, Stacks Tag 002V)
@@ -171,3 +172,4 @@ theorem essentiallyConstant_iff_comp_final
     [IsFiltered I] [IsFiltered J] (H : I ⥤ J) [H.Final] (M : J ⥤ C) :
     IsEssentiallyConstantInd M ↔ IsEssentiallyConstantInd (H ⋙ M) :=
   ⟨essentiallyConstant_comp_final_of H M, essentiallyConstant_of_comp_final H M⟩
+end Stacks

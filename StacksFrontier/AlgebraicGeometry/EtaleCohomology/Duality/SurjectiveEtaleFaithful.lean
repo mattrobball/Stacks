@@ -48,12 +48,12 @@ theorem faithful_etaleModuleRestriction_of_surjective [Surjective j] :
       exact (Surjective.surj (f := pullback.fst W.hom j)) w
     refine G'.property.hom_ext_ofArrows (fun _ : Unit => f) hcov fun _ => ?_
     let Z' : U.Etale := Scheme.Etale.mk (pullback.snd W.hom j)
-    let e : (Scheme.Etale.smallEtaleCompose j).obj Z' ≅ Z :=
+    let e : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj Z' ≅ Z :=
       MorphismProperty.Over.isoMk (Iso.refl _) (by
         change 𝟙 _ ≫ (pullback.fst W.hom j ≫ W.hom) = pullback.snd W.hom j ≫ j
         rw [Category.id_comp, pullback.condition])
-    have hZ : φ.hom.app (op ((Scheme.Etale.smallEtaleCompose j).obj Z')) =
-        ψ.hom.app (op ((Scheme.Etale.smallEtaleCompose j).obj Z')) :=
+    have hZ : φ.hom.app (op ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj Z')) =
+        ψ.hom.app (op ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj Z')) :=
       congrArg (fun χ => χ.hom.app (op Z')) h
     have key : φ.hom.app (op Z) = ψ.hom.app (op Z) := by
       rw [← cancel_mono (G'.obj.map e.hom.op), ← φ.hom.naturality e.hom.op,

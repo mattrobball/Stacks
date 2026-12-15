@@ -35,17 +35,17 @@ namespace Stacks.Models.RegularProperModelSituation
 nonnegativity of both invariants. -/
 theorem topologicalGenus_add_geometricGenus_eq_of_finrank_eq_zero
     (S : RegularProperModelSituation.{u}) (x : S.specialFiber)
-    (hx : IsRationalPoint S.specialFiberToSpec x)
+    (hx : AlgebraicGeometry.IsRationalPoint S.specialFiberToSpec x)
     (hsm : InfinitesimalLifting.SmoothAt S.specialFiberToSpec x)
     (n : ℕ) (e : Fin n ≃ irreducibleComponents S.specialFiber)
-    (h0 : Module.finrank S.k (cohomologyOverField S.k
-        (S.specialFiber.reductionι ≫ S.specialFiberToSpec)
-        (SheafOfModules.unit S.specialFiber.reduction.ringCatSheaf) 1) = 0) :
+    (h0 : Module.finrank S.k (AlgebraicGeometry.cohomologyOverField S.k
+        ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec)
+        (SheafOfModules.unit (AlgebraicGeometry.Scheme.reduction S.specialFiber).ringCatSheaf) 1) = 0) :
     (S.associatedNumericalType n e).topologicalGenus +
-        (geometricGenus S.k S.specialFiberToSpec : ℤ) =
-      Module.finrank S.k (cohomologyOverField S.k
-        (S.specialFiber.reductionι ≫ S.specialFiberToSpec)
-        (SheafOfModules.unit S.specialFiber.reduction.ringCatSheaf) 1) := by
+        (AlgebraicGeometry.geometricGenus S.k S.specialFiberToSpec : ℤ) =
+      Module.finrank S.k (AlgebraicGeometry.cohomologyOverField S.k
+        ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec)
+        (SheafOfModules.unit (AlgebraicGeometry.Scheme.reduction S.specialFiber).ringCatSheaf) 1) := by
   have hle := S.topologicalGenus_add_geometricGenus_le_finrank_reduction x hx hsm n e
   have htop := (S.associatedNumericalType n e).topologicalGenus_nonneg
   rw [h0, Nat.cast_zero] at hle ⊢
@@ -57,15 +57,15 @@ namespace Stacks.Models.InseparableModel
 
 /-- The `k`-point of the special fibre given by the section of the model is rational. -/
 private theorem isRationalPoint_specialFiberSection_modelSection :
-    IsRationalPoint situation.specialFiberToSpec
+    AlgebraicGeometry.IsRationalPoint situation.specialFiberToSpec
       ((RegularProperModelSituation.specialFiberSection (S := situation) modelSection
         modelSection_comp_X_to_R).base (IsLocalRing.closedPoint situation.k)) :=
-  isRationalPoint_base_of_comp_eq_id _
+  AlgebraicGeometry.isRationalPoint_base_of_comp_eq_id _
     (RegularProperModelSituation.specialFiberSection_toSpec _ _) _
 
 /-- A rational point of the special fibre does not lie on a component of weight `2`. -/
 private theorem not_mem_of_weight_eq_two {x : situation.specialFiber}
-    (hx : IsRationalPoint situation.specialFiberToSpec x)
+    (hx : AlgebraicGeometry.IsRationalPoint situation.specialFiberToSpec x)
     {Z : irreducibleComponents situation.specialFiber}
     (hw : situation.specialFiberComponentWeight Z = 2) : x ∉ Z.val := fun hZ => by
   have := situation.specialFiberComponentWeight_eq_one_of_isRationalPoint Z x hx hZ
@@ -73,14 +73,14 @@ private theorem not_mem_of_weight_eq_two {x : situation.specialFiber}
 
 /-- `dim_k H¹((X_k)_red, 𝒪) = 0` for the model. -/
 theorem finrank_cohomology_reduction_eq_zero :
-    Module.finrank situation.k (cohomologyOverField situation.k
-        (situation.specialFiber.reductionι ≫ situation.specialFiberToSpec)
-        (SheafOfModules.unit situation.specialFiber.reduction.ringCatSheaf) 1) = 0 := by
+    Module.finrank situation.k (AlgebraicGeometry.cohomologyOverField situation.k
+        ((AlgebraicGeometry.Scheme.reductionι situation.specialFiber) ≫ situation.specialFiberToSpec)
+        (SheafOfModules.unit (AlgebraicGeometry.Scheme.reduction situation.specialFiber).ringCatSheaf) 1) = 0 := by
   classical
   obtain ⟨ZC, ZE, hne, hall, hC, hE⟩ := specialFiber_components
   set x := (RegularProperModelSituation.specialFiberSection (S := situation) modelSection
     modelSection_comp_X_to_R).base (IsLocalRing.closedPoint situation.k)
-  have hx : IsRationalPoint situation.specialFiberToSpec x :=
+  have hx : AlgebraicGeometry.IsRationalPoint situation.specialFiberToSpec x :=
     isRationalPoint_specialFiberSection_modelSection
   have hwE : situation.specialFiberComponentWeight ZE = 2 :=
     (globalSections_of_eq_ker_jE hE (situation.specialFiberComponentToSpec ZE)
@@ -105,7 +105,7 @@ theorem finrank_cohomology_reduction_eq_zero :
     rw [Category.assoc, situation.specialFiberComponentToSpec_comp]
   have hint : situation.specialFiberIntersectionMatrix ZE ZC ≤ 2 := by
     rw [situation.specialFiberIntersectionMatrix_eq_finrank_globalSections hne.symm,
-      ← finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections]
+      ← AlgebraicGeometry.finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections]
     exact_mod_cast finrank_meet_le hE hC _ hg
   have h1 := situation.specialFiberDivisorEulerChar_one x hx
   have hfun : (fun _ : irreducibleComponents situation.specialFiber => (1 : ℕ)) =
@@ -129,14 +129,14 @@ situation of [Stacks, Tag 0C61] with a smooth `k`-rational point `x` of `X_k` an
 component `E ≅ ℙ¹_κ` with `κ = k(√t)` purely inseparable over `k = 𝔽₂(t)`. -/
 theorem not_forall_isSeparable_of_genus_equality :
     ¬ ∀ (S : RegularProperModelSituation.{0}) (x : S.specialFiber)
-      (_hx : IsRationalPoint S.specialFiberToSpec x)
+      (_hx : AlgebraicGeometry.IsRationalPoint S.specialFiberToSpec x)
       (_hsm : InfinitesimalLifting.SmoothAt S.specialFiberToSpec x)
       (n : ℕ) (e : Fin n ≃ irreducibleComponents S.specialFiber)
       (_heq : (S.associatedNumericalType n e).topologicalGenus +
-          (geometricGenus S.k S.specialFiberToSpec : ℤ) =
-        Module.finrank S.k (cohomologyOverField S.k
-          (S.specialFiber.reductionι ≫ S.specialFiberToSpec)
-          (SheafOfModules.unit S.specialFiber.reduction.ringCatSheaf) 1))
+          (AlgebraicGeometry.geometricGenus S.k S.specialFiberToSpec : ℤ) =
+        Module.finrank S.k (AlgebraicGeometry.cohomologyOverField S.k
+          ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec)
+          (SheafOfModules.unit (AlgebraicGeometry.Scheme.reduction S.specialFiber).ringCatSheaf) 1))
       (Z : irreducibleComponents S.specialFiber), x ∉ Z.val →
         letI : Field Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤) :=
           (S.isField_and_finite_globalSections_specialFiberComponent Z).1.toField

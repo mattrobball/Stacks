@@ -52,6 +52,7 @@ Stacks 04B8 itself, `(u^p G)^# = u^p(G^#)` for a continuous, almost cocontinuous
 -/
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
@@ -129,3 +130,4 @@ theorem isIso_sheafificationAdjunction_homEquiv_symm
     exact hLHS.trans hRHS.symm
   exact ⟨ψ, h_phi_psi, h_psi_phi⟩
 
+end Stacks

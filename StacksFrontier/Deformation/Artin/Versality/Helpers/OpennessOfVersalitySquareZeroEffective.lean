@@ -63,9 +63,10 @@ legs, being arrows of a category fibred in groupoids, exhibit `ξₙ` as the res
 * [Stacks Project, Tag 0CXI](https://stacks.math.columbia.edu/tag/0CXI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
@@ -164,10 +165,10 @@ theorem hasEffectiveThickeningTowers_of_isEffectiveOnSquareZeroTowers
   have hFc : ∀ n : ℕᵒᵖ, B.Contains (Spec (F.obj n)) := by
     intro n
     have : IsAffine (VV.obj (Tn.obj n.unop)) := hTaff n.unop
-    have h : Scheme.size (VV.obj (Tn.obj n.unop)) < B.cutoff := (Tn.obj n.unop).left.property
-    rw [Scheme.size_of_isAffine] at h
-    change Scheme.size (Spec (F.obj n)) < B.cutoff
-    rw [Scheme.size_Spec]
+    have h : AlgebraicGeometry.Scheme.size (VV.obj (Tn.obj n.unop)) < B.cutoff := (Tn.obj n.unop).left.property
+    rw [AlgebraicGeometry.Scheme.size_of_isAffine] at h
+    change AlgebraicGeometry.Scheme.size (Spec (F.obj n)) < B.cutoff
+    rw [AlgebraicGeometry.Scheme.size_Spec]
     exact h
   have hRc : B.Contains (Spec R) := contains_spec_limit B F hFc
   let lam : Γ(W, ⊤) ⟶ R := limit.lift F
@@ -286,7 +287,7 @@ versality: if `x` over a scheme `U` locally of finite type over `S` is versal at
 point `u₀`, it is versal at every finite type point of an open neighbourhood of `u₀`. This is the
 statement of Stacks 0CXU. -/
 theorem isOpenVersality_of_isEffectiveOnSquareZeroTowers [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (hΔ : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS 𝒳)
     (hRS : SatisfiesRSStar B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids)
@@ -294,10 +295,10 @@ theorem isOpenVersality_of_isEffectiveOnSquareZeroTowers [IsLocallyNoetherian S]
     (h4 : IsEffectiveOnSquareZeroTowers B S hS 𝒳.val.p) :
     ∀ (U : Over S), LocallyOfFiniteType U.hom →
       ∀ (x : 𝒳.val.obj) (hx : (𝒳.val.p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
-        IsFiniteTypePoint u₀ →
+        AlgebraicGeometry.IsFiniteTypePoint u₀ →
         IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u₀ x hx →
         ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
-          ∀ u ∈ W.carrier, IsFiniteTypePoint u →
+          ∀ u ∈ W.carrier, AlgebraicGeometry.IsFiniteTypePoint u →
             IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u x hx :=
   isOpenVersality_of_hasLocalRetractions B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids hRS
     (hasLocalRetractions_of_hasRepresentableDiagonal B S hS 𝒳 hΔ
@@ -317,3 +318,4 @@ theorem isOpenVersality_of_isEffectiveOnSquareZeroTowers [IsLocallyNoetherian S]
 end Deformation.Artin
 
 end
+end Stacks

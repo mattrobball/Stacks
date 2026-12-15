@@ -24,6 +24,7 @@ public import StacksFrontier.RingTheory.FormallySmooth.Topological
 public import StacksFrontier.RingTheory.Nagata.CompleteLocalRing
 public import StacksFrontier.RingTheory.IntegralClosure.Pi
 
+namespace Stacks
 open Stacks.DegreePExtensionLevel
 open Stacks.DiscreteValuationRing.EppLevelInduction
 
@@ -42,10 +43,11 @@ see there for the overview and references.
 universe uA uB uC uK uL uM
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 namespace ReducedTensorTower
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 end ReducedTensorTower
 
@@ -202,7 +204,7 @@ private theorem forall_exists_pow_iff_of_finite
   · exact fun hx => exists_algebraMap_eq_of_forall_exists_pow k F E p (fun a => (hF a).mpr)
       fun | 0 => ⟨x, by simp⟩ | n + 1 => hx (n + 1) n.succ_pos
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe uK₁
 
@@ -241,7 +243,7 @@ private lemma ramificationIdx_eq_one_of_surjective
     IsScalarTower.algebraMap_eq A B S, ← Ideal.map_map, hAB, ← hqB,
     Ideal.map_comap_of_surjective _ hB]
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 attribute [local instance]
   IsDiscreteValuationRing.IntegralClosureBaseChange.commRingL₁
   IsDiscreteValuationRing.IntegralClosureBaseChange.commRingA₁
@@ -560,3 +562,5 @@ theorem exists_isWeakSolution_of_tower
 -- `hresidue` has to ascend along a finite extension.
 
 end IsDiscreteValuationRing
+end
+end Stacks

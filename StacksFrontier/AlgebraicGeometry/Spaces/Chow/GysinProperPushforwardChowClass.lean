@@ -91,13 +91,15 @@ finite collection, here the integral closed subspaces of `X'`.
 * [Stacks Project, Tag 0ER3](https://stacks.math.columbia.edu/tag/0ER3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -478,3 +480,4 @@ end GenericPointData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

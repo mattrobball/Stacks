@@ -58,17 +58,19 @@ topology.  That was true when written and is false now.)
 * [Stacks Project, Tag 03DT](https://stacks.math.columbia.edu/tag/03DT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The unit of the associated-module adjunction is an isomorphism at every quasi-coherent
 `𝒪_S`-module, with no hypothesis.**  `AlgebraicGeometry.BigFppfOver.UnitIsoOnQuasicoherent`
@@ -96,3 +98,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

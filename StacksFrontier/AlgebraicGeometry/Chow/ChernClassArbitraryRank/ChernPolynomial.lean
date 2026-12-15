@@ -96,12 +96,12 @@ def commEval : MvPolynomial σ ℤ →+* R :=
 
 /-- The evaluation sends the variable `X i` to `z i`. -/
 @[simp]
-theorem commEval_X (i : σ) : commEval hz (X i) = z i := by
+theorem commEval_X (i : σ) : commEval hz (_root_.MvPolynomial.X i) = z i := by
   simp [commEval]
 
 /-- **Evaluation at a commuting family is the only ring homomorphism with the prescribed values
 on the variables.** -/
-theorem eq_commEval {f : MvPolynomial σ ℤ →+* R} (hf : ∀ i, f (X i) = z i) :
+theorem eq_commEval {f : MvPolynomial σ ℤ →+* R} (hf : ∀ i, f (_root_.MvPolynomial.X i) = z i) :
     f = commEval hz := by
   refine MvPolynomial.ringHom_ext (fun n ↦ ?_) fun i ↦ by rw [hf, commEval_X]
   rw [← RingHom.comp_apply, ← RingHom.comp_apply, RingHom.ext_int (f.comp C)
@@ -128,7 +128,7 @@ theorem commEval_mem {A : ℕ → AddSubgroup R} [SetLike.GradedMonoid A] {w : �
   rw [mem_weightedHomogeneousSubmodule] at hP
   -- a product of powers of variables evaluates into the degree of its weight
   have hprod : ∀ (d : σ →₀ ℕ) (t : Finset σ),
-      commEval hz (∏ i ∈ t, X i ^ d i) ∈ A (∑ i ∈ t, d i * w i) := by
+      commEval hz (∏ i ∈ t, _root_.MvPolynomial.X i ^ d i) ∈ A (∑ i ∈ t, d i * w i) := by
     intro d t
     induction t using Finset.induction_on with
     | empty =>
@@ -301,7 +301,7 @@ theorem rankFunctionClass_const (n : ℤ) :
 /-- The class of `f` only depends on `f`. -/
 theorem rankFunctionClass_congr {f g : ℕ → ℤ} (h : ∀ r, f r = g r) :
     rankFunctionClass C sX E f = rankFunctionClass C sX E g :=
-  congrArg _ (funext h)
+  congrArg _ (_root_.funext h)
 
 /-- The unit `1 ∈ A^0(W)` of `Stacks.Chow.TotalChowClass` is the unit
 `Stacks.Chow.chowCohomologyOne` from which Stacks 0ESW builds the rank: both act as the identity on
@@ -401,7 +401,7 @@ theorem commute_chernVariableOfRank (F : X.Modules) (s : ℕ)
 classes `c_i(ℱ)` of Stacks 0B7H, in the ring of total classes. -/
 def chernPolynomialClassOfRank (F : X.Modules) (s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F s] :
-    ChernPolynomial →+* TotalChowClass C sX :=
+    AlgebraicGeometry.ChernPolynomial →+* TotalChowClass C sX :=
   commEval (commute_chernVariableOfRank C sX F s)
 
 variable (E : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
@@ -424,7 +424,7 @@ theorem commute_chernVariable (o o' : Option ℕ+) :
 
 /-- The value of the variable of degree `w` lies in `A^w(X)`. -/
 theorem chernVariable_mem (o : Option ℕ+) :
-    chernVariable C sX E o ∈ TotalChowClass.homogeneousSubgroup C sX (chernPolynomialWeight o) := by
+    chernVariable C sX E o ∈ TotalChowClass.homogeneousSubgroup C sX (AlgebraicGeometry.chernPolynomialWeight o) := by
   rcases o with _ | i
   · exact isHomogeneous_rankFunctionClass C sX E _
   · exact TotalChowClass.isHomogeneous_homComponent _ _
@@ -443,7 +443,7 @@ homogeneous of degree `p` the class lies in `A^p(X)`
 finite locally free of rank not necessarily constant, at the rank and Chern classes of Tag 0ESW; \
 it lies in A^p(X) for P homogeneous of degree p by \
 Stacks.Chow.chernPolynomialClass_isHomogeneous"]
-def chernPolynomialClass : ChernPolynomial →+* TotalChowClass C sX :=
+def chernPolynomialClass : AlgebraicGeometry.ChernPolynomial →+* TotalChowClass C sX :=
   commEval (commute_chernVariable C sX E)
 
 /-- At the variable `r`, `P(ℰ)` is the rank `r(ℰ)`. -/
@@ -465,8 +465,8 @@ degree `p`: all its components outside `A^p(X)` vanish. -/
 @[stacks 0FA7 "P(E) lies in A^p(X) for P homogeneous of degree p in the graded ring \
 Z[r, c_1, c_2, ...] (r of degree 0, c_i of degree i), for every finite locally free E of rank not \
 necessarily constant"]
-theorem chernPolynomialClass_isHomogeneous {p : ℕ} {P : ChernPolynomial}
-    (hP : P ∈ ChernPolynomial.homogeneousSubmodule p) :
+theorem chernPolynomialClass_isHomogeneous {p : ℕ} {P : AlgebraicGeometry.ChernPolynomial}
+    (hP : P ∈ AlgebraicGeometry.ChernPolynomial.homogeneousSubmodule p) :
     (chernPolynomialClass C sX E P).IsHomogeneous p :=
   commEval_mem (A := TotalChowClass.homogeneousSubgroup C sX) (commute_chernVariable C sX E)
     (chernVariable_mem C sX E) hP
@@ -474,12 +474,12 @@ theorem chernPolynomialClass_isHomogeneous {p : ℕ} {P : ChernPolynomial}
 /-- **The class `P(ℰ) ∈ A^p(X)`** of a homogeneous polynomial `P` of degree `p`, as an element of
 the Chow cohomology group `A^p(X)` of Stacks 0B7E: the degree-`p` component of `P(ℰ)`, which is
 all of it by `Stacks.Chow.chernPolynomialClass_isHomogeneous`. -/
-def chernPolynomialComponent (p : ℕ) (P : ChernPolynomial.homogeneousSubmodule p) :
+def chernPolynomialComponent (p : ℕ) (P : AlgebraicGeometry.ChernPolynomial.homogeneousSubmodule p) :
     chowCohomologyComponent C (gysinSystemOfInvertible C) sX (p : ℤ) :=
   chernPolynomialClass C sX E P p
 
 /-- `P(ℰ)` is its component in `A^p(X)`. -/
-theorem homComponent_chernPolynomialClass (p : ℕ) (P : ChernPolynomial.homogeneousSubmodule p) :
+theorem homComponent_chernPolynomialClass (p : ℕ) (P : AlgebraicGeometry.ChernPolynomial.homogeneousSubmodule p) :
     TotalChowClass.homComponent p (chernPolynomialClass C sX E P) = chernPolynomialClass C sX E P :=
   TotalChowClass.isHomogeneous_iff_homComponent_eq.mp
     (chernPolynomialClass_isHomogeneous C sX E P.property)
@@ -487,7 +487,7 @@ theorem homComponent_chernPolynomialClass (p : ℕ) (P : ChernPolynomial.homogen
 /-- At the variable `c_i`, the class in `A^i(X)` is the Chern class `c_i(ℰ)` of Stacks 0ESW. -/
 theorem chernPolynomialComponent_X_some (i : ℕ+) :
     chernPolynomialComponent C sX E i
-        ⟨MvPolynomial.X (some i), isWeightedHomogeneous_X ℤ chernPolynomialWeight (some i)⟩ =
+        ⟨MvPolynomial.X (some i), isWeightedHomogeneous_X ℤ AlgebraicGeometry.chernPolynomialWeight (some i)⟩ =
       SectionZeroScheme.chernClassOfLocallyFree E C sX i := by
   rw [chernPolynomialComponent, chernPolynomialClass_X_some, TotalChowClass.homComponent_apply,
     ite_eq_left rfl]
@@ -499,7 +499,7 @@ theorem chernPolynomialComponent_X_none
     (hgysin : ∀ r : ℕ, IdentityCapRule.TransportGysinNaturality C ((rankLocus E r).ι ≫ sX) 0
       (identityCapRuleZero C ((rankLocus E r).ι ≫ sX)) (gysinSystemOfInvertible C)) :
     chernPolynomialComponent C sX E 0
-        ⟨MvPolynomial.X none, isWeightedHomogeneous_X ℤ chernPolynomialWeight none⟩ =
+        ⟨MvPolynomial.X none, isWeightedHomogeneous_X ℤ AlgebraicGeometry.chernPolynomialWeight none⟩ =
       rankBivariantClass C (gysinSystemOfInvertible C) sX E
         (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
         (gysinSystemOfInvertible_isNaturalUnderOpensRestriction C)
@@ -519,7 +519,7 @@ of Tag 0B7H"]
 theorem res_chernPolynomialClass_of_rank {Y' : Scheme.{u}} {sY' : Y' ⟶ C.S}
     [LocallyOfFiniteType sY'] (h : Y' ⟶ X) [LocallyOfFiniteType h] (hs : h ≫ sX = sY') (s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback h).obj E) s] (P : ChernPolynomial) :
+      ((Scheme.Modules.pullback h).obj E) s] (P : AlgebraicGeometry.ChernPolynomial) :
     TotalChowClass.res h hs (chernPolynomialClass C sX E P) =
       chernPolynomialClassOfRank C sY' ((Scheme.Modules.pullback h).obj E) s P := by
   rw [chernPolynomialClass, map_commEval]
@@ -534,7 +534,7 @@ theorem res_chernPolynomialClass_of_rank {Y' : Scheme.{u}} {sY' : Y' ⟶ C.S}
 Stacks 0B7H.** -/
 theorem chernPolynomialClass_eq_ofRank (s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E s]
-    (P : ChernPolynomial) :
+    (P : AlgebraicGeometry.ChernPolynomial) :
     chernPolynomialClass C sX E P = chernPolynomialClassOfRank C sX E s P := by
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (𝟙 X)).obj E) s :=

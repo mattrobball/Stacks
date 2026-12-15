@@ -208,7 +208,7 @@ coherent.** It is quasi-coherent and of finite type, which on a locally Noetheri
 coherence, [Stacks, Tag 01XZ]. -/
 theorem isCoherent_spanRestrictModule [IsLocallyNoetherian X] (F : X.Modules)
     [F.IsQuasicoherent] {A : Set Γ(F, ⊤)} (hA : A.Finite) :
-    _root_.SheafOfModules.IsCoherent (spanRestrictModule F A) :=
+    Root.SheafOfModules.IsCoherent (spanRestrictModule F A) :=
   have := isQuasicoherent_spanRestrictModule F A
   have := isFiniteType_spanRestrictModule F hA
   Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent'_of_isQuasicoherent_of_isFiniteType _

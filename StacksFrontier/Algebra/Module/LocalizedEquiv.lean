@@ -20,9 +20,11 @@ At `S := p.primeCompl` this is the localization at the prime `p`, since
 the localized module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Module
+open scoped _root_.Module
 
 /-- At any submonoid `S` of the scalars, a linear equivalence `M ≃ₗ[R] N` induces a linear
 equivalence `LocalizedModule S M ≃ₗ[Localization S] LocalizedModule S N`, the base change of `e`
@@ -41,3 +43,4 @@ def localizedEquiv {R : Type*} [CommRing R] {M N : Type*}
 end Module
 
 end
+end Stacks

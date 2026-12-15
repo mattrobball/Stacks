@@ -49,6 +49,7 @@ not part of that tag's statement.
 * [Stacks Project, Tag 0FJA](https://stacks.math.columbia.edu/tag/0FJA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace ProjectiveDeterminant
@@ -188,3 +189,4 @@ theorem rankIdempotent_smul_eq_zero_of_mem_exteriorPower [Module.Finite R M]
 end ProjectiveDeterminant
 
 end
+end Stacks

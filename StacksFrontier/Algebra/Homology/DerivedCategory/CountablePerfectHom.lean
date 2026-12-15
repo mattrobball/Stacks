@@ -96,7 +96,7 @@ theorem countable_hom_of_isPerfect {P : DerivedCategory (ModuleCat.{u} R)}
     have : Countable (K.X i ⟶ (_root_.DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj N) :=
       Function.Injective.countable (f := fun g => g.hom) fun g g' h => ModuleCat.hom_ext h
     exact Function.Injective.countable
-      (_root_.DerivedCategory.homologyFromSingleAddEquiv (K.X i) N i).injective
+      (DerivedCategory.homologyFromSingleAddEquiv (K.X i) N i).injective
 
 /-- A finite module over a countable ring is countable. -/
 theorem countable_of_finite_of_countable_ring {R : Type*} [Ring R] [Countable R] (M : Type*)

@@ -59,17 +59,19 @@ generalizations is what makes `G(U)_e` of finite length: every prime of its supp
 * [Stacks Project, Tag 0A4Y](https://stacks.math.columbia.edu/tag/0A4Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The map from the points of the scheme of an étale chart to the points of the space is
 continuous. -/
@@ -91,7 +93,7 @@ generalization of `η`. Then at a geometric point `ȳ` over `η`
 `length_ȳ(g_*G) = ∑_{z ∈ g⁻¹(η)} length_z(G) · [κ(z) : κ(η)]`. -/
 theorem geometricLength_modulePushforward_toNat_eq_finsum {Z Y : AlgebraicSpaces B S hS}
     (hZdec : IsDecentSpace B S hS Z.obj) (hYdec : IsDecentSpace B S hS Y.obj)
-    (hYLN : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hYLN : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (g : Z ⟶ Y) (hg : IsProper B S hS g.hom)
     (G : Modules.{u, u} B S hS Z.obj Z.property) [IsCoherent B S hS Z.obj Z.property G]
     (η : points B S hS Y.obj)
@@ -107,8 +109,8 @@ theorem geometricLength_modulePushforward_toNat_eq_finsum {Z Y : AlgebraicSpaces
   classical
   obtain ⟨d, e, hd, hVaff, hUaff, hfinite, he, huniq, hmono⟩ :=
     exists_finite_affine_chartDiagram B S hS hZdec hYdec g hg η hfin
-  have : G.IsQuasicoherentOnSite := inferInstance
-  have hM : ((modulePushforward B S hS g).obj G).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite G) := inferInstance
+  have hM : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS g).obj G)) :=
     isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS g hg.2.1.2
       (isQuasiSeparated_of_isSeparated B S hS hg.1) G inferInstance
   -- the rings and the module
@@ -139,9 +141,9 @@ theorem geometricLength_modulePushforward_toNat_eq_finsum {Z Y : AlgebraicSpaces
         p.primeCompl (Localization.AtPrime p)).length_eq
   -- step 3: the length of the localized sections as a sum over the primes of `B` above `p`
   have : _root_.AlgebraicGeometry.IsFinite r := hfinite
-  have : IsAffine (chartScheme d.V) := hVaff
-  have : IsAffine (chartScheme d.U) := hUaff
-  have : Module.Finite A Bₗ := (Scheme.Hom.finite_appTop r : φ.Finite)
+  have : AlgebraicGeometry.IsAffine (chartScheme d.V) := hVaff
+  have : AlgebraicGeometry.IsAffine (chartScheme d.U) := hUaff
+  have : Module.Finite A Bₗ := (AlgebraicGeometry.Scheme.Hom.finite_appTop r : φ.Finite)
   have : IsNoetherianRing A := isNoetherianRing_chartRing_of_isAffine (hX := Y.property) hYLN hVaff
   have : Module.Finite Bₗ N :=
     moduleFinite_sections_of_isCoherent B S hS Z.obj Z.property G inferInstance hUaff
@@ -236,3 +238,4 @@ theorem geometricLength_modulePushforward_toNat_eq_finsum {Z Y : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

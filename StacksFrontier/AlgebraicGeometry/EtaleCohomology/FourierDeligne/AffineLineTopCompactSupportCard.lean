@@ -45,8 +45,8 @@ attribute [local instance] HasDerivedCategory.standard
 
 section ShortExact
 
-variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] [Finite k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+variable (Λ : Type) [_root_.Ring Λ] {k : Type u} [Field k] [Finite k] {X : Scheme.{u}}
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- **`#H²_c` is multiplicative on a short exact sequence `0 → G₁ → G₂ → G₃ → 0` of sheaves** with
@@ -87,7 +87,7 @@ section ZMod
 
 /-- The constant sheaf functor on `𝔸¹_k` preserves finite colimits. -/
 private theorem preservesFiniteColimits_affineLineConstantSheaf (k : Type u) [Field k]
-    (Λ : Type) [Ring Λ] : PreservesFiniteColimits (affineLineConstantSheaf k Λ) :=
+    (Λ : Type) [_root_.Ring Λ] : PreservesFiniteColimits (affineLineConstantSheaf k Λ) :=
   have := (constantSheafAdj (Spec (.of k[X])).smallEtaleTopology (ModuleCat.{u + 1} Λ)
     (isTerminalEtaleMkId (Spec (.of k[X])))).leftAdjoint_preservesColimits
   inferInstance
@@ -95,7 +95,7 @@ private theorem preservesFiniteColimits_affineLineConstantSheaf (k : Type u) [Fi
 /-- `#H²_c(𝔸¹_k̄, M) = #M` for a subsingleton module `M`: both sets are singletons. -/
 private theorem natCard_compactSupportSheafCohomology_two_affineLine_of_subsingleton
     (k : Type u) [Field k] {Λ : Type} [CommRing Λ] (kbar : Type u) [Field kbar]
-    [Algebra k kbar] (j : CompactificationOf (Over.mk (affineLineStructureMap k)))
+    [Algebra k kbar] (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k)))
     (M : ModuleCat.{u + 1} Λ) [Subsingleton M] :
     Nat.card ((compactSupportSheafCohomology Λ (affineLineStructureMap k) j kbar 2).obj
       ((affineLineConstantSheaf k Λ).obj M)) = Nat.card M := by
@@ -112,7 +112,7 @@ variable (k : Type u) [Field k] [Finite k] (kbar : Type u) [Field kbar] [Algebra
 /-- **`#H²_c(𝔸¹_k̄, M) = #M` for a finite `ℤ/ℓ`-module `M`**, `ℓ` invertible in `k̄`: by induction
 on `#M`, a nonzero `M` being an extension of a smaller module by a line. -/
 theorem natCard_compactSupportSheafCohomology_two_constantSheaf_affineLine_zmod
-    (hℓ : IsUnit (ℓ : kbar)) (j : CompactificationOf (Over.mk (affineLineStructureMap k)))
+    (hℓ : IsUnit (ℓ : kbar)) (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k)))
     (M : ModuleCat.{u + 1} (ZMod ℓ)) [Finite M] :
     Nat.card ((compactSupportSheafCohomology (ZMod ℓ) (affineLineStructureMap k) j kbar 2).obj
       ((affineLineConstantSheaf k (ZMod ℓ)).obj M)) = Nat.card M := by
@@ -183,7 +183,7 @@ omit [Fintype k] in
 `k̄`: restriction of scalars to `ℤ/ℓ`. -/
 theorem natCard_compactSupportSheafCohomology_two_constantSheaf_affineLine_of_prime [Finite k]
     (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : kbar))
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k)))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k)))
     (M : ModuleCat.{u + 1} Λ) [Finite M] (hM : ∀ v : M, ℓ • v = 0) :
     Nat.card ((compactSupportSheafCohomology Λ (affineLineStructureMap k) j kbar 2).obj
       ((affineLineConstantSheaf k Λ).obj M)) = Nat.card M := by
@@ -198,7 +198,7 @@ include kbar in
 /-- **`#H²_c(𝔸¹_k̄, M) = #M`** for every finite `Λ`-module `M`, `#k` invertible in `Λ`: by
 induction on `#M`, through `0 → pM → M → M/pM → 0` for a prime `p ∣ #M`. -/
 theorem natCard_compactSupportSheafCohomology_two_constantSheaf_affineLine
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk (affineLineStructureMap k)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k)))
     (M : ModuleCat.{u + 1} Λ) [Finite M] :
     Nat.card ((compactSupportSheafCohomology Λ (affineLineStructureMap k) j kbar 2).obj
       ((affineLineConstantSheaf k Λ).obj M)) = Nat.card M := by

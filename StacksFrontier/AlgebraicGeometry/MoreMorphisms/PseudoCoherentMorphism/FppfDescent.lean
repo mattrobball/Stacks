@@ -36,13 +36,15 @@ finite locally free morphisms, Tag 05WN, is used inside the first input rather t
 * [The Stacks Project, Lemma 35.35.1 (05WN)](https://stacks.math.columbia.edu/tag/05WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0699.** Pseudo-coherence of morphisms of schemes is local on the source for the
 fppf topology: a morphism is pseudo-coherent exactly when its composites with the members of an
@@ -54,8 +56,8 @@ morphism, with that descent discharged by
 `AlgebraicGeometry.pseudoCoherent_of_comp_surjective_finiteLocallyFree`. -/
 @[stacks 0699]
 instance PseudoCoherent.isLocalAtSource_fppfPrecoverage :
-    MorphismProperty.IsLocalAtSource (@PseudoCoherent.{u} : MorphismProperty Scheme.{u})
-      Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtSource (@PseudoCoherent.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fppfPrecoverage :=
   pseudoCoherent_isLocalAtSource_fppf_of_finiteLocallyFree_descent
     fun h f hsurj hh hcomp =>
       pseudoCoherent_of_comp_surjective_finiteLocallyFree h f hsurj hh hcomp
@@ -63,3 +65,4 @@ instance PseudoCoherent.isLocalAtSource_fppfPrecoverage :
 end AlgebraicGeometry
 
 end
+end Stacks

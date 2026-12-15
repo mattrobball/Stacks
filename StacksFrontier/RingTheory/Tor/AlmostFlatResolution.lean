@@ -47,6 +47,7 @@ the long exact sequence is the homology sequence of the short exact sequence of 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open CategoryTheory.MonoidalCategory CategoryTheory.Limits
 
@@ -288,3 +289,4 @@ theorem mem_annihilator_tor_of_shift (S : ShortComplex (ModuleCat.{u} A)) (hS : 
     exists_tor_map_eq_of_torDelta_eq_zero S hS M k (v • x) (by
       rw [map_smul]
       exact Module.mem_annihilator.mp (hv k (by omega)) _)
+end Stacks

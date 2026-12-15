@@ -38,26 +38,28 @@ Noetherian hypotheses in order to use it.
 * [Stacks Project, Tag 0BGL](https://stacks.math.columbia.edu/tag/0BGL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0BGL.** A finite sequence starting at the normalization of `Y` and
 continuing through normalized blowups at closed points. The indexed morphism is the composite
 map from the current scheme down to `Y`, and properness is required at every stage. -/
-inductive NormalizedBlowUpChain (Y : Scheme.{u})
+inductive NormalizedBlowUpChain (Y : AlgebraicGeometry.Scheme.{u})
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite) :
-    (X : Scheme.{u}) → (X ⟶ Y) → Prop where
-  | normalization (hproper : IsProper (Scheme.normalization Y hY)) :
+    (X : AlgebraicGeometry.Scheme.{u}) → (X ⟶ Y) → Prop where
+  | normalization (hproper : AlgebraicGeometry.IsProper (Scheme.normalization Y hY)) :
       NormalizedBlowUpChain Y hY (Scheme.normalizationScheme Y hY) (Scheme.normalization Y hY)
-  | blowUp {X : Scheme.{u}} {f : X ⟶ Y} (previous : NormalizedBlowUpChain Y hY X f)
+  | blowUp {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} (previous : NormalizedBlowUpChain Y hY X f)
       (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
       (x : X) (hx : IsClosed ({x} : Set X))
-      (hproper : IsProper (Stacks.Blowup.normalizedBlowUp X hX x hx ≫ f)) :
+      (hproper : AlgebraicGeometry.IsProper (Stacks.Blowup.normalizedBlowUp X hX x hx ≫ f)) :
       NormalizedBlowUpChain Y hY (Stacks.Blowup.normalizedBlowUpScheme X hX x hx)
         (Stacks.Blowup.normalizedBlowUp X hX x hx ≫ f)
 
@@ -65,10 +67,11 @@ inductive NormalizedBlowUpChain (Y : Scheme.{u})
 blowups* if its normalization can be followed by finitely many normalized blowups at closed
 points, all proper over the scheme, so as to obtain a regular scheme. -/
 @[stacks 0BGL]
-abbrev HasResolutionByNormalizedBlowUps (Y : Scheme.{u}) : Prop :=
+abbrev HasResolutionByNormalizedBlowUps (Y : AlgebraicGeometry.Scheme.{u}) : Prop :=
   ∃ hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite,
-    ∃ (X : Scheme.{u}) (f : X ⟶ Y), NormalizedBlowUpChain Y hY X f ∧ IsRegular X
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y), NormalizedBlowUpChain Y hY X f ∧ IsRegular X
 
 end AlgebraicGeometry
 
 end
+end Stacks

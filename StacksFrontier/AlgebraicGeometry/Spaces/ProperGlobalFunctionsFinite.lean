@@ -37,13 +37,15 @@ tag are in `StacksFrontier.AlgebraicGeometry.Spaces.ProperGlobalFunctionsGeometr
 * [Stacks Project, Tag 08AS](https://stacks.math.columbia.edu/tag/08AS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Tag 0DMY -/
 
@@ -57,9 +59,9 @@ section Field
 
 attribute [local instance] pointTopology
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hS X)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hS X)
     (f : X ⟶ yoneda.obj (baseObject k B hS))
 
 include hX
@@ -67,8 +69,8 @@ include hX
 /-- Part (1) of Tag 0DMY for a proper algebraic space over a field, with the structure morphism
 given as an arbitrary morphism `f` to the terminal object. -/
 private theorem moduleFinite_globalFunctions_of_isProper_field
-    (hf : IsProper B (Spec (.of k)) hS f) :
-    Module.Finite k (globalFunctions B (Spec (.of k)) hS X) :=
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f) :
+    Module.Finite k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X) :=
   moduleFinite_globalFunctions_of_isProper k ⟨X, hX⟩
     (by rwa [(isTerminal_yoneda_obj_base B _ hS).hom_ext f
         ((isTerminal_yoneda_obj_base B _ hS).from X)] at hf)
@@ -79,10 +81,10 @@ it is a finite dimensional `k`-algebra by part (1) of Tag 0DMY,
 being the morphism to the terminal object), hence Artinian as a module over `k`, hence over
 itself. -/
 theorem isArtinianRing_globalFunctions_of_isProper_of_field
-    (hf : IsProper B (Spec (.of k)) hS f) :
-    IsArtinianRing (globalFunctions B (Spec (.of k)) hS X) :=
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f) :
+    IsArtinianRing (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X) :=
   have := moduleFinite_globalFunctions_of_isProper_field k B hS X hX f hf
-  IsArtinianRing.of_finite k (globalFunctions B (Spec (.of k)) hS X)
+  IsArtinianRing.of_finite k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X)
 
 /-- **Stacks 0DMY, part (2).**  The global regular functions `A` of a proper algebraic space over
 a field `k` split as the product, over the connected components of the point space `|X|`, of the
@@ -99,7 +101,7 @@ Quasi-compactness and local Noetherianity of `X` come from properness (Tags 04ZL
 @[stacks 0DMY "part (2): A is the product, over the connected components of |X|, of Artinian \
 local k-algebras, the splitting being restriction to the components"]
 theorem nonempty_componentwiseArtinianFactorization_of_isProper_of_field
-    (hf : IsProper B (Spec (.of k)) hS f) :
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f) :
     Nonempty (ComponentwiseArtinianFactorization k B hS X) :=
   nonempty_componentwiseArtinianFactorization_of_isQuasiCompactSpace k B hS X hX
     (isQuasiCompactSpace_of_isProper_baseObject k B hS X hX f hf)
@@ -115,18 +117,18 @@ The global functions are finite dimensional by part (1), the factorization makes
 the factors `k`-linearly isomorphic to them, and projection onto a factor is a surjective
 `k`-linear map. -/
 @[stacks 0DMY "part (3): the factors are finite over the base field"]
-theorem moduleFinite_componentFunctions_of_isProper (hf : IsProper B (Spec (.of k)) hS f)
+theorem moduleFinite_componentFunctions_of_isProper (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f)
     (fac : ComponentwiseArtinianFactorization k B hS X)
-    (c : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-    @Module.Finite k (componentFunctions B (Spec (.of k)) hS X c) _ _
-      (@Algebra.toModule k (componentFunctions B (Spec (.of k)) hS X c) _ _
+    (c : _root_.ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :
+    @Module.Finite k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) _ _
+      (@Algebra.toModule k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) _ _
         (fac.factorAlgebra c)) := by
-  let (d : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-      Algebra k (componentFunctions B (Spec (.of k)) hS X d) := fac.factorAlgebra d
+  let (d : _root_.ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :
+      Algebra k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X d) := fac.factorAlgebra d
   have := moduleFinite_globalFunctions_of_isProper_field k B hS X hX f hf
   have : Module.Finite k
-      (∀ d : ConnectedComponents (points B (Spec (.of k)) hS X),
-        componentFunctions B (Spec (.of k)) hS X d) :=
+      (∀ d : _root_.ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X),
+        componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X d) :=
     Module.Finite.of_surjective fac.equivalence.toAlgHom.toLinearMap fac.equivalence.surjective
   exact Module.Finite.of_surjective (LinearMap.proj c) (LinearMap.proj_surjective c)
 
@@ -138,14 +140,14 @@ Artinian local) which is finite dimensional over `k`
 (`AlgebraicGeometry.Space.moduleFinite_componentFunctions_of_isProper`). -/
 @[stacks 0DMY "part (3)"]
 theorem exists_componentwiseArtinianFactorization_isField_finite_of_isProper
-    (hf : IsProper B (Spec (.of k)) hS f)
-    (hred : HasEtaleLocalProperty B (Spec (.of k)) hS X
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T)) :
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f)
+    (hred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hS X
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T)) :
     ∃ fac : ComponentwiseArtinianFactorization k B hS X,
-      ∀ c : ConnectedComponents (points B (Spec (.of k)) hS X),
-        IsField (componentFunctions B (Spec (.of k)) hS X c) ∧
-          @Module.Finite k (componentFunctions B (Spec (.of k)) hS X c) _ _
-            (@Algebra.toModule k (componentFunctions B (Spec (.of k)) hS X c) _ _
+      ∀ c : _root_.ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X),
+        IsField (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) ∧
+          @Module.Finite k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) _ _
+            (@Algebra.toModule k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) _ _
               (fac.factorAlgebra c)) :=
   let fac := (nonempty_componentwiseArtinianFactorization_of_isProper_of_field k B hS X hX f
     hf).some
@@ -157,3 +159,4 @@ end Field
 end AlgebraicGeometry.Space
 
 end
+end Stacks

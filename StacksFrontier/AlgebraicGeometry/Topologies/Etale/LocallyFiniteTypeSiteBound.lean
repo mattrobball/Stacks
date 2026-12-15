@@ -58,13 +58,15 @@ which the source deduces from Gabber's theorem on cohomological dimension, is a 
 * [Stacks Project, Tag 02JU](https://stacks.math.columbia.edu/tag/02JU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- An element of `WithBot ℕ∞` which is nonnegative and finite is a natural number. -/
 private lemma exists_natCast_of_nonneg_of_ne_top {a : WithBot ℕ∞} (h0 : 0 ≤ a) (ht : a ≠ ⊤) :
@@ -98,10 +100,10 @@ private lemma ringKrullDim_stalk_le {X : Scheme.{u}} (x : X) :
 theorem Hom.exists_natCast_eq_etaleCohomologyBound {X S : Scheme.{u}} (f : X ⟶ S)
     [IsLocallyNoetherian S] [LocallyOfFiniteType f] [CompactSpace X] [Nonempty S]
     (hS : topologicalKrullDim S ≠ ⊤) :
-    ∃ d : ℕ, f.etaleCohomologyBound = d := by
+    ∃ d : ℕ, (etaleCohomologyBound f) = d := by
   classical
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   -- the dimension of `S` is a natural number `N`
   obtain ⟨N, hN⟩ : ∃ N : ℕ, topologicalKrullDim S = N := by
     obtain ⟨s⟩ := ‹Nonempty S›
@@ -211,14 +213,15 @@ Stacks 0DC6 and `V` a quasi-compact scheme locally of finite type over `S`, the 
 theorem exists_natCast_eq_etaleCohomologyBound {S : Scheme.{u}}
     (hS : IsUnboundedDescentEtaleBase S) (V : LocallyFiniteTypeEtale S)
     (hV : LocallyFiniteTypeEtale.IsQuasiCompact V) :
-    ∃ d : ℕ, V.obj.hom.etaleCohomologyBound = d := by
+    ∃ d : ℕ, (Hom.etaleCohomologyBound V.obj.hom) = d := by
   obtain ⟨h1, h2, h3⟩ := hS.isLocallyNoetherian_and_nonempty_and_ne_top
   have : LocallyOfFiniteType V.obj.hom := V.property
   have : CompactSpace V.obj.left := hV
-  exact V.obj.hom.exists_natCast_eq_etaleCohomologyBound h3
+  exact (Hom.exists_natCast_eq_etaleCohomologyBound V.obj.hom h3)
 
 end IsUnboundedDescentEtaleBase
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

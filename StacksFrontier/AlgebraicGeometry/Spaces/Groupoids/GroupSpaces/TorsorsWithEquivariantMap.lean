@@ -73,9 +73,10 @@ the category of fppf `G`-torsors is, and it is a stack in groupoids for the fppf
 * [Stacks Project, Tag 0CQJ](https://stacks.math.columbia.edu/tag/0CQJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory MonObj
 
 universe u w
@@ -278,7 +279,7 @@ instance instModObj (T : TorsorObj hB G) : ModObj T.group T.total := T.action
 
 /-- The underlying presheaf of `G_U` is the fibre product of `G` and `U` over `B`. -/
 theorem group_left (T : TorsorObj hB G) :
-    T.group.left = pullback G.obj.X.hom T.b := rfl
+    T.group.left = Limits.pullback G.obj.X.hom T.b := rfl
 
 /-- The structure morphism of `G_U` is the projection to `U`. -/
 theorem group_hom (T : TorsorObj hB G) :
@@ -289,7 +290,7 @@ end TorsorObj
 /-- The canonical morphism `G_U ⟶ G_{U'}` induced by a morphism `f : U ⟶ U'` over `B`. -/
 def groupBaseChange {T T' : TorsorObj hB G} (f : T.U ⟶ T'.U)
     (hf : yoneda.map f ≫ T'.b = T.b) :
-    pullback G.obj.X.hom T.b ⟶ pullback G.obj.X.hom T'.b :=
+    Limits.pullback G.obj.X.hom T.b ⟶ Limits.pullback G.obj.X.hom T'.b :=
   pullback.map _ _ _ _ (𝟙 G.obj.X.left) (yoneda.map f) (𝟙 B) (by simp) (by simp [hf])
 
 /-- The base change morphism `G_U ⟶ G_{U'}` commutes with the projections to `G`. -/
@@ -313,8 +314,8 @@ morphism `f : U ⟶ U'` over `B` and a morphism `g : P ⟶ P'` over `f`. -/
 def actionBaseChange {T T' : TorsorObj hB G} (f : T.U ⟶ T'.U)
     (hf : yoneda.map f ≫ T'.b = T.b) (g : T.total.left ⟶ T'.total.left)
     (hg : T.total.hom ≫ yoneda.map f = g ≫ T'.total.hom) :
-    pullback (pullback.snd G.obj.X.hom T.b) T.total.hom ⟶
-      pullback (pullback.snd G.obj.X.hom T'.b) T'.total.hom :=
+    Limits.pullback (pullback.snd G.obj.X.hom T.b) T.total.hom ⟶
+      Limits.pullback (pullback.snd G.obj.X.hom T'.b) T'.total.hom :=
   pullback.map _ _ _ _ (groupBaseChange f hf) g (yoneda.map f)
     (groupBaseChange_snd f hf).symm hg
 
@@ -344,7 +345,7 @@ theorem actionBaseChange_snd {T T' : TorsorObj hB G} (f : T.U ⟶ T'.U)
 @[simp]
 theorem groupBaseChange_id (T : TorsorObj hB G)
     (hf : yoneda.map (𝟙 T.U) ≫ T.b = T.b) :
-    groupBaseChange (𝟙 T.U) hf = 𝟙 (pullback G.obj.X.hom T.b) := by
+    groupBaseChange (𝟙 T.U) hf = 𝟙 (Limits.pullback G.obj.X.hom T.b) := by
   apply pullback.hom_ext <;> simp
 
 /-- The base change morphism `G_U ×_U P ⟶ G_U ×_U P` induced by identities is the identity. -/
@@ -465,7 +466,7 @@ variable (X : Over B)
 `φ : P ⟶ X` lying over `b`. -/
 def actionComparison (T : TorsorObj hB G) (φ : T.total.left ⟶ X.left)
     (hφ : φ ≫ X.hom = T.total.hom ≫ T.b) :
-    pullback (pullback.snd G.obj.X.hom T.b) T.total.hom ⟶ pullback G.obj.X.hom X.hom :=
+    Limits.pullback (pullback.snd G.obj.X.hom T.b) T.total.hom ⟶ Limits.pullback G.obj.X.hom X.hom :=
   pullback.lift
     (pullback.fst (pullback.snd G.obj.X.hom T.b) T.total.hom ≫
       pullback.fst G.obj.X.hom T.b)
@@ -687,8 +688,8 @@ def restrictHom (C : TorsorWithMap hB G X) (T : TorsorObj hB G)
 /-- The projection of `[[X/G]]` is fibred in groupoids whenever the projection from the
 category of fppf `G`-torsors is. -/
 theorem projection_isFiberedInGroupoids
-    (hqfib : (torsorProjection hB G).IsFiberedInGroupoids) :
-    (projection hB G X).IsFiberedInGroupoids := by
+    (hqfib : (CategoryTheory.Functor.IsFiberedInGroupoids (torsorProjection hB G))) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids (projection hB G X)) := by
   constructor
   · intro V U f C hC
     obtain ⟨T, m, hm⟩ := hqfib.exists_lift f C.toTorsorObj hC
@@ -774,11 +775,11 @@ as soon as the projection `AlgebraicGeometry.Space.torsorProjection` from the ca
 `G`-torsors is fibred in groupoids and is a stack. -/
 theorem projection_isStackInGroupoids
     (hX : IsAlgebraicSpace 𝒞 S hS X.left)
-    (hqfib : (torsorProjection hB G).IsFiberedInGroupoids)
-    (hqst : (torsorProjection hB G).IsStack (BigFppfOver.topology 𝒞 S hS)) :
-    Functor.IsStackInGroupoids.{w} (projection hB G X) (BigFppfOver.topology 𝒞 S hS) := by
+    (hqfib : (CategoryTheory.Functor.IsFiberedInGroupoids (torsorProjection hB G)))
+    (hqst : (CategoryTheory.Functor.IsStack (torsorProjection hB G) (BigFppfOver.topology 𝒞 S hS))) :
+    CategoryTheory.Functor.IsStackInGroupoids.{w} (projection hB G X) (BigFppfOver.topology 𝒞 S hS) := by
   have hp := projection_isFiberedInGroupoids X hqfib
-  refine (Functor.isStack_of_faithful_of_isSheaf hp hqfib rfl hqst
+  refine (CategoryTheory.Functor.isStack_of_faithful_of_isSheaf hp hqfib rfl hqst
     (fun U => inferInstance) ?_ ?_).isStackInGroupoids hp
   · intro y V h R hR x x' f f' hlf hlf' hloc
     classical
@@ -997,20 +998,20 @@ fppf topology. -/
 fppf topology"]
 theorem projection_isStackInGroupoids_unconditional
     (hX : IsAlgebraicSpace 𝒞 S hS X.left) :
-    Functor.IsStackInGroupoids.{w} (projection hB G X) (BigFppfOver.topology 𝒞 S hS) := by
+    CategoryTheory.Functor.IsStackInGroupoids.{w} (projection hB G X) (BigFppfOver.topology 𝒞 S hS) := by
   have hfib₀ := FppfTorsors.projection_isFiberedInGroupoids (hB := hB) (G := G)
   let : (FppfTorsors.projection hB G).IsFibered := hfib₀.isFibered
-  have hst₀ : (FppfTorsors.projection hB G).IsStack (BigFppfOver.topology 𝒞 S hS) :=
+  have hst₀ : (CategoryTheory.Functor.IsStack (FppfTorsors.projection hB G) (BigFppfOver.topology 𝒞 S hS)) :=
     { isFibered := inferInstance
       isMorSheaf :=
-        Functor.isMorSheaf_of_isomIsSheaf hfib₀
+        CategoryTheory.Functor.isMorSheaf_of_isomIsSheaf hfib₀
           (fun {_U} a b ha hb {_K} V g hg Vij pr₁ pr₂ hVij ar br arij brij =>
             FppfTorsors.projection_isomIsSheaf a b ha hb V g hg Vij pr₁ pr₂ hVij ar br arij brij)
       hasEffectiveDescent :=
         FppfTorsors.hasEffectiveDescent_projection_of_bootstrap hB G
           (isBootstrapAlgebraicSpaceAlongFlatSurjection 𝒞 S hS)
           (SheafTorsors.projection_hasEffectiveDescent G.obj hB.isSheaf G.property.isSheaf) }
-  let e : BasedCategory.Equivalence (BasedCategory.ofFunctor (FppfTorsors.projection hB G))
+  let e : CategoryTheory.BasedCategory.Equivalence (BasedCategory.ofFunctor (FppfTorsors.projection hB G))
       (BasedCategory.ofFunctor (torsorProjection hB G)) :=
     { functor :=
         { toFunctor :=
@@ -1166,3 +1167,4 @@ end Torsors
 end AlgebraicGeometry.Space
 
 end
+end Stacks

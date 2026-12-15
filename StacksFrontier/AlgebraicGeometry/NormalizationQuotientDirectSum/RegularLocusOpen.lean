@@ -74,7 +74,7 @@ public theorem isJ0_of_isRegularRing (R : Type u) [CommRing R] [IsRegularRing R]
 
 Alias of `_root_.isJ2_of_isNagataRing_of_krullDimLE_one`. -/
 public alias isJ2_of_isNagataRing_of_krullDimLE_one :=
-  _root_.isJ2_of_isNagataRing_of_krullDimLE_one
+  Stacks.isJ2_of_isNagataRing_of_krullDimLE_one
 
 /-! ### From the ring-theoretic regular locus to the scheme-theoretic one -/
 
@@ -145,7 +145,7 @@ public theorem isOpen_regularLocus (X : Scheme.{u}) (hX : IsNagataScheme X)
 
 /-- Every generic point of a reduced scheme is a regular point. -/
 @[ega "IV 6.13.4" "partial"]
-public theorem mem_regularLocus_of_mem_genericPoints (X : Scheme.{u}) [IsReduced X]
+public theorem mem_regularLocus_of_mem_genericPoints (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (x : X) (hx : x ∈ genericPoints X) : x ∈ regularLocus X := by
   change IsRegularLocalRing (X.presheaf.stalk x)
   let _ : Field (X.presheaf.stalk x) :=
@@ -153,7 +153,7 @@ public theorem mem_regularLocus_of_mem_genericPoints (X : Scheme.{u}) [IsReduced
   infer_instance
 
 /-- Every singular point of a reduced scheme of dimension at most one is a closed point. -/
-public theorem isClosed_singleton_of_not_mem_regularLocus (X : Scheme.{u}) [IsReduced X]
+public theorem isClosed_singleton_of_not_mem_regularLocus (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X ≤ 1) (x : X) (hx : x ∉ regularLocus X) :
     IsClosed ({x} : Set X) := by
   let cl (z : X) : IrreducibleCloseds X :=
@@ -189,7 +189,7 @@ public theorem isClosed_singleton_of_not_mem_regularLocus (X : Scheme.{u}) [IsRe
 
 /-- An affine open of a reduced one-dimensional Nagata scheme contains only finitely many
 singular points. -/
-public theorem finite_singularLocus_inter_affineOpen (X : Scheme.{u}) [IsReduced X]
+public theorem finite_singularLocus_inter_affineOpen (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1)
     (V : X.Opens) (hV : IsAffineOpen V) :
     ((Subtype.val : V → X) ⁻¹' (regularLocus X)ᶜ).Finite := by
@@ -220,7 +220,7 @@ public theorem finite_singularLocus_inter_affineOpen (X : Scheme.{u}) [IsReduced
   exact hFfin.sUnion hFfinite
 
 /-- **The singular locus of a reduced one-dimensional Nagata scheme is discrete.** -/
-public theorem discreteTopology_singularLocus (X : Scheme.{u}) [IsReduced X]
+public theorem discreteTopology_singularLocus (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1) :
     DiscreteTopology (singularLocus X) := by
   classical

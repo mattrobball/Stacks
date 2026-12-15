@@ -31,9 +31,10 @@ derived functors of `M ↦ M_G` on finite modules.
   `AlgebraicGeometry.isUniversal_geometricGroupHomology`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
   Stacks.Frobenius Stacks.ContinuousCohomology
 
 universe u
@@ -50,11 +51,12 @@ local instance (priority := 3000) enoughInjectives_continuousModule_groupHomolog
   Stacks.ContinuousCohomology.enoughInjectives.{0, u + 1, 0} Λ G
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] compactSpace_etaleFundamentalGroup
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [IsAlgClosure k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (j : CompactificationOf (Over.mk f))
@@ -72,7 +74,7 @@ abbrev geometricGroupHomology :
   restrictedHomologyDelta Λ (geometricFundamentalGroupMap B X f kbar
     (contains_fieldBaseChange_of_isCurve B X f kbar) y)
 
-omit [Smooth f] [GeometricallyConnected f] [IsAlgClosed kbar] [IsAlgClosure k kbar] [Fintype Λ]
+omit [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] [IsAlgClosed kbar] [IsAlgClosure k kbar] [Fintype Λ]
   [ConnectedSpace X.obj] [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] in
 /-- `H⁰(π₁(X_k̄), N) = N^{π₁(X_k̄)}` is finite. -/
 theorem finite_geometricGroupCohomology_zero [Finite Λ] [ConnectedSpace X.obj]
@@ -129,17 +131,17 @@ theorem finite_geometricGroupCohomology
   | 2 =>
     refine hfin 2 N ?_
     rcases isAffine_or_isProjectiveMorphism k f with hX | hX
-    · have : IsAffine (fieldBaseChange (Over.mk f) kbar) :=
-        inferInstanceAs (IsAffine (pullback f (specAlgebraMap k kbar)))
+    · have : AlgebraicGeometry.IsAffine (fieldBaseChange (Over.mk f) kbar) :=
+        inferInstanceAs (AlgebraicGeometry.IsAffine (Limits.pullback f (specAlgebraMap k kbar)))
       have := ModuleCat.subsingleton_of_isZero
         (isZero_rightDerived_fieldBaseChange_of_isAffine Λ f kbar hcurve
           ((geometricRepresentationSheaf B X _ Λ f kbar).obj N) (by omega : 1 < 2))
       exact Finite.of_subsingleton
     · have := isProper_of_isProjectiveMorphism f hX
-      have hp : IsProper (pullback.snd f (specAlgebraMap k kbar)) := inferInstance
+      have hp : AlgebraicGeometry.IsProper (pullback.snd f (specAlgebraMap k kbar)) := inferInstance
       let := HasDerivedCategory.standard (EtaleModules.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
       let := HasDerivedCategory.standard
-        (EtaleModules.{u, 0} Λ (pullback f (specAlgebraMap k kbar)))
+        (EtaleModules.{u, 0} Λ (Limits.pullback f (specAlgebraMap k kbar)))
       let := HasDerivedCategory.standard
         (EtaleModules.{u, 0} Λ (fieldBaseChange (Over.mk f) kbar))
       let := HasDerivedCategory.standard (ModuleCat.{u + 1} Λ)
@@ -210,7 +212,7 @@ theorem coeffaceable_geometricGroupHomology
   exact Stacks.CategoryHomology.HomologicalDeltaFunctor.coeffaceable_ofDeltaFunctorDual
     (geometricGroupCohomology B X Λᵐᵒᵖ f kbar hK y) (finiteTypeContinuousModuleDualEquivalence Λ _)
     fun Y n ↦ have := finite_geometricGroupCohomology B X f kbar Λᵐᵒᵖ y j hnOp hcompOp Y (n + 1)
-      DeltaFunctor.ElementwiseEffaceable.exists_mono_map_eq_zero_of_finite Y n
+      CategoryTheory.DeltaFunctor.ElementwiseEffaceable.exists_mono_map_eq_zero_of_finite Y n
 
 omit hcomp in
 include hn j in
@@ -226,3 +228,4 @@ theorem isUniversal_geometricGroupHomology
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -47,11 +47,13 @@ structure functor.
 * [Stacks Project, Tag 075H](https://stacks.math.columbia.edu/tag/075H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u vP wP vX wX vY' wY' vY wY m
 
@@ -218,3 +220,4 @@ end ModuleSectionsBaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

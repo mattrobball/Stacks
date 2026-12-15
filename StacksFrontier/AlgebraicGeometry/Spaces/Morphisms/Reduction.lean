@@ -67,23 +67,25 @@ immersion which is not surjective, and nothing about it is open.
 * [Stacks Project, Tag 03Z5](https://stacks.math.columbia.edu/tag/03Z5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A surjective closed immersion of schemes is universally open.** Every base change of it is
 again a surjective closed immersion, and a surjective closed embedding of topological spaces is a
 homeomorphism. -/
-theorem universallyOpen_of_isClosedImmersion_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsClosedImmersion f] [Surjective f] : UniversallyOpen f := by
-  rw [UniversallyOpen.eq]
+theorem universallyOpen_of_isClosedImmersion_of_surjective {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion f] [AlgebraicGeometry.Surjective f] : AlgebraicGeometry.UniversallyOpen f := by
+  rw [AlgebraicGeometry.UniversallyOpen.eq]
   intro X' Y' i₁ i₂ f' hf
-  have hf'c : IsClosedImmersion f' := MorphismProperty.of_isPullback hf.flip inferInstance
-  have hf's : Surjective f' := MorphismProperty.of_isPullback hf.flip inferInstance
+  have hf'c : AlgebraicGeometry.IsClosedImmersion f' := MorphismProperty.of_isPullback hf.flip inferInstance
+  have hf's : AlgebraicGeometry.Surjective f' := MorphismProperty.of_isPullback hf.flip inferInstance
   exact (isHomeomorph_iff_continuous_isClosedMap_bijective.2
     ⟨f'.continuous, f'.isClosedEmbedding.isClosedMap,
       f'.isClosedEmbedding.injective, f'.surjective⟩).isOpenMap
@@ -92,7 +94,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site of `S` (instance search times out without this
 shortcut). -/
@@ -177,10 +179,10 @@ section Reduction
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS}
     {φ : yoneda.obj U ⟶ X}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
 
 include hs he in
@@ -218,7 +220,7 @@ theorem universallyOpen_ι_reducedClosedSubspaceOfChart_univ (hX : IsAlgebraicSp
   have hsurjι : AlgebraicGeometry.Surjective
       (atlasVanishingIdeal B S hS φ Set.univ isClosed_univ).subschemeι := by
     rw [AlgebraicGeometry.surjective_iff, ← Set.range_eq_univ,
-      Scheme.IdealSheafData.range_subschemeι, coe_support_atlasVanishingIdeal]
+      AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, coe_support_atlasVanishingIdeal]
     exact Set.eq_univ_of_forall fun x ↦
       (mem_atlasPointSet_iff B S hS φ Set.univ x).2 (Set.mem_univ _)
   have hopen : AlgebraicGeometry.UniversallyOpen
@@ -284,3 +286,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

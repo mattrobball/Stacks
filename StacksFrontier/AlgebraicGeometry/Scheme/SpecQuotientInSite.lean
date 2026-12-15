@@ -40,47 +40,49 @@ across the identification of `R` with `Γ(\Spec R, ⊤)`.
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The closed immersion `\Spec(R/I) ⟶ \Spec R` cut out by an ideal of `R`. -/
 noncomputable abbrev specQuotientMk {R : CommRingCat.{u}} (I : Ideal R) :
-    Spec (.of (R ⧸ I)) ⟶ Spec R :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
+    AlgebraicGeometry.Spec (.of (R ⧸ I)) ⟶ AlgebraicGeometry.Spec R :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
 
 /-- The morphism `\Spec(R/I) ⟶ \Spec R` induced by the quotient map is a closed immersion. -/
 instance isClosedImmersion_specQuotientMk {R : CommRingCat.{u}} (I : Ideal R) :
-    IsClosedImmersion (specQuotientMk I) :=
-  IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+    AlgebraicGeometry.IsClosedImmersion (specQuotientMk I) :=
+  AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
 
 /-- **The spectrum of a quotient of a ring whose spectrum lies in a big fppf site lies in that
 site.** -/
 theorem BigFppfSite.contains_specQuotient (B : BigFppfSite.{u}) {R : CommRingCat.{u}}
-    (hR : B.Contains (Spec R)) (I : Ideal R) :
-    B.Contains (Spec (.of (R ⧸ I))) :=
+    (hR : B.Contains (AlgebraicGeometry.Spec R)) (I : Ideal R) :
+    B.Contains (AlgebraicGeometry.Spec (.of (R ⧸ I))) :=
   lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact (specQuotientMk I)) hR
 
 /-- **A morphism to `\Spec R` factors through `\Spec(R/I)` as soon as its kernel on global
 functions contains the kernel of `\Spec(R/I) ⟶ \Spec R`.** -/
-theorem exists_comp_eq_specQuotientMk {R : CommRingCat.{u}} (I : Ideal R) {T : Scheme.{u}}
-    (h : T ⟶ Spec R)
+theorem exists_comp_eq_specQuotientMk {R : CommRingCat.{u}} (I : Ideal R) {T : AlgebraicGeometry.Scheme.{u}}
+    (h : T ⟶ AlgebraicGeometry.Spec R)
     (hle : RingHom.ker (specQuotientMk I).appTop.hom ≤ RingHom.ker h.appTop.hom) :
-    ∃ g : T ⟶ Spec (.of (R ⧸ I)), g ≫ specQuotientMk I = h :=
-  ⟨IsClosedImmersion.lift (specQuotientMk I) h
+    ∃ g : T ⟶ AlgebraicGeometry.Spec (.of (R ⧸ I)), g ≫ specQuotientMk I = h :=
+  ⟨AlgebraicGeometry.IsClosedImmersion.lift (specQuotientMk I) h
       ((Scheme.ker_le_ker_iff_of_isAffine (specQuotientMk I) h).2 hle),
-    IsClosedImmersion.lift_fac _ _ _⟩
+    AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _⟩
 
 /-- **The closed immersion cut out by a finitely generated ideal is locally of finite
 presentation.** -/
 @[sga "3 XI 6.4" "Affine case"]
 theorem locallyOfFinitePresentation_specQuotientMk {R : CommRingCat.{u}} {I : Ideal R}
-    (hI : I.FG) : LocallyOfFinitePresentation (specQuotientMk I) := by
-  refine (LocallyOfFinitePresentation.SpecMap_iff
+    (hI : I.FG) : AlgebraicGeometry.LocallyOfFinitePresentation (specQuotientMk I) := by
+  refine (AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff
     (CommRingCat.ofHom (Ideal.Quotient.mk I))).mpr ?_
   refine RingHom.FinitePresentation.of_surjective _ Ideal.Quotient.mk_surjective ?_
   simpa only [CommRingCat.hom_ofHom, Ideal.mk_ker] using hI
@@ -88,3 +90,4 @@ theorem locallyOfFinitePresentation_specQuotientMk {R : CommRingCat.{u}} {I : Id
 end AlgebraicGeometry
 
 end
+end Stacks

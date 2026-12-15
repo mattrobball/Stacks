@@ -291,7 +291,7 @@ theorem isIso_unit_app_mapHomotopyCategory_resH_obj
     CochainComplex.isKInjective_of_iso
       (Stacks.DerivedIndexing.mapExtendIso r ComplexShape.embeddingUpNat
         (injectiveResolution X).cocomplex)
-  exact (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (w.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hresA).2
       DerivedCategory.Qh Rw αw _ hK
 

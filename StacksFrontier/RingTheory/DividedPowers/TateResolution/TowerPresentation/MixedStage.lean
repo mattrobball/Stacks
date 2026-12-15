@@ -9,9 +9,11 @@ stages of an algebra whose variables are homogeneous of varying degrees, as grad
 subalgebras: graded subrings, closed under divided powers, bundled as `stageDPAlgebra`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w y z
 
@@ -541,3 +543,4 @@ end MixedStage
 end DividedPowers.TateResolution
 
 end
+end Stacks

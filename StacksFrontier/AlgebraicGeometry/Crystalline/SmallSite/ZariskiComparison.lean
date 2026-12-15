@@ -55,9 +55,10 @@ as `Over X`.
 * [Stacks Project, Tag 020T](https://stacks.math.columbia.edu/tag/020T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -161,3 +162,4 @@ def smallFreeForgetAdjunction (S : GlobalCrystallineSituation.{u}) :
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

@@ -38,9 +38,10 @@ functor is the triple (`BeauvilleLaszlo.Space.nonempty_glueingFunctor_iso_of_quo
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -76,7 +77,7 @@ theorem exists_quotient_of_isEquivalenceRelation (B : BigFppfSite.{u}) (S : Sche
   have hsl : j.source.left = p₁.hom := congrArg (·.left) hs
   have hrelj : IsEquivalenceRelation j.target j.source := by
     rw [ht, hs]
-    exact isEquivalenceRelation_map Φ p₀.hom p₁.hom hrel
+    exact CategoryTheory.isEquivalenceRelation_map Φ p₀.hom p₁.hom hrel
   obtain ⟨halg, hsep⟩ := isSeparatedOver_quotientSheaf_of_isClosedImmersion B S hS j
     W.property T.property hrelj (by rwa [htl]) (by rwa [htl]) (by rwa [hsl]) (by rwa [hsl])
     (by rwa [htl, hsl])
@@ -87,8 +88,8 @@ theorem exists_quotient_of_isEquivalenceRelation (B : BigFppfSite.{u}) (S : Sche
     have h := target_toQuotientSheaf_eq_source j
     rwa [htl, hsl] at h
   refine ⟨Y, π, hπ, hsep, fun {S' hS'} g A k hk => ?_⟩
-  have hk' : (OverShriek.relocalizeRestrict g).map j.target.left ≫ k.hom =
-      (OverShriek.relocalizeRestrict g).map j.source.left ≫ k.hom := by
+  have hk' : (CategoryTheory.OverShriek.relocalizeRestrict g).map j.target.left ≫ k.hom =
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map j.source.left ≫ k.hom := by
     rw [htl, hsl]
     exact congrArg (·.hom) hk
   obtain ⟨d, hd, hdu⟩ := existsUnique_desc_relocalizeRestrict_quotientSheaf g j
@@ -101,7 +102,7 @@ end AlgebraicGeometry.Space
 namespace BeauvilleLaszlo.Space
 
 variable {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-  (B : BigFppfSite.{u})
+  (B : AlgebraicGeometry.BigFppfSite.{u})
   (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
   (hU : B.Contains (Spec (.of (Localization.Away f))))
   (hX' : B.Contains (Spec (.of R')))
@@ -114,14 +115,14 @@ whose three components are quasi-affine is isomorphic to the image, under the gl
 Stacks 0F9N, of an algebraic space `Y` over `X` which is separated over `X`. -/
 @[stacks 0F9U]
 theorem exists_isSeparatedOver_iso_of_isQuasiAffineComponents
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f)
+    (hglue : IsGlueingPair g f)
     (Z : GlueingData B (Spec (.of (Localization.Away (g f))))
       (Spec (.of (Localization.Away f))) (Spec (.of R')) hU' hU hX'
       (canGU g f B hU' hU) (canGX' g f B hU' hX'))
     (hZ : quasiAffineComponents B (Spec (.of (Localization.Away (g f))))
       (Spec (.of (Localization.Away f))) (Spec (.of R')) hU' hU hX'
       (canGU g f B hU' hU) (canGX' g f B hU' hX') Z) :
-    ∃ Y : AlgebraicSpaces B (Spec (.of R)) hX,
+    ∃ Y : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX,
       AlgebraicGeometry.Space.IsSeparatedOver B (Spec (.of R)) hX Y.obj ∧
         Nonempty ((beauvilleLaszloGlueingSpaces B _ _ _ _ hU' hU hX' hX
           (canGU g f B hU' hU) (canGX' g f B hU' hX') (canJU f B hU hX) (canJX' g B hX' hX)
@@ -146,3 +147,4 @@ theorem exists_isSeparatedOver_iso_of_isQuasiAffineComponents
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

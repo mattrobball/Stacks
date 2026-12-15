@@ -58,9 +58,10 @@ stated.
 * [Stacks Project, Tag 0A78](https://stacks.math.columbia.edu/tag/0A78)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -68,15 +69,16 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- Derived pullback along equal morphisms of schemes. -/
-def derivedPullbackCongrObj {Y Z : Scheme.{u}} {a b : Y ⟶ Z} (h : a = b)
+def derivedPullbackCongrObj {Y Z : AlgebraicGeometry.Scheme.{u}} {a b : Y ⟶ Z} (h : a = b)
     (K : DerivedCategory Z.Modules) :
     (derivedPullback a.toLRSHom.toShHom).obj K ≅ (derivedPullback b.toLRSHom.toShHom).obj K :=
   eqToIso (by rw [h])
 
 /-- Derived pullback along a composite of morphisms of schemes, Stacks 0D5S. -/
-def derivedPullbackCompObj {Y Z T : Scheme.{u}} (a : Y ⟶ Z) (b : Z ⟶ T)
+def derivedPullbackCompObj {Y Z T : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ Z) (b : Z ⟶ T)
     (K : DerivedCategory T.Modules) :
     (derivedPullback a.toLRSHom.toShHom).obj ((derivedPullback b.toLRSHom.toShHom).obj K) ≅
       (derivedPullback (a ≫ b).toLRSHom.toShHom).obj K :=
@@ -84,8 +86,8 @@ def derivedPullbackCompObj {Y Z T : Scheme.{u}} (a : Y ⟶ Z) (b : Z ⟶ T)
     a.toLRSHom.toShHom b.toLRSHom.toShHom).app K
 
 /-- Pushing forward along the inverse of an isomorphism of schemes is derived pullback along it. -/
-def pushforwardInvIsoDerivedPullback {Y Z : Scheme.{u}} (e : Y ≅ Z) :
-    (Modules.pushforward e.inv).mapDerivedCategory ≅ derivedPullback e.hom.toLRSHom.toShHom :=
+def pushforwardInvIsoDerivedPullback {Y Z : AlgebraicGeometry.Scheme.{u}} (e : Y ≅ Z) :
+    (AlgebraicGeometry.Scheme.Modules.pushforward e.inv).mapDerivedCategory ≅ derivedPullback e.hom.toLRSHom.toShHom :=
   (Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
     (Stacks.AlgebraicGeometry.OpenBaseChange.restrictFunctorIsoPushforwardInv e)).symm ≪≫
     Modules.derivedRestrictIsoDerivedPullback e.hom
@@ -93,30 +95,32 @@ def pushforwardInvIsoDerivedPullback {Y Z : Scheme.{u}} (e : Y ≅ Z) :
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.IsAffineOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.IsAffineOpen
 
-variable {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+variable {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
 
 /-- A morphism `g : T ⟶ U` from an affine scheme is `Spec` of the ring map
 `Γ(X, U) ⟶ Γ(T, ⊤)` it induces, read along `T ≅ Spec Γ(T, ⊤)` and `U ≅ Spec Γ(X, U)`. -/
-theorem comp_isoSpec_hom {T : Scheme.{u}} [IsAffine T] (g : T ⟶ U.toScheme) :
-    g ≫ hU.isoSpec.hom = T.isoSpec.hom ≫ Spec.map (U.topIso.inv ≫ g.appTop) := by
-  rw [IsAffineOpen.isoSpec_hom, Scheme.isoSpec_hom, Scheme.Opens.toSpecΓ,
-    Scheme.toSpecΓ_naturality_assoc, Spec.map_comp]
+theorem comp_isoSpec_hom {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (g : T ⟶ U.toScheme) :
+    g ≫ hU.isoSpec.hom = T.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (U.topIso.inv ≫ g.appTop) := by
+  rw [AlgebraicGeometry.IsAffineOpen.isoSpec_hom, AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.Opens.toSpecΓ,
+    AlgebraicGeometry.Scheme.toSpecΓ_naturality_assoc, AlgebraicGeometry.Spec.map_comp]
 
 /-- A morphism `g : U ⟶ T` to an affine scheme is `Spec` of the ring map
 `Γ(T, ⊤) ⟶ Γ(X, U)` it induces, read along `U ≅ Spec Γ(X, U)` and `T ≅ Spec Γ(T, ⊤)`. -/
-theorem comp_isoSpec_hom' {T : Scheme.{u}} [IsAffine T] (g : U.toScheme ⟶ T) :
-    g ≫ T.isoSpec.hom = hU.isoSpec.hom ≫ Spec.map (g.appTop ≫ U.topIso.hom) := by
-  rw [IsAffineOpen.isoSpec_hom, Scheme.isoSpec_hom, Scheme.Opens.toSpecΓ,
-    Scheme.toSpecΓ_naturality, Category.assoc, ← Spec.map_comp, Category.assoc,
+theorem comp_isoSpec_hom' {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (g : U.toScheme ⟶ T) :
+    g ≫ T.isoSpec.hom = hU.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (g.appTop ≫ U.topIso.hom) := by
+  rw [AlgebraicGeometry.IsAffineOpen.isoSpec_hom, AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.Opens.toSpecΓ,
+    AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc, ← AlgebraicGeometry.Spec.map_comp, Category.assoc,
     Iso.hom_inv_id, Category.comp_id]
 
 end AlgebraicGeometry.IsAffineOpen
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
-  {U : X.Opens} {V : S.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
+  {U : X.Opens} {V : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
   (hUV : U ≤ f ⁻¹ᵁ V)
 
 attribute [local instance] DiagonalOpen.isOpenImmersion DiagonalOpen.isClosedImmersion
@@ -131,10 +135,10 @@ abbrev chartPullback (K : DerivedCategory X.Modules) :
 
 /-- `L pr₁^*K|_W` and `L pr₁^*K` on `U ×_V U` agree on `W ∩ (U ×_V U)`. -/
 def restrictDerivedPullbackProjIso (K : DerivedCategory X.Modules) :
-    (Modules.restrictFunctor (D.chartOpen hUV).ι).mapDerivedCategory.obj
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor (D.chartOpen hUV).ι).mapDerivedCategory.obj
         (D.derivedPullbackProj K) ≅
-      (Modules.pushforward (D.chartOpenIso hUV).inv).mapDerivedCategory.obj
-        ((Modules.restrictFunctor (D.chartOpen' hUV).ι).mapDerivedCategory.obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (D.chartOpenIso hUV).inv).mapDerivedCategory.obj
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (D.chartOpen' hUV).ι).mapDerivedCategory.obj
           (chartPullback hUV K)) := by
   have h : (D.chartOpen hUV).ι ≫ D.proj =
       (D.chartOpenIso hUV).hom ≫ (D.chartOpen' hUV).ι ≫ chartProj hUV := by
@@ -157,25 +161,25 @@ theorem nonempty_chartPullback_iso (K : DerivedCategory X.Modules)
     (ψ : Γ(X, U) ⟶ Γ(chartSquare hUV, ⊤))
     (hψ : haveI := isAffine_chartSquare hU hV hUV
       pullback.fst (chartMap hUV) (chartMap hUV) ≫ hU.isoSpec.hom =
-        (chartSquare hUV).isoSpec.hom ≫ Spec.map ψ) :
+        (chartSquare hUV).isoSpec.hom ≫ AlgebraicGeometry.Spec.map ψ) :
     haveI := isAffine_chartSquare hU hV hUV
     Nonempty (chartPullback hUV K ≅
-      (Modules.pushforward (chartSquare hUV).isoSpec.inv).mapDerivedCategory.obj
-        ((tilde.functor _).mapDerivedCategory.obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (chartSquare hUV).isoSpec.inv).mapDerivedCategory.obj
+        ((AlgebraicGeometry.tilde.functor _).mapDerivedCategory.obj
           ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
             ψ.hom).functor.obj ((derivedSectionsUnbounded X U).obj K)))) := by
   have := isAffine_chartSquare hU hV hUV
-  obtain ⟨eK⟩ := hU.nonempty_iso_derivedTilde_derivedSectionsSpec K hE
-  obtain ⟨eM⟩ := hU.nonempty_iso_derivedSectionsSpec K
+  obtain ⟨eK⟩ := (AlgebraicGeometry.IsAffineOpen.nonempty_iso_derivedTilde_derivedSectionsSpec hU K hE)
+  obtain ⟨eM⟩ := (AlgebraicGeometry.IsAffineOpen.nonempty_iso_derivedSectionsSpec hU K)
   let pfst := pullback.fst (chartMap hUV) (chartMap hUV)
   let M := (derivedSectionsUnbounded X U).obj K
   have h₁ : chartProj hUV = pfst ≫ U.ι := pullback.lift_fst _ _ _
-  have eK' : (Modules.restrictFunctor U.ι).mapDerivedCategory.obj K ≅
+  have eK' : (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj K ≅
       (derivedPullback hU.isoSpec.hom.toLRSHom.toShHom).obj
-        ((tilde.functor Γ(X, U)).mapDerivedCategory.obj M) :=
+        ((AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategory.obj M) :=
     eK ≪≫ (pushforwardInvIsoDerivedPullback hU.isoSpec).app _ ≪≫
       (derivedPullback hU.isoSpec.hom.toLRSHom.toShHom).mapIso
-        ((tilde.functor Γ(X, U)).mapDerivedCategory.mapIso eM)
+        ((AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategory.mapIso eM)
   refine ⟨derivedPullbackCongrObj h₁ K ≪≫ (derivedPullbackCompObj pfst U.ι K).symm ≪≫
     (derivedPullback pfst.toLRSHom.toShHom).mapIso
       (((Modules.derivedRestrictIsoDerivedPullback U.ι).app K).symm ≪≫ eK') ≪≫
@@ -192,32 +196,32 @@ include hU hV in
 below object of `D(Γ(U ×_V U, ⊤))` and let `L'` be the sheaf associated to `N`. If derived sheaf
 Hom with exact support along the diagonal carries `L'` to `𝒪_U[0]`, then
 `R Hom_{Γ(U ×_V U, ⊤)}(Γ(X, U), N)` is `Γ(X, U)[0]`. -/
-theorem nonempty_derivedHom_iso_of_chartExactSupport [Flat f] [LocallyOfFinitePresentation f]
+theorem nonempty_derivedHom_iso_of_chartExactSupport [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (L' : DerivedCategory (chartSquare hUV).Modules)
     (hT : haveI := isClosedImmersion_chartDiagonal hU hV hUV
       Nonempty ((cq (chartDiagonal hUV)).derivedSheafHomExactSupport.obj L' ≅
         structureSingle U.toScheme))
     (φ : Γ(chartSquare hUV, ⊤) ⟶ Γ(X, U))
     (hφ : haveI := isAffine_chartSquare hU hV hUV
-      chartDiagonal hUV ≫ (chartSquare hUV).isoSpec.hom = hU.isoSpec.hom ≫ Spec.map φ)
+      chartDiagonal hUV ≫ (chartSquare hUV).isoSpec.hom = hU.isoSpec.hom ≫ AlgebraicGeometry.Spec.map φ)
     (N : DerivedCategory (ModuleCat.{u} Γ(chartSquare hUV, ⊤)))
     (hN : DerivedCategoryB.IsBoundedBelow N)
     (eN : haveI := isAffine_chartSquare hU hV hUV
-      L' ≅ (Modules.pushforward (chartSquare hUV).isoSpec.inv).mapDerivedCategory.obj
-        ((tilde.functor _).mapDerivedCategory.obj N)) :
+      L' ≅ (AlgebraicGeometry.Scheme.Modules.pushforward (chartSquare hUV).isoSpec.inv).mapDerivedCategory.obj
+        ((AlgebraicGeometry.tilde.functor _).mapDerivedCategory.obj N)) :
     Nonempty ((Dualizing.derivedHom.{u, u, u} φ.hom).obj N ≅
       (DerivedCategory.singleFunctor (ModuleCat.{u} Γ(X, U)) 0).obj
         (ModuleCat.of Γ(X, U) Γ(X, U))) := by
   have := isAffine_chartSquare hU hV hUV
   have := isClosedImmersion_chartDiagonal hU hV hUV
   obtain ⟨eT⟩ := hT
-  have hSpec : Spec.map φ =
+  have hSpec : AlgebraicGeometry.Spec.map φ =
       hU.isoSpec.inv ≫ chartDiagonal hUV ≫ (chartSquare hUV).isoSpec.hom := by
     rw [hφ, Iso.inv_hom_id_assoc]
-  have : IsClosedImmersion (Spec.map φ) := by
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map φ) := by
     rw [hSpec]
     infer_instance
-  have hpc : PseudoCoherent (Spec.map φ) := by
+  have hpc : PseudoCoherent (AlgebraicGeometry.Spec.map φ) := by
     have : PseudoCoherent (chartDiagonal hUV) := by
       have : PseudoCoherent (chartDiagonal hUV ≫ pullback.fst (chartMap hUV) (chartMap hUV) ≫
           chartMap hUV) := by
@@ -227,32 +231,33 @@ theorem nonempty_derivedHom_iso_of_chartExactSupport [Flat f] [LocallyOfFinitePr
     rw [hSpec]
     infer_instance
   have := isIso_affineDerivedSheafHomComparison_app _ _ φ hpc N hN
-  have e₁ : (Modules.pushforward hU.isoSpec.inv).mapDerivedCategory.obj
-      ((tilde.functor Γ(X, U)).mapDerivedCategory.obj
+  have e₁ : (AlgebraicGeometry.Scheme.Modules.pushforward hU.isoSpec.inv).mapDerivedCategory.obj
+      ((AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategory.obj
         ((Dualizing.derivedHom.{u, u, u} φ.hom).obj N)) ≅
       structureSingle U.toScheme :=
-    (Modules.pushforward hU.isoSpec.inv).mapDerivedCategory.mapIso
+    (AlgebraicGeometry.Scheme.Modules.pushforward hU.isoSpec.inv).mapDerivedCategory.mapIso
       (asIso ((affineDerivedSheafHomComparison _ _ φ).app N)) ≪≫
-    ((derivedSheafHomTransportIso (chartDiagonal hUV) (Spec.map φ) hU.isoSpec
+    ((derivedSheafHomTransportIso (chartDiagonal hUV) (AlgebraicGeometry.Spec.map φ) hU.isoSpec
       (chartSquare hUV).isoSpec hφ).app _).symm ≪≫
     (cq (chartDiagonal hUV)).derivedSheafHomExactSupport.mapIso eN.symm ≪≫ eT
   obtain ⟨e₂⟩ := nonempty_iso_structureSingle_of_restrict hU.isoSpec.hom _
     ⟨(Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
       (Stacks.AlgebraicGeometry.OpenBaseChange.restrictFunctorIsoPushforwardInv
         hU.isoSpec)).app _ ≪≫ e₁⟩
-  let e₃ : (tilde.functor Γ(X, U)).mapDerivedCategory.obj
+  let e₃ : (AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategory.obj
       ((DerivedCategory.singleFunctor (ModuleCat.{u} Γ(X, U)) 0).obj
-        (ModuleCat.of Γ(X, U) Γ(X, U))) ≅ structureSingle (Spec Γ(X, U)) :=
-    ((tilde.functor Γ(X, U)).mapDerivedCategorySingleFunctor 0).app _ ≪≫
-      (DerivedCategory.singleFunctor _ 0).mapIso tildeSelf
+        (ModuleCat.of Γ(X, U) Γ(X, U))) ≅ structureSingle (AlgebraicGeometry.Spec Γ(X, U)) :=
+    ((AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategorySingleFunctor 0).app _ ≪≫
+      (DerivedCategory.singleFunctor _ 0).mapIso AlgebraicGeometry.tildeSelf
   exact ⟨(StandardModel.mapDerivedCategoryFullyFaithful Γ(X, U)).preimageIso (e₂ ≪≫ e₃.symm)⟩
 
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 
 namespace AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} [Flat f] [LocallyOfFinitePresentation f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 /-- **Stacks 0E2U.** Let `f : X ⟶ S` be flat and locally of finite presentation and let `(K, ξ)`
 be a relative dualizing complex for `f` (Stacks 0E2T), relative to an open `W ⊆ X ×_S X` through
@@ -269,7 +274,7 @@ theorem isRelativeDualizingComplex_derivedSections {D : DiagonalOpen f}
     (hK : IsRelativeDualizingComplex f
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
         (RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ)
-    {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V)
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : U ≤ f ⁻¹ᵁ V) :
     letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
     letI : Module.Flat Γ(S, V) Γ(X, U) := moduleFlat_appLE f hV hU hUV rfl
@@ -300,3 +305,4 @@ theorem isRelativeDualizingComplex_derivedSections {D : DiagonalOpen f}
 end AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex
 
 end
+end Stacks

@@ -42,7 +42,7 @@ derived category, which is therefore a local instance here.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius Stacks.InverseSystem
 
 universe u
@@ -54,8 +54,8 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 /-- **A geometric point lifts along `X ×_k k' ⟶ X`** for a finite extension `k'` of `k`. -/
 public theorem exists_geometricPoint_map_pullback_fst {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) (k' : Type u) [Field k'] [Algebra k k'] [Module.Finite k k']
-    (x : GeometricPoint X) :
-    ∃ x' : GeometricPoint (pullback f (specAlgebraMap k k')),
+    (x : AlgebraicGeometry.GeometricPoint X) :
+    ∃ x' : AlgebraicGeometry.GeometricPoint (Limits.pullback f (specAlgebraMap k k')),
       x'.map (pullback.fst f (specAlgebraMap k k')) = x := by
   let Ω := x.residueField
   let xh := x.hom
@@ -69,22 +69,22 @@ public theorem exists_geometricPoint_map_pullback_fst {k : Type u} [Field k] {X 
       exact τ.commutes a
     rw [h₁, Spec.map_preimage]
   refine ⟨⟨Ω, pullback.lift xh (Spec.map (CommRingCat.ofHom τ.toRingHom)) hcomm⟩, ?_⟩
-  change GeometricPoint.mk x.residueField (pullback.lift xh _ hcomm ≫ pullback.fst f _) = x
+  change AlgebraicGeometry.GeometricPoint.mk x.residueField (pullback.lift xh _ hcomm ≫ pullback.fst f _) = x
   rw [pullback.lift_fst]
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] {d : ℕ}
   (b : Module.Basis (Fin d) ℤ_[ℓ] O) {m : ℕ}
-  (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
-  (σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) O)
+  (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
+  (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) O)
   (hρ : Continuous ((Units.map (coefficientMatrixRingHom b m).toMonoidHom).comp σ))
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj]
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-  [QuasiCompact f] [IsSeparated f] (J : CompactificationOf (Over.mk f)) (kbar : Type u)
+  [QuasiCompact f] [IsSeparated f] (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u)
   [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
 
@@ -99,7 +99,7 @@ public theorem coefficientScalar_traceFormula_fieldExtension [Module.Free ℤ_[�
     (hgc : GeometricallyConnected f) (c : O)
     (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] [Module.Finite k k']
     [Algebra k' kbar] [IsScalarTower k k' kbar] [CharP k' p]
-    [IsNoetherian (fieldExtensionScheme B X f k').obj] (q' : ℕ)
+    [AlgebraicGeometry.IsNoetherian (fieldExtensionScheme B X f k').obj] (q' : ℕ)
     (hcard' : Fintype.card k' = p ^ q') :
     ∑ᶠ (y : closedPoints (fieldExtensionScheme B X f k').obj)
         (_ : residueDegree (pullback.snd f (specAlgebraMap k k')) y.val = 1),
@@ -138,10 +138,10 @@ public theorem coefficientScalar_traceFormula_fieldExtension [Module.Free ℤ_[�
   obtain ⟨x', rfl⟩ := exists_geometricPoint_map_pullback_fst f k' x
   let g := fieldExtensionProj B X f k'
   let ρ := (Units.map (coefficientMatrixRingHom b m).toMonoidHom).comp σ
-  let φ := (etaleFundamentalGroupMap g.hom x').toMonoidHom
+  let φ := (AlgebraicGeometry.etaleFundamentalGroupMap g.hom x').toMonoidHom
   let σ' := σ.comp φ
   have hρ' : Continuous ((Units.map (coefficientMatrixRingHom b m).toMonoidHom).comp σ') :=
-    hρ.comp (etaleFundamentalGroupMap g.hom x').continuous
+    hρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap g.hom x').continuous
   let β := (nonempty_pullback_inverse_iso B g x').some
   let Φ := asIso (representationLAdicSheafInverseImageHom B g x' β ρ hρ)
   have hΦ := representationLAdicSheafInverseImageHom_naturality B g x' β ρ hρ hρ

@@ -62,19 +62,21 @@ that is assumed. It holds for the sites of the source by
 * [Stacks Project, Tag 06NW](https://stacks.math.columbia.edu/tag/06NW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) (F : 𝒳 ⥤ 𝒴)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- **Stacks 06TW.** The inverse image of the structure sheaf of `𝒴` along a 1-morphism `F` is
@@ -92,7 +94,7 @@ theorem sheafPushforwardContinuous_structureSheaf (hF : F ⋙ q = p)
 
 section ToposMorphism
 
-variable (hF : p.IsFibredOneMorphism q F) [EssentiallySmall.{u} 𝒳] [EssentiallySmall.{u} 𝒴]
+variable (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F)) [EssentiallySmall.{u} 𝒳] [EssentiallySmall.{u} 𝒴]
 
 /-- The right Kan extensions along `F.op` computing the direct image exist, because the source
 site is essentially small at the universe in which the structure sheaf takes its sections. -/
@@ -190,3 +192,4 @@ end ToposMorphism
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

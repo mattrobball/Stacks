@@ -39,7 +39,7 @@ which it is combined with the restrictions of Stacks 0FDZ.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.AlgebraicGeometry.ReflexiveModules
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
 
@@ -145,8 +145,8 @@ variable {Z X Z' X' : Scheme.{u}} {i : Z ⟶ X} [IsClosedImmersion i] {i' : Z' �
   (Φ : Comparison sq 𝒩 𝒩')
   (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sZ : Z ⟶ C.S)
   [LocallyOfFiniteType sZ] (hZ : i ≫ sX = sZ)
-  (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle r]
+  (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle r]
 
 include Φ in
 /-- **Stacks 0FBK, compatibility with base change, in restriction form**: the cap of
@@ -155,7 +155,7 @@ morphism `T ×_{X'} Z' ⟶ T ×_X Z` over `T` and over `Z` (it is the isomorphis
 square). -/
 theorem Comparison.virtualNormalClass_cap_eq_chowGroupRestrict {T : Scheme.{u}} (t : T ⟶ X')
     [LocallyOfFiniteType t] (m : T ⟶ X) [LocallyOfFiniteType m] (hm : t ≫ h = m)
-    (φ : pullback i' t ⟶ pullback i m) [IsOpenImmersion φ]
+    (φ : Limits.pullback i' t ⟶ Limits.pullback i m) [IsOpenImmersion φ]
     (hφ₁ : φ ≫ pullback.fst i m = pullback.fst i' t ≫ g)
     (hφ₂ : φ ≫ pullback.snd i m = pullback.snd i' t)
     (hbase : φ ≫ (pullback.fst i m ≫ sZ) = pullback.fst i' t ≫ (g ≫ sZ))
@@ -183,7 +183,7 @@ theorem Comparison.virtualNormalClass_cap_eq_chowGroupRestrict' (sX' : X' ⟶ C.
     [LocallyOfFiniteType sX'] (sZ' : Z' ⟶ C.S) [LocallyOfFiniteType sZ'] (hX' : h ≫ sX = sX')
     (hZg : g ≫ sZ = sZ') (hZ' : i' ≫ sX' = sZ') {T : Scheme.{u}} (t : T ⟶ X')
     [LocallyOfFiniteType t] (m : T ⟶ X) [LocallyOfFiniteType m] (hm : t ≫ h = m)
-    (φ : pullback i' t ⟶ pullback i m) [IsOpenImmersion φ]
+    (φ : Limits.pullback i' t ⟶ Limits.pullback i m) [IsOpenImmersion φ]
     (hφ₁ : φ ≫ pullback.fst i m = pullback.fst i' t ≫ g)
     (hφ₂ : φ ≫ pullback.snd i m = pullback.snd i' t)
     (hbase : φ ≫ (pullback.fst i m ≫ sZ) = pullback.fst i' t ≫ sZ')

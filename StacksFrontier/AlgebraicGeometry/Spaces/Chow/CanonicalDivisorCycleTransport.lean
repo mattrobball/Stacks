@@ -38,13 +38,15 @@ are in the namespace `AlgebraicGeometry.Space`),
 * [Stacks Project, Tag 0EQE](https://stacks.math.columbia.edu/tag/0EQE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -146,3 +148,4 @@ theorem cycleClosedPushforward_canonicalDivisorCycle_pullbackMeromorphicSection_
 end AlgebraicGeometry.Space
 
 end
+end Stacks

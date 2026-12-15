@@ -48,13 +48,15 @@ change of `X` along the underlying morphism `Spec K ⟶ S`. Finite type of a mor
 * [Stacks Project, Tag 01ZC](https://stacks.math.columbia.edu/tag/01ZC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The finitely generated `ℤ`-subalgebras of a commutative ring, ordered by inclusion. -/
 private abbrev FinGenSubalgebraIndex (K : Type u) [CommRing K] :=
@@ -173,24 +175,24 @@ private noncomputable def finGenSubalgebraCocone_isColimit (K : Type u) [CommRin
     exact h₁.trans h₂.symm
 
 /-- Base changes along two equal morphisms of bases agree. -/
-private noncomputable def overPullbackCongr {X Y : Scheme.{u}}
+private noncomputable def overPullbackCongr {X Y : AlgebraicGeometry.Scheme.{u}}
     {f g : X ⟶ Y} (h : f = g) (A : Over Y) :
     (Over.pullback f).obj A ≅ (Over.pullback g).obj A := by
   cases h; exact Iso.refl _
 
 /-- The base change of a morphism of finite presentation is of finite presentation. -/
-private theorem finitePresentation_overPullback {X Y : Scheme.{u}}
+private theorem finitePresentation_overPullback {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (A : Over Y) (hA : AlgebraicGeometry.FinitePresentation A.hom) :
     AlgebraicGeometry.FinitePresentation ((Over.pullback f).obj A).hom := by
-  have : LocallyOfFinitePresentation A.hom := hA.1
-  have : QuasiCompact A.hom := hA.2.1
-  have : QuasiSeparated A.hom := hA.2.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation A.hom := hA.1
+  have : AlgebraicGeometry.QuasiCompact A.hom := hA.2.1
+  have : AlgebraicGeometry.QuasiSeparated A.hom := hA.2.2
   refine ⟨?_, ?_, ?_⟩
-  · change LocallyOfFinitePresentation (Limits.pullback.snd A.hom f)
+  · change AlgebraicGeometry.LocallyOfFinitePresentation (Limits.pullback.snd A.hom f)
     infer_instance
-  · change QuasiCompact (Limits.pullback.snd A.hom f)
+  · change AlgebraicGeometry.QuasiCompact (Limits.pullback.snd A.hom f)
     infer_instance
-  · change QuasiSeparated (Limits.pullback.snd A.hom f)
+  · change AlgebraicGeometry.QuasiSeparated (Limits.pullback.snd A.hom f)
     infer_instance
 
 /-- Two schemes of finite presentation over the limit of a cofiltered system of quasi-compact,
@@ -198,8 +200,8 @@ quasi-separated schemes with affine transitions are base changes of schemes of f
 presentation over one common stage. -/
 private theorem exists_common_models
     {J : Type u} [Category.{u} J] [IsCofiltered J]
-    (D : J ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : J} (f : i ⟶ j), IsAffineHom (D.map f)]
+    (D : J ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : J} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
     (X Y : Over c.pt) (hX : AlgebraicGeometry.FinitePresentation X.hom)
     (hY : AlgebraicGeometry.FinitePresentation Y.hom) :
@@ -224,7 +226,7 @@ private theorem exists_common_models
 
 /-- A scheme over `B` is the base change along an isomorphism `B ≅ B'` of its pushforward to
 `B'`. -/
-private noncomputable def overIsoPullbackMap {B B' : Scheme.{u}}
+private noncomputable def overIsoPullbackMap {B B' : AlgebraicGeometry.Scheme.{u}}
     (e : B ≅ B') (X : Over B) :
     X ≅ (Over.pullback e.hom).obj ((Over.map e.hom).obj X) :=
   asIso ((Over.mapPullbackAdj e.hom).unit.app X)
@@ -233,8 +235,8 @@ private noncomputable def overIsoPullbackMap {B B' : Scheme.{u}}
 the limit are isomorphic over it become isomorphic over some later stage. -/
 private theorem exists_iso_after_baseChange
     {J : Type u} [Category.{u} J] [IsCofiltered J]
-    (D : J ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : J} (f : i ⟶ j), IsAffineHom (D.map f)]
+    (D : J ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : J} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
     (i : J) (X Y : Over (D.obj i))
     (hX : AlgebraicGeometry.FinitePresentation X.hom)
@@ -253,22 +255,22 @@ private theorem exists_iso_after_baseChange
     rw [hg']
     infer_instance
   have key (Z : Over (D.obj i)) (hZ : AlgebraicGeometry.FinitePresentation Z.hom) :
-      LocallyOfFinitePresentation ((Over.pullback (D.map f)).obj Z).hom ∧
-      QuasiCompact ((Over.pullback (D.map f)).obj Z).hom ∧
-      QuasiSeparated ((Over.pullback (D.map f)).obj Z).hom ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((Over.pullback (D.map f)).obj Z).hom ∧
+      AlgebraicGeometry.QuasiCompact ((Over.pullback (D.map f)).obj Z).hom ∧
+      AlgebraicGeometry.QuasiSeparated ((Over.pullback (D.map f)).obj Z).hom ∧
       CompactSpace ((Over.pullback (D.map f)).obj Z).left ∧
       QuasiSeparatedSpace ((Over.pullback (D.map f)).obj Z).left := by
     obtain ⟨h₁, h₂, h₃⟩ := finitePresentation_overPullback (D.map f) Z hZ
     exact ⟨h₁, h₂, h₃,
-      QuasiCompact.compactSpace_of_compactSpace ((Over.pullback (D.map f)).obj Z).hom,
-      quasiSeparatedSpace_of_quasiSeparated ((Over.pullback (D.map f)).obj Z).hom⟩
+      AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((Over.pullback (D.map f)).obj Z).hom,
+      AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ((Over.pullback (D.map f)).obj Z).hom⟩
   obtain ⟨_, _, _, _, _⟩ := key X hX
   obtain ⟨_, _, _, _, _⟩ := key Y hY
-  have : LocallyOfFinitePresentation
+  have : AlgebraicGeometry.LocallyOfFinitePresentation
       (g.left ≫ ((Over.pullback (D.map f)).obj Y).hom) := by
     rw [g.w]
     infer_instance
-  have : LocallyOfFinitePresentation g.left :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g.left :=
     AlgebraicGeometry.locallyOfFinitePresentation_of_comp g.left
       ((Over.pullback (D.map f)).obj Y).hom
   have : IsIso ((Over.pullback (c.π.app j)).map g).left :=
@@ -287,7 +289,7 @@ private theorem exists_iso_after_baseChange
 
 /-- Two base changes along a composite are isomorphic iff they are after base changing in two
 steps. -/
-private theorem nonempty_iso_pullback_comp_iff {P S B : Scheme.{u}} (f : P ⟶ S) (g : S ⟶ B)
+private theorem nonempty_iso_pullback_comp_iff {P S B : AlgebraicGeometry.Scheme.{u}} (f : P ⟶ S) (g : S ⟶ B)
     (X Y : Over B) :
     Nonempty ((Over.pullback (f ≫ g)).obj X ≅ (Over.pullback (f ≫ g)).obj Y) ↔
       Nonempty ((Over.pullback f).obj ((Over.pullback g).obj X) ≅
@@ -301,8 +303,8 @@ and `Y` become isomorphic factors through a later stage, over which they are alr
 isomorphic. -/
 private theorem exists_stage_fiber_iso
     {J : Type u} [Category.{u} J] [IsCofiltered J]
-    (D : J ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : J} (f : i ⟶ j), IsAffineHom (D.map f)]
+    (D : J ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : J} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
     (i : J) (S : Over (D.obj i)) (hS : AlgebraicGeometry.FinitePresentation S.hom)
     (X Y : Over S.left) (hX : AlgebraicGeometry.FinitePresentation X.hom)
@@ -321,9 +323,9 @@ private theorem exists_stage_fiber_iso
     naturality j k f := by
       change D.map f.left ≫ D.map k.hom = D.map j.hom ≫ 𝟙 _
       rw [← D.map_comp, f.w, Category.comp_id] }
-  have : ∀ {j k} (f : j ⟶ k), IsAffineHom (D'.map f) := by
+  have : ∀ {j k} (f : j ⟶ k), AlgebraicGeometry.IsAffineHom (D'.map f) := by
     intro j k f
-    change IsAffineHom (D.map f.left)
+    change AlgebraicGeometry.IsAffineHom (D.map f.left)
     infer_instance
   have : ∀ j, CompactSpace (D'.obj j) := fun j => inferInstanceAs
     (CompactSpace (D.obj j.left))
@@ -331,7 +333,7 @@ private theorem exists_stage_fiber_iso
     (QuasiSeparatedSpace (D.obj j.left))
   have := hS.1
   obtain ⟨j, b, hb, hbS⟩ :=
-    Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation D' t S.hom c' hc' a
+    AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation D' t S.hom c' hc' a
       (by ext j; exact (c.w j.hom).trans ha.symm)
   have h' : Nonempty ((Over.pullback (c.π.app j.left)).obj ((Over.pullback b).obj X) ≅
       (Over.pullback (c.π.app j.left)).obj ((Over.pullback b).obj Y)) := by
@@ -348,7 +350,7 @@ private theorem exists_stage_fiber_iso
 
 /-- The two ways of base changing a scheme around a commutative square of bases agree. -/
 private noncomputable def pullbackSquareIso
-    {P S T B : Scheme.{u}} (p : P ⟶ S) (q : P ⟶ T)
+    {P S T B : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ S) (q : P ⟶ T)
     (a : S ⟶ B) (b : T ⟶ B) (w : p ≫ a = q ≫ b) (X : Over B) :
     (Over.pullback p).obj ((Over.pullback a).obj X) ≅
       (Over.pullback q).obj ((Over.pullback b).obj X) :=
@@ -374,16 +376,16 @@ is a countable set `I`, for each `i` a finite-type morphism `S i ⟶ S` and an i
 factors through some `S i ⟶ S`. -/
 public theorem exists_countable_finiteType_isomorphism_families
     {K : Type u} [Field K]
-    (S : Over (Spec (.of K))) [LocallyOfFiniteType S.hom] [QuasiCompact S.hom]
+    (S : Over (AlgebraicGeometry.Spec (.of K))) [AlgebraicGeometry.LocallyOfFiniteType S.hom] [AlgebraicGeometry.QuasiCompact S.hom]
     (X Y : Over S.left)
-    [LocallyOfFiniteType X.hom] [QuasiCompact X.hom]
-    [LocallyOfFiniteType Y.hom] [QuasiCompact Y.hom] :
+    [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType Y.hom] [AlgebraicGeometry.QuasiCompact Y.hom] :
     ∃ (I : Type (u + 1)) (_ : Countable I) (T : I → Over S.left)
-      (_ : ∀ i, LocallyOfFiniteType (T i).hom ∧ QuasiCompact (T i).hom)
+      (_ : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (T i).hom ∧ AlgebraicGeometry.QuasiCompact (T i).hom)
       (_ : ∀ i, (Over.pullback (T i).hom).obj X ≅ (Over.pullback (T i).hom).obj Y),
-      ∀ (s : Over.mk (𝟙 (Spec (.of K))) ⟶ S),
+      ∀ (s : Over.mk (𝟙 (AlgebraicGeometry.Spec (.of K))) ⟶ S),
         Nonempty ((Over.pullback s.left).obj X ≅ (Over.pullback s.left).obj Y) →
-          ∃ (i : I) (t : Spec (.of K) ⟶ (T i).left),
+          ∃ (i : I) (t : AlgebraicGeometry.Spec (.of K) ⟶ (T i).left),
             t ≫ (T i).hom = s.left := by
   classical
   let J := FinGenSubalgebraIndex K
@@ -391,21 +393,21 @@ public theorem exists_countable_finiteType_isomorphism_families
   have : IsFiltered J := finGenSubalgebraIndex_isFiltered K
   have : IsCofiltered Jᵒᵖ := inferInstance
   let R := finGenSubalgebraDiagram K
-  let D : Jᵒᵖ ⥤ Scheme.{u} := R.op ⋙ Scheme.Spec
-  let c : Cone D := Scheme.Spec.mapCone (finGenSubalgebraCocone K).op
+  let D : Jᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := R.op ⋙ AlgebraicGeometry.Scheme.Spec
+  let c : Cone D := AlgebraicGeometry.Scheme.Spec.mapCone (finGenSubalgebraCocone K).op
   have hc : IsLimit c :=
-    isLimitOfPreserves Scheme.Spec (finGenSubalgebraCocone_isColimit K).op
-  have : ∀ {i j : Jᵒᵖ} (e : i ⟶ j), IsAffineHom (D.map e) := by
+    isLimitOfPreserves AlgebraicGeometry.Scheme.Spec (finGenSubalgebraCocone_isColimit K).op
+  have : ∀ {i j : Jᵒᵖ} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e) := by
     intro i j e
     dsimp [D, R, finGenSubalgebraDiagram]
     infer_instance
-  have : ∀ i : Jᵒᵖ, IsAffine (D.obj i) := by
+  have : ∀ i : Jᵒᵖ, AlgebraicGeometry.IsAffine (D.obj i) := by
     intro i
     dsimp [D, R, finGenSubalgebraDiagram]
     infer_instance
   have : ∀ i : Jᵒᵖ, CompactSpace (D.obj i) := by
     intro i
-    change CompactSpace (Spec (CommRingCat.of (↑i.unop.val)))
+    change CompactSpace (AlgebraicGeometry.Spec (CommRingCat.of (↑i.unop.val)))
     infer_instance
   have : ∀ i : Jᵒᵖ, QuasiSeparatedSpace (D.obj i) := fun _ => inferInstance
   have hSfp := AlgebraicGeometry.finitePresentation_of_finiteType S.hom
@@ -418,24 +420,24 @@ public theorem exists_countable_finiteType_isomorphism_families
   have hc' : IsLimit c' := isLimitOfPreserves F (hc.overPost iS)
   let e : S.left ≅ c'.pt :=
     (Over.forget _).mapIso eS ≪≫ pullbackSymmetry S₀.hom (c.π.app iS)
-  have hS₀ft : LocallyOfFiniteType S₀.hom := by
+  have hS₀ft : AlgebraicGeometry.LocallyOfFiniteType S₀.hom := by
     have := hS₀.1
     infer_instance
-  have : QuasiCompact S₀.hom := hS₀.2.1
-  have : QuasiSeparated S₀.hom := hS₀.2.2
+  have : AlgebraicGeometry.QuasiCompact S₀.hom := hS₀.2.1
+  have : AlgebraicGeometry.QuasiSeparated S₀.hom := hS₀.2.2
   have : ∀ i, CompactSpace (D'.obj i) := fun i => by
-    change CompactSpace (pullback (D.map i.hom) S₀.hom : Scheme)
-    exact QuasiCompact.compactSpace_of_compactSpace (pullback.fst _ _)
+    change CompactSpace (pullback (D.map i.hom) S₀.hom : AlgebraicGeometry.Scheme)
+    exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst _ _)
   have : ∀ i, QuasiSeparatedSpace (D'.obj i) := fun i => by
-    change QuasiSeparatedSpace (pullback (D.map i.hom) S₀.hom : Scheme)
-    exact quasiSeparatedSpace_of_quasiSeparated (pullback.fst _ _)
-  have : ∀ {i j} (f : i ⟶ j), IsAffineHom (D'.map f) := by
+    change QuasiSeparatedSpace (pullback (D.map i.hom) S₀.hom : AlgebraicGeometry.Scheme)
+    exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst _ _)
+  have : ∀ {i j} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D'.map f) := by
     intro i j f
-    change IsAffineHom ((Over.pullback S₀.hom).map ((Over.post D).map f)).left
-    exact MorphismProperty.overPullbackMap (P := @IsAffineHom) _ _
-      (inferInstanceAs (IsAffineHom (D.map f.left)))
-  have : IsLocallyNoetherian S.left := LocallyOfFiniteType.isLocallyNoetherian S.hom
-  have hmap (Z : Over S.left) [LocallyOfFiniteType Z.hom] [QuasiCompact Z.hom] :
+    change AlgebraicGeometry.IsAffineHom ((Over.pullback S₀.hom).map ((Over.post D).map f)).left
+    exact MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.IsAffineHom) _ _
+      (inferInstanceAs (AlgebraicGeometry.IsAffineHom (D.map f.left)))
+  have : AlgebraicGeometry.IsLocallyNoetherian S.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.hom
+  have hmap (Z : Over S.left) [AlgebraicGeometry.LocallyOfFiniteType Z.hom] [AlgebraicGeometry.QuasiCompact Z.hom] :
       AlgebraicGeometry.FinitePresentation ((Over.map e.hom).obj Z).hom := by
     have := (AlgebraicGeometry.finitePresentation_of_finiteType Z.hom).1
     have := (AlgebraicGeometry.finitePresentation_of_finiteType Z.hom).2.2
@@ -457,10 +459,10 @@ public theorem exists_countable_finiteType_isomorphism_families
   have : Algebra.FiniteType ℤ (↑A) :=
     (Subalgebra.fg_iff_finiteType A).mp j.left.unop.property
   have : IsNoetherianRing (↑A) := Algebra.FiniteType.isNoetherianRing ℤ (↑A)
-  let Sbase : Over (Spec (.of (↑A))) :=
+  let Sbase : Over (AlgebraicGeometry.Spec (.of (↑A))) :=
     Over.mk (pullback.fst (D.map j.hom) S₀.hom)
   have hS₂X : AlgebraicGeometry.FinitePresentation Sbase.hom := by
-    have : LocallyOfFinitePresentation S₀.hom := hS₀.1
+    have : AlgebraicGeometry.LocallyOfFinitePresentation S₀.hom := hS₀.1
     change AlgebraicGeometry.FinitePresentation (pullback.fst (D.map j.hom) S₀.hom)
     exact ⟨inferInstance, inferInstance, inferInstance⟩
   have ha : a ≫ Sbase.hom = S.hom ≫ c.π.app j.left := by
@@ -483,21 +485,21 @@ public theorem exists_countable_finiteType_isomorphism_families
         = S.hom ≫ c.π.app j.left :=
       congrArg (fun t => t ≫ c.π.app j.left) he
     exact h₁.trans (h₂.trans (h₃.trans h₄))
-  let P : Over (Spec (.of (↑A))) → Prop := fun Z =>
-    LocallyOfFiniteType Z.hom ∧ QuasiCompact Z.hom
+  let P : Over (AlgebraicGeometry.Spec (.of (↑A))) → Prop := fun Z =>
+    AlgebraicGeometry.LocallyOfFiniteType Z.hom ∧ AlgebraicGeometry.QuasiCompact Z.hom
   let C := ObjectProperty.FullSubcategory P
-  let Q := Quotient (isIsomorphicSetoid C)
+  let Q := _root_.Quotient (isIsomorphicSetoid C)
   have hQ : Countable Q :=
     AlgebraicGeometry.countable_isomorphismClasses_of_finiteType (↑A)
   let rep (q : Q) : C := Quotient.out q
   let M := Σ q : Q, (rep q).obj ⟶ Sbase
   have hM : Countable M := by
     have : ∀ q : Q, Countable ((rep q).obj ⟶ Sbase) := fun q => by
-      have : LocallyOfFiniteType (rep q).obj.hom := (rep q).property.1
-      have : QuasiCompact (rep q).obj.hom := (rep q).property.2
-      have : LocallyOfFinitePresentation Sbase.hom := hS₂X.1
-      have : LocallyOfFiniteType Sbase.hom := inferInstance
-      have : QuasiCompact Sbase.hom := hS₂X.2.1
+      have : AlgebraicGeometry.LocallyOfFiniteType (rep q).obj.hom := (rep q).property.1
+      have : AlgebraicGeometry.QuasiCompact (rep q).obj.hom := (rep q).property.2
+      have : AlgebraicGeometry.LocallyOfFinitePresentation Sbase.hom := hS₂X.1
+      have : AlgebraicGeometry.LocallyOfFiniteType Sbase.hom := inferInstance
+      have : AlgebraicGeometry.QuasiCompact Sbase.hom := hS₂X.2.1
       exact AlgebraicGeometry.countable_hom_of_finiteType
         (rep q).obj Sbase
     infer_instance
@@ -507,30 +509,30 @@ public theorem exists_countable_finiteType_isomorphism_families
   let I := {m : M // Good m}
   let Tbase (i : I) : Over Sbase.left := Over.mk i.val.2.left
   have hTbase (i : I) :
-      LocallyOfFiniteType (Tbase i).hom ∧ QuasiCompact (Tbase i).hom := by
+      AlgebraicGeometry.LocallyOfFiniteType (Tbase i).hom ∧ AlgebraicGeometry.QuasiCompact (Tbase i).hom := by
     let q := i.val.1
     let f := i.val.2
-    have : LocallyOfFiniteType (rep q).obj.hom := (rep q).property.1
-    have : QuasiCompact (rep q).obj.hom := (rep q).property.2
-    have hcomp : LocallyOfFiniteType (f.left ≫ Sbase.hom) := by
+    have : AlgebraicGeometry.LocallyOfFiniteType (rep q).obj.hom := (rep q).property.1
+    have : AlgebraicGeometry.QuasiCompact (rep q).obj.hom := (rep q).property.2
+    have hcomp : AlgebraicGeometry.LocallyOfFiniteType (f.left ≫ Sbase.hom) := by
       rw [f.w]
       exact (rep q).property.1
-    have : LocallyOfFiniteType f.left := locallyOfFiniteType_of_comp f.left Sbase.hom
-    have : IsLocallyNoetherian (rep q).obj.left :=
-      LocallyOfFiniteType.isLocallyNoetherian (rep q).obj.hom
+    have : AlgebraicGeometry.LocallyOfFiniteType f.left := AlgebraicGeometry.locallyOfFiniteType_of_comp f.left Sbase.hom
+    have : AlgebraicGeometry.IsLocallyNoetherian (rep q).obj.left :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (rep q).obj.hom
     have : CompactSpace (rep q).obj.left :=
-      QuasiCompact.compactSpace_of_compactSpace (rep q).obj.hom
-    have : IsNoetherian (rep q).obj.left := {}
-    have : QuasiCompact f.left := quasiCompact_of_noetherianSpace_source f.left
-    exact ⟨by change LocallyOfFiniteType f.left; infer_instance,
-      by change QuasiCompact f.left; infer_instance⟩
+      AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (rep q).obj.hom
+    have : AlgebraicGeometry.IsNoetherian (rep q).obj.left := {}
+    have : AlgebraicGeometry.QuasiCompact f.left := AlgebraicGeometry.quasiCompact_of_noetherianSpace_source f.left
+    exact ⟨by change AlgebraicGeometry.LocallyOfFiniteType f.left; infer_instance,
+      by change AlgebraicGeometry.QuasiCompact f.left; infer_instance⟩
   let T (i : I) : Over S.left := (Over.pullback a).obj (Tbase i)
-  have hT (i : I) : LocallyOfFiniteType (T i).hom ∧ QuasiCompact (T i).hom := by
-    change LocallyOfFiniteType (pullback.snd (Tbase i).hom a) ∧
-      QuasiCompact (pullback.snd (Tbase i).hom a)
-    exact ⟨locallyOfFiniteType_isStableUnderBaseChange.of_isPullback
+  have hT (i : I) : AlgebraicGeometry.LocallyOfFiniteType (T i).hom ∧ AlgebraicGeometry.QuasiCompact (T i).hom := by
+    change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd (Tbase i).hom a) ∧
+      AlgebraicGeometry.QuasiCompact (pullback.snd (Tbase i).hom a)
+    exact ⟨AlgebraicGeometry.locallyOfFiniteType_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback (Tbase i).hom a) (hTbase i).1,
-      quasiCompact_isStableUnderBaseChange.of_isPullback
+      AlgebraicGeometry.quasiCompact_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback (Tbase i).hom a) (hTbase i).2⟩
   let H (i : I) : (Over.pullback (T i).hom).obj X ≅
       (Over.pullback (T i).hom).obj Y :=
@@ -560,10 +562,10 @@ public theorem exists_countable_finiteType_isomorphism_families
       have k₄ : (s.left ≫ S.hom) ≫ c.π.app j.left = c.π.app j.left :=
         (congrArg (fun t => t ≫ c.π.app j.left) (Over.w s)).trans (Category.id_comp _)
       exact k₁.trans (k₂.trans (k₃.trans k₄))) hs'
-  have hkft : LocallyOfFiniteType (D.map f) := by
-    change LocallyOfFiniteType (Spec.map ((finGenSubalgebraDiagram K).map f.unop))
-    exact HasRingHomProperty.Spec_iff.mpr (finiteType_finGenSubalgebra_map f.unop)
-  have hkqc : QuasiCompact (D.map f) := inferInstance
+  have hkft : AlgebraicGeometry.LocallyOfFiniteType (D.map f) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map ((finGenSubalgebraDiagram K).map f.unop))
+    exact AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (finiteType_finGenSubalgebra_map f.unop)
+  have hkqc : AlgebraicGeometry.QuasiCompact (D.map f) := inferInstance
   let Z : C := ⟨Over.mk (D.map f), hkft, hkqc⟩
   let q : Q := Quotient.mk _ Z
   obtain ⟨eq₀⟩ : Nonempty (rep q ≅ Z) := Quotient.exact (Quotient.out_eq q)
@@ -591,19 +593,20 @@ whose two fibres are isomorphic over `K` lies in the image of some `S i ⟶ S`. 
 @[stacks 0G0X]
 public theorem exists_countable_finiteType_isomorphism_families_of_isAlgClosed
     {K : Type u} [Field K] [IsAlgClosed K]
-    (S : Over (Spec (.of K))) [LocallyOfFiniteType S.hom] [QuasiCompact S.hom]
+    (S : Over (AlgebraicGeometry.Spec (.of K))) [AlgebraicGeometry.LocallyOfFiniteType S.hom] [AlgebraicGeometry.QuasiCompact S.hom]
     (X Y : Over S.left)
-    [LocallyOfFiniteType X.hom] [QuasiCompact X.hom]
-    [LocallyOfFiniteType Y.hom] [QuasiCompact Y.hom] :
+    [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType Y.hom] [AlgebraicGeometry.QuasiCompact Y.hom] :
     ∃ (I : Type (u + 1)) (_ : Countable I) (T : I → Over S.left)
-      (_ : ∀ i, LocallyOfFiniteType (T i).hom ∧ QuasiCompact (T i).hom)
+      (_ : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (T i).hom ∧ AlgebraicGeometry.QuasiCompact (T i).hom)
       (_ : ∀ i, (Over.pullback (T i).hom).obj X ≅ (Over.pullback (T i).hom).obj Y),
-      ∀ (s : Over.mk (𝟙 (Spec (.of K))) ⟶ S),
+      ∀ (s : Over.mk (𝟙 (AlgebraicGeometry.Spec (.of K))) ⟶ S),
         Nonempty ((Over.pullback s.left).obj X ≅ (Over.pullback s.left).obj Y) →
-          ∃ (i : I) (t : Spec (.of K) ⟶ (T i).left),
+          ∃ (i : I) (t : AlgebraicGeometry.Spec (.of K) ⟶ (T i).left),
             t ≫ (T i).hom = s.left :=
   exists_countable_finiteType_isomorphism_families S X Y
 
 end AlgebraicGeometry
 
 end
+end Stacks

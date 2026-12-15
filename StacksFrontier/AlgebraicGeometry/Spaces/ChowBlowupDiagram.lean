@@ -56,15 +56,17 @@ conclusion, for the given `f`, as an explicit input; it carries no `@[stacks]` a
 * [Stacks Project, Tag 088N](https://stacks.math.columbia.edu/tag/088N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The diagram of Stacks 088R and 088S exists.**  For a morphism `f : X ⟶ Y` of algebraic
 spaces over `S`, an open subspace `U ⊆ X` and a morphism `i : U ⟶ ℙⁿ_Y`, there are algebraic
@@ -113,7 +115,7 @@ immersion into `ℙⁿ_Y` over `Y`; `U` is quasi-compact because `X` is Noetheri
 This declaration carries no `@[stacks]` attribute: it takes the conclusion of Stacks 088R as
 the input `hdiagram`. -/
 theorem exists_denseOpen_hasChowBlowupDiagram_of_forall
-    (hTop : B.Contains (⊤_ Scheme.{u}))
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hsep : IsSeparated B S hS f) (hft : IsFiniteType B S hS f)
@@ -150,3 +152,4 @@ theorem exists_denseOpen_hasChowBlowupDiagram_of_forall
 end AlgebraicGeometry.Space
 
 end
+end Stacks

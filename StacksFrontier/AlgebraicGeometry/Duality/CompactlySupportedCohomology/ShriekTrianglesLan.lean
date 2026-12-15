@@ -23,9 +23,10 @@ Results complementing
 `StacksFrontier.AlgebraicGeometry.Duality.CompactlySupportedCohomology.ShriekTriangles`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -56,13 +57,14 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {U X : Scheme.{u}}
+variable {U X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The restriction to `U` of a vertex system of an inverse system of triangles over `X`, when the
 restricted system of triangles is constant at `T`, is the constant system at the corresponding
 vertex of `T`. -/
-def vertexRestrictIso (j : U ⟶ X) [IsOpenImmersion j] [IsLocallyNoetherian X]
+def vertexRestrictIso (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsLocallyNoetherian X]
     {TX : ℕᵒᵖ ⥤ Triangle (BoundedCoherentDerived X)} {T : Triangle (BoundedCoherentDerived U)}
     (eR : TX ⋙ (restrictBoundedCoherentLift j).mapTriangle ≅ (Functor.const ℕᵒᵖ).obj T)
     (π : Triangle (BoundedCoherentDerived X) ⥤ BoundedCoherentDerived X)
@@ -72,14 +74,15 @@ def vertexRestrictIso (j : U ⟶ X) [IsOpenImmersion j] [IsLocallyNoetherian X]
   Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft TX w ≪≫ (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight eR π' ≪≫ Functor.constComp _ _ _
 
-variable {X' Y : Scheme.{u}}
+variable {X' Y : AlgebraicGeometry.Scheme.{u}}
 
 section FTS
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X₁ Y₁ : FTS S}
+variable {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X₁ Y₁ : FTS S}
 
 end FTS
 
 end AlgebraicGeometry
 
 end
+end Stacks

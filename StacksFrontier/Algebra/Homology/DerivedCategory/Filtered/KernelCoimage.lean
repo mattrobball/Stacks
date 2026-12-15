@@ -64,11 +64,12 @@ and, degreewise splitness being short exactness, the short exact sequence
 middle applies.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
-open CategoryTheory Limits Opposite HomologicalComplex
+open _root_.CategoryTheory Limits Opposite _root_.HomologicalComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -78,6 +79,7 @@ section KernelCoimage
 open CochainComplex.FilteredInjective.Resolution
 
 namespace CategoryTheory.FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
 variable {Y Y' Y'' Z T : FilteredObject 𝒜 ℤᵒᵖ}
 
@@ -192,7 +194,7 @@ public lemma kernelFilStepLift_comp_natTrans_app (d : Y ⟶ Y') (i : ℤᵒᵖ) 
 /-- The inclusion `Ker(d) ⟶ Y` is strict: the induced filtration is the preimage under `Ker(d) ⟶ Y`
 of the filtration of `Y`, a map into `F^i Y` landing in `Ker(d)` being killed by `d` on the `i`-th
 steps. -/
-public instance isStrictHom_kernelFilι (d : Y ⟶ Y') : IsStrictHom (kernelFilι d) := by
+public instance isStrictHom_kernelFilι (d : Y ⟶ Y') : CategoryTheory.FilteredObject.IsStrictHom (kernelFilι d) := by
   constructor
   intro i
   have key : ∀ s : PullbackCone (Y.filtration.ι.app i) (kernelFilι d).hom,
@@ -243,8 +245,8 @@ public theorem existsUnique_comp_kernelFilι (d : Y ⟶ Y') (t : Z ⟶ Y) (ht : 
 exhausted where that of `Y` is, and it vanishes where that of `Y` does, `F^q Ker(d)` being a
 subobject of `F^q Y`. This is the finiteness hypothesis [Stacks, Tag 05TT] and [Stacks, Tag 05TV]
 take on a filtered object; for a filtered complex they ask it of each degree separately. -/
-public lemma kernelFil_filtration_isFinite (d : Y ⟶ Y') (hY : Y.filtration.IsFinite) :
-    (kernelFil d).filtration.IsFinite := by
+public lemma kernelFil_filtration_isFinite (d : Y ⟶ Y') (hY : (Filtration.IsFinite Y.filtration)) :
+    (Filtration.IsFinite (kernelFil d).filtration) := by
   refine .of_exists ?_ ?_
   · obtain ⟨p, hp⟩ := hY.exists_isIso_ι
     exact ⟨p, isIso_kernelFilStep d hp⟩
@@ -357,8 +359,8 @@ public lemma coimageFilπ_comp_coimageFilι (d : Y ⟶ Y') :
   coimageFilπ_comp_coimageFilDesc d d (kernelFilι_comp_hom d)
 
 /-- The quotient filtration of `Coim(d)` is finite as soon as the filtration of `Y` is. -/
-public lemma coimageFil_filtration_isFinite (d : Y ⟶ Y') (hY : Y.filtration.IsFinite) :
-    (coimageFil d).filtration.IsFinite :=
+public lemma coimageFil_filtration_isFinite (d : Y ⟶ Y') (hY : (Filtration.IsFinite Y.filtration)) :
+    (Filtration.IsFinite (coimageFil d).filtration) :=
   cokernelObj_filtration_isFinite (kernelFilι d) hY
 
 /-! #### Exactness on the graded pieces -/
@@ -422,6 +424,7 @@ end KernelCoimage
 section SingleDegree
 
 namespace CategoryTheory.FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
 /-- The functor `Fil(𝒜) ⥤ Fil(CochainComplex 𝒜 ℤ)` placing a filtered object `A` in degree `j`:
 the complex `A[j]`, which is `A` in degree `j` and zero elsewhere, filtered by the subcomplexes
@@ -560,7 +563,7 @@ public lemma shortExact_gradedPiece_singleFil_map {A B C : FilteredObject 𝒜 �
 the complex and its filtration steps vanish, and in degree `j` the filtration is that of `A`. This
 is the degreewise finiteness [Stacks, Tag 05TT] and [Stacks, Tag 05TV] take. -/
 public lemma isDegreewiseFinite_singleFil (j : ℤ) {A : FilteredObject 𝒜 ℤᵒᵖ}
-    (hA : A.filtration.IsFinite) (n : ℤ) :
+    (hA : (Filtration.IsFinite A.filtration)) (n : ℤ) :
     ∃ p q : ℤ, IsIso ((((singleFil j).obj A).filtration.ι.app (op p)).f n) ∧
       IsZero ((((singleFil j).obj A).filtration.obj (op q)).X n) := by
   obtain ⟨p, hp⟩ := hA.exists_isIso_ι
@@ -579,8 +582,9 @@ end SingleDegree
 section TermwiseSplitConsequences
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
-open CategoryTheory.FilteredObject CochainComplex.FilteredInjective.Resolution
+open CategoryTheory.FilteredObject _root_.CategoryTheory.FilteredObject CochainComplex.FilteredInjective.Resolution
 
 /-- A morphism of filtered complexes, read in a fixed degree. -/
 @[implicit_reducible]
@@ -893,3 +897,4 @@ end CochainComplex
 end TermwiseSplitConsequences
 
 end
+end Stacks

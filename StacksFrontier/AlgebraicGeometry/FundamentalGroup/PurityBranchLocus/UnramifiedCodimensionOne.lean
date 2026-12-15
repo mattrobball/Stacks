@@ -56,22 +56,24 @@ affine witness with no finiteness hypothesis.
 * [Stacks Project, Tag 0BJH](https://stacks.math.columbia.edu/tag/0BJH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Dimension of local rings -/
 
 /-- The local ring of a scheme at a point which is not the generic point of an irreducible
 component has positive dimension. -/
 @[ega "I 2.4.3" "partial"]
-private lemma one_le_ringKrullDim_stalk_of_notMem_genericPoints (X : Scheme.{u}) (x : X)
+private lemma one_le_ringKrullDim_stalk_of_notMem_genericPoints (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (hx : x ∉ genericPoints X) : 1 ≤ ringKrullDim (X.presheaf.stalk x) := by
-  rw [ringKrullDim_stalk_eq_coheight]
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
   have hpos : 0 < Order.coheight x :=
     Order.coheight_pos.mpr fun hmax => hx ((mem_genericPoints_iff_isMax X x).mpr hmax)
   simpa only [← WithBot.coe_one] using
@@ -91,7 +93,7 @@ private lemma height_eq_height_of_liesOver_of_flat_of_quasiFiniteAt
 /-- A flat morphism of schemes which is quasi-finite at a point of a locally Noetherian source
 does not change the dimension of the local ring there. -/
 private lemma ringKrullDim_stalk_eq_of_flat_of_quasiFiniteAt
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian X] [Flat f] (x : X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.Flat f] (x : X)
     (hqf : f.QuasiFiniteAt x) :
     ringKrullDim (X.presheaf.stalk x) = ringKrullDim (Y.presheaf.stalk (f x)) := by
   let A := Y.presheaf.stalk (f x)
@@ -103,7 +105,7 @@ private lemma ringKrullDim_stalk_eq_of_flat_of_quasiFiniteAt
   have _ : (IsLocalRing.maximalIdeal B).LiesOver (IsLocalRing.maximalIdeal A) :=
     ⟨(IsLocalRing.maximalIdeal_comap (algebraMap A B)).symm⟩
   have _ : Module.Flat A B :=
-    RingHom.flat_algebraMap_iff.mp ((Flat.iff_flat_stalkMap f).mp inferInstance x)
+    RingHom.flat_algebraMap_iff.mp ((AlgebraicGeometry.Flat.iff_flat_stalkMap f).mp inferInstance x)
   have _ : Algebra.QuasiFinite A B := RingHom.quasiFinite_algebraMap.mp hqf
   rw [← IsLocalRing.maximalIdeal_height_eq_ringKrullDim (R := B),
     ← IsLocalRing.maximalIdeal_height_eq_ringKrullDim (R := A)]
@@ -114,7 +116,7 @@ private lemma ringKrullDim_stalk_eq_of_flat_of_quasiFiniteAt
 sheaf and not the generic point of an irreducible component has a one-dimensional generization
 still lying in that support. -/
 private lemma exists_specializes_ringKrullDim_stalk_eq_one_mem_support
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (I : X.IdealSheafData)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData)
     (hI : Stacks.Divisors.IsLocallyPrincipal I)
     (x : X) (hx : x ∉ genericPoints X) (hxI : x ∈ I.support) :
     ∃ x' : X, x' ⤳ x ∧ ringKrullDim (X.presheaf.stalk x') = 1 ∧ x' ∈ I.support := by
@@ -129,7 +131,7 @@ private lemma exists_specializes_ringKrullDim_stalk_eq_one_mem_support
   have hsx : U.property.fromSpec s = x := U.property.fromSpec_primeIdealOf ⟨x, hxU⟩
   have hxa : x ∉ X.basicOpen a := by
     have hz := (I.mem_support_iff_of_mem hxU).mp hxI
-    rw [Scheme.mem_zeroLocus_iff] at hz
+    rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at hz
     exact hz a hprincipal.generator_mem
   have haMax : algebraMap R A a ∈ IsLocalRing.maximalIdeal A := by
     refine (IsLocalization.AtPrime.to_map_mem_maximal_iff A s.asIdeal a).2 ?_
@@ -149,17 +151,17 @@ private lemma exists_specializes_ringKrullDim_stalk_eq_one_mem_support
   have hat : a ∈ Ideal.under R p := hap
   have htheight : (Ideal.under R p).height = 1 := by
     rwa [IsLocalization.height_under s.asIdeal.primeCompl p]
-  let z : Spec R := ⟨Ideal.under R p, inferInstance⟩
+  let z : AlgebraicGeometry.Spec R := ⟨Ideal.under R p, inferInstance⟩
   have hspec : U.property.fromSpec z ⤳ x :=
     hsx ▸ U.property.fromSpec.base.hom.map_specializes ((PrimeSpectrum.le_iff_specializes z
         s).mp htle)
   refine ⟨U.property.fromSpec z, hspec, ?_, ?_⟩
-  · have _ : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
-    rw [ringKrullDim_stalk_eq_coheight, coheight_eq_of_isOpenImmersion U.property.fromSpec,
-      ← idealHeight_eq_coheight (CommRingCat.of R) z]
+  · have _ : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, AlgebraicGeometry.coheight_eq_of_isOpenImmersion U.property.fromSpec,
+      ← AlgebraicGeometry.idealHeight_eq_coheight (CommRingCat.of R) z]
     exact_mod_cast htheight
   · refine (I.mem_support_iff_of_mem (U := U) (hspec.mem_open U.val.is_open' hxU)).mpr ?_
-    rw [Scheme.mem_zeroLocus_iff]
+    rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff]
     intro r hr
     have hrt : r ∈ Ideal.under R p := by
       rw [← hprincipal.span_singleton_generator] at hr
@@ -184,7 +186,7 @@ private lemma specializes_of_specializes_of_isClosedMap
 /-! ### Unramifiedness and étaleness at a point under restriction -/
 
 /-- An affine witness of unramifiedness at a point makes the stalk map formally unramified. -/
-private lemma formallyUnramified_stalkMap_of_unramifiedAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+private lemma formallyUnramified_stalkMap_of_unramifiedAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     (h : UnramifiedAt f x) : (f.stalkMap x).hom.FormallyUnramified := by
   obtain ⟨V, hV, hxV, U, hU, hVU, halg⟩ := h
   let _ := (f.appLE U V hVU).hom.toAlgebra
@@ -193,8 +195,8 @@ private lemma formallyUnramified_stalkMap_of_unramifiedAt {X Y : Scheme.{u}} (f 
 
 /-- Unramifiedness of a morphism at a point passes to a restriction of the morphism to a
 compatible pair of opens containing the point and its image. -/
-private lemma unramifiedAt_resLE_of_unramifiedAt {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
-    (V : X.Opens) (hVU : V ≤ f ⁻¹ᵁ U) [LocallyOfFiniteType (f.resLE U V hVU)]
+private lemma unramifiedAt_resLE_of_unramifiedAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
+    (V : X.Opens) (hVU : V ≤ f ⁻¹ᵁ U) [AlgebraicGeometry.LocallyOfFiniteType (f.resLE U V hVU)]
     (z : V.toScheme) (h : UnramifiedAt f (V.ι z)) : UnramifiedAt (f.resLE U V hVU) z := by
   rw [unramifiedAt_iff_formallyUnramified_stalkMap]
   exact (RingHom.FormallyUnramified.respectsIso.arrow_mk_iso_iff
@@ -202,11 +204,11 @@ private lemma unramifiedAt_resLE_of_unramifiedAt {X Y : Scheme.{u}} (f : X ⟶ Y
 
 /-- Unramifiedness of a morphism locally of finite type at a point of an open subscheme of its
 source is unramifiedness of the morphism at the image point. -/
-lemma unramifiedAt_comp_ι_iff {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
+lemma unramifiedAt_comp_ι_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
     (W : X.Opens) (y : W.toScheme) :
     UnramifiedAt (W.ι ≫ f) y ↔ UnramifiedAt f (W.ι y) := by
   rw [unramifiedAt_iff_formallyUnramified_stalkMap, unramifiedAt_iff_formallyUnramified_stalkMap,
-    Scheme.Hom.stalkMap_comp W.ι f y]
+    AlgebraicGeometry.Scheme.Hom.stalkMap_comp W.ι f y]
   exact RingHom.FormallyUnramified.respectsIso.cancel_right_isIso _ (W.ι.stalkMap y)
 
 /-- Over a locally Noetherian target, unramifiedness at a point is G-unramifiedness there: the
@@ -218,43 +220,43 @@ alias gUnramifiedAt_of_unramifiedAt :=
 private alias etaleAt_of_etaleAt_comp := AlgebraicGeometry.etaleAt_of_open_precomp
 
 /-- Étaleness at a point is preserved by composing with an open immersion of the target. -/
-private lemma etaleAt_comp_of_etaleAt {X Y Z : Scheme.{u}} (f : X ⟶ Y) (j : Y ⟶ Z)
-    [IsOpenImmersion j] (x : X) (h : EtaleAt f x) : EtaleAt (f ≫ j) x := by
+private lemma etaleAt_comp_of_etaleAt {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (j : Y ⟶ Z)
+    [AlgebraicGeometry.IsOpenImmersion j] (x : X) (h : EtaleAt f x) : EtaleAt (f ≫ j) x := by
   obtain ⟨A, hA, hxA, V, hV, hAV, hEt⟩ := h
-  have hW : IsAffineOpen (j ''ᵁ V) := j.isAffineOpen_iff_of_isOpenImmersion.mpr hV
+  have hW : AlgebraicGeometry.IsAffineOpen (j ''ᵁ V) := j.isAffineOpen_iff_of_isOpenImmersion.mpr hV
   have hAW : A ≤ (f ≫ j) ⁻¹ᵁ (j ''ᵁ V) := fun z hz => ⟨f z, hAV hz, rfl⟩
-  have _ : Etale (f.resLE V A hAV) := etale_resLE_of_appLE_etale f A hA V hV hAV hEt
+  have _ : AlgebraicGeometry.Etale (f.resLE V A hAV) := etale_resLE_of_appLE_etale f A hA V hV hAV hEt
   have heq : f.resLE V A hAV ≫ (j.isoImage V).hom = (f ≫ j).resLE (j ''ᵁ V) A hAW := by
     refine (cancel_mono (j ''ᵁ V).ι).1 ?_
-    rw [Category.assoc, Scheme.Hom.isoImage_hom_ι, Scheme.Hom.resLE_comp_ι,
-      ← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc]
-  have hres : Etale ((f ≫ j).resLE (j ''ᵁ V) A hAW) := by
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι,
+      ← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc]
+  have hres : AlgebraicGeometry.Etale ((f ≫ j).resLE (j ''ᵁ V) A hAW) := by
     rw [← heq]
     infer_instance
-  have _ : IsAffine A.toScheme := hA
-  have _ : IsAffine (j ''ᵁ V).toScheme := hW
+  have _ : AlgebraicGeometry.IsAffine A.toScheme := hA
+  have _ : AlgebraicGeometry.IsAffine (j ''ᵁ V).toScheme := hW
   exact ⟨A, hA, hxA, j ''ᵁ V, hW, hAW,
-    (RingHom.Etale.respectsIso.arrow_mk_iso_iff (arrowResLEAppIso (f ≫ j) (j ''ᵁ V) A hAW)).1
-      ((HasRingHomProperty.iff_of_isAffine (P := @Etale)).1 hres)⟩
+    (RingHom.Etale.respectsIso.arrow_mk_iso_iff (AlgebraicGeometry.arrowResLEAppIso (f ≫ j) (j ''ᵁ V) A hAW)).1
+      ((AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale)).1 hres)⟩
 
 /-! ### Étaleness from unramifiedness in codimension one -/
 
 /-- For a finite flat morphism and an étale morphism out of the same locally Noetherian source,
 the local rings at a point and at its two images have the same dimension. -/
 private lemma ringKrullDim_stalk_eq_of_isFinite_of_flat_of_etale
-    {W Bs Y : Scheme.{u}} [IsLocallyNoetherian W] (p : W ⟶ Bs) [IsFinite p] [Flat p]
-    (r : W ⟶ Y) [Etale r] (w : W) :
+    {W Bs Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian W] (p : W ⟶ Bs) [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Flat p]
+    (r : W ⟶ Y) [AlgebraicGeometry.Etale r] (w : W) :
     ringKrullDim (Bs.presheaf.stalk (p w)) = ringKrullDim (Y.presheaf.stalk (r w)) :=
-  (ringKrullDim_stalk_eq_of_flat_of_quasiFiniteAt p w (Scheme.Hom.quasiFiniteAt p w)).symm.trans
+  (ringKrullDim_stalk_eq_of_flat_of_quasiFiniteAt p w (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt p w)).symm.trans
     (ringKrullDim_stalk_eq_of_etale r w)
 
 /-- A point of the base of a finite locally free morphism with a unique preimage avoids the
 discriminant, provided the morphism is unramified at every point whose image under an étale map
 is a one-dimensional generization of the image of that preimage. -/
 private lemma notMem_discriminantIdeal_support_of_unramifiedAt_codimensionOne
-    {W Bs Y : Scheme.{u}} [IsLocallyNoetherian W] [IsLocallyNoetherian Bs]
-    (p : W ⟶ Bs) [IsFinite p] [Flat p] [Stacks.Morphisms.IsFiniteLocallyFree p]
-    (r : W ⟶ Y) [Etale r] (b : Bs) (v : W) (z : Y)
+    {W Bs Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian W] [AlgebraicGeometry.IsLocallyNoetherian Bs]
+    (p : W ⟶ Bs) [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Flat p] [Stacks.Morphisms.IsFiniteLocallyFree p]
+    (r : W ⟶ Y) [AlgebraicGeometry.Etale r] (b : Bs) (v : W) (z : Y)
     (hvuniq : ∀ y : W, p y = b → y = v) (hrv : r v = z) (hbgen : b ∉ genericPoints Bs)
     (hunr : ∀ w : W, r w ⤳ z → ringKrullDim (Y.presheaf.stalk (r w)) = 1 → UnramifiedAt p w) :
     b ∉ (Stacks.Discriminant.discriminantIdeal p).support := by
@@ -279,10 +281,10 @@ on the new base; a base point in its support would, the local ring there being
 positive-dimensional, have a one-dimensional generization carrying a ramified point, which the
 codimension-one hypothesis forbids. -/
 private lemma unramifiedAt_of_isFiniteNeighborhoodAt
-    {V' U' : Scheme.{u}} (g : V' ⟶ U') [IsLocallyNoetherian V'] [IsLocallyNoetherian U']
-    [LocallyOfFiniteType g] [Flat g] (z : V')
-    {Bs : Scheme.{u}} (q : Bs ⟶ U') [Etale q] (b : Bs) (W : (pullback g q).Opens)
-    (hfin : IsFinite (W.ι ≫ pullback.snd g q)) (v : W.toScheme)
+    {V' U' : AlgebraicGeometry.Scheme.{u}} (g : V' ⟶ U') [AlgebraicGeometry.IsLocallyNoetherian V'] [AlgebraicGeometry.IsLocallyNoetherian U']
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.Flat g] (z : V')
+    {Bs : AlgebraicGeometry.Scheme.{u}} (q : Bs ⟶ U') [AlgebraicGeometry.Etale q] (b : Bs) (W : (Limits.pullback g q).Opens)
+    (hfin : AlgebraicGeometry.IsFinite (W.ι ≫ pullback.snd g q)) (v : W.toScheme)
     (hv : (W.ι ≫ pullback.snd g q) v = b)
     (hvuniq : ∀ y : W.toScheme, (W.ι ≫ pullback.snd g q) y = b → y = v)
     (hrv : (W.ι ≫ pullback.fst g q) v = z)
@@ -292,10 +294,10 @@ private lemma unramifiedAt_of_isFiniteNeighborhoodAt
   classical
   set p := W.ι ≫ pullback.snd g q
   set r := W.ι ≫ pullback.fst g q
-  have _ : IsFinite p := hfin
-  have _ : IsLocallyNoetherian (pullback g q) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.fst g q)
-  have _ : IsLocallyNoetherian Bs := LocallyOfFiniteType.isLocallyNoetherian q
+  have _ : AlgebraicGeometry.IsFinite p := hfin
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback g q) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.fst g q)
+  have _ : AlgebraicGeometry.IsLocallyNoetherian Bs := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
   have _ : Stacks.Morphisms.IsFiniteLocallyFree p :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_of_isLocallyNoetherian p).2
       ⟨hfin, inferInstance⟩
@@ -327,32 +329,32 @@ is étale at that point, provided it is unramified at every one-dimensional gene
 point. -/
 @[stacks 0BJH]
 public theorem etaleAt_of_flat_of_unramifiedAt_codimensionOne
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [Flat f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.Flat f]
     (x : X) (hqf : quasiFiniteAt f x) (hgen : x ∉ genericPoints X)
     (hunr : ∀ x' : X, x' ⤳ x → ringKrullDim (X.presheaf.stalk x') = 1 → UnramifiedAt f x') :
     EtaleAt f x := by
   classical
   obtain ⟨U, V, hxV, hVU, hft⟩ := hqf.1
-  have _ : IsAffine V.val.toScheme := V.property
-  have _ : IsAffine U.val.toScheme := U.property
-  have _ : LocallyOfFiniteType (f.resLE U.val V.val hVU) :=
-    (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)).2
+  have _ : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
+  have _ : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (f.resLE U.val V.val hVU) :=
+    (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)).2
       ((RingHom.finiteType_respectsIso.arrow_mk_iso_iff
-        (arrowResLEAppIso f U.val V.val hVU)).mpr hft)
+        (AlgebraicGeometry.arrowResLEAppIso f U.val V.val hVU)).mpr hft)
   set f₀ := f.resLE U.val V.val hVU
   set x₀ : V.val.toScheme := ⟨x, hxV⟩
   -- Replace the assertion by the corresponding one for the restriction to the affine opens.
   refine etaleAt_of_etaleAt_comp V.val.ι f x₀ ?_
-  rw [← Scheme.Hom.resLE_comp_ι f hVU]
+  rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hVU]
   refine etaleAt_comp_of_etaleAt f₀ U.val.ι x₀ ?_
   -- Flatness is global, so only unramifiedness at the point is at stake.
   refine (etaleAt_iff_isFlatAt_and_gUnramifiedAt f₀ x₀).mpr
-    ⟨(Flat.iff_flat_stalkMap f₀).mp inferInstance x₀, gUnramifiedAt_of_unramifiedAt f₀ x₀ ?_⟩
+    ⟨(AlgebraicGeometry.Flat.iff_flat_stalkMap f₀).mp inferInstance x₀, gUnramifiedAt_of_unramifiedAt f₀ x₀ ?_⟩
   -- The point is isolated in its fibre, so an elementary étale base change makes the morphism
   -- finite near it.
   have hqf₀ : quasiFiniteAt f₀ x₀ :=
-    ⟨⟨⟨⊤, isAffineOpen_top _⟩, ⟨⊤, isAffineOpen_top _⟩, by simp, by simp,
-        f₀.finiteType_appLE (isAffineOpen_top _) (isAffineOpen_top _) (by simp)⟩,
+    ⟨⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, by simp, by simp,
+        f₀.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) (AlgebraicGeometry.isAffineOpen_top _) (by simp)⟩,
       (RingHom.QuasiFinite.respectsIso.arrow_mk_iso_iff
         (f.resLEStalkMap hVU x₀)).mpr hqf.2⟩
   obtain ⟨N⟩ :=
@@ -370,3 +372,4 @@ public theorem etaleAt_of_flat_of_unramifiedAt_codimensionOne
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -73,7 +73,7 @@ theorem subsingleton_of_topologicalKrullDim_le_zero {Y : Type*} [TopologicalSpac
 
 /-- On an integral scheme with a single point, evaluating a global section in the residue field
 at that point is an isomorphism of rings. -/
-theorem isIso_Γevaluation_of_isIntegral_of_subsingleton {Y : Scheme.{u}} [IsIntegral Y]
+theorem isIso_Γevaluation_of_isIntegral_of_subsingleton {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
     [Subsingleton Y] (x : Y) : IsIso (Y.Γevaluation x) := by
   have hgerm : Function.Surjective (Y.presheaf.germ ⊤ x trivial).hom := by
     intro t
@@ -91,7 +91,7 @@ theorem isIso_Γevaluation_of_isIntegral_of_subsingleton {Y : Scheme.{u}} [IsInt
 point and `f : Y ⟶ Spec(k)`, the residue degree of `f` is the dimension of the ring of global
 sections of `Y` as a `k`-vector space. -/
 theorem residueDegree_eq_finrank_globalSections (k : Type u) [Field k] {Y : Scheme.{u}}
-    (f : Y ⟶ AlgebraicGeometry.Spec (.of k)) [IsIntegral Y] [Subsingleton Y] (η : Y) :
+    (f : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsIntegral Y] [Subsingleton Y] (η : Y) :
     letI : Algebra k Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     f.residueDegree η = Module.finrank k Γ(Y, ⊤) := by
   let S := AlgebraicGeometry.Spec (CommRingCat.of k)
@@ -133,7 +133,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation 
 /-- An integral closed subscheme of delta-dimension zero of a scheme locally of finite type over
 a field has a single point. -/
 theorem subsingleton_subscheme_of_schemeDeltaDimension_eq_zero [LocallyOfFiniteType p]
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension (fieldChowSituation k) (W.subschemeι ≫ p) = (0 : EInt)) :
     Subsingleton W.subscheme := by
   have := hW
@@ -150,7 +150,7 @@ theorem subsingleton_subscheme_of_schemeDeltaDimension_eq_zero [LocallyOfFiniteT
 `p` at the generic point of such a subscheme `Z` is `dim_k Γ(Z, 𝒪_Z)`, the degree of
 `Z → Spec(k)`. -/
 theorem residueDegree_genericPointOf_eq_finrank [LocallyOfFiniteType p] (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension (fieldChowSituation k) (W.subschemeι ≫ p) = (0 : EInt)) :
     letI : Algebra k Γ(W.subscheme, ⊤) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ (W.subschemeι ≫ p).appTop).hom.toAlgebra
@@ -171,7 +171,7 @@ degrees, and the residue degree at the generic point of `Z_i` is `dim_k Γ(Z_i, 
 @[stacks 0AZ2]
 theorem cycleDegree_eq_sum_finrank [IsProper p] (s : (fieldChowSituation k).S)
     (α : CycleGroup (fieldChowSituation k) p 0) {J : Type*} [Fintype J]
-    (W : J → X.IdealSheafData) (hW : ∀ i, IsIntegral (W i).subscheme) (n : J → ℤ)
+    (W : J → X.IdealSheafData) (hW : ∀ i, AlgebraicGeometry.IsIntegral (W i).subscheme) (n : J → ℤ)
     (hDim : ∀ i, schemeDeltaDimension (fieldChowSituation k) ((W i).subschemeι ≫ p) = (0 : EInt))
     (hα : α.val = ∑ i, @Function.locallyFinsuppWithin.single X _ ℤ (Classical.decEq X) _
       (genericPointOf (W i) (hW i)) (n i)) :

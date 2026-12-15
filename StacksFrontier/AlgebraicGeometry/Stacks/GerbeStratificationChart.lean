@@ -84,19 +84,21 @@ source `h` and target `γ • h`, so the vertical isomorphism `a(h) ⟶ a(h')` o
 * [Stacks Project, Tag 06RE](https://stacks.math.columbia.edu/tag/06RE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.PPowerWeighted
+open scoped _root_.AlgebraicGeometry
 
 /-- The base `Spec ℤ` of the site. -/
-local macro "𝒵" : term => `(Spec (CommRingCat.of (ULift ℤ)))
+local macro "𝒵" : term => `(_root_.AlgebraicGeometry.Spec (CommRingCat.of (ULift ℤ)))
 
 variable (𝒞 : BigFppfSite.{u}) (k : Type u) [CommRing k] (p : ℕ)
-  (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k))))
+  (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k))))
 
 /-- **Stacks 06RE.** The quotient stack `[U/𝐆_m]` of the weighted action, as an object of the
 2-category of algebraic stacks over `Spec ℤ` (Stacks 03YP): the small model
@@ -173,7 +175,7 @@ theorem isRepresentableByAlgebraicSpaces_chart :
     (Space.contains_specULiftZ 𝒞)
     (𝒳 := Stack.schemeFibredCategory 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) (totalSiteObject 𝒞 k hU))
     (𝒴 := (weightedQuotientStack.{u, w} 𝒞 k p hU).val)
-    (𝒴' := CatFiberedInGroupoids.mk (Stack.quotientStack (actionGroupoidOverBase 𝒞 k p hU))
+    (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk (Stack.quotientStack (actionGroupoidOverBase 𝒞 k p hU))
       (Stack.isFiberedInGroupoids_quotientStack _))
     (chart.{u, w} 𝒞 k p hU).hom.hom
     (Stack.schemePresentationHom (G := actionGroupoidOverBase 𝒞 k p hU) (objectsIso 𝒞 k p hU).hom)
@@ -205,7 +207,7 @@ theorem relativeProperty_chart
     (𝒳 := Stack.schemeFibredCategory 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) (totalSiteObject 𝒞 k hU))
     (𝒴 := (weightedQuotientStack.{u, w} 𝒞 k p hU).val)
     (𝒳' := Stack.schemeFibredCategory 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) (totalSiteObject 𝒞 k hU))
-    (𝒴' := CatFiberedInGroupoids.mk (Stack.quotientStack (actionGroupoidOverBase 𝒞 k p hU))
+    (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk (Stack.quotientStack (actionGroupoidOverBase 𝒞 k p hU))
       (Stack.isFiberedInGroupoids_quotientStack _))
     (Stack.schemePresentationHom (G := actionGroupoidOverBase 𝒞 k p hU) (objectsIso 𝒞 k p hU).hom)
     (chart.{u, w} 𝒞 k p hU).hom.hom (BasedFunctor.id _) (presentingFunctor.{u, w} 𝒞 k p hU)
@@ -271,11 +273,11 @@ theorem isHomLift_iff_shrink {R T : BigFppfOver 𝒞 𝒵 (Space.contains_specUL
     (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.IsHomLift f θ ↔
       (Stack.quotientStack (actionGroupoidOverBase 𝒞 k p hU)).p.IsHomLift f
         ((ShrinkHoms.inverse (Stack.quotientStack (actionGroupoidOverBase 𝒞 k p hU)).obj).map θ) :=
-  ⟨fun h => have := h; Functor.isHomLift_map_of_comp_eq
+  ⟨fun h => have := h; CategoryTheory.Functor.isHomLift_map_of_comp_eq
       (G := ShrinkHoms.inverse (Stack.quotientStack (actionGroupoidOverBase 𝒞 k p hU)).obj)
       (q := (Stack.quotientStack (actionGroupoidOverBase 𝒞 k p hU)).p)
       (p := (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p) rfl f θ,
-    fun h => Functor.isHomLift_of_isHomLift_map_of_comp_eq
+    fun h => CategoryTheory.Functor.isHomLift_of_isHomLift_map_of_comp_eq
       (G := ShrinkHoms.inverse (Stack.quotientStack (actionGroupoidOverBase 𝒞 k p hU)).obj)
       (q := (Stack.quotientStack (actionGroupoidOverBase 𝒞 k p hU)).p)
       (p := (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p) rfl f θ h⟩
@@ -315,7 +317,7 @@ theorem exists_chart_isHomLift (T : BigFppfOver 𝒞 𝒵 (Space.contains_specUL
     ⟨(objectsIso 𝒞 k p hU).inv.app (op b) x, objectsIso_hom_inv_apply p x⟩
   have hψ : (Stack.quotientStack (actionGroupoidOverBase 𝒞 k p hU)).p.IsHomLift g
       (e.hom.val ≫ Functor.IsPreFibered.pullbackMap ξ'.property g) :=
-    Functor.isHomLift_comp_of_isHomLift_id _ _ _ g e.hom.property inferInstance
+    CategoryTheory.Functor.isHomLift_comp_of_isHomLift_id _ _ _ g e.hom.property inferInstance
   exact ⟨h, _, isHomLift_shrink_functor_map.{u, w} p g _ hψ⟩
 
 section CoGrothendieckFibre
@@ -344,7 +346,7 @@ theorem coGrothendieck_restriction_comp_ι (G : 𝒮ᵒᵖ ⥤ Cat.{w, u}) {V W 
   subst ea ea' hr
   refine Pseudofunctor.CoGrothendieck.Hom.ext _ _
     ((Category.comp_id g).trans (Category.id_comp g).symm) ?_
-  rw [PresheafOfCategories.comp_fiber, PresheafOfCategories.comp_fiber]
+  rw [CategoryTheory.PresheafOfCategories.comp_fiber, CategoryTheory.PresheafOfCategories.comp_fiber]
   dsimp only [Pseudofunctor.CoGrothendieck.ι_map_base, Pseudofunctor.CoGrothendieck.ι_map_fiber,
     Pseudofunctor.CoGrothendieck.ι_obj_fiber, Pseudofunctor.CoGrothendieck.ι_obj_base,
     Functor.toPseudofunctor'_obj, Functor.toPseudofunctor'_map, Functor.toPseudofunctor'_mapId,
@@ -723,7 +725,7 @@ variable {𝒞 k hU}
 
 /-- The weighted quotient stack is fibred in groupoids over the site. -/
 theorem isFiberedInGroupoids_weightedQuotientStack :
-    (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p) :=
   (weightedQuotientStack.{u, w} 𝒞 k p hU).val.isFiberedInGroupoids
 
 /-- The weighted quotient stack is a fibred category over the site. -/
@@ -783,9 +785,9 @@ theorem chartHom_comp {V₁ V₂ W : BigFppfOver 𝒞 𝒵 (Space.contains_specU
 `h` along `f : V ⟶ W` and the chart object of `f ≫ h`: both are cartesian over `f`. -/
 noncomputable def chartPullbackIso {V W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)}
     (h : W ⟶ totalSiteObject 𝒞 k hU) (f : V ⟶ W) :
-    Functor.pullbackFiber (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p (chartFiber.{u, w} p h)
+    CategoryTheory.Functor.pullbackFiber (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p (chartFiber.{u, w} p h)
         f ≅ chartFiber.{u, w} p (f ≫ h) :=
-  let φ : (Functor.pullbackFiber (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
+  let φ : (CategoryTheory.Functor.pullbackFiber (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
       (chartFiber.{u, w} p h) f).val ⟶ chartObj.{u, w} p h :=
     Functor.IsPreFibered.pullbackMap (chartFiber.{u, w} p h).property f
   let ψ : chartObj.{u, w} p (f ≫ h) ⟶ chartObj.{u, w} p h := chartHom.{u, w} p f rfl
@@ -794,8 +796,8 @@ noncomputable def chartPullbackIso {V W : BigFppfOver 𝒞 𝒵 (Space.contains_
   have hψ : (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.IsCartesian f ψ :=
     inferInstanceAs ((weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.IsCartesian f
       (chartHom.{u, w} p f (rfl : f ≫ h = f ≫ h)))
-  Functor.fiberIsoOfCartesian
-    (z := Functor.pullbackFiber (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
+  CategoryTheory.Functor.fiberIsoOfCartesian
+    (z := CategoryTheory.Functor.pullbackFiber (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
       (chartFiber.{u, w} p h) f) (z' := chartFiber.{u, w} p (f ≫ h)) f φ ψ hφ hψ
 
 /-- The defining factorisation of `AlgebraicGeometry.PPowerWeighted.chartPullbackIso`. -/
@@ -804,7 +806,7 @@ theorem chartPullbackIso_hom_fac {V W : BigFppfOver 𝒞 𝒵 (Space.contains_sp
     Functor.Fiber.fiberInclusion.map (chartPullbackIso.{u, w} p h f).hom ≫
         chartHom.{u, w} p f (rfl : f ≫ h = f ≫ h) =
       Functor.IsPreFibered.pullbackMap (chartFiber.{u, w} p h).property f :=
-  Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
+  CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
 /-- The defining factorisation of the inverse of
 `AlgebraicGeometry.PPowerWeighted.chartPullbackIso`. -/
@@ -813,7 +815,7 @@ theorem chartPullbackIso_inv_fac {V W : BigFppfOver 𝒞 𝒵 (Space.contains_sp
     Functor.Fiber.fiberInclusion.map (chartPullbackIso.{u, w} p h f).inv ≫
         Functor.IsPreFibered.pullbackMap (chartFiber.{u, w} p h).property f =
       chartHom.{u, w} p f (rfl : f ≫ h = f ≫ h) :=
-  Functor.fiberIsoOfCartesian_inv_fac _ _ _ _ _
+  CategoryTheory.Functor.fiberIsoOfCartesian_inv_fac _ _ _ _ _
 
 /-- **A vertical morphism of chart objects is pinned down by its restriction.** If a vertical
 morphism `θ₁` between the chart objects of `k₁` and `k₁'` is intertwined with the vertical
@@ -852,8 +854,8 @@ of `f ≫ h` and `f ≫ h'`, and then through
 `AlgebraicGeometry.PPowerWeighted.chartVerticalEquiv`. -/
 noncomputable def chartIsomEquiv {V W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)}
     (h h' : W ⟶ totalSiteObject 𝒞 k hU) (f : V ⟶ W) :
-    ((weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.isomPresheaf (chartFiber.{u, w} p h)
-        (chartFiber.{u, w} p h')).obj (op (Over.mk f)) ≃
+    ((CategoryTheory.Functor.isomPresheaf (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p (chartFiber.{u, w} p h)
+        (chartFiber.{u, w} p h'))).obj (op (Over.mk f)) ≃
       {γ : (Γ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj V, ⊤))ˣ //
         actMap p γ (f ≫ h) = f ≫ h'} where
   toFun s := chartVerticalEquiv.{u, w} p (f ≫ h) (f ≫ h')
@@ -921,14 +923,14 @@ theorem chartHom_comp_chartPullbackIso_inv {W : BigFppfOver 𝒞 𝒵 (Space.con
     chartHom.{u, w} p q.left e ≫
         Functor.Fiber.fiberInclusion.map (chartPullbackIso.{u, w} p h a.hom).inv =
       Functor.Fiber.fiberInclusion.map (chartPullbackIso.{u, w} p h a'.hom).inv ≫
-        Functor.pullbackFiberMap (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
+        CategoryTheory.Functor.pullbackFiberMap (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
           (chartFiber.{u, w} p h) q := by
   have : (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.IsStronglyCartesian a.hom
       (Functor.IsPreFibered.pullbackMap (chartFiber.{u, w} p h).property a.hom) :=
     (isFiberedInGroupoids_weightedQuotientStack.{u, w} p).isStronglyCartesian_homLift
       _ _
   have hq : (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.IsHomLift q.left
-      (Functor.pullbackFiberMap (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
+      (CategoryTheory.Functor.pullbackFiberMap (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
         (chartFiber.{u, w} p h) q) := inferInstance
   have hl : (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.IsHomLift q.left
       (chartHom.{u, w} p q.left e ≫
@@ -937,14 +939,14 @@ theorem chartHom_comp_chartPullbackIso_inv {W : BigFppfOver 𝒞 𝒵 (Space.con
       (chartPullbackIso.{u, w} p h a.hom).inv.property
   have hr : (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.IsHomLift q.left
       (Functor.Fiber.fiberInclusion.map (chartPullbackIso.{u, w} p h a'.hom).inv ≫
-        Functor.pullbackFiberMap (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
+        CategoryTheory.Functor.pullbackFiberMap (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
           (chartFiber.{u, w} p h) q) :=
-    Functor.isHomLift_comp_of_isHomLift_id _ _ _ q.left
+    CategoryTheory.Functor.isHomLift_comp_of_isHomLift_id _ _ _ q.left
       (chartPullbackIso.{u, w} p h a'.hom).inv.property hq
   refine isStronglyCartesian_ext' (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p a.hom
     (Functor.IsPreFibered.pullbackMap (chartFiber.{u, w} p h).property
         a.hom) this q.left _ _ hl hr ?_
-  have h1 := Functor.pullbackFiberMap_fac (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
+  have h1 := CategoryTheory.Functor.pullbackFiberMap_fac (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
     (chartFiber.{u, w} p h) q
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (chartHom.{u, w} p q.left e ≫ ·)
@@ -962,10 +964,10 @@ theorem chartPullbackIso_hom_comp_chartHom {W : BigFppfOver 𝒞 𝒵 (Space.con
     (e : q.left ≫ a.hom ≫ h = a'.hom ≫ h) :
     Functor.Fiber.fiberInclusion.map (chartPullbackIso.{u, w} p h a'.hom).hom ≫
         chartHom.{u, w} p (h₁ := a'.hom ≫ h) (h := a.hom ≫ h) q.left e =
-      Functor.pullbackFiberMap (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
+      CategoryTheory.Functor.pullbackFiberMap (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
           (chartFiber.{u, w} p h) q ≫
         Functor.Fiber.fiberInclusion.map (chartPullbackIso.{u, w} p h a.hom).hom := by
-  have hl := Functor.isHomLift_comp_of_isHomLift_id
+  have hl := CategoryTheory.Functor.isHomLift_comp_of_isHomLift_id
     (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
     (Functor.Fiber.fiberInclusion.map (chartPullbackIso.{u, w} p h a'.hom).hom)
     (chartHom.{u, w} p (h₁ := a'.hom ≫ h) (h := a.hom ≫ h) q.left e) q.left
@@ -973,10 +975,10 @@ theorem chartPullbackIso_hom_comp_chartHom {W : BigFppfOver 𝒞 𝒵 (Space.con
     (isHomLift_chartHom.{u, w} p (h₁ := a'.hom ≫ h) (h := a.hom ≫ h) q.left e)
   have hr := isHomLift_comp_of_isHomLift_id_right
     (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
-    (Functor.pullbackFiberMap (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
+    (CategoryTheory.Functor.pullbackFiberMap (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
       (chartFiber.{u, w} p h) q)
     (Functor.Fiber.fiberInclusion.map (chartPullbackIso.{u, w} p h a.hom).hom) q.left
-    (Functor.pullbackFiberMap_isHomLift _ _ q) (chartPullbackIso.{u, w} p h a.hom).hom.property
+    (CategoryTheory.Functor.pullbackFiberMap_isHomLift _ _ q) (chartPullbackIso.{u, w} p h a.hom).hom.property
   refine isStronglyCartesian_ext' (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p a.hom
     (chartHom.{u, w} p (h₁ := a.hom ≫ h) (h := h) a.hom rfl) inferInstance q.left _ _ hl hr ?_
   refine (Category.assoc _ _ _).trans ?_
@@ -984,15 +986,15 @@ theorem chartPullbackIso_hom_comp_chartHom {W : BigFppfOver 𝒞 𝒵 (Space.con
     (chartHom_comp.{u, w} p q.left a.hom a'.hom (Over.w q) e rfl rfl)).trans ?_
   refine (chartPullbackIso_hom_fac.{u, w} p h a'.hom).trans ?_
   refine Eq.symm ((Category.assoc _ _ _).trans ?_)
-  refine (congrArg (Functor.pullbackFiberMap (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
+  refine (congrArg (CategoryTheory.Functor.pullbackFiberMap (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
     (chartFiber.{u, w} p h) q ≫ ·) (chartPullbackIso_hom_fac.{u, w} p h a.hom)).trans ?_
-  exact Functor.pullbackFiberMap_fac _ _ q
+  exact CategoryTheory.Functor.pullbackFiberMap_fac _ _ q
 
 /-- The unit attached to a section of the isomorphism presheaf. -/
 theorem chartIsomEquiv_apply {V W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)}
     (h h' : W ⟶ totalSiteObject 𝒞 k hU) (f : V ⟶ W)
-    (s : ((weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.isomPresheaf (chartFiber.{u, w} p h)
-        (chartFiber.{u, w} p h')).obj (op (Over.mk f))) :
+    (s : ((CategoryTheory.Functor.isomPresheaf (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p (chartFiber.{u, w} p h)
+        (chartFiber.{u, w} p h'))).obj (op (Over.mk f))) :
     chartIsomEquiv.{u, w} p h h' f s = chartVerticalEquiv.{u, w} p (f ≫ h) (f ≫ h')
       ((chartPullbackIso.{u, w} p h f).inv ≫ s.val ≫ (chartPullbackIso.{u, w} p h' f).hom) :=
   rfl
@@ -1002,11 +1004,11 @@ section of `Isom(a(h), a(h'))` from `f : V ⟶ W` to `g ≫ f` for `g : V' ⟶ V
 corresponds to along `g`. -/
 theorem chartIsomEquiv_naturality {V V' W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)}
     (h h' : W ⟶ totalSiteObject 𝒞 k hU) (f : V ⟶ W) (g : V' ⟶ V)
-    (s : ((weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.isomPresheaf (chartFiber.{u, w} p h)
-        (chartFiber.{u, w} p h')).obj (op (Over.mk f))) :
+    (s : ((CategoryTheory.Functor.isomPresheaf (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p (chartFiber.{u, w} p h)
+        (chartFiber.{u, w} p h'))).obj (op (Over.mk f))) :
     (chartIsomEquiv.{u, w} p h h' (g ≫ f)
-        (((weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.isomPresheaf (chartFiber.{u, w} p h)
-          (chartFiber.{u, w} p h')).map (Over.homMk g : Over.mk (g ≫ f) ⟶ Over.mk f).op s)).val =
+        (((CategoryTheory.Functor.isomPresheaf (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p (chartFiber.{u, w} p h)
+          (chartFiber.{u, w} p h'))).map (Over.homMk g : Over.mk (g ≫ f) ⟶ Over.mk f).op s)).val =
       Units.map (restrict g).toMonoidHom (chartIsomEquiv.{u, w} p h h' f s).val := by
   rw [chartIsomEquiv_apply, chartIsomEquiv_apply]
   refine chartVerticalEquiv_eq_of_comp.{u, w} p g (Category.assoc g f h).symm
@@ -1014,7 +1016,7 @@ theorem chartIsomEquiv_naturality {V V' W : BigFppfOver 𝒞 𝒵 (Space.contain
   exact comp_conj_eq_conj_comp _ _ _ _ _ _ _ _ _ _
     (chartHom_comp_chartPullbackIso_inv.{u, w} p h
       (Over.homMk g : Over.mk (g ≫ f) ⟶ Over.mk f) _)
-    (Functor.fiberInclusion_map_morRestrict_comp_pullbackFiberMap _ _ _ _ s.val)
+    (CategoryTheory.Functor.fiberInclusion_map_morRestrict_comp_pullbackFiberMap _ _ _ _ s.val)
     (chartPullbackIso_hom_comp_chartHom.{u, w} p h'
       (Over.homMk g : Over.mk (g ≫ f) ⟶ Over.mk f) _)
 
@@ -1024,7 +1026,7 @@ end Isom
 
 section Composition
 
-open scoped TensorProduct CategoryTheory.MonObj
+open scoped _root_.TensorProduct CategoryTheory.MonObj
 
 variable {𝒞}
 
@@ -1039,20 +1041,20 @@ theorem gmUnitsEquiv_mul (W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ �
   have hmul : gmHom (m₁ * m₂) = CartesianMonoidalCategory.lift (gmHom m₁) (gmHom m₂) ≫
       MonObj.mul := rfl
   rw [hmul, Over.comp_left]
-  have w : (gmHom m₁).left ≫ Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ)
-      (LaurentPolynomial (ULift.{u} ℤ)))) = (gmHom m₂).left ≫ Spec.map (CommRingCat.ofHom
+  have w : (gmHom m₁).left ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ)
+      (LaurentPolynomial (ULift.{u} ℤ)))) = (gmHom m₂).left ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ)))) :=
     (Over.w (gmHom m₁)).trans (Over.w (gmHom m₂)).symm
   have hl : (CartesianMonoidalCategory.lift (gmHom m₁) (gmHom m₂)).left ≫
       (MonObj.mul (X := (Space.toSchemeOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj
         (Space.multiplicativeGroupULiftSiteObject 𝒞))).left =
       pullback.lift (gmHom m₁).left (gmHom m₂).left w ≫
-        (pullbackSpecIso (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ))
+        (AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ))
           (LaurentPolynomial (ULift.{u} ℤ))).hom ≫
-        Spec.map (CommRingCat.ofHom (Bialgebra.comulAlgHom (ULift.{u} ℤ)
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Bialgebra.comulAlgHom (ULift.{u} ℤ)
           (LaurentPolynomial (ULift.{u} ℤ))).toRingHom) := rfl
   have e := specRingHom_comp_specMap (pullback.lift (gmHom m₁).left (gmHom m₂).left w ≫
-        (pullbackSpecIso (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ))
+        (AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ))
           (LaurentPolynomial (ULift.{u} ℤ))).hom)
     (CommRingCat.ofHom (Bialgebra.comulAlgHom (ULift.{u} ℤ)
           (LaurentPolynomial (ULift.{u} ℤ))).toRingHom)
@@ -1062,7 +1064,7 @@ theorem gmUnitsEquiv_mul (W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ �
       (LaurentPolynomial.T 1) = LaurentPolynomial.T 1 ⊗ₜ[ULift.{u} ℤ] LaurentPolynomial.T 1 :=
     LaurentPolynomial.comul_T 1
   refine (congrArg (specRingHom (pullback.lift (gmHom m₁).left (gmHom m₂).left w ≫
-      (pullbackSpecIso (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ))
+      (AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ))
         (LaurentPolynomial (ULift.{u} ℤ))).hom)).hom hc).trans ?_
   exact specRingHom_lift_pullbackSpecIso_hom_tmul _ _ w _ _
 
@@ -1070,7 +1072,7 @@ omit [CommRing k] in
 /-- Pullbacks along heterogeneously equal morphisms agree. -/
 theorem pullback_eq_of_heq {D : Type*} [Category D] [HasPullbacks D] {X X' Y Y' Z Z' : D}
     {f : X ⟶ Z} {g : Y ⟶ Z} {f' : X' ⟶ Z'} {g' : Y' ⟶ Z'} (hX : X = X') (hY : Y = Y')
-    (hZ : Z = Z') (hf : f ≍ f') (hg : g ≍ g') : pullback f g = pullback f' g' := by
+    (hZ : Z = Z') (hf : f ≍ f') (hg : g ≍ g') : Limits.pullback f g = Limits.pullback f' g' := by
   subst hX hY hZ
   cases hf
   cases hg
@@ -1104,11 +1106,11 @@ variable (𝒞) in
 open MonoidalCategory in
 /-- The domain of the composition of the action groupoid is the fibre product of `snd` and of
 the action. -/
-theorem compositionDomain_eq (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+theorem compositionDomain_eq (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     (AlgebraicSpaces.fiberProduct 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)
       (actionGroupoid 𝒞 k p hU).source (actionGroupoid 𝒞 k p hU).target).obj =
       (letI := spaceOverModObj 𝒞 k p hU;
-        pullback (CartesianMonoidalCategory.snd (groupOver 𝒞) (spaceOver 𝒞 k hU)).left
+        Limits.pullback (CartesianMonoidalCategory.snd (groupOver 𝒞) (spaceOver 𝒞 k hU)).left
           (ModObj.smul (M := groupOver 𝒞) (X := spaceOver 𝒞 k hU)).left) :=
   let := spaceOverModObj 𝒞 k p hU
   pullback_eq_of_heq (actionGroupoid_arrows_obj 𝒞 k p hU) (actionGroupoid_arrows_obj 𝒞 k p hU)
@@ -1117,7 +1119,7 @@ theorem compositionDomain_eq (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)
 
 variable (𝒞) in
 /-- **Stacks 0444**, the composition of the action groupoid, as an equation. -/
-theorem actionGroupoid_comp_hom (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+theorem actionGroupoid_comp_hom (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     (actionGroupoid 𝒞 k p hU).comp.hom = eqToHom (compositionDomain_eq 𝒞 (k := k) p hU) ≫
       (letI := spaceOverModObj 𝒞 k p hU;
         (actionGroupoidConstruction 𝒞 k p hU).compositionDomainIso.hom ≫
@@ -1129,12 +1131,12 @@ theorem actionGroupoid_comp_hom (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ
 
 /-- Pullbacks in a slice of presheaves on the big fppf site (instance search times out without
 this shortcut). -/
-local instance hasPullbacks_over_GerbeStratificationChart {C : BigFppfSite.{u}} {S : Scheme.{u}}
+local instance hasPullbacks_over_GerbeStratificationChart {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} (B : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u) :
     HasPullbacks (Over B) := inferInstance
 
 local instance (priority := high) hasPullback_over_GerbeStratificationChart
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} {X Y Z : Over B} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -1143,7 +1145,7 @@ variable (𝒞) in
 open MonoidalCategory CartesianMonoidalCategory in
 /-- **Composition in the action groupoid multiplies the units, on morphisms from a representable
 presheaf.** -/
-theorem comp_hom_comp_gmCoord (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k))))
+theorem comp_hom_comp_gmCoord (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k))))
     (W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞))
     (Y : yoneda.obj W ⟶ (AlgebraicSpaces.fiberProduct 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)
       (actionGroupoid 𝒞 k p hU).source (actionGroupoid 𝒞 k p hU).target).obj) :
@@ -1156,7 +1158,7 @@ theorem comp_hom_comp_gmCoord (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k
   let := spaceOverModObj 𝒞 k p hU
   let T : Over (baseAlgebraicSpace 𝒞).obj :=
     Over.mk ((isTerminalBaseAlgebraicSpace 𝒞).from (yoneda.obj W))
-  let tO : T ⟶ pullback (snd (groupOver 𝒞) (spaceOver 𝒞 k hU))
+  let tO : T ⟶ Limits.pullback (snd (groupOver 𝒞) (spaceOver 𝒞 k hU))
       (ModObj.smul (M := groupOver 𝒞) (X := spaceOver 𝒞 k hU)) :=
     Over.homMk (Y ≫ eqToHom (compositionDomain_eq 𝒞 (k := k) p hU) ≫
       (actionGroupoidConstruction 𝒞 k p hU).compositionDomainIso.hom)
@@ -1164,22 +1166,22 @@ theorem comp_hom_comp_gmCoord (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k
   have eL : Y ≫ (actionGroupoid 𝒞 k p hU).comp.hom ≫
       eqToHom (actionGroupoid_arrows_obj 𝒞 k p hU) ≫
         pullback.fst (groupOver 𝒞).hom (spaceOver 𝒞 k hU).hom ≫ prod.snd =
-      overProdFstHomMulEquiv _ (gmPoints 𝒞) T
+      CategoryTheory.overProdFstHomMulEquiv _ (gmPoints 𝒞) T
         (tO ≫ Stacks.Groupoids.ActionGroupoid.composition (groupOver 𝒞) (spaceOver 𝒞 k hU) ≫
           fst (groupOver 𝒞) (spaceOver 𝒞 k hU)) := by
     rw [actionGroupoid_comp_hom]
     simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
     rfl
-  have eM : overProdFstHomMulEquiv _ (gmPoints 𝒞) T
+  have eM : CategoryTheory.overProdFstHomMulEquiv _ (gmPoints 𝒞) T
         (tO ≫ Stacks.Groupoids.ActionGroupoid.composition (groupOver 𝒞) (spaceOver 𝒞 k hU) ≫
           fst (groupOver 𝒞) (spaceOver 𝒞 k hU)) =
-      overProdFstHomMulEquiv _ (gmPoints 𝒞) T (tO ≫ pullback.fst _ _ ≫
+      CategoryTheory.overProdFstHomMulEquiv _ (gmPoints 𝒞) T (tO ≫ pullback.fst _ _ ≫
           fst (groupOver 𝒞) (spaceOver 𝒞 k hU)) *
-        overProdFstHomMulEquiv _ (gmPoints 𝒞) T (tO ≫ pullback.snd _ _ ≫
+        CategoryTheory.overProdFstHomMulEquiv _ (gmPoints 𝒞) T (tO ≫ pullback.snd _ _ ≫
           fst (groupOver 𝒞) (spaceOver 𝒞 k hU)) := by
     rw [Stacks.Groupoids.ActionGroupoid.composition_fst, ← Category.assoc, comp_lift,
       ← Hom.mul_def, map_mul]
-  have e1 : overProdFstHomMulEquiv _ (gmPoints 𝒞) T (tO ≫ pullback.fst _ _ ≫
+  have e1 : CategoryTheory.overProdFstHomMulEquiv _ (gmPoints 𝒞) T (tO ≫ pullback.fst _ _ ≫
       fst (groupOver 𝒞) (spaceOver 𝒞 k hU)) = Y ≫ pullback.fst _ _ ≫
         eqToHom (actionGroupoid_arrows_obj 𝒞 k p hU) ≫
           pullback.fst (groupOver 𝒞).hom (spaceOver 𝒞 k hU).hom ≫ prod.snd := by
@@ -1194,10 +1196,10 @@ theorem comp_hom_comp_gmCoord (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k
         (actionGroupoid_arrows_obj 𝒞 k p hU) (actionGroupoid_objects_obj 𝒞 k p hU)
         (actionGroupoidConstruction 𝒞 k p hU).source_eq
         (actionGroupoidConstruction 𝒞 k p hU).target_eq)
-    rw [overProdFstHomMulEquiv_apply, Over.comp_left, Over.comp_left, ← Category.assoc tO.left, hl]
+    rw [CategoryTheory.overProdFstHomMulEquiv_apply, Over.comp_left, Over.comp_left, ← Category.assoc tO.left, hl]
     simp only [Category.assoc]
     rfl
-  have e2 : overProdFstHomMulEquiv _ (gmPoints 𝒞) T (tO ≫ pullback.snd _ _ ≫
+  have e2 : CategoryTheory.overProdFstHomMulEquiv _ (gmPoints 𝒞) T (tO ≫ pullback.snd _ _ ≫
       fst (groupOver 𝒞) (spaceOver 𝒞 k hU)) = Y ≫ pullback.snd _ _ ≫
         eqToHom (actionGroupoid_arrows_obj 𝒞 k p hU) ≫
           pullback.fst (groupOver 𝒞).hom (spaceOver 𝒞 k hU).hom ≫ prod.snd := by
@@ -1212,14 +1214,14 @@ theorem comp_hom_comp_gmCoord (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k
         (actionGroupoid_arrows_obj 𝒞 k p hU) (actionGroupoid_objects_obj 𝒞 k p hU)
         (actionGroupoidConstruction 𝒞 k p hU).source_eq
         (actionGroupoidConstruction 𝒞 k p hU).target_eq)
-    rw [overProdFstHomMulEquiv_apply, Over.comp_left, Over.comp_left, ← Category.assoc tO.left, hl]
+    rw [CategoryTheory.overProdFstHomMulEquiv_apply, Over.comp_left, Over.comp_left, ← Category.assoc tO.left, hl]
     simp only [Category.assoc]
     rfl
   rw [eL, eM, e1, e2]
 
 variable (𝒞) in
 /-- **The composite of the arrows `(γ', h')` and `(γ, h)` of the action groupoid is `γ' * γ`.** -/
-theorem arrowsEquiv_compose_fst (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k))))
+theorem arrowsEquiv_compose_fst (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k))))
     (W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞))
     (a' a : (actionGroupoid 𝒞 k p hU).arrows.obj.obj (op W))
     (hcomp : (actionGroupoid 𝒞 k p hU).toGroupoidInFunctors.source.app (op W) a' =
@@ -1249,7 +1251,7 @@ theorem arrowsEquiv_compose_fst (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ
   have hc : yonedaEquiv (Y ≫ (actionGroupoid 𝒞 k p hU).comp.hom) =
       (actionGroupoid 𝒞 k p hU).toGroupoidInFunctors.compose (op W) a' a hcomp :=
     congrArg ((actionGroupoid 𝒞 k p hU).comp.hom.app (op W)) hz
-  have key := (congrArg (yonedaHomMulEquiv (Space.pointsOnSite 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)
+  have key := (congrArg (CategoryTheory.yonedaHomMulEquiv (Space.pointsOnSite 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)
       (Space.multiplicativeGroupULiftSiteObject 𝒞)
       (Space.multiplicativeGroupULiftSiteObjectGrpObj 𝒞)) W)
     (comp_hom_comp_gmCoord 𝒞 (k := k) p hU W Y)).trans (map_mul _ _ _)
@@ -1321,12 +1323,12 @@ theorem chartVerticalEquiv_comp {W : BigFppfOver 𝒞 𝒵 (Space.contains_specU
         (chart.{u, w} 𝒞 k p hU).hom.hom.toFunctor.obj (Over.mk h'') //
         (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.IsHomLift (𝟙 W) θ}) :
     (chartVerticalEquiv.{u, w} p h h''
-        ⟨θ.val ≫ θ'.val, Functor.isHomLift_comp_of_isHomLift_id _ _ _ _ θ.property (by
+        ⟨θ.val ≫ θ'.val, CategoryTheory.Functor.isHomLift_comp_of_isHomLift_id _ _ _ _ θ.property (by
           simpa using θ'.property)⟩).val =
       (chartVerticalEquiv.{u, w} p h' h'' θ').val * (chartVerticalEquiv.{u, w} p h h' θ).val := by
   have hθ := (chartVerticalArrowEquiv.{u, w} p h h').symm_apply_apply θ
   have hθ' := (chartVerticalArrowEquiv.{u, w} p h' h'').symm_apply_apply θ'
-  have key : (⟨θ.val ≫ θ'.val, Functor.isHomLift_comp_of_isHomLift_id _ _ _ _ θ.property (by
+  have key : (⟨θ.val ≫ θ'.val, CategoryTheory.Functor.isHomLift_comp_of_isHomLift_id _ _ _ _ θ.property (by
       simpa using θ'.property)⟩ : {θ : (chart.{u, w} 𝒞 k p hU).hom.hom.toFunctor.obj (Over.mk h) ⟶
         (chart.{u, w} 𝒞 k p hU).hom.hom.toFunctor.obj (Over.mk h'') //
         (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.IsHomLift (𝟙 W) θ}) =
@@ -1356,3 +1358,4 @@ end Composition
 end AlgebraicGeometry.PPowerWeighted
 
 end
+end Stacks

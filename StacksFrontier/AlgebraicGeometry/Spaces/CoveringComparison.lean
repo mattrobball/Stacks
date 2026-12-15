@@ -99,11 +99,13 @@ written with its full name throughout.
 * [Stacks Project, Tag 0DFQ](https://stacks.math.columbia.edu/tag/0DFQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -116,12 +118,12 @@ Being locally of finite presentation is étale local on the source and target (S
 stable under base change, so this is the instance of Stacks 0AMM at that property. -/
 @[stacks 03XR "locally of finite presentation"]
 theorem isLocallyOfFinitePresentation_isStableUnderBaseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     MorphismProperty.IsStableUnderBaseChange
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) =>
         IsLocallyOfFinitePresentation B S hS f.hom) :=
   holdsOnEveryEtaleChart_isStableUnderBaseChange B S hS
-    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget
 
 attribute [instance] isLocallyOfFinitePresentation_isStableUnderBaseChange
@@ -131,7 +133,7 @@ morphism of algebraic spaces gives an fppf covering of the new target: the first
 the fibre products of Stacks 02X2 form an fppf covering. -/
 @[stacks 03Y9 "base_change_cover"]
 theorem isFppfCovering_fibreProduct
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X X' : AlgebraicSpaces B S hS}
     (Xi : I → AlgebraicSpaces B S hS)
     (f : ∀ i, Xi i ⟶ X) (g : X' ⟶ X)
@@ -165,7 +167,7 @@ presentation are stable under composition (Stacks 03MN and 03XQ), and a point of
 hit by a member of the first covering, hence by a member of the covering of that member. -/
 @[stacks 03Y9 "composition_cover"]
 theorem isFppfCovering_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (I : Type v) (J : I → Type w)
     (Xᵢ : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (Xᵢⱼ : ∀ i, J i → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -194,15 +196,15 @@ theorem isFppfCovering_comp
 
 /-- The residue field at a point of a scheme has cardinality at most the scheme's size: it is a
 quotient of the stalk at that point, whose cardinality is bounded by the size. -/
-theorem residueField_size_le (X : Scheme.{u}) (x : X) :
-    Cardinal.mk (X.residueField x) ≤ X.size :=
+theorem residueField_size_le (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
+    Cardinal.mk (X.residueField x) ≤ (AlgebraicGeometry.Scheme.size X) :=
   (Cardinal.mk_le_of_surjective (X.residue_surjective x)).trans (Scheme.mk_stalk_le_size X x)
 
 /-- The spectrum of the residue field at a point of a scheme contained in a big fppf site is
 itself contained in that site. -/
 theorem residueField_spec_contained (B : BigFppfSite.{u})
-    {X : Scheme.{u}} (hX : B.Contains X) (x : X) :
-    B.Contains (Spec (X.residueField x)) :=
+    {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (x : X) :
+    B.Contains (AlgebraicGeometry.Spec (X.residueField x)) :=
   Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     (X.residueField x) hX
     ((residueField_size_le X x).trans (Cardinal.self_le_power _ Cardinal.one_le_aleph0))
@@ -210,7 +212,7 @@ theorem residueField_spec_contained (B : BigFppfSite.{u})
 /-- The field-valued point of a *scheme* underlying a field-valued point of its presheaf of
 points. -/
 noncomputable def reprSchemePoint
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {U : BigFppfOver B S hS}
     (p : FieldValuedPoint B S hS (yoneda.obj U)) :
     AlgebraicGeometry.FieldValuedPoint ((BigFppfOver.toScheme B S hS).obj U) where
@@ -220,7 +222,7 @@ noncomputable def reprSchemePoint
 /-- Two field-valued points of a representable presheaf with a common extension have the same
 underlying point of the representing scheme. -/
 theorem reprSchemePoint_eq_of_commonExtension
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {U : BigFppfOver B S hS}
     {p q : FieldValuedPoint B S hS (yoneda.obj U)}
     (h : FieldValuedPoint.HasCommonExtension B S hS (yoneda.obj U) p q) :
@@ -244,7 +246,7 @@ theorem reprSchemePoint_eq_of_commonExtension
 covering. -/
 @[stacks 0DFQ "fppf coverings"]
 theorem isFpqcCovering_of_isFppfCovering
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (X : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (f : ∀ i, X i ⟶ F)
@@ -280,7 +282,7 @@ theorem isFpqcCovering_of_isFppfCovering
   let qsite : ∀ i, U i ⟶ Tobj := fun i =>
     yoneda.preimage (a i ≫ pullback.fst h (f i))
   have hqmap (i : I) : yoneda.map (qsite i) = a i ≫ pullback.fst h (f i) := by simp [qsite]
-  let Q := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let Q := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have hidEtale : Q.presheaf (𝟙 (yoneda.obj Tobj)) := by
     change yoneda.relativelyRepresentable (𝟙 (yoneda.obj Tobj)) ∧ _
@@ -288,21 +290,21 @@ theorem isFpqcCovering_of_isFppfCovering
     intro A C g fst snd hpb
     have : IsIso (yoneda.map snd) := hpb.isIso_snd_of_isIso
     have : IsIso snd := Yoneda.fullyFaithful.isIso_of_isIso_map _
-    change Etale ((BigFppfOver.toScheme B S hS).map snd)
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map snd)
     exact inferInstance
-  have hflat (i : I) : Flat ((BigFppfOver.toScheme B S hS).map (qsite i)) :=
+  have hflat (i : I) : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (qsite i)) :=
     hP.flat i (U i) Tobj (a i) (𝟙 _) (qsite i) (haEtale i) hidEtale (by rw [hqmap]; simp)
   have hlfp (i : I) :
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (qsite i)) :=
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (qsite i)) :=
     hP.locallyOfFinitePresentation i (U i) Tobj (a i) (𝟙 _) (qsite i)
       (haEtale i) hidEtale (by rw [hqmap]; simp)
-  let Y : I → Scheme.{u} := fun i => (BigFppfOver.toScheme B S hS).obj (U i)
+  let Y : I → AlgebraicGeometry.Scheme.{u} := fun i => (BigFppfOver.toScheme B S hS).obj (U i)
   let g : ∀ i, Y i ⟶ T₀ := fun i => (BigFppfOver.toScheme B S hS).map (qsite i)
-  have hscheme : Presieve.ofArrows Y g ∈ Scheme.fppfPrecoverage T₀ := by
-    rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+  have hscheme : Presieve.ofArrows Y g ∈ AlgebraicGeometry.Scheme.fppfPrecoverage T₀ := by
+    rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     refine ⟨?_, fun i => ⟨hflat i, hlfp i⟩⟩
     intro x
-    have hSpec : B.Contains (Spec (.of (T₀.residueField x))) :=
+    have hSpec : B.Contains (AlgebraicGeometry.Spec (.of (T₀.residueField x))) :=
       B.residueField_spec_contains (by
         change B.Contains ((BigFppfOver.toScheme B S hS).obj Tobj)
         exact Tobj.left.property) x
@@ -310,7 +312,7 @@ theorem isFpqcCovering_of_isFppfCovering
         B.inclusion.obj ((BigFppfOver.forget B S hS).obj Tobj) :=
       T₀.fromSpecResidueField x
     let b : B.inclusion.obj (B.obj hSpec) ⟶ B.inclusion.obj (B.obj hS) := by
-      change Spec (.of (T₀.residueField x)) ⟶ S
+      change AlgebraicGeometry.Spec (.of (T₀.residueField x)) ⟶ S
       exact π ≫ B.inclusion.map Tobj.hom
     let pt : FieldValuedPoint B S hS (yoneda.obj Tobj) := {
       carrier := T₀.residueField x
@@ -325,7 +327,7 @@ theorem isFpqcCovering_of_isFppfCovering
       change ((B.inclusion.map (B.inclusion.preimage π)).base)
         (IsLocalRing.closedPoint (T₀.residueField x)) = x
       rw [B.inclusion.map_preimage]
-      exact Scheme.fromSpecResidueField_apply x _
+      exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply x _
     have hx := Set.eq_univ_iff_forall.mp hP.jointly_surjective
       (pt.class B S hS (yoneda.obj Tobj))
     rcases Set.mem_iUnion.mp hx with ⟨i, hi⟩
@@ -356,26 +358,26 @@ theorem isFpqcCovering_of_isFppfCovering
       ((reprSchemePoint r).point) = x
     rw [← hpt, ← hschemePt]
     rfl
-  have hfpqc := Scheme.fppfPrecoverage_le_fpqcPrecoverage T₀ hscheme
+  have hfpqc := AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage T₀ hscheme
   let R : PreZeroHypercover T₀ := ⟨I, Y, g⟩
-  have hqc : QuasiCompactCover R := by
-    change Presieve.ofArrows Y g ∈ Scheme.fpqcPrecoverage T₀ at hfpqc
-    change (Presieve.ofArrows Y g ∈ Scheme.qcPrecoverage T₀) ∧ _ at hfpqc
-    exact (Scheme.presieve₀_mem_qcPrecoverage_iff).mp hfpqc.1
-  have : IsAffine T₀ := BigAffineFppf.isAffine_toScheme_obj B S hS T
+  have hqc : AlgebraicGeometry.QuasiCompactCover R := by
+    change Presieve.ofArrows Y g ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T₀ at hfpqc
+    change (Presieve.ofArrows Y g ∈ AlgebraicGeometry.Scheme.qcPrecoverage T₀) ∧ _ at hfpqc
+    exact (AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff).mp hfpqc.1
+  have : AlgebraicGeometry.IsAffine T₀ := BigAffineFppf.isAffine_toScheme_obj B S hS T
   have : CompactSpace T₀ := inferInstance
   obtain ⟨n, idx, V, hVaff, hVcover⟩ :=
-    QuasiCompactCover.exists_isAffineOpen_of_isCompact R (isAffineOpen_top T₀).isCompact
-  have hVk (k : Fin n) : B.Contains (Scheme.Opens.toScheme (V k)) :=
+    AlgebraicGeometry.QuasiCompactCover.exists_isAffineOpen_of_isCompact R (AlgebraicGeometry.isAffineOpen_top T₀).isCompact
+  have hVk (k : Fin n) : B.Contains (AlgebraicGeometry.Scheme.Opens.toScheme (V k)) :=
     (Scheme.size_coe_opens_le (Y (idx k)) (V k)).trans_lt (U (idx k)).left.property
-  let openIncl (k : Fin n) : Scheme.Opens.toScheme (V k) ⟶ Y (idx k) := (V k).ι
+  let openIncl (k : Fin n) : AlgebraicGeometry.Scheme.Opens.toScheme (V k) ⟶ Y (idx k) := (V k).ι
   let openInclSite (k : Fin n) : B.obj (hVk k) ⟶ (U (idx k)).left :=
     B.inclusion.preimage (openIncl k)
   let Wsite (k : Fin n) : BigFppfOver B S hS :=
     Over.mk (openInclSite k ≫ (U (idx k)).hom)
   let Wobj (k : Fin n) : BigAffineFppf B S hS :=
     ⟨Wsite k, by
-      change IsAffine (Scheme.Opens.toScheme (V k))
+      change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme (V k))
       exact hVaff k⟩
   let openMap (k : Fin n) : Wsite k ⟶ U (idx k) :=
     Over.homMk (openInclSite k) (by ext; simp [Wsite, openInclSite])
@@ -403,26 +405,26 @@ theorem isFpqcCovering_of_isFppfCovering
     change (g (idx k)) ((openIncl k) ⟨y, hy⟩) = z
     simpa [openIncl] using hzy
   have hWflat (k : Fin n) :
-      Flat ((BigAffineFppf.toScheme B S hS).map (wmap k)) := by
+      AlgebraicGeometry.Flat ((BigAffineFppf.toScheme B S hS).map (wmap k)) := by
     rw [hwmapScheme]
-    have : Flat (openIncl k) := inferInstance
-    have : Flat (g (idx k)) := hflat (idx k)
+    have : AlgebraicGeometry.Flat (openIncl k) := inferInstance
+    have : AlgebraicGeometry.Flat (g (idx k)) := hflat (idx k)
     infer_instance
   have hWlfp (k : Fin n) :
-      LocallyOfFinitePresentation ((BigAffineFppf.toScheme B S hS).map (wmap k)) := by
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigAffineFppf.toScheme B S hS).map (wmap k)) := by
     rw [hwmapScheme]
-    have : LocallyOfFinitePresentation (openIncl k) := inferInstance
-    have : LocallyOfFinitePresentation (g (idx k)) := hlfp (idx k)
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (openIncl k) := inferInstance
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (g (idx k)) := hlfp (idx k)
     infer_instance
   have hWfppf : Presieve.ofArrows
       (fun k : WI => (BigAffineFppf.toScheme B S hS).obj (Wobj k.down))
       (fun k : WI => (BigAffineFppf.toScheme B S hS).map (wmap k.down)) ∈
-        Scheme.fppfPrecoverage T₀ := by
-    rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+        AlgebraicGeometry.Scheme.fppfPrecoverage T₀ := by
+    rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     exact ⟨hWjoint, fun k => ⟨hWflat k.down, hWlfp k.down⟩⟩
   have hWfpqc : Presieve.map (BigAffineFppf.toScheme B S hS) W.presieve₀ ∈
-      Scheme.fpqcPrecoverage T₀ := by
-    simpa [W] using (Scheme.fppfPrecoverage_le_fpqcPrecoverage T₀) hWfppf
+      AlgebraicGeometry.Scheme.fpqcPrecoverage T₀ := by
+    simpa [W] using (AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage T₀) hWfppf
   refine ⟨W, inferInstance, hWfpqc, ?_⟩
   intro k
   let k' : Fin n := k.down
@@ -457,7 +459,7 @@ what `CategoryTheory.MorphismProperty.IsLocalAtTarget.of_le` needs in order to c
 the target from the fpqc precoverage, where it is proved, to the fppf precoverage, where the
 relative properties of Stacks 03YK are stated. -/
 theorem fppfPrecoverage_le_fpqcPrecoverage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Topology.fppf.precoverage.{u, v} B S hS ≤ Topology.fpqc.precoverage.{u, v} B S hS := by
   intro Y R hR
   obtain ⟨I, Yi, g, rfl, hg⟩ := hR
@@ -471,7 +473,7 @@ theorem fppfPrecoverage_le_fpqcPrecoverage
 `AlgebraicGeometry.Space.fppfPrecoverage_le_fpqcPrecoverage`. This is the form in which Stacks
 03YK's relative properties ask for it. -/
 @[stacks 0429 "the fppf precoverage"]
-instance smooth_isLocalAtTarget_fppf (B : BigFppfSite.{u}) (S : Scheme.{u})
+instance smooth_isLocalAtTarget_fppf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (smoothMorphismProperty B S hS).IsLocalAtTarget
       (Topology.fppf.precoverage.{u, v} B S hS) :=
@@ -480,3 +482,4 @@ instance smooth_isLocalAtTarget_fppf (B : BigFppfSite.{u}) (S : Scheme.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

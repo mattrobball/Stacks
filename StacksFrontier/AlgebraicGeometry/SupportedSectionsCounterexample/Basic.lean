@@ -57,7 +57,7 @@ send `0 ⟶ H_Z(G)` to an epimorphism, forcing `H_Z(G) = 0`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.SheafOfModules.SupportedSections
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.SheafOfModules.SupportedSections
 
 universe u
 
@@ -436,7 +436,7 @@ private theorem isZero_supportedSectionsOnClosedFunctor_obj_iff
       IsZero ((supportedSectionsFunctor X Z).obj F) := by
   have iso := (supportedSectionsOnClosedFunctor_comp_modulePushforward_iso X Z hZ).app F
   refine ⟨fun h => IsZero.of_iso (Functor.map_isZero (modulePushforward
-    (RingedSpace.inverseImageProjection X (ClosedImmersionSheaves.closedSubsetInclusion Z))) h)
+    (AlgebraicGeometry.RingedSpace.inverseImageProjection X (ClosedImmersionSheaves.closedSubsetInclusion Z))) h)
     iso.symm, fun h => ?_⟩
   rw [IsZero.iff_id_eq_zero]
   refine (fullyFaithfulModulePushforwardClosedSubset X Z hZ).map_injective ?_

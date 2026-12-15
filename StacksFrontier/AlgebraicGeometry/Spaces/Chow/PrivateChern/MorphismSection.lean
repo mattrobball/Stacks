@@ -45,19 +45,21 @@ invertible submodule `ℒ ⊆ ℰ`, applied to `π^*ℒ ⟶ π^*ℰ ⟶ 𝒪(1)`
 * [Stacks Project, Tag 0ES8](https://stacks.math.columbia.edu/tag/0ES8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.preservesZeroMorphisms_modulePullback
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {Z : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {Z : AlgebraicSpaces B S hS}
   {A : Modules.{u, u} B S hS Z.obj Z.property} (hA : IsInvertibleModule Z A)
   (M : Modules.{u, u} B S hS Z.obj Z.property)
 
@@ -102,7 +104,7 @@ theorem modulePullback_map_morphismSectionHom_eq_zero_iff {T : AlgebraicSpaces B
   let := modulePullbackMonoidal g
   have := preservesZeroMorphisms_modulePullback B S hS g
   set F := modulePullback B S hS g
-  have hFA : HasInverse (F.obj A) := (modulePullbackInvertible g A hA).hasInverse
+  have hFA : CategoryTheory.MonoidalCategory.HasInverse (F.obj A) := (modulePullbackInvertible g A hA).hasInverse
   have : (tensorLeft (F.obj A)).IsEquivalence := hFA.tensorLeftEquivalence.isEquivalence_functor
   have h1 : F.map (A ◁ morphismSectionHom hA s) =
       Functor.OplaxMonoidal.δ F A _ ≫ F.obj A ◁ F.map (morphismSectionHom hA s) ≫
@@ -185,3 +187,4 @@ theorem exists_comp_eq_zeroScheme_morphismSection_iff (hM : IsInvertibleModule Z
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

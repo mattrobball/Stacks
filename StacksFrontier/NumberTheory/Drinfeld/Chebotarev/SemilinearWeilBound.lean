@@ -42,7 +42,7 @@ bound for every `m`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.WeilBound
+open CategoryTheory Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.WeilBound
 
 universe u
 
@@ -149,7 +149,7 @@ theorem specMap_comp_closedPointsEquiv (φ : geometricBaseChange Ω r ⟶ geomet
   set g := pullback.snd r (baseMap κ Ω)
   have heq : Spec.map (CommRingCat.ofHom τ) ≫ pointOfClosedPoint g _ hy =
       pointOfClosedPoint g y.val y.property ≫ φ := by
-    refine ext_of_apply_closedPoint_eq_of_comp_eq g hy ?_ ?_ ?_
+    refine AlgebraicGeometry.ext_of_apply_closedPoint_eq_of_comp_eq g hy ?_ ?_ ?_
     · exact pointOfClosedPoint_apply g _ hy _
     · exact congrArg φ.base (pointOfClosedPoint_apply g y.val y.property _)
     · rw [Category.assoc, Category.assoc, pointOfClosedPoint_comp g _ hy, hsnd,
@@ -190,7 +190,7 @@ theorem natCard_closed_fixed_semilinearBaseChange [PerfectRing κ p] [PerfectRin
       exact h.symm
     · rw [hc] at h
       exact congrArg Subtype.val ((closedPointsEquiv Ω r).injective
-        (Subtype.ext (specMap_comp_injective (Y := Z) (iterateFrobenius Ω p (E * m)) h)))
+        (Subtype.ext (AlgebraicGeometry.specMap_comp_injective (Y := Z) (iterateFrobenius Ω p (E * m)) h)))
   let e1 : {y : geometricBaseChange Ω r | IsClosed ({y} : Set (geometricBaseChange Ω r)) ∧
       (⇑Θ.base)^[m] y = y} ≃
       {c : closedPoints (geometricBaseChange Ω r) // (⇑Θ.base)^[m] c.val = c.val} :=
@@ -247,8 +247,8 @@ def fixedIterateFrobeniusEquiv (e : ℕ) (hq : Fintype.card κ = p ^ e) (K : Typ
   have hτ : ∀ a : Ω, τ.toAlgHom a = a → a ∈ Set.range j := fun a ha => by
     change τ a = a at ha
     rw [frobeniusAlgEquiv_pow_apply, ← hcardK] at ha
-    exact mem_range_of_pow_card_eq j.toRingHom ha
-  refine (fixedFieldValuedPointsEquiv r j τ.toAlgHom hj hτ).trans
+    exact AlgebraicGeometry.mem_range_of_pow_card_eq j.toRingHom ha
+  refine (AlgebraicGeometry.fixedFieldValuedPointsEquiv r j τ.toAlgHom hj hτ).trans
     (Equiv.subtypeEquivRight fun z => ?_)
   refine Subtype.ext_iff.trans ?_
   change Spec.map (CommRingCat.ofHom (τ.toAlgHom : Ω →+* Ω)) ≫ z.val = z.val ↔ _
@@ -274,7 +274,7 @@ and `σ` an automorphism of the scheme `Z` with `σ ^ n = 𝟙` for some `n ≥ 
 algebraic closure of `κ`, with `z ≫ σ ^ m = Spec (a ↦ a ^ p ^ (E m)) ≫ z` number `N` with
 `|N - (p ^ E) ^ m - 1| ≤ 2 g √(p ^ E) ^ m`. -/
 theorem abs_natCard_semilinearFixed_sub_le [Fintype κ] [IsProper r] [Smooth r]
-    [GeometricallyIrreducible r] [IsCurve κ r] (p : ℕ) [Fact p.Prime] [CharP κ p]
+    [AlgebraicGeometry.GeometricallyIrreducible r] [AlgebraicGeometry.IsCurve κ r] (p : ℕ) [Fact p.Prime] [CharP κ p]
     [CharP (AlgebraicClosure κ) p] (e : ℕ) (hq : Fintype.card κ = p ^ e) (σ : Z ≅ Z) (E : ℕ)
     (hE : 0 < E) (hσ : σ.hom ≫ r = r ≫ Spec.map (CommRingCat.ofHom (iterateFrobenius κ p E)))
     {n : ℕ} (hn : 0 < n) (hσn : compPow σ.hom n = 𝟙 Z) {m : ℕ} (hm : 0 < m) :
@@ -282,17 +282,17 @@ theorem abs_natCard_semilinearFixed_sub_le [Fintype κ] [IsProper r] [Smooth r]
         z.val ≫ compPow σ.hom m =
           Spec.map (CommRingCat.ofHom (iterateFrobenius (AlgebraicClosure κ) p (E * m))) ≫ z.val} :
         ℝ) - ((p ^ E : ℕ) : ℝ) ^ m - 1| ≤
-      2 * genus r * Real.sqrt (p ^ E : ℕ) ^ m := by
+      2 * AlgebraicGeometry.genus r * Real.sqrt (p ^ E : ℕ) ^ m := by
   set Ω := AlgebraicClosure κ
-  have : GeometricallyIntegral r := Stacks.AbelMap.geometricallyIntegral_of_smooth r
+  have : AlgebraicGeometry.GeometricallyIntegral r := Stacks.AbelMap.geometricallyIntegral_of_smooth r
   have hpb := IsPullback.of_hasPullback r (baseMap κ Ω)
   set g := pullback.snd r (baseMap κ Ω)
   have : IsProper g := Stacks.AbelMap.isProper_of_isPullback r _ _ hpb
-  have : IsCurve Ω g :=
+  have : AlgebraicGeometry.IsCurve Ω g :=
     { toIsIntegral := Stacks.AbelMap.isIntegral_of_isPullback r _ _ hpb
       topologicalKrullDim_eq_one :=
         Stacks.AbelMap.topologicalKrullDim_eq_one_of_isPullback r _ _ hpb }
-  have hgenus : genus g = genus r := genus_baseChange κ Ω _ g r hpb
+  have hgenus : AlgebraicGeometry.genus g = AlgebraicGeometry.genus r := AlgebraicGeometry.genus_baseChange κ Ω _ g r hpb
   have he : e ≠ 0 := by
     rintro rfl
     rw [pow_zero] at hq
@@ -319,11 +319,11 @@ theorem abs_natCard_semilinearFixed_sub_le [Fintype κ] [IsProper r] [Smooth r]
     ring
   have hbound : ∀ m : ℕ, 1 ≤ m → n * e ∣ m →
       |(N m : ℝ) - ((p ^ E : ℕ) : ℝ) ^ m - 1| ≤
-        (2 * genus r) * Real.sqrt (p ^ E : ℕ) ^ m := by
+        (2 * AlgebraicGeometry.genus r) * Real.sqrt (p ^ E : ℕ) ^ m := by
     rintro m hm ⟨j, rfl⟩
     have hj : j ≠ 0 := by rintro rfl; simp at hm
     obtain ⟨K, _, _, _, hK⟩ :=
-      FrobeniusSplitting.exists_finrank_eq κ (n := E * n * j) (by positivity)
+      AlgebraicGeometry.FrobeniusSplitting.exists_finrank_eq κ (n := E * n * j) (by positivity)
     have hcardK : (Fintype.card K : ℝ) = ((p ^ E : ℕ) : ℝ) ^ (n * e * j) := by
       have h1 : Fintype.card K = Fintype.card κ ^ (E * n * j) := by
         rw [← hK]
@@ -377,7 +377,7 @@ theorem abs_natCard_semilinearFixed_sub_le [Fintype κ] [IsProper r] [Smooth r]
     Complex.abs_re_eq_norm.2 hsum.2
   rw [hreal]
   refine hnorm.trans ?_
-  have hr' : (rr : ℝ) ≤ 2 * genus r := by
+  have hr' : (rr : ℝ) ≤ 2 * AlgebraicGeometry.genus r := by
     rw [← hgenus]
     exact_mod_cast hr
   exact mul_le_mul_of_nonneg_right hr' (by positivity)

@@ -9,6 +9,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 09H0 "first part" Polynomial.separable_iff_derivative_ne_zero
 
 open Polynomial AdjoinRoot
@@ -60,7 +61,7 @@ theorem IsSeparable.exists_pow_eq_of_minpoly_coeff {p : ℕ}
     {K : Type*} [Field K] [CharP K p] {L : Type*} [Field L] [Algebra K L]
     {x : L} (h₁ : IsSeparable K x) (h₂ : ∀ i, ∃ b : K, b ^ p = (minpoly K x).coeff i) :
     ∃ y, y ^ p = x :=
-  h₁.exists_pow_eq_of_coeff (minpoly.aeval _ _) h₂
+  (Polynomial.Separable.exists_pow_eq_of_coeff h₁ (minpoly.aeval _ _) h₂)
 
 /-- **Stacks 031V** (part 1).
 Let `K` be a field of characteristic `p > 0`, `L/K` a separable extension, and `x ∈ L`.
@@ -71,7 +72,7 @@ theorem exists_pow_eq_of_minpoly_coeff_of_separable {p : ℕ}
     {K : Type*} [Field K] [CharP K p] {L : Type*} [Field L] [Algebra K L] [Algebra.IsSeparable K L]
     {x : L} (h₁ : ∀ i, ∃ b : K, b ^ p = (minpoly K x).coeff i) :
     ∃ y, y ^ p = x :=
-  (Algebra.IsSeparable.isSeparable K x).exists_pow_eq_of_minpoly_coeff h₁
+  (Stacks.IsSeparable.exists_pow_eq_of_minpoly_coeff (Algebra.IsSeparable.isSeparable K x) h₁)
 
 /-- **Stacks 09H0** (second part).
 If a field `K` admits an irreducible polynomial that is not separable, then `K` has prime
@@ -85,6 +86,7 @@ theorem charP_prime_of_not_separable
   exact hfs hfi.separable
 
 namespace IsSeparable
+open scoped _root_.IsSeparable
 
 /-- An element of `S` in the image of `algebraMap R S` is separable over `R`. -/
 @[simp]
@@ -138,3 +140,4 @@ itself separable over `F`. -/
 instance (F K L : Type*) [Field F] [Field K] [Field L] [Algebra F K] [Algebra F L]
     [Algebra.IsSeparable F K] (f : K →ₐ[F] L) : Algebra.IsSeparable F f.fieldRange :=
   AlgEquiv.Algebra.isSeparable (AlgEquiv.ofInjectiveField f)
+end Stacks

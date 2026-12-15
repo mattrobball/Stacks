@@ -54,9 +54,10 @@ vanishes by [Stacks, Tag 0AYT] (3)
 * [Stacks Project, Tag 0CE5](https://stacks.math.columbia.edu/tag/0CE5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.BirationalCurveFinite
 open Stacks.AlgebraicGeometry.ComponentDegrees
 open Stacks.AlgebraicGeometry.CurveEulerBridge
@@ -65,25 +66,26 @@ open Stacks.AlgebraicGeometry.FiniteDirectImageCoherent
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `k` be a field and `g : X ⟶ Spec k` proper. If the base change `X_{k̄}` of `X` to an
 algebraic closure `k̄` of `k` is irreducible, reduced and of dimension one, then
 `g_geom(X/k) ≤ g(X)`. -/
 @[stacks 0CE5 "κ = k, geometrically irreducible of dimension one"]
 theorem geometricGenus_le_genus_of_irreducible
-    (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
-    (hirr : IrreducibleSpace (pullback (C := Scheme.{u}) g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
-    (hred : IsReduced (pullback (C := Scheme.{u}) g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
-    (hdim : topologicalKrullDim (pullback (C := Scheme.{u}) g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) = 1) :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
+    (hirr : IrreducibleSpace (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
+    (hred : AlgebraicGeometry.IsReduced (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
+    (hdim : topologicalKrullDim (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) = 1) :
     geometricGenus k g ≤ genus g := by
   classical
-  set a := Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))
-  set Y := pullback (C := Scheme.{u}) g a
+  set a := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))
+  set Y := Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g a
   set p := pullback.snd g a
-  have hintY : IsIntegral Y := isIntegral_of_irreducibleSpace_of_isReduced Y
+  have hintY : AlgebraicGeometry.IsIntegral Y := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced Y
   have hvar : IsVariety (AlgebraicClosure k) p := {}
   have hdimXn : topologicalKrullDim (normalizationSchemeOverField (AlgebraicClosure k) p
       : Type u) = 1 :=
@@ -91,9 +93,9 @@ theorem geometricGenus_le_genus_of_irreducible
   have hbir : IsBirational (normalizationOverField (AlgebraicClosure k) p) :=
     Scheme.isBirational_normalization Y
       (finite_irreducibleComponents_of_locallyOfFiniteType (AlgebraicClosure k) p)
-  have hp' : IsProper (normalizationOverField (AlgebraicClosure k) p ≫ p) :=
+  have hp' : AlgebraicGeometry.IsProper (normalizationOverField (AlgebraicClosure k) p ≫ p) :=
     isProper_normalizationOverField_comp (AlgebraicClosure k) p
-  have hProperν : IsProper (normalizationOverField (AlgebraicClosure k) p) :=
+  have hProperν : AlgebraicGeometry.IsProper (normalizationOverField (AlgebraicClosure k) p) :=
     isProper_of_comp_eq (f := normalizationOverField (AlgebraicClosure k) p) (p := p) rfl
   obtain ⟨η, hη, hgz⟩ := hbir.bijOn.surjOn (by simp [genericPoints_eq_singleton] :
     genericPoint (Y : Type u) ∈ genericPoints (Y : Type u))
@@ -118,7 +120,7 @@ theorem geometricGenus_le_genus_of_irreducible
     exact (mem_genericPointsOne_iff.mp hw').1
   have hiso : IsIso ((normalizationOverField (AlgebraicClosure k) p).stalkMap η) :=
     hbir.isIso_stalkMap η hη
-  have hcokerAll : ∀ y ∈ genericPointsOne Y, y ∉ _root_.SheafOfModules.supp
+  have hcokerAll : ∀ y ∈ genericPointsOne Y, y ∉ SheafOfModules.supp
       (cokernel
         (Scheme.Modules.pushforwardUnitHom (normalizationOverField (AlgebraicClosure k) p))) := by
     rw [genericPointsOne_eq_singleton Y hdim]
@@ -126,26 +128,26 @@ theorem geometricGenus_le_genus_of_irreducible
     exact hgz ▸ Scheme.Modules.notMem_supp_cokernel_pushforwardUnitHom
       (normalizationOverField (AlgebraicClosure k) p) η
       (normalizationOverField (AlgebraicClosure k) p).isClosedMap hfib hiso
-  let : IsLocallyNoetherian Y :=
+  let : AlgebraicGeometry.IsLocallyNoetherian Y :=
     isLocallyNoetherian_of_isProper_over_field (AlgebraicClosure k) p
-  let : IsFinite (normalizationOverField (AlgebraicClosure k) p) :=
+  let : AlgebraicGeometry.IsFinite (normalizationOverField (AlgebraicClosure k) p) :=
     isFinite_normalizationOverField (AlgebraicClosure k) p
-  have hOY : (SheafOfModules.unit Y.ringCatSheaf).IsCoherent :=
+  have hOY : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Y.ringCatSheaf)) :=
     isCoherent_unit (AlgebraicClosure k) p
-  have hOXn : (SheafOfModules.unit
-      (normalizationSchemeOverField (AlgebraicClosure k) p).ringCatSheaf).IsCoherent :=
+  have hOXn : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit
+      (normalizationSchemeOverField (AlgebraicClosure k) p).ringCatSheaf)) :=
     isCoherent_unit (AlgebraicClosure k) (normalizationOverField (AlgebraicClosure k) p ≫ p)
-  have hP : SheafOfModules.IsCoherent
-      ((Scheme.Modules.pushforward (normalizationOverField (AlgebraicClosure k) p)).obj
+  have hP : Root.SheafOfModules.IsCoherent
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (normalizationOverField (AlgebraicClosure k) p)).obj
         (SheafOfModules.unit
           (normalizationSchemeOverField (AlgebraicClosure k) p).ringCatSheaf)) :=
     isCoherent_pushforward_of_isFinite (normalizationOverField (AlgebraicClosure k) p) _
-  have hQc : SheafOfModules.IsCoherent
+  have hQc : Root.SheafOfModules.IsCoherent
       (cokernel (structureSheafToPushforward (normalizationOverField (AlgebraicClosure k) p))) :=
     isCoherent_cokernel
       (Scheme.Modules.pushforwardUnitHom (normalizationOverField (AlgebraicClosure k) p))
   have hsuppCoker : topologicalKrullDim
-      (_root_.SheafOfModules.supp
+      (SheafOfModules.supp
         (cokernel (structureSheafToPushforward (normalizationOverField (AlgebraicClosure k) p)))
         : Set Y) ≤ 0 :=
     topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne hdim.le
@@ -174,19 +176,19 @@ regular functions are exactly `k` and whose base change to an algebraic closure 
 irreducible, reduced and of dimension one. Writing `κ = Γ(X, ⊤)`, the geometric genus of `X` over
 `k` is at most `[κ : k]_s · dim_κ H¹(X, 𝒪_X)`. -/
 theorem geometricGenus_le_finSepDegree_mul_genus_toSpecΓ_of_irreducible
-    (k : Type u) [Field k] {X : Scheme.{u}} [IsIntegral X] (g : X ⟶ Spec (.of k)) [IsProper g]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop)]
-    (hirr : IrreducibleSpace (pullback (C := Scheme.{u}) g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
-    (hred : IsReduced (pullback (C := Scheme.{u}) g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
-    (hdim : topologicalKrullDim (pullback (C := Scheme.{u}) g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) = 1) :
-    letI : Field Γ(X, ⊤) := (isField_of_universallyClosed k g).toField
-    letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop)]
+    (hirr : IrreducibleSpace (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
+    (hred : AlgebraicGeometry.IsReduced (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
+    (hdim : topologicalKrullDim (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) = 1) :
+    letI : Field Γ(X, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k g).toField
+    letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
     geometricGenus k g ≤ Field.finSepDegree k Γ(X, ⊤) * genus X.toSpecΓ := by
-  let : Field Γ(X, ⊤) := (isField_of_universallyClosed k g).toField
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+  let : Field Γ(X, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k g).toField
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
   change geometricGenus k g ≤ Field.finSepDegree k Γ(X, ⊤) * genus X.toSpecΓ
   rw [finSepDegree_globalSections_eq_one k g, one_mul, genus_toSpecΓ_eq_genus k g]
   exact geometricGenus_le_genus_of_irreducible k g hirr hred hdim
@@ -194,3 +196,4 @@ theorem geometricGenus_le_finSepDegree_mul_genus_toSpecΓ_of_irreducible
 end AlgebraicGeometry
 
 end
+end Stacks

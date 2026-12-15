@@ -110,7 +110,7 @@ variable {K : Type v} [Category.{v'} K]
 /-- A functor to `Type` which receives compatible surjections from one fixed type has
 surjective evaluation maps on sections: a preimage of the given element at the chosen stage is
 pushed forward to a section by the given family. -/
-theorem surjective_sections_eval_of_surjective_family {F : K ⥤ Type w} {X : Type w}
+theorem _root_.Stacks.CategoryTheory.Functor.surjective_sections_eval_of_surjective_family {F : K ⥤ Type w} {X : Type w}
     (π : ∀ k : K, X → F.obj k)
     (hπ : ∀ ⦃k l : K⦄ (f : k ⟶ l) (x : X), F.map f (π k x) = π l x)
     (hsurj : ∀ k : K, Function.Surjective (π k)) (k₀ : K) :
@@ -122,7 +122,7 @@ theorem surjective_sections_eval_of_surjective_family {F : K ⥤ Type w} {X : Ty
 /-- Surjectivity of an evaluation map on sections passes along a natural transformation all of
 whose components are surjective: the image of a section is a section, and a preimage of the
 given element under the component at the chosen stage is lifted to a section of the source. -/
-theorem surjective_sections_eval_of_natTrans {F G : K ⥤ Type w} (α : F ⟶ G)
+theorem _root_.Stacks.CategoryTheory.Functor.surjective_sections_eval_of_natTrans {F G : K ⥤ Type w} (α : F ⟶ G)
     (hα : ∀ k : K, Function.Surjective (α.app k)) {k₀ : K}
     (hF : Function.Surjective fun s : F.sections ↦ s.val k₀) :
     Function.Surjective fun s : G.sections ↦ s.val k₀ := by
@@ -134,16 +134,16 @@ theorem surjective_sections_eval_of_natTrans {F G : K ⥤ Type w} (α : F ⟶ G)
 
 /-- Non-surjectivity of an evaluation map on sections passes back along a natural
 transformation all of whose components are surjective. -/
-theorem not_surjective_sections_eval_of_natTrans {F G : K ⥤ Type w} (α : F ⟶ G)
+theorem _root_.Stacks.CategoryTheory.Functor.not_surjective_sections_eval_of_natTrans {F G : K ⥤ Type w} (α : F ⟶ G)
     (hα : ∀ k : K, Function.Surjective (α.app k)) {k₀ : K}
     (hG : ¬ Function.Surjective fun s : G.sections ↦ s.val k₀) :
     ¬ Function.Surjective fun s : F.sections ↦ s.val k₀ :=
-  fun hF ↦ hG (surjective_sections_eval_of_natTrans α hα hF)
+  fun hF ↦ hG (Stacks.CategoryTheory.Functor.surjective_sections_eval_of_natTrans α hα hF)
 
 /-- A functor to `Type` with at most one section cannot evaluate onto a stage with more than
 one element. This is how a vanishing inverse limit obstructs surjectivity of its projections.
 -/
-theorem not_surjective_sections_eval_of_subsingleton_sections {F : K ⥤ Type w} {k₀ : K}
+theorem _root_.Stacks.CategoryTheory.Functor.not_surjective_sections_eval_of_subsingleton_sections {F : K ⥤ Type w} {k₀ : K}
     (hF : Subsingleton F.sections) (hk : ¬ Subsingleton (F.obj k₀)) :
     ¬ Function.Surjective fun s : F.sections ↦ s.val k₀ := by
   intro h
@@ -267,21 +267,21 @@ namespace AlgebraicGeometry.FormalSpace
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The McQuillan target of Stacks 0CBE.** A presentation of an affine formal algebraic space
 by affine schemes whose rings of global sections receive compatible surjections from one fixed
 set has all its section projections surjective, so it witnesses condition (4) of Stacks 0AIC.
 In Stacks 0CBE the target of the morphism is the formal spectrum of `lim Λ/Jᵢ` and the fixed
 set is `Λ`, whose quotient maps `Λ → Λ/Jᵢ` form the cone. -/
-theorem hasSurjectiveSectionProjections_of_surjective_family {I : Type (u + 1)} [Category I]
-    {D : I ⥤ BigAffineFppf B S hS} {Λ : Type u}
-    (π : ∀ j : Iᵒᵖ, Λ → (sectionDiagram B S hS D ⋙ forget CommRingCat.{u}).obj j)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.hasSurjectiveSectionProjections_of_surjective_family {I : Type (u + 1)} [Category I]
+    {D : I ⥤ Stacks.AlgebraicGeometry.BigAffineFppf B S hS} {Λ : Type u}
+    (π : ∀ j : Iᵒᵖ, Λ → (Stacks.AlgebraicGeometry.FormalSpace.sectionDiagram B S hS D ⋙ forget CommRingCat.{u}).obj j)
     (hπ : ∀ ⦃j k : Iᵒᵖ⦄ (g : j ⟶ k) (x : Λ),
-      (sectionDiagram B S hS D ⋙ forget CommRingCat.{u}).map g (π j x) = π k x)
+      (Stacks.AlgebraicGeometry.FormalSpace.sectionDiagram B S hS D ⋙ forget CommRingCat.{u}).map g (π j x) = π k x)
     (hsurj : ∀ j : Iᵒᵖ, Function.Surjective (π j)) :
-    HasSurjectiveSectionProjections B S hS D :=
-  fun i ↦ Functor.surjective_sections_eval_of_surjective_family π hπ hsurj (op i)
+    Stacks.AlgebraicGeometry.FormalSpace.HasSurjectiveSectionProjections B S hS D :=
+  fun i ↦ Stacks.CategoryTheory.Functor.surjective_sections_eval_of_surjective_family π hπ hsurj (op i)
 
 /-- **The non-McQuillan source of Stacks 0CBE.** A presentation of an affine formal algebraic
 space by affine schemes whose rings of global sections surject compatibly onto an inverse
@@ -289,13 +289,13 @@ system one of whose limit projections is not surjective fails condition (4) of S
 the same stage. In Stacks 0CBE the source of the morphism has stage rings `Λ/Jᵢ ⊕ Mᵢ`
 surjecting onto the modules `Mᵢ`, and those onto the vector spaces `Vᵢ` of a directed inverse
 system with surjective transition maps and vanishing limit. -/
-theorem not_hasSurjectiveSectionProjections_of_natTrans {I : Type (u + 1)} [Category I]
-    {D : I ⥤ BigAffineFppf B S hS} {G : Iᵒᵖ ⥤ Type u}
-    (α : sectionDiagram B S hS D ⋙ forget CommRingCat.{u} ⟶ G)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.not_hasSurjectiveSectionProjections_of_natTrans {I : Type (u + 1)} [Category I]
+    {D : I ⥤ Stacks.AlgebraicGeometry.BigAffineFppf B S hS} {G : Iᵒᵖ ⥤ Type u}
+    (α : Stacks.AlgebraicGeometry.FormalSpace.sectionDiagram B S hS D ⋙ forget CommRingCat.{u} ⟶ G)
     (hα : ∀ j : Iᵒᵖ, Function.Surjective (α.app j)) {i₀ : I}
     (hG : ¬ Function.Surjective fun s : G.sections ↦ s.val (op i₀)) :
-    ¬ HasSurjectiveSectionProjections B S hS D :=
-  fun h ↦ Functor.not_surjective_sections_eval_of_natTrans α hα hG (h i₀)
+    ¬ Stacks.AlgebraicGeometry.FormalSpace.HasSurjectiveSectionProjections B S hS D :=
+  fun h ↦ Stacks.CategoryTheory.Functor.not_surjective_sections_eval_of_natTrans α hα hG (h i₀)
 
 end AlgebraicGeometry.FormalSpace
 

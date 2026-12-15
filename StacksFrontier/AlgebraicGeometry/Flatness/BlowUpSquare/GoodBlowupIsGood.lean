@@ -46,21 +46,23 @@ simultaneously principal — and then reading both sides on the affine open `⊤
 * [Stacks Project, Tag 01WS](https://stacks.math.columbia.edu/tag/01WS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : ComplexAndDivisorSituation.{u, d})
 
 /-- Equal morphisms induce the same map on sections over a pair of opens; the two proofs that the
 smaller open lies over the larger need no reconciliation, being proofs of a `Prop`. -/
-private theorem appLE_eq_of_eq {Y Z : Scheme.{u}} {f g : Y ⟶ Z} (hfg : f = g) (U : Z.Opens)
+private theorem appLE_eq_of_eq {Y Z : AlgebraicGeometry.Scheme.{u}} {f g : Y ⟶ Z} (hfg : f = g) (U : Z.Opens)
     (W : Y.Opens) (hf : W ≤ f ⁻¹ᵁ U) (hg : W ≤ g ⁻¹ᵁ U) :
     f.appLE U W hf = g.appLE U W hg := by
   subst hfg
@@ -92,7 +94,7 @@ theorem isPullbackDefined_goodBlowupToBase :
   obtain ⟨V, hyV⟩ := S.exists_mem_preimage_chartOpens S.goodBlowupToBase y
   have hN : Stacks.Divisors.IsEffectiveCartierDivisor
       ((S.D.comap S.goodBlowupToBase).comap (S.goodBlowupToBase ⁻¹ᵁ V.val).ι) := by
-    rw [← Scheme.IdealSheafData.comap_comp]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
     exact (S.isGoodOver_ι_comp_goodBlowupToBase V).pullbackDefined
   obtain ⟨A, hA, hyA, -, t, htreg, hspan⟩ :=
     Stacks.Divisors.exists_affineOpen_ideal_eq_span_of_isEffectiveCartierDivisor_comap
@@ -143,7 +145,7 @@ theorem exists_affineOpen_isPrincipal_map_determinantalIdeal (V : S.chartOpens)
             (S.chartOf V).blowupCentreIdealSheaf).Opens)) : Set S.goodBlowup) := by
     obtain ⟨-, ⟨A, hAaff, rfl⟩, hyA, hAle⟩ :=
       S.goodBlowup.isBasis_affineOpens.exists_subset_of_mem_open
-        ((Scheme.Hom.apply_mem_image_iff (S.goodBlowupChart V)).mpr hzA')
+        ((AlgebraicGeometry.Scheme.Hom.apply_mem_image_iff (S.goodBlowupChart V)).mpr hzA')
         (S.goodBlowupChart V ''ᵁ (A' : (AlgebraicGeometry.blowUp
           (S.chartOf V).blowupCentreIdealSheaf).Opens)).isOpen
     exact ⟨⟨A, hAaff⟩, hyA, hAle⟩
@@ -154,37 +156,37 @@ theorem exists_affineOpen_isPrincipal_map_determinantalIdeal (V : S.chartOpens)
     obtain ⟨z', -, rfl⟩ := hAle hx
     change S.goodBlowupToBase.base ((S.goodBlowupChart V).base z') ∈
       ((S.chartOf V).U : S.X.Opens)
-    rw [← Scheme.Hom.comp_apply, S.goodBlowupChart_comp_goodBlowupToBase V]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, S.goodBlowupChart_comp_goodBlowupToBase V]
     exact S.chartPieceToBase_apply_mem V z'
   -- the inclusion of `A` factors through the chart of the gluing
   have hrange : Set.range ((A : S.goodBlowup.Opens).ι).base ⊆
       Set.range (S.goodBlowupChart V).base := by
     rw [show Set.range ((A : S.goodBlowup.Opens).ι).base = (A : Set S.goodBlowup) from
       congrArg (fun W : S.goodBlowup.Opens => (W : Set S.goodBlowup))
-        (Scheme.Opens.opensRange_ι (A : S.goodBlowup.Opens))]
+        (AlgebraicGeometry.Scheme.Opens.opensRange_ι (A : S.goodBlowup.Opens))]
     intro x hx
     obtain ⟨z', -, hz'⟩ := hAle hx
     exact ⟨z', hz'⟩
-  have hafac : IsOpenImmersion.lift (S.goodBlowupChart V) (A : S.goodBlowup.Opens).ι hrange ≫
+  have hafac : AlgebraicGeometry.IsOpenImmersion.lift (S.goodBlowupChart V) (A : S.goodBlowup.Opens).ι hrange ≫
       S.goodBlowupChart V = (A : S.goodBlowup.Opens).ι :=
-    IsOpenImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   -- and lands in `A'`
   have haA' : (⊤ : (A : S.goodBlowup.Opens).toScheme.Opens) ≤
-      IsOpenImmersion.lift (S.goodBlowupChart V) (A : S.goodBlowup.Opens).ι hrange ⁻¹ᵁ
+      AlgebraicGeometry.IsOpenImmersion.lift (S.goodBlowupChart V) (A : S.goodBlowup.Opens).ι hrange ⁻¹ᵁ
         (A' : (AlgebraicGeometry.blowUp (S.chartOf V).blowupCentreIdealSheaf).Opens) := by
     intro w _
     obtain ⟨z', hz'A', hz'⟩ := hAle w.property
     have hj : (S.goodBlowupChart V).base
-        ((IsOpenImmersion.lift (S.goodBlowupChart V) (A : S.goodBlowup.Opens).ι hrange).base w)
+        ((AlgebraicGeometry.IsOpenImmersion.lift (S.goodBlowupChart V) (A : S.goodBlowup.Opens).ι hrange).base w)
         = (S.goodBlowupChart V).base z' := by
-      rw [← Scheme.Hom.comp_apply, hafac]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hafac]
       exact hz'.symm
-    change (IsOpenImmersion.lift (S.goodBlowupChart V) (A : S.goodBlowup.Opens).ι hrange).base w ∈
+    change (AlgebraicGeometry.IsOpenImmersion.lift (S.goodBlowupChart V) (A : S.goodBlowup.Opens).ι hrange).base w ∈
       (A' : (AlgebraicGeometry.blowUp (S.chartOf V).blowupCentreIdealSheaf).Opens)
     rw [(S.goodBlowupChart V).isOpenEmbedding.injective hj]
     exact hz'A'
   -- the factorisation of `A ⟶ X` through the blowup of the chart
-  have hmor : (IsOpenImmersion.lift (S.goodBlowupChart V) (A : S.goodBlowup.Opens).ι hrange ≫
+  have hmor : (AlgebraicGeometry.IsOpenImmersion.lift (S.goodBlowupChart V) (A : S.goodBlowup.Opens).ι hrange ≫
         AlgebraicGeometry.blowUpToBase (S.chartOf V).blowupCentreIdealSheaf) ≫
       ((S.chartOf V).U : S.X.Opens).ι =
       (A : S.goodBlowup.Opens).ι ≫ S.goodBlowupToBase := by
@@ -193,10 +195,10 @@ theorem exists_affineOpen_isPrincipal_map_determinantalIdeal (V : S.chartOpens)
         ((S.chartOf V).U : S.X.Opens).ι = S.chartPieceToBase V from rfl,
       ← S.goodBlowupChart_comp_goodBlowupToBase V, ← Category.assoc, hafac]
   have hle1 : (⊤ : (A : S.goodBlowup.Opens).toScheme.Opens) ≤
-      ((IsOpenImmersion.lift (S.goodBlowupChart V) (A : S.goodBlowup.Opens).ι hrange ≫
+      ((AlgebraicGeometry.IsOpenImmersion.lift (S.goodBlowupChart V) (A : S.goodBlowup.Opens).ι hrange ≫
         AlgebraicGeometry.blowUpToBase (S.chartOf V).blowupCentreIdealSheaf) ≫
           ((S.chartOf V).U : S.X.Opens).ι) ⁻¹ᵁ ((S.chartOf V).U : S.X.Opens) :=
-    fun x _ => ((IsOpenImmersion.lift (S.goodBlowupChart V) (A : S.goodBlowup.Opens).ι hrange ≫
+    fun x _ => ((AlgebraicGeometry.IsOpenImmersion.lift (S.goodBlowupChart V) (A : S.goodBlowup.Opens).ι hrange ≫
       AlgebraicGeometry.blowUpToBase (S.chartOf V).blowupCentreIdealSheaf).base x).property
   have hle2 : (⊤ : (A : S.goodBlowup.Opens).toScheme.Opens) ≤
       ((A : S.goodBlowup.Opens).ι ≫ S.goodBlowupToBase) ⁻¹ᵁ
@@ -216,15 +218,15 @@ theorem exists_affineOpen_isPrincipal_map_determinantalIdeal (V : S.chartOpens)
             (A : S.goodBlowup.Opens) hAb).hom ((S.chartOf V).determinantalIdeal i))
           = ((((S.chartOf V).determinantalIdealSheaf i).comap
               (AlgebraicGeometry.blowUpToBase (S.chartOf V).blowupCentreIdealSheaf)).comap
-            (IsOpenImmersion.lift (S.goodBlowupChart V)
-              (A : S.goodBlowup.Opens).ι hrange)).ideal ⟨⊤, isAffineOpen_top _⟩ := by
-        rw [← Scheme.IdealSheafData.comap_comp,
-          (S.chartOf V).ideal_comap_determinantalIdealSheaf _ ⟨⊤, isAffineOpen_top _⟩ i hle1,
+            (AlgebraicGeometry.IsOpenImmersion.lift (S.goodBlowupChart V)
+              (A : S.goodBlowup.Opens).ι hrange)).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ := by
+        rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp,
+          (S.chartOf V).ideal_comap_determinantalIdealSheaf _ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ i hle1,
           appLE_eq_of_eq hmor ((S.chartOf V).U : S.X.Opens)
             (⊤ : (A : S.goodBlowup.Opens).toScheme.Opens) hle1 hle2,
           ← Scheme.Opens.ι_appLE_top (A : S.goodBlowup.Opens) hle3, Ideal.map_map,
-          ← CommRingCat.hom_comp, Scheme.Hom.appLE_comp_appLE]
-      rw [hval, Stacks.IdealSheaf.ideal_comap_appLE _ _ A' ⟨⊤, isAffineOpen_top _⟩ haA']
+          ← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
+      rw [hval, Stacks.IdealSheaf.ideal_comap_appLE _ _ A' ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ haA']
       obtain ⟨t, ht⟩ := hprin i hi
       exact ⟨_, by rw [ht, Ideal.map_span, Set.image_singleton]⟩
   · have hr : (S.chartOf V).complex.rank i = 0 := by
@@ -255,3 +257,4 @@ theorem isGoodOver_goodBlowupToBase : S.IsGoodOver S.goodBlowupToBase where
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

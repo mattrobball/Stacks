@@ -53,22 +53,24 @@ The passage from torsors to first cohomology is
 * [Stacks Project, Tag 0AF9](https://stacks.math.columbia.edu/tag/0AF9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W : Scheme.{u}) (hW : B.Contains W)
+variable (B : BigFppfSite.{u}) (W : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W)
 
 /-- **An fppf torsor under an abelian scheme over a two dimensional regular integral Noetherian
 scheme with a section over the generic point is trivial.** -/
 public theorem isTrivial_of_nonempty_sections_genericPoint
-    [IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
+    [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
     (hdim : topologicalKrullDim (W : Type u) = (2 : WithBot ℕ∞))
-    (hK : B.Contains (Spec W.functionField))
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     (G : Over W) [GrpObj G] [IsAbelianScheme G] (hG : B.Contains G.left)
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G hG))
     (hne : Nonempty (F.val.presheaf.obj (op (genericPointObj B W hW hK)))) :
@@ -86,9 +88,9 @@ A class in the kernel is the class of a torsor with a section over `Spec K`, whi
 `AlgebraicGeometry.isTrivial_of_nonempty_sections_genericPoint`. -/
 @[stacks 0AF9]
 public theorem fppfH1_restriction_genericPoint_injective_of_dim_two
-    [IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
+    [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
     (hdim : topologicalKrullDim (W : Type u) = (2 : WithBot ℕ∞))
-    (hK : B.Contains (Spec W.functionField))
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     (G : Over W) [GrpObj G] [IsAbelianScheme G] (hG : B.Contains G.left)
     [HasSheafify (BigFppfOver.topology B W hW) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (BigFppfOver.topology B W hW) AddCommGrpCat.{u})] :
@@ -100,3 +102,4 @@ public theorem fppfH1_restriction_genericPoint_injective_of_dim_two
 end AlgebraicGeometry
 
 end
+end Stacks

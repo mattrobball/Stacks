@@ -170,10 +170,10 @@ maximal. The two further conclusions that Theorem 07QZ's own statement carries, 
 
 /-- The map from the `𝔪`-adic completion of a local ring `L` to the completion of the local ring
 of an `L`-algebra `S` at a prime `q` lying over `𝔪`. -/
-noncomputable def localCompletionComparison {L S : Type u} [CommRing L] [IsLocalRing L]
+noncomputable def _root_.Stacks.StacksDraft.ArtinApproximation.localCompletionComparison {L S : Type u} [CommRing L] [IsLocalRing L]
     [CommRing S] [Algebra L S] (q : Ideal S) [q.IsPrime]
     (hq : maximalIdeal L = q.comap (algebraMap L S)) :
-    AdicCompletion (maximalIdeal L) L →+* Completion q :=
+    AdicCompletion (maximalIdeal L) L →+* Stacks.StacksDraft.ArtinApproximation.Completion q :=
   letI : Algebra L (Localization.AtPrime q) :=
     ((algebraMap S (Localization.AtPrime q)).comp (algebraMap L S)).toAlgebra
   Stacks.Nagata.PthRootDescent.mapAdicCompletion (maximalIdeal L)
@@ -186,14 +186,14 @@ noncomputable def localCompletionComparison {L S : Type u} [CommRing L] [IsLocal
 
 /-- The comparison map out of the completion of the base takes the image of `x : L` to the image
 of `x` in the completion of the local ring at `q`. -/
-theorem localCompletionComparison_algebraMap {L S : Type u} [CommRing L] [IsLocalRing L]
+theorem _root_.Stacks.StacksDraft.ArtinApproximation.localCompletionComparison_algebraMap {L S : Type u} [CommRing L] [IsLocalRing L]
     [CommRing S] [Algebra L S] (q : Ideal S) [q.IsPrime]
     (hq : maximalIdeal L = q.comap (algebraMap L S)) (x : L) :
-    localCompletionComparison q hq (algebraMap L (AdicCompletion (maximalIdeal L) L) x)
-      = toCompletion q (algebraMap L S x) := by
+    Stacks.StacksDraft.ArtinApproximation.localCompletionComparison q hq (algebraMap L (AdicCompletion (maximalIdeal L) L) x)
+      = Stacks.StacksDraft.ArtinApproximation.toCompletion q (algebraMap L S x) := by
   let : Algebra L (Localization.AtPrime q) :=
     ((algebraMap S (Localization.AtPrime q)).comp (algebraMap L S)).toAlgebra
-  rw [localCompletionComparison]
+  rw [Stacks.StacksDraft.ArtinApproximation.localCompletionComparison]
   exact Stacks.Nagata.PthRootDescent.mapAdicCompletion_of _ x
 
 /-- **The completion comparison of the remark preceding Theorem 07QZ.** Let `(L, 𝔪)` be a
@@ -212,12 +212,12 @@ out of an adic completion that is compatible with the base
 (`eq_adicCompletionMap_of_apply_algebraMap`), which is what pins the abstract isomorphism to
 `localCompletionComparison` itself. -/
 @[sga "1 I 4.4" "special case"]
-theorem bijective_localCompletionComparison {L S : Type u} [CommRing L] [IsLocalRing L]
+theorem _root_.Stacks.StacksDraft.ArtinApproximation.bijective_localCompletionComparison {L S : Type u} [CommRing L] [IsLocalRing L]
     [IsNoetherianRing L] [CommRing S] [Algebra L S] [Algebra.Etale L S] (q : Ideal S)
     [q.IsPrime] (hq : maximalIdeal L = q.comap (algebraMap L S))
     (hres : Function.Bijective
       (Ideal.ResidueField.map (maximalIdeal L) q (algebraMap L S) hq)) :
-    Function.Bijective (localCompletionComparison q hq) := by
+    Function.Bijective (Stacks.StacksDraft.ArtinApproximation.localCompletionComparison q hq) := by
   have hnoethS : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing L S
   have hnoethLoc : IsNoetherianRing (Localization.AtPrime q) :=
     IsLocalization.isNoetherianRing q.primeCompl _ hnoethS
@@ -239,7 +239,7 @@ theorem bijective_localCompletionComparison {L S : Type u} [CommRing L] [IsLocal
     Algebra.FormallyEtale.of_isLocalization q.primeCompl
   have hflatLoc : Module.Flat S (Localization.AtPrime q) :=
     IsLocalization.flat _ q.primeCompl
-  have hetale : RingHom.IsEtaleLocalHom f := by
+  have hetale : Stacks.RingHom.IsEtaleLocalHom f := by
     refine ⟨RingHom.Flat.comp (RingHom.flat_algebraMap_iff.mpr inferInstance)
         (RingHom.flat_algebraMap_iff.mpr hflatLoc),
       RingHom.FormallyUnramified.comp (RingHom.formallyUnramified_algebraMap.mpr inferInstance)
@@ -260,44 +260,44 @@ theorem bijective_localCompletionComparison {L S : Type u} [CommRing L] [IsLocal
     rfl
   -- The comparison map is the canonical one, by uniqueness of a map out of a completion that is
   -- compatible with the base.
-  have heq : localCompletionComparison q hq
-      = adicCompletionMap f (maximalIdeal L) (maximalIdeal (Localization.AtPrime q))
+  have heq : Stacks.StacksDraft.ArtinApproximation.localCompletionComparison q hq
+      = Stacks.adicCompletionMap f (maximalIdeal L) (maximalIdeal (Localization.AtPrime q))
         (IsLocalRing.map_maximalIdeal_le f) :=
-    eq_adicCompletionMap_of_apply_algebraMap _ _ _ _ (maximalIdeal L).fg_of_isNoetherianRing _
-      fun x => localCompletionComparison_algebraMap q hq x
+    Stacks.eq_adicCompletionMap_of_apply_algebraMap _ _ _ _ (maximalIdeal L).fg_of_isNoetherianRing _
+      fun x => Stacks.StacksDraft.ArtinApproximation.localCompletionComparison_algebraMap q hq x
   rw [heq]
-  exact RingHom.bijective_adicCompletionMap_of_isEtaleLocalHom f hetale hκ
+  exact Stacks.RingHom.bijective_adicCompletionMap_of_isEtaleLocalHom f hetale hκ
 
 /-- An element of `completionIdeal q N` dies in the quotient by the `N`-th power of the maximal
 ideal. -/
-theorem evalₐ_eq_zero_of_mem_completionIdeal {B : Type u} [CommRing B] (q : Ideal B)
-    [q.IsPrime] {N : ℕ} {x : Completion q} (hx : x ∈ completionIdeal q N) :
+theorem _root_.Stacks.StacksDraft.ArtinApproximation.evalₐ_eq_zero_of_mem_completionIdeal {B : Type u} [CommRing B] (q : Ideal B)
+    [q.IsPrime] {N : ℕ} {x : Stacks.StacksDraft.ArtinApproximation.Completion q} (hx : x ∈ Stacks.StacksDraft.ArtinApproximation.completionIdeal q N) :
     AdicCompletion.evalₐ (maximalIdeal (Localization.AtPrime q)) N x = 0 :=
   Stacks.Smoothing.evalₐ_eq_zero_of_mem_map_pow _ _ hx
 
 /-- Conversely, an element of the completion dying in the quotient by the `N`-th power of the
 maximal ideal lies in `completionIdeal q N`, the maximal ideal being finitely generated. -/
-theorem mem_completionIdeal_of_evalₐ_eq_zero {B : Type u} [CommRing B] (q : Ideal B)
-    [q.IsPrime] [IsNoetherianRing (Localization.AtPrime q)] {N : ℕ} {x : Completion q}
+theorem _root_.Stacks.StacksDraft.ArtinApproximation.mem_completionIdeal_of_evalₐ_eq_zero {B : Type u} [CommRing B] (q : Ideal B)
+    [q.IsPrime] [IsNoetherianRing (Localization.AtPrime q)] {N : ℕ} {x : Stacks.StacksDraft.ArtinApproximation.Completion q}
     (hx : AdicCompletion.evalₐ (maximalIdeal (Localization.AtPrime q)) N x = 0) :
-    x ∈ completionIdeal q N :=
+    x ∈ Stacks.StacksDraft.ArtinApproximation.completionIdeal q N :=
   Stacks.Smoothing.mem_map_pow_of_evalₐ_eq_zero
     (IsNoetherian.noetherian (maximalIdeal (Localization.AtPrime q))) hx
 
 /-- How `localCompletionComparison` acts on the quotient by the `N`-th power of the maximal
 ideal. -/
-theorem evalₐ_localCompletionComparison_mk {L S : Type u} [CommRing L] [IsLocalRing L]
+theorem _root_.Stacks.StacksDraft.ArtinApproximation.evalₐ_localCompletionComparison_mk {L S : Type u} [CommRing L] [IsLocalRing L]
     [CommRing S] [Algebra L S] (q : Ideal S) [q.IsPrime]
     (hq : maximalIdeal L = q.comap (algebraMap L S)) (N : ℕ)
     (x : AdicCompletion (maximalIdeal L) L) (y : L)
     (hy : AdicCompletion.evalₐ (maximalIdeal L) N x = Ideal.Quotient.mk _ y) :
     AdicCompletion.evalₐ (maximalIdeal (Localization.AtPrime q)) N
-        (localCompletionComparison q hq x)
+        (Stacks.StacksDraft.ArtinApproximation.localCompletionComparison q hq x)
       = Ideal.Quotient.mk _
         (algebraMap S (Localization.AtPrime q) (algebraMap L S y)) := by
   let : Algebra L (Localization.AtPrime q) :=
     ((algebraMap S (Localization.AtPrime q)).comp (algebraMap L S)).toAlgebra
-  rw [localCompletionComparison, Stacks.Nagata.PthRootDescent.evalₐ_mapAdicCompletion, hy,
+  rw [Stacks.StacksDraft.ArtinApproximation.localCompletionComparison, Stacks.Nagata.PthRootDescent.evalₐ_mapAdicCompletion, hy,
     Ideal.quotientMap_mk]
   rfl
 
@@ -305,7 +305,7 @@ theorem evalₐ_localCompletionComparison_mk {L S : Type u} [CommRing L] [IsLoca
 algebra `S` over `L`, a prime `q` of `S` lying over the maximal ideal with the same residue
 field, and a solution of the polynomial system in `S` agreeing with the given solution in the
 completion modulo the `N`-th power of the maximal ideal. -/
-structure LocalEtaleSolution (L : Type u) [CommRing L] [IsLocalRing L]
+structure _root_.Stacks.StacksDraft.ArtinApproximation.LocalEtaleSolution (L : Type u) [CommRing L] [IsLocalRing L]
     {n m : ℕ} (f : Fin m → MvPolynomial (Fin n) L) (N : ℕ)
     (a : Fin n → AdicCompletion (maximalIdeal L) L) where
   /-- The étale extension of `L`. -/
@@ -330,15 +330,15 @@ structure LocalEtaleSolution (L : Type u) [CommRing L] [IsLocalRing L]
   /-- It is a solution. -/
   eval_sol : ∀ j, MvPolynomial.eval₂ (algebraMap L carrier) sol (f j) = 0
   /-- It approximates the given solution to order `N`. -/
-  approx : ∀ i, localCompletionComparison prime comap_prime (a i) -
-    toCompletion prime (sol i) ∈ completionIdeal prime N
+  approx : ∀ i, Stacks.StacksDraft.ArtinApproximation.localCompletionComparison prime comap_prime (a i) -
+    Stacks.StacksDraft.ArtinApproximation.toCompletion prime (sol i) ∈ Stacks.StacksDraft.ArtinApproximation.completionIdeal prime N
 
-attribute [instance] LocalEtaleSolution.commRing LocalEtaleSolution.algebra
-  LocalEtaleSolution.etale LocalEtaleSolution.isPrime
+attribute [instance] Stacks.StacksDraft.ArtinApproximation.LocalEtaleSolution.commRing Stacks.StacksDraft.ArtinApproximation.LocalEtaleSolution.algebra
+  Stacks.StacksDraft.ArtinApproximation.LocalEtaleSolution.etale Stacks.StacksDraft.ArtinApproximation.LocalEtaleSolution.isPrime
 
 /-- The `N`-th power of the maximal ideal of the localization at a prime `q` is the extension of
 `q ^ N`. -/
-private theorem maximalIdeal_pow_eq_map {B : Type u} [CommRing B] (q : Ideal B) [q.IsPrime]
+private theorem _root_.Stacks.StacksDraft.ArtinApproximation.maximalIdeal_pow_eq_map {B : Type u} [CommRing B] (q : Ideal B) [q.IsPrime]
     (N : ℕ) : maximalIdeal (Localization.AtPrime q) ^ N
       = (q ^ N).map (algebraMap B (Localization.AtPrime q)) := by
   rw [Ideal.map_pow, IsLocalization.AtPrime.map_eq_maximalIdeal]
@@ -351,36 +351,36 @@ ring that is the same statement as the congruence in `L^∧` of Theorem 07QZ: th
 
 This is why one structure suffices for both tags. Note that it needs `L` Noetherian, which both
 tags hypothesise, and nothing else. -/
-theorem exists_algHom_approx_of_localEtaleSolution {L : Type u} [CommRing L] [IsLocalRing L]
+theorem _root_.Stacks.StacksDraft.ArtinApproximation.exists_algHom_approx_of_localEtaleSolution {L : Type u} [CommRing L] [IsLocalRing L]
     [IsNoetherianRing L] {n m : ℕ} {f : Fin m → MvPolynomial (Fin n) L} {N : ℕ}
-    {a : Fin n → AdicCompletion (maximalIdeal L) L} (s : LocalEtaleSolution L f N a) :
+    {a : Fin n → AdicCompletion (maximalIdeal L) L} (s : Stacks.StacksDraft.ArtinApproximation.LocalEtaleSolution L f N a) :
     ∃ ι : s.carrier →ₐ[L] AdicCompletion (maximalIdeal L) L,
       ∀ i, a i - ι (s.sol i)
         ∈ (s.prime ^ N).map (ι : s.carrier →+* AdicCompletion (maximalIdeal L) L) := by
-  set e : AdicCompletion (maximalIdeal L) L ≃+* Completion s.prime :=
-    RingEquiv.ofBijective (localCompletionComparison s.prime s.comap_prime)
-      (bijective_localCompletionComparison s.prime s.comap_prime s.residueField_bijective)
+  set e : AdicCompletion (maximalIdeal L) L ≃+* Stacks.StacksDraft.ArtinApproximation.Completion s.prime :=
+    RingEquiv.ofBijective (Stacks.StacksDraft.ArtinApproximation.localCompletionComparison s.prime s.comap_prime)
+      (Stacks.StacksDraft.ArtinApproximation.bijective_localCompletionComparison s.prime s.comap_prime s.residueField_bijective)
   have hee : ∀ z : AdicCompletion (maximalIdeal L) L,
-      e z = localCompletionComparison s.prime s.comap_prime z := fun _ => rfl
+      e z = Stacks.StacksDraft.ArtinApproximation.localCompletionComparison s.prime s.comap_prime z := fun _ => rfl
   set ι : s.carrier →ₐ[L] AdicCompletion (maximalIdeal L) L :=
-    { (e.symm : Completion s.prime →+* AdicCompletion (maximalIdeal L) L).comp
-        (toCompletion s.prime) with
+    { (e.symm : Stacks.StacksDraft.ArtinApproximation.Completion s.prime →+* AdicCompletion (maximalIdeal L) L).comp
+        (Stacks.StacksDraft.ArtinApproximation.toCompletion s.prime) with
       commutes' x := by
-        change e.symm (toCompletion s.prime (algebraMap L s.carrier x)) = _
-        rw [← localCompletionComparison_algebraMap s.prime s.comap_prime x, ← hee,
+        change e.symm (Stacks.StacksDraft.ArtinApproximation.toCompletion s.prime (algebraMap L s.carrier x)) = _
+        rw [← Stacks.StacksDraft.ArtinApproximation.localCompletionComparison_algebraMap s.prime s.comap_prime x, ← hee,
           e.symm_apply_apply] }
   refine ⟨ι, fun i => ?_⟩
   -- The ideal `q^N (S_q)^∧` of the structure's congruence is `q^N L^∧` read along `e`.
-  have hideal : (completionIdeal s.prime N).map
-      (e.symm : Completion s.prime →+* AdicCompletion (maximalIdeal L) L)
+  have hideal : (Stacks.StacksDraft.ArtinApproximation.completionIdeal s.prime N).map
+      (e.symm : Stacks.StacksDraft.ArtinApproximation.Completion s.prime →+* AdicCompletion (maximalIdeal L) L)
       = (s.prime ^ N).map (ι : s.carrier →+* AdicCompletion (maximalIdeal L) L) := by
-    rw [completionIdeal, maximalIdeal_pow_eq_map, Ideal.map_map, Ideal.map_map]
+    rw [Stacks.StacksDraft.ArtinApproximation.completionIdeal, Stacks.StacksDraft.ArtinApproximation.maximalIdeal_pow_eq_map, Ideal.map_map, Ideal.map_map]
     rfl
   rw [← hideal]
   have hmem := Ideal.mem_map_of_mem
-    (e.symm : Completion s.prime →+* AdicCompletion (maximalIdeal L) L) (s.approx i)
-  have h2 : (e.symm : Completion s.prime →+* AdicCompletion (maximalIdeal L) L)
-      (localCompletionComparison s.prime s.comap_prime (a i)) = a i :=
+    (e.symm : Stacks.StacksDraft.ArtinApproximation.Completion s.prime →+* AdicCompletion (maximalIdeal L) L) (s.approx i)
+  have h2 : (e.symm : Stacks.StacksDraft.ArtinApproximation.Completion s.prime →+* AdicCompletion (maximalIdeal L) L)
+      (Stacks.StacksDraft.ArtinApproximation.localCompletionComparison s.prime s.comap_prime (a i)) = a i :=
     e.symm_apply_apply (a i)
   rwa [map_sub, h2] at hmem
 

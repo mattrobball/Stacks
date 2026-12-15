@@ -39,13 +39,15 @@ with the translations.
 * [Stacks Project, Section 0FU3](https://stacks.math.columbia.edu/tag/0FU3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
@@ -61,28 +63,29 @@ noncomputable abbrev toDerivedCategoryCommShift {X : AlgebraicGeometry.RingedSit
 end SheafOfModules.DifferentialGradedModule
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
 /-- The commutation of the localization functor `K(Ω^•) ⥤ D(Ω^•, d)` with the translations. -/
 noncomputable instance deRhamToDerivedCategoryCommShift :
-    (_root_.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u}
+    (SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u}
       (deRhamDifferentialGradedAlgebra B D)).CommShift ℤ :=
-  _root_.SheafOfModules.DifferentialGradedModule.toDerivedCategoryCommShift (X := baseSite A)
+  SheafOfModules.DifferentialGradedModule.toDerivedCategoryCommShift (X := baseSite A)
     (deRhamDifferentialGradedAlgebra B D)
 
 /-- The image in `D(Ω^•, d)` of the translate `Ω^•[n]` of the regular module, computed in the
 homotopy category, is the translate of the image of `Ω^•`. -/
 noncomputable def deRhamDerivedRegularShiftIso (n : ℤ) :
     deRhamDerivedRegularShift B D n ≅ (deRhamDerivedRegular B D)⟦n⟧ :=
-  ((_root_.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u}
+  ((SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u}
     (deRhamDifferentialGradedAlgebra B D)).commShiftIso n).app
-      ((_root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient _).obj
+      ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient _).obj
         (deRhamRegularModule B D))
 
 /-- **The identification of Differential Graded Sheaves, Section 0FU3, for the relative de Rham
@@ -113,3 +116,4 @@ theorem deRhamClassDerivedMorphism_deRhamDerivedModuleCorrespondence (n : ℤ)
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

@@ -27,13 +27,15 @@ are `AlgebraicGeometry.Cube.Openness.h0_fibre`, `AlgebraicGeometry.Cube.Openness
 * `AlgebraicGeometry.Cube.exists_basicOpen_isTrivial_of_isTrivial_fiber`: the statement above.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Cube
+open scoped _root_.AlgebraicGeometry
 
 open Openness
 
@@ -41,30 +43,30 @@ open Openness
 on `(X ×_k Y) ×_k Spec R`, trivial on the two faces, which is trivial on the fibre over a prime
 `𝔭` of `R` is trivial over a basic open neighbourhood of `𝔭`. -/
 theorem exists_basicOpen_isTrivial_of_isTrivial_fiber
-    {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [IsProper f] [GeometricallyIntegral f] [IsProper g] [GeometricallyIntegral g]
-    (x : Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) (y : Spec (.of k) ⟶ Y) (hy : y ≫ g = 𝟙 _)
+    {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyIntegral f] [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.GeometricallyIntegral g]
+    (x : AlgebraicGeometry.Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) (y : AlgebraicGeometry.Spec (.of k) ⟶ Y) (hy : y ≫ g = 𝟙 _)
     {R : Type u} [CommRing R] [IsNoetherianRing R] [Algebra k R]
-    (L : (pullback (pullback.fst f g ≫ f)
-      (Spec.map (CommRingCat.ofHom (algebraMap k R)))).Modules)
+    (L : (Limits.pullback (pullback.fst f g ≫ f)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R)))).Modules)
     (hL : Stacks.SheafOfModules.IsInvertible
-      (pullback (pullback.fst f g ≫ f) (Spec.map (CommRingCat.ofHom (algebraMap k R)))).presheaf
-      (pullback (pullback.fst f g ≫ f)
-        (Spec.map (CommRingCat.ofHom (algebraMap k R)))).ringCatIsSheaf L)
-    (hfX : Nonempty ((Scheme.Modules.pullback (jX f g y hy R)).obj L ≅ SheafOfModules.unit _))
-    (hfY : Nonempty ((Scheme.Modules.pullback (jY f g x hx R)).obj L ≅ SheafOfModules.unit _))
+      (Limits.pullback (pullback.fst f g ≫ f) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R)))).presheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (Limits.pullback (pullback.fst f g ≫ f)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))))) L)
+    (hfX : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (jX f g y hy R)).obj L ≅ SheafOfModules.unit _))
+    (hfY : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (jY f g x hx R)).obj L ≅ SheafOfModules.unit _))
     (𝔭 : PrimeSpectrum R)
-    (hfib : Nonempty ((Scheme.Modules.pullback (pullback.fst (pullback.snd
-        (pullback.fst f g ≫ f) (Spec.map (CommRingCat.ofHom (algebraMap k R))))
-        (Spec.map (CommRingCat.ofHom (algebraMap R 𝔭.asIdeal.ResidueField))))).obj L ≅
+    (hfib : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (pullback.snd
+        (pullback.fst f g ≫ f) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R 𝔭.asIdeal.ResidueField))))).obj L ≅
           SheafOfModules.unit _)) :
-    ∃ r : R, r ∉ 𝔭.asIdeal ∧ Nonempty ((Scheme.Modules.pullback
-      ((pullback.snd (pullback.fst f g ≫ f) (Spec.map (CommRingCat.ofHom (algebraMap k R)))) ⁻¹ᵁ
+    ∃ r : R, r ∉ 𝔭.asIdeal ∧ Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback
+      ((pullback.snd (pullback.fst f g ≫ f) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R)))) ⁻¹ᵁ
         PrimeSpectrum.basicOpen (R := CommRingCat.of R) r).ι).obj L ≅
           SheafOfModules.unit _) := by
   classical
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace g
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace Y := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g
   obtain ⟨I, _, UX, hUXa, hUX⟩ := exists_finite_affine_cover X
   obtain ⟨J, _, UY, hUYa, hUY⟩ := exists_finite_affine_cover Y
   let : LinearOrder (I × J) :=
@@ -85,3 +87,4 @@ theorem exists_basicOpen_isTrivial_of_isTrivial_fiber
 end AlgebraicGeometry.Cube
 
 end
+end Stacks

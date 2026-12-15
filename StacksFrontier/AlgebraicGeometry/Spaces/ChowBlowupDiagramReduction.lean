@@ -84,17 +84,19 @@ through the open subspace `Z'`.
 its hypotheses `h07VR` and `h0873`, instantiating `hcommon` with it gives Stacks 088R
 outright. -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The points of the range of a monomorphism are the image of the points of its source. -/
 theorem range_pointsMap_ι_range_of_mono {A G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : A ⟶ G)
@@ -120,7 +122,7 @@ The input `hcommon` is the conclusion of Stacks 088Q, in the shape of
 `AlgebraicGeometry.Space.exists_isAdmissibleBlowup_isOpenImmersion_of_isOpenImmersion`.
 See the module documentation for the proof, which completes a step of the
 source's argument. -/
-theorem hasChowBlowupDiagram_of_commonAdmissibleBlowup (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasChowBlowupDiagram_of_commonAdmissibleBlowup (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hcommon : ∀ {Y U X₁ X₂ : AlgebraicSpaces B S hS}
       (f₁ : X₁ ⟶ Y) (f₂ : X₂ ⟶ Y) (j₁ : U ⟶ X₁) (j₂ : U ⟶ X₂),
       IsQuasiCompactSpace B S hS Y.obj → IsAbsolutelyQuasiSeparated B S hS hZ Y.obj →
@@ -364,3 +366,4 @@ theorem hasChowBlowupDiagram_of_commonAdmissibleBlowup (hZ : B.Contains (⊤_ Sc
 end AlgebraicGeometry.Space
 
 end
+end Stacks

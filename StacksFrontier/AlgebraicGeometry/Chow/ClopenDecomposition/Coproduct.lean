@@ -118,7 +118,7 @@ theorem exists_mem_range_sigmaι {I : Type u} (Z : I → Scheme.{u}) (x : (∐ Z
 
 /-- Distinct summands of a coproduct of schemes have disjoint ranges. -/
 theorem pairwise_disjoint_range_sigmaι {I : Type u} (Z : I → Scheme.{u}) :
-    Pairwise fun i j ↦ Disjoint (Set.range (Sigma.ι Z i)) (Set.range (Sigma.ι Z j)) :=
+    _root_.Pairwise fun i j ↦ Disjoint (Set.range (Sigma.ι Z i)) (Set.range (Sigma.ι Z j)) :=
   fun _ _ hij ↦ Opens.coe_disjoint.mpr (disjoint_opensRange_sigmaι Z _ _ hij)
 
 /-! ### Properness of the morphism out of a coproduct -/
@@ -126,23 +126,23 @@ theorem pairwise_disjoint_range_sigmaι {I : Type u} (Z : I → Scheme.{u}) :
 /-- The morphism out of a coproduct assembled from a family of morphisms surjective on stalks
 is surjective on stalks: the property is local at the source. -/
 theorem surjectiveOnStalks_sigmaDesc {Y : Scheme.{u}} {I : Type u} (Z : I → Scheme.{u})
-    (v : ∀ i, Z i ⟶ Y) [∀ i, SurjectiveOnStalks (v i)] : SurjectiveOnStalks (Sigma.desc v) :=
+    (v : ∀ i, Z i ⟶ Y) [∀ i, SurjectiveOnStalks (v i)] : SurjectiveOnStalks (Limits.Sigma.desc v) :=
   IsZariskiLocalAtSource.sigmaDesc (P := @SurjectiveOnStalks) fun _ ↦ inferInstance
 
 /-- **The morphism out of a coproduct assembled from a locally finite family of proper
 morphisms is proper.** This is the morphism `∐ Zᵢ ⟶ Y` of the proof of Stacks 02UC. -/
 theorem isProper_sigmaDesc_of_locallyFinite {Y : Scheme.{u}} {I : Type u} (Z : I → Scheme.{u})
     (f : ∀ i, Z i ⟶ Y) [∀ i, IsProper (f i)]
-    (hfinite : LocallyFinite fun i ↦ Set.range (f i)) : IsProper (Sigma.desc f) := by
+    (hfinite : LocallyFinite fun i ↦ Set.range (f i)) : IsProper (Limits.Sigma.desc f) := by
   have hj (i : I) : IsClosedImmersion (Sigma.ι Z i) := isClosedImmersion_sigmaι Z i
-  have hp (i : I) : IsProper (Sigma.ι Z i ≫ Sigma.desc f) := by
+  have hp (i : I) : IsProper (Sigma.ι Z i ≫ Limits.Sigma.desc f) := by
     simpa only [Sigma.ι_comp_desc] using (inferInstance : IsProper (f i))
   have _ : IsZariskiLocalAtSource (@LocallyOfFiniteType) :=
     HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFiniteType)
       (Q := RingHom.FiniteType)
-  have _ : LocallyOfFiniteType (Sigma.desc f) :=
+  have _ : LocallyOfFiniteType (Limits.Sigma.desc f) :=
     IsZariskiLocalAtSource.sigmaDesc (P := @LocallyOfFiniteType) fun _ ↦ inferInstance
-  refine AlgebraicGeometry.isProper_of_locallyFinite_open_closed_cover (Sigma.desc f) (Sigma.ι Z)
+  refine AlgebraicGeometry.isProper_of_locallyFinite_open_closed_cover (Limits.Sigma.desc f) (Sigma.ι Z)
     (exists_mem_range_sigmaι Z) ?_ ?_
   · exact Stacks.Topology.locallyFinite_of_disjoint_open_cover _
       (fun i ↦ (Sigma.ι Z i).isOpenEmbedding.isOpen_range) (exists_mem_range_sigmaι Z)
@@ -156,7 +156,7 @@ it into open and closed subschemes. -/
 theorem isClopenDecomposition_of_isOpenImmersion_cover {X : Scheme.{u}} {I : Type u}
     {W : I → Scheme.{u}} (m : ∀ i, W i ⟶ X) [∀ i, IsOpenImmersion (m i)]
     (hcover : ∀ x : X, ∃ i, x ∈ Set.range (m i))
-    (hdisjoint : Pairwise fun i l ↦ Disjoint (Set.range (m i)) (Set.range (m l))) :
+    (hdisjoint : _root_.Pairwise fun i l ↦ Disjoint (Set.range (m i)) (Set.range (m l))) :
     IsClopenDecomposition fun i ↦ (m i).opensRange where
   disjoint i l hil := Opens.coe_disjoint.mp (hdisjoint hil)
   iSup_eq_top := by

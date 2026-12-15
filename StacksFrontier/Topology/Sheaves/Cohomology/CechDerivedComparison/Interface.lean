@@ -137,7 +137,7 @@ abbrev cechCohomologyZeroFunctor := cechCohomologyFunctor.{u} O 𝒰 0
 
 /-- **The Čech cohomology δ-functor of Stacks 01EK**, including its natural connecting
 morphisms. -/
-abbrev cechDeltaFunctor : DeltaFunctor (Modules.{u} O) (SectionModules.{u} O 𝒰) :=
+abbrev cechDeltaFunctor : CategoryTheory.DeltaFunctor (Modules.{u} O) (SectionModules.{u} O 𝒰) :=
   (CechCohomologyDelta.presheafCechCohomologyDeltaFunctor.{u, u, u, u}
     O.obj 𝒰.U 𝒰.obj 𝒰.le).val
 
@@ -213,7 +213,7 @@ cohomology.** This is the `derivedDeltaFunctor` field of `CechDerivedComparison`
 `Stacks.Cohomology.CechDelta.rightDerivedDeltaFunctor` of Stacks 05TE, whose connecting
 morphisms come from the long exact sequence of `D⁺` and whose components are Mathlib's
 `CategoryTheory.Functor.rightDerived`. -/
-def derivedDeltaFunctor : DeltaFunctor (Modules.{u} O) (SectionModules.{u} O 𝒰) :=
+def derivedDeltaFunctor : CategoryTheory.DeltaFunctor (Modules.{u} O) (SectionModules.{u} O 𝒰) :=
   CechDelta.rightDerivedDeltaFunctor (cechCohomologyZeroFunctor.{u} O 𝒰)
 
 /-- The degree-`n` component of `derivedDeltaFunctor` is, on the nose, the `n`-th right derived
@@ -242,7 +242,7 @@ structure CechDerivedComparison where
   resolutions : ∀ (S : ShortComplex (Modules.{u} O)), S.ShortExact →
     Nonempty (ResolutionShortComplex.{u} O 𝒰 S)
   /-- A δ-functor realizing the right derived functors of degree-zero Čech cohomology. -/
-  derivedDeltaFunctor : DeltaFunctor (Modules.{u} O) (SectionModules.{u} O 𝒰)
+  derivedDeltaFunctor : CategoryTheory.DeltaFunctor (Modules.{u} O) (SectionModules.{u} O 𝒰)
   /-- Its components are Mathlib's right derived functors. -/
   derivedFunctor_eq (n : ℕ) : derivedDeltaFunctor.functor n =
     (cechCohomologyZeroFunctor.{u} O 𝒰).rightDerived n

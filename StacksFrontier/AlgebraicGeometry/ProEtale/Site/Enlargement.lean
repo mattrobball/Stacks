@@ -47,13 +47,15 @@ particular its `f_pushforward_iso` field is the identification `f_* = g^{-1}` of
 * [Stacks Project, Tag 0F4S](https://stacks.math.columbia.edu/tag/0F4S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme below a cutoff is below any larger cutoff. -/
 theorem boundedSchemeProperty_le_of_le {κ κ' : Cardinal.{u}} (h : κ ≤ κ') :
@@ -102,7 +104,7 @@ theorem functor_isCocontinuous : h.functor.IsCocontinuous B.topology B'.topology
   obtain ⟨E', hE', hE'R⟩ := (B'.mem_topology_iff R).mp hR
   have hcov : Presieve.ofArrows (fun j ↦ (E'.X j).obj)
       (fun j ↦ B'.inclusion.map (E'.f j)) ∈
-        Scheme.proetalePrecoverage.coverings X.obj :=
+        AlgebraicGeometry.Scheme.proetalePrecoverage.coverings X.obj :=
     (B'.isProetaleCovering_iff ⟨h.functor.obj X, E'⟩).mp hE'.1
   obtain ⟨E, hE, href⟩ := exists_covering_refining_proetaleCovering B X
     (fun j ↦ (E'.X j).obj) (fun j ↦ B'.inclusion.map (E'.f j)) hcov
@@ -155,7 +157,7 @@ sites. -/
 private theorem isMorphismOfSites_of_coverPreserving {C D : Type (u + 1)} [Category.{u} C]
     [Category.{u} D] [HasFiniteLimits C] (F : C ⥤ D) (J : GrothendieckTopology C)
     (K : GrothendieckTopology D) [PreservesFiniteLimits F] (hF : CoverPreserving J K F) :
-    _root_.IsMorphismOfSites.{u + 1} F J K := by
+    IsMorphismOfSites.{u + 1} F J K := by
   let : RepresentablyFlat F := flat_of_preservesFiniteLimits F
   let : F.IsContinuous J K :=
     Functor.isContinuous_of_coverPreserving (compatiblePreservingOfFlat K F) hF
@@ -172,7 +174,7 @@ fact defines a morphism of sites. -/
   "hypothesis (b) of 00XU for the inclusion of the big sites: continuity, in the form of being
   a morphism of sites"]
 theorem functor_isMorphismOfSites :
-    _root_.IsMorphismOfSites.{u + 1} h.functor B.topology B'.topology := by
+    IsMorphismOfSites.{u + 1} h.functor B.topology B'.topology := by
   let : HasFiniteLimits B.Scheme := hasFiniteLimits_of_hasTerminal_and_pullbacks
   let : PreservesFiniteLimits h.functor := h.functor_preservesFiniteLimits
   exact isMorphismOfSites_of_coverPreserving h.functor _ _ h.functor_coverPreserving
@@ -218,7 +220,7 @@ noncomputable def toposRetraction :
       (Type (u + 1)) B.topology B'.topology
   · let : IsIso (h.functor.sheafAdjunctionCocontinuous (Type (u + 1))
         B.topology B'.topology).counit :=
-      Functor.isIso_sheafAdjunctionCocontinuous_counit h.functor (Type (u + 1))
+      CategoryTheory.Functor.isIso_sheafAdjunctionCocontinuous_counit h.functor (Type (u + 1))
         B.topology B'.topology
     exact asIso (h.functor.sheafAdjunctionCocontinuous (Type (u + 1))
       B.topology B'.topology).counit
@@ -262,7 +264,7 @@ continuous, and in fact defines a morphism of sites. -/
   "hypothesis (b) of 00XU for the inclusion of the slices: continuity, in the form of being a
   morphism of sites"]
 theorem functorOver_isMorphismOfSites :
-    _root_.IsMorphismOfSites.{u + 1} (h.functorOver S hS)
+    IsMorphismOfSites.{u + 1} (h.functorOver S hS)
       (BigProetaleOver.topology B S hS) (BigProetaleOver.topology B' S (h.contains hS)) := by
   let : HasFiniteLimits B.Scheme := hasFiniteLimits_of_hasTerminal_and_pullbacks
   let : HasFiniteLimits (BigProetaleOver B S hS) := inferInstance
@@ -327,7 +329,7 @@ noncomputable def toposRetractionOver :
   · let : IsIso ((h.functorOver S hS).sheafAdjunctionCocontinuous (Type (u + 1))
         (BigProetaleOver.topology B S hS)
         (BigProetaleOver.topology B' S (h.contains hS))).counit :=
-      Functor.isIso_sheafAdjunctionCocontinuous_counit (h.functorOver S hS) (Type (u + 1))
+      CategoryTheory.Functor.isIso_sheafAdjunctionCocontinuous_counit (h.functorOver S hS) (Type (u + 1))
         (BigProetaleOver.topology B S hS) (BigProetaleOver.topology B' S (h.contains hS))
     exact asIso ((h.functorOver S hS).sheafAdjunctionCocontinuous (Type (u + 1))
       (BigProetaleOver.topology B S hS)
@@ -338,3 +340,4 @@ end BigProetaleSite.IsContainedIn
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

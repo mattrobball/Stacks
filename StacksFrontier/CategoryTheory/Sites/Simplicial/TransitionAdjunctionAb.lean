@@ -38,10 +38,11 @@ right adjoints.
 * [Stacks Project, Tag 00XL](https://stacks.math.columbia.edu/tag/00XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open CategoryTheory.Pseudofunctor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
+open _root_.CategoryTheory.Pseudofunctor Opposite
 
 universe u
 
@@ -92,7 +93,7 @@ noncomputable def transitionAdjunctionAb {n m : SimplexCategory} (φ : n ⟶ m) 
       haveI : ((C.underlying.map φ.op).toFunctor).IsCocontinuous
           (topologyOfCoverings (C.coverage (op m))) (topologyOfCoverings (C.coverage (op n))) :=
         C.isCocontinuous φ.op
-      ((C.underlying.map φ.op).toFunctor).sheafAdjunctionPullbackCocontinuous Ab.{u}
+      (Functor.sheafAdjunctionPullbackCocontinuous ((C.underlying.map φ.op).toFunctor)) Ab.{u}
         (topologyOfCoverings (C.coverage (op m))) (topologyOfCoverings (C.coverage (op n)))
 
 end CategoryTheory.SimplicialSiteSituation
@@ -277,3 +278,4 @@ theorem homEquiv_sigma_ι_comp_componentLowerShriekRestrictionIsoCoproduct_inv
 end CategoryTheory.SimplicialSite
 
 end
+end Stacks

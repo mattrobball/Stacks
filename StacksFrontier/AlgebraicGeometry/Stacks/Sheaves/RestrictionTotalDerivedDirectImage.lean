@@ -88,13 +88,14 @@ essentially small site.
 * [Stacks Project, Tag 070K](https://stacks.math.columbia.edu/tag/070K)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteColimits_abelianRestrictionFunctor
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_pushforwardModules_projectionRingedToposHom
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
 
@@ -105,19 +106,19 @@ open Stacks.Cohomology.UnboundedComplexes Stacks.Topos.AbelianPushforward
 
 attribute [local instance] hasSheafCompose_forget_ringCat
   Stacks.hasSheafCompose_forget₂_commRingCat
-  Functor.hasPointwiseRightKanExtension_of_essentiallySmall_of_locallySmall
+  CategoryTheory.Functor.hasPointwiseRightKanExtension_of_essentiallySmall_of_locallySmall
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
   (eF : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (G ⋙ typeToCat)).p)
-  (fStack : 𝒳 ⥤ 𝒴) (hfStack : p.IsFibredOneMorphism q fStack)
+    (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+  (fStack : 𝒳 ⥤ 𝒴) (hfStack : (CategoryTheory.Functor.IsFibredOneMorphism p q fStack))
 
 /-! ### Sheafification and Grothendieck abelianness on the two kinds of site -/
 
@@ -131,7 +132,7 @@ theorem hasSheafify_fibredSite_addCommGrpCat :
     HasSheafify (FibredSite.associatedRingedTopos B S hS p hp τ).J AddCommGrpCat.{u} :=
   haveI : EssentiallySmall.{u} (FibredSite.associatedRingedTopos B S hS p hp τ).C :=
     ‹EssentiallySmall.{u} 𝒳›
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
 
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_fibredSite_addCommGrpCat
 
@@ -310,9 +311,9 @@ end DerivedDirectImages
 of `F`, `AlgebraicGeometry.RingedToposHom.derivedPushforwardOfExact` of the morphism of ringed
 topoi `π_F` of Stacks 073M. -/
 abbrev derivedModuleRestriction {𝒵 : Type v} [Category.{w} 𝒵] (r : 𝒵 ⥤ BigFppfOver B S hS)
-    (hr : r.IsFiberedInGroupoids) (H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r)) (H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hH : IsAlgebraicSpace B S hS H)
-    (eH : StacksRepresentableCFG.EquivalenceOver r (presheafOfCategories (H ⋙ typeToCat)).p)
+    (eH : StacksRepresentableCFG.EquivalenceOver r (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
     [EssentiallySmall.{u} 𝒵]
     [HasDerivedCategory.{mX} (FibredSite.associatedRingedTopos B S hS r hr .etale).Modules]
     [HasDerivedCategory.{mF} (smallEtaleRingedTopos B S hS ⟨H, hH⟩).Modules] :
@@ -431,3 +432,4 @@ def restrictedTotalDerivedDirectImageIsoClauses
 end AlgebraicGeometry.Space
 
 end
+end Stacks

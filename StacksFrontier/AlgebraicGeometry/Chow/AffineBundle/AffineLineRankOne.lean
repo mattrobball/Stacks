@@ -63,7 +63,7 @@ the dominant prime-cycle step of
 `Stacks.Chow.flatPullbackChow_surjective_affineLineOver_of_dominant`. -/
 theorem flatPullbackChow_surjective_affineLineOver_of_rationallyEquivalent
     (C : ChowSituation.{u})
-    (hrat : ∀ (Y : Scheme.{u}) [IsIntegral Y] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (k : ℤ)
+    (hrat : ∀ (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (k : ℤ)
       (w : ↥𝔸(ULift.{u} (Fin 1); Y)),
       (𝔸(ULift.{u} (Fin 1); Y) ↘ Y).base w = genericPoint ↥Y →
       w ≠ genericPoint ↥𝔸(ULift.{u} (Fin 1); Y) →
@@ -93,7 +93,7 @@ be flat of relative dimension `r` which is Zariski-locally on `Y` the projection
 principal-divisor step `hrat`. -/
 theorem flatPullbackChow_surjective_of_isAffineSpaceBundle_of_rationallyEquivalent
     (C : ChowSituation.{u})
-    (hrat : ∀ (Y : Scheme.{u}) [IsIntegral Y] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (k : ℤ)
+    (hrat : ∀ (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (k : ℤ)
       (w : ↥𝔸(ULift.{u} (Fin 1); Y)),
       (𝔸(ULift.{u} (Fin 1); Y) ↘ Y).base w = genericPoint ↥Y →
       w ≠ genericPoint ↥𝔸(ULift.{u} (Fin 1); Y) →

@@ -115,7 +115,7 @@ ideal sequence `0 ⟶ ℐ_D ⟶ 𝒪_X ⟶ i_* 𝒪_D ⟶ 0` (`Stacks.IdealSheaf
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open Opposite RingedSpaceModuleAdjunction
+open Opposite _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance] HasDerivedCategory.standard
 

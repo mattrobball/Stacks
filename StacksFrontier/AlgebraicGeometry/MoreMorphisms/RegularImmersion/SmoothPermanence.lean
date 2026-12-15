@@ -46,7 +46,7 @@ variable {Y X S : Scheme.{u}}
 /-- The graph of `i : Y ⟶ X` relative to `f : X ⟶ S`, as a morphism into the fibre product of
 `i ≫ f` and `f`. It is a section of the first projection. -/
 @[ega "I 5.3.11"]
-noncomputable def graph (i : Y ⟶ X) (f : X ⟶ S) : Y ⟶ pullback (i ≫ f) f :=
+noncomputable def graph (i : Y ⟶ X) (f : X ⟶ S) : Y ⟶ Limits.pullback (i ≫ f) f :=
   pullback.lift (𝟙 Y) i (by simp)
 
 /-- The graph is a section of the first projection. -/

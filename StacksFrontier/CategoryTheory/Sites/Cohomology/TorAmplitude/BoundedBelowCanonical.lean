@@ -54,7 +54,7 @@ universe u d
 
 namespace Stacks.SheafOfModules
 
-variable {X : RingedSite.{u, u, u}} [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} X)]
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}} [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)]
 
 /-- **Stacks 0F1M.** Let `(C, O)` be a ringed site, `E` an object of `D(O)` and `a` an integer.
 Then `E` has Tor amplitude in `[a, ∞]` for the derived tensor product of `D(O)` — that is,
@@ -62,10 +62,10 @@ Then `E` has Tor amplitude in `[a, ∞]` for the derived tensor product of `D(O)
 represented by a K-flat complex of flat `O`-modules vanishing in every degree below `a`. -/
 @[stacks 0F1M "equivalence"]
 theorem hasTorAmplitudeGE_iff_exists_kFlatRepresentative
-    (E : RingedSite.DerivedModules.{u, u, u, d} X) (a : ℤ) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X) (a : ℤ) :
     letI : X.J.WEqualsLocallyBijective AddCommGrpCat.{u} := inferInstance
     DerivedTensorProduct.HasTorAmplitudeGE (canonicalDerivedTensorProduct.{u, u, d} X) E a ↔
-      ∃ K : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ,
+      ∃ K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ,
         IsKFlat X.O K ∧
         (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) (K.X i)) ∧
         (∀ i : ℤ, i < a → IsZero (K.X i)) ∧
@@ -83,21 +83,21 @@ flat. -/
 @[stacks 0F1M "the Moreover clause: the representative stays K-flat, and keeps flat terms, under
 pullback"]
 theorem exists_pullbackStable_kFlatRepresentative_of_hasTorAmplitudeGE
-    (E : RingedSite.DerivedModules.{u, u, u, d} X) (a : ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X) (a : ℤ)
     (hE :
       letI : X.J.WEqualsLocallyBijective AddCommGrpCat.{u} := inferInstance
       DerivedTensorProduct.HasTorAmplitudeGE
         (canonicalDerivedTensorProduct.{u, u, d} X) E a) :
     letI : X.J.WEqualsLocallyBijective AddCommGrpCat.{u} := inferInstance
-    ∃ K : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ,
+    ∃ K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ,
       IsKFlat X.O K ∧
       (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) (K.X i)) ∧
       (∀ i : ℤ, i < a → IsZero (K.X i)) ∧
       Nonempty (DerivedCategory.Q.obj K ≅ E) ∧
       ∀ X' : AlgebraicGeometry.RingedSite.{u, u, u},
         letI : X'.J.WEqualsLocallyBijective AddCommGrpCat.{u} := inferInstance
-        ∀ f : AlgebraicGeometry.RingedToposSiteHom X' (RingedSite.ringedTopos X),
-          f.u.IsMorphismOfSites (RingedSite.ringedTopos X).J X'.J →
+        ∀ f : AlgebraicGeometry.RingedToposSiteHom X' (AlgebraicGeometry.RingedSite.ringedTopos X),
+          (CategoryTheory.Functor.IsMorphismOfSites f.u (AlgebraicGeometry.RingedSite.ringedTopos X).J X'.J) →
             IsKFlat X'.O
                 ((Stacks.Sheaves.DerivedPullback.KFlatPullback.pullbackComplex f).obj K) ∧
               ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X'.O)

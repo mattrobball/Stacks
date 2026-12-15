@@ -38,15 +38,17 @@ these carry their own names; at `B = T.fppfSite` they are definitionally the bas
 * [Stacks Project, Tag 0DFM](https://stacks.math.columbia.edu/tag/0DFM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
   (F : (Over X)ᵒᵖ ⥤ Type w)
 
 /-- Étale descent for a presheaf on the slice category of algebraic spaces over `X`: the sheaf
@@ -92,3 +94,4 @@ theorem sliceFiberProduct_isPullback {U V W : Over X} (f : V ⟶ U) (g : W ⟶ U
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,6 +36,7 @@ lies in `I · IT = 0`. Flatness of `ι` and `d₀` enters only through flatness 
 * [Stacks Project, Tag 05ZR](https://stacks.math.columbia.edu/tag/05ZR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 
@@ -44,6 +45,7 @@ open CategoryTheory TensorProduct
 universe u
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- Two elements of the extension of a square-zero ideal along a ring map multiply to zero. -/
 private theorem mul_eq_zero_of_mem_map_of_sq_eq_bot {R S : Type*} [CommRing R] [CommRing S]
@@ -258,3 +260,4 @@ theorem isPushout_of_isPushout_reduction {A A₀ B B₀ C C₀ : Type u} [CommRi
 end CommRingCat
 
 end
+end Stacks

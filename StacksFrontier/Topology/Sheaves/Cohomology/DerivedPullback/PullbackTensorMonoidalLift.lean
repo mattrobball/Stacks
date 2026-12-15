@@ -144,7 +144,7 @@ abbrev IsComparisonTensorator : Prop :=
 degreewise comparison of [Stacks, Tag 01CD]. -/
 theorem mapHomologicalComplexTensorComparison_eq (hδ : IsComparisonTensorator f)
     (A B : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y) :
-    Functor.mapHomologicalComplexTensorComparison (StacksDraft.KFlat.modulePullback f) A B =
+    CategoryTheory.Functor.mapHomologicalComplexTensorComparison (StacksDraft.KFlat.modulePullback f) A B =
       comparisonAppIso f A B :=
   Iso.ext (hδ A B)
 
@@ -172,7 +172,7 @@ theorem pullbackTensorComplexIsoOfIsIso_inv_eq (hδ : IsComparisonTensorator f)
   intro p q hpq
   refine (Stacks.Cohomology.DerivedPullbackTensor.ι_pullbackTensorComplexIsoOfIsIso_inv
     f K L p q n hpq).trans ?_
-  refine Eq.trans ?_ (Functor.ι_mapHomologicalComplexTensorator_hom
+  refine Eq.trans ?_ (CategoryTheory.Functor.ι_mapHomologicalComplexTensorator_hom
     (StacksDraft.KFlat.modulePullback f) K L p q n hpq).symm
   exact congrArg (fun φ => φ ≫ (StacksDraft.KFlat.modulePullback f).map
       (HomologicalComplex.ιMapBifunctor K L
@@ -185,7 +185,7 @@ of the monoidal lift of `f^*` to complexes.** -/
 theorem pullbackTensorComplexIsoOfIsIso_eq (hδ : IsComparisonTensorator f)
     (K L : CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y) ℤ) :
     pullbackTensorComplexIsoOfIsIso f K L =
-      (Functor.mapHomologicalComplexTensorator (StacksDraft.KFlat.modulePullback f) K L).symm :=
+      (CategoryTheory.Functor.mapHomologicalComplexTensorator (StacksDraft.KFlat.modulePullback f) K L).symm :=
   Iso.ext ((Iso.inv_eq_inv _ _).mp (pullbackTensorComplexIsoOfIsIso_inv_eq f hδ K L))
 
 /-- **The bifunctorial comparison of total tensor complexes of [Stacks, Tag 079U], at a pair of
@@ -213,7 +213,7 @@ theorem epsilon_pullbackComplex_f_zero (hε : IsComparisonUnit f) :
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
           (𝟙_ (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X))).hom ≫
         (RingedSpaceModuleAdjunction.modulePullbackObjUnitIso f).inv := by
-  refine (Functor.mapHomologicalComplexUnitIso_hom_f_zero
+  refine (CategoryTheory.Functor.mapHomologicalComplexUnitIso_hom_f_zero
     (StacksDraft.KFlat.modulePullback f)).trans ?_
   exact congrArg (fun φ => (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
     (𝟙_ (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X))).hom ≫ φ) hε
@@ -235,7 +235,7 @@ theorem pullbackTensorComplexIsoOfIsIso_rightUnitor (hδ : IsComparisonTensorato
               (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y) ℤ))).inv ≫
           (pullbackComplex f).map (ρ_ K).hom := by
   rw [pullbackTensorComplexIsoOfIsIso_inv_eq f hδ]
-  exact Functor.mapHomologicalComplexTensorator_right_unitality
+  exact CategoryTheory.Functor.mapHomologicalComplexTensorator_right_unitality
     (StacksDraft.KFlat.modulePullback f) K
 
 /-- **The left unit coherence of the comparison of total tensor complexes**, obtained the same
@@ -249,7 +249,7 @@ theorem pullbackTensorComplexIsoOfIsIso_leftUnitor (hδ : IsComparisonTensorator
               (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y) ℤ)) K).inv ≫
           (pullbackComplex f).map (λ_ K).hom := by
   rw [pullbackTensorComplexIsoOfIsIso_inv_eq f hδ]
-  exact Functor.mapHomologicalComplexTensorator_left_unitality
+  exact CategoryTheory.Functor.mapHomologicalComplexTensorator_left_unitality
     (StacksDraft.KFlat.modulePullback f) K
 
 end Monoidal

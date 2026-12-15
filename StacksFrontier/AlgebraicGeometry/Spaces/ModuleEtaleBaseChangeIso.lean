@@ -30,16 +30,18 @@ the canonical ones.  Done in one step the kernel has to compare the two spelling
 composite direct images of sheaves of sets inside the hypotheses, which exceeds its budget.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Comparisons
 
@@ -48,16 +50,16 @@ variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 /-- The underlying sheaf of sets of the direct image of a module is the direct image of its
 underlying sheaf of sets. -/
 def modulePushforwardSetSheafHom :
-    modulePushforward B S hS f ⋙ Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y) ⟶
-      Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X) ⋙ smallEtaleDirectImage B S hS f where
+    modulePushforward B S hS f ⋙ CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y) ⟶
+      CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X) ⋙ smallEtaleDirectImage B S hS f where
   app N := 𝟙 ((smallEtaleDirectImage B S hS f).obj (moduleSetSheaf B S hS X N))
   naturality _ _ _ := rfl
 
 /-- The same comparison, with the direct image of sheaves of sets read as the direct image of
 the morphism of small étale topoi at the universe of the structure rings. -/
 def modulePushforwardTopoiSetSheafHom :
-    modulePushforward B S hS f ⋙ Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y) ⟶
-      Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X) ⋙
+    modulePushforward B S hS f ⋙ CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y) ⟶
+      CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X) ⋙
         (smallToposMorphismTypeU B S hS f).pushforward where
   app N := 𝟙 ((smallEtaleDirectImage B S hS f).obj (moduleSetSheaf B S hS X N))
   naturality _ _ _ := rfl
@@ -94,7 +96,7 @@ include hrep in
 comparisons, is the unit of étale restriction of sheaves of sets. -/
 theorem moduleSheafFunctor_map_etaleModulePullbackAdjunction_unit_comp
     (M : Modules.{u, u} B S hS Y.obj Y.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((etaleModulePullbackAdjunction B S hS f hf).unit.app M) ≫
       (modulePushforwardSetSheafHom B S hS f).app
           ((etaleModulePullback.{u, u} B S hS f hf).obj M) ≫
@@ -117,22 +119,22 @@ variable {X Y X' Y' : AlgebraicSpaces B S hS} (i : X' ⟶ X) (f' : X' ⟶ Y') (f
 /-- The underlying sheaf of sets of a twice direct image of modules is the twice direct image of
 its underlying sheaf of sets, through `g` and `f'`. -/
 def modulePushforwardPushforwardSetSheafHom (N : Modules.{u, u} B S hS X'.obj X'.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
       ((modulePushforward B S hS g).obj ((modulePushforward B S hS f').obj N)) ⟶
     (smallEtaleDirectImage B S hS g).obj ((smallToposMorphismTypeU B S hS f').pushforward.obj
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)) :=
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)) :=
   𝟙 ((smallEtaleDirectImage B S hS g).obj ((smallToposMorphismTypeU B S hS f').pushforward.obj
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)))
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)))
 
 /-- The underlying sheaf of sets of a twice direct image of modules is the twice direct image of
 its underlying sheaf of sets, through `f` and `i`. -/
 def modulePushforwardPushforwardSetSheafHom' (N : Modules.{u, u} B S hS X'.obj X'.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
       ((modulePushforward B S hS f).obj ((modulePushforward B S hS i).obj N)) ⟶
     (smallToposMorphismTypeU B S hS f).pushforward.obj ((smallEtaleDirectImage B S hS i).obj
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)) :=
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)) :=
   𝟙 ((smallToposMorphismTypeU B S hS f).pushforward.obj ((smallEtaleDirectImage B S hS i).obj
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)))
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)))
 
 /-- `modulePushforwardPushforwardSetSheafHom` is the composite of the comparison for `g` with the
 direct image along `g` of the comparison for `f'`. -/
@@ -143,7 +145,7 @@ theorem modulePushforwardPushforwardSetSheafHom_eq (N : Modules.{u, u} B S hS X'
           ((modulePushforwardTopoiSetSheafHom B S hS f').app N) :=
   Stacks.CategoryTheory.id_eq_id_comp_map_id (smallEtaleDirectImage B S hS g)
     ((smallToposMorphismTypeU B S hS f').pushforward.obj
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N))
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N))
 
 /-- `modulePushforwardPushforwardSetSheafHom'` is the composite of the comparison for `f` with the
 direct image along `f` of the comparison for `i`. -/
@@ -154,7 +156,7 @@ theorem modulePushforwardPushforwardSetSheafHom'_eq (N : Modules.{u, u} B S hS X
           ((modulePushforwardSetSheafHom B S hS i).app N) :=
   Stacks.CategoryTheory.id_eq_id_comp_map_id (smallToposMorphismTypeU B S hS f).pushforward
     ((smallEtaleDirectImage B S hS i).obj
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N))
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N))
 
 set_option maxHeartbeats 1000000 in
 -- the statement composes several module and set-sheaf direct images, whose elaboration and
@@ -164,11 +166,11 @@ read on underlying sheaves of sets one factor at a time, is the comparison of th
 direct images of sheaves of sets (Stacks 03G2, part (3)). -/
 theorem moduleSheafFunctor_map_modulePushforwardSquare_comp (w : i ≫ f = f' ≫ g)
     (N : Modules.{u, u} B S hS X'.obj X'.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((modulePushforwardCompIso B S hS i f).hom.app N) ≫
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((eqToHom (congrArg (fun k : X' ⟶ Y => modulePushforward B S hS k) w)).app N) ≫
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((modulePushforwardCompIso B S hS f' g).inv.app N) ≫
         modulePushforwardPushforwardSetSheafHom B S hS f' g N =
       modulePushforwardPushforwardSetSheafHom' B S hS i f N ≫
@@ -176,7 +178,7 @@ theorem moduleSheafFunctor_map_modulePushforwardSquare_comp (w : i ≫ f = f' �
           eqToHom (congrArg (fun k : X' ⟶ Y => (smallToposMorphismTypeU B S hS k).pushforward)
             w) ≫
           (smallToposMorphismTypeU_comp B S hS f' g).inv).app
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N) := by
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N) := by
   rw [moduleSheafFunctor_map_modulePushforwardCompIso_hom_app,
     moduleSheafFunctor_map_eqToHom_modulePushforward_congr_app B S hS w N,
     moduleSheafFunctor_map_modulePushforwardCompIso_inv_app]
@@ -186,11 +188,11 @@ theorem moduleSheafFunctor_map_modulePushforwardSquare_comp (w : i ≫ f = f' �
 comparison of sheaves of sets read as a 2-square from the small étale direct image along `i`. -/
 theorem moduleSheafFunctor_map_modulePushforwardSquare_twoSquare (w : i ≫ f = f' ≫ g)
     (N : Modules.{u, u} B S hS X'.obj X'.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((modulePushforwardCompIso B S hS i f).hom.app N) ≫
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((eqToHom (congrArg (fun k : X' ⟶ Y => modulePushforward B S hS k) w)).app N) ≫
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((modulePushforwardCompIso B S hS f' g).inv.app N) ≫
         modulePushforwardPushforwardSetSheafHom B S hS f' g N =
       modulePushforwardPushforwardSetSheafHom' B S hS i f N ≫
@@ -201,7 +203,7 @@ theorem moduleSheafFunctor_map_modulePushforwardSquare_twoSquare (w : i ≫ f = 
           TwoSquare (smallEtaleDirectImage B S hS i) (smallToposMorphismTypeU B S hS f').pushforward
             (smallToposMorphismTypeU B S hS f).pushforward
             (smallEtaleDirectImage B S hS g)).app
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N) :=
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N) :=
   moduleSheafFunctor_map_modulePushforwardSquare_comp B S hS i f' f g w N
 
 /-- The base change map of modules across the étale adjunctions of Stacks 03LU, for any
@@ -217,16 +219,16 @@ theorem isIso_moduleSheafFunctor_map_mateEquiv_symm_of_twoSquare
     (θ : TwoSquare (smallEtaleDirectImage B S hS i) (smallToposMorphismTypeU B S hS f').pushforward
       (smallToposMorphismTypeU B S hS f).pushforward (smallEtaleDirectImage B S hS g))
     (hθ : ∀ N : Modules.{u, u} B S hS X'.obj X'.property,
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map (a.app N) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map (b.app N) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map (c.app N) ≫
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map (a.app N) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map (b.app N) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map (c.app N) ≫
           modulePushforwardPushforwardSetSheafHom B S hS f' g N =
         modulePushforwardPushforwardSetSheafHom' B S hS i f N ≫
-          θ.app ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N))
+          θ.app ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N))
     (h : IsIso ((mateEquiv (smallEtaleSetRestrictionAdjunction B S hS i hi)
       (smallEtaleSetRestrictionAdjunction B S hS g hg)).symm θ))
     (K : Modules.{u, u} B S hS X.obj X.property) :
-    IsIso ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y')).map
+    IsIso ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y')).map
       (((mateEquiv (etaleModulePullbackAdjunction B S hS i hi)
         (etaleModulePullbackAdjunction B S hS g hg)).symm
         (TwoSquare.mk _ _ _ _ (a ≫ b ≫ c))).app K)) :=
@@ -254,7 +256,7 @@ invertible by Stacks 03LR, part (1). -/
 theorem isIso_moduleSheafFunctor_map_etaleModuleBaseChangeMate_app (sq : IsPullback i f' f g)
     (hg : IsEtale B S hS g.hom) (hrep : yoneda.relativelyRepresentable g.hom)
     (K : Modules.{u, u} B S hS X.obj X.property) :
-    IsIso ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y')).map
+    IsIso ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y')).map
       (((mateEquiv (etaleModulePullbackAdjunction B S hS i
           (isEtale_of_isPullback B S hS f' i g f sq.flip hg))
         (etaleModulePullbackAdjunction B S hS g hg)).symm
@@ -276,3 +278,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -48,13 +48,15 @@ statement of Stacks 0D1J is reduced to.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S₀ : Scheme.{u}} {hS₀ : B.Contains S₀}
+variable {B : BigFppfSite.{u}} {S₀ : AlgebraicGeometry.Scheme.{u}} {hS₀ : B.Contains S₀}
 
 /-- The left component of a base change of a morphism of the slice, followed by the projection
 to the source of the base change, is the projection followed by the morphism. -/
@@ -73,8 +75,8 @@ variable {T T' S S' : BigFppfOver B S₀ hS₀} (i : T ⟶ T') (f : T ⟶ S) (g 
 restriction `W_{T'} = W ×_{S'} T'`, through the canonical identification of the two routes
 to `T`. -/
 abbrev overlapToT' (W : Over (schemeSpace S')) :
-    pullback (pullback.snd W.hom (schemeSpaceMap h)) (schemeSpaceMap f) ⟶
-      pullback W.hom (schemeSpaceMap g) :=
+    Limits.pullback (pullback.snd W.hom (schemeSpaceMap h)) (schemeSpaceMap f) ⟶
+      Limits.pullback W.hom (schemeSpaceMap g) :=
   ((sliceOverlapIso (schemeSpaceMap i) (schemeSpaceMap f) (schemeSpaceMap g)
     (schemeSpaceMap h) hc W).hom).left ≫
       pullback.fst (pullback.snd W.hom (schemeSpaceMap g)) (schemeSpaceMap i)
@@ -309,3 +311,4 @@ theorem fibreRestriction_isEquivalence_of_isPushout_of_glue
   exact { }
 
 end AlgebraicGeometry.Space
+end Stacks

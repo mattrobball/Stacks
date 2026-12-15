@@ -34,15 +34,17 @@ also hold for any algebraicity witness `h`.
 * [Stacks Project, Tag 0CMY](https://stacks.math.columbia.edu/tag/0CMY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- If `Complexes_{X/B}` is an algebraic stack (witnessed by `h`), the structure morphism
 `Complexes_{X/B} → B` is quasi-separated. -/
@@ -81,3 +83,4 @@ theorem isQuasiSeparated_and_isLocallyOfFinitePresentation_complexesAlgebraicSta
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

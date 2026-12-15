@@ -34,8 +34,8 @@ file identifies the two as rings, so that the comparison map becomes a homeomorp
 
 namespace Stacks.ProjStandardOpenBaseChange
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open HomogeneousLocalization
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.HomogeneousLocalization
 
 universe u v
 
@@ -48,17 +48,17 @@ public theorem algebraMap_mem_twistAway_zero (hf : f ∈ 𝒜 d) (c : Away 𝒜 
   obtain ⟨m, a, ha, rfl⟩ := Away.mk_surjective 𝒜 hf c
   rw [HomogeneousLocalization.algebraMap_apply, Away.val_mk]
   refine (mem_twistAway_iff_exists 𝒜 hf 0 _).mpr ⟨m, a, ?_, rfl⟩
-  rw [add_zero, integerGrading_natCast]
-  exact (mem_homogeneousSubmodule (S := A) 𝒜 _ a).mpr (by simpa [smul_eq_mul] using ha)
+  rw [add_zero, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast]
+  exact (AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule (S := A) 𝒜 _ a).mpr (by simpa [smul_eq_mul] using ha)
 
 /-- Every degree-zero element of `A[1/f]` comes from the degree-zero localization `A₍f₎`. -/
 public theorem exists_away_of_mem_twistAway_zero (hf : f ∈ 𝒜 d) {z : Localization.Away f}
     (hz : z ∈ twistAway 𝒜 f d 0) :
     ∃ c : Away 𝒜 f, algebraMap (Away 𝒜 f) (Localization.Away f) c = z := by
   obtain ⟨m, a, ha, rfl⟩ := (mem_twistAway_iff_exists 𝒜 hf 0 z).mp hz
-  rw [add_zero, integerGrading_natCast] at ha
+  rw [add_zero, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast] at ha
   refine ⟨Away.mk 𝒜 hf m a (by
-    simpa [smul_eq_mul] using (mem_homogeneousSubmodule (S := A) 𝒜 _ a).mp ha), ?_⟩
+    simpa [smul_eq_mul] using (AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule (S := A) 𝒜 _ a).mp ha), ?_⟩
   rw [HomogeneousLocalization.algebraMap_apply, Away.val_mk]
 
 section GradedRing

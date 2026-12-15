@@ -19,6 +19,7 @@ through the composites `δ ∘ pη`, `δ ∘ qη`, `δ ∘ Φ`, taken as variabl
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Bicategory
 
 namespace CategoryTheory
@@ -82,3 +83,4 @@ theorem whiskerLeft_eq_of_comp_eq_of_selfIntersection {T A B P Q C : 𝔅} {pη 
       rfl (Strict.assoc _ _ _).symm hpξ.symm hqξ (Strict.assoc _ _ _)) e₁ e₂
 
 end CategoryTheory.Bicategory
+end Stacks

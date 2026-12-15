@@ -20,16 +20,17 @@ the localization of the derived sections over an affine open
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
   totalDerivedExtensionScalarsComp totalDerivedExtensionScalarsComp_comparison
   derivedExtensionScalarsAdjunction)
-open scoped TensorProduct ChangeOfRings
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u w v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -115,6 +116,7 @@ private theorem unit_comp_map_comp_mergeIso {Eb : C₀ ⥤ C₁} {Rb : C₁ ⥤ 
 end UnitComposite
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-! ### The unit along a composite of ring maps through a localization -/
 
@@ -179,6 +181,7 @@ end UnitLocalizationComposite
 end RingTheory.TorIndependence
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The unit of the derived change-of-rings adjunction, read against the restriction model -/
 
@@ -199,7 +202,7 @@ public theorem unit_comp_totalDerivedExtensionScalarsIsoRestrict {R R₂ : Type 
           (totalDerivedExtensionScalars.{u, u, u} ε).isLeftDerived).unit.app W ≫
         (ModuleCat.restrictScalars.{u, u, u} ε).mapDerivedCategory.map
           ((totalDerivedExtensionScalarsIsoRestrict.{u, u} ε ε' h₁ h₂).hom.app W) =
-      (Adjunction.mapDerivedCategory
+      (CategoryTheory.Adjunction.mapDerivedCategory
         (StacksDraft.DerivedRingIso.adjRestrictScalarsOfInv.{u} ε ε' h₁ h₂)).unit.app W :=
   Adjunction.unit_leftAdjointUniq_hom_app _ _ W
 
@@ -210,7 +213,7 @@ and hence fully faithful. -/
 public theorem isIso_unit_mapDerivedCategory_adjRestrictScalarsOfInv {R R₂ : Type u} [CommRing R]
     [CommRing R₂] (ε : R →+* R₂) (ε' : R₂ →+* R) (h₁ : ∀ x, ε' (ε x) = x)
     (h₂ : ∀ z, ε (ε' z) = z) :
-    IsIso (Adjunction.mapDerivedCategory
+    IsIso (CategoryTheory.Adjunction.mapDerivedCategory
       (StacksDraft.DerivedRingIso.adjRestrictScalarsOfInv.{u} ε ε' h₁ h₂)).unit := by
   let : (ModuleCat.restrictScalars.{u, u, u} ε').mapDerivedCategory.IsEquivalence :=
     Stacks.DerivedQCoh.isEquivalence_mapDerivedCategory
@@ -256,7 +259,7 @@ public theorem map_totalDerivedExtensionScalarsIsoRestrict_hom_comp_counit {R R�
       (ModuleCat.restrictScalarsComp'.{u} ε ε' (ε'.comp ε) rfl).symm)
     (ζ : 𝟭 (DerivedCategory (ModuleCat.{u} R)) ⟶
       (ModuleCat.restrictScalars.{u} (ε'.comp ε)).mapDerivedCategory)
-    (hζ : ∀ M, (Adjunction.mapDerivedCategory
+    (hζ : ∀ M, (CategoryTheory.Adjunction.mapDerivedCategory
           (StacksDraft.DerivedRingIso.adjRestrictScalarsOfInv.{u} ε ε' h₁ h₂)).unit.app M =
         ζ.app M ≫ Ψ.inv.app M)
     (M : DerivedCategory (ModuleCat.{u} R)) :
@@ -274,7 +277,7 @@ public theorem map_totalDerivedExtensionScalarsIsoRestrict_hom_comp_counit {R R�
             (totalDerivedExtensionScalars.{u, u, u} (ε'.comp ε)).isLeftDerived).counit.app M := by
   have hIR : (totalDerivedExtensionScalarsIsoRestrict.{u, u} ε ε' h₁ h₂).hom.app M =
       (totalDerivedExtensionScalars.{u, u, u} ε).functor.map
-          ((Adjunction.mapDerivedCategory
+          ((CategoryTheory.Adjunction.mapDerivedCategory
             (StacksDraft.DerivedRingIso.adjRestrictScalarsOfInv.{u} ε ε' h₁ h₂)).unit.app M) ≫
         (@derivedExtensionScalarsAdjunction.{u, u, u, u, u} R R₂ _ _ ε _ _
           (totalDerivedExtensionScalars.{u, u, u} ε).functor
@@ -297,7 +300,7 @@ end UnitRestrict
 
 section Naturality
 
-variable {A : CommRingCat.{u}} {X : Scheme.{u}} (i : Spec A ⟶ X)
+variable {A : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}} (i : AlgebraicGeometry.Spec A ⟶ X)
   (K₁ K₂ : DerivedCategory X.Modules)
   (hK₁ : ∀ m : ℤ, ((DerivedCategory.homologyFunctor X.Modules m).obj K₁).IsQuasicoherent)
   (hK₂ : ∀ m : ℤ, ((DerivedCategory.homologyFunctor X.Modules m).obj K₂).IsQuasicoherent)
@@ -305,7 +308,7 @@ variable {A : CommRingCat.{u}} {X : Scheme.{u}} (i : Spec A ⟶ X)
 
 /-- **`AlgebraicGeometry.tildeDerivedSectionsIso` is natural in the complex.** -/
 public theorem tildeDerivedSectionsIso_hom_naturality :
-    (tilde.functor A).mapDerivedCategory.map ((affineDerivedSections i).map ψ) ≫
+    (AlgebraicGeometry.tilde.functor A).mapDerivedCategory.map ((affineDerivedSections i).map ψ) ≫
         (tildeDerivedSectionsIso i K₂ hK₂).hom =
       (tildeDerivedSectionsIso i K₁ hK₁).hom ≫ (Stacks.Duality.derivedPullback i).map ψ := by
   have hd : ∀ (L : DerivedCategory X.Modules)
@@ -324,7 +327,7 @@ public theorem tildeDerivedSectionsIso_hom_naturality :
   simp only [Category.assoc]
 
 /-- **`AlgebraicGeometry.derivedStalkAffineSectionsIso` is natural in the complex.** -/
-public theorem derivedStalkAffineSectionsIso_hom_naturality (y : Spec A) :
+public theorem derivedStalkAffineSectionsIso_hom_naturality (y : AlgebraicGeometry.Spec A) :
     (totalDerivedExtensionScalars.{u, u, u} (specGermRingHom A y)).functor.map
           ((affineDerivedSections i).map ψ) ≫
         (derivedStalkAffineSectionsIso i y K₂ hK₂).hom =
@@ -357,8 +360,8 @@ public theorem derivedStalkAffineSectionsIso_hom_naturality (y : Spec A) :
           (Category.assoc _ _ _).symm)))
 
 /-- **`AlgebraicGeometry.derivedStalkAffineSectionsRestrictIso` is natural in the complex.** -/
-public theorem derivedStalkAffineSectionsRestrictIso_hom_naturality (y : Spec A)
-    (ε' : (Spec A).presheaf.stalk y →+* X.presheaf.stalk (i y))
+public theorem derivedStalkAffineSectionsRestrictIso_hom_naturality (y : AlgebraicGeometry.Spec A)
+    (ε' : (AlgebraicGeometry.Spec A).presheaf.stalk y →+* X.presheaf.stalk (i y))
     (h₁ : ∀ x, ε' ((i.stalkMap y).hom x) = x)
     (h₂ : ∀ z, (i.stalkMap y).hom (ε' z) = z) :
     (totalDerivedExtensionScalars.{u, u, u} (specGermRingHom A y)).functor.map
@@ -398,11 +401,11 @@ private theorem totalDerivedExtensionScalarsIsoRestrict_congr {R R₂ : Type u} 
   subst hσ
   exact (Iso.refl_trans _).symm
 
-variable {A : CommRingCat.{u}} {X : Scheme.{u}}
+variable {A : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The germ localization of the derived stalk of `K` at `i w` is the germ localization of the
 derived stalk at any point `z = i w`, read along the specialization isomorphism. -/
-public theorem derivedStalkAffineSections_extend_obj_eq (i : Spec A ⟶ X) (w : Spec A) (z : X)
+public theorem derivedStalkAffineSections_extend_obj_eq (i : AlgebraicGeometry.Spec A ⟶ X) (w : AlgebraicGeometry.Spec A) (z : X)
     (hz : z = i w) (K : DerivedCategory X.Modules) :
     (totalDerivedExtensionScalars.{u, u, u} (i.stalkMap w).hom).functor.obj
         ((derivedStalkFunctor (i w)).obj K) =
@@ -418,10 +421,10 @@ It is `AlgebraicGeometry.derivedStalkAffineSectionsIso` — whose target is the 
 `i w` *extended* along the germ comparison — followed by the replacement of that extension of
 scalars by restriction of scalars along the given inverse `ε`, both read at the point `z` through
 the specialization isomorphism. -/
-public theorem derivedStalkAffineSectionsCongrIso_eq (i : Spec A ⟶ X) [IsOpenImmersion i]
-    (w : Spec A) (z : X) (hz : z = i w) (K : DerivedCategory X.Modules)
+public theorem derivedStalkAffineSectionsCongrIso_eq (i : AlgebraicGeometry.Spec A ⟶ X) [AlgebraicGeometry.IsOpenImmersion i]
+    (w : AlgebraicGeometry.Spec A) (z : X) (hz : z = i w) (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent)
-    (ε : ToType ((Spec A).presheaf.stalk w) →+* ToType (X.presheaf.stalk z))
+    (ε : ToType ((AlgebraicGeometry.Spec A).presheaf.stalk w) →+* ToType (X.presheaf.stalk z))
     (k₁ : ∀ t, ε (((X.presheaf.stalkCongr (.of_eq hz)).hom ≫ i.stalkMap w).hom t) = t)
     (k₂ : ∀ v, ((X.presheaf.stalkCongr (.of_eq hz)).hom ≫ i.stalkMap w).hom (ε v) = v) :
     derivedStalkAffineSectionsCongrIso i w z hz K hK ε k₁ k₂ =
@@ -500,3 +503,4 @@ end Transpose
 end AlgebraicGeometry
 
 end
+end Stacks

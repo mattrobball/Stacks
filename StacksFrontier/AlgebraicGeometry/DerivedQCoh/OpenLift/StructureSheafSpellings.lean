@@ -40,13 +40,13 @@ object.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open Koszul.DerivedSystem
+open _root_.Stacks.Koszul.DerivedSystem
 
 namespace Stacks.DerivedQCoh.OpenLift
 
@@ -70,7 +70,7 @@ theorem structureSheafObject_eq_unitObject :
 stated over.** -/
 theorem structureSheafObject_eq_derivedStructureSheaf :
     structureSheafObject A =
-      RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite (Spec A).sheaf) :=
+      AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite (Spec A).sheaf) :=
   rfl
 
 end Stacks.DerivedQCoh.OpenLift

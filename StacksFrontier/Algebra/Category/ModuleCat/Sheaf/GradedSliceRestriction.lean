@@ -32,6 +32,7 @@ this file constructs the restriction `A_U = j^*A` of `A` to the slice site, and 
 * [Stacks Project, Tag 0FR9](https://stacks.math.columbia.edu/tag/0FR9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -39,6 +40,7 @@ open CategoryTheory Opposite
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -190,3 +192,4 @@ end LeftGradedModule
 end SheafOfModules
 
 end
+end Stacks

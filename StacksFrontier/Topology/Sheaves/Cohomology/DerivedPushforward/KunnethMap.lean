@@ -111,8 +111,8 @@ theorem homEquiv_symm_adjunctionBitensorMap {Z₁ Z₂ : C} {K : C₁} {M : C₂
     (adj.homEquiv _ _).symm (A.map (s ×ₘ t) ≫ adjunctionBitensorMap adj A B α β γ K M) =
       α.app (Z₁, Z₂) ≫ B.map ((L.map s ≫ β.app K) ×ₘ (L.map t ≫ γ.app M)) := by
   rw [adjunctionBitensorMap, Adjunction.homEquiv_naturality_left_symm, Equiv.symm_apply_apply,
-    ← Category.assoc, bifunctor_comparison_naturality A B α s t, Category.assoc,
-    ← bifunctor_map_comp_both]
+    ← Category.assoc, CategoryTheory.bifunctor_comparison_naturality A B α s t, Category.assoc,
+    ← CategoryTheory.bifunctor_map_comp_both]
 
 end Abstract
 

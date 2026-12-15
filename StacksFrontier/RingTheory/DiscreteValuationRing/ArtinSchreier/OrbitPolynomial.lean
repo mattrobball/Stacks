@@ -12,7 +12,8 @@ Galois extensions in characteristic `p`, and total ramification criteria via ide
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 open nonZeroDivisors
 open WithZero
 
@@ -24,6 +25,7 @@ attribute [local instance] Ideal.Quotient.field
 universe uA uB uC uK uL uM uK₁
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-! ### Eliminating degree-prime ramification in equal characteristic -/
 
@@ -361,7 +363,7 @@ theorem exists_artinSchreier_presentation_of_charP
   obtain ⟨z, hgen, ξ, hξ⟩ := exists_artinSchreier_generator_of_finrank_eq_prime L M p hp hdegree
   exact ⟨ξ, z, hξ.symm, hgen⟩
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- The trivial extension `K / K` is totally ramified with respect to `A`. -/
 private theorem isTotallyRamified_self (A K : Type*) [CommRing A] [IsDomain A]
     [IsDiscreteValuationRing A] [Field K] [Algebra A K] [IsFractionRing A K] :
@@ -500,3 +502,4 @@ theorem isTotallyRamified_of_map_le_pow_finrank
   · exact hf1
 
 end IsDiscreteValuationRing
+end Stacks

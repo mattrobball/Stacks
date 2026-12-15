@@ -46,7 +46,7 @@ namespace CommRingCat
 
 /-- **A commutative square of rings whose two maps out of the apex jointly separate points and
 realise every compatible pair is a pullback square.** -/
-theorem isPullback_of_bijective {P R T Q : Type u} [CommRing P] [CommRing R] [CommRing T]
+theorem _root_.Stacks.CommRingCat.isPullback_of_bijective {P R T Q : Type u} [CommRing P] [CommRing R] [CommRing T]
     [CommRing Q] (a : P →+* R) (b : P →+* T) (f : R →+* Q) (g : T →+* Q)
     (hcomm : f.comp a = g.comp b)
     (hinj : ∀ x y : P, a x = a y → b x = b y → x = y)

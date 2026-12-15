@@ -119,7 +119,7 @@ namespace Stacks.Adequate
 
 section AffineBase
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- The affine sections of a sheaf of modules on a chosen big site over `Spec A` are a sheaf for
 the topology induced on the `A`-algebras of the site: they are the restriction of the sheaf
@@ -146,7 +146,7 @@ public theorem isSheaf_moduleExtensionFunctorOn (M : ModuleCat.{max u m} A) :
     Presheaf.IsSheaf (affineSubsiteTopology B)
       ((AdequateFunctor.moduleExtensionFunctorOn
         (AdequateFunctor.siteAlgebraInclusion (A : Type u)
-          (schemeSizeBelow B.cutoff))).obj M).presheaf :=
+          (AlgebraicGeometry.schemeSizeBelow B.cutoff))).obj M).presheaf :=
   Stacks.PresheafOfModules.isSheaf_of_cartesian_of_flat_refinements'.{u, u + 1, u,
       max u m, u, u}
     (algebraSiteScheme B) (algebraSiteRings B)
@@ -161,11 +161,11 @@ end AffineBase
 
 section Ambient
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
   (𝒮 : AlgebraicGeometry.BigSite.{u} τ)
-  (hS : S.size < AlgebraicGeometry.cutoff τ 𝒮)
+  (hS : (AlgebraicGeometry.Scheme.size S) < AlgebraicGeometry.cutoff τ 𝒮)
   (A : CommRingCat.{u}) (f : Spec A ⟶ S)
-  (hA : (Spec A).size < AlgebraicGeometry.cutoff τ 𝒮)
+  (hA : (AlgebraicGeometry.Scheme.size (Spec A)) < AlgebraicGeometry.cutoff τ 𝒮)
 
 /-- The structure morphism of an affine of the site, read as a morphism of the ambient site. -/
 public noncomputable abbrev baseHomOf :
@@ -181,7 +181,7 @@ public noncomputable abbrev localizationMap :
 /-- The topology of the localization of the ambient big site at `X` is the localization of its
 topology. -/
 private theorem topology_ofAmbient_eq {X : Scheme.{u}}
-    (hX : X.size < AlgebraicGeometry.cutoff τ 𝒮) :
+    (hX : (AlgebraicGeometry.Scheme.size X) < AlgebraicGeometry.cutoff τ 𝒮) :
     (BigSite.ofAmbient 𝒮 X hX).topology =
       (AlgebraicGeometry.siteTopology τ 𝒮).over (AlgebraicGeometry.base 𝒮 X hX) :=
   AlgebraicGeometry.overTopology_eq_siteTopology_over _ _ _ _
@@ -246,7 +246,7 @@ of the site making the affine-spectrum functor continuous and cocontinuous and f
 module extension `C ↦ C ⊗[A] M` is a sheaf: the topology induced on them by the localization of
 the ambient big site at `Spec A`, where they are a dense subsite and where the module extensions
 are the affine sections of the associated modules. -/
-public theorem affineAdequateSheafTopology {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem affineAdequateSheafTopology {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) : AffineAdequateSheafTopology.{u, m} B := by
   obtain ⟨𝒮, hS, rfl⟩ := B.exists_eq_ofAmbient
   intro A f hA

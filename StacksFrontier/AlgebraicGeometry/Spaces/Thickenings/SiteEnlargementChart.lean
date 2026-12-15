@@ -48,17 +48,19 @@ one in which étaleness is visible. `chartHom_eq` identifies the two.
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SiteEnlargement
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The localized inclusion of big fppf sites is full, as an instance at `τ = fppf`. -/
@@ -215,3 +217,4 @@ instance : (chartTransport B B' h S hS X).Faithful :=
 end AlgebraicGeometry.SiteEnlargement
 
 end
+end Stacks

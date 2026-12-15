@@ -60,12 +60,13 @@ refinement needs an injective stalk map; no cocycle of `stalkTransition` is used
 * [Stacks Project, Tag 09YQ](https://stacks.math.columbia.edu/tag/09YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 open Stacks.StrictHenselization.DirectLimit
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -119,7 +120,7 @@ def toFractionRing (a : centerRanges V hV) : a.val →+* FractionRing B :=
 /-- **The level** `X_a = η ×_{Spec A_Y} Spec R_a = Spec (K ⊗_{A_Y} R_a)` of a center range
 system. -/
 abbrev level (a : centerRanges V hV) : Scheme.{u} :=
-  pullback (Spec.map (CommRingCat.ofHom (toFractionRing a)))
+  Limits.pullback (Spec.map (CommRingCat.ofHom (toFractionRing a)))
     (Spec.map (CommRingCat.ofHom (algebraMap a.val (S.R a))))
 
 /-- The projection `X_a ⟶ η` of a level. -/
@@ -310,3 +311,4 @@ theorem centerLimitGermDeath_of_inputs (hlim : CenterLevelEventualVanishing.{u})
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

@@ -119,9 +119,9 @@ which is `B`-linear degreewise, and `CategoryTheory.Shift.linear_of_localization
 that. -/
 theorem shiftFunctor_derivedCategory_linear (X : Scheme.{u}) (B : Type u) [CommRing B]
     (φ : B →+* Γ(X, ⊤)) (n : ℤ) :
-    letI : Linear B X.Modules := Scheme.linearOfRingHom X B φ
+    letI : Linear B X.Modules := AlgebraicGeometry.Scheme.linearOfRingHom X B φ
     (CategoryTheory.shiftFunctor (DerivedCategory X.Modules) n).Linear B := by
-  let : Linear B X.Modules := Scheme.linearOfRingHom X B φ
+  let : Linear B X.Modules := AlgebraicGeometry.Scheme.linearOfRingHom X B φ
   exact CategoryTheory.Shift.linear_of_localization _
     (DerivedCategory.Q (C := X.Modules))
     (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ)) n
@@ -141,8 +141,8 @@ category of modules, composed with the given ring maps, so the two scalar action
 morphism. -/
 theorem smul_eq_smul_comp (X : Scheme.{u}) {B B' : Type u} [CommRing B] [CommRing B']
     (φ : B →+* B') (ψ : B' →+* Γ(X, ⊤)) :
-    letI : Linear B X.Modules := Scheme.linearOfRingHom X B (ψ.comp φ)
-    letI : Linear B' X.Modules := Scheme.linearOfRingHom X B' ψ
+    letI : Linear B X.Modules := AlgebraicGeometry.Scheme.linearOfRingHom X B (ψ.comp φ)
+    letI : Linear B' X.Modules := AlgebraicGeometry.Scheme.linearOfRingHom X B' ψ
     ∀ {M N : DerivedCategory X.Modules} (b : B) (g : M ⟶ N), b • g = φ b • g :=
   fun _ _ => rfl
 
@@ -165,18 +165,18 @@ theorem exists_isPerfect_iteratedCone_biprod_summand (U : (Spec A).Opens)
     (hE₀ : IsPerfect (X := (Spec A).toRingedSpace) E₀)
     (e₀ : F ⊞ F⟦(1 : ℤ)⟧ ≅ (derivedRestrict U.ι).obj E₀)
     (hl : letI : Linear Γ(Spec A, ⊤) U.toScheme.Modules :=
-            Scheme.linearOfRingHom U.toScheme Γ(Spec A, ⊤) (U.ι.appTop).hom
+            AlgebraicGeometry.Scheme.linearOfRingHom U.toScheme Γ(Spec A, ⊤) (U.ι.appTop).hom
           ∀ a ∈ l, ∃ m : ℕ, a ^ m • 𝟙 F = 0) :
     letI : Linear Γ(Spec A, ⊤) (Spec A).Modules :=
-      Scheme.linearOfRingHom (Spec A) Γ(Spec A, ⊤) (RingHom.id Γ(Spec A, ⊤))
+      AlgebraicGeometry.Scheme.linearOfRingHom (Spec A) Γ(Spec A, ⊤) (RingHom.id Γ(Spec A, ⊤))
     ∃ (E : DerivedCategory (Spec A).Modules) (S : DerivedCategory U.toScheme.Modules),
       IsPerfect (X := (Spec A).toRingedSpace) E ∧
       (∀ a ∈ l, ∃ k : ℕ, a ^ k • 𝟙 E = 0) ∧
       Nonempty (S ⊞ F ≅ (derivedRestrict U.ι).obj E) := by
   let : Linear Γ(Spec A, ⊤) (Spec A).Modules :=
-    Scheme.linearOfRingHom (Spec A) Γ(Spec A, ⊤) (RingHom.id Γ(Spec A, ⊤))
+    AlgebraicGeometry.Scheme.linearOfRingHom (Spec A) Γ(Spec A, ⊤) (RingHom.id Γ(Spec A, ⊤))
   let : Linear Γ(Spec A, ⊤) U.toScheme.Modules :=
-    Scheme.linearOfRingHom U.toScheme Γ(Spec A, ⊤) (U.ι.appTop).hom
+    AlgebraicGeometry.Scheme.linearOfRingHom U.toScheme Γ(Spec A, ⊤) (U.ι.appTop).hom
   let : ∀ n : ℤ, (CategoryTheory.shiftFunctor
       (DerivedCategory (Spec A).Modules) n).Linear Γ(Spec A, ⊤) := fun n =>
     shiftFunctor_derivedCategory_linear (Spec A) Γ(Spec A, ⊤) (RingHom.id Γ(Spec A, ⊤)) n
@@ -212,13 +212,13 @@ which ring map the linear structure is taken at. -/
 theorem exists_pow_smul_id_eq_zero_of_isPerfect (U : (Spec A).Opens)
     (hU : IsCompact (U : Set (Spec A))) (F : DerivedCategory U.toScheme.Modules)
     (hF : IsPerfect (X := U.toScheme.toRingedSpace) F) (g : Γ(Spec A, ⊤))
-    (hsupp : CohomologySupportedOn U.toScheme.ringCatSheaf
+    (hsupp : AlgebraicGeometry.CohomologySupportedOn U.toScheme.ringCatSheaf
       ((U.toScheme.basicOpen ((U.ι.appTop).hom g) : Set U.toScheme)ᶜ) F) :
     letI : Linear Γ(Spec A, ⊤) U.toScheme.Modules :=
-      Scheme.linearOfRingHom U.toScheme Γ(Spec A, ⊤) (U.ι.appTop).hom
+      AlgebraicGeometry.Scheme.linearOfRingHom U.toScheme Γ(Spec A, ⊤) (U.ι.appTop).hom
     ∃ m : ℕ, g ^ m • 𝟙 F = 0 := by
   let : Linear Γ(Spec A, ⊤) U.toScheme.Modules :=
-    Scheme.linearOfRingHom U.toScheme Γ(Spec A, ⊤) (U.ι.appTop).hom
+    AlgebraicGeometry.Scheme.linearOfRingHom U.toScheme Γ(Spec A, ⊤) (U.ι.appTop).hom
   have : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp hU
   have : QuasiSeparatedSpace U.toScheme := U.isOpenEmbedding.quasiSeparatedSpace
   obtain ⟨m, hm⟩ :=
@@ -251,10 +251,10 @@ theorem exists_isPerfect_cohomologySupportedOn_biprod_summand (T : Set (Spec A))
     (hT : IsClosed T) (hTc : IsCompact (Tᶜ : Set (Spec A))) (U : (Spec A).Opens)
     (hU : IsCompact (U : Set (Spec A))) (F : DerivedCategory U.toScheme.Modules)
     (hF : IsPerfect (X := U.toScheme.toRingedSpace) F)
-    (hFT : CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T) F) :
+    (hFT : AlgebraicGeometry.CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T) F) :
     ∃ (E : DerivedCategory (Spec A).Modules) (S : DerivedCategory U.toScheme.Modules),
       IsPerfect (X := (Spec A).toRingedSpace) E ∧
-      CohomologySupportedOn (Spec A).ringCatSheaf T E ∧
+      AlgebraicGeometry.CohomologySupportedOn (Spec A).ringCatSheaf T E ∧
       Nonempty (S ⊞ F ≅ (derivedRestrict U.ι).obj E) := by
   classical
   obtain ⟨I, hIFG, hI⟩ :=
@@ -266,7 +266,7 @@ theorem exists_isPerfect_cohomologySupportedOn_biprod_summand (T : Set (Spec A))
     exact hI
   -- a power of each generator kills the identity of `F`
   have hkill : letI : Linear Γ(Spec A, ⊤) U.toScheme.Modules :=
-        Scheme.linearOfRingHom U.toScheme Γ(Spec A, ⊤) (U.ι.appTop).hom
+        AlgebraicGeometry.Scheme.linearOfRingHom U.toScheme Γ(Spec A, ⊤) (U.ι.appTop).hom
       ∀ g ∈ t.toList, ∃ m : ℕ, g ^ m • 𝟙 F = 0 := by
     intro g hg
     refine exists_pow_smul_id_eq_zero_of_isPerfect U hU F hF g ?_

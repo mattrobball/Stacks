@@ -25,16 +25,18 @@ the chart.
 * [Stacks Project, Tag 04W3](https://stacks.math.columbia.edu/tag/04W3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
   (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (hL : HasSiteLimit B S hS D)
@@ -52,8 +54,8 @@ omit [IsCofiltered I] in
 theorem canonicalComparison_eq_trans {X' P Q : AlgebraicSpaces B S hS} (a b : P ⟶ Q) (g : Q ⟶ X')
     (h : a ≫ g = b ≫ g) (M : Modules.{u, u} B S hS X'.obj X'.property) :
     canonicalComparison a b g g h M =
-      (pullbackComparison B S hS a g (a ≫ g) rfl M).symm ≪≫
-        pullbackComparison B S hS b g (a ≫ g) h.symm M := by
+      (QuasiCoherentDescent.pullbackComparison B S hS a g (a ≫ g) rfl M).symm ≪≫
+        QuasiCoherentDescent.pullbackComparison B S hS b g (a ≫ g) h.symm M := by
   rw [pullbackComparison_eq_trans b g (a ≫ g) h.symm M, canonicalComparison]
 
 omit [IsCofiltered I] in
@@ -62,8 +64,8 @@ iterated inverse images followed by the second. -/
 theorem canonicalComparison_hom_eq {X' P Q : AlgebraicSpaces B S hS} (a b : P ⟶ Q) (g : Q ⟶ X')
     (h : a ≫ g = b ≫ g) (M : Modules.{u, u} B S hS X'.obj X'.property) :
     (canonicalComparison a b g g h M).hom =
-      (pullbackComparison B S hS a g (a ≫ g) rfl M).inv ≫
-        (pullbackComparison B S hS b g (a ≫ g) h.symm M).hom :=
+      (QuasiCoherentDescent.pullbackComparison B S hS a g (a ≫ g) rfl M).inv ≫
+        (QuasiCoherentDescent.pullbackComparison B S hS b g (a ≫ g) h.symm M).hom :=
   congrArg Iso.hom (canonicalComparison_eq_trans B S hS a b g h M)
 
 omit [IsCofiltered I] in
@@ -287,7 +289,7 @@ omit [IsCofiltered I] in
 /-- The restriction along `v`, with projections `x` and `y`, of the conjugated `pairMorphismAt` on
 the fibre product of the chart with itself is the conjugated `pairMorphismAt` at `x, y`. -/
 theorem moduleHomRestrict₂_homConjL_pairMorphismAt {T : AlgebraicSpaces B S hS}
-    (v : T ⟶ pair B S hS (fun _ : Unit => schemeSpace (C.siteDiagram.obj n))
+    (v : T ⟶ QuasiCoherentDescent.pair B S hS (fun _ : Unit => schemeSpace (C.siteDiagram.obj n))
       (fun _ => chartStageMap B S hS D hD U₀ f₀ C n) () ())
     (x y : T ⟶ schemeSpace (C.siteDiagram.obj n))
     (hx : v ≫ pairFst B S hS _ _ () () = x) (hy : v ≫ pairSnd B S hS _ _ () () = y)
@@ -305,7 +307,7 @@ omit [IsCofiltered I] in
 fibre product of the chart with itself over the stage. -/
 theorem exists_lift_pair {T : AlgebraicSpaces B S hS} (x y : T ⟶ schemeSpace (C.siteDiagram.obj n))
     (h : x ≫ chartStageMap B S hS D hD U₀ f₀ C n = y ≫ chartStageMap B S hS D hD U₀ f₀ C n) :
-    ∃ v : T ⟶ pair B S hS (fun _ : Unit => schemeSpace (C.siteDiagram.obj n))
+    ∃ v : T ⟶ QuasiCoherentDescent.pair B S hS (fun _ : Unit => schemeSpace (C.siteDiagram.obj n))
         (fun _ => chartStageMap B S hS D hD U₀ f₀ C n) () (),
       v ≫ pairFst B S hS _ _ () () = x ∧ v ≫ pairSnd B S hS _ _ () () = y :=
   ⟨chartPairLift B S hS D hD C n x y h, chartPairLift_fst B S hS D hD C n x y h,
@@ -316,7 +318,7 @@ omit [IsCofiltered I] in
 /-- The cocycle condition for the transition morphism given by the pair morphisms. -/
 theorem pairDatum_cocycle (T : AlgebraicSpaces B S hS)
     (vi vj vk : T ⟶ schemeSpace (C.siteDiagram.obj n))
-    (vij vjk vik : T ⟶ pair B S hS (fun _ : Unit => schemeSpace (C.siteDiagram.obj n))
+    (vij vjk vik : T ⟶ QuasiCoherentDescent.pair B S hS (fun _ : Unit => schemeSpace (C.siteDiagram.obj n))
       (fun _ => chartStageMap B S hS D hD U₀ f₀ C n) () ())
     (hij₀ : vij ≫ pairFst B S hS _ _ () () = vi) (hij₁ : vij ≫ pairSnd B S hS _ _ () () = vj)
     (hjk₀ : vjk ≫ pairFst B S hS _ _ () () = vj) (hjk₁ : vjk ≫ pairSnd B S hS _ _ () () = vk)
@@ -330,7 +332,7 @@ theorem pairDatum_cocycle (T : AlgebraicSpaces B S hS)
       moduleHomRestrict₂ _ _ vik _ _ vi vk hik₀ hik₁
         (homConjL _ _ (uu ≫ u) (uu ≫ u) (pairMorphismAt B S hS D hD C m u ψ n uu huu _ _
           (chartPair_condition' B S hS D hD C n))) := by
-  have hc : ∀ (v : T ⟶ pair B S hS (fun _ : Unit => schemeSpace (C.siteDiagram.obj n))
+  have hc : ∀ (v : T ⟶ QuasiCoherentDescent.pair B S hS (fun _ : Unit => schemeSpace (C.siteDiagram.obj n))
       (fun _ => chartStageMap B S hS D hD U₀ f₀ C n) () ()) (x y : T ⟶ _)
       (hx : v ≫ pairFst B S hS _ _ () () = x) (hy : v ≫ pairSnd B S hS _ _ () () = y),
       x ≫ chartStageMap B S hS D hD U₀ f₀ C n = y ≫ chartStageMap B S hS D hD U₀ f₀ C n :=
@@ -347,12 +349,12 @@ include hcoc hid in
 omit [IsCofiltered I] in
 /-- **The module descended from the pair morphisms.** -/
 theorem exists_descended_module_aux
-    (hG : ((modulePullback B S hS (uu ≫ u)).obj G).IsFinitePresentationOnSite)
+    (hG : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (uu ≫ u)).obj G)))
     (hcov : IsEtaleCovering B S hS (fun _ : Unit => (schemeSpace (C.siteDiagram.obj n)).obj)
       (fun _ => (chartStageMap B S hS D hD U₀ f₀ C n).hom))
     (hsurj : IsSurjective B S hS (chartStageMap B S hS D hD U₀ f₀ C n).hom) :
     ∃ (Q : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD n.left).obj
-        (stageAlgebraicSpace B S hS D hD n.left).property) (_ : Q.IsFinitePresentationOnSite)
+        (stageAlgebraicSpace B S hS D hD n.left).property) (_ : (SheafOfModules.IsFinitePresentationOnSite Q))
       (α : (modulePullback B S hS (uu ≫ u)).obj G ≅
         (modulePullback B S hS (chartStageMap B S hS D hD U₀ f₀ C n)).obj Q),
       (modulePullback B S hS (pairFst B S hS (fun _ : Unit => schemeSpace (C.siteDiagram.obj n))
@@ -431,3 +433,4 @@ end PairMorphism
 end AlgebraicGeometry.Space
 
 end
+end Stacks

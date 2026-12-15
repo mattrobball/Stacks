@@ -68,15 +68,17 @@ locally of finite type ([Stacks Project, Tag 06LT]) and locally quasi-finite
 * [Stacks Project, Tag 06LU](https://stacks.math.columbia.edu/tag/06LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 06CR.** An étale morphism of algebraic spaces over `S` is unramified.
@@ -127,3 +129,4 @@ theorem isEtale_of_isFlat_of_isUnramified (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

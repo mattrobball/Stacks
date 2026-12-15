@@ -41,13 +41,15 @@ base change along `i` is extension of scalars along `Γ(X, ⊤) ⟶ Γ(Z, ⊤)`
 * [Stacks Project, Tag 09BK](https://stacks.math.columbia.edu/tag/09BK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Stacks 097P for a surjective ring map -/
 
@@ -101,7 +103,7 @@ theorem exists_adjunction_indEtaleExtendScalars_of_surjective {R S : CommRingCat
 
 /-! ### Base change on coordinate rings -/
 
-variable {Z X : Scheme.{u}} [IsAffine X] [IsAffine Z] (i : Z ⟶ X)
+variable {Z X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z] (i : Z ⟶ X)
 
 /-- On coordinate rings, base change along a morphism of affine schemes `i : Z ⟶ X` of affine
 ind-étale objects is extension of scalars along `Γ(X, ⊤) ⟶ Γ(Z, ⊤)`, naturally. -/
@@ -110,8 +112,8 @@ def appGammaCompExtendScalarsIso :
   NatIso.ofComponents (fun V ↦ indEtaleExtendScalarsAppTopObjIso i V.unop) fun {V V'} f ↦ by
     apply ObjectProperty.hom_ext
     apply Under.UnderMorphism.ext
-    have hV : IsAffine V.unop.obj.left := V.unop.property.1
-    have hV' : IsAffine V'.unop.obj.left := V'.unop.property.1
+    have hV : AlgebraicGeometry.IsAffine V.unop.obj.left := V.unop.property.1
+    have hV' : AlgebraicGeometry.IsAffine V'.unop.obj.left := V'.unop.property.1
     have hP := isPushout_appTop_pullback_proEt i V.unop.obj hV
     have hP' := isPushout_appTop_pullback_proEt i V'.unop.obj hV'
     change pushout.desc _ _ _ ≫ hP'.isoPushout.inv = hP.isoPushout.inv ≫ _
@@ -126,8 +128,8 @@ def appGammaCompExtendScalarsIso :
       have h₁ : ((Scheme.proetaleBaseChange i).map f.unop.hom).left ≫
           pullback.fst V.unop.obj.hom i = pullback.fst V'.unop.obj.hom i ≫ f.unop.hom.left :=
         pullback.lift_fst _ _ _
-      exact ((Scheme.Hom.comp_appTop _ _).symm.trans (congrArg Scheme.Hom.appTop h₁.symm)).trans
-        (Scheme.Hom.comp_appTop _ _)
+      exact ((AlgebraicGeometry.Scheme.Hom.comp_appTop _ _).symm.trans (congrArg AlgebraicGeometry.Scheme.Hom.appTop h₁.symm)).trans
+        (AlgebraicGeometry.Scheme.Hom.comp_appTop _ _)
     · refine (pushout.inr_desc_assoc _ _ _ _).trans ?_
       refine hP'.inr_isoPushout_inv.trans ?_
       refine Eq.trans ?_ ((congrArg (· ≫ _) hP.inr_isoPushout_inv.symm).trans
@@ -138,32 +140,32 @@ def appGammaCompExtendScalarsIso :
       have h₂ : ((Scheme.proetaleBaseChange i).map f.unop.hom).left ≫
           pullback.snd V.unop.obj.hom i = pullback.snd V'.unop.obj.hom i :=
         pullback.lift_snd _ _ _
-      exact (congrArg Scheme.Hom.appTop h₂.symm).trans (Scheme.Hom.comp_appTop _ _)
+      exact (congrArg AlgebraicGeometry.Scheme.Hom.appTop h₂.symm).trans (AlgebraicGeometry.Scheme.Hom.comp_appTop _ _)
 
 /-! ### The lift -/
 
-variable [IsClosedImmersion i]
+variable [AlgebraicGeometry.IsClosedImmersion i]
 
 /-- A right adjoint of extension of scalars along `Γ(X, ⊤) ⟶ Γ(Z, ⊤)`, chosen. -/
 def indEtaleExtendScalarsAppTopRightAdjoint :
     IndEtaleAlgebra ↥Γ(Z, ⊤) ⥤ IndEtaleAlgebra ↥Γ(X, ⊤) :=
   (exists_adjunction_indEtaleExtendScalars_of_surjective i.appTop
-    (i.app_surjective ⊤ (isAffineOpen_top X))).choose
+    (i.app_surjective ⊤ (AlgebraicGeometry.isAffineOpen_top X))).choose
 
 /-- Extension of scalars along `Γ(X, ⊤) ⟶ Γ(Z, ⊤)` is left adjoint to
 `AlgebraicGeometry.ProEtale.indEtaleExtendScalarsAppTopRightAdjoint`. -/
 def indEtaleExtendScalarsAppTopAdjunction :
     indEtaleExtendScalars i.appTop ⊣ indEtaleExtendScalarsAppTopRightAdjoint i :=
   (exists_adjunction_indEtaleExtendScalars_of_surjective i.appTop
-    (i.app_surjective ⊤ (isAffineOpen_top X))).choose_spec.choose
+    (i.app_surjective ⊤ (AlgebraicGeometry.isAffineOpen_top X))).choose_spec.choose
 
 instance : (indEtaleExtendScalarsAppTopRightAdjoint i).Full :=
   (exists_adjunction_indEtaleExtendScalars_of_surjective i.appTop
-    (i.app_surjective ⊤ (isAffineOpen_top X))).choose_spec.choose_spec.1
+    (i.app_surjective ⊤ (AlgebraicGeometry.isAffineOpen_top X))).choose_spec.choose_spec.1
 
 instance : (indEtaleExtendScalarsAppTopRightAdjoint i).Faithful :=
   (exists_adjunction_indEtaleExtendScalars_of_surjective i.appTop
-    (i.app_surjective ⊤ (isAffineOpen_top X))).choose_spec.choose_spec.2
+    (i.app_surjective ⊤ (AlgebraicGeometry.isAffineOpen_top X))).choose_spec.choose_spec.2
 
 /-- The right adjoint of the opposite of base change along a closed immersion of affine schemes
 on the affine ind-étale sites, read through the global-sections equivalences. -/
@@ -246,31 +248,31 @@ theorem proetaleDirectImage_fullyFaithful (A : Type*) [Category* A]
     [∀ V, Limits.HasLimitsOfShape (StructuredArrow V (AppProetale.inclusion X).op) A]
     [∀ V, Limits.HasLimitsOfShape (StructuredArrow V (AppProetale.inclusion Z).op) A] :
     Nonempty ((Scheme.proetaleBaseChange i).sheafPushforwardContinuous A
-      (Scheme.ProEt.topology X) (Scheme.ProEt.topology Z)).FullyFaithful := by
-  let JX := (AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X)
-  let JZ := (AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z)
+      (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Z)).FullyFaithful := by
+  let JX := (AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X)
+  let JZ := (AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z)
   have := appInclusion_isDenseSubsite X (hasAppCover X)
   have := appInclusion_isDenseSubsite Z (hasAppCover Z)
   have := appBaseChange_isContinuous i JX JZ (appInclusion_isDenseSubsite X (hasAppCover X))
     (appInclusion_isDenseSubsite Z (hasAppCover Z))
-  let RX := (AppProetale.inclusion X).sheafPushforwardContinuous A JX (Scheme.ProEt.topology X)
-  let RZ := (AppProetale.inclusion Z).sheafPushforwardContinuous A JZ (Scheme.ProEt.topology Z)
+  let RX := (AppProetale.inclusion X).sheafPushforwardContinuous A JX (AlgebraicGeometry.Scheme.ProEt.topology X)
+  let RZ := (AppProetale.inclusion Z).sheafPushforwardContinuous A JZ (AlgebraicGeometry.Scheme.ProEt.topology Z)
   let SG := (Scheme.proetaleBaseChange i).sheafPushforwardContinuous A
-    (Scheme.ProEt.topology X) (Scheme.ProEt.topology Z)
+    (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Z)
   let Su := (appBaseChange i).sheafPushforwardContinuous A JX JZ
   have : (AppProetale.inclusion X ⋙ Scheme.proetaleBaseChange i).IsContinuous
-      JX (Scheme.ProEt.topology Z) :=
-    Functor.isContinuous_comp _ _ _ (Scheme.ProEt.topology X) _
+      JX (AlgebraicGeometry.Scheme.ProEt.topology Z) :=
+    Functor.isContinuous_comp _ _ _ (AlgebraicGeometry.Scheme.ProEt.topology X) _
   have c1 : SG ⋙ RX ≅
       (AppProetale.inclusion X ⋙ Scheme.proetaleBaseChange i).sheafPushforwardContinuous
-        A JX (Scheme.ProEt.topology Z) :=
+        A JX (AlgebraicGeometry.Scheme.ProEt.topology Z) :=
     Functor.sheafPushforwardContinuousComp' (eFG := Iso.refl _) (A := A) (J := JX)
-      (K := Scheme.ProEt.topology X) (L := Scheme.ProEt.topology Z)
+      (K := AlgebraicGeometry.Scheme.ProEt.topology X) (L := AlgebraicGeometry.Scheme.ProEt.topology Z)
   have c2 : RZ ⋙ Su ≅
       (AppProetale.inclusion X ⋙ Scheme.proetaleBaseChange i).sheafPushforwardContinuous
-        A JX (Scheme.ProEt.topology Z) :=
+        A JX (AlgebraicGeometry.Scheme.ProEt.topology Z) :=
     Functor.sheafPushforwardContinuousComp' (eFG := eqToIso (appBaseChange_comp_inclusion i))
-      (A := A) (J := JX) (K := JZ) (L := Scheme.ProEt.topology Z)
+      (A := A) (J := JX) (K := JZ) (L := AlgebraicGeometry.Scheme.ProEt.topology Z)
   have hRX : RX.FullyFaithful := Functor.FullyFaithful.ofFullyFaithful RX
   have hRZ : RZ.FullyFaithful := Functor.FullyFaithful.ofFullyFaithful RZ
   have hSu : (SG ⋙ RX).FullyFaithful :=
@@ -290,3 +292,4 @@ theorem isIso_proetaleInverseImageDirectImageAdj_counit :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

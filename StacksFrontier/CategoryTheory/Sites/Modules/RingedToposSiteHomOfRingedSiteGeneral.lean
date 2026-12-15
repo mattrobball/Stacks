@@ -67,13 +67,15 @@ the conditions that hold and `SmallCategory` does not.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe uX vX uY vY w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable {X : RingedSite.{uX, vX, w}} {Y : RingedSite.{uY, vY, w}}
 
@@ -103,7 +105,7 @@ theorem HomGeneral.toRingedToposSiteHom_fSharp (f : HomGeneral X Y) :
 /-- The functor underlying the site-presented morphism of ringed topoi of a morphism of ringed
 sites at independent universes is a morphism of sites. -/
 theorem HomGeneral.isMorphismOfSites_toRingedToposSiteHom (f : HomGeneral X Y) :
-    _root_.IsMorphismOfSites.{w} f.toRingedToposSiteHom.u
+    IsMorphismOfSites.{w} f.toRingedToposSiteHom.u
       (toRingedTopos Y).J (toRingedTopos X).J :=
   f.isMorphismOfSites
 
@@ -174,3 +176,4 @@ theorem Hom.toHomGeneral_toRingedToposSiteHom {X Y : RingedSite.{w, w, w}} (f : 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

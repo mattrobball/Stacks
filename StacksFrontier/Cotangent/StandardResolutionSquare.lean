@@ -33,13 +33,15 @@ variables to variables, together with the induced map of cotangent complexes.
 * [Stacks Project, Tag 08PN](https://stacks.math.columbia.edu/tag/08PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u v w
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- The degree-`n + 1` term of the standard resolution is the polynomial algebra on the
 underlying set of the degree-`n` term. -/
@@ -151,3 +153,4 @@ structure SquareFunctorialityData {A : Type u} [CommRing A] {A' : Type w} [CommR
 end CommAlgCat
 
 end
+end Stacks

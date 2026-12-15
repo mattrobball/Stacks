@@ -110,16 +110,16 @@ immersion `i : Z ⟶ X`: the relative spectrum over `Z` of the symmetric algebra
 sheaf `𝒞_{Z/X} = 𝒞_{Z/X,1}`, that is, the vector bundle of Tag 01M2 associated to `𝒞_{Z/X}`. -/
 @[stacks 0636 "the normal bundle N_ZX = Spec_Z(Sym(C_{Z/X}))"]
 def normalBundle : Scheme.{u} :=
-  Scheme.Modules.vectorBundle Z (conormalSheafDegreeOne i)
+  AlgebraicGeometry.Scheme.Modules.vectorBundle Z (conormalSheafDegreeOne i)
 
 /-- **The projection `N_ZX ⟶ Z`** of the normal bundle to its base, the structure morphism of the
 relative spectrum of `Sym(𝒞_{Z/X})`. -/
 def normalBundleToBase : normalBundle i ⟶ Z :=
-  Scheme.Modules.vectorBundleToBase Z (conormalSheafDegreeOne i)
+  AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z (conormalSheafDegreeOne i)
 
 /-- The normal bundle is the vector bundle associated to the conormal sheaf, on the nose. -/
 theorem normalBundle_eq_vectorBundle :
-    normalBundle i = Scheme.Modules.vectorBundle Z (conormalSheafDegreeOne i) :=
+    normalBundle i = AlgebraicGeometry.Scheme.Modules.vectorBundle Z (conormalSheafDegreeOne i) :=
   rfl
 
 /-- **`N_ZX` is the relative spectrum of `Sym(𝒞_{Z/X})`** on the nose, which is the content of
@@ -131,19 +131,19 @@ theorem normalBundle_eq_relativeSpec :
 /-- **The part of `N_ZX` lying over an affine open of `Z` is affine.** -/
 theorem isAffineOpen_preimage_normalBundleToBase (U : Z.affineOpens) :
     IsAffineOpen (normalBundleToBase i ⁻¹ᵁ (U : Z.Opens)) :=
-  Scheme.Modules.isAffineOpen_preimage_vectorBundleToBase Z (conormalSheafDegreeOne i) U
+  AlgebraicGeometry.Scheme.Modules.isAffineOpen_preimage_vectorBundleToBase Z (conormalSheafDegreeOne i) U
 
 /-- **The projection of the normal bundle is an affine morphism**, so that `N_ZX` is affine over
 `Z` as a vector bundle must be. -/
 instance isAffineHom_normalBundleToBase : IsAffineHom (normalBundleToBase i) :=
-  Scheme.Modules.isAffineHom_vectorBundleToBase Z (conormalSheafDegreeOne i)
+  AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleToBase Z (conormalSheafDegreeOne i)
 
 /-- **Stacks Project, Tag 0636.** **`N_ZX` is a vector bundle over `Z`** in the sense of Tag
 062M: it is the vector bundle `𝐕(𝒞_{Z/X})` of Tag 01M2 attached to the conormal sheaf, the
 relative spectrum of `Sym(𝒞_{Z/X})` graded by the symmetric powers `Symⁿ(𝒞_{Z/X})`. -/
 @[stacks 0636 "N_ZX is a vector bundle over Z in the sense of 062M"]
-def normalBundleVectorBundle : VectorBundle Z :=
-  VectorBundle.ofModule Z (conormalSheafDegreeOne i)
+def normalBundleVectorBundle : AlgebraicGeometry.VectorBundle Z :=
+  AlgebraicGeometry.VectorBundle.ofModule Z (conormalSheafDegreeOne i)
 
 /-- The total space of the normal bundle read as a vector bundle is `N_ZX`. -/
 @[simp] theorem C_normalBundleVectorBundle :
@@ -158,7 +158,7 @@ def normalBundleVectorBundle : VectorBundle Z :=
 /-- The direct-image algebra of the normal bundle read as a vector bundle is `Sym(𝒞_{Z/X})`. -/
 @[simp] theorem grading_normalBundleVectorBundle :
     (normalBundleVectorBundle i).grading =
-      Scheme.Modules.symmetricAlgebra Z (conormalSheafDegreeOne i) :=
+      AlgebraicGeometry.Scheme.Modules.symmetricAlgebra Z (conormalSheafDegreeOne i) :=
   rfl
 
 end NormalBundle
@@ -195,30 +195,30 @@ theorem conormalPieceZeroIso_hom_one (U : (Opens ↥Z)ᵒᵖ) :
       (1 : Z.ringCatSheaf.obj.obj U) := by
   have := isIso_conormalSymmetricHom_app_zero i
   have hcomp : (conormalSymmetricHom i).app 0 ≫ (conormalPieceZeroIso i).hom =
-      (Scheme.Modules.symmetricAlgebraPieceZeroIso Z (conormalSheafDegreeOne i)).hom := by
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceZeroIso Z (conormalSheafDegreeOne i)).hom := by
     rw [conormalPieceZeroIso, Iso.trans_hom, Iso.symm_hom, asIso_inv, ← Category.assoc,
       IsIso.hom_inv_id, Category.id_comp]
   have key : (conormalPieceZeroIso i).hom.val.app U
         (((conormalSymmetricHom i).app 0).val.app U
           ((conormalSymmetricAlgebra i).one.eval U)) =
-      (Scheme.Modules.symmetricAlgebraPieceZeroIso Z (conormalSheafDegreeOne i)).hom.val.app U
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceZeroIso Z (conormalSheafDegreeOne i)).hom.val.app U
         ((conormalSymmetricAlgebra i).one.eval U) :=
     CategoryTheory.congr_fun (congrArg (fun k => k.val.app U) hcomp) _
   rw [(conormalSymmetricHom i).map_one U] at key
   exact key.trans
-    (AbstractCone.symmetricAlgebraPieceZeroIso_hom_one Z (conormalSheafDegreeOne i) U)
+    (AlgebraicGeometry.AbstractCone.symmetricAlgebraPieceZeroIso_hom_one Z (conormalSheafDegreeOne i) U)
 
 /-- **Stacks Project, Tag 0636.** **`C_ZX` is a cone over `Z`** in the sense of Tag 062R: it is
 affine over `Z`, and the homogeneous pieces `𝒞_{Z/X,n}` of the conormal algebra decompose the
 direct image of its structure sheaf — uniquely over every open, locally surjectively, and
 multiplicatively — with the degree-zero piece the structure sheaf of `Z`. -/
 @[stacks 0636 "C_ZX is a cone over Z in the sense of 062R"]
-def normalConeCone : AbstractCone Z :=
+def normalConeCone : AlgebraicGeometry.AbstractCone Z :=
   haveI : Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent
       (Stacks.RelativeSpec.gradedAlgebraSheaf Z (conormalAlgebra i).algebra
         (conormalAlgebra i).mul_comm_int) :=
     isQuasicoherent_conormalAlgebraSheaf i
-  GradedAlgebraCone.cone Z (conormalAlgebra i).algebra (conormalAlgebra i).mul_comm_int
+  AlgebraicGeometry.GradedAlgebraCone.cone Z (conormalAlgebra i).algebra (conormalAlgebra i).mul_comm_int
     (conormalPieceZeroIso i) (conormalPieceZeroIso_hom_one i)
     (conormalAlgebra i).negative_isZero
 

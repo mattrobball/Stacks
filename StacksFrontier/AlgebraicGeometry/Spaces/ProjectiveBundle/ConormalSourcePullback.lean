@@ -28,18 +28,20 @@ Stacks 0B4I restricted to `X`.
 * `AlgebraicGeometry.Space.modulePullbackKernelTensorInverseIso`: the combination.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- The inverse image is compatible with tensoring by a fixed module (Stacks 03EL), in the shape
@@ -103,3 +105,4 @@ def modulePullbackKernelTensorInverseIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

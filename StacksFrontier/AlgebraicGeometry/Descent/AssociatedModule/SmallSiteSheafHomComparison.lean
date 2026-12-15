@@ -104,18 +104,20 @@ argument uses it.
 * [Stacks Project, Tag 0GNB](https://stacks.math.columbia.edu/tag/0GNB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The pushforward of an internal Hom out of a pullback.**  For an `𝒪_S`-module `𝓕` and an
 `𝒪`-module `𝓖` on the small étale site of `S`,
@@ -133,17 +135,17 @@ def restrictModuleInternalHomIso (𝓕 : S.Modules) :
       restrictModule B S hS ⋙
         Stacks.SheafOfModules.InternalHom.internalHomSecondFunctor.{u, u, u, u}
           (Opens.grothendieckTopology ↥S) S.sheaf 𝓕 :=
-  Adjunction.rightAdjointSquareIso (associatedModuleAdjunction B S hS)
+  CategoryTheory.Adjunction.rightAdjointSquareIso (associatedModuleAdjunction B S hS)
     ((Stacks.SheafOfModules.InternalHom.sheafTensorRightHomAdjunction S.sheaf 𝓕).ofNatIsoLeft
-      (Functor.tensorRightOfBifunctorUncurryIso
+      (CategoryTheory.Functor.tensorRightOfBifunctorUncurryIso
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} S.sheaf) 𝓕).symm)
     ((RingedSite.sheafTensorRightInternalHomSmallAdjunction (smallEtaleRingedSite B S hS)
         ((associatedModule B S hS).obj 𝓕)).ofNatIsoLeft
-      (Functor.tensorRightOfBifunctorUncurryIso
+      (CategoryTheory.Functor.tensorRightOfBifunctorUncurryIso
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
           (smallEtaleRingedSite B S hS).O)
         ((associatedModule B S hS).obj 𝓕)).symm)
-    (Functor.tensorRightOfBifunctorIso (associatedModule B S hS)
+    (CategoryTheory.Functor.tensorRightOfBifunctorIso (associatedModule B S hS)
       (associatedModuleTensorBifunctorIso B S hS) 𝓕)
 
 /-- **Stacks 03DO for the clause 03DL (7) at `ε`**: the associated module of an `𝒪_S`-module of
@@ -189,10 +191,10 @@ def associatedModuleInternalHomSheafIso (𝓕 𝓖 : S.Modules)
         (Stacks.AlgebraicGeometry.InternalHomModules.sheafHomModules 𝓕 𝓖) ≅
       internalHomSheaf B S hS ((associatedModule B S hS).obj 𝓕)
         ((associatedModule B S hS).obj 𝓖) := by
-  have h𝓖' : ((associatedModule B S hS).obj 𝓖).IsQuasicoherentOnSite :=
+  have h𝓖' : (SheafOfModules.IsQuasicoherentOnSite ((associatedModule B S hS).obj 𝓖)) :=
     isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B S hS 𝓖 h𝓖
-  have hIH : (internalHomSheaf B S hS ((associatedModule B S hS).obj 𝓕)
-      ((associatedModule B S hS).obj 𝓖)).IsQuasicoherentOnSite :=
+  have hIH : (SheafOfModules.IsQuasicoherentOnSite (internalHomSheaf B S hS ((associatedModule B S hS).obj 𝓕)
+      ((associatedModule B S hS).obj 𝓖))) :=
     isQuasicoherentOnSite_internalHomSheaf B S hS ((associatedModule B S hS).obj 𝓕)
       ((associatedModule B S hS).obj 𝓖)
       (isFinitePresentationOnSite_associatedModule B S hS 𝓕 h𝓕) h𝓖'
@@ -217,3 +219,4 @@ def associatedModuleInternalHomSheafIso (𝓕 𝓖 : S.Modules)
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

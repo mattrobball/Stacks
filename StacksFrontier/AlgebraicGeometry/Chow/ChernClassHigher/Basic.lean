@@ -305,7 +305,7 @@ Stacks 02S2 for `h` that the projection formula needs is *derived*, not assumed:
 `h'` composed with the two isomorphisms, for which Stacks 02S2 is unconditional. -/
 theorem IdentityCapRule.transport_proper_naturality (op : IdentityCapRule C sX p)
     (hop : op.ProperNaturality C sX p) {T T' : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g]
-    (h : T' ⟶ T) [IsProper h] (h' : pullback (𝟙 X) (h ≫ g) ⟶ pullback (𝟙 X) g)
+    (h : T' ⟶ T) [IsProper h] (h' : Limits.pullback (𝟙 X) (h ≫ g) ⟶ Limits.pullback (𝟙 X) g)
     (sq : IsPullback (pullback.snd (𝟙 X) (h ≫ g)) h' h (pullback.snd (𝟙 X) g))
     (hfst : h' ≫ pullback.fst (𝟙 X) g = pullback.fst (𝟙 X) (h ≫ g)) (k : ℤ) :
     letI : IsProper h' := MorphismProperty.of_isPullback sq (P := @IsProper) inferInstance
@@ -322,8 +322,8 @@ theorem IdentityCapRule.transport_proper_naturality (op : IdentityCapRule C sX p
   let _ : IsProper h' := MorphismProperty.of_isPullback sq (P := @IsProper) inferInstance
   intro hfac hfac' α
   -- names for the four structure morphisms and the two base-change isomorphisms
-  set e : pullback (𝟙 X) g ≅ T := identityBaseChangeIso g
-  set e' : pullback (𝟙 X) (h ≫ g) ≅ T' := identityBaseChangeIso (h ≫ g)
+  set e : Limits.pullback (𝟙 X) g ≅ T := identityBaseChangeIso g
+  set e' : Limits.pullback (𝟙 X) (h ≫ g) ≅ T' := identityBaseChangeIso (h ≫ g)
   have hu : e'.inv ≫ pullback.fst (𝟙 X) (h ≫ g) ≫ sX = (h ≫ g) ≫ sX :=
     identityBaseChangeIso_hom_comp C sX (h ≫ g)
   have hv : e.hom ≫ g ≫ sX = pullback.fst (𝟙 X) g ≫ sX :=
@@ -464,7 +464,7 @@ theorem chernClassBivariantCap_proper_naturality (cap : HigherChernCapRule C r)
     (hproper : IdentityCapRule.ProperNaturality C sX (j : ℤ)
       (chernIdentityCapRule C sX F r cap hrank j))
     {T T' : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h]
-    (h' : pullback (𝟙 X) (h ≫ g) ⟶ pullback (𝟙 X) g)
+    (h' : Limits.pullback (𝟙 X) (h ≫ g) ⟶ Limits.pullback (𝟙 X) g)
     (sq : IsPullback (pullback.snd (𝟙 X) (h ≫ g)) h' h (pullback.snd (𝟙 X) g))
     (hfst : h' ≫ pullback.fst (𝟙 X) g = pullback.fst (𝟙 X) (h ≫ g)) (k : ℤ) :
     letI : IsProper h' := MorphismProperty.of_isPullback sq (P := @IsProper) inferInstance

@@ -55,10 +55,11 @@ and the comparisons must be seen through that packaging.
 * [Stacks Project, Tag 0FNK](https://stacks.math.columbia.edu/tag/0FNK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory CochainComplex CochainComplex.HomComplex
-  HomologicalComplex
+open _root_.CategoryTheory MonoidalCategory _root_.CochainComplex CochainComplex.HomComplex
+  _root_.HomologicalComplex
 
 universe u v w
 
@@ -77,7 +78,7 @@ admits a termwise surjective quasi-isomorphism from a K-flat complex with flat t
 private theorem existsKFlatResolution
     (M : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) :
     ∃ (K : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (f : K ⟶ M),
-      K.KFlat ∧ (∀ n : ℤ, Module.Flat (ULift.{v} R) (K.X n)) ∧ QuasiIso f ∧
+      (Stacks.CochainComplex.KFlat K) ∧ (∀ n : ℤ, Module.Flat (ULift.{v} R) (K.X n)) ∧ QuasiIso f ∧
         ∀ n : ℤ, Function.Surjective (f.f n).hom := by
   obtain ⟨K, f, hK, hflat, hqis, hsurj⟩ :=
     CochainComplex.KFlat.exists_kFlat_resolution.{max u v, max u v} M
@@ -139,7 +140,7 @@ private theorem isPerfect_derivedDual
   have := hPb
   have := hPf
   have := hPp
-  let E := HomComplexR (ULift.{v} R) P (unitComplex (R := R))
+  let E := Stacks.CochainComplex.HomComplexR (ULift.{v} R) P (unitComplex (R := R))
   obtain ⟨hEa, hEb⟩ := homComplex_unit_bounded P a b
   refine ⟨E, -b, -a, hEa, hEb,
     fun n => (homComplex_unit_finite_projective P n).1,
@@ -155,7 +156,7 @@ section ModelComparison
 variable {S : Type u} [CommRing S]
 
 private theorem tensorHomEquiv_eq_uncurry
-    (A P M : CochainComplex (ModuleCat S) ℤ) (f : A ⟶ HomComplexR S P M) :
+    (A P M : CochainComplex (ModuleCat S) ℤ) (f : A ⟶ Stacks.CochainComplex.HomComplexR S P M) :
     Stacks.HomComplex.MonoidalClosed.tensorHomEquiv A P M f = uncurryComplex f := rfl
 
 end ModelComparison
@@ -186,7 +187,7 @@ private theorem tensorHomComplex_apply
     (φ : Cochain P (unitComplex (R := R)) q)
     (a b : ℤ) (hab : a + n = b) (m : P.X a) :
     ((((tensorHomComplex P L).f n).hom
-      ((ιTensorObj L (HomComplexR (ULift.{v} R) P (unitComplex (R := R)))
+      ((ιTensorObj L (Stacks.CochainComplex.HomComplexR (ULift.{v} R) P (unitComplex (R := R)))
         p q n hpq).hom (x ⊗ₜ[ULift.{v} R] φ))).v a b hab).hom m =
       (ρ_ L).hom.f b ((ιTensorObj L (unitComplex (R := R))
         p (b - p) b (by omega)).hom
@@ -194,13 +195,13 @@ private theorem tensorHomComplex_apply
   change ((Stacks.HomComplex.TensorHomComparison.HomCxMapDeg P P (L ⊗ unitComplex (R := R)) L
     (𝟙 P) (ρ_ L).hom n
       (((Stacks.HomComplex.TensorHomComparison.theta L (unitComplex (R := R)) P).f n).hom
-        ((ιTensorObj L (HomComplexR (ULift.{v} R) P (unitComplex (R := R)))
+        ((ιTensorObj L (Stacks.CochainComplex.HomComplexR (ULift.{v} R) P (unitComplex (R := R)))
           p q n hpq).hom (x ⊗ₜ[ULift.{v} R] φ)))).v a b hab).hom m = _
   rw [Stacks.HomComplex.TensorHomComparison.HomCxMapDeg_v, HomologicalComplex.id_f,
     Category.id_comp]
   change (ρ_ L).hom.f b
     ((((Stacks.HomComplex.TensorHomComparison.thetaDeg L (unitComplex (R := R)) P n).hom
-      ((ιTensorObj L (HomComplexR (ULift.{v} R) P (unitComplex (R := R)))
+      ((ιTensorObj L (Stacks.CochainComplex.HomComplexR (ULift.{v} R) P (unitComplex (R := R)))
         p q n hpq).hom (x ⊗ₜ[ULift.{v} R] φ))).v a b hab).hom m) = _
   rw [Stacks.HomComplex.TensorHomComparison.theta_apply]
   rfl
@@ -208,7 +209,7 @@ private theorem tensorHomComplex_apply
 omit [HasDerivedCategory.{w} (ModuleCat.{max u v} (ULift.{v} R))] in
 private theorem uncurry_tensorHomComplex
     (P L : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) :
-    let E := HomComplexR (ULift.{v} R) P (unitComplex (R := R))
+    let E := Stacks.CochainComplex.HomComplexR (ULift.{v} R) P (unitComplex (R := R))
     uncurryComplex (tensorHomComplex P L) =
       (α_ L E P).hom ≫ (L ◁ uncurryComplex (𝟙 E)) ≫ (ρ_ L).hom := by
   intro E
@@ -268,7 +269,7 @@ private theorem tensorHomComplex_isIso_of_exactPairing
   let a := tensorRightAdjunction P N
   let b := CochainComplex.LeftDual.tensorHomAdjunction P
   let e := a.rightAdjointUniq b
-  let E := HomComplexR (ULift.{v} R) P (unitComplex (R := R))
+  let E := Stacks.CochainComplex.HomComplexR (ULift.{v} R) P (unitComplex (R := R))
   let i : N ≅ E := (λ_ N).symm ≪≫ e.app (unitComplex (R := R))
   have he (X : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) :
       uncurryComplex (e.hom.app X) =
@@ -283,7 +284,7 @@ private theorem tensorHomComplex_isIso_of_exactPairing
     rw [id_whiskerRight, Category.id_comp]
     rfl
   have hn {A B M : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ}
-      (f : A ⟶ B) (g : B ⟶ HomComplexR (ULift.{v} R) P M) :
+      (f : A ⟶ B) (g : B ⟶ Stacks.CochainComplex.HomComplexR (ULift.{v} R) P M) :
       uncurryComplex (f ≫ g) = (f ▷ P) ≫ uncurryComplex g := by
     simpa only [tensorHomEquiv_eq_uncurry] using tensorHomEquiv_naturality_left f g
   have hi : (i.hom ▷ P) ≫ uncurryComplex (𝟙 E) = ε_ P N := by
@@ -316,7 +317,7 @@ private theorem tensorHomComplex_isIso
   exact tensorHomComplex_isIso_of_exactPairing P N L
 
 private theorem tensorUnitRight_comparison
-    (L : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hL : L.KFlat) :
+    (L : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) :
     let D := derivedHomData (R := R)
     (D.tensorSwap (DerivedCategory.Q.obj L) (unitObject (R := R))).hom ≫
       (D.tensorUnitLeft (DerivedCategory.Q.obj L)).hom =
@@ -341,8 +342,8 @@ private theorem evaluation_projective_model
     (representative : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ)
     (upper : ℤ) [representative.IsStrictlyLE upper]
     [∀ degree, Module.Projective (ULift.{v} R) (representative.X degree)]
-    (representativeFlat : representative.KFlat) :
-    let dual := HomComplexR (ULift.{v} R) representative (unitComplex (R := R))
+    (representativeFlat : (Stacks.CochainComplex.KFlat representative)) :
+    let dual := Stacks.CochainComplex.HomComplexR (ULift.{v} R) representative (unitComplex (R := R))
     let data := derivedHomData (R := R)
     let model := projectiveHomComparisonULift (R := R)
     data.tensor.map ((model.iso representative (unitComplex (R := R)) upper).hom,
@@ -366,9 +367,9 @@ private theorem tensorHom_projective_model_flat
     (representative target : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ)
     (upper : ℤ) [representative.IsStrictlyLE upper]
     [∀ degree, Module.Projective (ULift.{v} R) (representative.X degree)]
-    (representativeFlat : representative.KFlat) (targetFlat : target.KFlat)
-    (dualFlat : (HomComplexR (ULift.{v} R) representative (unitComplex (R := R))).KFlat) :
-    let dual := HomComplexR (ULift.{v} R) representative (unitComplex (R := R))
+    (representativeFlat : (Stacks.CochainComplex.KFlat representative)) (targetFlat : (Stacks.CochainComplex.KFlat target))
+    (dualFlat : (Stacks.CochainComplex.KFlat (Stacks.CochainComplex.HomComplexR (ULift.{v} R) representative (unitComplex (R := R))))) :
+    let dual := Stacks.CochainComplex.HomComplexR (ULift.{v} R) representative (unitComplex (R := R))
     let data := derivedHomData (R := R)
     let model := projectiveHomComparisonULift (R := R)
     data.tensor.map (𝟙 (DerivedCategory.Q.obj target),
@@ -378,7 +379,7 @@ private theorem tensorHom_projective_model_flat
       (model.iso representative target upper).inv =
         tensorDualHom (DerivedCategory.Q.obj representative) (DerivedCategory.Q.obj target) := by
   intro dual data model
-  have productFlat : (dual ⊗ representative).KFlat := by
+  have productFlat : (Stacks.CochainComplex.KFlat (dual ⊗ representative)) := by
     intro acyclic acyclicProof
     exact HomologicalComplex.Acyclic.of_iso (α_ acyclic dual representative)
       (representativeFlat (acyclic ⊗ dual) (dualFlat acyclic acyclicProof))
@@ -418,7 +419,7 @@ private theorem tensorHomComplex_naturality_target
     (representative : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ)
     {target target' : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ}
     (morphism : target ⟶ target') :
-    (morphism ▷ HomComplexR (ULift.{v} R) representative (unitComplex (R := R))) ≫
+    (morphism ▷ Stacks.CochainComplex.HomComplexR (ULift.{v} R) representative (unitComplex (R := R))) ≫
       tensorHomComplex representative target' =
     tensorHomComplex representative target ≫
       Stacks.HomComplex.TensorHomComparison.HomCxMap representative representative target target'
@@ -445,9 +446,9 @@ private theorem tensorHom_projective_model
     (representative target : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ)
     (upper : ℤ) [representative.IsStrictlyLE upper]
     [∀ degree, Module.Projective (ULift.{v} R) (representative.X degree)]
-    (representativeFlat : representative.KFlat)
-    (dualFlat : (HomComplexR (ULift.{v} R) representative (unitComplex (R := R))).KFlat) :
-    let dual := HomComplexR (ULift.{v} R) representative (unitComplex (R := R))
+    (representativeFlat : (Stacks.CochainComplex.KFlat representative))
+    (dualFlat : (Stacks.CochainComplex.KFlat (Stacks.CochainComplex.HomComplexR (ULift.{v} R) representative (unitComplex (R := R))))) :
+    let dual := Stacks.CochainComplex.HomComplexR (ULift.{v} R) representative (unitComplex (R := R))
     let data := derivedHomData (R := R)
     let model := projectiveHomComparisonULift (R := R)
     data.tensor.map (𝟙 (DerivedCategory.Q.obj target),
@@ -518,12 +519,12 @@ private theorem tensorHom_representation
     [∀ degree, Module.Finite (ULift.{v} R) (representative.X degree)]
     [∀ degree, Module.Projective (ULift.{v} R) (representative.X degree)]
     (representation : object ≅ DerivedCategory.Q.obj representative) :
-    let dual := HomComplexR (ULift.{v} R) representative (unitComplex (R := R))
+    let dual := Stacks.CochainComplex.HomComplexR (ULift.{v} R) representative (unitComplex (R := R))
     let data := derivedHomData (R := R)
     let model := projectiveHomComparisonULift (R := R)
     let comparison := data.hom.map (representation.inv.op, 𝟙 (unitObject (R := R))) ≫
       (model.iso representative (unitComplex (R := R)) upper).hom
-    ∃ dualFlat : dual.KFlat,
+    ∃ dualFlat : (Stacks.CochainComplex.KFlat dual),
       data.tensor.map (𝟙 (DerivedCategory.Q.obj target), comparison) ≫
         (data.tensorIso target dual dualFlat).hom ≫
         DerivedCategory.Q.map (tensorHomComplex representative target) ≫
@@ -534,8 +535,8 @@ private theorem tensorHom_representation
   obtain ⟨dualLower, dualUpper⟩ := homComplex_unit_bounded representative lower upper
   have dualProjective : ∀ degree, Module.Projective (ULift.{v} R) (dual.X degree) :=
     fun degree => (homComplex_unit_finite_projective representative degree).2
-  have representativeFlat : representative.KFlat := kFlatOfFlat representative upper
-  have dualFlat : dual.KFlat := kFlatOfFlat dual (-lower)
+  have representativeFlat : (Stacks.CochainComplex.KFlat representative) := kFlatOfFlat representative upper
+  have dualFlat : (Stacks.CochainComplex.KFlat dual) := kFlatOfFlat dual (-lower)
   refine ⟨dualFlat, ?_⟩
   let sourceDualIso := data.hom.mapIso
     (representation.symm.op.prod (Iso.refl (unitObject (R := R))))
@@ -581,7 +582,7 @@ private theorem tensorHom_isIso
   let backIso := data.hom.mapIso
     (representation.op.prod (Iso.refl (DerivedCategory.Q.obj targetComplex)))
   change frontIso.hom ≫ (data.tensorIso targetComplex
-      (HomComplexR (ULift.{v} R) representative (unitComplex (R := R))) dualFlat).hom ≫
+      (Stacks.CochainComplex.HomComplexR (ULift.{v} R) representative (unitComplex (R := R))) dualFlat).hom ≫
       DerivedCategory.Q.map (tensorHomComplex representative targetComplex) ≫
       (model.iso representative targetComplex upper).inv ≫ backIso.hom =
         tensorDualHom object (DerivedCategory.Q.obj targetComplex) at modelEquality
@@ -649,3 +650,4 @@ theorem isPerfect_derivedDual_and_naturalIsos
 end StacksDraft.Perfect
 
 end
+end Stacks

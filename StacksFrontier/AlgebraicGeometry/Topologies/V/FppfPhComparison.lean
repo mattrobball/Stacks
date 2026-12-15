@@ -49,13 +49,15 @@ subtype of the original index type, which lives in `v`.
 * [Stacks Project, Tag 0DBG](https://stacks.math.columbia.edu/tag/0DBG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The input to Stacks 0DBT supplied by Stacks 0CP0: an fppf covering of a quasi-compact and
 quasi-separated scheme, indexed by a finite type, is dominated by a finite surjective
@@ -65,12 +67,12 @@ morphism `g : S' ⟶ S` which factors through members of the covering on a Zaris
 Stacks 0CP0 proves this without the finiteness assumption on the index type and with `g` in
 addition of finite presentation, so this predicate follows from it. -/
 def FppfHasFiniteDomination : Prop :=
-  ∀ (I : Type v) (_ : Finite I) (S : Scheme.{u}) (_ : CompactSpace S)
-    (_ : QuasiSeparatedSpace S) (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ S),
-      Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage S →
-        ∃ (S' : Scheme.{u}) (g : S' ⟶ S), IsFinite g ∧ Surjective g ∧
-          ∃ (J : Type u) (U : J → Scheme.{u}) (j : ∀ a, U a ⟶ S'),
-            Presieve.ofArrows U j ∈ Scheme.zariskiPrecoverage S' ∧
+  ∀ (I : Type v) (_ : Finite I) (S : AlgebraicGeometry.Scheme.{u}) (_ : CompactSpace S)
+    (_ : QuasiSeparatedSpace S) (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ S),
+      Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage S →
+        ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S), AlgebraicGeometry.IsFinite g ∧ AlgebraicGeometry.Surjective g ∧
+          ∃ (J : Type u) (U : J → AlgebraicGeometry.Scheme.{u}) (j : ∀ a, U a ⟶ S'),
+            Presieve.ofArrows U j ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage S' ∧
               ∀ a, ∃ i, ∃ h : U a ⟶ X i, j a ≫ g = h ≫ f i
 
 /-- **Stacks 0DBT**, granted `AlgebraicGeometry.FppfHasFiniteDomination`: an fppf covering of
@@ -85,21 +87,21 @@ affine open cover. The restrictions of `g` to the members of that cover form a s
 covering of `U`, because a finite morphism is proper, and they factor through the original
 family by construction. -/
 theorem isPHCovering_of_mem_fppfPrecoverage (H : FppfHasFiniteDomination.{u, v})
-    {T : Scheme.{u}} {I : Type v} (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage T) :
+    {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage T) :
     IsPHCovering X f := by
   classical
-  have hdata := (Scheme.ofArrows_mem_precoverage_iff
-    (P := @Flat ⊓ @LocallyOfFinitePresentation)).mp hf
+  have hdata := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+    (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mp hf
   rw [isPHCovering_iff]
   refine ⟨fun i ↦ have := (hdata.2 i).2; inferInstance, fun U hU ↦ ?_⟩
-  have : IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
   have hmem : Presieve.ofArrows (fun i ↦ pullback (f i) U.ι)
-      (fun i ↦ pullback.snd (f i) U.ι) ∈ Scheme.fppfPrecoverage U.toScheme :=
+      (fun i ↦ pullback.snd (f i) U.ι) ∈ AlgebraicGeometry.Scheme.fppfPrecoverage U.toScheme :=
     Precoverage.mem_coverings_of_isPullback f hf U.ι (fun i ↦ pullback.snd (f i) U.ι)
       (fun i ↦ pullback.fst (f i) U.ι) fun i ↦ (IsPullback.of_hasPullback (f i) U.ι).flip
-  have hdataE := (Scheme.ofArrows_mem_precoverage_iff
-    (P := @Flat ⊓ @LocallyOfFinitePresentation)).mp hmem
+  have hdataE := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+    (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mp hmem
   have hopen : ∀ i, IsOpen (Set.range (pullback.snd (f i) U.ι)) := by
     intro i
     have := (hdataE.2 i).1
@@ -111,17 +113,17 @@ theorem isPHCovering_of_mem_fppfPrecoverage (H : FppfHasFiniteDomination.{u, v})
         Set.mem_iUnion.mpr (hdataE.1 x)
   have hmemfin : Presieve.ofArrows (fun i : {i : I // i ∈ s} ↦ pullback (f i.val) U.ι)
       (fun i : {i : I // i ∈ s} ↦ pullback.snd (f i.val) U.ι) ∈
-      Scheme.fppfPrecoverage U.toScheme := by
-    refine (Scheme.ofArrows_mem_precoverage_iff
-      (P := @Flat ⊓ @LocallyOfFinitePresentation)).mpr ⟨fun x ↦ ?_, fun i ↦ hdataE.2 i.val⟩
+      AlgebraicGeometry.Scheme.fppfPrecoverage U.toScheme := by
+    refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr ⟨fun x ↦ ?_, fun i ↦ hdataE.2 i.val⟩
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (hs (Set.mem_univ x))
     obtain ⟨his, hx⟩ := Set.mem_iUnion.mp hi
     exact ⟨⟨i, his⟩, hx⟩
   obtain ⟨S', g, hgfin, hgsurj, J, V, j, hV, hfactor⟩ :=
     H {i : I // i ∈ s} inferInstance U.toScheme inferInstance inferInstance _ _ hmemfin
-  have : IsFinite g := hgfin
-  have : IsAffine S' := isAffine_of_isAffineHom g
-  let Z : Scheme.OpenCover S' :=
+  have : AlgebraicGeometry.IsFinite g := hgfin
+  have : AlgebraicGeometry.IsAffine S' := AlgebraicGeometry.isAffine_of_isAffineHom g
+  let Z : AlgebraicGeometry.Scheme.OpenCover S' :=
     { toPreZeroHypercover := ⟨J, V, j⟩
       mem₀ := hV }
   let A := Z.affineRefinement.openCover
@@ -131,7 +133,7 @@ theorem isPHCovering_of_mem_fppfPrecoverage (H : FppfHasFiniteDomination.{u, v})
   refine ⟨⟨W.I₀, W.X, fun a ↦ W.f a ≫ g⟩, ?_, ?_⟩
   · exact StandardPHCovering.of_presentation _
       (hX := fun a ↦ by
-        change IsAffine (Spec (Z.affineRefinement.X (A.idx a.val)))
+        change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (Z.affineRefinement.X (A.idx a.val)))
         infer_instance)
       g W.f inferInstance hgsurj (fun _ ↦ inferInstance) W.iUnion_range fun _ ↦ rfl
   · refine ⟨⟨fun a ↦ ((hfactor (toZ.s₀ a)).choose).val,
@@ -144,3 +146,4 @@ theorem isPHCovering_of_mem_fppfPrecoverage (H : FppfHasFiniteDomination.{u, v})
 end AlgebraicGeometry
 
 end
+end Stacks

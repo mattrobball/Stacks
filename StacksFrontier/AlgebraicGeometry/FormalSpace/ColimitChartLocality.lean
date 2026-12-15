@@ -78,20 +78,22 @@ arithmetic.
 * [Stacks Project, Tag 0GVN](https://stacks.math.columbia.edu/tag/0GVN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison morphism of base changes along a morphism of the site. -/
 private noncomputable def cmp {X Z : FppfSheaf B S hS} (ζ : X ⟶ Z) {U U' : BigFppfOver B S hS}
     (c : U' ⟶ U) (ξ : (uliftYoneda.{u + 1}).obj U ⟶ Z.obj) :
-    pullback ((uliftYoneda.{u + 1}).map c ≫ ξ) ζ.hom ⟶ pullback ξ ζ.hom :=
+    Limits.pullback ((uliftYoneda.{u + 1}).map c ≫ ξ) ζ.hom ⟶ Limits.pullback ξ ζ.hom :=
   pullback.lift (pullback.fst _ _ ≫ (uliftYoneda.{u + 1}).map c) (pullback.snd _ _)
     (by rw [Category.assoc, pullback.condition])
 
@@ -127,7 +129,7 @@ private theorem mono_cmp {X Z : FppfSheaf B S hS} (ζ : X ⟶ Z) {U U' : BigFppf
 object.** -/
 theorem isEtaleULift_pullback_fst_of_affine
     {X Z : FppfSheaf B S hS} (ζ : X ⟶ Z)
-    (haff : ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    (haff : ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
       ∀ θ : (uliftYoneda.{u + 1}).obj T ⟶ Z.obj,
         Space.IsEtaleULift.{u + 1} B S hS (pullback.fst θ ζ.hom))
     (U : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj U ⟶ Z.obj) :
@@ -149,7 +151,7 @@ theorem isEtaleULift_pullback_fst_of_affine
     have hx : (BigFppfOver.toScheme B S hS).map (ka a) x ∈
         Set.range ((BigFppfOver.toScheme B S hS).map (ka a)) := ⟨x, rfl⟩
     rw [hkarange a] at hx
-    rw [Functor.map_comp, Scheme.Hom.comp_apply]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hx
   choose la hla _ using fun a : I ↦ BigFppfOver.existsUnique_lift_of_isOpenImmersion
     (ga a) (hgaoi a) (ka a ≫ gV) (hsub a)
@@ -183,7 +185,7 @@ theorem isEtaleULift_pullback_fst_of_affine
       _ = ((uliftYoneda.{u + 1}).map (ka a) ≫ φ ≫ pullback.snd ξ ζ.hom) ≫ ζ.hom := by
           rw [Category.assoc, Category.assoc, Category.assoc, pullback.condition]
   set χ : (uliftYoneda.{u + 1}).obj (Va a) ⟶
-      pullback ((uliftYoneda.{u + 1}).map (ga a) ≫ ξ) ζ.hom :=
+      Limits.pullback ((uliftYoneda.{u + 1}).map (ga a) ≫ ξ) ζ.hom :=
     pullback.lift _ _ hcond with hχdef
   have hχfst : χ ≫ pullback.fst ((uliftYoneda.{u + 1}).map (ga a) ≫ ξ) ζ.hom
       = (uliftYoneda.{u + 1}).map (la a) := pullback.lift_fst _ _ _
@@ -205,16 +207,16 @@ theorem isEtaleULift_pullback_fst_of_affine
       ((Space.relative_etale_uliftYoneda_map_iff B S hS (ka a)).mpr inferInstance) hφ
   have hχet : (Space.etaleOnSite B S hS).relative (uliftYoneda.{u + 1}) χ := by
     have _ : Mono (cmp B S hS ζ (ga a) ξ) := mono_cmp B S hS ζ (ga a) ξ hmonoga
-    exact MorphismProperty.relative_of_comp_mono (uliftYoneda.{u + 1}) _ _
+    exact CategoryTheory.MorphismProperty.relative_of_comp_mono (uliftYoneda.{u + 1}) _ _
       (cmp B S hS ζ (ga a) ξ) (hcmp ▸ hrestr)
   -- the affine case gives that `V a ⟶ U a` is étale
   have hlaet : (Space.etaleOnSite B S hS).relative (uliftYoneda.{u + 1})
       ((uliftYoneda.{u + 1}).map (la a)) := by
     have h := haff (Ua a) (hUaaff a) ((uliftYoneda.{u + 1}).map (ga a) ≫ ξ) (Va a) χ hχet
     rwa [hχfst] at h
-  have hlaetale : Etale ((BigFppfOver.toScheme B S hS).map (la a)) :=
+  have hlaetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (la a)) :=
     (Space.relative_etale_uliftYoneda_map_iff B S hS (la a)).mp hlaet
-  have hcomp : Etale ((BigFppfOver.toScheme B S hS).map (ka a ≫ gV)) := by
+  have hcomp : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (ka a ≫ gV)) := by
     rw [hla a |>.symm, Functor.map_comp]
     exact inferInstance
   rw [← hgV, ← Functor.map_comp]
@@ -234,7 +236,7 @@ theorem isAlgebraicSpaceULift_and_isEtaleULift_pullback_of_stageSquare {Λ : Typ
     {T : BigFppfOver B S hS} (θ : (uliftYoneda.{u + 1}).obj T ⟶ Z.obj)
     (hfac : ∃ (i : Λ) (θ' : (uliftYoneda.{u + 1}).obj T ⟶ (W i).obj),
       θ = θ' ≫ (ψ i).hom) :
-    Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback θ ζ.hom) ∧
+    Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback θ ζ.hom) ∧
       Space.IsEtaleULift.{u + 1} B S hS (pullback.fst θ ζ.hom) := by
   classical
   obtain ⟨i, θ', hθ⟩ := hfac
@@ -293,3 +295,4 @@ theorem isRepresentableEtale_of_compact_stageSquares {Λ : Type*}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

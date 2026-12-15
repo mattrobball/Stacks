@@ -34,9 +34,10 @@ than arbitrary local rings, is used: it supplies a nonzero element of the maxima
 * [Stacks Project, Tag 0C1V](https://stacks.math.columbia.edu/tag/0C1V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe v
 
@@ -179,3 +180,4 @@ theorem encard_minimalPrimes_wedgeSubring
 end IsLocalRing
 
 end
+end Stacks

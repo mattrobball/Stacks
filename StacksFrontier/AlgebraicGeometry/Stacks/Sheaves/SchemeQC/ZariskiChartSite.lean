@@ -39,15 +39,17 @@ This is the Zariski counterpart, for a scheme, of
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.ZariskiCharts
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AffineSiteBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 include hS in
 /-- `S` lies in the big Zariski site carried by `B`, the two containment predicates being the
@@ -65,7 +67,7 @@ its transport along the comparison with its small model at that universe, with t
 rings raised to it. -/
 noncomputable abbrev zariskiChartLiftedSite :
     RingedSite.{max (u + 1) m, max (u + 1) m, max (u + 1) m} :=
-  haveI := essentiallySmall_lift.{max (u + 1) m, u}
+  haveI := CategoryTheory.essentiallySmall_lift.{max (u + 1) m, u}
     (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))
   (zariskiChartRingedSite B S hS).transport.{max (u + 1) m}
     (equivSmallModel.{max (u + 1) m}
@@ -98,8 +100,8 @@ theorem isFlatCofinal_smallAffineZariski :
 /-- The scheme underlying an object of the lifted chart site: the affine open of `S` it
 corresponds to in the small model. -/
 noncomputable abbrev zariskiChartLiftedToScheme :
-    (zariskiChartLiftedSite.{u, m} B S hS).C ⥤ Scheme.{u} :=
-  haveI := essentiallySmall_lift.{max (u + 1) m, u}
+    (zariskiChartLiftedSite.{u, m} B S hS).C ⥤ AlgebraicGeometry.Scheme.{u} :=
+  haveI := CategoryTheory.essentiallySmall_lift.{max (u + 1) m, u}
     (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))
   (equivSmallModel.{max (u + 1) m}
       (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))).inverse ⋙
@@ -107,7 +109,7 @@ noncomputable abbrev zariskiChartLiftedToScheme :
 
 /-- The schemes underlying the objects of the lifted chart site are affine. -/
 theorem isAffine_zariskiChartLiftedToScheme (y : (zariskiChartLiftedSite.{u, m} B S hS).C) :
-    IsAffine ((zariskiChartLiftedToScheme.{u, m} B S hS).obj y) :=
+    AlgebraicGeometry.IsAffine ((zariskiChartLiftedToScheme.{u, m} B S hS).obj y) :=
   SmallAffineZariski.isAffine_toScheme_obj B.toBigZariskiSite S (zariskiContains B S hS) _
 
 attribute [local instance] AlgebraicGeometry.ZariskiCharts.isAffine_zariskiChartLiftedToScheme
@@ -117,7 +119,7 @@ small affine Zariski site, transported along its small model. -/
 theorem isFlatCofinal_zariskiChartLiftedSite :
     IsFlatCofinal (zariskiChartLiftedToScheme.{u, m} B S hS)
       (zariskiChartLiftedSite.{u, m} B S hS).J :=
-  have := essentiallySmall_lift.{max (u + 1) m, u}
+  have := CategoryTheory.essentiallySmall_lift.{max (u + 1) m, u}
     (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))
   (isFlatCofinal_smallAffineZariski B S hS).inducedTopology
     (equivSmallModel.{max (u + 1) m}
@@ -143,7 +145,7 @@ theorem isCartesianPushforward_zariskiChartLiftedSite_iff
           Stacks.TerminalBaseChange.CommSections.mul_comm) K ↔
       DerivedCategoryB.derivedCategoryB (cartesianSheaves.{max (u + 1) m}
         (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiChartLiftedSite.{u, m} B S hS).O)) K := by
-  have := essentiallySmall_lift.{max (u + 1) m, u}
+  have := CategoryTheory.essentiallySmall_lift.{max (u + 1) m, u}
     (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))
   exact isCartesianPushforward_iff_of_ringTransport.{u, max (u + 1) m}
     (zariskiChartLiftedSite.{u, m} B S hS) (zariskiChartLiftedToScheme.{u, m} B S hS)
@@ -155,3 +157,4 @@ theorem isCartesianPushforward_zariskiChartLiftedSite_iff
         (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))).inverse.map f)) K
 
 end AlgebraicGeometry.ZariskiCharts
+end Stacks

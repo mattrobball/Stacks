@@ -31,8 +31,8 @@ to be proved are explicit; nothing is registered.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -47,7 +47,7 @@ remaining inputs.** Statements (1), (3) and (8) are proved; statement (2) is sup
 `ℓ`-divisibility of `H¹(X, 𝐆_m)` on affine `X`; statements (4), (5) by finiteness in degrees one
 and two; statements (6), (7) by bijectivity in positive degrees. -/
 theorem curveStatements_constantSheaf_of_smoothCurve_of {k : Type u} [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g]
+    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g]
     [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
     {ℓ : ℕ} (hℓk : IsUnit (ℓ : k)) (E : AddCommGrpCat.{max (u + 1) v})
     (hE : Nonempty (E ≃+ ZMod ℓ))

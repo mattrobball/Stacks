@@ -117,15 +117,17 @@ of the two spellings and the crossings are confined to one-line restatements, of
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe y z r m t u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 namespace SmallEtale
@@ -144,7 +146,7 @@ throughout. -/
 theorem exists_affine_ofArrows_over_ringedSite (hF : IsAlgebraicSpace B S hS F)
     {V : (smallEtaleRingedSite B S hS F hF).C} (W : Over V) :
     ∃ (I : Type (u + 1)) (Y : I → Over V) (a : ∀ j, Y j ⟶ W),
-      (∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj
+      (∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS F).obj (Y j).left))) ∧
         Sieve.ofArrows Y a ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) W :=
   exists_affine_ofArrows_over B S hS F V W
@@ -333,8 +335,8 @@ private theorem bijective_liftBaseChange_restrictLinear (hF : IsAlgebraicSpace B
         (((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS F hF).O)).over V)) ⟶ P₂)
     (hP₂ : IsColimit (Cofan.mk P₂ ι₂))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
-    (W : Over V) (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
+    (W : Over V) (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj W.left))) :
     letI := moduleChart B S hS F hF P₂
     letI := moduleAt B S hS F hF P₂ W
@@ -377,7 +379,7 @@ hypothesis provides; only its surjectivity is used, and nothing is assumed of th
 membership in the class.  It is the generators half of the span condition at one object. -/
 theorem globalSectionSpan_eq_top_of_hasSectionBaseChangeOn
     (hN : HasSectionBaseChangeOn B S hS F hF N Q) (W : Over V) (hW : Q W) :
-    N.globalSectionSpan (Over.mkIdTerminal (X := V)) W = ⊤ := by
+    (SheafOfModules.globalSectionSpan (N := N) (Over.mkIdTerminal (X := V)) W) = ⊤ := by
   let := moduleChart B S hS F hF N
   let := moduleAt B S hS F hF N W
   let := algebraAt B S hS F hF W
@@ -431,11 +433,11 @@ theorem globalSectionSpan_eq_top_ker_of_hasSectionBaseChangeOn
     (hP₂ : IsColimit (Cofan.mk P₂ ι₂)) (b₂ : P₂ ⟶ N)
     (hsurj₂ : Function.Surjective (b₂.val.app (op (Over.mk (𝟙 V)))))
     (k : Z ⟶ P₂) (hk : k ≫ b₂ = 0) (hZ : IsLimit (KernelFork.ofι k hk))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
     (W : Over V) (hQW : Q W)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj W.left))) :
-    Z.globalSectionSpan (Over.mkIdTerminal (X := V)) W = ⊤ := by
+    (SheafOfModules.globalSectionSpan (N := Z) (Over.mkIdTerminal (X := V)) W) = ⊤ := by
   let := moduleChart B S hS F hF P₂
   let := moduleChart B S hS F hF N
   let := moduleAt B S hS F hF P₂ W
@@ -466,7 +468,7 @@ theorem globalSectionSpan_eq_top_ker_of_hasSectionBaseChangeOn
       ((SmallEtale.toOver B S hS F).obj W.left), ⊤)
       (restrictLinear B S hS F hF P₂ W ''
         (LinearMap.ker (appLinearChart B S hS F hF b₂) : Set (P₂.val.obj (op (Over.mk (𝟙 V)))))),
-      ∃ ζ ∈ Z.globalSectionSpan (Over.mkIdTerminal (X := V)) W, k.val.app (op W) ζ = q := by
+      ∃ ζ ∈ (SheafOfModules.globalSectionSpan (N := Z) (Over.mkIdTerminal (X := V)) W), k.val.app (op W) ζ = q := by
     intro q hq
     induction hq using Submodule.span_induction with
     | mem q hq =>
@@ -524,12 +526,12 @@ image from the members to the chart, which is `SheafOfModules.JointlyDetectsRang
 `SheafOfModules.surjective_val_app_of_epi_of_jointlyDetectsRange` concludes. -/
 theorem surjective_val_app_mkId_of_epi_of_hasSectionBaseChangeOn
     (hN : HasSectionBaseChangeOn B S hS F hF N Q)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
     {ιv : Type z} {Y₀ : ιv → Over V} (g₀ : ∀ j, Y₀ j ⟶ Over.mk (𝟙 V))
     (hcov₀ : Sieve.ofArrows Y₀ g₀ ∈ ((smallEtaleRingedSite B S hS F hF).J.over V)
       (Over.mk (𝟙 V)))
     (hQfac : ∀ (W : Over V) (j : ιv), (W ⟶ Y₀ j) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj W.left)) → Q W)
     {I₂ : Type y}
     {P₂ : SheafOfModules.{max t u}
@@ -554,7 +556,7 @@ theorem surjective_val_app_mkId_of_epi_of_hasSectionBaseChangeOn
       (fun i => (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (Y i).left))
       (fun i => (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map
         (Over.mkIdTerminal.from (Y i) : Y i ⟶ Over.mk (𝟙 V)).left)) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj (Over.mk (𝟙 V) : Over V).left)) := by
     simpa only [hg] using hfppf
   refine ⟨Fin mm, Y, fun i => Over.mkIdTerminal.from (Y i),
@@ -615,10 +617,10 @@ condition holds at the source.  It then holds at `U` by the locality of the cond
 theorem isLocallySpannedBySections_over_of_forall_affine_of_cover (N : SheafOfModules.{m} R)
     {ιv : Type z} (Y : ιv → Over V) (g : ∀ i, Y i ⟶ T)
     (hcov : Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) T)
-    (h : ∀ (i : ιv) (W : Over V), IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (h : ∀ (i : ιv) (W : Over V), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj W.left)) → (W ⟶ Y i) →
-      N.globalSectionSpan hT W = ⊤) :
-    N.IsLocallySpannedBySections hT := by
+      (SheafOfModules.globalSectionSpan (N := N) hT W) = ⊤) :
+    (SheafOfModules.IsLocallySpannedBySections (N := N) hT) := by
   refine SheafOfModules.isLocallySpannedBySections_of_forall_sieve hT N fun U => ?_
   refine ⟨(Sieve.ofArrows Y g).pullback (hT.from U),
     ((smallEtaleRingedSite B S hS F hF).J.over V).pullback_stable _ hcov,
@@ -640,9 +642,9 @@ a member of the family, which includes the members themselves. -/
 theorem hasLocallySpannedRelations_over_of_cover (M : SheafOfModules.{m} R)
     {ιv : Type z} (Y : ιv → Over V) (g : ∀ i, Y i ⟶ T)
     (hcov : Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) T)
-    (h : M.HasSpannedRelationsOn hT fun W => IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (h : (SheafOfModules.HasSpannedRelationsOn (M := M) hT) fun W => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj W.left)) ∧ ∃ i, Nonempty (W ⟶ Y i)) :
-    M.HasLocallySpannedRelations hT :=
+    (SheafOfModules.HasLocallySpannedRelations (M := M) hT) :=
   SheafOfModules.hasLocallySpannedRelations_of_hasSpannedRelationsOn hT M _
     (fun Z hZ => isLocallySpannedBySections_over_of_forall_affine_of_cover B S hS F hF V hT Z Y g
       hcov fun i W hW a => hZ W ⟨hW, i, ⟨a⟩⟩) h
@@ -672,24 +674,24 @@ would provide, which is what `SheafOfModules.HasSpannedRelationsOn` asks for.
 The covering family enters only through the surjectivity, and the class only has to contain the
 objects with affine underlying scheme factoring through one of its members. -/
 theorem hasSpannedRelationsOn_of_hasSectionBaseChangeOn
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
     {Q : Over V → Prop}
-    (hQaff : ∀ W : Over V, Q W → IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hQaff : ∀ W : Over V, Q W → AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj W.left)))
     {ιv : Type z} {Y : ιv → Over V} (g : ∀ j, Y j ⟶ Over.mk (𝟙 V))
     (hcov : Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) (Over.mk (𝟙 V)))
     (hQfac : ∀ (W : Over V) (j : ιv), (W ⟶ Y j) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj W.left)) → Q W)
     (hM : HasSectionBaseChangeOn B S hS F hF
       (SheafOfModules.uliftForPresentation.{u + 1, u, u, m, u + 1} M) Q) :
-    M.HasSpannedRelationsOn (Over.mkIdTerminal (X := V)) Q := by
+    (SheafOfModules.HasSpannedRelationsOn (M := M) (Over.mkIdTerminal (X := V)) Q) := by
   have _ : HasSheafify ((smallEtaleRingedSite B S hS F hF).J.over V)
       AddCommGrpCat.{max (u + 1) m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat ((smallEtaleRingedSite B S hS F hF).J.over V)
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat ((smallEtaleRingedSite B S hS F hF).J.over V)
   have _ : ((smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
       AddCommGrpCat.{max (u + 1) m} :=
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
+    CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
       ((smallEtaleRingedSite B S hS F hF).J.over V)
   intro I₂ P₂ ι₂ hP₂ b₂ hb₂ Z k hk hZ W hW
   exact globalSectionSpan_eq_top_ker_of_hasSectionBaseChangeOn B S hS F hF hM ι₂ hP₂ b₂
@@ -703,15 +705,15 @@ of objects of the slice with affine underlying scheme admitting a morphism to a 
 family, which contains the members themselves and is the class the locality criterion of
 `AlgebraicGeometry.Space.SmallEtale.hasLocallySpannedRelations_over_of_cover` tests. -/
 theorem hasSpannedRelationsOn_over_of_hasSectionBaseChangeOn
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
     {ιv : Type z} {Y : ιv → Over V} (g : ∀ j, Y j ⟶ Over.mk (𝟙 V))
     (hcov : Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) (Over.mk (𝟙 V)))
     (hM : HasSectionBaseChangeOn B S hS F hF
       (SheafOfModules.uliftForPresentation.{u + 1, u, u, m, u + 1} M)
-      fun W => IsAffine ((BigFppfOver.toScheme B S hS).obj
+      fun W => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj W.left)) ∧ ∃ j, Nonempty (W ⟶ Y j)) :
-    M.HasSpannedRelationsOn (Over.mkIdTerminal (X := V))
-      fun W => IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (SheafOfModules.HasSpannedRelationsOn (M := M) (Over.mkIdTerminal (X := V)))
+      fun W => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj W.left)) ∧ ∃ j, Nonempty (W ⟶ Y j) :=
   hasSpannedRelationsOn_of_hasSectionBaseChangeOn B S hS F hF M hV (fun _ h => h.1) g hcov
     (fun _ j c hW => ⟨hW, j, ⟨c⟩⟩) hM
@@ -723,14 +725,14 @@ passage from the objects with affine underlying scheme over the covering family 
 supplied by
 `AlgebraicGeometry.Space.SmallEtale.hasLocallySpannedRelations_over_of_cover`. -/
 theorem hasLocallySpannedRelations_of_hasSectionBaseChangeOn
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
     {ιv : Type z} {Y : ιv → Over V} (g : ∀ j, Y j ⟶ Over.mk (𝟙 V))
     (hcov : Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) (Over.mk (𝟙 V)))
     (hM : HasSectionBaseChangeOn B S hS F hF
       (SheafOfModules.uliftForPresentation.{u + 1, u, u, m, u + 1} M)
-      fun W => IsAffine ((BigFppfOver.toScheme B S hS).obj
+      fun W => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj W.left)) ∧ ∃ j, Nonempty (W ⟶ Y j)) :
-    M.HasLocallySpannedRelations (Over.mkIdTerminal (X := V)) :=
+    (SheafOfModules.HasLocallySpannedRelations (M := M) (Over.mkIdTerminal (X := V))) :=
   hasLocallySpannedRelations_over_of_cover B S hS F hF V (Over.mkIdTerminal (X := V)) M Y g hcov
     (hasSpannedRelationsOn_over_of_hasSectionBaseChangeOn B S hS F hF M hV g hcov hM)
 
@@ -749,9 +751,9 @@ theorem isLocallySpannedBySections_of_hasSectionBaseChangeOn
     (hcov : Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) (Over.mk (𝟙 V)))
     (hM : HasSectionBaseChangeOn B S hS F hF
       (SheafOfModules.uliftForPresentation.{u + 1, u, u, m, u + 1} M)
-      fun W => IsAffine ((BigFppfOver.toScheme B S hS).obj
+      fun W => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj W.left)) ∧ ∃ j, Nonempty (W ⟶ Y j)) :
-    M.IsLocallySpannedBySections (Over.mkIdTerminal (X := V)) :=
+    (SheafOfModules.IsLocallySpannedBySections (N := M) (Over.mkIdTerminal (X := V))) :=
   isLocallySpannedBySections_over_of_forall_affine_of_cover B S hS F hF V
     (Over.mkIdTerminal (X := V)) M Y g hcov fun j W hW a => by
       refine Submodule.eq_top_iff'.2 fun n => ?_
@@ -766,15 +768,15 @@ assembled from, with quasi-coherence of the module replaced by the base-change c
 objects with affine underlying scheme lying over the members of one covering family of the
 chart. -/
 theorem isLocallySpannedBySections_and_hasLocallySpannedRelations_of_hasSectionBaseChangeOn
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
     {ιv : Type z} {Y : ιv → Over V} (g : ∀ j, Y j ⟶ Over.mk (𝟙 V))
     (hcov : Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) (Over.mk (𝟙 V)))
     (hM : HasSectionBaseChangeOn B S hS F hF
       (SheafOfModules.uliftForPresentation.{u + 1, u, u, m, u + 1} M)
-      fun W => IsAffine ((BigFppfOver.toScheme B S hS).obj
+      fun W => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj W.left)) ∧ ∃ j, Nonempty (W ⟶ Y j)) :
-    M.IsLocallySpannedBySections (Over.mkIdTerminal (X := V)) ∧
-      M.HasLocallySpannedRelations (Over.mkIdTerminal (X := V)) :=
+    (SheafOfModules.IsLocallySpannedBySections (N := M) (Over.mkIdTerminal (X := V))) ∧
+      (SheafOfModules.HasLocallySpannedRelations (M := M) (Over.mkIdTerminal (X := V))) :=
   ⟨isLocallySpannedBySections_of_hasSectionBaseChangeOn B S hS F hF M g hcov hM,
     hasLocallySpannedRelations_of_hasSectionBaseChangeOn B S hS F hF M hV g hcov hM⟩
 
@@ -786,14 +788,14 @@ sections over the chart and the relations between any family of generators gener
 properties has a global presentation
 (`SheafOfModules.HasGlobalPresentation.of_isGeneratedByUnit`). -/
 theorem hasGlobalPresentation_of_hasSectionBaseChangeOn
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
     {ιv : Type z} {Y : ιv → Over V} (g : ∀ j, Y j ⟶ Over.mk (𝟙 V))
     (hcov : Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) (Over.mk (𝟙 V)))
     (hM : HasSectionBaseChangeOn B S hS F hF
       (SheafOfModules.uliftForPresentation.{u + 1, u, u, m, u + 1} M)
-      fun W => IsAffine ((BigFppfOver.toScheme B S hS).obj
+      fun W => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj W.left)) ∧ ∃ j, Nonempty (W ⟶ Y j)) :
-    M.HasGlobalPresentation :=
+    (SheafOfModules.HasGlobalPresentation M) :=
   SheafOfModules.HasGlobalPresentation.of_isGeneratedByUnit
     (SheafOfModules.isGeneratedByUnit_of_isLocallySpannedBySections _
       (isLocallySpannedBySections_of_hasSectionBaseChangeOn B S hS F hF M g hcov hM))
@@ -807,3 +809,4 @@ end SmallEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

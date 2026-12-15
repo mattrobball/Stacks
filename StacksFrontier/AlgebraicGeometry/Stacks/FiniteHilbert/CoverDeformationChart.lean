@@ -41,17 +41,19 @@ the special fibre, and the morphism `f_V : Z_V ⟶ X_V` induced by `f`, and show
 * [Stacks Project, Tag 06D8](https://stacks.math.columbia.edu/tag/06D8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.FiniteHilbert
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.BigFppfSite.hasPullbacks_schemes
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An étale chart of a cover deformation datum.** Take the data of
 `AlgebraicGeometry.Stack.FiniteHilbert.HasCoverDeformations`: a morphism `i : U ⟶ U'` of the big
@@ -74,7 +76,7 @@ theorem exists_etaleChart_of_coverDeformationData {U U' : BigFppfOver B S hS} (i
         (Space.toYonedaId B U'.left.obj U'.left.property X'))
     {Z : BigFppfOver B S hS} (q : Z ⟶ U)
     (f : yoneda.obj (Over.mk q.left : BigFppfOver B U.left.obj U.left.property) ⟶
-      (OverShriek.relocalizeRestrict i.left).obj X')
+      (CategoryTheory.OverShriek.relocalizeRestrict i.left).obj X')
     (hunr : Space.IsUnramified B U.left.obj U.left.property f)
     (hlci : Space.IsLocalCompleteIntersection B U.left.obj U.left.property f)
     {W : BigFppfOver B U'.left.obj U'.left.property}
@@ -84,18 +86,18 @@ theorem exists_etaleChart_of_coverDeformationData {U U' : BigFppfOver B S hS} (i
     (y : yoneda.obj W ⟶ X')
     (hjy : yoneda.map j ≫ y = yonedaEquiv.symm
       (show X'.obj (op ((Over.map i.left).obj (Over.mk q.left))) from
-        yonedaEquiv (F := (OverShriek.relocalizeRestrict i.left).obj X') f))
+        yonedaEquiv (F := (CategoryTheory.OverShriek.relocalizeRestrict i.left).obj X') f))
     (huniv : Space.IsUniversalFirstOrderThickening B U'.left.obj U'.left.property
       (Subfunctor.range (yoneda.map j))
       (ObjectProperty.homMk y : schemeSpace W ⟶ ⟨X', hX'⟩)) :
-    ∃ (ZV WV XV V' : Scheme.{u}) (a : ZV ⟶ (BigFppfOver.toScheme B S hS).obj Z)
+    ∃ (ZV WV XV V' : AlgebraicGeometry.Scheme.{u}) (a : ZV ⟶ (BigFppfOver.toScheme B S hS).obj Z)
       (b : WV ⟶ (BigFppfOver.toScheme B U'.left.obj U'.left.property).obj W) (jV : ZV ⟶ WV)
       (pV : V' ⟶ (BigFppfOver.toScheme B S hS).obj U') (iV : XV ⟶ V')
       (qV : XV ⟶ (BigFppfOver.toScheme B S hS).obj U) (fV : ZV ⟶ XV) (gV : WV ⟶ V'),
-      Etale a ∧ Surjective a ∧ Etale b ∧
+      AlgebraicGeometry.Etale a ∧ AlgebraicGeometry.Surjective a ∧ AlgebraicGeometry.Etale b ∧
       IsPullback jV a b ((BigFppfOver.toScheme B U'.left.obj U'.left.property).map j) ∧
-      Flat pV ∧ IsPullback iV qV pV ((BigFppfOver.toScheme B S hS).map i) ∧
-      FormallyUnramified fV ∧ IsLocalCompleteIntersectionMorphism fV ∧
+      AlgebraicGeometry.Flat pV ∧ IsPullback iV qV pV ((BigFppfOver.toScheme B S hS).map i) ∧
+      AlgebraicGeometry.FormallyUnramified fV ∧ IsLocalCompleteIntersectionMorphism fV ∧
       fV ≫ qV = a ≫ (BigFppfOver.toScheme B S hS).map q ∧
       Stacks.Thickenings.IsUniversalFirstOrderThickening (fV ≫ iV) jV gV ∧
       gV ≫ pV = b ≫ (B.inclusion.map W.hom : _ ⟶ (BigFppfOver.toScheme B S hS).obj U') := by
@@ -105,20 +107,20 @@ theorem exists_etaleChart_of_coverDeformationData {U U' : BigFppfOver B S hS} (i
   have hWV : IsPullback (yoneda.map b₀) (yoneda.map gV₀) y v := by
     rw [show yoneda.map gV₀ = fst from yoneda.map_preimage fst]
     exact hpbW.flip
-  have hbet : Etale ((BigFppfOver.toScheme B U'.left.obj U'.left.property).map b₀) :=
+  have hbet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B U'.left.obj U'.left.property).map b₀) :=
     hvet.2 y fst b₀ hpbW
-  have hbsurj : Surjective ((BigFppfOver.toScheme B U'.left.obj U'.left.property).map b₀) :=
+  have hbsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B U'.left.obj U'.left.property).map b₀) :=
     hvsurj.2 y fst b₀ hpbW
   let a₀ := pullback.snd b₀ j
   let jV₀ := pullback.fst b₀ j
   have hZV : IsPullback jV₀ a₀ b₀ j := IsPullback.of_hasPullback b₀ j
   have := Space.preservesLimitsOfShape_walkingCospan_toScheme B U'.left.obj U'.left.property
   have hZVs := hZV.map (BigFppfOver.toScheme B U'.left.obj U'.left.property)
-  have haet : Etale ((BigFppfOver.toScheme B U'.left.obj U'.left.property).map a₀) :=
-    MorphismProperty.of_isPullback (P := @Etale.{u}) hZVs hbet
-  have hasurj : Surjective ((BigFppfOver.toScheme B U'.left.obj U'.left.property).map a₀) :=
-    MorphismProperty.of_isPullback (P := @Surjective.{u}) hZVs hbsurj
-  have hpflat : Flat (B.inclusion.map V₀.hom) := by
+  have haet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B U'.left.obj U'.left.property).map a₀) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Etale.{u}) hZVs hbet
+  have hasurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B U'.left.obj U'.left.property).map a₀) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective.{u}) hZVs hbsurj
+  have hpflat : AlgebraicGeometry.Flat (B.inclusion.map V₀.hom) := by
     refine hflat V₀ (Over.mk (𝟙 (B.obj U'.left.property))) v (𝟙 _)
       (Over.homMk V₀.hom (by simp)) hvet (Space.presheaf_etale_id _ _ _ _) ?_
     rw [Category.comp_id]
@@ -136,24 +138,24 @@ theorem exists_etaleChart_of_coverDeformationData {U U' : BigFppfOver B S hS} (i
   let ZVU : BigFppfOver B U.left.obj U.left.property := Over.mk (a₀.left ≫ q.left)
   let aU : ZVU ⟶ Over.mk q.left := Over.homMk a₀.left rfl
   let hU : ZVU ⟶ XV₀ := Over.homMk fV₀ (hpbX.lift_snd _ _ hw)
-  let cX : yoneda.obj XV₀ ⟶ (OverShriek.relocalizeRestrict i.left).obj X' :=
-    OverShriek.restrictYonedaHom i.left κ ≫ (OverShriek.relocalizeRestrict i.left).map v
-  let P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let cX : yoneda.obj XV₀ ⟶ (CategoryTheory.OverShriek.relocalizeRestrict i.left).obj X' :=
+    CategoryTheory.OverShriek.restrictYonedaHom i.left κ ≫ (CategoryTheory.OverShriek.relocalizeRestrict i.left).map v
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B U.left.obj U.left.property)
   have hca : P.presheaf (yoneda.map aU) :=
     (Space.presheaf_yoneda_map_etale_iff B _ _ aU).2 haet
   have hcX : P.presheaf cX := by
     have hR : P.RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
-    have hI : IsIso (OverShriek.restrictYonedaHom i.left κ) :=
-      OverShriek.isIso_restrictYonedaHom_of_isPullback i.left κ hpbX
-    have hres := @OverShriek.relative_relocalizeRestrict_map _ _ _ _ i.left P
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have hI : IsIso (CategoryTheory.OverShriek.restrictYonedaHom i.left κ) :=
+      CategoryTheory.OverShriek.isIso_restrictYonedaHom_of_isPullback i.left κ hpbX
+    have hres := @CategoryTheory.OverShriek.relative_relocalizeRestrict_map _ _ _ _ i.left P
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B U'.left.obj U'.left.property)) hR
       (fun s hs =>
         inverseImage_restrictReindexSnd B U.left.obj U'.left.obj U.left.property U'.left.property
-          i.left (@Etale.{u}) s hs) _ _ v hvet
+          i.left (@AlgebraicGeometry.Etale.{u}) s hs) _ _ v hvet
     exact MorphismProperty.RespectsIso.precomp _ _ _ hres
-  let e : (Over.map i.left).obj ZVU ⟶ pullback b₀ j :=
+  let e : (Over.map i.left).obj ZVU ⟶ Limits.pullback b₀ j :=
     Over.homMk (𝟙 _) (by
       rw [Category.id_comp]
       exact ((Over.w a₀).symm.trans (Category.assoc _ _ _).symm :))
@@ -162,7 +164,7 @@ theorem exists_etaleChart_of_coverDeformationData {U U' : BigFppfOver B S hS} (i
   have hef : (Over.map i.left).map hU ≫ κ = e ≫ jV₀ ≫ gV₀ :=
     Over.OverMorphism.ext (by simp [e, hU, κ, fV₀])
   let x : X'.obj (op ((Over.map i.left).obj (Over.mk q.left))) :=
-    yonedaEquiv (F := (OverShriek.relocalizeRestrict i.left).obj X') f
+    yonedaEquiv (F := (CategoryTheory.OverShriek.relocalizeRestrict i.left).obj X') f
   have hjyapp : y.app _ j = x := by
     have := congrArg yonedaEquiv hjy
     rwa [yonedaEquiv_comp, yonedaEquiv_yoneda_map, Equiv.apply_symm_apply] at this
@@ -180,7 +182,7 @@ theorem exists_etaleChart_of_coverDeformationData {U U' : BigFppfOver B S hS} (i
     simp only [← Category.assoc]
     exact hw'.symm
   have hfunr : Unramified (B.inclusion.map fV₀) := hunr _ _ _ _ hU hca hcX hcomm
-  have hfu : FormallyUnramified (B.inclusion.map fV₀) := formallyUnramified_of_unramified _
+  have hfu : AlgebraicGeometry.FormallyUnramified (B.inclusion.map fV₀) := formallyUnramified_of_unramified _
   have hflci : IsLocalCompleteIntersectionMorphism (B.inclusion.map fV₀) :=
     hlci _ _ _ _ hU hca hcX hcomm
   have hUniv :=
@@ -206,3 +208,4 @@ theorem exists_etaleChart_of_coverDeformationData {U U' : BigFppfOver B S hS} (i
 end AlgebraicGeometry.Stack.FiniteHilbert
 
 end
+end Stacks

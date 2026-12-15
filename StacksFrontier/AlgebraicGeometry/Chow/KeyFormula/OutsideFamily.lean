@@ -85,7 +85,7 @@ open Stacks.Divisors
 
 section Coordinate
 
-variable {X : Scheme.{u}} [IsIntegral X] {L : X.Modules}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {L : X.Modules}
 
 /-- **A coordinate read from a local trivialization at `x` is a coordinate at every generization
 of `x`.** The trivializing section is defined at every point of an open neighbourhood of `x`,
@@ -134,7 +134,7 @@ end Coordinate
 
 namespace KeyFormulaSituation
 
-variable {X : Scheme.{u}} [IsIntegral X] {L N : X.Modules}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {L N : X.Modules}
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
   (ℱ : KeyFormulaSituation L N)
@@ -143,11 +143,11 @@ variable {X : Scheme.{u}} [IsIntegral X] {L N : X.Modules}
 prime divisor which is not a member of the family. -/
 theorem component_ne_ofCoheightOne {z : X} (hz : coheight z = 1)
     (hnot : ∀ i, ℱ.componentPoint i ≠ z) (i : ℱ.Index) :
-    ℱ.component i ≠ PrimeDivisor.ofCoheightOne z hz := by
+    ℱ.component i ≠ AlgebraicGeometry.PrimeDivisor.ofCoheightOne z hz := by
   intro hi
   refine hnot i ?_
   change (ℱ.component i).genericPoint = z
-  rw [hi, PrimeDivisor.genericPoint_ofCoheightOne]
+  rw [hi, AlgebraicGeometry.PrimeDivisor.genericPoint_ofCoheightOne]
 
 /-- **The ratio `f` is a unit along a prime divisor outside the family.** At a codimension-one
 point `z` which is not the generic point of a member of the family the section `s` generates
@@ -161,9 +161,9 @@ theorem exists_isUnit_algebraMap_eq_sectionL {z : X} (hz : coheight z = 1)
     ∃ u : X.presheaf.stalk z, IsUnit u ∧
       algebraMap (X.presheaf.stalk z) X.functionField u = a := by
   have := isInvertible_presheaf L
-  have h1 := (ℱ.isCoordinateAt_one_of_notMem (PrimeDivisor.ofCoheightOne z hz)
+  have h1 := (ℱ.isCoordinateAt_one_of_notMem (AlgebraicGeometry.PrimeDivisor.ofCoheightOne z hz)
     (ℱ.component_ne_ofCoheightOne hz hnot)).1
-  rw [PrimeDivisor.genericPoint_ofCoheightOne] at h1
+  rw [AlgebraicGeometry.PrimeDivisor.genericPoint_ofCoheightOne] at h1
   exact exists_isUnit_algebraMap_eq_of_isCoordinateAt_one
     (isTrivializedNear_of_isInvertible L z) h1 ha
 
@@ -175,9 +175,9 @@ theorem exists_isUnit_algebraMap_eq_sectionN {z : X} (hz : coheight z = 1)
     ∃ v : X.presheaf.stalk z, IsUnit v ∧
       algebraMap (X.presheaf.stalk z) X.functionField v = b := by
   have := isInvertible_presheaf N
-  have h1 := (ℱ.isCoordinateAt_one_of_notMem (PrimeDivisor.ofCoheightOne z hz)
+  have h1 := (ℱ.isCoordinateAt_one_of_notMem (AlgebraicGeometry.PrimeDivisor.ofCoheightOne z hz)
     (ℱ.component_ne_ofCoheightOne hz hnot)).2
-  rw [PrimeDivisor.genericPoint_ofCoheightOne] at h1
+  rw [AlgebraicGeometry.PrimeDivisor.genericPoint_ofCoheightOne] at h1
   exact exists_isUnit_algebraMap_eq_of_isCoordinateAt_one
     (isTrivializedNear_of_isInvertible N z) h1 hb
 
@@ -236,7 +236,7 @@ end Algebraic
 
 section Bridge
 
-variable {X : Scheme.{u}} [IsIntegral X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
 
 /-- The function field of an integral scheme as the fraction field of the local ring at a point:
 both are localizations of that local ring at its nonzerodivisors. -/
@@ -303,7 +303,7 @@ end Bridge
 
 namespace KeyFormulaSituation
 
-variable {X : Scheme.{u}} [IsIntegral X] {L N : X.Modules}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {L N : X.Modules}
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
   (ℱ : KeyFormulaSituation L N)
@@ -355,7 +355,7 @@ theorem componentHeightOnePrime_injective {x : X} :
   have h : ℱ.componentPoint i.val = ℱ.componentPoint j.val := by
     rw [← ℱ.pointOfHeightOnePrime_componentHeightOnePrime i,
       ← ℱ.pointOfHeightOnePrime_componentHeightOnePrime j, hij]
-  exact Subtype.ext (ℱ.component_injective (PrimeDivisor.genericPoint_injective h))
+  exact Subtype.ext (ℱ.component_injective (AlgebraicGeometry.PrimeDivisor.genericPoint_injective h))
 
 /-- **The reciprocity sum of Stacks 0EAX at a codimension-two point is carried by the family.**
 Only the height-one primes of `𝒪_{X, x}` cut out by the members `Z_i` of the family through `x`

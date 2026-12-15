@@ -21,13 +21,15 @@ This module extends `StacksFrontier.CategoryTheory.Triangulated.RightAdjointCopr
   the direct sum of a family against which the images of the shifts of `E` are compact.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
 
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   [Preadditive C] [Preadditive D] [HasZeroObject C] [HasZeroObject D]
@@ -44,7 +46,7 @@ weak generator of the target of `R`, and let `family` be a family in the source 
 the compactness map of `L A` against `∐ family` is bijective for every shift `A` of `E`. Then `R`
 preserves the direct sum of `family`. -/
 theorem preservesColimit_discrete_of_bijective_cofanMap (adj : L ⊣ R) (E : D)
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator)
+    (hE : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)))
     (hcompact : IsCompactObject.{w} E) {I : Type w} [DecidableEq I] (family : I → C)
     (hmap : ∀ A : D, (ObjectProperty.singleton E).shiftClosure ℤ A →
       Function.Bijective (cofanMap (L.obj A) (Limits.Sigma.ι family))) :
@@ -96,3 +98,4 @@ theorem preservesColimit_discrete_of_bijective_cofanMap (adj : L ⊣ R) (E : D)
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

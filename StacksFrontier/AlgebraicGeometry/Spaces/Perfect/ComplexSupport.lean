@@ -29,9 +29,9 @@ of the coefficient complexes.
 * [Stacks Project, Tag 03EL](https://stacks.math.columbia.edu/tag/03EL)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.additive_moduleSheafFiber
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_moduleSheafFiber
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -69,27 +69,27 @@ end Stacks
 namespace AlgebraicGeometry.Space
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] smallEtaleRingedSite_essentiallySmall
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_essentiallySmall
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- **A complex whose terms are supported on `T` has its cohomology supported on `T`.**  At a
 geometric point over a point outside `T` the stalks of the terms vanish, and the stalk functor is
 exact. -/
-theorem cohomologySupportedOn_Q_obj_of_supportOfSheaf_X_subset
-    (G : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ) (T : Set (points B S hS X.obj))
-    (hG : ∀ q : ℤ, supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj (G.X q)) ⊆ T) :
-    CohomologySupportedOn.{u, u} B S hS X.obj X.property T (DerivedCategory.Q.obj G) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.cohomologySupportedOn_Q_obj_of_supportOfSheaf_X_subset
+    (G : CochainComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) ℤ) (T : Set (Stacks.AlgebraicGeometry.Space.points B S hS X.obj))
+    (hG : ∀ q : ℤ, Stacks.AlgebraicGeometry.Space.supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj (G.X q)) ⊆ T) :
+    Stacks.AlgebraicGeometry.Space.CohomologySupportedOn.{u, u} B S hS X.obj X.property T (DerivedCategory.Q.obj G) := by
   intro i x hx
   by_contra hxT
-  refine (notMem_supportOfSheaf_iff_forall_isZero_sheafFiber B S hS X.obj X.property _ x).2
+  refine (Stacks.AlgebraicGeometry.Space.notMem_supportOfSheaf_iff_forall_isZero_sheafFiber B S hS X.obj X.property _ x).2
     (fun p hp => ?_) hx
-  let Φ := moduleSheafFiber B S hS X p
+  let Φ := Stacks.AlgebraicGeometry.Space.moduleSheafFiber B S hS X p
   refine IsZero.of_iso ?_ (Φ.mapIso ((DerivedCategory.homologyFunctorFactors _ i).app G) ≪≫
     ((G.sc i).mapHomologyIso Φ).symm)
   exact ShortComplex.isZero_homology_of_isZero_X₂ _
-    (isZero_moduleSheafFiber_of_notMem B S hS X (G.X i) x (fun h => hxT (hG i h)) p hp)
+    (Stacks.AlgebraicGeometry.Space.isZero_moduleSheafFiber_of_notMem B S hS X (G.X i) x (fun h => hxT (hG i h)) p hp)
 
 end AlgebraicGeometry.Space
 

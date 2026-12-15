@@ -94,7 +94,7 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 the counit returns the morphism it is adjoint to. -/
 @[reassoc]
 theorem internalHomStrength_uncurry {M : C} {H : C ⥤ C} (a : tensorRight M ⊣ H) (K L : C) :
-    internalHomStrength a K L ▷ M ≫ a.counit.app (K ⊗ L) =
+    CategoryTheory.MonoidalCategory.internalHomStrength a K L ▷ M ≫ a.counit.app (K ⊗ L) =
       (α_ K (H.obj L) M).hom ≫ K ◁ a.counit.app L :=
   (a.homEquiv (K ⊗ H.obj L) (K ⊗ L)).symm_apply_apply _
 
@@ -152,17 +152,17 @@ strength of `B`. -/
 def homTensorStrengthComp {A B : C} {HA HB : C ⥤ C}
     (aA : tensorRight A ⊣ HA) (aB : tensorRight B ⊣ HB) (A' B' : C) :
     HA.obj A' ⊗ HB.obj B' ⟶ HA.obj (HB.obj (A' ⊗ B')) :=
-  (β_ (HA.obj A') (HB.obj B')).hom ≫ internalHomStrength aA (HB.obj B') A' ≫
-    HA.map ((β_ (HB.obj B') A').hom ≫ internalHomStrength aB A' B')
+  (β_ (HA.obj A') (HB.obj B')).hom ≫ CategoryTheory.MonoidalCategory.internalHomStrength aA (HB.obj B') A' ≫
+    HA.map ((β_ (HB.obj B') A').hom ≫ CategoryTheory.MonoidalCategory.internalHomStrength aB A' B')
 
 /-- The composite of the two strengths is invertible when `A` and `B` are dualizable. -/
 theorem isIso_homTensorStrengthComp {A B DA DB : C} [ExactPairing A DA] [ExactPairing B DB]
     {HA HB : C ⥤ C} (aA : tensorRight A ⊣ HA) (aB : tensorRight B ⊣ HB) (A' B' : C) :
     IsIso (homTensorStrengthComp aA aB A' B') := by
-  have : IsIso (internalHomStrength aA (HB.obj B') A') :=
-    isIso_internalHomStrength_of_source_dual (N := DA) aA _ _
-  have : IsIso (internalHomStrength aB A' B') :=
-    isIso_internalHomStrength_of_source_dual (N := DB) aB _ _
+  have : IsIso (CategoryTheory.MonoidalCategory.internalHomStrength aA (HB.obj B') A') :=
+    CategoryTheory.MonoidalCategory.isIso_internalHomStrength_of_source_dual (N := DA) aA _ _
+  have : IsIso (CategoryTheory.MonoidalCategory.internalHomStrength aB A' B') :=
+    CategoryTheory.MonoidalCategory.isIso_internalHomStrength_of_source_dual (N := DB) aB _ _
   rw [homTensorStrengthComp]
   infer_instance
 
@@ -173,13 +173,13 @@ theorem homTensorStrengthComp_uncurry {A B : C} {HA HB : C ⥤ C}
       (β_ (HA.obj A') (HB.obj B')).hom ▷ A ≫
         (α_ (HB.obj B') (HA.obj A') A).hom ≫
           HB.obj B' ◁ aA.counit.app A' ≫
-            (β_ (HB.obj B') A').hom ≫ internalHomStrength aB A' B' := by
+            (β_ (HB.obj B') A').hom ≫ CategoryTheory.MonoidalCategory.internalHomStrength aB A' B' := by
   change (aA.homEquiv (HA.obj A' ⊗ HB.obj B') (HB.obj (A' ⊗ B'))).symm
-      ((β_ (HA.obj A') (HB.obj B')).hom ≫ internalHomStrength aA (HB.obj B') A' ≫
-        HA.map ((β_ (HB.obj B') A').hom ≫ internalHomStrength aB A' B')) = _
+      ((β_ (HA.obj A') (HB.obj B')).hom ≫ CategoryTheory.MonoidalCategory.internalHomStrength aA (HB.obj B') A' ≫
+        HA.map ((β_ (HB.obj B') A').hom ≫ CategoryTheory.MonoidalCategory.internalHomStrength aB A' B')) = _
   rw [aA.homEquiv_naturality_left_symm, aA.homEquiv_naturality_right_symm,
     show (aA.homEquiv (HB.obj B' ⊗ HA.obj A') (HB.obj B' ⊗ A')).symm
-          (internalHomStrength aA (HB.obj B') A') =
+          (CategoryTheory.MonoidalCategory.internalHomStrength aA (HB.obj B') A') =
         (α_ (HB.obj B') (HA.obj A') A).hom ≫ HB.obj B' ◁ aA.counit.app A' from
       internalHomStrength_uncurry aA _ _]
   simp only [Category.assoc]

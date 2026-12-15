@@ -115,25 +115,27 @@ replacement nor the twist, and the common affine open neighbourhood it produces 
 * [Stacks Project, Tag 07RL](https://stacks.math.columbia.edu/tag/07RL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentDatum
 
 /-- Finitely many points of `V` over one point of `Y` lie over a common affine open of `X`, when
 `f : X ⟶ Y` is affine. -/
 private theorem exists_isAffineOpen_forall_mem_preimage
-    {X Y V : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f] (g : V ⟶ X)
+    {X Y V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f] (g : V ⟶ X)
     {n : ℕ} (y : Y) (v : Fin (n + 1) → V) (hv : ∀ i, (g ≫ f) (v i) = y) :
-    ∃ B : X.Opens, IsAffineOpen B ∧ ∀ i, v i ∈ g ⁻¹ᵁ B := by
+    ∃ B : X.Opens, AlgebraicGeometry.IsAffineOpen B ∧ ∀ i, v i ∈ g ⁻¹ᵁ B := by
   obtain ⟨Y₀, hY₀, hyY₀, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := Y) (x := y) (U := ⊤) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := Y) (x := y) (U := ⊤) trivial
   refine ⟨f ⁻¹ᵁ Y₀, hY₀.preimage f, fun i => ?_⟩
   have h : (g ≫ f) (v i) ∈ Y₀ := by rw [hv i]; exact hyY₀
   simpa using h
@@ -141,10 +143,10 @@ private theorem exists_isAffineOpen_forall_mem_preimage
 /-- Points of an open `T` of `V` that lie in an affine open of the scheme `T` lie in an affine open
 of `V`. -/
 private theorem exists_isAffineOpen_forall_mem_of_restrict
-    {V : Scheme.{u}} (T : V.Opens) {n : ℕ} (v : Fin (n + 1) → V) (hv : ∀ i, v i ∈ T)
-    (h : ∃ W : T.toScheme.Opens, IsAffineOpen W ∧
+    {V : AlgebraicGeometry.Scheme.{u}} (T : V.Opens) {n : ℕ} (v : Fin (n + 1) → V) (hv : ∀ i, v i ∈ T)
+    (h : ∃ W : T.toScheme.Opens, AlgebraicGeometry.IsAffineOpen W ∧
       Set.range (fun i => (⟨v i, hv i⟩ : T.toScheme)) ⊆ (W : Set T.toScheme)) :
-    ∃ U : V.Opens, IsAffineOpen U ∧ ∀ i, v i ∈ U := by
+    ∃ U : V.Opens, AlgebraicGeometry.IsAffineOpen U ∧ ∀ i, v i ∈ U := by
   obtain ⟨W, hW, hEW⟩ := h
   exact ⟨T.ι ''ᵁ W, hW.image_of_isOpenImmersion _,
     fun i => ⟨⟨v i, hv i⟩, hEW (Set.mem_range_self i), rfl⟩⟩
@@ -153,11 +155,11 @@ private theorem exists_isAffineOpen_forall_mem_of_restrict
 neighbourhood, when `V` carries an invertible `𝒪_V`-module ample relative to `g : V ⟶ X` and
 `f : X ⟶ Y` is affine. -/
 private theorem exists_isAffineOpen_forall_mem_of_isRelativelyAmple
-    {X Y V : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f] (g : V ⟶ X) (L : V.Modules)
+    {X Y V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f] (g : V ⟶ X) (L : V.Modules)
     [Stacks.Ample.IsInvertibleModule V L]
     (hL : Stacks.RelativeAmple.IsRelativelyAmple g L)
     {n : ℕ} (y : Y) (v : Fin (n + 1) → V) (hv : ∀ i, (g ≫ f) (v i) = y) :
-    ∃ U : V.Opens, IsAffineOpen U ∧ ∀ i, v i ∈ U := by
+    ∃ U : V.Opens, AlgebraicGeometry.IsAffineOpen U ∧ ∀ i, v i ∈ U := by
   obtain ⟨B, hB, hvB⟩ := exists_isAffineOpen_forall_mem_preimage f g y v hv
   exact exists_isAffineOpen_forall_mem_of_restrict _ v hvB
     (Stacks.AmpleAffineAvoidance.exists_affineOpen_containing_finite_of_ample _
@@ -170,7 +172,7 @@ free morphism. A descent datum on `V/X/Y` whose scheme `V` carries an ample inve
 @[stacks 0CCJ "condition (3), an ample invertible sheaf on V",
   sga "1 VIII 7.6" "special case",
   sga "1 VIII 7.7" "special case"]
-theorem isEffective_of_isAmple {X Y : Scheme.{u}} {f : X ⟶ Y} [Surjective f]
+theorem isEffective_of_isAmple {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} [AlgebraicGeometry.Surjective f]
     [IsFiniteLocallyFree f] (D : DescentDatum f) (L : D.over.left.Modules)
     [Stacks.Ample.IsInvertibleModule D.over.left L]
     (hL : Stacks.Ample.IsAmple D.over.left L) :
@@ -189,7 +191,7 @@ ample relative to `V ⟶ X` is effective. -/
   sga "1 VIII 7.7" "more general",
   sga "1 VIII 7.8" "partial",
   sga "1 XI 4.6" "partial"]
-theorem isEffective_of_isRelativelyAmple {X Y : Scheme.{u}} {f : X ⟶ Y} [Surjective f]
+theorem isEffective_of_isRelativelyAmple {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} [AlgebraicGeometry.Surjective f]
     [IsFiniteLocallyFree f] (D : DescentDatum f) (L : D.over.left.Modules)
     [Stacks.Ample.IsInvertibleModule D.over.left L]
     (hL : Stacks.RelativeAmple.IsRelativelyAmple D.over.hom L) :
@@ -204,7 +206,7 @@ effective. -/
   sga "1 VIII 7.6",
   sga "1 VIII 7.7" "Effectivity clause",
   sga "1 XI 4.6" "partial"]
-theorem isEffective_of_isQuasiProjective {X Y : Scheme.{u}} {f : X ⟶ Y} [Surjective f]
+theorem isEffective_of_isQuasiProjective {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} [AlgebraicGeometry.Surjective f]
     [IsFiniteLocallyFree f] (D : DescentDatum f) (hV : IsQuasiProjective D.over.hom) :
     DescentData.IsEffective D := by
   obtain ⟨-, L, hL, hrel⟩ :=
@@ -219,7 +221,7 @@ H-projective over `X` is effective. -/
   sga "1 VIII 7.6" "special case",
   sga "1 VIII 7.7" "special case",
   sga "1 XI 4.6" "partial"]
-theorem isEffective_of_isProjectiveMorphism {X Y : Scheme.{u}} {f : X ⟶ Y} [Surjective f]
+theorem isEffective_of_isProjectiveMorphism {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} [AlgebraicGeometry.Surjective f]
     [IsFiniteLocallyFree f] (D : DescentDatum f) (hV : IsProjectiveMorphism D.over.hom) :
     DescentData.IsEffective D :=
   isEffective_of_isQuasiProjective D hV.isQuasiProjective
@@ -228,22 +230,22 @@ theorem isEffective_of_isProjectiveMorphism {X Y : Scheme.{u}} {f : X ⟶ Y} [Su
 over `X` that lie over an affine open `B` of `X` have a common affine open neighbourhood: over
 `B` the spectrum is a `Proj`, so part (4) of Stacks Tag 01ZY applies to the restriction. -/
 private theorem exists_isAffineOpen_forall_mem_of_isImmersion_relativeProj
-    {X V : Scheme.{u}} {A : Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra X}
+    {X V : AlgebraicGeometry.Scheme.{u}} {A : Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra X}
     (P : Stacks.AlgebraicGeometry.RelativeProj.RelativeProjData A) (g : V ⟶ X)
-    (i : V ⟶ P.scheme) [IsImmersion i] (hover : i ≫ P.toBase = g) (B : X.Opens)
-    (hB : IsAffineOpen B) {n : ℕ} (v : Fin (n + 1) → V) (hv : ∀ k, v k ∈ g ⁻¹ᵁ B) :
-    ∃ U : V.Opens, IsAffineOpen U ∧ ∀ k, v k ∈ U := by
+    (i : V ⟶ P.scheme) [AlgebraicGeometry.IsImmersion i] (hover : i ≫ P.toBase = g) (B : X.Opens)
+    (hB : AlgebraicGeometry.IsAffineOpen B) {n : ℕ} (v : Fin (n + 1) → V) (hv : ∀ k, v k ∈ g ⁻¹ᵁ B) :
+    ∃ U : V.Opens, AlgebraicGeometry.IsAffineOpen U ∧ ∀ k, v k ∈ U := by
   have hsq := P.chart_isPullback B hB
   have hbase : ((g ⁻¹ᵁ B).ι ≫ i) ≫ P.toBase =
       g.resLE B (g ⁻¹ᵁ B) le_rfl ≫ B.ι := by
     rw [Category.assoc, hover]
-    exact (Scheme.Hom.resLE_comp_ι g (e := le_rfl)).symm
+    exact (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι g (e := le_rfl)).symm
   obtain ⟨j, hjchart⟩ : ∃ j, j ≫ P.chart B hB = (g ⁻¹ᵁ B).ι ≫ i :=
     ⟨hsq.lift _ _ hbase, hsq.lift_fst _ _ hbase⟩
-  have : IsOpenImmersion (P.chart B hB) :=
-    MorphismProperty.of_isPullback (P := @IsOpenImmersion) hsq.flip inferInstance
-  have : IsImmersion (j ≫ P.chart B hB) := by rw [hjchart]; infer_instance
-  have : IsImmersion j := IsImmersion.of_comp j (P.chart B hB)
+  have : AlgebraicGeometry.IsOpenImmersion (P.chart B hB) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion) hsq.flip inferInstance
+  have : AlgebraicGeometry.IsImmersion (j ≫ P.chart B hB) := by rw [hjchart]; infer_instance
+  have : AlgebraicGeometry.IsImmersion j := AlgebraicGeometry.IsImmersion.of_comp j (P.chart B hB)
   exact exists_isAffineOpen_forall_mem_of_restrict _ v hv
     (Stacks.AmpleCluster.exists_affineOpen_containing_finite_of_immersion_proj (A.grading B) j
       (Set.finite_range fun k => (⟨v k, hv k⟩ : (g ⁻¹ᵁ B).toScheme)))
@@ -253,9 +255,9 @@ neighbourhood, when `g : V ⟶ X` is projective and `f : X ⟶ Y` is affine: the
 of `V` into the projective bundle `𝐏(ℰ)` is an immersion into a relative homogeneous spectrum,
 and the affine open of `X` is the preimage of one of `Y`. -/
 private theorem exists_isAffineOpen_forall_mem_of_isProjective
-    {X Y V : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f] (g : V ⟶ X) (hg : IsProjective g)
+    {X Y V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f] (g : V ⟶ X) (hg : IsProjective g)
     {n : ℕ} (y : Y) (v : Fin (n + 1) → V) (hv : ∀ i, (g ≫ f) (v i) = y) :
-    ∃ U : V.Opens, IsAffineOpen U ∧ ∀ i, v i ∈ U := by
+    ∃ U : V.Opens, AlgebraicGeometry.IsAffineOpen U ∧ ∀ i, v i ∈ U := by
   obtain ⟨E, -, -, hqc, i, hi, hover⟩ := hg
   have := hi
   obtain ⟨B, hB, hvB⟩ := exists_isAffineOpen_forall_mem_preimage f g y v hv
@@ -270,7 +272,7 @@ quasi-coherent `𝒪_X`-module of finite type — is effective. -/
   sga "1 VIII 7.6" "special case",
   sga "1 VIII 7.7" "special case",
   sga "1 XI 4.6" "partial"]
-theorem isEffective_of_isProjective {X Y : Scheme.{u}} {f : X ⟶ Y} [Surjective f]
+theorem isEffective_of_isProjective {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} [AlgebraicGeometry.Surjective f]
     [IsFiniteLocallyFree f] (D : DescentDatum f) (hV : IsProjective D.over.hom) :
     DescentData.IsEffective D :=
   isEffective_of_forall_exists_isAffineOpen D fun _ y v hv =>
@@ -280,11 +282,11 @@ theorem isEffective_of_isProjective {X Y : Scheme.{u}} {f : X ⟶ Y} [Surjective
 neighbourhood, when `V` carries an invertible `𝒪_V`-module very ample relative to `g : V ⟶ X`
 and `f : X ⟶ Y` is affine: the affine open of `X` is the preimage of one of `Y`. -/
 private theorem exists_isAffineOpen_forall_mem_of_isRelativelyVeryAmple
-    {X Y V : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f] (g : V ⟶ X) (L : V.Modules)
+    {X Y V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f] (g : V ⟶ X) (L : V.Modules)
     [Stacks.Ample.IsInvertibleModule V L]
     (hL : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple g L)
     {n : ℕ} (y : Y) (v : Fin (n + 1) → V) (hv : ∀ i, (g ≫ f) (v i) = y) :
-    ∃ U : V.Opens, IsAffineOpen U ∧ ∀ i, v i ∈ U := by
+    ∃ U : V.Opens, AlgebraicGeometry.IsAffineOpen U ∧ ∀ i, v i ∈ U := by
   obtain ⟨E, hE, i, hi, hover, -⟩ := hL
   have := hE
   have := hi
@@ -301,7 +303,7 @@ very ample relative to `V ⟶ X` is effective. -/
   sga "1 VIII 7.6" "special case",
   sga "1 VIII 7.7" "special case",
   sga "1 VIII 7.8" "partial"]
-theorem isEffective_of_isRelativelyVeryAmple {X Y : Scheme.{u}} {f : X ⟶ Y} [Surjective f]
+theorem isEffective_of_isRelativelyVeryAmple {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} [AlgebraicGeometry.Surjective f]
     [IsFiniteLocallyFree f] (D : DescentDatum f) (L : D.over.left.Modules)
     [Stacks.Ample.IsInvertibleModule D.over.left L]
     (hL : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple D.over.hom L) :
@@ -314,3 +316,4 @@ end DescentDatum
 end AlgebraicGeometry
 
 end
+end Stacks

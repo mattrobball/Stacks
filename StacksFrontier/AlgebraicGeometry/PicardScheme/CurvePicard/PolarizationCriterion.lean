@@ -30,11 +30,11 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 _)
   [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k]
 
@@ -69,7 +69,7 @@ theorem pointConst_mul (y₁ y₂ : power (curveOver B hX hk f) 0 ⟶ (jacobianG
 variable {L : SheafOfModules.{u}
     (structureSheafRing (jacobianGrp B hX hk f σ hσ).X.left.toRingedSpace)}
   {hL : Stacks.SheafOfModules.IsInvertible (jacobianGrp B hX hk f σ hσ).X.left.presheaf
-    (jacobianGrp B hX hk f σ hσ).X.left.ringCatIsSheaf L}
+    (AlgebraicGeometry.Scheme.ringCatIsSheaf (jacobianGrp B hX hk f σ hσ).X.left) L}
 
 /-- The pullback of `L` along a constant map `C^1 ⟶ J` is trivial. -/
 theorem classQ_pointConst (y : power (curveOver B hX hk f) 0 ⟶ (jacobianGrp B hX hk f σ hσ).X) :
@@ -133,7 +133,7 @@ theorem eq_of_classifyingMap_eq_powerObj_zero {z z' : picardAt B hX hk f (powerO
 
 omit [IsAlgClosed k] in
 /-- The classifying maps of equal degree-zero classes agree. -/
-theorem classifyingMap_congr {T : BigFppfOver B (Spec (.of k)) hk} {z z' : picardAt B hX hk f T}
+theorem classifyingMap_congr {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} {z z' : picardAt B hX hk f T}
     (e : z = z') (hz : HasDegreeZero B hX hk f σ hσ T z) :
     classifyingMap B hX hk f σ hσ T z hz =
       classifyingMap B hX hk f σ hσ T z' (e ▸ hz) := by
@@ -217,18 +217,18 @@ variable (φ : X ⟶ X) (w : φ ≫ B.inclusion.map f = B.inclusion.map f)
 `L` on `J`, and a set `S ⊆ J(k)` with `S - S = J(k)` such that for `x ∈ S`,
 `(aj - x)^* L = z_x + g[c₀]` with `z_x` of degree zero and classifying map `x`. -/
 theorem fixedPointIntersection_eq_of_translates (hdim : topologicalKrullDim X ≤ 1)
-    (hg : 0 < genus (B.inclusion.map f))
+    (hg : 0 < AlgebraicGeometry.genus (B.inclusion.map f))
     (S : Set (power (curveOver B hX hk f) 0 ⟶ (jacobianGrp B hX hk f σ hσ).X))
     (hS : ∀ y, ∃ x ∈ S, ∃ x' ∈ S, y = x' * x⁻¹)
     (hT : ∀ x ∈ S, ∃ (z : picardAt B hX hk f (powerObj B hX hk f 0))
       (hz : HasDegreeZero B hX hk f σ hσ _ z), classifyingMap B hX hk f σ hσ _ z hz = x ∧
         classQ (jacobianGrp B hX hk f σ hσ).X L hL
             (ajOne B hX hk f σ hσ + pointConst B hX hk f σ hσ x⁻¹) =
-          z + (genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)
+          z + (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) • pointP B hX hk f σ hσ)
     (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k)) :
-    ((CurveGraph.fixedPointIntersection (B.inclusion.map f) hdim φ w : ℤ) : ℤ_[ℓ]) =
-      1 - CurveGraph.jacobianTateTrace (B.inclusion.map f) hdim φ w ℓ +
-        (CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ_[ℓ]) := by
+    ((AlgebraicGeometry.CurveGraph.fixedPointIntersection (B.inclusion.map f) hdim φ w : ℤ) : ℤ_[ℓ]) =
+      1 - AlgebraicGeometry.CurveGraph.jacobianTateTrace (B.inclusion.map f) hdim φ w ℓ +
+        (AlgebraicGeometry.CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ_[ℓ]) := by
   obtain ⟨hpt, hQ⟩ := polarization_of_translates B hX hk f σ hσ _ S hS hT
   have hdimJ := abelianVarietyDimension_jacobian B hX hk f σ hσ
   refine fixedPointIntersection_eq_of_points B hX hk f σ hσ φ w hdim (by omega) hpt ?_ ℓ hℓ

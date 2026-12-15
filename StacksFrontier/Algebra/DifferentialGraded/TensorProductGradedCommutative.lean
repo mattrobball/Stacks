@@ -38,6 +38,7 @@ homogeneous pure tensors of total degree `n`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
@@ -145,3 +146,4 @@ theorem tensorProduct_mul_comm_of_mem
     (isGradedCommutative_tensorProduct A B hA hB) hx hy
 
 end DifferentialGradedAlgebra
+end Stacks

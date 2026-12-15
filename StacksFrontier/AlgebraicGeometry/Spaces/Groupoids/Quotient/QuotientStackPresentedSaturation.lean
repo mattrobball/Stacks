@@ -33,15 +33,17 @@ that the saturation is flat and locally of finite presentation; that statement i
 * [Stacks Project, Tag 06PJ](https://stacks.math.columbia.edu/tag/06PJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w u₁ v₁
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **The geometric half of the converse of Stacks 06PJ.** If the quotient stack `[U/R]` of a
@@ -69,18 +71,18 @@ theorem exists_presented_point_locallySurjective_saturation
         (F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace C T.left.obj T.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map T.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom)
             (schemeFibredCategory C S hS W).val.p (quotientStack G).p y (BasedFunctor.toFunctor f))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.IsSurjective C S hS (algebraicSpaceMap C S hS T
             ((spacesOverSmallerBaseFunctor C T.left.obj S T.left.property hS T.hom).obj
                 ⟨F, hF⟩)).hom ∧
           Space.IsSmooth C S hS (algebraicSpaceMap C S hS T
             ((spacesOverSmallerBaseFunctor C T.left.obj S T.left.property hS T.hom).obj
                 ⟨F, hF⟩)).hom) ∧
-      Flat (C.inclusion.map b.left) ∧
-      LocallyOfFinitePresentation (C.inclusion.map b.left) ∧
-      Surjective (C.inclusion.map b.left) ∧
+      AlgebraicGeometry.Flat (C.inclusion.map b.left) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation (C.inclusion.map b.left) ∧
+      AlgebraicGeometry.Surjective (C.inclusion.map b.left) ∧
       Nonempty (presentedSchemeMap G g.hom ≅ BasedFunctor.comp ⟨Over.map b, rfl⟩ f) ∧
       Presheaf.IsLocallySurjective (BigFppfOver.topology C S hS)
         ((GroupoidInAlgebraicSpaces.fiberProductSnd g G.target ≫ G.source).hom) := by
@@ -95,9 +97,9 @@ theorem exists_presented_point_locallySurjective_saturation
       (F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace C T.left.obj T.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map T.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom)
           (schemeFibredCategory C S hS W).val.p (quotientStack G).p y (BasedFunctor.toFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Presheaf.IsLocallySurjective (BigFppfOver.topology C S hS)
         (algebraicSpaceMap C S hS T
           ((spacesOverSmallerBaseFunctor C T.left.obj S T.left.property hS T.hom).obj
@@ -145,7 +147,7 @@ theorem exists_presented_point_locallySurjective_saturation
     refine ⟨l, ⟨?_⟩⟩
     refine (presentedPullbackIso G T x₀ z rfl (Over.mk (c ≫ d))).symm ≪≫ ?_
     refine ((schemePointPullbackCompIso hFibered f (Classical.choose (hloc d hd)) c).symm ≪≫
-      Functor.pullbackFiberIso ek c ≪≫ Functor.pullbackFiberCompIso z d c).symm ≪≫ ?_
+      CategoryTheory.Functor.pullbackFiberIso ek c ≪≫ CategoryTheory.Functor.pullbackFiberCompIso z d c).symm ≪≫ ?_
     exact eqToIso (by rw [hl]) ≪≫ (hRepresentative Z l).some.symm
 
 
@@ -153,3 +155,4 @@ theorem exists_presented_point_locallySurjective_saturation
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

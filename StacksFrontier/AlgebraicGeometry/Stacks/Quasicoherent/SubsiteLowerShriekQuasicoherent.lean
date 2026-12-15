@@ -104,13 +104,13 @@ whole cokernel diagram travels; the two index types are reindexed along `ULift`.
 the case where the sections already contain the site universes and no lift is needed. -/
 theorem hasGlobalPresentation_of_isPresentedByGlobalSections
     [HasWeakSheafify J AddCommGrpCat.{r}] [J.WEqualsLocallyBijective AddCommGrpCat.{r}]
-    {M : _root_.SheafOfModules.{r} R} (h : M.IsPresentedByGlobalSections) :
-    M.HasGlobalPresentation := by
+    {M : _root_.SheafOfModules.{r} R} (h : (IsPresentedByGlobalSections M)) :
+    (HasGlobalPresentation M) := by
   classical
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hc⟩⟩ := h
-  set F := _root_.SheafOfModules.uliftForPresentationFunctor.{u, v, r, r, max u v r} (R := R)
+  set F := uliftForPresentationFunctor.{u, v, r, r, max u v r} (R := R)
   have : PreservesColimitsOfSize.{r, r} F :=
-    _root_.SheafOfModules.preservesColimitsOfSize_uliftForPresentationFunctor' R
+    preservesColimitsOfSize_uliftForPresentationFunctor' R
   have : PreservesColimitsOfSize.{0, 0} F := preservesColimitsOfSize_shrink _
   have lift : ∀ {T : Type r} {X : _root_.SheafOfModules.{r} R}
       {f : T → (_root_.SheafOfModules.unit R ⟶ X)},
@@ -125,8 +125,8 @@ theorem hasGlobalPresentation_of_isPresentedByGlobalSections
 the site**, the covering witnessing quasi-coherence at each object being the identity. -/
 theorem isQuasicoherentOnSite_of_isPresentedByGlobalSections
     [HasWeakSheafify J AddCommGrpCat.{r}] [J.WEqualsLocallyBijective AddCommGrpCat.{r}]
-    {M : _root_.SheafOfModules.{r} R} (h : M.IsPresentedByGlobalSections) :
-    M.IsQuasicoherentOnSite :=
+    {M : _root_.SheafOfModules.{r} R} (h : (IsPresentedByGlobalSections M)) :
+    (IsQuasicoherentOnSite M) :=
   isQuasicoherentOnSite_of_hasGlobalPresentation M
     (hasGlobalPresentation_of_isPresentedByGlobalSections h)
 
@@ -134,16 +134,16 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Subsite
 
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) (P : ObjectProperty X)
   [EssentiallySmall.{u} X]
-  [P.ι.IsContinuous (subsiteTopology B S hS p τ P) (associatedTopology B S hS p τ)]
-  [P.ι.IsCocontinuous (subsiteTopology B S hS p τ P) (associatedTopology B S hS p τ)]
+  [P.ι.IsContinuous (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS p τ P) (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ)]
+  [P.ι.IsCocontinuous (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS p τ P) (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ)]
 
 /-- **`g_!H` is quasi-coherent for an `H` with a global presentation**, for an arbitrary
 continuous and cocontinuous full subsite whose canonical map `g_!O_{𝒳'} ⟶ O_𝒳` of **Stacks 078A**
@@ -154,24 +154,24 @@ full, faithful and colimit-preserving and matches the two structure sheaves, so 
 presentation of `H` to one of `g_!H` by
 `Stacks.Sheaves.GlobalTypeComparison.isPresentedByGlobalSections_iff`; and a module with a global
 presentation is quasi-coherent. -/
-theorem isQuasicoherentOnSite_subsiteModuleLowerShriek
-    (hO : IsIso (subsiteUnitLowerShriekMap B S hS p hp τ hτ P))
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isQuasicoherentOnSite_subsiteModuleLowerShriek
+    (hO : IsIso (Stacks.AlgebraicGeometry.Stack.subsiteUnitLowerShriekMap B S hS p hp τ hτ P))
     (H : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (subsiteRingedTopos B S hS p hp τ hτ P).O))
-    (hH : H.IsPresentedByGlobalSections) :
-    ((subsiteModuleLowerShriek B S hS p hp τ hτ P).obj H).IsQuasicoherentOnSite := by
-  have hu := isIso_subsiteModuleLowerShriekAdjunction_unit B S hS p hp τ hτ P
+      (Stacks.AlgebraicGeometry.Stack.subsiteRingedTopos B S hS p hp τ hτ P).O))
+    (hH : (Stacks.SheafOfModules.IsPresentedByGlobalSections H)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Stack.subsiteModuleLowerShriek B S hS p hp τ hτ P).obj H)) := by
+  have hu := Stacks.AlgebraicGeometry.Stack.isIso_subsiteModuleLowerShriekAdjunction_unit B S hS p hp τ hτ P
   have hff := Adjunction.fullyFaithfulLOfIsIsoUnit
-    (subsiteModuleLowerShriekAdjunction B S hS p hp τ hτ P)
+    (Stacks.AlgebraicGeometry.Stack.subsiteModuleLowerShriekAdjunction B S hS p hp τ hτ P)
   have _ := hff.full
   have _ := hff.faithful
-  have _ : PreservesColimitsOfSize.{u, u} (subsiteModuleLowerShriek B S hS p hp τ hτ P) :=
+  have _ : PreservesColimitsOfSize.{u, u} (Stacks.AlgebraicGeometry.Stack.subsiteModuleLowerShriek B S hS p hp τ hτ P) :=
     Adjunction.leftAdjoint_preservesColimits
-      (subsiteModuleLowerShriekAdjunction B S hS p hp τ hτ P)
+      (Stacks.AlgebraicGeometry.Stack.subsiteModuleLowerShriekAdjunction B S hS p hp τ hτ P)
   exact Stacks.SheafOfModules.isQuasicoherentOnSite_of_isPresentedByGlobalSections
     ((Stacks.Sheaves.GlobalTypeComparison.isPresentedByGlobalSections_iff
-      (subsiteModuleLowerShriek B S hS p hp τ hτ P)
-      (asIso (subsiteUnitLowerShriekMap B S hS p hp τ hτ P)) H).1 hH)
+      (Stacks.AlgebraicGeometry.Stack.subsiteModuleLowerShriek B S hS p hp τ hτ P)
+      (asIso (Stacks.AlgebraicGeometry.Stack.subsiteUnitLowerShriekMap B S hS p hp τ hτ P)) H).1 hH)
 
 end Subsite
 
@@ -179,12 +179,12 @@ end Subsite
 
 namespace LisseEtale
 
-variable (𝒳 : Stack.AlgebraicStacks.{u, t} B S hS) [EssentiallySmall.{u} 𝒳.val.val.obj]
+variable (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, t} B S hS) [EssentiallySmall.{u} 𝒳.val.val.obj]
 
 -- the inclusion of the smooth objects is continuous and cocontinuous for the topology inherited
 -- from `𝒳_{étale}`, the closure property of **Stacks 07AK** (1) holding for every algebraic
 -- stack; the general subsite declarations ask for the two as instances
-attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.LisseEtale.isContinuous_inclusion' Stacks.AlgebraicGeometry.Stack.LisseEtale.isCocontinuous_inclusion'
 
 /-- If `g_!O = O_𝒳` and `H` is an `O_{𝒳_{lisse,étale}}`-module with a global presentation, then
 `g_!H` is quasi-coherent on `(𝒳_étale, O_𝒳)`. This is the presented case of **Stacks 07B0** (1);
@@ -192,14 +192,14 @@ the full statement is
 `AlgebraicGeometry.Stack.LisseEtale.isQuasicoherentClause_fppf_moduleLowerShriek`, and the
 hypothesis `g_!O = O_𝒳` (**Stacks 078A**) is
 `AlgebraicGeometry.Stack.LisseEtale.isIso_unitLowerShriekMap_algebraicStack`. -/
-theorem isQuasicoherentOnSite_moduleLowerShriek
-    (hO : IsIso (unitLowerShriekMap.{u, t} B S hS 𝒳))
-    (H : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos.{u, t} B S hS 𝒳
-      (closedUnderSmoothMorphisms.{u, t} B S hS 𝒳)).O))
-    (hH : H.IsPresentedByGlobalSections) :
-    ((moduleLowerShriek.{u, t} B S hS 𝒳).obj H).IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_subsiteModuleLowerShriek B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-    (etaleTopology B) (etaleTopology_le_topology B) (smoothObject.{u, t} B S hS 𝒳) hO H hH
+theorem _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.isQuasicoherentOnSite_moduleLowerShriek
+    (hO : IsIso (Stacks.AlgebraicGeometry.Stack.LisseEtale.unitLowerShriekMap.{u, t} B S hS 𝒳))
+    (H : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Stack.LisseEtale.ringedTopos.{u, t} B S hS 𝒳
+      (Stacks.AlgebraicGeometry.Stack.LisseEtale.closedUnderSmoothMorphisms.{u, t} B S hS 𝒳)).O))
+    (hH : (Stacks.SheafOfModules.IsPresentedByGlobalSections H)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleLowerShriek.{u, t} B S hS 𝒳).obj H)) :=
+  Stacks.AlgebraicGeometry.Stack.isQuasicoherentOnSite_subsiteModuleLowerShriek B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+    (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, t} B S hS 𝒳) hO H hH
 
 end LisseEtale
 
@@ -207,9 +207,9 @@ end LisseEtale
 
 namespace FlatFppf
 
-variable (𝒳 : Stack.AlgebraicStacks.{u, t} B S hS) [EssentiallySmall.{u} 𝒳.val.val.obj]
+variable (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, t} B S hS) [EssentiallySmall.{u} 𝒳.val.val.obj]
 
-attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.FlatFppf.isContinuous_inclusion' Stacks.AlgebraicGeometry.Stack.FlatFppf.isCocontinuous_inclusion'
 
 /-- If `g_!O = O_𝒳` and `H` is an `O_{𝒳_{flat,fppf}}`-module with a global presentation, then
 `g_!H` is quasi-coherent on `(𝒳_fppf, O_𝒳)`. This is the presented case of **Stacks 07B0** (2);
@@ -217,14 +217,14 @@ the full statement is
 `AlgebraicGeometry.Stack.FlatFppf.isQuasicoherentOnSite_moduleLowerShriek_of_isQuasicoherentOnSite`,
 and the hypothesis `g_!O = O_𝒳` (**Stacks 078A**) is
 `AlgebraicGeometry.Stack.FlatFppf.isIso_unitLowerShriekMap_algebraicStack`. -/
-theorem isQuasicoherentOnSite_moduleLowerShriek
-    (hO : IsIso (unitLowerShriekMap B S hS 𝒳))
-    (H : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (subsiteRingedTopos B S hS
-      𝒳.val.val.p 𝒳.val.isFiberedInGroupoids B.topology le_rfl (objectProperty B S hS 𝒳)).O))
-    (hH : H.IsPresentedByGlobalSections) :
-    ((moduleLowerShriek B S hS 𝒳).obj H).IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_subsiteModuleLowerShriek B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-    B.topology le_rfl (objectProperty B S hS 𝒳) hO H hH
+theorem _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.isQuasicoherentOnSite_moduleLowerShriek
+    (hO : IsIso (Stacks.AlgebraicGeometry.Stack.FlatFppf.unitLowerShriekMap B S hS 𝒳))
+    (H : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Stack.subsiteRingedTopos B S hS
+      𝒳.val.val.p 𝒳.val.isFiberedInGroupoids B.topology le_rfl (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳)).O))
+    (hH : (Stacks.SheafOfModules.IsPresentedByGlobalSections H)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Stack.FlatFppf.moduleLowerShriek B S hS 𝒳).obj H)) :=
+  Stacks.AlgebraicGeometry.Stack.isQuasicoherentOnSite_subsiteModuleLowerShriek B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+    B.topology le_rfl (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳) hO H hH
 
 end FlatFppf
 

@@ -62,7 +62,7 @@ theorem coe_le_support_of_ideal_eq_bot (I : X.IdealSheafData) {U : X.affineOpens
 ideal on every nonempty affine open.** A zero ideal would place the affine open inside the
 support, which is closed; a nonempty open of an irreducible space is dense, so the support would
 be the whole space, and on a reduced scheme that happens only for the whole scheme. -/
-theorem ideal_ne_bot [IsIntegral X] (I : X.IdealSheafData) (hI : I ≠ ⊥)
+theorem ideal_ne_bot [AlgebraicGeometry.IsIntegral X] (I : X.IdealSheafData) (hI : I ≠ ⊥)
     {U : X.affineOpens} {y : X} (hy : y ∈ (U : Set X)) : I.ideal U ≠ ⊥ := fun hU => by
   refine hI (Scheme.IdealSheafData.support_eq_top_iff.1 (Closeds.coe_eq_univ.1 ?_))
   have hdense : Dense (I.support : Set X) :=
@@ -78,7 +78,7 @@ an effective Cartier divisor.** On an integral scheme the local generator is a n
 free: the sections over a nonempty open form a domain, and the generator is nonzero by
 `Stacks.IdealSheaf.ideal_ne_bot`. So the hypothesis of the forward direction of Stacks Tag 01WS,
 `Stacks.Divisors.isEffectiveCartierDivisor_of_forall_mem_support`, is met at every point. -/
-theorem isEffectiveCartierDivisor_of_isLocallyPrincipal [IsIntegral X] (I : X.IdealSheafData)
+theorem isEffectiveCartierDivisor_of_isLocallyPrincipal [AlgebraicGeometry.IsIntegral X] (I : X.IdealSheafData)
     (hI : I ≠ ⊥) (hprin : IsLocallyPrincipal I) :
     IsEffectiveCartierDivisor I := by
   refine isEffectiveCartierDivisor_of_forall_mem_support I fun x _ => ?_

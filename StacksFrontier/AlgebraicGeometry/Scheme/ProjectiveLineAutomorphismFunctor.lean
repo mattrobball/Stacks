@@ -59,20 +59,22 @@ universal automorphism is the Möbius map of the universal matrix: the composite
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite Polynomial
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [CommRing k]
 
 /-- The projective line over `k`, as a `k`-scheme. -/
-abbrev projectiveLineOver : Over (Spec (.of k)) := Over.mk (projectiveLine k ↘ Spec (.of k))
+abbrev projectiveLineOver : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))
 
 /-- The projective line over `A`, as an `A`-scheme. -/
-abbrev projectiveLineOverRing (A : Type u) [CommRing A] : Over (Spec (.of A)) :=
-  Over.mk (projectiveLine A ↘ Spec (.of A))
+abbrev projectiveLineOverRing (A : Type u) [CommRing A] : Over (AlgebraicGeometry.Spec (.of A)) :=
+  Over.mk (projectiveLine A ↘ AlgebraicGeometry.Spec (.of A))
 
 /-! ### Base change of morphisms of projective lines -/
 
@@ -92,7 +94,7 @@ theorem projectiveLineMap_comp_projectiveLineMap {S T : Type u} [CommRing S] [Co
 theorem projectiveLineInfinitySection_comp_projectiveLineMap {A : Type u} [CommRing A]
     (σ : k →+* A) :
     projectiveLineInfinitySection A ≫ projectiveLineMap σ =
-      Spec.map (CommRingCat.ofHom σ) ≫ projectiveLineInfinitySection k := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ projectiveLineInfinitySection k := by
   rw [projectiveLineInfinitySection_eq_projectiveLineHomogeneousPoint,
     projectiveLineInfinitySection_eq_projectiveLineHomogeneousPoint,
         projectiveLineHomogeneousPoint_comp_projectiveLineMap,
@@ -103,37 +105,37 @@ theorem projectiveLineInfinitySection_comp_projectiveLineMap {A : Type u} [CommR
 
 section Transport
 
-variable {A : Type u} [CommRing A] (h : Spec (.of A) ⟶ Spec (.of k))
+variable {A : Type u} [CommRing A] (h : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The ring map `k ⟶ A` underlying a morphism `Spec A ⟶ Spec k`. -/
-abbrev ringHomOfSpec : k →+* A := (Spec.preimage h).hom
+abbrev ringHomOfSpec : k →+* A := (AlgebraicGeometry.Spec.preimage h).hom
 
 /-- The spectrum of `ringHomOfSpec h` is `h`. -/
-theorem Spec_map_ringHomOfSpec : Spec.map (CommRingCat.ofHom (ringHomOfSpec h)) = h := by
-  rw [ringHomOfSpec, CommRingCat.ofHom_hom, Spec.map_preimage]
+theorem Spec_map_ringHomOfSpec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ringHomOfSpec h)) = h := by
+  rw [ringHomOfSpec, CommRingCat.ofHom_hom, AlgebraicGeometry.Spec.map_preimage]
 
 /-- `ringHomOfSpec` of `Spec φ ≫ h` is `φ` composed with `ringHomOfSpec h`. -/
 theorem ringHomOfSpec_comp {B : Type u} [CommRing B] (φ : A →+* B) :
-    ringHomOfSpec (Spec.map (CommRingCat.ofHom φ) ≫ h) = φ.comp (ringHomOfSpec h) := by
-  rw [ringHomOfSpec, Spec.preimage_comp, Spec.preimage_map]
+    ringHomOfSpec (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ h) = φ.comp (ringHomOfSpec h) := by
+  rw [ringHomOfSpec, AlgebraicGeometry.Spec.preimage_comp, AlgebraicGeometry.Spec.preimage_map]
   rfl
 
 /-- **`ℙ¹_A` is the base change of `ℙ¹_k` along `Spec A ⟶ Spec k`.** -/
 theorem isPullback_projectiveLineMap_spec :
-    IsPullback (projectiveLineMap (ringHomOfSpec h)) (projectiveLine A ↘ Spec (.of A))
-      (projectiveLine k ↘ Spec (.of k)) h := by
+    IsPullback (projectiveLineMap (ringHomOfSpec h)) (projectiveLine A ↘ AlgebraicGeometry.Spec (.of A))
+      (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) h := by
   have := isPullback_projectiveLineMap (ringHomOfSpec h)
   rwa [Spec_map_ringHomOfSpec] at this
 
 /-- The same pullback square, with the corners written as structure morphisms of `S`-schemes. -/
 theorem isPullback_projectiveLineMap_over :
-    IsPullback (projectiveLineMap (ringHomOfSpec h)) (projectiveLine A ↘ Spec (.of A))
+    IsPullback (projectiveLineMap (ringHomOfSpec h)) (projectiveLine A ↘ AlgebraicGeometry.Spec (.of A))
       (projectiveLineOver k).hom (Over.mk h).hom :=
   isPullback_projectiveLineMap_spec h
 
 /-- The comparison `ℙ¹_A ⟶ ℙ¹_k ×_k Spec A`. -/
 abbrev projectiveLineBaseChangeHom :
-    projectiveLine A ⟶ pullback (projectiveLineOver k).hom (Over.mk h).hom :=
+    projectiveLine A ⟶ Limits.pullback (projectiveLineOver k).hom (Over.mk h).hom :=
   (isPullback_projectiveLineMap_over h).isoPullback.hom
 
 /-- The comparison of `ℙ¹_A` with the base change of `ℙ¹_k`, as `A`-schemes. -/
@@ -183,12 +185,12 @@ theorem mobiusAutFunctor_hom_left_fst (M : Matrix (Fin 2) (Fin 2) A) (hM : IsUni
 
 /-- **Naturality of Möbius automorphisms**: the base change of `μ_M` along `Spec B ⟶ Spec A` is
 `μ` of the image of `M`. -/
-theorem autFunctor_map_mobiusAutFunctor {B : Type u} [CommRing B] (h' : Spec (.of B) ⟶ Spec (.of k))
-    (q : Over.mk h' ⟶ Over.mk h) (φ : A →+* B) (hq : q.left = Spec.map (CommRingCat.ofHom φ))
+theorem autFunctor_map_mobiusAutFunctor {B : Type u} [CommRing B] (h' : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of k))
+    (q : Over.mk h' ⟶ Over.mk h) (φ : A →+* B) (hq : q.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
     (M : Matrix (Fin 2) (Fin 2) A) (hM : IsUnit M.det) (hφM : IsUnit (M.map φ).det) :
     (Scheme.autFunctor (projectiveLineOver k)).map q.op (mobiusAutFunctor h M hM) =
       mobiusAutFunctor h' (M.map φ) hφM := by
-  have hh' : h' = Spec.map (CommRingCat.ofHom φ) ≫ h := by
+  have hh' : h' = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ h := by
     rw [← hq]
     exact (Over.w q).symm
   have hσ : ringHomOfSpec h' = φ.comp (ringHomOfSpec h) := by
@@ -285,8 +287,8 @@ end Transport
 section Infinity
 
 /-- The section `∞` of the base change of `ℙ¹_k` to a `k`-scheme `T`. -/
-def projectiveLineInfinityOver (T : Over (Spec (.of k))) :
-    T.left ⟶ pullback (projectiveLineOver k).hom T.hom :=
+def projectiveLineInfinityOver (T : Over (AlgebraicGeometry.Spec (.of k))) :
+    T.left ⟶ Limits.pullback (projectiveLineOver k).hom T.hom :=
   pullback.lift (T.hom ≫ projectiveLineInfinitySection k) (𝟙 _) (by
     rw [Category.assoc, show projectiveLineInfinitySection k ≫ (projectiveLineOver k).hom = 𝟙 _ from
       projectiveLineInfinitySection_comp_structureMorphism k, Category.comp_id, Category.id_comp])
@@ -294,20 +296,20 @@ def projectiveLineInfinityOver (T : Over (Spec (.of k))) :
 /-- The section `∞` of the base change, followed by the projection to `ℙ¹_k`, is the structure
 morphism of `T` followed by the section `∞` of `ℙ¹_k`. -/
 @[reassoc (attr := simp)]
-theorem projectiveLineInfinityOver_fst (T : Over (Spec (.of k))) :
+theorem projectiveLineInfinityOver_fst (T : Over (AlgebraicGeometry.Spec (.of k))) :
     projectiveLineInfinityOver T ≫ pullback.fst _ _ = T.hom ≫ projectiveLineInfinitySection k :=
   pullback.lift_fst _ _ _
 
 /-- The section `∞` of the base change is a section of the projection to `T`. -/
 @[reassoc (attr := simp)]
-theorem projectiveLineInfinityOver_snd (T : Over (Spec (.of k))) :
+theorem projectiveLineInfinityOver_snd (T : Over (AlgebraicGeometry.Spec (.of k))) :
     projectiveLineInfinityOver T ≫ pullback.snd _ _ = 𝟙 _ :=
   pullback.lift_snd _ _ _
 
 /-- The section `∞` is compatible with the base change map along a morphism `T' ⟶ T` of
 `k`-schemes. -/
 @[reassoc]
-theorem projectiveLineInfinityOver_comp_baseChangeMap {T T' : Over (Spec (.of k))} (q : T' ⟶ T) :
+theorem projectiveLineInfinityOver_comp_baseChangeMap {T T' : Over (AlgebraicGeometry.Spec (.of k))} (q : T' ⟶ T) :
     projectiveLineInfinityOver T' ≫ Scheme.baseChangeMap _ q =
       q.left ≫ projectiveLineInfinityOver T := by
   apply pullback.hom_ext
@@ -316,7 +318,7 @@ theorem projectiveLineInfinityOver_comp_baseChangeMap {T T' : Over (Spec (.of k)
   · simp only [Category.assoc, Scheme.baseChangeMap_snd, projectiveLineInfinityOver_snd_assoc,
       projectiveLineInfinityOver_snd, Category.comp_id]
 
-variable {A : Type u} [CommRing A] (h : Spec (.of A) ⟶ Spec (.of k))
+variable {A : Type u} [CommRing A] (h : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The comparison `ℙ¹_A ⟶ ℙ¹_k ×_k Spec A` sends the section `∞` of `ℙ¹_A` to the section `∞`
 of the base change. -/
@@ -332,8 +334,8 @@ theorem projectiveLineInfinitySection_comp_baseChangeHom :
     rfl
 
 /-- `projectiveLineInfinitySection_comp_baseChangeHom`, followed by a morphism `f`. -/
-theorem projectiveLineInfinitySection_comp_baseChangeHom_comp {Z : Scheme.{u}}
-    (f : pullback (projectiveLineOver k).hom (Over.mk h).hom ⟶ Z) :
+theorem projectiveLineInfinitySection_comp_baseChangeHom_comp {Z : AlgebraicGeometry.Scheme.{u}}
+    (f : Limits.pullback (projectiveLineOver k).hom (Over.mk h).hom ⟶ Z) :
     projectiveLineInfinitySection A ≫ projectiveLineBaseChangeHom h ≫ f =
       projectiveLineInfinityOver (Over.mk h) ≫ f := by
   rw [← Category.assoc, projectiveLineInfinitySection_comp_baseChangeHom]
@@ -342,7 +344,7 @@ theorem projectiveLineInfinitySection_comp_baseChangeHom_comp {Z : Scheme.{u}}
 endomorphism of `ℙ¹_T` over `T`, the image of `∞` under the restriction of `φ` to `Spec A`, read
 in `ℙ¹_k`, is the restriction of the image of `∞` under `φ`. -/
 theorem projectiveLineInfinitySection_comp_endBaseChange
-    {T : Over (Spec (.of k))} (q : Over.mk h ⟶ T)
+    {T : Over (AlgebraicGeometry.Spec (.of k))} (q : Over.mk h ⟶ T)
     (φ : (Over.pullback T.hom).obj (projectiveLineOver k) ⟶
       (Over.pullback T.hom).obj (projectiveLineOver k)) :
     projectiveLineInfinitySection A ≫ projectiveLineBaseChangeHom h ≫
@@ -356,29 +358,29 @@ theorem projectiveLineInfinitySection_comp_endBaseChange
 /-- A section of `ℙ¹_A` over `A` landing in the range of an affine-line chart `χ` is the
 composite of `χ` with `Spec` of an evaluation map `A[X] → A`. -/
 private theorem exists_eq_spec_map_eval₂RingHom_comp_of_range_subset
-    (χ : Spec (.of A[X]) ⟶ projectiveLine A) [IsOpenImmersion χ]
-    (hχ : χ ≫ (projectiveLine A ↘ Spec (.of A)) = projectiveLineAffineStructureMorphism A)
-    (s : Spec (.of A) ⟶ projectiveLine A) (hs : s ≫ (projectiveLine A ↘ Spec (.of A)) = 𝟙 _)
+    (χ : AlgebraicGeometry.Spec (.of A[X]) ⟶ projectiveLine A) [AlgebraicGeometry.IsOpenImmersion χ]
+    (hχ : χ ≫ (projectiveLine A ↘ AlgebraicGeometry.Spec (.of A)) = projectiveLineAffineStructureMorphism A)
+    (s : AlgebraicGeometry.Spec (.of A) ⟶ projectiveLine A) (hs : s ≫ (projectiveLine A ↘ AlgebraicGeometry.Spec (.of A)) = 𝟙 _)
     (hr : Set.range s.base ⊆ Set.range χ.base) :
-    ∃ t : A, s = Spec.map (CommRingCat.ofHom (eval₂RingHom (RingHom.id A) t)) ≫ χ := by
-  set l := IsOpenImmersion.lift χ s hr
-  have hl : l ≫ χ = s := IsOpenImmersion.lift_fac _ _ _
-  have hρC : CommRingCat.ofHom (C : A →+* A[X]) ≫ Spec.preimage l = 𝟙 _ := by
-    rw [← Spec.map_eq_id, Spec.map_comp, Spec.map_preimage]
+    ∃ t : A, s = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (eval₂RingHom (RingHom.id A) t)) ≫ χ := by
+  set l := AlgebraicGeometry.IsOpenImmersion.lift χ s hr
+  have hl : l ≫ χ = s := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  have hρC : CommRingCat.ofHom (C : A →+* A[X]) ≫ AlgebraicGeometry.Spec.preimage l = 𝟙 _ := by
+    rw [← AlgebraicGeometry.Spec.map_eq_id, AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_preimage]
     change l ≫ projectiveLineAffineStructureMorphism A = _
     rw [← hχ, reassoc_of% hl, hs]
-  set t := (Spec.preimage l).hom X
+  set t := (AlgebraicGeometry.Spec.preimage l).hom Polynomial.X
   refine ⟨t, ?_⟩
-  have hρ : Spec.preimage l = CommRingCat.ofHom (eval₂RingHom (RingHom.id A) t) := by
+  have hρ : AlgebraicGeometry.Spec.preimage l = CommRingCat.ofHom (eval₂RingHom (RingHom.id A) t) := by
     ext1
     refine Polynomial.ringHom_ext (fun a ↦ ?_) (by simp [t])
     simpa using congrArg (fun φ : CommRingCat.of A ⟶ CommRingCat.of A ↦ φ.hom a) hρC
-  rw [← hρ, Spec.map_preimage, hl]
+  rw [← hρ, AlgebraicGeometry.Spec.map_preimage, hl]
 
 /-- A section of `ℙ¹_A` over `A` landing in the first chart is a point `[t : 1]`. -/
 theorem exists_eq_projectiveLineHomogeneousPoint_of_range_subset_XChart
-    (s : Spec (.of A) ⟶ projectiveLine A)
-    (hs : s ≫ (projectiveLine A ↘ Spec (.of A)) = 𝟙 _)
+    (s : AlgebraicGeometry.Spec (.of A) ⟶ projectiveLine A)
+    (hs : s ≫ (projectiveLine A ↘ AlgebraicGeometry.Spec (.of A)) = 𝟙 _)
     (hr : Set.range s.base ⊆ Set.range (projectiveLineXChart A).base) :
     ∃ t : A, s = projectiveLineHomogeneousPoint (RingHom.id A) t 1 isCoprime_one_right := by
   obtain ⟨t, ht⟩ := exists_eq_spec_map_eval₂RingHom_comp_of_range_subset _
@@ -390,8 +392,8 @@ theorem exists_eq_projectiveLineHomogeneousPoint_of_range_subset_XChart
 
 /-- A section of `ℙ¹_A` over `A` landing in the second chart is a point `[1 : t]`. -/
 theorem exists_eq_projectiveLineHomogeneousPoint_of_range_subset_YChart
-    (s : Spec (.of A) ⟶ projectiveLine A)
-    (hs : s ≫ (projectiveLine A ↘ Spec (.of A)) = 𝟙 _)
+    (s : AlgebraicGeometry.Spec (.of A) ⟶ projectiveLine A)
+    (hs : s ≫ (projectiveLine A ↘ AlgebraicGeometry.Spec (.of A)) = 𝟙 _)
     (hr : Set.range s.base ⊆ Set.range (projectiveLineYChart A).base) :
     ∃ t : A, s = projectiveLineHomogeneousPoint (RingHom.id A) 1 t isCoprime_one_left := by
   obtain ⟨t, ht⟩ := exists_eq_spec_map_eval₂RingHom_comp_of_range_subset _
@@ -413,15 +415,15 @@ theorem exists_eq_mobiusAutFunctor_of_range
           projectiveLineMap (ringHomOfSpec h)).base ⊆ Set.range (projectiveLineYChart k).base) :
     ∃ (M : Matrix (Fin 2) (Fin 2) A) (hM : IsUnit M.det), ψ = mobiusAutFunctor h M hM := by
   set s := projectiveLineInfinitySection A ≫ (autFunctorToProjectiveLineIso h ψ).hom
-  have hs : s ≫ (projectiveLine A ↘ Spec (.of A)) = 𝟙 _ := by
+  have hs : s ≫ (projectiveLine A ↘ AlgebraicGeometry.Spec (.of A)) = 𝟙 _ := by
     rw [Category.assoc, show (autFunctorToProjectiveLineIso h ψ).hom ≫
-      (projectiveLine A ↘ Spec (.of A)) = _ from
+      (projectiveLine A ↘ AlgebraicGeometry.Spec (.of A)) = _ from
         Over.w (autFunctorToProjectiveLineAut h ψ).asIso.hom]
     exact projectiveLineInfinitySection_comp_structureMorphism _
-  have hX := preimage_range_projectiveLineXChart (ringHomOfSpec h) X X
-    toLaurent_X_mul_overlapInverseCoordinate_X (dvd_refl X)
-  have hY := preimage_range_projectiveLineYChart (ringHomOfSpec h) X X
-    toLaurent_X_mul_overlapInverseCoordinate_X (dvd_refl X)
+  have hX := preimage_range_projectiveLineXChart (ringHomOfSpec h) Polynomial.X Polynomial.X
+    toLaurent_X_mul_overlapInverseCoordinate_X (dvd_refl Polynomial.X)
+  have hY := preimage_range_projectiveLineYChart (ringHomOfSpec h) Polynomial.X Polynomial.X
+    toLaurent_X_mul_overlapInverseCoordinate_X (dvd_refl Polynomial.X)
   change (projectiveLineMap (ringHomOfSpec h)).base ⁻¹' _ = _ at hX hY
   rcases hr with hr | hr
   · obtain ⟨t, ht⟩ := exists_eq_projectiveLineHomogeneousPoint_of_range_subset_XChart s hs (by
@@ -444,8 +446,8 @@ section Universal
 
 /-- `ringHomOfSpec` of `Spec σ` is `σ`. -/
 theorem ringHomOfSpec_Spec_map {A : Type u} [CommRing A] (σ : k →+* A) :
-    ringHomOfSpec (Spec.map (CommRingCat.ofHom σ)) = σ := by
-  rw [ringHomOfSpec, Spec.preimage_map]
+    ringHomOfSpec (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ)) = σ := by
+  rw [ringHomOfSpec, AlgebraicGeometry.Spec.preimage_map]
   rfl
 
 variable (k)
@@ -453,15 +455,15 @@ variable (k)
 /-- The cover of `PGL₂` by the charts `D(g_p)`. -/
 abbrev projectiveGeneralLinearTwoCover : (projectiveGeneralLinearTwoScheme k).left.OpenCover where
   I₀ := Fin 2 × Fin 2
-  X p := Spec (.of (projectiveGeneralLinearTwoChartRing k p))
-  f _ := Spec.map (CommRingCat.ofHom (algebraMap _ _))
-  mem₀ := (Scheme.affineOpenCoverOfSpanRangeEqTop (R := .of (projectiveGeneralLinearTwoRing k))
+  X p := AlgebraicGeometry.Spec (.of (projectiveGeneralLinearTwoChartRing k p))
+  f _ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap _ _))
+  mem₀ := (AlgebraicGeometry.Scheme.affineOpenCoverOfSpanRangeEqTop (R := .of (projectiveGeneralLinearTwoRing k))
     (projectiveGeneralLinearTwoChartElement k)
     (span_projectiveGeneralLinearTwoChartElement_eq_top k)).openCover.mem₀
 
 /-- The structure morphism of the chart `D(g_p)` to `Spec k`. -/
 abbrev projectiveGeneralLinearTwoChartHom (p : Fin 2 × Fin 2) :
-    Spec (.of (projectiveGeneralLinearTwoChartRing k p)) ⟶ Spec (.of k) :=
+    AlgebraicGeometry.Spec (.of (projectiveGeneralLinearTwoChartRing k p)) ⟶ AlgebraicGeometry.Spec (.of k) :=
   (projectiveGeneralLinearTwoCover k).f p ≫ (projectiveGeneralLinearTwoScheme k).hom
 
 /-- The ring map underlying the structure morphism of the chart `D(g_p)` is
@@ -470,8 +472,8 @@ theorem ringHomOfSpec_projectiveGeneralLinearTwoChartHom (p : Fin 2 × Fin 2) :
     ringHomOfSpec (projectiveGeneralLinearTwoChartHom k p) =
       projectiveGeneralLinearTwoChartStructure k p := by
   rw [projectiveGeneralLinearTwoChartHom]
-  change ringHomOfSpec (Spec.map (CommRingCat.ofHom (algebraMap _ _)) ≫
-    Spec.map (CommRingCat.ofHom (algebraMap k (projectiveGeneralLinearTwoRing k)))) = _
+  change ringHomOfSpec (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap _ _)) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (projectiveGeneralLinearTwoRing k)))) = _
   rw [ringHomOfSpec_comp, ringHomOfSpec_Spec_map]
 
 /-- The Möbius automorphism of the chart matrix over the chart `D(g_p)`. -/
@@ -493,16 +495,16 @@ private theorem isUnit_det_map {A B : Type u} [CommRing A] [CommRing B] (φ : A 
 /-- If two composites of spectra of ring maps agree, so do the composites of the ring maps. -/
 private theorem comp_eq_of_spec_map_comp_eq {R S₁ S₂ T : Type u} [CommRing R] [CommRing S₁]
     [CommRing S₂] [CommRing T] {α : R →+* S₁} {β : R →+* S₂} {φ₁ : S₁ →+* T} {φ₂ : S₂ →+* T}
-    (hw : Spec.map (CommRingCat.ofHom φ₁) ≫ Spec.map (CommRingCat.ofHom α) =
-      Spec.map (CommRingCat.ofHom φ₂) ≫ Spec.map (CommRingCat.ofHom β)) :
+    (hw : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₁) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom α) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₂) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom β)) :
     φ₁.comp α = φ₂.comp β := by
-  rw [← Spec.map_comp, ← Spec.map_comp] at hw
-  exact congrArg CommRingCat.Hom.hom (Spec.map_injective hw)
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp] at hw
+  exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective hw)
 
 /-- Two matrices over `A` with the same `ev` and with the entry `x` of the first one a unit give
 the same Möbius automorphism. -/
 theorem mobiusAutFunctor_eq_of_projectiveGeneralLinearTwoEval_eq {A : Type u} [CommRing A]
-    (h : Spec (.of A) ⟶ Spec (.of k)) {σ : k →+* A} {M N : Matrix (Fin 2) (Fin 2) A}
+    (h : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of k)) {σ : k →+* A} {M N : Matrix (Fin 2) (Fin 2) A}
     (hM : IsUnit M.det) (hN : IsUnit N.det)
     (e : projectiveGeneralLinearTwoEval σ M hM = projectiveGeneralLinearTwoEval σ N hN)
     (x : Fin 2 × Fin 2) (hx : IsUnit (M x.1 x.2)) :
@@ -512,7 +514,7 @@ theorem mobiusAutFunctor_eq_of_projectiveGeneralLinearTwoEval_eq {A : Type u} [C
 
 /-- The same, for evaluations along two equal structure maps. -/
 theorem mobiusAutFunctor_eq_of_projectiveGeneralLinearTwoEval_eq_of_eq {A : Type u} [CommRing A]
-    (h : Spec (.of A) ⟶ Spec (.of k)) {σ σ' : k →+* A} (hσ : σ = σ')
+    (h : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of k)) {σ σ' : k →+* A} (hσ : σ = σ')
     {M N : Matrix (Fin 2) (Fin 2) A} (hM : IsUnit M.det) (hN : IsUnit N.det)
     (e : projectiveGeneralLinearTwoEval σ M hM = projectiveGeneralLinearTwoEval σ' N hN)
     (x : Fin 2 × Fin 2) (hx : IsUnit (M x.1 x.2)) :
@@ -541,8 +543,8 @@ def projectiveGeneralLinearTwoOverlapLeft (p p' : Fin 2 × Fin 2) :
 variable (k) in
 /-- The overlap of two charts of `PGL₂` is the spectrum of the overlap ring. -/
 theorem isPullback_projectiveGeneralLinearTwoCover (p p' : Fin 2 × Fin 2) :
-    IsPullback (Spec.map (CommRingCat.ofHom (projectiveGeneralLinearTwoOverlapLeft k p p')))
-      (Spec.map (CommRingCat.ofHom (algebraMap (projectiveGeneralLinearTwoChartRing k p')
+    IsPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveGeneralLinearTwoOverlapLeft k p p')))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (projectiveGeneralLinearTwoChartRing k p')
         (projectiveGeneralLinearTwoOverlapRing k p p'))))
       ((projectiveGeneralLinearTwoCover k).f p) ((projectiveGeneralLinearTwoCover k).f p') := by
   have : IsLocalization ((Submonoid.powers (projectiveGeneralLinearTwoChartElement k p)).map
@@ -550,7 +552,7 @@ theorem isPullback_projectiveGeneralLinearTwoCover (p p' : Fin 2 × Fin 2) :
       (projectiveGeneralLinearTwoOverlapRing k p p') := by
     rw [Submonoid.map_powers]
     infer_instance
-  exact (isPullback_SpecMap_of_isPushout _ _ _ _
+  exact (AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (CommRingCat.isPushout_of_isLocalization
       (algebraMap (projectiveGeneralLinearTwoRing k) (projectiveGeneralLinearTwoChartRing k p'))
       (projectiveGeneralLinearTwoOverlapLeft k p p') (IsLocalization.Away.lift_comp _ _)
@@ -568,31 +570,31 @@ theorem projectiveLineChartAut_compat (p p' : Fin 2 × Fin 2) :
   have hpb := isPullback_projectiveGeneralLinearTwoCover k p p'
   let 𝒱 : (Scheme.coverOverPairObj (projectiveGeneralLinearTwoCover k) p p').left.OpenCover :=
     { I₀ := Unit
-      X _ := Spec (.of (projectiveGeneralLinearTwoOverlapRing k p p'))
+      X _ := AlgebraicGeometry.Spec (.of (projectiveGeneralLinearTwoOverlapRing k p p'))
       f _ := hpb.isoPullback.hom
       mem₀ := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
         refine ⟨fun x ↦ ⟨⟨⟩, hpb.isoPullback.inv x, ?_⟩, fun _ ↦ inferInstance⟩
-        rw [← Scheme.Hom.comp_apply, Iso.inv_hom_id]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.inv_hom_id]
         rfl }
   refine Scheme.aut_ext_of_openCover _ 𝒱 fun i ↦ ?_
   rw [← Functor.map_comp_apply, ← Functor.map_comp_apply, ← op_comp, ← op_comp]
   obtain ⟨φ₁, hφ₁⟩ : ∃ φ₁ : projectiveGeneralLinearTwoChartRing k p →+*
       projectiveGeneralLinearTwoOverlapRing k p p',
-      Spec.map (CommRingCat.ofHom φ₁) = (Scheme.coverOverι 𝒱 i ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₁) = (Scheme.coverOverι 𝒱 i ≫
         Scheme.coverOverPairFst (projectiveGeneralLinearTwoCover k) p p').left :=
     ⟨_, hpb.isoPullback_hom_fst.symm⟩
   obtain ⟨φ₂, hφ₂⟩ : ∃ φ₂ : projectiveGeneralLinearTwoChartRing k p' →+*
       projectiveGeneralLinearTwoOverlapRing k p p',
-      Spec.map (CommRingCat.ofHom φ₂) = (Scheme.coverOverι 𝒱 i ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₂) = (Scheme.coverOverι 𝒱 i ≫
         Scheme.coverOverPairSnd (projectiveGeneralLinearTwoCover k) p p').left :=
     ⟨_, hpb.isoPullback_hom_snd.symm⟩
   have hφ₁₂ : φ₁.comp (algebraMap (projectiveGeneralLinearTwoRing k)
       (projectiveGeneralLinearTwoChartRing k p)) =
       φ₂.comp (algebraMap (projectiveGeneralLinearTwoRing k)
         (projectiveGeneralLinearTwoChartRing k p')) := by
-    have hw : Spec.map (CommRingCat.ofHom φ₁) ≫ (projectiveGeneralLinearTwoCover k).f p =
-        Spec.map (CommRingCat.ofHom φ₂) ≫ (projectiveGeneralLinearTwoCover k).f p' := by
+    have hw : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₁) ≫ (projectiveGeneralLinearTwoCover k).f p =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₂) ≫ (projectiveGeneralLinearTwoCover k).f p' := by
       rw [hφ₁, hφ₂]
       exact (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) pullback.condition).trans
         (Category.assoc _ _ _).symm)
@@ -643,13 +645,13 @@ theorem autFunctor_map_coverOverι_universalAut (p : Fin 2 × Fin 2) :
     (fun p ↦ projectiveLineChartAut k p) projectiveLineChartAut_compat).choose_spec p
 
 /-- **The morphism `Spec A ⟶ PGL₂` of an invertible matrix**, given by `ev_M`. -/
-def evaluationOver {A : Type u} [CommRing A] (h : Spec (.of A) ⟶ Spec (.of k))
+def evaluationOver {A : Type u} [CommRing A] (h : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of k))
     (M : Matrix (Fin 2) (Fin 2) A) (hM : IsUnit M.det) :
     Over.mk h ⟶ projectiveGeneralLinearTwoScheme k :=
-  Over.homMk (Spec.map (CommRingCat.ofHom (projectiveGeneralLinearTwoEval (ringHomOfSpec h) M hM)))
+  Over.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveGeneralLinearTwoEval (ringHomOfSpec h) M hM)))
     (by
-      change _ ≫ Spec.map (CommRingCat.ofHom (algebraMap k _)) = h
-      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp,
+      change _ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k _)) = h
+      rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
         projectiveGeneralLinearTwoEval_comp_algebraMap, Spec_map_ringHomOfSpec])
 
 /-- The entries of an invertible matrix generate the unit ideal. -/
@@ -665,16 +667,16 @@ theorem span_entries_eq_top {A : Type u} [CommRing A] {M : Matrix (Fin 2) (Fin 2
 
 /-- The cover of `Spec A` by the basic opens of the entries of an invertible matrix. -/
 abbrev entriesCover {A : Type u} [CommRing A] {M : Matrix (Fin 2) (Fin 2) A} (hM : IsUnit M.det) :
-    (Spec (.of A)).OpenCover where
+    (AlgebraicGeometry.Spec (.of A)).OpenCover where
   I₀ := Fin 2 × Fin 2
-  X x := Spec (.of (Localization.Away (M x.1 x.2)))
-  f _ := Spec.map (CommRingCat.ofHom (algebraMap A _))
-  mem₀ := (Scheme.affineOpenCoverOfSpanRangeEqTop (R := .of A) (fun x : Fin 2 × Fin 2 ↦ M x.1 x.2)
+  X x := AlgebraicGeometry.Spec (.of (Localization.Away (M x.1 x.2)))
+  f _ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A _))
+  mem₀ := (AlgebraicGeometry.Scheme.affineOpenCoverOfSpanRangeEqTop (R := .of A) (fun x : Fin 2 × Fin 2 ↦ M x.1 x.2)
     (span_entries_eq_top hM)).openCover.mem₀
 
 /-- **The universal automorphism pulls back along `ev_M` to the Möbius automorphism of `M`.** -/
 theorem autFunctor_map_evaluationOver_universalAut {A : Type u} [CommRing A]
-    (h : Spec (.of A) ⟶ Spec (.of k)) (M : Matrix (Fin 2) (Fin 2) A) (hM : IsUnit M.det) :
+    (h : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of k)) (M : Matrix (Fin 2) (Fin 2) A) (hM : IsUnit M.det) :
     (Scheme.autFunctor (projectiveLineOver k)).map (evaluationOver h M hM).op
         (projectiveLineUniversalAut k) =
       mobiusAutFunctor h M hM := by
@@ -698,17 +700,17 @@ theorem autFunctor_map_evaluationOver_universalAut {A : Type u} [CommRing A]
       (projectiveGeneralLinearTwoChartElement k x)]
     intro hmem
     exact y.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem hunit)
-  set l := IsOpenImmersion.lift ((projectiveGeneralLinearTwoCover k).f x)
+  set l := AlgebraicGeometry.IsOpenImmersion.lift ((projectiveGeneralLinearTwoCover k).f x)
     ((entriesCover hM).f x ≫ (evaluationOver h M hM).left) hrange
   have hl : l ≫ (projectiveGeneralLinearTwoCover k).f x =
-      (entriesCover hM).f x ≫ (evaluationOver h M hM).left := IsOpenImmersion.lift_fac _ _ _
+      (entriesCover hM).f x ≫ (evaluationOver h M hM).left := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   obtain ⟨φ, hφ⟩ : ∃ φ : projectiveGeneralLinearTwoChartRing k x →+* Localization.Away (M x.1 x.2),
-      Spec.map (CommRingCat.ofHom φ) = l :=
-    ⟨(Spec.preimage l).hom, by rw [CommRingCat.ofHom_hom, Spec.map_preimage]⟩
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) = l :=
+    ⟨(AlgebraicGeometry.Spec.preimage l).hom, by rw [CommRingCat.ofHom_hom, AlgebraicGeometry.Spec.map_preimage]⟩
   let q : Scheme.coverOverObj (T := Over.mk h) (entriesCover hM) x ⟶
       Scheme.coverOverObj (projectiveGeneralLinearTwoCover k) x :=
-    Over.homMk (Spec.map (CommRingCat.ofHom φ)) (by
-      change Spec.map (CommRingCat.ofHom φ) ≫ (projectiveGeneralLinearTwoCover k).f x ≫
+    Over.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (by
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ (projectiveGeneralLinearTwoCover k).f x ≫
         (projectiveGeneralLinearTwoScheme k).hom = (entriesCover hM).f x ≫ h
       rw [hφ, ← Category.assoc, hl, Category.assoc]
       exact congrArg (_ ≫ ·) (Over.w (evaluationOver h M hM)))
@@ -755,25 +757,25 @@ section Subordinate
 
 /-- An affine open neighbourhood of `y` inside `U y`, given by an open immersion from the
 spectrum of a ring. -/
-theorem exists_spec_subordinate {Y : Scheme.{u}} (U : Y → Y.Opens) (hU : ∀ y, y ∈ U y) (y : Y) :
-    ∃ (R : CommRingCat.{u}) (f : Spec R ⟶ Y), IsOpenImmersion f ∧ y ∈ Set.range f ∧
+theorem exists_spec_subordinate {Y : AlgebraicGeometry.Scheme.{u}} (U : Y → Y.Opens) (hU : ∀ y, y ∈ U y) (y : Y) :
+    ∃ (R : CommRingCat.{u}) (f : AlgebraicGeometry.Spec R ⟶ Y), AlgebraicGeometry.IsOpenImmersion f ∧ y ∈ Set.range f ∧
       Set.range f ⊆ U y :=
-  Scheme.exists_affine_mem_range_and_range_subset (hU y)
+  AlgebraicGeometry.Scheme.exists_affine_mem_range_and_range_subset (hU y)
 
 /-- **The open cover of `Y` by affine opens `Spec A_y ∋ y` contained in prescribed neighbourhoods
 `U y`.** Each member is the spectrum of a ring written as `Spec (.of A)`. -/
-abbrev subordinateAffineCover {Y : Scheme.{u}} (U : Y → Y.Opens) (hU : ∀ y, y ∈ U y) :
+abbrev subordinateAffineCover {Y : AlgebraicGeometry.Scheme.{u}} (U : Y → Y.Opens) (hU : ∀ y, y ∈ U y) :
     Y.OpenCover where
   I₀ := Y
-  X y := Spec (.of ↑(exists_spec_subordinate U hU y).choose)
+  X y := AlgebraicGeometry.Spec (.of ↑(exists_spec_subordinate U hU y).choose)
   f y := (exists_spec_subordinate U hU y).choose_spec.choose
   mem₀ := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun y ↦ ⟨y, (exists_spec_subordinate U hU y).choose_spec.choose_spec.2.1⟩,
       fun y ↦ (exists_spec_subordinate U hU y).choose_spec.choose_spec.1⟩
 
 /-- The member of `subordinateAffineCover U hU` at `y` lands in `U y`. -/
-theorem range_subordinateAffineCover_subset {Y : Scheme.{u}} (U : Y → Y.Opens)
+theorem range_subordinateAffineCover_subset {Y : AlgebraicGeometry.Scheme.{u}} (U : Y → Y.Opens)
     (hU : ∀ y, y ∈ U y) (y : Y) :
     Set.range ((subordinateAffineCover U hU).f y) ⊆ U y :=
   (exists_spec_subordinate U hU y).choose_spec.choose_spec.2.2
@@ -784,8 +786,8 @@ end Subordinate
 
 /-- A ring map whose spectrum lands in a basic open inverts the element. -/
 theorem isUnit_of_range_subset {R A : Type u} [CommRing R] [CommRing A] (φ : R →+* A) (r : R)
-    (h : Set.range (Spec.map (CommRingCat.ofHom φ)) ⊆
-      Set.range (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away r))))) :
+    (h : Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) ⊆
+      Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away r))))) :
     IsUnit (φ r) := by
   by_contra hr
   obtain ⟨m, hm, hrm⟩ := Ideal.exists_le_maximal (Ideal.span {φ r})
@@ -798,19 +800,19 @@ theorem isUnit_of_range_subset {R A : Type u} [CommRing R] [CommRing A] (φ : R 
 
 /-- **A morphism `Spec A ⟶ PGL₂` over `k` landing in a chart `D(g_p)` is `ev_M` for an invertible
 matrix `M` over `A`.** -/
-theorem exists_eq_evaluationOver {A : Type u} [CommRing A] (h : Spec (.of A) ⟶ Spec (.of k))
+theorem exists_eq_evaluationOver {A : Type u} [CommRing A] (h : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of k))
     (c : Over.mk h ⟶ projectiveGeneralLinearTwoScheme k) (p : Fin 2 × Fin 2)
     (hc : Set.range c.left ⊆ Set.range ((projectiveGeneralLinearTwoCover k).f p)) :
     ∃ (M : Matrix (Fin 2) (Fin 2) A) (hM : IsUnit M.det), c = evaluationOver h M hM := by
   obtain ⟨ρ, hρ⟩ : ∃ ρ : projectiveGeneralLinearTwoRing k →+* A,
-      Spec.map (CommRingCat.ofHom ρ) = c.left :=
-    ⟨(Spec.preimage c.left).hom, by rw [CommRingCat.ofHom_hom, Spec.map_preimage]⟩
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) = c.left :=
+    ⟨(AlgebraicGeometry.Spec.preimage c.left).hom, by rw [CommRingCat.ofHom_hom, AlgebraicGeometry.Spec.map_preimage]⟩
   have hσ : ρ.comp (algebraMap k _) = ringHomOfSpec h := by
-    have hw : Spec.map (CommRingCat.ofHom ρ) ≫ Spec.map (CommRingCat.ofHom (algebraMap k _)) =
+    have hw : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k _)) =
         h := by
       rw [hρ]
       exact Over.w c
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp] at hw
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp] at hw
     rw [← hw, ringHomOfSpec_Spec_map]
   have hunit : IsUnit (ρ (projectiveGeneralLinearTwoChartElement k p)) :=
     isUnit_of_range_subset ρ _ (by rw [hρ]; exact hc)
@@ -823,7 +825,7 @@ theorem exists_eq_evaluationOver {A : Type u} [CommRing A] (h : Spec (.of A) ⟶
 
 /-- **Injectivity**: two morphisms to `PGL₂` pulling the universal automorphism back to the same
 automorphism are equal. -/
-theorem eq_of_autFunctor_map_universalAut_eq {T : Over (Spec (.of k))}
+theorem eq_of_autFunctor_map_universalAut_eq {T : Over (AlgebraicGeometry.Spec (.of k))}
     (a b : T ⟶ projectiveGeneralLinearTwoScheme k)
     (hab : (Scheme.autFunctor (projectiveLineOver k)).map a.op (projectiveLineUniversalAut k) =
       (Scheme.autFunctor (projectiveLineOver k)).map b.op (projectiveLineUniversalAut k)) :
@@ -858,7 +860,7 @@ theorem eq_of_autFunctor_map_universalAut_eq {T : Over (Spec (.of k))}
   exact congrArg Over.Hom.left this
 
 /-- **Surjectivity**: every automorphism of `ℙ¹_T` is pulled back from the universal one. -/
-theorem exists_autFunctor_map_universalAut_eq {T : Over (Spec (.of k))}
+theorem exists_autFunctor_map_universalAut_eq {T : Over (AlgebraicGeometry.Spec (.of k))}
     (ψ : (Scheme.autFunctor (projectiveLineOver k)).obj (op T)) :
     ∃ a : T ⟶ projectiveGeneralLinearTwoScheme k,
       (Scheme.autFunctor (projectiveLineOver k)).map a.op (projectiveLineUniversalAut k) = ψ := by
@@ -941,7 +943,7 @@ def projectiveLineAutFunctorRepresentableBy :
 matrix**: under the identification of `PGL₂` with the automorphism functor of `ℙ¹_k`, a point
 `M ∈ GL₂(A)` goes to `μ_M`. -/
 theorem projectiveLineAutFunctorRepresentableBy_homEquiv_evaluationOver {A : Type u} [CommRing A]
-    (h : Spec (.of A) ⟶ Spec (.of k)) (M : Matrix (Fin 2) (Fin 2) A) (hM : IsUnit M.det) :
+    (h : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of k)) (M : Matrix (Fin 2) (Fin 2) A) (hM : IsUnit M.det) :
     (projectiveLineAutFunctorRepresentableBy k).homEquiv (evaluationOver h M hM) =
       mobiusAutFunctor h M hM :=
   autFunctor_map_evaluationOver_universalAut h M hM
@@ -949,19 +951,19 @@ theorem projectiveLineAutFunctorRepresentableBy_homEquiv_evaluationOver {A : Typ
 
 variable (k) in
 /-- `GL₂` as a `k`-scheme. -/
-abbrev generalLinearTwoOver : Over (Spec (.of k)) :=
-  Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k (generalLinearTwoCoordinateRing k))))
+abbrev generalLinearTwoOver : Over (AlgebraicGeometry.Spec (.of k)) :=
+  Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (generalLinearTwoCoordinateRing k))))
 
 variable (k) in
 /-- The quotient morphism `GL₂ ⟶ PGL₂` of `k`-schemes. -/
 def generalLinearTwoToProjectiveOver :
     generalLinearTwoOver k ⟶ projectiveGeneralLinearTwoScheme k :=
   Over.homMk (generalLinearTwoToProjective k) (by
-    change Spec.map (CommRingCat.ofHom (projectiveGeneralLinearTwoRing k).val.toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap k (projectiveGeneralLinearTwoRing k))) =
-        Spec.map (CommRingCat.ofHom (algebraMap k (generalLinearTwoCoordinateRing k)))
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    exact congrArg (fun φ ↦ Spec.map (CommRingCat.ofHom φ))
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveGeneralLinearTwoRing k).val.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (projectiveGeneralLinearTwoRing k))) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (generalLinearTwoCoordinateRing k)))
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
+    exact congrArg (fun φ ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
       (AlgHom.comp_algebraMap (projectiveGeneralLinearTwoRing k).val))
 
 variable (k) in
@@ -974,10 +976,11 @@ theorem projectiveLineAutFunctorRepresentableBy_homEquiv_quotient :
         (isUnit_generalLinearTwoUniversalMatrix_det k) := by
   have e₂ := projectiveGeneralLinearTwoEval_universalMatrix_of_eq k
     (ringHomOfSpec_Spec_map (algebraMap k (generalLinearTwoCoordinateRing k)))
-  have : evaluationOver (Spec.map (CommRingCat.ofHom
+  have : evaluationOver (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap k (generalLinearTwoCoordinateRing k)))) (generalLinearTwoUniversalMatrix k)
       (isUnit_generalLinearTwoUniversalMatrix_det k) = generalLinearTwoToProjectiveOver k :=
-    Over.OverMorphism.ext (congrArg (fun φ ↦ Spec.map (CommRingCat.ofHom φ)) e₂)
+    Over.OverMorphism.ext (congrArg (fun φ ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) e₂)
   rw [← this, projectiveLineAutFunctorRepresentableBy_homEquiv_evaluationOver]
 
 end AlgebraicGeometry
+end Stacks

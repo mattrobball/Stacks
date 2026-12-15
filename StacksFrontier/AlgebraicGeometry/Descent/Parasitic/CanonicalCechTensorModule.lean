@@ -37,13 +37,15 @@ valued in a subtype, whose second component is that specification.
 * [Stacks Project, Tag 023I](https://stacks.math.columbia.edu/tag/023I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TensorProduct
 
 universe u v w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 
 variable (R : Type u) (A : Type v) [CommRing R] [CommRing A] [Algebra R A]
@@ -581,3 +583,4 @@ public theorem canonicalDescent_cosimplicialModule
 end ModuleCat
 
 end
+end Stacks

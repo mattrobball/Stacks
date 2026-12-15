@@ -77,19 +77,21 @@ common-target case, and that is the case the square below is built from.
 * [Stacks Project, Tag 050Q](https://stacks.math.columbia.edu/tag/050Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒯₁ 𝒯₂ 𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒯₁ 𝒯₂ 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
     (BigFppfOver B S hS)) (x : 𝒯₁ ⟶ 𝒳) (y : 𝒯₂ ⟶ 𝒳)
 
 /-- **The over-the-site form of Stacks 02XE.** The 2-commutative square
@@ -108,27 +110,27 @@ product `AlgebraicGeometry.Stack.twoFibreProduct` of `x` and `y`. Its first proj
 forgetful 1-morphism `(U, t₁, t₂, φ) ↦ (t₁, t₂)` to the product, its second projection is
 `(U, t₁, t₂, φ) ↦ y t₂`, and the 2-cell filling it has components `(φ, 𝟙)`. -/
 noncomputable def relativeDiagonalSquare :
-    Bicategory.TwoCommSq (CatFiberedInGroupoids.productMap x y) (diagonal B S hS 𝒳) where
+    CategoryTheory.Bicategory.TwoCommSq (CategoryTheory.CatFiberedInGroupoids.productMap x y) (diagonal B S hS 𝒳) where
   pt := twoFibreProduct B S hS 𝒳 𝒯₁ 𝒯₂ x.hom y.hom
   fst := Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.toProduct 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p x.hom.toFunctor
+    { toFunctor := CategoryTheory.TwoFibreProductOver.toProduct 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p x.hom.toFunctor
         y.hom.toFunctor
-      w := TwoFibreProductOver.toProduct_comp_structureFunctor .. }
+      w := CategoryTheory.TwoFibreProductOver.toProduct_comp_structureFunctor .. }
   snd := Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.snd 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p x.hom.toFunctor
+    { toFunctor := CategoryTheory.TwoFibreProductOver.snd 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p x.hom.toFunctor
         y.hom.toFunctor ⋙ y.hom.toFunctor
       w := by
-        have h : TwoFibreProductOver.snd 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p x.hom.toFunctor
+        have h : CategoryTheory.TwoFibreProductOver.snd 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p x.hom.toFunctor
               y.hom.toFunctor ⋙ (y.hom.toFunctor ⋙ 𝒳.val.p) =
-            TwoFibreProductOver.structureFunctor 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p x.hom.toFunctor
+            CategoryTheory.TwoFibreProductOver.structureFunctor 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p x.hom.toFunctor
               y.hom.toFunctor := by
-          rw [y.hom.w, TwoFibreProductOver.snd_comp_eq]
+          rw [y.hom.w, CategoryTheory.TwoFibreProductOver.snd_comp_eq]
         exact h }
   iso := Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso
-    (TwoFibreProductOver.toProductDiagonalIso x.hom.toFunctor y.hom.toFunctor x.hom.w y.hom.w)
-    (fun P => TwoFibreProductOver.structureFunctor_isHomLift _ (𝟙 P.base) P.vertical))
+    (CategoryTheory.TwoFibreProductOver.toProductDiagonalIso x.hom.toFunctor y.hom.toFunctor x.hom.w y.hom.w)
+    (fun P => CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift _ (𝟙 P.base) P.vertical))
 
-variable (T : Bicategory.TwoCommSq (CatFiberedInGroupoids.productMap x y) (diagonal B S hS 𝒳))
+variable (T : CategoryTheory.Bicategory.TwoCommSq (CategoryTheory.CatFiberedInGroupoids.productMap x y) (diagonal B S hS 𝒳))
 
 /-- The mediating 1-morphism from a 2-commutative square `T` over the same cospan into the apex
 `𝒯₁ ×_𝒳 𝒯₂` of `relativeDiagonalSquare`: on an object `s` of `T` it is
@@ -137,66 +139,66 @@ variable (T : Bicategory.TwoCommSq (CatFiberedInGroupoids.productMap x y) (diago
 noncomputable def relativeDiagonalLift :
     T.pt ⟶ (relativeDiagonalSquare B S hS 𝒯₁ 𝒯₂ 𝒳 x y).pt :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.coneLift x.hom.w y.hom.w T.pt.val.p T.fst.hom.toFunctor
-        T.snd.hom.toFunctor (CatFiberedInGroupoids.underlyingIso T.iso) T.fst.hom.w
+    { toFunctor := CategoryTheory.TwoFibreProductOver.coneLift x.hom.w y.hom.w T.pt.val.p T.fst.hom.toFunctor
+        T.snd.hom.toFunctor (CategoryTheory.CatFiberedInGroupoids.underlyingIso T.iso) T.fst.hom.w
         (fun s => T.iso.hom.hom.isHomLift' s)
-      w := TwoFibreProductOver.coneLift_comp_structureFunctor .. }
+      w := CategoryTheory.TwoFibreProductOver.coneLift_comp_structureFunctor .. }
 
 /-- `relativeDiagonalLift` as a morphism of 2-commutative squares in the sense of
 Stacks 003O: its two comparison 2-isomorphisms and their compatibility square. -/
 noncomputable def relativeDiagonalLiftCone :
-    Bicategory.TwoCommSq.PreHom T (relativeDiagonalSquare B S hS 𝒯₁ 𝒯₂ 𝒳 x y) where
+    CategoryTheory.Bicategory.TwoCommSq.PreHom T (relativeDiagonalSquare B S hS 𝒯₁ 𝒯₂ 𝒳 x y) where
   hom := relativeDiagonalLift B S hS 𝒯₁ 𝒯₂ 𝒳 x y T
   isoFst := Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso
-    (TwoFibreProductOver.coneLiftProductIso x.hom.w y.hom.w T.pt.val.p T.fst.hom.toFunctor
-      T.snd.hom.toFunctor (CatFiberedInGroupoids.underlyingIso T.iso) T.fst.hom.w
+    (CategoryTheory.TwoFibreProductOver.coneLiftProductIso x.hom.w y.hom.w T.pt.val.p T.fst.hom.toFunctor
+      T.snd.hom.toFunctor (CategoryTheory.CatFiberedInGroupoids.underlyingIso T.iso) T.fst.hom.w
       (fun s => T.iso.hom.hom.isHomLift' s))
-    (fun s => TwoFibreProductOver.coneLiftProductIso_hom_app_isHomLift x.hom.w y.hom.w
+    (fun s => CategoryTheory.TwoFibreProductOver.coneLiftProductIso_hom_app_isHomLift x.hom.w y.hom.w
       T.pt.val.p T.fst.hom.toFunctor T.snd.hom.toFunctor
-      (CatFiberedInGroupoids.underlyingIso T.iso) T.fst.hom.w
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso T.iso) T.fst.hom.w
       (fun s => T.iso.hom.hom.isHomLift' s) s))
   isoSnd := Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso
-    (TwoFibreProductOver.coneLiftBaseIso x.hom.w y.hom.w T.pt.val.p T.fst.hom.toFunctor
-      T.snd.hom.toFunctor (CatFiberedInGroupoids.underlyingIso T.iso) T.fst.hom.w
+    (CategoryTheory.TwoFibreProductOver.coneLiftBaseIso x.hom.w y.hom.w T.pt.val.p T.fst.hom.toFunctor
+      T.snd.hom.toFunctor (CategoryTheory.CatFiberedInGroupoids.underlyingIso T.iso) T.fst.hom.w
       (fun s => T.iso.hom.hom.isHomLift' s))
-    (fun s => TwoFibreProductOver.coneLiftBaseIso_hom_app_isHomLift x.hom.w y.hom.w
+    (fun s => CategoryTheory.TwoFibreProductOver.coneLiftBaseIso_hom_app_isHomLift x.hom.w y.hom.w
       T.pt.val.p T.fst.hom.toFunctor T.snd.hom.toFunctor
-      (CatFiberedInGroupoids.underlyingIso T.iso) T.fst.hom.w
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso T.iso) T.fst.hom.w
       (fun s => T.iso.hom.hom.isHomLift' s) s))
   compat := Bicategory.InducedBicategory.hom₂_ext (BasedNatTrans.ext _ _ (NatTrans.ext (funext
-    (fun s => TwoFibreProductOver.coneCompat_id x.hom.w y.hom.w T.pt.val.p T.fst.hom.toFunctor
-      T.snd.hom.toFunctor (CatFiberedInGroupoids.underlyingIso T.iso) T.fst.hom.w
+    (fun s => CategoryTheory.TwoFibreProductOver.coneCompat_id x.hom.w y.hom.w T.pt.val.p T.fst.hom.toFunctor
+      T.snd.hom.toFunctor (CategoryTheory.CatFiberedInGroupoids.underlyingIso T.iso) T.fst.hom.w
       (fun s => T.iso.hom.hom.isHomLift' s) s))))
 
-variable (a : Bicategory.TwoCommSq.PreHom T (relativeDiagonalSquare B S hS 𝒯₁ 𝒯₂ 𝒳 x y))
+variable (a : CategoryTheory.Bicategory.TwoCommSq.PreHom T (relativeDiagonalSquare B S hS 𝒯₁ 𝒯₂ 𝒳 x y))
 
 /-- Uniqueness of the mediating morphism of 2-commutative squares: any other one is related to
 `relativeDiagonalLiftCone` by the 2-cell equivalence of Stacks 003O, so the two agree in the
 category `CategoryTheory.Bicategory.TwoCommSq`. -/
 lemma relativeDiagonalLiftCone_rel :
-    Bicategory.TwoCommSq.PreHom.Rel a (relativeDiagonalLiftCone B S hS 𝒯₁ 𝒯₂ 𝒳 x y T) := by
-  have hid : ∀ s, (CatFiberedInGroupoids.underlyingIso T.iso).hom.app s ≫
-      (TwoFibreProductOver.diagonal (Functor.comp_id 𝒳.val.p)).map
-        ((CatFiberedInGroupoids.underlyingIso a.isoSnd).hom.app s) ≫ 𝟙 _ =
-      (TwoFibreProductOver.prodMap x.hom.toFunctor y.hom.toFunctor x.hom.w y.hom.w).map
-          ((CatFiberedInGroupoids.underlyingIso a.isoFst).hom.app s) ≫ 𝟙 _ ≫
-        (TwoFibreProductOver.toProductDiagonalIso x.hom.toFunctor y.hom.toFunctor x.hom.w
+    CategoryTheory.Bicategory.TwoCommSq.PreHom.Rel a (relativeDiagonalLiftCone B S hS 𝒯₁ 𝒯₂ 𝒳 x y T) := by
+  have hid : ∀ s, (CategoryTheory.CatFiberedInGroupoids.underlyingIso T.iso).hom.app s ≫
+      (CategoryTheory.TwoFibreProductOver.diagonal (Functor.comp_id 𝒳.val.p)).map
+        ((CategoryTheory.CatFiberedInGroupoids.underlyingIso a.isoSnd).hom.app s) ≫ 𝟙 _ =
+      (CategoryTheory.TwoFibreProductOver.prodMap x.hom.toFunctor y.hom.toFunctor x.hom.w y.hom.w).map
+          ((CategoryTheory.CatFiberedInGroupoids.underlyingIso a.isoFst).hom.app s) ≫ 𝟙 _ ≫
+        (CategoryTheory.TwoFibreProductOver.toProductDiagonalIso x.hom.toFunctor y.hom.toFunctor x.hom.w
           y.hom.w).hom.app (a.hom.hom.toFunctor.obj s) :=
     fun s => congrArg (fun b => b.hom.app s) a.compat
   refine ⟨Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso
-    (TwoFibreProductOver.coneLiftIso x.hom.w y.hom.w T.pt.val.p T.fst.hom.toFunctor
-      T.snd.hom.toFunctor (CatFiberedInGroupoids.underlyingIso T.iso) T.fst.hom.w
+    (CategoryTheory.TwoFibreProductOver.coneLiftIso x.hom.w y.hom.w T.pt.val.p T.fst.hom.toFunctor
+      T.snd.hom.toFunctor (CategoryTheory.CatFiberedInGroupoids.underlyingIso T.iso) T.fst.hom.w
       (fun s => T.iso.hom.hom.isHomLift' s) a.hom.hom.toFunctor
-      (CatFiberedInGroupoids.underlyingIso a.isoFst) (fun s => a.isoFst.hom.hom.isHomLift' s)
-      (CatFiberedInGroupoids.underlyingIso a.isoSnd) hid)
-    fun s => TwoFibreProductOver.coneLiftIso_hom_app_isHomLift (hc := hid) ..), ?_, ?_⟩
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso a.isoFst) (fun s => a.isoFst.hom.hom.isHomLift' s)
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso a.isoSnd) hid)
+    fun s => CategoryTheory.TwoFibreProductOver.coneLiftIso_hom_app_isHomLift (hc := hid) ..), ?_, ?_⟩
   all_goals
     refine Bicategory.InducedBicategory.hom₂_ext (BasedNatTrans.ext _ _ (NatTrans.ext (funext
       fun s => ?_)))
-  · exact TwoFibreProductOver.coneRelFst
+  · exact CategoryTheory.TwoFibreProductOver.coneRelFst
       (hA := T.fst.hom.w) (ht := fun s => by exact T.iso.hom.hom.isHomLift' s)
       (hiFst := fun s => by exact a.isoFst.hom.hom.isHomLift' s) (hc := hid) ..
-  · exact TwoFibreProductOver.coneRelSnd
+  · exact CategoryTheory.TwoFibreProductOver.coneRelSnd
       (hA := T.fst.hom.w) (ht := fun s => by exact T.iso.hom.hom.isHomLift' s)
       (hiFst := fun s => by exact a.isoFst.hom.hom.isHomLift' s) (hc := hid) ..
 
@@ -210,7 +212,7 @@ Together with Stacks 0302
 projection `𝒯₁ ×_𝒳 𝒯₂ ⟶ 𝒯₁ × 𝒯₂` representable by algebraic spaces as soon as the diagonal of
 `𝒳` is. -/
 noncomputable def isTwoFibreProduct_relativeDiagonalSquare :
-    Bicategory.IsTwoFibreProduct (relativeDiagonalSquare B S hS 𝒯₁ 𝒯₂ 𝒳 x y) := by
+    CategoryTheory.Bicategory.IsTwoFibreProduct (relativeDiagonalSquare B S hS 𝒯₁ 𝒯₂ 𝒳 x y) := by
   refine CategoryTheory.Limits.IsTerminal.ofUniqueHom
     (fun T => _root_.Quotient.mk _ (relativeDiagonalLiftCone B S hS 𝒯₁ 𝒯₂ 𝒳 x y T)) ?_
   intro T a
@@ -220,3 +222,4 @@ noncomputable def isTwoFibreProduct_relativeDiagonalSquare :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

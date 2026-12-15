@@ -43,6 +43,7 @@ property without unfolding the construction.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry
 
 open MvPolynomial
@@ -102,3 +103,4 @@ theorem isWeightedHomogeneous_powerSumPolynomial (p : ℕ) :
   (powerSumPolynomial p).property
 
 end AlgebraicGeometry
+end Stacks

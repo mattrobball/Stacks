@@ -73,15 +73,17 @@ from `cechTermAdjunction` — are confined to a section that takes it as a hypot
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Topos.AbelianPushforward
 open scoped Simplicial
 
 universe v₁ u₁ u
 
 namespace CategoryTheory.CosimplicialObject
+open scoped _root_.CategoryTheory.CosimplicialObject
 
 /-- The differential of the alternating-coface complex of a cosimplicial object in degree `j` is
 the alternating sum of the cofaces out of `⦋j⦌`. -/
@@ -254,3 +256,4 @@ theorem augmentedCechComplex_exactAt_of_injective (F : Sheaf S.totalTopology Ab.
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

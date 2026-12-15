@@ -34,7 +34,7 @@ and the endomorphisms of `𝒪_{Spec A}` commute.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -263,7 +263,7 @@ def pullStructureSheafIso : (pullQ A n).obj 𝐒 ≅ twistShiftQ A n 0 0 :=
 
 /-- **The unit `𝒪_{Spec A} ⟶ Rf_* Lf^* 𝒪_{Spec A}` is an isomorphism.** -/
 instance isIso_pullPushAdj_unit_app : IsIso ((pullPushAdj A n).unit.app 𝐒) :=
-  Adjunction.isIso_unit_app_of_iso_of_commute (pullPushAdj A n) 𝐒
+  CategoryTheory.Adjunction.isIso_unit_app_of_iso_of_commute (pullPushAdj A n) 𝐒
     ((pushTwistZeroIso A n).symm ≪≫ (pushQ A n).mapIso (pullStructureSheafIso A n).symm)
     (structureSheaf_endomorphisms_commute _)
 
@@ -286,8 +286,8 @@ def twistGen : ObjectProperty (quasiCoherentDerivedCategory 𝐏) :=
   fun E => ∃ i : Fin (n + 1), Nonempty (E ≅ twistShiftQ A n (-(i : ℤ)) 0)
 
 /-- **[Stacks, Tag 0A9V]**, as a property of objects of `D_QCoh(𝒪_X)`. -/
-theorem isWeakTriangulatedGenerator_twistGen : (twistGen A n).IsWeakTriangulatedGenerator :=
-  ObjectProperty.isWeakTriangulatedGenerator_of_forall_hom_eq_zero _ _ fun K hK hvan =>
+theorem isWeakTriangulatedGenerator_twistGen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (twistGen A n)) :=
+  CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_of_forall_hom_eq_zero _ _ fun K hK hvan =>
     isZero_of_quasiCoherentHomology_of_forall_hom_twistSum_eq_zero A n K hK fun j g => by
         refine biproduct.hom_ext' _ _ fun i => ?_
         exact (hvan (twistShiftQ A n (-(i : ℤ)) 0) ⟨i, ⟨Iso.refl _⟩⟩ j _).trans comp_zero.symm
@@ -322,7 +322,7 @@ theorem bijective_pushQ_map_twistZero (a : ℤ) :
     Function.Bijective (fun f : (twistShiftQ A n 0 0)⟦a⟧ ⟶ topTwist A n => (pushQ A n).map f) := by
   let := (pullPushAdj A n).leftAdjointCommShift ℤ
   have : IsIso ((pullPushAdj A n).unit.app (𝐒⟦a⟧)) :=
-    Adjunction.isIso_unit_app_of_iso_of_commute (pullPushAdj A n) (𝐒⟦a⟧)
+    CategoryTheory.Adjunction.isIso_unit_app_of_iso_of_commute (pullPushAdj A n) (𝐒⟦a⟧)
       ((shiftFunctor _ a).mapIso (asIso ((pullPushAdj A n).unit.app 𝐒)) ≪≫
         (((pushQ A n).commShiftIso a).app _).symm ≪≫
         (pushQ A n).mapIso (((pullQ A n).commShiftIso a).app 𝐒).symm)
@@ -333,7 +333,7 @@ theorem bijective_pushQ_map_twistZero (a : ℤ) :
   exact bijective_map_of_iso (pushQ A n) (topTwist A n)
     ((shiftFunctor _ a).mapIso (pullStructureSheafIso A n).symm ≪≫
       (((pullQ A n).commShiftIso a).app 𝐒).symm)
-    (Adjunction.bijective_map_leftAdjoint_obj_of_isIso_unit_app (pullPushAdj A n) (𝐒⟦a⟧) _)
+    (CategoryTheory.Adjunction.bijective_map_leftAdjoint_obj_of_isIso_unit_app (pullPushAdj A n) (𝐒⟦a⟧) _)
 
 /-- **The trace map `c : 𝒪(-n-1)[n] ⟶ a(𝒪_{Spec A})` is an isomorphism.** -/
 instance isIso_traceMap : IsIso (traceMap A n) := by

@@ -51,19 +51,21 @@ Everything is stated for arbitrary models `[HasDerivedCategory]` of the two deri
 * [Stacks Project, Tag 0D6X](https://stacks.math.columbia.edu/tag/0D6X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedLowerShriek
 
 namespace AlgebraicGeometry.Stack.LisseEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u w t t'
 
 attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
   Stacks.hasSheafCompose_forget₂_commRingCat Stacks.essentiallySmall_over
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 attribute [local instance] preservesCoveringPullbacks_inclusion
@@ -469,3 +471,4 @@ end StandardModels
 end AlgebraicGeometry.Stack.LisseEtale
 
 end
+end Stacks

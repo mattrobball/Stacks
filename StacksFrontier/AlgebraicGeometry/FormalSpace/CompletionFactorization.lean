@@ -92,17 +92,19 @@ Closedness of `T` is used only to form the reduced closed subspace and the open 
 * [Stacks Project, Tag 0AR6](https://stacks.math.columbia.edu/tag/0AR6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Factoring a morphism with image in `T` through the fibre product -/
 
@@ -153,11 +155,11 @@ points of the presheaf are the points of the scheme, and an Artinian local ring 
 prime. -/
 private theorem subsingleton_points_yoneda_of_isArtinianRing
     {R : CommRingCat.{u}} (hloc : IsLocalRing R) (hart : IsArtinianRing R)
-    (V : BigFppfOver B S hS) (e : (BigFppfOver.toScheme B S hS).obj V ≅ Spec R) :
+    (V : BigFppfOver B S hS) (e : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec R) :
     Subsingleton (Space.points B S hS (yoneda.obj V)) := by
   have := hloc
   have := hart
-  have hspec : Subsingleton ↥(Spec R) := Ring.KrullDimLE.subsingleton_primeSpectrum R
+  have hspec : Subsingleton ↥(AlgebraicGeometry.Spec R) := Ring.KrullDimLE.subsingleton_primeSpectrum R
   have hV : Subsingleton ((BigFppfOver.toScheme B S hS).obj V) := by
     refine ⟨fun z w => ?_⟩
     have hz : e.inv.base (e.hom.base z) = z := by simp
@@ -187,7 +189,7 @@ theorem exists_factorization_of_openComplement_and_completion
     (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (g : Z ⟶ Y)
     (T : Set (Space.points B S hS X)) (hT : IsClosed T)
     (hXnoeth : Space.HasEtaleLocalProperty B S hS X
-      (fun V : Scheme.{u} => IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (hgmono : Mono g) (hgft : Space.IsLocallyOfFiniteType B S hS g)
     (hopen : ∃ v : ((Space.openSubspacesOrderIso B S hS X hX).symm
         ⟨Tᶜ, hT.isOpen_compl⟩).val.toFunctor ⟶ Z,
@@ -207,7 +209,7 @@ theorem exists_factorization_of_openComplement_and_completion
     rw [← Space.openSubspacesOrderIso_apply B S hS X hX Uo, hUo]
     simp
   -- The fibre product and its projection.
-  have hE : IsAlgebraicSpace B S hS (pullback f g) :=
+  have hE : IsAlgebraicSpace B S hS (Limits.pullback f g) :=
     isAlgebraicSpace_pullback B S hS f g hX hZ hY
   have hpMono : Mono (pullback.fst f g) :=
     (IsPullback.of_hasPullback f g).mono_fst_of_mono hgmono
@@ -221,14 +223,14 @@ theorem exists_factorization_of_openComplement_and_completion
   -- Anything with point-set image in `T` factors through the fibre product.
   have key : ∀ {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (i : W ⟶ X),
       Set.range (Space.pointsMap B S hS W i) ⊆ T →
-      ∃ w : W ⟶ pullback f g, w ≫ pullback.fst f g = i := by
+      ∃ w : W ⟶ Limits.pullback f g, w ≫ pullback.fst f g = i := by
     intro W i hi
     obtain ⟨z, hz⟩ := exists_hom_of_range_pointsMap_subset B S hS T f g i hi
       vCompletion hvCompletion
     exact ⟨pullback.lift i z hz.symm, pullback.lift_fst _ _ _⟩
   -- So does the open complement, through the other hypothesis.
   obtain ⟨ell, hell⟩ :
-      ∃ w : Uo.val.toFunctor ⟶ pullback f g, w ≫ pullback.fst f g = Uo.val.ι :=
+      ∃ w : Uo.val.toFunctor ⟶ Limits.pullback f g, w ≫ pullback.fst f g = Uo.val.ι :=
     ⟨pullback.lift Uo.val.ι vOpen hvOpen.symm, pullback.lift_fst _ _ _⟩
   -- The projection is étale at every point.
   have hUnramAt : ∀ y, Space.IsUnramifiedAt B S hS (pullback.fst f g) y :=
@@ -244,18 +246,18 @@ theorem exists_factorization_of_openComplement_and_completion
     have hcentre : Space.pointsMap B S hS (yoneda.obj V') β
         (Space.pointsMap B S hS (yoneda.obj V) (yoneda.map i)
           (q.class B S hS (yoneda.obj V))) =
-        Space.pointsMap B S hS (pullback f g) (pullback.fst f g) x := by
+        Space.pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) x := by
       rw [← Space.pointsMap_comp_apply, ← hcomm, Space.pointsMap_comp_apply, hqx]
     have hβrange : ∀ W : Set (Space.points B S hS X),
-        Space.pointsMap B S hS (pullback f g) (pullback.fst f g) x ∈ W →
+        Space.pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) x ∈ W →
         Set.range (Space.pointsMap B S hS (yoneda.obj V') β) ⊆ W := by
       intro W hW y hy
       obtain ⟨w, rfl⟩ := hy
       rw [hsub.elim w (Space.pointsMap B S hS (yoneda.obj V) (yoneda.map i)
         (q.class B S hS (yoneda.obj V))), hcentre]
       exact hW
-    obtain ⟨γ, hγ⟩ : ∃ γ : yoneda.obj V' ⟶ pullback f g, γ ≫ pullback.fst f g = β := by
-      by_cases hx : Space.pointsMap B S hS (pullback f g) (pullback.fst f g) x ∈ T
+    obtain ⟨γ, hγ⟩ : ∃ γ : yoneda.obj V' ⟶ Limits.pullback f g, γ ≫ pullback.fst f g = β := by
+      by_cases hx : Space.pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) x ∈ T
       · exact key β (hβrange T hx)
       · obtain ⟨βU, hβU⟩ := (Space.factorsThrough_openSubspace_iff_points B S hS hX
           (isAlgebraicSpace_yoneda B S hS V') Uo.val Uo.property β).2
@@ -270,14 +272,14 @@ theorem exists_factorization_of_openComplement_and_completion
       (Space.isEtale_of_forall_isEtaleAt B S hS hE hX _ hEtaleAt)
       (Space.universallyInjective_of_mono B S hS _ hpMono)
   -- It is surjective on points.
-  have hrange : ∀ {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (i : W ⟶ X) (w : W ⟶ pullback f g),
+  have hrange : ∀ {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (i : W ⟶ X) (w : W ⟶ Limits.pullback f g),
       w ≫ pullback.fst f g = i → Set.range (Space.pointsMap B S hS W i) ⊆
-        Set.range (Space.pointsMap B S hS (pullback f g) (pullback.fst f g)) := by
+        Set.range (Space.pointsMap B S hS (Limits.pullback f g) (pullback.fst f g)) := by
     rintro W _ w rfl
     rw [Space.pointsMap_comp]
     exact Set.range_comp_subset_range _ _
   have hSurj : Function.Surjective
-      (Space.pointsMap B S hS (pullback f g) (pullback.fst f g)) := by
+      (Space.pointsMap B S hS (Limits.pullback f g) (pullback.fst f g)) := by
     intro x
     by_cases hx : x ∈ T
     · have hred := Space.range_pointsMap_ι_reducedClosedSubspace B S hS X hX T hT
@@ -292,3 +294,4 @@ theorem exists_factorization_of_openComplement_and_completion
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

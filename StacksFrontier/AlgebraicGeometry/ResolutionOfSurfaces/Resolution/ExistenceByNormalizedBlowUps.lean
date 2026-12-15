@@ -50,14 +50,16 @@ normalized blowing ups.
 * [Stacks Project, Tag 0BGM](https://stacks.math.columbia.edu/tag/0BGM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.IsLocalRing
 open AlgebraicGeometry.SemistableReduction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transporting a normalized blowing up along an isomorphism -/
 
@@ -65,7 +67,7 @@ namespace AlgebraicGeometry
 being blown up: the reduced closed subscheme at the point pulls back to the one at its image,
 the blowups of the two are therefore isomorphic over the isomorphism, and so are their
 normalizations. -/
-theorem exists_normalizedBlowUpScheme_iso_of_iso {Z W : Scheme.{u}} (e : Z ≅ W)
+theorem exists_normalizedBlowUpScheme_iso_of_iso {Z W : AlgebraicGeometry.Scheme.{u}} (e : Z ≅ W)
     (hZ : ∀ U : Z.Opens, IsCompact (U : Set Z) → (irreducibleComponents U).Finite)
     (hW : ∀ U : W.Opens, IsCompact (U : Set W) → (irreducibleComponents U).Finite)
     (z : Z) (hz : IsClosed ({z} : Set Z)) (hz' : IsClosed ({e.hom z} : Set W)) :
@@ -74,7 +76,7 @@ theorem exists_normalizedBlowUpScheme_iso_of_iso {Z W : Scheme.{u}} (e : Z ≅ W
       m.hom ≫ Stacks.Blowup.normalizedBlowUp W hW (e.hom z) hz' =
         Stacks.Blowup.normalizedBlowUp Z hZ z hz ≫ e.hom := by
   set J : W.IdealSheafData :=
-    Scheme.IdealSheafData.vanishingIdeal (⟨{e.hom z}, hz'⟩ : Closeds W) with hJ
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{e.hom z}, hz'⟩ : Closeds W) with hJ
   obtain ⟨_, hideal⟩ :=
     AlgebraicGeometry.vanishingIdeal_singleton_comap_of_isIso e.hom (e.hom z) hz' z rfl
   have key : ∀ K : Z.IdealSheafData, K = J.comap e.hom →
@@ -82,7 +84,7 @@ theorem exists_normalizedBlowUpScheme_iso_of_iso {Z W : Scheme.{u}} (e : Z ≅ W
     intro K hK
     cases hK
     exact AlgebraicGeometry.exists_blowUp_iso_comap_of_isIso e.hom J
-  obtain ⟨d, hd⟩ := key (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z))
+  obtain ⟨d, hd⟩ := key (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z))
     hideal.symm
   obtain ⟨m, hm⟩ := AlgebraicGeometry.exists_normalizationScheme_iso_of_iso d
     (Stacks.Blowup.finite_irreducibleComponents_blowUp _ hZ)
@@ -90,14 +92,14 @@ theorem exists_normalizedBlowUpScheme_iso_of_iso {Z W : Scheme.{u}} (e : Z ≅ W
   refine ⟨m, ?_⟩
   change m.hom ≫ Scheme.normalization (blowUp J)
       (Stacks.Blowup.finite_irreducibleComponents_blowUp J hW) ≫ blowUpToBase J =
-    (Scheme.normalization (blowUp (Scheme.IdealSheafData.vanishingIdeal
+    (Scheme.normalization (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (⟨{z}, hz⟩ : Closeds Z)))
         (Stacks.Blowup.finite_irreducibleComponents_blowUp _ hZ) ≫
-      blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z))) ≫ e.hom
+      blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z))) ≫ e.hom
   rw [← Category.assoc, hm, Category.assoc, hd, Category.assoc]
 
 /-- The image of a closed point under an isomorphism is a closed point. -/
-private theorem isClosed_singleton_image_of_iso {Z W : Scheme.{u}} (e : Z ≅ W) (z : Z)
+private theorem isClosed_singleton_image_of_iso {Z W : AlgebraicGeometry.Scheme.{u}} (e : Z ≅ W) (z : Z)
     (hz : IsClosed ({z} : Set Z)) : IsClosed ({e.hom z} : Set W) := by
   have hset : ({e.hom z} : Set W) = e.inv ⁻¹' ({z} : Set Z) := by
     ext y
@@ -110,29 +112,29 @@ private theorem isClosed_singleton_image_of_iso {Z W : Scheme.{u}} (e : Z ≅ W)
 /-! ### Sequences of normalized blowups as chains -/
 
 /-- A Nagata scheme is locally Noetherian. -/
-private theorem isLocallyNoetherian_of_isNagataScheme {Y : Scheme.{u}} (hY : IsNagataScheme Y) :
-    IsLocallyNoetherian Y :=
+private theorem isLocallyNoetherian_of_isNagataScheme {Y : AlgebraicGeometry.Scheme.{u}} (hY : IsNagataScheme Y) :
+    AlgebraicGeometry.IsLocallyNoetherian Y :=
   ((isNagataScheme_iff_isLocallyNoetherian_and_isUniversallyJapaneseScheme Y).mp hY).1
 
 /-- If `f` is proper and `e.hom ≫ g = f` for an isomorphism `e`, then `g` is proper. -/
-private theorem isProper_of_iso_hom_comp_eq {X W Y : Scheme.{u}} {f : X ⟶ Y} {g : W ⟶ Y}
-    (e : X ≅ W) (he : e.hom ≫ g = f) (hf : IsProper f) : IsProper g := by
+private theorem isProper_of_iso_hom_comp_eq {X W Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : W ⟶ Y}
+    (e : X ≅ W) (he : e.hom ≫ g = f) (hf : AlgebraicGeometry.IsProper f) : AlgebraicGeometry.IsProper g := by
   have hg : e.inv ≫ f = g := by rw [← he, Iso.inv_hom_id_assoc]
   have := hf
-  exact hg ▸ (inferInstance : IsProper (e.inv ≫ f))
+  exact hg ▸ (inferInstance : AlgebraicGeometry.IsProper (e.inv ≫ f))
 
 /-- Over a normal Nagata base, a finite sequence of normalized blowups at closed points is a
 chain of normalized blowups in the sense of [Stacks, Tag 0BGL], up to an isomorphism of the
 total space commuting with the morphisms to the base: the normalization with which such a chain
 begins is an isomorphism over a normal base. -/
-theorem exists_normalizedBlowUpChain_of_normalizedBlowUpSeq {Y : Scheme.{u}} [IsNormal Y]
+theorem exists_normalizedBlowUpChain_of_normalizedBlowUpSeq {Y : AlgebraicGeometry.Scheme.{u}} [IsNormal Y]
     (hNagata : IsNagataScheme Y)
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite)
-    {X : Scheme.{u}} {f : X ⟶ Y} (hseq : NormalizedBlowUpSeq Y X f) :
-    ∃ (W : Scheme.{u}) (g : W ⟶ Y) (e : X ≅ W),
+    {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} (hseq : NormalizedBlowUpSeq Y X f) :
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (g : W ⟶ Y) (e : X ≅ W),
       NormalizedBlowUpChain Y hY W g ∧ e.hom ≫ g = f := by
   have := isLocallyNoetherian_of_isNagataScheme hNagata
-  have hνfinite : IsFinite (Scheme.normalization Y hY) := Scheme.isFinite_normalization hNagata hY
+  have hνfinite : AlgebraicGeometry.IsFinite (Scheme.normalization Y hY) := Scheme.isFinite_normalization hNagata hY
   induction hseq with
   | refl =>
     have hiso : IsIso (Scheme.normalization Y hY) :=
@@ -148,7 +150,7 @@ theorem exists_normalizedBlowUpChain_of_normalizedBlowUpSeq {Y : Scheme.{u}} [Is
     have hWnagata : IsNagataScheme W := isNagataScheme_of_locallyOfFiniteType e.inv hXnagata
     have := isProper_of_iso_hom_comp_eq e he hfproper
     have := Stacks.Blowup.isProper_normalizedBlowUp hW (e.hom x) hz' hWnagata
-    have hcomp : IsProper (Stacks.Blowup.normalizedBlowUp W hW (e.hom x) hz' ≫ g) :=
+    have hcomp : AlgebraicGeometry.IsProper (Stacks.Blowup.normalizedBlowUp W hW (e.hom x) hz' ≫ g) :=
       inferInstance
     obtain ⟨m, hm⟩ := exists_normalizedBlowUpScheme_iso_of_iso e hX hW x hx hz'
     refine ⟨_, _, m, hchain.blowUp hW (e.hom x) hz' hcomp, ?_⟩
@@ -157,8 +159,8 @@ theorem exists_normalizedBlowUpChain_of_normalizedBlowUpSeq {Y : Scheme.{u}} [Is
 /-- Over a normal Nagata base, a finite sequence of normalized blowups at closed points ending in
 a regular scheme is a resolution of singularities by normalized blowups in the sense of
 [Stacks, Tag 0BGL]. -/
-theorem hasResolutionByNormalizedBlowUps_of_normalizedBlowUpSeq {Y : Scheme.{u}} [IsNormal Y]
-    (hNagata : IsNagataScheme Y) {X : Scheme.{u}} {f : X ⟶ Y}
+theorem hasResolutionByNormalizedBlowUps_of_normalizedBlowUpSeq {Y : AlgebraicGeometry.Scheme.{u}} [IsNormal Y]
+    (hNagata : IsNagataScheme Y) {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
     (hseq : NormalizedBlowUpSeq Y X f) (hreg : IsRegular X) :
     HasResolutionByNormalizedBlowUps Y := by
   have := isLocallyNoetherian_of_isNagataScheme hNagata
@@ -168,9 +170,10 @@ theorem hasResolutionByNormalizedBlowUps_of_normalizedBlowUpSeq {Y : Scheme.{u}}
     exists_normalizedBlowUpChain_of_normalizedBlowUpSeq hNagata hY hseq
   obtain ⟨-, -, -, hfproper⟩ := hseq.properties hNagata
   have := isProper_of_iso_hom_comp_eq e he hfproper
-  have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian g
+  have : AlgebraicGeometry.IsLocallyNoetherian W := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
   exact ⟨hY, W, g, hchain, isRegular_of_iso e.symm hreg⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

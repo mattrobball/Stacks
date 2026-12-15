@@ -48,6 +48,7 @@ neighbourhood, which does not change any residue field.
 * [Stacks Project, Tag 02LM](https://stacks.math.columbia.edu/tag/02LM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TensorProduct
@@ -55,12 +56,13 @@ open CategoryTheory CategoryTheory.Limits TensorProduct
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A point isolated in its fibre has a finite residue field extension.** For a morphism locally
 of finite type this is Tag 01TF read through the topological characterisation of quasi-finiteness
 at a point, Tag 01TH. -/
-private lemma finite_residueField_of_isIsolatedPoint {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (x : X) (hx : IsIsolatedPoint (f.asFiber x)) :
+private lemma finite_residueField_of_isIsolatedPoint {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (hx : IsIsolatedPoint (f.asFiber x)) :
     let := (f.residueFieldMap x).hom.toAlgebra
     Module.Finite (S.residueField (f x)) (X.residueField x) := by
   have hprop : IsClosed ({f.asFiber x} : Set (f.fiber (f x))) ∧
@@ -73,7 +75,7 @@ extensions.** Combining `Stacks.Etale.ResidueFieldRealization.exists_finite_isSe
 with Tag 02LF: the splitting field is realized as the residue field at the distinguished point of
 an étale neighbourhood. -/
 private lemma exists_etaleNeighborhood_residueField_splits
-    {S : Scheme.{u}} (s : S) {n : ℕ} (E : Fin n → Type u)
+    {S : AlgebraicGeometry.Scheme.{u}} (s : S) {n : ℕ} (E : Fin n → Type u)
     [∀ i, Field (E i)] [∀ i, Algebra (S.residueField s) (E i)]
     [∀ i, FiniteDimensional (S.residueField s) (E i)] :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra (S.residueField s) L)
@@ -142,26 +144,26 @@ private lemma isPurelyInseparable_comp_algebraMap_of_splits
 `X ×_S Y` is isolated in its fibre over `S`, then the point itself is isolated in its fibre over
 `Y`. -/
 private lemma isIsolatedPoint_asFiber_pullback_snd
-    {X S Y : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (g : Y ⟶ S) (y : ↑(pullback f g))
     (hx : IsIsolatedPoint (f.asFiber (pullback.fst f g y))) :
     IsIsolatedPoint ((pullback.snd f g).asFiber y) := by
   let q := pullback.snd f g
   have hqfx : f.QuasiFiniteAt (pullback.fst f g y) :=
-    Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mpr hx
+    AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mpr hx
   let W := f.quasiFiniteLocus
   have hxW : pullback.fst f g y ∈ W := f.mem_quasiFiniteLocus.mpr hqfx
   let qW := pullback.snd (W.ι ≫ f) g
   let e := pullback.map (W.ι ≫ f) g f g W.ι (𝟙 Y) (𝟙 S) (by simp) (by simp)
-  have : LocallyQuasiFinite qW := by
+  have : AlgebraicGeometry.LocallyQuasiFinite qW := by
     dsimp [qW]
     infer_instance
-  have he : IsOpenImmersion e := by
-    change IsOpenImmersion (pullback.map (W.ι ≫ f) g f g W.ι (𝟙 Y) (𝟙 S) _ _)
+  have he : AlgebraicGeometry.IsOpenImmersion e := by
+    change AlgebraicGeometry.IsOpenImmersion (pullback.map (W.ι ≫ f) g f g W.ι (𝟙 Y) (𝟙 S) _ _)
     infer_instance
   have hrange : Set.range e = pullback.fst f g ⁻¹' Set.range W.ι ∩
       pullback.snd f g ⁻¹' Set.range (𝟙 Y) :=
-    Scheme.Pullback.range_map (W.ι ≫ f) g f g W.ι (𝟙 Y) (𝟙 S) (by simp) (by simp)
+    AlgebraicGeometry.Scheme.Pullback.range_map (W.ι ≫ f) g f g W.ι (𝟙 Y) (𝟙 S) (by simp) (by simp)
   have hyRange : y ∈ Set.range e := by
     rw [hrange]
     exact ⟨⟨⟨pullback.fst f g y, hxW⟩, rfl⟩, ⟨pullback.snd f g y, by simp⟩⟩
@@ -174,12 +176,12 @@ private lemma isIsolatedPoint_asFiber_pullback_snd
   have hq : q.QuasiFiniteAt y := by
     have hq' : (e ≫ q).QuasiFiniteAt yW := by simpa [hcomp] using hqW'
     have hq'' :=
-      (Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion (f := e) (g := q)
+      (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion (f := e) (g := q)
         (x := yW)).mp hq'
     simpa [hyW] using hq''
-  have : LocallyOfFiniteType q := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType q := inferInstance
   change IsOpen ({q.asFiber y} : Set (q.fiber (q y)))
-  exact Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp hq
+  exact AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp hq
 
 /-- **A pushout of commutative rings over a module-finite leg is module-finite.** Transporting
 `Module.Finite.base_change` along the comparison with the tensor product. -/
@@ -253,34 +255,34 @@ private lemma isPurelyInseparable_of_comp_top {K L M : Type*} [Field K] [Field L
   exact IsPurelyInseparable.tower_top K L M
 
 /-- A point of the prime spectrum of a commutative ring is a prime ideal. -/
-private instance spec_asIdeal_isPrime (R : CommRingCat.{u}) (p : Spec R) :
+private instance spec_asIdeal_isPrime (R : CommRingCat.{u}) (p : AlgebraicGeometry.Spec R) :
     p.asIdeal.IsPrime := p.isPrime
 
 /-- **The left leg of the residue field tensor product computes the residue field map of the first
 projection.** The square identifying `AlgebraicGeometry.Scheme.Pullback.Triplet.tensorInl` with the
 residue field map of `pullback.fst` at the point attached to a prime of the tensor product. -/
-private lemma tensorInl_comp_algebraMap_residueField {X Y S : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
-    (T : Scheme.Pullback.Triplet f g) (p : Spec T.tensor) :
+private lemma tensorInl_comp_algebraMap_residueField {X Y S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
+    (T : AlgebraicGeometry.Scheme.Pullback.Triplet f g) (p : AlgebraicGeometry.Spec T.tensor) :
     (X.residueFieldCongr (T.fst_SpecTensorTo_apply p)).inv ≫
       (pullback.fst f g).residueFieldMap (T.SpecTensorTo p) ≫
-      T.SpecTensorTo.residueFieldMap p ≫ (Scheme.Spec.residueFieldIso T.tensor p).hom =
+      T.SpecTensorTo.residueFieldMap p ≫ (AlgebraicGeometry.Scheme.Spec.residueFieldIso T.tensor p).hom =
         T.tensorInl ≫ CommRingCat.ofHom (algebraMap T.tensor p.asIdeal.ResidueField) := by
-  apply Spec.map_injective
+  apply AlgebraicGeometry.Spec.map_injective
   rw [← cancel_mono (X.fromSpecResidueField T.x)]
-  simp only [Spec.map_comp, Category.assoc, Scheme.residueFieldCongr_inv,
-    Scheme.residueFieldCongr_fromSpecResidueField,
-    Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc,
-    Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
-  rw [← Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField]
-  simp only [Category.assoc, T.specTensorTo_fst, ← Spec.map_comp_assoc,
+  simp only [AlgebraicGeometry.Spec.map_comp, Category.assoc, AlgebraicGeometry.Scheme.residueFieldCongr_inv,
+    AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField,
+    AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc,
+    AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+  rw [← AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField]
+  simp only [Category.assoc, T.specTensorTo_fst, ← AlgebraicGeometry.Spec.map_comp_assoc,
     Iso.inv_hom_id, Category.comp_id]
   rfl
 
 /-- **Pure inseparability of a residue field of the tensor product descends to the first
 projection.** -/
 private lemma isPurelyInseparable_residueFieldMap_fst_of_tensorInl
-    {X Y S : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
-    (T : Scheme.Pullback.Triplet f g) (p : Spec T.tensor)
+    {X Y S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
+    (T : AlgebraicGeometry.Scheme.Pullback.Triplet f g) (p : AlgebraicGeometry.Spec T.tensor)
     (hp : (T.tensorInl ≫ CommRingCat.ofHom
       (algebraMap T.tensor p.asIdeal.ResidueField)).hom.IsPurelyInseparable) :
     ((pullback.fst f g).residueFieldMap (T.SpecTensorTo p)).hom.IsPurelyInseparable := by
@@ -289,15 +291,15 @@ private lemma isPurelyInseparable_residueFieldMap_fst_of_tensorInl
 
 /-- **Over a point with trivial residue extension the fibre of a base change is a single point of
 the original fibre.** Hence the first projection is injective on that fibre. -/
-private lemma injOn_pullback_fst_fiber_of_isIso_residueFieldMap {X S U : Scheme.{u}} (f : X ⟶ S)
+private lemma injOn_pullback_fst_fiber_of_isIso_residueFieldMap {X S U : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (g : U ⟶ S) (u : U) [IsIso (g.residueFieldMap u)] :
     Set.InjOn (pullback.fst f g) ((pullback.snd f g) ⁻¹' {u}) := by
   let q := pullback.snd f g
   let l := pullback.map q (U.fromSpecResidueField u) f
     (S.fromSpecResidueField (g u)) (pullback.fst f g)
-    (Spec.map (g.residueFieldMap u)) g pullback.condition.symm (by simp)
+    (AlgebraicGeometry.Spec.map (g.residueFieldMap u)) g pullback.condition.symm (by simp)
   have hl : IsIso l :=
-    (isPullback_fiberToSpecResidueField_of_isPullback
+    (AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
       (IsPullback.of_hasPullback f g) u).isIso_fst_of_isIso
   have hfac : q.fiberι u ≫ pullback.fst f g = l ≫ f.fiberι (g u) :=
     (pullback.lift_fst _ _ _).symm
@@ -315,7 +317,7 @@ the distinguished fibre in exactly one point, with finite purely inseparable res
 and these points exhaust the base change of the chosen points. -/
 @[stacks 02LM, ega "IV 18.12.1" "more general"]
 theorem exists_etale_finite_opens_of_isolated_fiber_points
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (n : ℕ) (s : S) (x : Fin n → X) (hx : ∀ i, f (x i) = s)
     (hx_injective : Function.Injective x)
     (hx_isolated : ∀ i, IsIsolatedPoint (f.asFiber (x i))) :
@@ -325,7 +327,7 @@ theorem exists_etale_finite_opens_of_isolated_fiber_points
       (v : ∀ i j, V i j),
       (∀ i j,
         let g := (V i j).ι ≫ pullback.snd f U.toBase
-        IsFinite g ∧
+        AlgebraicGeometry.IsFinite g ∧
           g ⁻¹' {U.point} = {v i j} ∧
           ((V i j).ι ≫ pullback.fst f U.toBase) (v i j) = x i ∧
           ∃ hvu : g (v i j) = U.point,
@@ -366,7 +368,7 @@ theorem exists_etale_finite_opens_of_isolated_fiber_points
   have hsplit' : ∀ (i : Fin n) (z : E i), IsSeparable K z →
       ((minpoly K z).map (algebraMap K K')).Splits :=
     fun i z hz => (hsplit i z hz).of_algHom (Classical.choice hUL).symm
-  let T : Fin n → Scheme.Pullback.Triplet U.toBase f := fun i =>
+  let T : Fin n → AlgebraicGeometry.Scheme.Pullback.Triplet U.toBase f := fun i =>
     { x := U.point
       y := x i
       s := s
@@ -392,12 +394,12 @@ theorem exists_etale_finite_opens_of_isolated_fiber_points
   have hybase : ∀ j, q (y j) = U.point := by
     intro j
     dsimp [y, q]
-    rw [← Scheme.Hom.comp_apply, pullbackSymmetry_hom_comp_snd]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullbackSymmetry_hom_comp_snd]
     exact (T (eFin j).1).fst_SpecTensorTo_apply (eFin j).2
   have hxfst : ∀ j, (pullback.fst f U.toBase) (y j) = x (eFin j).1 := by
     intro j
     dsimp [y]
-    rw [← Scheme.Hom.comp_apply, pullbackSymmetry_hom_comp_fst]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullbackSymmetry_hom_comp_fst]
     exact (T (eFin j).1).snd_SpecTensorTo_apply (eFin j).2
   have hyisolated (j : Fin N) : IsIsolatedPoint (q.asFiber (y j)) :=
     isIsolatedPoint_asFiber_pullback_snd f U.toBase (y j) (by rw [hxfst j]; exact hx_isolated _)
@@ -409,13 +411,13 @@ theorem exists_etale_finite_opens_of_isolated_fiber_points
       (isPurelyInseparable_residueField_of_isPushout_of_splits (ht i) (hsplit' i) p)
     have he : (pullbackSymmetry U.toBase f).hom ≫ q =
         pullback.fst U.toBase f := pullbackSymmetry_hom_comp_snd _ _
-    rw [← he, Scheme.residueFieldMap_comp] at hp
+    rw [← he, AlgebraicGeometry.Scheme.residueFieldMap_comp] at hp
     exact isPurelyInseparable_of_comp _ _ hp
   obtain ⟨U', hU', V', v', hfinite, hsingle, hfst, hres⟩ :=
     exists_elementaryEtaleNeighborhood_finite_opens_of_isolated_fiber_points
       q U.point N y hybase hyisolated
-  have : Etale U'.toBase := U'.etale_toBase
-  have : Etale U.toBase := U.etale_toBase
+  have : AlgebraicGeometry.Etale U'.toBase := U'.etale_toBase
+  have : AlgebraicGeometry.Etale U.toBase := U.etale_toBase
   let W : EtaleNeighborhood S s :=
     { scheme := U'.scheme
       point := U'.point
@@ -458,38 +460,38 @@ theorem exists_etale_finite_opens_of_isolated_fiber_points
   have hyRange : ∀ i (z : ↥(pullback f U.toBase)),
       q z = U.point → (pullback.fst f U.toBase) z = x i → z ∈ Set.range y := by
     intro i z hzu hzx
-    let e := Scheme.Pullback.carrierEquiv (f := U.toBase) (g := f)
+    let e := AlgebraicGeometry.Scheme.Pullback.carrierEquiv (f := U.toBase) (g := f)
     let z' := (pullbackSymmetry U.toBase f).inv z
     let t := e z'
     have hz'fst : pullback.fst U.toBase f z' = U.point := by
       change pullback.fst U.toBase f ((pullbackSymmetry U.toBase f).inv z) = _
-      rw [← Scheme.Hom.comp_apply, pullbackSymmetry_inv_comp_fst]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullbackSymmetry_inv_comp_fst]
       exact hzu
     have hz'snd : pullback.snd U.toBase f z' = x i := by
       change pullback.snd U.toBase f ((pullbackSymmetry U.toBase f).inv z) = _
-      rw [← Scheme.Hom.comp_apply, pullbackSymmetry_inv_comp_snd]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullbackSymmetry_inv_comp_snd]
       exact hzx
     have hT : t.1 = T i := by
-      apply Scheme.Pullback.Triplet.ext
-      · have hh := Scheme.Pullback.carrierEquiv_symm_fst t.1 t.2
+      apply AlgebraicGeometry.Scheme.Pullback.Triplet.ext
+      · have hh := AlgebraicGeometry.Scheme.Pullback.carrierEquiv_symm_fst t.1 t.2
         change pullback.fst U.toBase f (e.symm t) = t.1.x at hh
         rw [e.symm_apply_apply] at hh
         exact hh.symm.trans hz'fst
-      · have hh := Scheme.Pullback.carrierEquiv_symm_snd t.1 t.2
+      · have hh := AlgebraicGeometry.Scheme.Pullback.carrierEquiv_symm_snd t.1 t.2
         change pullback.snd U.toBase f (e.symm t) = t.1.y at hh
         rw [e.symm_apply_apply] at hh
         exact hh.symm.trans hz'snd
-    let eTensor := Scheme.Pullback.Triplet.tensorCongr hT
-    let p : Spec (T i).tensor := Spec.map eTensor.inv t.2
+    let eTensor := AlgebraicGeometry.Scheme.Pullback.Triplet.tensorCongr hT
+    let p : AlgebraicGeometry.Spec (T i).tensor := AlgebraicGeometry.Spec.map eTensor.inv t.2
     have hSpec : (T i).SpecTensorTo p = z' := by
-      have htc := Scheme.Pullback.tensorCongr_SpecTensorTo hT
+      have htc := AlgebraicGeometry.Scheme.Pullback.tensorCongr_SpecTensorTo hT
       have htc' := congrArg (fun a => a p) htc
-      have hmap : (Spec.map eTensor.hom) p = t.2 := by
-        change (Spec.map eTensor.inv ≫ Spec.map eTensor.hom) t.2 = t.2
-        rw [← Spec.map_comp]
+      have hmap : (AlgebraicGeometry.Spec.map eTensor.hom) p = t.2 := by
+        change (AlgebraicGeometry.Spec.map eTensor.inv ≫ AlgebraicGeometry.Spec.map eTensor.hom) t.2 = t.2
+        rw [← AlgebraicGeometry.Spec.map_comp]
         simp
       calc
-        (T i).SpecTensorTo p = t.1.SpecTensorTo ((Spec.map eTensor.hom) p) := htc'.symm
+        (T i).SpecTensorTo p = t.1.SpecTensorTo ((AlgebraicGeometry.Spec.map eTensor.hom) p) := htc'.symm
         _ = t.1.SpecTensorTo t.2 := by rw [hmap]
         _ = z' := by
           change e.symm (e z') = z'
@@ -505,23 +507,23 @@ theorem exists_etale_finite_opens_of_isolated_fiber_points
       eAssoc.hom ((V' (idx i j)).ι (v' (idx i j))) = (V i j).ι (v i j) := by
     intro i j
     have hh := congrArg (fun a => a (v' (idx i j)))
-      (Scheme.Hom.isoOpensRange_hom_ι (r (idx i j)))
+      (AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι (r (idx i j)))
     exact hh.symm
   refine ⟨W, m, V, v, ?_, ?_, ?_⟩
   · intro i j
     let k := idx i j
     let g := (V i j).ι ≫ pullback.snd f W.toBase
     let g' := (V' k).ι ≫ pullback.snd q U'.toBase
-    have hopen {Z : Scheme.{u}} (φ : pullback f W.toBase ⟶ Z) :
+    have hopen {Z : AlgebraicGeometry.Scheme.{u}} (φ : pullback f W.toBase ⟶ Z) :
         (eV i j).hom ≫ (V i j).ι ≫ φ = (V' k).ι ≫ eAssoc.hom ≫ φ := by
       rw [← Category.assoc, ← Category.assoc]
-      exact congrArg (· ≫ φ) (Scheme.Hom.isoOpensRange_hom_ι (r k))
+      exact congrArg (· ≫ φ) (AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι (r k))
     have hproj : (eV i j).hom ≫ g = g' := by
       simp only [g, g', hopen, hAssocSnd]
-    have hfinite' : IsFinite g := by
+    have hfinite' : AlgebraicGeometry.IsFinite g := by
       have hmap : g = (eV i j).inv ≫ g' := by rw [← hproj, Iso.inv_hom_id_assoc]
       rw [hmap]
-      have : IsFinite g' := hfinite k
+      have : AlgebraicGeometry.IsFinite g' := hfinite k
       infer_instance
     have hpoint : g (v i j) = W.point := by
       have hh := congrArg (fun a => a (v' (idx i j))) hproj
@@ -563,13 +565,13 @@ theorem exists_etale_finite_opens_of_isolated_fiber_points
         _ = x ((eFin k).1) := hxfst k
         _ = x i := congrArg x (idx_mem i j)
     refine ⟨hfinite', hsing, himage, ?_⟩
-    have : IsFinite g := hfinite'
+    have : AlgebraicGeometry.IsFinite g := hfinite'
     let : Field ((V' k).toScheme.residueField (v' k)) := by
-      dsimp only [Scheme.residueField]
+      dsimp only [AlgebraicGeometry.Scheme.residueField]
       infer_instance
     have hfg : (g.residueFieldMap (v i j)).hom.Finite :=
       finite_residueField_of_isIsolatedPoint g (v i j)
-        (Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp (g.quasiFiniteAt _))
+        (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp (g.quasiFiniteAt _))
     have hpg' : (g'.residueFieldMap (v' k)).hom.IsPurelyInseparable := by
       let t := (V' k).ι ≫ pullback.fst q U'.toBase
       have ht : (q.residueFieldMap (t (v' k))).hom.IsPurelyInseparable := by
@@ -579,18 +581,18 @@ theorem exists_etale_finite_opens_of_isolated_fiber_points
         exact hypure k
       have : IsIso (t.residueFieldMap (v' k)) := hres k
       have hc : ((t ≫ q).residueFieldMap (v' k)).hom.IsPurelyInseparable := by
-        rw [Scheme.residueFieldMap_comp t q (v' k)]
+        rw [AlgebraicGeometry.Scheme.residueFieldMap_comp t q (v' k)]
         exact ht.comp (RingHom.isPurelyInseparable_of_surjective _
           (asIso (t.residueFieldMap (v' k))).commRingCatIsoToRingEquiv.surjective)
       have hsquare : t ≫ q = g' ≫ U'.toBase := by
         dsimp [t, g']
         rw [Category.assoc, pullback.condition, Category.assoc]
-      rw [hsquare, Scheme.residueFieldMap_comp g' U'.toBase (v' k)] at hc
+      rw [hsquare, AlgebraicGeometry.Scheme.residueFieldMap_comp g' U'.toBase (v' k)] at hc
       exact isPurelyInseparable_of_comp_top _ _ hc
     have hpg : (g.residueFieldMap (v i j)).hom.IsPurelyInseparable := by
       have hc : (((eV i j).hom ≫ g).residueFieldMap (v' k)).hom.IsPurelyInseparable := by
         rwa [hproj]
-      rw [Scheme.residueFieldMap_comp (eV i j).hom g (v' k)] at hc
+      rw [AlgebraicGeometry.Scheme.residueFieldMap_comp (eV i j).hom g (v' k)] at hc
       exact isPurelyInseparable_of_comp _ _ hc
     exact ⟨hpoint, hfg.comp (RingHom.Finite.of_surjective _
         (W.scheme.residueFieldCongr hpoint).symm.commRingCatIsoToRingEquiv.surjective),
@@ -605,7 +607,7 @@ theorem exists_etale_finite_opens_of_isolated_fiber_points
       have hb (i j) : (pullback.fst q U'.toBase) (eAssoc.inv ((V i j).ι (v i j))) =
           y (idx i j) := by
         rw [← hcenter i j]
-        simp only [← Scheme.Hom.comp_apply, Iso.hom_inv_id, Category.id_comp]
+        simp only [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id, Category.id_comp]
         exact hfst (idx i j)
       calc
         (beta i j).val = y (idx i j) := (pick_spec (beta i j)).symm
@@ -654,3 +656,4 @@ theorem exists_etale_finite_opens_of_isolated_fiber_points
 end AlgebraicGeometry
 
 end
+end Stacks

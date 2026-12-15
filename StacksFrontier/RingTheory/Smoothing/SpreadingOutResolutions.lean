@@ -60,7 +60,7 @@ three localizations it is assembled from.
 
 namespace Stacks.Smoothing
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 universe u v w
 
@@ -597,7 +597,7 @@ private theorem exists_spreadOut_of_isResolvableAfterLocalizing
     have hzero : π (MvPolynomial.map (algebraMap S.R Rp) (rename repCoord (relA0 i))) = 0 := by
       change πSR (rename repCoord (relA0 i)) = 0
       rw [hπSR, aeval_rename]
-      have hcoords : coordD ∘ repCoord = fun i => fADR (a i) := funext fun j => hrepGen j
+      have hcoords : coordD ∘ repCoord = fun i => fADR (a i) := _root_.funext fun j => hrepGen j
       rw [hcoords, ← MvPolynomial.comp_aeval_apply (f := a) fADR (relA0 i)]
       have hirel : relA0 i ∈
           RingHom.ker (aeval a : MvPolynomial (Fin nA) S.R →ₐ[S.R] S.A).toRingHom := by

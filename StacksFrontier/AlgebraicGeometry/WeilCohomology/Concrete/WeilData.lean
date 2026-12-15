@@ -171,7 +171,7 @@ instance locallyOfFiniteType_hom_left {X Y : (SmoothProjectiveScheme k).FullSubc
     (f : X ⟶ Y) :
     LocallyOfFiniteType f.hom.left := by
   have : LocallyOfFiniteType (f.hom.left ≫ Y.obj.hom) := by rw [Over.w f.hom]; infer_instance
-  exact LocallyOfFiniteType.of_comp (f := f.hom.left) (g := Y.obj.hom) inferInstance
+  exact AlgebraicGeometry.LocallyOfFiniteType.of_comp (f := f.hom.left) (g := Y.obj.hom) inferInstance
 
 /-- **`X` is nonempty and equidimensional of dimension `d`**: the underlying scheme is nonempty
 and the structure morphism has relative dimension `d` (Stacks 02NJ (3)); over a field this says
@@ -181,7 +181,7 @@ structure IsNonemptyEquidimensional (X : (SmoothProjectiveScheme k).FullSubcateg
   /-- The underlying scheme of `X` is nonempty. -/
   nonempty : Nonempty X.obj.left
   /-- The structure morphism of `X` has relative dimension `d`. -/
-  relativeDimension : RelativeDimension X.obj.hom d
+  relativeDimension : AlgebraicGeometry.RelativeDimension X.obj.hom d
 
 /-- `Spec k` is nonempty and equidimensional of dimension `0`. -/
 theorem isNonemptyEquidimensional_point : IsNonemptyEquidimensional

@@ -40,15 +40,17 @@ moduli space. By pasting, `𝒳'ⱼ` is also the base change of `f'` along `M' �
 * `AlgebraicGeometry.Stack.isEtale_and_isSeparated_of_wellNighAffinePieces`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Piece
 
@@ -68,15 +70,15 @@ include hcomm hcommj in
 theorem exists_isUniformCategoricalModuliSpace_pullback_of_wellNighAffinePiece
     (hf' : IsUniformCategoricalModuliSpace B S hS M' f'.hom)
     (hbj : Space.IsEtale B S hS bj.hom)
-    (hcartj : Bicategory.IsTwoFibreProduct (spaceModuliSquare B S hS gj f fj bj hcommj)) :
+    (hcartj : CategoryTheory.Bicategory.IsTwoFibreProduct (spaceModuliSquare B S hS gj f fj bj hcommj)) :
     ∃ φ : (twoFibreProductSquareAlgebraicStacks B S hS h gj).pt ⟶
-        algebraicSpaceStack.{u, w} B S hS (pullback g.hom bj.hom)
+        algebraicSpaceStack.{u, w} B S hS (Limits.pullback g.hom bj.hom)
           (isAlgebraicSpace_pullback B S hS g.hom bj.hom M'.property
             (isAlgebraicSpace_yoneda B S hS Mj) M.property),
       φ.hom ≫ (associatedMap B S hS (pullback.snd g.hom bj.hom)).val =
           (twoFibreProductSquareAlgebraicStacks B S hS h gj).snd.hom ≫ fj.hom ∧
         IsUniformCategoricalModuliSpace B S hS
-          ⟨pullback g.hom bj.hom, isAlgebraicSpace_pullback B S hS g.hom bj.hom M'.property
+          ⟨Limits.pullback g.hom bj.hom, isAlgebraicSpace_pullback B S hS g.hom bj.hom M'.property
             (isAlgebraicSpace_yoneda B S hS Mj) M.property⟩ φ.hom := by
   let P := twoFibreProductSquareAlgebraicStacks B S hS h gj
   have hMj := isAlgebraicSpace_yoneda B S hS Mj
@@ -86,38 +88,38 @@ theorem exists_isUniformCategoricalModuliSpace_pullback_of_wellNighAffinePiece
   have hcomm' : f' ≫ gS = h ≫ f := Bicategory.InducedBicategory.hom_ext hcomm
   have hcommj' : fj ≫ bS = gj ≫ f := Bicategory.InducedBicategory.hom_ext hcommj
   let Q := algebraicSpaceStackPullbackSquare.{u, w} B S hS M'.property hMj M.property g.hom bj.hom
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     isTwoFibreProduct_algebraicSpaceStackPullbackSquare B S hS M'.property hMj M.property g.hom
       bj.hom
-  let Z : Bicategory.TwoCommSq gS bS :=
+  let Z : CategoryTheory.Bicategory.TwoCommSq gS bS :=
     ⟨P.pt, P.fst ≫ f', P.snd ≫ fj,
       Bicategory.associator P.fst f' gS ≪≫ Bicategory.whiskerLeftIso P.fst (eqToIso hcomm') ≪≫
         (Bicategory.associator P.fst h f).symm ≪≫ Bicategory.whiskerRightIso P.iso f ≪≫
           Bicategory.associator P.snd gj f ≪≫
             Bicategory.whiskerLeftIso P.snd (eqToIso hcommj'.symm) ≪≫
               (Bicategory.associator P.snd fj bS).symm⟩
-  let ρ : Bicategory.TwoCommSq.PreHom Z Q := Quotient.out (hQ.from Z)
+  let ρ : CategoryTheory.Bicategory.TwoCommSq.PreHom Z Q := Quotient.out (hQ.from Z)
   have hρsnd : ρ.hom ≫ Q.snd = P.snd ≫ fj :=
     Bicategory.InducedBicategory.hom_ext (hom_eq_of_hom₂ B S hS ρ.isoSnd.inv.hom)
-  let T : Bicategory.TwoCommSq Q.swap.snd f' := ⟨P.pt, ρ.hom, P.fst, ρ.isoFst.symm⟩
-  let Sq : Bicategory.TwoCommSq bS f := ⟨𝒳j, fj, gj, eqToIso hcommj'⟩
-  have hSq : Bicategory.IsTwoFibreProduct Sq :=
-    Bicategory.isTwoFibreProduct_of_underlying
+  let T : CategoryTheory.Bicategory.TwoCommSq Q.swap.snd f' := ⟨P.pt, ρ.hom, P.fst, ρ.isoFst.symm⟩
+  let Sq : CategoryTheory.Bicategory.TwoCommSq bS f := ⟨𝒳j, fj, gj, eqToIso hcommj'⟩
+  have hSq : CategoryTheory.Bicategory.IsTwoFibreProduct Sq :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
       (isTwoFibreProduct_of_eq_of_discrete B S hS _ hcartj Sq.underlying.iso)
-  have hR := Bicategory.isTwoFibreProduct_paste hSq (Bicategory.isTwoFibreProduct_swap
+  have hR := CategoryTheory.Bicategory.isTwoFibreProduct_paste hSq (CategoryTheory.Bicategory.isTwoFibreProduct_swap
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS h gj))
   have key : ∀ (x : P.pt ⟶ algebraicSpaceStack.{u, w} B S hS (yoneda.obj Mj) hMj)
       (_ : x = P.snd ≫ fj) (k : 𝒳' ⟶ algebraicSpaceStack.{u, w} B S hS M.obj M.property)
       (_ : k = h ≫ f) (φ : x ≫ bS ≅ P.fst ≫ k),
-      Bicategory.IsTwoFibreProduct (⟨P.pt, x, P.fst, φ⟩ : Bicategory.TwoCommSq bS k) := by
+      CategoryTheory.Bicategory.IsTwoFibreProduct (⟨P.pt, x, P.fst, φ⟩ : CategoryTheory.Bicategory.TwoCommSq bS k) := by
     rintro x rfl k rfl φ
-    exact Bicategory.isTwoFibreProduct_of_underlying
+    exact CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
       (isTwoFibreProduct_of_eq_of_discrete B S hS _
         (isTwoFibreProduct_underlying_algebraicStacks B S hS _ hR) _)
-  have hT : Bicategory.IsTwoFibreProduct T :=
-    isTwoFibreProduct_of_isTwoFibreProduct_paste B S hS (Bicategory.isTwoFibreProduct_swap hQ) T
+  have hT : CategoryTheory.Bicategory.IsTwoFibreProduct T :=
+    isTwoFibreProduct_of_isTwoFibreProduct_paste B S hS (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) T
       (key _ hρsnd _ hcomm' _)
-  let pr₁ : (⟨pullback g.hom bj.hom, hM'j⟩ : AlgebraicSpaces B S hS) ⟶ M' :=
+  let pr₁ : (⟨Limits.pullback g.hom bj.hom, hM'j⟩ : AlgebraicSpaces B S hS) ⟶ M' :=
     ObjectProperty.homMk (pullback.fst g.hom bj.hom)
   exact ⟨ρ.hom, congrArg Bicategory.InducedBicategory.Hom.hom hρsnd,
     isUniformCategoricalModuliSpace_fst B S hS hf' pr₁ (Space.isFlat_of_isEtale B S hS
@@ -136,24 +138,24 @@ theorem isEtale_and_isSeparated_pullback_snd_of_wellNighAffinePiece
     (hfj : IsUniformCategoricalModuliSpace B S hS
       ⟨yoneda.obj Mj, isAlgebraicSpace_yoneda B S hS Mj⟩ fj.hom)
     (hbj : Space.IsEtale B S hS bj.hom)
-    (hcartj : Bicategory.IsTwoFibreProduct (spaceModuliSquare B S hS gj f fj bj hcommj)) :
+    (hcartj : CategoryTheory.Bicategory.IsTwoFibreProduct (spaceModuliSquare B S hS gj f fj bj hcommj)) :
     Space.IsEtale B S hS (pullback.snd g.hom bj.hom) ∧
       Space.IsSeparated B S hS (pullback.snd g.hom bj.hom) := by
   let P := twoFibreProductSquareAlgebraicStacks B S hS h gj
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS h gj
   have hrep := AlgebraicStacks.isRepresentableByAlgebraicSpaces_of_isEtale_of_inducesIsomorphismAt
     h he hauto
   have hPe : IsEtale B S hS P.snd := AlgebraicStacks.isEtale_of_isRelativelyEtale B S hS P.snd
     (isRelativelyEtale_baseChange B S hS _ _ _ h.hom gj.hom P.underlying.swap
-      (Bicategory.isTwoFibreProduct_swap
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           h.hom gj.hom))
       (isRelativelyEtale_of_isEtale B S hS h hrep he))
   have hPs : AlgebraicStacks.IsSeparated B S hS P.snd :=
     AlgebraicStacks.isSeparated_baseChange_of_isTwoFibreProduct B S hS h gj P hP hsep
   have hPa : ∀ q, InducesIsomorphismAt B S hS P.snd q := fun q =>
-    inducesIsomorphismAt_baseChange B S hS h gj P.swap (Bicategory.isTwoFibreProduct_swap hP) q
+    inducesIsomorphismAt_baseChange B S hS h gj P.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) q
       (hauto _)
   obtain ⟨M'', f'', s, hcomm'', hsE, hsS, ⟨hsq⟩⟩ :=
     exists_moduliSquare_of_isEtale_of_isSeparated B S hS P.snd hwna hPe hPs hPa Mj fj
@@ -170,7 +172,7 @@ theorem isEtale_and_isSeparated_pullback_snd_of_wellNighAffinePiece
     B S hS h f f' g hcomm gj fj bj hcommj hf' hbj hcartj
   obtain ⟨e, he⟩ := exists_iso_of_isCategoricalModuliSpace B S hS hf''c
     (isCategoricalModuliSpace_of_isUniformCategoricalModuliSpace B S hS hφ)
-  let pr₂ : (⟨pullback g.hom bj.hom, isAlgebraicSpace_pullback B S hS g.hom bj.hom M'.property
+  let pr₂ : (⟨Limits.pullback g.hom bj.hom, isAlgebraicSpace_pullback B S hS g.hom bj.hom M'.property
       (isAlgebraicSpace_yoneda B S hS Mj) M.property⟩ : AlgebraicSpaces B S hS) ⟶
       ⟨yoneda.obj Mj, isAlgebraicSpace_yoneda B S hS Mj⟩ :=
     ObjectProperty.homMk (pullback.snd g.hom bj.hom)
@@ -214,7 +216,7 @@ theorem isEtale_and_isSeparated_of_wellNighAffinePieces {𝒳 𝒳' : AlgebraicS
     (hcover : (⋃ j, Set.range (Space.pointsMap B S hS (yoneda.obj (Mj j)) (bj j).hom)) =
       Set.univ)
     (hcommj : ∀ j, (fj j).hom ≫ (associatedMap B S hS (bj j).hom).val = (gj j).hom ≫ f.hom)
-    (hcartj : ∀ j, Bicategory.IsTwoFibreProduct
+    (hcartj : ∀ j, CategoryTheory.Bicategory.IsTwoFibreProduct
       (spaceModuliSquare B S hS (gj j) f (fj j) (bj j) (hcommj j))) :
     Space.IsEtale B S hS g.hom ∧ Space.IsSeparated B S hS g.hom := by
   have hR : Presieve.ofArrows (fun j => (schemeSpace (Mj j) :
@@ -244,3 +246,4 @@ theorem isEtale_and_isSeparated_of_wellNighAffinePieces {𝒳 𝒳' : AlgebraicS
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

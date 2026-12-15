@@ -54,21 +54,21 @@ theorem ofSchemeDegree_schemePullbackClass_of_isPullback (k k' : Type u) [Field 
   refine (ofSchemeDegree_picardClass k' f' hX' _ _).trans
     (Eq.trans ?_ (ofSchemeDegree_picardClass k f hX L hL).symm)
   let := isInvertible_ringCatSheaf_of_isInvertible L hL
-  have : SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
   have : L.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree L
   have hunit : (Scheme.Modules.pullback g').obj (SheafOfModules.unit X.ringCatSheaf) ≅
-      SheafOfModules.unit X'.ringCatSheaf := Scheme.Modules.pullbackUnitIso g'
-  unfold invertibleCurveDegree
+      SheafOfModules.unit X'.ringCatSheaf := AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g'
+  unfold AlgebraicGeometry.invertibleCurveDegree
   congr 1
   · exact finsum_congr fun n => by
       rw [show (Stacks.RingedSpace.pullbackFunctor g'.toLRSHom.toShHom).obj L =
         (Scheme.Modules.pullback g').obj L from rfl,
-        finrank_cohomologyOverField_baseChange_field k k' g' f' f h L n]
+        AlgebraicGeometry.finrank_cohomologyOverField_baseChange_field k k' g' f' f h L n]
   · exact finsum_congr fun n => by
-      rw [(finrank_cohomologyOverField_eq_of_iso k' f' hunit n).symm.trans
-        (finrank_cohomologyOverField_baseChange_field k k' g' f' f h
+      rw [(AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso k' f' hunit n).symm.trans
+        (AlgebraicGeometry.finrank_cohomologyOverField_baseChange_field k k' g' f' f h
           (SheafOfModules.unit X.ringCatSheaf) n)]
 
 end Stacks.Picard

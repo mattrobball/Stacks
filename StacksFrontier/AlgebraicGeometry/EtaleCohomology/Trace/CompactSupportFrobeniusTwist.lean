@@ -47,7 +47,7 @@ attribute [local instance] HasDerivedCategory.standard Sheaf.monoidalCategory
   etaleModuleDirectImage_preservesFiniteColimits_of_universalHomeomorphism
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -56,7 +56,7 @@ variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Fintype k] {X : Schem
 theorem compactSupportFrobeniusSingleIsoExt_conj_canonical
     [(((fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology).W
       (A := ModuleCat.{u + 1} Λ)).IsMonoidal]
-    (hσ : Functor.whiskerRight (Functor.twistEdgeIso
+    (hσ : Functor.whiskerRight (CategoryTheory.Functor.twistEdgeIso
           (etaleModuleDirectImage.{u, 0} Λ
             (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))
           (etaleModuleDirectImage.{u, 0} Λ
@@ -85,7 +85,7 @@ theorem compactSupportFrobeniusSingleIsoExt_conj_canonical
         preadditiveCoyoneda.map (Functor.LaxMonoidal.ε (etaleModuleInverseImage.{u, 0} Λ
           (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))).op)
     (K : EtaleModules.{u, 0} Λ X) (i : ℕ)
-    (b : Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
+    (b : Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
       (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology)
       ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj K)) i) :
@@ -152,7 +152,7 @@ theorem compactSupportFrobeniusSingleIsoExt_canonical_apply
     [(((fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology).W
       (A := ModuleCat.{u + 1} Λ)).IsMonoidal]
     (K : EtaleModules.{u, 0} Λ X) (i : ℕ)
-    (b : Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
+    (b : Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
       (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology)
       ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj K)) i) :

@@ -138,6 +138,7 @@ two primes over `p`, both of height one.
 height one prime, generically finite, quasi-finite, lying over
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -820,3 +821,4 @@ theorem height_add_trdeg_residue_eq
     (height_add_trdeg_residue_ge hinj hcat p q)
 
 end
+end Stacks

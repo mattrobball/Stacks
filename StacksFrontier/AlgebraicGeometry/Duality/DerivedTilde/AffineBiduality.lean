@@ -141,7 +141,7 @@ theorem isIso_derivedBiduality_derivedTilde
   have hAt : (tl.obj TP.obj₁).IsLE (p - 1) := Stacks.Homology.isLE_mapDerivedCategory_obj _ _ _
   have hApc : StacksDraft.PseudoCoherence.IsPseudoCoherent TP.obj₁ :=
     pc_of _ n hAle (StacksDraft.DerivedHomFiniteness.finite_homology_truncLE L₁ hL₁f (p - 1))
-  let θ := affinePseudoCoherentDerivedSheafHomIso R TP.obj₁ ω hApc hωplus
+  let θ := AlgebraicGeometry.affinePseudoCoherentDerivedSheafHomIso R TP.obj₁ ω hApc hωplus
   have hP : (d₀.hom.obj (op TP.obj₁, ω)).IsGE (a - (p - 1)) :=
     StacksDraft.DerivedHom.derivedHom_isGE_of_isLE_of_injectiveAmplitude d₀ _ ω (p - 1) a b hA
       hamp

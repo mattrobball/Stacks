@@ -38,22 +38,24 @@ spellings of the counit's component and exhausts the kernel.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.CategoryTheory.Hypercovering
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.CategoryTheory.Hypercovering
 
 universe u
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
   (a : U ⟶ (SimplicialObject.const T.Spaces).obj X)
 
 /-- The inverse image of `a_{fppf}` on sheaves of sets is restriction along `V/U_n ↦ V/X`. -/
 theorem bigFppfAugmentationRingedHom_inverseImage :
     (bigFppfAugmentationRingedHom a).toToposHom.inverseImage =
-      (SimplicialOver.augmentationFunctor U a).sheafPushforwardContinuous (Type (u + 1))
-        (SimplicialOver.totalTopology T.topology U) (T.topology.over X) :=
+      (CategoryTheory.SimplicialOver.augmentationFunctor U a).sheafPushforwardContinuous (Type (u + 1))
+        (CategoryTheory.SimplicialOver.totalTopology T.topology U) (T.topology.over X) :=
   rfl
 
 /-- The structure map of `a_{fppf}` is the identification `𝒪_{big,total} = a_{fppf}⁻¹𝒪_{big}`. -/
@@ -76,7 +78,7 @@ include h
 /-- For an fppf hypercovering, `a_{fppf}^*` is fully faithful on sheaves of modules. -/
 theorem nonempty_fullyFaithful_bigFppfAugmentation_pullbackModules :
     Nonempty (bigFppfAugmentationRingedHom a).toModulesHom.pullbackModules.FullyFaithful :=
-  (SimplicialOver.descent_modules_augmented_overSimplicialObjectModuleDescent
+  (CategoryTheory.SimplicialOver.descent_modules_augmented_overSimplicialObjectModuleDescent
     T.pretopologyBigFppfPretopology T.toGrothendieck_pretopology_bigFppfPretopology h
     (bigFppfAugmentationRingedHom a) (hf := isIso_bigFppfAugmentationRingedHom_fSharpInverseImage a)
     (eqToIso (bigFppfAugmentationRingedHom_inverseImage a))).1
@@ -84,11 +86,11 @@ theorem nonempty_fullyFaithful_bigFppfAugmentation_pullbackModules :
 /-- For an fppf hypercovering, the essential image of `a_{fppf}^*` on sheaves of modules
 consists of the cartesian `𝒪_{big,total}`-modules. -/
 theorem bigFppfAugmentation_pullbackModules_essImage_iff
-    (F : SheafOfModules.{u + 1} ((SimplicialOver.situation T.topology U).totalRingSheaf
+    (F : SheafOfModules.{u + 1} ((CategoryTheory.SimplicialOver.situation T.topology U).totalRingSheaf
       (bigFppfTotalStructureSheaf a))) :
     (bigFppfAugmentationRingedHom a).toModulesHom.pullbackModules.essImage F ↔
-      (SimplicialOver.situation T.topology U).IsCartesianModule (bigFppfTotalStructureSheaf a) F :=
-  (SimplicialOver.descent_modules_augmented_overSimplicialObjectModuleDescent
+      (CategoryTheory.SimplicialOver.situation T.topology U).IsCartesianModule (bigFppfTotalStructureSheaf a) F :=
+  (CategoryTheory.SimplicialOver.descent_modules_augmented_overSimplicialObjectModuleDescent
     T.pretopologyBigFppfPretopology T.toGrothendieck_pretopology_bigFppfPretopology h
     (bigFppfAugmentationRingedHom a) (hf := isIso_bigFppfAugmentationRingedHom_fSharpInverseImage a)
     (eqToIso (bigFppfAugmentationRingedHom_inverseImage a))).2.1 F
@@ -96,7 +98,7 @@ theorem bigFppfAugmentation_pullbackModules_essImage_iff
 /-- For an fppf hypercovering, the unit of `a_{fppf}^* ⊣ a_{fppf,*}` is invertible. -/
 theorem isIso_bigFppfAugmentation_unit :
     IsIso (bigFppfAugmentationRingedHom a).pullbackAdjPushforwardModules.unit :=
-  (SimplicialOver.descent_modules_augmented_overSimplicialObjectModuleDescent
+  (CategoryTheory.SimplicialOver.descent_modules_augmented_overSimplicialObjectModuleDescent
     T.pretopologyBigFppfPretopology T.toGrothendieck_pretopology_bigFppfPretopology h
     (bigFppfAugmentationRingedHom a) (hf := isIso_bigFppfAugmentationRingedHom_fSharpInverseImage a)
     (eqToIso (bigFppfAugmentationRingedHom_inverseImage a))).2.2.1
@@ -104,9 +106,9 @@ theorem isIso_bigFppfAugmentation_unit :
 /-- For an fppf hypercovering, the counit of `a_{fppf}^* ⊣ a_{fppf,*}` is invertible at every
 cartesian `𝒪_{big,total}`-module. -/
 theorem isIso_bigFppfAugmentation_counit_app
-    (F : SheafOfModules.{u + 1} ((SimplicialOver.situation T.topology U).totalRingSheaf
+    (F : SheafOfModules.{u + 1} ((CategoryTheory.SimplicialOver.situation T.topology U).totalRingSheaf
       (bigFppfTotalStructureSheaf a)))
-    (hF : (SimplicialOver.situation T.topology U).IsCartesianModule
+    (hF : (CategoryTheory.SimplicialOver.situation T.topology U).IsCartesianModule
       (bigFppfTotalStructureSheaf a) F) :
     IsIso ((bigFppfAugmentationRingedHom a).pullbackAdjPushforwardModules.counit.app F) := by
   have hff := (nonempty_fullyFaithful_bigFppfAugmentation_pullbackModules h).some
@@ -122,15 +124,15 @@ faithful with essential image the cartesian `𝒪_{big,total}`-modules; the unit
 `a_{fppf}^* ⊣ a_{fppf,*}` is invertible, and its counit is invertible at every cartesian module. -/
 theorem descent_modules_bigFppfAugmentation :
     Nonempty (bigFppfAugmentationRingedHom a).toModulesHom.pullbackModules.FullyFaithful ∧
-      (∀ F : SheafOfModules.{u + 1} ((SimplicialOver.situation T.topology U).totalRingSheaf
+      (∀ F : SheafOfModules.{u + 1} ((CategoryTheory.SimplicialOver.situation T.topology U).totalRingSheaf
           (bigFppfTotalStructureSheaf a)),
         (bigFppfAugmentationRingedHom a).toModulesHom.pullbackModules.essImage F ↔
-          (SimplicialOver.situation T.topology U).IsCartesianModule
+          (CategoryTheory.SimplicialOver.situation T.topology U).IsCartesianModule
             (bigFppfTotalStructureSheaf a) F) ∧
       IsIso (bigFppfAugmentationRingedHom a).pullbackAdjPushforwardModules.unit ∧
-      ∀ F : SheafOfModules.{u + 1} ((SimplicialOver.situation T.topology U).totalRingSheaf
+      ∀ F : SheafOfModules.{u + 1} ((CategoryTheory.SimplicialOver.situation T.topology U).totalRingSheaf
           (bigFppfTotalStructureSheaf a)),
-        (SimplicialOver.situation T.topology U).IsCartesianModule
+        (CategoryTheory.SimplicialOver.situation T.topology U).IsCartesianModule
             (bigFppfTotalStructureSheaf a) F →
           IsIso ((bigFppfAugmentationRingedHom a).pullbackAdjPushforwardModules.counit.app F) :=
   ⟨nonempty_fullyFaithful_bigFppfAugmentation_pullbackModules h,
@@ -138,3 +140,4 @@ theorem descent_modules_bigFppfAugmentation :
     isIso_bigFppfAugmentation_counit_app h⟩
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+end Stacks

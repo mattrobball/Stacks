@@ -148,7 +148,7 @@ theorem isQuasiRegular_and_isH1Regular_of_isPushout_of_ker_eq_span {A B C A' D :
     (φ : A ⟶ B) (ψ : A ⟶ A') (q : B ⟶ C) {k : B ⟶ D} {l : A' ⟶ D}
     (H : IsPushout φ ψ k l) (hq : Function.Surjective q.hom) (hf : (φ ≫ q).hom.Flat)
     {r : ℕ} (s : Fin r → B) (hker : RingHom.ker q.hom = Ideal.span (Set.range s)) :
-    (IsQuasiRegular B (List.ofFn s) → IsQuasiRegular D (List.ofFn fun a => k.hom (s a))) ∧
+    (RingTheory.Sequence.IsQuasiRegular B (List.ofFn s) → RingTheory.Sequence.IsQuasiRegular D (List.ofFn fun a => k.hom (s a))) ∧
       (Koszul.IsH1Regular s → Koszul.IsH1Regular fun a => k.hom (s a)) := by
   let _ : Algebra A B := φ.hom.toAlgebra
   let _ : Algebra A A' := ψ.hom.toAlgebra
@@ -282,7 +282,7 @@ theorem isQuasiRegularIdealSheaf_definingIdealOfHom_of_isPullback
   set s : Fin r → Γ(Y, U) := fun b => Y.presheaf.map (homOfLE hUU₀).op (s₀ b) with hs
   have hgen : IsGeneratedByOn Y.toRingedSpace (definingIdealOfHom j) U s :=
     isGeneratedByOn_of_le U₀.val s₀ hgen₀ U hUU₀
-  have hqrs : IsQuasiRegular Γ(Y, U) (List.ofFn s) := by
+  have hqrs : RingTheory.Sequence.IsQuasiRegular Γ(Y, U) (List.ofFn s) := by
     refine (forall_isQuasiRegularRel_germ_iff Y U hU s).mp fun y hy => ?_
     rw [hs, germFamily_res U₀.val U hUU₀ s₀ y hy]
     exact (forall_isQuasiRegularRel_germ_iff Y U₀.val U₀.property s₀).mpr hqr₀ y (hUU₀ hy)

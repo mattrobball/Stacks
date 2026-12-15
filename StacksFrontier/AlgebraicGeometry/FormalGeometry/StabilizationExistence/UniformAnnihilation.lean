@@ -151,7 +151,7 @@ private theorem closure_diff_zeroLocus_subset
   have hclosed : IsClosed[constructibleTopology (PrimeSpectrum A)]
       (PrimeSpectrum.zeroLocus (Q : Set A) \ PrimeSpectrum.zeroLocus (I : Set A)) :=
     @IsClosed.sdiff (PrimeSpectrum A) _ _ (constructibleTopology _)
-      hQc.isClosed_constructibleTopology
+      (IsClosed.isClosed_constructibleTopology hQc)
       ((NoetherianSpace.isCompact _).isClopen_constructibleTopology_of_isClosed hIc).2
   intro x hx
   obtain ⟨y, hy, hyx⟩ :=

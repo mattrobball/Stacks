@@ -27,13 +27,15 @@ fibre of `F` over `𝔭` and `h₀ : X₀ ⟶ Y₀` a morphism over `κ(𝔭)` t
 * [Stacks Project, Tag 0E7C](https://stacks.math.columbia.edu/tag/0E7C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CurveFamily
 
@@ -44,7 +46,7 @@ section Stages
 open CompletionSubalgebra
 
 variable (B hZ) {A : Type u} [CommRing A] (p : Ideal A) [p.IsPrime]
-  (hA : B.Contains (Spec (.of A)))
+  (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
 
 /-- The stage `Spec ℤ[s] ⊆ Spec A`, as an object of the site over the integers. -/
 abbrev stageObj (i : (Finset A)ᵒᵖ) : BigFppfOver B integerBase hZ :=
@@ -69,91 +71,91 @@ abbrev stageField (i : (Finset A)ᵒᵖ) : Type u :=
   (AdjoinResidueField.prime ℤ p i.unop).ResidueField
 
 /-- If the site contains `Spec κ(𝔭)`, then it contains `Spec κ(𝔭 ∩ ℤ[s])` for every stage. -/
-theorem contains_stageField (hκ : B.Contains (Spec (.of p.ResidueField))) (i : (Finset A)ᵒᵖ) :
-    B.Contains (Spec (.of (stageField p i))) :=
+theorem contains_stageField (hκ : B.Contains (AlgebraicGeometry.Spec (.of p.ResidueField))) (i : (Finset A)ᵒᵖ) :
+    B.Contains (AlgebraicGeometry.Spec (.of (stageField p i))) :=
   BigFppfSite.contains_spec_of_mk_lt_cutoff B
     ((Cardinal.mk_le_of_injective (Ideal.ResidueField.map _ p _
       (AdjoinResidueField.prime_eq ℤ p i.unop)).injective).trans_lt
       (BigFppfSite.mk_lt_cutoff_of_contains_spec B hκ))
 
 /-- The point `Spec κ(𝔭 ∩ ℤ[s]) ⟶ Spec ℤ[s]`. -/
-abbrev stagePoint (hκ : B.Contains (Spec (.of p.ResidueField))) (i : (Finset A)ᵒᵖ) :
+abbrev stagePoint (hκ : B.Contains (AlgebraicGeometry.Spec (.of p.ResidueField))) (i : (Finset A)ᵒᵖ) :
     integerSiteObject B hZ (contains_stageField B p hκ i) ⟶ stageObj B hZ hA i :=
   integerSiteMap B hZ _ (contains_sub A ℤ B hA i.unop)
-    (Spec.map (CommRingCat.ofHom (algebraMap (sub A ℤ i.unop) (stageField p i))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (sub A ℤ i.unop) (stageField p i))))
 
 /-- The transition maps `Spec κ(𝔭 ∩ ℤ[t]) ⟶ Spec κ(𝔭 ∩ ℤ[s])`. -/
 abbrev stageResidueMap {k m : (Finset A)ᵒᵖ} (e : k ⟶ m) :
-    Spec (.of (stageField p k)) ⟶ Spec (.of (stageField p m)) :=
+    AlgebraicGeometry.Spec (.of (stageField p k)) ⟶ AlgebraicGeometry.Spec (.of (stageField p m)) :=
   (AdjoinResidueField.diagram ℤ p).map e
 
 /-- The maps `Spec κ(𝔭) ⟶ Spec κ(𝔭 ∩ ℤ[s])`. -/
-abbrev residueLeg (k : (Finset A)ᵒᵖ) : Spec (.of p.ResidueField) ⟶ Spec (.of (stageField p k)) :=
+abbrev residueLeg (k : (Finset A)ᵒᵖ) : AlgebraicGeometry.Spec (.of p.ResidueField) ⟶ AlgebraicGeometry.Spec (.of (stageField p k)) :=
   (AdjoinResidueField.cone ℤ p).π.app k
 
 /-- The stage points are compatible with the transition maps. -/
-theorem stagePoint_comp (hκ : B.Contains (Spec (.of p.ResidueField))) {k m : (Finset A)ᵒᵖ}
+theorem stagePoint_comp (hκ : B.Contains (AlgebraicGeometry.Spec (.of p.ResidueField))) {k m : (Finset A)ᵒᵖ}
     (e : k ⟶ m) :
     integerSiteMap B hZ (contains_stageField B p hκ k) (contains_stageField B p hκ m)
         (stageResidueMap p e) ≫ stagePoint B hZ p hA hκ m =
       stagePoint B hZ p hA hκ k ≫ stageMap B hZ hA e := by
-  change integerSiteMap B hZ _ _ (Spec.map (CommRingCat.ofHom (Ideal.ResidueField.map
+  change integerSiteMap B hZ _ _ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.ResidueField.map
       (AdjoinResidueField.prime ℤ p m.unop) (AdjoinResidueField.prime ℤ p k.unop)
       (AdjoinResidueField.incl ℤ e.unop) (AdjoinResidueField.prime_comap ℤ p e.unop)))) ≫
       integerSiteMap B hZ _ (contains_sub A ℤ B hA m.unop)
-        (Spec.map (CommRingCat.ofHom (algebraMap (sub A ℤ m.unop) (stageField p m)))) =
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (sub A ℤ m.unop) (stageField p m)))) =
     integerSiteMap B hZ _ (contains_sub A ℤ B hA k.unop)
-        (Spec.map (CommRingCat.ofHom (algebraMap (sub A ℤ k.unop) (stageField p k)))) ≫
-      integerSiteMap B hZ _ _ (Spec.map (CommRingCat.ofHom (AdjoinResidueField.incl ℤ e.unop)))
-  rw [integerSiteMap_comp, integerSiteMap_comp, ← Spec.map_comp, ← Spec.map_comp]
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (sub A ℤ k.unop) (stageField p k)))) ≫
+      integerSiteMap B hZ _ _ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AdjoinResidueField.incl ℤ e.unop)))
+  rw [integerSiteMap_comp, integerSiteMap_comp, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
   congr 2
   ext x
   exact Ideal.ResidueField.map_algebraMap _ _ _ _ x
 
 /-- The stage points are compatible with the point of `Spec A`. -/
-theorem stagePoint_leg (hκ : B.Contains (Spec (.of p.ResidueField))) (k : (Finset A)ᵒᵖ) :
-    integerSiteMap B hZ hκ hA (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))) ≫
+theorem stagePoint_leg (hκ : B.Contains (AlgebraicGeometry.Spec (.of p.ResidueField))) (k : (Finset A)ᵒᵖ) :
+    integerSiteMap B hZ hκ hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))) ≫
         legMap B hZ hA k =
       integerSiteMap B hZ hκ (contains_stageField B p hκ k) (residueLeg p k) ≫
         stagePoint B hZ p hA hκ k := by
-  change integerSiteMap B hZ _ _ (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))) ≫
+  change integerSiteMap B hZ _ _ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))) ≫
       integerSiteMap B hZ _ (contains_sub A ℤ B hA k.unop)
-        (Spec.map (CommRingCat.ofHom (sub A ℤ k.unop).val.toRingHom)) =
-    integerSiteMap B hZ _ _ (Spec.map (CommRingCat.ofHom (Ideal.ResidueField.map
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (sub A ℤ k.unop).val.toRingHom)) =
+    integerSiteMap B hZ _ _ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.ResidueField.map
       (AdjoinResidueField.prime ℤ p k.unop) p (sub A ℤ k.unop).val.toRingHom
       (AdjoinResidueField.prime_eq ℤ p k.unop)))) ≫
       integerSiteMap B hZ _ (contains_sub A ℤ B hA k.unop)
-        (Spec.map (CommRingCat.ofHom (algebraMap (sub A ℤ k.unop) (stageField p k))))
-  rw [integerSiteMap_comp, integerSiteMap_comp, ← Spec.map_comp, ← Spec.map_comp]
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (sub A ℤ k.unop) (stageField p k))))
+  rw [integerSiteMap_comp, integerSiteMap_comp, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
   congr 2
   ext x
   exact (Ideal.ResidueField.map_algebraMap _ _ _ _ x).symm
 
 /-- The stage points are compatible with the point of `Spec A`, on schemes. -/
 theorem stagePoint_leg_scheme (k : (Finset A)ᵒᵖ) :
-    Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)) ≫
-        Spec.map (CommRingCat.ofHom (sub A ℤ k.unop).val.toRingHom) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (sub A ℤ k.unop).val.toRingHom) =
       residueLeg p k ≫
-        Spec.map (CommRingCat.ofHom (algebraMap (sub A ℤ k.unop) (stageField p k))) := by
-  change _ = Spec.map (CommRingCat.ofHom (Ideal.ResidueField.map
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (sub A ℤ k.unop) (stageField p k))) := by
+  change _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.ResidueField.map
       (AdjoinResidueField.prime ℤ p k.unop) p (sub A ℤ k.unop).val.toRingHom
       (AdjoinResidueField.prime_eq ℤ p k.unop))) ≫ _
-  rw [← Spec.map_comp, ← Spec.map_comp]
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext x
   exact (Ideal.ResidueField.map_algebraMap _ _ _ _ x).symm
 
 /-- A homomorphism of fields induces a flat surjective morphism of spectra. -/
 theorem flat_surjective_specMap_of_field {K L : Type u} [Field K] [Field L] (f : K →+* L) :
-    Flat (Spec.map (CommRingCat.ofHom f)) ∧ Surjective (Spec.map (CommRingCat.ofHom f)) :=
-  (flat_and_surjective_SpecMap_iff _).mpr (by
+    AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)) ∧ AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)) :=
+  (AlgebraicGeometry.flat_and_surjective_SpecMap_iff _).mpr (by
     let := f.toAlgebra
     exact (inferInstance : Module.FaithfullyFlat K L))
 
 end Stages
 
 /-- An isomorphism over `S` with a base change along `π` gives a cartesian square. -/
-theorem isPullback_of_overIso {S T : Scheme.{u}} (π : S ⟶ T) {U : Over S} {W : Over T}
+theorem isPullback_of_overIso {S T : AlgebraicGeometry.Scheme.{u}} (π : S ⟶ T) {U : Over S} {W : Over T}
     (φ : U ≅ (Over.pullback π).obj W) :
     IsPullback (φ.hom.left ≫ Limits.pullback.fst W.hom π) U.hom W.hom π := by
   refine (IsPullback.of_hasPullback W.hom π).of_iso ((Over.forget S).mapIso φ).symm (Iso.refl _)
@@ -171,19 +173,19 @@ base change of `F` to `G` restricting to `h₀` on the fibres over that lift
 (`AlgebraicGeometry.CurveFamily.HasEtaleContraction`). -/
 theorem hasEtaleContraction_of_affine
     {A : Type u} [CommRing A] (p : Ideal A) [p.IsPrime]
-    (hA : B.Contains (Spec (.of A))) (hκ : B.Contains (Spec (.of p.ResidueField)))
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (hκ : B.Contains (AlgebraicGeometry.Spec (.of p.ResidueField)))
     (F : CurveFamily B hZ) (hF : F.base = integerSiteObject B hZ hA)
-    {X₀ : Scheme.{u}} (hX₀ : B.Contains X₀) (pX₀ : X₀ ⟶ Spec (.of p.ResidueField))
+    {X₀ : AlgebraicGeometry.Scheme.{u}} (hX₀ : B.Contains X₀) (pX₀ : X₀ ⟶ AlgebraicGeometry.Spec (.of p.ResidueField))
     (ι : yoneda.obj (integerSiteObject B hZ hX₀) ⟶ F.total.obj)
     (hι : IsPullback ι (yoneda.map (integerSiteMap B hZ hX₀ hκ pX₀)) (F.toBaseYonedaOfEq hF)
       (yoneda.map (integerSiteMap B hZ hκ hA
-        (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))))
-    {Y₀ : Scheme.{u}} (hY₀ : B.Contains Y₀) (pY₀ : Y₀ ⟶ Spec (.of p.ResidueField))
-    [IsProper pY₀] (h₀ : X₀ ⟶ Y₀) (hh₀ : h₀ ≫ pY₀ = pX₀)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))))
+    {Y₀ : AlgebraicGeometry.Scheme.{u}} (hY₀ : B.Contains Y₀) (pY₀ : Y₀ ⟶ AlgebraicGeometry.Spec (.of p.ResidueField))
+    [AlgebraicGeometry.IsProper pY₀] (h₀ : X₀ ⟶ Y₀) (hh₀ : h₀ ≫ pY₀ = pX₀)
     (h0 : IsIso (C := Y₀.Modules) (Scheme.Modules.unitToPushforwardUnit h₀))
-    (hR1 : IsZero (((Scheme.Modules.pushforward h₀).rightDerived 1).obj
+    (hR1 : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward h₀).rightDerived 1).obj
       (SheafOfModules.unit X₀.ringCatSheaf))) :
-    HasEtaleContraction hA F hF hκ (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))
+    HasEtaleContraction hA F hF hκ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))
       hX₀ pX₀ ι hY₀ pY₀ h₀ := by
   classical
   have hof : ∀ {P X Y Z : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {fst fst' : P ⟶ X}
@@ -213,12 +215,12 @@ theorem hasEtaleContraction_of_affine
       (yoneda.map_comp _ _))
     exact ⟨_, sqk.lift_fst _ _ _, IsPullback.of_right' h1 sqk⟩
   have hcκ := AdjoinResidueField.isLimit ℤ p
-  have : ∀ {k m : (Finset A)ᵒᵖ} (e : k ⟶ m), IsAffineHom ((AdjoinResidueField.diagram ℤ p).map e) :=
+  have : ∀ {k m : (Finset A)ᵒᵖ} (e : k ⟶ m), AlgebraicGeometry.IsAffineHom ((AdjoinResidueField.diagram ℤ p).map e) :=
     fun _ => inferInstance
   have : ∀ k : (Finset A)ᵒᵖ, CompactSpace ((AdjoinResidueField.diagram ℤ p).obj k) := fun k =>
-    inferInstanceAs (CompactSpace (Spec (.of (stageField p k))))
+    inferInstanceAs (CompactSpace (AlgebraicGeometry.Spec (.of (stageField p k))))
   have : ∀ k : (Finset A)ᵒᵖ, QuasiSeparatedSpace ((AdjoinResidueField.diagram ℤ p).obj k) :=
-    fun k => inferInstanceAs (QuasiSeparatedSpace (Spec (.of (stageField p k))))
+    fun k => inferInstanceAs (QuasiSeparatedSpace (AlgebraicGeometry.Spec (.of (stageField p k))))
   have hYfp : FinitePresentation pY₀ := ⟨inferInstance, inferInstance, inferInstance⟩
   obtain ⟨j, Yj, pj, gj, hpj, hpbj⟩ :=
     LimitDescent.exists_isPullback_of_finitePresentation_of_essentiallySmall
@@ -256,8 +258,8 @@ theorem hasEtaleContraction_of_affine
   let isoYO : YO ≅ (Over.pullback ((AdjoinResidueField.cone ℤ p).π.app m)).obj Ym :=
     Over.isoMk sqYm.isoPullback (sqYm.isoPullback_hom_snd)
   let h₀O : XO ⟶ YO := Over.homMk h₀ hh₀
-  have hXmfp : FinitePresentation Xm.hom := ⟨inferInstanceAs (LocallyOfFinitePresentation Xm.hom),
-    inferInstanceAs (QuasiCompact Xm.hom), inferInstanceAs (QuasiSeparated Xm.hom)⟩
+  have hXmfp : FinitePresentation Xm.hom := ⟨inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation Xm.hom),
+    inferInstanceAs (AlgebraicGeometry.QuasiCompact Xm.hom), inferInstanceAs (AlgebraicGeometry.QuasiSeparated Xm.hom)⟩
   have hYmfp : FinitePresentation Ym.hom := by
     obtain ⟨h1, h2, h3⟩ := hpj
     change FinitePresentation (Limits.pullback.snd pj ((AdjoinResidueField.diagram ℤ p).map emj))
@@ -299,20 +301,20 @@ theorem hasEtaleContraction_of_affine
   have := hpj.1
   have := hpj.2.1
   have := hpj.2.2
-  have : LocallyOfFinitePresentation Ym.hom :=
-    inferInstanceAs (LocallyOfFinitePresentation
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Ym.hom :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation
       (Limits.pullback.snd pj ((AdjoinResidueField.diagram ℤ p).map emj)))
-  have : QuasiCompact Ym.hom :=
+  have : AlgebraicGeometry.QuasiCompact Ym.hom :=
     inferInstanceAs
-      (QuasiCompact (Limits.pullback.snd pj ((AdjoinResidueField.diagram ℤ p).map emj)))
-  have : QuasiSeparated Ym.hom :=
+      (AlgebraicGeometry.QuasiCompact (Limits.pullback.snd pj ((AdjoinResidueField.diagram ℤ p).map emj)))
+  have : AlgebraicGeometry.QuasiSeparated Ym.hom :=
     inferInstanceAs
-      (QuasiSeparated (Limits.pullback.snd pj ((AdjoinResidueField.diagram ℤ p).map emj)))
+      (AlgebraicGeometry.QuasiSeparated (Limits.pullback.snd pj ((AdjoinResidueField.diagram ℤ p).map emj)))
   have : CompactSpace Yn.left :=
-    QuasiCompact.compactSpace_of_compactSpace
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
       (Limits.pullback.snd Ym.hom ((AdjoinResidueField.diagram ℤ p).map en))
   have : QuasiSeparatedSpace Yn.left :=
-    quasiSeparatedSpace_of_quasiSeparated
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
       (Limits.pullback.snd Ym.hom ((AdjoinResidueField.diagram ℤ p).map en))
   have : CompactSpace (Over.mk (𝟙 ((AdjoinResidueField.diagram ℤ p).obj n))).left :=
     inferInstanceAs (CompactSpace ((AdjoinResidueField.diagram ℤ p).obj n))
@@ -320,14 +322,14 @@ theorem hasEtaleContraction_of_affine
     inferInstanceAs (QuasiSeparatedSpace ((AdjoinResidueField.diagram ℤ p).obj n))
   let f₀ : Yn ⟶ Over.mk (𝟙 ((AdjoinResidueField.diagram ℤ p).obj n)) :=
     Over.homMk Yn.hom (Category.comp_id _)
-  have : LocallyOfFiniteType f₀.left :=
-    inferInstanceAs (LocallyOfFiniteType
+  have : AlgebraicGeometry.LocallyOfFiniteType f₀.left :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType
       (Limits.pullback.snd Ym.hom ((AdjoinResidueField.diagram ℤ p).map en)))
-  have : IsProper ((Over.pullback ((AdjoinResidueField.cone ℤ p).π.app n)).map f₀).left := by
+  have : AlgebraicGeometry.IsProper ((Over.pullback ((AdjoinResidueField.cone ℤ p).π.app n)).map f₀).left := by
     have : IsIso ψY.inv.left := inferInstanceAs (IsIso ((Over.forget _).map ψY.inv))
-    have hP : IsProper ((Over.pullback ((AdjoinResidueField.cone ℤ p).π.app n)).obj Yn).hom := by
+    have hP : AlgebraicGeometry.IsProper ((Over.pullback ((AdjoinResidueField.cone ℤ p).π.app n)).obj Yn).hom := by
       rw [← Over.w ψY.inv]
-      change IsProper (ψY.inv.left ≫ pY₀)
+      change AlgebraicGeometry.IsProper (ψY.inv.left ≫ pY₀)
       infer_instance
     have hw2 := Over.w ((Over.pullback ((AdjoinResidueField.cone ℤ p).π.app n)).map f₀)
     have : IsIso ((Over.pullback ((AdjoinResidueField.cone ℤ p).π.app n)).obj
@@ -346,7 +348,7 @@ theorem hasEtaleContraction_of_affine
   let Xq := (Over.pullback ((AdjoinResidueField.diagram ℤ p).map eq')).obj Xn
   let Yq := (Over.pullback ((AdjoinResidueField.diagram ℤ p).map eq')).obj Yn
   let hq : Xq ⟶ Yq := (Over.pullback ((AdjoinResidueField.diagram ℤ p).map eq')).map g
-  have hYq : IsProper Yq.hom := by
+  have hYq : AlgebraicGeometry.IsProper Yq.hom := by
     have hw2 := Over.w ((Over.pullback ((AdjoinResidueField.diagram ℤ p).map eq')).map f₀)
     have := hpropq
     have : IsIso ((Over.pullback ((AdjoinResidueField.diagram ℤ p).map eq')).obj
@@ -358,8 +360,8 @@ theorem hasEtaleContraction_of_affine
   have ecq : (AdjoinResidueField.cone ℤ p).π.app n =
       residueLeg p q ≫ (AdjoinResidueField.diagram ℤ p).map eq' :=
     ((AdjoinResidueField.cone ℤ p).w eq').symm
-  have fibreLift : ∀ {W : Scheme.{u}} {Z : Over ((AdjoinResidueField.diagram ℤ p).obj n)}
-      {pW : W ⟶ Spec (.of p.ResidueField)} {w : W ⟶ Z.left},
+  have fibreLift : ∀ {W : AlgebraicGeometry.Scheme.{u}} {Z : Over ((AdjoinResidueField.diagram ℤ p).obj n)}
+      {pW : W ⟶ AlgebraicGeometry.Spec (.of p.ResidueField)} {w : W ⟶ Z.left},
       IsPullback w pW Z.hom ((AdjoinResidueField.cone ℤ p).π.app n) →
       ∃ zq : W ⟶ ((Over.pullback ((AdjoinResidueField.diagram ℤ p).map eq')).obj Z).left,
         zq ≫ Limits.pullback.fst Z.hom ((AdjoinResidueField.diagram ℤ p).map eq') = w ∧
@@ -388,21 +390,21 @@ theorem hasEtaleContraction_of_affine
   have hfs := flat_surjective_specMap_of_field (Ideal.ResidueField.map
     (AdjoinResidueField.prime ℤ p q.unop) p (sub A ℤ q.unop).val.toRingHom
     (AdjoinResidueField.prime_eq ℤ p q.unop))
-  have : Flat (residueLeg p q) := hfs.1
-  have : Surjective (residueLeg p q) := hfs.2
-  have : Flat yq := MorphismProperty.of_isPullback (P := @Flat) sqYq.flip hfs.1
+  have : AlgebraicGeometry.Flat (residueLeg p q) := hfs.1
+  have : AlgebraicGeometry.Surjective (residueLeg p q) := hfs.2
+  have : AlgebraicGeometry.Flat yq := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) sqYq.flip hfs.1
   have hyqs : Function.Surjective yq.base :=
-    (MorphismProperty.of_isPullback (P := @Surjective) sqYq.flip hfs.2).surj
+    (MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) sqYq.flip hfs.2).surj
   have isProper_pullback : ∀ {a b : (Finset A)ᵒᵖ} (e : a ⟶ b) (Z : Over ((AdjoinResidueField.diagram
-      ℤ p).obj b)), IsProper Z.hom → IsProper ((Over.pullback ((AdjoinResidueField.diagram ℤ p).map
-        e)).obj Z).hom := fun e Z hZ => MorphismProperty.of_isPullback (P := @IsProper)
+      ℤ p).obj b)), AlgebraicGeometry.IsProper Z.hom → AlgebraicGeometry.IsProper ((Over.pullback ((AdjoinResidueField.diagram ℤ p).map
+        e)).obj Z).hom := fun e Z hZ => MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper)
     (IsPullback.of_hasPullback Z.hom ((AdjoinResidueField.diagram ℤ p).map e)) hZ
-  have : IsProper Xn.hom := isProper_pullback en Xm hXmp
-  have : IsProper Xq.hom := isProper_pullback eq' Xn inferInstance
+  have : AlgebraicGeometry.IsProper Xn.hom := isProper_pullback en Xm hXmp
+  have : AlgebraicGeometry.IsProper Xq.hom := isProper_pullback eq' Xn inferInstance
   have := hYq
-  have : IsProper hq.left := by
-    have : IsProper (hq.left ≫ Yq.hom) := by rw [Over.w hq]; infer_instance
-    exact IsProper.of_comp hq.left Yq.hom
+  have : AlgebraicGeometry.IsProper hq.left := by
+    have : AlgebraicGeometry.IsProper (hq.left ≫ Yq.hom) := by rw [Over.w hq]; infer_instance
+    exact AlgebraicGeometry.IsProper.of_comp hq.left Yq.hom
   have h0q := Scheme.Modules.isIso_unitToPushforwardUnit_of_isPullback hsqh hyqs h0
   have hR1q := Scheme.Modules.isZero_rightDerived_unit_of_isPullback hsqh hyqs 1 hR1
   have stageComp : ∀ {a b c : (Finset A)ᵒᵖ} (e₁ : a ⟶ b) (e₂ : b ⟶ c),
@@ -445,19 +447,19 @@ theorem hasEtaleContraction_of_affine
   have hιq' : IsPullback ιq (yoneda.map (integerSiteMap B hZ hXqC
         (contains_stageField B p hκ q) Xq.hom)) (Fq.toBaseYonedaOfEq hFq)
       (yoneda.map (integerSiteMap B hZ (contains_stageField B p hκ q)
-        (contains_sub A ℤ B hA q.unop) (Spec.map (CommRingCat.ofHom
+        (contains_sub A ℤ B hA q.unop) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap (sub A ℤ q.unop) (AdjoinResidueField.prime ℤ p q.unop).ResidueField))))) :=
     hof hιq rfl rfl (toBaseYonedaOfEq_rfl' Fq).symm rfl
   have hYqC : B.Contains Yq.left :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact Yq.hom (contains_stageField B p hκ q)
-  have : IsProper (Y := Spec (.of (stageField p q))) Yq.hom := hYq
+  have : AlgebraicGeometry.IsProper (Y := AlgebraicGeometry.Spec (.of (stageField p q))) Yq.hom := hYq
   have H := hasEtaleContraction_of_isGRing_localization (AdjoinResidueField.prime ℤ p q.unop)
     hGRq (contains_sub A ℤ B hA q.unop) (contains_stageField B p hκ q) Fq hFq hXqC Xq.hom ιq
     hιq' hYqC Yq.hom hq.left (Over.w hq) h0q hR1q
   obtain ⟨φq, hφq1, sqq⟩ := stage q (eq' ≫ en ≫ em)
   have hφ : φq ≫ Fq.toBaseYonedaOfEq hFq = F.toBaseYonedaOfEq hF ≫
       yoneda.map (integerSiteMap B hZ hA (contains_sub A ℤ B hA q.unop)
-        (Spec.map (CommRingCat.ofHom (sub A ℤ q.unop).val.toRingHom))) :=
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (sub A ℤ q.unop).val.toRingHom))) :=
     (congrArg (φq ≫ ·) (toBaseYonedaOfEq_rfl' Fq)).trans sqq.w
   have hαinv : α.inv.left ≫ α.hom.left = 𝟙 _ := by
     rw [← Over.comp_left, α.inv_hom_id, Over.id_left]
@@ -483,7 +485,7 @@ theorem hasEtaleContraction_of_affine
           (congrArg (yoneda.map (integerSiteMap B hZ hX₀ hXqC xq) ≫ ·)
             (yoneda_map_integerSiteMap_comp _ _).symm)))
   have e1 : yoneda.map (integerSiteMap B hZ hκ hA
-      (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))) ≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField)))) ≫
         yoneda.map (legMap B hZ hA q) =
       yoneda.map (integerSiteMap B hZ hκ (contains_stageField B p hκ q) (residueLeg p q)) ≫
         yoneda.map (stagePoint B hZ p hA hκ q) := by
@@ -508,7 +510,7 @@ theorem hasEtaleContraction_of_affine
       exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫
         yoneda.map (stagePoint B hZ p hA hκ q)) e2).trans (Category.assoc _ _ _))
   exact HasEtaleContraction.baseChange
-    (Spec.map (CommRingCat.ofHom (sub A ℤ q.unop).val.toRingHom)) φq hφ (residueLeg p q)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (sub A ℤ q.unop).val.toRingHom)) φq hφ (residueLeg p q)
     (stagePoint_leg_scheme p q) H hX₀ pX₀ ι hι xq sqXq.w hιx hY₀ pY₀ yq sqYq h₀ hh₀
     hqcomp.symm
 
@@ -517,3 +519,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

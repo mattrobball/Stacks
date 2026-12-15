@@ -117,13 +117,15 @@ morphism of algebraic spaces is étale local on the target, condition (3) of Sta
 * [Stacks Project, Tag 07U4](https://stacks.math.columbia.edu/tag/07U4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The integral closure in the total ring of fractions, as a submodule -/
 
@@ -161,68 +163,68 @@ private theorem module_finite_integralClosure_of_algHom
 /-! ### The normalization of an affine scheme -/
 
 /-- The inclusion of the preimage of `⊤` under the normalization morphism is an isomorphism. -/
-private theorem isIso_ι_normalization_top {U : Scheme.{u}} [IsReduced U]
+private theorem isIso_ι_normalization_top {U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced U]
     (hU : ∀ V : U.Opens, IsCompact (V : Set U) → (irreducibleComponents V).Finite) :
-    IsIso (U.normalization hU ⁻¹ᵁ (⊤ : U.Opens)).ι := by
-  have ht : U.normalization hU ⁻¹ᵁ (⊤ : U.Opens) = ⊤ := by simp
+    IsIso ((AlgebraicGeometry.Scheme.normalization U hU) ⁻¹ᵁ (⊤ : U.Opens)).ι := by
+  have ht : (AlgebraicGeometry.Scheme.normalization U hU) ⁻¹ᵁ (⊤ : U.Opens) = ⊤ := by simp
   rw [ht]
-  change IsIso (U.normalizationScheme hU).topIso.hom
+  change IsIso ((AlgebraicGeometry.Scheme.normalizationScheme U hU)).topIso.hom
   infer_instance
 
 /-- **Stacks 035P over the whole of an affine scheme.** The normalization scheme of a reduced
 scheme `U` presented as `Spec A` is the spectrum of the integral closure of `A` in its total ring
 of fractions. -/
-private def normalizationSchemeIsoSpecIntegralClosure {U : Scheme.{u}} [IsReduced U]
+private def normalizationSchemeIsoSpecIntegralClosure {U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced U]
     (hU : ∀ V : U.Opens, IsCompact (V : Set U) → (irreducibleComponents V).Finite)
-    {A : Type u} [CommRing A] (e : Spec (.of A) ≅ U) :
-    U.normalizationScheme hU ≅ Spec (.of (integralClosure A (FractionRing A))) := by
+    {A : Type u} [CommRing A] (e : AlgebraicGeometry.Spec (.of A) ≅ U) :
+    (AlgebraicGeometry.Scheme.normalizationScheme U hU) ≅ AlgebraicGeometry.Spec (.of (integralClosure A (FractionRing A))) := by
   have _ := isIso_ι_normalization_top hU
-  exact (asIso (U.normalization hU ⁻¹ᵁ (⊤ : U.Opens)).ι).symm ≪≫
+  exact (asIso ((AlgebraicGeometry.Scheme.normalization U hU) ⁻¹ᵁ (⊤ : U.Opens)).ι).symm ≪≫
     preimageNormalizationIsoSpecIntegralClosure hU (⊤ : U.Opens) (e ≪≫ U.topIso.symm)
 
 /-- Under the identification of `AlgebraicGeometry.normalizationSchemeIsoSpecIntegralClosure`
 the normalization morphism of a reduced scheme presented as `Spec A` is the spectrum map of the
 inclusion of `A` into its integral closure. -/
-private theorem normalizationSchemeIsoSpecIntegralClosure_hom_comp {U : Scheme.{u}} [IsReduced U]
+private theorem normalizationSchemeIsoSpecIntegralClosure_hom_comp {U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced U]
     (hU : ∀ V : U.Opens, IsCompact (V : Set U) → (irreducibleComponents V).Finite)
-    {A : Type u} [CommRing A] (e : Spec (.of A) ≅ U) :
+    {A : Type u} [CommRing A] (e : AlgebraicGeometry.Spec (.of A) ≅ U) :
     (normalizationSchemeIsoSpecIntegralClosure hU e).hom ≫
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap A (integralClosure A (FractionRing A)))) =
-      U.normalization hU ≫ e.inv := by
+      (AlgebraicGeometry.Scheme.normalization U hU) ≫ e.inv := by
   have _ := isIso_ι_normalization_top hU
   have h := preimageNormalizationIsoSpecIntegralClosure_hom_comp hU (⊤ : U.Opens)
     (e ≪≫ U.topIso.symm)
   simp only [normalizationSchemeIsoSpecIntegralClosure, Iso.trans_hom, Iso.symm_hom, asIso_inv]
   rw [Category.assoc, h]
   simp only [Iso.trans_inv, Iso.symm_inv]
-  change inv (U.normalization hU ⁻¹ᵁ (⊤ : U.Opens)).ι ≫
-    (U.normalization hU ∣_ (⊤ : U.Opens)) ≫ (⊤ : U.Opens).ι ≫ e.inv = _
-  rw [morphismRestrict_ι_assoc]
+  change inv ((AlgebraicGeometry.Scheme.normalization U hU) ⁻¹ᵁ (⊤ : U.Opens)).ι ≫
+    ((AlgebraicGeometry.Scheme.normalization U hU) ∣_ (⊤ : U.Opens)) ≫ (⊤ : U.Opens).ι ≫ e.inv = _
+  rw [AlgebraicGeometry.morphismRestrict_ι_assoc]
   simp
 
 /-- The normalization morphism of a reduced scheme presented as `Spec A` is finite if and only if
 the integral closure of `A` in its total ring of fractions is a finite `A`-module. -/
 private theorem isFinite_normalization_iff_module_finite_integralClosure
-    {U : Scheme.{u}} [IsReduced U]
+    {U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced U]
     (hU : ∀ V : U.Opens, IsCompact (V : Set U) → (irreducibleComponents V).Finite)
-    {A : Type u} [CommRing A] (e : Spec (.of A) ≅ U) :
-    IsFinite (U.normalization hU) ↔ Module.Finite A (integralClosure A (FractionRing A)) := by
-  have _hri : MorphismProperty.RespectsIso (@IsFinite.{u} : MorphismProperty Scheme.{u}) :=
+    {A : Type u} [CommRing A] (e : AlgebraicGeometry.Spec (.of A) ≅ U) :
+    AlgebraicGeometry.IsFinite ((AlgebraicGeometry.Scheme.normalization U hU)) ↔ Module.Finite A (integralClosure A (FractionRing A)) := by
+  have _hri : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  exact (MorphismProperty.arrow_mk_iso_iff (@IsFinite.{u} : MorphismProperty Scheme.{u})
+  exact (MorphismProperty.arrow_mk_iso_iff (@AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (CategoryTheory.Arrow.isoMk (normalizationSchemeIsoSpecIntegralClosure hU e) e.symm
       (normalizationSchemeIsoSpecIntegralClosure_hom_comp hU e))).trans
-    ((IsFinite.SpecMap_iff _).trans RingHom.finite_algebraMap)
+    ((AlgebraicGeometry.IsFinite.SpecMap_iff _).trans RingHom.finite_algebraMap)
 
 /-- **The integral closure of a ring presenting a reduced scheme is a finite module over it as
 soon as the normalization morphism of that scheme is finite.** Let `U` be a reduced scheme with
 an isomorphism `Spec A ≅ U` and suppose the normalization morphism of `U` is a finite morphism of
 schemes. Then the integral closure of `A` in its total ring of fractions is a finite `A`-module. -/
-theorem module_finite_integralClosure_of_isFinite_normalization {U : Scheme.{u}} [IsReduced U]
+theorem module_finite_integralClosure_of_isFinite_normalization {U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced U]
     (hU : ∀ V : U.Opens, IsCompact (V : Set U) → (irreducibleComponents V).Finite)
-    {A : Type u} [CommRing A] (e : Spec (.of A) ≅ U)
-    (h : IsFinite (U.normalization hU)) :
+    {A : Type u} [CommRing A] (e : AlgebraicGeometry.Spec (.of A) ≅ U)
+    (h : AlgebraicGeometry.IsFinite ((AlgebraicGeometry.Scheme.normalization U hU))) :
     Module.Finite A (integralClosure A (FractionRing A)) :=
   (isFinite_normalization_iff_module_finite_integralClosure hU e).mp h
 
@@ -233,47 +235,47 @@ morphism of `U`. Then that normalization morphism is finite.
 
 Neither `U` nor `W` is assumed irreducible. -/
 private theorem isFinite_normalization_of_proper_factorization
-    {U W : Scheme.{u}} [IsAffine U] [IsReduced U] [IsLocallyNoetherian U]
+    {U W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsReduced U] [AlgebraicGeometry.IsLocallyNoetherian U]
     (hU : ∀ V : U.Opens, IsCompact (V : Set U) → (irreducibleComponents V).Finite)
-    (p : W ⟶ U) [IsProper p] [Surjective p]
-    (t : W ⟶ U.normalizationScheme hU)
-    (ht : t ≫ U.normalization hU = p) :
-    IsFinite (U.normalization hU) := by
+    (p : W ⟶ U) [AlgebraicGeometry.IsProper p] [AlgebraicGeometry.Surjective p]
+    (t : W ⟶ (AlgebraicGeometry.Scheme.normalizationScheme U hU))
+    (ht : t ≫ (AlgebraicGeometry.Scheme.normalization U hU) = p) :
+    AlgebraicGeometry.IsFinite ((AlgebraicGeometry.Scheme.normalization U hU)) := by
   let A := Γ(U, ⊤)
   let C := Γ(W, ⊤)
   let Dcl := integralClosure A (FractionRing A)
   have hAnoeth : IsNoetherianRing A :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top U⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top U⟩
   let a : A →+* C := p.appTop.hom
   let _ : Algebra A C := a.toAlgebra
-  let g₀ : W ⟶ Spec (.of A) := p ≫ U.isoSpec.hom
-  have happ : ((Scheme.ΓSpecIso (.of A)).inv ≫ g₀.appTop) = p.appTop := by
+  let g₀ : W ⟶ AlgebraicGeometry.Spec (.of A) := p ≫ U.isoSpec.hom
+  have happ : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ g₀.appTop) = p.appTop := by
     dsimp only [g₀]
-    rw [Scheme.Hom.comp_appTop, Scheme.isoSpec_hom, Scheme.toSpecΓ_appTop]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.toSpecΓ_appTop]
     exact Iso.inv_hom_id_assoc _ _
   have hafin : a.Finite := by
     have h0 : (g₀.appTop.hom).Finite := finiteGlobalSectionsOfProper A hAnoeth g₀ inferInstance
-    have hc : (((Scheme.ΓSpecIso (.of A)).inv ≫ g₀.appTop).hom).Finite :=
-      h0.comp (RingHom.Finite.of_surjective ((Scheme.ΓSpecIso (.of A)).inv.hom)
-        (fun x => ⟨(Scheme.ΓSpecIso (.of A)).hom.hom x, by simp⟩))
+    have hc : (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ g₀.appTop).hom).Finite :=
+      h0.comp (RingHom.Finite.of_surjective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom)
+        (fun x => ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom.hom x, by simp⟩))
     rwa [happ] at hc
   have _ : Module.Finite A C := hafin
-  have _ : IsSchemeTheoreticallyDominant p := IsSchemeTheoreticallyDominant.of_isDominant p
+  have _ : AlgebraicGeometry.IsSchemeTheoreticallyDominant p := AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isDominant p
   have hainj : Function.Injective a := p.app_injective ⊤
   let e := normalizationSchemeIsoSpecIntegralClosure hU U.isoSpec.symm
   let t' := t ≫ e.hom
   let j : CommRingCat.of A ⟶ CommRingCat.of Dcl := CommRingCat.ofHom (algebraMap A Dcl)
-  have heq : t' ≫ Spec.map j = p ≫ U.isoSpec.hom := by
+  have heq : t' ≫ AlgebraicGeometry.Spec.map j = p ≫ U.isoSpec.hom := by
     dsimp only [t', j, e]
     rw [Category.assoc, normalizationSchemeIsoSpecIntegralClosure_hom_comp, ← Category.assoc, ht]
     rfl
-  let c : CommRingCat.of Dcl ⟶ CommRingCat.of C := (Scheme.ΓSpecIso (.of Dcl)).inv ≫ t'.appTop
+  let c : CommRingCat.of Dcl ⟶ CommRingCat.of C := (AlgebraicGeometry.Scheme.ΓSpecIso (.of Dcl)).inv ≫ t'.appTop
   have hjc : j ≫ c = p.appTop := by
     dsimp only [c]
-    rw [← Category.assoc, Scheme.ΓSpecIso_inv_naturality, Category.assoc,
-      ← Scheme.Hom.comp_appTop, heq, Scheme.Hom.comp_appTop]
-    change (Scheme.ΓSpecIso (.of A)).inv ≫ U.toSpecΓ.appTop ≫ p.appTop = p.appTop
-    rw [Scheme.toSpecΓ_appTop]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc,
+      ← AlgebraicGeometry.Scheme.Hom.comp_appTop, heq, AlgebraicGeometry.Scheme.Hom.comp_appTop]
+    change (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ U.toSpecΓ.appTop ≫ p.appTop = p.appTop
+    rw [AlgebraicGeometry.Scheme.toSpecΓ_appTop]
     exact Iso.inv_hom_id_assoc _ _
   let gA : Dcl →ₐ[A] C :=
     { toRingHom := c.hom
@@ -285,7 +287,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Codimension-zero points under a dominant morphism of integral algebraic spaces -/
@@ -331,7 +333,7 @@ theorem isProper_and_isSurjective_pullback_snd_of_isDominant
 
 /-- A property of the scheme map underlying `m`, read off the presheaf property of `yoneda.map m`
 for its inverse image along `BigFppfOver.toScheme`. -/
-theorem toScheme_map_of_presheaf_inverseImage {P : MorphismProperty Scheme.{u}}
+theorem toScheme_map_of_presheaf_inverseImage {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {V U : BigFppfOver B S hS} (m : V ⟶ U)
     (h : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map m)) :
     P ((BigFppfOver.toScheme B S hS).map m) := by
@@ -348,10 +350,10 @@ read off the normalization datum, so that a consumer with its own proof of it �
 of a scheme being formed from one — gets the statement about that proof's normalization. -/
 theorem NormalizationData.isFinite_normalization_chart_of_regular_alteration
     (f : X ⟶ Y) (hf : IsAlteration B S hS f)
-    (hXreg : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T))
-    (hYnoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hXreg : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T))
+    (hYnoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (D : NormalizationData B S hS Y) {U : BigFppfOver B S hS}
-    (hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (a : yoneda.obj U ⟶ Y) (hasurj : IsSurjective B S hS a) (haet : IsEtale B S hS a)
     (hU : ∀ V : ((BigFppfOver.toScheme B S hS).obj U).Opens,
       IsCompact (V : Set ((BigFppfOver.toScheme B S hS).obj U)) →
@@ -364,13 +366,13 @@ theorem NormalizationData.isFinite_normalization_chart_of_regular_alteration
   have hUsp : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
   have haetP := (isEtale_iff_presheaf_of_yoneda B S hS a).mp haet
   obtain ⟨hUfin, Uν, pν, gν, eν, hnormChart, hpbChart⟩ := D.chart U a hasurj haet
-  have _ : IsAffine (T.obj U) := hUaff
+  have _ : AlgebraicGeometry.IsAffine (T.obj U) := hUaff
   have _ : _root_.AlgebraicGeometry.IsReduced (T.obj U) :=
     (exists_atlas_iff_forall_etale B S hS Y
-      (fun Z : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z) hYsp).mp hIntY.1 U a haetP
-  have _ : IsLocallyNoetherian (T.obj U) :=
+      (fun Z : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z) hYsp).mp hIntY.1 U a haetP
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (T.obj U) :=
     (exists_atlas_iff_forall_etale B S hS Y
-      (fun Z : Scheme.{u} => IsLocallyNoetherian Z) hYsp).mp hYnoeth U a haetP
+      (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z) hYsp).mp hYnoeth U a haetP
   obtain ⟨φ, hφ, -⟩ := D.existsUnique_lift_hom hYsp hXsp
     (isNormal_of_isRegular B S hS X hXreg) f
     (localRingDimension_eq_zero_of_isDominant_of_isIntegralSpace B S hS hXsp hYsp hIntX hIntY
@@ -415,10 +417,10 @@ locally Noetherian, and let `D` be normalization data for `Y`. Then the base cha
 normalization morphism of `D` along any affine surjective étale scheme chart of `Y` is finite. -/
 theorem NormalizationData.isFinite_pullback_snd_of_regular_alteration
     (f : X ⟶ Y) (hf : IsAlteration B S hS f)
-    (hXreg : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T))
-    (hYnoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hXreg : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T))
+    (hYnoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (D : NormalizationData B S hS Y) {U : BigFppfOver B S hS}
-    (hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (a : yoneda.obj U ⟶ Y) (hasurj : IsSurjective B S hS a) (haet : IsEtale B S hS a) :
     IsFinite B S hS (pullback.snd D.hom a) := by
   classical
@@ -430,16 +432,16 @@ theorem NormalizationData.isFinite_pullback_snd_of_regular_alteration
       (Scheme.normalization (T.obj U) hUfin) :=
     NormalizationData.isFinite_normalization_chart_of_regular_alteration B S hS f hf hXreg
       hYnoeth D hUaff a hasurj haet hUfin
-  have hPull : IsAlgebraicSpace B S hS (pullback D.hom a) :=
+  have hPull : IsAlgebraicSpace B S hS (Limits.pullback D.hom a) :=
     isAlgebraicSpace_pullback B S hS D.hom a D.isAlgebraicSpace hUsp hYsp
   have hpFinite : _root_.AlgebraicGeometry.IsFinite (T.map pν) := by
     rw [hnormChart]
     infer_instance
   have hrelq : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda (pullback.snd D.hom a) := by
     refine (((MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda).cancel_left_of_respectsIso
       hpbChart.isoPullback.hom (pullback.snd D.hom a)).mp ?_
     rw [hpbChart.isoPullback_hom_snd]
@@ -457,9 +459,9 @@ This takes the normalization as a hypothesis, so the tag sits on
 of the normalization the library constructs. -/
 theorem NormalizationData.isFinite_hom_of_regular_alteration_of_isQuasiCompactSpace
     (f : X ⟶ Y) (hf : IsAlteration B S hS f)
-    (hXreg : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T))
+    (hXreg : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T))
     (hYqc : IsQuasiCompactSpace B S hS Y)
-    (hYnoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hYnoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (D : NormalizationData B S hS Y) :
     IsFinite B S hS D.hom := by
   obtain ⟨U, a, hUaff, haSurjP, haet⟩ :=
@@ -487,9 +489,9 @@ and the source's hypotheses, is
 `StacksFrontier.AlgebraicGeometry.Spaces.NoetherianRegularAlteration`. -/
 theorem isFinite_normalization_of_regular_alteration
     (f : X ⟶ Y) (hf : IsAlteration B S hS f)
-    (hXreg : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T))
+    (hXreg : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T))
     (hYqc : IsQuasiCompactSpace B S hS Y)
-    (hYnoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+    (hYnoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
     IsFinite B S hS (normalizationData B S hS hf.1
       (hasLocallyFiniteIrreducibleComponents_of_isLocallyNoetherian B S hS Y hf.1 hYnoeth)).hom :=
   NormalizationData.isFinite_hom_of_regular_alteration_of_isQuasiCompactSpace B S hS f hf hXreg
@@ -500,3 +502,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

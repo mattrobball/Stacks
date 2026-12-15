@@ -112,9 +112,10 @@ hypothesis `hΛ` by `AlgebraicGeometry.appLE_fromSpec_comp`, as the `V` side's t
 * [Stacks Project, Tag 0CAW](https://stacks.math.columbia.edu/tag/0CAW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct IsLocalRing AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct _root_.IsLocalRing _root_.AlgebraicGeometry
 
 universe u
 
@@ -131,7 +132,7 @@ private theorem specMap_fromSpec_comp_eq_of_comp_eq {S T : Scheme.{u}} (h : T �
     (hc : c.comp (h.appLE US WT hWU).hom = r) :
     (Spec.map (CommRingCat.ofHom c) ≫ hWT.fromSpec) ≫ h =
       Spec.map (CommRingCat.ofHom r) ≫ hUS.fromSpec :=
-  (hWT.specMap_fromSpec_comp h hUS hWU c).trans
+  ((AlgebraicGeometry.IsAffineOpen.specMap_fromSpec_comp (hW := hWT) h hUS hWU c)).trans
     (congrArg (fun k : Γ(S, US) →+* D => Spec.map (CommRingCat.ofHom k) ≫ hUS.fromSpec) hc)
 
 /-- **The `V` side of the last step of Stacks Tag 0CAW.** Let `h : T ⟶ S`, let `U_S` be an affine
@@ -165,15 +166,15 @@ theorem exists_elementaryEtaleNeighborhood_chart_over {S T : Scheme.{u}} (h : T 
     (hvT : Ideal.comap c v.asIdeal = (hWT.primeIdealOf ⟨t, htW⟩).asIdeal)
     (hres : Function.Bijective
       (Ideal.ResidueField.map (hUS.primeIdealOf ⟨s, hsU⟩).asIdeal v.asIdeal r hvS.symm)) :
-    ∃ V : EtaleNeighborhood S s, V.IsElementary ∧
+    ∃ V : AlgebraicGeometry.EtaleNeighborhood S s, V.IsElementary ∧
       ∃ (τ : V.scheme ⟶ T) (_ : τ V.point = t), τ ≫ h = V.toBase ∧
         (⊤ : V.scheme.Opens) ≤ τ ⁻¹ᵁ WT :=
-  ⟨hUS.etaleNeighborhoodOfChart hsU r v hvS,
-    hUS.isElementary_etaleNeighborhoodOfChart hsU r v hvS hres,
+  ⟨(AlgebraicGeometry.IsAffineOpen.etaleNeighborhoodOfChart hUS hsU r v hvS),
+    (AlgebraicGeometry.IsAffineOpen.isElementary_etaleNeighborhoodOfChart hUS hsU r v hvS hres),
     Spec.map (CommRingCat.ofHom c) ≫ hWT.fromSpec,
-    hWT.specMap_fromSpec_apply htW c v hvT,
+    (AlgebraicGeometry.IsAffineOpen.specMap_fromSpec_apply hWT htW c v hvT),
     specMap_fromSpec_comp_eq_of_comp_eq h hUS hWT hWU r c hc,
-    (preimage_fromSpec_comp hWT (CommRingCat.ofHom c)).ge⟩
+    (AlgebraicGeometry.preimage_fromSpec_comp hWT (CommRingCat.ofHom c)).ge⟩
 
 /-! ### The `W` side: the point of the base change and the étale map on its chart -/
 
@@ -236,9 +237,9 @@ theorem exists_point_etale_chart_pullback_tensorProduct {T Y : Scheme.{u}} (g : 
         (∀ l : Λ, ρ (((pullback.snd g b).appLE ⊤ U le_top).hom
             ((Scheme.ΓSpecIso Λ).inv.hom l)) = r (1 ⊗ₜ l)) := by
   have hUY : IsAffineOpen (pullback.fst g b ⁻¹ᵁ VY) :=
-    isAffineOpen_preimage_pullback_fst_of_preimage_eq_top g b hWT hbT hVY hVYW
+    AlgebraicGeometry.isAffineOpen_preimage_pullback_fst_of_preimage_eq_top g b hWT hbT hVY hVYW
   obtain ⟨χ₀, hχl, hχr⟩ :=
-    exists_ringEquiv_tensorProduct_sections_pullback_fst_of_preimage_eq_top g b hWT hbT hVY
+    AlgebraicGeometry.exists_ringEquiv_tensorProduct_sections_pullback_fst_of_preimage_eq_top g b hWT hbT hVY
       hVYW hΛ hB
   -- the chart ring, with the tensor factors in the order the descent produces them
   let χ : (Γ(Y, VY) ⊗[Γ(T, WT)] Λ) ≃+* Γ(pullback g b, pullback.fst g b ⁻¹ᵁ VY) :=
@@ -261,20 +262,20 @@ theorem exists_point_etale_chart_pullback_tensorProduct {T Y : Scheme.{u}} (g : 
   set qc : PrimeSpectrum Γ(pullback g b, pullback.fst g b ⁻¹ᵁ VY) :=
     ⟨q.comap χ.symm.toRingHom, inferInstance⟩ with hqc
   set yv : (pullback g b : Scheme.{u}) := hUY.fromSpec qc
-  have hyvU : yv ∈ pullback.fst g b ⁻¹ᵁ VY := mem_of_fromSpec hUY qc
+  have hyvU : yv ∈ pullback.fst g b ⁻¹ᵁ VY := AlgebraicGeometry.mem_of_fromSpec hUY qc
   have hIJ : (hUY.primeIdealOf ⟨yv, hyvU⟩).asIdeal = q.comap χ.symm.toRingHom :=
-    congrArg PrimeSpectrum.asIdeal (primeIdealOf_fromSpec hUY qc)
+    congrArg PrimeSpectrum.asIdeal (AlgebraicGeometry.primeIdealOf_fromSpec hUY qc)
   -- the first projection: the contraction of `q` to `Γ(Y, V_Y)`
   have hfst : pullback.fst g b yv = y := by
-    refine hUY.apply_fromSpec_of_comap_eq (pullback.fst g b) hVY le_rfl qc hyV ?_
+    refine (AlgebraicGeometry.IsAffineOpen.apply_fromSpec_of_comap_eq (hU := hUY) (pullback.fst g b) hVY le_rfl qc hyV) ?_
     have hmap : ((pullback.fst g b).appLE VY (pullback.fst g b ⁻¹ᵁ VY) le_rfl).hom =
         χ.toRingHom.comp (Algebra.TensorProduct.includeLeftRingHom : Γ(Y, VY) →+* _) :=
       RingHom.ext fun a => (hχL a).symm
     rw [hmap, ← Ideal.comap_comap, hqc, hqcχ, ← hqY]
   -- the second projection: the contraction of `q` to `Λ`
   have hsnd : pullback.snd g b yv = v := by
-    refine hUY.apply_fromSpec_of_comap_eq (pullback.snd g b) (isAffineOpen_top (Spec Λ))
-      le_top qc trivial ?_
+    refine (AlgebraicGeometry.IsAffineOpen.apply_fromSpec_of_comap_eq (hU := hUY) (pullback.snd g b) (isAffineOpen_top (Spec Λ))
+      le_top qc trivial) ?_
     have hmap : ((pullback.snd g b).appLE ⊤ (pullback.fst g b ⁻¹ᵁ VY) le_top).hom =
         (χ.toRingHom.comp
           (Algebra.TensorProduct.includeRight :
@@ -285,7 +286,7 @@ theorem exists_point_etale_chart_pullback_tensorProduct {T Y : Scheme.{u}} (g : 
       rwa [show (Scheme.ΓSpecIso Λ).inv.hom ((Scheme.ΓSpecIso Λ).hom.hom z) = z from
         congr($((Scheme.ΓSpecIso Λ).hom_inv_id).hom z)] at hz
     rw [hmap, ← Ideal.comap_comap, ← Ideal.comap_comap, hqc, hqcχ, ← hqv,
-      primeIdealOf_top_spec Λ v]
+      AlgebraicGeometry.primeIdealOf_top_spec Λ v]
     rfl
   -- the étale ring map on the chart, and its residually trivial prime
   have hρ : Ideal.comap (r.comp χ.symm.toRingHom) Q =
@@ -349,17 +350,17 @@ theorem exists_elementaryEtaleNeighborhood_pair_chart {S T Y : Scheme.{u}} (h : 
     {M : Type u} [CommRing M] (r : (Γ(Y, VY) ⊗[Γ(T, WT)] D) →+* M) (hr : r.Etale)
     (Q : Ideal M) [Q.IsPrime] (hQ : Ideal.comap r Q = q)
     (hQres : Function.Bijective (Ideal.ResidueField.map q Q r hQ.symm)) :
-    ∃ V : EtaleNeighborhood S s, V.IsElementary ∧
+    ∃ V : AlgebraicGeometry.EtaleNeighborhood S s, V.IsElementary ∧
       ∃ (τ : V.scheme ⟶ T) (_ : τ V.point = t), τ ≫ h = V.toBase ∧
         ∃ (yv : (pullback g τ : Scheme.{u})) (_ : pullback.fst g τ yv = y)
           (_ : pullback.snd g τ yv = V.point),
-          ∃ W : EtaleNeighborhood (pullback g τ : Scheme.{u}) yv,
+          ∃ W : AlgebraicGeometry.EtaleNeighborhood (pullback g τ : Scheme.{u}) yv,
             W.IsElementary ∧ IsAffine W.scheme := by
   -- the `V` side
   set τ : Spec (CommRingCat.of D) ⟶ T :=
     Spec.map (CommRingCat.ofHom (algebraMap Γ(T, WT) D)) ≫ hWT.fromSpec
   have hbT : (⊤ : (Spec (CommRingCat.of D)).Opens) ≤ τ ⁻¹ᵁ WT :=
-    (preimage_fromSpec_comp hWT (CommRingCat.ofHom (algebraMap Γ(T, WT) D))).ge
+    (AlgebraicGeometry.preimage_fromSpec_comp hWT (CommRingCat.ofHom (algebraMap Γ(T, WT) D))).ge
   -- the algebra structure on `D` is the one `τ` induces on sections
   have hΛ : ∀ a : Γ(T, WT), algebraMap Γ(T, WT) (CommRingCat.of D) a =
       (Scheme.ΓSpecIso (CommRingCat.of D)).hom.hom ((τ.appLE WT ⊤ hbT).hom a) := by
@@ -367,7 +368,7 @@ theorem exists_elementaryEtaleNeighborhood_pair_chart {S T Y : Scheme.{u}} (h : 
     have happ : τ.appLE WT ⊤ hbT =
         CommRingCat.ofHom (algebraMap Γ(T, WT) D) ≫
           (Scheme.ΓSpecIso (CommRingCat.of D)).inv :=
-      appLE_fromSpec_comp hWT (CommRingCat.ofHom (algebraMap Γ(T, WT) D))
+      AlgebraicGeometry.appLE_fromSpec_comp hWT (CommRingCat.ofHom (algebraMap Γ(T, WT) D))
     rw [happ, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
     exact congr($((Scheme.ΓSpecIso (CommRingCat.of D)).inv_hom_id).hom
       (algebraMap Γ(T, WT) D a)).symm
@@ -377,14 +378,15 @@ theorem exists_elementaryEtaleNeighborhood_pair_chart {S T Y : Scheme.{u}} (h : 
       r hr Q hQ hQres
   have : Etale (Spec.map (CommRingCat.ofHom ρ)) :=
     (HasRingHomProperty.Spec_iff (P := @Etale)).mpr hρE
-  refine ⟨hUS.etaleNeighborhoodOfChart hsU rS v hvS,
-    hUS.isElementary_etaleNeighborhoodOfChart hsU rS v hvS hvres, τ,
-    hWT.specMap_fromSpec_apply htW (algebraMap Γ(T, WT) D) v hvT,
+  refine ⟨(AlgebraicGeometry.IsAffineOpen.etaleNeighborhoodOfChart hUS hsU rS v hvS),
+    (AlgebraicGeometry.IsAffineOpen.isElementary_etaleNeighborhoodOfChart hUS hsU rS v hvS hvres), τ,
+    (AlgebraicGeometry.IsAffineOpen.specMap_fromSpec_apply hWT htW (algebraMap Γ(T, WT) D) v hvT),
     specMap_fromSpec_comp_eq_of_comp_eq h hUS hWT hWU rS _ hrS,
-    yv, hfst, hsnd, hU.etaleNeighborhoodOfChart hyvU ρ ⟨Q, inferInstance⟩ hρ,
-    hU.isElementary_etaleNeighborhoodOfChart hyvU ρ ⟨Q, inferInstance⟩ hρ hρres,
-    hU.isAffine_etaleNeighborhoodOfChart hyvU ρ ⟨Q, inferInstance⟩ hρ⟩
+    yv, hfst, hsnd, (AlgebraicGeometry.IsAffineOpen.etaleNeighborhoodOfChart hU hyvU ρ ⟨Q, inferInstance⟩ hρ),
+    (AlgebraicGeometry.IsAffineOpen.isElementary_etaleNeighborhoodOfChart hU hyvU ρ ⟨Q, inferInstance⟩ hρ hρres),
+    (AlgebraicGeometry.IsAffineOpen.isAffine_etaleNeighborhoodOfChart hU hyvU ρ ⟨Q, inferInstance⟩ hρ)⟩
 
 end StacksDraft.ArtinApproximation
 
 end
+end Stacks

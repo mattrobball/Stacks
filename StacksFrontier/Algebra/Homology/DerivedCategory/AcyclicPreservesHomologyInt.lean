@@ -28,11 +28,13 @@ where the incoming differential vanishes.
 * [Stacks Project, Tag 0157](https://stacks.math.columbia.edu/tag/0157)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -46,9 +48,9 @@ every `K.homology n` is right acyclic for `G`, then in every degree `n ≥ a` th
 right acyclic and `G` preserves the left homology of the degree-`n` short complex of `K`. -/
 theorem rightAcyclic_cycles_and_preservesLeftHomologyOf_sc_of_isStrictlyGE
     (K : CochainComplex C ℤ) (a : ℤ) [K.IsStrictlyGE a]
-    (hX : ∀ n, G.rightAcyclic (K.X n)) (hH : ∀ n, G.rightAcyclic (K.homology n))
+    (hX : ∀ n, (rightAcyclic G (K.X n))) (hH : ∀ n, (rightAcyclic G (K.homology n)))
     (n : ℤ) (hn : a ≤ n) :
-    G.rightAcyclic (K.cycles n) ∧ G.PreservesLeftHomologyOf (K.sc n) := by
+    (rightAcyclic G (K.cycles n)) ∧ G.PreservesLeftHomologyOf (K.sc n) := by
   induction n, hn using Int.leInduction with
   | base =>
     have hf : (K.sc a).f = 0 :=
@@ -56,7 +58,7 @@ theorem rightAcyclic_cycles_and_preservesLeftHomologyOf_sc_of_isStrictlyGE
     have : IsIso (K.homologyπ a) := by
       change IsIso (K.sc a).homologyπ
       exact ShortComplex.isIso_homologyπ _ hf
-    refine ⟨G.rightAcyclic.prop_of_iso (asIso (K.homologyπ a)).symm (hH a), ?_⟩
+    refine ⟨(rightAcyclic G).prop_of_iso (asIso (K.homologyπ a)).symm (hH a), ?_⟩
     exact G.preservesLeftHomology_of_zero_f (K.sc a) hf
   | succ n hn ih =>
     have hp : (ComplexShape.up ℤ).prev (n + 1) = n := by simp
@@ -77,8 +79,8 @@ theorem rightAcyclic_cycles_and_preservesLeftHomologyOf_sc_of_isStrictlyGE
     have hk : IsLimit (KernelFork.ofι k w) :=
       isKernelOfComp (K.sc (n + 1)).iCycles (K.sc (n + 1)).f hk0 w
         (K.sc (n + 1)).toCycles_i
-    apply G.rightAcyclic_cycles_and_preservesLeftHomologyOf (K.sc (n + 1)) k w hk ih.1 _
-      (hH (n + 1))
+    apply (rightAcyclic_cycles_and_preservesLeftHomologyOf G (K.sc (n + 1)) k w hk ih.1 _
+      (hH (n + 1)))
     simpa [HomologicalComplex.sc, hp] using hX n
 
 /-- **`Hⁿ(G(K)) ≅ G(Hⁿ(K))`** for a strictly bounded below cochain complex `K` whose terms and
@@ -86,11 +88,11 @@ homology objects are right acyclic for `G`: in degrees `≥ a` this is the compa
 homology preserved by `G`, and below `a` both sides vanish. -/
 noncomputable def homologyMapIsoOfRightAcyclic
     (K : CochainComplex C ℤ) (a : ℤ) [K.IsStrictlyGE a]
-    (hX : ∀ n, G.rightAcyclic (K.X n)) (hH : ∀ n, G.rightAcyclic (K.homology n)) (n : ℤ) :
+    (hX : ∀ n, (rightAcyclic G (K.X n))) (hH : ∀ n, (rightAcyclic G (K.homology n))) (n : ℤ) :
     ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homology n ≅ G.obj (K.homology n) := by
   by_cases hn : a ≤ n
-  · have := (G.rightAcyclic_cycles_and_preservesLeftHomologyOf_sc_of_isStrictlyGE K a hX hH n
-      hn).2
+  · have := ((rightAcyclic_cycles_and_preservesLeftHomologyOf_sc_of_isStrictlyGE G K a hX hH n
+      hn)).2
     exact (K.sc n).mapHomologyIso G
   · have hK : IsZero (K.homology n) := by
       have : IsZero (K.X n) := K.isZero_of_isStrictlyGE a n (by omega)
@@ -105,3 +107,4 @@ noncomputable def homologyMapIsoOfRightAcyclic
 end CategoryTheory.Functor
 
 end
+end Stacks

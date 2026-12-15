@@ -50,14 +50,16 @@ affine neighbourhood with the fibre of the lifted étale scheme.
 * [Stacks Project, Tag 0CAS](https://stacks.math.columbia.edu/tag/0CAS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open Algebra TensorProduct
+open _root_.Algebra _root_.TensorProduct _root_.Algebra.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The principal localisations of a ring as a filtered system -/
 
@@ -259,7 +261,7 @@ public lemma exists_etale_pushout_of_localization
     (f : L →+* T) (hf : f.Etale) :
     ∃ (E : CommRingCat.{u}) (a : CommRingCat.of R ⟶ E)
       (b : E ⟶ CommRingCat.of T),
-      CommRingCat.etale a ∧ IsPushout (CommRingCat.ofHom (algebraMap R L)) a
+      CommRingCat.etale a ∧ CategoryTheory.IsPushout (CommRingCat.ofHom (algebraMap R L)) a
         (CommRingCat.ofHom f) b := by
   let e := IsLocalization.algEquiv M (Localization M) L
   let c := (LocalizationAwayCocone.coc R M).extend e.toRingEquiv.toCommRingCatIso.hom
@@ -292,7 +294,7 @@ private lemma exists_etale_pushout_of_surjective
     {R S T : CommRingCat.{u}} (q : R ⟶ S) (hq : Function.Surjective q.hom)
     (f : S ⟶ T) (hf : CommRingCat.etale f) :
     ∃ (E : CommRingCat.{u}) (a : R ⟶ E) (b : E ⟶ T),
-      CommRingCat.etale a ∧ IsPushout q a f b := by
+      CommRingCat.etale a ∧ CategoryTheory.IsPushout q a f b := by
   algebraize [q.hom, f.hom, (q ≫ f).hom]
   have : IsScalarTower R S T := .of_algebraMap_eq fun _ => rfl
   have : Algebra.Etale S T := hf
@@ -312,7 +314,7 @@ private lemma exists_etale_pushout_of_localization_surjective
     (hq : Function.Surjective q.hom) (f : S ⟶ T) (hf : CommRingCat.etale f) :
     ∃ (E : CommRingCat.{u}) (a : CommRingCat.of R ⟶ E) (b : E ⟶ T),
       CommRingCat.etale a ∧
-      IsPushout (CommRingCat.ofHom (algebraMap R L) ≫ q) a f b := by
+      CategoryTheory.IsPushout (CommRingCat.ofHom (algebraMap R L) ≫ q) a f b := by
   obtain ⟨E', a', b', ha', hp'⟩ := exists_etale_pushout_of_surjective q hq f hf
   obtain ⟨E, a, b, ha, hp⟩ := exists_etale_pushout_of_localization R L E' M a'.hom ha'
   exact ⟨E, a, b ≫ b', ha, hp.paste_horiz hp'⟩
@@ -328,7 +330,7 @@ private lemma exists_etale_pushout_of_tensor_localization_surjective
     (hf : CommRingCat.etale f) :
     ∃ (E : CommRingCat.{u}) (a : CommRingCat.of B ⟶ E) (b : E ⟶ C),
       CommRingCat.etale a ∧
-      IsPushout (CommRingCat.ofHom (algebraMap B (B ⊗[R] K))) a f b := by
+      CategoryTheory.IsPushout (CommRingCat.ofHom (algebraMap B (B ⊗[R] K))) a f b := by
   let q : B ⊗[R] L →ₐ[R] B ⊗[R] K :=
     Algebra.TensorProduct.map (AlgHom.id R B) (IsScalarTower.toAlgHom R L K)
   have hq' : Function.Surjective q :=
@@ -346,7 +348,7 @@ private lemma exists_etale_pushout_of_tensor_localization_surjective
 
 /-- A pullback square stays a pullback square after composing both legs on the right with a
 monomorphism. -/
-private lemma isPullback_comp_mono {P X Y Z T : Scheme.{u}}
+private lemma isPullback_comp_mono {P X Y Z T : AlgebraicGeometry.Scheme.{u}}
     {a : P ⟶ X} {b : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
     (h : IsPullback a b f g) (i : Z ⟶ T) [Mono i] :
     IsPullback a b (f ≫ i) (g ≫ i) :=
@@ -355,21 +357,21 @@ private lemma isPullback_comp_mono {P X Y Z T : Scheme.{u}}
 /-- The affine heart of the lifting: an étale morphism to the fibre `f.fiber s` is, on an affine
 open, the fibre of an étale morphism to `X`. -/
 private lemma exists_etale_fiber_pullback
-    {X S V : Scheme.{u}} (f : X ⟶ S) (s : S)
-    (p : V ⟶ f.fiber s) [Etale p] (v : V) :
-    ∃ (U : Scheme.{u}) (g : U ⟶ X) (W : Scheme.{u}) (j : W ⟶ V)
-      (w : W) (b : W ⟶ U) (t : W ⟶ Spec (S.residueField s)),
-      Etale g ∧ IsOpenImmersion j ∧ j w = v ∧
+    {X S V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S)
+    (p : V ⟶ f.fiber s) [AlgebraicGeometry.Etale p] (v : V) :
+    ∃ (U : AlgebraicGeometry.Scheme.{u}) (g : U ⟶ X) (W : AlgebraicGeometry.Scheme.{u}) (j : W ⟶ V)
+      (w : W) (b : W ⟶ U) (t : W ⟶ AlgebraicGeometry.Spec (S.residueField s)),
+      AlgebraicGeometry.Etale g ∧ AlgebraicGeometry.IsOpenImmersion j ∧ j w = v ∧
       b ≫ g = j ≫ p ≫ f.fiberι s ∧
       IsPullback b t (g ≫ f) (S.fromSpecResidueField s) := by
   let x : X := f.fiberι s (p v)
   have hx : f x = s := by
     change f (f.fiberι s (p v)) = s
-    rw [← Scheme.Hom.comp_apply, f.fiber_fac]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, f.fiber_fac]
     simp
-  obtain ⟨SA, hSA, hsA, _⟩ := exists_isAffineOpen_mem_and_subset (X := S)
+  obtain ⟨SA, hSA, hsA, _⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := S)
     (x := s) (U := ⊤) trivial
-  obtain ⟨XB, hXB, hxB, hBA⟩ := exists_isAffineOpen_mem_and_subset (X := X)
+  obtain ⟨XB, hXB, hxB, hBA⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X)
     (x := x) (U := f ⁻¹ᵁ SA) (by change f x ∈ SA; rwa [hx])
   let A := Γ(S, SA)
   let B := Γ(X, XB)
@@ -386,22 +388,22 @@ private lemma exists_etale_fiber_pullback
   let M := (hSA.primeIdealOf ⟨s, hsA⟩).asIdeal.primeCompl
   have : IsLocalization M L := hSA.isLocalization_stalk ⟨s, hsA⟩
   let F := B ⊗[A] K
-  let α : Spec (.of F) ⟶ Spec B := Spec.map (CommRingCat.ofHom (algebraMap B F))
-  let β : Spec (.of F) ⟶ Spec K :=
-    Spec.map (CommRingCat.ofHom
+  let α : AlgebraicGeometry.Spec (.of F) ⟶ AlgebraicGeometry.Spec B := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B F))
+  let β : AlgebraicGeometry.Spec (.of F) ⟶ AlgebraicGeometry.Spec K :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeRight (R := A) (A := B) (B := K)).toRingHom)
-  have hTensor : IsPullback α β (Spec.map a) (Spec.map (l ≫ q)) :=
-    isPullback_SpecMap_of_isPushout _ _ _ _ (CommRingCat.isPushout_tensorProduct A B K)
-  have ha : Spec.map a ≫ hSA.fromSpec = hXB.fromSpec ≫ f :=
-    IsAffineOpen.SpecMap_appLE_fromSpec f hSA hXB hBA
-  have hq : Spec.map (l ≫ q) ≫ hSA.fromSpec = S.fromSpecResidueField s := by
-    rw [Spec.map_comp, Category.assoc]
-    change Spec.map (S.residue s) ≫ hSA.fromSpecStalk hsA = _
+  have hTensor : IsPullback α β (AlgebraicGeometry.Spec.map a) (AlgebraicGeometry.Spec.map (l ≫ q)) :=
+    AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ (CommRingCat.isPushout_tensorProduct A B K)
+  have ha : AlgebraicGeometry.Spec.map a ≫ hSA.fromSpec = hXB.fromSpec ≫ f :=
+    AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hSA hXB hBA
+  have hq : AlgebraicGeometry.Spec.map (l ≫ q) ≫ hSA.fromSpec = S.fromSpecResidueField s := by
+    rw [AlgebraicGeometry.Spec.map_comp, Category.assoc]
+    change AlgebraicGeometry.Spec.map (S.residue s) ≫ hSA.fromSpecStalk hsA = _
     rw [hSA.fromSpecStalk_eq_fromSpecStalk hsA]
     rfl
   have hF : IsPullback α β (hXB.fromSpec ≫ f) (S.fromSpecResidueField s) := by
     simpa only [ha, hq] using isPullback_comp_mono hTensor hSA.fromSpec
-  let k : Spec (.of F) ⟶ f.fiber s :=
+  let k : AlgebraicGeometry.Spec (.of F) ⟶ f.fiber s :=
     pullback.lift (α ≫ hXB.fromSpec) β (by simpa only [Category.assoc] using hF.w)
   have hkι : k ≫ f.fiberι s = α ≫ hXB.fromSpec := pullback.lift_fst ..
   have hkβ : k ≫ f.fiberToSpecResidueField s = β := pullback.lift_snd ..
@@ -411,38 +413,38 @@ private lemma exists_etale_fiber_pullback
     · simpa only [hkβ] using hF
     · exact hkι.symm
     · exact IsPullback.of_hasPullback _ _
-  have : IsOpenImmersion k :=
+  have : AlgebraicGeometry.IsOpenImmersion k :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hk inferInstance
   obtain ⟨xB, hxB'⟩ : ∃ xB, hXB.fromSpec xB = x := by
     change x ∈ Set.range hXB.fromSpec
     rw [hXB.range_fromSpec]
     exact hxB
-  obtain ⟨z, hzB, hzx⟩ := Scheme.exists_preimage_of_isPullback hk xB (p v) hxB'
+  obtain ⟨z, hzB, hzx⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hk xB (p v) hxB'
   have hv : v ∈ p ⁻¹ᵁ k.opensRange := ⟨z, hzx⟩
-  obtain ⟨C, j, hj, hvj, hjrange⟩ := Scheme.exists_affine_mem_range_and_range_subset hv
-  have : IsOpenImmersion j := hj
+  obtain ⟨C, j, hj, hvj, hjrange⟩ := AlgebraicGeometry.Scheme.exists_affine_mem_range_and_range_subset hv
+  have : AlgebraicGeometry.IsOpenImmersion j := hj
   obtain ⟨w, hw⟩ := hvj
   have hjp : Set.range (j ≫ p) ⊆ Set.range k := by
     rintro _ ⟨c, rfl⟩
     exact hjrange ⟨c, rfl⟩
-  let η : Spec C ⟶ Spec (.of F) := IsOpenImmersion.lift k (j ≫ p) hjp
-  have hη : η ≫ k = j ≫ p := IsOpenImmersion.lift_fac ..
-  have : Etale (η ≫ k) := hη ▸ inferInstance
-  have : Etale η := Etale.of_comp η k
-  let c : CommRingCat.of F ⟶ C := Spec.preimage η
+  let η : AlgebraicGeometry.Spec C ⟶ AlgebraicGeometry.Spec (.of F) := AlgebraicGeometry.IsOpenImmersion.lift k (j ≫ p) hjp
+  have hη : η ≫ k = j ≫ p := AlgebraicGeometry.IsOpenImmersion.lift_fac ..
+  have : AlgebraicGeometry.Etale (η ≫ k) := hη ▸ inferInstance
+  have : AlgebraicGeometry.Etale η := AlgebraicGeometry.Etale.of_comp η k
+  let c : CommRingCat.of F ⟶ C := AlgebraicGeometry.Spec.preimage η
   have hc : CommRingCat.etale c := by
-    apply (HasRingHomProperty.Spec_iff (P := @Etale)).mp
-    simpa only [c, Spec.map_preimage] using (inferInstance : Etale η)
+    apply (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mp
+    simpa only [c, AlgebraicGeometry.Spec.map_preimage] using (inferInstance : AlgebraicGeometry.Etale η)
   obtain ⟨E, e, d, he, hpush⟩ := exists_etale_pushout_of_tensor_localization_surjective
     A B L K M (S.residue_surjective s) c hc
-  have : Etale (Spec.map e) := (HasRingHomProperty.Spec_iff (P := @Etale)).mpr he
-  have hC : IsPullback (Spec.map d) η (Spec.map e) α := by
-    simpa only [c, Spec.map_preimage] using
-      (isPullback_SpecMap_of_isPushout _ _ _ _ hpush).flip
-  refine ⟨Spec E, Spec.map e ≫ hXB.fromSpec, Spec C, j, w, Spec.map d,
+  have : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map e) := (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mpr he
+  have hC : IsPullback (AlgebraicGeometry.Spec.map d) η (AlgebraicGeometry.Spec.map e) α := by
+    simpa only [c, AlgebraicGeometry.Spec.map_preimage] using
+      (AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ hpush).flip
+  refine ⟨AlgebraicGeometry.Spec E, AlgebraicGeometry.Spec.map e ≫ hXB.fromSpec, AlgebraicGeometry.Spec C, j, w, AlgebraicGeometry.Spec.map d,
     η ≫ β, inferInstance, hj, hw, ?_, ?_⟩
   · calc
-      Spec.map d ≫ Spec.map e ≫ hXB.fromSpec = η ≫ α ≫ hXB.fromSpec := by
+      AlgebraicGeometry.Spec.map d ≫ AlgebraicGeometry.Spec.map e ≫ hXB.fromSpec = η ≫ α ≫ hXB.fromSpec := by
         rw [← Category.assoc, hC.w, Category.assoc]
       _ = η ≫ k ≫ f.fiberι s := by rw [hkι]
       _ = j ≫ p ≫ f.fiberι s := by rw [← Category.assoc, hη, Category.assoc]
@@ -453,7 +455,7 @@ refined by an open immersion from the fiber of an étale neighborhood on the
 total space. -/
 @[stacks 0CAS]
 public theorem exists_etaleNeighborhood_fiber_openImmersion
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X)
     (V : EtaleNeighborhood (f.fiber (f x)) (f.asFiber x)) :
     ∃ (U : EtaleNeighborhood X x)
       (u : (U.toBase ≫ f).fiber (f x))
@@ -461,18 +463,18 @@ public theorem exists_etaleNeighborhood_fiber_openImmersion
       (h : (U.toBase ≫ f).fiber (f x) ⟶ V.scheme),
       (U.toBase ≫ f).fiberι (f x) u = U.point ∧
       p ≫ f.fiberι (f x) = (U.toBase ≫ f).fiberι (f x) ≫ U.toBase ∧
-      Etale p ∧
+      AlgebraicGeometry.Etale p ∧
       p u = f.asFiber x ∧
       h ≫ V.toBase = p ∧
       h u = V.point ∧
-      IsOpenImmersion h := by
+      AlgebraicGeometry.IsOpenImmersion h := by
   obtain ⟨T, g, W, j, w, b, t, hg, hj, hw, hb, hpb⟩ :=
     exists_etale_fiber_pullback f (f x) V.toBase V.point
-  have : Etale g := hg
-  have : IsOpenImmersion j := hj
+  have : AlgebraicGeometry.Etale g := hg
+  have : AlgebraicGeometry.IsOpenImmersion j := hj
   have hpoint : g (b w) = x := by
-    rw [← Scheme.Hom.comp_apply, hb]
-    simp only [Scheme.Hom.comp_apply, hw, V.map_point, Scheme.Hom.fiberι_asFiber]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hb]
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply, hw, V.map_point, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
   let U : EtaleNeighborhood X x :=
     { scheme := T, point := b w, toBase := g, map_point := hpoint }
   let e : W ≅ (U.toBase ≫ f).fiber (f x) := hpb.isoPullback
@@ -485,16 +487,17 @@ public theorem exists_etaleNeighborhood_fiber_openImmersion
     hpb.isoPullback_inv_fst
   refine ⟨U, u, p, h, ?_, ?_, inferInstance, ?_, rfl, ?_, inferInstance⟩
   · change (U.toBase ≫ f).fiberι (f x) (e.hom w) = b w
-    rw [← Scheme.Hom.comp_apply, hleft]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hleft]
   · change (e.inv ≫ j ≫ V.toBase) ≫ f.fiberι (f x) = _
     rw [Category.assoc, Category.assoc, ← hb, ← Category.assoc, hright]
   · change (e.inv ≫ j ≫ V.toBase) (e.hom w) = _
-    rw [← Scheme.Hom.comp_apply, Iso.hom_inv_id_assoc]
-    simp only [Scheme.Hom.comp_apply, hw, V.map_point]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id_assoc]
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply, hw, V.map_point]
   · change (e.inv ≫ j) (e.hom w) = _
-    rw [← Scheme.Hom.comp_apply, Iso.hom_inv_id_assoc]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id_assoc]
     exact hw
 
 end AlgebraicGeometry
 
 end
+end Stacks

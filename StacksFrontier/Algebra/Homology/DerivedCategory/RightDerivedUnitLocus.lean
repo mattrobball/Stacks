@@ -51,7 +51,7 @@ theorem isIso_app_quotient_iff_quasiIso_map
     IsIso (α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K)) ↔
       QuasiIso ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map t) := by
   have hαL : IsIso (α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj L)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hA).2
       DerivedCategory.Qh RF α L hL
   have hQt : IsIso (DerivedCategory.Qh.map

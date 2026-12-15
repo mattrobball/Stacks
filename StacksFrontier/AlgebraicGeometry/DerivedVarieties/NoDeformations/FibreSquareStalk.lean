@@ -46,20 +46,22 @@ here, so neither is assumed — and the only hypothesis is the section condition
 * [Stacks Project, Tag 0G0N](https://stacks.math.columbia.edu/tag/0G0N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {S Y : Scheme.{u}}
-  (q : S ⟶ Spec (.of k)) (g : Y ⟶ S) (s : Spec (.of k) ⟶ S)
+variable {k : Type u} [Field k] {S Y : AlgebraicGeometry.Scheme.{u}}
+  (q : S ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ S) (s : AlgebraicGeometry.Spec (.of k) ⟶ S)
 
 /-- `Y_s ×_k Y_s`, the self-product over `k` of the fibre at the `k`-rational point `s`: the
 scheme along which [Stacks, Tag 0G0R] restricts its kernel. -/
-abbrev fibreAtRationalPointSelfProduct : Scheme.{u} :=
+abbrev fibreAtRationalPointSelfProduct : AlgebraicGeometry.Scheme.{u} :=
   Limits.pullback (fibreAtRationalPointπ g s) (fibreAtRationalPointπ g s)
 
 /-- **`Y_s ×_k Y_s` is the fibre of `X ×_S Y ⟶ S` over `s`**, as an isomorphism of schemes: the
@@ -109,3 +111,4 @@ theorem exists_ringEquiv_quotient_stalk_fibreSquare (hs : s ≫ q = 𝟙 _)
 end AlgebraicGeometry
 
 end
+end Stacks

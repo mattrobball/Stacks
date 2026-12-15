@@ -757,7 +757,7 @@ be a henselian local `R`-algebra and let `A` be an étale `R`-algebra. Every `R`
 `Stacks.Henselian.EtaleLifting.henselian_Spoint_lift` for the étale `S`-algebra `S ⊗[R] A`, read
 through the universal property of the base change. -/
 @[ega "IV 18.6.2" "special case", sga "4 VIII 4.1" "partial"]
-theorem HenselianLocalRing.existsUnique_algHom_residue_of_etale {R : Type u} {A : Type w}
+theorem _root_.Stacks.HenselianLocalRing.existsUnique_algHom_residue_of_etale {R : Type u} {A : Type w}
     {S : Type v} [CommRing R] [CommRing A] [CommRing S] [Algebra R A] [Algebra R S]
     [Algebra.Etale R A] [HenselianLocalRing S] (ψ : A →ₐ[R] ResidueField S) :
     ∃! f : A →ₐ[R] S, ∀ a, residue S (f a) = ψ a := by

@@ -7,7 +7,7 @@ public import StacksFrontier.RingTheory.Koszul.PowBaseDegreeZeroTowerPlain
 public import StacksFrontier.RingTheory.Koszul.SheafSectionBimoduleSystem
 
 /- Keep the admissible-sequence convention previously supplied by the global instance. -/
-attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
+attribute [local instance 10000] Stacks.DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
 /-!
 # The tower of Tag 0GZJ attached to a module over the Koszul sheaf, and `R Γ = 0`
@@ -61,14 +61,14 @@ namespace InverseSequence
 variable {D : Type*} [Category D]
 
 /-- The shift `n ↦ c + n` of the indices, as a functor of `ℕ`. -/
-def addFunctor (c : ℕ) : ℕ ⥤ ℕ := Monotone.functor fun _ _ h => Nat.add_le_add_left h c
+def _root_.Stacks.InverseSequence.addFunctor (c : ℕ) : ℕ ⥤ ℕ := Monotone.functor fun _ _ h => Nat.add_le_add_left h c
 
 /-- The functor `addFunctor c` sends `n` to `c + n`. -/
-@[simp] theorem addFunctor_obj (c n : ℕ) : (addFunctor c).obj n = c + n := rfl
+@[simp] theorem _root_.Stacks.InverseSequence.addFunctor_obj (c n : ℕ) : (Stacks.InverseSequence.addFunctor c).obj n = c + n := rfl
 
 /-- **An inverse system is pro-isomorphic to its shift** `n ↦ X_{c + n}`: the forward maps are
 identities and the backward maps are the transition maps `X_{c + m} ⟶ X_m`. -/
-def proIsoShift (X : ℕᵒᵖ ⥤ D) (c : ℕ) : ProIso X ((addFunctor c).op ⋙ X) where
+def _root_.Stacks.InverseSequence.proIsoShift (X : ℕᵒᵖ ⥤ D) (c : ℕ) : Stacks.InverseSequence.ProIso X ((Stacks.InverseSequence.addFunctor c).op ⋙ X) where
   α m := c + m
   β m := m
   αmono _ _ h := Nat.add_le_add_left h c
@@ -76,12 +76,12 @@ def proIsoShift (X : ℕᵒᵖ ⥤ D) (c : ℕ) : ProIso X ((addFunctor c).op �
   αle m := Nat.le_add_left m c
   βle m := le_rfl
   φ m := 𝟙 _
-  ψ m := tr X (Nat.le_add_left m c)
+  ψ m := Stacks.InverseSequence.tr X (Nat.le_add_left m c)
   φnat h := (Category.comp_id _).trans (Category.id_comp _).symm
   ψnat h := by
-    change tr X (Nat.add_le_add_left h c) ≫ tr X (Nat.le_add_left _ c) =
-      tr X (Nat.le_add_left _ c) ≫ tr X h
-    rw [ProIso.tr_trans, ProIso.tr_trans]
+    change Stacks.InverseSequence.tr X (Nat.add_le_add_left h c) ≫ Stacks.InverseSequence.tr X (Nat.le_add_left _ c) =
+      Stacks.InverseSequence.tr X (Nat.le_add_left _ c) ≫ Stacks.InverseSequence.tr X h
+    rw [Stacks.InverseSequence.ProIso.tr_trans, Stacks.InverseSequence.ProIso.tr_trans]
   ψφ m := Category.id_comp _
   φψ m := Category.comp_id _
 
@@ -94,13 +94,13 @@ variable {D : Type*} [Category D] [HasZeroObject D] [HasShift D ℤ] [Preadditiv
 
 /-- **A cofinal shift of an inverse system with zero derived limit has invertible difference
 map.** -/
-theorem isIso_familyDifference_shift_of_isDerivedLimit {F : ℕᵒᵖ ⥤ D}
-    [HasProductsOfShape ℕ D] {K : D} (hK : IsDerivedLimit F K) (hz : IsZero K) (c : ℕ) :
-    IsIso (familyDifference (fun n : ℕ => F.obj ⟨c + n⟩)
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.isIso_familyDifference_shift_of_isDerivedLimit {F : ℕᵒᵖ ⥤ D}
+    [HasProductsOfShape ℕ D] {K : D} (hK : Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit F K) (hz : IsZero K) (c : ℕ) :
+    IsIso (Stacks.CategoryTheory.Pretriangulated.familyDifference (fun n : ℕ => F.obj ⟨c + n⟩)
       fun n => F.map (homOfLE (Nat.add_le_add_left (Nat.le_succ n) c)).op) := by
-  obtain ⟨K', hK'⟩ := exists_isDerivedLimit ((InverseSequence.addFunctor c).op ⋙ F)
-  obtain ⟨e⟩ := Rlim.Pro.nonempty_iso_of_isDerivedLimit_of_pro_isomorphism F _ K K' hK hK'
-    (InverseSequence.proIsoShift F c)
+  obtain ⟨K', hK'⟩ := Stacks.CategoryTheory.Pretriangulated.exists_isDerivedLimit ((Stacks.InverseSequence.addFunctor c).op ⋙ F)
+  obtain ⟨e⟩ := Stacks.Rlim.Pro.nonempty_iso_of_isDerivedLimit_of_pro_isomorphism F _ K K' hK hK'
+    (Stacks.InverseSequence.proIsoShift F c)
   exact hK'.isIso_difference_of_isZero (hz.of_iso e.symm)
 
 end CategoryTheory.Pretriangulated
@@ -109,12 +109,12 @@ end CategoryTheory.Pretriangulated
 
 namespace Stacks.ChaoticSite
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 variable (R : Type u) [CommRing R]
-  (ℬ : DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := LiftedNat.{u}) R))
+  (ℬ : SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := LiftedNat.{u}) R))
 
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective in
 /-- **The derived global sections of a module are a derived limit of its tower of sections**: for
@@ -124,20 +124,20 @@ K-injective module is `Stacks.ChaoticSite.isDerivedLimit_derivedGlobalSections_o
 a graded injective K-injective resolution `M ⟶ I` induces quasi-isomorphisms on the sections over
 every stage, hence an isomorphism of the two towers in `D(R)`, and an isomorphism
 `R Γ(M) ≅ R Γ(I)`. -/
-theorem isDerivedLimit_derivedGlobalSections (M : DifferentialGradedModule.{u, u, u} ℬ) :
+theorem isDerivedLimit_derivedGlobalSections (M : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ) :
     letI : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} R)) :=
       Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
-    IsDerivedLimit (sectionsTower R M.complex ⋙ DerivedCategory.Q)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (sectionsTower R M.complex ⋙ DerivedCategory.Q)
       ((derivedGlobalSections R ℬ).obj ((toDerivedCategory.{u, u, u} ℬ).obj
-        ((DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj M))) := by
+        ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj M))) := by
   let : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} R)) :=
     Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
-  obtain ⟨I, f, hf, hG, hK⟩ : ∃ (I : DifferentialGradedModule.{u, u, u} ℬ) (f : M ⟶ I),
+  obtain ⟨I, f, hf, hG, hK⟩ : ∃ (I : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ) (f : M ⟶ I),
       QuasiIso f.toHomologicalComplex ∧ GradedInjective I ∧ IsKInjective I :=
     hasKInjectiveResolutions_dg.{u, u, u} (X := constRingedSite LiftedNat.{u} R) ℬ M
   have hI : IsDGInjective I := ⟨hG, hK⟩
   have := hf
-  let q := DifferentialGradedModule.HomotopyCategory.quotient ℬ
+  let q := SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient ℬ
   have hs : IsIso ((toDerivedCategory.{u, u, u} ℬ).map (q.map f)) :=
     Localization.inverts _ (quasiIsomorphisms.{u, u, u} ℬ) (q.map f)
       ((quasiIsomorphisms_quotient_map_iff f).2 hf)
@@ -163,131 +163,131 @@ end Stacks.ChaoticSite
 
 namespace Koszul
 
-open DifferentialGraded DifferentialGradedAlgebra DifferentialGradedModule
+open _root_.Stacks.DifferentialGraded _root_.Stacks.DifferentialGradedAlgebra _root_.Stacks.DifferentialGradedModule
   Stacks.ChaoticSite
 
-attribute [local instance] SheafOfModules.GradedAlgebra.sectionsGOne
-  SheafOfModules.GradedAlgebra.sectionsGMul SheafOfModules.GradedAlgebra.sectionsGRing
+attribute [local instance] Stacks.SheafOfModules.GradedAlgebra.sectionsGOne
+  Stacks.SheafOfModules.GradedAlgebra.sectionsGMul Stacks.SheafOfModules.GradedAlgebra.sectionsGRing
   Stacks.uliftIntAlgebra
 
 variable {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R) {t : ℕ} (ht : 1 ≤ t)
-  (𝓜 : SheafOfModules.DifferentialGradedModule.{u, u, u} (liftedPowSheafAlgebra.{u} f))
+  (𝓜 : Stacks.SheafOfModules.DifferentialGradedModule.{u, u, u} (Stacks.Koszul.liftedPowSheafAlgebra.{u} f))
 
 /-- The algebra map of `R` into the Koszul algebra at the stage carrying `K_{t+n}`, read in the
 sections of `ℬ`, is the scalar `r · 1`. -/
-theorem liftedPowSectionAlgebraHom_algebraMap (n : ℕ) (c : R) :
-    (liftedPowSectionAlgebraHom f ht n).toAlgebraHom (algebraMap R (powAlgebra f (t + n)).A c) =
-      DirectSum.of ((liftedPowSheafAlgebra f).toGradedAlgebra.sectionsPiece (liftedPowStage t n)) 0
-        (c • (liftedPowSheafAlgebra f).one.eval (liftedPowStage t n)) := by
-  let A := liftedPowDiagram.{u} f
-  let U := liftedPowStage.{u} t n
-  have h1 : (liftedPowSectionAlgebraHom f ht n).toAlgebraHom
-      (algebraMap R (powAlgebra f (t + n)).A c) =
+theorem _root_.Stacks.Koszul.liftedPowSectionAlgebraHom_algebraMap (n : ℕ) (c : R) :
+    (Stacks.Koszul.liftedPowSectionAlgebraHom f ht n).toAlgebraHom (algebraMap R (Stacks.Koszul.powAlgebra f (t + n)).A c) =
+      DirectSum.of ((Stacks.Koszul.liftedPowSheafAlgebra f).toGradedAlgebra.sectionsPiece (Stacks.Koszul.liftedPowStage t n)) 0
+        (c • (Stacks.Koszul.liftedPowSheafAlgebra f).one.eval (Stacks.Koszul.liftedPowStage t n)) := by
+  let A := Stacks.Koszul.liftedPowDiagram.{u} f
+  let U := Stacks.Koszul.liftedPowStage.{u} t n
+  have h1 : (Stacks.Koszul.liftedPowSectionAlgebraHom f ht n).toAlgebraHom
+      (algebraMap R (Stacks.Koszul.powAlgebra f (t + n)).A c) =
       (sectionRingEquiv A U).symm (algebraMap R (A.obj U).A c) := by
     change (sectionRingEquiv A U).symm
-      ((liftedPowStageAlgebraHom f ht n).toAlgebraHom (algebraMap R _ c)) = _
+      ((Stacks.Koszul.liftedPowStageAlgebraHom f ht n).toAlgebraHom (algebraMap R _ c)) = _
     rw [AlgHom.commutes]
   rw [h1]
   apply (sectionRingEquiv A U).injective
   rw [RingEquiv.apply_symm_apply]
   have h2 : sectionRingEquiv A U (DirectSum.of ((systemAlgebra A).toGradedAlgebra.sectionsPiece U) 0
-      (c • (liftedPowSheafAlgebra f).one.eval U)) =
+      (c • (Stacks.Koszul.liftedPowSheafAlgebra f).one.eval U)) =
       sectionRingHom A U (DirectSum.of ((systemAlgebra A).toGradedAlgebra.sectionsPiece U) 0
-        (c • (liftedPowSheafAlgebra f).one.eval U)) := rfl
+        (c • (Stacks.Koszul.liftedPowSheafAlgebra f).one.eval U)) := rfl
   refine Eq.trans ?_ (h2.trans (sectionRingHom_of A U 0 _)).symm
   exact Algebra.algebraMap_eq_smul_one c
 
 /-- **The scalars of `R` act on the sections of `𝓜` over a stage through `K_{t+n}` as they do on
 the sheaf of modules.** -/
-theorem liftedPowSectionModule_smul_of (n : ℕ) (k : ℤ)
-    (x : (𝓜.complex.X k).val.obj (liftedPowStage t n)) (c : R) :
-    c • @id (liftedPowSectionModule f ht 𝓜 n).M
-        (DirectSum.of (𝓜.sectionsPiece (liftedPowStage t n)) k x) =
-      @id (liftedPowSectionModule f ht 𝓜 n).M
-        (DirectSum.of (𝓜.sectionsPiece (liftedPowStage t n)) k (c • x)) := by
-  change 𝓜.act (liftedPowStage t n) (DirectSum.of _ k x)
-      ((liftedPowSectionAlgebraHom f ht n).toAlgebraHom
-        (algebraMap R (powAlgebra f (t + n)).A c)) = _
-  rw [liftedPowSectionAlgebraHom_algebraMap, SheafOfModules.DifferentialGradedModule.act_of,
-    SheafOfModules.DifferentialGradedModule.actOn_of]
-  change DirectSum.of (𝓜.sectionsPiece (liftedPowStage t n)) (k + 0)
-      ((𝓜.mul k 0).app (liftedPowStage t n) x
-        (c • (liftedPowSheafAlgebra f).one.eval (liftedPowStage t n))) =
-    DirectSum.of (𝓜.sectionsPiece (liftedPowStage t n)) k (c • x)
-  have hm : (𝓜.mul k 0).app (liftedPowStage t n) x
-      (c • (liftedPowSheafAlgebra f).one.eval (liftedPowStage t n)) =
-      c • (𝓜.mul k 0).app (liftedPowStage t n) x
-        ((liftedPowSheafAlgebra f).one.eval (liftedPowStage t n)) :=
-    (𝓜.mul k 0).map_smul_right (liftedPowStage t n) c x _
-  have hs : ∀ (j : ℤ) (y : (𝓜.complex.X j).val.obj (liftedPowStage t n)),
-      DirectSum.of (𝓜.sectionsPiece (liftedPowStage t n)) j (c • y) =
-        c • DirectSum.of (𝓜.sectionsPiece (liftedPowStage t n)) j y := fun j y =>
-    (DirectSum.lof _ ℤ (𝓜.sectionsPiece (liftedPowStage t n)) j).map_smul c y
-  rw [hm, hs, SheafOfModules.of_heq (add_zero k) (𝓜.mul_one k (liftedPowStage t n) x)]
+theorem _root_.Stacks.Koszul.liftedPowSectionModule_smul_of (n : ℕ) (k : ℤ)
+    (x : (𝓜.complex.X k).val.obj (Stacks.Koszul.liftedPowStage t n)) (c : R) :
+    c • @id (Stacks.Koszul.liftedPowSectionModule f ht 𝓜 n).M
+        (DirectSum.of (𝓜.sectionsPiece (Stacks.Koszul.liftedPowStage t n)) k x) =
+      @id (Stacks.Koszul.liftedPowSectionModule f ht 𝓜 n).M
+        (DirectSum.of (𝓜.sectionsPiece (Stacks.Koszul.liftedPowStage t n)) k (c • x)) := by
+  change 𝓜.act (Stacks.Koszul.liftedPowStage t n) (DirectSum.of _ k x)
+      ((Stacks.Koszul.liftedPowSectionAlgebraHom f ht n).toAlgebraHom
+        (algebraMap R (Stacks.Koszul.powAlgebra f (t + n)).A c)) = _
+  rw [Stacks.Koszul.liftedPowSectionAlgebraHom_algebraMap, Stacks.SheafOfModules.DifferentialGradedModule.act_of,
+    Stacks.SheafOfModules.DifferentialGradedModule.actOn_of]
+  change DirectSum.of (𝓜.sectionsPiece (Stacks.Koszul.liftedPowStage t n)) (k + 0)
+      ((𝓜.mul k 0).app (Stacks.Koszul.liftedPowStage t n) x
+        (c • (Stacks.Koszul.liftedPowSheafAlgebra f).one.eval (Stacks.Koszul.liftedPowStage t n))) =
+    DirectSum.of (𝓜.sectionsPiece (Stacks.Koszul.liftedPowStage t n)) k (c • x)
+  have hm : (𝓜.mul k 0).app (Stacks.Koszul.liftedPowStage t n) x
+      (c • (Stacks.Koszul.liftedPowSheafAlgebra f).one.eval (Stacks.Koszul.liftedPowStage t n)) =
+      c • (𝓜.mul k 0).app (Stacks.Koszul.liftedPowStage t n) x
+        ((Stacks.Koszul.liftedPowSheafAlgebra f).one.eval (Stacks.Koszul.liftedPowStage t n)) :=
+    (𝓜.mul k 0).map_smul_right (Stacks.Koszul.liftedPowStage t n) c x _
+  have hs : ∀ (j : ℤ) (y : (𝓜.complex.X j).val.obj (Stacks.Koszul.liftedPowStage t n)),
+      DirectSum.of (𝓜.sectionsPiece (Stacks.Koszul.liftedPowStage t n)) j (c • y) =
+        c • DirectSum.of (𝓜.sectionsPiece (Stacks.Koszul.liftedPowStage t n)) j y := fun j y =>
+    (DirectSum.lof _ ℤ (𝓜.sectionsPiece (Stacks.Koszul.liftedPowStage t n)) j).map_smul c y
+  rw [hm, hs, Stacks.SheafOfModules.of_heq (add_zero k) (𝓜.mul_one k (Stacks.Koszul.liftedPowStage t n) x)]
   exact (hs k x).symm
 
 /-- The complex of `R`-modules of homogeneous components of the `n`-th bimodule of the system,
 read over `R` placed in degree zero. -/
-abbrev liftedPowSectionComponents (n : ℕ) : CochainComplex (ModuleCat.{u} R) ℤ :=
-  degreeZeroComplex (R := R) (S := R) (A := R) (toBaseModule (liftedPowSectionModule f ht 𝓜 n))
+abbrev _root_.Stacks.Koszul.liftedPowSectionComponents (n : ℕ) : CochainComplex (ModuleCat.{u} R) ℤ :=
+  degreeZeroComplex (R := R) (S := R) (A := R) (toBaseModule (Stacks.Koszul.liftedPowSectionModule f ht 𝓜 n))
 
 /-- The sections of the degree-`k` piece of `𝓜` over the stage carrying `K_{t+n}` are the
 degree-`k` component of the `n`-th bimodule of the system, as `R`-modules. -/
-def liftedPowSectionPieceEquiv (n : ℕ) (k : ℤ) :
+def _root_.Stacks.Koszul.liftedPowSectionPieceEquiv (n : ℕ) (k : ℤ) :
     ((sectionsTower R 𝓜.complex).obj (op (t - 1 + n))).X k ≃ₗ[R]
-      (liftedPowSectionComponents f ht 𝓜 n).X k where
-  __ := Stacks.ExternalGrading.intSummandEquiv (𝓜.sectionsPiece (liftedPowStage t n)) k
-  map_smul' c x := Subtype.ext (liftedPowSectionModule_smul_of f ht 𝓜 n k x c).symm
+      (Stacks.Koszul.liftedPowSectionComponents f ht 𝓜 n).X k where
+  __ := Stacks.ExternalGrading.intSummandEquiv (𝓜.sectionsPiece (Stacks.Koszul.liftedPowStage t n)) k
+  map_smul' c x := Subtype.ext (Stacks.Koszul.liftedPowSectionModule_smul_of f ht 𝓜 n k x c).symm
 
 /-- **The complex of sections of `𝓜` over the stage `t - 1 + n` is the complex of homogeneous
 components of the `n`-th bimodule of the system.** -/
-def liftedPowSectionComplexIso (n : ℕ) :
-    (sectionsTower R 𝓜.complex).obj (op (t - 1 + n)) ≅ liftedPowSectionComponents f ht 𝓜 n :=
+def _root_.Stacks.Koszul.liftedPowSectionComplexIso (n : ℕ) :
+    (sectionsTower R 𝓜.complex).obj (op (t - 1 + n)) ≅ Stacks.Koszul.liftedPowSectionComponents f ht 𝓜 n :=
   HomologicalComplex.Hom.isoOfComponents
-    (fun k => (liftedPowSectionPieceEquiv f ht 𝓜 n k).toModuleIso)
+    (fun k => (Stacks.Koszul.liftedPowSectionPieceEquiv f ht 𝓜 n k).toModuleIso)
     (by
       rintro i j (rfl : i + 1 = j)
       ext x
       apply Subtype.ext
-      change (((liftedPowSectionComponents f ht 𝓜 n).d i (i + 1)).hom _ :
-          (toBaseModule (liftedPowSectionModule f ht 𝓜 n)).grading (i + 1)).val = _
+      change (((Stacks.Koszul.liftedPowSectionComponents f ht 𝓜 n).d i (i + 1)).hom _ :
+          (toBaseModule (Stacks.Koszul.liftedPowSectionModule f ht 𝓜 n)).grading (i + 1)).val = _
       rw [degreeZeroComplex_d_val (A := R) _ rfl]
-      change (𝓜.sectionModule (liftedPowStage t n)).d
-          (DirectSum.of (𝓜.sectionsPiece (liftedPowStage t n)) i x) =
-        DirectSum.of (𝓜.sectionsPiece (liftedPowStage t n)) (i + 1)
-          ((𝓜.complex.d i (i + 1)).val.app (liftedPowStage t n) x)
-      exact SheafOfModules.DifferentialGradedModule.sectionModule_d_of 𝓜 _ i x)
+      change (𝓜.sectionModule (Stacks.Koszul.liftedPowStage t n)).d
+          (DirectSum.of (𝓜.sectionsPiece (Stacks.Koszul.liftedPowStage t n)) i x) =
+        DirectSum.of (𝓜.sectionsPiece (Stacks.Koszul.liftedPowStage t n)) (i + 1)
+          ((𝓜.complex.d i (i + 1)).val.app (Stacks.Koszul.liftedPowStage t n) x)
+      exact Stacks.SheafOfModules.DifferentialGradedModule.sectionModule_d_of 𝓜 _ i x)
 
 /-- The transition homomorphism of the system of bimodules, read as a homomorphism of right
 differential graded modules over `R` placed in degree zero: restriction of sections from the stage
 of `K_{t+n+1}` to the stage of `K_{t+n}`. -/
-def liftedPowSectionBaseTrans (n : ℕ) :
-    toBaseModule (liftedPowSectionModule f ht 𝓜 (n + 1)) ⟶
-      toBaseModule (liftedPowSectionModule f ht 𝓜 n) :=
-  ((liftedPowSectionBimoduleSystem f ht 𝓜).trans (Nat.le_succ n)).rightHom
+def _root_.Stacks.Koszul.liftedPowSectionBaseTrans (n : ℕ) :
+    toBaseModule (Stacks.Koszul.liftedPowSectionModule f ht 𝓜 (n + 1)) ⟶
+      toBaseModule (Stacks.Koszul.liftedPowSectionModule f ht 𝓜 n) :=
+  ((Stacks.Koszul.liftedPowSectionBimoduleSystem f ht 𝓜).trans (Nat.le_succ n)).rightHom
 
 /-- **The identification of the complexes of sections with the complexes of components commutes
 with the transitions**: restriction of sections from the stage of `K_{t+n+1}` to the stage of
 `K_{t+n}` is the transition homomorphism of the system of bimodules. -/
-theorem liftedPowSectionComplexIso_naturality (n : ℕ) :
-    (liftedPowSectionComplexIso f ht 𝓜 (n + 1)).hom ≫
-      degreeZeroComplexMap (A := R) (liftedPowSectionBaseTrans f ht 𝓜 n) =
+theorem _root_.Stacks.Koszul.liftedPowSectionComplexIso_naturality (n : ℕ) :
+    (Stacks.Koszul.liftedPowSectionComplexIso f ht 𝓜 (n + 1)).hom ≫
+      degreeZeroComplexMap (A := R) (Stacks.Koszul.liftedPowSectionBaseTrans f ht 𝓜 n) =
     (sectionsTower R 𝓜.complex).map (homOfLE (Nat.add_le_add_left (Nat.le_succ n) (t - 1))).op ≫
-      (liftedPowSectionComplexIso f ht 𝓜 n).hom := by
+      (Stacks.Koszul.liftedPowSectionComplexIso f ht 𝓜 n).hom := by
   ext k x
   apply Subtype.ext
-  change 𝓜.sectionRestrictAdd (liftedPowStageMap t (Nat.le_succ n))
-      (DirectSum.of (𝓜.sectionsPiece (liftedPowStage t (n + 1))) k x) =
-    DirectSum.of (𝓜.sectionsPiece (liftedPowStage t n)) k
+  change 𝓜.sectionRestrictAdd (Stacks.Koszul.liftedPowStageMap t (Nat.le_succ n))
+      (DirectSum.of (𝓜.sectionsPiece (Stacks.Koszul.liftedPowStage t (n + 1))) k x) =
+    DirectSum.of (𝓜.sectionsPiece (Stacks.Koszul.liftedPowStage t n)) k
       ((𝓜.complex.X k).val.map (Stacks.LiftedNat.ofNat.op.map
         (homOfLE (Nat.add_le_add_left (Nat.le_succ n) (t - 1))).op) x)
-  exact (SheafOfModules.DifferentialGradedModule.sectionRestrictAdd_of 𝓜 _ k x).trans rfl
+  exact (Stacks.SheafOfModules.DifferentialGradedModule.sectionRestrictAdd_of 𝓜 _ k x).trans rfl
 
 /-! ### The tower `n ↦ 𝓜(t - 1 + n)` in the differential graded encoding of `D(R)` -/
 
 /-- A rearrangement of composites: if `c ≫ a' = a ≫ q` and `m₁ ≫ b = q ≫ m₂`, then
 `a ≫ m₁ ≫ b = c ≫ a' ≫ m₂`. -/
-theorem _root_.CategoryTheory.comp_comp_eq_comp_comp_of_eq {D : Type*} [Category D]
+theorem _root_.Stacks.Root.CategoryTheory.comp_comp_eq_comp_comp_of_eq {D : Type*} [Category D]
     {W X Y Z V T : D} (a : W ⟶ X) (m₁ : X ⟶ Y) (b : Y ⟶ Z) (c : W ⟶ V) (a' : V ⟶ T)
     (q : X ⟶ T) (m₂ : T ⟶ Z) (h1 : c ≫ a' = a ≫ q) (h3 : m₁ ≫ b = q ≫ m₂) :
     a ≫ m₁ ≫ b = c ≫ a' ≫ m₂ := by
@@ -301,69 +301,69 @@ attribute [local instance 10000] HasDerivedCategory.standard
 the stage `t - 1 + n`**: the comparison equivalence `D(degreeZero R R, d) ≌ D(R)` of Tag 09SC
 carries the class of a differential graded module to the class of its complex of components, and
 that complex is the complex of sections. -/
-def liftedPowSectionDerivedIso (n : ℕ) :
+def _root_.Stacks.Koszul.liftedPowSectionDerivedIso (n : ℕ) :
     (degreeZeroDerivedEquivalence (R := R) (S := R) (A := R)).functor.obj
         ((quasiIsomorphisms' (degreeZero R R)).Q.obj ((toHomotopyCategory (degreeZero R R)).obj
-          (toBaseModule (liftedPowSectionModule f ht 𝓜 n)))) ≅
+          (toBaseModule (Stacks.Koszul.liftedPowSectionModule f ht 𝓜 n)))) ≅
       DerivedCategory.Q.obj ((sectionsTower R 𝓜.complex).obj (op (t - 1 + n))) :=
-  degreeZeroDerivedComponentIso.app (toBaseModule (liftedPowSectionModule f ht 𝓜 n)) ≪≫
-    DerivedCategory.Q.mapIso (liftedPowSectionComplexIso f ht 𝓜 n).symm
+  degreeZeroDerivedComponentIso.app (toBaseModule (Stacks.Koszul.liftedPowSectionModule f ht 𝓜 n)) ≪≫
+    DerivedCategory.Q.mapIso (Stacks.Koszul.liftedPowSectionComplexIso f ht 𝓜 n).symm
 
 /-- The identifications `Koszul.liftedPowSectionDerivedIso` commute with the transitions. -/
-theorem liftedPowSectionDerivedIso_naturality (n : ℕ) :
-    (liftedPowSectionDerivedIso f ht 𝓜 (n + 1)).hom ≫
+theorem _root_.Stacks.Koszul.liftedPowSectionDerivedIso_naturality (n : ℕ) :
+    (Stacks.Koszul.liftedPowSectionDerivedIso f ht 𝓜 (n + 1)).hom ≫
       DerivedCategory.Q.map ((sectionsTower R 𝓜.complex).map
         (homOfLE (Nat.add_le_add_left (Nat.le_succ n) (t - 1))).op) =
     (degreeZeroDerivedEquivalence (R := R) (S := R) (A := R)).functor.map
         ((quasiIsomorphisms' (degreeZero R R)).Q.map ((toHomotopyCategory (degreeZero R R)).map
-          (liftedPowSectionBaseTrans f ht 𝓜 n))) ≫
-      (liftedPowSectionDerivedIso f ht 𝓜 n).hom := by
+          (Stacks.Koszul.liftedPowSectionBaseTrans f ht 𝓜 n))) ≫
+      (Stacks.Koszul.liftedPowSectionDerivedIso f ht 𝓜 n).hom := by
   have h1 := (degreeZeroDerivedComponentIso (R := R) (S := R) (A := R)).hom.naturality
-    (liftedPowSectionBaseTrans f ht 𝓜 n)
-  have h2 : (liftedPowSectionComplexIso f ht 𝓜 (n + 1)).inv ≫
+    (Stacks.Koszul.liftedPowSectionBaseTrans f ht 𝓜 n)
+  have h2 : (Stacks.Koszul.liftedPowSectionComplexIso f ht 𝓜 (n + 1)).inv ≫
       (sectionsTower R 𝓜.complex).map (homOfLE (Nat.add_le_add_left (Nat.le_succ n) (t - 1))).op =
-      degreeZeroComplexMap (A := R) (liftedPowSectionBaseTrans f ht 𝓜 n) ≫
-        (liftedPowSectionComplexIso f ht 𝓜 n).inv := by
-    rw [Iso.inv_comp_eq, ← Category.assoc, liftedPowSectionComplexIso_naturality, Category.assoc,
+      degreeZeroComplexMap (A := R) (Stacks.Koszul.liftedPowSectionBaseTrans f ht 𝓜 n) ≫
+        (Stacks.Koszul.liftedPowSectionComplexIso f ht 𝓜 n).inv := by
+    rw [Iso.inv_comp_eq, ← Category.assoc, Stacks.Koszul.liftedPowSectionComplexIso_naturality, Category.assoc,
       Iso.hom_inv_id, Category.comp_id]
-  simp only [liftedPowSectionDerivedIso, Iso.trans_hom, Iso.app_hom, Category.assoc]
-  have h3 : DerivedCategory.Q.map (liftedPowSectionComplexIso f ht 𝓜 (n + 1)).inv ≫
+  simp only [Stacks.Koszul.liftedPowSectionDerivedIso, Iso.trans_hom, Iso.app_hom, Category.assoc]
+  have h3 : DerivedCategory.Q.map (Stacks.Koszul.liftedPowSectionComplexIso f ht 𝓜 (n + 1)).inv ≫
       DerivedCategory.Q.map ((sectionsTower R 𝓜.complex).map
         (homOfLE (Nat.add_le_add_left (Nat.le_succ n) (t - 1))).op) =
-      DerivedCategory.Q.map (degreeZeroComplexMap (A := R) (liftedPowSectionBaseTrans f ht 𝓜 n)) ≫
-        DerivedCategory.Q.map (liftedPowSectionComplexIso f ht 𝓜 n).inv := by
+      DerivedCategory.Q.map (degreeZeroComplexMap (A := R) (Stacks.Koszul.liftedPowSectionBaseTrans f ht 𝓜 n)) ≫
+        DerivedCategory.Q.map (Stacks.Koszul.liftedPowSectionComplexIso f ht 𝓜 n).inv := by
     rw [← Functor.map_comp, h2, Functor.map_comp]
-  exact CategoryTheory.comp_comp_eq_comp_comp_of_eq _ _ _ _ _ _ _ h1 h3
+  exact Stacks.Root.CategoryTheory.comp_comp_eq_comp_comp_of_eq _ _ _ _ _ _ _ h1 h3
 
 /-- **If `R Γ(𝓜) = 0`, the tower `n ↦ 𝓜(t - 1 + n)` of `D(degreeZero R R, d)` has invertible
 difference map**, that is, derived limit zero. -/
-theorem isIso_familyDifference_liftedPowSection
-    (hΓ : IsZero ((derivedGlobalSections R (liftedPowSheafAlgebra f)).obj
-      ((SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} _).obj
-        ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient _).obj 𝓜)))) :
-    IsIso (familyDifference
+theorem _root_.Stacks.Koszul.isIso_familyDifference_liftedPowSection
+    (hΓ : IsZero ((derivedGlobalSections R (Stacks.Koszul.liftedPowSheafAlgebra f)).obj
+      ((Stacks.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} _).obj
+        ((Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient _).obj 𝓜)))) :
+    IsIso (Stacks.CategoryTheory.Pretriangulated.familyDifference
       (fun n => (quasiIsomorphisms' (degreeZero R R)).Q.obj
         ((toHomotopyCategory (degreeZero R R)).obj
-          (toBaseModule (liftedPowSectionModule f ht 𝓜 n))))
+          (toBaseModule (Stacks.Koszul.liftedPowSectionModule f ht 𝓜 n))))
       fun n => (quasiIsomorphisms' (degreeZero R R)).Q.map
         ((toHomotopyCategory (degreeZero R R)).map
-          (liftedPowSectionBaseTrans f ht 𝓜 n))) := by
+          (Stacks.Koszul.liftedPowSectionBaseTrans f ht 𝓜 n))) := by
   let : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} R)) :=
     Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
   let E := (degreeZeroDerivedEquivalence (R := R) (S := R) (A := R)).functor
   let G : ℕ → derivedCategory' (degreeZero R R) := fun n =>
     (quasiIsomorphisms' (degreeZero R R)).Q.obj ((toHomotopyCategory (degreeZero R R)).obj
-      (toBaseModule (liftedPowSectionModule f ht 𝓜 n)))
+      (toBaseModule (Stacks.Koszul.liftedPowSectionModule f ht 𝓜 n)))
   let T : ∀ n, G (n + 1) ⟶ G n := fun n => (quasiIsomorphisms' (degreeZero R R)).Q.map
-    ((toHomotopyCategory (degreeZero R R)).map (liftedPowSectionBaseTrans f ht 𝓜 n))
-  have h1 := isIso_familyDifference_shift_of_isDerivedLimit
-    (Stacks.ChaoticSite.isDerivedLimit_derivedGlobalSections R (liftedPowSheafAlgebra f) 𝓜) hΓ
+    ((toHomotopyCategory (degreeZero R R)).map (Stacks.Koszul.liftedPowSectionBaseTrans f ht 𝓜 n))
+  have h1 := Stacks.CategoryTheory.Pretriangulated.isIso_familyDifference_shift_of_isDerivedLimit
+    (Stacks.ChaoticSite.isDerivedLimit_derivedGlobalSections R (Stacks.Koszul.liftedPowSheafAlgebra f) 𝓜) hΓ
     (t - 1)
-  have h2 : IsIso (familyDifference (fun n => E.obj (G n)) fun n => E.map (T n)) :=
-    isIso_familyDifference_of_iso (liftedPowSectionDerivedIso f ht 𝓜)
-      (liftedPowSectionDerivedIso_naturality f ht 𝓜) h1
-  have hpc := map_familyDifference_piComparison E G T
-  have : IsIso (E.map (familyDifference G T)) := by
+  have h2 : IsIso (Stacks.CategoryTheory.Pretriangulated.familyDifference (fun n => E.obj (G n)) fun n => E.map (T n)) :=
+    Stacks.CategoryTheory.Pretriangulated.isIso_familyDifference_of_iso (Stacks.Koszul.liftedPowSectionDerivedIso f ht 𝓜)
+      (Stacks.Koszul.liftedPowSectionDerivedIso_naturality f ht 𝓜) h1
+  have hpc := Stacks.CategoryTheory.Pretriangulated.map_familyDifference_piComparison E G T
+  have : IsIso (E.map (Stacks.CategoryTheory.Pretriangulated.familyDifference G T)) := by
     rw [← Category.comp_id (E.map _), ← IsIso.hom_inv_id (piComparison E _), ← Category.assoc, hpc,
       Category.assoc]
     infer_instance
@@ -373,22 +373,22 @@ theorem isIso_familyDifference_liftedPowSection
 zero.** This is the step `0 = R lim M_n ⇒ 0 = R lim (M_n ⊗_R^𝐋 K_t)` of the proof of
 Proposition 0GZK, for an arbitrary right differential graded module `𝓜` over `ℬ` representing
 `(M_n)`. -/
-theorem isZero_of_isDerivedLimit_powBaseDegreeZeroDerivedTensorTower_liftedPowSection
-    (hΓ : IsZero ((derivedGlobalSections R (liftedPowSheafAlgebra f)).obj
-      ((SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} _).obj
-        ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient _).obj 𝓜))))
-    [HasProduct fun n : ℕ => (powBaseDegreeZeroDerivedTensorTower f t ht
-      (liftedPowSectionBimoduleSystem f ht 𝓜).toBimoduleSystem.obj
-      (fun n => (liftedPowSectionBimoduleSystem f ht 𝓜).trans (Nat.le_succ n))).tower.obj (op n)]
+theorem _root_.Stacks.Koszul.isZero_of_isDerivedLimit_powBaseDegreeZeroDerivedTensorTower_liftedPowSection
+    (hΓ : IsZero ((derivedGlobalSections R (Stacks.Koszul.liftedPowSheafAlgebra f)).obj
+      ((Stacks.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} _).obj
+        ((Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient _).obj 𝓜))))
+    [HasProduct fun n : ℕ => (Stacks.Koszul.powBaseDegreeZeroDerivedTensorTower f t ht
+      (Stacks.Koszul.liftedPowSectionBimoduleSystem f ht 𝓜).toBimoduleSystem.obj
+      (fun n => (Stacks.Koszul.liftedPowSectionBimoduleSystem f ht 𝓜).trans (Nat.le_succ n))).tower.obj (op n)]
     (K' : derivedCategory' (degreeZero R R))
-    (hK' : IsDerivedLimit (powBaseDegreeZeroDerivedTensorTower f t ht
-      (liftedPowSectionBimoduleSystem f ht 𝓜).toBimoduleSystem.obj
-      (fun n => (liftedPowSectionBimoduleSystem f ht 𝓜).trans (Nat.le_succ n))).tower K') :
+    (hK' : Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit (Stacks.Koszul.powBaseDegreeZeroDerivedTensorTower f t ht
+      (Stacks.Koszul.liftedPowSectionBimoduleSystem f ht 𝓜).toBimoduleSystem.obj
+      (fun n => (Stacks.Koszul.liftedPowSectionBimoduleSystem f ht 𝓜).trans (Nat.le_succ n))).tower K') :
     IsZero K' :=
-  isZero_of_isDerivedLimit_powBaseDegreeZeroDerivedTensorTower f t ht
-    (liftedPowSectionBimoduleSystem f ht 𝓜).toBimoduleSystem.obj
-    (fun n => (liftedPowSectionBimoduleSystem f ht 𝓜).trans (Nat.le_succ n))
-    (isIso_familyDifference_liftedPowSection f ht 𝓜 hΓ) hK'
+  Stacks.Koszul.isZero_of_isDerivedLimit_powBaseDegreeZeroDerivedTensorTower f t ht
+    (Stacks.Koszul.liftedPowSectionBimoduleSystem f ht 𝓜).toBimoduleSystem.obj
+    (fun n => (Stacks.Koszul.liftedPowSectionBimoduleSystem f ht 𝓜).trans (Nat.le_succ n))
+    (Stacks.Koszul.isIso_familyDifference_liftedPowSection f ht 𝓜 hΓ) hK'
 
 end Derived
 

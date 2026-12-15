@@ -65,7 +65,7 @@ open Opposite TopologicalSpace
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -77,10 +77,10 @@ is coherent**, on a locally Noetherian scheme. The submodule `ℐⁿℱ` is quas
 coherent as a quasi-coherent submodule of a coherent module, and the quotient of coherent modules
 by a coherent submodule is coherent by [Stacks, Tag 01BY] (3). -/
 public theorem isCoherent_adicQuotientSystem_obj {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (I : X.IdealSheafData) (F : X.Modules) [F.IsCoherent] (n : ℕᵒᵖ) :
-    ((adicQuotientSystem I F).obj n).IsCoherent := by
+    (I : X.IdealSheafData) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (n : ℕᵒᵖ) :
+    (Root.SheafOfModules.IsCoherent ((adicQuotientSystem I F).obj n)) := by
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  have : (idealPowerMultiple I n.unop F).toSheafOfModules.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (idealPowerMultiple I n.unop F).toSheafOfModules) :=
     Stacks.AlgebraicGeometry.IdealPowerSmul.isCoherent_of_isQuasicoherent_submodule F
       (idealPowerMultiple I n.unop F) (idealPowerMultiple_isQuasicoherent I n.unop F)
   exact AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel
@@ -92,9 +92,9 @@ open scoped IsMulCommutative
 
 
 variable (Y : Scheme.{u}) [IsLocallyNoetherian Y] [CompactSpace Y] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections
+  (f : Fin r → CategoryTheory.Presheaf.globalSections
     ((Stacks.SheafOfModules.opensRingedSite Y.sheaf).O.obj ⋙ forget CommRingCat.{u}))
-  (ℱ : Y.Modules) [ℱ.IsCoherent]
+  (ℱ : Y.Modules) [(Root.SheafOfModules.IsCoherent ℱ)]
 
 /-- **The derived completion of a coherent module is a derived limit of its adic quotients.** Let
 `Y` be a quasi-compact locally Noetherian scheme, let `ℐ ⊂ 𝒪_Y` be the quasi-coherent sheaf of
@@ -119,24 +119,24 @@ public theorem isDerivedLimit_adicQuotientSystem_completion :
     ∃ h : HasProduct (fun n : ℕ =>
         (adicQuotientSystem (koszulIdealSheafData Y f) ℱ ⋙
           DerivedCategory.singleFunctor Y.Modules 0).obj ⟨n⟩),
-      @IsDerivedLimit (DerivedCategory Y.Modules) _ _ _ _ _ _
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory Y.Modules) _ _ _ _ _ _
         (adicQuotientSystem (koszulIdealSheafData Y f) ℱ ⋙
           DerivedCategory.singleFunctor Y.Modules 0) h
-        ((RingedSite.completionFunctor (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f).obj
-          (DerivedCategory.Q.obj (RingedSite.singleSheafComplex
+        ((AlgebraicGeometry.RingedSite.completionFunctor (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f).obj
+          (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.singleSheafComplex
             (Stacks.SheafOfModules.opensRingedSite Y.sheaf) ℱ))) := by
   obtain ⟨hprod, hlim₀⟩ :=
     isDerivedLimit_single_limit_powerQuotients (koszulIdealSheafData Y f) ℱ
   have : HasProduct (fun n : ℕ =>
       (adicQuotientSystem (koszulIdealSheafData Y f) ℱ ⋙
         DerivedCategory.singleFunctor Y.Modules 0).obj ⟨n⟩) := hprod
-  have hlim : @IsDerivedLimit (DerivedCategory Y.Modules) _ _ _ _ _ _
+  have hlim : @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory Y.Modules) _ _ _ _ _ _
       (adicQuotientSystem (koszulIdealSheafData Y f) ℱ ⋙
         DerivedCategory.singleFunctor Y.Modules 0) ‹_›
       ((DerivedCategory.singleFunctor Y.Modules 0).obj
         (limit (adicQuotientSystem (koszulIdealSheafData Y f) ℱ))) := hlim₀
   obtain ⟨e⟩ := nonempty_iso_completion_limit_adicQuotientSystem Y f ℱ
-  exact ⟨‹_›, IsDerivedLimit.of_isoObj e.symm hlim⟩
+  exact ⟨‹_›, CategoryTheory.Pretriangulated.IsDerivedLimit.of_isoObj e.symm hlim⟩
 
 end Main
 

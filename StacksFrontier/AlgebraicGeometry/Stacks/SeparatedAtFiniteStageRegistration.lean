@@ -27,4 +27,4 @@ This file only registers the tag.
 add_to_stacks 0CPZ "under the chapter's standing convention of Section 70.2 (tag 07SD) on the \
 system, as for 0851 and 07SQ; without it the statement fails in this bounded site \
 (SiteConventionCounterexample)"
-  AlgebraicGeometry.Space.DescentSituation.exists_isSeparated_stage_of_siteContainsBaseChangeLimits
+  Stacks.AlgebraicGeometry.Space.DescentSituation.exists_isSeparated_stage_of_siteContainsBaseChangeLimits

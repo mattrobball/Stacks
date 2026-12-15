@@ -51,17 +51,19 @@ inverse image also agrees with the derived functor `R𝓗_Z` of the sections wit
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### K-injective resolutions of complexes of abelian sheaves -/
 
@@ -115,7 +117,7 @@ instance hasPointwiseRightDerivedFunctor_sectionsWithSupportInClosedSubspace :
       ((sectionsWithSupportInClosedSubspace B S hS i hi).mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (HomotopyCategory.quasiIso (abelianSheaves.{u + 1} B S hS X) (ComplexShape.up ℤ)) := by
-  exact (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u + 1, u + 2, u + 2, u + 2, u + 2, u + 2}
     ((sectionsWithSupportInClosedSubspace B S hS i hi).mapHomotopyCategory
       (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
@@ -282,8 +284,9 @@ theorem isRightDerivedFunctor_mapDerivedCategory_smallEtaleAbelianPushforward :
       (smallEtaleAbelianPushforward.{u + 1} B S hS i hi.rep).mapDerivedCategoryFactorsh.inv
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) := by
   let := preservesFiniteColimits_smallEtaleAbelianPushforward_of_isClosedImmersion B S hS i hi
-  exact Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact _
+  exact CategoryTheory.Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

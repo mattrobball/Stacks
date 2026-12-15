@@ -128,15 +128,17 @@ across the remaining boundary, it is done in *term* mode, where associativity is
 term and has only to typecheck.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Base change along a morphism to the base object of the big étale category over `S` is
 continuous, restated in the spelling instance search meets below: the source site is the small
@@ -325,9 +327,9 @@ public theorem structureSheaf_map_structureMapAppSections {X Y : B.Scheme} (a : 
             (final B X.obj X.property)).op).hom
         (structureMapAppSections a (final B Y.obj Y.property) r) =
       ((forget₂ CommRingCat.{u} RingCat.{u}).map
-        (Scheme.Γ.map (op (B.inclusion.map a)))).hom r := by
+        (AlgebraicGeometry.Scheme.Γ.map (op (B.inclusion.map a)))).hom r := by
   have h := congrArg (fun k => (forget₂ CommRingCat.{u} RingCat.{u}).map
-      (Scheme.Γ.map (op (B.inclusion.map k))))
+      (AlgebraicGeometry.Scheme.Γ.map (op (B.inclusion.map k))))
     (terminalFrom_final_left_comp_pullback_fst a)
   simp only at h
   exact congrFun (congrArg (fun t : (_ : RingCat.{u}) ⟶ _ => t.hom.toFun) h) r
@@ -339,7 +341,7 @@ end Smul
 /-- The structure presheaf of rings of the big étale category over `S`: global functions on the
 underlying scheme. -/
 public abbrev bigEtaleOverRing : (BigEtaleOver B S hS)ᵒᵖ ⥤ RingCat.{u} :=
-  (BigEtaleOver.toScheme B S hS).op ⋙ Scheme.Γ ⋙ forget₂ CommRingCat.{u} RingCat.{u}
+  (BigEtaleOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat.{u} RingCat.{u}
 
 /-- The restriction map of `AlgebraicGeometry.SmallEtale.bigEtaleOverRing` along `g`, with its
 target spelled as the sections of the small étale structure sheaf over the final object; this is
@@ -350,7 +352,7 @@ public abbrev sectionsSheafTauRingMap {T T' : BigEtaleOver B S hS} (g : T' ⟶ T
     (structureSheaf B T'.left.obj T'.left.property).obj.obj
       (op (final B T'.left.obj T'.left.property)) :=
   ((forget₂ CommRingCat.{u} RingCat.{u}).map
-    (Scheme.Γ.map (op (B.inclusion.map g.left)))).hom r
+    (AlgebraicGeometry.Scheme.Γ.map (op (B.inclusion.map g.left)))).hom r
 
 /-- **The restriction maps of the sections rule are semilinear.**  The two factors are
 `AlgebraicGeometry.SmallEtale.finalPullbackUnit_smul`, whose scalar is identified with pullback
@@ -409,7 +411,7 @@ variable {B}
 morphism `v : V → Y`, the base change of `V` along `v` is `V ×_Y V`, whose structure morphism to
 `V` is the second projection; the diagonal is the resulting arrow from the final object `V / V`
 of the small étale site of `V`. -/
-public def finalToSelfBaseChange {Z : Scheme.{u}} {hZ : B.Contains Z}
+public def finalToSelfBaseChange {Z : AlgebraicGeometry.Scheme.{u}} {hZ : B.Contains Z}
     (V : SmallEtale B Z hZ) :
     final B V.obj.left.obj V.obj.left.property ⟶
       (smallEtaleBaseChange B V.obj.hom).obj V :=
@@ -417,7 +419,7 @@ public def finalToSelfBaseChange {Z : Scheme.{u}} {hZ : B.Contains Z}
     (Limits.pullback.lift (𝟙 _) (𝟙 _) rfl) (Limits.pullback.lift_snd _ _ _))
 
 /-- The diagonal arrow is a section of the first projection as well. -/
-public theorem finalToSelfBaseChange_left_comp_fst {Z : Scheme.{u}} {hZ : B.Contains Z}
+public theorem finalToSelfBaseChange_left_comp_fst {Z : AlgebraicGeometry.Scheme.{u}} {hZ : B.Contains Z}
     (V : SmallEtale B Z hZ) :
     (finalToSelfBaseChange V).hom.left ≫
         Limits.pullback.fst V.obj.hom V.obj.hom =
@@ -426,7 +428,7 @@ public theorem finalToSelfBaseChange_left_comp_fst {Z : Scheme.{u}} {hZ : B.Cont
 
 /-- `AlgebraicGeometry.SmallEtale.finalToSelfBaseChange_left_comp_fst` with a trailing factor,
 which is the right-associated shape the identities below have. -/
-public theorem finalToSelfBaseChange_left_comp_fst_comp {Z : Scheme.{u}} {hZ : B.Contains Z}
+public theorem finalToSelfBaseChange_left_comp_fst_comp {Z : AlgebraicGeometry.Scheme.{u}} {hZ : B.Contains Z}
     (V : SmallEtale B Z hZ) {R : B.Scheme} (m : V.obj.left ⟶ R) :
     (finalToSelfBaseChange V).hom.left ≫
         Limits.pullback.fst V.obj.hom V.obj.hom ≫ m =
@@ -445,7 +447,7 @@ public theorem terminalFrom_final_hom_left_comp_fst {X Y : B.Scheme} (a : X ⟶ 
 /-- The canonical arrow into the base change of the final object, followed by base change of the
 diagonal of `V` and the comparison of **Stacks 021J**, projects to `a` under the first
 projection. -/
-private theorem terminalFrom_comp_map_finalToSelfBaseChange_comp_fst {Z : Scheme.{u}}
+private theorem terminalFrom_comp_map_finalToSelfBaseChange_comp_fst {Z : AlgebraicGeometry.Scheme.{u}}
     {hZ : B.Contains Z} (V : SmallEtale B Z hZ) {W : B.Scheme} (a : W ⟶ V.obj.left)
     (c : W ⟶ B.obj Z hZ) (h : a ≫ V.obj.hom = c) :
     ((smallEtaleBaseChange_finalIsTerminal B a).from (final B W.obj W.property)).hom.left ≫
@@ -469,7 +471,7 @@ Both sides are morphisms into a base change along `v'`, so by
 with the projection upstairs, and the two projection identities of Stacks 021J together with
 `AlgebraicGeometry.SmallEtale.finalToSelfBaseChange_left_comp_fst` and
 `AlgebraicGeometry.SmallEtale.terminalFrom_final_hom_left_comp_fst` carry both to `κ`. -/
-public theorem finalToSelfBaseChange_naturality {Z : Scheme.{u}} {hZ : B.Contains Z}
+public theorem finalToSelfBaseChange_naturality {Z : AlgebraicGeometry.Scheme.{u}} {hZ : B.Contains Z}
     {V V' : SmallEtale B Z hZ} (k : V' ⟶ V) :
     finalToSelfBaseChange V' ≫ (smallEtaleBaseChange B V'.obj.hom).map k =
       (smallEtaleBaseChange_finalIsTerminal B k.hom.left).from
@@ -689,7 +691,7 @@ public theorem structureSheaf_map_diag_structureMapAppSections (V : SmallEtale B
         (structureMapAppSections V.obj.hom V r) =
       locScalar B S hS V r := by
   have h := congrArg (fun k => (forget₂ CommRingCat.{u} RingCat.{u}).map
-      (Scheme.Γ.map (op (B.inclusion.map k))))
+      (AlgebraicGeometry.Scheme.Γ.map (op (B.inclusion.map k))))
     (finalToSelfBaseChange_left_comp_fst V)
   simp only at h
   exact congrFun (congrArg (fun t : (_ : RingCat.{u}) ⟶ _ => t.hom.toFun) h) r
@@ -1313,3 +1315,4 @@ end AlgebraicGeometry.SmallEtale
 
 end
 
+end Stacks

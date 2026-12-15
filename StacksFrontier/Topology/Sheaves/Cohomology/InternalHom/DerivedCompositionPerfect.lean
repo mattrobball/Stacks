@@ -109,9 +109,10 @@ there, and this one is needed at the diagonal `RingedSite.{u, u, u}` of Section 
 * [Stacks Project, Definition 20.48.1 (Tag 08G5)](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.SheafOfModules.Tensor
 
 universe u
@@ -565,3 +566,4 @@ end Perfect
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

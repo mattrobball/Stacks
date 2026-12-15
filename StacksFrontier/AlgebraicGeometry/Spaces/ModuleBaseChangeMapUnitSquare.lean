@@ -27,15 +27,17 @@ on the sections over an étale chart — it is `AlgebraicGeometry.Space.modulePu
 — and the counit is not.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X X' Y Y' : AlgebraicSpaces B S hS} (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
 
@@ -93,3 +95,4 @@ theorem unit_comp_modulePushforward_map_moduleBaseChangeMap (comm : i ≫ f = f'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -26,6 +26,7 @@ left-derived-functor universal properties required by
 * [Stacks Project, Tag 066G](https://stacks.math.columbia.edu/tag/066G)
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 namespace StacksDraft.TorAmplitude
@@ -76,3 +77,4 @@ public theorem hasTorAmplitude_of_biprod {R : Type u} [CommRing R]
 end
 
 end StacksDraft.TorAmplitude
+end Stacks

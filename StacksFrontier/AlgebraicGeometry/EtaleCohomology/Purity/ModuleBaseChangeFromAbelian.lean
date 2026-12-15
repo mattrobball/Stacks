@@ -72,15 +72,15 @@ theorem isIso_smallEtaleDerivedBaseChangeAb_app_single_of_forall
   rcases lt_or_ge n 0 with hn | hn
   · let F₀ := (DerivedCategory.Plus.singleFunctor (Sheaf (smallEtaleTopology T) Ab.{u + 1}) 0).obj F
     have h1 : ((smallEtalePushforwardAb g).rightDerivedFunctorPlus.obj F₀).IsGE 0 :=
-      Functor.isGE_rightDerivedFunctorPlus_obj _ F₀ 0
+      CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj _ F₀ 0
     have h2 : ((smallEtalePullbackAb f').rightDerivedFunctorPlus.obj
         ((smallEtalePushforwardAb g).rightDerivedFunctorPlus.obj F₀)).IsGE 0 :=
-      Functor.isGE_rightDerivedFunctorPlus_obj _ _ 0
+      CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj _ _ 0
     have h3 : ((smallEtalePullbackAb e).rightDerivedFunctorPlus.obj F₀).IsGE 0 :=
-      Functor.isGE_rightDerivedFunctorPlus_obj _ F₀ 0
+      CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj _ F₀ 0
     have h4 : ((smallEtalePushforwardAb h).rightDerivedFunctorPlus.obj
         ((smallEtalePullbackAb e).rightDerivedFunctorPlus.obj F₀)).IsGE 0 :=
-      Functor.isGE_rightDerivedFunctorPlus_obj _ _ 0
+      CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj _ _ 0
     have hs := DerivedCategory.Plus.isZero_homology_of_isGE
       ((smallEtalePullbackAb f').rightDerivedFunctorPlus.obj
         ((smallEtalePushforwardAb g).rightDerivedFunctorPlus.obj F₀)) 0 n hn

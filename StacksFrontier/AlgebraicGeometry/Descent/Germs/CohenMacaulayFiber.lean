@@ -34,11 +34,13 @@ distinguished point being Noetherian and Cohen–Macaulay is unchanged by an
   Cohen–Macaulayness of that stalk.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open _root_.CategoryTheory
 open MorphismOfGerms
 
 universe u
@@ -72,7 +74,7 @@ private lemma isNoetherianRing_iff_of_flat_essFiniteType_local
         (Algebra.TensorProduct.rid A B B).symm.toLinearEquiv)
 
 private lemma noetherianCohenMacaulay_iff_of_etale
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] (x : X) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Etale f] (x : X) :
     (∃ hX : IsNoetherianRing (X.presheaf.stalk x),
       @IsCohenMacaulayLocalRing (X.presheaf.stalk x) _ hX _) ↔
     (∃ hY : IsNoetherianRing (Y.presheaf.stalk (f x)),
@@ -88,7 +90,7 @@ private lemma noetherianCohenMacaulay_iff_of_etale
   let φ := (f.appLE V U hUV).hom
   let : Algebra A B := φ.toAlgebra
   have hqp : q.comap (algebraMap A B) = p :=
-    congrArg PrimeSpectrum.asIdeal (IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hxU)
+    congrArg PrimeSpectrum.asIdeal (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hxU)
   let : q.LiesOver p := ⟨hqp.symm⟩
   let : Algebra.Etale A B := hEtale.toAlgebra
   let : Algebra (Localization.AtPrime p) (Localization.AtPrime q) :=
@@ -157,8 +159,8 @@ private lemma noetherianCohenMacaulay_iff_of_etale
         (hEtaleLocalOf hNp hNq)).mp ((isCohenMacaulayLocalRing_iff_of_ringEquiv eY).mpr hCMY))⟩
 
 private lemma noetherianCohenMacaulay_fiber_iff_of_etale_square
-    {U' U V' V : Scheme.{u}} (a : U' ⟶ U) (b : V' ⟶ V)
-    (h' : U' ⟶ V') (h : U ⟶ V) [Etale a] [Etale b]
+    {U' U V' V : AlgebraicGeometry.Scheme.{u}} (a : U' ⟶ U) (b : V' ⟶ V)
+    (h' : U' ⟶ V') (h : U ⟶ V) [AlgebraicGeometry.Etale a] [AlgebraicGeometry.Etale b]
     (hcomm : a ≫ h = h' ≫ b) (x' : U') :
     (∃ hN : IsNoetherianRing
         ((h'.fiber (h' x')).presheaf.stalk (h'.asFiber x')),
@@ -171,22 +173,22 @@ private lemma noetherianCohenMacaulay_fiber_iff_of_etale_square
         ((h.fiber (b (h' x'))).presheaf.stalk
           (fiberMap h' a b h hcomm (h' x') (h'.asFiber x'))) _ hN _) := by
   let f := fiberMap h' a b h hcomm (h' x')
-  have : Etale f := etale_fiberMap h' a b h hcomm (h' x')
+  have : AlgebraicGeometry.Etale f := etale_fiberMap h' a b h hcomm (h' x')
   simpa [f] using noetherianCohenMacaulay_iff_of_etale f (h'.asFiber x')
 
 /-- A map of fibres compatible with `a` on the underlying schemes sends `asFiber x'` to the
 point of the target fibre over `a x'`. -/
 private lemma map_asFiber_eq_of_comp_fiberι
-    {U' U V' V : Scheme.{u}} (h' : U' ⟶ V') (h : U ⟶ V) (a : U' ⟶ U) (y : V) (x' : U')
+    {U' U V' V : AlgebraicGeometry.Scheme.{u}} (h' : U' ⟶ V') (h : U ⟶ V) (a : U' ⟶ U) (y : V) (x' : U')
     (m : h'.fiber (h' x') ⟶ h.fiber y) (hm : m ≫ h.fiberι y = h'.fiberι (h' x') ≫ a)
     (hx : h (a x') = y) : m (h'.asFiber x') = (h.fiberHomeo y).symm ⟨a x', hx⟩ := by
   apply (h.fiberι y).isEmbedding.injective
-  simpa only [Scheme.Hom.comp_apply, Scheme.Hom.fiberι_asFiber,
-    Scheme.Hom.fiberι_fiberHomeo_symm] using
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber,
+    AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm] using
     congrArg (fun k : h'.fiber (h' x') ⟶ U ↦ k (h'.asFiber x')) hm
 
 private lemma noetherianCohenMacaulay_fiber_iff_of_eq
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y)
     (h : f x = y) :
     (∃ hN : IsNoetherianRing
         ((f.fiber (f x)).presheaf.stalk (f.asFiber x)),
@@ -198,17 +200,17 @@ private lemma noetherianCohenMacaulay_fiber_iff_of_eq
       @IsCohenMacaulayLocalRing
         ((f.fiber y).presheaf.stalk
           ((f.fiberHomeo y).symm ⟨x, h⟩)) _ hN _) := by
-  let σIso := Scheme.Spec.mapIso (Scheme.residueFieldCongr h.symm).op
+  let σIso := AlgebraicGeometry.Scheme.Spec.mapIso (AlgebraicGeometry.Scheme.residueFieldCongr h.symm).op
   let σ := σIso.hom
   let m : f.fiber (f x) ⟶ f.fiber y :=
     CategoryTheory.Limits.pullback.map f (Y.fromSpecResidueField (f x))
       f (Y.fromSpecResidueField y) (𝟙 X) σ (𝟙 Y) (by simp) (by
         change Y.fromSpecResidueField (f x) =
-          Spec.map (Scheme.residueFieldCongr h.symm).hom ≫
+          AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.residueFieldCongr h.symm).hom ≫
             Y.fromSpecResidueField y
         exact (Y.residueFieldCongr_fromSpecResidueField h.symm).symm)
   have hm : IsIso m := by
-    dsimp [m, σ, Scheme.Hom.fiber]
+    dsimp [m, σ, AlgebraicGeometry.Scheme.Hom.fiber]
     infer_instance
   have hfst : m ≫ f.fiberι y = f.fiberι (f x) := by
     change (CategoryTheory.Limits.pullback.map f (Y.fromSpecResidueField (f x))
@@ -224,8 +226,8 @@ private lemma noetherianCohenMacaulay_fiber_iff_of_eq
   rwa [hpoint] at hlocal
 
 private lemma noetherianCohenMacaulay_fiber_iff_of_etale_square_at
-    {U' U V' V : Scheme.{u}} (a : U' ⟶ U) (b : V' ⟶ V)
-    (h' : U' ⟶ V') (h : U ⟶ V) [Etale a] [Etale b]
+    {U' U V' V : AlgebraicGeometry.Scheme.{u}} (a : U' ⟶ U) (b : V' ⟶ V)
+    (h' : U' ⟶ V') (h : U ⟶ V) [AlgebraicGeometry.Etale a] [AlgebraicGeometry.Etale b]
     (hcomm : a ≫ h = h' ≫ b) (x' : U') (x : U) (hx : a x' = x) :
     (∃ hN : IsNoetherianRing
         ((h'.fiber (h' x')).presheaf.stalk (h'.asFiber x')),
@@ -236,7 +238,7 @@ private lemma noetherianCohenMacaulay_fiber_iff_of_etale_square_at
       @IsCohenMacaulayLocalRing
         ((h.fiber (h x)).presheaf.stalk (h.asFiber x)) _ hN _) := by
   have hy' : h (a x') = b (h' x') := by
-    rw [← Scheme.Hom.comp_apply, hcomm, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomm, AlgebraicGeometry.Scheme.Hom.comp_apply]
   have hy : h x = b (h' x') := by
     rw [← hx]
     exact hy'
@@ -244,12 +246,12 @@ private lemma noetherianCohenMacaulay_fiber_iff_of_etale_square_at
   let f := fiberMap h' a b h hcomm (h' x')
   let z := (h.fiberHomeo y).symm ⟨a x', hy'⟩
   have hsecond : V'.fromSpecResidueField (h' x') ≫ b =
-      Spec.map (b.residueFieldMap (h' x')) ≫ V.fromSpecResidueField y :=
-    (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField b (h' x')).symm
+      AlgebraicGeometry.Spec.map (b.residueFieldMap (h' x')) ≫ V.fromSpecResidueField y :=
+    (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField b (h' x')).symm
   have hfst : f ≫ h.fiberι y = h'.fiberι (h' x') ≫ a := by
     change (CategoryTheory.Limits.pullback.map h'
       (V'.fromSpecResidueField (h' x')) h (V.fromSpecResidueField y)
-      a (Spec.map (b.residueFieldMap (h' x'))) b hcomm.symm hsecond :
+      a (AlgebraicGeometry.Spec.map (b.residueFieldMap (h' x'))) b hcomm.symm hsecond :
         h'.fiber (h' x') ⟶ h.fiber y) ≫
         CategoryTheory.Limits.pullback.fst h (V.fromSpecResidueField y) =
       CategoryTheory.Limits.pullback.fst h' (V'.fromSpecResidueField (h' x')) ≫ a
@@ -280,7 +282,7 @@ private lemma noetherianCohenMacaulay_fiber_iff_of_etale_square_at
     simpa [zbase] using hbase
   have hzbase : z = zbase := by
     apply (h.fiberι y).isEmbedding.injective
-    simp [z, zbase, Scheme.Hom.fiberι_fiberHomeo_symm, hx]
+    simp [z, zbase, AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm, hx]
   rw [hzbase] at hlocal'
   exact hlocal'.trans hbase'.symm
 
@@ -340,14 +342,14 @@ private lemma hasCohenMacaulayFiberLocalRing_iff_rep
 private lemma representativeHasCM_iff_comp_precomp
     {X Y Z : GermOfScheme.{u}}
     (f : MorphismOfGerms.Representative X Y)
-    (g : MorphismOfGerms.Representative Y Z) (hf : Etale f.hom) :
+    (g : MorphismOfGerms.Representative Y Z) (hf : AlgebraicGeometry.Etale f.hom) :
     representativeHasCM (MorphismOfGerms.compRepresentative f g) ↔
       representativeHasCM g := by
   let c := MorphismOfGerms.compRepresentative f g
   let a := (f.source.ι.isoImage _).inv ≫ f.hom ∣_ g.source
   have hcomm : a ≫ g.hom = c.hom ≫ 𝟙 Z.scheme := by
     simp [a, c, MorphismOfGerms.compRepresentative, Category.assoc]
-  have ha : Etale a := by
+  have ha : AlgebraicGeometry.Etale a := by
     dsimp [a, c, MorphismOfGerms.compRepresentative]
     infer_instance
   have hx : a ⟨X.point, c.mem_source⟩ = ⟨Y.point, g.mem_source⟩ := by
@@ -355,10 +357,10 @@ private lemma representativeHasCM_iff_comp_precomp
     change g.source.ι ((f.hom ∣_ g.source)
       ((f.source.ι.isoImage _).inv ⟨X.point, c.mem_source⟩)) = Y.point
     rw [← f.map_point]
-    rw [← Scheme.Hom.comp_apply, morphismRestrict_ι]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.morphismRestrict_ι]
     change (((f.source.ι.isoImage _).inv ≫
       (f.hom ⁻¹ᵁ g.source).ι ≫ f.hom) ⟨X.point, c.mem_source⟩) = _
-    rw [← Category.assoc, Scheme.Opens.isoImage_ι_inv_ι]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Opens.isoImage_ι_inv_ι]
     change f.hom (X.scheme.homOfLE _ ⟨X.point, _⟩) =
       f.hom ⟨X.point, f.mem_source⟩
     apply congrArg (fun p : f.source.toScheme ↦ f.hom p)
@@ -370,7 +372,7 @@ private lemma representativeHasCM_iff_comp_precomp
 private lemma representativeHasCM_iff_comp_postcomp
     {X Y Z : GermOfScheme.{u}}
     (f : MorphismOfGerms.Representative X Y)
-    (g : MorphismOfGerms.Representative Y Z) (hg : Etale g.hom) :
+    (g : MorphismOfGerms.Representative Y Z) (hg : AlgebraicGeometry.Etale g.hom) :
     representativeHasCM (MorphismOfGerms.compRepresentative f g) ↔
       representativeHasCM f := by
   let c := MorphismOfGerms.compRepresentative f g
@@ -385,7 +387,7 @@ private lemma representativeHasCM_iff_comp_postcomp
   let r := MorphismOfGerms.restrictRepresentative f c.source c.mem_source hWf
   have hinc :
       (X.scheme.homOfLE hcsource.le ≫ inc) ≫ V.ι = X.scheme.homOfLE hWf := by
-    rw [Category.assoc, Scheme.Opens.isoImage_ι_inv_ι, Scheme.homOfLE_homOfLE]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Opens.isoImage_ι_inv_ι, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
   have hcomm₁ : (𝟙 c.source.toScheme) ≫ h0 = h' ≫ g.source.ι := by
     rw [Category.id_comp]
     dsimp [h0, h']
@@ -395,7 +397,7 @@ private lemma representativeHasCM_iff_comp_postcomp
       _ = (X.scheme.homOfLE hcsource.le ≫ inc) ≫ (V.ι ≫ f.hom) :=
         Category.assoc _ _ _
       _ = (X.scheme.homOfLE hcsource.le ≫ inc) ≫
-          ((f.hom ∣_ g.source) ≫ g.source.ι) := by rw [morphismRestrict_ι]
+          ((f.hom ∣_ g.source) ≫ g.source.ι) := by rw [AlgebraicGeometry.morphismRestrict_ι]
       _ = _ := (Category.assoc _ _ _).symm
   have hcomm₂ : (𝟙 c.source.toScheme) ≫ c.hom = h' ≫ g.hom := by
     simp [c, h', inc, V, MorphismOfGerms.compRepresentative, Category.assoc]
@@ -468,7 +470,7 @@ public theorem hasCohenMacaulayFiberLocalRing_isEtaleLocalOnSourceAndTarget :
 /-- For the germ morphism induced by a morphism of schemes at a point of its source, the
 property of the fibre local ring is the corresponding property of the stalk of the fibre
 at that point. -/
-public theorem hasCohenMacaulayFiberLocalRing_ofSchemeHom_iff {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem hasCohenMacaulayFiberLocalRing_ofSchemeHom_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (x : X) :
     HasCohenMacaulayFiberLocalRing (MorphismOfGerms.ofSchemeHom f x) ↔
       ∃ hN : IsNoetherianRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x)),
@@ -485,7 +487,7 @@ public theorem hasCohenMacaulayFiberLocalRing_ofSchemeHom_iff {X Y : Scheme.{u}}
 /-- With the stalk of the fibre already known to be Noetherian, the fibre local ring
 property of the induced germ morphism is Cohen–Macaulayness of that stalk. -/
 public theorem hasCohenMacaulayFiberLocalRing_ofSchemeHom_iff_of_isNoetherianRing
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     [IsNoetherianRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x))] :
     HasCohenMacaulayFiberLocalRing (MorphismOfGerms.ofSchemeHom f x) ↔
       IsCohenMacaulayLocalRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) := by
@@ -495,3 +497,4 @@ public theorem hasCohenMacaulayFiberLocalRing_ofSchemeHom_iff_of_isNoetherianRin
 end AlgebraicGeometry
 
 end
+end Stacks

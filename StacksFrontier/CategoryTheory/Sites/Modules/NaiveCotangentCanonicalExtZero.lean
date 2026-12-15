@@ -81,7 +81,7 @@ universe v u w z t
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.SheafOfModules ( moduleOfDifferentialsOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}]
@@ -127,7 +127,7 @@ variable (G : _root_.SheafOfModules.{max w u v z} (Stacks.SheafOfModules.Tensor.
 /-- The extension group `Ext^i_B(NL_{B/A}, 𝒢)` of the naive cotangent complex of a
 homomorphism of sheaves of rings by a sheaf of `B`-modules. -/
 noncomputable abbrev naiveCotangentExt (i : ℤ) : Type _ :=
-  DerivedCategory.Ext (naiveCotangentObj.{v, u, w, z, t} J A B a)
+  CategoryTheory.DerivedCategory.Ext (naiveCotangentObj.{v, u, w, z, t} J A B a)
     ((DerivedCategory.singleFunctor _ 0).obj G) i
 
 /-- Taking `H⁰` identifies `Ext⁰_B(NL_{B/A}, 𝒢)` with the group of homomorphisms out of the

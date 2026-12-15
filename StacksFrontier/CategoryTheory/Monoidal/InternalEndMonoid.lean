@@ -83,9 +83,11 @@ a hypothesis, which `CategoryTheory.MonoidalClosed.isIso_tensorInternalEnd` supp
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory MonoidalCategory
 
 namespace CategoryTheory.MonoidalClosed
+open scoped _root_.CategoryTheory.MonoidalClosed
 
 variable {C : Type*} [Category C] [MonoidalCategory C] [MonoidalClosed C]
 
@@ -130,41 +132,41 @@ lemma internalEnd_mul (X : C) :
 evaluates the two factors in turn. -/
 lemma whiskerLeft_tensorHom_compTranspose {W A B : C} (f : A ⟶ (ihom W).obj W)
     (g : B ⟶ (ihom W).obj W) :
-    W ◁ (f ⊗ₘ g) ≫ compTranspose W W W
-      = (α_ W A B).inv ≫ (uncurry f ▷ B) ≫ uncurry g := by
-  simp only [compTranspose_eq, uncurry_eq, tensorHom_def, MonoidalCategory.whiskerLeft_comp,
+    W ◁ (f ⊗ₘ g) ≫ MonoidalClosed.compTranspose W W W
+      = (α_ W A B).inv ≫ (MonoidalClosed.uncurry f ▷ B) ≫ MonoidalClosed.uncurry g := by
+  simp only [MonoidalClosed.compTranspose_eq, MonoidalClosed.uncurry_eq, tensorHom_def, MonoidalCategory.whiskerLeft_comp,
     Category.assoc, associator_inv_naturality_right_assoc, whisker_exchange_assoc,
     associator_inv_naturality_middle_assoc, Functor.id_obj, comp_whiskerRight]
 
 /-- An isomorphism `e : X ≅ Y` conjugates internal endomorphisms. -/
 def internalEndCongrHom {X Y : C} (e : X ≅ Y) : (ihom X).obj X ⟶ (ihom Y).obj Y :=
-  curry (e.inv ▷ (ihom X).obj X ≫ (ihom.ev X).app X ≫ e.hom)
+  MonoidalClosed.curry (e.inv ▷ (ihom X).obj X ≫ (ihom.ev X).app X ≫ e.hom)
 
 /-- The uncurried form of `internalEndCongrHom e` is `e.inv`, followed by evaluation, followed by
 `e.hom`. -/
 @[simp]
 lemma uncurry_internalEndCongrHom {X Y : C} (e : X ≅ Y) :
-    uncurry (internalEndCongrHom e)
+    MonoidalClosed.uncurry (internalEndCongrHom e)
       = e.inv ▷ (ihom X).obj X ≫ (ihom.ev X).app X ≫ e.hom :=
-  uncurry_curry _
+  MonoidalClosed.uncurry_curry _
 
 /-- Conjugation by an isomorphism is a morphism of monoid objects. -/
 instance isMonHom_internalEndCongrHom {X Y : C} (e : X ≅ Y) :
     IsMonHom (internalEndCongrHom e) where
   one_hom := by
     change MonoidalClosed.id X ≫ internalEndCongrHom e = MonoidalClosed.id Y
-    apply uncurry_injective
-    simp only [MonoidalClosed.id_eq, uncurry_natural_left, uncurry_internalEndCongrHom,
-      uncurry_curry]
-    rw [whisker_exchange_assoc, whiskerLeft_curry_ihom_ev_app_assoc]
+    apply MonoidalClosed.uncurry_injective
+    simp only [MonoidalClosed.id_eq, MonoidalClosed.uncurry_natural_left, uncurry_internalEndCongrHom,
+      MonoidalClosed.uncurry_curry]
+    rw [whisker_exchange_assoc, MonoidalClosed.whiskerLeft_curry_ihom_ev_app_assoc]
     simp
   mul_hom := by
     change MonoidalClosed.comp X X X ≫ internalEndCongrHom e
       = (internalEndCongrHom e ⊗ₘ internalEndCongrHom e) ≫ MonoidalClosed.comp Y Y Y
-    apply uncurry_injective
-    simp only [MonoidalClosed.comp_eq, uncurry_natural_left, uncurry_internalEndCongrHom,
-      uncurry_curry]
-    rw [whisker_exchange_assoc, whiskerLeft_curry_ihom_ev_app_assoc,
+    apply MonoidalClosed.uncurry_injective
+    simp only [MonoidalClosed.comp_eq, MonoidalClosed.uncurry_natural_left, uncurry_internalEndCongrHom,
+      MonoidalClosed.uncurry_curry]
+    rw [whisker_exchange_assoc, MonoidalClosed.whiskerLeft_curry_ihom_ev_app_assoc,
       whiskerLeft_tensorHom_compTranspose, uncurry_internalEndCongrHom,
       MonoidalClosed.compTranspose_eq]
     simp only [comp_whiskerRight, Category.assoc, ← associator_inv_naturality_left_assoc]
@@ -173,16 +175,16 @@ instance isMonHom_internalEndCongrHom {X Y : C} (e : X ≅ Y) :
 /-- Conjugation is compatible with composition of isomorphisms. -/
 lemma internalEndCongrHom_trans {X Y Z : C} (e : X ≅ Y) (e' : Y ≅ Z) :
     internalEndCongrHom e ≫ internalEndCongrHom e' = internalEndCongrHom (e ≪≫ e') := by
-  apply uncurry_injective
-  rw [uncurry_natural_left, uncurry_internalEndCongrHom, whisker_exchange_assoc,
-    internalEndCongrHom, whiskerLeft_curry_ihom_ev_app_assoc, uncurry_internalEndCongrHom]
+  apply MonoidalClosed.uncurry_injective
+  rw [MonoidalClosed.uncurry_natural_left, uncurry_internalEndCongrHom, whisker_exchange_assoc,
+    internalEndCongrHom, MonoidalClosed.whiskerLeft_curry_ihom_ev_app_assoc, uncurry_internalEndCongrHom]
   simp
 
 /-- Conjugation by the identity isomorphism is the identity. -/
 @[simp]
 lemma internalEndCongrHom_refl (X : C) :
     internalEndCongrHom (Iso.refl X) = 𝟙 ((ihom X).obj X) := by
-  apply uncurry_injective
+  apply MonoidalClosed.uncurry_injective
   rw [uncurry_internalEndCongrHom, MonoidalClosed.uncurry_id_eq_ev]
   simp
 
@@ -207,16 +209,16 @@ form of the map which interleaves the four factors of `(X ⊗ Y) ⊗ (End X ⊗ 
 evaluates in each variable. -/
 def tensorInternalEnd (X Y : C) :
     (ihom X).obj X ⊗ (ihom Y).obj Y ⟶ (ihom (X ⊗ Y)).obj (X ⊗ Y) :=
-  curry (tensorμ X Y ((ihom X).obj X) ((ihom Y).obj Y) ≫
+  MonoidalClosed.curry (tensorμ X Y ((ihom X).obj X) ((ihom Y).obj Y) ≫
     ((ihom.ev X).app X ⊗ₘ (ihom.ev Y).app Y))
 
 /-- The uncurried form of `tensorInternalEnd X Y` interleaves the four factors by `tensorμ` and
 then evaluates in each variable. -/
 @[simp]
 lemma uncurry_tensorInternalEnd (X Y : C) :
-    uncurry (tensorInternalEnd X Y) = tensorμ X Y ((ihom X).obj X) ((ihom Y).obj Y) ≫
+    MonoidalClosed.uncurry (tensorInternalEnd X Y) = tensorμ X Y ((ihom X).obj X) ((ihom Y).obj Y) ≫
       ((ihom.ev X).app X ⊗ₘ (ihom.ev Y).app Y) :=
-  uncurry_curry _
+  MonoidalClosed.uncurry_curry _
 
 /-- **The external tensor product of endomorphisms is a morphism of monoid objects.** It
 carries the internal identity to the internal identity and internal composition to internal
@@ -226,23 +228,23 @@ instance isMonHom_tensorInternalEnd (X Y : C) : IsMonHom (tensorInternalEnd X Y)
     change ((λ_ (𝟙_ C)).inv ≫ (MonoidalClosed.id X ⊗ₘ MonoidalClosed.id Y)) ≫
       tensorInternalEnd X Y = MonoidalClosed.id (X ⊗ Y)
     rw [Category.assoc]
-    apply uncurry_injective
-    simp only [uncurry_natural_left, uncurry_tensorInternalEnd, MonoidalClosed.id_eq,
-      uncurry_curry, tensorμ_natural_right_assoc, tensorHom_comp_tensorHom,
-      whiskerLeft_curry_ihom_ev_app]
+    apply MonoidalClosed.uncurry_injective
+    simp only [MonoidalClosed.uncurry_natural_left, uncurry_tensorInternalEnd, MonoidalClosed.id_eq,
+      MonoidalClosed.uncurry_curry, tensorμ_natural_right_assoc, tensorHom_comp_tensorHom,
+      MonoidalClosed.whiskerLeft_curry_ihom_ev_app]
     exact (tensor_right_unitality X Y).symm
   mul_hom := by
     change (tensorμ ((ihom X).obj X) ((ihom Y).obj Y) ((ihom X).obj X) ((ihom Y).obj Y) ≫
         (MonoidalClosed.comp X X X ⊗ₘ MonoidalClosed.comp Y Y Y)) ≫ tensorInternalEnd X Y
       = (tensorInternalEnd X Y ⊗ₘ tensorInternalEnd X Y) ≫
         MonoidalClosed.comp (X ⊗ Y) (X ⊗ Y) (X ⊗ Y)
-    apply uncurry_injective
-    simp only [uncurry_natural_left, uncurry_tensorInternalEnd, MonoidalClosed.comp_eq,
-      uncurry_curry, Category.assoc, tensorμ_natural_right_assoc, tensorHom_comp_tensorHom,
-      whiskerLeft_curry_ihom_ev_app]
+    apply MonoidalClosed.uncurry_injective
+    simp only [MonoidalClosed.uncurry_natural_left, uncurry_tensorInternalEnd, MonoidalClosed.comp_eq,
+      MonoidalClosed.uncurry_curry, Category.assoc, tensorμ_natural_right_assoc, tensorHom_comp_tensorHom,
+      MonoidalClosed.whiskerLeft_curry_ihom_ev_app]
     rw [whiskerLeft_tensorHom_compTranspose, uncurry_tensorInternalEnd, Iso.eq_inv_comp,
       ← tensor_associativity_assoc]
-    simp only [tensorHom_comp_tensorHom, compTranspose_eq, Iso.hom_inv_id_assoc,
+    simp only [tensorHom_comp_tensorHom, MonoidalClosed.compTranspose_eq, Iso.hom_inv_id_assoc,
       comp_whiskerRight, Category.assoc]
     have h := tensorμ_natural_left ((ihom.ev X).app X) ((ihom.ev Y).app Y)
       ((ihom X).obj X) ((ihom Y).obj Y)
@@ -275,3 +277,4 @@ noncomputable def tensorInternalEndIso (X Y : C) [IsIso (tensorInternalEnd X Y)]
 end Symmetric
 
 end CategoryTheory.MonoidalClosed
+end Stacks

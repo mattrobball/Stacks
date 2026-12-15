@@ -58,14 +58,15 @@ category.
 * [Stacks Project, Tag 09QY](https://stacks.math.columbia.edu/tag/09QY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
 
 universe w v u r
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 variable {R : Type r} [CommRing R] {C : DGCategory.{v, u} R}
 
@@ -129,12 +130,12 @@ theorem exists_isTriangulated_reflector_yonedaObjK_of_dgCategory (C : DGCategory
     {ι : Type v} (G : ι → C.Obj) :
     ∃ (L : (rightModuleCategory.{v} C).K ⥤ (rightModuleCategory.{v} C).K)
       (_ : L.CommShift ℤ) (_ : L.IsTriangulated) (η : 𝟭 _ ⟶ L),
-      (∀ X, (ofObj fun i => yonedaObjK (G i)).localizingClosure.{v}.rightOrthogonal (L.obj X)) ∧
-      (∀ Y, (ofObj fun i => yonedaObjK (G i)).localizingClosure.{v}.rightOrthogonal Y →
+      (∀ X, (CategoryTheory.ObjectProperty.localizingClosure.{v} (ofObj fun i => yonedaObjK (G i))).rightOrthogonal (L.obj X)) ∧
+      (∀ Y, (CategoryTheory.ObjectProperty.localizingClosure.{v} (ofObj fun i => yonedaObjK (G i))).rightOrthogonal Y →
         ∀ X, Function.Bijective fun φ : L.obj X ⟶ Y => η.app X ≫ φ) ∧
       (∀ (X Z) (f : Z ⟶ X) (g : L.obj X ⟶ Z⟦(1 : ℤ)⟧),
         Triangle.mk f (η.app X) g ∈ distTriang _ →
-          (ofObj fun i => yonedaObjK (G i)).localizingClosure.{v} Z) :=
+          (CategoryTheory.ObjectProperty.localizingClosure.{v} (ofObj fun i => yonedaObjK (G i)) Z)) :=
   exists_isTriangulated_reflector_yonedaObjK C G
 
 end RightModule
@@ -142,3 +143,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

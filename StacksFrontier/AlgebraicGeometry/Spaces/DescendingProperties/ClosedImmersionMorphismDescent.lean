@@ -79,31 +79,33 @@ Names are relative to the namespace `AlgebraicGeometry.Space.MorphismDescentSitu
 * [Stacks Project, Tag 03I2](https://stacks.math.columbia.edu/tag/03I2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MorphismProperty.relative_isStableUnderBaseChange
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_ClosedImmersionMorphismDescent
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_ClosedImmersionMorphismDescent
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_ClosedImmersionMorphismDescent B S hS).has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 namespace MorphismDescentSituation
 
@@ -293,7 +295,7 @@ structure TargetChart (D : MorphismDescentSituation B S hS hZ I) where
   chart : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj obj) ⟶ D.target₀
   /-- The chart is surjective. -/
   chart_surjective : (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf chart
   /-- The chart is étale. -/
   chart_etale : IsEtale B S hS chart
@@ -505,7 +507,7 @@ theorem isPullback_limitChart :
 
 /-- The underlying scheme of the chart of the target at the limit is affine. -/
 theorem isAffine_bridge_pt :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj T.bridge.cone.pt) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.bridge.cone.pt) :=
   T.bridge.isAffine_pt
 
 /-! ### The chart of the target at a stage is again étale and surjective -/
@@ -513,14 +515,14 @@ theorem isAffine_bridge_pt :
 /-- The chart of the target at a stage is surjective, being a base change of the chart at the
 distinguished stage. -/
 theorem stageChart_surjective (j : Over (op D.initial)) :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (T.stageChart j) :=
   MorphismProperty.of_isPullback (T.isPullback_stageChart j).flip T.chart_surjective
 
 /-- The chart of the target at a stage is étale, being a base change of the chart at the
 distinguished stage. -/
 theorem stageChart_etale (j : Over (op D.initial)) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (T.stageChart j) :=
   MorphismProperty.of_isPullback (T.isPullback_stageChart j).flip
     ((isEtale_iff_presheaf_of_yoneda B S hS T.chart).mp T.chart_etale)
@@ -538,9 +540,9 @@ theorem isClosedImmersion_scheme_snd_limitChart
 /-- The fibre product `V ×_Y X` of the closed immersion `f : X ⟶ Y` with the chart `V ⟶ Y` of the
 target at the limit is represented by an object of the site whose underlying scheme is affine. -/
 theorem isAffine_pullback_limitChart (hf : IsClosedImmersion B S hS D.mapLimit) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.rep.pullback T.limitChart)) := by
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.rep.pullback T.limitChart)) := by
   have := T.isClosedImmersion_scheme_snd_limitChart hf
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T.bridge.cone.pt) := T.isAffine_bridge_pt
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.bridge.cone.pt) := T.isAffine_bridge_pt
   exact AlgebraicGeometry.isAffine_of_isAffineHom
     ((BigFppfOver.toScheme B S hS).map (hf.rep.snd T.limitChart))
 
@@ -558,13 +560,13 @@ noncomputable def chartSourceDescentSituation : DescentSituation B S hS hZ D.Sta
 product of the structure morphism `X ⟶ Y₀` with the chart `V₀ ⟶ Y₀`. -/
 theorem chartSourceDescentSituation_limitCone_pt :
     (T.chartSourceDescentSituation).limitCone.pt =
-      pullback (sourceLimitToTargetInitial D) T.chart := rfl
+      Limits.pullback (sourceLimitToTargetInitial D) T.chart := rfl
 
 /-- The stage at `i` of the system `V₀ ×_{Y₀} X_i`, written as the fibre product of the structure
 morphism `X_i ⟶ Y₀` with the chart `V₀ ⟶ Y₀`. -/
 theorem chartSourceDescentSituation_system_obj (j : (D.Stages)ᵒᵖ) :
     (T.chartSourceDescentSituation).system.obj j =
-      pullback ((sourceToTargetInitial D).app j) T.chart := rfl
+      Limits.pullback ((sourceToTargetInitial D).app j) T.chart := rfl
 
 /-- The chart of the target at the limit, against the projection `Y ⟶ Y₀`. -/
 theorem isPullback_limitChart' :
@@ -573,7 +575,7 @@ theorem isPullback_limitChart' :
 
 /-- `V ×_Y X` is the fibre product of `f : X ⟶ Y` with the chart of the target at the limit. -/
 theorem exists_isPullback_limitCone_pt :
-    ∃ β : pullback (sourceLimitToTargetInitial D) T.chart ⟶ yoneda.obj T.bridge.cone.pt,
+    ∃ β : Limits.pullback (sourceLimitToTargetInitial D) T.chart ⟶ yoneda.obj T.bridge.cone.pt,
       IsPullback (pullback.fst (sourceLimitToTargetInitial D) T.chart) β
         D.mapLimit T.limitChart := by
   have s : IsPullback (pullback.fst (sourceLimitToTargetInitial D) T.chart)
@@ -626,10 +628,10 @@ theorem exists_isClosedImmersion_mapAt_of_mono
       (D.mapAt k.left.unop (leOfHom k.hom.unop)) (T.stageChart k) :=
     hrep.isPullback (T.stageChart k)
   have hetaleW : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (hrep.fst (T.stageChart k)) :=
     MorphismProperty.of_isPullback hsq.flip (T.stageChart_etale k)
-  have hlftW : LocallyOfFiniteType
+  have hlftW : AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k))) :=
     D.isLocallyOfFiniteType_mapAt hf₀ k.left.unop (leOfHom k.hom.unop) _ _
       (hrep.fst (T.stageChart k)) (T.stageChart k) _ hetaleW (T.stageChart_etale k) hsq.w.symm
@@ -643,16 +645,16 @@ theorem exists_isClosedImmersion_mapAt_of_mono
   have hcW : CompactSpace
       ((BigFppfOver.toScheme B S hS).obj (hrep.pullback (T.stageChart k))) :=
     compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS hqcW
-  have hVkaff : IsAffine ((BigFppfOver.toScheme B S hS).obj (T.system.siteDiagram.obj k)) :=
+  have hVkaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T.system.siteDiagram.obj k)) :=
     T.system.isAffine_obj k
-  have hVkaff' : IsAffine (T.system.schemeDiagram.obj k) := T.system.isAffine_obj k
+  have hVkaff' : AlgebraicGeometry.IsAffine (T.system.schemeDiagram.obj k) := T.system.isAffine_obj k
   have : Mono (yoneda.map (hrep.snd (T.stageChart k))) := hsq.mono_snd_of_mono hmono
   have : Mono (hrep.snd (T.stageChart k)) := yoneda.mono_of_mono_map inferInstance
   have : Mono ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k))) :=
     Functor.map_mono (BigFppfOver.toScheme B S hS) _
   have hqsW : QuasiSeparatedSpace
       ((BigFppfOver.toScheme B S hS).obj (hrep.pullback (T.stageChart k))) :=
-    quasiSeparatedSpace_of_quasiSeparated
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
       ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k)))
   have hsnd : ∀ {W : BigFppfOver B S hS} (h : W ⟶ T.system.siteDiagram.obj k),
       _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
@@ -660,7 +662,7 @@ theorem exists_isClosedImmersion_mapAt_of_mono
       _root_.AlgebraicGeometry.IsClosedImmersion
         (pullback.snd ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k)))
           ((BigFppfOver.toScheme B S hS).map h)) := fun h ↦
-    prop_snd_iff_of_isPullback (@_root_.AlgebraicGeometry.IsClosedImmersion.{u})
+    CategoryTheory.prop_snd_iff_of_isPullback (@_root_.AlgebraicGeometry.IsClosedImmersion.{u})
       ((IsPullback.of_hasPullback (hrep.snd (T.stageChart k)) h).map
         (BigFppfOver.toScheme B S hS)) (IsPullback.of_hasPullback _ _)
   have hlimCI : _root_.AlgebraicGeometry.IsClosedImmersion
@@ -684,7 +686,7 @@ theorem exists_isClosedImmersion_mapAt_of_mono
       _root_.AlgebraicGeometry.IsAffineHom (T.system.schemeDiagram.map g) :=
     fun g ↦ T.system.isAffineHom_map g
   have hck : CompactSpace (T.system.schemeDiagram.obj k) :=
-    Scheme.compactSpace_of_isAffine _
+    AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   have hqsk : QuasiSeparatedSpace (T.system.schemeDiagram.obj k) := inferInstance
   have : CompactSpace
       (Over.mk ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k))) :
@@ -694,7 +696,7 @@ theorem exists_isClosedImmersion_mapAt_of_mono
         Over (T.system.schemeDiagram.obj k)).left := hqsW
   have : CompactSpace (Over.mk (𝟙 (T.system.schemeDiagram.obj k))).left := hck
   have : QuasiSeparatedSpace (Over.mk (𝟙 (T.system.schemeDiagram.obj k))).left := hqsk
-  have : LocallyOfFiniteType (Over.homMk
+  have : AlgebraicGeometry.LocallyOfFiniteType (Over.homMk
       ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k))) (Category.comp_id _) :
       (Over.mk ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k))) :
         Over (T.system.schemeDiagram.obj k)) ⟶ Over.mk (𝟙 _)).left := hlftW
@@ -704,9 +706,9 @@ theorem exists_isClosedImmersion_mapAt_of_mono
         (Category.comp_id _) :
         (Over.mk ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k))) :
           Over (T.system.schemeDiagram.obj k)) ⟶ Over.mk (𝟙 _))).left :=
-    (prop_overPullback_map_left_iff_pullback_snd
+    (CategoryTheory.prop_overPullback_map_left_iff_pullback_snd
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u}) _ _).mpr hlimCI
-  obtain ⟨l, g, hres⟩ := _root_.AlgebraicGeometry.exists_isClosedImmersion_baseChange_of_isLimit
+  obtain ⟨l, g, hres⟩ := exists_isClosedImmersion_baseChange_of_isLimit
     T.system.schemeDiagram _ T.bridge.schemeIsLimit k
     (Over.mk ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k))))
     (Over.mk (𝟙 (T.system.schemeDiagram.obj k)))
@@ -715,7 +717,7 @@ theorem exists_isClosedImmersion_mapAt_of_mono
   have hstage : _root_.AlgebraicGeometry.IsClosedImmersion (pullback.snd
       ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k)))
       (T.system.schemeDiagram.map g)) :=
-    (prop_overPullback_map_left_iff_pullback_snd
+    (CategoryTheory.prop_overPullback_map_left_iff_pullback_snd
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u}) _ _).mp hres
   have hsite : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
       (pullback.snd (hrep.snd (T.stageChart k)) (T.system.siteDiagram.map g))) :=
@@ -731,7 +733,7 @@ theorem exists_isClosedImmersion_mapAt_of_mono
     D.exists_isPullback_mapAt_targetAtProj (leOfHom k.hom.unop) (leOfHom g.left.unop)
   refine ⟨l.left.unop, leOfHom l.hom.unop,
     T.isClosedImmersion_mapAt_of_isClosedImmersion_pullback_stageChart l ?_⟩
-  exact (prop_snd_iff_of_isPullback _ (IsPullback.of_right' houter2 hmapS)
+  exact (CategoryTheory.prop_snd_iff_of_isPullback _ (IsPullback.of_right' houter2 hmapS)
     (IsPullback.of_hasPullback _ _)).mp hpre
 
 end TargetChart
@@ -766,3 +768,4 @@ end MorphismDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

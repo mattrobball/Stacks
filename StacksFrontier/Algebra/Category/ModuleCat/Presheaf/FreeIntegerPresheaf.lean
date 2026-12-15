@@ -50,13 +50,15 @@ and the whiskered functor taking its from `Finsupp.lmapDomain`, and the two agre
 inclusions.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section Const
 
@@ -72,13 +74,13 @@ constant presheaf of rings `ℤ` is the free module over the integers on the sec
 objectwise. It is the identity on sections; the two restriction maps agree on the summand
 inclusions. -/
 def freeObjToPresheafIso (E : Cᵒᵖ ⥤ Type u) :
-    (toPresheaf (intRingPresheaf C)).obj (freeObj E) ≅ E ⋙ AddCommGrpCat.freeIntModule.{u} :=
+    (PresheafOfModules.toPresheaf (intRingPresheaf C)).obj (PresheafOfModules.freeObj E) ≅ E ⋙ AddCommGrpCat.freeIntModule.{u} :=
   NatIso.ofComponents (fun _ => Iso.refl _) (by
     intro X Y f
     apply AddCommGrpCat.hom_ext
     apply Finsupp.addHom_ext
     intro x n
-    change ModuleCat.Hom.hom ((freeObj E).map f) (Finsupp.single x n) =
+    change ModuleCat.Hom.hom ((PresheafOfModules.freeObj E).map f) (Finsupp.single x n) =
       AddCommGrpCat.Hom.hom (AddCommGrpCat.freeIntModule.map (E.map f)) (Finsupp.single x n)
     rw [AddCommGrpCat.freeIntModule_map_single, freeObj_map_single]
     rfl)
@@ -86,7 +88,7 @@ def freeObjToPresheafIso (E : Cᵒᵖ ⥤ Type u) :
 /-- **The free presheaf of modules on `E` over the constant presheaf of rings `ℤ` is the free
 abelian presheaf on `E`**, on underlying presheaves of abelian groups. -/
 def freeObjToFreeAbIso (E : Cᵒᵖ ⥤ Type u) :
-    (toPresheaf (intRingPresheaf C)).obj (freeObj E) ≅ E ⋙ AddCommGrpCat.free.{u} :=
+    (PresheafOfModules.toPresheaf (intRingPresheaf C)).obj (PresheafOfModules.freeObj E) ≅ E ⋙ AddCommGrpCat.free.{u} :=
   freeObjToPresheafIso E ≪≫
     (Functor.isoWhiskerLeft E AddCommGrpCat.freeIsoFreeIntModule.{u}).symm
 
@@ -102,9 +104,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- **The underlying abelian sheaf of the sheafification of the free presheaf of modules on `E` is
 the sheafification of the free abelian presheaf on `E`.** -/
 def sheafifyFreeObjIso (E : Cᵒᵖ ⥤ Type u) :
-    (SheafOfModules.toSheaf R).obj ((sheafification α).obj (freeObj E)) ≅
+    (SheafOfModules.toSheaf R).obj ((PresheafOfModules.sheafification α).obj (PresheafOfModules.freeObj E)) ≅
       (presheafToSheaf J AddCommGrpCat.{u}).obj (E ⋙ AddCommGrpCat.free.{u}) :=
-  (sheafificationCompToSheaf α).app (freeObj E) ≪≫
+  (PresheafOfModules.sheafificationCompToSheaf α).app (PresheafOfModules.freeObj E) ≪≫
     (presheafToSheaf J AddCommGrpCat.{u}).mapIso (freeObjToFreeAbIso E)
 
 end Sheafify
@@ -112,3 +114,4 @@ end Sheafify
 end PresheafOfModules
 
 end
+end Stacks

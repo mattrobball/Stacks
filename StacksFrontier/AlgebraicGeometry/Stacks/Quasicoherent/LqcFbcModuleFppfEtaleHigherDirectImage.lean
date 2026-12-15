@@ -67,7 +67,8 @@ the source's "derived pullback" in (3) is read as the derived direct image `Rf_*
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u v₁ v₂
 
@@ -76,7 +77,7 @@ namespace AlgebraicGeometry.Stack
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v₁} [Category.{u} 𝒳] {𝒴 : Type v₂} [Category.{u} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
 
 include hp hq hf in
 /-- A 1-morphism of categories fibred in groupoids over `(Sch/S)_{fppf}` is continuous for each of
@@ -298,3 +299,4 @@ theorem nonempty_higherDirectImageIso_sheafify_etale_lqcFbcModule :
 end HigherDirectImages
 
 end AlgebraicGeometry.Stack
+end Stacks

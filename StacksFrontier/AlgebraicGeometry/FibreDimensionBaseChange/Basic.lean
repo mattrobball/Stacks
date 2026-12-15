@@ -68,9 +68,10 @@ only inside a set and not inside a type.
 * [Stacks Project, Tag 05M5](https://stacks.math.columbia.edu/tag/05M5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace TensorProduct
+open CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace TensorProduct
 
 universe u
 
@@ -84,16 +85,17 @@ public theorem Topology.IsInducing.topologicalKrullDimAt_le {X Y : Type*} [Topol
   exact (hh.restrictPreimage V.val).topologicalKrullDim_le
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local Krull dimension of a scheme at a point is unchanged along an isomorphism. -/
-public theorem topologicalKrullDimAt_eq_of_isIso {X Y : Scheme.{u}} (e : X ⟶ Y) [IsIso e]
+public theorem topologicalKrullDimAt_eq_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ Y) [IsIso e]
     (x : X) : topologicalKrullDimAt ↥X x = topologicalKrullDimAt ↥Y (e x) :=
-  topologicalKrullDimAt_eq_of_homeomorph (TopCat.homeoOfIso (asIso (Scheme.forgetToTop.map e))) x
+  topologicalKrullDimAt_eq_of_homeomorph (TopCat.homeoOfIso (asIso (AlgebraicGeometry.Scheme.forgetToTop.map e))) x
 
 /-- Pointwise form of an equation `a ≫ b = c` of morphisms of schemes. -/
-private theorem apply_apply_eq_of_comp_eq {X Y Z : Scheme.{u}} {a : X ⟶ Y} {b : Y ⟶ Z}
+private theorem apply_apply_eq_of_comp_eq {X Y Z : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ Y} {b : Y ⟶ Z}
     {c : X ⟶ Z} (h : a ≫ b = c) (x : X) : b (a x) = c x := by
-  rw [← h, Scheme.Hom.comp_apply]
+  rw [← h, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 section FieldBaseChange
 
@@ -108,88 +110,88 @@ private theorem localKrullDim_tensorProduct_comap_eq (k K A : Type u) [Field k] 
       topologicalKrullDimAt (PrimeSpectrum A)
         (PrimeSpectrum.comap (algebraMap A (A ⊗[k] K)) w) := by
   let _ := Algebra.TensorProduct.rightAlgebra (R := k) (A := A) (B := K)
-  rw [topologicalKrullDimAt_eq_localKrullDim, topologicalKrullDimAt_eq_localKrullDim]
+  rw [Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim, Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
   exact (Algebra.IsPushout.localKrullDim_comap_eq k K A (A ⊗[k] K) w).symm
 
 /-- Base change of `Spec A` along a field extension `K / k`, with `A` of finite type over `k`. -/
 private theorem topologicalKrullDimAt_pullback_fst_eq_of_isAffine {k K A : Type u} [Field k]
     [Field K] [CommRing A] [Algebra k K] [Algebra k A] [Algebra.FiniteType k A]
-    (w : ↥(pullback (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
-    topologicalKrullDimAt ↥(pullback (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-        (Spec.map (CommRingCat.ofHom (algebraMap k K)))) w =
-      topologicalKrullDimAt ↥(Spec (CommRingCat.of A))
-        (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-          (Spec.map (CommRingCat.ofHom (algebraMap k K))) w) := by
+    (w : ↥(pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    topologicalKrullDimAt ↥(pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) w =
+      topologicalKrullDimAt ↥(AlgebraicGeometry.Spec (CommRingCat.of A))
+        (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) w) := by
   let _ := Algebra.TensorProduct.rightAlgebra (R := k) (A := A) (B := K)
-  rw [topologicalKrullDimAt_eq_of_isIso (pullbackSpecIso k A K).hom w]
-  have h : Spec.map (CommRingCat.ofHom (algebraMap A (A ⊗[k] K)))
-      ((pullbackSpecIso k A K).hom w) =
-      pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))) w :=
-    apply_apply_eq_of_comp_eq (pullbackSpecIso_hom_fst' k A K) w
+  rw [topologicalKrullDimAt_eq_of_isIso (AlgebraicGeometry.pullbackSpecIso k A K).hom w]
+  have h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (A ⊗[k] K)))
+      ((AlgebraicGeometry.pullbackSpecIso k A K).hom w) =
+      pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) w :=
+    apply_apply_eq_of_comp_eq (AlgebraicGeometry.pullbackSpecIso_hom_fst' k A K) w
   rw [← h]
-  exact localKrullDim_tensorProduct_comap_eq k K A ((pullbackSpecIso k A K).hom w)
+  exact localKrullDim_tensorProduct_comap_eq k K A ((AlgebraicGeometry.pullbackSpecIso k A K).hom w)
 
 /-- Base change of an affine scheme over a field along a field extension. -/
 private theorem topologicalKrullDimAt_pullback_fst_eq_of_isAffine' {k K : Type u} [Field k]
-    [Field K] [Algebra k K] {A : CommRingCat.{u}} (π : Spec A ⟶ Spec (CommRingCat.of k))
-    [LocallyOfFiniteType π]
-    (w : ↥(pullback π (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
-    topologicalKrullDimAt ↥(pullback π (Spec.map (CommRingCat.ofHom (algebraMap k K)))) w =
-      topologicalKrullDimAt ↥(Spec A)
-        (pullback.fst π (Spec.map (CommRingCat.ofHom (algebraMap k K))) w) := by
-  obtain ⟨ψ, rfl⟩ := Spec.map_surjective π
+    [Field K] [Algebra k K] {A : CommRingCat.{u}} (π : AlgebraicGeometry.Spec A ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType π]
+    (w : ↥(pullback π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    topologicalKrullDimAt ↥(pullback π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) w =
+      topologicalKrullDimAt ↥(AlgebraicGeometry.Spec A)
+        (pullback.fst π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) w) := by
+  obtain ⟨ψ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective π
   have hft : RingHom.FiniteType ψ.hom :=
-    HasRingHomProperty.Spec_iff.mp (show LocallyOfFiniteType (Spec.map ψ) from inferInstance)
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.mp (show AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map ψ) from inferInstance)
   algebraize [ψ.hom]
   exact topologicalKrullDimAt_pullback_fst_eq_of_isAffine (k := k) (K := K) (A := ↥A) w
 
 /-- Base change along a field extension does not change the local dimension, for the canonical
 pullback. -/
 private theorem topologicalKrullDimAt_pullback_fst_eq {k K : Type u} [Field k] [Field K]
-    [Algebra k K] {F : Scheme.{u}} (π : F ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType π]
-    (w : ↥(pullback π (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
-    topologicalKrullDimAt ↥(pullback π (Spec.map (CommRingCat.ofHom (algebraMap k K)))) w =
+    [Algebra k K] {F : AlgebraicGeometry.Scheme.{u}} (π : F ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.LocallyOfFiniteType π]
+    (w : ↥(pullback π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    topologicalKrullDimAt ↥(pullback π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) w =
       topologicalKrullDimAt ↥F
-        (pullback.fst π (Spec.map (CommRingCat.ofHom (algebraMap k K))) w) := by
+        (pullback.fst π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) w) := by
   have key : ∃ (j : F.affineOpenCover.I₀)
       (v : ↥(pullback (F.affineOpenCover.f j ≫ π)
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))))),
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))),
       (pullback.map (F.affineOpenCover.f j ≫ π)
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))) π
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))) (F.affineOpenCover.f j)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) π
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) (F.affineOpenCover.f j)
         (𝟙 _) (𝟙 _) (by simp) (by simp)) v = w := by
-    obtain ⟨i, v, hv⟩ := (Scheme.Pullback.openCoverOfLeft F.affineOpenCover.openCover π
-      (Spec.map (CommRingCat.ofHom (algebraMap k K)))).exists_eq w
+    obtain ⟨i, v, hv⟩ := (AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft F.affineOpenCover.openCover π
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).exists_eq w
     exact ⟨i, v, hv⟩
   obtain ⟨j, v, rfl⟩ := key
-  have : IsOpenImmersion (F.affineOpenCover.f j) := F.affineOpenCover.openCover.map_prop j
+  have : AlgebraicGeometry.IsOpenImmersion (F.affineOpenCover.f j) := F.affineOpenCover.openCover.map_prop j
   set m := pullback.map (F.affineOpenCover.f j ≫ π)
-    (Spec.map (CommRingCat.ofHom (algebraMap k K))) π
-    (Spec.map (CommRingCat.ofHom (algebraMap k K))) (F.affineOpenCover.f j)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) π
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) (F.affineOpenCover.f j)
     (𝟙 _) (𝟙 _) (by simp) (by simp)
-  have hsq : m ≫ pullback.fst π (Spec.map (CommRingCat.ofHom (algebraMap k K))) =
+  have hsq : m ≫ pullback.fst π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) =
       pullback.fst (F.affineOpenCover.f j ≫ π)
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))) ≫ F.affineOpenCover.f j :=
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) ≫ F.affineOpenCover.f j :=
     pullback.lift_fst _ _ _
-  rw [show pullback.fst π (Spec.map (CommRingCat.ofHom (algebraMap k K))) (m v) =
+  rw [show pullback.fst π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) (m v) =
       F.affineOpenCover.f j
         (pullback.fst (F.affineOpenCover.f j ≫ π)
-          (Spec.map (CommRingCat.ofHom (algebraMap k K))) v) from
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) v) from
       congrArg (fun r => r.base v) hsq,
-    (F.affineOpenCover.f j).isOpenEmbedding.topologicalKrullDimAt_eq,
-    m.isOpenEmbedding.topologicalKrullDimAt_eq]
+    (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq (F.affineOpenCover.f j).isOpenEmbedding),
+    (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq m.isOpenEmbedding)]
   exact topologicalKrullDimAt_pullback_fst_eq_of_isAffine' (F.affineOpenCover.f j ≫ π) v
 
 /-- Base change along a field extension does not change the local dimension, for an arbitrary
 pullback square. -/
 private theorem topologicalKrullDimAt_eq_of_isPullback_over_field {k K : Type u} [Field k]
-    [Field K] [Algebra k K] {F P : Scheme.{u}} (π : F ⟶ Spec (CommRingCat.of k))
-    [LocallyOfFiniteType π] {p₁ : P ⟶ F} {p₂ : P ⟶ Spec (CommRingCat.of K)}
-    (hP : IsPullback p₁ p₂ π (Spec.map (CommRingCat.ofHom (algebraMap k K)))) (w : P) :
+    [Field K] [Algebra k K] {F P : AlgebraicGeometry.Scheme.{u}} (π : F ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType π] {p₁ : P ⟶ F} {p₂ : P ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)}
+    (hP : IsPullback p₁ p₂ π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) (w : P) :
     topologicalKrullDimAt ↥P w = topologicalKrullDimAt ↥F (p₁ w) := by
-  have h : pullback.fst π (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  have h : pullback.fst π (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
       (hP.isoPullback.hom w) = p₁ w :=
     apply_apply_eq_of_comp_eq hP.isoPullback_hom_fst w
   rw [topologicalKrullDimAt_eq_of_isIso hP.isoPullback.hom w,
@@ -200,7 +202,7 @@ end FieldBaseChange
 section TopologicalFibre
 
 /-- The local dimension of a scheme-theoretic fibre, read off on the topological fibre. -/
-public theorem topologicalKrullDimAt_fiber_eq_preimage {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y)
+public theorem topologicalKrullDimAt_fiber_eq_preimage {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Y)
     (w : f.fiber y) :
     topologicalKrullDimAt ↥(f.fiber y) w =
       topologicalKrullDimAt ((f : X → Y) ⁻¹' {y}) (f.fiberHomeo y w) :=
@@ -208,7 +210,7 @@ public theorem topologicalKrullDimAt_fiber_eq_preimage {X Y : Scheme.{u}} (f : X
 
 /-- The local dimension at `x` of the fibre of `f` through `x`, read off on the topological
 fibre. -/
-public theorem topologicalKrullDimAt_fiber_asFiber_eq_preimage {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem topologicalKrullDimAt_fiber_asFiber_eq_preimage {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (x : X) :
     topologicalKrullDimAt ↥(f.fiber (f x)) (f.asFiber x) =
       topologicalKrullDimAt ((f : X → Y) ⁻¹' {f x}) ⟨x, rfl⟩ := by
@@ -232,9 +234,9 @@ section BaseChange
 type, the fibre of the base change `f'` has the same dimension at `x'` as the fibre of `f` has
 at the image of `x'`. -/
 @[stacks 02FY "part (1)"]
-public theorem topologicalKrullDimAt_fiber_eq_of_isPullback {X' X S' S : Scheme.{u}}
+public theorem topologicalKrullDimAt_fiber_eq_of_isPullback {X' X S' S : AlgebraicGeometry.Scheme.{u}}
     {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S}
-    (hsq : IsPullback g' f' f g) [LocallyOfFiniteType f] (x' : X') :
+    (hsq : IsPullback g' f' f g) [AlgebraicGeometry.LocallyOfFiniteType f] (x' : X') :
     topologicalKrullDimAt ↥(f'.fiber (f' x')) (f'.asFiber x') =
       topologicalKrullDimAt ↥(f.fiber (f (g' x'))) (f.asFiber (g' x')) := by
   have hw : f (g' x') = g (f' x') :=
@@ -242,15 +244,15 @@ public theorem topologicalKrullDimAt_fiber_eq_of_isPullback {X' X S' S : Scheme.
   set y' := f' x'
   let : Algebra ↥(S.residueField (g y')) ↥(S'.residueField y') :=
     (g.residueFieldMap y').hom.toAlgebra
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField (g y')) := by
-    change LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField (g y')))
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (g y')) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField (g y')))
     infer_instance
   let q : f'.fiber y' ⟶ f.fiber (g y') :=
     pullback.map f' (S'.fromSpecResidueField y') f (S.fromSpecResidueField (g y'))
-      g' (Spec.map (g.residueFieldMap y')) g hsq.w.symm (by simp)
+      g' (AlgebraicGeometry.Spec.map (g.residueFieldMap y')) g hsq.w.symm (by simp)
   have hfib : IsPullback q (f'.fiberToSpecResidueField y')
-      (f.fiberToSpecResidueField (g y')) (Spec.map (g.residueFieldMap y')) :=
-    isPullback_fiberToSpecResidueField_of_isPullback hsq y'
+      (f.fiberToSpecResidueField (g y')) (AlgebraicGeometry.Spec.map (g.residueFieldMap y')) :=
+    AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback hsq y'
   have hmap : CommRingCat.ofHom
       (algebraMap ↥(S.residueField (g y')) ↥(S'.residueField y')) =
       g.residueFieldMap y' := by
@@ -271,7 +273,7 @@ public theorem topologicalKrullDimAt_fiber_eq_of_isPullback {X' X S' S : Scheme.
 /-- If `f'` factors through `q` over the same base by a map which is an inducing map of
 topological spaces, the local dimension of a fibre of `f'` is at most that of the corresponding
 fibre of `q`. -/
-public theorem topologicalKrullDimAt_fiber_le_of_isInducing {X' P S' : Scheme.{u}}
+public theorem topologicalKrullDimAt_fiber_le_of_isInducing {X' P S' : AlgebraicGeometry.Scheme.{u}}
     (p : X' ⟶ P) (q : P ⟶ S') (f' : X' ⟶ S') (hfac : p ≫ q = f')
     (hp : Topology.IsInducing (p : X' → P)) (x' : X') :
     topologicalKrullDimAt ↥(f'.fiber (f' x')) (f'.asFiber x') ≤
@@ -285,7 +287,7 @@ public theorem topologicalKrullDimAt_fiber_le_of_isInducing {X' P S' : Scheme.{u
   rw [topologicalKrullDimAt_fiber_asFiber_eq_preimage f' x',
     topologicalKrullDimAt_fiber_asFiber_eq_preimage q (p x'),
     topologicalKrullDimAt_eq_of_homeomorph (Homeomorph.setCongr hset) ⟨x', rfl⟩]
-  exact (hp.restrictPreimage ((q : P → S') ⁻¹' {q (p x')})).topologicalKrullDimAt_le ⟨x', rfl⟩
+  exact (Topology.IsInducing.topologicalKrullDimAt_le (hp.restrictPreimage ((q : P → S') ⁻¹' {q (p x')})) ⟨x', rfl⟩)
 
 /-- The local dimension of a fibre drops along a closed immersion into a base change: if
 `u : X' ⟶ X` and `g : S' ⟶ S` carry `f'` to `f` and the induced morphism
@@ -296,9 +298,9 @@ This is the transition step of Stacks Tag 05M5: for an inverse system of morphis
 `(f_i : X_i ⟶ S_i)` whose transitions `X_{i'} ⟶ X_i ×_{S_i} S_{i'}` are closed immersions, the
 local dimension of the fibre is antitone in the index. -/
 public theorem topologicalKrullDimAt_fiber_le_of_isClosedImmersion_lift
-    {X' X S' S : Scheme.{u}} {f' : X' ⟶ S'} {f : X ⟶ S} [LocallyOfFiniteType f] {g : S' ⟶ S}
+    {X' X S' S : AlgebraicGeometry.Scheme.{u}} {f' : X' ⟶ S'} {f : X ⟶ S} [AlgebraicGeometry.LocallyOfFiniteType f] {g : S' ⟶ S}
     {u : X' ⟶ X} (hcomm : u ≫ f = f' ≫ g)
-    [IsClosedImmersion (pullback.lift u f' hcomm : X' ⟶ pullback f g)] (x' : X') :
+    [AlgebraicGeometry.IsClosedImmersion (pullback.lift u f' hcomm : X' ⟶ pullback f g)] (x' : X') :
     topologicalKrullDimAt ↥(f'.fiber (f' x')) (f'.asFiber x') ≤
       topologicalKrullDimAt ↥(f.fiber (f (u x'))) (f.asFiber (u x')) := by
   set p : X' ⟶ pullback f g := pullback.lift u f' hcomm
@@ -306,7 +308,7 @@ public theorem topologicalKrullDimAt_fiber_le_of_isClosedImmersion_lift
   have hu : pullback.fst f g (p x') = u x' :=
     apply_apply_eq_of_comp_eq (pullback.lift_fst u f' hcomm) x'
   refine le_trans (topologicalKrullDimAt_fiber_le_of_isInducing p (pullback.snd f g) f'
-    hfac (IsClosedImmersion.isClosedEmbedding p).isEmbedding.isInducing x') ?_
+    hfac (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding p).isEmbedding.isInducing x') ?_
   rw [topologicalKrullDimAt_fiber_eq_of_isPullback (IsPullback.of_hasPullback f g) (p x')]
   exact (congrArg (fun x : X ↦ topologicalKrullDimAt ↥(f.fiber (f x)) (f.asFiber x)) hu).le
 
@@ -315,3 +317,4 @@ end BaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

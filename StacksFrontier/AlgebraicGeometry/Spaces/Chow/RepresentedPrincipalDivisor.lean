@@ -38,20 +38,22 @@ the codimension of its generic point in `R`.
 * [Stacks Project, Tag 0ENM](https://stacks.math.columbia.edu/tag/0ENM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Topology Order
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Topology _root_.Order
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- The codimension of an integral closed subspace `Z` of `h_U` in `|h_U|` is the codimension, in
 `U`, of the generic point of `Z`. -/
 theorem codimension_integralClosedSubspaceSupport_eq_coheight (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
     (Z : IntegralClosedSubspace B S hS (yoneda.obj U)) :
     codimension (integralClosedSubspaceSupport B S hS (isAlgebraicSpace_yoneda B S hS U) Z) =
       coheight (Z.schemeGenericPoint B S hS U) := by
@@ -59,12 +61,12 @@ theorem codimension_integralClosedSubspaceSupport_eq_coheight (B : BigFppfSite.{
     ← codimension_orderIsoOfHomeomorph (schemePointsHomeomorph B S hS U)]
   congr 1
   apply IrreducibleCloseds.ext
-  rw [IrreducibleCloseds.coe_orderIsoOfHomeomorph, coe_integralClosedSubspaceSupport]
+  rw [TopologicalSpace.IrreducibleCloseds.coe_orderIsoOfHomeomorph, coe_integralClosedSubspaceSupport]
   exact Z.image_subspacePointSet B S hS U
 
 variable (D : BaseSpaceDimensionSituation.{u}) {R : BigFppfOver D.site D.base D.base_mem}
     (sY : yoneda.obj R ⟶ D.space) (hY : D.IsGood sY)
-    [IsIntegral ((BigFppfOver.toScheme D.site D.base D.base_mem).obj R)]
+    [AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme D.site D.base D.base_mem).obj R)]
 
 /-- **Principal divisors on a represented integral space are principal divisors on the scheme.**
 Let `h_R → B` be good with `R` integral, and let `f` be a nonzero rational function of `h_R`. At
@@ -100,9 +102,10 @@ theorem principalDivisorCycleCoefficients_eq_principalCycle
     rw [← hgen, ← PrimeDivisor.ord_eq_ord_representedFunctionFieldMap D.site D.base D.base_mem R
       (hasEtaleLocalProperty_isLocallyNoetherian_of_isGood D sY hY) P f]
     rfl
-  · rw [Scheme.ord_eq_zero_of_coheight_neq_one]
+  · rw [AlgebraicGeometry.Scheme.ord_eq_zero_of_coheight_neq_one]
     rwa [codimension_integralClosedSubspaceSupport_eq_coheight] at h
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

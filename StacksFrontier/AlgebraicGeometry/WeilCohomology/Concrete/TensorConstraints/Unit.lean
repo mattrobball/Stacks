@@ -46,8 +46,8 @@ variable {A B P : Scheme.{u}} (sA : A ⟶ (fieldChowSituation k).S)
 
 omit [Smooth sP] [IsSeparated sP] [IsProper sP] in
 /-- An isomorphism has relative dimension `0`. -/
-theorem relativeDimension_zero_of_isIso : RelativeDimension sP 0 :=
-  (locallyQuasiFinite_iff_relativeDimension_zero sP).mp inferInstance
+theorem relativeDimension_zero_of_isIso : AlgebraicGeometry.RelativeDimension sP 0 :=
+  (AlgebraicGeometry.locallyQuasiFinite_iff_relativeDimension_zero sP).mp inferInstance
 
 omit [IsProper sP] in
 /-- For `P ≅ Spec k`, the diagonal class `[Δ_P]` is its block of dimension `0`. -/

@@ -76,9 +76,10 @@ Section 76.17 (Stacks 0617) rather than to a numbered lemma, so
 * [Stacks Project, Tag 0DNR](https://stacks.math.columbia.edu/tag/0DNR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open scoped TensorProduct
 
 namespace StacksDraft.PseudoCoherence
@@ -187,11 +188,11 @@ universe u v w
 section TangentFlatBaseChange
 
 variable (A C : Type u) [CommRing A] [CommRing C] [Algebra A C]
-  (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
   (toSC : Spec (.of C) ⟶ S) (hC : B.Contains (Spec (.of C)))
 
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x y : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x y : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
   (hy : p.obj y = algebraOver C B S hS toSC hC)
   (Tx : TangentFunctorData A B S hS toS hA p x hx)
@@ -267,3 +268,4 @@ end TangentFlatBaseChange
 end Deformation.Artin
 
 end
+end Stacks

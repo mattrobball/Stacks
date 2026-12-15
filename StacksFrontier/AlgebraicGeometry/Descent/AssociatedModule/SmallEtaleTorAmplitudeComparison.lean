@@ -95,6 +95,7 @@ asserted.
 * [Stacks Project, Tag 08FZ](https://stacks.math.columbia.edu/tag/08FZ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -103,7 +104,7 @@ attribute [local instance] AlgebraicGeometry.SmallEtale.hasLeftDerivedFunctor_to
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 open Stacks.SheafOfModules Stacks.SheafOfModules.DerivedTensorProduct
 
@@ -134,9 +135,9 @@ and that it detects the zero sheaf — are the two assertions of Stacks 08H8, re
   product datum on either side rather than for the canonical one.  Clause (2) is
   `AlgebraicGeometry.SmallEtale.hasFiniteTorDimension_derivedPullback_of_hasFiniteTorDimension`"]
 public theorem hasTorAmplitude_derivedPullback_of_hasTorAmplitude
-    (T : DerivedTensorProduct S.zariskiRingedTopos)
+    (T : DerivedTensorProduct (AlgebraicGeometry.Scheme.zariskiRingedTopos S))
     (T' : DerivedTensorProduct (smallModelRingedTopos B S hS))
-    (E : RingedSite.DerivedModules S.zariskiRingedTopos) (a b : ℤ) :
+    (E : RingedSite.DerivedModules (AlgebraicGeometry.Scheme.zariskiRingedTopos S)) (a b : ℤ) :
     HasTorAmplitude T' ((derivedPullback (toZariskiSmallModelHom B S hS)).obj E) a b ↔
       HasTorAmplitude T E a b :=
   ⟨hasTorAmplitude_of_hasTorAmplitude_derivedPullback (toZariskiSmallModelHom B S hS)
@@ -158,9 +159,9 @@ amplitude of one of the two objects contains that of the other. -/
   side rather than for the canonical one.  Clause (1) is
   `AlgebraicGeometry.SmallEtale.hasTorAmplitude_derivedPullback_of_hasTorAmplitude`"]
 public theorem hasFiniteTorDimension_derivedPullback_of_hasFiniteTorDimension
-    (T : DerivedTensorProduct S.zariskiRingedTopos)
+    (T : DerivedTensorProduct (AlgebraicGeometry.Scheme.zariskiRingedTopos S))
     (T' : DerivedTensorProduct (smallModelRingedTopos B S hS))
-    (E : RingedSite.DerivedModules S.zariskiRingedTopos) :
+    (E : RingedSite.DerivedModules (AlgebraicGeometry.Scheme.zariskiRingedTopos S)) :
     HasFiniteTorDimension T' ((derivedPullback (toZariskiSmallModelHom B S hS)).obj E) ↔
       HasFiniteTorDimension T E :=
   ⟨hasFiniteTorDimension_of_hasFiniteTorDimension_derivedPullback
@@ -171,3 +172,4 @@ public theorem hasFiniteTorDimension_derivedPullback_of_hasFiniteTorDimension
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

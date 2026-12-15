@@ -104,12 +104,12 @@ noncomputable def pullbackCommRingSheafMapOfNatTrans (e : Φ ⟶ Φ')
          (commRingSheaf_mul_comm O) X
        letI := inverseImageSectionsCommRing J Φ' (SheafOfModules.Tensor.ringSheaf O)
          (commRingSheaf_mul_comm O) X
-       CommRingCat.ofHom (Sheaf.ringObjHom (SheafOfModules.Tensor.ringSheaf O)
-         (Functor.whiskerRight e (Sheaf.sectionsFunctor J X)))
+       CommRingCat.ofHom (CategoryTheory.Sheaf.ringObjHom (SheafOfModules.Tensor.ringSheaf O)
+         (Functor.whiskerRight e (CategoryTheory.Sheaf.sectionsFunctor J X)))
      naturality := fun _ _ g ↦
        CommRingCat.hom_ext (RingHom.ext fun x ↦
-         (Functor.natTrans_app_map_apply (Sheaf.sectionsRestrict g)
-           (e.app (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))) x).symm) }⟩
+         (CategoryTheory.Functor.natTrans_app_map_apply (CategoryTheory.Sheaf.sectionsRestrict g)
+           (e.app (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))) x).symm) }⟩
 
 omit [J.HasSheafCompose (forget RingCat.{ww})]
   [J.HasSheafCompose (forget₂ CommRingCat.{ww} RingCat.{ww})]

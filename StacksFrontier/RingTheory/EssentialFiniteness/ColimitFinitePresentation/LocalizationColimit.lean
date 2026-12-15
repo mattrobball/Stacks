@@ -11,6 +11,7 @@ isomorphism `T_i ⊗_{R_i} R_j ≅ T_j` (`Descent.baseChangeQuotient`). Split fr
 `StacksFrontier.RingTheory.EssentialFiniteness.ColimitFinitePresentation`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 -- `show` unfolds definitions in several proofs below; replacing it by `change` needs `rfl`
@@ -769,3 +770,4 @@ end
 end Descent
 
 end
+end Stacks

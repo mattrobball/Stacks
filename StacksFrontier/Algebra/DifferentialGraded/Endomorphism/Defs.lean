@@ -47,6 +47,7 @@ determined by the complex; it is fixed to be `Type u`, the universe in which the
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CochainComplex CochainComplex.HomComplex
 
 universe u v
@@ -99,3 +100,4 @@ structure EndomorphismDGA (M : CochainComplex (ModuleCat.{u} R) ℤ) where
       δ n (n + 1) (cochainEquiv n a)
 
 end CochainComplex
+end Stacks

@@ -46,7 +46,8 @@ action and restriction to `M` — which have the same kernel; surjectivity of th
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -444,12 +445,12 @@ private theorem galoisActionHom_continuous [ConnectedSpace X] :
     Continuous (galoisActionHom X sbar) := by
   apply continuous_of_continuousAt_one (galoisActionHom X sbar)
   let F := finiteEtaleFiberFunctor sbar
-  let : TopologicalSpace (Aut F) := Stacks.FundamentalGroup.functorAutomorphismTopology F
+  let : TopologicalSpace (Aut F) := CategoryTheory.functorAutomorphismTopology F
   let (Y : FiniteEtaleOver X) : TopologicalSpace (F.obj Y) := ⊥
   let (Y : FiniteEtaleOver X) : DiscreteTopology (F.obj Y) := ⟨rfl⟩
   change @ContinuousAt _ _ _
-    (TopologicalSpace.induced (Stacks.FundamentalGroup.componentEmbedding F)
-      (Stacks.FundamentalGroup.automorphismProductTopology F)) _ 1
+    (TopologicalSpace.induced (CategoryTheory.componentEmbedding F)
+      (CategoryTheory.automorphismProductTopology F)) _ 1
   apply (Topology.IsInducing.continuousAt_iff
     (show Topology.IsInducing _ from ⟨rfl⟩)).mpr
   apply continuousAt_pi.mpr
@@ -514,7 +515,7 @@ private theorem normalization_point_fixed_of_mem_ker
   exact hact.symm
 
 private theorem finiteEtaleNormalization_fixed_of_action_eq_one
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (hgeneric : sbar.hom default = genericPoint X)
     (E : IntermediateField (X.residueField (sbar.hom default)) sbar.residueField)
     (hE : FiniteEtaleNormalization X sbar E)
@@ -553,7 +554,7 @@ private theorem fixes_sSup_iff
     exact hx' σ (Subgroup.subset_closure (by simp))
 
 private theorem maximalEtaleExtension_fixed_of_action_eq_one
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (hgeneric : sbar.hom default = genericPoint X)
     (σ : Gal(sbar.residueField/X.residueField (sbar.hom default)))
     (hσ : absoluteGaloisToFundamentalGroup X sbar σ = 1) :
@@ -564,7 +565,7 @@ private theorem maximalEtaleExtension_fixed_of_action_eq_one
     fun E hE => finiteEtaleNormalization_fixed_of_action_eq_one X sbar hgeneric E hE σ hσ
 
 private theorem exists_galois_action_lift
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (x : X) (hx : x = genericPoint X) (Ω : Type u) [Field Ω]
     [Algebra (X.residueField x) Ω] [IsAlgClosed Ω] [IsAlgClosure (X.residueField x) Ω] :
     ∀ a : AlgebraicGeometry.EtaleFundamentalGroup X
@@ -591,7 +592,7 @@ private theorem exists_galois_action_lift
   simpa only [ha] using galoisToFundamentalGroup_restrict_apply X L Ω σ Y p
 @[sga "4½ Arcata 2.4.1" "partial"]
 private theorem absoluteGaloisToFundamentalGroup_surjective
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (hs : GeometricPoint.IsAlgebraic sbar)
     (hgeneric : sbar.hom default = genericPoint X) :
     Function.Surjective (absoluteGaloisToFundamentalGroup X sbar) := by
@@ -618,7 +619,7 @@ private theorem absoluteGaloisToFundamentalGroup_surjective
   exact (absoluteGaloisToFundamentalGroup_spec X sbar σ Y p).trans (hσ Y p).symm
 
 private theorem absoluteGaloisToFundamentalGroup_eq_one_of_fixes_maximal
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (hgeneric : sbar.hom default = genericPoint X)
     (σ : Gal(sbar.residueField/X.residueField (sbar.hom default)))
     (hσ : ∀ x : sbar.residueField,
@@ -629,7 +630,7 @@ private theorem absoluteGaloisToFundamentalGroup_eq_one_of_fixes_maximal
   let : IsFinite Y.hom := Y.prop.1
   let : Etale Y.hom := Y.prop.2
   obtain ⟨W, hW, i, q, himono, hq⟩ := exists_integral_finiteEtale_factor X Y p.val
-  let : IsIntegral W.left := hW
+  let : AlgebraicGeometry.IsIntegral W.left := hW
   let : IsFinite W.hom := W.prop.1
   let : Etale W.hom := W.prop.2
   let w : W.left ⟶ X := W.hom
@@ -655,7 +656,7 @@ private theorem absoluteGaloisToFundamentalGroup_eq_one_of_fixes_maximal
   simpa only [Category.assoc] using congrArg (fun f => f ≫ j ≫ i.left) hfield
 
 private theorem absoluteGaloisToFundamentalGroup_eq_one_iff_fixes_maximal
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (hgeneric : sbar.hom default = genericPoint X)
     (σ : Gal(sbar.residueField/X.residueField (sbar.hom default))) :
     absoluteGaloisToFundamentalGroup X sbar σ = 1 ↔
@@ -673,7 +674,7 @@ This is Stacks Tag 03VG under its own hypotheses: `sbar` is an *algebraic* geome
 of the tag is not needed. -/
 @[stacks 03VG "fundamental group", no_expose]
 public noncomputable def fundamentalGroupIsoGalMaximalEtaleExtension
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (hs : GeometricPoint.IsAlgebraic sbar)
     (hgeneric : sbar.hom default = genericPoint X) :
     AlgebraicGeometry.EtaleFundamentalGroup X sbar ≃ₜ*
@@ -700,7 +701,7 @@ public noncomputable def fundamentalGroupIsoGalMaximalEtaleExtension
 restriction of absolute Galois automorphisms to the maximal étale extension. -/
 @[stacks 03VG "compatibility with restriction"]
 public theorem fundamentalGroupIsoGalMaximalEtaleExtension_apply
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (hs : GeometricPoint.IsAlgebraic sbar)
     (hgeneric : sbar.hom default = genericPoint X) :
     letI : Normal (X.residueField (sbar.hom default))
@@ -744,3 +745,4 @@ public theorem absoluteGaloisToFundamentalGroup_apply
   absoluteGaloisToFundamentalGroup_spec X sbar σ Y p
 
 end AlgebraicGeometry
+end Stacks

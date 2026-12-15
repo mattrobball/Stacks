@@ -48,13 +48,15 @@ geometric fibres.
 * [Stacks Project, Tag 03V0](https://stacks.math.columbia.edu/tag/03V0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u₁ v₁
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -386,10 +388,10 @@ lemma twistComparison_comp_twistTransportIso_hom (K : CochainComplex.Plus C') :
         (mapCochainComplexPlusDerivedUnit F₁).app (Φ.mapCochainComplexPlus.obj K) := by
     rw [← Category.assoc, ← cancel_mono (F₁.rightDerivedFunctorPlus.map
         ((mapCochainComplexPlusDerivedUnit Φ).app K)), Category.assoc, ← Functor.map_comp,
-      IsIso.inv_hom_id, Functor.map_id]
+      IsIso.inv_hom_id, CategoryTheory.Functor.map_id]
     refine (Category.comp_id _).trans ?_
     rw [Category.assoc, h, ← Category.assoc, ← Functor.map_comp, transportCompMapInv_comp,
-      Functor.map_id]
+      CategoryTheory.Functor.map_id]
     exact (Category.id_comp _).symm
   have hn := (mapCochainComplexPlusDerivedUnit F₂).naturality
     (transportCompMapInv F₁ Φ F₁' κ K)
@@ -525,3 +527,4 @@ end Twist
 end CategoryTheory.Functor
 
 end
+end Stacks

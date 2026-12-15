@@ -29,11 +29,13 @@ object — the limit over the empty diagram — this shows that `j_!` is *not* l
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat _root_.TopCat.Presheaf
 
 open ExtensionByInitial
 
@@ -50,12 +52,12 @@ theorem exists_notMem_of_ne_top (hU : U ≠ ⊤) : ∃ x : X, x ∉ U := by
 /-- **The global sections of `j_!F` are empty when `U ≠ X`.** A point `x ∉ U` has empty stalk
 `(j_!F)_x = ∅` by Stacks 00A3 (3), and the germ map sends a global section to an element of that
 stalk, so there are no global sections. -/
-theorem isEmpty_sections_extendByInitialSheafify (hU : U ≠ ⊤) (F : Presheaf (Type u) (sp U)) :
+theorem isEmpty_sections_extendByInitialSheafify (hU : U ≠ ⊤) (F : _root_.TopCat.Presheaf (Type u) (sp U)) :
     IsEmpty (((extendByInitialSheafify U).obj F).presheaf.obj (op ⊤)) := by
   obtain ⟨x, hx⟩ := exists_notMem_of_ne_top U hU
   have hstalk := isEmpty_stalk_extendByInitialSheafify U F hx
   exact Function.isEmpty
-    (germ ((extendByInitialSheafify U).obj F).presheaf ⊤ x (Opens.mem_top x))
+    (_root_.TopCat.Presheaf.germ ((extendByInitialSheafify U).obj F).presheaf ⊤ x (Opens.mem_top x))
 
 /-- **Stacks 00AC, first half.** For `U ≠ X` the sheaf `j_!F` is not a final object of
 `Sh(X, Type)`, whatever the sheaf `F` on `U` is. In particular `j_!` does not transform a final
@@ -69,8 +71,8 @@ theorem isEmpty_isTerminal_extendByInitialSheaf (hU : U ≠ ⊤)
     (F : TopCat.Sheaf (Type u) (sp U)) :
     IsEmpty (IsTerminal ((extendByInitialSheaf U).obj F)) := by
   refine ⟨fun hF => ?_⟩
-  have h1 : IsTerminal ((Sheaf.forget (Type u) X).obj ((extendByInitialSheaf U).obj F)) :=
-    hF.isTerminalObj (Sheaf.forget (Type u) X) _
+  have h1 : IsTerminal ((_root_.TopCat.Sheaf.forget (Type u) X).obj ((extendByInitialSheaf U).obj F)) :=
+    hF.isTerminalObj (_root_.TopCat.Sheaf.forget (Type u) X) _
   have h2 : IsTerminal (((extendByInitialSheaf U).obj F).presheaf.obj (op ⊤)) :=
     h1.isTerminalObj ((evaluation (Opens X)ᵒᵖ (Type u)).obj (op ⊤)) _
   exact (isEmpty_sections_extendByInitialSheafify U hU F.presheaf).false
@@ -91,3 +93,4 @@ theorem not_preservesFiniteLimits_extendByInitialSheaf (hU : U ≠ ⊤) :
     (terminalIsTerminal.isTerminalObj (extendByInitialSheaf U) _)
 
 end TopCat.Presheaf
+end Stacks

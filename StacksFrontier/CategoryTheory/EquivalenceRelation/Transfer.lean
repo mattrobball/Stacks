@@ -59,6 +59,7 @@ monomorphisms, and a functor preserving binary products identifies the image of 
 with the product of the images.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -211,3 +212,4 @@ theorem isEquivalenceRelation_map (G : C ⥤ D) [HasBinaryProducts C]
 end CategoryTheory
 
 end
+end Stacks

@@ -72,7 +72,7 @@ def integralComponentModule (x : X) : X.Modules :=
 
 /-- On a locally Noetherian scheme, `𝒪_Z` is coherent. -/
 instance isCoherent_integralComponentModule [IsLocallyNoetherian X] (x : X) :
-    (integralComponentModule x).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (integralComponentModule x)) :=
   isCoherent_pushforwardStructureSheaf _
 
 variable (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f] (k : ℤ)
@@ -105,9 +105,9 @@ open Classical in
 `Coh_{≤k}(X)/Coh_{≤k-1}(X)`, for `Z` the integral closed subscheme attached to a point of relative
 dimension `k`, and zero at a point of any other relative dimension. -/
 def integralComponentLayerClass (x : X) :
-    GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) :=
+    CategoryTheory.GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) :=
   if hx : relativeDimension C.dimensionFunction f x = k then
-    GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj
+    CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj
       (integralComponentDimLE C f k x hx))
   else 0
 
@@ -223,7 +223,7 @@ integral closed subschemes occurring in the cycle. -/
 @[stacks 02S9 "the map `Z_k(X) → K₀(Coh_{≤k}/Coh_{≤k-1})`, `∑ n_Z[Z] ↦ ∑ n_Z[𝒪_Z]`, \
   for `X` quasi-compact"]
 def dimensionLayerClassHom :
-    CycleGroup C f k →+ GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) :=
+    CycleGroup C f k →+ CategoryTheory.GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) :=
   AddMonoidHom.mk' (fun α ↦ ∑ᶠ x : X, α.val x • integralComponentLayerClass C f k x) fun α β ↦ by
     have h : ∀ x : X, (α + β).val x • integralComponentLayerClass C f k x =
         α.val x • integralComponentLayerClass C f k x +

@@ -91,9 +91,10 @@ Nothing here carries a `@[stacks]` attribute, for the reasons recorded in
 * [Stacks Project, Tag 04S7](https://stacks.math.columbia.edu/tag/04S7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -162,8 +163,8 @@ def gluedComparisonSnd (hG : G ⋙ p𝒴 = p𝒵) :
 
 section Equivalence
 
-variable (hpZ : p𝒵.IsFiberedInGroupoids) (hpX : p𝒳.IsFiberedInGroupoids)
-  (hpV : p𝒱.IsFiberedInGroupoids) (hpY : p𝒴.IsFiberedInGroupoids)
+variable (hpZ : (Functor.IsFiberedInGroupoids p𝒵)) (hpX : (Functor.IsFiberedInGroupoids p𝒳))
+  (hpV : (Functor.IsFiberedInGroupoids p𝒱)) (hpY : (Functor.IsFiberedInGroupoids p𝒴))
   (hG : G ⋙ p𝒴 = p𝒵) (hF : F ⋙ p𝒴 = p𝒳) (hH : H ⋙ p𝒴 = p𝒱)
 
 /-- The first step of the assembled candidate: exchange the two halves of the triple product. -/
@@ -365,3 +366,4 @@ end
 end CategoryTheory.CatFiberedInGroupoids
 
 end
+end Stacks

@@ -83,7 +83,7 @@ The ideal sheaf of Stacks Tag 01C2 is `Stacks.ClosedImmersion.idealSheaf`
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

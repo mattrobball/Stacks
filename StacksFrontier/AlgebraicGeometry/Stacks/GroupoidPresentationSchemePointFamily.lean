@@ -57,15 +57,17 @@ objects are not packaged as `CategoryTheory.MorphismProperty`s.
 * [Stacks Project, Tag 06DC](https://stacks.math.columbia.edu/tag/06DC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Clauses (1) and (2) of Stacks 06DC, with the cover read as a jointly surjective family of
 scheme-valued points.** Let `F : 𝒳 ⟶ 𝒴` be a 1-morphism of categories fibred in groupoids over
@@ -88,9 +90,9 @@ finite locally free subscheme produced over a field object varies with the field
 (`AlgebraicGeometry.Stack.FiniteHilbert.ExistsLciQuintupleOverField`), so the loci
 `𝓗_{d, lci}(𝒳/𝒴)` cover `𝒴` jointly and no single one of them covers it. -/
 theorem isAlgebraicStack_of_flatPresentation_of_jointlySurjective_family
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : 𝒳 ⟶ 𝒴)
-    (hstack : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    (hstack : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳)
     (hF : IsRepresentableByAlgebraicSpaces B S hS F.hom)
     (hFprops : ∀ (V : BigFppfOver B S hS)
@@ -99,9 +101,9 @@ theorem isAlgebraicStack_of_flatPresentation_of_jointlySurjective_family
       (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hG : IsAlgebraicSpace B V.left.obj V.left.property G),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor F))
-        (presheafOfCategories (G ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor F))
+        (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) →
       (let g := (algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨G, hG⟩)).hom
        Space.IsSurjective B S hS g ∧ Space.IsFlat B S hS g ∧
@@ -110,7 +112,7 @@ theorem isAlgebraicStack_of_flatPresentation_of_jointlySurjective_family
     (f : ∀ i, schemeFibredCategory B S hS (Z i) ⟶ 𝒴)
     (hsurj : IsJointlySurjectiveOnObjects B S hS
       (fun i => (schemeFibredCategory B S hS (Z i)).val.p) 𝒴.val.p
-      (fun i => CatFiberedInGroupoids.homFunctor (f i)))
+      (fun i => CategoryTheory.CatFiberedInGroupoids.homFunctor (f i)))
     (hsm : ∀ i, IsFormallySmoothOnObjects B S hS
       (schemeFibredCategory B S hS (Z i)) 𝒴 (f i))
     (hlim : ∀ i, BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS
@@ -129,9 +131,9 @@ one of which is surjective on objects.** This is
 family one of whose members is surjective on objects, which is jointly surjective on objects by
 `AlgebraicGeometry.Stack.isJointlySurjectiveOnObjects_of_member`. -/
 theorem isAlgebraicStack_of_flatPresentation_of_schemePointFamily
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : 𝒳 ⟶ 𝒴)
-    (hstack : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    (hstack : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳)
     (hF : IsRepresentableByAlgebraicSpaces B S hS F.hom)
     (hFprops : ∀ (V : BigFppfOver B S hS)
@@ -140,9 +142,9 @@ theorem isAlgebraicStack_of_flatPresentation_of_schemePointFamily
       (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hG : IsAlgebraicSpace B V.left.obj V.left.property G),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor F))
-        (presheafOfCategories (G ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor F))
+        (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) →
       (let g := (algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨G, hG⟩)).hom
        Space.IsSurjective B S hS g ∧ Space.IsFlat B S hS g ∧
@@ -150,7 +152,7 @@ theorem isAlgebraicStack_of_flatPresentation_of_schemePointFamily
     {I : Type u} (hI : Cardinal.mk I < B.cutoff.ord.cof) (Z : I → BigFppfOver B S hS)
     (f : ∀ i, schemeFibredCategory B S hS (Z i) ⟶ 𝒴) (i₀ : I)
     (hsurj : IsSurjectiveOnObjects B S hS (schemeFibredCategory B S hS (Z i₀)).val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor (f i₀)))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f i₀)))
     (hsm : ∀ i, IsFormallySmoothOnObjects B S hS
       (schemeFibredCategory B S hS (Z i)) 𝒴 (f i))
     (hlim : ∀ i, BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS
@@ -162,3 +164,4 @@ theorem isAlgebraicStack_of_flatPresentation_of_schemePointFamily
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

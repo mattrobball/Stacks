@@ -273,13 +273,13 @@ theorem congrIso_reindex_inv {n m : ℤ} (h : n = m) :
 algebra of `L` and then comparing in degree `n + m` agrees with comparing in degrees `n` and `m`
 and then multiplying in the Laurent algebra of `L'`. -/
 abbrev MulCompat (n m : ℤ) : Prop :=
-  (mulIso L n m).hom ≫ (congrIso e (n + m)).hom =
-    ((congrIso e n).hom ⊗ₘ (congrIso e m).hom) ≫ (mulIso L' n m).hom
+  (LaurentPullback.mulIso L n m).hom ≫ (congrIso e (n + m)).hom =
+    ((congrIso e n).hom ⊗ₘ (congrIso e m).hom) ≫ (LaurentPullback.mulIso L' n m).hom
 
 /-- Multiplicativity in bidegree `(n, 1)`, for every integer `n`. -/
 theorem mulCompat_one (n : ℤ) : MulCompat e n 1 := by
-  change (mulIso L n 1).hom ≫ _ = _
-  rw [mulIso_one_right, mulIso_one_right, Category.assoc, congrIso_succIso,
+  change (LaurentPullback.mulIso L n 1).hom ≫ _ = _
+  rw [LaurentPullback.mulIso_one_right, LaurentPullback.mulIso_one_right, Category.assoc, congrIso_succIso,
     ← Category.assoc, ← MonoidalCategory.whiskerLeft_comp, congrIso_oneIso]
   simp only [tensorHom_def', Category.assoc, MonoidalCategory.whiskerLeft_comp]
   rw [whisker_exchange_assoc (congrIso e n).hom (oneIsoL L').hom]
@@ -291,7 +291,7 @@ def mulTail (n m : ℤ) :
     (laurent L').piece (n + m) ⊗ (laurent L).piece 1 ≅
       (laurent L').piece (n + (m + 1)) :=
   MonoidalCategory.whiskerLeftIso _ (congrIso e 1) ≪≫
-    (mulIso L' (n + m) 1 ≪≫ (reindexIso L' (Int.add_assoc n m 1).symm).symm)
+    (LaurentPullback.mulIso L' (n + m) 1 ≪≫ (reindexIso L' (Int.add_assoc n m 1).symm).symm)
 
 /-- The isomorphism `(L^{⊗ n} ⊗ L^{⊗ m}) ⊗ L^{⊗ 1} ≅ L^{⊗ n} ⊗ L^{⊗ (m + 1)}`: the associator
 followed by multiplication in bidegree `(m, 1)` on the second factor. -/
@@ -299,14 +299,14 @@ def mulHead (n m : ℤ) :
     ((laurent L).piece n ⊗ (laurent L).piece m) ⊗ (laurent L).piece 1 ≅
       (laurent L).piece n ⊗ (laurent L).piece (m + 1) :=
   α_ ((laurent L).piece n) ((laurent L).piece m) ((laurent L).piece 1) ≪≫
-    MonoidalCategory.whiskerLeftIso ((laurent L).piece n) (mulIso L m 1)
+    MonoidalCategory.whiskerLeftIso ((laurent L).piece n) (LaurentPullback.mulIso L m 1)
 
 /-- The forward morphism of `mulHead` is the associator followed by multiplication in bidegree
 `(m, 1)` on the second factor. -/
 theorem mulHead_hom (n m : ℤ) :
     (mulHead (L := L) n m).hom =
       (α_ ((laurent L).piece n) ((laurent L).piece m) ((laurent L).piece 1)).hom ≫
-        ((laurent L).piece n ◁ (mulIso L m 1).hom) :=
+        ((laurent L).piece n ◁ (LaurentPullback.mulIso L m 1).hom) :=
   rfl
 
 /-- The left-hand side of the bidegree-`(n, m + 1)` multiplicativity square, precomposed with
@@ -314,9 +314,9 @@ theorem mulHead_hom (n m : ℤ) :
 by `mulTail`. -/
 theorem mulCompat_lhs (n m : ℤ) :
     (α_ ((laurent L).piece n) ((laurent L).piece m) ((laurent L).piece 1)).hom ≫
-        ((laurent L).piece n ◁ (mulIso L m 1).hom) ≫
-          ((mulIso L n (m + 1)).hom ≫ (congrIso e (n + (m + 1))).hom) =
-      (((mulIso L n m).hom ≫ (congrIso e (n + m)).hom) ▷ (laurent L).piece 1) ≫
+        ((laurent L).piece n ◁ (LaurentPullback.mulIso L m 1).hom) ≫
+          ((LaurentPullback.mulIso L n (m + 1)).hom ≫ (congrIso e (n + (m + 1))).hom) =
+      (((LaurentPullback.mulIso L n m).hom ≫ (congrIso e (n + m)).hom) ▷ (laurent L).piece 1) ≫
         (mulTail e n m).hom := by
   rw [← Category.assoc, ← Category.assoc, mulIso_assoc_one]
   simp only [Category.assoc]
@@ -329,10 +329,10 @@ theorem mulCompat_lhs (n m : ℤ) :
 by `mulTail`. -/
 theorem mulCompat_rhs (n m : ℤ) :
     (α_ ((laurent L).piece n) ((laurent L).piece m) ((laurent L).piece 1)).hom ≫
-        ((laurent L).piece n ◁ (mulIso L m 1).hom) ≫
+        ((laurent L).piece n ◁ (LaurentPullback.mulIso L m 1).hom) ≫
           (((congrIso e n).hom ⊗ₘ (congrIso e (m + 1)).hom) ≫
-            (mulIso L' n (m + 1)).hom) =
-      ((((congrIso e n).hom ⊗ₘ (congrIso e m).hom) ≫ (mulIso L' n m).hom) ▷
+            (LaurentPullback.mulIso L' n (m + 1)).hom) =
+      ((((congrIso e n).hom ⊗ₘ (congrIso e m).hom) ≫ (LaurentPullback.mulIso L' n m).hom) ▷
           (laurent L).piece 1) ≫
         (mulTail e n m).hom := by
   rw [tensorHom_def' (congrIso e n).hom (congrIso e (m + 1)).hom]
@@ -341,8 +341,8 @@ theorem mulCompat_rhs (n m : ℤ) :
   simp only [mulTail, Iso.trans_hom, Iso.symm_hom, MonoidalCategory.whiskerLeftIso_hom,
     MonoidalCategory.comp_whiskerRight, Category.assoc]
   exact monoidalStep (congrIso e n).hom (congrIso e m).hom (congrIso e 1).hom
-    (mulIso L' m 1).hom (mulIso L' n m).hom (mulIso L' n (m + 1)).hom
-    (mulIso L' (n + m) 1).hom (reindexIso L' (Int.add_assoc n m 1).symm).inv
+    (LaurentPullback.mulIso L' m 1).hom (LaurentPullback.mulIso L' n m).hom (LaurentPullback.mulIso L' n (m + 1)).hom
+    (LaurentPullback.mulIso L' (n + m) 1).hom (reindexIso L' (Int.add_assoc n m 1).symm).inv
     (mulIso_assoc_one L' n m)
 
 /-- Multiplicativity in bidegree `(n, m)` implies multiplicativity in bidegree `(n, m + 1)`. -/

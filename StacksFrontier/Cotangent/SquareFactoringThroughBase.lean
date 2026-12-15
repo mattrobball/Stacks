@@ -63,14 +63,16 @@ conclusion, and does not consume it.
 * [Stacks Project, Tag 08SB](https://stacks.math.columbia.edu/tag/08SB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open scoped TensorProduct ChangeOfRings
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### Contractibility of the cotangent complex of a trivial polynomial algebra -/
 
@@ -209,3 +211,4 @@ public theorem nonempty_homotopy_squareCotangentComplexMap_zero
 end CommAlgCat
 
 end
+end Stacks

@@ -36,7 +36,8 @@ to finite principal-open covers of the closed subset.
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 universe u v w x uS uM uL uT uA uB uLam
 
@@ -181,8 +182,8 @@ theorem Module.Flat.eventually_flat_tensorProduct_of_isDirectedColimit
     rw [hb', hgBe, hgBe]
     exact (RingHom.congr_fun (hg i j h) z).symm
   have hνcomp : ∀ i j (h : i ≤ j) (x : B' i ⊗[S] M),
-      (σ' j).rTensorSemilinear M ((b' h).rTensorSemilinear M x) =
-        (σ' i).rTensorSemilinear M x := by
+      (AlgHom.rTensorSemilinear (σ' j) M ((AlgHom.rTensorSemilinear (b' h) M x))) =
+        (AlgHom.rTensorSemilinear (σ' i) M x) := by
     intro i j h x
     induction x with
     | tmul t m =>
@@ -259,12 +260,12 @@ theorem Module.Flat.eventually_flat_tensorProduct_of_isDirectedColimit
       have : IsScalarTower (B' i) (B' j) (B' j ⊗[S] M) :=
         IsScalarTower.of_algebraMap_smul fun _ _ => rfl
       IsBaseChange (B' j)
-        (⟨((b' h).rTensorSemilinear M).toAddHom,
-          fun z y => ((b' h).rTensorSemilinear M).map_smul' z y⟩ :
+        (⟨((AlgHom.rTensorSemilinear (b' h) M)).toAddHom,
+          fun z y => ((AlgHom.rTensorSemilinear (b' h) M)).map_smul' z y⟩ :
             B' i ⊗[S] M →ₗ[B' i] B' j ⊗[S] M) :=
     fun i j h => AlgHom.isBaseChange_rTensorSemilinear (b' h) M
   let : DirectedSystem (fun i => B' i ⊗[S] M)
-      (fun i j h => ((b' h).rTensorSemilinear M : B' i ⊗[S] M → B' j ⊗[S] M)) := by
+      (fun i j h => ((AlgHom.rTensorSemilinear (b' h) M) : B' i ⊗[S] M → B' j ⊗[S] M)) := by
     refine ⟨?_, ?_⟩
     · intro i x
       induction x with
@@ -282,9 +283,9 @@ theorem Module.Flat.eventually_flat_tensorProduct_of_isDirectedColimit
     (R := L) (S := T') (M := T' ⊗[S] M) (A := A) (B := B')
     (N := fun i => B' i ⊗[S] M)
     (fun i j h => a i j h) (fun i j h => (b' h).toRingHom)
-    (fun i j h => (b' h).rTensorSemilinear M)
+    (fun i j h => (AlgHom.rTensorSemilinear (b' h) M))
     hab' (fun i => ρ i) (fun i => (σ' i).toRingHom)
-    (fun i => (σ' i).rTensorSemilinear M)
+    (fun i => (AlgHom.rTensorSemilinear (σ' i) M))
     (fun i j h x => congrFun (hρ i j h) x)
     (fun i j h x => hcB'.comp h x) hνcomp hρσ' hρsurj hρzero
     hcB'.jointly_surjective (fun i x hx => hcB'.exists_eq_zero x hx)
@@ -332,7 +333,7 @@ theorem Module.Flat.eventually_flat_localizationAway_tensorProduct
     fun i => (algebraMap (S ⊗[R] A i) (Localization.Away (z i))).comp
       (Algebra.TensorProduct.includeRight : A i →ₐ[R] S ⊗[R] A i).toRingHom
   have hg : ∀ i j (h : i ≤ j), (g j).comp (f h).toRingHom =
-      ((b h).localizationAwayMap _ _ (hz h)).toRingHom.comp (g i) := by
+      ((AlgHom.localizationAwayMap (b h) _ _ (hz h))).toRingHom.comp (g i) := by
     intro i j h
     ext a
     simp only [g, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
@@ -357,7 +358,7 @@ theorem Module.Flat.eventually_flat_localizationAway_tensorProduct
     rw [ha]
     exact Algebra.FinitePresentation.trans (A i) (S ⊗[R] A i) _
   have hσg : ∀ i, (algebraMap L (Localization.Away y)).comp (ρ i).toRingHom =
-      ((σ i).localizationAwayMap _ _ (hy i)).toRingHom.comp (g i) := by
+      ((AlgHom.localizationAwayMap (σ i) _ _ (hy i))).toRingHom.comp (g i) := by
     intro i
     ext a
     simp only [g, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
@@ -502,7 +503,7 @@ private theorem exists_away_cover_of_finitePresentation
   exists_away_cover_of_isOpen R S M (I.map (algebraMap R S))
     Module.isOpen_setOf_flat_localizedModule_atPrime fun q hq => hflat q.asIdeal hq
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-- The underlying type of the colimit of commutative algebras is the colimit of the underlying
 types. -/
@@ -711,3 +712,4 @@ theorem Module.exists_flatAlongZeroLocus_baseChange_of_colimit
     obtain ⟨c, _, rfl⟩ := Finset.mem_image.mp hg
     exact hk c l (hl (k c)
       (Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨c, Finset.mem_univ c, rfl⟩)))
+end Stacks

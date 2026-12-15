@@ -42,7 +42,7 @@ sections in `Γ(Z, V)`, and no section of a Rees algebra is ever constructed by 
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 universe u
 
@@ -97,9 +97,9 @@ variable {Z X : Scheme.{u}} (g : Z ⟶ X) (I : X.IdealSheafData)
 `g⁻¹U`. -/
 lemma pullbackSection_eq_restrict (M : X.Modules) (U : X.Opens) (V : Z.Opens)
     (hVU : V ≤ g ⁻¹ᵁ U) (a : M.val.obj (op U)) :
-    Scheme.Modules.pullbackSection g M U V hVU a =
+    AlgebraicGeometry.Scheme.Modules.pullbackSection g M U V hVU a =
       ((Scheme.Modules.pullback g).obj M).val.map (homOfLE hVU).op
-        (Scheme.Modules.pullbackSection g M U (g ⁻¹ᵁ U) le_rfl a) := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g M U (g ⁻¹ᵁ U) le_rfl a) := by
   rw [Stacks.Conormal.pullbackSection_self g M U a]
   rfl
 
@@ -122,7 +122,7 @@ lemma reesPieceAmbient_reesPullbackComparison (n : ℤ) (U : X.Opens)
     (a : (reesPiece I n).val.obj (op U)) :
     reesPieceAmbient (I.comap g) n (g ⁻¹ᵁ U)
         ((reesPullbackComparison g I n).val.app (op (g ⁻¹ᵁ U))
-          (Scheme.Modules.pullbackSection g (reesPiece I n) U (g ⁻¹ᵁ U) le_rfl a)) =
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece I n) U (g ⁻¹ᵁ U) le_rfl a)) =
       (g.app U) (reesPieceAmbient I n U a) :=
   reesPieceAmbient_reesGradedPullbackHom_pullbackSection g I n U a
 
@@ -133,7 +133,7 @@ lemma reesPieceAmbient_reesPullbackComparison_pullbackSection (n : ℤ) (U : X.O
     (V : Z.Opens) (hVU : V ≤ g ⁻¹ᵁ U) (a : (reesPiece I n).val.obj (op U)) :
     reesPieceAmbient (I.comap g) n V
         ((reesPullbackComparison g I n).val.app (op V)
-          (Scheme.Modules.pullbackSection g (reesPiece I n) U V hVU a)) =
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece I n) U V hVU a)) =
       (g.appLE U V hVU) (reesPieceAmbient I n U a) := by
   rw [pullbackSection_eq_restrict g (reesPiece I n) U V hVU a,
     PresheafOfModules.naturality_apply (reesPullbackComparison g I n).val (homOfLE hVU).op _,
@@ -160,7 +160,7 @@ the pullback module rather than as an element of the underlying presheaf: the mo
 over `Γ(Z, V)` are stated for the former spelling only. -/
 noncomputable def pullbackSectionΓ (M : X.Modules) (U : X.Opens) (V : Z.Opens)
     (h : V ≤ g ⁻¹ᵁ U) (a : Γ(M, U)) : Γ((Scheme.Modules.pullback g).obj M, V) :=
-  Scheme.Modules.pullbackSection g M U V h a
+  AlgebraicGeometry.Scheme.Modules.pullbackSection g M U V h a
 
 /-- The ambient section of the value of `Φ` on a pullback section, in the linear-map
 spelling. -/

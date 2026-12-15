@@ -70,27 +70,27 @@ sense of `DerivedTensorData.DerivedTensorProduct`: its bifunctor, the canonical 
 with termwise tensoring by a module in degree zero, the universal property identifying each
 restriction with a total left derived functor, and the shift and triangulated structures coming
 from exactness in the first variable. -/
-public def canonicalDerivedTensorProduct (A : Type u) [CommRing A] :
-    DerivedTensorProduct.{u, u} A where
-  tensor := (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).tensor
-  comparison M := StacksDraft.TorAmplitude.canonicalTensorComparison A M
-  isLeftDerived M := StacksDraft.TorAmplitude.canonicalTensorIsLeftDerived A M
+public def _root_.Stacks.DerivedTensorData.canonicalDerivedTensorProduct (A : Type u) [CommRing A] :
+    Stacks.DerivedTensorData.DerivedTensorProduct.{u, u} A where
+  tensor := (Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).tensor
+  comparison M := Stacks.StacksDraft.TorAmplitude.canonicalTensorComparison A M
+  isLeftDerived M := Stacks.StacksDraft.TorAmplitude.canonicalTensorIsLeftDerived A M
   commShift _ :=
-    (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).commShift_left _
+    (Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).commShift_left _
   triangulated _ :=
-    (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).exact_left _
+    (Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).exact_left _
 
 /-- The symmetry of the canonical derived tensor product: the Koszul braiding of Stacks 0BYI,
 whose representatives on K-flat complexes are the signed interchange maps. -/
-public def canonicalSymmetry (A : Type u) [CommRing A] :
-    (canonicalDerivedTensorProduct A).tensor ≅ (canonicalDerivedTensorProduct A).tensor.flip :=
-  (CochainComplex.DerivedTensor.derivedTensorProductKoszulBraiding A).iso
+public def _root_.Stacks.DerivedTensorData.canonicalSymmetry (A : Type u) [CommRing A] :
+    (Stacks.DerivedTensorData.canonicalDerivedTensorProduct A).tensor ≅ (Stacks.DerivedTensorData.canonicalDerivedTensorProduct A).tensor.flip :=
+  (Stacks.CochainComplex.DerivedTensor.derivedTensorProductKoszulBraiding A).iso
 
 end DerivedTensorData
 
 namespace Stacks.AdicSystem.IdealPowerTensorComparison
 
-open CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 /-- **Stacks Project, Tag 0G3N.** For a bounded complex of finite modules over a Noetherian
 ring, the inverse system of maps `Iⁿ ⊗ᴸ M → Iⁿ M` formed from the canonical derived tensor
@@ -123,7 +123,7 @@ end Stacks.AdicSystem.IdealPowerTensorComparison
 
 namespace Stacks.AdicSystem.IdealPowerDerivedTensor
 
-open CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe v
 

@@ -115,7 +115,8 @@ together with `Stacks.Sheaves.PrincipalParts.principalPartsComparison`.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe v u w m t
 
@@ -414,3 +415,4 @@ theorem principalPartsInclusionHom_unique
 end Inclusion
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

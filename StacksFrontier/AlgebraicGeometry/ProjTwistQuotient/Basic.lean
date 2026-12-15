@@ -135,17 +135,17 @@ not cross between them. The crossing is
 @[ega "II 2.6.1", ega "II 3.2.5" "special case"]
 theorem isInvertibleModule_twistingSheaf_of_adjoin_degree_one
     (hgen : Algebra.adjoin (𝒜 0) (Set.range fun f : 𝒜 1 => (f : S)) = ⊤) (n : ℤ) :
-    Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 n) :=
+    Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) :=
   (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible
       (AlgebraicGeometry.Proj 𝒜).presheaf
       (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf (AlgebraicGeometry.Proj 𝒜))
-      (twistingSheaf 𝒜 n)).mp
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)).mp
     (Stacks.AlgebraicGeometry.TwistFlatness.isInvertible_twistingSheaf_of_adjoin_degree_one
       𝒜 hgen n)
 
 section AmpleRoute
 
-variable [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1)]
+variable [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1)]
 
 /-- **[Stacks, Tag 0B5Q] assertion (1)'s conclusion from the ample machine.** Given
 
@@ -165,28 +165,28 @@ reusable statement. The re-indexing of the summands along `htw` is then
 `HasColimit.isoOfNatIso (Discrete.natIso …)`. -/
 theorem exists_epi_coproduct_twistingSheaf_of_isQuotientOfNegativeTwists
     (htw : ∀ n : ℤ,
-      Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) n ≅
-        twistingSheaf 𝒜 n)
+      Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) n ≅
+        ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
     (hamp : Stacks.AmpleGlobalGeneration.IsQuotientOfNegativeTwists
-      (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1))
+      (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1))
     (F : (AlgebraicGeometry.Proj 𝒜).Modules)
     (hqc : F.IsQuasicoherent) (hft : SheafOfModules.IsFiniteType.{u, u, u} F) :
     ∃ (r : ℕ) (d : Fin r → ℤ),
-      ∃ φ : (∐ fun j : Fin r => twistingSheaf 𝒜 (d j)) ⟶ F, Epi φ := by
+      ∃ φ : (∐ fun j : Fin r => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d j)) ⟶ F, Epi φ := by
   obtain ⟨T, r, d, b, hb, e, hse, hX₃, _, _⟩ := hamp 0 F hqc hft
   subst hX₃
   -- The machine's bicone of tensor powers, compared with the ambient coproduct.
   have hbc : b.pt ≅
       ∐ fun j : Fin r =>
-        Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) (-(d j)) :=
+        Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) (-(d j)) :=
     hb.isColimit.coconePointUniqueUpToIso (colimit.isColimit _)
   -- Re-index the summands along `htw`.
   have hre : (∐ fun j : Fin r =>
-        Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) (-(d j))) ≅
-      ∐ fun j : Fin r => twistingSheaf 𝒜 (-(d j)) :=
+        Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) (-(d j))) ≅
+      ∐ fun j : Fin r => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (-(d j)) :=
     HasColimit.isoOfNatIso (Discrete.natIso fun j => htw (-(d j.as)))
   -- One iso from the tag's coproduct to the machine's middle term.
-  obtain ⟨ι⟩ : Nonempty ((∐ fun j : Fin r => twistingSheaf 𝒜 (-(d j))) ≅ T.X₂) :=
+  obtain ⟨ι⟩ : Nonempty ((∐ fun j : Fin r => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (-(d j))) ≅ T.X₂) :=
     ⟨hre.symm.trans (hbc.symm.trans e.symm)⟩
   have hιiso : IsIso ι.hom := ι.isIso_hom
   have hιepi : Epi ι.hom := IsIso.epi_of_iso ι.hom
@@ -203,14 +203,14 @@ The coherence predicate here is `Stacks.SheafOfModules.IsCoherent`; the tag's is
 reflexive `Iff`. -/
 theorem exists_epi_coproduct_twistingSheaf_of_isCoherent
     (htw : ∀ n : ℤ,
-      Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) n ≅
-        twistingSheaf 𝒜 n)
+      Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) n ≅
+        ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
     (hamp : Stacks.AmpleGlobalGeneration.IsQuotientOfNegativeTwists
-      (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1))
+      (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1))
     (F : (AlgebraicGeometry.Proj 𝒜).Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) :
+    (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ (r : ℕ) (d : Fin r → ℤ),
-      ∃ φ : (∐ fun j : Fin r => twistingSheaf 𝒜 (d j)) ⟶ F, Epi φ := by
+      ∃ φ : (∐ fun j : Fin r => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d j)) ⟶ F, Epi φ := by
   have hF' : Stacks.SheafOfModules.IsCoherent F :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_iff_stacksIsCoherent.mp hF
   obtain ⟨hqc, hft⟩ :=

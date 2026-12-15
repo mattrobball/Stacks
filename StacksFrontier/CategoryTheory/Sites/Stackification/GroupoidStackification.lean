@@ -98,13 +98,16 @@ valued in the hom universes of `𝒮` and of `𝒮'` respectively. No `UnivLE` h
 
 @[expose] public section
 
+namespace Stacks
 universe vb
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open Opposite
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-! ### Invertibility of a morphism of a fibre is local on the base -/
 
@@ -112,7 +115,7 @@ section Gluing
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 variable (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U : 𝒮}
 
 /-- **The base changes of a morphism of a fibre form a compatible family.** Base changing
@@ -128,14 +131,14 @@ lemma pullbackFiberHom_eq_conj (x y : p.Fiber U) (m : x ⟶ y) {V W : 𝒮} (f :
     (b : W ⟶ U) (hb : γ ≫ f = b) :
     pullbackFiberHom m b = (pullbackFiberCompIso' x f γ b hb).inv ≫
       pullbackFiberHom (pullbackFiberHom m f) γ ≫ (pullbackFiberCompIso' y f γ b hb).hom := by
-  have hw : γ ≫ (Over.mk f : Over U).hom = (Over.mk b : Over U).hom := by simpa using hb
-  have hcomp : (Over.homMk γ hw : (Over.mk b : Over U) ⟶ Over.mk f) ≫ overArrow (U := U) f =
+  have hw : γ ≫ (CategoryTheory.Over.mk f : CategoryTheory.Over U).hom = (CategoryTheory.Over.mk b : CategoryTheory.Over U).hom := by simpa using hb
+  have hcomp : (CategoryTheory.Over.homMk γ hw : (CategoryTheory.Over.mk b : CategoryTheory.Over U) ⟶ CategoryTheory.Over.mk f) ≫ overArrow (U := U) f =
       overArrow (U := U) b := by
     ext
     simpa [overArrow] using hb
   rw [← morRestrict_morSection p x y m b, ← hcomp, morRestrict_comp,
     morRestrict_morSection p x y m f,
-    morRestrict_eq_pullbackFiberHom p x y (Over.homMk γ hw : (Over.mk b : Over U) ⟶ Over.mk f)]
+    morRestrict_eq_pullbackFiberHom p x y (CategoryTheory.Over.homMk γ hw : (CategoryTheory.Over.mk b : CategoryTheory.Over U) ⟶ CategoryTheory.Over.mk f)]
   rfl
 
 /-- **Invertibility of a morphism of a fibre is local on the base.** Let `p` be a fibred category
@@ -147,12 +150,12 @@ The inverses of the base changes form a compatible family, by
 `CategoryTheory.Functor.pullbackFiberHom_eq_conj`, so they glue to an isomorphism `x ≅ y`
 (`CategoryTheory.Functor.exists_fiberIso_of_locally`) whose base changes are those of `m`;
 separatedness then identifies it with `m`. -/
-theorem isIso_of_locally_isIso {J : GrothendieckTopology 𝒮} {x y : p.Fiber U}
-    (hmor : ∀ (a b : p.Fiber U), IsMorSheaf p J U a b) (m : x ⟶ y) {R : Sieve U} (hR : R ∈ J U)
-    (hloc : ∀ ⦃V : 𝒮⦄ (f : V ⟶ U), R.arrows f → IsIso (pullbackFiberHom m f)) :
-    IsIso m := by
+theorem isIso_of_locally_isIso {J : CategoryTheory.GrothendieckTopology 𝒮} {x y : p.Fiber U}
+    (hmor : ∀ (a b : p.Fiber U), IsMorSheaf p J U a b) (m : x ⟶ y) {R : CategoryTheory.Sieve U} (hR : R ∈ J U)
+    (hloc : ∀ ⦃V : 𝒮⦄ (f : V ⟶ U), R.arrows f → CategoryTheory.IsIso (pullbackFiberHom m f)) :
+    CategoryTheory.IsIso m := by
   obtain ⟨e, he⟩ := exists_fiberIso_of_locally p hmor hR
-    (fun {_V} f hf => have := hloc f hf; asIso (pullbackFiberHom m f))
+    (fun {_V} f hf => have := hloc f hf; CategoryTheory.asIso (pullbackFiberHom m f))
     (fun {_V _W} f _hf γ b hb _hb' => pullbackFiberHom_eq_conj p x y m f γ b hb)
   rw [← eq_of_pullbackFiberHom_locally_eq p (hmor x y) hR (fun {_V} f hf => he f hf)]
   infer_instance
@@ -167,14 +170,14 @@ section Groupoid
 
 universe v u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{vb} 𝒞] {𝒮 : Type u₂} [Category.{v} 𝒮] {𝒮' : Type u₃}
-  [Category.{v} 𝒮'] {J : GrothendieckTopology 𝒞} {p : 𝒮 ⥤ 𝒞} {p' : 𝒮' ⥤ 𝒞} {G : 𝒮 ⥤ 𝒮'}
-  (hp : p.IsFiberedInGroupoids) (hsp' : p'.IsStack J) (hG : p.IsFibredOneMorphism p' G)
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{vb} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v} 𝒮] {𝒮' : Type u₃}
+  [CategoryTheory.Category.{v} 𝒮'] {J : CategoryTheory.GrothendieckTopology 𝒞} {p : 𝒮 ⥤ 𝒞} {p' : 𝒮' ⥤ 𝒞} {G : 𝒮 ⥤ 𝒮'}
+  (hp : (IsFiberedInGroupoids p)) (hsp' : (IsStack p' J)) (hG : (IsFibredOneMorphism p p' G))
   (hmor : haveI : p.IsFibered := hp.isFibered
     haveI : p'.IsFibered := hsp'.isFibered
     ∀ (U : 𝒞) (x y : p.Fiber U),
-      Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap x y) ∧
-        Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap x y))
+      CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap x y) ∧
+        CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap x y))
   (hobj : haveI : p'.IsFibered := hsp'.isFibered
     ∀ (U : 𝒞) (x' : p'.Fiber U), ∃ R ∈ J U, ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
       (fiberFunctorOfCompEq hG.comp_eq V).essImage (pullbackFiber p' x' f))
@@ -189,24 +192,24 @@ lemma exists_locally_isIso {V : 𝒞} (a b : p.Fiber V)
     (μ : (fiberFunctorOfCompEq hG.comp_eq V).obj a ⟶
       (fiberFunctorOfCompEq hG.comp_eq V).obj b) :
     haveI : p'.IsFibered := hsp'.isFibered
-    ∃ S ∈ J V, ∀ ⦃W : 𝒞⦄ (c : W ⟶ V), S.arrows c → IsIso (pullbackFiberHom μ c) := by
+    ∃ S ∈ J V, ∀ ⦃W : 𝒞⦄ (c : W ⟶ V), S.arrows c → CategoryTheory.IsIso (pullbackFiberHom μ c) := by
   have : p.IsFibered := hp.isFibered
   have : p'.IsFibered := hsp'.isFibered
   have := (hmor V a b).2
   set σ := morSection p' ((fiberFunctorOfCompEq hG.comp_eq V).obj a)
     ((fiberFunctorOfCompEq hG.comp_eq V).obj b) μ with hσ
-  have hSmem : Presheaf.imageSieve (hG.morPresheafMap a b) σ ∈ (J.over V) (Over.mk (𝟙 V)) :=
-    Presheaf.imageSieve_mem (J.over V) (hG.morPresheafMap a b) σ
-  refine ⟨Sieve.overEquiv (Over.mk (𝟙 V)) (Presheaf.imageSieve (hG.morPresheafMap a b) σ),
+  have hSmem : CategoryTheory.Presheaf.imageSieve (hG.morPresheafMap a b) σ ∈ (J.over V) (CategoryTheory.Over.mk (𝟙 V)) :=
+    CategoryTheory.Presheaf.imageSieve_mem (J.over V) (hG.morPresheafMap a b) σ
+  refine ⟨CategoryTheory.Sieve.overEquiv (CategoryTheory.Over.mk (𝟙 V)) (CategoryTheory.Presheaf.imageSieve (hG.morPresheafMap a b) σ),
     (J.mem_over_iff _).1 hSmem, ?_⟩
   intro W c hc
   obtain ⟨n, hn⟩ := mem_of_overEquiv hc
-  have hn' : (hG.morPresheafMap a b).app (op (Over.mk c))
-      (n : (morPresheaf p a b).obj (op (Over.mk c))) =
+  have hn' : (hG.morPresheafMap a b).app (op (CategoryTheory.Over.mk c))
+      (n : (morPresheaf p a b).obj (op (CategoryTheory.Over.mk c))) =
       morRestrict p' ((fiberFunctorOfCompEq hG.comp_eq V).obj a)
         ((fiberFunctorOfCompEq hG.comp_eq V).obj b) (overArrow (U := V) c) σ := hn
   rw [IsFibredOneMorphism.morPresheafMap_app, hσ, morRestrict_morSection] at hn'
-  have : IsIso n := (hp.fiber_isGroupoid _).all_isIso n
+  have : CategoryTheory.IsIso n := (hp.fiber_isGroupoid _).all_isIso n
   rw [← hn']
   infer_instance
 
@@ -219,7 +222,7 @@ stack (`CategoryTheory.Functor.isIso_of_locally_isIso`), and the same gluing ove
 original morphism invertible. -/
 lemma isGroupoid_fiber (U : 𝒞) :
     haveI : p'.IsFibered := hsp'.isFibered
-    IsGroupoid (p'.Fiber U) := by
+    CategoryTheory.IsGroupoid (p'.Fiber U) := by
   have : p.IsFibered := hp.isFibered
   have : p'.IsFibered := hsp'.isFibered
   refine ⟨@fun x' y' m => ?_⟩
@@ -231,7 +234,7 @@ lemma isGroupoid_fiber (U : 𝒞) :
   obtain ⟨b, ⟨β⟩⟩ := h₂ hf.2
   obtain ⟨S, hS, hSiso⟩ :=
     exists_locally_isIso hp hsp' hG hmor a b (α.hom ≫ pullbackFiberHom m f ≫ β.inv)
-  have : IsIso (α.hom ≫ pullbackFiberHom m f ≫ β.inv) :=
+  have : CategoryTheory.IsIso (α.hom ≫ pullbackFiberHom m f ≫ β.inv) :=
     isIso_of_locally_isIso p' (hsp'.isMorSheaf V) _ hS hSiso
   have hfac : pullbackFiberHom m f = α.inv ≫ (α.hom ≫ pullbackFiberHom m f ≫ β.inv) ≫ β.hom := by
     simp
@@ -252,7 +255,7 @@ it supplies `hsp'`, `hG`, `hmor` and `hobj`.
 By Stacks 003V it suffices that every fibre of `𝒮'` be a groupoid, which is
 `CategoryTheory.Functor.Stackification.isGroupoid_fiber`. -/
 @[stacks 02ZP]
-theorem isFiberedInGroupoids_of_isStackification : p'.IsFiberedInGroupoids :=
+theorem isFiberedInGroupoids_of_isStackification : (IsFiberedInGroupoids p') :=
   have : p'.IsFibered := hsp'.isFibered
   IsFiberedInGroupoids.mk' (isGroupoid_fiber hp hsp' hG hmor hobj)
 
@@ -265,7 +268,7 @@ hypothesis to conclusion, this says that the given `G` exhibits `𝒮'` as the s
 *in groupoids*. -/
 @[stacks 02ZP]
 theorem isStackInGroupoids_of_isStackification :
-    p'.IsFiberedInGroupoids ∧ p'.IsStack J :=
+    (IsFiberedInGroupoids p') ∧ (IsStack p' J) :=
   ⟨isFiberedInGroupoids_of_isStackification hp hsp' hG hmor hobj, hsp'⟩
 
 end Groupoid
@@ -275,3 +278,4 @@ end Stackification
 end Functor
 
 end CategoryTheory
+end Stacks

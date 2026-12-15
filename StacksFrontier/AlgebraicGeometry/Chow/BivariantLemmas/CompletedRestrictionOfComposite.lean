@@ -96,8 +96,8 @@ theorem bivariantConnectedComponentRestriction_bivariantTransport_eq_zero
     chowGroupRestrict_comp]
   refine chowGroupRestrict_cap_eq_zero_of_connectedComponentRestriction_eq_zero C G sA sW v hv p
     hgysO x _ hx _ k _ _ _ _
-    (pullback.fst (u.resConnectedComponent j) t ≫ θ.inv.resConnectedComponent j) ?_
-  rw [Category.assoc, Scheme.Hom.resConnectedComponent_comp_ι, Category.assoc,
+    (pullback.fst ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent u j)) t ≫ (AlgebraicGeometry.Scheme.Hom.resConnectedComponent θ.inv j)) ?_
+  rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι, Category.assoc,
     transportPullbackIso_inv_fst, opensPullbackComparison_fst_assoc]
 
 /-- **Transport on a connected component only sees the component below.** The restriction to the
@@ -130,7 +130,7 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {X Y Y' : Scheme.{u}} (sX :
   [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y)
   [LocallyOfFiniteType f] (hf : f ≫ sY = sX) [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
   (p : ℤ) (hgysO : G.IsNaturalUnderOpenImmersion) (h : Y' ⟶ Y) [LocallyOfFiniteType h]
-  [IsLocallyNoetherian Y'] [IsLocallyNoetherian (pullback f h)]
+  [IsLocallyNoetherian Y'] [IsLocallyNoetherian (Limits.pullback f h)]
   (hgys : G.IsNaturalUnderBaseChangeIso)
 
 /-- **Restriction on a connected component only sees the component below.** The restriction to
@@ -138,7 +138,7 @@ a connected component `X'_j` of `X ×_Y Y'` of the restriction `res(x)` (Stacks 
 on the restriction of `x` to the connected component of `X` below `X'_j`
 (`Stacks.Chow.bivariantConnectedComponentRestriction_bivariantRestriction_eq_zero`). -/
 theorem bivariantConnectedComponentRestriction_bivariantRestriction_eq_of_eq
-    (x y : BivariantClass C G sX sY f hf p) (j : _root_.ConnectedComponents ↥(pullback f h))
+    (x y : BivariantClass C G sX sY f hf p) (j : _root_.ConnectedComponents ↥(Limits.pullback f h))
     (hxy : bivariantConnectedComponentRestriction C G sX sY f hf p hgysO x
       ((pullback.fst f h).continuous.connectedComponentsMap j) =
       bivariantConnectedComponentRestriction C G sX sY f hf p hgysO y
@@ -318,8 +318,8 @@ theorem bivariantRestriction_copy_bivariantCompositeOfInvertible {p q n : ℤ} (
   exact bivariantRestriction_bivariantCompositeOfInvertible C sX sP sY i g hi hg h p q a b
 
 variable [IsLocallyNoetherian X] [IsLocallyNoetherian P] [IsLocallyNoetherian Y]
-  [IsLocallyNoetherian Y'] [IsLocallyNoetherian (pullback g h)]
-  [IsLocallyNoetherian (pullback (i ≫ g) h)] [IsLocallyNoetherian (pullback i (pullback.fst g h))]
+  [IsLocallyNoetherian Y'] [IsLocallyNoetherian (Limits.pullback g h)]
+  [IsLocallyNoetherian (Limits.pullback (i ≫ g) h)] [IsLocallyNoetherian (Limits.pullback i (pullback.fst g h))]
 
 /-- **Restriction of a completed composite is the composite of the restrictions** (Stacks 0F9Z and
 Stacks 0B75 on the completions of Stacks 0FE0). For `c ∈ A^*(X ⟶ P)^∧`, `d ∈ A^*(P ⟶ Y)^∧` and
@@ -472,7 +472,7 @@ theorem completedBivariantSequenceOfInvertible_toCompleted_of_ne
   rw [completedBivariantSequenceOfInvertible_toCompleted, Pi.single_eq_of_ne hm]
 
 variable {Y' : Scheme.{u}} (h : Y' ⟶ Y) [LocallyOfFiniteType h] [IsLocallyNoetherian Y']
-  [IsLocallyNoetherian (pullback f h)]
+  [IsLocallyNoetherian (Limits.pullback f h)]
 
 /-- **Restriction of a homogeneous class, on completions** (Stacks 0F9Z on Stacks 0FE0). The
 restriction along `h : Y' ⟶ Y` of `x ∈ A^n(X ⟶ Y)`, read as a completed class, is the restriction

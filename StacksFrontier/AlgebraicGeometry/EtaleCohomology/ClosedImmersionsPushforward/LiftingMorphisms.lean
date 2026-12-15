@@ -38,8 +38,9 @@ extends to an open subscheme of the fibre product over `X`, which is the require
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -175,3 +176,4 @@ theorem exists_span_baseChange_iso
       exact (pullback.lift_snd _ _ _).symm
 
 end AlgebraicGeometry
+end Stacks

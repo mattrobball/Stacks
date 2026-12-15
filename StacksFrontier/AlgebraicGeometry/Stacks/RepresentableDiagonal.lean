@@ -96,49 +96,51 @@ object universe and having the morphism universe of the site).
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v₁ w₁ v₂ w₂
 
 /-- The category fibred in groupoids over the big fppf site of `S` represented by a scheme `U`
 over `S`: the slice of the site over `U`, with the forgetful functor as structure functor. -/
-abbrev schemeFibredCategory (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev schemeFibredCategory (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS) :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk
     (BasedCategory.ofFunctor.{u, u + 1, u, u + 1} (Over.forget.{u, u + 1} U))
-    (Functor.IsFiberedInGroupoids.over_forget.{u, u + 1} U)
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget.{u, u + 1} U)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
 
 /-- The 2-fibre product of two 1-morphisms of categories fibred in groupoids over the big fppf
 site of `S`, with independent universes for all three total categories. -/
 def twoFibreProduct
-    (𝒯₁ : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS))
-    (𝒯₂ : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
+    (𝒯₁ : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS))
+    (𝒯₂ : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
     (x : 𝒯₁.val ⥤ᵇ 𝒳.val) (y : 𝒯₂.val ⥤ᵇ 𝒳.val) :
-    CatFiberedInGroupoids (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk
+    CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk
     (BasedCategory.ofFunctor
-      (TwoFibreProductOver.structureFunctor 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p
+      (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p
         x.toFunctor y.toFunctor))
-    (TwoFibreProductOver.isFiberedInGroupoids 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p
+    (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p
       x.toFunctor y.toFunctor 𝒯₁.isFiberedInGroupoids 𝒯₂.isFiberedInGroupoids
       𝒳.isFiberedInGroupoids x.w y.w)
 
 /-- Condition (1) of Stacks 045G: the diagonal of `𝒳` is representable by algebraic spaces. -/
 abbrev HasRepresentableDiagonal : Prop :=
   let productCategory := BasedCategory.ofFunctor
-    (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒳.val.p
+    (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒳.val.p
       (𝟭 (BigFppfOver B S hS)) 𝒳.val.p 𝒳.val.p)
   IsRepresentableByAlgebraicSpaces B S hS
     (𝒳 := 𝒳.val) (𝒴 := productCategory)
-    { toFunctor := TwoFibreProductOver.diagonal (Functor.comp_id 𝒳.val.p)
+    { toFunctor := CategoryTheory.TwoFibreProductOver.diagonal (Functor.comp_id 𝒳.val.p)
       w := by rfl }
 
 /-- Condition (2) of Stacks 045G: for every scheme `U` over `S` and all objects `x`, `y` of the
@@ -151,7 +153,7 @@ abbrev IsAlgebraicSpaceIsomPresheaf : Prop :=
     ∃ F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u,
       IsAlgebraicSpace B U.left.obj U.left.property F ∧
         Nonempty (F ⋙ uliftFunctor.{v, u} ≅
-          ((Over.iteratedSliceBackward U).op ⋙ 𝒳.val.p.isomPresheaf x y) ⋙
+          ((Over.iteratedSliceBackward U).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)) ⋙
             uliftFunctor.{u, v})
 
 /-- Condition (3) of Stacks 045G: every 1-morphism to `𝒳` from the category represented by a
@@ -173,15 +175,15 @@ abbrev HasAlgebraicSpaceSchemePointProducts : Prop :=
 /-- Condition (5) of Stacks 045G: every 1-morphism to `𝒳` from a representable category fibred
 in groupoids is representable by algebraic spaces. -/
 abbrev IsRepresentableFromRepresentableCategories : Prop :=
-  ∀ (𝒯 : CatFiberedInGroupoids.{u, max u v₁, u + 1, max (u + 1) w₁} (BigFppfOver B S hS)),
+  ∀ (𝒯 : CategoryTheory.CatFiberedInGroupoids.{u, max u v₁, u + 1, max (u + 1) w₁} (BigFppfOver B S hS)),
     Stacks.RepresentableMorphism.IsRepresentableCFG 𝒯.val.p →
     ∀ (x : 𝒯.val ⥤ᵇ 𝒳.val), IsRepresentableByAlgebraicSpaces B S hS x
 
 /-- Condition (6) of Stacks 045G: the 2-fibre product over `𝒳` of any two representable
 categories fibred in groupoids is representable by an algebraic space. -/
 abbrev HasAlgebraicSpaceRepresentableProducts : Prop :=
-  ∀ (𝒯₁ : CatFiberedInGroupoids.{u, max u v₁, u + 1, max (u + 1) w₁} (BigFppfOver B S hS))
-    (𝒯₂ : CatFiberedInGroupoids.{u, max u v₂, u + 1, max (u + 1) w₂} (BigFppfOver B S hS)),
+  ∀ (𝒯₁ : CategoryTheory.CatFiberedInGroupoids.{u, max u v₁, u + 1, max (u + 1) w₁} (BigFppfOver B S hS))
+    (𝒯₂ : CategoryTheory.CatFiberedInGroupoids.{u, max u v₂, u + 1, max (u + 1) w₂} (BigFppfOver B S hS)),
     Stacks.RepresentableMorphism.IsRepresentableCFG 𝒯₁.val.p →
     Stacks.RepresentableMorphism.IsRepresentableCFG 𝒯₂.val.p →
     ∀ (x : 𝒯₁.val ⥤ᵇ 𝒳.val) (y : 𝒯₂.val ⥤ᵇ 𝒳.val),
@@ -190,15 +192,15 @@ abbrev HasAlgebraicSpaceRepresentableProducts : Prop :=
 /-- Condition (7) of Stacks 045G: every 1-morphism to `𝒳` from a category fibred in groupoids
 representable by an algebraic space is representable by algebraic spaces. -/
 abbrev IsRepresentableFromAlgebraicSpaces : Prop :=
-  ∀ (𝒯 : CatFiberedInGroupoids.{u, max u v₁, u + 1, max (u + 1) w₁} (BigFppfOver B S hS)),
+  ∀ (𝒯 : CategoryTheory.CatFiberedInGroupoids.{u, max u v₁, u + 1, max (u + 1) w₁} (BigFppfOver B S hS)),
     IsRepresentableByAlgebraicSpace B S hS 𝒯 →
     ∀ (x : 𝒯.val ⥤ᵇ 𝒳.val), IsRepresentableByAlgebraicSpaces B S hS x
 
 /-- Condition (8) of Stacks 045G: the 2-fibre product over `𝒳` of any two categories fibred in
 groupoids representable by algebraic spaces is representable by an algebraic space. -/
 abbrev HasAlgebraicSpaceProducts : Prop :=
-  ∀ (𝒯₁ : CatFiberedInGroupoids.{u, max u v₁, u + 1, max (u + 1) w₁} (BigFppfOver B S hS))
-    (𝒯₂ : CatFiberedInGroupoids.{u, max u v₂, u + 1, max (u + 1) w₂} (BigFppfOver B S hS)),
+  ∀ (𝒯₁ : CategoryTheory.CatFiberedInGroupoids.{u, max u v₁, u + 1, max (u + 1) w₁} (BigFppfOver B S hS))
+    (𝒯₂ : CategoryTheory.CatFiberedInGroupoids.{u, max u v₂, u + 1, max (u + 1) w₂} (BigFppfOver B S hS)),
     IsRepresentableByAlgebraicSpace B S hS 𝒯₁ →
     IsRepresentableByAlgebraicSpace B S hS 𝒯₂ →
     ∀ (x : 𝒯₁.val ⥤ᵇ 𝒳.val) (y : 𝒯₂.val ⥤ᵇ 𝒳.val),
@@ -207,16 +209,17 @@ abbrev HasAlgebraicSpaceProducts : Prop :=
 /-- Over a category fibred in groupoids the presheaf `Isom(x, y)` of Stacks 02ZB is the whole of
 `Mor(x, y)`, every morphism of a fibre being invertible. -/
 noncomputable def isomPresheafIsoMorPresheaf {𝒞 : Type*} [Category 𝒞] {𝒟 : Type*} [Category 𝒟]
-    (p : 𝒟 ⥤ 𝒞) [p.IsFibered] (hp : p.IsFiberedInGroupoids) {U : 𝒞} (x y : p.Fiber U) :
-    p.isomPresheaf x y ≅ p.morPresheaf x y := by
-  have h : p.isomSubpresheaf x y = ⊤ := by
+    (p : 𝒟 ⥤ 𝒞) [p.IsFibered] (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {U : 𝒞} (x y : p.Fiber U) :
+    (CategoryTheory.Functor.isomPresheaf p x y) ≅ (CategoryTheory.Functor.morPresheaf p x y) := by
+  have h : (CategoryTheory.Functor.isomSubpresheaf p x y) = ⊤ := by
     refine le_antisymm le_top fun V m _ => ?_
     have := hp.fiber_isGroupoid V.unop.left
-    rw [Functor.mem_isomSubpresheaf_obj]
+    rw [CategoryTheory.Functor.mem_isomSubpresheaf_obj]
     infer_instance
-  have hι : IsIso (p.isomSubpresheaf x y).ι := (p.isomSubpresheaf x y).eq_top_iff_isIso.mp h
+  have hι : IsIso ((CategoryTheory.Functor.isomSubpresheaf p x y)).ι := ((CategoryTheory.Functor.isomSubpresheaf p x y)).eq_top_iff_isIso.mp h
   exact @asIso _ _ _ _ _ hι
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

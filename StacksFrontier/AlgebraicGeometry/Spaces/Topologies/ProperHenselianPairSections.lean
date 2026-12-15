@@ -45,17 +45,19 @@ the restriction map, because global sections are corepresented by the final shea
 * [Stacks Project, Tag 0A0C](https://stacks.math.columbia.edu/tag/0A0C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Restriction
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Restriction of global sections along a morphism of algebraic spaces.** For `i : X ⟶ Y`
 and a sheaf of sets `ℱ` on `Y_étale`, the map `Γ(Y, ℱ) ⟶ Γ(Y, i_* i⁻¹ ℱ) = Γ(X, i⁻¹ ℱ)` induced
@@ -95,13 +97,13 @@ end Restriction
 section HenselianPair
 
 variable {B : BigFppfSite.{u}} (A : Type u) [CommRing A] (I : Ideal A)
-  (hA : B.Contains (Spec (.of A))) (X : AlgebraicSpaces B (Spec (.of A)) hA)
+  (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
   (f : X ⟶ ⟨yoneda.obj (Over.mk (𝟙 (B.obj hA))),
-    isAlgebraicSpace_yoneda B (Spec (.of A)) hA (Over.mk (𝟙 (B.obj hA)))⟩)
+    isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA (Over.mk (𝟙 (B.obj hA)))⟩)
 
 /-- The closed fibre `X₀ = X ×_{Spec A} Spec (A ⧸ I)` of an algebraic space `X` over `Spec A`. -/
-abbrev closedFibre : AlgebraicSpaces B (Spec (.of A)) hA :=
-  AlgebraicSpaces.fiberProduct B (Spec (.of A)) hA f
+abbrev closedFibre : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA :=
+  AlgebraicSpaces.fiberProduct B (AlgebraicGeometry.Spec (.of A)) hA f
     (schemeSpaceMap (quotientSpecOverHom A I hA))
 
 /-- The inclusion `i : X₀ ⟶ X` of the closed fibre. -/
@@ -122,32 +124,32 @@ fibre**, as an isomorphism of functors `Γ(X, -) ≅ Γ(X₀, i⁻¹ -)` on shea
 [Stacks, Tag 0DG0] `q⁻¹ f_* ℱ ≅ f₀,* i⁻¹ ℱ`, and of the identification of global sections of
 `f₀,* i⁻¹ ℱ` with those of `i⁻¹ ℱ`. -/
 def globalSectionsClosedFibreIso (hI : HenselianPair A I)
-    (hf : IsProper B (Spec (.of A)) hA f.hom) :
-    Sheaf.Γ (SmallEtale.topology B (Spec (.of A)) hA X.obj) (Type (u + 1)) ≅
-      (smallToposMorphism B (Spec (.of A)) hA (closedFibreInclusion A I hA X f)).inverseImage ⋙
-        Sheaf.Γ (SmallEtale.topology B (Spec (.of A)) hA (closedFibre A I hA X f).obj)
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f.hom) :
+    Sheaf.Γ (SmallEtale.topology B (AlgebraicGeometry.Spec (.of A)) hA X.obj) (Type (u + 1)) ≅
+      (smallToposMorphism B (AlgebraicGeometry.Spec (.of A)) hA (closedFibreInclusion A I hA X f)).inverseImage ⋙
+        Sheaf.Γ (SmallEtale.topology B (AlgebraicGeometry.Spec (.of A)) hA (closedFibre A I hA X f).obj)
           (Type (u + 1)) :=
-  letI := (smallToposMorphism B (Spec (.of A)) hA f).preservesFiniteLimits
-  letI := (smallToposMorphism B (Spec (.of A)) hA
+  letI := (smallToposMorphism B (AlgebraicGeometry.Spec (.of A)) hA f).preservesFiniteLimits
+  letI := (smallToposMorphism B (AlgebraicGeometry.Spec (.of A)) hA
     (closedFibreProjection A I hA X f)).preservesFiniteLimits
-  letI := isIso_properBaseChangeMap_of_isProper B (Spec (.of A)) hA f hf
+  letI := isIso_properBaseChangeMap_of_isProper B (AlgebraicGeometry.Spec (.of A)) hA f hf
     (schemeSpaceMap (quotientSpecOverHom A I hA))
     (closedFibreProjection A I hA X f) (closedFibreInclusion A I hA X f)
-    (AlgebraicSpaces.isPullback_fiberProduct B (Spec (.of A)) hA f
+    (AlgebraicSpaces.isPullback_fiberProduct B (AlgebraicGeometry.Spec (.of A)) hA f
       (schemeSpaceMap (quotientSpecOverHom A I hA)))
   (Stacks.Sites.globalSectionsIsoOfAdjunctionOfPreservesTerminal.{u, u + 1}
-      (smallToposMorphism B (Spec (.of A)) hA f).adj).symm ≪≫
+      (smallToposMorphism B (AlgebraicGeometry.Spec (.of A)) hA f).adj).symm ≪≫
     Functor.isoWhiskerLeft _ (globalSectionsRepresentedQuotientIso A I hA hI) ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (asIso (properBaseChangeMap B (Spec (.of A)) hA f
+    Functor.isoWhiskerRight (asIso (properBaseChangeMap B (AlgebraicGeometry.Spec (.of A)) hA f
       (schemeSpaceMap (quotientSpecOverHom A I hA))
       (closedFibreProjection A I hA X f) (closedFibreInclusion A I hA X f)
-      (AlgebraicSpaces.isPullback_fiberProduct B (Spec (.of A)) hA f
+      (AlgebraicSpaces.isPullback_fiberProduct B (AlgebraicGeometry.Spec (.of A)) hA f
         (schemeSpaceMap (quotientSpecOverHom A I hA))))) _ ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _
       (Stacks.Sites.globalSectionsIsoOfAdjunctionOfPreservesTerminal.{u, u + 1}
-        (smallToposMorphism B (Spec (.of A)) hA (closedFibreProjection A I hA X f)).adj)
+        (smallToposMorphism B (AlgebraicGeometry.Spec (.of A)) hA (closedFibreProjection A I hA X f)).adj)
 
 /-- **[Stacks, Tag 0DFY].** Let `(A, I)` be a henselian pair, let `X` be an algebraic space over
 `A` whose structure morphism `f : X ⟶ Spec A` is proper, and let `i : X₀ ⟶ X` be the inclusion of
@@ -156,9 +158,9 @@ def globalSectionsClosedFibreIso (hI : HenselianPair A I)
 isomorphism. -/
 @[stacks 0DFY]
 theorem isIso_globalSectionsRestriction_closedFibre_of_henselianPair (hI : HenselianPair A I)
-    (hf : IsProper B (Spec (.of A)) hA f.hom) :
-    IsIso (globalSectionsRestriction B (Spec (.of A)) hA (closedFibreInclusion A I hA X f)) := by
-  rw [← eq_globalSectionsRestriction B (Spec (.of A)) hA (closedFibreInclusion A I hA X f)
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f.hom) :
+    IsIso (globalSectionsRestriction B (AlgebraicGeometry.Spec (.of A)) hA (closedFibreInclusion A I hA X f)) := by
+  rw [← eq_globalSectionsRestriction B (AlgebraicGeometry.Spec (.of A)) hA (closedFibreInclusion A I hA X f)
     (globalSectionsClosedFibreIso A I hA X f hI hf).hom]
   infer_instance
 
@@ -167,3 +169,4 @@ end HenselianPair
 end AlgebraicGeometry.Space
 
 end
+end Stacks

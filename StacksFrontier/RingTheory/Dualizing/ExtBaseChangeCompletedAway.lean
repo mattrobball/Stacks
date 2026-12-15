@@ -126,10 +126,11 @@ statements being the base-change inputs to the proof of [Stacks, Tag 0EHK].
 * [Stacks Project, Tag 0EHK](https://stacks.math.columbia.edu/tag/0EHK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct ChangeOfRings
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct ChangeOfRings
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -172,11 +173,11 @@ rings, a finite `A`-module `M` and a bounded below `K ∈ D(A)`, the `S`-module
 public def extBaseChangeLinearEquiv [IsNoetherianRing A] (hflat : Module.Flat A S)
     (M : Type u) [AddCommGroup M] [Module A M] [Module.Finite A M]
     (K : DerivedCategory (ModuleCat.{u} A)) (hKge : ∃ b : ℤ, K.IsGE b) (i : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} S) 0).obj
           ((ModuleCat.extendScalars.{u, u, u} (algebraMap A S)).obj (ModuleCat.of A M)))
         (F.obj K) i ≃ₗ[S]
-      S ⊗[A] DerivedCategory.Ext
+      S ⊗[A] CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A M)) K i := by
   let D := CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
     (algebraMap A S)
@@ -211,7 +212,7 @@ end FlatExt
 
 section AdicSystem
 
-open CategoryTheory.Limits Opposite Stacks.Coherent Stacks.Examples
+open _root_.CategoryTheory.Limits Opposite Stacks.Coherent Stacks.Examples
 
 variable {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
 
@@ -348,7 +349,7 @@ of finite `A`-modules, the base change of `S_n` to `A^∧` is `M / Iⁿ⁺¹ M` 
       (hS.pow_smul_top_eq_bot n)
   let e3 : (S.obj (op n) : Type u) ≃ₗ[A] adicSystemQuot I S n :=
     (adicCompletionLimitQuotEquiv I hS n).symm
-  letI : IsAdicComplete I (adicSystemQuot I S n) := isAdicComplete_of_linearEquiv I e3.symm hc
+  letI : IsAdicComplete I (adicSystemQuot I S n) := Coherent.isAdicComplete_of_linearEquiv I e3.symm hc
   let eA : AdicCompletion I A ⊗[A] (S.obj (op n) : Type u) ≃ₗ[A] adicSystemQuot I S n :=
     (tensorAdicCompletionEquivOfPowSMulTopEqBot I (S.obj (op n) : Type u)
       (hS.pow_smul_top_eq_bot n)).trans e3
@@ -472,7 +473,7 @@ omit [IsNoetherianRing A] in
 public theorem smul_top_ext_eq_bot (M : Type u) [AddCommGroup M] [Module A M]
     {J : Ideal A} (hM : J • (⊤ : Submodule A M) = ⊥)
     (ω : DerivedCategory (ModuleCat.{u} A)) (i : ℤ) :
-    J • (⊤ : Submodule A (DerivedCategory.Ext
+    J • (⊤ : Submodule A (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A M)) ω i)) = ⊥ := by
   have hMann : J ≤ Module.annihilator A M :=
     Submodule.annihilator_top (R := A) (M := M) ▸ Submodule.le_annihilator_iff.mpr hM
@@ -491,19 +492,19 @@ universe higher. -/
 @[no_expose] public def tensorAdicCompletionExtEquiv (M : Type u) [AddCommGroup M] [Module A M]
     [Module.Finite A M] {k : ℕ} (hM : I ^ k • (⊤ : Submodule A M) = ⊥)
     (ω : DerivedCategory (ModuleCat.{u} A)) (hω : IsDualizingComplex ω) (i : ℤ) :
-    AdicCompletion I A ⊗[A] DerivedCategory.Ext
+    AdicCompletion I A ⊗[A] CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A M)) ω i ≃ₗ[A]
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A M)) ω i := by
   let X := (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A M)
   let e := extDerivedHomLinearEquiv A ω i X
-  letI : Module.Finite A (DerivedCategory.Ext X ω i) := moduleFinite_ext (M := M) ω hω i
+  letI : Module.Finite A (CategoryTheory.DerivedCategory.Ext X ω i) := moduleFinite_ext (M := M) ω hω i
   letI : Module.Finite A ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
       ((dualizingDerivedHomFunctor A ω).obj (.op X))) := Module.Finite.equiv e
   have hH : I ^ k • (⊤ : Submodule A ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
       ((dualizingDerivedHomFunctor A ω).obj (.op X)))) = ⊥ := by
-    have hEann : I ^ k ≤ Module.annihilator A (DerivedCategory.Ext X ω i) :=
-      Submodule.annihilator_top (R := A) (M := DerivedCategory.Ext X ω i) ▸
+    have hEann : I ^ k ≤ Module.annihilator A (CategoryTheory.DerivedCategory.Ext X ω i) :=
+      Submodule.annihilator_top (R := A) (M := CategoryTheory.DerivedCategory.Ext X ω i) ▸
         Submodule.le_annihilator_iff.mpr (smul_top_ext_eq_bot M hM ω i)
     refine Submodule.le_annihilator_iff.mp ?_
     rw [Submodule.annihilator_top]
@@ -542,11 +543,11 @@ public def extAdicSystemCompletionAddEquiv
     {S : ℕᵒᵖ ⥤ ModuleCat.{u} A} (hS : IsAdicModuleSystem I S)
     (hfin : ∀ m : ℕ, Module.Finite A (S.obj (op m)))
     (ω : DerivedCategory (ModuleCat.{u} A)) (hω : IsDualizingComplex ω) (n : ℕ) (i : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} (AdicCompletion I A)) 0).obj
           (ModuleCat.of (AdicCompletion I A) (adicSystemQuot I S n)))
         (F.obj ω) i ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
           (ModuleCat.of A (S.obj (op n) : Type u))) ω i := by
   letI := hfin n
@@ -566,3 +567,4 @@ end AdicSystem
 end Dualizing
 
 end
+end Stacks

@@ -168,12 +168,12 @@ theorem finiteEtaleColimitEquivalence_puncturedSpectrum_of_isAdicComplete
       (ModuleCat.of A (A ⧸ Ideal.span {f})) 2)) :
     FiniteEtaleColimitFullyFaithful (complementZeroLocus A (IsLocalRing.maximalIdeal A) : Scheme)
         (idealSheafNearVanishing A (Ideal.span {f}) (IsLocalRing.maximalIdeal A)) ∧
-      ∀ C : FiniteEtaleOver
+      ∀ C : AlgebraicGeometry.FiniteEtaleOver
         (idealSheafNearVanishing A (Ideal.span {f}) (IsLocalRing.maximalIdeal A)).subscheme,
       ∃ (W : Neighborhood (complementZeroLocus A (IsLocalRing.maximalIdeal A) : Scheme)
           (idealSheafNearVanishing A (Ideal.span {f}) (IsLocalRing.maximalIdeal A)))
-        (V : FiniteEtaleOver (Neighborhood.open _ _ W).toScheme),
-        Nonempty ((finiteEtaleBaseChange (Neighborhood.toSchemeHom _ _ W)).obj V ≅ C) :=
+        (V : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open _ _ W).toScheme),
+        Nonempty ((AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom _ _ W)).obj V ≅ C) :=
   ⟨finiteEtaleColimitFullyFaithful_puncturedSpectrum_of_isAdicComplete A f hf hcomplete hnzd hH1,
     exists_finiteEtale_neighbourhood_extension_of_completion _
       (completionFullyFaithfulComplete_puncturedSpectrum_principal A f hf hcomplete hnzd hH1)

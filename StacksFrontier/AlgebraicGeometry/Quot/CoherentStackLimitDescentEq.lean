@@ -64,13 +64,15 @@ the two through explicit identity morphisms of algebraic spaces built with
 * [Stacks Project, Tag 07V7](https://stacks.math.columbia.edu/tag/07V7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Composing two fibre morphisms with the same first factor along one comparison determines the
 image of the second factors, when the first factor is an isomorphism. -/
@@ -93,8 +95,9 @@ theorem fibreComp_eq_of_map_eq {C₀ C₁ C₂ : Type*} [Category* C₀] [Catego
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 /-- The inverse image along the morphism of base changes induced by an isomorphism of test
@@ -149,7 +152,7 @@ theorem map_fibre_eq_of_comp_eq {A₁ A₂ A₃ : CoherentObject D} (δ : Cohere
       (modulePullback B S hS (D.relativeMap δ.base)).map φ' := by
   have hh := CoherentHom.fibre_heq_of_eq D h
   rw [CoherentHom.comp_fibre, CoherentHom.comp_fibre] at hh
-  exact Functor.map_eq_of_fibreComp_eq _ _ (eq_of_heq hh)
+  exact CategoryTheory.Functor.map_eq_of_fibreComp_eq _ _ (eq_of_heq hh)
 
 /-- **Two composites of morphisms of `Coh_{X/Y}` with the same first factor and second factors
 with the same base map are equal when the inverse images of the module comparisons of the second
@@ -162,13 +165,13 @@ theorem comp_eq_of_map_fibre_eq {A₁ A₂ A₃ : CoherentObject D} (δ : Cohere
     CoherentHom.comp δ ⟨b, φ, inferInstance⟩ = CoherentHom.comp δ ⟨b, φ', inferInstance⟩ :=
   coherentHom_eq_of_heq rfl (by
     rw [CoherentHom.comp_fibre, CoherentHom.comp_fibre]
-    exact heq_of_eq (Functor.fibreComp_eq_of_map_eq _ _ h))
+    exact heq_of_eq (CategoryTheory.Functor.fibreComp_eq_of_map_eq _ _ h))
 
 /-! ### Descent of equalities -/
 
 section Descent
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) {I : Type u} [Category.{u} I] [IsCofiltered I]
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {I : Type u} [Category.{u} I] [IsCofiltered I]
   (E : I ⥤ BigAffineFppf B S hS) (c : Cone E)
   (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c))
 
@@ -311,3 +314,4 @@ end Descent
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

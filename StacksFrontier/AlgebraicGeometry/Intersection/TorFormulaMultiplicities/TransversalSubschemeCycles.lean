@@ -54,9 +54,10 @@ local ring of the subscheme at the point over `ξ`.
 * [Stacks Project, Tag 0B08](https://stacks.math.columbia.edu/tag/0B08)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.Chow (fieldChowSituation relativeDimension cycleAssociatedToClosedSubscheme
   cycleAssociatedToClosedSubscheme_apply cycleAssociatedToClosedSubscheme_apply_eq_zero)
 
@@ -445,3 +446,4 @@ end TorFormula
 end AlgebraicGeometry
 
 end
+end Stacks

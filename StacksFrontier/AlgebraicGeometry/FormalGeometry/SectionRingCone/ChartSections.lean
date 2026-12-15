@@ -76,7 +76,7 @@ open Stacks.TensorPowers (natTensorPow)
 open Stacks.GradedSections (powSections mul mulMap sectionRing)
 open Stacks.TwistedSections (twistPow twistSections twistModule actMap twistPowMap)
 open Stacks.AmpleFiniteAvoidance (nvOpen grading)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading integerGrading_natCast)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading integerGrading_natCast)
 open DirectSum
 open scoped Stacks.GradedLocalization
 
@@ -302,11 +302,11 @@ theorem twistSectionRingShift_injective (e : ℕ) : Function.Injective (twistSec
 theorem twistSectionRingShift_mem (e : ℕ) (i : ℤ) (x : twistModule (natTensorPow L e) L)
     (hx : x ∈ Stacks.TwistedSections.moduleGrading (natTensorPow L e) L i) :
     twistSectionRingShiftLinearMap L e x ∈
-      integerGrading (S := sectionRing L) (grading L) (i + (e : ℤ)) := by
+      integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L) (i + (e : ℤ)) := by
   obtain ⟨m⟩ | ⟨k⟩ := i
   · obtain ⟨t, rfl⟩ := Stacks.TwistedSections.mem_moduleGrading_natCast_iff.mp hx
     change twistSectionRingShift L e (DirectSum.of _ m t) ∈
-      integerGrading (S := sectionRing L) (grading L) _
+      integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L) _
     rw [twistSectionRingShift_of, show (Int.ofNat m : ℤ) + (e : ℤ) = ((e + m : ℕ) : ℤ) by
         rw [Int.ofNat_eq_natCast]; push_cast; ring,
       integerGrading_natCast]
@@ -320,7 +320,7 @@ theorem twistSectionRingShift_mem (e : ℕ) (i : ℤ) (x : twistModule (natTenso
 twisted section of degree `n d`; no power of `g` is needed. -/
 theorem twistSectionRingShift_exists_preimage (e : ℕ) {d : ℕ} (g : sectionRing L) (n : ℕ)
     (y : sectionRing L)
-    (hy : y ∈ integerGrading (S := sectionRing L) (grading L) ((e : ℤ) + n • (d : ℤ))) :
+    (hy : y ∈ integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L) ((e : ℤ) + n • (d : ℤ))) :
     ∃ (k : ℕ) (x : twistModule (natTensorPow L e) L),
       x ∈ Stacks.TwistedSections.moduleGrading (natTensorPow L e) L (((n + k) * d : ℕ) : ℤ) ∧
         twistSectionRingShiftLinearMap L e x = g ^ k • y := by
@@ -351,8 +351,8 @@ It is the inverse of the division `Γ_*(X, L, L^{⊗ e})_{(a)} ⟶ Γ(X_a, L^{�
 which is `degreeZeroShiftEquiv` along `twistSectionRingShiftLinearMap`. -/
 def chartSectionsEquiv (e : ℕ) :
     Γ(natTensorPow L e, nvOpen L a) ≃+
-      Stacks.GradedLocalization.gradedPiece (grading L)
-        (integerGrading (S := sectionRing L) (grading L))
+      Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+        (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L))
         (DirectSum.of (powSections L) d a) (e : ℤ) :=
   haveI : (natTensorPow L e).IsQuasicoherent :=
     Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule _
@@ -360,8 +360,8 @@ def chartSectionsEquiv (e : ℕ) :
       le_rfl)
     ⟨Stacks.SectionRingProjQuasicoherent.localDivision_injective L _ hL hd a,
       Stacks.SectionRingProjQuasicoherent.localDivision_surjective L _ hL hd a⟩).symm.trans
-    (degreeZeroShiftEquiv (grading L) (Stacks.TwistedSections.moduleGrading (natTensorPow L e) L)
-      (integerGrading (S := sectionRing L) (grading L)) (twistSectionRingShiftLinearMap L e) (e : ℤ)
+    (degreeZeroShiftEquiv (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading (natTensorPow L e) L)
+      (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (twistSectionRingShiftLinearMap L e) (e : ℤ)
       (Stacks.ExternalGrading.of_mem_summand d a) (twistSectionRingShift_mem L e)
       (twistSectionRingShift_injective L e)
       (twistSectionRingShift_exists_preimage L e _))
@@ -369,12 +369,12 @@ def chartSectionsEquiv (e : ℕ) :
 open Stacks.SectionRingProjQuasicoherent (powMul unitSec localDivision) in
 /-- On a division, the chart comparison is the induced map of localizations. -/
 theorem chartSectionsEquiv_localDivision (e : ℕ)
-    (z : GradedModuleDegreeZeroLocalization (grading L)
+    (z : GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.moduleGrading (natTensorPow L e) L)
       (DirectSum.of (powSections L) d a)) :
     ((chartSectionsEquiv L hL hd a e (localDivision L (natTensorPow L e) a le_rfl z) :
-        Stacks.GradedLocalization.gradedPiece (grading L)
-          (integerGrading (S := sectionRing L) (grading L)) (DirectSum.of (powSections L) d a)
+        Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+          (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (DirectSum.of (powSections L) d a)
           (e : ℤ)) : LocalizedModule.Away (DirectSum.of (powSections L) d a) (sectionRing L)) =
       LocalizedModule.map (Submonoid.powers (DirectSum.of (powSections L) d a))
         (twistSectionRingShiftLinearMap L e)
@@ -402,21 +402,21 @@ theorem chartSectionsEquiv_eq_mk_of_powMul (e n : ℕ) (σ : Γ(natTensorPow L e
     (hσ : (powMul L (natTensorPow L e) a n).app (nvOpen L a) σ =
       unitSec (ρ ≫ eqToHom (natTensorPow_eq_twistPow L e n)) (nvOpen L a)) :
     ((chartSectionsEquiv L hL hd a e σ :
-        Stacks.GradedLocalization.gradedPiece (grading L)
-          (integerGrading (S := sectionRing L) (grading L)) (DirectSum.of (powSections L) d a)
+        Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+          (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (DirectSum.of (powSections L) d a)
           (e : ℤ)) : LocalizedModule.Away (DirectSum.of (powSections L) d a) (sectionRing L)) =
       LocalizedModule.mk (S := Submonoid.powers (DirectSum.of (powSections L) d a))
         (DirectSum.of (powSections L) (e + n * d) ρ)
         ⟨DirectSum.of (powSections L) d a ^ n, n, rfl⟩ := by
   set t : twistSections (natTensorPow L e) L (n * d) := ρ ≫ eqToHom (tpow L e (n * d)).symm
     with ht
-  set z : GradedModuleDegreeZeroLocalization (grading L)
+  set z : GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.moduleGrading (natTensorPow L e) L)
       (DirectSum.of (powSections L) d a) :=
     ⟨LocalizedModule.mk (S := Submonoid.powers (DirectSum.of (powSections L) d a))
       (DirectSum.of (twistSections (natTensorPow L e) L) (n * d) t)
       ⟨DirectSum.of (powSections L) d a ^ n, n, rfl⟩,
-      Stacks.SheafOfModules.mk_mem_degreeZeroLocalization_of_degree (grading L)
+      Stacks.SheafOfModules.mk_mem_degreeZeroLocalization_of_degree (AmpleFiniteAvoidance.grading L)
         (Stacks.TwistedSections.moduleGrading (natTensorPow L e) L)
         (Stacks.ExternalGrading.of_mem_summand d a) n _ ⟨t, rfl⟩⟩ with hz
   have hσz : σ = localDivision L (natTensorPow L e) a le_rfl z := by
@@ -436,8 +436,8 @@ open Stacks.SectionRingProjQuasicoherent (unitSec) in
 /-- **A global section goes to the fraction with denominator one.** -/
 theorem chartSectionsEquiv_unitSec (e : ℕ) (ρ : powSections L e) :
     ((chartSectionsEquiv L hL hd a e (unitSec ρ (nvOpen L a)) :
-        Stacks.GradedLocalization.gradedPiece (grading L)
-          (integerGrading (S := sectionRing L) (grading L)) (DirectSum.of (powSections L) d a)
+        Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+          (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (DirectSum.of (powSections L) d a)
           (e : ℤ)) : LocalizedModule.Away (DirectSum.of (powSections L) d a) (sectionRing L)) =
       LocalizedModule.mk (S := Submonoid.powers (DirectSum.of (powSections L) d a))
         (DirectSum.of (powSections L) e ρ) 1 := by
@@ -457,12 +457,12 @@ theorem exists_eq_localDivision_mk (e : ℕ) (σ : Γ(natTensorPow L e, nvOpen L
         ⟨LocalizedModule.mk (S := Submonoid.powers (DirectSum.of (powSections L) d a))
           (DirectSum.of (twistSections (natTensorPow L e) L) (n * d) t)
           ⟨DirectSum.of (powSections L) d a ^ n, n, rfl⟩,
-          Stacks.SheafOfModules.mk_mem_degreeZeroLocalization_of_degree (grading L)
+          Stacks.SheafOfModules.mk_mem_degreeZeroLocalization_of_degree (AmpleFiniteAvoidance.grading L)
             (Stacks.TwistedSections.moduleGrading (natTensorPow L e) L)
             (Stacks.ExternalGrading.of_mem_summand d a) n _ ⟨t, rfl⟩⟩ := by
   obtain ⟨z, rfl⟩ := Stacks.SectionRingProjQuasicoherent.localDivision_surjective L _ hL hd a σ
   obtain ⟨n, x, hx, hz⟩ :=
-    Stacks.SheafOfModules.degreeZeroLocalization_exists_fraction_of_degree (grading L)
+    Stacks.SheafOfModules.degreeZeroLocalization_exists_fraction_of_degree (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.moduleGrading (natTensorPow L e) L)
       (Stacks.ExternalGrading.of_mem_summand d a) z
   obtain ⟨t, rfl⟩ := Stacks.TwistedSections.mem_moduleGrading_natCast_iff.mp hx
@@ -476,11 +476,11 @@ theorem chartSectionsEquiv_localDivision_mk (e n : ℕ)
         ⟨LocalizedModule.mk (S := Submonoid.powers (DirectSum.of (powSections L) d a))
           (DirectSum.of (twistSections (natTensorPow L e) L) (n * d) t)
           ⟨DirectSum.of (powSections L) d a ^ n, n, rfl⟩,
-          Stacks.SheafOfModules.mk_mem_degreeZeroLocalization_of_degree (grading L)
+          Stacks.SheafOfModules.mk_mem_degreeZeroLocalization_of_degree (AmpleFiniteAvoidance.grading L)
             (Stacks.TwistedSections.moduleGrading (natTensorPow L e) L)
             (Stacks.ExternalGrading.of_mem_summand d a) n _ ⟨t, rfl⟩⟩) :
-        Stacks.GradedLocalization.gradedPiece (grading L)
-          (integerGrading (S := sectionRing L) (grading L)) (DirectSum.of (powSections L) d a)
+        Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+          (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (DirectSum.of (powSections L) d a)
           (e : ℤ)) : LocalizedModule.Away (DirectSum.of (powSections L) d a) (sectionRing L)) =
       LocalizedModule.mk (S := Submonoid.powers (DirectSum.of (powSections L) d a))
         (twistSectionRingShift L e (DirectSum.of (twistSections (natTensorPow L e) L) (n * d) t))
@@ -511,14 +511,14 @@ theorem chartSectionsEquiv_restrict {d' j : ℕ} (hd' : 0 < d') (q : powSections
     (i : nvOpen L q ⟶ nvOpen L a) (e : ℕ) (σ : Γ(natTensorPow L e, nvOpen L a)) (m : ℕ)
     (y : sectionRing L)
     (hσ : ((chartSectionsEquiv L hL hd a e σ :
-        Stacks.GradedLocalization.gradedPiece (grading L)
-          (integerGrading (S := sectionRing L) (grading L)) (DirectSum.of (powSections L) d a)
+        Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+          (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (DirectSum.of (powSections L) d a)
           (e : ℤ)) : LocalizedModule.Away (DirectSum.of (powSections L) d a) (sectionRing L)) =
       LocalizedModule.mk (S := Submonoid.powers (DirectSum.of (powSections L) d a)) y
         ⟨DirectSum.of (powSections L) d a ^ m, m, rfl⟩) :
     ((chartSectionsEquiv L hL hd' q e ((natTensorPow L e).presheaf.map i.op σ) :
-        Stacks.GradedLocalization.gradedPiece (grading L)
-          (integerGrading (S := sectionRing L) (grading L)) (DirectSum.of (powSections L) d' q)
+        Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+          (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (DirectSum.of (powSections L) d' q)
           (e : ℤ)) : LocalizedModule.Away (DirectSum.of (powSections L) d' q) (sectionRing L)) =
       LocalizedModule.mk (S := Submonoid.powers (DirectSum.of (powSections L) d' q))
         (DirectSum.of (powSections L) j c ^ m * y)
@@ -534,14 +534,14 @@ theorem chartSectionsEquiv_restrict {d' j : ℕ} (hd' : 0 < d') (q : powSections
       Stacks.TwistedSections.moduleGrading (natTensorPow L e) L ((n * d' : ℕ) : ℤ) :=
     ⟨Stacks.TwistedSections.twistCongr hN (Stacks.TwistedSections.gsmul c' t), by
       rw [Stacks.SectionRingProjQuasicoherent.of_twistCongr, Stacks.TwistedSections.of_smul_of]⟩
-  set z' : GradedModuleDegreeZeroLocalization (grading L)
+  set z' : GradedModuleDegreeZeroLocalization (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.moduleGrading (natTensorPow L e) L)
       (DirectSum.of (powSections L) d' q) :=
     ⟨LocalizedModule.mk (S := Submonoid.powers (DirectSum.of (powSections L) d' q))
       (DirectSum.of (powSections L) (j * n) c' •
         DirectSum.of (twistSections (natTensorPow L e) L) (n * d) t)
       ⟨DirectSum.of (powSections L) d' q ^ n, n, rfl⟩,
-      Stacks.SheafOfModules.mk_mem_degreeZeroLocalization_of_degree (grading L)
+      Stacks.SheafOfModules.mk_mem_degreeZeroLocalization_of_degree (AmpleFiniteAvoidance.grading L)
         (Stacks.TwistedSections.moduleGrading (natTensorPow L e) L)
         (Stacks.ExternalGrading.of_mem_summand d' q) n _ hmem⟩ with hz'
   rw [← Stacks.SectionRingProjQuasicoherent.localDivision_change L (natTensorPow L e) a q c'
@@ -557,16 +557,16 @@ theorem chartSectionsEquiv_restrict {d' j : ℕ} (hd' : 0 < d') (q : powSections
 
 /-- **The chart comparison is semilinear over the chart ring map.** -/
 theorem chartSectionsEquiv_chartRingMap_smul (e : ℕ)
-    (y : HomogeneousLocalization.Away (grading L) (DirectSum.of (powSections L) d a))
+    (y : HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a))
     (σ : Γ(natTensorPow L e, nvOpen L a)) :
     ((chartSectionsEquiv L hL hd a e
         (Stacks.SectionRingChartMap.chartRingMap L a le_rfl y • σ) :
-        Stacks.GradedLocalization.gradedPiece (grading L)
-          (integerGrading (S := sectionRing L) (grading L)) (DirectSum.of (powSections L) d a)
+        Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+          (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (DirectSum.of (powSections L) d a)
           (e : ℤ)) : LocalizedModule.Away (DirectSum.of (powSections L) d a) (sectionRing L)) =
       y.val • ((chartSectionsEquiv L hL hd a e σ :
-        Stacks.GradedLocalization.gradedPiece (grading L)
-          (integerGrading (S := sectionRing L) (grading L)) (DirectSum.of (powSections L) d a)
+        Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+          (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (DirectSum.of (powSections L) d a)
           (e : ℤ)) : LocalizedModule.Away (DirectSum.of (powSections L) d a) (sectionRing L)) := by
   obtain ⟨z, rfl⟩ := Stacks.SectionRingProjQuasicoherent.localDivision_surjective L _ hL hd a σ
   rw [← Stacks.SectionRingProjQuasicoherent.localDivision_smul, chartSectionsEquiv_localDivision,
@@ -575,26 +575,26 @@ theorem chartSectionsEquiv_chartRingMap_smul (e : ℕ)
 
 /-- **The ring of functions on `X_a` is the degree-zero localization** (Stacks 01PW for `𝒪_X`). -/
 def chartFunctionsEquiv :
-    HomogeneousLocalization.Away (grading L) (DirectSum.of (powSections L) d a) ≃+*
+    HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a) ≃+*
       Γ(X, nvOpen L a) :=
   RingEquiv.ofBijective (Stacks.SectionRingChartMap.chartRingMap L a le_rfl)
     (Stacks.SectionRingChartBijective.chartRingMap_bijective L hL hd a)
 
 /-- The value of `chartFunctionsEquiv` is the chart ring map. -/
 theorem chartFunctionsEquiv_apply
-    (y : HomogeneousLocalization.Away (grading L) (DirectSum.of (powSections L) d a)) :
+    (y : HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a)) :
     chartFunctionsEquiv L hL hd a y = Stacks.SectionRingChartMap.chartRingMap L a le_rfl y := rfl
 
 /-- **The chart comparison is linear over the functions on `X_a`.** -/
 theorem chartSectionsEquiv_smul (e : ℕ) (r : Γ(X, nvOpen L a))
     (σ : Γ(natTensorPow L e, nvOpen L a)) :
     ((chartSectionsEquiv L hL hd a e (r • σ) :
-        Stacks.GradedLocalization.gradedPiece (grading L)
-          (integerGrading (S := sectionRing L) (grading L)) (DirectSum.of (powSections L) d a)
+        Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+          (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (DirectSum.of (powSections L) d a)
           (e : ℤ)) : LocalizedModule.Away (DirectSum.of (powSections L) d a) (sectionRing L)) =
       ((chartFunctionsEquiv L hL hd a).symm r).val • ((chartSectionsEquiv L hL hd a e σ :
-        Stacks.GradedLocalization.gradedPiece (grading L)
-          (integerGrading (S := sectionRing L) (grading L)) (DirectSum.of (powSections L) d a)
+        Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+          (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (DirectSum.of (powSections L) d a)
           (e : ℤ)) : LocalizedModule.Away (DirectSum.of (powSections L) d a) (sectionRing L)) := by
   conv_lhs => rw [← (chartFunctionsEquiv L hL hd a).apply_symm_apply r]
   exact chartSectionsEquiv_chartRingMap_smul L hL hd a e _ σ
@@ -638,13 +638,13 @@ theorem twistSectionRingShift_twistModuleHom_mulMap {k : ℕ} (b : powSections L
 theorem chartSectionsEquiv_mulMap {k : ℕ} (b : powSections L k) (e : ℕ)
     (σ : Γ(natTensorPow L e, nvOpen L a)) :
     ((chartSectionsEquiv L hL hd a (k + e) ((mulMap b e).app (nvOpen L a) σ) :
-        Stacks.GradedLocalization.gradedPiece (grading L)
-          (integerGrading (S := sectionRing L) (grading L)) (DirectSum.of (powSections L) d a)
+        Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+          (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (DirectSum.of (powSections L) d a)
           ((k + e : ℕ) : ℤ)) :
         LocalizedModule.Away (DirectSum.of (powSections L) d a) (sectionRing L)) =
       DirectSum.of (powSections L) k b • ((chartSectionsEquiv L hL hd a e σ :
-        Stacks.GradedLocalization.gradedPiece (grading L)
-          (integerGrading (S := sectionRing L) (grading L)) (DirectSum.of (powSections L) d a)
+        Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
+          (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (DirectSum.of (powSections L) d a)
           (e : ℤ)) : LocalizedModule.Away (DirectSum.of (powSections L) d a) (sectionRing L)) := by
   obtain ⟨n, t, rfl⟩ := exists_eq_localDivision_mk L hL hd a e σ
   set t' := Stacks.TwistedSections.twistSectionsMap (L := L) (mulMap b e) (n * d) t
@@ -652,7 +652,7 @@ theorem chartSectionsEquiv_mulMap {k : ℕ} (b : powSections L k) (e : ℕ)
     ⟨LocalizedModule.mk (S := Submonoid.powers (DirectSum.of (powSections L) d a))
       (DirectSum.of (twistSections (natTensorPow L (k + e)) L) (n * d) t')
       ⟨DirectSum.of (powSections L) d a ^ n, n, rfl⟩,
-      Stacks.SheafOfModules.mk_mem_degreeZeroLocalization_of_degree (grading L)
+      Stacks.SheafOfModules.mk_mem_degreeZeroLocalization_of_degree (AmpleFiniteAvoidance.grading L)
         (Stacks.TwistedSections.moduleGrading (natTensorPow L (k + e)) L)
         (Stacks.ExternalGrading.of_mem_summand d a) n _ ⟨t', rfl⟩⟩ (by
       change _ = LocalizedModule.map _ _ (LocalizedModule.mk _ _)

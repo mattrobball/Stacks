@@ -30,15 +30,17 @@ then `𝓕` is finite locally free.
 * [Stacks Project, Tag 060X](https://stacks.math.columbia.edu/tag/060X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `X` be an algebraic space over `S`, let `𝓕` be a quasi-coherent `𝒪_X`-module and let
 `{f i : X i ⟶ X}` be an fpqc covering of `X` such that every pullback `(f i)^*𝓕` is finite locally
@@ -47,7 +49,7 @@ free. Then `𝓕` is finite locally free. -/
 theorem isFiniteLocallyFreeOnSite_of_pullback_isFpqcCovering_of_isQuasicoherentOnSite
     {I : Type v} {X : AlgebraicSpaces B S hS} {Xi : I → AlgebraicSpaces B S hS}
     (f : ∀ i, Xi i ⟶ X) (hf : IsFpqcCovering B S hS fun i ↦ (f i).hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hFlf : ∀ i, SheafOfModules.IsFiniteLocallyFreeOnSite
       ((modulePullback B S hS (f i)).obj F)) :
     SheafOfModules.IsFiniteLocallyFreeOnSite F := by
@@ -63,7 +65,7 @@ theorem isFiniteLocallyFreeOnSite_of_pullback_isFpqcCovering_of_isQuasicoherentO
   have : SheafOfModules.IsQuasicoherent (chartSchemeModule B S hS X F hF A) :=
     isQuasicoherent_chartSchemeModule B S hS X F hF A
   have : SheafOfModules.IsQuasicoherent
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
         (chartSchemeModule B S hS X F hF A)) :=
     Stacks.SheafOfModules.schemePullback_isQuasicoherent _ _
   have hA : SheafOfModules.IsFiniteLocallyFreeOnSite
@@ -82,7 +84,7 @@ theorem isFiniteLocallyFreeOnSite_of_pullback_isFpqcCovering_of_isQuasicoherentO
       ((modulePullbackCompIso B S hS abar (f i)).app F) hA
   have eF : (representedSmallEtaleModuleEquivalence B S hS
         ((SmallEtale.toOver B S hS X.obj).obj A)).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           (chartScheme A) ((SmallEtale.toOver B S hS X.obj).obj A).left.property).obj
           (chartSchemeModule B S hS X F hF A)) ≅
       (modulePullback B S hS (chartToSpace B S hS X A)).obj F :=
@@ -106,3 +108,4 @@ theorem isFiniteLocallyFreeOnSite_of_pullback_isFpqcCovering_of_isQuasicoherentO
 end AlgebraicGeometry.Space
 
 end
+end Stacks

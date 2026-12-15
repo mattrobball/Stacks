@@ -38,13 +38,15 @@ In the namespace `AlgebraicGeometry.Scheme.ZariskiRiemann`:
   quasi-excellents, Exposé XVIII-A (L. Illusie), last remark of §2, Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Stacks.StrictHenselization Stacks.StrictHenselization.DirectLimit
+open _root_.CategoryTheory _root_.IsLocalRing Stacks.StrictHenselization Stacks.StrictHenselization.DirectLimit
 
 universe u v
 
 namespace AlgebraicGeometry.Scheme.ZariskiRiemann
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 variable {B : Type u} [CommRing B] [IsDomain B] (V : ValuationSubring (FractionRing B))
   (hV : ∀ b : B, algebraMap B (FractionRing B) b ∈ V)
@@ -125,3 +127,4 @@ theorem exists_isStrictHenselization_directLimit_centerRanges (κ : Type v) [Fie
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

@@ -27,15 +27,17 @@ is finite dimensional by Artin's Axioms, Lemma 07X1".
   point of an algebraic space locally of finite presentation over `S`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The scheme of an étale chart of an algebraic space locally of finite presentation over `S`
 is locally of finite presentation over `S`.** The chart and the terminal object of the site form
@@ -45,7 +47,7 @@ theorem locallyOfFinitePresentation_of_etale_chart {F : (BigFppfOver B S hS)ᵒ�
     (hlfp : IsLocallyOfFinitePresentation B S hS (terminal.from F))
     (T : BigFppfOver B S hS) (a : yoneda.obj T ⟶ F)
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map T.hom) := by
   set O : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS)) with hO
@@ -55,7 +57,7 @@ theorem locallyOfFinitePresentation_of_etale_chart {F : (BigFppfOver B S hS)ᵒ�
   set e : yoneda.obj O ≅ ⊤_ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
     hterm.uniqueUpToIso terminalIsTerminal with he
   have hb : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf e.hom := by
     simpa using MorphismProperty.RespectsIso.postcomp (MorphismProperty.presheaf _) e.hom
       (yoneda.map (𝟙 O)) ((presheaf_yoneda_map_etale_iff B S hS (𝟙 O)).2 (by
@@ -70,7 +72,7 @@ theorem locallyOfFiniteType_of_etale_chart {F : (BigFppfOver B S hS)ᵒᵖ ⥤ T
     (hlfp : IsLocallyOfFinitePresentation B S hS (terminal.from F))
     (T : BigFppfOver B S hS) (a : yoneda.obj T ⟶ F)
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map T.hom) := by
   have := locallyOfFinitePresentation_of_etale_chart B S hS hlfp T a ha
@@ -80,7 +82,7 @@ end AlgebraicGeometry.Space
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
@@ -137,3 +139,4 @@ theorem isFiniteDimensionalDeformationCategory_algebraicSpaceStack [IsLocallyNoe
 end Deformation.Artin
 
 end
+end Stacks

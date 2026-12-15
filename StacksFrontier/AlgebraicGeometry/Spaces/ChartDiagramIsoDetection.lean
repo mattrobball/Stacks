@@ -20,15 +20,17 @@ locally bijective.
   isomorphism.**
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **A morphism of `𝒪_X`-modules which is bijective on the sections over the source chart of
@@ -39,8 +41,8 @@ injective and locally surjective. -/
 theorem isIso_of_bijective_affineChartDiagram (g : X ⟶ Y)
     {M N : Modules.{u, u} B S hS X.obj X.property} (φ : M ⟶ N)
     (h : ∀ d : ChartDiagram B S hS X.obj Y.obj g.hom,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
-      IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
         Function.Bijective (φ.val.app (op d.U)).hom) :
     IsIso φ := by
   have hcov := generate_affineChartDiagram_mem_topology B S hS g (fun _ => True)
@@ -73,3 +75,4 @@ theorem isIso_of_bijective_affineChartDiagram (g : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

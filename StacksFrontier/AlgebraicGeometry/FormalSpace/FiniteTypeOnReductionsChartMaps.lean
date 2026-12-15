@@ -59,15 +59,17 @@ formal algebraic spaces.
 * [Stacks Project, Tag 0GC7](https://stacks.math.columbia.edu/tag/0GC7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Reductions and isomorphisms -/
 
@@ -77,7 +79,7 @@ theorem IsReduction.comp_iso {X X' Xred : FppfSheaf B S hS} {i : Xred ⟶ X}
     (h : IsReduction B S hS X Xred i) (e : X ≅ X') :
     IsReduction B S hS X' Xred (i ≫ e.hom) := by
   have _ : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have : IsIso e.hom.hom :=
@@ -103,7 +105,7 @@ theorem IsLocallyOfFiniteTypeOnReductions.iso_comp_comp {U U' V V' : FppfSheaf B
 
 /-- The every-étale-chart condition is unchanged by composing with isomorphisms of presheaves
 on both sides. -/
-private theorem holdsOnEveryEtaleChartULift_comp_iso (P : MorphismProperty Scheme.{u})
+private theorem holdsOnEveryEtaleChartULift_comp_iso (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G K L : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (e : F ⟶ G) [IsIso e] (f : G ⟶ K)
     (e' : K ⟶ L) [IsIso e'] (hf : Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS P f) :
     Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS P (e ≫ f ≫ e') :=
@@ -116,9 +118,9 @@ site the sheafified Yoneda image of an object is its universe-lifted Yoneda pres
 theorem isLocallyOfFiniteTypeULift_sheafifiedYoneda_map_iff {V U : BigFppfOver B S hS}
     (k : V ⟶ U) :
     Space.IsLocallyOfFiniteTypeULift.{u + 1} B S hS
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k).hom ↔
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k) := by
-  have hnat : ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k).hom =
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k).hom ↔
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k) := by
+  have hnat : ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k).hom =
       (sheafifiedYonedaObjIso B S hS V).inv ≫ (uliftYoneda.{u + 1}).map k ≫
         (sheafifiedYonedaObjIso B S hS U).hom := by
     rw [sheafifiedYonedaObjIso_naturality, Iso.inv_hom_id_assoc]
@@ -167,7 +169,7 @@ theorem isLocallyOfFiniteTypeOnReductions_formalSpectrumMap_iff
     (QuotientSystem.hasLargeSite_of_isCountablyGenerated B S hS E hR hcR)
   have hspec := formalSpectrumMap_spec hA g _ _ hle
   have hk : Space.IsLocallyOfFiniteTypeULift.{u + 1} B S hS
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map (g.stageMap _ _ hle))).hom ↔
       Rig.IsFiniteTypeOnReductions g.toRingHom g.continuous :=
     (isLocallyOfFiniteTypeULift_sheafifiedYoneda_map_iff B S hS _).trans
@@ -185,7 +187,7 @@ theorem isLocallyOfFiniteTypeOnReductions_formalSpectrumMap_iff
     (congrArg (fun m ↦ inv σ ≫ m) hσ.symm).trans (IsIso.inv_hom_id_assoc σ iU)
   obtain ⟨_, _, huniq⟩ := hV.universal Ured hU.algebraic hU.reduced
     (iU ≫ formalSpectrumMap hA g)
-  have htred' : tred = inv σ ≫ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  have htred' : tred = inv σ ≫ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
       ((BigAffineFppf.inclusion B S hS).map (g.stageMap _ _ hle)) ≫ τ := by
     refine (huniq tred htred).trans (huniq _ ?_).symm
     change (inv σ ≫ _ ≫ τ) ≫ iV = iU ≫ formalSpectrumMap hA g
@@ -301,3 +303,4 @@ theorem hasPropertyOnEveryAffineEtaleDiagram_of_isLocallyOfFiniteTypeOnReduction
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

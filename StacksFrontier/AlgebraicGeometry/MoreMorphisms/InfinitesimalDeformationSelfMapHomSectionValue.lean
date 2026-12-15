@@ -68,7 +68,7 @@ first-order deformation, `Deformation.Examples.conormalSelfMap_eq_smul` gives th
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

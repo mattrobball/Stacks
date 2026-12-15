@@ -4,6 +4,7 @@ public import StacksFrontier.AlgebraicGeometry.ResolutionsAndBounds.BiproductQua
 public import StacksFrontier.Topology.Sheaves.RingedSpace.ModuleFunctors
 import StacksCore.Tactic.EgaSgaAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -81,3 +82,4 @@ theorem directSum_isQuasicoherent
   AlgebraicGeometry.directSum_isQuasicoherent _ M N
 
 end
+end Stacks

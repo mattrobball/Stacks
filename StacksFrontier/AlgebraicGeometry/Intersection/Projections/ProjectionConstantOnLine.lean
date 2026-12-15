@@ -44,9 +44,10 @@ through the equations of the line rather than through a coordinate description o
 * [Stacks Project, Tag 0B1R](https://stacks.math.columbia.edu/tag/0B1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry TopologicalSpace
+open _root_.AlgebraicGeometry _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -137,3 +138,4 @@ public theorem projectionCone_eq_iUnion_lines_diff [IsAlgClosed k] [Module.Finit
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

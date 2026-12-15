@@ -35,49 +35,52 @@ corresponding projection.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism `f : X' ⟶ X` to an integral scheme is a **modification** if `X'` is
 integral and `f` is birational and proper. -/
 @[stacks 0AAZ]
-public abbrev IsModification {X X' : Scheme.{u}} [IsIntegral X] (f : X' ⟶ X) : Prop :=
-  IsBirational f ∧ IsProper f ∧ IsIntegral X'
+public abbrev IsModification {X X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (f : X' ⟶ X) : Prop :=
+  IsBirational f ∧ AlgebraicGeometry.IsProper f ∧ AlgebraicGeometry.IsIntegral X'
 
 /-- The defining characterization of a modification. -/
-public theorem isModification_iff {X X' : Scheme.{u}} [IsIntegral X] (f : X' ⟶ X) :
-    IsModification f ↔ IsBirational f ∧ IsProper f ∧ IsIntegral X' :=
+public theorem isModification_iff {X X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (f : X' ⟶ X) :
+    IsModification f ↔ IsBirational f ∧ AlgebraicGeometry.IsProper f ∧ AlgebraicGeometry.IsIntegral X' :=
   Iff.rfl
 
 namespace IsModification
 
 /-- A modification is birational. -/
-public theorem isBirational {X X' : Scheme.{u}} [IsIntegral X] {f : X' ⟶ X}
+public theorem isBirational {X X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {f : X' ⟶ X}
     (hf : IsModification f) : IsBirational f := hf.1
 
 /-- A modification is proper. -/
-public theorem isProper {X X' : Scheme.{u}} [IsIntegral X] {f : X' ⟶ X}
-    (hf : IsModification f) : IsProper f := hf.2.1
+public theorem isProper {X X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {f : X' ⟶ X}
+    (hf : IsModification f) : AlgebraicGeometry.IsProper f := hf.2.1
 
 /-- The source of a modification is integral. -/
-public theorem source_isIntegral {X X' : Scheme.{u}} [IsIntegral X] {f : X' ⟶ X}
-    (hf : IsModification f) : IsIntegral X' := hf.2.2
+public theorem source_isIntegral {X X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {f : X' ⟶ X}
+    (hf : IsModification f) : AlgebraicGeometry.IsIntegral X' := hf.2.2
 
 end IsModification
 
 /-- A proper birational morphism from an integral scheme to an integral scheme is a
 modification. -/
-public theorem isModification_of {X X' : Scheme.{u}} [IsIntegral X] (f : X' ⟶ X)
-    (hbir : IsBirational f) (hproper : IsProper f) (hX' : IsIntegral X') :
+public theorem isModification_of {X X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (f : X' ⟶ X)
+    (hbir : IsBirational f) (hproper : AlgebraicGeometry.IsProper f) (hX' : AlgebraicGeometry.IsIntegral X') :
     IsModification f :=
   ⟨hbir, hproper, hX'⟩
 
 /-- The identity of an integral scheme is a modification: it is proper, and birational because
 it is the identity on generic points and on every stalk. -/
-public theorem isModification_id (X : Scheme.{u}) [IsIntegral X] :
+public theorem isModification_id (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     IsModification (CategoryTheory.CategoryStruct.id X) :=
   ⟨⟨by simpa using Set.bijOn_id (genericPoints X), fun _ _ => inferInstance⟩,
     inferInstance, inferInstance⟩
 
 end AlgebraicGeometry
+end Stacks

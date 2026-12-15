@@ -84,7 +84,7 @@ abelian sheaves. -/
 theorem isIso_smallEtaleBaseChangeAb_of_flat (h0EYS : FlatReducedFibresBaseChange.{u})
     {X S Y T : Scheme.{u}} (f : X ⟶ S) (h : Y ⟶ X) (e : Y ⟶ T) (g : T ⟶ S)
     (sq : IsPullback h e f g) [Flat f] [LocallyOfFinitePresentation f]
-    [GeometricallyReduced f] : IsIso (smallEtaleBaseChangeAb f g h e sq.w) :=
+    [AlgebraicGeometry.GeometricallyReduced f] : IsIso (smallEtaleBaseChangeAb f g h e sq.w) :=
   isIso_smallEtaleBaseChangeAb_of_isIso_etaleAbelianBaseChange f g h e sq.w
     (isIso_etaleAbelianBaseChange_of_isIso_smallEtaleSetBaseChange g f e h sq.w.symm
       (h0EYS f h e g sq))
@@ -102,7 +102,7 @@ sheaves of sets. -/
 theorem isIso_higherBaseChangeMapAb_zero_of_flat (h0EYS : FlatReducedFibresBaseChange.{u})
     {X S Y T : Scheme.{u}} (f : X ⟶ S) (h : Y ⟶ X) (e : Y ⟶ T) (g : T ⟶ S)
     (sq : IsPullback h e f g) [Flat f] [LocallyOfFinitePresentation f]
-    [GeometricallyReduced f] (F : Sheaf (smallEtaleTopology T) Ab.{u + 1}) :
+    [AlgebraicGeometry.GeometricallyReduced f] (F : Sheaf (smallEtaleTopology T) Ab.{u + 1}) :
     IsIso ((higherBaseChangeMapAb f g h e sq.w 0).app F) :=
   have := isIso_smallEtaleBaseChangeAb_of_flat h0EYS f h e g sq
   isIso_higherBaseChangeMapAb_zero_of_isIso f g h e sq.w F inferInstance

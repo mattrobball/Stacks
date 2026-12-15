@@ -122,16 +122,16 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
   (L : X.Modules)
   [hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   (s : Γ(L, ⊤)) {X' : Scheme.{u}} (g : X' ⟶ X) [LocallyOfFiniteType g]
-  (t : Γ(Scheme.unitModule X', ⊤))
+  (t : Γ(AlgebraicGeometry.Scheme.unitModule X', ⊤))
 
 include hL in
 /-- The morphism `Z(t) ⟶ Z(s)` of a square whose two divisors are presented as ideal sheaves
 `B` and `D₀` equal to `Z(t)` and `Z(s)`: the given `q : B ⟶ D₀` read through the inclusions of
 equal ideal sheaves. -/
 def presentationMap {D₀ : X.IdealSheafData} (hD₀ : Stacks.Divisors.zeroScheme X L s = D₀)
-    {B : X'.IdealSheafData} (hB : Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') t = B)
+    {B : X'.IdealSheafData} (hB : Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') t = B)
     (q : B.subscheme ⟶ D₀.subscheme) :
-    (Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') t).subscheme ⟶
+    (Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') t).subscheme ⟶
       (Stacks.Divisors.zeroScheme X L s).subscheme :=
   Scheme.IdealSheafData.inclusion hB.ge ≫ q ≫ Scheme.IdealSheafData.inclusion hD₀.le
 
@@ -140,9 +140,9 @@ include hL in
 /-- `presentationMap` lies over the given square. -/
 theorem presentationMap_comm {D₀ : X.IdealSheafData}
     (hD₀ : Stacks.Divisors.zeroScheme X L s = D₀) {B : X'.IdealSheafData}
-    (hB : Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') t = B)
+    (hB : Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') t = B)
     (q : B.subscheme ⟶ D₀.subscheme) (hcomm : B.subschemeι ≫ g = q ≫ D₀.subschemeι) :
-    (Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') t).subschemeι ≫ g =
+    (Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') t).subschemeι ≫ g =
       presentationMap L s t hD₀ hB q ≫ (Stacks.Divisors.zeroScheme X L s).subschemeι := by
   rw [presentationMap, Category.assoc, Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι,
     ← hcomm, ← Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι]
@@ -152,15 +152,15 @@ include hL in
 /-- The structure morphisms of the two divisors of `presentationMap` agree. -/
 theorem presentationMap_base {D₀ : X.IdealSheafData}
     (hD₀ : Stacks.Divisors.zeroScheme X L s = D₀) {B : X'.IdealSheafData}
-    (hB : Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') t = B)
+    (hB : Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') t = B)
     (q : B.subscheme ⟶ D₀.subscheme) (hcomm : B.subschemeι ≫ g = q ≫ D₀.subschemeι) :
     presentationMap L s t hD₀ hB q ≫ (Stacks.Divisors.zeroScheme X L s).subschemeι ≫ sX =
-      (Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') t).subschemeι ≫ g ≫ sX := by
+      (Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') t).subschemeι ≫ g ≫ sX := by
   rw [← Category.assoc, ← presentationMap_comm L s g t hD₀ hB q hcomm, Category.assoc]
 
 /-- `presentationMap` for the identity presentations is the given morphism. -/
 private theorem presentationMap_rfl
-    (q : (Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') t).subscheme ⟶
+    (q : (Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') t).subscheme ⟶
       (Stacks.Divisors.zeroScheme X L s).subscheme) :
     presentationMap L s t rfl rfl q = q := by
   simp only [presentationMap, Scheme.IdealSheafData.inclusion_id, Category.id_comp,
@@ -170,7 +170,7 @@ include hL in
 /-- `presentationMap` is locally of finite type when `q` is. -/
 theorem locallyOfFiniteType_presentationMap {D₀ : X.IdealSheafData}
     (hD₀ : Stacks.Divisors.zeroScheme X L s = D₀) {B : X'.IdealSheafData}
-    (hB : Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') t = B)
+    (hB : Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') t = B)
     (q : B.subscheme ⟶ D₀.subscheme) (hq : LocallyOfFiniteType q) :
     LocallyOfFiniteType (presentationMap L s t hD₀ hB q) := by
   subst hD₀ hB
@@ -181,7 +181,7 @@ include hL in
 /-- `presentationMap` is quasi-compact when `q` is. -/
 theorem quasiCompact_presentationMap {D₀ : X.IdealSheafData}
     (hD₀ : Stacks.Divisors.zeroScheme X L s = D₀) {B : X'.IdealSheafData}
-    (hB : Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') t = B)
+    (hB : Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') t = B)
     (q : B.subscheme ⟶ D₀.subscheme) (hq : QuasiCompact q) :
     QuasiCompact (presentationMap L s t hD₀ hB q) := by
   subst hD₀ hB
@@ -192,7 +192,7 @@ include hL in
 /-- `presentationMap` is flat when `q` is. -/
 theorem flat_presentationMap {D₀ : X.IdealSheafData}
     (hD₀ : Stacks.Divisors.zeroScheme X L s = D₀) {B : X'.IdealSheafData}
-    (hB : Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') t = B)
+    (hB : Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') t = B)
     (q : B.subscheme ⟶ D₀.subscheme) (hq : AlgebraicGeometry.Flat q) :
     AlgebraicGeometry.Flat (presentationMap L s t hD₀ hB q) := by
   subst hD₀ hB
@@ -203,7 +203,7 @@ include hL in
 /-- `presentationMap` has relative dimension `1` when `q` does. -/
 theorem relativeDimension_presentationMap {D₀ : X.IdealSheafData}
     (hD₀ : Stacks.Divisors.zeroScheme X L s = D₀) {B : X'.IdealSheafData}
-    (hB : Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') t = B)
+    (hB : Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') t = B)
     (q : B.subscheme ⟶ D₀.subscheme) (hqft : LocallyOfFiniteType q)
     (hqdim : letI : LocallyOfFiniteType q := hqft; AlgebraicGeometry.RelativeDimension q 1) :
     letI : LocallyOfFiniteType (presentationMap L s t hD₀ hB q) :=
@@ -218,7 +218,7 @@ include hL in
 `q` and the identification of each of the Gysin maps involved with the canonical one. -/
 theorem presentationMap_clauses {D₀ : X.IdealSheafData}
     (hD₀ : Stacks.Divisors.zeroScheme X L s = D₀) {B : X'.IdealSheafData}
-    (hB : Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') t = B)
+    (hB : Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') t = B)
     (q : B.subscheme ⟶ D₀.subscheme) [AlgebraicGeometry.Flat g]
     (hgdim : AlgebraicGeometry.RelativeDimension g 1)
     [hq₁ : LocallyOfFiniteType q] [hq₂ : AlgebraicGeometry.Flat q]
@@ -231,7 +231,7 @@ theorem presentationMap_clauses {D₀ : X.IdealSheafData}
     (gBr : ∀ k : ℤ,
       chowGroup C (g ≫ sX) (k + 1) →+ chowGroup C (B.subschemeι ≫ g ≫ sX) k)
     (hgBr : ∀ k : ℤ,
-      HEq (gBr k) (gysinChowOfInvertible C (g ≫ sX) k (Scheme.unitModule X') t))
+      HEq (gBr k) (gysinChowOfInvertible C (g ≫ sX) k (AlgebraicGeometry.Scheme.unitModule X') t))
     (hgysin : ∀ (k : ℤ) (α : chowGroup C sX (k + 1)),
       gBr (k + 1) (flatPullbackChowOfRelativeDimension C (g ≫ sX) sX g rfl 1 hgdim (k + 1) α) =
         flatPullbackChowOfRelativeDimension C (B.subschemeι ≫ g ≫ sX) (D₀.subschemeι ≫ sX) q
@@ -240,16 +240,16 @@ theorem presentationMap_clauses {D₀ : X.IdealSheafData}
     [hp₂ : AlgebraicGeometry.Flat (presentationMap L s t hD₀ hB q)]
     (hpdim : AlgebraicGeometry.RelativeDimension (presentationMap L s t hD₀ hB q) 1)
     (hpbase : presentationMap L s t hD₀ hB q ≫ (Stacks.Divisors.zeroScheme X L s).subschemeι ≫ sX =
-      (Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') t).subschemeι ≫ g ≫ sX) :
+      (Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') t).subschemeι ≫ g ≫ sX) :
     (∀ k : ℤ, Function.Injective (flatPullbackChowOfRelativeDimension C
-      ((Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') t).subschemeι ≫ g ≫ sX)
+      ((Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') t).subschemeι ≫ g ≫ sX)
       ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ sX) (presentationMap L s t hD₀ hB q)
       hpbase 1 hpdim k)) ∧
     ∀ (k : ℤ) (α : chowGroup C sX (k + 1)),
-      gysinChowOfInvertible C (g ≫ sX) (k + 1) (Scheme.unitModule X') t
+      gysinChowOfInvertible C (g ≫ sX) (k + 1) (AlgebraicGeometry.Scheme.unitModule X') t
           (flatPullbackChowOfRelativeDimension C (g ≫ sX) sX g rfl 1 hgdim (k + 1) α) =
         flatPullbackChowOfRelativeDimension C
-          ((Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') t).subschemeι ≫ g ≫ sX)
+          ((Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') t).subschemeι ≫ g ≫ sX)
           ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ sX)
           (presentationMap L s t hD₀ hB q) hpbase 1 hpdim k
           (gysinChowOfInvertible C sX k L s α) := by
@@ -271,12 +271,12 @@ variable {X : Scheme.{u}} {L₁ L₂ : X.Modules}
   [h₁ : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L₁]
   [h₂ : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L₂]
   {t : Γ(Stacks.Divisors.tensorModules L₁ L₂, ⊤)} (R : Decomposition X L₁ L₂ t)
-  (ε : L₁ ≅ Scheme.unitModule X)
+  (ε : L₁ ≅ AlgebraicGeometry.Scheme.unitModule X)
 
 include h₁ h₂ in
 /-- **The global function cutting out the first branch** of a diagram as in [Stacks, Tag 0F97]
 whose first module is trivialized: the section `s₁` of `p^*L₁` read through `p^*L₁ ≅ 𝒪`. -/
-def Decomposition.unitEquation : Γ(Scheme.unitModule R.total, ⊤) :=
+def Decomposition.unitEquation : Γ(AlgebraicGeometry.Scheme.unitModule R.total, ⊤) :=
   Scheme.Modules.Hom.app (pullbackIsoUnitModule R.p ε).hom ⊤ R.s₁
 
 include h₁ h₂ in
@@ -284,7 +284,7 @@ include h₁ h₂ in
 module**: its first branch is the zero scheme of the global function
 `Stacks.Chow.TensorZeroScheme.Decomposition.unitEquation`. -/
 theorem Decomposition.zeroScheme_unitEquation :
-    Stacks.Divisors.zeroScheme R.total (Scheme.unitModule R.total) (R.unitEquation ε) =
+    Stacks.Divisors.zeroScheme R.total (AlgebraicGeometry.Scheme.unitModule R.total) (R.unitEquation ε) =
       R.normalize.D₁ :=
   (AlgebraicGeometry.zeroScheme_eq_of_iso (pullbackIsoUnitModule R.p ε) rfl).symm
 
@@ -306,7 +306,7 @@ theorem Decomposition.presentationMap_clauses_of_decomposition :
         (R.zeroScheme_unitEquation ε) R.normalize.p₁) :=
       flat_presentationMap L s _ _ _ _ (Decomposition.flat_p₁ X L₁ L₂ t R.normalize)
     (∀ k : ℤ, Function.Injective (flatPullbackChowOfRelativeDimension C
-      ((Stacks.Divisors.zeroScheme R.total (Scheme.unitModule R.total)
+      ((Stacks.Divisors.zeroScheme R.total (AlgebraicGeometry.Scheme.unitModule R.total)
         (R.unitEquation ε)).subschemeι ≫ R.p ≫ sX)
       ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ sX)
       (presentationMap L s (R.unitEquation ε) hz.symm (R.zeroScheme_unitEquation ε)
@@ -318,11 +318,11 @@ theorem Decomposition.presentationMap_clauses_of_decomposition :
         (Decomposition.locallyOfFiniteType_p₁ X L₁ L₂ t R.normalize)
         (Decomposition.relativeDimension_p₁ X L₁ L₂ t R.normalize)) k)) ∧
     ∀ (k : ℤ) (α : chowGroup C sX (k + 1)),
-      gysinChowOfInvertible C (R.p ≫ sX) (k + 1) (Scheme.unitModule R.total) (R.unitEquation ε)
+      gysinChowOfInvertible C (R.p ≫ sX) (k + 1) (AlgebraicGeometry.Scheme.unitModule R.total) (R.unitEquation ε)
           (flatPullbackChowOfRelativeDimension C (R.p ≫ sX) sX R.p rfl 1 R.p_relativeDimension
             (k + 1) α) =
         flatPullbackChowOfRelativeDimension C
-          ((Stacks.Divisors.zeroScheme R.total (Scheme.unitModule R.total)
+          ((Stacks.Divisors.zeroScheme R.total (AlgebraicGeometry.Scheme.unitModule R.total)
             (R.unitEquation ε)).subschemeι ≫ R.p ≫ sX)
           ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ sX)
           (presentationMap L s (R.unitEquation ε) hz.symm (R.zeroScheme_unitEquation ε)
@@ -402,7 +402,7 @@ variable {X : Scheme.{u}} {L₁ L₂ : X.Modules}
   [h₁ : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L₁]
   [h₂ : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L₂]
   {t : Γ(Stacks.Divisors.tensorModules L₁ L₂, ⊤)} (R : Decomposition X L₁ L₂ t)
-  (ε : L₁ ≅ Scheme.unitModule X)
+  (ε : L₁ ≅ AlgebraicGeometry.Scheme.unitModule X)
   (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (L : X.Modules)
   [hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   (s : Γ(L, ⊤)) (φ : Stacks.Divisors.tensorModules L₁ L₂ ≅ L)
@@ -512,7 +512,7 @@ in which `g` and `p` are of finite type and flat of relative dimension one, `p^*
 It is [Stacks, Tag 0F97] at `ℒ₁ = 𝒪_X`, `ℒ₂ = ℒ` with `D' = D₁`, read through
 `Stacks.Chow.TensorZeroScheme.principalReductionOfDecomposition`. -/
 def principalReduction : PrincipalReduction C sX L s :=
-  principalReductionOfDecomposition (decomposition X (Scheme.unitModule X) L
+  principalReductionOfDecomposition (decomposition X (AlgebraicGeometry.Scheme.unitModule X) L
       (unitTensorSection X L s)) (Iso.refl _) C sX L s (unitTensorUnitor X L)
     (zeroScheme_unitTensorSection X L s)
 

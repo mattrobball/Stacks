@@ -54,16 +54,18 @@ sheaves of rings — which this library does not have — is not needed.
 * [Stacks Project, Tag 04LZ](https://stacks.math.columbia.edu/tag/04LZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (Q : SpacesEtale B S hS X)
 
 /-- The structure sheaf of the ringed spaces-étale site, with commutativity forgotten. -/
@@ -83,9 +85,9 @@ abbrev moduleToSmall (M : SheafOfModules.{u + 1} (spacesEtaleRing B S hS X)) :
 /-- **The reading of a quasi-coherent module is quasi-coherent.**  Restriction to a slice
 preserves quasi-coherence, and so does reindexing along an equivalence of ringed sites. -/
 theorem isQuasicoherentOnSite_moduleToSmall
-    (M : SheafOfModules.{u + 1} (spacesEtaleRing B S hS X)) (hM : M.IsQuasicoherentOnSite) :
-    (moduleToSmall B S hS X Q M).IsQuasicoherentOnSite :=
-  have : (M.over Q).IsQuasicoherentOnSite :=
+    (M : SheafOfModules.{u + 1} (spacesEtaleRing B S hS X)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (moduleToSmall B S hS X Q M)) :=
+  have : (Stacks.SheafOfModules.IsQuasicoherentOnSite (M.over Q)) :=
     Stacks.SheafOfModules.isQuasicoherentOnSite_over M hM Q
   Stacks.SheafOfModules.isQuasicoherentOnSite_reindex (sliceEquivSmall B S hS Q).symm
     ((spacesEtaleRing B S hS X).over Q) (M.over Q)
@@ -146,9 +148,9 @@ def abelianToSmallToSheafIso (M : SheafOfModules.{u + 1} (spacesEtaleRing B S hS
 sheaf of a quasi-coherent module**, which is the form the alternating Čech recursion of
 [Stacks, Tag 0728] consumes. -/
 theorem exists_isQuasicoherentOnSite_toSheaf_iso
-    (M : SheafOfModules.{u + 1} (spacesEtaleRing B S hS X)) (hM : M.IsQuasicoherentOnSite) :
+    (M : SheafOfModules.{u + 1} (spacesEtaleRing B S hS X)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
     ∃ M' : SheafOfModules.{u + 1} (spacesEtaleRing B S hS Q.obj.left),
-      M'.IsQuasicoherentOnSite ∧
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite M') ∧
         Nonempty ((sheafOverEquivSmall B S hS Q AddCommGrpCat.{u + 1}).functor.obj
           (((topology B S hS X).overPullback AddCommGrpCat.{u + 1} Q).obj
             ((SheafOfModules.toSheaf.{u + 1} (spacesEtaleRing B S hS X)).obj M)) ≅
@@ -162,3 +164,4 @@ theorem exists_isQuasicoherentOnSite_toSheaf_iso
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

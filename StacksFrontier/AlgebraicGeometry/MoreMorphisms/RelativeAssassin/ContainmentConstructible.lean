@@ -189,10 +189,10 @@ theorem exists_open_inter_dichotomy (f : X ⟶ Y) [LocallyOfFiniteType f] [Quasi
   have hiZ (z : J.subscheme) : i z ∈ Z := hrange ▸ Set.mem_range_self z
   have : IrreducibleSpace Z := Subtype.irreducibleSpace hZirr
   have : IrreducibleSpace J.subscheme := eZ.irreducibleSpace_iff.mpr inferInstance
-  set f' : (pullback f i : Scheme.{u}) ⟶ J.subscheme := pullback.snd f i with hf'
-  set F' : (pullback f i : Scheme.{u}).Modules :=
+  set f' : (Limits.pullback f i : Scheme.{u}) ⟶ J.subscheme := pullback.snd f i with hf'
+  set F' : (Limits.pullback f i : Scheme.{u}).Modules :=
     (Scheme.Modules.pullback (pullback.fst f i)).obj F with hF'
-  set U' : (pullback f i : Scheme.{u}).Opens := pullback.fst f i ⁻¹ᵁ U with hU'
+  set U' : (Limits.pullback f i : Scheme.{u}).Opens := pullback.fst f i ⁻¹ᵁ U with hU'
   have hlocus : fibrewiseContainment f' F' U' = i ⁻¹' fibrewiseContainment f F U :=
     fibrewiseContainment_baseChange f F U i
   set η : J.subscheme := genericPoint J.subscheme with hηdef
@@ -248,7 +248,7 @@ theorem isConstructible_fibrewiseContainment [NoetherianSpace Y] (f : X ⟶ Y)
 the first projection of the fibre product of `δ` and `p` is the fibre product of `g` and `p`. -/
 private theorem exists_pullback_stage_iso {C : Type*} [Category C] [HasPullbacks C]
     {B S T P : C} (δ : T ⟶ B) (p : P ⟶ B) (β : S ⟶ T) (g : S ⟶ B) (h : β ≫ δ = g) :
-    ∃ ee : pullback (pullback.fst δ p) β ≅ pullback g p,
+    ∃ ee : Limits.pullback (pullback.fst δ p) β ≅ Limits.pullback g p,
       ee.hom ≫ pullback.fst g p = pullback.snd (pullback.fst δ p) β ∧
         ee.hom ≫ pullback.snd g p =
           pullback.fst (pullback.fst δ p) β ≫ pullback.snd δ p := by
@@ -269,8 +269,8 @@ private theorem exists_pullback_stage_iso {C : Type*} [Category C] [HasPullbacks
 read on the base change of the source along the inclusion of `V`. -/
 private theorem isCompact_preimage_pullback_fst (f : X ⟶ Y) (U : X.Opens)
     [QuasiCompact (U.ι ≫ f)] (V : Y.Opens) (hV : IsCompact (V : Set Y)) :
-    IsCompact ((pullback.fst f V.ι ⁻¹ᵁ U : (pullback f V.ι : Scheme.{u}).Opens) :
-      Set (pullback f V.ι : Scheme.{u})) := by
+    IsCompact ((pullback.fst f V.ι ⁻¹ᵁ U : (Limits.pullback f V.ι : Scheme.{u}).Opens) :
+      Set (Limits.pullback f V.ι : Scheme.{u})) := by
   have hrange : Set.range (pullback.fst f V.ι).base = ((f ⁻¹ᵁ V : X.Opens) : Set X) := by
     have hs : Function.Surjective (pullbackRestrictIsoRestrict f V).inv.base :=
       (Scheme.homeoOfIso (pullbackRestrictIsoRestrict f V).symm).surjective
@@ -286,8 +286,8 @@ private theorem isCompact_preimage_pullback_fst (f : X ⟶ Y) (U : X.Opens)
       Set.image_preimage_eq_inter_range, U.range_ι, Set.inter_comm] at h2
     exact h2
   rw [(pullback.fst f V.ι).isEmbedding.isCompact_iff,
-    show ((pullback.fst f V.ι ⁻¹ᵁ U : (pullback f V.ι : Scheme.{u}).Opens) :
-        Set (pullback f V.ι : Scheme.{u})) = (pullback.fst f V.ι).base ⁻¹' (U : Set X) from rfl,
+    show ((pullback.fst f V.ι ⁻¹ᵁ U : (Limits.pullback f V.ι : Scheme.{u}).Opens) :
+        Set (Limits.pullback f V.ι : Scheme.{u})) = (pullback.fst f V.ι).base ⁻¹' (U : Set X) from rfl,
     Set.image_preimage_eq_inter_range, hrange]
   exact hUV
 
@@ -305,14 +305,14 @@ the pullback along `π` of data `(Fn, Un)` on `T ×_B P ⟶ T`, then its fibrewi
 is the inverse image under `β` of that of `(T ×_B P ⟶ T, Fn, Un)`. -/
 private theorem fibrewiseContainment_eq_preimage_of_stage {S T B P : Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) (U : X.Opens) (δ : T ⟶ B) (p : P ⟶ B) (β : S ⟶ T) (g : S ⟶ B)
-    (hβδ : β ≫ δ = g) (π : (pullback g p : Scheme.{u}) ⟶ (pullback δ p : Scheme.{u}))
+    (hβδ : β ≫ δ = g) (π : (Limits.pullback g p : Scheme.{u}) ⟶ (Limits.pullback δ p : Scheme.{u}))
     (hπfst : π ≫ pullback.fst δ p = pullback.fst g p ≫ β)
     (hπsnd : π ≫ pullback.snd δ p = pullback.snd g p)
-    (eT : X ≅ (pullback g p : Scheme.{u})) (heTf : eT.hom ≫ pullback.fst g p = f)
-    [LocallyOfFiniteType (pullback.fst δ p)] (Fn : (pullback δ p : Scheme.{u}).Modules)
+    (eT : X ≅ (Limits.pullback g p : Scheme.{u})) (heTf : eT.hom ≫ pullback.fst g p = f)
+    [LocallyOfFiniteType (pullback.fst δ p)] (Fn : (Limits.pullback δ p : Scheme.{u}).Modules)
     [Fn.IsQuasicoherent] [Fn.IsFiniteType]
     (eFn : (Scheme.Modules.pullback eT.inv).obj F ≅ (Scheme.Modules.pullback π).obj Fn)
-    (Un : (pullback δ p : Scheme.{u}).Opens) (hUn : π ⁻¹ᵁ Un = eT.inv ⁻¹ᵁ U) :
+    (Un : (Limits.pullback δ p : Scheme.{u}).Opens) (hUn : π ⁻¹ᵁ Un = eT.inv ⁻¹ᵁ U) :
     fibrewiseContainment f F U = β ⁻¹' fibrewiseContainment (pullback.fst δ p) Fn Un := by
   obtain ⟨eQ, hQ1, hQ2⟩ := exists_pullback_stage_iso δ p β g hβδ
   have hMap : eQ.hom ≫ π = pullback.fst (pullback.fst δ p) β := by
@@ -325,7 +325,7 @@ private theorem fibrewiseContainment_eq_preimage_of_stage {S T B P : Scheme.{u}}
     rw [← hQ1, Iso.inv_hom_id_assoc]
   have hQinv2 : eQ.inv ≫ pullback.fst (pullback.fst δ p) β = π := by
     rw [← hMap, Iso.inv_hom_id_assoc]
-  let eXQ : X ≅ (pullback (pullback.fst δ p) β : Scheme.{u}) := eT ≪≫ eQ.symm
+  let eXQ : X ≅ (Limits.pullback (pullback.fst δ p) β : Scheme.{u}) := eT ≪≫ eQ.symm
   have heXQf : eXQ.hom ≫ pullback.snd (pullback.fst δ p) β = f := by
     simpa only [eXQ, Iso.trans_hom, Iso.symm_hom, Category.assoc, hQinv1] using heTf
   have heXQπ : eXQ.hom ≫ pullback.fst (pullback.fst δ p) β = eT.hom ≫ π := by
@@ -383,24 +383,24 @@ private theorem isLocallyConstructible_fibrewiseContainment_of_model {I : Type u
     (f : X ⟶ c.pt) (F : X.Modules) [F.IsFinitePresentation] (U : X.Opens)
     (hU : IsCompact (U : Set X)) (i : I) (Xi : Over (D.obj i)) [LocallyOfFiniteType Xi.hom]
     [QuasiCompact Xi.hom] [QuasiSeparated Xi.hom]
-    (eT : X ≅ (pullback (c.π.app i) Xi.hom : Scheme.{u}))
+    (eT : X ≅ (Limits.pullback (c.π.app i) Xi.hom : Scheme.{u}))
     (heTf : eT.hom ≫ pullback.fst (c.π.app i) Xi.hom = f) :
     IsLocallyConstructible (fibrewiseContainment f F U) := by
   let g : c.pt ⟶ D.obj i := c.π.app i
   -- the diagram of base changes of the model, whose limit is the source
-  let dg : Over i ⥤ Scheme.{u} := Scheme.baseChangeDiagram D i Xi
-  let cc : Cone dg := Scheme.baseChangeCone D i Xi c
-  have hcc : IsLimit cc := Scheme.isLimitBaseChangeCone D i Xi c hc
+  let dg : Over i ⥤ Scheme.{u} := AlgebraicGeometry.Scheme.baseChangeDiagram D i Xi
+  let cc : Cone dg := AlgebraicGeometry.Scheme.baseChangeCone D i Xi c
+  have hcc : IsLimit cc := AlgebraicGeometry.Scheme.isLimitBaseChangeCone D i Xi c hc
   have hdgah : ∀ {j k : Over i} (ee : j ⟶ k), IsAffineHom (dg.map ee) := fun ee =>
-    Scheme.isAffineHom_baseChangeDiagram_map D i Xi ee
+    AlgebraicGeometry.Scheme.isAffineHom_baseChangeDiagram_map D i Xi ee
   have hdgcpt (j : Over i) : CompactSpace (dg.obj j) :=
     have : QuasiCompact (pullback.fst (D.map j.hom) Xi.hom) := inferInstance
     (QuasiCompact.compactSpace_of_compactSpace (pullback.fst (D.map j.hom) Xi.hom) :
-      CompactSpace (pullback (D.map j.hom) Xi.hom : Scheme.{u}))
+      CompactSpace (Limits.pullback (D.map j.hom) Xi.hom : Scheme.{u}))
   have hdgqs (j : Over i) : QuasiSeparatedSpace (dg.obj j) :=
     have : QuasiSeparated (pullback.fst (D.map j.hom) Xi.hom) := inferInstance
     (quasiSeparatedSpace_of_quasiSeparated (pullback.fst (D.map j.hom) Xi.hom) :
-      QuasiSeparatedSpace (pullback (D.map j.hom) Xi.hom : Scheme.{u}))
+      QuasiSeparatedSpace (Limits.pullback (D.map j.hom) Xi.hom : Scheme.{u}))
   let FT : cc.pt.Modules := (Scheme.Modules.pullback eT.inv).obj F
   have hFT : FT.IsFinitePresentation :=
     Stacks.Modules.isFinitePresentation_pullback eT.inv F inferInstance
@@ -409,8 +409,8 @@ private theorem isLocallyConstructible_fibrewiseContainment_of_model {I : Type u
     exists_stage_pullback_iso_and_preimage_eq dg cc hcc FT (eT.inv ⁻¹ᵁ U)
       (eT.inv.isCompact_preimage hU)
   let δ : D.obj n.left ⟶ D.obj i := D.map n.hom
-  let π : (pullback g Xi.hom : Scheme.{u}) ⟶ (pullback δ Xi.hom : Scheme.{u}) := cc.π.app n
-  let Fn : (pullback δ Xi.hom : Scheme.{u}).Modules := Fn₀
+  let π : (Limits.pullback g Xi.hom : Scheme.{u}) ⟶ (Limits.pullback δ Xi.hom : Scheme.{u}) := cc.π.app n
+  let Fn : (Limits.pullback δ Xi.hom : Scheme.{u}).Modules := Fn₀
   have hFnfp : Fn.IsFinitePresentation := hFn₀
   have hFnqc : Fn.IsQuasicoherent := Stacks.Modules.isQuasicoherent_of_isFinitePresentation Fn
   have hFnft : Fn.IsFiniteType := SheafOfModules.instIsFiniteTypeOfIsFinitePresentation Fn
@@ -418,9 +418,9 @@ private theorem isLocallyConstructible_fibrewiseContainment_of_model {I : Type u
   let β : c.pt ⟶ D.obj n.left := c.π.app n.left
   have hβδ : β ≫ δ = g := c.w n.hom
   have hπfst : π ≫ pullback.fst δ Xi.hom = pullback.fst g Xi.hom ≫ β :=
-    Scheme.baseChangeCone_π_fst D i Xi c n
+    AlgebraicGeometry.Scheme.baseChangeCone_π_fst D i Xi c n
   have hπsnd : π ≫ pullback.snd δ Xi.hom = pullback.snd g Xi.hom :=
-    Scheme.baseChangeCone_π_snd D i Xi c n
+    AlgebraicGeometry.Scheme.baseChangeCone_π_snd D i Xi c n
   rw [fibrewiseContainment_eq_preimage_of_stage f F U δ Xi.hom β g hβδ π hπfst hπsnd eT heTf Fn
     eFn Un hUneq]
   exact AlgebraicGeometry.isLocallyConstructible_preimage β
@@ -437,12 +437,12 @@ private theorem isLocallyConstructible_fibrewiseContainment_spec {X : Scheme.{u}
     IsLocallyConstructible (fibrewiseContainment f F U) := by
   classical
   -- the presentation of the base as a limit of spectra of Noetherian rings
-  let D : (Finset R)ᵒᵖ ⥤ Scheme.{u} := R.finiteSubalgebras.op ⋙ Scheme.Spec
-  let cBase : Cone D := Scheme.Spec.mapCone R.finiteSubalgebrasCocone.op
+  let D : (Finset R)ᵒᵖ ⥤ Scheme.{u} := (Stacks.CommRingCat.finiteSubalgebras R).op ⋙ Scheme.Spec
+  let cBase : Cone D := Scheme.Spec.mapCone (Stacks.CommRingCat.finiteSubalgebrasCocone R).op
   let c : Cone D := { pt := Spec R, π := cBase.π }
   have hc : IsLimit c := by
     change IsLimit cBase
-    exact isLimitOfPreserves _ R.finiteSubalgebrasIsColimit.op
+    exact isLimitOfPreserves _ (Stacks.CommRingCat.finiteSubalgebrasIsColimit R).op
   have hDaff : ∀ j, IsAffine (D.obj j) := fun j => inferInstanceAs (IsAffine (Spec _))
   have hDah : ∀ {j k : (Finset R)ᵒᵖ} (ee : j ⟶ k), IsAffineHom (D.map ee) := fun _ => inferInstance
   have hDcpt : ∀ j, CompactSpace (D.obj j) := fun j => inferInstance
@@ -455,9 +455,9 @@ private theorem isLocallyConstructible_fibrewiseContainment_spec {X : Scheme.{u}
   have hXiqc : QuasiCompact Xi.hom := hXi.2.1
   have hXiqs : QuasiSeparated Xi.hom := hXi.2.2
   let g : Spec R ⟶ D.obj i := c.π.app i
-  let eX : X ≅ (pullback Xi.hom g : Scheme.{u}) := (Over.forget (Spec R)).mapIso e
+  let eX : X ≅ (Limits.pullback Xi.hom g : Scheme.{u}) := (Over.forget (Spec R)).mapIso e
   have heXf : eX.hom ≫ pullback.snd Xi.hom g = f := Over.w e.hom
-  let eT : X ≅ (pullback g Xi.hom : Scheme.{u}) := eX ≪≫ pullbackSymmetry Xi.hom g
+  let eT : X ≅ (Limits.pullback g Xi.hom : Scheme.{u}) := eX ≪≫ pullbackSymmetry Xi.hom g
   have heTf : eT.hom ≫ pullback.fst g Xi.hom = f := by
     simpa only [eT, Iso.trans_hom, Category.assoc, pullbackSymmetry_hom_comp_fst] using heXf
   have hDnoeth : ∀ j, NoetherianSpace (D.obj j) := fun j =>

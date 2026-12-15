@@ -40,6 +40,7 @@ relative Kähler differentials through `KaehlerDifferential.map`.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 open scoped KaehlerDifferential TensorProduct
 
@@ -667,3 +668,4 @@ theorem pthRootDifferentialTrace_eq_comp_map (p : ℕ) [Fact p.Prime]
     (pthRootDifferentialTrace_comp_is p a b φ trY hY)
 
 end KaehlerDifferential
+end Stacks

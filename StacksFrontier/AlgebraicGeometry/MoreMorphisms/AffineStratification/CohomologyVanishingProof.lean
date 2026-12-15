@@ -62,14 +62,16 @@ which therefore inherits an affine stratification one shorter.
 * [Stacks Project, Tag 089W](https://stacks.math.columbia.edu/tag/089W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Reduction to the finite type quasi-coherent submodules -/
 
@@ -77,7 +79,7 @@ namespace AlgebraicGeometry
 quasi-separated scheme, if `Hᵖ(X, M) = 0` for every finite type quasi-coherent submodule `M` of a
 quasi-coherent module `F`, then `Hᵖ(X, F) = 0`: `F` is the filtered colimit of those submodules by
 [Stacks, Tag 01PG] and cohomology commutes with that colimit by [Stacks, Tag 01FF]. -/
-theorem isZero_hgroup_of_finiteType_subobjects {X : Scheme.{u}}
+theorem isZero_hgroup_of_finiteType_subobjects {X : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace (X : Type u)] [QuasiSeparatedSpace (X : Type u)]
     (F : X.Modules) [F.IsQuasicoherent] (p : ℕ)
     (hsub : ∀ M : X.Modules, M.IsQuasicoherent → M.IsFiniteType →
@@ -93,44 +95,44 @@ theorem isZero_hgroup_of_finiteType_subobjects {X : Scheme.{u}}
 
 /-- **The positive-degree cohomology of the direct image of a quasi-coherent module from an
 affine open with affine inclusion vanishes**, by [Stacks, Tag 089W] and [Stacks, Tag 01XB]. -/
-theorem isZero_hgroup_pushforward_isAffineOpen {X : Scheme.{u}} (U : X.Opens)
-    (hU : IsAffineOpen U) [IsAffineHom U.ι] (G : U.toScheme.Modules) [G.IsQuasicoherent]
+theorem isZero_hgroup_pushforward_isAffineOpen {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U) [AlgebraicGeometry.IsAffineHom U.ι] (G : U.toScheme.Modules) [G.IsQuasicoherent]
     (p : ℕ) (hp : 0 < p) :
-    IsZero (Hgroup X.ringCatSheaf ⊤ p ((Scheme.Modules.pushforward U.ι).obj G)) := by
-  have : IsAffine U.toScheme := hU
+    IsZero (Hgroup X.ringCatSheaf ⊤ p ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj G)) := by
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
   exact (Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen U.toScheme G ⊤
-    (isAffineOpen_top U.toScheme) p hp).of_iso
+    (AlgebraicGeometry.isAffineOpen_top U.toScheme) p hp).of_iso
       (Stacks.AffineCohomologyPushforward.cohomologyPushforwardIsoApp U.ι p G).symm
 
 /-- **The kernel and the cokernel of the unit `F ⟶ j_*(F|_U)` are supported in the complement of
 `U`.** The unit restricts to an isomorphism over `U`, by the triangle identity and the
 invertibility of the counit of the restriction-pushforward adjunction, so both its kernel and its
 cokernel restrict to zero there. -/
-theorem supp_kernel_cokernel_restrictAdjunction_unit {X : Scheme.{u}} (F : X.Modules)
+theorem supp_kernel_cokernel_restrictAdjunction_unit {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     (U : X.Opens) :
-    SheafOfModules.supp (kernel ((Scheme.Modules.restrictAdjunction U.ι).unit.app F)) ⊆
+    SheafOfModules.supp (kernel ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).unit.app F)) ⊆
         (U : Set X)ᶜ ∧
-      SheafOfModules.supp (cokernel ((Scheme.Modules.restrictAdjunction U.ι).unit.app F)) ⊆
+      SheafOfModules.supp (cokernel ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).unit.app F)) ⊆
         (U : Set X)ᶜ := by
-  have _ : PreservesFiniteLimits (Scheme.Modules.restrictFunctor U.ι) :=
+  have _ : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι) :=
     AlgebraicGeometry.Modules.preservesFiniteLimits_restrictFunctor U.ι
-  set φ := (Scheme.Modules.restrictFunctor U.ι).map
-    ((Scheme.Modules.restrictAdjunction U.ι).unit.app F) with hφ
-  have _ : IsIso ((Scheme.Modules.restrictAdjunction U.ι).counit.app
-      ((Scheme.Modules.restrictFunctor U.ι).obj F)) :=
+  set φ := (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
+    ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).unit.app F) with hφ
+  have _ : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).counit.app
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F)) :=
     NatIso.isIso_app_of_isIso _ _
-  have he : φ = inv ((Scheme.Modules.restrictAdjunction U.ι).counit.app
-        ((Scheme.Modules.restrictFunctor U.ι).obj F)) :=
-    (cancel_mono ((Scheme.Modules.restrictAdjunction U.ι).counit.app
-      ((Scheme.Modules.restrictFunctor U.ι).obj F))).mp
+  have he : φ = inv ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).counit.app
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F)) :=
+    (cancel_mono ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).counit.app
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F))).mp
       (by simp [hφ])
   have _ : IsIso φ := by rw [he]; infer_instance
   refine ⟨Stacks.Algebraization.supp_subset_compl_of_isZero_restrict U _ ?_,
     Stacks.Algebraization.supp_subset_compl_of_isZero_restrict U _ ?_⟩
   · exact (isZero_kernel_of_mono _).of_iso
-      (PreservesKernel.iso (Scheme.Modules.restrictFunctor U.ι) _)
+      (PreservesKernel.iso (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι) _)
   · exact (isZero_cokernel_of_epi _).of_iso
-      (PreservesCokernel.iso (Scheme.Modules.restrictFunctor U.ι) _)
+      (PreservesCokernel.iso (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι) _)
 
 /-! ### The induction -/
 
@@ -139,8 +141,8 @@ indexed by `Fin (m + 2)`. If the cohomology of every quasi-coherent module vanis
 every scheme carrying an affine stratification indexed by `Fin (m + 1)`, then the cohomology of
 every quasi-coherent module on `Y` vanishes above `m + 1`. -/
 theorem quasicoherentCohomologyVanishesAbove_succ_of_affineStratification (m : ℕ)
-    (Y : Scheme.{u}) (s : AffineStratification Y (Fin (m + 2)))
-    (ih : ∀ W : Scheme.{u}, Nonempty (AffineStratification W (Fin (m + 1))) →
+    (Y : AlgebraicGeometry.Scheme.{u}) (s : AffineStratification Y (Fin (m + 2)))
+    (ih : ∀ W : AlgebraicGeometry.Scheme.{u}, Nonempty (AffineStratification W (Fin (m + 1))) →
       QuasicoherentCohomologyVanishesAbove W m) :
     QuasicoherentCohomologyVanishesAbove Y (m + 1) := by
   obtain ⟨hcompact, hqsep⟩ := (hasFiniteAffineStratification_iff.{u, 0} Y).1
@@ -148,11 +150,11 @@ theorem quasicoherentCohomologyVanishesAbove_succ_of_affineStratification (m : �
   have _ : CompactSpace (Y : Type u) := hcompact
   have _ : QuasiSeparatedSpace (Y : Type u) := hqsep
   set U : Y.Opens := ⟨s.strata (Fin.last (m + 1)), s.isOpen_strata_last⟩ with hUdef
-  have hUred : IsAffine (reducedInducedScheme (U : Set Y) U.isOpen.isLocallyClosed) :=
+  have hUred : AlgebraicGeometry.IsAffine (reducedInducedScheme (U : Set Y) U.isOpen.isLocallyClosed) :=
     s.isAffine (Fin.last (m + 1))
-  have hUaff : IsAffineOpen U :=
+  have hUaff : AlgebraicGeometry.IsAffineOpen U :=
     isAffineOpen_of_isAffine_reducedInduced isAffineOfSurjectiveImmersion U hUred
-  have _ : IsAffineHom U.ι :=
+  have _ : AlgebraicGeometry.IsAffineHom U.ι :=
     isAffineHom_ι_of_isAffineHom_reducedInducedInclusion isAffineOfSurjectiveImmersion U hUred
       (s.isAffineHom (Fin.last (m + 1)))
   -- Modules supported off the top stratum have cohomology vanishing above `m`.
@@ -180,11 +182,11 @@ theorem quasicoherentCohomologyVanishesAbove_succ_of_affineStratification (m : �
   have _ : F.IsQuasicoherent := hF
   obtain ⟨p, rfl⟩ : ∃ q : ℕ, p = q + 1 := ⟨p - 1, by omega⟩
   have _ : (F.restrict U.ι).IsQuasicoherent :=
-    Scheme.Modules.isQuasicoherent_restrictFunctor U.ι F
-  have _ : ((Scheme.Modules.pushforward U.ι).obj (F.restrict U.ι)).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor U.ι F
+  have _ : ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (F.restrict U.ι)).IsQuasicoherent :=
     inferInstance
-  set η : F ⟶ (Scheme.Modules.pushforward U.ι).obj (F.restrict U.ι) :=
-    (Scheme.Modules.restrictAdjunction U.ι).unit.app F with hηdef
+  set η : F ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (F.restrict U.ι) :=
+    (AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).unit.app F with hηdef
   have _ : (kernel η).IsQuasicoherent := inferInstance
   have _ : (cokernel η).IsQuasicoherent := inferInstance
   have hsupp := supp_kernel_cokernel_restrictAdjunction_unit F U
@@ -205,7 +207,7 @@ theorem quasicoherentCohomologyVanishesAbove_succ_of_affineStratification (m : �
 
 /-- **The induction of [Stacks, Tag 0F2Y].** On a scheme carrying an affine stratification
 indexed by `Fin (n + 1)` the cohomology of every quasi-coherent module vanishes above `n`. -/
-theorem isZero_hgroup_of_nonempty_affineStratification : ∀ (n : ℕ) (Y : Scheme.{u}),
+theorem isZero_hgroup_of_nonempty_affineStratification : ∀ (n : ℕ) (Y : AlgebraicGeometry.Scheme.{u}),
     Nonempty (AffineStratification Y (Fin (n + 1))) →
     QuasicoherentCohomologyVanishesAbove Y n := by
   intro n
@@ -220,8 +222,8 @@ theorem isZero_hgroup_of_nonempty_affineStratification : ∀ (n : ℕ) (Y : Sche
       obtain ⟨j, hxj⟩ := Set.mem_iUnion.mp
         (t.isLocallyFiniteStratification.isStratification.isPartition.cover ▸ Set.mem_univ x)
       exact (Subsingleton.elim j 0) ▸ hxj
-    have _ : IsAffine (reducedInducedScheme (t.strata 0) hLC) := t.isAffine 0
-    have _ : IsAffine Y := isAffineOfSurjectiveImmersion Y _
+    have _ : AlgebraicGeometry.IsAffine (reducedInducedScheme (t.strata 0) hLC) := t.isAffine 0
+    have _ : AlgebraicGeometry.IsAffine Y := isAffineOfSurjectiveImmersion Y _
       (reducedInducedInclusion (t.strata 0) hLC) inferInstance hrange inferInstance
     exact quasicoherentCohomologyVanishesAbove_zero_of_isAffine Y
   | succ m ih =>
@@ -237,8 +239,8 @@ the complement of `U` assemble into an affine stratification of the ambient sche
 `Fin (m + 2)`, and the induction applies to it. -/
 theorem cohomologicalDevissageStep : CohomologicalDevissageStep.{u} := by
   intro m Y U hU hUhom V j hj hjrange ht _
-  have _ : IsAffineHom U.ι := hUhom
-  have _ : IsClosedImmersion j := hj
+  have _ : AlgebraicGeometry.IsAffineHom U.ι := hUhom
+  have _ : AlgebraicGeometry.IsClosedImmersion j := hj
   exact isZero_hgroup_of_nonempty_affineStratification (m + 1) Y
     (AffineStratification.nonempty_of_isAffineOpen_compl U hU j hjrange ht.some)
 
@@ -246,7 +248,7 @@ theorem cohomologicalDevissageStep : CohomologicalDevissageStep.{u} := by
 affine stratification number `n`. Then `Hᵖ(X, F) = 0` for every `p > n` and every quasi-coherent
 `𝒪_X`-module `F`. -/
 @[stacks 0F2Y]
-theorem isZero_cohomology_of_affineStratificationNumber (X : Scheme.{u}) [Nonempty X]
+theorem isZero_cohomology_of_affineStratificationNumber (X : AlgebraicGeometry.Scheme.{u}) [Nonempty X]
     [CompactSpace X] [QuasiSeparatedSpace X] (F : X.Modules) [F.IsQuasicoherent] (p : ℕ)
     (hp : affineStratificationNumber X < p) :
     IsZero (Hgroup X.ringCatSheaf ⊤ p F) :=
@@ -256,3 +258,4 @@ theorem isZero_cohomology_of_affineStratificationNumber (X : Scheme.{u}) [Nonemp
 end AlgebraicGeometry
 
 end
+end Stacks

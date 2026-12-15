@@ -42,7 +42,8 @@ images form a basis of `m / m ^ 2`, with no condition on its length relating it 
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 namespace IsLocalRing
 
@@ -104,3 +105,4 @@ theorem isRegularLocalRing_iff_hasRegularSystemOfParameters [IsNoetherianRing R]
     exact_mod_cast hle
 
 end IsLocalRing
+end Stacks

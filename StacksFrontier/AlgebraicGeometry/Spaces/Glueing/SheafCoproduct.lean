@@ -37,6 +37,7 @@ sheaf of sets stays inside that sheaf, which is why
 is needed.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -194,3 +195,4 @@ lemma coproduct_locally_factors
 end AlgebraicGeometry.Space
 
 end
+end Stacks

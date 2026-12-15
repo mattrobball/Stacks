@@ -67,11 +67,13 @@ cycles is still an epimorphism and hence locally surjective there.
 * [Stacks Project, Tag 0FQW](https://stacks.math.columbia.edu/tag/0FQW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -276,3 +278,4 @@ theorem isIso_homologyGradedAlgebraOverHom_app (n : ℤ) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

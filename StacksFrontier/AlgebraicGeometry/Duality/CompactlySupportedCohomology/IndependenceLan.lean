@@ -25,9 +25,10 @@ each of its morphisms, the functors `Rf_!` of any two compactifications are isom
 * [Stacks Project, Tag 0G4X](https://stacks.math.columbia.edu/tag/0G4X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -60,3 +61,4 @@ end CompactificationData
 end CategoryTheory
 
 end
+end Stacks

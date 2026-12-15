@@ -95,11 +95,12 @@ clause (2), is `StacksFrontier.Algebra.Category.ModuleCat.Sheaf.LocallyFreeAlgeb
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w' w u v₁ u₁
 
-open CategoryTheory Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory Limits _root_.CategoryTheory.Sheaf
 
 /-- Coproducts of presheaves of modules indexed by a `Small.{u}` type, named outright: since
 Lean v4.35.0 instance search for them exceeds its budget in this import closure. -/
@@ -128,6 +129,7 @@ instance (priority := high) sheafOfModules_hasColimit_discrete
   (sheafOfModules_hasColimitsOfShape_discrete ι).has_colimit F
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -144,11 +146,11 @@ variable [∀ X : C, HasSheafify (J.over X) AddCommGrpCat.{u}]
 `SheafOfModules.isQuasicoherent_coprod` derives the same isomorphism inline. -/
 noncomputable def overSigmaIso [HasBinaryProducts C] {κ : Type u} (Q : κ → SheafOfModules.{u} R)
     (Y : C) : (∐ fun n => (Q n).over Y) ≅ (∐ Q).over Y := by
-  haveI : (overFunctor.{u} R Y).IsLeftAdjoint :=
+  haveI : (_root_.SheafOfModules.overFunctor.{u} R Y).IsLeftAdjoint :=
     inferInstanceAs (SheafOfModules.pushforward.{u} (𝟙 (R.over Y))).IsLeftAdjoint
-  haveI : PreservesColimitsOfSize.{u, u} (overFunctor.{u} R Y) :=
-    (Adjunction.ofIsLeftAdjoint (overFunctor.{u} R Y)).leftAdjoint_preservesColimits
-  exact (PreservesCoproduct.iso (overFunctor.{u} R Y) Q).symm
+  haveI : PreservesColimitsOfSize.{u, u} (_root_.SheafOfModules.overFunctor.{u} R Y) :=
+    (Adjunction.ofIsLeftAdjoint (_root_.SheafOfModules.overFunctor.{u} R Y)).leftAdjoint_preservesColimits
+  exact (PreservesCoproduct.iso (_root_.SheafOfModules.overFunctor.{u} R Y) Q).symm
 
 end Slice
 
@@ -176,7 +178,7 @@ those of the summands. -/
 noncomputable def QuasicoherentData.coprodOfSmall [HasBinaryProducts C] {I : Type w}
     (X : I → C) (hX : J.CoversTop X)
     (p : ∀ (i : I) (n : ι), ((P n).over (X i)).Presentation) :
-    QuasicoherentData.{w} (∐ P) :=
+    _root_.SheafOfModules.QuasicoherentData.{w} (∐ P) :=
   (QuasicoherentData.coprod (R := R)
       (P := fun j : Shrink.{u} ι => P ((equivShrink ι).symm j)) X hX
       (fun i j => p i ((equivShrink ι).symm j))
@@ -205,7 +207,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ X : C, HasSheafify (J.over X) AddCommGrpCat.{u}]
   [∀ X : C, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasBinaryProducts C] {F : SheafOfModules.{u} (toRingCat J Osharp)}
+  [HasBinaryProducts C] {F : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (A : TensorExteriorSymmetricAlgebras J F)
 
 /-- **The sheaf of modules underlying the tensor algebra is quasi-coherent, once one covering
@@ -235,3 +237,4 @@ end TensorExteriorSymmetricAlgebras
 end SheafOfModules
 
 end
+end Stacks

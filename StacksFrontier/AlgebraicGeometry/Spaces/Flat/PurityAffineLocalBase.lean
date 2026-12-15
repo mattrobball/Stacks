@@ -53,15 +53,17 @@ ask for it, and neither does Stacks 0CW3 part (2).
 * [Stacks Project, Tag 03BY](https://stacks.math.columbia.edu/tag/03BY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace BigFppfOver
 
@@ -70,7 +72,7 @@ attribute [local instance] Space.pointTopology
 /-- **The spectrum of a stalk of an object of the site is again an object of the site.** -/
 theorem contains_spec_stalk (V : BigFppfOver B S hS)
     (v : (BigFppfOver.toScheme B S hS).obj V) :
-    B.Contains (Spec (((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk v)) :=
+    B.Contains (AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk v)) :=
   B.contains_of_mono (((BigFppfOver.toScheme B S hS).obj V).fromSpecStalk v) V.left.property
 
 /-- **`Spec 𝒪_{V, v}` as an object of the big fppf site over `S`**, for a point `v` of a scheme
@@ -132,7 +134,7 @@ theorem pointsToScheme_pointsMap_specStalkTo (V : BigFppfOver B S hS)
         (yoneda.obj (specStalk B S hS V v)) (yoneda.map (specStalkTo B S hS V v))
         (specStalkClosedPoint B S hS V v)) = v := by
   rw [pointsToScheme_pointsMap_specStalkTo_eq, pointsToScheme_specStalkClosedPoint]
-  exact Scheme.fromSpecStalk_closedPoint
+  exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
 
 /-- **Every point of `V` specializing to `v` is the image of a point of `Spec 𝒪_{V, v}`.** The
 range of `Spec 𝒪_{V, v} ⟶ V` is the set of points specializing to `v`, by
@@ -145,7 +147,7 @@ theorem exists_pointsMap_specStalkTo_eq (V : BigFppfOver B S hS)
       Space.pointsToScheme B S hS V (Space.pointsMap B S hS
           (yoneda.obj (specStalk B S hS V v)) (yoneda.map (specStalkTo B S hS V v)) t) = v' := by
   obtain ⟨z, hz⟩ : v' ∈ Set.range (((BigFppfOver.toScheme B S hS).obj V).fromSpecStalk v) :=
-    Scheme.range_fromSpecStalk.ge hv'
+    AlgebraicGeometry.Scheme.range_fromSpecStalk.ge hv'
   refine ⟨(Space.pointsEquivScheme B S hS (specStalk B S hS V v)).symm z, ?_⟩
   rw [pointsToScheme_pointsMap_specStalkTo_eq, ← hz]
   exact congrArg _ ((Space.pointsEquivScheme B S hS (specStalk B S hS V v)).apply_symm_apply z)
@@ -157,7 +159,7 @@ theorem specializes_pointsToScheme_pointsMap_specStalkTo (V : BigFppfOver B S hS
     Space.pointsToScheme B S hS V (Space.pointsMap B S hS
         (yoneda.obj (specStalk B S hS V v)) (yoneda.map (specStalkTo B S hS V v)) t) ⤳ v := by
   rw [pointsToScheme_pointsMap_specStalkTo_eq]
-  exact Scheme.range_fromSpecStalk.le ⟨_, rfl⟩
+  exact AlgebraicGeometry.Scheme.range_fromSpecStalk.le ⟨_, rfl⟩
 
 /-- **The closed point of `Spec 𝒪_{V, v}` is closed for the point topology** of Stacks 03BY. -/
 theorem isClosed_singleton_specStalkClosedPoint (V : BigFppfOver B S hS)
@@ -224,3 +226,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

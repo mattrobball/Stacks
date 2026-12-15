@@ -107,7 +107,7 @@ end Stacks.Divisors
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
 
-variable {S : ComplexAndDivisorSituation.{u, d}}
+variable {S : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d}}
 
 /-! ### Goodness read through charts of the base -/
 
@@ -122,10 +122,10 @@ determinantal ideals at the point is restricted to an affine open `V` lying over
 a chart of `(X, D, M)` through the image of the point, and principality passes to the
 pulled-back chart over `V` by `AffineChart.isPrincipal_pullback_determinantalIdeal_of_chart`
 (Stacks tags 0GST and 0GSS). -/
-theorem isGoodTriple_pullback_iff {Y : Scheme.{u}} (h : Y ⟶ S.X)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodTriple_pullback_iff {Y : Scheme.{u}} (h : Y ⟶ S.X)
     (hD : Stacks.Divisors.IsPullbackDefined h S.D) :
-    IsGoodTriple (S.pullback h hD) ↔ ∀ y ∈ (S.D.comap h).supportSet,
-      ∃ (C : AffineChart S) (V : Y.affineOpens) (hV : (V : Y.Opens) ≤ h ⁻¹ᵁ (C.U : S.X.Opens)),
+    Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodTriple (S.pullback h hD) ↔ ∀ y ∈ (S.D.comap h).supportSet,
+      ∃ (C : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart S) (V : Y.affineOpens) (hV : (V : Y.Opens) ≤ h ⁻¹ᵁ (C.U : S.X.Opens)),
         y ∈ (V : Y.Opens) ∧ ∀ i : ℤ,
           (Ideal.map (h.appLE (C.U : S.X.Opens) (V : Y.Opens) hV).hom
             (C.determinantalIdeal i)).IsPrincipal := by
@@ -156,17 +156,17 @@ theorem isGoodTriple_pullback_iff {Y : Scheme.{u}} (h : Y ⟶ S.X)
 is a morphism along which the pullback of `D` is still defined, then `k ≫ h` is good for the
 triple.  In the form of `isGoodTriple_pullback_iff` this is the observation that the extension
 of a principal ideal is principal. -/
-theorem IsGoodOver.comp {Y Z : Scheme.{u}} {h : Y ⟶ S.X} (hh : S.IsGoodOver h) (k : Z ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodOver.comp {Y Z : Scheme.{u}} {h : Y ⟶ S.X} (hh : S.IsGoodOver h) (k : Z ⟶ Y)
     (hk : Stacks.Divisors.IsPullbackDefined (k ≫ h) S.D) : S.IsGoodOver (k ≫ h) where
   pullbackDefined := hk
   isGoodTriple := by
-    refine (isGoodTriple_pullback_iff (k ≫ h) hk).2 fun z hz => ?_
+    refine (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodTriple_pullback_iff (k ≫ h) hk).2 fun z hz => ?_
     have hz' : k.base z ∈ (S.D.comap h).supportSet := by
       have h1 : z ∈ ((S.D.comap h).comap k).support := by
         rwa [← Scheme.IdealSheafData.comap_comp]
       rwa [Scheme.IdealSheafData.support_comap] at h1
     obtain ⟨C, V, hV, hzV, hprin⟩ :=
-      (isGoodTriple_pullback_iff h hh.pullbackDefined).1 hh.isGoodTriple _ hz'
+      (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodTriple_pullback_iff h hh.pullbackDefined).1 hh.isGoodTriple _ hz'
     obtain ⟨-, ⟨W, hWaff, rfl⟩, hzW, hWsub⟩ :=
       Z.isBasis_affineOpens.exists_subset_of_mem_open
         (show z ∈ (k ⁻¹ᵁ (V : Y.Opens) : Set Z) from hzV) (k ⁻¹ᵁ (V : Y.Opens)).isOpen
@@ -185,7 +185,7 @@ goodness of `qᵢ ≫ h` gives, by `isGoodTriple_pullback_iff`, an affine open `
 the domain of a chart on which the extended determinantal ideals are principal; the open
 immersion identifies `Γ(Zᵢ, V)` with `Γ(Y, qᵢ(V))`, and with it the extensions to the two rings,
 so `qᵢ(V)` serves at `qᵢ(v)`. -/
-theorem isGoodOver_of_forall_comp {Y : Scheme.{u}} (h : Y ⟶ S.X) {ι : Type*}
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodOver_of_forall_comp {Y : Scheme.{u}} (h : Y ⟶ S.X) {ι : Type*}
     {Z : ι → Scheme.{u}} (q : ∀ i, Z i ⟶ Y) [∀ i, IsOpenImmersion (q i)]
     (hq : ∀ y : Y, ∃ i, y ∈ Set.range (q i)) (hgood : ∀ i, S.IsGoodOver (q i ≫ h)) :
     S.IsGoodOver h := by
@@ -193,13 +193,13 @@ theorem isGoodOver_of_forall_comp {Y : Scheme.{u}} (h : Y ⟶ S.X) {ι : Type*}
     Stacks.Divisors.isEffectiveCartierDivisor_of_forall_comap _ q hq fun i => by
       rw [← Scheme.IdealSheafData.comap_comp]
       exact (hgood i).pullbackDefined
-  refine ⟨hD, (isGoodTriple_pullback_iff h hD).2 fun y hy => ?_⟩
+  refine ⟨hD, (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodTriple_pullback_iff h hD).2 fun y hy => ?_⟩
   obtain ⟨i, v, rfl⟩ := hq y
   have hv : v ∈ (S.D.comap (q i ≫ h)).supportSet := by
     change v ∈ (S.D.comap (q i ≫ h)).support
     rwa [Scheme.IdealSheafData.comap_comp, Scheme.IdealSheafData.support_comap]
   obtain ⟨C, V, hV, hvV, hprin⟩ :=
-    (isGoodTriple_pullback_iff _ (hgood i).pullbackDefined).1 (hgood i).isGoodTriple v hv
+    (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodTriple_pullback_iff _ (hgood i).pullbackDefined).1 (hgood i).isGoodTriple v hv
   let W : Y.affineOpens := ⟨q i ''ᵁ (V : (Z i).Opens), V.property.image_of_isOpenImmersion (q i)⟩
   have hW : (W : Y.Opens) ≤ h ⁻¹ᵁ (C.U : S.X.Opens) := by
     rintro _ ⟨w, hw, rfl⟩
@@ -224,7 +224,7 @@ theorem isGoodOver_of_forall_comp {Y : Scheme.{u}} (h : Y ⟶ S.X) {ι : Type*}
 triple factors uniquely through `p`.  For `m = 𝟙 X` these are properties (1) and (2) of the tag
 (`isGoodBlowupAlong_id_iff`); for the inclusion of an open `U ⊆ X` it is the universal property
 over `U` of the blowup of an affine chart with domain `U`. -/
-structure IsGoodBlowupAlong (S : ComplexAndDivisorSituation.{u, d}) {Z : Scheme.{u}}
+structure _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodBlowupAlong (S : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d}) {Z : Scheme.{u}}
     (m : Z ⟶ S.X) {Y : Scheme.{u}} (p : Y ⟶ Z) : Prop where
   /-- The composite `p ≫ m` is good for the triple. -/
   isGoodOver : S.IsGoodOver (p ≫ m)
@@ -234,7 +234,7 @@ structure IsGoodBlowupAlong (S : ComplexAndDivisorSituation.{u, d}) {Z : Scheme.
     ∃! k : T ⟶ Y, k ≫ p = g
 
 /-- Relative to `𝟙 X`, the universal property is properties (1) and (2) of Stacks tag 0GTY. -/
-theorem isGoodBlowupAlong_id_iff {Y : Scheme.{u}} {b : Y ⟶ S.X} :
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodBlowupAlong_id_iff {Y : Scheme.{u}} {b : Y ⟶ S.X} :
     S.IsGoodBlowupAlong (𝟙 S.X) b ↔ S.IsGoodBlowup b := by
   constructor <;>
     exact fun hb => ⟨by simpa using hb.isGoodOver,
@@ -245,31 +245,31 @@ namespace IsGoodBlowupAlong
 variable {Z Y : Scheme.{u}} {m : Z ⟶ S.X} {p : Y ⟶ Z}
 
 /-- The factorization through `p` of a morphism `g` to `Z` with `g ≫ m` good. -/
-def lift (hp : S.IsGoodBlowupAlong m p) {T : Scheme.{u}} (g : T ⟶ Z)
+def _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodBlowupAlong.lift (hp : S.IsGoodBlowupAlong m p) {T : Scheme.{u}} (g : T ⟶ Z)
     (hg : S.IsGoodOver (g ≫ m)) : T ⟶ Y :=
   (hp.existsUnique_lift g hg).exists.choose
 
 /-- The factorization through `p` is a factorization. -/
 @[reassoc (attr := simp)]
-theorem lift_fac (hp : S.IsGoodBlowupAlong m p) {T : Scheme.{u}} (g : T ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodBlowupAlong.lift_fac (hp : S.IsGoodBlowupAlong m p) {T : Scheme.{u}} (g : T ⟶ Z)
     (hg : S.IsGoodOver (g ≫ m)) : hp.lift g hg ≫ p = g :=
   (hp.existsUnique_lift g hg).exists.choose_spec
 
 /-- Every factorization through `p` is the chosen one. -/
-theorem eq_lift (hp : S.IsGoodBlowupAlong m p) {T : Scheme.{u}} {g : T ⟶ Z}
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodBlowupAlong.eq_lift (hp : S.IsGoodBlowupAlong m p) {T : Scheme.{u}} {g : T ⟶ Z}
     (hg : S.IsGoodOver (g ≫ m)) {k : T ⟶ Y} (hk : k ≫ p = g) : k = hp.lift g hg :=
   (hp.existsUnique_lift g hg).unique hk (hp.lift_fac g hg)
 
 /-- Two morphisms into the source of `p` agree as soon as their composites with `p` agree and
 are good for the triple after composing with `m`. -/
-theorem hom_ext (hp : S.IsGoodBlowupAlong m p) {T : Scheme.{u}} {k k' : T ⟶ Y}
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodBlowupAlong.hom_ext (hp : S.IsGoodBlowupAlong m p) {T : Scheme.{u}} {k k' : T ⟶ Y}
     (hk : k ≫ p = k' ≫ p) (hg : S.IsGoodOver ((k ≫ p) ≫ m)) : k = k' :=
   (hp.eq_lift hg rfl).trans (hp.eq_lift hg hk.symm).symm
 
 /-- Two morphisms with the universal property relative to the same `m` are isomorphic over
 `Z`.  Each factors through the other, and both composites are identities by uniqueness of the
 factorization of a morphism through itself. -/
-theorem exists_iso {Y' : Scheme.{u}} {p' : Y' ⟶ Z} (hp : S.IsGoodBlowupAlong m p)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodBlowupAlong.exists_iso {Y' : Scheme.{u}} {p' : Y' ⟶ Z} (hp : S.IsGoodBlowupAlong m p)
     (hp' : S.IsGoodBlowupAlong m p') : ∃ e : Y' ≅ Y, e.hom ≫ p = p' := by
   refine ⟨⟨hp.lift p' hp'.isGoodOver, hp'.lift p hp.isGoodOver, ?_, ?_⟩,
     hp.lift_fac p' hp'.isGoodOver⟩
@@ -279,7 +279,7 @@ theorem exists_iso {Y' : Scheme.{u}} {p' : Y' ⟶ Z} (hp : S.IsGoodBlowupAlong m
 /-- **Restriction of the universal property along an open immersion.**  If `p` has the universal
 property relative to `m`, `j : Z' ⟶ Z` is an open immersion and `snd` is the base change of `p`
 along `j`, then `snd` has the universal property relative to `j ≫ m`. -/
-theorem of_isPullback (hp : S.IsGoodBlowupAlong m p) {Z' P : Scheme.{u}} (j : Z' ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodBlowupAlong.of_isPullback (hp : S.IsGoodBlowupAlong m p) {Z' P : Scheme.{u}} (j : Z' ⟶ Z)
     [IsOpenImmersion j] {fst : P ⟶ Y} {snd : P ⟶ Z'} (hP : IsPullback fst snd p j) :
     S.IsGoodBlowupAlong (j ≫ m) snd where
   isGoodOver := by
@@ -302,7 +302,7 @@ with `a ≫ p = q ≫ j` exhibits `Y'` as the part of `Y` over `Z'`: the base ch
 `j` has the same universal property as `q` by `IsGoodBlowupAlong.of_isPullback`, so the two are
 isomorphic over `Z'`, and `a` is the comparison morphism by uniqueness of factorizations
 through `p`. -/
-theorem isPullback (hp : S.IsGoodBlowupAlong m p) {Z' Y' : Scheme.{u}} (j : Z' ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodBlowupAlong.isPullback (hp : S.IsGoodBlowupAlong m p) {Z' Y' : Scheme.{u}} (j : Z' ⟶ Z)
     [IsOpenImmersion j] {m' : Z' ⟶ S.X} (hm : j ≫ m = m') {q : Y' ⟶ Z'}
     (hq : S.IsGoodBlowupAlong m' q) (a : Y' ⟶ Y) (ha : a ≫ p = q ≫ j) :
     IsPullback a q p j := by
@@ -321,8 +321,8 @@ clause (1) of Stacks tag 0GTY over the chart,
 `AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.isGoodOver_chartBlowupToBase`, together
 with clause (2) over it,
 `AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.existsUnique_lift_chartBlowup`. -/
-theorem AffineChart.isGoodBlowupAlong_blowUpToBase (C : AffineChart S) :
-    S.IsGoodBlowupAlong (C.U : S.X.Opens).ι (blowUpToBase C.blowupCentreIdealSheaf) :=
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.isGoodBlowupAlong_blowUpToBase (C : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart S) :
+    S.IsGoodBlowupAlong (C.U : S.X.Opens).ι (Stacks.AlgebraicGeometry.blowUpToBase C.blowupCentreIdealSheaf) :=
   ⟨C.isGoodOver_chartBlowupToBase, fun g hg => C.existsUnique_lift_chartBlowup g hg⟩
 
 /-- **Stacks tag 0GTY, over an affine chart.**  For every affine chart `(U, A, f, M^•)` of the
@@ -334,14 +334,14 @@ The chart need not be one of those used to glue `X'`: the blowup of any chart ha
 property over its domain, and so does the part of `b` over it. -/
 @[stacks 0GTY "over every affine chart, b is the blowing up in the product of the \
 determinantal ideals"]
-theorem exists_isPullback_blowUpToBase (S : ComplexAndDivisorSituation.{u, d})
-    (C : AffineChart S) :
-    ∃ e : blowUp C.blowupCentreIdealSheaf ⟶ S.goodBlowup,
-      IsPullback e (blowUpToBase C.blowupCentreIdealSheaf) S.goodBlowupToBase
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.exists_isPullback_blowUpToBase (S : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d})
+    (C : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart S) :
+    ∃ e : Stacks.AlgebraicGeometry.blowUp C.blowupCentreIdealSheaf ⟶ S.goodBlowup,
+      IsPullback e (Stacks.AlgebraicGeometry.blowUpToBase C.blowupCentreIdealSheaf) S.goodBlowupToBase
         (C.U : S.X.Opens).ι := by
   have hb := S.isGoodBlowup_goodBlowupToBase
   obtain ⟨e, he, -⟩ := hb.existsUnique_lift C.chartBlowupToBase C.isGoodOver_chartBlowupToBase
-  exact ⟨e, (isGoodBlowupAlong_id_iff.2 hb).isPullback (C.U : S.X.Opens).ι (Category.comp_id _)
+  exact ⟨e, (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodBlowupAlong_id_iff.2 hb).isPullback (C.U : S.X.Opens).ι (Category.comp_id _)
     C.isGoodBlowupAlong_blowUpToBase e he⟩
 
 end AlgebraicGeometry.ComplexAndDivisorSituation

@@ -52,7 +52,7 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 a finite flat `S`-algebra of constant rank `a`, then the rank of `T` over `R` at a prime is `a`
 times the rank of `S` there. Over the residue field `K` of the prime, the fibre `B = K ⊗[R] S` is
 Artinian, so `B ⊗[S] T` is free of rank `a` over it, and `B ⊗[S] T` is the fibre of `T`. -/
-private theorem rankAtStalk_eq_mul_of_isScalarTower {R S T : Type u} [CommRing R] [CommRing S]
+private theorem _root_.Stacks.rankAtStalk_eq_mul_of_isScalarTower {R S T : Type u} [CommRing R] [CommRing S]
     [CommRing T] [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T]
     [Module.Finite R S] [Module.Flat R S] [Module.Finite S T] [Module.Flat S T] (a : ℕ)
     (h : ∀ q : PrimeSpectrum S, Module.rankAtStalk T q = a) (p : PrimeSpectrum R) :
@@ -85,7 +85,7 @@ namespace AlgebraicGeometry
 
 /-- For a finite flat morphism of affine schemes, the rank function at a point is the rank of
 the global sections map at the corresponding prime. -/
-private theorem finrank_eq_ringHom_finrank_appTop {X S : Scheme.{u}} [IsAffine X] [IsAffine S]
+private theorem _root_.Stacks.AlgebraicGeometry.finrank_eq_ringHom_finrank_appTop {X S : Scheme.{u}} [IsAffine X] [IsAffine S]
     (f : X ⟶ S) [Flat f] [IsFinite f] (s : S) :
     f.finrank s = f.appTop.hom.finrank (S.isoSpec.hom s) := by
   have hpb : IsPullback X.isoSpec.inv (Spec.map f.appTop) f S.isoSpec.inv :=
@@ -99,7 +99,7 @@ private theorem finrank_eq_ringHom_finrank_appTop {X S : Scheme.{u}} [IsAffine X
   simp
 
 /-- A morphism that is finite locally free of some degree is finite and flat. -/
-private theorem isFinite_and_flat_of_isFiniteLocallyFreeOfRank {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem _root_.Stacks.AlgebraicGeometry.isFinite_and_flat_of_isFiniteLocallyFreeOfRank {X Y : Scheme.{u}} (f : X ⟶ Y)
     (a : ℕ) [Stacks.Morphisms.IsFiniteLocallyFreeOfRank f a] : IsFinite f ∧ Flat f := by
   obtain ⟨h1, h2, -⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation f).mp
@@ -108,7 +108,7 @@ private theorem isFinite_and_flat_of_isFiniteLocallyFreeOfRank {X Y : Scheme.{u}
 
 /-- The affine-target case of `Scheme.Hom.finrank_comp_of_isFiniteLocallyFreeOfRank`: on global
 sections it is `rankAtStalk_eq_mul_of_isScalarTower`. -/
-private theorem finrank_comp_of_isAffine {X Y Z : Scheme.{u}} [IsAffine Z] (f : X ⟶ Y)
+private theorem _root_.Stacks.AlgebraicGeometry.finrank_comp_of_isAffine {X Y Z : Scheme.{u}} [IsAffine Z] (f : X ⟶ Y)
     (g : Y ⟶ Z) (a : ℕ) [Stacks.Morphisms.IsFiniteLocallyFreeOfRank f a] [IsFinite f] [Flat f]
     [IsFinite g] [Flat g] (z : Z) : (f ≫ g).finrank z = a * g.finrank z := by
   have : IsAffine Y := isAffine_of_isAffineHom g
@@ -124,16 +124,16 @@ private theorem finrank_comp_of_isAffine {X Y Z : Scheme.{u}} [IsAffine Z] (f : 
   have : Module.Flat Γ(Y, ⊤) Γ(X, ⊤) := f.flat_appTop
   have hmod := (Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_module_of_isAffine f a rfl).mp
     inferInstance
-  rw [finrank_eq_ringHom_finrank_appTop, finrank_eq_ringHom_finrank_appTop]
-  exact rankAtStalk_eq_mul_of_isScalarTower a
-    (Module.rankAtStalk_eq_of_isFiniteLocallyFreeOfRank a hmod) _
+  rw [Stacks.AlgebraicGeometry.finrank_eq_ringHom_finrank_appTop, Stacks.AlgebraicGeometry.finrank_eq_ringHom_finrank_appTop]
+  exact Stacks.rankAtStalk_eq_mul_of_isScalarTower a
+    (Stacks.Module.rankAtStalk_eq_of_isFiniteLocallyFreeOfRank a hmod) _
 
 /-- The rank function of a composite `f ≫ g` with `f` finite locally free of degree `a` and `g`
 finite and flat is `a` times the rank function of `g`. -/
-theorem Scheme.Hom.finrank_comp_of_isFiniteLocallyFreeOfRank {X Y Z : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.finrank_comp_of_isFiniteLocallyFreeOfRank {X Y Z : Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ Z) (a : ℕ) [Stacks.Morphisms.IsFiniteLocallyFreeOfRank f a] [IsFinite g] [Flat g]
     (z : Z) : (f ≫ g).finrank z = a * g.finrank z := by
-  obtain ⟨_, _⟩ := isFinite_and_flat_of_isFiniteLocallyFreeOfRank f a
+  obtain ⟨_, _⟩ := Stacks.AlgebraicGeometry.isFinite_and_flat_of_isFiniteLocallyFreeOfRank f a
   obtain ⟨y, hy⟩ := Z.affineCover.covers z
   let ι := Z.affineCover.f (Z.affineCover.idx z)
   have sq := (IsPullback.of_hasPullback f (pullback.fst g ι)).paste_vert
@@ -142,7 +142,7 @@ theorem Scheme.Hom.finrank_comp_of_isFiniteLocallyFreeOfRank {X Y Z : Scheme.{u}
     .of_isPullback (IsPullback.of_hasPullback f (pullback.fst g ι))
   rw [← hy, ← Scheme.Hom.finrank_of_isPullback _ _ _ _ sq y,
     ← Scheme.Hom.finrank_pullback_snd g ι y]
-  exact finrank_comp_of_isAffine _ _ a y
+  exact Stacks.AlgebraicGeometry.finrank_comp_of_isAffine _ _ a y
 
 end AlgebraicGeometry
 
@@ -159,8 +159,8 @@ theorem isFiniteLocallyFreeOfRank_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g 
     {a c : ℕ} (ha : 0 < a) [IsFiniteLocallyFreeOfRank f a] [IsFiniteLocallyFreeOfRank (f ≫ g) c]
     [IsSeparated g] [LocallyOfFinitePresentation g] :
     IsFiniteLocallyFreeOfRank g (c / a) := by
-  obtain ⟨_, _⟩ := isFinite_and_flat_of_isFiniteLocallyFreeOfRank f a
-  obtain ⟨_, _⟩ := isFinite_and_flat_of_isFiniteLocallyFreeOfRank (f ≫ g) c
+  obtain ⟨_, _⟩ := AlgebraicGeometry.isFinite_and_flat_of_isFiniteLocallyFreeOfRank f a
+  obtain ⟨_, _⟩ := AlgebraicGeometry.isFinite_and_flat_of_isFiniteLocallyFreeOfRank (f ≫ g) c
   have hfr := (isFiniteLocallyFreeOfRank_iff_forall_finrank_eq f a).mp inferInstance
   have : Surjective f := f.one_le_finrank_iff_surjective.mp fun y ↦ (hfr y).symm ▸ ha
   have : UniversallyClosed g := UniversallyClosed.of_comp_surjective f g
@@ -168,11 +168,11 @@ theorem isFiniteLocallyFreeOfRank_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g 
     rw [← Set.image_preimage_eq (g ⁻¹' {z}) f.surjective]
     exact ((f ≫ g).finite_preimage_singleton z).image f
   have : IsFinite g := by
-    refine ((IsFinite.tfae_isProper_finite_preimage_singleton g).out 1 4).mpr ?_
+    refine ((AlgebraicGeometry.IsFinite.tfae_isProper_finite_preimage_singleton g).out 1 4).mpr ?_
     exact ⟨inferInstance, inferInstance, inferInstance, hfib⟩
-  have : Flat g := flat_of_comp_of_surjective_flat f g
+  have : Flat g := AlgebraicGeometry.flat_of_comp_of_surjective_flat f g
   have hc (z : Z) : c = a * g.finrank z := by
-    rw [← Scheme.Hom.finrank_comp_of_isFiniteLocallyFreeOfRank f g a z]
+    rw [← AlgebraicGeometry.Scheme.Hom.finrank_comp_of_isFiniteLocallyFreeOfRank f g a z]
     exact ((isFiniteLocallyFreeOfRank_iff_forall_finrank_eq (f ≫ g) c).mp inferInstance z).symm
   refine (isFiniteLocallyFreeOfRank_iff_forall_finrank_eq g (c / a)).mpr fun z ↦ ?_
   rw [hc z, Nat.mul_div_cancel_left _ ha]

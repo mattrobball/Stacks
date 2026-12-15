@@ -27,17 +27,19 @@ such as open immersions and isomorphisms.
 * [Stacks Project, Tag 08IA](https://stacks.math.columbia.edu/tag/08IA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Tor independence of `f : X ⟶ S` and `g : Y ⟶ S` at points `x` and `y` with the same image:
 the local rings `𝒪_{X,x}` and `𝒪_{Y,y}` are Tor independent over `𝒪_{S,f x}`. -/
-def TorIndependentAt {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (x : X) (y : Y)
+def TorIndependentAt {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (x : X) (y : Y)
     (h : f.base x = g.base y) : Prop :=
   letI : Algebra (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
     (f.stalkMap x).hom.toAlgebra
@@ -47,7 +49,7 @@ def TorIndependentAt {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (x : X) (y
     (Y.presheaf.stalk y)
 
 /-- Tor independence is Tor independence at every pair of points with the same image. -/
-theorem torIndependent_iff_forall_torIndependentAt {S X Y : Scheme.{u}} (f : X ⟶ S)
+theorem torIndependent_iff_forall_torIndependentAt {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (g : Y ⟶ S) : TorIndependent f g ↔ ∀ x y h, TorIndependentAt f g x y h :=
   Iff.rfl
 
@@ -73,7 +75,7 @@ theorem algebraTorIndependent_iff_of_isIso {R A B R₁ A₁ B₁ : CommRingCat.{
 
 /-- The transport along an equality of points is the isomorphism of stalks of inseparable
 points. -/
-theorem eqToHom_stalk_eq_stalkCongr {S : Scheme.{u}} {p q : S} (h : p = q) :
+theorem eqToHom_stalk_eq_stalkCongr {S : AlgebraicGeometry.Scheme.{u}} {p q : S} (h : p = q) :
     eqToHom (congrArg (fun z ↦ S.presheaf.stalk z) h) =
       (S.presheaf.stalkCongr (.of_eq h)).hom := by
   subst h
@@ -81,20 +83,20 @@ theorem eqToHom_stalk_eq_stalkCongr {S : Scheme.{u}} {p q : S} (h : p = q) :
 
 /-- The stalk maps of two factorizations of one morphism agree, up to the isomorphism of stalks
 at the two (equal) images of the point. -/
-theorem stalkMap_comp_eq_of_comp_eq {X Y Y' Z : Scheme.{u}} (u : X ⟶ Y) (v : Y ⟶ Z)
+theorem stalkMap_comp_eq_of_comp_eq {X Y Y' Z : AlgebraicGeometry.Scheme.{u}} (u : X ⟶ Y) (v : Y ⟶ Z)
     (u' : X ⟶ Y') (v' : Y' ⟶ Z) (e : u ≫ v = u' ≫ v') (x : X)
     (hx : v.base (u.base x) = v'.base (u'.base x)) :
     v.stalkMap (u.base x) ≫ u.stalkMap x =
       (Z.presheaf.stalkCongr (.of_eq hx)).hom ≫
         v'.stalkMap (u'.base x) ≫ u'.stalkMap x := by
-  have key := Scheme.Hom.stalkMap_congr_hom (u ≫ v) (u' ≫ v') e x
-  rw [Scheme.Hom.stalkMap_comp, Scheme.Hom.stalkMap_comp] at key
+  have key := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (u ≫ v) (u' ≫ v') e x
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp, AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at key
   exact key
 
 /-- For a commutative square `b ≫ g₁ = g ≫ c`, the two maps `𝒪_{S₁,f₁(a x)} ⟶ 𝒪_{Y,y}` built
 from stalk maps and isomorphisms of stalks at equal points, one through `𝒪_{Y₁,b y}` and one
 through `𝒪_{S,f x}`, agree. -/
-theorem stalkMap_square_of_comp_eq {S X Y S₁ X₁ Y₁ : Scheme.{u}} {f : X ⟶ S}
+theorem stalkMap_square_of_comp_eq {S X Y S₁ X₁ Y₁ : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {g : Y ⟶ S} {f₁ : X₁ ⟶ S₁} {g₁ : Y₁ ⟶ S₁} {a : X ⟶ X₁} (b : Y ⟶ Y₁) (c : S ⟶ S₁)
     (hb : b ≫ g₁ = g ≫ c) {x : X} {y : Y} (h : f.base x = g.base y)
     (h₁ : f₁.base (a.base x) = g₁.base (b.base y)) (h₂ : f₁.base (a.base x) = c.base (f.base x))
@@ -107,7 +109,7 @@ theorem stalkMap_square_of_comp_eq {S X Y S₁ X₁ Y₁ : Scheme.{u}} {f : X �
         (S₁.presheaf.stalkCongr (e₁.trans e₂)).hom :=
     TopCat.Presheaf.stalkSpecializes_comp _ e₂.ge e₁.ge
   rw [Category.assoc, stalkMap_comp_eq_of_comp_eq b g₁ g c hb y h₃, Category.assoc,
-    Scheme.Hom.stalkMap_congr_point_assoc c (f.base x) (g.base y) h, reassoc_of% hcomp,
+    AlgebraicGeometry.Scheme.Hom.stalkMap_congr_point_assoc c (f.base x) (g.base y) h, reassoc_of% hcomp,
     reassoc_of% hcomp]
 
 /-- **Transport of Tor independence at a point.** Let `a`, `b`, `c` be morphisms from the data
@@ -115,7 +117,7 @@ theorem stalkMap_square_of_comp_eq {S X Y S₁ X₁ Y₁ : Scheme.{u}} {f : X �
 structure morphisms, and inducing isomorphisms of local rings at `x`, `y` and `f x`. Then `f₁`
 and `g₁` are Tor independent at `a x`, `b y` exactly when `f` and `g` are Tor independent at
 `x`, `y`. -/
-theorem torIndependentAt_iff_of_isIso_stalkMap {S X Y S₁ X₁ Y₁ : Scheme.{u}} {f : X ⟶ S}
+theorem torIndependentAt_iff_of_isIso_stalkMap {S X Y S₁ X₁ Y₁ : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {g : Y ⟶ S} {f₁ : X₁ ⟶ S₁} {g₁ : Y₁ ⟶ S₁} (a : X ⟶ X₁) (b : Y ⟶ Y₁) (c : S ⟶ S₁)
     (ha : a ≫ f₁ = f ≫ c) (hb : b ≫ g₁ = g ≫ c) {x : X} {y : Y} (h : f.base x = g.base y)
     (h₁ : f₁.base (a.base x) = g₁.base (b.base y))
@@ -135,7 +137,7 @@ theorem torIndependentAt_iff_of_isIso_stalkMap {S X Y S₁ X₁ Y₁ : Scheme.{u
   · exact stalkMap_square_of_comp_eq b c hb h h₁ h₂ h₃
 
 /-- Tor independence at a pair of points is symmetric. -/
-theorem torIndependentAt_symm {S X Y : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S} {x : X} {y : Y}
+theorem torIndependentAt_symm {S X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S} {x : X} {y : Y}
     (h : f.base x = g.base y) (H : TorIndependentAt f g x y h) :
     TorIndependentAt g f y x h.symm := by
   unfold TorIndependentAt at H ⊢
@@ -149,9 +151,10 @@ theorem torIndependentAt_symm {S X Y : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S} {
   let : Algebra (S.presheaf.stalk (f.base x)) (Y.presheaf.stalk y) :=
     (eqToHom (congrArg (fun z ↦ S.presheaf.stalk z) h) ≫ g.stalkMap y).hom.toAlgebra
   intro p hp
-  obtain ⟨e⟩ := _root_.tor_symm_canonically_iso (S.presheaf.stalk (f.base x)) p
+  obtain ⟨e⟩ := tor_symm_canonically_iso (S.presheaf.stalk (f.base x)) p
   exact (H p hp).of_iso ((e.app (ModuleCat.of _ _)).app (ModuleCat.of _ _))
 
 end AlgebraicGeometry
 
 end
+end Stacks

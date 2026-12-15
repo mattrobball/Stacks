@@ -44,12 +44,13 @@ vanishing first derived limit, which exist by Tag 091D.
 
 * [Stacks Project, Tag 091E](https://stacks.math.columbia.edu/tag/091E)
 -/
+namespace Stacks
 section
 
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits DerivedCategory
+open _root_.CategoryTheory Limits _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -115,7 +116,7 @@ section
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits DerivedCategory
+open _root_.CategoryTheory Limits _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 namespace ModuleInverseLimitGlobalSections
 
@@ -847,3 +848,4 @@ end ModuleInverseLimitGlobalSections
 end
 
 end
+end Stacks

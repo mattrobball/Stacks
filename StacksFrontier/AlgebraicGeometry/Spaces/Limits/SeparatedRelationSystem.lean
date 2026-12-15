@@ -80,16 +80,18 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03BS](https://stacks.math.columbia.edu/tag/03BS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The self fibre product of an affine chart of a separated algebraic space is affine.**  Let
 `Y` be a presheaf on the big fppf site of `S` whose absolute diagonal is a closed immersion — a
@@ -196,3 +198,4 @@ end LimitSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

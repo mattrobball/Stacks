@@ -68,7 +68,7 @@ the pushforward of an *injective* module, which is what the vanishing below need
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -122,7 +122,7 @@ composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of ringed spaces and `ℐ` 
 theorem isZero_rightDerivedPlus_modulePushforward_obj_injective
     {X Y Z : RingedSpace.{u, u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (I : SheafOfModules.{u} (structureSheafRing X)) [Injective I] (p : ℤ) (hp : 0 < p) :
-    IsZero (((modulePushforward g).rightDerivedPlus p).obj ((modulePushforward f).obj I)) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (modulePushforward g) p)).obj ((modulePushforward f).obj I)) :=
   let _ : TopCat.Presheaf.IsFlasque (X := TopCat.of Y.carrier)
       ((SheafOfModules.toSheaf (structureSheafRing Y)).obj ((modulePushforward f).obj I)).obj :=
     Stacks.Cohomology.PushforwardAcyclic.modulePushforward_underlying_isFlasque f I
@@ -140,8 +140,8 @@ This is the hypothesis `hFG` of
 theorem rightAcyclic_modulePushforward_obj_injective
     {X Y Z : RingedSpace.{u, u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (I : SheafOfModules.{u} (structureSheafRing X)) [Injective I] :
-    (modulePushforward g).rightAcyclic ((modulePushforward f).obj I) :=
-  ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus (modulePushforward g)
+    (CategoryTheory.Functor.rightAcyclic (modulePushforward g) ((modulePushforward f).obj I)) :=
+  ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus (modulePushforward g)
       ((modulePushforward f).obj I)).2 inferInstance).2
     fun p hp => isZero_rightDerivedPlus_modulePushforward_obj_injective f g I p hp
 

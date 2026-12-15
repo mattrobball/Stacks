@@ -30,13 +30,15 @@ morphism is unramified); the second half is the étale invariance of weakly asso
 * [Stacks Project, Tag 05IG](https://stacks.math.columbia.edu/tag/05IG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TensorProduct IsLocalRing
+open _root_.CategoryTheory _root_.TensorProduct _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Weak association descends from the local ring of an étale neighbourhood.** Let `U` be an
 étale neighbourhood of a scheme `S`, let `R' = 𝒪_{U, u}` be the local ring at its distinguished
@@ -44,7 +46,7 @@ point, an `𝒪_{S, e u}`-algebra through the stalk map of `e : U ⟶ S`, and le
 quasi-coherent `𝒪_S`-module. If a nonzero `y ∈ R' ⊗ G_{e u}` is killed by a power of every
 element of the maximal ideal of `𝒪_{S, e u}`, then `e u` is weakly associated to `G`. -/
 theorem isWeaklyAssociatedPoint_of_ne_zero_of_etaleNeighborhood_stalk
-    {S : Scheme.{u}} {c : S} (U : EtaleNeighborhood S c) (G : S.Modules) [G.IsQuasicoherent] :
+    {S : AlgebraicGeometry.Scheme.{u}} {c : S} (U : EtaleNeighborhood S c) (G : S.Modules) [G.IsQuasicoherent] :
     letI : Algebra (S.presheaf.stalk (U.toBase U.point)) (U.scheme.presheaf.stalk U.point) :=
       (U.toBase.stalkMap U.point).hom.toAlgebra
     ∀ y : U.scheme.presheaf.stalk U.point ⊗[S.presheaf.stalk (U.toBase U.point)]
@@ -59,7 +61,7 @@ theorem isWeaklyAssociatedPoint_of_ne_zero_of_etaleNeighborhood_stalk
       (algebraMap (S.presheaf.stalk (U.toBase U.point)) (U.scheme.presheaf.stalk U.point)) =
         maximalIdeal (U.scheme.presheaf.stalk U.point) := by
     refine map_maximalIdeal_eq_of_etale_fibers U.toBase (fun s => ?_) U.point
-    change Etale (Limits.pullback.snd U.toBase (S.fromSpecResidueField s))
+    change AlgebraicGeometry.Etale (Limits.pullback.snd U.toBase (S.fromSpecResidueField s))
     infer_instance
   -- `𝔪_{R'}` is weakly associated to `R' ⊗ G_{e u}`
   have h1 : IsWeaklyAssociatedPrime (U.scheme.presheaf.stalk U.point)
@@ -81,7 +83,7 @@ theorem isWeaklyAssociatedPoint_of_ne_zero_of_etaleNeighborhood_stalk
       exact ⟨k, (mem_annihilatorOfElem_semiring_iff y _).mpr (by rw [← map_pow, algebraMap_smul,
         hk])⟩
   -- the stalk of the pullback at `u` is `R' ⊗ G_{e u}`
-  let H := (Scheme.Modules.pullback U.toBase).obj G
+  let H := (AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj G
   let : Module (U.scheme.presheaf.stalk U.point)
       (TopCat.Presheaf.stalk (C := Ab.{u}) H.val.presheaf U.point) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
@@ -105,8 +107,8 @@ tensor product taken over the ring of sections `Γ(S, V)` of an affine open `V �
 over the local ring at `s`, the point `s` only propositionally equal to the image of the
 distinguished point, and the torsion condition imposed on the prime of `Γ(S, V)` at `s`. -/
 theorem isWeaklyAssociatedPoint_of_ne_zero_of_etaleNeighborhood_affineOpen
-    {S : Scheme.{u}} {c : S} (U : EtaleNeighborhood S c) (G : S.Modules) [G.IsQuasicoherent]
-    {s : S} (hs : U.toBase U.point = s) {V : S.Opens} (hV : IsAffineOpen V) (hsV : s ∈ V)
+    {S : AlgebraicGeometry.Scheme.{u}} {c : S} (U : EtaleNeighborhood S c) (G : S.Modules) [G.IsQuasicoherent]
+    {s : S} (hs : U.toBase U.point = s) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hsV : s ∈ V)
     [Algebra Γ(S, V) (U.scheme.presheaf.stalk U.point)]
     (halg : ∀ r : Γ(S, V), algebraMap Γ(S, V) (U.scheme.presheaf.stalk U.point) r =
       U.toBase.stalkMap U.point (S.presheaf.germ V (U.toBase U.point) (hs ▸ hsV) r))
@@ -160,3 +162,4 @@ theorem isWeaklyAssociatedPoint_of_ne_zero_of_etaleNeighborhood_affineOpen
 end AlgebraicGeometry
 
 end
+end Stacks

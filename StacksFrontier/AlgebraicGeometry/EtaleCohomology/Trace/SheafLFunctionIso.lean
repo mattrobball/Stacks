@@ -23,25 +23,25 @@ universe u w r
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
   [HasColimitsOfSize.{u, u} (ModuleCat.{w} Λ)] [HasLimitsOfSize.{u, u} (ModuleCat.{w} Λ)]
   [IsLocalRing Λ] {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f]
 
 /-- Isomorphic sheaves have the same local factors at the closed points. -/
 public theorem charPowerSeries_frobeniusStalkEnd_of_iso
-    {F G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)} (e : F ≅ G)
-    (hfin : ∀ s : GeometricPoint X.obj,
-      Module.Finite Λ ((etaleModuleStalkFunctor B X Λ s).obj F))
-    (hproj : ∀ s : GeometricPoint X.obj,
-      Module.Projective Λ ((etaleModuleStalkFunctor B X Λ s).obj F))
+    {F G : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)} (e : F ≅ G)
+    (hfin : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+      Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F))
+    (hproj : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+      Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F))
     (x : closedPoints X.obj) (d : ℕ) :
     charPowerSeries (frobeniusStalkEnd B X Λ F f x) d =
       charPowerSeries (frobeniusStalkEnd B X Λ G f x) d := by
   have := finite_residueField f x.val x.property
-  have := finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) F (hfin _)
+  have := AlgebraicGeometry.finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) F (hfin _)
   have := projective_sheafFiber_sheafEquiv B X Λ F (geometricPointAt X.obj x.val) (hproj _)
-  let L := (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).functor
+  let L := (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).functor
   let Φ := (Scheme.pointSmallEtale (geometricPointAt X.obj x.val).hom).sheafFiber
     (A := ModuleCat.{w} Λ)
   let E := Φ.mapIso (L.mapIso e)
@@ -56,15 +56,15 @@ public theorem charPowerSeries_frobeniusStalkEnd_of_iso
 
 /-- **Isomorphic sheaves have the same L-function.** -/
 public theorem lFunctionOfSheaf_congr_iso [QuasiCompact f]
-    {F G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)} (e : F ≅ G)
-    (hfinF : ∀ s : GeometricPoint X.obj,
-      Module.Finite Λ ((etaleModuleStalkFunctor B X Λ s).obj F))
-    (hprojF : ∀ s : GeometricPoint X.obj,
-      Module.Projective Λ ((etaleModuleStalkFunctor B X Λ s).obj F))
-    (hfinG : ∀ s : GeometricPoint X.obj,
-      Module.Finite Λ ((etaleModuleStalkFunctor B X Λ s).obj G))
-    (hprojG : ∀ s : GeometricPoint X.obj,
-      Module.Projective Λ ((etaleModuleStalkFunctor B X Λ s).obj G)) :
+    {F G : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)} (e : F ≅ G)
+    (hfinF : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+      Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F))
+    (hprojF : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+      Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F))
+    (hfinG : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+      Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj G))
+    (hprojG : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+      Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj G)) :
     lFunctionOfSheaf B X Λ F f hfinF hprojF = lFunctionOfSheaf B X Λ G f hfinG hprojG := by
   refine FrobeniusMatrices.lFunction_congr _ fun x => ?_
   rw [FrobeniusMatrices.localFactor, FrobeniusMatrices.localFactor, localEulerFactor,

@@ -32,7 +32,7 @@ universe u
 
 namespace Stacks.Duality
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
 
 /-- **The chart model of `f^!𝒪_Y` lies in `D^b_Coh` of the chart ring, `f` perfect.** For an
 affine open `U ⊆ X` over an affine open `V ⊆ Y` and a polynomial presentation `p` of the chart
@@ -43,7 +43,7 @@ Each chart ring map is a perfect ring map, by the chart property of [Stacks, Tag
 (`AlgebraicGeometry.HasRingHomProperty.appLE`), and [Stacks, Tag 0BZK] (2) carries `Γ(Y, V)` in
 degree zero, which lies in `D^b_Coh(Γ(Y, V))`, into `D^b_Coh(Γ(X, U))`. -/
 theorem derivedCategoryBBounded_upperShriekFunctor_structureModel_of_perfect
-    [Perfect f.left]
+    [AlgebraicGeometry.Perfect f.left]
     {U : X.left.Opens} (hU : IsAffineOpen U) {V : Y.left.Opens} (hV : IsAffineOpen V)
     (hUV : U ≤ f.left ⁻¹ᵁ V)
     (p : Dualizing.PolynomialPresentation (f.left.appLE V U hUV).hom) :
@@ -61,7 +61,7 @@ theorem derivedCategoryBBounded_upperShriekFunctor_structureModel_of_perfect
   have hUn : IsNoetherianRing Γ(X.left, U) :=
     IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   exact Dualizing.upperShriekFunctor_derivedCategoryBBounded_of_perfect.{u, u} p
-    (HasRingHomProperty.appLE @Perfect f.left ‹_› ⟨V, hV⟩ ⟨U, hU⟩ hUV)
+    (HasRingHomProperty.appLE @AlgebraicGeometry.Perfect f.left ‹_› ⟨V, hV⟩ ⟨U, hU⟩ hUV)
     (derivedCategoryBBounded_structureModel (Y := Y) V)
 
 end Stacks.Duality

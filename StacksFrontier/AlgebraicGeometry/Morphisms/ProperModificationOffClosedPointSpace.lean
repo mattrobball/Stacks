@@ -41,18 +41,18 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-local notation "𝒯" => BigFppfOver.toScheme B S hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
-attribute [local instance] Space.pointTopology
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology
 
 /-- The set of points of a represented sheaf `h_V` lying over a closed subset of the scheme `V`
 is closed in the point topology. -/
-theorem isClosed_preimage_pointsToScheme {V : BigFppfOver B S hS} {C : Set ((𝒯).obj V)}
-    (hC : IsClosed C) : IsClosed (pointsToScheme B S hS V ⁻¹' C) := by
-  rw [isClosed_pointTopology_yoneda_iff_isClosed_image,
-    Set.image_preimage_eq _ (surjective_pointsToScheme B S hS V)]
+theorem _root_.Stacks.AlgebraicGeometry.Space.isClosed_preimage_pointsToScheme {V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {C : Set ((𝒯).obj V)}
+    (hC : IsClosed C) : IsClosed (Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS V ⁻¹' C) := by
+  rw [Stacks.AlgebraicGeometry.Space.isClosed_pointTopology_yoneda_iff_isClosed_image,
+    Set.image_preimage_eq _ (Stacks.AlgebraicGeometry.Space.surjective_pointsToScheme B S hS V)]
   exact hC
 
 /-- **An isomorphism over an open of a scheme of the site is an isomorphism of the represented
@@ -61,12 +61,12 @@ site, `Z` a set of points of `h_V`, and `U` an open of the scheme `V` containing
 outside `Z`. If the underlying morphism of schemes is an isomorphism over `U`, then the base
 change of `h_g` to the open subspace of `h_V` cut out by the complement of `Z` is an
 isomorphism. -/
-theorem isIso_pullback_snd_yoneda_map_openSubspaceOfPoints {V W : BigFppfOver B S hS}
-    (g : W ⟶ V) (Z : Set (points B S hS (yoneda.obj V)))
-    (U : ((BigFppfOver.toScheme B S hS).obj V).Opens)
-    (hZU : ∀ p, p ∉ Z → pointsToScheme B S hS V p ∈ U)
-    (hg : IsIso ((BigFppfOver.toScheme B S hS).map g ∣_ U)) :
-    IsIso (pullback.snd (yoneda.map g) (openSubspaceOfPoints B S hS (yoneda.obj V) Zᶜ).ι) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_pullback_snd_yoneda_map_openSubspaceOfPoints {V W : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (g : W ⟶ V) (Z : Set (Stacks.AlgebraicGeometry.Space.points B S hS (yoneda.obj V)))
+    (U : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V).Opens)
+    (hZU : ∀ p, p ∉ Z → Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS V p ∈ U)
+    (hg : IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g ∣_ U)) :
+    IsIso (pullback.snd (yoneda.map g) (Stacks.AlgebraicGeometry.Space.openSubspaceOfPoints B S hS (yoneda.obj V) Zᶜ).ι) := by
   have hsnd : IsIso (pullback.snd ((𝒯).map g) U.ι) := by
     rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict]
     infer_instance
@@ -84,19 +84,19 @@ theorem isIso_pullback_snd_yoneda_map_openSubspaceOfPoints {V W : BigFppfOver B 
         rw [IsIso.eq_comp_inv, pullback.lift_snd]
       have := congrArg (· ≫ pullback.fst ((𝒯).map g) U.ι) e
       simpa only [pullback.lift_fst, Category.assoc] using this
-  rw [isIso_pullback_snd_ι_iff_existsUnique]
+  rw [Stacks.AlgebraicGeometry.Space.isIso_pullback_snd_ι_iff_existsUnique]
   intro W' w
   set x := yonedaEquiv w
   set a : W' ⟶ V := x.val
-  have hwa : w ≫ (openSubspaceOfPoints B S hS (yoneda.obj V) Zᶜ).ι = yoneda.map a := by
+  have hwa : w ≫ (Stacks.AlgebraicGeometry.Space.openSubspaceOfPoints B S hS (yoneda.obj V) Zᶜ).ι = yoneda.map a := by
     apply yonedaEquiv.injective
     rw [yonedaEquiv_comp, yonedaEquiv_yoneda_map]
     rfl
-  have hpts : Set.range (pointsMap B S hS _ (yoneda.map a)) ⊆ Zᶜ := x.property
+  have hpts : Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ (yoneda.map a)) ⊆ Zᶜ := x.property
   have hrange : Set.range ((𝒯).map a) ⊆ U := by
     rintro _ ⟨z, rfl⟩
-    obtain ⟨p, rfl⟩ := surjective_pointsToScheme B S hS W' z
-    rw [← pointsToScheme_pointsMap_yoneda]
+    obtain ⟨p, rfl⟩ := Stacks.AlgebraicGeometry.Space.surjective_pointsToScheme B S hS W' z
+    rw [← Stacks.AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda]
     exact hZU _ (hpts ⟨p, rfl⟩)
   obtain ⟨b', hb', hb'u⟩ := hlift ((𝒯).map a) hrange
   let b : W' ⟶ W := Over.homMk (ObjectProperty.homMk b') (by
@@ -127,20 +127,20 @@ be a local ring of Krull dimension at least two with `Spec A` in the site over `
 an irreducible scheme of dimension at most two, and induces `A ≅ Γ(W, 𝒪_W)`. Then the base change
 of `h_g` to the open subspace of `h_{Spec A}` complementary to the closed point is an
 isomorphism. -/
-theorem isIso_pullback_snd_yoneda_map_openSubspaceOfPoints_compl_closedPoint {A : Type u}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_pullback_snd_yoneda_map_openSubspaceOfPoints_compl_closedPoint {A : Type u}
     [CommRing A] [IsLocalRing A] (hA : 2 ≤ ringKrullDim A) (hSpec : B.Contains (Spec (.of A)))
-    (σ : Spec (.of A) ⟶ S) {W : BigFppfOver B S hS} (g : W ⟶ siteObject B S hS hSpec σ)
-    [IrreducibleSpace ((BigFppfOver.toScheme B S hS).obj W)]
-    [AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map g)]
-    [IsIso ((BigFppfOver.toScheme B S hS).map g).appTop]
-    (hW : topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj W) ≤ 2) :
-    IsIso (pullback.snd (yoneda.map g) (openSubspaceOfPoints B S hS
-      (yoneda.obj (siteObject B S hS hSpec σ))
-      (pointsToScheme B S hS _ ⁻¹' {(closedPoint A : PrimeSpectrum A)})ᶜ).ι) := by
-  refine isIso_pullback_snd_yoneda_map_openSubspaceOfPoints g _ (puncturedSpectrum A)
+    (σ : Spec (.of A) ⟶ S) {W : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : W ⟶ Stacks.AlgebraicGeometry.siteObject B S hS hSpec σ)
+    [IrreducibleSpace ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsProper ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g)]
+    [IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g).appTop]
+    (hW : topologicalKrullDim ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W) ≤ 2) :
+    IsIso (pullback.snd (yoneda.map g) (Stacks.AlgebraicGeometry.Space.openSubspaceOfPoints B S hS
+      (yoneda.obj (Stacks.AlgebraicGeometry.siteObject B S hS hSpec σ))
+      (Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS _ ⁻¹' {(closedPoint A : PrimeSpectrum A)})ᶜ).ι) := by
+  refine Stacks.AlgebraicGeometry.Space.isIso_pullback_snd_yoneda_map_openSubspaceOfPoints g _ (Stacks.AlgebraicGeometry.puncturedSpectrum A)
     (fun p hp ↦ hp) ?_
-  exact isIso_morphismRestrict_puncturedSpectrum
-    ((BigFppfOver.toScheme B S hS).map g : _ ⟶ Spec (.of A)) hA hW
+  exact Stacks.AlgebraicGeometry.isIso_morphismRestrict_puncturedSpectrum
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g : _ ⟶ Spec (.of A)) hA hW
 
 end AlgebraicGeometry.Space
 

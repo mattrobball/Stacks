@@ -55,16 +55,18 @@ statements above are `AlgebraicGeometry.isEquivalence_frobeniusColimitVectCompar
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open Stacks.Frobenius TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open Stacks.Frobenius _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- **The comparison functor of Stacks Tag 0EXB is faithful.** This is
 `AlgebraicGeometry.faithful_frobeniusColimitVectComparison_of_isColimit` with its hypothesis
@@ -91,7 +93,7 @@ left is exactly essential surjectivity of the stage functors, since every object
 (`CategoryTheory.EndoColim.Pseudococone.essSurj_desc`). -/
 theorem isEquivalence_frobeniusColimitVectComparison_of_essSurj [CompactSpace X]
     [QuasiSeparatedSpace X]
-    (hsurj : ∀ G : frobeniusColimitVectorBundles X p hX, ∃ (n : ℕ) (E : X.Vect),
+    (hsurj : ∀ G : frobeniusColimitVectorBundles X p hX, ∃ (n : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)),
       Nonempty ((frobeniusStageFunctor X p hX n).obj E ≅ G)) :
     (frobeniusColimitVectComparison X p hX).IsEquivalence :=
   have hf := faithful_frobeniusColimitVectComparison X p hX
@@ -107,7 +109,7 @@ Tag 0EXA is equivalent to the category of finite locally free modules over the s
 beyond those the tag carries is essential surjectivity of the stage functors. -/
 noncomputable def frobeniusColimitVectEquivalence_of_essSurj [CompactSpace X]
     [QuasiSeparatedSpace X]
-    (hsurj : ∀ G : frobeniusColimitVectorBundles X p hX, ∃ (n : ℕ) (E : X.Vect),
+    (hsurj : ∀ G : frobeniusColimitVectorBundles X p hX, ∃ (n : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)),
       Nonempty ((frobeniusStageFunctor X p hX n).obj E ≅ G)) :
     frobeniusColimitVectModel X p hX ≌ frobeniusColimitVectorBundles X p hX :=
   have := isEquivalence_frobeniusColimitVectComparison_of_essSurj X p hX hsurj
@@ -116,3 +118,4 @@ noncomputable def frobeniusColimitVectEquivalence_of_essSurj [CompactSpace X]
 end AlgebraicGeometry
 
 end
+end Stacks

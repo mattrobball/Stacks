@@ -46,6 +46,7 @@ of definition.
 * [Stacks Project, Tag 0AGX](https://stacks.math.columbia.edu/tag/0AGX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -299,7 +300,7 @@ public theorem isTopologicallyOfFiniteType_coefficientRingHom
 
 /-! ### Comparison of the local completions -/
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- If a ring homomorphism is surjective modulo the square of a prime of the target, then the
 maximal ideal of the source localization generates the maximal ideal of the target
@@ -549,3 +550,4 @@ public theorem adicCompletionMap_localRingHom_bijective
 end Rig
 
 end
+end Stacks

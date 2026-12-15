@@ -96,15 +96,17 @@ schemes is applied to is quasi-compact for that reason alone.
 * [Stacks Project, Tag 0H29](https://stacks.math.columbia.edu/tag/0H29)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Morphisms of the site underlying 1-morphisms of represented algebraic stacks -/
 
@@ -120,7 +122,7 @@ theorem schemeStackMap_comp {U V W : BigFppfOver B S hS} (a : U ⟶ V) (b : V �
     schemeStackMap.{u, w} B S hS a ≫ schemeStackMap.{u, w} B S hS b =
       schemeStackMap.{u, w} B S hS (a ≫ b) :=
   Bicategory.InducedBicategory.hom_ext (Bicategory.InducedBicategory.hom_ext
-    (BasedCategory.BasedFunctor.ext' (Over.mapComp_eq a b).symm))
+    (CategoryTheory.BasedCategory.BasedFunctor.ext' (Over.mapComp_eq a b).symm))
 
 /-- The morphism of the big fppf category over `S` underlying a 1-morphism of represented
 algebraic stacks. -/
@@ -142,7 +144,7 @@ def schemeStackMapIso {U V : BigFppfOver B S hS}
         (overMapBased B S hS (siteMap B S hS c))
         (schemeMapOfFunctor_overMapBased B S hS (siteMap B S hS c)).symm)
   Bicategory.InducedBicategory.isoMk
-    (@asIso _ _ _ _ η ((CatFiberedInGroupoids.homGroupoid _ _).all_isIso η))
+    (@asIso _ _ _ _ η ((CategoryTheory.CatFiberedInGroupoids.homGroupoid _ _).all_isIso η))
 
 /-- The morphism of the site underlying the 1-morphism induced by a morphism of the site is that
 morphism. -/
@@ -217,13 +219,13 @@ variable {Y : BigFppfOver B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
 stacks induced by a morphism `k : Z₀ ⟶ Y` of the site: the canonical 2-fibre product square of
 that cospan. -/
 abbrev baseChangeSquare {Z₀ : BigFppfOver B S hS} (k : Z₀ ⟶ Y) :
-    Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS k) f :=
+    CategoryTheory.Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS k) f :=
   twoFibreProductSquareAlgebraicStacks B S hS (schemeStackMap.{u, w} B S hS k) f
 
 /-- The square of represented algebraic stacks over the fibre product `W ×_Y Z₀` of the site,
 with the projection to `Z₀` as its first leg. -/
 abbrev atlasSquare (s : W ⟶ Y) {Z₀ : BigFppfOver B S hS} (k : Z₀ ⟶ Y) :
-    Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS k) (schemeStackMap.{u, w} B S hS s) :=
+    CategoryTheory.Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS k) (schemeStackMap.{u, w} B S hS s) :=
   (schemeStackSquare.{u, w} B S hS (isPullback_sitePullback B S hS s k).w).swap
 
 /-- **The vertical square of the diagram of Stacks 0H29.** The fibre product `W ×_Y Z₀` of the
@@ -231,7 +233,7 @@ site, read as a square over the cospan `(𝒳 ×_Y Z₀ ⟶ 𝒳, ρ)`: it exhib
 `W ×_Y Z₀ ⟶ 𝒳 ×_Y Z₀` as a base change of the atlas `ρ : W ⟶ 𝒳`. -/
 def atlasInnerSquare (s : W ⟶ Y) (θ : ρ ≫ f ≅ schemeStackMap.{u, w} B S hS s)
     {Z₀ : BigFppfOver B S hS} (k : Z₀ ⟶ Y) :
-    Bicategory.TwoCommSq (baseChangeSquare B S hS f k).snd ρ :=
+    CategoryTheory.Bicategory.TwoCommSq (baseChangeSquare B S hS f k).snd ρ :=
   innerSquareOfOuter B S hS (baseChangeSquare B S hS f k)
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
       (schemeStackMap.{u, w} B S hS k) f) θ (atlasSquare B S hS s k)
@@ -239,11 +241,11 @@ def atlasInnerSquare (s : W ⟶ Y) (θ : ρ ≫ f ≅ schemeStackMap.{u, w} B S 
 /-- **The vertical square of the diagram of Stacks 0H29 is 2-cartesian.** -/
 def isTwoFibreProduct_atlasInnerSquare (s : W ⟶ Y)
     (θ : ρ ≫ f ≅ schemeStackMap.{u, w} B S hS s) {Z₀ : BigFppfOver B S hS} (k : Z₀ ⟶ Y) :
-    Bicategory.IsTwoFibreProduct (atlasInnerSquare B S hS f ρ s θ k) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (atlasInnerSquare B S hS f ρ s θ k) :=
   isTwoFibreProduct_innerSquareOfOuter B S hS (baseChangeSquare B S hS f k)
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
       (schemeStackMap.{u, w} B S hS k) f) θ (atlasSquare B S hS s k)
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_sitePullbackStackSquare.{u, w} B S hS s k))
 
 /-- The second leg of the vertical square is the projection `W ×_Y Z₀ ⟶ W`, up to a
@@ -271,7 +273,7 @@ def atlasInnerSquare_fst_comp_iso (s : W ⟶ Y) (θ : ρ ≫ f ≅ schemeStackMa
 /-- The base change `𝒳 ×_Y V`, read as a square over the cospan `(Z' ⟶ Y, f)` through a
 factorization `k = a ≫ b`. -/
 def factorSquare {V Z' : BigFppfOver B S hS} (k : V ⟶ Y) (a : V ⟶ Z') (b : Z' ⟶ Y)
-    (hab : k = a ≫ b) : Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS b) f where
+    (hab : k = a ≫ b) : CategoryTheory.Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS b) f where
   pt := (baseChangeSquare B S hS f k).pt
   fst := (baseChangeSquare B S hS f k).fst ≫ schemeStackMap.{u, w} B S hS a
   snd := (baseChangeSquare B S hS f k).snd
@@ -284,9 +286,9 @@ def factorSquare {V Z' : BigFppfOver B S hS} (k : V ⟶ Y) (a : V ⟶ Z') (b : Z
 supplied by terminality of the latter. -/
 def factorPreHom {V Z' : BigFppfOver B S hS} (k : V ⟶ Y) (a : V ⟶ Z') (b : Z' ⟶ Y)
     (hab : k = a ≫ b) :
-    Bicategory.TwoCommSq.PreHom (factorSquare B S hS f k a b hab)
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (factorSquare B S hS f k a b hab)
       (baseChangeSquare B S hS f b) :=
-  Bicategory.twoFibreProductPreHom
+  CategoryTheory.Bicategory.twoFibreProductPreHom
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
       (schemeStackMap.{u, w} B S hS b) f) (factorSquare B S hS f k a b hab)
 
@@ -316,7 +318,7 @@ def factorIsoSnd {V Z' : BigFppfOver B S hS} (k : V ⟶ Y) (a : V ⟶ Z') (b : Z
 1-morphism cuts out. -/
 def atlasOuterSquare (s : W ⟶ Y) (θ : ρ ≫ f ≅ schemeStackMap.{u, w} B S hS s)
     {V Z' : BigFppfOver B S hS} (k : V ⟶ Y) (a : V ⟶ Z') (b : Z' ⟶ Y) (hab : k = a ≫ b) :
-    Bicategory.TwoCommSq
+    CategoryTheory.Bicategory.TwoCommSq
       (factorMap B S hS f k a b hab ≫ (baseChangeSquare B S hS f b).snd) ρ :=
   (atlasInnerSquare B S hS f ρ s θ k).reindexFst (factorIsoSnd B S hS f k a b hab)
 
@@ -324,11 +326,11 @@ def atlasOuterSquare (s : W ⟶ Y) (θ : ρ ≫ f ≅ schemeStackMap.{u, w} B S 
 supplied by terminality of the latter. -/
 def atlasFactorPreHom (s : W ⟶ Y) (θ : ρ ≫ f ≅ schemeStackMap.{u, w} B S hS s)
     {V Z' : BigFppfOver B S hS} (k : V ⟶ Y) (a : V ⟶ Z') (b : Z' ⟶ Y) (hab : k = a ≫ b) :
-    Bicategory.TwoCommSq.PreHom
-      (Bicategory.pasteOuterSq (factorMap B S hS f k a b hab)
+    CategoryTheory.Bicategory.TwoCommSq.PreHom
+      (CategoryTheory.Bicategory.pasteOuterSq (factorMap B S hS f k a b hab)
         (atlasOuterSquare B S hS f ρ s θ k a b hab)) (atlasInnerSquare B S hS f ρ s θ b) :=
-  Bicategory.twoFibreProductPreHom (isTwoFibreProduct_atlasInnerSquare B S hS f ρ s θ b)
-    (Bicategory.pasteOuterSq (factorMap B S hS f k a b hab)
+  CategoryTheory.Bicategory.twoFibreProductPreHom (isTwoFibreProduct_atlasInnerSquare B S hS f ρ s θ b)
+    (CategoryTheory.Bicategory.pasteOuterSq (factorMap B S hS f k a b hab)
       (atlasOuterSquare B S hS f ρ s θ k a b hab))
 
 /-- **The comparison 1-morphism `W ×_Y V ⟶ W ×_Y Z'`** at the level of the atlas. -/
@@ -342,19 +344,19 @@ def atlasFactorMap (s : W ⟶ Y) (θ : ρ ≫ f ≅ schemeStackMap.{u, w} B S hS
 stack and of the atlas, over the two vertical legs. -/
 def atlasFactorSquare (s : W ⟶ Y) (θ : ρ ≫ f ≅ schemeStackMap.{u, w} B S hS s)
     {V Z' : BigFppfOver B S hS} (k : V ⟶ Y) (a : V ⟶ Z') (b : Z' ⟶ Y) (hab : k = a ≫ b) :
-    Bicategory.TwoCommSq (factorMap B S hS f k a b hab)
+    CategoryTheory.Bicategory.TwoCommSq (factorMap B S hS f k a b hab)
       (atlasInnerSquare B S hS f ρ s θ b).fst :=
-  Bicategory.pasteInnerSq (atlasInnerSquare B S hS f ρ s θ b)
+  CategoryTheory.Bicategory.pasteInnerSq (atlasInnerSquare B S hS f ρ s θ b)
     (atlasFactorPreHom B S hS f ρ s θ k a b hab)
 
 /-- **The right-hand square of the diagram of Stacks 0H29 is 2-cartesian.** -/
 def isTwoFibreProduct_atlasFactorSquare (s : W ⟶ Y)
     (θ : ρ ≫ f ≅ schemeStackMap.{u, w} B S hS s) {V Z' : BigFppfOver B S hS} (k : V ⟶ Y)
     (a : V ⟶ Z') (b : Z' ⟶ Y) (hab : k = a ≫ b) :
-    Bicategory.IsTwoFibreProduct (atlasFactorSquare B S hS f ρ s θ k a b hab) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (atlasFactorSquare B S hS f ρ s θ k a b hab) :=
   isTwoFibreProduct_pasteInnerSqAlgebraicStacks B S hS
     (atlasInnerSquare B S hS f ρ s θ b) (isTwoFibreProduct_atlasInnerSquare B S hS f ρ s θ b)
-    (Bicategory.isTwoFibreProduct_reindexFst (factorIsoSnd B S hS f k a b hab)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst (factorIsoSnd B S hS f k a b hab)
       (isTwoFibreProduct_atlasInnerSquare B S hS f ρ s θ k))
     (atlasFactorPreHom B S hS f ρ s θ k a b hab)
 
@@ -413,7 +415,7 @@ theorem siteMap_atlasFactorMap_comp_sitePullbackSnd (s : W ⟶ Y)
 scheme. -/
 theorem exists_affineAtlas_of_isQuasiCompactStack (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property) :
-    ∃ (W : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    ∃ (W : BigFppfOver B S hS) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
       (ρ : schemeStack.{u, w} B S hS W ⟶ 𝒳),
       IsSurjective B S hS ρ ∧ AlgebraicStacks.IsSmooth B S hS ρ := by
   obtain ⟨W, hW, ρ, hρsurj, hρrel⟩ :=
@@ -436,8 +438,8 @@ The two comparison 1-morphisms of the last two clauses are the canonical ones
 changes are `AlgebraicGeometry.Stack.factorIsoFst` and `AlgebraicGeometry.Stack.factorIsoSnd`. -/
 @[stacks 0H29]
 theorem exists_affine_finitePresentation_separation {Y Z : BigFppfOver B S hS}
-    (hY : IsAffine ((BigFppfOver.toScheme B S hS).obj Y))
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) (g : Z ⟶ Y)
+    (hY : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y))
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) (g : Z ⟶ Y)
     {𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ schemeStack.{u, w} B S hS Y)
     (_hf : IsQuasiCompactMorphism.{u, w} B S hS f)
     (h𝒳 : IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property)
@@ -450,7 +452,7 @@ theorem exists_affine_finitePresentation_separation {Y Z : BigFppfOver B S hS}
       ∃ v : AlgebraicStacks.points B S hS (schemeStack.{u, w} B S hS V),
         AlgebraicStacks.pointsMap B S hS (schemeStackMap.{u, w} B S hS j) v = z ∧
         ∃ (Z' : BigFppfOver B S hS) (b : Z' ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
           FinitePresentation ((BigFppfOver.toScheme B S hS).map b) ∧
           ∃ (a : V ⟶ Z') (hab : j ≫ g = a ≫ b)
             (T' : Set (AlgebraicStacks.points B S hS (baseChangeSquare B S hS f b).pt)),
@@ -470,7 +472,7 @@ theorem exists_affine_finitePresentation_separation {Y Z : BigFppfOver B S hS}
   -- The morphism `W ⟶ Y` of the site under `ρ ≫ f`, with its 2-Yoneda identification.
   obtain ⟨s, θ⟩ : Σ s : W ⟶ Y, ρ ≫ f ≅ schemeStackMap.{u, w} B S hS s :=
     ⟨_, schemeStackMapIso B S hS (ρ ≫ f)⟩
-  have : QuasiCompact ((BigFppfOver.toScheme B S hS).map s) := inferInstance
+  have : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map s) := inferInstance
   -- The vertical legs of the diagram are smooth and surjective, being base changes of `ρ`.
   have hsm : ∀ {Z₀ : BigFppfOver B S hS} (k : Z₀ ⟶ Y),
       AlgebraicStacks.IsSmooth B S hS (atlasInnerSquare B S hS f ρ s θ k).fst := fun k =>
@@ -479,7 +481,7 @@ theorem exists_affine_finitePresentation_separation {Y Z : BigFppfOver B S hS}
   have hsu : ∀ {Z₀ : BigFppfOver B S hS} (k : Z₀ ⟶ Y),
       IsSurjective B S hS (atlasInnerSquare B S hS f ρ s θ k).fst := fun k =>
     isSurjective_of_isTwoFibreProduct B S hS (atlasInnerSquare B S hS f ρ s θ k).swap
-      (Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_atlasInnerSquare B S hS f ρ s θ k))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_atlasInnerSquare B S hS f ρ s θ k))
       hρsurj
   -- A point of `W ×_Y Z₀` has the same image in `Z₀` read through the stack or through the site.
   have key : ∀ {Z₀ : BigFppfOver B S hS} (k : Z₀ ⟶ Y)
@@ -635,7 +637,7 @@ theorem exists_affine_finitePresentation_separation {Y Z : BigFppfOver B S hS}
       erw [hpt ast bst hjg qsch hq1 hq2]
       exact hq)
   refine ⟨Vst, jst, hjopen, v, hv, Z'st, bst, hZ'aff,
-    ⟨hbsch, (inferInstance : QuasiCompact bsch), (inferInstance : QuasiSeparated bsch)⟩,
+    ⟨hbsch, (inferInstance : AlgebraicGeometry.QuasiCompact bsch), (inferInstance : AlgebraicGeometry.QuasiSeparated bsch)⟩,
     ast, hjg,
     @closure _ (pointTopology B S hS (baseChangeSquare B S hS f bst).pt.val)
       (AlgebraicStacks.pointsMap B S hS (factorMap B S hS f (jst ≫ g) ast bst hjg) ''
@@ -660,3 +662,4 @@ theorem exists_affine_finitePresentation_separation {Y Z : BigFppfOver B S hS}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

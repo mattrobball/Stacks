@@ -49,7 +49,7 @@ namespace CategoryTheory.Adjunction
 /-- An adjunction between exact additive functors of abelian categories with derived
 categories induces an adjunction between the derived functors. -/
 @[sga "4 XVII 5.1.3" "more general"]
-noncomputable def mapDerivedCategory
+noncomputable def _root_.Stacks.CategoryTheory.Adjunction.mapDerivedCategory
     {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
     [HasDerivedCategory C] [HasDerivedCategory D]
     {F : C ⥤ D} {G : D ⥤ C} [F.Additive] [G.Additive]
@@ -62,7 +62,7 @@ noncomputable def mapDerivedCategory
   let : CatCommSq (G.mapHomologicalComplex (ComplexShape.up ℤ))
       DerivedCategory.Q DerivedCategory.Q G.mapDerivedCategory :=
     ⟨G.mapDerivedCategoryFactors.symm⟩
-  exact (adj.mapHomologicalComplex (ComplexShape.up ℤ)).localization
+  exact ((Stacks.CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).localization
     DerivedCategory.Q (HomologicalComplex.quasiIso C (ComplexShape.up ℤ))
     DerivedCategory.Q (HomologicalComplex.quasiIso D (ComplexShape.up ℤ)) _ _
 
@@ -71,21 +71,21 @@ end CategoryTheory.Adjunction
 namespace CategoryTheory
 
 /-- The unit of the derived adjunction, on the image of a complex. -/
-theorem mapDerivedCategoryAdjunction_unit_app_Q
+theorem _root_.Stacks.CategoryTheory.mapDerivedCategoryAdjunction_unit_app_Q
     {A B : Type*} [Category* A] [Abelian A] [HasDerivedCategory A]
     [Category* B] [Abelian B] [HasDerivedCategory B]
     {F : A ⥤ B} {G : B ⥤ A} [F.Additive] [G.Additive]
     [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     [PreservesFiniteLimits G] [PreservesFiniteColimits G]
     (adj : F ⊣ G) (X : CochainComplex A ℤ) :
-    (CategoryTheory.Adjunction.mapDerivedCategory adj).unit.app
+    (Stacks.CategoryTheory.Adjunction.mapDerivedCategory adj).unit.app
         (DerivedCategory.Q.obj X) =
       DerivedCategory.Q.map
           ((NatTrans.mapHomologicalComplex adj.unit (ComplexShape.up ℤ)).app X) ≫
         G.mapDerivedCategoryFactors.inv.app
             ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) ≫
           G.mapDerivedCategory.map (F.mapDerivedCategoryFactors.inv.app X) := by
-  simp only [CategoryTheory.Adjunction.mapDerivedCategory,
+  simp only [Stacks.CategoryTheory.Adjunction.mapDerivedCategory,
     Adjunction.localization_unit_app]
   rfl
 
@@ -135,7 +135,7 @@ theorem exists_derivedJShriek_restriction_adjunction
   have : PreservesFiniteLimits (jShriek00A7 X U) :=
     Functor.preservesFiniteLimits_of_preservesHomology _
   exact ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-    ⟨(jShriekAdjunction X U).mapDerivedCategory⟩⟩
+    ⟨(CategoryTheory.Adjunction.mapDerivedCategory (jShriekAdjunction X U))⟩⟩
 
 /-- Restriction to an open subset is exact: it is additive and preserves finite limits and
 finite colimits. -/

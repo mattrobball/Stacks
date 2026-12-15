@@ -30,35 +30,37 @@ target, this suffices.
 * [Stacks Project, Tag 0570](https://stacks.math.columbia.edu/tag/0570)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The members of an fppf covering are flat and locally of finite presentation, and cover. -/
-private theorem surjective_and_flat_lfp_of_mem_fppfPrecoverage {I : Type v} {S : Scheme.{u}}
-    {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ S}
-    (hf : Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage S) :
+private theorem surjective_and_flat_lfp_of_mem_fppfPrecoverage {I : Type v} {S : AlgebraicGeometry.Scheme.{u}}
+    {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage S) :
     (∀ x, ∃ i, x ∈ Set.range (f i).base) ∧
-      ∀ i, (@Flat ⊓ @LocallyOfFinitePresentation) (f i) :=
-  (Scheme.ofArrows_mem_precoverage_iff (P := @Flat ⊓ @LocallyOfFinitePresentation)).mp hf
+      ∀ i, (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) (f i) :=
+  (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mp hf
 
 /-- An fppf covering of an affine scheme is dominated by a finite surjective morphism of finite
 presentation which, on a Zariski covering of its source, factors through members of the given
 covering. -/
 theorem exists_finite_surjective_refinement_of_isAffine
-    {I : Type v} {S : Scheme.{u}} [IsAffine S]
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage S) :
-    ∃ (S' : Scheme.{u}) (g : S' ⟶ S),
-      IsFinite g ∧ Surjective g ∧ FinitePresentation g ∧
-        ∃ (J : Type u) (U : J → Scheme.{u}) (ι : ∀ c, U c ⟶ S'),
-          Presieve.ofArrows U ι ∈ Scheme.zariskiPrecoverage S' ∧
+    {I : Type v} {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
+    (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage S) :
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S),
+      AlgebraicGeometry.IsFinite g ∧ AlgebraicGeometry.Surjective g ∧ FinitePresentation g ∧
+        ∃ (J : Type u) (U : J → AlgebraicGeometry.Scheme.{u}) (ι : ∀ c, U c ⟶ S'),
+          Presieve.ofArrows U ι ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage S' ∧
             ∀ c, ∃ i, ∃ t : U c ⟶ X i, ι c ≫ g = t ≫ f i := by
-  have hfp : ∀ i, LocallyOfFinitePresentation (f i) := fun i =>
+  have hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i) := fun i =>
     ((surjective_and_flat_lfp_of_mem_fppfPrecoverage hf).2 i).2
   obtain ⟨Y, g, hgint, hgsurj, J, U, ι, hιcover, hιfac⟩ :=
     exists_integral_surjective_refinement_of_mem_fppfPrecoverage hasQuasiFiniteSlices X f hf
@@ -70,8 +72,8 @@ theorem exists_finite_surjective_refinement_of_isAffine
 
 /-- An fppf covering of an affine scheme is refined by a standard ph covering of it. -/
 theorem exists_standardPHCovering_refinement_of_mem_fppfPrecoverage_of_isAffine
-    {I : Type v} {T : Scheme.{u}} [IsAffine T] (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage T) :
+    {I : Type v} {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage T) :
     ∃ A : PreZeroHypercover.{u} T, StandardPHCovering A.f ∧
       Nonempty (A.Hom ({ I₀ := I, X := X, f := f } : PreZeroHypercover.{v} T)) := by
   classical
@@ -82,16 +84,16 @@ theorem exists_standardPHCovering_refinement_of_mem_fppfPrecoverage_of_isAffine
     (isCompact_univ : IsCompact (Set.univ : Set T)).elim_finite_subcover
       (fun i ↦ Set.range (f i).base) hopen fun x _ ↦ Set.mem_iUnion.mpr (hdata.1 x)
   have hmemfin : Presieve.ofArrows (fun i : {i : I // i ∈ s} ↦ X i.val)
-      (fun i : {i : I // i ∈ s} ↦ f i.val) ∈ Scheme.fppfPrecoverage T := by
-    refine (Scheme.ofArrows_mem_precoverage_iff
-      (P := @Flat ⊓ @LocallyOfFinitePresentation)).mpr ⟨fun x ↦ ?_, fun i ↦ hdata.2 i.val⟩
+      (fun i : {i : I // i ∈ s} ↦ f i.val) ∈ AlgebraicGeometry.Scheme.fppfPrecoverage T := by
+    refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr ⟨fun x ↦ ?_, fun i ↦ hdata.2 i.val⟩
     obtain ⟨i, his, hx⟩ := Set.mem_iUnion₂.mp (hs (Set.mem_univ x))
     exact ⟨⟨i, his⟩, hx⟩
   obtain ⟨S', g, hgfin, hgsurj, -, J, V, j, hV, hfactor⟩ :=
     exists_finite_surjective_refinement_of_isAffine _ _ hmemfin
-  have : IsFinite g := hgfin
-  have : IsAffine S' := isAffine_of_isAffineHom g
-  let Z : Scheme.OpenCover S' :=
+  have : AlgebraicGeometry.IsFinite g := hgfin
+  have : AlgebraicGeometry.IsAffine S' := AlgebraicGeometry.isAffine_of_isAffineHom g
+  let Z : AlgebraicGeometry.Scheme.OpenCover S' :=
     { toPreZeroHypercover := ⟨J, V, j⟩
       mem₀ := hV }
   let A := Z.affineRefinement.openCover
@@ -101,7 +103,7 @@ theorem exists_standardPHCovering_refinement_of_mem_fppfPrecoverage_of_isAffine
   refine ⟨⟨W.I₀, W.X, fun a ↦ W.f a ≫ g⟩, ?_, ?_⟩
   · exact StandardPHCovering.of_presentation _
       (hX := fun a ↦ by
-        change IsAffine (Spec (Z.affineRefinement.X (A.idx a.val)))
+        change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (Z.affineRefinement.X (A.idx a.val)))
         infer_instance)
       g W.f inferInstance hgsurj (fun _ ↦ inferInstance) W.iUnion_range fun _ ↦ rfl
   · refine ⟨⟨fun a ↦ ((hfactor (toZ.s₀ a)).choose).val,
@@ -114,12 +116,12 @@ theorem exists_standardPHCovering_refinement_of_mem_fppfPrecoverage_of_isAffine
 /-- An fppf covering of schemes is a ph covering. -/
 @[stacks 0DBT]
 theorem IsPHCovering.of_mem_fppfPrecoverage
-    {T : Scheme.{u}} {I : Type v} (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage T) :
+    {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage T) :
     IsPHCovering X f := by
   have hdata := surjective_and_flat_lfp_of_mem_fppfPrecoverage hf
   refine ⟨fun i ↦ have := (hdata.2 i).2; inferInstance, fun U hU ↦ ?_⟩
-  have : IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
   exact exists_standardPHCovering_refinement_of_mem_fppfPrecoverage_of_isAffine _ _
     (Precoverage.mem_coverings_of_isPullback f hf U.ι (fun i ↦ pullback.snd (f i) U.ι)
       (fun i ↦ pullback.fst (f i) U.ι) fun i ↦ (IsPullback.of_hasPullback (f i) U.ι).flip)
@@ -127,3 +129,4 @@ theorem IsPHCovering.of_mem_fppfPrecoverage
 end AlgebraicGeometry
 
 end
+end Stacks

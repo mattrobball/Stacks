@@ -15,12 +15,13 @@ truncations of a derived object, the truncation short exact sequences, and Stack
 (`derivedCompletion_principal_homology`).
 -/
 
+namespace Stacks
 section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.Preadditive CategoryTheory.Linear DerivedCategory PrincipalTorsionTower
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+  CategoryTheory.Preadditive CategoryTheory.Linear _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory PrincipalTorsionTower
 
 universe u v
 
@@ -38,7 +39,7 @@ private lemma principalComplete_isClosedUnderIsomorphisms (A : Type u) [CommRing
     fun M => IsDerivedCompleteModule (Ideal.span {f}) M
   have hc := AdicWeakSerre.derivedCompleteModules_isWeakSerreClass_and_homology_iff
     A (Ideal.span {f})
-  have : C.IsWeakSerreClass := hc.1
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass C) := hc.1
   constructor
   intro X Y e hX
   apply (hc.2 Y).mp
@@ -52,7 +53,7 @@ private lemma principalComplete_isTriangulated (A : Type u) [CommRing A]
     fun M => IsDerivedCompleteModule (Ideal.span {f}) M
   have hc := AdicWeakSerre.derivedCompleteModules_isWeakSerreClass_and_homology_iff
     A (Ideal.span {f})
-  have : C.IsWeakSerreClass := hc.1
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass C) := hc.1
   refine { exists_zero := ?_, isStableUnderShiftBy := ?_, ext₂' := ?_ }
   · exact ⟨0, isZero_zero _, (hc.2 _).mp (fun n => C.prop_of_isZero (Functor.map_isZero _
     (isZero_zero _)))⟩
@@ -63,7 +64,7 @@ private lemma principalComplete_isTriangulated (A : Type u) [CommRing A]
   · intro T hT h₁ h₃
     refine ⟨T.obj₂, (hc.2 _).mp ?_, ⟨Iso.refl _⟩⟩
     intro n
-    exact ObjectProperty.prop_mid_of_exact₄ C.prop_obj₂_of_exact
+    exact CategoryTheory.ObjectProperty.prop_mid_of_exact₄ (CategoryTheory.ObjectProperty.prop_obj₂_of_exact C)
       (HomologySequence.δ_comp T hT (n - 1) n (by omega))
       (by rw [← Functor.map_comp, comp_distTriang_mor_zero₁₂ T hT, Functor.map_zero])
       (HomologySequence.comp_δ T hT n (n + 1))
@@ -402,8 +403,8 @@ private theorem principalCompletionSolution
           let quotientRlim := moduleDerivedLimit A (powerQuotientSystem A M f)
           ∃ (eT : FirstDerivedLimitComparison A (powerTorsionSystem A M f))
             (eQ : FirstDerivedLimitComparison A (powerQuotientSystem A M f)),
-            IsDerivedLimit (powerTorsionSystem A M f ⋙ single A 0) torsionRlim ∧
-            IsDerivedLimit (powerQuotientSystem A M f ⋙ single A 0) quotientRlim ∧
+            CategoryTheory.Pretriangulated.IsDerivedLimit (powerTorsionSystem A M f ⋙ single A 0) torsionRlim ∧
+            CategoryTheory.Pretriangulated.IsDerivedLimit (powerQuotientSystem A M f ⋙ single A 0) quotientRlim ∧
             Nonempty ((homology A (-1)).obj Mhat ≅ adicTateModule A M f) ∧
             (ShortComplex.mk (eT.iso.hom ≫ (S.moduleSequence M).inclusion)
               (S.moduleSequence M).projection
@@ -438,8 +439,8 @@ section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.Preadditive CategoryTheory.Linear DerivedCategory PrincipalTorsionTower
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+  CategoryTheory.Preadditive CategoryTheory.Linear _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory PrincipalTorsionTower
 
 universe u v w x
 
@@ -470,8 +471,8 @@ public theorem derivedCompletion_principal_homology
           let quotientRlim := moduleDerivedLimit A (powerQuotientSystem A M f)
           ∃ (eT : FirstDerivedLimitComparison A (powerTorsionSystem A M f))
             (eQ : FirstDerivedLimitComparison A (powerQuotientSystem A M f)),
-            IsDerivedLimit (powerTorsionSystem A M f ⋙ single A 0) torsionRlim ∧
-            IsDerivedLimit (powerQuotientSystem A M f ⋙ single A 0) quotientRlim ∧
+            CategoryTheory.Pretriangulated.IsDerivedLimit (powerTorsionSystem A M f ⋙ single A 0) torsionRlim ∧
+            CategoryTheory.Pretriangulated.IsDerivedLimit (powerQuotientSystem A M f ⋙ single A 0) quotientRlim ∧
             Nonempty ((homology A (-1)).obj Mhat ≅ adicTateModule A M f) ∧
             (ShortComplex.mk (eT.iso.hom ≫ (S.moduleSequence M).inclusion)
               (S.moduleSequence M).projection
@@ -490,3 +491,4 @@ end CompletionSequences
 end
 
 end
+end Stacks

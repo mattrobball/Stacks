@@ -860,7 +860,7 @@ instance smallDerivSheafObj (X : Cᵒᵖ) :
 
 /-- The triangular test presheaf of rings is a sheaf. -/
 theorem isSheaf_testRing : Presheaf.IsSheaf J (testRing G₁.val G₂.val ψ J) := by
-  refine Presheaf.isSheaf_ringCat_of_isSheaf_forget _ ?_
+  refine CategoryTheory.Presheaf.isSheaf_ringCat_of_isSheaf_forget _ ?_
   have key : ∀ {X Y : Cᵒᵖ} (i : X ⟶ Y) (t : (testRing G₁.val G₂.val ψ J).obj X),
       testPairEquiv G₁.val G₂.val ψ J Y
           (Shrink.ringEquiv _ ((testRing G₁.val G₂.val ψ J).map i t)) =

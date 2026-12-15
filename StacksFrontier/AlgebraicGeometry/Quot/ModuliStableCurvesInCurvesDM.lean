@@ -57,13 +57,15 @@ this from its inputs. This file discharges three of them and fixes the open subs
 * [Stacks Project, Tag 0DSQ](https://stacks.math.columbia.edu/tag/0DSQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u
 
 namespace AlgebraicGeometry.curvesSmall
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
   (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
@@ -107,6 +109,7 @@ theorem exists_curvesDM_and_le_and_isDeligneMumfordStack_of_isOpenCurvesLocus (g
 end AlgebraicGeometry.curvesSmall
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -164,3 +167,4 @@ theorem isOpenCurvesLocus_isStableCurveFamilyOfGenus_of_h0FibreRank (g : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

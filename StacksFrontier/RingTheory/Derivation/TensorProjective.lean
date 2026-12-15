@@ -35,11 +35,13 @@ finite projective.
 * [Stacks Project, Tag 00RM](https://stacks.math.columbia.edu/tag/00RM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
 
 namespace Derivation
+open scoped _root_.Derivation
 
 variable (R C : Type*) [CommRing R] [CommRing C] [Algebra R C]
   (M : Type*) [AddCommGroup M] [Module R M] [Module C M] [IsScalarTower R C M]
@@ -219,3 +221,4 @@ end Along
 end Derivation
 
 end
+end Stacks

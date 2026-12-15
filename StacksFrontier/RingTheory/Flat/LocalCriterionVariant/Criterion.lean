@@ -61,7 +61,7 @@ open TensorProduct
 namespace Module.Flat
 
 /-- If `p.lTensor W` is injective, `(p ∘ₗ g).lTensor W` killing `x` implies `g.lTensor W` does. -/
-private theorem lTensor_eq_zero_of_comp_injective {A W X Y Z : Type*} [CommRing A]
+private theorem _root_.Stacks.Module.Flat.lTensor_eq_zero_of_comp_injective {A W X Y Z : Type*} [CommRing A]
     [AddCommGroup W] [Module A W] [AddCommGroup X] [Module A X] [AddCommGroup Y] [Module A Y]
     [AddCommGroup Z] [Module A Z] (p : Y →ₗ[A] Z) (g : X →ₗ[A] Y)
     (hp : Function.Injective (p.lTensor W)) {x : W ⊗[A] X} (hx : (p ∘ₗ g).lTensor W x = 0) :
@@ -77,7 +77,7 @@ Here the Tor hypothesis appears in the form of Remark 00M6, as the injectivity o
 it with, the injectivity of `I ⊗_R M → R ⊗_R M`; this is the form the source's own second proof
 of the lemma assumes, and unlike `Tor_1` it puts `R` and `M` in no common universe. See the
 module docstring.", ega "IV 11.3.12" "partial", sga "1 IV 5.6" "(ii)⇒(i), special case"]
-public theorem of_rTensor_subtype_injective_of_flat_quotient {R : Type u} (S : Type v) (M : Type w)
+public theorem _root_.Stacks.Module.Flat.of_rTensor_subtype_injective_of_flat_quotient {R : Type u} (S : Type v) (M : Type w)
     [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [IsNoetherianRing R]
     [IsNoetherianRing S] [Algebra R S] [IsLocalHom (algebraMap R S)] [AddCommGroup M] [Module R M]
     [Module S M] [IsScalarTower R S M] [Module.Finite S M] (I : Ideal R) (hI : I ≠ ⊤)
@@ -122,7 +122,7 @@ public theorem of_rTensor_subtype_injective_of_flat_quotient {R : Type u} (S : T
         (Stacks.Flatness.LocalCriterionVariant.smul_top_quotient_of_smul_top
           (Stacks.Flatness.LocalCriterionVariant.smul_top_quotient_self L) P)
     have hxrho : LinearMap.lTensor M rho.rangeRestrict x = 0 := by
-      refine lTensor_eq_zero_of_comp_injective _ _ hinj ?_
+      refine Stacks.Module.Flat.lTensor_eq_zero_of_comp_injective _ _ hinj ?_
       rw [hfact, hrho, LinearMap.lTensor_comp, LinearMap.comp_apply, hx, map_zero]
     have hmemrange :
       x ∈ LinearMap.range (LinearMap.lTensor M (LinearMap.ker rho.rangeRestrict).subtype) := by

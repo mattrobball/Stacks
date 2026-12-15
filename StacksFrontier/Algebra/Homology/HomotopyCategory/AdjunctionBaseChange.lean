@@ -41,7 +41,7 @@ variable {ι : Type*} (c : ComplexShape ι)
 
 /-- **The base change map on homotopy categories is the image of the degreewise one.** -/
 theorem map_mapHomotopyCategory_quotient_obj (K : HomologicalComplex VX c) :
-    map (a.mapHomotopyCategory c) (a'.mapHomotopyCategory c)
+    map ((Adjunction.mapHomotopyCategory a c)) ((Adjunction.mapHomotopyCategory a' c))
         (Functor.mapHomotopyCategoryCompIso eg c) (Functor.mapHomotopyCategoryCompIso ef c)
         ((HomotopyCategory.quotient VX c).obj K) =
       (HomotopyCategory.quotient VY' c).map
@@ -91,8 +91,8 @@ theorem isIso_map_mapHomotopyCategory_quotient_obj {T : Sort*} (P : T → (VY �
     (eg₀ : pg ⋙ pf' ≅ pcg) (eg₁ : pcg ≅ P t₂) (ef₀ : pf ⋙ pg' ≅ pcf) (ef₁ : pcf ≅ P t₁)
     (K : CochainComplex VX ℤ)
     (hiso : ∀ n, IsIso (map a a' (eg₀ ≪≫ eg₁) ((ef₀ ≪≫ ef₁) ≪≫ eqToIso (congrArg P h)) (K.X n))) :
-    IsIso (map (a.mapHomotopyCategory (ComplexShape.up ℤ))
-      (a'.mapHomotopyCategory (ComplexShape.up ℤ))
+    IsIso (map ((Adjunction.mapHomotopyCategory a (ComplexShape.up ℤ)))
+      ((Adjunction.mapHomotopyCategory a' (ComplexShape.up ℤ)))
       (Functor.mapHomotopyCategoryCompIso eg₀ (ComplexShape.up ℤ) ≪≫
         Stacks.Homology.mapHomotopyCategoryIso eg₁ (ComplexShape.up ℤ))
       ((Functor.mapHomotopyCategoryCompIso ef₀ (ComplexShape.up ℤ) ≪≫
@@ -121,8 +121,8 @@ theorem isIso_map_mapHomotopyCategory {T : Sort*} (P : T → (VY ⥤ VX')) [∀ 
     (eg₀ : pg ⋙ pf' ≅ pcg) (eg₁ : pcg ≅ P t₂) (ef₀ : pf ⋙ pg' ≅ pcf) (ef₁ : pcf ≅ P t₁)
     (hiso : ∀ M, IsIso (map a a' (eg₀ ≪≫ eg₁) ((ef₀ ≪≫ ef₁) ≪≫ eqToIso (congrArg P h)) M))
     (K : HomotopyCategory VX (ComplexShape.up ℤ)) :
-    IsIso (map (a.mapHomotopyCategory (ComplexShape.up ℤ))
-      (a'.mapHomotopyCategory (ComplexShape.up ℤ))
+    IsIso (map ((Adjunction.mapHomotopyCategory a (ComplexShape.up ℤ)))
+      ((Adjunction.mapHomotopyCategory a' (ComplexShape.up ℤ)))
       (Functor.mapHomotopyCategoryCompIso eg₀ (ComplexShape.up ℤ) ≪≫
         Stacks.Homology.mapHomotopyCategoryIso eg₁ (ComplexShape.up ℤ))
       ((Functor.mapHomotopyCategoryCompIso ef₀ (ComplexShape.up ℤ) ≪≫

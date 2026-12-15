@@ -69,8 +69,8 @@ Write `E = Rf_*Ω^p_{X/k}` and `E' = Rf'_*Ω^p_{X_K/K}`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -81,7 +81,7 @@ open Stacks.Cohomology.GlobalKunneth (baseSections)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule)
 open Stacks.Cohomology.LerayCupPairing (lerayCohomologyIso restrictGlobal)
 open Stacks.Cohomology.ResidueFieldPoint
-open AlgebraicGeometry.DeRhamTypeComplex (hypercohomology inverseImageBaseRing
+open _root_.Stacks.AlgebraicGeometry.DeRhamTypeComplex (hypercohomology inverseImageBaseRing
   inverseImageBaseRingHom)
 
 universe u
@@ -103,14 +103,14 @@ def formsSinglePlus (p : ℕ) : CochainComplex.Plus (SheafOfModules.{u} (inverse
 
 /-- The terms of `Ω^p_{X/k}[0]` are coherent `𝒪_X`-modules read over `f⁻¹𝒪_{Spec k}`. -/
 theorem exists_isCoherent_formsSinglePlus_X [IsProper f] (p : ℕ) (q : ℤ) :
-    ∃ M : X.Modules, M.IsCoherent ∧
+    ∃ M : X.Modules, (Root.SheafOfModules.IsCoherent M) ∧
       Nonempty ((formsSinglePlus f p).obj.X q ≅ (pushforward (toInverseImageBase f)).obj M) := by
   by_cases hq : q = 0
   · subst hq
-    exact ⟨Scheme.Hom.relativeDifferentialForms f (p : ℤ),
-      Scheme.Hom.isCoherent_relativeDifferentialForms f p,
+    exact ⟨AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ),
+      AlgebraicGeometry.Scheme.Hom.isCoherent_relativeDifferentialForms f p,
       ⟨HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 _ ≪≫
-        eqToIso (Scheme.Hom.deRhamComplex_X f p)⟩⟩
+        eqToIso (AlgebraicGeometry.Scheme.Hom.deRhamComplex_X f p)⟩⟩
   · exact ⟨0, Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_isZero (isZero_zero _),
       ⟨(HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 _ q hq).iso
         ((pushforward (toInverseImageBase f)).map_isZero (isZero_zero _))⟩⟩
@@ -119,7 +119,7 @@ theorem exists_isCoherent_formsSinglePlus_X [IsProper f] (p : ℕ) (q : ℤ) :
 the bounded below derived global sections of `DeRhamTypeComplex`: `Ω^p_{X/k}` is coherent. -/
 theorem moduleFinite_hypercohomology_formsSinglePlus [IsProper f] (p : ℕ) (j : ℤ) :
     Module.Finite Γ(Spec (CommRingCat.of k), ⊤) (hypercohomology f (formsSinglePlus f p) j) :=
-  DeRhamTypeComplex.moduleFinite_homology_derivedSections f _
+  AlgebraicGeometry.DeRhamTypeComplex.moduleFinite_homology_derivedSections f _
     (exists_isCoherent_formsSinglePlus_X f p) j
 
 /-- **The two realizations of `H^j(X, Ω^p_{X/k})` agree**: the bounded below derived global
@@ -182,13 +182,13 @@ theorem exists_subsingleton_pointCohomology_derivedFormsDirectImage [IsProper f]
       Nonempty ((formsSinglePlus f p).obj.X q ≅ (pushforward (toInverseImageBase f)).obj M) :=
     fun q => by
       obtain ⟨M, hM, he⟩ := exists_isCoherent_formsSinglePlus_X f p q
-      exact ⟨M, _root_.isQuasicoherent_of_isCoherent M, he⟩
-  obtain ⟨N, hN⟩ := DeRhamTypeComplex.exists_isZero_homology_derivedSections f
+      exact ⟨M, isQuasicoherent_of_isCoherent M, he⟩
+  obtain ⟨N, hN⟩ := AlgebraicGeometry.DeRhamTypeComplex.exists_isZero_homology_derivedSections f
     (formsSinglePlus f p) 0 hK
   refine ⟨0, N, fun j hj => ?_⟩
   have hz : IsZero (hypercohomology f (formsSinglePlus f p) j) := by
     rcases hj with hj | hj
-    · exact DeRhamTypeComplex.isZero_hypercohomology_of_lt f (formsSinglePlus f p) 0 hK j hj
+    · exact AlgebraicGeometry.DeRhamTypeComplex.isZero_hypercohomology_of_lt f (formsSinglePlus f p) 0 hK j hj
     · exact hN j hj
   have h₂ : Subsingleton ((restrictGlobal (inverseImageBaseProjection f)).obj
       (cohomologyModule (DerivedCategory.Q.obj (formsSingle f p)) j)) :=
@@ -210,7 +210,7 @@ open Stacks.Cohomology.DerivedGlobalCupProduct (unitComplex unitCycleClass evalU
   evalUnitEquiv)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.HomologyPullback (homologyPullback)
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent)
 
 open Stacks.Cohomology.OnePointDetection
 open scoped _root_.TensorProduct _root_.Stacks.TensorProduct
@@ -221,7 +221,7 @@ variable {k : Type u} [Field k] (K : Type u) [Field K] [Algebra k K]
   (X : (SmoothProjectiveScheme k).FullSubcategory)
 
 /-- A smooth projective scheme over `k` is proper over `k`. -/
-private instance isProper_hom_obj : IsProper X.obj.hom := (isProjective X).isProper
+private instance isProper_hom_obj : IsProper X.obj.hom := (WeilCohomology.SmoothProjectiveScheme.isProjective X).isProper
 
 /-- `H^j(Spec k, Rf_*Ω^p_{X/k}) ≅ H^j(X, Ω^p_{X/k})` for `X` smooth projective over `k`, the
 `k`-vector space structure on the right being `Stacks.HodgeWeil.hodgeComponentModule`. -/
@@ -244,7 +244,7 @@ change isomorphism `Lg^*Rf_*Ω^p_{X/k} ≅ Rf'_*Ω^p_{X_K/K}` of [Stacks, Tag 0F
 theorem hodgeBaseChange_hodgeLerayEquiv_evalUnit (p : ℕ) (j : ℤ)
     (a : DerivedCategory.Q.obj (unitComplex (Spec (CommRingCat.of k)).toRingedSpace j) ⟶
       derivedFormsDirectImage X.obj.hom p) :
-    haveI : IsProper X.obj.hom := (isProjective X).isProper
+    haveI : IsProper X.obj.hom := (WeilCohomology.SmoothProjectiveScheme.isProjective X).isProper
     hodgeBaseChange K X p j (hodgeLerayEquiv X p j
         (evalUnit (derivedFormsDirectImage X.obj.hom p) j a)) =
       hodgeLerayEquiv ((fieldBaseChange k K).obj X) p j
@@ -262,7 +262,7 @@ degree-`n` component of `y` to the degree-`n` component of the pullback to `Spec
 of `1`, carried by the base change of the morphism `𝒪[-j] ⟶ Rf_*Ω^p_{X/k}` with value `y`. -/
 theorem hodgeBaseChange_component_lof (p : ℕ) (n j : ℤ) (hj : j = n)
     (y : (pointCohomology k j).obj (derivedFormsDirectImage X.obj.hom p)) :
-    haveI : IsProper X.obj.hom := (isProjective X).isProper
+    haveI : IsProper X.obj.hom := (WeilCohomology.SmoothProjectiveScheme.isProjective X).isProper
     hodgeBaseChange K X p n
         (hodgeLerayEquiv X p n (DirectSum.component k ℤ (fun j => ((pointCohomology k j).obj
           (derivedFormsDirectImage X.obj.hom p) : Type u)) n
@@ -302,7 +302,7 @@ theorem exists_basis_formsDirectImageBaseChange (p : ℕ) {N : ℕ} (nd : Fin N 
     (d : ∀ i, DerivedCategory.Q.obj (unitComplex (Spec (CommRingCat.of k)).toRingedSpace (nd i)) ⟶
       derivedFormsDirectImage X.obj.hom p)
     (hd : IsIso (biproduct.desc d)) :
-    haveI : IsProper X.obj.hom := (isProjective X).isProper
+    haveI : IsProper X.obj.hom := (WeilCohomology.SmoothProjectiveScheme.isProjective X).isProper
     ∃ B' : Module.Basis (Fin N) K (DirectSum ℤ fun j => ((pointCohomology K j).obj
         (derivedFormsDirectImage ((fieldBaseChange k K).obj X).obj.hom p) : Type u)),
       ∀ i, B' i = DirectSum.lof K ℤ (fun j => ((pointCohomology K j).obj

@@ -165,76 +165,76 @@ namespace CommAlgCat
 
 variable {A : Type u} [CommRing A] {B : Type u} [CommRing B] [Algebra A B]
   {C : Type u} [CommRing C] [Algebra A C] [Algebra B C] [IsScalarTower A B C]
-  (U : PolynomialAugmentation B (towerRelativeAlgebra B C))
+  (U : Stacks.CommAlgCat.PolynomialAugmentation B (Stacks.CommAlgCat.towerRelativeAlgebra B C))
 
 variable (A) in
 /-- The small model of the site of towers over `Q̄`, read in the costructured arrows of `u₃` over
 `(Q̄ → C)`: an equivalence. -/
-def fibreSiteToCostructured :
-    (FibreSite A U)ᵒᵖ ⥤ CostructuredArrow (polynomialTowerThird A B C).op (op (op U)) :=
-  (AsSmall.down).op ⋙ (opOpEquivalence _).functor ⋙ fibreTowerCostructured A B C U
+def _root_.Stacks.CommAlgCat.fibreSiteToCostructured :
+    (Stacks.CommAlgCat.FibreSite A U)ᵒᵖ ⥤ CostructuredArrow (Stacks.CommAlgCat.polynomialTowerThird A B C).op (op (op U)) :=
+  (AsSmall.down).op ⋙ (opOpEquivalence _).functor ⋙ Stacks.CommAlgCat.fibreTowerCostructured A B C U
 
 /-- The functor `fibreSiteToCostructured A U` is an equivalence of categories. -/
-instance : (fibreSiteToCostructured A U).IsEquivalence := by
-  have : (AsSmall.down : FibreSite A U ⥤ _).IsEquivalence :=
-    (AsSmall.equiv (C := polynomialTowerSite A B (fibreAlgebra U))).isEquivalence_inverse
-  have : (AsSmall.down : FibreSite A U ⥤ _).op.IsEquivalence :=
-    (AsSmall.equiv (C := polynomialTowerSite A B (fibreAlgebra U))).op.isEquivalence_inverse
-  dsimp only [fibreSiteToCostructured]
+instance _root_.Stacks.CommAlgCat.instIsEquivalenceOppositeFibreSiteCostructuredArrowPolynomialTowerSitePolynomialSiteTowerRelativeAlgebraOpPolynomialTowerThirdOpPolynomialAugmentationFibreSiteToCostructured : (Stacks.CommAlgCat.fibreSiteToCostructured A U).IsEquivalence := by
+  have : (AsSmall.down : Stacks.CommAlgCat.FibreSite A U ⥤ _).IsEquivalence :=
+    (AsSmall.equiv (C := Stacks.CommAlgCat.polynomialTowerSite A B (Stacks.CommAlgCat.fibreAlgebra U))).isEquivalence_inverse
+  have : (AsSmall.down : Stacks.CommAlgCat.FibreSite A U ⥤ _).op.IsEquivalence :=
+    (AsSmall.equiv (C := Stacks.CommAlgCat.polynomialTowerSite A B (Stacks.CommAlgCat.fibreAlgebra U))).op.isEquivalence_inverse
+  dsimp only [Stacks.CommAlgCat.fibreSiteToCostructured]
   infer_instance
 
 variable (A) in
 /-- The small model of the fibre of `u₃` over `(Q̄ → C)`, mapped to `C_{C/B/A}`. -/
-abbrev fibreSiteToSite : (FibreSite A U)ᵒᵖ ⥤ (polynomialTowerSite A B C)ᵒᵖ :=
-  fibreSiteToCostructured A U ⋙ CostructuredArrow.proj _ _
+abbrev _root_.Stacks.CommAlgCat.fibreSiteToSite : (Stacks.CommAlgCat.FibreSite A U)ᵒᵖ ⥤ (Stacks.CommAlgCat.polynomialTowerSite A B C)ᵒᵖ :=
+  Stacks.CommAlgCat.fibreSiteToCostructured A U ⋙ CostructuredArrow.proj _ _
 
 variable (A) in
 /-- Restriction of abelian presheaves on `C_{C/B/A}` to the small model of the fibre of `u₃` over
 `(Q̄ → C)`. -/
-abbrev fibreRestriction :
-    ((polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ⥤
-      ((FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :=
-  (Functor.whiskeringLeft _ _ _).obj (fibreSiteToSite A U)
+abbrev _root_.Stacks.CommAlgCat.fibreRestriction :
+    ((Stacks.CommAlgCat.polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ⥤
+      ((Stacks.CommAlgCat.FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :=
+  (Functor.whiskeringLeft _ _ _).obj (Stacks.CommAlgCat.fibreSiteToSite A U)
 
 variable (A B C) in
 /-- **Acyclicity on the fibres of `u₃`.** An abelian presheaf on `C_{C/B/A}` is acyclic on the
 fibres of `u₃` when, for every object `(Q̄ → C)` of `C_{C/B}`, its restriction to the fibre has
 vanishing positive homology on the point resolution of Tag 08QV. -/
-def IsFibreAcyclic : ObjectProperty ((polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :=
-  fun G => ∀ (U : PolynomialAugmentation B (towerRelativeAlgebra B C)) (n : ℕ),
-    IsZero (((Stacks.ChaoticSite.cosimplicialMooreComplex (fibreSmallCosimplicial A U)).obj
-      ((fibreRestriction A U).obj G)).homology (n + 1))
+def _root_.Stacks.CommAlgCat.IsFibreAcyclic : ObjectProperty ((Stacks.CommAlgCat.polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :=
+  fun G => ∀ (U : Stacks.CommAlgCat.PolynomialAugmentation B (Stacks.CommAlgCat.towerRelativeAlgebra B C)) (n : ℕ),
+    IsZero (((Stacks.ChaoticSite.cosimplicialMooreComplex (Stacks.CommAlgCat.fibreSmallCosimplicial A U)).obj
+      ((Stacks.CommAlgCat.fibreRestriction A U).obj G)).homology (n + 1))
 
 variable (A) in
 /-- Restriction to a fibre followed by the homology of the point resolution, a functor of the
 abelian presheaf on `C_{C/B/A}`. -/
-abbrev fibreHomologyFunctor (n : ℕ) :
-    ((polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ⥤ AddCommGrpCat.{u + 1} :=
-  fibreRestriction A U ⋙
-    Stacks.ChaoticSite.cosimplicialMooreComplex (fibreSmallCosimplicial A U) ⋙
+abbrev _root_.Stacks.CommAlgCat.fibreHomologyFunctor (n : ℕ) :
+    ((Stacks.CommAlgCat.polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ⥤ AddCommGrpCat.{u + 1} :=
+  Stacks.CommAlgCat.fibreRestriction A U ⋙
+    Stacks.ChaoticSite.cosimplicialMooreComplex (Stacks.CommAlgCat.fibreSmallCosimplicial A U) ⋙
       HomologicalComplex.homologyFunctor _ _ n
 
 open ZeroObject in
 /-- The property of being acyclic on the fibres of `u₃` holds for some zero presheaf. -/
-instance : (IsFibreAcyclic A B C).ContainsZero :=
-  ⟨⟨0, isZero_zero _, fun U n => Functor.map_isZero (fibreHomologyFunctor A U (n + 1))
+instance _root_.Stacks.CommAlgCat.instContainsZeroFunctorOppositePolynomialTowerSiteAddCommGrpCatIsFibreAcyclic : (Stacks.CommAlgCat.IsFibreAcyclic A B C).ContainsZero :=
+  ⟨⟨0, isZero_zero _, fun U n => Functor.map_isZero (Stacks.CommAlgCat.fibreHomologyFunctor A U (n + 1))
     (isZero_zero _)⟩⟩
 
 /-- Acyclicity on the fibres of `u₃` is invariant under isomorphism. -/
-lemma isFibreAcyclic_of_iso {G G' : (polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}}
-    (e : G ≅ G') (h : IsFibreAcyclic A B C G) : IsFibreAcyclic A B C G' := fun U n =>
-  (h U n).of_iso ((fibreHomologyFunctor A U (n + 1)).mapIso e).symm
+lemma _root_.Stacks.CommAlgCat.isFibreAcyclic_of_iso {G G' : (Stacks.CommAlgCat.polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}}
+    (e : G ≅ G') (h : Stacks.CommAlgCat.IsFibreAcyclic A B C G) : Stacks.CommAlgCat.IsFibreAcyclic A B C G' := fun U n =>
+  (h U n).of_iso ((Stacks.CommAlgCat.fibreHomologyFunctor A U (n + 1)).mapIso e).symm
 
 /-- A zero presheaf is acyclic on the fibres of `u₃`. -/
-lemma isFibreAcyclic_of_isZero {G : (polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}}
-    (h : IsZero G) : IsFibreAcyclic A B C G := fun U n =>
-  Functor.map_isZero (fibreHomologyFunctor A U (n + 1)) h
+lemma _root_.Stacks.CommAlgCat.isFibreAcyclic_of_isZero {G : (Stacks.CommAlgCat.polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}}
+    (h : IsZero G) : Stacks.CommAlgCat.IsFibreAcyclic A B C G := fun U n =>
+  Functor.map_isZero (Stacks.CommAlgCat.fibreHomologyFunctor A U (n + 1)) h
 
 /-- **Acyclicity on the fibres of `u₃` is closed under finite direct sums.** -/
-lemma isFibreAcyclic_biprod {G G' : (polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}}
-    (h : IsFibreAcyclic A B C G) (h' : IsFibreAcyclic A B C G') :
-    IsFibreAcyclic A B C (G ⊞ G') := fun U n => by
-  let T := fibreHomologyFunctor A U (n + 1)
+lemma _root_.Stacks.CommAlgCat.isFibreAcyclic_biprod {G G' : (Stacks.CommAlgCat.polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}}
+    (h : Stacks.CommAlgCat.IsFibreAcyclic A B C G) (h' : Stacks.CommAlgCat.IsFibreAcyclic A B C G') :
+    Stacks.CommAlgCat.IsFibreAcyclic A B C (G ⊞ G') := fun U n => by
+  let T := Stacks.CommAlgCat.fibreHomologyFunctor A U (n + 1)
   have hG : IsZero (T.obj G) := h U n
   have hG' : IsZero (T.obj G') := h' U n
   change IsZero (T.obj (G ⊞ G'))
@@ -244,95 +244,95 @@ lemma isFibreAcyclic_biprod {G G' : (polynomialTowerSite A B C)ᵒᵖ ⥤ AddCom
 
 /-- The towers of the point resolution of the fibre, read in `C_{C/B/A}`, are carried by `u₃` to
 `(Q̄ → C)` through isomorphisms. -/
-instance isIso_fibreResolution_hom (n : SimplexCategoryᵒᵖ) :
-    IsIso ((fibreResolutionCostructured A U).obj n).hom := by
-  have h₁ := isIso_fibreTowerBaseChange_simplicial A U (op n.unop)
-  have h₂ : IsIso (fibreTowerBaseChange U ((fibreTowerSimplicial A U).obj (op n.unop))).op :=
+instance _root_.Stacks.CommAlgCat.isIso_fibreResolution_hom (n : SimplexCategoryᵒᵖ) :
+    IsIso ((Stacks.CommAlgCat.fibreResolutionCostructured A U).obj n).hom := by
+  have h₁ := Stacks.CommAlgCat.isIso_fibreTowerBaseChange_simplicial A U (op n.unop)
+  have h₂ : IsIso (Stacks.CommAlgCat.fibreTowerBaseChange U ((Stacks.CommAlgCat.fibreTowerSimplicial A U).obj (op n.unop))).op :=
     inferInstance
-  exact isIso_op (fibreTowerBaseChange U ((fibreTowerSimplicial A U).obj (op n.unop))).op
+  exact isIso_op (Stacks.CommAlgCat.fibreTowerBaseChange U ((Stacks.CommAlgCat.fibreTowerSimplicial A U).obj (op n.unop))).op
 
 /-- **The restriction of a presheaf pulled back from `C_{C/B}` to the point resolution of a
 fibre of `u₃` is constant**, with value the sections over `(Q̄ → C)`. -/
-def fibreResolutionInverseImageIso (N : (polynomialSite B (towerRelativeAlgebra B C))ᵒᵖ ⥤
+def _root_.Stacks.CommAlgCat.fibreResolutionInverseImageIso (N : (Stacks.CommAlgCat.polynomialSite B (Stacks.CommAlgCat.towerRelativeAlgebra B C))ᵒᵖ ⥤
     AddCommGrpCat.{u + 1}) :
-    (fibreSmallCosimplicial A U).op ⋙ (fibreRestriction A U).obj
-        ((polynomialTowerThird A B C).op ⋙ N) ≅
+    (Stacks.CommAlgCat.fibreSmallCosimplicial A U).op ⋙ (Stacks.CommAlgCat.fibreRestriction A U).obj
+        ((Stacks.CommAlgCat.polynomialTowerThird A B C).op ⋙ N) ≅
       (Functor.const SimplexCategoryᵒᵖ).obj (N.obj (op (op U))) :=
   NatIso.ofComponents
-    (fun n => N.mapIso (@asIso _ _ _ _ ((fibreResolutionCostructured A U).obj n).hom
-      (isIso_fibreResolution_hom U n))) (fun {n m} f => by
+    (fun n => N.mapIso (@asIso _ _ _ _ ((Stacks.CommAlgCat.fibreResolutionCostructured A U).obj n).hom
+      (Stacks.CommAlgCat.isIso_fibreResolution_hom U n))) (fun {n m} f => by
     change N.map _ ≫ N.map _ = N.map _ ≫ 𝟙 _
     rw [Category.comp_id, ← N.map_comp]
     congr 1
-    exact CostructuredArrow.w ((fibreResolutionCostructured A U).map f))
+    exact CostructuredArrow.w ((Stacks.CommAlgCat.fibreResolutionCostructured A U).map f))
 
 /-- **Presheaves pulled back from `C_{C/B}` are acyclic on the fibres of `u₃`**: on the point
 resolution of a fibre they are constant. -/
-theorem isFibreAcyclic_inverseImage (N : (polynomialSite B (towerRelativeAlgebra B C))ᵒᵖ ⥤
+theorem _root_.Stacks.CommAlgCat.isFibreAcyclic_inverseImage (N : (Stacks.CommAlgCat.polynomialSite B (Stacks.CommAlgCat.towerRelativeAlgebra B C))ᵒᵖ ⥤
     AddCommGrpCat.{u + 1}) :
-    IsFibreAcyclic A B C ((polynomialTowerThird A B C).op ⋙ N) := fun U n => by
+    Stacks.CommAlgCat.IsFibreAcyclic A B C ((Stacks.CommAlgCat.polynomialTowerThird A B C).op ⋙ N) := fun U n => by
   refine IsZero.of_iso ?_ ((HomologicalComplex.homologyFunctor _ _ (n + 1)).mapIso
     ((AlgebraicTopology.alternatingFaceMapComplex AddCommGrpCat.{u + 1}).mapIso
-      (fibreResolutionInverseImageIso U N) ≪≫
+      (Stacks.CommAlgCat.fibreResolutionInverseImageIso U N) ≪≫
       AlgebraicTopology.alternatingFaceMapComplexConst.app (N.obj (op (op U)))))
   exact (ChainComplex.alternatingConst_exactAt _ (n + 1) (Nat.succ_ne_zero n)).isZero_homology
 
 /-- **Restriction to a fibre of `u₃` carries free presheaves to projective presheaves.** -/
-instance projective_fibreRestriction_freeYoneda (W : polynomialTowerSite A B C)
+instance _root_.Stacks.CommAlgCat.projective_fibreRestriction_freeYoneda (W : Stacks.CommAlgCat.polynomialTowerSite A B C)
     (M : AddCommGrpCat.{u + 1}) [Projective M] :
-    Projective ((fibreRestriction A U).obj (Presheaf.freeYoneda W M)) := by
+    Projective ((Stacks.CommAlgCat.fibreRestriction A U).obj (Presheaf.freeYoneda W M)) := by
   have h := Stacks.ChaoticSite.projective_proj_comp_freeYoneda
-    (polynomialTowerThird A B C).op (op (op U)) W M
-  exact ((fibreSiteToCostructured A U).asEquivalence.symm.congrLeft.map_projective_iff
+    (Stacks.CommAlgCat.polynomialTowerThird A B C).op (op (op U)) W M
+  exact ((Stacks.CommAlgCat.fibreSiteToCostructured A U).asEquivalence.symm.congrLeft.map_projective_iff
     (CostructuredArrow.proj _ _ ⋙ Presheaf.freeYoneda W M)).2 h
 
 /-- An abelian presheaf whose restrictions to the fibres of `u₃` are projective is acyclic on
 the fibres, by Tag 08Q9 for the point resolution of each fibre. -/
-theorem isFibreAcyclic_of_projective (G : (polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1})
-    (h : ∀ U : PolynomialAugmentation B (towerRelativeAlgebra B C),
-      Projective ((fibreRestriction A U).obj G)) :
-    IsFibreAcyclic A B C G := fun U n =>
+theorem _root_.Stacks.CommAlgCat.isFibreAcyclic_of_projective (G : (Stacks.CommAlgCat.polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1})
+    (h : ∀ U : Stacks.CommAlgCat.PolynomialAugmentation B (Stacks.CommAlgCat.towerRelativeAlgebra B C),
+      Projective ((Stacks.CommAlgCat.fibreRestriction A U).obj G)) :
+    Stacks.CommAlgCat.IsFibreAcyclic A B C G := fun U n =>
   have := h U
   Stacks.ChaoticSite.isZero_cosimplicialHomology_projective_succ _
-    (isPointResolution_fibreSmallCosimplicial A U) n _
+    (Stacks.CommAlgCat.isPointResolution_fibreSmallCosimplicial A U) n _
 
 variable (A B C) in
 /-- **Every abelian presheaf on `C_{C/B/A}` is a quotient of one acyclic on the fibres of
 `u₃`**: the coproduct of the free presheaves on projective covers of its values. -/
-theorem exists_epi_isFibreAcyclic (G : (polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :
-    ∃ (G' : (polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1})
-      (_ : IsFibreAcyclic A B C G') (p : G' ⟶ G), Epi p := by
+theorem _root_.Stacks.CommAlgCat.exists_epi_isFibreAcyclic (G : (Stacks.CommAlgCat.polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :
+    ∃ (G' : (Stacks.CommAlgCat.polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1})
+      (_ : Stacks.CommAlgCat.IsFibreAcyclic A B C G') (p : G' ⟶ G), Epi p := by
   refine ⟨Stacks.ChaoticSite.freeYonedaPresentationSrc G,
-    isFibreAcyclic_of_projective _ fun U => ?_,
+    Stacks.CommAlgCat.isFibreAcyclic_of_projective _ fun U => ?_,
     Stacks.ChaoticSite.freeYonedaPresentation G, inferInstance⟩
-  exact Projective.of_iso (PreservesCoproduct.iso (fibreRestriction A U)
-    (fun W => Presheaf.freeYoneda W (Projective.over (G.obj (op W))))).symm projective_sigma
+  exact Projective.of_iso (PreservesCoproduct.iso (Stacks.CommAlgCat.fibreRestriction A U)
+    (fun W => Presheaf.freeYoneda W (Projective.over (G.obj (op W))))).symm Stacks.CategoryTheory.Limits.projective_sigma
 
 omit [Algebra A C] [IsScalarTower A B C] in
-open StacksDraft.TotalComplexQuasiIso Stacks.ChaoticSite ZeroObject in
+open _root_.Stacks.StacksDraft.TotalComplexQuasiIso Stacks.ChaoticSite ZeroObject in
 /-- **The rows of the double complex of a fibre of `u₃` are acyclic**: for a bounded above
 acyclic complex of abelian presheaves on the fibre, the total complex of the double complex
 obtained by evaluating it on the point resolution is acyclic. -/
-theorem acyclic_total_mooreBicomplex_fibre
-    (L : CochainComplex ((FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ℤ) (a : ℤ)
+theorem _root_.Stacks.CommAlgCat.acyclic_total_mooreBicomplex_fibre
+    (L : CochainComplex ((Stacks.CommAlgCat.FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ℤ) (a : ℤ)
     (hLa : ∀ p, a < p → IsZero (L.X p)) (hL : L.Acyclic)
-    [(GeneralValued.mooreBicomplex (fibreSmallCosimplicial A U) L).HasTotal (ComplexShape.up ℤ)] :
-    (HomologicalComplex₂.total (GeneralValued.mooreBicomplex (fibreSmallCosimplicial A U) L)
+    [(GeneralValued.mooreBicomplex (Stacks.CommAlgCat.fibreSmallCosimplicial A U) L).HasTotal (ComplexShape.up ℤ)] :
+    (HomologicalComplex₂.total (GeneralValued.mooreBicomplex (Stacks.CommAlgCat.fibreSmallCosimplicial A U) L)
       (ComplexShape.up ℤ)).Acyclic := by
-  let V := fibreSmallCosimplicial A U
+  let V := Stacks.CommAlgCat.fibreSmallCosimplicial A U
   have hZp : ∀ p, a < p → IsZero ((GeneralValued.mooreBicomplex V L).X p) := fun p hp =>
     GeneralValued.isZero_mooreBicomplex_X V L p (hLa p hp)
   have hZq : ∀ p q, 0 < q → IsZero (((GeneralValued.mooreBicomplex V L).X p).X q) :=
     fun p q hq => GeneralValued.isZero_mooreBicomplex_X_X V L p q hq
-  have h0L : IsZero (0 : CochainComplex ((FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ℤ) :=
+  have h0L : IsZero (0 : CochainComplex ((Stacks.CommAlgCat.FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ℤ) :=
     isZero_zero _
   have hZ₀ : ∀ p q, IsZero (((GeneralValued.mooreBicomplex V
-      (0 : CochainComplex ((FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ℤ)).X p).X q) :=
+      (0 : CochainComplex ((Stacks.CommAlgCat.FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ℤ)).X p).X q) :=
     fun p q => Functor.map_isZero (HomologicalComplex.eval _ _ q)
       (GeneralValued.isZero_mooreBicomplex_X V _ p
         (Functor.map_isZero (HomologicalComplex.eval _ _ p) h0L))
   have := hasTotal_of_upperBound (GeneralValued.mooreBicomplex V
-      (0 : CochainComplex ((FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ℤ)) a 0
+      (0 : CochainComplex ((Stacks.CommAlgCat.FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ℤ)) a 0
     (fun p _ => GeneralValued.isZero_mooreBicomplex_X V _ p
       (Functor.map_isZero (HomologicalComplex.eval _ _ p) h0L)) (fun p q _ => hZ₀ p q)
   have hf : QuasiIso (0 : L ⟶ 0) := quasiIso_of_acyclic_of_isZero _ hL h0L
@@ -349,7 +349,7 @@ theorem acyclic_total_mooreBicomplex_fibre
           (ComplexShape.up ℤ)).map (0 : L ⟶ 0))
       exact HomologicalComplex.quasiIso_map_of_preservesHomology _ _
   have hTot₀ : (HomologicalComplex₂.total (GeneralValued.mooreBicomplex V
-      (0 : CochainComplex ((FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ℤ))
+      (0 : CochainComplex ((Stacks.CommAlgCat.FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ℤ))
         (ComplexShape.up ℤ)).Acyclic := fun n => by
     refine HomologicalComplex.ExactAt.of_isZero ?_
     rw [IsZero.iff_id_eq_zero]
@@ -359,35 +359,35 @@ theorem acyclic_total_mooreBicomplex_fibre
     ((GeneralValued.mooreBicomplexFunctor V AddCommGrpCat.{u + 1}).map (0 : L ⟶ 0))
     (ComplexShape.up ℤ)) hTot₀
 
-open StacksDraft.TotalComplexQuasiIso Stacks.ChaoticSite in
+open _root_.Stacks.StacksDraft.TotalComplexQuasiIso Stacks.ChaoticSite in
 /-- **Stacks 0794's hypothesis for the colimit over a fibre of `u₃`**: a bounded above acyclic
 complex of abelian presheaves on `C_{C/B/A}`, acyclic on the fibres of `u₃`, has acyclic colimit
 over every fibre. The double complex obtained by evaluating the restriction to the fibre on its
 point resolution has acyclic rows, the evaluation being exact, and columns resolving the colimit,
 by the acyclicity on the fibres; the two filtrations then make the colimit quasi-isomorphic to
 the total complex, which is acyclic. -/
-theorem acyclic_colim_fibreRestriction
-    (K : CochainComplex ((polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ℤ) (a : ℤ)
-    (hKa : ∀ p, a < p → IsZero (K.X p)) (hK : ∀ p, IsFibreAcyclic A B C (K.X p))
+theorem _root_.Stacks.CommAlgCat.acyclic_colim_fibreRestriction
+    (K : CochainComplex ((Stacks.CommAlgCat.polynomialTowerSite A B C)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ℤ) (a : ℤ)
+    (hKa : ∀ p, a < p → IsZero (K.X p)) (hK : ∀ p, Stacks.CommAlgCat.IsFibreAcyclic A B C (K.X p))
     (hac : K.Acyclic) :
-    ((((fibreRestriction A U).mapHomologicalComplex (ComplexShape.up ℤ)) ⋙
-      ((colim : ((FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ⥤
+    ((((Stacks.CommAlgCat.fibreRestriction A U).mapHomologicalComplex (ComplexShape.up ℤ)) ⋙
+      ((colim : ((Stacks.CommAlgCat.FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ⥤
         AddCommGrpCat.{u + 1}).mapHomologicalComplex (ComplexShape.up ℤ))).obj K).Acyclic := by
-  let V := fibreSmallCosimplicial A U
-  let L := ((fibreRestriction A U).mapHomologicalComplex (ComplexShape.up ℤ)).obj K
+  let V := Stacks.CommAlgCat.fibreSmallCosimplicial A U
+  let L := ((Stacks.CommAlgCat.fibreRestriction A U).mapHomologicalComplex (ComplexShape.up ℤ)).obj K
   have hLa : ∀ p, a < p → IsZero (L.X p) := fun p hp =>
-    Functor.map_isZero (fibreRestriction A U) (hKa p hp)
+    Functor.map_isZero (Stacks.CommAlgCat.fibreRestriction A U) (hKa p hp)
   have hZp : ∀ p, a < p → IsZero ((GeneralValued.mooreBicomplex V L).X p) := fun p hp =>
     GeneralValued.isZero_mooreBicomplex_X V L p (hLa p hp)
   have hZq : ∀ p q, 0 < q → IsZero (((GeneralValued.mooreBicomplex V L).X p).X q) :=
     fun p q hq => GeneralValued.isZero_mooreBicomplex_X_X V L p q hq
   have := hasTotal_of_upperBound _ a 0 hZp hZq
   have hZ'p : ∀ p, a < p → IsZero ((singleRowZero
-      (((colim : ((FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ⥤
+      (((colim : ((Stacks.CommAlgCat.FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ⥤
         AddCommGrpCat.{u + 1}).mapHomologicalComplex (ComplexShape.up ℤ)).obj L)).X p) :=
     fun p hp => GeneralValued.isZero_singleRowZeroColim_X L p (hLa p hp)
   have hZ'q : ∀ p q, 0 < q → IsZero (((singleRowZero
-      (((colim : ((FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ⥤
+      (((colim : ((Stacks.CommAlgCat.FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ⥤
         AddCommGrpCat.{u + 1}).mapHomologicalComplex (ComplexShape.up ℤ)).obj L)).X p).X q) :=
     fun p q hq => GeneralValued.isZero_singleRowZeroColim_X_X L p q hq
   have := hasTotal_of_upperBound _ a 0 hZ'p hZ'q
@@ -395,17 +395,17 @@ theorem acyclic_colim_fibreRestriction
       (GeneralValued.mooreBicomplexColumnMap V L) (ComplexShape.up ℤ)) :=
     quasiIso_total_map_of_upperBound _ a 0 hZp hZq hZ'p hZ'q fun p =>
       GeneralValued.quasiIso_mooreCochainAugmentation V (L.X p) (fun n => hK p U n)
-        (colimitι_isColimit V (isPointResolution_fibreSmallCosimplicial A U) (L.X p))
+        (colimitι_isColimit V (Stacks.CommAlgCat.isPointResolution_fibreSmallCosimplicial A U) (L.X p))
   have := isIso_totalSingleRowZeroUnit
-    (((colim : ((FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ⥤
+    (((colim : ((Stacks.CommAlgCat.FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ⥤
       AddCommGrpCat.{u + 1}).mapHomologicalComplex (ComplexShape.up ℤ)).obj L)
   exact acyclic_of_quasiIso' (totalSingleRowZeroUnit
-    (((colim : ((FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ⥤
+    (((colim : ((Stacks.CommAlgCat.FibreSite A U)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) ⥤
       AddCommGrpCat.{u + 1}).mapHomologicalComplex (ComplexShape.up ℤ)).obj L))
     (acyclic_of_quasiIso (HomologicalComplex₂.total.map
       (GeneralValued.mooreBicomplexColumnMap V L) (ComplexShape.up ℤ))
-      (acyclic_total_mooreBicomplex_fibre U L a hLa
-        (acyclic_map_of_preservesHomology (fibreRestriction A U) hac)))
+      (Stacks.CommAlgCat.acyclic_total_mooreBicomplex_fibre U L a hLa
+        (acyclic_map_of_preservesHomology (Stacks.CommAlgCat.fibreRestriction A U) hac)))
 
 end CommAlgCat
 

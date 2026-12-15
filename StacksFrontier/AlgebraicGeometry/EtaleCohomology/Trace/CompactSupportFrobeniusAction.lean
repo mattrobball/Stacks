@@ -117,7 +117,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)}
 /-- An endomorphism of a compactification `j` of `X` over the base, extending an endomorphism
 `π` of `X`.  The first condition says the endomorphism is a morphism over the base, the second
 that it restricts to `π` through the open immersion. -/
-public structure CompactificationEndomorphism (j : CompactificationOf (Over.mk f))
+public structure CompactificationEndomorphism (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (π : X ⟶ X) where
   /-- The endomorphism of the ambient proper scheme. -/
   hom : j.space ⟶ j.space
@@ -126,7 +126,7 @@ public structure CompactificationEndomorphism (j : CompactificationOf (Over.mk f
   /-- The endomorphism restricts to `π` on the interior. -/
   immersion_comp_hom : j.immersion ≫ hom = π ≫ j.immersion
 
-variable {j : CompactificationOf (Over.mk f)} {π : X ⟶ X}
+variable {j : AlgebraicGeometry.CompactificationOf (Over.mk f)} {π : X ⟶ X}
 
 /-- **The endomorphism `π_X^*` of cohomology with compact support induced by an endomorphism of
 a compactification.**  It is the endomorphism of `R(fbar)_*` of
@@ -255,7 +255,7 @@ extension of it to a compactification of `X_K` over `Spec K` and the adjoint can
 
 For `K` an algebraic closure of `k` this is the `π_X^*` of [Stacks, Tag 03TX]. -/
 public def geometricFrobeniusCompactSupportPullback
-    (j : CompactificationOf
+    (j : AlgebraicGeometry.CompactificationOf
       (Over.mk (pullback.snd X.hom (Stacks.Frobenius.specAlgebraMap k Kfield))))
     (E : CompactificationEndomorphism j
       (Stacks.Frobenius.geometricFrobeniusBaseChange X Kfield p q hcard))

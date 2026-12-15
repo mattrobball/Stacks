@@ -177,7 +177,7 @@ of primes between `I` and `q` has length at most that number. -/
 `Ideal.height_le_spanRank_toENat_of_mem_minimalPrimes`.",
   ega "0 16.3.1" "b ⇒ a",
   ega "0 16.3.2" "more general"]
-public theorem Ideal.map_height_le_spanRank_toENat_of_mem_minimalPrimes_sup {R : Type*}
+public theorem _root_.Stacks.Ideal.map_height_le_spanRank_toENat_of_mem_minimalPrimes_sup {R : Type*}
     [CommRing R] [IsNoetherianRing R] {I J q : Ideal R} (hq : q ∈ (I ⊔ J).minimalPrimes) :
     (q.map (Ideal.Quotient.mk I)).height ≤ J.spanRank.toENat :=
     by exact Stacks.IdealTheory.RelativeHeight.solution (R := R) hq
@@ -321,7 +321,7 @@ live in `R`, with no quotient or localization in the statement (the source's pro
 let `p` be a prime ideal. If a prime `q` is minimal over `p + (x)`, then no prime `r` lies
 strictly between `p` and `q`. This is item (2) of Stacks 00KV; the full statement is
 `Ideal.height_le_one_of_mem_minimalPrimes_span_singleton_and_not_lt`. -/
-public theorem Ideal.not_lt_of_lt_of_mem_minimalPrimes_sup_span_singleton {R : Type*}
+public theorem _root_.Stacks.Ideal.not_lt_of_lt_of_mem_minimalPrimes_sup_span_singleton {R : Type*}
     [CommRing R] [IsNoetherianRing R] {x : R} {p q r : Ideal R} [p.IsPrime] [r.IsPrime]
     (hq : q ∈ (p ⊔ Ideal.span {x}).minimalPrimes) (hpr : p < r) : ¬r < q :=
   Stacks.IdealTheory.NoIntermediatePrime.solution hq hpr
@@ -333,10 +333,10 @@ public theorem Ideal.not_lt_of_lt_of_mem_minimalPrimes_sup_span_singleton {R : T
 @[stacks 00KV "Item (1) is Mathlib's Krull principal ideal theorem \
 `Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes` applied to `Ideal.span {x}`; item (2) \
 is `Ideal.not_lt_of_lt_of_mem_minimalPrimes_sup_span_singleton`."]
-public theorem Ideal.height_le_one_of_mem_minimalPrimes_span_singleton_and_not_lt {R : Type*}
+public theorem _root_.Stacks.Ideal.height_le_one_of_mem_minimalPrimes_span_singleton_and_not_lt {R : Type*}
     [CommRing R] [IsNoetherianRing R] (x : R) :
     (∀ p ∈ (Ideal.span {x}).minimalPrimes, p.height ≤ 1) ∧
       ∀ p q : Ideal R, p.IsPrime → q ∈ (p ⊔ Ideal.span {x}).minimalPrimes →
         ∀ r : Ideal R, r.IsPrime → p < r → ¬r < q :=
   ⟨fun p hp => Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes _ p hp,
-    fun _ _ _ hq _ _ hpr => Ideal.not_lt_of_lt_of_mem_minimalPrimes_sup_span_singleton hq hpr⟩
+    fun _ _ _ hq _ _ hpr => Stacks.Ideal.not_lt_of_lt_of_mem_minimalPrimes_sup_span_singleton hq hpr⟩

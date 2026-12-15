@@ -234,7 +234,7 @@ theorem koszulMap_comp_g : koszulMap L s ≫ (evalMap L s ▷ L) = 0 := by
     Category.assoc, Category.assoc, ← tensorHom_id, tensorHom_comp_tensorHom,
     tensorHom_comp_tensorHom, evalMap, biproduct.ι_desc, biproduct.ι_desc,
     Category.comp_id, Category.comp_id, leftUnitor_inv_comp_tensorHom_eq_mul,
-    leftUnitor_inv_comp_tensorHom_eq_mul, ← mul_comm' (s p.2) (s p.1), powCongr_rfl,
+    leftUnitor_inv_comp_tensorHom_eq_mul, ← GradedSections.mul_comm' (s p.2) (s p.1), powCongr_rfl,
     Category.comp_id, sub_self]
 
 /-- The `j`-th column inclusion `𝒪_X^{⊕ I} ⟶ 𝒪_X^{⊕ I × I}`, `e_i ↦ e_{(i, j)}`. -/
@@ -315,7 +315,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- Cohomology over the field is an additive functor. -/
 local instance additive_cohomologyOverFieldFunctorSRD (n : ℕ) :
-    (cohomologyOverFieldFunctor k f n).Additive where
+    (AlgebraicGeometry.cohomologyOverFieldFunctor k f n).Additive where
   map_add {M N a b} := by
     have := AlgebraicGeometry.evaluationAdditive X
     exact (congrArg (ModuleCat.restrictScalars
@@ -327,19 +327,19 @@ local instance additive_cohomologyOverFieldFunctorSRD (n : ℕ) :
 
 /-- `Hⁿ(ℱ₂) ⟶ Hⁿ(ℱ₃)` is onto when `Hⁿ⁺¹(ℱ₁) = 0`. -/
 theorem surjective_cohomologyOverFieldMap_g {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    (n : ℕ) (h : IsZero (cohomologyOverField k f S.X₁ (n + 1))) :
-    Function.Surjective (cohomologyOverFieldMap k f S.g n) := by
-  obtain ⟨d, -, -, hgd, -⟩ := exists_cohomologyOverField_longExactSequence k f hS
+    (n : ℕ) (h : IsZero (AlgebraicGeometry.cohomologyOverField k f S.X₁ (n + 1))) :
+    Function.Surjective (AlgebraicGeometry.cohomologyOverFieldMap k f S.g n) := by
+  obtain ⟨d, -, -, hgd, -⟩ := AlgebraicGeometry.exists_cohomologyOverField_longExactSequence k f hS
   have := ModuleCat.subsingleton_of_isZero h
   exact fun b => (hgd n b).mp (Subsingleton.elim _ _)
 
 /-- `Hⁿ(ℱ₃) = 0` when `Hⁿ(ℱ₂) = 0` and `Hⁿ⁺¹(ℱ₁) = 0`. -/
 theorem isZero_cohomologyOverField_X₃ {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    (n : ℕ) (h₂ : IsZero (cohomologyOverField k f S.X₂ n))
-    (h₁ : IsZero (cohomologyOverField k f S.X₁ (n + 1))) :
-    IsZero (cohomologyOverField k f S.X₃ n) := by
+    (n : ℕ) (h₂ : IsZero (AlgebraicGeometry.cohomologyOverField k f S.X₂ n))
+    (h₁ : IsZero (AlgebraicGeometry.cohomologyOverField k f S.X₁ (n + 1))) :
+    IsZero (AlgebraicGeometry.cohomologyOverField k f S.X₃ n) := by
   have := ModuleCat.subsingleton_of_isZero h₂
-  have : Subsingleton (cohomologyOverField k f S.X₃ n) :=
+  have : Subsingleton (AlgebraicGeometry.cohomologyOverField k f S.X₃ n) :=
     (surjective_cohomologyOverFieldMap_g k f hS n h₁).subsingleton
   exact ModuleCat.isZero_of_subsingleton _
 
@@ -349,30 +349,30 @@ variable (L : X.Modules) [IsInvertibleModule X L] {I : Type} [Fintype I]
 omit [IsInvertibleModule X L] in
 /-- If `H¹(X, L ^⊗ m) = 0`, then `H¹` vanishes on the `m`-fold twist of `𝒪_X^{⊕ J}`. -/
 theorem isZero_cohomologyOverField_twist_biproduct (m : ℕ)
-    (hm : IsZero (cohomologyOverField k f (natTensorPow L m) 1)) (J : Type) [Finite J] :
-    IsZero (cohomologyOverField k f ((twistFunctor L m).obj (⨁ fun _ : J => 𝟙_ X.Modules)) 1) :=
-  isZero_obj_biproduct (twistFunctor L m ⋙ cohomologyOverFieldFunctor k f 1) _ fun _ =>
-    hm.of_iso (cohomologyOverFieldIso k f (twistUnitIso L m) 1)
+    (hm : IsZero (AlgebraicGeometry.cohomologyOverField k f (natTensorPow L m) 1)) (J : Type) [Finite J] :
+    IsZero (AlgebraicGeometry.cohomologyOverField k f ((twistFunctor L m).obj (⨁ fun _ : J => 𝟙_ X.Modules)) 1) :=
+  isZero_obj_biproduct (twistFunctor L m ⋙ AlgebraicGeometry.cohomologyOverFieldFunctor k f 1) _ fun _ =>
+    hm.of_iso (AlgebraicGeometry.cohomologyOverFieldIso k f (twistUnitIso L m) 1)
 
-variable [Epi (evalMap L s)] (hH2 : ∀ M : X.Modules, IsZero (cohomologyOverField k f M 2))
-  (h1 : IsZero (cohomologyOverField k f (natTensorPow L 1) 1))
+variable [Epi (evalMap L s)] (hH2 : ∀ M : X.Modules, IsZero (AlgebraicGeometry.cohomologyOverField k f M 2))
+  (h1 : IsZero (AlgebraicGeometry.cohomologyOverField k f (natTensorPow L 1) 1))
 include s hH2 h1
 
 /-- **`H¹(X, L ^⊗ n) = 0` for every `n ≥ 1`.** -/
 theorem isZero_cohomologyOverField_one_natTensorPow :
-    ∀ n, 1 ≤ n → IsZero (cohomologyOverField k f (natTensorPow L n) 1) := by
+    ∀ n, 1 ≤ n → IsZero (AlgebraicGeometry.cohomologyOverField k f (natTensorPow L n) 1) := by
   intro n hn
   induction n, hn using Nat.le_induction with
   | base => exact h1
   | succ n hn ih =>
     have h := (isZero_cohomologyOverField_X₃ k f (levelComplex_shortExact L s n) 1
       (isZero_cohomologyOverField_twist_biproduct k f L n ih I) (hH2 _)).of_iso
-      (cohomologyOverFieldIso k f (twistPowIso L 1 n) 1).symm
+      (AlgebraicGeometry.cohomologyOverFieldIso k f (twistPowIso L 1 n) 1).symm
     rwa [Nat.add_comm] at h
 
 /-- **`H¹(X, K ⊗ L ^⊗ (p + 1)) = 0` for every `p ≥ 1`**, `K` the kernel of the evaluation map. -/
 theorem isZero_cohomologyOverField_one_levelComplex_X₁ (p : ℕ) (hp : 1 ≤ p) :
-    IsZero (cohomologyOverField k f (levelComplex L s (p + 1)).X₁ 1) := by
+    IsZero (AlgebraicGeometry.cohomologyOverField k f (levelComplex L s (p + 1)).X₁ 1) := by
   let E : (twistFunctor L p).obj (⨁ fun _ : I × I => 𝟙_ X.Modules) ⟶
       (levelComplex L s (p + 1)).X₁ :=
     (twistFunctor L p).map (koszulLift L s) ≫
@@ -395,10 +395,10 @@ theorem exists_sum_mul_eq (m : ℕ) (hm : 2 ≤ m) (t : powSections L (1 + m)) :
   have hsurj := surjective_cohomologyOverFieldMap_g k f (levelComplex_shortExact L s (p + 1)) 0
     (isZero_cohomologyOverField_one_levelComplex_X₁ k f L s hH2 h1 p (by omega))
   set tt : 𝟙_ X.Modules ⟶ S.X₃ := t ≫ (twistPowIso L 1 (p + 1)).inv
-  obtain ⟨b, hb⟩ := hsurj ((cohomologyOverFieldZeroEquivSections k f S.X₃).symm
+  obtain ⟨b, hb⟩ := hsurj ((AlgebraicGeometry.cohomologyOverFieldZeroEquivSections k f S.X₃).symm
     (Stacks.SectionProduct.globalSection X _ tt))
   set g : 𝟙_ X.Modules ⟶ S.X₂ := (Stacks.SectionRingGeometric.schemeGlobalSectionsAddEquiv X
-    S.X₂).symm (cohomologyOverFieldZeroEquivSections k f S.X₂ b)
+    S.X₂).symm (AlgebraicGeometry.cohomologyOverFieldZeroEquivSections k f S.X₂ b)
   have hg : g ≫ S.g = tt := by
     apply (Stacks.SectionRingGeometric.schemeGlobalSectionsAddEquiv X S.X₃).injective
     change Stacks.SectionProduct.globalSection X _ (g ≫ S.g) =
@@ -406,7 +406,7 @@ theorem exists_sum_mul_eq (m : ℕ) (hm : 2 ≤ m) (t : powSections L (1 + m)) :
     rw [Stacks.SectionProduct.globalSection_comp]
     change S.g.app ⊤ ((Stacks.SectionRingGeometric.schemeGlobalSectionsAddEquiv X S.X₂)
       ((Stacks.SectionRingGeometric.schemeGlobalSectionsAddEquiv X S.X₂).symm _)) = _
-    rw [AddEquiv.apply_symm_apply, ← cohomologyOverFieldZeroEquivSections_cohomologyOverFieldMap,
+    rw [AddEquiv.apply_symm_apply, ← AlgebraicGeometry.cohomologyOverFieldZeroEquivSections_cohomologyOverFieldMap,
       hb, Equiv.apply_symm_apply]
   refine ⟨fun i => g ≫ (twistFunctor L (p + 1)).map (biproduct.π _ i) ≫
     (twistUnitIso L (p + 1)).hom, ?_⟩
@@ -439,7 +439,7 @@ variable {X : Scheme.{u}} (L : X.Modules) [IsInvertibleModule X L]
 /-- **A globally generated invertible module on a quasi-compact scheme is a quotient of a finite
 free module through finitely many of its global sections.** -/
 theorem exists_epi_evalMap [CompactSpace X]
-    (hgg : _root_.SheafOfModules.IsGeneratedByGlobalSections L) :
+    (hgg : SheafOfModules.IsGeneratedByGlobalSections L) :
     ∃ (r : ℕ) (s : Fin r → powSections L 1), Epi (evalMap L s) := by
   obtain ⟨σ₀⟩ := hgg
   obtain ⟨σ, hfin⟩ := Stacks.AmpleEventualGeneration.isFinGen_of_generatingSections
@@ -530,10 +530,10 @@ hypotheses of `exists_sum_mul_eq`, every homogeneous element of `Γ_*(X, L)` of 
 with `m ≥ 2` is a sum of products of an element of degree one and one of degree `m`. -/
 theorem mem_closure_mul_of_cohomology (k : Type u) [Field k] (f : X ⟶ Spec (.of k))
     {I : Type} [Fintype I] (s : I → powSections L 1) [Epi (evalMap L s)]
-    (hH2 : ∀ M : X.Modules, IsZero (cohomologyOverField k f M 2))
-    (h1 : IsZero (cohomologyOverField k f (natTensorPow L 1) 1)) (m : ℕ) (hm : 2 ≤ m)
-    (x : sectionRing L) (hx : x ∈ grading L (m + 1)) :
-    x ∈ AddSubmonoid.closure {y | ∃ a ∈ grading L 1, ∃ b ∈ grading L m, y = a * b} := by
+    (hH2 : ∀ M : X.Modules, IsZero (AlgebraicGeometry.cohomologyOverField k f M 2))
+    (h1 : IsZero (AlgebraicGeometry.cohomologyOverField k f (natTensorPow L 1) 1)) (m : ℕ) (hm : 2 ≤ m)
+    (x : sectionRing L) (hx : x ∈ AmpleFiniteAvoidance.grading L (m + 1)) :
+    x ∈ AddSubmonoid.closure {y | ∃ a ∈ AmpleFiniteAvoidance.grading L 1, ∃ b ∈ AmpleFiniteAvoidance.grading L m, y = a * b} := by
   obtain ⟨t, rfl⟩ := (Stacks.ExternalGrading.mem_summand_iff).1 hx
   obtain ⟨v, hv⟩ := exists_sum_mul_eq k f L s hH2 h1 m hm
     (t ≫ eqToHom (congrArg (natTensorPow L) (Nat.add_comm m 1)))
@@ -560,16 +560,16 @@ field, from the Koszul complex of the surjection `𝒪_X^{⊕ r} ⟶ L` given by
 generating global sections, together with the vanishing of `H²` on a one-dimensional scheme. -/
 theorem veroneseGeneratedInDegOne_two (k : Type u) [Field k] (f : X ⟶ Spec (.of k)) [IsProper f]
     (hdim : topologicalKrullDim X ≤ 1)
-    (hgg : _root_.SheafOfModules.IsGeneratedByGlobalSections L)
-    (hH1 : IsZero (cohomologyOverField k f L 1)) :
-    Stacks.Veronese.VeroneseGeneratedInDegOne (grading L) 2 := by
+    (hgg : SheafOfModules.IsGeneratedByGlobalSections L)
+    (hH1 : IsZero (AlgebraicGeometry.cohomologyOverField k f L 1)) :
+    Stacks.Veronese.VeroneseGeneratedInDegOne (AmpleFiniteAvoidance.grading L) 2 := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   obtain ⟨r, s, hs⟩ := exists_epi_evalMap L hgg
-  have hH2 : ∀ M : X.Modules, IsZero (cohomologyOverField k f M 2) := fun M =>
-    isZero_cohomologyOverField_of_topologicalKrullDim_le k f M (d := 1) (by simpa using hdim)
+  have hH2 : ∀ M : X.Modules, IsZero (AlgebraicGeometry.cohomologyOverField k f M 2) := fun M =>
+    AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_le k f M (d := 1) (by simpa using hdim)
       (by omega)
-  exact veroneseGeneratedInDegOne_two_of_mul (grading L) fun m hm x hx =>
-    mem_closure_mul_of_cohomology L k f s hH2 (hH1.of_iso (cohomologyOverFieldIso k f (λ_ L) 1))
+  exact veroneseGeneratedInDegOne_two_of_mul (AmpleFiniteAvoidance.grading L) fun m hm x hx =>
+    mem_closure_mul_of_cohomology L k f s hH2 (hH1.of_iso (AlgebraicGeometry.cohomologyOverFieldIso k f (λ_ L) 1))
       m hm x hx
 
 end Graded

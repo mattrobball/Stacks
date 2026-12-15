@@ -42,13 +42,15 @@ constant and therefore descend along the limit (`FiniteLocallyConstantLimit/Cons
 * [Stacks Project, Tag 0GL2](https://stacks.math.columbia.edu/tag/0GL2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance high] SmallEtale.hasWeakSheafify_over_moduleCat_site
 
@@ -66,7 +68,7 @@ locally constant sheaves of sets on the `(X_i)_étale`: the comparison is faithf
 essentially surjective. -/
 @[stacks 0GL2 "part (1)"]
 public theorem smallEtaleStagesColimit_isFiniteLocallyConstant_type (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesColimit B (Type (u + 1)) Dg c hX
@@ -81,7 +83,7 @@ finite locally constant abelian sheaves on `X_étale` is the colimit of the cate
 locally constant abelian sheaves on the `(X_i)_étale`. -/
 @[stacks 0GL2 "part (2)"]
 public theorem smallEtaleStagesColimit_isFiniteLocallyConstant_addCommGrpCat (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesColimit B AddCommGrpCat.{u + 1} Dg c hX
@@ -100,7 +102,7 @@ finite type, locally constant sheaves of `Λ`-modules on the `(X_i)_étale`. -/
 @[stacks 0GL2 "part (3)"]
 public theorem smallEtaleStagesColimit_isFiniteTypeLocallyConstant_moduleCat
     (Λ : Type (u + 1)) [CommRing Λ] (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesColimit B (ModuleCat.{u + 1} Λ) Dg c hX
@@ -113,3 +115,4 @@ public theorem smallEtaleStagesColimit_isFiniteTypeLocallyConstant_moduleCat
 end AlgebraicGeometry
 
 end
+end Stacks

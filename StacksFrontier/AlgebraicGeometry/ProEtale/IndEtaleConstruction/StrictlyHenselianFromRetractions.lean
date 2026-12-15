@@ -51,7 +51,8 @@ on `Localization.AtPrime m` is available directly.
 * [Stacks Project, Tag 097V](https://stacks.math.columbia.edu/tag/097V)
 -/
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits _root_.IsLocalRing
 
 @[expose] public section
 
@@ -498,7 +499,7 @@ theorem localizationAtPrime_strictlyHenselian_of_etale_faithfullyFlat_retracts
       have := hpoint X
       exact asIso (η.app X)) fun f ↦ η.naturality f
   let : IsFiltered (CommAlgCat.AugmentedEtale A L) := hfilt
-  let : IsConnected (CommAlgCat.AugmentedEtale A L) :=
+  let : CategoryTheory.IsConnected (CommAlgCat.AugmentedEtale A L) :=
     IsFiltered.isConnected (CommAlgCat.AugmentedEtale A L)
   let c : Cocone (CommAlgCat.AugmentedEtale.localization A L) := Cocone.mk _ ιLoc
   let c' : Cocone ((Functor.const _).obj (CommAlgCat.of A R)) :=
@@ -517,3 +518,4 @@ theorem localizationAtPrime_strictlyHenselian_of_etale_faithfullyFlat_retracts
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

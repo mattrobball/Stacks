@@ -51,6 +51,7 @@ singleton; the witness is Mathlib's `OnePoint X` together with the coercion
   two.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -227,3 +228,4 @@ theorem exists_compactification_and_isOpenEmbedding_stoneCechUnit [WeaklyLocally
   ⟨exists_onePointCompactification, isOpenEmbedding_stoneCechUnit⟩
 
 end
+end Stacks

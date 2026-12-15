@@ -57,9 +57,10 @@ the variables of the one and the unit of the other are the only data that enter.
 * [Stacks Project, Tag 08TU](https://stacks.math.columbia.edu/tag/08TU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 open Stacks.Sites.FreeAlgebra (underlyingPresheaf freeAlgebraSheafCoefficientMap
   freeAlgebraSheafVariable freeAlgebraSheafDesc freeAlgebraSheafCoefficientMap_comp_desc
@@ -71,6 +72,7 @@ universe v u w
 noncomputable section
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   (A : Sheaf J CommRingCat.{max u v w}) (E : Sheaf J (Type (max u v w)))
@@ -183,3 +185,4 @@ end CategoryTheory.Sheaf
 end
 
 end
+end Stacks

@@ -31,15 +31,17 @@ any scheme under `W` holds for one module exactly when it holds for the other.
   `AlgebraicGeometry.Space.ModuleMapSituation.ChartSectionsProjective`, for a chart of a base
   change `X ×_Y Y'`.
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -53,10 +55,10 @@ of its chart restriction.**  For `G` quasi-coherent on `X`, an étale chart `U` 
 morphism `r : W ⟶ U` of the site, `baseChangeModule G W (h_r ≫ U)` is the pullback along `r` of
 `G|_U`. -/
 def baseChangeModuleIsoPullbackRestrictToChart {X : AlgebraicSpaces B S hS}
-    (G : Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS X.obj X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (U : SmallEtale B S hS X.obj) {W : BigFppfOver B S hS}
     (r : W ⟶ (SmallEtale.toOver B S hS X.obj).obj U) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
         (restrictToChart B S hS X.property G U) ≅
       baseChangeModule B S hS G W (yoneda.map r ≫ U.obj.hom) :=
   restrictToChartBaseChangeIso B S hS (X := schemeSpace W) (Z := X)
@@ -73,12 +75,12 @@ over the functions on `V` (acting through `α : W ⟶ V`), so are the global sec
 of `p^* G` on `W` along `g`. -/
 theorem projective_baseChangeModule_of_projective_pullback_restrictToChart
     {X X' : AlgebraicSpaces B S hS} (p : X' ⟶ X)
-    (G : Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS X.obj X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (U : SmallEtale B S hS X.obj) {V W : BigFppfOver B S hS}
     (r : W ⟶ (SmallEtale.toOver B S hS X.obj).obj U) (g : yoneda.obj W ⟶ X'.obj)
     (hg : g ≫ p.hom = yoneda.map r ≫ U.obj.hom) (α : W ⟶ V)
     (hproj :
-      letI M := (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+      letI M := (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
         (restrictToChart B S hS X.property G U)
       letI : Module Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) Γ(M, ⊤) :=
         Module.compHom Γ(M, ⊤) ((BigFppfOver.toScheme B S hS).map α).appTop.hom
@@ -87,7 +89,7 @@ theorem projective_baseChangeModule_of_projective_pullback_restrictToChart
     letI : Module Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) (Γ(M, ⊤) : Type u) :=
       Module.compHom _ ((BigFppfOver.toScheme B S hS).map α).appTop.hom
     Module.Projective Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) (Γ(M, ⊤) : Type u) := by
-  let e : (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+  let e : (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
         (restrictToChart B S hS X.property G U) ≅
       baseChangeModule B S hS ((modulePullback B S hS p).obj G) W g :=
     baseChangeModuleIsoPullbackRestrictToChart B S hS G hG U r ≪≫
@@ -108,7 +110,7 @@ theorem chartSectionsProjective_baseChangeTarget (D : ModuleMapSituation.{u, u} 
     (U : SmallEtale B S hS D.X.obj) (r : W ⟶ (SmallEtale.toOver B S hS D.X.obj).obj U)
     (hg : g.hom ≫ pullback.fst D.f.hom b.hom = yoneda.map r ≫ U.obj.hom)
     (hproj :
-      letI M := (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+      letI M := (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
         (restrictToChart B S hS D.X.property D.G U)
       letI : Module Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) Γ(M, ⊤) :=
         Module.compHom Γ(M, ⊤) ((BigFppfOver.toScheme B S hS).map α).appTop.hom
@@ -122,3 +124,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

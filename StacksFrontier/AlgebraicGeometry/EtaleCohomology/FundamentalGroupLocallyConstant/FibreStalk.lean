@@ -33,17 +33,19 @@ Tag 04FN and on the fibre by precomposition with `a`, and the identification int
 * [Stacks Project, Tag 04FN](https://stacks.math.columbia.edu/tag/04FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section ULift
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- **Stalks commute with raising the universe of a presheaf of sets**: the forgetful functor
 `uliftFunctor` preserves colimits. -/
@@ -72,7 +74,7 @@ end ULift
 
 section Representable
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {s t : GeometricPoint S}
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {s t : GeometricPoint S}
 
 /-- The map of Tag 04FN commutes with raising the universe of a presheaf of sets. -/
 public theorem geometricPointStalkMap_uliftCompEtaleStalkPresheafFunctorIso
@@ -115,11 +117,11 @@ set of lifts of `s̄` to `X`, naturally in `X`: on a subcanonical site the sheaf
 embedding is the Yoneda embedding, raising universes commutes with stalks, and the stalk of a
 representable presheaf is the fibre of the geometric point. -/
 public def sheafifiedYonedaStalkIso (s : GeometricPoint S) :
-    Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS) ⋙
+    CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS) ⋙
         sheafToPresheaf (SmallEtale.topology B S hS) (Type (u + 1)) ⋙
           etaleStalkPresheafFunctor B S hS s (Type (u + 1)) ≅
       geometricPointFiber B S hS s ⋙ uliftFunctor.{u + 1} :=
-  Functor.isoWhiskerRight (Sheaf.uliftYonedaIsoSheafifiedYoneda
+  Functor.isoWhiskerRight (CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda
       (SmallEtale.topology B S hS)).symm _ ≪≫
     Functor.isoWhiskerLeft yoneda (uliftCompEtaleStalkPresheafFunctorIso.{u + 1} B S hS s) ≪≫
     Functor.isoWhiskerRight (yonedaCompEtaleStalkPresheafFunctorIso B S hS s) uliftFunctor.{u + 1}
@@ -129,13 +131,13 @@ intertwines the map of Tag 04FN along `a : s̄ ⟶ t̄` with precomposition by `
 public theorem geometricPointStalkMap_sheafifiedYonedaStalkIso (a : GeometricPoint.Hom s t)
     (X : SmallEtale B S hS) :
     (geometricPointStalkMap B S hS a (Type (u + 1))).app
-          ((Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS)).obj X).obj ≫
+          ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS)).obj X).obj ≫
         (sheafifiedYonedaStalkIso B S hS s).hom.app X =
       (sheafifiedYonedaStalkIso B S hS t).hom.app X ≫
         uliftFunctor.{u + 1}.map ((geometricPointFiberMap B S hS a).app X) := by
   let A : ∀ r : GeometricPoint S, _ := fun r => (etaleStalkPresheafFunctor B S hS r
     (Type (u + 1))).map ((sheafToPresheaf (SmallEtale.topology B S hS) (Type (u + 1))).map
-      ((Sheaf.uliftYonedaIsoSheafifiedYoneda (SmallEtale.topology B S hS)).inv.app X))
+      ((CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (SmallEtale.topology B S hS)).inv.app X))
   have h2 := geometricPointStalkMap_uliftCompEtaleStalkPresheafFunctorIso.{u + 1} B S hS a
     (yoneda.obj X)
   have h3 := congrArg uliftFunctor.{u + 1}.map
@@ -148,12 +150,12 @@ public theorem geometricPointStalkMap_sheafifiedYonedaStalkIso (a : GeometricPoi
       (yoneda.obj X) ≫ uliftFunctor.{u + 1}.map
         ((yonedaCompEtaleStalkPresheafFunctorIso B S hS t).hom.app X)) ≫ _
   have h1' : (geometricPointStalkMap B S hS a (Type (u + 1))).app
-        ((Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS)).obj X).obj ≫ A s =
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS)).obj X).obj ≫ A s =
       A t ≫ (geometricPointStalkMap B S hS a (Type (u + 1))).app
         (yoneda.obj X ⋙ uliftFunctor.{u + 1}) :=
     ((geometricPointStalkMap B S hS a (Type (u + 1))).naturality
       ((sheafToPresheaf (SmallEtale.topology B S hS) (Type (u + 1))).map
-        ((Sheaf.uliftYonedaIsoSheafifiedYoneda (SmallEtale.topology B S hS)).inv.app X))).symm
+        ((CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (SmallEtale.topology B S hS)).inv.app X))).symm
   simp only [Category.assoc]
   rw [reassoc_of% h1']
   refine (Category.assoc _ _ _).trans (congrArg (A t ≫ ·) ?_)
@@ -165,7 +167,7 @@ end Representable
 
 section Preserves
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {s t : GeometricPoint S}
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {s t : GeometricPoint S}
   {A : Type*} [Category* A] {A' : Type*} [Category* A']
   [HasColimitsOfShape (geometricPointFiber B S hS s).Elementsᵒᵖ A]
   [HasColimitsOfShape (geometricPointFiber B S hS t).Elementsᵒᵖ A]
@@ -204,7 +206,7 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
 /-- Precomposition with a morphism of geometric points `a : s̄ ⟶ t̄`, from the geometric fibres
 at `t̄` of the finite étale covers of `X` to those at `s̄`. -/
-public def finiteEtaleFiberMap {S : Scheme.{u}} {s t : GeometricPoint S}
+public def finiteEtaleFiberMap {S : AlgebraicGeometry.Scheme.{u}} {s t : GeometricPoint S}
     (a : GeometricPoint.Hom s t) : finiteEtaleFiberFunctor t ⟶ finiteEtaleFiberFunctor s where
   app Y := ↾ (fun p => ⟨a.hom ≫ p.val, by rw [Category.assoc, p.property]; exact a.comm⟩)
   naturality Y Z f := by
@@ -214,7 +216,7 @@ public def finiteEtaleFiberMap {S : Scheme.{u}} {s t : GeometricPoint S}
 /-- The point of `Y_s̄` that `finiteEtaleFiberMap a` assigns to a point `p` of `Y_t̄` is the
 composite `a.hom ≫ p`. -/
 @[simp]
-public theorem finiteEtaleFiberMap_app_coe {S : Scheme.{u}} {s t : GeometricPoint S}
+public theorem finiteEtaleFiberMap_app_coe {S : AlgebraicGeometry.Scheme.{u}} {s t : GeometricPoint S}
     (a : GeometricPoint.Hom s t) (Y : FiniteEtaleOver S) (p : finiteEtaleFiber t Y) :
     ((finiteEtaleFiberMap a).app Y p).val = a.hom ≫ p.val :=
   rfl
@@ -305,3 +307,4 @@ end FiniteEtale
 end AlgebraicGeometry
 
 end
+end Stacks

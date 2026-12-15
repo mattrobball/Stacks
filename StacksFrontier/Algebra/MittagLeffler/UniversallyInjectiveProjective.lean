@@ -43,11 +43,13 @@ The universe convention is that of Tags 058K, 059E, 059N and 059Z: `R : Type u` 
 condition inherited from Tags 059R and 059X.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Module
+open scoped _root_.Module
 
 /-- **The Mittag-Leffler property descends along a universally injective map.** If
 `f : M →ₗ[R] N` is such that `f ⊗ id_T` is injective for every `R`-module `T`, and `N` is
@@ -87,3 +89,4 @@ theorem projective_of_forall_rTensor_injective_of_countablyGenerated (R : Type u
 end Module
 
 end
+end Stacks

@@ -62,7 +62,7 @@ global function `r` on an `𝒪_X`-module `ℳ` is `r • 𝟙`, so for every mo
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction Stacks.Gysin Stacks.DeRham.GysinCohomologyBaseChange
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Gysin Stacks.DeRham.GysinCohomologyBaseChange
 open AlgebraicGeometry.Scheme.Hom Stacks.AlgebraicGeometry.ConormalEquations
 open Stacks.AlgebraicGeometry.RegularIdealSheaf Stacks.DeRham.CohomologicalGysin
 open Stacks.DeRham.GysinCohomologyDeRham Stacks.DeRham.GysinCohomologyDeRhamKoszul
@@ -129,22 +129,22 @@ theorem gysinCohomologyMap_globalSmul {X : Scheme.{u}} (Z : Set X.carrier) (hZ :
       (localCohomologySheafOfComplex X.toRingedSpace Z hZ (c : ℤ)
         ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj F)))
     (q : ℕ) (r : Γ(X, ⊤)) :
-    (Hfunctor X.ringCatSheaf ⊤ q).map (globalSmul r A) ≫
+    (Hfunctor X.ringCatSheaf ⊤ q).map (AlgebraicGeometry.globalSmul r A) ≫
         gysinCohomologyMap Z hZ c A F hvan γ q =
       gysinCohomologyMap Z hZ c A F hvan γ q ≫
-        (Hfunctor X.ringCatSheaf ⊤ (q + c)).map (globalSmul r F) := by
+        (Hfunctor X.ringCatSheaf ⊤ (q + c)).map (AlgebraicGeometry.globalSmul r F) := by
   let : Linear Γ(X, ⊤) (RModules X.toRingedSpace) := AlgebraicGeometry.linearModules (X := X)
   have h1 := Stacks.DeRham.GysinProjection.comparisonIsNatural X.toRingedSpace c q A A
-    (globalSmul r A)
+    (AlgebraicGeometry.globalSmul r A)
   have h2 := Stacks.DeRham.GysinProjection.cohomologyMapOfSingleHom_single_comp X.toRingedSpace
-    A A F c q (globalSmul r A) ((DerivedCategory.singleFunctor _ (c : ℤ)).map γ ≫
+    A A F c q (AlgebraicGeometry.globalSmul r A) ((DerivedCategory.singleFunctor _ (c : ℤ)).map γ ≫
       supportedGysinEdge Z hZ (c : ℤ) ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj F) hvan)
   have h3 := Stacks.DeRham.GysinCupHodge.cohomologyMapOfSingleHom_comp_single
     (Y := X.toRingedSpace) A F F c q ((DerivedCategory.singleFunctor _ (c : ℤ)).map γ ≫
       supportedGysinEdge Z hZ (c : ℤ) ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj F) hvan)
-    (globalSmul r F)
+    (AlgebraicGeometry.globalSmul r F)
   have h4 := singleFunctor_map_comp_eq_of_eq_smul (c : ℤ) (0 : ℤ) r
-    (globalSmul_eq_smul_id r A) (globalSmul_eq_smul_id r F)
+    (AlgebraicGeometry.globalSmul_eq_smul_id r A) (AlgebraicGeometry.globalSmul_eq_smul_id r F)
     ((DerivedCategory.singleFunctor _ (c : ℤ)).map γ ≫
       supportedGysinEdge Z hZ (c : ℤ) ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj F) hvan)
   exact (congrArg (· ≫ _) h1.symm).trans (h2.symm.trans ((congrArg _ h4).trans h3))
@@ -160,16 +160,16 @@ variable {A : Type u} [CommRing A] {X W : Scheme.{u}} (f : X ⟶ Spec (.of A))
 `Hᵠ(X, Ωᵖ_{X/A})` to multiplication by `c` on `Hᵠ(W, i_*Ωᵖ_{X/A})`. -/
 theorem ambientCopy_globalSmul (hG : G ≫ f = πW) (p q : ℕ) (c : A) :
     (Hfunctor X.ringCatSheaf ⊤ q).map
-        (globalSmul ((Stacks.Cech.globalRingHom f).hom c) (f.relativeDifferentialForms (p : ℤ))) ≫
+        (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f).hom c) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))) ≫
       ambientCopy f πW i G wG p q =
     ambientCopy f πW i G wG p q ≫
       (Hfunctor W.ringCatSheaf ⊤ q).map
-        (globalSmul ((Stacks.Cech.globalRingHom πW).hom c)
+        (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom πW).hom c)
           (pushforwardRelativeForms i πW (p : ℤ))) := by
   refine square_paste _ _ _ _ _ _ _ (pullbackHgroup_naturality _ 0 (q : ℤ) q (by simp) _ _ _ _
     (formsBaseChangeHom_comp_globalSmul_of_comp f πW G hG wG (p : ℤ) c)) ?_
   exact (Functor.map_comp _ _ _).symm.trans ((congrArg (Hfunctor W.ringCatSheaf ⊤ q).map
-    (comp_globalSmul _ (formRestrictionModules i πW (p : ℤ)))).symm.trans (Functor.map_comp _ _ _))
+    (AlgebraicGeometry.comp_globalSmul _ (formRestrictionModules i πW (p : ℤ)))).symm.trans (Functor.map_comp _ _ _))
 
 end AmbientScalar
 
@@ -192,12 +192,12 @@ multiplication by `c ∈ A` on `Hᵠ(X, Ωᵖ_{X/A})` to multiplication by `c` o
 `H^{q+c}(W, Ω^{p+c}_{W/A})`. -/
 theorem ambientCopy_comp_formsGysinMap_globalSmul (hG : G ≫ f = πW) (p q : ℕ) (a : A) :
     (Hfunctor X.ringCatSheaf ⊤ q).map
-        (globalSmul ((Stacks.Cech.globalRingHom f).hom a) (f.relativeDifferentialForms (p : ℤ))) ≫
+        (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f).hom a) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))) ≫
       ambientCopy f πW i G wG p q ≫ formsGysinMap i πW hK hE p q =
     (ambientCopy f πW i G wG p q ≫ formsGysinMap i πW hK hE p q) ≫
       (Hfunctor W.ringCatSheaf ⊤ (q + c)).map
-        (globalSmul ((Stacks.Cech.globalRingHom πW).hom a)
-          (πW.relativeDifferentialForms ((p : ℤ) + (c : ℤ)))) :=
+        (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom πW).hom a)
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms πW ((p : ℤ) + (c : ℤ))))) :=
   square_paste _ _ _ _ _ _ _ (ambientCopy_globalSmul f πW i G wG hG p q a)
     (gysinCohomologyMap_globalSmul _ _ c _ _ _ _ q _)
 
@@ -208,7 +208,7 @@ theorem ambientCopy_comp_formsGysinMap_comm_deRham (p q : ℕ) :
     (ambientCopy f πW i G wG p q ≫ formsGysinMap i πW hK hE p q) ≫
         abelianHgroupMap W.toRingedSpace (0 : ℤ) ((q : ℤ) + (c : ℤ)) (q + c) (by omega)
           (ambientDeRhamShiftAbHom πW c p) =
-      abelianHgroupMap X.toRingedSpace 0 (q : ℤ) q (by simp) (deRhamDifferentialAbHom f p) ≫
+      abelianHgroupMap X.toRingedSpace 0 (q : ℤ) q (by simp) (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom f p) ≫
         ambientCopy f πW i G wG (p + 1) q ≫ formsGysinMap i πW hK hE (p + 1) q := by
   unfold ambientCopy
   refine square_paste_of_eq _ _ _ _ _ _ _ _ _ _ _ _
@@ -229,9 +229,9 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Is
 /-- **The Gysin map of the diagonal commutes with the de Rham differentials.** -/
 theorem diagonalGysin_comm_deRham (p q : ℕ) :
     diagonalGysin f n p q ≫
-        abelianHgroupMap (pullback f f).toRingedSpace (0 : ℤ) ((q : ℤ) + (n : ℤ)) (q + n)
+        abelianHgroupMap (Limits.pullback f f).toRingedSpace (0 : ℤ) ((q : ℤ) + (n : ℤ)) (q + n)
           (by omega) (ambientDeRhamShiftAbHom (prodStructure f) n p) =
-      abelianHgroupMap X.toRingedSpace 0 (q : ℤ) q (by simp) (deRhamDifferentialAbHom f p) ≫
+      abelianHgroupMap X.toRingedSpace 0 (q : ℤ) q (by simp) (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom f p) ≫
         diagonalGysin f n (p + 1) q :=
   have := smooth_prodStructure f n
   ambientCopy_comp_formsGysinMap_comm_deRham f (prodStructure f) (pullback.diagonal f)
@@ -241,12 +241,12 @@ theorem diagonalGysin_comm_deRham (p q : ℕ) :
 /-- **The Gysin map of the diagonal is `A`-linear.** -/
 theorem diagonalGysin_globalSmul (p q : ℕ) (a : A) :
     (Hfunctor X.ringCatSheaf ⊤ q).map
-        (globalSmul ((Stacks.Cech.globalRingHom f).hom a) (f.relativeDifferentialForms (p : ℤ))) ≫
+        (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f).hom a) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))) ≫
       diagonalGysin f n p q =
     diagonalGysin f n p q ≫
-      (Hfunctor (pullback f f).ringCatSheaf ⊤ (q + n)).map
-        (globalSmul ((Stacks.Cech.globalRingHom (prodStructure f)).hom a)
-          ((prodStructure f).relativeDifferentialForms ((p : ℤ) + (n : ℤ)))) :=
+      (Hfunctor (Limits.pullback f f).ringCatSheaf ⊤ (q + n)).map
+        (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom (prodStructure f)).hom a)
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f) ((p : ℤ) + (n : ℤ))))) :=
   have := smooth_prodStructure f n
   ambientCopy_comp_formsGysinMap_globalSmul f (prodStructure f) (pullback.diagonal f)
     (pullback.fst f f) (fst_comp_eq_prodStructure f) (diagonal_koszul_and_conormalRank f n).1
@@ -258,9 +258,9 @@ omit [IsProper f] in
 /-- **The Gysin map of `j = (σ ∘ f, id)` commutes with the de Rham differentials.** -/
 theorem sectionFstGysin_comm_deRham (p q : ℕ) :
     sectionFstGysin f n σ hσ p q ≫
-        abelianHgroupMap (pullback f f).toRingedSpace (0 : ℤ) ((q : ℤ) + (n : ℤ)) (q + n)
+        abelianHgroupMap (Limits.pullback f f).toRingedSpace (0 : ℤ) ((q : ℤ) + (n : ℤ)) (q + n)
           (by omega) (ambientDeRhamShiftAbHom (prodStructure f) n p) =
-      abelianHgroupMap X.toRingedSpace 0 (q : ℤ) q (by simp) (deRhamDifferentialAbHom f p) ≫
+      abelianHgroupMap X.toRingedSpace 0 (q : ℤ) q (by simp) (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom f p) ≫
         sectionFstGysin f n σ hσ (p + 1) q :=
   have := smooth_prodStructure f n
   ambientCopy_comp_formsGysinMap_comm_deRham f (prodStructure f) (sectionFst f σ hσ)
@@ -271,12 +271,12 @@ omit [IsProper f] in
 /-- **The Gysin map of `j = (σ ∘ f, id)` is `A`-linear.** -/
 theorem sectionFstGysin_globalSmul (p q : ℕ) (a : A) :
     (Hfunctor X.ringCatSheaf ⊤ q).map
-        (globalSmul ((Stacks.Cech.globalRingHom f).hom a) (f.relativeDifferentialForms (p : ℤ))) ≫
+        (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f).hom a) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))) ≫
       sectionFstGysin f n σ hσ p q =
     sectionFstGysin f n σ hσ p q ≫
-      (Hfunctor (pullback f f).ringCatSheaf ⊤ (q + n)).map
-        (globalSmul ((Stacks.Cech.globalRingHom (prodStructure f)).hom a)
-          ((prodStructure f).relativeDifferentialForms ((p : ℤ) + (n : ℤ)))) :=
+      (Hfunctor (Limits.pullback f f).ringCatSheaf ⊤ (q + n)).map
+        (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom (prodStructure f)).hom a)
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f) ((p : ℤ) + (n : ℤ))))) :=
   have := smooth_prodStructure f n
   ambientCopy_comp_formsGysinMap_globalSmul f (prodStructure f) (sectionFst f σ hσ)
     (pullback.snd f f) (snd_comp_eq_prodStructure f) (sectionFst_koszul_and_conormalRank f n σ hσ).1
@@ -286,9 +286,9 @@ omit [IsProper f] in
 /-- **The Gysin map of `j' = (id, σ ∘ f)` commutes with the de Rham differentials.** -/
 theorem sectionSndGysin_comm_deRham (p q : ℕ) :
     sectionSndGysin f n σ hσ p q ≫
-        abelianHgroupMap (pullback f f).toRingedSpace (0 : ℤ) ((q : ℤ) + (n : ℤ)) (q + n)
+        abelianHgroupMap (Limits.pullback f f).toRingedSpace (0 : ℤ) ((q : ℤ) + (n : ℤ)) (q + n)
           (by omega) (ambientDeRhamShiftAbHom (prodStructure f) n p) =
-      abelianHgroupMap X.toRingedSpace 0 (q : ℤ) q (by simp) (deRhamDifferentialAbHom f p) ≫
+      abelianHgroupMap X.toRingedSpace 0 (q : ℤ) q (by simp) (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom f p) ≫
         sectionSndGysin f n σ hσ (p + 1) q :=
   have := smooth_prodStructure f n
   ambientCopy_comp_formsGysinMap_comm_deRham f (prodStructure f) (sectionSnd f σ hσ)
@@ -299,12 +299,12 @@ omit [IsProper f] in
 /-- **The Gysin map of `j' = (id, σ ∘ f)` is `A`-linear.** -/
 theorem sectionSndGysin_globalSmul (p q : ℕ) (a : A) :
     (Hfunctor X.ringCatSheaf ⊤ q).map
-        (globalSmul ((Stacks.Cech.globalRingHom f).hom a) (f.relativeDifferentialForms (p : ℤ))) ≫
+        (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f).hom a) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))) ≫
       sectionSndGysin f n σ hσ p q =
     sectionSndGysin f n σ hσ p q ≫
-      (Hfunctor (pullback f f).ringCatSheaf ⊤ (q + n)).map
-        (globalSmul ((Stacks.Cech.globalRingHom (prodStructure f)).hom a)
-          ((prodStructure f).relativeDifferentialForms ((p : ℤ) + (n : ℤ)))) :=
+      (Hfunctor (Limits.pullback f f).ringCatSheaf ⊤ (q + n)).map
+        (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom (prodStructure f)).hom a)
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f) ((p : ℤ) + (n : ℤ))))) :=
   have := smooth_prodStructure f n
   ambientCopy_comp_formsGysinMap_globalSmul f (prodStructure f) (sectionSnd f σ hσ)
     (pullback.fst f f) (fst_comp_eq_prodStructure f) (sectionSnd_koszul_and_conormalRank f n σ hσ).1
@@ -330,9 +330,9 @@ theorem hom_eq_of_span_eq_top [IsSeparated f] [CompactSpace X] (G : X.Modules)
           (fun _ s => Stacks.Cech.inter_isAffineOpen f U hUaff s) G d).hom ξ} = ⊤)
     {T : AddCommGrpCat.{u}} (φ ψ : Hgroup X.ringCatSheaf ⊤ d G ⟶ T) (Λ : A → (T ⟶ T))
     (hφ : ∀ a, (Hfunctor X.ringCatSheaf ⊤ d).map
-      (globalSmul ((Stacks.Cech.globalRingHom f).hom a) G) ≫ φ = φ ≫ Λ a)
+      (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f).hom a) G) ≫ φ = φ ≫ Λ a)
     (hψ : ∀ a, (Hfunctor X.ringCatSheaf ⊤ d).map
-      (globalSmul ((Stacks.Cech.globalRingHom f).hom a) G) ≫ ψ = ψ ≫ Λ a)
+      (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f).hom a) G) ≫ ψ = ψ ≫ Λ a)
     (h : φ.hom ξ = ψ.hom ξ) : φ = ψ := by
   classical
   obtain ⟨s, hs⟩ :=
@@ -352,15 +352,15 @@ theorem hom_eq_of_span_eq_top [IsSeparated f] [CompactSpace X] (G : X.Modules)
     exact Submodule.mem_top
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 hx
   have hax : ((Hfunctor X.ringCatSheaf ⊤ d).map
-      (globalSmul ((Stacks.Cech.globalRingHom f).hom a) G)).hom ξ = x :=
+      (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f).hom a) G)).hom ξ = x :=
     (ConcreteCategory.bijective_of_isIso E.hom).1
       ((Stacks.Cech.hgroupIsoAlternatingCechModuleHomology_hom_globalSmul f U hU
         (fun _ s => Stacks.Cech.inter_isAffineOpen f U hUaff s) G a d ξ).trans ha)
   rw [← hax]
   change ((Hfunctor X.ringCatSheaf ⊤ d).map
-      (globalSmul ((Stacks.Cech.globalRingHom f).hom a) G) ≫ φ).hom ξ =
+      (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f).hom a) G) ≫ φ).hom ξ =
     ((Hfunctor X.ringCatSheaf ⊤ d).map
-      (globalSmul ((Stacks.Cech.globalRingHom f).hom a) G) ≫ ψ).hom ξ
+      (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f).hom a) G) ≫ ψ).hom ξ
   rw [hφ, hψ, AddCommGrpCat.hom_comp, AddCommGrpCat.hom_comp, AddMonoidHom.comp_apply,
     AddMonoidHom.comp_apply, h]
 
@@ -368,7 +368,7 @@ end Generator
 
 section TopDegree
 
-attribute [local instance] Scheme.Hom.isQuasicoherent_relativeDifferentialForms
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
 
 variable {A : Type u} [CommRing A] [IsNoetherianRing A] {X : Scheme.{u}}
   (f : X ⟶ Spec (.of A)) [IsProper f] (e : ℕ) [SmoothOfRelativeDimension (e + 1) f]
@@ -379,26 +379,26 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A] {X : Scheme.{u}}
 /-- The diagonal Gysin map equals an `A`-linear map `ψ` (in degree `0 + n`) once they agree on
 the Gysin class `ξ` of the section, which generates `Hⁿ(X, Ωⁿ_{X/A})`. -/
 private theorem diagonalGysin_zero_add_eq_of_eq_class (hσ : σ ≫ f = 𝟙 _)
-    (ψ : _ ⟶ (Hfunctor (pullback f f).ringCatSheaf ⊤ (0 + (e + 1) + (e + 1))).obj
-      ((prodStructure f).relativeDifferentialForms
-        (((0 + (e + 1) : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))))
+    (ψ : _ ⟶ (Hfunctor (Limits.pullback f f).ringCatSheaf ⊤ (0 + (e + 1) + (e + 1))).obj
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f)
+        (((0 + (e + 1) : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))))
     (hψ : ∀ a, (Hfunctor X.ringCatSheaf ⊤ (0 + (e + 1))).map
-        (globalSmul ((Stacks.Cech.globalRingHom f).hom a)
-          (f.relativeDifferentialForms (((0 + (e + 1) : ℕ) : ℤ)))) ≫ ψ =
-      ψ ≫ (Hfunctor (pullback f f).ringCatSheaf ⊤ (0 + (e + 1) + (e + 1))).map
-        (globalSmul ((Stacks.Cech.globalRingHom (prodStructure f)).hom a)
-          ((prodStructure f).relativeDifferentialForms
-            (((0 + (e + 1) : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))))
+        (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom f).hom a)
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (((0 + (e + 1) : ℕ) : ℤ))))) ≫ ψ =
+      ψ ≫ (Hfunctor (Limits.pullback f f).ringCatSheaf ⊤ (0 + (e + 1) + (e + 1))).map
+        (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom (prodStructure f)).hom a)
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f)
+            (((0 + (e + 1) : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))))))
     (h : (diagonalGysin f (e + 1) (0 + (e + 1)) (0 + (e + 1))).hom (sectionGysinClass f σ (e + 1)) =
       ψ.hom (sectionGysinClass f σ (e + 1))) :
     diagonalGysin f (e + 1) (0 + (e + 1)) (0 + (e + 1)) = ψ := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   exact hom_eq_of_span_eq_top f _ (0 + (e + 1)) (sectionGysinClass f σ (e + 1))
     (fun U hU hUaff => Stacks.Cech.span_sectionGysinClass_eq_top f e σ hσ U hU hUaff) _ _
-    (fun a => (Hfunctor (pullback f f).ringCatSheaf ⊤ (0 + (e + 1) + (e + 1))).map
-      (globalSmul ((Stacks.Cech.globalRingHom (prodStructure f)).hom a)
-        ((prodStructure f).relativeDifferentialForms
-          (((0 + (e + 1) : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))))
+    (fun a => (Hfunctor (Limits.pullback f f).ringCatSheaf ⊤ (0 + (e + 1) + (e + 1))).map
+      (AlgebraicGeometry.globalSmul ((Stacks.Cech.globalRingHom (prodStructure f)).hom a)
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f)
+          (((0 + (e + 1) : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))))))
     (diagonalGysin_globalSmul f (e + 1) _ _) hψ h
 
 include hσ in
@@ -478,7 +478,7 @@ theorem topDifferentialVanishes_of_diagonalClaim (hC : DiagonalClaim f e σ hσ)
   have hj := congrArg (fun k => k.hom θ) (sectionFstGysin_comm_deRham f (e + 1) σ hσ e (e + 1))
   have hjs := congrArg (fun k => k.hom θ) (sectionSndGysin_comm_deRham f (e + 1) σ hσ e (e + 1))
   simp only [AddCommGrpCat.hom_comp, AddMonoidHom.comp_apply] at hΔ hj hjs
-  have hsum := congrArg (abelianHgroupMap (pullback f f).toRingedSpace (0 : ℤ)
+  have hsum := congrArg (abelianHgroupMap (Limits.pullback f f).toRingedSpace (0 : ℤ)
     (((e + 1 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)) ((e + 1) + (e + 1)) (by omega)
     (ambientDeRhamShiftAbHom (prodStructure f) (e + 1) e)).hom (hC θ)
   rw [map_add, hΔ, hj, hjs, diagonalGysin_top_eq_sectionFstGysin f e σ hσ,

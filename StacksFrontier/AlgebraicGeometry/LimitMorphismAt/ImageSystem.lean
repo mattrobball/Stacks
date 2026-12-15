@@ -60,18 +60,20 @@ smallness hypothesis on the index.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.LimitNoetherianSituation.GoodDiagram
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  {D : LimitNoetherianSituation.{v, u} I} {X : Scheme.{u}} {f : X ⟶ D.limitScheme}
+  {D : LimitNoetherianSituation.{v, u} I} {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ D.limitScheme}
   (G : GoodDiagram D f)
 
 /-- The base change `S_{i'} ×_{S_i} W` of the model of a good diagram to a later stage. -/
-noncomputable abbrev stageTarget (j : Over (op G.index)) : Scheme.{u} :=
+noncomputable abbrev stageTarget (j : Over (op G.index)) : AlgebraicGeometry.Scheme.{u} :=
   pullback (D.system.map j.hom) G.modelMap
 
 /-- The commuting square whose horizontal arrows are the stage maps at two stages. -/
@@ -94,22 +96,23 @@ stage map. -/
 @[simp]
 lemma imageCone_π_app_imageι (j : Over (op G.index)) :
     G.imageCone.π.app j ≫ (G.stageMap j).imageι = G.stageMap j :=
-  Scheme.Hom.toImage_imageι _
+  AlgebraicGeometry.Scheme.Hom.toImage_imageι _
 
 /-- The structure morphism `X_{i'} ⟶ S_{i'}` of a stage of the system is separated as soon as the
 model is, since the closed embedding of the image is a monomorphism and the first projection
 of the base change inherits separatedness from the model. -/
-instance isSeparated_imageι_comp_fst [IsSeparated G.modelMap] (j : Over (op G.index)) :
-    IsSeparated ((G.stageMap j).imageι ≫ pullback.fst (D.system.map j.hom) G.modelMap) :=
+instance isSeparated_imageι_comp_fst [AlgebraicGeometry.IsSeparated G.modelMap] (j : Over (op G.index)) :
+    AlgebraicGeometry.IsSeparated ((G.stageMap j).imageι ≫ pullback.fst (D.system.map j.hom) G.modelMap) :=
   inferInstance
 
 /-- `X` is scheme-theoretically dense in every stage of the system: the leg `X ⟶ X_{i'}` of the
 cone has trivial kernel ideal sheaf. -/
 lemma isSchemeTheoreticallyDominant_π (j : Over (op G.index))
-    [QuasiCompact (G.stageMap j)] :
-    IsSchemeTheoreticallyDominant (G.imageCone.π.app j) := by
-  have h : IsSchemeTheoreticallyDominant (G.stageMap j).toImage := inferInstance
+    [AlgebraicGeometry.QuasiCompact (G.stageMap j)] :
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant (G.imageCone.π.app j) := by
+  have h : AlgebraicGeometry.IsSchemeTheoreticallyDominant (G.stageMap j).toImage := inferInstance
   rw [G.imageCone_π_app j]
   exact h
 
 end AlgebraicGeometry.LimitNoetherianSituation.GoodDiagram
+end Stacks

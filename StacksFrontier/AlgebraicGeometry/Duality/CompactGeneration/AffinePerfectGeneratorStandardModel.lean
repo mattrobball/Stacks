@@ -26,13 +26,13 @@ an object restricting to zero on the complement of `T` has its cohomology suppor
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open Stacks.Duality.OpenImmersion Stacks.Koszul.Truncation StacksDraft.DerivedModel
+open Stacks.Duality.OpenImmersion Stacks.Koszul.Truncation _root_.Stacks.StacksDraft.DerivedModel
 
 universe u
 
@@ -58,7 +58,7 @@ theorem derivedSupported_of_isZero_derivedRestrict_standard {Z : Scheme.{u}} (U 
   have _hpz := AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor_preservesZeroMorphisms
     U.toScheme.ringCatSheaf (⟨x, hTU hx⟩ : U.toScheme)
   IsZero.of_iso
-    (Functor.map_isZero (SheafOfModules.stalkAddCommGroupFunctor U.toScheme.ringCatSheaf
+    (Functor.map_isZero (AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor U.toScheme.ringCatSheaf
       (⟨x, hTU hx⟩ : U.toScheme)) h₁)
     ((Scheme.Modules.restrictStalkNatIso U.ι (⟨x, hTU hx⟩ : U.toScheme)).app
       ((DerivedCategory.homologyFunctor Z.Modules n).obj E)).symm

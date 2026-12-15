@@ -41,21 +41,23 @@ same image in `X` assemble into a family of morphisms into `U ×_X U`, whose aff
 projects to the two affine combinations.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite IsLocalRing
+open _root_.CategoryTheory Opposite IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space.GaloisLift
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.SquareZeroLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {R : CommRingCat.{u}} [IsLocalRing R] {J : Ideal R} (hJ : J ^ 2 = ⊥)
   {T T' : BigFppfOver B S hS}
-  (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of (R ⧸ J)))
-  (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ Spec R)
+  (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ J)))
+  (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ AlgebraicGeometry.Spec R)
   (i : T ⟶ T') (hi : (BigFppfOver.toScheme B S hS).map i = e.hom ≫ reduction J ≫ e'.inv)
 
 include hi in
@@ -155,11 +157,11 @@ theorem siteComb_comp {Z W : BigFppfOver B S hS} (ℓ : ι → (T' ⟶ Z))
 /-- Precomposing with an endomorphism induced by `Spec.map ρ` acts by `Spec.map ρ` on the
 presentation. -/
 private theorem inv_comp_map_comp_of_map_eq {R' : CommRingCat.{u}}
-    (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ Spec R') {Z : BigFppfOver B S hS}
+    (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ AlgebraicGeometry.Spec R') {Z : BigFppfOver B S hS}
     (ρ : R' ⟶ R') (σ : T' ⟶ T')
-    (hσ : (BigFppfOver.toScheme B S hS).map σ = e'.hom ≫ Spec.map ρ ≫ e'.inv) (m : T' ⟶ Z) :
+    (hσ : (BigFppfOver.toScheme B S hS).map σ = e'.hom ≫ AlgebraicGeometry.Spec.map ρ ≫ e'.inv) (m : T' ⟶ Z) :
     e'.inv ≫ (BigFppfOver.toScheme B S hS).map (σ ≫ m) =
-      Spec.map ρ ≫ e'.inv ≫ (BigFppfOver.toScheme B S hS).map m := by
+      AlgebraicGeometry.Spec.map ρ ≫ e'.inv ≫ (BigFppfOver.toScheme B S hS).map m := by
   rw [Functor.map_comp, hσ]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
 
@@ -170,7 +172,7 @@ theorem comp_siteComb_of_specMap {Z : BigFppfOver B S hS} (ℓ : ι → (T' ⟶ 
     (hz : ∀ k, (e'.inv ≫ (BigFppfOver.toScheme B S hS).map (ℓ k)) (closedPoint R) = z)
     (c : ι → R) (hc : ∑ k, c k = 1) (i₀ : ι) (hag : ∀ k, i ≫ ℓ k = i ≫ ℓ i₀) (ρ : R ⟶ R)
     [IsLocalHom ρ.hom] (σ : T' ⟶ T')
-    (hσ : (BigFppfOver.toScheme B S hS).map σ = e'.hom ≫ Spec.map ρ ≫ e'.inv)
+    (hσ : (BigFppfOver.toScheme B S hS).map σ = e'.hom ≫ AlgebraicGeometry.Spec.map ρ ≫ e'.inv)
     (hz' : ∀ k, (e'.inv ≫ (BigFppfOver.toScheme B S hS).map (σ ≫ ℓ k)) (closedPoint R) = z)
     (hc' : ∑ k, ρ (c k) = 1) (hag' : ∀ k, i ≫ σ ≫ ℓ k = i ≫ σ ≫ ℓ i₀) :
     σ ≫ siteComb hJ e e' i hi ℓ z hz c hc i₀ hag =
@@ -302,7 +304,7 @@ coefficients `ρ τ c` is invariant under `s σ`. -/
 theorem app_comp_siteComb_average_eq (ha : yoneda.relativelyRepresentable a)
     {G : Type*} [Group G] [Fintype G] (ρ : G →* (R ≃+* R)) (s : G → (T' ⟶ T'))
     (hs : ∀ σ, (BigFppfOver.toScheme B S hS).map (s σ) =
-      e'.hom ≫ Spec.map (CommRingCat.ofHom (ρ σ : R →+* R)) ≫ e'.inv)
+      e'.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ρ σ : R →+* R)) ≫ e'.inv)
     (t : G → (T ⟶ T)) (ht : ∀ σ, t σ ≫ i = i ≫ s σ) (c : R) (hc : ∑ σ, ρ σ c = 1)
     (Ψ : G → (T' ⟶ U)) (z : (BigFppfOver.toScheme B S hS).obj U)
     (hz : ∀ τ, (e'.inv ≫ (BigFppfOver.toScheme B S hS).map (Ψ τ)) (closedPoint R) = z)
@@ -319,8 +321,8 @@ theorem app_comp_siteComb_average_eq (ha : yoneda.relativelyRepresentable a)
       z := fun τ => by
     rw [inv_comp_map_comp_of_map_eq e' _ _ (hs σ)]
     change (e'.inv ≫ (BigFppfOver.toScheme B S hS).map (Ψ τ))
-      ((Spec.map (CommRingCat.ofHom (ρ σ : R →+* R))) (closedPoint R)) = _
-    rw [Spec_closedPoint]
+      ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ρ σ : R →+* R))) (closedPoint R)) = _
+    rw [AlgebraicGeometry.Spec_closedPoint]
     exact hz τ
   rw [comp_siteComb_of_specMap (ρ := CommRingCat.ofHom (ρ σ : R →+* R)) (σ := s σ)
     (hσ := hs σ) (hz' := hzσ) (hc' := hρc)
@@ -353,10 +355,10 @@ has a solution `ℓ₀ : T' ⟶ U` through the chart at a chart point `g` of `x`
 theorem exists_invariant_lift {G : Type*} [Group G] [Fintype G] (ρ : G →* (R ≃+* R))
     (s : G → (T' ⟶ T'))
     (hs : ∀ σ, (BigFppfOver.toScheme B S hS).map (s σ) =
-      e'.hom ≫ Spec.map (CommRingCat.ofHom (ρ σ : R →+* R)) ≫ e'.inv)
+      e'.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ρ σ : R →+* R)) ≫ e'.inv)
     (t : G → (T ⟶ T)) (ht : ∀ σ, t σ ≫ i = i ≫ s σ)
     (c : R) (hc : ∑ σ, ρ σ c = 1)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     {V : BigFppfOver B S hS} (f : X ⟶ yoneda.obj V) (ψ : U ⟶ V) (hψ : a ≫ f = yoneda.map ψ)
     (x : X.obj (op T)) (hx : ∀ σ, X.map (t σ).op x = x)
@@ -375,7 +377,7 @@ theorem exists_invariant_lift {G : Type*} [Group G] [Fintype G] (ρ : G →* (R 
   have hss : ∀ σ τ, s σ ≫ s τ = s (σ * τ) := fun σ τ => by
     apply (BigFppfOver.toScheme B S hS).map_injective
     rw [Functor.map_comp, hs, hs, hs, map_mul]
-    simp only [Category.assoc, Iso.inv_hom_id_assoc, ← Spec.map_comp_assoc]
+    simp only [Category.assoc, Iso.inv_hom_id_assoc, ← AlgebraicGeometry.Spec.map_comp_assoc]
     rfl
   have hcond : ∀ σ, a.app (op T) g = X.map i.op (a.app (op T') (s σ ≫ ℓ₀)) := fun σ => by
     rw [← hnat, ← reassoc_of% (ht σ), hnat, hℓ₀, hg, hx]
@@ -408,3 +410,4 @@ end Averaging
 end AlgebraicGeometry.Space.GaloisLift
 
 end
+end Stacks

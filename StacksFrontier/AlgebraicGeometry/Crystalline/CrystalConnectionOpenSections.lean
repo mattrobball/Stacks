@@ -58,9 +58,10 @@ corresponding statements over the whole ambient scheme.
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -286,3 +287,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

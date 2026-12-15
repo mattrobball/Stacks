@@ -60,6 +60,7 @@ preserves them, the stalks may equivalently be computed after forgetting the top
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
 open scoped Topology
 
@@ -77,6 +78,7 @@ theorem IsTopologicalRing.induced {R S : Type u} [CommRing R] [CommRing S] [Topo
       exact continuous_neg.comp continuous_induced_dom⟩ }
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
 
@@ -269,15 +271,15 @@ theorem isLocalRing_stalk_pseudoDiscrete (F : X.Presheaf CommRingCat.{u}) (x : X
 /-- A presheafed space of rings regarded as a presheafed space of topological rings, by giving
 each ring of sections its pseudo-discrete topology. -/
 @[reducible, ega "0 3.8.1"]
-def pseudoDiscreteSpace (Y : PresheafedSpace CommRingCat.{u}) :
-    PresheafedSpace TopCommRingCat.{u} where
+def pseudoDiscreteSpace (Y : AlgebraicGeometry.PresheafedSpace CommRingCat.{u}) :
+    AlgebraicGeometry.PresheafedSpace TopCommRingCat.{u} where
   carrier := Y.carrier
   presheaf := pseudoDiscrete Y.presheaf
 
 /-- The morphism of presheafed spaces of rings underlying a morphism of pseudo-discretised
 presheafed spaces: the same continuous map, and the same comparison map with the topologies
 forgotten. -/
-def forgetPseudoDiscreteHom {Y Z : PresheafedSpace CommRingCat.{u}}
+def forgetPseudoDiscreteHom {Y Z : AlgebraicGeometry.PresheafedSpace CommRingCat.{u}}
     (g : pseudoDiscreteSpace Y ⟶ pseudoDiscreteSpace Z) : Y ⟶ Z where
   base := g.base
   c :=
@@ -288,7 +290,7 @@ def forgetPseudoDiscreteHom {Y Z : PresheafedSpace CommRingCat.{u}}
 /-- Under the identification of the stalks of a pseudo-discretisation with the stalks of the
 original presheaf of rings, the stalk map of a morphism of pseudo-discretised presheafed spaces
 is the stalk map of the underlying morphism of presheafed spaces of rings. -/
-theorem stalkMap_forgetPseudoDiscreteHom {Y Z : PresheafedSpace CommRingCat.{u}}
+theorem stalkMap_forgetPseudoDiscreteHom {Y Z : AlgebraicGeometry.PresheafedSpace CommRingCat.{u}}
     (g : pseudoDiscreteSpace Y ⟶ pseudoDiscreteSpace Z) (y : Y) :
     (pseudoDiscreteStalkIso Z.presheaf (g.base y)).inv ≫
         (forget₂ TopCommRingCat.{u} CommRingCat.{u}).map (g.stalkMap y) ≫
@@ -306,16 +308,16 @@ theorem stalkMap_forgetPseudoDiscreteHom {Y Z : PresheafedSpace CommRingCat.{u}}
       ((Category.assoc _ _ _).symm.trans
         ((congrArg (· ≫ (pseudoDiscreteStalkIso Y.presheaf y).hom)
             (hmap.symm.trans ((congrArg (forget₂ TopCommRingCat.{u} CommRingCat.{u}).map
-              (PresheafedSpace.stalkMap_germ g V y hy)).trans hsplit))).trans
+              (AlgebraicGeometry.PresheafedSpace.stalkMap_germ g V y hy)).trans hsplit))).trans
           ((Category.assoc _ _ _).trans
             ((congrArg ((forget₂ TopCommRingCat.{u} CommRingCat.{u}).map (g.c.app (op V)) ≫ ·)
                 (germ_pseudoDiscreteStalkIso_hom Y.presheaf y
                   ((Opens.map g.base).obj V) hy)).trans
-              (PresheafedSpace.stalkMap_germ (forgetPseudoDiscreteHom g) V y hy).symm)))))
+              (AlgebraicGeometry.PresheafedSpace.stalkMap_germ (forgetPseudoDiscreteHom g) V y hy).symm)))))
 
 /-- The stalk map of a morphism of pseudo-discretised presheafed spaces is a local homomorphism
 exactly when the stalk map of the underlying morphism of presheafed spaces of rings is. -/
-theorem isLocalHom_stalkMap_iff {Y Z : PresheafedSpace CommRingCat.{u}}
+theorem isLocalHom_stalkMap_iff {Y Z : AlgebraicGeometry.PresheafedSpace CommRingCat.{u}}
     (g : pseudoDiscreteSpace Y ⟶ pseudoDiscreteSpace Z) (y : Y) :
     IsLocalHom (g.stalkMap y).val ↔ IsLocalHom ((forgetPseudoDiscreteHom g).stalkMap y).hom := by
   have hsi : IsLocalHom (pseudoDiscreteStalkIso Z.presheaf (g.base y)).inv.hom :=
@@ -412,7 +414,7 @@ noncomputable def pseudoDiscreteWhiskerIso {S T : TopCat.{u}} (e : S ⟶ T)
 /-- The comparison map of a morphism of presheafed spaces of rings whose underlying map is an
 open embedding is continuous for the pseudo-discrete topologies: a quasi-compact open of the
 source has quasi-compact image, through whose discrete ring of sections the map factors. -/
-theorem continuous_pseudoDiscrete_embedding {Y Z : PresheafedSpace CommRingCat.{u}} (f : Y ⟶ Z)
+theorem continuous_pseudoDiscrete_embedding {Y Z : AlgebraicGeometry.PresheafedSpace CommRingCat.{u}} (f : Y ⟶ Z)
     (hf : Topology.IsOpenEmbedding f.base) (V : Opens Z) :
     Continuous[pseudoDiscreteTopology Z.presheaf V,
       pseudoDiscreteTopology Y.presheaf ((Opens.map f.base).obj V)]
@@ -445,14 +447,14 @@ theorem continuous_pseudoDiscrete_embedding {Y Z : PresheafedSpace CommRingCat.{
 
 /-- Pseudo-discretisation carries an isomorphism of presheafed spaces of rings to an isomorphism
 of presheafed spaces of topological rings. -/
-noncomputable def pseudoDiscreteSpaceIso {Y Z : PresheafedSpace CommRingCat.{u}} (e : Y ≅ Z) :
+noncomputable def pseudoDiscreteSpaceIso {Y Z : AlgebraicGeometry.PresheafedSpace CommRingCat.{u}} (e : Y ≅ Z) :
     pseudoDiscreteSpace Y ≅ pseudoDiscreteSpace Z where
   hom :=
     { base := e.hom.base
       c :=
         { app V := ⟨(e.hom.c.app V).hom,
             continuous_pseudoDiscrete_embedding e.hom
-              (TopCat.homeoOfIso ((PresheafedSpace.forget _).mapIso e)).isOpenEmbedding V.unop⟩
+              (TopCat.homeoOfIso ((AlgebraicGeometry.PresheafedSpace.forget _).mapIso e)).isOpenEmbedding V.unop⟩
           naturality _ _ inclusion := Subtype.ext
             (congrArg CommRingCat.Hom.hom (e.hom.c.naturality inclusion)) } }
   inv :=
@@ -461,30 +463,31 @@ noncomputable def pseudoDiscreteSpaceIso {Y Z : PresheafedSpace CommRingCat.{u}}
         { app V := ⟨(e.inv.c.app V).hom,
             continuous_pseudoDiscrete_embedding e.inv
               (TopCat.homeoOfIso
-                ((PresheafedSpace.forget _).mapIso e.symm)).isOpenEmbedding V.unop⟩
+                ((AlgebraicGeometry.PresheafedSpace.forget _).mapIso e.symm)).isOpenEmbedding V.unop⟩
           naturality _ _ inclusion := Subtype.ext
             (congrArg CommRingCat.Hom.hom (e.inv.c.naturality inclusion)) } }
   hom_inv_id := by
-    refine PresheafedSpace.ext _ _
+    refine AlgebraicGeometry.PresheafedSpace.ext _ _
       (congrArg (fun morphism : Y ⟶ Y => morphism.base) e.hom_inv_id) ?_
     refine NatTrans.ext (funext fun V => Subtype.ext ?_)
-    dsimp [PresheafedSpace.comp, PresheafedSpace.id, pseudoDiscrete, pseudoDiscreteObj]
+    dsimp [AlgebraicGeometry.PresheafedSpace.comp, AlgebraicGeometry.PresheafedSpace.id, pseudoDiscrete, pseudoDiscreteObj]
     dsimp only [CategoryStruct.comp]
     convert (congrArg CommRingCat.Hom.hom
-      (PresheafedSpace.congr_app e.hom_inv_id.symm V)).symm using 1
+      (AlgebraicGeometry.PresheafedSpace.congr_app e.hom_inv_id.symm V)).symm using 1
     apply Iff.of_eq
     congr 4
     exact Subsingleton.elim _ _
   inv_hom_id := by
-    refine PresheafedSpace.ext _ _
+    refine AlgebraicGeometry.PresheafedSpace.ext _ _
       (congrArg (fun morphism : Z ⟶ Z => morphism.base) e.inv_hom_id) ?_
     refine NatTrans.ext (funext fun V => Subtype.ext ?_)
-    dsimp [PresheafedSpace.comp, PresheafedSpace.id, pseudoDiscrete, pseudoDiscreteObj]
+    dsimp [AlgebraicGeometry.PresheafedSpace.comp, AlgebraicGeometry.PresheafedSpace.id, pseudoDiscrete, pseudoDiscreteObj]
     dsimp only [CategoryStruct.comp]
     convert (congrArg CommRingCat.Hom.hom
-      (PresheafedSpace.congr_app e.inv_hom_id.symm V)).symm using 1
+      (AlgebraicGeometry.PresheafedSpace.congr_app e.inv_hom_id.symm V)).symm using 1
     apply Iff.of_eq
     congr 4
     exact Subsingleton.elim _ _
 
 end AlgebraicGeometry
+end Stacks

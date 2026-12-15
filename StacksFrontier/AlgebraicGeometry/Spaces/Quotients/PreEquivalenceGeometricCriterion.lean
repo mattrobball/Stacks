@@ -73,15 +73,17 @@ properties of the product and of a pullback apply to the latter.
 * [Stacks Project, Tag 0491](https://stacks.math.columbia.edu/tag/0491)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : AlgebraicSpaces site S hS}
 
 /-! ### Sections and morphisms in the slice over an algebraic space -/
@@ -211,7 +213,7 @@ private theorem exists_pullback_section {X Y Z : Over B} (f : X ⟶ Y) (g : Z �
     {T : BigFppfOver site S hS} (u : X.left.obj.obj (Opposite.op T))
     (w : Z.left.obj.obj (Opposite.op T))
     (h : f.left.hom.app (Opposite.op T) u = g.left.hom.app (Opposite.op T) w) :
-    ∃ p : (pullback f g).left.obj.obj (Opposite.op T),
+    ∃ p : (Limits.pullback f g).left.obj.obj (Opposite.op T),
       (pullback.fst f g).left.hom.app (Opposite.op T) p = u ∧
         (pullback.snd f g).left.hom.app (Opposite.op T) p = w := by
   have hu : X.hom.hom.app (Opposite.op T) u =
@@ -237,8 +239,8 @@ private theorem exists_pullback_section {X Y Z : Over B} (f : X ⟶ Y) (g : Z �
 /-! ### Geometric representatives over arbitrarily large fields -/
 
 /-- The invariant `sup {ℵ₀, |κ(x)|}` of a scheme is at most its size. -/
-theorem aleph0_sup_iSup_residueField_le_size (X : Scheme.{u}) :
-    Cardinal.aleph0 ⊔ (⨆ x : X, Cardinal.mk (X.residueField x)) ≤ X.size := by
+theorem aleph0_sup_iSup_residueField_le_size (X : AlgebraicGeometry.Scheme.{u}) :
+    Cardinal.aleph0 ⊔ (⨆ x : X, Cardinal.mk (X.residueField x)) ≤ (AlgebraicGeometry.Scheme.size X) := by
   by_cases hX : IsEmpty X
   · have := hX
     simp [Scheme.aleph0_le_size]
@@ -258,7 +260,7 @@ private theorem exists_geometricPoint_image_eq_of_lt_mk
   classical
   obtain ⟨p₀, hp₀⟩ := exists_geometricRepresentative site S hS F x
   have hp₀cutoff : Cardinal.mk p₀.val.carrier < site.cutoff := by
-    have hsize : (Spec (.of p₀.val.carrier)).size < site.cutoff := p₀.val.contained
+    have hsize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of p₀.val.carrier))) < site.cutoff := p₀.val.contained
     rw [Scheme.size_Spec] at hsize
     exact (le_max_right _ _).trans_lt hsize
   set κ' : Cardinal.{u} :=
@@ -297,12 +299,12 @@ private theorem exists_geometricPoint_image_eq_of_lt_mk
   have hκlarge : κ < Cardinal.mk L :=
     (lt_of_le_of_lt ((le_max_right Cardinal.aleph0 κ).trans (le_max_left _ _))
       (Order.lt_succ κ')).trans_le hνleL
-  have hLsite : site.Contains (Spec (.of L)) := by
-    have hsize : (Spec (.of L)).size ≤ ν := by
+  have hLsite : site.Contains (AlgebraicGeometry.Spec (.of L)) := by
+    have hsize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of L))) ≤ ν := by
       rw [Scheme.size_Spec]; exact max_le hνaleph hLcard
     exact hsize.trans_lt hν
-  set g : Spec (.of L) ⟶ Spec (.of p₀.val.carrier) :=
-    Spec.map (CommRingCat.ofHom (algebraMap p₀.val.carrier L)) with hgdef
+  set g : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of p₀.val.carrier) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap p₀.val.carrier L)) with hgdef
   set e : site.obj hLsite ⟶ site.obj p₀.val.contained := site.inclusion.preimage
     (show site.inclusion.obj (site.obj hLsite) ⟶
       site.inclusion.obj (site.obj p₀.val.contained) from g) with hedef
@@ -430,7 +432,7 @@ private theorem isSurjective_pullback_snd_of_range_subset {X Y Z : Over B} (f : 
     exact (symm_comp_left_hom f (T := r.siteObject) r.value).trans
       ((congrArg yonedaEquiv.symm hpullValue).trans
         (symm_comp_left_hom g (T := r.siteObject) pZ.value).symm)
-  set pP : FieldValuedPoint site S hS (pullback f.left g.left).obj :=
+  set pP : FieldValuedPoint site S hS (Limits.pullback f.left g.left).obj :=
     { carrier := r.carrier
       field := r.field
       contained := r.contained
@@ -445,7 +447,7 @@ private theorem isSurjective_pullback_snd_of_range_subset {X Y Z : Over B} (f : 
       (pullback.lift_snd intoX.left intoZ.left hcomm)
     refine hlift.trans ?_
     exact Equiv.apply_symm_apply yonedaEquiv pZ.value
-  refine ⟨pP.class site S hS (pullback f.left g.left).obj, ?_⟩
+  refine ⟨pP.class site S hS (Limits.pullback f.left g.left).obj, ?_⟩
   rw [pointsMap_class]
   refine FieldValuedPoint.class_eq_class_of_hasCommonExtension site S hS Z.left.obj
     ⟨pZ, ⟨𝟙 _, ?_⟩, ⟨t, rfl⟩⟩
@@ -461,8 +463,8 @@ theorem exists_lift_of_lft_of_range_subset {X Y Z : Over B} (f : X ⟶ Y) (g : Z
     (hf : IsLocallyOfFiniteType site S hS f.left.hom)
     (hrange : Set.range (pointsMap site S hS Z.left.obj g.left.hom) ⊆
       Set.range (pointsMap site S hS X.left.obj f.left.hom))
-    (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (Spec (.of k)))
-    (b : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (AlgebraicGeometry.Spec (.of k)))
+    (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (z : Z.left.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b))) :
     ∃ x : X.left.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)),
       f.left.hom.app (Opposite.op (fieldObject (hS := hS) k hk b)) x =
@@ -472,13 +474,13 @@ theorem exists_lift_of_lft_of_range_subset {X Y Z : Over B} (f : X ⟶ Y) (g : Z
       (IsPullback.of_hasPullback f.left g.left) hf
   obtain ⟨w, hw⟩ :=
     (isSurjective_iff_surjective_app_isAlgClosed site S hS
-        (pullback f.left g.left).property Z.left.property
+        (Limits.pullback f.left g.left).property Z.left.property
         (pullback.snd f.left g.left).hom hπ).1
       (isSurjective_pullback_snd_of_range_subset f g hrange) k hk b z
   refine ⟨(pullback.fst f.left g.left).hom.app
     (Opposite.op (fieldObject (hS := hS) k hk b)) w, ?_⟩
   have hsquare := congrArg
-    (fun m : pullback f.left g.left ⟶ Y.left ↦
+    (fun m : Limits.pullback f.left g.left ⟶ Y.left ↦
       m.hom.app (Opposite.op (fieldObject (hS := hS) k hk b)) w)
     (pullback.condition (f := f.left) (g := g.left))
   refine Eq.trans ?_ (congrArg
@@ -493,7 +495,7 @@ variable {R U : Over B}
 /-- The first projection of the image of a composable pair under the composed relation is the
 target of its first arrow. -/
 private theorem composedRelation_fst_app (j : PreRelation R U) {T : BigFppfOver site S hS}
-    (c : (pullback j.source j.target).left.obj.obj (Opposite.op T)) :
+    (c : (Limits.pullback j.source j.target).left.obj.obj (Opposite.op T)) :
     (prod.fst : U ⨯ U ⟶ U).left.hom.app (Opposite.op T)
         ((composedRelation j).left.hom.app (Opposite.op T) c) =
       j.target.left.hom.app (Opposite.op T)
@@ -504,7 +506,7 @@ private theorem composedRelation_fst_app (j : PreRelation R U) {T : BigFppfOver 
 /-- The second projection of the image of a composable pair under the composed relation is the
 source of its second arrow. -/
 private theorem composedRelation_snd_app (j : PreRelation R U) {T : BigFppfOver site S hS}
-    (c : (pullback j.source j.target).left.obj.obj (Opposite.op T)) :
+    (c : (Limits.pullback j.source j.target).left.obj.obj (Opposite.op T)) :
     (prod.snd : U ⨯ U ⟶ U).left.hom.app (Opposite.op T)
         ((composedRelation j).left.hom.app (Opposite.op T) c) =
       j.source.left.hom.app (Opposite.op T)
@@ -515,20 +517,20 @@ private theorem composedRelation_snd_app (j : PreRelation R U) {T : BigFppfOver 
 /-- The two arrows of a composable pair match in the middle, and the three relevant endpoints
 lie over the image of the pair in the base. -/
 private theorem pullback_section_facts (j : PreRelation R U) {T : BigFppfOver site S hS}
-    (c : (pullback j.source j.target).left.obj.obj (Opposite.op T)) :
+    (c : (Limits.pullback j.source j.target).left.obj.obj (Opposite.op T)) :
     j.source.left.hom.app (Opposite.op T)
         ((pullback.fst j.source j.target).left.hom.app (Opposite.op T) c) =
       j.target.left.hom.app (Opposite.op T)
         ((pullback.snd j.source j.target).left.hom.app (Opposite.op T) c) ∧
     U.hom.hom.app (Opposite.op T) (j.source.left.hom.app (Opposite.op T)
         ((pullback.snd j.source j.target).left.hom.app (Opposite.op T) c)) =
-      (pullback j.source j.target).hom.hom.app (Opposite.op T) c ∧
+      (Limits.pullback j.source j.target).hom.hom.app (Opposite.op T) c ∧
     U.hom.hom.app (Opposite.op T) (j.target.left.hom.app (Opposite.op T)
         ((pullback.snd j.source j.target).left.hom.app (Opposite.op T) c)) =
-      (pullback j.source j.target).hom.hom.app (Opposite.op T) c ∧
+      (Limits.pullback j.source j.target).hom.hom.app (Opposite.op T) c ∧
     U.hom.hom.app (Opposite.op T) (j.target.left.hom.app (Opposite.op T)
         ((pullback.fst j.source j.target).left.hom.app (Opposite.op T) c)) =
-      (pullback j.source j.target).hom.hom.app (Opposite.op T) c :=
+      (Limits.pullback j.source j.target).hom.hom.app (Opposite.op T) c :=
   ⟨by rw [comp_left_hom_app, comp_left_hom_app, pullback.condition],
     (base_left_hom_app j.source _).trans (base_left_hom_app (pullback.snd j.source j.target) c),
     (base_left_hom_app j.target _).trans (base_left_hom_app (pullback.snd j.source j.target) c),
@@ -537,7 +539,7 @@ private theorem pullback_section_facts (j : PreRelation R U) {T : BigFppfOver si
 /-- The set-theoretic relation of **Stacks 0490** attached to a pre-relation of algebraic
 spaces, written through the endpoint maps of that pre-relation. -/
 private theorem setTheoreticRel_presheafPreRelation_iff (j : PreRelation R U) (k : Type u)
-    [Field k] (hk : site.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    [Field k] (hk : site.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)))
     (x y : {v : U.left.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)) //
       U.hom.hom.app (Opposite.op (fieldObject (hS := hS) k hk b)) v = β}) :
@@ -563,7 +565,7 @@ private theorem setTheoreticRel_presheafPreRelation_iff (j : PreRelation R U) (k
 /-- The relation of actual arrows attached to a pre-relation of algebraic spaces, written
 through the endpoint maps of that pre-relation. -/
 private theorem geometricRel_presheafPreRelation_iff (j : PreRelation R U) (k : Type u)
-    [Field k] (hk : site.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    [Field k] (hk : site.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)))
     (x y : {v : U.left.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)) //
       U.hom.hom.app (Opposite.op (fieldObject (hS := hS) k hk b)) v = β}) :
@@ -588,7 +590,7 @@ private theorem geometricRel_presheafPreRelation_iff (j : PreRelation R U) (k : 
 /-- A point of `U` in the fibre over a section of the base, read as a morphism over `B` out of
 the representable algebraic space of the corresponding object of the site. -/
 private noncomputable def fibrePoint {k : Type u} [Field k]
-    {hk : site.Contains (Spec (.of k))} {b : Spec (.of k) ⟶ S}
+    {hk : site.Contains (AlgebraicGeometry.Spec (.of k))} {b : AlgebraicGeometry.Spec (.of k) ⟶ S}
     {β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b))} (U : Over B)
     (x : {v : U.left.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)) //
       U.hom.hom.app (Opposite.op (fieldObject (hS := hS) k hk b)) v = β}) :
@@ -597,7 +599,7 @@ private noncomputable def fibrePoint {k : Type u} [Field k]
 
 /-- The field-valued point of `U ×_B U` given by a pair of points of `U` in one fibre. -/
 private noncomputable def pairFieldPoint (U : Over B) (k : Type u) [Field k]
-    (hk : site.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    (hk : site.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)))
     (x y : {v : U.left.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)) //
       U.hom.hom.app (Opposite.op (fieldObject (hS := hS) k hk b)) v = β}) :
@@ -608,7 +610,7 @@ private noncomputable def pairFieldPoint (U : Over B) (k : Type u) [Field k]
   value := yonedaEquiv (prod.lift (fibrePoint U x) (fibrePoint U y)).left.hom
 
 private theorem pairFieldPoint_fst (U : Over B) (k : Type u) [Field k]
-    (hk : site.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    (hk : site.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)))
     (x y : {v : U.left.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)) //
       U.hom.hom.app (Opposite.op (fieldObject (hS := hS) k hk b)) v = β}) :
@@ -620,7 +622,7 @@ private theorem pairFieldPoint_fst (U : Over B) (k : Type u) [Field k]
   exact Equiv.apply_symm_apply yonedaEquiv x.val
 
 private theorem pairFieldPoint_snd (U : Over B) (k : Type u) [Field k]
-    (hk : site.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    (hk : site.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)))
     (x y : {v : U.left.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)) //
       U.hom.hom.app (Opposite.op (fieldObject (hS := hS) k hk b)) v = β}) :
@@ -662,7 +664,7 @@ private theorem pointsMap_eq_of_prod_components {F : (BigFppfOver site S hS)ᵒ�
 projections are a prescribed pair of points of the fibre is the pair itself, on points. -/
 private theorem pointsMap_eq_pairFieldPoint {F : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u}
     (α : F ⟶ (U ⨯ U : Over B).left.obj) {k : Type u} [Field k]
-    {hk : site.Contains (Spec (.of k))} {b : Spec (.of k) ⟶ S}
+    {hk : site.Contains (AlgebraicGeometry.Spec (.of k))} {b : AlgebraicGeometry.Spec (.of k) ⟶ S}
     {β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b))}
     (w : F.obj (Opposite.op (fieldObject (hS := hS) k hk b)))
     (x y : {v : U.left.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)) //
@@ -684,7 +686,7 @@ private theorem pointsMap_eq_pairFieldPoint {F : (BigFppfOver site S hS)ᵒᵖ �
 /-- An arrow of the pre-relation present over the field exhibits the pair of its endpoints as
 a point in the image of `j`. -/
 private theorem pointsMap_eq_pairFieldPoint_of_geometricRel (j : PreRelation R U) (k : Type u)
-    [Field k] (hk : site.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    [Field k] (hk : site.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)))
     (x y : {v : U.left.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)) //
       U.hom.hom.app (Opposite.op (fieldObject (hS := hS) k hk b)) v = β})
@@ -701,7 +703,7 @@ private theorem pointsMap_eq_pairFieldPoint_of_geometricRel (j : PreRelation R U
 
 /-- The image of a point of `U` under the diagonal is the pair of that point with itself. -/
 private theorem pointsMap_diag_eq_pairFieldPoint (k : Type u) [Field k]
-    (hk : site.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    (hk : site.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)))
     (x : {v : U.left.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)) //
       U.hom.hom.app (Opposite.op (fieldObject (hS := hS) k hk b)) v = β}) :
@@ -715,7 +717,7 @@ private theorem pointsMap_diag_eq_pairFieldPoint (k : Type u) [Field k]
 /-- If a point of `R` goes under `j` to the pair `(y, x)` of points of `U` in one fibre, then
 `x` and `y` are related by the set-theoretic relation. -/
 private theorem setTheoreticRel_of_pointsMap_eq (j : PreRelation R U) (k : Type u) [Field k]
-    (hk : site.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    (hk : site.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)))
     (x y : {v : U.left.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)) //
       U.hom.hom.app (Opposite.op (fieldObject (hS := hS) k hk b)) v = β})
@@ -735,7 +737,7 @@ private theorem setTheoreticRel_of_pointsMap_eq (j : PreRelation R U) (k : Type 
 /-- A section of `R` over the field whose image under `j` has projections `x` and `y` relates
 `x` to `y` by the relation of actual arrows. -/
 private theorem geometricRel_of_app_eq (j : PreRelation R U) (k : Type u) [Field k]
-    (hk : site.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    (hk : site.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)))
     (x y : {v : U.left.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)) //
       U.hom.hom.app (Opposite.op (fieldObject (hS := hS) k hk b)) v = β})
@@ -754,7 +756,7 @@ private theorem geometricRel_of_app_eq (j : PreRelation R U) (k : Type u) [Field
 /-- A section of `R` over the field with endpoints `x` and `y` relates them after an extension
 of the field. -/
 private theorem setTheoreticRel_of_app_eq (j : PreRelation R U) (k : Type u) [Field k]
-    (hk : site.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    (hk : site.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)))
     (x y : {v : U.left.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)) //
       U.hom.hom.app (Opposite.op (fieldObject (hS := hS) k hk b)) v = β})
@@ -786,7 +788,7 @@ private theorem pointsMap_eq_of_source_target (j : PreRelation R U)
 
 /-- An arrow present over the field is in particular an arrow after an extension of it. -/
 private theorem setTheoreticRel_of_geometricRel (j : PreRelation R U) (k : Type u) [Field k]
-    (hk : site.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    (hk : site.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)))
     (x y : {v : U.left.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)) //
       U.hom.hom.app (Opposite.op (fieldObject (hS := hS) k hk b)) v = β})
@@ -801,13 +803,13 @@ available over the field itself. -/
 private theorem geometricRel_of_setTheoreticRel_of_large (j : PreRelation R U)
     (V : BigFppfOver site S hS) (pV : yoneda.obj V ⟶ R.left.obj)
     (hpVsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme site S hS))) pV)
     (hpVetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme site S hS))) pV)
-    (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (Spec (.of k)))
-    (b : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (AlgebraicGeometry.Spec (.of k)))
+    (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)))
     (hlarge : Cardinal.aleph0 ⊔
       ⨆ v : (BigFppfOver.toScheme site S hS).obj V,
@@ -839,7 +841,7 @@ noncomputable abbrev PreRelation.ContainsRelationImages (j : PreRelation R U) : 
       Set.range (pointsMap site S hS R.left.obj j.left.hom) ∧
     Set.range (pointsMap site S hS R.left.obj (flippedRelation j).left.hom) ⊆
       Set.range (pointsMap site S hS R.left.obj j.left.hom) ∧
-    Set.range (pointsMap site S hS (pullback j.source j.target).left.obj
+    Set.range (pointsMap site S hS (Limits.pullback j.source j.target).left.obj
         (composedRelation j).left.hom) ⊆
       Set.range (pointsMap site S hS R.left.obj j.left.hom)
 
@@ -889,14 +891,14 @@ theorem isSetTheoreticPreEquivalenceRelation_iff_containsRelationImages
         (left_hom_app_of_eq_comp (prod.lift_fst j.source j.target) p.val.value)
     · rintro - ⟨a, rfl⟩
       obtain ⟨p, hp⟩ :=
-        exists_geometricRepresentative site S hS (pullback j.source j.target).left.obj a
+        exists_geometricRepresentative site S hS (Limits.pullback j.source j.target).left.obj a
       have : IsAlgClosed p.val.carrier := p.property
       set c := p.val with hcdef
       set v₁ := (pullback.fst j.source j.target).left.hom.app
         (Opposite.op c.siteObject) c.value with hv₁def
       set v₂ := (pullback.snd j.source j.target).left.hom.app
         (Opposite.op c.siteObject) c.value with hv₂def
-      set β := (pullback j.source j.target).hom.hom.app
+      set β := (Limits.pullback j.source j.target).hom.hom.app
         (Opposite.op c.siteObject) c.value with hβdef
       obtain ⟨hmid, hx, hy, hw⟩ := pullback_section_facts j c.value
       have hrel₂ := setTheoreticRel_of_app_eq j c.carrier c.contained c.toBase β ⟨_, hx⟩ ⟨_, hy⟩
@@ -907,7 +909,7 @@ theorem isSetTheoreticPreEquivalenceRelation_iff_containsRelationImages
         c.contained c.toBase β _ _).1 ((h c.carrier c.contained c.toBase β).trans hrel₂ hrel₁)
       refine ⟨r'.class site S hS R.left.obj, ?_⟩
       rw [← hp]
-      refine Eq.trans ?_ (pointsMap_class site S hS (pullback j.source j.target).left.obj
+      refine Eq.trans ?_ (pointsMap_class site S hS (Limits.pullback j.source j.target).left.obj
         (composedRelation j).left.hom c).symm
       exact pointsMap_eq_of_source_target j r' _ f hs ht (composedRelation_snd_app j c.value)
         (composedRelation_fst_app j c.value)
@@ -944,9 +946,9 @@ theorem isSetTheoreticPreEquivalenceRelation_iff_containsRelationImages
         (map_app_fieldValuedPoint j.target.left.hom pXY ga).trans hga
       obtain ⟨pv, hpfst, hpsnd⟩ := exists_pullback_section j.source j.target _ _
         (hsrc.trans htgt.symm)
-      set cp : FieldValuedPoint site S hS (pullback j.source j.target).left.obj :=
+      set cp : FieldValuedPoint site S hS (Limits.pullback j.source j.target).left.obj :=
         ⟨c.carrier, c.contained, c.toBase, pv⟩ with hcpdef
-      have hcomposed : pointsMap site S hS (pullback j.source j.target).left.obj
+      have hcomposed : pointsMap site S hS (Limits.pullback j.source j.target).left.obj
           (composedRelation j).left.hom (cp.class site S hS _) =
             (pairFieldPoint U k hk b β z x).class site S hS (U ⨯ U : Over B).left.obj :=
         pointsMap_eq_of_prod_components (composedRelation j).left.hom cp _ (gd ≫ fYZ)
@@ -970,10 +972,10 @@ equivalence relation over every algebraically closed field above a bound below t
 a point of any of the three sources is represented by a geometric point over such a field. -/
 private theorem containsRelationImages_of_geometricRel_equivalence (j : PreRelation R U)
     (κ : Cardinal.{u}) (hκ : κ < site.cutoff)
-    (hlarge : ∀ (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (Spec (.of k)))
-      (b : Spec (.of k) ⟶ S)
+    (hlarge : ∀ (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (AlgebraicGeometry.Spec (.of k)))
+      (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
       (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b))),
-      κ < Cardinal.mk k → Equivalence ((presheafPreRelation j).GeometricRel k hk b β)) :
+      κ < Cardinal.mk k → _root_.Equivalence ((presheafPreRelation j).GeometricRel k hk b β)) :
     j.ContainsRelationImages := by
   refine ⟨?_, ?_, ?_⟩
   · rintro - ⟨aU, rfl⟩
@@ -1018,14 +1020,14 @@ private theorem containsRelationImages_of_geometricRel_equivalence (j : PreRelat
       (left_hom_app_of_eq_comp (prod.lift_snd j.source j.target) r.value)).symm
   · rintro - ⟨aP, rfl⟩
     obtain ⟨p, hp, hcard⟩ := exists_geometricPoint_image_eq_of_lt_mk
-      (pullback j.source j.target).left.obj aP κ hκ
+      (Limits.pullback j.source j.target).left.obj aP κ hκ
     have : IsAlgClosed p.val.carrier := p.property
     set c := p.val with hcdef
     set v₁ := (pullback.fst j.source j.target).left.hom.app
       (Opposite.op c.siteObject) c.value with hv₁def
     set v₂ := (pullback.snd j.source j.target).left.hom.app
       (Opposite.op c.siteObject) c.value with hv₂def
-    set β := (pullback j.source j.target).hom.hom.app
+    set β := (Limits.pullback j.source j.target).hom.hom.app
       (Opposite.op c.siteObject) c.value with hβdef
     obtain ⟨hmid, hx, hy, hw⟩ := pullback_section_facts j c.value
     obtain ⟨rR, hmap⟩ := pointsMap_eq_pairFieldPoint_of_geometricRel j c.carrier c.contained
@@ -1038,7 +1040,7 @@ private theorem containsRelationImages_of_geometricRel_equivalence (j : PreRelat
             ⟨_, hy⟩ ⟨_, hw⟩).2 ⟨v₁, hmid, rfl⟩)))
     refine ⟨rR.class site S hS R.left.obj, hmap.trans ?_⟩
     rw [← hp]
-    refine Eq.trans ?_ (pointsMap_class site S hS (pullback j.source j.target).left.obj
+    refine Eq.trans ?_ (pointsMap_class site S hS (Limits.pullback j.source j.target).left.obj
       (composedRelation j).left.hom c).symm
     exact (pointsMap_eq_pairFieldPoint (composedRelation j).left.hom c.value ⟨_, hw⟩ ⟨_, hx⟩
       (composedRelation_fst_app j c.value) (composedRelation_snd_app j c.value)).symm
@@ -1051,9 +1053,9 @@ of the site. -/
 theorem containsRelationImages_iff_exists_geometricRel_equivalence (j : PreRelation R U) :
     j.ContainsRelationImages ↔
       ∃ κ : Cardinal.{u}, κ < site.cutoff ∧ ∀ (k : Type u) [Field k] [IsAlgClosed k]
-        (hk : site.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+        (hk : site.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
         (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b))),
-        κ < Cardinal.mk k → Equivalence ((presheafPreRelation j).GeometricRel k hk b β) := by
+        κ < Cardinal.mk k → _root_.Equivalence ((presheafPreRelation j).GeometricRel k hk b β) := by
   constructor
   · intro himages
     obtain ⟨V, pV, hpVsurj, hpVetale⟩ := R.left.property.exists_atlas
@@ -1081,10 +1083,10 @@ theorem isSetTheoreticPreEquivalenceRelation_iff_geometricRel_equivalence
     (j : PreRelation R U) (_hs : IsLocallyOfFiniteType site S hS j.source.left.hom)
     (ht : IsLocallyOfFiniteType site S hS j.target.left.hom) :
     IsSetTheoreticPreEquivalenceRelation (presheafPreRelation j) ↔
-      ∀ (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (Spec (.of k)))
-        (b : Spec (.of k) ⟶ S)
+      ∀ (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (AlgebraicGeometry.Spec (.of k)))
+        (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
         (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b))),
-        Equivalence ((presheafPreRelation j).GeometricRel k hk b β) := by
+        _root_.Equivalence ((presheafPreRelation j).GeometricRel k hk b β) := by
   constructor
   · intro h k _ _ hk b β
     have himages :=
@@ -1121,3 +1123,4 @@ theorem isSetTheoreticPreEquivalenceRelation_iff_geometricRel_equivalence
 end AlgebraicGeometry.Space
 
 end
+end Stacks

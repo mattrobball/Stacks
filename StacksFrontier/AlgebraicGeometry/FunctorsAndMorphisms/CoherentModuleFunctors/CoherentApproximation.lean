@@ -50,13 +50,15 @@ merely being isomorphic termwise.
 * [Stacks Project, Tag 01PG](https://stacks.math.columbia.edu/tag/01PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.CoherentModuleFunctors
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] IsFiltered.isConnected
 
@@ -325,7 +327,7 @@ end IsColimit
 
 /-! ### Coherent approximation on a Noetherian scheme -/
 
-private lemma essentiallySmall_finiteTypeQuasicoherentSubobject {X : Scheme.{u}}
+private lemma essentiallySmall_finiteTypeQuasicoherentSubobject {X : AlgebraicGeometry.Scheme.{u}}
     (F : X.Modules) : EssentiallySmall.{u} (FiniteTypeQuasicoherentSubobject F) := by
   have : Small.{u} (Subobject F) := inferInstance
   have : ObjectProperty.Small.{u} (finiteTypeQuasicoherentSubobjectProperty F) :=
@@ -340,14 +342,14 @@ private lemma essentiallySmall_finiteTypeQuasicoherentSubobject {X : Scheme.{u}}
 /-- On a Noetherian scheme a short exact sequence of quasi-coherent modules is the colimit of a
 filtered diagram of short exact sequences of coherent modules. -/
 theorem exists_filtered_coherent_shortExact_approximation
-    {X : Scheme.{u}} [IsNoetherian X]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (S : ShortComplex X.Modules) (hS : S.ShortExact)
     [S.X₁.IsQuasicoherent] [S.X₂.IsQuasicoherent] [S.X₃.IsQuasicoherent] :
     ∃ (J : Type u) (_ : SmallCategory J) (_ : IsFiltered J)
       (T : J ⥤ ShortComplex X.Modules) (c : Cocone T),
       c.pt = S ∧ Nonempty (IsColimit c) ∧
-        (∀ j : J, (T.obj j).ShortExact ∧ (T.obj j).X₁.IsCoherent ∧
-          (T.obj j).X₂.IsCoherent ∧ (T.obj j).X₃.IsCoherent) := by
+        (∀ j : J, (T.obj j).ShortExact ∧ (Root.SheafOfModules.IsCoherent (T.obj j).X₁) ∧
+          (Root.SheafOfModules.IsCoherent (T.obj j).X₂) ∧ (Root.SheafOfModules.IsCoherent (T.obj j).X₃)) := by
   classical
   have : EssentiallySmall.{u} (FiniteTypeQuasicoherentSubobject S.X₂) :=
     essentiallySmall_finiteTypeQuasicoherentSubobject S.X₂
@@ -370,7 +372,7 @@ theorem exists_filtered_coherent_shortExact_approximation
   have hprop := (e.symm.functor.obj j).property
   have hqc₂ : (D.obj j).IsQuasicoherent := hprop.1
   have hft₂ : (D.obj j).IsFiniteType := hprop.2
-  have hX₂ : ((stageDiagram κ).obj j).X₂.IsCoherent :=
+  have hX₂ : (Root.SheafOfModules.IsCoherent ((stageDiagram κ).obj j).X₂) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType
       (D.obj j)
   have hSEj : ((stageDiagram κ).obj j).ShortExact := stageDiagram_shortExact κ j
@@ -379,7 +381,7 @@ theorem exists_filtered_coherent_shortExact_approximation
   have hX₁qc : ((stageDiagram κ).obj j).X₁.IsQuasicoherent :=
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso (stageX₁Iso κ j).symm hkerqc
   have : Mono ((stageDiagram κ).obj j).f := hSEj.mono_f
-  have hX₁ : ((stageDiagram κ).obj j).X₁.IsCoherent :=
+  have hX₁ : (Root.SheafOfModules.IsCoherent ((stageDiagram κ).obj j).X₁) :=
     Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_mono
       ((stageDiagram κ).obj j).f
   exact ⟨hSEj, hX₁, hX₂,
@@ -388,3 +390,4 @@ theorem exists_filtered_coherent_shortExact_approximation
 end AlgebraicGeometry.CoherentModuleFunctors
 
 end
+end Stacks

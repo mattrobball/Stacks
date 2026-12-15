@@ -76,13 +76,13 @@ along the homotopy category: that theorem is stated for it.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
-open CategoryTheory.Pretriangulated ExtensionByZeroModules TopologicalSpace
+open CategoryTheory.Pretriangulated _root_.Stacks.ExtensionByZeroModules TopologicalSpace
 
 universe w u
 
@@ -206,7 +206,7 @@ theorem isRightDerivedFunctor_cochainUnitOfHomotopyUnit :
           G s hK hL hs))
   refine (Stacks.Injectives.KInjectiveResolution.isRightDerivedFunctor_iff_isIso_app_of_isKInjective
     DerivedCategory.Q R _ hInv).2 fun K hK => ?_
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (G.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hA).2
     DerivedCategory.Qh R β K hK
   rw [cochainUnitOfHomotopyUnit_app]
@@ -295,58 +295,58 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
 K-injective one: the quasi-coherent modules on a scheme form a Grothendieck abelian category, so
 [Stacks, Tag 079P] applies. -/
 theorem exists_quasiIso_isKInjective_quasicoherentModules (Z : Scheme.{u})
-    (K : CochainComplex (Scheme.QuasicoherentModules Z) ℤ) :
-    ∃ (I : CochainComplex (Scheme.QuasicoherentModules Z) ℤ) (g : K ⟶ I),
+    (K : CochainComplex (AlgebraicGeometry.Scheme.QuasicoherentModules Z) ℤ) :
+    ∃ (I : CochainComplex (AlgebraicGeometry.Scheme.QuasicoherentModules Z) ℤ) (g : K ⟶ I),
       I.IsKInjective ∧ QuasiIso g :=
   ⟨_, (Stacks.Injectives.kInjectiveResolutionInclusion
-    (Scheme.QuasicoherentModules Z)).app K, inferInstance, inferInstance⟩
+    (AlgebraicGeometry.Scheme.QuasicoherentModules Z)).app K, inferInstance, inferInstance⟩
 
 /-- **Direct image on quasi-coherent modules is fully faithful when direct image of all modules
 is.** `AlgebraicGeometry.quasicoherentPushforwardCompιIso` identifies the two after the fully
 faithful inclusions of the quasi-coherent modules. -/
 theorem fullyFaithful_quasicoherentPushforward [(Scheme.Modules.pushforward f).Full]
     [(Scheme.Modules.pushforward f).Faithful] :
-    Nonempty (quasicoherentPushforward f).FullyFaithful :=
-  have : (pushforwardSheafOfModules f).Full :=
+    Nonempty (AlgebraicGeometry.quasicoherentPushforward f).FullyFaithful :=
+  have : (AlgebraicGeometry.pushforwardSheafOfModules f).Full :=
     inferInstanceAs ((Scheme.Modules.pushforward f).Full)
-  have : (pushforwardSheafOfModules f).Faithful :=
+  have : (AlgebraicGeometry.pushforwardSheafOfModules f).Faithful :=
     inferInstanceAs ((Scheme.Modules.pushforward f).Faithful)
   ⟨Functor.FullyFaithful.ofCompFaithful
     ((Functor.FullyFaithful.ofFullyFaithful
       ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙
-        pushforwardSheafOfModules f)).ofIso (quasicoherentPushforwardCompιIso f).symm)⟩
+        AlgebraicGeometry.pushforwardSheafOfModules f)).ofIso (AlgebraicGeometry.quasicoherentPushforwardCompιIso f).symm)⟩
 
 /-- **The chosen total right derived functor of direct image on quasi-coherent modules**, along
 the localization `CategoryTheory.DerivedCategory.Qh` of the homotopy category. It exists because
 the quasi-coherent modules form a Grothendieck abelian category. -/
 abbrev derivedQuasicoherentPushforward :
-    DerivedCategory (Scheme.QuasicoherentModules X) ⥤
-      DerivedCategory (Scheme.QuasicoherentModules Y) :=
+    DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules X) ⥤
+      DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules Y) :=
   haveI := Stacks.Duality.hasRightDerivedFunctor_of_isGrothendieckAbelian
-    ((quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
-  ((quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    ((AlgebraicGeometry.quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
+  ((AlgebraicGeometry.quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh).totalRightDerived DerivedCategory.Qh
-      (HomotopyCategory.quasiIso (Scheme.QuasicoherentModules X) (ComplexShape.up ℤ))
+      (HomotopyCategory.quasiIso (AlgebraicGeometry.Scheme.QuasicoherentModules X) (ComplexShape.up ℤ))
 
 /-- The derivation unit of `Stacks.DerivedQCoh.derivedQuasicoherentPushforward`. -/
 abbrev derivedQuasicoherentPushforwardUnit :
-    (quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    (AlgebraicGeometry.quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh ⟶
       DerivedCategory.Qh ⋙ derivedQuasicoherentPushforward f :=
   haveI := Stacks.Duality.hasRightDerivedFunctor_of_isGrothendieckAbelian
-    ((quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
-  ((quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    ((AlgebraicGeometry.quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
+  ((AlgebraicGeometry.quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh).totalRightDerivedUnit DerivedCategory.Qh
-      (HomotopyCategory.quasiIso (Scheme.QuasicoherentModules X) (ComplexShape.up ℤ))
+      (HomotopyCategory.quasiIso (AlgebraicGeometry.Scheme.QuasicoherentModules X) (ComplexShape.up ℤ))
 
 /-- `Stacks.DerivedQCoh.derivedQuasicoherentPushforward` is a total right derived functor of
 direct image on quasi-coherent modules, which is the universal property characterising it. -/
 instance derivedQuasicoherentPushforward_isRightDerivedFunctor :
     (derivedQuasicoherentPushforward f).IsRightDerivedFunctor
       (derivedQuasicoherentPushforwardUnit f)
-      (HomotopyCategory.quasiIso (Scheme.QuasicoherentModules X) (ComplexShape.up ℤ)) :=
+      (HomotopyCategory.quasiIso (AlgebraicGeometry.Scheme.QuasicoherentModules X) (ComplexShape.up ℤ)) :=
   haveI := Stacks.Duality.hasRightDerivedFunctor_of_isGrothendieckAbelian
-    ((quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
+    ((AlgebraicGeometry.quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
   inferInstance
 
 /-- **Any cochain-level model of `Φ` is the chosen one.** A total right derived functor of
@@ -354,14 +354,14 @@ instance derivedQuasicoherentPushforward_isRightDerivedFunctor :
 cochain complexes is canonically isomorphic to
 `Stacks.DerivedQCoh.derivedQuasicoherentPushforward`. -/
 def derivedQuasicoherentPushforwardIsoOfCochainUnit
-    (Φ : DerivedCategory (Scheme.QuasicoherentModules X) ⥤
-      DerivedCategory (Scheme.QuasicoherentModules Y))
-    (ηΦ : (quasicoherentPushforward f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+    (Φ : DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules X) ⥤
+      DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules Y))
+    (ηΦ : (AlgebraicGeometry.quasicoherentPushforward f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q ⟶ DerivedCategory.Q ⋙ Φ)
     [Φ.IsRightDerivedFunctor ηΦ
-      (HomologicalComplex.quasiIso (Scheme.QuasicoherentModules X) (ComplexShape.up ℤ))] :
+      (HomologicalComplex.quasiIso (AlgebraicGeometry.Scheme.QuasicoherentModules X) (ComplexShape.up ℤ))] :
     Φ ≅ derivedQuasicoherentPushforward f :=
-  derivedFunctorIsoOfHomotopyUnit (quasicoherentPushforward f)
+  derivedFunctorIsoOfHomotopyUnit (AlgebraicGeometry.quasicoherentPushforward f)
     (derivedQuasicoherentPushforward f) (derivedQuasicoherentPushforwardUnit f)
     (exists_quasiIso_isKInjective_quasicoherentModules X) Φ ηΦ
 
@@ -377,7 +377,7 @@ variable {X : Scheme.{u}} (U : X.Opens)
 `Stacks.DerivedQCoh.modulesRestrict` to the quasi-coherent modules, which is legitimate because
 restriction to an open subscheme carries a quasi-coherent module to a quasi-coherent module. -/
 def quasicoherentRestrict :
-    Scheme.QuasicoherentModules X ⥤ Scheme.QuasicoherentModules U.toScheme :=
+    AlgebraicGeometry.Scheme.QuasicoherentModules X ⥤ AlgebraicGeometry.Scheme.QuasicoherentModules U.toScheme :=
   (SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).lift
     ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙ modulesRestrict U) fun M =>
       have : M.obj.IsQuasicoherent := M.property
@@ -427,11 +427,11 @@ variable [QuasiCompact U.ι] [QuasiSeparated U.ι]
 modules, the two compatibility isomorphisms being the defining properties of the restricted
 functors. -/
 def quasicoherentRestrictPushforwardAdjunction :
-    quasicoherentRestrict U ⊣ quasicoherentPushforward U.ι :=
+    quasicoherentRestrict U ⊣ AlgebraicGeometry.quasicoherentPushforward U.ι :=
   (Scheme.Modules.restrictAdjunction U.ι).restrictFullyFaithful
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).fullyFaithfulι
     (SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).fullyFaithfulι
-    (quasicoherentRestrictCompι U).symm (quasicoherentPushforwardCompιIso U.ι).symm
+    (quasicoherentRestrictCompι U).symm (AlgebraicGeometry.quasicoherentPushforwardCompιIso U.ι).symm
 
 /-- **The derived adjunction `j^* ⊣ Φ` on quasi-coherent modules**, [Stacks, Tag 09T5] for the
 adjunction `Stacks.DerivedQCoh.quasicoherentRestrictPushforwardAdjunction`: restriction is exact,

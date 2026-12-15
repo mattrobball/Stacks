@@ -33,24 +33,26 @@ an fpqc covering family agree.
 * [Stacks Project, Tag 02X4](https://stacks.math.columbia.edu/tag/02X4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A presheaf on the big fppf category over `S` is a sheaf for the fpqc topology as soon as
 it satisfies the sheaf condition for every fpqc covering presieve. -/
 theorem isSheaf_fpqc_of_isSheafFor {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (h : ∀ ⦃X : BigFppfOver B S hS⦄ (R : Presieve X),
-      R ∈ Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X →
+      R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X →
       Presieve.IsSheafFor F R) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
   rw [isSheaf_iff_isSheaf_of_type,
     Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange]
   exact h
@@ -61,7 +63,7 @@ namespace IsAlgebraicSpace
 on the members of an fpqc covering presieve of that object are equal. -/
 theorem isSeparatedFor_fpqc {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) {X : BigFppfOver B S hS} {R : Presieve X}
-    (hR : R ∈ Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X) :
+    (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X) :
     Presieve.IsSeparatedFor F R := by
   intro x t₁ t₂ h₁ h₂
   set a : yoneda.obj X ⟶ F := yonedaEquiv.symm t₁ with ha
@@ -83,7 +85,7 @@ theorem isSeparatedFor_fpqc {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     refine ⟨hrep.lift (yoneda.map f ≫ a) f ?_, hrep.lift_snd _ _ _⟩
     apply prod.hom_ext <;> simp [key f hf]
   have hbc : ∀ ⦃Z : BigFppfOver B S hS⦄ (v : Z ⟶ X), R v →
-      MorphismProperty.isomorphisms Scheme.{u}
+      MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u}
         (pullback.snd ((BigFppfOver.toScheme B S hS).map p)
           ((BigFppfOver.toScheme B S hS).map v)) := by
     intro Z v hv
@@ -100,17 +102,17 @@ theorem isSeparatedFor_fpqc {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       infer_instance
     exact IsIso.of_isIso_comp_left
       (pullbackComparison (BigFppfOver.toScheme B S hS) p v) _
-  have hiso : MorphismProperty.isomorphisms Scheme.{u}
+  have hiso : MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u}
       ((BigFppfOver.toScheme B S hS).map p) := by
     refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
-      (K := Scheme.fpqcPrecoverage) hR ?_
+      (K := AlgebraicGeometry.Scheme.fpqcPrecoverage) hR ?_
     intro U g _ hg
     obtain ⟨hv⟩ := hg
     exact hbc _ hv
   have : IsIso ((BigFppfOver.toScheme B S hS).map p) := hiso
   have : IsIso (B.inclusion.map ((BigFppfOver.forget B S hS).map p)) := this
   have : IsIso ((BigFppfOver.forget B S hS).map p) := isIso_of_reflects_iso _ B.inclusion
-  have : IsIso p := isIso_of_reflects_iso _ (Over.forget (B.obj hS))
+  have : IsIso p := isIso_of_reflects_iso _ (CategoryTheory.Over.forget (B.obj hS))
   have : IsIso (yoneda.map p) := inferInstance
   have hab : prod.lift a b = (inv (yoneda.map p) ≫ hrep.fst (prod.lift a b)) ≫ diag F := by
     rw [Category.assoc, hpb.w, ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
@@ -124,10 +126,10 @@ as every compatible family of sections on an fpqc covering presieve has an amalg
 theorem isSheaf_fpqc_of_exists_isAmalgamation {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F)
     (h : ∀ ⦃X : BigFppfOver B S hS⦄ (R : Presieve X),
-      R ∈ Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X →
+      R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X →
       ∀ x : Presieve.FamilyOfElements F R, x.Compatible → ∃ t, x.IsAmalgamation t) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
   refine isSheaf_fpqc_of_isSheafFor ?_
   intro X R hR
   exact (hF.isSeparatedFor_fpqc hR).isSheafFor (h R hR)
@@ -137,3 +139,4 @@ end IsAlgebraicSpace
 end AlgebraicGeometry
 
 end
+end Stacks

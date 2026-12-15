@@ -155,7 +155,7 @@ theorem nonempty_fiber_pullback_iso_unit (f : X ⟶ Y) (M : Y.Modules)
 onto a Noetherian scheme with `f_* 𝒪_X = 𝒪_Y`, with fibres of dimension at most one and
 `H¹(X_y, 𝒪_{X_y}) = 0`. An invertible `𝒪_X`-module `ℒ` with `ℒ|_{X_y} ≅ 𝒪_{X_y}` for every `y`
 is `f^* 𝒩` for an invertible `𝒪_Y`-module `𝒩`. -/
-theorem exists_pullback_iso_of_forall_fiber (f : X ⟶ Y) [IsProper f] [IsNoetherian Y]
+theorem exists_pullback_iso_of_forall_fiber (f : X ⟶ Y) [IsProper f] [AlgebraicGeometry.IsNoetherian Y]
     (hO : ∀ W : Y.Opens, IsIso (f.app W))
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ 1)
     (hH1 : ∀ y : Y,
@@ -200,10 +200,10 @@ every fibre.
 The source also asks for `X` to be Noetherian; that follows from the other hypotheses (`f` is
 proper over a Noetherian base) and is not needed. -/
 @[stacks 0E24]
-theorem pullback_injective_and_exists_pullback_iso_iff (f : X ⟶ Y) [IsProper f] [IsNoetherian Y]
+theorem pullback_injective_and_exists_pullback_iso_iff (f : X ⟶ Y) [IsProper f] [AlgebraicGeometry.IsNoetherian Y]
     (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom))
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ 1)
-    (hH1 : ∀ y : Y, IsZero (cohomologyOverField (Y.residueField y) (f.fiberToSpecResidueField y)
+    (hH1 : ∀ y : Y, IsZero (AlgebraicGeometry.cohomologyOverField (Y.residueField y) (f.fiberToSpecResidueField y)
       (SheafOfModules.unit (f.fiber y).ringCatSheaf) 1)) :
     (∀ M N : Y.Modules,
       Stacks.SheafOfModules.IsInvertible Y.presheaf

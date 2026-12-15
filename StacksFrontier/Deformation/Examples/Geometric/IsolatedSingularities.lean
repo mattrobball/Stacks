@@ -102,7 +102,8 @@ them, and conversely a prime equal to some `𝔪 i` does contain `J`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe uι u w
 
@@ -209,7 +210,7 @@ public theorem bijective_adicCompletion_iInf_to_pi_completedLocalRing
   classical
   let I := fun i => (m i).asIdeal
   let J := ⨅ i, I i
-  have hI : Pairwise (Function.onFun IsCoprime I) := fun i j hij => by
+  have hI : _root_.Pairwise (Function.onFun IsCoprime I) := fun i j hij => by
     have := hmax i
     have := hmax j
     exact Ideal.isCoprime_of_isMaximal fun he => hij (hinj (PrimeSpectrum.ext he))
@@ -478,3 +479,4 @@ Finite-dimensionality for all four terms of the chain, which is the tag's own \
 
 
 end Deformation.Examples
+end Stacks

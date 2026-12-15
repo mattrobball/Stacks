@@ -35,7 +35,7 @@ open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.RingedSpace Stacks.PullbackTensorCoherence
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 open Stacks.RelativeProj.Situation.QuadrupleChart Stacks.RelativeProj.Situation
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -86,18 +86,18 @@ variable {T' T S : Scheme.{u}} {f : T ⟶ S}
 theorem sectionHom_pullback (ψ : Twisting f A d L) (k : T' ⟶ T) (i : ℤ)
     (U : (Opens S.toRingedSpace.carrier)ᵒᵖ) (a : (A.piece (i * d)).val.obj U) :
     (ψ.pullback k).sectionHom i U a =
-      LaurentSections.pullbackSec k L i ((opensMap (ringedSpaceHom f)).op.obj U)
+      LaurentSections.pullbackSec k L i ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj U)
         (ψ.sectionHom i U a) :=
   (congrArg (fun z => (laurentPullback k L i).val.app
-      ((opensMap (ringedSpaceHom k)).op.obj ((opensMap (ringedSpaceHom f)).op.obj U))
+      ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom k)).op.obj ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj U))
       ((((pullbackFunctor (ringedSpaceHom k)).map (ψ.app i)).val.app
-        ((opensMap (ringedSpaceHom k)).op.obj ((opensMap (ringedSpaceHom f)).op.obj U))) z))
+        ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom k)).op.obj ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj U))) z))
     (Stacks.PullbackCompMonoidal.comparison_pullbackUnit (ringedSpaceHom f) (ringedSpaceHom k)
       (A.piece (i * d)) U a)).trans
     (congrArg (fun z => (laurentPullback k L i).val.app
-      ((opensMap (ringedSpaceHom k)).op.obj ((opensMap (ringedSpaceHom f)).op.obj U)) z)
+      ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom k)).op.obj ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj U)) z)
       (pullbackUnit_naturality (ringedSpaceHom k) (ψ.app i)
-        ((opensMap (ringedSpaceHom f)).op.obj U)
+        ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj U)
         (pullbackUnit (ringedSpaceHom f) (A.piece (i * d)) U a)))
 
 end Twisting
@@ -340,7 +340,7 @@ theorem hCP_congr {L' : SheafOfModules.{u} (structureRingSheaf T.toRingedSpace)}
         LaurentSections.pw (LaurentSections.congrUnit e w) i := by
   have e1 : ψ'.sectionHom i (op U.val) a =
       (congrIso e i).hom.val.app _ (ψ.sectionHom i (op U.val) a) :=
-    (congrArg (fun φ => φ.val.app ((opensMap (ringedSpaceHom f)).op.obj (op U.val))
+    (congrArg (fun φ => φ.val.app ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op U.val))
       (pullbackUnit (ringedSpaceHom f) _ (op U.val) a)) (hψ i)).symm
   have e2 := PresheafOfModules.naturality_apply (congrIso e (i : ℤ)).hom.val (homOfLE hf).op
     (ψ.sectionHom i (op U.val) a)

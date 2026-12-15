@@ -27,15 +27,17 @@ equivalence of categories — which is Stacks 0DEH — the correspondence
   form of an equivalence, gives the correspondence of reduction squares.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : FppfSheaf B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : FppfSheaf B S hS}
   (hX : IsFormalAlgebraicSpace B S hS X) (R : Reduction B S hS X)
 
 /-- The reduction of a chart `U` chosen by the comparison functor of Stacks 0DEG. -/
@@ -60,7 +62,7 @@ theorem reductionFunctorSpaceIso_hom_comp (U : AffineEtaleFormalCharts B S hS X)
 /-- The morphism `E(U) ⟶ U` of the reduction square of `U`: the identification of `E(U)` with the
 reduction `U_red`, followed by the inclusion of the reduction. -/
 noncomputable def reductionFunctorSquareMap (U : AffineEtaleFormalCharts B S hS X) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         (R.affineChartObj ((affineEtaleReductionFunctor hX R).obj U)) ⟶ U.obj.left :=
   (liftSheafYonedaSpaceIsoSheafifiedYoneda B S hS _).inv ≫
     liftSheafMap B S hS (reductionFunctorSpaceIso hX R U).hom ≫
@@ -91,7 +93,7 @@ theorem isReductionSquare_reductionFunctorSquareMap (U : AffineEtaleFormalCharts
 /-- The reduction squares of the functor `U ↦ U_red` are natural in `U`. -/
 theorem reductionFunctorSquareMap_naturality {U V : AffineEtaleFormalCharts B S hS X}
     (g : U ⟶ V) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((Space.AffineEtale.toOver B S hS R.space.obj).map
           ((affineEtaleReductionFunctor hX R).map g)) ≫ reductionFunctorSquareMap hX R V =
       reductionFunctorSquareMap hX R U ≫ g.hom.left := by
@@ -100,7 +102,7 @@ theorem reductionFunctorSquareMap_naturality {U V : AffineEtaleFormalCharts B S 
       (reductionFunctorSpaceIso hX R U).hom ≫
         (chartReduction hX R U).map (chartReduction hX R V) g.hom.left :=
     congrArg (fun k => k.hom.left) ((affineEtaleReductionFunctorCompIso hX R).hom.naturality g)
-  calc (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  calc (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((Space.AffineEtale.toOver B S hS R.space.obj).map
           ((affineEtaleReductionFunctor hX R).map g)) ≫ reductionFunctorSquareMap hX R V
       = (liftSheafYonedaSpaceIsoSheafifiedYoneda B S hS _).inv ≫
@@ -129,12 +131,12 @@ theorem affineEtaleCorrespondence_of_isEquivalence
   exists_square U := ⟨_, _, isReductionSquare_reductionFunctorSquareMap hX R U⟩
   exists_chart W := by
     obtain ⟨U, ⟨ι⟩⟩ := Functor.EssSurj.mem_essImage (F := affineEtaleReductionFunctor hX R) W
-    refine ⟨U, (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    refine ⟨U, (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
       ((Space.AffineEtale.toOver B S hS R.space.obj).map ι.inv) ≫
         reductionFunctorSquareMap hX R U, ?_⟩
     refine (isReductionSquare_reductionFunctorSquareMap hX R U).of_iso
       ((Space.AffineEtale.toOver B S hS R.space.obj ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).mapIso ι)
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).mapIso ι)
       (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ (by simp) (by simp)
     · rw [Functor.mapIso_hom, Functor.comp_map, ← Category.assoc,
         ← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, ι.hom_inv_id,
@@ -144,7 +146,7 @@ theorem affineEtaleCorrespondence_of_isEquivalence
         Category.comp_id]
   existsUnique_hom U V W W' a a' ha ha' h := by
     let E := affineEtaleReductionFunctor hX R
-    let sY := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+    let sY := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
     let toOver := Space.AffineEtale.toOver B S hS R.space.obj
     have hU := isReductionSquare_reductionFunctorSquareMap hX R U
     have hV := isReductionSquare_reductionFunctorSquareMap hX R V
@@ -190,3 +192,4 @@ theorem affineEtaleCorrespondence_of_isEquivalence
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

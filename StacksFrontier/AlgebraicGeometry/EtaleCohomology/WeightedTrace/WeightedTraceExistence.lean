@@ -66,16 +66,18 @@ the projection formula of Stacks 0GKF are all available; it is not restricted to
 * [Stacks Project, Tag 03PU](https://stacks.math.columbia.edu/tag/03PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **Stacks 0GKG.** Let `f : X ⟶ Y` be a locally quasi-finite morphism of schemes and let
 `w : X → ℤ` be a weighting of `f`. For every abelian sheaf `F` on the small étale site of `Y`
@@ -122,3 +124,4 @@ public theorem eq_weightedTrace {w : X.obj → ℤ} (hw : IsWeighting (B.inclusi
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

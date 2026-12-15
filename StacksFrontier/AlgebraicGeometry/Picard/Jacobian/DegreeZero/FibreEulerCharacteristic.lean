@@ -54,18 +54,20 @@ directly. Nothing here is registered against Tag 0B9T.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -76,11 +78,11 @@ open Stacks.AlgebraicGeometry.CoherentTFAE (isQuasicoherent_isFiniteType_of_isFi
 `𝒪_X`-module `ℱ` of finite presentation: the Euler characteristic
 (`AlgebraicGeometry.eulerCharacteristic`, [Stacks, Tag 0BEJ]) of the restriction `ℱ_s` of `ℱ`
 to the scheme-theoretic fibre `X_s = X ×_S Spec κ(s)`, which is proper over `κ(s)`. -/
-def fibreCoherentEulerCharacteristic {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] (F : X.Modules)
+def fibreCoherentEulerCharacteristic {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] (F : X.Modules)
     [F.IsFinitePresentation] : S → ℤ :=
   fun s => @eulerCharacteristic (S.residueField s) _ (f.fiber s) (f.fiberToSpecResidueField s)
-    (inferInstanceAs (IsProper (pullback.snd f (S.fromSpecResidueField s))))
-    ((Scheme.Modules.pullback (f.fiberι s)).obj F)
+    (inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd f (S.fromSpecResidueField s))))
+    ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F)
     (have := (isQuasicoherent_isFiniteType_of_isFinitePresentation
         F inferInstance).1
       have := (isQuasicoherent_isFiniteType_of_isFinitePresentation
@@ -89,18 +91,18 @@ def fibreCoherentEulerCharacteristic {X S : Scheme.{u}} (f : X ⟶ S) [IsProper 
 
 /-- The Euler characteristic of a coherent module `M` on a scheme proper over `κ(s)` is the
 derived-fibre Euler characteristic of `E` at `s`, given `Li_s^*E ≅ Rq_*M`. -/
-private theorem eulerCharacteristic_eq_chiDerivedFibre_of_iso {S : Scheme.{u}} (s : S)
+private theorem eulerCharacteristic_eq_chiDerivedFibre_of_iso {S : AlgebraicGeometry.Scheme.{u}} (s : S)
     (E : DerivedCategory S.Modules) (hE : RingedSpace.IsPseudoCoherent (X := S.toRingedSpace) E)
-    {Y : Scheme.{u}} (q : Y ⟶ Spec (S.residueField s)) [IsProper q] (M : Y.Modules)
-    [M.IsCoherent]
+    {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ AlgebraicGeometry.Spec (S.residueField s)) [AlgebraicGeometry.IsProper q] (M : Y.Modules)
+    [(Root.SheafOfModules.IsCoherent M)]
     (e : (derivedPullback (S.fromSpecResidueField s).toLRSHom.toShHom).obj E ≅
       derivedPushforwardModule q M) :
     eulerCharacteristic (S.residueField s) q M = DerivedFibreBetti.chiDerivedFibre S E hE s := by
   refine (eulerCharacteristic_eq_finsum_homology_derivedPushforward (S.residueField s)
     q M).trans ?_
   refine finsum_congr fun i => congrArg (fun n : ℕ => (i.negOnePow : ℤ) * (n : ℤ)) ?_
-  exact ((moduleSpecΓFunctor (R := S.residueField s)).mapIso
-    ((DerivedCategory.homologyFunctor (Spec (S.residueField s)).Modules i).mapIso
+  exact ((AlgebraicGeometry.moduleSpecΓFunctor (R := S.residueField s)).mapIso
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (S.residueField s)).Modules i).mapIso
       e)).toLinearEquiv.finrank_eq.symm
 
 /-- **`χ(X_s, ℱ_s)` is the derived-fibre Euler characteristic of `Rf_*ℱ`**.
@@ -109,14 +111,14 @@ the base change of [Stacks, Tag 0B91] to `Spec κ(s) ⟶ S` identifies `Li_s^*Rf
 `R(f_s)_*ℱ_s`, and the cohomology of the latter is that of `ℱ_s`
 (`AlgebraicGeometry.eulerCharacteristic_eq_finsum_homology_derivedPushforward`). -/
 theorem fibreCoherentEulerCharacteristic_eq_chiDerivedFibre
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] (hf : FinitePresentation f) (F : X.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] (hf : FinitePresentation f) (F : X.Modules)
     [F.IsFinitePresentation] (hflat : IsFlatOver f.toLRSHom.toShHom F)
     (hpc : RingedSpace.IsPseudoCoherent (X := S.toRingedSpace) (derivedPushforwardModule f F)) :
     fibreCoherentEulerCharacteristic f F =
       DerivedFibreBetti.chiDerivedFibre S (derivedPushforwardModule f F) hpc := by
   funext s
-  have : IsProper (f.fiberToSpecResidueField s) :=
-    inferInstanceAs (IsProper (pullback.snd f (S.fromSpecResidueField s)))
+  have : AlgebraicGeometry.IsProper (f.fiberToSpecResidueField s) :=
+    inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd f (S.fromSpecResidueField s)))
   have := (isQuasicoherent_isFiniteType_of_isFinitePresentation
     F inferInstance).1
   have := (isQuasicoherent_isFiniteType_of_isFinitePresentation
@@ -142,12 +144,12 @@ characteristic of `Rf_*ℱ`, which is perfect, and that is locally constant by
 degrees, together with the base change of [Stacks, Tag 0B91] along `Spec κ(s') ⟶ S' ⟶ S`. -/
 @[ega "III 7.9.5" "special case", ega "III 7.9.7" "special case", sga "7 X 2.29" "more general"]
 theorem isLocallyConstant_fibreCoherentEulerCharacteristic_and_baseChange
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] (hf : FinitePresentation f) (F : X.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] (hf : FinitePresentation f) (F : X.Modules)
     [F.IsFinitePresentation] (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     IsLocallyConstant (fibreCoherentEulerCharacteristic f F) ∧
-      ∀ {S' : Scheme.{u}} (g : S' ⟶ S),
+      ∀ {S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S),
         @fibreCoherentEulerCharacteristic _ _ (pullback.snd f g) _
-            ((Scheme.Modules.pullback (pullback.fst f g)).obj F)
+            ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F)
             (Stacks.AlgebraicGeometry.ModuleLimits.isFinitePresentation_pullback _ F) =
           fibreCoherentEulerCharacteristic f F ∘ g.base := by
   have hperf := ProperFlatBaseChange.isPerfect_derivedPushforward_module f hf
@@ -158,14 +160,14 @@ theorem isLocallyConstant_fibreCoherentEulerCharacteristic_and_baseChange
   refine ⟨hid ▸ DerivedFibreBetti.isLocallyConstant_chiDerivedFibre S _ hperf, fun {S'} g => ?_⟩
   rw [hid, ← DerivedFibreBetti.chiDerivedFibre_derivedPullback g _ hpc]
   funext s'
-  have : IsProper ((pullback.snd f g).fiberToSpecResidueField s') :=
-    inferInstanceAs (IsProper (pullback.snd (pullback.snd f g) (S'.fromSpecResidueField s')))
-  have : ((Scheme.Modules.pullback (pullback.fst f g)).obj F).IsFinitePresentation :=
+  have : AlgebraicGeometry.IsProper ((pullback.snd f g).fiberToSpecResidueField s') :=
+    inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd (pullback.snd f g) (S'.fromSpecResidueField s')))
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F).IsFinitePresentation :=
     Stacks.AlgebraicGeometry.ModuleLimits.isFinitePresentation_pullback _ F
   have := (isQuasicoherent_isFiniteType_of_isFinitePresentation
-    ((Scheme.Modules.pullback (pullback.fst f g)).obj F) inferInstance).1
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F) inferInstance).1
   have := (isQuasicoherent_isFiniteType_of_isFinitePresentation
-    ((Scheme.Modules.pullback (pullback.fst f g)).obj F) inferInstance).2
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F) inferInstance).2
   let t := S'.fromSpecResidueField s' ≫ g
   have hsq : IsPullback ((pullback.snd f g).fiberι s' ≫ pullback.fst f g)
       ((pullback.snd f g).fiberToSpecResidueField s') f t :=
@@ -178,15 +180,16 @@ theorem isLocallyConstant_fibreCoherentEulerCharacteristic_and_baseChange
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback g.toLRSHom.toShHom).obj
         (derivedPushforwardModule f F)) ≅
       derivedPushforwardModule ((pullback.snd f g).fiberToSpecResidueField s')
-        ((Scheme.Modules.pullback ((pullback.snd f g).fiberι s')).obj
-          ((Scheme.Modules.pullback (pullback.fst f g)).obj F)) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((pullback.snd f g).fiberι s')).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F)) :=
     (Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
       (S'.fromSpecResidueField s').toLRSHom.toShHom g.toLRSHom.toShHom).app _ ≪≫ e ≪≫
       (derivedPushforward ((pullback.snd f g).fiberToSpecResidueField s').toLRSHom.toShHom).mapIso
         ((DerivedCategory.singleFunctor _ 0).mapIso
-          ((Scheme.Modules.pullbackComp _ _).app F).symm)
+          ((AlgebraicGeometry.Scheme.Modules.pullbackComp _ _).app F).symm)
   exact eulerCharacteristic_eq_chiDerivedFibre_of_iso s' _ _ _ _ e'
 
 end AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 end
+end Stacks

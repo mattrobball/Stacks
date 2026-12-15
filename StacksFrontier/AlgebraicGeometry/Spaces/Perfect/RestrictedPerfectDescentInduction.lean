@@ -46,16 +46,18 @@ the essential surjectivity half remains an argument.
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.DescentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- **Perfect objects descend for the restriction of Situation 09RH to `U₀`**: for every
@@ -160,11 +162,11 @@ theorem perfectObjectsDescend_of_restrictTo_isElementaryDistinguishedSquare
   have hVqc : IsQuasiCompactSpace B S hS V.obj.left.obj := hVaff.isQuasiCompactSpace
   have hVqs : IsAbsolutelyQuasiSeparated B S hS hZ V.obj.left.obj :=
     isAbsolutelyQuasiSeparated_of_isAffineSpace B S hS hZ hVaff
-  have hPa : IsAlgebraicSpace B S hS (pullback U.ι f) :=
+  have hPa : IsAlgebraicSpace B S hS (Limits.pullback U.ι f) :=
     isAlgebraicSpace_pullback B S hS U.ι f hUa hsq.isAlgebraicSpace W.obj.left.property
-  have hPqc : IsQuasiCompactSpace B S hS (pullback U.ι f) :=
+  have hPqc : IsQuasiCompactSpace B S hS (Limits.pullback U.ι f) :=
     isQuasiCompactSpace_pullback B S hS hZ U.ι f hUa W.obj.left.property hUqc hVqc hWqs
-  have hPqs : IsAbsolutelyQuasiSeparated B S hS hZ (pullback U.ι f) :=
+  have hPqs : IsAbsolutelyQuasiSeparated B S hS hZ (Limits.pullback U.ι f) :=
     isAbsolutelyQuasiSeparated_pullback B S hS hZ U.ι f hUa hsq.isAlgebraicSpace
       W.obj.left.property hUqs hVqs
   have hFV' := hFV hsq.isAlgebraicSpace hVqc hVqs
@@ -176,3 +178,4 @@ theorem perfectObjectsDescend_of_restrictTo_isElementaryDistinguishedSquare
 end AlgebraicGeometry.Space.DescentSituation
 
 end
+end Stacks

@@ -38,13 +38,15 @@ presheaf of abelian groups — to be flat over the stalk of the target, while
 * [Stacks Project, Tag 02N3](https://stacks.math.columbia.edu/tag/02N3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Flatness over a base ring is invariant under a linear equivalence over the bigger ring.**
 If `φ : A →+* B` and `G` is a `B`-module linearly equivalent to `B` itself, then `G` is flat
@@ -66,7 +68,7 @@ theorem flat_compHom_iff_flat {A B G : Type*} [CommRing A] [CommRing B] [AddComm
 /-- Flatness of the structure sheaf over the target at a point, in the sense of
 [Stacks, Tag 08KT], is flatness of the morphism at that point, in the sense of
 [Stacks, Tag 02N3]. -/
-theorem isFlatOverAt_unit_iff_isFlatAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
+theorem isFlatOverAt_unit_iff_isFlatAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) :
     IsFlatOverAt f.toLRSHom.toShHom (SheafOfModules.unit X.ringCatSheaf) x ↔
       IsFlatAt f.toLRSHom.toShHom x := by
   have key := flat_compHom_iff_flat (f.stalkMap x).hom
@@ -76,8 +78,8 @@ theorem isFlatOverAt_unit_iff_isFlatAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) 
 
 /-- **Stacks Project, Tag 0399 for the structure sheaf.** The set of points at which a morphism
 locally of finite presentation is flat is open. -/
-theorem isOpen_setOf_isFlatAt {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] :
+theorem isOpen_setOf_isFlatAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     IsOpen {x : X | IsFlatAt f.toLRSHom.toShHom x} := by
   simpa only [isFlatOverAt_unit_iff_isFlatAt] using
     isOpen_setOf_flatOverAt f (SheafOfModules.unit X.ringCatSheaf)
@@ -85,27 +87,28 @@ theorem isOpen_setOf_isFlatAt {X S : Scheme.{u}} (f : X ⟶ S)
 /-- A morphism which is flat at every point of an open subscheme of its source is flat after
 restriction to that open subscheme. -/
 @[stacks 05IM "the flat locus is flat over the base"]
-theorem flat_of_subset_setOf_isFlatAt {X S : Scheme.{u}} (f : X ⟶ S) (V : X.Opens)
+theorem flat_of_subset_setOf_isFlatAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (V : X.Opens)
     (hV : (V : Set X) ⊆ {x : X | IsFlatAt f.toLRSHom.toShHom x}) :
-    Flat (V.ι ≫ f) := by
+    AlgebraicGeometry.Flat (V.ι ≫ f) := by
   rw [AlgebraicGeometry.Flat.iff_flat_stalkMap]
   intro z
   have hz : IsFlatAt f.toLRSHom.toShHom (V.ι z) := hV z.property
   have hiso : IsIso (V.ι.stalkMap z) := inferInstance
   have hcomp : ((V.ι ≫ f).stalkMap z).hom = (f.stalkMap (V.ι z) ≫ V.ι.stalkMap z).hom :=
-    congrArg CommRingCat.Hom.hom (Scheme.Hom.stalkMap_comp V.ι f z)
+    congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap_comp V.ι f z)
   rw [hcomp]
   exact (RingHom.Flat.respectsIso.cancel_right_isIso
     (f.stalkMap (V.ι z)) (V.ι.stalkMap z)).mpr hz
 
 /-- A point at which a morphism locally of finite presentation is flat has an open neighbourhood
 which is flat over the target. -/
-theorem exists_isOpen_flat_of_isFlatAt {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] (x : X) (hx : IsFlatAt f.toLRSHom.toShHom x) :
-    ∃ V : X.Opens, x ∈ V ∧ Flat (V.ι ≫ f) :=
+theorem exists_isOpen_flat_of_isFlatAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (x : X) (hx : IsFlatAt f.toLRSHom.toShHom x) :
+    ∃ V : X.Opens, x ∈ V ∧ AlgebraicGeometry.Flat (V.ι ≫ f) :=
   ⟨⟨{x : X | IsFlatAt f.toLRSHom.toShHom x}, isOpen_setOf_isFlatAt f⟩, hx,
     flat_of_subset_setOf_isFlatAt f _ le_rfl⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -75,16 +75,16 @@ lemma dense_preimage_of_range_eq_closure {Y X : Scheme.{u}} (ι : Y ⟶ X) [IsCl
 
 /-- The reduced closed subscheme on a closed subset `T`: it is reduced and its image is `T`. -/
 private lemma exists_isReduced_isClosedImmersion_range_eq (X : Scheme.{u}) (T : Closeds X) :
-    ∃ (Y : Scheme.{u}) (_ : IsReduced Y) (ι : Y ⟶ X) (_ : IsClosedImmersion ι),
+    ∃ (Y : Scheme.{u}) (_ : AlgebraicGeometry.IsReduced Y) (ι : Y ⟶ X) (_ : IsClosedImmersion ι),
       Set.range ι = (T : Set X) :=
   ⟨(Scheme.IdealSheafData.vanishingIdeal T).subscheme, inferInstance,
     (Scheme.IdealSheafData.vanishingIdeal T).subschemeι, inferInstance,
-    Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _⟩
+    AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _⟩
 
 /-- The reduced closed subscheme on the closure of an open subset `Ω`: it is reduced, its image
 is the closure of `Ω`, and `Ω` is dense in it. -/
 lemma exists_isClosedImmersion_range_eq_closure (X : Scheme.{u}) (Ω : X.Opens) :
-    ∃ (Y : Scheme.{u}) (_ : IsReduced Y) (ι : Y ⟶ X) (_ : IsClosedImmersion ι),
+    ∃ (Y : Scheme.{u}) (_ : AlgebraicGeometry.IsReduced Y) (ι : Y ⟶ X) (_ : IsClosedImmersion ι),
       Set.range ι = closure (Ω : Set X) ∧ Dense ((ι ⁻¹ᵁ Ω : Y.Opens) : Set Y) := by
   obtain ⟨Y, hY, ι, hι, hr⟩ := exists_isReduced_isClosedImmersion_range_eq X
     ⟨closure (Ω : Set X), isClosed_closure⟩

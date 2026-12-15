@@ -29,16 +29,18 @@ affine underlying schemes the comparison `𝒪(V) ⊗_{𝒪(U)} P(U) ⟶ P(V)` i
   quasi-coherent.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct Stacks.PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct Stacks.PresheafOfModules
 open scoped ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 namespace AffineCartesian
@@ -53,8 +55,8 @@ noncomputable abbrev sectionsModule :=
 /-- **`P` is cartesian on affine charts**: for every morphism `V ⟶ U` of étale charts with affine
 underlying schemes, the comparison `𝒪(V) ⊗_{𝒪(U)} P(U) ⟶ P(V)` is bijective. -/
 def IsAffineCartesian : Prop :=
-  ∀ (U V : SmallEtale B S hS F), IsAffine (smallEtaleScheme B S hS F U) →
-    IsAffine (smallEtaleScheme B S hS F V) → ∀ f : V ⟶ U,
+  ∀ (U V : SmallEtale B S hS F), AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS F U) →
+    AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS F V) → ∀ f : V ⟶ U,
       Function.Bijective (restrictionBaseChange.{u + 1, u, u, u} (sectionsModule P α) f.op)
 
 variable {P α}
@@ -78,34 +80,34 @@ theorem isSheaf_affine (h : IsAffineCartesian P α) :
     Presheaf.IsSheaf (AffineEtale.topology B S hS F) ((AffineEtale.inclusion B S hS F).op ⋙ P) := by
   have hcart : ∀ {Z W : (AffineEtale B S hS F)ᵒᵖ} (f : Z ⟶ W),
       IsIso (restrictionBaseChange.{u + 1, u, u, u + 1}
-        ((affineModule (α := α)).uliftSections.{u + 1}) f) := by
+        ((uliftSections.{u + 1} (affineModule (α := α)))) f) := by
     intro Z W f
     exact isIso_restrictionBaseChange_uliftSections.{u + 1, u + 1, u, u, u} _ f
       (isIso_restrictionBaseChange_affineModule h f)
   have hsheaf := isSheaf_of_cartesian_affineEtaleChart.{u, u} B S hS F
-    ((affineModule (α := α)).uliftSections.{u + 1}) hcart
+    ((uliftSections.{u + 1} (affineModule (α := α)))) hcart
   rw [Presheaf.isSheaf_iff_isSheaf_comp (AffineEtale.topology B S hS F) _
     (CategoryTheory.forget AddCommGrpCat.{u + 1})] at hsheaf
   replace hsheaf := (isSheaf_iff_isSheaf_of_type _ _).1 hsheaf
-  have e : ((affineModule (α := α)).uliftSections.{u + 1}).presheaf ⋙
+  have e : ((uliftSections.{u + 1} (affineModule (α := α)))).presheaf ⋙
         CategoryTheory.forget AddCommGrpCat.{u + 1} ≅
       (((AffineEtale.inclusion B S hS F).op ⋙ P) ⋙
         CategoryTheory.forget CommRingCat.{u}) ⋙ CategoryTheory.uliftFunctor.{u + 1, u} :=
     NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
-  refine Presheaf.isSheaf_of_isSheaf_forget_commRingCat _ _ ?_
+  refine CategoryTheory.Presheaf.isSheaf_of_isSheaf_forget_commRingCat _ _ ?_
   exact (Presieve.isSheaf_comp_uliftFunctor_iff (J := AffineEtale.topology B S hS F)).mp
     (Presieve.isSheaf_iso _ e hsheaf)
 
 /-- **Sheafification does not change the sections of `P` over an affine chart.** -/
 theorem isIso_toSheafify_app (hF : IsAlgebraicSpace B S hS F) (h : IsAffineCartesian P α)
-    (U : SmallEtale B S hS F) (hU : IsAffine (smallEtaleScheme B S hS F U)) :
+    (U : SmallEtale B S hS F) (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS F U)) :
     IsIso ((toSheafify (SmallEtale.topology B S hS F) P).app (op U)) :=
   isIso_toSheafify_app_of_isAffine B S hS F hF P (isSheaf_affine h) U hU
 
 /-- Over an affine chart `U`, the component at `U` of the sheafification unit of a presheaf of
 algebras cartesian on affine charts is bijective. -/
 theorem bijective_toSheafify_app (hF : IsAlgebraicSpace B S hS F) (h : IsAffineCartesian P α)
-    (U : SmallEtale B S hS F) (hU : IsAffine (smallEtaleScheme B S hS F U)) :
+    (U : SmallEtale B S hS F) (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS F U)) :
     Function.Bijective ((toSheafify (SmallEtale.topology B S hS F) P).app (op U)) :=
   have := isIso_toSheafify_app hF h U hU
   ConcreteCategory.bijective_of_isIso _
@@ -129,8 +131,8 @@ variable {P α}
 /-- **The sheafification of a presheaf of algebras cartesian on affine charts is cartesian on
 affine charts.** -/
 theorem bijective_restrictionBaseChange_algebra (h : IsAffineCartesian P α)
-    {U V : SmallEtale B S hS F} (hU : IsAffine (smallEtaleScheme B S hS F U))
-    (hV : IsAffine (smallEtaleScheme B S hS F V)) (f : V ⟶ U) :
+    {U V : SmallEtale B S hS F} (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS F U))
+    (hV : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS F V)) (f : V ⟶ U) :
     Function.Bijective (restrictionBaseChange.{u + 1, u, u, u}
       (R := structurePresheaf B S hS F) (AlgebraSheaf.underlyingModule (algebra P α hF)).val
         f.op) := by
@@ -255,3 +257,4 @@ end AffineCartesian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

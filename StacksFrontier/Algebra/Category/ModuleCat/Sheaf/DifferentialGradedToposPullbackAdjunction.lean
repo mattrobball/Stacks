@@ -37,12 +37,14 @@ uniqueness of left adjoints and the composite direct image
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.RingedToposModules
 
 universe t a m v₁ u₁ v₂ u₂
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 section Extension
 
@@ -80,8 +82,8 @@ variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, max u₁ v₁}}
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
 variable (f : RingedToposHom X Y)
-  {A : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (toRingCat Y.J Y.O)}
-  {B : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (toRingCat X.J X.O)}
+  {A : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
+  {B : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
   (ψ : A ⟶ toposPushforwardAlgebra (toposDirectImageModules f) B) (hψ : ψ.IsUnital)
 
 /-- A corepresentation transported along an equality of structure homomorphisms has the same
@@ -196,9 +198,9 @@ variable {X Y : AlgebraicGeometry.RingedSite.{u₁, v₁, max u₁ v₁}}
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
 variable (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
-  (A : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (toRingCat X.J X.O))
-  {A' : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (toRingCat Y.J Y.O)}
-  {A'' : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (toRingCat Z.J Z.O)}
+  (A : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (CategoryTheory.Sheaf.toRingCat X.J X.O))
+  {A' : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
+  {A'' : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (CategoryTheory.Sheaf.toRingCat Z.J Z.O)}
   (φ : A' ⟶ toposPushforwardAlgebra (toposDirectImageModules f) A) (φ' : A'' ⟶
     toposPushforwardAlgebra (toposDirectImageModules g) A')
 
@@ -239,3 +241,4 @@ def toposBaseChangeFunctorCompIso :
 end Composite
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

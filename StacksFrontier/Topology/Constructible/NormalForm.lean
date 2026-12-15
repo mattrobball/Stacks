@@ -32,6 +32,7 @@ applied to differences of the generators.
 
 @[expose] public section
 
+namespace Stacks
 variable {X : Type*} [TopologicalSpace X]
 
 /-- **Stacks 005G(1)**.
@@ -67,3 +68,4 @@ of Stacks 005G(1). -/
 theorem Topology.isConstructible_iff_isConstructibleStratified {s : Set X} :
     Topology.IsConstructible s ↔ IsConstructibleStratified s :=
   Topology.isConstructible_iff_exists_finset_biUnion_inter_compl
+end Stacks

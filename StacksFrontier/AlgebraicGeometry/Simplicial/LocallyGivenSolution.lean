@@ -41,7 +41,8 @@ derived categories involved are those of sheaves of modules in the universe `u`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u uB vB
 
@@ -158,3 +159,4 @@ def Solution.IsCompatibleIso {S S' : G.Solution} (e : S.obj ≅ S'.obj) : Prop :
 end LocallyGiven
 
 end AlgebraicGeometry.RingedSite
+end Stacks

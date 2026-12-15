@@ -35,7 +35,7 @@ variable (k : Type u) [Field k]
 open CorrespondenceCategory
 
 variable {k} (X : (SmoothProjectiveScheme k).FullSubcategory) {d : ℕ}
-    (hX : RelativeDimension X.obj.hom d)
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
 
 attribute [local instance] isClosedImmersion_unitDiagonal isClosedImmersion_counitDiagonal
 
@@ -228,7 +228,7 @@ theorem compositionInt_unitTensor_associator :
       (prodBase (𝟙_ ((SmoothProjectiveScheme k).FullSubcategory) ⊗ X).obj.hom (X ⊗ (X ⊗ X)).obj.hom)
       (unitTensorMap k X.obj.hom) (((d + (d + d) : ℕ) : ℤ) - ((d : ℤ) + 0 + 0))) := by
   have := isIso_hom_left (α_ X X X).symm
-  have hA : RelativeDimension (prodBase X.obj.hom X.obj.hom) (d + d) :=
+  have hA : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom X.obj.hom) (d + d) :=
     relativeDimension_prodBase k X.obj.hom X.obj.hom hX hX
   have e₁ : ((d + d : ℕ) : ℤ) = (((d + d) + d : ℕ) : ℤ) - (d + 0) := by push_cast; ring
   have e₂ : ((d + d : ℕ) : ℤ) = ((d + (d + d) : ℕ) : ℤ) - (d + 0) := by push_cast; ring
@@ -533,7 +533,7 @@ theorem compositionInt_tensorUnit_associator :
             ((X ⊗ X) ⊗ X).obj.hom)
         (tensorUnitMap k X.obj.hom) ((((d + d) + d : ℕ) : ℤ) - (0 + (d : ℤ) + 0))) := by
   have := isIso_hom_left (α_ X X X)
-  have hA : RelativeDimension (prodBase X.obj.hom X.obj.hom) (d + d) :=
+  have hA : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom X.obj.hom) (d + d) :=
     relativeDimension_prodBase k X.obj.hom X.obj.hom hX hX
   have e₁ : ((d + d : ℕ) : ℤ) = ((d + (d + d) : ℕ) : ℤ) - (0 + d) := by push_cast; ring
   have e₂ : ((d + d : ℕ) : ℤ) = (((d + d) + d : ℕ) : ℤ) - (0 + d) := by push_cast; ring

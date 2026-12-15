@@ -56,6 +56,7 @@ homomorphisms `R i → R j` and `S i → S j` for `i ≤ j`, together with ring 
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 open Algebra
 
@@ -523,9 +524,9 @@ colimit map after evaluating: `(aeval id) (Φ_i p) = toSinf i ((aeval id) p)`.
 Hence `p ∈ I_i ⇒ Φ_i p ∈ I_∞` and conversely a descended `p` lies in the stage
 kernel iff its evaluation vanishes in `S_∞`. -/
 theorem aeval_homIinf (i : Λ) (p : (sys.NL i).Ring) :
-    (MvPolynomial.aeval (R := sys.Rinf) (id : sys.Sinf → sys.Sinf))
+    (MvPolynomial.aeval (R := sys.Rinf) (_root_.id : sys.Sinf → sys.Sinf))
         ((sys.homIinf i).toExtensionHom.toAlgHom p)
-      = sys.toSinf i ((MvPolynomial.aeval (R := sys.R i) (id : sys.S i → sys.S i)) p) := by
+      = sys.toSinf i ((MvPolynomial.aeval (R := sys.R i) (_root_.id : sys.S i → sys.S i)) p) := by
   rw [homIinf_apply]
   induction p using MvPolynomial.induction_on with
   | C a =>
@@ -903,10 +904,10 @@ theorem aeval_transHom {i j : Λ} (h : i ≤ j) (p : (sys.NL i).Ring) :
       simp [RingHom.comp_apply, sys.square h x]
     haveI tRSS : IsScalarTower (sys.R i) (sys.S i) (sys.S j) := by
       apply IsScalarTower.of_algebraMap_eq; intro x; rfl
-    (MvPolynomial.aeval (R := sys.R j) (id : sys.S j → sys.S j))
+    (MvPolynomial.aeval (R := sys.R j) (_root_.id : sys.S j → sys.S j))
         (((Generators.self (sys.R i) (sys.S i)).defaultHom
           (Generators.self (sys.R j) (sys.S j))).toExtensionHom.toAlgHom p)
-      = sys.fS h ((MvPolynomial.aeval (R := sys.R i) (id : sys.S i → sys.S i)) p) := by
+      = sys.fS h ((MvPolynomial.aeval (R := sys.R i) (_root_.id : sys.S i → sys.S i)) p) := by
   let aRR : Algebra (sys.R i) (sys.R j) := (sys.fR h).toAlgebra
   let aSS : Algebra (sys.S i) (sys.S j) := (sys.fS h).toAlgebra
   let aRS : Algebra (sys.R i) (sys.S j) := ((sys.fS h).comp (sys.g i)).toAlgebra
@@ -1030,21 +1031,21 @@ theorem transHom_trans [IsDirected Λ (· ≤ ·)] [Nonempty Λ] {i j k : Λ}
 /-- Descend a single colimit-kernel element to a finite stage where its
 preimage already lies in the stage kernel. -/
 theorem descend_one [IsDirected Λ (· ≤ ·)] [Nonempty Λ] (i : Λ) (a : sys.NLinf.Ring)
-    (ha : (MvPolynomial.aeval (R := sys.Rinf) (id : sys.Sinf → sys.Sinf)) a = 0) :
+    (ha : (MvPolynomial.aeval (R := sys.Rinf) (_root_.id : sys.Sinf → sys.Sinf)) a = 0) :
     ∃ (m : Λ) (_ : i ≤ m) (ã : (sys.NL m).Ring),
-      (MvPolynomial.aeval (R := sys.R m) (id : sys.S m → sys.S m)) ã = 0 ∧
+      (MvPolynomial.aeval (R := sys.R m) (_root_.id : sys.S m → sys.S m)) ã = 0 ∧
       (sys.homIinf m).toExtensionHom.toAlgHom ã = a := by
   classical
   obtain ⟨m₀, him₀, ã₀, hã₀⟩ := sys.polyColim_surj i a
   -- the evaluation of `ã₀` dies in `Sinf`
   have hz : sys.toSinf m₀ ((MvPolynomial.aeval (R := sys.R m₀)
-      (id : sys.S m₀ → sys.S m₀)) ã₀) = 0 := by
+      (_root_.id : sys.S m₀ → sys.S m₀)) ã₀) = 0 := by
     rw [← sys.aeval_homIinf m₀ ã₀, hã₀, ha]
   -- realize this vanishing at a finite stage
   have directedS : DirectedSystem sys.S (fun i j h => ⇑(sys.fS h)) :=
     ⟨fun i x => sys.fS_id i x, fun i j k hij hjk x => sys.fS_comp hij hjk x⟩
   obtain ⟨m, hm, hfsz⟩ := Ring.DirectLimit.of.zero_exact (f' := sys.fS) (i := m₀)
-    (x := (MvPolynomial.aeval (R := sys.R m₀) (id : sys.S m₀ → sys.S m₀)) ã₀) hz
+    (x := (MvPolynomial.aeval (R := sys.R m₀) (_root_.id : sys.S m₀ → sys.S m₀)) ã₀) hz
   let aRR : Algebra (sys.R m₀) (sys.R m) := (sys.fR hm).toAlgebra
   let aSS : Algebra (sys.S m₀) (sys.S m) := (sys.fS hm).toAlgebra
   let aRS : Algebra (sys.R m₀) (sys.S m) := ((sys.fS hm).comp (sys.g m₀)).toAlgebra
@@ -1061,12 +1062,12 @@ of each factor. -/
 theorem descend_list [IsDirected Λ (· ≤ ·)] [Nonempty Λ] (i : Λ)
     (L : List (sys.NLinf.Ring × sys.NLinf.Ring))
     (hL : ∀ pr ∈ L,
-      (MvPolynomial.aeval (R := sys.Rinf) (id : sys.Sinf → sys.Sinf)) pr.1 = 0 ∧
-      (MvPolynomial.aeval (R := sys.Rinf) (id : sys.Sinf → sys.Sinf)) pr.2 = 0) :
+      (MvPolynomial.aeval (R := sys.Rinf) (_root_.id : sys.Sinf → sys.Sinf)) pr.1 = 0 ∧
+      (MvPolynomial.aeval (R := sys.Rinf) (_root_.id : sys.Sinf → sys.Sinf)) pr.2 = 0) :
     ∃ (m : Λ) (_ : i ≤ m) (L' : List ((sys.NL m).Ring × (sys.NL m).Ring)),
       (∀ pr ∈ L',
-        (MvPolynomial.aeval (R := sys.R m) (id : sys.S m → sys.S m)) pr.1 = 0 ∧
-        (MvPolynomial.aeval (R := sys.R m) (id : sys.S m → sys.S m)) pr.2 = 0) ∧
+        (MvPolynomial.aeval (R := sys.R m) (_root_.id : sys.S m → sys.S m)) pr.1 = 0 ∧
+        (MvPolynomial.aeval (R := sys.R m) (_root_.id : sys.S m → sys.S m)) pr.2 = 0) ∧
       (sys.homIinf m).toExtensionHom.toAlgHom
           ((L'.map (fun pr => pr.1 * pr.2)).sum)
         = (L.map (fun pr => pr.1 * pr.2)).sum := by
@@ -1078,8 +1079,8 @@ theorem descend_list [IsDirected Λ (· ≤ ·)] [Nonempty Λ] (i : Λ)
     exact ⟨m, hm, [], by simp, by simp only [List.map_nil, List.sum_nil]; exact map_zero _⟩
   | cons pr t ih =>
     have ht : ∀ pr' ∈ t,
-        (MvPolynomial.aeval (R := sys.Rinf) (id : sys.Sinf → sys.Sinf)) pr'.fst = 0 ∧
-        (MvPolynomial.aeval (R := sys.Rinf) (id : sys.Sinf → sys.Sinf)) pr'.snd = 0 :=
+        (MvPolynomial.aeval (R := sys.Rinf) (_root_.id : sys.Sinf → sys.Sinf)) pr'.fst = 0 ∧
+        (MvPolynomial.aeval (R := sys.Rinf) (_root_.id : sys.Sinf → sys.Sinf)) pr'.snd = 0 :=
       fun pr' hpr' => hL pr' (List.mem_cons_of_mem _ hpr')
     obtain ⟨mt, himt, t', ht', hsumt⟩ := ih ht
     have hpr := hL pr (by simp)
@@ -1119,18 +1120,18 @@ theorem descend_list [IsDirected Λ (· ≤ ·)] [Nonempty Λ] (i : Λ)
       rw [List.mem_cons] at hpr'
       rcases hpr' with rfl | hpr'
       · refine ⟨?_, ?_⟩
-        · change (MvPolynomial.aeval (R := sys.R m) (id : sys.S m → sys.S m)) ãm = 0
+        · change (MvPolynomial.aeval (R := sys.R m) (_root_.id : sys.S m → sys.S m)) ãm = 0
           rw [hãm, sys.aeval_transHom (hm1a.trans hm1) ã, hãk, map_zero]
-        · change (MvPolynomial.aeval (R := sys.R m) (id : sys.S m → sys.S m)) bbm = 0
+        · change (MvPolynomial.aeval (R := sys.R m) (_root_.id : sys.S m → sys.S m)) bbm = 0
           rw [hbbm, sys.aeval_transHom (hm1b.trans hm1) bb, hbbk, map_zero]
       · rw [ht'm, List.mem_map] at hpr'
         obtain ⟨q, hq, rfl⟩ := hpr'
         refine ⟨?_, ?_⟩
-        · change (MvPolynomial.aeval (R := sys.R m) (id : sys.S m → sys.S m))
+        · change (MvPolynomial.aeval (R := sys.R m) (_root_.id : sys.S m → sys.S m))
             (((Generators.self (sys.R mt) (sys.S mt)).defaultHom
               (Generators.self (sys.R m) (sys.S m))).toExtensionHom.toAlgHom q.fst) = 0
           rw [sys.aeval_transHom hmt q.fst, (ht' q hq).left, map_zero]
-        · change (MvPolynomial.aeval (R := sys.R m) (id : sys.S m → sys.S m))
+        · change (MvPolynomial.aeval (R := sys.R m) (_root_.id : sys.S m → sys.S m))
             (((Generators.self (sys.R mt) (sys.S mt)).defaultHom
               (Generators.self (sys.R m) (sys.S m))).toExtensionHom.toAlgHom q.snd) = 0
           rw [sys.aeval_transHom hmt q.snd, (ht' q hq).right, map_zero]
@@ -1203,8 +1204,8 @@ theorem kerSq_descends [IsDirected Λ (· ≤ ·)] [Nonempty Λ] (i : Λ)
   obtain ⟨L, hLmem, hLsum⟩ := extract _ _ _ hp
   -- each factor lies in the colimit kernel, i.e. its evaluation vanishes
   have hLaeval : ∀ pr ∈ L,
-      (MvPolynomial.aeval (R := sys.Rinf) (id : sys.Sinf → sys.Sinf)) pr.fst = 0 ∧
-      (MvPolynomial.aeval (R := sys.Rinf) (id : sys.Sinf → sys.Sinf)) pr.snd = 0 := by
+      (MvPolynomial.aeval (R := sys.Rinf) (_root_.id : sys.Sinf → sys.Sinf)) pr.fst = 0 ∧
+      (MvPolynomial.aeval (R := sys.Rinf) (_root_.id : sys.Sinf → sys.Sinf)) pr.snd = 0 := by
     intro pr hpr
     exact ⟨(hLmem pr hpr).left, (hLmem pr hpr).right⟩
   -- descend the whole list to a common stage `j₁ ≥ i`
@@ -1262,13 +1263,13 @@ theorem kerSq_descends [IsDirected Λ (· ≤ ·)] [Nonempty Λ] (i : Λ)
   obtain ⟨q, hq, rfl⟩ := hx
   -- `Ψ q.1 ∈ I_j`, `Ψ q.2 ∈ I_j`
   apply Ideal.mul_mem_mul
-  · change (MvPolynomial.aeval (R := sys.R j) (id : sys.S j → sys.S j)).toRingHom (Ψ q.fst) = 0
+  · change (MvPolynomial.aeval (R := sys.R j) (_root_.id : sys.S j → sys.S j)).toRingHom (Ψ q.fst) = 0
     rw [hΨ]
-    change (MvPolynomial.aeval (R := sys.R j) (id : sys.S j → sys.S j)) _ = 0
+    change (MvPolynomial.aeval (R := sys.R j) (_root_.id : sys.S j → sys.S j)) _ = 0
     rw [sys.aeval_transHom hj₁j q.fst, (hL'mem q hq).left, map_zero]
-  · change (MvPolynomial.aeval (R := sys.R j) (id : sys.S j → sys.S j)).toRingHom (Ψ q.snd) = 0
+  · change (MvPolynomial.aeval (R := sys.R j) (_root_.id : sys.S j → sys.S j)).toRingHom (Ψ q.snd) = 0
     rw [hΨ]
-    change (MvPolynomial.aeval (R := sys.R j) (id : sys.S j → sys.S j)) _ = 0
+    change (MvPolynomial.aeval (R := sys.R j) (_root_.id : sys.S j → sys.S j)) _ = 0
     rw [sys.aeval_transHom hj₁j q.snd, (hL'mem q hq).right, map_zero]
 
 /-- **Kernel-colimit exactness in degree 1.** If a stage-`i` class `y : I_i/I_i²` maps to
@@ -1333,7 +1334,7 @@ theorem comparisonCotangent_surjective [IsDirected Λ (· ≤ ·)] [Nonempty Λ]
   intro ξ
   obtain ⟨x, rfl⟩ := Extension.Cotangent.mk_surjective ξ
   -- `x.property : x ∈ ker`, i.e. `aeval id x.val = 0`.
-  have hxval : (MvPolynomial.aeval (R := sys.Rinf) (id : sys.Sinf → sys.Sinf)) x.val = 0 :=
+  have hxval : (MvPolynomial.aeval (R := sys.Rinf) (_root_.id : sys.Sinf → sys.Sinf)) x.val = 0 :=
     x.property
   -- Descend the polynomial `x.val` to a finite stage `m`, landing in the stage kernel.
   obtain ⟨m, _, ã, hãk, hãΦ⟩ := sys.descend_one (Classical.arbitrary Λ) x.val hxval
@@ -1695,3 +1696,4 @@ theorem isIso_colim_NL [IsDirected Λ (· ≤ ·)] [Nonempty Λ] :
 end Colimit
 
 end RingMapSystemUnbundled
+end Stacks

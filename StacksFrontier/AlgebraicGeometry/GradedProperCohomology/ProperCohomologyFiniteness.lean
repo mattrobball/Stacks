@@ -60,7 +60,7 @@ theorem tag02O6 : Tag02O6.{u} := by
   have _hG := hG
   have _hN : _root_.AlgebraicGeometry.IsLocallyNoetherian (Spec (.of R)) :=
     _root_.AlgebraicGeometry.isLocallyNoetherian_Spec.mpr hR
-  have _hfin := _root_.AlgebraicGeometry.ProperCoherenceWitness.moduleFinite_cohomology g G i
+  have _hfin := ProperCoherenceWitness.moduleFinite_cohomology g G i
   -- The `R`-action is the `Γ(Spec R, ⊤)`-action read through `Γ(Spec R, ⊤) ≅ R`.
   have key : ∀ a : Γ(Spec (.of R), ⊤),
       specAlgebraRingHom R g ((Scheme.ΓSpecIso (.of R)).hom a) = g.appTop.hom a :=
@@ -104,16 +104,16 @@ Given the base change, the content is that [Stacks, Tag 02O6] applies to `f'` wi
 `F'` is coherent, so `H^p(X', F')` is a finite `B`-module and `cmp` carries that finiteness back
 to `⨁ₙ H^p(X, Fₙ)`. -/
 theorem moduleFinite_gradedCohomologySum {X : Scheme.{u}}
-    {𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
+    {𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
     (A : Type u) [CommRing A] [IsNoetherianRing A] {B : Type u} [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] [Algebra.FiniteType A B]
     (f : X ⟶ Spec (.of A)) [IsProper f]
-    (F : _root_.SheafOfModules.GradedModule 𝓑)
+    (F : SheafOfModules.GradedModule 𝓑)
     (_hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (_hft : F.IsFiniteType)
     (p : ℕ)
     {X' : Scheme.{u}} (f' : X' ⟶ Spec (.of B)) [IsProper f']
-    (F' : X'.Modules) [F'.IsCoherent]
+    (F' : X'.Modules) [(Root.SheafOfModules.IsCoherent F')]
     [Module B (gradedCohomologySum F p)]
     (cmp : gradedCohomologySum F p ≃ₗ[B]
       ↥((ModuleCat.restrictScalars (specAlgebraRingHom B f')).obj

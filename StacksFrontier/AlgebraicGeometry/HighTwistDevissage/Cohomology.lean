@@ -79,7 +79,7 @@ variable {X : Type u} [TopologicalSpace X]
 /-- In a positive degree, the degree-`p` part of a cohomology δ-functor over `U` vanishes on `F`
 exactly when `Hᵖ(U, F)` does. -/
 theorem isZero_hgroup_iff_isZero_functor_obj {U : Opens X}
-    {D : DeltaFunctor (SheafOfModules.{w} R) AddCommGrpCat}
+    {D : CategoryTheory.DeltaFunctor (SheafOfModules.{w} R) AddCommGrpCat}
     (hD : Stacks.CohomologyVanishing.IsCohomologyDeltaFunctor R U D) {p : ℕ} (hp : 0 < p)
     (F : SheafOfModules.{w} R) : IsZero ((D.functor p).obj F) ↔ IsZero (Hgroup R U p F) := by
   obtain ⟨m, rfl⟩ : ∃ m : ℕ, p = m + 1 := ⟨p - 1, by omega⟩
@@ -93,7 +93,7 @@ quotient term of a short exact sequence whose middle term is acyclic over `U` in
 and whose first term is again in `P`, then `Hᵖ(U, -)` vanishes on `P` in every positive
 degree. -/
 theorem isZero_hgroup_of_descending_devissage_of_deltaFunctor {U : Opens X}
-    {D : DeltaFunctor (SheafOfModules.{w} R) AddCommGrpCat}
+    {D : CategoryTheory.DeltaFunctor (SheafOfModules.{w} R) AddCommGrpCat}
     (hD : Stacks.CohomologyVanishing.IsCohomologyDeltaFunctor R U D)
     (P : SheafOfModules.{w} R → Prop) (e : ℕ)
     (hbound : ∀ p : ℕ, e < p → ∀ F : SheafOfModules.{w} R, P F → IsZero (Hgroup R U p F))

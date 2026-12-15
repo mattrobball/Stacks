@@ -71,17 +71,19 @@ determined by the conclusion, so the instance is produced by hand.
 * [Stacks Project, Tag 015Z](https://stacks.math.columbia.edu/tag/015Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SpacesEtale B S hS X)
     (hsep : IsSeparated B S hS U.obj.hom.hom) (p : ℕ)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
@@ -96,7 +98,7 @@ def koszulHomOfTwistHom (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) :
         (diagonalComplementSignCharacter (p + 1))).twist ⟶
       (diagonalComplementQuotientRestriction B S hS X U (p + 1) hsep).obj F) ≃+
     ((koszulComplex B S hS X U).X p ⟶ F) :=
-  ((characterTwistHomAddEquiv (diagonalComplementEtaleSource B S hS X U (p + 1) hsep)
+  ((CategoryTheory.characterTwistHomAddEquiv (diagonalComplementEtaleSource B S hS X U (p + 1) hsep)
         (diagonalComplementQuotientAut B S hS X U (p + 1) hsep)
         (diagonalComplementSignCharacter (p + 1))
         (topology B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep))
@@ -114,7 +116,7 @@ theorem koszulHomSignSectionsEquiv_koszulHomOfTwistHom
     koszulHomSignSectionsEquiv B S hS X U p hsep F
         (koszulHomOfTwistHom B S hS X U hsep p F u) =
       diagonalComplementQuotientCharacterSectionsAddEquiv B S hS X U (p + 1) hsep F
-        (characterTwistHomAddEquiv (diagonalComplementEtaleSource B S hS X U (p + 1) hsep)
+        (CategoryTheory.characterTwistHomAddEquiv (diagonalComplementEtaleSource B S hS X U (p + 1) hsep)
           (diagonalComplementQuotientAut B S hS X U (p + 1) hsep)
           (diagonalComplementSignCharacter (p + 1))
           (topology B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep))
@@ -143,7 +145,7 @@ theorem koszulHomOfTwistHom_comp
     koszulHomSignSectionsEquiv_koszulHomOfTwistHom]
   exact (congrArg
       (fun t => (diagonalComplementQuotientSectionsIso B S hS X U (p + 1) hsep F').hom t)
-      (characterTwistHomEquiv_comp (diagonalComplementEtaleSource B S hS X U (p + 1) hsep)
+      (CategoryTheory.characterTwistHomEquiv_comp (diagonalComplementEtaleSource B S hS X U (p + 1) hsep)
         (diagonalComplementQuotientAut B S hS X U (p + 1) hsep)
         (diagonalComplementSignCharacter (p + 1))
         (topology B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep)) u
@@ -174,14 +176,14 @@ abbrev diagonalComplementTwistTensorFunctor :
         AddCommGrpCat.{u + 1} ⥤
       Sheaf (topology B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep))
         AddCommGrpCat.{u + 1} :=
-  characterTwistTensorFunctor (diagonalComplementQuotientAut B S hS X U (p + 1) hsep)
+  CategoryTheory.characterTwistTensorFunctor (diagonalComplementQuotientAut B S hS X U (p + 1) hsep)
     (diagonalComplementSignCharacter (p + 1))
     (topology B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep))
 
 /-- Tensoring with `ℤ(χ_p)` is an equivalence of categories of abelian sheaves on `U_p`. -/
 instance isEquivalence_diagonalComplementTwistTensorFunctor :
     (diagonalComplementTwistTensorFunctor B S hS X U hsep p).IsEquivalence :=
-  IsTorsorObject.isEquivalence_characterTwistTensorFunctor
+  CategoryTheory.IsTorsorObject.isEquivalence_characterTwistTensorFunctor
     (diagonalComplementSignCharacter (p + 1))
     (final_isTerminal B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep))
     (isTorsorObject_diagonalComplement B S hS X U (p + 1) hsep)
@@ -189,7 +191,7 @@ instance isEquivalence_diagonalComplementTwistTensorFunctor :
 /-- Tensoring with `ℤ(χ_p)` preserves finite limits. -/
 instance preservesFiniteLimits_diagonalComplementTwistTensorFunctor :
     PreservesFiniteLimits (diagonalComplementTwistTensorFunctor B S hS X U hsep p) :=
-  IsTorsorObject.preservesFiniteLimits_characterTwistTensorFunctor
+  CategoryTheory.IsTorsorObject.preservesFiniteLimits_characterTwistTensorFunctor
     (diagonalComplementSignCharacter (p + 1))
     (final_isTerminal B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep))
     (isTorsorObject_diagonalComplement B S hS X U (p + 1) hsep)
@@ -197,7 +199,7 @@ instance preservesFiniteLimits_diagonalComplementTwistTensorFunctor :
 /-- Tensoring with `ℤ(χ_p)` preserves finite colimits. -/
 instance preservesFiniteColimits_diagonalComplementTwistTensorFunctor :
     PreservesFiniteColimits (diagonalComplementTwistTensorFunctor B S hS X U hsep p) :=
-  IsTorsorObject.preservesFiniteColimits_characterTwistTensorFunctor
+  CategoryTheory.IsTorsorObject.preservesFiniteColimits_characterTwistTensorFunctor
     (diagonalComplementSignCharacter (p + 1))
     (final_isTerminal B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep))
     (isTorsorObject_diagonalComplement B S hS X U (p + 1) hsep)
@@ -205,7 +207,7 @@ instance preservesFiniteColimits_diagonalComplementTwistTensorFunctor :
 /-- Tensoring with `ℤ(χ_p)` carries injective abelian sheaves to injective abelian sheaves. -/
 instance preservesInjectiveObjects_diagonalComplementTwistTensorFunctor :
     (diagonalComplementTwistTensorFunctor B S hS X U hsep p).PreservesInjectiveObjects :=
-  IsTorsorObject.preservesInjectiveObjects_characterTwistTensorFunctor
+  CategoryTheory.IsTorsorObject.preservesInjectiveObjects_characterTwistTensorFunctor
     (diagonalComplementSignCharacter (p + 1))
     (final_isTerminal B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep))
     (isTorsorObject_diagonalComplement B S hS X U (p + 1) hsep)
@@ -252,8 +254,8 @@ the right-hand side being the cohomology `H^q(U_p, ℱ|_{U_p} ⊗_ℤ ℤ(χ_p))
 `U_p = W_p/S_{p+1}` with coefficients twisted by the sign character. -/
 theorem nonempty_zExtKoszulSignTwistAddEquiv (q : ℕ)
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) :
-    Nonempty (zExt ((koszulComplex B S hS X U).X p) F (q : ℤ) ≃+
-      zExt (constantIntSheaf B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep))
+    Nonempty (CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X p) F (q : ℤ) ≃+
+      CategoryTheory.Abelian.zExt (constantIntSheaf B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep))
         ((diagonalComplementTwistTensorFunctor B S hS X U hsep p).obj
           ((diagonalComplementQuotientRestriction B S hS X U (p + 1) hsep).obj F))
         (q : ℤ)) := by
@@ -280,3 +282,4 @@ theorem nonempty_zExtKoszulSignTwistAddEquiv (q : ℕ)
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

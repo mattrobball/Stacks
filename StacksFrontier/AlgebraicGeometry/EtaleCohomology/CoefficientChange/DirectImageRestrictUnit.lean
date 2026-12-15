@@ -122,22 +122,22 @@ isomorphisms, and so is the fourth, the localization of a quasi-isomorphism; the
 direct image is the remaining one. -/
 theorem quasiIso_etaleAbelianDirectImage_map_of_isIso_unit
     {M N : CochainComplex (EtaleAbelianSheaves.{u, r} X) ℤ} (g : M ⟶ N)
-    (hg : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
+    (hg : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
       QuasiIso g)
-    (hM : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
-      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
+    (hM : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
+      haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
       IsIso ((etaleAbelianDerivedDirectImageUnit.{u, r} f).app
       ((HomotopyCategory.quotient (EtaleAbelianSheaves.{u, r} X) (ComplexShape.up ℤ)).obj M)))
-    (hN : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
-      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
+    (hN : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
+      haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
       IsIso ((etaleAbelianDerivedDirectImageUnit.{u, r} f).app
       ((HomotopyCategory.quotient (EtaleAbelianSheaves.{u, r} X) (ComplexShape.up ℤ)).obj N))) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
     QuasiIso (((etaleAbelianDirectImage.{u, r} f).mapHomologicalComplex
       (ComplexShape.up ℤ)).map g) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
   by
   have := hg
   have := hM
@@ -182,8 +182,8 @@ theorem isIso_etaleModuleDerivedDirectImageUnboundedUnit_app_restrictScalars
     IsIso ((etaleModuleDerivedDirectImageUnboundedUnit.{u, r} Λ₁ f).app
       (((etaleModuleRestrictScalarsUniv.{u, r} φ X).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I)) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
   by
   have := hI
   obtain ⟨NR⟩ := Stacks.Injectives.FunctorialEnlargement.exists_functorial_quasiIso_isKInjective

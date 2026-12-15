@@ -92,6 +92,7 @@ where the results below are used, in two further steps:
 * [Stacks Project, Tag 0BL7](https://stacks.math.columbia.edu/tag/0BL7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits IsLocalRing
@@ -99,6 +100,7 @@ open CategoryTheory CategoryTheory.Limits IsLocalRing
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Separable closedness transfers along a ring equivalence of fields. -/
 private theorem isSepClosed_of_ringEquiv
@@ -165,47 +167,47 @@ of `Spec R`. -/
 @[ega "IV 18.8.1" "(a)⇒(b)", sga "3 VIIB 2.5" "special case"]
 theorem exists_iso_pi_of_henselian_of_isSepClosed
     (R : Type u) [CommRing R] [HenselianLocalRing R] [IsSepClosed (ResidueField R)]
-    (Y : FiniteEtaleOver (Spec (.of R))) :
-    ∃ n : ℕ, ∃ e : Y.left ≅ Spec (.of (ULift.{u} (Fin n) → R)),
-      e.hom ≫ Spec.map (CommRingCat.ofHom
+    (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of R))) :
+    ∃ n : ℕ, ∃ e : Y.left ≅ AlgebraicGeometry.Spec (.of (ULift.{u} (Fin n) → R)),
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R (ULift.{u} (Fin n) → R))) = Y.hom := by
-  let : IsFinite Y.hom := Y.prop.1
-  let : IsAffine ((Functor.fromPUnit (Spec (CommRingCat.of R))).obj Y.right) := by
-    change IsAffine (Spec (CommRingCat.of R))
+  let : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
+  let : AlgebraicGeometry.IsAffine ((Functor.fromPUnit (AlgebraicGeometry.Spec (CommRingCat.of R))).obj Y.right) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of R))
     infer_instance
-  let : IsAffine Y.left := isAffine_of_isAffineHom Y.hom
-  let : Etale Y.hom := Y.prop.2
+  let : AlgebraicGeometry.IsAffine Y.left := AlgebraicGeometry.isAffine_of_isAffineHom Y.hom
+  let : AlgebraicGeometry.Etale Y.hom := Y.prop.2
   let φ : CommRingCat.of R ⟶ CommRingCat.of Γ(Y.left, ⊤) :=
-    Spec.preimage (Y.left.isoSpec.inv ≫ Y.hom)
+    AlgebraicGeometry.Spec.preimage (Y.left.isoSpec.inv ≫ Y.hom)
   let : Algebra R Γ(Y.left, ⊤) := φ.hom.toAlgebra
   have hfin : Module.Finite R Γ(Y.left, ⊤) := by
     rw [← RingHom.finite_algebraMap]
-    apply (IsFinite.SpecMap_iff φ).mp
-    rw [Spec.map_preimage]
+    apply (AlgebraicGeometry.IsFinite.SpecMap_iff φ).mp
+    rw [AlgebraicGeometry.Spec.map_preimage]
     infer_instance
   have heta : Algebra.Etale R Γ(Y.left, ⊤) := by
     rw [← RingHom.etale_algebraMap]
-    apply (HasRingHomProperty.Spec_iff (P := @Etale)).mp
-    rw [Spec.map_preimage]
+    apply (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mp
+    rw [AlgebraicGeometry.Spec.map_preimage]
     infer_instance
   obtain ⟨n, ⟨e₀⟩⟩ := exists_algEquiv_pi_of_henselian_of_isSepClosed R Γ(Y.left, ⊤)
   let e := e₀.trans (AlgEquiv.piCongrLeft' R (fun _ : Fin n => R) Equiv.ulift.symm)
   let i : CommRingCat.of Γ(Y.left, ⊤) ≅
       CommRingCat.of (ULift.{u} (Fin n) → R) :=
     e.toRingEquiv.toCommRingCatIso
-  let f := Spec.map i.hom
+  let f := AlgebraicGeometry.Spec.map i.hom
   let ξ := Y.left.isoSpec ≪≫ (asIso f).symm
   refine ⟨n, ξ, ?_⟩
   apply (cancel_epi Y.left.isoSpec.inv).mp
   dsimp [ξ]
   simp only [← Category.assoc, Iso.inv_hom_id, Category.id_comp]
-  have hf : inv f = Spec.map i.inv := by
+  have hf : inv f = AlgebraicGeometry.Spec.map i.inv := by
     apply IsIso.inv_eq_of_hom_inv_id
-    change Spec.map i.hom ≫ Spec.map i.inv = 𝟙 _
-    rw [← Spec.map_comp]
+    change AlgebraicGeometry.Spec.map i.hom ≫ AlgebraicGeometry.Spec.map i.inv = 𝟙 _
+    rw [← AlgebraicGeometry.Spec.map_comp]
     simp
-  rw [hf, ← Spec.map_comp, ← Spec.map_preimage (Y.left.isoSpec.inv ≫ Y.hom)]
-  refine Spec.map_inj.mpr (CommRingCat.hom_ext ?_)
+  rw [hf, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_preimage (Y.left.isoSpec.inv ≫ Y.hom)]
+  refine AlgebraicGeometry.Spec.map_inj.mpr (CommRingCat.hom_ext ?_)
   ext r
   change e.symm ((algebraMap R (ULift.{u} (Fin n) → R)) r) =
     (algebraMap R Γ(Y.left, ⊤)) r
@@ -216,50 +218,50 @@ index of the summand is constant on the source because the index map is continuo
 discrete space, and the image then lies in the range of one open immersion. -/
 theorem exists_factor_sigma_of_connectedSpace
     {ι : Type u} [TopologicalSpace ι] [DiscreteTopology ι] [Small.{u} ι]
-    (g : ι → Scheme.{u}) (X : Scheme.{u}) [ConnectedSpace X]
+    (g : ι → AlgebraicGeometry.Scheme.{u}) (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (f : X ⟶ ∐ g) :
     ∃ i, ∃ t : X ⟶ g i, t ≫ CategoryTheory.Limits.Sigma.ι g i = f := by
-  let q : X → ι := fun x => ((sigmaMk g).symm (f x)).1
+  let q : X → ι := fun x => ((AlgebraicGeometry.sigmaMk g).symm (f x)).1
   have hq : Continuous q := (continuous_sigma fun _ => continuous_const).comp
-    ((sigmaMk g).symm.continuous.comp f.continuous)
+    ((AlgebraicGeometry.sigmaMk g).symm.continuous.comp f.continuous)
   obtain ⟨x⟩ := (inferInstance : Nonempty X)
   let i := q x
   have hrange : Set.range f ⊆ Set.range (CategoryTheory.Limits.Sigma.ι g i) := by
     rintro y ⟨z, rfl⟩
-    rcases h : (sigmaMk g).symm (f z) with ⟨j, w⟩
+    rcases h : (AlgebraicGeometry.sigmaMk g).symm (f z) with ⟨j, w⟩
     have hj : j = i := by
       have hqz : q z = j := by simp [q, h]
       exact hqz.symm.trans (hq.isConst_of_preconnectedSpace z x)
-    have hzw : (sigmaMk g) ⟨j, w⟩ = f z := by
-      simpa [h] using (sigmaMk g).apply_symm_apply (f z)
+    have hzw : (AlgebraicGeometry.sigmaMk g) ⟨j, w⟩ = f z := by
+      simpa [h] using (AlgebraicGeometry.sigmaMk g).apply_symm_apply (f z)
     subst j
     refine ⟨w, ?_⟩
-    simpa [sigmaMk_mk] using hzw
-  exact ⟨i, IsOpenImmersion.lift _ f hrange, IsOpenImmersion.lift_fac _ f hrange⟩
+    simpa [AlgebraicGeometry.sigmaMk_mk] using hzw
+  exact ⟨i, AlgebraicGeometry.IsOpenImmersion.lift _ f hrange, AlgebraicGeometry.IsOpenImmersion.lift_fac _ f hrange⟩
 
 /-- A section of a split finite cover over a connected scheme is the restriction of one of the
 `n` canonical sections over the base. -/
 theorem exists_section_of_split
     (R : Type u) [CommRing R] (n : ℕ)
-    (U : Scheme.{u}) [ConnectedSpace U]
-    (j : U ⟶ Spec (.of R))
-    (s : U ⟶ Spec (.of (ULift.{u} (Fin n) → R)))
-    (hs : s ≫ Spec.map (CommRingCat.ofHom
+    (U : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace U]
+    (j : U ⟶ AlgebraicGeometry.Spec (.of R))
+    (s : U ⟶ AlgebraicGeometry.Spec (.of (ULift.{u} (Fin n) → R)))
+    (hs : s ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap R (ULift.{u} (Fin n) → R))) = j) :
-    ∃ t : Spec (.of R) ⟶ Spec (.of (ULift.{u} (Fin n) → R)),
-      t ≫ Spec.map (CommRingCat.ofHom
+    ∃ t : AlgebraicGeometry.Spec (.of R) ⟶ AlgebraicGeometry.Spec (.of (ULift.{u} (Fin n) → R)),
+      t ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R (ULift.{u} (Fin n) → R))) = 𝟙 _ ∧
       j ≫ t = s := by
   classical
   let I := ULift.{u} (Fin n)
-  let g : I → Scheme.{u} := fun _ => Spec (.of R)
-  let c := sigmaSpec (fun _ : I => CommRingCat.of R)
+  let g : I → AlgebraicGeometry.Scheme.{u} := fun _ => AlgebraicGeometry.Spec (.of R)
+  let c := AlgebraicGeometry.sigmaSpec (fun _ : I => CommRingCat.of R)
   obtain ⟨i, w, hw⟩ := exists_factor_sigma_of_connectedSpace g U (s ≫ inv c)
-  let t : Spec (.of R) ⟶ Spec (.of (I → R)) :=
+  let t : AlgebraicGeometry.Spec (.of R) ⟶ AlgebraicGeometry.Spec (.of (I → R)) :=
     CategoryTheory.Limits.Sigma.ι g i ≫ c
-  have ht : t ≫ Spec.map (CommRingCat.ofHom (algebraMap R (I → R))) = 𝟙 _ := by
+  have ht : t ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (I → R))) = 𝟙 _ := by
     dsimp [t, c]
-    rw [ι_sigmaSpec, ← Spec.map_comp]
+    rw [AlgebraicGeometry.ι_sigmaSpec, ← AlgebraicGeometry.Spec.map_comp]
     have hring : CommRingCat.ofHom (algebraMap R (I → R)) ≫
         CommRingCat.ofHom (Pi.evalRingHom (fun _ : I => R) i) = 𝟙 _ := by
       apply CommRingCat.hom_ext
@@ -292,13 +294,13 @@ The cover is a disjoint union of `n` copies of `Spec R`
   sga "7 XV 1.1.2" "special case"]
 theorem exists_section_of_henselian_of_isSepClosed
     (R : Type u) [CommRing R] [HenselianLocalRing R] [IsSepClosed (ResidueField R)]
-    (Y : FiniteEtaleOver (Spec (.of R)))
-    (U : Scheme.{u}) [ConnectedSpace U]
-    (j : U ⟶ Spec (.of R)) (s : U ⟶ Y.left)
+    (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of R)))
+    (U : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace U]
+    (j : U ⟶ AlgebraicGeometry.Spec (.of R)) (s : U ⟶ Y.left)
     (hs : s ≫ Y.hom = j) :
-    ∃ t : Spec (.of R) ⟶ Y.left, t ≫ Y.hom = 𝟙 _ ∧ j ≫ t = s := by
+    ∃ t : AlgebraicGeometry.Spec (.of R) ⟶ Y.left, t ≫ Y.hom = 𝟙 _ ∧ j ≫ t = s := by
   obtain ⟨n, e, he⟩ := exists_iso_pi_of_henselian_of_isSepClosed R Y
-  let p := Spec.map (CommRingCat.ofHom
+  let p := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (algebraMap R (ULift.{u} (Fin n) → R)))
   have hsp : (s ≫ e.hom) ≫ p = j := by
     rw [Category.assoc, he, hs]
@@ -313,3 +315,4 @@ theorem exists_section_of_henselian_of_isSepClosed
 end AlgebraicGeometry
 
 end
+end Stacks

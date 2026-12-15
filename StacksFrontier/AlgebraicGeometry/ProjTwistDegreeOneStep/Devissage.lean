@@ -61,12 +61,12 @@ namespace Stacks.AlgebraicGeometry.ProjTwistDegreeOneStep
 
 section ThresholdForm
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus
 open Stacks.AlgebraicGeometry.ProjStalkGlobalSections (degreeZeroToGlobalSections)
 open Stacks.AlgebraicGeometry.ProjTwistedSections
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] ProjectiveSpectrum.isPrime
 
@@ -81,12 +81,12 @@ finite sum `∑ aⱼ · tⱼ` with `aⱼ ∈ 𝒮 1` and `tⱼ` a global section
 theorem exists_sum_homogeneousScalar_twistingSheaf_of_le (b₀ : ℤ)
     (hgen : Algebra.adjoin (𝒮 0) (𝒮 1 : Set S) = ⊤)
     (hsurj : ∀ b : ℤ, b₀ ≤ b →
-      Function.Surjective (degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 b)))
+      Function.Surjective (degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b)))
     (e d : ℤ) (hed : 0 ≤ e + d) (hb : b₀ ≤ e + ((1 : ℤ) + d))
-    (s : twistedSectionsComponent 𝒮 (twistingSheaf 𝒮 e) ((1 : ℤ) + d)) :
+    (s : twistedSectionsComponent 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) ((1 : ℤ) + d)) :
     ∃ (r : ℕ) (a : Fin r → 𝒮 1)
-      (t : Fin r → twistedSectionsComponent 𝒮 (twistingSheaf 𝒮 e) d),
-      s = ∑ j, homogeneousScalarTwistedSections 𝒮 (twistingSheaf 𝒮 e) 1 d (a j) (t j) := by
+      (t : Fin r → twistedSectionsComponent 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) d),
+      s = ∑ j, homogeneousScalarTwistedSections 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) 1 d (a j) (t j) := by
   classical
   have hek : ((1 : ℕ) : ℤ) + (e + d) = e + ((1 : ℤ) + d) := by push_cast; ring
   have hbij' := bijective_globalSections_twistMultiplicationMap 𝒮 hgen e ((1 : ℤ) + d)
@@ -95,39 +95,39 @@ theorem exists_sum_homogeneousScalar_twistingSheaf_of_le (b₀ : ℤ)
     (((twistMultiplicationMap 𝒮 e ((1 : ℤ) + d)).val.app (op ⊤)).hom s)
   obtain ⟨cv, hcv⟩ := c
   have hcmem : cv ∈ 𝒮 ((e + d).toNat + 1) := by
-    have h2 : cv ∈ integerGrading (S := S) 𝒮 (0 + (e + ((1 : ℤ) + d))) := hcv
+    have h2 : cv ∈ ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮 (0 + (e + ((1 : ℤ) + d))) := hcv
     rw [show (0 : ℤ) + (e + ((1 : ℤ) + d)) = (((e + d).toNat + 1 : ℕ) : ℤ) by
-      push_cast; omega, integerGrading_natCast] at h2
+      push_cast; omega, ProjectiveSpectrum.Proj.integerGrading_natCast] at h2
     exact h2
-  obtain ⟨r, a, b, hsum⟩ := exists_sum_degreeOne_mul 𝒮 hgen ((e + d).toNat) hcmem
-  have hbmem : ∀ j, (b j : S) ∈ twistGrading (S := S) 𝒮 (e + d) 0 := by
+  obtain ⟨r, a, b, hsum⟩ := ProjectiveSpectrum.Proj.exists_sum_degreeOne_mul 𝒮 hgen ((e + d).toNat) hcmem
+  have hbmem : ∀ j, (b j : S) ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + d) 0 := by
     intro j
-    change (b j : S) ∈ integerGrading (S := S) 𝒮 (0 + (e + d))
-    rw [show (0 : ℤ) + (e + d) = (((e + d).toNat : ℕ) : ℤ) by omega, integerGrading_natCast]
+    change (b j : S) ∈ ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮 (0 + (e + d))
+    rw [show (0 : ℤ) + (e + d) = (((e + d).toNat : ℕ) : ℤ) by omega, ProjectiveSpectrum.Proj.integerGrading_natCast]
     exact (b j).property
   choose t ht using fun j : Fin r => hbij.surjective
-    (degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 (e + d)) ⟨(b j : S), hbmem j⟩)
-  have hnat : ∀ (j : Fin r) (z : twistedSectionsComponent 𝒮 (twistingSheaf 𝒮 e) d),
+    (degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + d)) ⟨(b j : S), hbmem j⟩)
+  have hnat : ∀ (j : Fin r) (z : twistedSectionsComponent 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) d),
       ((twistMultiplicationMap 𝒮 e ((1 : ℤ) + d)).val.app (op ⊤)).hom
-          (homogeneousScalarTwistedSections 𝒮 (twistingSheaf 𝒮 e) 1 d (a j) z) =
+          (homogeneousScalarTwistedSections 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) 1 d (a j) z) =
         ((twistScalarSheafMap 𝒮 1 (e + d) (e + ((1 : ℤ) + d)) hek (a j)).val.app
           (op ⊤)).hom (((twistMultiplicationMap 𝒮 e d).val.app (op ⊤)).hom z) := by
     intro j z
     exact congrArg
-      (fun F : twistSheafOfModules 𝒮 (twistingSheaf 𝒮 e) d ⟶
-          twistingSheaf 𝒮 (e + ((1 : ℤ) + d)) => (F.val.app (op ⊤)).hom z)
+      (fun F : ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) d ⟶
+          ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (e + ((1 : ℤ) + d)) => (F.val.app (op ⊤)).hom z)
       (mul_comp_twistMultiplicationMap 𝒮 e 1 d ((1 : ℤ) + d) rfl hek (a j))
   have hmul : ∀ j : Fin r,
       ((twistScalarSheafMap 𝒮 1 (e + d) (e + ((1 : ℤ) + d)) hek (a j)).val.app (op ⊤)).hom
-          (degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 (e + d))
+          (degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + d))
             ⟨(b j : S), hbmem j⟩) =
-        degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d)))
+        degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d)))
           ⟨(a j : S) * (b j : S), by
             exact homogeneousMul_mem_twistGrading 𝒮 1 (e + d) (e + ((1 : ℤ) + d)) hek (a j) 0
               (b j : S) (hbmem j)⟩ := by
     intro j
     exact ProjStalkGlobalSections.degreeZeroToGlobalSections_naturality 𝒮
-      (twistGrading (S := S) 𝒮 (e + d)) (twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d)))
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + d)) (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d)))
       (LinearMap.mul S S (a j : S))
       (homogeneousMul_mem_twistGrading 𝒮 1 (e + d) (e + ((1 : ℤ) + d)) hek (a j))
       ⟨(b j : S), hbmem j⟩
@@ -135,20 +135,20 @@ theorem exists_sum_homogeneousScalar_twistingSheaf_of_le (b₀ : ℤ)
   refine Eq.trans ?_ (map_sum
     ((twistMultiplicationMap 𝒮 e ((1 : ℤ) + d)).val.app (op ⊤)).hom
     (fun j : Fin r =>
-      homogeneousScalarTwistedSections 𝒮 (twistingSheaf 𝒮 e) 1 d (a j) (t j))
+      homogeneousScalarTwistedSections 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) 1 d (a j) (t j))
     Finset.univ).symm
   refine Eq.trans ?_ (Finset.sum_congr rfl fun j _ =>
     ((hnat j (t j)).trans ((congrArg
       (fun z => ((twistScalarSheafMap 𝒮 1 (e + d) (e + ((1 : ℤ) + d)) hek
         (a j)).val.app (op ⊤)).hom z) (ht j)).trans (hmul j))).symm)
   refine Eq.trans (congrArg
-    (degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d)))) ?_)
+    (degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d)))) ?_)
     (map_sum (degreeZeroToGlobalSections 𝒮
-      (twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d))))
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d))))
       (fun j : Fin r => (⟨(a j : S) * (b j : S),
         homogeneousMul_mem_twistGrading 𝒮 1 (e + d) (e + ((1 : ℤ) + d)) hek (a j) 0
           (b j : S) (hbmem j)⟩ :
-        twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d)) 0)) Finset.univ)
+        ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d)) 0)) Finset.univ)
   exact Subtype.ext (hsum.trans (by simp))
 
 end ThresholdForm
@@ -169,10 +169,10 @@ sequence of sections then has nothing to obstruct the lift. -/
 theorem surjective_twistedSectionsAddHom_of_isZero_firstCohomology
     (hgen : Algebra.adjoin (𝒮 0) (𝒮 1 : Set S) = ⊤)
     {F G : SheafOfModules.{u} (projRingSheaf 𝒮)} (φ : G ⟶ F) [Epi φ] (d : ℤ)
-    (hz : IsZero (Hgroup (projRingSheaf 𝒮) ⊤ 1 (twistSheafOfModules 𝒮 (kernel φ) d))) :
+    (hz : IsZero (Hgroup (projRingSheaf 𝒮) ⊤ 1 (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 (kernel φ) d))) :
     Function.Surjective (twistedSectionsAddHom 𝒮 φ d) := by
   have hse : (ShortComplex.mk (kernel.ι φ) φ (kernel.condition φ)).ShortExact :=
-    ShortComplex.shortExact_mk_kernel_ι φ
+    CategoryTheory.ShortComplex.shortExact_mk_kernel_ι φ
   have hgen' : Algebra.adjoin (𝒮 0) (Set.range fun f : 𝒮 1 => (f : S)) = ⊤ := by
     rw [Stacks.AlgebraicGeometry.ProjTwistMono.range_coe_degree_one 𝒮]
     exact hgen
@@ -183,7 +183,7 @@ theorem surjective_twistedSectionsAddHom_of_isZero_firstCohomology
         (op (⊤ : Opens (ProjectiveSpectrum.top 𝒮)))).rightDerived 1).obj
         ((ShortComplex.mk (kernel.ι φ) φ (kernel.condition φ)).map (twistFunctor 𝒮 d)).X₁) :=
     (Stacks.Cohomology.CechAcyclic.isZero_rightDerived_evaluation_iff_isZero_Hgroup
-      (projRingSheaf 𝒮) ⊤ 1 (twistSheafOfModules 𝒮 (kernel φ) d)).mpr hz
+      (projRingSheaf 𝒮) ⊤ 1 (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 (kernel φ) d)).mpr hz
   have hepi := Stacks.Cohomology.epi_map_of_isZero_rightDerived_one
     (_root_.SheafOfModules.evaluation.{u} (projRingSheaf 𝒮)
       (op (⊤ : Opens (ProjectiveSpectrum.top 𝒮)))) hseT hzero
@@ -199,14 +199,14 @@ generated by the degree-one combinations of global sections of `𝒪(e)(d)`. -/
 theorem mem_degreeOneSections_twistingSheaf (b₀ : ℤ)
     (hgen : Algebra.adjoin (𝒮 0) (𝒮 1 : Set S) = ⊤)
     (hsurj : ∀ b : ℤ, b₀ ≤ b →
-      Function.Surjective (degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 b)))
+      Function.Surjective (degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b)))
     (e d : ℤ) (hed : 0 ≤ e + d) (hb : b₀ ≤ e + ((1 : ℤ) + d))
-    (s : twistedSectionsComponent 𝒮 (twistingSheaf 𝒮 e) ((1 : ℤ) + d)) :
-    s ∈ degreeOneSections 𝒮 (twistingSheaf 𝒮 e) d := by
+    (s : twistedSectionsComponent 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) ((1 : ℤ) + d)) :
+    s ∈ degreeOneSections 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) d := by
   obtain ⟨r, a, t, hs⟩ :=
     exists_sum_homogeneousScalar_twistingSheaf_of_le 𝒮 b₀ hgen hsurj e d hed hb s
   rw [hs]
-  exact mem_degreeOneSections_of_sum 𝒮 (twistingSheaf 𝒮 e) d a t
+  exact mem_degreeOneSections_of_sum 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) d a t
 
 omit [HasDerivedCategory (SheafOfModules.{u} (projRingSheaf 𝒮))]
   [HasDerivedCategory AddCommGrpCat.{u}] in
@@ -220,22 +220,22 @@ generation of each `𝒪(dⱼ)` above `-dⱼ`, and additivity over the finite di
 theorem exists_forall_mem_degreeOneSections_of_hasTwistQuotients (b₀ : ℤ)
     (hgen : Algebra.adjoin (𝒮 0) (𝒮 1 : Set S) = ⊤)
     (hsurj : ∀ b : ℤ, b₀ ≤ b →
-      Function.Surjective (degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 b)))
-    (htw : ∀ n : ℤ, _root_.SheafOfModules.IsCoherent (twistingSheaf 𝒮 n))
+      Function.Surjective (degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b)))
+    (htw : ∀ n : ℤ, Root.SheafOfModules.IsCoherent (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n))
     (hquot : HasTwistQuotients 𝒮)
-    (hvan : ∀ G : SheafOfModules.{u} (projRingSheaf 𝒮), _root_.SheafOfModules.IsCoherent G →
+    (hvan : ∀ G : SheafOfModules.{u} (projRingSheaf 𝒮), Root.SheafOfModules.IsCoherent G →
       ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
-        IsZero (Hgroup (projRingSheaf 𝒮) ⊤ 1 (twistSheafOfModules 𝒮 G d)))
-    (F : SheafOfModules.{u} (projRingSheaf 𝒮)) (hF : _root_.SheafOfModules.IsCoherent F) :
+        IsZero (Hgroup (projRingSheaf 𝒮) ⊤ 1 (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 G d)))
+    (F : SheafOfModules.{u} (projRingSheaf 𝒮)) (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ B : ℤ, ∀ d : ℤ, B ≤ d →
       ∀ s : twistedSectionsComponent 𝒮 F ((1 : ℤ) + d), s ∈ degreeOneSections 𝒮 F d := by
   classical
   obtain ⟨r, dj, b, hb, φ, hφ⟩ := hquot F hF
   have : Epi φ := hφ
-  have hpt : _root_.SheafOfModules.IsCoherent b.pt :=
+  have hpt : Root.SheafOfModules.IsCoherent b.pt :=
     isCoherent_of_isBilimit 𝒮 hb fun j => htw (dj j)
-  have hFc : _root_.SheafOfModules.IsCoherent F := hF
-  have hker : _root_.SheafOfModules.IsCoherent (kernel φ) :=
+  have hFc : Root.SheafOfModules.IsCoherent F := hF
+  have hker : Root.SheafOfModules.IsCoherent (kernel φ) :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_kernel φ
   obtain ⟨d₀, hd₀⟩ := hvan (kernel φ) hker
   refine ⟨max d₀ (max b₀ 0 + ∑ j : Fin r, max (-(dj j)) 0), fun d hd s => ?_⟩

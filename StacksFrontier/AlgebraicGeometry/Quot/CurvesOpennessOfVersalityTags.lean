@@ -27,10 +27,10 @@ the base change of [Stacks, Remark 0D54].
 
 add_to_stacks 0D59 "the first assertion: the stack of curves satisfies openness of versality \
 over `Spec(ℤ)`"
-  AlgebraicGeometry.curves_openVersalityOf_specZ
+  Stacks.AlgebraicGeometry.curves_openVersalityOf_specZ
 
 add_to_stacks 0D59 "the second assertion: for a Noetherian scheme `S` of the site, the stack of \
 `S`-curves -- the base change of Remark 0D54 -- satisfies openness of versality over `S`"
-  AlgebraicGeometry.curves_openVersalityOf
+  Stacks.AlgebraicGeometry.curves_openVersalityOf
 
 end

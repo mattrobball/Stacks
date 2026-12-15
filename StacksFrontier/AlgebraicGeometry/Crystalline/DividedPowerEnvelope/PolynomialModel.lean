@@ -28,18 +28,19 @@ directly from the universal property of `A⟨x_w⟩`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 variable (A : DividedPowerRing.{u}) (W : Type u)
 
 /-- The divided power polynomial algebra `A⟨x_w : w ∈ W⟩` as a divided power ring. -/
 noncomputable abbrev polynomialModelRing : DividedPowerRing.{u} :=
-  .of (setIndexedDividedPowerPolynomialAlgebra A W) (dividedPowerPolynomialIdeal A.ideal W)
-    (setIndexedDividedPowerPolynomialDividedPowers A W)
+  .of (DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) (DividedPowers.dividedPowerPolynomialIdeal A.ideal W)
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers A W)
 
 variable {W} {Q : Type u} [CommRing Q] [Algebra A Q] (x : W → Q)
 
@@ -55,13 +56,13 @@ variable (hx : Function.Bijective (MvPolynomial.aeval x : MvPolynomial W A →�
 
 /-- The map from `Q`, identified with the polynomial algebra on `x`, to the divided power
 polynomial algebra sending `x_w` to the variable `x_w`. -/
-noncomputable def polynomialModelMap : Q →ₐ[A] setIndexedDividedPowerPolynomialAlgebra A W :=
-  (MvPolynomial.aeval (dividedPowerPolynomialVariable A)).comp
+noncomputable def polynomialModelMap : Q →ₐ[A] DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W :=
+  (MvPolynomial.aeval (DividedPowers.dividedPowerPolynomialVariable A)).comp
     (AlgEquiv.ofBijective _ hx).symm.toAlgHom
 
 /-- The map `Q → A⟨x_w⟩` sends `x_w` to the divided power variable `x_w`. -/
 theorem polynomialModelMap_apply_x (w : W) :
-    polynomialModelMap A x hx (x w) = dividedPowerPolynomialVariable A w := by
+    polynomialModelMap A x hx (x w) = DividedPowers.dividedPowerPolynomialVariable A w := by
   have : (AlgEquiv.ofBijective _ hx).symm (x w) = MvPolynomial.X w := by
     rw [AlgEquiv.symm_apply_eq]
     simp
@@ -70,7 +71,7 @@ theorem polynomialModelMap_apply_x (w : W) :
 /-- The map `Q → A⟨x_w⟩` evaluates a polynomial in the `x_w` at the divided power variables. -/
 theorem polynomialModelMap_aeval (p : MvPolynomial W A) :
     polynomialModelMap A x hx (MvPolynomial.aeval x p) =
-      MvPolynomial.aeval (dividedPowerPolynomialVariable A) p := by
+      MvPolynomial.aeval (DividedPowers.dividedPowerPolynomialVariable A) p := by
   have : (AlgEquiv.ofBijective _ hx).symm (MvPolynomial.aeval x p) = p := by
     rw [AlgEquiv.symm_apply_eq]
     rfl
@@ -79,20 +80,20 @@ theorem polynomialModelMap_aeval (p : MvPolynomial W A) :
 /-- The map `Q → A⟨x_w⟩` carries `I Q + (x_w)` into the divided power ideal of `A⟨x_w⟩`. -/
 theorem map_polynomialModelIdeal_le :
     (polynomialModelIdeal A x).map (polynomialModelMap A x hx).toRingHom ≤
-      dividedPowerPolynomialIdeal A.ideal W := by
+      DividedPowers.dividedPowerPolynomialIdeal A.ideal W := by
   rw [polynomialModelIdeal, Ideal.map_sup, Ideal.map_map]
   apply sup_le
   · apply Ideal.map_le_iff_le_comap.mpr
     intro a ha
-    change polynomialModelMap A x hx (algebraMap A Q a) ∈ dividedPowerPolynomialIdeal A.ideal W
+    change polynomialModelMap A x hx (algebraMap A Q a) ∈ DividedPowers.dividedPowerPolynomialIdeal A.ideal W
     rw [AlgHom.commutes]
     exact Ideal.mem_sup_left (Ideal.mem_map_of_mem _ ha)
   · rw [Ideal.map_span]
     apply Ideal.span_le.mpr
     rintro _ ⟨_, ⟨w, rfl⟩, rfl⟩
-    change polynomialModelMap A x hx (x w) ∈ dividedPowerPolynomialIdeal A.ideal W
+    change polynomialModelMap A x hx (x w) ∈ DividedPowers.dividedPowerPolynomialIdeal A.ideal W
     rw [polynomialModelMap_apply_x]
-    exact variable_mem_polynomialIdeal A w
+    exact DividedPowers.variable_mem_polynomialIdeal A w
 
 /-- **The divided power envelope of `I Q + (x_w)` in the polynomial algebra `Q = A[x_w]` is the
 divided power polynomial algebra `A⟨x_w⟩`.** -/
@@ -100,7 +101,7 @@ noncomputable def polynomialModelEnvelope :
     DividedPowerEnvelope A (algebraMap A Q) (polynomialModelIdeal A x)
       (le_polynomialModelIdeal A x) where
   object := polynomialModelRing A W
-  structureMap := setIndexedDividedPowerPolynomialCoefficientDPMorphism A W
+  structureMap := DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism A W
   algebraMap := IdealPair.Hom.ofRingHom (polynomialModelMap A x hx).toRingHom
     (map_polynomialModelIdeal_le A x hx)
   algebraMap_comp := by
@@ -116,31 +117,31 @@ noncomputable def polynomialModelEnvelope :
           rw [AlgHom.commutes]
           exact congrArg (fun r => r.toRingHom z) q.property⟩
       invFun := fun g => by
-        refine ⟨Classical.choose (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
+        refine ⟨Classical.choose (DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
           A W C a (fun w => ⟨g.val.toRingHom (x w), g.val.ideal_comp (Ideal.mem_map_of_mem _
             (Ideal.mem_sup_right (Ideal.subset_span ⟨w, rfl⟩)))⟩)).exists, ?_⟩
         exact (Classical.choose_spec
-          (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial A W C a _).exists).1
+          (DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial A W C a _).exists).1
       left_inv := fun q => by
         apply Subtype.ext
-        have hu := existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial A W C a
+        have hu := DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial A W C a
           (fun w => ⟨q.val.toRingHom (polynomialModelMap A x hx (x w)),
             (IdealPair.Hom.comp (IdealPair.Hom.ofDPMorphism q.val)
               (IdealPair.Hom.ofRingHom (polynomialModelMap A x hx).toRingHom
                 (map_polynomialModelIdeal_le A x hx))).ideal_comp (Ideal.mem_map_of_mem _
               (Ideal.mem_sup_right (Ideal.subset_span ⟨w, rfl⟩)))⟩)
         refine hu.unique (Classical.choose_spec hu.exists) ⟨q.property, fun w => ?_⟩
-        change q.val.toRingHom (dividedPowerPolynomialVariable A w) =
+        change q.val.toRingHom (DividedPowers.dividedPowerPolynomialVariable A w) =
           q.val.toRingHom (polynomialModelMap A x hx (x w))
         rw [polynomialModelMap_apply_x]
       right_inv := fun g => by
         apply Subtype.ext
         apply IdealPair.Hom.ext_toRingHom
-        set χ := Classical.choose (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
+        set χ := Classical.choose (DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
           A W C a (fun w => ⟨g.val.toRingHom (x w), g.val.ideal_comp (Ideal.mem_map_of_mem _
             (Ideal.mem_sup_right (Ideal.subset_span ⟨w, rfl⟩)))⟩)).exists with hχ
         have hspec := Classical.choose_spec
-          (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial A W C a
+          (DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial A W C a
             (fun w => ⟨g.val.toRingHom (x w), g.val.ideal_comp (Ideal.mem_map_of_mem _
               (Ideal.mem_sup_right (Ideal.subset_span ⟨w, rfl⟩)))⟩)).exists
         rw [← hχ] at hspec
@@ -168,8 +169,9 @@ noncomputable def polynomialModelEnvelope :
 theorem flat_structureMap_polynomialModelEnvelope :
     (polynomialModelEnvelope A x hx).structureMap.toRingHom.Flat := by
   have : Module.Free A (DividedPowerAlgebra A (W →₀ A)) :=
-    .of_basis (dividedPowerPolynomialMonomialBasis A W)
+    .of_basis (DividedPowers.dividedPowerPolynomialMonomialBasis A W)
   exact (RingHom.flat_algebraMap_iff (R := A) (S := DividedPowerAlgebra A (W →₀ A))).mpr
     inferInstance
 
 end Crystalline
+end Stacks

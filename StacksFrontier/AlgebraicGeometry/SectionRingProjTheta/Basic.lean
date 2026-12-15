@@ -165,7 +165,8 @@ gap is real; but it is one statement, not the absence of any bridge.
 
 namespace Stacks.SheafOfModules
 
-open CategoryTheory _root_.AlgebraicGeometry TopologicalSpace Opposite DirectSum Limits
+open _root_.Stacks.CategoryTheory _root_.CategoryTheory _root_.AlgebraicGeometry
+  _root_.TopologicalSpace Opposite DirectSum _root_.CategoryTheory.Limits
 open scoped _root_.TensorProduct
 
 universe u

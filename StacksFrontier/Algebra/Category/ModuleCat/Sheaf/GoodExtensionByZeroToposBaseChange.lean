@@ -97,13 +97,15 @@ condition (3) keeps its own two site universes.
 * [Stacks Project, Tag 0FSF](https://stacks.math.columbia.edu/tag/0FSF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 
 universe u v₁ u₁
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open DifferentialGradedModule Stacks
 
@@ -219,7 +221,7 @@ variable {Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify Y.J AddCommGrpCat.{u}]
   [HasSheafify Y.J (Type u)]
-  {A : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+  {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
@@ -267,3 +269,4 @@ end Good
 end SheafOfModules
 
 end
+end Stacks

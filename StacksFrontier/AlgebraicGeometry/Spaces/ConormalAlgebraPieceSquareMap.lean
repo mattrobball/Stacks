@@ -53,21 +53,23 @@ cartesian and `φ` is étale it is the isomorphism of Stacks 09RR.
 * [Stacks Project, Tag 09RR](https://stacks.math.columbia.edu/tag/09RR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type*} [Category C] {J : GrothendieckTopology C} {R : Sheaf J RingCat}
 
 /-- The transport of sections along an equality of sheaves of ideals does not change the
 underlying section of the structure sheaf. -/
-theorem eqToHom_congrArg_toSheafOfModules_val_app_coe {I K : (unit R).Submodule} (h : I = K)
+theorem eqToHom_congrArg_toSheafOfModules_val_app_coe {I K : (SheafOfModules.unit R).Submodule} (h : I = K)
     (W : Cᵒᵖ) (x : I.toSheafOfModules.val.obj W) :
-    ((eqToHom (congrArg (fun N : (unit R).Submodule ↦ N.toSheafOfModules) h)).val.app W x).val =
+    ((eqToHom (congrArg (fun N : (SheafOfModules.unit R).Submodule ↦ N.toSheafOfModules) h)).val.app W x).val =
       x.val := by
   subst h
   rfl
@@ -75,8 +77,9 @@ theorem eqToHom_congrArg_toSheafOfModules_val_app_coe {I K : (unit R).Submodule}
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U X Z ZU : AlgebraicSpaces B S hS}
     (p : ZU ⟶ Z) (iU : ZU ⟶ U) (i : Z ⟶ X) (φ : U ⟶ X)
 
@@ -95,11 +98,11 @@ def kernelIdealSheafZPowSquareFMap (hsq : iU ≫ φ = p ≫ i) (n : ℤ) :
     mem_idealSheafZPow_kernelIdealSheaf_chartDiagramPullback B S hS iU φ d n
       (kernelIdealSheafZPow_le_comp B S hS p iU i φ hsq n (op d.V) s.property)⟩
   naturality d d' k j hkj s := by
-    have hcc : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    have hcc : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS X.obj).map j)).op ≫
-          Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d'.g).op =
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
-          Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+          AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d'.g).op =
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
+          AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             ((SmallEtale.toOver B S hS U.obj).map k)).op := by
       rw [← Functor.map_comp, ← Functor.map_comp, ← op_comp, ← op_comp, ← Functor.map_comp,
         ← Functor.map_comp, hkj]
@@ -353,3 +356,4 @@ theorem isIso_conormalAlgebraPieceSquareMap (sq : IsPullback p iU i φ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

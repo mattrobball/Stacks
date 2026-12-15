@@ -150,14 +150,14 @@ instance isProper_projectiveLineProduct_fst {X S : Scheme.{u}} (f : X ⟶ S) :
 
 /-- The section `S ⟶ ℙ¹_S` determined by an integral point `e` of `ℙ¹_ℤ`. -/
 def lineConstantSection (S : Scheme.{u})
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     S ⟶ relativeProjectiveLine S :=
   pullback.lift (𝟙 S) (terminal.from S ≫ e) (by simp)
 
 /-- A constant section really is a section of `ℙ¹_S ⟶ S`. -/
 @[simp]
 theorem lineConstantSection_comp (S : Scheme.{u})
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     lineConstantSection S e ≫ (relativeProjectiveLine S ↘ S) = 𝟙 S := by
   change lineConstantSection S e ≫ pullback.fst _ _ = _
   exact pullback.lift_fst _ _ _
@@ -185,7 +185,7 @@ theorem lineInfinitySection_comp (S : Scheme.{u}) :
 /-- A constant section of `X ×_S ℙ¹_S ⟶ X` projects to `ℙ¹_S` as `f` followed by the constant
 section of `ℙ¹_S ⟶ S`. -/
 private theorem constantSection_comp_snd {X S : Scheme.{u}} (f : X ⟶ S)
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     constantSection f e ≫ pullback.snd f (relativeProjectiveLine S ↘ S) =
       f ≫ lineConstantSection S e := by
   rw [constantSection, pullback.lift_snd]
@@ -212,7 +212,7 @@ theorem infinitySection_comp_snd {X S : Scheme.{u}} (f : X ⟶ S) :
 /-- A constant section of `ℙ¹_S ⟶ S` is a closed immersion: it is a section of a separated
 morphism. -/
 instance isClosedImmersion_lineConstantSection (S : Scheme.{u})
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     IsClosedImmersion (lineConstantSection S e) := by
   have hsep : IsSeparated (relativeProjectiveLine S ↘ S) := inferInstance
   have : IsClosedImmersion (lineConstantSection S e ≫ (relativeProjectiveLine S ↘ S)) := by
@@ -224,13 +224,13 @@ instance isClosedImmersion_lineConstantSection (S : Scheme.{u})
 
 /-- The affine line `𝔸¹_S` over `S`, as the base change of the coordinate chart of `ℙ¹_ℤ`. -/
 abbrev affineLineOver (S : Scheme.{u}) : Scheme.{u} :=
-  pullback (terminal.from S) (terminal.from (Spec (.of (Polynomial (ULift.{u} ℤ)))))
+  Limits.pullback (terminal.from S) (terminal.from (Spec (.of (Polynomial (ULift.{u} ℤ)))))
 
 /-- The canonical morphism `𝔸¹_S ⟶ ℙ¹_S`, the base change of the first chart of the two-chart
 gluing of `ℙ¹_ℤ`. -/
 def affineChart (S : Scheme.{u}) : affineLineOver S ⟶ relativeProjectiveLine S :=
   pullback.lift (pullback.fst _ _)
-    (pullback.snd _ _ ≫ projectiveLineXChart (ULift.{u} ℤ)) (by simp)
+    (pullback.snd _ _ ≫ AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ)) (by simp)
 
 /-- The affine chart lies over `S`. -/
 @[simp]
@@ -244,14 +244,14 @@ theorem affineChart_comp (S : Scheme.{u}) :
 theorem isPullback_affineChart (S : Scheme.{u}) :
     IsPullback (affineChart S)
       (pullback.snd (terminal.from S) (terminal.from (Spec (.of (Polynomial (ULift.{u} ℤ))))))
-      (pullback.snd (terminal.from S) (terminal.from (projectiveLine (ULift.{u} ℤ))))
-      (projectiveLineXChart (ULift.{u} ℤ)) := by
+      (pullback.snd (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))))
+      (AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ)) := by
   refine IsPullback.of_right (h₁₂ := pullback.fst (terminal.from S)
-      (terminal.from (projectiveLine (ULift.{u} ℤ)))) ?_ (pullback.lift_snd _ _ _)
+      (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)))) ?_ (pullback.lift_snd _ _ _)
     (IsPullback.of_hasPullback _ _)
   rw [show affineChart S ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveLine (ULift.{u} ℤ))) = pullback.fst _ _ from affineChart_comp S,
-    show projectiveLineXChart (ULift.{u} ℤ) ≫ terminal.from (projectiveLine (ULift.{u} ℤ)) =
+      (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) = pullback.fst _ _ from affineChart_comp S,
+    show AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ) ≫ terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) =
       terminal.from (Spec (.of (Polynomial (ULift.{u} ℤ)))) from terminal.hom_ext _ _]
   exact IsPullback.of_hasPullback _ _
 
@@ -271,15 +271,15 @@ private theorem range_eq_preimage_range_of_isPullback {P X Y Z : Scheme.{u}} {fs
 /-- The image of the affine chart is the preimage of the first chart of `ℙ¹_ℤ`. -/
 theorem range_affineChart (S : Scheme.{u}) :
     Set.range (affineChart S) =
-      pullback.snd (terminal.from S) (terminal.from (projectiveLine (ULift.{u} ℤ))) ⁻¹'
-        Set.range (projectiveLineXChart (ULift.{u} ℤ)) :=
+      pullback.snd (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) ⁻¹'
+        Set.range (AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ)) :=
   range_eq_preimage_range_of_isPullback (isPullback_affineChart S)
 
 /-- The point `∞` of `ℙ¹_ℤ` does not lie on the first chart: it is the origin of the second
 chart, and the coordinate of the first chart vanishes there. -/
 theorem disjoint_range_integralInfinitySection_projectiveLineXChart :
     Disjoint (Set.range (integralInfinitySection.{u}))
-      (Set.range (projectiveLineXChart (ULift.{u} ℤ))) := by
+      (Set.range (AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ))) := by
   rw [Set.disjoint_left]
   rintro p hp hx
   rw [range_integralInfinitySection] at hp
@@ -318,24 +318,24 @@ def lineInfinityDivisor (S : Scheme.{u}) : (relativeProjectiveLine S).IdealSheaf
 /-- A constant section of `ℙ¹_S ⟶ S` is the base change of the corresponding integral point of
 `ℙ¹_ℤ` along the projection of `ℙ¹_S` to `ℙ¹_ℤ`. -/
 theorem isPullback_lineConstantSection (S : Scheme.{u})
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     IsPullback (lineConstantSection S e) (terminal.from S)
-      (pullback.snd (terminal.from S) (terminal.from (projectiveLine (ULift.{u} ℤ)))) e := by
+      (pullback.snd (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)))) e := by
   refine IsPullback.of_right (h₁₂ := pullback.fst (terminal.from S)
-      (terminal.from (projectiveLine (ULift.{u} ℤ)))) ?_ (pullback.lift_snd _ _ _)
+      (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)))) ?_ (pullback.lift_snd _ _ _)
     (IsPullback.of_hasPullback _ _)
   rw [show lineConstantSection S e ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveLine (ULift.{u} ℤ))) = 𝟙 S from lineConstantSection_comp S e,
-    show e ≫ terminal.from (projectiveLine (ULift.{u} ℤ)) = 𝟙 (⊤_ Scheme.{u}) from
+      (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) = 𝟙 S from lineConstantSection_comp S e,
+    show e ≫ terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) = 𝟙 (⊤_ Scheme.{u}) from
       terminal.hom_ext _ _]
   exact IsPullback.of_horiz_isIso ⟨terminal.hom_ext _ _⟩
 
 /-- The image of a constant section of `ℙ¹_S ⟶ S` is the preimage of the image of the
 corresponding integral point of `ℙ¹_ℤ`. -/
 theorem range_lineConstantSection (S : Scheme.{u})
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     Set.range (lineConstantSection S e) =
-      pullback.snd (terminal.from S) (terminal.from (projectiveLine (ULift.{u} ℤ))) ⁻¹'
+      pullback.snd (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) ⁻¹'
         Set.range e :=
   range_eq_preimage_range_of_isPullback (isPullback_lineConstantSection S e)
 
@@ -377,10 +377,10 @@ of `𝔸¹_S`. -/
 theorem comap_lineInfinityDivisor_affineChart (S : Scheme.{u}) :
     (lineInfinityDivisor S).comap (affineChart S) = ⊤ := by
   have hc : affineChart S ≫ pullback.snd (terminal.from S)
-      (terminal.from (projectiveLine (ULift.{u} ℤ))) =
+      (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) =
       pullback.snd (terminal.from S)
         (terminal.from (Spec (.of (Polynomial (ULift.{u} ℤ))))) ≫
-        projectiveLineXChart (ULift.{u} ℤ) := pullback.lift_snd _ _ _
+        AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ) := pullback.lift_snd _ _ _
   rw [← Scheme.IdealSheafData.support_eq_bot_iff]
   apply SetLike.coe_injective
   rw [Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage,
@@ -404,7 +404,7 @@ theorem lineInfinityDivisor_ideal_comap_affineChart (S : Scheme.{u})
 /-- The image of a constant section of `ℙ¹_S ⟶ S`, as a closed subscheme, maps isomorphically
 to `S`. -/
 theorem isIso_lineConstantSection_ker_over (S : Scheme.{u})
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     IsIso ((lineConstantSection S e).ker.subschemeι ≫ (relativeProjectiveLine S ↘ S)) := by
   have h : IsIso (lineConstantSection S e).toImage := inferInstance
   exact IsIso.of_isIso_fac_left (f := (lineConstantSection S e).toImage)
@@ -529,7 +529,7 @@ theorem graphProjection_isProper {X S : Scheme.{u}} (sX : X ⟶ S) (U : X.Opens)
 /-- The scheme-theoretic image of a quasi-compact morphism is cut out by exactly the kernel of
 the morphism: the induced map onto the image has trivial kernel ideal sheaf. Equivalently, that
 map is scheme-theoretically dominant. -/
-theorem _root_.AlgebraicGeometry.ker_toImage_eq_bot {A B : Scheme.{u}} (f : A ⟶ B)
+theorem _root_.Stacks.AlgebraicGeometry.ker_toImage_eq_bot {A B : Scheme.{u}} (f : A ⟶ B)
     [QuasiCompact f] : f.toImage.ker = ⊥ := by
   apply Scheme.IdealSheafData.ext
   funext V
@@ -561,7 +561,7 @@ private theorem isSchemeTheoreticallyDominant_graphInclusion {X S : Scheme.{u}} 
 /-- The morphism `U ⟶ p⁻¹(U)` induced by the graph: it is the graph on the first factor and the
 identity on the second. -/
 def graphRestrictLift {X S : Scheme.{u}} (sX : X ⟶ S) (U : X.Opens) (s : Γ(X, U)) :
-    U.toScheme ⟶ pullback (graphProjection sX U s) U.ι :=
+    U.toScheme ⟶ Limits.pullback (graphProjection sX U s) U.ι :=
   pullback.lift (graphInclusion sX U s) (𝟙 U.toScheme)
     ((graphInclusion_comp_graphProjection sX U s).trans (Category.id_comp _).symm)
 
@@ -649,16 +649,16 @@ theorem dense_graphPreimage {X S : Scheme.{u}} (sX : X ⟶ S) (U : X.Opens) (s :
 scheme-theoretic image of the reduced scheme `U`, and irreducible because that image is
 dense and `U` is irreducible. -/
 theorem isIntegral_graphClosure {X S : Scheme.{u}} (sX : X ⟶ S) (U : X.Opens) (s : Γ(X, U))
-    [IsIntegral X] [QuasiCompact U.ι] (hU : Dense (U : Set X)) :
-    IsIntegral (graphClosure sX U s) := by
+    [AlgebraicGeometry.IsIntegral X] [QuasiCompact U.ι] (hU : Dense (U : Set X)) :
+    AlgebraicGeometry.IsIntegral (graphClosure sX U s) := by
   have hne : Nonempty U.toScheme := by
     obtain ⟨x, hx⟩ := hU.nonempty
     exact ⟨⟨x, hx⟩⟩
   have hUirr : IrreducibleSpace U.toScheme :=
     Topology.IsOpenEmbedding.irreducibleSpace (f := U.ι.base) U.isOpenEmbedding
-  have hUred : IsReduced U.toScheme := inferInstance
+  have hUred : AlgebraicGeometry.IsReduced U.toScheme := inferInstance
   have := isSchemeTheoreticallyDominant_graphInclusion sX U s
-  have hred : IsReduced (graphClosure sX U s) :=
+  have hred : AlgebraicGeometry.IsReduced (graphClosure sX U s) :=
     IsSchemeTheoreticallyDominant.isReduced (graphInclusion sX U s)
   have hdom : IsDominant (graphInclusion sX U s) := inferInstance
   have hd : DenseRange (graphInclusion sX U s).base := hdom.denseRange

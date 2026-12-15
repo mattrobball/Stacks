@@ -142,7 +142,7 @@ shifted grading, so this is Tag 01MB's instance
 `AlgebraicGeometry.associatedModuleSheaf_isQuasicoherent`, named here at the `projRingSheaf`
 spelling that the twist constructions and the Tag 0B5Q dévissage are stated over. -/
 theorem isQuasicoherent_twistingSheaf (d : ℤ) :
-    SheafOfModules.IsQuasicoherent (R := projRingSheaf 𝒜) (twistingSheaf 𝒜 d) :=
+    SheafOfModules.IsQuasicoherent (R := projRingSheaf 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d) :=
   inferInstance
 
 /-- **The `d`-th twist of a quasi-coherent sheaf on `Proj 𝒜` is quasi-coherent.** The twist is the
@@ -157,9 +157,9 @@ Nothing in either tree stated this before; what existed was the general tensor i
 spelling away. -/
 theorem isQuasicoherent_twistSheafOfModules (F : SheafOfModules.{u} (projRingSheaf 𝒜))
     (hF : SheafOfModules.IsQuasicoherent (R := projRingSheaf 𝒜) F) (d : ℤ) :
-    SheafOfModules.IsQuasicoherent (R := projRingSheaf 𝒜) (twistSheafOfModules 𝒜 F d) :=
+    SheafOfModules.IsQuasicoherent (R := projRingSheaf 𝒜) (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d) :=
   @AlgebraicGeometry.tensorSheaf_isQuasicoherent.{u}
-    (_root_.AlgebraicGeometry.Proj 𝒜).toRingedSpace F (twistingSheaf 𝒜 d) hF
+    (_root_.AlgebraicGeometry.Proj 𝒜).toRingedSpace F (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d) hF
     (isQuasicoherent_twistingSheaf 𝒜 d)
 
 /-! ### The structure morphism of Proj of a Noetherian graded ring -/
@@ -205,7 +205,7 @@ Tag 0B5Q: the bound sits inside the induction predicate as an existential, so it
 on the module, and the quantifier `∀ F` can therefore be instantiated at every twist at once. -/
 theorem exists_isZero_rightDerivedPlus_pushforward_toSpecZero :
     ∃ n : ℤ, ∀ p : ℤ, n ≤ p → ∀ (F : (_root_.AlgebraicGeometry.Proj 𝒜).Modules) [F.IsQuasicoherent],
-      IsZero (((Scheme.Modules.pushforward (Proj.toSpecZero 𝒜)).rightDerivedPlus p).obj F) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (Proj.toSpecZero 𝒜)) p)).obj F) := by
   have := quasiCompact_toSpecZero 𝒜
   have := quasiSeparated_toSpecZero 𝒜
   exact Stacks.AlgebraicGeometry.Tag01XJUniformVanishing.exists_isZero_rightDerived_pushforward
@@ -224,11 +224,11 @@ between the two, which is the one thing this file does not supply. -/
 theorem exists_isZero_rightDerivedPlus_twist :
     ∃ n : ℤ, ∀ p : ℤ, n ≤ p → ∀ F : SheafOfModules.{u} (projRingSheaf 𝒜),
       SheafOfModules.IsQuasicoherent (R := projRingSheaf 𝒜) F → ∀ d : ℤ,
-        IsZero (((Scheme.Modules.pushforward (Proj.toSpecZero 𝒜)).rightDerivedPlus p).obj
-          (twistSheafOfModules 𝒜 F d)) := by
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (Proj.toSpecZero 𝒜)) p)).obj
+          (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d)) := by
   obtain ⟨n, hn⟩ := exists_isZero_rightDerivedPlus_pushforward_toSpecZero 𝒜
   exact ⟨n, fun p hp F hF d ↦
-    @hn p hp (twistSheafOfModules 𝒜 F d) (isQuasicoherent_twistSheafOfModules 𝒜 F hF d)⟩
+    @hn p hp (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F d) (isQuasicoherent_twistSheafOfModules 𝒜 F hF d)⟩
 
 /-- **Eventual coherence of the higher direct images on `Proj 𝒜`.** Above the same degree every
 higher direct image of every quasi-coherent sheaf is coherent, because it vanishes. This is
@@ -237,7 +237,7 @@ structure morphism; no Noetherian hypothesis enters beyond the one making that m
 coherence being obtained from the weak Serre class rather than from finiteness. -/
 theorem exists_isCoherent_rightDerivedPlus_pushforward_toSpecZero :
     ∃ n : ℤ, ∀ p : ℤ, n ≤ p → ∀ F : (_root_.AlgebraicGeometry.Proj 𝒜).Modules, F.IsQuasicoherent →
-      (((Scheme.Modules.pushforward (Proj.toSpecZero 𝒜)).rightDerivedPlus p).obj F).IsCoherent := by
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (Proj.toSpecZero 𝒜)) p)).obj F)) := by
   have := quasiCompact_toSpecZero 𝒜
   have := quasiSeparated_toSpecZero 𝒜
   exact AlgebraicGeometry.ProperCoherentFiniteType.exists_isCoherent_rightDerivedPlus_of_le

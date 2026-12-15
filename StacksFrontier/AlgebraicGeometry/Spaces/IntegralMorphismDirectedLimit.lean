@@ -46,15 +46,17 @@ of the schemes, the limit being the objectwise one, that is, the limit of fppf s
 * [Stacks Project, Tag 081W](https://stacks.math.columbia.edu/tag/081W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 082C for `f_* 𝒪_X`.**  For an integral morphism `f : X ⟶ Y` of algebraic spaces with
@@ -105,7 +107,7 @@ def integralFiniteSystemOfIsIntegralHom (f : X ⟶ Y) (hX : IsAlgebraicSpace B S
     let Ya : AlgebraicSpaces B S hS := ⟨Y, hY⟩
     let fa : (⟨X, hX⟩ : AlgebraicSpaces B S hS) ⟶ Ya := ObjectProperty.homMk f
     have : IsFiltered I := inferInstance
-    have : IsConnected I := IsFiltered.isConnected I
+    have : CategoryTheory.IsConnected I := IsFiltered.isConnected I
     have := isIso_toRelativeSpecPoints B S hS (f := fa) (isAffineHom_of_isIntegralHom f hf)
     have hspec : ∀ i : I,
         IsAlgebraicSpace B S hS (relativeSpecPoints B S hS (X := Ya) (D.obj i)) ∧
@@ -144,3 +146,4 @@ def integralFiniteSystemOfIsIntegralHom (f : X ⟶ Y) (hX : IsAlgebraicSpace B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

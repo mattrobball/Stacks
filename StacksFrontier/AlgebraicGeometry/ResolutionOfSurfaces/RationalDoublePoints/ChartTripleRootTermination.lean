@@ -40,13 +40,15 @@ At the first triple root the relation reads `w² = t(λv³ + t·a + w·b)` with 
 * [Stacks Project, Tag 0BGE](https://stacks.math.columbia.edu/tag/0BGE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing Polynomial
+open _root_.IsLocalRing _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Defs
 
@@ -762,8 +764,8 @@ theorem stalk_blowUp_facts (S : RationalDoublePointSituation.{u})
       ringKrullDim ((blowUp (maximalIdealSheaf S.A)).presheaf.stalk x) = 2 := by
   have hover := S.blowUpToBase_eq_closedPoint_of_mem_singularLocus x hx
   have hclosed := S.isClosed_singleton_of_mem_singularLocus_blowUp x hx
-  have : IsLocallyNoetherian (blowUp (maximalIdealSheaf S.A)) :=
-    LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (maximalIdealSheaf S.A))
+  have : AlgebraicGeometry.IsLocallyNoetherian (blowUp (maximalIdealSheaf S.A)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (maximalIdealSheaf S.A))
   exact ⟨isLocalHom_germ_appTop (blowUpToBase (maximalIdealSheaf S.A)) x hover, inferInstance,
     S.isNormalDomain_stalk_blowUp x, S.ringKrullDim_stalk_blowUp_eq_two x hclosed⟩
 
@@ -914,7 +916,7 @@ theorem isUnitSpecialCoordinate_of_isSpecialCoordinate (S : RationalDoublePointS
   have hnorm : IsNormalRing A' := by
     have hg := mem_ideal_ofIdealTop_isAffineOpen_top S.A (IsLocalRing.maximalIdeal S.A) (hxm 0)
     have h1 := isNormalRing_affineBlowupAlgebra_of_isNormal_blowUp (maximalIdealSheaf S.A)
-      S.isNormal_blowUp ⟨⊤, isAffineOpen_top _⟩ _ hg
+      S.isNormal_blowUp ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ _ hg
     obtain ⟨E, -⟩ := exists_ringEquiv_blowupChartRing_ofIdealTop S.A
       (IsLocalRing.maximalIdeal S.A) (x 0) ⟨_, hg⟩ rfl
     exact IsNormalRing.congr E.symm h1
@@ -997,3 +999,4 @@ end RationalDoublePointSituation
 end AlgebraicGeometry
 
 end
+end Stacks

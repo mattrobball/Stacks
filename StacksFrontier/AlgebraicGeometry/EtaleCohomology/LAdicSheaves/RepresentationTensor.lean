@@ -35,7 +35,7 @@ twists `pr₁^* ℱ ⊗ L_ψ` of the Fourier transform.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 open scoped Matrix Kronecker
 
@@ -162,32 +162,32 @@ end Coefficients
 
 /-! ### The tensor product of `O`-sheaves of representations -/
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r s : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
   {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] {d : ℕ} (b : Module.Basis (Fin d) ℤ_[ℓ] O)
-  (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) O)
-  (ρ' : EtaleFundamentalGroup X.obj x →* GL (Fin s) O)
+  (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) O)
+  (ρ' : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin s) O)
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- **The restriction of scalars of `ρ ⊗ ρ'` is continuous** when those of `ρ` and `ρ'` are. -/
@@ -207,13 +207,13 @@ variable (hρρ' : Continuous (restrictScalarsRepresentation B X x b (kroneckerR
 
 /-- **The trace on the tensor product `ℱ_ρ ⊗ ℱ_{ρ'}`**: an endomorphism of the geometric point acts
 on the stalk of the sheaf of `ρ ⊗ ρ'` with `O`-trace `tr ρ(g) · tr ρ'(g)`. -/
-public theorem trace_kroneckerRepresentation_stalkEnd {s' : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s' ≅ finiteEtaleFiberFunctor x) (a : GeometricPoint.Hom s' s')
-    (σ : EtaleFundamentalGroup X.obj s') (hσ : σ.asIso.hom = finiteEtaleFiberMap a) :
+public theorem trace_kroneckerRepresentation_stalkEnd {s' : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s' ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) (a : AlgebraicGeometry.GeometricPoint.Hom s' s')
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj s') (hσ : σ.asIso.hom = AlgebraicGeometry.finiteEtaleFiberMap a) :
     LinearMap.trace O _
         ((coefficientRepresentationSheaf B X x b (kroneckerRepresentation ρ ρ') hρρ').stalkEnd a) =
-      (ρ (etaleFundamentalGroupMulEquiv t σ)).val.trace *
-        (ρ' (etaleFundamentalGroupMulEquiv t σ)).val.trace := by
+      (ρ (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t σ)).val.trace *
+        (ρ' (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t σ)).val.trace := by
   rw [trace_coefficientRepresentationSheaf_stalkEnd B X x b _ hρρ' t a σ hσ,
     trace_kroneckerRepresentation]
 

@@ -63,14 +63,16 @@ in the pullback form in which they are proved.
 * [Stacks Project, Tag 01JB](https://stacks.math.columbia.edu/tag/01JB)
 -/
 
+namespace Stacks
 public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.LocallyRingedSpace.GlueData
+open scoped _root_.AlgebraicGeometry.LocallyRingedSpace _root_.AlgebraicGeometry.LocallyRingedSpace.GlueData
 
 section Reconstruction
 
@@ -370,43 +372,43 @@ structure ChartDatum (D : LocallyRingedSpace.GlueData.{u}) (Y : LocallyRingedSpa
 /-- The descent datum attached to a morphism into the glued space: the covering is by the
 pullbacks of the canonical charts, and the local morphisms are the second projections. -/
 @[expose] noncomputable def chartDatumOfHom (D : LocallyRingedSpace.GlueData.{u})
-    {Y : LocallyRingedSpace.{u}} (g : Y ⟶ D.glued) : D.ChartDatum Y where
+    {Y : LocallyRingedSpace.{u}} (g : Y ⟶ D.glued) : (GlueData.ChartDatum D Y) where
   V i := pullback g (D.ι i)
   v i := pullback.fst g (D.ι i)
   v_open _ := inferInstance
-  v_jointlySurjective y := D.hom_pullbackCharts_jointlySurjective g y
+  v_jointlySurjective y := (hom_pullbackCharts_jointlySurjective D g y)
   g i := pullback.snd g (D.ι i)
   preimage_overlap i j := by
-    rw [D.hom_pullbackCharts_preimage_overlap g i j, range_pullback_fst_of_right]
-  transitionLift i j := (D.hom_pullbackCharts_transition g i j).choose
-  transitionLift_f i j := (D.hom_pullbackCharts_transition g i j).choose_spec.1.1
-  transitionLift_t_f i j := (D.hom_pullbackCharts_transition g i j).choose_spec.1.2
+    rw [(hom_pullbackCharts_preimage_overlap D g i j), range_pullback_fst_of_right]
+  transitionLift i j := ((hom_pullbackCharts_transition D g i j)).choose
+  transitionLift_f i j := ((hom_pullbackCharts_transition D g i j)).choose_spec.1.1
+  transitionLift_t_f i j := ((hom_pullbackCharts_transition D g i j)).choose_spec.1.2
 
 /-- The `i`-th chart of `chartDatumOfHom g` is `pullback g (D.ι i)`. -/
 @[simp]
 lemma chartDatumOfHom_V (D : LocallyRingedSpace.GlueData.{u})
     {Y : LocallyRingedSpace.{u}} (g : Y ⟶ D.glued) (i : D.J) :
-    (D.chartDatumOfHom g).V i = pullback g (D.ι i) := rfl
+    ((GlueData.chartDatumOfHom D g)).V i = pullback g (D.ι i) := rfl
 
 /-- The `i`-th covering map of `chartDatumOfHom g` is `pullback.fst g (D.ι i)`. -/
 @[simp]
 lemma chartDatumOfHom_v (D : LocallyRingedSpace.GlueData.{u})
     {Y : LocallyRingedSpace.{u}} (g : Y ⟶ D.glued) (i : D.J) :
-    (D.chartDatumOfHom g).v i = pullback.fst g (D.ι i) := rfl
+    ((GlueData.chartDatumOfHom D g)).v i = pullback.fst g (D.ι i) := rfl
 
 /-- The `i`-th local morphism of `chartDatumOfHom g` is `pullback.snd g (D.ι i)`. -/
 @[simp]
 lemma chartDatumOfHom_g (D : LocallyRingedSpace.GlueData.{u})
     {Y : LocallyRingedSpace.{u}} (g : Y ⟶ D.glued) (i : D.J) :
-    (D.chartDatumOfHom g).g i = pullback.snd g (D.ι i) := rfl
+    ((GlueData.chartDatumOfHom D g)).g i = pullback.snd g (D.ι i) := rfl
 
 /-- Compatible morphisms from an open covering of `Y` to the pieces of a glueing datum determine
 a unique morphism `Y ⟶ D.glued`, for the descent datum carried by an arbitrary chart datum. -/
 theorem existsUnique_hom_to_glued (D : LocallyRingedSpace.GlueData.{u})
-    {Y : LocallyRingedSpace.{u}} (C : D.ChartDatum Y) :
+    {Y : LocallyRingedSpace.{u}} (C : (GlueData.ChartDatum D Y)) :
     ∃! f : Y ⟶ D.glued, ∀ i, C.v i ≫ f = C.g i ≫ D.ι i :=
-  D.existsUnique_hom_to_glued_of_compatibleCharts Y C.V C.v C.v_open C.v_jointlySurjective C.g
-    C.transitionLift C.transitionLift_f C.transitionLift_t_f
+  (existsUnique_hom_to_glued_of_compatibleCharts D Y C.V C.v C.v_open C.v_jointlySurjective C.g
+    C.transitionLift C.transitionLift_f C.transitionLift_t_f)
 
 /-- The mapping property for morphisms *into* a glueing: a morphism `g : Y ⟶ D.glued` is
 recovered from the descent datum it induces, so that passing from a morphism to its chart datum
@@ -418,14 +420,14 @@ descent data arising from morphisms. -/
 theorem hom_chartDatumOfHom (D : LocallyRingedSpace.GlueData.{u})
     {Y : LocallyRingedSpace.{u}} (g : Y ⟶ D.glued) :
     ∀ f : Y ⟶ D.glued,
-      (∀ i, (D.chartDatumOfHom g).v i ≫ f = (D.chartDatumOfHom g).g i ≫ D.ι i) → f = g :=
-  fun _ hf ↦ (D.existsUnique_hom_to_glued (D.chartDatumOfHom g)).unique hf fun _ ↦
+      (∀ i, ((GlueData.chartDatumOfHom D g)).v i ≫ f = ((GlueData.chartDatumOfHom D g)).g i ≫ D.ι i) → f = g :=
+  fun _ hf ↦ ((GlueData.existsUnique_hom_to_glued D ((GlueData.chartDatumOfHom D g)))).unique hf fun _ ↦
     pullback.condition
 
 /-- **Stacks Project, Tag 01JB.** The covering carried by a descent datum is necessarily the
 inverse-image covering of the morphism the datum determines: `V i = f ⁻¹' U i`. -/
 theorem ChartDatum.range_v {D : LocallyRingedSpace.GlueData.{u}}
-    {Y : LocallyRingedSpace.{u}} (C : D.ChartDatum Y) {f : Y ⟶ D.glued}
+    {Y : LocallyRingedSpace.{u}} (C : (GlueData.ChartDatum D Y)) {f : Y ⟶ D.glued}
     (hf : ∀ i, C.v i ≫ f = C.g i ≫ D.ι i) (i : D.J) :
     Set.range (C.v i).base = f.base ⁻¹' Set.range (D.ι i).base := by
   ext y
@@ -437,13 +439,13 @@ theorem ChartDatum.range_v {D : LocallyRingedSpace.GlueData.{u}}
       base_apply_congr (hf j) x
     have hx : (C.g j).base x ∈ (D.ι j).base ⁻¹' Set.range (D.ι i).base := by
       rwa [Set.mem_preimage, ← hcomp]
-    rw [← D.range_overlap j i] at hx
+    rw [← (range_overlap D j i)] at hx
     exact (Set.ext_iff.mp (C.preimage_overlap j i) x).mp hx
 
 /-- The comparison morphism from the `i`-th chart of a descent datum to the `i`-th chart of the
 inverse-image covering of the morphism the datum determines. -/
 noncomputable def ChartDatum.toPullback {D : LocallyRingedSpace.GlueData.{u}}
-    {Y : LocallyRingedSpace.{u}} (C : D.ChartDatum Y) {f : Y ⟶ D.glued}
+    {Y : LocallyRingedSpace.{u}} (C : (GlueData.ChartDatum D Y)) {f : Y ⟶ D.glued}
     (hf : ∀ i, C.v i ≫ f = C.g i ≫ D.ι i) (i : D.J) : C.V i ⟶ pullback f (D.ι i) :=
   pullback.lift (C.v i) (C.g i) (hf i)
 
@@ -451,7 +453,7 @@ noncomputable def ChartDatum.toPullback {D : LocallyRingedSpace.GlueData.{u}}
 map `C.v i`. -/
 @[simp, reassoc]
 lemma ChartDatum.toPullback_fst {D : LocallyRingedSpace.GlueData.{u}}
-    {Y : LocallyRingedSpace.{u}} (C : D.ChartDatum Y) {f : Y ⟶ D.glued}
+    {Y : LocallyRingedSpace.{u}} (C : (GlueData.ChartDatum D Y)) {f : Y ⟶ D.glued}
     (hf : ∀ i, C.v i ≫ f = C.g i ≫ D.ι i) (i : D.J) :
     C.toPullback hf i ≫ pullback.fst f (D.ι i) = C.v i :=
   pullback.lift_fst _ _ _
@@ -459,7 +461,7 @@ lemma ChartDatum.toPullback_fst {D : LocallyRingedSpace.GlueData.{u}}
 /-- **Stacks Project, Tag 01JB.** The comparison morphism of `ChartDatum.toPullback` is an
 isomorphism: a descent datum agrees with the one induced by the morphism it determines. -/
 theorem ChartDatum.isIso_toPullback {D : LocallyRingedSpace.GlueData.{u}}
-    {Y : LocallyRingedSpace.{u}} (C : D.ChartDatum Y) {f : Y ⟶ D.glued}
+    {Y : LocallyRingedSpace.{u}} (C : (GlueData.ChartDatum D Y)) {f : Y ⟶ D.glued}
     (hf : ∀ i, C.v i ≫ f = C.g i ≫ D.ι i) (i : D.J) : IsIso (C.toPullback hf i) := by
   have := C.v_open i
   have hsub : Set.range (pullback.fst f (D.ι i)).base ⊆ Set.range (C.v i).base := by
@@ -475,7 +477,7 @@ theorem ChartDatum.isIso_toPullback {D : LocallyRingedSpace.GlueData.{u}}
 covering of the morphism the datum determines. The target is the `i`-th chart of
 `chartDatumOfHom`, by `chartDatumOfHom_V`. -/
 @[expose] noncomputable def ChartDatum.chartIso {D : LocallyRingedSpace.GlueData.{u}}
-    {Y : LocallyRingedSpace.{u}} (C : D.ChartDatum Y) {f : Y ⟶ D.glued}
+    {Y : LocallyRingedSpace.{u}} (C : (GlueData.ChartDatum D Y)) {f : Y ⟶ D.glued}
     (hf : ∀ i, C.v i ≫ f = C.g i ≫ D.ι i) (i : D.J) :
     C.V i ≅ pullback f (D.ι i) :=
   have := C.isIso_toPullback hf i
@@ -484,7 +486,7 @@ covering of the morphism the datum determines. The target is the `i`-th chart of
 /-- The forward morphism of `C.chartIso hf i` is the comparison morphism `C.toPullback hf i`. -/
 @[simp]
 lemma ChartDatum.chartIso_hom {D : LocallyRingedSpace.GlueData.{u}}
-    {Y : LocallyRingedSpace.{u}} (C : D.ChartDatum Y) {f : Y ⟶ D.glued}
+    {Y : LocallyRingedSpace.{u}} (C : (GlueData.ChartDatum D Y)) {f : Y ⟶ D.glued}
     (hf : ∀ i, C.v i ≫ f = C.g i ≫ D.ι i) (i : D.J) :
     (C.chartIso hf i).hom = C.toPullback hf i := rfl
 
@@ -497,7 +499,7 @@ Together with `AlgebraicGeometry.LocallyRingedSpace.GlueData.hom_chartDatumOfHom
 `Mor(Y, D.glued)` with the descent data of the statement. -/
 @[stacks 01JB "a descent datum is its own inverse-image covering"]
 theorem ChartDatum.chartIso_hom_fst_and_snd {D : LocallyRingedSpace.GlueData.{u}}
-    {Y : LocallyRingedSpace.{u}} (C : D.ChartDatum Y) {f : Y ⟶ D.glued}
+    {Y : LocallyRingedSpace.{u}} (C : (GlueData.ChartDatum D Y)) {f : Y ⟶ D.glued}
     (hf : ∀ i, C.v i ≫ f = C.g i ≫ D.ι i) (i : D.J) :
     (C.chartIso hf i).hom ≫ pullback.fst f (D.ι i) = C.v i ∧
       (C.chartIso hf i).hom ≫ pullback.snd f (D.ι i) = C.g i :=
@@ -508,3 +510,4 @@ end RoundTrip
 end AlgebraicGeometry.LocallyRingedSpace.GlueData
 
 end
+end Stacks

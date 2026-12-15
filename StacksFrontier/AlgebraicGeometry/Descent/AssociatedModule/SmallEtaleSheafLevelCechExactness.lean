@@ -36,15 +36,17 @@ non-final object is not a resolution in general.
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The sheaf-level Čech complex of a covering of the final object of the small étale site is
 exact in every positive degree.** -/
@@ -79,3 +81,4 @@ theorem quasiIso_sheafLevelCechAugmentation
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

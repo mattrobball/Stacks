@@ -37,13 +37,15 @@ comparison of modules (`AlgebraicGeometry.ampleHomOf`).
 * [Stacks Project, Tag 0D41](https://stacks.math.columbia.edu/tag/0D41)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {X₀ : CartesianProperFlatSpaces B integerBase B.contains_integerBase}
   {hc : Space.ModulePushforwardCoherence B integerBase B.contains_integerBase}
@@ -73,10 +75,10 @@ theorem Functor.mapIso_injective_of_injective {C₀ D₀ E₀ : Type*} [Category
 
 /-- `AlgebraicGeometry.Space.QuasiCoherentDescent.bijective_representedZariski_map`, with the
 modules read as `𝒪`-modules on the represented algebraic space. -/
-theorem bijective_representedZariski_map_space {S : Scheme.{u}} {hS : B.Contains S}
+theorem bijective_representedZariski_map_space {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (U : BigFppfOver B S hS)
     (M N : Space.Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     Function.Bijective (fun ψ : M ⟶ N =>
       (SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map
@@ -87,9 +89,9 @@ theorem bijective_representedZariski_map_space {S : Scheme.{u}} {hS : B.Contains
 quasi-coherent. -/
 private theorem isQuasicoherentOnSite_modulePullback_ampleModelModule
     (m : ampleModel hA ⟶ ampleModel hC) :
-    ((Space.modulePullback B integerBase B.contains_integerBase
+    (SheafOfModules.IsQuasicoherentOnSite ((Space.modulePullback B integerBase B.contains_integerBase
       (Space.representedSpaceMap B integerBase B.contains_integerBase m)).obj
-        (ampleModelModule hC)).IsQuasicoherentOnSite :=
+        (ampleModelModule hC))) :=
   Space.isQuasicoherentOnSite_modulePullback_representedSpaceMap B integerBase
     B.contains_integerBase m
     (Space.relativelyRepresentable_yoneda_map B integerBase B.contains_integerBase _) _
@@ -140,7 +142,7 @@ theorem mapIso_isoOfBijectiveMap {C₀ D₀ : Type*} [Category* C₀] [Category*
     (hYX : Function.Bijective fun x : Y ⟶ X => G.map x)
     (hXX : Function.Injective fun x : X ⟶ X => G.map x)
     (hYY : Function.Injective fun x : Y ⟶ Y => G.map x) (e : G.obj X ≅ G.obj Y) :
-    G.mapIso (isoOfBijectiveMap G hXY hYX hXX hYY e) = e :=
+    G.mapIso (CategoryTheory.isoOfBijectiveMap G hXY hYX hXX hYY e) = e :=
   Iso.ext (hXY.2 e.hom).choose_spec
 
 /-- If `(G1 ⋙ G2).mapIso s = c.symm ≪≫ r`, then `c` followed by the image of `κ` composed with the
@@ -168,7 +170,7 @@ variable (b : amplePolarizedFamily hA ⟶ amplePolarizedFamily hC)
 
 /-- The morphism of test schemes underlying a morphism of polarized families. -/
 def ampleBaseOver : A.T.left ⟶ C.T.left :=
-  Over.homMk b.baseMap (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+  Over.homMk b.baseMap (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
 
 /-- The morphism of test schemes of a morphism of polarized families commutes with the
 identifications of the test schemes with the schemes over the integers. -/
@@ -274,7 +276,7 @@ def ampleZariskiComparison :
       (ampleModelBaseMap hA hC (ampleBase b hw))
       (Space.relativelyRepresentable_yoneda_map B integerBase B.contains_integerBase _)
       (ampleModelModule hC) (isQuasicoherentOnSite_ampleModelModule hC)).symm ≪≫
-    eqToIso (congrArg (fun k => (Scheme.Modules.pullback k).obj (ampleModelLineBundle hC))
+    eqToIso (congrArg (fun k => (AlgebraicGeometry.Scheme.Modules.pullback k).obj (ampleModelLineBundle hC))
       (totalMap_eq_ampleModelBaseMap b hw).symm) ≪≫ b.lineBundleIso
 
 /-- The comparison of the modules on the represented algebraic spaces of a morphism of polarized
@@ -289,7 +291,7 @@ def ampleSpaceComparison :
     B.contains_integerBase (ampleModelBaseMap hA hC (ampleBase b hw))
     (Space.relativelyRepresentable_yoneda_map B integerBase B.contains_integerBase _) _
     (isQuasicoherentOnSite_ampleModelModule hC)
-  isoOfBijectiveMap
+  CategoryTheory.isoOfBijectiveMap
     ((Space.representedSmallEtaleModuleEquivalence B integerBase B.contains_integerBase
       (ampleModel hA)).inverse ⋙ SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B integerBase B.contains_integerBase).obj (ampleModel hA))
@@ -383,3 +385,4 @@ instance full_amplePolarizedFunctor : (amplePolarizedFunctor X₀ hc).Full where
 end AlgebraicGeometry
 
 end
+end Stacks

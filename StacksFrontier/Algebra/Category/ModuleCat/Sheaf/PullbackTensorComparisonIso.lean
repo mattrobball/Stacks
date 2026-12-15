@@ -122,7 +122,7 @@ universe u
 
 namespace Stacks.RingedSpace
 
-open RingedSpaceModuleAdjunction _root_.PresheafOfModules CategoryTheory.Sheaf
+open RingedSpaceModuleAdjunction _root_.PresheafOfModules _root_.CategoryTheory.Sheaf
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 /-! ### Transporting a base-change equivalence across equal module structures -/
@@ -174,10 +174,10 @@ lemma comparison_pullbackUnit_unit_tmul (U : (Opens Y.carrier)ᵒᵖ) (a : A.val
           ⟨Y.presheaf, Y.IsSheaf⟩).obj A).obj B) U
           (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
               ⟨Y.presheaf, Y.IsSheaf⟩).unit.app
-              (_root_.PresheafOfModules.tensorObj A.val B.val)) U (a ⊗ₜ b))) =
+              (PresheafOfModules.tensorObj A.val B.val)) U (a ⊗ₜ b))) =
       Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
           ⟨X.presheaf, X.IsSheaf⟩).unit.app
-          (_root_.PresheafOfModules.tensorObj ((pullbackFunctor f).obj A).val
+          (PresheafOfModules.tensorObj ((pullbackFunctor f).obj A).val
             ((pullbackFunctor f).obj B).val))
         ((opensMap f).op.obj U) (pullbackUnit f A U a ⊗ₜ pullbackUnit f B U b) :=
   (homEquiv_val_app f _ _ (comparison f A B) U _).symm.trans
@@ -593,10 +593,10 @@ lemma comparisonBifunctorIso_hom_homEquiv_unit_tmul
           ((comparisonBifunctorIso f).hom.app (A, B))).val U
         (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
             ⟨Y.presheaf, Y.IsSheaf⟩).unit.app
-            (_root_.PresheafOfModules.tensorObj A.val B.val)) U (a ⊗ₜ b)) =
+            (PresheafOfModules.tensorObj A.val B.val)) U (a ⊗ₜ b)) =
       Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
           ⟨X.presheaf, X.IsSheaf⟩).unit.app
-          (_root_.PresheafOfModules.tensorObj ((pullbackFunctor f).obj A).val
+          (PresheafOfModules.tensorObj ((pullbackFunctor f).obj A).val
             ((pullbackFunctor f).obj B).val))
         ((opensMap f).op.obj U) (pullbackUnit f A U a ⊗ₜ pullbackUnit f B U b) :=
   comparison_homEquiv_unit_tmul f A B U a b

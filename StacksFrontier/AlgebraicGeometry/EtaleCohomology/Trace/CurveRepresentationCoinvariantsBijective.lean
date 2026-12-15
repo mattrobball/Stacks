@@ -33,7 +33,7 @@ open AlgebraicGeometry Stacks.GroupCohomology
 
 universe u
 
-attribute [local instance] HasDerivedCategory.standard compactSpace_etaleFundamentalGroup
+attribute [local instance] HasDerivedCategory.standard Stacks.AlgebraicGeometry.compactSpace_etaleFundamentalGroup
 
 namespace Stacks.EtaleCohomology
 
@@ -167,31 +167,31 @@ end Permutation
 section Psi
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] [Smooth q] [IsProper q] (Λ : Type) [Ring Λ] [Fintype Λ]
-  (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] (y : GeometricPoint U.obj)
+  [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] (Λ : Type) [Ring Λ] [Fintype Λ]
+  (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] (y : AlgebraicGeometry.GeometricPoint U.obj)
   (hn : IsUnit ((Fintype.card Λ : ℕ) : K)) {ζ : K} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ))
   (jC : U.obj ⟶ C) [IsOpenImmersion jC] (hfin : ((Set.range jC.base)ᶜ).Finite)
 
 /-- **`ψ` is bijective on a permutation module `N[π/H]`**, for an open subgroup `H` of `π` and
 a finite `Λ`-module `N`. -/
 theorem bijective_curveRepresentationCoinvariantsMap_coind
-    (H : OpenSubgroup (EtaleFundamentalGroup U.obj y))
+    (H : OpenSubgroup (AlgebraicGeometry.EtaleFundamentalGroup U.obj y))
     (N : ObjectProperty.FullSubcategory (ModuleCat.isFG.{u + 1} Λ)) :
     Function.Bijective (curveRepresentationCoinvariantsMap B U y q Λ hn hζ jC hfin
       ((finiteTypeContinuousModuleCoind Λ H).obj
         ((finiteTypeContinuousModuleTrivial Λ _).obj N))) := by
-  let : Fintype (EtaleFundamentalGroup U.obj y ⧸ (H : Subgroup _)) := Fintype.ofFinite _
+  let : Fintype (AlgebraicGeometry.EtaleFundamentalGroup U.obj y ⧸ (H : Subgroup _)) := Fintype.ofFinite _
   have : Module.Finite Λ N.obj := N.property
   have : Finite N.obj := Module.finite_of_finite Λ
-  let e := curveExtensionByZeroCoindTrace B U y H q Λ hn hζ jC N
-  have : Finite (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+  let e := AlgebraicGeometry.curveExtensionByZeroCoindTrace B U y H q Λ hn hζ jC N
+  have : Finite (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj
-        ((representationSheaf B U y Λ).obj ((finiteTypeContinuousModuleCoind Λ H).obj
+        ((AlgebraicGeometry.representationSheaf B U y Λ).obj ((finiteTypeContinuousModuleCoind Λ H).obj
           ((finiteTypeContinuousModuleTrivial Λ _).obj N))))) :=
     Finite.of_equiv _ e.toEquiv.symm
   have : Finite ((finiteTypeContinuousModuleCoind Λ H).obj
       ((finiteTypeContinuousModuleTrivial Λ _).obj N)).obj.obj.obj.V :=
-    (inferInstance : Finite (EtaleFundamentalGroup U.obj y ⧸ (H : Subgroup _) → N.obj))
+    (inferInstance : Finite (AlgebraicGeometry.EtaleFundamentalGroup U.obj y ⧸ (H : Subgroup _) → N.obj))
   have : Finite (Stacks.Trace.coinvariants (finiteTypeContinuousModuleRepresentation Λ _
       ((finiteTypeContinuousModuleCoind Λ H).obj
         ((finiteTypeContinuousModuleTrivial Λ _).obj N)))) :=
@@ -204,10 +204,10 @@ theorem bijective_curveRepresentationCoinvariantsMap_coind
 
 /-- **`ψ_N : H²(C, j_!ℱ_N) ⟶ N_π` is bijective** (the computation of Tag 03VK). -/
 theorem bijective_curveRepresentationCoinvariantsMap
-    (N : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup U.obj y)) :
+    (N : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (AlgebraicGeometry.EtaleFundamentalGroup U.obj y)) :
     Function.Bijective (curveRepresentationCoinvariantsMap B U y q Λ hn hζ jC hfin N) := by
   obtain ⟨S, -, hSo, hS1⟩ := exists_isOpen_normal_subgroup_ρ_eq_one_finiteType Λ _ N
-  let H : OpenSubgroup (EtaleFundamentalGroup U.obj y) := ⟨S, hSo⟩
+  let H : OpenSubgroup (AlgebraicGeometry.EtaleFundamentalGroup U.obj y) := ⟨S, hSo⟩
   have := epi_permutationModuleSum Λ H N hS1
   exact ⟨injective_curveRepresentationCoinvariantsMap_of_epi q Λ B U y hn hζ jC hfin
     (permutationModuleSum Λ H N hS1) (bijective_curveRepresentationCoinvariantsMap_coind q Λ B U y

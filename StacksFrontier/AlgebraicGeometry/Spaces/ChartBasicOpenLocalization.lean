@@ -141,15 +141,17 @@ into `G`, flatness being the only input.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### A Zariski-open chart and its scheme -/
@@ -161,10 +163,10 @@ theorem chartScheme_openChart (U : SmallEtale B S hS F) (O : (chartScheme U).Ope
 
 /-- **A basic open of an affine étale chart is an affine étale chart.** -/
 theorem isAffine_chartScheme_openChart_basicOpen (U : SmallEtale B S hS F)
-    (hU : IsAffine (chartScheme U)) (g : Γ(chartScheme U, ⊤)) :
-    IsAffine (chartScheme (openChart B S hS F U ((chartScheme U).basicOpen g))) :=
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (g : Γ(chartScheme U, ⊤)) :
+    AlgebraicGeometry.IsAffine (chartScheme (openChart B S hS F U ((chartScheme U).basicOpen g))) :=
   have := hU
-  inferInstanceAs (IsAffine ((chartScheme U).basicOpen g).toScheme)
+  inferInstanceAs (AlgebraicGeometry.IsAffine ((chartScheme U).basicOpen g).toScheme)
 
 /-! ### Regular functions on a Zariski-open chart -/
 
@@ -180,10 +182,10 @@ theorem chartRestrict_openChartInclusion (U : SmallEtale B S hS F)
 
 /-- **A regular function restricted along the inclusion of its own basic open has that whole
 open as its basic open**, which is the invertibility of the restricted function. -/
-theorem basicOpen_appTop_ι_basicOpen (X : Scheme.{u}) (g : Γ(X, ⊤)) :
+theorem basicOpen_appTop_ι_basicOpen (X : AlgebraicGeometry.Scheme.{u}) (g : Γ(X, ⊤)) :
     (X.basicOpen g).toScheme.basicOpen ((X.basicOpen g).ι.appTop g) = ⊤ := by
-  rw [← Scheme.preimage_basicOpen_top]
-  exact Scheme.Opens.ι_preimage_self _
+  rw [← AlgebraicGeometry.Scheme.preimage_basicOpen_top]
+  exact AlgebraicGeometry.Scheme.Opens.ι_preimage_self _
 
 /-! ### The basic-open chart as a localization -/
 
@@ -197,7 +199,7 @@ the only thing to check is that the algebra structure that
 coming from the inclusion of the open, which is
 `AlgebraicGeometry.Space.chartRestrict_openChartInclusion`. -/
 theorem isLocalization_away_chartRing_openChart_basicOpen (U : SmallEtale B S hS F)
-    (hU : IsAffine (chartScheme U)) (g : chartRing B S hS F hF U) :
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (g : chartRing B S hS F hF U) :
     letI := chartAlgebra (hF := hF)
       (openChartInclusion B S hS F U ((chartScheme U).basicOpen g))
     IsLocalization.Away g
@@ -205,16 +207,16 @@ theorem isLocalization_away_chartRing_openChart_basicOpen (U : SmallEtale B S hS
   have _ := hU
   have halg : chartAlgebra (hF := hF)
       (openChartInclusion B S hS F U ((chartScheme U).basicOpen g)) =
-      ΓRestrictAlgebra ((chartScheme U).basicOpen g) :=
+      AlgebraicGeometry.ΓRestrictAlgebra ((chartScheme U).basicOpen g) :=
     congrArg RingHom.toAlgebra
       (chartRestrict_openChartInclusion B S hS hF U ((chartScheme U).basicOpen g))
-  exact halg ▸ Γ_restrict_isLocalization (chartScheme U) g
+  exact halg ▸ AlgebraicGeometry.Γ_restrict_isLocalization (chartScheme U) g
 
 /-- **A regular function restricts to a unit on its own basic-open chart.** It belongs to the
 monoid being inverted by
 `AlgebraicGeometry.Space.isLocalization_away_chartRing_openChart_basicOpen`. -/
 theorem isUnit_chartRestrict_openChartInclusion_basicOpen (U : SmallEtale B S hS F)
-    (hU : IsAffine (chartScheme U)) (g : chartRing B S hS F hF U) :
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (g : chartRing B S hS F hF U) :
     IsUnit (chartRestrict (hF := hF)
       (openChartInclusion B S hS F U ((chartScheme U).basicOpen g)) g) := by
   let _ := chartAlgebra (hF := hF)
@@ -236,7 +238,7 @@ on affine charts the base change comparison
 comparison applied to `1 ⊗ -`. -/
 theorem isLocalizedModule_chartRestrictLinear_openChart_basicOpen
     (G : Modules.{u, u} B S hS F hF) (hG : IsCartesianOnAffineCharts G)
-    (U : SmallEtale B S hS F) (hU : IsAffine (chartScheme U))
+    (U : SmallEtale B S hS F) (hU : AlgebraicGeometry.IsAffine (chartScheme U))
     (g : chartRing B S hS F hF U) :
     letI := chartSectionsModule G
       (openChartInclusion B S hS F U ((chartScheme U).basicOpen g))
@@ -302,7 +304,7 @@ private theorem range_pointsMap_openChartInclusion (U : SmallEtale B S hS F)
         (O : Set (chartScheme U)) := by
   rw [range_pointsMap_yoneda_eq_preimage, toScheme_map_toOver_map_openChartInclusion]
   exact congrArg (fun A => pointsToScheme B S hS ((SmallEtale.toOver B S hS F).obj U) ⁻¹' A)
-    (Scheme.Opens.range_ι O)
+    (AlgebraicGeometry.Scheme.Opens.range_ι O)
 
 /-- **A section vanishes on the basic-open chart of `g` exactly when a power of `g` kills
 it.** For a module cartesian on affine charts the sections over the basic-open chart are the
@@ -310,7 +312,7 @@ localization away from `g` of the sections over the chart, so vanishing there is
 annihilation by an element of the multiplicative set generated by `g`. -/
 theorem chartRestrictLinear_openChart_basicOpen_eq_zero_iff
     (G : Modules.{u, u} B S hS F hF) (hG : IsCartesianOnAffineCharts G)
-    (U : SmallEtale B S hS F) (hU : IsAffine (chartScheme U))
+    (U : SmallEtale B S hS F) (hU : AlgebraicGeometry.IsAffine (chartScheme U))
     (g : chartRing B S hS F hF U) (s : G.val.obj (op U)) :
     G.val.map (openChartInclusion B S hS F U ((chartScheme U).basicOpen g)).op s = 0 ↔
       ∃ k : ℕ, (g ^ k) • s = 0 := by
@@ -350,7 +352,7 @@ private theorem pointsMap_openChartInclusion_basicOpen_notMem {T : Set (points B
         (yoneda.map ((SmallEtale.toOver B S hS F).map
           (openChartInclusion B S hS F U ((chartScheme U).basicOpen g)))) y)) ∈ T := by
     rwa [chartPointsMap_schemePointsHomeomorph]
-  exact (Scheme.mem_zeroLocus_iff _ _ _).mp ((Set.ext_iff.mp hI _).mp hTmem) g hg hx
+  exact (AlgebraicGeometry.Scheme.mem_zeroLocus_iff _ _ _).mp ((Set.ext_iff.mp hI _).mp hTmem) g hg hx
 
 /-- A point of a chart outside the preimage of `T` lies in the basic open of some member of an
 ideal cutting out that preimage. -/
@@ -367,7 +369,7 @@ private theorem exists_mem_basicOpen_of_pointsMap_notMem {T : Set (points B S hS
   apply hx
   have hzl : schemePointsHomeomorph B S hS ((SmallEtale.toOver B S hS F).obj U) x ∈
       (chartScheme U).zeroLocus (U := ⊤) (I : Set (chartRing B S hS F hF U)) :=
-    (Scheme.mem_zeroLocus_iff _ _ _).mpr fun f hf hxf => hno ⟨f, hf, hxf⟩
+    (AlgebraicGeometry.Scheme.mem_zeroLocus_iff _ _ _).mpr fun f hf hxf => hno ⟨f, hf, hxf⟩
   have hmem := (Set.ext_iff.mp hI _).mpr hzl
   rwa [Set.mem_preimage, chartPointsMap_schemePointsHomeomorph] at hmem
 
@@ -387,8 +389,8 @@ derived here rather than assumed, since Stacks 0859 already assumes the module
 quasi-coherent. -/
 @[stacks 0859 "part (2): the supported sections over an affine chart are the ideal-power torsion"]
 theorem sectionSupportedIn_iff_exists_pow_le_annihilator
-    (G : Modules.{u, u} B S hS F hF) (hG : G.IsQuasicoherentOnSite)
-    (T : Set (points B S hS F)) (U : SmallEtale B S hS F) (hU : IsAffine (chartScheme U))
+    (G : Modules.{u, u} B S hS F hF) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
+    (T : Set (points B S hS F)) (U : SmallEtale B S hS F) (hU : AlgebraicGeometry.IsAffine (chartScheme U))
     {I : Ideal (chartRing B S hS F hF U)} (hIfg : I.FG)
     (hI : chartPointsMap U ⁻¹' T =
       (chartScheme U).zeroLocus (U := ⊤) (I : Set (chartRing B S hS F hF U)))
@@ -441,10 +443,10 @@ ideal it generates downstairs.**  Mathlib's `AlgebraicGeometry.Scheme.preimage_z
 computes the preimage as the zero locus of the *image set* of the ideal, and
 `AlgebraicGeometry.Scheme.zeroLocus_span` replaces that set by the ideal it spans, which is
 `Ideal.map` of it. -/
-theorem preimage_zeroLocus_ideal_map {X Y : Scheme.{u}} (φ : Y ⟶ X) (J : Ideal Γ(X, ⊤)) :
+theorem preimage_zeroLocus_ideal_map {X Y : AlgebraicGeometry.Scheme.{u}} (φ : Y ⟶ X) (J : Ideal Γ(X, ⊤)) :
     φ ⁻¹' X.zeroLocus (U := ⊤) (J : Set Γ(X, ⊤)) =
       Y.zeroLocus (U := ⊤) ((Ideal.map φ.appTop.hom J : Ideal Γ(Y, ⊤)) : Set Γ(Y, ⊤)) := by
-  rw [Scheme.preimage_zeroLocus, Ideal.map, ← Scheme.zeroLocus_span]
+  rw [AlgebraicGeometry.Scheme.preimage_zeroLocus, Ideal.map, ← AlgebraicGeometry.Scheme.zeroLocus_span]
   rfl
 
 /-! ### Ideal-power torsion and flat base change -/
@@ -581,12 +583,12 @@ remains is purely algebraic — that `I`-power torsion commutes with flat base c
 morphism of étale charts is étale.  Injectivity needs nothing beyond flatness and the ambient
 module, by `AlgebraicGeometry.Space.injective_sectionsBaseChange_of_injective_app`. -/
 theorem bijective_sectionsBaseChange_supportedSectionsSubmodule
-    (G : Modules.{u, u} B S hS F hF) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS F hF) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     {T : Set (points B S hS F)} (hT : IsClosed T) {O : Subfunctor F}
     (hO : IsOpenSubspace B S hS O)
     (hOT : Set.range (pointsMap B S hS O.toFunctor O.ι) = Tᶜ)
     (hOqc : IsQuasiCompact B S hS O.ι) {U V : SmallEtale B S hS F}
-    (hU : IsAffine (chartScheme U)) (hV : IsAffine (chartScheme V)) (g : V ⟶ U) :
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (g : V ⟶ U) :
     Function.Bijective (sectionsBaseChange
       (supportedSectionsSubmodule B S hS F hF T G).toSheafOfModules g) := by
   set N := supportedSectionsSubmodule B S hS F hF T G
@@ -601,7 +603,7 @@ theorem bijective_sectionsBaseChange_supportedSectionsSubmodule
         (chartScheme U).zeroLocus (U := ⊤) (I : Set (chartRing B S hS F hF U)) :=
     exists_fg_ideal_zeroLocus_eq_preimage_chartPointsMap hF hT hO hOT hOqc U hU
   -- part (2) over a chart, for any ideal cutting out the subset there
-  have hmem : ∀ (W : SmallEtale B S hS F), IsAffine (chartScheme W) →
+  have hmem : ∀ (W : SmallEtale B S hS F), AlgebraicGeometry.IsAffine (chartScheme W) →
       ∀ {J : Ideal (chartRing B S hS F hF W)}, J.FG →
       chartPointsMap W ⁻¹' T =
         (chartScheme W).zeroLocus (U := ⊤) (J : Set (chartRing B S hS F hF W)) →
@@ -647,12 +649,12 @@ Descent, Proposition 03DX (2),
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_iff_isCartesianOnAffineCharts`. -/
 @[stacks 0859 "part (3): the subsheaf of sections supported on T is quasi-coherent"]
 theorem isQuasicoherentOnSite_supportedSectionsSubmodule
-    (G : Modules.{u, u} B S hS F hF) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS F hF) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     {T : Set (points B S hS F)} (hT : IsClosed T) {O : Subfunctor F}
     (hO : IsOpenSubspace B S hS O)
     (hOT : Set.range (pointsMap B S hS O.toFunctor O.ι) = Tᶜ)
     (hOqc : IsQuasiCompact B S hS O.ι) :
-    (supportedSectionsSubmodule B S hS F hF T G).toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (supportedSectionsSubmodule B S hS F hF T G).toSheafOfModules) :=
   (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS F hF _).mpr
     fun _ _ hU hV g =>
       bijective_sectionsBaseChange_supportedSectionsSubmodule B S hS hF G hG hT hO hOT hOqc
@@ -663,3 +665,4 @@ end Quasicoherent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

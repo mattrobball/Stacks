@@ -68,6 +68,7 @@ are local. The reusable analytic kernel (5) is
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing TensorProduct
 
 /-! ### The analytic kernel: step 5
@@ -531,3 +532,4 @@ theorem isLocalRing_tensorProduct_of_isIntegral
   refine Ideal.mem_comap.mpr ((maximalIdeal.isMaximal D).isPrime.mem_of_pow_mem k ?_)
   rw [← map_pow]
   exact hmapN (Ideal.mem_map_of_mem _ hk)
+end Stacks

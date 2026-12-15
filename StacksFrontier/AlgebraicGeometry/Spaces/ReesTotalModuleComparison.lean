@@ -29,13 +29,14 @@ action of a scalar.
 * `ModuleCat.comparison_apply_of_fac`: the element computation for abstract functors.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Polynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Polynomial
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 
@@ -65,7 +66,7 @@ theorem CategoryTheory.Functor.endRingHomOfMap_apply {C : Type*} [Category C] [P
     {Γ : Type*} [Ring Γ] (H : C ⥤ ModuleCat.{v} Γ) [H.Additive] {R : Type*} [CommRing R] (V : C)
     (ρ : R → (V ⟶ V)) (h1 : ρ 1 = 𝟙 V) (hmul : ∀ c d, ρ (c * d) = ρ c ≫ ρ d)
     (hadd : ∀ c d, ρ (c + d) = ρ c + ρ d) (c : R) (x : H.obj V) :
-    H.endRingHomOfMap V ρ h1 hmul hadd c x = (H.map (ρ c)).hom x :=
+    (endRingHomOfMap H V ρ h1 hmul hadd c x) = (H.map (ρ c)).hom x :=
   rfl
 
 /-- Finiteness over a ring transported along a ring equivalence into the scalars. -/
@@ -136,8 +137,9 @@ theorem ModuleCat.comparison_apply_of_fac {C C' : Type*} [Category C] [Category 
     (pb.hom y) from rfl, e4, e5, Functor.map_comp, ModuleCat.hom_comp, LinearMap.comp_apply]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The cohomology `H^p(Y, −)` of modules on an algebraic space, as a functor to modules over
 `Γ(Y, 𝒪_Y)`. -/
@@ -214,7 +216,7 @@ theorem exists_isIso_modulePushforward_pullback_of_comp_eq (ψ : X₂ ⟶ X₁) 
 
 end Composite
 
-variable (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T)
 
 /-- **Functions on the base as global functions on `X`**, as a ring map
@@ -224,7 +226,7 @@ def baseScalarRingHom :
       RingCat.sectionsSubring (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj :=
   (globalSectionsRingHomSite B S hS f).comp (schemeSpaceGlobalSectionsEquiv B S hS T).symm.toRingHom
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- `AlgebraicGeometry.Space.baseScalarRingHom` sends `a` to
 `AlgebraicGeometry.Space.baseScalar f a`. -/
 theorem baseScalarRingHom_apply (a : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) :
@@ -241,7 +243,7 @@ def reesTotalCohomologyAction (N : Modules.{u, u} B S hS X.obj X.property) (p : 
     basePolynomialRing B S hS T →+* AddMonoid.End ((modulesCohomologyFunctor B S hS X p).obj
       (algebraImageTotal B S hS T f (reesAlgebra J) (basePolynomialRing B S hS T)
         (reesAlgebra J).val N)) :=
-  (modulesCohomologyFunctor B S hS X p).endRingHomOfMap _
+  (CategoryTheory.Functor.endRingHomOfMap (modulesCohomologyFunctor B S hS X p) _
     (fun c => algebraImageScalarEnd B S hS T f (reesAlgebra J) (basePolynomialRing B S hS T)
       (reesAlgebra J).val N (algebraBaseChangeScalar B S hS T f (basePolynomialRing B S hS T) c))
     ((congrArg (algebraImageScalarEnd B S hS T f (reesAlgebra J) (basePolynomialRing B S hS T)
@@ -255,7 +257,7 @@ def reesTotalCohomologyAction (N : Modules.{u, u} B S hS X.obj X.property) (p : 
     (fun c d => (congrArg (algebraImageScalarEnd B S hS T f (reesAlgebra J)
       (basePolynomialRing B S hS T) (reesAlgebra J).val N) (map_add _ c d)).trans
       (algebraImageScalarEnd_add B S hS T f (reesAlgebra J) (basePolynomialRing B S hS T)
-        (reesAlgebra J).val N _ _))
+        (reesAlgebra J).val N _ _)))
 
 omit [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)] in
 /-- `ψ♯ ∘ π♯ = π'♯` on global functions of `X`. -/
@@ -344,3 +346,4 @@ end Rees
 end AlgebraicGeometry.Space
 
 end
+end Stacks

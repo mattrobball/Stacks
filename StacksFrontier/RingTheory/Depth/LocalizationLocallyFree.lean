@@ -37,6 +37,7 @@ ring itself: the inequality for `A` is transported to the inequality for `M` pri
 * [Stacks Project, Tag 0EFC](https://stacks.math.columbia.edu/tag/0EFC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
@@ -44,6 +45,7 @@ open IsLocalRing
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 /-- **A module which is finite locally free away from `f` is free at every prime avoiding `f`.**
 -/
@@ -85,3 +87,4 @@ public theorem depth_localizedModule_le_of_isFiniteLocallyFree_away {A : Type u}
 end Module
 
 end
+end Stacks

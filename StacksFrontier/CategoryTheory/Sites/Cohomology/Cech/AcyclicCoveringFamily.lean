@@ -93,7 +93,7 @@ counterpart.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape Opposite
-open StacksDraft.TotalComplexQuasiIso
+open _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 universe v u
 
@@ -168,28 +168,28 @@ of the first differential.** This is
 `CategoryTheory.InjectiveResolution.inclusionZero`. -/
 lemma isIso_kernelLift_inclusionZero {B : Type*} [Category* B] [Abelian B]
     [HasDerivedCategory B] {F : B} (J : InjectiveResolution F) :
-    IsIso (kernel.lift (J.cochainComplex.d 0 1) J.inclusionZero
-      (InjectiveResolution.inclusionZero_comp_d J)) :=
+    IsIso (kernel.lift (J.cochainComplex.d 0 1) (CategoryTheory.InjectiveResolution.inclusionZero J)
+      (CategoryTheory.InjectiveResolution.inclusionZero_comp_d J)) :=
   isIso_kernelLift_of_quasiIso_single
     (CochainComplex.isZero_of_isStrictlyGE J.cochainComplex 0 (-1) (by omega)) J.ι'
-    J.inclusionZero (by simp [InjectiveResolution.inclusionZero])
-    (InjectiveResolution.inclusionZero_comp_d J)
+    (CategoryTheory.InjectiveResolution.inclusionZero J) (by simp [CategoryTheory.InjectiveResolution.inclusionZero])
+    (CategoryTheory.InjectiveResolution.inclusionZero_comp_d J)
 
 /-- **The inclusion of an object into the degree-zero term of an injective resolution is a
 monomorphism.** -/
 lemma mono_inclusionZero {B : Type*} [Category* B] [Abelian B] [HasDerivedCategory B]
-    {F : B} (J : InjectiveResolution F) : Mono J.inclusionZero := by
+    {F : B} (J : InjectiveResolution F) : Mono (CategoryTheory.InjectiveResolution.inclusionZero J) := by
   have := isIso_kernelLift_inclusionZero J
-  rw [← kernel.lift_ι (J.cochainComplex.d 0 1) J.inclusionZero
-    (InjectiveResolution.inclusionZero_comp_d J)]
+  rw [← kernel.lift_ι (J.cochainComplex.d 0 1) (CategoryTheory.InjectiveResolution.inclusionZero J)
+    (CategoryTheory.InjectiveResolution.inclusionZero_comp_d J)]
   infer_instance
 
 /-- **The inclusion of an object into the degree-zero term of an injective resolution opens an
 exact short complex.** -/
 lemma exact_inclusionZero {B : Type*} [Category* B] [Abelian B] [HasDerivedCategory B]
     {F : B} (J : InjectiveResolution F) :
-    (ShortComplex.mk J.inclusionZero (J.cochainComplex.d 0 1)
-      (InjectiveResolution.inclusionZero_comp_d J)).Exact := by
+    (ShortComplex.mk (CategoryTheory.InjectiveResolution.inclusionZero J) (J.cochainComplex.d 0 1)
+      (CategoryTheory.InjectiveResolution.inclusionZero_comp_d J)).Exact := by
   refine (ShortComplex.exact_iff_epi_kernel_lift _).2 ?_
   have := isIso_kernelLift_inclusionZero J
   infer_instance
@@ -319,11 +319,11 @@ lemma exactAt_cechTerm_cochainComplex (n : ℕ)
   have hfactor : ∀ k : Fin (n + 1) → E.I₀,
       ((J.cochainComplex.sc q).map (tupleSections K E k)).Exact := by
     intro k
-    have hx := InjectiveResolution.exactAt_mapHomologicalComplex_cochainComplex
+    have hx := CategoryTheory.InjectiveResolution.exactAt_mapHomologicalComplex_cochainComplex
       (tupleSections K E k) J (fun m hm ↦ hac n k m hm) q hq
     rwa [HomologicalComplex.exactAt_iff] at hx
   have hfam : ((J.cochainComplex.sc q).map (cechEvalFamily K E n)).Exact := by
-    refine ShortComplex.exact_of_app_discrete _ fun j ↦ ?_
+    refine CategoryTheory.ShortComplex.exact_of_app_discrete _ fun j ↦ ?_
     obtain ⟨k⟩ := j
     exact hfactor k
   have hlim : (((J.cochainComplex.sc q).map (cechEvalFamily K E n)).map
@@ -356,39 +356,39 @@ complex of the resolved sheaf is, in each Čech degree, a kernel of the first di
 row. In negative Čech degrees both terms vanish; elsewhere this is the image of the corresponding
 clause for the resolution under the Čech cochain functor, which preserves finite limits. -/
 lemma inducesIsoKernel_cechBetaRow (p : ℤ) :
-    ∃ hβ : ((cechComplexIntFunctor.{max u v} K E).map J.inclusionZero).f p ≫
+    ∃ hβ : ((cechComplexIntFunctor.{max u v} K E).map (CategoryTheory.InjectiveResolution.inclusionZero J)).f p ≫
         (((cechBicomplex.{max u v} K E J.cochainComplex).flip).X p).d 0 1 = 0,
       IsIso (kernel.lift ((((cechBicomplex.{max u v} K E J.cochainComplex).flip).X p).d 0 1)
-        (((cechComplexIntFunctor.{max u v} K E).map J.inclusionZero).f p) hβ) := by
-  have hz := InjectiveResolution.inclusionZero_comp_d J
-  have hβ : ((cechComplexIntFunctor.{max u v} K E).map J.inclusionZero).f p ≫
+        (((cechComplexIntFunctor.{max u v} K E).map (CategoryTheory.InjectiveResolution.inclusionZero J)).f p) hβ) := by
+  have hz := CategoryTheory.InjectiveResolution.inclusionZero_comp_d J
+  have hβ : ((cechComplexIntFunctor.{max u v} K E).map (CategoryTheory.InjectiveResolution.inclusionZero J)).f p ≫
       (((cechBicomplex.{max u v} K E J.cochainComplex).flip).X p).d 0 1 = 0 := by
-    change ((cechComplexIntFunctor.{max u v} K E).map J.inclusionZero).f p ≫
+    change ((cechComplexIntFunctor.{max u v} K E).map (CategoryTheory.InjectiveResolution.inclusionZero J)).f p ≫
       ((cechComplexIntFunctor.{max u v} K E).map (J.cochainComplex.d 0 1)).f p = 0
     rw [← HomologicalComplex.comp_f, ← Functor.map_comp, hz, Functor.map_zero,
       HomologicalComplex.zero_f]
   refine ⟨hβ, ?_⟩
-  have hmonoξ : Mono J.inclusionZero := mono_inclusionZero J
+  have hmonoξ : Mono (CategoryTheory.InjectiveResolution.inclusionZero J) := mono_inclusionZero J
   rcases lt_or_ge p 0 with hp | hp
   · refine isIso_of_isZero _ (isZero_cechComplexIntFunctor_X K E F p hp) ?_
     exact IsZero.of_mono (kernel.ι _)
       (isZero_cechBicomplex_X_X K E J.cochainComplex 0 p (Or.inr hp))
   · obtain ⟨i, rfl⟩ : ∃ i : ℕ, (i : ℤ) = p := ⟨p.toNat, by omega⟩
-    have hS : (ShortComplex.mk J.inclusionZero (J.cochainComplex.d 0 1) hz).Exact :=
+    have hS : (ShortComplex.mk (CategoryTheory.InjectiveResolution.inclusionZero J) (J.cochainComplex.d 0 1) hz).Exact :=
       exact_inclusionZero J
     have hexT := hS.map_of_mono_of_preservesKernel (cechTermFunctor K E i) hmonoξ
       inferInstance
-    have eiso : (ShortComplex.mk J.inclusionZero (J.cochainComplex.d 0 1) hz).map
+    have eiso : (ShortComplex.mk (CategoryTheory.InjectiveResolution.inclusionZero J) (J.cochainComplex.d 0 1) hz).map
           (cechTermFunctor K E i) ≅
-        ShortComplex.mk (((cechComplexIntFunctor.{max u v} K E).map J.inclusionZero).f (i : ℤ))
+        ShortComplex.mk (((cechComplexIntFunctor.{max u v} K E).map (CategoryTheory.InjectiveResolution.inclusionZero J)).f (i : ℤ))
           ((((cechBicomplex.{max u v} K E J.cochainComplex).flip).X (i : ℤ)).d 0 1) hβ :=
       ShortComplex.isoMk ((cechEvalIso K E i).app F).symm
         ((cechEvalIso K E i).app (J.cochainComplex.X 0)).symm
         ((cechEvalIso K E i).app (J.cochainComplex.X 1)).symm
-        ((cechEvalIso K E i).inv.naturality J.inclusionZero).symm
+        ((cechEvalIso K E i).inv.naturality (CategoryTheory.InjectiveResolution.inclusionZero J)).symm
         ((cechEvalIso K E i).inv.naturality (J.cochainComplex.d 0 1)).symm
     obtain ⟨hex, hmono⟩ := (ShortComplex.exact_and_mono_f_iff_of_iso eiso).1
-      ⟨hexT, (inferInstance : Mono ((cechTermFunctor K E i).map J.inclusionZero))⟩
+      ⟨hexT, (inferInstance : Mono ((cechTermFunctor K E i).map (CategoryTheory.InjectiveResolution.inclusionZero J)))⟩
     exact @Stacks.Cohomology.CechTotalComparison.isIso_kernelLift_of_mono_of_exact
       _ _ _ _ _ _ _ _ _ hmono hex
 
@@ -397,15 +397,15 @@ lemma inducesIsoKernel_cechBetaRow (p : ℤ) :
 def cechBetaRow :
     (cechComplexIntFunctor.{max u v} K E).obj F ⟶
       rowZero ((cechBicomplex.{max u v} K E J.cochainComplex).flip) where
-  f p := ((cechComplexIntFunctor.{max u v} K E).map J.inclusionZero).f p
-  comm' p p' _ := ((cechComplexIntFunctor.{max u v} K E).map J.inclusionZero).comm p p'
+  f p := ((cechComplexIntFunctor.{max u v} K E).map (CategoryTheory.InjectiveResolution.inclusionZero J)).f p
+  comm' p p' _ := ((cechComplexIntFunctor.{max u v} K E).map (CategoryTheory.InjectiveResolution.inclusionZero J)).comm p p'
 
 omit [EnoughInjectives (Sheaf K Ab.{max u v})] in
 /-- The components of `Stacks.CechSite.Acyclic.cechBetaRow`. -/
 @[simp]
 lemma cechBetaRow_f (p : ℤ) :
     (cechBetaRow K E J).f p =
-      ((cechComplexIntFunctor.{max u v} K E).map J.inclusionZero).f p := rfl
+      ((cechComplexIntFunctor.{max u v} K E).map (CategoryTheory.InjectiveResolution.inclusionZero J)).f p := rfl
 
 omit [EnoughInjectives (Sheaf K Ab.{max u v})] in
 /-- **The antidiagonals of the flipped Čech bicomplex are finite.** -/
@@ -450,7 +450,7 @@ lemma comparisonMapP_totalFlipIso_f
           ((cechBicomplex.{max u v} K E J.cochainComplex).flip) (cechBetaRow K E J)
           (hypotheses_cechBetaRow K E J hac) ≫
         ((cechBicomplex.{max u v} K E J.cochainComplex).totalFlipIso (up ℤ)).hom).f p =
-      ((cechComplexIntFunctor.{max u v} K E).map J.inclusionZero).f p ≫
+      ((cechComplexIntFunctor.{max u v} K E).map (CategoryTheory.InjectiveResolution.inclusionZero J)).f p ≫
         (cechBicomplex.{max u v} K E J.cochainComplex).ιTotal (up ℤ) 0 p p (by simp) := by
   rw [HomologicalComplex.comp_f, comparisonMapP_f, Category.assoc,
     HomologicalComplex₂.ιTotal_totalFlipIso_f_hom]

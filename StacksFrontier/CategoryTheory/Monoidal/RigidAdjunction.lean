@@ -51,31 +51,34 @@ of being a left dual of `X`.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
-variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C]
 
 section HomEquiv
 
-variable (X Y A B : C) [ExactPairing X Y]
+variable (X Y A B : C) [CategoryTheory.ExactPairing X Y]
 
 /-- The hom-set bijection underlying `tensorRightAdjunction X Y` is `tensorRightHomEquiv`. -/
 theorem tensorRightAdjunction_homEquiv :
-    (tensorRightAdjunction X Y).homEquiv A B = tensorRightHomEquiv A X Y B := by
-  have h := Adjunction.mkOfHomEquiv_homEquiv
+    (CategoryTheory.tensorRightAdjunction X Y).homEquiv A B = CategoryTheory.tensorRightHomEquiv A X Y B := by
+  have h := CategoryTheory.Adjunction.mkOfHomEquiv_homEquiv
     (F := tensorRight X) (G := tensorRight Y)
-    { homEquiv := fun A Z => tensorRightHomEquiv A X Y Z
-      homEquiv_naturality_left_symm := fun f g => tensorRightHomEquiv_symm_naturality f g
-      homEquiv_naturality_right := fun f g => tensorRightHomEquiv_naturality f g }
+    { homEquiv := fun A Z => CategoryTheory.tensorRightHomEquiv A X Y Z
+      homEquiv_naturality_left_symm := fun f g => CategoryTheory.tensorRightHomEquiv_symm_naturality f g
+      homEquiv_naturality_right := fun f g => CategoryTheory.tensorRightHomEquiv_naturality f g }
   exact congrFun (congrFun h A) B
 
 end HomEquiv
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {X Y : C}
 
@@ -111,26 +114,26 @@ def tensorEvaluation : Y ⊗ X ⟶ 𝟙_ C := (adj.homEquiv Y (𝟙_ C)).symm (�
 
 /-- Unfolding lemma for `Adjunction.tensorCoevaluation`. -/
 theorem tensorCoevaluation_def :
-    adj.tensorCoevaluation = adj.homEquiv (𝟙_ C) X (λ_ X).hom := rfl
+    (Adjunction.tensorCoevaluation adj) = adj.homEquiv (𝟙_ C) X (λ_ X).hom := rfl
 
 /-- Unfolding lemma for `Adjunction.tensorEvaluation`. -/
 theorem tensorEvaluation_def :
-    adj.tensorEvaluation = (adj.homEquiv Y (𝟙_ C)).symm (λ_ Y).inv := rfl
+    (Adjunction.tensorEvaluation adj) = (adj.homEquiv Y (𝟙_ C)).symm (λ_ Y).inv := rfl
 
 /-- The unit component at `𝟙_ C` is the candidate coevaluation, read through the coherence
 isomorphism `(𝟙_ C ⊗ X) ⊗ Y ≅ X ⊗ Y`. -/
 theorem unit_app_unit_eq :
-    adj.unit.app (𝟙_ C) = adj.tensorCoevaluation ≫ (λ_ X).inv ▷ Y := by
-  rw [tensorCoevaluation_def, adj.homEquiv_unit, Functor.flip_obj_map, curriedTensor_map_app,
-    Category.assoc, ← comp_whiskerRight]
+    adj.unit.app (𝟙_ C) = (Adjunction.tensorCoevaluation adj) ≫ (λ_ X).inv ▷ Y := by
+  rw [tensorCoevaluation_def, adj.homEquiv_unit, CategoryTheory.Functor.flip_obj_map, curriedTensor_map_app,
+    CategoryTheory.Category.assoc, ← comp_whiskerRight]
   simp
 
 /-- The counit component at `𝟙_ C` is the candidate evaluation, read through the coherence
 isomorphism `Y ⊗ X ≅ (𝟙_ C ⊗ Y) ⊗ X`. -/
 theorem counit_app_unit_eq :
-    adj.counit.app (𝟙_ C) = (λ_ Y).hom ▷ X ≫ adj.tensorEvaluation := by
-  rw [tensorEvaluation_def, adj.homEquiv_counit, Functor.flip_obj_map, curriedTensor_map_app,
-    ← Category.assoc, ← comp_whiskerRight]
+    adj.counit.app (𝟙_ C) = (λ_ Y).hom ▷ X ≫ (Adjunction.tensorEvaluation adj) := by
+  rw [tensorEvaluation_def, adj.homEquiv_counit, CategoryTheory.Functor.flip_obj_map, curriedTensor_map_app,
+    ← CategoryTheory.Category.assoc, ← comp_whiskerRight]
   simp
 
 /-- **If `tensorRight X` is an equivalence, the candidate evaluation of any adjunction
@@ -139,57 +142,57 @@ adjoint is an equivalence is invertible, and by `Adjunction.counit_app_unit_eq` 
 `𝟙_ C` is the candidate evaluation up to a coherence isomorphism. No compatibility with the
 tensor structure is needed. -/
 theorem isIso_tensorEvaluation [(tensorRight X).IsEquivalence] :
-    IsIso adj.tensorEvaluation := by
-  have h : IsIso ((λ_ Y).hom ▷ X ≫ adj.tensorEvaluation) := by
-    rw [← adj.counit_app_unit_eq]
+    CategoryTheory.IsIso (Adjunction.tensorEvaluation adj) := by
+  have h : CategoryTheory.IsIso ((λ_ Y).hom ▷ X ≫ (Adjunction.tensorEvaluation adj)) := by
+    rw [← (Adjunction.counit_app_unit_eq adj)]
     infer_instance
-  exact IsIso.of_isIso_comp_left ((λ_ Y).hom ▷ X) adj.tensorEvaluation
+  exact CategoryTheory.IsIso.of_isIso_comp_left ((λ_ Y).hom ▷ X) (Adjunction.tensorEvaluation adj)
 
 /-- The first identity that an adjunction `tensorRight X ⊣ tensorRight Y` supplies for free,
 with no compatibility with the tensor structure assumed: `(ε ⊗ 1_Y) ∘ η_Y = 1_Y`, where `η_Y` is
 the component of the unit at `Y`. -/
 @[stacks 0FFR]
 theorem unit_app_comp_tensorEvaluation_whiskerRight :
-    adj.unit.app Y ≫ adj.tensorEvaluation ▷ Y = (λ_ Y).inv := by
+    adj.unit.app Y ≫ (Adjunction.tensorEvaluation adj) ▷ Y = (λ_ Y).inv := by
   have key : adj.unit.app (𝟙_ C ⊗ Y) ≫ adj.counit.app (𝟙_ C) ▷ Y = 𝟙 (𝟙_ C ⊗ Y) :=
     adj.right_triangle_components (𝟙_ C)
   have hnat : adj.unit.app (𝟙_ C ⊗ Y) ≫ ((λ_ Y).hom ▷ X) ▷ Y = (λ_ Y).hom ≫ adj.unit.app Y :=
     (adj.unit.naturality (λ_ Y).hom).symm
-  rw [adj.counit_app_unit_eq, comp_whiskerRight, ← Category.assoc, hnat, Category.assoc] at key
-  exact (cancel_epi (λ_ Y).hom).mp (by rw [key, Iso.hom_inv_id])
+  rw [(Adjunction.counit_app_unit_eq adj), comp_whiskerRight, ← CategoryTheory.Category.assoc, hnat, CategoryTheory.Category.assoc] at key
+  exact (CategoryTheory.cancel_epi (λ_ Y).hom).mp (by rw [key, CategoryTheory.Iso.hom_inv_id])
 
 /-- The second identity that an adjunction `tensorRight X ⊣ tensorRight Y` supplies for free,
 with no compatibility with the tensor structure assumed: `ε_X ∘ (η ⊗ 1_X) = 1_X`, where `ε_X` is
 the component of the counit at `X`. -/
 @[stacks 0FFR]
 theorem tensorCoevaluation_whiskerRight_comp_counit_app :
-    adj.tensorCoevaluation ▷ X ≫ adj.counit.app X = (λ_ X).hom := by
+    (Adjunction.tensorCoevaluation adj) ▷ X ≫ adj.counit.app X = (λ_ X).hom := by
   have key : adj.unit.app (𝟙_ C) ▷ X ≫ adj.counit.app (𝟙_ C ⊗ X) = 𝟙 (𝟙_ C ⊗ X) :=
     adj.left_triangle_components (𝟙_ C)
   have hnat : ((λ_ X).inv ▷ Y) ▷ X ≫ adj.counit.app (𝟙_ C ⊗ X)
       = adj.counit.app X ≫ (λ_ X).inv := adj.counit.naturality (λ_ X).inv
-  rw [adj.unit_app_unit_eq, comp_whiskerRight, Category.assoc, hnat, ← Category.assoc] at key
-  exact (cancel_mono (λ_ X).inv).mp (by rw [key, Iso.hom_inv_id])
+  rw [(Adjunction.unit_app_unit_eq adj), comp_whiskerRight, CategoryTheory.Category.assoc, hnat, ← CategoryTheory.Category.assoc] at key
+  exact (CategoryTheory.cancel_mono (λ_ X).inv).mp (by rw [key, CategoryTheory.Iso.hom_inv_id])
 
 end Adjunction
 
 /-- The adjunction `tensorRight X ⊣ tensorRight Y` attached to an exact pairing is compatible
 with the tensor structure. -/
 @[stacks 0FFR]
-theorem ExactPairing.isTensorCompatible_tensorRightAdjunction (X Y : C) [ExactPairing X Y] :
-    (tensorRightAdjunction X Y).IsTensorCompatible := by
+theorem ExactPairing.isTensorCompatible_tensorRightAdjunction (X Y : C) [CategoryTheory.ExactPairing X Y] :
+    (Adjunction.IsTensorCompatible (CategoryTheory.tensorRightAdjunction X Y)) := by
   intro W Z Z' f
   simp only [tensorRightAdjunction_homEquiv]
   refine (Equiv.eq_symm_apply _).mp ?_
-  have h := tensorRightHomEquiv_tensor (X := Z') (X' := W) (Y := X) (Y' := Y) (Z := Z) (Z' := W)
-    (tensorRightHomEquiv Z' X Y Z f) (𝟙 W)
+  have h := CategoryTheory.tensorRightHomEquiv_tensor (X := Z') (X' := W) (Y := X) (Y' := Y) (Z := Z) (Z' := W)
+    (CategoryTheory.tensorRightHomEquiv Z' X Y Z f) (𝟙 W)
   simp only [Equiv.symm_apply_apply, id_tensorHom] at h
   exact h.symm
 
 /-- The candidate evaluation of the adjunction attached to an exact pairing is the evaluation of
 that pairing. -/
-theorem tensorRightAdjunction_tensorEvaluation (X Y : C) [ExactPairing X Y] :
-    (tensorRightAdjunction X Y).tensorEvaluation = ε_ X Y := by
+theorem tensorRightAdjunction_tensorEvaluation (X Y : C) [CategoryTheory.ExactPairing X Y] :
+    (Adjunction.tensorEvaluation (CategoryTheory.tensorRightAdjunction X Y)) = ε_ X Y := by
   have hcoh : (λ_ Y).inv ▷ X ≫ (α_ (𝟙_ C) Y X).hom ≫ (λ_ (Y ⊗ X)).hom = 𝟙 (Y ⊗ X) := by
     monoidal
   rw [Adjunction.tensorEvaluation_def, tensorRightAdjunction_homEquiv]
@@ -200,18 +203,19 @@ theorem tensorRightAdjunction_tensorEvaluation (X Y : C) [ExactPairing X Y] :
 the first object is an equivalence.** For an invertible object `X` of a monoidal category this
 identifies a left dual of `X` as a tensor inverse of `X`, the pairing being the trivializing
 isomorphism. -/
-theorem ExactPairing.isIso_evaluation (X Y : C) [ExactPairing X Y]
-    [(tensorRight X).IsEquivalence] : IsIso (ε_ X Y) := by
+theorem ExactPairing.isIso_evaluation (X Y : C) [CategoryTheory.ExactPairing X Y]
+    [(tensorRight X).IsEquivalence] : CategoryTheory.IsIso (ε_ X Y) := by
   rw [← tensorRightAdjunction_tensorEvaluation X Y]
-  exact (tensorRightAdjunction X Y).isIso_tensorEvaluation
+  exact (Adjunction.isIso_tensorEvaluation (CategoryTheory.tensorRightAdjunction X Y))
 
 namespace Adjunction.IsTensorCompatible
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {X Y : C} {adj : tensorRight X ⊣ tensorRight Y}
 
 /-- The inverse form of tensor compatibility: tensoring on the left by `W` also commutes with the
 inverse of the adjunction bijection. -/
-theorem homEquiv_symm (h : adj.IsTensorCompatible) (W Z Z' : C) (g : Z' ⟶ Z ⊗ Y) :
+theorem homEquiv_symm (h : (Adjunction.IsTensorCompatible adj)) (W Z Z' : C) (g : Z' ⟶ Z ⊗ Y) :
     (adj.homEquiv (W ⊗ Z') (W ⊗ Z)).symm (W ◁ g ≫ (α_ W Z Y).inv)
       = (α_ W Z' X).hom ≫ W ◁ (adj.homEquiv Z' Z).symm g := by
   have key := h W Z Z' ((adj.homEquiv Z' Z).symm g)
@@ -220,60 +224,60 @@ theorem homEquiv_symm (h : adj.IsTensorCompatible) (W Z Z' : C) (g : Z' ⟶ Z �
 
 /-- For a tensor-compatible adjunction, every component of the unit is determined by the
 candidate coevaluation. -/
-theorem unit_app (h : adj.IsTensorCompatible) (W : C) :
-    adj.unit.app W = (ρ_ W).inv ≫ W ◁ adj.tensorCoevaluation ≫ (α_ W X Y).inv := by
+theorem unit_app (h : (Adjunction.IsTensorCompatible adj)) (W : C) :
+    adj.unit.app W = (ρ_ W).inv ≫ W ◁ (Adjunction.tensorCoevaluation adj) ≫ (α_ W X Y).inv := by
   have key := h W X (𝟙_ C) (λ_ X).hom
-  rw [adj.homEquiv_unit, Functor.flip_obj_map, curriedTensor_map_app,
-    MonoidalCategory.triangle] at key
+  rw [adj.homEquiv_unit, CategoryTheory.Functor.flip_obj_map, curriedTensor_map_app,
+    triangle] at key
   have hnat : adj.unit.app (W ⊗ 𝟙_ C) ≫ ((ρ_ W).hom ▷ X) ▷ Y = (ρ_ W).hom ≫ adj.unit.app W :=
     (adj.unit.naturality (ρ_ W).hom).symm
   rw [hnat] at key
-  rw [adj.tensorCoevaluation_def, ← key]
+  rw [(Adjunction.tensorCoevaluation_def adj), ← key]
   simp
 
 /-- For a tensor-compatible adjunction, every component of the counit is determined by the
 candidate evaluation. -/
-theorem counit_app (h : adj.IsTensorCompatible) (W : C) :
-    adj.counit.app W = (α_ W Y X).hom ≫ W ◁ adj.tensorEvaluation ≫ (ρ_ W).hom := by
+theorem counit_app (h : (Adjunction.IsTensorCompatible adj)) (W : C) :
+    adj.counit.app W = (α_ W Y X).hom ≫ W ◁ (Adjunction.tensorEvaluation adj) ≫ (ρ_ W).hom := by
   have key := h.homEquiv_symm W (𝟙_ C) Y (λ_ Y).inv
-  rw [adj.homEquiv_counit, Functor.flip_obj_map, curriedTensor_map_app] at key
+  rw [adj.homEquiv_counit, CategoryTheory.Functor.flip_obj_map, curriedTensor_map_app] at key
   have hcoh : W ◁ (λ_ Y).inv ≫ (α_ W (𝟙_ C) Y).inv = (ρ_ W).inv ▷ Y := by monoidal
   rw [hcoh] at key
   have hnat : ((ρ_ W).inv ▷ Y) ▷ X ≫ adj.counit.app (W ⊗ 𝟙_ C)
       = adj.counit.app W ≫ (ρ_ W).inv := adj.counit.naturality (ρ_ W).inv
   rw [hnat] at key
-  rw [adj.tensorEvaluation_def, ← Category.assoc, ← key]
+  rw [(Adjunction.tensorEvaluation_def adj), ← CategoryTheory.Category.assoc, ← key]
   simp
 
 /-- The `evaluation_coevaluation` triangle identity for the candidate coevaluation and evaluation
 of a tensor-compatible adjunction. -/
-theorem evaluation_coevaluation (h : adj.IsTensorCompatible) :
-    adj.tensorCoevaluation ▷ X ≫ (α_ X Y X).hom ≫ X ◁ adj.tensorEvaluation
+theorem evaluation_coevaluation (h : (Adjunction.IsTensorCompatible adj)) :
+    (Adjunction.tensorCoevaluation adj) ▷ X ≫ (α_ X Y X).hom ≫ X ◁ (Adjunction.tensorEvaluation adj)
       = (λ_ X).hom ≫ (ρ_ X).inv := by
   have key : adj.unit.app (𝟙_ C) ▷ X ≫ adj.counit.app (𝟙_ C ⊗ X) = 𝟙 (𝟙_ C ⊗ X) :=
     adj.left_triangle_components (𝟙_ C)
   rw [h.unit_app, h.counit_app] at key
-  rw [← Category.id_comp ((λ_ X).hom ≫ (ρ_ X).inv), ← key]
+  rw [← CategoryTheory.Category.id_comp ((λ_ X).hom ≫ (ρ_ X).inv), ← key]
   monoidal
 
 /-- The `coevaluation_evaluation` triangle identity for the candidate coevaluation and evaluation
 of a tensor-compatible adjunction. -/
-theorem coevaluation_evaluation (h : adj.IsTensorCompatible) :
-    Y ◁ adj.tensorCoevaluation ≫ (α_ Y X Y).inv ≫ adj.tensorEvaluation ▷ Y
+theorem coevaluation_evaluation (h : (Adjunction.IsTensorCompatible adj)) :
+    Y ◁ (Adjunction.tensorCoevaluation adj) ≫ (α_ Y X Y).inv ≫ (Adjunction.tensorEvaluation adj) ▷ Y
       = (ρ_ Y).hom ≫ (λ_ Y).inv := by
   have key : adj.unit.app (𝟙_ C ⊗ Y) ≫ adj.counit.app (𝟙_ C) ▷ Y = 𝟙 (𝟙_ C ⊗ Y) :=
     adj.right_triangle_components (𝟙_ C)
   rw [h.unit_app, h.counit_app] at key
-  rw [← Category.comp_id ((ρ_ Y).hom ≫ (λ_ Y).inv), ← key]
+  rw [← CategoryTheory.Category.comp_id ((ρ_ Y).hom ≫ (λ_ Y).inv), ← key]
   monoidal
 
 /-- **The converse direction of Stacks 0FFR.** A tensor-compatible adjunction
 `tensorRight X ⊣ tensorRight Y` exhibits `Y` as a left dual of `X`: its candidate coevaluation
 and evaluation satisfy both triangle identities of an exact pairing. -/
 @[instance_reducible, stacks 0FFR]
-def exactPairing (h : adj.IsTensorCompatible) : ExactPairing X Y where
-  coevaluation' := adj.tensorCoevaluation
-  evaluation' := adj.tensorEvaluation
+def exactPairing (h : (Adjunction.IsTensorCompatible adj)) : CategoryTheory.ExactPairing X Y where
+  coevaluation' := (Adjunction.tensorCoevaluation adj)
+  evaluation' := (Adjunction.tensorEvaluation adj)
   coevaluation_evaluation' := h.coevaluation_evaluation
   evaluation_coevaluation' := h.evaluation_coevaluation
 
@@ -287,22 +291,22 @@ back to `ε₁ : Y₁ ⊗ X ⟶ 𝟙_ C`. The isomorphism is `CategoryTheory.rig
 already among morphisms compatible with the coevaluations, by the bijection
 `tensorLeftHomEquiv`. -/
 @[stacks 0FFR]
-theorem ExactPairing.existsUnique_iso (X Y₁ Y₂ : C) [ExactPairing X Y₁] [ExactPairing X Y₂] :
+theorem ExactPairing.existsUnique_iso (X Y₁ Y₂ : C) [CategoryTheory.ExactPairing X Y₁] [CategoryTheory.ExactPairing X Y₂] :
     ∃! e : Y₁ ≅ Y₂, η_ X Y₁ ≫ X ◁ e.hom = η_ X Y₂ ∧ e.hom ▷ X ≫ ε_ X Y₂ = ε_ X Y₁ := by
   have key : ∀ f g : Y₁ ⟶ Y₂, η_ X Y₁ ≫ X ◁ f = η_ X Y₁ ≫ X ◁ g → f = g := fun f g h => by
-    have h' := congrArg (tensorLeftHomEquiv (𝟙_ C) X Y₁ Y₂).symm h
-    rw [tensorLeftHomEquiv_symm_coevaluation_comp_whiskerLeft,
-      tensorLeftHomEquiv_symm_coevaluation_comp_whiskerLeft] at h'
-    exact (cancel_epi _).mp h'
-  have hη : η_ X Y₁ ≫ X ◁ (rightDualIso ‹ExactPairing X Y₁› ‹ExactPairing X Y₂›).hom
+    have h' := congrArg (CategoryTheory.tensorLeftHomEquiv (𝟙_ C) X Y₁ Y₂).symm h
+    rw [CategoryTheory.tensorLeftHomEquiv_symm_coevaluation_comp_whiskerLeft,
+      CategoryTheory.tensorLeftHomEquiv_symm_coevaluation_comp_whiskerLeft] at h'
+    exact (CategoryTheory.cancel_epi _).mp h'
+  have hη : η_ X Y₁ ≫ X ◁ (CategoryTheory.rightDualIso ‹CategoryTheory.ExactPairing X Y₁› ‹CategoryTheory.ExactPairing X Y₂›).hom
       = η_ X Y₂ := by
-    have h := @coevaluation_comp_rightAdjointMate C _ _ X X ⟨Y₂⟩ ⟨Y₁⟩ (𝟙 X)
-    rwa [MonoidalCategory.id_whiskerRight, Category.comp_id] at h
-  have hε : (rightDualIso ‹ExactPairing X Y₁› ‹ExactPairing X Y₂›).hom ▷ X ≫ ε_ X Y₂
+    have h := @CategoryTheory.coevaluation_comp_rightAdjointMate C _ _ X X ⟨Y₂⟩ ⟨Y₁⟩ (𝟙 X)
+    rwa [id_whiskerRight, CategoryTheory.Category.comp_id] at h
+  have hε : (CategoryTheory.rightDualIso ‹CategoryTheory.ExactPairing X Y₁› ‹CategoryTheory.ExactPairing X Y₂›).hom ▷ X ≫ ε_ X Y₂
       = ε_ X Y₁ := by
-    have h := @rightAdjointMate_comp_evaluation C _ _ X X ⟨Y₂⟩ ⟨Y₁⟩ (𝟙 X)
-    rwa [MonoidalCategory.whiskerLeft_id, Category.id_comp] at h
-  exact ⟨_, ⟨hη, hε⟩, fun e he => Iso.ext (key _ _ (he.1.trans hη.symm))⟩
+    have h := @CategoryTheory.rightAdjointMate_comp_evaluation C _ _ X X ⟨Y₂⟩ ⟨Y₁⟩ (𝟙 X)
+    rwa [whiskerLeft_id, CategoryTheory.Category.id_comp] at h
+  exact ⟨_, ⟨hη, hε⟩, fun e he => CategoryTheory.Iso.ext (key _ _ (he.1.trans hη.symm))⟩
 
 end CategoryTheory
 
@@ -313,3 +317,4 @@ of `X` are compared by `rightDualIso : ExactPairing X Y₁ → ExactPairing X Y�
 (Mathlib's `leftDualIso` is the mirror statement, for `ExactPairing Y₁ X` and `ExactPairing Y₂ X`).
 The uniqueness of that isomorphism is `CategoryTheory.ExactPairing.existsUnique_iso`. -/
 add_to_stacks 0FFR CategoryTheory.rightDualIso
+end Stacks

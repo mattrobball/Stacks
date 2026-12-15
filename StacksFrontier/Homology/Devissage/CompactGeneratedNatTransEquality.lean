@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.Homology.Devissage.CompactGeneratedNatTrans
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -78,8 +79,8 @@ by this dévissage: it has to be proved where its two sides are constructed.
 * [The Stacks Project, Tag 0E2A](https://stacks.math.columbia.edu/tag/0E2A)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.Functor CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.ObjectProperty
 
 namespace StacksDraft.CompactDevissage
 
@@ -95,7 +96,7 @@ variable {D : Type u} [Category.{v} D] {D' : Type u'} [Category.{v'} D']
 /-- Agreement of `Φ` and `Ψ` at an object only depends on the isomorphism class of that object:
 conjugating by the image of an isomorphism is the same operation on both. -/
 lemma eq_app_of_iso {X Y : D} (e : X ≅ Y) (h : Φ.app X = Ψ.app X) : Φ.app Y = Ψ.app Y := by
-  have key (Θ : F ⟶ G) : Θ.app Y = inv (F.map e.hom) ≫ Θ.app X ≫ G.map e.hom := by
+  have key (Θ : F ⟶ G) : Θ.app Y = CategoryTheory.inv (F.map e.hom) ≫ Θ.app X ≫ G.map e.hom := by
     rw [← Θ.naturality e.hom, IsIso.inv_hom_id_assoc]
   rw [key Φ, key Ψ, h]
 
@@ -232,3 +233,4 @@ end Triangulated
 end StacksDraft.CompactDevissage
 
 end
+end Stacks

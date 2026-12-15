@@ -104,7 +104,7 @@ structure CanonicalExtSpectralSequence
   e₁Iso (p q : ℤ) :
     ((extSpectralSequence K filtered).1.page 1).X (p, q) ≅
       AddCommGrpCat.of
-      (DerivedCategory.Ext ((DerivedCategory.singleFunctor A 0).obj
+      (CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor A 0).obj
         ((DerivedCategory.homologyFunctor A p).obj M)) K (2 * p + q))
 
 /-- The spectral sequence of the canonical truncation filtration, namely the construction of
@@ -124,8 +124,8 @@ so that it can be used in reduced form. -/
 noncomputable def extOfGradedPieceShiftIso
     {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
     {X H K : DerivedCategory A} {s : ℤ} (e : X ≅ H⟦s⟧) (n m : ℤ) (hm : m + s = n) :
-    AddCommGrpCat.of (DerivedCategory.Ext X K n) ≅
-      AddCommGrpCat.of (DerivedCategory.Ext H K m) := by
+    AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext X K n) ≅
+      AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext H K m) := by
   let adj : shiftFunctor (DerivedCategory A) s ⊣ shiftFunctor (DerivedCategory A) (-s) :=
     (shiftEquiv' (DerivedCategory A) s (-s) (add_neg_cancel s)).toAdjunction
   let eK : (K⟦n⟧)⟦-s⟧ ≅ K⟦m⟧ :=
@@ -197,7 +197,7 @@ noncomputable def stupidExtSpectralSequenceE₁
     [IsGrothendieckAbelian.{w} A]
     (K : DerivedCategory A) (M' : CochainComplex A ℤ) (p q : ℤ) :
     ((stupidExtSpectralSequence K M').page 1).X (p, q) ≅
-      AddCommGrpCat.of (DerivedCategory.Ext
+      AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor A 0).obj (M'.X (-p))) K q) :=
   (extSpectralSequence K (CochainComplex.stupidTruncationFiltration M')).2 p q ≪≫
     extOfGradedPieceShiftIso (CochainComplex.stupidGradedPieceDerivedIso M' (-p))
@@ -247,8 +247,8 @@ private lemma precompCM_quasiIso
   let eL' := homologyToExt A K L'
   let eF : DerivedCategory.Q.obj L' ≅ DerivedCategory.Q.obj L :=
     asIso (DerivedCategory.Q.map f)
-  let eExt (n : ℤ) : DerivedCategory.Ext (DerivedCategory.Q.obj L)
-      K n ≃+ DerivedCategory.Ext (DerivedCategory.Q.obj L') K n :=
+  let eExt (n : ℤ) : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L)
+      K n ≃+ CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L') K n :=
     homCongrAddEquiv eF.symm (Iso.refl (K⟦n⟧))
   rw [quasiIso_iff]
   intro n
@@ -270,35 +270,35 @@ filtered complex. -/
 private lemma filteredHomMap_grMap_naturality
     {B : Type u} [Category.{v} B] [Abelian B] [IsGrothendieckAbelian.{w} B]
     (K : DerivedCategory B) {F G : CochainComplex.Filtered B} (f : F ⟶ G) (p : ℤ) :
-    (FilteredObject.gr p).map (filteredHomMap B K f) ≫
+    (CategoryTheory.FilteredObject.gr p).map (filteredHomMap B K f) ≫
         (filteredHomComplexFiltrationGrIso B K F p).hom =
         (filteredHomComplexFiltrationGrIso B K G p).hom ≫
-        Stacks.Cohomology.Locality.precompCM ((FilteredObject.gr (-p)).map f) := by
+        Stacks.Cohomology.Locality.precompCM ((CategoryTheory.FilteredObject.gr (-p)).map f) := by
   have hcomp (H : CochainComplex.Filtered B) :
-      FilteredObject.grMapπ (FilteredObject.succHom p) (filteredHomFilteredComplex B K H) ≫
+      CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) (filteredHomFilteredComplex B K H) ≫
       (filteredHomComplexFiltrationGrIso B K H p).hom =
       (filteredHomComplexFiltrationStepIso B K H p).hom ≫ Stacks.Cohomology.Locality.precompCM
-        (FilteredObject.grMapι (FilteredObject.succHom (-p)) H) := by
+        (CategoryTheory.FilteredObject.grMapι (CategoryTheory.FilteredObject.succHom (-p)) H) := by
     simpa only [filteredHomFilteredComplex, filteredHomComplexFiltration,
       filteredHomComplexFiltrationGrIso, filteredHomComplexFiltrationStepIso] using
       (filteredHomComplexData B K H).grIso_hom_comp p
-  apply (cancel_epi (FilteredObject.grMapπ (FilteredObject.succHom p)
+  apply (cancel_epi (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p)
     (filteredHomFilteredComplex B K G))).1
-  rw [← Category.assoc, FilteredObject.grMapπ_map]
+  rw [← Category.assoc, CategoryTheory.FilteredObject.grMapπ_map]
   dsimp [filteredHomMap]
   have hn' := congrArg
-    (fun g => g ≫ Stacks.Cohomology.Locality.precompCM ((FilteredObject.gr (-p)).map f))
+    (fun g => g ≫ Stacks.Cohomology.Locality.precompCM ((CategoryTheory.FilteredObject.gr (-p)).map f))
     (hcomp G)
   rw [Category.assoc, hcomp F]
   apply Eq.trans ?_ hn'.symm
   change ((filteredHomComplexFiltrationStepIso B K G p).hom ≫
-      Stacks.Cohomology.Locality.precompCM ((FilteredObject.quot (op (-p + 1))).map f) ≫
+      Stacks.Cohomology.Locality.precompCM ((CategoryTheory.FilteredObject.quot (op (-p + 1))).map f) ≫
       (filteredHomComplexFiltrationStepIso B K F p).inv) ≫
       (filteredHomComplexFiltrationStepIso B K F p).hom ≫
-      Stacks.Cohomology.Locality.precompCM (FilteredObject.grMapι (FilteredObject.succHom (-p)) F) =
+      Stacks.Cohomology.Locality.precompCM (CategoryTheory.FilteredObject.grMapι (CategoryTheory.FilteredObject.succHom (-p)) F) =
         _
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
-  rw [precompCM_comp, FilteredObject.grMapι_map, ← precompCM_comp]
+  rw [precompCM_comp, CategoryTheory.FilteredObject.grMapι_map, ← precompCM_comp]
   rfl
 
 /-- If a morphism of filtered complexes is a quasi-isomorphism on every graded piece, then so is
@@ -306,18 +306,18 @@ the induced morphism of filtered Hom complexes. -/
 private lemma filteredHomMap_grMap_quasiIso
     {B : Type u} [Category.{v} B] [Abelian B] [IsGrothendieckAbelian.{w} B]
     (K : DerivedCategory B) {F G : CochainComplex.Filtered B} (f : F ⟶ G)
-    (hf : ∀ p : ℤ, QuasiIso ((FilteredObject.gr p).map f))
+    (hf : ∀ p : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr p).map f))
     (p : ℤ) :
-    QuasiIso ((FilteredObject.gr p).map (filteredHomMap B K f)) := by
+    QuasiIso ((CategoryTheory.FilteredObject.gr p).map (filteredHomMap B K f)) := by
   refine (quasiIso_iff _).2 ?_
   intro n
   rw [quasiIsoAt_iff_isIso_homologyMap]
   let E := filteredHomComplexFiltrationGrIso B K F p
   let E' := filteredHomComplexFiltrationGrIso B K G p
-  let : QuasiIso ((FilteredObject.gr (-p)).map f) := hf (-p)
-  have hpreq := precompCM_quasiIso K ((FilteredObject.gr (-p)).map f)
+  let : QuasiIso ((CategoryTheory.FilteredObject.gr (-p)).map f) := hf (-p)
+  have hpreq := precompCM_quasiIso K ((CategoryTheory.FilteredObject.gr (-p)).map f)
   let : IsIso (HomologicalComplex.homologyMap
-      (Stacks.Cohomology.Locality.precompCM ((FilteredObject.gr (-p)).map f)) n) :=
+      (Stacks.Cohomology.Locality.precompCM ((CategoryTheory.FilteredObject.gr (-p)).map f)) n) :=
     (quasiIsoAt_iff_isIso_homologyMap _ n).1 (hpreq.quasiIsoAt n)
   let : IsIso E.hom := E.isIso_hom
   let : IsIso E'.hom := E'.isIso_hom
@@ -326,13 +326,13 @@ private lemma filteredHomMap_grMap_quasiIso
   simp only [HomologicalComplex.homologyMap_comp] at hnat'
   have hcomp : IsIso
       (HomologicalComplex.homologyMap
-        ((FilteredObject.gr p).map (filteredHomMap B K f)) n ≫
+        ((CategoryTheory.FilteredObject.gr p).map (filteredHomMap B K f)) n ≫
        HomologicalComplex.homologyMap E.hom n) := by
     rw [hnat']
     infer_instance
   exact IsIso.of_isIso_comp_right
     (HomologicalComplex.homologyMap
-      ((FilteredObject.gr p).map (filteredHomMap B K f)) n)
+      ((CategoryTheory.FilteredObject.gr p).map (filteredHomMap B K f)) n)
     (HomologicalComplex.homologyMap E.hom n)
 
 /-- Shrinking Hom universes preserves the property of being a quasi-isomorphism on every graded
@@ -340,8 +340,8 @@ piece. -/
 private lemma shrinkGrMap_quasiIso
     {A : Type u} [Category.{v} A] [Abelian A] [IsGrothendieckAbelian.{w} A]
     {F G : CochainComplex.Filtered A} (f : F ⟶ G)
-    (hf : ∀ p : ℤ, QuasiIso ((FilteredObject.gr p).map f)) (p : ℤ) :
-    QuasiIso ((FilteredObject.gr p).map (shrinkFilteredComplexMap f)) := by
+    (hf : ∀ p : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr p).map f)) (p : ℤ) :
+    QuasiIso ((CategoryTheory.FilteredObject.gr p).map (shrinkFilteredComplexMap f)) := by
   let e := ShrinkHoms.equivalence.{w} A
   let eC := e.mapHomologicalComplex (ComplexShape.up ℤ)
   let : e.functor.Additive := by
@@ -354,16 +354,16 @@ private lemma shrinkGrMap_quasiIso
   let : e.functor.PreservesHomology := by infer_instance
   have : Limits.PreservesColimitsOfShape Limits.WalkingParallelPair eC.functor := by
     infer_instance
-  let stepF := F.filtration.step (FilteredObject.succHom p)
-  let stepG := G.filtration.step (FilteredObject.succHom p)
-  let eF : eC.functor.obj ((FilteredObject.gr p).obj F) ≅
-      (FilteredObject.gr p).obj (shrinkFilteredComplex F) :=
+  let stepF := (CategoryTheory.Filtration.step F.filtration (CategoryTheory.FilteredObject.succHom p))
+  let stepG := (CategoryTheory.Filtration.step G.filtration (CategoryTheory.FilteredObject.succHom p))
+  let eF : eC.functor.obj ((CategoryTheory.FilteredObject.gr p).obj F) ≅
+      (CategoryTheory.FilteredObject.gr p).obj (shrinkFilteredComplex F) :=
     Limits.PreservesCokernel.iso eC.functor stepF
-  let eG : eC.functor.obj ((FilteredObject.gr p).obj G) ≅
-      (FilteredObject.gr p).obj (shrinkFilteredComplex G) :=
+  let eG : eC.functor.obj ((CategoryTheory.FilteredObject.gr p).obj G) ≅
+      (CategoryTheory.FilteredObject.gr p).obj (shrinkFilteredComplex G) :=
     Limits.PreservesCokernel.iso eC.functor stepG
-  let m := (FilteredObject.gr p).map f
-  let m' := (FilteredObject.gr p).map (shrinkFilteredComplexMap f)
+  let m := (CategoryTheory.FilteredObject.gr p).map f
+  let m' := (CategoryTheory.FilteredObject.gr p).map (shrinkFilteredComplexMap f)
   let mE := eC.functor.map m
   have hstep : stepF ≫ f.natTrans.app (op p) =
       f.natTrans.app (op (p + 1)) ≫ stepG := by
@@ -391,17 +391,17 @@ private lemma extSpectralSequenceIsoOfFilteredQuasiIso
     {A : Type u} [Category.{v} A] [Abelian A] [IsGrothendieckAbelian.{w} A]
     [HasDerivedCategory.{w} A]
     (K : DerivedCategory A) {F G : CochainComplex.Filtered A} (f : F ⟶ G)
-    (hf : ∀ p : ℤ, QuasiIso ((FilteredObject.gr p).map f)) :
+    (hf : ∀ p : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr p).map f)) :
     Nonempty ((extSpectralSequence K F).1 ≅ (extSpectralSequence K G).1) := by
   let φ := extSpectralSequence_map K f
   have hfirst : IsIso
       (φ.hom 1 (show (1 : ℤ) ≤ 1 from le_rfl)) := by
-    have hgr (p : ℤ) : QuasiIso ((FilteredObject.gr p).map (extFilteredHomMap K f)) := by
+    have hgr (p : ℤ) : QuasiIso ((CategoryTheory.FilteredObject.gr p).map (extFilteredHomMap K f)) := by
       let e := ShrinkHoms.equivalence.{w} A
       let eC := e.mapHomologicalComplex (ComplexShape.up ℤ)
       let _std := HasDerivedCategory.standard (ShrinkHoms A)
       let K' := DerivedCategory.Q.obj (eC.functor.obj (DerivedCategory.Q.objPreimage K))
-      change QuasiIso ((FilteredObject.gr p).map
+      change QuasiIso ((CategoryTheory.FilteredObject.gr p).map
         (filteredHomMap (ShrinkHoms A) K' (shrinkFilteredComplexMap f)))
       exact filteredHomMap_grMap_quasiIso (B := ShrinkHoms A) K'
         (shrinkFilteredComplexMap f) (shrinkGrMap_quasiIso f hf) p

@@ -60,6 +60,7 @@ That family of triangles is the *stupid filtration* of `K`.
   `≤ p`, the projection `K ⟶ σ^{≤p}K` is an isomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -72,7 +73,7 @@ universe w v u
 
 section Projection
 
-open HomologicalComplex ComplexShape
+open _root_.HomologicalComplex ComplexShape
 
 variable {A : Type*} [Category* A] [HasZeroMorphisms A] [HasZeroObject A]
   {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
@@ -106,7 +107,7 @@ noncomputable def descStupidTrunc [e.IsTruncLE] {L : HomologicalComplex A c'}
     · obtain ⟨j, hj⟩ := hj'
       obtain ⟨i, hi⟩ := e.mem_prev (by rw [hj]; exact hij')
       rw [descStupidTruncf_eq K e f hi, descStupidTruncf_eq K e f hj,
-        K.stupidTrunc_d_eq e hi hj]
+        (Stacks.HomologicalComplex.stupidTrunc_d_eq K e hi hj)]
       simp only [Category.assoc, Iso.inv_hom_id_assoc, HomologicalComplex.Hom.comm]
     · exact (L.isZero_X_of_isStrictlySupported e j' (by simpa using hj')).eq_of_tgt _ _
 
@@ -123,7 +124,7 @@ end Projection
 
 section Tower
 
-open HomologicalComplex ComplexShape
+open _root_.HomologicalComplex ComplexShape
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
   (K : CochainComplex C ℤ)
@@ -149,7 +150,7 @@ noncomputable abbrev stupidTruncLEXIso (a n : ℤ) (h : n ≤ a) :
 `stupidTruncLEXIso K p i h`. -/
 theorem πStupidTruncLE_f_of_le (p i : ℤ) (h : i ≤ p) :
     (K.πStupidTrunc (embeddingUpIntLE p)).f i = (stupidTruncLEXIso K p i h).inv :=
-  K.πStupidTrunc_f_eq (embeddingUpIntLE p) _
+  (Stacks.HomologicalComplex.πStupidTrunc_f_eq K (embeddingUpIntLE p) _)
 
 /-- In a retained degree, the projection `K ⟶ σ^{≤a}K` is an isomorphism. -/
 lemma isIso_πStupidTruncLE_f (a n : ℤ) (h : n ≤ a) :
@@ -160,7 +161,7 @@ lemma isIso_πStupidTruncLE_f (a n : ℤ) (h : n ≤ a) :
 theorem stupidTruncLE_d_eq (a i j : ℤ) (hi : i ≤ a) (hj : j ≤ a) :
     (K.stupidTrunc (embeddingUpIntLE a)).d i j =
       (stupidTruncLEXIso K a i hi).hom ≫ K.d i j ≫ (stupidTruncLEXIso K a j hj).inv :=
-  K.stupidTrunc_d_eq _ _ _
+  (Stacks.HomologicalComplex.stupidTrunc_d_eq K _ _ _)
 
 /-- The comparison `σ^{≤b}K ⟶ σ^{≤a}K` for `a ≤ b`: the smaller truncation is strictly supported
 in degrees `≤ b`, so the projection of `K` onto it factors through `σ^{≤b}K`. -/
@@ -179,7 +180,7 @@ lemma π_stupidTruncLEMapLE {a b : ℤ} (h : a ≤ b) :
     have := CochainComplex.isStrictlyLE_of_le (K.stupidTrunc (embeddingUpIntLE a)) a b h
     change (K.πStupidTrunc (embeddingUpIntLE b)).f n ≫
       (descStupidTrunc K (embeddingUpIntLE b) (K.πStupidTrunc (embeddingUpIntLE a))).f n = _
-    rw [descStupidTrunc_f K (embeddingUpIntLE b) _ hi, K.πStupidTrunc_f_eq _ hi]
+    rw [descStupidTrunc_f K (embeddingUpIntLE b) _ hi, (Stacks.HomologicalComplex.πStupidTrunc_f_eq K _ hi)]
     simp
   · exact (isZero_stupidTruncLE_X K a n (by omega)).eq_of_tgt _ _
 
@@ -267,7 +268,7 @@ end Tower
 
 section ShortExact
 
-open HomologicalComplex ComplexShape
+open _root_.HomologicalComplex ComplexShape
 
 variable {C : Type u} [Category.{v} C] [Abelian C] (K : CochainComplex C ℤ)
 
@@ -301,7 +302,7 @@ end ShortExact
 
 section Triangles
 
-open HomologicalComplex ComplexShape DerivedCategory
+open _root_.HomologicalComplex ComplexShape DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   (K : CochainComplex C ℤ)
@@ -365,3 +366,4 @@ end Triangles
 end StacksDraft.StupidTruncation
 
 end
+end Stacks

@@ -54,18 +54,20 @@ Stacks 08K1 for the base changes of `Z₀ ⟶ Y₀`.
 * [Stacks Project, Tag 0CZD](https://stacks.math.columbia.edu/tag/0CZD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.MorphismDescentSystem
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 /-- The descent system obtained by replacing the source `X₀` by a closed subspace `Z₀` of it. -/
 noncomputable def restrictSource (D : MorphismDescentSystem B S hS hZ I) (Z₀ : Subfunctor D.source₀)
@@ -85,9 +87,9 @@ noncomputable def restrictSource (D : MorphismDescentSystem B S hS hZ I) (Z₀ :
 
 /-- The pullback of a quasi-coherent module of finite type is quasi-coherent of finite type. -/
 private theorem modulePullback_isQuasicoherent_isFiniteType {X₀ X' : AlgebraicSpaces B S hS}
-    (π : X' ⟶ X₀) (F₀ : Modules.{u, u} B S hS X₀.obj X₀.property) (hF₀ : F₀.IsQuasicoherentOnSite)
+    (π : X' ⟶ X₀) (F₀ : Modules.{u, u} B S hS X₀.obj X₀.property) (hF₀ : (SheafOfModules.IsQuasicoherentOnSite F₀))
     (hF₀ft : SheafOfModules.IsFiniteTypeOnSite F₀) :
-    ((modulePullback B S hS π).obj F₀).IsQuasicoherentOnSite ∧
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS π).obj F₀)) ∧
       SheafOfModules.IsFiniteTypeOnSite ((modulePullback B S hS π).obj F₀) ∧
         PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS X'.obj X'.property).J
           ((modulePullback B S hS π).obj F₀).val :=
@@ -101,13 +103,13 @@ support of the pullback of `F₀` to `B' ×_{B₀} X₀` is properness of the ba
 `Z₀ ⟶ Y₀`, for `Z₀` the scheme-theoretic support of `F₀`. -/
 theorem isProper_schemeTheoreticSupport_comp_iff (D : MorphismDescentSystem B S hS hZ I)
     (F₀ : Modules.{u, u} B S hS D.source₀ D.source₀_isAlgebraicSpace)
-    (hF₀ : F₀.IsQuasicoherentOnSite) (hF₀ft : SheafOfModules.IsFiniteTypeOnSite F₀)
+    (hF₀ : (SheafOfModules.IsQuasicoherentOnSite F₀)) (hF₀ft : SheafOfModules.IsFiniteTypeOnSite F₀)
     (ft : IsLocallyOfFiniteType B S hS D.map₀)
     (hZ₀ : IsClosedSubspace B S hS
       (schemeTheoreticSupport B S hS ⟨D.source₀, D.source₀_isAlgebraicSpace⟩ F₀))
     {B' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (b : B' ⟶ D.base.obj (op D.initial))
-    (hX' : IsAlgebraicSpace B S hS (pullback b D.sourceToBase))
-    (hY' : IsAlgebraicSpace B S hS (pullback b D.targetToBase))
+    (hX' : IsAlgebraicSpace B S hS (Limits.pullback b D.sourceToBase))
+    (hY' : IsAlgebraicSpace B S hS (Limits.pullback b D.targetToBase))
     (h : pullback.fst b D.sourceToBase ≫ b =
       (pullback.snd b D.sourceToBase ≫ D.map₀) ≫ D.targetToBase)
     (h' : pullback.fst b ((schemeTheoreticSupport B S hS ⟨D.source₀, D.source₀_isAlgebraicSpace⟩
@@ -115,9 +117,9 @@ theorem isProper_schemeTheoreticSupport_comp_iff (D : MorphismDescentSystem B S 
       (pullback.snd b ((schemeTheoreticSupport B S hS ⟨D.source₀, D.source₀_isAlgebraicSpace⟩
         F₀).ι ≫ D.sourceToBase) ≫ (schemeTheoreticSupport B S hS
           ⟨D.source₀, D.source₀_isAlgebraicSpace⟩ F₀).ι ≫ D.map₀) ≫ D.targetToBase) :
-    IsProper B S hS ((schemeTheoreticSupport B S hS ⟨pullback b D.sourceToBase, hX'⟩
+    IsProper B S hS ((schemeTheoreticSupport B S hS ⟨Limits.pullback b D.sourceToBase, hX'⟩
         ((modulePullback B S hS (ObjectProperty.homMk (pullback.snd b D.sourceToBase) :
-          (⟨pullback b D.sourceToBase, hX'⟩ : AlgebraicSpaces B S hS) ⟶
+          (⟨Limits.pullback b D.sourceToBase, hX'⟩ : AlgebraicSpaces B S hS) ⟶
             ⟨D.source₀, D.source₀_isAlgebraicSpace⟩)).obj F₀)).ι ≫
         pullback.lift (pullback.fst b D.sourceToBase)
           (pullback.snd b D.sourceToBase ≫ D.map₀) h) ↔
@@ -128,7 +130,7 @@ theorem isProper_schemeTheoreticSupport_comp_iff (D : MorphismDescentSystem B S 
           F₀).ι ≫ D.sourceToBase) ≫ (schemeTheoreticSupport B S hS
             ⟨D.source₀, D.source₀_isAlgebraicSpace⟩ F₀).ι ≫ D.map₀) h') := by
   set X₀ : AlgebraicSpaces B S hS := ⟨D.source₀, D.source₀_isAlgebraicSpace⟩
-  set X' : AlgebraicSpaces B S hS := ⟨pullback b D.sourceToBase, hX'⟩
+  set X' : AlgebraicSpaces B S hS := ⟨Limits.pullback b D.sourceToBase, hX'⟩
   set π : X' ⟶ X₀ := ObjectProperty.homMk (pullback.snd b D.sourceToBase)
   set Z₀ := schemeTheoreticSupport B S hS X₀ F₀
   set F' := (modulePullback B S hS π).obj F₀
@@ -139,7 +141,7 @@ theorem isProper_schemeTheoreticSupport_comp_iff (D : MorphismDescentSystem B S 
   have hT : IsClosed T := @isClosed_supportOfSheaf_of_isFiniteTypeOnSite _ _ _ _ _ _ hF'ft
   have hmft : IsLocallyOfFiniteType B S hS m :=
     isLocallyOfFiniteType_baseChange_of_isPullback hX' D.source₀_isAlgebraicSpace hY'
-      D.target₀_isAlgebraicSpace (isPullback_pullback_lift_snd b h D.map₀_over) ft
+      D.target₀_isAlgebraicSpace (CategoryTheory.Limits.isPullback_pullback_lift_snd b h D.map₀_over) ft
   obtain ⟨hZ', -⟩ := exists_isClosedSubspace_schemeTheoreticSupport B S hS X' F' hF' hF'pft
   have hZ'T : Set.range (pointsMap B S hS (schemeTheoreticSupport B S hS X' F').toFunctor
       (schemeTheoreticSupport B S hS X' F').ι) = T :=
@@ -157,9 +159,9 @@ theorem isProper_schemeTheoreticSupport_comp_iff (D : MorphismDescentSystem B S 
     (by rw [Category.assoc, pullback.condition])
   have hk : IsPullback (pullback.snd b (Z₀.ι ≫ D.sourceToBase)) k Z₀.ι
       (pullback.snd b D.sourceToBase) :=
-    isPullback_pullback_lift_snd b _ rfl
+    CategoryTheory.Limits.isPullback_pullback_lift_snd b _ rfl
   have hsqP : IsPullback (Z₀.fromPreimage π.hom) P.ι Z₀.ι π.hom :=
-    Subfunctor.isPullback_preimage π.hom Z₀
+    CategoryTheory.Subfunctor.isPullback_preimage π.hom Z₀
   let e := hk.flip.isoIsPullback _ _ hsqP.flip
   have hkm : k ≫ m = pullback.lift (pullback.fst b (Z₀.ι ≫ D.sourceToBase))
       (pullback.snd b (Z₀.ι ≫ D.sourceToBase) ≫ Z₀.ι ≫ D.map₀) h' := by
@@ -179,7 +181,7 @@ scheme-theoretic support of `F` is proper over `Y`, then the scheme-theoretic su
 is proper over `Y_i` for some stage `i ≥ 0`. This proves Stacks 08K2. -/
 theorem exists_isProper_schemeTheoreticSupport_mapAt (D : MorphismDescentSystem B S hS hZ I)
     (F₀ : Modules.{u, u} B S hS D.source₀ D.source₀_isAlgebraicSpace)
-    [F₀.IsQuasicoherentOnSite] [SheafOfModules.IsFiniteTypeOnSite F₀]
+    [(SheafOfModules.IsQuasicoherentOnSite F₀)] [SheafOfModules.IsFiniteTypeOnSite F₀]
     (ft : IsLocallyOfFiniteType B S hS D.map₀)
     (proper : IsProper B S hS ((schemeTheoreticSupport B S hS
       ⟨D.sourceLimit, D.sourceLimit_isAlgebraicSpace⟩
@@ -193,7 +195,7 @@ theorem exists_isProper_schemeTheoreticSupport_mapAt (D : MorphismDescentSystem 
         (pullback.snd (D.baseAtToInitial i hi) D.sourceToBase) :
           (⟨D.sourceAt i hi, D.sourceAt_isAlgebraicSpace i hi⟩ : AlgebraicSpaces B S hS) ⟶
             ⟨D.source₀, D.source₀_isAlgebraicSpace⟩)).obj F₀)).ι ≫ D.mapAt i hi) := by
-  have hF₀ : F₀.IsQuasicoherentOnSite := inferInstance
+  have hF₀ : (SheafOfModules.IsQuasicoherentOnSite F₀) := inferInstance
   have hF₀ft : SheafOfModules.IsFiniteTypeOnSite F₀ := inferInstance
   obtain ⟨hZ₀, -⟩ := exists_isClosedSubspace_schemeTheoreticSupport B S hS
     ⟨D.source₀, D.source₀_isAlgebraicSpace⟩ F₀ hF₀
@@ -225,7 +227,7 @@ read through `AlgebraicGeometry.Space.hasProperSupport_tfae`: properness over th
 support of a quasi-coherent module of finite type is properness of its scheme-theoretic support. -/
 theorem exists_hasProperSupport_mapAt (D : MorphismDescentSystem B S hS hZ I)
     (F₀ : Modules.{u, u} B S hS D.source₀ D.source₀_isAlgebraicSpace)
-    [F₀.IsQuasicoherentOnSite] [SheafOfModules.IsFiniteTypeOnSite F₀]
+    [(SheafOfModules.IsQuasicoherentOnSite F₀)] [SheafOfModules.IsFiniteTypeOnSite F₀]
     (ft : IsLocallyOfFiniteType B S hS D.map₀) (ftLimit : IsLocallyOfFiniteType B S hS D.mapLimit)
     (proper : HasProperSupport B S hS D.sourceLimit_isAlgebraicSpace D.targetLimit_isAlgebraicSpace
       D.mapLimit ftLimit ((SheafOfModules.toSheaf _).obj
@@ -240,7 +242,7 @@ theorem exists_hasProperSupport_mapAt (D : MorphismDescentSystem B S hS hZ I)
             (pullback.snd (D.baseAtToInitial i hi) D.sourceToBase) :
               (⟨D.sourceAt i hi, D.sourceAt_isAlgebraicSpace i hi⟩ : AlgebraicSpaces B S hS) ⟶
                 ⟨D.source₀, D.source₀_isAlgebraicSpace⟩)).obj F₀)) := by
-  have hF₀ : F₀.IsQuasicoherentOnSite := inferInstance
+  have hF₀ : (SheafOfModules.IsQuasicoherentOnSite F₀) := inferInstance
   have hF₀ft : SheafOfModules.IsFiniteTypeOnSite F₀ := inferInstance
   obtain ⟨hq, hft, hpft⟩ := modulePullback_isQuasicoherent_isFiniteType (ObjectProperty.homMk
     (pullback.snd (limit.π D.base (op D.initial)) D.sourceToBase) :
@@ -253,7 +255,7 @@ theorem exists_hasProperSupport_mapAt (D : MorphismDescentSystem B S hS hZ I)
   have ftAt : IsLocallyOfFiniteType B S hS (D.mapAt i hi) :=
     isLocallyOfFiniteType_baseChange_of_isPullback (D.sourceAt_isAlgebraicSpace i hi)
       D.source₀_isAlgebraicSpace (D.targetAt_isAlgebraicSpace i hi) D.target₀_isAlgebraicSpace
-      (isPullback_pullback_lift_snd _ _ D.map₀_over) ft
+      (CategoryTheory.Limits.isPullback_pullback_lift_snd _ _ D.map₀_over) ft
   obtain ⟨hq', hft', hpft'⟩ := modulePullback_isQuasicoherent_isFiniteType (ObjectProperty.homMk
     (pullback.snd (D.baseAtToInitial i hi) D.sourceToBase) :
       (⟨D.sourceAt i hi, D.sourceAt_isAlgebraicSpace i hi⟩ : AlgebraicSpaces B S hS) ⟶
@@ -266,3 +268,4 @@ theorem exists_hasProperSupport_mapAt (D : MorphismDescentSystem B S hS hZ I)
 end AlgebraicGeometry.Space.MorphismDescentSystem
 
 end
+end Stacks

@@ -88,7 +88,7 @@ theorem numerSection_restrict (hf : f ∈ 𝒮 d) (n : ℕ)
   refine (bijective_mulTrivSection 𝒮 hf (n : ℤ) F (hV.trans hW)).1 ?_
   refine Eq.trans (mulTrivSection_restrict 𝒮 F hf (n : ℤ) hW hV
       (numerSection 𝒮 F hf n hW x)).symm ?_
-  refine Eq.trans (congrArg ((twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.map (homOfLE hV).op)
+  refine Eq.trans (congrArg ((ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((n : ℤ) * d)).val.map (homOfLE hV).op)
     (mulTrivSection_numerSection 𝒮 F hf n hW x)) ?_
   refine Eq.trans (map_map 𝒮 F (le_top : W ≤ ⊤) hV _) ?_
   exact (mulTrivSection_numerSection 𝒮 F hf n (hV.trans hW) x).symm
@@ -118,11 +118,11 @@ theorem numerSection_chart_compare {g : S} (hf : f ∈ 𝒮 d) (hg : g ∈ 𝒮 
 theorem twistSection_eq_zero_of_cover {k : ℤ} {ι : Type*}
     (V : ι → Opens (ProjectiveSpectrum.top 𝒮))
     (hcov : ∀ y : ProjectiveSpectrum.top 𝒮, ∃ i, y ∈ V i)
-    (u : (twistSheafOfModules 𝒮 F k).val.obj (op (⊤ : Opens (ProjectiveSpectrum.top 𝒮))))
-    (h : ∀ i, (twistSheafOfModules 𝒮 F k).val.map (homOfLE (le_top : V i ≤ ⊤)).op u = 0) :
+    (u : (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F k).val.obj (op (⊤ : Opens (ProjectiveSpectrum.top 𝒮))))
+    (h : ∀ i, (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F k).val.map (homOfLE (le_top : V i ≤ ⊤)).op u = 0) :
     u = 0 := by
   apply TopCat.Presheaf.IsSheaf.section_ext
-    (U := op (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) (twistSheafOfModules 𝒮 F k).isSheaf
+    (U := op (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F k).isSheaf
   intro y _
   obtain ⟨i, hi⟩ := hcov y
   exact ⟨V i, le_top, hi, (h i).trans (map_zero _).symm⟩
@@ -255,18 +255,18 @@ theorem exists_chart_numerator
 
 /-- Restriction of a section of a twist of `ℱ` to a smaller open. -/
 abbrev resT (k : ℤ) {V W : Opens (ProjectiveSpectrum.top 𝒮)} (hVW : V ≤ W)
-    (y : (twistSheafOfModules 𝒮 F k).val.obj (op W)) :
-    (twistSheafOfModules 𝒮 F k).val.obj (op V) :=
-  (twistSheafOfModules 𝒮 F k).val.map (homOfLE hVW).op y
+    (y : (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F k).val.obj (op W)) :
+    (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F k).val.obj (op V) :=
+  (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F k).val.map (homOfLE hVW).op y
 
 /-- Two sections of a twist over an open which agree on every member of a cover of it are
 equal. -/
 theorem twistSection_eq_of_cover {k : ℤ} {ι : Type*} (W : Opens (ProjectiveSpectrum.top 𝒮))
     (V : ι → Opens (ProjectiveSpectrum.top 𝒮)) (hV : ∀ i, V i ≤ W)
     (hcov : ∀ y : ProjectiveSpectrum.top 𝒮, y ∈ W → ∃ i, y ∈ V i)
-    (a b : (twistSheafOfModules 𝒮 F k).val.obj (op W))
+    (a b : (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F k).val.obj (op W))
     (h : ∀ i, resT 𝒮 F k (hV i) a = resT 𝒮 F k (hV i) b) : a = b := by
-  apply TopCat.Presheaf.IsSheaf.section_ext (U := op W) (twistSheafOfModules 𝒮 F k).isSheaf
+  apply TopCat.Presheaf.IsSheaf.section_ext (U := op W) (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F k).isSheaf
   intro y hy
   obtain ⟨i, hi⟩ := hcov y hy
   exact ⟨V i, hV i, hi, h i⟩
@@ -274,17 +274,17 @@ theorem twistSection_eq_of_cover {k : ℤ} {ι : Type*} (W : Opens (ProjectiveSp
 /-- **A compatible family of sections of a twist over an open cover of `Proj 𝒮` glues.** -/
 theorem exists_glue {k : ℤ} {ι : Type u} (V : ι → Opens (ProjectiveSpectrum.top 𝒮))
     (hsup : (⨆ i, V i) = (⊤ : Opens (ProjectiveSpectrum.top 𝒮)))
-    (a : ∀ i, (twistSheafOfModules 𝒮 F k).val.obj (op (V i)))
-    (ha : TopCat.Presheaf.IsCompatible (twistSheafOfModules 𝒮 F k).val.presheaf V a) :
-    ∃ b : (twistSheafOfModules 𝒮 F k).val.obj (op (⊤ : Opens (ProjectiveSpectrum.top 𝒮))),
+    (a : ∀ i, (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F k).val.obj (op (V i)))
+    (ha : TopCat.Presheaf.IsCompatible (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F k).val.presheaf V a) :
+    ∃ b : (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F k).val.obj (op (⊤ : Opens (ProjectiveSpectrum.top 𝒮))),
       ∀ i, resT 𝒮 F k (le_top : V i ≤ ⊤) b = a i := by
   obtain ⟨b, hb, -⟩ := TopCat.Presheaf.IsSheaf.isSheafUniqueGluing
-    (twistSheafOfModules 𝒮 F k).isSheaf V a ha
-  refine ⟨(twistSheafOfModules 𝒮 F k).val.presheaf.map (eqToHom hsup.symm).op b, fun i => ?_⟩
+    (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F k).isSheaf V a ha
+  refine ⟨(ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F k).val.presheaf.map (eqToHom hsup.symm).op b, fun i => ?_⟩
   have hcomp : (eqToHom hsup.symm).op ≫ (homOfLE (le_top : V i ≤ ⊤)).op =
       (Opens.leISup V i).op := Subsingleton.elim _ _
-  change (twistSheafOfModules 𝒮 F k).val.presheaf.map (homOfLE (le_top : V i ≤ ⊤)).op
-      ((twistSheafOfModules 𝒮 F k).val.presheaf.map (eqToHom hsup.symm).op b) = a i
+  change (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F k).val.presheaf.map (homOfLE (le_top : V i ≤ ⊤)).op
+      ((ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F k).val.presheaf.map (eqToHom hsup.symm).op b) = a i
   rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, hcomp]
   exact hb i
 
@@ -392,7 +392,7 @@ theorem exists_pow_smul_eq_zero_of_numerSection_eq_zero
         (DirectSum.of (twistSections 𝒮 F) (n * d) s) hfk' ⟨s, rfl⟩) ?_
       rw [awayToSection_mk_pow 𝒮 hf (hg i) k hfk']
       exact hek i
-    refine Eq.trans (congrArg ((twistSheafOfModules 𝒮 F (((k + n : ℕ) : ℤ) * d)).val.map
+    refine Eq.trans (congrArg ((ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F (((k + n : ℕ) : ℤ) * d)).val.map
       (homOfLE (le_top : ProjectiveSpectrum.basicOpen 𝒮 (g i) ≤ ⊤)).op) hdc.symm) ?_
     refine Eq.trans (mulTrivSection_numerSection 𝒮 F (hg i) (k + n)
       (le_refl (ProjectiveSpectrum.basicOpen 𝒮 (g i)))
@@ -566,7 +566,7 @@ theorem exists_numerSection_eq
       (val_chartFrac_restrict 𝒮 (hg j) (hg i) (hij i j)) _).symm
     exact congrArg (mulTrivSection 𝒮 (hg i) ((N + k : ℕ) : ℤ) F (hij i j)) hinner
   have hcompat' : TopCat.Presheaf.IsCompatible
-      (twistSheafOfModules 𝒮 F (((N + k : ℕ) : ℤ) * d)).val.presheaf
+      (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F (((N + k : ℕ) : ℤ) * d)).val.presheaf
       (fun i => ProjectiveSpectrum.basicOpen 𝒮 (g i))
       (fun i => mulTrivSection 𝒮 (hg i) ((N + k : ℕ) : ℤ) F
         (le_refl (ProjectiveSpectrum.basicOpen 𝒮 (g i)))

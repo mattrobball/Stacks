@@ -46,7 +46,8 @@ in the universe of `R`.
 
 @[expose] public section
 
-open IsLocalRing Polynomial
+namespace Stacks
+open _root_.IsLocalRing Polynomial
 
 universe u w z t
 
@@ -552,7 +553,7 @@ private theorem stage_injective (L : FiniteIntermediateField (ResidueField R) Ω
 /-- The union is ind-étale over `Rh`. -/
 private theorem ind_etale_union :
     (CommAlgCat.etale.{u} Rh).ind.{u} (CommAlgCat.of Rh (union R Rh Ω e)) :=
-  _root_.ind_etale_union (fun L => lift R Rh Ω e L) (fun _ _ h => liftMap h)
+  Stacks.ind_etale_union (fun L => lift R Rh Ω e L) (fun _ _ h => liftMap h)
 
 /-- The residue field of the union is separably closed. -/
 private theorem isSepClosed_residueField_union [IsSepClosed Ω] :
@@ -588,7 +589,7 @@ private theorem isSepClosure_of_ringEquiv {K K' Ω : Type*} [Field K] [Field K']
 attribute [local instance] unionAlgebra
   IsLocalRing.FiniteEtaleLocalResidueLift.henselianLocalRing_union
 
-open CategoryTheory FiniteEtaleLocalResidueLift in
+open CategoryTheory _root_.Stacks.IsLocalRing.FiniteEtaleLocalResidueLift in
 /-- **The strict henselization as a union of finite étale extensions of the henselization**
 (Stacks 0BSL). Let `R → Rh` be a henselization of the local ring `R` and let `κsep` be a separable
 algebraic closure of the residue field `κ` of `R`, identified with that of `Rh` by `e`. For every
@@ -615,14 +616,14 @@ theorem IsLocalRing.IsHenselization.exists_strictHenselization_iUnion_finiteEtal
         (A : ∀ L, FiniteEtaleLocalResidueLift.{u, u, u} R Rh κsep e L)
         (map : ∀ {L L'}, L ≤ L' → A L →ₐ[Rh] A L') (ι : ∀ L, A L →ₐ[Rh] Rsh),
         (∀ L L' (h : L ≤ L') (f : A L →ₐ[Rh] A L'), f = map h ↔
-          ∀ a, residue _ (f a) = residueMap (A L) (A L') (IntermediateField.inclusion h)
+          ∀ a, residue _ (f a) = Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.residueMap (A L) (A L') (IntermediateField.inclusion h)
             (residue _ a)) ∧
         (∀ L, map (le_refl L) = AlgHom.id Rh (A L)) ∧
         (∀ L₁ L₂ L₃ (h₁₂ : L₁ ≤ L₂) (h₂₃ : L₂ ≤ L₃),
           (map h₂₃).comp (map h₁₂) = map (h₁₂.trans h₂₃)) ∧
         (∀ L (B : FiniteEtaleLocalResidueLift.{u, u, t} R Rh κsep e L),
           ∃! f : A L ≃ₐ[Rh] B,
-            ∀ a, residue B (f a) = residueMap (A L) B (RingHom.id L) (residue _ a)) ∧
+            ∀ a, residue B (f a) = Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.residueMap (A L) B (RingHom.id L) (residue _ a)) ∧
         (∀ L L' (h : L ≤ L') a, ι L' (map h a) = ι L a) ∧
         (∀ L, Function.Injective (ι L)) ∧ (∀ x, ∃ L a, ι L a = x) ∧
         HenselianLocalRing Rsh ∧ IsSepClosed (ResidueField Rsh) ∧
@@ -634,19 +635,21 @@ theorem IsLocalRing.IsHenselization.exists_strictHenselization_iUnion_finiteEtal
   simp only [Algebra.algebraMap_self, RingHom.id_apply] at he
   let : Algebra (ResidueField Rh) κsep :=
     ((algebraMap (ResidueField R) κsep).comp e.symm.toRingHom).toAlgebra
-  let : Algebra R (union R Rh κsep e) :=
-    ((algebraMap Rh (union R Rh κsep e)).comp (algebraMap R Rh)).toAlgebra
-  have : IsScalarTower R Rh (union R Rh κsep e) := .of_algebraMap_eq' rfl
-  have hRh := isHenselization_union (R := R) (Rh := Rh) (Ω := κsep) (e := e)
-  refine ⟨e, he, isSepClosure_of_ringEquiv e, union R Rh κsep e, inferInstance, inferInstance,
-    inferInstance, inferInstance, inferInstance, lift R Rh κsep e, fun h => liftMap h,
-    unionStage, fun _ _ h f => eq_liftMap_iff h f, liftMap_refl, fun _ _ _ => liftMap_comp,
-    fun L B => existsUnique_algEquiv _ B, fun _ _ h a => unionStage_liftMap h a,
-    stage_injective, Ring.DirectLimit.exists_of, inferInstance,
-    isSepClosed_residueField_union, hRh, ?_⟩
+  let : Algebra R (Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.union R Rh κsep e) :=
+    ((algebraMap Rh (Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.union R Rh κsep e)).comp (algebraMap R Rh)).toAlgebra
+  have : IsScalarTower R Rh (Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.union R Rh κsep e) := .of_algebraMap_eq' rfl
+  have hRh := Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.isHenselization_union (R := R) (Rh := Rh) (Ω := κsep) (e := e)
+  refine ⟨e, he, isSepClosure_of_ringEquiv e, Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.union R Rh κsep e, inferInstance, inferInstance,
+    inferInstance, inferInstance, inferInstance, Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.lift R Rh κsep e, fun h => Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.liftMap h,
+    Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.unionStage, fun _ _ h f => Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.eq_liftMap_iff h f, Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.liftMap_refl, fun _ _ _ => Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.liftMap_comp,
+    fun L B => Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.existsUnique_algEquiv _ B, fun _ _ h a => Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.unionStage_liftMap h a,
+    Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.stage_injective, Ring.DirectLimit.exists_of, inferInstance,
+    Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.isSepClosed_residueField_union, hRh, ?_⟩
   refine IsHenselization.of_ind_etale inferInstance
     (CommAlgCat.ind_etale_comp
-      (IsHenselization.ind_etale_of_universe_le (R := R) (L := ResidueField R)) ind_etale_union)
-    ⟨unionResidueFieldEquiv.symm, fun r => ?_⟩
-  rw [RingEquiv.symm_apply_eq, unionResidueFieldEquiv_residue,
-    IsScalarTower.algebraMap_apply R Rh, unionResidue_algebraMap, ← he, RingEquiv.symm_apply_apply]
+      (IsHenselization.ind_etale_of_universe_le (R := R) (L := ResidueField R))
+      Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.ind_etale_union)
+    ⟨Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.unionResidueFieldEquiv.symm, fun r => ?_⟩
+  rw [RingEquiv.symm_apply_eq, Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.unionResidueFieldEquiv_residue,
+    IsScalarTower.algebraMap_apply R Rh, Stacks.IsLocalRing.FiniteEtaleLocalResidueLift.unionResidue_algebraMap, ← he, RingEquiv.symm_apply_apply]
+end Stacks

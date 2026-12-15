@@ -43,13 +43,15 @@ of the `F / IⁿF` into a single section of `F`.
 * [Stacks Project, Tag 0EIF](https://stacks.math.columbia.edu/tag/0EIF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 variable {A : Type u} [CommRing A] (I : Ideal A)
 
@@ -97,6 +99,7 @@ theorem moduleCatOf_app_apply (M : ModuleCat.{v} A) (x : M) :
 end AdicCompletion
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {A : Type u} [CommRing A] (I : Ideal A) {ι : Type*} {c : ComplexShape ι}
 
@@ -142,10 +145,10 @@ theorem exists_cyclesMap_eq_of_surjective_cyclesMap_toTermwiseAdicCompletion
     (hπ : ∀ (m n : ℕ) (h : m ≤ n), π n ≫ T.map (homOfLE h).op = π m)
     (hsurj : ∀ (n : ℕ) (p : ℤ), Function.Surjective ((π n).f p).hom)
     (hker : ∀ (n : ℕ) (p : ℤ), LinearMap.ker ((π n).f p).hom = I ^ n • ⊤)
-    (hZ : Function.Surjective (cyclesMap (toTermwiseAdicCompletion I K) 1).hom)
+    (hZ : Function.Surjective (_root_.HomologicalComplex.cyclesMap (toTermwiseAdicCompletion I K) 1).hom)
     (z : ∀ n : ℕ, (T.obj (op n)).cycles 1)
-    (hz : ∀ (m n : ℕ) (h : m ≤ n), (cyclesMap (T.map (homOfLE h).op) 1).hom (z n) = z m) :
-    ∃ w : K.cycles 1, ∀ n : ℕ, (cyclesMap (π n) 1).hom w = z n := by
+    (hz : ∀ (m n : ℕ) (h : m ≤ n), (_root_.HomologicalComplex.cyclesMap (T.map (homOfLE h).op) 1).hom (z n) = z m) :
+    ∃ w : K.cycles 1, ∀ n : ℕ, (_root_.HomologicalComplex.cyclesMap (π n) 1).hom w = z n := by
   classical
   -- the transition maps of the system, read on the representatives
   have hπf (m n : ℕ) (h : m ≤ n) (p : ℤ) (y : K.X p) :
@@ -153,9 +156,9 @@ theorem exists_cyclesMap_eq_of_surjective_cyclesMap_toTermwiseAdicCompletion
     rw [← hπ m n h]
     rfl
   have hiCycles {L L' : CochainComplex (ModuleCat.{v} A) ℤ} (φ : L ⟶ L') (a : L.cycles 1) :
-      (L'.iCycles 1).hom ((cyclesMap φ 1).hom a) = (φ.f 1).hom ((L.iCycles 1).hom a) := by
-    change ((cyclesMap φ 1) ≫ L'.iCycles 1).hom a = (L.iCycles 1 ≫ φ.f 1).hom a
-    rw [cyclesMap_i]
+      (L'.iCycles 1).hom ((_root_.HomologicalComplex.cyclesMap φ 1).hom a) = (φ.f 1).hom ((L.iCycles 1).hom a) := by
+    change ((_root_.HomologicalComplex.cyclesMap φ 1) ≫ L'.iCycles 1).hom a = (L.iCycles 1 ≫ φ.f 1).hom a
+    rw [_root_.HomologicalComplex.cyclesMap_i]
   have hinj (L : CochainComplex (ModuleCat.{v} A) ℤ) :
       Function.Injective (L.iCycles 1).hom :=
     (ModuleCat.mono_iff_injective _).1 inferInstance
@@ -186,7 +189,7 @@ theorem exists_cyclesMap_eq_of_surjective_cyclesMap_toTermwiseAdicCompletion
     change ((T.obj (op n)).d 1 2).hom (((π n).f 1).hom (y n)) = 0
     rw [hy]
     change ((T.obj (op n)).iCycles 1 ≫ (T.obj (op n)).d 1 2).hom (z n) = 0
-    rw [iCycles_d]
+    rw [_root_.HomologicalComplex.iCycles_d]
     rfl
   obtain ⟨c, hc⟩ := exists_iCycles_eq (termwiseAdicCompletion I K) 1 x
     (by rw [CochainComplex.next]; exact hdx)
@@ -203,3 +206,4 @@ end Lift
 end HomologicalComplex
 
 end
+end Stacks

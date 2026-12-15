@@ -38,15 +38,17 @@ of `X` on `X_étale` from it.
   `X`, a sheaf of topological rings on `X_étale`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A presentation of a sheaf on the big fppf site of `S` as the colimit of a sequence of sheaves
 represented by affine schemes along thickenings: the datum whose existence is Stacks 0AIJ's
@@ -59,7 +61,7 @@ structure CountablePresentation (X : FppfSheaf B S hS) where
     Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (diagram.map f))
   /-- The sheaf is the colimit of the stages. -/
   iso : X ≅ colimit (diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
 
 /-- A countably indexed sheaf has a sequential presentation. -/
 theorem nonempty_countablePresentation {X : FppfSheaf B S hS}
@@ -77,9 +79,9 @@ noncomputable abbrev stage (n : ℕ) : BigFppfOver B S hS :=
 
 /-- The colimit injection `Xₙ ⟶ X`. -/
 noncomputable abbrev stageι (n : ℕ) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (P.stage n) ⟶ X :=
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (P.stage n) ⟶ X :=
   colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) n ≫ P.iso.inv
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) n ≫ P.iso.inv
 
 /-- The reduction `V = (X₀)_red` of the first stage, as an object of the site. -/
 noncomputable abbrev reductionObj : BigFppfOver B S hS :=
@@ -87,28 +89,28 @@ noncomputable abbrev reductionObj : BigFppfOver B S hS :=
 
 /-- The inclusion of `V = (X₀)_red` into `X`. -/
 noncomputable abbrev reductionInclusion :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj P.reductionObj ⟶ X :=
-  (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj P.reductionObj ⟶ X :=
+  (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
     (siteReductionMap B S hS (P.stage 0)) ≫ P.stageι 0
 
 /-- **Each stage maps to `X` by a representable thickening** (Stacks 0AI9). The presentation is
 reindexed by `ULift ℕ`, which lives in the universe of the objects of the site, to apply the
 statement there; the reindexing is final, so it does not change the colimit. -/
 theorem isThickening_stageι (n : ℕ) :
-    MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) (P.stageι n) := by
   have hc : Monotone (ULift.down : ULift.{u + 1, 0} ℕ → ℕ) := fun _ _ h ↦ h
   let e := hc.functor
   have : Functor.Final e := hc.final_functor_iff.mpr fun n ↦ ⟨ULift.up n, le_rfl⟩
   let G := P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let iso' : X ≅ colimit ((e ⋙ P.diagram) ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) :=
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) :=
     P.iso ≪≫ (Functor.Final.colimitIso e G).symm
   have key : colimit.ι ((e ⋙ P.diagram) ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (ULift.up n) ≫ iso'.symm.hom =
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (ULift.up n) ≫ iso'.symm.hom =
       P.stageι n := by
     change colimit.ι (e ⋙ G) (ULift.up n) ≫ (Functor.Final.colimitIso e G).hom ≫ P.iso.inv = _
     rw [← Category.assoc, Functor.Final.ι_colimitIso_hom]
@@ -123,15 +125,15 @@ theorem isReduction_reductionInclusion :
   classical
   let JT := BigFppfOver.topology B S hS
   let _ : JT.Subcanonical := bigFppfOver_subcanonical B S hS
-  let F := Sheaf.sheafifiedYoneda JT
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda JT
   let Pr := MorphismProperty.inverseImage
-    (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+    (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have _ : Pr.RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   have _ : Pr.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
   let _ : PreservesLimitsOfShape WalkingCospan F := by
-    dsimp [F, Sheaf.sheafifiedYoneda]
+    dsimp [F, CategoryTheory.Sheaf.sheafifiedYoneda]
     infer_instance
   have hr : MorphismProperty.relative F Pr P.reductionInclusion :=
     MorphismProperty.comp_mem _ _ _
@@ -141,7 +143,7 @@ theorem isReduction_reductionInclusion :
     relative_uliftYoneda_of_sheafifiedYoneda B S hS Pr hr
   let ε : F ⋙ sheafToPresheaf JT (Type (u + 1)) ≅
       uliftYoneda.{u + 1} (C := BigFppfOver B S hS) :=
-    Functor.isoWhiskerRight (Sheaf.sheafifiedYonedaIsoUliftYoneda' JT)
+    Functor.isoWhiskerRight (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' JT)
         (sheafToPresheaf JT (Type (u + 1))) ≪≫ JT.uliftYonedaCompSheafToPresheaf
   have hatlas : (uliftYoneda.{u + 1}).obj P.reductionObj ≅ (F.obj P.reductionObj).obj :=
     (ε.app P.reductionObj).symm
@@ -169,8 +171,8 @@ noncomputable def reductionIso (R : Reduction B S hS X) :
 
 /-- The reduction `V = (X₀)_red` of `X` is an affine scheme. -/
 theorem isAffine_reductionObj :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj P.reductionObj) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (P.stage 0)) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P.reductionObj) := by
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (P.stage 0)) :=
     BigAffineFppf.isAffine_toScheme_obj B S hS (P.diagram.obj 0)
   exact isAffine_toScheme_obj_siteReduction B S hS (P.stage 0)
 
@@ -211,3 +213,4 @@ end CountablePresentation
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

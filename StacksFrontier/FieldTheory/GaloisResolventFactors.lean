@@ -27,7 +27,8 @@ permutation `π_σ`, and
 
 @[expose] public section
 
-open Polynomial Finset Nat
+namespace Stacks
+open _root_.Polynomial Finset Nat
 
 namespace Polynomial
 
@@ -391,7 +392,7 @@ theorem exists_factors_galoisResolvent {K : Type*} [Field K] {m : ℕ} (f : K[X]
     ext τ
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
     rw [← minpoly.isIntegrallyClosed_dvd_iff (hint π₀), hTC]
-    refine Iff.trans (mul_eq_zero.trans (or_iff_right (pow_ne_zero _ hΔψ))) ?_
+    refine Iff.trans (_root_.mul_eq_zero.trans (or_iff_right (pow_ne_zero _ hΔψ))) ?_
     rw [hΨL, Polynomial.map_prod, eval_prod]
     simp only [Polynomial.map_sub, map_X, map_C, eval_sub, eval_X, eval_C, hσtt]
     rw [Finset.prod_eq_zero_iff]
@@ -418,3 +419,4 @@ theorem exists_factors_galoisResolvent {K : Type*} [Field K] {m : ℕ} (f : K[X]
     simpa only [mul_assoc] using card_fixed_conj (πσ * σ g) π
 
 end Polynomial
+end Stacks

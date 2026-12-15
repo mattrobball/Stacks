@@ -71,17 +71,19 @@ spaces over the residue field of that point through Tag 0CUW.
 * [Stacks Project, Tag 0CUW](https://stacks.math.columbia.edu/tag/0CUW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0E16, part (1).** The composite of two morphisms of algebraic spaces with locally
 Noetherian fibres is Gorenstein at a point of its source as soon as the first is Gorenstein
@@ -210,3 +212,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

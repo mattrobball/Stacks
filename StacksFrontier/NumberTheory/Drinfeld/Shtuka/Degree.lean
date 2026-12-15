@@ -72,9 +72,9 @@ abbrev geometricPoint : Over (Spec (.of k)) :=
 variable (X : Over (Spec (.of k)))
 
 /-- **The base change `X_Ω` of a curve has dimension at most one.** -/
-theorem topologicalKrullDim_product_geometricPoint_le_one [IsCurve k X.hom] :
+theorem topologicalKrullDim_product_geometricPoint_le_one [AlgebraicGeometry.IsCurve k X.hom] :
     topologicalKrullDim (product X (geometricPoint k Ω)) ≤ 1 :=
-  topologicalKrullDim_pullback_le_one k Ω X.hom
+  AlgebraicGeometry.topologicalKrullDim_pullback_le_one k Ω X.hom
 
 /-- The structure morphism `X_Ω ⟶ Spec Ω`. -/
 abbrev fibreStructureMap : product X (geometricPoint k Ω) ⟶ Spec (.of Ω) :=
@@ -85,33 +85,33 @@ instance [IsProper X.hom] : IsProper (fibreStructureMap Ω X) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsProper)
     (IsPullback.of_hasPullback X.hom (geometricPoint k Ω).hom) ‹_›
 
-variable [IsCurve k X.hom] [IsProper X.hom]
+variable [AlgebraicGeometry.IsCurve k X.hom] [IsProper X.hom]
 
 /-- **The degree of a vector bundle on the geometric fibre** `X_Ω`: the degree
 `χ(E) - rank · χ(𝒪)` over `Ω`. -/
 def fibreDegree (E : (product X (geometricPoint k Ω)).Modules) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] : ℤ :=
-  curveDegree Ω (fibreStructureMap Ω X) (topologicalKrullDim_product_geometricPoint_le_one Ω X)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] : ℤ :=
+  AlgebraicGeometry.curveDegree Ω (fibreStructureMap Ω X) (topologicalKrullDim_product_geometricPoint_le_one Ω X)
     E r
 
 variable {Ω X}
 
 /-- The degree on the geometric fibre is an isomorphism invariant. -/
 theorem fibreDegree_eq_of_iso {E E' : (product X (geometricPoint k Ω)).Modules} (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' r] (e : E ≅ E') :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' r] (e : E ≅ E') :
     fibreDegree Ω X E r = fibreDegree Ω X E' r :=
-  curveDegree_eq_of_iso _ _ _ r e
+  AlgebraicGeometry.curveDegree_eq_of_iso _ _ _ r e
 
 /-- **The degree on the geometric fibre is additive** in short exact sequences of vector
 bundles. -/
 theorem fibreDegree_add_of_shortExact (S : ShortComplex (product X (geometricPoint k Ω)).Modules)
     (hS : S.ShortExact) (r₁ r₂ r₃ : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₁ r₁]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₂ r₂]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₃ r₃] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₁ r₁]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₂ r₂]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₃ r₃] :
     fibreDegree Ω X S.X₂ r₂ = fibreDegree Ω X S.X₁ r₁ + fibreDegree Ω X S.X₃ r₃ :=
-  curveDegree_add_of_shortExact_of_isProper Ω _ _ S hS r₁ r₂ r₃
+  AlgebraicGeometry.curveDegree_add_of_shortExact_of_isProper Ω _ _ S hS r₁ r₂ r₃
 
 /-- The short exact sequence `0 ⟶ L ⟶ E ⟶ E / L ⟶ 0` of a monomorphism. -/
 theorem shortExact_cokernel {Y : Scheme.{u}} {L E : Y.Modules} (ι : L ⟶ E) [Mono ι] :
@@ -126,8 +126,8 @@ one satisfies `2 deg L - deg E ≤ μ`. -/
 def IsBoundedAtPoint (μ : ℤ) (𝓔 : Shtuka p f hcard X (geometricPoint k Ω) 2) : Prop :=
   haveI := 𝓔.isFiniteLocallyFreeOfRank_E
   ∀ (L : (product X (geometricPoint k Ω)).Modules) (ι : L ⟶ 𝓔.E) [Mono ι]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (cokernel ι : (product X (geometricPoint k Ω)).Modules) 1],
     2 * fibreDegree Ω X L 1 - fibreDegree Ω X 𝓔.E 2 ≤ μ
 
@@ -136,8 +136,8 @@ degree along `0 ⟶ L ⟶ E ⟶ E / L ⟶ 0`. -/
 theorem isBoundedAtPoint_iff_quotient (μ : ℤ) (𝓔 : Shtuka p f hcard X (geometricPoint k Ω) 2) :
     IsBoundedAtPoint μ 𝓔 ↔
       ∀ (L : (product X (geometricPoint k Ω)).Modules) (ι : L ⟶ 𝓔.E) [Mono ι]
-        [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1]
-        [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+        [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1]
+        [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (cokernel ι : (product X (geometricPoint k Ω)).Modules) 1],
         fibreDegree Ω X L 1 - fibreDegree Ω X (cokernel ι) 1 ≤ μ := by
   have := 𝓔.isFiniteLocallyFreeOfRank_E
@@ -153,9 +153,9 @@ theorem IsBoundedAtPoint.of_iso {μ : ℤ} {𝓔 𝓕 : Shtuka p f hcard X (geom
   have := 𝓕.isFiniteLocallyFreeOfRank_E
   intro L ι _ _ _
   let eE : 𝓔.E ≅ 𝓕.E := (forget p f hcard X _ 2).mapIso e
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (cokernel (ι ≫ eE.inv) : (product X (geometricPoint k Ω)).Modules) 1 :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} (cokernelCompIsIso eE.inv ι).symm ‹_›
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} (cokernelCompIsIso eE.inv ι).symm ‹_›
   have := h L (ι ≫ eE.inv)
   rwa [fibreDegree_eq_of_iso 2 eE] at this
 

@@ -238,56 +238,56 @@ open Stacks.Frobenius Stacks.EtaleCohomology Stacks.GroupCohomology
 
 section Curve
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
+  [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
-  (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (n : ℕ) [NeZero n]
+  (y : Stacks.AlgebraicGeometry.GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (n : ℕ) [NeZero n]
 
 /-- **`ρ_μ`: the `n`-th roots of unity `μ_n(k̄)` as a finite `ℤ/n`-module with a continuous action
 of `π₁(X, x̄)`**, acting through `π₁(X, x̄) ⟶ π₁(Spec k) ≅ Gal(k^{sep}/k) ≅ Aut(k̄/k)`
 (`AlgebraicGeometry.geometricGaloisProjection`). Its underlying module is `ULift μ_n(k̄)`, in the
 module universe of the representations of Tag 0DV5. -/
-def cyclotomicContinuousModule :
-    letI := connectedSpace_of_isCurve B X f
-    FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod n) (EtaleFundamentalGroup X.obj
-      (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)) :=
-  letI := connectedSpace_of_isCurve B X f
+def _root_.Stacks.AlgebraicGeometry.cyclotomicContinuousModule :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod n) (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+      (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom)) :=
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
   rootsOfUnityFiniteTypeContinuousModule.{u, u + 1, u + 1} n
-    (geometricGaloisProjection B X f kbar y)
+    (Stacks.AlgebraicGeometry.geometricGaloisProjection B X f kbar y)
 
 omit [Smooth f] in
 /-- `γ ∈ π₁(X, x̄)` acts on `ζ ∈ μ_n(k̄)` by its image in `Aut(k̄/k)`. -/
-lemma cyclotomicContinuousModule_ρ_apply
-    (γ : letI := connectedSpace_of_isCurve B X f
-      EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))
+lemma _root_.Stacks.AlgebraicGeometry.cyclotomicContinuousModule_ρ_apply
+    (γ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom))
     (z : ULift.{u + 1} (Additive (_root_.rootsOfUnity n kbar))) :
-    (((cyclotomicContinuousModule B X f kbar y n).obj.obj.obj.ρ γ).asHom.hom z :
+    (((Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n).obj.obj.obj.ρ γ).asHom.hom z :
         ULift.{u + 1} (Additive (_root_.rootsOfUnity n kbar))) =
       ULift.up (Additive.ofMul
-        (galoisRootsOfUnity k kbar n (geometricGaloisProjection B X f kbar y γ) z.down.toMul)) :=
+        (galoisRootsOfUnity k kbar n (Stacks.AlgebraicGeometry.geometricGaloisProjection B X f kbar y γ) z.down.toMul)) :=
   rfl
 
 omit [Smooth f] in
 /-- **The image of `π₁(X_k̄, η̄)` acts trivially on `μ_n(k̄)`**: it is the kernel of
 `π₁(X, x̄) ⟶ Aut(k̄/k)` (`AlgebraicGeometry.ker_geometricGaloisProjection`). -/
-lemma cyclotomicContinuousModule_ρ_eq_one_of_mem_range
-    (γ : letI := connectedSpace_of_isCurve B X f
-      EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))
-    (hγ : letI := connectedSpace_of_isCurve B X f
-      letI := connectedSpace_fieldBaseChange f kbar
-      γ ∈ (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y).toMonoidHom.range) :
-    (cyclotomicContinuousModule B X f kbar y n).obj.obj.obj.ρ γ = 1 := by
-  let := connectedSpace_of_isCurve B X f
-  let := connectedSpace_fieldBaseChange f kbar
-  have h1 : geometricGaloisProjection B X f kbar y γ = 1 :=
-    MonoidHom.mem_ker.mp ((ker_geometricGaloisProjection B X f kbar y).symm ▸ hγ)
+lemma _root_.Stacks.AlgebraicGeometry.cyclotomicContinuousModule_ρ_eq_one_of_mem_range
+    (γ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom))
+    (hγ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+      γ ∈ (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y).toMonoidHom.range) :
+    (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n).obj.obj.obj.ρ γ = 1 := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  let := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+  have h1 : Stacks.AlgebraicGeometry.geometricGaloisProjection B X f kbar y γ = 1 :=
+    MonoidHom.mem_ker.mp ((Stacks.AlgebraicGeometry.ker_geometricGaloisProjection B X f kbar y).symm ▸ hγ)
   refine End.ext (ModuleCat.hom_ext (LinearMap.ext fun z ↦ ?_))
   change ULift.up (Additive.ofMul
-    (galoisRootsOfUnity k kbar n (geometricGaloisProjection B X f kbar y γ) z.down.toMul)) = z
+    (galoisRootsOfUnity k kbar n (Stacks.AlgebraicGeometry.geometricGaloisProjection B X f kbar y γ) z.down.toMul)) = z
   rw [h1]
   refine ULift.ext (additive_rootsOfUnity_ext ?_)
   change ((galoisRootsOfUnity k kbar n 1 z.down.toMul : kbarˣ) : kbar) = _
@@ -297,33 +297,33 @@ lemma cyclotomicContinuousModule_ρ_eq_one_of_mem_range
 underlying `π₁(X, x̄)`-module of `ρ_μ` (`AlgebraicGeometry.cyclotomicContinuousModule`), obtained
 by forgetting its `ℤ/n`-module structure. It is the coefficient module of
 `AlgebraicGeometry.cyclotomicDual`. -/
-def cyclotomicIntContinuousModule :
-    letI := connectedSpace_of_isCurve B X f
-    Stacks.Injectives.ContinuousModule.{0, u + 1, u + 1} ℤ (EtaleFundamentalGroup X.obj
-      (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)) :=
-  letI := connectedSpace_of_isCurve B X f
+def _root_.Stacks.AlgebraicGeometry.cyclotomicIntContinuousModule :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    Stacks.Injectives.ContinuousModule.{0, u + 1, u + 1} ℤ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+      (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom)) :=
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
   (Stacks.ContinuousCohomology.continuousModuleForget (ZMod n) _).obj
-    (cyclotomicContinuousModule B X f kbar y n).obj
+    (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n).obj
 
 /-- The underlying module `μ_n(k̄)` of `AlgebraicGeometry.cyclotomicIntContinuousModule` is
 finite. -/
-instance finite_cyclotomicIntContinuousModule :
-    Finite (cyclotomicIntContinuousModule B X f kbar y n).obj.obj.V :=
+instance _root_.Stacks.AlgebraicGeometry.finite_cyclotomicIntContinuousModule :
+    Finite (Stacks.AlgebraicGeometry.cyclotomicIntContinuousModule B X f kbar y n).obj.obj.V :=
   inferInstanceAs (Finite (ULift.{u + 1} (Additive (_root_.rootsOfUnity n kbar))))
 
 omit [Smooth f] in
 /-- `γ ∈ π₁(X, x̄)` acts on `ζ ∈ μ_n(k̄)`, in `AlgebraicGeometry.cyclotomicIntContinuousModule`, by
 its image in `Aut(k̄/k)`. -/
-lemma cyclotomicIntContinuousModule_ρ_apply
-    (γ : letI := connectedSpace_of_isCurve B X f
-      EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))
+lemma _root_.Stacks.AlgebraicGeometry.cyclotomicIntContinuousModule_ρ_apply
+    (γ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom))
     (z : ULift.{u + 1} (Additive (_root_.rootsOfUnity n kbar))) :
-    (((cyclotomicIntContinuousModule B X f kbar y n).obj.obj.ρ γ).asHom.hom z :
+    (((Stacks.AlgebraicGeometry.cyclotomicIntContinuousModule B X f kbar y n).obj.obj.ρ γ).asHom.hom z :
         ULift.{u + 1} (Additive (_root_.rootsOfUnity n kbar))) =
       ULift.up (Additive.ofMul
-        (galoisRootsOfUnity k kbar n (geometricGaloisProjection B X f kbar y γ) z.down.toMul)) :=
+        (galoisRootsOfUnity k kbar n (Stacks.AlgebraicGeometry.geometricGaloisProjection B X f kbar y γ) z.down.toMul)) :=
   rfl
 
 /-- **`M ↦ Hom(M, μ_n(k̄))`**, for finite `Λ`-modules `M` with a continuous action `ρ` of
@@ -331,16 +331,16 @@ lemma cyclotomicIntContinuousModule_ρ_apply
 (`γ` acting on `μ_n` through `Aut(k̄/k)`) and `op a ∈ Λᵐᵒᵖ` by `(op a · φ)(m) = φ(a m)`, as a
 finite `Λᵐᵒᵖ`-module with a continuous action, contravariantly in `M`. For `n = #Λ` this is the
 dual `M^∨(1)` of the Trace Formula chapter. -/
-def cyclotomicDual (Λ : Type) [Ring Λ] [Finite Λ] :
-    letI := connectedSpace_of_isCurve B X f
-    (FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-      (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))ᵒᵖ ⥤
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λᵐᵒᵖ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)) :=
-  letI := connectedSpace_of_isCurve B X f
-  homDualFunctor.{0, u + 1, u + 1, u + 1} Λ (cyclotomicIntContinuousModule B X f kbar y n)
+def _root_.Stacks.AlgebraicGeometry.cyclotomicDual (Λ : Type) [Ring Λ] [Finite Λ] :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    (FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+      (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))ᵒᵖ ⥤
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λᵐᵒᵖ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom)) :=
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  homDualFunctor.{0, u + 1, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.cyclotomicIntContinuousModule B X f kbar y n)
 
 end Curve
 

@@ -46,11 +46,13 @@ underlying `GradedModule.withZeroDifferential N` is `N` likewise; both identific
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe t a m v u a' v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -209,3 +211,4 @@ def SemilinearHom.ofDifferentialGraded {N : GradedModule.{t, a', m} B}
 end GradedModule
 
 end SheafOfModules
+end Stacks

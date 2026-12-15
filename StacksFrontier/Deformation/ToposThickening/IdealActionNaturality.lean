@@ -30,10 +30,11 @@ given map on quotients, and the compatibility is an equality of morphisms of she
 * [Stacks Project, Tag 08MC](https://stacks.math.columbia.edu/tag/08MC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w'
@@ -170,3 +171,4 @@ theorem idealActionMap_naturality
 end Deformation.ToposThickening
 
 end
+end Stacks

@@ -38,13 +38,13 @@ divisor (`Stacks.DeRham.BlowupTriangle.hasCentreSection_exceptional`), and hence
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open Stacks.DeRhamDirectImage AlgebraicGeometry.DeRhamLerayHirsch Stacks.AlgebraicGeometry
+open Stacks.DeRhamDirectImage _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch Stacks.AlgebraicGeometry
 open Stacks.RelativeProj (projectiveBundle projectiveBundleToBase tautologicalDatumTwist
   isInvertible_tautologicalDatumTwist)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
@@ -54,7 +54,7 @@ universe u
 
 attribute [-instance] CategoryTheory.catToReflQuiver
 
-attribute [local implicit_reducible] AlgebraicGeometry.RingedSpace.inverseImage
+attribute [local implicit_reducible] RingedSpace.inverseImage
 
 attribute [local instance] isOpenImmersion_inverseImageBaseMap
 
@@ -157,7 +157,7 @@ codimension everywhere. -/
 theorem hasDirectImageSection_centreBundle (hint : interior (Set.range i.base) = ∅) :
     HasDirectImageSection (projectiveBundleToBase Z (centreConormal i)) (i ≫ f) ((2 : ℕ) : ℤ)
       (projectiveBundleChernClass (i ≫ f) (centreConormal i)) := by
-  have hdisj : Pairwise fun (r s : ULift.{u} {r : ℕ // 0 < r}) =>
+  have hdisj : _root_.Pairwise fun (r s : ULift.{u} {r : ℕ // 0 < r}) =>
       Disjoint (Set.range (pieceMap f i r.down.val).hom.base)
         (Set.range (pieceMap f i s.down.val).hom.base) := by
     intro r s hrs

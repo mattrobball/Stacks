@@ -46,21 +46,21 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)}
   (K : KoszulChainData.{u, u, u} A φ)
 
 /-- The internal Hom complex `𝓗om^•(K, M[0])` out of the Koszul cochain complex. -/
 abbrev homComplex (M : StructureSheafModules Rc) :
     CochainComplex (StructureSheafModules Rc) ℤ :=
-  (RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K)
+  (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K)
     ((single (StructureSheafModules Rc) (ComplexShape.up ℤ) 0).obj M)).obj
 
 /-- The degree-`n` term of `𝓗om^•(K, M[0])` is `𝓗om(⋀ⁿ((O♯)ʳ), M)`. -/
 def homComplexXIso (M : StructureSheafModules Rc) (n : ℕ) :
     (homComplex Rc K M).X n ≅
-      RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower n) M :=
-  RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K) M n ≪≫
-    eqToIso (congrArg (fun N => RingedSite.internalHomSheaf (ringedSite Rc) N M)
+      AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower n) M :=
+  AlgebraicGeometry.RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K) M n ≪≫
+    eqToIso (congrArg (fun N => AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) N M)
       ((congrArg K.chain.X (neg_neg ((n : ℕ) : ℤ))).trans (K.chain_X n)))
 
 /-- **The stalk of a term of the internal Hom complex out of the Koszul complex**: the
@@ -131,20 +131,20 @@ theorem homComplexXIso_hom_app (M : StructureSheafModules Rc) (n : ℕ) (U : Ope
     (s : (commVal (Rc := Rc) ((homComplex Rc K M).X n)).obj (op U))
     (m : (commVal (Rc := Rc) (A.exteriorPower n)).obj (op U)) :
     ((homComplexXIso Rc K M n).hom.val.app (op U) s).app (op (Over.mk (𝟙 U))) m =
-      RingedSite.evalSingle (ringedSite Rc) (cochain Rc K) M U U (𝟙 U) n (-((n : ℕ) : ℤ))
+      AlgebraicGeometry.RingedSite.evalSingle (ringedSite Rc) (cochain Rc K) M U U (𝟙 U) n (-((n : ℕ) : ℤ))
         (by omega) s ((eqToHom (cochain_X_neg Rc K n).symm).val.app (op U) m) := by
   rw [homComplexXIso, Iso.trans_hom, eqToIso.hom]
-  refine (RingedSite.eqToHom_internalHomSheaf_source_app (ringedSite Rc) (cochain_X_neg Rc K n)
-    U ((RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K) M n).hom.val.app (op U) s)
+  refine (AlgebraicGeometry.RingedSite.eqToHom_internalHomSheaf_source_app (ringedSite Rc) (cochain_X_neg Rc K n)
+    U ((AlgebraicGeometry.RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K) M n).hom.val.app (op U) s)
     (op (Over.mk (𝟙 U))) m).trans ?_
-  refine (congrArg (fun z => ((RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K) M
+  refine (congrArg (fun z => ((AlgebraicGeometry.RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K) M
       n).hom.val.app (op U) s).app (op (Over.mk (𝟙 U))) z)
-    (RingedSite.eqToHom_over_app (ringedSite Rc) (cochain_X_neg Rc K n).symm U U (𝟙 U) m)).trans ?_
-  exact RingedSite.homDegreeIsoSingle_hom_app (ringedSite Rc) (cochain Rc K) M n U U (𝟙 U) s _
+    (AlgebraicGeometry.RingedSite.eqToHom_over_app (ringedSite Rc) (cochain_X_neg Rc K n).symm U U (𝟙 U) m)).trans ?_
+  exact AlgebraicGeometry.RingedSite.homDegreeIsoSingle_hom_app (ringedSite Rc) (cochain Rc K) M n U U (𝟙 U) s _
 
 /-- A differential of a complex conjugated by transports does not depend on how its two indices
 are written. -/
-theorem _root_.HomologicalComplex.eqToHom_d_eqToHom {V : Type*} [Category V] [HasZeroMorphisms V]
+theorem _root_.Stacks.HomologicalComplex.eqToHom_d_eqToHom {V : Type*} [Category V] [HasZeroMorphisms V]
     {ι : Type*} {c : ComplexShape ι} (C : HomologicalComplex V c) {P Q Q' : V} {a a' b b' : ι}
     (ha : a = a') (hb : b = b') (h₁ : P = C.X a) (h₂ : C.X b = Q) (h₁' : P = C.X a')
     (h₂' : C.X b' = Q') (h₃ : Q' = Q) :
@@ -160,8 +160,8 @@ theorem cochain_d_eq_dNat (n : ℕ) (h : -((n + 1 : ℕ) : ℤ) + 1 = -((n : ℕ
           eqToHom (congrArg (cochain Rc K).X h) =
       K.dNat n ≫ eqToHom (cochain_X_neg Rc K n).symm := by
   refine Eq.trans ?_ (congrArg (· ≫ eqToHom (cochain_X_neg Rc K n).symm) (K.chain_d_natCast n))
-  exact K.chain.eqToHom_d_eqToHom (a := -(-((n + 1 : ℕ) : ℤ)))
-    (b := -(-((n + 1 : ℕ) : ℤ) + 1)) (by omega) (by omega) _ _ _ _ _
+  exact (Stacks.HomologicalComplex.eqToHom_d_eqToHom K.chain (a := -(-((n + 1 : ℕ) : ℤ)))
+    (b := -(-((n + 1 : ℕ) : ℤ) + 1)) (by omega) (by omega) _ _ _ _ _)
 
 /-- **The differential of `𝓗om^•(K, M[0])` on sections**: through the collapses onto
 `𝓗om(⋀ⁿ((O♯)ʳ), M)`, it is `(-1)^{n+1}` times precomposition with the Koszul differential. -/
@@ -174,10 +174,10 @@ theorem homComplexXIso_hom_app_d (M : StructureSheafModules Rc) (n : ℕ) (U : O
         ((homComplexXIso Rc K M n).hom.val.app (op U) s).app (op (Over.mk (𝟙 U)))
           ((K.dNat n).val.app (op U) m) := by
   rw [homComplexXIso_hom_app, homComplexXIso_hom_app]
-  refine (RingedSite.evalSingle_d (ringedSite Rc) (cochain Rc K) M U U (𝟙 U) (n : ℤ)
+  refine (AlgebraicGeometry.RingedSite.evalSingle_d (ringedSite Rc) (cochain Rc K) M U U (𝟙 U) (n : ℤ)
     (-((n + 1 : ℕ) : ℤ)) (by omega) s _).trans ?_
   congr 1
-  refine (RingedSite.evalSingle_congr (ringedSite Rc) (cochain Rc K) M U U (𝟙 U) (n : ℤ) _
+  refine (AlgebraicGeometry.RingedSite.evalSingle_congr (ringedSite Rc) (cochain Rc K) M U U (𝟙 U) (n : ℤ) _
     (-((n : ℕ) : ℤ)) (by omega) _ (by omega) s _).trans ?_
   congr 1
   have h := congrArg (fun g => g.val.app (op U) m)
@@ -210,7 +210,7 @@ theorem homComplexStalkEquiv_stalkLin_homMap_germ {M N : StructureSheafModules R
     (s : (commVal (Rc := Rc) ((homComplex Rc K M).X n)).obj (op W))
     (m : (commVal (Rc := Rc) (A.exteriorPower n)).obj (op W)) :
     homComplexStalkEquiv Rc K N n x (Stacks.RegularSequence.stalkLin
-        ((RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K))
+        ((AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K))
           ((single (StructureSheafModules Rc) (ComplexShape.up ℤ) 0).map g)).f n).val x
         (germAt ((homComplex Rc K M).X n) W x hW s))
         (Stacks.SheafOfModules.exteriorKoszulStalkEquiv A n x (germAt (A.exteriorPower n) W x hW m))
@@ -226,13 +226,13 @@ theorem homComplexStalkEquiv_stalkLin_homMap_germ {M N : StructureSheafModules R
   refine Eq.trans ?_ (Stacks.RegularSequence.stalkLin_germAddHom _ _ hW _).symm
   refine congrArg (germAt N W x hW) ?_
   rw [homComplexXIso_hom_app, homComplexXIso_hom_app]
-  exact RingedSite.evalSingle_homMap (ringedSite Rc) (cochain Rc K) g W W (𝟙 W) n _ _ s _
+  exact AlgebraicGeometry.RingedSite.evalSingle_homMap (ringedSite Rc) (cochain Rc K) g W W (𝟙 W) n _ _ s _
 
 /-- **The stalk identification is natural in the target module.** -/
 theorem homComplexStalkEquiv_stalkLin_homMap {M N : StructureSheafModules Rc} (g : M ⟶ N)
     (n : ℕ) (x : X) (z : modStalk ((homComplex Rc K M).X n) x) :
     homComplexStalkEquiv Rc K N n x (Stacks.RegularSequence.stalkLin
-        ((RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K))
+        ((AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K))
           ((single (StructureSheafModules Rc) (ComplexShape.up ℤ) 0).map g)).f n).val x z) =
       Stacks.RegularSequence.stalkLin g.val x ∘ₗ homComplexStalkEquiv Rc K M n x z := by
   refine LinearMap.ext fun w => ?_
@@ -241,7 +241,7 @@ theorem homComplexStalkEquiv_stalkLin_homMap {M N : StructureSheafModules Rc} (g
 
 variable (f : Fin r → ↑(Rc.obj.obj (op (⊤ : Opens ↥X))))
   (hφ : ∀ k : Fin r,
-    ((SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)).freeHomEquiv φ
+    ((SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)).freeHomEquiv φ
       (ULift.up k)).val (op (⊤ : Opens ↥X)) = f k)
 
 include hφ in

@@ -128,9 +128,10 @@ two top opens of the affine schemes `A` and `V'`.
   an étale localization of source and base.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.AffineDifferentialsIso
 
 universe u
@@ -143,8 +144,9 @@ theorem ModuleCat.Derivation.d_eq_zero_of_subsingleton_kaehlerDifferential
   rw [← D.desc_d b, hK.elim (CommRingCat.KaehlerDifferential.d b) 0, map_zero]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : AlgebraicSpaces B S hS}
 
 /-- **The universal derivation kills the functions pulled back along a chart diagram.** -/
@@ -160,7 +162,7 @@ diagram, as a derivation relative to the induced map of rings of functions. -/
 noncomputable def chartDiagramDerivation (f : X ⟶ Y)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom) :
     ((sheafOfDifferentials B S hS f).val.obj (op d.U)).Derivation
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op) :=
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op) :=
   ModuleCat.Derivation.mk (fun a ↦ (universalDerivation B S hS f).d a)
     (fun a b ↦ map_add _ a b)
     (fun a b ↦ (universalDerivation B S hS f).d_mul a b)
@@ -171,10 +173,10 @@ derivation kills every regular function on the diagram's source chart. -/
 theorem universalDerivation_d_eq_zero_of_subsingleton (f : X ⟶ Y)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
     (hK : Subsingleton (CommRingCat.KaehlerDifferential
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op)))
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op)))
     (a : (structureRingSheaf B S hS X).obj.obj (op d.U)) :
     (universalDerivation B S hS f).d a = 0 :=
-  (chartDiagramDerivation B S hS f d).d_eq_zero_of_subsingleton_kaehlerDifferential hK a
+  (Stacks.ModuleCat.Derivation.d_eq_zero_of_subsingleton_kaehlerDifferential (chartDiagramDerivation B S hS f d) hK a)
 
 section Representable
 
@@ -188,34 +190,34 @@ zero sheaf of relative differentials by Stacks 04BX, and its sections on `A` are
 differentials by Stacks 01UT. -/
 theorem subsingleton_kaehlerDifferential_resLE (ψ : U ⟶ V)
     (hz : IsZero (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map ψ)))
-    {T : Scheme.{u}} (t : T ⟶ (BigFppfOver.toScheme B S hS).obj U) [Etale t]
+    {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ (BigFppfOver.toScheme B S hS).obj U) [AlgebraicGeometry.Etale t]
     (q : T ⟶ (BigFppfOver.toScheme B S hS).obj V)
     (hq : q = t ≫ (BigFppfOver.toScheme B S hS).map ψ)
-    (A : T.Opens) (hA : IsAffineOpen A)
-    (V' : ((BigFppfOver.toScheme B S hS).obj V).Opens) (hV' : IsAffineOpen V')
+    (A : T.Opens) (hA : AlgebraicGeometry.IsAffineOpen A)
+    (V' : ((BigFppfOver.toScheme B S hS).obj V).Opens) (hV' : AlgebraicGeometry.IsAffineOpen V')
     (hAV' : A ≤ q ⁻¹ᵁ V') :
     Subsingleton (CommRingCat.KaehlerDifferential
-      (Scheme.Γ.map (q.resLE V' A hAV').op)) := by
+      (AlgebraicGeometry.Scheme.Γ.map (q.resLE V' A hAV').op)) := by
   subst hq
   set ψ' := (BigFppfOver.toScheme B S hS).map ψ
   set g := (t ≫ ψ').resLE V' A hAV'
   have hcomm : (A.ι ≫ t) ≫ ψ' = g ≫ V'.ι := by
-    rw [Category.assoc, Scheme.Hom.resLE_comp_ι]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   have : IsIso (Scheme.Hom.relativeDifferentialsMap (A.ι ≫ t) ψ' g V'.ι hcomm) :=
     Scheme.Hom.isIso_relativeDifferentialsMap_of_etale _ _ _ _ hcomm
   have hzq : IsZero (Scheme.Hom.relativeDifferentials g) :=
-    (Functor.map_isZero (Scheme.Modules.pullback (A.ι ≫ t)) hz).of_iso
+    (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.pullback (A.ι ≫ t)) hz).of_iso
       (asIso (Scheme.Hom.relativeDifferentialsMap (A.ι ≫ t) ψ' g V'.ι hcomm)).symm
-  have : IsAffine (A : Scheme.{u}) := hA
-  have : IsAffine (V' : Scheme.{u}) := hV'
+  have : AlgebraicGeometry.IsAffine (A : AlgebraicGeometry.Scheme.{u}) := hA
+  have : AlgebraicGeometry.IsAffine (V' : AlgebraicGeometry.Scheme.{u}) := hV'
   have hsec : IsZero ((Scheme.Hom.relativeDifferentials g).val.obj (op ⊤)) :=
-    Functor.map_isZero (PresheafOfModules.evaluation (A : Scheme.{u}).ringCatSheaf.obj (op ⊤))
-      (Functor.map_isZero (Scheme.Modules.toPresheafOfModules (A : Scheme.{u})) hzq)
+    Functor.map_isZero (PresheafOfModules.evaluation (A : AlgebraicGeometry.Scheme.{u}).ringCatSheaf.obj (op ⊤))
+      (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.toPresheafOfModules (A : AlgebraicGeometry.Scheme.{u})) hzq)
   obtain ⟨e, -, -⟩ := existsUnique_affineDifferentialsIso g
-    (isAffineOpen_top (A : Scheme.{u})) le_top (isAffineOpen_top (V' : Scheme.{u}))
+    (AlgebraicGeometry.isAffineOpen_top (A : AlgebraicGeometry.Scheme.{u})) le_top (AlgebraicGeometry.isAffineOpen_top (V' : AlgebraicGeometry.Scheme.{u}))
   have hker := ModuleCat.isZero_iff_subsingleton.mp (hsec.of_iso e.symm)
-  have happ : Scheme.Γ.map g.op = g.appLE ⊤ ⊤ le_top :=
-    (Scheme.Γ_map_op _).trans (Scheme.Hom.appLE_eq_app _).symm
+  have happ : AlgebraicGeometry.Scheme.Γ.map g.op = g.appLE ⊤ ⊤ le_top :=
+    (AlgebraicGeometry.Scheme.Γ_map_op _).trans (AlgebraicGeometry.Scheme.Hom.appLE_eq_app _).symm
   rw [happ]
   exact hker
 
@@ -291,7 +293,7 @@ theorem isZero_sheafOfDifferentials_schemeSpaceMap_of_isZero (ψ : U ⟶ V)
   have hw : yoneda.map (yoneda.preimage W.obj.hom) = W.obj.hom :=
     CategoryTheory.Functor.map_preimage _ _
   set w := yoneda.preimage W.obj.hom
-  have : Etale ((BigFppfOver.toScheme B S hS).map w) :=
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map w) :=
     (presheaf_yoneda_map_etale_iff B S hS w).1 (by rw [hw]; exact W.property)
   choose A V' hxA hAV' using Scheme.exists_affineOpen_le_preimage_affineOpen
     ((BigFppfOver.toScheme B S hS).map (w ≫ ψ))
@@ -372,9 +374,9 @@ vanishing of the restriction of `Ω_{X/Y}` to the chart.
 The converse half is not available; see the "What is not proved" section of this module. -/
 theorem sheafOfDifferentialsChartComparison_mpr (f : X ⟶ Y)
     (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X.obj) (b : yoneda.obj V ⟶ Y.obj) (ψ : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hdiag : yoneda.map ψ ≫ b = a ≫ f.hom)
     (hz : IsZero (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map ψ))) :
@@ -399,11 +401,11 @@ instead, and recover the equivalence by
 `AlgebraicGeometry.Space.sheafOfDifferentialsChartComparison_of_mp`. -/
 abbrev SheafOfDifferentialsChartComparisonMp (f : X ⟶ Y) : Prop :=
   ∀ (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X.obj) (b : yoneda.obj V ⟶ Y.obj) (ψ : U ⟶ V),
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a →
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b →
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a →
     yoneda.map ψ ≫ b = a ≫ f.hom →
     IsZero ((modulePullback B S hS
@@ -439,3 +441,4 @@ end Representable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

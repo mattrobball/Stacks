@@ -290,17 +290,17 @@ open Stacks.Flatness
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
-variable (X : FinitelyPresentedLocalizedModuleSituation.{u₁, u₂, u₃, u₄})
+variable (X : Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.{u₁, u₂, u₃, u₄})
 
 /-- The algebra of a base-changed situation is an algebra over the original one. This is
 `Algebra.TensorProduct.rightAlgebra`, named at the `X.baseChange A'` spelling because instance
 search does not see through `baseChange`. -/
 @[instance_reducible]
-noncomputable def algebraBaseChangeAlgebra (A' : Type u₁) [CommRing A'] [Algebra X.A A'] :
+noncomputable def _root_.Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.algebraBaseChangeAlgebra (A' : Type u₁) [CommRing A'] [Algebra X.A A'] :
     Algebra X.B (X.baseChange A').B :=
   inferInstanceAs (Algebra X.B (A' ⊗[X.A] X.B))
 
-attribute [local instance] algebraBaseChangeAlgebra
+attribute [local instance] Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.algebraBaseChangeAlgebra
 
 noncomputable section
 
@@ -311,7 +311,7 @@ base-changed situation, the base-changed situation has a pure spreadout.
 
 Every structure on `C` is restated at the `(X.baseChange (A₁ ⧸ I)).B` spelling, because instance
 search does not see through `baseChange`; `C` is kept a variable so that doing so stays cheap. -/
-theorem nonempty_pureSpreadout_baseChange_quotient_aux
+theorem _root_.Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.nonempty_pureSpreadout_baseChange_quotient_aux
     (A₁ : Type u₁) [CommRing A₁] [Algebra X.A A₁] [IsLocalRing A₁] (I : Ideal A₁)
     [IsLocalRing (A₁ ⧸ I)]
     (N₀ : Type u₂) [AddCommGroup N₀] [Module X.B N₀]
@@ -329,7 +329,7 @@ theorem nonempty_pureSpreadout_baseChange_quotient_aux
     (ψ : ((X.baseChange (A₁ ⧸ I)).B ⊗[X.B] N₀) →ₗ[(X.baseChange (A₁ ⧸ I)).B]
       (X.baseChange (A₁ ⧸ I)).N)
     (hψ : IsLocalizedModule (X.baseChange (A₁ ⧸ I)).S ψ) :
-    Nonempty (PureSpreadout.{u₁, max u₁ u₂, max u₁ u₃, max u₁ (max u₃ u₄), u₅}
+    Nonempty (Stacks.AlgebraicGeometry.PureSpreadout.{u₁, max u₁ u₂, max u₁ u₃, max u₁ (max u₃ u₄), u₅}
       (X.baseChange (A₁ ⧸ I))) := by
   let _jB : Algebra (X.baseChange (A₁ ⧸ I)).B C :=
     inferInstanceAs (Algebra ((A₁ ⧸ I) ⊗[X.A] X.B) C)
@@ -353,7 +353,7 @@ theorem nonempty_pureSpreadout_baseChange_quotient_aux
     inferInstanceAs (IsScalarTower X.B ((A₁ ⧸ I) ⊗[X.A] X.B) (C ⊗[X.B] N₀))
   have _jproj : Module.Projective (X.baseChange (A₁ ⧸ I)).A (C ⊗[X.B] N₀) := hproj
   have _tARM : IsScalarTower A₁ (A₁ ⧸ I) (C ⊗[X.B] N₀) :=
-    IsScalarTower.of_tower_algebra A₁ (A₁ ⧸ I) C (C ⊗[X.B] N₀)
+    Stacks.IsScalarTower.of_tower_algebra A₁ (A₁ ⧸ I) C (C ⊗[X.B] N₀)
   have _jf : IsLocalizedModule
       (Submonoid.powers (algebraMap X.B (X.baseChange (A₁ ⧸ I)).B s'))
       (AlgebraTensorModule.rTensor X.B N₀ (Algebra.linearMap (X.baseChange (A₁ ⧸ I)).B C)) :=
@@ -367,7 +367,7 @@ theorem nonempty_pureSpreadout_baseChange_quotient_aux
   have := hψ
   have ht : algebraMap X.B (X.baseChange (A₁ ⧸ I)).B s' ∈ (X.baseChange (A₁ ⧸ I)).S :=
     Submonoid.mem_map_of_mem (algebraMap X.B ((A₁ ⧸ I) ⊗[X.A] X.B)) hs'
-  refine PureSpreadout.nonempty_of_isLocalizedModule_away (X.baseChange (A₁ ⧸ I)) C ht
+  refine Stacks.AlgebraicGeometry.PureSpreadout.nonempty_of_isLocalizedModule_away (X.baseChange (A₁ ⧸ I)) C ht
     (C ⊗[X.B] N₀) ((X.baseChange (A₁ ⧸ I)).B ⊗[X.B] N₀) ψ
     (AlgebraTensorModule.rTensor X.B N₀ (Algebra.linearMap (X.baseChange (A₁ ⧸ I)).B C)) ?_
   intro u hu y hy
@@ -376,9 +376,9 @@ theorem nonempty_pureSpreadout_baseChange_quotient_aux
   have hy' : algebraMap X.B ((A₁ ⧸ I) ⊗[X.A] X.B) u' • y ∈
       IsLocalRing.maximalIdeal (A₁ ⧸ I) • (⊤ : Submodule (A₁ ⧸ I) (C ⊗[X.B] N₀)) := hy
   change y ∈ IsLocalRing.maximalIdeal (A₁ ⧸ I) • (⊤ : Submodule (A₁ ⧸ I) (C ⊗[X.B] N₀))
-  refine (PureSpreadout.mem_maximalIdeal_smul_top_quotient_iff I y).mpr (hfib u' hu' y ?_)
+  refine (Stacks.AlgebraicGeometry.PureSpreadout.mem_maximalIdeal_smul_top_quotient_iff I y).mpr (hfib u' hu' y ?_)
   rw [← IsScalarTower.algebraMap_smul ((A₁ ⧸ I) ⊗[X.A] X.B) u' y]
-  exact (PureSpreadout.mem_maximalIdeal_smul_top_quotient_iff I _).mp hy'
+  exact (Stacks.AlgebraicGeometry.PureSpreadout.mem_maximalIdeal_smul_top_quotient_iff I _).mp hy'
 
 /-- **Step 5 of the proof of Stacks 0AT8.** Let `A₁` be a local `A`-algebra, `I` a finitely
 generated ideal inside its maximal ideal, `N₀` the finitely presented `B`-module of step 1, `s'`
@@ -391,7 +391,7 @@ The coordinate ring of the affine open is the base change `((A₁ ⧸ I) ⊗_A B
 `C₁` along the quotient map; `Stacks.Flatness.isPushout_comp_of_isPushout` identifies it with
 `(A₁ ⧸ I) ⊗_{A₁} C₁`, which is what carries step 4's freeness and step 3's closed-fibre condition
 across. -/
-theorem nonempty_pureSpreadout_baseChange_quotient
+theorem _root_.Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.nonempty_pureSpreadout_baseChange_quotient
     (A₁ : Type u₁) [CommRing A₁] [Algebra X.A A₁] [IsLocalRing A₁] (I : Ideal A₁)
     (hIle : I ≤ IsLocalRing.maximalIdeal A₁) [IsLocalRing (A₁ ⧸ I)]
     (N₀ : Type u₂) [AddCommGroup N₀] [Module X.B N₀] [Module.FinitePresentation X.B N₀]
@@ -408,7 +408,7 @@ theorem nonempty_pureSpreadout_baseChange_quotient
     (ψ : ((X.baseChange (A₁ ⧸ I)).B ⊗[X.B] N₀) →ₗ[(X.baseChange (A₁ ⧸ I)).B]
       (X.baseChange (A₁ ⧸ I)).N)
     (hψ : IsLocalizedModule (X.baseChange (A₁ ⧸ I)).S ψ) :
-    Nonempty (PureSpreadout.{u₁, max u₁ u₂, max u₁ u₃, max u₁ (max u₃ u₄), u₅}
+    Nonempty (Stacks.AlgebraicGeometry.PureSpreadout.{u₁, max u₁ u₂, max u₁ u₃, max u₁ (max u₃ u₄), u₅}
       (X.baseChange (A₁ ⧸ I))) := by
   -- the algebra `A₁ ⊗[X.A] X.B → (A₁ ⧸ I) ⊗[X.A] X.B` and its pushout square
   let _iB : Algebra (A₁ ⊗[X.A] X.B) ((A₁ ⧸ I) ⊗[X.A] X.B) :=
@@ -456,7 +456,7 @@ theorem nonempty_pureSpreadout_baseChange_quotient
     Algebra.FinitePresentation.baseChange _
   have _fpC : Algebra.FinitePresentation (A₁ ⧸ I)
       (((A₁ ⧸ I) ⊗[X.A] X.B) ⊗[A₁ ⊗[X.A] X.B] C₁) :=
-    Algebra.FinitePresentation.of_isLocalization_away (A₁ ⧸ I) ((A₁ ⧸ I) ⊗[X.A] X.B)
+    Stacks.Algebra.FinitePresentation.of_isLocalization_away (A₁ ⧸ I) ((A₁ ⧸ I) ⊗[X.A] X.B)
       (algebraMap X.B ((A₁ ⧸ I) ⊗[X.A] X.B) s')
       (((A₁ ⧸ I) ⊗[X.A] X.B) ⊗[A₁ ⊗[X.A] X.B] C₁)
   have _smC : Small.{u₁} (((A₁ ⧸ I) ⊗[X.A] X.B) ⊗[A₁ ⊗[X.A] X.B] C₁) :=
@@ -490,14 +490,14 @@ extension of `𝔭`, such that the base change of the situation to `A_𝔭 ⧸ I
 The test-module universe of the universal injectivity packaged in the pure spreadout is left free,
 so the statement instantiates at any test universe. -/
 @[stacks 0AT8]
-theorem exists_fg_ideal_localQuotientBaseChange_pureSpreadout (p : Ideal X.A) [p.IsPrime] :
+theorem _root_.Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.exists_fg_ideal_localQuotientBaseChange_pureSpreadout (p : Ideal X.A) [p.IsPrime] :
     ∃ I : Ideal (Localization.AtPrime p), I.FG ∧
       I ≤ p.map (algebraMap X.A (Localization.AtPrime p)) ∧
-      ∃ Y : FinitelyPresentedLocalizedModuleSituation.{u₁, max u₁ u₂, max u₁ u₃,
+      ∃ Y : Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.{u₁, max u₁ u₂, max u₁ u₃,
           max u₁ (max u₃ u₄)},
-        Nonempty (LocalQuotientBaseChange X Y p I) ∧
-          Nonempty (PureSpreadout.{u₁, max u₁ u₂, max u₁ u₃, max u₁ (max u₃ u₄), u₅} Y) := by
-  obtain ⟨N₀, _, _, φ₀, _, _⟩ := PureSpreadout.exists_finitePresentation_isLocalizedModule X
+        Nonempty (Stacks.AlgebraicGeometry.LocalQuotientBaseChange X Y p I) ∧
+          Nonempty (Stacks.AlgebraicGeometry.PureSpreadout.{u₁, max u₁ u₂, max u₁ u₃, max u₁ (max u₃ u₄), u₅} Y) := by
+  obtain ⟨N₀, _, _, φ₀, _, _⟩ := Stacks.AlgebraicGeometry.PureSpreadout.exists_finitePresentation_isLocalizedModule X
   obtain ⟨s', hs', I, hIfg, hIle, hfib₁, hfree⟩ :=
     X.exists_fg_ideal_fibre_free (Localization.AtPrime p) N₀
   refine ⟨I, hIfg, ?_, X.baseChange (Localization.AtPrime p ⧸ I),
@@ -526,15 +526,15 @@ This is `AlgebraicGeometry.universallyInjective_of_rTensor_residueField_injectiv
 with its `hAT8` hypothesis discharged by Stacks 0AT8, instantiated at the test-module universe that
 binder pins. -/
 @[stacks 0AT9]
-theorem universallyInjective_of_rTensor_residueField_injective
-    (X : FinitelyPresentedLocalizedModuleSituation.{u₁, u₂, u₃, u₄})
+theorem _root_.Stacks.AlgebraicGeometry.universallyInjective_of_rTensor_residueField_injective
+    (X : Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.{u₁, u₂, u₃, u₄})
     {M : Type u₄} [AddCommGroup M] [Module X.A M]
     [Module.Flat X.A X.N] [Module.Flat X.A M]
     (u : X.N →ₗ[X.A] M)
     (hu : ∀ (p : Ideal X.A) [p.IsPrime],
       Function.Injective (u.rTensor p.ResidueField)) :
-    UniversallyInjective u :=
-  universallyInjective_of_rTensor_residueField_injective_of_pureSpreadout X
+    Stacks.UniversallyInjective u :=
+  Stacks.AlgebraicGeometry.universallyInjective_of_rTensor_residueField_injective_of_pureSpreadout X
     (fun p _ => X.exists_fg_ideal_localQuotientBaseChange_pureSpreadout p) u hu
 
 /-- **Stacks 0AT9 unbundled, with the universes of its consumers.** In the finitely presented
@@ -546,7 +546,7 @@ an unbundled finitely presented localized module rather than for a
 `FinitelyPresentedLocalizedModuleSituation`, with the module and its target in independent
 universes; they are `ULift`ed to their join to assemble the situation, and the resulting
 injectivity is transported back along those lifts. -/
-theorem universallyInjective_of_flat_of_fibres
+theorem _root_.Stacks.AlgebraicGeometry.universallyInjective_of_flat_of_fibres
     {R : Type u₁} {B₀ : Type u₂} {B : Type u₃} {N : Type u₄} {M : Type u₆}
     [CommRing R] [CommRing B₀] [CommRing B]
     [Algebra R B₀] [Algebra B₀ B] [Algebra R B] [IsScalarTower R B₀ B]
@@ -556,12 +556,12 @@ theorem universallyInjective_of_flat_of_fibres
     [AddCommGroup M] [Module R M] [Module.Flat R M]
     (f : N →ₗ[R] M)
     (hf : ∀ (p : Ideal R) [p.IsPrime], Function.Injective (f.rTensor p.ResidueField)) :
-    UniversallyInjectivePoly.{_, u₅} f := by
+    Stacks.UniversallyInjectivePoly.{_, u₅} f := by
   let N' := ULift.{max u₅ u₁ u₂ u₃ u₄ u₆} N
   let M' := ULift.{max u₅ u₁ u₂ u₃ u₄ u₆} M
   let eNB : N' ≃ₗ[B] N := ULift.moduleEquiv
   let : Module.FinitePresentation B N' := Module.FinitePresentation.of_equiv eNB.symm
-  let X : FinitelyPresentedLocalizedModuleSituation := {
+  let X : Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation := {
     A := R, B := B₀, Bₛ := B, N := N', S := W }
   let : Module R X.N := X.moduleBase
   let eN : X.N ≃ₗ[R] N := {
@@ -583,11 +583,11 @@ theorem universallyInjective_of_flat_of_fibres
     change Function.Injective (((eM.symm.toLinearMap ∘ₗ f) ∘ₗ eN.toLinearMap).rTensor _)
     rw [LinearMap.rTensor_comp, LinearMap.rTensor_comp]
     exact (eM.symm.rTensor _).injective.comp ((hf p).comp (eN.rTensor _).injective)
-  have h := universallyInjective_of_rTensor_residueField_injective X f' hf'
+  have h := Stacks.AlgebraicGeometry.universallyInjective_of_rTensor_residueField_injective X f' hf'
   intro Q _ _
   let Q' := ULift.{max u₅ u₁ u₂ u₃ u₄ u₆} Q
   let eQ : Q ≃ₗ[R] Q' := ULift.moduleEquiv.symm
-  apply (injective_rTensor_iff_of_equiv f eQ).mpr
+  apply (Stacks.AlgebraicGeometry.injective_rTensor_iff_of_equiv f eQ).mpr
   have hcomm : f'.rTensor Q' ∘ₗ (eN.symm.rTensor Q').toLinearMap =
       (eM.symm.rTensor Q').toLinearMap ∘ₗ f.rTensor Q' := by
     ext n q

@@ -41,14 +41,16 @@ applies.
 * [Stacks Project, Tag 0DIR](https://stacks.math.columbia.edu/tag/0DIR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -73,7 +75,7 @@ theorem range_pointsMap_spaceProjection_zero :
             (limitBaseObject D.system D.B D.containsLimitBase) ⁻¹'
           ((𝟙 _ : (BigFppfOver.toScheme D.B (limitBase D.system) D.containsLimitBase).obj
               (limitBaseObject D.system D.B D.containsLimitBase) ⟶
-              Spec (.of ↑(limit D.system : CommRingCat))) ⁻¹'
+              AlgebraicGeometry.Spec (.of ↑(limit D.system : CommRingCat))) ⁻¹'
             PrimeSpectrum.zeroLocus
               (RingHom.ker (limit.π D.system (op 0)).hom :
                 Set ↑(limit D.system : CommRingCat)))) := by
@@ -181,7 +183,7 @@ theorem isProperOver_of_forall_specializes
     (RingHom.ker (limit.π D.system (op 0)).hom) D.henselianPair_ker_limit_π
     (𝟙 _ : (BigFppfOver.toScheme D.B (limitBase D.system) D.containsLimitBase).obj
       (limitBaseObject D.system D.B D.containsLimitBase) ⟶
-      Spec (.of ↑(limit D.system : CommRingCat)))
+      AlgebraicGeometry.Spec (.of ↑(limit D.system : CommRingCat)))
     hX D.X.hom.hom D.separated hft W hW ?_ ?_
   · have key : ∀ (T T' : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.obj))
         (hT : IsClosed T) (hT' : IsClosed T'), T = T' →
@@ -198,3 +200,4 @@ theorem isProperOver_of_forall_specializes
 end AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem
 
 end
+end Stacks

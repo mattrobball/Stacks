@@ -287,16 +287,16 @@ private def localDescentData [∀ i, Mono (W i).hom]
   cocycle i j k := by
     change prod.map (localTransition P hP (q i) (q j) (W i) (W j)
       ((h i (W i)).mpr ⟨𝟙 _⟩) (h j)) (𝟙 _) ≫
-      prodMapLastTwo (localTransition P hP (q j) (q k) (W j) (W k)
+      CategoryTheory.Limits.prodMapLastTwo (localTransition P hP (q j) (q k) (W j) (W k)
         ((h j (W j)).mpr ⟨𝟙 _⟩) (h k)) =
-      prodMapFirstThird (localTransition P hP (q i) (q k) (W i) (W k)
+      CategoryTheory.Limits.prodMapFirstThird (localTransition P hP (q i) (q k) (W i) (W k)
         ((h i (W i)).mpr ⟨𝟙 _⟩) (h k))
     have := mono_structureMap (q k) (W k)
     refine prod.hom_ext (prod.hom_ext ?_ ?_) ?_
-    · simp [prodMapLastTwo, prodMapFirstThird]
-    · simp [prodMapLastTwo, prodMapFirstThird]
+    · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird]
+    · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird]
     · refine (cancel_mono (AlgebraicGeometry.structureMap (q k) (W k))).mp ?_
-      simp [prodMapLastTwo, prodMapFirstThird]
+      simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird]
 
 /-- **Local representatives glue along an fppf covering.** -/
 private theorem isCutOutByMonoFP_of_localRepresentatives
@@ -313,8 +313,8 @@ private theorem isCutOutByMonoFP_of_localRepresentatives
   let d := localDescentData P hP q W h
   obtain ⟨Z, ⟨e⟩⟩ :=
     AlgebraicGeometry.DescentData.isFamilyEffective_of_forall_isSeparated_of_locallyQuasiFinite q hq
-      d (fun i ↦ (isSeparated_and_locallyQuasiFinite_of_mono (W i).hom).1)
-      (fun i ↦ (isSeparated_and_locallyQuasiFinite_of_mono (W i).hom).2) hlft
+      d (fun i ↦ (AlgebraicGeometry.isSeparated_and_locallyQuasiFinite_of_mono (W i).hom).1)
+      (fun i ↦ (AlgebraicGeometry.isSeparated_and_locallyQuasiFinite_of_mono (W i).hom).2) hlft
   let ei (i : I) : (Over.pullback (q i)).obj Z ≅ W i :=
     (eqToIso ((AlgebraicGeometry.canonicalFamilyDescentFunctor q).obj Z i)).symm ≪≫
       (AlgebraicGeometry.DescentData.evaluation i).mapIso e

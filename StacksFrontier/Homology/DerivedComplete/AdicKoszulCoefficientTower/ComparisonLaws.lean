@@ -15,9 +15,10 @@ The wedge comparison with the ordinary tensor product commutes with the power tr
 the augmentation, and with the differentials.
 -/
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe u v
 
@@ -91,7 +92,7 @@ private theorem koszulPowerUnitChain_apply {r : ℕ} (f : Fin r → A) (n : ℕ)
     (AdicKoszul.koszulPowerUnitChain f n).f 0 a =
       a • (Pi.basisFun A (Fin r)).exteriorPower 0 ⟨∅, rfl⟩ := by
   have h := (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-    (Classical.choose_spec (_root_.koszulPowerComplexes_form_inverseSystem f))))).2.2.2.2.2.1 n a
+    (Classical.choose_spec (koszulPowerComplexes_form_inverseSystem f))))).2.2.2.2.2.1 n a
   refine h.trans ?_
   congr 1
   rw [exteriorPower.basis_apply, exteriorPower.ιMulti_family]
@@ -227,7 +228,7 @@ private theorem stupidTruncSection_comm_of_le
       (ComplexShape.embeddingUpIntGE cutoff).f (i - cutoff).toNat = i := by
     change cutoff + ((i - cutoff).toNat : ℤ) = i
     omega
-  rw [complex.stupidTrunc_d_eq _ (index source sourceSurvives) (index target targetSurvives)]
+  rw [(HomologicalComplex.stupidTrunc_d_eq complex _ (index source sourceSurvives) (index target targetSurvives))]
   simp only [stupidTruncSection, dite_eq_left sourceSurvives, dite_eq_left targetSurvives,
     Iso.inv_hom_id_assoc]
 
@@ -813,3 +814,4 @@ private theorem comparison_comm_succ
 end KoszulCoefficientTower
 
 end
+end Stacks

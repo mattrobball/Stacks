@@ -63,6 +63,7 @@ public copy of that API; the declarations of that file are not touched.
 * [Stacks Project, Tag 04KU](https://stacks.math.columbia.edu/tag/04KU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -70,6 +71,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The finitely generated `k`-subalgebras of a `k`-algebra `A`, ordered by inclusion. These are
 exactly the `k`-subalgebras of finite type, by `Subalgebra.fg_iff_finiteType`. -/
@@ -168,23 +170,23 @@ private noncomputable def isColimitSubalgebraCocone : IsColimit (subalgebraCocon
 
 /-- The cofiltered diagram of the spectra of the finitely generated `k`-subalgebras of `A`, as
 schemes over `Spec k`. -/
-private noncomputable def specDiagram : (FGSubalgebra k A)ᵒᵖ ⥤ Over (Spec (.of k)) :=
-  (subalgebraDiagram k A).op ⋙ algSpec (CommRingCat.of k)
+private noncomputable def specDiagram : (FGSubalgebra k A)ᵒᵖ ⥤ Over (AlgebraicGeometry.Spec (.of k)) :=
+  (subalgebraDiagram k A).op ⋙ AlgebraicGeometry.algSpec (CommRingCat.of k)
 
 /-- `Spec A` is the limit of the spectra of the finitely generated `k`-subalgebras of `A`, over
 `Spec k`, because `Spec` on algebras preserves limits. -/
 private noncomputable def specLimitCone : LimitCone (specDiagram k A) where
-  cone := (algSpec (CommRingCat.of k)).mapCone (subalgebraCocone k A).op
+  cone := (AlgebraicGeometry.algSpec (CommRingCat.of k)).mapCone (subalgebraCocone k A).op
   isLimit :=
-    haveI : PreservesLimitsOfSize.{u, u} (algSpec (CommRingCat.of k)) :=
-      preservesLimitsOfSize_algSpec
+    haveI : PreservesLimitsOfSize.{u, u} (AlgebraicGeometry.algSpec (CommRingCat.of k)) :=
+      AlgebraicGeometry.preservesLimitsOfSize_algSpec
     isLimitOfPreserves _ (isColimitSubalgebraCocone k A).op
 
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The diagram of base changes `i ↦ Spec Aᵢ ×_{Spec k} X` of `X` to the finitely generated
 `k`-subalgebras of `A`. -/
-private noncomputable def baseChangeDiagram : (FGSubalgebra k A)ᵒᵖ ⥤ Scheme.{u} :=
+private noncomputable def baseChangeDiagram : (FGSubalgebra k A)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} :=
   specDiagram k A ⋙ Over.pullback f ⋙ Over.forget X
 
 /-- `X_A` is the limit of the base changes of `X` to the finitely generated `k`-subalgebras of
@@ -199,9 +201,9 @@ private noncomputable def baseChangeLimitCone : LimitCone (baseChangeDiagram k A
 /-- The transition morphisms of the diagram of base changes are affine, being base changes of
 the morphisms of spectra induced by the inclusions of subalgebras. -/
 private instance isAffineHom_baseChangeDiagram_map {i j : (FGSubalgebra k A)ᵒᵖ} (g : i ⟶ j) :
-    IsAffineHom ((baseChangeDiagram k A f).map g) := by
-  refine MorphismProperty.overPullbackMap (P := @IsAffineHom) f ((specDiagram k A).map g) ?_
-  change IsAffineHom (Spec.map _)
+    AlgebraicGeometry.IsAffineHom ((baseChangeDiagram k A f).map g) := by
+  refine MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.IsAffineHom) f ((specDiagram k A).map g) ?_
+  change AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Spec.map _)
   infer_instance
 
 /-- A leg of the limit cone covers the morphism `Spec A ⟶ Spec Aᵢ` induced by the inclusion of
@@ -209,15 +211,15 @@ the subalgebra. -/
 private theorem baseChangeLimitCone_π_comp_fst (i : (FGSubalgebra k A)ᵒᵖ) :
     (baseChangeLimitCone k A f).cone.π.app i ≫
         pullback.fst ((specDiagram k A).obj i).hom f =
-      pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k A))) f ≫
-        Spec.map (CommRingCat.ofHom (Subalgebra.val (i.unop : Subalgebra k A)).toRingHom) := by
+      pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) f ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Subalgebra.val (i.unop : Subalgebra k A)).toRingHom) := by
   exact pullback.lift_fst _ _ _
 
 /-- A leg of the limit cone commutes with the projection to `X`. -/
 private theorem baseChangeLimitCone_π_comp_snd (i : (FGSubalgebra k A)ᵒᵖ) :
     (baseChangeLimitCone k A f).cone.π.app i ≫
         pullback.snd ((specDiagram k A).obj i).hom f =
-      pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k A))) f := by
+      pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) f := by
   exact pullback.lift_snd _ _ _
 
 /-- **[Stacks, Tag 0388].** Let `X` be a scheme over a commutative ring `k` and let `A` be a
@@ -230,19 +232,19 @@ commutes with the projection to `X`. -/
 @[stacks 0388, ega "IV 8.2.11" "X_A over f.g. subalgs"]
 public theorem exists_fg_subalgebra_descending_isCompact_open
     {k A : Type u} [CommRing k] [CommRing A] [Algebra k A]
-    (X : Scheme.{u}) (f : X ⟶ Spec (CommRingCat.of k))
-    (V : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) f).Opens)
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
+    (V : (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) f).Opens)
     (hV : IsCompact V.carrier) :
     ∃ (A' : Subalgebra k A) (_ : A'.FG)
-      (V' : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) f).Opens),
+      (V' : (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A'))) f).Opens),
       IsCompact V'.carrier ∧
-        ∃ p : pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) f ⟶
-              pullback (Spec.map (CommRingCat.ofHom (algebraMap k A'))) f,
-          p ≫ pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k A'))) f =
-              pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k A))) f ≫
-                Spec.map (CommRingCat.ofHom (Subalgebra.val A').toRingHom) ∧
-            p ≫ pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k A'))) f =
-              pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k A))) f ∧
+        ∃ p : pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) f ⟶
+              pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A'))) f,
+          p ≫ pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A'))) f =
+              pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) f ≫
+                AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Subalgebra.val A').toRingHom) ∧
+            p ≫ pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A'))) f =
+              pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) f ∧
             V = p ⁻¹ᵁ V' := by
   obtain ⟨i, V', hV', hVeq⟩ := AlgebraicGeometry.exists_preimage_eq
     (baseChangeDiagram k A f) (baseChangeLimitCone k A f).cone
@@ -254,3 +256,4 @@ public theorem exists_fg_subalgebra_descending_isCompact_open
 end AlgebraicGeometry
 
 end
+end Stacks

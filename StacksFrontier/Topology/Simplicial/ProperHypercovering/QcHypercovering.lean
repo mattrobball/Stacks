@@ -126,7 +126,7 @@ theorem inclusion_map_oneSimplexToFiberProduct_comp :
 /-- The degree-one map `U₁ → U₀ ×_X U₀` of the lift to `LC_qc`, read in `LC`, is proper and
 surjective when the augmentation is a proper hypercovering. -/
 theorem isProperMap_surjective_oneSimplexToFiberProduct
-    (hyp : MorphismProperty.IsHypercovering properSurjective ⟨Y, T, b⟩) :
+    (hyp : CategoryTheory.MorphismProperty.IsHypercovering properSurjective ⟨Y, T, b⟩) :
     _root_.IsProperMap (S.qcSite.inclusion.map
         (oneSimplexToFiberProduct (qcLift S Y hY) (qcLiftAugmentation S b hY hT)) : _ → _) ∧
       Function.Surjective (S.qcSite.inclusion.map
@@ -151,7 +151,7 @@ back to `LC`, is the simplicial object of `LC/X` attached to the augmentation it
 theorem overLift_comp_post :
     Over.lift (qcLift S Y hY) (qcLiftAugmentation S b hY hT) ⋙
         Over.post (X := (⟨T, hT⟩ : S.category)) S.qcSite.inclusion =
-      SimplicialObject.Augmented.over ⟨Y, T, b⟩ :=
+      CategoryTheory.SimplicialObject.Augmented.over ⟨Y, T, b⟩ :=
   rfl
 
 /-- The `n`-th matching map of the lift to `LC_qc`, read in `LC`, is the `n`-th matching map of
@@ -159,9 +159,9 @@ the augmentation in `LC`, up to an isomorphism of arrows. -/
 theorem nonempty_matchingArrowIso (n : ℕ) :
     Nonempty (Arrow.mk (S.qcSite.inclusion.map
         (matchingMap (qcLift S Y hY) (qcLiftAugmentation S b hY hT) n)) ≅
-      SimplicialObject.Augmented.matchingArrow ⟨Y, T, b⟩ n) := by
+      CategoryTheory.SimplicialObject.Augmented.matchingArrow ⟨Y, T, b⟩ n) := by
   let F := Over.post (X := (⟨T, hT⟩ : S.category)) S.qcSite.inclusion
-  have : PreservesFiniteLimits F := Over.preservesFiniteLimitsPost _ _
+  have : PreservesFiniteLimits F := CategoryTheory.Over.preservesFiniteLimitsPost _ _
   obtain ⟨e, he⟩ := exists_iso_map_coskAdj_unit_app n
     (Over.lift (qcLift S Y hY) (qcLiftAugmentation S b hY hT)) F (op ⦋n + 1⦌)
   refine ⟨Arrow.isoMk (Iso.refl _) ((Over.forget T).mapIso e) ?_⟩
@@ -180,7 +180,7 @@ Section 09XA), and let `LC_qc` be a site of Stacks 09X2 containing `X` and every
 Section 09X8. -/
 theorem isHypercoveringAugmentation_qcLift {Y : SimplicialObject LocallyQuasiCompactHausdorff.{u}}
     {T : LocallyQuasiCompactHausdorff.{u}} (b : Y ⟶ (SimplicialObject.const _).obj T)
-    (hyp : MorphismProperty.IsHypercovering properSurjective ⟨Y, T, b⟩)
+    (hyp : CategoryTheory.MorphismProperty.IsHypercovering properSurjective ⟨Y, T, b⟩)
     (hY : ∀ n, S.qcSite.Contains (Y.obj n)) (hT : S.qcSite.Contains T) :
     IsHypercoveringAugmentation S.qcSite.pretopology (qcLift S Y hY)
       (qcLiftAugmentation S b hY hT) := by

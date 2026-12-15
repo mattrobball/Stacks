@@ -27,6 +27,7 @@ Noetherian ring `Λ` and `h` the evaluation at level `n`, it does the same for t
   the transition maps of the adic quotient systems.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite
@@ -34,6 +35,7 @@ open CategoryTheory Opposite
 universe u v
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The transition maps of the tower `n ↦ M/IⁿM` are Mathlib's `AdicCompletion.transitionMap`. -/
 theorem adicQuotientModuleSystem_map {A : Type u} [CommRing A] (I : Ideal A) (M : ModuleCat.{v} A)
@@ -136,3 +138,4 @@ theorem adicQuotientRestrictScalarsIso_naturality {i j : ℕ} (hij : i ≤ j)
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

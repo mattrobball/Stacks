@@ -16,23 +16,25 @@ The pullback ring maps `f^* : K₀(Vect(X)) → K₀(Vect(Y))` of
 * `AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_comp_apply`: the same, on elements.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.FiniteLocallyFree
+open _root_.CategoryTheory Stacks.FiniteLocallyFree
 
 universe u
 
 namespace AlgebraicGeometry.VectorBundleKZero
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y Z : Scheme.{u}}
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Pullback along the identity is the identity on `K₀(Vect(X))`.** -/
-theorem pullbackRingHom_id (X : Scheme.{u}) :
+theorem pullbackRingHom_id (X : AlgebraicGeometry.Scheme.{u}) :
     pullbackRingHom (𝟙 X) = RingHom.id (VectorBundleKZero X) := by
   refine RingHom.toAddMonoidHom_injective (addHom_ext fun M hM => ?_)
   change pullbackRingHom (𝟙 X) (classOf X M) = classOf X M
   rw [pullbackRingHom_classOf _ M hM]
-  exact classOf_eq_of_iso ((Scheme.Modules.pullbackId X).app M)
+  exact classOf_eq_of_iso ((AlgebraicGeometry.Scheme.Modules.pullbackId X).app M)
     (isFiniteLocallyFree_pullback _ M hM)
 
 /-- **Pullback on `K₀(Vect(-))` is contravariantly functorial**: `(f ≫ g)^* = f^* ∘ g^*`. -/
@@ -43,7 +45,7 @@ theorem pullbackRingHom_comp (f : Z ⟶ Y) (g : Y ⟶ X) :
     pullbackRingHom f (pullbackRingHom g (classOf X M))
   rw [pullbackRingHom_classOf _ M hM, pullbackRingHom_classOf _ M hM,
     pullbackRingHom_classOf _ _ (isFiniteLocallyFree_pullback g M hM)]
-  exact (classOf_eq_of_iso ((Scheme.Modules.pullbackComp f g).app M)
+  exact (classOf_eq_of_iso ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).app M)
     (isFiniteLocallyFree_pullback f _ (isFiniteLocallyFree_pullback g M hM))).symm
 
 /-- **`(f ≫ g)^* a = f^*(g^* a)`** in `K₀(Vect(-))`. -/
@@ -54,3 +56,4 @@ theorem pullbackRingHom_comp_apply (f : Z ⟶ Y) (g : Y ⟶ X) (a : VectorBundle
 end AlgebraicGeometry.VectorBundleKZero
 
 end
+end Stacks

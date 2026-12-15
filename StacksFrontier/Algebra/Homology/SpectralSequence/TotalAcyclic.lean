@@ -56,13 +56,15 @@ is not itself the content of a tag.
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits Opposite ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite ZeroObject
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -95,7 +97,7 @@ private theorem isZero_homology_gr_of_isZero_page_one
       (hanti : ∀ p p' n : ℤ, p ≤ p' → F p' n ≤ F p n),
       IsZero (((FilteredComplexSpectralSequence.spectralSequence T.X F hanti).page 1
         zero_le_one).X (p, n - p))) :
-    IsZero (((FilteredObject.gr p).obj T).homology n) := by
+    IsZero (((CategoryTheory.FilteredObject.gr p).obj T).homology n) := by
   set F : ℤ → ∀ n : ℤ, Subobject (T.X.X n) := fun p n =>
     CochainComplex.filtrationSubobject T p n with hFdef
   have hF (p n : ℤ) : F p n = Subobject.mk ((T.filtration.ι.app (op p)).f n) := rfl
@@ -114,15 +116,15 @@ acyclic, both filtrations are finite in each degree, and so the underlying morph
 `0 ⟶ K^•` is a quasi-isomorphism.  Finiteness cannot be dropped, for the reason recorded at
 `CochainComplex.quasiIso_hom_of_filteredQuasiIso`. -/
 public theorem acyclic_of_filteredAcyclic (K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
-    (hfin : K.filtration.IsDegreewiseFinite) (hgr : CochainComplex.filteredAcyclic 𝒜 K) :
+    (hfin : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (hgr : CochainComplex.filteredAcyclic 𝒜 K) :
     K.X.Acyclic := by
   set Z : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ :=
-    FilteredObject.ofTop (0 : CochainComplex 𝒜 ℤ) with hZdef
+    CategoryTheory.FilteredObject.ofTop (0 : CochainComplex 𝒜 ℤ) with hZdef
   have hZobj (q : ℤ) : IsZero (Z.filtration.obj (op q)) := isZero_zero _
   have hZX : IsZero Z.X := isZero_zero _
-  have hZgr (p : ℤ) : IsZero ((FilteredObject.gr p).obj Z) :=
-    FilteredObject.isZero_gr_obj_of_isZero Z le_rfl (hZobj p)
-  have hZfin : Z.filtration.IsDegreewiseFinite := fun n =>
+  have hZgr (p : ℤ) : IsZero ((CategoryTheory.FilteredObject.gr p).obj Z) :=
+    CategoryTheory.FilteredObject.isZero_gr_obj_of_isZero Z le_rfl (hZobj p)
+  have hZfin : (CategoryTheory.Filtration.IsDegreewiseFinite Z.filtration) := fun n =>
     ⟨0, 0, isIso_of_isZero_of_isZero
       (isZero_obj_of_isZero (HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n) (hZobj 0))
       (isZero_obj_of_isZero (HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n) hZX) _,
@@ -132,8 +134,8 @@ public theorem acyclic_of_filteredAcyclic (K : FilteredObject (CochainComplex �
     (fun _ => hZX.eq_of_tgt _ _) with hα
   have hqi : QuasiIso α.hom :=
     CochainComplex.quasiIso_hom_of_filteredQuasiIso α (fun p =>
-      quasiIso_of_acyclic_of_acyclic ((FilteredObject.gr p).map α) (hgr p)
-        (fun n => ((((FilteredObject.gr p).obj Z).exactAt_iff_isZero_homology n)).2
+      quasiIso_of_acyclic_of_acyclic ((CategoryTheory.FilteredObject.gr p).map α) (hgr p)
+        (fun n => ((((CategoryTheory.FilteredObject.gr p).obj Z).exactAt_iff_isZero_homology n)).2
           (isZero_obj_of_isZero
             (HomologicalComplex.homologyFunctor 𝒜 (ComplexShape.up ℤ) n) (hZgr p)))) hfin hZfin
   intro n
@@ -146,6 +148,7 @@ public theorem acyclic_of_filteredAcyclic (K : FilteredObject (CochainComplex �
 end CochainComplex
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
   (K : HomologicalComplex₂ 𝒜 (ComplexShape.up ℤ) (ComplexShape.up ℤ))
@@ -161,9 +164,9 @@ spectral sequence of the filtered complex: generically by
 a double complex by `HomologicalComplex₂.exists_iso_pages_totalFiltration₁`. -/
 public theorem isZero_homology_gradedPiece_totalFiltration₁ (p n : ℤ)
     (hzero : IsZero ((K.X p).homology (n - p))) :
-    IsZero (((FilteredObject.gr p).obj K.totalFiltration₁).homology n) := by
+    IsZero (((CategoryTheory.FilteredObject.gr p).obj (totalFiltration₁ K)).homology n) := by
   refine CochainComplex.isZero_homology_gr_of_isZero_page_one _ p n fun F hF hanti => ?_
-  obtain ⟨-, ⟨β, -⟩, -⟩ := K.exists_iso_pages_totalFiltration₁ F hF
+  obtain ⟨-, ⟨β, -⟩, -⟩ := (exists_iso_pages_totalFiltration₁ K F hF
     (fun r p n => FilteredComplexSpectralSequence.cycles _ F r p n) (fun _ _ _ => rfl)
     (fun r p n => FilteredComplexSpectralSequence.boundaries _ F r p n) (fun _ _ _ => rfl)
     (FilteredComplexSpectralSequence.spectralSequence _ F hanti)
@@ -173,7 +176,7 @@ public theorem isZero_homology_gradedPiece_totalFiltration₁ (p n : ℤ)
       subst hn
       rw [FilteredComplexSpectralSequence.spectralSequence_d,
         FilteredComplexSpectralSequence.eIso_inv_rfl, Category.id_comp,
-        ← Category.assoc, FilteredComplexSpectralSequence.π_comp_pageMap, Category.assoc]⟩)
+        ← Category.assoc, FilteredComplexSpectralSequence.π_comp_pageMap, Category.assoc]⟩))
   exact IsZero.of_iso hzero (β p (n - p))
 
 /-- **The cohomology of the `p`-th graded piece of the second filtration of `Tot(K^{•,•})`
@@ -183,9 +186,9 @@ The companion of `HomologicalComplex₂.isZero_homology_gradedPiece_totalFiltrat
 filtration by the second coordinate, whose `p`-th graded piece is the `p`-th row. -/
 public theorem isZero_homology_gradedPiece_totalFiltration₂ (p n : ℤ)
     (hzero : IsZero ((K.homology (n - p)).X p)) :
-    IsZero (((FilteredObject.gr p).obj K.totalFiltration₂).homology n) := by
+    IsZero (((CategoryTheory.FilteredObject.gr p).obj (totalFiltration₂ K)).homology n) := by
   refine CochainComplex.isZero_homology_gr_of_isZero_page_one _ p n fun F hF hanti => ?_
-  obtain ⟨-, ⟨β, -⟩, -⟩ := K.exists_iso_pages_totalFiltration₂ F hF
+  obtain ⟨-, ⟨β, -⟩, -⟩ := (exists_iso_pages_totalFiltration₂ K F hF
     (fun r p n => FilteredComplexSpectralSequence.cycles _ F r p n) (fun _ _ _ => rfl)
     (fun r p n => FilteredComplexSpectralSequence.boundaries _ F r p n) (fun _ _ _ => rfl)
     (FilteredComplexSpectralSequence.spectralSequence _ F hanti)
@@ -195,7 +198,7 @@ public theorem isZero_homology_gradedPiece_totalFiltration₂ (p n : ℤ)
       subst hn
       rw [FilteredComplexSpectralSequence.spectralSequence_d,
         FilteredComplexSpectralSequence.eIso_inv_rfl, Category.id_comp,
-        ← Category.assoc, FilteredComplexSpectralSequence.π_comp_pageMap, Category.assoc]⟩)
+        ← Category.assoc, FilteredComplexSpectralSequence.π_comp_pageMap, Category.assoc]⟩))
   exact IsZero.of_iso hzero (β p (n - p))
 
 /-- **The acyclic assembly lemma, for columns.**  If every antidiagonal of the double complex
@@ -208,11 +211,11 @@ total complex is acyclic and `CochainComplex.acyclic_of_filteredAcyclic` applies
 public theorem acyclic_total_of_acyclic_column
     (hfin : ∀ n : ℤ, {pq : ℤ × ℤ | pq.1 + pq.2 = n ∧ ¬ IsZero ((K.X pq.1).X pq.2)}.Finite)
     (hcol : ∀ p : ℤ, (K.X p).Acyclic) : (K.total (ComplexShape.up ℤ)).Acyclic :=
-  CochainComplex.acyclic_of_filteredAcyclic K.totalFiltration₁
-    (K.isDegreewiseFinite_totalFiltration₁ hfin) fun p n =>
-    ((((FilteredObject.gr p).obj K.totalFiltration₁).exactAt_iff_isZero_homology n)).2
-      (K.isZero_homology_gradedPiece_totalFiltration₁ p n
-        (((K.X p).exactAt_iff_isZero_homology (n - p)).1 (hcol p (n - p))))
+  CochainComplex.acyclic_of_filteredAcyclic (totalFiltration₁ K)
+    ((isDegreewiseFinite_totalFiltration₁ K hfin)) fun p n =>
+    ((((CategoryTheory.FilteredObject.gr p).obj (totalFiltration₁ K)).exactAt_iff_isZero_homology n)).2
+      ((HomologicalComplex₂.isZero_homology_gradedPiece_totalFiltration₁ K p n
+        (((K.X p).exactAt_iff_isZero_homology (n - p)).1 (hcol p (n - p)))))
 
 /-- **The acyclic assembly lemma, for rows.**  If every antidiagonal of the double complex
 `K^{•,•}` carries only finitely many nonzero terms and every row `K^{•,p}` is acyclic, then
@@ -223,14 +226,15 @@ spectral sequence of [Stacks, Tag 0130].  The hypothesis is phrased with
 `HomologicalComplex₂.row`, the row as a cochain complex with differential `d_1`. -/
 public theorem acyclic_total_of_acyclic_row
     (hfin : ∀ n : ℤ, {pq : ℤ × ℤ | pq.1 + pq.2 = n ∧ ¬ IsZero ((K.X pq.1).X pq.2)}.Finite)
-    (hrow : ∀ p : ℤ, (K.row p).Acyclic) : (K.total (ComplexShape.up ℤ)).Acyclic :=
-  CochainComplex.acyclic_of_filteredAcyclic K.totalFiltration₂
-    (K.isDegreewiseFinite_totalFiltration₂ hfin) fun p n =>
-    ((((FilteredObject.gr p).obj K.totalFiltration₂).exactAt_iff_isZero_homology n)).2
-      (K.isZero_homology_gradedPiece_totalFiltration₂ p n
-        (IsZero.of_iso (((K.row p).exactAt_iff_isZero_homology (n - p)).1 (hrow p (n - p)))
-          (K.rowHomologyIso p (n - p)).symm))
+    (hrow : ∀ p : ℤ, ((row K p)).Acyclic) : (K.total (ComplexShape.up ℤ)).Acyclic :=
+  CochainComplex.acyclic_of_filteredAcyclic (totalFiltration₂ K)
+    ((isDegreewiseFinite_totalFiltration₂ K hfin)) fun p n =>
+    ((((CategoryTheory.FilteredObject.gr p).obj (totalFiltration₂ K)).exactAt_iff_isZero_homology n)).2
+      ((HomologicalComplex₂.isZero_homology_gradedPiece_totalFiltration₂ K p n
+        (IsZero.of_iso ((((row K p)).exactAt_iff_isZero_homology (n - p)).1 (hrow p (n - p)))
+          ((rowHomologyIso (K := K) p (n - p))).symm)))
 
 end HomologicalComplex₂
 
 end
+end Stacks

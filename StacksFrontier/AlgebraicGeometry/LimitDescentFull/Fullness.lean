@@ -66,17 +66,19 @@ parts of the tag.
 
 @[expose] public section
 
+namespace Stacks
 universe v uI u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.LimitDescent
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The composition isomorphism -/
 
 section Comp
 
-variable {I : Type uI} [Category.{v} I] (D : I ⥤ Scheme.{u}) (c : Cone D) (i : I)
+variable {I : Type uI} [Category.{v} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (i : I)
   (X : Over (D.obj i)) (j : Over i)
 
 /-- The commutativity which exhibits `(X ×_{D i} D j) ×_{D j} c.pt` as a cone over the square
@@ -238,14 +240,14 @@ The index type is assumed `u`-small, where `u` is the universe of the schemes; s
 implementation notes. -/
 theorem exists_morphism_after_baseChange_of_small
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] [Small.{u} I]
-    (D : Iᵒᵖ ⥤ Scheme.{u})
-    [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)]
     (c : Cone D) (hc : IsLimit c) (i : I)
     (Xᵢ Yᵢ : Over (D.obj (.op i)))
     (hXqc : CompactSpace Xᵢ.left) (hXqs : QuasiSeparatedSpace Xᵢ.left)
     (hYqc : CompactSpace Yᵢ.left) (hYqs : QuasiSeparatedSpace Yᵢ.left)
-    (hX : LocallyOfFinitePresentation Xᵢ.hom)
-    (hY : LocallyOfFinitePresentation Yᵢ.hom)
+    (hX : AlgebraicGeometry.LocallyOfFinitePresentation Xᵢ.hom)
+    (hY : AlgebraicGeometry.LocallyOfFinitePresentation Yᵢ.hom)
     (f : (Over.pullback (c.π.app (.op i))).obj Xᵢ ⟶
       (Over.pullback (c.π.app (.op i))).obj Yᵢ) :
     ∃ (j : I) (hij : i ≤ j)
@@ -295,3 +297,4 @@ theorem exists_morphism_after_baseChange_of_small
     bcCompIso_hom_comp D c (.op i) Xᵢ k Yᵢ g hcond f hf⟩
 
 end AlgebraicGeometry.LimitDescent
+end Stacks

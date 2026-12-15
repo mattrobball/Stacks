@@ -62,19 +62,19 @@ In the namespace `Stacks.Examples.DerivedExistenceSupportNotProper`:
 * [Stacks Project, Tag 08GF](https://stacks.math.columbia.edu/tag/08GF)
 -/
 
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.Space
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt baseProjection)
+open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.Space
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt baseProjection)
 open Stacks.Examples.DerivedExistenceNotFlat (site site_contains site_contains_baseAt)
 
 attribute [local instance] pointTopology
@@ -125,19 +125,19 @@ theorem site_contains_line : (site F).Contains (Spec (lineRing F)) := by
   have : LocallyOfFiniteType (lineSpecMap F) :=
     (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).2
       (RingHom.FiniteType.of_finitePresentation (finitePresentation_C _))
-  exact contains_of_locallyOfFiniteType (site F) (U := (site F).obj (site_contains F))
+  exact AlgebraicGeometry.contains_of_locallyOfFiniteType (site F) (U := (site F).obj (site_contains F))
     (lineSpecMap F)
 
 include hFs in
 /-- `A[x] ⟶ Aₙ[x]` is surjective. -/
 theorem surjective_lineRingProjection (n : ℕ) :
     Function.Surjective (lineRingProjection F n).hom :=
-  Polynomial.map_surjective _ (GrothendieckExistence.surjective_limit_π F hFs n)
+  Polynomial.map_surjective _ (AlgebraicGeometry.GrothendieckExistence.surjective_limit_π F hFs n)
 
 include hFs in
 /-- `𝔸¹_{Aₙ} ⟶ 𝔸¹_A` is a closed immersion. -/
 theorem isClosedImmersion_spec_lineRingProjection (n : ℕ) :
-    IsClosedImmersion (Spec.map (lineRingProjection F n)) :=
+    AlgebraicGeometry.IsClosedImmersion (Spec.map (lineRingProjection F n)) :=
   IsClosedImmersion.spec_of_surjective _ (surjective_lineRingProjection F hFs n)
 
 include hFs in
@@ -147,8 +147,8 @@ theorem site_contains_lineAt (n : ℕ) : (site F).Contains (Spec (lineRingAt F n
   (site F).contains_of_mono (Spec.map (lineRingProjection F n)) (site_contains_line F)
 
 /-- `𝔸¹_A`, as an object of the big fppf site over `Spec A`. -/
-abbrev lineObject : BigFppfOver (site F) (limitBase F) (site_contains F) :=
-  siteObject (site F) (limitBase F) (site_contains F) (site_contains_line F) (lineSpecMap F)
+abbrev lineObject : AlgebraicGeometry.BigFppfOver (site F) (limitBase F) (site_contains F) :=
+  AlgebraicGeometry.siteObject (site F) (limitBase F) (site_contains F) (site_contains_line F) (lineSpecMap F)
 
 /-- The structure morphism `𝔸¹_A ⟶ Spec A` in the big fppf site over `Spec A`. -/
 abbrev lineObjectToBase :
@@ -156,20 +156,20 @@ abbrev lineObjectToBase :
   Over.homMk (lineObject F).hom (by simp)
 
 /-- `X = 𝔸¹_A` as an algebraic space over `Spec A`. -/
-abbrev space : Over (schemeSpace (limitBaseObject F (site F) (site_contains F))) :=
-  Over.mk ((schemeSpaceFunctor (site F) (limitBase F) (site_contains F)).map (lineObjectToBase F))
+abbrev space : Over (AlgebraicGeometry.schemeSpace (limitBaseObject F (site F) (site_contains F))) :=
+  Over.mk ((AlgebraicGeometry.schemeSpaceFunctor (site F) (limitBase F) (site_contains F)).map (lineObjectToBase F))
 
 instance isAffine_lineObject :
-    IsAffine ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj (lineObject F)) :=
+    IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj (lineObject F)) :=
   inferInstanceAs (IsAffine (Spec _))
 
 /-- `𝔸¹_{Aₙ}`, as an object of the big fppf site over `Spec A`. -/
-abbrev lineObjectAt (n : ℕ) : BigFppfOver (site F) (limitBase F) (site_contains F) :=
-  siteObject (site F) (limitBase F) (site_contains F) (site_contains_lineAt F hFs n)
+abbrev lineObjectAt (n : ℕ) : AlgebraicGeometry.BigFppfOver (site F) (limitBase F) (site_contains F) :=
+  AlgebraicGeometry.siteObject (site F) (limitBase F) (site_contains F) (site_contains_lineAt F hFs n)
     (Spec.map (lineRingProjection F n) ≫ lineSpecMap F)
 
 instance isAffine_lineObjectAt (n : ℕ) :
-    IsAffine ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
+    IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
       (lineObjectAt F hFs n)) :=
   inferInstanceAs (IsAffine (Spec _))
 
@@ -190,21 +190,21 @@ abbrev lineObjectToBaseAt (n : ℕ) :
 /-- The square `𝔸¹_{Aₙ} ⟶ 𝔸¹_A`, `𝔸¹_{Aₙ} ⟶ Spec Aₙ` over `Spec A` is cartesian on schemes. -/
 theorem isPullback_toScheme_lineObjectAt (n : ℕ) :
     IsPullback
-      ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).map
+      ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).map
         (lineObjectToBaseAt F hFs n))
-      ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).map
+      ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).map
         (lineObjectProjection F hFs n))
-      ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).map
+      ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).map
         (baseObjectProjection F (site F) (site_contains F) (site_contains_baseAt F hFs) n))
-      ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).map (lineObjectToBase F)) :=
+      ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).map (lineObjectToBase F)) :=
   (isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_lineRing F n)).flip
 
 /-- The cartesian square of the algebraic spaces represented by `𝔸¹_{Aₙ}`, `𝔸¹_A`, `Spec Aₙ` and
 `Spec A`. -/
 theorem isPullback_schemeSpace_lineObjectAt (n : ℕ) :
-    IsPullback ((schemeSpaceFunctor (site F) (limitBase F) (site_contains F)).map
+    IsPullback ((AlgebraicGeometry.schemeSpaceFunctor (site F) (limitBase F) (site_contains F)).map
         (lineObjectToBaseAt F hFs n))
-      ((schemeSpaceFunctor (site F) (limitBase F) (site_contains F)).map
+      ((AlgebraicGeometry.schemeSpaceFunctor (site F) (limitBase F) (site_contains F)).map
         (lineObjectProjection F hFs n))
       (baseSpaceProjection F (site F) (site_contains F) (site_contains_baseAt F hFs) n)
       (space F).hom :=
@@ -214,7 +214,7 @@ theorem isPullback_schemeSpace_lineObjectAt (n : ℕ) :
 
 /-- `Xₙ ≅ 𝔸¹_{Aₙ}`: the base change of `X = 𝔸¹_A` to `Spec Aₙ` is represented by `𝔸¹_{Aₙ}`. -/
 abbrev lineSpaceIso (n : ℕ) :
-    schemeSpace (lineObjectAt F hFs n) ≅
+    AlgebraicGeometry.schemeSpace (lineObjectAt F hFs n) ≅
       spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n :=
   (isPullback_schemeSpace_lineObjectAt F hFs n).isoIsPullback _ _
     (isPullback_spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n)
@@ -223,7 +223,7 @@ abbrev lineSpaceIso (n : ℕ) :
 theorem lineSpaceIso_hom_spaceProjection (n : ℕ) :
     (lineSpaceIso F hFs n).hom ≫
         spaceProjection F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n =
-      (schemeSpaceFunctor (site F) (limitBase F) (site_contains F)).map
+      (AlgebraicGeometry.schemeSpaceFunctor (site F) (limitBase F) (site_contains F)).map
         (lineObjectProjection F hFs n) :=
   IsPullback.isoIsPullback_hom_snd _ _ _ _
 
@@ -231,7 +231,7 @@ theorem lineSpaceIso_hom_spaceProjection (n : ℕ) :
 theorem lineSpaceIso_hom_spaceBaseProjection (n : ℕ) :
     (lineSpaceIso F hFs n).hom ≫
         spaceBaseProjection F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n =
-      (schemeSpaceFunctor (site F) (limitBase F) (site_contains F)).map
+      (AlgebraicGeometry.schemeSpaceFunctor (site F) (limitBase F) (site_contains F)).map
         (lineObjectToBaseAt F hFs n) :=
   IsPullback.isoIsPullback_hom_fst _ _ _ _
 
@@ -247,7 +247,7 @@ theorem isFinitePresentation_space_hom :
 
 /-- `X ⟶ Spec A` is flat. -/
 theorem isFlat_space_hom :
-    Space.IsFlat (site F) (limitBase F) (site_contains F) (space F).hom.hom :=
+    AlgebraicGeometry.Space.IsFlat (site F) (limitBase F) (site_contains F) (space F).hom.hom :=
   isFlat_yoneda_map _ _ _ (lineObjectToBase F)
     ((HasRingHomProperty.Spec_iff (P := @Flat)).2 (by
       rw [← Polynomial.algebraMap_eq]
@@ -255,7 +255,7 @@ theorem isFlat_space_hom :
 
 /-- `X ⟶ Spec A` is separated. -/
 theorem isSeparated_space_hom :
-    IsSeparated (site F) (limitBase F) (site_contains F) (space F).hom.hom :=
+    AlgebraicGeometry.Space.IsSeparated (site F) (limitBase F) (site_contains F) (space F).hom.hom :=
   isSeparated_yoneda_map_of_isAffine _ _ _ (lineObjectToBase F)
     (inferInstanceAs (IsAffine (Spec _))) (inferInstanceAs (IsAffine (Spec _)))
 
@@ -286,7 +286,7 @@ variable (ϖ : (limit F : CommRingCat.{u}))
 
 /-- The ideal `(ϖx - 1)` of global functions on `𝔸¹_A`. -/
 abbrev invertIdeal :
-    Ideal Γ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
+    Ideal Γ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
       (lineObject F), ⊤) :=
   Ideal.span {((Scheme.ΓSpecIso (lineRing F)).inv.hom
     (Polynomial.C ϖ * Polynomial.X - 1))}
@@ -295,7 +295,7 @@ abbrev invertIdeal :
 theorem invertIdeal_ne_top [IsDomain (limit F : CommRingCat.{u})] (hϖ : ϖ ≠ 0) :
     invertIdeal F ϖ ≠ ⊤ := by
   let K := FractionRing (limit F : CommRingCat.{u})
-  let ψ : Γ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj (lineObject F), ⊤)
+  let ψ : Γ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj (lineObject F), ⊤)
       →+* K :=
     (Polynomial.eval₂RingHom (algebraMap _ K) (algebraMap _ K ϖ)⁻¹).comp
       (Scheme.ΓSpecIso (lineRing F)).hom.hom
@@ -317,7 +317,7 @@ theorem not_isProperOver_univ [IsDomain (limit F : CommRingCat.{u})]
     [IsLocalRing (limit F : CommRingCat.{u})] (hϖ : ϖ ≠ 0) (hϖu : ¬ IsUnit ϖ)
     (hf : IsLocallyOfFiniteType (site F) (limitBase F) (site_contains F) (space F).hom.hom) :
     ¬ IsProperOver (site F) (limitBase F) (site_contains F) (space F).left.property
-      (schemeSpace (limitBaseObject F (site F) (site_contains F))).property (space F).hom.hom hf
+      (AlgebraicGeometry.schemeSpace (limitBaseObject F (site F) (site_contains F))).property (space F).hom.hom hf
       Set.univ isClosed_univ := by
   intro h
   let B := site F
@@ -327,7 +327,7 @@ theorem not_isProperOver_univ [IsDomain (limit F : CommRingCat.{u})]
     reducedClosedSubspace B S hS (space F).left.obj (space F).left.property Set.univ isClosed_univ
   have hcl : IsClosedMap (pointsMap B S hS W.toFunctor (W.ι ≫ (space F).hom.hom)) :=
     isClosedMap_pointsMap_of_pullback_fst_id B S hS _
-      ((Space.IsProper.universallyClosed B S hS h) _ (schemeSpace (limitBaseObject F B hS)).property
+      ((IsProper.universallyClosed B S hS h) _ (AlgebraicGeometry.schemeSpace (limitBaseObject F B hS)).property
         (𝟙 _))
   let q := idealQuotientSpecMap B S hS (invertIdeal F ϖ)
   let V := Set.range (pointsMap B S hS _ (yoneda.map q))
@@ -365,16 +365,16 @@ theorem not_isProperOver_univ [IsDomain (limit F : CommRingCat.{u})]
   rw [image_pointsToScheme_image_pointsMap, Set.image_univ_of_surjective
     (surjective_pointsToScheme B S hS _), Set.image_univ] at hC
   -- the image of `Spec (A[x] ⧸ (ϖx - 1)) ⟶ Spec A`
-  let φ : Spec (.of (Γ((BigFppfOver.toScheme B S hS).obj (lineObject F), ⊤) ⧸ invertIdeal F ϖ)) ⟶
+  let φ : Spec (.of (Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (lineObject F), ⊤) ⧸ invertIdeal F ϖ)) ⟶
       Spec (limit F : CommRingCat.{u}) :=
-    (BigFppfOver.toScheme B S hS).map (q ≫ lineObjectToBase F)
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (q ≫ lineObjectToBase F)
   have hunit : IsUnit (φ.appTop ((Scheme.ΓSpecIso _).inv ϖ)) := by
     have h1 : (lineSpecMap F).appTop ((Scheme.ΓSpecIso _).inv ϖ) =
         (Scheme.ΓSpecIso (lineRing F)).inv.hom (Polynomial.C ϖ) := by
       rw [← CommRingCat.comp_apply, ← Scheme.ΓSpecIso_inv_naturality]
       rfl
     have hφ : φ.appTop ((Scheme.ΓSpecIso _).inv ϖ) =
-        (Scheme.ΓSpecIso (.of (Γ((BigFppfOver.toScheme B S hS).obj (lineObject F), ⊤) ⧸
+        (Scheme.ΓSpecIso (.of (Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (lineObject F), ⊤) ⧸
           invertIdeal F ϖ))).inv (Ideal.Quotient.mk _
             ((Scheme.ΓSpecIso (lineRing F)).inv.hom (Polynomial.C ϖ))) := by
       rw [← h1, ← idealQuotientSpecMap_appTop B S hS (invertIdeal F ϖ)]
@@ -387,9 +387,9 @@ theorem not_isProperOver_univ [IsDomain (limit F : CommRingCat.{u})]
     exact Ideal.subset_span rfl
   have hsub := range_subset_basicOpen_of_isUnit φ ϖ hunit
   have hne : (Set.range φ).Nonempty := by
-    have : Nontrivial (Γ((BigFppfOver.toScheme B S hS).obj (lineObject F), ⊤) ⧸
+    have : Nontrivial (Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (lineObject F), ⊤) ⧸
         invertIdeal F ϖ) := Ideal.Quotient.nontrivial_iff.2 (invertIdeal_ne_top F ϖ hϖ)
-    obtain ⟨z⟩ : Nonempty (PrimeSpectrum (Γ((BigFppfOver.toScheme B S hS).obj (lineObject F), ⊤) ⧸
+    obtain ⟨z⟩ : Nonempty (PrimeSpectrum (Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (lineObject F), ⊤) ⧸
         invertIdeal F ϖ)) := inferInstance
     exact ⟨φ z, z, rfl⟩
   have hm := hsub (closedPoint_mem_of_isClosed hC hne)
@@ -401,16 +401,16 @@ theorem not_isProperOver_univ [IsDomain (limit F : CommRingCat.{u})]
 
 /-- The ideal `(x^{n+1})` of global functions on `𝔸¹_{Aₙ}`. -/
 abbrev nilIdealAt (n : ℕ) :
-    Ideal Γ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
+    Ideal Γ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
       (lineObjectAt F hFs n), ⊤) :=
   Ideal.span {(Scheme.ΓSpecIso (lineRingAt F n)).inv.hom (Polynomial.X ^ (n + 1))}
 
 /-- `Aₙ ⟶ Aₙ[x] ⧸ (x^{n+1})` is finite. -/
 theorem finite_quotient_comp_appTop_lineObjectToBaseAt (n : ℕ) :
     ((Ideal.Quotient.mk (nilIdealAt F hFs n)).comp
-      ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).map
+      ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).map
         (lineObjectToBaseAt F hFs n)).appTop.hom).Finite := by
-  have happ : ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).map
+  have happ : ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).map
       (lineObjectToBaseAt F hFs n)).appTop =
       (Scheme.ΓSpecIso _).hom ≫ CommRingCat.ofHom Polynomial.C ≫ (Scheme.ΓSpecIso _).inv := by
     change (Spec.map (CommRingCat.ofHom (Polynomial.C : F.obj (op n) →+* _))).appTop = _
@@ -427,7 +427,7 @@ theorem finite_quotient_comp_appTop_lineObjectToBaseAt (n : ℕ) :
   have hof : (AdjoinRoot.of g).Finite :=
     RingHom.finite_algebraMap.mpr (Polynomial.monic_X_pow (n + 1)).finite_adjoinRoot
   have heq : (Ideal.Quotient.mk (nilIdealAt F hFs n)).comp
-      ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).map
+      ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).map
         (lineObjectToBaseAt F hFs n)).appTop.hom =
       (ρ.comp (AdjoinRoot.of g)).comp (Scheme.ΓSpecIso (F.obj (op n))).hom.hom := by
     rw [happ]
@@ -446,7 +446,7 @@ abbrev stageSupportMap (n : ℕ) :
 
 /-- `Spec (Aₙ[x] ⧸ (x^{n+1})) ⟶ Xₙ` is a closed immersion. -/
 theorem isClosedImmersion_stageSupportMap (n : ℕ) :
-    IsClosedImmersion (site F) (limitBase F) (site_contains F) (stageSupportMap F hFs n) :=
+    AlgebraicGeometry.Space.IsClosedImmersion (site F) (limitBase F) (site_contains F) (stageSupportMap F hFs n) :=
   isClosedImmersion_comp _ _ _ _ _
     (isClosedImmersion_yoneda_map_idealQuotientSpecMap _ _ _ _)
     (have : IsIso (lineSpaceIso F hFs n).hom.hom :=
@@ -477,14 +477,14 @@ theorem isLocallyOfFiniteType_space_hom :
 theorem isProperOver_stageSupport (n : ℕ) :
     IsProperOver (site F) (limitBase F) (site_contains F)
       (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).property
-      (schemeSpace
+      (AlgebraicGeometry.schemeSpace
           (baseObjectAt F (site F) (site_contains F) (site_contains_baseAt F hFs) n)).property
       (spaceBaseProjection F (site F) (site_contains F) (site_contains_baseAt F hFs)
         (space F) n).hom
       (isLocallyOfFiniteType_spaceBaseProjection F (site F) (site_contains F)
         (site_contains_baseAt F hFs) (space F) (isLocallyOfFiniteType_space_hom F) n)
       (stageSupport F hFs n) (isClosed_stageSupport F hFs n) := by
-  refine isProperOver_of_isClosedImmersion_of_range _ _ _ (isAlgebraicSpace_yoneda _ _ _ _) _ _ _
+  refine isProperOver_of_isClosedImmersion_of_range _ _ _ (AlgebraicGeometry.isAlgebraicSpace_yoneda _ _ _ _) _ _ _
     (isClosedImmersion_stageSupportMap F hFs n) _ _ _ _ rfl ?_
   have h : stageSupportMap F hFs n ≫
       (spaceBaseProjection F (site F) (site_contains F) (site_contains_baseAt F hFs)
@@ -509,14 +509,14 @@ open Stacks.Examples.StaircaseComplex
 
 /-- The global function `x - ϖ^{i+1}` on `𝔸¹_A`. -/
 abbrev stairCoeff (i : ℕ) :
-    Γ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj (lineObject F), ⊤) :=
+    Γ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj (lineObject F), ⊤) :=
   (Scheme.ΓSpecIso (lineRing F)).inv.hom (Polynomial.X - Polynomial.C (ϖ ^ (i + 1)))
 
 /-- The object `E = ⊕ᵢ 𝒪_X/(x - ϖ^{i+1})[2i]` of `D_QCoh(𝒪_X)`, the associated object of the
 staircase complex of the `x - ϖ^{i+1}`. -/
 abbrev limitObject :
-    DerivedCategory (Space.Modules.{u, u} (site F) (limitBase F) (site_contains F)
-      (yoneda.obj (lineObject F)) (isAlgebraicSpace_yoneda _ _ _ (lineObject F))) :=
+    DerivedCategory (AlgebraicGeometry.Space.Modules.{u, u} (site F) (limitBase F) (site_contains F)
+      (yoneda.obj (lineObject F)) (AlgebraicGeometry.isAlgebraicSpace_yoneda _ _ _ (lineObject F))) :=
   (representedAffineDerivedAssociated (site F) (limitBase F) (site_contains F) (lineObject F)).obj
     (DerivedCategory.Q.obj (staircase _ (stairCoeff F ϖ)))
 
@@ -586,7 +586,7 @@ theorem isPseudoCoherentOn_stageObject (n : ℕ) :
     IsPseudoCoherentOn F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n
       (stageObject F hFs ϖ n) := by
   let f := spaceBaseProjection F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n
-  have hfl : Space.IsFlat (site F) (limitBase F) (site_contains F) f.hom :=
+  have hfl : AlgebraicGeometry.Space.IsFlat (site F) (limitBase F) (site_contains F) f.hom :=
     isFlat_spaceBaseProjection _ _ _ _ _ (isFlat_space_hom F) n
   have hfp : IsFinitePresentation (site F) (limitBase F) (site_contains F) f.hom :=
     isFinitePresentation_spaceBaseProjection _ _ _ _ _ (isFinitePresentation_space_hom F) n
@@ -611,8 +611,8 @@ theorem lineRingMapAt_apply (n : ℕ) (p : Polynomial (limit F : CommRingCat.{u}
 
 /-- The object `⊕ᵢ 𝒪/(x - ϖ^{i+1})[2i]` on `𝔸¹_{Aₙ}`. -/
 abbrev lineStageObject (n : ℕ) :
-    DerivedCategory (Space.Modules.{u, u} (site F) (limitBase F) (site_contains F)
-      (yoneda.obj (lineObjectAt F hFs n)) (isAlgebraicSpace_yoneda _ _ _ _)) :=
+    DerivedCategory (AlgebraicGeometry.Space.Modules.{u, u} (site F) (limitBase F) (site_contains F)
+      (yoneda.obj (lineObjectAt F hFs n)) (AlgebraicGeometry.isAlgebraicSpace_yoneda _ _ _ _)) :=
   (representedAffineDerivedAssociated (site F) (limitBase F) (site_contains F)
     (lineObjectAt F hFs n)).obj
       (DerivedCategory.Q.obj (staircase _ (fun i => lineRingMapAt F hFs n (stairCoeff F ϖ i))))
@@ -649,8 +649,8 @@ theorem xPow_mem_span_lineRingMapAt_stairCoeff (n i : ℕ) :
 include hϖ in
 /-- `⊕ᵢ 𝒪/(x - ϖ^{i+1})[2i]` on `𝔸¹_{Aₙ}` is supported on `V(x)`. -/
 theorem cohomologySupportedOn_lineStageObject (n : ℕ) :
-    Space.CohomologySupportedOn (site F) (limitBase F) (site_contains F)
-      (yoneda.obj (lineObjectAt F hFs n)) (isAlgebraicSpace_yoneda _ _ _ _)
+    CohomologySupportedOn (site F) (limitBase F) (site_contains F)
+      (yoneda.obj (lineObjectAt F hFs n)) (AlgebraicGeometry.isAlgebraicSpace_yoneda _ _ _ _)
       (Set.range (pointsMap _ _ _ _ (yoneda.map (idealQuotientSpecMap (site F) (limitBase F)
         (site_contains F) (nilIdealAt F hFs n))))) (lineStageObject F hFs ϖ n) := by
   refine cohomologySupportedOn_range_idealQuotientSpecMap _ _ _ _ _
@@ -668,12 +668,12 @@ theorem cohomologySupportedOn_lineStageObject (n : ℕ) :
 include hϖ in
 /-- `Kₙ` is supported on `Zₙ`. -/
 theorem cohomologySupportedOn_stageObject (n : ℕ) :
-    Space.CohomologySupportedOn (site F) (limitBase F) (site_contains F)
+    CohomologySupportedOn (site F) (limitBase F) (site_contains F)
       (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).obj
       (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).property
       (stageSupport F hFs n) (stageObject F hFs ϖ n) := by
   let ι := lineSpaceIso F hFs n
-  let g := (schemeSpaceFunctor (site F) (limitBase F) (site_contains F)).map
+  let g := (AlgebraicGeometry.schemeSpaceFunctor (site F) (limitBase F) (site_contains F)).map
     (lineObjectProjection F hFs n)
   have hj : spaceProjection F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n =
       ι.inv ≫ g := (Iso.eq_inv_comp ι).2 (lineSpaceIso_hom_spaceProjection F hFs n)
@@ -693,7 +693,7 @@ theorem cohomologySupportedOn_stageObject (n : ℕ) :
       (by rw [hid, pointsMap_id]; rfl)))
 
 variable (hFl : ∀ n : ℕ,
-    (RingHom.ker (F.map (homOfLE (Nat.le_succ n)).op).hom).LocallyNilpotent)
+    (Ideal.LocallyNilpotent (RingHom.ker (F.map (homOfLE (Nat.le_succ n)).op).hom)))
 
 /-- **The counterexample to the support clause of Stacks 0DIR**: `X = 𝔸¹_A`,
 `Kₙ = ⊕ᵢ 𝒪_{Xₙ}/(x - ϖ^{i+1})[2i]`, supported on `Zₙ = V(x)`. -/
@@ -741,19 +741,19 @@ abbrev SupportClauseHolds (D : SupportedDerivedExistenceSystem.{u}) : Prop :=
       ∃ (T : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.obj))
         (hT : _root_.IsClosed T),
         IsProperOver D.B (limitBase D.system) D.containsLimitBase D.X.left.property
-            (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).property D.X.hom.hom
+            (AlgebraicGeometry.schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).property D.X.hom.hom
             (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation D.B (limitBase D.system)
               D.containsLimitBase D.finitePresentation.1) T hT ∧
           ∀ i : ℤ, supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
             ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
               (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
                 D.X.left.property).O)).obj
-              ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} D.B (limitBase D.system)
+              ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Space.Modules.{u, u} D.B (limitBase D.system)
                 D.containsLimitBase D.X.left.obj D.X.left.property) i).obj K)) ⊆ T
 
 variable (hϖ : ∀ n : ℕ, (limit.π F (op n)).hom (ϖ ^ (n + 1)) = 0)
   (hFl : ∀ n : ℕ,
-    (RingHom.ker (F.map (homOfLE (Nat.le_succ n)).op).hom).LocallyNilpotent)
+    (Ideal.LocallyNilpotent (RingHom.ker (F.map (homOfLE (Nat.le_succ n)).op).hom)))
   (hker : ∀ n : ℕ, RingHom.ker (limit.π F (op n)).hom = Ideal.span {ϖ ^ (n + 1)})
 
 include hFs hker in
@@ -788,7 +788,7 @@ theorem surjective_lineRingMapAt (n : ℕ) : Function.Surjective (lineRingMapAt 
 
 /-- The evaluation `Γ(𝔸¹_{Aₙ}) ⟶ Aₙ` at `x = b`. -/
 abbrev evalAt (n : ℕ) (b : F.obj (op n)) :
-    Γ((BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
+    Γ((AlgebraicGeometry.BigFppfOver.toScheme (site F) (limitBase F) (site_contains F)).obj
       (lineObjectAt F hFs n), ⊤) →+* F.obj (op n) :=
   (Polynomial.evalRingHom b).comp (Scheme.ΓSpecIso (lineRingAt F n)).hom.hom
 
@@ -822,7 +822,7 @@ theorem not_exists_isRelativelyPseudoCoherent_isProperOver_cohomologySupportedOn
   let S := limitBase F
   let hS := site_contains F
   let U := lineObject F
-  let RT := Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
+  let RT := Γ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
   let eT := Scheme.ΓSpecIso (lineRing F)
   have hnoeth : IsNoetherianRing RT :=
     isNoetherianRing_of_ringEquiv _ eT.commRingCatIsoToRingEquiv.symm
@@ -843,7 +843,7 @@ theorem not_exists_isRelativelyPseudoCoherent_isProperOver_cohomologySupportedOn
   have hTne : T ≠ Set.univ := by
     rintro rfl
     exact not_isProperOver_univ F ϖ hϖ0 hϖu _ hTp
-  let XU := (BigFppfOver.toScheme B S hS).obj U
+  let XU := (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U
   let T' : Set (PrimeSpectrum RT) :=
     {p | (pointsEquivScheme B S hS U).symm (XU.isoSpec.inv p) ∈ T}
   have hT' : _root_.IsClosed T' := by
@@ -995,7 +995,7 @@ theorem not_forall_exists_isRelativelyPseudoCoherent_isProperOver_cohomologySupp
           ∃ (T : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.obj))
             (hT : _root_.IsClosed T),
             IsProperOver D.B (limitBase D.system) D.containsLimitBase D.X.left.property
-                (schemeSpace
+                (AlgebraicGeometry.schemeSpace
                     (limitBaseObject D.system D.B D.containsLimitBase)).property D.X.hom.hom
                 (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation D.B (limitBase D.system)
                   D.containsLimitBase D.finitePresentation.1) T hT ∧
@@ -1003,7 +1003,7 @@ theorem not_forall_exists_isRelativelyPseudoCoherent_isProperOver_cohomologySupp
                 ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
                   (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
                     D.X.left.property).O)).obj
-                  ((DerivedCategory.homologyFunctor (Space.Modules.{0, 0} D.B (limitBase D.system)
+                  ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Space.Modules.{0, 0} D.B (limitBase D.system)
                     D.containsLimitBase D.X.left.obj D.X.left.property) i).obj K)) ⊆ T := fun h =>
   not_exists_isRelativelyPseudoCoherent_isProperOver_cohomologySupportedOn tower
     surjective_tower_map_succ uniformizer limit_π_uniformizer_pow

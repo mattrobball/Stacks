@@ -34,9 +34,10 @@ identifications and the adjunction, the reassociation
 * [Stacks Project, Tag 0BYS](https://stacks.math.columbia.edu/tag/0BYS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 namespace CategoryTheory.MonoidalCategory
 
@@ -100,3 +101,4 @@ theorem isIso_internalHomStrength_of_dual {M : C} {H : C ⥤ C} (a : tensorRight
 end CategoryTheory.MonoidalCategory
 
 end
+end Stacks

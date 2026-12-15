@@ -46,6 +46,7 @@ the set meets.
 * [Stacks Project, Tag 0B0E](https://stacks.math.columbia.edu/tag/0B0E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -53,19 +54,20 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A monomorphism of schemes which is étale at a point has open image near that point.** On an
 affine open neighbourhood of the point the morphism becomes a universally injective étale
 morphism, hence an open immersion by Tag 025G, so its range is an open subset of the target
 contained in the range of the original morphism. -/
-public theorem exists_isOpen_mem_subset_range_of_etaleAt_of_mono {Z W : Scheme.{u}} (i : Z ⟶ W)
+public theorem exists_isOpen_mem_subset_range_of_etaleAt_of_mono {Z W : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ W)
     [Mono i] {z : Z} (hi : EtaleAt i z) :
     ∃ U : Set W, IsOpen U ∧ i.base z ∈ U ∧ U ⊆ Set.range i.base := by
   obtain ⟨V, -, hzV, het⟩ := exists_isAffineOpen_etale_comp_ι_of_etaleAt i z hi
   have hmono : Mono (V.ι ≫ i) := inferInstance
-  have hui : UniversallyInjective (V.ι ≫ i) := inferInstance
+  have hui : AlgebraicGeometry.UniversallyInjective (V.ι ≫ i) := inferInstance
   have htfae := (tfae_isOpenImmersion (V.ι ≫ i)).out 2 1
-  have hoi : IsOpenImmersion (V.ι ≫ i) := htfae.mp ⟨hui, het⟩
+  have hoi : AlgebraicGeometry.IsOpenImmersion (V.ι ≫ i) := htfae.mp ⟨hui, het⟩
   refine ⟨Set.range (V.ι ≫ i).base, hoi.base_open.isOpen_range, ⟨⟨z, hzV⟩, ?_⟩, ?_⟩
   · rfl
   · rintro _ ⟨v, rfl⟩
@@ -75,7 +77,7 @@ public theorem exists_isOpen_mem_subset_range_of_etaleAt_of_mono {Z W : Scheme.{
 `i : Z ⟶ W` be a monomorphism with closed image which is étale at `z`. Then every irreducible
 closed subset of `W` containing `i z` is contained in the image of `i`: it meets the open
 neighbourhood of `i z` inside that image, so it meets it densely, and the image is closed. -/
-public theorem subset_range_of_etaleAt_of_mono {Z W : Scheme.{u}} (i : Z ⟶ W) [Mono i] {z : Z}
+public theorem subset_range_of_etaleAt_of_mono {Z W : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ W) [Mono i] {z : Z}
     (hi : EtaleAt i z) (hcl : IsClosed (Set.range i.base)) {T : Set W} (hT : IsIrreducible T)
     (hz : i.base z ∈ T) :
     T ⊆ Set.range i.base := by
@@ -87,3 +89,4 @@ public theorem subset_range_of_etaleAt_of_mono {Z W : Scheme.{u}} (i : Z ⟶ W) 
 end AlgebraicGeometry
 
 end
+end Stacks

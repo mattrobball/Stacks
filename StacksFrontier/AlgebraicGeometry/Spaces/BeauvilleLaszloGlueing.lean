@@ -43,77 +43,78 @@ algebraic spaces, as opposed to the gluing datum for modules of Stacks 0BNV/0BNW
 * [Stacks Project, Tag 0F9N](https://stacks.math.columbia.edu/tag/0F9N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
 namespace BeauvilleLaszlo.Space
 
 /-- Restriction of algebraic spaces along a morphism in the big fppf site. -/
-noncomputable def baseChange (B : BigFppfSite.{u})
+noncomputable def baseChange (B : AlgebraicGeometry.BigFppfSite.{u})
     (S T : Scheme.{u}) (hS : B.Contains S) (hT : B.Contains T)
     (g : B.obj hS ⟶ B.obj hT) :
-    AlgebraicSpaces B T hT ⥤ AlgebraicSpaces B S hS :=
-  ObjectProperty.lift (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
-    IsAlgebraicSpace B S hS F)
-    ((ObjectProperty.ι (fun F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u =>
-      IsAlgebraicSpace B T hT F)) ⋙ OverShriek.relocalizeRestrict g)
-    (fun F => isAlgebraicSpace_relocalizeRestrict B S T hS hT g F.obj F.property)
+    AlgebraicGeometry.AlgebraicSpaces B T hT ⥤ AlgebraicGeometry.AlgebraicSpaces B S hS :=
+  ObjectProperty.lift (fun F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
+    AlgebraicGeometry.IsAlgebraicSpace B S hS F)
+    ((ObjectProperty.ι (fun F : (AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u =>
+      AlgebraicGeometry.IsAlgebraicSpace B T hT F)) ⋙ CategoryTheory.OverShriek.relocalizeRestrict g)
+    (fun F => AlgebraicGeometry.isAlgebraicSpace_relocalizeRestrict B S T hS hT g F.obj F.property)
 
 /-- Cartesian triples of algebraic spaces over `U ← U' → X'`. An object has
 three components and two arrows from the middle component to the restrictions
 of the outer components; both arrows are isomorphisms. -/
-abbrev GlueingData (B : BigFppfSite.{u})
+abbrev GlueingData (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' : Scheme.{u}) (hU' : B.Contains U')
     (hU : B.Contains U) (hX' : B.Contains X')
     (gU : B.obj hU' ⟶ B.obj hU)
     (gX' : B.obj hU' ⟶ B.obj hX') :=
   ObjectProperty.FullSubcategory
     (fun Z : Comma
-      (Comma.fst (𝟭 (AlgebraicSpaces B U' hU'))
+      (Comma.fst (𝟭 (AlgebraicGeometry.AlgebraicSpaces B U' hU'))
         (baseChange B U' U hU' hU gU))
       (baseChange B U' X' hU' hX' gX') =>
       IsIso Z.left.hom ∧ IsIso Z.hom)
 
 /-- The component of a cartesian gluing triple over `U`. -/
-noncomputable abbrev overU (B : BigFppfSite.{u})
+noncomputable abbrev overU (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' : Scheme.{u}) (hU' : B.Contains U')
     (hU : B.Contains U) (hX' : B.Contains X')
     (gU : B.obj hU' ⟶ B.obj hU)
     (gX' : B.obj hU' ⟶ B.obj hX') :
     GlueingData B U' U X' hU' hU hX' gU gX' ⥤
-      AlgebraicSpaces B U hU :=
+      AlgebraicGeometry.AlgebraicSpaces B U hU :=
   ObjectProperty.ι _ ⋙
     Comma.fst _ _ ⋙ Comma.snd _ _
 
 /-- The component of a cartesian gluing triple over `U'`. -/
-noncomputable abbrev overU' (B : BigFppfSite.{u})
+noncomputable abbrev overU' (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' : Scheme.{u}) (hU' : B.Contains U')
     (hU : B.Contains U) (hX' : B.Contains X')
     (gU : B.obj hU' ⟶ B.obj hU)
     (gX' : B.obj hU' ⟶ B.obj hX') :
     GlueingData B U' U X' hU' hU hX' gU gX' ⥤
-      AlgebraicSpaces B U' hU' :=
+      AlgebraicGeometry.AlgebraicSpaces B U' hU' :=
   ObjectProperty.ι _ ⋙
     Comma.fst _ _ ⋙ Comma.fst _ _
 
 /-- The component of a cartesian gluing triple over `X'`. -/
-noncomputable abbrev overX' (B : BigFppfSite.{u})
+noncomputable abbrev overX' (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' : Scheme.{u}) (hU' : B.Contains U')
     (hU : B.Contains U) (hX' : B.Contains X')
     (gU : B.obj hU' ⟶ B.obj hU)
     (gX' : B.obj hU' ⟶ B.obj hX') :
     GlueingData B U' U X' hU' hU hX' gU gX' ⥤
-      AlgebraicSpaces B X' hX' :=
+      AlgebraicGeometry.AlgebraicSpaces B X' hX' :=
   ObjectProperty.ι _ ⋙ Comma.snd _ _
 
 /-- A gluing functor together with its natural identifications with the three
 base changes and compatibility with both canonical arrows from the middle
 base change. -/
 structure GlueingFunctorSpec
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
     (hU : B.Contains U) (hX' : B.Contains X') (hX : B.Contains X)
     (gU : B.obj hU' ⟶ B.obj hU)
@@ -122,7 +123,7 @@ structure GlueingFunctorSpec
     (jX' : B.obj hX' ⟶ B.obj hX)
     (hcomm : gU ≫ jU = gX' ≫ jX') where
   /-- The gluing functor. -/
-  functor : AlgebraicSpaces B X hX ⥤
+  functor : AlgebraicGeometry.AlgebraicSpaces B X hX ⥤
     GlueingData B U' U X' hU' hU hX' gU gX'
   /-- The `U`-component is base change along `U → X`. -/
   overUIso : functor ⋙ overU B U' U X' hU' hU hX' gU gX' ≅
@@ -134,19 +135,19 @@ structure GlueingFunctorSpec
   overX'Iso : functor ⋙ overX' B U' U X' hU' hU hX' gU gX' ≅
     baseChange B X' X hX' hX jX'
   /-- The arrow to the `U`-restriction is induced by iterated base change. -/
-  toU_eq (Y : AlgebraicSpaces B X hX) :
+  toU_eq (Y : AlgebraicGeometry.AlgebraicSpaces B X hX) :
     (functor.obj Y).obj.left.hom ≫
       (baseChange B U' U hU' hU gU).map (overUIso.hom.app Y) =
     overU'Iso.hom.app Y ≫ eqToHom (by rfl)
   /-- The arrow to the `X'`-restriction is induced by the commutative square. -/
-  toX'_eq (Y : AlgebraicSpaces B X hX) :
+  toX'_eq (Y : AlgebraicGeometry.AlgebraicSpaces B X hX) :
     (functor.obj Y).obj.hom ≫
       (baseChange B U' X' hU' hX' gX').map (overX'Iso.hom.app Y) =
     overU'Iso.hom.app Y ≫ eqToHom (by rw [hcomm]; rfl)
 
 /-- Iterated base change is canonically identified with base change along the composite. -/
 noncomputable def baseChangeIterToDirectIso
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (A M X : Scheme.{u}) (hA : B.Contains A) (hM : B.Contains M) (hX : B.Contains X)
     (g : B.obj hA ⟶ B.obj hM) (j : B.obj hM ⟶ B.obj hX) :
     baseChange B M X hM hX j ⋙ baseChange B A M hA hM g ≅
@@ -161,16 +162,16 @@ noncomputable def baseChangeIterToDirectIso
 
 /-- The component of the iterated base-change identification is the canonical cast. -/
 theorem baseChangeIterToDirectIso_hom_app_eqToHom
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (A M X : Scheme.{u}) (hA : B.Contains A) (hM : B.Contains M) (hX : B.Contains X)
     (g : B.obj hA ⟶ B.obj hM) (j : B.obj hM ⟶ B.obj hX)
-    (Y : AlgebraicSpaces B X hX) :
+    (Y : AlgebraicGeometry.AlgebraicSpaces B X hX) :
     (baseChangeIterToDirectIso B A M X hA hM hX g j).hom.app Y = eqToHom (by rfl) :=
   rfl
 
 /-- The two iterated base changes associated to a commutative square are isomorphic. -/
 noncomputable def squareBaseChangeIso
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
     (hU : B.Contains U) (hX' : B.Contains X') (hX : B.Contains X)
     (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
@@ -187,13 +188,13 @@ noncomputable def squareBaseChangeIso
 
 /-- The compatible triple of base changes associated to an algebraic space. -/
 noncomputable def canonicalGlueingTriple
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
     (hU : B.Contains U) (hX' : B.Contains X') (hX : B.Contains X)
     (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
     (jU : B.obj hU ⟶ B.obj hX) (jX' : B.obj hX' ⟶ B.obj hX)
     (hcomm : gU ≫ jU = gX' ≫ jX')
-    (Y : AlgebraicSpaces B X hX) :
+    (Y : AlgebraicGeometry.AlgebraicSpaces B X hX) :
     GlueingData B U' U X' hU' hU hX' gU gX' := by
   let YU := (baseChange B U X hU hX jU).obj Y
   let YM := (baseChange B U' U hU' hU gU).obj YU
@@ -208,13 +209,13 @@ noncomputable def canonicalGlueingTriple
 
 /-- Functoriality of the canonical triple of base changes. -/
 noncomputable def canonicalGlueingDataFunctor
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
     (hU : B.Contains U) (hX' : B.Contains X') (hX : B.Contains X)
     (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
     (jU : B.obj hU ⟶ B.obj hX) (jX' : B.obj hX' ⟶ B.obj hX)
     (hcomm : gU ≫ jU = gX' ≫ jX') :
-    AlgebraicSpaces B X hX ⥤ GlueingData B U' U X' hU' hU hX' gU gX' := by
+    AlgebraicGeometry.AlgebraicSpaces B X hX ⥤ GlueingData B U' U X' hU' hU hX' gU gX' := by
   let α := squareBaseChangeIso B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm
   refine
     { obj := canonicalGlueingTriple B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm
@@ -242,7 +243,7 @@ noncomputable def canonicalGlueingDataFunctor
 /-- The arrow over `U` of the canonical triple of an algebraic space is the identification of
 iterated base change with direct base change. -/
 private theorem canonicalGlueingDataFunctor_toU_eq
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
     (hU : B.Contains U) (hX' : B.Contains X') (hX : B.Contains X)
     (gU : B.obj hU' ⟶ B.obj hU)
@@ -250,7 +251,7 @@ private theorem canonicalGlueingDataFunctor_toU_eq
     (jU : B.obj hU ⟶ B.obj hX)
     (jX' : B.obj hX' ⟶ B.obj hX)
     (hcomm : gU ≫ jU = gX' ≫ jX')
-    (Y : AlgebraicSpaces B X hX) :
+    (Y : AlgebraicGeometry.AlgebraicSpaces B X hX) :
     ((canonicalGlueingDataFunctor B U' U X' X hU' hU hX' hX
       gU gX' jU jX' hcomm).obj Y).obj.left.hom ≫
         (baseChange B U' U hU' hU gU).map
@@ -269,7 +270,7 @@ private theorem canonicalGlueingDataFunctor_toU_eq
   cat_disch
 
 private theorem canonicalGlueingDataFunctor_toX'_eq
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
     (hU : B.Contains U) (hX' : B.Contains X') (hX : B.Contains X)
     (gU : B.obj hU' ⟶ B.obj hU)
@@ -277,7 +278,7 @@ private theorem canonicalGlueingDataFunctor_toX'_eq
     (jU : B.obj hU ⟶ B.obj hX)
     (jX' : B.obj hX' ⟶ B.obj hX)
     (hcomm : gU ≫ jU = gX' ≫ jX')
-    (Y : AlgebraicSpaces B X hX) :
+    (Y : AlgebraicGeometry.AlgebraicSpaces B X hX) :
     ((canonicalGlueingDataFunctor B U' U X' X hU' hU hX' hX
       gU gX' jU jX' hcomm).obj Y).obj.hom ≫
         (baseChange B U' X' hU' hX' gX').map
@@ -301,7 +302,7 @@ private theorem canonicalGlueingDataFunctor_toX'_eq
 comparison with all three base changes and the two induced arrows. -/
 @[stacks 0F9N]
 noncomputable def beauvilleLaszloGlueingSpaces
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
     (hU : B.Contains U) (hX' : B.Contains X') (hX : B.Contains X)
     (gU : B.obj hU' ⟶ B.obj hU)
@@ -339,3 +340,4 @@ noncomputable def beauvilleLaszloGlueingSpaces
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

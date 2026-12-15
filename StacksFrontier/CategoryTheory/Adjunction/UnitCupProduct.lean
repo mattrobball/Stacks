@@ -43,13 +43,13 @@ variable {C : Type*} {D : Type*} [Category C] [Category D]
 
 /-- **The projection map through the cup product**: `A(R G, H) ⟶ R B(G, L H)` is the unit of
 `L ⊣ R` in the second factor followed by the cup product at `(G, L H)`. -/
-theorem adjunctionTensorMap_eq_map_unit_comp_adjunctionCupProduct (G : D) (H : C) :
-    adjunctionTensorMap adj A B α G H =
+theorem _root_.Stacks.CategoryTheory.adjunctionTensorMap_eq_map_unit_comp_adjunctionCupProduct (G : D) (H : C) :
+    Stacks.CategoryTheory.adjunctionTensorMap adj A B α G H =
       A.map (𝟙 (R.obj G) ×ₘ adj.unit.app H) ≫
         Stacks.Cohomology.RelativeCupProductOnRingedTopoi.adjunctionCupProduct adj A B α G
           (L.obj H) := by
   apply (adj.homEquiv _ _).symm.injective
-  unfold adjunctionTensorMap Stacks.Cohomology.RelativeCupProductOnRingedTopoi.adjunctionCupProduct
+  unfold Stacks.CategoryTheory.adjunctionTensorMap Stacks.Cohomology.RelativeCupProductOnRingedTopoi.adjunctionCupProduct
   rw [Adjunction.homEquiv_naturality_left_symm]
   simp only [Functor.comp_obj, Equiv.symm_apply_apply]
   have ha := α.naturality (𝟙 (R.obj G) ×ₘ adj.unit.app H)
@@ -88,7 +88,7 @@ theorem isIso_map_unit_comp_adjunctionCupProduct
           adjunctionCupProduct adj (Functor.uncurry.obj T₁) (Functor.uncurry.obj T₂) α K' K)
     (G : D) (H : C)
     (hPF : IsIso
-      (adjunctionTensorMap adj (Functor.uncurry.obj T₁) (Functor.uncurry.obj T₂) α G H)) :
+      (CategoryTheory.adjunctionTensorMap adj (Functor.uncurry.obj T₁) (Functor.uncurry.obj T₂) α G H)) :
     IsIso ((T₁.map (adj.unit.app H)).app (R.obj G) ≫
       adjunctionCupProduct adj (Functor.uncurry.obj T₁) (Functor.uncurry.obj T₂) α
         (L.obj H) G) := by
@@ -98,12 +98,12 @@ theorem isIso_map_unit_comp_adjunctionCupProduct
       adjunctionCupProduct adj (Functor.uncurry.obj T₁) (Functor.uncurry.obj T₂) α
         (L.obj H) G =
       ψ₁ H (R.obj G) ≫
-        adjunctionTensorMap adj (Functor.uncurry.obj T₁) (Functor.uncurry.obj T₂) α G H ≫
+        CategoryTheory.adjunctionTensorMap adj (Functor.uncurry.obj T₁) (Functor.uncurry.obj T₂) α G H ≫
           inv (R.map (ψ₂ (L.obj H) G)) := by
     have h2 : (T₁.map (adj.unit.app H)).app (R.obj G) ≫ ψ₁ (R.obj (L.obj H)) (R.obj G) =
         ψ₁ H (R.obj G) ≫ (T₁.obj (R.obj G)).map (adj.unit.app H) := hψ₁ (adj.unit.app H) (R.obj G)
     rw [← Category.assoc, IsIso.eq_comp_inv, Category.assoc, hcup, ← Category.assoc, h2,
-      adjunctionTensorMap_eq_map_unit_comp_adjunctionCupProduct, Category.assoc]
+      CategoryTheory.adjunctionTensorMap_eq_map_unit_comp_adjunctionCupProduct, Category.assoc]
     congr 1
     simp
   rw [e]
@@ -123,7 +123,7 @@ through equivalences `e₁`, `e₂`, a comparison `κ : e₂ ⋙ L' ≅ L ⋙ e�
 comparison `ρ : R ≅ e₁ ⋙ R' ⋙ e₂⁻¹` of the right adjoints. Then `e₂` of the unit of `L ⊣ R` at
 `M`, followed by the comparison `R ⋙ e₂ ≅ e₁ ⋙ R'` induced by `ρ`, is the unit of `L' ⊣ R'` at
 `e₂ M` followed by `R' κ`. -/
-theorem map_transportedUnit_comp (M : D₂) :
+theorem _root_.Stacks.CategoryTheory.Adjunction.map_transportedUnit_comp (M : D₂) :
     e₂.functor.map
         ((((e₂.toAdjunction.comp (adj'.comp e₁.symm.toAdjunction)).ofNatIsoLeft
           ((Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight κ _ ≪≫

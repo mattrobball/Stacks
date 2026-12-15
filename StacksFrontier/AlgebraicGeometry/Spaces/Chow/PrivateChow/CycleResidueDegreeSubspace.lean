@@ -32,13 +32,15 @@ residue degrees of a morphism `p : X ⟶ Y`:
 * [Stacks Project, Tag 0EP1](https://stacks.math.columbia.edu/tag/0EP1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -96,3 +98,4 @@ theorem cycleResidueDegree_ι_comp (sX : X ⟶ D.space) (hX : D.IsGood sX) (sY :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

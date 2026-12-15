@@ -24,11 +24,13 @@ object is determined by its ring map `Γ(X) → R` (`AlgebraicGeometry.BigFppfOv
 pushout square of rings gives a pullback square of the site and of represented presheaves.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -45,7 +47,7 @@ theorem ringHomOf_hom {X : CommRingCat.{u}} {R : Type u} [CommRing R] (χ : X �
     (ringHomOf χ).hom = χ :=
   rfl
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section QuotientPushout
 
@@ -271,106 +273,106 @@ end QuotientPushout
 
 /-- **The spectrum of a finite type algebra over an affine object is an object of the site.** -/
 theorem contains_Spec_of_finiteType (Z : BigFppfOver B S hS)
-    [IsAffine ((toScheme B S hS).obj Z)] (R : Type u) [CommRing R]
+    [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj Z)] (R : Type u) [CommRing R]
     [Algebra Γ((toScheme B S hS).obj Z, ⊤) R]
     [Algebra.FiniteType Γ((toScheme B S hS).obj Z, ⊤) R] :
-    B.Contains (Spec (CommRingCat.of R)) := by
-  let f : Spec (CommRingCat.of R) ⟶ (toScheme B S hS).obj Z :=
-    Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)) ≫
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R)) := by
+  let f : AlgebraicGeometry.Spec (CommRingCat.of R) ⟶ (toScheme B S hS).obj Z :=
+    AlgebraicGeometry.Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)) ≫
       ((toScheme B S hS).obj Z).isoSpec.inv
-  have : LocallyOfFiniteType (Spec.map
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map
       (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R))) :=
-    HasRingHomProperty.Spec_iff.mpr (by
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (by
       rw [ringHomOf_hom]; exact RingHom.finiteType_algebraMap.mpr inferInstance)
-  have : LocallyOfFiniteType f := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType f := inferInstance
   have hcov : (⨆ _ : ULift.{u} Unit,
-      (⟨⊤, isAffineOpen_top _⟩ : (Spec (CommRingCat.of R)).affineOpens).val) = ⊤ := by
+      (⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ : (AlgebraicGeometry.Spec (CommRingCat.of R)).affineOpens).val) = ⊤ := by
     ext x; simp
   have hI : Cardinal.mk (ULift.{u} Unit) ≤
-      ((toScheme B S hS).obj Z).size ^ Cardinal.aleph0 :=
+      (AlgebraicGeometry.Scheme.size ((toScheme B S hS).obj Z)) ^ Cardinal.aleph0 :=
     calc
       Cardinal.mk (ULift.{u} Unit) ≤ Cardinal.aleph0 := Cardinal.mk_le_aleph0
-      _ ≤ ((toScheme B S hS).obj Z).size := Scheme.aleph0_le_size _
-      _ ≤ ((toScheme B S hS).obj Z).size ^ Cardinal.aleph0 :=
+      _ ≤ (AlgebraicGeometry.Scheme.size ((toScheme B S hS).obj Z)) := Scheme.aleph0_le_size _
+      _ ≤ (AlgebraicGeometry.Scheme.size ((toScheme B S hS).obj Z)) ^ Cardinal.aleph0 :=
         Cardinal.self_le_power _ (by simp)
   exact Scheme.size_lt_of_locallyOfFiniteType_of_affineCover B.aleph0_lt_cutoff
-    B.cutoff_isStrongPrelimit f (fun _ => ⟨⊤, isAffineOpen_top _⟩) hcov hI Z.left.property
+    B.cutoff_isStrongPrelimit f (fun _ => ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩) hcov hI Z.left.property
 
-variable (Z : BigFppfOver B S hS) [IsAffine ((toScheme B S hS).obj Z)]
+variable (Z : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj Z)]
   (R : Type u) [CommRing R] [Algebra Γ((toScheme B S hS).obj Z, ⊤) R]
   [Algebra.FiniteType Γ((toScheme B S hS).obj Z, ⊤) R]
 
 /-- **`Spec R` over an affine object `Z`, for a finite type `Γ(Z)`-algebra `R`.** -/
 noncomputable def specObj : BigFppfOver B S hS :=
   BigFppfOver.mk B S hS (contains_Spec_of_finiteType Z R)
-    (Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)) ≫
+    (AlgebraicGeometry.Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)) ≫
       ((toScheme B S hS).obj Z).isoSpec.inv ≫
       B.inclusion.map Z.hom)
 
 /-- The underlying scheme of `specObj Z R` is affine. -/
-instance : IsAffine ((toScheme B S hS).obj (specObj Z R)) :=
-  inferInstanceAs (IsAffine (Spec (CommRingCat.of R)))
+instance : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj (specObj Z R)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of R)))
 
 /-- The structure morphism `specObj Z R ⟶ Z`. -/
 noncomputable def specObjToBase : specObj Z R ⟶ Z :=
   homOfCompEq B S hS
-    (Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)) ≫
+    (AlgebraicGeometry.Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)) ≫
       ((toScheme B S hS).obj Z).isoSpec.inv)
-    (Category.assoc (Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)))
+    (Category.assoc (AlgebraicGeometry.Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)))
       ((toScheme B S hS).obj Z).isoSpec.inv (B.inclusion.map Z.hom))
 
 /-- The underlying morphism of schemes of `specObjToBase Z R` is `Spec R → Spec Γ(Z) ≅ Z`. -/
 theorem toScheme_map_specObjToBase :
     (toScheme B S hS).map (specObjToBase Z R) =
-      Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)) ≫
+      AlgebraicGeometry.Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)) ≫
         ((toScheme B S hS).obj Z).isoSpec.inv :=
   toScheme_map_homOfCompEq B S hS _ _
 
 variable {Z R}
 
 /-- **The morphism to an affine object over `Z` given by a ring map.** -/
-noncomputable def specObjHom {X : BigFppfOver B S hS} [IsAffine ((toScheme B S hS).obj X)]
+noncomputable def specObjHom {X : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)]
     (u : X ⟶ Z) (χ : Γ((toScheme B S hS).obj X, ⊤) →+* R)
     (h : χ.comp ((toScheme B S hS).map u).appTop.hom =
       algebraMap Γ((toScheme B S hS).obj Z, ⊤) R) :
     specObj Z R ⟶ X :=
-  homOfCompEq B S hS (Spec.map (ringHomOf χ) ≫ ((toScheme B S hS).obj X).isoSpec.inv)
+  homOfCompEq B S hS (AlgebraicGeometry.Spec.map (ringHomOf χ) ≫ ((toScheme B S hS).obj X).isoSpec.inv)
     (by
       have hw : B.inclusion.map X.hom = (toScheme B S hS).map u ≫ B.inclusion.map Z.hom := by
         rw [← Over.w u]; rfl
       have hc : ((toScheme B S hS).map u).appTop ≫ ringHomOf χ =
           ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R) := by
         ext1; rw [CommRingCat.hom_comp, ringHomOf_hom, ringHomOf_hom]; exact h
-      have key : (Spec.map (ringHomOf χ) ≫ ((toScheme B S hS).obj X).isoSpec.inv) ≫
+      have key : (AlgebraicGeometry.Spec.map (ringHomOf χ) ≫ ((toScheme B S hS).obj X).isoSpec.inv) ≫
           (toScheme B S hS).map u ≫ B.inclusion.map Z.hom =
-          Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)) ≫
+          AlgebraicGeometry.Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)) ≫
             ((toScheme B S hS).obj Z).isoSpec.inv ≫
             B.inclusion.map Z.hom := by
         rw [Category.assoc, ← Category.assoc ((toScheme B S hS).obj X).isoSpec.inv,
-          ← Scheme.isoSpec_inv_naturality, ← Category.assoc, ← Category.assoc, ← Spec.map_comp,
+          ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality, ← Category.assoc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
           hc, Category.assoc]
       rw [hw]
       exact key)
 
 /-- The underlying morphism of schemes of `specObjHom u χ h` is `Spec R → Spec Γ(X) ≅ X`. -/
-theorem toScheme_map_specObjHom {X : BigFppfOver B S hS} [IsAffine ((toScheme B S hS).obj X)]
+theorem toScheme_map_specObjHom {X : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)]
     (u : X ⟶ Z) (χ : Γ((toScheme B S hS).obj X, ⊤) →+* R)
     (h : χ.comp ((toScheme B S hS).map u).appTop.hom =
       algebraMap Γ((toScheme B S hS).obj Z, ⊤) R) :
     (toScheme B S hS).map (specObjHom u χ h) =
-      Spec.map (ringHomOf χ) ≫ ((toScheme B S hS).obj X).isoSpec.inv :=
+      AlgebraicGeometry.Spec.map (ringHomOf χ) ≫ ((toScheme B S hS).obj X).isoSpec.inv :=
   toScheme_map_homOfCompEq B S hS _ _
 
 /-- **The morphism to an affine object given by a ring map, over a common affine object.** For
 affine objects `X` and `Z'` with morphisms `u : X ⟶ Z'` and `v : Z ⟶ Z'`, a ring map
 `χ : Γ(X) → R` compatible with `u` and `v` gives a morphism `specObj Z R ⟶ X`. -/
-noncomputable def specObjHomOver {X Z' : BigFppfOver B S hS} [IsAffine ((toScheme B S hS).obj X)]
-    [IsAffine ((toScheme B S hS).obj Z')] (u : X ⟶ Z') (v : Z ⟶ Z')
+noncomputable def specObjHomOver {X Z' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)]
+    [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj Z')] (u : X ⟶ Z') (v : Z ⟶ Z')
     (χ : Γ((toScheme B S hS).obj X, ⊤) →+* R)
     (h : χ.comp ((toScheme B S hS).map u).appTop.hom =
       (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R).comp ((toScheme B S hS).map v).appTop.hom) :
     specObj Z R ⟶ X :=
-  homOfCompEq B S hS (Spec.map (ringHomOf χ) ≫ ((toScheme B S hS).obj X).isoSpec.inv)
+  homOfCompEq B S hS (AlgebraicGeometry.Spec.map (ringHomOf χ) ≫ ((toScheme B S hS).obj X).isoSpec.inv)
     (by
       have hw : B.inclusion.map X.hom = (toScheme B S hS).map u ≫ B.inclusion.map Z'.hom := by
         rw [← Over.w u]; rfl
@@ -381,17 +383,17 @@ noncomputable def specObjHomOver {X Z' : BigFppfOver B S hS} [IsAffine ((toSchem
             ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R) := by
         ext1; rw [CommRingCat.hom_comp, CommRingCat.hom_comp, ringHomOf_hom, ringHomOf_hom]
         exact h
-      have key : (Spec.map (ringHomOf χ) ≫ ((toScheme B S hS).obj X).isoSpec.inv) ≫
+      have key : (AlgebraicGeometry.Spec.map (ringHomOf χ) ≫ ((toScheme B S hS).obj X).isoSpec.inv) ≫
           (toScheme B S hS).map u ≫ B.inclusion.map Z'.hom =
-          Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)) ≫
+          AlgebraicGeometry.Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)) ≫
             ((toScheme B S hS).obj Z).isoSpec.inv ≫ (toScheme B S hS).map v ≫
               B.inclusion.map Z'.hom := by
         rw [Category.assoc, ← Category.assoc ((toScheme B S hS).obj X).isoSpec.inv,
-          ← Scheme.isoSpec_inv_naturality, ← Category.assoc, ← Category.assoc, ← Spec.map_comp,
-          hc, Spec.map_comp, Category.assoc, Category.assoc, Scheme.isoSpec_inv_naturality_assoc]
-      have key2 : Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)) ≫
+          ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality, ← Category.assoc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
+          hc, AlgebraicGeometry.Spec.map_comp, Category.assoc, Category.assoc, AlgebraicGeometry.Scheme.isoSpec_inv_naturality_assoc]
+      have key2 : AlgebraicGeometry.Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)) ≫
           ((toScheme B S hS).obj Z).isoSpec.inv ≫ B.inclusion.map Z.hom =
-          Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)) ≫
+          AlgebraicGeometry.Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)) ≫
             ((toScheme B S hS).obj Z).isoSpec.inv ≫ (toScheme B S hS).map v ≫
               B.inclusion.map Z'.hom := by
         rw [hwZ]
@@ -401,12 +403,12 @@ noncomputable def specObjHomOver {X Z' : BigFppfOver B S hS} [IsAffine ((toSchem
 /-- The underlying morphism of schemes of `specObjHomOver u v χ h` is
 `Spec R → Spec Γ(X) ≅ X`. -/
 theorem toScheme_map_specObjHomOver {X Z' : BigFppfOver B S hS}
-    [IsAffine ((toScheme B S hS).obj X)] [IsAffine ((toScheme B S hS).obj Z')] (u : X ⟶ Z')
+    [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)] [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj Z')] (u : X ⟶ Z')
     (v : Z ⟶ Z') (χ : Γ((toScheme B S hS).obj X, ⊤) →+* R)
     (h : χ.comp ((toScheme B S hS).map u).appTop.hom =
       (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R).comp ((toScheme B S hS).map v).appTop.hom) :
     (toScheme B S hS).map (specObjHomOver u v χ h) =
-      Spec.map (ringHomOf χ) ≫ ((toScheme B S hS).obj X).isoSpec.inv :=
+      AlgebraicGeometry.Spec.map (ringHomOf χ) ≫ ((toScheme B S hS).obj X).isoSpec.inv :=
   toScheme_map_homOfCompEq B S hS _ _
 
 /-- **The morphism between two spectra over `Z` given by an algebra map.** -/
@@ -414,17 +416,17 @@ noncomputable def specObjMap {R₁ R₂ : Type u} [CommRing R₁] [CommRing R₂
     [Algebra Γ((toScheme B S hS).obj Z, ⊤) R₁] [Algebra.FiniteType Γ((toScheme B S hS).obj Z, ⊤) R₁]
     [Algebra Γ((toScheme B S hS).obj Z, ⊤) R₂] [Algebra.FiniteType Γ((toScheme B S hS).obj Z, ⊤) R₂]
     (ω : R₂ →ₐ[Γ((toScheme B S hS).obj Z, ⊤)] R₁) : specObj Z R₁ ⟶ specObj Z R₂ :=
-  homOfCompEq B S hS (Spec.map (CommRingCat.ofHom ω.toRingHom)) (by
+  homOfCompEq B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ω.toRingHom)) (by
     have hc : ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R₂) ≫
         CommRingCat.ofHom ω.toRingHom =
           ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R₁) := by
       ext1; rw [CommRingCat.hom_comp, ringHomOf_hom, ringHomOf_hom]; exact ω.comp_algebraMap
-    have key : Spec.map (CommRingCat.ofHom ω.toRingHom) ≫
-        (Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R₂)) ≫
+    have key : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ω.toRingHom) ≫
+        (AlgebraicGeometry.Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R₂)) ≫
           ((toScheme B S hS).obj Z).isoSpec.inv ≫ B.inclusion.map Z.hom) =
-        Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R₁)) ≫
+        AlgebraicGeometry.Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R₁)) ≫
           ((toScheme B S hS).obj Z).isoSpec.inv ≫ B.inclusion.map Z.hom := by
-      rw [← Category.assoc, ← Spec.map_comp, hc]
+      rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hc]
     exact key)
 
 /-- The underlying morphism of schemes of `specObjMap ω` is `Spec ω`. -/
@@ -432,29 +434,29 @@ theorem toScheme_map_specObjMap {R₁ R₂ : Type u} [CommRing R₁] [CommRing R
     [Algebra Γ((toScheme B S hS).obj Z, ⊤) R₁] [Algebra.FiniteType Γ((toScheme B S hS).obj Z, ⊤) R₁]
     [Algebra Γ((toScheme B S hS).obj Z, ⊤) R₂] [Algebra.FiniteType Γ((toScheme B S hS).obj Z, ⊤) R₂]
     (ω : R₂ →ₐ[Γ((toScheme B S hS).obj Z, ⊤)] R₁) :
-    (toScheme B S hS).map (specObjMap ω) = Spec.map (CommRingCat.ofHom ω.toRingHom) :=
+    (toScheme B S hS).map (specObjMap ω) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ω.toRingHom) :=
   toScheme_map_homOfCompEq B S hS _ _
 
 variable (Z R) in
 /-- The global sections of `specObj Z R` are `R`. -/
 noncomputable def specObjΓIso :
     Γ((toScheme B S hS).obj (specObj Z R), ⊤) ≅ CommRingCat.of R :=
-  Scheme.ΓSpecIso (CommRingCat.of R)
+  AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)
 
 /-- **The ring map of a morphism out of `specObj Z R` to an affine object.** -/
-noncomputable def ringOf {X : BigFppfOver B S hS} [IsAffine ((toScheme B S hS).obj X)]
+noncomputable def ringOf {X : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)]
     (f : specObj Z R ⟶ X) : Γ((toScheme B S hS).obj X, ⊤) →+* R :=
   (((toScheme B S hS).map f).appTop ≫ (specObjΓIso Z R).hom).hom
 
 /-- On global sections, `Spec φ ≫ X.isoSpec.inv` followed by `ΓSpecIso` is `φ`. -/
-private theorem appTop_spec_map_isoSpec_inv {X : Scheme.{u}} [IsAffine X] {A : CommRingCat.{u}}
+private theorem appTop_spec_map_isoSpec_inv {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] {A : CommRingCat.{u}}
     (φ : Γ(X, ⊤) ⟶ A) :
-    (Spec.map φ ≫ X.isoSpec.inv).appTop ≫ (Scheme.ΓSpecIso A).hom = φ := by
-  rw [Scheme.Hom.comp_appTop, Stacks.RelativeSpec.isoSpec_inv_appTop, Category.assoc,
-    Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc]
+    (AlgebraicGeometry.Spec.map φ ≫ X.isoSpec.inv).appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso A).hom = φ := by
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Stacks.RelativeSpec.isoSpec_inv_appTop, Category.assoc,
+    AlgebraicGeometry.Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc]
 
 /-- On global sections, `specObjHom u χ h` is `χ`. -/
-theorem appTop_specObjHom {X : BigFppfOver B S hS} [IsAffine ((toScheme B S hS).obj X)]
+theorem appTop_specObjHom {X : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)]
     (u : X ⟶ Z) (χ : Γ((toScheme B S hS).obj X, ⊤) →+* R)
     (h : χ.comp ((toScheme B S hS).map u).appTop.hom =
       algebraMap Γ((toScheme B S hS).obj Z, ⊤) R) :
@@ -465,7 +467,7 @@ theorem appTop_specObjHom {X : BigFppfOver B S hS} [IsAffine ((toScheme B S hS).
 
 /-- The ring map of `specObjHomOver u v χ h` is `χ`. -/
 theorem ringOf_specObjHomOver {X Z' : BigFppfOver B S hS}
-    [IsAffine ((toScheme B S hS).obj X)] [IsAffine ((toScheme B S hS).obj Z')] (u : X ⟶ Z')
+    [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)] [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj Z')] (u : X ⟶ Z')
     (v : Z ⟶ Z') (χ : Γ((toScheme B S hS).obj X, ⊤) →+* R)
     (h : χ.comp ((toScheme B S hS).map u).appTop.hom =
       (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R).comp ((toScheme B S hS).map v).appTop.hom) :
@@ -477,7 +479,7 @@ theorem ringOf_specObjHomOver {X Z' : BigFppfOver B S hS}
   rw [ringOf, e, ringHomOf_hom]
 
 /-- The ring map of `specObjHom u χ h` is `χ`. -/
-theorem ringOf_specObjHom {X : BigFppfOver B S hS} [IsAffine ((toScheme B S hS).obj X)]
+theorem ringOf_specObjHom {X : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)]
     (u : X ⟶ Z) (χ : Γ((toScheme B S hS).obj X, ⊤) →+* R)
     (h : χ.comp ((toScheme B S hS).map u).appTop.hom =
       algebraMap Γ((toScheme B S hS).obj Z, ⊤) R) :
@@ -497,10 +499,10 @@ theorem ringOf_specObjToBase :
   rw [ringOf, appTop_specObjToBase, ringHomOf_hom]
 
 /-- The ring map of `f ≫ k` is the ring map of `f` composed with `k` on global sections. -/
-theorem ringOf_comp {X X' : BigFppfOver B S hS} [IsAffine ((toScheme B S hS).obj X)]
-    [IsAffine ((toScheme B S hS).obj X')] (f : specObj Z R ⟶ X) (k : X ⟶ X') :
+theorem ringOf_comp {X X' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)]
+    [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X')] (f : specObj Z R ⟶ X) (k : X ⟶ X') :
     ringOf (f ≫ k) = (ringOf f).comp ((toScheme B S hS).map k).appTop.hom := by
-  rw [ringOf, ringOf, Functor.map_comp, Scheme.Hom.comp_appTop, Category.assoc]
+  rw [ringOf, ringOf, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc]
   rfl
 
 /-- On global sections, `specObjMap ω` is `ω`. -/
@@ -510,57 +512,57 @@ theorem appTop_specObjMap {R₂ : Type u} [CommRing R₂]
     ((toScheme B S hS).map (specObjMap ω)).appTop ≫ (specObjΓIso Z R).hom =
       (specObjΓIso Z R₂).hom ≫ CommRingCat.ofHom ω.toRingHom := by
   rw [toScheme_map_specObjMap]
-  exact Scheme.ΓSpecIso_naturality _
+  exact AlgebraicGeometry.Scheme.ΓSpecIso_naturality _
 
 /-- The ring map of `specObjMap ω ≫ g` is `ω` composed with the ring map of `g`. -/
 theorem ringOf_specObjMap_comp {R₂ : Type u} [CommRing R₂]
     [Algebra Γ((toScheme B S hS).obj Z, ⊤) R₂] [Algebra.FiniteType Γ((toScheme B S hS).obj Z, ⊤) R₂]
     (ω : R₂ →ₐ[Γ((toScheme B S hS).obj Z, ⊤)] R) {X : BigFppfOver B S hS}
-    [IsAffine ((toScheme B S hS).obj X)] (g : specObj Z R₂ ⟶ X) :
+    [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)] (g : specObj Z R₂ ⟶ X) :
     ringOf (specObjMap ω ≫ g) = ω.toRingHom.comp (ringOf g) := by
-  rw [ringOf, ringOf, Functor.map_comp, Scheme.Hom.comp_appTop, Category.assoc,
+  rw [ringOf, ringOf, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc,
     appTop_specObjMap, ← Category.assoc]
   rfl
 
 /-- **A morphism out of `specObj Z R` to an affine object is determined by its ring map.** -/
-theorem hom_ext_of_ringOf {X : BigFppfOver B S hS} [IsAffine ((toScheme B S hS).obj X)]
+theorem hom_ext_of_ringOf {X : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)]
     {f g : specObj Z R ⟶ X} (h : ringOf f = ringOf g) : f = g := by
   apply (toScheme B S hS).map_injective
-  apply ext_of_isAffine
+  apply AlgebraicGeometry.ext_of_isAffine
   have h' : ((toScheme B S hS).map f).appTop ≫ (specObjΓIso Z R).hom =
       ((toScheme B S hS).map g).appTop ≫ (specObjΓIso Z R).hom :=
     CommRingCat.hom_ext h
   exact (cancel_mono _).mp h'
 
 /-- **Properties of a morphism out of `specObj Z R`, read on its ring map.** -/
-theorem prop_iff_ringOf (P : MorphismProperty Scheme.{u}) {Q : ∀ {R S : Type u} [CommRing R]
-    [CommRing S], (R →+* S) → Prop} [HasRingHomProperty P Q] {X : BigFppfOver B S hS}
-    [IsAffine ((toScheme B S hS).obj X)] (f : specObj Z R ⟶ X) :
+theorem prop_iff_ringOf (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) {Q : ∀ {R S : Type u} [CommRing R]
+    [CommRing S], (R →+* S) → Prop} [AlgebraicGeometry.HasRingHomProperty P Q] {X : BigFppfOver B S hS}
+    [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)] (f : specObj Z R ⟶ X) :
     P ((toScheme B S hS).map f) ↔ Q (ringOf f) := by
-  rw [HasRingHomProperty.iff_of_isAffine (P := P), ringOf, CommRingCat.hom_comp,
-    ((HasRingHomProperty.isLocal_ringHomProperty P).respectsIso).cancel_right_isIso]
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := P), ringOf, CommRingCat.hom_comp,
+    ((AlgebraicGeometry.HasRingHomProperty.isLocal_ringHomProperty P).respectsIso).cancel_right_isIso]
 
 /-- **Properties of a morphism between two spectra over `Z`, read on its algebra map.** -/
-theorem prop_specObjMap_iff (P : MorphismProperty Scheme.{u}) {Q : ∀ {R S : Type u} [CommRing R]
-    [CommRing S], (R →+* S) → Prop} [HasRingHomProperty P Q] {R₂ : Type u} [CommRing R₂]
+theorem prop_specObjMap_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) {Q : ∀ {R S : Type u} [CommRing R]
+    [CommRing S], (R →+* S) → Prop} [AlgebraicGeometry.HasRingHomProperty P Q] {R₂ : Type u} [CommRing R₂]
     [Algebra Γ((toScheme B S hS).obj Z, ⊤) R₂] [Algebra.FiniteType Γ((toScheme B S hS).obj Z, ⊤) R₂]
     (ω : R₂ →ₐ[Γ((toScheme B S hS).obj Z, ⊤)] R) :
     P ((toScheme B S hS).map (specObjMap ω)) ↔ Q ω.toRingHom := by
   rw [toScheme_map_specObjMap]
-  exact HasRingHomProperty.Spec_iff
+  exact AlgebraicGeometry.HasRingHomProperty.Spec_iff
 
 /-- **Properties of `specObjHom`, read on its ring map.** -/
-theorem prop_specObjHom_iff (P : MorphismProperty Scheme.{u}) {Q : ∀ {R S : Type u} [CommRing R]
-    [CommRing S], (R →+* S) → Prop} [HasRingHomProperty P Q] {X : BigFppfOver B S hS}
-    [IsAffine ((toScheme B S hS).obj X)] (u : X ⟶ Z) (χ : Γ((toScheme B S hS).obj X, ⊤) →+* R)
+theorem prop_specObjHom_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) {Q : ∀ {R S : Type u} [CommRing R]
+    [CommRing S], (R →+* S) → Prop} [AlgebraicGeometry.HasRingHomProperty P Q] {X : BigFppfOver B S hS}
+    [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)] (u : X ⟶ Z) (χ : Γ((toScheme B S hS).obj X, ⊤) →+* R)
     (h : χ.comp ((toScheme B S hS).map u).appTop.hom =
       algebraMap Γ((toScheme B S hS).obj Z, ⊤) R) :
     P ((toScheme B S hS).map (specObjHom u χ h)) ↔ Q χ := by
   rw [prop_iff_ringOf P, ringOf_specObjHom]
 
 /-- **Composites of `specObjHom`.** -/
-theorem specObjHom_comp_eq {X X' : BigFppfOver B S hS} [IsAffine ((toScheme B S hS).obj X)]
-    [IsAffine ((toScheme B S hS).obj X')] (u : X ⟶ Z) (χ : Γ((toScheme B S hS).obj X, ⊤) →+* R)
+theorem specObjHom_comp_eq {X X' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)]
+    [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X')] (u : X ⟶ Z) (χ : Γ((toScheme B S hS).obj X, ⊤) →+* R)
     (h : χ.comp ((toScheme B S hS).map u).appTop.hom =
       algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)
     (k : X ⟶ X') (u' : X' ⟶ Z) (χ' : Γ((toScheme B S hS).obj X', ⊤) →+* R)
@@ -571,20 +573,20 @@ theorem specObjHom_comp_eq {X X' : BigFppfOver B S hS} [IsAffine ((toScheme B S 
   hom_ext_of_ringOf (by rw [ringOf_comp, ringOf_specObjHom, ringOf_specObjHom, hk])
 
 /-- **A prime over the prime of a point gives a point of `specObj` over it.** -/
-theorem mem_range_specObjHom {X : BigFppfOver B S hS} [IsAffine ((toScheme B S hS).obj X)]
+theorem mem_range_specObjHom {X : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)]
     (u : X ⟶ Z) (χ : Γ((toScheme B S hS).obj X, ⊤) →+* R)
     (h : χ.comp ((toScheme B S hS).map u).appTop.hom =
       algebraMap Γ((toScheme B S hS).obj Z, ⊤) R)
     (y : (toScheme B S hS).obj X) (q : Ideal R) [q.IsPrime]
     (hq : q.comap χ = (((toScheme B S hS).obj X).isoSpec.hom y).asIdeal) :
     y ∈ Set.range ((toScheme B S hS).map (specObjHom u χ h)) := by
-  let z : Spec (CommRingCat.of R) := (⟨q, inferInstance⟩ : PrimeSpectrum R)
+  let z : AlgebraicGeometry.Spec (CommRingCat.of R) := (⟨q, inferInstance⟩ : PrimeSpectrum R)
   refine ⟨z, ?_⟩
-  have hq' : (Spec.map (ringHomOf χ)) z = ((toScheme B S hS).obj X).isoSpec.hom y := by
-    rw [Spec.map_apply]
+  have hq' : (AlgebraicGeometry.Spec.map (ringHomOf χ)) z = ((toScheme B S hS).obj X).isoSpec.hom y := by
+    rw [AlgebraicGeometry.Spec.map_apply]
     exact PrimeSpectrum.ext hq
-  have key : (Spec.map (ringHomOf χ) ≫ ((toScheme B S hS).obj X).isoSpec.inv) z = y := by
-    rw [Scheme.Hom.comp_apply, hq', ← Scheme.Hom.comp_apply, Iso.hom_inv_id]
+  have key : (AlgebraicGeometry.Spec.map (ringHomOf χ) ≫ ((toScheme B S hS).obj X).isoSpec.inv) z = y := by
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hq', ← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id]
     rfl
   rw [toScheme_map_specObjHom]
   exact key
@@ -594,7 +596,7 @@ object over `Z` through `u`, let `R₁ → R₂` be an algebra map of finite typ
 `χ : Γ(X) → R₂` a ring map over `Γ(Z)`, forming a pushout square of rings with
 `Γ(Z) → R₁` and `u`. Then `specObj Z R₂` is the fibre product of `specObj Z R₁` and `X` over
 `Z`. -/
-theorem isPullback_of_isPushout {X : BigFppfOver B S hS} [IsAffine ((toScheme B S hS).obj X)]
+theorem isPullback_of_isPushout {X : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)]
     (u : X ⟶ Z) {R₁ R₂ : Type u} [CommRing R₁] [CommRing R₂]
     [Algebra Γ((toScheme B S hS).obj Z, ⊤) R₁] [Algebra.FiniteType Γ((toScheme B S hS).obj Z, ⊤) R₁]
     [Algebra Γ((toScheme B S hS).obj Z, ⊤) R₂] [Algebra.FiniteType Γ((toScheme B S hS).obj Z, ⊤) R₂]
@@ -604,15 +606,15 @@ theorem isPullback_of_isPushout {X : BigFppfOver B S hS} [IsAffine ((toScheme B 
     (hpo : IsPushout (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R₁))
       ((toScheme B S hS).map u).appTop (CommRingCat.ofHom ω.toRingHom) (ringHomOf χ)) :
     IsPullback (specObjMap ω) (specObjHom u χ h) (specObjToBase Z R₁) u := by
-  have hsch := isPullback_SpecMap_of_isPushout _ _ _ _ hpo
-  have hspec : IsPullback (Spec.map (CommRingCat.ofHom ω.toRingHom))
-      (Spec.map (ringHomOf χ) ≫ ((toScheme B S hS).obj X).isoSpec.inv)
-      (Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R₁)) ≫
+  have hsch := AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ hpo
+  have hspec : IsPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ω.toRingHom))
+      (AlgebraicGeometry.Spec.map (ringHomOf χ) ≫ ((toScheme B S hS).obj X).isoSpec.inv)
+      (AlgebraicGeometry.Spec.map (ringHomOf (algebraMap Γ((toScheme B S hS).obj Z, ⊤) R₁)) ≫
         ((toScheme B S hS).obj Z).isoSpec.inv)
       ((toScheme B S hS).map u) :=
     hsch.of_iso (Iso.refl _) (Iso.refl _) ((toScheme B S hS).obj X).isoSpec.symm
       ((toScheme B S hS).obj Z).isoSpec.symm (by simp) (by simp) (by simp)
-      (by rw [Iso.symm_hom, Iso.symm_hom]; exact Scheme.isoSpec_inv_naturality _)
+      (by rw [Iso.symm_hom, Iso.symm_hom]; exact AlgebraicGeometry.Scheme.isoSpec_inv_naturality _)
   have hsch' : IsPullback ((toScheme B S hS).map (specObjMap ω))
       ((toScheme B S hS).map (specObjHom u χ h)) ((toScheme B S hS).map (specObjToBase Z R₁))
       ((toScheme B S hS).map u) := by
@@ -625,7 +627,7 @@ theorem isPullback_of_isPushout {X : BigFppfOver B S hS} [IsAffine ((toScheme B 
 /-- The pullback square of `AlgebraicGeometry.BigFppfOver.isPullback_of_isPushout`, on
 represented presheaves. -/
 theorem isPullback_yoneda_of_isPushout {X : BigFppfOver B S hS}
-    [IsAffine ((toScheme B S hS).obj X)]
+    [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)]
     (u : X ⟶ Z) {R₁ R₂ : Type u} [CommRing R₁] [CommRing R₂]
     [Algebra Γ((toScheme B S hS).obj Z, ⊤) R₁] [Algebra.FiniteType Γ((toScheme B S hS).obj Z, ⊤) R₁]
     [Algebra Γ((toScheme B S hS).obj Z, ⊤) R₂] [Algebra.FiniteType Γ((toScheme B S hS).obj Z, ⊤) R₂]
@@ -641,7 +643,7 @@ theorem isPullback_yoneda_of_isPushout {X : BigFppfOver B S hS}
 /-- **`Spec (S₁ ⧸ J S₁)[1/h]` is `Spec S₁[1/h] ×_Z X`**, for a closed immersion `u : X ⟶ Z` of
 affine objects with ideal `J`. -/
 theorem isPullback_yoneda_awayQuotient {X : BigFppfOver B S hS}
-    [IsAffine ((toScheme B S hS).obj X)] (u : X ⟶ Z)
+    [AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)] (u : X ⟶ Z)
     (hπ : Function.Surjective ((toScheme B S hS).map u).appTop.hom)
     (S₁ : Type u) [CommRing S₁] [Algebra Γ((toScheme B S hS).obj Z, ⊤) S₁]
     [Algebra.FiniteType Γ((toScheme B S hS).obj Z, ⊤) S₁] (h : S₁) :
@@ -657,3 +659,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

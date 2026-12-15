@@ -34,13 +34,15 @@ in the descent datum and is determined by its restrictions to the members of the
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.MorphismOfSchemeFamilies
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local simp] pullback.lift_fst pullback.lift_snd
 
@@ -50,7 +52,7 @@ section SchemeCoproducts
 
 variable {I : Type v} [Small.{u} I]
 
-private lemma schemeCofanUniversal {X : I → Scheme.{u}} {c : Cofan X} (hc : IsColimit c) :
+private lemma schemeCofanUniversal {X : I → AlgebraicGeometry.Scheme.{u}} {c : Cofan X} (hc : IsColimit c) :
     IsUniversalColimit c :=
   (DescentData.sigma_universal X).of_iso ((coproductIsCoproduct X).uniqueUpToIso hc)
 
@@ -82,14 +84,14 @@ private def localToGlobalPullback (F : MorphismOfSchemeFamilies.{u})
 
 /-- The coproduct of a family of morphisms, evaluated on a point of a summand, is the image
 of that point under the corresponding component. -/
-private lemma sigmaMap_sigmaι_apply {Y X : I → Scheme.{u}} (α : ∀ i, Y i ⟶ X i) (j : I)
+private lemma sigmaMap_sigmaι_apply {Y X : I → AlgebraicGeometry.Scheme.{u}} (α : ∀ i, Y i ⟶ X i) (j : I)
     (z : Y j) : Limits.Sigma.map α (Sigma.ι Y j z) = Sigma.ι X j (α j z) := by
-  rw [← Scheme.Hom.comp_apply, Sigma.ι_map, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_map, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
-private lemma isPullback_sigmaι_sigmaMap {Y : I → Scheme.{u}}
-    {X : I → Scheme.{u}} (α : ∀ i, Y i ⟶ X i) (i : I) :
+private lemma isPullback_sigmaι_sigmaMap {Y : I → AlgebraicGeometry.Scheme.{u}}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (α : ∀ i, Y i ⟶ X i) (i : I) :
     IsPullback (α i) (Sigma.ι Y i) (Sigma.ι X i) (Limits.Sigma.map α) := by
-  apply IsOpenImmersion.isPullback _ _ _ _ (by simp)
+  apply AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ (by simp)
   ext y
   constructor
   · rintro ⟨x, hx⟩
@@ -216,7 +218,7 @@ private def localTotalToGlobalPullbackIso (F : MorphismOfSchemeFamilies.{u})
     exact localToGlobalPullback_sigmaDesc_isIso F D
   exact Over.isoMk (asIso m.left) (Over.w m)
 
-private def totalOverIso {X : I → Scheme.{u}} {V W : ∀ i, Over (X i)}
+private def totalOverIso {X : I → AlgebraicGeometry.Scheme.{u}} {V W : ∀ i, Over (X i)}
     (e : ∀ i, V i ≅ W i) :
     AlgebraicGeometry.DescentData.totalObj V ≅ AlgebraicGeometry.DescentData.totalObj W := by
   let m : AlgebraicGeometry.DescentData.totalObj V ⟶ AlgebraicGeometry.DescentData.totalObj W :=
@@ -289,8 +291,8 @@ private def pullbackObjectComparisonIso (F : MorphismOfSchemeFamilies.{u})
   let localIso := U.objIso (P.functor.obj D) ≪≫ totalOverIso (componentIso F D)
   exact globalIso ≪≫ (localTotalToGlobalPullbackIso F D).symm ≪≫ localIso.symm
 
-private lemma descentData_isIso_of_isIso_components {S : Scheme.{u}}
-    {K : Type v} [Small.{u} K] {X : K → Scheme.{u}} {f : ∀ k, X k ⟶ S}
+private lemma descentData_isIso_of_isIso_components {S : AlgebraicGeometry.Scheme.{u}}
+    {K : Type v} [Small.{u} K] {X : K → AlgebraicGeometry.Scheme.{u}} {f : ∀ k, X k ⟶ S}
     {D E : DescentData f} (φ : D ⟶ E)
     (h : ∀ k, IsIso (φ.hom k)) : IsIso φ := by
   let (k : K) : IsIso (φ.hom k) := h k
@@ -327,7 +329,7 @@ private lemma descentData_isIso_of_isIso_components {S : Scheme.{u}}
     apply CategoryTheory.Comma.hom_ext <;> simp [ψ]
 
 section Transition
-variable {J : Type*} {S : Scheme.{u}} {X : J → Scheme.{u}} {f : ∀ i, X i ⟶ S}
+variable {J : Type*} {S : AlgebraicGeometry.Scheme.{u}} {X : J → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
 
 private abbrev transition (D : DescentData f) (i j : J) :=
   (D.gluingPullbackIso i j).hom ≫ pullback.snd _ _
@@ -399,9 +401,9 @@ private def homOfTransition {D E : DescentData f} (m : ∀ i, D.obj i ⟶ E.obj 
         Over.id_left, Category.id_comp] using! hh
 end Transition
 
-private lemma familySource_hom_ext {S : Scheme.{u}} {X : I → Scheme.{u}}
+private lemma familySource_hom_ext {S : AlgebraicGeometry.Scheme.{u}} {X : I → AlgebraicGeometry.Scheme.{u}}
     {f : ∀ i, X i ⟶ S} (T : DescentData.FamilyCoproductEquivalence f) (D : DescentData f)
-    {Z : Scheme.{u}}
+    {Z : AlgebraicGeometry.Scheme.{u}}
     {a b : pullback (((T.equivalence.functor.obj D).obj ()).hom ≫ Sigma.desc f)
       (Sigma.desc f) ⟶ Z}
     (h : ∀ i j, T.sourceMap D i j ≫ a = T.sourceMap D i j ≫ b) : a = b := by
@@ -519,7 +521,7 @@ private lemma component_transition (F : MorphismOfSchemeFamilies.{u})
     (by simp [componentSource, componentMap, componentIso, Category.assoc])
     (by simp [componentSource])
 
-private lemma family_transition {S : Scheme.{u}} {X : I → Scheme.{u}}
+private lemma family_transition {S : AlgebraicGeometry.Scheme.{u}} {X : I → AlgebraicGeometry.Scheme.{u}}
     {f : ∀ i, X i ⟶ S} (T : DescentData.FamilyCoproductEquivalence f)
     (D : DescentData f) (i j : I) :
     T.sourceMap D i j ≫ transition (T.equivalence.functor.obj D) () () =
@@ -602,7 +604,7 @@ private def comparisonIso (F : MorphismOfSchemeFamilies.{u})
       (IsIso (objectComparison F D).hom))
   exact asIso (comparisonHom F D)
 
-private lemma family_map_ι {S : Scheme.{u}} {X : I → Scheme.{u}}
+private lemma family_map_ι {S : AlgebraicGeometry.Scheme.{u}} {X : I → AlgebraicGeometry.Scheme.{u}}
     {f : ∀ i, X i ⟶ S} (T : DescentData.FamilyCoproductEquivalence f)
     {D E : DescentData f} (φ : D ⟶ E) (i : I) :
     Sigma.ι (fun i ↦ (D.obj i).left) i ≫ (T.objIso D).inv.left ≫
@@ -725,3 +727,4 @@ public noncomputable def pullbackCompatibility
   Classical.choice (by exact pullbackCompatibility_nonempty F)
 
 end AlgebraicGeometry.MorphismOfSchemeFamilies
+end Stacks

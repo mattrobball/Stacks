@@ -47,7 +47,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-- **[Stacks, Tag 06VM] (1).** Let `𝓕` be an adequate `𝒪`-module on a chosen big `τ`-site
 `(Sch/S)_τ` over a scheme `S`. The restriction `𝓕|_{S_Zar}` of `𝓕` to the small Zariski site of

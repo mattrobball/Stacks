@@ -94,16 +94,18 @@ at the generated topology.
 * [Stacks Project, Tag 07AT](https://stacks.math.columbia.edu/tag/07AT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Restriction along the subsite functor -/
 
@@ -115,7 +117,7 @@ variable {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} �
   (A : Type*) [Category A]
   (JP : GrothendieckTopology P.FullSubcategory) (JQ : GrothendieckTopology Q.FullSubcategory)
   (J : GrothendieckTopology 𝒳) (K : GrothendieckTopology 𝒴)
-  [(SubsitePushforward.subsiteFunctor F P hPQ).IsContinuous JP JQ]
+  [(CategoryTheory.SubsitePushforward.subsiteFunctor F P hPQ).IsContinuous JP JQ]
   [Q.ι.IsContinuous JQ K] [P.ι.IsContinuous JP J] [F.IsContinuous J K]
 
 /-- **Going down then across the subsite square is going across then down, on sheaves.**
@@ -127,14 +129,14 @@ There is nothing to prove: restriction along a composite is the composite of the
 sites agree on the nose. -/
 theorem sheafPushforwardContinuous_subsiteFunctor_comp_ι :
     Q.ι.sheafPushforwardContinuous A JQ K ⋙
-        (SubsitePushforward.subsiteFunctor F P hPQ).sheafPushforwardContinuous A JP JQ =
+        (CategoryTheory.SubsitePushforward.subsiteFunctor F P hPQ).sheafPushforwardContinuous A JP JQ =
       F.sheafPushforwardContinuous A J K ⋙ P.ι.sheafPushforwardContinuous A JP J :=
   rfl
 
 /-- The object form of `AlgebraicGeometry.Stack.sheafPushforwardContinuous_subsiteFunctor_comp_ι`:
 the two restrictions of a given sheaf agree. -/
 theorem sheafPushforwardContinuous_subsiteFunctor_obj (O : Sheaf K A) :
-    ((SubsitePushforward.subsiteFunctor F P hPQ).sheafPushforwardContinuous A JP JQ).obj
+    ((CategoryTheory.SubsitePushforward.subsiteFunctor F P hPQ).sheafPushforwardContinuous A JP JQ).obj
         ((Q.ι.sheafPushforwardContinuous A JQ K).obj O) =
       (P.ι.sheafPushforwardContinuous A JP J).obj
         ((F.sheafPushforwardContinuous A J K).obj O) :=
@@ -159,7 +161,7 @@ section Transport
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) (F : 𝒳 ⥤ 𝒴)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) (P : ObjectProperty 𝒳)
 
 /-- **The structure map of the morphism of ringed topoi of Stacks 0788 is a transport.** It is the
@@ -233,8 +235,8 @@ def siteFunctorRingedToposHom (f : 𝒳 ⟶ 𝒴) (hf : AlgebraicStacks.IsSmooth
   RingedToposHom.ofInverseImageIso
     (X := ringedTopos.{u, w} B S hS 𝒳 (closedUnderSmoothMorphisms.{u, w} B S hS 𝒳))
     (Y := ringedTopos.{u, w} B S hS 𝒴 (closedUnderSmoothMorphisms.{u, w} B S hS 𝒴))
-    ((primedSiteFunctor.{u, w} B S hS f hf).morphismOfTopoiOfCocontinuous
-      (inclusionTopology.{u, w} B S hS 𝒳) (inclusionTopology.{u, w} B S hS 𝒴))
+    ((CategoryTheory.Functor.morphismOfTopoiOfCocontinuous (primedSiteFunctor.{u, w} B S hS f hf)
+      (inclusionTopology.{u, w} B S hS 𝒳) (inclusionTopology.{u, w} B S hS 𝒴)))
     (restrictionCommRingIso.{u, u, u + 1, u, u + 1}
         (inclusionTopology.{u, w} B S hS 𝒳) (inclusionTopology.{u, w} B S hS 𝒴)
         (primedSiteFunctor.{u, w} B S hS f hf)
@@ -429,8 +431,8 @@ def siteFunctorRingedToposHom (f : 𝒳 ⟶ 𝒴) (hf : AlgebraicStacks.IsFlat B
   haveI := hasPointwiseRightKanExtension_primedSiteFunctor_op B S hS f hf
   RingedToposHom.ofInverseImageIso
     (X := ringedTopos B S hS 𝒳) (Y := ringedTopos B S hS 𝒴)
-    ((primedSiteFunctor B S hS f hf).morphismOfTopoiOfCocontinuous
-      (topology B S hS 𝒳) (topology B S hS 𝒴))
+    ((CategoryTheory.Functor.morphismOfTopoiOfCocontinuous (primedSiteFunctor B S hS f hf)
+      (topology B S hS 𝒳) (topology B S hS 𝒴)))
     (restrictionCommRingIso.{u, u, u + 1, u, u + 1}
         (topology B S hS 𝒳) (topology B S hS 𝒴) (primedSiteFunctor B S hS f hf)
         (ringedTopos B S hS 𝒴).O ≪≫
@@ -549,3 +551,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

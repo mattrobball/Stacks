@@ -29,6 +29,7 @@ restriction maps `CategoryTheory.Sheaf.ΓRes` out of global sections.
 * `crisGlobalSectionsIso_hom_app_comp_ΓRes`: the composite comparison along `f_cris`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -41,7 +42,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -65,8 +66,8 @@ theorem zariskiPushforwardGlobalSectionsIso_hom_app_comp_ΓRes
     (Sheaf.ΓNatIsoSheafSections (opensTopology S) AddCommGrpCat.{u + 1}
       (isTerminalTop (α := S.X.Opens))).inv.app G) ≫ _ = _
   refine (Category.assoc _ _ _).trans ?_
-  erw [← Sheaf.ΓNatIsoSheafSections_hom_app_general (isTerminalTop (α := S.X.Opens)) G,
-    Iso.inv_hom_id_app, Category.comp_id, Sheaf.ΓNatIsoSheafSections_hom_app_general]
+  erw [← CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general (isTerminalTop (α := S.X.Opens)) G,
+    Iso.inv_hom_id_app, Category.comp_id, CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general]
 
 /-! ### The three comparisons along a cocontinuous functor of sites -/
 
@@ -125,7 +126,7 @@ theorem smallRestrictionGlobalSectionsIso_hom_app_comp_ΓRes
           ((smallRestriction S).obj G) ≫ restrictionConeπ G (op B) := by
   have key : (Sheaf.ΓNatIsoLim (topology S) AddCommGrpCat.{u + 1}).inv.app G ≫
       Sheaf.ΓRes G (op B) = limit.π G.obj (op B) := by
-    rw [← Sheaf.ΓNatIsoLim_hom_app_comp_π G (op B), ← Category.assoc, Iso.inv_hom_id_app,
+    rw [← CategoryTheory.Sheaf.ΓNatIsoLim_hom_app_comp_π G (op B), ← Category.assoc, Iso.inv_hom_id_app,
       Category.id_comp]
   have h : restrictionInv G ≫ limit.pre G.obj (CrystallineThickening.ι S).op = 𝟙 _ :=
     limit.hom_ext fun A ↦ by
@@ -152,7 +153,7 @@ theorem smallRestrictionGlobalSectionsIso_hom_app_comp_ΓRes_ι
       ((CrystallineThickening.ι S).obj A)).trans
     ((congrArg (fun z ↦ (Sheaf.ΓNatIsoLim (smallTopology S) AddCommGrpCat.{u + 1}).hom.app
           ((smallRestriction S).obj G) ≫ z) (restrictionConeπ_ι G A)).trans
-      (Sheaf.ΓNatIsoLim_hom_app_comp_π ((smallRestriction S).obj G) (op A)))
+      (CategoryTheory.Sheaf.ΓNatIsoLim_hom_app_comp_π ((smallRestriction S).obj G) (op A)))
 
 variable (fS : S.S ⟶ S'.S)
   (hf : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap fS = fX ≫ S'.toClosedFiber)
@@ -239,3 +240,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

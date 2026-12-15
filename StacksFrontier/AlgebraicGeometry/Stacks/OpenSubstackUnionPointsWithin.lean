@@ -31,15 +31,17 @@ family of open substacks is the union of that family.
 * [Stacks Project, Tag 05UQ](https://stacks.math.columbia.edu/tag/05UQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace OpenSubstack
 
@@ -55,8 +57,8 @@ private theorem nonempty_section_iff_subcategory
     (p : C ⥤ D) (r : A ⥤ D) (P : ObjectProperty C) (hP : P.IsClosedUnderIsomorphisms)
     (y : A ⥤ C) (hy : y ⋙ p = r) (F : Aᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst r (P.ι ⋙ p) p y P.ι)
-      (presheafOfCategories (F ⋙ typeToCat)).p) (a : A) :
+      (CategoryTheory.TwoFibreProductOver.fst r (P.ι ⋙ p) p y P.ι)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) (a : A) :
     Nonempty (F.obj (Opposite.op a)) ↔ P (y.obj a) := by
   constructor
   · rintro ⟨s⟩
@@ -64,7 +66,7 @@ private theorem nonempty_section_iff_subcategory
     have hb : b.x = a := Functor.congr_obj e.inv.w ⟨a, Discrete.mk s⟩
     exact hP.of_iso (b.iso.symm ≪≫ y.mapIso (eqToIso hb)) b.y.property
   · intro ha
-    let b : TwoFibreProductOver r (P.ι ⋙ p) p y P.ι :=
+    let b : CategoryTheory.TwoFibreProductOver r (P.ι ⋙ p) p y P.ι :=
       { base := r.obj a
         x := a
         y := ⟨y.obj a, ha⟩
@@ -169,11 +171,11 @@ private theorem mem_objectPullbackOpen_iff {𝒳 : AlgebraicStacks.{u, w} B S hS
     mem_basePullbackOpen_iff U _ _ _ f
   rw [hiff]
   have := U.strictlyFull
-  let k := Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.property (𝒳.val.val.p.obj x)
+  let k := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.property (𝒳.val.val.p.obj x)
     ⟨x, rfl⟩ (Over.mk f)
   have hd : k.y ≅
       (fibrePoint B S hS 𝒳.val (𝒳.val.val.p.obj x) ⟨x, rfl⟩).obj (Over.mk f.left) :=
-    (Functor.TwoYoneda.liftFunctor 𝒳.val.val.p 𝒳.val.property (𝒳.val.val.p.obj x)
+    (CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒳.val.val.p 𝒳.val.property (𝒳.val.val.p.obj x)
       ⟨x, rfl⟩).mapIso
       ((Over.iteratedSliceEquiv (𝒳.val.val.p.obj x)).unitIso.app (Over.mk f))
   constructor
@@ -286,10 +288,10 @@ private theorem exists_fieldValuedPoint_over_point {𝒳 : AlgebraicStacks.{u, w
       (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map g) s = t := by
   let D := BigFppfOver.toScheme B S hS
   let T := 𝒳.val.val.p.obj x
-  let K := Spec ((D.obj T).residueField t)
+  let K := AlgebraicGeometry.Spec ((D.obj T).residueField t)
   let f := (D.obj T).fromSpecResidueField t
-  have : QuasiCompact f := by
-    rw [quasiCompact_iff_forall_isAffineOpen]
+  have : AlgebraicGeometry.QuasiCompact f := by
+    rw [AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen]
     exact fun W _ => (Set.toFinite (f ⁻¹' (W : Set (D.obj T)))).isCompact
   have hK : B.Contains K := Scheme.size_lt_of_mono_quasiCompact f T.left.property
   let V : BigFppfOver B S hS :=
@@ -309,7 +311,7 @@ private theorem exists_fieldValuedPoint_over_point {𝒳 : AlgebraicStacks.{u, w
     simpa using IsHomLift.fac' 𝒳.val.val.p a g
   rw [hmap, D.map_comp]
   change f (e.hom (e.inv _)) = t
-  simp [f, Scheme.fromSpecResidueField_apply]
+  simp [f, AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
 
 /-! ### The union -/
 
@@ -405,7 +407,7 @@ theorem OpenSubstack.isUnion_pointsWithin {𝒳 : AlgebraicStacks.{u, w} B S hS}
       ⟨q.obj, g, hq, IsHomLift.map _ _⟩
     obtain ⟨a, ha⟩ := (hV i _ _).mp hg
     refine ⟨i, D.map a s, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← D.map_comp, ha]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← D.map_comp, ha]
     exact hs
   choose idx pt hpt using hc
   refine ⟨Sieve.ofArrows (fun t : D.obj (𝒳.val.val.p.obj x) => V (idx t))
@@ -432,3 +434,4 @@ theorem OpenSubstack.isUnion_pointsWithin {𝒳 : AlgebraicStacks.{u, w} B S hS}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

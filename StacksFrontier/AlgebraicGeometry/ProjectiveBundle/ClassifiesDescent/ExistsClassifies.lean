@@ -61,14 +61,14 @@ public theorem pullback_map_pullbackQuotientMap_unitSection (V : X.Opens)
     (σ : X ⟶ projectiveBundle X F) (hσ : σ ≫ projectiveBundleToBase X F = 𝟙 X) (x : Γ(F, V)) :
     ((Scheme.Modules.pullback V.ι).map
           ((tautologicalDatum F).pullbackQuotientMap σ hσ)).val.app
-        (op (V.ι ⁻¹ᵁ V)) (unitSection V.ι F V x)
-      = Scheme.Modules.pullbackSection V.ι
+        (op (V.ι ⁻¹ᵁ V)) (AlgebraicGeometry.RelativeProjDegreeOne.unitSection V.ι F V x)
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection V.ι
           ((Scheme.Modules.pullback σ).obj (tautologicalDatumTwist F))
           V (V.ι ⁻¹ᵁ V) le_rfl
-          (Scheme.Modules.pullbackSection σ (tautologicalDatumTwist F)
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalDatumTwist F)
             (projectiveBundleToBase X F ⁻¹ᵁ V) V
             (preimage_preimage_of_comp_eq_id (projectiveBundleToBase X F) σ hσ V).ge
-            (Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
               (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
                 (isQuasicoherentPieces_of_isQuasicoherent F))
               ((symGradedBundle F).toBase ⁻¹ᵁ V)
@@ -77,13 +77,13 @@ public theorem pullback_map_pullbackQuotientMap_unitSection (V : X.Opens)
               ((Stacks.ProjectiveBundleSplitting.tautologicalMap F
                   (isQuasicoherentPieces_of_isQuasicoherent F)).val.app
                 (op ((symGradedBundle F).toBase ⁻¹ᵁ V))
-                (unitSection (symGradedBundle F).toBase F V x)))) :=
+                (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (symGradedBundle F).toBase F V x)))) :=
   by
   have hb := (preimage_bundlePresentationIso_inv_preimage_toBase (F := F) V).ge
   have hinner := congrArg
     (fun y : Γ((Scheme.Modules.pullback (symGradedBundle F).toBase).obj F,
         (symGradedBundle F).toBase ⁻¹ᵁ V) =>
-      Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
         (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
           (isQuasicoherentPieces_of_isQuasicoherent F))
         ((symGradedBundle F).toBase ⁻¹ᵁ V) (projectiveBundleToBase X F ⁻¹ᵁ V) hb
@@ -97,15 +97,15 @@ public theorem pullback_map_pullbackQuotientMap_unitSection (V : X.Opens)
       ((Scheme.Modules.pullback V.ι).map
           ((tautologicalDatum F).pullbackQuotientMap σ hσ)).val.app (op (V.ι ⁻¹ᵁ V)) y)
     (Stacks.ProjectiveBundleConormal.pullbackSection_preimage_self V.ι F V le_rfl x).symm) ?_
-  refine Eq.trans (Scheme.Modules.pullbackSection_naturality V.ι
+  refine Eq.trans (AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality V.ι
     ((tautologicalDatum F).pullbackQuotientMap σ hσ) V (V.ι ⁻¹ᵁ V) le_rfl x) ?_
   exact congrArg
-    (Scheme.Modules.pullbackSection V.ι
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection V.ι
       ((Scheme.Modules.pullback σ).obj (tautologicalDatumTwist F)) V (V.ι ⁻¹ᵁ V) le_rfl)
     ((pullbackQuotientMap_tautologicalDatum_val_app σ hσ V
         (preimage_preimage_of_comp_eq_id (projectiveBundleToBase X F) σ hσ V).ge hb x).trans
       (congrArg
-        (Scheme.Modules.pullbackSection σ (tautologicalDatumTwist F)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalDatumTwist F)
           (projectiveBundleToBase X F ⁻¹ᵁ V) V
           (preimage_preimage_of_comp_eq_id (projectiveBundleToBase X F) σ hσ V).ge) hinner))
 
@@ -122,7 +122,7 @@ public theorem pullback_map_comp_classifyingIso_hom_unitSection
     ((Scheme.Modules.pullback V.ι).map ((tautologicalDatum F).pullbackQuotientMap σ hσ) ≫
           ((Scheme.Modules.pullback V.ι).mapIso α).hom ≫
             (pullbackIsoUnitOfOverIsoUnit V L e).hom).val.app
-        (op (V.ι ⁻¹ᵁ V)) (unitSection V.ι F V x)
+        (op (V.ι ⁻¹ᵁ V)) (AlgebraicGeometry.RelativeProjDegreeOne.unitSection V.ι F V x)
       = ofPushforwardUnit V.ι ((trivializedQuotientHom V q e).val.app (op V) x) :=
   have hmap : (Scheme.Modules.pullback V.ι).map
           ((tautologicalDatum F).pullbackQuotientMap σ hσ) ≫
@@ -134,7 +134,7 @@ public theorem pullback_map_comp_classifyingIso_hom_unitSection
       (fun z : (Scheme.Modules.pullback V.ι).obj F ⟶
           (Scheme.Modules.pullback V.ι).obj L =>
         (z ≫ (pullbackIsoUnitOfOverIsoUnit V L e).hom).val.app (op (V.ι ⁻¹ᵁ V))
-          (unitSection V.ι F V x))
+          (AlgebraicGeometry.RelativeProjDegreeOne.unitSection V.ι F V x))
       hmap).trans
     (pullback_map_comp_pullbackIsoUnitOfOverIsoUnit_hom_unitSection V q e x)
 
@@ -178,7 +178,7 @@ public theorem classifyingTrivialisationOfSection_hom_pullbackSection
     (hα : (tautologicalDatum F).pullbackQuotientMap σ hσ ≫ α.hom = q)
     (hf : V.ι ⁻¹ᵁ V ≤ sectionChartMap V σ hσ hV ⁻¹ᵁ ⊤) (x : Γ(F, V)) :
     (classifyingTrivialisationOfSection V hV e σ hσ α).hom.val.app (op (V.ι ⁻¹ᵁ V))
-        (Scheme.Modules.pullbackSection (sectionChartMap V σ hσ hV)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (sectionChartMap V σ hσ hV)
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
             ((schemeSheafGradedAlgebra F
               (isQuasicoherentPieces_of_isQuasicoherent F)).grading V) 1) ⊤ (V.ι ⁻¹ᵁ V) hf
@@ -276,14 +276,14 @@ public theorem globalSectionPullbackTwistIsoOnCover_hom_pullbackSection
         (localDegreeOne Vt.val.val m₀).val = ⊤) (x : Γ(F, Vt.val.val)) :
     (globalSectionPullbackTwistIsoOnCover q Vt et hq hg).hom.val.app
         (op (Vt.val.val.ι ⁻¹ᵁ Vt.val.val))
-        (Scheme.Modules.pullbackSection Vt.val.val.ι
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection Vt.val.val.ι
           ((Scheme.Modules.pullback (globalSection q)).obj (tautologicalDatumTwist F))
           Vt.val.val (Vt.val.val.ι ⁻¹ᵁ Vt.val.val) le_rfl
-          (Scheme.Modules.pullbackSection (globalSection q) (tautologicalDatumTwist F)
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (globalSection q) (tautologicalDatumTwist F)
             (projectiveBundleToBase X F ⁻¹ᵁ Vt.val.val) Vt.val.val
             (preimage_preimage_of_comp_eq_id (projectiveBundleToBase X F) (globalSection q)
               (globalSection_comp_projectiveBundleToBase q) Vt.val.val).ge
-            (Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection (bundlePresentationIso F).inv
               (Stacks.ProjectiveBundleSplitting.tautologicalTwist F
                 (isQuasicoherentPieces_of_isQuasicoherent F))
               ((symGradedBundle F).toBase ⁻¹ᵁ Vt.val.val)
@@ -292,7 +292,7 @@ public theorem globalSectionPullbackTwistIsoOnCover_hom_pullbackSection
               ((Stacks.ProjectiveBundleSplitting.tautologicalMap F
                   (isQuasicoherentPieces_of_isQuasicoherent F)).val.app
                 (op ((symGradedBundle F).toBase ⁻¹ᵁ Vt.val.val))
-                (unitSection (symGradedBundle F).toBase F Vt.val.val x)))))
+                (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (symGradedBundle F).toBase F Vt.val.val x)))))
       = resT (Vt.val.val.ι ⁻¹ᵁ Vt.val.val) (pullbackDegreeSection _
           (chartFactor _ (localDegreeOne Vt.val.val m₀).property
               (localChartMap Vt.val.val q et hq) hg)
@@ -374,7 +374,7 @@ public theorem pullbackQuotientMap_comp_pinnedFrameIso_inv_unitSection
           (globalSectionPullbackTwistIsoOnCover q Vt et hq hg).hom ≫
             (pinnedFrameIso _ (localDegreeOne Vt.val.val m₀)
               (localChartMap Vt.val.val q et hq) hg).inv).val.app
-        (op (Vt.val.val.ι ⁻¹ᵁ Vt.val.val)) (unitSection Vt.val.val.ι F Vt.val.val x)
+        (op (Vt.val.val.ι ⁻¹ᵁ Vt.val.val)) (AlgebraicGeometry.RelativeProjDegreeOne.unitSection Vt.val.val.ι F Vt.val.val x)
       = ofPushforwardUnit Vt.val.val.ι
           ((trivializedQuotientHom Vt.val.val q et).val.app (op Vt.val.val) x) := by
   refine Eq.trans
@@ -587,17 +587,17 @@ public theorem nonvanishingOpen_pullbackSection_eq_top {Y Z : Scheme.{u}} {f g :
     (hf : (⊤ : Y.Opens) ≤ f ⁻¹ᵁ (⊤ : Z.Opens)) (hg : (⊤ : Y.Opens) ≤ g ⁻¹ᵁ (⊤ : Z.Opens))
     {a a' : Γ(M, (⊤ : Z.Opens))} (haa : a = a')
     {s : Γ((Scheme.Modules.pullback f).obj M, (⊤ : Y.Opens))}
-    (hs : s = Scheme.Modules.pullbackSection f M ⊤ ⊤ hf a)
+    (hs : s = AlgebraicGeometry.Scheme.Modules.pullbackSection f M ⊤ ⊤ hf a)
     {r : Γ(Y, (⊤ : Y.Opens))}
     (hr : ε.hom.val.app (op (⊤ : Y.Opens))
-      (Scheme.Modules.pullbackSection g M ⊤ ⊤ hg a') = r) (hu : IsUnit r) :
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection g M ⊤ ⊤ hg a') = r) (hu : IsUnit r) :
     nonvanishingOpen Y ((Scheme.Modules.pullback f).obj M) s = ⊤ := by
   subst haa
   exact nonvanishingOpen_eq_top_of_isoUnit _ ((Scheme.Modules.pullbackCongr hfg).app M ≪≫ ε) hs
     ((Stacks.AlgebraicGeometry.ChartCocycleRigidity.app_val_congr
           (pullbackCongrApp_trans_hom hfg M ε) (op ⊤) _).trans
       ((comp_val_app_apply_eq ((Scheme.Modules.pullbackCongr hfg).hom.app M) ε.hom ⊤
-          (Scheme.Modules.pullbackSection_congr hfg M ⊤ ⊤ hf hg a)).trans hr))
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection_congr hfg M ⊤ ⊤ hf hg a)).trans hr))
     hu
 
 end Nonvanishing

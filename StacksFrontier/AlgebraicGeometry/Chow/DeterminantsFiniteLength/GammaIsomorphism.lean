@@ -31,11 +31,13 @@ the symbol of their concatenation.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 open scoped TensorProduct
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v w x
 
@@ -138,3 +140,4 @@ public theorem determinantExactSequenceMap_bijective
 
 end Module.FiniteLength
 end
+end Stacks

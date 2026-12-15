@@ -61,10 +61,11 @@ pin the source of the morphism down from.
 * [Stacks Project, Tag 08VX](https://stacks.math.columbia.edu/tag/08VX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 universe v u w v' u' w' v'' u'' w'' v''' u''' w'''
 
@@ -149,3 +150,4 @@ end FirstOrderThickeningComplex
 end Deformation.ToposThickening
 
 end
+end Stacks

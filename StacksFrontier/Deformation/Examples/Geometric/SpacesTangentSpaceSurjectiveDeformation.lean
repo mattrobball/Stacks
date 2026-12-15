@@ -24,9 +24,10 @@ the dual numbers. This is the deformation of the surjectivity step of the second
 * [Stacks Project, Tag 0E3Z](https://stacks.math.columbia.edu/tag/0E3Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open AlgebraicGeometry.Space Deformation.Artin
 
 universe u
@@ -34,10 +35,10 @@ universe u
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 variable (Λ k) in
@@ -57,7 +58,7 @@ variable (P : AlgebraExtension (J := SmallEtale.topology B (Spec (.of Λ)) hΛ X
 
 /-- **The flat family `X' ⟶ Spec k[ε]`**, for a flat `X' ⟶ Spec k[ε]`. -/
 def spaceSurjFamily
-    (hflat : Space.IsFlat B (Spec (.of Λ)) hΛ (spaceSurjToDual B hΛ hSpec X hX toK P).hom) :
+    (hflat : AlgebraicGeometry.Space.IsFlat B (Spec (.of Λ)) hΛ (spaceSurjToDual B hΛ hSpec X hX toK P).hom) :
     FlatAlgebraicSpaceFamily B hΛ hSpec where
   base := spaceDualNumbers (Λ := Λ) (k := k)
   space := (spaceSurjAmbient B hΛ hSpec X hX toK P).obj
@@ -68,7 +69,7 @@ def spaceSurjFamily
 /-- **The deformation of `X` over `k[ε]` realizing `P`**: the flat family `X' ⟶ Spec k[ε]` with
 `X ⟶ X'`, when `X = X' ×_{Spec k[ε]} Spec k`. -/
 def spaceSurjPoint
-    (hflat : Space.IsFlat B (Spec (.of Λ)) hΛ (spaceSurjToDual B hΛ hSpec X hX toK P).hom)
+    (hflat : AlgebraicGeometry.Space.IsFlat B (Spec (.of Λ)) hΛ (spaceSurjToDual B hΛ hSpec X hX toK P).hom)
     (hcart : IsPullback (spaceSurjImmersion B hΛ hSpec X hX toK P).hom toK
       (spaceSurjToDual B hΛ hSpec X hX toK P).hom
       (yoneda.map (spaceDualImmersion B hΛ hSpec))) :
@@ -83,3 +84,4 @@ def spaceSurjPoint
 end Deformation.Examples
 
 end
+end Stacks

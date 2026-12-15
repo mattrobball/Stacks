@@ -96,9 +96,10 @@ proves the equivalence of categories of Stacks 03LS,
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -149,8 +150,9 @@ theorem comp_bridge_cancel {C : Type*} [Category C] {A₀ A₁ A₂ A₃ P : C} 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### The site-level coherence -/
@@ -244,7 +246,7 @@ theorem chartPostcompSheafIso_hom_eq {V U : SmallEtale B S hS X.obj} (f : V ⟶ 
         (chartLocalizationPostcompIso B S hS X f) (Type (u + 1)) _
         (SmallEtale.topology B S hS (chartSpace B S hS X V).obj)
         ((SmallEtale.topology B S hS X.obj).over U) hfc hfg').hom :=
-    Functor.sheafPushforwardContinuousComp'_hom_eq (A := Type (u + 1))
+    CategoryTheory.Functor.sheafPushforwardContinuousComp'_hom_eq (A := Type (u + 1))
       (J := SmallEtale.topology B S hS (chartSpace B S hS X V).obj)
       (K := SmallEtale.topology B S hS (chartSpace B S hS X U).obj)
       (L := (SmallEtale.topology B S hS X.obj).over U) (instG := hu) (instFG := hfg')
@@ -254,7 +256,7 @@ theorem chartPostcompSheafIso_hom_eq {V U : SmallEtale B S hS X.obj} (f : V ⟶ 
         (SmallEtale.topology B S hS (chartSpace B S hS X V).obj)
         ((SmallEtale.topology B S hS X.obj).over V)
         ((SmallEtale.topology B S hS X.obj).over U) hv _ hfg').inv = 𝟙 _ :=
-    Functor.sheafPushforwardContinuousComp'_refl_inv (A := Type (u + 1))
+    CategoryTheory.Functor.sheafPushforwardContinuousComp'_refl_inv (A := Type (u + 1))
       (J := SmallEtale.topology B S hS (chartSpace B S hS X V).obj)
       (K := (SmallEtale.topology B S hS X.obj).over V)
       (L := (SmallEtale.topology B S hS X.obj).over U)
@@ -321,7 +323,7 @@ theorem overMapPullbackComp_inv_app_hom_app {W V U : SmallEtale B S hS X.obj} (f
       (@Functor.sheafPushforwardContinuousIso _ _ _ _ _ _ (Over.mapComp g f) (Type (u + 1)) _
         ((SmallEtale.topology B S hS X.obj).over W)
         ((SmallEtale.topology B S hS X.obj).over U) _ instmc).hom :=
-    Functor.sheafPushforwardContinuousComp'_inv_eq (A := Type (u + 1))
+    CategoryTheory.Functor.sheafPushforwardContinuousComp'_inv_eq (A := Type (u + 1))
       (J := (SmallEtale.topology B S hS X.obj).over W)
       (K := (SmallEtale.topology B S hS X.obj).over V)
       (L := (SmallEtale.topology B S hS X.obj).over U) (instComp := instmc)
@@ -466,7 +468,7 @@ theorem chartInverseImage_overMapPullbackIso_comp {W V U : SmallEtale B S hS X.o
       ((chartSliceSheafEquiv B S hS X U).functor.obj T)
   have hcps := chartPostcompSheafIso_comp B S hS X f g T
   rw [hAf, hAg, hAgf]
-  exact comp_bridge_rearrange
+  exact CategoryTheory.comp_bridge_rearrange
     ((chartInverseImage B S hS X g).map ((smallToposMorphism_inverseImageIso B S hS (chartMap B S hS
       X f)
         (isEtale_chartMap B S hS X f)).hom.app ((chartSliceSheafEquiv B S hS X U).functor.obj T)))
@@ -654,7 +656,7 @@ theorem eqToHom_comp_chartPostcompSheafIso {V U : SmallEtale B S hS X.obj} (f : 
       (chartMap_comp_chartToSpace B S hS X f).symm) F A
   have hb := chartPostcompSheafIso_hom_app_hom_app B S hS X f (F.over U) A
   have hsite := chartLocalizationPostcompIso_inv_app_left_comp_eqToHom B S hS X f (Opposite.unop A)
-  exact presheaf_map_comp_eq_id F.obj
+  exact CategoryTheory.presheaf_map_comp_eq_id F.obj
     (eqToHom (Functor.congr_obj (smallEtalePostcomp_congr B S hS
       (isEtale_chartToSpace B S hS X V)
       (isEtale_chartMap_comp_chartToSpace B S hS X f)
@@ -673,7 +675,7 @@ theorem chartRestriction_overPullbackIso_hom (U : SmallEtale B S hS X.obj) :
       (SmallEtale.topology B S hS (chartSpace B S hS X U).obj) (SmallEtale.topology B S hS X.obj) :=
     smallEtalePostcomp_isContinuous B S hS (chartToSpace B S hS X U)
       (isEtale_chartToSpace B S hS X U)
-  have hinv := Functor.sheafPushforwardContinuousComp'_refl_inv (A := Type (u + 1))
+  have hinv := CategoryTheory.Functor.sheafPushforwardContinuousComp'_refl_inv (A := Type (u + 1))
     (J := SmallEtale.topology B S hS (chartSpace B S hS X U).obj)
     (K := (SmallEtale.topology B S hS X.obj).over U) (L := SmallEtale.topology B S hS X.obj)
     (F := SmallEtale.chartLocalization B S hS X.obj U) (G := Over.forget U) (instF := hu)
@@ -751,7 +753,7 @@ theorem chartRestriction_overPullbackIso_comp {V U : SmallEtale B S hS X.obj} (f
               (chartMap_comp_chartToSpace B S hS X f).symm))).app F :=
     NatTrans.congr_app (chartRestrictionComp_inverseImageIso B S hS X f) F
   rw [hηU, hηV, hd]
-  exact comp_bridge_cancel
+  exact CategoryTheory.comp_bridge_cancel
     ((chartInverseImage B S hS X f).map
       ((smallToposMorphism_inverseImageIso B S hS (chartToSpace B S hS X U)
         (isEtale_chartToSpace B S hS X U)).hom.app F))
@@ -774,3 +776,4 @@ theorem chartRestriction_overPullbackIso_comp {V U : SmallEtale B S hS X.obj} (f
 end AlgebraicGeometry.Space
 
 end
+end Stacks

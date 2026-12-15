@@ -144,16 +144,18 @@ one, so the two compose with no bridge.
 * [Stacks Project, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 open Stacks.Cohomology.AffineBase
 open Stacks.AlgebraicGeometry.ProperCohomologyFinite
 
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Over a Noetherian ring the middle module of a three term exact sequence of finite modules
 is finite.** This is the replacement for `Module.finiteDimensional_of_exact`, which is
@@ -168,9 +170,9 @@ theorem finite_of_exact_of_isNoetherianRing {A : Type*} [CommRing A] [IsNoetheri
     (a : M →ₗ[A] N) (b : N →ₗ[A] P) (h : Function.Exact a b) : Module.Finite A N :=
   have := hM
   have := hP
-  have : IsNoetherian A M := isNoetherian_of_isNoetherianRing_of_finite A M
-  have : IsNoetherian A P := isNoetherian_of_isNoetherianRing_of_finite A P
-  have : IsNoetherian A N := isNoetherian_of_range_eq_ker a b (LinearMap.exact_iff.mp h).symm
+  have : _root_.IsNoetherian A M := isNoetherian_of_isNoetherianRing_of_finite A M
+  have : _root_.IsNoetherian A P := isNoetherian_of_isNoetherianRing_of_finite A P
+  have : _root_.IsNoetherian A N := isNoetherian_of_range_eq_ker a b (LinearMap.exact_iff.mp h).symm
   inferInstance
 
 /-- A module with one element is finite over any ring. The ring-base analogue of
@@ -288,18 +290,18 @@ There is no hypothesis on `f`: properness enters only through `N`, which is disc
 epimorphism, coherent by [Stacks, Tag 01BY] (3), and applies
 `moduleFinite_cohomology_ringBase_three_of_shortExact` to its kernel sequence. -/
 theorem forall_moduleFinite_cohomology_ringBase_of_exists_epi_of_le [IsNoetherianRing A] (N : ℕ)
-    (hN : ∀ G : X.Modules, SheafOfModules.IsCoherent G → ∀ n : ℕ, N ≤ n → Module.Finite A
+    (hN : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, N ≤ n → Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj G)))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ E : X.Modules, SheafOfModules.IsCoherent E ∧
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ E : X.Modules, Root.SheafOfModules.IsCoherent E ∧
         (∀ n : ℕ, Module.Finite A
           ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
             (((moduleGlobalSections X).rightDerived n).obj E))) ∧ ∃ φ : E ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj G)) := by
-  have key : ∀ d : ℕ, ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+  have key : ∀ d : ℕ, ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ n : ℕ, N ≤ n + d → Module.Finite A
         ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
           (((moduleGlobalSections X).rightDerived n).obj G)) := by
@@ -313,7 +315,7 @@ theorem forall_moduleFinite_cohomology_ringBase_of_exists_epi_of_le [IsNoetheria
       obtain ⟨E, hE, hEfin, φ, hφ⟩ := hgen G hG
       have := hE
       have := hG
-      have hker : SheafOfModules.IsCoherent (kernel φ) := SheafOfModules.kernel_isCoherent φ
+      have hker : Root.SheafOfModules.IsCoherent (kernel φ) := SheafOfModules.kernel_isCoherent φ
       have hSE : (ShortComplex.kernelSequence φ).ShortExact :=
         ShortComplex.ShortExact.mk' (ShortComplex.kernelSequence_exact φ) inferInstance hφ
       exact moduleFinite_cohomology_ringBase_three_of_shortExact A f hSE n (hEfin n)
@@ -332,12 +334,12 @@ this tree need, and the field-only
 `forall_finiteDimensional_cohomologyOverField_of_exists_epi_of_isProper` is not an instance of it
 nor it of that. -/
 theorem forall_moduleFinite_cohomology_ringBase_of_exists_epi [IsNoetherianRing A] [IsProper f]
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ E : X.Modules, SheafOfModules.IsCoherent E ∧
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ E : X.Modules, Root.SheafOfModules.IsCoherent E ∧
         (∀ n : ℕ, Module.Finite A
           ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
             (((moduleGlobalSections X).rightDerived n).obj E))) ∧ ∃ φ : E ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections X).rightDerived n).obj G)) := by
   obtain ⟨N, hN⟩ := exists_forall_moduleFinite_cohomology_ringBase_of_le_of_isProper A f
@@ -355,13 +357,13 @@ Noetherian ring finiteness of `Hⁿ(X, ℱ)` as an `A`-module *is* coherence of 
 So the two tags are one obligation over an affine base, and the hypothesis below is the single
 thing that remains to be computed on projective space. -/
 theorem forall_isCoherent_rightDerived_of_exists_epi [IsNoetherianRing A] [IsProper f]
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ E : X.Modules, SheafOfModules.IsCoherent E ∧
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ E : X.Modules, Root.SheafOfModules.IsCoherent E ∧
         (∀ n : ℕ, Module.Finite A
           ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
             (((moduleGlobalSections X).rightDerived n).obj E))) ∧ ∃ φ : E ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∀ n : ℕ, (((Scheme.Modules.pushforward f).rightDerived n).obj G).IsCoherent := by
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∀ n : ℕ, (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived n).obj G)) := by
   intro G hG n
   have := hG
   have : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
@@ -371,3 +373,4 @@ theorem forall_isCoherent_rightDerived_of_exists_epi [IsNoetherianRing A] [IsPro
 end AlgebraicGeometry
 
 end
+end Stacks

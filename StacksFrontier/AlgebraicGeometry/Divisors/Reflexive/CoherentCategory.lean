@@ -38,9 +38,10 @@ The category `𝒞` has finite biproducts, so it is an additive category.
 * [Stacks Project, Tag 0EBH](https://stacks.math.columbia.edu/tag/0EBH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ReflexiveEquivalence (isCoherent_doubleDual)
 open Stacks.AlgebraicGeometry.ReflexiveModules (toDoubleDual reflexiveHull)
 open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentModules CoherentReflexiveModules
@@ -49,25 +50,26 @@ open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentModules CoherentReflexiveMo
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Coherence of sheaves of modules on a scheme is a weak Serre class. -/
-instance isWeakSerreClass_isCoherent (X : Scheme.{u}) :
-    ObjectProperty.IsWeakSerreClass
-      (fun M : SheafOfModules.{u} (structureSheaf X.sheaf) => M.IsCoherent) :=
-  SheafOfModules.coherentModules_isWeakSerreClass
+instance isWeakSerreClass_isCoherent (X : AlgebraicGeometry.Scheme.{u}) :
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
+      (fun M : SheafOfModules.{u} (structureSheaf X.sheaf) => (Root.SheafOfModules.IsCoherent M)) :=
+  Root.SheafOfModules.coherentModules_isWeakSerreClass
 
 /-- Coherence of objects of `X.Modules` is a weak Serre class. -/
-instance isWeakSerreClass_isCoherent_modules (X : Scheme.{u}) :
-    ObjectProperty.IsWeakSerreClass (fun M : X.Modules => M.IsCoherent) :=
-  SheafOfModules.coherentModules_isWeakSerreClass
+instance isWeakSerreClass_isCoherent_modules (X : AlgebraicGeometry.Scheme.{u}) :
+    CategoryTheory.ObjectProperty.IsWeakSerreClass (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) :=
+  Root.SheafOfModules.coherentModules_isWeakSerreClass
 
 /-- The coherent modules on a scheme form an abelian category. -/
-noncomputable instance coherentModules_abelian (X : Scheme.{u}) :
+noncomputable instance coherentModules_abelian (X : AlgebraicGeometry.Scheme.{u}) :
     Abelian (CoherentModules X) :=
-  (ObjectProperty.abelian_of_isWeakSerreClass
-    (fun M : SheafOfModules.{u} (structureSheaf X.sheaf) => M.IsCoherent)).some
+  (CategoryTheory.ObjectProperty.abelian_of_isWeakSerreClass
+    (fun M : SheafOfModules.{u} (structureSheaf X.sheaf) => (Root.SheafOfModules.IsCoherent M))).some
 
-variable (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- On an integral locally Noetherian scheme, the reflexive hull `F ↦ F^∨∨` as a functor from
 coherent modules to coherent reflexive modules. -/
@@ -130,3 +132,4 @@ noncomputable instance coherentReflexiveModules_hasFiniteBiproducts :
 end AlgebraicGeometry
 
 end
+end Stacks

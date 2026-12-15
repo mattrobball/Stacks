@@ -76,15 +76,17 @@ being the form in which base change and composition are available here.
 * [Stacks Project, Tag 0AIS](https://stacks.math.columbia.edu/tag/0AIS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace.SetTheoreticDescent
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A scheme-valued point of an algebraic space over `S` is representable by algebraic
 spaces.** The diagonal of an algebraic space is relatively representable, and for a full functor
@@ -111,7 +113,7 @@ transported from the chosen fibre product of presheaves to that of sheaves. -/
 theorem isAlgebraicSpaceULift_pullback_of_representable {X Y Z : FppfSheaf B S hS} (g : X ⟶ Y)
     (hg : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS g.hom) (t : Z ⟶ Y)
     (hZ : Space.IsAlgebraicSpaceULift.{u + 1} B S hS Z.obj) :
-    Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback t g).obj :=
+    Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback t g).obj :=
   Space.isAlgebraicSpaceULift_of_iso B S hS
     (PreservesPullback.iso (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
       t g).symm
@@ -218,24 +220,24 @@ is representable by algebraic spaces and `β : V ⟶ U ×_Y X` is, then the kern
 `V ×_X P` and `P ×_X P`, two base changes of `β`, followed by a base change of `g`. -/
 theorem exists_representable_kernelPair_hom {X Y U V : FppfSheaf B S hS} (g : X ⟶ Y)
     (hg : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS g.hom) (t : U ⟶ Y)
-    (β : V ⟶ pullback t g)
+    (β : V ⟶ Limits.pullback t g)
     (hβ : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS β.hom) :
-    ∃ γ : pullback (β ≫ pullback.snd t g) (β ≫ pullback.snd t g) ⟶ pullback t t,
+    ∃ γ : Limits.pullback (β ≫ pullback.snd t g) (β ≫ pullback.snd t g) ⟶ Limits.pullback t t,
       Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS γ.hom := by
-  let P := pullback t g
+  let P := Limits.pullback t g
   let p₁ : P ⟶ U := pullback.fst t g
   let p₂ : P ⟶ X := pullback.snd t g
   have hV : IsPullback p₁ p₂ t g := IsPullback.of_hasPullback t g
   let a : V ⟶ X := β ≫ p₂
-  let E := pullback t t
+  let E := Limits.pullback t t
   let e₁ : E ⟶ U := pullback.fst t t
   let e₂ : E ⟶ U := pullback.snd t t
   have hE : IsPullback e₁ e₂ t t := IsPullback.of_hasPullback t t
-  let A := pullback p₂ p₂
+  let A := Limits.pullback p₂ p₂
   let a₁ : A ⟶ P := pullback.fst p₂ p₂
   let a₂ : A ⟶ P := pullback.snd p₂ p₂
   have hA : IsPullback a₁ a₂ p₂ p₂ := IsPullback.of_hasPullback p₂ p₂
-  let D := pullback a p₂
+  let D := Limits.pullback a p₂
   let d₁ : D ⟶ V := pullback.fst a p₂
   let d₂ : D ⟶ P := pullback.snd a p₂
   have hD : IsPullback d₁ d₂ (β ≫ p₂) p₂ := IsPullback.of_hasPullback a p₂
@@ -248,7 +250,7 @@ theorem exists_representable_kernelPair_hom {X Y U V : FppfSheaf B S hS} (g : X 
     isRepresentableByAlgebraicSpacesULift_of_isPullback_sheaf B S hS hc hg
   obtain ⟨v, hsq₂⟩ : ∃ v : D ⟶ A, IsPullback v d₁ a₁ β :=
     ⟨_, IsPullback.of_right' hD.flip hA.flip⟩
-  obtain ⟨w, hsq₁⟩ : ∃ w : pullback a a ⟶ D, IsPullback w (pullback.snd a a) d₂ β :=
+  obtain ⟨w, hsq₁⟩ : ∃ w : Limits.pullback a a ⟶ D, IsPullback w (pullback.snd a a) d₂ β :=
     ⟨_, IsPullback.of_right' (IsPullback.of_hasPullback a a) hD⟩
   have hvrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS v.hom :=
     isRepresentableByAlgebraicSpacesULift_of_isPullback_sheaf B S hS hsq₂ hβ
@@ -276,7 +278,7 @@ theorem satisfiesSetTheoreticCondition_of_representable_over {X Y : FppfSheaf B 
     SatisfiesSetTheoreticCondition B S hS X := by
   let J := BigFppfOver.topology B S hS
   obtain ⟨U, R, hU, hR, ⟨eU⟩, ⟨eR⟩, t, ht, r₀, hr₀⟩ := hY
-  have hPalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback t g).obj :=
+  have hPalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback t g).obj :=
     isAlgebraicSpaceULift_pullback_of_representable B S hS g hg t
       (isAlgebraicSpaceULift_of_iso_uliftYoneda B S hS eU)
   obtain ⟨R₁, β, _⟩ := exists_epi_uliftYoneda_of_isAlgebraicSpaceULift B S hS hPalg
@@ -293,3 +295,4 @@ theorem satisfiesSetTheoreticCondition_of_representable_over {X Y : FppfSheaf B 
 end AlgebraicGeometry.FormalSpace.SetTheoreticDescent
 
 end
+end Stacks

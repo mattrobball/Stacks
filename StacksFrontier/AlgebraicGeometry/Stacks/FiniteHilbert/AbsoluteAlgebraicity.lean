@@ -31,16 +31,18 @@ algebraic stack is itself an algebraic stack.
 * [Stacks Project, Tag 05WD](https://stacks.math.columbia.edu/tag/05WD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable (𝒳 : StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable (𝒳 : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)) (d : ℕ)
 
 /-- **Stacks 05YS.** For `𝒳` representable by an algebraic space over `S` and `d ≥ 1`, the
@@ -52,7 +54,7 @@ absolute finite Hilbert category `ℋ_d(𝒳)` is an algebraic stack. The hypoth
 `ℋ_d(𝒳) ⟶ ℋ_d` is representable by algebraic spaces by Stacks 05YJ, and Stacks 05UM applies. -/
 theorem isAlgebraicStack_absoluteHilbertCategory [NeZero d]
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS
-      (CatFiberedInGroupoids.mk 𝒳.toBasedCategory
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒳.toBasedCategory
         𝒳.isStackInGroupoids.isFiberedInGroupoids)) :
     IsAlgebraicStack.{u, w} B S hS (absoluteHilbertFibered 𝒳 d).val :=
   isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces B S hS
@@ -63,3 +65,4 @@ theorem isAlgebraicStack_absoluteHilbertCategory [NeZero d]
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

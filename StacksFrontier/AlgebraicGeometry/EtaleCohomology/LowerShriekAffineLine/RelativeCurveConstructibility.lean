@@ -84,7 +84,7 @@ open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
 
 attribute [local instance] HasDerivedCategory.standard
-  AlgebraicGeometry.Etale.isStableUnderComposition
+  Stacks.AlgebraicGeometry.Etale.isStableUnderComposition
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 attribute [local instance] Abelian.hasFiniteBiproducts
 
@@ -132,8 +132,8 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_extensionByZero_
                 ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod ℓ))).obj
                   (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ))))))))
     (M : ModuleCat.{u + 1} Λ) [Module.Finite Λ M] {n : ℕ} (hn0 : 0 < n)
-    (hM : ∀ m : M, n • m = 0) {X Y W : Scheme.{u}} [IsNoetherian Y] (f : X ⟶ Y) [IsSeparated f]
-    [QuasiCompact f] [SmoothOfRelativeDimension 1 f] (J : CompactificationOf (Over.mk f))
+    (hM : ∀ m : M, n • m = 0) {X Y W : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsSeparated f]
+    [QuasiCompact f] [SmoothOfRelativeDimension 1 f] (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (e : W ⟶ X) [Etale e] [IsAffine W] :
     IsConstructibleEtaleComplex Λ ((derivedLowerShriekUnbounded.{u, u + 1} f J Λ).obj
       ((DerivedCategory.singleFunctor (EtaleModules.{u, u + 1} Λ X) 0).obj
@@ -141,7 +141,7 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_extensionByZero_
           ((constantSheaf W.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M)))) := by
   classical
   let G := (constantSheaf W.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M
-  have : IsNoetherian J.space := isNoetherian_of_locallyOfFiniteType J.toBase
+  have : AlgebraicGeometry.IsNoetherian J.space := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType J.toBase
   let ε := e ≫ J.immersion
   have : LocallyOfFinitePresentation ε :=
     LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
@@ -153,7 +153,7 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_extensionByZero_
   have hg : ι ≫ π ≫ J.toBase = e ≫ f := by
     rw [← Category.assoc, ← hfac]
     simp [ε]
-  let J' := CompactificationOf.ofFactorizationGeneral (e ≫ f) ι (π ≫ J.toBase) hg
+  let J' := AlgebraicGeometry.CompactificationOf.ofFactorizationGeneral (e ≫ f) ι (π ≫ J.toBase) hg
   have : SmoothOfRelativeDimension 0 e :=
     (Etale.iff_smoothOfRelativeDimension_zero e).1 inferInstance
   have : SmoothOfRelativeDimension 1 (e ≫ f) :=
@@ -258,8 +258,8 @@ theorem exists_epi_sigma_etaleModuleExtensionByZero_quotientNSMul
   have hq' : ∀ i, (Ψ i).map (cokernel.π f) ≫ q' i = q i := fun i ↦ by
     simp only [q', ← π_comp_cokernelComparison, ← PreservesCokernel.iso_inv, Category.assoc,
       Iso.inv_hom_id_assoc, cokernel.π_desc]
-  refine ⟨m, W, e, he, hW, Sigma.desc q', ?_⟩
-  have hfac : Limits.Sigma.map (fun i ↦ (Ψ i).map (cokernel.π f)) ≫ Sigma.desc q' = p := by
+  refine ⟨m, W, e, he, hW, Limits.Sigma.desc q', ?_⟩
+  have hfac : Limits.Sigma.map (fun i ↦ (Ψ i).map (cokernel.π f)) ≫ Limits.Sigma.desc q' = p := by
     refine Sigma.hom_ext _ _ fun i ↦ ?_
     simp only [Limits.Sigma.ι_map_assoc, Sigma.ι_comp_desc, hq']
     rfl
@@ -268,7 +268,7 @@ theorem exists_epi_sigma_etaleModuleExtensionByZero_quotientNSMul
 
 /-! ### The descending induction on the cohomological degree -/
 
-open DerivedCategory Pretriangulated in
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory Pretriangulated in
 /-- **One step of the descending induction.** In a distinguished triangle `T` of
 `D(Y_étale, Λ)` over a Noetherian scheme, if `H^q(T.obj₂)`, `H^{q+1}(T.obj₁)` and
 `H^{q+1}(T.obj₂)` are constructible, so is `H^q(T.obj₃)`: in the exact sequence
@@ -276,7 +276,7 @@ open DerivedCategory Pretriangulated in
 subsheaf of a constructible sheaf, hence constructible (Tag 09BH (3)), and constructible
 sheaves form a weak Serre subcategory. -/
 theorem isConstructibleEtaleModule_homology_obj₃_of_distinguished {Y : Scheme.{u}}
-    [IsNoetherian Y] (T : Triangle (DerivedCategory (EtaleModules.{u, u + 1} Λ Y)))
+    [AlgebraicGeometry.IsNoetherian Y] (T : Triangle (DerivedCategory (EtaleModules.{u, u + 1} Λ Y)))
     (hT : T ∈ distTriang _) (q : ℤ)
     (h₂ : IsConstructibleEtaleModule Λ ((homologyFunctor _ q).obj T.obj₂))
     (h₁' : IsConstructibleEtaleModule Λ ((homologyFunctor _ (q + 1)).obj T.obj₁))
@@ -330,12 +330,12 @@ theorem isConstructibleEtaleModule_etaleModuleExtensionByZero_of_etale
       (isConstructibleEtaleModule_etaleModuleExtensionByZero Λ ι G hG))
 
 /-- On a Noetherian scheme a quotient of a constructible sheaf is constructible. -/
-instance isClosedUnderQuotients_isConstructibleEtaleModule {X : Scheme.{u}} [IsNoetherian X] :
+instance isClosedUnderQuotients_isConstructibleEtaleModule {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] :
     (IsConstructibleEtaleModule.{u, u + 1} Λ (X := X)).IsClosedUnderQuotients :=
   ⟨fun f _ hX ↦ isConstructibleEtaleModule_of_epi Λ f hX⟩
 
 /-- On a Noetherian scheme a finite coproduct of constructible sheaves is constructible. -/
-theorem isConstructibleEtaleModule_sigma {X : Scheme.{u}} [IsNoetherian X] {m : ℕ}
+theorem isConstructibleEtaleModule_sigma {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {m : ℕ}
     (G : Fin m → EtaleModules.{u, u + 1} Λ X) (hG : ∀ i, IsConstructibleEtaleModule Λ (G i)) :
     IsConstructibleEtaleModule Λ (∐ G) :=
   (IsConstructibleEtaleModule Λ).prop_of_iso (biproduct.isoCoproduct G)
@@ -379,8 +379,8 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_sigma_extensionB
                 ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod ℓ))).obj
                   (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ))))))))
     (M : ModuleCat.{u + 1} Λ) [Module.Finite Λ M] {n : ℕ} (hn0 : 0 < n)
-    (hM : ∀ m : M, n • m = 0) {X Y : Scheme.{u}} [IsNoetherian Y] (f : X ⟶ Y) [IsSeparated f]
-    [QuasiCompact f] [SmoothOfRelativeDimension 1 f] (J : CompactificationOf (Over.mk f))
+    (hM : ∀ m : M, n • m = 0) {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsSeparated f]
+    [QuasiCompact f] [SmoothOfRelativeDimension 1 f] (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     {m : ℕ} (W : Fin m → Scheme.{u}) (e : ∀ i, W i ⟶ X) [∀ i, Etale (e i)]
     [∀ i, IsAffine (W i)] :
     IsConstructibleEtaleComplex Λ ((derivedLowerShriekUnbounded.{u, u + 1} f J Λ).obj
@@ -404,7 +404,7 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_sigma_extensionB
 sheaves on `X_étale` with `Y` Noetherian, if `R^q f_! 𝒢`, `R^{q+1} f_! 𝒦` and `R^{q+1} f_! 𝒢` are
 constructible, so is `R^q f_! ℱ`. -/
 theorem isConstructibleEtaleModule_homology_derivedLowerShriekUnbounded_of_shortExact
-    {X Y : Scheme.{u}} [IsNoetherian Y] {f : X ⟶ Y} (J : CompactificationOf (Over.mk f))
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] {f : X ⟶ Y} (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     {T : ShortComplex (EtaleModules.{u, u + 1} Λ X)} (hT : T.ShortExact) (q : ℤ)
     (h₂ : IsConstructibleEtaleModule Λ ((DerivedCategory.homologyFunctor _ q).obj
       ((derivedLowerShriekUnbounded.{u, u + 1} f J Λ).obj
@@ -470,15 +470,15 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_smoothOfRelat
         ∀ F : Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1},
           Stacks.Torsion.torsionSheafProperty S.smallEtaleTopology F → ∀ q : ℕ, 2 * N < q →
             IsZero (((etaleAbelianDirectImage.{u, u + 1} p).rightDerived q).obj F))
-    {X Y : Scheme.{u}} [IsNoetherian Y] (f : X ⟶ Y) [IsSeparated f] [QuasiCompact f]
-    [SmoothOfRelativeDimension 1 f] (J : CompactificationOf (Over.mk f))
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsSeparated f] [QuasiCompact f]
+    [SmoothOfRelativeDimension 1 f] (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (F : EtaleModules.{u, u + 1} Λ X) (hF : IsConstructibleEtaleModule Λ F)
     (hFt : IsTorsionEtaleModule Λ X F) :
     IsConstructibleEtaleComplex Λ ((derivedLowerShriekUnbounded.{u, u + 1} f J Λ).obj
       ((DerivedCategory.singleFunctor (EtaleModules.{u, u + 1} Λ X) 0).obj F)) := by
   classical
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
   obtain ⟨n, hn0, -, hn⟩ := exists_nsmul_id_eq_zero_of_isConstructibleEtaleModule Λ 1 F hF
     ((isTorsionPrimeToEtaleModule_one_iff Λ X F).2 hFt)
   obtain ⟨N, hNall⟩ := exists_bound_derivedLowerShriekUnbounded.{u, u + 1} Λ h095U J

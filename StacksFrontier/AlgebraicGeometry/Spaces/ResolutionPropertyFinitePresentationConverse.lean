@@ -33,6 +33,7 @@ free `𝒪_X`-module.  Then `X` has the resolution property.
 * [Stacks Project, Tag 01PN](https://stacks.math.columbia.edu/tag/01PN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePushforward
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -42,14 +43,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] pointTopology
 
@@ -100,9 +102,9 @@ finitely many quasi-coherent `𝒬_l`, epimorphisms `ρ_l : 𝒬_l ⟶ ℐ^{n_l+
 epimorphic over `U = Y ∖ V(ℐ)`. -/
 theorem exists_idealPowModule_extensions_eq_zero_of_restrict (G : Modules.{u, u} B S hS D.Y.obj
     D.Y.property)
-    (hGq : G.IsQuasicoherentOnSite) (hGft : SheafOfModules.IsFiniteTypeOnSite G) :
+    (hGq : (SheafOfModules.IsQuasicoherentOnSite G)) (hGft : SheafOfModules.IsFiniteTypeOnSite G) :
     ∃ (r : ℕ) (Q : Fin r → Modules.{u, u} B S hS D.Y.obj D.Y.property)
-      (_ : ∀ l, (Q l).IsQuasicoherentOnSite) (n a : Fin r → ℕ)
+      (_ : ∀ l, (SheafOfModules.IsQuasicoherentOnSite (Q l))) (n a : Fin r → ℕ)
       (ρ : ∀ l, Q l ⟶ idealSheafPowModule B S hS D.Y D.I (n l + 1)) (_ : ∀ l, Epi (ρ l))
       (_ : ∀ l (W : (smallEtaleRingedSite B S hS D.Y.obj D.Y.property).Cᵒᵖ)
         (c : (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -117,7 +119,7 @@ theorem exists_idealPowModule_extensions_eq_zero_of_restrict (G : Modules.{u, u}
           (idealPowModuleι D.I (a l + 1) (Q l) ≫ q l) ≫ d = 0) → d = 0 := by
   obtain ⟨e, -⟩ := exists_iso_idealComplement_comp_eq B S hS hZ X hqc hqs D
   have hι := isEtale_idealComplementι B S hS D.Y D.I
-  have hGUq : ((restrictToIdealComplement B S hS D.Y D.I).obj G).IsQuasicoherentOnSite :=
+  have hGUq : (SheafOfModules.IsQuasicoherentOnSite ((restrictToIdealComplement B S hS D.Y D.I).obj G)) :=
     isQuasicoherentOnSite_etaleModulePullback B S hS _ hι G hGq
   have hGUft : SheafOfModules.IsFiniteTypeOnSite
       ((restrictToIdealComplement B S hS D.Y D.I).obj G) :=
@@ -134,7 +136,7 @@ theorem exists_idealPowModule_extensions_eq_zero_of_restrict (G : Modules.{u, u}
 /-- A finite direct sum of quasi-coherent modules on an algebraic space is quasi-coherent. -/
 theorem isQuasicoherentOnSite_biproduct {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {hF : IsAlgebraicSpace B S hS F} {r : ℕ} (N : Fin r → Modules.{u, u} B S hS F hF)
-    [HasBiproduct N] (hN : ∀ l, (N l).IsQuasicoherentOnSite) :
+    [HasBiproduct N] (hN : ∀ l, (SheafOfModules.IsQuasicoherentOnSite (N l))) :
     SheafOfModules.IsQuasicoherentOnSite.{u + 1, u, u, u} (⨁ N) := by
   have h1 : HasColimitsOfShape (Discrete (Fin r)) (Modules.{u, u} B S hS F hF) :=
     @HasFiniteCoproducts.out _ _ (@hasFiniteCoproducts_of_hasFiniteBiproducts _ _ _ inferInstance) r
@@ -147,8 +149,8 @@ theorem isQuasicoherentOnSite_biproduct {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
 hypotheses, `AlgebraicGeometry.Space.exists_smul_eq_zero_of_isZero_restrictToIdealComplement`). -/
 theorem exists_smul_cokernel_eq_zero_of_restrict {r : ℕ}
     (N : Fin r → Modules.{u, u} B S hS D.Y.obj D.Y.property) [HasBiproduct N]
-    (hN : ∀ l, (N l).IsQuasicoherentOnSite) (G : Modules.{u, u} B S hS D.Y.obj D.Y.property)
-    (hGq : G.IsQuasicoherentOnSite)
+    (hN : ∀ l, (SheafOfModules.IsQuasicoherentOnSite (N l))) (G : Modules.{u, u} B S hS D.Y.obj D.Y.property)
+    (hGq : (SheafOfModules.IsQuasicoherentOnSite G))
     (hGft : SheafOfModules.IsFiniteTypeOnSite G) (lam : ∀ l, N l ⟶ G)
     (hgen : ∀ ⦃Z : Modules.{u, u} B S hS (idealComplement B S hS D.Y D.I).obj
         (idealComplement B S hS D.Y D.I).property⦄
@@ -173,7 +175,7 @@ theorem exists_smul_cokernel_eq_zero_of_restrict {r : ℕ}
     IsZero.of_iso (isZero_cokernel_of_epi _)
       (PreservesCokernel.iso (restrictToIdealComplement B S hS D.Y D.I) _)
   have := isClosedUnderCokernels_quasicoherentSheaves B S hS D.Y.obj D.Y.property
-  have hCq : (cokernel (biproduct.desc lam)).IsQuasicoherentOnSite :=
+  have hCq : (SheafOfModules.IsQuasicoherentOnSite (cokernel (biproduct.desc lam))) :=
     ObjectProperty.prop_cokernel _ _ (isQuasicoherentOnSite_biproduct B S hS N hN) hGq
   have hCft : SheafOfModules.IsFiniteTypeOnSite (cokernel (biproduct.desc lam)) :=
     Stacks.SheafOfModules.isFiniteTypeOnSite_of_epi (cokernel.π _) hGft
@@ -207,14 +209,14 @@ theorem epi_of_epi_etaleModulePullback_chartHom_map {M N : Modules.{u, u} B S hS
 `⨁ λ_l : ⨁ 𝒩_l ⟶ 𝒢'` is killed by `ℐ^m` and the trace through `θ : 𝒢' ⟶ π^!ℱ`, cut down by the
 split section `ε` (which lies in `(π_*ℐ^m)|_V`), is surjective over `V`. -/
 theorem epi_etaleModulePullback_map_biproduct_comp_trace
-    (hfp : (pushforwardStructureModule B S hS
-      (D.piHom B S hS hZ X hqc hqs)).IsFinitePresentationOnSite)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hFq : F.IsQuasicoherentOnSite)
-    {G' : Modules.{u, u} B S hS D.Y.obj D.Y.property} (hG'q : G'.IsQuasicoherentOnSite)
+    (hfp : (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureModule B S hS
+      (D.piHom B S hS hZ X hqc hqs))))
+    (F : Modules.{u, u} B S hS X.obj X.property) (hFq : (SheafOfModules.IsQuasicoherentOnSite F))
+    {G' : Modules.{u, u} B S hS D.Y.obj D.Y.property} (hG'q : (SheafOfModules.IsQuasicoherentOnSite G'))
     (θ : G' ⟶ (affinePushforwardRightAdjoint B S hS (D.piHom B S hS hZ X hqc hqs)).obj F)
     {r : ℕ} (N : Fin r → Modules.{u, u} B S hS D.Y.obj D.Y.property) [HasBiproduct N]
     [HasBiproduct fun l => (modulePushforward B S hS (D.piHom B S hS hZ X hqc hqs)).obj (N l)]
-    (hN : ∀ l, (N l).IsQuasicoherentOnSite) (lam : ∀ l, N l ⟶ G') (m : ℕ)
+    (hN : ∀ l, (SheafOfModules.IsQuasicoherentOnSite (N l))) (lam : ∀ l, N l ⟶ G') (m : ℕ)
     (hK : ∀ (W : (smallEtaleRingedSite B S hS D.Y.obj D.Y.property).Cᵒᵖ)
       (c : (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS D.Y.obj D.Y.property).O).obj.obj W),
@@ -273,8 +275,8 @@ theorem epi_etaleModulePullback_map_biproduct_comp_trace
   have := isClosedUnderKernels_quasicoherentSheaves_schemeUniverse B S hS D.Y.obj D.Y.property
   have := isClosedUnderCokernels_quasicoherentSheaves B S hS D.Y.obj D.Y.property
   have hA := isQuasicoherentOnSite_biproduct B S hS N hN
-  have hQ : (cokernel Ψ).IsQuasicoherentOnSite := ObjectProperty.prop_cokernel _ _ hA hG'q
-  have hKer : (kernel (cokernel.π Ψ)).IsQuasicoherentOnSite :=
+  have hQ : (SheafOfModules.IsQuasicoherentOnSite (cokernel Ψ)) := ObjectProperty.prop_cokernel _ _ hA hG'q
+  have hKer : (SheafOfModules.IsQuasicoherentOnSite (kernel (cokernel.π Ψ))) :=
     ObjectProperty.prop_kernel _ _ hG'q hQ
   have hcokX : ∀ ⦃T : Modules.{u, u} B S hS X.obj X.property⦄
       (d : (modulePushforward B S hS π).obj G' ⟶ T),
@@ -301,7 +303,7 @@ theorem exists_isFiniteLocallyFreeOnSite_epi_modulePushforward_idealPowModule
     (E : Modules.{u, u} B S hS X.obj X.property) (hE : SheafOfModules.IsFiniteLocallyFreeOnSite E)
     (f : E ⟶ ResolutionPropertyDescentSituation.idealDirectImage B S hS hZ D) (hf : Epi f)
     (n a : ℕ)
-    {Q : Modules.{u, u} B S hS D.Y.obj D.Y.property} (hQ : Q.IsQuasicoherentOnSite)
+    {Q : Modules.{u, u} B S hS D.Y.obj D.Y.property} (hQ : (SheafOfModules.IsQuasicoherentOnSite Q))
     (ρ : Q ⟶ idealSheafPowModule B S hS D.Y D.I (n + 1)) [Epi ρ]
     (hkill : ∀ (W : (smallEtaleRingedSite B S hS D.Y.obj D.Y.property).Cᵒᵖ)
       (c : (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -326,13 +328,13 @@ hypotheses.**  In the situation of Stacks 0GUY, if `π_*𝒪_Y` is of finite pre
 property. Here `π_*𝒪_Y` is `pushforwardStructureModule B S hS D.πHom` and `π_*ℐ` is
 `AlgebraicGeometry.Space.ResolutionPropertyDescentSituation.idealDirectImage`. -/
 theorem hasResolutionProperty_of_epi_idealDirectImage_of_isFinitePresentationOnSite
-    (hfp : (pushforwardStructureModule B S hS D.πHom).IsFinitePresentationOnSite)
+    (hfp : (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureModule B S hS D.πHom)))
     (E : Modules.{u, u} B S hS X.obj X.property) (hE : SheafOfModules.IsFiniteLocallyFreeOnSite E)
     (f : E ⟶ D.idealDirectImage B S hS hZ) (hf : Epi f) :
     HasResolutionProperty.{u, u} B S hS X.obj X.property := by
   refine (hasResolutionProperty_iff B S hS X.obj X.property).2 fun M hMft => ?_
   let π := D.piHom B S hS hZ X hqc hqs
-  have hfp' : (pushforwardStructureModule B S hS π).IsFinitePresentationOnSite := hfp
+  have hfp' : (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureModule B S hS π)) := hfp
   obtain ⟨ε, pr, hε, hεK⟩ :=
     exists_chart_split_section_factorsThrough_idealSheafPow B S hS hZ X hqc hqs D
   obtain ⟨M', hM'q, hM'ft, θ, hepi⟩ := exists_finiteType_modulePullback_epi_traceAction
@@ -343,7 +345,7 @@ theorem hasResolutionProperty_of_epi_idealDirectImage_of_isFinitePresentationOnS
     exists_idealPowModule_extensions_eq_zero_of_restrict B S hS hZ X hqc hqs D _ hG'q hG'ft
   let N : Fin r → Modules.{u, u} B S hS D.Y.obj D.Y.property := fun l => idealPowModule D.I (a l
       + 1) (Q l)
-  have hN : ∀ l, (N l).IsQuasicoherentOnSite := fun l =>
+  have hN : ∀ l, (SheafOfModules.IsQuasicoherentOnSite (N l)) := fun l =>
     isQuasicoherentOnSite_idealPowSubmodule B S hS _ _ D.I (Q l) (hQ l)
       D.isFiniteTypeQuasicoherent_I.1 (a l + 1)
   have hB : HasBiproduct N := HasBiproduct.of_hasProduct _
@@ -367,3 +369,4 @@ theorem hasResolutionProperty_of_epi_idealDirectImage_of_isFinitePresentationOnS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,14 +34,16 @@ whose four clauses are **Stacks 0771** (2), **Stacks 0771** (3), **Stacks 06WL**
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0771, part (4)(b), in the étale topology.** Let `f : 𝒳 ⟶ 𝒴` be a quasi-compact and
 quasi-separated 1-morphism of algebraic stacks and `F` an object of `LQCoh^fbc(𝒪_𝒳)`, a module on
@@ -92,3 +94,4 @@ theorem hasSheafFlatBaseChangeProperty_stackModuleHigherDirectImage
   (lqcohSheafFbcModuleRule_stackModuleHigherDirectImage B E h S hS f hqc hqs F hF i).2
 
 end AlgebraicGeometry.Stack
+end Stacks

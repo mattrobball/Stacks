@@ -52,26 +52,28 @@ Standard model: uses `AlgebraicGeometry.compactSupportDualityEquiv` ([Stacks, Ta
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Duality
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Duality
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {U : Scheme.{u}} (p : U ⟶ Spec (CommRingCat.of k))
-  [IsSeparated p] [LocallyOfFiniteType p] [QuasiCompact p]
+variable {k : Type u} [Field k] {U : AlgebraicGeometry.Scheme.{u}} (p : U ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
+  [AlgebraicGeometry.IsSeparated p] [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p]
 
 /-- An open of a scheme separated of finite type over a field is separated over the field. -/
-instance isSeparated_opens_ι_comp (V : U.Opens) : IsSeparated (V.ι ≫ p) := inferInstance
+instance isSeparated_opens_ι_comp (V : U.Opens) : AlgebraicGeometry.IsSeparated (V.ι ≫ p) := inferInstance
 
 /-- An open of a scheme separated of finite type over a field is of finite type over the field. -/
-instance locallyOfFiniteType_opens_ι_comp (V : U.Opens) : LocallyOfFiniteType (V.ι ≫ p) :=
+instance locallyOfFiniteType_opens_ι_comp (V : U.Opens) : AlgebraicGeometry.LocallyOfFiniteType (V.ι ≫ p) :=
   inferInstance
 
 /-- An open of a scheme of finite type over a field is quasi-compact over the field. -/
-instance quasiCompact_opens_ι_comp (V : U.Opens) : QuasiCompact (V.ι ≫ p) := by
+instance quasiCompact_opens_ι_comp (V : U.Opens) : AlgebraicGeometry.QuasiCompact (V.ι ≫ p) := by
   have := isNoetherian_of_locallyOfFiniteType p
   infer_instance
 
@@ -85,14 +87,14 @@ def restrictShiftIso (K : BoundedCoherentDerived U) (i : ℤ) :
     (restrictBoundedCoherentLift V.ι).obj (K⟦i⟧) ≅ ((restrictBoundedCoherentLift V.ι).obj K)⟦i⟧ :=
   have := isNoetherian_of_locallyOfFiniteType p
   ObjectProperty.isoMk _
-    ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.mapIso
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.mapIso
         (((boundedCoherentDerived U).ι.commShiftIso i).app K) ≪≫
-      ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.commShiftIso i).app K.obj ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.commShiftIso i).app K.obj ≪≫
       (((boundedCoherentDerived V.toScheme).ι.commShiftIso i).app
         ((restrictBoundedCoherentLift V.ι).obj K)).symm)
 
 /-- `H^i(T, K) = Hom(𝒪_T, K[i])`, `k`-linearly. -/
-def cohomologyUnitHomLinearEquiv {T : Scheme.{u}} (q : T ⟶ Spec (CommRingCat.of k))
+def cohomologyUnitHomLinearEquiv {T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
     (K : BoundedCoherentDerived T) (i : ℤ) :
     letI : Linear k T.Modules := modulesLinear k (Over.mk q)
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) i).obj
@@ -115,7 +117,7 @@ def unitHomRestrict (K : BoundedCoherentDerived U) (i : ℤ) :
   let : Linear k V.toScheme.Modules := modulesLinear k (Over.mk (V.ι ≫ p))
   have := mapDerivedCategory_restrictFunctor_linear p (V.ι ≫ p) V.ι rfl
   { toFun := fun a => Stacks.SheafOfModules.derivedUnitRestrictHom V ≫
-      (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map a ≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map a ≫
       (restrictShiftIso p V K i).hom.hom
     map_add' := fun a b => by
       rw [Functor.map_add, Preadditive.add_comp, Preadditive.comp_add]
@@ -152,20 +154,20 @@ abbrev compactificationOpen : CompactificationOf (Over.mk (V.ι ≫ p)) :=
 
 /-- Restricting from `X` to `U` and then to `V` is restricting from `X` to `V`, on `D(𝒪)`. -/
 def compactificationOpenRestrictIso :
-    (Scheme.Modules.restrictFunctor c.immersion).mapDerivedCategory ⋙
-        (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory ≅
-      (Scheme.Modules.restrictFunctor (V.ι ≫ c.immersion)).mapDerivedCategory :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor c.immersion).mapDerivedCategory ⋙
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory ≅
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor (V.ι ≫ c.immersion)).mapDerivedCategory :=
   (Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
-      (Scheme.Modules.restrictFunctorComp V.ι c.immersion) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp V.ι c.immersion) ≪≫
     Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso _ _).symm
 
 /-- Restricting from `X` to `U` and then to `V` is restricting from `X` to `V`, on
 `D^b_{Coh}`. -/
 def compactificationOpenRestrictLiftIso :
-    haveI : IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
+    haveI : AlgebraicGeometry.IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
     restrictBoundedCoherentLift c.immersion ⋙ restrictBoundedCoherentLift V.ι ≅
       restrictBoundedCoherentLift (V.ι ≫ c.immersion) :=
-  have : IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
+  have : AlgebraicGeometry.IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
   NatIso.ofComponents
     (fun L => ObjectProperty.isoMk _ ((compactificationOpenRestrictIso p c V).app L.obj))
     (fun ψ => ObjectProperty.hom_ext _
@@ -174,10 +176,10 @@ def compactificationOpenRestrictLiftIso :
 /-- **`ω_{V/k}^• ≅ ω_{U/k}^•|_V`**: both are the restriction of `ω_{X/k}^•`
 (`AlgebraicGeometry.standardUpperShriekDualizingComplexIso`). -/
 def dualizingComplexRestrictIso :
-    (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj
         (standardUpperShriekDualizingComplex p c) ≅
       standardUpperShriekDualizingComplex (V.ι ≫ p) (compactificationOpen p c V) :=
-  (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.mapIso
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.mapIso
       (standardUpperShriekDualizingComplexIso p c) ≪≫
     (compactificationOpenRestrictIso p c V).app (standardRelativeDualizingComplex c.toBase) ≪≫
     (standardUpperShriekDualizingComplexIso (V.ι ≫ p) (compactificationOpen p c V)).symm
@@ -187,13 +189,13 @@ def dualizingComplexRestrictIso :
 def derivedDualRestrictHom (N : DerivedCategory U.Modules) :
     (schemeDerivedDualFunctor (standardUpperShriekDualizingComplex (V.ι ≫ p)
         (compactificationOpen p c V))).obj
-        (op ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj N)) ⟶
-      (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj
+        (op ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj N)) ⟶
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj
         ((schemeDerivedDualFunctor (standardUpperShriekDualizingComplex p c)).obj (op N)) :=
   ((RingedSite.derivedSheafHomBifunctor
       (Stacks.SheafOfModules.ringedSite V.toScheme.sheaf)).flip.map
         (dualizingComplexRestrictIso p c V).inv).app
-      (op ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj N)) ≫
+      (op ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj N)) ≫
     (Stacks.SheafOfModules.restrictDerivedSheafHomIso V N
       (standardUpperShriekDualizingComplex p c)).inv
 
@@ -242,12 +244,12 @@ into a constant pro-object it is restriction from `U` to `V`
 (`CategoryTheory.extensionByZeroHomEquiv_covariance`). -/
 def extensionByZeroCompactificationOpenCovariance :
     haveI := isNoetherian_of_locallyOfFiniteType p
-    haveI : IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
+    haveI : AlgebraicGeometry.IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
     haveI := isNoetherian_of_locallyOfFiniteType c.toBase
     restrictBoundedCoherentLift V.ι ⋙ extensionByZeroOpenImmersion (V.ι ≫ c.immersion) ⟶
       extensionByZeroOpenImmersion c.immersion :=
   have := isNoetherian_of_locallyOfFiniteType p
-  have : IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
+  have : AlgebraicGeometry.IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
   have := isNoetherian_of_locallyOfFiniteType c.toBase
   CategoryTheory.extensionByZeroCovariance (restrictBoundedCoherentLift c.immersion)
     (restrictBoundedCoherentLift (V.ι ≫ c.immersion)) (restrictBoundedCoherentLift V.ι)
@@ -259,7 +261,7 @@ identification `AlgebraicGeometry.openDualShiftRestrictHom` followed by the map 
 [Stacks, Tag 0G4Y]. -/
 def openDualExtensionByZeroMap (K : BoundedCoherentDerived U) (i : ℤ) :
     haveI := isNoetherian_of_locallyOfFiniteType p
-    haveI : IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
+    haveI : AlgebraicGeometry.IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
     haveI := isNoetherian_of_locallyOfFiniteType (V.ι ≫ p)
     haveI := isNoetherian_of_locallyOfFiniteType c.toBase
     (extensionByZeroOpenImmersion (V.ι ≫ c.immersion)).obj
@@ -273,7 +275,7 @@ def openDualExtensionByZeroMap (K : BoundedCoherentDerived U) (i : ℤ) :
   have := isNoetherian_of_locallyOfFiniteType p
   have := isNoetherian_of_locallyOfFiniteType (V.ι ≫ p)
   have := isNoetherian_of_locallyOfFiniteType c.toBase
-  have : IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
+  have : AlgebraicGeometry.IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
   (extensionByZeroOpenImmersion (V.ι ≫ c.immersion)).map (openDualShiftRestrictHom p c V K i) ≫
     (extensionByZeroCompactificationOpenCovariance p c V).app _
 
@@ -296,13 +298,13 @@ def compactSupportOpenDualMap (K : BoundedCoherentDerived U) (i : ℤ) :
   have := isNoetherian_of_locallyOfFiniteType p
   have := isNoetherian_of_locallyOfFiniteType (V.ι ≫ p)
   have := isNoetherian_of_locallyOfFiniteType c.toBase
-  fun y => y ≫ (ProSeq.map (properPushforwardBoundedCoherent c.toBase)).map
+  fun y => y ≫ (CategoryTheory.ProSeq.map (properPushforwardBoundedCoherent c.toBase)).map
     (openDualExtensionByZeroMap p c V K i)
 
 attribute [local instance] linearModulesCompactification linearModulesSource
   linearModulesSpecField
 
-omit [IsSeparated p] [LocallyOfFiniteType p] [QuasiCompact p] in
+omit [AlgebraicGeometry.IsSeparated p] [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p] in
 /-- **Duality on the compactification, across `V ⊆ U ⊆ X`.** A morphism
 `g : Rj'_! L' ⟶ Rj_! L` of pro-objects of `D^b_{Coh}(𝒪_X)` and a linear map `φ : W ⟶ W'`
 compatible with the identifications of `W`, `W'` with the points of `Rj_! L`, `Rj'_! L'` at
@@ -322,16 +324,16 @@ theorem compactSupportDualityOfPoints_compactificationOpen {W W' : Type*} [AddCo
     (l : Module.Dual k W') :
     compactSupportDualityOfPoints c L i ρ (l ∘ₗ φ) =
       compactSupportDualityOfPoints (compactificationOpen p c V) L' i ρ' l ≫
-        (ProSeq.map (properPushforwardBoundedCoherent c.toBase)).map g :=
-  ProSeq.proDualityLinearEquiv_naturality (properPushforwardBoundedCoherent c.toBase)
+        (CategoryTheory.ProSeq.map (properPushforwardBoundedCoherent c.toBase)).map g :=
+  CategoryTheory.ProSeq.proDualityLinearEquiv_naturality (properPushforwardBoundedCoherent c.toBase)
     (structureSheafPushforwardHomLinearEquiv c)
     (fun g a => structureSheafPushforwardHomLinearEquiv_comp c g a) (compactificationTrace c)
-    (extensionByZeroIso _ (DeligneSystem.values (compactificationOpen p c V).immersion).toAssignment
+    (CategoryTheory.extensionByZeroIso _ (DeligneSystem.values (compactificationOpen p c V).immersion).toAssignment
       (L'⟦i⟧)) ρ'.toEquiv
     (pointsColimitMap (compactificationOpen p c V) L' i ρ')
     (pointsColimitMap_spec (compactificationOpen p c V) L' i ρ')
     (fun _ => bijective_compPairing_compactificationTrace c _)
-    (extensionByZeroIso _ (DeligneSystem.values c.immersion).toAssignment (L⟦i⟧)) ρ.toEquiv
+    (CategoryTheory.extensionByZeroIso _ (DeligneSystem.values c.immersion).toAssignment (L⟦i⟧)) ρ.toEquiv
     (pointsColimitMap c L i ρ) (pointsColimitMap_spec c L i ρ)
     (fun _ => bijective_compPairing_compactificationTrace c _) g φ hg l
 
@@ -347,11 +349,11 @@ theorem comp_inv_comp_eq_of_squares {C : Type*} [Category C] {P₁ P₂ Q₁ Q�
 /-- `R𝓗om(N|_V, ω_V^•) ⟶ R𝓗om(N, ω_U^•)|_V` is natural in `N`. -/
 theorem derivedDualRestrictHom_naturality {A B : DerivedCategory U.Modules} (f : A ⟶ B) :
     derivedDualRestrictHom p c V B ≫
-        (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map
           ((schemeDerivedDualFunctor (standardUpperShriekDualizingComplex p c)).map f.op) =
       (schemeDerivedDualFunctor (standardUpperShriekDualizingComplex (V.ι ≫ p)
           (compactificationOpen p c V))).map
-          ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map f).op ≫
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map f).op ≫
         derivedDualRestrictHom p c V A := by
   let := Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits
     (R := U.ringCatSheaf) V
@@ -361,7 +363,7 @@ theorem derivedDualRestrictHom_naturality {A B : DerivedCategory U.Modules} (f :
     (((RingedSite.derivedSheafHomBifunctor
       (Stacks.SheafOfModules.ringedSite V.toScheme.sheaf)).flip.map
         (dualizingComplexRestrictIso p c V).inv).naturality
-      ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map f).op).symm
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map f).op).symm
     (Stacks.SheafOfModules.derivedSheafHomSchemeRestrictionIso_natural_left V
       (standardUpperShriekDualizingComplex p c) f)
 
@@ -374,7 +376,7 @@ theorem comp_inv_app_hom_app {C D : Type*} [Category C] [Category D] {F G : C �
 /-- `ω_V^• ≅ ω_U^•|_V` against the identifications of both with restrictions of `ω_X^•`. -/
 theorem dualizingComplexRestrictIso_inv_comp :
     (dualizingComplexRestrictIso p c V).inv ≫
-        (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map
           (standardUpperShriekDualizingComplexIso p c).hom ≫
         (compactificationOpenRestrictIso p c V).hom.app
           (standardRelativeDualizingComplex c.toBase) =
@@ -382,7 +384,7 @@ theorem dualizingComplexRestrictIso_inv_comp :
   change (((standardUpperShriekDualizingComplexIso (V.ι ≫ p) (compactificationOpen p c V)).hom ≫
       ((compactificationOpenRestrictIso p c V).app
         (standardRelativeDualizingComplex c.toBase)).inv) ≫
-      (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map
         (standardUpperShriekDualizingComplexIso p c).inv) ≫ _ = _
   simp only [Category.assoc, ← Functor.map_comp_assoc, Iso.inv_hom_id,
     CategoryTheory.Functor.map_id, Category.id_comp, Iso.app_inv]
@@ -403,10 +405,10 @@ theorem derivedDualRestrictHom_structureSheaf_chase {C : Type*} [Category C]
 /-- **`D_V(𝒪_U|_V) ⟶ (D_U 𝒪_U)|_V` against `D 𝒪 ≅ ω^•`.** -/
 theorem derivedDualRestrictHom_structureSheaf :
     derivedDualRestrictHom p c V (derivedUnitObject U) ≫
-        (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map
           (Stacks.SheafOfModules.schemeStructureSheafHomIso U
             (standardUpperShriekDualizingComplex p c)).hom ≫
-        (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map
           (standardUpperShriekDualizingComplexIso p c).hom ≫
         (compactificationOpenRestrictIso p c V).hom.app
           (standardRelativeDualizingComplex c.toBase) =
@@ -459,7 +461,7 @@ def unitRestrictHom :
 /-- `D_V(𝒪_U|_V) ⟶ (D_U 𝒪_U)|_V` against `D 𝒪 ≅ ω^•`, on `D^b_{Coh}`. -/
 theorem openDualRestrictHom_structureSheaf :
     haveI := isNoetherian_of_locallyOfFiniteType p
-    haveI : IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
+    haveI : AlgebraicGeometry.IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
     haveI := isNoetherian_of_locallyOfFiniteType (V.ι ≫ p)
     haveI := isNoetherian_of_locallyOfFiniteType c.toBase
     openDualRestrictHom p c V (structureSheafBoundedCoherent U) ≫
@@ -481,7 +483,7 @@ theorem openDualRestrictHom_structureSheaf :
           (standardUpperShriekDualizingComplexIso (V.ι ≫ p)
             (compactificationOpen p c V)).symm).hom := by
   have := isNoetherian_of_locallyOfFiniteType p
-  have : IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
+  have : AlgebraicGeometry.IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
   have := isNoetherian_of_locallyOfFiniteType (V.ι ≫ p)
   have := isNoetherian_of_locallyOfFiniteType c.toBase
   refine ObjectProperty.hom_ext _ ?_
@@ -490,10 +492,10 @@ theorem openDualRestrictHom_structureSheaf :
         (isDualizingComplex_standardUpperShriekDualizingComplex p c)
         ((restrictBoundedCoherentLift c.immersion).obj (compactificationDualizingObj c))
         (standardUpperShriekDualizingComplexIso p c).symm).hom).hom =
-      (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map
           (Stacks.SheafOfModules.schemeStructureSheafHomIso U
             (standardUpperShriekDualizingComplex p c)).hom ≫
-        (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map
           (standardUpperShriekDualizingComplexIso p c).hom :=
     Functor.map_comp _ _ _
   rw [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.comp_hom,
@@ -518,7 +520,7 @@ theorem openDualityLinearEquiv_restrict (K : BoundedCoherentDerived U) (i : ℤ)
     (x : (DerivedCategory.homologyFunctor (ModuleCat.{u} k) i).obj
       ((derivedGlobalSectionsOver p).obj K.obj)) :
     haveI := isNoetherian_of_locallyOfFiniteType p
-    haveI : IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
+    haveI : AlgebraicGeometry.IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
     haveI := isNoetherian_of_locallyOfFiniteType (V.ι ≫ p)
     haveI := isNoetherian_of_locallyOfFiniteType c.toBase
     openDualShiftRestrictHom p c V K i ≫
@@ -537,7 +539,7 @@ theorem openDualityLinearEquiv_restrict (K : BoundedCoherentDerived U) (i : ℤ)
         (standardUpperShriekDualizingComplexIso (V.ι ≫ p) (compactificationOpen p c V)).symm
         ((restrictBoundedCoherentLift V.ι).obj K) i (cohomologyRestrict p V K i x) := by
   have := isNoetherian_of_locallyOfFiniteType p
-  have : IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
+  have : AlgebraicGeometry.IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
   have := isNoetherian_of_locallyOfFiniteType (V.ι ≫ p)
   have := isNoetherian_of_locallyOfFiniteType c.toBase
   let : Linear k U.Modules := modulesLinear k (Over.mk p)
@@ -550,7 +552,7 @@ theorem openDualityLinearEquiv_restrict (K : BoundedCoherentDerived U) (i : ℤ)
             i).inv.hom
           (cohomologyRestrict p V K i x)) =
       Stacks.SheafOfModules.derivedUnitRestrictHom V ≫
-        (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map a ≫
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map a ≫
         (restrictShiftIso p V K i).hom.hom := by
     change cohomologyUnitHomLinearEquiv (V.ι ≫ p) ((restrictBoundedCoherentLift V.ι).obj K) i
       (cohomologyRestrict p V K i x) = _
@@ -559,7 +561,7 @@ theorem openDualityLinearEquiv_restrict (K : BoundedCoherentDerived U) (i : ℤ)
     rfl
   have hf : (openDualityUnitHomLinearEquiv (V.ι ≫ p) (((restrictBoundedCoherentLift V.ι).obj K)⟦i⟧)
         (Stacks.SheafOfModules.derivedUnitRestrictHom V ≫
-          (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map a ≫
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map a ≫
           (restrictShiftIso p V K i).hom.hom)) =
       unitRestrictHom p V ≫ (restrictBoundedCoherentLift V.ι).map
         (openDualityUnitHomLinearEquiv p (K⟦i⟧) a) ≫ (restrictShiftIso p V K i).hom :=
@@ -602,8 +604,8 @@ theorem compactSupportDualityEquiv_restrict (K : BoundedCoherentDerived U) (i : 
   have := isNoetherian_of_locallyOfFiniteType p
   have := isNoetherian_of_locallyOfFiniteType (V.ι ≫ p)
   have := isNoetherian_of_locallyOfFiniteType c.toBase
-  have : IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
-  have : IsNoetherian (Over.mk (V.ι ≫ p)).left := isNoetherian_of_locallyOfFiniteType (V.ι ≫ p)
+  have : AlgebraicGeometry.IsNoetherian (Over.mk p).left := isNoetherian_of_locallyOfFiniteType p
+  have : AlgebraicGeometry.IsNoetherian (Over.mk (V.ι ≫ p)).left := isNoetherian_of_locallyOfFiniteType (V.ι ≫ p)
   intro l
   exact compactSupportDualityOfPoints_compactificationOpen p c V
     (openDualObj (standardUpperShriekDualizingComplex p c)
@@ -630,3 +632,4 @@ theorem compactSupportDualityEquiv_restrict (K : BoundedCoherentDerived U) (i : 
 end Compactification
 
 end AlgebraicGeometry
+end Stacks

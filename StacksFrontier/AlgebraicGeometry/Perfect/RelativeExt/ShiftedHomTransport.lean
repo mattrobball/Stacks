@@ -33,11 +33,13 @@ under `F₂`.
 * `CategoryTheory.ShiftedHom.transport_comp_map`: it is compatible with connecting maps.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits
 
 namespace CategoryTheory.ShiftedHom
+open scoped _root_.CategoryTheory.ShiftedHom
 
 universe v₀ v₁ v₂ u₀ u₁ u₂
 
@@ -102,7 +104,7 @@ theorem commShiftIso_inv_comp_map_shift {E : Type*} [Category E] [HasShift E ℤ
   simp only [assoc, Iso.inv_hom_id_app]
   rw [F.commShiftIso_add' h, Functor.CommShift.isoAdd'_hom_app, Functor.map_comp, assoc,
     ← Functor.map_comp_assoc F ((shiftFunctorAdd' C 1 n m h).inv.app N₁), Iso.inv_hom_id_app,
-    Functor.map_id, id_comp, ← assoc (F.map (δ⟦n⟧')), Functor.commShiftIso_hom_naturality]
+    CategoryTheory.Functor.map_id, id_comp, ← assoc (F.map (δ⟦n⟧')), Functor.commShiftIso_hom_naturality]
   simp only [assoc, Iso.inv_hom_id_app_assoc, ShiftedHom.map, Functor.map_comp]
   exact (congrArg _ (congrArg _ (comp_id _))).symm
 
@@ -233,3 +235,4 @@ end Equiv
 end CategoryTheory.ShiftedHom
 
 end
+end Stacks

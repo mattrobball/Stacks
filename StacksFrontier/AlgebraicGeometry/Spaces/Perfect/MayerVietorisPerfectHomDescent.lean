@@ -38,6 +38,7 @@ In the namespace `AlgebraicGeometry.Space.DescentSituation`:
 * [Stacks Project, Tag 08GV](https://stacks.math.columbia.edu/tag/08GV)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -47,19 +48,20 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Opposite _root_.CategoryTheory.Pretriangulated.Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
   Stacks.Cohomology.DerivedPullbackOnRingedTopoi
 
 universe u
 
 namespace AlgebraicGeometry.Space.DescentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance high] HasDerivedCategory.standard
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- **The Mayer–Vietoris step of the descent of morphisms of perfect objects** (proof of Stacks
@@ -75,9 +77,9 @@ theorem perfectHomsDescend_restrictTo_of_isElementaryDistinguishedSquare
     (hU : IsAlgebraicSpace B S hS U.toFunctor) (hUqc : IsQuasiCompactSpace B S hS U.toFunctor)
     (hUqs : IsAbsolutelyQuasiSeparated B S hS hZ U.toFunctor)
     (hVqc : IsQuasiCompactSpace B S hS V₀) (hVqs : IsAbsolutelyQuasiSeparated B S hS hZ V₀)
-    (hP : IsAlgebraicSpace B S hS (pullback U.ι f))
-    (hPqc : IsQuasiCompactSpace B S hS (pullback U.ι f))
-    (hPqs : IsAbsolutelyQuasiSeparated B S hS hZ (pullback U.ι f))
+    (hP : IsAlgebraicSpace B S hS (Limits.pullback U.ι f))
+    (hPqc : IsQuasiCompactSpace B S hS (Limits.pullback U.ι f))
+    (hPqs : IsAbsolutelyQuasiSeparated B S hS hZ (Limits.pullback U.ι f))
     (hFFU : (D.restrictTo hU hUqc hUqs (U.ι ≫ w)).PerfectHomsDescend)
     (hFFV : (D.restrictTo hsq.isAlgebraicSpace hVqc hVqs (f ≫ w)).PerfectHomsDescend)
     (hFFP : (D.restrictTo hP hPqc hPqs (pullback.fst U.ι f ≫ U.ι ≫ w)).PerfectHomsDescend) :
@@ -107,7 +109,7 @@ theorem perfectHomsDescend_restrictTo_of_isElementaryDistinguishedSquare
   have hPe := isEtale_edsInterHom B S hS (W := ⟨W₀, hW₀⟩) hW₀sq
   -- the three pieces
   have hGU := D.stageHomSystem_isColimitAt_lowerShriek hW₀ hW₀qc hW₀qs w hU hUqc hUqs U.ι i
-    (edsOpenHom B S hS hWsq) (U.fromPreimage p) (Subfunctor.isPullback_preimage p U).flip hFFU
+    (edsOpenHom B S hS hWsq) (U.fromPreimage p) (CategoryTheory.Subfunctor.isPullback_preimage p U).flip hFFU
     hUe (isEtale_edsOpenHom B S hS hWsq)
   have hGV := D.stageHomSystem_isColimitAt_lowerShriek hW₀ hW₀qc hW₀qs w hsq.isAlgebraicSpace hVqc
     hVqs f i (edsEtaleHom B S hS hWsq) (pullback.fst f p) (IsPullback.of_hasPullback f p).flip hFFV
@@ -150,3 +152,5 @@ theorem perfectHomsDescend_restrictTo_of_isElementaryDistinguishedSquare
     (hGP _ (hpb _) K hK)
 
 end AlgebraicGeometry.Space.DescentSituation
+end
+end Stacks

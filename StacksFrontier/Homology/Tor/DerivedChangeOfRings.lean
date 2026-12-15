@@ -22,6 +22,7 @@ public import StacksFrontier.Homology.Tor.DerivedTensorLargeUniverse
 public import StacksFrontier.Homology.Tor.DerivedTensorUniverse
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 set_option maxRecDepth 4096
@@ -95,12 +96,13 @@ differentials.
 * [The Stacks Project, Tag 06Y5](https://stacks.math.columbia.edu/tag/06Y5)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
   CategoryTheory.LocalizerMorphism CategoryTheory.MonoidalCategory
 open CategoryTheory.LeftDerivedByResolutions
 open scoped TensorProduct ChangeOfRings
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 section Interface
 
@@ -303,7 +305,7 @@ universe v₁ v₂ v₃ u₁ u₂ u₃
 
 section TensorSymmetry
 
-open CategoryTheory.MonoidalCategory HomologicalComplex
+open CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 variable {C : Type*} [Category C] [Preadditive C] [MonoidalCategory C]
   [(curriedTensor C).Additive] [∀ X : C, ((curriedTensor C).obj X).Additive]
@@ -349,7 +351,7 @@ end TensorSymmetry
 
 section KFlatResolutions
 
-open CategoryTheory.MonoidalCategory HomologicalComplex
+open CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 universe u v w
 
@@ -468,7 +470,7 @@ private lemma exists_leftDerivedTensor
 /-- Tensoring on the left with a K-flat complex preserves quasi-isomorphisms. -/
 private lemma quasiIso_tleftCochain_map_of_kFlat
     {R : Type u} [CommRing R] (K : CochainComplex (ModuleCat.{max u v} R) ℤ)
-    (hK : K.KFlat) {P N : CochainComplex (ModuleCat.{max u v} R) ℤ}
+    (hK : (Stacks.CochainComplex.KFlat K)) {P N : CochainComplex (ModuleCat.{max u v} R) ℤ}
     (r : P ⟶ N) [QuasiIso r] : QuasiIso ((TleftCochain K).map r) := by
   have h := CochainComplex.KFlat.kFlat_tright_preserves_quasiIso K hK
     ((HomotopyCategory.quotient _ _).map r)
@@ -486,7 +488,7 @@ private lemma exists_exact_leftDerivedTensor
       letI := cG
       G.IsTriangulated ∧ ∃ α : DerivedCategory.Qh ⋙ G ⟶ Tright N ⋙ DerivedCategory.Qh,
         G.IsLeftDerivedFunctor α (HomotopyCategory.quasiIso _ (.up ℤ)) ∧
-        ∀ K : CochainComplex (ModuleCat.{max u v} R) ℤ, K.KFlat →
+        ∀ K : CochainComplex (ModuleCat.{max u v} R) ℤ, (Stacks.CochainComplex.KFlat K) →
           IsIso (α.app ((HomotopyCategory.quotient _ _).obj K)) := by
   obtain ⟨P, r, hP, _, hr, _⟩ := CochainComplex.KFlat.exists_kFlat_resolution N
   have := hr
@@ -502,8 +504,8 @@ private lemma exists_exact_leftDerivedTensor
   have := htri
   let cG := Functor.commShiftOfLocalization DerivedCategory.Qh W ℤ U G
   have hG : G.IsTriangulated := Functor.isTriangulated_of_precomp_iso e
-  let α := e.hom ≫ whiskerRight (trightMap r) DerivedCategory.Qh
-  have hα : ∀ K : CochainComplex (ModuleCat.{max u v} R) ℤ, K.KFlat →
+  let α := e.hom ≫ Functor.whiskerRight (trightMap r) DerivedCategory.Qh
+  have hα : ∀ K : CochainComplex (ModuleCat.{max u v} R) ℤ, (Stacks.CochainComplex.KFlat K) →
       IsIso (α.app ((HomotopyCategory.quotient _ _).obj K)) := by
     intro K hK
     have ht := quasiIso_tleftCochain_map_of_kFlat K hK r
@@ -529,7 +531,7 @@ private lemma isLeftDerivedFunctor_of_isIso_on_kFlat
     (e : HomotopyCategory.quotient _ _ ⋙ Uh ≅ U)
     (F : DerivedCategory (ModuleCat.{max u v} R) ⥤ H)
     (β : DerivedCategory.Q ⋙ F ⟶ U)
-    (hβ : ∀ K : CochainComplex (ModuleCat.{max u v} R) ℤ, K.KFlat → IsIso (β.app K)) :
+    (hβ : ∀ K : CochainComplex (ModuleCat.{max u v} R) ℤ, (Stacks.CochainComplex.KFlat K) → IsIso (β.app K)) :
     F.IsLeftDerivedFunctor β (HomologicalComplex.quasiIso _ (.up ℤ)) := by
   let Q := HomotopyCategory.quotient (ModuleCat.{max u v} R) (.up ℤ)
   let q := DerivedCategory.quotientCompQhIso (ModuleCat.{max u v} R)
@@ -537,9 +539,9 @@ private lemma isLeftDerivedFunctor_of_isIso_on_kFlat
   have : T.Full := inferInstanceAs
     (((whiskeringLeft _ _ H).obj (CategoryTheory.Quotient.functor (homotopic _ _))).Full)
   let α₀ : Q ⋙ (DerivedCategory.Qh ⋙ F) ⟶ Q ⋙ Uh :=
-    whiskerRight q.hom F ≫ β ≫ e.inv
+    Functor.whiskerRight q.hom F ≫ β ≫ e.inv
   let α : DerivedCategory.Qh ⋙ F ⟶ Uh := T.preimage α₀
-  have hα₀ : whiskerLeft Q α = α₀ := T.map_preimage α₀
+  have hα₀ : Functor.whiskerLeft Q α = α₀ := T.map_preimage α₀
   have hα : ∀ X : HomotopyCategory (ModuleCat.{max u v} R) (.up ℤ),
       CochainComplex.KFlat X.as → IsIso (α.app X) := by
     intro X hX
@@ -565,10 +567,10 @@ private lemma isLeftDerivedFunctor_of_isIso_on_kFlat
     (HomotopyCategory.quasiIso (ModuleCat.{max u v} R) (.up ℤ))
   have hk := CochainComplex.DerivedExtensionScalars.isRightKanExtension_precomp_of_fullyFaithful
     Q DerivedCategory.Qh Uh F α
-  have hke : F.IsRightKanExtension (whiskerRight q.hom F ≫ β) := by
+  have hke : F.IsRightKanExtension (Functor.whiskerRight q.hom F ≫ β) := by
     apply (Functor.isRightKanExtension_iff_of_iso₂
-      ((Functor.associator Q DerivedCategory.Qh F).hom ≫ whiskerLeft Q α)
-      (whiskerRight q.hom F ≫ β) e (Iso.refl F) ?_).mp hk
+      ((Functor.associator Q DerivedCategory.Qh F).hom ≫ Functor.whiskerLeft Q α)
+      (Functor.whiskerRight q.hom F ≫ β) e (Iso.refl F) ?_).mp hk
     rw [hα₀]
     ext X
     simp [α₀]
@@ -577,7 +579,7 @@ private lemma isLeftDerivedFunctor_of_isIso_on_kFlat
     ((Q ⋙ DerivedCategory.Qh).rightUnitor ≪≫ q) β).2
   have := hke
   apply Functor.isRightKanExtension_of_iso F.leftUnitor.symm
-    (whiskerRight q.hom F ≫ β)
+    (Functor.whiskerRight q.hom F ≫ β)
   ext X
   simp only [comp_obj, Iso.symm_hom, Iso.trans_hom, whiskerRight_comp, Category.assoc,
     NatTrans.comp_app, id_obj, whiskerLeft_app, leftUnitor_inv_app, associator_inv_app,
@@ -612,7 +614,7 @@ end ChangeOfRings
 
 section ProjectionFormula
 
-open CategoryTheory.MonoidalCategory HomologicalComplex
+open CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 open scoped TensorProduct
 
 universe uR uA v
@@ -661,9 +663,9 @@ private lemma isIso_compositeCounit_app
     (E : C₁ ⥤ C₂) (T : C₂ ⥤ C₃) (B : D₁ ⥤ D₂) (G : D₂ ⥤ D₃)
     (αB : L₁ ⋙ B ⟶ E ⋙ L₂) (αG : L₂ ⋙ G ⟶ T ⋙ L₃)
     (K : C₁) [IsIso (αB.app K)] [IsIso (αG.app (E.obj K))] :
-    IsIso (((associator L₁ B G).inv ≫ whiskerRight αB G ≫
-      (associator E L₂ G).hom ≫ whiskerLeft E αG ≫
-      (associator E T L₃).inv).app K) := by
+    IsIso (((Functor.associator L₁ B G).inv ≫ Functor.whiskerRight αB G ≫
+      (Functor.associator E L₂ G).hom ≫ Functor.whiskerLeft E αG ≫
+      (Functor.associator E T L₃).inv).app K) := by
   simp only [NatTrans.comp_app, associator_inv_app, associator_hom_app,
     whiskerRight_app, whiskerLeft_app, Category.id_comp, Category.comp_id]
   infer_instance
@@ -702,8 +704,8 @@ private noncomputable def derivedTensorChangeOfRingsOfKFlatResolution
   let q := HomotopyCategory.quotient (ModuleCat.{max v uR uA} A) (.up ℤ)
   let eG := quotientCompTrightIso.{uA, max v uR} N
   let αG : DerivedCategory.Q ⋙ G ⟶ T ⋙ DerivedCategory.Q :=
-    whiskerRight (DerivedCategory.quotientCompQhIso _).inv G ≫
-      whiskerLeft q αh ≫ eG.hom
+    Functor.whiskerRight (DerivedCategory.quotientCompQhIso _).inv G ≫
+      Functor.whiskerLeft q αh ≫ eG.hom
   have hαG : ∀ K : CochainComplex (ModuleCat.{max v uR uA} A) ℤ,
       CochainComplex.KFlat.{uA, max v uR} K → IsIso (αG.app K) := by
     intro K hK
@@ -717,8 +719,8 @@ private noncomputable def derivedTensorChangeOfRingsOfKFlatResolution
   let cF : F.CommShift ℤ := inferInstance
   have hFtri : F.IsTriangulated := inferInstance
   let αF : DerivedCategory.Q ⋙ F ⟶ (E ⋙ T) ⋙ DerivedCategory.Q :=
-    (Functor.associator _ _ _).inv ≫ whiskerRight αB G ≫ (Functor.associator _ _ _).hom ≫
-      whiskerLeft E αG ≫ (Functor.associator _ _ _).inv
+    (Functor.associator _ _ _).inv ≫ Functor.whiskerRight αB G ≫ (Functor.associator _ _ _).hom ≫
+      Functor.whiskerLeft E αG ≫ (Functor.associator _ _ _).inv
   have hαF : ∀ K : CochainComplex (ModuleCat.{max v uR uA} R) ℤ,
       CochainComplex.KFlat.{uR, max v uA} K → IsIso (αF.app K) := by
     intro K hK
@@ -776,11 +778,11 @@ universe uR uA v wR wA
 
 namespace KFlatDerived
 
-open CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.LocalizerMorphism
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor CategoryTheory.LocalizerMorphism
 
 section
 
-open CategoryTheory.MonoidalCategory HomologicalComplex
+open CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 universe u w
 
@@ -797,7 +799,7 @@ public theorem isLeftDerivedFunctor_of_isIso_on_kFlat
     (e : HomotopyCategory.quotient _ _ ⋙ Uh ≅ U)
     (F : DerivedCategory (ModuleCat.{max u v} R) ⥤ H)
     (β : DerivedCategory.Q ⋙ F ⟶ U)
-    (hβ : ∀ K : CochainComplex (ModuleCat.{max u v} R) ℤ, K.KFlat → IsIso (β.app K)) :
+    (hβ : ∀ K : CochainComplex (ModuleCat.{max u v} R) ℤ, (Stacks.CochainComplex.KFlat K) → IsIso (β.app K)) :
     F.IsLeftDerivedFunctor β (HomologicalComplex.quasiIso _ (.up ℤ)) :=
   CochainComplex.DerivedTensor.isLeftDerivedFunctor_of_isIso_on_kFlat.{u, v} U Uh e F β hβ
 
@@ -814,7 +816,7 @@ public theorem isIso_app_of_kFlat
     (F : DerivedCategory (ModuleCat.{max u v} R) ⥤ H)
     (β : DerivedCategory.Q ⋙ F ⟶ U)
     [F.IsLeftDerivedFunctor β (HomologicalComplex.quasiIso _ (.up ℤ))]
-    (K : CochainComplex (ModuleCat.{max u v} R) ℤ) (hK : K.KFlat) :
+    (K : CochainComplex (ModuleCat.{max u v} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     IsIso (β.app K) := by
   let W := HomotopyCategory.quasiIso (ModuleCat.{max u v} R) (.up ℤ)
   let P : ObjectProperty (HomotopyCategory (ModuleCat.{max u v} R) (.up ℤ)) :=
@@ -824,11 +826,11 @@ public theorem isIso_app_of_kFlat
   let G := Uh.totalLeftDerived DerivedCategory.Qh W
   let α := Uh.totalLeftDerivedCounit DerivedCategory.Qh W
   let β₀ : DerivedCategory.Q ⋙ G ⟶ U :=
-    whiskerRight (DerivedCategory.quotientCompQhIso _).inv G ≫
+    Functor.whiskerRight (DerivedCategory.quotientCompQhIso _).inv G ≫
       (Functor.associator _ _ _).hom ≫
-      whiskerLeft (HomotopyCategory.quotient _ _) α ≫ e.hom
+      Functor.whiskerLeft (HomotopyCategory.quotient _ _) α ≫ e.hom
   have hβ₀ : ∀ K : CochainComplex (ModuleCat.{max u v} R) ℤ,
-      K.KFlat → IsIso (β₀.app K) := by
+      (Stacks.CochainComplex.KFlat K) → IsIso (β₀.app K) := by
     intro K hK
     have := isIso_app_of_resolutions W P (exists_kFlat_resolution_homotopy (R := R))
       Uh hUh DerivedCategory.Qh G α ((HomotopyCategory.quotient _ _).obj K) hK
@@ -836,7 +838,7 @@ public theorem isIso_app_of_kFlat
     infer_instance
   have := isLeftDerivedFunctor_of_isIso_on_kFlat U Uh e G β₀ hβ₀
   let i := Functor.leftDerivedUnique F G β₀ β (HomologicalComplex.quasiIso _ (.up ℤ))
-  have hi : whiskerLeft DerivedCategory.Q i.hom ≫ β = β₀ := by
+  have hi : Functor.whiskerLeft DerivedCategory.Q i.hom ≫ β = β₀ := by
     simp [i, Functor.leftDerivedUnique]
   have heq : i.hom.app (DerivedCategory.Q.obj K) ≫ β.app K = β₀.app K :=
     NatTrans.congr_app hi K
@@ -853,10 +855,10 @@ public theorem isLeftDerivedFunctor_postcomp_of_isIso_on_kFlat
     (e : HomotopyCategory.quotient _ _ ⋙ Uh ≅ U)
     (F : DerivedCategory (ModuleCat.{max u v} R) ⥤ D)
     (β : DerivedCategory.Q ⋙ F ⟶ U)
-    (hβ : ∀ K : CochainComplex (ModuleCat.{max u v} R) ℤ, K.KFlat → IsIso (β.app K))
+    (hβ : ∀ K : CochainComplex (ModuleCat.{max u v} R) ℤ, (Stacks.CochainComplex.KFlat K) → IsIso (β.app K))
     (H : D ⥤ E) :
     (F ⋙ H).IsLeftDerivedFunctor
-      ((Functor.associator DerivedCategory.Q F H).inv ≫ whiskerRight β H)
+      ((Functor.associator DerivedCategory.Q F H).inv ≫ Functor.whiskerRight β H)
       (HomologicalComplex.quasiIso _ (.up ℤ)) := by
   apply isLeftDerivedFunctor_of_isIso_on_kFlat (U ⋙ H) (Uh ⋙ H)
     ((Functor.associator _ _ _).symm ≪≫ isoWhiskerRight e H)
@@ -893,7 +895,7 @@ end
 
 section Extension
 
-open CategoryTheory.MonoidalCategory HomologicalComplex
+open CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive
@@ -1029,7 +1031,7 @@ public theorem isLeftDerivedFunctor_extension_postcomp
       (HomologicalComplex.quasiIso (ModuleCat.{max v uR uA} R) (.up ℤ))]
     {E : Type*} [Category E] (H : DerivedCategory (ModuleCat.{max v uR uA} A) ⥤ E) :
     (F ⋙ H).IsLeftDerivedFunctor
-      ((Functor.associator DerivedCategory.Q F H).inv ≫ whiskerRight comparison H)
+      ((Functor.associator DerivedCategory.Q F H).inv ≫ Functor.whiskerRight comparison H)
       (HomologicalComplex.quasiIso (ModuleCat.{max v uR uA} R) (.up ℤ)) :=
   isLeftDerivedFunctor_postcomp_of_isIso_on_kFlat.{max v uA, uR} _ (extensionHomotopy f)
     (extensionHomotopyFactors f) F comparison (isIso_extensionCounit_app_of_kFlat f F comparison) H
@@ -1118,3 +1120,4 @@ end Consequences
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

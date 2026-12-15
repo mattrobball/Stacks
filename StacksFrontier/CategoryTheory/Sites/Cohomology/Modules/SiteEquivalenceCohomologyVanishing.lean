@@ -82,7 +82,7 @@ theorem isZero_rightDerived_reindex_iff
   have : PreservesFiniteLimits res := hres.1
   have : PreservesFiniteColimits res := hres.2
   have : res.PreservesHomology := Functor.preservesHomologyOfExact res
-  exact Functor.isZero_rightDerived_obj_iff_of_iso_comp Φ _ _ res
+  exact CategoryTheory.Functor.isZero_rightDerived_obj_iff_of_iso_comp Φ _ _ res
     (fun Y hY => @ModuleCat.isZero_of_subsingleton _ _ Y
       (ModuleCat.subsingleton_of_isZero (M := res.obj Y) hY))
     (reindexGlobalSectionsIso.{u, v, r, w} J' e R) M n

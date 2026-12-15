@@ -310,9 +310,10 @@ claimed for the smooth form: the tag's statement is the source's general one, wh
 * [Stacks Project, Tag 0A6A](https://stacks.math.columbia.edu/tag/0A6A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -1368,3 +1369,4 @@ end SmoothDevissage
 end Deformation
 
 end
+end Stacks

@@ -86,7 +86,7 @@ variable {C : Type sheafSite} [Category.{sheafHom} C] {J : GrothendieckTopology 
   [HasWeakSheafify J AddCommGrpCat.{sheafModule}]
 
 /-- Module sheafification inverts its adjunction unit. -/
-instance sheafification_map_unit_isIso
+instance _root_.Stacks.PresheafOfModules.sheafification_map_unit_isIso
     (presheaf : PresheafOfModules.{sheafModule} coefficientPresheaf) :
     IsIso ((sheafification (R := ring) scalarMap).map
       ((sheafificationAdjunction (R := ring) scalarMap).unit.app presheaf)) := by
@@ -156,32 +156,32 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.WEqualsLocallyBijective AddCommGrpCat.{z}] [HasWeakSheafify J AddCommGrpCat.{z}]
 
 /-- An equation between morphisms of presheaves of modules, read on sections. -/
-lemma hom_congr_apply' {R' : Cᵒᵖ ⥤ RingCat.{w}} {M N : PresheafOfModules.{z} R'}
+lemma _root_.Stacks.PresheafOfModules.hom_congr_apply' {R' : Cᵒᵖ ⥤ RingCat.{w}} {M N : PresheafOfModules.{z} R'}
     {φ ψ : M ⟶ N} (h : φ = ψ) (X : Cᵒᵖ) (x : M.obj X) :
     Hom.app φ X x = Hom.app ψ X x := by rw [h]
 
 /-- The unit of the sheafification adjunction for presheaves of modules is the canonical
 morphism `PresheafOfModules.toSheafify`. -/
-lemma sheafificationAdjunction_unit_app_eq (M : PresheafOfModules.{z} R₀) :
+lemma _root_.Stacks.PresheafOfModules.sheafificationAdjunction_unit_app_eq (M : PresheafOfModules.{z} R₀) :
     (sheafificationAdjunction α).unit.app M =
       toSheafify α (CategoryTheory.toSheafify J M.presheaf) :=
   (toPresheaf _).map_injective rfl
 
 /-- The unit of the sheafification adjunction for presheaves of modules is locally
 surjective. -/
-instance isLocallySurjective_sheafificationAdjunction_unit_app (M : PresheafOfModules.{z} R₀) :
+instance _root_.Stacks.PresheafOfModules.isLocallySurjective_sheafificationAdjunction_unit_app (M : PresheafOfModules.{z} R₀) :
     IsLocallySurjective J ((sheafificationAdjunction α).unit.app M) :=
   inferInstanceAs (Presheaf.IsLocallySurjective J (CategoryTheory.toSheafify J M.presheaf))
 
 /-- The unit of the sheafification adjunction for presheaves of modules is locally
 injective. -/
-instance isLocallyInjective_sheafificationAdjunction_unit_app (M : PresheafOfModules.{z} R₀) :
+instance _root_.Stacks.PresheafOfModules.isLocallyInjective_sheafificationAdjunction_unit_app (M : PresheafOfModules.{z} R₀) :
     IsLocallyInjective J ((sheafificationAdjunction α).unit.app M) :=
   inferInstanceAs (Presheaf.IsLocallyInjective J (CategoryTheory.toSheafify J M.presheaf))
 
 /-- The defining property of the morphism out of a sheafification associated with a morphism
 out of the presheaf. -/
-lemma sheafificationAdjunction_unit_comp_homEquiv_symm {M : PresheafOfModules.{z} R₀}
+lemma _root_.Stacks.PresheafOfModules.sheafificationAdjunction_unit_comp_homEquiv_symm {M : PresheafOfModules.{z} R₀}
     {N : SheafOfModules.{z} R}
     (φ : M ⟶ (SheafOfModules.forget R ⋙ restrictScalars α).obj N) :
     (sheafificationAdjunction α).unit.app M ≫ (SheafOfModules.forget R ⋙ restrictScalars α).map
@@ -194,7 +194,7 @@ variable {α}
 
 /-- Two morphisms out of the sheafification of a presheaf of modules are equal as soon as
 their composites with the unit of the sheafification adjunction agree. -/
-lemma sheafification_hom_ext {M : PresheafOfModules.{z} R₀} {N : SheafOfModules.{z} R}
+lemma _root_.Stacks.PresheafOfModules.sheafification_hom_ext {M : PresheafOfModules.{z} R₀} {N : SheafOfModules.{z} R}
     {f g : (sheafification α).obj M ⟶ N}
     (h : (sheafificationAdjunction α).unit.app M ≫
           (SheafOfModules.forget R ⋙ restrictScalars α).map f =
@@ -206,22 +206,22 @@ lemma sheafification_hom_ext {M : PresheafOfModules.{z} R₀} {N : SheafOfModule
   exact h
 
 /-- Naturality of the unit of the sheafification adjunction. -/
-lemma unit_comp_map {M N : PresheafOfModules.{z} R₀} (φ : M ⟶ N) :
+lemma _root_.Stacks.PresheafOfModules.unit_comp_map {M N : PresheafOfModules.{z} R₀} (φ : M ⟶ N) :
     (sheafificationAdjunction α).unit.app M ≫
         (SheafOfModules.forget R ⋙ restrictScalars α).map ((sheafification α).map φ) =
       φ ≫ (sheafificationAdjunction α).unit.app N :=
   ((sheafificationAdjunction α).unit.naturality φ).symm
 
 /-- Naturality of the unit of the sheafification adjunction, on sections. -/
-lemma unit_naturality_apply {M N : PresheafOfModules.{z} R₀} (φ : M ⟶ N) (X : Cᵒᵖ)
+lemma _root_.Stacks.PresheafOfModules.unit_naturality_apply {M N : PresheafOfModules.{z} R₀} (φ : M ⟶ N) (X : Cᵒᵖ)
     (x : M.obj X) :
     Hom.app ((sheafification α).map φ).val X
         (Hom.app ((sheafificationAdjunction α).unit.app M) X x) =
       Hom.app ((sheafificationAdjunction α).unit.app N) X (Hom.app φ X x) :=
-  hom_congr_apply' (unit_comp_map φ) X x
+  Stacks.PresheafOfModules.hom_congr_apply' (Stacks.PresheafOfModules.unit_comp_map φ) X x
 
 /-- Composition of morphisms of presheaves of modules, on sections. -/
-lemma comp_app_apply {R' : Cᵒᵖ ⥤ RingCat.{w}} {M N P : PresheafOfModules.{z} R'}
+lemma _root_.Stacks.PresheafOfModules.comp_app_apply {R' : Cᵒᵖ ⥤ RingCat.{w}} {M N P : PresheafOfModules.{z} R'}
     (φ : M ⟶ N) (ψ : N ⟶ P) (X : Cᵒᵖ) (x : M.obj X) :
     Hom.app (φ ≫ ψ) X x = Hom.app ψ X (Hom.app φ X x) := rfl
 
@@ -234,7 +234,7 @@ namespace SheafOfModules
 /-- **A composite of morphisms of sheaves of modules on a local section**, read off an equation
 `f ≫ g = h` of morphisms: `g (f x) = h x`. Stated for variables, so that at concrete morphisms the
 equation is matched as an equation of morphisms and the composite is never unfolded on sections. -/
-theorem val_app_val_app_eq_of_comp_eq {C : Type*} [Category C] {J : GrothendieckTopology C}
+theorem _root_.Stacks.SheafOfModules.val_app_val_app_eq_of_comp_eq {C : Type*} [Category C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{u}} {L N M : SheafOfModules.{u} R} {f : L ⟶ N} {g : N ⟶ M}
     {h : L ⟶ M} (H : f ≫ g = h) (U : Cᵒᵖ) (x : L.val.obj U) :
     g.val.app U (f.val.app U x) = h.val.app U x := by

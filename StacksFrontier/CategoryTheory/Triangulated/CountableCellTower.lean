@@ -50,13 +50,15 @@ by shifts, finite direct sums and cones (`HasCountableCells.obj₃`).
 * [Stacks Project, Tag 09SN](https://stacks.math.columbia.edu/tag/09SN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
@@ -117,7 +119,7 @@ theorem HasCountableCells.sigma {J : Type*} [Finite J] (Z : J → D) [HasCoprodu
 `X₁ ⟶ X₂ ⟶ X₃ ⟶ X₁⟦1⟧` the objects `X₂` and `X₁⟦1⟧` have countably many cells, so does `X₃`:
 the exact sequence `Hom(A, X₂) ⟶ Hom(A, X₃) ⟶ Hom(A, X₁⟦1⟧)` exhibits `Hom(A, X₃)` as covered by
 `Hom(A, X₂) × Hom(A, X₁⟦1⟧)`. -/
-theorem HasCountableCells.obj₃ (T : Triangle D) (hT : T ∈ distTriang D)
+theorem HasCountableCells.obj₃ (T : Pretriangulated.Triangle D) (hT : T ∈ distTriang D)
     (h₂ : HasCountableCells E T.obj₂) (h₁ : HasCountableCells E (T.obj₁⟦(1 : ℤ)⟧)) :
     HasCountableCells E T.obj₃ := fun i m => by
   classical
@@ -132,7 +134,7 @@ theorem HasCountableCells.obj₃ (T : Triangle D) (hT : T ∈ distTriang D)
   have hsec : sec (φ ≫ T.mor₃) = hex.choose := dite_eq_left hex
   have hzero : (φ - hex.choose) ≫ T.mor₃ = 0 := by
     rw [Preadditive.sub_comp, hex.choose_spec, sub_self]
-  obtain ⟨g, hg⟩ := Triangle.coyoneda_exact₃ T hT _ hzero
+  obtain ⟨g, hg⟩ := Pretriangulated.Triangle.coyoneda_exact₃ T hT _ hzero
   refine ⟨(g, φ ≫ T.mor₃), ?_⟩
   dsimp only
   rw [hsec, ← hg, sub_add_cancel]
@@ -209,11 +211,11 @@ private theorem exists_comp_eq_forall_comp_eq_zero [∀ i, IsCompactObject.{w} (
   have hcu : Limits.Sigma.desc ρ ≫ u = 0 := by
     refine Limits.Sigma.hom_ext _ _ fun j => ?_
     rw [← Category.assoc, Limits.Sigma.ι_comp_desc, hρ j, comp_zero]
-  obtain ⟨X', f, g, hT⟩ := distinguished_cocone_triangle (Limits.Sigma.desc ρ)
-  obtain ⟨u', hu'⟩ := Triangle.yoneda_exact₂ _ hT u hcu
+  obtain ⟨X', f, g, hT⟩ := Pretriangulated.distinguished_cocone_triangle (Limits.Sigma.desc ρ)
+  obtain ⟨u', hu'⟩ := Pretriangulated.Triangle.yoneda_exact₂ _ hT u hcu
   refine ⟨X', f, u', isCompactObject_obj₃ _ hT hZ hXc, HasCountableCells.obj₃ _ hT hX
     (hZc.shift 1), hu'.symm, fun j => ?_⟩
-  have h0 : Limits.Sigma.desc ρ ≫ f = 0 := comp_distTriang_mor_zero₁₂ _ hT
+  have h0 : Limits.Sigma.desc ρ ≫ f = 0 := Pretriangulated.comp_distTriang_mor_zero₁₂ _ hT
   rw [← Limits.Sigma.ι_comp_desc ρ j, Category.assoc, h0, comp_zero]
 
 end Attach
@@ -450,7 +452,7 @@ This is the cell-tower argument of [Stacks, Tag 0CRM], for an arbitrary countabl
 compact generators; see the module docstring. -/
 theorem exists_isHomotopyColimit_isCompactObject_of_hasCountableCells [HasCoproducts.{w} D]
     [∀ i, IsCompactObject.{w} (E i)] [Countable ι]
-    (hE : (ObjectProperty.ofObj E).IsWeakTriangulatedGenerator)
+    (hE : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.ofObj E)))
     (hEE : ∀ (i j : ι) (m : ℤ), Countable ((E i)⟦m⟧ ⟶ E j))
     (M : D) (hM : HasCountableCells E M) :
     ∃ F : ℕ ⥤ D, (∀ n : ℕ, IsCompactObject.{w} (F.obj n)) ∧ IsHomotopyColimit F M := by
@@ -462,11 +464,11 @@ theorem exists_isHomotopyColimit_isCompactObject_of_hasCountableCells [HasCoprod
       exact isEmptyElim i
     let Z₀ : D := ∐ fun j : PEmpty.{w + 1} => (isEmptyElim j : D)
     refine ⟨(Functor.const ℕ).obj Z₀, fun _ => isCompactObject_sigma _ fun j => isEmptyElim j, ?_⟩
-    obtain ⟨Z, p, q, hT⟩ := distinguished_cocone_triangle
+    obtain ⟨Z, p, q, hT⟩ := Pretriangulated.distinguished_cocone_triangle
       (Limits.Sigma.desc fun n ↦ Limits.Sigma.ι ((Functor.const ℕ).obj Z₀).obj n -
         ((Functor.const ℕ).obj Z₀).map (homOfLE (Nat.le_succ n)) ≫
           Limits.Sigma.ι ((Functor.const ℕ).obj Z₀).obj (n + 1))
-    exact ⟨0, 0, isomorphic_distinguished _ hT _ (Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _)
+    exact ⟨0, 0, Pretriangulated.isomorphic_distinguished _ hT _ (Pretriangulated.Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _)
       ((hz _).iso (hz _)) ((hz _).eq_of_src _ _) ((hz _).eq_of_src _ _) ((hz _).eq_of_src _ _))⟩
   | inr hι =>
     obtain ⟨c, hc⟩ := exists_surjective_cell hM
@@ -484,3 +486,4 @@ theorem exists_isHomotopyColimit_isCompactObject_of_hasCountableCells [HasCoprod
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

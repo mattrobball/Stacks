@@ -76,7 +76,7 @@ public def pullbackCoherentModules {X Y : Scheme.{u}} [IsLocallyNoetherian X] (f
       AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf where
   obj 𝒢 :=
     ⟨(Scheme.Modules.pullback f).obj 𝒢.obj,
-      haveI : 𝒢.obj.IsCoherent := 𝒢.property
+      haveI : (Root.SheafOfModules.IsCoherent 𝒢.obj) := 𝒢.property
       AlgebraicGeometry.isCoherent_pullback f 𝒢.obj⟩
   map u := ObjectProperty.homMk ((Scheme.Modules.pullback f).map u.hom)
   map_id 𝒢 := ObjectProperty.hom_ext _ ((Scheme.Modules.pullback f).map_id 𝒢.obj)
@@ -99,7 +99,7 @@ public theorem pullbackCoherentModules_map_hom {X Y : Scheme.{u}} [IsLocallyNoet
 
 /-! ### The comparison map `(f^*𝒢) ^∧ ⟶ f^*(𝒢 ^∧)` -/
 
-variable {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y)
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y)
   (J : Y.IdealSheafData) (𝒢 : AlgebraicGeometry.SheafOfModules.CoherentModules Y.ringCatSheaf)
 
 /-- The map from `f^*𝒢` into the inverse limit of `f^*(𝒢 ^∧)`, namely the pullback of the cone of

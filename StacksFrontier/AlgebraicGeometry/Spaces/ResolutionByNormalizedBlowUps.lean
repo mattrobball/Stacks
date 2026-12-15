@@ -77,18 +77,20 @@ source, so they are hypotheses of the predicate which its body does not consume.
 * [Stacks Project, Tag 0BHJ](https://stacks.math.columbia.edu/tag/0BHJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- A morphism `f : X'' ⟶ X` of algebraic spaces over `S` *is the normalization of the blowing
 up of `X` at the closed point `x`* when it factors as the normalization of a blowing up of `X`
@@ -106,7 +108,7 @@ def IsNormalizationOfBlowupAtClosedPoint {X X'' : AlgebraicSpaces B S hS}
 normalization of `Y` and continues through normalizations of blowing ups at closed points,
 each member being proper over `Y`. The sequence is indexed by its top member and by the
 composite morphism from that member down to `Y`. -/
-inductive NormalizedBlowUpChain (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+inductive NormalizedBlowUpChain (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Y : AlgebraicSpaces B S hS) : (X : AlgebraicSpaces B S hS) → (X ⟶ Y) → Prop where
   /-- The sequence of length zero: a morphism `Y₀ ⟶ Y` which is the normalization of `Y` and
   is proper. -/
@@ -136,8 +138,9 @@ abbrev HasResolutionByNormalizedBlowUps (Y : AlgebraicSpaces B S hS)
     (_hYint : IsIntegralSpace B S hS Y.obj) : Prop :=
   ∃ (X : AlgebraicSpaces B S hS) (f : X ⟶ Y),
     NormalizedBlowUpChain B S hS Y X f ∧
-      HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsRegular T)
+      HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

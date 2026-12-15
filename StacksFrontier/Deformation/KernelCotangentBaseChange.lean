@@ -64,6 +64,7 @@ image of `ker f`, and `S = R` is flat over `R`, yet `S ⊗[R] I/I² ≅ k` maps 
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u₁ u₂ u₃ u₄ u₅ u₆
@@ -466,3 +467,4 @@ noncomputable def kernelCotangentBaseChangeEquiv (f : R' →+* R) (hf : Function
 end Flat
 
 end Deformation.Obstruction
+end Stacks

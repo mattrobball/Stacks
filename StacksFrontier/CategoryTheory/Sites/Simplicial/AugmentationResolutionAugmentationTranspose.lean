@@ -98,9 +98,10 @@ one object are only definitionally equal.
 * [Stacks Project, Tag 0D78](https://stacks.math.columbia.edu/tag/0D78)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Topos.AbelianPushforward
 open scoped Simplicial
 
@@ -317,3 +318,4 @@ end Augmentation
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

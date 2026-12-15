@@ -75,27 +75,29 @@ module to a chart with the member of the family there.
 * [Stacks Project, Lemma 36.39.1 (Tag 0FJX)](https://stacks.math.columbia.edu/tag/0FJX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.AffineOpensGlue
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The affine opens as a locally directed covering family -/
 
 /-- The chart morphism of an affine open of `X`: the inclusion of the open subscheme. -/
-abbrev chart (X : Scheme.{u}) (V : X.affineOpens) : ((V.val : X.Opens) : Scheme.{u}) ⟶ X :=
+abbrev chart (X : AlgebraicGeometry.Scheme.{u}) (V : X.affineOpens) : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}) ⟶ X :=
   (V.val : X.Opens).ι
 
 /-- The range of the chart of an affine open is that affine open. -/
-theorem opensRange_chart (X : Scheme.{u}) (V : X.affineOpens) :
+theorem opensRange_chart (X : AlgebraicGeometry.Scheme.{u}) (V : X.affineOpens) :
     (chart X V).opensRange = (V.val : X.Opens) :=
-  Scheme.Opens.opensRange_ι _
+  AlgebraicGeometry.Scheme.Opens.opensRange_ι _
 
 /-- **The ranges of the charts are monotone in the inclusion of affine opens.** This is the
 `opensRange_mono` field of `Stacks.SheafOfModules.ModulesDirectedGlueData` for the family of
@@ -128,7 +130,7 @@ theorem locallyDirected (V W : X.affineOpens) :
   simpa [opensRange_chart] using hxU
 
 /-- The affine opens of a scheme cover it. -/
-theorem isOpenCover_affineOpens (X : Scheme.{u}) :
+theorem isOpenCover_affineOpens (X : AlgebraicGeometry.Scheme.{u}) :
     IsOpenCover (fun V : X.affineOpens => (V.val : X.Opens)) := by
   unfold IsOpenCover
   simpa using AlgebraicGeometry.iSup_affineOpens_eq_top X
@@ -140,8 +142,8 @@ preimage of `O` in `W`. -/
 theorem homOfLE_image_preimage {O V W : X.Opens} (hVW : V ≤ W) (hOV : O ≤ V) :
     X.homOfLE hVW ''ᵁ (V.ι ⁻¹ᵁ O) = W.ι ⁻¹ᵁ O := by
   have h1 : V.ι ⁻¹ᵁ O = X.homOfLE hVW ⁻¹ᵁ (W.ι ⁻¹ᵁ O) := by
-    rw [← Scheme.Hom.comp_preimage, Scheme.homOfLE_ι]
-  rw [h1, Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.opensRange_homOfLE]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.homOfLE_ι]
+  rw [h1, AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.opensRange_homOfLE]
   refine le_antisymm inf_le_right ?_
   intro x hx
   exact ⟨hOV hx, hx⟩
@@ -151,12 +153,12 @@ sections map of its restriction to `V`.** `AlgebraicGeometry.localApp_restrictLo
 `O = V`; this is the form in which two comparisons attached to `V ≤ V'` and `V' ≤ W` can be
 composed over an open contained in `V`. -/
 theorem localApp_restrictLocal_le {A B : X.Modules} {O V W : X.Opens}
-    (φ : Scheme.Modules.restrict A W.ι ⟶ Scheme.Modules.restrict B W.ι)
+    (φ : AlgebraicGeometry.Scheme.Modules.restrict A W.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict B W.ι)
     (hVW : V ≤ W) (hOV : O ≤ V) :
     localApp φ O (hOV.trans hVW) = localApp (restrictLocal φ hVW) O hOV := by
   have himg : W.ι ''ᵁ (X.homOfLE hVW ''ᵁ (V.ι ⁻¹ᵁ O)) = V.ι ''ᵁ (V.ι ⁻¹ᵁ O) := by
-    rw [← Scheme.Hom.comp_image]
-    simp only [Scheme.homOfLE_ι]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_image]
+    simp only [AlgebraicGeometry.Scheme.homOfLE_ι]
   rw [localApp, localApp,
     restrictLocal_app φ hVW (V.ι ⁻¹ᵁ O) (eqToHom himg).op (eqToHom himg.symm).op]
   have hU : W.ι ⁻¹ᵁ O = X.homOfLE hVW ''ᵁ (V.ι ⁻¹ᵁ O) := (homOfLE_image_preimage hVW hOV).symm
@@ -165,7 +167,7 @@ theorem localApp_restrictLocal_le {A B : X.Modules} {O V W : X.Opens}
 /-- `AlgebraicGeometry.AffineOpensGlue.localApp_restrictLocal_le`, read on an individual
 section. -/
 theorem localAppFun_restrictLocal_le {A B : X.Modules} {O V W : X.Opens}
-    (φ : Scheme.Modules.restrict A W.ι ⟶ Scheme.Modules.restrict B W.ι)
+    (φ : AlgebraicGeometry.Scheme.Modules.restrict A W.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict B W.ι)
     (hVW : V ≤ W) (hOV : O ≤ V) (s : ToType (A.val.obj (op O))) :
     localAppFun φ O (hOV.trans hVW) s = localAppFun (restrictLocal φ hVW) O hOV s :=
   congrFun (congrArg (fun f => (ConcreteCategory.hom f : _ → _))
@@ -181,14 +183,14 @@ chain of two inclusions.
 The intersection of two affine opens carries no comparison; it does not have to, because the
 affine opens are a locally directed covering family by
 `AlgebraicGeometry.AffineOpensGlue.locallyDirected`. -/
-structure ChartComparison (X : Scheme.{u}) where
+structure ChartComparison (X : AlgebraicGeometry.Scheme.{u}) where
   /-- The sheaf of modules on an affine open. -/
-  mod : ∀ V : X.affineOpens, ((V.val : X.Opens) : Scheme.{u}).Modules
+  mod : ∀ V : X.affineOpens, ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Modules
   /-- The comparison attached to an inclusion of affine opens. -/
   comp : ∀ {V W : X.affineOpens} (_h : V ≤ W),
-    Scheme.Modules.restrict ((Scheme.Modules.pushforward (chart X V)).obj (mod V))
+    AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pushforward (chart X V)).obj (mod V))
         (V.val : X.Opens).ι ≅
-      Scheme.Modules.restrict ((Scheme.Modules.pushforward (chart X W)).obj (mod W))
+      AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pushforward (chart X W)).obj (mod W))
         (V.val : X.Opens).ι
   /-- The comparisons compose along a chain of two inclusions. -/
   comp_trans : ∀ {V V' W : X.affineOpens} (h : V ≤ V') (h' : V' ≤ W),
@@ -234,14 +236,14 @@ Invertibility is local on `X`, and the restriction of the glued module to the ch
 open is the module it was glued from. -/
 theorem isInvertibleModule_glued
     (hinv : ∀ V : X.affineOpens,
-      Stacks.Ample.IsInvertibleModule ((V.val : X.Opens) : Scheme.{u}) (D.mod V)) :
+      Stacks.Ample.IsInvertibleModule ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}) (D.mod V)) :
     Stacks.Ample.IsInvertibleModule X D.glued := by
   refine Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _
     (Stacks.Modules.isInvertible_of_isInvertible_restrict_isOpenCover D.glued _
       (isOpenCover_affineOpens X) ?_)
   intro V
-  have : Stacks.SheafOfModules.IsInvertible (((V.val : X.Opens) : Scheme.{u})).presheaf
-      (((V.val : X.Opens) : Scheme.{u})).ringCatSheaf.property (D.mod V) :=
+  have : Stacks.SheafOfModules.IsInvertible (((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u})).presheaf
+      (((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u})).ringCatSheaf.property (D.mod V) :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ (hinv V)
   exact Stacks.SheafOfModules.isInvertible_of_iso _ _ (D.chartIso V).symm
 
@@ -250,3 +252,4 @@ end ChartComparison
 end AlgebraicGeometry.AffineOpensGlue
 
 end
+end Stacks

@@ -59,10 +59,10 @@ direct image `R ᵖ f_* F` is a coherent `𝒪_S`-module in every degree. -/
 @[stacks 08DS]
 theorem isCoherent_higherDirectImage_of_properSupp
     (hF : IsProperOver f ⟨SheafOfModules.supp F, SheafOfModules.isClosed_supp F⟩) (p : ℤ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F)) :=
   isCoherent_rightDerivedPlus_of_isProperOver_supp f F hF
     (fun Z g hg G hG q =>
-      _root_.AlgebraicGeometry.ProperCoherenceWitness.higherDirectImageIsCoherent
+      ProperCoherenceWitness.higherDirectImageIsCoherent
         Z S g ‹_› hg G hG q) p
 
 /-- Let `S` be locally Noetherian, let `f : X ⟶ S` be locally of finite type and let `F` be a
@@ -70,10 +70,10 @@ quasi-coherent `𝒪_X`-module of finite type whose support is proper over `S`. 
 image `f_* F` is a coherent `𝒪_S`-module. -/
 theorem isCoherent_directImage_of_properSupp
     (hF : IsProperOver f ⟨SheafOfModules.supp F, SheafOfModules.isClosed_supp F⟩) :
-    ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
   isCoherent_pushforward_of_isProperOver_supp f F hF
     (fun Z g hg G hG q =>
-      _root_.AlgebraicGeometry.ProperCoherenceWitness.higherDirectImageIsCoherent
+      ProperCoherenceWitness.higherDirectImageIsCoherent
         Z S g ‹_› hg G hG q)
 
 end Stacks.AlgebraicGeometry.ProperSupportCoherent

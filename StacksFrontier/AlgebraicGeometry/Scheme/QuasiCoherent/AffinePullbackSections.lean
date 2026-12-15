@@ -87,7 +87,9 @@ coefficient at `↑S`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory TensorProduct
 open scoped ChangeOfRings
@@ -97,8 +99,8 @@ universe u
 /-- The inverse of `AlgebraicGeometry.tilde.isoTop` undoes `AlgebraicGeometry.tilde.toOpen` at
 the top open: `tilde.isoTop` is by definition `tilde.toOpen _ ⊤` promoted to an isomorphism. -/
 public theorem tilde.isoTop_inv_toOpen {R : CommRingCat.{u}} (N : ModuleCat R) (n : N) :
-    (tilde.isoTop N).inv.hom ((tilde.toOpen N ⊤).hom n) = n := by
-  simpa [tilde.isoTop_hom] using congrArg (fun g ↦ g.hom n) (tilde.isoTop N).hom_inv_id
+    (AlgebraicGeometry.tilde.isoTop N).inv.hom ((AlgebraicGeometry.tilde.toOpen N ⊤).hom n) = n := by
+  simpa [AlgebraicGeometry.tilde.isoTop_hom] using congrArg (fun g ↦ g.hom n) (AlgebraicGeometry.tilde.isoTop N).hom_inv_id
 
 /-- The underlying module of an extension of scalars along `algebraMap R S` is the plain tensor
 product `S ⊗[R] M`. The comparison is the identity on pure tensors; only the `S`-action has to
@@ -144,22 +146,22 @@ the sheaf associated to the base change of `M` along `φ`.
 This is `AlgebraicGeometry.pullbackTildeIso` at `M`, named so that the identification can be
 rewritten with instead of being rebuilt at each use site. -/
 public noncomputable def pullbackTildeComponent :
-    (Scheme.Modules.pullback (Spec.map φ)).obj (tilde M) ≅
-      tilde ((ModuleCat.extendScalars φ.hom).obj M) :=
+    (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)).obj (AlgebraicGeometry.tilde M) ≅
+      AlgebraicGeometry.tilde ((ModuleCat.extendScalars φ.hom).obj M) :=
   (pullbackTildeIso R S φ).app M
 
 /-- The global sections of the pullback of `M̃` along `Spec φ` are the base change of `M`
 along `φ`, as `S`-modules: apply `moduleSpecΓFunctor` to `pullbackTildeComponent` and undo
 `AlgebraicGeometry.tilde.isoTop` on the right. -/
 public noncomputable def pullbackTildeΓIso :
-    (moduleSpecΓFunctor (R := S)).obj ((Scheme.Modules.pullback (Spec.map φ)).obj (tilde M)) ≅
+    (AlgebraicGeometry.moduleSpecΓFunctor (R := S)).obj ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)).obj (AlgebraicGeometry.tilde M)) ≅
       (ModuleCat.extendScalars φ.hom).obj M :=
-  (moduleSpecΓFunctor (R := S)).mapIso (pullbackTildeComponent R S φ M) ≪≫
-    (tilde.isoTop ((ModuleCat.extendScalars φ.hom).obj M)).symm
+  (AlgebraicGeometry.moduleSpecΓFunctor (R := S)).mapIso (pullbackTildeComponent R S φ M) ≪≫
+    (AlgebraicGeometry.tilde.isoTop ((ModuleCat.extendScalars φ.hom).obj M)).symm
 
 /-- `pullbackTildeΓIso` as an `S`-linear equivalence on the sections themselves. -/
 public noncomputable def pullbackTildeΓEquiv :
-    Γ((Scheme.Modules.pullback (Spec.map φ)).obj (tilde M), ⊤) ≃ₗ[S]
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)).obj (AlgebraicGeometry.tilde M), ⊤) ≃ₗ[S]
       ((ModuleCat.extendScalars φ.hom).obj M) :=
   (pullbackTildeΓIso R S φ M).toLinearEquiv
 
@@ -167,9 +169,9 @@ public noncomputable def pullbackTildeΓEquiv :
 global section of `M̃` represented by `m` under the unit of the pullback--pushforward
 adjunction. It is the section that `pullbackTildeΓEquiv` sends to `1 ⊗ m`. -/
 public noncomputable def pullbackTildeΓUnit (m : M) :
-    Γ((Scheme.Modules.pullback (Spec.map φ)).obj (tilde M), ⊤) :=
-  (((Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)).unit.app
-    (tilde M)).val.app (.op ⊤)).hom ((tilde.toOpen M ⊤).hom m)
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)).obj (AlgebraicGeometry.tilde M), ⊤) :=
+  (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (AlgebraicGeometry.Spec.map φ)).unit.app
+    (AlgebraicGeometry.tilde M)).val.app (.op ⊤)).hom ((AlgebraicGeometry.tilde.toOpen M ⊤).hom m)
 
 /-- **The normalization of the affine pullback dictionary on global sections.** The canonical
 section attached to `m` corresponds to the pure tensor `1 ⊗ m`. -/
@@ -177,12 +179,12 @@ section attached to `m` corresponds to the pure tensor `1 ⊗ m`. -/
 public theorem pullbackTildeΓEquiv_unit (m : M) :
     pullbackTildeΓEquiv R S φ M (pullbackTildeΓUnit R S φ M m)
       = (1 : S) ⊗ₜ[R, φ.hom] m := by
-  change (tilde.isoTop ((ModuleCat.extendScalars φ.hom).obj M)).inv.hom
-    (((moduleSpecΓFunctor (R := S)).map (pullbackTildeComponent R S φ M).hom).hom
+  change (AlgebraicGeometry.tilde.isoTop ((ModuleCat.extendScalars φ.hom).obj M)).inv.hom
+    (((AlgebraicGeometry.moduleSpecΓFunctor (R := S)).map (pullbackTildeComponent R S φ M).hom).hom
       (pullbackTildeΓUnit R S φ M m)) = _
-  have key : ((moduleSpecΓFunctor (R := S)).map (pullbackTildeComponent R S φ M).hom).hom
+  have key : ((AlgebraicGeometry.moduleSpecΓFunctor (R := S)).map (pullbackTildeComponent R S φ M).hom).hom
       (pullbackTildeΓUnit R S φ M m)
-      = (tilde.toOpen ((ModuleCat.extendScalars φ.hom).obj M) ⊤).hom
+      = (AlgebraicGeometry.tilde.toOpen ((ModuleCat.extendScalars φ.hom).obj M) ⊤).hom
           ((1 : S) ⊗ₜ[R, φ.hom] m) := pullbackTildeIso_hom_app_unit_toOpen R S φ M m
   rw [key]
   exact tilde.isoTop_inv_toOpen _ _
@@ -236,9 +238,9 @@ public theorem span_range_pullbackTildeΓUnit :
 `Spec (algebraMap R S)` are `S ⊗[R] M`, `S`-linearly. -/
 public noncomputable def pullbackTildeΓTensorEquiv {R S : Type u} [CommRing R] [CommRing S]
     [Algebra R S] (M : ModuleCat.{u} (CommRingCat.of R)) :
-    ((moduleSpecΓFunctor (R := CommRingCat.of S)).obj
-        ((Scheme.Modules.pullback
-          (Spec.map (CommRingCat.ofHom (algebraMap R S)))).obj (tilde M)) : Type u)
+    ((AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of S)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)))).obj (AlgebraicGeometry.tilde M)) : Type u)
       ≃ₗ[S] S ⊗[R] M :=
   (pullbackTildeΓEquiv (CommRingCat.of R) (CommRingCat.of S)
     (CommRingCat.ofHom (algebraMap R S)) M).trans (extendScalarsTensorEquiv M)
@@ -270,3 +272,4 @@ public theorem pullbackTildeΓTensorEquiv_symm_one_tmul {R S : Type u} [CommRing
   (LinearEquiv.symm_apply_eq _).2 (pullbackTildeΓTensorEquiv_unit M m).symm
 
 end AlgebraicGeometry
+end Stacks

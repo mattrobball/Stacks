@@ -80,26 +80,28 @@ identify the summands without unfolding the pre-relation.
 * [Stacks Project, Tag 03FN](https://stacks.math.columbia.edu/tag/03FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
 /-- The affine line over the ground field, the base `S = Spec k[x]` of the example. -/
-abbrev base : Scheme.{u} := Spec (.of (Polynomial k))
+abbrev base : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (Polynomial k))
 
 /-- The affine line over the quadratic extension, the chart `U = Spec K[x]` of the
 example. -/
-abbrev cover : Scheme.{u} := Spec (.of (Polynomial K))
+abbrev cover : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (Polynomial K))
 
 /-- The map of affine lines `U ⟶ S` induced by the field extension. -/
 def coverMap : cover K ⟶ base k :=
-  Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k K)))
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k K)))
 
 /-- The principal open `D(x)` of the chart, the complement of its rational origin. -/
 abbrev puncturedCover : (cover K).Opens :=
@@ -107,14 +109,14 @@ abbrev puncturedCover : (cover K).Opens :=
 
 /-- The automorphism of the chart induced by a Galois automorphism of the extension. -/
 def galoisAction (σ : K ≃ₐ[k] K) : cover K ⟶ cover K :=
-  Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom σ.toRingEquiv.toRingHom))
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom σ.toRingEquiv.toRingHom))
 
 /-- The automorphism of the chart induced by a Galois automorphism lies over the base,
 because a `k`-algebra automorphism of `K` fixes `k`. -/
 lemma galoisAction_coverMap (σ : K ≃ₐ[k] K) :
     galoisAction k K σ ≫ coverMap k K = coverMap k K := by
   dsimp [galoisAction, coverMap]
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, Polynomial.mapRingHom_comp,
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, Polynomial.mapRingHom_comp,
     show (σ : K →+* K).comp (algebraMap k K) = algebraMap k K from
       RingHom.ext fun x => σ.commutes x]
 
@@ -130,7 +132,7 @@ lemma galoisAction_involutive [FiniteDimensional k K] [IsGalois k K]
   have hσring : (σ : K →+* K).comp (σ : K →+* K) = RingHom.id K :=
     RingHom.ext (AlgEquiv.ext_iff.mp hσsq)
   dsimp [galoisAction]
-  rw [← Spec.map_comp, ← Spec.map_id, Spec.map_injective.eq_iff, ← CommRingCat.ofHom_comp,
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_id, AlgebraicGeometry.Spec.map_injective.eq_iff, ← CommRingCat.ofHom_comp,
     Polynomial.mapRingHom_comp, hσring]
   simp
 
@@ -138,10 +140,10 @@ lemma galoisAction_involutive [FiniteDimensional k K] [IsGalois k K]
 induced by a ring isomorphism. -/
 instance isIso_galoisAction (σ : K ≃ₐ[k] K) : IsIso (galoisAction k K σ) := by
   let e : Polynomial K ≃+* Polynomial K := Polynomial.mapEquiv σ.toRingEquiv
-  have he : (Scheme.Spec.mapIso e.toCommRingCatIso.op).hom = galoisAction k K σ := by
+  have he : (AlgebraicGeometry.Scheme.Spec.mapIso e.toCommRingCatIso.op).hom = galoisAction k K σ := by
     dsimp [galoisAction]
     congr 1
-  exact he ▸ (Scheme.Spec.mapIso e.toCommRingCatIso.op).isIso_hom
+  exact he ▸ (AlgebraicGeometry.Scheme.Spec.mapIso e.toCommRingCatIso.op).isIso_hom
 
 /-- The complement of the origin in the base. -/
 abbrev puncturedBase : (base k).Opens :=
@@ -160,10 +162,10 @@ def puncturedBaseInclusion : puncturedBaseOverBase k ⟶ baseOverBase k :=
 /-- The preimage of the principal open `D(x)` under the map of affine lines induced by a ring
 homomorphism is again `D(x)`. -/
 private theorem preimage_basicOpen_X {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B) :
-    Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom f)) ⁻¹ᵁ
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom f)) ⁻¹ᵁ
       PrimeSpectrum.basicOpen (Polynomial.X : Polynomial A) =
         PrimeSpectrum.basicOpen (Polynomial.X : Polynomial B) := by
-  rw [SpecMap_preimage_basicOpen]
+  rw [AlgebraicGeometry.SpecMap_preimage_basicOpen]
   exact congrArg PrimeSpectrum.basicOpen (Polynomial.map_X f)
 
 /-- The puncture of the chart is the preimage of the puncture of the base. -/
@@ -182,7 +184,7 @@ automorphism. -/
 def galoisActionPuncturedMap (σ : K ≃ₐ[k] K) :
     (puncturedCover K).toScheme ⟶ (puncturedCover K).toScheme :=
   ((cover K).isoOfEq (galoisAction_preimage_puncturedCover k K σ)).inv ≫
-    morphismRestrict (galoisAction k K σ) (puncturedCover K)
+    AlgebraicGeometry.morphismRestrict (galoisAction k K σ) (puncturedCover K)
 
 /-- The restricted Galois automorphism of the puncture is compatible with the inclusion of
 the puncture into the chart. -/
@@ -199,7 +201,7 @@ instance isIso_galoisActionPuncturedMap (σ : K ≃ₐ[k] K) :
 
 /-- The relation scheme `R = U ⨿ (U ∖ {0})`, carrying the diagonal on the first summand and
 the twisted diagonal on the second. -/
-abbrev relationScheme : Scheme.{u} := cover K ⨿ (puncturedCover K).toScheme
+abbrev relationScheme : AlgebraicGeometry.Scheme.{u} := cover K ⨿ (puncturedCover K).toScheme
 
 /-- The chart regarded as a scheme over the base. -/
 abbrev coverOverBase : Over (base k) := Over.mk (coverMap k K)
@@ -283,3 +285,4 @@ abbrev quadraticGaloisTwistedDoubledOrigin
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

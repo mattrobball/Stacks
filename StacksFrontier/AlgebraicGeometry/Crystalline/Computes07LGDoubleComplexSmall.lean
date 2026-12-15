@@ -71,6 +71,7 @@ is; the tag is on `...SmallSite.crystalPairDeRhamDerivedPlusIso`.
 * [Stacks Project, Lemma 60.21.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -82,11 +83,11 @@ attribute [local instance high]
 
 universe u uI
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.AlgebraicTopology Opposite Simplicial
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 namespace GlobalCrystallineSituation.SmallSite
 
@@ -102,8 +103,8 @@ variable (S : GlobalCrystallineSituation.{u}) (A : Type u) [CommRing A]
   [IsAffine S.X] [IsAffine S.S.scheme] (hp : IsNilpotent (S.p : Γ(S.X, ⊤)))
   (R : Reduction07JG S A Dr g (Om 1) der p dx hp)
   (h07IT : ∀ F : SheafOfModules.{u} (structureSheaf S),
-    F.IsQuasicoherentOnSite → IsSheafCrystal F)
-  (hsq : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) → IsSheafCrystal F)
+  (hsq : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
     CompletedDeRham.IsSquareZero p Dr Om wedge deRham
       ((functor07JG R).obj (toQuasiCoherentCrystal S h07IT F hF)).carrier
       ((functor07JG R).obj (toQuasiCoherentCrystal S h07IT F hF)).nabla hleib)
@@ -123,33 +124,33 @@ The hypotheses `hcolumns`, `rowTarget`, `rowComparison` and `hrows` move down wi
 because the homological algebra they feed —
 `Crystalline.cosimplicialDoubleComplexRowComparisonHomologyIso` — is universe-polymorphic. -/
 public theorem computes07LG_of_doubleComplexSmall
-    (K : ∀ F : SheafOfModules.{u} (structureSheaf S), F.IsQuasicoherentOnSite →
+    (K : ∀ F : SheafOfModules.{u} (structureSheaf S), (Stacks.SheafOfModules.IsQuasicoherentOnSite F) →
       CochainComplex (CosimplicialObject AddCommGrpCat.{u}) ℕ)
-    (hcolumns : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (hcolumns : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
       (n : ℕ), 0 < n → ∀ j : ℕ, IsZero (((alternatingCofaceMapComplex
         AddCommGrpCat.{u}).obj ((K F hF).X n)).homology j))
-    (rowTarget : ∀ F : SheafOfModules.{u} (structureSheaf S), F.IsQuasicoherentOnSite →
+    (rowTarget : ∀ F : SheafOfModules.{u} (structureSheaf S), (Stacks.SheafOfModules.IsQuasicoherentOnSite F) →
       CochainComplex AddCommGrpCat.{u} ℕ)
     (rowComparison : ∀ (F : SheafOfModules.{u} (structureSheaf S))
-      (hF : F.IsQuasicoherentOnSite),
+      (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
       K F hF ⟶ AlgebraicTopology.constantCosimplicialCochainComplex.obj (rowTarget F hF))
-    (hrows : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (hrows : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
       (b : ℤ), QuasiIso ((StacksDraft.TotalRowComparison.flipMap
         (cosimplicialDoubleComplexFunctor.map (rowComparison F hF))).f b))
-    (hrow0 : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (hrow0 : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
       (j : ℕ), Nonempty (AddCommGrpCat.uliftFunctor.{u + 1, u}.obj
           ((crystalDeRhamComplex S A Dr g Om der p dx wedge deRham hleib R h07IT F hF
             (hsq F hF)).homology j) ≅
         AddCommGrpCat.uliftFunctor.{u + 1, u}.obj
           (((cosimplicialDoubleComplexFunctor.obj (K F hF)).flip.X 0).homology (j : ℤ))))
-    (hcolumn0 : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+    (hcolumn0 : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
       IsCrystalLevelQuotient (wholeSpaceSystem S hp) (abelianSheaf F).obj
           (wholeSpaceLevelExponent hp) →
         ∀ j : ℕ, Nonempty (AddCommGrpCat.uliftFunctor.{u + 1, u}.obj
             (((alternatingCofaceMapComplex AddCommGrpCat.{u}).obj
               ((K F hF).X 0)).homology j) ≅
           (sectionsComplex (wholeSpaceSystem S hp) (abelianSheaf F).obj).homology j))
-    (hker : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (_hF : F.IsQuasicoherentOnSite)
+    (hker : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (_hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
       (n e : ℕ) (x : (abelianSheaf F).obj.obj
         (op (((wholeSpaceSystem S hp).obj (op ⦋n⦌)).obj (e + 1)))),
       levelMap (wholeSpaceSystem S hp) (abelianSheaf F).obj n e x = 0 →
@@ -184,7 +185,7 @@ library has.  Supplying a genuine `K` needs a `Crystalline.CosimplicialCompleted
 general crystal, which does not exist; see the documentation of
 `Computes07LGFromDoubleComplex.lean`. -/
 public noncomputable def structureSheafDoubleComplexK :
-    ∀ F : SheafOfModules.{u} (structureSheaf S), F.IsQuasicoherentOnSite →
+    ∀ F : SheafOfModules.{u} (structureSheaf S), (Stacks.SheafOfModules.IsQuasicoherentOnSite F) →
       CochainComplex (CosimplicialObject AddCommGrpCat.{u}) ℕ :=
   fun _ _ ↦ envelopeStructureDoubleComplex (affineSituation S hp)
     (canonicalPresentation (affineSituation S hp))
@@ -194,3 +195,4 @@ end GlobalCrystallineSituation.SmallSite
 end Crystalline
 
 end
+end Stacks

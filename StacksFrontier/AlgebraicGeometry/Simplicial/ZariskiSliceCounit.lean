@@ -61,21 +61,23 @@ site is then reached along the identification of the two, which is
 * [Stacks Project, Tag 0D7M](https://stacks.math.columbia.edu/tag/0D7M)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SimplicialScheme.isIso_sliceComponentUnitHom
 attribute [local instance]
   AlgebraicGeometry.SimplicialScheme.sliceComponentModuleAt_preservesColimitsOfSize
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Topology.Simplicial
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable (X : SimplicialObject Scheme.{u}) {a b : SimplexCategoryᵒᵖ} (W : Opens ↥(X.obj a))
+variable (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) {a b : SimplexCategoryᵒᵖ} (W : Opens ↥(X.obj a))
   (φ : b ⟶ a)
 
 /-- **The comparison between the localized pullback along `X φ` and the degree-`φ` component of
@@ -222,3 +224,4 @@ public theorem isIso_sliceCounit_of_isIso_transition
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

@@ -279,14 +279,14 @@ open Stacks.ConstantSheaf Stacks.GroupCohomology
 
 /-- The normalization of an irreducible scheme, which is defined because every quasi-compact open
 of an irreducible scheme has finitely many irreducible components. -/
-public abbrev Scheme.normalizationSchemeOfIrreducible (X : Scheme.{u}) [IrreducibleSpace X] :
+public abbrev _root_.Stacks.AlgebraicGeometry.Scheme.normalizationSchemeOfIrreducible (X : Scheme.{u}) [IrreducibleSpace X] :
     Scheme.{u} :=
-  Scheme.normalizationScheme X (Scheme.finite_irreducibleComponents_of_irreducibleSpace X)
+  Stacks.AlgebraicGeometry.Scheme.normalizationScheme X (Stacks.AlgebraicGeometry.Scheme.finite_irreducibleComponents_of_irreducibleSpace X)
 
 /-- The normalization morphism of an irreducible scheme. -/
-public abbrev Scheme.normalizationOfIrreducible (X : Scheme.{u}) [IrreducibleSpace X] :
-    Scheme.normalizationSchemeOfIrreducible X ⟶ X :=
-  Scheme.normalization X (Scheme.finite_irreducibleComponents_of_irreducibleSpace X)
+public abbrev _root_.Stacks.AlgebraicGeometry.Scheme.normalizationOfIrreducible (X : Scheme.{u}) [IrreducibleSpace X] :
+    Stacks.AlgebraicGeometry.Scheme.normalizationSchemeOfIrreducible X ⟶ X :=
+  Stacks.AlgebraicGeometry.Scheme.normalization X (Stacks.AlgebraicGeometry.Scheme.finite_irreducibleComponents_of_irreducibleSpace X)
 
 /-- **Transport of the correspondence between finite type locally constant module sheaves and
 finite type continuous modules along a comparison of schemes.** If the finite type locally
@@ -298,21 +298,21 @@ of `Λ`-modules on `X_étale` are equivalent to the finite `Λ`-modules with a c
 
 This is the formal content of the first reduction in the proof of Stacks Tag 0GIY: the statement
 for `X` follows from the statement for a scheme `Y` comparable to it in this way. -/
-public def finiteTypeLocallyConstantEquivContinuousModuleOfComparison
-    (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
-    (Y : B.Scheme) [ConnectedSpace Y.obj] (y : GeometricPoint Y.obj)
+public def _root_.Stacks.AlgebraicGeometry.finiteTypeLocallyConstantEquivContinuousModuleOfComparison
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : Stacks.AlgebraicGeometry.GeometricPoint X.obj)
+    (Y : B.Scheme) [ConnectedSpace Y.obj] (y : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
     (Λ : Type r) [Ring Λ]
-    [∀ V : SmallEtale B X.obj X.property,
-      HasWeakSheafify ((SmallEtale.topology B X.obj X.property).over V) (ModuleCat.{w} Λ)]
-    [∀ V : SmallEtale B Y.obj Y.property,
-      HasWeakSheafify ((SmallEtale.topology B Y.obj Y.property).over V) (ModuleCat.{w} Λ)]
-    (eF : FiniteTypeLocallyConstantModuleCategory Λ (SmallEtale.topology B X.obj X.property) ≌
-      FiniteTypeLocallyConstantModuleCategory Λ (SmallEtale.topology B Y.obj Y.property))
-    (eN : FiniteTypeLocallyConstantModuleCategory Λ (SmallEtale.topology B Y.obj Y.property) ≌
-      FiniteTypeContinuousModule Λ (EtaleFundamentalGroup Y.obj y))
-    (φ : EtaleFundamentalGroup Y.obj y ≃ₜ* EtaleFundamentalGroup X.obj x) :
-    FiniteTypeLocallyConstantModuleCategory Λ (SmallEtale.topology B X.obj X.property) ≌
-      FiniteTypeContinuousModule Λ (EtaleFundamentalGroup X.obj x) :=
+    [∀ V : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property,
+      HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over V) (ModuleCat.{w} Λ)]
+    [∀ V : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property,
+      HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property).over V) (ModuleCat.{w} Λ)]
+    (eF : FiniteTypeLocallyConstantModuleCategory Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) ≌
+      FiniteTypeLocallyConstantModuleCategory Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property))
+    (eN : FiniteTypeLocallyConstantModuleCategory Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) ≌
+      FiniteTypeContinuousModule Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup Y.obj y))
+    (φ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup Y.obj y ≃ₜ* Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x) :
+    FiniteTypeLocallyConstantModuleCategory Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) ≌
+      FiniteTypeContinuousModule Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x) :=
   eF.trans (eN.trans (finiteTypeContinuousModuleResEquiv Λ φ).symm)
 
 /-- **The reduction of Stacks Project, Tag 0GIY along the normalization.** Let `X` be an
@@ -328,37 +328,37 @@ locally constant module categories of `X` and `X^ν` is instantiated at it; the 
 an equivalence of finite étale covers, through Tag 0BQA part (2); and `hnormal` is the tag for the
 normalization. Tag 0GIY itself, with no such inputs, is
 `AlgebraicGeometry.finiteTypeLocallyConstantEquivContinuousModuleUniv`. -/
-public def finiteTypeLocallyConstantEquivContinuousModule
-    (B : BigEtaleSite.{u}) (X : B.Scheme) [IrreducibleSpace X.obj]
-    (hX : IsGeometricallyUnibranch X.obj) (x : GeometricPoint X.obj)
+public def _root_.Stacks.AlgebraicGeometry.finiteTypeLocallyConstantEquivContinuousModule
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [IrreducibleSpace X.obj]
+    (hX : Stacks.AlgebraicGeometry.IsGeometricallyUnibranch X.obj) (x : Stacks.AlgebraicGeometry.GeometricPoint X.obj)
     (Λ : Type r) [Ring Λ]
-    [∀ V : SmallEtale B X.obj X.property,
-      HasWeakSheafify ((SmallEtale.topology B X.obj X.property).over V) (ModuleCat.{w} Λ)]
-    (hν : B.Contains (Scheme.normalizationSchemeOfIrreducible X.obj))
-    [ConnectedSpace (Scheme.normalizationSchemeOfIrreducible X.obj)]
-    [∀ V : SmallEtale B (Scheme.normalizationSchemeOfIrreducible X.obj) hν,
+    [∀ V : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property,
+      HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over V) (ModuleCat.{w} Λ)]
+    (hν : B.Contains (Stacks.AlgebraicGeometry.Scheme.normalizationSchemeOfIrreducible X.obj))
+    [ConnectedSpace (Stacks.AlgebraicGeometry.Scheme.normalizationSchemeOfIrreducible X.obj)]
+    [∀ V : Stacks.AlgebraicGeometry.SmallEtale B (Stacks.AlgebraicGeometry.Scheme.normalizationSchemeOfIrreducible X.obj) hν,
       HasWeakSheafify
-        ((SmallEtale.topology B (Scheme.normalizationSchemeOfIrreducible X.obj) hν).over V)
+        ((Stacks.AlgebraicGeometry.SmallEtale.topology B (Stacks.AlgebraicGeometry.Scheme.normalizationSchemeOfIrreducible X.obj) hν).over V)
         (ModuleCat.{w} Λ)]
-    [(finiteEtaleBaseChange (Scheme.normalizationOfIrreducible X.obj)).IsEquivalence]
-    (xν : GeometricPoint (Scheme.normalizationSchemeOfIrreducible X.obj))
-    (hx : xν.map (Scheme.normalizationOfIrreducible X.obj) = x)
-    (hinvariance : UniversalHomeomorphism (Scheme.normalizationOfIrreducible X.obj) →
-      (FiniteTypeLocallyConstantModuleCategory Λ (SmallEtale.topology B X.obj X.property) ≌
+    [(Stacks.AlgebraicGeometry.finiteEtaleBaseChange (Stacks.AlgebraicGeometry.Scheme.normalizationOfIrreducible X.obj)).IsEquivalence]
+    (xν : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.Scheme.normalizationSchemeOfIrreducible X.obj))
+    (hx : xν.map (Stacks.AlgebraicGeometry.Scheme.normalizationOfIrreducible X.obj) = x)
+    (hinvariance : Stacks.AlgebraicGeometry.UniversalHomeomorphism (Stacks.AlgebraicGeometry.Scheme.normalizationOfIrreducible X.obj) →
+      (FiniteTypeLocallyConstantModuleCategory Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) ≌
         FiniteTypeLocallyConstantModuleCategory Λ
-          (SmallEtale.topology B (Scheme.normalizationSchemeOfIrreducible X.obj) hν)))
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B (Stacks.AlgebraicGeometry.Scheme.normalizationSchemeOfIrreducible X.obj) hν)))
     (hnormal : FiniteTypeLocallyConstantModuleCategory Λ
-        (SmallEtale.topology B (Scheme.normalizationSchemeOfIrreducible X.obj) hν) ≌
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B (Stacks.AlgebraicGeometry.Scheme.normalizationSchemeOfIrreducible X.obj) hν) ≌
       FiniteTypeContinuousModule Λ
-        (EtaleFundamentalGroup (Scheme.normalizationSchemeOfIrreducible X.obj) xν)) :
-    FiniteTypeLocallyConstantModuleCategory Λ (SmallEtale.topology B X.obj X.property) ≌
-      FiniteTypeContinuousModule Λ (EtaleFundamentalGroup X.obj x) := by
+        (Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.Scheme.normalizationSchemeOfIrreducible X.obj) xν)) :
+    FiniteTypeLocallyConstantModuleCategory Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) ≌
+      FiniteTypeContinuousModule Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x) := by
   subst hx
-  exact finiteTypeLocallyConstantEquivContinuousModuleOfComparison B X _
-    (B.obj (Scheme.normalizationSchemeOfIrreducible X.obj) hν) xν Λ
-    (hinvariance (Scheme.universalHomeomorphism_normalization X.obj hX)) hnormal
-    (etaleFundamentalGroupContinuousMulEquivOfIsEquivalence
-      (Scheme.normalizationOfIrreducible X.obj) xν)
+  exact Stacks.AlgebraicGeometry.finiteTypeLocallyConstantEquivContinuousModuleOfComparison B X _
+    (B.obj (Stacks.AlgebraicGeometry.Scheme.normalizationSchemeOfIrreducible X.obj) hν) xν Λ
+    (hinvariance (Stacks.AlgebraicGeometry.Scheme.universalHomeomorphism_normalization X.obj hX)) hnormal
+    (Stacks.AlgebraicGeometry.etaleFundamentalGroupContinuousMulEquivOfIsEquivalence
+      (Stacks.AlgebraicGeometry.Scheme.normalizationOfIrreducible X.obj) xν)
 
 end AlgebraicGeometry
 

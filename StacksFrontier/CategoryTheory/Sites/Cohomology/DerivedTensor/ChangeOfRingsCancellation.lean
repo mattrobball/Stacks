@@ -102,10 +102,10 @@ namespace AlgebraicGeometry.RingedToposSiteHom
 presenting `α ≫ β` is the composite of the ones presenting `α` and `β`: both underlying
 functors are the identity of the site, and the direct image along the identity is the identity
 functor of the category of sheaves, so no comparison intervenes. -/
-theorem coefficientChange_comp {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.coefficientChange_comp {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
     {O O' O'' : Sheaf J CommRingCat.{u}} (α : O ⟶ O') (β : O' ⟶ O'') :
-    (coefficientChange.{u, u, u} J α).comp (coefficientChange.{u, u, u} J β) =
-      coefficientChange.{u, u, u} J (α ≫ β) :=
+    (Stacks.AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α).comp (Stacks.AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J β) =
+      Stacks.AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J (α ≫ β) :=
   rfl
 
 end AlgebraicGeometry.RingedToposSiteHom
@@ -130,8 +130,8 @@ spelling because `AlgebraicGeometry.RingedToposSiteHom.comp` does not unfold at 
 transparency. -/
 theorem hasLeftDerivedFunctor_pullbackOnHomotopy_coefficientChange_comp (α : O ⟶ O')
     (β : O' ⟶ O'') :
-    (pullbackOnHomotopy ((RingedToposSiteHom.coefficientChange.{u, u, u} J α).comp
-        (RingedToposSiteHom.coefficientChange.{u, u, u} J β))).HasLeftDerivedFunctor
+    (pullbackOnHomotopy ((AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α).comp
+        (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J β))).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos J O).O))
         (ComplexShape.up ℤ)) :=
@@ -147,9 +147,9 @@ underlying morphism of sites is in both cases the identity functor of the site. 
 def derivedCoefficientChangeCompIso (α : O ⟶ O') (β : O' ⟶ O'') :
     derivedCoefficientChange α ⋙ derivedCoefficientChange β ≅
       derivedCoefficientChange (α ≫ β) :=
-  derivedPullbackCompIso (RingedToposSiteHom.coefficientChange.{u, u, u} J β)
-    (RingedToposSiteHom.coefficientChange.{u, u, u} J α)
-    (Functor.isMorphismOfSites_id J) (Functor.isMorphismOfSites_id J)
+  derivedPullbackCompIso (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J β)
+    (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α)
+    (CategoryTheory.Functor.isMorphismOfSites_id J) (CategoryTheory.Functor.isMorphismOfSites_id J)
 
 /-- The composition law is the canonical comparison of Stacks 0D6D: it is the unique map whose
 composite with the Stacks 06YY comparison for `α ≫ β` is the Stacks 06YY comparison for `α`,
@@ -160,8 +160,8 @@ available for the present isomorphism. -/
 @[simp]
 theorem derivedCoefficientChangeCompIso_hom (α : O ⟶ O') (β : O' ⟶ O'') :
     (derivedCoefficientChangeCompIso α β).hom =
-      derivedPullbackCompComparison (RingedToposSiteHom.coefficientChange.{u, u, u} J β)
-        (RingedToposSiteHom.coefficientChange.{u, u, u} J α) :=
+      derivedPullbackCompComparison (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J β)
+        (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α) :=
   rfl
 
 /-- The composition law for derived change of coefficients, stated against a given name `γ` for

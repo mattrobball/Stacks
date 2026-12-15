@@ -36,13 +36,15 @@ the latter, an automorphism group of a functor on a large category, lives one un
   **[Stacks, Tag 03VQ]**, `𝐆_{m,𝔽_p}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.TraceFormula
+open _root_.CategoryTheory Stacks.TraceFormula
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] compactSpace_gamma totallyDisconnectedSpace_gamma
 
@@ -65,8 +67,8 @@ theorem tameFundamentalGroup_hasAbstractTraceFormula (k : Type u) [Field k] [Fin
           (degree_surjective _),
         T.q = q ∧
           (∀ x : RestrictedProfiniteIntegers q,
-            frobenius (inverseCharacter q) * incl _ (Multiplicative.ofAdd x) *
-                (frobenius (inverseCharacter q))⁻¹ =
+            TraceFormula.frobenius (inverseCharacter q) * incl _ (Multiplicative.ofAdd x) *
+                (TraceFormula.frobenius (inverseCharacter q))⁻¹ =
               incl _ (Multiplicative.ofAdd ((qInv q : RestrictedProfiniteIntegers q) * x))) ∧
           (q : RestrictedProfiniteIntegers q) * (qInv q : RestrictedProfiniteIntegers q) = 1 ∧
           (∀ d, T.S d = Necklace.Orbits q d) ∧
@@ -98,8 +100,8 @@ theorem tameFundamentalGroup_zmod_hasAbstractTraceFormula (p : ℕ) [Fact p.Prim
           (degree_surjective _),
         T.q = p ∧
           (∀ x : RestrictedProfiniteIntegers p,
-            frobenius (inverseCharacter p) * incl _ (Multiplicative.ofAdd x) *
-                (frobenius (inverseCharacter p))⁻¹ =
+            TraceFormula.frobenius (inverseCharacter p) * incl _ (Multiplicative.ofAdd x) *
+                (TraceFormula.frobenius (inverseCharacter p))⁻¹ =
               incl _ (Multiplicative.ofAdd ((qInv p : RestrictedProfiniteIntegers p) * x))) ∧
           (p : RestrictedProfiniteIntegers p) * (qInv p : RestrictedProfiniteIntegers p) = 1 ∧
           (∀ d, T.S d = Necklace.Orbits p d) ∧
@@ -109,3 +111,4 @@ theorem tameFundamentalGroup_zmod_hasAbstractTraceFormula (p : ℕ) [Fact p.Prim
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

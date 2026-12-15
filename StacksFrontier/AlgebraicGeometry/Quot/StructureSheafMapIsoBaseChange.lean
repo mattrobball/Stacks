@@ -34,15 +34,17 @@ attribute.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.Sheaves.ToposPushforward
+open _root_.CategoryTheory Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The structure map `e♯ : 𝒪_Y ⟶ e_*𝒪_X` of an isomorphism `e` of algebraic spaces is an
 isomorphism. -/
@@ -90,3 +92,4 @@ theorem CoherentSituation.structureSheafMapIso_baseChange (D : CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

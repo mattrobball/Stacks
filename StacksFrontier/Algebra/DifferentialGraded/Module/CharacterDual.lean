@@ -69,6 +69,7 @@ where the parity operator contributes `(-1)^{-n-1} = -(-1)^n`.
 * [Stacks Project, Tag 09K3](https://stacks.math.columbia.edu/tag/09K3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -729,3 +730,4 @@ def dualRegularModule (A : DifferentialGradedAlgebra R) : DifferentialGradedModu
 end DifferentialGradedModule
 
 end
+end Stacks

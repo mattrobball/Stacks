@@ -39,9 +39,11 @@ Tag 09PQ uses to compute Tor.
 * [Stacks Project, Tag 09PN](https://stacks.math.columbia.edu/tag/09PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -120,3 +122,4 @@ public structure Resolution
 end DividedPowers.TateResolution
 
 end
+end Stacks

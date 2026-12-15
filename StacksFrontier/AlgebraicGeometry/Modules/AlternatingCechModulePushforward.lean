@@ -26,7 +26,7 @@ with the Čech differential and with alternating cochains.
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

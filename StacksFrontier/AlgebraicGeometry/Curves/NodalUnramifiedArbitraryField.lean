@@ -48,10 +48,10 @@ namespace AlgebraicGeometry
 
 /-- **The ground-field map to a residue field is functorial.**  For `i : Z ⟶ X` over `Spec k`
 the map `k ⟶ κ(z)` is the map `k ⟶ κ(i z)` followed by the residue field map of `i`. -/
-theorem fieldToResidue_comp {k : Type u} [Field k] {X Z : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.fieldToResidue_comp {k : Type u} [Field k] {X Z : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) (i : Z ⟶ X) (z : Z) :
-    fieldToResidue (i ≫ f) z = fieldToResidue f (i.base z) ≫ i.residueFieldMap z := by
-  rw [fieldToResidue_eq_residueFieldMap, fieldToResidue_eq_residueFieldMap,
+    Stacks.AlgebraicGeometry.fieldToResidue (i ≫ f) z = Stacks.AlgebraicGeometry.fieldToResidue f (i.base z) ≫ i.residueFieldMap z := by
+  rw [Stacks.AlgebraicGeometry.fieldToResidue_eq_residueFieldMap, Stacks.AlgebraicGeometry.fieldToResidue_eq_residueFieldMap,
     Scheme.residueFieldMap_comp, Category.assoc]
   rfl
 
@@ -66,9 +66,9 @@ finite extension of that field.**  It is a field of finite type over `k`, so Zar
 applies. -/
 theorem module_finite_fieldToResidue {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : X) (hx : IsClosed ({x} : Set X)) :
-    letI : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+    letI : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
     Module.Finite k (X.residueField x) := by
-  let : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+  let : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
   have : Algebra.FiniteType k (X.residueField x) :=
     Stacks.EtaleCohomology.finiteType_fieldToResidue f x hx
   exact finite_of_finite_type_of_isJacobsonRing k (X.residueField x)
@@ -78,20 +78,20 @@ form a tower.**  This is `AlgebraicGeometry.fieldToResidue_eq_residueFieldMap` r
 tower. -/
 theorem isScalarTower_residueField {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) (x : X) :
-    letI : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+    letI : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
     letI : Algebra k ((Spec (.of k)).residueField (f.base x)) :=
-      ((specFieldResidueIso k (f.base x)).inv).hom.toAlgebra
+      ((AlgebraicGeometry.specFieldResidueIso k (f.base x)).inv).hom.toAlgebra
     letI : Algebra ((Spec (.of k)).residueField (f.base x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
     IsScalarTower k ((Spec (.of k)).residueField (f.base x)) (X.residueField x) := by
-  let : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+  let : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
   let : Algebra k ((Spec (.of k)).residueField (f.base x)) :=
-    ((specFieldResidueIso k (f.base x)).inv).hom.toAlgebra
+    ((AlgebraicGeometry.specFieldResidueIso k (f.base x)).inv).hom.toAlgebra
   let : Algebra ((Spec (.of k)).residueField (f.base x)) (X.residueField x) :=
     (f.residueFieldMap x).hom.toAlgebra
   refine IsScalarTower.of_algebraMap_eq' ?_
-  change (fieldToResidue f x).hom = _
-  rw [fieldToResidue_eq_residueFieldMap]
+  change (AlgebraicGeometry.fieldToResidue f x).hom = _
+  rw [AlgebraicGeometry.fieldToResidue_eq_residueFieldMap]
   rfl
 
 end Stacks.Curves

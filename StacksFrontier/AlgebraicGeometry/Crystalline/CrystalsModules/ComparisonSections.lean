@@ -66,9 +66,10 @@ out in the module documentation of
 * [Stacks Project, Tag 07IT](https://stacks.math.columbia.edu/tag/07IT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -173,3 +174,4 @@ end SmallSite
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

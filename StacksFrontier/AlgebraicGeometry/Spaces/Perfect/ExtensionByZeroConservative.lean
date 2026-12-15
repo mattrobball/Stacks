@@ -41,12 +41,13 @@ and `CategoryTheory.Adjunction.leftAdjointUniq` carries the conclusion to any ot
 * [Stacks Project, Tag 04K5](https://stacks.math.columbia.edu/tag/04K5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂ u
 
@@ -58,7 +59,7 @@ theorem Limits.isZero_of_isZero_sigma {C : Type u₁} [Category.{v₁} C] [Pread
     {I : Type*} (K : I → C) [HasCoproduct K] (h : IsZero (∐ K)) (t : I) : IsZero (K t) := by
   classical
   have hsplit : Sigma.ι K t ≫
-      Sigma.desc (fun i => if hi : i = t then eqToHom (by rw [hi]) else 0) = 𝟙 (K t) := by
+      Limits.Sigma.desc (fun i => if hi : i = t then eqToHom (by rw [hi]) else 0) = 𝟙 (K t) := by
     simp
   rw [IsZero.iff_id_eq_zero, ← hsplit, h.eq_of_tgt (Sigma.ι K t) 0, zero_comp]
 
@@ -83,8 +84,9 @@ theorem Functor.isIso_of_isIso_map_of_reflects_isZero {A : Type u₁} [Category.
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A sheaf of modules on the small étale site of an algebraic space all of whose geometric
 stalks vanish is zero**: the geometric points are a conservative family by Stacks 04K5. -/
@@ -135,7 +137,7 @@ theorem isZero_of_isZero_etaleModuleLowerShriek (M : Modules.{u, u} B S hS X.obj
         ((SheafOfModules.toSheaf (etaleRingSheaf B S hS X)).obj M)) :=
     habelian.of_iso (EtaleShriekStalk.stalkExtensionByZeroIso B S hS f hf
       (geometricPointMap f.hom x) _).symm
-  exact Limits.isZero_of_isZero_sigma _ hsum (tautologicalGeometricPointLift B S hS f x)
+  exact CategoryTheory.Limits.isZero_of_isZero_sigma _ hsum (tautologicalGeometricPointLift B S hS f x)
 
 variable {shriek : Modules.{u, u} B S hS X.obj X.property ⥤ Modules.{u, u} B S hS Y.obj Y.property}
   (adj : shriek ⊣ etaleModulePullback.{u, u} B S hS f hf)
@@ -159,7 +161,7 @@ theorem isIso_of_isIso_map_leftAdjoint_etaleModulePullback [shriek.Additive]
     [PreservesFiniteLimits shriek] [PreservesFiniteColimits shriek]
     {M N : Modules.{u, u} B S hS X.obj X.property} (α : M ⟶
         N) (h : IsIso (shriek.map α)) : IsIso α :=
-  Functor.isIso_of_isIso_map_of_reflects_isZero shriek
+  CategoryTheory.Functor.isIso_of_isIso_map_of_reflects_isZero shriek
     (fun P hP => isZero_of_isZero_leftAdjoint_etaleModulePullback B S hS f hf adj P hP) α h
 
 attribute [local instance] HasDerivedCategory.standard
@@ -175,8 +177,9 @@ theorem isIso_of_isIso_mapDerivedCategory_map_leftAdjoint_etaleModulePullback [s
   rw [DerivedCategory.isIso_iff]
   intro n
   exact isIso_of_isIso_map_leftAdjoint_etaleModulePullback B S hS f hf adj _
-    ((shriek.isIso_mapDerivedCategory_map_iff φ).1 h n)
+    (((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff shriek φ)).1 h n)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

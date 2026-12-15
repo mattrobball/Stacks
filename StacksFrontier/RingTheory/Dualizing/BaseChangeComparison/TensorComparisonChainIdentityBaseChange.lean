@@ -18,7 +18,8 @@ tensors `(1 ⊗ k) ⊗ (1 ⊗ z)`, which is `1 ⊗ (k ⊗ z)`, in the form the c
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits StacksDraft.DerivedHom
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars CochainComplex.DerivedTensor
 open scoped ChangeOfRings
 
@@ -71,3 +72,4 @@ theorem isTensorBaseChangeIso_apply_bcTmulC (K P : CochainComplex (ModuleCat.{ma
   exact h2.trans (by rw [mul_one]; rfl)
 
 end Dualizing
+end Stacks

@@ -93,16 +93,18 @@ using the relative glueing of Stacks 01LG in the form of
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 open Stacks.GenericFlatness (finitePresentation_pullback)
 
 namespace AlgebraicGeometry.GlueingNearPoint
+open scoped _root_.AlgebraicGeometry
 
 
 universe u
 
 /-- An open neighbourhood of `s` which contains the fixed open `U`. -/
-public structure OpenNeighborhood (S : Scheme.{u}) (U : S.Opens) (s : S) where
+public structure OpenNeighborhood (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) where
   /-- The underlying open neighbourhood. -/
   V : S.Opens
   /-- The fixed open is contained in the neighbourhood. -/
@@ -112,11 +114,11 @@ public structure OpenNeighborhood (S : Scheme.{u}) (U : S.Opens) (s : S) where
 
 /-- A scheme of finite presentation over an open neighbourhood of `U ∪ {s}`. -/
 public structure FinitePresentationNeighborhoodModel
-    (S : Scheme.{u}) (U : S.Opens) (s : S) where
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) where
   /-- An open neighbourhood on which the model is defined. -/
   neighborhood : OpenNeighborhood S U s
   /-- The source scheme of the model. -/
-  source : Scheme.{u}
+  source : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism to the neighbourhood. -/
   hom : source ⟶ neighborhood.V.toScheme
   /-- The structure morphism is of finite presentation. -/
@@ -124,7 +126,7 @@ public structure FinitePresentationNeighborhoodModel
 
 namespace FinitePresentationNeighborhoodModel
 
-variable {S : Scheme.{u}} {U : S.Opens} {s : S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
 
 /-- A map of neighbourhood models consists of an inclusion of their bases and a compatible map
 of their source schemes. -/
@@ -161,7 +163,7 @@ public def restrictionMorphisms :
   fun X Y f => IsPullback f.left X.hom Y.hom (S.homOfLE f.base_le)
 
 private noncomputable def restrictNeighborhood
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s)
     (N : OpenNeighborhood S U s) (hN : N.V ≤ X.neighborhood.V) :
     FinitePresentationNeighborhoodModel S U s where
@@ -174,19 +176,19 @@ private noncomputable def restrictNeighborhood
     have := X.finitePresentation.2.2
     exact ⟨inferInstance, inferInstance, inferInstance⟩
 private noncomputable def restrictNeighborhoodHom
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s)
     (N : OpenNeighborhood S U s) (hN : N.V ≤ X.neighborhood.V) :
     X.restrictNeighborhood N hN ⟶ X :=
   ⟨hN, pullback.fst _ _, pullback.condition⟩
 private lemma restrictNeighborhoodHom_mem
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s)
     (N : OpenNeighborhood S U s) (hN : N.V ≤ X.neighborhood.V) :
     restrictionMorphisms (X.restrictNeighborhoodHom N hN) :=
   IsPullback.of_hasPullback _ _
 private lemma restrictionMorphisms_multiplicative
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     (restrictionMorphisms (S := S) (U := U) (s := s)).IsMultiplicative where
   id_mem X := by
     change IsPullback (𝟙 _) X.hom X.hom (S.homOfLE le_rfl)
@@ -196,7 +198,7 @@ private lemma restrictionMorphisms_multiplicative
     simpa using hf.paste_horiz hg
 attribute [local instance] restrictionMorphisms_multiplicative
 private lemma restrictionMorphisms_rightCalculus
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     (restrictionMorphisms (S := S) (U := U) (s := s)).HasRightCalculusOfFractions where
   exists_rightFraction {X Y} φ := by
     let N : OpenNeighborhood S U s :=
@@ -211,7 +213,7 @@ private lemma restrictionMorphisms_rightCalculus
           S.homOfLE φ.s.base_le := by
       rw [Category.assoc, φ.f.w, ← Category.assoc, t.w]
       apply (cancel_mono φ.Y'.neighborhood.V.ι).1
-      simp only [Category.assoc, Scheme.homOfLE_ι]
+      simp only [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
       exact congrArg (fun k ↦ P.hom ≫ k)
         (S.homOfLE_ι (show N.V ≤ Y.neighborhood.V from inf_le_right)).symm
     let f : P ⟶ Y :=
@@ -233,26 +235,26 @@ end FinitePresentationNeighborhoodModel
 /-- The filtered 2-colimit of categories of finite-presentation schemes over open
 neighbourhoods of `U ∪ {s}`.  It is modeled by inverting cartesian restriction morphisms in
 the total category of neighbourhood models. -/
-public abbrev FinitePresentationGerm (S : Scheme.{u}) (U : S.Opens) (s : S) :=
+public abbrev FinitePresentationGerm (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :=
   (FinitePresentationNeighborhoodModel.restrictionMorphisms
     (S := S) (U := U) (s := s)).Localization
 
 /-- The intersection of `U` with the local scheme of `S` at `s`. -/
 public noncomputable abbrev puncturedLocalScheme
-    (S : Scheme.{u}) (U : S.Opens) (s : S) : Scheme.{u} :=
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) : AlgebraicGeometry.Scheme.{u} :=
   ((S.fromSpecStalk s) ⁻¹ᵁ U).toScheme
 
 /-- Restriction from `U` to its pullback to the local scheme at `s`. -/
 public noncomputable def restrictOpenToPuncturedLocal
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     FinitePresentationOver U.toScheme ⥤
       FinitePresentationOver (puncturedLocalScheme S U s) :=
   finitePresentationBaseChange ((S.fromSpecStalk s) ∣_ U)
 
 /-- Restriction from the local scheme at `s` to the inverse image of `U`. -/
 public noncomputable def restrictLocalToPuncturedLocal
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
-    FinitePresentationOver (Spec (S.presheaf.stalk s)) ⥤
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
+    FinitePresentationOver (AlgebraicGeometry.Spec (S.presheaf.stalk s)) ⥤
       FinitePresentationOver (puncturedLocalScheme S U s) :=
   finitePresentationBaseChange (((S.fromSpecStalk s) ⁻¹ᵁ U).ι)
 
@@ -260,11 +262,11 @@ public noncomputable def restrictLocalToPuncturedLocal
 
 The comparison isomorphism on the punctured local scheme is equivalent to the pair of
 cartesian squares appearing in the source. -/
-public abbrev glueingDataNearPoint (S : Scheme.{u}) (U : S.Opens) (s : S) :=
+public abbrev glueingDataNearPoint (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :=
   IsoComma (restrictOpenToPuncturedLocal S U s) (restrictLocalToPuncturedLocal S U s)
 
 /-- Forget the neighbourhood, retaining the scheme's map to the ambient scheme. -/
-public def neighborhoodModelToAmbient (S : Scheme.{u}) (U : S.Opens) (s : S) :
+public def neighborhoodModelToAmbient (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     FinitePresentationNeighborhoodModel S U s ⥤ Over S where
   obj X := Over.mk (X.hom ≫ X.neighborhood.V.ι)
   map := fun {X Y} f => Over.homMk f.left (by
@@ -273,56 +275,56 @@ public def neighborhoodModelToAmbient (S : Scheme.{u}) (U : S.Opens) (s : S) :
     rw [← Category.assoc, f.w, Category.assoc, S.homOfLE_ι])
 
 /-- The open component of compatible gluing data, with its finite-presentation proof forgotten. -/
-public noncomputable def openComponent (S : Scheme.{u}) (U : S.Opens) (s : S) :
+public noncomputable def openComponent (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     glueingDataNearPoint S U s ⥤ Over U.toScheme where
   obj Z := Z.obj.left.obj
   map f := f.hom.left.hom
 
 /-- The local component of compatible gluing data, with its finite-presentation proof forgotten. -/
-public noncomputable def localComponent (S : Scheme.{u}) (U : S.Opens) (s : S) :
-    glueingDataNearPoint S U s ⥤ Over (Spec (S.presheaf.stalk s)) where
+public noncomputable def localComponent (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
+    glueingDataNearPoint S U s ⥤ Over (AlgebraicGeometry.Spec (S.presheaf.stalk s)) where
   obj Z := Z.obj.right.obj
   map f := f.hom.right.hom
 
 /-- The canonical comparison between restricting an `S`-scheme first to `U` and first to
 `Spec 𝒪_{S,s}`, and then to their common pullback. -/
-public noncomputable def canonicalOverlapIso (S : Scheme.{u}) (U : S.Opens) (s : S)
+public noncomputable def canonicalOverlapIso (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     (X : Over S) :
     (Over.pullback ((S.fromSpecStalk s) ∣_ U)).obj ((Over.pullback U.ι).obj X) ≅
       (Over.pullback (((S.fromSpecStalk s) ⁻¹ᵁ U).ι)).obj
         ((Over.pullback (S.fromSpecStalk s)).obj X) :=
   ((Over.pullbackComp ((S.fromSpecStalk s) ∣_ U) U.ι).app X).symm ≪≫
     eqToIso (congrArg (fun f ↦ (Over.pullback f).obj X)
-      (morphismRestrict_ι (S.fromSpecStalk s) U)) ≪≫
+      (AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk s) U)) ≪≫
     (Over.pullbackComp (((S.fromSpecStalk s) ⁻¹ᵁ U).ι) (S.fromSpecStalk s)).app X
 
 @[reducible] private noncomputable def FinitePresentationNeighborhoodModel.localBase
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s) :
-    Spec (S.presheaf.stalk s) ⟶ X.neighborhood.V.toScheme :=
-  IsOpenImmersion.lift X.neighborhood.V.ι (S.fromSpecStalk s) (by
+    AlgebraicGeometry.Spec (S.presheaf.stalk s) ⟶ X.neighborhood.V.toScheme :=
+  AlgebraicGeometry.IsOpenImmersion.lift X.neighborhood.V.ι (S.fromSpecStalk s) (by
     intro y hy
-    rw [Scheme.range_fromSpecStalk] at hy
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk] at hy
     exact ⟨⟨y, hy.mem_open X.neighborhood.V.isOpen X.neighborhood.mem_V⟩, rfl⟩)
 
 private lemma FinitePresentationNeighborhoodModel.localBase_fac
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s) :
     X.localBase ≫ X.neighborhood.V.ι = S.fromSpecStalk s := by
   dsimp [localBase]
-  exact IsOpenImmersion.lift_fac _ _ _
+  exact AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 private lemma FinitePresentationNeighborhoodModel.openBase_comp
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     {X Y : FinitePresentationNeighborhoodModel S U s}
     (f : X ⟶ Y) :
     S.homOfLE X.neighborhood.le_V ≫ S.homOfLE f.base_le =
       S.homOfLE Y.neighborhood.le_V := by
   apply (cancel_mono Y.neighborhood.V.ι).1
-  simp only [Category.assoc, Scheme.homOfLE_ι]
+  simp only [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
 
 private lemma FinitePresentationNeighborhoodModel.localBase_comp
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     {X Y : FinitePresentationNeighborhoodModel S U s}
     (f : X ⟶ Y) :
     X.localBase ≫ S.homOfLE f.base_le = Y.localBase := by
@@ -330,41 +332,41 @@ private lemma FinitePresentationNeighborhoodModel.localBase_comp
   calc
     (X.localBase ≫ S.homOfLE f.base_le) ≫ Y.neighborhood.V.ι =
         X.localBase ≫ X.neighborhood.V.ι := by
-          rw [Category.assoc, Scheme.homOfLE_ι]
+          rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
     _ = S.fromSpecStalk s := X.localBase_fac
     _ = Y.localBase ≫ Y.neighborhood.V.ι := Y.localBase_fac.symm
 
 private lemma FinitePresentationNeighborhoodModel.id_left
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s) :
     (𝟙 X : X ⟶ X).left = 𝟙 X.source := rfl
 
 private lemma FinitePresentationNeighborhoodModel.comp_left
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     {X Y Z : FinitePresentationNeighborhoodModel S U s}
     (f : X ⟶ Y) (g : Y ⟶ Z) : (f ≫ g).left = f.left ≫ g.left := rfl
 
 private noncomputable def FinitePresentationNeighborhoodModel.asFinitePresentationOver
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s) :
     FinitePresentationOver X.neighborhood.V.toScheme :=
   ⟨Over.mk X.hom, X.finitePresentation⟩
 
 @[reducible] private noncomputable def FinitePresentationNeighborhoodModel.openRestriction
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s) : FinitePresentationOver U.toScheme :=
   (finitePresentationBaseChange (S.homOfLE X.neighborhood.le_V)).obj X.asFinitePresentationOver
 
 @[reducible] private noncomputable def FinitePresentationNeighborhoodModel.localRestriction
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s) :
-    FinitePresentationOver (Spec (S.presheaf.stalk s)) :=
+    FinitePresentationOver (AlgebraicGeometry.Spec (S.presheaf.stalk s)) :=
   (finitePresentationBaseChange X.localBase).obj X.asFinitePresentationOver
 
 private noncomputable def FinitePresentationNeighborhoodModel.restrictMap
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     {X Y : FinitePresentationNeighborhoodModel S U s}
-    (f : X ⟶ Y) {T : Scheme.{u}}
+    (f : X ⟶ Y) {T : AlgebraicGeometry.Scheme.{u}}
     (p : T ⟶ X.neighborhood.V.toScheme) (q : T ⟶ Y.neighborhood.V.toScheme)
     (hpq : p ≫ S.homOfLE f.base_le = q) :
     (Over.pullback p).obj (Over.mk X.hom) ⟶ (Over.pullback q).obj (Over.mk Y.hom) := by
@@ -383,7 +385,7 @@ private noncomputable def FinitePresentationNeighborhoodModel.restrictMap
     exact pullback.lift_snd _ _ _)
 
 private noncomputable def neighborhoodModelOpenPullback
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     FinitePresentationNeighborhoodModel S U s ⥤ Over U.toScheme where
   obj X := (Over.pullback (S.homOfLE X.neighborhood.le_V)).obj (Over.mk X.hom)
   map := fun {X Y} f => FinitePresentationNeighborhoodModel.restrictMap f
@@ -402,9 +404,9 @@ private noncomputable def neighborhoodModelOpenPullback
         Category.assoc]
 
 private noncomputable def neighborhoodModelLocalPullback
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     FinitePresentationNeighborhoodModel S U s ⥤
-      Over (Spec (S.presheaf.stalk s)) where
+      Over (AlgebraicGeometry.Spec (S.presheaf.stalk s)) where
   obj X := (Over.pullback X.localBase).obj (Over.mk X.hom)
   map := fun {X Y} f => FinitePresentationNeighborhoodModel.restrictMap f
     X.localBase Y.localBase (FinitePresentationNeighborhoodModel.localBase_comp f)
@@ -421,16 +423,16 @@ private noncomputable def neighborhoodModelLocalPullback
         Category.assoc]
 
 private lemma FinitePresentationNeighborhoodModel.overlapBase_eq
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s) :
     (S.fromSpecStalk s ∣_ U) ≫ S.homOfLE X.neighborhood.le_V =
       (((S.fromSpecStalk s) ⁻¹ᵁ U).ι) ≫ X.localBase := by
   apply (cancel_mono X.neighborhood.V.ι).1
-  simp only [Category.assoc, Scheme.homOfLE_ι,
-    FinitePresentationNeighborhoodModel.localBase_fac, morphismRestrict_ι]
+  simp only [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι,
+    FinitePresentationNeighborhoodModel.localBase_fac, AlgebraicGeometry.morphismRestrict_ι]
 
 private noncomputable def FinitePresentationNeighborhoodModel.overlapIso
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s) :
     (restrictOpenToPuncturedLocal S U s).obj X.openRestriction ≅
       (restrictLocalToPuncturedLocal S U s).obj X.localRestriction := by
@@ -460,7 +462,7 @@ private noncomputable def FinitePresentationNeighborhoodModel.overlapIso
         _ = _ := by simp [e₁, pullbackLeftPullbackSndIso_hom_snd]))
 
 @[reducible] private noncomputable def neighborhoodModelOpenRestrictionFunctor
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     FinitePresentationNeighborhoodModel S U s ⥤ FinitePresentationOver U.toScheme :=
   (show ObjectProperty (Over U.toScheme) from
     fun Y ↦ FinitePresentation Y.hom).lift
@@ -468,16 +470,16 @@ private noncomputable def FinitePresentationNeighborhoodModel.overlapIso
       (fun X ↦ X.openRestriction.property)
 
 @[reducible] private noncomputable def neighborhoodModelLocalRestrictionFunctor
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     FinitePresentationNeighborhoodModel S U s ⥤
-      FinitePresentationOver (Spec (S.presheaf.stalk s)) :=
-  (show ObjectProperty (Over (Spec (S.presheaf.stalk s))) from
+      FinitePresentationOver (AlgebraicGeometry.Spec (S.presheaf.stalk s)) :=
+  (show ObjectProperty (Over (AlgebraicGeometry.Spec (S.presheaf.stalk s))) from
     fun Y ↦ FinitePresentation Y.hom).lift
       (neighborhoodModelLocalPullback S U s)
       (fun X ↦ X.localRestriction.property)
 
 private lemma FinitePresentationNeighborhoodModel.overlapIso_hom_fst
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s) :
         X.overlapIso.hom.hom.left ≫
         pullback.fst (pullback.snd X.hom X.localBase) (((S.fromSpecStalk s) ⁻¹ᵁ U).ι) ≫
@@ -506,7 +508,7 @@ private lemma FinitePresentationNeighborhoodModel.overlapIso_hom_fst
     _ = _ := by simp [e₁, pullbackLeftPullbackSndIso_hom_fst]
 
 private lemma FinitePresentationNeighborhoodModel.openOverlapMap_fst
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     {X Y : FinitePresentationNeighborhoodModel S U s} (f : X ⟶ Y) :
     ((restrictOpenToPuncturedLocal S U s).map
       ((neighborhoodModelOpenRestrictionFunctor S U s).map f)).hom.left ≫
@@ -525,7 +527,7 @@ private lemma FinitePresentationNeighborhoodModel.openOverlapMap_fst
   rw [pullback.lift_fst]
 
 private lemma FinitePresentationNeighborhoodModel.localOverlapMap_fst
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     {X Y : FinitePresentationNeighborhoodModel S U s} (f : X ⟶ Y) :
     ((restrictLocalToPuncturedLocal S U s).map
       ((neighborhoodModelLocalRestrictionFunctor S U s).map f)).hom.left ≫
@@ -544,7 +546,7 @@ private lemma FinitePresentationNeighborhoodModel.localOverlapMap_fst
   rw [pullback.lift_fst]
 
 private lemma FinitePresentationNeighborhoodModel.overlapIso_naturality
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     {X Y : FinitePresentationNeighborhoodModel S U s} (f : X ⟶ Y) :
     (restrictOpenToPuncturedLocal S U s).map
         ((neighborhoodModelOpenRestrictionFunctor S U s).map f) ≫
@@ -610,7 +612,7 @@ private lemma FinitePresentationNeighborhoodModel.overlapIso_naturality
 
 
 private lemma pullback_map_isIso_of_isPullback
-    {P X B C T : Scheme.{u}}
+    {P X B C T : AlgebraicGeometry.Scheme.{u}}
     {f₁ : P ⟶ X} {f₂ : P ⟶ B} {g₁ : X ⟶ C} {g₂ : B ⟶ C}
     (h : IsPullback f₁ f₂ g₁ g₂) (p : T ⟶ B) (q : T ⟶ C)
     (hq : p ≫ g₂ = q) [HasPullback f₂ p] [HasPullback g₁ q] :
@@ -635,7 +637,7 @@ private lemma pullback_map_isIso_of_isPullback
   have hw : m ≫ pullback.snd g₁ q = pullback.snd f₂ p ≫ 𝟙 T := by
     rw [hmSnd]
     simp
-  have hExt : ∀ ⦃Z : Scheme.{u}⦄ ⦃a b : Z ⟶ pullback f₂ p⦄,
+  have hExt : ∀ ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ ⦃a b : Z ⟶ pullback f₂ p⦄,
       a ≫ m = b ≫ m → a ≫ pullback.snd f₂ p = b ≫ pullback.snd f₂ p → a = b := by
     intro Z a b hak hbk
     apply pullback.hom_ext
@@ -651,7 +653,7 @@ private lemma pullback_map_isIso_of_isPullback
           _ = b ≫ (pullback.fst f₂ p ≫ f₂) := (congrArg (fun t => b ≫ t) pullback.condition).symm
           _ = (b ≫ pullback.fst f₂ p) ≫ f₂ := by simp only [Category.assoc]
     · exact hbk
-  have hLift : ∀ ⦃Z : Scheme.{u}⦄ (a : Z ⟶ pullback g₁ q) (b : Z ⟶ T),
+  have hLift : ∀ ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ (a : Z ⟶ pullback g₁ q) (b : Z ⟶ T),
       a ≫ pullback.snd g₁ q = b ≫ 𝟙 T →
       ∃ l : Z ⟶ pullback f₂ p, l ≫ m = a ∧ l ≫ pullback.snd f₂ p = b := by
     intro Z a b hab
@@ -687,7 +689,7 @@ private lemma pullback_map_isIso_of_isPullback
   exact hm.isIso_fst_of_isIso
 
 private lemma FinitePresentationNeighborhoodModel.openRestrictionMap_isIso
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     {X Y : FinitePresentationNeighborhoodModel S U s} (f : X ⟶ Y)
     (hf : FinitePresentationNeighborhoodModel.restrictionMorphisms f) :
     IsIso ((neighborhoodModelOpenRestrictionFunctor S U s).map f) := by
@@ -709,12 +711,12 @@ private lemma FinitePresentationNeighborhoodModel.openRestrictionMap_isIso
     (hq := FinitePresentationNeighborhoodModel.openBase_comp f)
 
 private lemma FinitePresentationNeighborhoodModel.localRestrictionMap_isIso
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     {X Y : FinitePresentationNeighborhoodModel S U s} (f : X ⟶ Y)
     (hf : FinitePresentationNeighborhoodModel.restrictionMorphisms f) :
     IsIso ((neighborhoodModelLocalRestrictionFunctor S U s).map f) := by
   rw [← ObjectProperty.isIso_hom_iff]
-  rw [← isIso_iff_of_reflects_iso _ (Over.forget (Spec (S.presheaf.stalk s)))]
+  rw [← isIso_iff_of_reflects_iso _ (Over.forget (AlgebraicGeometry.Spec (S.presheaf.stalk s)))]
   change IsPullback f.left X.hom Y.hom (S.homOfLE f.base_le) at hf
   rw [Over.forget_map]
   dsimp [neighborhoodModelLocalRestrictionFunctor, neighborhoodModelLocalPullback,
@@ -731,7 +733,7 @@ private lemma FinitePresentationNeighborhoodModel.localRestrictionMap_isIso
     (hq := FinitePresentationNeighborhoodModel.localBase_comp f)
 
 private noncomputable def neighborhoodModelToGlueingData
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     FinitePresentationNeighborhoodModel S U s ⥤ glueingDataNearPoint S U s :=
   (show ObjectProperty (Comma (restrictOpenToPuncturedLocal S U s)
       (restrictLocalToPuncturedLocal S U s)) from fun X ↦ IsIso X.hom).lift
@@ -760,7 +762,7 @@ private lemma commaMorphism_isIso_of_isIso_left_right
   · apply Comma.hom_ext <;> simp [g]
 
 private lemma neighborhoodModelToGlueingData_inverts_restriction
-    (S : Scheme.{u}) (U : S.Opens) (s : S)
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     {X Y : FinitePresentationNeighborhoodModel S U s} (f : X ⟶ Y)
     (hf : FinitePresentationNeighborhoodModel.restrictionMorphisms f) :
     IsIso ((neighborhoodModelToGlueingData S U s).map f) := by
@@ -770,7 +772,7 @@ private lemma neighborhoodModelToGlueingData_inverts_restriction
   · exact FinitePresentationNeighborhoodModel.localRestrictionMap_isIso f hf
 
 private noncomputable def finitePresentationGermToGlueingData
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     FinitePresentationGerm S U s ⥤ glueingDataNearPoint S U s :=
   Localization.Construction.lift
       (W := FinitePresentationNeighborhoodModel.restrictionMorphisms
@@ -781,14 +783,14 @@ private noncomputable def finitePresentationGermToGlueingData
         exact neighborhoodModelToGlueingData_inverts_restriction S U s f hf)
 
 private lemma finitePresentationGermToGlueingData_fac
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     (FinitePresentationNeighborhoodModel.restrictionMorphisms
       (S := S) (U := U) (s := s)).Q ⋙ finitePresentationGermToGlueingData S U s =
       neighborhoodModelToGlueingData S U s :=
   Localization.Construction.fac _ _
 
 private noncomputable def pullback_factorization_iso
-    {X V S B : Scheme.{u}} (f : X ⟶ V) (j : V ⟶ S)
+    {X V S B : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ V) (j : V ⟶ S)
     (k : B ⟶ V) (b : B ⟶ S) (hkj : k ≫ j = b)
     [Mono j] [HasPullback f k] [HasPullback (f ≫ j) b] :
     pullback f k ≅ pullback (f ≫ j) b := by
@@ -842,7 +844,7 @@ private noncomputable def pullback_factorization_iso
           rw [pullback.lift_snd]
 
 private noncomputable def FinitePresentationNeighborhoodModel.openAmbientIso
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s) :
     (Over.pullback (S.homOfLE X.neighborhood.le_V)).obj (Over.mk X.hom) ≅
       (Over.pullback U.ι).obj
@@ -853,7 +855,7 @@ private noncomputable def FinitePresentationNeighborhoodModel.openAmbientIso
       exact pullback.lift_snd _ _ _)
 
 private noncomputable def FinitePresentationNeighborhoodModel.localAmbientIso
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s) :
     (Over.pullback X.localBase).obj (Over.mk X.hom) ≅
       (Over.pullback (S.fromSpecStalk s)).obj
@@ -875,7 +877,7 @@ private lemma pullback_eqToIso_fst {C : Type*} [Category C] [HasPullbacks C]
   simp
 
 private lemma canonicalOverlapIso_hom_fst
-    (S : Scheme.{u}) (U : S.Opens) (s : S) (X : Over S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) (X : Over S) :
     (canonicalOverlapIso S U s X).hom.left ≫
       pullback.fst (pullback.snd X.hom (S.fromSpecStalk s))
         (((S.fromSpecStalk s) ⁻¹ᵁ U).ι) ≫
@@ -885,10 +887,10 @@ private lemma canonicalOverlapIso_hom_fst
   simp only [canonicalOverlapIso, Iso.trans_hom, Iso.symm_hom, Over.comp_left,
     Category.assoc, Iso.app_hom, Iso.app_inv]
   rw [pullbackComp_hom_fst, pullback_eqToIso_fst, pullbackComp_inv_fst]
-  exact morphismRestrict_ι _ _
+  exact AlgebraicGeometry.morphismRestrict_ι _ _
 
 private noncomputable def neighborhoodModelOpenAmbientIso
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     neighborhoodModelToGlueingData S U s ⋙ openComponent S U s ≅
       neighborhoodModelToAmbient S U s ⋙ Over.pullback U.ι :=
   NatIso.ofComponents (fun X ↦ X.openAmbientIso) (by
@@ -906,7 +908,7 @@ private noncomputable def neighborhoodModelOpenAmbientIso
         pullback.lift_fst_assoc])
 
 private noncomputable def neighborhoodModelLocalAmbientIso
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     neighborhoodModelToGlueingData S U s ⋙ localComponent S U s ≅
       neighborhoodModelToAmbient S U s ⋙ Over.pullback (S.fromSpecStalk s) :=
   NatIso.ofComponents (fun X ↦ X.localAmbientIso) (by
@@ -931,14 +933,14 @@ public lemma over_pullback_map_fst {C : Type*} [Category C] [HasPullbacks C]
   simp [Over.pullback]
 
 private lemma FinitePresentationNeighborhoodModel.openAmbientIso_hom_fst
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s) :
     X.openAmbientIso.hom.left ≫ pullback.fst (X.hom ≫ X.neighborhood.V.ι) U.ι =
       pullback.fst X.hom (S.homOfLE X.neighborhood.le_V) := by
   simp [FinitePresentationNeighborhoodModel.openAmbientIso, pullback_factorization_iso]
 
 private lemma FinitePresentationNeighborhoodModel.localAmbientIso_hom_fst
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     (X : FinitePresentationNeighborhoodModel S U s) :
     X.localAmbientIso.hom.left ≫
       pullback.fst (X.hom ≫ X.neighborhood.V.ι) (S.fromSpecStalk s) =
@@ -946,7 +948,7 @@ private lemma FinitePresentationNeighborhoodModel.localAmbientIso_hom_fst
   simp [FinitePresentationNeighborhoodModel.localAmbientIso, pullback_factorization_iso]
 
 private lemma neighborhoodModel_overlapComparison
-    (S : Scheme.{u}) (U : S.Opens) (s : S)
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     (X : FinitePresentationNeighborhoodModel S U s) :
     (Over.pullback ((S.fromSpecStalk s) ∣_ U)).map X.openAmbientIso.hom ≫
       (canonicalOverlapIso S U s (Over.mk (X.hom ≫ X.neighborhood.V.ι))).hom =
@@ -986,7 +988,7 @@ private lemma neighborhoodModel_overlapComparison
 /-- Compatibility of projection isomorphisms with the actual cartesian comparison on the
 punctured local scheme. This ensures that the equivalence identifies the whole restriction
 diagram, rather than only its open and local vertices. -/
-public def overlapComparisonCompatible (S : Scheme.{u}) (U : S.Opens) (s : S)
+public def overlapComparisonCompatible (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     (e : FinitePresentationGerm S U s ≌ glueingDataNearPoint S U s)
     (a : ((FinitePresentationNeighborhoodModel.restrictionMorphisms
       (S := S) (U := U) (s := s)).Q ⋙ e.functor ⋙ openComponent S U s) ≅
@@ -1014,44 +1016,44 @@ public def overlapComparisonCompatible (S : Scheme.{u}) (U : S.Opens) (s : S)
     c ≫
       (Over.pullback (((S.fromSpecStalk s) ⁻¹ᵁ U).ι)).map bX
 
-private abbrev AffineNeighborhood (S : Scheme.{u}) (s : S) :=
-  {V : S.Opens // IsAffineOpen V ∧ s ∈ V}
-private lemma affineNeighborhood_nonempty (S : Scheme.{u}) (s : S) :
+private abbrev AffineNeighborhood (S : AlgebraicGeometry.Scheme.{u}) (s : S) :=
+  {V : S.Opens // AlgebraicGeometry.IsAffineOpen V ∧ s ∈ V}
+private lemma affineNeighborhood_nonempty (S : AlgebraicGeometry.Scheme.{u}) (s : S) :
     Nonempty (AffineNeighborhood S s) := by
-  obtain ⟨V, hV, hs, _⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := s) trivial
+  obtain ⟨V, hV, hs, _⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := s) trivial
   exact ⟨⟨V, hV, hs⟩⟩
 attribute [local instance] affineNeighborhood_nonempty
-private lemma affineNeighborhood_isCofiltered (S : Scheme.{u}) (s : S) :
+private lemma affineNeighborhood_isCofiltered (S : AlgebraicGeometry.Scheme.{u}) (s : S) :
     IsCofiltered (AffineNeighborhood S s) where
   cone_objs V W := by
-    obtain ⟨T, hT, hs, hle⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨T, hT, hs, hle⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (U := V.val ⊓ W.val) (x := s) ⟨V.property.2, W.property.2⟩
     exact ⟨⟨T, hT, hs⟩, homOfLE (hle.trans inf_le_left),
       homOfLE (hle.trans inf_le_right), trivial⟩
   cone_maps {V W} f g := ⟨V, 𝟙 V, Subsingleton.elim _ _⟩
 attribute [local instance] affineNeighborhood_isCofiltered
-private def affineNeighborhoodInclusion (S : Scheme.{u}) (s : S) :
+private def affineNeighborhoodInclusion (S : AlgebraicGeometry.Scheme.{u}) (s : S) :
     AffineNeighborhood S s ⥤ OpenNhds s :=
   (show Monotone (fun V : AffineNeighborhood S s ↦
     (⟨V.val, V.property.2⟩ : OpenNhds s)) from fun _ _ h ↦ h).functor
-private lemma affineNeighborhoodInclusion_initial (S : Scheme.{u}) (s : S) :
+private lemma affineNeighborhoodInclusion_initial (S : AlgebraicGeometry.Scheme.{u}) (s : S) :
     (affineNeighborhoodInclusion S s).Initial := by
   apply Functor.initial_of_exists_of_isCofiltered
   · intro V
-    obtain ⟨W, hW, hs, hle⟩ := exists_isAffineOpen_mem_and_subset V.property
+    obtain ⟨W, hW, hs, hle⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset V.property
     exact ⟨⟨W, hW, hs⟩, ⟨homOfLE hle⟩⟩
   · intro V W f g
     exact ⟨W, 𝟙 _, Subsingleton.elim _ _⟩
 attribute [local instance] affineNeighborhoodInclusion_initial
-@[reducible] private noncomputable def affineNeighborhoodDiagram (S : Scheme.{u}) (s : S) :
-    AffineNeighborhood S s ⥤ Scheme.{u} where
+@[reducible] private noncomputable def affineNeighborhoodDiagram (S : AlgebraicGeometry.Scheme.{u}) (s : S) :
+    AffineNeighborhood S s ⥤ AlgebraicGeometry.Scheme.{u} where
   obj V := V.val.toScheme
   map f := S.homOfLE (leOfHom f)
   map_id V := by simp
   map_comp f g := by simp
-@[reducible] private noncomputable def affineNeighborhoodCone (S : Scheme.{u}) (s : S) :
+@[reducible] private noncomputable def affineNeighborhoodCone (S : AlgebraicGeometry.Scheme.{u}) (s : S) :
     Cone (affineNeighborhoodDiagram S s) where
-  pt := Spec (S.presheaf.stalk s)
+  pt := AlgebraicGeometry.Spec (S.presheaf.stalk s)
   π :=
     { app := fun V ↦ V.val.fromSpecStalkOfMem s V.property.2
       naturality := by
@@ -1059,28 +1061,28 @@ attribute [local instance] affineNeighborhoodInclusion_initial
         dsimp [affineNeighborhoodDiagram]
         apply (cancel_mono W.val.ι).1
         simp }
-private noncomputable def affineNeighborhoodRingCocone (S : Scheme.{u}) (s : S) :=
+private noncomputable def affineNeighborhoodRingCocone (S : AlgebraicGeometry.Scheme.{u}) (s : S) :=
   (colimit.cocone ((OpenNhds.inclusion s).op ⋙ S.presheaf)).whisker
     (affineNeighborhoodInclusion S s).op
-private noncomputable def affineNeighborhoodRingIsColimit (S : Scheme.{u}) (s : S) :
+private noncomputable def affineNeighborhoodRingIsColimit (S : AlgebraicGeometry.Scheme.{u}) (s : S) :
     IsColimit (affineNeighborhoodRingCocone S s) :=
   (Functor.Final.isColimitWhiskerEquiv (affineNeighborhoodInclusion S s).op _).symm
     (colimit.isColimit _)
-private noncomputable def affineNeighborhoodSpecCone (S : Scheme.{u}) (s : S) :=
-  Scheme.Spec.mapCone (coneRightOpOfCocone (affineNeighborhoodRingCocone S s))
-private noncomputable def affineNeighborhoodSpecIsLimit (S : Scheme.{u}) (s : S) :
+private noncomputable def affineNeighborhoodSpecCone (S : AlgebraicGeometry.Scheme.{u}) (s : S) :=
+  AlgebraicGeometry.Scheme.Spec.mapCone (coneRightOpOfCocone (affineNeighborhoodRingCocone S s))
+private noncomputable def affineNeighborhoodSpecIsLimit (S : AlgebraicGeometry.Scheme.{u}) (s : S) :
     IsLimit (affineNeighborhoodSpecCone S s) :=
-  isLimitOfPreserves Scheme.Spec
+  isLimitOfPreserves AlgebraicGeometry.Scheme.Spec
     (isLimitConeRightOpOfCocone _ (affineNeighborhoodRingIsColimit S s))
-private noncomputable def affineNeighborhoodToSpec (S : Scheme.{u}) (s : S) :
+private noncomputable def affineNeighborhoodToSpec (S : AlgebraicGeometry.Scheme.{u}) (s : S) :
     affineNeighborhoodDiagram S s ≅
       (((affineNeighborhoodInclusion S s).op ⋙
-        ((OpenNhds.inclusion s).op ⋙ S.presheaf)).rightOp ⋙ Scheme.Spec) :=
+        ((OpenNhds.inclusion s).op ⋙ S.presheaf)).rightOp ⋙ AlgebraicGeometry.Scheme.Spec) :=
   NatIso.ofComponents (fun V ↦ V.property.1.isoSpec) (by
     intro V W f
     dsimp [affineNeighborhoodDiagram]
-    exact (Scheme.Opens.toSpecΓ_SpecMap_presheaf_map V.val W.val (leOfHom f)).symm)
-private noncomputable def affineNeighborhoodIsLimit (S : Scheme.{u}) (s : S) :
+    exact (AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_presheaf_map V.val W.val (leOfHom f)).symm)
+private noncomputable def affineNeighborhoodIsLimit (S : AlgebraicGeometry.Scheme.{u}) (s : S) :
     IsLimit (affineNeighborhoodCone S s) := by
   apply (IsLimit.postcomposeHomEquiv (affineNeighborhoodToSpec S s) _).toFun
   apply (affineNeighborhoodSpecIsLimit S s).ofIsoLimit
@@ -1088,20 +1090,20 @@ private noncomputable def affineNeighborhoodIsLimit (S : Scheme.{u}) (s : S) :
   intro V
   dsimp [affineNeighborhoodSpecCone, affineNeighborhoodCone, affineNeighborhoodRingCocone,
     affineNeighborhoodToSpec, affineNeighborhoodInclusion]
-  change Spec.map (S.presheaf.germ V.val s V.property.2) =
+  change AlgebraicGeometry.Spec.map (S.presheaf.germ V.val s V.property.2) =
     𝟙 _ ≫ V.val.fromSpecStalkOfMem s V.property.2 ≫ V.property.1.isoSpec.hom
-  simpa only [Category.id_comp, IsAffineOpen.isoSpec_hom] using
-    (Scheme.Opens.fromSpecStalkOfMem_toSpecΓ V.val s V.property.2).symm
-private lemma affineNeighborhoodDiagram_isAffine (S : Scheme.{u}) (s : S)
-    (V : AffineNeighborhood S s) : IsAffine ((affineNeighborhoodDiagram S s).obj V) :=
+  simpa only [Category.id_comp, AlgebraicGeometry.IsAffineOpen.isoSpec_hom] using
+    (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_toSpecΓ V.val s V.property.2).symm
+private lemma affineNeighborhoodDiagram_isAffine (S : AlgebraicGeometry.Scheme.{u}) (s : S)
+    (V : AffineNeighborhood S s) : AlgebraicGeometry.IsAffine ((affineNeighborhoodDiagram S s).obj V) :=
   V.property.1
 attribute [local instance] affineNeighborhoodDiagram_isAffine
-private lemma affineNeighborhoodDiagram_isAffineHom (S : Scheme.{u}) (s : S)
+private lemma affineNeighborhoodDiagram_isAffineHom (S : AlgebraicGeometry.Scheme.{u}) (s : S)
     {V W : AffineNeighborhood S s} (f : V ⟶ W) :
-    IsAffineHom ((affineNeighborhoodDiagram S s).map f) := by infer_instance
+    AlgebraicGeometry.IsAffineHom ((affineNeighborhoodDiagram S s).map f) := by infer_instance
 attribute [local instance] affineNeighborhoodDiagram_isAffineHom
-private lemma exists_affineNeighborhood_model (S : Scheme.{u}) (s : S)
-    (X : Over (Spec (S.presheaf.stalk s))) (hX : FinitePresentation X.hom) :
+private lemma exists_affineNeighborhood_model (S : AlgebraicGeometry.Scheme.{u}) (s : S)
+    (X : Over (AlgebraicGeometry.Spec (S.presheaf.stalk s))) (hX : FinitePresentation X.hom) :
     ∃ (V : AffineNeighborhood S s) (Y : Over V.val.toScheme),
       FinitePresentation Y.hom ∧
       Nonempty (X ≅ (Over.pullback (V.val.fromSpecStalkOfMem s V.property.2)).obj Y) :=
@@ -1110,7 +1112,7 @@ private lemma exists_affineNeighborhood_model (S : Scheme.{u}) (s : S)
     (affineNeighborhoodCone S s) (affineNeighborhoodIsLimit S s) X hX
 
 private lemma eventually_eq_affineNeighborhood_morphism
-    (S : Scheme.{u}) (s : S) (V : AffineNeighborhood S s)
+    (S : AlgebraicGeometry.Scheme.{u}) (s : S) (V : AffineNeighborhood S s)
     (X Y : Over ((affineNeighborhoodDiagram S s).obj V))
     (hX : FinitePresentation X.hom)
     (hY : FinitePresentation Y.hom)
@@ -1125,7 +1127,7 @@ private lemma eventually_eq_affineNeighborhood_morphism
     (affineNeighborhoodIsLimit S s) V X Y hX hY f g hfg
 
 private lemma overPullback_hom_ext_of_fst
-    {S T : Scheme.{u}} (p : T ⟶ S) (X : Over S) {Y : Over T}
+    {S T : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ S) (X : Over S) {Y : Over T}
     (f g : Y ⟶ (Over.pullback p).obj X)
     (h : f.left ≫ pullback.fst X.hom p = g.left ≫ pullback.fst X.hom p) :
     f = g :=
@@ -1134,7 +1136,7 @@ private lemma overPullback_hom_ext_of_fst
 /-- The comparison between iterated pullback to a cone point and direct pullback to that
 point. -/
 private noncomputable def conePullbackComparison
-    {I : Type*} [Category I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+    {I : Type*} [Category I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
     {j i : I} (e : j ⟶ i) (X : Over (D.obj i)) :
     (Over.pullback (c.π.app j)).obj ((Over.pullback (D.map e)).obj X) ≅
       (Over.pullback (c.π.app i)).obj X :=
@@ -1142,7 +1144,7 @@ private noncomputable def conePullbackComparison
     eqToIso (congrArg (fun f ↦ (Over.pullback f).obj X) (c.w e))
 
 private lemma conePullbackComparison_hom_fst
-    {I : Type*} [Category I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+    {I : Type*} [Category I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
     {j i : I} (e : j ⟶ i) (X : Over (D.obj i)) :
     (conePullbackComparison D c e X).hom.left ≫
       pullback.fst X.hom (c.π.app i) =
@@ -1155,7 +1157,7 @@ private lemma conePullbackComparison_hom_fst
   · exact c.w e
 
 private lemma conePullbackComparison_eq_of_hom_fst
-    {I : Type*} [Category I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+    {I : Type*} [Category I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
     {j i : I} (e : j ⟶ i) (X : Over (D.obj i))
     (α : (Over.pullback (c.π.app j)).obj ((Over.pullback (D.map e)).obj X) ≅
       (Over.pullback (c.π.app i)).obj X)
@@ -1169,7 +1171,7 @@ private lemma conePullbackComparison_eq_of_hom_fst
     (hα.trans (conePullbackComparison_hom_fst D c e X).symm)
 
 private lemma conePullbackComparison_naturality
-    {I : Type*} [Category I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+    {I : Type*} [Category I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
     {j i : I} (e : j ⟶ i) {X Y : Over (D.obj i)} (f : X ⟶ Y) :
     (conePullbackComparison D c e X).hom ≫ (Over.pullback (c.π.app i)).map f =
       (Over.pullback (c.π.app j)).map ((Over.pullback (D.map e)).map f) ≫
@@ -1187,8 +1189,8 @@ private lemma conePullbackComparison_naturality
 
 private lemma exists_morphism_after_baseChange_canonical
     {I : Type*} [Category I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i : I) (X Y : Over (D.obj i))
@@ -1211,10 +1213,10 @@ private lemma exists_morphism_after_baseChange_canonical
 attribute [local instance] IsCofiltered.isConnected
 
 @[reducible] private noncomputable def affineNeighborhoodOverlapDiagram
-    (S : Scheme.{u}) (U : S.Opens) (s : S) : AffineNeighborhood S s ⥤ Scheme.{u} where
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) : AffineNeighborhood S s ⥤ AlgebraicGeometry.Scheme.{u} where
   obj V := (V.val.ι ⁻¹ᵁ U).toScheme
   map {V W} f := (S.homOfLE (leOfHom f)).resLE _ _ (by
-    rw [← Scheme.Hom.comp_preimage, Scheme.homOfLE_ι])
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.homOfLE_ι])
   map_id V := by
     apply (cancel_mono (V.val.ι ⁻¹ᵁ U).ι).1
     simp
@@ -1222,28 +1224,28 @@ attribute [local instance] IsCofiltered.isConnected
     apply (cancel_mono (T.val.ι ⁻¹ᵁ U).ι).1
     simp [Category.assoc]
 @[reducible] private noncomputable def affineNeighborhoodOverlapInclusion
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     affineNeighborhoodOverlapDiagram S U s ⟶ affineNeighborhoodDiagram S s where
   app V := (V.val.ι ⁻¹ᵁ U).ι
   naturality := by intro V W f; simp [affineNeighborhoodOverlapDiagram, affineNeighborhoodDiagram]
 @[reducible] private noncomputable def affineNeighborhoodOverlapCone
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     Cone (affineNeighborhoodOverlapDiagram S U s) where
   pt := (S.fromSpecStalk s ⁻¹ᵁ U).toScheme
   π :=
     { app := fun V ↦ ((affineNeighborhoodCone S s).π.app V).resLE _ _ (by
         change S.fromSpecStalk s ⁻¹ᵁ U ≤
           V.val.fromSpecStalkOfMem s V.property.2 ⁻¹ᵁ (V.val.ι ⁻¹ᵁ U)
-        rw [← Scheme.Hom.comp_preimage, Scheme.Opens.fromSpecStalkOfMem_ι])
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι])
       naturality := by
         intro V W f
         apply (cancel_mono (W.val.ι ⁻¹ᵁ U).ι).1
         dsimp [affineNeighborhoodDiagram, affineNeighborhoodCone, Functor.const]
-        simp only [Category.id_comp, Category.assoc, Scheme.Hom.resLE_comp_ι]
+        simp only [Category.id_comp, Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
         apply (cancel_mono W.val.ι).1
         simp }
 private noncomputable def affineNeighborhoodOverlapIsLimit
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     IsLimit (affineNeighborhoodOverlapCone S U s) := by
   apply isLimitOfIsPullbackOfIsConnected (affineNeighborhoodOverlapInclusion S U s)
     (affineNeighborhoodOverlapCone S U s) (affineNeighborhoodCone S s)
@@ -1253,47 +1255,47 @@ private noncomputable def affineNeighborhoodOverlapIsLimit
         w := by
           intro V
           simp [affineNeighborhoodOverlapInclusion, affineNeighborhoodOverlapCone,
-            Scheme.Hom.resLE_comp_ι] })
+            AlgebraicGeometry.Scheme.Hom.resLE_comp_ι] })
   · intro V
-    have : IsOpenImmersion ((affineNeighborhoodOverlapInclusion S U s).app V) := by
+    have : AlgebraicGeometry.IsOpenImmersion ((affineNeighborhoodOverlapInclusion S U s).app V) := by
       dsimp [affineNeighborhoodOverlapInclusion]
       infer_instance
-    apply IsOpenImmersion.isPullback
+    apply AlgebraicGeometry.IsOpenImmersion.isPullback
     · simp [affineNeighborhoodOverlapCone]
     · dsimp [affineNeighborhoodOverlapCone, affineNeighborhoodOverlapInclusion,
         affineNeighborhoodCone]
-      simp only [Scheme.Opens.opensRange_ι, ← Scheme.Hom.comp_preimage,
-        Scheme.Opens.fromSpecStalkOfMem_ι]
+      simp only [AlgebraicGeometry.Scheme.Opens.opensRange_ι, ← AlgebraicGeometry.Scheme.Hom.comp_preimage,
+        AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
   · exact affineNeighborhoodIsLimit S s
 private lemma affineNeighborhoodOverlap_compactSpace
-    (S : Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
     (V : AffineNeighborhood S s) :
     CompactSpace ((affineNeighborhoodOverlapDiagram S U s).obj V) := by
-  have : IsAffine V.val.toScheme := V.property.1
+  have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property.1
   exact isCompact_iff_compactSpace.mp
     (IsRetrocompact.preimage_of_isOpenEmbedding V.val.ι.isOpenEmbedding hU).isCompact
 private lemma affineNeighborhoodOverlap_quasiSeparatedSpace
-    (S : Scheme.{u}) (U : S.Opens) (s : S) (V : AffineNeighborhood S s) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) (V : AffineNeighborhood S s) :
     QuasiSeparatedSpace ((affineNeighborhoodOverlapDiagram S U s).obj V) := by
-  have : IsAffine V.val.toScheme := V.property.1
+  have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property.1
   change QuasiSeparatedSpace (V.val.ι ⁻¹ᵁ U).toScheme
   exact (V.val.ι ⁻¹ᵁ U).ι.isOpenEmbedding.quasiSeparatedSpace
 private lemma affineNeighborhoodOverlap_isAffineHom
-    (S : Scheme.{u}) (U : S.Opens) (s : S)
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     {V W : AffineNeighborhood S s} (f : V ⟶ W) :
-    IsAffineHom ((affineNeighborhoodOverlapDiagram S U s).map f) := by
-  have : IsAffine V.val.toScheme := V.property.1
-  have : IsAffine W.val.toScheme := W.property.1
+    AlgebraicGeometry.IsAffineHom ((affineNeighborhoodOverlapDiagram S U s).map f) := by
+  have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property.1
+  have : AlgebraicGeometry.IsAffine W.val.toScheme := W.property.1
   have h : IsPullback ((affineNeighborhoodOverlapDiagram S U s).map f)
       (V.val.ι ⁻¹ᵁ U).ι (W.val.ι ⁻¹ᵁ U).ι (S.homOfLE (leOfHom f)) := by
-    apply IsOpenImmersion.isPullback
+    apply AlgebraicGeometry.IsOpenImmersion.isPullback
     · simp [affineNeighborhoodOverlapDiagram]
-    · simp [← Scheme.Hom.comp_preimage]
+    · simp [← AlgebraicGeometry.Scheme.Hom.comp_preimage]
   apply MorphismProperty.of_isPullback h.flip
   infer_instance
 attribute [local instance] affineNeighborhoodOverlap_isAffineHom
 private lemma exists_affineNeighborhood_overlapModel
-    (S : Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
     (X : Over (S.fromSpecStalk s ⁻¹ᵁ U).toScheme)
     (hX : FinitePresentation X.hom) :
     ∃ (V : AffineNeighborhood S s)
@@ -1308,7 +1310,7 @@ private lemma exists_affineNeighborhood_overlapModel
     (affineNeighborhoodOverlapCone S U s) (affineNeighborhoodOverlapIsLimit S U s) X hX
 
 private lemma exists_affineNeighborhood_overlapMorphism
-    (S : Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
     (V : AffineNeighborhood S s)
     (X Y : Over ((affineNeighborhoodOverlapDiagram S U s).obj V))
     (hX : FinitePresentation X.hom)
@@ -1341,7 +1343,7 @@ private lemma exists_affineNeighborhood_overlapMorphism
     (affineNeighborhoodOverlapIsLimit S U s) V X Y hX hY f
 
 private lemma eventually_eq_affineNeighborhood_overlapMorphism
-    (S : Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
     (V : AffineNeighborhood S s)
     (X Y : Over ((affineNeighborhoodOverlapDiagram S U s).obj V))
     (hX : FinitePresentation X.hom)
@@ -1359,7 +1361,7 @@ private lemma eventually_eq_affineNeighborhood_overlapMorphism
     (affineNeighborhoodOverlapIsLimit S U s) V X Y hX hY f g hfg
 
 private noncomputable def germOpenAmbientIso
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     (FinitePresentationNeighborhoodModel.restrictionMorphisms
       (S := S) (U := U) (s := s)).Q ⋙
       finitePresentationGermToGlueingData S U s ⋙ openComponent S U s ≅
@@ -1368,7 +1370,7 @@ private noncomputable def germOpenAmbientIso
     (openComponent S U s) ≪≫ neighborhoodModelOpenAmbientIso S U s
 
 private noncomputable def germLocalAmbientIso
-    (S : Scheme.{u}) (U : S.Opens) (s : S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     (FinitePresentationNeighborhoodModel.restrictionMorphisms
       (S := S) (U := U) (s := s)).Q ⋙
       finitePresentationGermToGlueingData S U s ⋙ localComponent S U s ≅
@@ -1379,7 +1381,7 @@ private noncomputable def germLocalAmbientIso
 /-- The comparison on the punctured local scheme of a gluing datum `Z` mapping to the gluing datum
 of a neighbourhood model `X` is the comparison of `X`, read through that map. -/
 private lemma neighborhoodModel_overlapComparison_comp
-    (S : Scheme.{u}) (U : S.Opens) (s : S) (X : FinitePresentationNeighborhoodModel S U s)
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) (X : FinitePresentationNeighborhoodModel S U s)
     {Z : glueingDataNearPoint S U s} (ε : Z ⟶ (neighborhoodModelToGlueingData S U s).obj X) :
     (Over.pullback ((S.fromSpecStalk s) ∣_ U)).map
         ((openComponent S U s).map ε ≫ X.openAmbientIso.hom) ≫
@@ -1398,7 +1400,7 @@ private lemma neighborhoodModel_overlapComparison_comp
   exact whisker_eq _ ((Over.pullback (((S.fromSpecStalk s) ⁻¹ᵁ U).ι)).map_comp _ _).symm
 
 private lemma germAmbientIso_overlapComparisonCompatible
-    (S : Scheme.{u}) (U : S.Opens) (s : S)
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     [(finitePresentationGermToGlueingData S U s).IsEquivalence] :
     overlapComparisonCompatible S U s
       (finitePresentationGermToGlueingData S U s).asEquivalence
@@ -1407,40 +1409,40 @@ private lemma germAmbientIso_overlapComparisonCompatible
     ((eqToIso (finitePresentationGermToGlueingData_fac S U s)).hom.app X)
 
 private lemma locallyOfFinitePresentation_isZariskiLocal :
-    IsZariskiLocalAtTarget (@LocallyOfFinitePresentation.{u}) := by
-  let : HasAffineProperty (@LocallyOfFinitePresentation.{u})
-      (sourceAffineLocally RingHom.FinitePresentation) :=
-    HasRingHomProperty.HasAffineProperty _
-  exact HasRingHomProperty.instIsZariskiLocalAtTarget _
+    AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) := by
+  let : AlgebraicGeometry.HasAffineProperty (@AlgebraicGeometry.LocallyOfFinitePresentation.{u})
+      (AlgebraicGeometry.sourceAffineLocally RingHom.FinitePresentation) :=
+    AlgebraicGeometry.HasRingHomProperty.HasAffineProperty _
+  exact AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _
 
 lemma quasiCompact_isZariskiLocal :
-    IsZariskiLocalAtTarget (@QuasiCompact.{u}) := by
-  let h : HasAffineProperty (@QuasiCompact.{u})
+    AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.QuasiCompact.{u}) := by
+  let h : AlgebraicGeometry.HasAffineProperty (@AlgebraicGeometry.QuasiCompact.{u})
       (fun X _ _ _ ↦ CompactSpace X) :=
-    instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat
-  exact (HasAffineProperty.iff.mp h).1
+    AlgebraicGeometry.instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat
+  exact (AlgebraicGeometry.HasAffineProperty.iff.mp h).1
 
 private lemma quasiSeparated_isZariskiLocal :
-    IsZariskiLocalAtTarget (@QuasiSeparated.{u}) :=
-  @HasAffineProperty.instIsZariskiLocalAtTarget _ _
-    instHasAffinePropertyQuasiSeparatedQuasiSeparatedSpaceCarrierCarrierCommRingCat
+    AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.QuasiSeparated.{u}) :=
+  @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _
+    AlgebraicGeometry.instHasAffinePropertyQuasiSeparatedQuasiSeparatedSpaceCarrierCarrierCommRingCat
 
 private lemma finitePresentation_of_openCover
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (𝒰 : Y.OpenCover)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (𝒰 : Y.OpenCover)
     (h : ∀ i, FinitePresentation (𝒰.pullbackHom f i)) :
     FinitePresentation f := by
-  let : IsZariskiLocalAtTarget (@LocallyOfFinitePresentation.{u}) :=
+  let : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
     locallyOfFinitePresentation_isZariskiLocal
-  let : IsZariskiLocalAtTarget (@QuasiCompact.{u}) :=
+  let : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.QuasiCompact.{u}) :=
     quasiCompact_isZariskiLocal
-  let : IsZariskiLocalAtTarget (@QuasiSeparated.{u}) :=
+  let : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.QuasiSeparated.{u}) :=
     quasiSeparated_isZariskiLocal
-  exact ⟨IsZariskiLocalAtTarget.of_openCover 𝒰 (fun i ↦ (h i).1),
-    IsZariskiLocalAtTarget.of_openCover 𝒰 (fun i ↦ (h i).2.1),
-    IsZariskiLocalAtTarget.of_openCover 𝒰 (fun i ↦ (h i).2.2)⟩
+  exact ⟨AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover 𝒰 (fun i ↦ (h i).1),
+    AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover 𝒰 (fun i ↦ (h i).2.1),
+    AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover 𝒰 (fun i ↦ (h i).2.2)⟩
 
 private lemma finitePresentation_of_twoOpenPullbacks
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (U V : Y.Opens) (h : U ⊔ V = ⊤)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U V : Y.Opens) (h : U ⊔ V = ⊤)
     (hU : FinitePresentation (pullback.snd f U.ι))
     (hV : FinitePresentation (pullback.snd f V.ι)) :
     FinitePresentation f := by
@@ -1458,11 +1460,11 @@ private lemma finitePresentation_of_twoOpenPullbacks
 private alias morphismProperty_congr := AlgebraicGeometry.morphismProperty_congr
 
 private lemma property_relativeGluing_toBase
-    {S : Scheme.{u}} {𝒰 : S.OpenCover} [Category 𝒰.I₀] [𝒰.LocallyDirected]
+    {S : AlgebraicGeometry.Scheme.{u}} {𝒰 : S.OpenCover} [Category 𝒰.I₀] [𝒰.LocallyDirected]
     [Small.{u} 𝒰.I₀] [Quiver.IsThin 𝒰.I₀]
-    (d : 𝒰.RelativeGluingData) (P : MorphismProperty Scheme.{u})
-    [IsZariskiLocalAtTarget P] (h : ∀ i, P (d.natTrans.app i)) : P d.toBase := by
-  apply IsZariskiLocalAtTarget.of_openCover (P := P) 𝒰
+    (d : 𝒰.RelativeGluingData) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsZariskiLocalAtTarget P] (h : ∀ i, P (d.natTrans.app i)) : P d.toBase := by
+  apply AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover (P := P) 𝒰
   intro i
   change P (pullback.snd d.toBase (𝒰.f i))
   exact (MorphismProperty.cancel_left_of_respectsIso P
@@ -1472,15 +1474,15 @@ private lemma property_relativeGluing_toBase
       (IsPullback.isoPullback_hom_snd (d.isPullback_natTrans_ι_toBase i).flip).symm (h i))
 
 private lemma relativeGluingData_finitePresentation
-    {S : Scheme.{u}} {𝒰 : S.OpenCover} [Category 𝒰.I₀] [𝒰.LocallyDirected]
+    {S : AlgebraicGeometry.Scheme.{u}} {𝒰 : S.OpenCover} [Category 𝒰.I₀] [𝒰.LocallyDirected]
     [Small.{u} 𝒰.I₀] [Quiver.IsThin 𝒰.I₀]
     (d : 𝒰.RelativeGluingData)
     (h : ∀ i, FinitePresentation (d.natTrans.app i)) :
     FinitePresentation d.toBase := by
-  let : IsZariskiLocalAtTarget (@LocallyOfFinitePresentation.{u}) :=
+  let : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
     locallyOfFinitePresentation_isZariskiLocal
-  let : IsZariskiLocalAtTarget (@QuasiCompact.{u}) := quasiCompact_isZariskiLocal
-  let : IsZariskiLocalAtTarget (@QuasiSeparated.{u}) := quasiSeparated_isZariskiLocal
+  let : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.QuasiCompact.{u}) := quasiCompact_isZariskiLocal
+  let : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.QuasiSeparated.{u}) := quasiSeparated_isZariskiLocal
   exact ⟨property_relativeGluing_toBase d _ (fun i ↦ (h i).1),
     property_relativeGluing_toBase d _ (fun i ↦ (h i).2.1),
     property_relativeGluing_toBase d _ (fun i ↦ (h i).2.2)⟩
@@ -1504,7 +1506,7 @@ private noncomputable def compatibleRelativeGluingData_overHom :
 
 end CompatibleRelativeGluing
 
-private lemma hom_ext_of_sup_eq_top {X Y : Scheme.{u}}
+private lemma hom_ext_of_sup_eq_top {X Y : AlgebraicGeometry.Scheme.{u}}
     (U V : X.Opens) (h : U ⊔ V = ⊤) (f g : X ⟶ Y)
     (hU : U.ι ≫ f = U.ι ≫ g) (hV : V.ι ≫ f = V.ι ≫ g) : f = g := by
   let W : Bool → X.Opens := fun b => if b then U else V
@@ -1519,7 +1521,7 @@ private lemma hom_ext_of_sup_eq_top {X Y : Scheme.{u}}
   · change U.ι ≫ f = U.ι ≫ g
     exact hU
 
-private lemma exists_gluedHom_of_sup_eq_top {X Y : Scheme.{u}}
+private lemma exists_gluedHom_of_sup_eq_top {X Y : AlgebraicGeometry.Scheme.{u}}
     (U V : X.Opens) (h : U ⊔ V = ⊤)
     (fU : U.toScheme ⟶ Y) (fV : V.toScheme ⟶ Y)
     (hUV : pullback.fst U.ι V.ι ≫ fU = pullback.snd U.ι V.ι ≫ fV) :
@@ -1555,14 +1557,14 @@ private lemma exists_gluedHom_of_sup_eq_top {X Y : Scheme.{u}}
   · exact C.ι_glueMorphisms fs hfs false
 
 private noncomputable def glueAlongTwoOpens
-    {X Y W : Scheme.{u}} (i₁ : W ⟶ X) (i₂ : W ⟶ Y)
-    [IsOpenImmersion i₁] [IsOpenImmersion i₂] : Scheme.GlueData.{u} := by
+    {X Y W : AlgebraicGeometry.Scheme.{u}} (i₁ : W ⟶ X) (i₂ : W ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion i₁] [AlgebraicGeometry.IsOpenImmersion i₂] : AlgebraicGeometry.Scheme.GlueData.{u} := by
   classical
   have noThree (i j k : ULift.{u} Bool) (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
       False := by
     rcases i with ⟨i⟩; rcases j with ⟨j⟩; rcases k with ⟨k⟩
     cases i <;> cases j <;> cases k <;> simp_all
-  let D : CategoryTheory.GlueData' Scheme.{u} := {
+  let D : CategoryTheory.GlueData' AlgebraicGeometry.Scheme.{u} := {
     J := ULift.{u} Bool
     U := fun i => if i.down then Y else X
     V := fun _ _ _ => W
@@ -1586,11 +1588,11 @@ private noncomputable def glueAlongTwoOpens
 
 
 private theorem exists_gluedScheme_of_openImmersions
-    {A B W S : Scheme.{u}} (f₁ : A ⟶ S) (f₂ : B ⟶ S)
-    (i₁ : W ⟶ A) (i₂ : W ⟶ B) [IsOpenImmersion i₁] [IsOpenImmersion i₂]
+    {A B W S : AlgebraicGeometry.Scheme.{u}} (f₁ : A ⟶ S) (f₂ : B ⟶ S)
+    (i₁ : W ⟶ A) (i₂ : W ⟶ B) [AlgebraicGeometry.IsOpenImmersion i₁] [AlgebraicGeometry.IsOpenImmersion i₂]
     (h : i₁ ≫ f₁ = i₂ ≫ f₂) :
-    ∃ (X : Scheme.{u}) (j₁ : A ⟶ X) (j₂ : B ⟶ X) (f : X ⟶ S),
-      IsOpenImmersion j₁ ∧ IsOpenImmersion j₂ ∧
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (j₁ : A ⟶ X) (j₂ : B ⟶ X) (f : X ⟶ S),
+      AlgebraicGeometry.IsOpenImmersion j₁ ∧ AlgebraicGeometry.IsOpenImmersion j₂ ∧
       i₁ ≫ j₁ = i₂ ≫ j₂ ∧ j₁ ≫ f = f₁ ∧ j₂ ≫ f = f₂ ∧
       (∀ x : X, x ∈ Set.range j₁ ∨ x ∈ Set.range j₂) := by
   let D := glueAlongTwoOpens i₁ i₂
@@ -1619,8 +1621,8 @@ private theorem exists_gluedScheme_of_openImmersions
   let j₂ : B ⟶ D.glued := D.ι ⟨true⟩
   have h₁ : j₁ ≫ f = f₁ := hf ⟨false⟩
   have h₂ : j₂ ≫ f = f₂ := hf ⟨true⟩
-  have hj₁ : IsOpenImmersion j₁ := D.ι_isOpenImmersion ⟨false⟩
-  have hj₂ : IsOpenImmersion j₂ := D.ι_isOpenImmersion ⟨true⟩
+  have hj₁ : AlgebraicGeometry.IsOpenImmersion j₁ := D.ι_isOpenImmersion ⟨false⟩
+  have hj₂ : AlgebraicGeometry.IsOpenImmersion j₂ := D.ι_isOpenImmersion ⟨true⟩
   have hV : D.V (⟨false⟩, ⟨true⟩) = W := by
     simp [D, glueAlongTwoOpens, CategoryTheory.GlueData.ofGlueData']
   let e : W ≅ D.V (⟨false⟩, ⟨true⟩) := eqToIso hV.symm
@@ -1652,23 +1654,23 @@ private theorem exists_gluedScheme_of_openImmersions
   exact ⟨D.glued, j₁, j₂, f, hj₁, hj₂, hglue, h₁, h₂, hcover⟩
 
 private lemma overlapOpenImmersions
-    {A B T : Scheme.{u}} (i : T ⟶ A) (j : T ⟶ B)
-    [IsOpenImmersion i] [IsOpenImmersion j]
+    {A B T : AlgebraicGeometry.Scheme.{u}} (i : T ⟶ A) (j : T ⟶ B)
+    [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsOpenImmersion j]
     (X : Over A) (Y : Over B)
     (e : (Over.pullback i).obj X ≅ (Over.pullback j).obj Y) :
-    IsOpenImmersion (pullback.fst X.hom i) ∧
-      IsOpenImmersion (e.hom.left ≫ pullback.fst Y.hom j) := by
+    AlgebraicGeometry.IsOpenImmersion (pullback.fst X.hom i) ∧
+      AlgebraicGeometry.IsOpenImmersion (e.hom.left ≫ pullback.fst Y.hom j) := by
   have : IsIso e.hom.left := (Over.forget T).map_isIso e.hom
   exact ⟨inferInstance, inferInstance⟩
 
 private theorem exists_gluedOver_of_openOverlap
-    {A B T S : Scheme.{u}} (a : A ⟶ S) (b : B ⟶ S)
+    {A B T S : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ S) (b : B ⟶ S)
     (i : T ⟶ A) (j : T ⟶ B)
-    [IsOpenImmersion i] [IsOpenImmersion j] (hbase : i ≫ a = j ≫ b)
+    [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsOpenImmersion j] (hbase : i ≫ a = j ≫ b)
     (X : Over A) (Y : Over B)
     (e : (Over.pullback i).obj X ≅ (Over.pullback j).obj Y) :
     ∃ (Z : Over S) (k₁ : X.left ⟶ Z.left) (k₂ : Y.left ⟶ Z.left),
-      IsOpenImmersion k₁ ∧ IsOpenImmersion k₂ ∧
+      AlgebraicGeometry.IsOpenImmersion k₁ ∧ AlgebraicGeometry.IsOpenImmersion k₂ ∧
       pullback.fst X.hom i ≫ k₁ =
         (e.hom.left ≫ pullback.fst Y.hom j) ≫ k₂ ∧
       k₁ ≫ Z.hom = X.hom ≫ a ∧ k₂ ≫ Z.hom = Y.hom ≫ b ∧
@@ -1694,8 +1696,8 @@ private theorem exists_gluedOver_of_openOverlap
           _ = (q ≫ Y.hom) ≫ b := congrArg (· ≫ b) h
           _ = q ≫ (Y.hom ≫ b) := Category.assoc _ _ _
   have hpq := overlapOpenImmersions i j X Y e
-  let : IsOpenImmersion p := hpq.1
-  let : IsOpenImmersion q := hpq.2
+  let : AlgebraicGeometry.IsOpenImmersion p := hpq.1
+  let : AlgebraicGeometry.IsOpenImmersion q := hpq.2
   obtain ⟨Z, k₁, k₂, f, hk₁, hk₂, hk, hf₁, hf₂, hcover⟩ :=
     exists_gluedScheme_of_openImmersions (X.hom ≫ a) (Y.hom ≫ b) p q hmaps
   exact ⟨Over.mk f, k₁, k₂, hk₁, hk₂, hk, hf₁, hf₂, hcover⟩
@@ -1779,7 +1781,7 @@ private theorem localizationLift_isEquivalence_of_rightFractions
       ⟨(⟨η.hom.app X, η.inv.app X, by simp, by simp⟩ : _ ≅ F.obj X).trans e⟩⟩
 
 private noncomputable def glueingEquivalenceNearPoint_of_isEquivalence
-    (S : Scheme.{u}) (U : S.Opens) (s : S)
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     (h : (finitePresentationGermToGlueingData S U s).IsEquivalence) :
     { e : FinitePresentationGerm S U s ≌ glueingDataNearPoint S U s //
       ∃ a : (((FinitePresentationNeighborhoodModel.restrictionMorphisms
@@ -1794,16 +1796,16 @@ private noncomputable def glueingEquivalenceNearPoint_of_isEquivalence
     germOpenAmbientIso S U s, germLocalAmbientIso S U s,
     germAmbientIso_overlapComparisonCompatible S U s⟩
 
-private lemma comp_eq_of_range_eq {X Y A B : Scheme.{u}} (p : A ⟶ X) (q : B ⟶ X)
-    [IsOpenImmersion p] [IsOpenImmersion q] (hr : Set.range p = Set.range q)
+private lemma comp_eq_of_range_eq {X Y A B : AlgebraicGeometry.Scheme.{u}} (p : A ⟶ X) (q : B ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion p] [AlgebraicGeometry.IsOpenImmersion q] (hr : Set.range p = Set.range q)
     {a b : X ⟶ Y} (h : p ≫ a = p ≫ b) : q ≫ a = q ≫ b := by
-  have he := IsOpenImmersion.isoOfRangeEq_hom_fac p q hr
-  apply (cancel_epi (IsOpenImmersion.isoOfRangeEq p q hr).hom).1
+  have he := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac p q hr
+  apply (cancel_epi (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq p q hr).hom).1
   rw [← Category.assoc, ← Category.assoc, he]
   exact h
 
-private lemma hom_ext_of_range_union {X Y A B : Scheme.{u}} (p : A ⟶ X) (q : B ⟶ X)
-    [IsOpenImmersion p] [IsOpenImmersion q]
+private lemma hom_ext_of_range_union {X Y A B : AlgebraicGeometry.Scheme.{u}} (p : A ⟶ X) (q : B ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion p] [AlgebraicGeometry.IsOpenImmersion q]
     (hcover : Set.range p ∪ Set.range q = Set.univ)
     {a b : X ⟶ Y} (ha : p ≫ a = p ≫ b) (hb : q ≫ a = q ≫ b) : a = b := by
   have hsup : p.opensRange ⊔ q.opensRange = ⊤ := by
@@ -1813,8 +1815,8 @@ private lemma hom_ext_of_range_union {X Y A B : Scheme.{u}} (p : A ⟶ X) (q : B
   · exact comp_eq_of_range_eq p _ (by simp) ha
   · exact comp_eq_of_range_eq q _ (by simp) hb
 
-private lemma exists_glued_hom_of_range_union {X Y A B : Scheme.{u}} (p : A ⟶ X) (q : B ⟶ X)
-    [IsOpenImmersion p] [IsOpenImmersion q]
+private lemma exists_glued_hom_of_range_union {X Y A B : AlgebraicGeometry.Scheme.{u}} (p : A ⟶ X) (q : B ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion p] [AlgebraicGeometry.IsOpenImmersion q]
     (hcover : Set.range p ∪ Set.range q = Set.univ)
     (fA : A ⟶ Y) (fB : B ⟶ Y)
     (hAB : pullback.fst p q ≫ fA = pullback.snd p q ≫ fB) :
@@ -1822,10 +1824,10 @@ private lemma exists_glued_hom_of_range_union {X Y A B : Scheme.{u}} (p : A ⟶ 
   have hsup : p.opensRange ⊔ q.opensRange = ⊤ := by
     apply TopologicalSpace.Opens.ext
     simpa using hcover
-  let eA := IsOpenImmersion.isoOfRangeEq p p.opensRange.ι (by simp)
-  let eB := IsOpenImmersion.isoOfRangeEq q q.opensRange.ι (by simp)
-  have hA : eA.hom ≫ p.opensRange.ι = p := IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
-  have hB : eB.hom ≫ q.opensRange.ι = q := IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+  let eA := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq p p.opensRange.ι (by simp)
+  let eB := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq q q.opensRange.ι (by simp)
+  have hA : eA.hom ≫ p.opensRange.ι = p := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+  have hB : eB.hom ≫ q.opensRange.ι = q := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
   have hpA : eA.inv ≫ p = p.opensRange.ι := by rw [Iso.inv_comp_eq]; exact hA.symm
   have hpB : eB.inv ≫ q = q.opensRange.ι := by rw [Iso.inv_comp_eq]; exact hB.symm
   have hcond : pullback.fst p.opensRange.ι q.opensRange.ι ≫ (eA.inv ≫ fA) =
@@ -1854,48 +1856,48 @@ private lemma exists_glued_hom_of_range_union {X Y A B : Scheme.{u}} (p : A ⟶ 
   · rw [← hA, Category.assoc, h₁, Iso.hom_inv_id_assoc]
   · rw [← hB, Category.assoc, h₂, Iso.hom_inv_id_assoc]
 
-private noncomputable def pullbackCompIsoOver {X Y Z : Scheme.{u}}
+private noncomputable def pullbackCompIsoOver {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) :
     Over.pullback (f ≫ g) ≅ Over.pullback g ⋙ Over.pullback f := by
   classical
   refine NatIso.ofComponents (fun A => ?_) ?_
-  · let A' : (⊤ : MorphismProperty (Scheme.{u})).Over (⊤) Z :=
+  · let A' : (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})).Over (⊤) Z :=
       MorphismProperty.Over.mk (P := ⊤) (Q := ⊤) A.hom (by trivial)
-    exact (MorphismProperty.Over.forget (⊤ : MorphismProperty (Scheme.{u})) (⊤) X).mapIso
+    exact (MorphismProperty.Over.forget (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})) (⊤) X).mapIso
       ((MorphismProperty.Over.pullbackComp
-        (P := (⊤ : MorphismProperty (Scheme.{u}))) (Q := ⊤) f g).app A')
+        (P := (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u}))) (Q := ⊤) f g).app A')
   · intro A B m
-    let A' : (⊤ : MorphismProperty (Scheme.{u})).Over (⊤) Z :=
+    let A' : (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})).Over (⊤) Z :=
       MorphismProperty.Over.mk (P := ⊤) (Q := ⊤) A.hom (by trivial)
-    let B' : (⊤ : MorphismProperty (Scheme.{u})).Over (⊤) Z :=
+    let B' : (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})).Over (⊤) Z :=
       MorphismProperty.Over.mk (P := ⊤) (Q := ⊤) B.hom (by trivial)
     let m' : A' ⟶ B' := MorphismProperty.Over.Hom.mk (P := ⊤) (Q := ⊤) m trivial
-    let F := MorphismProperty.Over.forget (⊤ : MorphismProperty (Scheme.{u})) (⊤) X
+    let F := MorphismProperty.Over.forget (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})) (⊤) X
     let c := (MorphismProperty.Over.pullbackComp
-      (P := (⊤ : MorphismProperty (Scheme.{u}))) (Q := ⊤) f g)
-    change F.map (((MorphismProperty.Over.pullback (⊤ : MorphismProperty (Scheme.{u})) (⊤)
+      (P := (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u}))) (Q := ⊤) f g)
+    change F.map (((MorphismProperty.Over.pullback (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})) (⊤)
         (f ≫ g)).map m') ≫ c.hom.app B') =
       F.map (c.hom.app A' ≫
-        ((MorphismProperty.Over.pullback (⊤ : MorphismProperty (Scheme.{u})) (⊤) g) ⋙
-          MorphismProperty.Over.pullback (⊤ : MorphismProperty (Scheme.{u})) (⊤) f).map m')
+        ((MorphismProperty.Over.pullback (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})) (⊤) g) ⋙
+          MorphismProperty.Over.pullback (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})) (⊤) f).map m')
     exact congrArg F.map (c.hom.naturality m')
 
-private lemma pullbackCompIsoOver_fst {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+private lemma pullbackCompIsoOver_fst {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (A : Over Z) :
     ((pullbackCompIsoOver f g).hom.app A).left ≫
       pullback.fst (pullback.snd A.hom g) f ≫ pullback.fst A.hom g =
     pullback.fst A.hom (f ≫ g) := by
-  let A' : (⊤ : MorphismProperty (Scheme.{u})).Over (⊤) Z :=
+  let A' : (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})).Over (⊤) Z :=
     MorphismProperty.Over.mk (P := ⊤) (Q := ⊤) A.hom (by trivial)
   dsimp [pullbackCompIsoOver]
   change ((MorphismProperty.Over.pullbackComp
-    (P := (⊤ : MorphismProperty (Scheme.{u}))) (Q := ⊤) f g).hom.app A').left ≫
+    (P := (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u}))) (Q := ⊤) f g).hom.app A').left ≫
       pullback.fst (pullback.snd A.hom g) f ≫ pullback.fst A.hom g =
     pullback.fst A.hom (f ≫ g)
   exact MorphismProperty.Over.pullbackComp_left_fst_fst
-    (P := (⊤ : MorphismProperty (Scheme.{u}))) (Q := ⊤) f g A'
+    (P := (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u}))) (Q := ⊤) f g A'
 
-private lemma pullbackCompIsoOver_inv_fst {X Y Z : Scheme.{u}}
+private lemma pullbackCompIsoOver_inv_fst {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) (A : Over Z) :
     ((pullbackCompIsoOver f g).inv.app A).left ≫ pullback.fst A.hom (f ≫ g) =
       pullback.fst (pullback.snd A.hom g) f ≫ pullback.fst A.hom g := by
@@ -1915,48 +1917,48 @@ private lemma pullbackCompIsoOver_inv_fst {X Y Z : Scheme.{u}}
           ((pullbackCompIsoOver f g).app A).inv_hom_id
       rw [← Category.assoc, hcancel, Category.id_comp]
 
-private noncomputable def pullbackCongrIsoOver {X Y : Scheme.{u}} {f g : X ⟶ Y}
+private noncomputable def pullbackCongrIsoOver {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y}
     (h : f = g) :
     (Over.pullback f : Over Y ⥤ Over X) ≅ (Over.pullback g : Over Y ⥤ Over X) := by
   classical
   refine NatIso.ofComponents (fun A => ?_) ?_
-  · let A' : (⊤ : MorphismProperty (Scheme.{u})).Over (⊤) Y :=
+  · let A' : (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})).Over (⊤) Y :=
       MorphismProperty.Over.mk (P := ⊤) (Q := ⊤) A.hom (by trivial)
-    exact (MorphismProperty.Over.forget (⊤ : MorphismProperty (Scheme.{u})) (⊤) X).mapIso
+    exact (MorphismProperty.Over.forget (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})) (⊤) X).mapIso
       ((MorphismProperty.Over.pullbackCongr
-        (P := (⊤ : MorphismProperty (Scheme.{u}))) (Q := ⊤) (f := f) (g := g) h).app A')
+        (P := (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u}))) (Q := ⊤) (f := f) (g := g) h).app A')
   · intro A B m
-    let A' : (⊤ : MorphismProperty (Scheme.{u})).Over (⊤) Y :=
+    let A' : (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})).Over (⊤) Y :=
       MorphismProperty.Over.mk (P := ⊤) (Q := ⊤) A.hom (by trivial)
-    let B' : (⊤ : MorphismProperty (Scheme.{u})).Over (⊤) Y :=
+    let B' : (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})).Over (⊤) Y :=
       MorphismProperty.Over.mk (P := ⊤) (Q := ⊤) B.hom (by trivial)
     let m' : A' ⟶ B' := MorphismProperty.Over.Hom.mk (P := ⊤) (Q := ⊤) m trivial
-    let F := MorphismProperty.Over.forget (⊤ : MorphismProperty (Scheme.{u})) (⊤) X
+    let F := MorphismProperty.Over.forget (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})) (⊤) X
     let c := MorphismProperty.Over.pullbackCongr
-      (P := (⊤ : MorphismProperty (Scheme.{u}))) (Q := ⊤) (f := f) (g := g) h
+      (P := (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u}))) (Q := ⊤) (f := f) (g := g) h
     change F.map
-        (((MorphismProperty.Over.pullback (⊤ : MorphismProperty (Scheme.{u})) (⊤) f).map m') ≫
+        (((MorphismProperty.Over.pullback (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})) (⊤) f).map m') ≫
           c.hom.app B') =
       F.map (c.hom.app A' ≫
-        (MorphismProperty.Over.pullback (⊤ : MorphismProperty (Scheme.{u})) (⊤) g).map m')
+        (MorphismProperty.Over.pullback (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})) (⊤) g).map m')
     exact congrArg F.map (c.hom.naturality m')
 
-private lemma pullbackCongrIsoOver_fst {X Y : Scheme.{u}} {f g : X ⟶ Y}
+private lemma pullbackCongrIsoOver_fst {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y}
     (h : f = g) (A : Over Y) :
     ((pullbackCongrIsoOver h).hom.app A).left ≫ pullback.fst A.hom g =
       pullback.fst A.hom f := by
-  let A' : (⊤ : MorphismProperty (Scheme.{u})).Over (⊤) Y :=
+  let A' : (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u})).Over (⊤) Y :=
     MorphismProperty.Over.mk (P := ⊤) (Q := ⊤) A.hom (by trivial)
   dsimp [pullbackCongrIsoOver]
   change ((MorphismProperty.Over.pullbackCongr
-    (P := (⊤ : MorphismProperty (Scheme.{u}))) (Q := ⊤) h).hom.app A').left ≫
+    (P := (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u}))) (Q := ⊤) h).hom.app A').left ≫
       pullback.fst A.hom g = pullback.fst A.hom f
   exact MorphismProperty.Over.pullbackCongr_hom_app_left_fst
-    (P := (⊤ : MorphismProperty (Scheme.{u}))) (Q := ⊤) h A'
+    (P := (⊤ : MorphismProperty (AlgebraicGeometry.Scheme.{u}))) (Q := ⊤) h A'
 
 /-- A morphism of schemes over `T` landing in a base change along `g` is pinned down by its
 composite with the first projection. -/
-lemma overPullback_hom_ext_fst {T B : Scheme.{u}} (g : T ⟶ B) {Y : Over B} {A : Over T}
+lemma overPullback_hom_ext_fst {T B : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ B) {Y : Over B} {A : Over T}
     {m n : A ⟶ (Over.pullback g).obj Y}
     (h : m.left ≫ pullback.fst Y.hom g = n.left ≫ pullback.fst Y.hom g) : m = n := by
   apply Over.OverMorphism.ext
@@ -1967,7 +1969,7 @@ lemma overPullback_hom_ext_fst {T B : Scheme.{u}} (g : T ⟶ B) {Y : Over B} {A 
 
 /-- The canonical comparison between an iterated base change and a single one exists and is
 determined by its composite with the first projection. -/
-private lemma exists_nestedPullbackIso {T B' B : Scheme.{u}}
+private lemma exists_nestedPullbackIso {T B' B : AlgebraicGeometry.Scheme.{u}}
     (f : T ⟶ B') (g : B' ⟶ B) (h : T ⟶ B) (hfg : f ≫ g = h) (X : Over B) :
     ∃ N : (Over.pullback f).obj ((Over.pullback g).obj X) ≅ (Over.pullback h).obj X,
       N.hom.left ≫ pullback.fst X.hom h =
@@ -1983,18 +1985,18 @@ private lemma exists_nestedPullbackIso {T B' B : Scheme.{u}}
   rw [Over.comp_left, Category.assoc, h2, h1]
 
 /-- The canonical comparison between an iterated base change and a single one. -/
-private noncomputable def nestedPullbackIso {T B' B : Scheme.{u}}
+private noncomputable def nestedPullbackIso {T B' B : AlgebraicGeometry.Scheme.{u}}
     (f : T ⟶ B') (g : B' ⟶ B) (h : T ⟶ B) (hfg : f ≫ g = h) (X : Over B) :
     (Over.pullback f).obj ((Over.pullback g).obj X) ≅ (Over.pullback h).obj X :=
   (exists_nestedPullbackIso f g h hfg X).choose
 
-private lemma nestedPullbackIso_fst {T B' B : Scheme.{u}}
+private lemma nestedPullbackIso_fst {T B' B : AlgebraicGeometry.Scheme.{u}}
     (f : T ⟶ B') (g : B' ⟶ B) (h : T ⟶ B) (hfg : f ≫ g = h) (X : Over B) :
     (nestedPullbackIso f g h hfg X).hom.left ≫ pullback.fst X.hom h =
       pullback.fst (pullback.snd X.hom g) f ≫ pullback.fst X.hom g :=
   (exists_nestedPullbackIso f g h hfg X).choose_spec
 
-private lemma nestedPullbackIso_inv_fst {T B' B : Scheme.{u}}
+private lemma nestedPullbackIso_inv_fst {T B' B : AlgebraicGeometry.Scheme.{u}}
     (f : T ⟶ B') (g : B' ⟶ B) (h : T ⟶ B) (hfg : f ≫ g = h) (X : Over B) :
     (nestedPullbackIso f g h hfg X).inv.left ≫
         pullback.fst (pullback.snd X.hom g) f ≫ pullback.fst X.hom g =
@@ -2003,7 +2005,7 @@ private lemma nestedPullbackIso_inv_fst {T B' B : Scheme.{u}}
     ← Over.comp_left, Iso.inv_hom_id]
   simp
 
-private lemma nestedPullbackIso_eq_of_fst {T B' B : Scheme.{u}}
+private lemma nestedPullbackIso_eq_of_fst {T B' B : AlgebraicGeometry.Scheme.{u}}
     (f : T ⟶ B') (g : B' ⟶ B) (h : T ⟶ B) (hfg : f ≫ g = h) (X : Over B)
     (N : (Over.pullback f).obj ((Over.pullback g).obj X) ≅ (Over.pullback h).obj X)
     (hN : N.hom.left ≫ pullback.fst X.hom h =
@@ -2013,7 +2015,7 @@ private lemma nestedPullbackIso_eq_of_fst {T B' B : Scheme.{u}}
   apply overPullback_hom_ext_fst h
   rw [hN, nestedPullbackIso_fst]
 
-private lemma nestedPullbackIso_naturality {T B' B : Scheme.{u}}
+private lemma nestedPullbackIso_naturality {T B' B : AlgebraicGeometry.Scheme.{u}}
     (f : T ⟶ B') (g : B' ⟶ B) (h : T ⟶ B) (hfg : f ≫ g = h) {X Y : Over B} (m : X ⟶ Y) :
     (Over.pullback f).map ((Over.pullback g).map m) ≫ (nestedPullbackIso f g h hfg Y).hom =
       (nestedPullbackIso f g h hfg X).hom ≫ (Over.pullback h).map m := by
@@ -2039,7 +2041,7 @@ private lemma nestedPullbackIso_naturality {T B' B : Scheme.{u}}
   exact hL.trans hR.symm
 
 /-- The two ways of comparing a triply iterated base change with a single one agree. -/
-private lemma nestedPullbackIso_assoc {T B₂ B₁ B : Scheme.{u}}
+private lemma nestedPullbackIso_assoc {T B₂ B₁ B : AlgebraicGeometry.Scheme.{u}}
     (f : T ⟶ B₂) (g : B₂ ⟶ B₁) (k : B₁ ⟶ B)
     (fg : T ⟶ B₁) (gk : B₂ ⟶ B) (fgk : T ⟶ B)
     (hfg : f ≫ g = fg) (hgk : g ≫ k = gk) (hfgk₁ : fg ≫ k = fgk) (hfgk₂ : f ≫ gk = fgk)
@@ -2074,18 +2076,18 @@ private lemma nestedPullbackIso_assoc {T B₂ B₁ B : Scheme.{u}}
   exact hL.trans hR.symm
 
 private lemma locallyOfFinitePresentation_of_comp
-    {X Y T : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ T)
-    [LocallyOfFinitePresentation (f ≫ g)] [LocallyOfFiniteType g] :
-    LocallyOfFinitePresentation f := by
-  let P : MorphismProperty Scheme.{u} := @LocallyOfFinitePresentation
-  have : P.ContainsIdentities := ⟨fun X => inferInstanceAs (LocallyOfFinitePresentation (𝟙 X))⟩
+    {X Y T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ T)
+    [AlgebraicGeometry.LocallyOfFinitePresentation (f ≫ g)] [AlgebraicGeometry.LocallyOfFiniteType g] :
+    AlgebraicGeometry.LocallyOfFinitePresentation f := by
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.LocallyOfFinitePresentation
+  have : P.ContainsIdentities := ⟨fun X => inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (𝟙 X))⟩
   have : P.IsMultiplicative := ⟨⟩
-  have : P.HasOfPostcompProperty (@LocallyOfFiniteType) :=
+  have : P.HasOfPostcompProperty (@AlgebraicGeometry.LocallyOfFiniteType) :=
     MorphismProperty.hasOfPostcompProperty_iff_le_diagonal.mpr
       (fun _ _ g hg => @AlgebraicGeometry.locallyOfFinitePresentation_diagonal _ _ g hg)
-  exact MorphismProperty.of_postcomp P (W' := @LocallyOfFiniteType) f g
-    (inferInstance : LocallyOfFiniteType g)
-    (inferInstance : LocallyOfFinitePresentation (f ≫ g))
+  exact MorphismProperty.of_postcomp P (W' := @AlgebraicGeometry.LocallyOfFiniteType) f g
+    (inferInstance : AlgebraicGeometry.LocallyOfFiniteType g)
+    (inferInstance : AlgebraicGeometry.LocallyOfFinitePresentation (f ≫ g))
 
 section Descent
 
@@ -2093,24 +2095,24 @@ universe vI wI
 
 private lemma exists_isIso_baseChange_of_iso
     {I : Type vI} [Category.{wI} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i : I) (X Y : Over (D.obj i))
     (hX : FinitePresentation X.hom) (hY : FinitePresentation Y.hom)
     (f : X ⟶ Y) [IsIso ((Over.pullback (c.π.app i)).map f)] :
     ∃ (j : I) (a : j ⟶ i), IsIso ((Over.pullback (D.map a)).map f) := by
-  have : QuasiCompact X.hom := hX.2.1
-  have : QuasiCompact Y.hom := hY.2.1
-  have : QuasiSeparated X.hom := hX.2.2
-  have : QuasiSeparated Y.hom := hY.2.2
-  have : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
-  have : CompactSpace Y.left := QuasiCompact.compactSpace_of_compactSpace Y.hom
-  have : QuasiSeparatedSpace X.left := quasiSeparatedSpace_of_quasiSeparated X.hom
-  have : QuasiSeparatedSpace Y.left := quasiSeparatedSpace_of_quasiSeparated Y.hom
-  have : LocallyOfFinitePresentation Y.hom := hY.1
-  have : LocallyOfFinitePresentation (f.left ≫ Y.hom) := by rw [f.w]; exact hX.1
-  have : LocallyOfFinitePresentation f.left := locallyOfFinitePresentation_of_comp f.left Y.hom
+  have : AlgebraicGeometry.QuasiCompact X.hom := hX.2.1
+  have : AlgebraicGeometry.QuasiCompact Y.hom := hY.2.1
+  have : AlgebraicGeometry.QuasiSeparated X.hom := hX.2.2
+  have : AlgebraicGeometry.QuasiSeparated Y.hom := hY.2.2
+  have : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
+  have : CompactSpace Y.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace Y.hom
+  have : QuasiSeparatedSpace X.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated X.hom
+  have : QuasiSeparatedSpace Y.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated Y.hom
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Y.hom := hY.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (f.left ≫ Y.hom) := by rw [f.w]; exact hX.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f.left := locallyOfFinitePresentation_of_comp f.left Y.hom
   have : IsIso ((Over.forget _).map ((Over.pullback (c.π.app i)).map f)) := inferInstance
   change IsIso ((Over.pullback (c.π.app i)).map f).left at this
   obtain ⟨j, a, ha⟩ :=
@@ -2120,8 +2122,8 @@ private lemma exists_isIso_baseChange_of_iso
 
 private lemma exists_eventually_isIso_model
     {I : Type vI} [Category.{wI} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i : I) (X Y : Over (D.obj i))
     (hX : FinitePresentation X.hom) (hY : FinitePresentation Y.hom)
@@ -2156,8 +2158,8 @@ private lemma exists_eventually_isIso_model
 change to the limit is the given isomorphism, modulo the canonical comparisons. -/
 private lemma exists_compatible_iso_of_iso_limit
     {I : Type vI} [Category.{wI} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i : I) (X Y : Over (D.obj i))
     (hX : FinitePresentation X.hom) (hY : FinitePresentation Y.hom)
@@ -2229,11 +2231,11 @@ private lemma exists_compatible_iso_of_iso_limit
 
 end Descent
 
-private lemma morphismRestrict_opens_apply {S : Scheme.{u}} (U W : S.Opens)
+private lemma morphismRestrict_opens_apply {S : AlgebraicGeometry.Scheme.{u}} (U W : S.Opens)
     (y : (W.ι ⁻¹ᵁ U).toScheme) : U.ι ((W.ι ∣_ U) y) = W.ι ((W.ι ⁻¹ᵁ U).ι y) := by
-  rw [← Scheme.Hom.comp_apply, morphismRestrict_ι, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
-private lemma range_morphismRestrict_opens {S : Scheme.{u}} (U W : S.Opens) :
+private lemma range_morphismRestrict_opens {S : AlgebraicGeometry.Scheme.{u}} (U W : S.Opens) :
     (W.ι ∣_ U).opensRange = U.ι ⁻¹ᵁ W := by
   have hinj : Function.Injective U.ι := fun _ _ h => Subtype.ext h
   apply TopologicalSpace.Opens.ext
@@ -2251,7 +2253,7 @@ private lemma range_morphismRestrict_opens {S : Scheme.{u}} (U W : S.Opens) :
 /-- Two finite-presentation schemes over two opens, identified over the intersection, glue to a
 scheme over the union whose restrictions to the two opens are cartesian. -/
 private lemma exists_gluing_of_overlap_iso_on_sup
-    {S : Scheme.{u}} (U W : S.Opens)
+    {S : AlgebraicGeometry.Scheme.{u}} (U W : S.Opens)
     (X : Over U.toScheme) (Y : Over W.toScheme)
     (e : (Over.pullback (W.ι ∣_ U)).obj X ≅ (Over.pullback (W.ι ⁻¹ᵁ U).ι).obj Y) :
     ∃ (H : Over (U ⊔ W : S.Opens).toScheme) (jX : X.left ⟶ H.left) (jY : Y.left ⟶ H.left),
@@ -2266,15 +2268,15 @@ private lemma exists_gluing_of_overlap_iso_on_sup
   let j : (W.ι ⁻¹ᵁ U).toScheme ⟶ W.toScheme := (W.ι ⁻¹ᵁ U).ι
   have hbase : i ≫ a = j ≫ b := by
     apply (cancel_mono Ω.ι).1
-    simp only [a, b, Category.assoc, Scheme.homOfLE_ι]
-    exact morphismRestrict_ι W.ι U
+    simp only [a, b, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
+    exact AlgebraicGeometry.morphismRestrict_ι W.ι U
   obtain ⟨Z, k₁, k₂, hk₁, hk₂, hk, hf₁, hf₂, hcover⟩ :=
     exists_gluedOver_of_openOverlap a b i j hbase X Y e
   have _ := hk₁
   have _ := hk₂
   have hei : IsIso e.hom.left := (Over.forget (W.ι ⁻¹ᵁ U).toScheme).map_isIso e.hom
   have hesurj : Function.Surjective e.hom.left :=
-    (surjective_iff _).mp (inferInstanceAs (Surjective e.hom.left))
+    (AlgebraicGeometry.surjective_iff _).mp (inferInstanceAs (AlgebraicGeometry.Surjective e.hom.left))
   have hk' : pullback.fst X.hom i ≫ k₁ =
       e.hom.left ≫ pullback.fst Y.hom j ≫ k₂ := by rw [hk, Category.assoc]
   have hkpt : ∀ x, k₁ ((pullback.fst X.hom i) x) =
@@ -2282,16 +2284,16 @@ private lemma exists_gluing_of_overlap_iso_on_sup
     intro x
     have h : (pullback.fst X.hom i ≫ k₁) x =
         (e.hom.left ≫ pullback.fst Y.hom j ≫ k₂) x := by rw [hk']
-    simpa only [Scheme.Hom.comp_apply] using h
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using h
   have hrangeI : i.opensRange = U.ι ⁻¹ᵁ W := range_morphismRestrict_opens U W
   have haι : ∀ v, Ω.ι (a v) = U.ι v := fun v => by
-    rw [← Scheme.Hom.comp_apply, Scheme.homOfLE_ι]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.homOfLE_ι]
   have hbι : ∀ w, Ω.ι (b w) = W.ι w := fun w => by
-    rw [← Scheme.Hom.comp_apply, Scheme.homOfLE_ι]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.homOfLE_ι]
   have hz₁ : ∀ x, Z.hom (k₁ x) = a (X.hom x) := fun x => by
-    rw [← Scheme.Hom.comp_apply, hf₁, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hf₁, AlgebraicGeometry.Scheme.Hom.comp_apply]
   have hz₂ : ∀ y, Z.hom (k₂ y) = b (Y.hom y) := fun y => by
-    rw [← Scheme.Hom.comp_apply, hf₂, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hf₂, AlgebraicGeometry.Scheme.Hom.comp_apply]
   have hpreU : ∀ z, (Z.hom z ∈ (Ω.ι ⁻¹ᵁ U : Ω.toScheme.Opens)) ↔ z ∈ Set.range k₁ := by
     intro z
     constructor
@@ -2303,7 +2305,7 @@ private lemma exists_gluing_of_overlap_iso_on_sup
           rw [hz₂ y, hbι] at hz
           exact hz
         have hy : y ∈ Set.range (pullback.fst Y.hom j) := by
-          rw [IsOpenImmersion.range_pullbackFst, Scheme.Opens.opensRange_ι]
+          rw [AlgebraicGeometry.IsOpenImmersion.range_pullbackFst, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
           exact hyU
         obtain ⟨w, rfl⟩ := hy
         obtain ⟨w', rfl⟩ := hesurj w
@@ -2322,7 +2324,7 @@ private lemma exists_gluing_of_overlap_iso_on_sup
           rw [hz₁ x, haι] at hz
           exact hz
         have hx : x ∈ Set.range (pullback.fst X.hom i) := by
-          rw [IsOpenImmersion.range_pullbackFst, hrangeI]
+          rw [AlgebraicGeometry.IsOpenImmersion.range_pullbackFst, hrangeI]
           exact hxW
         obtain ⟨x', rfl⟩ := hx
         exact ⟨pullback.fst Y.hom j (e.hom.left x'), (hkpt x').symm⟩
@@ -2332,13 +2334,13 @@ private lemma exists_gluing_of_overlap_iso_on_sup
       rw [hz₂ y, hbι]
       exact (Y.hom y).property
   refine ⟨Z, k₁, k₂, ?_, ?_, ?_⟩
-  · apply (IsOpenImmersion.isPullback X.hom k₁ a Z.hom hf₁ ?_).flip
+  · apply (AlgebraicGeometry.IsOpenImmersion.isPullback X.hom k₁ a Z.hom hf₁ ?_).flip
     apply TopologicalSpace.Opens.ext
-    rw [show a.opensRange = Ω.ι ⁻¹ᵁ U from Scheme.opensRange_homOfLE _]
+    rw [show a.opensRange = Ω.ι ⁻¹ᵁ U from AlgebraicGeometry.Scheme.opensRange_homOfLE _]
     exact Set.ext hpreU
-  · apply (IsOpenImmersion.isPullback Y.hom k₂ b Z.hom hf₂ ?_).flip
+  · apply (AlgebraicGeometry.IsOpenImmersion.isPullback Y.hom k₂ b Z.hom hf₂ ?_).flip
     apply TopologicalSpace.Opens.ext
-    rw [show b.opensRange = Ω.ι ⁻¹ᵁ W from Scheme.opensRange_homOfLE _]
+    rw [show b.opensRange = Ω.ι ⁻¹ᵁ W from AlgebraicGeometry.Scheme.opensRange_homOfLE _]
     exact Set.ext hpreW
   · rw [← Category.assoc]
     exact hk.symm
@@ -2346,7 +2348,7 @@ private lemma exists_gluing_of_overlap_iso_on_sup
 /-- A comparison descended to a finite stage, once glued, still intertwines the limiting
 comparison with the glued maps. -/
 private lemma gluing_compatibility_of_descended_map
-    {T Q R CU CL CW VV H : Scheme.{u}}
+    {T Q R CU CL CW VV H : AlgebraicGeometry.Scheme.{u}}
     (τ : T ⟶ Q) (v : Q ⟶ R) (t : T ⟶ R) (ht : τ ≫ v = t)
     (f : Q ⟶ CU) (k : T ⟶ CU) (hk : τ ≫ f = k) (p : T ⟶ CL) (g : Q ⟶ CW)
     (X : Over CU) (A B : Over R) (Zl : Over CL) (Yw : Over CW)
@@ -2415,7 +2417,7 @@ private lemma gluing_compatibility_of_descended_map
 the two components of a gluing datum, compatibly on the punctured local scheme, realizes that
 gluing datum. -/
 private lemma nonempty_iso_neighborhoodModel_of_pullbacks
-    (S : Scheme.{u}) (U : S.Opens) (s : S)
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     (Z : glueingDataNearPoint S U s) (M : FinitePresentationNeighborhoodModel S U s)
     (jU : Z.obj.left.obj.left ⟶ M.source) (jL : Z.obj.right.obj.left ⟶ M.source)
     (hcU : IsPullback jU Z.obj.left.obj.hom M.hom (S.homOfLE M.neighborhood.le_V))
@@ -2475,53 +2477,53 @@ private lemma nonempty_iso_neighborhoodModel_of_pullbacks
   simp only [ObjectProperty.FullSubcategory.comp_hom, Over.comp_left]
   exact ((Category.assoc _ _ _).trans key).trans (Category.assoc _ _ _).symm
 
-private lemma exists_affineNeighborhood_le (S : Scheme.{u}) (s : S) (V : S.Opens)
+private lemma exists_affineNeighborhood_le (S : AlgebraicGeometry.Scheme.{u}) (s : S) (V : S.Opens)
     (hs : s ∈ V) : ∃ W : AffineNeighborhood S s, W.val ≤ V := by
-  obtain ⟨T, hT, hsT, hle⟩ := exists_isAffineOpen_mem_and_subset hs
+  obtain ⟨T, hT, hsT, hle⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hs
   exact ⟨⟨T, hT, hsT⟩, hle⟩
 
 /-- The canonical morphism from the local scheme at `s` to an affine neighbourhood of `s`. -/
-private noncomputable def stalkπ (S : Scheme.{u}) (s : S) (V : AffineNeighborhood S s) :
-    Spec (S.presheaf.stalk s) ⟶ V.val.toScheme :=
+private noncomputable def stalkπ (S : AlgebraicGeometry.Scheme.{u}) (s : S) (V : AffineNeighborhood S s) :
+    AlgebraicGeometry.Spec (S.presheaf.stalk s) ⟶ V.val.toScheme :=
   (affineNeighborhoodCone S s).π.app V
 
-private lemma stalkπ_comp_ι (S : Scheme.{u}) (s : S) (V : AffineNeighborhood S s) :
+private lemma stalkπ_comp_ι (S : AlgebraicGeometry.Scheme.{u}) (s : S) (V : AffineNeighborhood S s) :
     stalkπ S s V ≫ V.val.ι = S.fromSpecStalk s :=
-  Scheme.Opens.fromSpecStalkOfMem_ι _ _ _
+  AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι _ _ _
 
-private lemma stalkπ_comp_homOfLE (S : Scheme.{u}) (s : S) {V V' : AffineNeighborhood S s}
+private lemma stalkπ_comp_homOfLE (S : AlgebraicGeometry.Scheme.{u}) (s : S) {V V' : AffineNeighborhood S s}
     (h : V'.val ≤ V.val) : stalkπ S s V' ≫ S.homOfLE h = stalkπ S s V := by
   apply (cancel_mono V.val.ι).1
-  rw [Category.assoc, Scheme.homOfLE_ι, stalkπ_comp_ι, stalkπ_comp_ι]
+  rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, stalkπ_comp_ι, stalkπ_comp_ι]
 
 /-- A morphism to the intersection of `U` with an affine neighbourhood of `s` which is
 compatible with the inclusions is the restriction of the canonical one. -/
-private lemma comp_restrict_of_comp_ι_stalk (S : Scheme.{u}) (U : S.Opens) (s : S)
+private lemma comp_restrict_of_comp_ι_stalk (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     (V : AffineNeighborhood S s)
     (τ : ((S.fromSpecStalk s) ⁻¹ᵁ U).toScheme ⟶ (V.val.ι ⁻¹ᵁ U).toScheme)
     (hτ : τ ≫ (V.val.ι ⁻¹ᵁ U).ι = ((S.fromSpecStalk s) ⁻¹ᵁ U).ι ≫ stalkπ S s V) :
     τ ≫ (V.val.ι ∣_ U) = (S.fromSpecStalk s) ∣_ U := by
   apply (cancel_mono U.ι).1
-  rw [Category.assoc, morphismRestrict_ι, ← Category.assoc, hτ, Category.assoc,
-    stalkπ_comp_ι, morphismRestrict_ι]
+  rw [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, hτ, Category.assoc,
+    stalkπ_comp_ι, AlgebraicGeometry.morphismRestrict_ι]
 
-private lemma comp_restrict_of_comp_ι_le (S : Scheme.{u}) (U : S.Opens) {V V' : S.Opens}
+private lemma comp_restrict_of_comp_ι_le (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) {V V' : S.Opens}
     (h : V' ≤ V) (v : (V'.ι ⁻¹ᵁ U).toScheme ⟶ (V.ι ⁻¹ᵁ U).toScheme)
     (hv : v ≫ (V.ι ⁻¹ᵁ U).ι = (V'.ι ⁻¹ᵁ U).ι ≫ S.homOfLE h) :
     v ≫ (V.ι ∣_ U) = V'.ι ∣_ U := by
   apply (cancel_mono U.ι).1
-  rw [Category.assoc, morphismRestrict_ι, ← Category.assoc, hv, Category.assoc,
-    Scheme.homOfLE_ι, morphismRestrict_ι]
+  rw [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, hv, Category.assoc,
+    AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.morphismRestrict_ι]
 
-private lemma localBase_eq_stalkπ_comp (S : Scheme.{u}) (U : S.Opens) (s : S)
+private lemma localBase_eq_stalkπ_comp (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     (M : FinitePresentationNeighborhoodModel S U s) (V : AffineNeighborhood S s)
     (hV : V.val ≤ M.neighborhood.V) :
     stalkπ S s V ≫ S.homOfLE hV = M.localBase := by
   apply (cancel_mono M.neighborhood.V.ι).1
-  rw [Category.assoc, Scheme.homOfLE_ι, stalkπ_comp_ι, M.localBase_fac]
+  rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, stalkπ_comp_ι, M.localBase_fac]
 
-private lemma exists_affineNeighborhood_model' (S : Scheme.{u}) (s : S)
-    (X : Over (Spec (S.presheaf.stalk s))) (hX : FinitePresentation X.hom) :
+private lemma exists_affineNeighborhood_model' (S : AlgebraicGeometry.Scheme.{u}) (s : S)
+    (X : Over (AlgebraicGeometry.Spec (S.presheaf.stalk s))) (hX : FinitePresentation X.hom) :
     ∃ (V : AffineNeighborhood S s) (Y : Over V.val.toScheme),
       FinitePresentation Y.hom ∧
       Nonempty (X ≅ (Over.pullback (stalkπ S s V)).obj Y) :=
@@ -2531,7 +2533,7 @@ private lemma exists_affineNeighborhood_model' (S : Scheme.{u}) (s : S)
 local scheme at `s`, pulled back from an affine neighbourhood, descends to a smaller affine
 neighbourhood, compatibly with the canonical comparisons. -/
 private lemma exists_overlap_descent
-    (S : Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
     (V : AffineNeighborhood S s) (A B : Over (V.val.ι ⁻¹ᵁ U).toScheme)
     (hA : FinitePresentation A.hom) (hB : FinitePresentation B.hom)
     (τ : ((S.fromSpecStalk s) ⁻¹ᵁ U).toScheme ⟶ (V.val.ι ⁻¹ᵁ U).toScheme)
@@ -2554,7 +2556,7 @@ private lemma exists_overlap_descent
   have hτeq : τ = (affineNeighborhoodOverlapCone S U s).π.app V := by
     apply (cancel_mono (V.val.ι ⁻¹ᵁ U).ι).1
     rw [hτ]
-    exact (Scheme.Hom.resLE_comp_ι _ _).symm
+    exact (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _).symm
   subst hτeq
   let := affineNeighborhoodOverlap_compactSpace S U s hU
   let := affineNeighborhoodOverlap_quasiSeparatedSpace S U s
@@ -2563,16 +2565,16 @@ private lemma exists_overlap_descent
     (affineNeighborhoodOverlapIsLimit S U s) V A B hA hB e
   exact ⟨V', leOfHom aa, (affineNeighborhoodOverlapCone S U s).π.app V',
     (affineNeighborhoodOverlapDiagram S U s).map aa,
-    Scheme.Hom.resLE_comp_ι _ _, Scheme.Hom.resLE_comp_ι _ _,
+    AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _,
     (affineNeighborhoodOverlapCone S U s).w aa, ε, _, _,
     nestedPullbackIso_fst _ _ _ _ _, nestedPullbackIso_fst _ _ _ _ _, hε⟩
 
 /-- Every compatible pair of finite-presentation schemes on `U` and on the local scheme at `s`
 comes from a finite-presentation scheme on an open neighbourhood of `U ∪ {s}`. -/
 private lemma exists_neighborhoodModel_of_glueingData
-    (S : Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
     (XO : Over U.toScheme) (hXO : FinitePresentation XO.hom)
-    (YO : Over (Spec (S.presheaf.stalk s))) (hYO : FinitePresentation YO.hom)
+    (YO : Over (AlgebraicGeometry.Spec (S.presheaf.stalk s))) (hYO : FinitePresentation YO.hom)
     (c : (Over.pullback ((S.fromSpecStalk s) ∣_ U)).obj XO ≅
       (Over.pullback (((S.fromSpecStalk s) ⁻¹ᵁ U).ι)).obj YO) :
     ∃ (M : FinitePresentationNeighborhoodModel S U s)
@@ -2585,7 +2587,7 @@ private lemma exists_neighborhoodModel_of_glueingData
   obtain ⟨V₀, Y₀, hY₀, ⟨eY⟩⟩ := exists_affineNeighborhood_model' S s YO hYO
   obtain ⟨τ₀, hτ₀⟩ : ∃ τ : ((S.fromSpecStalk s) ⁻¹ᵁ U).toScheme ⟶ (V₀.val.ι ⁻¹ᵁ U).toScheme,
       τ ≫ (V₀.val.ι ⁻¹ᵁ U).ι = ((S.fromSpecStalk s) ⁻¹ᵁ U).ι ≫ stalkπ S s V₀ :=
-    ⟨(affineNeighborhoodOverlapCone S U s).π.app V₀, Scheme.Hom.resLE_comp_ι _ _⟩
+    ⟨(affineNeighborhoodOverlapCone S U s).π.app V₀, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _⟩
   have hτ₀q : τ₀ ≫ (V₀.val.ι ∣_ U) = (S.fromSpecStalk s) ∣_ U :=
     comp_restrict_of_comp_ι_stalk S U s V₀ τ₀ hτ₀
   let α : (Over.pullback τ₀).obj ((Over.pullback (V₀.val.ι ∣_ U)).obj XO) ≅
@@ -2629,14 +2631,14 @@ private lemma exists_neighborhoodModel_of_glueingData
         | ⟨true⟩ => S.homOfLE (le_sup_left : U ≤ U ⊔ V₁.val)
         | ⟨false⟩ => S.homOfLE (le_sup_right : V₁.val ≤ U ⊔ V₁.val)
       mem₀ := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
         constructor
         · intro x
           rcases x.property with hx | hx
           · exact ⟨⟨true⟩, ⟨x.val, hx⟩,
-              Subtype.ext (Scheme.homOfLE_apply (le_sup_left : U ≤ U ⊔ V₁.val) _)⟩
+              Subtype.ext (AlgebraicGeometry.Scheme.homOfLE_apply (le_sup_left : U ≤ U ⊔ V₁.val) _)⟩
           · exact ⟨⟨false⟩, ⟨x.val, hx⟩,
-              Subtype.ext (Scheme.homOfLE_apply (le_sup_right : V₁.val ≤ U ⊔ V₁.val) _)⟩
+              Subtype.ext (AlgebraicGeometry.Scheme.homOfLE_apply (le_sup_right : V₁.val ≤ U ⊔ V₁.val) _)⟩
         · rintro ⟨b⟩
           cases b <;> exact inferInstance }
   have hfp : ∀ b : O.I₀, FinitePresentation (O.pullbackHom H.hom b) := by
@@ -2645,16 +2647,16 @@ private lemma exists_neighborhoodModel_of_glueingData
     · change FinitePresentation (pullback.snd H.hom
         (S.homOfLE (le_sup_right : V₁.val ≤ U ⊔ V₁.val)))
       rw [← hcartY.isoPullback_inv_snd]
-      have : LocallyOfFinitePresentation YW.hom := hYW.1
-      have : QuasiCompact YW.hom := hYW.2.1
-      have : QuasiSeparated YW.hom := hYW.2.2
+      have : AlgebraicGeometry.LocallyOfFinitePresentation YW.hom := hYW.1
+      have : AlgebraicGeometry.QuasiCompact YW.hom := hYW.2.1
+      have : AlgebraicGeometry.QuasiSeparated YW.hom := hYW.2.2
       exact ⟨inferInstance, inferInstance, inferInstance⟩
     · change FinitePresentation (pullback.snd H.hom
         (S.homOfLE (le_sup_left : U ≤ U ⊔ V₁.val)))
       rw [← hcartX.isoPullback_inv_snd]
-      have : LocallyOfFinitePresentation XO.hom := hXO.1
-      have : QuasiCompact XO.hom := hXO.2.1
-      have : QuasiSeparated XO.hom := hXO.2.2
+      have : AlgebraicGeometry.LocallyOfFinitePresentation XO.hom := hXO.1
+      have : AlgebraicGeometry.QuasiCompact XO.hom := hXO.2.1
+      have : AlgebraicGeometry.QuasiSeparated XO.hom := hXO.2.2
       exact ⟨inferInstance, inferInstance, inferInstance⟩
   have hFp : FinitePresentation H.hom :=
     finitePresentation_of_openCover H.hom O hfp
@@ -2673,7 +2675,7 @@ private lemma exists_neighborhoodModel_of_glueingData
     rw [Category.assoc, pullback.condition, ← Category.assoc, hw]
   have hz : IsPullback zL YO.hom YW.hom (stalkπ S s V₁) :=
     IsPullback.of_iso_pullback ⟨hcomm⟩
-      ((Over.forget (Spec (S.presheaf.stalk s))).mapIso eYW) rfl hw
+      ((Over.forget (AlgebraicGeometry.Spec (S.presheaf.stalk s))).mapIso eYW) rfl hw
   have hzL : zL ≫ pullback.fst Y₀.hom (S.homOfLE hWV₀) =
       eY.hom.left ≫ pullback.fst Y₀.hom (stalkπ S s V₀) := by
     have hn : (nestedPullbackIso (stalkπ S s V₁) (S.homOfLE hWV₀) (stalkπ S s V₀)
@@ -2741,7 +2743,7 @@ private lemma exists_neighborhoodModel_of_glueingData
 
 /-- Maps out of `X` which agree on the restriction along `m` agree on the iterated restriction
 along `j` and then `l`, when `l ≫ j = m`. -/
-private lemma restrict_comp_eq_of {X Y Z T W : Scheme.{u}} (f : X ⟶ Z) (j : Y ⟶ Z)
+private lemma restrict_comp_eq_of {X Y Z T W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (j : Y ⟶ Z)
     (l : T ⟶ Y) (m : T ⟶ Z) (hm : l ≫ j = m) (a b : X ⟶ W)
     (h : pullback.fst f m ≫ a = pullback.fst f m ≫ b) :
     pullback.fst (pullback.snd f j) l ≫ pullback.fst f j ≫ a =
@@ -2751,7 +2753,7 @@ private lemma restrict_comp_eq_of {X Y Z T W : Scheme.{u}} (f : X ⟶ Z) (j : Y 
   simp only [Category.assoc, h]
 
 private lemma exists_eventually_eq_restriction
-    (S : Scheme.{u}) (s : S) (V : AffineNeighborhood S s)
+    (S : AlgebraicGeometry.Scheme.{u}) (s : S) (V : AffineNeighborhood S s)
     (X Y : Over V.val.toScheme) (hX : FinitePresentation X.hom)
     (hY : FinitePresentation Y.hom) (f g : X ⟶ Y)
     (hfg : (Over.pullback (stalkπ S s V)).map f = (Over.pullback (stalkπ S s V)).map g) :
@@ -2763,7 +2765,7 @@ private lemma exists_eventually_eq_restriction
 /-- Two morphisms of neighbourhood models with the same image in the gluing-data category agree
 after restricting the source to a smaller neighbourhood. -/
 private lemma exists_restriction_eq_of_map_eq
-    (S : Scheme.{u}) (U : S.Opens) (s : S)
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     (M N : FinitePresentationNeighborhoodModel S U s) (g g' : M ⟶ N)
     (hg : (neighborhoodModelToGlueingData S U s).map g =
       (neighborhoodModelToGlueingData S U s).map g') :
@@ -2887,8 +2889,8 @@ private lemma exists_restriction_eq_of_map_eq
       (S.homOfLE (le_sup_left : U ≤ U ⊔ V'.val)))
     (pullback.fst (pullback.snd M.hom (S.homOfLE hV''M))
       (S.homOfLE (le_sup_right : V'.val ≤ U ⊔ V'.val))) ?_ ?_ ?_
-  · rw [IsOpenImmersion.range_pullbackFst, IsOpenImmersion.range_pullbackFst,
-      Scheme.opensRange_homOfLE, Scheme.opensRange_homOfLE]
+  · rw [AlgebraicGeometry.IsOpenImmersion.range_pullbackFst, AlgebraicGeometry.IsOpenImmersion.range_pullbackFst,
+      AlgebraicGeometry.Scheme.opensRange_homOfLE, AlgebraicGeometry.Scheme.opensRange_homOfLE]
     apply Set.eq_univ_of_forall
     intro x
     rcases (pullback.snd M.hom (S.homOfLE hV''M) x).property with hx | hx
@@ -2903,19 +2905,19 @@ private lemma exists_restriction_eq_of_map_eq
 
 /-- The canonical comparison from the restriction of `f` along `m` to its restriction along
 `j`, when `m` factors as `l ≫ j`. -/
-private noncomputable def restrictLift {X Y Z T : Scheme.{u}} (f : X ⟶ Z) (j : Y ⟶ Z)
+private noncomputable def restrictLift {X Y Z T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (j : Y ⟶ Z)
     (l : T ⟶ Y) (m : T ⟶ Z) (hm : l ≫ j = m) : pullback f m ⟶ pullback f j :=
   pullback.lift (pullback.fst f m) (pullback.snd f m ≫ l) (by
     rw [Category.assoc, hm]
     exact pullback.condition)
 
-private lemma restrictLift_fst {X Y Z T : Scheme.{u}} (f : X ⟶ Z) (j : Y ⟶ Z)
+private lemma restrictLift_fst {X Y Z T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (j : Y ⟶ Z)
     (l : T ⟶ Y) (m : T ⟶ Z) (hm : l ≫ j = m) :
     restrictLift f j l m hm ≫ pullback.fst f j = pullback.fst f m :=
   pullback.lift_fst _ _ _
 
 /-- The canonical comparison from an iterated restriction to a single one. -/
-private noncomputable def doubleRestrictLift {X Y Z T : Scheme.{u}} (f : X ⟶ Z) (j : Y ⟶ Z)
+private noncomputable def doubleRestrictLift {X Y Z T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (j : Y ⟶ Z)
     (l : T ⟶ Y) (m : T ⟶ Z) (hm : l ≫ j = m) :
     pullback (pullback.snd f j) l ⟶ pullback f m :=
   pullback.lift (pullback.fst (pullback.snd f j) l ≫ pullback.fst f j)
@@ -2923,14 +2925,14 @@ private noncomputable def doubleRestrictLift {X Y Z T : Scheme.{u}} (f : X ⟶ Z
       rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.condition,
         Category.assoc, hm])
 
-private lemma doubleRestrictLift_fst {X Y Z T : Scheme.{u}} (f : X ⟶ Z) (j : Y ⟶ Z)
+private lemma doubleRestrictLift_fst {X Y Z T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (j : Y ⟶ Z)
     (l : T ⟶ Y) (m : T ⟶ Z) (hm : l ≫ j = m) :
     doubleRestrictLift f j l m hm ≫ pullback.fst f m =
       pullback.fst (pullback.snd f j) l ≫ pullback.fst f j :=
   pullback.lift_fst _ _ _
 
 private lemma exists_eventually_eq_overlap_restriction
-    (S : Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
     (V : AffineNeighborhood S s) (X Y : Over (V.val.ι ⁻¹ᵁ U).toScheme)
     (hX : FinitePresentation X.hom)
     (hY : FinitePresentation Y.hom) (m₁ m₂ : X ⟶ Y)
@@ -2944,35 +2946,35 @@ private lemma exists_eventually_eq_overlap_restriction
   have hτeq : τ = (affineNeighborhoodOverlapCone S U s).π.app V := by
     apply (cancel_mono (V.val.ι ⁻¹ᵁ U).ι).1
     rw [hτ]
-    exact (Scheme.Hom.resLE_comp_ι _ _).symm
+    exact (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _).symm
   subst hτeq
   obtain ⟨V', e, he⟩ := eventually_eq_affineNeighborhood_overlapMorphism S U s hU V X Y
     hX hY m₁ m₂ hm
   exact ⟨V', leOfHom e, (affineNeighborhoodOverlapDiagram S U s).map e,
-    Scheme.Hom.resLE_comp_ι _ _, he⟩
+    AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _, he⟩
 
 /-- For two open immersions into `X`, the gluing condition for a pair of maps follows from their
 agreement on any scheme whose image is the intersection. -/
-private lemma glue_cond_of_range_inter {X Y A B T : Scheme.{u}} (p : A ⟶ X) (q : B ⟶ X)
-    [IsOpenImmersion p] [IsOpenImmersion q] (w : T ⟶ X) [IsOpenImmersion w]
+private lemma glue_cond_of_range_inter {X Y A B T : AlgebraicGeometry.Scheme.{u}} (p : A ⟶ X) (q : B ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion p] [AlgebraicGeometry.IsOpenImmersion q] (w : T ⟶ X) [AlgebraicGeometry.IsOpenImmersion w]
     (u : T ⟶ A) (v : T ⟶ B) (hu : u ≫ p = w) (hv : v ≫ q = w)
     (hr : Set.range w = Set.range p ∩ Set.range q)
     (fA : A ⟶ Y) (fB : B ⟶ Y) (h : u ≫ fA = v ≫ fB) :
     pullback.fst p q ≫ fA = pullback.snd p q ≫ fB := by
-  have : IsOpenImmersion (pullback.fst p q ≫ p) := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion (pullback.fst p q ≫ p) := inferInstance
   have hr2 : Set.range (pullback.fst p q ≫ p) = Set.range p ∩ Set.range q := by
     apply Set.eq_of_subset_of_subset
     · rintro x ⟨z, rfl⟩
-      refine ⟨⟨pullback.fst p q z, (Scheme.Hom.comp_apply _ _ z).symm⟩,
+      refine ⟨⟨pullback.fst p q z, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ z).symm⟩,
         ⟨pullback.snd p q z, ?_⟩⟩
-      rw [← Scheme.Hom.comp_apply, ← pullback.condition]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← pullback.condition]
     · rintro x ⟨⟨a, rfl⟩, ⟨b, hb⟩⟩
-      obtain ⟨z, hz1, hz2⟩ := Scheme.Pullback.exists_preimage_pullback a b hb.symm
+      obtain ⟨z, hz1, hz2⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback a b hb.symm
       refine ⟨z, ?_⟩
-      rw [Scheme.Hom.comp_apply, hz1]
-  let e := IsOpenImmersion.isoOfRangeEq (pullback.fst p q ≫ p) w (hr2.trans hr.symm)
+      rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hz1]
+  let e := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (pullback.fst p q ≫ p) w (hr2.trans hr.symm)
   have he : e.hom ≫ w = pullback.fst p q ≫ p :=
-    IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
   have hfst : pullback.fst p q = e.hom ≫ u := by
     apply (cancel_mono p).1
     rw [Category.assoc, hu]
@@ -2983,7 +2985,7 @@ private lemma glue_cond_of_range_inter {X Y A B T : Scheme.{u}} (p : A ⟶ X) (q
   rw [hfst, hsnd, Category.assoc, Category.assoc, h]
 
 private lemma exists_morphism_after_restriction
-    (S : Scheme.{u}) (s : S) (V : AffineNeighborhood S s)
+    (S : AlgebraicGeometry.Scheme.{u}) (s : S) (V : AffineNeighborhood S s)
     (X Y : Over V.val.toScheme) (hX : FinitePresentation X.hom)
     (hY : FinitePresentation Y.hom)
     (m : (Over.pullback (stalkπ S s V)).obj X ⟶ (Over.pullback (stalkπ S s V)).obj Y) :
@@ -3008,7 +3010,7 @@ private lemma exists_morphism_after_restriction
 /-- A restriction morphism into `M` can be pulled back along any smaller neighbourhood of the
 source. -/
 private lemma exists_restrict_rightFraction
-    {S : Scheme.{u}} {U : S.Opens} {s : S}
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} {s : S}
     {M X' : FinitePresentationNeighborhoodModel S U s} (σ : X' ⟶ M)
     (hσ : FinitePresentationNeighborhoodModel.restrictionMorphisms σ)
     (Nb : OpenNeighborhood S U s) (hNb : Nb.V ≤ X'.neighborhood.V)
@@ -3029,7 +3031,7 @@ private lemma exists_restrict_rightFraction
   exact hp.lift_fst _ _ hw
 
 private lemma restrictionMorphisms_rightFractionRel
-    (S : Scheme.{u}) (U : S.Opens) (s : S)
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     (hF : (FinitePresentationNeighborhoodModel.restrictionMorphisms
       (S := S) (U := U) (s := s)).IsInvertedBy (neighborhoodModelToGlueingData S U s))
     (M N : FinitePresentationNeighborhoodModel S U s)
@@ -3079,7 +3081,7 @@ private lemma restrictionMorphisms_rightFractionRel
 /-- A morphism defined on the restriction of `M` to the local scheme at `s` descends to the
 restriction of `M` to an affine neighbourhood of `s`. -/
 private lemma exists_local_descent
-    (S : Scheme.{u}) (U : S.Opens) (s : S)
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     (M N : FinitePresentationNeighborhoodModel S U s)
     (aL : pullback M.hom M.localBase ⟶ N.source)
     (haL : aL ≫ N.hom = pullback.snd M.hom M.localBase ≫ N.localBase)
@@ -3254,13 +3256,13 @@ private lemma exists_local_descent
       _ = (ϑ ≫ α.hom.left ≫ nM.hom.left) ≫ aL := by simp only [Category.assoc]
       _ = aL := by rw [hunit, Category.id_comp]
 
-private lemma doubleRestrictLift_snd {X Y Z T : Scheme.{u}} (f : X ⟶ Z) (j : Y ⟶ Z)
+private lemma doubleRestrictLift_snd {X Y Z T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (j : Y ⟶ Z)
     (l : T ⟶ Y) (m : T ⟶ Z) (hm : l ≫ j = m) :
     doubleRestrictLift f j l m hm ≫ pullback.snd f m =
       pullback.snd (pullback.snd f j) l :=
   pullback.lift_snd _ _ _
 
-private lemma restrictLift_snd {X Y Z T : Scheme.{u}} (f : X ⟶ Z) (j : Y ⟶ Z)
+private lemma restrictLift_snd {X Y Z T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (j : Y ⟶ Z)
     (l : T ⟶ Y) (m : T ⟶ Z) (hm : l ≫ j = m) :
     restrictLift f j l m hm ≫ pullback.snd f j = pullback.snd f m ≫ l :=
   pullback.lift_snd _ _ _
@@ -3269,7 +3271,7 @@ private lemma restrictLift_snd {X Y Z T : Scheme.{u}} (f : X ⟶ Z) (j : Y ⟶ Z
 descended to an affine neighbourhood, agree on the intersection with `U` after shrinking that
 neighbourhood. -/
 private lemma exists_overlap_agreement
-    (S : Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
     (M N : FinitePresentationNeighborhoodModel S U s)
     (aU : pullback M.hom (S.homOfLE M.neighborhood.le_V) ⟶ N.source)
     (haU : aU ≫ N.hom = pullback.snd M.hom (S.homOfLE M.neighborhood.le_V) ≫
@@ -3300,20 +3302,20 @@ private lemma exists_overlap_agreement
   have : Mono M.localBase := mono_of_mono_fac M.localBase_fac
   obtain ⟨τ, hτ⟩ : ∃ τ : ((S.fromSpecStalk s) ⁻¹ᵁ U).toScheme ⟶ (V'.val.ι ⁻¹ᵁ U).toScheme,
       τ ≫ (V'.val.ι ⁻¹ᵁ U).ι = ((S.fromSpecStalk s) ⁻¹ᵁ U).ι ≫ stalkπ S s V' :=
-    ⟨(affineNeighborhoodOverlapCone S U s).π.app V', Scheme.Hom.resLE_comp_ι _ _⟩
+    ⟨(affineNeighborhoodOverlapCone S U s).π.app V', AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _⟩
   have hτU : τ ≫ (V'.val.ι ∣_ U) = (S.fromSpecStalk s) ∣_ U :=
     comp_restrict_of_comp_ι_stalk S U s V' τ hτ
   -- the inclusions of the overlap into the two neighbourhoods
   have hρMU : (V'.val.ι ∣_ U) ≫ S.homOfLE M.neighborhood.le_V =
       (V'.val.ι ⁻¹ᵁ U).ι ≫ S.homOfLE hV'M := by
     apply (cancel_mono M.neighborhood.V.ι).1
-    rw [Category.assoc, Category.assoc, Scheme.homOfLE_ι, Scheme.homOfLE_ι,
-      morphismRestrict_ι]
+    rw [Category.assoc, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.homOfLE_ι,
+      AlgebraicGeometry.morphismRestrict_ι]
   have hρNU : (V'.val.ι ∣_ U) ≫ S.homOfLE N.neighborhood.le_V =
       (V'.val.ι ⁻¹ᵁ U).ι ≫ S.homOfLE hV'N := by
     apply (cancel_mono N.neighborhood.V.ι).1
-    rw [Category.assoc, Category.assoc, Scheme.homOfLE_ι, Scheme.homOfLE_ι,
-      morphismRestrict_ι]
+    rw [Category.assoc, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.homOfLE_ι,
+      AlgebraicGeometry.morphismRestrict_ι]
   have hτρ : τ ≫ ((V'.val.ι ⁻¹ᵁ U).ι ≫ S.homOfLE hV'M) =
       ((S.fromSpecStalk s) ⁻¹ᵁ U).ι ≫ M.localBase := by
     rw [← Category.assoc, hτ, Category.assoc,
@@ -3582,7 +3584,7 @@ private lemma exists_overlap_agreement
 /-- The two components of a morphism of gluing data agree on the punctured local scheme, after
 the canonical comparison. -/
 private lemma glueingData_map_overlap
-    (S : Scheme.{u}) (U : S.Opens) (s : S)
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     (M N : FinitePresentationNeighborhoodModel S U s)
     (f : (neighborhoodModelToGlueingData S U s).obj M ⟶
       (neighborhoodModelToGlueingData S U s).obj N) :
@@ -3625,7 +3627,7 @@ private lemma glueingData_map_overlap
 /-- Every morphism of gluing data between the images of two neighbourhood models is realized
 by a right fraction. -/
 private lemma exists_rightFraction_of_map
-    (S : Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S))
     (M N : FinitePresentationNeighborhoodModel S U s)
     (f : (neighborhoodModelToGlueingData S U s).obj M ⟶
       (neighborhoodModelToGlueingData S U s).obj N) :
@@ -3662,14 +3664,14 @@ private lemma exists_rightFraction_of_map
   have hOn : U ⊔ W.val ≤ N.neighborhood.V :=
     sup_le N.neighborhood.le_V (hWV'.trans (h.trans hVN))
   have hmem : s ∈ U ⊔ W.val := Or.inr W.property.2
-  have : IsOpenImmersion (((W.val.ι ⁻¹ᵁ U).ι) ≫ (S.homOfLE (hWV'.trans (h.trans hVM)))) :=
+  have : AlgebraicGeometry.IsOpenImmersion (((W.val.ι ⁻¹ᵁ U).ι) ≫ (S.homOfLE (hWV'.trans (h.trans hVM)))) :=
       inferInstance
   have hbaseW : ((W.val.ι ⁻¹ᵁ U).ι) ≫ (S.homOfLE
       (le_sup_right : W.val ≤ U ⊔ W.val)) = (W.val.ι ∣_ U) ≫
       (S.homOfLE (le_sup_left : U ≤ U ⊔ W.val)) := by
     apply (cancel_mono (U ⊔ W.val : S.Opens).ι).1
-    rw [Category.assoc, Category.assoc, Scheme.homOfLE_ι, Scheme.homOfLE_ι,
-      morphismRestrict_ι]
+    rw [Category.assoc, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.homOfLE_ι,
+      AlgebraicGeometry.morphismRestrict_ι]
   have hcondw : pullback.fst M.hom (((W.val.ι ⁻¹ᵁ U).ι) ≫ (S.homOfLE (hWV'.trans (h.trans hVM)))) ≫
       M.hom =
       (pullback.snd M.hom (((W.val.ι ⁻¹ᵁ U).ι) ≫ (S.homOfLE (hWV'.trans (h.trans hVM)))) ≫
@@ -3687,9 +3689,9 @@ private lemma exists_rightFraction_of_map
   have hwsnd : w ≫ pullback.snd M.hom (S.homOfLE hOm) =
       pullback.snd M.hom (((W.val.ι ⁻¹ᵁ U).ι) ≫ (S.homOfLE (hWV'.trans (h.trans hVM)))) ≫ (((W.val.ι
           ⁻¹ᵁ U).ι) ≫ (S.homOfLE (le_sup_right : W.val ≤ U ⊔ W.val))) := pullback.lift_snd _ _ _
-  have : IsOpenImmersion (w ≫ pullback.fst M.hom (S.homOfLE hOm)) := by
+  have : AlgebraicGeometry.IsOpenImmersion (w ≫ pullback.fst M.hom (S.homOfLE hOm)) := by
     rw [hwfst]; infer_instance
-  have : IsOpenImmersion w := IsOpenImmersion.of_comp w (pullback.fst M.hom (S.homOfLE hOm))
+  have : AlgebraicGeometry.IsOpenImmersion w := AlgebraicGeometry.IsOpenImmersion.of_comp w (pullback.fst M.hom (S.homOfLE hOm))
   let u := pullback.lift w (pullback.snd M.hom (((W.val.ι ⁻¹ᵁ U).ι) ≫ (S.homOfLE (hWV'.trans
       (h.trans hVM)))) ≫ (W.val.ι ∣_ U))
     (by rw [hwsnd, Category.assoc, hbaseW])
@@ -3703,8 +3705,8 @@ private lemma exists_rightFraction_of_map
   have hcover : Set.range (pullback.fst (pullback.snd M.hom (S.homOfLE hOm)) (S.homOfLE
       (le_sup_left : U ≤ U ⊔ W.val))) ∪ Set.range (pullback.fst (pullback.snd M.hom (S.homOfLE hOm))
       (S.homOfLE (le_sup_right : W.val ≤ U ⊔ W.val))) = Set.univ := by
-    rw [IsOpenImmersion.range_pullbackFst, IsOpenImmersion.range_pullbackFst,
-      Scheme.opensRange_homOfLE, Scheme.opensRange_homOfLE]
+    rw [AlgebraicGeometry.IsOpenImmersion.range_pullbackFst, AlgebraicGeometry.IsOpenImmersion.range_pullbackFst,
+      AlgebraicGeometry.Scheme.opensRange_homOfLE, AlgebraicGeometry.Scheme.opensRange_homOfLE]
     apply Set.eq_univ_of_forall
     intro x
     rcases (pullback.snd M.hom (S.homOfLE hOm) x).property with hx | hx
@@ -3715,26 +3717,26 @@ private lemma exists_rightFraction_of_map
       (S.homOfLE hOm)) (S.homOfLE (le_sup_right : W.val ≤ U ⊔ W.val))) := by
     apply Set.eq_of_subset_of_subset
     · rintro x ⟨z, rfl⟩
-      exact ⟨⟨u z, by rw [← Scheme.Hom.comp_apply, hu]⟩,
-        ⟨v₀ z, by rw [← Scheme.Hom.comp_apply, hv₀]⟩⟩
-    · rw [IsOpenImmersion.range_pullbackFst, IsOpenImmersion.range_pullbackFst,
-        Scheme.opensRange_homOfLE, Scheme.opensRange_homOfLE]
+      exact ⟨⟨u z, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hu]⟩,
+        ⟨v₀ z, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hv₀]⟩⟩
+    · rw [AlgebraicGeometry.IsOpenImmersion.range_pullbackFst, AlgebraicGeometry.IsOpenImmersion.range_pullbackFst,
+        AlgebraicGeometry.Scheme.opensRange_homOfLE, AlgebraicGeometry.Scheme.opensRange_homOfLE]
       rintro x ⟨hx1, hx2⟩
       have hpt : M.hom (pullback.fst M.hom (S.homOfLE hOm) x) =
           (((W.val.ι ⁻¹ᵁ U).ι) ≫ (S.homOfLE (hWV'.trans (h.trans hVM)))) (⟨⟨(pullback.snd M.hom
               (S.homOfLE hOm) x).val, hx2⟩, hx1⟩ :
             (W.val.ι ⁻¹ᵁ U).toScheme) := by
-        rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
-        exact (Subtype.ext ((Scheme.homOfLE_apply hOm
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
+        exact (Subtype.ext ((AlgebraicGeometry.Scheme.homOfLE_apply hOm
             (pullback.snd M.hom (S.homOfLE hOm) x)).trans
-          (Scheme.homOfLE_apply (hWV'.trans (h.trans hVM)) (((W.val.ι ⁻¹ᵁ U).ι)
+          (AlgebraicGeometry.Scheme.homOfLE_apply (hWV'.trans (h.trans hVM)) (((W.val.ι ⁻¹ᵁ U).ι)
             (⟨⟨(pullback.snd M.hom (S.homOfLE hOm) x).val, hx2⟩, hx1⟩ :
               (W.val.ι ⁻¹ᵁ U).toScheme))).symm)).trans
-          (Scheme.Hom.comp_apply _ _ _).symm
-      obtain ⟨z, hz1, hz2⟩ := Scheme.Pullback.exists_preimage_pullback _ _ hpt
+          (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm
+      obtain ⟨z, hz1, hz2⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback _ _ hpt
       refine ⟨z, ?_⟩
       apply (pullback.fst M.hom (S.homOfLE hOm)).isOpenEmbedding.injective
-      rw [← Scheme.Hom.comp_apply, hwfst, hz1]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hwfst, hz1]
   have hmjM : Mono (pullback.fst M.hom (S.homOfLE M.neighborhood.le_V)) :=
     (IsPullback.of_hasPullback _ _).mono_fst_of_mono
   have hmrM : Mono (pullback.fst M.hom (S.homOfLE (h.trans hVM))) :=
@@ -4021,7 +4023,7 @@ private lemma exists_rightFraction_of_map
     exact (Category.assoc _ _ _).symm
 
 private lemma neighborhoodModelToGlueingData_essSurj
-    (S : Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S)) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S)) :
     (neighborhoodModelToGlueingData S U s).EssSurj := by
   refine ⟨fun Z => ?_⟩
   have : IsIso Z.obj.hom := Z.property
@@ -4032,7 +4034,7 @@ private lemma neighborhoodModelToGlueingData_essSurj
   exact ⟨M, nonempty_iso_neighborhoodModel_of_pullbacks S U s Z M jU jL hcU hcL hc⟩
 
 private lemma finitePresentationGermToGlueingData_isEquivalence
-    (S : Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S)) :
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) (hU : IsRetrocompact (U : Set S)) :
     (finitePresentationGermToGlueingData S U s).IsEquivalence := by
   have := FinitePresentationNeighborhoodModel.restrictionMorphisms_multiplicative S U s
   have := FinitePresentationNeighborhoodModel.restrictionMorphisms_rightCalculus S U s
@@ -4061,7 +4063,7 @@ identifications with base change intertwine the gluing comparison with the canon
 iterated-pullback comparison on the overlap. -/
 @[stacks 0BQ5, no_expose]
 public noncomputable def glueingEquivalenceNearPoint
-    (S : Scheme.{u}) (U : S.Opens) (s : S)
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S)
     (hU : IsRetrocompact (U : Set S)) :
     { e : FinitePresentationGerm S U s ≌ glueingDataNearPoint S U s //
       ∃ a : (((FinitePresentationNeighborhoodModel.restrictionMorphisms
@@ -4086,15 +4088,15 @@ restriction morphism is an isomorphism, and no localization is needed: the compa
 /-- The canonical comparison between the two restrictions of a scheme of finite presentation
 over `S` to the punctured local scheme: the base-change associativity isomorphism of the square
 whose bottom row is `U ⟶ S` and whose right column is `Spec 𝒪_{S, s} ⟶ S`. -/
-public noncomputable def restrictionComparisonAtPoint (S : Scheme.{u}) (U : S.Opens) (s : S) :
+public noncomputable def restrictionComparisonAtPoint (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     finitePresentationBaseChange U.ι ⋙ restrictOpenToPuncturedLocal S U s ≅
       finitePresentationBaseChange (S.fromSpecStalk s) ⋙ restrictLocalToPuncturedLocal S U s :=
-  finitePresentationPullbackSquareIso (morphismRestrict_ι (S.fromSpecStalk s) U)
+  finitePresentationPullbackSquareIso (AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk s) U)
 
 /-- The canonical restriction functor: a scheme of finite presentation over `S` goes to its
 restriction to `U`, its restriction to `Spec 𝒪_{S, s}`, and the canonical comparison of the two
 induced restrictions to the punctured local scheme. -/
-public noncomputable def restrictionFunctorAtPoint (S : Scheme.{u}) (U : S.Opens) (s : S) :
+public noncomputable def restrictionFunctorAtPoint (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     FinitePresentationOver S ⥤ glueingDataNearPoint S U s :=
   (show ObjectProperty (Comma (restrictOpenToPuncturedLocal S U s)
       (restrictLocalToPuncturedLocal S U s)) from fun X ↦ IsIso X.hom).lift
@@ -4109,21 +4111,21 @@ public noncomputable def restrictionFunctorAtPoint (S : Scheme.{u}) (U : S.Opens
 
 /-- The overlap comparison of a neighbourhood model's glueing datum is the base-change
 associativity isomorphism used by `restrictionFunctorAtPoint`. -/
-private lemma canonicalOverlapIso_hom_eq (S : Scheme.{u}) (U : S.Opens) (s : S) (X : Over S) :
+private lemma canonicalOverlapIso_hom_eq (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) (X : Over S) :
     (canonicalOverlapIso S U s X).hom =
-      (Over.pullbackSquareObjIso (morphismRestrict_ι (S.fromSpecStalk s) U) X).hom := by
+      (CategoryTheory.Over.pullbackSquareObjIso (AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk s) U) X).hom := by
   apply CategoryTheory.Over.OverMorphism.ext
-  apply (Over.isPullback_pullback_snd_pullback'
-    (morphismRestrict_ι (S.fromSpecStalk s) U) X).hom_ext
+  apply (CategoryTheory.Over.isPullback_pullback_snd_pullback'
+    (AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk s) U) X).hom_ext
   · exact (canonicalOverlapIso_hom_fst S U s X).trans
-      (Over.pullbackSquareObjIso_hom_left_fst
-        (morphismRestrict_ι (S.fromSpecStalk s) U) X).symm
+      (CategoryTheory.Over.pullbackSquareObjIso_hom_left_fst
+        (AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk s) U) X).symm
   · exact ((canonicalOverlapIso S U s X).hom.w).trans
-      ((Over.pullbackSquareObjIso (morphismRestrict_ι (S.fromSpecStalk s) U) X).hom.w).symm
+      ((CategoryTheory.Over.pullbackSquareObjIso (AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk s) U) X).hom.w).symm
 
 section ClosedPoint
 
-variable {S : Scheme.{u}} {s : S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {s : S}
 
 /-- The open complement of a closed point. -/
 public def puncturedOpen (hs : IsClosed ({s} : Set S)) : S.Opens :=
@@ -4134,11 +4136,11 @@ public lemma notMem_puncturedOpen (hs : IsClosed ({s} : Set S)) : s ∉ puncture
   simp [puncturedOpen]
 
 /-- An open subscheme whose inclusion is quasi-compact is retrocompact. -/
-public lemma isRetrocompact_of_quasiCompact_ι (V : S.Opens) (hqc : QuasiCompact V.ι) :
+public lemma isRetrocompact_of_quasiCompact_ι (V : S.Opens) (hqc : AlgebraicGeometry.QuasiCompact V.ι) :
     IsRetrocompact (V : Set S) := by
   apply IsRetrocompact_iff_isSpectralMap_subtypeVal.mpr
   change IsSpectralMap V.ι.base
-  exact quasiCompact_iff_isSpectralMap.mp hqc
+  exact AlgebraicGeometry.quasiCompact_iff_isSpectralMap.mp hqc
 
 /-- An open subscheme containing a closed point together with its complement is everything. -/
 public lemma eq_top_of_puncturedOpen_le (hs : IsClosed ({s} : Set S)) {V : S.Opens}
@@ -4158,8 +4160,8 @@ private lemma openNeighborhood_eq_top (hs : IsClosed ({s} : Set S))
 /-- Restriction between two opens each contained in the other is an isomorphism. -/
 private lemma isIso_homOfLE {V W : S.Opens} (h : V ≤ W) (h' : W ≤ V) : IsIso (S.homOfLE h) :=
   ⟨⟨S.homOfLE h',
-    by rw [Scheme.homOfLE_homOfLE]; exact S.homOfLE_rfl _,
-    by rw [Scheme.homOfLE_homOfLE]; exact S.homOfLE_rfl _⟩⟩
+    by rw [AlgebraicGeometry.Scheme.homOfLE_homOfLE]; exact S.homOfLE_rfl _,
+    by rw [AlgebraicGeometry.Scheme.homOfLE_homOfLE]; exact S.homOfLE_rfl _⟩⟩
 
 /-- In the closed-point situation every restriction morphism of neighbourhood models is an
 isomorphism, because every neighbourhood is the whole scheme. -/
@@ -4170,9 +4172,9 @@ private lemma isIso_of_restrictionMorphisms (hs : IsClosed ({s} : Set S))
     rw [openNeighborhood_eq_top hs X.neighborhood, openNeighborhood_eq_top hs Y.neighborhood]
   have hiso : IsIso (S.homOfLE f.base_le) := isIso_homOfLE f.base_le hrev
   have hcomp : S.homOfLE f.base_le ≫ S.homOfLE hrev = 𝟙 _ := by
-    rw [Scheme.homOfLE_homOfLE]; exact S.homOfLE_rfl _
+    rw [AlgebraicGeometry.Scheme.homOfLE_homOfLE]; exact S.homOfLE_rfl _
   have hleft : IsIso f.left :=
-    MorphismProperty.of_isPullback (P := MorphismProperty.isomorphisms Scheme.{u}) hf.flip hiso
+    MorphismProperty.of_isPullback (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u}) hf.flip hiso
   refine ⟨⟨⟨hrev, inv f.left, ?_⟩, ?_, ?_⟩⟩
   · calc inv f.left ≫ X.hom
         = inv f.left ≫ X.hom ≫ S.homOfLE f.base_le ≫ S.homOfLE hrev := by
@@ -4198,7 +4200,7 @@ private lemma neighborhoodModelToGlueingData_invertedBy (hs : IsClosed ({s} : Se
   neighborhoodModelToGlueingData_inverts_restriction S (puncturedOpen hs) s f hf
 
 private lemma neighborhoodModelToGlueingData_full (hs : IsClosed ({s} : Set S))
-    (hqc : QuasiCompact (puncturedOpen hs).ι) :
+    (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι) :
     (neighborhoodModelToGlueingData S (puncturedOpen hs) s).Full := by
   refine ⟨?_⟩
   intro M N f
@@ -4228,7 +4230,7 @@ private lemma neighborhoodModelToGlueingData_faithful (hs : IsClosed ({s} : Set 
   rw [ht12]
 
 private lemma neighborhoodModelToGlueingData_isEquivalence (hs : IsClosed ({s} : Set S))
-    (hqc : QuasiCompact (puncturedOpen hs).ι) :
+    (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι) :
     (neighborhoodModelToGlueingData S (puncturedOpen hs) s).IsEquivalence := by
   have := neighborhoodModelToGlueingData_faithful hs
   have := neighborhoodModelToGlueingData_full hs hqc
@@ -4244,10 +4246,10 @@ private noncomputable def modelToAmbientFP (hs : IsClosed ({s} : Set S)) :
     (neighborhoodModelToAmbient S (puncturedOpen hs) s) (fun M ↦ by
       have hV : IsIso M.neighborhood.V.ι := by
         rw [openNeighborhood_eq_top hs M.neighborhood]
-        exact (Scheme.topIso S).isIso_hom
-      have : LocallyOfFinitePresentation M.hom := M.finitePresentation.1
-      have : QuasiCompact M.hom := M.finitePresentation.2.1
-      have : QuasiSeparated M.hom := M.finitePresentation.2.2
+        exact (AlgebraicGeometry.Scheme.topIso S).isIso_hom
+      have : AlgebraicGeometry.LocallyOfFinitePresentation M.hom := M.finitePresentation.1
+      have : AlgebraicGeometry.QuasiCompact M.hom := M.finitePresentation.2.1
+      have : AlgebraicGeometry.QuasiSeparated M.hom := M.finitePresentation.2.2
       change FinitePresentation (M.hom ≫ M.neighborhood.V.ι)
       exact ⟨inferInstance, inferInstance, inferInstance⟩)
 
@@ -4266,7 +4268,7 @@ private lemma modelToAmbientFP_full (hs : IsClosed ({s} : Set S)) :
     rw [openNeighborhood_eq_top hs M.neighborhood, openNeighborhood_eq_top hs N.neighborhood]
   refine ⟨⟨hle, g.hom.left, ?_⟩, ?_⟩
   · apply (cancel_mono N.neighborhood.V.ι).1
-    simp only [Category.assoc, Scheme.homOfLE_ι]
+    simp only [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
     exact g.hom.w
   · exact ObjectProperty.hom_ext _ (CategoryTheory.Over.OverMorphism.ext rfl)
 
@@ -4274,15 +4276,15 @@ private lemma modelToAmbientFP_essSurj (hs : IsClosed ({s} : Set S)) :
     (modelToAmbientFP hs).EssSurj := by
   refine ⟨?_⟩
   intro X
-  have : LocallyOfFinitePresentation X.obj.hom := X.property.1
-  have : QuasiCompact X.obj.hom := X.property.2.1
-  have : QuasiSeparated X.obj.hom := X.property.2.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation X.obj.hom := X.property.1
+  have : AlgebraicGeometry.QuasiCompact X.obj.hom := X.property.2.1
+  have : AlgebraicGeometry.QuasiSeparated X.obj.hom := X.property.2.2
   have hfp : FinitePresentation (X.obj.hom ≫ S.topIso.inv) :=
     ⟨inferInstance, inferInstance, inferInstance⟩
   refine ⟨⟨⟨⊤, le_top, by trivial⟩, X.obj.left, X.obj.hom ≫ S.topIso.inv, hfp⟩, ⟨?_⟩⟩
   refine ObjectProperty.isoMk _ (CategoryTheory.Over.isoMk (Iso.refl _) ?_)
-  change 𝟙 X.obj.left ≫ X.obj.hom = (X.obj.hom ≫ S.topIso.inv) ≫ Scheme.Opens.ι ⊤
-  rw [Category.id_comp, Category.assoc, Scheme.toIso_inv_ι, Category.comp_id]
+  change 𝟙 X.obj.left ≫ X.obj.hom = (X.obj.hom ≫ S.topIso.inv) ≫ AlgebraicGeometry.Scheme.Opens.ι ⊤
+  rw [Category.id_comp, Category.assoc, AlgebraicGeometry.Scheme.toIso_inv_ι, Category.comp_id]
 
 private lemma modelToAmbientFP_isEquivalence (hs : IsClosed ({s} : Set S)) :
     (modelToAmbientFP hs).IsEquivalence := by
@@ -4303,8 +4305,8 @@ private noncomputable def glueingDataComparison (hs : IsClosed ({s} : Set S)) :
         refine ObjectProperty.hom_ext _ ?_
         change (Over.pullback ((S.fromSpecStalk s) ∣_ (puncturedOpen hs))).map
             M.openAmbientIso.hom ≫
-            (Over.pullbackSquareObjIso
-              (morphismRestrict_ι (S.fromSpecStalk s) (puncturedOpen hs))
+            (CategoryTheory.Over.pullbackSquareObjIso
+              (AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk s) (puncturedOpen hs))
               (Over.mk (M.hom ≫ M.neighborhood.V.ι))).hom =
           M.overlapIso.hom.hom ≫
             (Over.pullback (((S.fromSpecStalk s) ⁻¹ᵁ (puncturedOpen hs)).ι)).map
@@ -4325,8 +4327,8 @@ presentation over `S` to `U` and to `Spec 𝒪_{S, s}`, together with the canoni
 the two induced restrictions to `V = Spec 𝒪_{S, s} ∩ U`, is an equivalence onto the category of
 such glueing data. -/
 @[stacks 0BPA]
-public theorem restrictionFunctorAtPoint_isEquivalence (S : Scheme.{u}) (s : S)
-    (hs : IsClosed ({s} : Set S)) (hqc : QuasiCompact (puncturedOpen hs).ι) :
+public theorem restrictionFunctorAtPoint_isEquivalence (S : AlgebraicGeometry.Scheme.{u}) (s : S)
+    (hs : IsClosed ({s} : Set S)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι) :
     (restrictionFunctorAtPoint S (puncturedOpen hs) s).IsEquivalence := by
   have hE := modelToAmbientFP_isEquivalence hs
   have hG := neighborhoodModelToGlueingData_isEquivalence hs hqc
@@ -4340,3 +4342,4 @@ end ClosedPoint
 
 end AlgebraicGeometry.GlueingNearPoint
 
+end Stacks

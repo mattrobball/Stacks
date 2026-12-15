@@ -229,7 +229,7 @@ theorem BivariantClass.intertwines_chernFamily
     (c : BivariantClass C (gysinSystemOfInvertible C) sX' sX g hg q) {T : Scheme.{u}}
     (t : T ⟶ X) [LocallyOfFiniteType t] (F : T.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r]
-    (F' : (pullback g t).Modules)
+    (F' : (Limits.pullback g t).Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F' r]
     (eF : F' ≅ (Scheme.Modules.pullback (pullback.snd g t)).obj F) :
     Intertwines (d := -q) (fun k ↦ c.cap t k) (GenuineChern.chernFamily C (t ≫ sX) F r)
@@ -332,8 +332,8 @@ theorem BivariantClass.heq_bivariantCompositeOfInvertible_of_isBirational
     (c : BivariantClass C (gysinSystemOfInvertible C) sX' sX g hg q)
     (x : BivariantClass C (gysinSystemOfInvertible C) sX sX (𝟙 X) (Category.id_comp sX) p)
     (x' : BivariantClass C (gysinSystemOfInvertible C) sX' sX' (𝟙 X') (Category.id_comp sX') p)
-    (h : ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t] [IsIntegral T],
-      ∃ (T' : Scheme.{u}) (b : T' ⟶ T) (_ : IsProper b), IsBirational b ∧ ∀ k : ℤ,
+    (h : ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t] [AlgebraicGeometry.IsIntegral T],
+      ∃ (T' : Scheme.{u}) (b : T' ⟶ T) (_ : IsProper b), AlgebraicGeometry.IsBirational b ∧ ∀ k : ℤ,
         c.cap (b ≫ t) (k - p) (x.idRule C sX (gysinSystemOfInvertible C) (b ≫ t) k
           (fundamentalChowClass C ((b ≫ t) ≫ sX) k)) ≍
         x'.idRule C sX' (gysinSystemOfInvertible C) (pullback.fst g (b ≫ t)) (k - q)
@@ -380,8 +380,8 @@ operations of `x` and of `x'`, then `c` carries `x` to `x'`. -/
 theorem BivariantClass.intertwinesTotal_of_isBirational
     {c : BivariantClass C (gysinSystemOfInvertible C) sX' sX g hg q} {x : TotalChowClass C sX}
     {x' : TotalChowClass C sX'}
-    (h : ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t] [IsIntegral T],
-      ∃ (T' : Scheme.{u}) (b : T' ⟶ T) (_ : IsProper b), IsBirational b ∧
+    (h : ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t] [AlgebraicGeometry.IsIntegral T],
+      ∃ (T' : Scheme.{u}) (b : T' ⟶ T) (_ : IsProper b), AlgebraicGeometry.IsBirational b ∧
         Intertwines (d := -q) (fun k ↦ c.cap (b ≫ t) k) (x.op (b ≫ t))
           (x'.op (pullback.fst g (b ≫ t)))) :
     c.IntertwinesTotal x x' := by
@@ -499,7 +499,7 @@ scheme `s : W ⟶ X` factors as `a ≫ f` through the envelope of a presentation
 `Lg^*E`, by a morphism `a'` lying over `a`. -/
 theorem EnvelopePresentation.exists_derivedPullback_lift (H : EnvelopePresentation E)
     {W : Scheme.{u}} (s : W ⟶ X) (a : W ⟶ H.Y) (hsa : s = a ≫ H.f) :
-    ∃ a' : pullback g s ⟶ (H.derivedPullback g).Y,
+    ∃ a' : Limits.pullback g s ⟶ (H.derivedPullback g).Y,
       a' ≫ pullback.fst H.f g = pullback.snd g s ≫ a ∧
         pullback.fst g s = a' ≫ (H.derivedPullback g).f :=
   ⟨pullback.lift (pullback.snd g s ≫ a) (pullback.fst g s)
@@ -512,9 +512,9 @@ ranks `σ`, and so does that on `W ×_X X'` along a lift `a'` of `a`, the terms 
 from `W`. -/
 private theorem EnvelopePresentation.exists_ranks_derivedPullback {X' : Scheme.{u}}
     (g : X' ⟶ X) (H : EnvelopePresentation E)
-    {W : Scheme.{u}} [IsIntegral W] (s : W ⟶ X) [LocallyOfFiniteType s] (a : W ⟶ H.Y)
+    {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] (s : W ⟶ X) [LocallyOfFiniteType s] (a : W ⟶ H.Y)
     [LocallyOfFiniteType a] (hsa : s = a ≫ H.f) :
-    ∃ (σ : ℤ →₀ ℕ) (a' : pullback g s ⟶ (H.derivedPullback g).Y) (_ : LocallyOfFiniteType a'),
+    ∃ (σ : ℤ →₀ ℕ) (a' : Limits.pullback g s ⟶ (H.derivedPullback g).Y) (_ : LocallyOfFiniteType a'),
       pullback.fst g s = a' ≫ (H.derivedPullback g).f ∧
       (∀ n, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         ((pullbackComplex a H.P).X n) (σ n)) ∧
@@ -546,7 +546,7 @@ for a test scheme `s = a ≫ f : W ⟶ X` with `W` integral factoring through th
 presentation of `E`. Both are ordered alternating products of total Chern classes of the terms of
 the pulled-back complexes, which are carried to one another by Stacks 02UA. -/
 theorem BivariantClass.intertwines_perfectChernClass_of_isIntegral (H : EnvelopePresentation E)
-    {W : Scheme.{u}} [IsIntegral W] (s : W ⟶ X) [LocallyOfFiniteType s] (a : W ⟶ H.Y)
+    {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] (s : W ⟶ X) [LocallyOfFiniteType s] (a : W ⟶ H.Y)
     [LocallyOfFiniteType a] (hsa : s = a ≫ H.f) :
     Intertwines (d := -q) (fun k ↦ c.cap s k) ((perfectChernClass C sX hE).op s)
       ((perfectChernClass C sX' (hE.derivedPullback g)).op (pullback.fst g s)) := by
@@ -567,7 +567,7 @@ theorem BivariantClass.intertwines_perfectChernClass_of_isIntegral (H : Envelope
 `W ×_X X'`: both are the same integer, the alternating sum of the ranks of the terms of the
 presenting complex. -/
 theorem BivariantClass.intertwines_perfectPowerSum_zero_of_isIntegral
-    (H : EnvelopePresentation E) {W : Scheme.{u}} [IsIntegral W] (s : W ⟶ X)
+    (H : EnvelopePresentation E) {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] (s : W ⟶ X)
     [LocallyOfFiniteType s] (a : W ⟶ H.Y) [LocallyOfFiniteType a] (hsa : s = a ≫ H.f) :
     Intertwines (d := -q) (fun k ↦ c.cap s k) ((perfectPowerSum C sX hE 0).op s)
       ((perfectPowerSum C sX' (hE.derivedPullback g) 0).op (pullback.fst g s)) := by
@@ -583,7 +583,7 @@ theorem BivariantClass.intertwines_perfectPowerSum_zero_of_isIntegral
 test scheme through the envelope of a presentation of `E`. -/
 private theorem BivariantClass.intertwinesTotal_of_envelopePresentation
     (H : EnvelopePresentation E) {x : TotalChowClass C sX} {x' : TotalChowClass C sX'}
-    (h : ∀ {W : Scheme.{u}} (s : W ⟶ X) [IsIntegral W] [LocallyOfFiniteType s] (a : W ⟶ H.Y)
+    (h : ∀ {W : Scheme.{u}} (s : W ⟶ X) [AlgebraicGeometry.IsIntegral W] [LocallyOfFiniteType s] (a : W ⟶ H.Y)
       [LocallyOfFiniteType a], s = a ≫ H.f →
         Intertwines (d := -q) (fun k ↦ c.cap s k) (x.op s) (x'.op (pullback.fst g s))) :
     c.IntertwinesTotal x x' := by

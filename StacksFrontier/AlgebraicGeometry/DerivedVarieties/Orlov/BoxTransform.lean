@@ -39,46 +39,48 @@ morphism from the right-hand side, natural in `E` and in `B`, which is how the c
 * [Stacks Project, Section 0G07](https://stacks.math.columbia.edu/tag/0G07)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Stacks.DerivedTensor.RingedSite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **The derived external product** `E ⊠ B = L pr_1^* E ⊗^𝐋 L pr_2^* B` on `X ×_S Y`. -/
 def derivedBox (E : DerivedCategory X.Modules) (B : DerivedCategory Y.Modules) :
-    DerivedCategory (pullback f g).Modules :=
-  ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj
+    DerivedCategory (Limits.pullback f g).Modules :=
+  ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj
     ((fourierMukaiPullback f g).obj E)).obj ((dpull (pullback.snd f g)).obj B)
 
 /-- The morphism of derived external products induced by a morphism in the first factor. -/
 def derivedBoxMapLeft {E E' : DerivedCategory X.Modules} (a : E ⟶ E')
     (B : DerivedCategory Y.Modules) : derivedBox f g E B ⟶ derivedBox f g E' B :=
-  ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).map
+  ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).map
     ((fourierMukaiPullback f g).map a)).app ((dpull (pullback.snd f g)).obj B)
 
 /-- The morphism of derived external products induced by a morphism in the second factor. -/
 def derivedBoxMapRight (E : DerivedCategory X.Modules) {B B' : DerivedCategory Y.Modules}
     (b : B ⟶ B') : derivedBox f g E B ⟶ derivedBox f g E B' :=
-  ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj
+  ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj
     ((fourierMukaiPullback f g).obj E)).map ((dpull (pullback.snd f g)).map b)
 
 /-- The integral transform `N ↦ R pr_{2,*}(L pr_1^* 𝓕 ⊗^𝐋 N)` with a fixed argument `𝓕`, as a
 functor of the kernel `N`. -/
 abbrev kernelIntegralTransform (𝓕 : DerivedCategory X.Modules) :
-    DerivedCategory (pullback f g).Modules ⥤ DerivedCategory Y.Modules :=
-  (derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj
+    DerivedCategory (Limits.pullback f g).Modules ⥤ DerivedCategory Y.Modules :=
+  (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj
     ((fourierMukaiPullback f g).obj 𝓕) ⋙ fourierMukaiPushforward f g
 
 /-- The value `L g^* R f_*(𝓕 ⊗^𝐋 E) ⊗^𝐋 B` that the transform of `E ⊠ B` is compared with. -/
@@ -100,7 +102,7 @@ change, the projection formula along `pr_2`, the compatibility of `L pr_1^*` wit
 associator. -/
 def boxTransformMap (𝓕 E : DerivedCategory X.Modules) (B : DerivedCategory Y.Modules) :
     boxTransformTarget f g 𝓕 E B ⟶ (kernelIntegralTransform f g 𝓕).obj (derivedBox f g E B) :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal (pullback f g)
+  letI := Scheme.Modules.canonicalDerivedMonoidal (Limits.pullback f g)
   ((derivedTensorProductFunctor Y.toRingedSpace.sheaf).map
       ((dbaseChange (pullback.fst f g) (pullback.snd f g) f g (pullback_condition_shHom f g)).app
         (((derivedTensorProductFunctor X.toRingedSpace.sheaf).obj 𝓕).obj E))).app B ≫
@@ -109,7 +111,7 @@ def boxTransformMap (𝓕 E : DerivedCategory X.Modules) (B : DerivedCategory Y.
       ((fourierMukaiPullback f g).obj
         (((derivedTensorProductFunctor X.toRingedSpace.sheaf).obj 𝓕).obj E)) B ≫
     (fourierMukaiPushforward f g).map
-      (((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).map
+      (((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).map
           ((Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso
             (pullback.fst f g).toLRSHom.toShHom).hom.app (𝓕, E))).app
           ((dpull (pullback.snd f g)).obj B)) ≫
@@ -118,11 +120,11 @@ def boxTransformMap (𝓕 E : DerivedCategory X.Modules) (B : DerivedCategory Y.
           ((dpull (pullback.snd f g)).obj B)).hom
 
 /-- The projection formula along `pr_2`, as a natural transformation in the second factor. -/
-def projectionFormulaNatTransSnd (E₁ : DerivedCategory (pullback f g).Modules) :
+def projectionFormulaNatTransSnd (E₁ : DerivedCategory (Limits.pullback f g).Modules) :
     (derivedTensorProductFunctor Y.toRingedSpace.sheaf).obj
         ((fourierMukaiPushforward f g).obj E₁) ⟶
       dpull (pullback.snd f g) ⋙
-        (derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj E₁ ⋙
+        (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj E₁ ⋙
           fourierMukaiPushforward f g where
   app B := Stacks.Cohomology.DerivedProjectionFormula.projectionFormulaMap
     (pullback.snd f g).toLRSHom.toShHom E₁ B
@@ -132,12 +134,12 @@ def projectionFormulaNatTransSnd (E₁ : DerivedCategory (pullback f g).Modules)
 
 /-- The associator of the derived tensor product on `X ×_S Y`, as a natural transformation in
 the third variable. -/
-def derivedAssociatorNatTrans (A A' : DerivedCategory (pullback f g).Modules) :
-    (derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj
-        (((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj A).obj A') ⟶
-      (derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj A' ⋙
-        (derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj A :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal (pullback f g)
+def derivedAssociatorNatTrans (A A' : DerivedCategory (Limits.pullback f g).Modules) :
+    (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj
+        (((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj A).obj A') ⟶
+      (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj A' ⋙
+        (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj A :=
+  letI := Scheme.Modules.canonicalDerivedMonoidal (Limits.pullback f g)
   { app := fun C => (α_ A A' C).hom
     naturality := fun _ _ c => associator_naturality_right A A' c }
 
@@ -147,7 +149,7 @@ def boxTransformNatTransRight (𝓕 E : DerivedCategory X.Modules) :
         ((dpull g).obj ((dpush f).obj
           (((derivedTensorProductFunctor X.toRingedSpace.sheaf).obj 𝓕).obj E))) ⟶
       dpull (pullback.snd f g) ⋙
-        (derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj
+        (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj
           ((fourierMukaiPullback f g).obj E) ⋙ kernelIntegralTransform f g 𝓕 :=
   (derivedTensorProductFunctor Y.toRingedSpace.sheaf).map
       ((dbaseChange (pullback.fst f g) (pullback.snd f g) f g (pullback_condition_shHom f g)).app
@@ -155,7 +157,7 @@ def boxTransformNatTransRight (𝓕 E : DerivedCategory X.Modules) :
     projectionFormulaNatTransSnd f g ((fourierMukaiPullback f g).obj
         (((derivedTensorProductFunctor X.toRingedSpace.sheaf).obj 𝓕).obj E)) ≫
     Functor.whiskerLeft (dpull (pullback.snd f g)) (Functor.whiskerRight
-      ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).map
+      ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).map
           ((Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso
             (pullback.fst f g).toLRSHom.toShHom).hom.app (𝓕, E))) (fourierMukaiPushforward f g)) ≫
     Functor.whiskerLeft (dpull (pullback.snd f g)) (Functor.whiskerRight
@@ -181,7 +183,7 @@ theorem boxTransformMap_naturality_right (𝓕 E : DerivedCategory X.Modules)
 /-- The projection formula along `pr_2`, as a natural transformation in the first factor. -/
 def projectionFormulaNatTransFst (B : DerivedCategory Y.Modules) :
     fourierMukaiPushforward f g ⋙ (derivedTensorProductFunctor Y.toRingedSpace.sheaf).flip.obj B ⟶
-      (derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).flip.obj
+      (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).flip.obj
           ((dpull (pullback.snd f g)).obj B) ⋙ fourierMukaiPushforward f g where
   app E₁ := Stacks.Cohomology.DerivedProjectionFormula.projectionFormulaMap
     (pullback.snd f g).toLRSHom.toShHom E₁ B
@@ -191,12 +193,12 @@ def projectionFormulaNatTransFst (B : DerivedCategory Y.Modules) :
 
 /-- The associator of the derived tensor product on `X ×_S Y`, as a natural transformation in
 the middle variable. -/
-def derivedAssociatorNatTransMid (A C : DerivedCategory (pullback f g).Modules) :
-    (derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj A ⋙
-        (derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).flip.obj C ⟶
-      (derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).flip.obj C ⋙
-        (derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj A :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal (pullback f g)
+def derivedAssociatorNatTransMid (A C : DerivedCategory (Limits.pullback f g).Modules) :
+    (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj A ⋙
+        (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).flip.obj C ⟶
+      (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).flip.obj C ⋙
+        (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj A :=
+  letI := Scheme.Modules.canonicalDerivedMonoidal (Limits.pullback f g)
   { app := fun E' => (α_ A E' C).hom
     naturality := fun _ _ e => associator_naturality_middle A e C }
 
@@ -218,7 +220,7 @@ natural transformation in the second variable. -/
 def pullbackTensorNatTrans (𝓕 : DerivedCategory X.Modules) :
     (derivedTensorProductFunctor X.toRingedSpace.sheaf).obj 𝓕 ⋙ fourierMukaiPullback f g ⟶
       fourierMukaiPullback f g ⋙
-        (derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj
+        (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj
           ((fourierMukaiPullback f g).obj 𝓕) where
   app E := (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso
     (pullback.fst f g).toLRSHom.toShHom).hom.app (𝓕, E)
@@ -231,14 +233,14 @@ def pullbackTensorNatTrans (𝓕 : DerivedCategory X.Modules) :
           (derivedTensorProductFunctor X.toRingedSpace.sheaf) 𝓕 a)).symm).trans
       (h.trans (congrArg (_ ≫ ·)
         (prod_comp_uncurry_obj_map_id_fst (fourierMukaiPullback f g)
-          (derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf) 𝓕 a)))
+          (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf) 𝓕 a)))
 
 /-- `boxTransformMap` as a natural transformation in the first factor. -/
 def boxTransformNatTransLeft (𝓕 : DerivedCategory X.Modules) (B : DerivedCategory Y.Modules) :
     (derivedTensorProductFunctor X.toRingedSpace.sheaf).obj 𝓕 ⋙ dpush f ⋙ dpull g ⋙
         (derivedTensorProductFunctor Y.toRingedSpace.sheaf).flip.obj B ⟶
       fourierMukaiPullback f g ⋙
-        (derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).flip.obj
+        (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).flip.obj
           ((dpull (pullback.snd f g)).obj B) ⋙ kernelIntegralTransform f g 𝓕 :=
   Functor.whiskerLeft ((derivedTensorProductFunctor X.toRingedSpace.sheaf).obj 𝓕)
       (Functor.whiskerRight
@@ -247,7 +249,7 @@ def boxTransformNatTransLeft (𝓕 : DerivedCategory X.Modules) (B : DerivedCate
     Functor.whiskerLeft ((derivedTensorProductFunctor X.toRingedSpace.sheaf).obj 𝓕 ⋙
         fourierMukaiPullback f g) (projectionFormulaNatTransFst f g B) ≫
     Functor.whiskerRight (pullbackTensorNatTrans f g 𝓕)
-      ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).flip.obj
+      ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).flip.obj
           ((dpull (pullback.snd f g)).obj B) ⋙ fourierMukaiPushforward f g) ≫
     Functor.whiskerLeft (fourierMukaiPullback f g)
       (Functor.whiskerRight (derivedAssociatorNatTransMid f g ((fourierMukaiPullback f g).obj 𝓕)
@@ -271,7 +273,7 @@ theorem boxTransformMap_naturality_left (𝓕 : DerivedCategory X.Modules)
   rw [← boxTransformNatTransLeft_app, ← boxTransformNatTransLeft_app]
   exact (boxTransformNatTransLeft f g 𝓕 B).naturality a
 
-variable [QuasiCompact f] [QuasiSeparated f] [Flat f]
+variable [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.Flat f]
 
 /-- Flat base change ([Stacks, Tag 08IB]) for the square of `X ×_S Y`. -/
 theorem isIso_dbaseChange_app (M : DerivedCategory X.Modules) (hM : IsQCohAll M) :
@@ -295,9 +297,9 @@ theorem isIso_tensor_dbaseChange_app (M : DerivedCategory X.Modules)
   have := isIso_dbaseChange_app f g M hM
   exact @isIso_app_map_of_isIso _ _ _ _ _ _ _ _ _ _ this B
 
-omit [Flat f] in
+omit [AlgebraicGeometry.Flat f] in
 /-- The projection formula ([Stacks, Tag 08EU]) along `pr_2`. -/
-theorem isIso_projectionFormulaMap_snd (E₁ : DerivedCategory (pullback f g).Modules)
+theorem isIso_projectionFormulaMap_snd (E₁ : DerivedCategory (Limits.pullback f g).Modules)
     (B : DerivedCategory Y.Modules) (hE₁ : IsQCohAll E₁) (hB : IsQCohAll B) :
     IsIso (Stacks.Cohomology.DerivedProjectionFormula.projectionFormulaMap
       (pullback.snd f g).toLRSHom.toShHom E₁ B) :=
@@ -315,13 +317,13 @@ theorem isIso_boxTransformMap (𝓕 E : DerivedCategory X.Modules) (B : DerivedC
   have h₂ := isIso_projectionFormulaMap_snd f g ((fourierMukaiPullback f g).obj
     (((derivedTensorProductFunctor X.toRingedSpace.sheaf).obj 𝓕).obj E)) B
     (isQCohAll_dpull (pullback.fst f g) hW) hB
-  let := Scheme.Modules.canonicalDerivedMonoidal (pullback f g)
+  let := Scheme.Modules.canonicalDerivedMonoidal (Limits.pullback f g)
   unfold boxTransformMap
   refine @IsIso.comp_isIso _ _ _ _ _ _ _ ?_
     (@IsIso.comp_isIso _ _ _ _ _ _ _ h₂ (@IsIso.comp_isIso _ _ _ _ _ _ _ ?_ ?_))
   · exact isIso_tensor_dbaseChange_app f g _ B hW
   · exact ((fourierMukaiPushforward f g).mapIso
-      (((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).mapIso
+      (((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).mapIso
           ((Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso
             (pullback.fst f g).toLRSHom.toShHom).app (𝓕, E))).app
           ((dpull (pullback.snd f g)).obj B))).isIso_hom
@@ -330,3 +332,5 @@ theorem isIso_boxTransformMap (𝓕 E : DerivedCategory X.Modules) (B : DerivedC
           ((dpull (pullback.snd f g)).obj B))).isIso_hom
 
 end AlgebraicGeometry
+end
+end Stacks

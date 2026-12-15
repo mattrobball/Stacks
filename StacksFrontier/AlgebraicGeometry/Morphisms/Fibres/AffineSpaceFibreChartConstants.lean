@@ -54,49 +54,52 @@ No `@[stacks]` attribute is attached: this is a step inside the proof of Tag 0FD
 * [Stacks Project, Tag 0FD6](https://stacks.math.columbia.edu/tag/0FD6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace MvPolynomial
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.MvPolynomial
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `Spec.map f` on global sections sends `(ΓSpecIso R).inv a` to `(ΓSpecIso S).inv (f a)`. -/
 private theorem appTop_map_ΓSpecIso_inv {R S : CommRingCat.{u}} (f : R ⟶ S) (a : R) :
-    (Spec.map f).appTop ((Scheme.ΓSpecIso R).inv a) = (Scheme.ΓSpecIso S).inv (f a) := by
-  rw [← CommRingCat.comp_apply, ← Scheme.ΓSpecIso_inv_naturality, CommRingCat.comp_apply]
+    (AlgebraicGeometry.Spec.map f).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv a) = (AlgebraicGeometry.Scheme.ΓSpecIso S).inv (f a) := by
+  rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, CommRingCat.comp_apply]
 
 /-- **A global function pulled back to `Spec κ(x)` is its value at `x`.** -/
-theorem Scheme.fromSpecResidueField_appTop_apply {X : Scheme.{u}} (x : X) (g : Γ(X, ⊤)) :
+theorem Scheme.fromSpecResidueField_appTop_apply {X : AlgebraicGeometry.Scheme.{u}} (x : X) (g : Γ(X, ⊤)) :
     (X.fromSpecResidueField x).appTop g =
-      (Scheme.ΓSpecIso (X.residueField x)).inv (X.Γevaluation x g) := by
-  rw [Scheme.fromSpecResidueField, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
-    Scheme.fromSpecStalk_appTop]
+      (AlgebraicGeometry.Scheme.ΓSpecIso (X.residueField x)).inv (X.Γevaluation x g) := by
+  rw [AlgebraicGeometry.Scheme.fromSpecResidueField, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+    AlgebraicGeometry.Scheme.fromSpecStalk_appTop]
   simp only [CommRingCat.comp_apply, homOfLE_refl, CategoryTheory.op_id,
     CategoryTheory.Functor.map_id, CommRingCat.id_apply]
   exact appTop_map_ΓSpecIso_inv _ _
 
 namespace AffineSpace
+open scoped _root_.AlgebraicGeometry.AffineSpace
 
-variable (n : Type u) {X : Scheme.{u}} (x : X)
+variable (n : Type u) {X : AlgebraicGeometry.Scheme.{u}} (x : X)
 
 /-- **A linear form in the coordinates of `𝔸^n_X` with coefficients pulled back from `X`**:
 the global function `∑ i, pr^* (g i) · x_i`. -/
 def coordForm (g : n → Γ(X, ⊤)) [Fintype n] : Γ(𝔸(n; X), ⊤) :=
-  ∑ i, (𝔸(n; X) ↘ X).appTop (g i) * coord X i
+  ∑ i, (𝔸(n; X) ↘ X).appTop (g i) * AlgebraicGeometry.AffineSpace.coord X i
 
 /-- **The chart carries a function pulled back from `X` to the constant with its value at `x`.**
 The chart factors through `Spec κ(x)`, where a function pulled back from `X` becomes its value at
 `x`, and the remaining leg `Spec κ(x)[x_i] ⟶ Spec κ(x)` is the inclusion of constants. -/
 theorem residueFibreChart_appTop_pullback (g : Γ(X, ⊤)) :
     (residueFibreChart n x).appTop ((𝔸(n; X) ↘ X).appTop g) =
-      (Scheme.ΓSpecIso _).inv (C (X.Γevaluation x g)) := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso _).inv (C (X.Γevaluation x g)) := by
   have hcomp : residueFibreChart n x ≫ (𝔸(n; X) ↘ X) =
-      Spec.map (CommRingCat.ofHom (C (σ := n) (R := ↥(X.residueField x)))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (C (σ := n) (R := ↥(X.residueField x)))) ≫
         X.fromSpecResidueField x := by
-    rw [residueFibreChart_comp_over, ← Category.assoc, SpecIso_inv_over]
-  rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, hcomp, Scheme.Hom.comp_appTop,
+    rw [residueFibreChart_comp_over, ← Category.assoc, AlgebraicGeometry.AffineSpace.SpecIso_inv_over]
+  rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hcomp, AlgebraicGeometry.Scheme.Hom.comp_appTop,
     CommRingCat.comp_apply, Scheme.fromSpecResidueField_appTop_apply]
   exact appTop_map_ΓSpecIso_inv _ _
 
@@ -104,7 +107,7 @@ theorem residueFibreChart_appTop_pullback (g : Γ(X, ⊤)) :
 `g i` at `x`.** -/
 theorem residueFibreChart_appTop_coordForm [Fintype n] (g : n → Γ(X, ⊤)) :
     (residueFibreChart n x).appTop (coordForm n g) =
-      (Scheme.ΓSpecIso _).inv
+      (AlgebraicGeometry.Scheme.ΓSpecIso _).inv
         (Stacks.LinearSubspace.linearForm (fun i => X.Γevaluation x (g i))) := by
   rw [coordForm, map_sum, Stacks.LinearSubspace.linearForm_apply, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -130,8 +133,8 @@ theorem mem_image_zeroLocus_of_notMem_basicOpen_coordForm [Fintype n] {τ : Type
   have hpre : (residueFibreChart n x) ⁻¹ᵁ 𝔸(n; X).basicOpen (coordForm n (g j)) =
       PrimeSpectrum.basicOpen (Stacks.LinearSubspace.linearForm
         (fun i => X.Γevaluation x (g j i))) := by
-    rw [Scheme.preimage_basicOpen_top, residueFibreChart_appTop_coordForm,
-      basicOpen_eq_of_affine]
+    rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top, residueFibreChart_appTop_coordForm,
+      AlgebraicGeometry.basicOpen_eq_of_affine]
   have hnot : p ∉ PrimeSpectrum.basicOpen (Stacks.LinearSubspace.linearForm
       (fun i => X.Γevaluation x (g j i))) := by
     rw [← hpre]
@@ -161,7 +164,7 @@ theorem topologicalKrullDim_le_finrank_ker_of_coordForm_vanishing [Fintype n] [D
     (Ideal.span (Set.range fun j => Stacks.LinearSubspace.linearForm
       (fun i => X.Γevaluation x (g j i)))) hφ (fun j => ?_) S (fun y hy => ?_)
   · refine Ideal.subset_span ⟨j, ?_⟩
-    exact congrArg Stacks.LinearSubspace.linearForm (funext fun i => hg j i)
+    exact congrArg Stacks.LinearSubspace.linearForm (_root_.funext fun i => hg j i)
   · exact mem_image_zeroLocus_of_notMem_basicOpen_coordForm n x g y (hS y hy).1 (hS y hy).2
 
 end AffineSpace
@@ -169,3 +172,4 @@ end AffineSpace
 end AlgebraicGeometry
 
 end
+end Stacks

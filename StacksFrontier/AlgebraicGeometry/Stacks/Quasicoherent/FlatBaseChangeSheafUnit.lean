@@ -46,17 +46,19 @@ final object; the Yoneda lemma concludes, as in Mathlib's
 * [Stacks Project, Tag 06W9](https://stacks.math.columbia.edu/tag/06W9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The unit module over a presheaf of rings `P`, and the unit module over an isomorphic presheaf
 of rings `Q` with its scalars restricted along the isomorphism, are isomorphic. -/
@@ -218,3 +220,4 @@ theorem hasFlatBaseChangePropertySheaf_unit :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

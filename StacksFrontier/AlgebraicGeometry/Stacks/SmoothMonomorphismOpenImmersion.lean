@@ -118,17 +118,19 @@ neither statement carries a hypothesis on the property.
 * [Stacks Project, Tag 075U](https://stacks.math.columbia.edu/tag/075U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -172,27 +174,27 @@ theorem isOpenImmersion_of_isSmooth_of_mono (f : X ⟶ Y)
   have hrep : yoneda.relativelyRepresentable f :=
     relativelyRepresentable_of_mono_of_isLocallyOfFiniteType B S hS f hX hY hft hmono
   have _hlocal : MorphismProperty.IsLocalAtTarget
-      (@Smooth.{u} : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   have _hetbc := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   obtain ⟨U, q, hqSurj, hqEtale⟩ := hY.exists_atlas
   have hsmrel : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Smooth.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f := by
     rw [presheaf_inverseImage_iff_atlas_snd B S hS
-      (@Smooth.{u} : MorphismProperty Scheme.{u}) f hrep U q hqSurj hqEtale]
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f hrep U q hqSurj hqEtale]
     refine hsm _ _ (hrep.fst q) q (hrep.snd q) ?_ hqEtale (hrep.isPullback q).w.symm
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (hrep.isPullback q).flip hqEtale
   refine ⟨hrep, fun a b g fst snd sq => ?_⟩
-  have _hsmg : Smooth ((BigFppfOver.toScheme B S hS).map snd) := hsmrel.property g fst snd sq
+  have _hsmg : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map snd) := hsmrel.property g fst snd sq
   have : Mono (yoneda.map snd) := sq.mono_snd_of_mono
   have : Mono snd := Functor.mono_of_mono_map yoneda inferInstance
   have : Mono ((BigFppfOver.toScheme B S hS).map snd) := mono_toScheme_map B S hS snd
   change _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map snd)
-  exact IsOpenImmersion.of_flat_of_mono _
+  exact AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono _
 
 /-- **An étale monomorphism of algebraic spaces over `S` is an open immersion.** An étale
 morphism of algebraic spaces is smooth, so this is
@@ -207,7 +209,7 @@ end Space
 
 namespace Stack.AlgebraicStacks
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **A 1-morphism of algebraic stacks over `S` which is smooth in the sense of Stacks 04XB and
@@ -269,3 +271,4 @@ end Stack.AlgebraicStacks
 end AlgebraicGeometry
 
 end
+end Stacks

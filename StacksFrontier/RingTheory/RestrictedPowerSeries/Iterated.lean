@@ -45,6 +45,7 @@ which keeps the coefficient ring of the outer construction equal to `A{σ}` on t
 * [Stacks Project, Tag 0ALM](https://stacks.math.columbia.edu/tag/0ALM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace RestrictedPowerSeries
@@ -276,3 +277,4 @@ end
 end RestrictedPowerSeries
 
 end
+end Stacks

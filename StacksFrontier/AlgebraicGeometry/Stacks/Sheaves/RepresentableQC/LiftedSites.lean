@@ -77,15 +77,17 @@ needed for sheaves of sets in `Type M` rather than `Type u`, which is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w t m
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The affine étale ringed site of an algebraic space** `F`: the affine étale site of
@@ -108,14 +110,14 @@ with the section rings raised to `max u m`. Since the affine étale site is esse
 the universe of the schemes, the underlying category, its morphisms, the section rings and the
 modules all live in the universe `max u m`, with no shift to `u + 1`. -/
 noncomputable abbrev affineEtaleLiftedSite : RingedSite.{max u m, max u m, max u m} :=
-  haveI := essentiallySmall_lift.{m, u} (AffineEtale B S hS F)
+  haveI := CategoryTheory.essentiallySmall_lift.{m, u} (AffineEtale B S hS F)
   (affineEtaleRingedSite B S hS F hF).transport.{m}
     (equivSmallModel.{max u m} (AffineEtale B S hS F))
 
 section MorphismOfSites
 
-variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
-  (e : StacksRepresentableCFG.EquivalenceOver p (presheafOfCategories (F ⋙ typeToCat)).p)
+variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+  (e : StacksRepresentableCFG.EquivalenceOver p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 include hF hp in
 /-- **Stacks 073M at every universe of sheaves of sets above that of the schemes.** The functor
@@ -128,7 +130,7 @@ theorem restrictionFunctor_isMorphismOfSites_max :
       (SmallEtale.topology B S hS F) (BigFppfOver.associatedTopology B S hS p .etale) := by
   let := restrictionFunctor_isContinuous B S hS F p hp e
   let : EssentiallySmall.{u} 𝒳 := essentiallySmall_of_equivalenceOver B S hS F p e
-  let : EssentiallySmall.{max u t} 𝒳 := essentiallySmall_lift.{t, u} 𝒳
+  let : EssentiallySmall.{max u t} 𝒳 := CategoryTheory.essentiallySmall_lift.{t, u} 𝒳
   let : HasSheafify (BigFppfOver.associatedTopology B S hS p .etale) (Type (max u t)) :=
     hasSheafifyEssentiallySmallSite.{_, _, _, _, max u t} _ _
   let : (BigFppfOver.associatedTopology B S hS p .etale).WEqualsLocallyBijective
@@ -136,7 +138,7 @@ theorem restrictionFunctor_isMorphismOfSites_max :
     .ofEssentiallySmall.{_, _, _, _, max u t} _
   let (Y : 𝒳ᵒᵖ) : EssentiallySmall.{max u t}
       (CostructuredArrow (restrictionFunctor B S hS F p e).op Y) :=
-    essentiallySmall_lift.{t, u} _
+    CategoryTheory.essentiallySmall_lift.{t, u} _
   let (Q : (SmallEtale B S hS F)ᵒᵖ ⥤ Type (max u t)) :
       (restrictionFunctor B S hS F p e).op.HasLeftKanExtension Q := by
     let (Y : 𝒳ᵒᵖ) : HasColimitsOfShape
@@ -156,8 +158,8 @@ namespace Stack
 
 open AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The lift of the étale affine ringed site of `𝒳` to a single universe**: the ringed site
 `(𝒳_{affine, étale}, 𝒪)` of Stacks 0H0D lifted, by `AlgebraicGeometry.RingedSite.lift`, to the
@@ -169,7 +171,7 @@ noncomputable abbrev affineLiftedSite : RingedSite.{max v w u t, max v w u t, ma
 section Morphism
 
 variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-  (e : StacksRepresentableCFG.EquivalenceOver p (presheafOfCategories (F ⋙ typeToCat)).p)
+  (e : StacksRepresentableCFG.EquivalenceOver p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 include hF hp in
 /-- **The affine étale charts of `F` inside `𝒳_{affine}` define a morphism of sites**
@@ -211,7 +213,7 @@ preceded by the comparison of the affine étale site with its small model and fo
 noncomputable def liftedAffineEtaleInclusion :
     (affineEtaleLiftedSite.{u, max v w t} B S hS F hF).C ⥤
       (affineLiftedSite.{u, v, w, t} B S hS p hp).C :=
-  haveI := essentiallySmall_lift.{max v w t, u} (AffineEtale B S hS F)
+  haveI := CategoryTheory.essentiallySmall_lift.{max v w t, u} (AffineEtale B S hS F)
   (equivSmallModel.{max u (max v w t)} (AffineEtale B S hS F)).inverse ⋙
     affineEtaleInclusion B S hS F p e ⋙ AsSmall.equiv.functor
 
@@ -236,7 +238,7 @@ instance liftedAffineEtaleInclusion_isContinuous :
     (liftedAffineEtaleInclusion B S hS p hp F hF e).IsContinuous
       (affineEtaleLiftedSite.{u, max v w t} B S hS F hF).J
       (affineLiftedSite.{u, v, w, t} B S hS p hp).J := by
-  have := essentiallySmall_lift.{max v w t, u} (AffineEtale B S hS F)
+  have := CategoryTheory.essentiallySmall_lift.{max v w t, u} (AffineEtale B S hS F)
   let : (affineEtaleInclusion B S hS F p e).IsContinuous (AffineEtale.topology B S hS F)
       (associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS .etale)) :=
     affineEtaleInclusion_isContinuous B S hS F p e hF hp
@@ -252,7 +254,7 @@ instance liftedAffineEtaleInclusion_isCocontinuous :
     (liftedAffineEtaleInclusion B S hS p hp F hF e).IsCocontinuous
       (affineEtaleLiftedSite.{u, max v w t} B S hS F hF).J
       (affineLiftedSite.{u, v, w, t} B S hS p hp).J := by
-  have := essentiallySmall_lift.{max v w t, u} (AffineEtale B S hS F)
+  have := CategoryTheory.essentiallySmall_lift.{max v w t, u} (AffineEtale B S hS F)
   let : (affineEtaleInclusion B S hS F p e).IsCocontinuous (AffineEtale.topology B S hS F)
       (associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS .etale)) :=
     affineEtaleInclusion_isCocontinuous B S hS F p e hF hp
@@ -265,10 +267,10 @@ instance liftedAffineEtaleInclusion_isCocontinuous :
 
 /-- The functor of the lifted sites defines a morphism of sites. -/
 theorem liftedAffineEtaleInclusion_isMorphismOfSites :
-    (liftedAffineEtaleInclusion B S hS p hp F hF e).IsMorphismOfSites
+    (CategoryTheory.Functor.IsMorphismOfSites (liftedAffineEtaleInclusion B S hS p hp F hF e)
       (affineEtaleLiftedSite.{u, max v w t} B S hS F hF).J
-      (affineLiftedSite.{u, v, w, t} B S hS p hp).J := by
-  have := essentiallySmall_lift.{max v w t, u} (AffineEtale B S hS F)
+      (affineLiftedSite.{u, v, w, t} B S hS p hp).J) := by
+  have := CategoryTheory.essentiallySmall_lift.{max v w t, u} (AffineEtale B S hS F)
   let E := equivSmallModel.{max u (max v w t)} (AffineEtale B S hS F)
   let := rootMorphismOfSites_of_equivalence_inverse.{max v w u t} E
     (AffineEtale.topology B S hS F) (affineEtaleLiftedSite.{u, max v w t} B S hS F hF).J
@@ -295,7 +297,7 @@ noncomputable def liftedAffineEtaleStructureIso :
         CommRingCat.{max v w u t} (affineEtaleLiftedSite.{u, max v w t} B S hS F hF).J
         (affineLiftedSite.{u, v, w, t} B S hS p hp).J).obj
         (affineLiftedSite.{u, v, w, t} B S hS p hp).O :=
-  haveI := essentiallySmall_lift.{max v w t, u} (AffineEtale B S hS F)
+  haveI := CategoryTheory.essentiallySmall_lift.{max v w t, u} (AffineEtale B S hS F)
   (fullyFaithfulSheafToPresheaf _ _).preimageIso
     (Functor.isoWhiskerLeft (equivSmallModel.{max u (max v w t)} (AffineEtale B S hS F)).inverse.op
       (Functor.isoWhiskerRight
@@ -341,9 +343,9 @@ theorem exists_finite_covering_liftedAffineEtaleHom
       (∀ i, ∃ y, Nonempty (obj i ⟶ (liftedAffineEtaleHom B S hS p hp F hF e).u.obj y)) ∧
       ((PreZeroHypercover.mk (Fin n) (fun i => AsSmall.down.obj (obj i))
         (fun i => AsSmall.down.map (π i))).map (AffineCategory.toScheme B S hS p)).presieve₀ ∈
-        Scheme.precoverage @Etale
+        AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Etale
           ((AffineCategory.toScheme B S hS p).obj (AsSmall.down.obj x)) := by
-  have := essentiallySmall_lift.{max v w t, u} (AffineEtale B S hS F)
+  have := CategoryTheory.essentiallySmall_lift.{max v w t, u} (AffineEtale B S hS F)
   obtain ⟨E, hfin, het, hcov, hhom, -⟩ :=
     exists_finite_etale_covering_affineEtaleInclusion.{u, v, w, 0} B S hS F p e hF hp
       (AsSmall.down.obj x)
@@ -372,3 +374,4 @@ end Morphism
 end Stack
 
 end AlgebraicGeometry
+end Stacks

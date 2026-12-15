@@ -333,10 +333,10 @@ variable {C D C' D' : Type*} [Category* C] [Category* D] [Category* C'] [Categor
 `isIso_projectionMap_iff_of_tensorCompat`. -/
 theorem isIso_adjunctionTensorMap_iff_of_tensorCompat [iC.IsEquivalence] [iD.IsEquivalence]
     (h : TensorCompat (compTensor νC.hom μ') (compTensor μ νD.hom) c.hom) (G : D) (H : C) :
-    IsIso (adjunctionTensorMap a TC TD μ G H) ↔
-      IsIso (adjunctionTensorMap a' TC' TD' μ' (iD.obj G) (iC.obj H)) := by
-  rw [← isIso_iff_of_reflects_iso (adjunctionTensorMap a TC TD μ G H) iC]
-  refine isIso_map_adjunctionTensorMap_iff_of_counit_comm a a' c (rightAdjointMateIso a a' c)
+    IsIso (CategoryTheory.adjunctionTensorMap a TC TD μ G H) ↔
+      IsIso (CategoryTheory.adjunctionTensorMap a' TC' TD' μ' (iD.obj G) (iC.obj H)) := by
+  rw [← isIso_iff_of_reflects_iso (CategoryTheory.adjunctionTensorMap a TC TD μ G H) iC]
+  refine CategoryTheory.isIso_map_adjunctionTensorMap_iff_of_counit_comm a a' c (rightAdjointMateIso a a' c)
     νC.symm νD.symm μ μ' (fun Y => ?_) (fun P Q => ?_) G H
   · rw [rightAdjointMateIso_inv]
     exact (map_rightAdjointMate_app_comp_counit a a' c Y).symm
@@ -353,7 +353,7 @@ variable {C D : Type*} [Category* C] [Category* D] {TC : C × C ⥤ C} {TD : D �
 /-- **The canonical map `R G ⊗ H ⟶ R(G ⊗ L H)` does not depend on the choice of the
 adjunction**, up to an isomorphism `κ : L ≅ L'` of left adjoints carrying `μ` to `μ'`. -/
 theorem isIso_adjunctionTensorMap_iff_of_iso (h : TensorCompat μ μ' κ.hom) (G : D) (H : C) :
-    IsIso (adjunctionTensorMap a TC TD μ G H) ↔ IsIso (adjunctionTensorMap a' TC TD μ' G H) := by
+    IsIso (CategoryTheory.adjunctionTensorMap a TC TD μ G H) ↔ IsIso (CategoryTheory.adjunctionTensorMap a' TC TD μ' G H) := by
   refine isIso_adjunctionTensorMap_iff_of_tensorCompat a a' (iC := 𝟭 C) (iD := 𝟭 D)
     (Functor.leftUnitor L' ≪≫ κ.symm ≪≫ (Functor.rightUnitor L).symm)
     (Functor.rightUnitor TC ≪≫ (Functor.leftUnitor TC).symm)
@@ -365,9 +365,9 @@ theorem isIso_adjunctionTensorMap_iff_of_iso (h : TensorCompat μ μ' κ.hom) (G
 arguments.** -/
 theorem isIso_adjunctionTensorMap_iff_of_iso_objects {G G' : D} {H H' : C} (eG : G ≅ G')
     (eH : H ≅ H') :
-    IsIso (adjunctionTensorMap a TC TD μ G H) ↔ IsIso (adjunctionTensorMap a TC TD μ G' H') := by
+    IsIso (CategoryTheory.adjunctionTensorMap a TC TD μ G H) ↔ IsIso (CategoryTheory.adjunctionTensorMap a TC TD μ G' H') := by
   rw [← isIso_comp_left_iff (TC.map (R.map eG.hom ×ₘ eH.hom)),
-    adjunctionTensorMap_natural a TC TD μ eG.hom eH.hom, isIso_comp_right_iff]
+    CategoryTheory.adjunctionTensorMap_natural a TC TD μ eG.hom eH.hom, isIso_comp_right_iff]
 
 end AdjunctionTensorMapSameCategories
 
@@ -386,12 +386,12 @@ theorem projectionMap_eq_adjunctionTensorMap
     (hμ : ∀ P Q : C, L.map (σC.hom.app (P, Q)) ≫ μ.app (Q, P) =
       μ.app (P, Q) ≫ σD.hom.app (L.obj P, L.obj Q)) (A : C) (B : D) :
     projectionMap TC TD a μ A B =
-      σC.hom.app (A, R.obj B) ≫ adjunctionTensorMap a TC TD μ B A ≫
+      σC.hom.app (A, R.obj B) ≫ CategoryTheory.adjunctionTensorMap a TC TD μ B A ≫
         R.map (σD.inv.app (L.obj A, B)) := by
   apply (a.homEquiv _ _).symm.injective
   rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_counit, map_projectionMap_comp_counit,
     L.map_comp, L.map_comp, Category.assoc, Category.assoc, a.counit_naturality,
-    map_adjunctionTensorMap_comp_counit_assoc, reassoc_of% (hμ A (R.obj B))]
+    CategoryTheory.map_adjunctionTensorMap_comp_counit_assoc, reassoc_of% (hμ A (R.obj B))]
   have n := σD.hom.naturality (𝟙 (L.obj A) ×ₘ a.counit.app B)
   dsimp at n
   rw [← reassoc_of% n, Iso.hom_inv_id_app, Category.comp_id]
@@ -400,7 +400,7 @@ theorem projectionMap_eq_adjunctionTensorMap
 theorem isIso_projectionMap_iff_isIso_adjunctionTensorMap
     (hμ : ∀ P Q : C, L.map (σC.hom.app (P, Q)) ≫ μ.app (Q, P) =
       μ.app (P, Q) ≫ σD.hom.app (L.obj P, L.obj Q)) (A : C) (B : D) :
-    IsIso (projectionMap TC TD a μ A B) ↔ IsIso (adjunctionTensorMap a TC TD μ B A) := by
+    IsIso (projectionMap TC TD a μ A B) ↔ IsIso (CategoryTheory.adjunctionTensorMap a TC TD μ B A) := by
   rw [projectionMap_eq_adjunctionTensorMap a μ σC σD hμ, isIso_comp_left_iff,
     isIso_comp_right_iff]
 

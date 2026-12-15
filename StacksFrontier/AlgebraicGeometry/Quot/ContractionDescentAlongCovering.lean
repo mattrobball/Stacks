@@ -33,15 +33,17 @@ give the uniqueness in Stacks 0E8A, and how its étale-local contractions are co
 * [Stacks Project, Tag 0E8A](https://stacks.math.columbia.edu/tag/0E8A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -110,7 +112,7 @@ theorem exists_desc_of_isFpqcCovering_of_isIso_structureSharp
     have hE : e₁ ≫ pY i = e₂ ≫ pY j :=
       (AlgebraicSpaces.isPullback_fiberProduct B S hS (pY i) (pY j)).w
     -- the overlap of the two members
-    let T := pullback (φ i) (φ j)
+    let T := Limits.pullback (φ i) (φ j)
     let t₁ : T ⟶ W i := pullback.fst (φ i) (φ j)
     let t₂ : T ⟶ W j := pullback.snd (φ i) (φ j)
     let hT : T ⟶ Q := t₁ ≫ φ i
@@ -202,3 +204,4 @@ theorem exists_desc_of_isFpqcCovering_of_isIso_structureSharp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

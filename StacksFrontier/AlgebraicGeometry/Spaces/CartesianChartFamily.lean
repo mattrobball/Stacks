@@ -60,17 +60,19 @@ functoriality in the chart and its cartesian squares.
 * [Stacks Project, Tag 084C](https://stacks.math.columbia.edu/tag/084C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Groupoids
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A cartesian family of schemes over the étale charts of an algebraic space `X`**: a scheme
 `F(V)` over every étale scheme chart `V` of `X`, contained in the site, and a morphism
@@ -78,7 +80,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 morphism of charts cartesian. -/
 structure CartesianChartFamily (X : AlgebraicSpaces B S hS) where
   /-- The scheme over a chart. -/
-  obj : SmallEtale B S hS X.obj → Scheme.{u}
+  obj : SmallEtale B S hS X.obj → AlgebraicGeometry.Scheme.{u}
   /-- Its structure morphism to the scheme of the chart. -/
   toChart : ∀ V, obj V ⟶ chartScheme V
   /-- The morphism over a morphism of charts. -/
@@ -114,16 +116,16 @@ theorem map_id (V : SmallEtale B S hS X.obj) : F.map (𝟙 V) = 𝟙 (F.obj V) :
 /-- The morphism over a morphism of charts inherits every base-change-stable property of the
 morphism of chart schemes. -/
 theorem map_of_isStableUnderBaseChange {V V' : SmallEtale B S hS X.obj} (h : V' ⟶ V)
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] (hP : P (chartSchemeMap h)) :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] (hP : P (chartSchemeMap h)) :
     P (F.map h) :=
   MorphismProperty.of_isPullback (F.isPullback h).flip hP
 
 /-- The morphism over a morphism of charts is étale. -/
-theorem etale_map {V V' : SmallEtale B S hS X.obj} (h : V' ⟶ V) : Etale (F.map h) :=
+theorem etale_map {V V' : SmallEtale B S hS X.obj} (h : V' ⟶ V) : AlgebraicGeometry.Etale (F.map h) :=
   have : MorphismProperty.IsStableUnderBaseChange
-      (@Etale.{u} : MorphismProperty Scheme.{u}) :=
-    Etale.etale_isStableUnderBaseChange
-  F.map_of_isStableUnderBaseChange h (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
+  F.map_of_isStableUnderBaseChange h (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (etale_chartSchemeMap h)
 
 /-! ### The family read in the big fppf site -/
@@ -185,7 +187,7 @@ theorem isPullback_siteMap {V V' : SmallEtale B S hS X.obj} (h : V' ⟶ V) :
 /-- The morphism of site objects is étale, in the form the étale equivalence relations of the
 big fppf site consume. -/
 theorem inverseImage_etale_siteMap {V V' : SmallEtale B S hS X.obj} (h : V' ⟶ V) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (F.siteMap h) :=
   F.etale_map h
 
@@ -378,7 +380,7 @@ theorem quotientChart_eq_quotientMap :
 /-- **The chart of the glued space is étale**, after every representable base change. -/
 theorem etale_quotientChart :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       (F.quotientChart pr₁ pr₂ hsq) := by
   have := F.isEtaleEquivalenceRelation pr₁ pr₂ hsq
   rw [quotientChart_eq_quotientMap]
@@ -387,7 +389,7 @@ theorem etale_quotientChart :
 /-- **The chart of the glued space is surjective**, after every representable base change. -/
 theorem surjective_quotientChart :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       (F.quotientChart pr₁ pr₂ hsq) := by
   have := F.isEtaleEquivalenceRelation pr₁ pr₂ hsq
   rw [quotientChart_eq_quotientMap]
@@ -434,7 +436,7 @@ structure morphisms of the family over `V'` and `V₂`, composed with the identi
 `V₂/V' ≅ X` of `AlgebraicGeometry.Space.exists_iso_chartQuotientSheaf`. -/
 theorem isPullback_quotientHom
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       V₂.obj.hom) :
     IsPullback
       (Stacks.Groupoids.quotientChart (BigFppfOver.topology B S hS)
@@ -515,3 +517,4 @@ end CartesianChartFamily
 end AlgebraicGeometry.Space
 
 end
+end Stacks

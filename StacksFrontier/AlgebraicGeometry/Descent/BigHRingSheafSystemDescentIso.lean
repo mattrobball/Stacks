@@ -24,13 +24,15 @@ morphisms of modules on `U`, which is where a gluing construction can check it o
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.BigHOver.RingSheafSystem
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (𝓡 : RingSheafSystem B S hS)
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (𝓡 : RingSheafSystem B S hS)
 
 /-- **The compatibility of two morphisms out of restrictions of a module over a fibre product,
 from the compatibility of their transposes.** -/
@@ -94,3 +96,4 @@ lemma comm_toDescentData {ι' : Type u} {U : BigHOver B S hS} {X : ι' → BigHO
   𝓡.pull_map_comp_eq_of_homEquiv' (f i) (f j) p₁ p₂ q h₁ h₂ G e₁ e₂ (D.hom q p₁ p₂ h₁ h₂) hyp _ _
 
 end AlgebraicGeometry.BigHOver.RingSheafSystem
+end Stacks

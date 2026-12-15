@@ -29,17 +29,18 @@ and let `f : W ⟶ U` be a morphism of `Over S` whose source has affine total sp
 * [Stacks Project, Tag 01I1](https://stacks.math.columbia.edu/tag/01I1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicTopology
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicTopology
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry
 
-variable {S : Scheme.{u}} (U : Over S) [IsAffine U.left]
+variable {S : AlgebraicGeometry.Scheme.{u}} (U : Over S) [AlgebraicGeometry.IsAffine U.left]
 
 /-- The algebra structure on the coordinate ring of the source of a morphism `f : W ⟶ U` of
 `Over S` over the coordinate ring of `U.left`, induced by `f` itself. -/
@@ -71,7 +72,7 @@ public def overAffineAlgObjIsoGammaAlg {W : Over S} (f : W ⟶ U) :
 
 /-- The spectrum, over `U`, of the universe lift of the coordinate ring of `W.left` is
 isomorphic to `Over.mk f`. -/
-public def specOverAffineAlgObjIsoMk {W : Over S} (f : W ⟶ U) [IsAffine W.left] :
+public def specOverAffineAlgObjIsoMk {W : Over S} (f : W ⟶ U) [AlgebraicGeometry.IsAffine W.left] :
     letI := overAffineSliceAlgebra U f
     (overAffineAlgSpec U).obj (op (overAffineAlgObj U (Γ(W.left, ⊤) : Type u))) ≅ Over.mk f :=
   letI := overAffineSliceAlgebra U f
@@ -82,7 +83,7 @@ public def specOverAffineAlgObjIsoMk {W : Over S} (f : W ⟶ U) [IsAffine W.left
 
 /-- The inverse of `AlgebraicGeometry.specOverAffineAlgObjIsoMk`, with the spectrum presented as
 `CategoryTheory.Over.mk` of its structure morphism. -/
-public def mkIsoMkSpecOverAffineAlgObj {W : Over S} (f : W ⟶ U) [IsAffine W.left] :
+public def mkIsoMkSpecOverAffineAlgObj {W : Over S} (f : W ⟶ U) [AlgebraicGeometry.IsAffine W.left] :
     letI := overAffineSliceAlgebra U f
     Over.mk f ≅ Over.mk ((overAffineAlgSpec U).obj
       (op (overAffineAlgObj U (Γ(W.left, ⊤) : Type u)))).hom :=
@@ -92,3 +93,4 @@ public def mkIsoMkSpecOverAffineAlgObj {W : Over S} (f : W ⟶ U) [IsAffine W.le
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -37,7 +37,7 @@ open AlgebraicGeometry CategoryTheory Opposite
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
   Stacks.Algebraization.sectionsModuleΓ Stacks.Algebraization.sectionsModuleΓSheaf
   Stacks.Algebraization.sectionsSMulCommClassΓ Stacks.Algebraization.monoSubmoduleι
   Stacks.Algebraization.sectionsModuleΓPresheaf Stacks.Algebraization.epi_cokernelπ_submodule
@@ -45,7 +45,7 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLat
 namespace Stacks.FundamentalGroup
 
 open MonoidalCategory
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- The monoidal structure on presheaves of modules over the structure sheaf of `X`. -/
 local instance (X : Scheme.{u}) :

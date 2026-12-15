@@ -31,13 +31,15 @@ computes the limits of the systems `V_j`, `W_j` and `W_j ×_{U_j} W_j` in scheme
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
@@ -56,22 +58,22 @@ instance (P : Type u) [Preorder P] [IsDirected P (· ≤ ·)] [Nonempty P] : (op
 
 namespace EtaleRelationSystem
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
-  [HasSheafify (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) (Type u)]
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+  [HasSheafify (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (Type u)]
   {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  (E : EtaleRelationSystem B (⊤_ Scheme.{u}) hZ Iᵒᵖ)
+  (E : EtaleRelationSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Iᵒᵖ)
   (hobj : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (E.obj.map g)))
-  (k : I) {Wk : BigFppfOver B (⊤_ Scheme.{u}) hZ} (wk : yoneda.obj Wk ⟶ E.quotient.obj (op k))
-  (hwk : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf wk)
-  (Vs : BigFppfOver B (⊤_ Scheme.{u}) hZ)
-  (Wo : ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Vs).Opens)
-  (w : yoneda.obj (openSiteObject B (⊤_ Scheme.{u}) hZ Vs Wo) ⟶ limit E.quotient)
-  (g : openSiteObject B (⊤_ Scheme.{u}) hZ Vs Wo ⟶ Wk)
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (E.obj.map g)))
+  (k : I) {Wk : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (wk : yoneda.obj Wk ⟶ E.quotient.obj (op k))
+  (hwk : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf wk)
+  (Vs : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+  (Wo : ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Vs).Opens)
+  (w : yoneda.obj (openSiteObject B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Vs Wo) ⟶ limit E.quotient)
+  (g : openSiteObject B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Vs Wo ⟶ Wk)
   (hL : IsPullback w (yoneda.map g) (limit.π E.quotient (op k)) wk)
   (Q : Scheme.FiniteTypeApproximation (E.nbhdTailDiagram hZ hobj k wk)
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Vs) Wo
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Vs) Wo
       (E.nbhdTailπ hZ hobj k wk Wo w g hL))
 
 /-- The preorder on the index set `J` of the approximation `Q`. -/
@@ -85,7 +87,7 @@ instance : IsDirected Q.indexType (· ≤ ·) := Q.indexDirected
 
 
 /-- The chart system `W_i` of `w_k`, as objects of the site, over the tail of `k`. -/
-noncomputable abbrev nbhdTailSite : (Tail k)ᵒᵈ ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ :=
+noncomputable abbrev nbhdTailSite : (Tail k)ᵒᵈ ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
   tailToOver k ⋙ stageChartOverDiagram E.quotient (E.relativelyRepresentable_quotient_map hobj)
     (op k) wk ⋙ Over.forget Wk
 
@@ -105,16 +107,16 @@ omit [Nonempty I] [IsDirected I (· ≤ ·)] in
 /-- Each scheme `V_j` of the approximation `Q` lies in the big fppf site `B`. -/
 lemma contains_problemStepAmbient (j : Q.indexTypeᵒᵖ) :
     B.Contains ((opToDual Q.indexType ⋙ Q.ambient).obj j) := by
-  have : LocallyOfFiniteType (terminal.from ((opToDual Q.indexType ⋙ Q.ambient).obj j)) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((opToDual Q.indexType ⋙ Q.ambient).obj j)) :=
     Q.locallyOfFiniteType _
-  have : QuasiCompact (terminal.from ((opToDual Q.indexType ⋙ Q.ambient).obj j)) :=
+  have : AlgebraicGeometry.QuasiCompact (terminal.from ((opToDual Q.indexType ⋙ Q.ambient).obj j)) :=
     Q.quasiCompact _
   exact contains_of_locallyOfFiniteType_terminal B hZ _
 
 /-- **The data of the glued relations** `R_j = V_j ∪_{W_j} (W_j ×_{U_j} W_j)` of the problem step
 of Stacks 07SU. -/
 noncomputable def problemStepData :
-    GluedNeighbourhoodRelationData B (⊤_ Scheme.{u}) hZ Q.indexTypeᵒᵖ where
+    GluedNeighbourhoodRelationData B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Q.indexTypeᵒᵖ where
   base := E.problemStepIndex hZ hobj k wk Vs Wo w g hL Q ⋙ tailToOver k ⋙ Over.forget (op k) ⋙
     E.quotient
   nbhd := E.problemStepIndex hZ hobj k wk Vs Wo w g hL Q ⋙ E.nbhdTailSite hZ hobj k wk
@@ -129,7 +131,7 @@ noncomputable def problemStepData :
   incl :=
     { app j := overIntegersHom ((Q.comparison.inv ≫ Q.inclusion).app (OrderDual.toDual j.unop))
       naturality {i j} u := by
-        apply (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map_injective
+        apply (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map_injective
         simp only [Functor.map_comp]
         exact (Q.comparison.inv ≫ Q.inclusion).naturality ((opToDual Q.indexType).map u) }
   isOpenImmersion_incl j := by
@@ -151,3 +153,4 @@ end EtaleRelationSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -23,13 +23,15 @@ equivalent to the category of finite `Λ`-modules endowed with a commuting conti
 * [Stacks Project, Tag 03RW](https://stacks.math.columbia.edu/tag/03RW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf Stacks.GroupCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ConstantSheaf Stacks.GroupCohomology
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
   (x : GeometricPoint X.obj) (Λ : Type r) [Ring Λ] [Finite Λ]
@@ -87,7 +89,7 @@ public def finiteTypeLocallyConstantModuleSheafEquivalence :
   (finiteTypeLocallyConstantModuleSheafBridge B X Λ).symm.trans
     ((finiteLocallyConstantModuleSheafScalarActionEquivalence
           (SmallEtale.topology B X.obj X.property) Λ).trans
-      ((scalarActionCongrRight Λ
+      ((CategoryTheory.scalarActionCongrRight Λ
             (finiteLocallyConstantAbelianSheafEquivalence B X x)).trans
         (finiteTypeContinuousModuleScalarActionEquivalence Λ
           (EtaleFundamentalGroup X.obj x)).symm))
@@ -95,3 +97,4 @@ public def finiteTypeLocallyConstantModuleSheafEquivalence :
 end AlgebraicGeometry
 
 end
+end Stacks

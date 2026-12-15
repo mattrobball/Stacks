@@ -57,11 +57,13 @@ assumes nothing beyond the source.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LimitNoetherianSituation
 
@@ -70,8 +72,8 @@ Noetherian schemes with affine transition morphisms admits a good diagram, the i
 essentially small relative to the universe of the schemes. -/
 theorem nonempty_goodDiagram_of_essentiallySmall {I : Type v} [Preorder I] [Nonempty I]
     [IsDirected I (· ≤ ·)] [EssentiallySmall.{u} I] (D : LimitNoetherianSituation.{v, u} I)
-    {X : Scheme.{u}} (f : X ⟶ D.limitScheme) [QuasiSeparated f] [LocallyOfFiniteType f]
-    [QuasiCompact f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ D.limitScheme) [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.QuasiCompact f] :
     Nonempty (GoodDiagram D f) := by
   have : QuasiSeparatedSpace D.limitScheme := D.quasiSeparatedSpace_limitScheme
   have : CompactSpace X := D.compactSpace_of_quasiCompact_toLimitScheme f
@@ -80,12 +82,12 @@ theorem nonempty_goodDiagram_of_essentiallySmall {I : Type v} [Preorder I] [None
   obtain ⟨j, W, w, g, hw, hpb⟩ :=
     LimitDescent.exists_isPullback_of_finitePresentation_of_essentiallySmall
       D.system D.limitCone D.isLimit p hp
-  have hw₁ : LocallyOfFiniteType w :=
+  have hw₁ : AlgebraicGeometry.LocallyOfFiniteType w :=
     have := hw.locallyOfFinitePresentation
     inferInstance
   refine nonempty_goodDiagram_of_isClosedImmersion D j.unop w hw₁ hw.quasiCompact
     (ι ≫ hpb.flip.isoPullback.hom) ?_ ?_
-  · have : IsClosedImmersion ι := hι
+  · have : AlgebraicGeometry.IsClosedImmersion ι := hι
     have : IsIso hpb.flip.isoPullback.hom := inferInstance
     infer_instance
   · exact (Category.assoc _ _ _).trans
@@ -97,8 +99,8 @@ system of Noetherian schemes with affine transition morphisms, a quasi-separated
 over `S_i` whose base change receives `X` as a closed subscheme. -/
 @[stacks 0CNN]
 theorem nonempty_goodDiagram {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (D : LimitNoetherianSituation.{u, u} I) {X : Scheme.{u}} (f : X ⟶ D.limitScheme)
-    [QuasiSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
+    (D : LimitNoetherianSituation.{u, u} I) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ D.limitScheme)
+    [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     Nonempty (GoodDiagram D f) :=
   have : EssentiallySmall.{u} I := ⟨⟨I, inferInstance, ⟨CategoryTheory.Equivalence.refl⟩⟩⟩
   nonempty_goodDiagram_of_essentiallySmall D f
@@ -118,7 +120,7 @@ tagged statement.
 
 namespace Tag0CNN
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry _root_.AlgebraicGeometry
 open AlgebraicGeometry.LimitNoetherianSituation
 
 example {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
@@ -132,3 +134,4 @@ example {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     G.locallyOfFiniteType, G.quasiCompact, G.isClosedImmersion⟩
 
 end Tag0CNN
+end Stacks

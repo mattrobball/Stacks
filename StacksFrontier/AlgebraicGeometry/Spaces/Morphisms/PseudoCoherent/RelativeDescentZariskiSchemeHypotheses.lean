@@ -28,6 +28,7 @@ into unbounded pseudo-coherence on the ringed space by Stacks 08CC
 * [Stacks Project, Tag 08CC](https://stacks.math.columbia.edu/tag/08CC)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -37,15 +38,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **Pseudo-coherence descends along `ε^*`, unbounded** (Stacks 08HE, read on the represented
 algebraic space): if `ε^*E₀` is pseudo-coherent on the small étale site of `h_U`, then `E₀` is
@@ -63,3 +65,4 @@ theorem isPseudoCoherent_of_representedDerivedAssociatedModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

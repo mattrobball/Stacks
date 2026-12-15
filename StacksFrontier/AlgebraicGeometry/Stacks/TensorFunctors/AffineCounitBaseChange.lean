@@ -42,15 +42,17 @@ surjective, then the counit lies over a flat, resp. surjective, morphism of sche
 * [Stacks Project, Tag 06PW](https://stacks.math.columbia.edu/tag/06PW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A property of the structural morphism of an algebraic space represented by a scheme is a
 property of the representing morphism.**  Let `A` be an algebraic space over `T` represented on
@@ -93,8 +95,9 @@ theorem prop_yoneda_map_of_prop_algebraicSpaceMap
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The 2-fibre product of an affine 1-morphism with a scheme-valued point has a terminal
 object lying over a morphism of schemes with every relative property of the 1-morphism.**  Let
@@ -108,13 +111,13 @@ theorem exists_isTerminal_twoFibreProductOver_of_hasRelativeProperty
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage B S hS)]
     (hP : HasRelativeProperty B S hS P g.hom hg.1)
-    (Q : MorphismProperty Scheme.{u})
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hPQ : ∀ {V W : BigFppfOver B S hS} (k : V ⟶ W), P (ObjectProperty.homMk (yoneda.map k) :
       (schemeSpace V : AlgebraicSpaces B S hS) ⟶
         schemeSpace W) →
       Q ((BigFppfOver.toScheme B S hS).map k))
     (T : BigFppfOver B S hS) (G : Over T ⥤ 𝒳.val.val.obj) (hG : G ⋙ 𝒳.val.val.p = Over.forget T) :
-    ∃ Q' : TwoFibreProductOver (Over.forget T) 𝒰.val.val.p 𝒳.val.val.p G g.hom.hom.toFunctor,
+    ∃ Q' : CategoryTheory.TwoFibreProductOver (Over.forget T) 𝒰.val.val.p 𝒳.val.val.p G g.hom.hom.toFunctor,
       Nonempty (IsTerminal Q') ∧ Q ((BigFppfOver.toScheme B S hS).map Q'.x.hom) := by
   have hy : (Over.iteratedSliceBackward T ⋙ G) ⋙ 𝒳.val.val.p = Over.map T.hom := by
     rw [Functor.assoc, hG]
@@ -126,17 +129,17 @@ theorem exists_isTerminal_twoFibreProductOver_of_hasRelativeProperty
   have hQ : Q ((BigFppfOver.toScheme B S hS).map
       ((Over.iteratedSliceBackward (Over.mk T.hom)).obj V0).hom) :=
     hPQ _ (prop_yoneda_map_of_prop_algebraicSpaceMap B S hS P T A hA V0 iA (hP T _ hy A hA ⟨e⟩))
-  let e' := (e.trans (PresheafOfCategories.equivalenceOverOfIso iA)).trans
-    (PresheafOfCategories.sliceElementsEquivalenceOver V0).symm
+  let e' := (e.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso iA)).trans
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V0).symm
   let Q0 := e'.toEquivalence.inverse.obj (Over.mk (𝟙 V0))
   have hQ0 : IsTerminal Q0 := IsTerminal.isTerminalObj _ _ Over.mkIdTerminal
   have hx0 : Q0.x = V0 := Functor.congr_obj e'.inv.w (Over.mk (𝟙 V0))
-  have hΦ := TwoFibreProductOver.isEquivalence_precomposeFst (Over.map T.hom) (Over.forget T)
+  have hΦ := CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeFst (Over.map T.hom) (Over.forget T)
     𝒰.val.val.p 𝒳.val.val.p G g.hom.hom.toFunctor (Over.iteratedSliceBackward T) rfl
-    𝒰.val.isFiberedInGroupoids (Functor.IsFiberedInGroupoids.over_map T.hom)
-    (Functor.IsFiberedInGroupoids.over_forget T) (Over.iteratedSliceEquiv T).isEquivalence_inverse
+    𝒰.val.isFiberedInGroupoids (CategoryTheory.Functor.IsFiberedInGroupoids.over_map T.hom)
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget T) (Over.iteratedSliceEquiv T).isEquivalence_inverse
     hG
-  refine ⟨(TwoFibreProductOver.precomposeFst (Over.map T.hom) (Over.forget T)
+  refine ⟨(CategoryTheory.TwoFibreProductOver.precomposeFst (Over.map T.hom) (Over.forget T)
     𝒰.val.val.p 𝒳.val.val.p G g.hom.hom.toFunctor (Over.iteratedSliceBackward T) rfl).obj Q0,
     ⟨IsTerminal.isTerminalObj _ _ hQ0⟩, ?_⟩
   have key : ∀ (Z : Over T.left) (_ : Z = V0), Q
@@ -148,9 +151,10 @@ theorem exists_isTerminal_twoFibreProductOver_of_hasRelativeProperty
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.BigFppfOver
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open scoped _root_.AlgebraicGeometry
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
-open Functor.ChoiceOfPullbacks in
+open _root_.Stacks.CategoryTheory.Functor.ChoiceOfPullbacks in
 /-- **The comma categories of an affine 1-morphism with a relative property `P` have terminal
 objects lying over morphisms of schemes with the corresponding property `Q`.**  This is
 `AlgebraicGeometry.BigFppfOver.exists_isTerminal_costructuredArrow_of_isAffineHom` with an
@@ -161,7 +165,7 @@ theorem exists_isTerminal_costructuredArrow_of_hasRelativeProperty
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage B S hS)]
     (hP : Stack.HasRelativeProperty B S hS P g.hom hg.1)
-    (Q : MorphismProperty Scheme.{u}) [Q.RespectsIso]
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.RespectsIso]
     (hPQ : ∀ {V W : BigFppfOver B S hS} (k : V ⟶ W), P (ObjectProperty.homMk (yoneda.map k) :
       (schemeSpace V : AlgebraicSpaces B S hS) ⟶
         schemeSpace W) →
@@ -192,7 +196,7 @@ theorem exists_isTerminal_costructuredArrow_of_hasRelativeProperty
         rw [h2, ← hw]
         simp
       ext
-      exact congrArg TwoFibreProductOver.Hom.b
+      exact congrArg CategoryTheory.TwoFibreProductOver.Hom.b
         (hQ.hom_ext (homOfPairMorphism hF hG h𝒳
           (P := pairOfMorphism hF hG h𝒳 c.left (c.hom ≫ ξ.inv)) (Q := Q') m.left hm) _)
   · change Q ((BigFppfOver.toScheme B S hS).map
@@ -204,8 +208,9 @@ theorem exists_isTerminal_costructuredArrow_of_hasRelativeProperty
 end AlgebraicGeometry.BigFppfOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (g : 𝒰 ⟶ 𝒳)
   (hg : AlgebraicStacks.IsAffineHom B S hS g)
 
@@ -213,7 +218,7 @@ omit hg in
 /-- Lying over a morphism of schemes with an isomorphism-invariant property is invariant under
 isomorphism of costructured arrows. -/
 theorem prop_toScheme_map_hom_of_iso {C D : Type*} [Category C] [Category D]
-    (Pr : D ⥤ BigFppfOver B S hS) {G : C ⥤ D} {x : D} (Q : MorphismProperty Scheme.{u})
+    (Pr : D ⥤ BigFppfOver B S hS) {G : C ⥤ D} {x : D} (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [Q.RespectsIso] {c c' : CostructuredArrow G x} (e : c ≅ c')
     (h : Q ((BigFppfOver.toScheme B S hS).map (Pr.map c'.hom))) :
     Q ((BigFppfOver.toScheme B S hS).map (Pr.map c.hom)) := by
@@ -228,7 +233,7 @@ theorem prop_map_affineAdjunction_counit
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage B S hS)]
     (hP : HasRelativeProperty B S hS P g.hom hg.1)
-    (Q : MorphismProperty Scheme.{u}) [Q.RespectsIso]
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.RespectsIso]
     (hPQ : ∀ {V W : BigFppfOver B S hS} (k : V ⟶ W), P (ObjectProperty.homMk (yoneda.map k) :
       (schemeSpace V : AlgebraicSpaces B S hS) ⟶
         schemeSpace W) →
@@ -259,9 +264,9 @@ theorem flat_map_affineAdjunction_counit (hflat : AlgebraicStacks.IsFlat B S hS 
       (Space.isSmoothLocalOnSourceAndTarget_flat B S hS) g.hom hg.1
       ((AlgebraicStacks.isFlat_iff_hasPropertyOnSomeSmoothDiagram B S hS g).1 hflat)
   have hFbc : MorphismProperty.IsStableUnderBaseChange
-      (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     AlgebraicGeometry.Flat.isStableUnderBaseChange
-  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   exact prop_map_affineAdjunction_counit g hg _ hrel @AlgebraicGeometry.Flat.{u}
     (fun k hk => (isFlat_yoneda_map_iff B S hS k).1 hk) x
@@ -277,7 +282,7 @@ theorem surjective_map_affineAdjunction_counit (hsurj : IsSurjective B S hS g)
       g.hom hg.1 :=
     (pointsMap_surjective_iff_isRelativelySurjective.{u, w, u} B S hS g hg.1).1 hsurj
   have hstab : MorphismProperty.IsStableUnderBaseChange
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     inferInstance
   exact prop_map_affineAdjunction_counit g hg _ hrel @AlgebraicGeometry.Surjective.{u}
     (fun k hk => (Space.presheaf_yoneda_map_iff B S hS hstab k).1
@@ -286,3 +291,4 @@ theorem surjective_map_affineAdjunction_counit (hsurj : IsSurjective B S hS g)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

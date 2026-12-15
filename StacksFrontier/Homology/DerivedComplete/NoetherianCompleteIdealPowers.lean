@@ -62,9 +62,10 @@ hypothesis and the additional completion results in 09BA are needed for that con
 * [The Stacks Project, Tag 0922](https://stacks.math.columbia.edu/tag/0922)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u v w x
 
@@ -145,7 +146,7 @@ public theorem IsDerivedLimitWithProjections.isDerivedLimit
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ ↦ F.obj ⟨n⟩]
     {K : D} {π : ∀ n : ℕ, K ⟶ F.obj ⟨n⟩}
-    (h : IsDerivedLimitWithProjections F K π) : IsDerivedLimit F K := by
+    (h : IsDerivedLimitWithProjections F K π) : CategoryTheory.Pretriangulated.IsDerivedLimit F K := by
   obtain ⟨δ, hδ⟩ := h
   exact ⟨Pi.lift π, δ, hδ⟩
 
@@ -173,7 +174,7 @@ triangle. -/
 public theorem exists_isDerivedLimitWithProjections
     {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
-    {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ ↦ F.obj ⟨n⟩] {K : D} (h : IsDerivedLimit F K) :
+    {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ ↦ F.obj ⟨n⟩] {K : D} (h : CategoryTheory.Pretriangulated.IsDerivedLimit F K) :
     ∃ π : ∀ n : ℕ, K ⟶ F.obj ⟨n⟩, IsDerivedLimitWithProjections F K π := by
   obtain ⟨p, δ, hδ⟩ := h
   refine ⟨fun n ↦ p ≫ Pi.π (fun n : ℕ ↦ F.obj ⟨n⟩) n, δ, ?_⟩
@@ -187,7 +188,7 @@ maps, so a statement that is to pin the projections down must say which ones it 
 public noncomputable def derivedLimitProjections
     {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
-    {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ ↦ F.obj ⟨n⟩] {K : D} (h : IsDerivedLimit F K) :
+    {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ ↦ F.obj ⟨n⟩] {K : D} (h : CategoryTheory.Pretriangulated.IsDerivedLimit F K) :
     ∀ n : ℕ, K ⟶ F.obj ⟨n⟩ :=
   (exists_isDerivedLimitWithProjections h).choose
 
@@ -196,7 +197,7 @@ limit `h`. -/
 public theorem isDerivedLimitWithProjections_derivedLimitProjections
     {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
-    {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ ↦ F.obj ⟨n⟩] {K : D} (h : IsDerivedLimit F K) :
+    {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ ↦ F.obj ⟨n⟩] {K : D} (h : CategoryTheory.Pretriangulated.IsDerivedLimit F K) :
     IsDerivedLimitWithProjections F K (derivedLimitProjections h) :=
   (exists_isDerivedLimitWithProjections h).choose_spec
 
@@ -210,7 +211,7 @@ public theorem IsDerivedLimitWithProjections.ofIso
     IsDerivedLimitWithProjections F K' (fun n ↦ e.inv ≫ π n) := by
   obtain ⟨δ, hδ⟩ := h
   refine ⟨δ ≫ e.hom⟦(1 : ℤ)⟧', ?_⟩
-  refine isomorphic_distinguished _ hδ _ (Triangle.isoMk _ _ e.symm (Iso.refl _) (Iso.refl _)
+  refine Pretriangulated.isomorphic_distinguished _ hδ _ (Triangle.isoMk _ _ e.symm (Iso.refl _) (Iso.refl _)
     ?_ ?_ ?_)
   · refine (Category.comp_id _).trans (Pi.hom_ext _ _ fun n ↦ ?_)
     simp
@@ -544,14 +545,14 @@ public theorem IsDerivedLimitWithProjections.comp_of_hasEventualInverses
     IsDerivedLimitWithProjections G K (fun n ↦ p n ≫ φ.app ⟨n⟩) := by
   obtain ⟨δ, hδ⟩ := hK
   let tK : Rlim.Hom.DerivedLimitTriangle F K := ⟨Pi.lift p, δ, hδ⟩
-  obtain ⟨M, i, δM, hM⟩ := exists_isDerivedLimit G
+  obtain ⟨M, i, δM, hM⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit G
   let tM : Rlim.Hom.DerivedLimitTriangle G M := ⟨i, δM, hM⟩
   obtain ⟨f, hf₂, hf₃⟩ := Rlim.Pro.triangle_morphism tK.distinguished tM.distinguished
     (Limits.Pi.map fun n : ℕ ↦ φ.app (op n)) (Limits.Pi.map fun n : ℕ ↦ φ.app (op n))
     (productMap_delta φ)
   have : IsIso f.hom₁ := isIso_hom₁_of_hasEventualInverses φ hφ tK tM f hf₂ hf₃
   refine ⟨δM ≫ (inv f.hom₁)⟦(1 : ℤ)⟧', ?_⟩
-  refine isomorphic_distinguished _ tM.distinguished _ ?_
+  refine Pretriangulated.isomorphic_distinguished _ tM.distinguished _ ?_
   refine Triangle.isoMk _ _ (asIso f.hom₁) (Iso.refl _) (Iso.refl _) ?_ ?_ ?_
   · have h₁ := f.comm₁
     rw [hf₂] at h₁
@@ -901,7 +902,7 @@ private theorem koszulPowerUnitChain_comp_augmentation {r : ℕ} (g : Fin r → 
     intro m a
     unfold AdicKoszul.koszulPowerUnitChain
     rcases Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-        (Classical.choose_spec (_root_.koszulPowerComplexes_form_inverseSystem g)))) with
+        (Classical.choose_spec (koszulPowerComplexes_form_inverseSystem g)))) with
       ⟨hid, hcomp, hsid, hscomp, hformula, hη, hητ, hσ, he, hlast⟩
     exact hη m a
   rw [Koszul.koszulAugmentation_f_zero]
@@ -1021,7 +1022,7 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u v
 
@@ -1056,14 +1057,14 @@ public theorem idealPowerDerivedLimitSolution
   have complete : ∀ K, IsDerivedComplete I (C.functor.obj K) := by
     intro K
     rw [← hf']
-    exact _root_.koszulPowerCompletion_complete A f T C K
+    exact koszulPowerCompletion_complete A f T C K
   have isIso_unit : ∀ K, IsDerivedComplete I K → IsIso (C.unit.app K) := by
     intro K hK
     rw [← hf'] at hK
-    exact (_root_.canonicalCompletion_criterion f T K).mp hK
+    exact (canonicalCompletion_criterion f T K).mp hK
   have isIso_map_unit : ∀ K, IsIso (C.functor.map (C.unit.app K)) := by
     intro K
-    exact _root_.canonicalCompletion_map_unit_isIso f T K
+    exact canonicalCompletion_map_unit_isIso f T K
   set P : ObjectProperty (DerivedCategory (ModuleCat.{v} A)) :=
     fun K ↦ IsDerivedComplete I K with hP
   -- the reflection attached to the completion functor and its unit
@@ -1125,7 +1126,7 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u v
 
@@ -1163,3 +1164,4 @@ public theorem idealPowerDerivedLimit_isLeftAdjoint
 end NoetherianAdicCompletion
 
 end
+end Stacks

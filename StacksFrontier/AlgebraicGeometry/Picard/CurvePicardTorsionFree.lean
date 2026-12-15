@@ -29,19 +29,19 @@ namespace Stacks.Picard
 /-- **`Pic(X)[n]` is a free `ℤ/n`-module of finite rank** for a smooth proper curve over an
 algebraically closed field and `n` invertible in the field. -/
 theorem exists_torsionBy_addEquiv_pi_zmod {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g] [IsProper g] (n : ℕ) (hn : IsUnit (n : k)) :
+    (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g] [IsProper g] (n : ℕ) (hn : IsUnit (n : k)) :
     ∃ r : ℕ, Nonempty (Submodule.torsionBy ℤ (ofScheme X) (n : ℤ) ≃+ (Fin r → ZMod n)) := by
   have hdim : topologicalKrullDim X ≤ 1 :=
-    (IsCurve.topologicalKrullDim_eq_one (k := k) (f := g)).le
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := g)).le
   have hn0 : n ≠ 0 := by
     rintro rfl
     simp at hn
-  obtain ⟨J, _, _, E, -⟩ := exists_jacobian_data g k hdim
+  obtain ⟨J, _, _, E, -⟩ := AlgebraicGeometry.exists_jacobian_data g k hdim
   obtain ⟨eJ⟩ := Stacks.Groupoids.nonempty_torsionBy_addEquiv_of_isUnit k J n hn
   let M := Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace
   have hdeg : ∀ x : Submodule.torsionBy ℤ (ofScheme X) (n : ℤ),
-      M x.val ∈ picardDegreeZero k g hdim := fun x =>
-    mem_picardDegreeZero_of_nsmul_eq_zero k g hdim hn0 _ (by
+      M x.val ∈ AlgebraicGeometry.picardDegreeZero k g hdim := fun x =>
+    AlgebraicGeometry.mem_picardDegreeZero_of_nsmul_eq_zero k g hdim hn0 _ (by
       rw [← map_nsmul, ← natCast_zsmul, (Submodule.mem_torsionBy_iff _ _).1 x.property, map_zero])
   let F : Submodule.torsionBy ℤ (ofScheme X) (n : ℤ) ≃+
       AddSubgroup.torsionBy (Additive (𝟙_ (Over (Spec (.of k))) ⟶ J)) n :=

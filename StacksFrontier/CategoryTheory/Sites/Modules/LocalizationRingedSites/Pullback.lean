@@ -48,9 +48,10 @@ Fullness of restriction of scalars along an isomorphism of sheaves of rings,
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
@@ -227,3 +228,4 @@ theorem localizationPullbackIsoRestriction_exists :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

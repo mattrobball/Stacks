@@ -39,13 +39,15 @@ subcategory `C` of the big étale site.
 * [Stacks Project, Tag 0758](https://stacks.math.columbia.edu/tag/0758)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
+open scoped _root_.AlgebraicGeometry.Scheme
 
 variable {S : Scheme.{u}} {V : Lifted S} (U : Over V)
 
@@ -67,7 +69,7 @@ instance : (liftSliceFunctor U).IsEquivalence :=
 /-- The functor `liftSliceFunctor U` is continuous for the localized étale topologies. -/
 instance : (liftSliceFunctor U).IsContinuous
     ((topology S).over (memberObj U)) ((liftedTopology S).over U.left) :=
-  Functor.isContinuous_overPost _ _ _ _
+  CategoryTheory.Functor.isContinuous_overPost _ _ _ _
 
 /-- The functor `liftSliceFunctor U` is cocontinuous for the localized étale topologies. -/
 instance : (liftSliceFunctor U).IsCocontinuous
@@ -157,3 +159,4 @@ theorem subsingleton_sheafH_of_sliceSmallEtale
 end AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
 
 end
+end Stacks

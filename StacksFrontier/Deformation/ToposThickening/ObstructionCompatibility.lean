@@ -29,10 +29,11 @@ the square with `ℐ₂ ⊗ F ⟶ ℐ₁ ⊗ F` commute. Then the map
 * [Stacks Project, Tag 08MF](https://stacks.math.columbia.edu/tag/08MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v₂ u₂ w₂ e
@@ -69,7 +70,7 @@ variable {D : MorphismOfFirstOrderThickenings i}
 namespace PushoutExtensionData
 
 variable (dat : D.PushoutExtensionData)
-  (E₂ : Abelian.YonedaExtension ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.F)
+  (E₂ : CategoryTheory.Abelian.YonedaExtension ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.F)
     ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.K₂) 0)
   {N : SheafOfModules.{max v₂ u₂} (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i))}
   (cmp₂ : E₂.Z.left ⟶ (SheafOfModules.restrictScalars D.ringMap₂).obj N) (n : dat.K₁ ⟶ N)
@@ -330,7 +331,7 @@ lemma firstPresentation_universalClass (P₂ : MonoActionPresentation D.second E
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u₂, v₂, max v₂ u₂, max v₂ u₂, max v₂ u₂}
             (baseRing i)).map D.idealMap).app dat.F))
         (add_zero 2) :=
-  Abelian.comp_extClass_naturality
+  CategoryTheory.Abelian.comp_extClass_naturality
     (dat.firstPresentation E₂ hE₂ P₂ proj₁ hz₁ hSE₁ hpj).shortExact P₂.shortExact
     { τ₁ := ((Stacks.SheafOfModules.Tensor.sheafTensor.{u₂, v₂, max v₂ u₂, max v₂ u₂, max v₂ u₂}
         (baseRing i)).map D.idealMap).app dat.F
@@ -437,3 +438,4 @@ end MorphismOfFirstOrderThickenings
 end Deformation.ToposThickening
 
 end
+end Stacks

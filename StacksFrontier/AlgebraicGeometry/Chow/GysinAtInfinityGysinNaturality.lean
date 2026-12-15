@@ -388,20 +388,20 @@ For a lift `β` of `α`, `C ∩ s^* α` is computed from the lift `s_W^* β` of 
 maps of `s_W` and of the section at infinity applied to `β`, which agree by Stacks 0B73
 (`Stacks.Chow.gysinSystemOfInvertible_comm_properPushforward`). -/
 theorem gysinCapOfLift_gysin (hA : IsIso (pullback.snd b (projectiveLineAffineChart f))) (k : ℤ)
-    (e : pullback (modificationProjectionAtInfinity f b)
+    (e : Limits.pullback (modificationProjectionAtInfinity f b)
         ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≅
-      (Stacks.Divisors.zeroScheme (pullback (modificationProjectionAtInfinity f b) g)
+      (Stacks.Divisors.zeroScheme (Limits.pullback (modificationProjectionAtInfinity f b) g)
           ((Scheme.Modules.pullback (pullback.snd (modificationProjectionAtInfinity f b) g)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections
             (pullback.snd (modificationProjectionAtInfinity f b) g) L s)).subscheme)
-    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (pullback (modificationProjectionAtInfinity f b) g)
+    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (Limits.pullback (modificationProjectionAtInfinity f b) g)
           ((Scheme.Modules.pullback (pullback.snd (modificationProjectionAtInfinity f b) g)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections
             (pullback.snd (modificationProjectionAtInfinity f b) g) L s)).subschemeι =
       bivariantBaseChangeMap (modificationProjectionAtInfinity f b) g
         (Stacks.Divisors.zeroScheme T L s).subschemeι)
     (hbase : e.hom ≫ ((Stacks.Divisors.zeroScheme
-          (pullback (modificationProjectionAtInfinity f b) g)
+          (Limits.pullback (modificationProjectionAtInfinity f b) g)
           ((Scheme.Modules.pullback (pullback.snd (modificationProjectionAtInfinity f b) g)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections
             (pullback.snd (modificationProjectionAtInfinity f b) g) L s)).subschemeι ≫
@@ -410,7 +410,7 @@ theorem gysinCapOfLift_gysin (hA : IsIso (pullback.snd b (projectiveLineAffineCh
     (α : chowGroup C (g ≫ f) (k + 1)) :
     properChowPushforward C (modificationInfinityBaseChangeOver f b
         ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g))
-        ((Stacks.Divisors.zeroScheme (pullback (modificationProjectionAtInfinity f b) g)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback (modificationProjectionAtInfinity f b) g)
           ((Scheme.Modules.pullback (pullback.snd (modificationProjectionAtInfinity f b) g)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections
             (pullback.snd (modificationProjectionAtInfinity f b) g) L s)).subschemeι ≫
@@ -449,7 +449,7 @@ theorem gysinCapOfLift_gysin (hA : IsIso (pullback.snd b (projectiveLineAffineCh
           ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g))).subschemeι ≫
       bivariantBaseChangeMap (modificationProjection f b) g
         (Stacks.Divisors.zeroScheme T L s).subschemeι =
-      (Stacks.Divisors.zeroScheme (pullback (modificationProjectionAtInfinity f b) g)
+      (Stacks.Divisors.zeroScheme (Limits.pullback (modificationProjectionAtInfinity f b) g)
         ((Scheme.Modules.pullback (pullback.snd (modificationProjectionAtInfinity f b) g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections
           (pullback.snd (modificationProjectionAtInfinity f b) g) L s)).subschemeι ≫
@@ -464,7 +464,7 @@ theorem gysinCapOfLift_gysin (hA : IsIso (pullback.snd b (projectiveLineAffineCh
         (modificationInfinitySection f b
           ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g))).subschemeι ≫
       modificationBaseChangeOver f b ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g)) =
-      (Stacks.Divisors.zeroScheme (pullback (modificationProjectionAtInfinity f b) g)
+      (Stacks.Divisors.zeroScheme (Limits.pullback (modificationProjectionAtInfinity f b) g)
         ((Scheme.Modules.pullback (pullback.snd (modificationProjectionAtInfinity f b) g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections
           (pullback.snd (modificationProjectionAtInfinity f b) g) L s)).subschemeι ≫

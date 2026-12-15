@@ -20,7 +20,7 @@ universe u w v
 
 namespace Stacks.InverseSystem
 
-open CategoryTheory.FilteredDerived (finite_nonzero_degrees)
+open _root_.Stacks.CategoryTheory.FilteredDerived (finite_nonzero_degrees)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -208,11 +208,11 @@ private lemma homologyMap_comp_homologyFactors_trans {C : Type u} [Category.{v} 
   simp
 
 private lemma exists_zero_differential_perfect_model {k : Type} [Field k]
-    (K : FilteredDerived.PerfectDerivedCategory.{0, v} k) :
+    (K : CategoryTheory.FilteredDerived.PerfectDerivedCategory.{0, v} k) :
     ∃ (E : CochainComplex (ModuleCat.{v} k) ℤ)
-      (_hE : FilteredDerived.finiteProjectiveComplex k E),
+      (_hE : CategoryTheory.FilteredDerived.finiteProjectiveComplex k E),
       (∀ i j, E.d i j = 0) ∧ Nonempty (DerivedCategory.Q.obj E ≅ K.obj) := by
-  obtain ⟨P, hP, ⟨eP⟩⟩ := (FilteredDerived.isPerfect_iff _ _).mp K.property
+  obtain ⟨P, hP, ⟨eP⟩⟩ := (CategoryTheory.FilteredDerived.isPerfect_iff _ _).mp K.property
   have hfin (i : ℤ) : Module.Finite k (P.homology i) := by
     have : Module.Finite k (P.X i) := (hP.2 i).2
     have : Module.Finite k (P.cycles i) := Module.Finite.of_injective (P.iCycles i).hom
@@ -236,11 +236,11 @@ private lemma exists_zero_differential_perfect_model {k : Type} [Field k]
 
 lemma alternatingTrace_eval_eq_sum_trace {R : Type} [CommRing R]
     (P : CochainComplex (ModuleCat.{v} R) ℤ)
-    (hP : FilteredDerived.finiteProjectiveComplex R P) [∀ i, Module.Free R (P.X i)] (g : P ⟶ P) :
-    commutativeAdditiveCommutatorQuotientEval R (FilteredDerived.alternatingTrace R P hP g) =
+    (hP : CategoryTheory.FilteredDerived.finiteProjectiveComplex R P) [∀ i, Module.Free R (P.X i)] (g : P ⟶ P) :
+    commutativeAdditiveCommutatorQuotientEval R (CategoryTheory.FilteredDerived.alternatingTrace R P hP g) =
       ∑ᶠ i : ℤ, (if Even i then (1 : R) else -1) * LinearMap.trace R (P.X i) (g.f i).hom := by
   classical
-  let t : ℤ → FilteredDerived.AdditiveCommutatorQuotient R := fun i => by
+  let t : ℤ → CategoryTheory.FilteredDerived.AdditiveCommutatorQuotient R := fun i => by
     let : Module.Projective R (P.X i) := (hP.2 i).1
     let : Module.Finite R (P.X i) := (hP.2 i).2
     exact if Even i then projectiveModuleTrace R (P.X i) (g.f i).hom
@@ -268,14 +268,14 @@ lemma alternatingTrace_eval_eq_sum_trace {R : Type} [CommRing R]
   by_cases hi : Even i <;> simp [t, hi, he]
 
 private lemma perfectTrace_eq_sum_homology {k : Type} [Field k]
-    (K : FilteredDerived.PerfectDerivedCategory.{0, v} k) (f : K.obj ⟶ K.obj) :
-    commutativeAdditiveCommutatorQuotientEval k (FilteredDerived.perfectDerivedTrace k K f) =
+    (K : CategoryTheory.FilteredDerived.PerfectDerivedCategory.{0, v} k) (f : K.obj ⟶ K.obj) :
+    commutativeAdditiveCommutatorQuotientEval k (CategoryTheory.FilteredDerived.perfectDerivedTrace k K f) =
       ∑ᶠ i : ℤ, (if Even i then (1 : k) else -1) *
         LinearMap.trace k ((DerivedCategory.homologyFunctor (ModuleCat.{v} k) i).obj K.obj)
           ((DerivedCategory.homologyFunctor (ModuleCat.{v} k) i).map f).hom := by
   obtain ⟨E, hE, hz, ⟨e⟩⟩ := exists_zero_differential_perfect_model K
   obtain ⟨g, hg⟩ := exists_cochainEndo E hE K.obj e f
-  rw [FilteredDerived.perfectDerivedTrace_eq_alternatingTrace k K f E hE e g hg,
+  rw [CategoryTheory.FilteredDerived.perfectDerivedTrace_eq_alternatingTrace k K f E hE e g hg,
     alternatingTrace_eval_eq_sum_trace]
   apply finsum_congr
   intro i
@@ -336,7 +336,7 @@ private lemma limitCohomology_iso_endo {ℓ : ℕ} [Fact ℓ.Prime] (T : Perfect
   exact ht
 
 private lemma perfect_limit_trace {ℓ : ℕ} [Fact ℓ.Prime] (T : PerfectTower.{v} ℓ)
-    [HasProduct (restrictedTowerObj T)] (K : FilteredDerived.PerfectDerivedCategory.{0, v} ℤ_[ℓ])
+    [HasProduct (restrictedTowerObj T)] (K : CategoryTheory.FilteredDerived.PerfectDerivedCategory.{0, v} ℤ_[ℓ])
     (p : K.obj ⟶ ∏ᶜ (restrictedTowerObj T)) (κ : K.obj ⟶ K.obj)
     (hb : ∀ n, IsIso (StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison
       (PadicInt.toZModPow (n + 1)) (p ≫ Pi.π (restrictedTowerObj T) n)))
@@ -344,7 +344,7 @@ private lemma perfect_limit_trace {ℓ : ℕ} [Fact ℓ.Prime] (T : PerfectTower
       p ≫ Pi.π (restrictedTowerObj T) n ≫
         (padicRestriction.{v} (ℓ := ℓ) n).map (T.endo n)) :
     commutativeAdditiveCommutatorQuotientEval ℤ_[ℓ]
-      (FilteredDerived.perfectDerivedTrace ℤ_[ℓ] K κ) = padicTrace T := by
+      (CategoryTheory.FilteredDerived.perfectDerivedTrace ℤ_[ℓ] K κ) = padicTrace T := by
   apply (exists_unique_padicTrace T).choose_spec.2
   intro n
   let φ := PadicInt.toZModPow (p := ℓ) (n + 1)
@@ -370,9 +370,9 @@ public theorem alternating_trace_eq_padicTrace {ℓ : ℕ} [Fact ℓ.Prime]
   let : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{v} ℤ_[ℓ])) :=
     Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
   obtain ⟨K, p, κ, hK, hb, hκ, hH⟩ := exists_perfect_limit_with_homology T
-  let MK : FilteredDerived.PerfectDerivedCategory.{0, v} ℤ_[ℓ] := ⟨K, hK⟩
+  let MK : CategoryTheory.FilteredDerived.PerfectDerivedCategory.{0, v} ℤ_[ℓ] := ⟨K, hK⟩
   have htrace := perfect_limit_trace T MK p κ hb hκ
-  obtain ⟨P, hP, ⟨eP⟩⟩ := (FilteredDerived.isPerfect_iff _ _).mp hK
+  obtain ⟨P, hP, ⟨eP⟩⟩ := (CategoryTheory.FilteredDerived.isPerfect_iff _ _).mp hK
   obtain ⟨g, hg⟩ := exists_cochainEndo P hP K eP κ
   let φ := algebraMap ℤ_[ℓ] ℚ_[ℓ]
   let F := ModuleCat.extendScalars.{0, 0, v} φ
@@ -381,8 +381,8 @@ public theorem alternating_trace_eq_padicTrace {ℓ : ℕ} [Fact ℓ.Prime]
   let Pq := (F.mapHomologicalComplex (.up ℤ)).obj P
   let gq : Pq ⟶ Pq := (F.mapHomologicalComplex (.up ℤ)).map g
   let hPq := finiteProjectiveComplex_extendScalars φ P hP
-  let L : FilteredDerived.PerfectDerivedCategory.{0, v} ℚ_[ℓ] :=
-    ⟨DerivedCategory.Q.obj Pq, (FilteredDerived.isPerfect_iff _ _).mpr ⟨Pq, hPq, ⟨Iso.refl _⟩⟩⟩
+  let L : CategoryTheory.FilteredDerived.PerfectDerivedCategory.{0, v} ℚ_[ℓ] :=
+    ⟨DerivedCategory.Q.obj Pq, (CategoryTheory.FilteredDerived.isPerfect_iff _ _).mpr ⟨Pq, hPq, ⟨Iso.refl _⟩⟩⟩
   have hsum : (∑ᶠ i : ℤ, (if Even i then (1 : ℚ_[ℓ]) else -1) *
       LinearMap.trace ℚ_[ℓ] (ℚ_[ℓ] ⊗[ℤ_[ℓ]] limitCohomology T i)
         (LinearMap.baseChange ℚ_[ℓ] (limitCohomologyEndo T i))) =
@@ -429,11 +429,11 @@ public theorem alternating_trace_eq_padicTrace {ℓ : ℕ} [Fact ℓ.Prime]
     convert ht.symm using 1
     rfl
   rw [hsum, ← perfectTrace_eq_sum_homology L (DerivedCategory.Q.map gq)]
-  rw [FilteredDerived.perfectDerivedTrace_eq_alternatingTrace ℚ_[ℓ] L
+  rw [CategoryTheory.FilteredDerived.perfectDerivedTrace_eq_alternatingTrace ℚ_[ℓ] L
     (DerivedCategory.Q.map gq) Pq hPq (Iso.refl _) gq
     ((Category.id_comp _).trans (Category.comp_id _)).symm]
   rw [alternatingTrace_eval_baseChange φ P hP g]
-  have htraceP := FilteredDerived.perfectDerivedTrace_eq_alternatingTrace ℤ_[ℓ] MK κ P hP eP g hg
+  have htraceP := CategoryTheory.FilteredDerived.perfectDerivedTrace_eq_alternatingTrace ℤ_[ℓ] MK κ P hP eP g hg
   rw [← htraceP, htrace]
   rfl
 

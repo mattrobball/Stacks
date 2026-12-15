@@ -26,22 +26,24 @@ immersion.
 * [Stacks Project, Tag 04YL](https://stacks.math.columbia.edu/tag/04YL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
 
 /-- A fully faithful 1-morphism of categories fibred in groupoids with an open locus is an open
 immersion. -/
 theorem isOpenImmersion_of_hasOpenLocus' (f : 𝒳 ⟶ 𝒴)
-    (hfull : (CatFiberedInGroupoids.homFunctor f).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor f).Faithful)
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).Faithful)
     (hopen : HasOpenLocus B S hS f.hom) :
     IsOpenImmersion B S hS f :=
   isOpenImmersion_of_hasOpenLocus B S hS f.hom hfull hfaithful hopen
@@ -49,8 +51,8 @@ theorem isOpenImmersion_of_hasOpenLocus' (f : 𝒳 ⟶ 𝒴)
 /-- A fully faithful 1-morphism of categories fibred in groupoids with an open locus is
 representable by algebraic spaces. -/
 theorem isRepresentableByAlgebraicSpaces_of_hasOpenLocus' (f : 𝒳 ⟶ 𝒴)
-    (hfull : (CatFiberedInGroupoids.homFunctor f).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor f).Faithful)
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).Faithful)
     (hopen : HasOpenLocus B S hS f.hom) :
     IsRepresentableByAlgebraicSpaces B S hS f.hom :=
   isRepresentableByAlgebraicSpaces_of_hasOpenLocus B S hS f.hom hfull hfaithful hopen
@@ -59,8 +61,8 @@ theorem isRepresentableByAlgebraicSpaces_of_hasOpenLocus' (f : 𝒳 ⟶ 𝒴)
 whose image is cut out, on the base of every scheme-valued point of the target, by an open
 subscheme is representable by algebraic spaces and an open immersion. -/
 theorem isOpenImmersion_and_isRepresentableByAlgebraicSpaces_of_hasOpenLocus (f : 𝒳 ⟶ 𝒴)
-    (hfull : (CatFiberedInGroupoids.homFunctor f).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor f).Faithful)
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).Faithful)
     (hopen : HasOpenLocus B S hS f.hom) :
     IsOpenImmersion B S hS f ∧ IsRepresentableByAlgebraicSpaces B S hS f.hom :=
   ⟨isOpenImmersion_of_hasOpenLocus' B S hS f hfull hfaithful hopen,
@@ -69,3 +71,4 @@ theorem isOpenImmersion_and_isRepresentableByAlgebraicSpaces_of_hasOpenLocus (f 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

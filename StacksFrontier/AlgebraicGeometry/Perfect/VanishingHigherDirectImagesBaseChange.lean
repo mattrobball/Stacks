@@ -349,7 +349,7 @@ assembles the degrees. -/
 public theorem isIso_derivedPushforwardUnit_app_quotient_single_of_vanishing {X S : Scheme.{u}}
     (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f] (F : X.Modules)
     (hvanish : ∀ i : ℤ, 0 < i →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F)) :
     IsIso ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardUnit
         f.toLRSHom.toShHom).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
@@ -359,7 +359,7 @@ public theorem isIso_derivedPushforwardUnit_app_quotient_single_of_vanishing {X 
   by_cases hn : n = 0
   · subst hn
     exact isIso_homologyFunctor_map_derivedPushforwardUnit_app_single f.toLRSHom.toShHom F
-  · have hRn : IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus n).obj F) := by
+  · have hRn : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) n)).obj F) := by
       rcases lt_or_gt_of_ne hn with hlt | hgt
       · exact Stacks.AlgebraicGeometry.HigherDirectImage.isZero_higherDirectImage_of_neg f F n hlt
       · exact hvanish n hgt
@@ -398,7 +398,7 @@ public theorem isIso_baseChangeNatTrans_app_of_vanishing {X X' S S' : Scheme.{u}
     (hf : FinitePresentation f) (F : X.Modules) [F.IsFinitePresentation]
     (hflat : IsFlatOver f.toLRSHom.toShHom F)
     (hvanish : ∀ i : ℤ, 0 < i →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F)) :
     IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans hsq.w).app F) := by
   have : QuasiCompact f := hf.quasiCompact
   have : QuasiSeparated f := hf.quasiSeparated
@@ -573,7 +573,7 @@ public theorem isIso_baseChange_app_of_isZero_higherDirectImage {X X' S S' : Sch
     (_ : letI : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
       ∃ Z : Closeds X, IsProperOver f Z ∧ SheafOfModules.supp F ⊆ (Z : Set X))
     (hvanish : ∀ i : ℤ, 0 < i →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F)) :
     IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans hsq.w).app F) :=
   isIso_baseChangeNatTrans_app_of_vanishing f g f' g' hsq hf F hflat hvanish
 

@@ -22,19 +22,21 @@ acts trivially.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] [Finite k] {X : Scheme.{u}} [ConnectedSpace X]
-  (f : X ⟶ Spec (.of k)) {x : GeometricPoint X}
+variable {k : Type u} [Field k] [Finite k] {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
+  (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {x : GeometricPoint X}
 
 omit [Finite k] in
 /-- The geometric fundamental group acts trivially on the fibres of covers pulled back from the
 base. -/
-theorem smul_eq_of_etaleFundamentalGroupMap_eq_one (W : FiniteEtaleOver (Spec (.of k)))
+theorem smul_eq_of_etaleFundamentalGroupMap_eq_one (W : FiniteEtaleOver (AlgebraicGeometry.Spec (.of k)))
     (σ : EtaleFundamentalGroup X x) (hσ : etaleFundamentalGroupMap f x σ = 1)
     (p : (finiteEtaleFiberFunctor x).obj ((finiteEtaleBaseChange f).obj W)) : σ • p = p := by
   apply (finiteEtaleFiberProjectionEquiv f x W).injective
@@ -46,15 +48,15 @@ theorem smul_eq_of_etaleFundamentalGroupMap_eq_one (W : FiniteEtaleOver (Spec (.
 variable {V : Subgroup (EtaleFundamentalGroup X x)} {Y : FiniteEtaleOver X}
   {eY : (finiteEtaleFiberFunctor x).obj Y ≃ EtaleFundamentalGroup X x ⧸ V}
   (heY : ∀ (σ : EtaleFundamentalGroup X x) y, eY (σ • y) = σ • eY y)
-  {K₀ : Type u} [Field K₀] [Algebra k K₀] [Module.Finite k K₀] (r : Y.left ⟶ Spec (.of K₀))
-  (hr : r ≫ Spec.map (CommRingCat.ofHom (algebraMap k K₀)) = Y.hom ≫ f)
+  {K₀ : Type u} [Field K₀] [Algebra k K₀] [Module.Finite k K₀] (r : Y.left ⟶ AlgebraicGeometry.Spec (.of K₀))
+  (hr : r ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K₀)) = Y.hom ≫ f)
   {K : Type u} [Field K] [Algebra K₀ K]
 
 include heY hr in
 /-- **A point of a finite stage over the base coset, fixed by the geometric fundamental group.** -/
 theorem exists_stagePoint (E : IntermediateField K₀ K) [FiniteDimensional K₀ E] :
     ∃ (hg : finiteEtale (pullback.snd (spectrumMap K₀ E) r))
-      (e : x.source ⟶ pullback (spectrumMap K₀ E) r)
+      (e : x.source ⟶ Limits.pullback (spectrumMap K₀ E) r)
       (he : e ≫ pullback.snd (spectrumMap K₀ E) r = (eY.symm (QuotientGroup.mk 1)).val),
       ∀ v : V, etaleFundamentalGroupMap f x (v : EtaleFundamentalGroup X x) = 1 →
         (v : EtaleFundamentalGroup X x) • exPoint _ hg e he = exPoint _ hg e he := by
@@ -63,29 +65,29 @@ theorem exists_stagePoint (E : IntermediateField K₀ K) [FiniteDimensional K₀
   have : Fintype K₀ := Fintype.ofFinite K₀
   set y₀ := eY.symm (QuotientGroup.mk 1)
   have hE : finiteEtale (spectrumMap K₀ E) := (finiteFieldExtensionCover (k := K₀) E).prop
-  have hK₀ : finiteEtale (Spec.map (CommRingCat.ofHom (algebraMap k K₀))) :=
+  have hK₀ : finiteEtale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K₀))) :=
     (finiteFieldExtensionCover (k := k) K₀).prop
   have hg : finiteEtale (pullback.snd (spectrumMap K₀ E) r) :=
     MorphismProperty.pullback_snd _ _ hE
   -- the point of `Spec E` over the image of the base point in `Spec K₀`
-  let φ₀ : K₀ →+* x.residueField := (Spec.preimage (y₀.val ≫ r)).hom
+  let φ₀ : K₀ →+* x.residueField := (AlgebraicGeometry.Spec.preimage (y₀.val ≫ r)).hom
   let : Algebra K₀ x.residueField := φ₀.toAlgebra
   let φ₁ : E →ₐ[K₀] x.residueField := IsAlgClosed.lift
-  let a : x.source ⟶ Spec (.of E) := Spec.map (CommRingCat.ofHom φ₁.toRingHom)
+  let a : x.source ⟶ AlgebraicGeometry.Spec (.of E) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₁.toRingHom)
   have ha : a ≫ spectrumMap K₀ E = y₀.val ≫ r := by
-    change Spec.map _ ≫ Spec.map _ = _
-    rw [← Spec.map_comp]
+    change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = _
+    rw [← AlgebraicGeometry.Spec.map_comp]
     have : CommRingCat.ofHom (algebraMap K₀ E) ≫ CommRingCat.ofHom φ₁.toRingHom =
-        Spec.preimage (y₀.val ≫ r) := by
+        AlgebraicGeometry.Spec.preimage (y₀.val ≫ r) := by
       ext c
       exact φ₁.commutes c
-    rw [this, Spec.map_preimage]
-  let e : x.source ⟶ pullback (spectrumMap K₀ E) r := pullback.lift a y₀.val ha
+    rw [this, AlgebraicGeometry.Spec.map_preimage]
+  let e : x.source ⟶ Limits.pullback (spectrumMap K₀ E) r := pullback.lift a y₀.val ha
   have he : e ≫ pullback.snd (spectrumMap K₀ E) r = y₀.val := pullback.lift_snd _ _ _
   refine ⟨hg, e, he, fun v hv => ?_⟩
   -- the cover `X_E` of `X` and the map of `Y_E` to it
-  let W : FiniteEtaleOver (Spec (.of k)) := MorphismProperty.Over.mk ⊤
-    (spectrumMap K₀ E ≫ Spec.map (CommRingCat.ofHom (algebraMap k K₀)))
+  let W : FiniteEtaleOver (AlgebraicGeometry.Spec (.of k)) := MorphismProperty.Over.mk ⊤
+    (spectrumMap K₀ E ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K₀)))
     (MorphismProperty.comp_mem _ _ _ hE hK₀)
   have hcomm : pullback.fst (spectrumMap K₀ E) r ≫ W.hom =
       (pullback.snd (spectrumMap K₀ E) r ≫ Y.hom) ≫ f := by
@@ -119,3 +121,4 @@ theorem exists_stagePoint (E : IntermediateField K₀ K) [FiniteDimensional K₀
   · exact (congrArg Subtype.val h2).trans he.symm
 
 end AlgebraicGeometry
+end Stacks

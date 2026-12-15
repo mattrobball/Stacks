@@ -16,17 +16,19 @@ shift of `K`. Then `RSheafHom(K', K)` is an invertible object of `D(O)`: on such
 of Stacks 0FPY holds, and clause (3) implies clause (1) on a locally ringed site.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.hasSheafify_over'
 attribute [local instance]
   AlgebraicGeometry.RingedSite.InvertibleDerived.wEqualsLocallyBijective_over'
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite.InvertibleDerived
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -124,22 +126,22 @@ theorem exists_isInvertibleObject_tensor_iso_of_iso_derivedSheafHom
   let DT := derivedTensorMonoidal X
   let T := Stacks.SheafOfModules.DerivedTensorProduct.toRingedSiteDerivedTensorProduct
     (Stacks.SheafOfModules.canonicalDerivedTensorProduct X)
-  let μ : ∀ A B, @tensorObj _ _ DM.toMonoidalCategoryStruct A B ≅
-      @tensorObj _ _ DT.toMonoidalCategoryStruct A B := fun A B =>
+  let μ : ∀ A B, @MonoidalCategory.tensorObj _ _ DM.toMonoidalCategoryStruct A B ≅
+      @MonoidalCategory.tensorObj _ _ DT.toMonoidalCategoryStruct A B := fun A B =>
     ((Stacks.SheafOfModules.DerivedMonoidal.derivedTensorMonoidalIso X.O T).app A).app B
   let ε : @tensorUnit _ _ DM.toMonoidalCategoryStruct ≅
       @tensorUnit _ _ DT.toMonoidalCategoryStruct :=
     Stacks.SheafOfModules.DerivedMonoidal.canonicalUnitIso X.O
-  have hNT : @IsInvertible _ _ DT N :=
-    @isInvertible_of_tensorComparison_of_braided _ _ DM _ _ DT
+  have hNT : @CategoryTheory.MonoidalCategory.IsInvertible _ _ DT N :=
+    @CategoryTheory.MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _ DM _ _ DT
       (derivedTensorSymmetric X).toBraidedCategory
       (𝟭 _) μ ε _ hN
   obtain ⟨H⟩ := hNT
   have hc : IsIso (derivedSheafHomCounit X N K) :=
     isIso_derivedSheafHomCounit_of_isInvertible X N K ⟨H⟩
-  have hM : @IsInvertible _ _ DT H.inv := ⟨⟨N, H.isoRight, H.isoLeft⟩⟩
+  have hM : @CategoryTheory.MonoidalCategory.IsInvertible _ _ DT H.inv := ⟨⟨N, H.isoRight, H.isoLeft⟩⟩
   have hMM : IsInvertibleObject X H.inv :=
-    @isInvertible_of_tensorComparison_of_braided _ _ DT _ _ DM
+    @CategoryTheory.MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _ DT _ _ DM
       (Stacks.SheafOfModules.DerivedMonoidal.derivedSymmetric X.O).toBraidedCategory
       (𝟭 _) (fun A B => (μ A B).symm) ε.symm _ hM
   refine ⟨H.inv, hMM, ⟨?_⟩⟩
@@ -150,3 +152,5 @@ theorem exists_isInvertibleObject_tensor_iso_of_iso_derivedSheafHom
 end Formal
 
 end AlgebraicGeometry.RingedSite.InvertibleDerived
+end
+end Stacks

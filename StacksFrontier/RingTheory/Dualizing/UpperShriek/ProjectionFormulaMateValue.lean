@@ -71,16 +71,17 @@ No `@[stacks]` attribute is placed here: nothing in this file is unconditional a
 * [Stacks Project, Tag 0E2H](https://stacks.math.columbia.edu/tag/0E2H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Dualizing.ProjectionFormula
 
-open CochainComplex CochainComplex.DerivedTensor CochainComplex.KFlat.ScalarBaseChange
+open _root_.CochainComplex CochainComplex.DerivedTensor CochainComplex.KFlat.ScalarBaseChange
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.DerivedHom
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Dualizing.extendScalarsAdditiveOfRingHom
@@ -111,7 +112,7 @@ theorem projCounitCompat_of_mate_Q_split (φ : A →+* B)
     (h : ∀ P : CochainComplex (ModuleCat.{max u v} A) ℤ,
       ∀ hP : CochainComplex.DerivedTensor.IsKFlat.{u, max u v} P,
       ∀ X I : CochainComplex (ModuleCat.{max u v} (ULift.{max u v} B)) ℤ,
-      ∀ hX : X.KFlat, ∀ _hI : I.IsKInjective,
+      ∀ hX : (Stacks.CochainComplex.KFlat X), ∀ _hI : I.IsKInjective,
       ∀ g : E.functor.obj (DerivedCategory.Q.obj P) ≅
         (derivedScalarEquivalence.{u, max u v, max u v + 1} B).functor.obj
           (DerivedCategory.Q.obj X),
@@ -122,23 +123,23 @@ theorem projCounitCompat_of_mate_Q_split (φ : A →+* B)
               ((ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.hom.app
                 (homModelComplex.{u, v} B X I)) ≫
             (derivedTensor_comparison.{u, max u v} A
-                ((restrictScalarsLarge.{max u v, u, u} φ).obj
+                ((Stacks.CochainComplex.restrictScalarsLarge.{max u v, u, u} φ).obj
                   (homModelComplex.{u, v} B X I)) P hP).hom ≫
               DerivedCategory.Q.map (baseChange_tensor_iso.{u, u, max u v} φ P
                 (homModelComplex.{u, v} B X I)).inv ≫
                 (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.inv.app
-                    ((tensorRightLarge.{u, max u v}
-                      ((extendScalarsLarge.{max u v, u, u} φ).obj P)).obj
+                    ((Stacks.CochainComplex.tensorRightLarge.{u, max u v}
+                      ((Stacks.CochainComplex.extendScalarsLarge.{max u v, u, u} φ).obj P)).obj
                       (homModelComplex.{u, v} B X I)) ≫
                   (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory.map
                       (derivedTensor_comparison.{u, max u v} B
                         (homModelComplex.{u, v} B X I)
-                        ((extendScalarsLarge.{max u v, u, u} φ).obj P)
+                        ((Stacks.CochainComplex.extendScalarsLarge.{max u v, u, u} φ).obj P)
                         (isKFlat_extendScalarsLarge.{u, max u v} φ P hP)).inv ≫
                     (leftAdjointIsoRestrictScalarsDerived.{u, max u v} φ _ adj).inv.app
                         ((tensorRightDerived.{u, max u v} B
                           (DerivedCategory.Q.obj
-                            ((extendScalarsLarge.{max u v, u, u} φ).obj P))).obj
+                            ((Stacks.CochainComplex.extendScalarsLarge.{max u v, u, u} φ).obj P))).obj
                           (DerivedCategory.Q.obj (homModelComplex.{u, v} B X I))) ≫
                       (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory.map
                         ((((Functor.curry.obj
@@ -199,7 +200,7 @@ theorem projCounitCompat_of_mate_Q_value (φ : A →+* B)
     (h : ∀ P : CochainComplex (ModuleCat.{max u v} A) ℤ,
       ∀ hP : CochainComplex.DerivedTensor.IsKFlat.{u, max u v} P,
       ∀ X I : CochainComplex (ModuleCat.{max u v} (ULift.{max u v} B)) ℤ,
-      ∀ hX : X.KFlat, ∀ _hI : I.IsKInjective,
+      ∀ hX : (Stacks.CochainComplex.KFlat X), ∀ _hI : I.IsKInjective,
       ∀ _g : E.functor.obj (DerivedCategory.Q.obj P) ≅
         (derivedScalarEquivalence.{u, max u v, max u v + 1} B).functor.obj
           (DerivedCategory.Q.obj X),
@@ -241,23 +242,23 @@ theorem projCounitCompat_of_mate_Q_value (φ : A →+* B)
             ((ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.hom.app
               (homModelComplex.{u, v} B X I)) ≫
           (derivedTensor_comparison.{u, max u v} A
-              ((restrictScalarsLarge.{max u v, u, u} φ).obj
+              ((Stacks.CochainComplex.restrictScalarsLarge.{max u v, u, u} φ).obj
                 (homModelComplex.{u, v} B X I)) P hP).hom ≫
             DerivedCategory.Q.map (baseChange_tensor_iso.{u, u, max u v} φ P
               (homModelComplex.{u, v} B X I)).inv ≫
               (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.inv.app
-                  ((tensorRightLarge.{u, max u v}
-                    ((extendScalarsLarge.{max u v, u, u} φ).obj P)).obj
+                  ((Stacks.CochainComplex.tensorRightLarge.{u, max u v}
+                    ((Stacks.CochainComplex.extendScalarsLarge.{max u v, u, u} φ).obj P)).obj
                     (homModelComplex.{u, v} B X I)) ≫
                 U.map
                     (derivedTensor_comparison.{u, max u v} B
                       (homModelComplex.{u, v} B X I)
-                      ((extendScalarsLarge.{max u v, u, u} φ).obj P)
+                      ((Stacks.CochainComplex.extendScalarsLarge.{max u v, u, u} φ).obj P)
                       (isKFlat_extendScalarsLarge.{u, max u v} φ P hP)).inv ≫
                   (leftAdjointIsoRestrictScalarsDerived.{u, max u v} φ _ adj).inv.app
                       ((tensorRightDerived.{u, max u v} B
                         (DerivedCategory.Q.obj
-                          ((extendScalarsLarge.{max u v, u, u} φ).obj P))).obj
+                          ((Stacks.CochainComplex.extendScalarsLarge.{max u v, u, u} φ).obj P))).obj
                         (DerivedCategory.Q.obj (homModelComplex.{u, v} B X I))) ≫
                     U.map
                       ((((Functor.curry.obj
@@ -324,7 +325,7 @@ theorem projCounitCompat_of_mate_Q_value_exists (φ : A →+* B)
       ∀ hP : CochainComplex.DerivedTensor.IsKFlat.{u, max u v} P,
       ∀ I : CochainComplex (ModuleCat.{max u v} (ULift.{max u v} B)) ℤ,
       ∀ _hI : I.IsKInjective,
-      ∃ (X : CochainComplex (ModuleCat.{max u v} (ULift.{max u v} B)) ℤ) (hX : X.KFlat)
+      ∃ (X : CochainComplex (ModuleCat.{max u v} (ULift.{max u v} B)) ℤ) (hX : (Stacks.CochainComplex.KFlat X))
         (_g : E.functor.obj (DerivedCategory.Q.obj P) ≅
           (derivedScalarEquivalence.{u, max u v, max u v + 1} B).functor.obj
             (DerivedCategory.Q.obj X)),
@@ -366,23 +367,23 @@ theorem projCounitCompat_of_mate_Q_value_exists (φ : A →+* B)
             ((ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.hom.app
               (homModelComplex.{u, v} B X I)) ≫
           (derivedTensor_comparison.{u, max u v} A
-              ((restrictScalarsLarge.{max u v, u, u} φ).obj
+              ((Stacks.CochainComplex.restrictScalarsLarge.{max u v, u, u} φ).obj
                 (homModelComplex.{u, v} B X I)) P hP).hom ≫
             DerivedCategory.Q.map (baseChange_tensor_iso.{u, u, max u v} φ P
               (homModelComplex.{u, v} B X I)).inv ≫
               (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategoryFactors.inv.app
-                  ((tensorRightLarge.{u, max u v}
-                    ((extendScalarsLarge.{max u v, u, u} φ).obj P)).obj
+                  ((Stacks.CochainComplex.tensorRightLarge.{u, max u v}
+                    ((Stacks.CochainComplex.extendScalarsLarge.{max u v, u, u} φ).obj P)).obj
                     (homModelComplex.{u, v} B X I)) ≫
                 U.map
                     (derivedTensor_comparison.{u, max u v} B
                       (homModelComplex.{u, v} B X I)
-                      ((extendScalarsLarge.{max u v, u, u} φ).obj P)
+                      ((Stacks.CochainComplex.extendScalarsLarge.{max u v, u, u} φ).obj P)
                       (isKFlat_extendScalarsLarge.{u, max u v} φ P hP)).inv ≫
                   (leftAdjointIsoRestrictScalarsDerived.{u, max u v} φ _ adj).inv.app
                       ((tensorRightDerived.{u, max u v} B
                         (DerivedCategory.Q.obj
-                          ((extendScalarsLarge.{max u v, u, u} φ).obj P))).obj
+                          ((Stacks.CochainComplex.extendScalarsLarge.{max u v, u, u} φ).obj P))).obj
                         (DerivedCategory.Q.obj (homModelComplex.{u, v} B X I))) ≫
                     U.map
                       ((((Functor.curry.obj
@@ -435,7 +436,7 @@ theorem projCounitCompat_of_mate_Q_value_exists (φ : A →+* B)
   refine ⟨_, homModelQIso.{u, v} φ E P X I g, ?_⟩
   refine (derivedProjNatIso_inv_app_Q_comp.{u, v} φ E _ adj P hP
     (homModelComplex.{u, v} B X I) _).trans ?_
-  refine (Functor.comp_eight_map_comp_last
+  refine (CategoryTheory.Functor.comp_eight_map_comp_last
     (ModuleCat.restrictScalars.{max u v} φ).mapDerivedCategory _ _ _ _ _ _ _ _
     (homEquiv_homModelQIso_hom.{u, v} φ E P X I hX g)).trans ?_
   exact heq.trans
@@ -470,7 +471,7 @@ theorem projCounitCompat_of_mate_Q_laxTensor_value (φ : A →+* B)
     (h : ∀ P : CochainComplex (ModuleCat.{u} A) ℤ,
       ∀ hP : CochainComplex.DerivedTensor.IsKFlat.{u, u} P,
       ∀ X I : CochainComplex (ModuleCat.{u} (ULift.{u} B)) ℤ,
-      ∀ hX : X.KFlat, ∀ _hI : I.IsKInjective,
+      ∀ hX : (Stacks.CochainComplex.KFlat X), ∀ _hI : I.IsKInjective,
       ∀ _g : E.functor.obj (DerivedCategory.Q.obj P) ≅
         (derivedScalarEquivalence.{u, u, u + 1} B).functor.obj
           (DerivedCategory.Q.obj X),
@@ -512,7 +513,7 @@ theorem projCounitCompat_of_mate_Q_laxTensor_value (φ : A →+* B)
             ((ModuleCat.restrictScalars.{u} φ).mapDerivedCategoryFactors.hom.app
               (homModelComplex.{u, u} B X I)) ≫
           (derivedTensor_comparison.{u, u} A
-              ((restrictScalarsLarge.{u, u, u} φ).obj
+              ((Stacks.CochainComplex.restrictScalarsLarge.{u, u, u} φ).obj
                 (homModelComplex.{u, u} B X I)) P hP).hom ≫
             DerivedCategory.Q.map
                 ((𝟙 ((CochainComplex.restrictScalarsLarge.{u, u, u} φ).obj
@@ -522,18 +523,18 @@ theorem projCounitCompat_of_mate_Q_laxTensor_value (φ : A →+* B)
                     (homModelComplex.{u, u} B X I)
                     ((CochainComplex.ExtendScalars.mapCochainComplex φ).obj P)) ≫
               (ModuleCat.restrictScalars.{u} φ).mapDerivedCategoryFactors.inv.app
-                  ((tensorRightLarge.{u, u}
-                    ((extendScalarsLarge.{u, u, u} φ).obj P)).obj
+                  ((Stacks.CochainComplex.tensorRightLarge.{u, u}
+                    ((Stacks.CochainComplex.extendScalarsLarge.{u, u, u} φ).obj P)).obj
                     (homModelComplex.{u, u} B X I)) ≫
                 U.map
                     (derivedTensor_comparison.{u, u} B
                       (homModelComplex.{u, u} B X I)
-                      ((extendScalarsLarge.{u, u, u} φ).obj P)
+                      ((Stacks.CochainComplex.extendScalarsLarge.{u, u, u} φ).obj P)
                       (isKFlat_extendScalarsLarge.{u, u} φ P hP)).inv ≫
                   (leftAdjointIsoRestrictScalarsDerived.{u, u} φ _ adj).inv.app
                       ((tensorRightDerived.{u, u} B
                         (DerivedCategory.Q.obj
-                          ((extendScalarsLarge.{u, u, u} φ).obj P))).obj
+                          ((Stacks.CochainComplex.extendScalarsLarge.{u, u, u} φ).obj P))).obj
                         (DerivedCategory.Q.obj (homModelComplex.{u, u} B X I))) ≫
                     U.map
                       ((((Functor.curry.obj
@@ -583,7 +584,7 @@ theorem projCounitCompat_of_mate_Q_laxTensor_value (φ : A →+* B)
   refine projCounitCompat_of_mate_Q.{u, u} φ E adj (fun P hP X I hX hI g => ?_) N
   refine (derivedProjNatIso_inv_app_Q_comp_laxTensor.{u} φ E _ adj P hP
     (homModelComplex.{u, u} B X I) _).trans ?_
-  refine (Functor.comp_eight_map_comp_last
+  refine (CategoryTheory.Functor.comp_eight_map_comp_last
     (ModuleCat.restrictScalars.{u} φ).mapDerivedCategory _ _ _ _ _ _ _ _
     (homEquiv_homModelQIso_hom.{u, u} φ E P X I hX g)).trans ?_
   exact (h P hP X I hX hI g).trans
@@ -614,7 +615,7 @@ theorem projCounitCompat_of_mate_Q_laxTensor_value_exists (φ : A →+* B)
       ∀ hP : CochainComplex.DerivedTensor.IsKFlat.{u, u} P,
       ∀ I : CochainComplex (ModuleCat.{u} (ULift.{u} B)) ℤ,
       ∀ _hI : I.IsKInjective,
-      ∃ (X : CochainComplex (ModuleCat.{u} (ULift.{u} B)) ℤ) (hX : X.KFlat)
+      ∃ (X : CochainComplex (ModuleCat.{u} (ULift.{u} B)) ℤ) (hX : (Stacks.CochainComplex.KFlat X))
         (_g : E.functor.obj (DerivedCategory.Q.obj P) ≅
           (derivedScalarEquivalence.{u, u, u + 1} B).functor.obj (DerivedCategory.Q.obj X)),
       let Esc := Stacks.DerivedHom.ScalarTransportedInternalHom.scalarEquivalence.{u, u} A
@@ -655,7 +656,7 @@ theorem projCounitCompat_of_mate_Q_laxTensor_value_exists (φ : A →+* B)
             ((ModuleCat.restrictScalars.{u} φ).mapDerivedCategoryFactors.hom.app
               (homModelComplex.{u, u} B X I)) ≫
           (derivedTensor_comparison.{u, u} A
-              ((restrictScalarsLarge.{u, u, u} φ).obj
+              ((Stacks.CochainComplex.restrictScalarsLarge.{u, u, u} φ).obj
                 (homModelComplex.{u, u} B X I)) P hP).hom ≫
             DerivedCategory.Q.map
                 ((𝟙 ((CochainComplex.restrictScalarsLarge.{u, u, u} φ).obj
@@ -665,18 +666,18 @@ theorem projCounitCompat_of_mate_Q_laxTensor_value_exists (φ : A →+* B)
                     (homModelComplex.{u, u} B X I)
                     ((CochainComplex.ExtendScalars.mapCochainComplex φ).obj P)) ≫
               (ModuleCat.restrictScalars.{u} φ).mapDerivedCategoryFactors.inv.app
-                  ((tensorRightLarge.{u, u}
-                    ((extendScalarsLarge.{u, u, u} φ).obj P)).obj
+                  ((Stacks.CochainComplex.tensorRightLarge.{u, u}
+                    ((Stacks.CochainComplex.extendScalarsLarge.{u, u, u} φ).obj P)).obj
                     (homModelComplex.{u, u} B X I)) ≫
                 U.map
                     (derivedTensor_comparison.{u, u} B
                       (homModelComplex.{u, u} B X I)
-                      ((extendScalarsLarge.{u, u, u} φ).obj P)
+                      ((Stacks.CochainComplex.extendScalarsLarge.{u, u, u} φ).obj P)
                       (isKFlat_extendScalarsLarge.{u, u} φ P hP)).inv ≫
                   (leftAdjointIsoRestrictScalarsDerived.{u, u} φ _ adj).inv.app
                       ((tensorRightDerived.{u, u} B
                         (DerivedCategory.Q.obj
-                          ((extendScalarsLarge.{u, u, u} φ).obj P))).obj
+                          ((Stacks.CochainComplex.extendScalarsLarge.{u, u, u} φ).obj P))).obj
                         (DerivedCategory.Q.obj (homModelComplex.{u, u} B X I))) ≫
                     U.map
                       ((((Functor.curry.obj
@@ -729,7 +730,7 @@ theorem projCounitCompat_of_mate_Q_laxTensor_value_exists (φ : A →+* B)
   refine ⟨_, homModelQIso.{u, u} φ E P X I g, ?_⟩
   refine (derivedProjNatIso_inv_app_Q_comp_laxTensor.{u} φ E _ adj P hP
     (homModelComplex.{u, u} B X I) _).trans ?_
-  refine (Functor.comp_eight_map_comp_last
+  refine (CategoryTheory.Functor.comp_eight_map_comp_last
     (ModuleCat.restrictScalars.{u} φ).mapDerivedCategory _ _ _ _ _ _ _ _
     (homEquiv_homModelQIso_hom.{u, u} φ E P X I hX g)).trans ?_
   exact heq.trans
@@ -763,7 +764,7 @@ theorem projCounitCompat_of_mate_Q_laxTensor_presentations (φ : A →+* B)
       ∀ hP : CochainComplex.DerivedTensor.IsKFlat.{u, u} P,
       ∀ I : CochainComplex (ModuleCat.{u} (ULift.{u} B)) ℤ,
       ∀ _hI : I.IsKInjective,
-      ∃ (X : CochainComplex (ModuleCat.{u} (ULift.{u} B)) ℤ) (hX : X.KFlat)
+      ∃ (X : CochainComplex (ModuleCat.{u} (ULift.{u} B)) ℤ) (hX : (Stacks.CochainComplex.KFlat X))
         (_g : E.functor.obj (DerivedCategory.Q.obj P) ≅
           (derivedScalarEquivalence.{u, u, u + 1} B).functor.obj (DerivedCategory.Q.obj X)),
       let Esc := Stacks.DerivedHom.ScalarTransportedInternalHom.scalarEquivalence.{u, u} A
@@ -811,7 +812,7 @@ theorem projCounitCompat_of_mate_Q_laxTensor_presentations (φ : A →+* B)
             ((ModuleCat.restrictScalars.{u} φ).mapDerivedCategoryFactors.hom.app
               (homModelComplex.{u, u} B X I)) ≫
           (derivedTensor_comparison.{u, u} A
-              ((restrictScalarsLarge.{u, u, u} φ).obj
+              ((Stacks.CochainComplex.restrictScalarsLarge.{u, u, u} φ).obj
                 (homModelComplex.{u, u} B X I)) P hP).hom ≫
             DerivedCategory.Q.map
                 ((𝟙 ((CochainComplex.restrictScalarsLarge.{u, u, u} φ).obj
@@ -821,18 +822,18 @@ theorem projCounitCompat_of_mate_Q_laxTensor_presentations (φ : A →+* B)
                     (homModelComplex.{u, u} B X I)
                     ((CochainComplex.ExtendScalars.mapCochainComplex φ).obj P)) ≫
               (ModuleCat.restrictScalars.{u} φ).mapDerivedCategoryFactors.inv.app
-                  ((tensorRightLarge.{u, u}
-                    ((extendScalarsLarge.{u, u, u} φ).obj P)).obj
+                  ((Stacks.CochainComplex.tensorRightLarge.{u, u}
+                    ((Stacks.CochainComplex.extendScalarsLarge.{u, u, u} φ).obj P)).obj
                     (homModelComplex.{u, u} B X I)) ≫
                 U.map
                     (derivedTensor_comparison.{u, u} B
                       (homModelComplex.{u, u} B X I)
-                      ((extendScalarsLarge.{u, u, u} φ).obj P)
+                      ((Stacks.CochainComplex.extendScalarsLarge.{u, u, u} φ).obj P)
                       (isKFlat_extendScalarsLarge.{u, u} φ P hP)).inv ≫
                   (leftAdjointIsoRestrictScalarsDerived.{u, u} φ _ adj).inv.app
                       ((tensorRightDerived.{u, u} B
                         (DerivedCategory.Q.obj
-                          ((extendScalarsLarge.{u, u, u} φ).obj P))).obj
+                          ((Stacks.CochainComplex.extendScalarsLarge.{u, u, u} φ).obj P))).obj
                         (DerivedCategory.Q.obj (homModelComplex.{u, u} B X I))) ≫
                     U.map
                       ((((Functor.curry.obj
@@ -894,7 +895,7 @@ theorem projCounitCompat_of_mate_Q_laxTensor_presentations (φ : A →+* B)
   refine ⟨_, homModelQIso.{u, u} φ E P X I g, ?_⟩
   refine (derivedProjNatIso_inv_app_Q_comp_laxTensor.{u} φ E _ adj P hP
     (homModelComplex.{u, u} B X I) _).trans ?_
-  refine (Functor.comp_eight_map_comp_last
+  refine (CategoryTheory.Functor.comp_eight_map_comp_last
     (ModuleCat.restrictScalars.{u} φ).mapDerivedCategory _ _ _ _ _ _ _ _
     (homEquiv_homModelQIso_hom.{u, u} φ E P X I hX g)).trans ?_
   exact heq.trans
@@ -906,3 +907,4 @@ theorem projCounitCompat_of_mate_Q_laxTensor_presentations (φ : A →+* B)
 end Dualizing.ProjectionFormula
 
 end
+end Stacks

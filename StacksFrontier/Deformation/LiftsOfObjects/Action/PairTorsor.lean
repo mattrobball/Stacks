@@ -41,6 +41,7 @@ functoriality statement they serve installs its actions locally.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The action attached to a difference bijection -/
@@ -153,3 +154,4 @@ public theorem map_vadd_of_natural_difference
 end
 
 end Deformation
+end Stacks

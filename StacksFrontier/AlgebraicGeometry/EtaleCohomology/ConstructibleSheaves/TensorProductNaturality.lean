@@ -25,13 +25,15 @@ whose comma categories are filtered because small étale base change preserves f
 * [Stacks Project, Tag 095I](https://stacks.math.columbia.edu/tag/095I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section SmallEtale
 
@@ -109,3 +111,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

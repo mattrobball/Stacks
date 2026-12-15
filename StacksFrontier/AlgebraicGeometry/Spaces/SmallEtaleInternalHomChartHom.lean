@@ -66,15 +66,17 @@ definition at one ringed site and composes identifications which are themselves 
 * [Stacks Project, Tag 08B6](https://stacks.math.columbia.edu/tag/08B6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The sections of `𝓗om_{𝒪_F}(G, G')` over an étale chart `U` are the morphisms
@@ -113,7 +115,7 @@ Proposition 03DX (2), and the transport of Hom-sets along that reading is
 `AlgebraicGeometry.Space.chartSchemeModuleHomEquiv`. -/
 noncomputable def smallEtaleInternalHomChartSchemeHomEquiv
     (M N : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (V : SmallEtale B S hS X.obj) :
     (smallEtaleInternalHom B S hS X.obj X.property M N).val.obj (op V) ≃
       (chartSchemeModule B S hS X M hM V ⟶ chartSchemeModule B S hS X N hN V) :=
@@ -136,8 +138,8 @@ Hom over an affine étale chart.  The affineness of the chart enters only throug
 affine scheme is its own map of global sections. -/
 noncomputable def smallEtaleInternalHomAffineChartHomEquiv
     (M N : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
-    (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V)) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
+    (V : SmallEtale B S hS X.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     (smallEtaleInternalHom B S hS X.obj X.property M N).val.obj (op V) ≃
       (Γ(chartSchemeModule B S hS X M hM V, ⊤) →ₗ[Γ(chartScheme V, ⊤)]
         Γ(chartSchemeModule B S hS X N hN V, ⊤)) :=
@@ -151,8 +153,8 @@ noncomputable def smallEtaleInternalHomAffineChartHomEquiv
 restrictions which the chart identification produces. -/
 theorem smallEtaleInternalHomAffineChartHomEquiv_apply
     (M N : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
-    (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V))
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
+    (V : SmallEtale B S hS X.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (α : (smallEtaleInternalHom B S hS X.obj X.property M N).val.obj (op V)) :
     smallEtaleInternalHomAffineChartHomEquiv B S hS X M N hM hN V hV α =
       ((smallEtaleInternalHomChartSchemeHomEquiv B S hS X M N hM hN V α).val.app
@@ -161,3 +163,4 @@ theorem smallEtaleInternalHomAffineChartHomEquiv_apply
 end AlgebraicGeometry.Space
 
 end
+end Stacks

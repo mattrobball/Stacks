@@ -58,9 +58,10 @@ square-zero ideal enters.
 * [Stacks Project, Tag 08MQ](https://stacks.math.columbia.edu/tag/08MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u w v' u' vS uS wS vS' uS' wS'
 
@@ -187,7 +188,7 @@ end Generic
 
 section IdealAction
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
@@ -241,7 +242,7 @@ end IdealAction
 
 section FirstFactor
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap reductionTensorMap)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
@@ -313,7 +314,7 @@ end FirstFactor
 
 section Relative
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 variable {X : RingedSite.{u, v, w}} {X' : RingedSite.{u', v', w}}
   {S : RingedSite.{uS, vS, wS}} {S' : RingedSite.{uS', vS', wS'}}
@@ -363,7 +364,7 @@ end Relative
 
 section IdealActionQuotient
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
 variable {X : RingedSite.{u, v, w}} {X' : RingedSite.{u', v', w}}
@@ -569,7 +570,7 @@ end IdealActionQuotient
 
 section DeformedQuotientFlatness
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.SheafOfModules.Tensor (sheafTensor)
@@ -737,3 +738,4 @@ end DeformedQuotientFlatness
 end Deformation.ToposThickening
 
 end
+end Stacks

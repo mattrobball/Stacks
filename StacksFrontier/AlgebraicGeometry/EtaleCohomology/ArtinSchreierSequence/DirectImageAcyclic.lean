@@ -66,13 +66,13 @@ whose cohomology over `V ×_X Y` vanishes in positive degree for every affine é
 `V`. -/
 def IsDirectImageAcyclic (M : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}) : Prop :=
   ∀ V : X.Etale, IsAffine V.left → ∀ n : ℕ,
-    Subsingleton (Ext.{w} (freeSheaf ((smallEtaleBaseChange g).obj V)) M (n + 1))
+    Subsingleton (Abelian.Ext.{w} (freeSheaf ((smallEtaleBaseChange g).obj V)) M (n + 1))
 
 /-- A section over `W` of the quotient of a short exact sequence lifts to the middle term as soon
 as the first cohomology of the subobject over `W` vanishes. -/
 theorem exists_lift_of_subsingleton_ext {S : ShortComplex (Sheaf Y.smallEtaleTopology
     AddCommGrpCat.{u + 1})} (hS : S.ShortExact) (W : Y.Etale)
-    (h : Subsingleton (Ext.{w} (freeSheaf W) S.X₁ 1)) (s : ToType (S.X₃.obj.obj (op W))) :
+    (h : Subsingleton (Abelian.Ext.{w} (freeSheaf W) S.X₁ 1)) (s : ToType (S.X₃.obj.obj (op W))) :
     ∃ t : ToType (S.X₂.obj.obj (op W)), S.g.hom.app (op W) t = s := by
   obtain ⟨x₂, hx₂⟩ := Ext.covariant_sequence_exact₃ (freeSheaf W) hS
     (Ext.mk₀ ((sectionsAddEquiv.{u + 1} W S.X₃).symm s)) (zero_add 1) (by subsingleton)
@@ -119,7 +119,7 @@ theorem isDirectImageAcyclic_X₃ {S : ShortComplex (Sheaf Y.smallEtaleTopology
     (hM : IsDirectImageAcyclic.{w} g S.X₁) : IsDirectImageAcyclic.{w} g S.X₃ := by
   intro V hV n
   refine ⟨fun a b => ?_⟩
-  have key : ∀ x : Ext.{w} (freeSheaf ((smallEtaleBaseChange g).obj V)) S.X₃ (n + 1), x = 0 := by
+  have key : ∀ x : Abelian.Ext.{w} (freeSheaf ((smallEtaleBaseChange g).obj V)) S.X₃ (n + 1), x = 0 := by
     intro x
     have := hM V hV (n + 1)
     obtain ⟨x₂, hx₂⟩ := Ext.covariant_sequence_exact₃ _ hS x rfl (by subsingleton)
@@ -164,7 +164,7 @@ coefficient universe. -/
 def freeSheafUliftIso (W : Y.Etale) :
     (sheafCompose Y.smallEtaleTopology AddCommGrpCat.uliftFunctor.{u + 1, u}).obj
         ((freeYoneda.{u} Y.smallEtaleTopology).obj W) ≅ freeSheaf W :=
-  haveI := (etaleUlift_properties.{u, u, u + 1} Y).1
+  haveI := (AlgebraicGeometry.etaleUlift_properties.{u, u, u + 1} Y).1
   ((sheafComposeNatIso Y.smallEtaleTopology AddCommGrpCat.uliftFunctor.{u + 1, u}
       (sheafificationAdjunction Y.smallEtaleTopology AddCommGrpCat.{u})
       (sheafificationAdjunction Y.smallEtaleTopology AddCommGrpCat.{u + 1})).app
@@ -189,8 +189,8 @@ theorem isDirectImageAcyclic_additiveSheaf [IsAffineHom g] :
       MorphismProperty.of_isPullback (P := @IsAffineHom) (IsPullback.of_hasPullback V.hom g).flip
         ‹IsAffineHom g›
     exact @isAffine_of_isAffineHom _ _ (pullback.fst V.hom g) h hV
-  have := (etaleUlift_properties.{u, u, u + 1} Y).1
-  have := (etaleUlift_properties.{u, u, u + 1} Y).2
+  have := (AlgebraicGeometry.etaleUlift_properties.{u, u, u + 1} Y).1
+  have := (AlgebraicGeometry.etaleUlift_properties.{u, u, u + 1} Y).2
   let L := sheafCompose Y.smallEtaleTopology AddCommGrpCat.uliftFunctor.{u + 1, u}
   have : L.Additive := ⟨by intros; rfl⟩
   have : PreservesFiniteLimits L :=
@@ -199,24 +199,24 @@ theorem isDirectImageAcyclic_additiveSheaf [IsAffineHom g] :
   have : PreservesFiniteColimits L :=
     Stacks.Cohomology.CoefficientLift.uliftSheafCompose_preservesFiniteColimits.{u, u + 1}
       Y.smallEtaleTopology
-  have h0 : Subsingleton (Ext.{u} ((freeYoneda.{u} Y.smallEtaleTopology).obj W)
-      (smallEtaleAssociatedSheaf Y (Scheme.unitModule Y)) (n + 1)) := by
-    have hz := isZero_sheafCohomology_succ_smallEtaleAffine Y (Scheme.unitModule Y) W hW (n + 1)
+  have h0 : Subsingleton (Abelian.Ext.{u} ((freeYoneda.{u} Y.smallEtaleTopology).obj W)
+      (AlgebraicGeometry.smallEtaleAssociatedSheaf Y (AlgebraicGeometry.Scheme.unitModule Y)) (n + 1)) := by
+    have hz := AlgebraicGeometry.isZero_sheafCohomology_succ_smallEtaleAffine Y (AlgebraicGeometry.Scheme.unitModule Y) W hW (n + 1)
       (Nat.succ_pos n)
     exact AddCommGrpCat.subsingleton_of_isZero (hz.of_iso
       (cohomologyPresheafObjIsoPinned.{u} Y.smallEtaleTopology _ (n + 1) W))
-  have h1 : Subsingleton (Ext.{u} ((freeYoneda.{u} Y.smallEtaleTopology).obj W)
-      (additiveSheafBase Y) (n + 1)) :=
+  have h1 : Subsingleton (Abelian.Ext.{u} ((freeYoneda.{u} Y.smallEtaleTopology).obj W)
+      (AlgebraicGeometry.additiveSheafBase Y) (n + 1)) :=
     (Stacks.ExtAdjunction.postcomp_mk₀_bijective_of_isIso
-      (additiveSheafBaseIsoSmallEtaleAssociatedSheaf Y).hom (n + 1)).injective.subsingleton
-  have h2 : Subsingleton (Ext.{w} (L.obj ((freeYoneda.{u} Y.smallEtaleTopology).obj W))
-      (L.obj (additiveSheafBase Y)) (n + 1)) :=
+      (AlgebraicGeometry.additiveSheafBaseIsoSmallEtaleAssociatedSheaf Y).hom (n + 1)).injective.subsingleton
+  have h2 : Subsingleton (Abelian.Ext.{w} (L.obj ((freeYoneda.{u} Y.smallEtaleTopology).obj W))
+      (L.obj (AlgebraicGeometry.additiveSheafBase Y)) (n + 1)) :=
     (L.mapExt_bijective_of_preservesInjectiveObjects _ _ (n + 1)).surjective.subsingleton
-  have h3 : Subsingleton (Ext.{w} (freeSheaf W) (L.obj (additiveSheafBase Y)) (n + 1)) :=
+  have h3 : Subsingleton (Abelian.Ext.{w} (freeSheaf W) (L.obj (AlgebraicGeometry.additiveSheafBase Y)) (n + 1)) :=
     (Stacks.ExtAdjunction.precomp_mk₀_bijective_of_isIso
       (freeSheafUliftIso W).hom (n + 1)).injective.subsingleton
   exact (Stacks.ExtAdjunction.postcomp_mk₀_bijective_of_isIso
-    (additiveSheafBaseUliftIso Y).inv (n + 1)).injective.subsingleton
+    (AlgebraicGeometry.additiveSheafBaseUliftIso Y).inv (n + 1)).injective.subsingleton
 
 /-- **The adjunction map into `𝐆_{a,Y}` is bijective** for an affine morphism `g : Y ⟶ X`:
 `Ext^n(A, g_* 𝐆_{a,Y}) ⟶ Ext^n(g⁻¹ A, 𝐆_{a,Y})` is bijective for every abelian sheaf `A` on
@@ -226,7 +226,7 @@ theorem extMap_bijective_additiveSheaf [IsAffineHom g]
     (A : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (n : ℕ) :
     Function.Bijective (Stacks.ExtAdjunction.extMap
       (etaleAbelianInverseImageDirectImageAdj.{u, 0} g) A (additiveSheaf.{u, u + 1} Y) n :
-        Ext.{w} A _ n → Ext.{w} _ _ n) := by
+        Abelian.Ext.{w} A _ n → Abelian.Ext.{w} _ _ n) := by
   have : IsGrothendieckAbelian.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_smallEtale_objectUniverse Y
   refine Stacks.ExtAdjunction.extMap_bijective_of_presentations _

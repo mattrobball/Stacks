@@ -39,18 +39,20 @@ charts being morphisms over `Spec A`.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **The chart projections of a direct image are semilinear.**  For an étale chart `V` of `Y`
@@ -70,21 +72,21 @@ theorem moduleChartProjection_smul (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.ob
         (show F.val.obj j.right from
           (moduleChartProjection B S hS f V j).app (moduleSetSheaf B S hS X F) x) := by
   have hP : PreservesFiniteProducts (smallEtaleDirectImage B S hS f ⋙
-      sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)) := inferInstance
+      CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)) := inferInstance
   have hQ : PreservesFiniteProducts
-      (sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj) j.right) := inferInstance
+      (CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj) j.right) := inferInstance
   have hR : (SmallEtale.topology B S hS X.obj).HasSheafCompose
       (forget RingCat.{u}) := inferInstance
   have hA : (SmallEtale.topology B S hS X.obj).HasSheafCompose
       (forget AddCommGrpCat.{u}) := inferInstance
-  refine Eq.trans (@moduleSMulObj_naturality _ _ _ hR hA
+  refine Eq.trans (@CategoryTheory.Sheaf.moduleSMulObj_naturality _ _ _ hR hA
     (structureRingSheaf B S hS X) F _ hP _ hQ (moduleChartProjection B S hS f V j)
     (show ((smallEtaleDirectImage B S hS f ⋙
-        sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)).obj
+        CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)).obj
       (structureSetSheaf B S hS X)) from
       ((structureSharp B S hS f).hom.app (op V)).hom r) x) ?_
   rw [moduleChartProjection_app_structureSharp]
-  exact sectionsFunctor_map_moduleSMulHom (structureRingSheaf B S hS X) F j.right
+  exact CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom (structureRingSheaf B S hS X) F j.right
     (chartPullback B S hS f V j r)
     ((moduleChartProjection B S hS f V j).app (moduleSetSheaf B S hS X F) x)
 
@@ -96,8 +98,8 @@ theorem moduleChartProjection_modulePushforward_map (f : X ⟶ Y)
     (moduleChartProjection B S hS f V j).app (moduleSetSheaf B S hS X F')
         (((modulePushforward B S hS f).map φ).val.app (op V) x) =
       φ.val.app j.right ((moduleChartProjection B S hS f V j).app (moduleSetSheaf B S hS X F) x) :=
-  Functor.natTrans_app_map_apply (moduleChartProjection B S hS f V j)
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map φ) x
+  CategoryTheory.Functor.natTrans_app_map_apply (moduleChartProjection B S hS f V j)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map φ) x
 
 /-- **A pulled-back function pulls back to the pulled-back function.**  For `f : X ⟶ Y`,
 `h : Y ⟶ T` with `T` an object of the site and `x` a function on `T`, pulling the function
@@ -117,10 +119,10 @@ theorem chartPullback_pullbackToGlobalFunctions (f : X ⟶ Y) {T : BigFppfOver B
     have hc : j.right.unop.obj.hom ≫ f.hom =
         yoneda.map (chartBaseChangeMap B S hS f V j) ≫ V.obj.hom := hcomm
     exact ((congrArg (· ≫ h.hom) hc).trans (Category.assoc _ _ _)).symm
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartBaseChangeMap B S hS f V j)).op)
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartBaseChangeMap B S hS f V j)).op)
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (yoneda.preimage (V.obj.hom ≫ h.hom))).op) x) =
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (j.right.unop.obj.hom ≫ (f ≫ h).hom))).op) x
   rw [← hg, Functor.map_comp, op_comp, Functor.map_comp]
   rfl
@@ -169,24 +171,24 @@ theorem modulePushforward_map_globalSmul_pullbackToGlobalFunctions (f : X ⟶ Y)
 
 end General
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    {X Y : AlgebraicSpaces B (Spec (.of A)) hA}
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    {X Y : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA}
 
 /-- **A scalar of the base pulls back to itself.**  Pulling the function `a` on an étale chart `V`
 of `Y` back along the morphism of charts induced by an étale chart of `X` above `X ×_Y V` gives
 the function `a` on that chart, because the morphism of charts is a morphism over `Spec A`. -/
-theorem chartPullback_baseRingHom (f : X ⟶ Y) (V : SmallEtale B (Spec (.of A)) hA Y.obj)
-    (j : StructuredArrow (op (chartBaseChange B (Spec (.of A)) hA f V))
-      (comparisonFunctor B (Spec (.of A)) hA X).op) (a : A) :
-    chartPullback B (Spec (.of A)) hA f V j ((baseRingHom A B hA Y.obj Y.property a).val (op V)) =
+theorem chartPullback_baseRingHom (f : X ⟶ Y) (V : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA Y.obj)
+    (j : StructuredArrow (op (chartBaseChange B (AlgebraicGeometry.Spec (.of A)) hA f V))
+      (comparisonFunctor B (AlgebraicGeometry.Spec (.of A)) hA X).op) (a : A) :
+    chartPullback B (AlgebraicGeometry.Spec (.of A)) hA f V j ((baseRingHom A B hA Y.obj Y.property a).val (op V)) =
       (baseRingHom A B hA X.obj X.property a).val j.right := by
-  have hw := Over.w (chartBaseChangeMap B (Spec (.of A)) hA f V j)
-  change (Scheme.Γ.map (B.inclusion.map (chartBaseChangeMap B (Spec (.of A)) hA f V j).left).op)
-      (((Scheme.ΓSpecIso (.of A)).inv ≫
-        Scheme.Γ.map ((B.inclusion.map
-          ((SmallEtale.toOver B (Spec (.of A)) hA Y.obj).obj V).hom).op)).hom a) =
-    ((Scheme.ΓSpecIso (.of A)).inv ≫ Scheme.Γ.map ((B.inclusion.map
-      ((SmallEtale.toOver B (Spec (.of A)) hA X.obj).obj j.right.unop).hom).op)).hom a
+  have hw := Over.w (chartBaseChangeMap B (AlgebraicGeometry.Spec (.of A)) hA f V j)
+  change (AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map (chartBaseChangeMap B (AlgebraicGeometry.Spec (.of A)) hA f V j).left).op)
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
+        AlgebraicGeometry.Scheme.Γ.map ((B.inclusion.map
+          ((SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A)) hA Y.obj).obj V).hom).op)).hom a) =
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ AlgebraicGeometry.Scheme.Γ.map ((B.inclusion.map
+      ((SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A)) hA X.obj).obj j.right.unop).hom).op)).hom a
   rw [← hw, Functor.map_comp, op_comp, Functor.map_comp]
   rfl
 
@@ -194,20 +196,21 @@ theorem chartPullback_baseRingHom (f : X ⟶ Y) (V : SmallEtale B (Spec (.of A))
 `f : X ⟶ Y` of algebraic spaces over `Spec A`, an `𝒪_X`-module `𝓕` and `a ∈ A`, the direct image
 of multiplication by `a` on `𝓕` is multiplication by `a` on `f_*𝓕`. -/
 theorem modulePushforward_map_globalSmul_baseRingHom (f : X ⟶ Y)
-    (F : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) (a : A) :
-    (modulePushforward B (Spec (.of A)) hA f).map
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) (a : A) :
+    (modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA f).map
         (Stacks.Cohomology.SiteModules.globalSmul
           ((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O))
+            (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O))
           (baseRingHom A B hA X.obj X.property a) F) =
       Stacks.Cohomology.SiteModules.globalSmul
         ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B (Spec (.of A)) hA Y.obj Y.property).O))
+          (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA Y.obj Y.property).O))
         (baseRingHom A B hA Y.obj Y.property
-            a) ((modulePushforward B (Spec (.of A)) hA f).obj F) := by
-  exact modulePushforward_map_globalSmul_of_chartPullback B (Spec (.of A)) hA f F _ _
+            a) ((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA f).obj F) := by
+  exact modulePushforward_map_globalSmul_of_chartPullback B (AlgebraicGeometry.Spec (.of A)) hA f F _ _
     (fun V j => chartPullback_baseRingHom A B hA f V j a)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

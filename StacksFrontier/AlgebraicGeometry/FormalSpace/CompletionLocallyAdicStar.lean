@@ -43,17 +43,19 @@ quasi-compact (Stacks 03E4). These feed the atlas argument
 * [Stacks Project, Tag 0GBA](https://stacks.math.columbia.edu/tag/0GBA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -84,9 +86,9 @@ theorem isCompact_compl_preimage_pointsMap_of_isQuasiCompact_ι
   have hO : IsOpenSubspace B S hS O :=
     isOpenSubspace_openSubspaceOfPoints_compl_of_isClosed B S hS hX T hT
   have hU : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
-  have hPqc : IsQuasiCompactSpace B S hS (pullback a O.ι) :=
+  have hPqc : IsQuasiCompactSpace B S hS (Limits.pullback a O.ι) :=
     hqc (yoneda.obj U) hU (isQuasiCompact_yoneda_of_compact B S hS U inferInstance) a
-  have : CompactSpace (points B S hS (pullback a O.ι)) :=
+  have : CompactSpace (points B S hS (Limits.pullback a O.ι)) :=
     compactSpace_points_of_isQuasiCompactSpace B S hS
       (isAlgebraicSpace_pullback B S hS a O.ι hU hO.1 hX) hPqc
   have hsq : IsPullback (pullback.fst a O.ι) (pullback.snd a O.ι) a O.ι :=
@@ -111,8 +113,9 @@ theorem isCompact_compl_preimage_pointsMap_of_isQuasiCompact_ι
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0AQ1, part (1).** Let `S` be a scheme, let `X` be an algebraic space over `S` and
 let `T ⊆ |X|` be a closed subset such that the inclusion `X ∖ T ⟶ X` of the open complement is
@@ -139,7 +142,7 @@ theorem isLocallyAdicStar_completionSheaf_of_isQuasiCompact
     hcov (fun i ↦ ?_) (satisfiesSetTheoreticCondition_completionSheaf hX T hT)
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj
       (affineOver B S hS (hA i.down) (str i.down))) :=
-    inferInstanceAs (CompactSpace (Spec (.of (A i.down))))
+    inferInstanceAs (CompactSpace (AlgebraicGeometry.Spec (.of (A i.down))))
   exact Space.isCompact_compl_preimage_pointsMap_of_isQuasiCompact_ι hX hT hqc _ (a i.down)
 
 /-- **Stacks 0AQ1.** Let `S` be a scheme, let `X` be an algebraic space over `S`, let `T ⊆ |X|`
@@ -165,3 +168,4 @@ theorem isLocallyAdicStar_completionSheaf_and_isLocallyNoetherian
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

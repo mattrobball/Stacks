@@ -25,15 +25,17 @@ that it is an equivalence of *sites*, so that sheaves on the component are sheav
 * [Stacks Project, Tag 0DE7](https://stacks.math.columbia.edu/tag/0DE7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.EtaleComponent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
 /-- The realization functor of the component of degree `n` is cover-dense for the spaces-étale
@@ -91,3 +93,4 @@ def sheafEquiv (n : SimplexCategory) (C : Type*) [Category C]
 end AlgebraicGeometry.Space.EtaleComponent
 
 end
+end Stacks

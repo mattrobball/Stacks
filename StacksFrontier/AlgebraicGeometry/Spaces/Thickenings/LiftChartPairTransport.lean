@@ -79,15 +79,17 @@ of morphisms of algebraic spaces by `CategoryTheory.ObjectProperty.hom_ext`, whi
 * [Stacks Project, Tag 0E8H](https://stacks.math.columbia.edu/tag/0E8H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
   {Bb X' Y : AlgebraicSpaces C S hS} (Z : ClosedSubspaces C S hS X'.obj)
   (hG : IsThickening C S hS X' Z.val) (q : Y ⟶ Bb)
   (aZ : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y)
@@ -198,3 +200,4 @@ def liftActionSheafChartSectionsEquiv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

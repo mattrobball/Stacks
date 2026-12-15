@@ -197,18 +197,18 @@ theorem etaleModuleDerivedInverseImagePlusCompIso_id_right_hom_app
         (etaleModuleDerivedInverseImagePlus.{u, 0} Λ c) := by
     refine Localization.natTrans_ext DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso _)
       (fun K => ?_)
-    have F5 := Functor.mapDerivedCategoryPlusCompIsoh_compatible
+    have F5 := CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh_compatible
       (etaleModuleInverseImageCompIso.{u, 0} Λ c (𝟙 Y)).symm K
     have vθ := congrArg (etaleModuleDerivedInverseImagePlus.{u, 0} Λ c).map
       (etaleModuleDerivedInverseImagePlusIdIso_hom_app_Qh Λ Y K)
     simp only [Functor.map_comp] at vθ
-    have nf := (etaleModuleInverseImage.{u, 0} Λ c).mapDerivedCategoryPlusFactorsh.inv.naturality
-      ((Functor.mapHomotopyCategoryPlusNatIso (etaleModuleInverseImageIdIso.{u, 0} Λ Y)).hom.app K)
+    have nf := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ c)).inv.naturality
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso (etaleModuleInverseImageIdIso.{u, 0} Λ Y)).hom.app K)
     simp only [Functor.comp_map] at nf
-    have ht : (Functor.mapHomotopyCategoryPlusNatTrans
+    have ht : (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
         (etaleModuleInverseImageCompIso.{u, 0} Λ c (𝟙 Y)).symm.hom).app K =
         (etaleModuleInverseImage.{u, 0} Λ c).mapHomotopyCategoryPlus.map
-          ((Functor.mapHomotopyCategoryPlusNatIso
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
             (etaleModuleInverseImageIdIso.{u, 0} Λ Y)).hom.app K) := by
       apply (HomotopyCategory.Plus.ι _).map_injective
       change (NatTrans.mapHomotopyCategory
@@ -231,7 +231,7 @@ theorem etaleModuleDerivedInverseImagePlusCompIso_id_right_hom_app
       exact etaleModuleInverseImageCompIso_id_right_inv_app Λ c (K₀.X n)
     exact id_right_derived_chain _ _ _ _ _ _ _ F5 vθ
       (nf.symm.trans (congrArg (fun t => DerivedCategory.Plus.Qh.map t ≫
-        (etaleModuleInverseImage.{u, 0} Λ c).mapDerivedCategoryPlusFactorsh.inv.app _) ht.symm))
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ c)).inv.app _) ht.symm))
   exact NatTrans.congr_app key N
 
 section IdComp
@@ -280,16 +280,16 @@ theorem etaleModuleDerivedInverseImagePlusCompIso_id_comp_hom_app
         (etaleModuleDerivedInverseImagePlusIdIso Λ W).hom := by
     refine Localization.natTrans_ext DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso _)
       (fun K => ?_)
-    have F5 := Functor.mapDerivedCategoryPlusCompIsoh_compatible
+    have F5 := CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh_compatible
       (etaleModuleInverseImageCompIso.{u, 0} Λ (𝟙 W) d).symm K
     have vι := etaleModuleDerivedInverseImagePlusIdIso_hom_app_Qh Λ W
       ((etaleModuleInverseImage.{u, 0} Λ d).mapHomotopyCategoryPlus.obj K)
     have nι := (etaleModuleDerivedInverseImagePlusIdIso Λ W).hom.naturality
-      ((etaleModuleInverseImage.{u, 0} Λ d).mapDerivedCategoryPlusFactorsh.inv.app K)
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ d)).inv.app K)
     simp only [Functor.id_map] at nι
-    have ht : (Functor.mapHomotopyCategoryPlusNatTrans
+    have ht : (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
         (etaleModuleInverseImageCompIso.{u, 0} Λ (𝟙 W) d).symm.hom).app K =
-        (Functor.mapHomotopyCategoryPlusNatIso (etaleModuleInverseImageIdIso.{u, 0} Λ W)).hom.app
+        (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso (etaleModuleInverseImageIdIso.{u, 0} Λ W)).hom.app
           ((etaleModuleInverseImage.{u, 0} Λ d).mapHomotopyCategoryPlus.obj K) := by
       apply (HomotopyCategory.Plus.ι _).map_injective
       change (NatTrans.mapHomotopyCategory
@@ -312,7 +312,7 @@ theorem etaleModuleDerivedInverseImagePlusCompIso_id_comp_hom_app
       exact etaleModuleInverseImageCompIso_id_comp_inv_app Λ d (K₀.X n)
     exact id_left_derived_chain _ _ _ _ _ _ _ _ _ F5 vι nι
       (congrArg (fun t => DerivedCategory.Plus.Qh.map t ≫
-        (etaleModuleInverseImage.{u, 0} Λ d).mapDerivedCategoryPlusFactorsh.inv.app K) ht)
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ d)).inv.app K) ht)
   exact NatTrans.congr_app key N
 
 end IdComp

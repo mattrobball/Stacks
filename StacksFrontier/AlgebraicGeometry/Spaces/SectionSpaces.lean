@@ -61,29 +61,31 @@ surjectivity of `Res_{Z/U}(W) ⟶ U` follows from surjectivity of `T → U`.
 * [Stacks Project, Tag 05YA](https://stacks.math.columbia.edu/tag/05YA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A coproduct of schemes indexed by the points of `S`, each of size at most that of `S`, is
 again an object of the big fppf site containing `S`: the index set and all the sizes are at
 most `2 ^ size S`, which is below the cutoff because the cutoff is a strong limit. -/
-private theorem contains_sigma_indexedByPoints (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (Y : S → Scheme.{u}) (hY : ∀ s, (Y s).size ≤ S.size) :
+private theorem contains_sigma_indexedByPoints (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (Y : S → AlgebraicGeometry.Scheme.{u}) (hY : ∀ s, (AlgebraicGeometry.Scheme.size (Y s)) ≤ (AlgebraicGeometry.Scheme.size S)) :
     B.Contains (∐ Y) :=
-  (schemeSize_coproduct_le Y ((2 : Cardinal.{u}) ^ S.size)
-    (S.aleph0_le_size.trans (Cardinal.cantor S.size).le) (Scheme.mk_le_two_pow_size S)
-    fun s => (hY s).trans (Cardinal.cantor S.size).le).trans_lt
+  (schemeSize_coproduct_le Y ((2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size S))
+    ((AlgebraicGeometry.Scheme.aleph0_le_size S).trans (Cardinal.cantor (AlgebraicGeometry.Scheme.size S)).le) (Scheme.mk_le_two_pow_size S)
+    fun s => (hY s).trans (Cardinal.cantor (AlgebraicGeometry.Scheme.size S)).le).trans_lt
       (B.cutoff_isStrongPrelimit hS)
 
 /-- A morphism of the big fppf site over `S` whose image under the Yoneda embedding has the
 relatively representable property attached to `Q` has `Q` itself. -/
-private theorem map_of_presheaf_yoneda (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (Q : MorphismProperty Scheme.{u}) {V Z : BigFppfOver B S hS}
+private theorem map_of_presheaf_yoneda (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) {V Z : BigFppfOver B S hS}
     {g : yoneda.obj V ⟶ yoneda.obj Z} (m : V ⟶ Z) (hm : yoneda.map m = g)
     (hg : (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf g) :
     Q ((BigFppfOver.toScheme B S hS).map m) :=
@@ -92,14 +94,14 @@ private theorem map_of_presheaf_yoneda (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 /-- Choosing an atlas `p : V → W` of an algebraic space `W` with a surjective étale morphism
 `w : W → Z` to a scheme, `p ≫ w` is `yoneda.map f` for a surjective étale `f : V ⟶ Z`. -/
-private theorem exists_atlas_comp_eq_yoneda_map (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem exists_atlas_comp_eq_yoneda_map (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {Z : BigFppfOver B S hS} (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (w : W ⟶ yoneda.obj Z) (hW : IsAlgebraicSpace B S hS W)
     (hw_surjective : Space.IsSurjective B S hS w)
     (hw_etale : Space.IsEtale B S hS w) :
     ∃ (V : BigFppfOver B S hS) (p : yoneda.obj V ⟶ W) (f : V ⟶ Z), p ≫ w = yoneda.map f ∧
-      Etale ((BigFppfOver.toScheme B S hS).map f) ∧
-        Surjective ((BigFppfOver.toScheme B S hS).map f) := by
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f) ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f) := by
   obtain ⟨V, p, hp_surjective, hp_etale⟩ := hW.exists_atlas
   have hpw_surjective : Space.IsSurjective B S hS (p ≫ w) := by
     intro z
@@ -111,8 +113,8 @@ private theorem exists_atlas_comp_eq_yoneda_map (B : BigFppfSite.{u}) (S : Schem
     change Space.pointsMap B S hS W w (Space.pointsMap B S hS (yoneda.obj V) p v) = z
     rw [hv, hx]
   have hf : yoneda.map (yoneda.preimage (p ≫ w)) = p ≫ w := yoneda.map_preimage (p ≫ w)
-  exact ⟨V, p, _, hf.symm, map_of_presheaf_yoneda B S hS @Etale _ hf (hw_etale V p hp_etale),
-    map_of_presheaf_yoneda B S hS @Surjective _ hf
+  exact ⟨V, p, _, hf.symm, map_of_presheaf_yoneda B S hS @AlgebraicGeometry.Etale _ hf (hw_etale V p hp_etale),
+    map_of_presheaf_yoneda B S hS @AlgebraicGeometry.Surjective _ hf
       ((Space.presheafSurjective_iff_isSurjective_yoneda B S hS (yoneda.obj Z)
         (isAlgebraicSpace_yoneda B S hS Z) V (p ≫ w)).mpr hpw_surjective)⟩
 
@@ -128,18 +130,18 @@ private theorem exists_over_comp_eq {C : Type*} [Category C] {A : C} {X V Z : Ov
 base.** For `π : Z ⟶ U` finite and `f : X ⟶ Z` surjective étale, property (B) for `π`,
 [Stacks, Tag 04DQ], applied to the one-member étale covering `{f}` of `Z = Z ×_U U`, produces
 an étale covering of `U` over each member of which `Z` acquires a morphism to `X` over `Z`. -/
-private theorem exists_etale_cover_sections_of_isFinite {X Z U : Scheme.{u}} (π : Z ⟶ U)
-    [IsFinite π] (f : X ⟶ Z) [Etale f] [Surjective f] :
-    ∃ 𝒱 : U.Cover.{u} Scheme.etalePrecoverage, ∀ j,
+private theorem exists_etale_cover_sections_of_isFinite {X Z U : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ U)
+    [AlgebraicGeometry.IsFinite π] (f : X ⟶ Z) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.Surjective f] :
+    ∃ 𝒱 : U.Cover.{u} AlgebraicGeometry.Scheme.etalePrecoverage, ∀ j,
       ∃ s : pullback π (𝒱.f j ≫ 𝟙 U) ⟶ X, s ≫ f = pullback.fst π (𝒱.f j ≫ 𝟙 U) := by
   classical
   let P := pullback π (𝟙 U)
   let eZ : Z ≅ P := (asIso (pullback.fst π (𝟙 U))).symm
   let fP : X ⟶ P := f ≫ eZ.hom
-  have hfP_etale : Etale fP := by
+  have hfP_etale : AlgebraicGeometry.Etale fP := by
     dsimp [fP]
     infer_instance
-  have hfP_surj : Surjective fP := by
+  have hfP_surj : AlgebraicGeometry.Surjective fP := by
     constructor
     intro y
     obtain ⟨x, hx⟩ := f.surjective (eZ.inv y)
@@ -147,15 +149,15 @@ private theorem exists_etale_cover_sections_of_isFinite {X Z U : Scheme.{u}} (π
     change eZ.hom (f x) = y
     rw [hx]
     simp
-  let 𝒰 : P.Cover.{u} Scheme.etalePrecoverage :=
+  let 𝒰 : P.Cover.{u} AlgebraicGeometry.Scheme.etalePrecoverage :=
     { I₀ := PUnit.{u + 1}
       X := fun _ => X
       f := fun _ => fP
       mem₀ := by
         change Presieve.ofArrows (fun _ : PUnit.{u + 1} => X) (fun _ => fP) ∈
-          Scheme.etalePrecoverage P
+          AlgebraicGeometry.Scheme.etalePrecoverage P
         rw [Presieve.ofArrows_pUnit]
-        exact (Scheme.singleton_mem_precoverage_iff (P := @Etale) fP).2
+        exact (AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff (P := @AlgebraicGeometry.Etale) fP).2
           ⟨hfP_surj.surj, hfP_etale⟩ }
   obtain ⟨𝒱, h𝒱⟩ := Stacks.EtaleCohomology.hasPropertyB_of_isFinite π (𝟙 U) 𝒰
   refine ⟨𝒱, fun j => ?_⟩
@@ -177,19 +179,19 @@ private theorem exists_etale_cover_sections_of_isFinite {X Z U : Scheme.{u}} (π
 the covering of `AlgebraicGeometry.exists_etale_cover_sections_of_isFinite` are shrunk to an
 affine open around a chosen preimage of each point of `U`; being affine and locally of finite
 type over `U`, such an open has size at most that of `U`. -/
-private theorem exists_pointwise_affine_etale_sections {X Z U : Scheme.{u}} (π : Z ⟶ U)
-    [IsFinite π] (f : X ⟶ Z) [Etale f] [Surjective f] :
-    ∃ (Y : U → Scheme.{u}) (g : ∀ x, Y x ⟶ U) (s : ∀ x, pullback π (g x) ⟶ X),
-      (∀ x, Etale (g x)) ∧ (∀ x, (Y x).size ≤ U.size) ∧ (∀ x, ∃ y : Y x, g x y = x) ∧
+private theorem exists_pointwise_affine_etale_sections {X Z U : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ U)
+    [AlgebraicGeometry.IsFinite π] (f : X ⟶ Z) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.Surjective f] :
+    ∃ (Y : U → AlgebraicGeometry.Scheme.{u}) (g : ∀ x, Y x ⟶ U) (s : ∀ x, pullback π (g x) ⟶ X),
+      (∀ x, AlgebraicGeometry.Etale (g x)) ∧ (∀ x, (AlgebraicGeometry.Scheme.size (Y x)) ≤ (AlgebraicGeometry.Scheme.size U)) ∧ (∀ x, ∃ y : Y x, g x y = x) ∧
         (∀ x, s x ≫ f = pullback.fst π (g x)) := by
   classical
   obtain ⟨𝒱, hsections⟩ := exists_etale_cover_sections_of_isFinite π f
-  let : Scheme.JointlySurjective Scheme.etalePrecoverage := by
+  let : AlgebraicGeometry.Scheme.JointlySurjective AlgebraicGeometry.Scheme.etalePrecoverage := by
     refine ⟨fun {X} R hR x => ?_⟩
-    change R ∈ Scheme.precoverage @Etale X at hR
+    change R ∈ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Etale X at hR
     obtain ⟨hJ, -⟩ := hR
-    change R ∈ Scheme.jointlySurjectivePrecoverage X at hJ
-    rw [Scheme.jointlySurjectivePrecoverage,
+    change R ∈ AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage X at hJ
+    rw [AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage,
       Presieve.mem_comap_jointlySurjectivePrecoverage_iff] at hJ
     exact hJ x
   choose i y hy using 𝒱.exists_eq
@@ -199,17 +201,17 @@ private theorem exists_pointwise_affine_etale_sections {X Z U : Scheme.{u}} (π 
       (𝒱.X (i x)).isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (y x)) isOpen_univ
     exact ⟨⟨A, hA⟩, hyA⟩
   choose A hA_mem using hA
-  let Y : U → Scheme.{u} := fun x => (A x : (𝒱.X (i x)).Opens).toScheme
+  let Y : U → AlgebraicGeometry.Scheme.{u} := fun x => (A x : (𝒱.X (i x)).Opens).toScheme
   let a : ∀ x, Y x ⟶ 𝒱.X (i x) := fun x => (A x : (𝒱.X (i x)).Opens).ι
   let g : ∀ x, Y x ⟶ U := fun x => a x ≫ 𝒱.f (i x)
-  have hEtale : ∀ x, Etale (g x) := by
+  have hEtale : ∀ x, AlgebraicGeometry.Etale (g x) := by
     intro x
-    have : Etale (𝒱.f (i x)) := 𝒱.map_prop (i x)
-    exact Etale.etale_comp _ _
-  have hsize : ∀ x, (Y x).size ≤ U.size := by
+    have : AlgebraicGeometry.Etale (𝒱.f (i x)) := 𝒱.map_prop (i x)
+    exact AlgebraicGeometry.Etale.etale_comp _ _
+  have hsize : ∀ x, (AlgebraicGeometry.Scheme.size (Y x)) ≤ (AlgebraicGeometry.Scheme.size U) := by
     intro x
-    have : IsAffine (Y x) := (A x).property
-    have : Etale (g x) := hEtale x
+    have : AlgebraicGeometry.IsAffine (Y x) := (A x).property
+    have : AlgebraicGeometry.Etale (g x) := hEtale x
     exact Scheme.size_le_of_locallyOfFiniteType (g x)
   let q : ∀ x, pullback π (g x) ⟶ pullback π (𝒱.f (i x) ≫ 𝟙 U) := fun x =>
     pullback.map π (g x) π (𝒱.f (i x) ≫ 𝟙 U) (𝟙 Z) (a x) (𝟙 U) (by simp) (by simp [g])
@@ -224,8 +226,8 @@ private theorem exists_pointwise_affine_etale_sections {X Z U : Scheme.{u}} (π 
 change of `π` along `Sigma.desc g` is the coproduct of its base changes along the `g i`, the
 comparison morphism being an open immersion onto each piece and bijective, so the local
 sections assemble. -/
-private theorem exists_section_over_sigmaDesc {X Z U : Scheme.{u}} (π : Z ⟶ U) (f : X ⟶ Z)
-    (Y : U → Scheme.{u}) (g : ∀ x, Y x ⟶ U) (s : ∀ x, pullback π (g x) ⟶ X)
+private theorem exists_section_over_sigmaDesc {X Z U : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ U) (f : X ⟶ Z)
+    (Y : U → AlgebraicGeometry.Scheme.{u}) (g : ∀ x, Y x ⟶ U) (s : ∀ x, pullback π (g x) ⟶ X)
     (hs : ∀ x, s x ≫ f = pullback.fst π (g x)) :
     ∃ t : pullback π (Sigma.desc g) ⟶ X, t ≫ f = pullback.fst π (Sigma.desc g) := by
   classical
@@ -237,16 +239,16 @@ private theorem exists_section_over_sigmaDesc {X Z U : Scheme.{u}} (π : Z ⟶ U
   have hqrange (i : U) :
       Set.range (q i) = pullback.snd π τ ⁻¹' Set.range (Sigma.ι Y i) := by
     dsimp [q]
-    rw [Scheme.Pullback.range_map]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_map]
     simp
-  have hd_surj : Surjective d := by
-    apply Surjective.sigmaDesc_of_union_range_eq_univ
+  have hd_surj : AlgebraicGeometry.Surjective d := by
+    apply AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ
     refine Set.eq_univ_of_forall fun z => ?_
-    obtain ⟨⟨i, v⟩, ha⟩ := (sigmaMk Y).surjective (pullback.snd π τ z)
+    obtain ⟨⟨i, v⟩, ha⟩ := (AlgebraicGeometry.sigmaMk Y).surjective (pullback.snd π τ z)
     refine Set.mem_iUnion.mpr ⟨i, ?_⟩
     rw [hqrange i]
     exact ⟨v, by simpa using ha⟩
-  have hq_open (i : U) : IsOpenImmersion (q i) := by
+  have hq_open (i : U) : AlgebraicGeometry.IsOpenImmersion (q i) := by
     dsimp [q]
     infer_instance
   have hdisj {i j : U} (hij : i ≠ j) : Disjoint (Set.range (q i)) (Set.range (q j)) := by
@@ -255,34 +257,34 @@ private theorem exists_section_over_sigmaDesc {X Z U : Scheme.{u}} (π : Z ⟶ U
     rw [hqrange j] at hz₂
     obtain ⟨y₁, hy₁⟩ := hz₁
     obtain ⟨y₂, hy₂⟩ := hz₂
-    have hσ : (sigmaMk Y) ⟨i, y₁⟩ = (sigmaMk Y) ⟨j, y₂⟩ := by
-      rw [sigmaMk_mk, sigmaMk_mk]
+    have hσ : (AlgebraicGeometry.sigmaMk Y) ⟨i, y₁⟩ = (AlgebraicGeometry.sigmaMk Y) ⟨j, y₂⟩ := by
+      rw [AlgebraicGeometry.sigmaMk_mk, AlgebraicGeometry.sigmaMk_mk]
       exact hy₁.trans hy₂.symm
-    exact hij (congrArg Sigma.fst ((sigmaMk Y).injective hσ))
+    exact hij (congrArg Sigma.fst ((AlgebraicGeometry.sigmaMk Y).injective hσ))
   have hd_injective : Function.Injective d := by
     intro x₁ x₂ hx
-    obtain ⟨⟨i, xa⟩, ha⟩ := (sigmaMk fun i : U => pullback π (g i)).surjective x₁
-    obtain ⟨⟨j, yb⟩, hb⟩ := (sigmaMk fun i : U => pullback π (g i)).surjective x₂
+    obtain ⟨⟨i, xa⟩, ha⟩ := (AlgebraicGeometry.sigmaMk fun i : U => pullback π (g i)).surjective x₁
+    obtain ⟨⟨j, yb⟩, hb⟩ := (AlgebraicGeometry.sigmaMk fun i : U => pullback π (g i)).surjective x₂
     have hxa : Sigma.ι (fun i : U => pullback π (g i)) i xa = x₁ := by simpa using ha
     have hyb : Sigma.ι (fun i : U => pullback π (g i)) j yb = x₂ := by simpa using hb
     have hqeq : q i xa = q j yb := by
-      rw [← hdι i, ← hdι j, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hxa, hyb, hx]
+      rw [← hdι i, ← hdι j, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hxa, hyb, hx]
     have hidx : i = j := by
       by_contra hij
       exact Set.disjoint_left.mp (hdisj hij) ⟨xa, rfl⟩ ⟨yb, hqeq.symm⟩
     subst hidx
     rw [← hxa, ← hyb, (q i).injective hqeq]
-  have hd_open : IsOpenImmersion d := by
-    refine IsOpenImmersion.of_forall_source_exists d hd_injective fun z => ?_
-    obtain ⟨⟨i, v⟩, ha⟩ := (sigmaMk fun i : U => pullback π (g i)).surjective z
+  have hd_open : AlgebraicGeometry.IsOpenImmersion d := by
+    refine AlgebraicGeometry.IsOpenImmersion.of_forall_source_exists d hd_injective fun z => ?_
+    obtain ⟨⟨i, v⟩, ha⟩ := (AlgebraicGeometry.sigmaMk fun i : U => pullback π (g i)).surjective z
     refine ⟨pullback π (g i), Sigma.ι (fun i : U => pullback π (g i)) i, inferInstance,
       ⟨v, by simpa using ha⟩, ?_⟩
-    change IsOpenImmersion (Sigma.ι (fun i : U => pullback π (g i)) i ≫ Sigma.desc q)
+    change AlgebraicGeometry.IsOpenImmersion (Sigma.ι (fun i : U => pullback π (g i)) i ≫ Sigma.desc q)
     rw [hdι]
     exact hq_open i
-  have : IsOpenImmersion d := hd_open
-  have : Surjective d := hd_surj
-  have : IsIso d := isIso_of_isOpenImmersion_of_opensRange_eq_top d
+  have : AlgebraicGeometry.IsOpenImmersion d := hd_open
+  have : AlgebraicGeometry.Surjective d := hd_surj
+  have : IsIso d := AlgebraicGeometry.isIso_of_isOpenImmersion_of_opensRange_eq_top d
     (by ext z; exact ⟨fun _ => trivial, fun _ => (d.surjective z).imp fun _ h => h⟩)
   let e : (∐ fun i : U => pullback π (g i)) ≅ pullback π τ := asIso d
   have hqfst (i : U) : q i ≫ pullback.fst π τ = pullback.fst π (g i) := by
@@ -307,50 +309,50 @@ the size condition: `T` is the coproduct, over the points of `U`, of the affine 
 neighbourhoods of `AlgebraicGeometry.exists_pointwise_affine_etale_sections`, and it lies in `B`
 because the cutoff is a strong limit. -/
 theorem exists_contains_surjective_etale_section_of_isFinite (B : BigFppfSite.{u})
-    (U : Scheme.{u}) (hU : B.Contains U) {X Z : Scheme.{u}} (π : Z ⟶ U) [IsFinite π]
-    (f : X ⟶ Z) [Etale f] [Surjective f] :
-    ∃ (T : Scheme.{u}) (_ : B.Contains T) (τ : T ⟶ U), Surjective τ ∧ Etale τ ∧
+    (U : AlgebraicGeometry.Scheme.{u}) (hU : B.Contains U) {X Z : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ U) [AlgebraicGeometry.IsFinite π]
+    (f : X ⟶ Z) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.Surjective f] :
+    ∃ (T : AlgebraicGeometry.Scheme.{u}) (_ : B.Contains T) (τ : T ⟶ U), AlgebraicGeometry.Surjective τ ∧ AlgebraicGeometry.Etale τ ∧
       ∃ t : pullback π τ ⟶ X, t ≫ f = pullback.fst π τ := by
   classical
   obtain ⟨Y, g, s, hg_etale, hg_size, hg_points, hs⟩ :=
     exists_pointwise_affine_etale_sections π f
   obtain ⟨t, ht⟩ := exists_section_over_sigmaDesc π f Y g s hs
   refine ⟨∐ Y, contains_sigma_indexedByPoints B U hU Y hg_size, Sigma.desc g, ?_, ?_, t, ht⟩
-  · refine ⟨fun x => ⟨sigmaMk Y ⟨x, Classical.choose (hg_points x)⟩, ?_⟩⟩
-    rw [sigmaMk_mk, ← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
+  · refine ⟨fun x => ⟨AlgebraicGeometry.sigmaMk Y ⟨x, Classical.choose (hg_points x)⟩, ?_⟩⟩
+    rw [AlgebraicGeometry.sigmaMk_mk, ← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
     exact Classical.choose_spec (hg_points x)
-  · let : ∀ i, Etale (g i) := hg_etale
-    let : IsZariskiLocalAtSource @Etale :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
-    exact IsZariskiLocalAtSource.sigmaDesc (P := @Etale) fun _ => inferInstance
+  · let : ∀ i, AlgebraicGeometry.Etale (g i) := hg_etale
+    let : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.Etale) fun _ => inferInstance
 
 /-- **Stacks 05XQ.** Let `Z → U` be a finite morphism of schemes, let `W` be an algebraic space
 over `U` and let `w : W → Z` be surjective and étale. Then there is a surjective étale morphism
 `T → U` together with a section of `W_T → Z_T`. -/
 @[stacks 05XQ]
-theorem Space.exists_surjective_etale_sectionsOver (B : BigFppfSite.{u}) (U : Scheme.{u})
-    (hU : B.Contains U) (Z : BigFppfOver B U hU) [IsFinite (B.inclusion.map Z.hom)]
+theorem Space.exists_surjective_etale_sectionsOver (B : BigFppfSite.{u}) (U : AlgebraicGeometry.Scheme.{u})
+    (hU : B.Contains U) (Z : BigFppfOver B U hU) [AlgebraicGeometry.IsFinite (B.inclusion.map Z.hom)]
     (W : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u) (w : W ⟶ yoneda.obj Z)
     (hW : IsAlgebraicSpace B U hU W) (hw_surjective : Space.IsSurjective B U hU w)
     (hw_etale : Space.IsEtale B U hU w) :
-    ∃ T : BigFppfOver B U hU, Surjective (B.inclusion.map T.hom) ∧
-      Etale (B.inclusion.map T.hom) ∧ Nonempty (Space.SectionsOver B U hU Z T W w) := by
+    ∃ T : BigFppfOver B U hU, AlgebraicGeometry.Surjective (B.inclusion.map T.hom) ∧
+      AlgebraicGeometry.Etale (B.inclusion.map T.hom) ∧ Nonempty (Space.SectionsOver B U hU Z T W w) := by
   classical
   obtain ⟨V, p, f, hf, hf_etale, hf_surjective⟩ :=
     exists_atlas_comp_eq_yoneda_map B U hU W w hW hw_surjective hw_etale
   let π : B.inclusion.obj Z.left ⟶ B.inclusion.obj (B.obj hU) := B.inclusion.map Z.hom
   let fₛ : B.inclusion.obj V.left ⟶ B.inclusion.obj Z.left := B.inclusion.map f.left
-  let : IsFinite π := ‹IsFinite (B.inclusion.map Z.hom)›
-  let : Etale fₛ := hf_etale
-  let : Surjective fₛ := hf_surjective
+  let : AlgebraicGeometry.IsFinite π := ‹AlgebraicGeometry.IsFinite (B.inclusion.map Z.hom)›
+  let : AlgebraicGeometry.Etale fₛ := hf_etale
+  let : AlgebraicGeometry.Surjective fₛ := hf_surjective
   obtain ⟨T₀, hT, τ, hτ₀_surjective, hτ₀_etale, t, ht⟩ :=
     exists_contains_surjective_etale_section_of_isFinite B
       (B.inclusion.obj (B.obj hU)) hU π fₛ
   let τB : B.inclusion.obj (B.obj hT) ⟶ B.inclusion.obj (B.obj hU) := τ
   let T : BigFppfOver B U hU := Over.mk (B.inclusion.preimage τB)
   have hτB : B.inclusion.map T.hom = τ := B.inclusion.map_preimage τB
-  have hτ_surjective : Surjective (B.inclusion.map T.hom) := by rwa [hτB]
-  have hτ_etale : Etale (B.inclusion.map T.hom) := by rwa [hτB]
+  have hτ_surjective : AlgebraicGeometry.Surjective (B.inclusion.map T.hom) := by rwa [hτB]
+  have hτ_etale : AlgebraicGeometry.Etale (B.inclusion.map T.hom) := by rwa [hτB]
   let : HasBinaryProducts (BigFppfOver B U hU) :=
     Over.ConstructProducts.over_binaryProduct_of_pullback
   let τ' : B.inclusion.obj T.left ⟶ B.inclusion.obj (B.obj hU) := B.inclusion.map T.hom
@@ -398,14 +400,14 @@ The scheme-level content is that of
 scheme of the site; here the base change `Z_T` is the fibre product over `U` inside the site
 over `S` rather than a product in the site over `U`. -/
 theorem Space.exists_surjective_etale_section_of_isFinite (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {U Z : BigFppfOver B S hS} (ζ : Z ⟶ U)
-    [IsFinite ((BigFppfOver.toScheme B S hS).map ζ)]
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U Z : BigFppfOver B S hS} (ζ : Z ⟶ U)
+    [AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map ζ)]
     (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (w : W ⟶ yoneda.obj Z)
     (hW : IsAlgebraicSpace B S hS W) (hw_surjective : Space.IsSurjective B S hS w)
     (hw_etale : Space.IsEtale B S hS w) :
     ∃ (T : BigFppfOver B S hS) (τ : T ⟶ U),
-      Surjective ((BigFppfOver.toScheme B S hS).map τ) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map τ) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map τ) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map τ) ∧
         ∃ σ : yoneda.obj (pullback τ ζ) ⟶ W, σ ≫ w = yoneda.map (pullback.snd τ ζ) := by
   classical
   obtain ⟨V, p, f, hf, hf_etale, hf_surjective⟩ :=
@@ -414,9 +416,9 @@ theorem Space.exists_surjective_etale_section_of_isFinite (B : BigFppfSite.{u})
     (BigFppfOver.toScheme B S hS).map ζ
   let fₛ : (BigFppfOver.toScheme B S hS).obj V ⟶ (BigFppfOver.toScheme B S hS).obj Z :=
     (BigFppfOver.toScheme B S hS).map f
-  let : IsFinite π := ‹IsFinite ((BigFppfOver.toScheme B S hS).map ζ)›
-  let : Etale fₛ := hf_etale
-  let : Surjective fₛ := hf_surjective
+  let : AlgebraicGeometry.IsFinite π := ‹AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map ζ)›
+  let : AlgebraicGeometry.Etale fₛ := hf_etale
+  let : AlgebraicGeometry.Surjective fₛ := hf_surjective
   obtain ⟨T₀, hT₀, τ₀, hτ₀_surjective, hτ₀_etale, t, ht⟩ :=
     exists_contains_surjective_etale_section_of_isFinite B
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property π fₛ
@@ -425,8 +427,8 @@ theorem Space.exists_surjective_etale_section_of_isFinite (B : BigFppfSite.{u})
   let τ : T ⟶ U := Over.homMk αT rfl
   have hτ : (BigFppfOver.toScheme B S hS).map τ = τ₀ :=
     B.inclusion.map_preimage (X := B.obj hT₀) (Y := U.left) τ₀
-  have hτ_surjective : Surjective ((BigFppfOver.toScheme B S hS).map τ) := by rwa [hτ]
-  have hτ_etale : Etale ((BigFppfOver.toScheme B S hS).map τ) := by rwa [hτ]
+  have hτ_surjective : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map τ) := by rwa [hτ]
+  have hτ_etale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map τ) := by rwa [hτ]
   let t' : pullback π ((BigFppfOver.toScheme B S hS).map τ) ⟶
       (BigFppfOver.toScheme B S hS).obj V := (pullback.congrHom rfl hτ).hom ≫ t
   have ht' : t' ≫ fₛ = pullback.fst π ((BigFppfOver.toScheme B S hS).map τ) := by
@@ -466,8 +468,8 @@ A point of `U` is hit by a point of `Res_{Z/U}(W)` because the base change `τ :
 `h_T ⟶ U` factors through `Res_{Z/U}(W)`, and `τ` is surjective on points. -/
 @[stacks 05XQ "surjectivity of `Res_{Z/U}(W) ⟶ U` for `Z ⟶ U` finite"]
 theorem Space.isSurjective_restrictionOfScalars_projection (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {U Z : BigFppfOver B S hS} (ζ : Z ⟶ U)
-    [IsFinite ((BigFppfOver.toScheme B S hS).map ζ)] (W : AlgebraicSpaces B S hS)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U Z : BigFppfOver B S hS} (ζ : Z ⟶ U)
+    [AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map ζ)] (W : AlgebraicSpaces B S hS)
     (w : W ⟶ (schemeSpace Z : AlgebraicSpaces B S hS))
     (hw_surjective : Space.IsSurjective B S hS w.hom)
     (hw_etale : Space.IsEtale B S hS w.hom) :
@@ -512,14 +514,14 @@ section: a morphism `Z ×_T T' ⟶ V` lifting the projection to `Z`.
 This is the scheme-theoretic content of Stacks 05XQ, with the base `U` of
 `AlgebraicGeometry.Space.exists_surjective_etale_sectionsOver` replaced by an arbitrary object
 `T` of the site. -/
-theorem Space.exists_surjective_etale_lift_of_isFinite (B : BigFppfSite.{u}) (U : Scheme.{u})
+theorem Space.exists_surjective_etale_lift_of_isFinite (B : BigFppfSite.{u}) (U : AlgebraicGeometry.Scheme.{u})
     (hU : B.Contains U) {T Z V : BigFppfOver B U hU} (π : Z ⟶ T)
-    [IsFinite ((BigFppfOver.toScheme B U hU).map π)] (f : V ⟶ Z)
-    [Surjective ((BigFppfOver.toScheme B U hU).map f)]
-    [Etale ((BigFppfOver.toScheme B U hU).map f)] :
+    [AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B U hU).map π)] (f : V ⟶ Z)
+    [AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B U hU).map f)]
+    [AlgebraicGeometry.Etale ((BigFppfOver.toScheme B U hU).map f)] :
     ∃ (T' : BigFppfOver B U hU) (g : T' ⟶ T) (t : pullback π g ⟶ V),
-      Surjective ((BigFppfOver.toScheme B U hU).map g) ∧
-        Etale ((BigFppfOver.toScheme B U hU).map g) ∧ t ≫ f = pullback.fst π g := by
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B U hU).map g) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B U hU).map g) ∧ t ≫ f = pullback.fst π g := by
   classical
   let G := BigFppfOver.toScheme B U hU
   obtain ⟨T₀, hT₀, τ, hτ_surj, hτ_et, t, ht⟩ :=
@@ -529,8 +531,8 @@ theorem Space.exists_surjective_etale_lift_of_isFinite (B : BigFppfSite.{u}) (U 
   let T' : BigFppfOver B U hU := Over.mk (B.inclusion.preimage τB ≫ T.hom)
   let gC : T' ⟶ T := Over.homMk (B.inclusion.preimage τB)
   have hgC : G.map gC = τ := B.inclusion.map_preimage τB
-  have hg_surj : Surjective (G.map gC) := by rwa [hgC]
-  have hg_et : Etale (G.map gC) := by rwa [hgC]
+  have hg_surj : AlgebraicGeometry.Surjective (G.map gC) := by rwa [hgC]
+  have hg_et : AlgebraicGeometry.Etale (G.map gC) := by rwa [hgC]
   -- the underlying scheme of the fibre product in the site is the fibre product of schemes
   let e : G.obj (pullback π gC) ≅ pullback (G.map π) τ :=
     PreservesPullback.iso G π gC ≪≫ pullback.congrHom rfl hgC
@@ -548,3 +550,4 @@ theorem Space.exists_surjective_etale_lift_of_isFinite (B : BigFppfSite.{u}) (U 
 end AlgebraicGeometry
 
 end
+end Stacks

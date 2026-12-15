@@ -36,13 +36,15 @@ two equivalences side by side.
 * [Stacks Project, Tag 0B7M](https://stacks.math.columbia.edu/tag/0B7M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Flatness is stable under composition with a localization away from an element on the
 source. -/
@@ -119,15 +121,15 @@ open `U`, in the shape in which the map induced by `j` is the restriction to the
 of the inverse image of `U` under the other leg.  This is
 [Stacks Project, Tag 0E25] with the two legs of the cospan interchanged. -/
 private lemma isPullback_appLE_of_isPushout
-    {X Y Z P : Scheme.{u}} {i : Z ⟶ X} {j : Z ⟶ Y}
-    {a : X ⟶ P} {b : Y ⟶ P} [IsIntegralHom i] [IsClosedImmersion j]
-    [IsAffineHom b] (H : IsPushout i j a b) (U : P.Opens) :
+    {X Y Z P : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ X} {j : Z ⟶ Y}
+    {a : X ⟶ P} {b : Y ⟶ P} [AlgebraicGeometry.IsIntegralHom i] [AlgebraicGeometry.IsClosedImmersion j]
+    [AlgebraicGeometry.IsAffineHom b] (H : IsPushout i j a b) (U : P.Opens) :
     IsPullback (a.app U) (b.app U) (i.app (a ⁻¹ᵁ U))
       (j.appLE (b ⁻¹ᵁ U) (i ⁻¹ᵁ (a ⁻¹ᵁ U)) (by
-        rw [← Scheme.Hom.comp_preimage, H.w, Scheme.Hom.comp_preimage])) := by
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, H.w, AlgebraicGeometry.Scheme.Hom.comp_preimage])) := by
   have h := structureSheaf_isPullback_of_isPushout_of_isAffineHom H.flip U
   convert h using 1
-  simp only [Scheme.Hom.appLE]
+  simp only [AlgebraicGeometry.Scheme.Hom.appLE]
   congr 1
   have he : j ⁻¹ᵁ (b ⁻¹ᵁ U) = i ⁻¹ᵁ (a ⁻¹ᵁ U) :=
     congrArg (fun f : Z ⟶ P => f ⁻¹ᵁ U) H.w.symm
@@ -138,17 +140,17 @@ private lemma isPullback_appLE_of_isPushout
 pieces, the map on sections over an affine open is flat, resp. flat and of finite presentation,
 exactly when the corresponding maps induced by `f` and `g` are. -/
 private lemma flat_and_finitePresentation_appLE_iff
-    {X Y Z P X' Y' Z' P' : Scheme.{u}}
+    {X Y Z P X' Y' Z' P' : AlgebraicGeometry.Scheme.{u}}
     {i : Z ⟶ X} {j : Z ⟶ Y} {a : X ⟶ P} {b : Y ⟶ P}
     {i' : Z' ⟶ X'} {j' : Z' ⟶ Y'} {a' : X' ⟶ P'} {b' : Y' ⟶ P'}
-    [IsIntegralHom i] [IsClosedImmersion j]
-    [IsIntegralHom i'] [IsClosedImmersion j']
-    [IsAffineHom a] [IsAffineHom b] [IsAffineHom a'] [IsAffineHom b']
+    [AlgebraicGeometry.IsIntegralHom i] [AlgebraicGeometry.IsClosedImmersion j]
+    [AlgebraicGeometry.IsIntegralHom i'] [AlgebraicGeometry.IsClosedImmersion j']
+    [AlgebraicGeometry.IsAffineHom a] [AlgebraicGeometry.IsAffineHom b] [AlgebraicGeometry.IsAffineHom a'] [AlgebraicGeometry.IsAffineHom b']
     (h : P' ⟶ P) (f : X' ⟶ X) (g : Y' ⟶ Y) (k : Z' ⟶ Z)
     (H : IsPushout i j a b) (H' : IsPushout i' j' a' b')
     (Hf : IsPullback i' k f i) (Hg : IsPullback j' k g j)
     (ha : a' ≫ h = f ≫ a) (hb : b' ≫ h = g ≫ b)
-    (U : P.Opens) (V : P'.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+    (U : P.Opens) (V : P'.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
     (e : V ≤ h ⁻¹ᵁ U) :
     ((h.appLE U V e).hom.Flat ↔
         (f.appLE (a ⁻¹ᵁ U) (a' ⁻¹ᵁ V) (preimage_le_preimage_of_comm ha e)).hom.Flat ∧
@@ -175,30 +177,30 @@ private lemma flat_and_finitePresentation_appLE_iff
   have sqf : IsPushout (f.appLE UX VX ef) (i.appLE UX UZ le_rfl)
       (i'.appLE VX VZ le_rfl) (k.appLE UZ VZ ek) := by
     have hv : VZ = i' ⁻¹ᵁ VX ⊓ k ⁻¹ᵁ UZ := (inf_eq_left.mpr ek).symm
-    exact (isIso_pushoutSection_iff Hf le_rfl ef hv).mp
-      (isIso_pushoutSection_of_isAffineOpen Hf (hUST := le_rfl) (hUSX := ef)
+    exact (AlgebraicGeometry.isIso_pushoutSection_iff Hf le_rfl ef hv).mp
+      (AlgebraicGeometry.isIso_pushoutSection_of_isAffineOpen Hf (hUST := le_rfl) (hUSX := ef)
         hv (hU.preimage a) ((hU.preimage a).preimage i) (hV.preimage a'))
   have sqg : IsPushout (g.appLE UY VY eg) (j.appLE UY UZ hUZ.le)
       (j'.appLE VY VZ hVZ.le) (k.appLE UZ VZ ek) := by
     have hv : VZ = j' ⁻¹ᵁ VY ⊓ k ⁻¹ᵁ UZ := by rw [← hVZ, inf_eq_left.mpr ek]
-    exact (isIso_pushoutSection_iff Hg hUZ.le eg hv).mp
-      (isIso_pushoutSection_of_isAffineOpen Hg (hUST := hUZ.le) (hUSX := eg)
+    exact (AlgebraicGeometry.isIso_pushoutSection_iff Hg hUZ.le eg hv).mp
+      (AlgebraicGeometry.isIso_pushoutSection_of_isAffineOpen Hg (hUST := hUZ.le) (hUSX := eg)
         hv (hU.preimage b) ((hU.preimage a).preimage i) (hV.preimage b'))
   have hj : Function.Surjective (j.appLE UY UZ hUZ.le) := by
     have hs : ∀ (W : Z.Opens) (hW : W = j ⁻¹ᵁ UY),
         Function.Surjective (j.appLE UY W hW.le) := by
       intro W hW
       subst W
-      simpa only [Scheme.Hom.appLE_eq_app] using j.app_surjective UY (hU.preimage b)
+      simpa only [AlgebraicGeometry.Scheme.Hom.appLE_eq_app] using j.app_surjective UY (hU.preimage b)
     exact hs UZ hUZ
   refine flat_and_finitePresentation_iff_of_isPullback (h.appLE U V e)
     (f.appLE UX VX ef) (g.appLE UY VY eg) (k.appLE UZ VZ ek)
     (isPullback_appLE_of_isPushout H U) (isPullback_appLE_of_isPushout H' V)
-    (by simpa only [UZ, VZ, UX, VX, Scheme.Hom.appLE_eq_app] using sqf) sqg hj ?_ ?_
+    (by simpa only [UZ, VZ, UX, VX, AlgebraicGeometry.Scheme.Hom.appLE_eq_app] using sqf) sqg hj ?_ ?_
   · dsimp only [UX, VX]
-    simp only [Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE, ha]
+    simp only [AlgebraicGeometry.Scheme.Hom.app_eq_appLE, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE, ha]
   · dsimp only [UY, VY]
-    simp only [Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE, hb]
+    simp only [AlgebraicGeometry.Scheme.Hom.app_eq_appLE, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE, hb]
 
 namespace CompatiblePushoutMorphismSituation
 
@@ -208,7 +210,7 @@ variable (S : CompatiblePushoutMorphismSituation.{u})
 finite presentation, exactly when the corresponding maps induced by `f` and `g` are. -/
 private lemma flat_and_finitePresentation_induced_appLE_iff
     (U : (pushout S.i S.j).Opens) (V : S.sourcePushout.Opens)
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (e : V ≤ S.induced ⁻¹ᵁ U) :
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (e : V ≤ S.induced ⁻¹ᵁ U) :
     ((S.induced.appLE U V e).hom.Flat ↔
         (S.f.appLE (pushout.inl S.i S.j ⁻¹ᵁ U) (pushout.inl S.toX' S.toY' ⁻¹ᵁ V)
           (preimage_le_preimage_of_comm (inl_comp_induced S) e)).hom.Flat ∧
@@ -238,11 +240,11 @@ private lemma flat_and_finitePresentation_induced_appLE_iff
 
 /-- A property detected on sections holds for both `f` and `g` as soon as it holds for the maps on
 sections induced by `f` and `g` over the inverse images of affine opens of the pushouts. -/
-private lemma of_forall_appLE_induced {P : MorphismProperty Scheme.{u}}
+private lemma of_forall_appLE_induced {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop}
-    [HasRingHomProperty P Q] (hQ : RingHom.StableUnderCompositionWithLocalizationAwaySource Q)
+    [AlgebraicGeometry.HasRingHomProperty P Q] (hQ : RingHom.StableUnderCompositionWithLocalizationAwaySource Q)
     (H : ∀ (U : (pushout S.i S.j).Opens) (V : S.sourcePushout.Opens),
-      IsAffineOpen U → IsAffineOpen V → ∀ e : V ≤ S.induced ⁻¹ᵁ U,
+      AlgebraicGeometry.IsAffineOpen U → AlgebraicGeometry.IsAffineOpen V → ∀ e : V ≤ S.induced ⁻¹ᵁ U,
         Q (S.f.appLE (pushout.inl S.i S.j ⁻¹ᵁ U) (pushout.inl S.toX' S.toY' ⁻¹ᵁ V)
             (preimage_le_preimage_of_comm (inl_comp_induced S) e)).hom ∧
         Q (S.g.appLE (pushout.inr S.i S.j ⁻¹ᵁ U) (pushout.inr S.toX' S.toY' ⁻¹ᵁ V)
@@ -260,10 +262,10 @@ open CompatiblePushoutMorphismSituation in
 morphism between the two pushouts is flat if and only if both morphisms on the pieces are flat. -/
 @[stacks 0CYY "flat"]
 theorem flat_induced_iff (S : CompatiblePushoutMorphismSituation.{u}) :
-    Flat S.induced ↔ Flat S.f ∧ Flat S.g := by
+    AlgebraicGeometry.Flat S.induced ↔ AlgebraicGeometry.Flat S.f ∧ AlgebraicGeometry.Flat S.g := by
   constructor
   · intro _
-    exact of_forall_appLE_induced (P := @Flat) S flat_localizationAwaySource fun U V hU hV e =>
+    exact of_forall_appLE_induced (P := @AlgebraicGeometry.Flat) S flat_localizationAwaySource fun U V hU hV e =>
       (flat_and_finitePresentation_induced_appLE_iff S U V hU hV e).1.mp
         (S.induced.flat_appLE hU hV e)
   · rintro ⟨_, _⟩
@@ -280,24 +282,24 @@ morphisms on the pieces are flat and locally of finite presentation. -/
 @[stacks 0CYY "flat_locally_of_finite_presentation"]
 theorem flat_locallyOfFinitePresentation_induced_iff
     (S : CompatiblePushoutMorphismSituation.{u}) :
-    (Flat S.induced ∧ LocallyOfFinitePresentation S.induced) ↔
-      ((Flat S.f ∧ LocallyOfFinitePresentation S.f) ∧
-        (Flat S.g ∧ LocallyOfFinitePresentation S.g)) := by
+    (AlgebraicGeometry.Flat S.induced ∧ AlgebraicGeometry.LocallyOfFinitePresentation S.induced) ↔
+      ((AlgebraicGeometry.Flat S.f ∧ AlgebraicGeometry.LocallyOfFinitePresentation S.f) ∧
+        (AlgebraicGeometry.Flat S.g ∧ AlgebraicGeometry.LocallyOfFinitePresentation S.g)) := by
   constructor
   · rintro ⟨_, _⟩
     have key (U : (pushout S.i S.j).Opens) (V : S.sourcePushout.Opens)
-        (hU : IsAffineOpen U) (hV : IsAffineOpen V) (e : V ≤ S.induced ⁻¹ᵁ U) :=
+        (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (e : V ≤ S.induced ⁻¹ᵁ U) :=
       (flat_and_finitePresentation_induced_appLE_iff S U V hU hV e).2.mp
         ⟨S.induced.flat_appLE hU hV e, S.induced.finitePresentation_appLE hU hV e⟩
-    obtain ⟨hf, hg⟩ := of_forall_appLE_induced (P := @Flat) S flat_localizationAwaySource
+    obtain ⟨hf, hg⟩ := of_forall_appLE_induced (P := @AlgebraicGeometry.Flat) S flat_localizationAwaySource
       fun U V hU hV e => ⟨(key U V hU hV e).1.1, (key U V hU hV e).2.1⟩
-    obtain ⟨hf', hg'⟩ := of_forall_appLE_induced (P := @LocallyOfFinitePresentation) S
+    obtain ⟨hf', hg'⟩ := of_forall_appLE_induced (P := @AlgebraicGeometry.LocallyOfFinitePresentation) S
       finitePresentation_localizationAwaySource
       fun U V hU hV e => ⟨(key U V hU hV e).1.2, (key U V hU hV e).2.2⟩
     exact ⟨⟨hf, hf'⟩, hg, hg'⟩
   · rintro ⟨⟨_, _⟩, ⟨_, _⟩⟩
     have key (U : (pushout S.i S.j).Opens) (V : S.sourcePushout.Opens)
-        (hU : IsAffineOpen U) (hV : IsAffineOpen V) (e : V ≤ S.induced ⁻¹ᵁ U) :
+        (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (e : V ≤ S.induced ⁻¹ᵁ U) :
         (S.induced.appLE U V e).hom.Flat ∧
           (S.induced.appLE U V e).hom.FinitePresentation :=
       (flat_and_finitePresentation_induced_appLE_iff S U V hU hV e).2.mpr
@@ -314,3 +316,4 @@ theorem flat_locallyOfFinitePresentation_induced_iff
 end AlgebraicGeometry
 
 end
+end Stacks

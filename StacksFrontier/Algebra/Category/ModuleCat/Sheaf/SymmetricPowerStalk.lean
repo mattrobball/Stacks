@@ -111,13 +111,15 @@ either tag as covered when only this half is.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {X : TopCat.{u}} {R : X.Presheaf CommRingCat.{u}}
   (F : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u})) (x : X)
@@ -147,7 +149,7 @@ noncomputable def symAlg : X.Presheaf CommRingCat.{u} where
       (fun r => congrArg (fun φ : (R ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj U ⟶
           (R ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj U => (ConcreteCategory.hom φ) r)
         ((R ⋙ forget₂ CommRingCat.{u} RingCat.{u}).map_id U))
-      (fun m => F.map_id_apply_ungraded U m) y
+      (fun m => (map_id_apply_ungraded F U m)) y
   map_comp {U _ W} f g := by
     refine CommRingCat.hom_ext (RingHom.ext fun y => ?_)
     exact SymmetricAlgebra.mapₛₗ_eq_comp (F.restrictₛₗ f) (F.restrictₛₗ g) (F.restrictₛₗ (f ≫ g))
@@ -662,17 +664,17 @@ variable {P Q : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{
 /-- The map induced on stalks by a morphism of presheaves of modules sends the germ of a section
 to the germ of its image. -/
 theorem stalkFunctor_map_germ (φ : P ⟶ Q) (U : Opens X) (hx : x ∈ U) (m : P.obj (op U)) :
-    (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map ((toPresheaf _).map φ)
+    (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map ((_root_.PresheafOfModules.toPresheaf _).map φ)
         (TopCat.Presheaf.germ P.presheaf U x hx m) =
       TopCat.Presheaf.germ Q.presheaf U x hx (φ.app (op U) m) :=
-  TopCat.Presheaf.stalkFunctor_map_germ_apply U x hx ((toPresheaf _).map φ) m
+  TopCat.Presheaf.stalkFunctor_map_germ_apply U x hx ((_root_.PresheafOfModules.toPresheaf _).map φ) m
 
 /-- The map induced on stalks by a morphism of presheaves of modules, as a linear map over the
 stalk of the presheaf of rings. -/
 noncomputable def stalkMapL (φ : P ⟶ Q) :
     ↑(TopCat.Presheaf.stalk P.presheaf x) →ₗ[↑(R.stalk x)]
       ↑(TopCat.Presheaf.stalk Q.presheaf x) where
-  toFun m := (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map ((toPresheaf _).map φ) m
+  toFun m := (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map ((_root_.PresheafOfModules.toPresheaf _).map φ) m
   map_add' m m' := map_add _ m m'
   map_smul' r m := by
     obtain ⟨U₁, h₁, r₀, hr⟩ := R.exists_germ_eq r
@@ -704,13 +706,13 @@ theorem stalkMapL_germ (φ : P ⟶ Q) (U : Opens X) (hx : x ∈ U) (m : P.obj (o
 group stalks induces a linear equivalence of stalk modules. -/
 noncomputable def stalkLinearEquiv (φ : P ⟶ Q)
     (h : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-      ((toPresheaf _).map φ))) :
+      ((_root_.PresheafOfModules.toPresheaf _).map φ))) :
     ↑(TopCat.Presheaf.stalk P.presheaf x) ≃ₗ[↑(R.stalk x)]
       ↑(TopCat.Presheaf.stalk Q.presheaf x) :=
   letI := h
   LinearEquiv.ofBijective (stalkMapL x φ)
     (ConcreteCategory.bijective_of_isIso (C := AddCommGrpCat.{u})
-      ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map ((toPresheaf _).map φ)))
+      ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map ((_root_.PresheafOfModules.toPresheaf _).map φ)))
 
 end StalkMap
 
@@ -739,7 +741,7 @@ noncomputable def symPowStalkEquivOfStalkIso (n : ℕ)
     {Q : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u})}
     (φ : symPow n F ⟶ Q)
     (h : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-      ((toPresheaf _).map φ))) :
+      ((_root_.PresheafOfModules.toPresheaf _).map φ))) :
     ↑(TopCat.Presheaf.stalk Q.presheaf x) ≃ₗ[↑(R.stalk x)]
       SymPow.symmetricPower n ↑(R.stalk x) ↑(TopCat.Presheaf.stalk F.presheaf x) :=
   (stalkLinearEquiv x φ h).symm.trans (symPowStalkEquiv F x n)
@@ -750,7 +752,7 @@ theorem symPowStalkEquivOfStalkIso_germ_prod_ι (n : ℕ)
     {Q : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u})}
     (φ : symPow n F ⟶ Q)
     (h : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-      ((toPresheaf _).map φ)))
+      ((_root_.PresheafOfModules.toPresheaf _).map φ)))
     (U : Opens X) (hx : x ∈ U) (s : Fin n → F.obj (op U)) :
     (symPowStalkEquivOfStalkIso F x n φ h (TopCat.Presheaf.germ Q.presheaf U x hx
           (φ.app (op U) ⟨∏ i : Fin n, SymmetricAlgebra.ι
@@ -767,3 +769,4 @@ theorem symPowStalkEquivOfStalkIso_germ_prod_ι (n : ℕ)
 end PresheafOfModules
 
 end
+end Stacks

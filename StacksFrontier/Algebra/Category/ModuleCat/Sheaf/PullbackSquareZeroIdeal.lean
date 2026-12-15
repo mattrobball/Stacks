@@ -92,16 +92,16 @@ namespace CategoryTheory.Sheaf
 variable {C : Type uu} [Category.{vv} C] {J : GrothendieckTopology C}
 
 /-- Sections of a sheaf of types over a fixed object is a left exact functor. -/
-instance preservesFiniteLimits_sectionsFunctor (V : Cᵒᵖ) :
-    PreservesFiniteLimits (sectionsFunctor.{ww} J V) := by
-  delta sectionsFunctor
+instance _root_.Stacks.CategoryTheory.Sheaf.preservesFiniteLimits_sectionsFunctor (V : Cᵒᵖ) :
+    PreservesFiniteLimits (Stacks.CategoryTheory.Sheaf.sectionsFunctor.{ww} J V) := by
+  delta Stacks.CategoryTheory.Sheaf.sectionsFunctor
   exact Limits.comp_preservesFiniteLimits _ _
 
 variable {N L Q : Sheaf J (Type ww)} {ι : N ⟶ L} {ρ σ : L ⟶ Q}
 
 /-- A sectionwise injective morphism of sheaves of types stays injective after a functor to types
 which preserves finite limits. -/
-theorem injective_map_of_forall_app_injective
+theorem _root_.Stacks.CategoryTheory.Sheaf.injective_map_of_forall_app_injective
     (h : ∀ X : Cᵒᵖ, Function.Injective (ι.hom.app X))
     (P : Sheaf J (Type ww) ⥤ Type t) [PreservesFiniteLimits P] :
     Function.Injective (P.map ι) :=
@@ -116,7 +116,7 @@ variable (hinj : ∀ X : Cᵒᵖ, Function.Injective (ι.hom.app X))
     ∃ n, ι.hom.app X n = l)
 
 /-- The two morphisms of a fork agree on each section of its leg. -/
-theorem fork_condition_app (c : Fork ρ σ) (X : Cᵒᵖ) (x : c.pt.obj.obj X) :
+theorem _root_.Stacks.CategoryTheory.Sheaf.fork_condition_app (c : Fork ρ σ) (X : Cᵒᵖ) (x : c.pt.obj.obj X) :
     ρ.hom.app X (c.ι.hom.app X x) = σ.hom.app X (c.ι.hom.app X x) :=
   ConcreteCategory.congr_hom
     (congrArg (fun m : c.pt ⟶ Q => m.hom.app X) c.condition) x
@@ -124,36 +124,36 @@ theorem fork_condition_app (c : Fork ρ σ) (X : Cᵒᵖ) (x : c.pt.obj.obj X) :
 include hinj hsurj
 
 /-- The chosen factorization of a fork through `ι`. -/
-def forkLift (c : Fork ρ σ) : c.pt ⟶ N :=
-  unaryOpHom (A := c.pt) (E := N)
-    (fun X x => (hsurj X (c.ι.hom.app X x) (fork_condition_app c X x)).choose)
+def _root_.Stacks.CategoryTheory.Sheaf.forkLift (c : Fork ρ σ) : c.pt ⟶ N :=
+  Stacks.CategoryTheory.Sheaf.unaryOpHom (A := c.pt) (E := N)
+    (fun X x => (hsurj X (c.ι.hom.app X x) (Stacks.CategoryTheory.Sheaf.fork_condition_app c X x)).choose)
     (fun {X Y} g x => hinj Y (by
       rw [NatTrans.naturality_apply ι.hom g,
-        (hsurj X (c.ι.hom.app X x) (fork_condition_app c X x)).choose_spec,
+        (hsurj X (c.ι.hom.app X x) (Stacks.CategoryTheory.Sheaf.fork_condition_app c X x)).choose_spec,
         (hsurj Y (c.ι.hom.app Y (c.pt.obj.map g x))
-          (fork_condition_app c Y (c.pt.obj.map g x))).choose_spec,
+          (Stacks.CategoryTheory.Sheaf.fork_condition_app c Y (c.pt.obj.map g x))).choose_spec,
         NatTrans.naturality_apply c.ι.hom g]))
 
 /-- The factorization `forkLift` of a fork through `ι`, composed with `ι`, is the leg of the
 fork. -/
-theorem forkLift_comp (c : Fork ρ σ) : forkLift hinj hsurj c ≫ ι = c.ι :=
-  Sheaf.hom_ext_sections fun X x =>
-    (hsurj X (c.ι.hom.app X x) (fork_condition_app c X x)).choose_spec
+theorem _root_.Stacks.CategoryTheory.Sheaf.forkLift_comp (c : Fork ρ σ) : Stacks.CategoryTheory.Sheaf.forkLift hinj hsurj c ≫ ι = c.ι :=
+  Stacks.CategoryTheory.Sheaf.hom_ext_sections fun X x =>
+    (hsurj X (c.ι.hom.app X x) (Stacks.CategoryTheory.Sheaf.fork_condition_app c X x)).choose_spec
 
 /-- A sectionwise injective morphism of sheaves of types whose image on sections is the
 sectionwise equalizer of `ρ` and `σ` is an equalizer of `ρ` and `σ`. -/
-def isLimitForkOfForallApp (h : ι ≫ ρ = ι ≫ σ) : IsLimit (Fork.ofι ι h) :=
+def _root_.Stacks.CategoryTheory.Sheaf.isLimitForkOfForallApp (h : ι ≫ ρ = ι ≫ σ) : IsLimit (Fork.ofι ι h) :=
   haveI := Sheaf.mono_of_injective ι hinj
-  Fork.IsLimit.mk _ (fun c => forkLift hinj hsurj c)
-    (fun c => forkLift_comp hinj hsurj c)
+  Fork.IsLimit.mk _ (fun c => Stacks.CategoryTheory.Sheaf.forkLift hinj hsurj c)
+    (fun c => Stacks.CategoryTheory.Sheaf.forkLift_comp hinj hsurj c)
     (fun c k hk => (cancel_mono ι).1
-      ((hk : k ≫ ι = c.ι).trans (forkLift_comp hinj hsurj c).symm))
+      ((hk : k ≫ ι = c.ι).trans (Stacks.CategoryTheory.Sheaf.forkLift_comp hinj hsurj c).symm))
 
 end Fork
 
 /-- After a finite-limit-preserving functor `P` to types, every element of the equalizer of
 `P.map ρ` and `P.map σ` lies in the image of `P.map ι`, for `ι` an equalizer of `ρ` and `σ`. -/
-theorem exists_map_eq_of_isLimitFork (h : ι ≫ ρ = ι ≫ σ) (hlim : IsLimit (Fork.ofι ι h))
+theorem _root_.Stacks.CategoryTheory.Sheaf.exists_map_eq_of_isLimitFork (h : ι ≫ ρ = ι ≫ σ) (hlim : IsLimit (Fork.ofι ι h))
     (P : Sheaf J (Type ww) ⥤ Type t) [PreservesFiniteLimits P]
     (m : P.obj L) (hm : P.map ρ m = P.map σ m) :
     ∃ n, P.map ι n = m := by
@@ -167,29 +167,29 @@ variable [J.HasSheafCompose (forget RingCat.{ww})]
 /-- If the product of any two sections of the image of `g : Z ⟶ ringSheaf R` vanishes, then after
 a finite-product-preserving functor `P` to types the product of the images under `P.map g` of any
 two elements vanishes, for the ring structure `ringObjRing R P`. -/
-theorem mul_map_eq_zero_of_mul_app_eq_zero {R : Sheaf J RingCat.{ww}} {Z : Sheaf J (Type ww)}
-    (g : Z ⟶ ringSheaf R)
+theorem _root_.Stacks.CategoryTheory.Sheaf.mul_map_eq_zero_of_mul_app_eq_zero {R : Sheaf J RingCat.{ww}} {Z : Sheaf J (Type ww)}
+    (g : Z ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R)
     (hg : ∀ (X : Cᵒᵖ) (a b : Z.obj.obj X),
       (show ToType (R.obj.obj X) from g.hom.app X a) *
         (show ToType (R.obj.obj X) from g.hom.app X b) = 0)
     (P : Sheaf J (Type ww) ⥤ Type t) [PreservesFiniteProducts P] (m m' : P.obj Z) :
-    letI := ringObjRing R P
+    letI := Stacks.CategoryTheory.Sheaf.ringObjRing R P
     P.map g m * P.map g m' = 0 := by
-  let := ringObjRing R P
+  let := Stacks.CategoryTheory.Sheaf.ringObjRing R P
   have key : ((Limits.prod.fst : Z ⨯ Z ⟶ Z) ≫ g) * ((Limits.prod.snd : Z ⨯ Z ⟶ Z) ≫ g) = 0 := by
-    refine hom_ext_sections fun X z => ?_
-    rw [sectionsFunctor_map_hom_mul, sectionsFunctor_map_hom_ringZero,
+    refine Stacks.CategoryTheory.Sheaf.hom_ext_sections fun X z => ?_
+    rw [Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_hom_mul, Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_hom_ringZero,
       Functor.map_comp_apply, Functor.map_comp_apply]
     exact hg X _ _
-  have h2 := congrArg (fun n => P.map n (Functor.prodObjMk (P := P) m m')) key
-  rwa [map_hom_mul P, map_hom_ringZero P, P.map_comp_apply, P.map_comp_apply,
-    Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk] at h2
+  have h2 := congrArg (fun n => P.map n (Stacks.CategoryTheory.Functor.prodObjMk (P := P) m m')) key
+  rwa [Stacks.CategoryTheory.Sheaf.map_hom_mul P, Stacks.CategoryTheory.Sheaf.map_hom_ringZero P, P.map_comp_apply, P.map_comp_apply,
+    Stacks.CategoryTheory.Functor.map_fst_prodObjMk, Stacks.CategoryTheory.Functor.map_snd_prodObjMk] at h2
 
 end CategoryTheory.Sheaf
 
 namespace Stacks.Sheaves.ToposPullback
 
-open CategoryTheory.Sheaf Stacks.Sheaves.RingedToposModules
+open _root_.CategoryTheory.Sheaf Stacks.Sheaves.RingedToposModules
 
 variable {C : Type uu} [Category.{vv} C] {D : Type uu'} [Category.{vv'} D]
   (J : GrothendieckTopology C) {K : GrothendieckTopology D}

@@ -57,17 +57,19 @@ second is quasi-compact by
 * [Stacks Project, Tag 03JV](https://stacks.math.columbia.edu/tag/03JV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section FixedBase
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -88,7 +90,7 @@ private theorem finite_fibre_of_factor_pullback
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : FieldValuedPoint B S hS X) (γ : Y ⟶ X)
     {W : BigFppfOver B S hS} [Finite ((BigFppfOver.toScheme B S hS).obj W)]
     (a : yoneda.obj W ⟶ Y)
-    (l : pullback γ (fieldMorphism B S hS X p) ⟶ yoneda.obj W)
+    (l : Limits.pullback γ (fieldMorphism B S hS X p) ⟶ yoneda.obj W)
     (hl : l ≫ a = pullback.fst γ (fieldMorphism B S hS X p)) :
     (pointsMap B S hS Y γ ⁻¹' {p.class B S hS X}).Finite := by
   have _ : Finite (points B S hS (yoneda.obj W)) :=
@@ -96,7 +98,7 @@ private theorem finite_fibre_of_factor_pullback
   refine Set.Finite.subset (Set.finite_range (pointsMap B S hS (yoneda.obj W) a)) ?_
   intro y hy
   obtain ⟨z, hz⟩ : y ∈ Set.range (pointsMap B S hS
-      (pullback γ (fieldMorphism B S hS X p))
+      (Limits.pullback γ (fieldMorphism B S hS X p))
       (pullback.fst γ (fieldMorphism B S hS X p))) := by
     rw [range_pointsMap_fibre_fieldMorphism B S hS γ p]
     exact hy
@@ -113,37 +115,37 @@ private theorem hasFiniteChartAndRelationFibersAt_of_isQuasiCompact_fieldMorphis
   have _ : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     preservesLimitsOfShape_walkingCospan_toScheme B S hS
   intro U hU φ hφ
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   have hcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := inferInstance
   refine ⟨finite_fibre_pointsMap_of_isQuasiCompact_fieldMorphism B S hS p hqc hcpt φ hφ, ?_⟩
   set f := fieldMorphism B S hS X p
   set q := hφ.rep.snd f
   have hs : IsPullback (yoneda.map (hφ.rep.fst' f)) (yoneda.map q) φ f := hφ.rep.isPullback' f
   have _ : Subsingleton ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   have _ : CompactSpace ((BigFppfOver.toScheme B S hS).obj (hφ.rep.pullback f)) :=
     compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS
       ((hqc (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
         (isQuasiCompactSpace_yoneda_obj B S hS hcpt) φ).of_iso B S hS
           ((IsPullback.of_hasPullback φ f).isoIsPullback _ _ (hφ.rep.isPullback f)))
-  have _ : Etale ((BigFppfOver.toScheme B S hS).map q) := hφ.property_snd f
+  have _ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) := hφ.property_snd f
   have _ : Finite ((BigFppfOver.toScheme B S hS).obj (hφ.rep.pullback f)) :=
     finite_of_etale_of_subsingleton ((BigFppfOver.toScheme B S hS).map q)
   -- the self-intersection of the base-changed chart is again finite over the field
   have hqqS := (IsPullback.of_hasPullback q q).map (BigFppfOver.toScheme B S hS)
-  have _ : QuasiCompact ((BigFppfOver.toScheme B S hS).map q) :=
+  have _ : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map q) :=
     quasiCompact_of_compactSpace_of_isAffine _ inferInstance inferInstance
-  have _ : QuasiCompact ((BigFppfOver.toScheme B S hS).map (pullback.fst q q)) :=
+  have _ : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (pullback.fst q q)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hqqS.flip inferInstance
-  have _ : Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst q q)) :=
+  have _ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst q q)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hqqS.flip inferInstance
-  have _ : CompactSpace ((BigFppfOver.toScheme B S hS).obj (pullback q q)) :=
-    QuasiCompact.compactSpace_of_compactSpace
+  have _ : CompactSpace ((BigFppfOver.toScheme B S hS).obj (Limits.pullback q q)) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
       ((BigFppfOver.toScheme B S hS).map (pullback.fst q q))
-  have _ : Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst q q ≫ q)) := by
+  have _ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst q q ≫ q)) := by
     rw [Functor.map_comp]
     infer_instance
-  have _ : Finite ((BigFppfOver.toScheme B S hS).obj (pullback q q)) :=
+  have _ : Finite ((BigFppfOver.toScheme B S hS).obj (Limits.pullback q q)) :=
     finite_of_etale_of_subsingleton ((BigFppfOver.toScheme B S hS).map (pullback.fst q q ≫ q))
   -- the relation fibre is the image of the finite self-intersection
   have hqq := (IsPullback.of_hasPullback q q).map yoneda
@@ -192,38 +194,38 @@ end FixedBase
 two readings of quasi-compactness agree for such a morphism (Stacks 03HD), and the reading by
 represented base changes is inherited by reindexing. -/
 private theorem isQuasiCompact_relocalizeRestrict_map (B : BigFppfSite.{u})
-    (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+    (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
     (g : B.obj hS' ⟶ B.obj hS) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
     (hrep : yoneda.relativelyRepresentable f) (hf : IsQuasiCompact B S hS f) :
-    IsQuasiCompact B S' hS' ((OverShriek.relocalizeRestrict g).map f) := by
+    IsQuasiCompact B S' hS' ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) := by
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S' hS')).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   exact isQuasiCompact_of_presheaf_quasiCompact B S' hS'
-    (OverShriek.relative_relocalizeRestrict_map g
+    (CategoryTheory.OverShriek.relative_relocalizeRestrict_map g
       (inverseImage_restrictReindexSnd B S' S hS' hS g
-        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}))
+        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (presheaf_quasiCompact_of_isQuasiCompact B S hS hrep hf))
 
 /-- Decency of an algebraic space over an affine scheme `S` is preserved by restriction along a
 morphism `g : S' ⟶ S` of affine schemes of the site: every point of the restricted space is
 presented by a quasi-compact monomorphism from the spectrum of a field. -/
 @[stacks 0ABT "decency under change of affine base"]
-theorem isDecentSpace_relocalizeRestrict (B : BigFppfSite.{u}) (S S' : Scheme.{u})
+theorem isDecentSpace_relocalizeRestrict (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hS' : B.Contains S')
-    [IsAffine S] [IsAffine S']
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine S']
     (g : B.obj hS' ⟶ B.obj hS)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X)
     (hdecent : IsDecentSpace B S hS X) :
     IsDecentSpace B S' hS' ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X) := by
   have hXK := isAlgebraicSpace_relocalizeRestrict B S' S hS' hS g X hX
-  have _ : IsAffine (B.inclusion.obj (B.obj hS)) := ‹IsAffine S›
-  have _ : IsAffine (B.inclusion.obj (B.obj hS')) := ‹IsAffine S'›
+  have _ : AlgebraicGeometry.IsAffine (B.inclusion.obj (B.obj hS)) := ‹AlgebraicGeometry.IsAffine S›
+  have _ : AlgebraicGeometry.IsAffine (B.inclusion.obj (B.obj hS')) := ‹AlgebraicGeometry.IsAffine S'›
   set XK := (CategoryTheory.OverShriek.relocalizeRestrict g).obj X
   intro x
   obtain ⟨pK, rfl⟩ := Quot.exists_rep x
@@ -236,30 +238,30 @@ theorem isDecentSpace_relocalizeRestrict (B : BigFppfSite.{u}) (S S' : Scheme.{u
     { carrier := pK.carrier
       contained := pK.contained
       toBase := pK.toBase ≫ B.inclusion.map g
-      value := yonedaEquiv (OverShriek.restrictYonedaEquiv g AK X t) }
-  have hfm : fieldMorphism B S hS X p = OverShriek.restrictYonedaEquiv g AK X t :=
+      value := yonedaEquiv (CategoryTheory.OverShriek.restrictYonedaEquiv g AK X t) }
+  have hfm : fieldMorphism B S hS X p = CategoryTheory.OverShriek.restrictYonedaEquiv g AK X t :=
     yonedaEquiv.symm_apply_apply _
   -- the tautological comparison morphism out of the field spectrum over `S'`
   let u : AK ⟶ (Over.pullback g).obj ((Over.map g).obj AK) :=
     (Over.mapPullbackAdj g).unit.app AK
-  let d : yoneda.obj AK ⟶ (OverShriek.relocalizeRestrict g).obj (yoneda.obj p.siteObject) :=
-    (OverShriek.restrictYonedaEquiv g AK (yoneda.obj ((Over.map g).obj AK))).symm
+  let d : yoneda.obj AK ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj (yoneda.obj p.siteObject) :=
+    (CategoryTheory.OverShriek.restrictYonedaEquiv g AK (yoneda.obj ((Over.map g).obj AK))).symm
       (𝟙 (yoneda.obj ((Over.map g).obj AK)))
   have hunit : d = yoneda.map u ≫
-      (OverShriek.restrictYonedaIso g ((Over.map g).obj AK)).hom :=
-    OverShriek.restrictYonedaUnit_eq g AK
+      (CategoryTheory.OverShriek.restrictYonedaIso g ((Over.map g).obj AK)).hom :=
+    CategoryTheory.OverShriek.restrictYonedaUnit_eq g AK
   -- both ends of that morphism are affine, so it is quasi-compact
-  have hsrc : IsAffine ((BigFppfOver.toScheme B S' hS').obj AK) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of pK.carrier)))
-  have _ : IsAffine (B.inclusion.obj ((Over.map g).obj AK).left) := hsrc
+  have hsrc : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S' hS').obj AK) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of pK.carrier)))
+  have _ : AlgebraicGeometry.IsAffine (B.inclusion.obj ((Over.map g).obj AK).left) := hsrc
   have _ : AlgebraicGeometry.IsAffineHom
       (B.inclusion.map ((Over.map g).obj AK).hom) := inferInstance
   have hpbA := (IsPullback.of_hasPullback ((Over.map g).obj AK).hom g).map B.inclusion
-  have h0 : IsAffine (pullback (B.inclusion.map ((Over.map g).obj AK).hom)
+  have h0 : AlgebraicGeometry.IsAffine (Limits.pullback (B.inclusion.map ((Over.map g).obj AK).hom)
     (B.inclusion.map g)) := inferInstance
-  have _ : IsAffine ((BigFppfOver.toScheme B S' hS').obj
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S' hS').obj
       ((Over.pullback g).obj ((Over.map g).obj AK))) :=
-    @IsAffine.of_isIso _ _ hpbA.isoPullback.hom _ h0
+    @AlgebraicGeometry.IsAffine.of_isIso _ _ hpbA.isoPullback.hom _ h0
   have hu : IsQuasiCompact B S' hS' (yoneda.map u) :=
     isQuasiCompact_yoneda_map_of_isAffineHom B S' hS' u inferInstance
   have hd : IsQuasiCompact B S' hS' d := by
@@ -274,17 +276,18 @@ theorem isDecentSpace_relocalizeRestrict (B : BigFppfSite.{u}) (S S' : Scheme.{u
       B S hS X hX).mp
         ((hdecent (p.class B S hS X)).hasQuasiCompactFieldRepresentative B S hS X) p rfl
   have hrest : IsQuasiCompact B S' hS'
-      ((OverShriek.relocalizeRestrict g).map (fieldMorphism B S hS X p)) :=
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).map (fieldMorphism B S hS X p)) :=
     isQuasiCompact_relocalizeRestrict_map B S S' hS hS' g
       (Functor.relativelyRepresentable.of_diag hX.diagonal_representable _) hp
   have hcomp := isQuasiCompact_comp B S' hS'
     (isAlgebraicSpace_relocalizeRestrict B S' S hS' hS g (yoneda.obj p.siteObject)
       (isAlgebraicSpace_yoneda B S hS p.siteObject)) hXK d _ hd hrest
-  have heq : d ≫ (OverShriek.relocalizeRestrict g).map (fieldMorphism B S hS X p) = t := by
+  have heq : d ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map (fieldMorphism B S hS X p) = t := by
     rw [hfm]
-    exact (OverShriek.eq_restrictYonedaUnit_comp g t).symm
+    exact (CategoryTheory.OverShriek.eq_restrictYonedaUnit_comp g t).symm
   rwa [heq] at hcomp
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

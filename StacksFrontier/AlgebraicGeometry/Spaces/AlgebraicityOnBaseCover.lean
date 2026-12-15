@@ -70,15 +70,17 @@ Only the algebraicity criterion above is established.
 * [Stacks Project, Tag 0E8Z](https://stacks.math.columbia.edu/tag/0E8Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The morphism of schemes underlying the structure morphism of an object of the big fppf site
 of `S` to the terminal object. -/
@@ -86,7 +88,7 @@ theorem toScheme_map_mkIdTerminal_from (a : BigFppfOver B S hS) :
     (BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from a) = B.inclusion.map a.hom :=
   congrArg B.inclusion.map (Over.mkIdTerminal_from_left a)
 
-variable {I : Type (u + 1)} (T : I → Scheme.{u}) (hT : ∀ i, B.Contains (T i))
+variable {I : Type (u + 1)} (T : I → AlgebraicGeometry.Scheme.{u}) (hT : ∀ i, B.Contains (T i))
   (j : ∀ i, B.obj (hT i) ⟶ B.obj hS)
 
 /-- **Algebraicity is detected on an open covering of the base.** Let `{jᵢ : Tᵢ ⟶ S}` be a
@@ -94,11 +96,11 @@ finite family of open immersions of a big fppf site whose images cover `S`. An f
 the big fppf site of `S` whose restriction along each `jᵢ` is an algebraic space over `Tᵢ` is
 an algebraic space over `S`. -/
 theorem isAlgebraicSpace_of_forall_isAlgebraicSpace_relocalizeRestrict [Finite I]
-    (hj : ∀ i, IsOpenImmersion (B.inclusion.map (j i)))
+    (hj : ∀ i, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (j i)))
     (hcov : ∀ x : S, ∃ i, x ∈ Set.range (B.inclusion.map (j i)))
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
-    (h : ∀ i, IsAlgebraicSpace B (T i) (hT i) ((OverShriek.relocalizeRestrict (j i)).obj F)) :
+    (h : ∀ i, IsAlgebraicSpace B (T i) (hT i) ((CategoryTheory.OverShriek.relocalizeRestrict (j i)).obj F)) :
     IsAlgebraicSpace B S hS F := by
   classical
   have _ : EssentiallySmall.{u} (BigFppfOver B S hS) :=
@@ -139,12 +141,12 @@ is an algebraic space over `S` exactly when its restriction along each `jᵢ` is
 space over `Tᵢ`. -/
 @[stacks 0E8Z "algebraicity is detected on an open covering of the base"]
 theorem isAlgebraicSpace_iff_forall_isAlgebraicSpace_relocalizeRestrict [Finite I]
-    (hj : ∀ i, IsOpenImmersion (B.inclusion.map (j i)))
+    (hj : ∀ i, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (j i)))
     (hcov : ∀ x : S, ∃ i, x ∈ Set.range (B.inclusion.map (j i)))
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F) :
     IsAlgebraicSpace B S hS F ↔
-      ∀ i, IsAlgebraicSpace B (T i) (hT i) ((OverShriek.relocalizeRestrict (j i)).obj F) :=
+      ∀ i, IsAlgebraicSpace B (T i) (hT i) ((CategoryTheory.OverShriek.relocalizeRestrict (j i)).obj F) :=
   ⟨fun hFalg i => isAlgebraicSpace_relocalizeRestrict B (T i) S (hT i) hS (j i) F hFalg,
     isAlgebraicSpace_of_forall_isAlgebraicSpace_relocalizeRestrict B S hS T hT j hj hcov F hF⟩
 
@@ -153,18 +155,18 @@ theorem isAlgebraicSpace_iff_forall_isAlgebraicSpace_relocalizeRestrict [Finite 
 that `S = U ∪ W`. An fppf sheaf on the big fppf site of `S` is an algebraic space over `S`
 exactly when its restrictions along `jU` and `jW` are algebraic spaces over `U` and over `W`. -/
 theorem isAlgebraicSpace_iff_isAlgebraicSpace_relocalizeRestrict_pair
-    (U W : Scheme.{u}) (hU : B.Contains U) (hW : B.Contains W)
+    (U W : AlgebraicGeometry.Scheme.{u}) (hU : B.Contains U) (hW : B.Contains W)
     (jU : B.obj hU ⟶ B.obj hS) (jW : B.obj hW ⟶ B.obj hS)
-    (hjU : IsOpenImmersion (B.inclusion.map jU))
-    (hjW : IsOpenImmersion (B.inclusion.map jW))
+    (hjU : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jU))
+    (hjW : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jW))
     (hcov : ∀ x : S, x ∈ Set.range (B.inclusion.map jU) ∨
       x ∈ Set.range (B.inclusion.map jW))
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F) :
     IsAlgebraicSpace B S hS F ↔
-      IsAlgebraicSpace B U hU ((OverShriek.relocalizeRestrict jU).obj F) ∧
-        IsAlgebraicSpace B W hW ((OverShriek.relocalizeRestrict jW).obj F) := by
-  let Tp : ULift.{u + 1} Bool → Scheme.{u} := fun b => bif b.down then U else W
+      IsAlgebraicSpace B U hU ((CategoryTheory.OverShriek.relocalizeRestrict jU).obj F) ∧
+        IsAlgebraicSpace B W hW ((CategoryTheory.OverShriek.relocalizeRestrict jW).obj F) := by
+  let Tp : ULift.{u + 1} Bool → AlgebraicGeometry.Scheme.{u} := fun b => bif b.down then U else W
   have hTp : ∀ b, B.Contains (Tp b) := by rintro ⟨_ | _⟩ <;> assumption
   let jp : ∀ b : ULift.{u + 1} Bool, B.obj (hTp b) ⟶ B.obj hS := fun b =>
     Bool.rec (motive := fun c => B.obj (hTp ⟨c⟩) ⟶ B.obj hS) jW jU b.down
@@ -176,3 +178,4 @@ theorem isAlgebraicSpace_iff_isAlgebraicSpace_relocalizeRestrict_pair
 end AlgebraicGeometry
 
 end
+end Stacks

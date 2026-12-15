@@ -57,6 +57,7 @@ paragraph of Stacks 0GGR also needs it extended from `A_{\{f\}}` in one step, an
 * [Stacks Project, Tag 0GGR](https://stacks.math.columbia.edu/tag/0GGR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -227,3 +228,4 @@ end
 end Rig
 
 end
+end Stacks

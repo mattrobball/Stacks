@@ -52,15 +52,17 @@ the conjunction of that with `isAffineFormalAlgebraicSpace_sigma`.
 * [Stacks Project, Tag 0AI7](https://stacks.math.columbia.edu/tag/0AI7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A coproduct of finitely many countably indexed fppf sheaves over `S` is countably
 indexed.**
@@ -85,7 +87,7 @@ theorem isCountablyIndexed_sigma {I : Type (u + 1)} [Finite I] (Z : I → FppfSh
   let : ∀ i, Countable (Idx i) := hcnt
   obtain ⟨E, hthickE, hE⟩ := exists_piOrder_presentation_sigma B S hS Z D hthick hiso
   exact (isCountablyIndexed_iff_exists_countable_presentation B S hS (∐ Z)).mpr
-    ⟨PiOrder Idx, inferInstance, inferInstance, inferInstance, inferInstance, E, hthickE, hE⟩
+    ⟨CategoryTheory.PiOrder Idx, inferInstance, inferInstance, inferInstance, inferInstance, E, hthickE, hE⟩
 
 /-- **A coproduct of finitely many countably indexed affine formal algebraic spaces over `S`
 is a countably indexed affine formal algebraic space over `S`.**
@@ -104,3 +106,4 @@ theorem isCountablyIndexedAffine_sigma {I : Type (u + 1)} [Finite I] (Z : I → 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

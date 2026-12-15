@@ -23,6 +23,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe v u
@@ -87,3 +88,4 @@ theorem isIso_iff_isInjective_and_isSurjective {F G : Sheaf J (Type max v u)}
   have : Mono φ := (mono_iff_isInjective J φ).mpr hi
   have : Epi φ := (epi_iff_isSurjective J φ).mpr hs
   exact isIso_of_mono_of_epi φ
+end Stacks

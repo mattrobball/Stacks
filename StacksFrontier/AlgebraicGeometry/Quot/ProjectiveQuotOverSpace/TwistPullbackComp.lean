@@ -42,48 +42,50 @@ pullback pseudofunctor and naturality.
 * [Stacks Project, Tag 0DPB](https://stacks.math.columbia.edu/tag/0DPB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuotOverSpace
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.ProjectiveQuot
 open Stacks.RingedSpace (comparisonBifunctorIso)
 
 /-- The composition law `f^* g^* ⟶ k^*` of pullback along `f ≫ g = k`, at a module. -/
-abbrev pullbackCompCongrApp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) {k : X ⟶ Z}
+abbrev pullbackCompCongrApp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) {k : X ⟶ Z}
     (w : f ≫ g = k) (A : Z.Modules) :
-    (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj A) ⟶
-      (Scheme.Modules.pullback k).obj A :=
-  (Scheme.Modules.pullbackComp f g).hom.app A ≫ (Scheme.Modules.pullbackCongr w).hom.app A
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj ((AlgebraicGeometry.Scheme.Modules.pullback g).obj A) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback k).obj A :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app A ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr w).hom.app A
 
 /-- **The comparison of Stacks 01CD is compatible with the composition law for pullback of
 modules on schemes.** This is `Stacks.PullbackTensorComposition.comparison_comp`, read through
 `Stacks.Scheme.Modules.pullbackComp_eq_modulePullbackComp`. -/
 @[reassoc]
-theorem comparison_pullbackComp_pullbackCongr {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+theorem comparison_pullbackComp_pullbackCongr {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     {k : X ⟶ Z} (w : f ≫ g = k) (A B : Z.Modules) :
     pullbackCompCongrApp f g w ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨Z.toSheafedSpace.presheaf, Z.toSheafedSpace.IsSheaf⟩)).obj (A, B)) ≫
         (comparisonBifunctorIso k.toLRSHom.toShHom).hom.app (A, B) =
-      (Scheme.Modules.pullback f).map
+      (AlgebraicGeometry.Scheme.Modules.pullback f).map
           ((comparisonBifunctorIso g.toLRSHom.toShHom).hom.app (A, B)) ≫
         (comparisonBifunctorIso f.toLRSHom.toShHom).hom.app
-          ((Scheme.Modules.pullback g).obj A, (Scheme.Modules.pullback g).obj B) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback g).obj A, (AlgebraicGeometry.Scheme.Modules.pullback g).obj B) ≫
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.toSheafedSpace.presheaf, X.toSheafedSpace.IsSheaf⟩)).map
           ((pullbackCompCongrApp f g w A, pullbackCompCongrApp f g w B) :
-            ((Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj A),
-              (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj B)) ⟶
-            ((Scheme.Modules.pullback k).obj A, (Scheme.Modules.pullback k).obj B)) := by
+            ((AlgebraicGeometry.Scheme.Modules.pullback f).obj ((AlgebraicGeometry.Scheme.Modules.pullback g).obj A),
+              (AlgebraicGeometry.Scheme.Modules.pullback f).obj ((AlgebraicGeometry.Scheme.Modules.pullback g).obj B)) ⟶
+            ((AlgebraicGeometry.Scheme.Modules.pullback k).obj A, (AlgebraicGeometry.Scheme.Modules.pullback k).obj B)) := by
   subst w
   have h := Stacks.PullbackTensorComposition.comparison_comp f.toLRSHom.toShHom
     g.toLRSHom.toShHom A B
   rw [← Stacks.Scheme.Modules.pullbackComp_eq_modulePullbackComp] at h
-  simp only [pullbackCompCongrApp, Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom,
+  simp only [pullbackCompCongrApp, AlgebraicGeometry.Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom,
     NatTrans.id_app, Category.comp_id]
   exact h
 
@@ -91,21 +93,21 @@ theorem comparison_pullbackComp_pullbackCongr {X Y Z : Scheme.{u}} (f : X ⟶ Y)
 `f ≫ g = k`, `g ≫ p = q`, `f ≫ q = r` and `k ≫ p = r`, the two identifications
 `f^* g^* p^* L ≅ r^* L` agree. -/
 @[reassoc]
-theorem pullbackCompCongrApp_assoc {X Y Z W : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) {k : X ⟶ Z}
+theorem pullbackCompCongrApp_assoc {X Y Z W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) {k : X ⟶ Z}
     (w : f ≫ g = k) {p : Z ⟶ W} {q : Y ⟶ W} {r : X ⟶ W} (wg : g ≫ p = q) (wf : f ≫ q = r)
     (wk : k ≫ p = r) (L : W.Modules) :
-    (Scheme.Modules.pullback f).map (pullbackCompCongrApp g p wg L) ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback f).map (pullbackCompCongrApp g p wg L) ≫
         pullbackCompCongrApp f q wf L =
-      pullbackCompCongrApp f g w ((Scheme.Modules.pullback p).obj L) ≫
+      pullbackCompCongrApp f g w ((AlgebraicGeometry.Scheme.Modules.pullback p).obj L) ≫
         pullbackCompCongrApp k p wk L := by
   subst w wg wf
-  have key := NatTrans.congr_app (Scheme.Modules.pseudofunctor_associativity f g p) L
+  have key := NatTrans.congr_app (AlgebraicGeometry.Scheme.Modules.pseudofunctor_associativity f g p) L
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.associator_hom_app,
     Functor.whiskerLeft_app, Category.id_comp, eqToHom_app] at key
-  simp only [pullbackCompCongrApp, Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom,
+  simp only [pullbackCompCongrApp, AlgebraicGeometry.Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom,
     NatTrans.id_app, Category.comp_id, eqToIso.hom, eqToHom_app]
-  rw [← Iso.app_inv (Scheme.Modules.pullbackComp f (g ≫ p)) L, Iso.inv_comp_eq,
-    ← Iso.app_inv (Scheme.Modules.pullbackComp g p) L, ← Functor.mapIso_inv,
+  rw [← Iso.app_inv (AlgebraicGeometry.Scheme.Modules.pullbackComp f (g ≫ p)) L, Iso.inv_comp_eq,
+    ← Iso.app_inv (AlgebraicGeometry.Scheme.Modules.pullbackComp g p) L, ← Functor.mapIso_inv,
     Iso.inv_comp_eq] at key
   simp only [Functor.mapIso_hom, Iso.app_hom] at key
   simp [reassoc_of% key]
@@ -189,18 +191,18 @@ theorem bifunctorPullbackIso_id {C : Type*} [Category* C] (H : C × C ⥤ C) (P 
 /-- **The composition law of pullback along an endomorphism equal to the identity is the
 identity law**: for `p = 𝟙` and `p ≫ p = p`, the composite `p^* p^* ⟶ (p ≫ p)^* ⟶ p^*` at a
 module `M` is the identification `p^* ≅ 𝟭` at `p^* M`. -/
-theorem pullbackComp_pullbackCongr_eq_pullbackId {X : Scheme.{u}} (p : X ⟶ X) (e : p = 𝟙 X)
+theorem pullbackComp_pullbackCongr_eq_pullbackId {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ X) (e : p = 𝟙 X)
     (q : p ≫ p = p) (M : X.Modules) :
-    (Scheme.Modules.pullbackComp p p).hom.app M ≫ (Scheme.Modules.pullbackCongr q).hom.app M =
-      (Scheme.Modules.pullbackCongr e).hom.app ((Scheme.Modules.pullback p).obj M) ≫
-        (Scheme.Modules.pullbackId X).hom.app ((Scheme.Modules.pullback p).obj M) := by
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp p p).hom.app M ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr q).hom.app M =
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr e).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback p).obj M) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackId X).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback p).obj M) := by
   subst e
-  have key := NatTrans.congr_app (Scheme.Modules.pseudofunctor_right_unitality (𝟙 X)) M
+  have key := NatTrans.congr_app (AlgebraicGeometry.Scheme.Modules.pseudofunctor_right_unitality (𝟙 X)) M
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.rightUnitor_hom_app,
     eqToHom_app] at key
-  rw [← Iso.app_inv (Scheme.Modules.pullbackComp (𝟙 X) (𝟙 X)) M, Iso.inv_comp_eq] at key
+  rw [← Iso.app_inv (AlgebraicGeometry.Scheme.Modules.pullbackComp (𝟙 X) (𝟙 X)) M, Iso.inv_comp_eq] at key
   simp only [Iso.app_hom] at key
-  simp only [Scheme.Modules.pullbackCongr, eqToIso.hom, eqToHom_app]
+  simp only [AlgebraicGeometry.Scheme.Modules.pullbackCongr, eqToIso.hom, eqToHom_app]
   exact ((Category.comp_id _).symm.trans key).symm
 
 variable {n : ℕ}
@@ -208,14 +210,14 @@ variable {n : ℕ}
 variable (n) in
 /-- **The identifications `g^* 𝒪(d) ≅ 𝒪(d)` on `ℙⁿ` are compatible with composition.** -/
 @[reassoc]
-theorem twistingSheafPullbackIso_comp {T'' T' T : Scheme.{u}} (h : T'' ⟶ T') (g : T' ⟶ T)
+theorem twistingSheafPullbackIso_comp {T'' T' T : AlgebraicGeometry.Scheme.{u}} (h : T'' ⟶ T') (g : T' ⟶ T)
     (d : ℤ) :
-    (Scheme.Modules.pullback (projectiveSpaceOverMap n h)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n h)).map
         (ProjectiveQuot.twistingSheafPullbackIso n g d).hom ≫
         (ProjectiveQuot.twistingSheafPullbackIso n h d).hom =
-      ((Scheme.Modules.pullbackComp (projectiveSpaceOverMap n h)
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp (projectiveSpaceOverMap n h)
           (projectiveSpaceOverMap n g)).hom.app (ProjectiveQuot.twistingSheaf n T d) ≫
-        (Scheme.Modules.pullbackCongr (projectiveSpaceOverMap_comp n h g)).hom.app
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (projectiveSpaceOverMap_comp n h g)).hom.app
           (ProjectiveQuot.twistingSheaf n T d)) ≫
         (ProjectiveQuot.twistingSheafPullbackIso n (h ≫ g) d).hom :=
   pullbackCompCongrApp_assoc (projectiveSpaceOverMap n h) (projectiveSpaceOverMap n g)
@@ -227,23 +229,23 @@ for `h : T'' ⟶ T'` and `g : T' ⟶ T`, reading `h^* g^* ℱ` as `(h ≫ g)^* �
 pullback along `h ≫ g` agrees with untwisting along `h`, then along `g`, and then reading
 `h^* g^*(ℱ(d))` as `(h ≫ g)^*(ℱ(d))`. -/
 @[reassoc]
-theorem twistPullbackIso_hom_comp {T'' T' T : Scheme.{u}} (h : T'' ⟶ T') (g : T' ⟶ T) (d : ℤ)
+theorem twistPullbackIso_hom_comp {T'' T' T : AlgebraicGeometry.Scheme.{u}} (h : T'' ⟶ T') (g : T' ⟶ T) (d : ℤ)
     (F : (projectiveSpaceOver n T).Modules) :
-    ProjectiveQuot.twistMap d ((Scheme.Modules.pullbackComp (projectiveSpaceOverMap n h)
+    ProjectiveQuot.twistMap d ((AlgebraicGeometry.Scheme.Modules.pullbackComp (projectiveSpaceOverMap n h)
           (projectiveSpaceOverMap n g)).hom.app F ≫
-        (Scheme.Modules.pullbackCongr (projectiveSpaceOverMap_comp n h g)).hom.app F) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (projectiveSpaceOverMap_comp n h g)).hom.app F) ≫
         (ProjectiveQuot.twistPullbackIso (h ≫ g) d F).hom =
       (ProjectiveQuot.twistPullbackIso h d
-          ((Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj F)).hom ≫
-        (Scheme.Modules.pullback (projectiveSpaceOverMap n h)).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj F)).hom ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n h)).map
           (ProjectiveQuot.twistPullbackIso g d F).hom ≫
-        (Scheme.Modules.pullbackComp (projectiveSpaceOverMap n h)
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp (projectiveSpaceOverMap n h)
           (projectiveSpaceOverMap n g)).hom.app (ProjectiveQuot.twist d F) ≫
-        (Scheme.Modules.pullbackCongr (projectiveSpaceOverMap_comp n h g)).hom.app
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (projectiveSpaceOverMap_comp n h g)).hom.app
           (ProjectiveQuot.twist d F) :=
   bifunctorPullbackIso_comp _ _ _ _ _ _ _ _ _
-    ((Scheme.Modules.pullbackComp (projectiveSpaceOverMap n h) (projectiveSpaceOverMap n g)).hom ≫
-      (Scheme.Modules.pullbackCongr (projectiveSpaceOverMap_comp n h g)).hom) F
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (projectiveSpaceOverMap n h) (projectiveSpaceOverMap n g)).hom ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (projectiveSpaceOverMap_comp n h g)).hom) F
     (comparison_pullbackComp_pullbackCongr _ _ (projectiveSpaceOverMap_comp n h g) F _)
     (ProjectiveQuot.twistingSheafPullbackIso n g d) (ProjectiveQuot.twistingSheafPullbackIso n h d)
     (ProjectiveQuot.twistingSheafPullbackIso n (h ≫ g) d) (twistingSheafPullbackIso_comp n h g d)
@@ -251,20 +253,20 @@ theorem twistPullbackIso_hom_comp {T'' T' T : Scheme.{u}} (h : T'' ⟶ T') (g : 
 /-- `AlgebraicGeometry.ProjectiveQuotOverSpace.twistPullbackIso_hom_comp` along a composite
 `h ≫ g = k` given by an equation, so that `k` need not be syntactically `h ≫ g`. -/
 @[reassoc]
-theorem twistPullbackIso_hom_comp_of_eq {T'' T' T : Scheme.{u}} (h : T'' ⟶ T') (g : T' ⟶ T)
+theorem twistPullbackIso_hom_comp_of_eq {T'' T' T : AlgebraicGeometry.Scheme.{u}} (h : T'' ⟶ T') (g : T' ⟶ T)
     {k : T'' ⟶ T} (w : h ≫ g = k) (d : ℤ) (F : (projectiveSpaceOver n T).Modules) :
-    ProjectiveQuot.twistMap d ((Scheme.Modules.pullbackComp (projectiveSpaceOverMap n h)
+    ProjectiveQuot.twistMap d ((AlgebraicGeometry.Scheme.Modules.pullbackComp (projectiveSpaceOverMap n h)
           (projectiveSpaceOverMap n g)).hom.app F ≫
-        (Scheme.Modules.pullbackCongr ((projectiveSpaceOverMap_comp n h g).trans
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr ((projectiveSpaceOverMap_comp n h g).trans
           (congrArg (projectiveSpaceOverMap n) w))).hom.app F) ≫
         (ProjectiveQuot.twistPullbackIso k d F).hom =
       (ProjectiveQuot.twistPullbackIso h d
-          ((Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj F)).hom ≫
-        (Scheme.Modules.pullback (projectiveSpaceOverMap n h)).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj F)).hom ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n h)).map
           (ProjectiveQuot.twistPullbackIso g d F).hom ≫
-        (Scheme.Modules.pullbackComp (projectiveSpaceOverMap n h)
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp (projectiveSpaceOverMap n h)
           (projectiveSpaceOverMap n g)).hom.app (ProjectiveQuot.twist d F) ≫
-        (Scheme.Modules.pullbackCongr ((projectiveSpaceOverMap_comp n h g).trans
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr ((projectiveSpaceOverMap_comp n h g).trans
           (congrArg (projectiveSpaceOverMap n) w))).hom.app (ProjectiveQuot.twist d F) := by
   subst w
   exact twistPullbackIso_hom_comp h g d F
@@ -272,19 +274,19 @@ theorem twistPullbackIso_hom_comp_of_eq {T'' T' T : Scheme.{u}} (h : T'' ⟶ T')
 /-- **Along the identity of `T`, the identification `(𝟙^* ℱ)(d) ≅ 𝟙^*(ℱ(d))` is the identity**:
 twisting the identification `𝟙^* ℱ ≅ ℱ` of `ℙⁿ_T ⟶ ℙⁿ_T` is `twistPullbackIso (𝟙 T)` followed by
 the identification `𝟙^*(ℱ(d)) ≅ ℱ(d)`. -/
-theorem twistPullbackIso_hom_id {T : Scheme.{u}} (d : ℤ) (F : (projectiveSpaceOver n T).Modules) :
+theorem twistPullbackIso_hom_id {T : AlgebraicGeometry.Scheme.{u}} (d : ℤ) (F : (projectiveSpaceOver n T).Modules) :
     ProjectiveQuot.twistMap d
         ((ProjectiveQuot.pullbackProjectiveSpaceOverMapIdIso n T).hom.app F) =
       (ProjectiveQuot.twistPullbackIso (𝟙 T) d F).hom ≫
         (ProjectiveQuot.pullbackProjectiveSpaceOverMapIdIso n T).hom.app
           (ProjectiveQuot.twist d F) :=
-  bifunctorPullbackIso_id _ (Scheme.Modules.pullback (projectiveSpaceOverMap n (𝟙 T)))
+  bifunctorPullbackIso_id _ (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n (𝟙 T)))
     (ProjectiveQuot.pullbackProjectiveSpaceOverMapIdIso n T)
     (ProjectiveQuot.twistingSheaf n T d) (fun G => ProjectiveQuot.twistPullbackIso (𝟙 T) d G)
     (fun φ => ProjectiveQuot.twistPullbackIso_hom_naturality (𝟙 T) d φ)
-    (fun G => (Scheme.Modules.pullbackComp (projectiveSpaceOverMap n (𝟙 T))
+    (fun G => (AlgebraicGeometry.Scheme.Modules.pullbackComp (projectiveSpaceOverMap n (𝟙 T))
           (projectiveSpaceOverMap n (𝟙 T))).hom.app G ≫
-        (Scheme.Modules.pullbackCongr ((projectiveSpaceOverMap_comp n (𝟙 T) (𝟙 T)).trans
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr ((projectiveSpaceOverMap_comp n (𝟙 T) (𝟙 T)).trans
           (congrArg (projectiveSpaceOverMap n) (Category.id_comp (𝟙 T))))).hom.app G)
     (fun G => pullbackComp_pullbackCongr_eq_pullbackId _ (projectiveSpaceOverMap_id n T) _ G)
     (fun G => twistPullbackIso_hom_comp_of_eq (𝟙 T) (𝟙 T) (Category.id_comp (𝟙 T)) d G) F
@@ -292,3 +294,4 @@ theorem twistPullbackIso_hom_id {T : Scheme.{u}} (d : ℤ) (F : (projectiveSpace
 end AlgebraicGeometry.ProjectiveQuotOverSpace
 
 end
+end Stacks

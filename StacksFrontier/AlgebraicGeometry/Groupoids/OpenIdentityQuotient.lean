@@ -53,9 +53,10 @@ are jointly monomorphic.
 * [Stacks Project, Tag 04S6](https://stacks.math.columbia.edu/tag/04S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
@@ -177,7 +178,7 @@ theorem exists_atlas_quotientSheaf_of_isOpenImmersion_identity (B : BigFppfSite.
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@Etale.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a ∧
-      ((BigFppfOver.toScheme B S hS).obj W).size ≤ G.objects.left.size := by
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤ (AlgebraicGeometry.Scheme.size G.objects.left) := by
   have := isEtaleEquivalenceRelation_of_isOpenImmersion_identity B S hS G hU hrel
   rw [← relation_siteSource_siteTarget B S hS G hU hrel]
   exact ⟨GroupoidScheme.objectsSite B S hS G hU,
@@ -190,3 +191,4 @@ theorem exists_atlas_quotientSheaf_of_isOpenImmersion_identity (B : BigFppfSite.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

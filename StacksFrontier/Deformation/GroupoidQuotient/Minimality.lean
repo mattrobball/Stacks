@@ -83,12 +83,13 @@ standing hypotheses on `Λ → k` that define `𝒞_Λ` in Tag 06GC.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Points of a category of elements under a morphism over the base -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u₁ v₁ w₁ w₂
 
@@ -235,7 +236,7 @@ end
 /-! ### Smoothness is invariant under isomorphism of morphisms over the base -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u₁ v₁ u₂ v₂
 
@@ -270,7 +271,7 @@ end
 /-! ### Morphisms of `𝒞_Λ` representing derivations of the residue field -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -332,7 +333,7 @@ end
 /-! ### Classes of the points of the morphism associated to a formal object -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w q r
 
@@ -612,7 +613,7 @@ end
 /-! ### The differential of the quotient morphism -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -753,7 +754,7 @@ end
 /-! ### Minimality and the kernel of the differential -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -1069,3 +1070,4 @@ end GroupoidInFunctors
 end
 
 end Deformation
+end Stacks

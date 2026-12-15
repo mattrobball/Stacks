@@ -16,6 +16,7 @@ An additive map between modules that is semilinear along a ring homomorphism
   `Module.compHom N f`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -34,3 +35,4 @@ def restrictAddHom {R S M N : Type*} [Semiring R] [Semiring S]
 end Deformation
 
 end
+end Stacks

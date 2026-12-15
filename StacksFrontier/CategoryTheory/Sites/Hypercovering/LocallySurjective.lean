@@ -396,7 +396,7 @@ private def matchingVertexObj (n m : ℕ) (x : Fin (m + 1)) : matchingShape n m 
 /-- For `1 ≤ n`, the category of morphisms `[k] ⟶ [m]` with `k ≤ n`, which indexes the limit
 defining the `n`-coskeleton in degree `m`, is connected. -/
 private theorem matchingShape_isConnected (n m : ℕ) (hn : 1 ≤ n) :
-    IsConnected (matchingShape n m) := by
+    CategoryTheory.IsConnected (matchingShape n m) := by
   let d0 := matchingVertexObj n m ⟨0, by omega⟩
   let : Nonempty (matchingShape n m) := ⟨d0⟩
   apply IsConnected.of_constant_of_preserves_morphisms
@@ -578,7 +578,7 @@ private lemma associatedSectionToOverHom_comp {X : C} {Y : Cᵒᵖ}
 
 private lemma matchingComparison_pointwise_surjective {X : C} (n m : ℕ)
     (K : SimplicialObject (FormalCoproduct.{w} (Over X)))
-    [IsConnected (matchingShape n m)] (Y : Cᵒᵖ) :
+    [CategoryTheory.IsConnected (matchingShape n m)] (Y : Cᵒᵖ) :
     Function.Surjective (ConcreteCategory.hom ((matchingComparison n m K).app Y)) := by
   classical
   let L := (SimplexCategory.Truncated.inclusion n).op

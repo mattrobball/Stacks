@@ -53,11 +53,13 @@ local-factorization conditions of Stacks 07AK for its flat objects — are
 * [Stacks Project, Tag 0FN1](https://stacks.math.columbia.edu/tag/0FN1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -65,7 +67,7 @@ namespace FlatFppf
 
 attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclusion_topology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (hf : AlgebraicStacks.IsFlat B S hS f)
 
 /-- Continuity of the underlying functor of a 1-morphism for the fppf sites, as a local
@@ -101,12 +103,12 @@ theorem isIso_moduleSquareComparison_app
       (topology B S hS 𝒴) := siteFunctor_isCocontinuous B S hS f hf
     IsIso ((squareComparison (J' := topology B S hS 𝒳) (K' := topology B S hS 𝒴)
       (structureMapHomFunctor B S hS B.topology le_rfl f)
-      (SubsitePushforward.subsiteFunctor_comp_ι f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+      (CategoryTheory.SubsitePushforward.subsiteFunctor_comp_ι f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
         (flatObject_map B S hS f hf))).app M) := by
   have : (primedSiteFunctor B S hS f hf).IsCocontinuous (topology B S hS 𝒳)
     (topology B S hS 𝒴) := siteFunctor_isCocontinuous B S hS f hf
   refine isIso_squareComparison_app_of_bijective _ _ M fun V' => ?_
-  exact SubsitePushforward.bijective_sectionsPrecomp_structuredArrowDownwards 𝒳.val.val.p
+  exact CategoryTheory.SubsitePushforward.bijective_sectionsPrecomp_structuredArrowDownwards 𝒳.val.val.p
     𝒴.val.val.p f.hom.hom.toFunctor (flatObject B S hS 𝒳.val) (flatObject_map B S hS f hf)
     𝒴.val.isFiberedInGroupoids f.hom.hom.w (ambientChoiceOfPullbacks B S hS 𝒴) V'.unop
     (M.val.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{u})
@@ -127,7 +129,7 @@ abbrev restrictedModulePushforwardU :
   pushforwardCocontinuous.{u} (primedSiteFunctor B S hS f hf)
     (structureMapSquare (J' := topology B S hS 𝒳) (K' := topology B S hS 𝒴)
       (structureMapHomFunctor B S hS B.topology le_rfl f)
-      (SubsitePushforward.subsiteFunctor_comp_ι f.hom.hom.toFunctor
+      (CategoryTheory.SubsitePushforward.subsiteFunctor_comp_ι f.hom.hom.toFunctor
         (flatObject B S hS 𝒳.val) (flatObject_map B S hS f hf)))
 
 /-- **Stacks 07AT (2), the identity `g^{-1}f_* = f'_*(g')^{-1}`, on sheaves of modules.** For a
@@ -148,16 +150,16 @@ def moduleInverseImageCompPushforwardIso :
     (topology B S hS 𝒴) := siteFunctor_isCocontinuous B S hS f hf
   haveI : ∀ M, IsIso ((squareComparison (J' := topology B S hS 𝒳) (K' := topology B S hS 𝒴)
       (structureMapHomFunctor B S hS B.topology le_rfl f)
-      (SubsitePushforward.subsiteFunctor_comp_ι f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+      (CategoryTheory.SubsitePushforward.subsiteFunctor_comp_ι f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
         (flatObject_map B S hS f hf))).app M) :=
     isIso_moduleSquareComparison_app B S hS f hf
   haveI := NatIso.isIso_of_isIso_app (squareComparison (J' := topology B S hS 𝒳)
     (K' := topology B S hS 𝒴) (structureMapHomFunctor B S hS B.topology le_rfl f)
-    (SubsitePushforward.subsiteFunctor_comp_ι f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor_comp_ι f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf)))
   exact (asIso (squareComparison (J' := topology B S hS 𝒳) (K' := topology B S hS 𝒴)
     (structureMapHomFunctor B S hS B.topology le_rfl f)
-    (SubsitePushforward.subsiteFunctor_comp_ι f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+    (CategoryTheory.SubsitePushforward.subsiteFunctor_comp_ι f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
       (flatObject_map B S hS f hf)))).symm
 
 /-- **Stacks 07AT (2), the identity `g'_!(f')^{-1} = f^{-1}g_!`, on sheaves of modules**, for any
@@ -197,3 +199,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -24,6 +24,7 @@ Finally, an `A`-algebra isomorphism `S ≅ S'` of algebras over a quotient `A �
 annihilation of `H¹(L_{S'/(A/K)})` and of `Ω_{S'/(A/K)}` by an element of `A` to `S`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -276,3 +277,4 @@ end Cotangent
 end Rig
 
 end
+end Stacks

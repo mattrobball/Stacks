@@ -59,9 +59,10 @@ The natural home of this file is beside the two halves it combines, in
 * [Stacks Project, Lemma 18.29.2 (Tag 08M3)](https://stacks.math.columbia.edu/tag/08M3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u w
 
@@ -100,3 +101,4 @@ theorem essImage_restrictScalars_iff (M : SheafOfModules.{w} R) :
 end Deformation.ToposThickening
 
 end
+end Stacks

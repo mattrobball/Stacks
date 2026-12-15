@@ -167,14 +167,16 @@ existentially quantified for the same reason it is there: the library fixes no c
 * [Stacks Project, Tag 0CQI](https://stacks.math.columbia.edu/tag/0CQI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -253,10 +255,10 @@ theorem isDerivedLimit_map_derivedGlobalSectionsOverUnbounded
     (K : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} (ringSheaf X.O)))
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
     (L : DerivedCategory (SheafOfModules.{u} (ringSheaf X.O)))
-    (hL : Pretriangulated.IsDerivedLimit K L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L) :
     ∃ h : HasProduct
         (fun n : ℕ ↦ (derivedGlobalSectionsOverUnbounded X A ρ).obj (K.obj ⟨n⟩)),
-      @Pretriangulated.IsDerivedLimit (DerivedCategory (ModuleCat.{u} A)) _ _ _ _ _ _
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory (ModuleCat.{u} A)) _ _ _ _ _ _
         (K ⋙ derivedGlobalSectionsOverUnbounded X A ρ) h
         ((derivedGlobalSectionsOverUnbounded X A ρ).obj L) := by
   let : HasExactLimitsOfShape (Discrete ℕ) (ModuleCat.{u} A) :=
@@ -371,7 +373,7 @@ The hypothesis holds a fortiori when the elements of `I` are nilpotent in `A`. -
 theorem isDerivedComplete_derivedGlobalSectionsOverUnbounded
     (hρnil : ∀ a ∈ I, IsNilpotent (ρ a))
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))) :
-    _root_.IsDerivedComplete I ((derivedGlobalSectionsOverUnbounded X A ρ).obj K) := by
+    Stacks.IsDerivedComplete I ((derivedGlobalSectionsOverUnbounded X A ρ).obj K) := by
   intro a ha
   obtain ⟨n, hn⟩ := hρnil a ha
   refine isDerivedCompleteAt_of_isNilpotent ⟨n, ?_⟩
@@ -419,7 +421,7 @@ theorem exists_iso_derivedCompletion_derivedGlobalSections
     letI : (ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X 𝓘)).IsRightAdjoint :=
       isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent X 𝓘 hnil
     let P : ObjectProperty (DerivedCategory (ModuleCat.{u} A)) :=
-      fun L ↦ _root_.IsDerivedComplete I L
+      fun L ↦ Stacks.IsDerivedComplete I L
     ∃ completion : DerivedCategory (ModuleCat.{u} A) ⥤ P.FullSubcategory,
       Nonempty (completion ⊣ P.ι) ∧
       Nonempty ((completion ⋙ P.ι).obj
@@ -436,7 +438,7 @@ theorem exists_iso_derivedCompletion_derivedGlobalSections
   let : (ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X 𝓘)).IsRightAdjoint :=
     isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent X 𝓘 hnil
   set P : ObjectProperty (DerivedCategory (ModuleCat.{u} A)) :=
-    fun L ↦ _root_.IsDerivedComplete I L with hP
+    fun L ↦ Stacks.IsDerivedComplete I L with hP
   set S := (DerivedCategory.singleFunctor
     (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj F with hS
   set L := (derivedGlobalSectionsOverUnbounded X A ρ).obj S with hL
@@ -458,3 +460,4 @@ end Identity
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -112,7 +112,7 @@ primes so associated, then `𝔮` is weakly associated to `N ⊗[R] M`. -/
 theorem isWeaklyAssociatedPrime_tensorProduct_of_isAssociatedPrimeStacks_closedFibre
     [IsLocalRing R] [Module.FinitePresentation S N] [Module.Projective R N]
     [IsNoetherianRing (S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R))]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S)))
     (hM : IsWeaklyAssociatedPrime R M (maximalIdeal R)) {q : Ideal S}
     (hq : IsAssociatedPrimeStacks S
       (N ⧸ Ideal.map (algebraMap R S) (maximalIdeal R) • (⊤ : Submodule S N)) q)
@@ -161,7 +161,7 @@ primes associated to `N / 𝔭N`. -/
 theorem isWeaklyAssociatedPrime_tensorProduct_iff_isAssociatedPrimeStacks_closedFibre
     [IsLocalRing R] [Module.FinitePresentation S N] [Module.Projective R N]
     [IsNoetherianRing (S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R))]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) (hfg : (maximalIdeal R).FG)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) (hfg : (maximalIdeal R).FG)
     {q : Ideal S} [q.IsPrime]
     (hIq : Ideal.map (algebraMap R S) (maximalIdeal R) ≤ q)
     (hmax : ∀ s : Ideal S, IsAssociatedPrimeStacks S

@@ -62,7 +62,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -74,8 +74,8 @@ variable {X : Scheme.{u}} [IsLocallyNoetherian X] (I K : X.IdealSheafData) (e : 
 /-- The `𝒦 ᵉ`-reduction of a coherent module, as a coherent module. -/
 public def reductionCoherentObj :
     AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf :=
-  haveI : H.obj.IsCoherent := H.property
-  haveI : H.obj.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent H.obj
+  haveI : (Root.SheafOfModules.IsCoherent H.obj) := H.property
+  haveI : H.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent H.obj
   ⟨idealPowerQuotient K e H.obj, isCoherent_idealPowerQuotient K e H.obj⟩
 
 /-- Its underlying module is the quotient. -/
@@ -88,8 +88,8 @@ of the `n`-th term of the completion of `H`, as an isomorphism. -/
 public def reductionCompletionComponentIso (n : ℕ) :
     ((completionFunctor X I).obj (reductionCoherentObj K e H)).obj.obj (op n) ≅
       (((completionFunctor X I).obj H).obj ⋙ idealPowerQuotientFunctor K e).obj (op n) :=
-  haveI : H.obj.IsCoherent := H.property
-  haveI : H.obj.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent H.obj
+  haveI : (Root.SheafOfModules.IsCoherent H.obj) := H.property
+  haveI : H.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent H.obj
   eqToIso (completionFunctor_obj X I (reductionCoherentObj K e H) n) ≪≫
     idealPowerQuotientCommIso I K (n + 1) e H.obj ≪≫
       (idealPowerQuotientFunctor K e).mapIso
@@ -132,8 +132,8 @@ public theorem epi_reductionProjection (n : ℕ) :
 public theorem reductionCompletionHom_projection (n : ℕ) :
     reductionProjection I K e H n ≫ reductionCompletionHom I K e H n =
       completionReductionProjection I K e H n := by
-  have hHcoh : H.obj.IsCoherent := H.property
-  have hHq : H.obj.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent H.obj
+  have hHcoh : (Root.SheafOfModules.IsCoherent H.obj) := H.property
+  have hHq : H.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent H.obj
   have hA : reductionProjection I K e H n ≫
       eqToHom (completionFunctor_obj X I (reductionCoherentObj K e H) n) =
       doubleIdealPowerQuotientProjection I K (n + 1) e H.obj :=

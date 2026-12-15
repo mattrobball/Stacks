@@ -24,13 +24,15 @@ Stacks 0ERV, a projective bundle of an invertible module being an isomorphism on
 * [Stacks Project, Tag 0EP1](https://stacks.math.columbia.edu/tag/0EP1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Identity
 
@@ -121,3 +123,4 @@ end Iso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

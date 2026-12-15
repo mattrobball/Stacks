@@ -24,11 +24,13 @@ and so assembles it into a natural isomorphism
   isomorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A B C : Type*} [Category* A] [Category* B] [Category* C]
   [Abelian A] [Abelian B] [Abelian C] [HasInjectiveResolutions A] [HasInjectiveResolutions B]
@@ -94,3 +96,4 @@ def rightDerivedCompNatIsoOfPreservesInjectiveObjects (q : ℕ) :
 end CategoryTheory.Functor
 
 end
+end Stacks

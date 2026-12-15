@@ -68,7 +68,7 @@ noncomputable section
 
 namespace Stacks.Cohomology.FlasqueReduction
 
-open AlgebraicGeometry AlgebraicGeometry.SheafOfModules
+open _root_.AlgebraicGeometry AlgebraicGeometry.SheafOfModules
 open Stacks.SheafOfModules.KFlatStalkCriterion
 
 variable {X : TopCat.{u}}
@@ -198,10 +198,10 @@ theorem exists_flasqueResolution_quasiIso_tensor
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} S.sheaf)
           (ComplexShape.up ℤ)) := by
   obtain ⟨K₁, a, haqi, hKge, hKfl, hKst⟩ :=
-    GodementResolution.exists_quasiIso_boundedBelow_isFlasque_isHomotopyEquiv_stalk_godement
+    AlgebraicGeometry.GodementResolution.exists_quasiIso_boundedBelow_isFlasque_isHomotopyEquiv_stalk_godement
       S K hK
   obtain ⟨M₁, b, hbqi, hMge, hMfl, hMst⟩ :=
-    GodementResolution.exists_quasiIso_boundedBelow_isFlasque_isHomotopyEquiv_stalk_godement
+    AlgebraicGeometry.GodementResolution.exists_quasiIso_boundedBelow_isFlasque_isHomotopyEquiv_stalk_godement
       S M hM
   refine ⟨K₁, M₁, a, b, haqi, hbqi, hKge, hMge, hKfl, hMfl, ?_⟩
   exact quasiIso_mapBifunctorMap_sheafTensor_of_forall_stalk_homotopyEquiv S.sheaf a b

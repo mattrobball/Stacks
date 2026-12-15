@@ -40,19 +40,21 @@ than with a new subtype.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- On an affine open `V` of `X`, the canonical morphism `Spec Γ(X, V) ⟶ X` carries the primes
 weakly associated to the sections `Γ(F, V)` onto the weakly associated points of `F` lying in
 `V`. -/
 theorem weaklyAssociatedPoints_inter_eq_image_fromSpec (F : X.Modules) [F.IsQuasicoherent]
-    {V : X.Opens} (hV : IsAffineOpen V) :
+    {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) :
     Stacks.Divisors.weaklyAssociatedPoints F ∩ (V : Set X) =
       hV.fromSpec.base '' (PrimeSpectrum.asIdeal ⁻¹' weaklyAssociatedPrimes Γ(X, V) Γ(F, V)) := by
   ext x
@@ -71,7 +73,7 @@ theorem weaklyAssociatedPoints_inter_eq_image_fromSpec (F : X.Modules) [F.IsQuas
 /-- Over an affine open `V`, the sections `Γ(F, V)` have finitely many weakly associated primes
 exactly when `F` has finitely many weakly associated points in `V`. -/
 theorem weaklyAssociatedPrimes_sections_finite_iff (F : X.Modules) [F.IsQuasicoherent]
-    {V : X.Opens} (hV : IsAffineOpen V) :
+    {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) :
     (weaklyAssociatedPrimes Γ(X, V) Γ(F, V)).Finite ↔
       (Stacks.Divisors.weaklyAssociatedPoints F ∩ (V : Set X)).Finite := by
   rw [weaklyAssociatedPoints_inter_eq_image_fromSpec F hV]
@@ -85,10 +87,11 @@ theorem weaklyAssociatedPrimes_sections_finite_iff (F : X.Modules) [F.IsQuasicoh
 sections of `F` over any affine open contained in `W` have finitely many weakly associated
 primes. -/
 theorem weaklyAssociatedPrimes_sections_finite (F : X.Modules) [F.IsQuasicoherent]
-    {V W : X.Opens} (hV : IsAffineOpen V) (hVW : V ≤ W)
+    {V W : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVW : V ≤ W)
     (hW : (Stacks.Divisors.weaklyAssociatedPoints F ∩ (W : Set X)).Finite) :
     (weaklyAssociatedPrimes Γ(X, V) Γ(F, V)).Finite :=
   (weaklyAssociatedPrimes_sections_finite_iff F hV).mpr
     (hW.subset (Set.inter_subset_inter_right _ fun _ hx => hVW hx))
 
 end AlgebraicGeometry
+end Stacks

@@ -85,7 +85,7 @@ the sheaf-level results here need both of those activated as local instances tog
 @[expose] public section
 
 open CategoryTheory MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe v u w
 

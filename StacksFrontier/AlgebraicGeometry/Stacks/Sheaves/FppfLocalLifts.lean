@@ -33,11 +33,13 @@ inherits from the site.
 * [Stacks Project, Tag 06XH](https://stacks.math.columbia.edu/tag/06XH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ u₁ v₂ u₂
 
@@ -48,7 +50,7 @@ For a fibred category `p : 𝒮 ⥤ 𝒞` over a site `(𝒞, J)` and an object 
 along `p` of a covering sieve of `p a` covers `a` in the topology `𝒮` inherits from `𝒞`. -/
 theorem functorPullback_mem_inheritedTopology (p : 𝒮 ⥤ 𝒞) [p.IsFibered]
     (J : GrothendieckTopology 𝒞) (a : 𝒮) {R : Sieve (p.obj a)} (hR : R ∈ J (p.obj a)) :
-    R.functorPullback p ∈ p.inheritedTopology J a := by
+    R.functorPullback p ∈ (inheritedTopology p J a) := by
   let I : Type (max u₁ v₁) :=
     Σ c : 𝒮, {h : c ⟶ a // p.IsStronglyCartesian (p.map h) h ∧ R.arrows (p.map h)}
   let Y' : I → 𝒮 := fun i => i.1
@@ -64,13 +66,13 @@ theorem functorPullback_mem_inheritedTopology (p : 𝒮 ⥤ 𝒞) [p.IsFibered]
       obtain rfl : p.obj c = V := IsHomLift.domain_eq p u h
       obtain rfl : u = p.map h := IsHomLift.eq_of_isHomLift p u h
       exact Sieve.ofArrows_mk _ _ (⟨c, h, inferInstance, hu⟩ : I)
-  have hmem : Presieve.ofArrows Y' g ∈ p.inheritedPrecoverage J.toPrecoverage a := by
+  have hmem : Presieve.ofArrows Y' g ∈ (inheritedPrecoverage p J.toPrecoverage a) := by
     refine ⟨fun _ _ ⟨i⟩ => hgc i, ?_⟩
     rw [GrothendieckTopology.mem_toPrecoverage_iff, Presieve.map_ofArrows]
     change Sieve.ofArrows (fun i => p.obj (Y' i)) (fun i => p.map (g i)) ∈ J _
     exact himg ▸ hR
   rw [Functor.inheritedTopology_eq]
-  exact (p.inheritedTopology J).superset_covering
+  exact ((inheritedTopology p J)).superset_covering
     ((Sieve.generate_le_iff _ _).2 fun _ _ ⟨i⟩ => i.2.property.2)
     (Precoverage.generate_mem_toGrothendieck hmem)
 
@@ -84,9 +86,9 @@ theorem generate_singleton_mem_inheritedTopology (p : 𝒮 ⥤ 𝒞) [p.IsFibere
     (hcart : p.IsStronglyCartesian (p.map a) a)
     {R : Sieve (p.obj y)} (hR : R ∈ J (p.obj y))
     (hfac : ∀ ⦃W : 𝒞⦄ (u : W ⟶ p.obj y), R.arrows u → ∃ v : W ⟶ p.obj x, v ≫ p.map a = u) :
-    Sieve.generate (Presieve.singleton a) ∈ p.inheritedTopology J y := by
-  refine (p.inheritedTopology J).superset_covering ?_
-    (p.functorPullback_mem_inheritedTopology J y hR)
+    Sieve.generate (Presieve.singleton a) ∈ (inheritedTopology p J y) := by
+  refine ((inheritedTopology p J)).superset_covering ?_
+    ((Functor.functorPullback_mem_inheritedTopology p J y hR))
   intro Z b hb
   change R.arrows (p.map b) at hb
   obtain ⟨v, hv⟩ := hfac (p.map b) hb
@@ -106,19 +108,20 @@ theorem generate_singleton_mem_inheritedTopology_of_isHomLift (p : 𝒮 ⥤ 𝒞
     {U V : 𝒞} (m : V ⟶ U) (hlift : p.IsHomLift m a)
     {R : Sieve U} (hR : R ∈ J U)
     (hfac : ∀ ⦃W : 𝒞⦄ (u : W ⟶ U), R.arrows u → ∃ v : W ⟶ V, v ≫ m = u) :
-    Sieve.generate (Presieve.singleton a) ∈ p.inheritedTopology J y := by
+    Sieve.generate (Presieve.singleton a) ∈ (inheritedTopology p J y) := by
   obtain rfl : p.obj x = V := IsHomLift.domain_eq p m a
   obtain rfl : p.obj y = U := IsHomLift.codomain_eq p m a
   obtain rfl : m = p.map a := IsHomLift.eq_of_isHomLift p m a
-  exact p.generate_singleton_mem_inheritedTopology J a hcart hR hfac
+  exact (Functor.generate_singleton_mem_inheritedTopology p J a hcart hR hfac)
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `f : 𝒳 ⟶ 𝒴` be a 1-morphism of categories fibred in groupoids over the big fppf site of
 `S` which is representable by algebraic spaces, and suppose that every algebraic space
@@ -128,7 +131,7 @@ of `𝒳` and a morphism `a : f(x) ⟶ y` whose singleton generates a covering s
 topology `𝒴` inherits from the site. -/
 @[stacks 06XH "fppf_local_lifts"]
 theorem exists_fppfLocalLift
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hprops : ∀ (T : BigFppfOver B S hS)
       (y : BigFppfOver B T.left.obj T.left.property ⥤ 𝒴.val.obj)
@@ -136,15 +139,15 @@ theorem exists_fppfLocalLift
       (F : (BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B T.left.obj T.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map T.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       (let g := (algebraicSpaceMap B S hS T
         ((spacesOverSmallerBaseFunctor B T.left.obj S T.left.property hS T.hom).obj ⟨F, hF⟩)).hom
        Space.IsSurjective B S hS g ∧ Space.IsFlat B S hS g ∧
          Space.IsLocallyOfFinitePresentation B S hS g))
     (y : 𝒴.val.obj) :
-    ∃ (x : 𝒳.val.obj) (a : (CatFiberedInGroupoids.homFunctor f).obj x ⟶ y),
+    ∃ (x : 𝒳.val.obj) (a : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x ⟶ y),
       Sieve.generate (Presieve.singleton a) ∈
         BigFppfOver.associatedTopology B S hS 𝒴.val.p .fppf y := by
   obtain ⟨T, m, hflat, hlfp, hsurj, z, φ, hφ⟩ :=
@@ -152,7 +155,7 @@ theorem exists_fppfLocalLift
       (𝒴.val.p.obj y) (Functor.Fiber.mk rfl)
   have : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
   refine ⟨z, φ, ?_⟩
-  refine Functor.generate_singleton_mem_inheritedTopology_of_isHomLift 𝒴.val.p
+  refine CategoryTheory.Functor.generate_singleton_mem_inheritedTopology_of_isHomLift 𝒴.val.p
     (BigFppfOver.baseOverTopology B S hS .fppf) φ
     (𝒴.isFiberedInGroupoids.isStronglyCartesian φ) _ hφ
     (mem_topology_of_family B S hS (I := PUnit.{u + 2}) (fun _ => T) (fun _ => m)
@@ -163,3 +166,4 @@ theorem exists_fppfLocalLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

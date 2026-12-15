@@ -71,7 +71,7 @@ exactly the tag's hypotheses. That file is not imported here: it imports this on
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafInternalHom (isSheaf_structureRingPresheaf)
 open Stacks.AlgebraicGeometry.ClosedImmersionTFAE
   (epi_unitToPushforwardObjUnit_of_isClosedImmersion)

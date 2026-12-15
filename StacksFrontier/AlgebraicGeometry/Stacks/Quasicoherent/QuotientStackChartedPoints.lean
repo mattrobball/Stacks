@@ -68,15 +68,17 @@ point of `U` factors fppf locally through an affine étale chart.
 * [Stacks Project, Tag 076S](https://stacks.math.columbia.edu/tag/076S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
 
 /-! ### The data of Stacks 076S -/
@@ -96,14 +98,14 @@ noncomputable abbrev quotientStackProj := (quotientStackProjection G).toFunctor
 
 /-- The canonical projection is a 1-morphism of fibred categories. -/
 theorem isFibredOneMorphism_quotientStackProj :
-    (fibredCategory C S hS G.objects.obj).val.p.IsFibredOneMorphism (quotientStack G).p
-      (quotientStackProj G) :=
+    (CategoryTheory.Functor.IsFibredOneMorphism (fibredCategory C S hS G.objects.obj).val.p (quotientStack G).p
+      (quotientStackProj G)) :=
   (isFiberedInGroupoids_quotientStack G).isFibredOneMorphism (quotientStackProjection G).w
 
 /-- The composite `x ∘ s` is a 1-morphism of fibred categories. -/
 theorem isFibredOneMorphism_quotientStackSourceProj :
-    (fibredCategory C S hS G.arrows.obj).val.p.IsFibredOneMorphism (quotientStack G).p
-      (quotientStackSourceLeg G ⋙ quotientStackProj G) :=
+    (CategoryTheory.Functor.IsFibredOneMorphism (fibredCategory C S hS G.arrows.obj).val.p (quotientStack G).p
+      (quotientStackSourceLeg G ⋙ quotientStackProj G)) :=
   (isFiberedInGroupoids_quotientStack G).isFibredOneMorphism
     (BasedFunctor.comp (associatedMap C S hS G.source.hom).val.hom (quotientStackProjection G)).w
 
@@ -244,7 +246,7 @@ noncomputable abbrev quotientStackArrowRestriction (F : QuotientStackModules G) 
 /-- The total category of the pointwise groupoid fibration of `G` (Stacks 044Q): its objects over
 `T` are the `T`-points of `U` and its vertical arrows over `T` are the `T`-points of `R`. -/
 abbrev PointwiseFibration :=
-  (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj
+  (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj
 
 /-- The arrow of the pointwise groupoid fibration from the restriction of a point `a` of `U` along
 `h : T' ⟶ T` to `a`: it lies over `h` and its arrow is an identity. -/
@@ -292,9 +294,9 @@ instance : (chartedPointFunctor G).Faithful := by
 /-- The image in `[U/R]` of an arrow of the pointwise groupoid fibration lies over its base. -/
 theorem isHomLift_pointwiseToQuotientStack_map {w w' : PointwiseFibration G} (m : w ⟶ w') :
     (quotientStack G).p.IsHomLift m.base ((pointwiseToQuotientStack G).map m) := by
-  have : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsHomLift
+  have : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsHomLift
       m.base m := IsHomLift.map _ m
-  exact Functor.isHomLift_map_of_comp_eq (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq
+  exact CategoryTheory.Functor.isHomLift_map_of_comp_eq (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq
     m.base m
 
 /-- The object of the pointwise groupoid fibration underlying an object of its universe lift. -/
@@ -308,7 +310,7 @@ theorem isCoverDense_chartedPointFunctor :
     (chartedPointFunctor G).IsCoverDense
       (BigFppfOver.associatedTopology C S hS (quotientStack G).p .fppf) := by
   refine ⟨fun y => ?_⟩
-  rw [Functor.mem_inheritedTopology_iff_functorPushforward (quotientStack G).p
+  rw [CategoryTheory.Functor.mem_inheritedTopology_iff_functorPushforward (quotientStack G).p
     (BigFppfOver.baseOverTopology C S hS .fppf) (isFiberedInGroupoids_quotientStack G)]
   change _ ∈ BigFppfOver.topology C S hS _
   obtain ⟨R, hR, hess⟩ := essImage_toQuotientStack G ((quotientStack G).p.obj y) ⟨y, rfl⟩
@@ -364,9 +366,9 @@ theorem pointwiseSections_ext
       H.val.map ((pointwiseToQuotientStack G).map (pointwiseSpecial G k w.fiber)).op σ =
         H.val.map ((pointwiseToQuotientStack G).map (pointwiseSpecial G k w.fiber)).op τ) :
     σ = τ := by
-  have hmem := Functor.functorPullback_mem_inheritedTopology (quotientStack G).p
+  have hmem := CategoryTheory.Functor.functorPullback_mem_inheritedTopology (quotientStack G).p
     (BigFppfOver.baseOverTopology C S hS .fppf) ((pointwiseToQuotientStack G).obj w) hP
-  refine (H.isSheaf_sections.isSheafFor _ hmem).isSeparatedFor.ext ?_
+  refine ((SheafOfModules.isSheaf_sections H).isSheafFor _ hmem).isSeparatedFor.ext ?_
   intro z f hf
   obtain ⟨V, e, k, hk, hfac⟩ := hf
   let m := (pointwiseToQuotientStack G).map (pointwiseSpecial G k w.fiber)
@@ -402,10 +404,10 @@ noncomputable abbrev arrowChartPoint (V : Space.SmallEtale C S hS G.arrows.obj) 
 chart, up to the identification of the underlying objects. -/
 private theorem etaleChartStructureHom_apply_heq {U : AlgebraicSpaces C S hS} {𝒰 𝒳 : Type*}
     [Category 𝒰] [Category 𝒳] (p : 𝒰 ⥤ BigFppfOver C S hS) (r : 𝒳 ⥤ BigFppfOver C S hS)
-    (hp : p.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
     (eU : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
-    (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f) (W : Space.SmallEtale C S hS U.obj)
+      (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (f : 𝒰 ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f)) (W : Space.SmallEtale C S hS U.obj)
     (c : (Space.structureRingSheaf C S hS U).obj.obj (op W)) :
     HEq ((Space.etaleChartStructureHom C S hS p r hp hr eU f hf).hom.app (op W) c) c := by
   rw [Space.etaleChartStructureHom_app]
@@ -552,3 +554,4 @@ theorem quotientStackTarget_comparisonMorphism (d : Space.ChartDiagram C S hS G.
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

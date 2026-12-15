@@ -52,30 +52,32 @@ points.
 * [Stacks Project, Tag 040R](https://stacks.math.columbia.edu/tag/040R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The geometric point of `S` at a point `x` of its underlying space: the spectrum of an
 algebraic closure of the residue field at `x`, mapping to `S` by the residue-field
 embedding. -/
-public noncomputable def GeometricPoint.ofPoint (S : Scheme.{u}) (x : S) : GeometricPoint S where
+public noncomputable def GeometricPoint.ofPoint (S : AlgebraicGeometry.Scheme.{u}) (x : S) : GeometricPoint S where
   residueField := AlgebraicClosure (S.residueField x)
-  hom := (Scheme.SpecToEquivOfField (AlgebraicClosure (S.residueField x)) S).symm
+  hom := (AlgebraicGeometry.Scheme.SpecToEquivOfField (AlgebraicClosure (S.residueField x)) S).symm
     ⟨x, CommRingCat.ofHom (algebraMap (S.residueField x) (AlgebraicClosure (S.residueField x)))⟩
 
 /-- `AlgebraicGeometry.GeometricPoint.ofPoint` lies over the point it was built from. -/
 @[simp]
-public theorem GeometricPoint.ofPoint_liesOver (S : Scheme.{u}) (x : S) :
+public theorem GeometricPoint.ofPoint_liesOver (S : AlgebraicGeometry.Scheme.{u}) (x : S) :
     (GeometricPoint.ofPoint S x).LiesOver x := by
-  dsimp [GeometricPoint.ofPoint, GeometricPoint.LiesOver, Scheme.SpecToEquivOfField]
-  apply Scheme.fromSpecResidueField_apply
+  dsimp [GeometricPoint.ofPoint, GeometricPoint.LiesOver, AlgebraicGeometry.Scheme.SpecToEquivOfField]
+  apply AlgebraicGeometry.Scheme.fromSpecResidueField_apply
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Sheaves of sets on the small étale site of Stacks 021B can be sheafified, the site being
 essentially small.
@@ -116,7 +118,7 @@ public theorem isConservativeFamilyOfPoints_geometricSitePoints :
     (geometricSitePoints B S hS).IsConservativeFamilyOfPoints := by
   refine .mk' fun {X} R hR ↦ SmallEtale.mem_topology_of_jointlySurjective fun t ↦ ?_
   set s : GeometricPoint S := .ofPoint S ((B.inclusion.map X.obj.hom) t) with hs
-  obtain ⟨l, hl, hlt⟩ := Scheme.exists_fac_of_etale_of_isSepClosed
+  obtain ⟨l, hl, hlt⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed
     (B.inclusion.map X.obj.hom) s.hom t
     (by rw [hs]; exact (GeometricPoint.ofPoint_liesOver ..).symm)
   obtain ⟨Y, g, hg, y, hy⟩ := hR
@@ -164,3 +166,4 @@ public theorem isIso_iff_forall_bijective_sheafFiber
 end AlgebraicGeometry
 
 end
+end Stacks

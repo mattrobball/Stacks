@@ -22,6 +22,7 @@ presentation, if and only if each restriction `L(j i)^* K` is.
 * `AlgebraicGeometry.Space.isPerfectRelativeToCanonical_iff_forall_smallEtaleDerivedModulePullback`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
@@ -31,11 +32,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -45,7 +47,7 @@ attribute [local instance] AlgebraicGeometry.Space.sheafTensor_additive_inverseI
   Stacks.hasSheafCompose_forget₂_commRingCat RingedSite.sliceHasSheafify
   RingedSite.sliceWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {ι : Type u} {X : ι → AlgebraicSpaces B S hS} {Z : AlgebraicSpaces B S hS}
   {j : ∀ i, X i ⟶ Z}
   (hc : IsColimit (Cofan.mk ((algebraicSpacesToSheaf B S hS).obj Z)
@@ -103,3 +105,4 @@ theorem isPerfectRelativeToCanonical_iff_forall_smallEtaleDerivedModulePullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

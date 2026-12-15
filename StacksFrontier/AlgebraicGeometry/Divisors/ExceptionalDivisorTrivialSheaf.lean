@@ -155,7 +155,7 @@ theorem eq_top_of_nonempty_iso_unit (hdim : ringKrullDim A = 2) {X : Scheme.{u}}
   refine eq_top_of_forall_mem_nonvanishingLocus hdim f hsurj E hE (s.eval (op ⊤)) fun x => ?_
   rw [Stacks.SheafOfModules.nonvanishingLocus_sectionsOfTop_eval (X := X.toRingedSpace)
     (invertibleSheaf E) s]
-  refine (nonvanishingLocus_iso (L := (SheafOfModules.unit X.ringCatSheaf : X.Modules))
+  refine (AlgebraicGeometry.nonvanishingLocus_iso (L := (SheafOfModules.unit X.ringCatSheaf : X.Modules))
     (M := (invertibleSheaf' E : X.Modules)) e _ x).2 ?_
   exact (Set.ext_iff.1 (Stacks.SheafOfModules.nonvanishingLocus_unitSections X.toRingedSpace) x).2
     trivial
@@ -166,11 +166,11 @@ normal, and `E` an effective Cartier divisor on `X` supported on the closed fibr
 is trivial over an open `V ⊆ X` containing every point of codimension at most one, then
 `E = 0`. The coherence of `𝒪_X(E)` is an argument `hcoh` here. -/
 theorem eq_top_of_pullback_iso_unit [IsNormalDomain A]
-    (hdim : ringKrullDim A = 2) {X : Scheme.{u}} [IsNormal X] [IsLocallyNoetherian X]
-    (f : X ⟶ Spec (.of A)) (hf : IsModification f)
+    (hdim : ringKrullDim A = 2) {X : Scheme.{u}} [AlgebraicGeometry.IsNormal X] [IsLocallyNoetherian X]
+    (f : X ⟶ Spec (.of A)) (hf : AlgebraicGeometry.IsModification f)
     (E : X.IdealSheafData) [IsEffectiveCartierDivisor E]
     (hE : ∀ x : X, x ∈ E.support → f x = IsLocalRing.closedPoint A)
-    (hcoh : (invertibleSheaf' E : X.Modules).IsCoherent)
+    (hcoh : (Root.SheafOfModules.IsCoherent (invertibleSheaf' E : X.Modules)))
     (V : X.Opens) (hV : ∀ x : X, ringKrullDim (X.presheaf.stalk x) ≤ 1 → x ∈ V)
     (e : Nonempty ((Scheme.Modules.pullback V.ι).obj (invertibleSheaf' E : X.Modules) ≅
       (Scheme.Modules.pullback V.ι).obj (SheafOfModules.unit X.ringCatSheaf))) :
@@ -179,9 +179,9 @@ theorem eq_top_of_pullback_iso_unit [IsNormalDomain A]
   have := hf.isProper
   have := hf.source_isIntegral
   have : IsIso f.appTop := hf.isIso_appTop
-  have : IsDominant f := IsBirational.isDominant hf.isBirational
+  have : IsDominant f := AlgebraicGeometry.IsBirational.isDominant hf.isBirational
   have hsurj : Function.Surjective f := (inferInstance : Surjective f).surj
-  obtain ⟨e'⟩ := @nonempty_iso_unit_of_pullback_iso X _ _ (invertibleSheaf' E : X.Modules)
+  obtain ⟨e'⟩ := @AlgebraicGeometry.nonempty_iso_unit_of_pullback_iso X _ _ (invertibleSheaf' E : X.Modules)
     (invertibleSheaf_isInvertible E) hcoh V hV e
   exact eq_top_of_nonempty_iso_unit hdim f hsurj E hE ⟨e'.symm⟩
 
@@ -189,8 +189,8 @@ theorem eq_top_of_pullback_iso_unit [IsNormalDomain A]
 `𝒪_X(E)` of an effective Cartier divisor is invertible, hence coherent on the locally Noetherian
 scheme `X` (`Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible`). -/
 theorem eq_top_of_nonempty_pullback_iso_unit [IsNormalDomain A]
-    (hdim : ringKrullDim A = 2) {X : Scheme.{u}} [IsNormal X] [IsLocallyNoetherian X]
-    (f : X ⟶ Spec (.of A)) (hf : IsModification f)
+    (hdim : ringKrullDim A = 2) {X : Scheme.{u}} [AlgebraicGeometry.IsNormal X] [IsLocallyNoetherian X]
+    (f : X ⟶ Spec (.of A)) (hf : AlgebraicGeometry.IsModification f)
     (E : X.IdealSheafData) [IsEffectiveCartierDivisor E]
     (hE : ∀ x : X, x ∈ E.support → f x = IsLocalRing.closedPoint A)
     (V : X.Opens) (hV : ∀ x : X, ringKrullDim (X.presheaf.stalk x) ≤ 1 → x ∈ V)

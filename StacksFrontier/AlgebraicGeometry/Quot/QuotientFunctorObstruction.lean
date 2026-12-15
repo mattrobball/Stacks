@@ -58,6 +58,7 @@ with `p^*𝒥`. Following the remark, modules on `X_{T'}` and `X_T` are compared
 * [Stacks Project, Tag 08VU](https://stacks.math.columbia.edu/tag/08VU)
 -/
 
+namespace Stacks
 attribute [local instance 10000]
   AlgebraicGeometry.Space.QuotientSituation.mono_restrictBaseChangeModuleIso_inv
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
@@ -68,7 +69,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 
@@ -84,8 +85,9 @@ attribute [-instance] CategoryTheory.IsGrothendieckAbelian.hasExt
 universe e u
 
 namespace AlgebraicGeometry.Space.QuotientSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotientSituation B S hS) (hF : IsFlatOver B S hS D.X.property D.f.hom D.F)
   {T T' : SchemesOver D.Y} (h : T ⟶ T')
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
@@ -159,7 +161,7 @@ private theorem isFlat_restrictScalars_cokernel {K : Subobject (D.baseChangeModu
   have := hK.1
   exact Stacks.SheafOfModules.FlatRetract.isFlat_of_iso _
     ((SheafOfModules.restrictScalars _).mapIso
-      (Subobject.cokernelArrowMapIso (D.restrictBaseChangeModuleIso h).symm K).symm)
+      (CategoryTheory.Subobject.cokernelArrowMapIso (D.restrictBaseChangeModuleIso h).symm K).symm)
     ((isFlatOver_iff_isFlat_restrictScalars B S hS (D.projection T) _).1 hK.2)
 
 variable [HasExt.{e} (SheafOfModules.{u}
@@ -184,13 +186,13 @@ def quotientObstruction (K : Subobject (D.baseChangeModule T)) :=
 /-- The quotient of `F_{T'}|_{X_T}` by the transported kernel is the quotient `Q = F_T/K`. -/
 def obstructionKernelCokernelIso (K : Subobject (D.baseChangeModule T)) :
     cokernel (D.obstructionKernel h K).arrow ≅ D.quotientModule T K :=
-  Subobject.cokernelArrowMapIso (D.restrictBaseChangeModuleIso h).symm K
+  CategoryTheory.Subobject.cokernelArrowMapIso (D.restrictBaseChangeModuleIso h).symm K
 
 omit [HasExt.{e} (SheafOfModules.{u}
   (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS (D.space T)).O))] in
 /-- The quotient `Q` of `x ∈ Q(T)`, read on `F_{T'}|_{X_T}`, is quasi-coherent. -/
 theorem isQuasicoherentOnSite_cokernel_obstructionKernel {K : Subobject (D.baseChangeModule T)}
-    (hK : K ∈ D.quotients T) : (cokernel (D.obstructionKernel h K).arrow).IsQuasicoherentOnSite :=
+    (hK : K ∈ D.quotients T) : (SheafOfModules.IsQuasicoherentOnSite (cokernel (D.obstructionKernel h K).arrow)) :=
   hK.1.of_iso (D.obstructionKernelCokernelIso h K).symm
 
 omit [HasExt.{e} (SheafOfModules.{u}
@@ -238,7 +240,7 @@ theorem isQuotientLift_obstructionKernel_iff {K : Subobject (D.baseChangeModule 
       K' ∈ D.quotients T' ∧ D.quotientPullback h K' = K := by
   constructor
   · intro hK'
-    have hqc : (cokernel K'.arrow).IsQuasicoherentOnSite :=
+    have hqc : (SheafOfModules.IsQuasicoherentOnSite (cokernel K'.arrow)) :=
       isQuasicoherentOnSite_cokernel_of_isQuotientLift (D.relativeMap h)
         (D.relativeSquareThickening h) (D.relativeSquareLeft h)
         (relBaseRight (smallEtaleRingedToposHom B S hS (D.projection T')))
@@ -303,7 +305,7 @@ theorem mem_finitePresentationQuotients_of_quotientPullback_eq
     (Stacks.SheafOfModules.Intrinsic.isFinitePresentation_of_iso
       (D.obstructionKernelCokernelIso h K).symm
       (SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' _ hK.2))
-  exact SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation _
+  exact Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation _
 
 omit [HasExt.{e} (SheafOfModules.{u}
   (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS (D.space T)).O))] in
@@ -404,3 +406,5 @@ theorem quotientObstructionExtension_shortExact (K : Subobject (D.baseChangeModu
     (D.isFlat_baseChangeModule_relBaseRight hF T') (D.obstructionKernel h K)
 
 end AlgebraicGeometry.Space.QuotientSituation
+end
+end Stacks

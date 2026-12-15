@@ -40,6 +40,7 @@ whose term in degree `n` is the objectwise exterior power `⋀^{n+1} F`, the Kos
   first differential with the augmentation vanishes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CliffordAlgebra ExteriorAlgebra
@@ -47,6 +48,7 @@ open CategoryTheory CliffordAlgebra ExteriorAlgebra
 universe w v u
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N]
@@ -54,7 +56,7 @@ variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 /-- Contraction by a linear form carries the `(n+1)`-st exterior power into the `n`-th. -/
 theorem contractLeft_mem (d : Module.Dual R M) (n : ℕ) :
     ⋀[R]^(n + 1) M ≤ (⋀[R]^n M).comap (contractLeft d) := by
-  set P := LinearMap.range (ι R : M →ₗ[R] ExteriorAlgebra R M) with hP
+  set P := LinearMap.range (_root_.ExteriorAlgebra.ι R : M →ₗ[R] ExteriorAlgebra R M) with hP
   induction n with
   | zero =>
       change P ^ 1 ≤ _
@@ -109,7 +111,7 @@ theorem map_contract (g : M →ₗ[R] N) (d : Module.Dual R N) (n : ℕ) (x : �
     exteriorPower.map n g (contract (d ∘ₗ g) n x) =
       contract d n (exteriorPower.map (n + 1) g x) :=
   Subtype.ext (by
-    simp only [coe_map, coe_contract]
+    simp only [exteriorPower.coe_map, coe_contract]
     exact map_contractLeft g d _)
 
 /-- Contraction of a product of `n + 1` vectors in the exterior algebra is the alternating
@@ -153,22 +155,22 @@ theorem contractLeft_ιMulti (d : Module.Dual R M) (n : ℕ) (m : Fin (n + 1) �
 /-- Contraction of a wedge of `n + 1` vectors is the alternating sum of the wedges with one
 factor removed, weighted by the value of the linear form at the removed factor. -/
 theorem contract_ιMulti (d : Module.Dual R M) (n : ℕ) (m : Fin (n + 1) → M) :
-    contract d n (ιMulti R (n + 1) m) =
-      ∑ i : Fin (n + 1), ((-1 : R) ^ (i : ℕ) * d (m i)) • ιMulti R n (m ∘ i.succAbove) :=
+    contract d n (exteriorPower.ιMulti R (n + 1) m) =
+      ∑ i : Fin (n + 1), ((-1 : R) ^ (i : ℕ) * d (m i)) • exteriorPower.ιMulti R n (m ∘ i.succAbove) :=
   Subtype.ext (by simpa using contractLeft_ιMulti d n m)
 
 /-- Contracting an element of the second exterior power and pairing the result with the same
 linear form gives zero. -/
 @[ega "III 1.1.1" "The clause i_f ∘ i_f = 0"]
 theorem apply_oneEquiv_contract_eq_zero (d : Module.Dual R M) (x : ⋀[R]^2 M) :
-    d (oneEquiv R M (contract d 1 x)) = 0 := by
+    d (exteriorPower.oneEquiv R M (contract d 1 x)) = 0 := by
   have hx : x ∈ (⊤ : Submodule R (⋀[R]^2 M)) := Submodule.mem_top
-  rw [← ιMulti_span R 2 M] at hx
+  rw [← exteriorPower.ιMulti_span R 2 M] at hx
   induction hx using Submodule.span_induction with
   | mem y hy =>
       obtain ⟨m, rfl⟩ := hy
       rw [contract_ιMulti, Fin.sum_univ_two]
-      simp only [map_add, map_smul, oneEquiv_ιMulti, Function.comp_apply, Fin.isValue,
+      simp only [map_add, map_smul, exteriorPower.oneEquiv_ιMulti, Function.comp_apply, Fin.isValue,
         Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_mul, smul_eq_mul]
       simp
       ring
@@ -179,6 +181,7 @@ theorem apply_oneEquiv_contract_eq_zero (d : Module.Dual R M) (x : ⋀[R]^2 M) :
 end exteriorPower
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 variable {C : Type u} [Category.{v} C]
 
@@ -294,3 +297,4 @@ theorem presheafKoszulDiff_comp_presheafKoszulAugmentation
 end AddCommGrpCat
 
 end
+end Stacks

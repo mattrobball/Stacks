@@ -28,13 +28,15 @@ dévissage.
   Theorem 1.1 and Lemma 2.1, Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **Exposé XVIII-A, Theorem 1.1 / Lemma 2.1, for coefficients killed by `n`.** For every
 strictly henselian Noetherian local ring `A` of dimension `d ≥ 1` in which `n` is invertible,
@@ -48,3 +50,4 @@ def PuncturedSpectrumVanishingBound (n : ℕ) : Prop :=
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

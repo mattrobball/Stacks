@@ -50,7 +50,7 @@ open Stacks.ModuleSkyscraper (modulesStalkFunctor)
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -75,7 +75,7 @@ structure IdealPowerStageModules where
   /-- The module on the `n`-th stage. -/
   obj (n : ℕ) : (J ^ (n + 1)).subscheme.Modules
   /-- Every term is coherent. -/
-  isCoherent (n : ℕ) : _root_.SheafOfModules.IsCoherent.{u} (obj n)
+  isCoherent (n : ℕ) : Root.SheafOfModules.IsCoherent.{u} (obj n)
   /-- The transition isomorphism `cₙ^* ℒₙ₊₁ ≅ ℒₙ`. -/
   transitionIso (n : ℕ) :
     (Scheme.Modules.pullback (idealPowerStageSucc J n)).obj (obj (n + 1)) ≅ obj n
@@ -89,7 +89,7 @@ quotient map.
 The sequence is arbitrary, so the terms of `Functor.ofOpSequence f` meet the `Mₙ` only while
 these are variables. -/
 theorem isCoherentAdicSystem_ofOpSequence {M : ℕ → X.Modules} (f : ∀ n, M (n + 1) ⟶ M n)
-    (hcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u} (M n))
+    (hcoh : ∀ n, Root.SheafOfModules.IsCoherent.{u} (M n))
     (hbot : ∀ n, idealPowerMultiple J (n + 1) (M n) = ⊥)
     (hquot : ∀ n, ∃ e : idealPowerQuotient J (n + 1) (M (n + 1)) ≅ M n,
       cokernel.π (C := X.Modules) (idealPowerMultiple J (n + 1) (M (n + 1))).ι ≫ e.hom = f n) :
@@ -111,7 +111,7 @@ def pushPullbackIso (n : ℕ) :
   (asIso (pullbackCompHom (idealPowerStageSucc J n) (J ^ (n + 1 + 1)).subschemeι
       (J ^ (n + 1)).subschemeι (idealPowerStageSucc_subschemeι J n) (L.pushObj (n + 1)))).symm ≪≫
     ((Scheme.Modules.pullback (idealPowerStageSucc J n)).mapIso
-        (closedImmersionCounitIso (J ^ (n + 1 + 1)).subschemeι (L.obj (n + 1))) ≪≫
+        (AlgebraicGeometry.closedImmersionCounitIso (J ^ (n + 1 + 1)).subschemeι (L.obj (n + 1))) ≪≫
       L.transitionIso n)
 
 /-- `Stacks.Coherent.IdealPowerStageModules.pushPullbackIso` written out. -/
@@ -139,7 +139,7 @@ theorem unit_comp_map_pushPullbackIso (n : ℕ) :
           (L.pushObj (n + 1)) ≫
         (Scheme.Modules.pushforward (J ^ (n + 1)).subschemeι).map (L.pushPullbackIso n).hom =
       L.pushTransition n := by
-  refine unit_comp_map_eq_pushUnit_comp_map (J ^ (n + 1 + 1)).subschemeι
+  refine AlgebraicGeometry.unit_comp_map_eq_pushUnit_comp_map (J ^ (n + 1 + 1)).subschemeι
     (idealPowerStageSucc J n) (idealPowerStageSucc_subschemeι J n) (L.obj (n + 1)) (L.obj n)
     (L.transitionIso n).hom (Θ := pullbackCompHom (idealPowerStageSucc J n)
       (J ^ (n + 1 + 1)).subschemeι (J ^ (n + 1)).subschemeι
@@ -156,9 +156,9 @@ def pushSystem : ℕᵒᵖ ⥤ X.Modules :=
 
 /-- The direct image of a coherent module on a closed subscheme is coherent. -/
 theorem isCoherent_pushObj [IsLocallyNoetherian X] (n : ℕ) :
-    _root_.SheafOfModules.IsCoherent.{u} (L.pushObj n) :=
+    Root.SheafOfModules.IsCoherent.{u} (L.pushObj n) :=
   have := L.isCoherent n
-  isCoherent_pushforward_of_isClosedImmersion (J ^ (n + 1)).subschemeι (L.obj n)
+  AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion (J ^ (n + 1)).subschemeι (L.obj n)
 
 /-- The direct image of the `n`-th term is annihilated by `ℐ ⁿ⁺¹`. -/
 theorem idealPowerMultiple_pushObj (n : ℕ) :
@@ -224,22 +224,22 @@ theorem exists_stalk_linearEquiv_pi [IsLocallyNoetherian X]
     (hfree : ∀ n, AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (L.obj n)) (m : ℕ)
     (y : X) :
     ∃ r : ℕ, Nonempty ((modulesStalkFunctor X y).obj (L.pushObj m) ≃ₗ[X.presheaf.stalk y]
-      (Fin r → X.presheaf.stalk y ⧸ IdealSheafData.stalk J y ^ (m + 1))) := by
+      (Fin r → X.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk J y ^ (m + 1))) := by
   classical
   have := L.isCoherent_pushObj (m + 1)
   have := isQuasicoherent_pushObj L (m + 1)
   set M := (modulesStalkFunctor X y).obj (L.pushObj (m + 1))
-  set R := X.presheaf.stalk y ⧸ IdealSheafData.stalk J y ^ (m + 1)
+  set R := X.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk J y ^ (m + 1)
   let e1 := ((modulesStalkFunctor X y).mapIso (L.quotientIso m)).toLinearEquiv.symm ≪≫ₗ
     (Stacks.Algebraization.idealPowerQuotientStalkLinearEquiv J (m + 1) (L.pushObj (m + 1)) y).symm
-  set Q := M ⧸ (IdealSheafData.stalk J y ^ (m + 1) • (⊤ : Submodule (X.presheaf.stalk y) M))
+  set Q := M ⧸ (AlgebraicGeometry.IdealSheafData.stalk J y ^ (m + 1) • (⊤ : Submodule (X.presheaf.stalk y) M))
   have hfreeN : Module.Free R Q := by
     by_cases hy : y ∈ J.support
     · exact Stacks.Algebraization.free_quotient_stalk_of_pushforward_iso J (L.pushObj (m + 1))
         (Nat.succ_ne_zero m) hy (L.obj m) (hfree m) (L.quotientIso m)
     · have : Subsingleton R := by
         simp only [R]
-        rw [(IdealSheafData.stalk_eq_top_iff_notMem_support J y).mpr hy, Ideal.top_pow]
+        rw [(AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support J y).mpr hy, Ideal.top_pow]
         exact Ideal.Quotient.subsingleton_iff.mpr rfl
       exact Module.Free.of_subsingleton' _ _
   have : Module.Finite (X.presheaf.stalk y) M :=
@@ -289,7 +289,7 @@ theorem exists_pullback_iso_of_completion_iso [IsLocallyNoetherian X] (V : X.Ope
         e.app (op 0) ≪≫ (Scheme.Modules.restrictFunctorIsoPullback V.ι).app (L.pushObj 0)) ≪≫
     (Scheme.Modules.pullbackComp j V.ι).app (L.pushObj 0) ≪≫
     (Scheme.Modules.pullbackCongr hj).app (L.pushObj 0) ≪≫
-    closedImmersionCounitIso (J ^ (0 + 1)).subschemeι (L.obj 0)⟩⟩
+    AlgebraicGeometry.closedImmersionCounitIso (J ^ (0 + 1)).subschemeι (L.obj 0)⟩⟩
 
 end IdealPowerStageModules
 

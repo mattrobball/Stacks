@@ -218,10 +218,10 @@ namespace AlgebraicGeometry
 variable {X S : Scheme.{u}}
 
 /-- The stalk map of a morphism unramified at a point is formally unramified there. -/
-theorem formallyUnramified_stalkMap_of_unramifiedAt (f : X ⟶ S) {x : X}
-    (h : UnramifiedAt f x) : (f.stalkMap x).hom.FormallyUnramified := by
+theorem _root_.Stacks.AlgebraicGeometry.formallyUnramified_stalkMap_of_unramifiedAt (f : X ⟶ S) {x : X}
+    (h : Stacks.AlgebraicGeometry.UnramifiedAt f x) : (f.stalkMap x).hom.FormallyUnramified := by
   obtain ⟨U₀, hU₀, hxU₀, V₀, hV₀, e, halg⟩ := h
-  rw [formallyUnramified_stalkMap_iff V₀ hV₀ U₀ hU₀ e hxU₀]
+  rw [Stacks.AlgebraicGeometry.formallyUnramified_stalkMap_iff V₀ hV₀ U₀ hU₀ e hxU₀]
   let _ : Algebra Γ(S, V₀) Γ(X, U₀) := (f.appLE V₀ U₀ e).hom.toAlgebra
   have _ : Algebra.Unramified Γ(S, V₀) Γ(X, U₀) := halg
   rw [Algebra.unramifiedLocus_eq_univ_iff.mpr Algebra.Unramified.formallyUnramified]
@@ -229,19 +229,19 @@ theorem formallyUnramified_stalkMap_of_unramifiedAt (f : X ⟶ S) {x : X}
 
 /-- Unramifiedness at a point, read on an arbitrary pair of affine charts: it is membership of
 the corresponding prime in the unramified locus of the map of sections. -/
-theorem unramifiedAt_iff_mem_unramifiedLocus (f : X ⟶ S) [LocallyOfFiniteType f] {x : X}
+theorem _root_.Stacks.AlgebraicGeometry.unramifiedAt_iff_mem_unramifiedLocus (f : X ⟶ S) [LocallyOfFiniteType f] {x : X}
     (V : S.Opens) (hV : IsAffineOpen V) (U : X.Opens) (hU : IsAffineOpen U)
     (hUV : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U) :
     letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
-    UnramifiedAt f x ↔
+    Stacks.AlgebraicGeometry.UnramifiedAt f x ↔
       hU.primeIdealOf ⟨x, hx⟩ ∈ Algebra.unramifiedLocus Γ(S, V) Γ(X, U) := by
   let _ : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
-  rw [← formallyUnramified_stalkMap_iff V hV U hU hUV hx]
-  refine ⟨formallyUnramified_stalkMap_of_unramifiedAt f, fun hstalk ↦ ?_⟩
+  rw [← Stacks.AlgebraicGeometry.formallyUnramified_stalkMap_iff V hV U hU hUV hx]
+  refine ⟨Stacks.AlgebraicGeometry.formallyUnramified_stalkMap_of_unramifiedAt f, fun hstalk ↦ ?_⟩
   have _ : Algebra.FiniteType Γ(S, V) Γ(X, U) :=
     RingHom.finiteType_algebraMap.mp (f.finiteType_appLE hV hU hUV)
   have _ : Algebra.IsUnramifiedAt Γ(S, V) (hU.primeIdealOf ⟨x, hx⟩).asIdeal :=
-    (formallyUnramified_stalkMap_iff V hV U hU hUV hx).mp hstalk
+    (Stacks.AlgebraicGeometry.formallyUnramified_stalkMap_iff V hV U hU hUV hx).mp hstalk
   obtain ⟨r, hr, hur⟩ := Algebra.exists_unramified_of_isUnramifiedAt
     (R := Γ(S, V)) (hU.primeIdealOf ⟨x, hx⟩).asIdeal
   have hrle : X.basicOpen r ≤ f ⁻¹ᵁ V := (X.basicOpen_le r).trans hUV
@@ -266,16 +266,16 @@ theorem unramifiedAt_iff_mem_unramifiedLocus (f : X ⟶ S) [LocallyOfFiniteType 
 
 /-- A flat morphism locally of finite type over a locally Noetherian base is étale at a point
 exactly when it is unramified there. -/
-theorem etaleAt_iff_unramifiedAt (f : X ⟶ S) [IsLocallyNoetherian S] [LocallyOfFiniteType f]
-    [Flat f] (x : X) : EtaleAt f x ↔ UnramifiedAt f x := by
+theorem _root_.Stacks.AlgebraicGeometry.etaleAt_iff_unramifiedAt (f : X ⟶ S) [IsLocallyNoetherian S] [LocallyOfFiniteType f]
+    [Flat f] (x : X) : Stacks.AlgebraicGeometry.EtaleAt f x ↔ Stacks.AlgebraicGeometry.UnramifiedAt f x := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · obtain ⟨U, hU, hxU, V, hV, e, hEt⟩ := h
     refine ⟨U, hU, hxU, V, hV, e, ?_⟩
     let _ : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     have _ : Algebra.Etale Γ(S, V) Γ(X, U) := RingHom.etale_algebraMap.mpr hEt
     exact ⟨inferInstance, inferInstance⟩
-  · rw [← isEtaleAt_iff_etaleAt]
-    exact ⟨Flat.stalkMap f x, formallyUnramified_stalkMap_of_unramifiedAt f h,
+  · rw [← Stacks.AlgebraicGeometry.isEtaleAt_iff_etaleAt]
+    exact ⟨Flat.stalkMap f x, Stacks.AlgebraicGeometry.formallyUnramified_stalkMap_of_unramifiedAt f h,
       LocallyOfFiniteType.stalkMap f x⟩
 
 end AlgebraicGeometry
@@ -294,7 +294,7 @@ variable {X Y : Scheme.{u}} {f : Y ⟶ X}
 which `f` is not unramified. -/
 theorem mem_support_differentIdealSheaf_iff_not_unramifiedAt
     (ω : RelativeDualizingModuleData f) (τ : RelativeTraceSection ω) (y : Y) :
-    y ∈ (differentIdealSheaf ω τ).support ↔ ¬ UnramifiedAt f y := by
+    y ∈ (differentIdealSheaf ω τ).support ↔ ¬ AlgebraicGeometry.UnramifiedAt f y := by
   obtain ⟨U, hyU, -⟩ := exists_affine_subset (f y) ⊤ trivial
   obtain ⟨V, hyV, hVU⟩ := exists_affine_subset y (f ⁻¹ᵁ U.val) hyU
   obtain ⟨F⟩ := ω.factorization U V hVU
@@ -311,15 +311,15 @@ theorem mem_support_differentIdealSheaf_iff_not_unramifiedAt
   rw [mem_support_iff_primeIdealOf (differentIdealSheaf ω τ) V y hyV,
     differentIdealSheaf_ideal_eq_cokerSpanIdeal ω τ U V hVU F,
     zeroLocus_cokerSpanIdeal_traceElement F, Set.mem_compl_iff,
-    ← unramifiedAt_iff_mem_unramifiedLocus f U.val U.property V.val V.property hVU hyV]
+    ← AlgebraicGeometry.unramifiedAt_iff_mem_unramifiedLocus f U.val U.property V.val V.property hVU hyV]
 
 /-- The underlying set of the closed subscheme cut out by the different is the set of points at
 which `f` is not étale. -/
 theorem mem_support_differentIdealSheaf_iff_not_etaleAt
     (ω : RelativeDualizingModuleData f) (τ : RelativeTraceSection ω) (y : Y) :
-    y ∈ (differentIdealSheaf ω τ).support ↔ ¬ EtaleAt f y := by
+    y ∈ (differentIdealSheaf ω τ).support ↔ ¬ AlgebraicGeometry.EtaleAt f y := by
   rw [mem_support_differentIdealSheaf_iff_not_unramifiedAt ω τ y,
-    etaleAt_iff_unramifiedAt f y]
+    AlgebraicGeometry.etaleAt_iff_unramifiedAt f y]
 
 /-- For a flat quasi-finite morphism of locally Noetherian schemes, the closed subscheme
 `R ⊆ Y` cut out by the different `𝔇_f` is exactly the set of points at which `f` is not
@@ -328,7 +328,7 @@ theorem mem_support_differentIdealSheaf_iff_not_etaleAt
 theorem range_eq_setOf_not_etaleAt (ω : RelativeDualizingModuleData f)
     (τ : RelativeTraceSection ω) {R : Scheme.{u}} (i : R ⟶ Y) [IsClosedImmersion i]
     (hi : i.ker = differentIdealSheaf ω τ) :
-    Set.range i.base = {y : Y | ¬ EtaleAt f y} := by
+    Set.range i.base = {y : Y | ¬ AlgebraicGeometry.EtaleAt f y} := by
   rw [closedImmersion_range_eq_support i, hi]
   exact Set.ext fun y ↦ mem_support_differentIdealSheaf_iff_not_etaleAt ω τ y
 
@@ -338,7 +338,7 @@ which `f` is not unramified. -/
 theorem range_eq_setOf_not_unramifiedAt (ω : RelativeDualizingModuleData f)
     (τ : RelativeTraceSection ω) {R : Scheme.{u}} (i : R ⟶ Y) [IsClosedImmersion i]
     (hi : i.ker = differentIdealSheaf ω τ) :
-    Set.range i.base = {y : Y | ¬ UnramifiedAt f y} := by
+    Set.range i.base = {y : Y | ¬ AlgebraicGeometry.UnramifiedAt f y} := by
   rw [closedImmersion_range_eq_support i, hi]
   exact Set.ext fun y ↦ mem_support_differentIdealSheaf_iff_not_unramifiedAt ω τ y
 
@@ -346,14 +346,14 @@ theorem range_eq_setOf_not_unramifiedAt (ω : RelativeDualizingModuleData f)
 non-étale locus. -/
 theorem range_subschemeι_differentIdealSheaf_eq_setOf_not_etaleAt
     (ω : RelativeDualizingModuleData f) (τ : RelativeTraceSection ω) :
-    Set.range (differentIdealSheaf ω τ).subschemeι.base = {y : Y | ¬ EtaleAt f y} :=
+    Set.range (differentIdealSheaf ω τ).subschemeι.base = {y : Y | ¬ AlgebraicGeometry.EtaleAt f y} :=
   range_eq_setOf_not_etaleAt ω τ _ (ker_subschemeι_differentIdealSheaf ω τ)
 
 /-- The closed subscheme cut out by the different, in its canonical presentation, is the
 non-unramified locus. -/
 theorem range_subschemeι_differentIdealSheaf_eq_setOf_not_unramifiedAt
     (ω : RelativeDualizingModuleData f) (τ : RelativeTraceSection ω) :
-    Set.range (differentIdealSheaf ω τ).subschemeι.base = {y : Y | ¬ UnramifiedAt f y} :=
+    Set.range (differentIdealSheaf ω τ).subschemeι.base = {y : Y | ¬ AlgebraicGeometry.UnramifiedAt f y} :=
   range_eq_setOf_not_unramifiedAt ω τ _ (ker_subschemeι_differentIdealSheaf ω τ)
 
 end Tag

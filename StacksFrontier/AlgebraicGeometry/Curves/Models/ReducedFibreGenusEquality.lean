@@ -59,17 +59,17 @@ pairs the corrected statement with the refutation of the separability clause.
 
 namespace AlgebraicGeometry.NumericalType
 
-variable (T : NumericalType)
+variable (T : Stacks.AlgebraicGeometry.NumericalType)
 
 /-- The slack of adding the component `W` to the set `s` in the induction of [Stacks, Tag 0CEA]:
 `Σ_{j ∈ s} a_{Wj} - t - (w_W - 1)`, with `t` the number of `j ∈ s` meeting `W`. -/
-def addSlack (W : Fin T.componentCount) (s : Finset (Fin T.componentCount)) : ℤ :=
+def _root_.Stacks.AlgebraicGeometry.NumericalType.addSlack (W : Fin T.componentCount) (s : Finset (Fin T.componentCount)) : ℤ :=
   ∑ j ∈ s, T.intersection W j - ((s.filter fun j => 0 < T.intersection W j).card : ℤ) -
     (T.weight W - 1)
 
 /-- Every positive intersection number `a_{Wj}` with `W ∉ s`, `j ∈ s` exceeds the slack by at
 least `a_{Wj} - w_W`: the entries of the row of `W` are multiples of `w_W`. -/
-theorem intersection_sub_weight_le_addSlack (s : Finset (Fin T.componentCount))
+theorem _root_.Stacks.AlgebraicGeometry.NumericalType.intersection_sub_weight_le_addSlack (s : Finset (Fin T.componentCount))
     {W : Fin T.componentCount} (hW : W ∉ s) {j : Fin T.componentCount} (hj : j ∈ s)
     (hpos : 0 < T.intersection W j) :
     T.intersection W j - T.weight W ≤ T.addSlack W s := by
@@ -96,7 +96,7 @@ theorem intersection_sub_weight_le_addSlack (s : Finset (Fin T.componentCount))
     rw [Finset.card_erase_of_mem hjP]
     omega
   have hmul : 0 ≤ ((P.card : ℤ) - 1) * (T.weight W - 1) := mul_nonneg (by omega) (by omega)
-  unfold addSlack
+  unfold Stacks.AlgebraicGeometry.NumericalType.addSlack
   rw [hcard] at h3
   change T.intersection W j - T.weight W ≤
     ∑ j ∈ s, T.intersection W j - (P.card : ℤ) - (T.weight W - 1)
@@ -104,7 +104,7 @@ theorem intersection_sub_weight_le_addSlack (s : Finset (Fin T.componentCount))
 
 /-- **Equality in the slack of [Stacks, Tag 0CEA].** If `W ∉ s` meets `s` and the slack of adding
 `W` to `s` is not positive, then every `j ∈ s` meeting `W` has `a_{Wj} = w_W`. -/
-theorem intersection_eq_weight_of_addSlack_nonpos (s : Finset (Fin T.componentCount))
+theorem _root_.Stacks.AlgebraicGeometry.NumericalType.intersection_eq_weight_of_addSlack_nonpos (s : Finset (Fin T.componentCount))
     {W : Fin T.componentCount} (hW : W ∉ s) (h : T.addSlack W s ≤ 0)
     {j : Fin T.componentCount} (hj : j ∈ s) (hpos : 0 < T.intersection W j) :
     T.intersection W j = T.weight W := by
@@ -114,25 +114,25 @@ theorem intersection_eq_weight_of_addSlack_nonpos (s : Finset (Fin T.componentCo
 
 /-- The defect `(1 - χ(s)) - g_top(s) - Σ_{i ∈ s} g'_i` of a set of components in the induction
 of [Stacks, Tag 0CEA]. -/
-def genusDefect (χ : Finset (Fin T.componentCount) → ℤ) (gg : Fin T.componentCount → ℤ)
+def _root_.Stacks.AlgebraicGeometry.NumericalType.genusDefect (χ : Finset (Fin T.componentCount) → ℤ) (gg : Fin T.componentCount → ℤ)
     (s : Finset (Fin T.componentCount)) : ℤ :=
   (1 - χ s) - (1 - (s.card : ℤ) + T.edgeCountOn s + ∑ i ∈ s, gg i)
 
 /-- How the defect changes when a component is added. -/
-theorem genusDefect_insert (χ : Finset (Fin T.componentCount) → ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.NumericalType.genusDefect_insert (χ : Finset (Fin T.componentCount) → ℤ)
     (c gg : Fin T.componentCount → ℤ)
     (hstep : ∀ s W, W ∉ s → χ (insert W s) = χ s - ∑ j ∈ s, T.intersection W j + c W)
     (s : Finset (Fin T.componentCount)) {W : Fin T.componentCount} (hW : W ∉ s) :
     T.genusDefect χ gg (insert W s) =
       T.genusDefect χ gg s + T.addSlack W s + (T.weight W - c W - gg W) := by
-  unfold genusDefect addSlack
-  rw [Finset.card_insert_of_notMem hW, edgeCountOn_insert T s hW, Finset.sum_insert hW,
+  unfold Stacks.AlgebraicGeometry.NumericalType.genusDefect Stacks.AlgebraicGeometry.NumericalType.addSlack
+  rw [Finset.card_insert_of_notMem hW, Stacks.AlgebraicGeometry.NumericalType.edgeCountOn_insert T s hW, Finset.sum_insert hW,
     hstep s W hW]
   push_cast
   ring
 
 /-- The slack of adding a component which meets the set is nonnegative. -/
-theorem addSlack_nonneg (s : Finset (Fin T.componentCount)) {W : Fin T.componentCount}
+theorem _root_.Stacks.AlgebraicGeometry.NumericalType.addSlack_nonneg (s : Finset (Fin T.componentCount)) {W : Fin T.componentCount}
     (hW : W ∉ s) {j : Fin T.componentCount} (hj : j ∈ s) (hpos : 0 < T.intersection W j) :
     0 ≤ T.addSlack W s := by
   have h1 := T.intersection_sub_weight_le_addSlack s hW hj hpos
@@ -140,7 +140,7 @@ theorem addSlack_nonneg (s : Finset (Fin T.componentCount)) {W : Fin T.component
   omega
 
 /-- A set of components which is neither empty nor everything meets its complement. -/
-theorem exists_intersection_pos_of_ne_univ (s : Finset (Fin T.componentCount))
+theorem _root_.Stacks.AlgebraicGeometry.NumericalType.exists_intersection_pos_of_ne_univ (s : Finset (Fin T.componentCount))
     {j₀ : Fin T.componentCount} (hj₀ : j₀ ∈ s) (hne : s ≠ Finset.univ) :
     ∃ i ∈ s, ∃ W ∉ s, 0 < T.intersection W i := by
   have hcon : ∃ i ∈ s, ∃ j ∉ s, T.intersection i j ≠ 0 := by
@@ -155,7 +155,7 @@ theorem exists_intersection_pos_of_ne_univ (s : Finset (Fin T.componentCount))
   exact lt_of_le_of_ne (T.intersection_nonneg i W (fun h => hne' h.symm)) (Ne.symm hiW)
 
 /-- Adding a component which meets the set does not decrease the defect. -/
-private theorem genusDefect_le_genusDefect_insert (χ : Finset (Fin T.componentCount) → ℤ)
+private theorem _root_.Stacks.AlgebraicGeometry.NumericalType.genusDefect_le_genusDefect_insert (χ : Finset (Fin T.componentCount) → ℤ)
     (c gg : Fin T.componentCount → ℤ)
     (hstep : ∀ s W, W ∉ s → χ (insert W s) = χ s - ∑ j ∈ s, T.intersection W j + c W)
     (hgg : ∀ i, gg i ≤ T.weight i - c i) (s : Finset (Fin T.componentCount))
@@ -172,7 +172,7 @@ variable (χ : Finset (Fin T.componentCount) → ℤ) (c gg : Fin T.componentCou
 include hstep hgg in
 /-- The defect of all the components bounds the defect of any set containing a given
 component. -/
-theorem genusDefect_le_genusDefect_univ (j₀ : Fin T.componentCount) :
+theorem _root_.Stacks.AlgebraicGeometry.NumericalType.genusDefect_le_genusDefect_univ (j₀ : Fin T.componentCount) :
     ∀ s : Finset (Fin T.componentCount), j₀ ∈ s →
       T.genusDefect χ gg s ≤ T.genusDefect χ gg Finset.univ := by
   classical
@@ -208,15 +208,15 @@ include hstep hgg in
 `Δ = (1 - χ(all)) - g_top - Σ g'_i` be the defect of that inequality. Then
 `w_i - c_i - g'_i ≤ Δ` for every component `i`, and every component `i ≠ j₀` can be added, in
 some order of the induction, to a set `s ∌ i` it meets with slack at most `Δ`. -/
-theorem le_genusDefect_univ (j₀ : Fin T.componentCount) (hw₀ : T.weight j₀ = 1)
+theorem _root_.Stacks.AlgebraicGeometry.NumericalType.le_genusDefect_univ (j₀ : Fin T.componentCount) (hw₀ : T.weight j₀ = 1)
     (hbase : χ {j₀} = c j₀) :
     (∀ i, T.weight i - c i - gg i ≤ T.genusDefect χ gg Finset.univ) ∧
       ∀ i, i ≠ j₀ → ∃ s : Finset (Fin T.componentCount), i ∉ s ∧
         (∃ j ∈ s, 0 < T.intersection i j) ∧ T.addSlack i s ≤ T.genusDefect χ gg Finset.univ := by
   classical
   have hD₀ : T.genusDefect χ gg {j₀} = T.weight j₀ - c j₀ - gg j₀ := by
-    unfold genusDefect
-    rw [Finset.card_singleton, edgeCountOn_singleton, Finset.sum_singleton, hbase, hw₀]
+    unfold Stacks.AlgebraicGeometry.NumericalType.genusDefect
+    rw [Finset.card_singleton, Stacks.AlgebraicGeometry.NumericalType.edgeCountOn_singleton, Finset.sum_singleton, hbase, hw₀]
     push_cast
     ring
   have hmono := T.genusDefect_le_genusDefect_univ χ c gg hstep hgg j₀
@@ -264,10 +264,10 @@ theorem le_genusDefect_univ (j₀ : Fin T.componentCount) (hw₀ : T.weight j₀
     linarith [hgg i]
 
 /-- The defect of all the components is the defect of the inequality of [Stacks, Tag 0CEA]. -/
-theorem genusDefect_univ :
+theorem _root_.Stacks.AlgebraicGeometry.NumericalType.genusDefect_univ :
     T.genusDefect χ gg Finset.univ = (1 - χ Finset.univ) - (T.topologicalGenus + ∑ i, gg i) := by
-  unfold genusDefect topologicalGenus
-  rw [Finset.card_univ, Fintype.card_fin, edgeCountOn_univ]
+  unfold Stacks.AlgebraicGeometry.NumericalType.genusDefect Stacks.AlgebraicGeometry.NumericalType.topologicalGenus
+  rw [Finset.card_univ, Fintype.card_fin, Stacks.AlgebraicGeometry.NumericalType.edgeCountOn_univ]
 
 end AlgebraicGeometry.NumericalType
 
@@ -281,7 +281,7 @@ namespace AlgebraicGeometry
 points of the components through `x` are generizations of `x`, hence images of points of
 `Spec 𝒪_{X,x}`, all of which are specializations of the image of its generic point; a generic
 point of an irreducible component has no proper generization. -/
-theorem eq_of_mem_irreducibleComponents_of_isDomain_stalk {Y : Scheme.{u}} (x : Y)
+theorem _root_.Stacks.AlgebraicGeometry.eq_of_mem_irreducibleComponents_of_isDomain_stalk {Y : Scheme.{u}} (x : Y)
     [IsDomain (Y.presheaf.stalk x)] {Z₁ Z₂ : irreducibleComponents Y} (h₁ : x ∈ Z₁.val)
     (h₂ : x ∈ Z₂.val) : Z₁ = Z₂ := by
   set η := Y.fromSpecStalk x (genericPoint (Spec (Y.presheaf.stalk x)))
@@ -367,7 +367,7 @@ theorem topologicalKrullDim_specialFiberComponent_eq_one
 
 /-- Each irreducible component of the special fibre is a curve over the residue field. -/
 theorem isCurve_specialFiberComponentToSpec (Z : irreducibleComponents S.specialFiber) :
-    IsCurve S.k (S.specialFiberComponentToSpec Z) :=
+    AlgebraicGeometry.IsCurve S.k (S.specialFiberComponentToSpec Z) :=
   { toIsVariety := { }
     topologicalKrullDim_eq_one := S.topologicalKrullDim_specialFiberComponent_eq_one Z }
 
@@ -377,21 +377,21 @@ point `y` of `C_Z` over `x` is `k`-rational and `C_Z ⟶ Spec(k)` is smooth at `
 of `X_k` at `x` is regular, hence a domain, so the ideal of `C_Z` in it, a minimal prime, is zero
 and the two local rings agree. -/
 theorem exists_isRationalPoint_smoothAt_specialFiberComponentToSpec (x : S.specialFiber)
-    (hx : IsRationalPoint S.specialFiberToSpec x)
+    (hx : AlgebraicGeometry.IsRationalPoint S.specialFiberToSpec x)
     (hsm : InfinitesimalLifting.SmoothAt S.specialFiberToSpec x)
     (Z : irreducibleComponents S.specialFiber) (hxZ : x ∈ Z.val) :
     ∃ y : (S.specialFiberComponentIdeal Z).subscheme, S.specialFiberComponentι Z y = x ∧
-      IsRationalPoint (S.specialFiberComponentToSpec Z) y ∧
+      AlgebraicGeometry.IsRationalPoint (S.specialFiberComponentToSpec Z) y ∧
       InfinitesimalLifting.SmoothAt (S.specialFiberComponentToSpec Z) y := by
   have hreg := isRegularLocalRing_stalk_of_smoothAt_of_isRationalPoint _ x hx hsm
   have : IsDomain (S.specialFiber.presheaf.stalk x) := IsRegularLocalRing.isDomain _
   obtain ⟨y, rfl⟩ : x ∈ Set.range (S.specialFiberComponentι Z).base := by
     rwa [S.range_specialFiberComponentι Z]
-  have hy : IsRationalPoint (S.specialFiberComponentToSpec Z) y :=
+  have hy : AlgebraicGeometry.IsRationalPoint (S.specialFiberComponentToSpec Z) y :=
     isRationalPoint_comp (S.specialFiberComponentι Z) S.specialFiberToSpec y hx
   refine ⟨y, rfl, hy, ?_⟩
-  have hker : (S.specialFiberComponentι Z).ker = irreducibleComponentIdeal Z := by
-    rw [ker_eq_vanishingIdeal_of_reduced_closed_immersion]
+  have hker : (S.specialFiberComponentι Z).ker = AlgebraicGeometry.irreducibleComponentIdeal Z := by
+    rw [AlgebraicGeometry.ker_eq_vanishingIdeal_of_reduced_closed_immersion]
     congr 1
     refine SetLike.coe_injective ?_
     rw [Scheme.Hom.support_ker, S.range_specialFiberComponentι]
@@ -399,8 +399,8 @@ theorem exists_isRationalPoint_smoothAt_specialFiberComponentToSpec (x : S.speci
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     S.specialFiber.isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ (S.specialFiberComponentι Z y)) isOpen_univ
-  have hstalk := stalk_ker_eq_of_affine_target (S.specialFiberComponentι Z) y U hU hxU
-  have hmin := stalk_vanishingIdeal_mem_minimalPrimes (S.specialFiberComponentι Z y) Z hxZ
+  have hstalk := AlgebraicGeometry.stalk_ker_eq_of_affine_target (S.specialFiberComponentι Z) y U hU hxU
+  have hmin := AlgebraicGeometry.stalk_vanishingIdeal_mem_minimalPrimes (S.specialFiberComponentι Z y) Z hxZ
   rw [IsDomain.minimalPrimes_eq_singleton_bot, Set.mem_singleton_iff] at hmin
   rw [hker] at hstalk
   have hinj : Function.Injective ((S.specialFiberComponentι Z).stalkMap y).hom := by
@@ -413,15 +413,15 @@ theorem exists_isRationalPoint_smoothAt_specialFiberComponentToSpec (x : S.speci
       ((S.specialFiberComponentIdeal Z).subscheme.presheaf.stalk y) :=
     IsRegularLocalRing.of_ringEquiv
       (RingEquiv.ofBijective _ ⟨hinj, (S.specialFiberComponentι Z).stalkMap_surjective y⟩)
-  exact (smoothAt_iff_isRegularLocalRing_stalk _ y
+  exact (AlgebraicGeometry.smoothAt_iff_isRegularLocalRing_stalk _ y
     (isTranscendentalSeparable_residueField_of_isRationalPoint _ y hy)).mpr hregy
 
 /-- The genus over `k` of a component of the special fibre is `[κ_Z : k] · g_Z`. -/
 theorem genus_specialFiberComponentToSpec (Z : irreducibleComponents S.specialFiber) :
-    genus (S.specialFiberComponentToSpec Z) =
+    AlgebraicGeometry.genus (S.specialFiberComponentToSpec Z) =
       S.specialFiberComponentWeight Z * S.specialFiberComponentGenus Z := by
   let := (S.isField_and_finite_globalSections_specialFiberComponent Z).1.toField
-  exact genus_eq_finrank_globalSections_mul_genus_toSpecΓ S.k (S.specialFiberComponentToSpec Z)
+  exact AlgebraicGeometry.genus_eq_finrank_globalSections_mul_genus_toSpecΓ S.k (S.specialFiberComponentToSpec Z)
     (S.isField_and_finite_globalSections_specialFiberComponent Z).1
 
 /-- **Equality in [Stacks, Tag 0CEA] forces equality at every step.** If
@@ -429,15 +429,15 @@ theorem genus_specialFiberComponentToSpec (Z : irreducibleComponents S.specialFi
 component has `g_geom(C_Z/k) = [κ_Z : k] · g_Z`, and every component not through `x` meets some
 other component `C_W` with `(C_Z · C_W) = [κ_Z : k]`. -/
 theorem geometricGenus_eq_and_exists_componentIntersection_eq_weight
-    (x : S.specialFiber) (hx : IsRationalPoint S.specialFiberToSpec x)
+    (x : S.specialFiber) (hx : AlgebraicGeometry.IsRationalPoint S.specialFiberToSpec x)
     (n : ℕ) (e : Fin n ≃ irreducibleComponents S.specialFiber)
     (heq : (S.associatedNumericalType n e).topologicalGenus +
-        (geometricGenus S.k S.specialFiberToSpec : ℤ) =
-      Module.finrank S.k (cohomologyOverField S.k
-        (S.specialFiber.reductionι ≫ S.specialFiberToSpec)
-        (SheafOfModules.unit S.specialFiber.reduction.ringCatSheaf) 1))
+        (AlgebraicGeometry.geometricGenus S.k S.specialFiberToSpec : ℤ) =
+      Module.finrank S.k (AlgebraicGeometry.cohomologyOverField S.k
+        ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec)
+        (SheafOfModules.unit (AlgebraicGeometry.Scheme.reduction S.specialFiber).ringCatSheaf) 1))
     (Z₀ : irreducibleComponents S.specialFiber) (hZ₀ : x ∈ Z₀.val) :
-    (∀ Z, geometricGenus S.k (S.specialFiberComponentToSpec Z) =
+    (∀ Z, AlgebraicGeometry.geometricGenus S.k (S.specialFiberComponentToSpec Z) =
       S.specialFiberComponentWeight Z * S.specialFiberComponentGenus Z) ∧
     ∀ Z, Z ≠ Z₀ → ∃ W, Z ≠ W ∧
       S.specialFiberIntersectionMatrix Z W = S.specialFiberComponentWeight Z := by
@@ -450,10 +450,10 @@ theorem geometricGenus_eq_and_exists_componentIntersection_eq_weight
   let χ : Finset (Fin T.componentCount) → ℤ :=
     fun s => S.specialFiberDivisorEulerChar fun Z => if Z ∈ s.map e'.toEmbedding then 1 else 0
   let c : Fin T.componentCount → ℤ := fun i =>
-    eulerCharacteristic S.k (S.specialFiberComponentToSpec (e' i))
+    AlgebraicGeometry.eulerCharacteristic S.k (S.specialFiberComponentToSpec (e' i))
       (SheafOfModules.unit (S.specialFiberComponentIdeal (e' i)).subscheme.ringCatSheaf)
   let gg : Fin T.componentCount → ℤ :=
-    fun i => (geometricGenus S.k (S.specialFiberComponentToSpec (e' i)) : ℤ)
+    fun i => (AlgebraicGeometry.geometricGenus S.k (S.specialFiberComponentToSpec (e' i)) : ℤ)
   have hstep : ∀ s W, W ∉ s → χ (insert W s) = χ s - ∑ j ∈ s, T.intersection W j + c W := by
     intro s W hW
     simp only [χ, c, Finset.map_insert, Equiv.coe_toEmbedding]
@@ -474,7 +474,7 @@ theorem geometricGenus_eq_and_exists_componentIntersection_eq_weight
     funext Z
     simp
   have hsum : ∑ i : Fin T.componentCount, gg i =
-      (geometricGenus S.k S.specialFiberToSpec : ℤ) := by
+      (AlgebraicGeometry.geometricGenus S.k S.specialFiberToSpec : ℤ) := by
     simp only [gg]
     rw [S.geometricGenus_specialFiberToSpec_eq_sum, Nat.cast_sum]
     exact Fintype.sum_equiv e' _ _ fun _ => rfl
@@ -490,7 +490,7 @@ theorem geometricGenus_eq_and_exists_componentIntersection_eq_weight
     rw [hΔ] at h1
     simp only [gg, c, hw] at h1 h2
     rw [S.eulerCharacteristic_specialFiberComponent_eq (e' i)] at h1 h2
-    have : (geometricGenus S.k (S.specialFiberComponentToSpec (e' i)) : ℤ) =
+    have : (AlgebraicGeometry.geometricGenus S.k (S.specialFiberComponentToSpec (e' i)) : ℤ) =
         (S.specialFiberComponentWeight (e' i) : ℤ) * S.specialFiberComponentGenus (e' i) := by
       linarith
     exact_mod_cast this
@@ -537,72 +537,72 @@ The registration of [Stacks, Tag 0CEE] is
 `Stacks.Models.RegularProperModelSituation.smooth_and_not_forall_isSeparable_of_genus_equality`,
 which pairs this statement with the refutation of the separability clause as printed. -/
 theorem smooth_of_topologicalGenus_add_geometricGenus_eq_finrank_reduction
-    (x : S.specialFiber) (hx : IsRationalPoint S.specialFiberToSpec x)
+    (x : S.specialFiber) (hx : AlgebraicGeometry.IsRationalPoint S.specialFiberToSpec x)
     (hsm : InfinitesimalLifting.SmoothAt S.specialFiberToSpec x)
     (n : ℕ) (e : Fin n ≃ irreducibleComponents S.specialFiber)
     (heq : (S.associatedNumericalType n e).topologicalGenus +
-        (geometricGenus S.k S.specialFiberToSpec : ℤ) =
-      Module.finrank S.k (cohomologyOverField S.k
-        (S.specialFiber.reductionι ≫ S.specialFiberToSpec)
-        (SheafOfModules.unit S.specialFiber.reduction.ringCatSheaf) 1)) :
+        (AlgebraicGeometry.geometricGenus S.k S.specialFiberToSpec : ℤ) =
+      Module.finrank S.k (AlgebraicGeometry.cohomologyOverField S.k
+        ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec)
+        (SheafOfModules.unit (AlgebraicGeometry.Scheme.reduction S.specialFiber).ringCatSheaf) 1)) :
     (∃! Z : irreducibleComponents S.specialFiber, x ∈ Z.val) ∧
     (∀ Z : irreducibleComponents S.specialFiber, x ∈ Z.val →
       Smooth (S.specialFiberComponentToSpec Z) ∧
         Stacks.HProjective.IsHProjective (S.specialFiberComponentToSpec Z) ∧
-        GeometricallyIrreducible (S.specialFiberComponentToSpec Z) ∧
-        IsCurve S.k (S.specialFiberComponentToSpec Z)) ∧
+        AlgebraicGeometry.GeometricallyIrreducible (S.specialFiberComponentToSpec Z) ∧
+        AlgebraicGeometry.IsCurve S.k (S.specialFiberComponentToSpec Z)) ∧
     (∀ Z : irreducibleComponents S.specialFiber, x ∉ Z.val →
       letI : Field Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤) :=
         (S.isField_and_finite_globalSections_specialFiberComponent Z).1.toField
       letI : Algebra S.k Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤) :=
         ((Scheme.ΓSpecIso (.of S.k)).inv ≫ (S.specialFiberComponentToSpec Z).appTop).hom.toAlgebra
       FiniteDimensional S.k Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤) ∧
-        (genus (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ ≠ 0 →
+        (AlgebraicGeometry.genus (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ ≠ 0 →
           Algebra.IsSeparable S.k Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤)) ∧
         (∃ c : (S.specialFiberComponentIdeal Z).subscheme,
-          IsRationalPoint (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ c) ∧
+          AlgebraicGeometry.IsRationalPoint (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ c) ∧
         Smooth (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ) := by
   have hreg := isRegularLocalRing_stalk_of_smoothAt_of_isRationalPoint _ x hx hsm
   have : IsDomain (S.specialFiber.presheaf.stalk x) := IsRegularLocalRing.isDomain _
   obtain ⟨Z₀, hZ₀⟩ := S.exists_mem_specialFiberComponent x
   have huniq : ∀ Z : irreducibleComponents S.specialFiber, x ∈ Z.val → Z = Z₀ := fun Z hZ =>
-    eq_of_mem_irreducibleComponents_of_isDomain_stalk x hZ hZ₀
+    AlgebraicGeometry.eq_of_mem_irreducibleComponents_of_isDomain_stalk x hZ hZ₀
   obtain ⟨hgeom, hmeet⟩ :=
     S.geometricGenus_eq_and_exists_componentIntersection_eq_weight x hx n e heq Z₀ hZ₀
   refine ⟨⟨Z₀, hZ₀, huniq⟩, fun Z hZ => ?_, fun Z hZ => ?_⟩
   · -- part (1)
     obtain rfl := huniq Z hZ
     set f := S.specialFiberComponentToSpec Z
-    have hcurve : IsCurve S.k f := S.isCurve_specialFiberComponentToSpec Z
+    have hcurve : AlgebraicGeometry.IsCurve S.k f := S.isCurve_specialFiberComponentToSpec Z
     have hdim : topologicalKrullDim (S.specialFiberComponentIdeal Z).subscheme = 1 :=
       S.topologicalKrullDim_specialFiberComponent_eq_one Z
     obtain ⟨y, -, hy, hsmy⟩ :=
       S.exists_isRationalPoint_smoothAt_specialFiberComponentToSpec x hx hsm Z hZ
-    have hgi : GeometricallyIntegral f :=
-      geometricallyIntegral_of_isVariety_of_smoothAt_rationalPoint f
-        (ptOfIsRationalPoint f y hy) (ptOfIsRationalPoint_comp f y hy)
-        (by rwa [ptOfIsRationalPoint_apply])
-    have : IsIntegral (pullback f (Spec.map (CommRingCat.ofHom
+    have hgi : AlgebraicGeometry.GeometricallyIntegral f :=
+      AlgebraicGeometry.geometricallyIntegral_of_isVariety_of_smoothAt_rationalPoint f
+        (AlgebraicGeometry.ptOfIsRationalPoint f y hy) (AlgebraicGeometry.ptOfIsRationalPoint_comp f y hy)
+        (by rwa [AlgebraicGeometry.ptOfIsRationalPoint_apply])
+    have : AlgebraicGeometry.IsIntegral (Limits.pullback f (Spec.map (CommRingCat.ofHom
         (algebraMap S.k (AlgebraicClosure S.k))))) :=
       pullback_of_geometrically hgi.geometrically_isIntegral (AlgebraicClosure S.k) _
-    have hgf : geometricGenus S.k f = genus f := by
+    have hgf : AlgebraicGeometry.geometricGenus S.k f = AlgebraicGeometry.genus f := by
       rw [hgeom Z, S.genus_specialFiberComponentToSpec Z]
     have hsmooth : Smooth f := by
-      refine smooth_of_geometricGenus_pullback_eq_genus S.k (AlgebraicClosure S.k)
+      refine AlgebraicGeometry.smooth_of_geometricGenus_pullback_eq_genus S.k (AlgebraicClosure S.k)
         (algebraMap S.k (AlgebraicClosure S.k)) f hdim ?_
-      rw [← geometricGenus_eq_geometricGenus_pullback_snd S.k f hdim.le,
-        genus_pullback_snd_eq, hgf]
+      rw [← AlgebraicGeometry.geometricGenus_eq_geometricGenus_pullback_snd S.k f hdim.le,
+        AlgebraicGeometry.genus_pullback_snd_eq, hgf]
     refine ⟨hsmooth, ?_, inferInstance, hcurve⟩
-    exact (isProjectiveMorphism_iff_isHQuasiProjective_and_isProper (f := f)).mpr
+    exact (AlgebraicGeometry.isProjectiveMorphism_iff_isHQuasiProjective_and_isProper (f := f)).mpr
       ⟨Stacks.HQuasiProjectiveDimensionOne.isHQuasiProjective_of_isIntegral f hdim, inferInstance⟩
   · -- part (2)
     have hne : Z ≠ Z₀ := fun h => hZ (h ▸ hZ₀)
     obtain ⟨W, hZW, hZWw⟩ := hmeet Z hne
     obtain ⟨c, hc, hsmc⟩ :=
       S.exists_isRationalPoint_smoothAt_toSpecΓ_of_componentIntersection_eq_weight hZW hZWw
-    have : IsCurve S.k (S.specialFiberComponentToSpec Z) :=
+    have : AlgebraicGeometry.IsCurve S.k (S.specialFiberComponentToSpec Z) :=
       S.isCurve_specialFiberComponentToSpec Z
-    obtain ⟨hsmooth, hsep⟩ := smooth_toSpecΓ_and_isSeparable_of_geometricGenus_eq S.k
+    obtain ⟨hsmooth, hsep⟩ := AlgebraicGeometry.smooth_toSpecΓ_and_isSeparable_of_geometricGenus_eq S.k
       (S.specialFiberComponentToSpec Z) c hc hsmc (hgeom Z)
     exact ⟨(S.isField_and_finite_globalSections_specialFiberComponent Z).2, hsep, ⟨c, hc⟩,
       hsmooth⟩

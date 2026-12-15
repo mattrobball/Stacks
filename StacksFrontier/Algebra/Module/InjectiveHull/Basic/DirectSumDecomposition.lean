@@ -45,9 +45,11 @@ a residue field.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Module
+open scoped _root_.Module
 
 universe u v w
 
@@ -756,3 +758,4 @@ theorem exists_residueField_injectiveHull
 
 end DirectSumDecomposition
 end Module
+end Stacks

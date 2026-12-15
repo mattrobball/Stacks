@@ -59,7 +59,7 @@ attribute [local instance] HasDerivedCategory.standard
 section CompactSupport
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -73,10 +73,10 @@ variable {S : ShortComplex (CochainComplex (EtaleModules.{u, r} Λ X) ℤ)} (hS 
 
 /-- A twisted injective resolution of the image on `X̄_k̄` of a short exact sequence on `X`. -/
 def compactSupportTwistResolution :
-    Functor.TwistResolution (etaleModuleDirectImage.{u, r} Λ
+    CategoryTheory.Functor.TwistResolution (etaleModuleDirectImage.{u, r} Λ
       (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))
       (compactSupportShortComplexTwist.{u, r} Λ f j kbar p q hcard S) :=
-  Classical.choice (Functor.TwistResolution.nonempty _
+  Classical.choice (CategoryTheory.Functor.TwistResolution.nonempty _
     (compactSupportShortComplex_shortExact.{u, r} Λ f j kbar hS)
     (((etaleModuleInverseImage.{u, r} Λ
           (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj
@@ -96,7 +96,7 @@ distinguished (`compactSupportFrobeniusTriangle_distinguished`), and `π_X^*` ac
 morphism of triangles (`compactSupportFrobeniusTriangleEndo`). -/
 def compactSupportFrobeniusTriangle :
     Pretriangulated.Triangle (DerivedCategory (ModuleCat.{max (u + 1) r} Λ)) :=
-  Functor.twistTriangle.{r, u + 1}
+  CategoryTheory.Functor.twistTriangle.{r, u + 1}
     (etaleModuleDirectImage.{u, r} Λ (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)))
     (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))
     (((etaleModuleInverseImage.{u, r} Λ
@@ -117,7 +117,7 @@ def compactSupportFrobeniusTriangle :
 lemma compactSupportFrobeniusTriangle_distinguished :
     compactSupportFrobeniusTriangle.{u, r} Λ f j kbar p q hcard hS h₁ h₂ h₃ ∈
       distTriang (DerivedCategory (ModuleCat.{max (u + 1) r} Λ)) :=
-  Functor.twistTriangle_distinguished _ _ _ _ _ _
+  CategoryTheory.Functor.twistTriangle_distinguished _ _ _ _ _ _
 
 /-- The first object of the triangle is `RΓ_c(X_k̄, K₁)`. -/
 lemma compactSupportFrobeniusTriangle_obj₁ :
@@ -157,7 +157,7 @@ cohomology, connecting maps included, is `π_X^*`-equivariant. -/
 def compactSupportFrobeniusTriangleEndo :
     compactSupportFrobeniusTriangle.{u, r} Λ f j kbar p q hcard hS h₁ h₂ h₃ ⟶
       compactSupportFrobeniusTriangle.{u, r} Λ f j kbar p q hcard hS h₁ h₂ h₃ :=
-  Functor.twistTriangleEndo.{r, u + 1}
+  CategoryTheory.Functor.twistTriangleEndo.{r, u + 1}
     (etaleModuleDirectImage.{u, r} Λ (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)))
     (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))
     (etaleModuleDirectImageComp.{u, r} Λ

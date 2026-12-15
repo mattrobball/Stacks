@@ -155,7 +155,7 @@ abbrev map {U V : S.affineOpens} (h : U ≤ V) : Proj (𝒜 U) ⟶ Proj (𝒜 V)
 /-- **The chart morphisms are morphisms over the base.** -/
 theorem commSq {U V : S.affineOpens} (h : U ≤ V) :
     d.map h ≫ chartToOpen 𝒜 V (d.base V) = chartToOpen 𝒜 U (d.base U) ≫ S.homOfLE h := by
-  rw [chartToOpen, chartToOpen, Proj.map_toSpecZero_assoc, Category.assoc, Category.assoc,
+  rw [chartToOpen, chartToOpen, AlgebraicGeometry.Proj.map_toSpecZero_assoc, Category.assoc, Category.assoc,
     isoSpec_inv_homOfLE (isAffineOpen U) (isAffineOpen V) h, ← Spec.map_comp_assoc,
     ← Spec.map_comp_assoc]
   exact congrArg
@@ -177,9 +177,9 @@ the corresponding graded ring. -/
 def functor : S.affineOpens ⥤ Scheme.{u} where
   obj U := Proj (𝒜 U)
   map {_ _} h := d.map (leOfHom h)
-  map_id U := (Proj.map_congr (d.restrict_id U) (d.irrelevant_le _) (by simp)).trans Proj.map_id
+  map_id U := (AlgebraicGeometry.Proj.map_congr (d.restrict_id U) (d.irrelevant_le _) (by simp)).trans Proj.map_id
   map_comp {_ _ _} f g :=
-    (Proj.map_congr (d.restrict_comp (leOfHom f) (leOfHom g)) (d.irrelevant_le _)
+    (AlgebraicGeometry.Proj.map_congr (d.restrict_comp (leOfHom f) (leOfHom g)) (d.irrelevant_le _)
         (irrelevant_le_map_comp (d.irrelevant_le (leOfHom g))
           (d.irrelevant_le (leOfHom f)))).trans (Proj.map_comp _ _ _ _)
 

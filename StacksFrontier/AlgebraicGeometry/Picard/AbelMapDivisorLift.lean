@@ -60,10 +60,10 @@ theorem zeroScheme_hom_app {X : Scheme.{u}} {M N : X.Modules}
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
     (e : M ≅ N) (s : Γ(M, ⊤)) :
-    zeroScheme X N (e.hom.app ⊤ s) = zeroScheme X M s := by
+    AlgebraicGeometry.zeroScheme X N (e.hom.app ⊤ s) = AlgebraicGeometry.zeroScheme X M s := by
   apply Scheme.IdealSheafData.ext
   funext U
-  rw [zeroScheme_ideal, zeroScheme_ideal]
+  rw [AlgebraicGeometry.zeroScheme_ideal, AlgebraicGeometry.zeroScheme_ideal]
   let sM : Γ(M, U.val) :=
     (M.presheaf.map (homOfLE (show U.val ≤ ⊤ from le_top)).op).hom s
   let sN : Γ(N, U.val) :=
@@ -130,7 +130,7 @@ theorem pullbackGlobalSections_ne_zero {Y Z : Scheme.{u}} [Nonempty Z] (j : Z �
     (hD : IsEffectiveCartierDivisor (D.comap j)) (L : Y.Modules)
     [SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property L]
     (e : divisorSheaf D ≅ L) :
-    pullbackGlobalSections j L (e.hom.app ⊤ (divisorSheafGlobalSection D)) ≠ 0 := by
+    AlgebraicGeometry.pullbackGlobalSections j L (e.hom.app ⊤ (divisorSheafGlobalSection D)) ≠ 0 := by
   intro h0
   have h := Stacks.Divisors.zeroScheme_pullback j L (e.hom.app ⊤ (divisorSheafGlobalSection D))
   rw [h0] at h
@@ -149,17 +149,17 @@ theorem pullbackGlobalSections_ne_zero {Y Z : Scheme.{u}} [Nonempty Z] (j : Z �
 that one factors.** If `m ≫ b = a ≫ g` and `a^* g^* s ≠ 0`, then `b^* s ≠ 0`. -/
 theorem pullbackGlobalSections_ne_zero_of_comp {Y Y' Z W : Scheme.{u}} (g : Y' ⟶ Y) (a : Z ⟶ Y')
     (b : W ⟶ Y) (m : Z ⟶ W) (hm : m ≫ b = a ≫ g) (L : Y.Modules) (s : Γ(L, ⊤))
-    (hs : pullbackGlobalSections a ((Scheme.Modules.pullback g).obj L)
-      (pullbackGlobalSections g L s) ≠ 0) :
-    pullbackGlobalSections b L s ≠ 0 := by
+    (hs : AlgebraicGeometry.pullbackGlobalSections a ((Scheme.Modules.pullback g).obj L)
+      (AlgebraicGeometry.pullbackGlobalSections g L s) ≠ 0) :
+    AlgebraicGeometry.pullbackGlobalSections b L s ≠ 0 := by
   intro h0
-  have h1 := SectionsEqualizer.pullbackGlobalSections_comp m b L s
+  have h1 := AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp m b L s
   rw [h0, map_zero, map_zero, hm] at h1
-  have h2 := SectionsEqualizer.pullbackGlobalSections_comp a g L s
+  have h2 := AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp a g L s
   rw [← h1] at h2
   apply hs
-  have h3 := Scheme.Modules.app_inv_app ((Scheme.Modules.pullbackComp a g).app L) ⊤
-    (pullbackGlobalSections a ((Scheme.Modules.pullback g).obj L) (pullbackGlobalSections g L s))
+  have h3 := AlgebraicGeometry.Scheme.Modules.app_inv_app ((Scheme.Modules.pullbackComp a g).app L) ⊤
+    (AlgebraicGeometry.pullbackGlobalSections a ((Scheme.Modules.pullback g).obj L) (AlgebraicGeometry.pullbackGlobalSections g L s))
   change Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp a g).inv.app L) ⊤
     (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp a g).hom.app L) ⊤ _) = _ at h3
   rw [← h3]
@@ -177,7 +177,7 @@ theorem exists_pullbackGlobalSections_eq {A A' : Type u} [CommRing A] [CommRing 
     [F.IsQuasicoherent] (hU : (⊤ : Y.Opens) = ⨆ i, U i) (hUaff : ∀ i, IsAffineOpen (U i))
     (hφ : Function.Surjective φ) (hd : Function.Surjective (Stacks.TwoAffineCech.cechD f U F))
     (s₀ : Γ((Scheme.Modules.pullback g).obj F, ⊤)) :
-    ∃ s : Γ(F, ⊤), pullbackGlobalSections g F s = s₀ := by
+    ∃ s : Γ(F, ⊤), AlgebraicGeometry.pullbackGlobalSections g F s = s₀ := by
   have e : g ⁻¹ᵁ ⊤ = ⊤ := Scheme.Hom.preimage_top g
   obtain ⟨s, hs⟩ := exists_pullbackSections_eq φ f f' g hsq U F hU hUaff hφ hd
     (((Scheme.Modules.pullback g).obj F).presheaf.map (eqToHom e).op s₀)
@@ -193,12 +193,12 @@ theorem exists_pullbackGlobalSections_eq {A A' : Type u} [CommRing A] [CommRing 
 section Core
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [GeometricallyIrreducible f] [Smooth f] [IsProper f]
+  [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] [IsProper f]
 
-omit [IsCurve k f] [IsProper f] in
+omit [AlgebraicGeometry.IsCurve k f] [IsProper f] in
 /-- The base change of the curve to a field is integral. -/
 theorem isIntegral_pullback_of_field {K : Type u} [Field K] (b : Spec (.of K) ⟶ Spec (.of k)) :
-    IsIntegral (pullback f b) := by
+    AlgebraicGeometry.IsIntegral (Limits.pullback f b) := by
   let : Algebra k K := (Spec.preimage b).hom.toAlgebra
   have hb : Spec.map (CommRingCat.ofHom (algebraMap k K)) = b := Spec.map_preimage b
   have hZ : IsPullback (pullback.fst f b) (pullback.snd f b) f
@@ -207,10 +207,10 @@ theorem isIntegral_pullback_of_field {K : Type u} [Field K] (b : Spec (.of K) �
     exact IsPullback.of_hasPullback _ _
   exact isIntegral_of_isPullback f _ _ hZ
 
-omit [IsCurve k f] [IsProper f] in
+omit [AlgebraicGeometry.IsCurve k f] [IsProper f] in
 /-- The fibres of the base change of the curve to an affine scheme are integral. -/
 theorem isIntegral_fiber {A : Type u} [CommRing A] (a : Spec (.of A) ⟶ Spec (.of k))
-    (t : Spec (.of A)) : IsIntegral ((pullback.snd f a).fiber t) := by
+    (t : Spec (.of A)) : AlgebraicGeometry.IsIntegral ((pullback.snd f a).fiber t) := by
   have hI := isIntegral_pullback_of_field f ((Spec (.of A)).fromSpecResidueField t ≫ a)
   obtain ⟨z⟩ := hI.nonempty
   have hne : Nonempty ((pullback.snd f a).fiber t) :=
@@ -227,11 +227,11 @@ abbrev thickeningι :
     (Over.mk (Spec.map (CommRingCat.ofHom φ) ≫ a) : Over (Spec (.of k))) ⟶ Over.mk a :=
   Over.homMk (Spec.map (CommRingCat.ofHom φ))
 
-omit [GeometricallyIrreducible f] [Smooth f] [IsProper f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] [IsProper f] in
 /-- The base change `X_A` of the curve has a cover by two affine opens. -/
 private theorem exists_isAffineOpen_cover_pullback :
-    ∃ U : Stacks.TwoAffineCech.Cover.{u} → (pullback f a).Opens,
-      (⊤ : (pullback f a).Opens) = ⨆ i, U i ∧ ∀ i, IsAffineOpen (U i) := by
+    ∃ U : Stacks.TwoAffineCech.Cover.{u} → (Limits.pullback f a).Opens,
+      (⊤ : (Limits.pullback f a).Opens) = ⨆ i, U i ∧ ∀ i, IsAffineOpen (U i) := by
   have : IsAffineHom (pullback.fst f a) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback f a).flip inferInstance
   have : X.IsSeparated := ⟨by
@@ -240,30 +240,30 @@ private theorem exists_isAffineOpen_cover_pullback :
       Scheme.IsSeparated.isSeparated_terminal_from
     have : IsSeparated (f ≫ terminal.from (Spec (.of k))) := inferInstance
     exact h ▸ this⟩
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType (Y := Spec (.of k)) f
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType (Y := Spec (.of k)) f
   obtain ⟨UX, hUX, hUXaff⟩ := Stacks.TwoAffineCech.exists_cover_isAffineOpen X
-    (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
   refine ⟨fun i => pullback.fst f a ⁻¹ᵁ UX i, ?_, fun i => (hUXaff i).preimage _⟩
   simp only [← Scheme.Hom.preimage_iSup, ← hUX, Scheme.Hom.preimage_top]
 
 omit [IsProper f] in
 /-- **A lift of the canonical section of `𝒪(D₀)` is nonzero on every fibre of `X_A ⟶ Spec A`.** -/
 private theorem pullbackGlobalSections_fiberι_ne_zero (hφ : Function.Surjective φ)
-    (hφ2 : RingHom.ker φ ^ 2 = ⊥) {d : ℕ} (L : (pullback f a).Modules)
-    [SheafOfModules.IsInvertible (pullback f a).sheaf.obj (pullback f a).ringCatSheaf.property L]
+    (hφ2 : RingHom.ker φ ^ 2 = ⊥) {d : ℕ} (L : (Limits.pullback f a).Modules)
+    [SheafOfModules.IsInvertible (Limits.pullback f a).sheaf.obj (Limits.pullback f a).ringCatSheaf.property L]
     (D₀ : Stacks.Hilbert.HilbertFamily (Over.mk f)
       (Over.mk (Spec.map (CommRingCat.ofHom φ) ≫ a)) d)
     (e : divisorSheaf D₀.ideal ≅ (Scheme.Modules.pullback
       (Stacks.Hilbert.familyBaseChangeMap (Over.mk f) (thickeningι φ a))).obj L)
-    (s : Γ(L, ⊤)) (hs : pullbackGlobalSections
+    (s : Γ(L, ⊤)) (hs : AlgebraicGeometry.pullbackGlobalSections
       (Stacks.Hilbert.familyBaseChangeMap (Over.mk f) (thickeningι φ a)) L s =
         e.hom.app ⊤ (divisorSheafGlobalSection D₀.ideal))
     (t : Spec (.of A)) :
-    pullbackGlobalSections ((pullback.snd f a).fiberι t) L s ≠ 0 := by
+    AlgebraicGeometry.pullbackGlobalSections ((pullback.snd f a).fiberι t) L s ≠ 0 := by
   let ι := thickeningι φ a
   let b' := Spec.map (CommRingCat.ofHom φ) ≫ a
-  let g : pullback f b' ⟶ pullback f a := Stacks.Hilbert.familyBaseChangeMap (Over.mk f) ι
-  let fY : pullback f a ⟶ Spec (.of A) := pullback.snd f a
+  let g : Limits.pullback f b' ⟶ Limits.pullback f a := Stacks.Hilbert.familyBaseChangeMap (Over.mk f) ι
+  let fY : Limits.pullback f a ⟶ Spec (.of A) := pullback.snd f a
   have : SmoothOfRelativeDimension 1 (Over.mk f).hom :=
     Stacks.Hilbert.Curve.smoothOfRelativeDimension_one_of_isCurve f
   have hsq : IsPullback g (pullback.snd f b') fY (Spec.map (CommRingCat.ofHom φ)) :=
@@ -278,7 +278,7 @@ private theorem pullbackGlobalSections_fiberι_ne_zero (hφ : Function.Surjectiv
     Over.mk ((Spec (.of A')).fromSpecResidueField t' ≫ b')
   let ι₀ : T₀ ⟶ Over.mk b' := Over.homMk ((Spec (.of A')).fromSpecResidueField t')
   let j := Stacks.Hilbert.familyBaseChangeMap (Over.mk f) ι₀
-  have hI : IsIntegral ((Over.pullback T₀.hom).obj (Over.mk f)).left :=
+  have hI : AlgebraicGeometry.IsIntegral ((Over.pullback T₀.hom).obj (Over.mk f)).left :=
     isIntegral_pullback_of_field f _
   have : Nonempty ((Over.pullback T₀.hom).obj (Over.mk f)).left := hI.nonempty
   have hj : IsEffectiveCartierDivisor (D₀.ideal.comap j) :=
@@ -292,28 +292,28 @@ private theorem pullbackGlobalSections_fiberι_ne_zero (hφ : Function.Surjectiv
     rw [Category.assoc, hsq.w, Category.assoc,
       Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField, ← Category.assoc, ← Category.assoc]
     congr 1
-  let m : pullback f ((Spec (.of A')).fromSpecResidueField t' ≫ b') ⟶
+  let m : Limits.pullback f ((Spec (.of A')).fromSpecResidueField t' ≫ b') ⟶
       fY.fiber (Spec.map (CommRingCat.ofHom φ) t') :=
     pullback.lift (j ≫ g) _ hw
   refine pullbackGlobalSections_ne_zero_of_comp g j (fY.fiberι _) m (pullback.lift_fst _ _ _) L
     _ ?_
   rwa [hs]
 
-omit [IsCurve k f] [GeometricallyIrreducible f] [Smooth f] [IsProper f] in
+omit [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] [IsProper f] in
 /-- **A finite flat closed subscheme of `X_A` restricting to a degree-`d` family on `X_{A'}` is
 itself of degree `d`**, when `A ⟶ A'` is surjective with square-zero kernel. -/
 private theorem isFiniteLocallyFreeOfRank_of_comap_eq (hφ : Function.Surjective φ)
     (hφ2 : RingHom.ker φ ^ 2 = ⊥) {d : ℕ}
     (D₀ : Stacks.Hilbert.HilbertFamily (Over.mk f)
       (Over.mk (Spec.map (CommRingCat.ofHom φ) ≫ a)) d)
-    (Z : (pullback f a).IdealSheafData)
+    (Z : (Limits.pullback f a).IdealSheafData)
     (hZ : Stacks.Morphisms.IsFiniteLocallyFree (Z.subschemeι ≫ pullback.snd f a))
     (hcomap : Z.comap (Stacks.Hilbert.familyBaseChangeMap (Over.mk f) (thickeningι φ a)) =
       D₀.ideal) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank (Z.subschemeι ≫ pullback.snd f a) d := by
   let ι := thickeningι φ a
   let b' := Spec.map (CommRingCat.ofHom φ) ≫ a
-  let fY : pullback f a ⟶ Spec (.of A) := pullback.snd f a
+  let fY : Limits.pullback f a ⟶ Spec (.of A) := pullback.snd f a
   have : IsFinite (Z.subschemeι ≫ fY) := Stacks.Morphisms.IsFiniteLocallyFree.isFinite _
   have : Flat (Z.subschemeι ≫ fY) := Stacks.Morphisms.IsFiniteLocallyFree.flat _
   have : IsFinite (Z.subschemeι ≫ ((Over.pullback (Over.mk a).hom).obj (Over.mk f)).hom) :=
@@ -345,8 +345,8 @@ with square-zero kernel, `A` Noetherian, and `ℒ` an invertible module on `X_A`
 on every fibre. If `D₀` is a degree-`d` family on `X_{A'}` with `𝒪(D₀) ≅ ℒ|_{X_{A'}}`, then there
 is a degree-`d` family `D` on `X_A` restricting to `D₀`, with `𝒪(D) ≅ ℒ`. -/
 theorem exists_hilbertFamily_lift (hφ : Function.Surjective φ) (hφ2 : RingHom.ker φ ^ 2 = ⊥)
-    [IsNoetherianRing A] {d : ℕ} (L : (pullback f a).Modules)
-    [SheafOfModules.IsInvertible (pullback f a).sheaf.obj (pullback f a).ringCatSheaf.property L]
+    [IsNoetherianRing A] {d : ℕ} (L : (Limits.pullback f a).Modules)
+    [SheafOfModules.IsInvertible (Limits.pullback f a).sheaf.obj (Limits.pullback f a).ringCatSheaf.property L]
     (hH1 : ∀ x : Spec (.of A), Module.finrank ((Spec (.of A)).residueField x)
       (Stacks.FibreCohomology.fibreCohomology (pullback.snd f a) L x 1) = 0)
     (D₀ : Stacks.Hilbert.HilbertFamily (Over.mk f)
@@ -359,8 +359,8 @@ theorem exists_hilbertFamily_lift (hφ : Function.Surjective φ) (hφ2 : RingHom
   classical
   let ι := thickeningι φ a
   let b' := Spec.map (CommRingCat.ofHom φ) ≫ a
-  let g : pullback f b' ⟶ pullback f a := Stacks.Hilbert.familyBaseChangeMap (Over.mk f) ι
-  let fY : pullback f a ⟶ Spec (.of A) := pullback.snd f a
+  let g : Limits.pullback f b' ⟶ Limits.pullback f a := Stacks.Hilbert.familyBaseChangeMap (Over.mk f) ι
+  let fY : Limits.pullback f a ⟶ Spec (.of A) := pullback.snd f a
   have hsm : SmoothOfRelativeDimension 1 f :=
     Stacks.Hilbert.Curve.smoothOfRelativeDimension_one_of_isCurve f
   have : SmoothOfRelativeDimension 1 (Over.mk f).hom := hsm
@@ -377,9 +377,9 @@ theorem exists_hilbertFamily_lift (hφ : Function.Surjective φ) (hφ2 : RingHom
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback f a) inferInstance
   obtain ⟨U, hU, hUaff⟩ := exists_isAffineOpen_cover_pullback f a
   have : IsEffectiveCartierDivisor D₀.ideal := D₀.isEffectiveCartierDivisor_ideal
-  have : Stacks.Ample.IsInvertibleModule (pullback f a) L :=
-    (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry (pullback f a).presheaf
-      (structureSheafRing (pullback f a).toRingedSpace).property L).2 ‹_›
+  have : Stacks.Ample.IsInvertibleModule (Limits.pullback f a) L :=
+    (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry (Limits.pullback f a).presheaf
+      (structureSheafRing (Limits.pullback f a).toRingedSpace).property L).2 ‹_›
   have : L.IsQuasicoherent := Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule L
   have : SheafOfModules.IsInvertible
       ((Over.pullback (Over.mk b').hom).obj (Over.mk f)).left.sheaf.obj
@@ -390,23 +390,23 @@ theorem exists_hilbertFamily_lift (hφ : Function.Surjective φ) (hφ2 : RingHom
     (e.hom.app ⊤ (divisorSheafGlobalSection D₀.ideal))
   let sL := Stacks.Divisors.sectionsOfTop L s
   have hsL : sL.eval (op ⊤) = s := Stacks.Divisors.sectionsOfTop_eval_top L s
-  let Z := zeroScheme (pullback f a) L (sL.eval (op ⊤))
+  let Z := AlgebraicGeometry.zeroScheme (Limits.pullback f a) L (sL.eval (op ⊤))
   have hcomap : Z.comap g = D₀.ideal := by
-    have h1 : Z.comap g = zeroScheme (pullback f b') ((Scheme.Modules.pullback g).obj L)
-        (pullbackGlobalSections g L (sL.eval (op ⊤))) :=
+    have h1 : Z.comap g = AlgebraicGeometry.zeroScheme (Limits.pullback f b') ((Scheme.Modules.pullback g).obj L)
+        (AlgebraicGeometry.pullbackGlobalSections g L (sL.eval (op ⊤))) :=
       (Stacks.Divisors.zeroScheme_pullback g L (sL.eval (op ⊤))).symm
     rw [h1, hsL, hs]
     exact zeroScheme_hom_app_canonicalSection D₀.ideal _ e
-  have : ∀ t : Spec (.of A), IsIntegral (fY.fiber t) := fun t => isIntegral_fiber f a t
+  have : ∀ t : Spec (.of A), AlgebraicGeometry.IsIntegral (fY.fiber t) := fun t => isIntegral_fiber f a t
   have hrel : Stacks.Divisors.IsRelativeEffectiveCartierDivisor fY Z :=
     isRelativeEffectiveCartierDivisor_zeroScheme L fY (sL.eval (op ⊤))
       (pullbackGlobalSections_fiberι_ne_zero f φ a hφ hφ2 L D₀ e _ (by rw [hsL, hs]))
   refine ⟨⟨Z, isFiniteLocallyFreeOfRank_of_comap_eq f φ a hφ hφ2 D₀ Z
-    ((isFiniteLocallyFree_iff_isRelativeEffectiveCartierDivisor_of_isProper fY Z).2 hrel)
+    ((AlgebraicGeometry.isFiniteLocallyFree_iff_isRelativeEffectiveCartierDivisor_of_isProper fY Z).2 hrel)
     hcomap⟩, hcomap, ?_⟩
-  have hreg := (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection
-    (X := pullback f a) L sL).1 hrel.1
-  obtain ⟨e', -, -⟩ := existsUnique_invertibleSheafIso_zeroScheme (pullback f a) L sL hreg
+  have hreg := (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection
+    (X := Limits.pullback f a) L sL).1 hrel.1
+  obtain ⟨e', -, -⟩ := AlgebraicGeometry.existsUnique_invertibleSheafIso_zeroScheme (Limits.pullback f a) L sL hreg
   exact ⟨e'⟩
 
 end Core

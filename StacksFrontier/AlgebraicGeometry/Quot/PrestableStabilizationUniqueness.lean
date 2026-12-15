@@ -41,13 +41,15 @@ a scheme of the site, at the residue field of a point.
 * [Stacks Project, Tag 0E7Q](https://stacks.math.columbia.edu/tag/0E7Q)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -136,7 +138,7 @@ theorem exists_hom_of_hasStableContractionFibres {X Y₁ Y₂ : CurveFamily B hZ
   set g₂ := Y₂.toBase ≫ eqToHom (congrArg schemeSpace hb₂) with hg₂
   let F := schemeSpaceFunctorFullyFaithful B (S := integerBase) hZ
   have hloc : ∀ s : X.base.left.obj, ∃ (W : BigFppfOver B integerBase hZ) (j : W ⟶ X.base),
-      IsOpenImmersion ((𝒯).map j) ∧ s ∈ Set.range ((𝒯).map j) ∧
+      AlgebraicGeometry.IsOpenImmersion ((𝒯).map j) ∧ s ∈ Set.range ((𝒯).map j) ∧
       ∃ ψ : AlgebraicSpaces.fiberProduct B integerBase hZ g₁ (schemeSpaceMap j) ⟶ Y₂.total,
         ψ ≫ g₂ = ObjectProperty.homMk (pullback.snd g₁.hom (schemeSpaceMap j).hom) ≫
           schemeSpaceMap j ∧
@@ -239,3 +241,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

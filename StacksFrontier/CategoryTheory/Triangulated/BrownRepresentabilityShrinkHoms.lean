@@ -52,10 +52,11 @@ full subcategories, which is the shape in which derived-category applications ar
 * [Stacks Project, Tag 0A8G](https://stacks.math.columbia.edu/tag/0A8G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 open Opposite
 open scoped ZeroObject
 
@@ -118,8 +119,8 @@ theorem isWeakTriangulatedGenerator_obj_of_equivalence
     [HasZeroMorphisms C] [HasZeroMorphisms D] [HasShift C ℤ] [HasShift D ℤ]
     (equivalence : C ≌ D) [equivalence.functor.CommShift ℤ]
     [equivalence.functor.PreservesZeroMorphisms] (generator : C)
-    (hgenerator : (ObjectProperty.singleton generator).IsWeakTriangulatedGenerator) :
-    (ObjectProperty.singleton (equivalence.functor.obj generator)).IsWeakTriangulatedGenerator := by
+    (hgenerator : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton generator))) :
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (equivalence.functor.obj generator))) := by
   intro target htarget
   have horthogonal : ((ObjectProperty.singleton generator).shiftClosure ℤ).rightOrthogonal
       (equivalence.inverse.obj target) := by
@@ -176,7 +177,7 @@ theorem isIso_sigmaComparison_preadditiveCoyoneda
     {C : Type u₁} [Category.{v₁} C] [Preadditive C] [HasCoproducts.{v₁} C]
     (generator : C) [IsCompactObject.{v₁} generator] {I : Type v₁} (family : I → C) :
     IsIso (sigmaComparison (preadditiveCoyoneda.obj (op generator)) family) := by
-  have := preservesColimitsOfShape_discrete_of_isCompactObject generator I
+  have := CategoryTheory.ObjectProperty.preservesColimitsOfShape_discrete_of_isCompactObject generator I
   infer_instance
 
 /-- **Compactness as preservation of coproducts.** For a compact object `generator` of a
@@ -187,7 +188,7 @@ theorem preservesCoproducts_preadditiveCoyoneda_of_isCompactObject
     {C : Type u₁} [Category.{v₁} C] [Preadditive C] [HasCoproducts.{v₁} C]
     (generator : C) [IsCompactObject.{v₁} generator] (I : Type v₁) :
     PreservesColimitsOfShape (Discrete I) (preadditiveCoyoneda.obj (op generator)) :=
-  preservesColimitsOfShape_discrete_of_isCompactObject generator I
+  CategoryTheory.ObjectProperty.preservesColimitsOfShape_discrete_of_isCompactObject generator I
 
 /-- A localization functor which is additive and commutes with the shift has additive shift
 functors on its target. -/
@@ -228,7 +229,7 @@ theorem isLeftAdjoint_of_compact_generator
       _ _ _ _ _ _ _ _)
     [∀ I : Type u₃, PreservesColimitsOfShape (Discrete I) functor]
     (generator : C) [IsCompactObject.{u₃} generator]
-    (hgenerator : (ObjectProperty.singleton generator).IsWeakTriangulatedGenerator) :
+    (hgenerator : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton generator))) :
     functor.IsLeftAdjoint := by
   let : functor.CommShift ℤ := functorShift
   let : functor.IsTriangulated := functorTriangulated
@@ -331,7 +332,7 @@ theorem isLeftAdjoint_lift_of_compact_generator
     [∀ I : Type u₃, PreservesColimitsOfShape (Discrete I)
       (targetProperty.lift (sourceProperty.ι ⋙ functor) hfunctor)]
     (generator : sourceProperty.FullSubcategory) [IsCompactObject.{u₃} generator]
-    (hgenerator : (ObjectProperty.singleton generator).IsWeakTriangulatedGenerator) :
+    (hgenerator : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton generator))) :
     (targetProperty.lift (sourceProperty.ι ⋙ functor) hfunctor).IsLeftAdjoint := by
   let : functor.CommShift ℤ := functorShift
   let : functor.IsTriangulated := functorTriangulated
@@ -349,3 +350,4 @@ theorem isLeftAdjoint_lift_of_compact_generator
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

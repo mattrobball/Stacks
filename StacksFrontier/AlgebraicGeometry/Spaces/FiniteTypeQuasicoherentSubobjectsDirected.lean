@@ -54,15 +54,17 @@ The module universe is the universe `u` of the schemes; see the implementation n
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The directedness assertion of Stacks 0829.**  The quasi-coherent submodules of finite type
@@ -74,7 +76,7 @@ hypotheses enter only its colimit assertion, through Stacks 07V9, so the stateme
 an arbitrary algebraic space. -/
 @[stacks 0829 "directedness, for an arbitrary algebraic space", sga "3 VIB 11.10" "partial"]
 theorem isFiltered_finiteTypeQuasicoherentSubobject (G : Modules.{u, u} B S hS F hF)
-    [G.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite G)] :
     IsFiltered (FiniteTypeQuasicoherentSubobject B S hS F hF G) :=
   finiteTypeQuasicoherentSubobject_isFiltered B S hS F hF G
 
@@ -86,21 +88,22 @@ This is `AlgebraicGeometry.Space.isColimit_finiteTypeQuasicoherentSubobjectCocon
 `stacks` attribute is carried**: `h07V9` is Stacks 07V9, which is proved only in a module that
 imports this one. -/
 noncomputable def isColimit_finiteTypeQuasicoherentSubobjectCocone_of_07V9
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqc : IsQuasiCompactSpace B S hS F)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ F)
     (h07V9 : IsQuasiCompactSpace B S hS F → IsAbsolutelyQuasiSeparated B S hS hZ F →
-      ∀ G : Modules.{u, u} B S hS F hF, G.IsQuasicoherentOnSite →
+      ∀ G : Modules.{u, u} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite G) →
         ∃ (I : Type u) (inst : SmallCategory I),
           let _ := inst
           ∃ (_ : IsFiltered I) (D : I ⥤ Modules.{u, u} B S hS F hF)
             (φ : D ⟶ (Functor.const I).obj G),
-            (∀ i, (D.obj i).IsFinitePresentationOnSite) ∧
+            (∀ i, (SheafOfModules.IsFinitePresentationOnSite (D.obj i))) ∧
               Nonempty (IsColimit (Cocone.mk G φ)))
-    (G : Modules.{u, u} B S hS F hF) [G.IsQuasicoherentOnSite] :
+    (G : Modules.{u, u} B S hS F hF) [(SheafOfModules.IsQuasicoherentOnSite G)] :
     IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS F hF G) :=
   isColimit_finiteTypeQuasicoherentSubobjectCocone B S hS F hF hZ hqc hqs h07V9 G
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

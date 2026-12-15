@@ -88,7 +88,9 @@ Noetherianness of `X` as a scheme is needed.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory TopologicalSpace
 
@@ -97,20 +99,20 @@ universe u
 /-- **Stacks Project, Tag 04QX.** The property of a morphism of schemes that its target is
 locally Noetherian. -/
 @[stacks 04QX "target_noetherian_property"]
-abbrev targetIsLocallyNoetherian : CategoryTheory.MorphismProperty Scheme.{u} :=
-  fun _ Y _ ↦ IsLocallyNoetherian Y
+abbrev targetIsLocallyNoetherian : CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u} :=
+  fun _ Y _ ↦ AlgebraicGeometry.IsLocallyNoetherian Y
 
 /-- **Stacks Project, Tag 04QY.** Every specialization of a point in the image of a scheme
 morphism has a Noetherian local ring on the target. -/
 @[stacks 04QY "specialization_noetherian_property"]
-abbrev IsNoetherianOnSpecializations {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
+abbrev IsNoetherianOnSpecializations {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : Prop :=
   ∀ y : Y, (∃ x : X, Specializes (f x) y) → IsNoetherianRing (Y.presheaf.stalk y)
 
 /-- The specialization-Noetherian property is stable under composition with isomorphisms on
 either side. -/
 instance isNoetherianOnSpecializations_respectsIso :
     MorphismProperty.RespectsIso
-      (@IsNoetherianOnSpecializations : MorphismProperty Scheme.{u}) := by
+      (@IsNoetherianOnSpecializations : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
   apply MorphismProperty.RespectsIso.mk
   · rintro X Y Z e f hf z ⟨x, hx⟩
     refine hf z ⟨e.hom x, ?_⟩
@@ -119,7 +121,7 @@ instance isNoetherianOnSpecializations_respectsIso :
     have hNoeth : IsNoetherianRing (Y.presheaf.stalk (e.inv z)) :=
       hf (e.inv z) ⟨x, by simpa using e.inv.base.hom.map_specializes hx⟩
     have : IsIso (e.hom.stalkMap (e.inv z)) :=
-      (isIso_iff_isIso_stalkMap e.hom).mp inferInstance |>.2 _
+      (AlgebraicGeometry.isIso_iff_isIso_stalkMap e.hom).mp inferInstance |>.2 _
     have hNoeth' : IsNoetherianRing (Z.presheaf.stalk (e.hom (e.inv z))) :=
       isNoetherianRing_of_ringEquiv (Y.presheaf.stalk (e.inv z))
         ((asIso (e.hom.stalkMap (e.inv z))).commRingCatIsoToRingEquiv.symm)
@@ -140,53 +142,53 @@ private theorem isNoetherianRing_of_faithfullyFlat {R : Type*} (S : Type*) [Comm
 /-- Along an étale morphism `g` the local ring of the source at `u` is Noetherian as soon as the
 local ring of the target at `g u` is: the stalk map is essentially of finite type, Stacks Tag
 00FN. -/
-private theorem isNoetherianRing_stalk_of_etale {U Y : Scheme.{u}} (g : U ⟶ Y) [Etale g]
+private theorem isNoetherianRing_stalk_of_etale {U Y : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ Y) [AlgebraicGeometry.Etale g]
     (u : U) (h : IsNoetherianRing (Y.presheaf.stalk (g u))) :
     IsNoetherianRing (U.presheaf.stalk u) := by
   algebraize [(g.stalkMap u).hom]
   have : Algebra.EssFiniteType (Y.presheaf.stalk (g u)) (U.presheaf.stalk u) :=
-    LocallyOfFiniteType.stalkMap g u
+    AlgebraicGeometry.LocallyOfFiniteType.stalkMap g u
   exact Algebra.EssFiniteType.isNoetherianRing (Y.presheaf.stalk (g u)) (U.presheaf.stalk u)
 
 /-- Along an étale morphism `g` the local ring of the target at `g u` is Noetherian as soon as the
 local ring of the source at `u` is: the stalk map is a flat local homomorphism, hence faithfully
 flat, and Noetherianness descends, Stacks Tag 033E. -/
-private theorem isNoetherianRing_stalk_of_etale' {U Y : Scheme.{u}} (g : U ⟶ Y) [Etale g]
+private theorem isNoetherianRing_stalk_of_etale' {U Y : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ Y) [AlgebraicGeometry.Etale g]
     (u : U) (h : IsNoetherianRing (U.presheaf.stalk u)) :
     IsNoetherianRing (Y.presheaf.stalk (g u)) := by
   algebraize [(g.stalkMap u).hom]
   have : Module.FaithfullyFlat (Y.presheaf.stalk (g u)) (U.presheaf.stalk u) :=
     @Module.FaithfullyFlat.of_flat_of_isLocalHom _ _ _ _ _ _ _
-      (Flat.stalkMap g u) (g.toLRSHom.prop u)
+      (AlgebraicGeometry.Flat.stalkMap g u) (g.toLRSHom.prop u)
   exact isNoetherianRing_of_faithfullyFlat (U.presheaf.stalk u)
 
 /-- The specialization-Noetherian property is local on the target for étale coverings. -/
 @[stacks 04QY "etale_local_target"]
 instance isNoetherianOnSpecializations_isLocalAtTarget :
     MorphismProperty.IsLocalAtTarget
-      (@IsNoetherianOnSpecializations : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage := by
+      (@IsNoetherianOnSpecializations : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage := by
   apply MorphismProperty.IsLocalAtTarget.mk_of_iff
   intro X Y f R hR
   obtain ⟨ι, U, g, rfl⟩ := R.exists_eq_ofArrows
-  change Presieve.ofArrows U g ∈ Scheme.precoverage
-    (@Etale : MorphismProperty Scheme.{u}) Y at hR
-  rw [Scheme.ofArrows_mem_precoverage_iff
-    (P := (@Etale : MorphismProperty Scheme.{u}))] at hR
+  change Presieve.ofArrows U g ∈ AlgebraicGeometry.Scheme.precoverage
+    (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) Y at hR
+  rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+    (P := (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}))] at hR
   constructor
   · rintro hf V a _ ⟨i⟩ u ⟨p, hp⟩
     have := hR.2 i
     have hx : f (Limits.pullback.fst f (g i) p) = g i (Limits.pullback.snd f (g i) p) := by
-      rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, Limits.pullback.condition]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, Limits.pullback.condition]
     exact isNoetherianRing_stalk_of_etale (g i) u
       (hf (g i u) ⟨Limits.pullback.fst f (g i) p, hx ▸ hp.map (g i).continuous⟩)
   · rintro h y ⟨x, hx⟩
     obtain ⟨i, u, hu⟩ := hR.1 y
     have := hR.2 i
     obtain ⟨u', hu'u, hu'⟩ :=
-      Flat.generalizingMap (g i) (a := u) (b := f x) (by rwa [hu])
+      AlgebraicGeometry.Flat.generalizingMap (g i) (a := u) (b := f x) (by rwa [hu])
     obtain ⟨p, _, hp2⟩ :=
-      Scheme.Pullback.exists_preimage_pullback (f := f) (g := g i) x u' hu'.symm
+      AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := f) (g := g i) x u' hu'.symm
     have hN : IsNoetherianRing ((U i).presheaf.stalk u) :=
       h (g i) (Presieve.ofArrows.mk i) u ⟨p, by rwa [hp2]⟩
     exact hu ▸ isNoetherianRing_stalk_of_etale' (g i) u hN
@@ -195,15 +197,15 @@ instance isNoetherianOnSpecializations_isLocalAtTarget :
 @[stacks 04QY "etale_local_source"]
 instance isNoetherianOnSpecializations_isLocalAtSource :
     MorphismProperty.IsLocalAtSource
-      (@IsNoetherianOnSpecializations : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage := by
+      (@IsNoetherianOnSpecializations : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage := by
   apply MorphismProperty.IsLocalAtSource.mk_of_iff
   intro X Y f R hR
   obtain ⟨ι, U, g, rfl⟩ := R.exists_eq_ofArrows
-  change Presieve.ofArrows U g ∈ Scheme.precoverage
-    (@Etale : MorphismProperty Scheme.{u}) X at hR
-  rw [Scheme.ofArrows_mem_precoverage_iff
-    (P := (@Etale : MorphismProperty Scheme.{u}))] at hR
+  change Presieve.ofArrows U g ∈ AlgebraicGeometry.Scheme.precoverage
+    (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) X at hR
+  rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+    (P := (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}))] at hR
   constructor
   · rintro hf V a - y ⟨x, hx⟩
     exact hf y ⟨a x, by simpa using hx⟩
@@ -224,18 +226,18 @@ private theorem manyMonomial_localization_isNoetherian (k : Type*) [Field k] :
 with an étale morphism. -/
 @[stacks 04QX "target_noetherian_not_stable_under_etale_postcomposition"]
 theorem targetIsLocallyNoetherian_not_respectsRight_etale :
-    ¬ (targetIsLocallyNoetherian : MorphismProperty Scheme.{u}).RespectsRight
-        (@Etale : MorphismProperty Scheme.{u}) := by
+    ¬ (targetIsLocallyNoetherian : MorphismProperty AlgebraicGeometry.Scheme.{u}).RespectsRight
+        (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
   let k := ULift.{u} ℚ
   let A := ManyMonomial.subalgebra k
-  let Y : Scheme := Spec (.of (Localization.Away (ManyMonomial.x k)))
-  let g : Y ⟶ Spec (.of A) :=
-    Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away (ManyMonomial.x k))))
+  let Y : AlgebraicGeometry.Scheme := AlgebraicGeometry.Spec (.of (Localization.Away (ManyMonomial.x k)))
+  let g : Y ⟶ AlgebraicGeometry.Spec (.of A) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away (ManyMonomial.x k))))
   intro hres
   apply ManyMonomial.not_isNoetherianRing k
-  apply (isLocallyNoetherian_Spec (R := .of A)).mp
+  apply (AlgebraicGeometry.isLocallyNoetherian_Spec (R := .of A)).mp
   exact hres.postcomp g inferInstance (𝟙 Y)
-    ((isLocallyNoetherian_Spec (R := .of (Localization.Away (ManyMonomial.x k)))).mpr
+    ((AlgebraicGeometry.isLocallyNoetherian_Spec (R := .of (Localization.Away (ManyMonomial.x k)))).mpr
       (manyMonomial_localization_isNoetherian k))
 
 /-! ### Étale locality of the target condition
@@ -251,69 +253,69 @@ holds (`targetIsLocallyNoetherian_iff_forall_comp`).
 
 /-- The target condition is stable under composition with isomorphisms on either side. -/
 instance targetIsLocallyNoetherian_respectsIso :
-    MorphismProperty.RespectsIso (targetIsLocallyNoetherian : MorphismProperty Scheme.{u}) := by
+    MorphismProperty.RespectsIso (targetIsLocallyNoetherian : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
   apply MorphismProperty.RespectsIso.mk
   · intro X Y Z e f hf
     exact hf
-  · intro X Y Z e f (hf : IsLocallyNoetherian Y)
-    exact isLocallyNoetherian_of_isOpenImmersion e.inv
+  · intro X Y Z e f (hf : AlgebraicGeometry.IsLocallyNoetherian Y)
+    exact AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion e.inv
 
 open Limits in
 /-- An affine scheme receiving a jointly surjective family of étale morphisms from locally
 Noetherian schemes is locally Noetherian. Finitely many affine opens of the sources have images
 covering `Z`; their disjoint union is affine and faithfully flat over `Z`, and Noetherianness
 descends, Stacks Tag 033E. -/
-private theorem isLocallyNoetherian_of_etale_of_isAffine {Z : Scheme.{u}} [IsAffine Z]
-    {ι : Type*} (P : ι → Scheme.{u}) (h : ∀ i, P i ⟶ Z) [∀ i, Etale (h i)]
-    [∀ i, IsLocallyNoetherian (P i)] (hsurj : ∀ z, ∃ i, z ∈ Set.range (h i)) :
-    IsLocallyNoetherian Z := by
+private theorem isLocallyNoetherian_of_etale_of_isAffine {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z]
+    {ι : Type*} (P : ι → AlgebraicGeometry.Scheme.{u}) (h : ∀ i, P i ⟶ Z) [∀ i, AlgebraicGeometry.Etale (h i)]
+    [∀ i, AlgebraicGeometry.IsLocallyNoetherian (P i)] (hsurj : ∀ z, ∃ i, z ∈ Set.range (h i)) :
+    AlgebraicGeometry.IsLocallyNoetherian Z := by
   choose i hi using hsurj
   choose p hp using hi
-  let W (z : Z) : Scheme.{u} := (P (i z)).affineCover.X ((P (i z)).affineCover.idx (p z))
+  let W (z : Z) : AlgebraicGeometry.Scheme.{u} := (P (i z)).affineCover.X ((P (i z)).affineCover.idx (p z))
   let φ (z : Z) : W z ⟶ Z :=
     (P (i z)).affineCover.f ((P (i z)).affineCover.idx (p z)) ≫ h (i z)
   have hmem (z : Z) : z ∈ Set.range (φ z) := by
     obtain ⟨w, hw⟩ := (P (i z)).affineCover.covers (p z)
-    exact ⟨w, by simp only [φ, Scheme.Hom.comp_apply, hw, hp]⟩
+    exact ⟨w, by simp only [φ, AlgebraicGeometry.Scheme.Hom.comp_apply, hw, hp]⟩
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun z ↦ Set.range (φ z))
     (fun z ↦ (φ z).isOpenMap.isOpen_range) (fun z _ ↦ Set.mem_iUnion.mpr ⟨z, hmem z⟩)
   let Φ : ∐ (fun z : t ↦ W z.val) ⟶ Z := Sigma.desc fun z ↦ φ z.val
-  have : IsZariskiLocalAtSource (@Etale : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
-  have : Etale Φ := IsZariskiLocalAtSource.sigmaDesc fun _ ↦ inferInstance
-  have : Surjective Φ := by
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
+  have : AlgebraicGeometry.Etale Φ := AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun _ ↦ inferInstance
+  have : AlgebraicGeometry.Surjective Φ := by
     refine ⟨fun z ↦ ?_⟩
     obtain ⟨z', hz', w, hw⟩ := Set.mem_iUnion₂.mp (ht (Set.mem_univ z))
     exact ⟨(Sigma.ι (fun z : t ↦ W z.val) ⟨z', hz'⟩) w, by
-      rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc, hw]⟩
-  have : IsLocallyNoetherian (∐ fun z : t ↦ W z.val) :=
-    (isLocallyNoetherian_iff_openCover (sigmaOpenCover fun z : t ↦ W z.val)).mpr
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc, hw]⟩
+  have : AlgebraicGeometry.IsLocallyNoetherian (∐ fun z : t ↦ W z.val) :=
+    (AlgebraicGeometry.isLocallyNoetherian_iff_openCover (AlgebraicGeometry.sigmaOpenCover fun z : t ↦ W z.val)).mpr
       fun z ↦ by
-        change IsLocallyNoetherian (W z.val)
-        exact isLocallyNoetherian_of_isOpenImmersion
+        change AlgebraicGeometry.IsLocallyNoetherian (W z.val)
+        exact AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion
           ((P (i z.val)).affineCover.f ((P (i z.val)).affineCover.idx (p z.val)))
-  have hff := (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine Φ).mp ⟨inferInstance,
+  have hff := (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine Φ).mp ⟨inferInstance,
     inferInstance⟩
   have : IsNoetherianRing Γ(∐ fun z : t ↦ W z.val, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   algebraize [Φ.appTop.hom]
   have : IsNoetherianRing Γ(Z, ⊤) := isNoetherianRing_of_faithfullyFlat Γ(∐ fun z : t ↦ W z.val, ⊤)
-  exact isLocallyNoetherian_of_isOpenImmersion Z.isoSpec.hom
+  exact AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion Z.isoSpec.hom
 
 /-- A scheme receiving a jointly surjective family of étale morphisms from locally Noetherian
 schemes is locally Noetherian: the affine case on each member of an affine open cover of `Y`,
 applied to the pulled back family. -/
-theorem isLocallyNoetherian_of_etale_jointlySurjective {Y : Scheme.{u}} {ι : Type*}
-    {U : ι → Scheme.{u}} (g : ∀ i, U i ⟶ Y) [∀ i, Etale (g i)] [∀ i, IsLocallyNoetherian (U i)]
-    (hsurj : ∀ y, ∃ i, y ∈ Set.range (g i)) : IsLocallyNoetherian Y := by
-  rw [isLocallyNoetherian_iff_openCover Y.affineCover]
+theorem isLocallyNoetherian_of_etale_jointlySurjective {Y : AlgebraicGeometry.Scheme.{u}} {ι : Type*}
+    {U : ι → AlgebraicGeometry.Scheme.{u}} (g : ∀ i, U i ⟶ Y) [∀ i, AlgebraicGeometry.Etale (g i)] [∀ i, AlgebraicGeometry.IsLocallyNoetherian (U i)]
+    (hsurj : ∀ y, ∃ i, y ∈ Set.range (g i)) : AlgebraicGeometry.IsLocallyNoetherian Y := by
+  rw [AlgebraicGeometry.isLocallyNoetherian_iff_openCover Y.affineCover]
   intro j
-  have (i : ι) : IsLocallyNoetherian (Limits.pullback (g i) (Y.affineCover.f j)) :=
-    isLocallyNoetherian_of_isOpenImmersion (Limits.pullback.fst (g i) (Y.affineCover.f j))
+  have (i : ι) : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback (g i) (Y.affineCover.f j)) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion (Limits.pullback.fst (g i) (Y.affineCover.f j))
   refine isLocallyNoetherian_of_etale_of_isAffine _
     (fun i ↦ Limits.pullback.snd (g i) (Y.affineCover.f j)) fun x ↦ ?_
   obtain ⟨i, u, hu⟩ := hsurj (Y.affineCover.f j x)
-  obtain ⟨q, -, hq⟩ := Scheme.Pullback.exists_preimage_pullback (f := g i)
+  obtain ⟨q, -, hq⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := g i)
     (g := Y.affineCover.f j) u x hu
   exact ⟨i, q, hq⟩
 
@@ -324,35 +326,35 @@ Stacks Tag 033E. -/
 @[stacks 04QX "etale_local_target"]
 instance targetIsLocallyNoetherian_isLocalAtTarget :
     MorphismProperty.IsLocalAtTarget
-      (targetIsLocallyNoetherian : MorphismProperty Scheme.{u}) Scheme.etalePrecoverage := by
+      (targetIsLocallyNoetherian : MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.etalePrecoverage := by
   apply MorphismProperty.IsLocalAtTarget.mk_of_iff
   intro X Y f R hR
   obtain ⟨ι, U, g, rfl⟩ := R.exists_eq_ofArrows
-  change Presieve.ofArrows U g ∈ Scheme.precoverage
-    (@Etale : MorphismProperty Scheme.{u}) Y at hR
-  rw [Scheme.ofArrows_mem_precoverage_iff
-    (P := (@Etale : MorphismProperty Scheme.{u}))] at hR
+  change Presieve.ofArrows U g ∈ AlgebraicGeometry.Scheme.precoverage
+    (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) Y at hR
+  rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+    (P := (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}))] at hR
   have := hR.2
   constructor
-  · rintro (hY : IsLocallyNoetherian Y) V a _ ⟨i⟩
-    exact LocallyOfFiniteType.isLocallyNoetherian (g i)
+  · rintro (hY : AlgebraicGeometry.IsLocallyNoetherian Y) V a _ ⟨i⟩
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (g i)
   · intro h
-    have (i : ι) : IsLocallyNoetherian (U i) := h (g i) (Presieve.ofArrows.mk i)
+    have (i : ι) : AlgebraicGeometry.IsLocallyNoetherian (U i) := h (g i) (Presieve.ofArrows.mk i)
     exact isLocallyNoetherian_of_etale_jointlySurjective g hR.1
 
 /-- **Stacks Project, Tag 04QX**, locality on the source, over a nonempty source: for an étale
 covering of a nonempty scheme `X` and `f : X ⟶ Y`, the target of `f` is locally Noetherian if and
 only if the target of every composite with a member of the covering is. -/
 @[stacks 04QX "etale_local_source_of_nonempty"]
-theorem targetIsLocallyNoetherian_iff_forall_comp {X Y : Scheme.{u}} (f : X ⟶ Y) [Nonempty X]
-    {R : Presieve X} (hR : R ∈ Scheme.etalePrecoverage X) :
+theorem targetIsLocallyNoetherian_iff_forall_comp {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [Nonempty X]
+    {R : Presieve X} (hR : R ∈ AlgebraicGeometry.Scheme.etalePrecoverage X) :
     targetIsLocallyNoetherian f ↔
-      ∀ ⦃U : Scheme.{u}⦄ ⦃g : U ⟶ X⦄, R g → targetIsLocallyNoetherian (g ≫ f) := by
+      ∀ ⦃U : AlgebraicGeometry.Scheme.{u}⦄ ⦃g : U ⟶ X⦄, R g → targetIsLocallyNoetherian (g ≫ f) := by
   obtain ⟨ι, U, g, rfl⟩ := R.exists_eq_ofArrows
-  change Presieve.ofArrows U g ∈ Scheme.precoverage
-    (@Etale : MorphismProperty Scheme.{u}) X at hR
-  rw [Scheme.ofArrows_mem_precoverage_iff
-    (P := (@Etale : MorphismProperty Scheme.{u}))] at hR
+  change Presieve.ofArrows U g ∈ AlgebraicGeometry.Scheme.precoverage
+    (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) X at hR
+  rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+    (P := (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}))] at hR
   refine ⟨fun hf _ _ _ ↦ hf, fun h ↦ ?_⟩
   obtain ⟨i, -⟩ := hR.1 (Classical.arbitrary X)
   exact h (Presieve.ofArrows.mk i)
@@ -362,18 +364,18 @@ an étale covering of the empty scheme, and the morphism from the empty scheme t
 a non-Noetherian ring does not have a locally Noetherian target. -/
 @[stacks 04QX "not_etale_local_source_empty"]
 theorem targetIsLocallyNoetherian_not_isLocalAtSource_etale :
-    ¬ (targetIsLocallyNoetherian : MorphismProperty Scheme.{u}).IsLocalAtSource
-        Scheme.etalePrecoverage := by
+    ¬ (targetIsLocallyNoetherian : MorphismProperty AlgebraicGeometry.Scheme.{u}).IsLocalAtSource
+        AlgebraicGeometry.Scheme.etalePrecoverage := by
   intro hloc
   let k := ULift.{u} ℚ
   have hR : Presieve.ofArrows (fun i : PEmpty.{u + 1} ↦ i.elim) (fun i ↦ i.elim) ∈
-      Scheme.etalePrecoverage (∅ : Scheme.{u}) := by
-    change _ ∈ Scheme.precoverage (@Etale : MorphismProperty Scheme.{u}) _
-    rw [Scheme.ofArrows_mem_precoverage_iff (P := (@Etale : MorphismProperty Scheme.{u}))]
+      AlgebraicGeometry.Scheme.etalePrecoverage (∅ : AlgebraicGeometry.Scheme.{u}) := by
+    change _ ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) _
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}))]
     exact ⟨fun x ↦ isEmptyElim x, fun i ↦ i.elim⟩
   apply ManyMonomial.not_isNoetherianRing k
-  apply (isLocallyNoetherian_Spec (R := .of (ManyMonomial.subalgebra k))).mp
-  exact hloc.of_forall_comp (f := Scheme.emptyTo _) hR (by rintro _ _ ⟨i⟩; exact i.elim)
+  apply (AlgebraicGeometry.isLocallyNoetherian_Spec (R := .of (ManyMonomial.subalgebra k))).mp
+  exact hloc.of_forall_comp (f := AlgebraicGeometry.Scheme.emptyTo _) hR (by rintro _ _ ⟨i⟩; exact i.elim)
 
 /-! ### The counterexample of Stacks Tag 04QY
 
@@ -396,7 +398,7 @@ namespace ManyVariableExample
 open Limits ManyVariable
 
 /-- `Y = Spec (ℂ[x_n ; n ∈ ℤ]/(x_n x_m ; n ≠ m))`. -/
-noncomputable abbrev base : Scheme.{0} := Spec (CommRingCat.of (ManyVariable.ring ℂ))
+noncomputable abbrev base : AlgebraicGeometry.Scheme.{0} := AlgebraicGeometry.Spec (CommRingCat.of (ManyVariable.ring ℂ))
 
 /-- The point of `Y` all of whose coordinates `x_n` vanish. -/
 noncomputable abbrev origin : base :=
@@ -415,13 +417,13 @@ lemma isClosed_origin : IsClosed ({origin} : Set base) :=
 noncomputable abbrev punctured : base.Opens := ⟨{origin}ᶜ, isClosed_origin.isOpen_compl⟩
 
 /-- `X`, the open complement of the origin, as a scheme. -/
-noncomputable abbrev source : Scheme.{0} := punctured.toScheme
+noncomputable abbrev source : AlgebraicGeometry.Scheme.{0} := punctured.toScheme
 
 /-- `f : X ⟶ Y`, the open immersion. -/
 noncomputable abbrev incl : source ⟶ base := punctured.ι
 
 /-- `V = X ⨿ Y`. -/
-noncomputable abbrev total : Scheme.{0} := source ⨿ base
+noncomputable abbrev total : AlgebraicGeometry.Scheme.{0} := source ⨿ base
 
 /-- `h : U = X ⟶ V`, the inclusion of `U = X` into the first summand. -/
 noncomputable abbrev inclFirst : source ⟶ total := coprod.inl
@@ -439,22 +441,22 @@ lemma incl_asIdeal_ne (x : source) :
 
 /-- `b : V ⟶ Y` is étale: on the first summand it is the open immersion `f : X ⟶ Y`, on the
 second the identity of `Y`. -/
-instance : Etale (cover : total ⟶ base) := by
-  have : IsZariskiLocalAtSource (@Etale : MorphismProperty Scheme.{0}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
-  refine IsZariskiLocalAtSource.of_openCover (coprodOpenCover.{_, 0} source base) ?_
+instance : AlgebraicGeometry.Etale (cover : total ⟶ base) := by
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{0}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (AlgebraicGeometry.coprodOpenCover.{_, 0} source base) ?_
   rintro (⟨⟨⟩⟩ | ⟨⟨⟩⟩)
-  · change Etale ((coprod.inl : source ⟶ total) ≫ cover)
+  · change AlgebraicGeometry.Etale ((coprod.inl : source ⟶ total) ≫ cover)
     rw [coprod.inl_desc]
     infer_instance
-  · change Etale ((coprod.inr : base ⟶ total) ≫ cover)
+  · change AlgebraicGeometry.Etale ((coprod.inr : base ⟶ total) ≫ cover)
     rw [coprod.inr_desc]
     infer_instance
 
 /-- `b : V ⟶ Y` is surjective: the second summand maps onto `Y` by the identity. -/
-instance : Surjective (cover : total ⟶ base) :=
+instance : AlgebraicGeometry.Surjective (cover : total ⟶ base) :=
   ⟨fun y ↦ ⟨(coprod.inr : base ⟶ total) y, by
-    rw [← Scheme.Hom.comp_apply, coprod.inr_desc]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inr_desc]
     rfl⟩⟩
 
 /-- Away from the origin every local ring of `Y` is Noetherian. -/
@@ -462,7 +464,7 @@ lemma isNoetherianRing_stalk_base (p : PrimeSpectrum (CommRingCat.of (ManyVariab
     (hp : p.asIdeal ≠ originIdeal ℂ) : IsNoetherianRing (base.presheaf.stalk p) := by
   have := ManyVariable.isNoetherianRing_atPrime ℂ hp
   exact isNoetherianRing_of_ringEquiv _
-    (Spec.stalkIso (CommRingCat.of (ManyVariable.ring ℂ)) p).commRingCatIsoToRingEquiv.symm
+    (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of (ManyVariable.ring ℂ)) p).commRingCatIsoToRingEquiv.symm
 
 /-- The local ring of `Y` at the origin is not Noetherian. -/
 lemma not_isNoetherianRing_stalk_origin :
@@ -470,7 +472,7 @@ lemma not_isNoetherianRing_stalk_origin :
   intro h
   exact ManyVariable.not_isNoetherianRing_atPrime_origin ℂ
     (isNoetherianRing_of_ringEquiv _
-      (Spec.stalkIso (CommRingCat.of (ManyVariable.ring ℂ)) origin).commRingCatIsoToRingEquiv)
+      (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of (ManyVariable.ring ℂ)) origin).commRingCatIsoToRingEquiv)
 
 /-- Every local ring of `X` is Noetherian. -/
 lemma isNoetherianRing_stalk_source (x : source) :
@@ -484,7 +486,7 @@ theorem isNoetherianOnSpecializations_inclFirst :
     IsNoetherianOnSpecializations (inclFirst : source ⟶ total) := by
   rintro v ⟨x, hx⟩
   have hclosed : IsClosed (Set.range (inclFirst : source ⟶ total)) := by
-    rw [(isCompl_range_inl_inr source base).eq_compl]
+    rw [(AlgebraicGeometry.isCompl_range_inl_inr source base).eq_compl]
     exact ((coprod.inr : base ⟶ total).isOpenEmbedding.isOpen_range).isClosed_compl
   obtain ⟨x', rfl⟩ := hclosed.stableUnderSpecialization hx ⟨x, rfl⟩
   exact isNoetherianRing_stalk_of_etale' inclFirst x' (isNoetherianRing_stalk_source x')
@@ -506,8 +508,8 @@ does not. Together with étale locality on the source and on the target, this is
 point: the two localities do not add up to locality on source-and-target. -/
 @[stacks 04QY "counterexample"]
 theorem exists_commSq_isNoetherianOnSpecializations_not :
-    ∃ (U V X Y : Scheme.{0}) (a : U ⟶ X) (b : V ⟶ Y) (h : U ⟶ V) (f : X ⟶ Y),
-      a ≫ f = h ≫ b ∧ Surjective a ∧ Etale a ∧ Surjective b ∧ Etale b ∧
+    ∃ (U V X Y : AlgebraicGeometry.Scheme.{0}) (a : U ⟶ X) (b : V ⟶ Y) (h : U ⟶ V) (f : X ⟶ Y),
+      a ≫ f = h ≫ b ∧ AlgebraicGeometry.Surjective a ∧ AlgebraicGeometry.Etale a ∧ AlgebraicGeometry.Surjective b ∧ AlgebraicGeometry.Etale b ∧
         IsNoetherianOnSpecializations h ∧ ¬ IsNoetherianOnSpecializations f :=
   ⟨source, total, source, base, 𝟙 source, cover, inclFirst, incl,
     by rw [Category.id_comp, coprod.inl_desc],
@@ -517,3 +519,4 @@ theorem exists_commSq_isNoetherianOnSpecializations_not :
 end ManyVariableExample
 
 end AlgebraicGeometry
+end Stacks

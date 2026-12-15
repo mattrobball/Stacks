@@ -52,15 +52,17 @@ categorical pullback, both taken in the sheaf category, which has them by
 * [Stacks Project, Tag 0AIS](https://stacks.math.columbia.edu/tag/0AIS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The sheaves of sets on the big fppf site of `S`, in the universe one above the schemes. -/
 abbrev FppfSheaf := Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))
@@ -93,8 +95,9 @@ abbrev IsAffineFormalAlgebraicSpace (X : FppfSheaf B S hS) : Prop :=
               ((BigAffineFppf.toScheme B S hS).map (D.map f))) ∧
             Nonempty (X ≅ colimit
               (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-                Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+                CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

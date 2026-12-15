@@ -65,9 +65,10 @@ is `AlgebraicGeometry.Stack.isLocallyOfFiniteType_relativeDiagonal_of_isAlgebrai
 * [Stacks Project, Tag 0040](https://stacks.math.columbia.edu/tag/0040)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -90,42 +91,43 @@ lemma comp_eq_of_eq_id_bwd {C : Type u'} [Category.{v'} C] {A A' : C}
 end CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Exchanging the two factors of a 2-fibre product -/
 
 section Swap
 
-variable {𝒳 𝒴 𝒴' : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 𝒴' : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
 
 /-- **Exchanging the two factors of a 2-fibre product of categories fibred in groupoids over the
 big fppf site of `S`**, as a 1-morphism `𝒴' ×_𝒴 𝒳 ⟶ 𝒳 ×_𝒴 𝒴'`. It is
 `CategoryTheory.TwoFibreProductOver.swap`, which is strictly over the site. -/
 noncomputable def twoFibreProductSwap :
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt :=
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt ⟶
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.swap 𝒴'.val.p 𝒳.val.p 𝒴.val.p
+    { toFunctor := CategoryTheory.TwoFibreProductOver.swap 𝒴'.val.p 𝒳.val.p 𝒴.val.p
         g.hom.toFunctor f.hom.toFunctor
-      w := TwoFibreProductOver.swap_comp_structureFunctor .. }
+      w := CategoryTheory.TwoFibreProductOver.swap_comp_structureFunctor .. }
 
 /-- The exchange composed with the projection to `𝒴'` of `𝒳 ×_𝒴 𝒴'` is the projection to `𝒴'` of
 `𝒴' ×_𝒴 𝒳`, on the nose. -/
 lemma twoFibreProductSwap_comp_snd :
     twoFibreProductSwap B S hS f g ≫
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd =
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).fst := rfl
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd =
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).fst := rfl
 
 /-- The exchange composed with the projection to `𝒳` of `𝒳 ×_𝒴 𝒴'` is the projection to `𝒳` of
 `𝒴' ×_𝒴 𝒳`, on the nose. -/
 lemma twoFibreProductSwap_comp_fst :
     twoFibreProductSwap B S hS f g ≫
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst =
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd := rfl
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst =
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd := rfl
 
 /-- The exchange is an involution, on the nose. -/
 lemma twoFibreProductSwap_comp_twoFibreProductSwap :
@@ -135,13 +137,13 @@ lemma twoFibreProductSwap_comp_twoFibreProductSwap :
 and counit are identities. -/
 noncomputable def twoFibreProductSwapEquivalenceOver :
     StacksRepresentableCFG.EquivalenceOver
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt.val.p
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt.val.p :=
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt.val.p
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt.val.p :=
   StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
-    (TwoFibreProductOver.swap_comp_structureFunctor
+    (CategoryTheory.TwoFibreProductOver.swap_comp_structureFunctor
       𝒴'.val.p 𝒳.val.p 𝒴.val.p g.hom.toFunctor f.hom.toFunctor)
-    { inv := TwoFibreProductOver.swap 𝒳.val.p 𝒴'.val.p 𝒴.val.p f.hom.toFunctor g.hom.toFunctor
-      inv_over := TwoFibreProductOver.swap_comp_structureFunctor ..
+    { inv := CategoryTheory.TwoFibreProductOver.swap 𝒳.val.p 𝒴'.val.p 𝒴.val.p f.hom.toFunctor g.hom.toFunctor
+      inv_over := CategoryTheory.TwoFibreProductOver.swap_comp_structureFunctor ..
       unitIso := Iso.refl _
       counitIso := Iso.refl _
       unit_vertical := fun _ => IsHomLift.id rfl
@@ -149,23 +151,23 @@ noncomputable def twoFibreProductSwapEquivalenceOver :
 
 variable (A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eA : StacksRepresentableCFG.EquivalenceOver
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt.val.p
-      (presheafOfCategories (A ⋙ typeToCat)).p)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt.val.p
+      (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p)
     (eA' : StacksRepresentableCFG.EquivalenceOver
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt.val.p
-      (presheafOfCategories (A ⋙ typeToCat)).p)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt.val.p
+      (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p)
 
 /-- **The automorphism of a representing presheaf induced by the exchange of the two factors.**
 If one presheaf `A` represents both `𝒴' ×_𝒴 𝒳` and `𝒳 ×_𝒴 𝒴'`, the exchange 1-morphism induces
 an isomorphism `A ≅ A` of representing presheaves. -/
 noncomputable def representingMapSwapIso : A ≅ A where
   hom := representingMap B S hS
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt A A eA eA'
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt A A eA eA'
     (twoFibreProductSwap B S hS f g)
   inv := representingMap B S hS
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt A A eA' eA
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt A A eA' eA
     (twoFibreProductSwap B S hS g f)
   hom_inv_id := by
     rw [← representingMap_comp B S hS A A A eA eA' eA (twoFibreProductSwap B S hS f g)
@@ -178,7 +180,7 @@ noncomputable def representingMapSwapIso : A ≅ A where
 
 variable (H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eH : StacksRepresentableCFG.EquivalenceOver
-      𝒴'.val.p (presheafOfCategories (H ⋙ typeToCat)).p)
+      𝒴'.val.p (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
 
 /-- **The swap reconciliation.** The morphism of representing presheaves induced by the
 projection `𝒴' ×_𝒴 𝒳 ⟶ 𝒴'` is the one induced by the projection `𝒳 ×_𝒴 𝒴' ⟶ 𝒴'`, precomposed
@@ -186,17 +188,17 @@ with the automorphism of the representing presheaf that the exchange of the two 
 -/
 theorem representingMap_twoFibreProductFst :
     representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt 𝒴' A H eA eH
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).fst =
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt 𝒴' A H eA eH
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).fst =
       representingMap B S hS
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt A A eA eA'
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt A A eA eA'
           (twoFibreProductSwap B S hS f g) ≫
         representingMap B S hS
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒴' A H eA' eH
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd := by
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒴' A H eA' eH
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd := by
   rw [← representingMap_comp B S hS A A H eA eA' eH (twoFibreProductSwap B S hS f g)
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd]
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd]
   rfl
 
 /-- **The swap reconciliation, as an equivalence of properties.** A property of morphisms of
@@ -207,12 +209,12 @@ theorem prop_representingMap_twoFibreProductFst_iff
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.RespectsIso]
     (hA : IsAlgebraicSpace B S hS A) (hH : IsAlgebraicSpace B S hS H) :
     P (ObjectProperty.homMk (representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt 𝒴' A H eA eH
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).fst) :
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt 𝒴' A H eA eH
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).fst) :
         (⟨A, hA⟩ : AlgebraicSpaces B S hS) ⟶ ⟨H, hH⟩) ↔
       P (ObjectProperty.homMk (representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒴' A H eA' eH
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd) :
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒴' A H eA' eH
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd) :
         (⟨A, hA⟩ : AlgebraicSpaces B S hS) ⟶ ⟨H, hH⟩) := by
   refine P.arrow_mk_iso_iff (Arrow.isoMk
     (ObjectProperty.isoMk _ (representingMapSwapIso B S hS f g A eA eA'))
@@ -287,9 +289,9 @@ variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (U : Bi
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
-        (CatFiberedInGroupoids.homFunctor f.hom))
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 include hF e in
 /-- **Conditions (1) and (2) of Stacks 04YS agree after base change to a scheme-valued point.**
@@ -313,7 +315,7 @@ theorem isClosedImmersion_relativeDiagonal_baseChange_iff_isSeparated :
   set g : 𝒴' ⟶ 𝒴 := schemeSliceStackMap.{u, w} B S hS U y hy
   set Q := twoFibreProductAlgebraicStack B S hS f g
   set f' := (twoFibreProductSquareAlgebraicStacks B S hS f g).snd
-  set A := (OverShriek.relocalizePresheafFunctor U.hom).obj F
+  set A := (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F
   have hA : IsAlgebraicSpace B S hS A :=
     isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom F hF
   set eP := relocalizeFibreEquivalence B S hS U f.hom y F e
@@ -330,7 +332,7 @@ theorem isClosedImmersion_relativeDiagonal_baseChange_iff_isSeparated :
       hQrep (relativeDiagonal.{u, u, u + 1} B S hS Q.val 𝒴'.val f'.hom)
   let _hfib : (twoFibreProductStructureFunctor B S hS Q.val Q.val 𝒴'.val
       f'.hom f'.hom).IsFibered :=
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       f'.hom f'.hom).pt.property.isFibered
   refine Iff.trans (isClosedImmersion_relativeDiagonal_iff_isSeparated_representingMap B S hS
     Q.val 𝒴'.val f'.hom A (yoneda.obj U) eQ (schemeSliceEquivalenceOver B S hS U) hA
@@ -375,7 +377,7 @@ theorem presheaf_locallyOfFiniteType_relativeDiagonal_baseChange :
       (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hG : IsAlgebraicSpace B V.left.obj V.left.property G),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
           (twoFibreProductAlgebraicStack B S hS f
             (schemeSliceStackMap.{u, w} B S hS U y hy)).val.val.p
           (twoFibreProduct B S hS (schemeSliceStack.{u, w} B S hS U).val
@@ -387,15 +389,15 @@ theorem presheaf_locallyOfFiniteType_relativeDiagonal_baseChange :
             (schemeSliceStackMap.{u, w} B S hS U y hy)).snd.hom.hom
           (twoFibreProductSquareAlgebraicStacks B S hS f
             (schemeSliceStackMap.{u, w} B S hS U y hy)).snd.hom.hom).val.p zz
-          (CatFiberedInGroupoids.homFunctor (relativeDiagonal.{u, u, u + 1} B S hS
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor (relativeDiagonal.{u, u, u + 1} B S hS
             (twoFibreProductAlgebraicStack B S hS f
             (schemeSliceStackMap.{u, w} B S hS U y hy)).val
             (schemeSliceStack.{u, w} B S hS U).val
             (twoFibreProductSquareAlgebraicStacks B S hS f
             (schemeSliceStackMap.{u, w} B S hS U y hy)).snd.hom)))
-        (presheafOfCategories (G ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) →
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf
           (algebraicSpaceMap B S hS V
             ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj
@@ -404,7 +406,7 @@ theorem presheaf_locallyOfFiniteType_relativeDiagonal_baseChange :
   set g : 𝒴' ⟶ 𝒴 := schemeSliceStackMap.{u, w} B S hS U y hy
   set Q := twoFibreProductAlgebraicStack B S hS f g
   set f' := (twoFibreProductSquareAlgebraicStacks B S hS f g).snd
-  set A := (OverShriek.relocalizePresheafFunctor U.hom).obj F
+  set A := (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F
   have hA : IsAlgebraicSpace B S hS A :=
     isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom F hF
   set eP := relocalizeFibreEquivalence B S hS U f.hom y F e
@@ -416,7 +418,7 @@ theorem presheaf_locallyOfFiniteType_relativeDiagonal_baseChange :
     𝒴'.val Q.val Q.val f'.hom.hom f'.hom.hom hfrep hQrep
   let _hfib : (twoFibreProductStructureFunctor B S hS Q.val Q.val 𝒴'.val
       f'.hom f'.hom).IsFibered :=
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       f'.hom f'.hom).pt.property.isFibered
   exact isLocallyOfFiniteType_relativeDiagonal_of_representing B S hS Q.val 𝒴'.val f'.hom
     A (yoneda.obj U) eQ (schemeSliceEquivalenceOver B S hS U) hA
@@ -445,7 +447,7 @@ base change of `f` along `y`. Then there is a scheme-valued point of `𝒰 ×_W 
 base change of `Δ_{𝒰/W}` is equivalent, over the big fppf site of `W`, to the base change of
 `Δ_f` along `z`. -/
 theorem exists_schemePoint_relativeDiagonal_baseChange
-    (hzy : z ⋙ TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+    (hzy : z ⋙ CategoryTheory.TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
       f.hom.hom.toFunctor f.hom.hom.toFunctor ⋙ f.hom.hom.toFunctor = y) :
     ∃ (zz : BigFppfOver B W.left.obj W.left.property ⥤
         (twoFibreProduct B S hS (schemeSliceStack.{u, w} B S hS W).val
@@ -467,7 +469,7 @@ theorem exists_schemePoint_relativeDiagonal_baseChange
           (twoFibreProductSquareAlgebraicStacks B S hS f
             (schemeSliceStackMap.{u, w} B S hS W y hy)).snd.hom.hom).val.p = Over.map W.hom),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map W.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map W.hom)
           (twoFibreProductAlgebraicStack B S hS f
             (schemeSliceStackMap.{u, w} B S hS W y hy)).val.val.p
           (twoFibreProduct B S hS (schemeSliceStack.{u, w} B S hS W).val
@@ -479,36 +481,36 @@ theorem exists_schemePoint_relativeDiagonal_baseChange
               (schemeSliceStackMap.{u, w} B S hS W y hy)).snd.hom.hom
             (twoFibreProductSquareAlgebraicStacks B S hS f
               (schemeSliceStackMap.{u, w} B S hS W y hy)).snd.hom.hom).val.p zz
-          (CatFiberedInGroupoids.homFunctor (relativeDiagonal.{u, u, u + 1} B S hS
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor (relativeDiagonal.{u, u, u + 1} B S hS
             (twoFibreProductAlgebraicStack B S hS f
               (schemeSliceStackMap.{u, w} B S hS W y hy)).val
             (schemeSliceStack.{u, w} B S hS W).val
             (twoFibreProductSquareAlgebraicStacks B S hS f
               (schemeSliceStackMap.{u, w} B S hS W y hy)).snd.hom)))
-        (TwoFibreProductOver.fst (Over.map W.hom) 𝒳.val.val.p
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map W.hom) 𝒳.val.val.p
           (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p z
-          (CatFiberedInGroupoids.homFunctor
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor
             (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom)))) := by
   subst hzy
   set g := schemeSliceStackMap.{u, w} B S hS (𝒴 := 𝒴) W _ hy
   set Q := twoFibreProductAlgebraicStack B S hS f g
   set f' := (twoFibreProductSquareAlgebraicStacks B S hS f g).snd
-  have hz₁ : (z ⋙ TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+  have hz₁ : (z ⋙ CategoryTheory.TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
       f.hom.hom.toFunctor f.hom.hom.toFunctor) ⋙ 𝒳.val.val.p =
       z ⋙ (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p :=
-    congrArg (fun k => z ⋙ k) TwoFibreProductOver.fst_comp_eq
-  have hz₂ : (z ⋙ TwoFibreProductOver.snd 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+    congrArg (fun k => z ⋙ k) CategoryTheory.TwoFibreProductOver.fst_comp_eq
+  have hz₂ : (z ⋙ CategoryTheory.TwoFibreProductOver.snd 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
       f.hom.hom.toFunctor f.hom.hom.toFunctor) ⋙ 𝒳.val.val.p =
       z ⋙ (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p :=
-    congrArg (fun k => z ⋙ k) TwoFibreProductOver.snd_comp_eq
+    congrArg (fun k => z ⋙ k) CategoryTheory.TwoFibreProductOver.snd_comp_eq
   have hid : (𝟭 (BigFppfOver B W.left.obj W.left.property)) ⋙
       (schemeSliceStack.{u, w} B S hS W).val.val.p =
       z ⋙ (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p := hz.symm
-  set u₁ := TwoFibreProductOver.lift 𝒳.val.val.p (schemeSliceStack.{u, w} B S hS W).val.val.p
+  set u₁ := CategoryTheory.TwoFibreProductOver.lift 𝒳.val.val.p (schemeSliceStack.{u, w} B S hS W).val.val.p
     𝒴.val.val.p f.hom.hom.toFunctor
-    (CatFiberedInGroupoids.homFunctor (schemeSliceMap B S hS W _ hy))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (schemeSliceMap B S hS W _ hy))
     (z ⋙ (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p)
-    (z ⋙ TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+    (z ⋙ CategoryTheory.TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
       f.hom.hom.toFunctor f.hom.hom.toFunctor)
     (𝟭 (BigFppfOver B W.left.obj W.left.property)) hz₁ hid (Iso.refl _)
     (fun V => IsHomLift.id ((Functor.congr_obj f.hom.hom.w ((z.obj V).x)).trans
@@ -516,21 +518,21 @@ theorem exists_schemePoint_relativeDiagonal_baseChange
   have hnat : ∀ {V V' : BigFppfOver B W.left.obj W.left.property} (k : V ⟶ V'),
       f.hom.hom.toFunctor.map ((z.map k).b) ≫ (z.obj V').iso.inv =
         (z.obj V).iso.inv ≫ f.hom.hom.toFunctor.map ((z.map k).a) := fun {V V'} k =>
-    (CatFiberedInGroupoids.inv_comp_eq_comp_inv (z.obj V).iso (z.obj V').iso
+    (CategoryTheory.CatFiberedInGroupoids.inv_comp_eq_comp_inv (z.obj V).iso (z.obj V').iso
       (f.hom.hom.toFunctor.map ((z.map k).a)) (f.hom.hom.toFunctor.map ((z.map k).b))
       (z.map k).w).symm
-  set t₂ : (z ⋙ TwoFibreProductOver.snd 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+  set t₂ : (z ⋙ CategoryTheory.TwoFibreProductOver.snd 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
         f.hom.hom.toFunctor f.hom.hom.toFunctor) ⋙ f.hom.hom.toFunctor ≅
       (𝟭 (BigFppfOver B W.left.obj W.left.property)) ⋙
-        CatFiberedInGroupoids.homFunctor (schemeSliceMap B S hS W
-          (z ⋙ TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+        CategoryTheory.CatFiberedInGroupoids.homFunctor (schemeSliceMap B S hS W
+          (z ⋙ CategoryTheory.TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
             f.hom.hom.toFunctor f.hom.hom.toFunctor ⋙ f.hom.hom.toFunctor) hy) :=
     NatIso.ofComponents (fun V => (z.obj V).iso.symm) (fun k => hnat k)
-  set u₂ := TwoFibreProductOver.lift 𝒳.val.val.p (schemeSliceStack.{u, w} B S hS W).val.val.p
+  set u₂ := CategoryTheory.TwoFibreProductOver.lift 𝒳.val.val.p (schemeSliceStack.{u, w} B S hS W).val.val.p
     𝒴.val.val.p f.hom.hom.toFunctor
-    (CatFiberedInGroupoids.homFunctor (schemeSliceMap B S hS W _ hy))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (schemeSliceMap B S hS W _ hy))
     (z ⋙ (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p)
-    (z ⋙ TwoFibreProductOver.snd 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+    (z ⋙ CategoryTheory.TwoFibreProductOver.snd 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
       f.hom.hom.toFunctor f.hom.hom.toFunctor)
     (𝟭 (BigFppfOver B W.left.obj W.left.property)) hz₂ hid t₂
     (fun V => by
@@ -539,11 +541,11 @@ theorem exists_schemePoint_relativeDiagonal_baseChange
   set zhat : BigFppfOver B W.left.obj W.left.property ⥤
       (twoFibreProduct B S hS (schemeSliceStack.{u, w} B S hS W).val Q.val Q.val
         f'.hom.hom f'.hom.hom).val.obj :=
-    TwoFibreProductOver.lift Q.val.val.p Q.val.val.p
+    CategoryTheory.TwoFibreProductOver.lift Q.val.val.p Q.val.val.p
       (schemeSliceStack.{u, w} B S hS W).val.val.p f'.hom.hom.toFunctor f'.hom.hom.toFunctor
       (z ⋙ (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p) u₁ u₂
-      (TwoFibreProductOver.lift_comp_structureFunctor ..)
-      (TwoFibreProductOver.lift_comp_structureFunctor ..) (Iso.refl _)
+      (CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor ..)
+      (CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor ..) (Iso.refl _)
       (fun V => IsHomLift.id (Functor.congr_obj hz V).symm)
   have hiso₁ : ∀ V, (zhat.obj V).x.iso.hom = 𝟙 _ := fun _ => rfl
   have hiso₀ : ∀ V, (zhat.obj V).iso.hom = 𝟙 _ := fun _ => rfl
@@ -557,7 +559,7 @@ theorem exists_schemePoint_relativeDiagonal_baseChange
                    w := by
                      simp only [Functor.comp_obj, diagonalMapDiag_hom_obj_x,
                        diagonalMapDiag_hom_obj_y, diagonalMapDiag_hom_obj_iso_hom]
-                     exact comp_eq_of_eq_id_fwd _ _ _ _ _ _
+                     exact CategoryTheory.comp_eq_of_eq_id_fwd _ _ _ _ _ _
                        (f.hom.hom.toFunctor.map_id _)
                        ((congrArg g.hom.hom.toFunctor.map (hiso₀ V)).trans
                          (g.hom.hom.toFunctor.map_id _))
@@ -568,32 +570,32 @@ theorem exists_schemePoint_relativeDiagonal_baseChange
                    w := by
                      simp only [Functor.comp_obj, diagonalMapDiag_hom_obj_x,
                        diagonalMapDiag_hom_obj_y, diagonalMapDiag_hom_obj_iso_hom]
-                     exact comp_eq_of_eq_id_bwd _ _ _ _ _ _
+                     exact CategoryTheory.comp_eq_of_eq_id_bwd _ _ _ _ _ _
                        (f.hom.hom.toFunctor.map_id _)
                        ((congrArg g.hom.hom.toFunctor.map (hiso₀ V)).trans
                          (g.hom.hom.toFunctor.map_id _))
                        (hiso₁ V) (f.hom.hom.toFunctor.map_id _) (hiso₂ V) }
           hom_inv_id := by
-            refine TwoFibreProductOver.Hom.ext' ?_ ?_ <;> exact Category.comp_id _
+            refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_ <;> exact Category.comp_id _
           inv_hom_id := by
-            refine TwoFibreProductOver.Hom.ext' ?_ ?_ <;> exact Category.comp_id _ })
+            refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_ <;> exact Category.comp_id _ })
       (fun k => by
-        refine TwoFibreProductOver.Hom.ext' ?_ ?_
+        refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_
         · change (z.map k).a ≫ 𝟙 _ = 𝟙 _ ≫ (z.map k).a
           simp
         · change (z.map k).b ≫ 𝟙 _ = 𝟙 _ ≫ (z.map k).b
           simp)
   have hzhatp : zhat ⋙ (twoFibreProduct B S hS (schemeSliceStack.{u, w} B S hS W).val Q.val
       Q.val f'.hom.hom f'.hom.hom).val.p = Over.map W.hom :=
-    (TwoFibreProductOver.lift_comp_structureFunctor ..).trans hz
+    (CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor ..).trans hz
   refine ⟨zhat, hzhatp, ?_⟩
   obtain ⟨E⟩ := nonempty_baseChangeEquivalenceOver.{u, u, u + 1} B S hS 𝒳.val
     (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom) _
     (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom)
     (diagonalMapDiag B S hS f g) (diagonalBaseChangeSquare B S hS f g)
     (isTwoFibreProduct_diagonalBaseChangeSquare B S hS f g) W zhat hzhatp
-  exact ⟨E.trans (TwoFibreProductOver.reindexEquivalenceOver θ (fun V =>
-    TwoFibreProductOver.structureFunctor_isHomLift (θ.hom.app V) (𝟙 _)
+  exact ⟨E.trans (CategoryTheory.TwoFibreProductOver.reindexEquivalenceOver θ (fun V =>
+    CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift (θ.hom.app V) (𝟙 _)
       (IsHomLift.id ((z.obj V).hx.trans (Functor.congr_obj hz V)))))⟩
 
 end Lift
@@ -611,12 +613,12 @@ private theorem comp_fst_comp_comp_eq (W : BigFppfOver B S hS)
       (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.obj)
     (hz : z ⋙ (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p =
       Over.map W.hom) :
-    (z ⋙ TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+    (z ⋙ CategoryTheory.TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
         f.hom.hom.toFunctor f.hom.hom.toFunctor ⋙ f.hom.hom.toFunctor) ⋙ 𝒴.val.val.p =
       Over.map W.hom :=
-  (congrArg (fun k => (z ⋙ TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+  (congrArg (fun k => (z ⋙ CategoryTheory.TwoFibreProductOver.fst 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
       f.hom.hom.toFunctor f.hom.hom.toFunctor) ⋙ k) f.hom.hom.w).trans
-    ((congrArg (fun k => z ⋙ k) TwoFibreProductOver.fst_comp_eq).trans hz)
+    ((congrArg (fun k => z ⋙ k) CategoryTheory.TwoFibreProductOver.fst_comp_eq).trans hz)
 
 include hf in
 /-- **The equivalence of conditions (1) and (2) of Stacks 04YS.** A 1-morphism `f : 𝒳 ⟶ 𝒴` of
@@ -660,13 +662,13 @@ theorem presheaf_locallyOfFiniteType_relativeDiagonal :
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
           (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p y
-          (CatFiberedInGroupoids.homFunctor
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor
             (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom)))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf
           (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -718,3 +720,4 @@ end Equivalence
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -30,6 +30,7 @@ These are private, unregistered helpers for Stacks 0D23.
 * `AlgebraicGeometry.Space.DescentStratum.nonempty_pullbackHomology_pushforwardComplex_zero_iso`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -42,17 +43,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.DescentStratum
+open scoped _root_.AlgebraicGeometry
 
 open BottomRankLocus
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **The object `Rf_*E` of `D(𝒪_Y)`**, for an `𝒪_X`-module `E` placed in degree `0`. -/
 def pushforwardComplex (f : X ⟶ Y) (E : Modules.{u, u} B S hS X.obj X.property) :
@@ -80,7 +82,7 @@ theorem nonempty_pullback_pushforwardComplex_iso (f : X ⟶ Y) (hP : IsProper B 
     Nonempty ((smallEtaleDerivedModulePullback B S hS g).obj (pushforwardComplex f E) ≅
       (derivedModulePushforward B S hS (pullback.snd f g)).obj
         ((DerivedCategory.singleFunctor (SheafOfModules.{u}
-          (ringedToposStructureRingSheaf B S hS (pullback f g))) 0).obj
+          (ringedToposStructureRingSheaf B S hS (Limits.pullback f g))) 0).obj
           ((modulePullback B S hS (pullback.fst f g)).obj E))) := by
   have h := (isPerfect_derivedModulePushforward_single_and_isIso_baseChange f hP hfp E
     (isFinitePresentation_modules_of_isFiniteLocallyFree E hE)
@@ -100,7 +102,7 @@ theorem isZero_pullbackHomology_pushforwardComplex (f : X ⟶ Y) (hP : IsProper 
     IsZero (pullbackHomology (pushforwardComplex f E) j g) := by
   obtain ⟨e⟩ := nonempty_pullback_pushforwardComplex_iso f hP hfp hfl E hE g
   have h0 : ((DerivedCategory.singleFunctor (SheafOfModules.{u}
-          (ringedToposStructureRingSheaf B S hS (pullback f g))) 0).obj
+          (ringedToposStructureRingSheaf B S hS (Limits.pullback f g))) 0).obj
           ((modulePullback B S hS (pullback.fst f g)).obj E)).IsGE 0 := by
     rw [DerivedCategory.isGE_iff]
     intro i hi
@@ -108,7 +110,7 @@ theorem isZero_pullbackHomology_pushforwardComplex (f : X ⟶ Y) (hP : IsProper 
       ((DerivedCategory.homologyFunctorFactors _ i).app _)
   have h := isGE_derivedModulePushforward_obj_of_isGE B S hS (pullback.snd f g)
     ((DerivedCategory.singleFunctor (SheafOfModules.{u}
-          (ringedToposStructureRingSheaf B S hS (pullback f g))) 0).obj
+          (ringedToposStructureRingSheaf B S hS (Limits.pullback f g))) 0).obj
           ((modulePullback B S hS (pullback.fst f g)).obj E)) 0 h0
   rw [DerivedCategory.isGE_iff] at h
   exact (h j hj).of_iso
@@ -132,3 +134,4 @@ theorem nonempty_pullbackHomology_pushforwardComplex_zero_iso (f : X ⟶ Y)
 end AlgebraicGeometry.Space.DescentStratum
 
 end
+end Stacks

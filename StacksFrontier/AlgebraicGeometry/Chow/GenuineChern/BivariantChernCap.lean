@@ -74,7 +74,7 @@ of its pullback**, on families, for `ℰ` of rank `n + 1` on a test scheme `g : 
 family of `c ∩ α` for `ℰ'` is the cap product with `c` of the family of `α` for `ℰ`. -/
 theorem bundleChernCapFamily_cap (c : BivariantChowClass C sX' sX f hf p) {T : Scheme.{u}}
     (g : T ⟶ X) [LocallyOfFiniteType g] (E : T.Modules) (n : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)] (k : ℤ)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)] (k : ℤ)
     (α : chowGroup C (g ≫ sX) k) :
     letI := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (pullback.snd f g) E (n + 1)
     bundleChernCapFamily ((Scheme.Modules.pullback (pullback.snd f g)).obj E) n C
@@ -83,8 +83,8 @@ theorem bundleChernCapFamily_cap (c : BivariantChowClass C sX' sX f hf p) {T : S
         (bundleChernCapFamily E n C (g ≫ sX) k α) := by
   let := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (pullback.snd f g) E (n + 1)
   set E' := (Scheme.Modules.pullback (pullback.snd f g)).obj E with hE'
-  let := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (n + 1)
-  let := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E' (n + 1)
+  let := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (n + 1)
+  let := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E' (n + 1)
   let := flat_bundleProj E n
   let := locallyOfFiniteType_bundleProj E n
   let := flat_bundleProj E' n
@@ -99,7 +99,7 @@ theorem bundleChernCapFamily_cap (c : BivariantChowClass C sX' sX f hf p) {T : S
       inferInstance
   -- the base change of `𝐏(ℰ)` is `𝐏(ℰ')`, compatibly with the twists
   obtain ⟨e, he, ⟨eT⟩⟩ := bundleBaseChangeHolds (pullback.snd f g) E E' (Iso.refl _)
-  set φ : pullback f (π ≫ g) ≅ bundle E' := (pullbackLeftPullbackSndIso f g π).symm ≪≫ e.symm
+  set φ : Limits.pullback f (π ≫ g) ≅ bundle E' := (pullbackLeftPullbackSndIso f g π).symm ≪≫ e.symm
   have hφh : φ.hom = (pullbackLeftPullbackSndIso f g π).inv ≫ e.inv := rfl
   have hφπ : φ.hom ≫ π' = bivariantBaseChangeMap f g π := by
     rw [hφh, Category.assoc, hπ', ← he, Iso.inv_hom_id_assoc]
@@ -186,8 +186,8 @@ rank. For `c ∈ A^p(X' ⟶ X)`, a test scheme `g : T ⟶ X`, `ℰ` finite local
   `c_j(ℰ') ∩ (c ∩ α) = c ∩ (c_j(ℰ) ∩ α)`  in  `A_{k-p-j}(T ×_X X')`,  for `α ∈ A_k(T)`. -/
 theorem chernCap_cap (c : BivariantChowClass C sX' sX f hf p) {T : Scheme.{u}} (g : T ⟶ X)
     [LocallyOfFiniteType g] (E : T.Modules) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (E' : (pullback f g).Modules)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (E' : (Limits.pullback f g).Modules)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' r]
     (eE : E' ≅ (Scheme.Modules.pullback (pullback.snd f g)).obj E) (k : ℤ) (j : Fin (r + 1))
     (α : chowGroup C (g ≫ sX) k) :
     chernCap C r (pullback.fst f g ≫ sX') E' (k - p) j (c.cap g k α) =

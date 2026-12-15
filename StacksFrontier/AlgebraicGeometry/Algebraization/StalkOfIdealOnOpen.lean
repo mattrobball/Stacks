@@ -23,22 +23,22 @@ namespace Stacks.Algebraization
 /-- The stalk of `I𝒪_U` at `y` is the image of `I` under `A → 𝒪_{U,y}`. -/
 public theorem stalk_idealOnOpen_eq_map (S : AlgebraizationSituation.{u})
     (y : S.U.toScheme) :
-    IdealSheafData.stalk (idealOnOpen S) y = S.I.map (baseToPointStalk S y) := by
+    AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y = S.I.map (baseToPointStalk S y) := by
   have hT : (Scheme.IdealSheafData.ofIdealTop
         (S.I.map (Scheme.ΓSpecIso (.of S.A)).inv.hom)).ideal ⟨⊤, isAffineOpen_top S.X⟩ =
       S.I.map (Scheme.ΓSpecIso (.of S.A)).inv.hom := by
     simp [Scheme.IdealSheafData.ofIdealTop]
   rw [show idealOnOpen S = (Scheme.IdealSheafData.ofIdealTop
       (S.I.map (Scheme.ΓSpecIso (.of S.A)).inv.hom)).comap S.U.ι from rfl,
-    IdealSheafData.stalk_comap,
-    IdealSheafData.stalk_eq_map_germ _ _ ⟨⊤, isAffineOpen_top S.X⟩ (Set.mem_univ _), hT,
+    AlgebraicGeometry.IdealSheafData.stalk_comap,
+    AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ _ ⟨⊤, isAffineOpen_top S.X⟩ (Set.mem_univ _), hT,
     Ideal.map_map, Ideal.map_map]
   rfl
 
 /-- At a point of `U ∩ Y` the stalk of `I𝒪_U` is a proper ideal. -/
 public theorem stalk_idealOnOpen_le_maximalIdeal (S : AlgebraizationSituation.{u})
     (y : S.U.toScheme) (z : S.Y) (hyz : S.U.ι.base y = S.Yι.base z) :
-    IdealSheafData.stalk (idealOnOpen S) y ≤
+    AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ≤
       maximalIdeal (S.U.toScheme.presheaf.stalk y) := by
   let x : S.X := S.U.ι.base y
   let x₀ : PrimeSpectrum S.A := x

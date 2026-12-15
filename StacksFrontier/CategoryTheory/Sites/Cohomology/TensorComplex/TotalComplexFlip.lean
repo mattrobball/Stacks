@@ -79,7 +79,7 @@ namespace AlgebraicGeometry.RingedSite
 
 open Stacks.SheafOfModules.Tensor
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(sheafTensor.{u, u, u} X.O).Additive]
   [∀ M, ((sheafTensor.{u, u, u} X.O).obj M).Additive]
@@ -91,53 +91,53 @@ construction.** `AlgebraicGeometry.RingedSite.tensorTotal` and
 `Stacks.SheafOfModules.Tensor.tensorComplex` are the two total tensor complexes on a ringed site
 and agree by `tensorTotalIsoTensorComplex`; this transports the symmetry of the second to the
 first. -/
-def tensorTotalFlipIso
+def _root_.Stacks.AlgebraicGeometry.RingedSite.tensorTotalFlipIso
     (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
-    tensorTotal X A B ≅ tensorTotal X B A :=
-  tensorTotalIsoTensorComplex X A B ≪≫ tensorComplexFlipIso X.O A B ≪≫
-    (tensorTotalIsoTensorComplex X B A).symm
+    Stacks.AlgebraicGeometry.RingedSite.tensorTotal X A B ≅ Stacks.AlgebraicGeometry.RingedSite.tensorTotal X B A :=
+  Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X A B ≪≫ tensorComplexFlipIso X.O A B ≪≫
+    (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X B A).symm
 
 /-- **The comparison of the two total tensor complexes is natural, in the form that composes
 with the forward map.** `tensorTotalIsoTensorComplex_naturality` states the square with the
 inverse; this is the same square read with the isomorphism the other way round, which is the
 form a transport along it needs. -/
 @[reassoc (attr := simp)]
-theorem tensorTotalIsoTensorComplex_hom_naturality
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex_hom_naturality
     {A A' B B' : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
     (f : A ⟶ A') (g : B ⟶ B') :
-    tensorTotalMap X f g ≫ (tensorTotalIsoTensorComplex X A' B').hom =
-      (tensorTotalIsoTensorComplex X A B).hom ≫
+    Stacks.AlgebraicGeometry.RingedSite.tensorTotalMap X f g ≫ (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X A' B').hom =
+      (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X A B).hom ≫
         HomologicalComplex.mapBifunctorMap f g (sheafTensor X.O) (ComplexShape.up ℤ) := by
-  have h2 := (Iso.inv_comp_eq (tensorTotalIsoTensorComplex X A B)).1
-    (tensorTotalIsoTensorComplex_naturality X f g)
-  exact (congrArg (fun z => z ≫ (tensorTotalIsoTensorComplex X A' B').hom) h2).trans
+  have h2 := (Iso.inv_comp_eq (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X A B)).1
+    (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex_naturality X f g)
+  exact (congrArg (fun z => z ≫ (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X A' B').hom) h2).trans
     ((Category.assoc _ _ _).trans
-      (congrArg (fun z => (tensorTotalIsoTensorComplex X A B).hom ≫ z)
+      (congrArg (fun z => (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X A B).hom ≫ z)
         (((Category.assoc _ _ _).trans
           (congrArg (fun z => HomologicalComplex.mapBifunctorMap f g (sheafTensor X.O)
             (ComplexShape.up ℤ) ≫ z)
-            (tensorTotalIsoTensorComplex X A' B').inv_hom_id)).trans
+            (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X A' B').inv_hom_id)).trans
           (Category.comp_id _))))
 
 /-- **The symmetry of `tensorTotal` is natural in both complexes.** This is what makes the
 symmetry usable for transporting a statement about a short complex of complexes from one tensor
 variable to the other: a square for the morphisms `tensorTotalMap X f g` and
 `tensorTotalMap X g f`. -/
-theorem tensorTotalFlipIso_hom_naturality
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.tensorTotalFlipIso_hom_naturality
     {A A' B B' : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
     (f : A ⟶ A') (g : B ⟶ B') :
-    tensorTotalMap X f g ≫ (tensorTotalFlipIso X A' B').hom =
-      (tensorTotalFlipIso X A B).hom ≫ tensorTotalMap X g f := by
-  simp only [tensorTotalFlipIso, Iso.trans_hom, Iso.symm_hom, Category.assoc,
-    tensorTotalIsoTensorComplex_hom_naturality_assoc]
+    Stacks.AlgebraicGeometry.RingedSite.tensorTotalMap X f g ≫ (Stacks.AlgebraicGeometry.RingedSite.tensorTotalFlipIso X A' B').hom =
+      (Stacks.AlgebraicGeometry.RingedSite.tensorTotalFlipIso X A B).hom ≫ Stacks.AlgebraicGeometry.RingedSite.tensorTotalMap X g f := by
+  simp only [Stacks.AlgebraicGeometry.RingedSite.tensorTotalFlipIso, Iso.trans_hom, Iso.symm_hom, Category.assoc,
+    Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex_hom_naturality_assoc]
   exact (Category.assoc _ _ _).trans
-    (congrArg (fun z => (tensorTotalIsoTensorComplex X A B).hom ≫ z)
+    (congrArg (fun z => (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X A B).hom ≫ z)
       ((Category.assoc _ _ _).symm.trans
-        ((congrArg (fun z => z ≫ (tensorTotalIsoTensorComplex X B' A').inv)
+        ((congrArg (fun z => z ≫ (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X B' A').inv)
           (tensorComplexFlipIso_hom_naturality X.O f g)).trans
           ((Category.assoc _ _ _).trans
             (congrArg (fun z => (tensorComplexFlipIso X.O A B).hom ≫ z)
-              (tensorTotalIsoTensorComplex_naturality X g f).symm)))))
+              (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex_naturality X g f).symm)))))
 
 end AlgebraicGeometry.RingedSite
 

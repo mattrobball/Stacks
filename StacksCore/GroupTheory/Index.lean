@@ -6,6 +6,7 @@ public import Mathlib.GroupTheory.Index
 
 @[expose] public section
 
+namespace Stacks
 open Subgroup
 
 /-- For subgroups `S₁ ≤ S₂` of `G` with `S₂` of finite index, the index of `S₁` inside `S₂`
@@ -24,3 +25,4 @@ theorem Subgroup.eq_of_le_of_index_le {G : Type*} [Group G] {S₁ S₂ : Subgrou
   replace hSi := le_antisymm hSi <| index_antitone hS
   rw [← subgroupOf_eq_top, ← index_eq_one, index_subgroupOf hS, hSi,
     Nat.div_self <| Nat.pos_of_ne_zero <| FiniteIndex.index_ne_zero (H := S₂)]
+end Stacks

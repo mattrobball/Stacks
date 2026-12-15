@@ -49,9 +49,10 @@ source's proof over an arbitrary, not necessarily Noetherian, base.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace Dualizing
 
@@ -249,3 +250,4 @@ theorem isIso_relativeHomothety_of_isRelativeDualizingComplex
 end
 
 end Dualizing
+end Stacks

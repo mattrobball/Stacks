@@ -64,9 +64,10 @@ localities of perfectness.
 * [The Stacks Project, Lemma 37.61.1 (0686)](https://stacks.math.columbia.edu/tag/0686)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open StacksDraft.TorAmplitude
 
 universe u
@@ -74,6 +75,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Faithfully flat descent of finite Tor dimension -/
 
@@ -131,7 +133,7 @@ private theorem hasTorAmplitude0DJF_single_iff_canonical
         (DerivedCategory.Q.obj ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M))
         a b := by
   set P := FaithfullyFlat.projResComplex M
-  have hPKF : P.KFlat := (projResComplex_kFlat R M).1
+  have hPKF : (CochainComplex.KFlat P) := (projResComplex_kFlat R M).1
   have hPflat : ∀ i : ℤ, Module.Flat R (P.X i) := fun i => by
     have := projResComplex_projective M i
     infer_instance
@@ -232,9 +234,9 @@ theorem finiteTorDimensionRingHom_of_faithfullyFlat {R A B : Type u} [CommRing R
 with `g` faithfully flat. If `f` is pseudo-coherent and the composite `g.comp f` is perfect, then
 `f` is perfect: finite Tor dimension descends by
 `AlgebraicGeometry.finiteTorDimensionRingHom_of_faithfullyFlat`. -/
-theorem _root_.RingHom.Perfect.of_comp_of_faithfullyFlat {R A B : Type u} [CommRing R]
+theorem _root_.Stacks.RingHom.Perfect.of_comp_of_faithfullyFlat {R A B : Type u} [CommRing R]
     [CommRing A] [CommRing B] (f : R →+* A) (g : A →+* B) (hg : g.FaithfullyFlat)
-    (hf : f.PseudoCoherent) (h : (g.comp f).Perfect) : f.Perfect := by
+    (hf : (RingHom.PseudoCoherent f)) (h : (RingHom.Perfect (g.comp f))) : (RingHom.Perfect f) := by
   have htor : HasFiniteTorDimensionRingHom (g.comp f) := by
     algebraize [g.comp f]
     exact (hasFiniteTorDimensionRingHom_iff_forall _).mpr fun D =>
@@ -254,11 +256,11 @@ end Algebra
 A syntomic morphism is flat and locally of finite presentation, hence perfect by Tag 068A, and
 perfect morphisms compose by Tag 0689. -/
 theorem Perfect.respectsLeft_syntomic :
-    MorphismProperty.RespectsLeft (@Perfect.{u} : MorphismProperty Scheme.{u})
-      (@Syntomic.{u} : MorphismProperty Scheme.{u}) where
+    MorphismProperty.RespectsLeft (@Perfect.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@Syntomic.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   precomp i hi f hf := by
-    have : Flat i := flat hi
-    have : LocallyOfFinitePresentation i := locallyOfFinitePresentation hi
+    have : AlgebraicGeometry.Flat i := flat hi
+    have : AlgebraicGeometry.LocallyOfFinitePresentation i := locallyOfFinitePresentation hi
     have : Perfect f := hf
     infer_instance
 
@@ -267,19 +269,19 @@ perfect, then `f : X ⟶ Y` is perfect.
 
 On global sections `g` is a faithfully flat ring map. Pseudo-coherence of `f` is then Tag 0698,
 and finite Tor dimension of `f` is faithfully flat descent of Tor amplitude. -/
-theorem perfect_of_comp_surjective_syntomic_of_isAffine {X' X Y : Scheme.{u}}
-    [IsAffine X'] [IsAffine X] [IsAffine Y] (g : X' ⟶ X) (f : X ⟶ Y)
-    (hgsurj : Surjective g) (hg : Syntomic g) (hcomp : Perfect (g ≫ f)) : Perfect f := by
+theorem perfect_of_comp_surjective_syntomic_of_isAffine {X' X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (g : X' ⟶ X) (f : X ⟶ Y)
+    (hgsurj : AlgebraicGeometry.Surjective g) (hg : Syntomic g) (hcomp : Perfect (g ≫ f)) : Perfect f := by
   have hpc : PseudoCoherent f :=
     pseudoCoherent_of_comp_surjective_syntomic_of_isAffine g f hgsurj hg
       (@pseudoCoherent_of_perfect _ _ (g ≫ f) hcomp)
   have hff : (g.appTop).hom.FaithfullyFlat :=
-    (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp ⟨flat hg, hgsurj⟩
-  have hcomp' : (g.appTop.hom.comp f.appTop.hom).Perfect := by
-    simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
-      HasRingHomProperty.appTop (P := @Perfect) (g ≫ f) hcomp
-  rw [HasRingHomProperty.iff_of_isAffine (P := @Perfect) (Q := @RingHom.Perfect)]
-  exact .of_comp_of_faithfullyFlat _ _ hff (HasRingHomProperty.appTop (P := @PseudoCoherent) f hpc)
+    (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp ⟨flat hg, hgsurj⟩
+  have hcomp' : (RingHom.Perfect (g.appTop.hom.comp f.appTop.hom)) := by
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
+      AlgebraicGeometry.HasRingHomProperty.appTop (P := @Perfect) (g ≫ f) hcomp
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @Perfect) (Q := @RingHom.Perfect)]
+  exact .of_comp_of_faithfullyFlat _ _ hff (AlgebraicGeometry.HasRingHomProperty.appTop (P := @PseudoCoherent) f hpc)
     hcomp'
 
 /-- Perfectness of morphisms of schemes is local on the source for the syntomic topology: a
@@ -290,8 +292,8 @@ This is the syntomic case of the criterion of Tag 036H applied to perfectness, w
 case discharged by
 `AlgebraicGeometry.perfect_of_comp_surjective_syntomic_of_isAffine`. -/
 instance Perfect.isLocalAtSource_syntomicPrecoverage :
-    MorphismProperty.IsLocalAtSource (@Perfect.{u} : MorphismProperty Scheme.{u})
-      (Scheme.precoverage (@Syntomic.{u})) :=
+    MorphismProperty.IsLocalAtSource (@Perfect.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (AlgebraicGeometry.Scheme.precoverage (@Syntomic.{u})) :=
   letI := Perfect.respectsLeft_syntomic.{u}
   isLocalAtSource_syntomic_of_affine_descent (@Perfect.{u}) fun g f hgsurj hg hcomp =>
     perfect_of_comp_surjective_syntomic_of_isAffine g f hgsurj hg hcomp
@@ -299,10 +301,11 @@ instance Perfect.isLocalAtSource_syntomicPrecoverage :
 /-- Perfectness of morphisms of schemes is local on the source for the étale topology, an étale
 covering family being a syntomic covering family. -/
 instance Perfect.isLocalAtSource_etalePrecoverage :
-    MorphismProperty.IsLocalAtSource (@Perfect.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
+    MorphismProperty.IsLocalAtSource (@Perfect.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
   MorphismProperty.IsLocalAtSource.of_le Scheme.etalePrecoverage_le_syntomicPrecoverage
 
 end AlgebraicGeometry
 
 end
+end Stacks

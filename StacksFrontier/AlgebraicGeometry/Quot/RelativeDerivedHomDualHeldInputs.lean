@@ -37,6 +37,7 @@ form its consumers take, from the two inputs that are still pending. Nothing is 
 * [Stacks Project, Tag 0DKS](https://stacks.math.columbia.edu/tag/0DKS)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -47,7 +48,7 @@ attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_chart
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
@@ -71,8 +72,9 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DKB, in the shape the proof of Stacks 0DKY takes** (unregistered):
 `AlgebraicGeometry.Space.PseudoCoherentHomotopyColimitApproximation` holds. This is the base's
@@ -132,3 +134,4 @@ theorem relativeDerivedHomDualExistsNaturalCompatible_of_relativelyPerfectPushfo
 end AlgebraicGeometry.Space
 
 end
+end Stacks

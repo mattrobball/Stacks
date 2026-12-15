@@ -76,16 +76,18 @@ The passage between ampleness of `L_Z` on the algebraic space `X_Z` over `Z` in 
 * [Stacks Project, Tag 03JH](https://stacks.math.columbia.edu/tag/03JH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AmpleLocallyClosed (pullbackModule)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### An affine surjective étale refinement over a quasi-compact base -/
 
@@ -99,13 +101,13 @@ The images of the affine opens of `U` are open, `b` being étale, and cover `Z`,
 surjective; finitely many of them suffice, and `V` is the disjoint union of the corresponding
 affine opens, which lies in the site and is affine. -/
 theorem BigFppfOver.exists_affine_comp_etale_surjective {U Z : BigFppfOver B S hS} (b : U ⟶ Z)
-    [Etale ((BigFppfOver.toScheme B S hS).map b)]
-    [Surjective ((BigFppfOver.toScheme B S hS).map b)]
+    [AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map b)]
+    [AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map b)]
     [CompactSpace ((BigFppfOver.toScheme B S hS).obj Z)] :
     ∃ (V : BigFppfOver B S hS) (c : V ⟶ U),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map (c ≫ b)) ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map (c ≫ b)) := by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (c ≫ b)) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (c ≫ b)) := by
   classical
   have hA : ∀ x : (BigFppfOver.toScheme B S hS).obj U,
       ∃ A : ((BigFppfOver.toScheme B S hS).obj U).affineOpens,
@@ -135,24 +137,24 @@ theorem BigFppfOver.exists_affine_comp_etale_surjective {U Z : BigFppfOver B S h
     BigFppfOver.exists_coproduct_of_mk_le_aleph0 (B := B) (S := S) (hS := hS)
       (σ := {x // x ∈ t}) Cardinal.mk_le_aleph0 W
   obtain ⟨d, hd⟩ := huniv j
-  have hWa : ∀ a : {x // x ∈ t}, IsAffine ((BigFppfOver.toScheme B S hS).obj (W a)) := hWaff
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := IsAffine.of_isIso e.inv
+  have hWa : ∀ a : {x // x ∈ t}, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W a)) := hWaff
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := AlgebraicGeometry.IsAffine.of_isIso e.inv
   have hdesc : e.hom ≫ (BigFppfOver.toScheme B S hS).map d =
-      Sigma.desc fun a : {x // x ∈ t} => (BigFppfOver.toScheme B S hS).map (j a) := by
+      Limits.Sigma.desc fun a : {x // x ∈ t} => (BigFppfOver.toScheme B S hS).map (j a) := by
     refine Sigma.hom_ext _ _ fun a => ?_
     rw [← Category.assoc, hce a, Sigma.ι_comp_desc, ← Functor.map_comp, hd a]
-  have hEt : ∀ a : {x // x ∈ t}, Etale ((BigFppfOver.toScheme B S hS).map (j a)) := by
+  have hEt : ∀ a : {x // x ∈ t}, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (j a)) := by
     intro a
     have := hj a
     infer_instance
-  have _ : IsZariskiLocalAtSource @Etale :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
-  have hdE : Etale ((BigFppfOver.toScheme B S hS).map d) := by
-    have hdescE : Etale (Sigma.desc fun a : {x // x ∈ t} =>
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
+  have hdE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map d) := by
+    have hdescE : AlgebraicGeometry.Etale (Limits.Sigma.desc fun a : {x // x ∈ t} =>
         (BigFppfOver.toScheme B S hS).map (j a)) :=
-      IsZariskiLocalAtSource.sigmaDesc fun a => hEt a
+      AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun a => hEt a
     have hrw : (BigFppfOver.toScheme B S hS).map d =
-        e.inv ≫ Sigma.desc fun a : {x // x ∈ t} => (BigFppfOver.toScheme B S hS).map (j a) := by
+        e.inv ≫ Limits.Sigma.desc fun a : {x // x ∈ t} => (BigFppfOver.toScheme B S hS).map (j a) := by
       rw [← hdesc, Iso.inv_hom_id_assoc]
     rw [hrw]
     infer_instance
@@ -165,8 +167,8 @@ theorem BigFppfOver.exists_affine_comp_etale_surjective {U Z : BigFppfOver B S h
       exact hyA
     obtain ⟨w, rfl⟩ := hy
     refine ⟨(BigFppfOver.toScheme B S hS).map (cι ⟨x, hxt⟩) w, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, ← Category.assoc, hd ⟨x, hxt⟩,
-      Functor.map_comp, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, ← Category.assoc, hd ⟨x, hxt⟩,
+      Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- A cartesian square over `g` factors through a cartesian square over `g` by one over the
 identity. -/
@@ -286,18 +288,18 @@ theorem isAmpleOnBaseChange_of_forall_affine {X Y : AlgebraicSpaces B S hS} {f :
     (hLinv : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O)).property L)
-    (h3 : ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    (h3 : ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
       ∀ g : yoneda.obj T ⟶ Y.obj, IsAmpleOnBaseChange B S hS f L T g)
     (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y.obj) :
     IsAmpleOnBaseChange B S hS f L T g := by
   refine ⟨relativelyRepresentable_of_forall_affine_isAmpleOnBaseChange f L h3 g,
     fun U p q hUp => ?_⟩
   have hM := isInvertibleModule_baseChangeModule L hLinv U p
-  have hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map q) := by
-    have hloc : IsZariskiLocalAtTarget (@QuasiCompact : MorphismProperty Scheme.{u}) :=
-      (HasAffineProperty.iff.mp
+  have hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map q) := by
+    have hloc : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+      (AlgebraicGeometry.HasAffineProperty.iff.mp
         AlgebraicGeometry.instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat).1
-    have key := presheaf_of_affineBaseChange B S hS (P := @QuasiCompact) hloc X.property Y.property
+    have key := presheaf_of_affineBaseChange B S hS (P := @AlgebraicGeometry.QuasiCompact) hloc X.property Y.property
       (f := f.hom) fun Z hZ gZ => by
         obtain ⟨⟨W, q', p', hsq'⟩, hamp⟩ := h3 Z hZ gZ
         obtain ⟨hL', hA'⟩ := hamp W p' q' hsq'
@@ -340,8 +342,8 @@ theorem isAmpleOnBaseChange_of_forall_affine {X Y : AlgebraicSpaces B S hS} {f :
   set φ : O.toScheme ⟶ (BigFppfOver.toScheme B S hS).obj V :=
     ((BigFppfOver.toScheme B S hS).map u).isoOpensRange.inv with hφdef
   have hφ : φ ≫ (BigFppfOver.toScheme B S hS).map u = O.ι :=
-    (Iso.inv_comp_eq _).mpr (Scheme.Hom.isoOpensRange_hom_ι _).symm
-  have hbig := (isPullback_morphismRestrict ((BigFppfOver.toScheme B S hS).map q) O).flip
+    (Iso.inv_comp_eq _).mpr (AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι _).symm
+  have hbig := (AlgebraicGeometry.isPullback_morphismRestrict ((BigFppfOver.toScheme B S hS).map q) O).flip
   set k := hsqS.lift ((BigFppfOver.toScheme B S hS).map q ⁻¹ᵁ O).ι
     (((BigFppfOver.toScheme B S hS).map q ∣_ O) ≫ φ)
     (by rw [Category.assoc, hφ, hbig.w]) with hkdef
@@ -377,13 +379,13 @@ theorem isAmpleOnBaseChange_of_exists_etaleChart {X Y : AlgebraicSpaces B S hS} 
           (smallEtaleRingedSite B S hS X.obj X.property).O)).property L)
     (h4 : ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y.obj),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) g ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) g ∧
       IsAmpleOnBaseChange B S hS f L V g)
-    (Z : BigFppfOver B S hS) (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+    (Z : BigFppfOver B S hS) (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
     (gZ : yoneda.obj Z ⟶ Y.obj) :
     IsAmpleOnBaseChange B S hS f L Z gZ := by
   obtain ⟨V, g, hgS, hgE, hV⟩ := h4
@@ -391,9 +393,9 @@ theorem isAmpleOnBaseChange_of_exists_etaleChart {X Y : AlgebraicSpaces B S hS} 
   set a : hgE.rep.pullback gZ ⟶ V := hgE.rep.fst' gZ with hadef
   set b : hgE.rep.pullback gZ ⟶ Z := hgE.rep.snd gZ with hbdef
   have hab : yoneda.map a ≫ g = yoneda.map b ≫ gZ := (hgE.rep.isPullback' gZ).w
-  have hbE : Etale ((BigFppfOver.toScheme B S hS).map b) :=
+  have hbE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map b) :=
     hgE.property gZ (hgE.rep.fst gZ) (hgE.rep.snd gZ) (hgE.rep.isPullback gZ)
-  have hbS : Surjective ((BigFppfOver.toScheme B S hS).map b) :=
+  have hbS : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map b) :=
     hgS.property gZ (hgE.rep.fst gZ) (hgE.rep.snd gZ) (hgE.rep.isPullback gZ)
   obtain ⟨V', c, hV'aff, hcbE, hcbS⟩ := BigFppfOver.exists_affine_comp_etale_surjective b
   -- the algebraic spaces involved
@@ -481,14 +483,14 @@ theorem isRelativelyAmple_tfae_of_isInvertible {X Y : AlgebraicSpaces B S hS} (f
       [IsRelativelyAmple B S hS f L,
         ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y.obj),
           IsAmpleOnBaseChange B S hS f L T g,
-        ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+        ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
           ∀ g : yoneda.obj T ⟶ Y.obj, IsAmpleOnBaseChange B S hS f L T g,
         ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y.obj),
           (MorphismProperty.presheaf (MorphismProperty.inverseImage
-            (@Surjective.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS))) g ∧
           (MorphismProperty.presheaf (MorphismProperty.inverseImage
-            (@Etale.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS))) g ∧
           IsAmpleOnBaseChange B S hS f L V g] := by
   tfae_have 1 ↔ 2 := isRelativelyAmple_iff_forall_isAmpleOnBaseChange f L
@@ -503,3 +505,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

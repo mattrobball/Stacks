@@ -655,7 +655,7 @@ universe u
 
 /-- The linear equivalence `(Fin r → R) × R ≃ₗ[R] (Fin (r + 1) → R)` appending the
 second coordinate to the sequence. -/
-noncomputable def snocLinearEquiv {R : Type u} [CommRing R] (r : ℕ) :
+noncomputable def _root_.Stacks.Koszul.snocLinearEquiv {R : Type u} [CommRing R] (r : ℕ) :
     ((Fin r → R) × R) ≃ₗ[R] (Fin (r + 1) → R) where
   toFun x := Fin.snoc x.1 x.2
   invFun y := (fun i => y i.castSucc, y (Fin.last r))
@@ -666,19 +666,19 @@ noncomputable def snocLinearEquiv {R : Type u} [CommRing R] (r : ℕ) :
 
 /-- Under `snocLinearEquiv`, the functional of an appended sequence is the functional
 `phiPrime` of the initial segment and the appended element. -/
-theorem seqDual_comp_snocLinearEquiv {R : Type u} [CommRing R] {r : ℕ}
+theorem _root_.Stacks.Koszul.seqDual_comp_snocLinearEquiv {R : Type u} [CommRing R] {r : ℕ}
     (f : Fin r → R) (a : R) :
-    (Koszul.seqDual (Fin.snoc f a)).comp (snocLinearEquiv r).toLinearMap =
-      Stacks.MappingCone.NatIndexed.phiPrime (Koszul.seqDual f) a := by
+    (Stacks.Koszul.seqDual (Fin.snoc f a)).comp (Stacks.Koszul.snocLinearEquiv r).toLinearMap =
+      Stacks.MappingCone.NatIndexed.phiPrime (Stacks.Koszul.seqDual f) a := by
   apply LinearMap.ext
   rintro ⟨x, b⟩
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Koszul.seqDual_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Stacks.Koszul.seqDual_apply,
     Stacks.MappingCone.NatIndexed.phiPrime_apply]
   rw [Fin.sum_univ_castSucc]
-  simp [snocLinearEquiv, mul_comm]
+  simp [Stacks.Koszul.snocLinearEquiv, mul_comm]
 
 /-- `exteriorPower.map` agrees with `ExteriorAlgebra.map` on underlying elements. -/
-theorem exteriorPower_map_coe {R : Type u} [CommRing R]
+theorem _root_.Stacks.Koszul.exteriorPower_map_coe {R : Type u} [CommRing R]
     {M N : Type u} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     (g : M →ₗ[R] N) (n : ℕ) (x : ⋀[R]^n M) :
     ((exteriorPower.map n g x : ExteriorAlgebra R N)) =
@@ -701,7 +701,7 @@ theorem exteriorPower_map_coe {R : Type u} [CommRing R]
   exact congrFun (congrArg DFunLike.coe hL) x
 
 /-- A linear equivalence of modules induces a linear equivalence of exterior powers. -/
-noncomputable def exteriorPowerLinearEquiv {R : Type u} [CommRing R]
+noncomputable def _root_.Stacks.Koszul.exteriorPowerLinearEquiv {R : Type u} [CommRing R]
     (n : ℕ) {M N : Type u} [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] (e : M ≃ₗ[R] N) :
     (⋀[R]^n M) ≃ₗ[R] (⋀[R]^n N) :=
@@ -712,39 +712,39 @@ noncomputable def exteriorPowerLinearEquiv {R : Type u} [CommRing R]
 
 /-- A linear equivalence `e : M ≃ₗ[R] N` identifies the Koszul complex of `φ ∘ e` with
 the Koszul complex of `φ`. -/
-noncomputable def complexLinearEquiv {R : Type u} [CommRing R]
+noncomputable def _root_.Stacks.Koszul.complexLinearEquiv {R : Type u} [CommRing R]
     {M N : Type u} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     (e : M ≃ₗ[R] N) (φ : Module.Dual R N) :
-    Koszul.complex (φ.comp e.toLinearMap) ≅ Koszul.complex φ :=
+    Stacks.Koszul.complex (φ.comp e.toLinearMap) ≅ Stacks.Koszul.complex φ :=
   HomologicalComplex.Hom.isoOfComponents
-    (fun n => LinearEquiv.toModuleIso (exteriorPowerLinearEquiv n e)) (by
+    (fun n => LinearEquiv.toModuleIso (Stacks.Koszul.exteriorPowerLinearEquiv n e)) (by
       intro i j hij
       obtain rfl : j + 1 = i := hij
       apply ModuleCat.hom_ext
       apply LinearMap.ext
       intro x
       change (⋀[R]^(j + 1) M) at x
-      rw [ModuleCat.hom_comp, ModuleCat.hom_comp, Koszul.complex_d, Koszul.complex_d]
-      simp only [LinearEquiv.toModuleIso_hom, exteriorPowerLinearEquiv]
-      change Koszul.d φ j (exteriorPower.map (j + 1) e.toLinearMap x) =
-        exteriorPower.map j e.toLinearMap (Koszul.d (φ.comp e.toLinearMap) j x)
+      rw [ModuleCat.hom_comp, ModuleCat.hom_comp, Stacks.Koszul.complex_d, Stacks.Koszul.complex_d]
+      simp only [LinearEquiv.toModuleIso_hom, Stacks.Koszul.exteriorPowerLinearEquiv]
+      change Stacks.Koszul.d φ j (exteriorPower.map (j + 1) e.toLinearMap x) =
+        exteriorPower.map j e.toLinearMap (Stacks.Koszul.d (φ.comp e.toLinearMap) j x)
       apply Subtype.ext
-      rw [Koszul.d_apply_coe, exteriorPower_map_coe, exteriorPower_map_coe, Koszul.d_apply_coe]
-      exact (map_contractLeft_pow e.toLinearMap φ (j + 1) x x.property).symm)
+      rw [Stacks.Koszul.d_apply_coe, Stacks.Koszul.exteriorPower_map_coe, Stacks.Koszul.exteriorPower_map_coe, Stacks.Koszul.d_apply_coe]
+      exact (Stacks.map_contractLeft_pow e.toLinearMap φ (j + 1) x x.property).symm)
 
 /-- The Koszul complex of a sequence obtained by appending `a` is isomorphic to the cone of
 multiplication by `a` on the Koszul complex of the original sequence. -/
 @[stacks 0629]
-public theorem seqComplex_snoc_iso_cone {R : Type u} [CommRing R] {r : ℕ}
+public theorem _root_.Stacks.Koszul.seqComplex_snoc_iso_cone {R : Type u} [CommRing R] {r : ℕ}
     (f : Fin r → R) (a : R) :
     Nonempty
-      (Koszul.seqComplex (Fin.snoc f a) ≅
-        Stacks.MappingCone.NatIndexed.coneComplex (Koszul.seqComplex f) (Koszul.seqComplex f)
-          (Stacks.MappingCone.NatIndexed.mulByF (Koszul.seqComplex f) a)) := by
+      (Stacks.Koszul.seqComplex (Fin.snoc f a) ≅
+        Stacks.MappingCone.NatIndexed.coneComplex (Stacks.Koszul.seqComplex f) (Stacks.Koszul.seqComplex f)
+          (Stacks.MappingCone.NatIndexed.mulByF (Stacks.Koszul.seqComplex f) a)) := by
   obtain ⟨Θ, -, -⟩ :=
-    Stacks.MappingCone.NatIndexed.koszulComplex_phiPrime_iso_cone (Koszul.seqDual f) a
-  have h := complexLinearEquiv (snocLinearEquiv (R := R) r) (Koszul.seqDual (Fin.snoc f a))
-  rw [seqDual_comp_snocLinearEquiv] at h
+    Stacks.MappingCone.NatIndexed.koszulComplex_phiPrime_iso_cone (Stacks.Koszul.seqDual f) a
+  have h := Stacks.Koszul.complexLinearEquiv (Stacks.Koszul.snocLinearEquiv (R := R) r) (Stacks.Koszul.seqDual (Fin.snoc f a))
+  rw [Stacks.Koszul.seqDual_comp_snocLinearEquiv] at h
   exact ⟨h.symm ≪≫ Θ.symm⟩
 
 end Koszul

@@ -38,9 +38,10 @@ the separator of **Stacks 0781** (1) together with the abelian structure of **St
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -48,7 +49,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **`Mod(𝒪_𝒳)` is locally `u`-small**: the category of sheaves of modules on the associated
 fppf site is locally `u`-small. -/
@@ -200,3 +201,4 @@ end CoheratorFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

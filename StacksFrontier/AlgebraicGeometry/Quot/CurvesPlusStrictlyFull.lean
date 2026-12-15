@@ -58,13 +58,15 @@ Only the first of the three conditions defining an open substack is proved here.
 * [Stacks Project, Tag 001D](https://stacks.math.columbia.edu/tag/001D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w v u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 variable {C : Type u} [Category.{v} C] {F F' : C ⥤ Type w}
 
@@ -74,15 +76,15 @@ def mapIso (e : F ≅ F') (G : Subfunctor F) : Subfunctor F' := G.image e.hom
 
 /-- The morphism from a subfunctor to its transport along an isomorphism of the ambient
 functors. It is an isomorphism, by `CategoryTheory.Subfunctor.isIso_toMapIso`. -/
-def toMapIso (e : F ≅ F') (G : Subfunctor F) : G.toFunctor ⟶ (G.mapIso e).toFunctor :=
-  lift (G.ι ≫ e.hom) (by rw [range_comp, range_ι]; exact le_refl _)
+def toMapIso (e : F ≅ F') (G : Subfunctor F) : G.toFunctor ⟶ ((CategoryTheory.Subfunctor.mapIso (G := G) e)).toFunctor :=
+  CategoryTheory.Subfunctor.lift (G.ι ≫ e.hom) (by rw [CategoryTheory.Subfunctor.range_comp, CategoryTheory.Subfunctor.range_ι]; exact le_refl _)
 
 /-- Transporting a subfunctor along an isomorphism commutes with the two inclusions. -/
 @[reassoc]
 lemma toMapIso_ι (e : F ≅ F') (G : Subfunctor F) :
-    G.toMapIso e ≫ (G.mapIso e).ι = G.ι ≫ e.hom := rfl
+    (CategoryTheory.Subfunctor.toMapIso (G := G) e) ≫ ((CategoryTheory.Subfunctor.mapIso (G := G) e)).ι = G.ι ≫ e.hom := rfl
 
-instance isIso_toMapIso (e : F ≅ F') (G : Subfunctor F) : IsIso (G.toMapIso e) := by
+instance isIso_toMapIso (e : F ≅ F') (G : Subfunctor F) : IsIso ((CategoryTheory.Subfunctor.toMapIso (G := G) e)) := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro i
   rw [isIso_iff_bijective]
@@ -98,14 +100,15 @@ instance isIso_toMapIso (e : F ≅ F') (G : Subfunctor F) : IsIso (G.toMapIso e)
 /-- The inclusion of the transport of a subfunctor, written through the inclusion of the
 subfunctor itself. -/
 lemma mapIso_ι (e : F ≅ F') (G : Subfunctor F) :
-    (G.mapIso e).ι = CategoryTheory.inv (G.toMapIso e) ≫ G.ι ≫ e.hom := by
+    ((CategoryTheory.Subfunctor.mapIso (G := G) e)).ι = CategoryTheory.inv ((CategoryTheory.Subfunctor.toMapIso (G := G) e)) ≫ G.ι ≫ e.hom := by
   rw [← toMapIso_ι, IsIso.inv_hom_id_assoc]
 
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A property holding on every étale chart of a morphism of algebraic spaces still holds on
@@ -113,7 +116,7 @@ every étale chart after precomposing with an isomorphism of the source.
 
 This is the forward implication of the biconditional
 `AlgebraicGeometry.Space.holdsOnEveryEtaleChart_precomp_iso`. -/
-theorem holdsOnEveryEtaleChart_precomp_iso' (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_precomp_iso' (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (e : F ≅ G) (f : G ⟶ H) (h : HoldsOnEveryEtaleChart B S hS P f) :
     HoldsOnEveryEtaleChart B S hS P (e.hom ≫ f) := by
   intro U V a b k ha hb hsq
@@ -122,7 +125,7 @@ theorem holdsOnEveryEtaleChart_precomp_iso' (P : MorphismProperty Scheme.{u})
 
 /-- A property holding on every étale chart of a morphism of algebraic spaces still holds on
 every étale chart after postcomposing with an isomorphism of the target. -/
-theorem holdsOnEveryEtaleChart_postcomp_iso (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_postcomp_iso (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (f : F ⟶ G) (e : G ≅ H) (h : HoldsOnEveryEtaleChart B S hS P f) :
     HoldsOnEveryEtaleChart B S hS P (f ≫ e.hom) := by
   intro U V a b k ha hb hsq
@@ -150,7 +153,7 @@ theorem isFinite_postcomp_iso (f : F ⟶ G) (e : G ≅ H)
 
 /-- An étale-local property of an algebraic space is carried along an isomorphism of
 presheaves: the atlas witnessing it on the source composes with the isomorphism. -/
-theorem hasEtaleLocalProperty_of_iso (P : ObjectProperty Scheme.{u}) (e : F ≅ G)
+theorem hasEtaleLocalProperty_of_iso (P : ObjectProperty AlgebraicGeometry.Scheme.{u}) (e : F ≅ G)
     (h : HasEtaleLocalProperty B S hS F P) : HasEtaleLocalProperty B S hS G P := by
   obtain ⟨U, f, hfs, hfe, hPU⟩ := h
   exact ⟨U, f ≫ e.hom, MorphismProperty.RespectsIso.postcomp _ e.hom f hfs,
@@ -159,18 +162,18 @@ theorem hasEtaleLocalProperty_of_iso (P : ObjectProperty Scheme.{u}) (e : F ≅ 
 /-- The transport of an open subspace along an isomorphism of the ambient presheaf is an open
 subspace. -/
 theorem isOpenSubspace_mapIso (e : F ≅ G) (U : Subfunctor F)
-    (h : IsOpenSubspace B S hS U) : IsOpenSubspace B S hS (U.mapIso e) := by
-  refine ⟨isAlgebraicSpace_of_iso B S hS (asIso (U.toMapIso e)) h.1, ?_⟩
-  rw [Subfunctor.mapIso_ι]
+    (h : IsOpenSubspace B S hS U) : IsOpenSubspace B S hS ((CategoryTheory.Subfunctor.mapIso (G := U) e)) := by
+  refine ⟨isAlgebraicSpace_of_iso B S hS (asIso ((CategoryTheory.Subfunctor.toMapIso (G := U) e))) h.1, ?_⟩
+  rw [CategoryTheory.Subfunctor.mapIso_ι]
   exact MorphismProperty.RespectsIso.precomp _ _ _
     (MorphismProperty.RespectsIso.postcomp _ e.hom _ h.2)
 
 /-- The transport of a closed subspace along an isomorphism of the ambient presheaf is a
 closed subspace. -/
 theorem isClosedSubspace_mapIso (e : F ≅ G) (U : Subfunctor F)
-    (h : IsClosedSubspace B S hS U) : IsClosedSubspace B S hS (U.mapIso e) := by
-  refine ⟨isAlgebraicSpace_of_iso B S hS (asIso (U.toMapIso e)) h.1, ?_⟩
-  rw [Subfunctor.mapIso_ι]
+    (h : IsClosedSubspace B S hS U) : IsClosedSubspace B S hS ((CategoryTheory.Subfunctor.mapIso (G := U) e)) := by
+  refine ⟨isAlgebraicSpace_of_iso B S hS (asIso ((CategoryTheory.Subfunctor.toMapIso (G := U) e))) h.1, ?_⟩
+  rw [CategoryTheory.Subfunctor.mapIso_ι]
   exact MorphismProperty.RespectsIso.precomp _ _ _
     (MorphismProperty.RespectsIso.postcomp _ e.hom _ h.2)
 
@@ -191,19 +194,19 @@ theorem isSmoothAt_of_iso {K K' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hx : IsSmoothAt B S hS f x) :
     IsSmoothAt B S hS g (pointsMap B S hS F e.hom x) := by
   obtain ⟨U, hU, x', hx', hsm⟩ := hx
-  refine ⟨U.mapIso e, isOpenSubspace_mapIso B S hS e U hU,
-    pointsMap B S hS U.toFunctor (U.toMapIso e) x', ?_, ?_⟩
-  · rw [show pointsMap B S hS (U.mapIso e).toFunctor (U.mapIso e).ι
-        (pointsMap B S hS U.toFunctor (U.toMapIso e) x') =
-        pointsMap B S hS U.toFunctor (U.toMapIso e ≫ (U.mapIso e).ι) x' by
+  refine ⟨(CategoryTheory.Subfunctor.mapIso (G := U) e), isOpenSubspace_mapIso B S hS e U hU,
+    pointsMap B S hS U.toFunctor ((CategoryTheory.Subfunctor.toMapIso (G := U) e)) x', ?_, ?_⟩
+  · rw [show pointsMap B S hS ((CategoryTheory.Subfunctor.mapIso (G := U) e)).toFunctor ((CategoryTheory.Subfunctor.mapIso (G := U) e)).ι
+        (pointsMap B S hS U.toFunctor ((CategoryTheory.Subfunctor.toMapIso (G := U) e)) x') =
+        pointsMap B S hS U.toFunctor ((CategoryTheory.Subfunctor.toMapIso (G := U) e) ≫ ((CategoryTheory.Subfunctor.mapIso (G := U) e)).ι) x' by
       rw [pointsMap_comp]; rfl]
-    rw [Subfunctor.toMapIso_ι, pointsMap_comp]
+    rw [CategoryTheory.Subfunctor.toMapIso_ι, pointsMap_comp]
     simp [hx']
-  · rw [Subfunctor.mapIso_ι]
+  · rw [CategoryTheory.Subfunctor.mapIso_ι]
     simp only [Category.assoc]
     rw [hcomm]
     have h2 := holdsOnEveryEtaleChart_precomp_iso' B S hS
-      (@AlgebraicGeometry.Smooth.{u}) (asIso (U.toMapIso e)).symm ((U.ι ≫ f) ≫ eK.hom)
+      (@AlgebraicGeometry.Smooth.{u}) (asIso ((CategoryTheory.Subfunctor.toMapIso (G := U) e))).symm ((U.ι ≫ f) ≫ eK.hom)
       (holdsOnEveryEtaleChart_postcomp_iso B S hS _ (U.ι ≫ f) eK hsm)
     simpa using h2
 
@@ -223,6 +226,7 @@ theorem isSmoothAt_iso_iff {K K' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -250,19 +254,19 @@ theorem curvesPlus_isStrictlyFull :
   have hcomm : φ.hom ≫ Y.toBase.hom = X.toBase.hom ≫ β.hom :=
     congrArg (fun h : X.total ⟶ schemeSpace Y.base => h.hom) ee.hom.cartesian.w
   have hround := Space.pointsMap_pointsMap_of_comp_eq_id B integerBase hZ φ.inv φ.hom φ.inv_hom_id
-  refine ⟨Z.mapIso φ, Space.isClosedSubspace_mapIso B integerBase hZ φ Z hclosed, ?_, ?_, ?_⟩
-  · have hpm : Space.pointsMap B integerBase hZ (Z.mapIso φ).toFunctor (Z.mapIso φ).ι
+  refine ⟨(CategoryTheory.Subfunctor.mapIso (G := Z) φ), Space.isClosedSubspace_mapIso B integerBase hZ φ Z hclosed, ?_, ?_, ?_⟩
+  · have hpm : Space.pointsMap B integerBase hZ ((CategoryTheory.Subfunctor.mapIso (G := Z) φ)).toFunctor ((CategoryTheory.Subfunctor.mapIso (G := Z) φ)).ι
         = (Space.pointsMap B integerBase hZ X.total.obj φ.hom)
           ∘ ((Space.pointsMap B integerBase hZ Z.toFunctor Z.ι)
-            ∘ (Space.pointsMap B integerBase hZ (Z.mapIso φ).toFunctor
-                (CategoryTheory.inv (Z.toMapIso φ)))) := by
-      rw [Subfunctor.mapIso_ι, Space.pointsMap_comp, Space.pointsMap_comp]
+            ∘ (Space.pointsMap B integerBase hZ ((CategoryTheory.Subfunctor.mapIso (G := Z) φ)).toFunctor
+                (CategoryTheory.inv ((CategoryTheory.Subfunctor.toMapIso (G := Z) φ))))) := by
+      rw [CategoryTheory.Subfunctor.mapIso_ι, Space.pointsMap_comp, Space.pointsMap_comp]
       rfl
     have hsurj : Function.Surjective
-        (Space.pointsMap B integerBase hZ (Z.mapIso φ).toFunctor
-          (CategoryTheory.inv (Z.toMapIso φ))) := by
+        (Space.pointsMap B integerBase hZ ((CategoryTheory.Subfunctor.mapIso (G := Z) φ)).toFunctor
+          (CategoryTheory.inv ((CategoryTheory.Subfunctor.toMapIso (G := Z) φ)))) := by
       intro w
-      exact ⟨Space.pointsMap B integerBase hZ Z.toFunctor (Z.toMapIso φ) w,
+      exact ⟨Space.pointsMap B integerBase hZ Z.toFunctor ((CategoryTheory.Subfunctor.toMapIso (G := Z) φ)) w,
         Space.pointsMap_pointsMap_of_comp_eq_id B integerBase hZ _ _ (IsIso.hom_inv_id _) w⟩
     rw [hpm, Set.range_comp, Set.range_comp, Set.range_eq_univ.mpr hsurj, Set.image_univ,
       hrange]
@@ -277,11 +281,11 @@ theorem curvesPlus_isStrictlyFull :
       exact hy (hround y ▸ (Space.isSmoothAt_iso_iff B integerBase hZ φ β
         X.toBase.hom Y.toBase.hom hcomm _).mp hcon)
   · exact Space.hasEtaleLocalProperty_of_iso B integerBase hZ
-      (fun W : Scheme.{u} => IsReduced W) (asIso (Z.toMapIso φ)) hred
-  · rw [Subfunctor.mapIso_ι]
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W) (asIso ((CategoryTheory.Subfunctor.toMapIso (G := Z) φ))) hred
+  · rw [CategoryTheory.Subfunctor.mapIso_ι]
     simp only [Category.assoc]
     rw [hcomm]
-    have h4 := Space.isFinite_precomp_iso B integerBase hZ (asIso (Z.toMapIso φ)).symm
+    have h4 := Space.isFinite_precomp_iso B integerBase hZ (asIso ((CategoryTheory.Subfunctor.toMapIso (G := Z) φ))).symm
       ((Z.ι ≫ X.toBase.hom) ≫ β.hom)
       (Space.isFinite_postcomp_iso B integerBase hZ (Z.ι ≫ X.toBase.hom) β hfin)
     simpa using h4
@@ -289,3 +293,4 @@ theorem curvesPlus_isStrictlyFull :
 end AlgebraicGeometry
 
 end
+end Stacks

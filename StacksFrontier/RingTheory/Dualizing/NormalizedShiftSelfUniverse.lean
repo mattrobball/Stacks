@@ -57,9 +57,10 @@ as private lemmas.
 * [Stacks Project, Tag 0DW8](https://stacks.math.columbia.edu/tag/0DW8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -113,13 +114,13 @@ theorem isNormalizedDualizingComplex_single_shift_of_isGorensteinLocalRing_self
   have hsupp : Module.supportDim A A = ((delta : ℕ) : WithBot ℕ∞) := by
     rw [Module.supportDim_self_eq_ringKrullDim, hkrull]
     rfl
-  have hnt : Nontrivial (DerivedCategory.Ext S (S⟦-m⟧) m) := by
+  have hnt : Nontrivial (CategoryTheory.DerivedCategory.Ext S (S⟦-m⟧) m) := by
     simpa using nontrivial_ext_single_self_shift A (-m)
   have hIcc := ext_degree_mem_Icc_of_nontrivial.{u, u} (A := A) (M := A) (S⟦-m⟧) hm delta hsupp
     m hnt
   have hupper : m ≤ 0 := hIcc.2
   have hlower : -(delta : ℤ) ≤ m := hIcc.1
-  have hmem : Nontrivial (DerivedCategory.Ext S (S⟦-m⟧) (-(((-m).toNat : ℕ) : ℤ))) := by
+  have hmem : Nontrivial (CategoryTheory.DerivedCategory.Ext S (S⟦-m⟧) (-(((-m).toNat : ℕ) : ℤ))) := by
     have hcast : -(((-m).toNat : ℕ) : ℤ) = m := by omega
     rw [hcast]
     exact hnt
@@ -151,3 +152,4 @@ theorem isNormalizedDualizingComplex_single_self_shift_of_isRegularLocalRing_sel
 end Dualizing.LocalDuality
 
 end
+end Stacks

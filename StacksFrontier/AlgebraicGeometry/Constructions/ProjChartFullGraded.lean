@@ -311,7 +311,7 @@ def chart (he : 0 < e) : V.toScheme ⟶ (AlgebraicGeometry.Proj.basicOpen 𝒜 f
   (ψ.homogeneousRatios hf hV).chart he
 
 /-- **The chart read into `Proj 𝒜`.** -/
-def chartToProj (he : 0 < e) : V.toScheme ⟶ Proj 𝒜 :=
+def chartToProj (he : 0 < e) : V.toScheme ⟶ AlgebraicGeometry.Proj 𝒜 :=
   (ψ.homogeneousRatios hf hV).chartToProj he
 
 /-- The chart followed by the inclusion `D₊(f) ⟶ Proj 𝒜` is `chartToProj`. -/

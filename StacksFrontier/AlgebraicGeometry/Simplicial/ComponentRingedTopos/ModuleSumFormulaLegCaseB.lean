@@ -402,8 +402,8 @@ universe u
 
 namespace CategoryTheory.CocontinuousSimplicialSite
 
-attribute [local instance] CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyComponent
-  isRightAdjointPushforwardComponentB
+attribute [local instance] Stacks.CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyComponent
+  Stacks.CategoryTheory.CocontinuousSimplicialSite.isRightAdjointPushforwardComponentB
 
 /-- **The `φ`th summand inclusion of the presheaf-level direct-sum formula of case (B) is the
 presheaf-level leg of `φ`.** Composed with the inverse of
@@ -412,14 +412,14 @@ presheaf-level leg of `φ`.** Composed with the inverse of
 the formula is transported along: extension of scalars at the identity structure map, and the
 identification of Mathlib's pullback of presheaves of modules with the objectwise colimit
 model. -/
-theorem sigma_ι_comp_presheafSumFormulaB_inv (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory) (φ : n ⟶ m)
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.sigma_ι_comp_presheafSumFormulaB_inv (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory) (φ : n ⟶ m)
     (X : PresheafOfModules.{u}
       (((Grothendieck.ι C.underlying (op n)).op ⋙ P.obj) ⋙ forget₂ CommRingCat RingCat)) :
     (Limits.Sigma.ι (fun ψ : n ⟶ m => transitionPullbackPresheafModules C P.obj ψ) φ ≫
-          (presheafSumFormulaB C P n m).inv).app X =
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.presheafSumFormulaB C P n m).inv).app X =
       (transitionPullbackPresheafModules C P.obj φ).map
-          ((extendScalarsIdIso ((Grothendieck.ι C.underlying (op n)).op ⋙ P.obj)).inv.app X) ≫
+          ((Stacks.CategoryTheory.CocontinuousSimplicialSite.extendScalarsIdIso ((Grothendieck.ι C.underlying (op n)).op ⋙ P.obj)).inv.app X) ≫
         sumFormulaLeg C P.obj
             ((Stacks.PullbackModel.extendScalars
               (𝟙 ((Grothendieck.ι C.underlying (op n)).op ⋙ P.obj))).obj X) φ ≫
@@ -427,17 +427,17 @@ theorem sigma_ι_comp_presheafSumFormulaB_inv (C : CocontinuousSimplicialSite.{u
               (Grothendieck.ι C.underlying (op m)) P.obj).map
             ((Stacks.PullbackColimit.pullbackIso
               (𝟙 ((Grothendieck.ι C.underlying (op n)).op ⋙ P.obj))).inv.app X) := by
-  simp only [presheafSumFormulaB, pullbackRestrictionIsoCompCoproduct, Iso.trans_inv,
+  simp only [Stacks.CategoryTheory.CocontinuousSimplicialSite.presheafSumFormulaB, pullbackRestrictionIsoCompCoproduct, Iso.trans_inv,
     Functor.isoWhiskerRight_inv, Functor.isoWhiskerLeft_inv, NatTrans.comp_app,
     Functor.whiskerRight_app, Functor.whiskerLeft_app, Functor.leftUnitor_inv_app,
     Functor.associator_inv_app, Category.id_comp, Category.assoc]
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (congrArg (fun k => k ≫ _)
     ((Limits.Sigma.ι (fun ψ : n ⟶ m => transitionPullbackPresheafModules C P.obj ψ) φ).naturality
-      ((extendScalarsIdIso ((Grothendieck.ι C.underlying (op n)).op ⋙ P.obj)).inv.app X)).symm) ?_
+      ((Stacks.CategoryTheory.CocontinuousSimplicialSite.extendScalarsIdIso ((Grothendieck.ι C.underlying (op n)).op ⋙ P.obj)).inv.app X)).symm) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine congrArg (fun k => (transitionPullbackPresheafModules C P.obj φ).map
-      ((extendScalarsIdIso ((Grothendieck.ι C.underlying (op n)).op ⋙ P.obj)).inv.app X) ≫ k) ?_
+      ((Stacks.CategoryTheory.CocontinuousSimplicialSite.extendScalarsIdIso ((Grothendieck.ι C.underlying (op n)).op ⋙ P.obj)).inv.app X) ≫ k) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine congrArg (fun k => k ≫ (PresheafOfModules.pushforward₀OfCommRingCat
       (Grothendieck.ι C.underlying (op m)) P.obj).map
@@ -457,29 +457,29 @@ summand inclusion of
 This is the bookkeeping half of the identification: `…moduleSumFormulaB` is
 `…componentModuleSumFormulaB` turned round and transported summandwise, so the summand inclusion
 of the one is the summand inclusion of the other conjugated by the summand comparison. -/
-theorem sigma_ι_comp_moduleSumFormulaB_inv_eq (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) {n m : SimplexCategory} (φ : n ⟶ m) :
-    Limits.Sigma.ι (fun ψ : n ⟶ m => (situation C).transitionPullbackModules' P ψ) φ ≫
-        (moduleSumFormulaB C P n m).inv =
-      (transitionPullbackModulesIsoB C P φ).hom ≫
-        Limits.Sigma.ι (fun ψ : n ⟶ m => transitionModulePullbackB C P n m ψ) φ ≫
-          (componentModuleSumFormulaB C P n m).hom := by
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.sigma_ι_comp_moduleSumFormulaB_inv_eq (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) {n m : SimplexCategory} (φ : n ⟶ m) :
+    Limits.Sigma.ι (fun ψ : n ⟶ m => (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).transitionPullbackModules' P ψ) φ ≫
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.moduleSumFormulaB C P n m).inv =
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionPullbackModulesIsoB C P φ).hom ≫
+        Limits.Sigma.ι (fun ψ : n ⟶ m => Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackB C P n m ψ) φ ≫
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.componentModuleSumFormulaB C P n m).hom := by
   let : HasColimitsOfShape (Discrete (n ⟶ m))
-      (_root_.SheafOfModules.{u} ((situation C).componentRingSheaf
-          ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (situation C).totalTopology) P)) n) ⥤
-        _root_.SheafOfModules.{u} ((situation C).componentRingSheaf
-          ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (situation C).totalTopology) P)) m)) :=
+      (_root_.SheafOfModules.{u} ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf
+          ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology) P)) n) ⥤
+        _root_.SheafOfModules.{u} ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf
+          ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology) P)) m)) :=
     functorCategoryHasColimitsOfShape
   refine Eq.trans (congrArg
     (fun k => Limits.Sigma.ι
-        (fun ψ : n ⟶ m => (situation C).transitionPullbackModules' P ψ) φ ≫ k)
-    (?_ : (moduleSumFormulaB C P n m).inv =
-      (Limits.Sigma.mapIso fun ψ : n ⟶ m => (transitionPullbackModulesIsoB C P ψ).symm).inv ≫
-        (componentModuleSumFormulaB C P n m).hom)) ?_
+        (fun ψ : n ⟶ m => (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).transitionPullbackModules' P ψ) φ ≫ k)
+    (?_ : (Stacks.CategoryTheory.CocontinuousSimplicialSite.moduleSumFormulaB C P n m).inv =
+      (Limits.Sigma.mapIso fun ψ : n ⟶ m => (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionPullbackModulesIsoB C P ψ).symm).inv ≫
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.componentModuleSumFormulaB C P n m).hom)) ?_
   · rfl
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (congrArg (fun k => k ≫ (componentModuleSumFormulaB C P n m).hom)
-    (Limits.Sigma.ι_mapIso_inv (fun ψ : n ⟶ m => (transitionPullbackModulesIsoB C P ψ).symm) φ)) ?_
+  refine Eq.trans (congrArg (fun k => k ≫ (Stacks.CategoryTheory.CocontinuousSimplicialSite.componentModuleSumFormulaB C P n m).hom)
+    (Limits.Sigma.ι_mapIso_inv (fun ψ : n ⟶ m => (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionPullbackModulesIsoB C P ψ).symm) φ)) ?_
   exact Category.assoc _ _ _
 
 
@@ -490,34 +490,34 @@ formula whiskered by the forgetful functor and by sheafification, preceded by th
 sheafification with restriction to the degree-`m` component and by the presheaf description of
 module lower shriek; so its `φ`th summand inclusion is the summand inclusion of
 `…presheafSumFormulaB`, whiskered the same way and followed by those two comparisons. -/
-theorem sigma_ι_comp_componentModuleSumFormulaB_hom (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory) (φ : n ⟶ m) :
-    Limits.Sigma.ι (fun ψ : n ⟶ m => transitionModulePullbackB C P n m ψ) φ ≫
-        (componentModuleSumFormulaB C P n m).hom =
-      Functor.whiskerLeft (forgetB C P n)
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.sigma_ι_comp_componentModuleSumFormulaB_hom (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory) (φ : n ⟶ m) :
+    Limits.Sigma.ι (fun ψ : n ⟶ m => Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackB C P n m ψ) φ ≫
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.componentModuleSumFormulaB C P n m).hom =
+      Functor.whiskerLeft (Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n)
           (Functor.whiskerRight
             (Limits.Sigma.ι (fun ψ : n ⟶ m => transitionPullbackPresheafModules C P.obj ψ) φ ≫
-              (presheafSumFormulaB C P n m).inv) (sheafifyB C P m)) ≫
-        Functor.whiskerLeft (forgetB C P n ⋙ PresheafOfModules.pullback.{u}
-            (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj))
+              (Stacks.CategoryTheory.CocontinuousSimplicialSite.presheafSumFormulaB C P n m).inv) (Stacks.CategoryTheory.CocontinuousSimplicialSite.sheafifyB C P m)) ≫
+        Functor.whiskerLeft (Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n ⋙ PresheafOfModules.pullback.{u}
+            (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj))
             (Stacks.SheafOfModules.sheafificationCompRestrictIso
-              (SimplicialSiteSituation.componentFunctor (situation C) m)
-              ((situation C).componentTopology m) (situation C).totalTopology
-              (totalRingSheafB C P)).inv ≫
+              (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+              ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentTopology m) (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology
+              (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)).inv ≫
           Functor.whiskerRight
-            (SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-              (situation C) (totalRingSheafB C P) n).inv
-            ((situation C).componentModuleRestriction (totalRingSheafB C P) m) := by
-  simp only [componentModuleSumFormulaB, Iso.symm_hom]
+            (Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+              (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m) := by
+  simp only [Stacks.CategoryTheory.CocontinuousSimplicialSite.componentModuleSumFormulaB, Iso.symm_hom]
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (congrArg (fun k => k ≫ _)
-    ((isColimitCofanB C P n m).comp_coconePointUniqueUpToIso_inv
+    ((Stacks.CategoryTheory.CocontinuousSimplicialSite.isColimitCofanB C P n m).comp_coconePointUniqueUpToIso_inv
       (coproductIsCoproduct _) ⟨φ⟩)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine congrArg (fun k => k ≫ _) ?_
-  refine Eq.trans (Functor.whiskerLeft_comp (forgetB C P n) _ _).symm ?_
-  exact congrArg (Functor.whiskerLeft (forgetB C P n))
-    (Functor.whiskerRight_comp _ _ (sheafifyB C P m)).symm
+  refine Eq.trans (Functor.whiskerLeft_comp (Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n) _ _).symm ?_
+  exact congrArg (Functor.whiskerLeft (Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n))
+    (Functor.whiskerRight_comp _ _ (Stacks.CategoryTheory.CocontinuousSimplicialSite.sheafifyB C P m)).symm
 
 /-- **The summand comparison of case (B) transposes away.** The comparison of left adjoints
 inside `CategoryTheory.CocontinuousSimplicialSite.transitionPullbackModulesIsoB`, followed by a
@@ -535,29 +535,29 @@ transposition is the other adjunction's unit.
 It is superseded by `…homEquiv_transitionPullbackModulesIsoB_hom_app_comp`, which does the same
 along the Stacks 03D7 adjunction of the two-field morphism; it is true and self-contained and is
 left standing. -/
-theorem homEquiv_leftAdjointUniq_transitionModulePullbackAdjunctionB
-    (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) {n m : SimplexCategory} (φ : n ⟶ m)
-    (X : _root_.SheafOfModules.{u} (ringSheafB C P n))
-    (T : _root_.SheafOfModules.{u} (ringSheafB C P m))
-    (g : (transitionModulePullbackB C P n m φ).obj X ⟶ T) :
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.homEquiv_leftAdjointUniq_transitionModulePullbackAdjunctionB
+    (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) {n m : SimplexCategory} (φ : n ⟶ m)
+    (X : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n))
+    (T : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P m))
+    (g : (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackB C P n m φ).obj X ⟶ T) :
       (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
-            ((situation C).transitionRingedToposHom P φ).toModulesHom).homEquiv X T
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).transitionRingedToposHom P φ).toModulesHom).homEquiv X T
           ((Adjunction.leftAdjointUniq
             ((Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
-                ((situation C).transitionRingedToposHom P
+                ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).transitionRingedToposHom P
                   φ).toModulesHom).ofNatIsoRight
-              (transitionPushforwardModulesIsoB C P φ).symm)
-            (transitionModulePullbackAdjunctionB C P φ)).hom.app X ≫ g) =
-        (transitionModulePullbackAdjunctionB C P φ).homEquiv X T g ≫
-          (transitionPushforwardModulesIsoB C P φ).hom.app T :=
-    (Iso.comp_inv_eq ((transitionPushforwardModulesIsoB C P φ).app T)).mp
+              (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionPushforwardModulesIsoB C P φ).symm)
+            (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackAdjunctionB C P φ)).hom.app X ≫ g) =
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackAdjunctionB C P φ).homEquiv X T g ≫
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionPushforwardModulesIsoB C P φ).hom.app T :=
+    (Iso.comp_inv_eq ((Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionPushforwardModulesIsoB C P φ).app T)).mp
       ((Adjunction.homEquiv_ofNatIsoRight_apply
         (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
-          ((situation C).transitionRingedToposHom P φ).toModulesHom)
-        (transitionPushforwardModulesIsoB C P φ).symm _).symm.trans
-        (Adjunction.homEquiv_leftAdjointUniq_hom_app_comp _
-          (transitionModulePullbackAdjunctionB C P φ) g))
+          ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).transitionRingedToposHom P φ).toModulesHom)
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionPushforwardModulesIsoB C P φ).symm _).symm.trans
+        (Stacks.CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_hom_app_comp _
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackAdjunctionB C P φ) g))
 
 /-- **The transpose along the case-(B) summand's adjunction, on underlying presheaves of
 modules.** `CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackAdjunctionB` is
@@ -581,38 +581,38 @@ in the statement. The identity component has to be cancelled by
 degree-`n` sheaf of modules occur in the goal — `CategoryTheory.CocontinuousSimplicialSite.forgetB`
 and `CategoryTheory.SheafOfModules.forget` of it, and `X.val` beside both — and there
 `simp` cannot even apply `CategoryTheory.Category.assoc` to a visibly left-associated composite. -/
-theorem homEquiv_transitionModulePullbackAdjunctionB_val (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) {n m : SimplexCategory} (φ : n ⟶ m)
-    (X : _root_.SheafOfModules.{u} (ringSheafB C P n))
-    (T : _root_.SheafOfModules.{u} (ringSheafB C P m))
-    (k : (transitionModulePullbackB C P n m φ).obj X ⟶ T) :
-    ((transitionModulePullbackAdjunctionB C P φ).homEquiv X T k).val =
-      ((Stacks.SheafOfModules.RestrictRan.adjunction (transitionFunctorB C φ)
-          (ringSheafB C P n).obj).comp
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.homEquiv_transitionModulePullbackAdjunctionB_val (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) {n m : SimplexCategory} (φ : n ⟶ m)
+    (X : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n))
+    (T : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P m))
+    (k : (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackB C P n m φ).obj X ⟶ T) :
+    ((Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackAdjunctionB C P φ).homEquiv X T k).val =
+      ((Stacks.SheafOfModules.RestrictRan.adjunction (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ)
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n).obj).comp
         ((Stacks.PullbackModel.extendScalarsAdjunction (ringTransition C P.obj φ)).comp
           (PresheafOfModules.sheafificationAdjunction
-            (𝟙 (ringSheafB C P m).obj)))).homEquiv X.val T k ≫
+            (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P m).obj)))).homEquiv X.val T k ≫
         (Stacks.SheafOfModules.RestrictRan.ranPushforwardRestrictScalarsIso
-          (transitionFunctorB C φ) (ringTransitionB C P φ)).hom.app T.val := by
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ) (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringTransitionB C P φ)).hom.app T.val := by
   refine Eq.trans (congrArg (fun z : X ⟶ (Stacks.SheafOfModules.pushforwardCocontinuous.{u}
-        (transitionFunctorB C φ) (fSharpB C P φ)).obj T => z.val)
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ) (Stacks.CategoryTheory.CocontinuousSimplicialSite.fSharpB C P φ)).obj T => z.val)
       (Adjunction.restrictFullyFaithful_homEquiv_apply
-        ((Stacks.SheafOfModules.RestrictRan.adjunction (transitionFunctorB C φ)
-            (ringSheafB C P n).obj).comp
+        ((Stacks.SheafOfModules.RestrictRan.adjunction (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ)
+            (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n).obj).comp
           ((Stacks.PullbackModel.extendScalarsAdjunction (ringTransition C P.obj φ)).comp
-            (PresheafOfModules.sheafificationAdjunction (𝟙 (ringSheafB C P m).obj))))
-        (_root_.SheafOfModules.fullyFaithfulForget.{u} (ringSheafB C P n))
+            (PresheafOfModules.sheafificationAdjunction (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P m).obj))))
+        (_root_.SheafOfModules.fullyFaithfulForget.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n))
         (Functor.FullyFaithful.id _) _ _ k)) ?_
   refine Eq.trans ((_root_.SheafOfModules.fullyFaithfulForget.{u}
-    (ringSheafB C P n)).map_preimage _) ?_
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n)).map_preimage _) ?_
   refine Eq.trans ?_ (congrArg (fun z => z ≫
     (Stacks.SheafOfModules.RestrictRan.ranPushforwardRestrictScalarsIso
-      (transitionFunctorB C φ) (ringTransitionB C P φ)).hom.app T.val)
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ) (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringTransitionB C P φ)).hom.app T.val)
       (Adjunction.homEquiv_unit
-        (adj := (Stacks.SheafOfModules.RestrictRan.adjunction (transitionFunctorB C φ)
-            (ringSheafB C P n).obj).comp
+        (adj := (Stacks.SheafOfModules.RestrictRan.adjunction (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ)
+            (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n).obj).comp
           ((Stacks.PullbackModel.extendScalarsAdjunction (ringTransition C P.obj φ)).comp
-            (PresheafOfModules.sheafificationAdjunction (𝟙 (ringSheafB C P m).obj))))
+            (PresheafOfModules.sheafificationAdjunction (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P m).obj))))
         (f := k)).symm)
   refine Eq.trans (congrArg (fun z => _ ≫ z)
     ((congrArg (fun z => z ≫ _) (CategoryTheory.Functor.map_id _ _)).trans
@@ -624,29 +624,29 @@ theorem homEquiv_transitionModulePullbackAdjunctionB_val (C : CocontinuousSimpli
 `CategoryTheory.CocontinuousSimplicialSite.sigma_ι_comp_componentModuleSumFormulaB_hom` is an
 equality of natural transformations; this is its component at `X`, with the whiskerings carried
 out, which is the form in which the transposition formulas below consume it. -/
-theorem sigma_ι_comp_componentModuleSumFormulaB_hom_app (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory) (φ : n ⟶ m)
-    (X : _root_.SheafOfModules.{u} (ringSheafB C P n)) :
-    (Limits.Sigma.ι (fun ψ : n ⟶ m => transitionModulePullbackB C P n m ψ) φ ≫
-        (componentModuleSumFormulaB C P n m).hom).app X =
-      (sheafifyB C P m).map
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.sigma_ι_comp_componentModuleSumFormulaB_hom_app (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory) (φ : n ⟶ m)
+    (X : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n)) :
+    (Limits.Sigma.ι (fun ψ : n ⟶ m => Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackB C P n m ψ) φ ≫
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.componentModuleSumFormulaB C P n m).hom).app X =
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.sheafifyB C P m).map
           ((Limits.Sigma.ι (fun ψ : n ⟶ m => transitionPullbackPresheafModules C P.obj ψ) φ ≫
-            (presheafSumFormulaB C P n m).inv).app ((forgetB C P n).obj X)) ≫
+            (Stacks.CategoryTheory.CocontinuousSimplicialSite.presheafSumFormulaB C P n m).inv).app ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X)) ≫
         (Stacks.SheafOfModules.sheafificationCompRestrictIso
-              (SimplicialSiteSituation.componentFunctor (situation C) m)
-              ((situation C).componentTopology m) (situation C).totalTopology
-              (totalRingSheafB C P)).inv.app
+              (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+              ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentTopology m) (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology
+              (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)).inv.app
             ((PresheafOfModules.pullback.{u}
-              (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-                ((forgetB C P n).obj X)) ≫
-          ((situation C).componentModuleRestriction (totalRingSheafB C P) m).map
-            ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-              (situation C) (totalRingSheafB C P) n).inv.app X) :=
+              (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+                ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X)) ≫
+          ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).map
+            ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+              (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X) :=
   congrArg (fun z => NatTrans.app z X)
-    (sigma_ι_comp_componentModuleSumFormulaB_hom C P n m φ)
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.sigma_ι_comp_componentModuleSumFormulaB_hom C P n m φ)
 
 /-- The transpose of `F.map h` along `F ⊣ G` is `h` followed by the unit. -/
-private theorem homEquiv_map_eq_comp_unit {C D : Type*} [Category C] [Category D] {F : C ⥤ D}
+private theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.homEquiv_map_eq_comp_unit {C D : Type*} [Category C] [Category D] {F : C ⥤ D}
     {G : D ⥤ C} (adj : F ⊣ G) {X Y : C} (h : X ⟶ Y) :
     adj.homEquiv X (F.obj Y) (F.map h) = h ≫ adj.unit.app Y :=
   (Adjunction.homEquiv_unit adj _ _ _).trans (adj.unit_naturality h)
@@ -666,68 +666,68 @@ at the simplicial data, with the trailing `componentModuleRestriction` of the co
 of the transpose by `CategoryTheory.Adjunction.unit_naturality`. It is the left half of
 `…homEquiv_sheafificationCompRestrict_eq_pushforward₀_map`, kept apart
 from the right half because the two together do not fit one declaration's heartbeat budget. -/
-theorem toPresheaf_map_homEquiv_sheafificationCompRestrict (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory)
-    (X : _root_.SheafOfModules.{u} (ringSheafB C P n)) :
-    (PresheafOfModules.toPresheaf.{u} (totalRingSheafB C P).obj).map
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.toPresheaf_map_homEquiv_sheafificationCompRestrict (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory)
+    (X : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n)) :
+    (PresheafOfModules.toPresheaf.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).map
       ((Stacks.SheafOfModules.RestrictRan.adjunction.{u}
-        (SimplicialSiteSituation.componentFunctor (situation C) m)
-        (totalRingSheafB C P).obj).homEquiv
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).homEquiv
         ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X))
-        ((_root_.SheafOfModules.forget.{u} (ringSheafB C P m) ⋙
-          PresheafOfModules.restrictScalars (𝟙 (ringSheafB C P m).obj)).obj
-        (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-          (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)))
-        ((PresheafOfModules.sheafificationAdjunction.{u} (𝟙 (ringSheafB C P m).obj)).homEquiv
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X))
+        ((_root_.SheafOfModules.forget.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P m) ⋙
+          PresheafOfModules.restrictScalars (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P m).obj)).obj
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)))
+        ((PresheafOfModules.sheafificationAdjunction.{u} (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P m).obj)).homEquiv
           ((PresheafOfModules.pushforward₀.{u}
-        (SimplicialSiteSituation.componentFunctor (situation C) m)
-        (totalRingSheafB C P).obj).obj ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X)))
-          (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-          (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X))
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).obj ((PresheafOfModules.pullback.{u}
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X)))
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X))
           ((Stacks.SheafOfModules.sheafificationCompRestrictIso
-                (SimplicialSiteSituation.componentFunctor (situation C) m)
-                ((situation C).componentTopology m) (situation C).totalTopology
-                (totalRingSheafB C P)).inv.app ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X)) ≫
-            ((situation C).componentModuleRestriction (totalRingSheafB C P) m).map
-              ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-          (situation C) (totalRingSheafB C P) n).inv.app X)))) =
-      toSheafify (situation C).totalTopology ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X)).presheaf ≫
-      (PresheafOfModules.toPresheaf.{u} (totalRingSheafB C P).obj).map
-        ((_root_.SheafOfModules.forget.{u} (totalRingSheafB C P)).map
-          (((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-          (situation C) (totalRingSheafB C P) n).inv.app X) ≫
+                (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+                ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentTopology m) (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology
+                (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)).inv.app ((PresheafOfModules.pullback.{u}
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X)) ≫
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).map
+              ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X)))) =
+      toSheafify (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology ((PresheafOfModules.pullback.{u}
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X)).presheaf ≫
+      (PresheafOfModules.toPresheaf.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).map
+        ((_root_.SheafOfModules.forget.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)).map
+          (((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X) ≫
             (Stacks.SheafOfModules.RestrictRan.sheafAdjunction.{u}
-        (SimplicialSiteSituation.componentFunctor (situation C) m)
-        ((situation C).componentTopology m) (situation C).totalTopology
-        (totalRingSheafB C P)).unit.app
-              (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X))) := by
-  refine Eq.trans (congrArg (fun z => (PresheafOfModules.toPresheaf.{u} (totalRingSheafB C
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+        ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentTopology m) (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)).unit.app
+              (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X))) := by
+  refine Eq.trans (congrArg (fun z => (PresheafOfModules.toPresheaf.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C
     P).obj).map z)
     (Eq.trans (Adjunction.homEquiv_unit (Stacks.SheafOfModules.RestrictRan.adjunction.{u}
-        (SimplicialSiteSituation.componentFunctor (situation C) m)
-        (totalRingSheafB C P).obj) _ _ _)
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj) _ _ _)
       (Stacks.CategoryTheory.comp_homEquiv_apply _ _ _ _ _).symm)) ?_
   refine Eq.trans
     (Stacks.SheafOfModules.toPresheaf_map_homEquiv_sheafificationCompRestrictIso_inv_app_comp
-      (SimplicialSiteSituation.componentFunctor (situation C) m)
-      ((situation C).componentTopology m) (situation C).totalTopology
-      (totalRingSheafB C P) _ _) ?_
-  exact congrArg (fun z => toSheafify (situation C).totalTopology _ ≫
-    (PresheafOfModules.toPresheaf.{u} (totalRingSheafB C P).obj).map
-      ((_root_.SheafOfModules.forget.{u} (totalRingSheafB C P)).map z))
-    (homEquiv_map_eq_comp_unit (Stacks.SheafOfModules.RestrictRan.sheafAdjunction.{u}
-        (SimplicialSiteSituation.componentFunctor (situation C) m)
-        ((situation C).componentTopology m) (situation C).totalTopology
-        (totalRingSheafB C P)) ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-          (situation C) (totalRingSheafB C P) n).inv.app X))
+      (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+      ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentTopology m) (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) _ _) ?_
+  exact congrArg (fun z => toSheafify (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology _ ≫
+    (PresheafOfModules.toPresheaf.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).map
+      ((_root_.SheafOfModules.forget.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)).map z))
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.homEquiv_map_eq_comp_unit (Stacks.SheafOfModules.RestrictRan.sheafAdjunction.{u}
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+        ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentTopology m) (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)) ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X))
 
 /-- **The right-Kan-extension transpose of a restricted morphism is that morphism followed by the
 unit.** At the morphism of interest — the transpose along sheafification on the total site of
@@ -739,55 +739,55 @@ than through `CategoryTheory.SheafOfModules.forget` of the component restriction
 definitionally equal, but comparing them *underneath* the right Kan extension
 `Stacks.SheafOfModules.ranPushforward` is an `isDefEq` timeout, while comparing them on
 their own is `rfl` and costs nothing. -/
-theorem homEquiv_pushforward₀_map_eq_comp_unit (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory)
-    (X : _root_.SheafOfModules.{u} (ringSheafB C P n)) :
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.homEquiv_pushforward₀_map_eq_comp_unit (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory)
+    (X : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n)) :
     (Stacks.SheafOfModules.RestrictRan.adjunction.{u}
-        (SimplicialSiteSituation.componentFunctor (situation C) m)
-        (totalRingSheafB C P).obj).homEquiv
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).homEquiv
         ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X))
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X))
         ((PresheafOfModules.pushforward₀.{u}
-          (SimplicialSiteSituation.componentFunctor (situation C) m)
-          (totalRingSheafB C P).obj).obj
-        ((_root_.SheafOfModules.forget.{u} (totalRingSheafB C P) ⋙
-            PresheafOfModules.restrictScalars (𝟙 (totalRingSheafB C P).obj)).obj
-          (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)))
+          (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).obj
+        ((_root_.SheafOfModules.forget.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) ⋙
+            PresheafOfModules.restrictScalars (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj)).obj
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)))
         ((PresheafOfModules.pushforward₀.{u}
-        (SimplicialSiteSituation.componentFunctor (situation C) m)
-        (totalRingSheafB C P).obj).map ((PresheafOfModules.sheafificationAdjunction.{u}
-          (𝟙 (totalRingSheafB C P).obj)).homEquiv
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).map ((PresheafOfModules.sheafificationAdjunction.{u}
+          (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj)).homEquiv
         ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X))
-        (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)
-        ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-          (situation C) (totalRingSheafB C P) n).inv.app X))) =
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X))
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)
+        ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X))) =
       ((PresheafOfModules.sheafificationAdjunction.{u}
-          (𝟙 (totalRingSheafB C P).obj)).homEquiv
+          (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj)).homEquiv
         ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X))
-        (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)
-        ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-          (situation C) (totalRingSheafB C P) n).inv.app X)) ≫
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X))
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)
+        ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X)) ≫
             (Stacks.SheafOfModules.RestrictRan.adjunction.{u}
-        (SimplicialSiteSituation.componentFunctor (situation C) m)
-        (totalRingSheafB C P).obj).unit.app ((_root_.SheafOfModules.forget.{u} (totalRingSheafB C P)
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).unit.app ((_root_.SheafOfModules.forget.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)
           ⋙
-          PresheafOfModules.restrictScalars (𝟙 (totalRingSheafB C P).obj)).obj
-        (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)) :=
-  homEquiv_map_eq_comp_unit (Stacks.SheafOfModules.RestrictRan.adjunction.{u}
-        (SimplicialSiteSituation.componentFunctor (situation C) m)
-        (totalRingSheafB C P).obj) ((PresheafOfModules.sheafificationAdjunction.{u}
-          (𝟙 (totalRingSheafB C P).obj)).homEquiv
+          PresheafOfModules.restrictScalars (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj)).obj
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)) :=
+  Stacks.CategoryTheory.CocontinuousSimplicialSite.homEquiv_map_eq_comp_unit (Stacks.SheafOfModules.RestrictRan.adjunction.{u}
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj) ((PresheafOfModules.sheafificationAdjunction.{u}
+          (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj)).homEquiv
         ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X))
-        (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)
-        ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-          (situation C) (totalRingSheafB C P) n).inv.app X))
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X))
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)
+        ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X))
 
 /-- **The shared middle expression, re-read as the sheafification transpose followed by the
 right-Kan-extension unit.** `CategoryTheory.toSheafify` followed by the underlying presheaf of
@@ -800,93 +800,93 @@ The two units are identified by `Stacks.SheafOfModules.RestrictRan.sheafAdjuncti
 everything else is `CategoryTheory.Functor.map_comp` and associativity, each supplied as a term
 with both factors written out, because a `congrArg` motive whose abstracted variable has a
 metavariable type leaves the category instance unresolved. -/
-theorem toSheafify_comp_forget_map_unit_eq_toPresheaf_map_comp (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory)
-    (X : _root_.SheafOfModules.{u} (ringSheafB C P n)) :
-    toSheafify (situation C).totalTopology ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X)).presheaf ≫
-      (PresheafOfModules.toPresheaf.{u} (totalRingSheafB C P).obj).map
-        ((_root_.SheafOfModules.forget.{u} (totalRingSheafB C P)).map
-          (((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-          (situation C) (totalRingSheafB C P) n).inv.app X) ≫
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.toSheafify_comp_forget_map_unit_eq_toPresheaf_map_comp (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory)
+    (X : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n)) :
+    toSheafify (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology ((PresheafOfModules.pullback.{u}
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X)).presheaf ≫
+      (PresheafOfModules.toPresheaf.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).map
+        ((_root_.SheafOfModules.forget.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)).map
+          (((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X) ≫
             (Stacks.SheafOfModules.RestrictRan.sheafAdjunction.{u}
-        (SimplicialSiteSituation.componentFunctor (situation C) m)
-        ((situation C).componentTopology m) (situation C).totalTopology
-        (totalRingSheafB C P)).unit.app
-              (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X))) =
-      (PresheafOfModules.toPresheaf.{u} (totalRingSheafB C P).obj).map
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+        ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentTopology m) (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)).unit.app
+              (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X))) =
+      (PresheafOfModules.toPresheaf.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).map
         (((PresheafOfModules.sheafificationAdjunction.{u}
-          (𝟙 (totalRingSheafB C P).obj)).homEquiv
+          (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj)).homEquiv
         ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X))
-        (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)
-        ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-          (situation C) (totalRingSheafB C P) n).inv.app X)) ≫
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X))
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)
+        ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X)) ≫
         (Stacks.SheafOfModules.RestrictRan.adjunction.{u}
-        (SimplicialSiteSituation.componentFunctor (situation C) m)
-        (totalRingSheafB C P).obj).unit.app ((_root_.SheafOfModules.forget.{u} (totalRingSheafB C P)
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).unit.app ((_root_.SheafOfModules.forget.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)
           ⋙
-          PresheafOfModules.restrictScalars (𝟙 (totalRingSheafB C P).obj)).obj
-        (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X))) := by
-  refine Eq.trans (congrArg (fun z => toSheafify (situation C).totalTopology
+          PresheafOfModules.restrictScalars (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj)).obj
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X))) := by
+  refine Eq.trans (congrArg (fun z => toSheafify (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology
       ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X)).presheaf ≫ (PresheafOfModules.toPresheaf.{u} (totalRingSheafB C
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X)).presheaf ≫ (PresheafOfModules.toPresheaf.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C
               P).obj).map z)
-    (CategoryTheory.Functor.map_comp (_root_.SheafOfModules.forget.{u} (totalRingSheafB C P))
-      ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-          (situation C) (totalRingSheafB C P) n).inv.app X)
+    (CategoryTheory.Functor.map_comp (_root_.SheafOfModules.forget.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P))
+      ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X)
       ((Stacks.SheafOfModules.RestrictRan.sheafAdjunction.{u}
-        (SimplicialSiteSituation.componentFunctor (situation C) m)
-        ((situation C).componentTopology m) (situation C).totalTopology
-        (totalRingSheafB C P)).unit.app (((situation C).componentModuleLowerShriek (totalRingSheafB
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+        ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentTopology m) (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)).unit.app (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB
           C P) n).obj X)))) ?_
-  refine Eq.trans (congrArg (fun z => toSheafify (situation C).totalTopology
+  refine Eq.trans (congrArg (fun z => toSheafify (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology
       ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X)).presheaf ≫ z)
-    ((PresheafOfModules.toPresheaf.{u} (totalRingSheafB C P).obj).map_comp
-      ((_root_.SheafOfModules.forget.{u} (totalRingSheafB C P)).map
-        ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-          (situation C) (totalRingSheafB C P) n).inv.app X))
-      ((_root_.SheafOfModules.forget.{u} (totalRingSheafB C P)).map
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X)).presheaf ≫ z)
+    ((PresheafOfModules.toPresheaf.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).map_comp
+      ((_root_.SheafOfModules.forget.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)).map
+        ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X))
+      ((_root_.SheafOfModules.forget.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)).map
         ((Stacks.SheafOfModules.RestrictRan.sheafAdjunction.{u}
-        (SimplicialSiteSituation.componentFunctor (situation C) m)
-        ((situation C).componentTopology m) (situation C).totalTopology
-        (totalRingSheafB C P)).unit.app (((situation C).componentModuleLowerShriek (totalRingSheafB
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+        ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentTopology m) (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)).unit.app (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB
           C P) n).obj X))))) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  refine Eq.trans (congrArg (fun z => (toSheafify (situation C).totalTopology
+  refine Eq.trans (congrArg (fun z => (toSheafify (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology
       ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X)).presheaf ≫ (PresheafOfModules.toPresheaf.{u} (totalRingSheafB C
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X)).presheaf ≫ (PresheafOfModules.toPresheaf.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C
               P).obj).map
-      ((_root_.SheafOfModules.forget.{u} (totalRingSheafB C P)).map
-        ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-          (situation C) (totalRingSheafB C P) n).inv.app X))) ≫
-      (PresheafOfModules.toPresheaf.{u} (totalRingSheafB C P).obj).map z)
+      ((_root_.SheafOfModules.forget.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)).map
+        ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X))) ≫
+      (PresheafOfModules.toPresheaf.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).map z)
     (Stacks.SheafOfModules.RestrictRan.sheafAdjunction_unit_app_val.{u}
-      (SimplicialSiteSituation.componentFunctor (situation C) m)
-      ((situation C).componentTopology m) (situation C).totalTopology
-      (totalRingSheafB C P) (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj
+      (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+      ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentTopology m) (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj
         X))) ?_
-  exact ((PresheafOfModules.toPresheaf.{u} (totalRingSheafB C P).obj).map_comp
+  exact ((PresheafOfModules.toPresheaf.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).map_comp
     ((PresheafOfModules.sheafificationAdjunction.{u}
-          (𝟙 (totalRingSheafB C P).obj)).homEquiv
+          (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj)).homEquiv
         ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X))
-        (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)
-        ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-          (situation C) (totalRingSheafB C P) n).inv.app X))
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X))
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)
+        ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X))
     ((Stacks.SheafOfModules.RestrictRan.adjunction.{u}
-        (SimplicialSiteSituation.componentFunctor (situation C) m)
-        (totalRingSheafB C P).obj).unit.app ((_root_.SheafOfModules.forget.{u} (totalRingSheafB C P)
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).unit.app ((_root_.SheafOfModules.forget.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)
           ⋙
-          PresheafOfModules.restrictScalars (𝟙 (totalRingSheafB C P).obj)).obj
-        (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)))).symm
+          PresheafOfModules.restrictScalars (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj)).obj
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)))).symm
 
 /-- **Stacks 0D72 (6), case (B), step 3: the two abstract comparisons of the summand inclusion
 transpose to the presheaf-level restriction of module lower shriek's sheafification transpose.**
@@ -907,44 +907,44 @@ of the hom bijection of `Stacks.SheafOfModules.RestrictRan.adjunction` for the d
 component inclusion is what turns the two one-step transposes into a transpose along their
 composite, which is the adjunction
 `Stacks.SheafOfModules.sheafificationCompRestrictIso` compares. -/
-theorem homEquiv_sheafificationCompRestrict_eq_pushforward₀_map (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory)
-    (X : _root_.SheafOfModules.{u} (ringSheafB C P n)) :
-    (PresheafOfModules.sheafificationAdjunction.{u} (𝟙 (ringSheafB C P m).obj)).homEquiv
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.homEquiv_sheafificationCompRestrict_eq_pushforward₀_map (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory)
+    (X : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n)) :
+    (PresheafOfModules.sheafificationAdjunction.{u} (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P m).obj)).homEquiv
         ((PresheafOfModules.pushforward₀.{u}
-        (SimplicialSiteSituation.componentFunctor (situation C) m)
-        (totalRingSheafB C P).obj).obj ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X)))
-        (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-          (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X))
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).obj ((PresheafOfModules.pullback.{u}
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X)))
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X))
         ((Stacks.SheafOfModules.sheafificationCompRestrictIso
-              (SimplicialSiteSituation.componentFunctor (situation C) m)
-              ((situation C).componentTopology m) (situation C).totalTopology
-              (totalRingSheafB C P)).inv.app ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X)) ≫
-          ((situation C).componentModuleRestriction (totalRingSheafB C P) m).map
-            ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-          (situation C) (totalRingSheafB C P) n).inv.app X)) =
+              (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+              ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentTopology m) (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology
+              (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)).inv.app ((PresheafOfModules.pullback.{u}
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X)) ≫
+          ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).map
+            ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X)) =
       (PresheafOfModules.pushforward₀.{u}
-        (SimplicialSiteSituation.componentFunctor (situation C) m)
-        (totalRingSheafB C P).obj).map ((PresheafOfModules.sheafificationAdjunction.{u}
-          (𝟙 (totalRingSheafB C P).obj)).homEquiv
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+        (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).map ((PresheafOfModules.sheafificationAdjunction.{u}
+          (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj)).homEquiv
         ((PresheafOfModules.pullback.{u}
-          (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-            ((forgetB C P n).obj X))
-        (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)
-        ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-          (situation C) (totalRingSheafB C P) n).inv.app X)) := by
+          (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X))
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)
+        ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X)) := by
   refine ((Stacks.SheafOfModules.RestrictRan.adjunction.{u}
-      (SimplicialSiteSituation.componentFunctor (situation C) m)
-      (totalRingSheafB C P).obj).homEquiv _ _).injective ?_
+      (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).homEquiv _ _).injective ?_
   refine (PresheafOfModules.toPresheaf _).map_injective ?_
-  exact ((toPresheaf_map_homEquiv_sheafificationCompRestrict C P n m X).trans
-    (toSheafify_comp_forget_map_unit_eq_toPresheaf_map_comp C P n m X)).trans
-    (congrArg (fun z => (PresheafOfModules.toPresheaf.{u} (totalRingSheafB C P).obj).map z)
-      (homEquiv_pushforward₀_map_eq_comp_unit C P n m X).symm)
+  exact ((Stacks.CategoryTheory.CocontinuousSimplicialSite.toPresheaf_map_homEquiv_sheafificationCompRestrict C P n m X).trans
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.toSheafify_comp_forget_map_unit_eq_toPresheaf_map_comp C P n m X)).trans
+    (congrArg (fun z => (PresheafOfModules.toPresheaf.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).map z)
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.homEquiv_pushforward₀_map_eq_comp_unit C P n m X).symm)
 
 /-- **The unit of `g_{n!} ⊣ g_n^*` on the degree-`n` component, on underlying presheaves of
 modules.** It is the transpose, along the presheaf-level pullback–pushforward adjunction of the
@@ -957,20 +957,20 @@ component *is* Mathlib's pullback of sheaves of modules over the identity struct
 description *is* `SheafOfModules.pullbackIso`; so this is
 `SheafOfModules.pullbackPushforwardAdjunction_unit_app_val` instantiated at the component
 inclusion, with the identity for the structure map. -/
-theorem componentModuleLowerShriekAdjunction_unit_app_val (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) (n : SimplexCategory)
-    (X : _root_.SheafOfModules.{u} (ringSheafB C P n)) :
-    (((situation C).componentModuleLowerShriekAdjunction (totalRingSheafB C P) n).unit.app X).val =
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.componentModuleLowerShriekAdjunction_unit_app_val (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) (n : SimplexCategory)
+    (X : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n)) :
+    (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriekAdjunction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).unit.app X).val =
       (PresheafOfModules.pullbackPushforwardAdjunction.{u}
-          (𝟙 (ringSheafB C P n).obj)).homEquiv X.val
-        (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X).val
+          (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n).obj)).homEquiv X.val
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X).val
         ((PresheafOfModules.sheafificationAdjunction.{u}
-            (𝟙 (totalRingSheafB C P).obj)).homEquiv _ _
-          ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-            (situation C) (totalRingSheafB C P) n).inv.app X)) :=
-  _root_.SheafOfModules.pullbackPushforwardAdjunction_unit_app_val.{u}
-    (F := SimplicialSiteSituation.componentFunctor (situation C) n)
-    (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n)) X
+            (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj)).homEquiv _ _
+          ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+            (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X)) :=
+  Stacks.SheafOfModules.pullbackPushforwardAdjunction_unit_app_val.{u}
+    (F := Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) n)
+    (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n)) X
 
 /-- **The right-hand side of the comparison hypothesis, expressed through `η_X`.** The transpose
 of the canonical leg along the Stacks 03D7 adjunction of the transition morphism of ringed topoi
@@ -982,29 +982,29 @@ read by `…componentModuleLowerShriekAdjunction_unit_app_val`; it is the form i
 right-hand side of the hypothesis of
 `CategoryTheory.CocontinuousSimplicialSite.moduleSumFormulaLegEqB_of_comparison` meets the
 left-hand side, both sides being expressed through the same `η_X`. -/
-theorem homEquiv_moduleSumFormulaLeg_app_val (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) {n m : SimplexCategory} (φ : n ⟶ m)
-    (X : _root_.SheafOfModules.{u} (ringSheafB C P n)) :
-    (((situation C).transitionRingedToposHom P φ).pullbackAdjPushforwardModules.homEquiv X
-          (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-            (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X))
-          (((situation C).moduleSumFormulaLeg P φ).app X)).val =
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.homEquiv_moduleSumFormulaLeg_app_val (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) {n m : SimplexCategory} (φ : n ⟶ m)
+    (X : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n)) :
+    (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).transitionRingedToposHom P φ).pullbackAdjPushforwardModules.homEquiv X
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X))
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).moduleSumFormulaLeg P φ).app X)).val =
       (PresheafOfModules.pullbackPushforwardAdjunction.{u}
-            (𝟙 (ringSheafB C P n).obj)).homEquiv X.val
-          (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X).val
+            (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n).obj)).homEquiv X.val
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X).val
           ((PresheafOfModules.sheafificationAdjunction.{u}
-              (𝟙 (totalRingSheafB C P).obj)).homEquiv _ _
-            ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-              (situation C) (totalRingSheafB C P) n).inv.app X)) ≫
-        (((situation C).restrictTransitionModules P φ).app
-          (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)).val :=
-  (congrArg (fun z : X ⟶ ((situation C).transitionRingedToposHom P φ).pushforwardModules.obj
-        (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-          (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)) => z.val)
-      ((situation C).homEquiv_moduleSumFormulaLeg_app P φ X)).trans
-    (congrArg (fun z => z ≫ (((situation C).restrictTransitionModules P φ).app
-        (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)).val)
-      (componentModuleLowerShriekAdjunction_unit_app_val C P n X))
+              (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj)).homEquiv _ _
+            ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+              (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X)) ≫
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).restrictTransitionModules P φ).app
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)).val :=
+  (congrArg (fun z : X ⟶ ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).transitionRingedToposHom P φ).pushforwardModules.obj
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)) => z.val)
+      ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).homEquiv_moduleSumFormulaLeg_app P φ X)).trans
+    (congrArg (fun z => z ≫ (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).restrictTransitionModules P φ).app
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)).val)
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.componentModuleLowerShriekAdjunction_unit_app_val C P n X))
 
 /-- **Steps 1 and 2 of the route: the transpose of the case-(B) summand inclusion, split into its
 three concrete factors.** On underlying presheaves of modules, the transpose along
@@ -1027,73 +1027,73 @@ equal, but with the second the final factor
 `Stacks.SheafOfModules.RestrictRan.ranPushforwardRestrictScalarsIso` cannot be typed against the
 composite's target: that is a `whnf` timeout at 200000 heartbeats. It is the *spelling* that is
 infeasible, not the statement. -/
-theorem homEquiv_sigma_ι_comp_componentModuleSumFormulaB_hom_app_val
-    (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory) (φ : n ⟶ m)
-    (X : _root_.SheafOfModules.{u} (ringSheafB C P n)) :
-    ((transitionModulePullbackAdjunctionB C P φ).homEquiv X
-          (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-            (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X))
-          ((Limits.Sigma.ι (fun ψ : n ⟶ m => transitionModulePullbackB C P n m ψ) φ ≫
-            (componentModuleSumFormulaB C P n m).hom).app X)).val =
-      (Stacks.SheafOfModules.RestrictRan.adjunction (transitionFunctorB C φ)
-            (ringSheafB C P n).obj).homEquiv X.val
-          ((PresheafOfModules.restrictScalars.{u} (ringTransitionB C P φ)).obj
-            (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-              (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)).val)
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.homEquiv_sigma_ι_comp_componentModuleSumFormulaB_hom_app_val
+    (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory) (φ : n ⟶ m)
+    (X : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n)) :
+    ((Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackAdjunctionB C P φ).homEquiv X
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X))
+          ((Limits.Sigma.ι (fun ψ : n ⟶ m => Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackB C P n m ψ) φ ≫
+            (Stacks.CategoryTheory.CocontinuousSimplicialSite.componentModuleSumFormulaB C P n m).hom).app X)).val =
+      (Stacks.SheafOfModules.RestrictRan.adjunction (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ)
+            (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n).obj).homEquiv X.val
+          ((PresheafOfModules.restrictScalars.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringTransitionB C P φ)).obj
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+              (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)).val)
           ((Stacks.PullbackModel.extendScalarsAdjunction (ringTransition C P.obj φ)).homEquiv
-            ((PresheafOfModules.pushforward₀.{u} (transitionFunctorB C φ)
-              (ringSheafB C P n).obj).obj X.val)
-            (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-              (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)).val
+            ((PresheafOfModules.pushforward₀.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ)
+              (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n).obj).obj X.val)
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+              (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)).val
             ((Limits.Sigma.ι (fun ψ : n ⟶ m => transitionPullbackPresheafModules C P.obj ψ) φ ≫
-                  (presheafSumFormulaB C P n m).inv).app ((forgetB C P n).obj X) ≫
+                  (Stacks.CategoryTheory.CocontinuousSimplicialSite.presheafSumFormulaB C P n m).inv).app ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X) ≫
               (PresheafOfModules.sheafificationAdjunction.{u}
-                  (𝟙 (ringSheafB C P m).obj)).homEquiv
+                  (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P m).obj)).homEquiv
                 ((PresheafOfModules.pushforward₀.{u}
-                  (SimplicialSiteSituation.componentFunctor (situation C) m)
-                  (totalRingSheafB C P).obj).obj ((PresheafOfModules.pullback.{u}
-                    (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-                      ((forgetB C P n).obj X)))
-                (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-                  (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X))
+                  (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+                  (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).obj ((PresheafOfModules.pullback.{u}
+                    (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+                      ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X)))
+                (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+                  (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X))
                 ((Stacks.SheafOfModules.sheafificationCompRestrictIso
-                      (SimplicialSiteSituation.componentFunctor (situation C) m)
-                      ((situation C).componentTopology m) (situation C).totalTopology
-                      (totalRingSheafB C P)).inv.app ((PresheafOfModules.pullback.{u}
-                    (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-                      ((forgetB C P n).obj X)) ≫
-                  ((situation C).componentModuleRestriction (totalRingSheafB C P) m).map
-                    ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-                      (situation C) (totalRingSheafB C P) n).inv.app X)))) ≫
+                      (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+                      ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentTopology m) (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology
+                      (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P)).inv.app ((PresheafOfModules.pullback.{u}
+                    (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+                      ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X)) ≫
+                  ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).map
+                    ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+                      (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X)))) ≫
         (Stacks.SheafOfModules.RestrictRan.ranPushforwardRestrictScalarsIso
-          (transitionFunctorB C φ) (ringTransitionB C P φ)).hom.app
-          (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-            (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)).val := by
-  refine Eq.trans (homEquiv_transitionModulePullbackAdjunctionB_val C P φ X
-    (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-      (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X))
-    ((Limits.Sigma.ι (fun ψ : n ⟶ m => transitionModulePullbackB C P n m ψ) φ ≫
-      (componentModuleSumFormulaB C P n m).hom).app X)) ?_
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ) (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringTransitionB C P φ)).hom.app
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)).val := by
+  refine Eq.trans (Stacks.CategoryTheory.CocontinuousSimplicialSite.homEquiv_transitionModulePullbackAdjunctionB_val C P φ X
+    (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+      (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X))
+    ((Limits.Sigma.ι (fun ψ : n ⟶ m => Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackB C P n m ψ) φ ≫
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.componentModuleSumFormulaB C P n m).hom).app X)) ?_
   refine congrArg (fun z => z ≫
     (Stacks.SheafOfModules.RestrictRan.ranPushforwardRestrictScalarsIso
-      (transitionFunctorB C φ) (ringTransitionB C P φ)).hom.app
-      (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-        (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)).val) ?_
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ) (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringTransitionB C P φ)).hom.app
+      (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)).val) ?_
   refine Eq.trans (congrArg
-    (((Stacks.SheafOfModules.RestrictRan.adjunction (transitionFunctorB C φ)
-          (ringSheafB C P n).obj).comp
+    (((Stacks.SheafOfModules.RestrictRan.adjunction (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ)
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n).obj).comp
         ((Stacks.PullbackModel.extendScalarsAdjunction (ringTransition C P.obj φ)).comp
           (PresheafOfModules.sheafificationAdjunction.{u}
-            (𝟙 (ringSheafB C P m).obj)))).homEquiv X.val
-      (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-        (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)))
-    (sigma_ι_comp_componentModuleSumFormulaB_hom_app C P n m φ X)) ?_
+            (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P m).obj)))).homEquiv X.val
+      (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)))
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.sigma_ι_comp_componentModuleSumFormulaB_hom_app C P n m φ X)) ?_
   exact Stacks.CategoryTheory.homEquiv_comp_comp_map_comp
-    (Stacks.SheafOfModules.RestrictRan.adjunction (transitionFunctorB C φ)
-      (ringSheafB C P n).obj)
+    (Stacks.SheafOfModules.RestrictRan.adjunction (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ)
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n).obj)
     (Stacks.PullbackModel.extendScalarsAdjunction (ringTransition C P.obj φ))
-    (PresheafOfModules.sheafificationAdjunction.{u} (𝟙 (ringSheafB C P m).obj)) X.val _ _
+    (PresheafOfModules.sheafificationAdjunction.{u} (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P m).obj)) X.val _ _
 
 /-- **Steps 1 to 3 of the route, chained: the transpose of the case-(B) summand inclusion,
 expressed through `η_X`.** The sheafification transpose of the two abstract comparisons in
@@ -1107,63 +1107,63 @@ This is the left-hand side of the hypothesis of
 `CategoryTheory.CocontinuousSimplicialSite.moduleSumFormulaLegEqB_of_comparison`, read on
 underlying presheaves of modules and before the comparison
 `…transitionRingedToposPushforwardModulesIsoB` of the two direct images is applied. -/
-theorem homEquiv_sigma_ι_comp_componentModuleSumFormulaB_hom_app_val_eq_pushforward₀_map
-    (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory) (φ : n ⟶ m)
-    (X : _root_.SheafOfModules.{u} (ringSheafB C P n)) :
-    ((transitionModulePullbackAdjunctionB C P φ).homEquiv X
-          (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-            (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X))
-          ((Limits.Sigma.ι (fun ψ : n ⟶ m => transitionModulePullbackB C P n m ψ) φ ≫
-            (componentModuleSumFormulaB C P n m).hom).app X)).val =
-      (Stacks.SheafOfModules.RestrictRan.adjunction (transitionFunctorB C φ)
-            (ringSheafB C P n).obj).homEquiv X.val
-          ((PresheafOfModules.restrictScalars.{u} (ringTransitionB C P φ)).obj
-            (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-              (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)).val)
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.homEquiv_sigma_ι_comp_componentModuleSumFormulaB_hom_app_val_eq_pushforward₀_map
+    (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) (n m : SimplexCategory) (φ : n ⟶ m)
+    (X : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n)) :
+    ((Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackAdjunctionB C P φ).homEquiv X
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X))
+          ((Limits.Sigma.ι (fun ψ : n ⟶ m => Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackB C P n m ψ) φ ≫
+            (Stacks.CategoryTheory.CocontinuousSimplicialSite.componentModuleSumFormulaB C P n m).hom).app X)).val =
+      (Stacks.SheafOfModules.RestrictRan.adjunction (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ)
+            (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n).obj).homEquiv X.val
+          ((PresheafOfModules.restrictScalars.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringTransitionB C P φ)).obj
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+              (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)).val)
           ((Stacks.PullbackModel.extendScalarsAdjunction (ringTransition C P.obj φ)).homEquiv
-            ((PresheafOfModules.pushforward₀.{u} (transitionFunctorB C φ)
-              (ringSheafB C P n).obj).obj X.val)
-            (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-              (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)).val
+            ((PresheafOfModules.pushforward₀.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ)
+              (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n).obj).obj X.val)
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+              (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)).val
             ((Limits.Sigma.ι (fun ψ : n ⟶ m => transitionPullbackPresheafModules C P.obj ψ) φ ≫
-                  (presheafSumFormulaB C P n m).inv).app ((forgetB C P n).obj X) ≫
+                  (Stacks.CategoryTheory.CocontinuousSimplicialSite.presheafSumFormulaB C P n m).inv).app ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X) ≫
               (PresheafOfModules.pushforward₀.{u}
-                  (SimplicialSiteSituation.componentFunctor (situation C) m)
-                  (totalRingSheafB C P).obj).map
+                  (Stacks.CategoryTheory.SimplicialSiteSituation.componentFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) m)
+                  (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj).map
                 ((PresheafOfModules.sheafificationAdjunction.{u}
-                    (𝟙 (totalRingSheafB C P).obj)).homEquiv
+                    (𝟙 (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P).obj)).homEquiv
                   ((PresheafOfModules.pullback.{u}
-                    (𝟙 ((situation C).componentRingSheaf (totalRingSheafB C P) n).obj)).obj
-                      ((forgetB C P n).obj X))
-                  (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)
-                  ((SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
-                    (situation C) (totalRingSheafB C P) n).inv.app X)))) ≫
+                    (𝟙 ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentRingSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj)).obj
+                      ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X))
+                  (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)
+                  ((Stacks.CategoryTheory.SimplicialSiteSituation.componentModuleLowerShriekIsoSheafification
+                    (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C) (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).inv.app X)))) ≫
         (Stacks.SheafOfModules.RestrictRan.ranPushforwardRestrictScalarsIso
-          (transitionFunctorB C φ) (ringTransitionB C P φ)).hom.app
-          (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-            (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)).val :=
-  (homEquiv_sigma_ι_comp_componentModuleSumFormulaB_hom_app_val C P n m φ X).trans
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ) (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringTransitionB C P φ)).hom.app
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)).val :=
+  (Stacks.CategoryTheory.CocontinuousSimplicialSite.homEquiv_sigma_ι_comp_componentModuleSumFormulaB_hom_app_val C P n m φ X).trans
     (congrArg (fun z => z ≫
         (Stacks.SheafOfModules.RestrictRan.ranPushforwardRestrictScalarsIso
-          (transitionFunctorB C φ) (ringTransitionB C P φ)).hom.app
-          (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-            (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)).val)
-      (congrArg ((Stacks.SheafOfModules.RestrictRan.adjunction (transitionFunctorB C φ)
-            (ringSheafB C P n).obj).homEquiv X.val
-          ((PresheafOfModules.restrictScalars.{u} (ringTransitionB C P φ)).obj
-            (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-              (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)).val))
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ) (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringTransitionB C P φ)).hom.app
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)).val)
+      (congrArg ((Stacks.SheafOfModules.RestrictRan.adjunction (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ)
+            (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n).obj).homEquiv X.val
+          ((PresheafOfModules.restrictScalars.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringTransitionB C P φ)).obj
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+              (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)).val))
         (congrArg ((Stacks.PullbackModel.extendScalarsAdjunction
               (ringTransition C P.obj φ)).homEquiv
-            ((PresheafOfModules.pushforward₀.{u} (transitionFunctorB C φ)
-              (ringSheafB C P n).obj).obj X.val)
-            (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-              (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)).val)
+            ((PresheafOfModules.pushforward₀.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ)
+              (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n).obj).obj X.val)
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+              (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)).val)
           (congrArg (fun z =>
               (Limits.Sigma.ι (fun ψ : n ⟶ m => transitionPullbackPresheafModules C P.obj ψ) φ ≫
-                  (presheafSumFormulaB C P n m).inv).app ((forgetB C P n).obj X) ≫ z)
-            (homEquiv_sheafificationCompRestrict_eq_pushforward₀_map C P n m X)))))
+                  (Stacks.CategoryTheory.CocontinuousSimplicialSite.presheafSumFormulaB C P n m).inv).app ((Stacks.CategoryTheory.CocontinuousSimplicialSite.forgetB C P n).obj X) ≫ z)
+            (Stacks.CategoryTheory.CocontinuousSimplicialSite.homEquiv_sheafificationCompRestrict_eq_pushforward₀_map C P n m X)))))
 
 /-- **The leg equation of Stacks 0D72 (6) in case (B)**: the `φ`th summand inclusion of the
 direct-sum formula `CategoryTheory.CocontinuousSimplicialSite.moduleSumFormulaB` that Stacks 0D74
@@ -1175,12 +1175,12 @@ This is the statement Stacks 0D9E (2) waits on in case (B), and the counterpart 
 style of `CategoryTheory.SimplicialSiteSituation.DerivedModuleSumFormulaSummand`, because it is
 not yet proved; the implementation notes above record what is left of it and what the obstruction
 to assembling the remaining pieces is. -/
-def ModuleSumFormulaLegEqB (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) {n m : SimplexCategory} (φ : n ⟶ m) :
+def _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.ModuleSumFormulaLegEqB (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) {n m : SimplexCategory} (φ : n ⟶ m) :
     Prop :=
-  Limits.Sigma.ι (fun ψ : n ⟶ m => (situation C).transitionPullbackModules' P ψ) φ ≫
-      (moduleSumFormulaB C P n m).inv =
-    (situation C).moduleSumFormulaLeg P φ
+  Limits.Sigma.ι (fun ψ : n ⟶ m => (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).transitionPullbackModules' P ψ) φ ≫
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.moduleSumFormulaB C P n m).inv =
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).moduleSumFormulaLeg P φ
 
 /-- **Stacks 0D72 (6) in case (B): the leg equation
 `CategoryTheory.CocontinuousSimplicialSite.ModuleSumFormulaLegEqB` holds as soon as the comparison
@@ -1226,28 +1226,28 @@ the hypothesis cannot be elaborated at all: projecting `CategoryTheory.Adjunctio
 `CategoryTheory.Adjunction.restrictFullyFaithful` of a threefold composite, already forces that
 adjunction to a structure, and asking for the step as well exhausts the budget there. With the
 matching spelling the whole declaration costs under three seconds. -/
-theorem moduleSumFormulaLegEqB_of_comparison (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) {n m : SimplexCategory} (φ : n ⟶ m)
-    (hR : ∀ X : _root_.SheafOfModules.{u} (ringSheafB C P n),
-      (transitionModulePullbackAdjunctionB C P φ).homEquiv X
-            (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-              (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X))
-            ((Limits.Sigma.ι (fun ψ : n ⟶ m => transitionModulePullbackB C P n m ψ) φ ≫
-              (componentModuleSumFormulaB C P n m).hom).app X) ≫
-          (transitionRingedToposPushforwardModulesIsoB C P φ).hom.app
-            (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-              (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)) =
-        ((situation C).transitionRingedToposHom P φ).pullbackAdjPushforwardModules.homEquiv X
-          (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-            (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X))
-          (((situation C).moduleSumFormulaLeg P φ).app X)) :
-    ModuleSumFormulaLegEqB C P φ := by
-  refine Eq.trans (sigma_ι_comp_moduleSumFormulaB_inv_eq C P φ) ?_
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.moduleSumFormulaLegEqB_of_comparison (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) {n m : SimplexCategory} (φ : n ⟶ m)
+    (hR : ∀ X : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n),
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackAdjunctionB C P φ).homEquiv X
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+              (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X))
+            ((Limits.Sigma.ι (fun ψ : n ⟶ m => Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackB C P n m ψ) φ ≫
+              (Stacks.CategoryTheory.CocontinuousSimplicialSite.componentModuleSumFormulaB C P n m).hom).app X) ≫
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionRingedToposPushforwardModulesIsoB C P φ).hom.app
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+              (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)) =
+        ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).transitionRingedToposHom P φ).pullbackAdjPushforwardModules.homEquiv X
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X))
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).moduleSumFormulaLeg P φ).app X)) :
+    Stacks.CategoryTheory.CocontinuousSimplicialSite.ModuleSumFormulaLegEqB C P φ := by
+  refine Eq.trans (Stacks.CategoryTheory.CocontinuousSimplicialSite.sigma_ι_comp_moduleSumFormulaB_inv_eq C P φ) ?_
   refine NatTrans.ext (funext fun X => ?_)
-  refine (((situation C).transitionRingedToposHom P φ).pullbackAdjPushforwardModules.homEquiv X
-    (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-      (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X))).injective ?_
-  exact (homEquiv_transitionPullbackModulesIsoB_hom_app_comp C P φ X _ _).trans (hR X)
+  refine (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).transitionRingedToposHom P φ).pullbackAdjPushforwardModules.homEquiv X
+    (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+      (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X))).injective ?_
+  exact (Stacks.CategoryTheory.CocontinuousSimplicialSite.homEquiv_transitionPullbackModulesIsoB_hom_app_comp C P φ X _ _).trans (hR X)
 
 /-- **Stacks 0D72 (6) in case (B): the leg equation follows from the elementwise, leg-by-leg
 equation of sections.** It suffices to compare the two sides of the comparison hypothesis of
@@ -1267,49 +1267,49 @@ leg is the unit of `g_{n!} ⊣ g_n^*` on a section followed by
 `CategoryTheory.SimplicialSiteSituation.moduleSheafFunctor_map_restrictTransitionModules_app` and
 `…ranπ_restrictTransition`; the left-hand leg, which is where the germ computation sits, is
 not. -/
-theorem moduleSumFormulaLegEqB_of_ranπ (C : CocontinuousSimplicialSite.{u})
-    (P : Sheaf (situation C).totalTopology CommRingCat.{u}) {n m : SimplexCategory} (φ : n ⟶ m)
-    (hleg : ∀ (X : _root_.SheafOfModules.{u} (ringSheafB C P n))
-      (V : ((situation C).component n)ᵒᵖ)
-      (j : StructuredArrow V (transitionFunctorB C φ).op)
-      (y : (Sheaf.moduleSheaf (ringSheafB C P n) X).obj.obj V),
-      Stacks.SheafOfModules.ranπ (transitionFunctorB C φ).op
-          (Sheaf.moduleSheaf (ringSheafB C P m)
-            (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-              (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.moduleSumFormulaLegEqB_of_ranπ (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
+    (P : Sheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).totalTopology CommRingCat.{u}) {n m : SimplexCategory} (φ : n ⟶ m)
+    (hleg : ∀ (X : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n))
+      (V : ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).component n)ᵒᵖ)
+      (j : StructuredArrow V (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ).op)
+      (y : (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n) X).obj.obj V),
+      Stacks.SheafOfModules.ranπ (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ).op
+          (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P m)
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+              (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj
                 X))).obj V j
-          (((Sheaf.moduleSheafFunctor (ringSheafB C P n)).map
-            ((transitionModulePullbackAdjunctionB C P φ).homEquiv X
-                  (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-                    (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X))
-                  ((Limits.Sigma.ι (fun ψ : n ⟶ m => transitionModulePullbackB C P n m ψ) φ ≫
-                    (componentModuleSumFormulaB C P n m).hom).app X) ≫
-                (transitionRingedToposPushforwardModulesIsoB C P φ).hom.app
-                  (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-                    (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj
+          (((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n)).map
+            ((Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackAdjunctionB C P φ).homEquiv X
+                  (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+                    (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X))
+                  ((Limits.Sigma.ι (fun ψ : n ⟶ m => Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionModulePullbackB C P n m ψ) φ ≫
+                    (Stacks.CategoryTheory.CocontinuousSimplicialSite.componentModuleSumFormulaB C P n m).hom).app X) ≫
+                (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionRingedToposPushforwardModulesIsoB C P φ).hom.app
+                  (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+                    (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj
                       X)))).hom.app V y) =
-        Stacks.SheafOfModules.ranπ (transitionFunctorB C φ).op
-          (Sheaf.moduleSheaf (ringSheafB C P m)
-            (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-              (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj
+        Stacks.SheafOfModules.ranπ (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ).op
+          (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P m)
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+              (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj
                 X))).obj V j
-          (((Sheaf.moduleSheafFunctor (ringSheafB C P n)).map
-            (((situation C).transitionRingedToposHom P φ).pullbackAdjPushforwardModules.homEquiv X
-              (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-                (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X))
-              (((situation C).moduleSumFormulaLeg P φ).app X))).hom.app V y)) :
-    ModuleSumFormulaLegEqB C P φ :=
-  moduleSumFormulaLegEqB_of_comparison C P φ fun X =>
+          (((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n)).map
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).transitionRingedToposHom P φ).pullbackAdjPushforwardModules.homEquiv X
+              (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+                (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X))
+              (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).moduleSumFormulaLeg P φ).app X))).hom.app V y)) :
+    Stacks.CategoryTheory.CocontinuousSimplicialSite.ModuleSumFormulaLegEqB C P φ :=
+  Stacks.CategoryTheory.CocontinuousSimplicialSite.moduleSumFormulaLegEqB_of_comparison C P φ fun X =>
     Stacks.Sheaves.RingedToposModules.hom_ext_moduleSheafFunctor
-      (R := ringSheafB C P n) (M := X)
-      (N := ((situation C).transitionRingedToposHom P φ).pushforwardModules.obj
-        (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-          (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X)))
-      (Sheaf.hom_ext_sections fun V y =>
-        Stacks.SheafOfModules.ranπ_ext (transitionFunctorB C φ).op
-          (Sheaf.moduleSheaf (ringSheafB C P m)
-            (((situation C).componentModuleRestriction (totalRingSheafB C P) m).obj
-              (((situation C).componentModuleLowerShriek (totalRingSheafB C P) n).obj X))).obj
+      (R := Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P n) (M := X)
+      (N := ((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).transitionRingedToposHom P φ).pushforwardModules.obj
+        (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+          (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X)))
+      (Stacks.CategoryTheory.Sheaf.hom_ext_sections fun V y =>
+        Stacks.SheafOfModules.ranπ_ext (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionFunctorB C φ).op
+          (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.CategoryTheory.CocontinuousSimplicialSite.ringSheafB C P m)
+            (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleRestriction (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) m).obj
+              (((Stacks.CategoryTheory.CocontinuousSimplicialSite.situation C).componentModuleLowerShriek (Stacks.CategoryTheory.CocontinuousSimplicialSite.totalRingSheafB C P) n).obj X))).obj
           (fun jj => hleg X V jj y))
 
 end CategoryTheory.CocontinuousSimplicialSite

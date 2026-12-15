@@ -49,15 +49,17 @@ available.
 * [Stacks Project, Tag 0CMG](https://stacks.math.columbia.edu/tag/0CMG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A representable 1-morphism of algebraic stacks locally of finite presentation is limit
 preserving on objects.** Local finite presentation in the sense of Stacks 06Q2 is the relative
@@ -141,3 +143,4 @@ theorem relativeDescentEq_of_isLocallyOfFiniteType
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

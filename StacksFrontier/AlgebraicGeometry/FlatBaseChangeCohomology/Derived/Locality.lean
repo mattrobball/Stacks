@@ -41,7 +41,7 @@ hence we may assume `S` and `S'` are affine".
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-  RingedSpaceModuleAdjunction
+  _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -190,9 +190,9 @@ def pullbackSingleIso {X Y : Scheme.{u}} (j : Y ⟶ X) [Flat j]
         ((DerivedCategory.Plus.singleFunctor _ 0).obj F) ≅
       (DerivedCategory.Plus.singleFunctor _ 0).obj ((modulePullback j.toLRSHom.toShHom).obj F) :=
   (modulePullback j.toLRSHom.toShHom).rightDerivedFunctorPlus.mapIso
-      ((Functor.singleFunctorPlusIsoCompQh 0).app F) ≪≫
+      ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app F) ≪≫
     (pullbackQhIso j _).symm ≪≫
-    pullbackResolutionIso j F _ ((Functor.singleFunctorPlusIsoCompQh 0).app F).symm
+    pullbackResolutionIso j F _ ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app F).symm
 
 variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'} {g : S' ⟶ S} {g' : X' ⟶ X}
   (H : IsPullback g' f' f g) [Flat g] [Flat g']

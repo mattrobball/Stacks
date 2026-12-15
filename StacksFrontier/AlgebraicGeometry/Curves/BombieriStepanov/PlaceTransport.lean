@@ -113,7 +113,7 @@ end Valuation
 
 section Curve
 
-variable {F : Type u} [Field F] {X : Scheme.{u}} (p : X ⟶ Spec (.of F)) [IsIntegral X]
+variable {F : Type u} [Field F] {X : Scheme.{u}} (p : X ⟶ Spec (.of F)) [AlgebraicGeometry.IsIntegral X]
   [IsLocallyNoetherian X]
   (hdvr : ∀ x : X, coheight x = 1 → IsDiscreteValuationRing (X.presheaf.stalk x))
 
@@ -166,10 +166,10 @@ theorem eq_of_forall_curveVal_eq [IsSeparated p] {P P' : CurvePlace X}
 include hdvr in
 /-- **An automorphism of the function field moves the places.** For an automorphism `τ` of
 `R(X)` fixing `F` and a place `P` there is a place `P'` with `ord_{P'}(τ f) = ord_P(f)`. -/
-theorem exists_curveVal_ringEquiv [UniversallyClosed p] [IsCurve F p]
+theorem exists_curveVal_ringEquiv [UniversallyClosed p] [AlgebraicGeometry.IsCurve F p]
     (τ : X.functionField ≃+* X.functionField)
-    (hτ : ∀ c : F, τ ((fieldToStalk p (genericPoint X)).hom c) =
-      (fieldToStalk p (genericPoint X)).hom c) (P : CurvePlace X) :
+    (hτ : ∀ c : F, τ ((AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c) =
+      (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c) (P : CurvePlace X) :
     ∃ P' : CurvePlace X, ∀ f, curveVal hdvr P' (τ f) = curveVal hdvr P f := by
   have := hdvr P.val P.property
   set V := (stalkValuationSubring P.val).comap (τ.symm : X.functionField →+* X.functionField)
@@ -177,10 +177,10 @@ theorem exists_curveVal_ringEquiv [UniversallyClosed p] [IsCurve F p]
     intro g
     rw [ValuationSubring.mem_comap, zero_le_curveVal_iff hdvr P]
     rfl
-  have hk : ∀ c : F, (fieldToStalk p (genericPoint X)).hom c ∈ V := by
+  have hk : ∀ c : F, (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c ∈ V := by
     intro c
     rw [hV, zero_le_curveVal_iff hdvr P, τ.symm_apply_eq.2 (hτ c).symm]
-    exact ⟨(fieldToStalk p P.val).hom c, (algebraMap_functionFieldAlgebra p P.val c).symm⟩
+    exact ⟨(AlgebraicGeometry.fieldToStalk p P.val).hom c, (algebraMap_functionFieldAlgebra p P.val c).symm⟩
   have hVtop : V ≠ ⊤ := by
     obtain ⟨π, hπ⟩ := exists_curveVal_eq_one hdvr P
     intro htop
@@ -202,15 +202,15 @@ theorem exists_curveVal_ringEquiv [UniversallyClosed p] [IsCurve F p]
 include hdvr in
 /-- **An automorphism of the function field moves Riemann–Roch spaces.** For an automorphism
 `τ` of `R(X)` fixing `F` and a place `P₀`, the place `P₁ = τ(P₀)` has `τ(L(n P₀)) ⊆ L(n P₁)`. -/
-theorem exists_mapsTo_poleSpace [IsProper p] [IsCurve F p]
+theorem exists_mapsTo_poleSpace [IsProper p] [AlgebraicGeometry.IsCurve F p]
     (τ : X.functionField ≃+* X.functionField)
-    (hτ : ∀ c : F, τ ((fieldToStalk p (genericPoint X)).hom c) =
-      (fieldToStalk p (genericPoint X)).hom c) (P₀ : CurvePlace X) :
+    (hτ : ∀ c : F, τ ((AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c) =
+      (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c) (P₀ : CurvePlace X) :
     ∃ P₁ : CurvePlace X, (∀ f, curveVal hdvr P₁ (τ f) = curveVal hdvr P₀ f) ∧
       ∀ n, ∀ y ∈ poleSpace (curveVal hdvr) P₀ n, τ y ∈ poleSpace (curveVal hdvr) P₁ n := by
   obtain ⟨P₁, hP₁⟩ := exists_curveVal_ringEquiv p hdvr τ hτ P₀
-  have hτ' : ∀ c : F, τ.symm ((fieldToStalk p (genericPoint X)).hom c) =
-      (fieldToStalk p (genericPoint X)).hom c := fun c => τ.symm_apply_eq.2 (hτ c).symm
+  have hτ' : ∀ c : F, τ.symm ((AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c) =
+      (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c := fun c => τ.symm_apply_eq.2 (hτ c).symm
   refine ⟨P₁, hP₁, fun n y hy => ⟨?_, fun P hP => ?_⟩⟩
   · rw [hP₁]
     exact hy.1
@@ -229,11 +229,11 @@ include hdvr in
 constant modulo the maximal ideal. -/
 theorem surjective_residue_iff (P : CurvePlace X) :
     Function.Surjective (fun c : F =>
-      IsLocalRing.residue (X.presheaf.stalk P.val) ((fieldToStalk p P.val).hom c)) ↔
+      IsLocalRing.residue (X.presheaf.stalk P.val) ((AlgebraicGeometry.fieldToStalk p P.val).hom c)) ↔
       ∀ y, 0 ≤ curveVal hdvr P y → ∃ c : F,
-        ((1 : ℤ) : WithTop ℤ) ≤ curveVal hdvr P (y - (fieldToStalk p (genericPoint X)).hom c) := by
-  have hc' : ∀ c : F, (fieldToStalk p (genericPoint X)).hom c =
-      algebraMap _ X.functionField ((fieldToStalk p P.val).hom c) :=
+        ((1 : ℤ) : WithTop ℤ) ≤ curveVal hdvr P (y - (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c) := by
+  have hc' : ∀ c : F, (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c =
+      algebraMap _ X.functionField ((AlgebraicGeometry.fieldToStalk p P.val).hom c) :=
     algebraMap_functionFieldAlgebra p P.val
   constructor
   · intro hs y hy
@@ -253,11 +253,11 @@ theorem surjective_residue_iff (P : CurvePlace X) :
       ← IsLocalRing.residue_eq_zero_iff, map_sub] at hc
     exact (sub_eq_zero.1 hc).symm
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] in
 /-- A place whose residue map from `F` is onto has degree one. -/
 theorem curveDeg_eq_one_of_surjective (P : CurvePlace X)
     (hs : Function.Surjective (fun c : F =>
-      IsLocalRing.residue (X.presheaf.stalk P.val) ((fieldToStalk p P.val).hom c))) :
+      IsLocalRing.residue (X.presheaf.stalk P.val) ((AlgebraicGeometry.fieldToStalk p P.val).hom c))) :
     curveDeg F p P = 1 := by
   let : Algebra F (X.presheaf.stalk P.val) :=
     ((X.presheaf.germ ⊤ P.val (by simp)).hom.comp
@@ -272,13 +272,13 @@ theorem curveDeg_eq_one_of_surjective (P : CurvePlace X)
 include hdvr in
 /-- A rational place moves to a rational place. -/
 theorem surjective_residue_of_curveVal_ringEquiv (τ : X.functionField ≃+* X.functionField)
-    (hτ : ∀ c : F, τ ((fieldToStalk p (genericPoint X)).hom c) =
-      (fieldToStalk p (genericPoint X)).hom c) {P₀ P₁ : CurvePlace X}
+    (hτ : ∀ c : F, τ ((AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c) =
+      (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c) {P₀ P₁ : CurvePlace X}
     (hP₁ : ∀ f, curveVal hdvr P₁ (τ f) = curveVal hdvr P₀ f)
     (hs : Function.Surjective (fun c : F =>
-      IsLocalRing.residue (X.presheaf.stalk P₀.val) ((fieldToStalk p P₀.val).hom c))) :
+      IsLocalRing.residue (X.presheaf.stalk P₀.val) ((AlgebraicGeometry.fieldToStalk p P₀.val).hom c))) :
     Function.Surjective (fun c : F =>
-      IsLocalRing.residue (X.presheaf.stalk P₁.val) ((fieldToStalk p P₁.val).hom c)) := by
+      IsLocalRing.residue (X.presheaf.stalk P₁.val) ((AlgebraicGeometry.fieldToStalk p P₁.val).hom c)) := by
   rw [surjective_residue_iff p hdvr] at hs ⊢
   intro y hy
   obtain ⟨c, hc⟩ := hs (τ.symm y) (by rw [← hP₁, RingEquiv.apply_symm_apply]; exact hy)

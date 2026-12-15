@@ -42,9 +42,10 @@ import all StacksFrontier.Deformation.Artin.Versality.FormalObjectApproximation.
 * [Stacks Project, Tag 07XY](https://stacks.math.columbia.edu/tag/07XY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
@@ -328,7 +329,7 @@ private theorem colimit_obj_represented {I : Type uI} [Category.{w} I] [IsFilter
 is limit preserving on objects for its structure morphism. -/
 private theorem isLimitPreservingOnObjects_of_object_descends
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (X : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (hdesc : letI : X.val.p.IsFibered := X.property.isFibered
       ∀ (I : Type uI) [Category.{vCat} I] [IsCofiltered I]
@@ -339,7 +340,7 @@ private theorem isLimitPreservingOnObjects_of_object_descends
         ∃ (i' : I) (_ : i' ⟶ i)
           (x' : X.val.p.Fiber
             ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj (D.obj i'))),
-          Nonempty (Functor.pullbackFiber X.val.p x'
+          Nonempty (CategoryTheory.Functor.pullbackFiber X.val.p x'
             ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map (c.π.app i')) ≅ x)) :
     AlgebraicGeometry.BigFppfOver.IsLimitPreservingOnObjects.{u, uI, vCat, u, u + 1} B S hS X
       (Approximation.baseFiberedCategory B S hS)
@@ -350,7 +351,7 @@ private theorem isLimitPreservingOnObjects_of_object_descends
   let : p.IsFibered := X.property.isFibered
   intro I instCat instCof D c hc i y x gamma hgamma
   obtain ⟨i', j, x', ⟨eβ⟩⟩ := hdesc I D c hc i x
-  let xU := Functor.pullbackFiber p x' (inc.map (c.π.app i'))
+  let xU := CategoryTheory.Functor.pullbackFiber p x' (inc.map (c.π.app i'))
   let δ : xU.val ⟶ x'.val := Functor.IsPreFibered.pullbackMap x'.property
     (inc.map (c.π.app i'))
   let β : xU.val ⟶ x.val := Functor.Fiber.fiberInclusion.map eβ.hom
@@ -365,7 +366,7 @@ private theorem isLimitPreservingOnObjects_of_object_descends
   have hgamma' : (𝟭 C).IsStronglyCartesian (inc.map (D.map j)) γ' := by
     let : (𝟭 C).IsHomLift (inc.map (D.map j)) γ' :=
       IsHomLift.of_fac' (𝟭 C) (inc.map (D.map j)) γ' x'.property y.property rfl
-    exact Functor.isFiberedInGroupoids_id.isStronglyCartesian_homLift
+    exact CategoryTheory.Functor.isFiberedInGroupoids_id.isStronglyCartesian_homLift
       (inc.map (D.map j)) γ'
   refine ⟨i', j, x', xU, δ, β, γ', hdelta, hbeta, hbetaIso, hgamma', ?_⟩
   change p.map δ ≫ γ' = p.map β ≫ gamma
@@ -405,7 +406,7 @@ private theorem isLimitPreservingOnObjects_of_object_descends
 morphism. -/
 private theorem isLimitPreservingOnObjects_of_isLimitPreserving
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (X : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (hLP : Deformation.Artin.IsLimitPreserving.{u, uI, vCat, u + 1, u} B S hS X) :
     AlgebraicGeometry.BigFppfOver.IsLimitPreservingOnObjects.{u, uI, vCat, u, u + 1} B S hS X
@@ -437,11 +438,11 @@ private theorem isLimitPreservingOnObjects_of_isLimitPreserving
     simpa only [Cat.Hom.comp_toFunctor, Functor.comp_obj, a'] using h
   have ha' : (colimit.ι F k).toFunctor.obj a' = z := haStage.trans ha₀
   let stageIso := Deformation.Artin.colimitComparisonStageIso p D' c' i'
-  let aSplit : p.SplitFiber (D'.obj i') :=
+  let aSplit : (CategoryTheory.Functor.SplitFiber p (D'.obj i')) :=
     AsSmall.down.{u, u + 1, max uI vCat}.obj a'
   let x' : p.Fiber (inc.obj (D.obj i')) := aSplit.toFiber
   let xU : p.Fiber (inc.obj c.pt) :=
-    ((Functor.chosenPullbacks p).pullbackFunctor (inc.map (c.π.app i'))).obj x'
+    ((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor (inc.map (c.π.app i'))).obj x'
   let eStage : cmp.obj ((colimit.ι F k).toFunctor.obj a') ≅ x :=
     eqToIso (congrArg cmp.obj ha') ≪≫ e
   let ePull : cmp.obj ((colimit.ι F k).toFunctor.obj a') ≅ xU :=
@@ -815,7 +816,7 @@ which states it whole. -/
 public theorem exists_versal_finiteTypePoint
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (k : Type u) [Field k]
     (i₀ : Spec (.of k) ⟶ S) (x₀ : 𝒳.val.obj)
@@ -1176,3 +1177,4 @@ public theorem exists_versal_finiteTypePoint
 end Deformation.Artin
 
 end
+end Stacks

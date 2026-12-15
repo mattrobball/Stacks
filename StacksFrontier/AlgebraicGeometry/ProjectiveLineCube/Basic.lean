@@ -66,18 +66,20 @@ embedding: every point lies in the nonvanishing locus of one of the eight monomi
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (S X : Scheme.{u})
+variable (S X : AlgebraicGeometry.Scheme.{u})
 
 /-- The product `S × X × X × X` of schemes over `Spec ℤ`. -/
-abbrev cubeProduct : Scheme.{u} :=
-  pullback (terminal.from S) (terminal.from
-    (pullback (terminal.from X) (terminal.from (pullback (terminal.from X) (terminal.from X)))))
+abbrev cubeProduct : AlgebraicGeometry.Scheme.{u} :=
+  Limits.pullback (terminal.from S) (terminal.from
+    (Limits.pullback (terminal.from X) (terminal.from (Limits.pullback (terminal.from X) (terminal.from X)))))
 
 namespace cubeProduct
 
@@ -92,19 +94,19 @@ def proj : Fin 3 → (cubeProduct S X ⟶ X) :=
 variable {S X}
 
 /-- The morphism to `S × X × X × X` with given components. -/
-def lift {T : Scheme.{u}} (f : T ⟶ S) (g : Fin 3 → (T ⟶ X)) : T ⟶ cubeProduct S X :=
+def lift {T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S) (g : Fin 3 → (T ⟶ X)) : T ⟶ cubeProduct S X :=
   pullback.lift f (pullback.lift (g 0) (pullback.lift (g 1) (g 2) (terminal.hom_ext _ _))
     (terminal.hom_ext _ _)) (terminal.hom_ext _ _)
 
 /-- The base component of `AlgebraicGeometry.cubeProduct.lift`. -/
 @[reassoc (attr := simp)]
-theorem lift_toBase {T : Scheme.{u}} (f : T ⟶ S) (g : Fin 3 → (T ⟶ X)) :
+theorem lift_toBase {T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S) (g : Fin 3 → (T ⟶ X)) :
     lift f g ≫ toBase S X = f :=
   pullback.lift_fst _ _ _
 
 /-- The `i`-th component of `AlgebraicGeometry.cubeProduct.lift`. -/
 @[reassoc (attr := simp)]
-theorem lift_proj {T : Scheme.{u}} (f : T ⟶ S) (g : Fin 3 → (T ⟶ X)) (i : Fin 3) :
+theorem lift_proj {T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S) (g : Fin 3 → (T ⟶ X)) (i : Fin 3) :
     lift f g ≫ proj S X i = g i := by
   fin_cases i <;>
     simp only [lift, proj, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero,
@@ -112,7 +114,7 @@ theorem lift_proj {T : Scheme.{u}} (f : T ⟶ S) (g : Fin 3 → (T ⟶ X)) (i : 
       pullback.lift_snd_assoc, pullback.lift_fst, pullback.lift_snd]
 
 /-- Two morphisms into `S × X × X × X` agreeing on all four components are equal. -/
-theorem hom_ext {T : Scheme.{u}} {a b : T ⟶ cubeProduct S X}
+theorem hom_ext {T : AlgebraicGeometry.Scheme.{u}} {a b : T ⟶ cubeProduct S X}
     (h : a ≫ toBase S X = b ≫ toBase S X) (h' : ∀ i, a ≫ proj S X i = b ≫ proj S X i) :
     a = b := by
   refine pullback.hom_ext h (pullback.hom_ext ?_ (pullback.hom_ext ?_ ?_))
@@ -170,43 +172,43 @@ theorem rotation_hom_proj (i : Fin 3) :
   rw [permutationIso_hom, permutation_proj, finRotate_apply]
 
 /-- A product `S × X × X × X` with `X` proper over `Spec ℤ` is proper over `S`. -/
-instance isProper_toBase [IsProper (terminal.from X)] : IsProper (toBase S X) := by
-  have h₁ : IsProper (terminal.from (pullback (terminal.from X) (terminal.from X))) := by
-    rw [show terminal.from (pullback (terminal.from X) (terminal.from X)) =
+instance isProper_toBase [AlgebraicGeometry.IsProper (terminal.from X)] : AlgebraicGeometry.IsProper (toBase S X) := by
+  have h₁ : AlgebraicGeometry.IsProper (terminal.from (Limits.pullback (terminal.from X) (terminal.from X))) := by
+    rw [show terminal.from (Limits.pullback (terminal.from X) (terminal.from X)) =
       pullback.snd _ _ ≫ terminal.from X from terminal.hom_ext _ _]
     infer_instance
-  have h₂ : IsProper (terminal.from (pullback (terminal.from X)
-      (terminal.from (pullback (terminal.from X) (terminal.from X))))) := by
-    rw [show terminal.from (pullback (terminal.from X)
-        (terminal.from (pullback (terminal.from X) (terminal.from X)))) =
-      pullback.snd _ _ ≫ terminal.from (pullback (terminal.from X) (terminal.from X)) from
+  have h₂ : AlgebraicGeometry.IsProper (terminal.from (Limits.pullback (terminal.from X)
+      (terminal.from (Limits.pullback (terminal.from X) (terminal.from X))))) := by
+    rw [show terminal.from (Limits.pullback (terminal.from X)
+        (terminal.from (Limits.pullback (terminal.from X) (terminal.from X)))) =
+      pullback.snd _ _ ≫ terminal.from (Limits.pullback (terminal.from X) (terminal.from X)) from
         terminal.hom_ext _ _]
     infer_instance
-  change IsProper (pullback.fst _ _)
+  change AlgebraicGeometry.IsProper (pullback.fst _ _)
   infer_instance
 
 /-- **Products of affine opens are affine.** For an affine open `V` of `S` and affine opens
 `U₀, U₁, U₂` of `X`, the open `V × U₀ × U₁ × U₂` of `S × X × X × X` is affine. -/
-theorem isAffineOpen_toBase_preimage_inf {V : S.Opens} (hV : IsAffineOpen V) {U : Fin 3 → X.Opens}
-    (hU : ∀ i, IsAffineOpen (U i)) :
-    IsAffineOpen (toBase S X ⁻¹ᵁ V ⊓ proj S X 0 ⁻¹ᵁ U 0 ⊓ proj S X 1 ⁻¹ᵁ U 1 ⊓
+theorem isAffineOpen_toBase_preimage_inf {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {U : Fin 3 → X.Opens}
+    (hU : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) :
+    AlgebraicGeometry.IsAffineOpen (toBase S X ⁻¹ᵁ V ⊓ proj S X 0 ⁻¹ᵁ U 0 ⊓ proj S X 1 ⁻¹ᵁ U 1 ⊓
       proj S X 2 ⁻¹ᵁ U 2) := by
   have h₁ := Stacks.AlgebraicGeometry.isAffineOpen_pullback_inf (terminal.from X)
     (terminal.from X) (hU 1) (hU 2)
   have h₂ := Stacks.AlgebraicGeometry.isAffineOpen_pullback_inf (terminal.from X)
-    (terminal.from (pullback (terminal.from X) (terminal.from X))) (hU 0) h₁
+    (terminal.from (Limits.pullback (terminal.from X) (terminal.from X))) (hU 0) h₁
   have h₃ := Stacks.AlgebraicGeometry.isAffineOpen_pullback_inf (terminal.from S)
-    (terminal.from (pullback (terminal.from X)
-      (terminal.from (pullback (terminal.from X) (terminal.from X))))) hV h₂
+    (terminal.from (Limits.pullback (terminal.from X)
+      (terminal.from (Limits.pullback (terminal.from X) (terminal.from X))))) hV h₂
   simp only [inf_assoc]
   exact h₃
 
 /-- For an affine base `S` and affine opens `U₀, U₁, U₂` of `X`, the open `S × U₀ × U₁ × U₂` of
 `S × X × X × X` is affine. -/
-theorem isAffineOpen_proj_preimage_inf [IsAffine S] {U : Fin 3 → X.Opens}
-    (hU : ∀ i, IsAffineOpen (U i)) :
-    IsAffineOpen (proj S X 0 ⁻¹ᵁ U 0 ⊓ proj S X 1 ⁻¹ᵁ U 1 ⊓ proj S X 2 ⁻¹ᵁ U 2) := by
-  simpa using isAffineOpen_toBase_preimage_inf S X (isAffineOpen_top S) hU
+theorem isAffineOpen_proj_preimage_inf [AlgebraicGeometry.IsAffine S] {U : Fin 3 → X.Opens}
+    (hU : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) :
+    AlgebraicGeometry.IsAffineOpen (proj S X 0 ⁻¹ᵁ U 0 ⊓ proj S X 1 ⁻¹ᵁ U 1 ⊓ proj S X 2 ⁻¹ᵁ U 2) := by
+  simpa using isAffineOpen_toBase_preimage_inf S X (AlgebraicGeometry.isAffineOpen_top S) hU
 
 end cubeProduct
 
@@ -214,17 +216,17 @@ end cubeProduct
 
 /-- The product `S × ℙ¹ × ℙ¹ × ℙ¹` over `Spec ℤ`, that is, the fibre product
 `ℙ¹_S ×_S ℙ¹_S ×_S ℙ¹_S` of three copies of the projective line over `S`. -/
-abbrev projectiveLineCube (S : Scheme.{u}) : Scheme.{u} :=
+abbrev projectiveLineCube (S : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.Scheme.{u} :=
   cubeProduct S (projectiveSpaceAtUniverse.{u} 1)
 
 namespace projectiveLineCube
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 open cubeProduct
 
 /-- **`S × ℙ¹ × ℙ¹ × ℙ¹` is proper over `S`.** -/
-instance isProper_toBase : IsProper (toBase S (projectiveSpaceAtUniverse.{u} 1)) :=
+instance isProper_toBase : AlgebraicGeometry.IsProper (toBase S (projectiveSpaceAtUniverse.{u} 1)) :=
   have := isProper_terminalFrom_projectiveSpaceAtUniverse.{u} 1
   inferInstance
 
@@ -233,13 +235,13 @@ instance isProper_toBase : IsProper (toBase S (projectiveSpaceAtUniverse.{u} 1))
 def twist (a b c : ℤ) : (projectiveLineCube S).Modules :=
   Scheme.Modules.tensorObj
     (Scheme.Modules.tensorObj
-      ((Scheme.Modules.pullback (proj S _ 0)).obj (projectiveSpaceAtUniverseTwistingSheaf.{u} 1 a))
-      ((Scheme.Modules.pullback (proj S _ 1)).obj (projectiveSpaceAtUniverseTwistingSheaf.{u} 1 b)))
-    ((Scheme.Modules.pullback (proj S _ 2)).obj (projectiveSpaceAtUniverseTwistingSheaf.{u} 1 c))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (proj S _ 0)).obj (projectiveSpaceAtUniverseTwistingSheaf.{u} 1 a))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (proj S _ 1)).obj (projectiveSpaceAtUniverseTwistingSheaf.{u} 1 b)))
+    ((AlgebraicGeometry.Scheme.Modules.pullback (proj S _ 2)).obj (projectiveSpaceAtUniverseTwistingSheaf.{u} 1 c))
 
 /-- The invertible module `𝓗ᵢ = prᵢ^*𝒪(1)` on `S × ℙ¹ × ℙ¹ × ℙ¹`. -/
 def lineBundle (i : Fin 3) : (projectiveLineCube S).Modules :=
-  (Scheme.Modules.pullback (proj S _ i)).obj (projectiveSpaceAtUniverseTwistingSheaf.{u} 1 1)
+  (AlgebraicGeometry.Scheme.Modules.pullback (proj S _ i)).obj (projectiveSpaceAtUniverseTwistingSheaf.{u} 1 1)
 
 /-- `𝒪(1, 1, 1) = 𝓗₀ ⊗ 𝓗₁ ⊗ 𝓗₂`. -/
 theorem twist_one_one_one : twist S 1 1 1 = Scheme.Modules.tensorObj
@@ -248,17 +250,17 @@ theorem twist_one_one_one : twist S 1 1 1 = Scheme.Modules.tensorObj
 
 /-- **Permuting the factors permutes the pencils**: `e^*𝓗ᵢ ≅ 𝓗_{e i}`. -/
 def permutationPullbackLineBundleIso (e : Equiv.Perm (Fin 3)) (i : Fin 3) :
-    (Scheme.Modules.pullback (permutation S (projectiveSpaceAtUniverse.{u} 1) e)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (permutation S (projectiveSpaceAtUniverse.{u} 1) e)).obj
       (lineBundle S i) ≅ lineBundle S (e i) :=
-  (Scheme.Modules.pullbackComp _ _).app _ ≪≫
-    (Scheme.Modules.pullbackCongr (permutation_proj S _ e i)).app _
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp _ _).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (permutation_proj S _ e i)).app _
 
 /-- **The cyclic permutation of the factors moves the pencils**: `ρ^*𝓗ᵢ ≅ 𝓗ᵢ₊₁`. -/
 def rotationPullbackLineBundleIso (i : Fin 3) :
-    (Scheme.Modules.pullback (rotation S (projectiveSpaceAtUniverse.{u} 1)).hom).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (rotation S (projectiveSpaceAtUniverse.{u} 1)).hom).obj
       (lineBundle S i) ≅ lineBundle S (i + 1) :=
-  (Scheme.Modules.pullbackComp _ _).app _ ≪≫
-    (Scheme.Modules.pullbackCongr (rotation_hom_proj S _ i)).app _
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp _ _).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (rotation_hom_proj S _ i)).app _
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -278,7 +280,7 @@ instance isInvertible_lineBundle (i : Fin 3) :
   inferInstanceAs (AlgebraicGeometry.SheafOfModules.IsInvertible
     (projectiveLineCube S).toRingedSpace.presheaf
     (structureSheafRing (projectiveLineCube S).toRingedSpace).property
-    ((Scheme.Modules.pullback (proj S _ i)).obj (projectiveSpaceAtUniverseTwistingSheaf.{u} 1 1)))
+    ((AlgebraicGeometry.Scheme.Modules.pullback (proj S _ i)).obj (projectiveSpaceAtUniverseTwistingSheaf.{u} 1 1)))
 
 /-- `𝓗ᵢ` is invertible, in the form the nonvanishing loci of its sections ask for. -/
 instance isInvertible_lineBundle_stacks (i : Fin 3) :
@@ -293,7 +295,7 @@ instance isInvertible_twist_stacks (a b c : ℤ) :
   have h : ∀ (i : Fin 3) (d : ℤ), Stacks.SheafOfModules.IsInvertible
       (projectiveLineCube S).toRingedSpace.presheaf
       (structureSheafRing (projectiveLineCube S).toRingedSpace).property
-      ((Scheme.Modules.pullback (proj S _ i)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (proj S _ i)).obj
         (projectiveSpaceAtUniverseTwistingSheaf.{u} 1 d)) := fun i d =>
     have := isInvertible_twistingSheaf.{u} d
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mpr inferInstance
@@ -303,9 +305,9 @@ instance isInvertible_twist_stacks (a b c : ℤ) :
   have h₁₂ : Stacks.SheafOfModules.IsInvertible (projectiveLineCube S).toRingedSpace.presheaf
       (structureSheafRing (projectiveLineCube S).toRingedSpace).property
       (Scheme.Modules.tensorObj
-        ((Scheme.Modules.pullback (proj S _ 0)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (proj S _ 0)).obj
           (projectiveSpaceAtUniverseTwistingSheaf.{u} 1 a))
-        ((Scheme.Modules.pullback (proj S _ 1)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (proj S _ 1)).obj
           (projectiveSpaceAtUniverseTwistingSheaf.{u} 1 b))) :=
     Stacks.SheafOfModules.tensorProduct_isInvertible _ _ _ _
   exact Stacks.SheafOfModules.tensorProduct_isInvertible _ _ _ _
@@ -326,7 +328,7 @@ def coordinate (i : Fin 3) (a : Fin 2) : (lineBundle S i).sections :=
 theorem nonvanishingOpen_coordinate (i : Fin 3) (a : Fin 2) :
     Stacks.SheafOfModules.nonvanishingOpen (X := (projectiveLineCube S).toRingedSpace)
         (lineBundle S i) (coordinate S i a) =
-      proj S _ i ⁻¹ᵁ Proj.basicOpen (Segre.coordinateGrading.{u} 1) (MvPolynomial.X a) := by
+      proj S _ i ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (Segre.coordinateGrading.{u} 1) (MvPolynomial.X a) := by
   rw [← Segre.nonvanishingOpen_coordinateSection_eq_basicOpen.{u} 1 a]
   exact (Stacks.SheafOfModules.preimage_nonvanishingOpen (proj S _ i)
     (projectiveSpaceAtUniverseTwistingSheaf.{u} 1 1) (Segre.coordinateSection.{u} 1 a)).symm
@@ -336,7 +338,7 @@ theorem iSup_nonvanishingOpen_coordinate (i : Fin 3) :
     (⨆ a : Fin 2, Stacks.SheafOfModules.nonvanishingOpen
       (X := (projectiveLineCube S).toRingedSpace) (lineBundle S i) (coordinate S i a)) = ⊤ := by
   simp_rw [nonvanishingOpen_coordinate, ← Segre.nonvanishingOpen_coordinateSection_eq_basicOpen]
-  exact Scheme.Hom.iSup_preimage_eq_top _ (Segre.iSup_nonvanishingOpen_coordinateSection_eq_top 1)
+  exact AlgebraicGeometry.Scheme.Hom.iSup_preimage_eq_top _ (Segre.iSup_nonvanishingOpen_coordinateSection_eq_top 1)
 
 /-- The global section `pr₀^* Tₐ ⊗ pr₁^* T_b ⊗ pr₂^* T_c` of `𝒪(1, 1, 1)`. -/
 def coordinateMonomial (a b c : Fin 2) : (twist S 1 1 1).sections :=
@@ -349,9 +351,9 @@ def coordinateMonomial (a b c : Fin 2) : (twist S 1 1 1).sections :=
 theorem nonvanishingOpen_coordinateMonomial (a b c : Fin 2) :
     Stacks.SheafOfModules.nonvanishingOpen (X := (projectiveLineCube S).toRingedSpace)
         (twist S 1 1 1) (coordinateMonomial S a b c) =
-      proj S _ 0 ⁻¹ᵁ Proj.basicOpen (Segre.coordinateGrading.{u} 1) (MvPolynomial.X a) ⊓
-        proj S _ 1 ⁻¹ᵁ Proj.basicOpen (Segre.coordinateGrading.{u} 1) (MvPolynomial.X b) ⊓
-        proj S _ 2 ⁻¹ᵁ Proj.basicOpen (Segre.coordinateGrading.{u} 1) (MvPolynomial.X c) := by
+      proj S _ 0 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (Segre.coordinateGrading.{u} 1) (MvPolynomial.X a) ⊓
+        proj S _ 1 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (Segre.coordinateGrading.{u} 1) (MvPolynomial.X b) ⊓
+        proj S _ 2 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (Segre.coordinateGrading.{u} 1) (MvPolynomial.X c) := by
   rw [← nonvanishingOpen_coordinate, ← nonvanishingOpen_coordinate,
     ← nonvanishingOpen_coordinate]
   refine TopologicalSpace.Opens.ext ?_
@@ -365,12 +367,12 @@ theorem nonvanishingOpen_coordinateMonomial (a b c : Fin 2) :
 /-- **`𝒪(1, 1, 1)` is ample on `S × ℙ¹ × ℙ¹ × ℙ¹` for an affine base `S`.** The nonvanishing loci
 of the sections `pr₀^* Tₐ ⊗ pr₁^* T_b ⊗ pr₂^* T_c` are the products of standard opens
 `S × D₊(Tₐ) × D₊(T_b) × D₊(T_c)`, which are affine and cover. -/
-theorem isAmple_twist_one_one_one [IsAffine S] :
+theorem isAmple_twist_one_one_one [AlgebraicGeometry.IsAffine S] :
     Scheme.Modules.IsAmple (projectiveLineCube S) (twist S 1 1 1) := by
   refine Scheme.Modules.isAmple_of_forall_exists_affine_nonvanishingOpen _ _
-    (QuasiCompact.compactSpace_of_compactSpace (toBase S _)) fun x => ?_
+    (AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (toBase S _)) fun x => ?_
   have hcov : ∀ i : Fin 3, ∃ a : Fin 2,
-      proj S _ i x ∈ Proj.basicOpen (Segre.coordinateGrading.{u} 1) (MvPolynomial.X a) := by
+      proj S _ i x ∈ AlgebraicGeometry.Proj.basicOpen (Segre.coordinateGrading.{u} 1) (MvPolynomial.X a) := by
     intro i
     have h : x ∈ ⨆ a : Fin 2, Stacks.SheafOfModules.nonvanishingOpen
       (X := (projectiveLineCube S).toRingedSpace) (lineBundle S i) (coordinate S i a) := by
@@ -390,3 +392,4 @@ theorem isAmple_twist_one_one_one [IsAffine S] :
 end projectiveLineCube
 
 end AlgebraicGeometry
+end Stacks

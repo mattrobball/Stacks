@@ -17,37 +17,39 @@ K-injective complex to the derived morphism attached to the image cocycle.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CochainComplex.HomComplex
+open scoped _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 variable {C D : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
   [Category D] [Abelian D] [HasDerivedCategory D]
   (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
 
 /-- The image of a cocycle under an additive functor. -/
-def Cocycle.map' {A J : CochainComplex C ℤ} {n : ℤ} (z : Cocycle A J n) :
-    Cocycle ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj A)
+def Cocycle.map' {A J : CochainComplex C ℤ} {n : ℤ} (z : _root_.CochainComplex.HomComplex.Cocycle A J n) :
+    _root_.CochainComplex.HomComplex.Cocycle ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj A)
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj J) n :=
-  Cocycle.mk ((z : Cochain A J n).map F) (n + 1) rfl
-    (by rw [δ_map, Cocycle.δ_eq_zero, Cochain.map_zero])
+  _root_.CochainComplex.HomComplex.Cocycle.mk ((z : _root_.CochainComplex.HomComplex.Cochain A J n).map F) (n + 1) rfl
+    (by rw [_root_.CochainComplex.HomComplex.δ_map, _root_.CochainComplex.HomComplex.Cocycle.δ_eq_zero, _root_.CochainComplex.HomComplex.Cochain.map_zero])
 
 omit [HasDerivedCategory C] [HasDerivedCategory D] [PreservesFiniteLimits F]
   [PreservesFiniteColimits F] in
 /-- The morphism `F(A) ⟶ F(J)[n]` attached to the image cocycle `F(z)` is the image under `F` of
 the morphism `A ⟶ J[n]` attached to `z`, composed with the commutation isomorphism
 `F(J[n]) ≅ F(J)[n]`. -/
-lemma equivHomShift_symm_map' {A J : CochainComplex C ℤ} {n : ℤ} (z : Cocycle A J n) :
-    Cocycle.equivHomShift.symm (Cocycle.map' F z) =
-      (F.mapHomologicalComplex (ComplexShape.up ℤ)).map (Cocycle.equivHomShift.symm z) ≫
+lemma equivHomShift_symm_map' {A J : CochainComplex C ℤ} {n : ℤ} (z : _root_.CochainComplex.HomComplex.Cocycle A J n) :
+    _root_.CochainComplex.HomComplex.Cocycle.equivHomShift.symm (Cocycle.map' F z) =
+      (F.mapHomologicalComplex (ComplexShape.up ℤ)).map (_root_.CochainComplex.HomComplex.Cocycle.equivHomShift.symm z) ≫
         ((F.mapHomologicalComplex (ComplexShape.up ℤ)).commShiftIso n).hom.app J := by
   ext p
-  simp only [Cocycle.map', Cocycle.equivHomShift_symm_apply, HomologicalComplex.comp_f,
+  simp only [Cocycle.map', _root_.CochainComplex.HomComplex.Cocycle.equivHomShift_symm_apply, HomologicalComplex.comp_f,
     Functor.mapHomologicalComplex_map_f, Functor.mapHomologicalComplex_commShiftIso_hom_app_f,
-    Cocycle.homOf_f, Cocycle.rightShift_coe, Cocycle.mk_coe,
-    Cochain.rightShift_v _ _ _ _ p p (add_zero p) (p + n) rfl, Cochain.map_v, Functor.map_comp]
+    _root_.CochainComplex.HomComplex.Cocycle.homOf_f, _root_.CochainComplex.HomComplex.Cocycle.rightShift_coe, _root_.CochainComplex.HomComplex.Cocycle.mk_coe,
+    _root_.CochainComplex.HomComplex.Cochain.rightShift_v _ _ _ _ p p (add_zero p) (p + n) rfl, _root_.CochainComplex.HomComplex.Cochain.map_v, Functor.map_comp]
   congr 1
-  simp [shiftFunctorObjXIso, HomologicalComplex.XIsoOfEq]
+  simp [_root_.CochainComplex.shiftFunctorObjXIso, HomologicalComplex.XIsoOfEq]
 
 /-- An exact functor carries the derived morphism of a morphism `X ⟶ Y[n]` of complexes to the
 derived morphism of its image. -/
@@ -93,17 +95,18 @@ and composing with the images of `a` and `b`. -/
 lemma cohomologyClassAddEquivShiftedHom_map {A J : CochainComplex C ℤ} [J.IsKInjective]
     {A' J' : CochainComplex D ℤ} [J'.IsKInjective] {n : ℤ}
     (a : A' ⟶ (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj A)
-    (b : (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj J ⟶ J') (z : Cocycle A J n) :
+    (b : (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj J ⟶ J') (z : _root_.CochainComplex.HomComplex.Cocycle A J n) :
     cohomologyClassAddEquivShiftedHom A' J' n
-        (CohomologyClass.mk (((Cocycle.map' F z).precomp a).postcomp b)) =
+        (_root_.CochainComplex.HomComplex.CohomologyClass.mk (((Cocycle.map' F z).precomp a).postcomp b)) =
       DerivedCategory.Q.map a ≫ F.mapDerivedCategoryFactors.inv.app A ≫
-        F.mapDerivedCategory.map (cohomologyClassAddEquivShiftedHom A J n (CohomologyClass.mk z)) ≫
+        F.mapDerivedCategory.map (cohomologyClassAddEquivShiftedHom A J n (_root_.CochainComplex.HomComplex.CohomologyClass.mk z)) ≫
           (F.mapDerivedCategory.commShiftIso n).hom.app (DerivedCategory.Q.obj J) ≫
             (F.mapDerivedCategoryFactors.hom.app J ≫ DerivedCategory.Q.map b)⟦n⟧' := by
   rw [cohomologyClassAddEquivShiftedHom_mk, cohomologyClassAddEquivShiftedHom_mk,
-    Cocycle.equivHomShift_symm_postcomp, Cocycle.equivHomShift_symm_precomp,
+    _root_.CochainComplex.HomComplex.Cocycle.equivHomShift_symm_postcomp, _root_.CochainComplex.HomComplex.Cocycle.equivHomShift_symm_precomp,
     equivHomShift_symm_map', mapDerivedCategory_map_shiftedHom_assoc]
   simp only [Functor.map_comp, Category.assoc, Iso.inv_hom_id_app_assoc]
   rw [Functor.commShiftIso_hom_naturality, map_inv_app_map_hom_app_assoc]
 
 end CochainComplex.HomComplex
+end Stacks

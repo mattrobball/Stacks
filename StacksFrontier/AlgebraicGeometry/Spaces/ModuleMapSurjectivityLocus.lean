@@ -32,19 +32,21 @@ points of `X` rather than through the base changes of a situation of Stacks 083F
 * [Stacks Project, Tag 07TZ](https://stacks.math.columbia.edu/tag/07TZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -78,8 +80,8 @@ The factorization is a containment of the points of `A` in the complement of `Su
 inverse image of that support, which is the support of `t^*Coker u` by Stacks 07TZ part (3); a
 module is zero exactly when its support is empty, and `t^*Coker u = Coker(t^*u)` because pullback
 is a left adjoint. -/
-theorem exists_factor_surjectivityLocus_iff [𝓖.IsQuasicoherentOnSite]
-    [𝓕.IsQuasicoherentOnSite] (h𝓕 : SheafOfModules.IsFiniteTypeOnSite 𝓕)
+theorem exists_factor_surjectivityLocus_iff [(SheafOfModules.IsQuasicoherentOnSite 𝓖)]
+    [(SheafOfModules.IsQuasicoherentOnSite 𝓕)] (h𝓕 : SheafOfModules.IsFiniteTypeOnSite 𝓕)
     {A : BigFppfOver B S hS} (t : yoneda.obj A ⟶ X.obj) :
     (∃ k : yoneda.obj A ⟶ (surjectivityLocus u).toFunctor, k ≫ (surjectivityLocus u).ι = t) ↔
       Epi ((modulePullback B S hS (ObjectProperty.homMk t :
@@ -88,7 +90,7 @@ theorem exists_factor_surjectivityLocus_iff [𝓖.IsQuasicoherentOnSite]
   set g : (⟨yoneda.obj A, isAlgebraicSpace_yoneda B S hS A⟩ : AlgebraicSpaces B S hS) ⟶ X :=
     ObjectProperty.homMk t with hg
   have hft := isFiniteTypeOnSite_cokernel_of_isFiniteTypeOnSite B S hS X.obj X.property u h𝓕
-  have hqc : (surjectivityCokernel u).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (surjectivityCokernel u)) :=
     isQuasicoherentOnSite_cokernel_unconditional B S hS X.obj X.property u
   have hset : ∀ {α β : Type _} (f : α → β) (s : Set β), Set.range f ⊆ sᶜ ↔ f ⁻¹' s = ∅ :=
     fun f s => by rw [Set.range_subset_iff, Set.eq_empty_iff_forall_notMem]; rfl
@@ -108,3 +110,4 @@ theorem exists_factor_surjectivityLocus_iff [𝓖.IsQuasicoherentOnSite]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

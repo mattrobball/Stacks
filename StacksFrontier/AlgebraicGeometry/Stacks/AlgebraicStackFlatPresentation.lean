@@ -60,15 +60,17 @@ universe of the morphisms of the site.
 * [Stacks Project, Tag 06XH](https://stacks.math.columbia.edu/tag/06XH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w v w' m
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A flat groupoid presentation of an algebraic stack `𝒳`.** A groupoid `(U, R, s, t, c)` in
 algebraic spaces over `S` whose source and target are flat, together with a 1-morphism `F` from
@@ -85,11 +87,11 @@ structure FlatGroupoidPresentation (𝒳 : AlgebraicStacks.{u, w} B S hS) where
   /-- The target morphism `t : R ⟶ U` is flat. -/
   ht : Space.IsFlat B S hS G.target.hom
   /-- The 1-morphism from the pointwise groupoid fibration of the groupoid to `𝒳`. -/
-  F : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj ⥤
+  F : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj ⥤
     𝒳.val.val.obj
   /-- The 1-morphism lies over the big fppf site. -/
   hF : F ⋙ 𝒳.val.val.p =
-    (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+    (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
   /-- The 1-morphism is full. -/
   full : F.Full
   /-- The 1-morphism is faithful. -/
@@ -97,7 +99,7 @@ structure FlatGroupoidPresentation (𝒳 : AlgebraicStacks.{u, w} B S hS) where
   /-- Every object of `𝒳` is reached from the image of the 1-morphism locally in the inherited fppf
   topology. -/
   hloc : ∀ y : 𝒳.val.val.obj, ∃ (I : Type u)
-    (x : I → (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj)
+    (x : I → (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj)
     (g : ∀ i, F.obj (x i) ⟶ y),
     Sieve.ofArrows _ g ∈ BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf y
 
@@ -115,7 +117,7 @@ variable {𝒳 : AlgebraicStacks.{u, w} B S hS} {W : BigFppfOver B S hS}
   {R : AlgebraicSpaces B S hS}
   (eR : StacksRepresentableCFG.EquivalenceOver
     (relation B S hS (schemeFibredCategory B S hS W) 𝒳.val f.hom).val.p
-    (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
 
 /-- The algebraic space `yoneda.obj W` representing the presenting scheme `W`, as an object of
 `AlgebraicSpaces B S hS`. -/
@@ -126,8 +128,8 @@ abbrev schemeSpace (W : BigFppfOver B S hS) : AlgebraicSpaces B S hS :=
 the algebraic space `yoneda.obj W` (Stacks 025Z). -/
 abbrev schemeEquivalence (W : BigFppfOver B S hS) :
     StacksRepresentableCFG.EquivalenceOver (schemeFibredCategory B S hS W).val.p
-      (presheafOfCategories ((schemeSpace W).obj ⋙ typeToCat)).p :=
-  PresheafOfCategories.sliceElementsEquivalenceOver W
+      (CategoryTheory.presheafOfCategories ((schemeSpace W).obj ⋙ typeToCat)).p :=
+  CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W
 
 /-- The presentation datum of Stacks 04T4 (4) and (5) attached to a presentation `f : 𝒮_W ⟶ 𝒳` by
 a scheme and a representing space `R` of its self-intersection. -/
@@ -144,7 +146,7 @@ noncomputable abbrev pointwiseFunctor :=
 /-- The 1-morphism from the pointwise groupoid fibration to `𝒳` lies over the big fppf site. -/
 theorem pointwiseFunctor_comp_p :
     pointwiseFunctor f eR ⋙ 𝒳.val.val.p =
-      (presheafOfGroupoids (evaluationGroupoidFunctor
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor
         (selfIntersectionDatum f eR).groupoid.toGroupoidInFunctors)).p := by
   rw [Functor.assoc, (selfIntersectionDatum f eR).canonicalMap.w]
   exact (isFibredOneMorphism_pointwiseToQuotientStack _).comp_eq
@@ -163,7 +165,7 @@ fppf topology, and the comparison of Stacks 04T4 (5) identifies the image of the
 image of a point of the pointwise groupoid fibration. -/
 theorem exists_pointwiseFunctor_cover (y : 𝒳.val.val.obj) :
     ∃ (I : Type u)
-      (x : I → (presheafOfGroupoids (evaluationGroupoidFunctor
+      (x : I → (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor
         (selfIntersectionDatum f eR).groupoid.toGroupoidInFunctors)).obj)
       (g : ∀ i, (pointwiseFunctor f eR).obj (x i) ⟶ y),
       Sieve.ofArrows _ g ∈ BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf y := by
@@ -176,7 +178,7 @@ theorem exists_pointwiseFunctor_cover (y : 𝒳.val.val.obj) :
   let e : (pointwiseFunctor f eR).obj
       ⟨(P.sourcePresentation.hom.functor.obj x).base,
         Discrete.as (P.sourcePresentation.hom.functor.obj x).fiber⟩ ≅
-      (CatFiberedInGroupoids.homFunctor f).obj x :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x :=
     eqToIso (congrArg P.canonicalMap.toFunctor.obj (P.sourcePresentation_pointwise x)) ≪≫
       P.extends_f.val.app x
   refine ⟨PUnit, fun _ => _, fun _ => e.hom ≫ a, ?_⟩
@@ -248,9 +250,10 @@ theorem nonempty_flatGroupoidPresentation (𝒳 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w'} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w'} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Quasi-coherent modules on a category fibred in groupoids have finite products.** Sheaves of
 modules have finite products, and a finite product of quasi-coherent modules is quasi-coherent:
@@ -272,3 +275,4 @@ noncomputable abbrev abelianQuasicoherentModulesOfEquivalence
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

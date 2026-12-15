@@ -152,7 +152,7 @@ theorem exists_kernel_section {C : Type*} [Category* C] {J : GrothendieckTopolog
     [HasSheafify J Ab.{u + 1}] {F : Sheaf J Ab.{u + 1}} (a : F ⟶ F) {W : C}
     (z : F.obj.obj (op W)) (hz : a.hom.app (op W) z = 0) :
     ∃ y : (kernel a).obj.obj (op W), (kernel.ι a).hom.app (op W) y = z := by
-  let E := sheafToPresheaf J Ab.{u + 1} ⋙ (evaluation Cᵒᵖ Ab.{u + 1}).obj (op W)
+  let E := sheafToPresheaf J Ab.{u + 1} ⋙ (CategoryTheory.evaluation Cᵒᵖ Ab.{u + 1}).obj (op W)
   refine ⟨(PreservesKernel.iso E a).inv ((AddCommGrpCat.kernelIsoKer (E.map a)).inv ⟨z, hz⟩), ?_⟩
   change (E.map (kernel.ι a)) ((PreservesKernel.iso E a).inv
     ((AddCommGrpCat.kernelIsoKer (E.map a)).inv ⟨z, hz⟩)) = z
@@ -168,7 +168,7 @@ abelian sheaves being exact, and an epimorphism: a section of `F` has, at each p
 killed by an integer `n` invertible on `S`, hence is killed by `n` on an étale neighbourhood of
 that point, and so lies in `F[N n]` there. -/
 noncomputable def isColimitTorsionCocone
-    (hF : ∀ (t : GeometricPoint T) (a : (smallEtaleStalkAb t.hom).obj F),
+    (hF : ∀ (t : AlgebraicGeometry.GeometricPoint T) (a : (smallEtaleStalkAb t.hom).obj F),
       ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : Γ(S, ⊤)) ∧ n • a = 0) :
     IsColimit (torsionCocone F S) := by
   let D := torsionDiagram F S
@@ -187,8 +187,8 @@ noncomputable def isColimitTorsionCocone
     have hpt : ∀ w : U.left, ∃ (W : T.Etale) (g : W ⟶ U) (n : ℕ), 0 < n ∧
         IsUnit ((n : ℤ) : Γ(S, ⊤)) ∧ w ∈ Set.range g.left ∧ (n : ℤ) • F.obj.map g.op x = 0 := by
       intro w
-      let y := U.left.algClosedPointHom w
-      let t : GeometricPoint T := ⟨_, y ≫ U.hom⟩
+      let y := (AlgebraicGeometry.Scheme.algClosedPointHom U.left w)
+      let t : AlgebraicGeometry.GeometricPoint T := ⟨_, y ≫ U.hom⟩
       let v : (pointSmallEtale t.hom).fiber.obj U := Over.homMk y rfl
       obtain ⟨n, hn, hu, hz⟩ := hF t ((pointSmallEtale t.hom).toPresheafFiber U v F.obj x)
       have hz' : (pointSmallEtale t.hom).toPresheafFiber U v F.obj ((n : ℤ) • x) =
@@ -205,7 +205,7 @@ noncomputable def isColimitTorsionCocone
       refine ⟨W, g, n, hn, hu, ⟨(w'.left : Spec (.of _) ⟶ W.left) pt, ?_⟩, ?_⟩
       · change (w'.left ≫ g.left) pt = w
         rw [show w'.left ≫ g.left = y from congrArg CommaMorphism.left hw']
-        exact U.left.algClosedPointHom_apply w _
+        exact (AlgebraicGeometry.Scheme.algClosedPointHom_apply U.left w _)
       · rw [← (F.obj.map g.op).hom.map_zsmul]
         exact hg.trans ((F.obj.map g.op).hom.map_zero)
     choose W g n hn hu hw hz using hpt

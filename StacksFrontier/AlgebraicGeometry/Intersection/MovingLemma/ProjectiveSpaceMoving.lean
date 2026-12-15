@@ -48,9 +48,10 @@ so clause (4) of Tag 0B1T gives the dimension bound for each of them.
 * [Stacks Project, Tag 02S4](https://stacks.math.columbia.edu/tag/02S4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Chow
 
 universe u
@@ -77,7 +78,7 @@ is the integral closed subscheme attached to a point `a` of relative dimension `
 dimension `r + 1`. -/
 private theorem relativeDimension_genericPoints_eq_of_zeroFiber_eq_integralComponentAt
     (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-    (I : (projectiveLineProduct p).IdealSheafData) [IsIntegral I.subscheme] {r : ℤ} {a : X}
+    (I : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme] {r : ℤ} {a : X}
     (ha : relativeDimension C.dimensionFunction p a = r)
     (hA : zeroFiber p I = integralComponentAt a)
     (h₀ : ¬ Set.range I.subschemeι ⊆ Set.range (zeroSection p)) :
@@ -92,7 +93,7 @@ the integral closed subscheme attached to a point `a` of relative dimension `r`,
 fundamental `r`-cycle of its infinity fibre is rationally equivalent to `[a]`. -/
 private theorem rationallyEquivalent_infinityFiber_pointCycle
     (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-    (I : (projectiveLineProduct p).IdealSheafData) [IsIntegral I.subscheme] {r : ℤ} {a : X}
+    (I : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme] {r : ℤ} {a : X}
     (ha : relativeDimension C.dimensionFunction p a = r)
     (hA : zeroFiber p I = integralComponentAt a)
     (h₀ : ¬ Set.range I.subschemeι ⊆ Set.range (zeroSection p))
@@ -138,7 +139,7 @@ component `Z` of `[C_∞]_r` satisfies `dim (Z ∩ T) + d ≤ dim Z + dim T`. -/
 private theorem topologicalKrullDim_closure_inter_add_le_of_infinityFiber {X : Scheme.{u}}
     (p : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType p] [IsLocallyNoetherian X]
     {d : WithBot ℕ∞} {r : ℤ} (I : (projectiveLineProduct p).IdealSheafData)
-    [IsIntegral I.subscheme]
+    [AlgebraicGeometry.IsIntegral I.subscheme]
     (hDim : ∀ ξ : genericPoints I.subscheme,
       relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p I) ξ.val = r + 1)
     (hInf : ¬ Set.range I.subschemeι ⊆ Set.range (infinitySection p)) (T : Set X)
@@ -221,7 +222,7 @@ public theorem exists_rationallyEquivalent_pointCycle_forall_intersectProperly [
     congr 1
     ext1
     exact (Cfam.isIrreducible.closure_genericPoint Cfam.isClosed').symm
-  have : IsIntegral I.subscheme := hIeq ▸ isIntegral_integralComponentAt g
+  have : AlgebraicGeometry.IsIntegral I.subscheme := hIeq ▸ isIntegral_integralComponentAt g
   have hsuppI : (I.support : Set (projectiveLineProduct p)) = Cfam := by
     rw [hIdef, Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
@@ -252,3 +253,4 @@ public theorem exists_rationallyEquivalent_pointCycle_forall_intersectProperly [
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

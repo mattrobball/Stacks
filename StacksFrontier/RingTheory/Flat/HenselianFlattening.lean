@@ -89,11 +89,12 @@ the test algebras are taken, but a single statement of the theorem does fix that
 * [Stacks Project, Tag 05PG](https://stacks.math.columbia.edu/tag/05PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w x y
 
@@ -155,6 +156,7 @@ instance hom_isLocal {R S : LocalAlgCat.{u, v} A} (f : R ⟶ S) : IsLocalHom f.h
 end LocalAlgCat
 
 namespace Module
+open scoped _root_.Module
 
 /-- Every module over the quotient of a local ring by its maximal ideal is flat, that quotient
 being a field. -/
@@ -427,3 +429,4 @@ end FlatAtPointSituation
 end Module
 
 end
+end Stacks

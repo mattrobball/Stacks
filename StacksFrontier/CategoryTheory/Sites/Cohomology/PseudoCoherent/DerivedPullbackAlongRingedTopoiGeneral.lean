@@ -52,9 +52,10 @@ The special case for sites in `Type` with finite limits and a left exact `u` is
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 open Stacks.Cohomology.DerivedPullbackOnRingedTopoi
 open Stacks.Cohomology.DerivedPullbackCompositionOnTopoi
@@ -336,3 +337,4 @@ end General
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

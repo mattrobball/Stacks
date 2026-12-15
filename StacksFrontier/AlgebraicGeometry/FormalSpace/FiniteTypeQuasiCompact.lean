@@ -72,15 +72,17 @@ to Definition 0AM4, part (2), unconditionally.
 * [Stacks Project, Tag 0AQ5](https://stacks.math.columbia.edu/tag/0AQ5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AM4, part (2)**, which is **Stacks 0AJJ, condition (1)**. A morphism of formal
 algebraic spaces over `S` is *of finite type* when it is locally of finite type, in the sense
@@ -106,3 +108,4 @@ theorem IsFiniteType.of_isPullback' {W X Z Y : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

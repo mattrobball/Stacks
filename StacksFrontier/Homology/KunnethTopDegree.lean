@@ -55,13 +55,15 @@ model of the derived category.
 * [Stacks Project, Tag 0G8J](https://stacks.math.columbia.edu/tag/0G8J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 
 universe u
 
 namespace CochainComplex.Kunneth
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [CommRing R]
 
@@ -269,8 +271,8 @@ theorem isIso_cohomologyTensorProduct_map_top (K L : CochainComplex.DerivedTenso
   have : ∀ n, Projective (Q.X n) := hQ
   have : P.IsKProjective := CochainComplex.isKProjective_of_projective P i
   have : Q.IsKProjective := CochainComplex.isKProjective_of_projective Q j
-  have hPf : P.KFlat := CochainComplex.DerivedTensor.kFlat_of_projective_isStrictlyLE P i hP
-  have hQf : Q.KFlat := CochainComplex.DerivedTensor.kFlat_of_projective_isStrictlyLE Q j hQ
+  have hPf : (KFlat P) := CochainComplex.DerivedTensor.kFlat_of_projective_isStrictlyLE P i hP
+  have hQf : (KFlat Q) := CochainComplex.DerivedTensor.kFlat_of_projective_isStrictlyLE Q j hQ
   -- the product at the projective representatives is the product of complexes
   have hE := TorCrossProduct.cohomologyTensorProduct_map_eq_of_isKProjective P Q hPf hQf i j
     (CochainComplex.tensorCycles P Q i j) (CochainComplex.tensorCycles_i P Q i j)
@@ -343,3 +345,4 @@ end Derived
 end CochainComplex.Kunneth
 
 end
+end Stacks

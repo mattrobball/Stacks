@@ -47,13 +47,15 @@ of them are invertible so is the third.
   `R` by finitely many triangles.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits ZeroObject
+open _root_.CategoryTheory Limits ZeroObject
 
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 section Difference
 
@@ -121,13 +123,13 @@ section ProductTriangle
 variable {D : Type u₂} [Category.{v₂} D] [Preadditive D] [HasShift D ℤ]
   [∀ n : ℤ, (shiftFunctor D n).Additive]
 
-variable (T : ℕ → Triangle D) (φ : ∀ n : ℕ, T (n + 1) ⟶ T n)
+variable (T : ℕ → Pretriangulated.Triangle D) (φ : ∀ n : ℕ, T (n + 1) ⟶ T n)
   [HasProduct fun n => (T n).obj₁] [HasProduct fun n => (T n).obj₂]
   [HasProduct fun n => (T n).obj₃] [HasProduct fun n => ((T n).obj₁)⟦(1 : ℤ)⟧]
 
 /-- **The difference endomorphism of the product of an inverse system of triangles.** Its three
 components are the difference maps of the three inverse systems of vertices. -/
-def productTriangleDifference : productTriangle T ⟶ productTriangle T where
+def productTriangleDifference : Pretriangulated.productTriangle T ⟶ Pretriangulated.productTriangle T where
   hom₁ := familyDifference (fun n => (T n).obj₁) fun n => (φ n).hom₁
   hom₂ := familyDifference (fun n => (T n).obj₂) fun n => (φ n).hom₂
   hom₃ := familyDifference (fun n => (T n).obj₃) fun n => (φ n).hom₃
@@ -144,7 +146,7 @@ def productTriangleDifference : productTriangle T ⟶ productTriangle T where
           inv (piComparison (shiftFunctor D (1 : ℤ)) fun n => (T n).obj₁) := by
       rw [IsIso.inv_comp_eq, ← Category.assoc, ← h, Category.assoc, IsIso.hom_inv_id,
         Category.comp_id]
-    simp only [productTriangle, Triangle.mk_mor₃, Category.assoc]
+    simp only [Pretriangulated.productTriangle, Pretriangulated.Triangle.mk_mor₃, Category.assoc]
     rw [h', piMap_familyDifference_assoc (fun n => (T n).mor₃) fun n => (φ n).comm₃]
 
 end ProductTriangle
@@ -159,7 +161,7 @@ theorem IsDerivedLimit.isZero_iff_isIso_difference {F : ℕᵒᵖ ⥤ D}
     IsZero K ↔ IsIso (familyDifference (fun n : ℕ => F.obj ⟨n⟩)
       fun n => F.map (homOfLE (Nat.le_succ n)).op) := by
   obtain ⟨p, δ, hT⟩ := hK
-  exact Triangle.isZero₁_iff_isIso₂ _ hT
+  exact Pretriangulated.Triangle.isZero₁_iff_isIso₂ _ hT
 
 /-- An inverse system whose difference map is invertible has every derived limit zero. -/
 theorem IsDerivedLimit.isZero_of_isIso_difference {F : ℕᵒᵖ ⥤ D}
@@ -185,14 +187,14 @@ theorem IsDerivedLimit.of_iso {F G : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ =>
       (fun n => G.map (homOfLE (Nat.le_succ n)).op) = familyDifference (fun n : ℕ => F.obj ⟨n⟩)
       (fun n => F.map (homOfLE (Nat.le_succ n)).op) ≫ e.hom :=
     piMap_familyDifference (fun n => c.hom.app ⟨n⟩) fun n => (c.hom.naturality _).symm
-  refine ⟨p ≫ e.hom, e.inv ≫ δ, isomorphic_distinguished _ hT _ (Triangle.isoMk _ _ (Iso.refl _)
+  refine ⟨p ≫ e.hom, e.inv ≫ δ, Pretriangulated.isomorphic_distinguished _ hT _ (Pretriangulated.Triangle.isoMk _ _ (Iso.refl _)
     e.symm e.symm ?_ ?_ ?_)⟩
   · change (p ≫ e.hom) ≫ e.inv = 𝟙 _ ≫ p
     rw [Category.assoc, Iso.hom_inv_id, Category.comp_id, Category.id_comp]
   · change familyDifference _ _ ≫ e.inv = e.inv ≫ familyDifference _ _
     rw [Iso.comp_inv_eq, Category.assoc, ← he, Iso.inv_hom_id_assoc]
   · change (e.inv ≫ δ) ≫ (𝟙 K)⟦(1 : ℤ)⟧' = e.inv ≫ δ
-    rw [Functor.map_id, Category.comp_id]
+    rw [CategoryTheory.Functor.map_id, Category.comp_id]
 
 namespace TriangulatedTower
 
@@ -243,18 +245,18 @@ def rlimZero : ObjectProperty C := fun X =>
 variable {F τ}
 
 /-- The two-out-of-three property along a distinguished triangle, in the three positions. -/
-theorem rlimZero_of_distTriang (Δ : Triangle C) (hΔ : Δ ∈ distTriang C) :
+theorem rlimZero_of_distTriang (Δ : Pretriangulated.Triangle C) (hΔ : Δ ∈ distTriang C) :
     (rlimZero F τ Δ.obj₁ → rlimZero F τ Δ.obj₂ → rlimZero F τ Δ.obj₃) ∧
       (rlimZero F τ Δ.obj₁ → rlimZero F τ Δ.obj₃ → rlimZero F τ Δ.obj₂) ∧
       (rlimZero F τ Δ.obj₂ → rlimZero F τ Δ.obj₃ → rlimZero F τ Δ.obj₁) := by
-  let T : ℕ → Triangle D := fun n => (F n).mapTriangle.obj Δ
+  let T : ℕ → Pretriangulated.Triangle D := fun n => (F n).mapTriangle.obj Δ
   let φ : ∀ n, T (n + 1) ⟶ T n := fun n => StacksDraft.NatTransDevissage.mapTriangleHom (τ n) Δ
-  have hT : productTriangle T ∈ distTriang D :=
-    productTriangle_distinguished T fun n => (F n).map_distinguished Δ hΔ
+  have hT : Pretriangulated.productTriangle T ∈ distTriang D :=
+    Pretriangulated.productTriangle_distinguished T fun n => (F n).map_distinguished Δ hΔ
   let ψ := productTriangleDifference T φ
-  exact ⟨fun h₁ h₂ => isIso₃_of_isIso₁₂ ψ hT hT h₁ h₂,
-    fun h₁ h₃ => isIso₂_of_isIso₁₃ ψ hT hT h₁ h₃,
-    fun h₂ h₃ => isIso₁_of_isIso₂₃ ψ hT hT h₂ h₃⟩
+  exact ⟨fun h₁ h₂ => Pretriangulated.isIso₃_of_isIso₁₂ ψ hT hT h₁ h₂,
+    fun h₁ h₃ => Pretriangulated.isIso₂_of_isIso₁₃ ψ hT hT h₁ h₃,
+    fun h₂ h₃ => Pretriangulated.isIso₁_of_isIso₂₃ ψ hT hT h₂ h₃⟩
 
 omit [∀ n, NatTrans.CommShift (τ n) ℤ] in
 /-- The zero object has `R lim Fₙ(0) = 0`. -/
@@ -265,8 +267,8 @@ theorem rlimZero_of_isZero {X : C} (hX : IsZero X) : rlimZero F τ X := by
 
 /-- `R lim Fₙ(-) = 0` is invariant under isomorphism. -/
 theorem rlimZero_of_iso {X Y : C} (e : X ≅ Y) (hX : rlimZero F τ X) : rlimZero F τ Y := by
-  have hΔ : Triangle.mk e.hom (0 : Y ⟶ 0) (0 : (0 : C) ⟶ X⟦(1 : ℤ)⟧) ∈ distTriang C :=
-    (Triangle.distinguished_iff_of_isZero₃ _ (isZero_zero _)).2 e.isIso_hom
+  have hΔ : Pretriangulated.Triangle.mk e.hom (0 : Y ⟶ 0) (0 : (0 : C) ⟶ X⟦(1 : ℤ)⟧) ∈ distTriang C :=
+    (Pretriangulated.Triangle.distinguished_iff_of_isZero₃ _ (isZero_zero _)).2 e.isIso_hom
   exact (rlimZero_of_distTriang _ hΔ).2.1 hX (rlimZero_of_isZero (isZero_zero C))
 
 /-- The objects `X` with `R lim Fₙ(X) = 0` are closed under isomorphism. -/
@@ -275,7 +277,7 @@ instance : (rlimZero F τ).IsClosedUnderIsomorphisms where
 
 /-- `R lim Fₙ(-) = 0` is stable under the shift by `1`. -/
 theorem rlimZero_shift_one {X : C} (hX : rlimZero F τ X) : rlimZero F τ (X⟦(1 : ℤ)⟧) :=
-  (rlimZero_of_distTriang _ (contractible_distinguished₂ X)).1 hX
+  (rlimZero_of_distTriang _ (Pretriangulated.contractible_distinguished₂ X)).1 hX
     (rlimZero_of_isZero (isZero_zero C))
 
 /-- `R lim Fₙ(-) = 0` is stable under the shift by `-1`. -/
@@ -283,7 +285,7 @@ theorem rlimZero_shift_neg_one {X : C} (hX : rlimZero F τ X) :
     rlimZero F τ (X⟦(-1 : ℤ)⟧) := by
   have h : rlimZero F τ (X⟦(-1 : ℤ)⟧⟦(1 : ℤ)⟧) :=
     rlimZero_of_iso ((shiftEquiv C (1 : ℤ)).counitIso.app X).symm hX
-  exact (rlimZero_of_distTriang _ (contractible_distinguished₂ (X⟦(-1 : ℤ)⟧))).2.2
+  exact (rlimZero_of_distTriang _ (Pretriangulated.contractible_distinguished₂ (X⟦(-1 : ℤ)⟧))).2.2
     (rlimZero_of_isZero (isZero_zero C)) h
 
 /-- `R lim Fₙ(-) = 0` is stable under every shift. -/
@@ -325,3 +327,4 @@ end TriangulatedTower
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

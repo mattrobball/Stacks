@@ -97,11 +97,11 @@ namespace AlgebraicGeometry
 /-- **The normalization of a reduced algebraic scheme, as a morphism of objects over `Spec k`.**
 This is the morphism [Stacks, Tag 0C1L] factors, in the form
 `AlgebraicGeometry.isElementaryChain_normalizationOverField` states it. -/
-abbrev normalizationOver (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
+abbrev _root_.Stacks.AlgebraicGeometry.normalizationOver (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))] :
-    Over.mk (normalizationOverField k (X ↘ Spec (.of k)) ≫ (X ↘ Spec (.of k))) ⟶
+    Over.mk (Stacks.AlgebraicGeometry.normalizationOverField k (X ↘ Spec (.of k)) ≫ (X ↘ Spec (.of k))) ⟶
       Over.mk (X ↘ Spec (.of k)) :=
-  Over.homMk (normalizationOverField k (X ↘ Spec (.of k))) rfl
+  Over.homMk (Stacks.AlgebraicGeometry.normalizationOverField k (X ↘ Spec (.of k))) rfl
 
 end AlgebraicGeometry
 
@@ -114,12 +114,12 @@ singular locus is closed, being the complement of the regular locus, which is op
 scheme of dimension at most one; and it contains no irreducible component, since the generic
 point of a component of a reduced scheme is regular. In a space of dimension at most one every
 point of such a closed set is closed. -/
-theorem isClosed_singleton_of_not_isRegularLocalRing {X : Scheme.{u}} [IsReduced X]
+theorem isClosed_singleton_of_not_isRegularLocalRing {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X ≤ 1) {x : X}
     (hsing : ¬ IsRegularLocalRing (X.presheaf.stalk x)) : IsClosed ({x} : Set X) :=
   Stacks.Topology.Dimension.isClosed_singleton_of_not_irreducibleComponent_subset hdim
-    (isOpen_regularLocus_of_isNagataScheme X hNagata hdim).isClosed_compl
-    (fun _ hC ↦ not_subset_singularLocus_of_mem_irreducibleComponents X hC) hsing
+    (AlgebraicGeometry.isOpen_regularLocus_of_isNagataScheme X hNagata hdim).isClosed_compl
+    (fun _ hC ↦ AlgebraicGeometry.not_subset_singularLocus_of_mem_irreducibleComponents X hC) hsing
 
 /-- A chain of glueings `f : Y' ⟶ Y` is a tower of glueings joining `Y` to a scheme isomorphic to
 `Y'`. -/
@@ -143,12 +143,12 @@ squishing produces a non-seminormal completion, while seminormality of the compl
 travels up the chain through every glueing. -/
 private theorem isGlueingChain_of_isElementaryChain {k : Type u} [Field k] [IsAlgClosed k]
     {X' X : Over (Spec (.of k))} {f : X' ⟶ X} (hchain : IsElementaryChain k f)
-    (hft : LocallyOfFiniteType X.hom) (hred : IsReduced X'.left)
+    (hft : LocallyOfFiniteType X.hom) (hred : AlgebraicGeometry.IsReduced X'.left)
     (hsemi : ∀ z : X.left, IsClosed ({z} : Set X.left) →
-      IsSeminormalRing (Scheme.completedLocalRing X.left z)) :
+      IsSeminormalRing (AlgebraicGeometry.Scheme.completedLocalRing X.left z)) :
     IsGlueingChain k f ∧
       ∀ z : X'.left, IsClosed ({z} : Set X'.left) →
-        IsSeminormalRing (Scheme.completedLocalRing X'.left z) := by
+        IsSeminormalRing (AlgebraicGeometry.Scheme.completedLocalRing X'.left z) := by
   induction hchain with
   | @of_isIso Y' Y g hg =>
     have := hg
@@ -186,12 +186,12 @@ completed local ring at every closed point is a multicross ring or a field, and 
 point, which is closed, it is therefore a multicross ring with at least two branches. -/
 theorem forall_isMulticrossSingularity_of_isGlueingChain (k : Type u) [Field k] [IsAlgClosed k]
     (X : Scheme.{u}) [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))]
-    [IsReduced X] (hdim : topologicalKrullDim X ≤ 1)
-    (h : IsGlueingChain k (normalizationOver k X)) :
+    [AlgebraicGeometry.IsReduced X] (hdim : topologicalKrullDim X ≤ 1)
+    (h : IsGlueingChain k (AlgebraicGeometry.normalizationOver k X)) :
     ∀ x : X, ¬ IsRegularLocalRing (X.presheaf.stalk x) → IsMulticrossSingularity k X x := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
-  have hNagata := isNagataScheme_of_locallyOfFiniteType_over_field k (X ↘ Spec (.of k))
-  have hreg : IsRegular (normalizationSchemeOverField k (X ↘ Spec (.of k))) :=
+  have hNagata := AlgebraicGeometry.isNagataScheme_of_locallyOfFiniteType_over_field k (X ↘ Spec (.of k))
+  have hreg : AlgebraicGeometry.IsRegular (AlgebraicGeometry.normalizationSchemeOverField k (X ↘ Spec (.of k))) :=
     normalizationScheme_isRegular hNagata _ hdim
   obtain ⟨n, htower⟩ :=
     exists_isGlueingTower_of_hasGlueingTowerTo (IsGlueingChain.hasGlueingTowerTo h) hreg
@@ -209,13 +209,13 @@ tangent vectors, and no step of it is a squishing, because seminormality of the 
 propagates up the chain through the glueings while a squishing destroys it. -/
 theorem isGlueingChain_normalizationOver_of_forall_isMulticrossSingularity (k : Type u) [Field k]
     [IsAlgClosed k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    [LocallyOfFiniteType (X ↘ Spec (.of k))] [QuasiCompact (X ↘ Spec (.of k))] [IsReduced X]
+    [LocallyOfFiniteType (X ↘ Spec (.of k))] [QuasiCompact (X ↘ Spec (.of k))] [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X ≤ 1)
     (h : ∀ x : X, ¬ IsRegularLocalRing (X.presheaf.stalk x) → IsMulticrossSingularity k X x) :
-    IsGlueingChain k (normalizationOver k X) := by
+    IsGlueingChain k (AlgebraicGeometry.normalizationOver k X) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
   have hsemi : ∀ z : X, IsClosed ({z} : Set X) →
-      IsSeminormalRing (Scheme.completedLocalRing X z) := by
+      IsSeminormalRing (AlgebraicGeometry.Scheme.completedLocalRing X z) := by
     intro z hz
     by_cases hr : IsRegularLocalRing (X.presheaf.stalk z)
     · exact isSeminormalRing_completedLocalRing_of_hasMulticrossOrFieldCompletion
@@ -224,11 +224,11 @@ theorem isGlueingChain_normalizationOver_of_forall_isMulticrossSingularity (k : 
     · obtain ⟨m, hm, hc⟩ := (h z hr).exists_hasMulticrossCompletion
       exact isSeminormalRing_completedLocalRing_of_hasMulticrossOrFieldCompletion
         (Or.inr ⟨m, by omega, hc⟩)
-  have hredν : IsReduced (normalizationSchemeOverField k (X ↘ Spec (.of k))) :=
-    Scheme.isReduced_normalizationScheme X
-      (finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k)))
+  have hredν : AlgebraicGeometry.IsReduced (AlgebraicGeometry.normalizationSchemeOverField k (X ↘ Spec (.of k))) :=
+    AlgebraicGeometry.Scheme.isReduced_normalizationScheme X
+      (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k (X ↘ Spec (.of k)))
   exact (isGlueingChain_of_isElementaryChain
-    (isElementaryChain_normalizationOverField k (X ↘ Spec (.of k)) hdim)
+    (AlgebraicGeometry.isElementaryChain_normalizationOverField k (X ↘ Spec (.of k)) hdim)
     ‹_› hredν hsemi).1
 
 /-- **Every singular point of `X` is multicross if and only if the normalization of `X` is a chain
@@ -240,9 +240,9 @@ step the proof of [Stacks, Tag 0C20] leaves out ("just glue the local sequences 
 find one that works for all singular points"). -/
 theorem isGlueingChain_normalizationOver_iff_forall_isMulticrossSingularity (k : Type u)
     [Field k] [IsAlgClosed k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    [LocallyOfFiniteType (X ↘ Spec (.of k))] [QuasiCompact (X ↘ Spec (.of k))] [IsReduced X]
+    [LocallyOfFiniteType (X ↘ Spec (.of k))] [QuasiCompact (X ↘ Spec (.of k))] [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X ≤ 1) :
-    IsGlueingChain k (normalizationOver k X) ↔
+    IsGlueingChain k (AlgebraicGeometry.normalizationOver k X) ↔
       ∀ x : X, ¬ IsRegularLocalRing (X.presheaf.stalk x) → IsMulticrossSingularity k X x :=
   ⟨forall_isMulticrossSingularity_of_isGlueingChain k X hdim,
     isGlueingChain_normalizationOver_of_forall_isMulticrossSingularity k X hdim⟩

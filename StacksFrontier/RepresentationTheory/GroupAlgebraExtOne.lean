@@ -77,9 +77,10 @@ since over a genuinely larger ring the only module in `Type q` is zero and no fr
 exists.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidAlgebra
+open _root_.CategoryTheory MonoidAlgebra
 
 attribute [local instance] ModuleCat.moduleOfAlgebraModule
   ModuleCat.isScalarTower_of_algebra_moduleCat
@@ -337,7 +338,7 @@ theorem finite_extOne_of_basis [HasExt.{t} (ModuleCat.{q} (MonoidAlgebra k Γ))]
     LinearMap.shortExact_shortComplexKer (presentationMap_surjective b e)
   have : CategoryTheory.Projective S.X₂ := ModuleCat.projective_of_free e
   have : Module.Finite k (S.X₁ ⟶ N) := finite_hom_ker_presentationMap b e gens hgens hN
-  exact Abelian.Ext.finite_extOne_of_shortExact_of_projective (k := k) hS N
+  exact CategoryTheory.Abelian.Ext.finite_extOne_of_shortExact_of_projective (k := k) hS N
 
 /-- The group algebra of a finitely generated group over a field is small in the universe of
 any module over that field containing a nonzero vector.
@@ -385,3 +386,4 @@ theorem finite_extOne [Group.FG Γ] (M N : ModuleCat.{q} (MonoidAlgebra k Γ))
 end MonoidAlgebra
 
 end
+end Stacks

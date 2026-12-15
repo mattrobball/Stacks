@@ -53,28 +53,30 @@ bijection `τ`; working with the inverse map makes this multiset bookkeeping unn
 
 @[expose] public section
 
+namespace Stacks
 universe w v v' u u'
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 namespace GrothendieckGroup
 
 /-- The class of an object `X` satisfying `P` lies in the image of the map
 `K₀(P.FullSubcategory) → K₀(A)` induced by the inclusion `P.ι`: it is the image of the class of
 `X` as an object of `P.FullSubcategory`. -/
-lemma of_mem_range_map_ι {A : Type u} [Category.{v} A] [HasZeroMorphisms A]
-    (P : ObjectProperty A)
-    (hι : ∀ ⦃S : ShortComplex P.FullSubcategory⦄, S.ShortExact → (S.map P.ι).ShortExact)
+lemma of_mem_range_map_ι {A : Type u} [CategoryTheory.Category.{v} A] [HasZeroMorphisms A]
+    (P : CategoryTheory.ObjectProperty A)
+    (hι : ∀ ⦃S : CategoryTheory.ShortComplex P.FullSubcategory⦄, S.ShortExact → (S.map P.ι).ShortExact)
     {X : A} (hX : P X) : of X ∈ (map P.ι hι).range :=
-  AddMonoidHom.mem_range.2 ⟨of ⟨X, hX⟩, by rw [map_of, ObjectProperty.ι_obj]⟩
+  AddMonoidHom.mem_range.2 ⟨of ⟨X, hX⟩, by rw [map_of, CategoryTheory.ObjectProperty.ι_obj]⟩
 
 /-- If the kernel and the cokernel of `f : X ⟶ Y` satisfy `P`, then `[X] - [Y]` lies in the
 image of the map `K₀(P.FullSubcategory) → K₀(A)`, since `[X] - [Y] = [Ker f] - [Coker f]`. -/
-lemma of_sub_of_mem_range_map_ι {A : Type u} [Category.{v} A] [Abelian A]
-    (P : ObjectProperty A)
-    (hι : ∀ ⦃S : ShortComplex P.FullSubcategory⦄, S.ShortExact → (S.map P.ι).ShortExact)
+lemma of_sub_of_mem_range_map_ι {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A]
+    (P : CategoryTheory.ObjectProperty A)
+    (hι : ∀ ⦃S : CategoryTheory.ShortComplex P.FullSubcategory⦄, S.ShortExact → (S.map P.ι).ShortExact)
     {X Y : A} (f : X ⟶ Y) (hk : P (kernel f)) (hc : P (cokernel f)) :
     of X - of Y ∈ (map P.ι hι).range := by
   rw [of_sub_of_eq_of_kernel_sub_of_cokernel f]
@@ -83,9 +85,9 @@ lemma of_sub_of_mem_range_map_ι {A : Type u} [Category.{v} A] [Abelian A]
 /-- If `f : X ⟶ Y` is an isomorphism modulo a Serre class `P`, that is, its kernel and its
 cokernel satisfy `P`, then `[X] - [Y]` lies in the image of the map
 `K₀(P.FullSubcategory) → K₀(A)`. -/
-lemma of_sub_of_mem_range_map_ι_of_isoModSerre {A : Type u} [Category.{v} A] [Abelian A]
-    (P : ObjectProperty A) [P.IsSerreClass]
-    (hι : ∀ ⦃S : ShortComplex P.FullSubcategory⦄, S.ShortExact → (S.map P.ι).ShortExact)
+lemma of_sub_of_mem_range_map_ι_of_isoModSerre {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A]
+    (P : CategoryTheory.ObjectProperty A) [P.IsSerreClass]
+    (hι : ∀ ⦃S : CategoryTheory.ShortComplex P.FullSubcategory⦄, S.ShortExact → (S.map P.ι).ShortExact)
     {X Y : A} (f : X ⟶ Y) (hf : P.isoModSerre f) : of X - of Y ∈ (map P.ι hι).range := by
   obtain ⟨h₁, h₂⟩ := (P.isoModSerre_iff f).1 hf
   exact of_sub_of_mem_range_map_ι P hι f ((P.monoModSerre_iff f).1 h₁)
@@ -94,14 +96,15 @@ lemma of_sub_of_mem_range_map_ι_of_isoModSerre {A : Type u} [Category.{v} A] [A
 end GrothendieckGroup
 
 namespace ObjectProperty.SerreClassLocalization
+open scoped _root_.CategoryTheory.ObjectProperty _root_.CategoryTheory.ObjectProperty.SerreClassLocalization
 
 open GrothendieckGroup
 
-variable {A : Type u} [Category.{v} A] [Abelian A] {D : Type u'} [Category.{v'} D]
-  (L : A ⥤ D) (P : ObjectProperty A) [P.IsSerreClass]
-  [L.IsLocalization P.isoModSerre] [Preadditive D] [L.Additive]
-  (hι : ∀ ⦃S : ShortComplex P.FullSubcategory⦄, S.ShortExact → (S.map P.ι).ShortExact)
-  (hL : ∀ ⦃S : ShortComplex A⦄, S.ShortExact → (S.map L).ShortExact)
+variable {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A] {D : Type u'} [CategoryTheory.Category.{v'} D]
+  (L : A ⥤ D) (P : CategoryTheory.ObjectProperty A) [P.IsSerreClass]
+  [L.IsLocalization P.isoModSerre] [CategoryTheory.Preadditive D] [L.Additive]
+  (hι : ∀ ⦃S : CategoryTheory.ShortComplex P.FullSubcategory⦄, S.ShortExact → (S.map P.ι).ShortExact)
+  (hL : ∀ ⦃S : CategoryTheory.ShortComplex A⦄, S.ShortExact → (S.map L).ShortExact)
 
 /-- Two objects `X` and `Y` of `A` whose images under `L` are isomorphic have classes that differ
 by an element of the image of `K₀(P.FullSubcategory) → K₀(A)`. This is the roof `M ← M' → τ(M)`
@@ -109,12 +112,12 @@ of the proof of Stacks 02MX (1): the isomorphism `L X ≅ L Y` is a right fracti
 whose two arrows are isomorphisms modulo `P`, and `[X] - [Y] = ([X'] - [Y]) - ([X'] - [X])`. -/
 lemma of_sub_of_mem_range_map_ι_of_iso {X Y : A} (e : L.obj X ≅ L.obj Y) :
     of X - of Y ∈ (GrothendieckGroup.map P.ι hι).range := by
-  obtain ⟨φ, hφ⟩ := Localization.exists_rightFraction L P.isoModSerre e.hom
-  have : IsIso (L.map φ.f) := by
-    rw [← φ.map_s_comp_map L (Localization.inverts L P.isoModSerre), ← hφ]
+  obtain ⟨φ, hφ⟩ := CategoryTheory.Localization.exists_rightFraction L P.isoModSerre e.hom
+  have : CategoryTheory.IsIso (L.map φ.f) := by
+    rw [← φ.map_s_comp_map L (CategoryTheory.Localization.inverts L P.isoModSerre), ← hφ]
     infer_instance
   have h := sub_mem
-    (of_sub_of_mem_range_map_ι_of_isoModSerre P hι φ.f ((isIso_map_iff L P φ.f).1 this))
+    (of_sub_of_mem_range_map_ι_of_isoModSerre P hι φ.f ((CategoryTheory.ObjectProperty.SerreClassLocalization.isIso_map_iff L P φ.f).1 this))
     (of_sub_of_mem_range_map_ι_of_isoModSerre P hι φ.s φ.hs)
   rwa [sub_sub_sub_cancel_left] at h
 
@@ -130,8 +133,8 @@ satisfying `P` to a zero object. -/
 theorem map_comp_map_ι :
     (GrothendieckGroup.map L hL).comp (GrothendieckGroup.map P.ι hι) = 0 := by
   ext X
-  rw [AddMonoidHom.comp_apply, map_of, map_of, ι_obj, AddMonoidHom.zero_apply]
-  exact of_eq_zero_of_isZero ((isZero_obj_iff L P X.obj).2 X.property)
+  rw [AddMonoidHom.comp_apply, map_of, map_of, CategoryTheory.ObjectProperty.ι_obj, AddMonoidHom.zero_apply]
+  exact of_eq_zero_of_isZero ((CategoryTheory.ObjectProperty.SerreClassLocalization.isZero_obj_iff L P X.obj).2 X.property)
 
 /-- **Stacks 02MX (1)**, as an isomorphism: the map `K₀(A) → K₀(D)` induced by the localization
 functor `L` identifies `K₀(D)` with the quotient of `K₀(A)` by the image of
@@ -144,23 +147,23 @@ because every short exact sequence of `D` is isomorphic to the image of a short 
 @[stacks 02MX "(1) as `K₀(A)/im K₀(C) ≃ K₀(A/C)`, for any localization `L`"]
 noncomputable def grothendieckGroupEquiv :
     GrothendieckGroup A ⧸ (GrothendieckGroup.map P.ι hι).range ≃+ GrothendieckGroup D :=
-  have := Localization.essSurj L P.isoModSerre
+  have := CategoryTheory.Localization.essSurj L P.isoModSerre
   AddMonoidHom.toAddEquiv
     (QuotientAddGroup.lift _ (GrothendieckGroup.map L hL)
       ((AddMonoidHom.range_le_ker_iff _ _).2 (map_comp_map_ι L P hι hL)))
     (GrothendieckGroup.lift (fun Y ↦ QuotientAddGroup.mk (of (L.objPreimage Y))) fun S hS ↦ by
       obtain ⟨T, hT, ⟨e⟩⟩ := exists_shortExact_map_iso L P S hS
-      rw [mk_of_eq_mk_of_of_iso L P hι (L.objObjPreimageIso _).symm (asIso e.hom.τ₁).symm,
-        mk_of_eq_mk_of_of_iso L P hι (L.objObjPreimageIso _).symm (asIso e.hom.τ₂).symm,
-        mk_of_eq_mk_of_of_iso L P hι (L.objObjPreimageIso _).symm (asIso e.hom.τ₃).symm,
+      rw [mk_of_eq_mk_of_of_iso L P hι (L.objObjPreimageIso _).symm (CategoryTheory.asIso e.hom.τ₁).symm,
+        mk_of_eq_mk_of_of_iso L P hι (L.objObjPreimageIso _).symm (CategoryTheory.asIso e.hom.τ₂).symm,
+        mk_of_eq_mk_of_of_iso L P hι (L.objObjPreimageIso _).symm (CategoryTheory.asIso e.hom.τ₃).symm,
         additivity hT, QuotientAddGroup.mk_add])
     (by
       ext X
       simp only [AddMonoidHom.comp_apply, AddMonoidHom.id_apply, QuotientAddGroup.mk'_apply,
         QuotientAddGroup.lift_mk, map_of, GrothendieckGroup.lift_of]
-      exact mk_of_eq_mk_of_of_iso L P hι (L.objObjPreimageIso _).symm (Iso.refl _))
+      exact mk_of_eq_mk_of_of_iso L P hι (L.objObjPreimageIso _).symm (CategoryTheory.Iso.refl _))
     (by
-      have := hasZeroObject L P
+      have := CategoryTheory.ObjectProperty.SerreClassLocalization.hasZeroObject L P
       ext Y
       rw [AddMonoidHom.comp_apply, GrothendieckGroup.lift_of, QuotientAddGroup.lift_mk, map_of,
         AddMonoidHom.id_apply]
@@ -191,14 +194,14 @@ of `A` with `Y ≅ L X`. -/
 lemma grothendieckGroupEquiv_symm_of {Y : D} {X : A} (e : Y ≅ L.obj X) :
     (grothendieckGroupEquiv L P hι hL).symm (of Y) = QuotientAddGroup.mk (of X) := by
   rw [AddEquiv.symm_apply_eq, grothendieckGroupEquiv_mk_of]
-  have := hasZeroObject L P
+  have := CategoryTheory.ObjectProperty.SerreClassLocalization.hasZeroObject L P
   exact of_eq_of_iso e
 
 /-- The inverse of `grothendieckGroupEquiv` sends `[L X]` to the class of `[X]`. -/
 @[simp]
 lemma grothendieckGroupEquiv_symm_of_obj (X : A) :
     (grothendieckGroupEquiv L P hι hL).symm (of (L.obj X)) = QuotientAddGroup.mk (of X) :=
-  grothendieckGroupEquiv_symm_of L P hι hL (Iso.refl _)
+  grothendieckGroupEquiv_symm_of L P hι hL (CategoryTheory.Iso.refl _)
 
 /-- `grothendieckGroupEquiv` composed with the projection of `K₀(A)` onto its quotient by the
 image of `K₀(P.FullSubcategory)` is the map `K₀(A) → K₀(D)` induced by `L`. -/
@@ -226,8 +229,8 @@ object. -/
 @[stacks 02MX "(1), surjectivity of `K₀(A) → K₀(A/C)`"]
 theorem grothendieckGroup_map_surjective :
     Function.Surjective (GrothendieckGroup.map L hL) := by
-  have := Localization.essSurj L P.isoModSerre
-  have := hasZeroObject L P
+  have := CategoryTheory.Localization.essSurj L P.isoModSerre
+  have := CategoryTheory.ObjectProperty.SerreClassLocalization.hasZeroObject L P
   exact GrothendieckGroup.map_surjective L hL
 
 /-- An additive map `φ` from `K₀(A)` to an additive monoid that vanishes on the image of
@@ -246,3 +249,4 @@ lemma existsUnique_comp_map_eq {G : Type w} [AddMonoid G] (φ : GrothendieckGrou
 end ObjectProperty.SerreClassLocalization
 
 end CategoryTheory
+end Stacks

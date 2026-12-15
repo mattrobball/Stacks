@@ -498,13 +498,13 @@ the Situation, independent of the four above.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGlobalSections degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGlobalSections degreeSection)
 
 universe u
 universe v w
@@ -524,7 +524,7 @@ section AmbComp
 attribute [local instance] ProjectiveSpectrum.isPrime
 attribute [local implicit_reducible] AlgebraicGeometry.Proj
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (structureSheaf)
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj (structureSheaf)
 open Stacks.SheafOfModules.OnSpace (tensorObjTmul unitSection sheaf_comp_app_apply
   leftUnitor_inv_apply whiskerRight_tmul tensorObjTmul_app_one_smul_eq_zero
   tensorObjTmul_eq_zero_of_locally)
@@ -607,7 +607,7 @@ theorem app_thickeningProj_one_restrict_eq_zero {b : A} (hb : b ∈ I)
 theorem app_thickeningProj_one_map_restrict_eq_zero {b : A} (hb : b ∈ I)
     {U V : Opens (ProjectiveSpectrum.top (Stacks.Blowup.reesGrading I))} (hV : V ≤ U) :
     ((thickeningProj I 1).val.app (op V))
-        (((structureSheaf (Stacks.Blowup.reesGrading I)).obj.map (homOfLE hV).op)
+        (((ProjectiveSpectrum.Proj.structureSheaf (Stacks.Blowup.reesGrading I)).obj.map (homOfLE hV).op)
           (((SheafOfModules.unit (blowupScheme I).ringCatSheaf).val.map
               (homOfLE (le_top : U ≤ ⊤)).op)
             ((Stacks.Blowup.toSpec I).appTop.hom
@@ -634,7 +634,7 @@ theorem app_thickeningTwistProj (n q : ℕ) (U : (Opens (blowupScheme I).carrier
       (thickeningProj I n ▷ blowupTwist I q) U z).trans
     ((congrArg (fun w : (𝟙_ ((blowupScheme I).Modules) ⊗ blowupTwist I q).val.obj U =>
         ((thickeningProj I n ▷ blowupTwist I q).val.app U) w)
-      (leftUnitor_inv_apply (blowupScheme I).toRingedSpace (blowupTwist I q) U z)).trans
+      (SheafOfModules.OnSpace.leftUnitor_inv_apply (blowupScheme I).toRingedSpace (blowupTwist I q) U z)).trans
       (whiskerRight_tmul (blowupScheme I).toRingedSpace (thickeningProj I n)
         (blowupTwist I q) U (unitSection (blowupScheme I).toRingedSpace U 1) z))
 

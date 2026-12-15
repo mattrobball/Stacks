@@ -234,8 +234,8 @@ theorem counitCompat_mapHomotopyCategory
     (β : fL ⋙ hL ≅ gL ⋙ eL) (hβ : β = α₁ ≪≫ α₂ ≪≫ α₃.symm)
     (hτ : ∀ M, hL.map (τ.app M) ≫ adjH.counit.app (eL.obj M) =
       β.hom.app (gR.obj M) ≫ eL.map (adjG.counit.app M)) :
-    CounitCompat (Adjunction.mapHomotopyCategoryAdjunction adjG (ComplexShape.up ℤ))
-      (Adjunction.mapHomotopyCategoryAdjunction adjH (ComplexShape.up ℤ))
+    CounitCompat (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adjG (ComplexShape.up ℤ))
+      (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adjH (ComplexShape.up ℤ))
       (fK := fL.mapHomotopyCategory (ComplexShape.up ℤ))
       (eK := eL.mapHomotopyCategory (ComplexShape.up ℤ))
       (PK := PL.mapHomotopyCategory (ComplexShape.up ℤ))
@@ -249,7 +249,7 @@ theorem counitCompat_mapHomotopyCategory
   obtain ⟨I, rfl⟩ := HomotopyCategory.quotient_obj_surjective K
   have hc : (hL.mapHomologicalComplex (ComplexShape.up ℤ)).map
         ((NatTrans.mapHomologicalComplex τ (ComplexShape.up ℤ)).app I) ≫
-      (Adjunction.mapHomologicalComplexAdjunction adjH (ComplexShape.up ℤ)).counit.app
+      (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adjH (ComplexShape.up ℤ)).counit.app
         ((eL.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) =
       ((NatTrans.mapHomologicalComplex α₁.hom (ComplexShape.up ℤ)).app
           ((gR.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) ≫
@@ -258,7 +258,7 @@ theorem counitCompat_mapHomotopyCategory
         (NatTrans.mapHomologicalComplex α₃.inv (ComplexShape.up ℤ)).app
           ((gR.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) ≫
       (eL.mapHomologicalComplex (ComplexShape.up ℤ)).map
-        ((Adjunction.mapHomologicalComplexAdjunction adjG (ComplexShape.up ℤ)).counit.app I) := by
+        ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adjG (ComplexShape.up ℤ)).counit.app I) := by
     ext n : 1
     exact (hτ (I.X n)).trans (by simp only [Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app]; rfl)
   have := congrArg (HomotopyCategory.quotient Y (ComplexShape.up ℤ)).map hc
@@ -302,12 +302,12 @@ theorem isIso_comp_rightDerivedFunctorPlusUnit_iff
         α.app ((HomotopyCategory.Plus.ι C).obj M)) := by
   have e : DerivedCategory.Plus.ι.map
       (DerivedCategory.Plus.Qh.map x ≫ F'.rightDerivedFunctorPlusUnith.app M) ≫
-        (Functor.boundedDerivedIso F' RF' α hres).hom.app (DerivedCategory.Plus.Qh.obj M) =
+        (CategoryTheory.Functor.boundedDerivedIso F' RF' α hres).hom.app (DerivedCategory.Plus.Qh.obj M) =
       DerivedCategory.Qh.map x.hom ≫ α.app ((HomotopyCategory.Plus.ι C).obj M) := by
-    rw [Functor.map_comp, Category.assoc, Functor.boundedDerivedIso_hom_app F' RF' α hres M]
+    rw [Functor.map_comp, Category.assoc, CategoryTheory.Functor.boundedDerivedIso_hom_app F' RF' α hres M]
     rfl
   refine (isIso_iff_of_reflects_iso _ DerivedCategory.Plus.ι).symm.trans
-    ((isIso_comp_right_iff _ ((Functor.boundedDerivedIso F' RF' α hres).hom.app
+    ((isIso_comp_right_iff _ ((CategoryTheory.Functor.boundedDerivedIso F' RF' α hres).hom.app
       (DerivedCategory.Plus.Qh.obj M))).symm.trans ?_)
   exact Iff.of_eq (congrArg IsIso e)
 
@@ -403,8 +403,8 @@ of `pushforwardCompIso` (`conjugateEquiv_pullbackCompModulesIso_hom`). -/
 def pullbackCompModulesIso {W X S : Scheme.{u}} (p : W ⟶ X) (f : X ⟶ S) :
     (ringedToposHom Λ f).pullbackTopos ⋙ (ringedToposHom Λ p).pullbackTopos ≅
       (ringedToposHom Λ (p ≫ f)).pullbackTopos :=
-  RingedToposSiteHom.pullbackToposCompIso (ringedToposHom Λ p) (ringedToposHom Λ f) ≪≫
-    RingedToposSiteHom.pullbackToposIsoOfIso (fSharpCompatible_comp Λ p f)
+  AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso (ringedToposHom Λ p) (ringedToposHom Λ f) ≪≫
+    AlgebraicGeometry.RingedToposSiteHom.pullbackToposIsoOfIso (fSharpCompatible_comp Λ p f)
 
 /-- `pullbackCompModulesIso` is the conjugate of `pushforwardCompIso`. -/
 theorem conjugateEquiv_pullbackCompModulesIso_hom {W X S : Scheme.{u}} (p : W ⟶ X)
@@ -415,15 +415,15 @@ theorem conjugateEquiv_pullbackCompModulesIso_hom {W X S : Scheme.{u}} (p : W �
         (pullbackCompModulesIso Λ p f).hom = (pushforwardCompIso Λ p f).hom := by
   have h₁ : conjugateEquiv (ringedToposHom Λ (p ≫ f)).pullbackPushforwardAdjunctionTopos
       ((ringedToposHom Λ f).comp (ringedToposHom Λ p)).pullbackPushforwardAdjunctionTopos
-      (RingedToposSiteHom.pullbackToposIsoOfIso (fSharpCompatible_comp Λ p f)).hom =
-        (RingedToposSiteHom.pushforwardToposIsoOfIso (fSharpCompatible_comp Λ p f)).inv :=
+      (AlgebraicGeometry.RingedToposSiteHom.pullbackToposIsoOfIso (fSharpCompatible_comp Λ p f)).hom =
+        (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposIsoOfIso (fSharpCompatible_comp Λ p f)).inv :=
     Stacks.CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_hom _ _ _
   have h₂ : conjugateEquiv
       ((ringedToposHom Λ f).comp (ringedToposHom Λ p)).pullbackPushforwardAdjunctionTopos
       ((ringedToposHom Λ f).pullbackPushforwardAdjunctionTopos.comp
         (ringedToposHom Λ p).pullbackPushforwardAdjunctionTopos)
-      (RingedToposSiteHom.pullbackToposCompIso (ringedToposHom Λ p) (ringedToposHom Λ f)).hom =
-        (RingedToposSiteHom.pushforwardToposCompIso (ringedToposHom Λ p)
+      (AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso (ringedToposHom Λ p) (ringedToposHom Λ f)).hom =
+        (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso (ringedToposHom Λ p)
           (ringedToposHom Λ f)).hom :=
     Equiv.apply_symm_apply _ _
   rw [pullbackCompModulesIso, Iso.trans_hom, ← conjugateEquiv_comp
@@ -579,7 +579,7 @@ theorem pullbackCompIso_hom_app_comp_comparison {W X S : Scheme.{u}} (p : W ⟶ 
     (ringSheaf (ringedTopos Λ W).O)) (ComplexShape.up ℤ) with hqW
   let := Stacks.Cohomology.DerivedPullbackOnRingedTopoi.hasLeftDerivedFunctor_pullbackOnHomotopy
     (X := ringedTopos Λ W) (Y := ringedTopos Λ S) ((ringedToposHom Λ f).comp (ringedToposHom Λ p))
-    (RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom Λ p)
+    (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom Λ p)
       (isMorphismOfSites_ringedToposHom Λ f))
   have : ((ringedToposHom Λ f).comp (ringedToposHom Λ p)).pushforwardTopos.Additive :=
     have := ((ringedToposHom Λ f).comp
@@ -608,12 +608,12 @@ theorem pullbackCompIso_hom_app_comp_comparison {W X S : Scheme.{u}} (p : W ⟶ 
     have e₁ : (pullbackOnHomotopyIsoOfIso (fSharpCompatible_comp Λ p f)).hom.app J =
         DerivedCategory.Qh.map (qW.map
           ((NatTrans.mapHomologicalComplex
-            (RingedToposSiteHom.pullbackToposIsoOfIso (fSharpCompatible_comp Λ p f)).hom
+            (AlgebraicGeometry.RingedToposSiteHom.pullbackToposIsoOfIso (fSharpCompatible_comp Λ p f)).hom
               (ComplexShape.up ℤ)).app I)) := rfl
     have e₂ : (pullbackOnHomotopyCompIso
         (ringedToposHom Λ p) (ringedToposHom Λ f)).hom.app J =
         qW.map ((Functor.mapHomologicalComplexCompIso
-          (RingedToposSiteHom.pullbackToposCompIso (ringedToposHom Λ p) (ringedToposHom Λ f))
+          (AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso (ringedToposHom Λ p) (ringedToposHom Λ f))
             (ComplexShape.up ℤ)).hom.app I) := rfl
     rw [e₁, e₂]
     erw [← Functor.map_comp, ← Functor.map_comp]

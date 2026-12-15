@@ -39,23 +39,25 @@ local rings is local, so the induced map is faithfully flat.
 * [Stacks Project, Tag 033I](https://stacks.math.columbia.edu/tag/033I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local rings of a normal scheme are integrally closed. This is the field
 `AlgebraicGeometry.IsNormal.stalk_normal`, made available to instance search. -/
-instance IsNormal.instIsIntegrallyClosedStalk {X : Scheme.{u}} [IsNormal X] (x : X) :
+instance IsNormal.instIsIntegrallyClosedStalk {X : AlgebraicGeometry.Scheme.{u}} [IsNormal X] (x : X) :
     IsIntegrallyClosed (X.presheaf.stalk x) :=
   IsNormal.stalk_normal x
 
 /-- A flat morphism of schemes induces a faithfully flat map on local rings: the map is flat,
 and a map of local rings induced by a morphism of schemes is local. -/
-theorem Flat.faithfullyFlat_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] (x : X) :
+theorem Flat.faithfullyFlat_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] (x : X) :
     (f.stalkMap x).hom.FaithfullyFlat := by
   let : Algebra (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) := (f.stalkMap x).hom.toAlgebra
   have : Module.Flat (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
@@ -67,3 +69,4 @@ theorem Flat.faithfullyFlat_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] (
 end AlgebraicGeometry
 
 end
+end Stacks

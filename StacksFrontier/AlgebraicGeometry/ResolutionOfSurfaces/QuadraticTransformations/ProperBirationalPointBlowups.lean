@@ -136,16 +136,16 @@ public theorem FactorsAsPointBlowups.compChain {Y W Z : Scheme.{u}} {T : Set Y} 
 public theorem factorsAsPointBlowups_blowUpToBase {Y : Scheme.{u}} (y : Y)
     (hy : IsClosed ({y} : Set Y)) :
     FactorsAsPointBlowups Y Set.univ
-      (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)))
-      (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) :=
+      (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)))
+      (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) :=
   (FactorsAsPointBlowups.refl _).step _ hy trivial
 
 /-- The point blowup chain consisting of the blowup at one closed point. -/
 public theorem pointBlowupChain_blowUpToBase {Y : Scheme.{u}} (y : Y)
     (hy : IsClosed ({y} : Set Y)) :
     PointBlowupChain Y Set.univ
-      (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)))
-      (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) := by
+      (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)))
+      (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) := by
   simpa using (PointBlowupChain.refl (X := Y) (T := (Set.univ : Set Y))).step y hy trivial
 
 /-- The induction step of [Stacks, Tag 0C5R], in the direction that holds unconditionally: a
@@ -153,10 +153,10 @@ morphism which factors through the blowup at a closed point by a morphism that i
 sequence of blowups at closed points is a sequence of blowups at closed points. -/
 public theorem factorsAsPointBlowups_of_comp_blowUpToBase {X Y : Scheme.{u}} {f : X ⟶ Y}
     (y : Y) (hy : IsClosed ({y} : Set Y))
-    {g : X ⟶ blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))}
-    (hg : g ≫ blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f)
+    {g : X ⟶ AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))}
+    (hg : g ≫ AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f)
     (hgfac : FactorsAsPointBlowups
-      (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) Set.univ X g) :
+      (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) Set.univ X g) :
     FactorsAsPointBlowups Y Set.univ X f :=
   (hgfac.compChain (pointBlowupChain_blowUpToBase y hy) fun _ _ => trivial).congr hg
 
@@ -181,21 +181,21 @@ public theorem factorsAsPointBlowups_of_pointBlowupStep
     (blowUpSurface : ∀ (A : Scheme.{u}) (a : A) (ha : IsClosed ({a} : Set A)),
       IsIntegralRegularSurface A →
         IsIntegralRegularSurface
-          (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))))
+          (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))))
     (step : ∀ (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g → ¬ IsIso g →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g → ¬ IsIso g →
         ∃ (a : A) (ha : IsClosed ({a} : Set A))
-          (g' : B ⟶ blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))),
-          g' ≫ blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)) = g ∧
-            IsProper g' ∧ IsBirational g' ∧
-              μ (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) B g' <
+          (g' : B ⟶ AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))),
+          g' ≫ AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)) = g ∧
+            IsProper g' ∧ AlgebraicGeometry.IsBirational g' ∧
+              μ (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) B g' <
                 μ A B g)
     {X Y : Scheme.{u}} (f : X ⟶ Y) (hY : IsIntegralRegularSurface Y)
-    (hX : IsIntegralRegularSurface X) (hproper : IsProper f) (hbirational : IsBirational f) :
+    (hX : IsIntegralRegularSurface X) (hproper : IsProper f) (hbirational : AlgebraicGeometry.IsBirational f) :
     FactorsAsPointBlowups Y Set.univ X f := by
   classical
   suffices H : ∀ (m : ℕ) (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g → μ A B g = m →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g → μ A B g = m →
       FactorsAsPointBlowups A Set.univ B g by
     exact H (μ Y X f) Y X f hY hX hproper hbirational rfl
   intro m
@@ -225,7 +225,7 @@ public theorem vanishingIdeal_singleton_ne_bot {W : Scheme.{u}}
     ⟨fun a b => (hcoe ▸ Set.mem_univ a : a ∈ ({w} : Set W)).trans
       (hcoe ▸ Set.mem_univ b : b ∈ ({w} : Set W)).symm⟩
   have hne : Nonempty W := ⟨w⟩
-  rw [topologicalKrullDim_eq_zero_of_subsingleton] at hdim
+  rw [AlgebraicGeometry.topologicalKrullDim_eq_zero_of_subsingleton] at hdim
   exact absurd hdim (by norm_num)
 
 end Stacks.ResolutionOfSurfaces

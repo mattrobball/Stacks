@@ -61,9 +61,10 @@ an irreducible set meeting `U(g)` under an open immersion is irreducible
 * [Stacks Project, Tag 0B2W](https://stacks.math.columbia.edu/tag/0B2W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -205,7 +206,7 @@ public theorem topologicalKrullDim_endProjectionImage_le (g : V →ₗ[k] V)
       LocallyOfFiniteType.isLocallyNoetherian (projectiveSpaceOfModuleToSpec k V)
     have : CompactSpace (projectiveSpaceOfModule k V) :=
       QuasiCompact.compactSpace_of_compactSpace (projectiveSpaceOfModuleToSpec k V)
-    have : IsNoetherian (projectiveSpaceOfModule k V) := {}
+    have : AlgebraicGeometry.IsNoetherian (projectiveSpaceOfModule k V) := {}
     have : NoetherianSpace (projectiveSpaceOfModule k V) := inferInstance
     exact (endDomain k V g).ι.isOpenEmbedding.isEmbedding.isInducing.noetherianSpace
   have h := topologicalKrullDim_closure_image_le k (endProjection k V g)
@@ -234,3 +235,4 @@ public theorem isIrreducible_endProjectionImage (g : V →ₗ[k] V)
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

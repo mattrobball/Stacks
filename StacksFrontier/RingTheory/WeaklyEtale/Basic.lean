@@ -4,6 +4,7 @@ public import Mathlib.RingTheory.Etale.Weakly
 
 @[expose] public section
 
+namespace Stacks
 universe u₁ u₂ u₃
 
 /-!
@@ -43,6 +44,7 @@ expressed by `Algebra A B`, `Algebra B C`, `Algebra A C` and `IsScalarTower A B 
 open scoped TensorProduct
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- Flatness of the multiplication map (codiagonal) `μ_{S/R} : S ⊗[R] S → S`, i.e.
 flatness of `S` as a module over `S ⊗[R] S` via `s₁ ⊗ s₂ ↦ s₁ s₂`. This is the
@@ -125,3 +127,4 @@ theorem mulFlat_comp (A : Type u₁) (B : Type u₂) (C : Type u₃) [CommRing A
     [CommRing C] [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
     (hAB : Algebra.MulFlat A B) (hBC : Algebra.MulFlat B C) : Algebra.MulFlat A C := by
   exact Algebra.MulFlat.trans A B C hAB hBC
+end Stacks

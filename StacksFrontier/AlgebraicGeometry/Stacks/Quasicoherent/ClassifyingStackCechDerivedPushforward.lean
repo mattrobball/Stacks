@@ -29,23 +29,25 @@ the Čech complex computes `Rf_*`
   `Rf_*(𝒪_𝒳[0]) ≅ Q(K)`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open AlgebraicGeometry.Stack.ClassifyingAtlasCech Stacks.Examples
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.ClassifyingZModTwo
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} (hS : C.Contains S)
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} (hS : C.Contains S)
 
 /-- The direct image along the structure morphism is additive, as it preserves finite limits. -/
 instance additive_fppfModuleSheafPushforwardOfStacks_structureMap :
@@ -107,8 +109,8 @@ def derivedPushforwardStructureModuleIso :
   (fppfDerivedPushforwardOfStacks C S hS (structureMap.{u, w} hS)).mapIso
       ((DerivedCategory.Plus.singleFunctorιIso _ 0).app (structureModule.{u, w} hS)).symm ≪≫
     ((fppfDerivedPushforwardPlusOfStacksCompιIso C S hS (structureMap.{u, w} hS)).app _).symm ≪≫
-    (fppfModuleSheafPushforwardOfStacks C S hS
-        (structureMap.{u, w} hS)).rightDerivedFunctorPlusSingleIsoOfFunctorialResolution
+    (CategoryTheory.Functor.rightDerivedFunctorPlusSingleIsoOfFunctorialResolution (fppfModuleSheafPushforwardOfStacks C S hS
+        (structureMap.{u, w} hS)))
       (cechComplex.{u, w} hS)
       (classifyingCechAugmentation.{u, w} _ (isSmooth_constantZModTwoGroup hS))
       (fun I _ => quasiIso_classifyingCechAugmentation_app.{u, w} _ _ I)
@@ -126,3 +128,4 @@ end Derived
 end AlgebraicGeometry.Stack.ClassifyingZModTwo
 
 end
+end Stacks

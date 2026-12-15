@@ -92,7 +92,7 @@ comparison `hE`, and no statement below consumes them.
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.ProjectiveBundleQuotients
 

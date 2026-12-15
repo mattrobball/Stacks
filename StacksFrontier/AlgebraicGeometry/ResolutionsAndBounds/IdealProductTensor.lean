@@ -82,7 +82,7 @@ open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry Topological
 open Stacks.AlgebraicGeometry.IdealPower
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 open Stacks.SheafOfModules.TensorUnit
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
   (tensorSheafUnitLeftIso tensorSheafUnitLeftIso_hom_toTensorSheafSection)
 
 universe u
@@ -90,7 +90,7 @@ universe u
 noncomputable section
 
 /-- **An element of a product of two ideals is a finite sum of products.** -/
-theorem Ideal.exists_sum_mul_of_mem_mul {R : Type*} [CommRing R] {I J : Ideal R} {x : R}
+theorem _root_.Stacks.Ideal.exists_sum_mul_of_mem_mul {R : Type*} [CommRing R] {I J : Ideal R} {x : R}
     (hx : x ∈ I * J) :
     ∃ (m : ℕ) (a b : Fin m → R), (∀ j, a j ∈ I) ∧ (∀ j, b j ∈ J) ∧ x = ∑ j, a j * b j := by
   refine Submodule.mul_induction_on hx (fun u hu v hv ↦ ⟨1, fun _ ↦ u, fun _ ↦ v,

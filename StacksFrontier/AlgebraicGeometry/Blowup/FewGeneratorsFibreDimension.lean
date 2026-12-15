@@ -132,7 +132,7 @@ private theorem topologicalKrullDim_fiber_le_of_iSup_opensRange {X S : Scheme.{u
     (h : ∀ i, topologicalKrullDim ((c i ≫ f).fiber y) ≤ n) :
     topologicalKrullDim (f.fiber y) ≤ n := by
   rw [IsHomeomorph.topologicalKrullDim_eq _ (f.fiberHomeo y).isHomeomorph,
-    topologicalKrullDim_eq_iSup_localKrullDim]
+    TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun x => ?_
   obtain ⟨i, hi⟩ : ∃ i, x.val ∈ (c i).opensRange := by
     have hx : x.val ∈ (⨆ i, (c i).opensRange) := by rw [hc]; trivial
@@ -149,7 +149,7 @@ private theorem topologicalKrullDim_fiber_le_of_iSup_opensRange {X S : Scheme.{u
     exact w.val.property⟩
   have hval : IsInducing (fun w : W => (w.val.val : X)) :=
     IsInducing.subtypeVal.comp IsInducing.subtypeVal
-  calc localKrullDim (f ⁻¹' {y}) x
+  calc TopologicalSpace.localKrullDim (f ⁻¹' {y}) x
       ≤ topologicalKrullDim W := iInf_le_of_le W (iInf_le_of_le hW (iInf_le _ hi))
     _ ≤ topologicalKrullDim (c i '' Q) :=
         (IsInducing.subtypeVal.of_comp_iff.mp hval : IsInducing r).topologicalKrullDim_le
@@ -197,9 +197,9 @@ theorem topologicalKrullDim_fiber_blowUpToBase_lt_of_eq_span (R : Type u) [CommR
     obtain ⟨y', rfl⟩ : y ∈ Set.range e := by
       rw [IsAffineOpen.range_fromSpec]
       trivial
-    rw [← topologicalKrullDim_fiber_eq_of_square _ _ (Homeomorph.refl _) e
+    rw [← AlgebraicGeometry.topologicalKrullDim_fiber_eq_of_square _ _ (Homeomorph.refl _) e
       e.isOpenEmbedding.injective (fun x => Scheme.Hom.comp_apply _ _ x) y']
-    refine (topologicalKrullDim_fiber_specMap_eq Γ(Spec (CommRingCat.of R), U.val)
+    refine (AlgebraicGeometry.topologicalKrullDim_fiber_specMap_eq Γ(Spec (CommRingCat.of R), U.val)
       (affineBlowup (J.ideal U) (a i)) y').trans_le ?_
     have : y'.asIdeal.IsPrime := y'.isPrime
     have key : ∀ K : Ideal Γ(Spec (CommRingCat.of R), U.val), K = Ideal.span (Set.range a) →
@@ -222,7 +222,7 @@ theorem topologicalKrullDim_fiber_algebraicGeometry_blowUpToBase_lt_of_eq_span (
         < (d : WithBot ℕ∞) := by
   intro y
   set J := Stacks.LocalCohomology.specIdealSheaf R (Ideal.span (Set.range g))
-  have h := topologicalKrullDim_fiber_eq_of_square (AlgebraicGeometry.blowUpToBase J)
+  have h := AlgebraicGeometry.topologicalKrullDim_fiber_eq_of_square (AlgebraicGeometry.blowUpToBase J)
     (Stacks.Blowup.blowUpToBase J) (Scheme.homeoOfIso (blowUpIso J)) (𝟙 _)
     Function.injective_id (fun x => by
       rw [Scheme.homeoOfIso_apply, ← Scheme.Hom.comp_apply, blowUpIso_hom_comp]

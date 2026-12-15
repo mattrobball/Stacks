@@ -58,15 +58,17 @@ symmetry of a fibre product.  The full stack condition of Stacks 04WN for `p` is
 * [Stacks Project, Tag 0D25](https://stacks.math.columbia.edu/tag/0D25)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (s : PicardSituation B S hS)
 
@@ -152,3 +154,4 @@ theorem picardStackBasedCategory_fiber_isGroupoid (U : BigFppfOver B S hS) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

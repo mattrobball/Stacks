@@ -37,16 +37,18 @@ transported along isomorphisms and produced by the glueing data of the problem s
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ Scheme.{u}))
-  [HasSheafify (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) (Type u)]
+variable {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+  [HasSheafify (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (Type u)]
 
 /-- **A presentation of a presheaf as the limit of a system of étale quotients of finite type.**
 A directed set `I`, an inverse system over it of étale equivalence relations `(V_i, R_i)` on
@@ -56,30 +58,30 @@ every `R_i` quasi-compact; limits `V = lim V_i` and `R = lim R_i` in schemes; an
 étale morphism `V ⟶ X` whose kernel pair is `R`. These are the hypotheses of
 `AlgebraicGeometry.Space.EtaleRelationSystem.hasNoetherianApproximation`, the form in which the
 proof of Stacks 07SU carries the open subspace reached at each step of its induction. -/
-structure QuotientApproximation (X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) where
+structure QuotientApproximation (X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) where
   /-- The directed set indexing the system. -/
   I : Type u
   [preorder : Preorder I]
   [nonempty : Nonempty I]
   [isDirected : IsDirected I (· ≤ ·)]
   /-- The system of étale equivalence relations. -/
-  E : EtaleRelationSystem B (⊤_ Scheme.{u}) hZ Iᵒᵖ
+  E : EtaleRelationSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Iᵒᵖ
   /-- The transition morphisms `V_i ⟶ V_{i'}` are affine. -/
   hobj : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (E.obj.map g))
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (E.obj.map g))
   /-- Every `V_i` is quasi-compact. -/
-  hcpt : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (E.obj.obj j))
+  hcpt : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (E.obj.obj j))
   /-- Every `V_i` is locally of finite type over `Spec ℤ`. -/
-  hlft : ∀ j, LocallyOfFiniteType
-    (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (E.obj.obj j)))
+  hlft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType
+    (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (E.obj.obj j)))
   /-- Every `R_i` is quasi-compact. -/
-  hrel : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (E.rel.obj j))
+  hrel : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (E.rel.obj j))
   /-- The limit `V = lim V_i`. -/
   cV : Cone E.obj
-  hV : IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone cV)
+  hV : IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone cV)
   /-- The limit `R = lim R_i`. -/
   cR : Cone E.rel
-  hR : IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone cR)
+  hR : IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone cR)
   /-- The limit of the source maps. -/
   sL : cR.pt ⟶ cV.pt
   /-- The limit of the target maps. -/
@@ -92,24 +94,24 @@ structure QuotientApproximation (X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ 
   hf : IsPullback (yoneda.map tL) (yoneda.map sL) f f
   /-- The atlas `V ⟶ X` is surjective. -/
   hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ))) f
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))) f
   /-- The atlas `V ⟶ X` is étale. -/
   hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ))) f
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))) f
 
 namespace QuotientApproximation
 
-variable {hZ} {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (A : QuotientApproximation hZ X)
+variable {hZ} {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (A : QuotientApproximation hZ X)
 
 attribute [instance] preorder nonempty isDirected
 
 include A in
 /-- **A presheaf presented by a system of étale quotients has a Noetherian approximation.** -/
 theorem hasNoetherianApproximation
-    (hX : Presheaf.IsSheaf (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) X) :
-    HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X :=
+    (hX : Presheaf.IsSheaf (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) X) :
+    HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X :=
   EtaleRelationSystem.hasNoetherianApproximation B hZ A.E A.hobj A.hcpt A.hlft A.hrel A.cV A.hV A.cR
     A.hR A.sL A.tL A.hs A.ht hX A.f A.hf A.hsurj A.hetale
 
@@ -137,7 +139,7 @@ noncomputable def ofIso (e : X ≅ Y) : QuotientApproximation hZ Y where
 
 /-- Each quotient `V_i / R_i` is quasi-compact. -/
 lemma isQuasiCompactSpace_quotient (j : A.Iᵒᵖ) :
-    IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (A.E.quotient.obj j) :=
+    IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.E.quotient.obj j) :=
   ⟨A.E.obj.obj j, A.E.toQuotient.app j, A.hcpt j,
     quotientMap_surjective_unconditional B _ hZ (A.E.s.app j) (A.E.t.app j),
     (isEtale_iff_presheaf_of_yoneda B _ hZ _).2
@@ -145,12 +147,12 @@ lemma isQuasiCompactSpace_quotient (j : A.Iᵒᵖ) :
 
 /-- Each quotient `V_i / R_i` is absolutely quasi-separated. -/
 lemma isAbsolutelyQuasiSeparated_quotient (j : A.Iᵒᵖ) :
-    IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (A.E.quotient.obj j) := by
+    IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (A.E.quotient.obj j) := by
   have := A.hlft j
-  exact AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_quotient B (⊤_ Scheme.{u}) hZ hZ _ _
+  exact AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_quotient B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ _ _
     (quasiSeparatedSpace_of_locallyOfFiniteType_terminal _) (A.hrel j)
 
-omit [HasSheafify (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (Type u)] in
 include A in
 /-- **A presentation can be taken with a small index set**, smaller than the size cutoff of the
 site (`AlgebraicGeometry.Space.EtaleRelationSystem.exists_small_reindex`). -/
@@ -180,27 +182,27 @@ theorem exists_small : ∃ A' : QuotientApproximation hZ X, #A'.I < B.cutoff := 
 
 /-- The system of quotients of a presentation with a small index set has bounded charts. -/
 theorem chartsBounded_of_small (hI : #A.I < B.cutoff) :
-    ChartsBounded B (⊤_ Scheme.{u}) hZ A.E.quotient :=
+    ChartsBounded B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ A.E.quotient :=
   A.E.chartsBounded hI A.hobj (fun _ => terminal.from _) (fun _ => terminal.comp_from _) A.hlft
 
 /-- The presented presheaf is the limit of the system of quotients. -/
-theorem exists_iso_limit (hX : Presheaf.IsSheaf (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) X) :
+theorem exists_iso_limit (hX : Presheaf.IsSheaf (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) X) :
     ∃ e : X ≅ limit A.E.quotient, A.f ≫ e.hom = A.E.limitToQuotient A.cV := by
-  have : IsConnected A.Iᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected A.Iᵒᵖ := IsCofiltered.isConnected _
   exact A.E.exists_iso_limit_quotient A.cV
-    (BigFppfOver.isLimit_of_isLimit_toScheme B (⊤_ Scheme.{u}) hZ A.hV) A.cR
-    (BigFppfOver.isLimit_of_isLimit_toScheme B (⊤_ Scheme.{u}) hZ A.hR) A.sL A.tL A.hs A.ht hX
+    (BigFppfOver.isLimit_of_isLimit_toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ A.hV) A.cR
+    (BigFppfOver.isLimit_of_isLimit_toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ A.hR) A.sL A.tL A.hs A.ht hX
     A.f A.hf A.hsurj A.hetale
 
-omit [HasSheafify (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (Type u)] in
 include A in
 /-- The presented presheaf is quasi-compact: it is covered by the quasi-compact limit `V`. -/
-theorem isQuasiCompactSpace : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ X := by
+theorem isQuasiCompactSpace : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X := by
   have : ∀ {i j : A.Iᵒᵖ} (g : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom
-      ((A.E.obj ⋙ BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map g) := A.hobj
-  have : ∀ j, CompactSpace ((A.E.obj ⋙ BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj j) := A.hcpt
-  have : CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj A.cV.pt) :=
-    Scheme.compactSpace_of_isLimit _ _ A.hV
+      ((A.E.obj ⋙ BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map g) := A.hobj
+  have : ∀ j, CompactSpace ((A.E.obj ⋙ BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj j) := A.hcpt
+  have : CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj A.cV.pt) :=
+    AlgebraicGeometry.Scheme.compactSpace_of_isLimit _ _ A.hV
   exact ⟨A.cV.pt, A.f, this, A.hsurj, (isEtale_iff_presheaf_of_yoneda B _ hZ _).2 A.hetale⟩
 
 end QuotientApproximation
@@ -211,16 +213,16 @@ variable {hZ}
 
 /-- **The presentation produced by the glueing data of the problem step of Stacks 07SU.** -/
 noncomputable def quotientApproximation {I : Type u} [Preorder I] [Nonempty I]
-    [IsDirected I (· ≤ ·)] {G : GluedNeighbourhoodRelationData B (⊤_ Scheme.{u}) hZ Iᵒᵖ}
+    [IsDirected I (· ≤ ·)] {G : GluedNeighbourhoodRelationData B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Iᵒᵖ}
     (L : G.LimitData)
     (hobj : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (G.ambient.map g)))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (G.ambient.map g)))
     (hcpt : ∀ j, CompactSpace (G.ambientScheme.obj j))
-    (hlft : ∀ j, LocallyOfFiniteType (terminal.from (G.ambientScheme.obj j)))
+    (hlft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (G.ambientScheme.obj j)))
     (hkp : ∀ j, CompactSpace (G.kernelPairScheme.obj j))
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ))) L.atlas) :
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))) L.atlas) :
     QuotientApproximation hZ L.space where
   I := I
   E := G.etaleRelationSystem
@@ -246,3 +248,4 @@ end GluedNeighbourhoodRelationData.LimitData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

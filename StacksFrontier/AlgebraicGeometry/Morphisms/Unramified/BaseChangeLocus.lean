@@ -46,6 +46,7 @@ finite type of the base-changed morphism is not assumed: it follows from the squ
 * [Stacks Project, Tag 02G4](https://stacks.math.columbia.edu/tag/02G4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -53,20 +54,21 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every point of `X` lies in an affine open mapping into an affine open of `Y`. -/
-private lemma exists_isAffineOpen_le_preimage {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
-    ∃ (V : Y.Opens) (_ : IsAffineOpen V) (U : X.Opens) (_ : IsAffineOpen U),
+private lemma exists_isAffineOpen_le_preimage {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
+    ∃ (V : Y.Opens) (_ : AlgebraicGeometry.IsAffineOpen V) (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U),
       x ∈ U ∧ U ≤ f ⁻¹ᵁ V ∧ f x ∈ V := by
-  obtain ⟨V, hV, hfxV, -⟩ := exists_isAffineOpen_mem_and_subset (x := f x) (U := ⊤) trivial
-  obtain ⟨U, hU, hxU, hUV⟩ := exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ V) hfxV
+  obtain ⟨V, hV, hfxV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := f x) (U := ⊤) trivial
+  obtain ⟨U, hU, hxU, hUV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ V) hfxV
   exact ⟨V, hV, U, hU, hxU, hUV, hfxV⟩
 
 /-- **Unramifiedness at a point is formal unramifiedness of the stalk map.** For a morphism
 locally of finite type, the existence of an affine chart with an unramified map of sections is
 equivalent to the chart-independent condition that the stalk map be formally unramified. -/
-private lemma unramifiedAt_iff_formallyUnramified_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (x : X) :
+private lemma unramifiedAt_iff_formallyUnramified_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     UnramifiedAt f x ↔ (f.stalkMap x).hom.FormallyUnramified := by
   constructor
   · rintro ⟨U, hU, hxU, V, hV, e, halg⟩
@@ -112,21 +114,21 @@ be a cartesian diagram of schemes with `f : X ⟶ Y` locally of finite type, and
 unramifiedness of `f'` if and only if its image `g' x'` in `X` is a point of unramifiedness
 of `f`. -/
 @[stacks 0475 "base change of the unramified locus", sga "1 I 3.5" "more general"]
-theorem unramifiedAt_iff_of_isPullback {X' X Y' Y : Scheme.{u}}
+theorem unramifiedAt_iff_of_isPullback {X' X Y' Y : AlgebraicGeometry.Scheme.{u}}
     {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    (sq : IsPullback g' f' f g) [LocallyOfFiniteType f] (x' : X') :
+    (sq : IsPullback g' f' f g) [AlgebraicGeometry.LocallyOfFiniteType f] (x' : X') :
     UnramifiedAt f (g'.base x') ↔ UnramifiedAt f' x' := by
-  have _ : LocallyOfFiniteType f' :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback sq ‹LocallyOfFiniteType f›
+  have _ : AlgebraicGeometry.LocallyOfFiniteType f' :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback sq ‹AlgebraicGeometry.LocallyOfFiniteType f›
   have hbase : g (f' x') = f (g' x') := by
-    simpa only [Scheme.Hom.comp_apply] using (congrArg (fun k : X' ⟶ Y ↦ k x') sq.w).symm
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using (congrArg (fun k : X' ⟶ Y ↦ k x') sq.w).symm
   -- affine charts: `V ∋ f (g' x')` in `Y`, `U ∋ g' x'` in `X` over `V`, `V' ∋ f' x'` in `Y'`
   -- over `V`, and the affine open `U' = g' ⁻¹ᵁ U ⊓ f' ⁻¹ᵁ V'` of `X'` containing `x'`
   obtain ⟨V, hV, U, hU, hxU, hUV, hfxV⟩ := exists_isAffineOpen_le_preimage f (g' x')
   have hfx'V : f' x' ∈ g ⁻¹' (V : Set Y) := by rwa [Set.mem_preimage, hbase]
   obtain ⟨_, ⟨V', hV', rfl⟩, hfx'V', hV'V⟩ :=
     Y'.isBasis_affineOpens.exists_subset_of_mem_open hfx'V (V.is_open'.preimage g.continuous)
-  have hU' : IsAffineOpen (g' ⁻¹ᵁ U ⊓ f' ⁻¹ᵁ V') :=
+  have hU' : AlgebraicGeometry.IsAffineOpen (g' ⁻¹ᵁ U ⊓ f' ⁻¹ᵁ V') :=
     IsAffineOpen.inf_preimage_of_isPullback sq hV hU hUV hV' hV'V rfl
   have hxU' : x' ∈ g' ⁻¹ᵁ U ⊓ f' ⁻¹ᵁ V' := ⟨hxU, hfx'V'⟩
   have e₁ : g' ⁻¹ᵁ U ⊓ f' ⁻¹ᵁ V' ≤ g' ⁻¹ᵁ U := inf_le_left
@@ -155,7 +157,7 @@ theorem unramifiedAt_iff_of_isPullback {X' X Y' Y : Scheme.{u}}
   -- the primes of the chart, and their correspondence
   have _ : (hU'.primeIdealOf ⟨x', hxU'⟩).asIdeal.LiesOver
       (hU.primeIdealOf ⟨g' x', hxU⟩).asIdeal :=
-    ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU _ hU' e₁ hxU').asIdeal).symm⟩
+    ⟨congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU _ hU' e₁ hxU').asIdeal).symm⟩
   rw [unramifiedAt_iff_formallyUnramified_stalkMap f (g' x'),
     unramifiedAt_iff_formallyUnramified_stalkMap f' x',
     formallyUnramified_stalkMap_iff V hV U hU hUV hxU,
@@ -167,3 +169,4 @@ theorem unramifiedAt_iff_of_isPullback {X' X Y' Y : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

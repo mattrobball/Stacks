@@ -80,9 +80,9 @@ integer degrees. -/
 public def IsLegMultiplicative (W U : S.Opens) (h : W ≤ U) (hW : IsAffineOpen W)
     (hU : IsAffineOpen U) : Prop :=
   ∀ (i j : ℤ) (T : (AlgebraicGeometry.Proj (A.grading W)).Opens)
-    (a : (twistingSheaf (A.grading U) i).val.obj
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) i).val.obj
       (op (projInclusionMap A W U h hW hU ''ᵁ T)))
-    (b : (twistingSheaf (A.grading U) j).val.obj
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) j).val.obj
       (op (projInclusionMap A W U h hW hU ''ᵁ T))),
     (restrictTwistIso A W U h hW hU (i + j)).hom.val.app (op T)
         (absoluteTwistProduct (A.grading U) i j
@@ -98,9 +98,9 @@ public def IsLegDegreeSection (W U : S.Opens) (h : W ≤ U) (hW : IsAffineOpen W
     (hU : IsAffineOpen U) : Prop :=
   ∀ (k : ℕ) (c : (A.grading U) k),
     (restrictTwistIso A W U h hW hU (k : ℤ)).hom.val.app (op ⊤)
-        ((twistingSheaf (A.grading U) (k : ℤ)).val.map (homOfLE le_top).op
-          (degreeSection (A.grading U) k c)) =
-      degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩
+        ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)).val.map (homOfLE le_top).op
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c)) =
+      ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩
 
 /-- Restriction of homogeneous elements of degree `k` along a chain `W ≤ W' ≤ U` of opens
 composes: restricting from `U` to `W'` and then to `W` agrees with restricting from `U` to `W`. -/
@@ -138,7 +138,7 @@ public def chainIncl (T : (AlgebraicGeometry.Proj (A.grading W)).Opens) :
 `restrictTwistIso` for the outer pair `W ⊆ U`, cancelled against the composite of the two
 comparisons through the chart of `W'`. -/
 public def cocycleEndo (n : ℤ) :
-    twistingSheaf (A.grading W) n ⟶ twistingSheaf (A.grading W) n :=
+    ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n ⟶ ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n :=
   legEndo (projInclusionMap A W W' hWW' hW hW') (projInclusionMap A W' U hW'U hW' hU)
     (projInclusionMap A W U hWU hW hU)
     (RelativeProjTwistGlue.projInclusionMap_comp A W W' U hWW' hW'U hW hW' hU)
@@ -171,7 +171,7 @@ public theorem isChartCocycle_of_cocycleEndo_eq_id
     (hid : ∀ (W W' U : S.Opens) (hWW' : W ≤ W') (hW'U : W' ≤ U) (hWU : W ≤ U)
       (hW : IsAffineOpen W) (hW' : IsAffineOpen W') (hU : IsAffineOpen U) (n : ℤ),
       cocycleEndo A W W' U hWW' hW'U hWU hW hW' hU n =
-        𝟙 (twistingSheaf (A.grading W) n)) :
+        𝟙 (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n)) :
     IsChartCocycle A := fun W W' U hWW' hW'U hWU hW hW' hU n _ _ _ i₁ j₂ j₃ =>
   isEvalComposite_of_legEndo_eq_id (projInclusionMap A W W' hWW' hW hW')
     (projInclusionMap A W' U hW'U hW' hU) (projInclusionMap A W U hWU hW hU)
@@ -186,7 +186,7 @@ public theorem isNestedCocycle_of_cocycleEndo_eq_id
     (hid : ∀ (W W' U : S.Opens) (hWW' : W ≤ W') (hW'U : W' ≤ U) (hWU : W ≤ U)
       (hW : IsAffineOpen W) (hW' : IsAffineOpen W') (hU : IsAffineOpen U) (n : ℤ),
       cocycleEndo A W W' U hWW' hW'U hWU hW hW' hU n =
-        𝟙 (twistingSheaf (A.grading W) n))
+        𝟙 (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n))
     (n : ℤ) :
     IsNestedCocycle A n :=
   isNestedCocycle_of_isChartCocycle A (isChartCocycle_of_cocycleEndo_eq_id A hid) n

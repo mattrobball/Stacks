@@ -195,11 +195,11 @@ theorem exists_isAffineOpen_basis_kaehlerDifferential {X S : Scheme.{u}} (p : X 
   have : Finite σ := hσ
   have hcard : Nat.card ((Set.range P.map)ᶜ : Set ι) = n :=
     (Stacks.RelativeDifferentialStalkMap.natCard_compl_range_map P).trans hP
-  set F := Scheme.Hom.relativeDifferentials p with hF
+  set F := AlgebraicGeometry.Scheme.Hom.relativeDifferentials p with hF
   -- the sections of `Ω_{X/S}` on the standard smooth chart are free of rank `n`
   let b₀ : Module.Basis (Fin n) Γ(X, U₀) Γ(F, U₀) :=
     (P.basisKaehler.reindex (Finite.equivFinOfCardEq hcard)).map
-      (sectionsRelativeDifferentialsEquiv p hU₀ hW₀ e₀).symm
+      (AlgebraicGeometry.sectionsRelativeDifferentialsEquiv p hU₀ hW₀ e₀).symm
   -- shrink the chart to a basic open inside `T`
   obtain ⟨g, hgT, hxg⟩ := hU₀.exists_basicOpen_le (V := T) ⟨x, hxT⟩ hxU₀
   refine ⟨X.basicOpen g, hU₀.basicOpen g, hxg, hgT, ?_⟩
@@ -214,9 +214,9 @@ theorem exists_isAffineOpen_basis_kaehlerDifferential {X S : Scheme.{u}} (p : X 
       map_add' a b := by exact map_add _ a b
       map_smul' r a := by exact Scheme.Modules.map_smul F (homOfLE (X.basicOpen_le g)) r a }
   have : IsLocalizedModule (Submonoid.powers g) ρ :=
-    isLocalizedModule_restrict_basicOpen F hU₀ g ρ fun _ => rfl
+    AlgebraicGeometry.isLocalizedModule_restrict_basicOpen F hU₀ g ρ fun _ => rfl
   exact ⟨(b₀.ofIsLocalizedModule Γ(X, X.basicOpen g) (Submonoid.powers g) ρ).map
-    (sectionsRelativeDifferentialsEquiv p (hU₀.basicOpen g) hW (hgT.trans hTW))⟩
+    (AlgebraicGeometry.sectionsRelativeDifferentialsEquiv p (hU₀.basicOpen g) hW (hgT.trans hTW))⟩
 
 /-! ### The relative differentials of a morphism smooth of relative dimension `n` -/
 
@@ -233,10 +233,10 @@ around every point. -/
 theorem isFiniteLocallyFreeOfRank_relativeDifferentials {S X : Scheme.{u}} (p : X ⟶ S) (n : ℕ)
     [SmoothOfRelativeDimension n p] :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Hom.relativeDifferentials p) n := by
-  have : (Scheme.Hom.relativeDifferentials p).IsQuasicoherent :=
-    Scheme.Hom.isQuasicoherent_relativeDifferentials p
-  refine (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ n).mp
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) n := by
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentials p
+  refine (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ n).mp
     (Stacks.Modules.isFiniteLocallyFreeOfRank_of_module_affineOpens _ n fun x => ?_)
   obtain ⟨W, hxW, -⟩ := exists_affine_subset (p.base x) ⊤ trivial
   obtain ⟨U, hU, hxU, hUW, hb⟩ :=
@@ -245,7 +245,7 @@ theorem isFiniteLocallyFreeOfRank_relativeDifferentials {S X : Scheme.{u}} (p : 
   refine ⟨⟨U, hU⟩, hxU, ?_⟩
   let := Stacks.Smooth.algebraAppLE p (hUW.trans (le_refl (p ⁻¹ᵁ W.val)))
   exact Module.IsFiniteLocallyFreeOfRank.of_basis'
-    (hb.some.map (sectionsRelativeDifferentialsEquiv p hU W.property hUW).symm)
+    (hb.some.map (AlgebraicGeometry.sectionsRelativeDifferentialsEquiv p hU W.property hUW).symm)
 
 /-- **The sheaf `Ω^n_{X/S}` of relative differential `n`-forms of a morphism smooth of relative
 dimension `n` is invertible.**  It is the top exterior power of a module of rank `n`, i.e. the
@@ -253,9 +253,9 @@ determinant line bundle. -/
 theorem isInvertible_relativeDifferentialForms {S X : Scheme.{u}} (p : X ⟶ S) (n : ℕ)
     [SmoothOfRelativeDimension n p] :
     AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-      (Scheme.Hom.relativeDifferentialForms p (n : ℤ)) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p (n : ℤ)) :=
   have := isFiniteLocallyFreeOfRank_relativeDifferentials p n
-  Scheme.Modules.isInvertible_exteriorPower_self (Scheme.Hom.relativeDifferentials p) n
+  AlgebraicGeometry.Scheme.Modules.isInvertible_exteriorPower_self (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) n
 
 /-- **The pullback `f^*Ω^n_{X/S}` of the sheaf of relative differential `n`-forms along a
 morphism `f : Y ⟶ X` is invertible**, by [Stacks, Tag 0B8L]: the pullback of an invertible module
@@ -263,7 +263,7 @@ is invertible. -/
 theorem isInvertible_pullback_relativeDifferentialForms {S X Y : Scheme.{u}} (p : X ⟶ S)
     (f : Y ⟶ X) (n : ℕ) [SmoothOfRelativeDimension n p] :
     AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property
-      ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms p (n : ℤ))) :=
+      ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p (n : ℤ))) :=
   Stacks.RingedSpace.modulePullback_isInvertible_algebraicGeometry f.toLRSHom.toShHom _
     (isInvertible_relativeDifferentialForms p n)
 
@@ -271,8 +271,8 @@ theorem isInvertible_pullback_relativeDifferentialForms {S X Y : Scheme.{u}} (p 
 
 /-- A morphism étale at a point is unramified there: an étale algebra is formally étale and of
 finite presentation, hence unramified. -/
-theorem unramifiedAt_of_etaleAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) (h : EtaleAt f x) :
-    UnramifiedAt f x := by
+theorem unramifiedAt_of_etaleAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) (h : AlgebraicGeometry.EtaleAt f x) :
+    AlgebraicGeometry.UnramifiedAt f x := by
   obtain ⟨U, hU, hxU, V, hV, e, hEt⟩ := h
   refine ⟨U, hU, hxU, V, hV, e, ?_⟩
   let _ : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
@@ -285,13 +285,13 @@ theorem unramifiedAt_of_etaleAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) (h : Et
 cut out by its Kähler different: that subscheme has the support of `Ω_{Y/X}` as its underlying
 closed set, and `Ω_{Y/X}` vanishes near a point of unramifiedness. -/
 theorem notMem_support_kaehlerDifferent_of_etaleAt {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [LocallyOfFiniteType f] {y : Y} (h : EtaleAt f y) :
+    [LocallyOfFiniteType f] {y : Y} (h : AlgebraicGeometry.EtaleAt f y) :
     y ∉ (kaehlerDifferent f).support := by
   intro hy
   refine (AlgebraicGeometry.unramifiedAt_iff_notMem_supp_relativeDifferentials f y).mp
     (unramifiedAt_of_etaleAt f y h) ?_
   rw [← AlgebraicGeometry.fittingIdeal_zero_support_eq_supp
-    (Scheme.Hom.relativeDifferentials f)]
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)]
   exact hy
 
 /-- A local generator of the Kähler different on an affine open is a nonzerodivisor as soon as
@@ -303,7 +303,7 @@ primes of `Γ(Y, V)` are the associated points of `Y` lying in `V`, and a point 
 generator. -/
 theorem mem_nonZeroDivisors_of_kaehlerDifferent_ideal_eq_span {X Y : Scheme.{u}} (f : Y ⟶ X)
     [IsLocallyNoetherian Y] [LocallyOfFiniteType f]
-    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, EtaleAt f y)
+    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, AlgebraicGeometry.EtaleAt f y)
     (V : Y.affineOpens) (h : Γ(Y, V.val))
     (hh : (kaehlerDifferent f).ideal V = Ideal.span {h}) :
     h ∈ nonZeroDivisors Γ(Y, V.val) := by
@@ -330,7 +330,7 @@ then `R` is an effective Cartier divisor: every local generator is a nonzerodivi
 theorem isEffectiveCartierDivisor_kaehlerDifferent {X Y : Scheme.{u}} (f : Y ⟶ X)
     [IsLocallyNoetherian Y] [LocallyOfFiniteType f]
     (hprin : Stacks.Divisors.IsLocallyPrincipal (kaehlerDifferent f))
-    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, EtaleAt f y) :
+    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, AlgebraicGeometry.EtaleAt f y) :
     Stacks.Divisors.IsEffectiveCartierDivisor (kaehlerDifferent f) := by
   refine Stacks.Divisors.isEffectiveCartierDivisor_of_forall_mem_support _ fun x _ => ?_
   obtain ⟨V, hxV, hV⟩ := hprin x
@@ -464,7 +464,7 @@ effective Cartier divisor. The Kähler different equals the different of Tag 0BW
 the statement for the different itself is
 `isEffectiveCartierDivisor_differentIdealSheaf_of_smoothOfRelativeDimension`"]
 theorem isEffectiveCartierDivisor_kaehlerDifferent_of_etaleAt
-    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, EtaleAt f y) :
+    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, AlgebraicGeometry.EtaleAt f y) :
     letI : LocallyOfFiniteType f := locallyOfFiniteType_of_smoothOfRelativeDimension pX f n
     Stacks.Divisors.IsEffectiveCartierDivisor (kaehlerDifferent f) := by
   let : LocallyOfFiniteType f := locallyOfFiniteType_of_smoothOfRelativeDimension pX f n

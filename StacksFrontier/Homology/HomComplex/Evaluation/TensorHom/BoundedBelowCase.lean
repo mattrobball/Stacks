@@ -52,11 +52,11 @@ open StacksDraft.DerivedHom
 
 variable {R : Type u} [CommRing R]
 
-open CochainComplex HomComplex HomologicalComplex TensorProduct
+open _root_.CochainComplex HomComplex _root_.HomologicalComplex TensorProduct
 
 /-- The tensor bifunctor agrees with the triangulated derived tensor construction. -/
 private noncomputable def tensorFunctorIsoDerivedTensorProduct
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) :
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     (Functor.curry.obj (DerivedInternalHom.Model.tensor R)).flip.obj (DerivedCategory.Q.obj K) ≅
       CochainComplex.DerivedTensor.derivedTensorProduct (DerivedCategory.Q.obj K) := by
   let F :=
@@ -151,7 +151,7 @@ private theorem exists_bounded_tensorHom_isIso_representatives
         ((((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct R).tensor.obj K).obj
           ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj N))))) :
     ∃ (E F P : CochainComplex (ModuleCat.{u} R) ℤ) (d : ℤ),
-      E.IsStrictlyGE a ∧ E.KFlat ∧ (∀ i, Module.Flat R (E.X i)) ∧
+      E.IsStrictlyGE a ∧ (Stacks.CochainComplex.KFlat E) ∧ (∀ i, Module.Flat R (E.X i)) ∧
       F.IsStrictlyGE b ∧ P.IsStrictlyLE d ∧
       (∀ i, Module.Finite R (P.X i) ∧ Module.Free R (P.X i)) ∧
       Nonempty (K ≅ DerivedCategory.Q.obj E) ∧
@@ -306,7 +306,7 @@ lemma ofHom_chainTensorHomEquiv
 /-- The morphism `chainTensorHomEquiv K L M φ` sends the image of `x ⊗ y` to `φ(x)(y)`. -/
 lemma chainTensorHomEquiv_apply
     (K L M : CochainComplex (ModuleCat R) ℤ)
-    (φ : K ⟶ HomComplexR R L M) (r s t : ℤ) (hrs : r + s = t)
+    (φ : K ⟶ Stacks.CochainComplex.HomComplexR R L M) (r s t : ℤ) (hrs : r + s = t)
     (x : K.X r) (y : L.X s) :
     ((chainTensorHomEquiv K L M φ).f t).hom
       ((ιTensorObj K L r s t hrs).hom (x ⊗ₜ[R] y)) =
@@ -355,21 +355,21 @@ private noncomputable def chainTensorHomAdjunction
 
 
 private theorem transpose_theta (K L M : CochainComplex (ModuleCat R) ℤ) :
-    chainTensorHomEquiv (K ⊗ HomComplexR R M L) M (K ⊗ L)
+    chainTensorHomEquiv (K ⊗ Stacks.CochainComplex.HomComplexR R M L) M (K ⊗ L)
       (Stacks.HomComplex.TensorHomComparison.theta K L M) =
-      (α_ K (HomComplexR R M L) M).hom ≫
-        K ◁ chainTensorHomEquiv (HomComplexR R M L) M L (𝟙 _) := by
+      (α_ K (Stacks.CochainComplex.HomComplexR R M L) M).hom ≫
+        K ◁ chainTensorHomEquiv (Stacks.CochainComplex.HomComplexR R M L) M L (𝟙 _) := by
   ext n : 1
   apply GradedObject.Monoidal.tensorObj₃'_ext
   intro p q r h
   rw [GradedObject.Monoidal.ιTensorObj₃'_eq _ _ _ p q r n h (p + q) rfl]
-  change (ιTensorObj K (HomComplexR R M L) p q (p + q) rfl ▷ M.X r) ≫
-      ιTensorObj (K ⊗ HomComplexR R M L) M (p + q) r n h ≫ _ =
-    (ιTensorObj K (HomComplexR R M L) p q (p + q) rfl ▷ M.X r) ≫
-      ιTensorObj (K ⊗ HomComplexR R M L) M (p + q) r n h ≫
-        ((α_ K (HomComplexR R M L) M).hom.f n ≫
-          (K ◁ chainTensorHomEquiv (HomComplexR R M L) M L (𝟙 _)).f n)
-  rw [reassoc_of% (CochainComplex.LeftDual.ι_associator_hom K (HomComplexR R M L) M
+  change (ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q (p + q) rfl ▷ M.X r) ≫
+      ιTensorObj (K ⊗ Stacks.CochainComplex.HomComplexR R M L) M (p + q) r n h ≫ _ =
+    (ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q (p + q) rfl ▷ M.X r) ≫
+      ιTensorObj (K ⊗ Stacks.CochainComplex.HomComplexR R M L) M (p + q) r n h ≫
+        ((α_ K (Stacks.CochainComplex.HomComplexR R M L) M).hom.f n ≫
+          (K ◁ chainTensorHomEquiv (Stacks.CochainComplex.HomComplexR R M L) M L (𝟙 _)).f n)
+  rw [reassoc_of% (CochainComplex.LeftDual.ι_associator_hom K (Stacks.CochainComplex.HomComplexR R M L) M
     p q r (p + q) (q + r) n rfl rfl h)]
   apply ModuleCat.hom_ext
   apply TensorProduct.ext'
@@ -378,18 +378,18 @@ private theorem transpose_theta (K L M : CochainComplex (ModuleCat R) ℤ) :
   | add x y hx hy => simpa [TensorProduct.add_tmul] using congrArg₂ (· + ·) hx hy
   | tmul x φ =>
     change Cochain M L q at φ
-    change (chainTensorHomEquiv (K ⊗ HomComplexR R M L) M (K ⊗ L)
+    change (chainTensorHomEquiv (K ⊗ Stacks.CochainComplex.HomComplexR R M L) M (K ⊗ L)
       (Stacks.HomComplex.TensorHomComparison.theta K L M)).f n
-      ((ιTensorObj (K ⊗ HomComplexR R M L) M (p + q) r n h)
-        ((ιTensorObj K (HomComplexR R M L) p q (p + q) rfl (x ⊗ₜ[R] φ)) ⊗ₜ[R] m)) = _
+      ((ιTensorObj (K ⊗ Stacks.CochainComplex.HomComplexR R M L) M (p + q) r n h)
+        ((ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q (p + q) rfl (x ⊗ₜ[R] φ)) ⊗ₜ[R] m)) = _
     rw [chainTensorHomEquiv_apply]
     change ((Stacks.HomComplex.TensorHomComparison.thetaDeg K L M (p + q))
-      ((ιTensorObj K (HomComplexR R M L) p q (p + q) rfl).hom (x ⊗ₜ[R] φ))).v r n (by omega) m = _
+      ((ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q (p + q) rfl).hom (x ⊗ₜ[R] φ))).v r n (by omega) m = _
     rw [Stacks.HomComplex.TensorHomComparison.theta_apply]
     change (ιTensorObj K L p (n - p) n (by omega)) (x ⊗ₜ[R] φ.v r (n - p) (by omega) m) =
-      (K ◁ chainTensorHomEquiv (HomComplexR R M L) M L (𝟙 _)).f n
-        ((ιTensorObj K (HomComplexR R M L ⊗ M) p (q + r) n (by omega))
-          (x ⊗ₜ[R] (ιTensorObj (HomComplexR R M L) M q r (q + r) rfl (φ ⊗ₜ[R] m))))
+      (K ◁ chainTensorHomEquiv (Stacks.CochainComplex.HomComplexR R M L) M L (𝟙 _)).f n
+        ((ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L ⊗ M) p (q + r) n (by omega))
+          (x ⊗ₜ[R] (ιTensorObj (Stacks.CochainComplex.HomComplexR R M L) M q r (q + r) rfl (φ ⊗ₜ[R] m))))
     rw [← id_tensorHom, StacksDraft.DerivedHom.DerivedInternalHom.Model.tensorHom_apply,
       chainTensorHomEquiv_apply]
     have hn : n - p = q + r := by omega
@@ -426,7 +426,7 @@ isomorphism without making either chain-level tensor product the derived one, an
 diagonal is then genuinely not invertible — witness the tensor factor `k` over `k[x]/(x²)` in
 the documentation of `isIso_derivedTensorHomDiagonal_of_relativeKFlat`. -/
 public theorem isIso_diagonal_of_projective_quasiIso_theta
-    (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (d : ℤ) (hK : K.KFlat)
+    (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (d : ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     [M.IsStrictlyLE d] [∀ i, Projective (M.X i)]
     [QuasiIso (Stacks.HomComplex.TensorHomComparison.theta K L M)] :
     IsIso (DerivedInternalHom.Model.diagonal

@@ -40,8 +40,8 @@ those of the eight that apply to it are true. This file defines that conjunction
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -68,7 +68,7 @@ structure CurveStatements {k : Type u} [Field k] {X : Scheme.{u}} (π : X ⟶ Sp
   /-- **Statement (4), Tag 0A56.** `H^q(X, F)` is finite if `F` is constructible and torsion
   prime to `char(k)`. -/
   finite_of_isPrimeToCharacteristicTorsion :
-    ∀ (B : BigEtaleSite.{u}) (hX : B.Contains X)
+    ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X)
       [∀ (T T' : B.Scheme) (f : T' ⟶ T),
         ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
           AddCommGrpCat.{max (u + 1) v}
@@ -84,7 +84,7 @@ structure CurveStatements {k : Type u} [Field k] {X : Scheme.{u}} (π : X ⟶ Sp
   /-- **Statement (5), Tag 0A57.** `H^q(X, F)` is finite if `X` is proper and `F` is
   constructible. -/
   finite_of_isProper :
-    ∀ (B : BigEtaleSite.{u}) (hX : B.Contains X)
+    ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X)
       [∀ (T T' : B.Scheme) (f : T' ⟶ T),
         ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
           AddCommGrpCat.{max (u + 1) v}
@@ -147,7 +147,7 @@ theorem isPrimePowerTorsionVanishing_of_curveStatements
 site. -/
 theorem finiteCohomologyOfPrimeToCharacteristic_of_curveStatements
     (h : CurveStatements.{u, v, w} S.structureMorphism S.F)
-    (B : BigEtaleSite.{u}) (hX : B.Contains S.X)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains S.X)
     [∀ (T T' : B.Scheme) (f : T' ⟶ T),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
         AddCommGrpCat.{max (u + 1) v}
@@ -164,7 +164,7 @@ theorem finiteCohomologyOfPrimeToCharacteristic_of_curveStatements
 site. -/
 theorem finiteCohomologyOfIsProper_of_curveStatements
     (h : CurveStatements.{u, v, w} S.structureMorphism S.F)
-    (B : BigEtaleSite.{u}) (hX : B.Contains S.X)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains S.X)
     [∀ (T T' : B.Scheme) (f : T' ⟶ T),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
         AddCommGrpCat.{max (u + 1) v}
@@ -204,7 +204,7 @@ theorem curveStatements_iff :
       IsVanishingAboveDegreeTwo.{u, v, w} S.F ∧
       IsAffineVanishingAboveDegreeOne.{u, v, w} S.F ∧
       (∀ (p : ℕ) [CharP S.k p], IsPrimePowerTorsionVanishing.{u, v, w} S.k p S.F) ∧
-      (∀ (B : BigEtaleSite.{u}) (hX : B.Contains S.X)
+      (∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains S.X)
         [∀ (T T' : B.Scheme) (f : T' ⟶ T),
           ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
             AddCommGrpCat.{max (u + 1) v}
@@ -215,7 +215,7 @@ theorem curveStatements_iff :
             ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
             AddCommGrpCat.{max (u + 1) v}],
         S.FiniteCohomologyOfPrimeToCharacteristic.{u, v, w} B hX) ∧
-      (∀ (B : BigEtaleSite.{u}) (hX : B.Contains S.X)
+      (∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains S.X)
         [∀ (T T' : B.Scheme) (f : T' ⟶ T),
           ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
             AddCommGrpCat.{max (u + 1) v}

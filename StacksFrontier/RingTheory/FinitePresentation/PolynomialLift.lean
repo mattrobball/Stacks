@@ -24,7 +24,9 @@ the constant `χ(t_i)` and every constant of `R` to its value under `χ`, and sp
 
 @[expose] public section
 
+namespace Stacks
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable {ι R B K : Type*} [CommRing R] [CommRing B] [CommRing K]
     [DecidableEq ι]
@@ -37,37 +39,37 @@ the coefficients of a finite set of relations of a presentation of `B`. -/
 theorem exists_finset_forall_exists_polynomial_lift
     (φ : MvPolynomial ι R →+* B) (hφ : φ.FinitePresentation) (χ : B →+* K) :
     ∃ s : Finset ι, ∀ j ∉ s, ∃ ρ : B →+* Polynomial K,
-      (∀ i, ρ (φ (X i)) = if i = j then Polynomial.X else Polynomial.C (χ (φ (X i)))) ∧
-      (∀ r, ρ (φ (C r)) = Polynomial.C (χ (φ (C r)))) ∧
-      (Polynomial.evalRingHom (χ (φ (X j)))).comp ρ = χ := by
+      (∀ i, ρ (φ (_root_.MvPolynomial.X i)) = if i = j then Polynomial.X else Polynomial.C (χ (φ (_root_.MvPolynomial.X i)))) ∧
+      (∀ r, ρ (φ (_root_.MvPolynomial.C r)) = Polynomial.C (χ (φ (_root_.MvPolynomial.C r)))) ∧
+      (Polynomial.evalRingHom (χ (φ (_root_.MvPolynomial.X j)))).comp ρ = χ := by
   let := φ.toAlgebra
   obtain ⟨n, f, hsurj, G, hG⟩ := hφ.out
-  have hfC : ∀ a, f (C a) = φ a := fun a => f.commutes a
-  refine ⟨G.biUnion fun g => g.support.biUnion fun m => vars (g.coeff m), fun j hj => ?_⟩
+  have hfC : ∀ a, f (_root_.MvPolynomial.C a) = φ a := fun a => f.commutes a
+  refine ⟨G.biUnion fun g => g.support.biUnion fun m => _root_.MvPolynomial.vars (g.coeff m), fun j hj => ?_⟩
   set σ' : MvPolynomial ι R →+* Polynomial K := Polynomial.C.comp (χ.comp φ)
   set σ : MvPolynomial ι R →+* Polynomial K :=
-    eval₂Hom (σ'.comp C) fun i => if i = j then Polynomial.X else σ' (X i)
-  set v : Fin n → Polynomial K := fun k => Polynomial.C (χ (f (X k)))
-  set ψ : MvPolynomial (Fin n) (MvPolynomial ι R) →+* Polynomial K := eval₂Hom σ v
-  have hψ' : eval₂Hom σ' v = Polynomial.C.comp (χ.comp f.toRingHom) := by
+    _root_.MvPolynomial.eval₂Hom (σ'.comp _root_.MvPolynomial.C) fun i => if i = j then Polynomial.X else σ' (_root_.MvPolynomial.X i)
+  set v : Fin n → Polynomial K := fun k => Polynomial.C (χ (f (_root_.MvPolynomial.X k)))
+  set ψ : MvPolynomial (Fin n) (MvPolynomial ι R) →+* Polynomial K := _root_.MvPolynomial.eval₂Hom σ v
+  have hψ' : _root_.MvPolynomial.eval₂Hom σ' v = Polynomial.C.comp (χ.comp f.toRingHom) := by
     ext <;> simp [σ', v, hfC]
   have hker : RingHom.ker f.toRingHom ≤ RingHom.ker ψ := by
     rw [← hG, Ideal.span_le]
     intro g hg
-    have hmap : map σ g = map σ' g := by
+    have hmap : _root_.MvPolynomial.map σ g = _root_.MvPolynomial.map σ' g := by
       ext m : 1
-      rw [coeff_map, coeff_map]
-      refine hom_congr_vars (by ext; simp [σ]) (fun i hi _ => ?_) rfl
+      rw [_root_.MvPolynomial.coeff_map, _root_.MvPolynomial.coeff_map]
+      refine _root_.MvPolynomial.hom_congr_vars (by ext; simp [σ]) (fun i hi _ => ?_) rfl
       have hij : i ≠ j := by
         rintro rfl
         refine hj (Finset.mem_biUnion.2 ⟨g, hg, Finset.mem_biUnion.2 ⟨m, ?_, hi⟩⟩)
-        exact mem_support_iff.2 fun h0 => by simp [h0] at hi
+        exact _root_.MvPolynomial.mem_support_iff.2 fun h0 => by simp [h0] at hi
       simp [σ, hij]
     have hg0 : f g = 0 := RingHom.mem_ker.1 (hG ▸ Ideal.subset_span hg)
     rw [SetLike.mem_coe, RingHom.mem_ker]
-    calc ψ g = eval₂ (RingHom.id _) v (map σ g) := by rw [eval₂_map]; rfl
-      _ = eval₂ (RingHom.id _) v (map σ' g) := by rw [hmap]
-      _ = eval₂Hom σ' v g := by rw [eval₂_map]; rfl
+    calc ψ g = _root_.MvPolynomial.eval₂ (RingHom.id _) v (_root_.MvPolynomial.map σ g) := by rw [_root_.MvPolynomial.eval₂_map]; rfl
+      _ = _root_.MvPolynomial.eval₂ (RingHom.id _) v (_root_.MvPolynomial.map σ' g) := by rw [hmap]
+      _ = _root_.MvPolynomial.eval₂Hom σ' v g := by rw [_root_.MvPolynomial.eval₂_map]; rfl
       _ = 0 := by rw [hψ']; simp [hg0]
   set ρ := f.toRingHom.liftOfSurjective hsurj ⟨ψ, hker⟩
   have hρ : ∀ x, ρ (f x) = ψ x := fun x =>
@@ -78,7 +80,7 @@ theorem exists_finset_forall_exists_polynomial_lift
     simp [σ, σ']
   · rw [hρφ]
     simp [σ, σ']
-  · have hcomp : (Polynomial.evalRingHom (χ (φ (X j)))).comp ψ = χ.comp f.toRingHom := by
+  · have hcomp : (Polynomial.evalRingHom (χ (φ (_root_.MvPolynomial.X j)))).comp ψ = χ.comp f.toRingHom := by
       ext i <;> simp [ψ, σ, σ', v, hfC]
       split_ifs with h <;> simp [h]
     refine RingHom.ext fun b => ?_
@@ -86,3 +88,4 @@ theorem exists_finset_forall_exists_polynomial_lift
     simpa [hρ] using RingHom.congr_fun hcomp x
 
 end MvPolynomial
+end Stacks

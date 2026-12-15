@@ -34,6 +34,7 @@ complex.
 * [Stacks Project, Section 15.87 (Tag 0FJI)](https://stacks.math.columbia.edu/tag/0FJI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -214,7 +215,7 @@ theorem lineCongr_delta (d : K₁ →ₗ[R] K₀) (d' : L₁ →ₗ[R] L₀) (e�
 omit [Module.Finite R L₁] [Module.Projective R L₁] [Module.Finite R L₀] [Module.Projective R L₀]
   in
 /-- The determinant equivalence of a composite of linear equivalences. -/
-theorem _root_.ProjectiveDeterminant.mapEquiv_trans {M N P : Type*} [AddCommGroup M] [Module R M]
+theorem _root_.Stacks.ProjectiveDeterminant.mapEquiv_trans {M N P : Type*} [AddCommGroup M] [Module R M]
     [Module.Finite R M] [Module.Projective R M] [AddCommGroup N] [Module R N]
     [Module.Finite R N] [Module.Projective R N] [AddCommGroup P] [Module R P]
     [Module.Finite R P] [Module.Projective R P] (e : M ≃ₗ[R] N) (f : N ≃ₗ[R] P) :
@@ -227,7 +228,7 @@ theorem _root_.ProjectiveDeterminant.mapEquiv_trans {M N P : Type*} [AddCommGrou
   rfl
 
 /-- The determinant equivalence of the identity. -/
-theorem _root_.ProjectiveDeterminant.mapEquiv_refl {M : Type*} [AddCommGroup M] [Module R M]
+theorem _root_.Stacks.ProjectiveDeterminant.mapEquiv_refl {M : Type*} [AddCommGroup M] [Module R M]
     [Module.Finite R M] [Module.Projective R M] :
     ProjectiveDeterminant.mapEquiv (LinearEquiv.refl R M) = LinearEquiv.refl R _ := by
   ext x
@@ -390,3 +391,4 @@ end LineBaseChangeTrans
 end TwoTermComplex
 
 end
+end Stacks

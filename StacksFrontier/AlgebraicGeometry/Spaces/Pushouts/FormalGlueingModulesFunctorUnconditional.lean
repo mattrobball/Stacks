@@ -34,29 +34,31 @@ Since pullback along an arbitrary morphism of algebraic spaces preserves quasi-c
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : FormalGlueingSituation B S hS)
 
 /-- The restriction to the open complement `U` of a quasi-coherent `𝒪_X`-module is
 quasi-coherent. -/
 theorem isQuasicoherentOnSite_quasicoherentGlueingDiagram_obj_left_unconditional
     (M : QuasicoherentSheaves.{u, u} B S hS D.spaceX.obj D.spaceX.property) :
-    (D.quasicoherentGlueingDiagram.obj M).left.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (D.quasicoherentGlueingDiagram.obj M).left) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS D.openImmersion
     M.obj M.property
 
 /-- The pullback to `Y` of a quasi-coherent `𝒪_X`-module is quasi-coherent. -/
 theorem isQuasicoherentOnSite_quasicoherentGlueingDiagram_obj_right_unconditional
     (M : QuasicoherentSheaves.{u, u} B S hS D.spaceX.obj D.spaceX.property) :
-    (D.quasicoherentGlueingDiagram.obj M).right.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (D.quasicoherentGlueingDiagram.obj M).right) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS D.ambientMorphism
     M.obj M.property
 
@@ -87,3 +89,4 @@ theorem glueingModulesUnconditional_map_hom
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

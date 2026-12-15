@@ -25,7 +25,9 @@ local homomorphisms, which exhibits the target as such a localization outright.
 
 @[expose] public section
 
+namespace Stacks
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- An unramified local algebra over a local ring is a quotient of the localization at a prime of
 a standard étale algebra. -/
@@ -67,3 +69,4 @@ theorem exists_standardEtalePair_localization_surjection
   simpa [ξ, j, ha, hd, IsLocalization.Away.lift_eq] using hs
 
 end Algebra
+end Stacks

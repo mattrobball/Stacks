@@ -51,7 +51,7 @@ The morphism of Čech double complexes attached to a morphism of sheaves is func
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open CochainComplex FilteredComplexSpectralSequence Stacks.Cohomology.Leray
+open CochainComplex _root_.Stacks.FilteredComplexSpectralSequence Stacks.Cohomology.Leray
 
 namespace Stacks.Cohomology.CechSpectral
 
@@ -70,7 +70,7 @@ variable [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u r v w}
 /-- **The total complex of the Čech double complex, filtered by the Čech degree.** -/
 abbrev cechFiltered (F : SheafOfModules.{max u r v w} O) :
     CochainComplex.Filtered (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U))) :=
-  (cechDouble.{u, r, v, w} O 𝒰 F).totalFiltration₂
+  (HomologicalComplex₂.totalFiltration₂ (cechDouble.{u, r, v, w} O 𝒰 F))
 
 /-- The zeroth step of the filtration of the Čech total complex by the Čech degree is the whole
 total complex. -/
@@ -91,7 +91,7 @@ lemma isFirstQuadrant_cechSpectralSequence₂ (F : SheafOfModules.{max u r v w} 
       (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F)) :=
   CochainComplex.Filtered.isFirstQuadrant_of_firstQuadrantFiltration
     (cechFiltered.{u, r, v, w} O 𝒰 F)
-    ((cechDouble.{u, r, v, w} O 𝒰 F).stepSubobject fun (_ : ℤ) j => j)
+    ((HomologicalComplex₂.stepSubobject (cechDouble.{u, r, v, w} O 𝒰 F)) fun (_ : ℤ) j => j)
     (fun p n => HomologicalComplex₂.stepSubobject_eq _ _ (fun _ _ => le_rfl)
       (fun _ _ => by omega) p n)
     (HomologicalComplex₂.cycles₂ (cechDouble.{u, r, v, w} O 𝒰 F)) (fun _ _ _ => rfl)
@@ -104,15 +104,15 @@ open CochainComplex.Filtered in
 /-- The second spectral sequence of the Čech double complex has an infinity page at every
 bidegree of `ℤ × ℤ`. -/
 lemma hasPageInfinityAt_cechSpectralSequence₂ (F : SheafOfModules.{max u r v w} O) (x : ℤ × ℤ) :
-    (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F)).HasPageInfinityAt x :=
+    (CategoryTheory.SpectralSequence.HasPageInfinityAt (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F)) x) :=
   CategoryTheory.SpectralSequence.hasPageInfinityAt_of_isFirstQuadrant _
     (isFirstQuadrant_cechSpectralSequence₂.{u, r, v, w} O 𝒰 F) x
 
 /-- The start-page shift of the second spectral sequence of the Čech double complex vanishes
 outside the first quadrant. -/
 private theorem isFirstQuadrant_cechShiftStart (F : SheafOfModules.{max u r v w} O) :
-    CategoryTheory.SpectralSequence.IsFirstQuadrant ((HomologicalComplex₂.spectralSequence₂
-      (cechDouble.{u, r, v, w} O 𝒰 F)).shiftStart (show (0 : ℤ) ≤ 2 by omega)) :=
+    CategoryTheory.SpectralSequence.IsFirstQuadrant ((CategoryTheory.SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂
+      (cechDouble.{u, r, v, w} O 𝒰 F)) (show (0 : ℤ) ≤ 2 by omega))) :=
   CategoryTheory.SpectralSequence.shiftStart_isFirstQuadrant _ (by omega)
     (isFirstQuadrant_cechSpectralSequence₂.{u, r, v, w} O 𝒰 F)
 
@@ -120,67 +120,67 @@ open CochainComplex.Filtered in
 /-- The start-page shift of the second spectral sequence of the Čech double complex has an
 infinity page at every bidegree of `ℤ × ℤ`. -/
 lemma hasPageInfinityAt_cechShiftStart (F : SheafOfModules.{max u r v w} O) (x : ℤ × ℤ) :
-    ((HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F)).shiftStart
-      (show (0 : ℤ) ≤ 2 by omega)).HasPageInfinityAt x :=
+    (CategoryTheory.SpectralSequence.HasPageInfinityAt ((CategoryTheory.SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F))
+      (show (0 : ℤ) ≤ 2 by omega))) x) :=
   CategoryTheory.SpectralSequence.hasPageInfinityAt_of_isFirstQuadrant _
     (isFirstQuadrant_cechShiftStart.{u, r, v, w} O 𝒰 F) x
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The differentials into `(p, q)` have vanished for good from `stablePage p q` on**, for the
 unshifted second spectral sequence of the Čech double complex. -/
 lemma hasEdgeMonoAtFrom_cechSpectralSequence₂ (F : SheafOfModules.{max u r v w} O) (p q : ℕ)
-    [(HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F)).HasPageInfinityAt
-      (ComplexShape.natEmb (p, q))] :
-    (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F)).HasEdgeMonoAtFrom
-      (ComplexShape.natEmb (p, q)) (stablePage p q) :=
-  hasEdgeMonoAtFrom_of_isFirstQuadrant _
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F))
+      (ComplexShape.natEmb (p, q)))] :
+    (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F))
+      (ComplexShape.natEmb (p, q)) (stablePage p q)) :=
+  CategoryTheory.SpectralSequence.hasEdgeMonoAtFrom_of_isFirstQuadrant _
     (isFirstQuadrant_cechSpectralSequence₂.{u, r, v, w} O 𝒰 F) (ComplexShape.natEmb (p, q))
     (stablePage p q) (by have := two_le_stablePage p q; omega) (natEmb_fst_lt_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The differentials out of `(p, q)` have vanished for good from `stablePage p q` on**, for the
 unshifted second spectral sequence of the Čech double complex. -/
 lemma hasEdgeEpiAtFrom_cechSpectralSequence₂ (F : SheafOfModules.{max u r v w} O) (p q : ℕ)
-    [(HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F)).HasPageInfinityAt
-      (ComplexShape.natEmb (p, q))] :
-    (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F)).HasEdgeEpiAtFrom
-      (ComplexShape.natEmb (p, q)) (stablePage p q) :=
-  hasEdgeEpiAtFrom_of_isFirstQuadrant _
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F))
+      (ComplexShape.natEmb (p, q)))] :
+    (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F))
+      (ComplexShape.natEmb (p, q)) (stablePage p q)) :=
+  CategoryTheory.SpectralSequence.hasEdgeEpiAtFrom_of_isFirstQuadrant _
     (isFirstQuadrant_cechSpectralSequence₂.{u, r, v, w} O 𝒰 F) (ComplexShape.natEmb (p, q))
     (stablePage p q) (by have := two_le_stablePage p q; omega)
     (natEmb_snd_add_one_lt_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- `hasEdgeMonoAtFrom_cechSpectralSequence₂` after the start-page shift. -/
 lemma hasEdgeMonoAtFrom_cechShiftStart (F : SheafOfModules.{max u r v w} O) (p q : ℕ)
-    [((HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F)).shiftStart
-      (show (0 : ℤ) ≤ 2 by omega)).HasPageInfinityAt (ComplexShape.natEmb (p, q))] :
-    ((HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F)).shiftStart
-      (show (0 : ℤ) ≤ 2 by omega)).HasEdgeMonoAtFrom
-        (ComplexShape.natEmb (p, q)) (stablePage p q) :=
-  hasEdgeMonoAtFrom_of_isFirstQuadrant _
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt ((CategoryTheory.SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F))
+      (show (0 : ℤ) ≤ 2 by omega))) (ComplexShape.natEmb (p, q)))] :
+    (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F))
+      (show (0 : ℤ) ≤ 2 by omega)))
+        (ComplexShape.natEmb (p, q)) (stablePage p q)) :=
+  CategoryTheory.SpectralSequence.hasEdgeMonoAtFrom_of_isFirstQuadrant _
     (isFirstQuadrant_cechShiftStart.{u, r, v, w} O 𝒰 F) (ComplexShape.natEmb (p, q))
     (stablePage p q) (two_le_stablePage p q) (natEmb_fst_lt_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- `hasEdgeEpiAtFrom_cechSpectralSequence₂` after the start-page shift. -/
 lemma hasEdgeEpiAtFrom_cechShiftStart (F : SheafOfModules.{max u r v w} O) (p q : ℕ)
-    [((HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F)).shiftStart
-      (show (0 : ℤ) ≤ 2 by omega)).HasPageInfinityAt (ComplexShape.natEmb (p, q))] :
-    ((HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F)).shiftStart
-      (show (0 : ℤ) ≤ 2 by omega)).HasEdgeEpiAtFrom
-        (ComplexShape.natEmb (p, q)) (stablePage p q) :=
-  hasEdgeEpiAtFrom_of_isFirstQuadrant _
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt ((CategoryTheory.SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F))
+      (show (0 : ℤ) ≤ 2 by omega))) (ComplexShape.natEmb (p, q)))] :
+    (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F))
+      (show (0 : ℤ) ≤ 2 by omega)))
+        (ComplexShape.natEmb (p, q)) (stablePage p q)) :=
+  CategoryTheory.SpectralSequence.hasEdgeEpiAtFrom_of_isFirstQuadrant _
     (isFirstQuadrant_cechShiftStart.{u, r, v, w} O 𝒰 F) (ComplexShape.natEmb (p, q))
     (stablePage p q) (two_le_stablePage p q) (natEmb_snd_add_one_lt_stablePage p q)
 
 open CochainComplex.Filtered in
 /-- `hasEdgeMonoAtFrom_cechShiftStart` after the first-quadrant reindexing. -/
 lemma hasEdgeMonoAtFrom_cechNatRestrict (F : SheafOfModules.{max u r v w} O) (p q : ℕ) :
-    (((HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F)).shiftStart
-        (show (0 : ℤ) ≤ 2 by omega)).natRestrict
+    (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.natRestrict ((CategoryTheory.SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F))
+        (show (0 : ℤ) ≤ 2 by omega)))
       (CategoryTheory.SpectralSequence.shiftStart_isFirstQuadrant _ (show (0 : ℤ) ≤ 2 by omega)
-        (isFirstQuadrant_cechSpectralSequence₂.{u, r, v, w} O 𝒰 F))).HasEdgeMonoAtFrom (p, q)
+        (isFirstQuadrant_cechSpectralSequence₂.{u, r, v, w} O 𝒰 F)))) (p, q))
       (stablePage p q) :=
   CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeMonoAtFrom _ (p, q)
     (stablePage p q) (add_one_le_stablePage p q) (two_le_stablePage p q)
@@ -188,22 +188,22 @@ lemma hasEdgeMonoAtFrom_cechNatRestrict (F : SheafOfModules.{max u r v w} O) (p 
 open CochainComplex.Filtered in
 /-- `hasEdgeEpiAtFrom_cechShiftStart` after the first-quadrant reindexing. -/
 lemma hasEdgeEpiAtFrom_cechNatRestrict (F : SheafOfModules.{max u r v w} O) (p q : ℕ) :
-    (((HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F)).shiftStart
-        (show (0 : ℤ) ≤ 2 by omega)).natRestrict
+    (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.natRestrict ((CategoryTheory.SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F))
+        (show (0 : ℤ) ≤ 2 by omega)))
       (CategoryTheory.SpectralSequence.shiftStart_isFirstQuadrant _ (show (0 : ℤ) ≤ 2 by omega)
-        (isFirstQuadrant_cechSpectralSequence₂.{u, r, v, w} O 𝒰 F))).HasEdgeEpiAtFrom (p, q)
+        (isFirstQuadrant_cechSpectralSequence₂.{u, r, v, w} O 𝒰 F)))) (p, q))
       (stablePage p q) :=
   CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeEpiAtFrom _ (p, q)
     (stablePage p q) (add_two_le_stablePage p q) (two_le_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The infinity page of the Čech spectral sequence at `(p, q)` is the infinity page of the
 second spectral sequence of the Čech double complex at `ComplexShape.natEmb (p, q)`**, read at the
 uniform stable page `CochainComplex.Filtered.stablePage p q`. -/
 def cechPageInfinityIso (F : SheafOfModules.{max u r v w} O) (p q : ℕ) :
-    ((cechSpectralSequenceFunctor.{u, r, v, w} O 𝒰).obj F).pageInfinity (p, q) ≅
-      (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F)).pageInfinity
-        (ComplexShape.natEmb (p, q)) :=
+    (CategoryTheory.SpectralSequence.pageInfinity ((cechSpectralSequenceFunctor.{u, r, v, w} O 𝒰).obj F) (p, q)) ≅
+      (CategoryTheory.SpectralSequence.pageInfinity (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F))
+        (ComplexShape.natEmb (p, q))) :=
   haveI := hasPageInfinityAt_cechSpectralSequence₂.{u, r, v, w} O 𝒰 F (ComplexShape.natEmb (p, q))
   haveI := hasEdgeMonoAtFrom_cechSpectralSequence₂.{u, r, v, w} O 𝒰 F p q
   haveI := hasEdgeEpiAtFrom_cechSpectralSequence₂.{u, r, v, w} O 𝒰 F p q
@@ -211,18 +211,18 @@ def cechPageInfinityIso (F : SheafOfModules.{max u r v w} O) (p q : ℕ) :
   haveI := hasEdgeEpiAtFrom_cechShiftStart.{u, r, v, w} O 𝒰 F p q
   haveI := hasEdgeMonoAtFrom_cechNatRestrict.{u, r, v, w} O 𝒰 F p q
   haveI := hasEdgeEpiAtFrom_cechNatRestrict.{u, r, v, w} O 𝒰 F p q
-  shiftNatRestrict_pageInfinityIsoAt (show (0 : ℤ) ≤ 2 by omega)
-    (shiftStart_isFirstQuadrant _ (by omega)
+  CategoryTheory.SpectralSequence.shiftNatRestrict_pageInfinityIsoAt (show (0 : ℤ) ≤ 2 by omega)
+    (CategoryTheory.SpectralSequence.shiftStart_isFirstQuadrant _ (by omega)
       (isFirstQuadrant_cechSpectralSequence₂.{u, r, v, w} O 𝒰 F)) (p, q) (stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **`cechPageInfinityIso` is natural in the sheaf.** -/
 theorem cechPageInfinityIso_naturality {F G : SheafOfModules.{max u r v w} O} (f : F ⟶ G)
     (p q : ℕ) :
-    Hom.mapPageInfinity ((cechSpectralSequenceFunctor.{u, r, v, w} O 𝒰).map f) (p, q) ≫
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity ((cechSpectralSequenceFunctor.{u, r, v, w} O 𝒰).map f) (p, q) ≫
         (cechPageInfinityIso.{u, r, v, w} O 𝒰 G p q).hom =
       (cechPageInfinityIso.{u, r, v, w} O 𝒰 F p q).hom ≫
-        Hom.mapPageInfinity
+        CategoryTheory.SpectralSequence.Hom.mapPageInfinity
           (HomologicalComplex₂.spectralSequenceMap₂ (cechDoubleMap.{u, r, v, w} O 𝒰 f))
           (ComplexShape.natEmb (p, q)) := by
   have := hasPageInfinityAt_cechSpectralSequence₂.{u, r, v, w} O 𝒰 F (ComplexShape.natEmb (p, q))
@@ -239,7 +239,7 @@ theorem cechPageInfinityIso_naturality {F G : SheafOfModules.{max u r v w} O} (f
   have := hasEdgeEpiAtFrom_cechNatRestrict.{u, r, v, w} O 𝒰 F p q
   have := hasEdgeMonoAtFrom_cechNatRestrict.{u, r, v, w} O 𝒰 G p q
   have := hasEdgeEpiAtFrom_cechNatRestrict.{u, r, v, w} O 𝒰 G p q
-  exact shiftNatRestrict_pageInfinityIsoAt_naturality (show (0 : ℤ) ≤ 2 by omega)
+  exact CategoryTheory.SpectralSequence.shiftNatRestrict_pageInfinityIsoAt_naturality (show (0 : ℤ) ≤ 2 by omega)
     (isFirstQuadrant_cechShiftStart.{u, r, v, w} O 𝒰 F)
     (isFirstQuadrant_cechShiftStart.{u, r, v, w} O 𝒰 G)
     (HomologicalComplex₂.spectralSequenceMap₂ (cechDoubleMap.{u, r, v, w} O 𝒰 f)) (p, q)
@@ -247,55 +247,55 @@ theorem cechPageInfinityIso_naturality {F G : SheafOfModules.{max u r v w} O} (f
 
 /-! #### The filtered side -/
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The canonical spectral sequence of the Čech filtered complex vanishes outside the first
 quadrant.** -/
 lemma isFirstQuadrant_cechFilteredSpectralSequence (F : SheafOfModules.{max u r v w} O) :
-    IsFirstQuadrant (u := fun r => ((r, 1 - r) : ℤ × ℤ))
+    CategoryTheory.SpectralSequence.IsFirstQuadrant (u := fun r => ((r, 1 - r) : ℤ × ℤ))
       (CochainComplex.filteredSpectralSequence (cechFiltered.{u, r, v, w} O 𝒰 F)) :=
   isFirstQuadrant_of_firstQuadrantFiltration (cechFiltered.{u, r, v, w} O 𝒰 F)
-    (filtrationSubobject (cechFiltered.{u, r, v, w} O 𝒰 F)) (fun _ _ => rfl)
+    (CochainComplex.filtrationSubobject (cechFiltered.{u, r, v, w} O 𝒰 F)) (fun _ _ => rfl)
     (cycles (cechFiltered.{u, r, v, w} O 𝒰 F).X
-      (filtrationSubobject (cechFiltered.{u, r, v, w} O 𝒰 F))) (fun _ _ _ => rfl)
+      (CochainComplex.filtrationSubobject (cechFiltered.{u, r, v, w} O 𝒰 F))) (fun _ _ _ => rfl)
     (boundaries (cechFiltered.{u, r, v, w} O 𝒰 F).X
-      (filtrationSubobject (cechFiltered.{u, r, v, w} O 𝒰 F))) (fun _ _ _ => rfl)
+      (CochainComplex.filtrationSubobject (cechFiltered.{u, r, v, w} O 𝒰 F))) (fun _ _ _ => rfl)
     _ (fun rr p' q' n' hr hn' => by
         subst hn'; exact pageIso (cechFiltered.{u, r, v, w} O 𝒰 F) rr p' q' hr)
     (isIso_cechFiltered_ι_f.{u, r, v, w} O 𝒰 F)
     (isZero_cechFiltered_obj_X.{u, r, v, w} O 𝒰 F)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- The canonical spectral sequence of the Čech filtered complex has an infinity page at every
 bidegree of `ℤ × ℤ`. -/
 lemma hasPageInfinityAt_cechFiltered (F : SheafOfModules.{max u r v w} O) (x : ℤ × ℤ) :
-    (CochainComplex.filteredSpectralSequence
-      (cechFiltered.{u, r, v, w} O 𝒰 F)).HasPageInfinityAt x :=
-  hasPageInfinityAt_of_isFirstQuadrant _
+    (CategoryTheory.SpectralSequence.HasPageInfinityAt (CochainComplex.filteredSpectralSequence
+      (cechFiltered.{u, r, v, w} O 𝒰 F)) x) :=
+  CategoryTheory.SpectralSequence.hasPageInfinityAt_of_isFirstQuadrant _
     (isFirstQuadrant_cechFilteredSpectralSequence.{u, r, v, w} O 𝒰 F) x
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The differentials into `(p, q)` have vanished for good from `stablePage p q` on**, for the
 canonical spectral sequence of the Čech filtered complex. -/
 lemma hasEdgeMonoAtFrom_cechFiltered (F : SheafOfModules.{max u r v w} O) (p q : ℕ)
-    [(CochainComplex.filteredSpectralSequence
-      (cechFiltered.{u, r, v, w} O 𝒰 F)).HasPageInfinityAt ((p : ℤ), (q : ℤ))] :
-    (CochainComplex.filteredSpectralSequence
-      (cechFiltered.{u, r, v, w} O 𝒰 F)).HasEdgeMonoAtFrom ((p : ℤ), (q : ℤ))
-        (stablePage p q) :=
-  hasEdgeMonoAtFrom_of_isFirstQuadrant _
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (CochainComplex.filteredSpectralSequence
+      (cechFiltered.{u, r, v, w} O 𝒰 F)) ((p : ℤ), (q : ℤ)))] :
+    (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (CochainComplex.filteredSpectralSequence
+      (cechFiltered.{u, r, v, w} O 𝒰 F)) ((p : ℤ), (q : ℤ))
+        (stablePage p q)) :=
+  CategoryTheory.SpectralSequence.hasEdgeMonoAtFrom_of_isFirstQuadrant _
     (isFirstQuadrant_cechFilteredSpectralSequence.{u, r, v, w} O 𝒰 F) ((p : ℤ), (q : ℤ))
     (stablePage p q) (by have := two_le_stablePage p q; omega) (add_one_le_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The differentials out of `(p, q)` have vanished for good from `stablePage p q` on**, for the
 canonical spectral sequence of the Čech filtered complex. -/
 lemma hasEdgeEpiAtFrom_cechFiltered (F : SheafOfModules.{max u r v w} O) (p q : ℕ)
-    [(CochainComplex.filteredSpectralSequence
-      (cechFiltered.{u, r, v, w} O 𝒰 F)).HasPageInfinityAt ((p : ℤ), (q : ℤ))] :
-    (CochainComplex.filteredSpectralSequence
-      (cechFiltered.{u, r, v, w} O 𝒰 F)).HasEdgeEpiAtFrom ((p : ℤ), (q : ℤ))
-        (stablePage p q) :=
-  hasEdgeEpiAtFrom_of_isFirstQuadrant _
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (CochainComplex.filteredSpectralSequence
+      (cechFiltered.{u, r, v, w} O 𝒰 F)) ((p : ℤ), (q : ℤ)))] :
+    (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (CochainComplex.filteredSpectralSequence
+      (cechFiltered.{u, r, v, w} O 𝒰 F)) ((p : ℤ), (q : ℤ))
+        (stablePage p q)) :=
+  CategoryTheory.SpectralSequence.hasEdgeEpiAtFrom_of_isFirstQuadrant _
     (isFirstQuadrant_cechFilteredSpectralSequence.{u, r, v, w} O 𝒰 F) ((p : ℤ), (q : ℤ))
     (stablePage p q) (by have := two_le_stablePage p q; omega)
     (by have := add_two_le_stablePage p q; omega)
@@ -303,7 +303,7 @@ lemma hasEdgeEpiAtFrom_cechFiltered (F : SheafOfModules.{max u r v w} O) (p q : 
 open CochainComplex.Filtered in
 /-- The filtration of the Čech total complex by the Čech degree is degreewise finite. -/
 lemma isDegreewiseFinite_cechFiltered (F : SheafOfModules.{max u r v w} O) :
-    (cechFiltered.{u, r, v, w} O 𝒰 F).filtration.IsDegreewiseFinite :=
+    (CategoryTheory.Filtration.IsDegreewiseFinite (cechFiltered.{u, r, v, w} O 𝒰 F).filtration) :=
   isDegreewiseFinite_of_firstQuadrant (cechFiltered.{u, r, v, w} O 𝒰 F)
     (isIso_cechFiltered_ι_f.{u, r, v, w} O 𝒰 F) (isZero_cechFiltered_obj_X.{u, r, v, w} O 𝒰 F)
 
@@ -312,7 +312,7 @@ open CochainComplex.Filtered in
 complex of every sheaf.** -/
 lemma isStableFrom_cechFiltered (F : SheafOfModules.{max u r v w} O) (p q : ℕ) :
     IsStableFrom (cechFiltered.{u, r, v, w} O 𝒰 F)
-      (filtrationSubobject (cechFiltered.{u, r, v, w} O 𝒰 F)) (p : ℤ) (q : ℤ) (stablePage p q) :=
+      (CochainComplex.filtrationSubobject (cechFiltered.{u, r, v, w} O 𝒰 F)) (p : ℤ) (q : ℤ) (stablePage p q) :=
   isStableFrom_of_firstQuadrant (cechFiltered.{u, r, v, w} O 𝒰 F)
     (isIso_cechFiltered_ι_f.{u, r, v, w} O 𝒰 F) (isZero_cechFiltered_obj_X.{u, r, v, w} O 𝒰 F)
     (p : ℤ) (q : ℤ) (stablePage p q) (one_le_stablePage p q) (add_two_le_stablePage p q)
@@ -366,48 +366,48 @@ def cechFiltrationFunctor (n : ℤ) :
 
 /-! #### The graded identification -/
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The transport of the infinity page across the two presentations of the filtration of the
 Čech total complex by the Čech degree**: `HomologicalComplex₂.stepSubobject`, which
 `HomologicalComplex₂.spectralSequence₂` uses, and `CochainComplex.filtrationSubobject` of
 `HomologicalComplex₂.totalFiltration₂`, which `CochainComplex.filteredSpectralSequence` uses. -/
 def cechPageInfinityTransportIso (F : SheafOfModules.{max u r v w} O) (p q : ℕ) :
-    (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F)).pageInfinity
-        (ComplexShape.natEmb (p, q)) ≅
-      (CochainComplex.filteredSpectralSequence (cechFiltered.{u, r, v, w} O 𝒰 F)).pageInfinity
-        (ComplexShape.natEmb (p, q)) :=
+    (CategoryTheory.SpectralSequence.pageInfinity (HomologicalComplex₂.spectralSequence₂ (cechDouble.{u, r, v, w} O 𝒰 F))
+        (ComplexShape.natEmb (p, q))) ≅
+      (CategoryTheory.SpectralSequence.pageInfinity (CochainComplex.filteredSpectralSequence (cechFiltered.{u, r, v, w} O 𝒰 F))
+        (ComplexShape.natEmb (p, q))) :=
   haveI := hasPageInfinityAt_cechSpectralSequence₂.{u, r, v, w} O 𝒰 F (ComplexShape.natEmb (p, q))
   haveI := hasPageInfinityAt_cechFiltered.{u, r, v, w} O 𝒰 F (ComplexShape.natEmb (p, q))
-  pageInfinityEqToIso
+  CategoryTheory.SpectralSequence.pageInfinityEqToIso
     (HomologicalComplex₂.spectralSequence₂_eq_filteredSpectralSequence
       (cechDouble.{u, r, v, w} O 𝒰 F)) (ComplexShape.natEmb (p, q))
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **`cechPageInfinityTransportIso` is natural in the sheaf.** -/
 theorem cechPageInfinityTransportIso_naturality {F G : SheafOfModules.{max u r v w} O}
     (f : F ⟶ G) (p q : ℕ) :
-    Hom.mapPageInfinity
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity
           (HomologicalComplex₂.spectralSequenceMap₂ (cechDoubleMap.{u, r, v, w} O 𝒰 f))
           (ComplexShape.natEmb (p, q)) ≫
         (cechPageInfinityTransportIso.{u, r, v, w} O 𝒰 G p q).hom =
       (cechPageInfinityTransportIso.{u, r, v, w} O 𝒰 F p q).hom ≫
-        Hom.mapPageInfinity (CochainComplex.filteredSpectralSequenceMap
+        CategoryTheory.SpectralSequence.Hom.mapPageInfinity (CochainComplex.filteredSpectralSequenceMap
           (cechFilteredMap.{u, r, v, w} O 𝒰 f)) (ComplexShape.natEmb (p, q)) := by
   have := hasPageInfinityAt_cechSpectralSequence₂.{u, r, v, w} O 𝒰 F (ComplexShape.natEmb (p, q))
   have := hasPageInfinityAt_cechSpectralSequence₂.{u, r, v, w} O 𝒰 G (ComplexShape.natEmb (p, q))
   have := hasPageInfinityAt_cechFiltered.{u, r, v, w} O 𝒰 F (ComplexShape.natEmb (p, q))
   have := hasPageInfinityAt_cechFiltered.{u, r, v, w} O 𝒰 G (ComplexShape.natEmb (p, q))
-  exact mapPageInfinity_pageInfinityEqToIso _ _ _ _
+  exact CategoryTheory.SpectralSequence.mapPageInfinity_pageInfinityEqToIso _ _ _ _
     (HomologicalComplex₂.spectralSequenceMap₂_eqToHom (cechDoubleMap.{u, r, v, w} O 𝒰 f))
     (ComplexShape.natEmb (p, q))
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **`E_∞^{p,q} ≅ gr^pH^{p+q}(Tot(K^{•,•}(F)))` for the canonical spectral sequence of the Čech
 filtered complex**, at the stable page `CochainComplex.Filtered.stablePage p q`. -/
 def cechCanonicalGradedIso (F : SheafOfModules.{max u r v w} O) (p q : ℕ) :
-    (CochainComplex.filteredSpectralSequence (cechFiltered.{u, r, v, w} O 𝒰 F)).pageInfinity
-        (ComplexShape.natEmb (p, q)) ≅
-      (FilteredObject.gr (p : ℤ)).obj
+    (CategoryTheory.SpectralSequence.pageInfinity (CochainComplex.filteredSpectralSequence (cechFiltered.{u, r, v, w} O 𝒰 F))
+        (ComplexShape.natEmb (p, q))) ≅
+      (CategoryTheory.FilteredObject.gr (p : ℤ)).obj
         ((cechFiltrationFunctor.{u, r, v, w} O 𝒰 ((p + q : ℕ) : ℤ)).obj F) :=
   haveI := hasPageInfinityAt_cechFiltered.{u, r, v, w} O 𝒰 F ((p : ℤ), (q : ℤ))
   haveI := hasEdgeMonoAtFrom_cechFiltered.{u, r, v, w} O 𝒰 F p q
@@ -416,15 +416,15 @@ def cechCanonicalGradedIso (F : SheafOfModules.{max u r v w} O) (p q : ℕ) :
     (isDegreewiseFinite_cechFiltered.{u, r, v, w} O 𝒰 F) (p : ℤ) (q : ℤ) (stablePage p q)
     (isStableFrom_cechFiltered.{u, r, v, w} O 𝒰 F p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **`cechCanonicalGradedIso` is natural in the sheaf.** -/
 theorem cechCanonicalGradedIso_naturality {F G : SheafOfModules.{max u r v w} O} (f : F ⟶ G)
     (p q : ℕ) :
-    Hom.mapPageInfinity (CochainComplex.filteredSpectralSequenceMap
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity (CochainComplex.filteredSpectralSequenceMap
           (cechFilteredMap.{u, r, v, w} O 𝒰 f)) (ComplexShape.natEmb (p, q)) ≫
         (cechCanonicalGradedIso.{u, r, v, w} O 𝒰 G p q).hom =
       (cechCanonicalGradedIso.{u, r, v, w} O 𝒰 F p q).hom ≫
-        (FilteredObject.gr (p : ℤ)).map
+        (CategoryTheory.FilteredObject.gr (p : ℤ)).map
           ((cechFiltrationFunctor.{u, r, v, w} O 𝒰 ((p + q : ℕ) : ℤ)).map f) := by
   have := hasPageInfinityAt_cechFiltered.{u, r, v, w} O 𝒰 F ((p : ℤ), (q : ℤ))
   have := hasPageInfinityAt_cechFiltered.{u, r, v, w} O 𝒰 G ((p : ℤ), (q : ℤ))
@@ -439,23 +439,23 @@ theorem cechCanonicalGradedIso_naturality {F G : SheafOfModules.{max u r v w} O}
     (isStableFrom_cechFiltered.{u, r, v, w} O 𝒰 G p q)
     (inducedFilteredObjectMap (cechFilteredMap.{u, r, v, w} O 𝒰 f) ((p + q : ℕ) : ℤ)) rfl
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **`E_∞^{p,q} ≅ gr^pH^{p+q}` for the Čech spectral sequence.** -/
 def cechGradedIso (F : SheafOfModules.{max u r v w} O) (p q : ℕ) :
-    ((cechSpectralSequenceFunctor.{u, r, v, w} O 𝒰).obj F).pageInfinity (p, q) ≅
-      (FilteredObject.gr (p : ℤ)).obj
+    (CategoryTheory.SpectralSequence.pageInfinity ((cechSpectralSequenceFunctor.{u, r, v, w} O 𝒰).obj F) (p, q)) ≅
+      (CategoryTheory.FilteredObject.gr (p : ℤ)).obj
         ((cechFiltrationFunctor.{u, r, v, w} O 𝒰 ((p + q : ℕ) : ℤ)).obj F) :=
   cechPageInfinityIso.{u, r, v, w} O 𝒰 F p q ≪≫
     cechPageInfinityTransportIso.{u, r, v, w} O 𝒰 F p q ≪≫
       cechCanonicalGradedIso.{u, r, v, w} O 𝒰 F p q
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **`cechGradedIso` is natural in the sheaf.** -/
 theorem cechGradedIso_naturality {F G : SheafOfModules.{max u r v w} O} (f : F ⟶ G) (p q : ℕ) :
-    Hom.mapPageInfinity ((cechSpectralSequenceFunctor.{u, r, v, w} O 𝒰).map f) (p, q) ≫
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity ((cechSpectralSequenceFunctor.{u, r, v, w} O 𝒰).map f) (p, q) ≫
         (cechGradedIso.{u, r, v, w} O 𝒰 G p q).hom =
       (cechGradedIso.{u, r, v, w} O 𝒰 F p q).hom ≫
-        (FilteredObject.gr (p : ℤ)).map
+        (CategoryTheory.FilteredObject.gr (p : ℤ)).map
           ((cechFiltrationFunctor.{u, r, v, w} O 𝒰 ((p + q : ℕ) : ℤ)).map f) := by
   simp only [cechGradedIso, Iso.trans_hom, Category.assoc]
   rw [reassoc_of% cechPageInfinityIso_naturality.{u, r, v, w} O 𝒰 f p q,
@@ -464,7 +464,7 @@ theorem cechGradedIso_naturality {F G : SheafOfModules.{max u r v w} O} (f : F �
 
 /-! #### The functorial abutment -/
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The functorial filtered abutment of the Čech spectral sequence, abutting to the cohomology
 of the total complex.** -/
 def cechFunctorialAbutment :
@@ -472,7 +472,7 @@ def cechFunctorialAbutment :
       (fun n => cechFiltrationFunctor.{u, r, v, w} O 𝒰 (n : ℤ) ⋙ FilteredObject.forget) where
   filtration n := cechFiltrationFunctor.{u, r, v, w} O 𝒰 (n : ℤ)
   abutmentIso _ := Iso.refl _
-  isFinite F n := (Filtration.isFinite_iff_subobject _).2
+  isFinite F n := (CategoryTheory.Filtration.isFinite_iff_subobject _).2
     ⟨⟨op (0 : ℤ), inducedFilteredObject_subobject_zero (cechFiltered.{u, r, v, w} O 𝒰 F)
         (isIso_cechFiltered_ι_f.{u, r, v, w} O 𝒰 F) (n : ℤ)⟩,
       ⟨op ((n : ℤ) + 1), inducedFilteredObject_subobject_succ

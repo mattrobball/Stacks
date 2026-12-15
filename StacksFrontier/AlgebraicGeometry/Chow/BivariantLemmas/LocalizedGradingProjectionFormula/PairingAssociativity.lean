@@ -37,8 +37,8 @@ private theorem pushforward_cap_comp_heq {C : ChowSituation.{u}} {G : GysinSyste
     [LocallyOfFiniteType sY] {w : X ⟶ Y} [LocallyOfFiniteType w] {hw : w ≫ sY = sX} {p : ℤ}
     (x : BivariantClass C G sX sY w hw p) {g₁ : T₁ ⟶ Y} [LocallyOfFiniteType g₁] {u : T₂ ⟶ T₁}
     [IsIso u] {g₂ : T₂ ⟶ Y} [LocallyOfFiniteType g₂] (hg : u ≫ g₁ = g₂) {sB : B ⟶ C.S}
-    [LocallyOfFiniteType sB] {sA : A ⟶ C.S} [LocallyOfFiniteType sA] {vi : pullback w g₂ ⟶ B}
-    [IsIso vi] {vo : B ⟶ A} [IsIso vo] {vo' : pullback w g₁ ⟶ A} [IsIso vo']
+    [LocallyOfFiniteType sB] {sA : A ⟶ C.S} [LocallyOfFiniteType sA] {vi : Limits.pullback w g₂ ⟶ B}
+    [IsIso vi] {vo : B ⟶ A} [IsIso vo] {vo' : Limits.pullback w g₁ ⟶ A} [IsIso vo']
     {hi : vi ≫ sB = pullback.fst w g₂ ≫ sX} {ho : vo ≫ sA = sB}
     {ho' : vo' ≫ sA = pullback.fst w g₁ ≫ sX} (hu : u ≫ (g₁ ≫ sY) = g₂ ≫ sY)
     (hv : vi ≫ vo = (testBaseChangeIso w g₁ u g₂ hg).hom ≫ vo') {d n₁ n₂ : ℤ}

@@ -36,6 +36,7 @@ No relation between `a` and `I` is used, matching `affineBlowupAlgebra` itself.
 * [Stacks Project, Tag 085X](https://stacks.math.columbia.edu/tag/085X)
 -/
 
+namespace Stacks
 variable {R : Type*} [CommRing R]
 
 /-- **A nonzerodivisor of `R` stays a nonzerodivisor in the affine blowup algebra `R[I/a]`.**
@@ -60,3 +61,4 @@ theorem algebraMap_mem_nonZeroDivisors_affineBlowupAlgebra (I : Ideal R) (a : R)
         algebraMap R S a ^ k * (z * algebraMap R S a ^ n) := by ring
     rw [e, hny, ← map_pow, ← map_mul, h5, map_zero]
   exact Subtype.ext ((IsLocalization.Away.algebraMap_pow_isUnit a (k + n)).mul_right_eq_zero.mp h6)
+end Stacks

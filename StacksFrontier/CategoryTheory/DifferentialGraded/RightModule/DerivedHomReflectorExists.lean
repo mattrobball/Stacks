@@ -60,14 +60,15 @@ what identifies `Hom(-, (L X)⟦n⟧)` with a Hom group of the quotient.
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
 
 universe v₂ u₂ v₁ u₁ v r
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 variable {R : Type r} [CommRing R] (C : DGCategory.{v, v} R) (K : C.Obj)
   {ι : Type v} (G : ι → C.Obj)
@@ -107,7 +108,7 @@ theorem exists_isTriangulated_derivedHomReflector
   obtain ⟨L, cs, tri, η, h₁, h₂, -⟩ :=
     RightModule.exists_isTriangulated_reflector_yonedaObjK_of_dgCategory C G
   have hΦ : ∀ X, Z X → IsZero ((Φ ⋙ L).obj X) := fun X hX =>
-    isZero_of_bijective_precomp_unit _ (h₁ (Φ.obj X))
+    CategoryTheory.ObjectProperty.isZero_of_bijective_precomp_unit _ (h₁ (Φ.obj X))
       (h₂ _ (h₁ (Φ.obj X)) (Φ.obj X)).1 (hZ X hX)
   exact ⟨L, cs, tri, η, derivedHomReflector C K L Φ Z q hΦ, inferInstance, inferInstance,
     derivedHomReflectorUnit C K L Φ Z q η hΦ,
@@ -134,7 +135,7 @@ theorem exists_isTriangulated_derivedHomReflector_trW
   obtain ⟨L, cs, tri, η, h₁, h₂, h₃⟩ :=
     RightModule.exists_isTriangulated_reflector_yonedaObjK_trW_of_dgCategory C G
   have hΦ : ∀ X, Z X → IsZero ((Φ ⋙ L).obj X) := fun X hX =>
-    isZero_of_bijective_precomp_unit _ (h₁ (Φ.obj X))
+    CategoryTheory.ObjectProperty.isZero_of_bijective_precomp_unit _ (h₁ (Φ.obj X))
       (h₂ _ (h₁ (Φ.obj X)) (Φ.obj X)).1 (hZ X hX)
   exact ⟨L, cs, tri, η, derivedHomReflector C K L Φ Z q hΦ, inferInstance, inferInstance,
     derivedHomReflectorUnit C K L Φ Z q η hΦ,
@@ -143,3 +144,4 @@ theorem exists_isTriangulated_derivedHomReflector_trW
 end DGCategory
 
 end
+end Stacks

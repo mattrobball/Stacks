@@ -58,7 +58,7 @@ exact complex, finite free module, fibre, flat ring map, Cohen-Macaulay ring, op
 
 namespace Stacks.Flatness.FibreExactnessLocus
 
-open TensorProduct Stacks.RegularSequence.FibrewiseLocus
+open _root_.TensorProduct Stacks.RegularSequence.FibrewiseLocus
 
 /-- **A flat cokernel kills `Tor_1`, read on elements.** Let `f : Y → Z` be `R`-linear with
 `Z/f(Y)` flat over `R`, and let `I` be an ideal of `R`. If `f y ∈ IZ` then `y ∈ IY + Ker f`. -/
@@ -284,7 +284,7 @@ Noetherian, let `R → S` be flat of finite type, and let
 No hypothesis on the fibres is needed: the locus is the intersection of the locus where `F_{•,𝔮}`
 is exact with the relative flat loci of the cokernels `F_k/φ_k(F_{k+1})`, each open by Theorem
 00RC. See the module docstring. -/
-public theorem isOpen_setOf_exact_baseChange_fiber_of_flat {R S : Type*} [CommRing R]
+public theorem _root_.Stacks.Algebra.isOpen_setOf_exact_baseChange_fiber_of_flat {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] [IsNoetherianRing R] [Algebra.FiniteType R S] [Module.Flat R S]
     (e : ℕ) (F : ℕ → Type*) [∀ i, AddCommGroup (F i)] [∀ i, Module S (F i)]
     [∀ i, Module.Free S (F i)] [∀ i, Module.Finite S (F i)] (φ : ∀ i, F (i + 1) →ₗ[S] F i)
@@ -342,7 +342,7 @@ public theorem isOpen_setOf_exact_baseChange_fiber_of_flat {R S : Type*} [CommRi
   rw [hset]
   exact (isOpen_setOf_baseChangeExact_localization e φ hφ).inter
     (isOpen_iInter_of_finite fun k =>
-      Module.isOpen_setOf_flat_localizedModule_atPrime (R := R) (S := S)
+      Stacks.Module.isOpen_setOf_flat_localizedModule_atPrime (R := R) (S := S)
         (M := F k ⧸ LinearMap.range (φ k)))
 
 /-- **Stacks 00RB.** Let `R` be Noetherian, let `R → S` be a flat ring map of finite type all of
@@ -360,14 +360,14 @@ exactness at `F_e, …, F_1`. `F_𝔮 ⊗_R κ(𝔭)` is the base change of `F` 
 is `S_𝔮 ⊗_R κ(𝔭)`. The fibres are Cohen–Macaulay of dimension `d` as in the source: every local
 ring of a nonempty fibre is Cohen–Macaulay, and the fibre has Krull dimension `d`; the proof does
 not use this hypothesis, going through Theorem 00RC instead of Lemma 00RA."]
-public theorem isOpen_setOf_exact_baseChange_fiber_of_flat_of_isMaximalCohenMacaulay
+public theorem _root_.Stacks.Algebra.isOpen_setOf_exact_baseChange_fiber_of_flat_of_isMaximalCohenMacaulay
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [IsNoetherianRing R]
     [Algebra.FiniteType R S] [Module.Flat R S] (d : ℕ)
     (_hfib :
       ∀ (p : Ideal R) [p.IsPrime],
         Nontrivial (p.Fiber S) →
           (∀ (Q : Ideal (p.Fiber S)) [Q.IsPrime],
-              Module.IsMaximalCohenMacaulay (Localization.AtPrime Q) (Localization.AtPrime Q)) ∧
+              Stacks.Module.IsMaximalCohenMacaulay (Localization.AtPrime Q) (Localization.AtPrime Q)) ∧
             ringKrullDim (p.Fiber S) = (d : WithBot ℕ∞))
     (e : ℕ) (F : ℕ → Type*) [∀ i, AddCommGroup (F i)] [∀ i, Module S (F i)]
     [∀ i, Module.Free S (F i)] [∀ i, Module.Finite S (F i)] (φ : ∀ i, F (i + 1) →ₗ[S] F i)
@@ -389,6 +389,6 @@ public theorem isOpen_setOf_exact_baseChange_fiber_of_flat_of_isMaximalCohenMaca
                 (Localization.AtPrime q.asIdeal ⧸
                   (q.asIdeal.under R).map (algebraMap R (Localization.AtPrime q.asIdeal)))
                 (φ k))} :=
-  isOpen_setOf_exact_baseChange_fiber_of_flat e F φ hφ
+  Stacks.Algebra.isOpen_setOf_exact_baseChange_fiber_of_flat e F φ hφ
 
 end Algebra

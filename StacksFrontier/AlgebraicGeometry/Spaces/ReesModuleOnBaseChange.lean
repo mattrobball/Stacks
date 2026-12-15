@@ -29,19 +29,21 @@ Rees module `⨁ Iⁿ F`.
 * `AlgebraicGeometry.Space.algebraImageModule`: the image module on `X_R`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T)
   (R : Type u) [CommRing R] [Algebra Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R]
   [Algebra.FiniteType Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R]
@@ -76,8 +78,8 @@ private theorem epi_factorThruImage_algebraImageUnit (F : Modules.{u, u} B S hS 
 
 /-- **The image module is quasi-coherent** for a quasi-coherent `F`. -/
 theorem isQuasicoherentOnSite_algebraImageModule (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
-    (algebraImageModule B S hS T f R R' φ F).IsQuasicoherentOnSite := by
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite (algebraImageModule B S hS T f R R' φ F)) := by
   have h1 := isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
     (algebraBaseChangeProjection B S hS T f R) F hF
   have h2 := isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
@@ -92,12 +94,12 @@ theorem isQuasicoherentOnSite_algebraImageModule (F : Modules.{u, u} B S hS X.ob
 quasi-coherent and a quotient of `π^*F`, which is of finite type. -/
 theorem isCoherent_algebraImageModule
     (hN : HasEtaleLocalProperty B S hS (algebraBaseChange B S hS T f R).obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F) :
     IsCoherent B S hS (algebraBaseChange B S hS T f R).obj (algebraBaseChange B S hS T f R).property
       (algebraImageModule B S hS T f R R' φ F) := by
   have : Fact (HasEtaleLocalProperty B S hS (algebraBaseChange B S hS T f R).obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hN⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hN⟩
   have : SheafOfModules.IsCoherentOnSite F := hF.toIsCoherentOnSite
   have hFt := isFiniteTypeOnSite_of_isCoherentOnSite B S hS X F
   have h1 :=
@@ -115,7 +117,7 @@ factorization**: `π_*` preserves epimorphisms of quasi-coherent modules
 (`AlgebraicGeometry.Space.epi_modulePushforward_map_of_isAffineHom`) and, being a right adjoint,
 monomorphisms.  So `π_*` of the image module is the image of `π_*` of the unit. -/
 theorem epi_mono_modulePushforward_algebraImageModule (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     Epi ((modulePushforward B S hS (algebraBaseChangeProjection B S hS T f R)).map
         (factorThruImage (algebraImageUnit B S hS T f R R' φ F))) ∧
       Mono ((modulePushforward B S hS (algebraBaseChangeProjection B S hS T f R)).map
@@ -142,3 +144,4 @@ theorem epi_mono_modulePushforward_algebraImageModule (F : Modules.{u, u} B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

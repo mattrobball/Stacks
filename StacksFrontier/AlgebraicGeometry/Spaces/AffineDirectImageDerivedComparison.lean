@@ -67,13 +67,14 @@ enough injectives on the modules of an algebraic space,
 * [Stacks Project, Tag 015C](https://stacks.math.columbia.edu/tag/015C)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w w' u
 
@@ -85,7 +86,7 @@ private lemma rightAcyclic_iff_isIso_rightDerivedFunctorPlusUnith_app {D E : Typ
     [HasDerivedCategory.{w} D] [HasDerivedCategory.{w'} E] (G : D ⥤ E) [G.Additive]
     [(G.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso D)] (X : D) :
-    G.rightAcyclic X ↔ IsIso (G.rightDerivedFunctorPlusUnith.app
+    (CategoryTheory.Functor.rightAcyclic G X) ↔ IsIso (G.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.singleFunctor D 0).obj X)) := by
   have : IsIso (G.rightDerivedFunctorPlus.rightDerivedDesc G.rightDerivedFunctorPlusUnith
       (HomotopyCategory.Plus.quasiIso D) _
@@ -101,10 +102,11 @@ private lemma rightAcyclic_iff_isIso_rightDerivedFunctorPlusUnith_app {D E : Typ
   exact isIso_comp_right_iff _ _
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] enoughInjectives_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 07U8, `f_*F ≅ Rf_*F`.** Let `f : X ⟶ Y` be an affine morphism of algebraic spaces
@@ -124,7 +126,7 @@ theorem isIso_rightDerivedFunctorPlusUnit_app_modulePushforward_isAffineHom
     [HasDerivedCategory.{w} (Modules.{u, u} B S hS X.obj X.property)]
     [HasDerivedCategory.{w'} (Modules.{u, u} B S hS Y.obj Y.property)]
     (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso ((modulePushforward B S hS f).rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).obj F)) :=
   have : ((modulePushforward B S hS f).mapHomotopyCategoryPlus ⋙
@@ -140,3 +142,4 @@ theorem isIso_rightDerivedFunctorPlusUnit_app_modulePushforward_isAffineHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

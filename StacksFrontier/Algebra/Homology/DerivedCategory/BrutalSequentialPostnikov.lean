@@ -30,7 +30,8 @@ single `CategoryTheory.Triangulated.SequentialPostnikovSystem`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace StacksDraft.BrutalPostnikov
 
@@ -41,7 +42,7 @@ variable {A : Type*} [Category A] [Abelian A] [HasDerivedCategory A]
 Postnikov system** for the complex `… ⟶ L₂ ⟶ L₁ ⟶ L₀` of its terms, placed in degree zero, with
 objects `Yₙ = σ^{≥-n}L[-n]`. -/
 noncomputable def sequentialPostnikovSystem :
-    Triangulated.SequentialPostnikovSystem (term L) (termDiff L) where
+    CategoryTheory.Triangulated.SequentialPostnikovSystem (term L) (termDiff L) where
   obj := tot L
   π := totProj L
   isIso_π_zero := inferInstanceAs (IsIso (totProj L 0))
@@ -75,3 +76,4 @@ theorem sequentialPostnikovSystem_δ (n : ℕ) :
   rfl
 
 end StacksDraft.BrutalPostnikov
+end Stacks

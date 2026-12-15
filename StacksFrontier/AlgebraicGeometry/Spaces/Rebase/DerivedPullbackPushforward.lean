@@ -40,6 +40,7 @@ counterpart.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.relocalizeModulesEquivalenceSE_functor_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -47,13 +48,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS) {X Y : AlgebraicSpaces B W hW} (φ : X ⟶ Y)
   (hφ : yoneda.relativelyRepresentable φ.hom)
 
@@ -79,7 +81,7 @@ def pullbackModulesIsoOfEq {X Y : RingedSite.{u + 1, u, u}}
 
 /-- The inverse image of modules along a morphism of algebraic spaces, as the pullback of modules
 along the associated morphism of ringed topoi, is additive. -/
-theorem additive_toModulesHom_pullbackModules (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem additive_toModulesHom_pullbackModules (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
     (smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules.Additive :=
   have : (smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom.pullbackModules.Additive :=
@@ -138,7 +140,7 @@ def rebaseDerivedPullbackIso :
         (relocalizeSpaceSE B W S hW hS h X)).O))
   letI := HasDerivedCategory.standard (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B W hW X).O))
-  Functor.totalLeftDerivedMapHomotopyCompIsoOfEquivalence
+  CategoryTheory.Functor.totalLeftDerivedMapHomotopyCompIsoOfEquivalence
     (hP₁ := additive_toModulesHom_pullbackModules B S hS (relocalizeHomSE B W S hW hS h φ))
     (hP₂ := additive_toModulesHom_pullbackModules B W hW φ)
     (hG := relocalizeModulesEquivalenceSE_inverse_additive B W S hW hS h Y.property
@@ -207,7 +209,7 @@ def rebaseDerivedPushforwardIso :
   haveI : (modulePushforward B S hS (relocalizeHomSE B W S hW hS h φ)).Additive :=
     ⟨fun {_ _ _ _} => Functor.map_add _⟩
   haveI : (modulePushforward B W hW φ).Additive := ⟨fun {_ _ _ _} => Functor.map_add _⟩
-  Functor.totalRightDerivedMapHomotopyCompIsoOfEquivalence
+  CategoryTheory.Functor.totalRightDerivedMapHomotopyCompIsoOfEquivalence
     (hP₁ := modulePushforward_additive B S hS (relocalizeHomSE B W S hW hS h φ))
     (hP₂ := modulePushforward_additive B W hW φ)
     (hG := relocalizeModulesEquivalenceSE_inverse_additive B W S hW hS h X.property
@@ -224,3 +226,4 @@ end Pushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

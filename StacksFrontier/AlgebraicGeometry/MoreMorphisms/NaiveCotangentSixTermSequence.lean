@@ -149,13 +149,13 @@ variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
 by degree. -/
 noncomputable abbrev modulePullbackNaiveCotangentComplex : CochainComplex X.Modules ℤ :=
   ((Scheme.Modules.pullback f).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-    (Scheme.naiveCotangentComplex g)
+    (AlgebraicGeometry.Scheme.naiveCotangentComplex g)
 
 /-- `f^*NL_{Y/Z}` has no terms outside degrees `-1` and `0`: the pullback functor preserves zero
 morphisms, so it carries the vanishing terms of `NL_{Y/Z}` to zero objects. -/
 theorem isZero_modulePullbackNaiveCotangentComplex_X (i : ℤ) (hneg : i ≠ -1) (hzero : i ≠ 0) :
     IsZero ((modulePullbackNaiveCotangentComplex f g).X i) :=
-  Functor.map_isZero _ (Scheme.naiveCotangentComplex_isZero_X g i hneg hzero)
+  Functor.map_isZero _ (AlgebraicGeometry.Scheme.naiveCotangentComplex_isZero_X g i hneg hzero)
 
 /-- **Stacks 0E44, the extent of the sequence.** The cohomology sheaves of `f^*NL_{Y/Z}` vanish
 outside degrees `-1` and `0`.  Together with the same statement for `NL_{X/Z}` and `NL_{X/Y}`
@@ -179,10 +179,10 @@ Stacks.NaiveCotangentSixTermSequence.pullbackHomologyZeroIso carries to the mode
 itself is written over"]
 noncomputable def modulePullbackNaiveCotangentComplexHomologyZeroIso :
     (modulePullbackNaiveCotangentComplex f g).homology 0 ≅
-      (Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials g) :=
-  mapHomologyZeroIso (Scheme.Modules.pullback f) (Scheme.naiveCotangentComplex g)
-      (Scheme.naiveCotangentComplex_isZero_X g 1 (by decide) (by decide)) ≪≫
-    (Scheme.Modules.pullback f).mapIso (Scheme.naiveCotangentComplexHomologyZeroIso g)
+      (Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) :=
+  mapHomologyZeroIso (Scheme.Modules.pullback f) (AlgebraicGeometry.Scheme.naiveCotangentComplex g)
+      (AlgebraicGeometry.Scheme.naiveCotangentComplex_isZero_X g 1 (by decide) (by decide)) ≪≫
+    (Scheme.Modules.pullback f).mapIso (AlgebraicGeometry.Scheme.naiveCotangentComplexHomologyZeroIso g)
 
 /-! ### The last three terms -/
 
@@ -200,11 +200,11 @@ differentials of 01UX; the six term sequence itself, with the arrows induced by 
 maps of naive cotangent complexes throughout, is in \
 StacksFrontier.AlgebraicGeometry.MoreMorphisms.NaiveCotangentSixTermFirstTerms"]
 theorem differentialsSequence_exact :
-    ∃ h : Scheme.Hom.relativeDifferentialsMap f g (f ≫ g) (𝟙 Z)
-        (Category.comp_id (f ≫ g)).symm ≫ f.toRelativeDifferentials g = 0,
-      (ShortComplex.mk _ _ h).Exact ∧ Epi (f.toRelativeDifferentials g) := by
-  obtain ⟨h, hexact⟩ := Scheme.Hom.toRelativeDifferentials_exact f g
-  exact ⟨h, hexact, Scheme.Hom.toRelativeDifferentials_epi f g⟩
+    ∃ h : AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap f g (f ≫ g) (𝟙 Z)
+        (Category.comp_id (f ≫ g)).symm ≫ (AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials f g) = 0,
+      (ShortComplex.mk _ _ h).Exact ∧ Epi ((AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials f g)) := by
+  obtain ⟨h, hexact⟩ := AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials_exact f g
+  exact ⟨h, hexact, AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials_epi f g⟩
 
 end Stacks.NaiveCotangentSixTermSequence
 

@@ -26,7 +26,7 @@ its termwise reduction `f ⊗_R \underline{R/𝔟}` is.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.KFlatBifunctor Opposite
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CochainComplex.KFlatBifunctor Opposite
 
 universe w v u
 

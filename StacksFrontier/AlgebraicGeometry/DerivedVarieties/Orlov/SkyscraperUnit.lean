@@ -39,19 +39,19 @@ variable {C D : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 
 /-- **The derived counit is invertible when the abelian counit is**, the mirror of
 `StacksDraft.DerivedRingIso.isIso_mapDerivedCategoryAdjunction_unit`. -/
-theorem isIso_mapDerivedCategoryAdjunction_counit (adj : F ⊣ G) (hadj : IsIso adj.counit) :
-    IsIso (mapDerivedCategoryAdjunction adj).counit := by
+theorem _root_.Stacks.StacksDraft.DerivedRingIso.isIso_mapDerivedCategoryAdjunction_counit (adj : F ⊣ G) (hadj : IsIso adj.counit) :
+    IsIso (Stacks.StacksDraft.DerivedRingIso.mapDerivedCategoryAdjunction adj).counit := by
   have hQ : ∀ X : CochainComplex D ℤ,
-      IsIso ((mapDerivedCategoryAdjunction adj).counit.app (DerivedCategory.Q.obj X)) := by
+      IsIso ((Stacks.StacksDraft.DerivedRingIso.mapDerivedCategoryAdjunction adj).counit.app (DerivedCategory.Q.obj X)) := by
     intro X
     have : IsIso ((NatTrans.mapHomologicalComplex adj.counit (ComplexShape.up ℤ)).app X) :=
       inferInstanceAs (IsIso ((NatIso.mapHomologicalComplex (asIso adj.counit)
         (ComplexShape.up ℤ)).hom.app X))
-    have : ∀ i, IsIso (((adj.mapHomologicalComplex (ComplexShape.up ℤ)).counit.app X).f i) :=
+    have : ∀ i, IsIso ((((Stacks.CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).counit.app X).f i) :=
       fun i => (inferInstance : IsIso (adj.counit.app (X.X i)))
-    have : IsIso ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).counit.app X) :=
+    have : IsIso (((Stacks.CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).counit.app X) :=
       HomologicalComplex.Hom.isIso_of_components _
-    simp only [mapDerivedCategoryAdjunction, Adjunction.localization_counit_app]
+    simp only [Stacks.StacksDraft.DerivedRingIso.mapDerivedCategoryAdjunction, Adjunction.localization_counit_app]
     exact IsIso.comp_isIso' inferInstance (IsIso.comp_isIso' inferInstance
       (Functor.map_isIso _ _))
   rw [NatTrans.isIso_iff_isIso_app]
@@ -59,8 +59,8 @@ theorem isIso_mapDerivedCategoryAdjunction_counit (adj : F ⊣ G) (hadj : IsIso 
   let e := DerivedCategory.Q.objObjPreimageIso Y
   have := hQ (DerivedCategory.Q.objPreimage Y)
   have : IsIso ((G.mapDerivedCategory ⋙ F.mapDerivedCategory).map e.hom ≫
-      (mapDerivedCategoryAdjunction adj).counit.app Y) := by
-    rw [(mapDerivedCategoryAdjunction adj).counit.naturality e.hom]
+      (Stacks.StacksDraft.DerivedRingIso.mapDerivedCategoryAdjunction adj).counit.app Y) := by
+    rw [(Stacks.StacksDraft.DerivedRingIso.mapDerivedCategoryAdjunction adj).counit.naturality e.hom]
     infer_instance
   exact IsIso.of_isIso_comp_left ((G.mapDerivedCategory ⋙ F.mapDerivedCategory).map e.hom) _
 
@@ -132,7 +132,7 @@ theorem isIso_derivedStalkAdjunction_unit_app (hx : IsClosed ({x} : Set X))
     fun i y => ?_
   by_cases hy : y = x
   · subst hy
-    refine (Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff
+    refine (CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff
       (F := SheafOfModules.stalkFunctor X.ringCatSheaf y) _ i).1 ?_
     have := isIso_derivedStalkAdjunction_counit X y
     have hc : IsIso ((derivedStalkAdjunction X y).counit.app ((derivedStalk X y).obj M)) :=
@@ -145,15 +145,15 @@ theorem isIso_derivedStalkAdjunction_unit_app (hx : IsClosed ({x} : Set X))
   · have h1 : IsZero ((SheafOfModules.stalkFunctor X.ringCatSheaf y).obj
         ((DerivedCategory.homologyFunctor X.Modules i).obj M)) :=
       ((Functor.map_isZero (DerivedCategory.homologyFunctor _ i) (hM y hy)).of_iso
-        (((SheafOfModules.stalkFunctor X.ringCatSheaf y).mapDerivedCategoryHomologyIso i).app
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (SheafOfModules.stalkFunctor X.ringCatSheaf y) i)).app
           M).symm)
     have h2 : IsZero ((SheafOfModules.stalkFunctor X.ringCatSheaf y).obj
         ((DerivedCategory.homologyFunctor X.Modules i).obj
           ((derivedSkyscraper X x).obj ((derivedStalk X x).obj M)))) :=
       (isZero_stalkFunctor_skyscraperObj_of_ne X x hx hy _).of_iso
         ((SheafOfModules.stalkFunctor X.ringCatSheaf y).mapIso
-          (((SheafOfModules.skyscraperFunctor X.ringCatSheaf x).mapDerivedCategoryHomologyIso
-            i).app _))
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (SheafOfModules.skyscraperFunctor X.ringCatSheaf x)
+            i)).app _))
     exact ⟨h2.to_ _, h1.eq_of_src _ _, h2.eq_of_src _ _⟩
 
 end Stacks.AlgebraicGeometry.DerivedVarieties.Orlov

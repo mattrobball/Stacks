@@ -59,7 +59,7 @@ live. The quasi-compact topoi of the left-hand column can be formed there becaus
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open CategoryTheory.SemiRepresentable.Simplicial
+open _root_.Stacks.CategoryTheory.SemiRepresentable.Simplicial
 open Stacks.CategoryTheory.Hypercovering Stacks.Topology.Simplicial
 
 universe x u w

@@ -48,8 +48,8 @@ abelian sheaf `G` on `X_étale`, `H^q(X, G) = 0` for `q > 2N`. The proper base c
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -79,7 +79,7 @@ theorem isZero_rightDerived_etaleAbelianDirectImage_of_isProper_of_fiber_le_zero
     have : Finite (p.fiber t) := Set.finite_univ_iff.1 hf
     exact Set.finite_coe_iff.1 (Finite.of_equiv _ (p.fiberHomeo t).toEquiv)
   have : IsFinite p :=
-    ((IsFinite.tfae_isProper_finite_preimage_singleton p).out 1 2).2
+    ((AlgebraicGeometry.IsFinite.tfae_isProper_finite_preimage_singleton p).out 1 2).2
       (⟨inferInstance, hfin⟩ : IsProper p ∧ ∀ s, ((p : S → T) ⁻¹' {s}).Finite)
   exact isZero_rightDerived_etaleAbelianDirectImage_of_isIntegralHom.{u, v} p F q (by omega)
 
@@ -144,7 +144,7 @@ theorem subsingleton_sheafH_of_isIntegral_of_induction
         Stacks.Torsion.torsionSheafProperty Y.smallEtaleTopology G →
         ∀ q : ℕ, 2 * M < q → Subsingleton (Sheaf.H.{max (u + 1) v} G q))
     (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (π : X ⟶ Spec (.of k)) [IsProper π]
-    [IsIntegral X] (hX : topologicalKrullDim X ≤ N)
+    [AlgebraicGeometry.IsIntegral X] (hX : topologicalKrullDim X ≤ N)
     (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
     (hG : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology G) (q : ℕ) (hq : 2 * N < q) :
     Subsingleton (Sheaf.H.{max (u + 1) v} G q) := by
@@ -160,16 +160,16 @@ theorem subsingleton_sheafH_of_isIntegral_of_induction
   obtain ⟨U, ψ, hU, hψ, hψover⟩ :=
     Stacks.Chow.exists_isDominant_partialMap_to_projectiveLine π hdim1
   have : IsDominant ψ := hψ
-  let qP : projectiveLine k ⟶ Spec (.of k) := projectiveLine k ↘ Spec (.of k)
-  let X' := OpenGraphClosure.closure π qP U ψ hψover
-  let b : X' ⟶ X := OpenGraphClosure.projection π qP U ψ hψover
-  let f : X' ⟶ projectiveLine k := OpenGraphClosure.secondProjection π qP U ψ hψover
-  have : IsProper b := OpenGraphClosure.isProper_projection π qP U ψ hψover
-  have : IsProper f := OpenGraphClosure.isProper_secondProjection π qP U ψ hψover
-  have : IsIntegral X' := OpenGraphClosure.isIntegral_closure π qP U ψ hψover hU
-  have : IsDominant f := OpenGraphClosure.isDominant_secondProjection π qP U ψ hψover
+  let qP : AlgebraicGeometry.projectiveLine k ⟶ Spec (.of k) := AlgebraicGeometry.projectiveLine k ↘ Spec (.of k)
+  let X' := AlgebraicGeometry.OpenGraphClosure.closure π qP U ψ hψover
+  let b : X' ⟶ X := AlgebraicGeometry.OpenGraphClosure.projection π qP U ψ hψover
+  let f : X' ⟶ AlgebraicGeometry.projectiveLine k := AlgebraicGeometry.OpenGraphClosure.secondProjection π qP U ψ hψover
+  have : IsProper b := AlgebraicGeometry.OpenGraphClosure.isProper_projection π qP U ψ hψover
+  have : IsProper f := AlgebraicGeometry.OpenGraphClosure.isProper_secondProjection π qP U ψ hψover
+  have : AlgebraicGeometry.IsIntegral X' := AlgebraicGeometry.OpenGraphClosure.isIntegral_closure π qP U ψ hψover hU
+  have : IsDominant f := AlgebraicGeometry.OpenGraphClosure.isDominant_secondProjection π qP U ψ hψover
   have hbU : IsIso (pullback.snd b U.ι) :=
-    OpenGraphClosure.isIso_projection_restrict π qP U ψ hψover
+    AlgebraicGeometry.OpenGraphClosure.isIso_projection_restrict π qP U ψ hψover
   have : IsProper (b ≫ π) := inferInstance
   have : AlgebraicGeometry.IsNoetherian X' := isNoetherian_of_isProper_over_field (b ≫ π)
   obtain ⟨u₀, hu₀⟩ := hU.nonempty
@@ -177,7 +177,7 @@ theorem subsingleton_sheafH_of_isIntegral_of_induction
     have hopen := (pullback.fst b U.ι).isOpenEmbedding
     have hne : (Set.range (pullback.fst b U.ι)).Nonempty :=
       ⟨_, ⟨inv (pullback.snd b U.ι) ⟨u₀, hu₀⟩, rfl⟩⟩
-    rw [topologicalKrullDim_eq_of_isOpen k X' (b ≫ π) _ hopen.isOpen_range hne,
+    rw [AlgebraicGeometry.topologicalKrullDim_eq_of_isOpen k X' (b ≫ π) _ hopen.isOpen_range hne,
       ← hopen.isEmbedding.toHomeomorph.isHomeomorph.topologicalKrullDim_eq,
       (Scheme.homeoOfIso (asIso (pullback.snd b U.ι))).isHomeomorph.topologicalKrullDim_eq]
     exact (U.isOpenEmbedding.isInducing.topologicalKrullDim_le).trans hX
@@ -195,13 +195,13 @@ theorem subsingleton_sheafH_of_isIntegral_of_induction
     ?_ ?_ ?_
   · have hnsurj : ¬ Function.Surjective (pullback.fst b i) := by
       intro hs
-      obtain ⟨e, he⟩ := hs (OpenGraphClosure.inclusion π qP U ψ hψover ⟨u₀, hu₀⟩)
+      obtain ⟨e, he⟩ := hs (AlgebraicGeometry.OpenGraphClosure.inclusion π qP U ψ hψover ⟨u₀, hu₀⟩)
       have h1 : b (pullback.fst b i e) = i (pullback.snd b i e) := by
         rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.condition]
-      have h2 : b (OpenGraphClosure.inclusion π qP U ψ hψover ⟨u₀, hu₀⟩) = u₀ := by
-        change (OpenGraphClosure.inclusion π qP U ψ hψover ≫
-          OpenGraphClosure.projection π qP U ψ hψover) ⟨u₀, hu₀⟩ = u₀
-        rw [OpenGraphClosure.inclusion_comp_projection]
+      have h2 : b (AlgebraicGeometry.OpenGraphClosure.inclusion π qP U ψ hψover ⟨u₀, hu₀⟩) = u₀ := by
+        change (AlgebraicGeometry.OpenGraphClosure.inclusion π qP U ψ hψover ≫
+          AlgebraicGeometry.OpenGraphClosure.projection π qP U ψ hψover) ⟨u₀, hu₀⟩ = u₀
+        rw [AlgebraicGeometry.OpenGraphClosure.inclusion_comp_projection]
         rfl
       have : u₀ ∈ Set.range i := ⟨pullback.snd b i e, by rw [← h1, he, h2]⟩
       rw [hrange] at this
@@ -212,15 +212,15 @@ theorem subsingleton_sheafH_of_isIntegral_of_induction
     exact IH (N - 1) hN1 hNN k _ (pullback.fst b i ≫ b ≫ π) hEle _
       (torsionSheafProperty_etaleAbelianInverseImage.{u, v} _ G hG) p (by omega)
   · have hG' := torsionSheafProperty_etaleAbelianInverseImage.{u, v} b G hG
-    have : JacobsonSpace (projectiveLine k) := LocallyOfFiniteType.jacobsonSpace qP
-    have hPdim : topologicalKrullDim (projectiveLine k) = 1 := topologicalKrullDim_projectiveLine k
-    have hPns : ¬ Subsingleton (projectiveLine k) := by
+    have : JacobsonSpace (AlgebraicGeometry.projectiveLine k) := LocallyOfFiniteType.jacobsonSpace qP
+    have hPdim : topologicalKrullDim (AlgebraicGeometry.projectiveLine k) = 1 := AlgebraicGeometry.topologicalKrullDim_projectiveLine k
+    have hPns : ¬ Subsingleton (AlgebraicGeometry.projectiveLine k) := by
       intro hs
-      have h0 : topologicalKrullDim (projectiveLine k) ≤ 0 :=
+      have h0 : topologicalKrullDim (AlgebraicGeometry.projectiveLine k) ≤ 0 :=
         topologicalKrullDim_zero_of_discreteTopology _
       rw [hPdim] at h0
       exact absurd h0 (by norm_num)
-    have hfib : ∀ t : projectiveLine k,
+    have hfib : ∀ t : AlgebraicGeometry.projectiveLine k,
         topologicalKrullDim (f.fiber t) ≤ ((N - 1 : ℕ) : WithBot ℕ∞) := fun t ↦
       le_natCast_pred_of_add_one_le (by omega)
         ((topologicalKrullDim_fiber_add_one_le_of_isDominant f hPns t).trans hX')
@@ -232,7 +232,7 @@ theorem subsingleton_sheafH_of_isIntegral_of_induction
           (N - 1) hfib (subsingleton_sheafH_of_isSepClosed_of_isAlgClosed.{u, v} (N - 1)
             (IH (N - 1) hN1 hNN)) _ hG' r hr') _
     · have hT := torsionSheafProperty_rightDerived_smallEtaleDirectImageAb.{v} f r _ hG'
-      exact IH 1 le_rfl (by omega) k (projectiveLine k) qP (by rw [hPdim]; norm_num) _ hT
+      exact IH 1 le_rfl (by omega) k (AlgebraicGeometry.projectiveLine k) qP (by rw [hPdim]; norm_num) _ hT
         (p + 1 - r) (by omega)
   · have hnsurj : ¬ Function.Surjective i := by
       intro hs
@@ -247,7 +247,7 @@ theorem subsingleton_sheafH_of_isIntegral_of_induction
 /-- A surjective closed immersion into a reduced scheme is an isomorphism. -/
 @[sga "3 X 8.9" "special case"]
 theorem isIso_of_isClosedImmersion_of_surjective {E W : Scheme.{u}} (e : E ⟶ W)
-    [IsClosedImmersion e] [IsReduced W] (he : Function.Surjective e) : IsIso e := by
+    [IsClosedImmersion e] [AlgebraicGeometry.IsReduced W] (he : Function.Surjective e) : IsIso e := by
   rw [IsClosedImmersion.isIso_iff_ker_eq_bot, ← Scheme.IdealSheafData.support_eq_top_iff]
   refine Closeds.ext ?_
   rw [Scheme.Hom.support_ker, he.range_eq, closure_univ]
@@ -288,7 +288,7 @@ private theorem mem_range_iff_of_comp_subschemeι {X : Scheme.{u}} {I : X.IdealS
 /-- The reduced closed subscheme on an irreducible closed subset is integral. -/
 private theorem isIntegral_vanishingIdeal_subscheme_of_isIrreducible {X : Scheme.{u}}
     (C : Closeds X) (hC : IsIrreducible (C : Set X)) :
-    IsIntegral (Scheme.IdealSheafData.vanishingIdeal C).subscheme := by
+    AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal C).subscheme := by
   have hrange := range_subschemeι_vanishingIdeal_eq_closeds C
   have : Nonempty (Scheme.IdealSheafData.vanishingIdeal C).subscheme := by
     obtain ⟨-, y, -⟩ : (Set.range (Scheme.IdealSheafData.vanishingIdeal C).subschemeι).Nonempty :=
@@ -384,7 +384,7 @@ private theorem subsingleton_sheafH_subscheme_sup_of_induction
   have hio : Set.range Uo.ι.base = (Set.range iA.base)ᶜ := by
     rw [Scheme.Opens.range_ι]
     rfl
-  have : IsReduced Uo.toScheme := isReduced_of_isOpenImmersion Uo.ι
+  have : AlgebraicGeometry.IsReduced Uo.toScheme := isReduced_of_isOpenImmersion Uo.ι
   have hbU : IsIso (pullback.snd iC Uo.ι) := by
     refine isIso_of_isClosedImmersion_of_surjective _ ?_
     rw [← Set.range_eq_univ, Scheme.Pullback.range_snd]
@@ -394,7 +394,7 @@ private theorem subsingleton_sheafH_subscheme_sup_of_induction
   have : IsProper (IC.subschemeι ≫ π) := inferInstance
   have : AlgebraicGeometry.IsNoetherian IC.subscheme :=
     isNoetherian_of_isProper_over_field (IC.subschemeι ≫ π)
-  have : IsIntegral IC.subscheme := isIntegral_vanishingIdeal_subscheme_of_isIrreducible C hC
+  have : AlgebraicGeometry.IsIntegral IC.subscheme := isIntegral_vanishingIdeal_subscheme_of_isIrreducible C hC
   have hCdim : topologicalKrullDim IC.subscheme ≤ N :=
     (topologicalKrullDim_subscheme_vanishingIdeal_le C).trans hX
   refine subsingleton_sheafH_of_isPullback_of_cohomologyCommutesWithBaseChange.{u, v} iA iC
@@ -460,7 +460,7 @@ theorem subsingleton_sheafH_of_isProper_of_induction
         (hirr C (Finset.mem_insert_self C T)) hCA (ih hirrT _ rfl) G hG q hq
   obtain ⟨T, hTirr, hTtop⟩ := exists_finset_closeds_isIrreducible_sup_eq_top X
   let ι := (Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds X)).subschemeι
-  have : UniversalHomeomorphism ι :=
+  have : AlgebraicGeometry.UniversalHomeomorphism ι :=
     Stacks.Etale.universalHomeomorphism_of_isClosedImmersion_of_surjective ι
       (Set.range_eq_univ.1 (range_subschemeι_vanishingIdeal_eq_closeds ⊤))
   have hsubY := claim T hTirr ⊤ hTtop.symm ((etaleAbelianInverseImage.{u, v} ι).obj G)

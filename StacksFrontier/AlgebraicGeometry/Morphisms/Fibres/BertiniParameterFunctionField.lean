@@ -48,7 +48,7 @@ namespace Stacks.Bertini.FamilyDivisors
 variable (D : FamilyDivisors.{u, v})
 
 /-- The parameter space over the base field is integral. -/
-instance isIntegral_parameterBase : IsIntegral D.parameterBase :=
+instance isIntegral_parameterBase : AlgebraicGeometry.IsIntegral D.parameterBase :=
   IsIntegral.of_isIso (AffineSpace.SpecIso D.basisIndex (.of D.k)).inv
 
 /-- The open `⊤` of the parameter space over the base field is nonempty. -/
@@ -60,15 +60,15 @@ ring in the parameters. -/
 def parameterBaseΓEquiv : MvPolynomial D.basisIndex D.k ≃+* Γ(D.parameterBase, ⊤) :=
   (MvPolynomial.mapEquiv D.basisIndex
       (Scheme.ΓSpecIso (.of D.k)).symm.commRingCatIsoToRingEquiv).trans
-    (AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).symm.commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).symm.commRingCatIsoToRingEquiv
 
 /-- Under `AffineSpace.ΓIso`, the identification `k[xᵢ] ≃+* Γ(𝔸^r_k, ⊤)` is the map induced on
 coefficients by `Γ(Spec k, ⊤) ≅ k`. -/
 private theorem ΓIso_hom_parameterBaseΓEquiv (p : MvPolynomial D.basisIndex D.k) :
-    (AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).hom (D.parameterBaseΓEquiv p) =
+    (AlgebraicGeometry.AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).hom (D.parameterBaseΓEquiv p) =
       MvPolynomial.map ((Scheme.ΓSpecIso (.of D.k)).inv).hom p := by
-  change (AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).hom
-      ((AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).inv
+  change (AlgebraicGeometry.AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).hom
+      ((AlgebraicGeometry.AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).inv
         (MvPolynomial.map ((Scheme.ΓSpecIso (.of D.k)).inv).hom p)) = _
   rw [← CommRingCat.comp_apply, Iso.inv_hom_id]
   rfl
@@ -78,8 +78,8 @@ private theorem ΓIso_hom_parameterBaseΓEquiv (p : MvPolynomial D.basisIndex D.
 theorem parameterBaseΓEquiv_X (i : D.basisIndex) :
     D.parameterBaseΓEquiv (MvPolynomial.X i) = AffineSpace.coord (Spec (.of D.k)) i := by
   refine (ConcreteCategory.bijective_of_isIso
-    (AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).hom).1 ?_
-  rw [AffineSpace.ΓIso_hom_coord, ΓIso_hom_parameterBaseΓEquiv, MvPolynomial.map_X]
+    (AlgebraicGeometry.AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).hom).1 ?_
+  rw [AlgebraicGeometry.AffineSpace.ΓIso_hom_coord, ΓIso_hom_parameterBaseΓEquiv, MvPolynomial.map_X]
 
 /-- The identification of `k[xᵢ]` with the functions on `𝔸^r_k` carries a constant to the
 corresponding function pulled back from `Spec k`. -/
@@ -87,8 +87,8 @@ theorem parameterBaseΓEquiv_C (a : D.k) :
     D.parameterBaseΓEquiv (MvPolynomial.C a) =
       (D.parameterBase ↘ Spec (.of D.k)).appTop ((Scheme.ΓSpecIso (.of D.k)).inv a) := by
   refine (ConcreteCategory.bijective_of_isIso
-    (AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).hom).1 ?_
-  rw [AffineSpace.ΓIso_hom_appTop, ΓIso_hom_parameterBaseΓEquiv, MvPolynomial.map_C]
+    (AlgebraicGeometry.AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).hom).1 ?_
+  rw [AlgebraicGeometry.AffineSpace.ΓIso_hom_appTop, ΓIso_hom_parameterBaseΓEquiv, MvPolynomial.map_C]
 
 /-- The algebra structure of the function field `κ(η)` of `𝔸^r_k` over the polynomial ring in the
 parameters: the germ at the generic point, read through

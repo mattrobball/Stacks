@@ -32,11 +32,12 @@ of a product by two others.
 * [Stacks Project, Tag 0DZJ](https://stacks.math.columbia.edu/tag/0DZJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄
 
@@ -56,7 +57,7 @@ variable {𝓣 : BasedCategory.{v₁, u₁} (ArtinianLocalAlgCat.{u, w, w} Λ k)
 def mapBaseBasedFunctor (G : BasedFunctor 𝓣 𝓑) (F : BasedFunctor 𝓐 𝓑) (b : BasedFunctor 𝓑 𝓓) :
     BasedFunctor (twoFibreProductBasedCategory G F)
       (twoFibreProductBasedCategory (BasedFunctor.comp G b) (BasedFunctor.comp F b)) where
-  toFunctor := TwoFibreProductOver.mapBase G.toFunctor F.toFunctor b.toFunctor b.w
+  toFunctor := CategoryTheory.TwoFibreProductOver.mapBase G.toFunctor F.toFunctor b.toFunctor b.w
   w := rfl
 
 /-- **Changing the target of a `2`-fibre product along a fully faithful `1`-morphism over `𝒞_Λ`
@@ -65,11 +66,11 @@ theorem isSmooth_mapBaseBasedFunctor (G : BasedFunctor 𝓣 𝓑) (F : BasedFunc
     (b : BasedFunctor 𝓑 𝓓) [b.toFunctor.Full] [b.toFunctor.Faithful] :
     IsSmooth (mapBaseBasedFunctor G F b) := by
   have hequiv :
-      (TwoFibreProductOver.mapBase G.toFunctor F.toFunctor b.toFunctor b.w).IsEquivalence :=
-    TwoFibreProductOver.isEquivalence_mapBase (pT := 𝓣.p) (p𝒜 := 𝓐.p) b.w
+      (CategoryTheory.TwoFibreProductOver.mapBase G.toFunctor F.toFunctor b.toFunctor b.w).IsEquivalence :=
+    CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase (pT := 𝓣.p) (p𝒜 := 𝓐.p) b.w
   have hfull : (mapBaseBasedFunctor G F b).toFunctor.Full :=
     (inferInstance :
-      (TwoFibreProductOver.mapBase G.toFunctor F.toFunctor b.toFunctor b.w).Full)
+      (CategoryTheory.TwoFibreProductOver.mapBase G.toFunctor F.toFunctor b.toFunctor b.w).Full)
   refine isSmooth_of_full_of_exists_vertical _ (fun R => ?_)
   have hmap : b.toFunctor.mapIso
       ((Functor.FullyFaithful.ofFullyFaithful b.toFunctor).preimageIso R.iso) = R.iso :=
@@ -83,7 +84,7 @@ theorem isSmooth_mapBaseBasedFunctor (G : BasedFunctor 𝓣 𝓑) (F : BasedFunc
     exact R.vertical
   have hobj : (mapBaseBasedFunctor G F b).obj ⟨R.base, R.x, R.y, R.hx, R.hy,
       (Functor.FullyFaithful.ofFullyFaithful b.toFunctor).preimageIso R.iso, hvert⟩ = R :=
-    TwoFibreProductOver.obj_ext (p𝒳 := 𝓣.p) (p𝒴 := 𝓐.p) (p𝒮 := 𝓓.p)
+    CategoryTheory.TwoFibreProductOver.obj_ext (p𝒳 := 𝓣.p) (p𝒴 := 𝓐.p) (p𝒮 := 𝓓.p)
       (F := (BasedFunctor.comp G b).toFunctor) (G := (BasedFunctor.comp F b).toFunctor)
       (base := R.base) (x := R.x) (y := R.y) (hx := R.hx) (hy := R.hy) hmap
   exact ⟨⟨R.base, R.x, R.y, R.hx, R.hy,
@@ -124,7 +125,7 @@ theorem isSmooth_cofiberedProductMap (φ : BasedFunctor 𝓕 𝓕') (ψ : BasedF
       ((BasedFunctor.isHomLift_iff ψ m.hbase _).mp
         (cast (congrArg (fun t => 𝓖'.p.IsHomLift m.hbase t)
           (ψ.toFunctor.map_preimage m.b).symm) m.hb)),
-      TwoFibreProductOver.Hom.ext' (φ.toFunctor.map_preimage m.a)
+      CategoryTheory.TwoFibreProductOver.Hom.ext' (φ.toFunctor.map_preimage m.a)
         (ψ.toFunctor.map_preimage m.b)⟩⟩
   refine isSmooth_of_full_of_exists_vertical _ (fun R => ?_)
   obtain ⟨x, a, ha⟩ := hφ R.x
@@ -149,3 +150,4 @@ end Product
 end Deformation
 
 end
+end Stacks

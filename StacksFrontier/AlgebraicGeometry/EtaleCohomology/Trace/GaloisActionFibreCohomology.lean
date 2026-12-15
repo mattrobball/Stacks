@@ -209,7 +209,7 @@ public def galoisHigherDirectImageStalkDistribMulAction :
 /-- The geometric fibre of `α : X ⟶ Spec k` at the geometric point `Spec K ⟶ Spec k` is the
 base change `X_K`. -/
 public lemma geometricFibre_eq_fieldBaseChange :
-    geometricFibre X.hom (rationalGeometricPoint K (𝟙 (Spec (.of k)))) =
+    AlgebraicGeometry.geometricFibre X.hom (rationalGeometricPoint K (𝟙 (Spec (.of k)))) =
       fieldBaseChange X K :=
   rfl
 
@@ -219,8 +219,8 @@ the geometric point `Spec K ⟶ Spec k` which induces the action of Étale Cohom
 03QW on étale stalks. -/
 public lemma galoisBaseChange_comp_geometricFibreToPoint (σ : K ≃ₐ[k] K) :
     galoisBaseChange X K σ ≫
-        geometricFibreToPoint X.hom (rationalGeometricPoint K (𝟙 (Spec (.of k)))) =
-      geometricFibreToPoint X.hom (rationalGeometricPoint K (𝟙 (Spec (.of k)))) ≫
+        AlgebraicGeometry.geometricFibreToPoint X.hom (rationalGeometricPoint K (𝟙 (Spec (.of k)))) =
+      AlgebraicGeometry.geometricFibreToPoint X.hom (rationalGeometricPoint K (𝟙 (Spec (.of k)))) ≫
         (galoisPointHom K σ (𝟙 (Spec (.of k)))).hom :=
   galoisBaseChange_comp_snd X K σ
 
@@ -238,7 +238,7 @@ lifts underlying the stalk action of Étale Cohomology Section 03QW. -/
 public def galoisLift (σ : K ≃ₐ[k] K) (W : (Spec (.of k)).Etale)
     (u : (Scheme.pointSmallEtale (specAlgebraMap k K)).fiber.obj W) :
     (Scheme.pointSmallEtale (specAlgebraMap k K)).fiber.obj W :=
-  (smallEtalePointHom (Spec (.of k)) (galoisPointHom K σ (𝟙 (Spec (.of k))))).hom.app W u
+  (AlgebraicGeometry.smallEtalePointHom (Spec (.of k)) (galoisPointHom K σ (𝟙 (Spec (.of k))))).hom.app W u
 
 /-- The translated lift is the given one precomposed with `Spec σ`. -/
 @[simp]

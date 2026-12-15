@@ -71,6 +71,7 @@ This module carries no Stacks tag: as with
 is not the content of a numbered result of the Stacks Project.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -78,13 +79,14 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (U : X.Opens) (x : X)
+variable {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (x : X)
 
 /-- `j_*𝒪_U` as an `𝒪_X`-module, for `j : U ⟶ X` the inclusion of an open subscheme.  This is
 the vertex of the cocone of [Stacks, Tag 0EBN]. -/
 abbrev pushforwardUnit : X.Modules :=
-  (Scheme.Modules.pushforward U.ι).obj (SheafOfModules.unit U.toScheme.ringCatSheaf)
+  (AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (SheafOfModules.unit U.toScheme.ringCatSheaf)
 
 /-- The stalk at `x` of the underlying presheaf of abelian groups of `j_*𝒪_U`, an
 `𝒪_{X, x}`-module by `AlgebraicGeometry.Scheme.Modules.moduleStalk`. -/
@@ -103,7 +105,7 @@ a filtered colimit, so the comparison isomorphism of
 `CategoryTheory.Limits.preservesColimitIso` for their composite, applied to the diagram of
 neighbourhoods of `x` in the pushed-forward structure sheaf, is the identification. -/
 def pushforwardUnitStalkAddEquiv :
-    pushforwardUnitStalk U x ≃+ ↑(U.ι.pushforwardStalk x) :=
+    pushforwardUnitStalk U x ≃+ ↑((AlgebraicGeometry.Scheme.Hom.pushforwardStalk U.ι x)) :=
   (preservesColimitIso
       (forget₂ CommRingCat.{u} RingCat.{u} ⋙ forget₂ RingCat.{u} AddCommGrpCat.{u})
       ((OpenNhds.inclusion x).op ⋙
@@ -115,7 +117,7 @@ def pushforwardUnitStalkAddEquiv :
 inclusions. -/
 lemma pushforwardUnitStalkAddEquiv_symm_pushforwardGerm (V : X.Opens) (hx : x ∈ V)
     (m : Γ(U.toScheme, U.ι ⁻¹ᵁ V)) :
-    (pushforwardUnitStalkAddEquiv U x).symm ((U.ι.pushforwardGerm V x hx).hom m) =
+    (pushforwardUnitStalkAddEquiv U x).symm (((AlgebraicGeometry.Scheme.Hom.pushforwardGerm U.ι V x hx)).hom m) =
       (pushforwardUnitGerm U x V hx).hom m :=
   ConcreteCategory.congr_hom
     (ι_preservesColimitIso_hom
@@ -126,7 +128,7 @@ lemma pushforwardUnitStalkAddEquiv_symm_pushforwardGerm (V : X.Opens) (hx : x �
 lemma pushforwardUnitStalkAddEquiv_germ (V : X.Opens) (hx : x ∈ V)
     (m : Γ(U.toScheme, U.ι ⁻¹ᵁ V)) :
     pushforwardUnitStalkAddEquiv U x ((pushforwardUnitGerm U x V hx).hom m) =
-      (U.ι.pushforwardGerm V x hx).hom m :=
+      ((AlgebraicGeometry.Scheme.Hom.pushforwardGerm U.ι V x hx)).hom m :=
   (congrArg (pushforwardUnitStalkAddEquiv U x)
         (pushforwardUnitStalkAddEquiv_symm_pushforwardGerm U x V hx m)).symm.trans
     ((pushforwardUnitStalkAddEquiv U x).apply_symm_apply _)
@@ -148,22 +150,22 @@ lemma pushforwardUnitStalkAddEquiv_germ_smul (V : X.Opens) (hx : x ∈ V) (r : �
     (m : Γ(pushforwardUnit U, V)) :
     pushforwardUnitStalkAddEquiv U x
         ((X.presheaf.germ V x hx).hom r • (pushforwardUnitGerm U x V hx).hom m) =
-      (U.ι.pushforwardStalkMap x).hom ((X.presheaf.germ V x hx).hom r) *
+      ((AlgebraicGeometry.Scheme.Hom.pushforwardStalkMap U.ι x)).hom ((X.presheaf.germ V x hx).hom r) *
         pushforwardUnitStalkAddEquiv U x ((pushforwardUnitGerm U x V hx).hom m) := by
   have hsmul : (pushforwardUnitGerm U x V hx).hom (r • m) =
       (X.presheaf.germ V x hx).hom r • (pushforwardUnitGerm U x V hx).hom m :=
     Stacks.ModuleSkyscraper.germ_smul' (pushforwardUnit U).val x V hx r m
-  have hgerm : (U.ι.pushforwardGerm V x hx).hom ((U.ι.app V).hom r) =
-      (U.ι.pushforwardStalkMap x).hom ((X.presheaf.germ V x hx).hom r) :=
+  have hgerm : ((AlgebraicGeometry.Scheme.Hom.pushforwardGerm U.ι V x hx)).hom ((U.ι.app V).hom r) =
+      ((AlgebraicGeometry.Scheme.Hom.pushforwardStalkMap U.ι x)).hom ((X.presheaf.germ V x hx).hom r) :=
     (ConcreteCategory.congr_hom (TopCat.Presheaf.stalkFunctor_map_germ V x hx U.ι.c) r).symm
   refine Eq.trans (congrArg (pushforwardUnitStalkAddEquiv U x) hsmul.symm) ?_
   refine Eq.trans (pushforwardUnitStalkAddEquiv_germ U x V hx (r • m)) ?_
-  refine Eq.trans (congrArg (U.ι.pushforwardGerm V x hx).hom
+  refine Eq.trans (congrArg ((AlgebraicGeometry.Scheme.Hom.pushforwardGerm U.ι V x hx)).hom
     (smul_pushforwardUnit_eq U V r m)) ?_
-  refine Eq.trans (map_mul (U.ι.pushforwardGerm V x hx).hom ((U.ι.app V).hom r) m) ?_
-  refine Eq.trans (congrArg (fun z => z * (U.ι.pushforwardGerm V x hx).hom m) hgerm) ?_
+  refine Eq.trans (map_mul ((AlgebraicGeometry.Scheme.Hom.pushforwardGerm U.ι V x hx)).hom ((U.ι.app V).hom r) m) ?_
+  refine Eq.trans (congrArg (fun z => z * ((AlgebraicGeometry.Scheme.Hom.pushforwardGerm U.ι V x hx)).hom m) hgerm) ?_
   exact congrArg
-    (fun z => (U.ι.pushforwardStalkMap x).hom ((X.presheaf.germ V x hx).hom r) * z)
+    (fun z => ((AlgebraicGeometry.Scheme.Hom.pushforwardStalkMap U.ι x)).hom ((X.presheaf.germ V x hx).hom r) * z)
     (pushforwardUnitStalkAddEquiv_germ U x V hx m).symm
 
 /-- **The two scalar actions agree.**  The action of `r : 𝒪_{X, x}` on the module stalk
@@ -179,7 +181,7 @@ image of the germ of `r`. -/
 lemma pushforwardUnitStalkAddEquiv_smul (r : ↑(X.presheaf.stalk x))
     (m : pushforwardUnitStalk U x) :
     pushforwardUnitStalkAddEquiv U x (r • m) =
-      (U.ι.pushforwardStalkMap x).hom r * pushforwardUnitStalkAddEquiv U x m := by
+      ((AlgebraicGeometry.Scheme.Hom.pushforwardStalkMap U.ι x)).hom r * pushforwardUnitStalkAddEquiv U x m := by
   obtain ⟨V, hxV, m₀, rfl⟩ :=
     TopCat.Presheaf.exists_germ_eq (C := AddCommGrpCat.{u}) (pushforwardUnit U).val.presheaf m
   obtain ⟨W, hxW, r₀, rfl⟩ := TopCat.Presheaf.exists_germ_eq X.presheaf r
@@ -202,7 +204,7 @@ lemma pushforwardUnitStalkAddEquiv_smul (r : ↑(X.presheaf.stalk x))
 `(j_*𝒪_U)_x` is given by `pushforwardStalkMap`, so multiplication by the image of `r` *is* the
 action of `r`. -/
 def pushforwardUnitStalkLinearEquiv :
-    pushforwardUnitStalk U x ≃ₗ[↑(X.presheaf.stalk x)] ↑(U.ι.pushforwardStalk x) :=
+    pushforwardUnitStalk U x ≃ₗ[↑(X.presheaf.stalk x)] ↑((AlgebraicGeometry.Scheme.Hom.pushforwardStalk U.ι x)) :=
   AddEquiv.toLinearEquiv (pushforwardUnitStalkAddEquiv U x) fun r m =>
     (pushforwardUnitStalkAddEquiv_smul U x r m).trans
       (Algebra.smul_def r (pushforwardUnitStalkAddEquiv U x m)).symm
@@ -218,7 +220,7 @@ lemma pushforwardUnitStalkLinearEquiv_one :
         ((pushforwardUnitGerm U x ⊤ trivial).hom
           (1 : Γ(U.toScheme, U.ι ⁻¹ᵁ (⊤ : X.Opens)))) = 1 :=
   (pushforwardUnitStalkAddEquiv_germ U x ⊤ trivial 1).trans
-    (map_one (U.ι.pushforwardGerm ⊤ x trivial).hom)
+    (map_one ((AlgebraicGeometry.Scheme.Hom.pushforwardGerm U.ι) ⊤ x trivial).hom)
 
 /-! ### The linear form of the identification `(j_*𝒪_U)_x ≅ Γ(U_x, 𝒪_{U_x})` -/
 
@@ -228,10 +230,10 @@ by `AlgebraicGeometry.Scheme.Hom.algebraMap_pushforwardStalk`, so `her` says exa
 isomorphism is a morphism of `𝒪_{X, x}`-algebras, and the action of `r` is multiplication by its
 image on both sides. -/
 def pushforwardStalkLinearEquivOfRingEquiv {A : Type u} [CommRing A]
-    [Algebra ↑(X.presheaf.stalk x) A] (er : ↑(U.ι.pushforwardStalk x) ≃+* A)
+    [Algebra ↑(X.presheaf.stalk x) A] (er : ↑((AlgebraicGeometry.Scheme.Hom.pushforwardStalk U.ι x)) ≃+* A)
     (her : ∀ r : ↑(X.presheaf.stalk x),
-      er ((U.ι.pushforwardStalkMap x).hom r) = algebraMap ↑(X.presheaf.stalk x) A r) :
-    ↑(U.ι.pushforwardStalk x) ≃ₗ[↑(X.presheaf.stalk x)] A where
+      er (((AlgebraicGeometry.Scheme.Hom.pushforwardStalkMap U.ι x)).hom r) = algebraMap ↑(X.presheaf.stalk x) A r) :
+    ↑((AlgebraicGeometry.Scheme.Hom.pushforwardStalk U.ι x)) ≃ₗ[↑(X.presheaf.stalk x)] A where
   __ := er.toAddEquiv
   map_smul' r z := by
     change er (r • z) = r • er z
@@ -256,17 +258,17 @@ defining property is exactly that it carries the canonical map from `𝒪_{X, x}
 the canonical map on the right, which `halg` identifies with the algebra map; so no
 compatibility beyond that statement is needed. -/
 theorem exists_linearEquiv_pushforwardUnitStalk (U : X.Opens) (x : X) {W : X.Opens}
-    (hW : IsAffineOpen W) (hxW : x ∈ W)
+    (hW : AlgebraicGeometry.IsAffineOpen W) (hxW : x ∈ W)
     (hcpt : IsCompact ((U.ι ⁻¹ᵁ W : (U.toScheme).Opens) : Set U.toScheme))
     [Algebra ↑(X.presheaf.stalk x)
-      ↑Γ(Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U)]
+      ↑Γ(AlgebraicGeometry.Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U)]
     (halg : algebraMap ↑(X.presheaf.stalk x)
-        ↑Γ(Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U) =
-      ((Scheme.ΓSpecIso (X.presheaf.stalk x)).inv ≫
-        (Spec (X.presheaf.stalk x)).presheaf.map
+        ↑Γ(AlgebraicGeometry.Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U) =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (X.presheaf.stalk x)).inv ≫
+        (AlgebraicGeometry.Spec (X.presheaf.stalk x)).presheaf.map
           (homOfLE (le_top (a := X.fromSpecStalk x ⁻¹ᵁ U))).op).hom) :
     ∃ e : pushforwardUnitStalk U x ≃ₗ[↑(X.presheaf.stalk x)]
-        ↑Γ(Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U),
+        ↑Γ(AlgebraicGeometry.Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U),
       e ((pushforwardUnitGerm U x ⊤ trivial).hom
         (1 : Γ(U.toScheme, U.ι ⁻¹ᵁ (⊤ : X.Opens)))) = 1 := by
   obtain ⟨er, her⟩ := exists_ringEquiv_pushforwardStalk_ι U x hW hxW hcpt
@@ -282,16 +284,16 @@ stalk, for a quasi-compact open subscheme.**  This is
 `AlgebraicGeometry.exists_linearEquiv_pushforwardUnitStalk` with the affine open neighbourhood of
 `x` chosen from the basis of affine opens, as in
 `AlgebraicGeometry.exists_ringEquiv_pushforwardStalk_ι_of_quasiCompact`. -/
-theorem exists_linearEquiv_pushforwardUnitStalk_of_quasiCompact (U : X.Opens) [QuasiCompact U.ι]
+theorem exists_linearEquiv_pushforwardUnitStalk_of_quasiCompact (U : X.Opens) [AlgebraicGeometry.QuasiCompact U.ι]
     (x : X) [Algebra ↑(X.presheaf.stalk x)
-      ↑Γ(Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U)]
+      ↑Γ(AlgebraicGeometry.Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U)]
     (halg : algebraMap ↑(X.presheaf.stalk x)
-        ↑Γ(Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U) =
-      ((Scheme.ΓSpecIso (X.presheaf.stalk x)).inv ≫
-        (Spec (X.presheaf.stalk x)).presheaf.map
+        ↑Γ(AlgebraicGeometry.Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U) =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (X.presheaf.stalk x)).inv ≫
+        (AlgebraicGeometry.Spec (X.presheaf.stalk x)).presheaf.map
           (homOfLE (le_top (a := X.fromSpecStalk x ⁻¹ᵁ U))).op).hom) :
     ∃ e : pushforwardUnitStalk U x ≃ₗ[↑(X.presheaf.stalk x)]
-        ↑Γ(Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U),
+        ↑Γ(AlgebraicGeometry.Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U),
       e ((pushforwardUnitGerm U x ⊤ trivial).hom
         (1 : Γ(U.toScheme, U.ι ⁻¹ᵁ (⊤ : X.Opens)))) = 1 := by
   obtain ⟨-, ⟨W, hW, rfl⟩, hxW, -⟩ :=
@@ -302,3 +304,4 @@ theorem exists_linearEquiv_pushforwardUnitStalk_of_quasiCompact (U : X.Opens) [Q
 end AlgebraicGeometry
 
 end
+end Stacks

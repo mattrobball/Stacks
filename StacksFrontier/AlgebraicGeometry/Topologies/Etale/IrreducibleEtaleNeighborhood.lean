@@ -57,13 +57,15 @@ immersion of the neighbourhood, which is a monomorphism.
 * [Stacks Project, Tag 0052](https://stacks.math.columbia.edu/tag/0052)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace Topology
+open scoped _root_.Topology
 
 /-- An open subset contained in the closure of one of its points has that point as a generic
 point. -/
@@ -130,16 +132,17 @@ public theorem exists_isOpen_subset_closure_singleton_of_noetherian_nhds {α : T
 end Topology
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A point of an étale scheme over an irreducible scheme lying over the generic point has no
 proper generalisation.** A generalisation `v` of `w` maps to a generalisation of the generic
 point, which is itself a generalisation of every point, so `v` and `w` lie in one fibre; an étale
 morphism is locally quasi-finite, so that fibre is discrete and `v = w`. -/
-public theorem eq_of_specializes_of_etale_of_genericPoint {W Z : Scheme.{u}} (f : W ⟶ Z) [Etale f]
+public theorem eq_of_specializes_of_etale_of_genericPoint {W Z : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ Z) [AlgebraicGeometry.Etale f]
     [IrreducibleSpace Z] {w : W} (hw : f.base w = genericPoint Z) (v : W) (hv : v ⤳ w) : v = w := by
   have hqf := locallyQuasiFinite_of_etale f
-  have : LocallyOfFiniteType f := hqf.1
-  have : LocallyQuasiFinite f := hqf.2
+  have : AlgebraicGeometry.LocallyOfFiniteType f := hqf.1
+  have : AlgebraicGeometry.LocallyQuasiFinite f := hqf.2
   have hd := f.isDiscrete_preimage_singleton (f.base w)
   have himg : f.base v = f.base w :=
     (Specializes.antisymm (hv.map f.continuous) (by rw [hw]; exact genericPoint_specializes _)).eq
@@ -148,14 +151,14 @@ public theorem eq_of_specializes_of_etale_of_genericPoint {W Z : Scheme.{u}} (f 
 /-- **An irreducible open étale neighbourhood of a point over the generic point.** For `W → Z`
 étale with `Z` irreducible and locally Noetherian, a point `w` of `W` lying over the generic point
 of `Z` has an open neighbourhood in `W` which is irreducible with generic point `w`. -/
-public theorem exists_opens_isGenericPoint_of_etale {W Z : Scheme.{u}} (f : W ⟶ Z) [Etale f]
-    [IrreducibleSpace Z] [IsLocallyNoetherian Z] {w : W} (hw : f.base w = genericPoint Z) :
+public theorem exists_opens_isGenericPoint_of_etale {W Z : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ Z) [AlgebraicGeometry.Etale f]
+    [IrreducibleSpace Z] [AlgebraicGeometry.IsLocallyNoetherian Z] {w : W} (hw : f.base w = genericPoint Z) :
     ∃ (W' : W.Opens) (hw' : w ∈ W'), IrreducibleSpace W' ∧
       IsGenericPoint (⟨w, hw'⟩ : W') Set.univ := by
-  have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian f
-  obtain ⟨V, hV, hwV, -⟩ := exists_isAffineOpen_mem_and_subset (X := W) (U := ⊤) (x := w) (by simp)
-  have : IsNoetherianRing Γ(W, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
-  have hVnoeth : NoetherianSpace (V : Set W) := noetherianSpace_of_isAffineOpen V hV
+  have : AlgebraicGeometry.IsLocallyNoetherian W := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  obtain ⟨V, hV, hwV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := W) (U := ⊤) (x := w) (by simp)
+  have : IsNoetherianRing Γ(W, V) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
+  have hVnoeth : NoetherianSpace (V : Set W) := AlgebraicGeometry.noetherianSpace_of_isAffineOpen V hV
   obtain ⟨U, hUopen, hwU, hUsub⟩ :=
     Topology.exists_isOpen_subset_closure_singleton_of_noetherian_nhds
       (fun v hv => eq_of_specializes_of_etale_of_genericPoint f hw v hv) V.is_open' hwV
@@ -167,8 +170,8 @@ The neighbourhood of `AlgebraicGeometry.exists_opens_isGenericPoint_of_etale` is
 of `W`, so its structure morphism to `W` is a monomorphism; the size cutoff of a big étale site is
 closed under powersets, so the neighbourhood again lies below the cutoff. -/
 public theorem exists_opens_contains_isGenericPoint_of_etale (B : BigEtaleSite.{u})
-    {W Z : Scheme.{u}} (hW : B.Contains W) (f : W ⟶ Z) [Etale f] [IrreducibleSpace Z]
-    [IsLocallyNoetherian Z] {w : W} (hw : f.base w = genericPoint Z) :
+    {W Z : AlgebraicGeometry.Scheme.{u}} (hW : B.Contains W) (f : W ⟶ Z) [AlgebraicGeometry.Etale f] [IrreducibleSpace Z]
+    [AlgebraicGeometry.IsLocallyNoetherian Z] {w : W} (hw : f.base w = genericPoint Z) :
     ∃ (W' : W.Opens) (hw' : w ∈ W'), B.Contains W'.toScheme ∧ IrreducibleSpace W' ∧
       IsGenericPoint (⟨w, hw'⟩ : W') Set.univ := by
   obtain ⟨W', hw', hirr, hgen⟩ := exists_opens_isGenericPoint_of_etale f hw
@@ -178,3 +181,4 @@ public theorem exists_opens_contains_isGenericPoint_of_etale (B : BigEtaleSite.{
 end AlgebraicGeometry
 
 end
+end Stacks

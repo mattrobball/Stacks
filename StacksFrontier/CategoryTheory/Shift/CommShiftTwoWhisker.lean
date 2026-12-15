@@ -60,45 +60,47 @@ exactly the `CategoryTheory.Functor.CommShift.comp` and `inferInstanceAs` this f
 appeal to.  So no reassociation is needed and no equation of transformations has to be proved.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.NatTrans.CommShift₂
+open scoped _root_.CategoryTheory _root_.CategoryTheory.NatTrans _root_.CategoryTheory.NatTrans.CommShift₂
 
-open Category _root_.CategoryTheory.Functor
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₁' v₂' v v' u₁ u₂ u₁' u₂' u u'
 
 section Precomp
 
 variable {C₁ : Type u₁} {C₂ : Type u₂} {C₁' : Type u₁'} {C₂' : Type u₂'} {D : Type u}
-  [Category.{v₁} C₁] [Category.{v₂} C₂] [Category.{v₁'} C₁'] [Category.{v₂'} C₂']
-  [Category.{v} D] {M : Type*} [AddCommMonoid M]
-  [HasShift C₁ M] [HasShift C₂ M] [HasShift C₁' M] [HasShift C₂' M] [HasShift D M]
+  [CategoryTheory.Category.{v₁} C₁] [CategoryTheory.Category.{v₂} C₂] [CategoryTheory.Category.{v₁'} C₁'] [CategoryTheory.Category.{v₂'} C₂']
+  [CategoryTheory.Category.{v} D] {M : Type*} [AddCommMonoid M]
+  [CategoryTheory.HasShift C₁ M] [CategoryTheory.HasShift C₂ M] [CategoryTheory.HasShift C₁' M] [CategoryTheory.HasShift C₂' M] [CategoryTheory.HasShift D M]
 
 /-- **Precomposing a bifunctor in the first variable with a shift-compatible transformation gives
 a shift-compatible transformation of bifunctors.**  In the first variable the component is
 `G.map (α.app K₁)`, which is the `commShift_map` field of `G`'s structure; in the second it is
 `Functor.whiskerRight α (G.flip.obj X₂)`, which is Mathlib's one-variable whiskering. -/
-instance whiskerRight_bifunctor (G : C₁ ⥤ C₂ ⥤ D) (h : CommShift₂Setup D M) [G.CommShift₂ h]
+instance whiskerRight_bifunctor (G : C₁ ⥤ C₂ ⥤ D) (h : CategoryTheory.CommShift₂Setup D M) [G.CommShift₂ h]
     {F F' : C₁' ⥤ C₁} [F.CommShift M] [F'.CommShift M] (α : F ⟶ F')
-    [NatTrans.CommShift α M] :
-    NatTrans.CommShift₂ (Functor.whiskerRight α G) h where
-  commShift_app K₁ := inferInstanceAs (NatTrans.CommShift (G.map (α.app K₁)) M)
+    [CategoryTheory.NatTrans.CommShift α M] :
+    CategoryTheory.NatTrans.CommShift₂ (whiskerRight α G) h where
+  commShift_app K₁ := inferInstanceAs (CategoryTheory.NatTrans.CommShift (G.map (α.app K₁)) M)
   commShift_flipApp X₂ :=
-    inferInstanceAs (NatTrans.CommShift (Functor.whiskerRight α (G.flip.obj X₂)) M)
+    inferInstanceAs (CategoryTheory.NatTrans.CommShift (whiskerRight α (G.flip.obj X₂)) M)
 
 /-- **Precomposing a bifunctor in the second variable with a shift-compatible transformation gives
 a shift-compatible transformation of bifunctors.**  In the second variable the component is
 `G.flip.map (β.app K₂)`, which is the `commShift_flip_map` field of `G`'s structure; in the first
 it is `Functor.whiskerRight β (G.obj X₁)`. -/
-instance whiskerLeft_bifunctor (G : C₁ ⥤ C₂ ⥤ D) (h : CommShift₂Setup D M) [G.CommShift₂ h]
+instance whiskerLeft_bifunctor (G : C₁ ⥤ C₂ ⥤ D) (h : CategoryTheory.CommShift₂Setup D M) [G.CommShift₂ h]
     {F F' : C₂' ⥤ C₂} [F.CommShift M] [F'.CommShift M] (β : F ⟶ F')
-    [NatTrans.CommShift β M] :
-    NatTrans.CommShift₂ (Functor.whiskerLeft G ((Functor.whiskeringLeft C₂' C₂ D).map β)) h where
+    [CategoryTheory.NatTrans.CommShift β M] :
+    CategoryTheory.NatTrans.CommShift₂ (whiskerLeft G ((whiskeringLeft C₂' C₂ D).map β)) h where
   commShift_app X₁ :=
-    inferInstanceAs (NatTrans.CommShift (Functor.whiskerRight β (G.obj X₁)) M)
+    inferInstanceAs (CategoryTheory.NatTrans.CommShift (whiskerRight β (G.obj X₁)) M)
   commShift_flipApp K₂ :=
-    inferInstanceAs (NatTrans.CommShift (G.flip.map (β.app K₂)) M)
+    inferInstanceAs (CategoryTheory.NatTrans.CommShift (G.flip.map (β.app K₂)) M)
 
 /-- **Restricting a shift-compatible transformation of bifunctors along a shift-compatible functor
 in the first variable.**  In the first variable the component is a component of `τ`; in the second
@@ -109,47 +111,47 @@ Composed with `whiskerRight_precomp₂` this gives the restriction in *both* var
 is what `CategoryTheory.Functor.whiskeringLeft₂` applied to `τ` unfolds to — and whose two fields
 are verbatim the two conditions `CategoryTheory.NatTrans.CommShift₂.of_essSurj` consumes. -/
 instance whiskerLeft_precomp₁ (q₁ : C₁' ⥤ C₁) [q₁.CommShift M] {G₁ G₂ : C₁ ⥤ C₂ ⥤ D}
-    (h : CommShift₂Setup D M) [G₁.CommShift₂ h] [G₂.CommShift₂ h] (τ : G₁ ⟶ G₂)
-    [NatTrans.CommShift₂ τ h] :
-    NatTrans.CommShift₂ (Functor.whiskerLeft q₁ τ) h where
-  commShift_app K₁ := inferInstanceAs (NatTrans.CommShift (τ.app (q₁.obj K₁)) M)
+    (h : CategoryTheory.CommShift₂Setup D M) [G₁.CommShift₂ h] [G₂.CommShift₂ h] (τ : G₁ ⟶ G₂)
+    [CategoryTheory.NatTrans.CommShift₂ τ h] :
+    CategoryTheory.NatTrans.CommShift₂ (whiskerLeft q₁ τ) h where
+  commShift_app K₁ := inferInstanceAs (CategoryTheory.NatTrans.CommShift (τ.app (q₁.obj K₁)) M)
   commShift_flipApp X₂ :=
-    inferInstanceAs (NatTrans.CommShift (Functor.whiskerLeft q₁ (τ.flipApp X₂)) M)
+    inferInstanceAs (CategoryTheory.NatTrans.CommShift (whiskerLeft q₁ (τ.flipApp X₂)) M)
 
 /-- **Restricting a shift-compatible transformation of bifunctors along a shift-compatible functor
 in the second variable**, the mirror of `whiskerLeft_precomp₁`. -/
 instance whiskerRight_precomp₂ (q₂ : C₂' ⥤ C₂) [q₂.CommShift M] {G₁ G₂ : C₁ ⥤ C₂ ⥤ D}
-    (h : CommShift₂Setup D M) [G₁.CommShift₂ h] [G₂.CommShift₂ h] (τ : G₁ ⟶ G₂)
-    [NatTrans.CommShift₂ τ h] :
-    NatTrans.CommShift₂
-      (Functor.whiskerRight τ ((Functor.whiskeringLeft C₂' C₂ D).obj q₂)) h where
+    (h : CategoryTheory.CommShift₂Setup D M) [G₁.CommShift₂ h] [G₂.CommShift₂ h] (τ : G₁ ⟶ G₂)
+    [CategoryTheory.NatTrans.CommShift₂ τ h] :
+    CategoryTheory.NatTrans.CommShift₂
+      (whiskerRight τ ((whiskeringLeft C₂' C₂ D).obj q₂)) h where
   commShift_app X₁ :=
-    inferInstanceAs (NatTrans.CommShift (Functor.whiskerLeft q₂ (τ.app X₁)) M)
+    inferInstanceAs (CategoryTheory.NatTrans.CommShift (whiskerLeft q₂ (τ.app X₁)) M)
   commShift_flipApp K₂ :=
-    inferInstanceAs (NatTrans.CommShift (τ.flipApp (q₂.obj K₂)) M)
+    inferInstanceAs (CategoryTheory.NatTrans.CommShift (τ.flipApp (q₂.obj K₂)) M)
 
 end Precomp
 
 section Postcomp
 
 variable {C₁ : Type u₁} {C₂ : Type u₂} {D : Type u} {D' : Type u'}
-  [Category.{v₁} C₁] [Category.{v₂} C₂] [Category.{v} D] [Category.{v'} D']
-  [HasShift C₁ ℤ] [HasShift C₂ ℤ] [HasShift D ℤ] [HasShift D' ℤ]
-  [Preadditive D] [Preadditive D'] [∀ n : ℤ, (shiftFunctor D n).Additive]
-  [∀ n : ℤ, (shiftFunctor D' n).Additive]
+  [CategoryTheory.Category.{v₁} C₁] [CategoryTheory.Category.{v₂} C₂] [CategoryTheory.Category.{v} D] [CategoryTheory.Category.{v'} D']
+  [CategoryTheory.HasShift C₁ ℤ] [CategoryTheory.HasShift C₂ ℤ] [CategoryTheory.HasShift D ℤ] [CategoryTheory.HasShift D' ℤ]
+  [CategoryTheory.Preadditive D] [CategoryTheory.Preadditive D'] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D' n).Additive]
 
 /-- **Postcomposing a shift-compatible transformation of bifunctors with an additive
 shift-compatible functor gives a shift-compatible transformation.**  Both components are
 one-variable whiskerings of components of `τ`, and the target structures are
 `CategoryTheory.Functor.CommShift₂.postcompInt`. -/
 instance whiskerRight_functorInt {G₁ G₂ : C₁ ⥤ C₂ ⥤ D} [G₁.CommShift₂Int] [G₂.CommShift₂Int]
-    (τ : G₁ ⟶ G₂) [NatTrans.CommShift₂Int τ] (H : D ⥤ D') [H.CommShift ℤ] [H.Additive] :
-    NatTrans.CommShift₂Int
-      (Functor.whiskerRight τ ((Functor.whiskeringRight C₂ D D').obj H)) where
+    (τ : G₁ ⟶ G₂) [CategoryTheory.NatTrans.CommShift₂Int τ] (H : D ⥤ D') [H.CommShift ℤ] [H.Additive] :
+    CategoryTheory.NatTrans.CommShift₂Int
+      (whiskerRight τ ((whiskeringRight C₂ D D').obj H)) where
   commShift_app X₁ :=
-    inferInstanceAs (NatTrans.CommShift (Functor.whiskerRight (τ.app X₁) H) ℤ)
+    inferInstanceAs (CategoryTheory.NatTrans.CommShift (whiskerRight (τ.app X₁) H) ℤ)
   commShift_flipApp X₂ :=
-    inferInstanceAs (NatTrans.CommShift (Functor.whiskerRight (τ.flipApp X₂) H) ℤ)
+    inferInstanceAs (CategoryTheory.NatTrans.CommShift (whiskerRight (τ.flipApp X₂) H) ℤ)
 
 /-- **Postcomposing a bifunctor with a shift-compatible transformation of additive
 shift-compatible target functors gives a shift-compatible transformation of bifunctors.**  Both
@@ -157,16 +159,17 @@ components are `Functor.whiskerLeft` of `η` along a one-variable component of `
 and target structures are `CategoryTheory.Functor.CommShift₂.postcompInt`. -/
 instance whiskerLeft_functorInt (B : C₁ ⥤ C₂ ⥤ D) [B.CommShift₂Int] {H H' : D ⥤ D'}
     [H.CommShift ℤ] [H'.CommShift ℤ] [H.Additive] [H'.Additive] (η : H ⟶ H')
-    [NatTrans.CommShift η ℤ] :
-    NatTrans.CommShift₂Int
-      (Functor.whiskerLeft B ((Functor.whiskeringRight C₂ D D').map η)) where
+    [CategoryTheory.NatTrans.CommShift η ℤ] :
+    CategoryTheory.NatTrans.CommShift₂Int
+      (whiskerLeft B ((whiskeringRight C₂ D D').map η)) where
   commShift_app X₁ :=
-    inferInstanceAs (NatTrans.CommShift (Functor.whiskerLeft (B.obj X₁) η) ℤ)
+    inferInstanceAs (CategoryTheory.NatTrans.CommShift (whiskerLeft (B.obj X₁) η) ℤ)
   commShift_flipApp X₂ :=
-    inferInstanceAs (NatTrans.CommShift (Functor.whiskerLeft (B.flip.obj X₂) η) ℤ)
+    inferInstanceAs (CategoryTheory.NatTrans.CommShift (whiskerLeft (B.flip.obj X₂) η) ℤ)
 
 end Postcomp
 
 end CategoryTheory.NatTrans.CommShift₂
 
 end
+end Stacks

@@ -91,13 +91,15 @@ at `k = 0` with the whole complex.
 * [Stacks Project, Lemma 60.19.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -325,7 +327,7 @@ It is stated here rather than in either consumer because both of them need it: S
 [Stacks, Tag 07LD]. -/
 public theorem isDegreewiseFinite_pairingImageSystem (P : CochainComplex C ℕ)
     (pair : ((bifunctorNat F).obj P).obj Ω ⟶ Ω) :
-    (pairingImageSystem F P pair).filtered.filtration.IsDegreewiseFinite :=
+    (CategoryTheory.Filtration.IsDegreewiseFinite (pairingImageSystem F P pair).filtered.filtration) :=
   ImageSystem.isDegreewiseFinite_filtered _
     (exists_isZero_wedgeSourceInt_X F Ω P)
 
@@ -334,7 +336,7 @@ pairing system of `CochainComplex.isDegreewiseFinite_pairingImageSystem`, namely
 `Tot(σ^{≥k}P^• ⊗ Ω^•)`, so the vanishing used there applies unchanged; only the morphisms out of
 them differ, and degreewise finiteness does not see them. -/
 public theorem isDegreewiseFinite_wedgeImageSystem (P : CochainComplex C ℕ) (iota : P ⟶ Ω) :
-    (wedgeImageSystem F mu P iota).filtered.filtration.IsDegreewiseFinite :=
+    (CategoryTheory.Filtration.IsDegreewiseFinite (wedgeImageSystem F mu P iota).filtered.filtration) :=
   ImageSystem.isDegreewiseFinite_filtered _
     (exists_isZero_wedgeSourceInt_X F Ω P)
 
@@ -343,3 +345,4 @@ end Wedge
 end CochainComplex
 
 end
+end Stacks

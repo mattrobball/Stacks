@@ -57,7 +57,7 @@ property of Stacks 02W8 and so asks for a second, unproved descent input, is not
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.IntegerShift CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.IntegerShift CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -65,73 +65,73 @@ namespace Stacks.Examples.EtaleSpecialization
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
-variable (K : Type u) [Field K] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of K)))
+variable (K : Type u) [Field K] (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of K)))
 
 /-- The point of the functor of points of the chart `Spec K[y, x_n : n ∈ ℤ]` given by the
 `n`-th tail prime, through the identification of the points of a represented presheaf with
 the points of the representing scheme (clause (1) of Stacks 03BX). -/
 def tailPoint (n : ℤ) :
-    Space.points B (Spec (.of K)) hS (yoneda.obj (shiftChart K B hS)) :=
-  (Space.schemePointsHomeomorph B (Spec (.of K)) hS (shiftChart K B hS)).symm
+    AlgebraicGeometry.Space.points B (Spec (.of K)) hS (yoneda.obj (shiftChart K B hS)) :=
+  (AlgebraicGeometry.Space.schemePointsHomeomorph B (Spec (.of K)) hS (shiftChart K B hS)).symm
     (chartPoint K B hS n)
 
 /-- The tail point of the chart's functor of points lies over the tail point of the chart. -/
 theorem pointsToScheme_tailPoint (n : ℤ) :
-    Space.pointsToScheme B (Spec (.of K)) hS (shiftChart K B hS) (tailPoint K B hS n) =
+    AlgebraicGeometry.Space.pointsToScheme B (Spec (.of K)) hS (shiftChart K B hS) (tailPoint K B hS n) =
       chartPoint K B hS n :=
-  (Space.schemePointsHomeomorph B (Spec (.of K)) hS (shiftChart K B hS)).apply_symm_apply _
+  (AlgebraicGeometry.Space.schemePointsHomeomorph B (Spec (.of K)) hS (shiftChart K B hS)).apply_symm_apply _
 
 /-- **Stacks 06UK.** Tail points at different indices are different points of the chart. -/
 theorem tailPoint_injective : Function.Injective (tailPoint K B hS) := fun _ _ h ↦
   chartPoint_injective K B hS
-    ((Space.schemePointsHomeomorph B (Spec (.of K)) hS
+    ((AlgebraicGeometry.Space.schemePointsHomeomorph B (Spec (.of K)) hS
       (shiftChart K B hS)).symm.injective h)
 
 /-- **Stacks 06UK.** A later tail point of the chart specializes to an earlier one. -/
 theorem tailPoint_specializes_of_le {m n : ℤ} (h : m ≤ n) :
     tailPoint K B hS n ⤳ tailPoint K B hS m :=
   (chartPoint_specializes_of_le K B hS h).map
-    (Space.schemePointsHomeomorph B (Spec (.of K)) hS (shiftChart K B hS)).symm.continuous
+    (AlgebraicGeometry.Space.schemePointsHomeomorph B (Spec (.of K)) hS (shiftChart K B hS)).symm.continuous
 
 variable [CharZero K]
 
 section Sheafify
 
-variable [HasSheafify (BigFppfOver.topology B (Spec (.of K)) hS) (Type u)]
+variable [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of K)) hS) (Type u)]
 
 /-- The integer shift quotient is an algebraic space. -/
 private theorem isAlgebraicSpace_shiftQuotient :
-    IsAlgebraicSpace B (Spec (.of K)) hS (shiftQuotient K B hS) :=
-  Space.isAlgebraicSpace_quotient_unconditional B (Spec (.of K)) hS
+    AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of K)) hS (shiftQuotient K B hS) :=
+  AlgebraicGeometry.Space.isAlgebraicSpace_quotient_unconditional B (Spec (.of K)) hS
     (shiftRelationSource K B hS) (shiftRelationTarget K B hS)
 
 /-- **Stacks 06UK.** Consecutive tail points of the chart have the same image in the
 quotient: the copy of the chart inside the relation scheme indexed by the generator of the
 action carries one to the other. -/
 theorem pointsMap_shiftQuotientMap_tailPoint (n : ℤ) :
-    Space.pointsMap B (Spec (.of K)) hS (yoneda.obj (shiftChart K B hS))
+    AlgebraicGeometry.Space.pointsMap B (Spec (.of K)) hS (yoneda.obj (shiftChart K B hS))
         (shiftQuotientMap K B hS) (tailPoint K B hS (n + 1)) =
-      Space.pointsMap B (Spec (.of K)) hS (yoneda.obj (shiftChart K B hS))
+      AlgebraicGeometry.Space.pointsMap B (Spec (.of K)) hS (yoneda.obj (shiftChart K B hS))
         (shiftQuotientMap K B hS) (tailPoint K B hS n) := by
   have hQ := isAlgebraicSpace_shiftQuotient K B hS
-  have hrel : ∃ r : Space.points B (Spec (.of K)) hS (yoneda.obj (shiftRelationObj K B hS)),
-      Space.pointsMap B (Spec (.of K)) hS (yoneda.obj (shiftRelationObj K B hS))
+  have hrel : ∃ r : AlgebraicGeometry.Space.points B (Spec (.of K)) hS (yoneda.obj (shiftRelationObj K B hS)),
+      AlgebraicGeometry.Space.pointsMap B (Spec (.of K)) hS (yoneda.obj (shiftRelationObj K B hS))
           (yoneda.map (shiftRelationTarget K B hS)) r = tailPoint K B hS (n + 1) ∧
-        Space.pointsMap B (Spec (.of K)) hS (yoneda.obj (shiftRelationObj K B hS))
+        AlgebraicGeometry.Space.pointsMap B (Spec (.of K)) hS (yoneda.obj (shiftRelationObj K B hS))
           (yoneda.map (shiftRelationSource K B hS)) r = tailPoint K B hS n := by
-    refine ⟨Space.pointsMap B (Spec (.of K)) hS (yoneda.obj (shiftChart K B hS))
+    refine ⟨AlgebraicGeometry.Space.pointsMap B (Spec (.of K)) hS (yoneda.obj (shiftChart K B hS))
       (yoneda.map (generatorSummand K B hS)) (tailPoint K B hS n), ?_, ?_⟩
-    · refine (Space.schemePointsHomeomorph B (Spec (.of K)) hS
+    · refine (AlgebraicGeometry.Space.schemePointsHomeomorph B (Spec (.of K)) hS
         (shiftChart K B hS)).injective ?_
-      rw [Space.schemePointsHomeomorph_apply, Space.schemePointsHomeomorph_apply,
-        Space.pointsToScheme_pointsMap, Space.pointsToScheme_pointsMap,
+      rw [AlgebraicGeometry.Space.schemePointsHomeomorph_apply, AlgebraicGeometry.Space.schemePointsHomeomorph_apply,
+        AlgebraicGeometry.Space.pointsToScheme_pointsMap, AlgebraicGeometry.Space.pointsToScheme_pointsMap,
         pointsToScheme_tailPoint, pointsToScheme_tailPoint]
       exact toScheme_map_shiftRelationTarget_generatorSummand_chartPoint K B hS n
-    · rw [← Space.pointsMap_comp_apply, ← Functor.map_comp,
+    · rw [← AlgebraicGeometry.Space.pointsMap_comp_apply, ← Functor.map_comp,
         generatorSummand_comp_shiftRelationSource, CategoryTheory.Functor.map_id,
-        Space.pointsMap_id, id_eq]
-  exact (Space.Presentation.pointsRelation_iff
-    (Space.quotientPresentation B (Spec (.of K)) hS (shiftRelationSource K B hS)
+        AlgebraicGeometry.Space.pointsMap_id, id_eq]
+  exact (AlgebraicGeometry.Space.Presentation.pointsRelation_iff
+    (AlgebraicGeometry.Space.quotientPresentation B (Spec (.of K)) hS (shiftRelationSource K B hS)
       (shiftRelationTarget K B hS) hQ) _ _).mp hrel
 
 end Sheafify
@@ -147,23 +147,23 @@ That `Y` is an algebraic space is the algebraicity half of Stacks 02WW,
 `AlgebraicGeometry.Space.isAlgebraicSpace_quotient_unconditional`, which is a theorem. -/
 @[stacks 06UK "a specialization inside a fibre of an étale morphism of algebraic spaces"]
 theorem exists_isEtale_specializes_pointsMap_eq :
-    ∃ (X Y : (BigFppfOver B (Spec (.of K)) hS)ᵒᵖ ⥤ Type u)
-      (_ : IsAlgebraicSpace B (Spec (.of K)) hS X)
-      (_ : IsAlgebraicSpace B (Spec (.of K)) hS Y)
-      (f : X ⟶ Y) (x x' : Space.points B (Spec (.of K)) hS X),
-      Space.IsEtale B (Spec (.of K)) hS f ∧ x ≠ x' ∧ x ⤳ x' ∧
-        Space.pointsMap B (Spec (.of K)) hS X f x =
-          Space.pointsMap B (Spec (.of K)) hS X f x' := by
-  have : HasSheafify (BigFppfOver.topology B (Spec (.of K)) hS) (Type u) :=
-    BigFppfOver.hasSheafify_type B (Spec (.of K)) hS
+    ∃ (X Y : (AlgebraicGeometry.BigFppfOver B (Spec (.of K)) hS)ᵒᵖ ⥤ Type u)
+      (_ : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of K)) hS X)
+      (_ : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of K)) hS Y)
+      (f : X ⟶ Y) (x x' : AlgebraicGeometry.Space.points B (Spec (.of K)) hS X),
+      AlgebraicGeometry.Space.IsEtale B (Spec (.of K)) hS f ∧ x ≠ x' ∧ x ⤳ x' ∧
+        AlgebraicGeometry.Space.pointsMap B (Spec (.of K)) hS X f x =
+          AlgebraicGeometry.Space.pointsMap B (Spec (.of K)) hS X f x' := by
+  have : HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of K)) hS) (Type u) :=
+    AlgebraicGeometry.BigFppfOver.hasSheafify_type B (Spec (.of K)) hS
   have hQ := isAlgebraicSpace_shiftQuotient K B hS
   refine ⟨yoneda.obj (shiftChart K B hS), shiftQuotient K B hS,
-    isAlgebraicSpace_yoneda B (Spec (.of K)) hS (shiftChart K B hS), hQ,
+    AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of K)) hS (shiftChart K B hS), hQ,
     shiftQuotientMap K B hS, tailPoint K B hS 1, tailPoint K B hS 0,
-    Space.isEtale_of_presheaf_etale B (Spec (.of K)) hS
-      (Space.quotientMap_etale B (Spec (.of K)) hS (shiftRelationSource K B hS)
+    AlgebraicGeometry.Space.isEtale_of_presheaf_etale B (Spec (.of K)) hS
+      (AlgebraicGeometry.Space.quotientMap_etale B (Spec (.of K)) hS (shiftRelationSource K B hS)
         (shiftRelationTarget K B hS)
-        (Space.relativelyRepresentable_quotientMap_of_isAlgebraicSpace B (Spec (.of K)) hS
+        (AlgebraicGeometry.Space.relativelyRepresentable_quotientMap_of_isAlgebraicSpace B (Spec (.of K)) hS
           (shiftRelationSource K B hS) (shiftRelationTarget K B hS) hQ)),
     fun h ↦ one_ne_zero (tailPoint_injective K B hS h),
     tailPoint_specializes_of_le K B hS (by norm_num), ?_⟩

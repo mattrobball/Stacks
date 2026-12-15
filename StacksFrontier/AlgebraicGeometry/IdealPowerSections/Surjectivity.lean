@@ -331,7 +331,7 @@ public lemma exists_fraction_on_basicOpen (U : Opens (PrimeSpectrum R))
     ∃ (g : R) (_ : x ∈ PrimeSpectrum.basicOpen g) (_ : PrimeSpectrum.basicOpen g ≤ U) (c : N),
       ∀ (p : PrimeSpectrum R) (hp : g ∉ p.asIdeal) (hpU : p ∈ U),
         s.val ⟨p, hpU⟩ = LocalizedModule.mk c ⟨g, hp⟩ := by
-  obtain ⟨g, hxg, igU, c, H⟩ := exists_const U s x hx
+  obtain ⟨g, hxg, igU, c, H⟩ := StructureSheaf.exists_const U s x hx
   exact ⟨g, hxg, igU, c, fun p hp _ => (congrFun (congrArg Subtype.val H) ⟨p, hp⟩).symm⟩
 
 /-- **Normalized local data.** A section of `Ñ` over a quasi-compact open `U` is given by

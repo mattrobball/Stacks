@@ -106,7 +106,7 @@ its explicit class argument, impossible to synthesize.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -131,7 +131,7 @@ theorem isRightDerivedFunctor_of_isIso_app_isKInjective
     (hβ : ∀ I : CochainComplex A ℤ, I.IsKInjective →
       IsIso (β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I))) :
     G.IsRightDerivedFunctor β (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) := by
-  have hpt := Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  have hpt := CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     F hA
   have := hpt.1
   rw [Functor.isRightDerivedFunctor_iff_isIso_rightDerivedDesc
@@ -190,7 +190,7 @@ noncomputable abbrev pushforwardToDerivedCategory :
 noncomputable instance pushforward_hasPointwiseRightDerivedFunctor :
     (pushforwardToDerivedCategory f).HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X)) (.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, w₂, u + 1, u + 1, u + 1, u + 1}
       (pushforwardToDerivedCategory f) (exists_quasiIso_isKInjective X)).1
 
@@ -220,7 +220,7 @@ theorem isIso_derivedPushforwardUnit_app_of_isKInjective
     (I : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ) (hI : I.IsKInjective) :
     IsIso ((derivedPushforwardUnit f).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing X)) (.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, w₂, w₁, u + 1, u + 1, u + 1}
       (pushforwardToDerivedCategory f) (exists_quasiIso_isKInjective X)).2
     DerivedCategory.Qh (derivedPushforward f) (derivedPushforwardUnit f) I hI
@@ -267,7 +267,7 @@ include hP hinv in
 theorem pullbackOnHomotopy_hasPointwiseLeftDerivedFunctor :
     (pullbackOnHomotopy f).HasPointwiseLeftDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (.up ℤ)) :=
-  LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (.up ℤ)) P hP
     (pullbackOnHomotopy f) hinv
 
@@ -336,7 +336,7 @@ theorem comp_isLeftDerivedFunctor :
           (derivedPushforward f)).inv ≫
         Functor.whiskerRight (derivedPullbackComparison f) (derivedPushforward f))
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (.up ℤ)) := by
-  refine LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
+  refine CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (.up ℤ)) P hP
     (pullbackOnHomotopy f ⋙ derivedPushforward f)
     (fun s hs hK hM => by
@@ -344,7 +344,7 @@ theorem comp_isLeftDerivedFunctor :
       change IsIso ((derivedPushforward f).map ((pullbackOnHomotopy f).map s))
       infer_instance)
     DerivedCategory.Qh _ _ (fun K hK => ?_)
-  have := LeftDerivedByResolutions.isIso_app_of_resolutions
+  have := CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (.up ℤ)) P hP
     (pullbackOnHomotopy f) hinv DerivedCategory.Qh (derivedPullback f)
     (derivedPullbackComparison f) K hK

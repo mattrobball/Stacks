@@ -34,6 +34,7 @@ are `Rig.exists_flat_atPrime_reduction_completedAway_of_isAdic`,
 * [Stacks Project, Tag 0GGR](https://stacks.math.columbia.edu/tag/0GGR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -63,7 +64,7 @@ public theorem flat_atPrime_restrictedPowerSeriesMap_of_rigPoint_of_comap
     (hcont : Continuous (algebraMap A B))
     (hft : TopologicalRing.IsTopologicallyOfFiniteType (algebraMap A B))
     (hA : TopologicalRing.IsWeaklyAdmissible A) (hB : TopologicalRing.IsWeaklyAdmissible B)
-    (hadic : _root_.RingHom.IsAdic (algebraMap A B))
+    (hadic : RingHom.IsAdic (algebraMap A B))
     (hflat : RingHom.IsNaivelyRigFlat (algebraMap A B))
     (q : Ideal (RestrictedPowerSeries (I.map (algebraMap A B)) σ)) [q.IsPrime]
     (hq : Ideal.IsClosedPointAwayFrom
@@ -181,7 +182,7 @@ public theorem flat_atPrime_restrictedPowerSeriesMapOfRingHom_of_rigPoint_of_com
     (hcont : Continuous φ)
     (hft : TopologicalRing.IsTopologicallyOfFiniteType φ)
     (hA : TopologicalRing.IsWeaklyAdmissible A) (hB : TopologicalRing.IsWeaklyAdmissible B)
-    (hadic : _root_.RingHom.IsAdic φ)
+    (hadic : RingHom.IsAdic φ)
     (hflat : RingHom.IsNaivelyRigFlat φ)
     (q : Ideal (RestrictedPowerSeries (I.map φ) σ)) [q.IsPrime]
     (hq : Ideal.IsClosedPointAwayFrom ((I.map φ).map (coefficientRingHom (I.map φ) σ)) q)
@@ -199,3 +200,4 @@ end RingHomForm
 end Rig
 
 end
+end Stacks

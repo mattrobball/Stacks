@@ -70,27 +70,27 @@ theorem higherDirectImageTwoOfElementaryFibration :
   have := hgi
   have := hi
   have := hfin
-  have : IsProper fbar := isProper_of_isProjectiveMorphism fbar hproj
+  have : IsProper fbar := AlgebraicGeometry.isProper_of_isProjectiveMorphism fbar hproj
   -- the scheme-level instances
   have : Smooth q := SmoothOfRelativeDimension.smooth e q
   have : IsLocallyNoetherian S := LocallyOfFiniteType.isLocallyNoetherian q
-  have : IsNoetherian S := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian S := ⟨⟩
   have : CompactSpace Xbar := ⟨by
     simpa using QuasiCompact.isCompact_preimage (f := fbar) Set.univ isOpen_univ isCompact_univ⟩
   have : IsLocallyNoetherian Xbar := LocallyOfFiniteType.isLocallyNoetherian fbar
-  have : IsNoetherian Xbar := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian Xbar := ⟨⟩
   have : TopologicalSpace.NoetherianSpace U := j.isOpenEmbedding.isInducing.noetherianSpace
   have : IsSeparated f := by rw [← hjf]; infer_instance
   have : LocallyOfFiniteType f := by rw [← hjf]; infer_instance
   have : QuasiCompact f := inferInstance
   -- the compactification of `f` given by the elementary fibration
-  let jf₀ : CompactificationOf (Over.mk f) :=
+  let jf₀ : AlgebraicGeometry.CompactificationOf (Over.mk f) :=
     ⟨StructuredArrow.mk (Y := Over.mk fbar) (Over.homMk (U := Over.mk f) j hjf),
       ⟨hj, inferInstanceAs (IsProper fbar)⟩⟩
   -- units and a root of unity
   have hN0 : N ≠ 0 := NeZero.ne N
   have hX : IsUnit ((N : ℕ) : Γ(Xbar, ⊤)) := isUnit_natCast_sections k (fbar ≫ q) hN
-  have hY : IsUnit ((N : ℕ) : Γ(pullback fbar fbar, ⊤)) :=
+  have hY : IsUnit ((N : ℕ) : Γ(Limits.pullback fbar fbar, ⊤)) :=
     isUnit_natCast_sections k (pullback.fst fbar fbar ≫ fbar ≫ q) hN
   have : NeZero (N : k) := ⟨hN.ne_zero⟩
   obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot k N
@@ -114,8 +114,8 @@ theorem higherDirectImageTwoOfElementaryFibration :
       (singleHomology Φ 2).obj ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj
         ((etaleModuleRestriction.{u, 0} (ZMod N) j).obj (unitSheaf (X := Xbar) N))) :=
     (DerivedCategory.Plus.homologyFunctor _ 2).mapIso (Φ.mapIso
-      ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).rightDerivedFunctorPlusObjSingleIso
-        (unitSheaf (X := U) N) ≪≫
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusObjSingleIso (etaleModuleExtensionByZero.{u, 0} (ZMod N) j)
+        (unitSheaf (X := U) N)) ≪≫
         (DerivedCategory.Plus.singleFunctor _ 0).mapIso
           ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).mapIso eU) ≪≫
         ((StacksDraft.DerivedSectionsComparison.singlePlusQIso _).app _).symm))

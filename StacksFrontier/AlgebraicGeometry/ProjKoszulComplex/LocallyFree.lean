@@ -151,7 +151,7 @@ theorem acyclic_koszulComplex_and_locallyFree_koszulTerm (j : ℕ) :
     (koszulComplex A n a).Acyclic ∧
       (koszulComplex A n a).X (j : ℤ) =
         (⨁ fun _ : koszulIndex (n + 1) (j : ℤ) =>
-          twistingSheaf (polyGrading A n) (a + (j : ℤ))) ∧
+          ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (a + (j : ℤ))) ∧
       Fintype.card (koszulIndex (n + 1) (j : ℤ)) = (n + 1).choose j ∧
       ∃ (I : Type u) (U : I → Opens (ProjectiveSpectrum.top (polyGrading A n))),
         (Opens.grothendieckTopology (ProjectiveSpectrum.top (polyGrading A n))).CoversTop U ∧

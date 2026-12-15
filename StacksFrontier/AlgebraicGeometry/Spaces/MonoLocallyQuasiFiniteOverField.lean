@@ -52,13 +52,15 @@ is locally quasi-finite (Stacks 03XK).
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -66,23 +68,23 @@ attribute [local instance] pointTopology
 `k`. If `Y` is locally quasi-finite over `k`, so is `X`. -/
 @[stacks 06S1]
 theorem isLocallyQuasiFinite_of_mono_of_isLocallyQuasiFinite {k : Type u} [Field k]
-    (e : S ≅ Spec (.of k)) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (e : S ≅ AlgebraicGeometry.Spec (.of k)) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) [Mono f]
     (hYk : IsLocallyQuasiFinite B S hS ((isTerminal_yoneda_obj_base B S hS).from Y)) :
     IsLocallyQuasiFinite B S hS ((isTerminal_yoneda_obj_base B S hS).from X) := by
   have hZ := BigFppfSite.contains_terminal B
   let T := BigFppfOver.toScheme B S hS
   let K : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
-  let eK : T.obj K ≅ Spec (.of k) := e
+  let eK : T.obj K ≅ AlgebraicGeometry.Spec (.of k) := e
   have hK : Subsingleton (T.obj K) :=
     ⟨fun a b ↦ eK.hom.homeomorph.injective (Subsingleton.elim _ _)⟩
   -- `Y` is a scheme whose underlying scheme is locally Artinian
   have : Y.IsRepresentable := isRepresentable_of_isLocallyQuasiFinite_to_field B S hS eK hY _ hYk
   let gY : Y.reprX ⟶ K := yoneda.preimage (Y.reprW.hom ≫ (isTerminal_yoneda_obj_base B S hS).from Y)
-  have : LocallyQuasiFinite (T.map gY) :=
+  have : AlgebraicGeometry.LocallyQuasiFinite (T.map gY) :=
     (prop_toScheme_map_of_holdsOnEveryEtaleChart B S hS hYk Y.reprW.hom
       (presheaf_etale_of_iso B S hS Y.reprW) (t := gY) (yoneda.map_preimage _)).2
-  have : IsLocallyArtinian (T.obj Y.reprX) := .of_locallyQuasiFinite (T.map gY ≫ eK.hom)
+  have : AlgebraicGeometry.IsLocallyArtinian (T.obj Y.reprX) := .of_locallyQuasiFinite (T.map gY ≫ eK.hom)
   -- `X` is a scheme: its point space is discrete and it is reasonable
   have := discreteTopology_points_of_isLocallyQuasiFinite B S hS hY hK _ hYk
   have hdiscX : DiscreteTopology (points B S hS X) :=
@@ -116,3 +118,4 @@ theorem isLocallyQuasiFinite_of_mono_of_isLocallyQuasiFinite {k : Type u} [Field
     (isLocallyQuasiFinite_of_mono B S hS hX hY f inferInstance hft) hYk
 
 end AlgebraicGeometry.Space
+end Stacks

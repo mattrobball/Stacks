@@ -73,7 +73,7 @@ theorem eq_of_isZeroDimensionalBasePoint_of_mem {s : C.S} (hs : IsZeroDimensiona
     {U : C.S.Opens} (hU : IsAffineOpen U) [IsDomain Γ(C.S, U)]
     (hsU : s ∈ (U : Set C.S)) {t : C.S} (htU : t ∈ (U : Set C.S)) : t = s := by
   have hgen : ∀ y, y ⤳ s → y = s :=
-    (mem_genericPoints_iff_forall_specializes_eq s).1 hs.2
+    (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq s).1 hs.2
   have : IrreducibleSpace (Spec Γ(C.S, U)) :=
     inferInstanceAs (IrreducibleSpace (PrimeSpectrum Γ(C.S, U)))
   have : IrreducibleSpace U :=
@@ -173,7 +173,7 @@ theorem relativeDimension_of_forall_mem_genericPoints [Smooth f] (n : ℕ)
       relativeDimension C.dimensionFunction f η = C.dimensionFunction (f.base η) + n) :
     AlgebraicGeometry.RelativeDimension f n := by
   obtain ⟨U, hclopen, hcover, -, hrel⟩ :=
-    exists_clopen_relativeDimension f (isCohenMacaulay_fiber_of_smooth f)
+    AlgebraicGeometry.exists_clopen_relativeDimension f (AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth f)
   have key : ∀ (m : ℕ) (x : X), x ∈ U m → m = n := by
     intro m x hx
     set Z : irreducibleComponents X := ⟨irreducibleComponent x,
@@ -184,10 +184,10 @@ theorem relativeDimension_of_forall_mem_genericPoints [Smooth f] (n : ℕ)
     have hηU : η.val ∈ U m := hηx.mem_open (U m).isOpen hx
     set η' : (U m : Scheme.{u}) := ⟨η.val, hηU⟩
     have hη'gen : η' ∈ genericPoints (U m : Scheme.{u}) := by
-      rw [mem_genericPoints_iff_forall_specializes_eq]
+      rw [TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq]
       intro y hy
       have hy' : y.val ⤳ η.val := hy.map continuous_subtypeVal
-      exact Subtype.ext ((mem_genericPoints_iff_forall_specializes_eq η.val).1 η.property y.val hy')
+      exact Subtype.ext ((TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq η.val).1 η.property y.val hy')
     set W := genericPoints.component (⟨η', hη'gen⟩ : genericPoints (U m : Scheme.{u}))
     have hW : W.property.1.genericPoint = η' :=
       (W.property.1.isGenericPoint_genericPoint
@@ -212,7 +212,7 @@ theorem relativeDimension_of_forall_mem_genericPoints [Smooth f] (n : ℕ)
     exact key m x hm ▸ hm
   have hrn := hrel n
   rw [htop] at hrn
-  have hcomp := RelativeDimension.comp_isOpenImmersion X.topIso.inv _ hrn
+  have hcomp := AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion X.topIso.inv _ hrn
   have e : X.topIso.inv ≫ (⊤ : X.Opens).ι ≫ f = f := by
     rw [← Category.assoc, Scheme.toIso_inv_ι, Category.id_comp]
   have aux : ∀ {g : X ⟶ C.S} [LocallyOfFiniteType g], g = f →
@@ -227,10 +227,10 @@ omit [LocallyOfFiniteType f] in
 generic point of an irreducible component of the base. -/
 theorem mem_genericPoints_of_flat [Flat f] {η : X} (hη : η ∈ genericPoints X) :
     f.base η ∈ genericPoints C.S := by
-  rw [mem_genericPoints_iff_forall_specializes_eq]
+  rw [TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq]
   intro t ht
   obtain ⟨η', hη'η, hη't⟩ := AlgebraicGeometry.Flat.generalizingMap f ht
-  rw [← hη't, (mem_genericPoints_iff_forall_specializes_eq η).1 hη η' hη'η]
+  rw [← hη't, (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq η).1 hη η' hη'η]
 
 include hS in
 /-- **Over the zero-dimensional part a smooth equidimensional scheme has relative dimension

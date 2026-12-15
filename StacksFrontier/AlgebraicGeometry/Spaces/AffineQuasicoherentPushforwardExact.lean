@@ -73,6 +73,7 @@ instance that is itself derived from the closure properties.
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.abelian_quasicoherentSheaves_algebraicSpace
 attribute [local instance]
   AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves_algebraicSpace
@@ -87,7 +88,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -97,8 +98,9 @@ attribute [local instance 2000]
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 attribute [local instance] isGrothendieckAbelian_modules
@@ -142,19 +144,19 @@ makes both the kernel and the source right acyclic, and [Stacks, Tag 015D] in th
 short exact sequence short exact. -/
 theorem preservesEpimorphisms_quasicoherentPushforward_of_rightAcyclic (f : X ⟶ Y)
     (hpush : PushforwardPreservesQuasicoherence B S hS f)
-    (hac : ∀ M : Modules.{u, u} B S hS X.obj X.property, M.IsQuasicoherentOnSite →
-      (modulePushforward B S hS f).rightAcyclic M) :
+    (hac : ∀ M : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite M) →
+      (CategoryTheory.Functor.rightAcyclic (modulePushforward B S hS f) M)) :
     (quasicoherentPushforward B S hS f hpush).PreservesEpimorphisms := by
   constructor
   intro A C φ _
   have : Epi φ.hom := (quasicoherentSheavesι B S hS X).map_epi φ
-  have hK : (kernel φ.hom).IsQuasicoherentOnSite :=
+  have hK : (SheafOfModules.IsQuasicoherentOnSite (kernel φ.hom)) :=
     ObjectProperty.prop_kernel (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
       φ.hom A.property C.property
   have hT : (ShortComplex.mk (kernel.ι φ.hom) φ.hom (by simp)).ShortExact :=
     { exact := ShortComplex.exact_kernel φ.hom }
-  have h := (Functor.rightAcyclic_and_shortExact_map_of_shortExact
+  have h := (CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact
     (modulePushforward B S hS f) _ hT).2.1 (hac _ hK) (hac _ A.property)
   exact (quasicoherentSheavesι B S hS Y).epi_of_epi_map
     (f := (quasicoherentPushforward B S hS f hpush).map φ) h.2.epi_g
@@ -167,8 +169,8 @@ epimorphisms by
 preserves homology, hence preserves finite colimits. -/
 theorem preservesFiniteColimits_quasicoherentPushforward_of_rightAcyclic (f : X ⟶ Y)
     (hpush : PushforwardPreservesQuasicoherence B S hS f)
-    (hac : ∀ M : Modules.{u, u} B S hS X.obj X.property, M.IsQuasicoherentOnSite →
-      (modulePushforward B S hS f).rightAcyclic M) :
+    (hac : ∀ M : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite M) →
+      (CategoryTheory.Functor.rightAcyclic (modulePushforward B S hS f) M)) :
     PreservesFiniteColimits (quasicoherentPushforward B S hS f hpush) := by
   have := preservesEpimorphisms_quasicoherentPushforward_of_rightAcyclic B S hS f hpush hac
   have : (quasicoherentPushforward B S hS f hpush).PreservesHomology :=
@@ -191,8 +193,8 @@ inverts the quasi-isomorphisms is a right derived functor for the inverse of the
 isomorphism. -/
 theorem isRightDerivedFunctor_quasicoherentPushforward_mapDerivedCategory (f : X ⟶ Y)
     (hpush : PushforwardPreservesQuasicoherence B S hS f)
-    (hac : ∀ M : Modules.{u, u} B S hS X.obj X.property, M.IsQuasicoherentOnSite →
-      (modulePushforward B S hS f).rightAcyclic M) :
+    (hac : ∀ M : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite M) →
+      (CategoryTheory.Functor.rightAcyclic (modulePushforward B S hS f) M)) :
     letI := preservesFiniteColimits_quasicoherentPushforward_of_rightAcyclic B S hS f hpush hac
     (quasicoherentPushforward B S hS f hpush).mapDerivedCategory.IsRightDerivedFunctor
       (quasicoherentPushforward B S hS f hpush).mapDerivedCategoryFactorsh.inv
@@ -213,8 +215,8 @@ with its preservation of quasi-coherence supplied by the quasi-coherence asserti
 `AlgebraicGeometry.Space.pushforwardPreservesQuasicoherence_of_isAffineHom`. -/
 theorem preservesFiniteColimits_quasicoherentPushforward_of_isAffineHom (f : X ⟶ Y)
     (hf : IsAffineHom B S hS f.hom)
-    (hac : ∀ M : Modules.{u, u} B S hS X.obj X.property, M.IsQuasicoherentOnSite →
-      (modulePushforward B S hS f).rightAcyclic M) :
+    (hac : ∀ M : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite M) →
+      (CategoryTheory.Functor.rightAcyclic (modulePushforward B S hS f) M)) :
     PreservesFiniteColimits (quasicoherentPushforward B S hS f
       (pushforwardPreservesQuasicoherence_of_isAffineHom B S hS f hf)) :=
   preservesFiniteColimits_quasicoherentPushforward_of_rightAcyclic B S hS f
@@ -230,8 +232,8 @@ its preservation of quasi-coherence supplied by the quasi-coherence assertion of
 `AlgebraicGeometry.Space.pushforwardPreservesQuasicoherence_of_isAffineHom`. -/
 theorem isRightDerivedFunctor_quasicoherentPushforward_mapDerivedCategory_of_isAffineHom
     (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
-    (hac : ∀ M : Modules.{u, u} B S hS X.obj X.property, M.IsQuasicoherentOnSite →
-      (modulePushforward B S hS f).rightAcyclic M) :
+    (hac : ∀ M : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite M) →
+      (CategoryTheory.Functor.rightAcyclic (modulePushforward B S hS f) M)) :
     letI := preservesFiniteColimits_quasicoherentPushforward_of_isAffineHom B S hS f hf hac
     Functor.IsRightDerivedFunctor
       (quasicoherentPushforward B S hS f
@@ -247,3 +249,4 @@ theorem isRightDerivedFunctor_quasicoherentPushforward_mapDerivedCategory_of_isA
 end AlgebraicGeometry.Space
 
 end
+end Stacks

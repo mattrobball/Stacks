@@ -25,6 +25,7 @@ hypothesis records that `f` is a morphism over `S`.
 * [Stacks Project, Section 29.41 (01W0)](https://stacks.math.columbia.edu/tag/01W0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -32,23 +33,24 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A universally closed morphism over `S` induces a universally closed morphism between its
 self-fibre products over `S`. -/
-lemma universallyClosed_map_self_pullback {S X Y : Scheme.{u}} (p : X ⟶ S) (q : Y ⟶ S)
-    (f : X ⟶ Y) (h : p = f ≫ q) [UniversallyClosed f] :
-    UniversallyClosed
+lemma universallyClosed_map_self_pullback {S X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) (q : Y ⟶ S)
+    (f : X ⟶ Y) (h : p = f ≫ q) [AlgebraicGeometry.UniversallyClosed f] :
+    AlgebraicGeometry.UniversallyClosed
       (pullback.map p p q q f f (𝟙 S)
         ((Category.comp_id p).trans h) ((Category.comp_id p).trans h)) :=
   CategoryTheory.MorphismProperty.pullbackMap
-    (P := @UniversallyClosed) (f := p) (g := p) (f' := q) (g' := q)
+    (P := @AlgebraicGeometry.UniversallyClosed) (f := p) (g := p) (f' := q) (g' := q)
     (i₁ := f) (i₂ := f) inferInstance inferInstance h h
 
 /-- A universally closed morphism over `S` induces a quasi-compact morphism between its
 self-fibre products over `S`. -/
-lemma quasiCompact_map_self_pullback {S X Y : Scheme.{u}} (p : X ⟶ S) (q : Y ⟶ S)
-    (f : X ⟶ Y) (h : p = f ≫ q) [UniversallyClosed f] :
-    QuasiCompact
+lemma quasiCompact_map_self_pullback {S X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) (q : Y ⟶ S)
+    (f : X ⟶ Y) (h : p = f ≫ q) [AlgebraicGeometry.UniversallyClosed f] :
+    AlgebraicGeometry.QuasiCompact
       (pullback.map p p q q f f (𝟙 S)
         ((Category.comp_id p).trans h) ((Category.comp_id p).trans h)) := by
   have := universallyClosed_map_self_pullback p q f h
@@ -57,3 +59,4 @@ lemma quasiCompact_map_self_pullback {S X Y : Scheme.{u}} (p : X ⟶ S) (q : Y �
 end AlgebraicGeometry
 
 end
+end Stacks

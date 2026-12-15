@@ -55,9 +55,11 @@ in the standard model.
 * [The Stacks Project, Lemma 15.83.2 (068Y)](https://stacks.math.columbia.edu/tag/068Y)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Algebra.Perfect
+open scoped _root_.Algebra
 
 universe u v
 
@@ -95,3 +97,4 @@ public theorem of_finiteType_of_isRegularRing (A : Type u) (B : Type v) [CommRin
     (R := MvPolynomial (Fin n) A)).1 _ |>.2 inferInstance
 
 end Algebra.Perfect
+end Stacks

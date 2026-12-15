@@ -120,15 +120,17 @@ aligning the universes of the two and reading the acting one multiplicatively as
 * [Stacks Project, Tag 061D](https://stacks.math.columbia.edu/tag/061D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 variable {Bb X' Y : AlgebraicSpaces C S hS}
 
 /-! ### The acting sheaf as a sheaf of groups -/
@@ -345,10 +347,10 @@ shape `PseudoTorsor` takes them — the acting side as the sections of a sheaf o
 lifts side at the universe of those sections. -/
 def transportLiftsEquivULift (hG : IsThickening C S hS X' Z.val)
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart) :
     (liftActionSheafOfGroups C S hS Z hG q a).presheaf.obj (op U') ≃
       (liftsSubfunctorULift C S hS p q a.hom).obj.obj (op U') :=
@@ -359,10 +361,10 @@ def transportLiftsEquivULift (hG : IsThickening C S hS X' Z.val)
 acting sheaf's sections on the presented lift. -/
 theorem transportLiftsEquivULift_apply (hG : IsThickening C S hS X' Z.val)
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
     (θ : (liftActionSheafOfGroups C S hS Z hG q a).presheaf.obj (op U')) :
     P.transportLiftsEquivULift C S hS hG hw hv θ =
@@ -377,10 +379,10 @@ a unique section of the acting sheaf of groups.  This is the simple transitivity
 sides at the universe of the acting sheaf's sections. -/
 theorem existsUnique_translateTransportSection_up_eq (hG : IsThickening C S hS X' Z.val)
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
     (β : (liftsSubfunctorULift C S hS p q a.hom).obj.obj (op U')) :
     ∃! θ : (liftActionSheafOfGroups C S hS Z hG q a).presheaf.obj (op U'),
@@ -395,3 +397,4 @@ end ChartLiftPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

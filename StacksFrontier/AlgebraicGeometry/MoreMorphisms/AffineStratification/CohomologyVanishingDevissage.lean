@@ -49,24 +49,26 @@ same underlying space as the complement of the top stratum.
 * [Stacks Project, Tag 06AD](https://stacks.math.columbia.edu/tag/06AD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The cohomological dévissage step of [Stacks, Tag 0F2Y]: if `U` is an affine open of `Y` with
 affine inclusion, the complement of `U` carries a closed subscheme with an affine stratification
 indexed by `Fin (m + 1)`, and cohomology vanishes above `m` on every scheme with such a
 stratification, then cohomology on `Y` vanishes above `m + 1`. -/
 def CohomologicalDevissageStep : Prop :=
-  ∀ (m : ℕ) (Y : Scheme.{u}) (U : Y.Opens), IsAffineOpen U → IsAffineHom U.ι →
-    ∀ (V : Scheme.{u}) (j : V ⟶ Y), IsClosedImmersion j →
+  ∀ (m : ℕ) (Y : AlgebraicGeometry.Scheme.{u}) (U : Y.Opens), AlgebraicGeometry.IsAffineOpen U → AlgebraicGeometry.IsAffineHom U.ι →
+    ∀ (V : AlgebraicGeometry.Scheme.{u}) (j : V ⟶ Y), AlgebraicGeometry.IsClosedImmersion j →
       Set.range j.base = (U : Set Y)ᶜ →
       Nonempty (AffineStratification V (Fin (m + 1))) →
-      (∀ W : Scheme.{u}, Nonempty (AffineStratification W (Fin (m + 1))) →
+      (∀ W : AlgebraicGeometry.Scheme.{u}, Nonempty (AffineStratification W (Fin (m + 1))) →
         QuasicoherentCohomologyVanishesAbove W m) →
       QuasicoherentCohomologyVanishesAbove Y (m + 1)
 
@@ -83,7 +85,7 @@ with no hypothesis beyond the tag's own. -/
 theorem isZero_cohomology_of_affineStratificationNumber_lt
     (haffine : IsAffineOfSurjectiveImmersion.{u})
     (hdevissage : CohomologicalDevissageStep.{u})
-    (X : Scheme.{u}) [Nonempty X] [CompactSpace X] [QuasiSeparatedSpace X]
+    (X : AlgebraicGeometry.Scheme.{u}) [Nonempty X] [CompactSpace X] [QuasiSeparatedSpace X]
     (F : X.Modules) [F.IsQuasicoherent] (p : ℕ)
     (hp : affineStratificationNumber X < p) :
     IsZero (Hgroup X.ringCatSheaf ⊤ p F) :=
@@ -92,3 +94,4 @@ theorem isZero_cohomology_of_affineStratificationNumber_lt
 end AlgebraicGeometry
 
 end
+end Stacks

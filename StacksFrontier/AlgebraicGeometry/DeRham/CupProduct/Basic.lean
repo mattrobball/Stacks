@@ -77,14 +77,16 @@ and there is only one (`AlgebraicGeometry.SheafOfModules.DeRhamDifferential.eq`)
 * [Stacks Project, Tag 0GMW](https://stacks.math.columbia.edu/tag/0GMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 open scoped TensorProduct DirectSum
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 /-- The objectwise tensor product of presheaves of modules is additive in each variable. -/
 private theorem presheafOfModulesMonoidalPreadditive {C : Type u} [Category.{u} C]
@@ -93,8 +95,8 @@ private theorem presheafOfModulesMonoidalPreadditive {C : Type u} [Category.{u} 
   constructor <;> (repeat intro) <;> exact PresheafOfModules.hom_ext fun U =>
     ModuleCat.MonoidalCategory.tensor_ext (by intro x y; simp; rfl)
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-! ### Additivity of the tensor product of sheaves of modules -/
@@ -493,3 +495,4 @@ noncomputable abbrev tensorSquare :
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

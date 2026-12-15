@@ -54,17 +54,19 @@ dualizing by
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.IsProper f]
 
 /-- **The second formula of [Stacks, Tag 0BS5]: `χ(X, 𝒪_X) = -χ(X, ω_X)`** for a proper scheme
 `X` over a field `k` which is Cohen--Macaulay and equidimensional of dimension one, with
@@ -80,10 +82,10 @@ Cohen-Macaulay and equidimensional of dimension one, omega_X = H^(-1)(f^x(O_Spec
 public theorem eulerCharacteristic_unit_eq_neg_eulerCharacteristic_dualizingSheafOverField
     (hcm : IsCohenMacaulay X) (hequi : TopologicalSpace.Equidimensional X)
     (hdim : topologicalKrullDim X = 1) :
-    letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : (Stacks.Ample.unitModule X).IsCoherent :=
+    letI : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+    letI : (Root.SheafOfModules.IsCoherent (Stacks.Ample.unitModule X)) :=
       Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
-    letI : (Stacks.Duality.dualizingSheafOverField f).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField f)) :=
       Stacks.Duality.isCoherent_homology_of_isDualizingComplex
         (Stacks.Duality.isDualizingComplex_dualizingComplexOverField_of_topologicalKrullDim_le_one
           f hdim.le) (-1)
@@ -95,3 +97,4 @@ public theorem eulerCharacteristic_unit_eq_neg_eulerCharacteristic_dualizingShea
 end AlgebraicGeometry
 
 end
+end Stacks

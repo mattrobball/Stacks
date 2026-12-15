@@ -59,13 +59,14 @@ by Nakayama.
 * [Stacks Project, Tag 09Q2](https://stacks.math.columbia.edu/tag/09Q2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace LocalCompleteIntersection
 
-open scoped TensorProduct
-open IsLocalRing
-open CategoryTheory RingTheory.Sequence
+open scoped _root_.TensorProduct
+open _root_.IsLocalRing
+open _root_.CategoryTheory _root_.RingTheory.Sequence
 open Stacks.Flatness.RegularSequenceQuotient
 
 universe u v
@@ -148,7 +149,7 @@ private theorem completeIntersection_adicCompletion_iff_regularSequence_ker
     [CommRing C] [IsLocalRing C] [IsNoetherianRing C]
     (q : R →+* C) [IsLocalHom q] (hq : Function.Surjective q) :
     IsCompleteIntersectionCompleteLocalRing (AdicCompletion (maximalIdeal C) C) ↔
-      ∃ rs : List R, IsRegular R rs ∧ Ideal.ofList rs = RingHom.ker q := by
+      ∃ rs : List R, RingTheory.Sequence.IsRegular R rs ∧ Ideal.ofList rs = RingHom.ker q := by
   let p := maximalIdeal R
   have : p.IsPrime := (maximalIdeal.isMaximal R).isPrime
   have : IsLocalization.AtPrime R p :=
@@ -159,7 +160,7 @@ private theorem completeIntersection_adicCompletion_iff_regularSequence_ker
     ((IsLocalRing.isRegularRing_tfae (R := R)).out 1 3).mp (inferInstance : IsRegularLocalRing R)
   have h12 :
       IsCompleteIntersectionCompleteLocalRing (AdicCompletion (maximalIdeal C) C) ↔
-        ∃ rs : List R, IsRegular R rs ∧
+        ∃ rs : List R, RingTheory.Sequence.IsRegular R rs ∧
           Ideal.ofList rs = (RingHom.ker q).map (algebraMap R R) :=
     (quotient_regular_ring_tfae (R := R) p (RingHom.ker q) (ker_le_maximalIdeal q)
       (Rp := R) (A := C) q hq hker).out 1 2
@@ -173,7 +174,7 @@ private theorem completeIntersection_iff_regularSequence_ker
     (hC : IsNoetherianCompleteLocalRing C)
     (q : R →+* C) [IsLocalHom q] (hq : Function.Surjective q) :
     IsCompleteIntersectionCompleteLocalRing C ↔
-      ∃ rs : List R, IsRegular R rs ∧ Ideal.ofList rs = RingHom.ker q :=
+      ∃ rs : List R, RingTheory.Sequence.IsRegular R rs ∧ Ideal.ofList rs = RingHom.ker q :=
   (isCompleteIntersectionCompleteLocalRing_iff_adicCompletion hC).trans
     (completeIntersection_adicCompletion_iff_regularSequence_ker q hq)
 
@@ -283,7 +284,7 @@ private theorem regIdeal_fiber_of_regIdeal
     isH1Regular_fiber_of_isH1Regular f (by rwa [hfspan]) hh1
   have hfmem : ∀ i, qF (f i) ∈ maximalIdeal F := fun i =>
     map_mk_le_maximalIdeal_quotient M _ le_rfl (Ideal.mem_map_of_mem qF (hmem i))
-  have hregF : IsRegular F (List.ofFn (fun i => qF (f i))) :=
+  have hregF : RingTheory.Sequence.IsRegular F (List.ofFn (fun i => qF (f i))) :=
     ((Koszul.regular_koszulRegular_h1Regular_quasiRegular_tfae
       (M := F) (fun i => qF (f i)) hfmem).2.out 3 1).mp h1fiber
   have hspanF : Ideal.ofList (rs.map qF) = Q.map qF := by
@@ -321,7 +322,7 @@ private theorem regIdeal_of_fiber_regIdeal
         simp only [List.map_ofFn, Function.comp_def]
       _ = List.ofFn fF := congrArg List.ofFn (funext hqf)
       _ = rsF := List.ofFn_get rsF
-  have hrsF' : IsRegular F ((List.ofFn f).map qF) := by rwa [hmaprs]
+  have hrsF' : RingTheory.Sequence.IsRegular F ((List.ofFn f).map qF) := by rwa [hmaprs]
   obtain ⟨hrsT, -⟩ :=
     Module.Flat.isRegular_and_flat_quotient_ofList_take_of_isRegular_maximalIdeal
       (R := A) (S := T) (fs := List.ofFn f) (by simpa [M, qF] using hrsF')
@@ -590,3 +591,4 @@ theorem isCompleteIntersectionCompleteLocalRing_adicCompletion_iff_of_flat
 end LocalCompleteIntersection
 
 end
+end Stacks

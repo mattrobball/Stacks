@@ -38,9 +38,11 @@ from any fpqc covering family.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -53,7 +55,7 @@ add_to_stacks 02KW AlgebraicGeometry.universallyInjective_isZariskiLocalAtTarget
 /-- **Stacks Project, Tag 02YK.** Monomorphisms of schemes are fpqc local on the target. -/
 @[stacks 02YK, ega "IV 2.7.1" "more general", sga "4 IV 8.5.5"]
 instance isLocalAtTarget_monomorphisms_fpqc :
-    (MorphismProperty.monomorphisms Scheme.{u}).IsLocalAtTarget Scheme.fpqcPrecoverage := by
+    (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u}).IsLocalAtTarget AlgebraicGeometry.Scheme.fpqcPrecoverage := by
   refine .mk_of_isStableUnderBaseChange fun f 𝒰 h => ⟨fun a b hab => ?_⟩
   apply eq_of_zeroHypercover_target
     (s := a ≫ f) (t := f) (𝒰 := 𝒰) (hf := rfl) (hg := hab.symm)
@@ -63,3 +65,4 @@ instance isLocalAtTarget_monomorphisms_fpqc :
   simp only [Limits.pullback.map, Limits.pullback.lift_snd]
 
 end AlgebraicGeometry
+end Stacks

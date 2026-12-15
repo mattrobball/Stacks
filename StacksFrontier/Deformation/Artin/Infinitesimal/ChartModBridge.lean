@@ -39,9 +39,10 @@ the engine identifies with `Mod w` in the presence of a formally étale chart of
 (`AlgebraicGeometry.Stack.GroupoidLift.rel_iff_mem_S`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor
 open AlgebraicGeometry.Stack.GroupoidLift AlgebraicGeometry.Space.ChartDescent
 open AlgebraicGeometry.Stack.GroupoidLift.StackChart
 
@@ -49,10 +50,10 @@ namespace Deformation.Artin.ChartLift
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-  {U₀ : BigFppfOver B S hS} (a : Stack.schemeFibredCategory B S hS U₀ ⟶ 𝒳)
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : AlgebraicGeometry.BigFppfOver B S hS}
+  [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS)}
+  {U₀ : AlgebraicGeometry.BigFppfOver B S hS} (a : AlgebraicGeometry.Stack.schemeFibredCategory B S hS U₀ ⟶ 𝒳)
   {P : SmallAlg (ringOf B S hS T') B.cutoff} (ι : specOver P ⟶ U₀)
   {C' C : SmallAlg (ringOf B S hS T') B.cutoff} (e : SqZero C' C)
   (w : P.obj →ₐ[ringOf B S hS T'] C.obj)
@@ -63,14 +64,14 @@ abbrev Lifts : Type _ :=
 
 /-- The isomorphism classes of lifts of `ξ w` along `Spec C ⟶ Spec C'`. -/
 abbrev liftClasses : Type _ :=
-  Quotient (isIsomorphicSetoid (Lifts a ι e w))
+  _root_.Quotient (isIsomorphicSetoid (Lifts a ι e w))
 
 variable {a ι e w}
 
 /-- The arrow `ξ w ⟶ ξ ℓ` of a lift `ℓ` of `w`. -/
 def liftArrow (ℓ : P.obj →ₐ[ringOf B S hS T'] C'.obj) (hℓ : e.q.hom.hom.comp ℓ = w) :
     ξ a ι w ⟶ ξ a ι ℓ :=
-  eqToHom (congrArg (ξ a ι) hℓ.symm) ≫ trans a ι e.q ℓ
+  eqToHom (congrArg (ξ a ι) hℓ.symm) ≫ StackChart.trans a ι e.q ℓ
 
 /-- The arrow `ξ w ⟶ ξ ℓ` of a lift `ℓ` of `w` lies over `Spec C ⟶ Spec C'`. -/
 theorem liftArrow_isHomLift (ℓ : P.obj →ₐ[ringOf B S hS T'] C'.obj)
@@ -110,15 +111,15 @@ private theorem liftArrow_comp_eq_iff {ℓ₁ ℓ₂ : P.obj →ₐ[ringOf B S h
     (χ : ξ a ι ℓ₁ ⟶ ξ a ι ℓ₂) :
     liftArrow (a := a) (ι := ι) ℓ₁ h₁ ≫ χ = liftArrow ℓ₂ h₂ ↔
       (eqToHom (congrArg (ξ a ι) (h₁.trans h₂.symm)) :
-        ξ a ι (e.q.hom.hom.comp ℓ₁) ⟶ ξ a ι (e.q.hom.hom.comp ℓ₂)) ≫ trans a ι e.q ℓ₂ =
-        trans a ι e.q ℓ₁ ≫ χ := by
+        ξ a ι (e.q.hom.hom.comp ℓ₁) ⟶ ξ a ι (e.q.hom.hom.comp ℓ₂)) ≫ StackChart.trans a ι e.q ℓ₂ =
+        StackChart.trans a ι e.q ℓ₁ ≫ χ := by
   rw [liftArrow, liftArrow, Category.assoc, eqToHom_comp_iff, eqToHom_trans_assoc, eq_comm]
 
 /-- A morphism of lifts of `ξ w` between two chart lifts is an arrow of the groupoid reducing to
 the identity. -/
 theorem rel_of_hom {ℓ₁ ℓ₂ : P.obj →ₐ[ringOf B S hS T'] C'.obj} (h₁ : e.q.hom.hom.comp ℓ₁ = w)
     (h₂ : e.q.hom.hom.comp ℓ₂ = w) (φ : lift (a := a) (ι := ι) ℓ₁ h₁ ⟶ lift ℓ₂ h₂) :
-    Rel (stackGroupoid a ι) e w ℓ₁ ℓ₂ := by
+    AlgebraicGeometry.Stack.GroupoidLift.Rel (stackGroupoid a ι) e w ℓ₁ ℓ₂ := by
   have hw : liftArrow (a := a) (ι := ι) ℓ₁ h₁ ≫ φ.val.right = liftArrow ℓ₂ h₂ := Under.w φ.val
   let g : Arr a ι C' := ⟨ℓ₁, ℓ₂, φ.val.right, isHomLift_id_right φ⟩
   refine ⟨g, ?_, rfl, rfl⟩
@@ -135,7 +136,7 @@ theorem rel_of_hom {ℓ₁ ℓ₂ : P.obj →ₐ[ringOf B S hS T'] C'.obj} (h₁
 its source and target. -/
 theorem nonempty_hom_of_rel {ℓ₁ ℓ₂ : P.obj →ₐ[ringOf B S hS T'] C'.obj}
     (h₁ : e.q.hom.hom.comp ℓ₁ = w) (h₂ : e.q.hom.hom.comp ℓ₂ = w)
-    (h : Rel (stackGroupoid a ι) e w ℓ₁ ℓ₂) :
+    (h : AlgebraicGeometry.Stack.GroupoidLift.Rel (stackGroupoid a ι) e w ℓ₁ ℓ₂) :
     Nonempty (lift (a := a) (ι := ι) ℓ₁ h₁ ⟶ lift ℓ₂ h₂) := by
   obtain ⟨g, hmap, hs, ht⟩ := h
   obtain ⟨s, t, χ, hχ⟩ := g
@@ -146,14 +147,14 @@ theorem nonempty_hom_of_rel {ℓ₁ ℓ₂ : P.obj →ₐ[ringOf B S hS T'] C'.o
   have hh := congr_arg_heq (fun g : Arr a ι C => g.hom) hmap
   have hμ := (conj_eqToHom_iff_heq _ _ (congrArg (ξ a ι) h₁) (congrArg (ξ a ι) h₂)).mpr hh
   have hfac := Arr.map_hom_fac (a := a) (ι := ι) e.q ⟨s, t, χ, hχ⟩
-  change (Arr.map a ι e.q ⟨s, t, χ, hχ⟩).hom ≫ trans a ι e.q t = trans a ι e.q s ≫ χ at hfac
+  change (Arr.map a ι e.q ⟨s, t, χ, hχ⟩).hom ≫ StackChart.trans a ι e.q t = StackChart.trans a ι e.q s ≫ χ at hfac
   rw [hμ] at hfac
   have he : (eqToHom (congrArg (ξ a ι) (h₁.trans h₂.symm)) :
       ξ a ι (e.q.hom.hom.comp s) ⟶ ξ a ι (e.q.hom.hom.comp t)) =
       eqToHom (congrArg (ξ a ι) h₁) ≫ 𝟙 (ξ a ι w) ≫ eqToHom (congrArg (ξ a ι) h₂).symm := by
     simp only [Category.id_comp, eqToHom_trans]
   exact ⟨underFiberHomMk 𝒳.val.p (ξ_obj a ι w) (specOverMap e.q) χ hχ
-    ((liftArrow_comp_eq_iff h₁ h₂ χ).mpr ((congrArg (· ≫ trans a ι e.q t) he).trans hfac))⟩
+    ((liftArrow_comp_eq_iff h₁ h₂ χ).mpr ((congrArg (· ≫ StackChart.trans a ι e.q t) he).trans hfac))⟩
 
 /-- A morphism of lifts of a category fibred in groupoids is an isomorphism. -/
 theorem nonempty_iso_of_hom {s t : Lifts a ι e w} (φ : s ⟶ t) : Nonempty (s ≅ t) := by
@@ -175,7 +176,7 @@ theorem mk_lift_eq_mk_lift_iff {ℓ₁ ℓ₂ : P.obj →ₐ[ringOf B S hS T'] C
     (h₁ : e.q.hom.hom.comp ℓ₁ = w) (h₂ : e.q.hom.hom.comp ℓ₂ = w) :
     (Quotient.mk _ (lift (a := a) (ι := ι) ℓ₁ h₁) : liftClasses a ι e w) =
         Quotient.mk _ (lift ℓ₂ h₂) ↔
-      Rel (stackGroupoid a ι) e w ℓ₁ ℓ₂ := by
+      AlgebraicGeometry.Stack.GroupoidLift.Rel (stackGroupoid a ι) e w ℓ₁ ℓ₂ := by
   constructor
   · intro h
     obtain ⟨φ⟩ := Quotient.exact h
@@ -188,7 +189,7 @@ theorem mk_lift_eq_mk_lift_iff {ℓ₁ ℓ₂ : P.obj →ₐ[ringOf B S hS T'] C
 and `ι` lifts points of `U₀` across square-zero thickenings (the hypotheses of
 `AlgebraicGeometry.Stack.GroupoidLift.stackGroupoid_srcFormallySmooth`). -/
 theorem exists_mk_lift_eq
-    (ha : Stack.IsFormallySmoothOnObjects B S hS (Stack.schemeFibredCategory B S hS U₀) 𝒳 a)
+    (ha : AlgebraicGeometry.Stack.IsFormallySmoothOnObjects B S hS (AlgebraicGeometry.Stack.schemeFibredCategory B S hS U₀) 𝒳 a)
     (hι : ∀ {C' C : SmallAlg (ringOf B S hS T') B.cutoff} (e : SqZero C' C)
       (m' : specOver C' ⟶ U₀) (u : P.obj →ₐ[ringOf B S hS T'] C.obj),
       specOverMap e.q ≫ m' = specOverMap (SmallAlg.homMk u) ≫ ι →
@@ -200,7 +201,7 @@ theorem exists_mk_lift_eq
   induction c using Quotient.ind with
   | _ t =>
   have hthk : Stacks.Thickenings.IsFirstOrderThickening
-      ((BigFppfOver.toScheme B S hS).map (specOverMap e.q)) :=
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (specOverMap e.q)) :=
     Stacks.Smooth.isFirstOrderThickening_specMap _ e.surj e.sq
   have hty : 𝒳.val.p.obj t.val.right = specOver C' :=
     underFiber_right_obj 𝒳.val.p (ξ_obj a ι w) (specOverMap e.q) t
@@ -211,7 +212,7 @@ theorem exists_mk_lift_eq
   obtain ⟨L, ⟨⟨⟩⟩, m⟩ := x'
   change L = specOver C' at hx'
   subst hx'
-  have fβ := IsHomLift.fac' (Stack.schemeFibredCategory B S hS U₀).val.p (specOverMap e.q) β
+  have fβ := IsHomLift.fac' (AlgebraicGeometry.Stack.schemeFibredCategory B S hS U₀).val.p (specOverMap e.q) β
   change β.left = 𝟙 _ ≫ specOverMap e.q ≫ 𝟙 _ at fβ
   rw [Category.id_comp, Category.comp_id] at fβ
   have hm : specOverMap e.q ≫ m = specOverMap (SmallAlg.homMk w) ≫ ι := by
@@ -235,11 +236,11 @@ section ModEquiv
 variable (ℓ₀ : P.obj →ₐ[ringOf B S hS T'] C'.obj) (h₀ : e.q.hom.hom.comp ℓ₀ = w)
   (hrel : ∀ {ℓ₁ ℓ₂ : P.obj →ₐ[ringOf B S hS T'] C'.obj}, e.q.hom.hom.comp ℓ₁ = w →
     e.q.hom.hom.comp ℓ₂ = w →
-      (Rel (stackGroupoid a ι) e w ℓ₁ ℓ₂ ↔
+      (AlgebraicGeometry.Stack.GroupoidLift.Rel (stackGroupoid a ι) e w ℓ₁ ℓ₂ ↔
         ℓ₂.toLinearMap - ℓ₁.toLinearMap ∈
           AlgebraicGeometry.Stack.GroupoidLift.S (stackGroupoid a ι) e w))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')] in
 /-- The difference of the lifts `ℓ₀ + D₁` and `ℓ₀ + D₂` of `w` is `D₁ - D₂`. -/
 theorem toLinearMap_addLift_sub_addLift {D₁ D₂ : P.obj →ₗ[ringOf B S hS T'] C'.obj}
     (hD₁ : D₁ ∈ Der e w) (hD₂ : D₂ ∈ Der e w) :
@@ -249,7 +250,7 @@ theorem toLinearMap_addLift_sub_addLift {D₁ D₂ : P.obj →ₗ[ringOf B S hS 
 
 include hrel in
 /-- The lift class of `ℓ₀ + D`, as a function of the class of `D` in `Mod w`. -/
-def modToLiftClasses : Mod (stackGroupoid a ι) e w → liftClasses a ι e w :=
+def modToLiftClasses : AlgebraicGeometry.Stack.GroupoidLift.Mod (stackGroupoid a ι) e w → liftClasses a ι e w :=
   Quotient.lift (fun D : Der e w => Quotient.mk _
       (lift (a := a) (ι := ι) (addLift D.val D.property ℓ₀ h₀)
           (addLift_reduce D.val D.property ℓ₀ h₀)))
@@ -277,7 +278,7 @@ presence of a formally étale chart of the arrows near the identity,
 `AlgebraicGeometry.Stack.GroupoidLift.rel_iff_mem_S`), `D ↦ [ξ (ℓ₀ + D)]` is a bijection
 `Mod w ≃ liftClasses`. -/
 theorem bijective_modToLiftClasses
-    (ha : Stack.IsFormallySmoothOnObjects B S hS (Stack.schemeFibredCategory B S hS U₀) 𝒳 a)
+    (ha : AlgebraicGeometry.Stack.IsFormallySmoothOnObjects B S hS (AlgebraicGeometry.Stack.schemeFibredCategory B S hS U₀) 𝒳 a)
     (hι : ∀ {C' C : SmallAlg (ringOf B S hS T') B.cutoff} (e : SqZero C' C)
       (m' : specOver C' ⟶ U₀) (u : P.obj →ₐ[ringOf B S hS T'] C.obj),
       specOverMap e.q ≫ m' = specOverMap (SmallAlg.homMk u) ≫ ι →
@@ -307,3 +308,4 @@ end ModEquiv
 end Deformation.Artin.ChartLift
 
 end
+end Stacks

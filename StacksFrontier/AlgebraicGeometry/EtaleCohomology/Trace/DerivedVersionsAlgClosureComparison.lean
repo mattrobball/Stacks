@@ -82,7 +82,7 @@ end FieldExtension
 section CompactSupport
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f)) (k' : Type u) [Field k']
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (k' : Type u) [Field k']
   [Algebra k k'] (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra k' kbar]
   [IsScalarTower k k' kbar]
 
@@ -130,7 +130,7 @@ namespace AlgebraicGeometry
 
 /-- The underlying module of a discrete Galois module is a left exact functor (pinned at the module
 universe). -/
-local instance (priority := 3000) preservesFiniteLimits_galoisModulesUnderlying' (Λ : Type)
+local instance (priority := 3000) _root_.Stacks.AlgebraicGeometry.preservesFiniteLimits_galoisModulesUnderlying' (Λ : Type)
     [Ring Λ] {k : Type u} [Field k] (K : Type u) [Field K] [Algebra k K] :
     PreservesFiniteLimits
         (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ (K ≃ₐ[k] K)) :=
@@ -139,7 +139,7 @@ local instance (priority := 3000) preservesFiniteLimits_galoisModulesUnderlying'
 
 /-- The underlying module of a discrete Galois module is a right exact functor (pinned at the
 module universe). -/
-local instance (priority := 3000) preservesFiniteColimits_galoisModulesUnderlying' (Λ : Type)
+local instance (priority := 3000) _root_.Stacks.AlgebraicGeometry.preservesFiniteColimits_galoisModulesUnderlying' (Λ : Type)
     [Ring Λ] {k : Type u} [Field k] (K : Type u) [Field K] [Algebra k K] :
     PreservesFiniteColimits
         (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ (K ≃ₐ[k] K)) :=
@@ -148,125 +148,125 @@ local instance (priority := 3000) preservesFiniteColimits_galoisModulesUnderlyin
 
 section PointChange
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (g : Y ⟶ X) [ConnectedSpace X.obj]
-  [ConnectedSpace Y.obj] (Λ : Type) [Ring Λ] [Finite Λ] (y₀ : GeometricPoint Y.obj)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (g : Y ⟶ X) [ConnectedSpace X.obj]
+  [ConnectedSpace Y.obj] (Λ : Type) [Ring Λ] [Finite Λ] (y₀ : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
 
 /-- **Tag 0DV6 with the base point of `X` moved along an equality**: the sheaf on `Y` attached to
 the restriction of `ρ` along `π₁(Y, y₀) ⟶ π₁(X, g(y₀)) = π₁(X, x)` is `g⁻¹ ℱ_ρ`. -/
-def representationSheafPullbackIsoOfEq {x : GeometricPoint X.obj} (h : y₀.map g.hom = x) :
+def _root_.Stacks.AlgebraicGeometry.representationSheafPullbackIsoOfEq {x : Stacks.AlgebraicGeometry.GeometricPoint X.obj} (h : y₀.map g.hom = x) :
     finiteTypeContinuousModuleRes.{0, u + 1, u + 1} Λ
         ((ContinuousMonoidHom.ofClass
-          (etaleFundamentalGroupContinuousMulEquivOfEq h)).comp
-          (etaleFundamentalGroupMap g.hom y₀)) ⋙
-        representationSheaf.{u, 0} B Y y₀ Λ ≅
-      representationSheaf.{u, 0} B X x Λ ⋙ etaleModuleInverseImage.{u, 0} Λ g.hom := by
+          (Stacks.AlgebraicGeometry.etaleFundamentalGroupContinuousMulEquivOfEq h)).comp
+          (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap g.hom y₀)) ⋙
+        Stacks.AlgebraicGeometry.representationSheaf.{u, 0} B Y y₀ Λ ≅
+      Stacks.AlgebraicGeometry.representationSheaf.{u, 0} B X x Λ ⋙ etaleModuleInverseImage.{u, 0} Λ g.hom := by
   subst h
-  exact (representationSheafPullbackIso B g Λ y₀).symm
+  exact (Stacks.AlgebraicGeometry.representationSheafPullbackIso B g Λ y₀).symm
 
 end PointChange
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
-  [IsAlgClosure k K] (y : GeometricPoint (fieldBaseChange (Over.mk f) K)) (Λ : Type) [Ring Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
+  [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
+  [IsAlgClosure k K] (y : Stacks.AlgebraicGeometry.GeometricPoint (fieldBaseChange (Over.mk f) K)) (Λ : Type) [Ring Λ]
   [Finite Λ]
 
 /-- **The sheaf on `X' = X ×_k k'` attached to the restriction of `ρ` is `g⁻¹ ℱ_ρ`** (Tag 0DV6),
 naturally in `ρ`, for `g : X' ⟶ X` the projection. -/
-def perfectClosureModelRepresentationSheafIso :
-    letI := connectedSpace_of_isCurve B X f
-    letI := connectedSpace_fieldBaseChange f K
-    letI := connectedSpace_of_isCurve B (perfectClosureModel B X f K)
-      (perfectClosureModelHom B X f K)
-    letI := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
-    perfectClosureModelRes B X f K y Λ ⋙
-        representationSheaf.{u, 0} B (perfectClosureModel B X f K)
-          ((perfectClosureModelPoint B X f K y).map (fieldBaseChangeObjProj B
-            (perfectClosureModel B X f K) (perfectClosureModelHom B X f K) K
-            (contains_fieldBaseChange_of_isCurve B _ _ K)).hom) Λ ≅
-      representationSheaf.{u, 0} B X
-          (y.map (fieldBaseChangeObjProj B X f K
-            (contains_fieldBaseChange_of_isCurve B X f K)).hom) Λ ⋙
-        etaleModuleInverseImage.{u, 0} Λ (perfectClosureModelProj B X f K).hom :=
-  letI := connectedSpace_of_isCurve B X f
-  letI := connectedSpace_fieldBaseChange f K
-  letI := connectedSpace_of_isCurve B (perfectClosureModel B X f K)
-    (perfectClosureModelHom B X f K)
-  letI := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
-  representationSheafPullbackIsoOfEq B (perfectClosureModelProj B X f K) Λ _
-    (perfectClosureModelPoint_map_map B X f K y)
+def _root_.Stacks.AlgebraicGeometry.perfectClosureModelRepresentationSheafIso :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f K
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B (Stacks.AlgebraicGeometry.perfectClosureModel B X f K)
+      (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K)
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K) K
+    Stacks.AlgebraicGeometry.perfectClosureModelRes B X f K y Λ ⋙
+        Stacks.AlgebraicGeometry.representationSheaf.{u, 0} B (Stacks.AlgebraicGeometry.perfectClosureModel B X f K)
+          ((Stacks.AlgebraicGeometry.perfectClosureModelPoint B X f K y).map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B
+            (Stacks.AlgebraicGeometry.perfectClosureModel B X f K) (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K) K
+            (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B _ _ K)).hom) Λ ≅
+      Stacks.AlgebraicGeometry.representationSheaf.{u, 0} B X
+          (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f K
+            (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f K)).hom) Λ ⋙
+        etaleModuleInverseImage.{u, 0} Λ (Stacks.AlgebraicGeometry.perfectClosureModelProj B X f K).hom :=
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f K
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B (Stacks.AlgebraicGeometry.perfectClosureModel B X f K)
+    (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K)
+  letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K) K
+  Stacks.AlgebraicGeometry.representationSheafPullbackIsoOfEq B (Stacks.AlgebraicGeometry.perfectClosureModelProj B X f K) Λ _
+    (Stacks.AlgebraicGeometry.perfectClosureModelPoint_map_map B X f K y)
 
 /-- The degree-zero complex of the sheaf attached on `X'` to the restriction of `ρ` is the inverse
 image of the degree-zero complex of `ℱ_ρ`. -/
-def perfectClosureModelSingleIso
-    (M : letI := connectedSpace_of_isCurve B X f
-      letI := connectedSpace_fieldBaseChange f K
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f K
-          (contains_fieldBaseChange_of_isCurve B X f K)).hom))) :
-    letI := connectedSpace_of_isCurve B X f
-    letI := connectedSpace_fieldBaseChange f K
-    letI := connectedSpace_of_isCurve B (perfectClosureModel B X f K)
-      (perfectClosureModelHom B X f K)
-    letI := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
+def _root_.Stacks.AlgebraicGeometry.perfectClosureModelSingleIso
+    (M : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f K
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f K
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f K)).hom))) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f K
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B (Stacks.AlgebraicGeometry.perfectClosureModel B X f K)
+      (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K)
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K) K
     (Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-        ((representationSheaf.{u, 0} B (perfectClosureModel B X f K)
-          ((perfectClosureModelPoint B X f K y).map (fieldBaseChangeObjProj B
-            (perfectClosureModel B X f K) (perfectClosureModelHom B X f K) K
-            (contains_fieldBaseChange_of_isCurve B _ _ K)).hom) Λ).obj
-          ((perfectClosureModelRes B X f K y Λ).obj M)) ≅
+        ((Stacks.AlgebraicGeometry.representationSheaf.{u, 0} B (Stacks.AlgebraicGeometry.perfectClosureModel B X f K)
+          ((Stacks.AlgebraicGeometry.perfectClosureModelPoint B X f K y).map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B
+            (Stacks.AlgebraicGeometry.perfectClosureModel B X f K) (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K) K
+            (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B _ _ K)).hom) Λ).obj
+          ((Stacks.AlgebraicGeometry.perfectClosureModelRes B X f K y Λ).obj M)) ≅
       (etaleModuleInverseImage.{u, 0} Λ
           (pullback.fst f (specAlgebraMap k (perfectClosure k K)))).mapCochainComplexPlus.obj
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-          ((representationSheaf.{u, 0} B X
-            (y.map (fieldBaseChangeObjProj B X f K
-              (contains_fieldBaseChange_of_isCurve B X f K)).hom) Λ).obj M)) :=
-  letI := connectedSpace_of_isCurve B X f
-  letI := connectedSpace_fieldBaseChange f K
-  letI := connectedSpace_of_isCurve B (perfectClosureModel B X f K)
-    (perfectClosureModelHom B X f K)
-  letI := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
+          ((Stacks.AlgebraicGeometry.representationSheaf.{u, 0} B X
+            (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f K
+              (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f K)).hom) Λ).obj M)) :=
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f K
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B (Stacks.AlgebraicGeometry.perfectClosureModel B X f K)
+    (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K)
+  letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K) K
   (Stacks.DerivedIndexing.singlePlusFunctor _ 0).mapIso
-      ((perfectClosureModelRepresentationSheafIso B X f K y Λ).app M) ≪≫
+      ((Stacks.AlgebraicGeometry.perfectClosureModelRepresentationSheafIso B X f K y Λ).app M) ≪≫
     (mapCochainComplexPlusSinglePlusIso
-      (etaleModuleInverseImage.{u, 0} Λ (perfectClosureModelProj B X f K).hom) _).symm
+      (etaleModuleInverseImage.{u, 0} Λ (Stacks.AlgebraicGeometry.perfectClosureModelProj B X f K).hom) _).symm
 
 /-- **The left side of `AlgebraicGeometry.compactSupportDerivedHomologyIsoOfAlgClosure`, forgetting
 the Galois action, is `RΓ_c(X_{k̄}, ℱ_ρ)` for the original curve `X` over `k`**: the
 Galois-equivariant `RΓ^{Gal}_c(X'_{k̄}, ℱ_{ρ|π₁(X')})` computed on `X' = X ×_k k'`, with its action
 forgotten, is `RΓ_c(X_{k̄}, ℱ_ρ) = RΓ(X̄_{k̄}, (j_! ℱ_ρ)|_{X̄_{k̄}})` of Remark 03UI (2), for the
 compactification `j : X ⟶ X̄` of `X` over `k`. -/
-def perfectClosureCompactSupportForgetIso (j : CompactificationOf (Over.mk f))
-    (M : letI := connectedSpace_of_isCurve B X f
-      letI := connectedSpace_fieldBaseChange f K
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f K
-          (contains_fieldBaseChange_of_isCurve B X f K)).hom))) :
-    letI := connectedSpace_of_isCurve B X f
-    letI := connectedSpace_fieldBaseChange f K
-    letI := connectedSpace_of_isCurve B (perfectClosureModel B X f K)
-      (perfectClosureModelHom B X f K)
-    letI := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
-    (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
-        (K ≃ₐ[perfectClosure k K] K)).mapDerivedCategoryPlus.obj
-        (galoisDerivedCompactSupport Λ (perfectClosureModelHom B X f K)
+def _root_.Stacks.AlgebraicGeometry.perfectClosureCompactSupportForgetIso (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (M : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f K
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f K
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f K)).hom))) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f K
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B (Stacks.AlgebraicGeometry.perfectClosureModel B X f K)
+      (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K)
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K) K
+    (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlus (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
+        (K ≃ₐ[perfectClosure k K] K))).obj
+        (galoisDerivedCompactSupport Λ (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K)
           (compactificationFieldBaseChange f j (perfectClosure k K)) K
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-            ((representationSheaf.{u, 0} B (perfectClosureModel B X f K)
-              ((perfectClosureModelPoint B X f K y).map (fieldBaseChangeObjProj B
-                (perfectClosureModel B X f K) (perfectClosureModelHom B X f K) K
-                (contains_fieldBaseChange_of_isCurve B _ _ K)).hom) Λ).obj
-              ((perfectClosureModelRes B X f K y Λ).obj M)))) ≅
+            ((Stacks.AlgebraicGeometry.representationSheaf.{u, 0} B (Stacks.AlgebraicGeometry.perfectClosureModel B X f K)
+              ((Stacks.AlgebraicGeometry.perfectClosureModelPoint B X f K y).map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B
+                (Stacks.AlgebraicGeometry.perfectClosureModel B X f K) (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K) K
+                (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B _ _ K)).hom) Λ).obj
+              ((Stacks.AlgebraicGeometry.perfectClosureModelRes B X f K y Λ).obj M)))) ≅
       galoisCompactSupportCohomology.{u, 0} Λ f j K
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-          ((representationSheaf.{u, 0} B X
-            (y.map (fieldBaseChangeObjProj B X f K
-              (contains_fieldBaseChange_of_isCurve B X f K)).hom) Λ).obj M)) :=
-  letI := connectedSpace_of_isCurve B X f
-  letI := connectedSpace_fieldBaseChange f K
-  letI := connectedSpace_of_isCurve B (perfectClosureModel B X f K)
-    (perfectClosureModelHom B X f K)
-  letI := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
-  galoisCompactSupportForgetIso Λ (perfectClosureModelHom B X f K)
+          ((Stacks.AlgebraicGeometry.representationSheaf.{u, 0} B X
+            (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f K
+              (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f K)).hom) Λ).obj M)) :=
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f K
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B (Stacks.AlgebraicGeometry.perfectClosureModel B X f K)
+    (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K)
+  letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K) K
+  galoisCompactSupportForgetIso Λ (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K)
       (compactificationFieldBaseChange f j (perfectClosure k K)) K _ ≪≫
     (etaleModuleDerivedGlobalSections.{u, 0} Λ
         (fieldBaseChange (Over.mk (compactificationFieldBaseChange f j
@@ -278,56 +278,56 @@ def perfectClosureCompactSupportForgetIso (j : CompactificationOf (Over.mk f))
           ((etaleModuleExtensionByZero.{u, 0} Λ
               (compactificationFieldBaseChange f j
                 (perfectClosure k K)).immersion).mapCochainComplexPlus.mapIso
-            (perfectClosureModelSingleIso B X f K y Λ M)))) ≪≫
+            (Stacks.AlgebraicGeometry.perfectClosureModelSingleIso B X f K y Λ M)))) ≪≫
     galoisCompactSupportCohomologyFieldExtensionIso Λ f j (perfectClosure k K) K _
 
 /-- **The étale side of `AlgebraicGeometry.geometricGaloisDerivedInvariantsIsoOfAlgClosure`,
 forgetting the Galois action, is `RΓ(X_{k̄}, ℱ_ρ|_{X_{k̄}})` for the original curve `X` over
 `k`.** -/
-def perfectClosureGaloisDerivedSectionsForgetIso
-    (M : letI := connectedSpace_of_isCurve B X f
-      letI := connectedSpace_fieldBaseChange f K
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f K
-          (contains_fieldBaseChange_of_isCurve B X f K)).hom))) :
-    letI := connectedSpace_of_isCurve B X f
-    letI := connectedSpace_fieldBaseChange f K
-    letI := connectedSpace_of_isCurve B (perfectClosureModel B X f K)
-      (perfectClosureModelHom B X f K)
-    letI := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
-    (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
-        (K ≃ₐ[perfectClosure k K] K)).mapDerivedCategoryPlus.obj
-        ((galoisDerivedGlobalSections Λ (Over.mk (perfectClosureModelHom B X f K)) K).obj
+def _root_.Stacks.AlgebraicGeometry.perfectClosureGaloisDerivedSectionsForgetIso
+    (M : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f K
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f K
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f K)).hom))) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f K
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B (Stacks.AlgebraicGeometry.perfectClosureModel B X f K)
+      (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K)
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K) K
+    (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlus (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
+        (K ≃ₐ[perfectClosure k K] K))).obj
+        ((galoisDerivedGlobalSections Λ (Over.mk (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K)) K).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj
-            ((representationSheaf.{u, 0} B (perfectClosureModel B X f K)
-              ((perfectClosureModelPoint B X f K y).map (fieldBaseChangeObjProj B
-                (perfectClosureModel B X f K) (perfectClosureModelHom B X f K) K
-                (contains_fieldBaseChange_of_isCurve B _ _ K)).hom) Λ).obj
-              ((perfectClosureModelRes B X f K y Λ).obj M)))) ≅
+            ((Stacks.AlgebraicGeometry.representationSheaf.{u, 0} B (Stacks.AlgebraicGeometry.perfectClosureModel B X f K)
+              ((Stacks.AlgebraicGeometry.perfectClosureModelPoint B X f K y).map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B
+                (Stacks.AlgebraicGeometry.perfectClosureModel B X f K) (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K) K
+                (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B _ _ K)).hom) Λ).obj
+              ((Stacks.AlgebraicGeometry.perfectClosureModelRes B X f K y Λ).obj M)))) ≅
       (etaleModuleDerivedGlobalSections.{u, 0} Λ (fieldBaseChange (Over.mk f) K)).obj
         (fieldBaseChangeRestriction.{u, 0} Λ (Over.mk f) K
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-            ((representationSheaf.{u, 0} B X
-              (y.map (fieldBaseChangeObjProj B X f K
-                (contains_fieldBaseChange_of_isCurve B X f K)).hom) Λ).obj M))) :=
-  letI := connectedSpace_of_isCurve B X f
-  letI := connectedSpace_fieldBaseChange f K
-  letI := connectedSpace_of_isCurve B (perfectClosureModel B X f K)
-    (perfectClosureModelHom B X f K)
-  letI := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
-  (galoisDerivedGlobalSectionsForgetIso Λ (Over.mk (perfectClosureModelHom B X f K)) K).app _ ≪≫
+            ((Stacks.AlgebraicGeometry.representationSheaf.{u, 0} B X
+              (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f K
+                (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f K)).hom) Λ).obj M))) :=
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f K
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B (Stacks.AlgebraicGeometry.perfectClosureModel B X f K)
+    (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K)
+  letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K) K
+  (galoisDerivedGlobalSectionsForgetIso Λ (Over.mk (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K)) K).app _ ≪≫
     (etaleModuleDerivedGlobalSections.{u, 0} Λ
-        (fieldBaseChange (Over.mk (perfectClosureModelHom B X f K)) K)).mapIso
-      (Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleInverseImage.{u, 0} Λ
-          (fieldBaseChangeProj (Over.mk (perfectClosureModelHom B X f K)) K)) _ ≪≫
+        (fieldBaseChange (Over.mk (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K)) K)).mapIso
+      (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleInverseImage.{u, 0} Λ
+          (fieldBaseChangeProj (Over.mk (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K)) K)) _ ≪≫
         DerivedCategory.Plus.Q.mapIso
           ((mapCochainComplexPlusSinglePlusIso
             (etaleModuleInverseImage.{u, 0} Λ
-              (fieldBaseChangeProj (Over.mk (perfectClosureModelHom B X f K)) K)) _).symm ≪≫
+              (fieldBaseChangeProj (Over.mk (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K)) K)) _).symm ≪≫
           (etaleModuleInverseImage.{u, 0} Λ
-              (fieldBaseChangeProj (Over.mk (perfectClosureModelHom B X f K))
+              (fieldBaseChangeProj (Over.mk (Stacks.AlgebraicGeometry.perfectClosureModelHom B X f K))
                 K)).mapCochainComplexPlus.mapIso
-            (perfectClosureModelSingleIso B X f K y Λ M))) ≪≫
+            (Stacks.AlgebraicGeometry.perfectClosureModelSingleIso B X f K y Λ M))) ≪≫
     fieldBaseChangeExtensionDerivedSectionsIso Λ (Over.mk f) (perfectClosure k K) K _
 
 end AlgebraicGeometry

@@ -211,7 +211,7 @@ theorem isWeakSerreClass_hasFiniteExtensionByZeroPresentation (hEnough : S.HasEn
       ∀ f : (∐ fun j => extensionByZeroUnit.{u₁, v₁, w, t} R (V j)) ⟶
           (∐ fun i => extensionByZeroUnit.{u₁, v₁, w, t} R (U i)),
         HasFiniteExtensionByZeroPresentation.{u₁, v₁, w, t} S R (kernel f)) :
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (fun F : SheafOfModules.{max u₁ v₁ w t} R =>
         HasFiniteExtensionByZeroPresentation.{u₁, v₁, w, t} S R F) := by
   let P : ObjectProperty (SheafOfModules.{max u₁ v₁ w t} R) :=

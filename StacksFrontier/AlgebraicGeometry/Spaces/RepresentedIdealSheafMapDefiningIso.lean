@@ -80,15 +80,17 @@ available without any affine-open description of the scheme-level map.
 * [Stacks Project, Tag 083B](https://stacks.math.columbia.edu/tag/083B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (V : BigFppfOver B S hS) (hF : IsAlgebraicSpace B S hS (yoneda.obj V))
   (Z : ClosedSubspaces B S hS (⟨yoneda.obj V, hF⟩ : AlgebraicSpaces B S hS).obj)
 
@@ -145,7 +147,7 @@ scheme-level map needs only to be checked against the inclusion into the structu
 theorem eq_idealSheafMap_comp_representedDefiningIdealSheafIso_inv
     (u : (modulePullback B S hS g).obj (definingIdealSheaf B S hS X' Z').toSheafOfModules ⟶
       (representedAssociatedModule B S hS V hF).obj
-        (schemeSpaceIdeal B S hS V Z).unitSubmodule.toSheafOfModules)
+        (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (schemeSpaceIdeal B S hS V Z)).toSheafOfModules)
     (hu : u ≫ representedIdealComparison B S hS V hF (schemeSpaceIdeal B S hS V Z) =
       (modulePullback B S hS g).map (definingIdealSheaf B S hS X' Z').ι ≫
         structureModulePullbackMap B S hS g) :
@@ -160,3 +162,4 @@ theorem eq_idealSheafMap_comp_representedDefiningIdealSheafIso_inv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -84,14 +84,16 @@ The proof of the square is by transposing twice, along `ε_X⁻¹ ⊣ ε_{X,*}` 
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -140,8 +142,9 @@ theorem map_comp_homEquiv_symm_eq_homEquiv_symm_comp {L : C ⥤ D} {R : D ⥤ C}
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Direct image along a representable morphism, on sheaves of commutative rings -/
 
@@ -220,7 +223,7 @@ instance isContinuous_opensMap_comp_representedOpensToSmallEtale :
         representedOpensToSmallEtale B S hS T₁).IsContinuous
       (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T₂))
       (SmallEtale.topology B S hS (yoneda.obj T₁)) :=
-  haveI := (Opens.isMorphismOfSites_map ((BigFppfOver.toScheme B S hS).map h).base).isContinuous
+  haveI := (TopologicalSpace.Opens.isMorphismOfSites_map ((BigFppfOver.toScheme B S hS).map h).base).isContinuous
   Functor.isContinuous_comp _ _ _
     (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T₁)) _
 
@@ -248,10 +251,10 @@ noncomputable def representedOpensBaseChangeIso :
       representedOpensToSmallEtale B S hS T₂ ⋙ smallBaseChange B S hS
         (representedSpaceMap B S hS h) (relativelyRepresentable_yoneda_map B S hS h) :=
   Functor.isoWhiskerRight
-      (_root_.AlgebraicGeometry.SmallEtale.baseChangeOpensIso (associatedBigEtaleSite B) h.left)
+      (SmallEtale.baseChangeOpensIso (associatedBigEtaleSite B) h.left)
       (representedSmallEtaleEquivalence B S hS T₁).inverse ≪≫
     Functor.isoWhiskerLeft
-      (_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+      (SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T₂) T₂.left.property)
       (Iso.inverseCompIso (Iso.isoCompInverse
         (representedSmallEtaleBaseChangeIso B S hS h
@@ -307,13 +310,13 @@ theorem toScheme_map_hom_snd_comp_ι (V : ((BigFppfOver.toScheme B S hS).obj T�
 the universe `u` of the scheme: over an open `W ⊆ X₀` it is the canonical identification
 `𝒪_{X₀}(W) = Γ(W, 𝒪_W)`.  `AlgebraicGeometry.Space.representedZariskiSharp` is its lift. -/
 noncomputable def representedOpensStructureMap (T : BigFppfOver B S hS) :
-    ((BigFppfOver.toScheme B S hS).obj T).zariskiRingedSite.O ⟶
+    (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj T)).O ⟶
       ((representedOpensToSmallEtale B S hS T).sheafPushforwardContinuous CommRingCat.{u}
           (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T))
           (SmallEtale.topology B S hS (yoneda.obj T))).obj
         (smallEtaleRingedTopos B S hS ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩).O :=
   ObjectProperty.homMk
-    (_root_.AlgebraicGeometry.SmallEtale.commRingStructureMap (associatedBigEtaleSite B)
+    (SmallEtale.commRingStructureMap (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property).hom
 
 /-- Over an open `W ⊆ X₀`, `AlgebraicGeometry.Space.representedOpensStructureMap` is the
@@ -321,7 +324,7 @@ identification `𝒪_{X₀}(W) = Γ(W, 𝒪_W)`. -/
 @[simp]
 theorem representedOpensStructureMap_hom_app (T : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj T).Opens) :
-    (representedOpensStructureMap B S hS T).hom.app (op W) = (Scheme.Opens.topIso W).inv :=
+    (representedOpensStructureMap B S hS T).hom.app (op W) = (AlgebraicGeometry.Scheme.Opens.topIso W).inv :=
   rfl
 
 /-- `ε♯` in restriction form is the lift of the structure map with sections in `u`. -/
@@ -372,7 +375,7 @@ identification of `f_{small,*}` with chart base change, and the geometric half
 `AlgebraicGeometry.Space.representedOpensBaseChangeIso` of the square of Remark 08GH.  All
 sections are in the universe `u`. -/
 noncomputable def representedBaseSharp :
-    ((BigFppfOver.toScheme B S hS).obj T₂).zariskiRingedSite.O ⟶
+    (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj T₂)).O ⟶
       ((Opens.map ((BigFppfOver.toScheme B S hS).map h).base).sheafPushforwardContinuous
           CommRingCat.{u} (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T₂))
           (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T₁))).obj
@@ -428,7 +431,7 @@ theorem representedBaseSharp_comp_fSharpInverseImage :
               (smallEtaleRingedTopos B S hS ⟨yoneda.obj T₁, isAlgebraicSpace_yoneda B S hS T₁⟩).O) ≫
         (representedBaseChangeRestriction B S hS h).app
           (smallEtaleRingedTopos B S hS ⟨yoneda.obj T₁, isAlgebraicSpace_yoneda B S hS T₁⟩).O :=
-  Adjunction.map_homEquiv_id_comp_map_homEquiv_symm
+  CategoryTheory.Adjunction.map_homEquiv_id_comp_map_homEquiv_symm
     (commRingImageAdjunction.{u, u, u, u + 1, u, u + 1}
       (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS h)).toToposHom)
     (chartComparisonCommRing B S hS (representedSpaceMap B S hS h)
@@ -442,22 +445,22 @@ chart `V`, then along the comparison with the chart `f₀⁻¹V`, is pulling it 
 viewing it in `Γ(f₀⁻¹V, 𝒪)`. -/
 theorem topIso_inv_comp_representedOpensBaseChange
     (V : ((BigFppfOver.toScheme B S hS).obj T₂).Opens) :
-    (Scheme.Opens.topIso V).inv ≫
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.Scheme.Opens.topIso V).inv ≫
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((relativelyRepresentable_yoneda_map B S hS h).snd
             ((representedOpensToSmallEtale B S hS T₂).obj V).obj.hom)).op ≫
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((representedOpensBaseChangeIso B S hS h).hom.app V).hom.left).op =
       ((BigFppfOver.toScheme B S hS).map h).app V ≫
-        (Scheme.Opens.topIso (((BigFppfOver.toScheme B S hS).map h) ⁻¹ᵁ V)).inv := by
+        (AlgebraicGeometry.Scheme.Opens.topIso (((BigFppfOver.toScheme B S hS).map h) ⁻¹ᵁ V)).inv := by
   rw [← Scheme.Opens.topIso_inv_appTop_of_comp _ V _
     (toScheme_map_hom_snd_comp_ι B S hS h V ((representedOpensBaseChangeIso B S hS h).hom.app V))]
-  exact congrArg ((Scheme.Opens.topIso V).inv ≫ ·)
-    ((congrArg Scheme.Hom.appTop (Functor.map_comp (BigFppfOver.toScheme B S hS)
+  exact congrArg ((AlgebraicGeometry.Scheme.Opens.topIso V).inv ≫ ·)
+    ((congrArg AlgebraicGeometry.Scheme.Hom.appTop (Functor.map_comp (BigFppfOver.toScheme B S hS)
       ((representedOpensBaseChangeIso B S hS h).hom.app V).hom.left
       ((relativelyRepresentable_yoneda_map B S hS h).snd
         ((representedOpensToSmallEtale B S hS T₂).obj V).obj.hom))).trans
-      (Scheme.Hom.comp_appTop _ _)).symm
+      (AlgebraicGeometry.Scheme.Hom.comp_appTop _ _)).symm
 
 /-- **The square of Remark 08GH on the Zariski site of `Y₀`, before transposing along `f₀`.**
 `AlgebraicGeometry.Space.representedBaseSharp` followed by `f_small♯` is the structure map of
@@ -479,11 +482,11 @@ theorem representedBaseSharp_comp_fSharpInverseImage_eq :
         (representedOpensStructureMap B S hS T₁) := by
   rw [representedBaseSharp_comp_fSharpInverseImage]
   ext ⟨V⟩ s
-  exact (congrArg (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  exact (congrArg (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       ((representedOpensBaseChangeIso B S hS h).hom.app V).hom.left).op)
       (chartComparison_structureSharp B S hS (representedSpaceMap B S hS h)
         (relativelyRepresentable_yoneda_map B S hS h)
-        ((representedOpensToSmallEtale B S hS T₂).obj V) ((Scheme.Opens.topIso V).inv s))).trans
+        ((representedOpensToSmallEtale B S hS T₂).obj V) ((AlgebraicGeometry.Scheme.Opens.topIso V).inv s))).trans
     (ConcreteCategory.congr_hom (topIso_inv_comp_representedOpensBaseChange B S hS h V) s)
 
 /-- **The canonical map `f₀⁻¹𝒪_{Y₀} ⟶ ε_{X,*}f_small⁻¹𝒪_Y`**, with sections in the universe `u`:
@@ -492,7 +495,7 @@ image being that of the Zariski morphism of ringed topoi of Definition 08T2. -/
 noncomputable def representedBaseMapU :
     (inverseImageCommRingFunctor
         (Scheme.Hom.zariskiRingedToposHom ((BigFppfOver.toScheme B S hS).map h)).toToposHom).obj
-        ((BigFppfOver.toScheme B S hS).obj T₂).zariskiRingedTopos.O ⟶
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj T₂)).O ⟶
       ((representedOpensToSmallEtale B S hS T₁).sheafPushforwardContinuous CommRingCat.{u}
           (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T₁))
           (SmallEtale.topology B S hS (yoneda.obj T₁))).obj
@@ -525,7 +528,7 @@ theorem representedBaseMapU_square :
           (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T₁))
           (SmallEtale.topology B S hS (yoneda.obj T₁))).map
           (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS h)).fSharpInverseImage :=
-  Adjunction.homEquiv_symm_comp_eq_homEquiv_symm_comp
+  CategoryTheory.Adjunction.homEquiv_symm_comp_eq_homEquiv_symm_comp
     (commRingImageAdjunction
       (Scheme.Hom.zariskiRingedToposHom ((BigFppfOver.toScheme B S hS).map h)).toToposHom)
     (restrictionCommRingNatIso (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T₂))
@@ -547,7 +550,7 @@ noncomputable def representedBaseMap :
           SheafOfModules.commRingCatULift.{u, u + 1}).obj
           ((inverseImageCommRingFunctor
             (Scheme.Hom.zariskiRingedToposHom ((BigFppfOver.toScheme B S hS).map h)).toToposHom).obj
-            ((BigFppfOver.toScheme B S hS).obj T₂).zariskiRingedTopos.O)) ⟶
+            (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj T₂)).O)) ⟶
       (SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS (yoneda.obj T₁))).obj
         ((smallEtaleRingedToposHom B S hS
           (representedSpaceMap B S hS h)).toToposHom.inverseImageRing.obj
@@ -608,7 +611,7 @@ theorem representedBaseMap_square :
       representedBaseMap B S hS h ≫
         (SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS (yoneda.obj T₁))).map
           (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS h)).fSharpInverseImage :=
-  Adjunction.map_comp_homEquiv_symm_eq_homEquiv_symm_comp
+  CategoryTheory.Adjunction.map_comp_homEquiv_symm_eq_homEquiv_symm_comp
     (commRingImageAdjunction.{u + 1, u + 1, u, u + 1, u, u}
       (representedToZariskiMorphismOfTopoi B S hS T₁))
     (restrictionCommRingNatIso.{u + 1, u, u, u, u + 1}
@@ -621,3 +624,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

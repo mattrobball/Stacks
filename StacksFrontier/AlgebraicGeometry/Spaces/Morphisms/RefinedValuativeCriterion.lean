@@ -50,9 +50,10 @@ extension of the valuative square carrying a dotted arrow.
 * [Stacks Project, Tag 089G](https://stacks.math.columbia.edu/tag/089G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -95,7 +96,7 @@ local instance (priority := high) hasPullback_presheaf_RefinedValuativeCriterion
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private theorem exists_prime_over_valuationRing_extension
     {A D : Type*} [CommRing A] [IsDomain A] [ValuationRing A]
     [CommRing D] [IsDomain D] [IsLocalRing D]
@@ -204,13 +205,13 @@ private theorem exists_valuationSubring_factorization_isLocalHom
   let : IsLocalHom fV := hlocal
   exact ⟨V, ψ, fun _ => rfl, inferInstance⟩
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private theorem residueValuationSubring_le {L : Type*} [Field L]
     (V : ValuationSubring L) (W : ValuationSubring (ResidueField V)) :
     residueValuationSubring' V W ≤ V :=
   fun _ hx => (mem_residueValuationSubring.mp hx).choose
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private noncomputable def residueValuationSubringResidue {L : Type*} [Field L]
     (V : ValuationSubring L) (W : ValuationSubring (ResidueField V)) :
     residueValuationSubring' V W →+* W :=
@@ -219,7 +220,7 @@ private noncomputable def residueValuationSubringResidue {L : Type*} [Field L]
       intro x
       exact (mem_residueValuationSubring.mp x.property).choose_spec)
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private theorem residueValuationSubringResidue_surjective {L : Type*} [Field L]
     (V : ValuationSubring L) (W : ValuationSubring (ResidueField V)) :
     Function.Surjective (residueValuationSubringResidue V W) := by
@@ -229,7 +230,7 @@ private theorem residueValuationSubringResidue_surjective {L : Type*} [Field L]
     mem_residueValuationSubring.mpr ⟨v.property, hv ▸ w.property⟩
   exact ⟨⟨v, h⟩, Subtype.ext hv⟩
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private theorem residueValuationSubringResidue_ker {L : Type*} [Field L]
     (V : ValuationSubring L) (W : ValuationSubring (ResidueField V)) :
     RingHom.ker (residueValuationSubringResidue V W) =
@@ -240,7 +241,7 @@ private theorem residueValuationSubringResidue_ker {L : Type*} [Field L]
   rw [← residue_eq_zero_iff]
   exact Subtype.ext_iff
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private theorem residueValuationSubring_ofPrime {L : Type*} [Field L]
     (V : ValuationSubring L) (W : ValuationSubring (ResidueField V)) :
     (residueValuationSubring' V W).ofPrime
@@ -341,11 +342,11 @@ private theorem fieldValuedPoint_map_subfunctor_transport
 private theorem yoneda_hasEtaleLocalProperty_isReduced
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (T : AlgebraicGeometry.BigFppfOver B S hS)
-    (hred : IsReduced ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)) :
+    (hred : AlgebraicGeometry.IsReduced ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)) :
     AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (yoneda.obj T)
-      (fun V : Scheme.{u} => IsReduced V) :=
+      (fun V : Scheme.{u} => AlgebraicGeometry.IsReduced V) :=
   (AlgebraicGeometry.Space.exists_atlas_iff_of_representable B S hS
-    (yoneda.obj T) (fun V : Scheme.{u} => IsReduced V) T (Iso.refl _)).2 hred
+    (yoneda.obj T) (fun V : Scheme.{u} => AlgebraicGeometry.IsReduced V) T (Iso.refl _)).2 hred
 
 private theorem flat_of_etale_atlas
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -504,9 +505,9 @@ private theorem mvPolynomial_eval_surjective
 
 private theorem mvPolynomial_spec_mem
     (B : AlgebraicGeometry.BigFppfSite.{u}) {A L : Type u}
-    [CommRing A] [Field L] (hA : (Spec (.of A)).size < B.cutoff)
-    (hL : (Spec (.of L)).size < B.cutoff) :
-    (Spec (.of (MvPolynomial L A))).size < B.cutoff := by
+    [CommRing A] [Field L] (hA : (AlgebraicGeometry.Scheme.size (Spec (.of A))) < B.cutoff)
+    (hL : (AlgebraicGeometry.Scheme.size (Spec (.of L))) < B.cutoff) :
+    (AlgebraicGeometry.Scheme.size (Spec (.of (MvPolynomial L A)))) < B.cutoff := by
   rw [Scheme.size_Spec] at hA hL
   have hA' : Cardinal.mk A < B.cutoff := lt_of_le_of_lt (le_max_right _ _) hA
   have hL' : Cardinal.mk L < B.cutoff := lt_of_le_of_lt (le_max_right _ _) hL
@@ -524,8 +525,8 @@ private theorem mvPolynomial_spec_mem
 
 private theorem exists_flat_mvPolynomial_chart
     (B : AlgebraicGeometry.BigFppfSite.{u}) {W : Scheme.{u}}
-    (hW : W.size < B.cutoff) {L : Type u} [Field L]
-    (hL : (Spec (.of L)).size < B.cutoff) (t : Spec (.of L) ⟶ W) :
+    (hW : (AlgebraicGeometry.Scheme.size W) < B.cutoff) {L : Type u} [Field L]
+    (hL : (AlgebraicGeometry.Scheme.size (Spec (.of L))) < B.cutoff) (t : Spec (.of L) ⟶ W) :
     ∃ (_ : B.Contains (Spec (.of
         (MvPolynomial L (W.presheaf.stalk (t (IsLocalRing.closedPoint L)))))))
       (g : Spec (.of
@@ -541,14 +542,14 @@ private theorem exists_flat_mvPolynomial_chart
   let P := MvPolynomial L A
   let ev : P →+* L := MvPolynomial.eval₂Hom (Scheme.stalkClosedPointTo t).hom
     (fun z : L => z)
-  have hASize : (Spec (.of A)).size < B.cutoff := by
+  have hASize : (AlgebraicGeometry.Scheme.size (Spec (.of A))) < B.cutoff := by
     apply Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff
       B.cutoff_isStrongPrelimit (.of A) hW
     calc
-      Cardinal.mk A ≤ W.size := Scheme.mk_stalk_le_size W x
-      _ ≤ W.size ^ Cardinal.aleph0 :=
+      Cardinal.mk A ≤ (AlgebraicGeometry.Scheme.size W) := Scheme.mk_stalk_le_size W x
+      _ ≤ (AlgebraicGeometry.Scheme.size W) ^ Cardinal.aleph0 :=
         Cardinal.self_le_power _ Cardinal.one_le_aleph0
-  have hPSize : (Spec (.of P)).size < B.cutoff := by
+  have hPSize : (AlgebraicGeometry.Scheme.size (Spec (.of P))) < B.cutoff := by
     dsimp [P, A]
     exact mvPolynomial_spec_mem B hASize hL
   have hev : Function.Surjective ev := mvPolynomial_eval_surjective _
@@ -586,7 +587,7 @@ private theorem reduced_map_factors_of_points_surjective
     (hpoints : Set.range (pointsMap B S hS Z.toFunctor Z.ι) = Set.univ)
     (T : AlgebraicGeometry.BigFppfOver B S hS)
     (hred : AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (yoneda.obj T)
-      (fun V : Scheme.{u} => IsReduced V))
+      (fun V : Scheme.{u} => AlgebraicGeometry.IsReduced V))
     (g : yoneda.obj T ⟶ X) :
     ∃ g' : yoneda.obj T ⟶ Z.toFunctor, g' ≫ Z.ι = g := by
   apply (AlgebraicGeometry.Space.exists_lift_closedSubspace_iff_pointsMap_range_subset
@@ -741,7 +742,7 @@ private lemma diagonal_refined_valuative_existence
     rw [← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
     exact congrArg Spec.map (congrArg CommRingCat.ofHom e.fraction_comm.symm)
   have : Subsingleton e.square.Lift := hunique e.square g' hg'
-  have key : ∀ π : pullback f f ⟶ X, pullback.diagonal f ≫ π = 𝟙 X →
+  have key : ∀ π : Limits.pullback f f ⟶ X, pullback.diagonal f ≫ π = 𝟙 X →
       π ≫ f = pullback.fst f f ≫ f →
       yoneda.map eArrow ≫ (yoneda.map e.specialOver ≫ q.special ≫ π) = e.square.generic ∧
         lift.map = yoneda.map e.specialOver ≫ q.special ≫ π := by
@@ -906,7 +907,7 @@ private theorem exists_dominatingExtension_lift_atlas
   let := hAdomain
   let := hAval
   have hA : B.Contains (Spec (.of A)) := by
-    change (Spec (.of A)).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (Spec (.of A))) < B.cutoff
     rw [← Scheme.size_congr eV]
     exact V.left.property
   let L := FractionRing A
@@ -1065,9 +1066,9 @@ private theorem fieldValuedPoint_value_mem_schemeTheoreticImageSubfunctor
   have hIrange : Set.range (pointsMap B S hS I.toFunctor I.ι) = Set.univ :=
     Set.range_eq_univ.mpr hIpoints
   have hred : AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS
-      (yoneda.obj p.siteObject) (fun V : Scheme.{u} => IsReduced V) := by
+      (yoneda.obj p.siteObject) (fun V : Scheme.{u} => AlgebraicGeometry.IsReduced V) := by
     apply yoneda_hasEtaleLocalProperty_isReduced B S hS p.siteObject
-    change IsReduced (Spec (.of p.carrier))
+    change AlgebraicGeometry.IsReduced (Spec (.of p.carrier))
     infer_instance
   let pto : yoneda.obj p.siteObject ⟶ yoneda.obj T := yonedaEquiv.symm p.value
   obtain ⟨gI, hgI⟩ := reduced_map_factors_of_points_surjective
@@ -1109,7 +1110,7 @@ private theorem exists_valuativeSquare_of_flat_chart_point
           (IsLocalRing.closedPoint qP.R) =
         schemePoint B S hS T p := by
   let I : Subfunctor X := schemeTheoreticImageSubfunctor B S hS h
-  have hPB : AlgebraicGeometry.IsAlgebraicSpace B S hS (pullback h g) :=
+  have hPB : AlgebraicGeometry.IsAlgebraicSpace B S hS (Limits.pullback h g) :=
     AlgebraicGeometry.isAlgebraicSpace_pullback B S hS h g hU
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T) hX
   have hqcPB : AlgebraicGeometry.Space.IsQuasiCompact B S hS (pullback.snd h g) := by
@@ -1835,7 +1836,7 @@ public theorem universallyClosed_of_refinedValuativeCriterion
     let q := e₀.square
     let T₀ := siteObject B S hS hR₀ bR₀
     let hT₀ := AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T₀
-    let X₀ := pullback f aR₀
+    let X₀ := Limits.pullback f aR₀
     let hX₀ := AlgebraicGeometry.isAlgebraicSpace_pullback B S hS f aR₀ hX hT₀ hY
     let gen := Spec.map (CommRingCat.ofHom (algebraMap q.R q.K))
     let T_K := siteObject B S hS q.field_mem (gen ≫ q.base)
@@ -1859,7 +1860,7 @@ public theorem universallyClosed_of_refinedValuativeCriterion
     let t : Spec (.of pW.carrier) ⟶
         (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W :=
       (B.inclusion).map (yoneda.preimage (yonedaEquiv.symm pW.value)).left
-    have hWsize : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W).size < B.cutoff :=
+    have hWsize : (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W)) < B.cutoff :=
       W.left.property
     obtain ⟨hP, gP, hevP, hmapP, hflatP⟩ := exists_flat_mvPolynomial_chart
       B hWsize pW.contained t
@@ -2013,3 +2014,4 @@ public theorem isSeparated_of_refinedValuativeCriterion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

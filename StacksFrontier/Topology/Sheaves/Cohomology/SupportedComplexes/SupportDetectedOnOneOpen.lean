@@ -74,7 +74,7 @@ the ring-sheaf spellings agree.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace ZeroObject
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.SupportedComplexes (exactFunctorDerivedHomologyIso)
 
 universe u

@@ -43,6 +43,7 @@ free modules, read in the model of `𝒪`-modules on the small étale site of ea
 * [Stacks Project, Tag 03LV](https://stacks.math.columbia.edu/tag/03LV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -53,15 +54,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- For `f` étale, `Lf^*` of a complex is its degreewise pullback. -/
 def smallEtaleDerivedModulePullbackObjQIsoOfIsEtale (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
@@ -98,7 +100,7 @@ def smallEtaleDerivedModulePullbackHomologyIsoOfIsEtale (f : X ⟶ Y) (hf : IsEt
   haveI := preservesFiniteColimits_etaleModulePullback B S hS f hf
   (DerivedCategory.homologyFunctor (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
       j).mapIso ((smallEtaleDerivedModulePullbackIsoEtale B S hS f hf).app K) ≪≫
-    ((etaleModulePullback.{u, u} B S hS f hf).mapDerivedCategoryHomologyIso j).app K ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS f hf) j)).app K ≪≫
     (modulePullbackIsoEtaleModulePullback B S hS f hf).symm.app _
 
 /-- For `f` étale, the cohomology sheaves of `Lf^*K` are the pullbacks of those of `K`. -/
@@ -137,7 +139,7 @@ complex whose terms are retracts of finite free `𝒪_Y`-modules. -/
 def HasStrictlyPerfectModel {Y : AlgebraicSpaces B S hS}
     (K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))) : Prop :=
   ∃ P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) ℤ,
-    (∀ j, IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Y))
+    (∀ j, CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Y))
       (P.X j)) ∧
     (∃ a b : ℤ, P.IsStrictlyGE a ∧ P.IsStrictlyLE b) ∧
     Nonempty (K ≅ (DerivedCategory.Q).obj P)
@@ -157,7 +159,7 @@ theorem HasStrictlyPerfectModel.smallEtaleDerivedModulePullback_obj (f : X ⟶ Y
   obtain ⟨e'⟩ := nonempty_smallEtaleDerivedModulePullback_obj_Q_iso_modulePullback f P b
     (fun i ↦ isFlat_of_isRetractOfFiniteFree B S hS _ (hP i))
   refine ⟨(G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P,
-    fun j ↦ IsRetractOfFiniteFree.map (F := modulePullback B S hS f)
+    fun j ↦ CategoryTheory.IsRetractOfFiniteFree.map (F := modulePullback B S hS f)
       (modulePullbackUnitIso B S hS f) (hP j), ⟨a, b, inferInstance, inferInstance⟩,
     ⟨(smallEtaleDerivedModulePullback B S hS f).mapIso e ≪≫ e'⟩⟩
 
@@ -238,9 +240,9 @@ theorem exists_hasStrictlyPerfectModel_chart_of_isPerfect
         (ULift.{u} (Fin n)) ≅ ⨁ fun _ : Fin n => O₁ :=
       (Sigma.reindex Equiv.ulift.symm (fun _ : ULift.{u} (Fin n) => O₁)).symm ≪≫
         (biproduct.isoCoproduct _).symm
-    have hret : IsRetractOfFiniteFree O₁ (P₀.X j) :=
+    have hret : CategoryTheory.IsRetractOfFiniteFree O₁ (P₀.X j) :=
       ⟨n, i ≫ eb.hom, eb.inv ≫ r, by simp [hir]⟩
-    exact IsRetractOfFiniteFree.map (F := Fr)
+    exact CategoryTheory.IsRetractOfFiniteFree.map (F := Fr)
       ((chartModuleRestrictionSliceIso B S hS X V).symm.app
           (SheafOfModules.unit (structureRingSheaf B S hS X)) ≪≫
         modulePullbackUnitIso B S hS (chartToSpace B S hS X V)) hret
@@ -254,3 +256,4 @@ theorem exists_hasStrictlyPerfectModel_chart_of_isPerfect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

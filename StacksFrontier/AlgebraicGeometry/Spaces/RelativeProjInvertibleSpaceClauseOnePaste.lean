@@ -23,13 +23,15 @@ instance supplies exactly the arguments of the source square and nothing is matc
 * [Stacks Project, Tag 0D2Z](https://stacks.math.columbia.edu/tag/0D2Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 /-- **The point identity of clause (1) of Stacks 0D2Z pasted from three squares, over the binders
 of the source square.**  Over the site `B`, the binders and hypotheses are literally those of
@@ -38,7 +40,7 @@ square `A^*PL ≫ J = K ≫ (c^*φ)^a`, with `PL = pre₁ ≫ pre₂ ≫ r^*ψ_P
 `a = e ≫ i ≫ m : G ⟶ H` and `b : G ⟶ I` be the two legs, `χ = J₂ ≫ Θ ≫ T₂` the chart map, with
 the middle square `Φ₂ ≫ Θ = Ψ` and the target square `K₂ ≫ Ψ ≫ T₂ = p^*b`.  Then, for leaves
 heterogeneously equal to those of the source square, `p^*a ≫ χ = p^*b`. -/
-theorem modulePullback_map_comp_eq_of_shaped_squares {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem modulePullback_map_comp_eq_of_shaped_squares {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {T F : BigFppfOver B S hS} {L P : AlgebraicSpaces B S hS}
     {b' : representedAlgebraicSpace B S hS F ⟶ P} {Ms Tm : Modules.{u, u} B S hS P.obj P.property}
     {N Ns : (SheafOfModules.isQuasicoherent
@@ -89,7 +91,7 @@ theorem modulePullback_map_comp_eq_of_shaped_squares {B : BigFppfSite.{u}} {S : 
     (hμ : μ = (modulePullback B S hS (representedSpaceMap B S hS c)).map Es.hom)
     (hρ : ρ = (modulePullbackRepresentedQuasicoherentIso B S hS c Ns).hom)
     (hA : A' = A) (hκ₀ : κ₀ = pre₁ ≫ pre₂)
-    {B₂ : BigFppfSite.{u}} (hB : B = B₂) {S₂ : Scheme.{u}} (hSS : S = S₂)
+    {B₂ : BigFppfSite.{u}} (hB : B = B₂) {S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S = S₂)
     {hS₂ : B₂.Contains S₂}
     {Y₂ X₂ : AlgebraicSpaces B₂ S₂ hS₂} (p₂ : Y₂ ⟶ X₂)
     {G₂ M₂ N₂ H₂ I₂ : Modules.{u, u} B₂ S₂ hS₂ X₂.obj X₂.property}
@@ -122,3 +124,4 @@ theorem modulePullback_map_comp_eq_of_shaped_squares {B : BigFppfSite.{u}} {S : 
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

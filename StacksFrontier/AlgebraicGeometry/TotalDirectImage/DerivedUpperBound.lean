@@ -100,7 +100,7 @@ include hE in
 /-- If every cohomology object of `E` lies in `P`, so does every cohomology object of a canonical
 truncation from above of `E`: in the degrees it retains it is the cohomology of `E`, and above
 them it is zero. -/
-theorem prop_homologyFunctor_truncLE_obj (a i : ℤ) :
+theorem _root_.Stacks.DerivedCategory.prop_homologyFunctor_truncLE_obj (a i : ℤ) :
     P ((DerivedCategory.homologyFunctor A i).obj
       ((DerivedCategory.TStructure.t.truncLE a).obj E)) := by
   by_cases hi : i ≤ a
@@ -112,11 +112,11 @@ theorem prop_homologyFunctor_truncLE_obj (a i : ℤ) :
 include hE in
 /-- If every cohomology object of `E` lies in `P`, so does every cohomology object of a canonical
 truncation from below of `E`. -/
-theorem prop_homologyFunctor_truncGE_obj (a i : ℤ) :
+theorem _root_.Stacks.DerivedCategory.prop_homologyFunctor_truncGE_obj (a i : ℤ) :
     P ((DerivedCategory.homologyFunctor A i).obj
       ((DerivedCategory.TStructure.t.truncGE a).obj E)) := by
   by_cases hi : a ≤ i
-  · have := isIso_homologyFunctor_map_truncGEπ a i hi E
+  · have := Stacks.DerivedCategory.isIso_homologyFunctor_map_truncGEπ a i hi E
     exact P.prop_of_iso (asIso ((DerivedCategory.homologyFunctor A i).map
       ((DerivedCategory.TStructure.t.truncGEπ a).app E))) (hE i)
   · exact P.prop_of_isZero (DerivedCategory.isZero_of_isGE _ a i (by omega))
@@ -144,7 +144,7 @@ include β hres in
 This is the vanishing hypothesis read through the comparison `H^m(R(M[n])) ≅ R ^{m-n}F(M)` of
 `Stacks.DerivedFunctor.homologyTotalRightDerivedSingleShiftIso`. -/
 theorem isLE_obj_singleFunctor_obj_of_isZero_rightDerivedPlus (M : A) (N : ℕ)
-    (hM : ∀ p : ℤ, (N : ℤ) ≤ p → IsZero ((F.rightDerivedPlus p).obj M)) (n : ℤ) :
+    (hM : ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M)) (n : ℤ) :
     (R.obj ((DerivedCategory.singleFunctor A n).obj M)).IsLE (n + (N : ℤ) - 1) := by
   rw [DerivedCategory.isLE_iff]
   intro m hm
@@ -235,7 +235,7 @@ namespace AlgebraicGeometry
 
 /-- A zero sheaf of modules on a scheme is quasi-coherent: it is presented by the empty family of
 generators and the empty family of relations. -/
-theorem isQuasicoherent_zero (X : Scheme.{u}) : (0 : X.Modules).IsQuasicoherent := by
+theorem _root_.Stacks.AlgebraicGeometry.isQuasicoherent_zero (X : Scheme.{u}) : (0 : X.Modules).IsQuasicoherent := by
   let G : (0 : X.Modules).GeneratingSections :=
     { I := PEmpty
       s := PEmpty.elim
@@ -255,18 +255,18 @@ theorem isQuasicoherent_zero (X : Scheme.{u}) : (0 : X.Modules).IsQuasicoherent 
 /-- **Quasi-coherence as a property of the objects of `X.Modules`.** This is
 `SheafOfModules.isQuasicoherent X.ringCatSheaf` read at the scheme-theoretic spelling of the
 category of `𝒪_X`-modules, which is the spelling the statements of [Stacks, Tag 08D4] use. -/
-def isQuasicoherentModules (X : Scheme.{u}) : ObjectProperty X.Modules :=
+def _root_.Stacks.AlgebraicGeometry.isQuasicoherentModules (X : Scheme.{u}) : ObjectProperty X.Modules :=
   fun M ↦ M.IsQuasicoherent
 
 /-- Quasi-coherence is invariant under isomorphism. -/
-instance isQuasicoherentModules_isClosedUnderIsomorphisms (X : Scheme.{u}) :
-    (isQuasicoherentModules X).IsClosedUnderIsomorphisms where
+instance _root_.Stacks.AlgebraicGeometry.isQuasicoherentModules_isClosedUnderIsomorphisms (X : Scheme.{u}) :
+    (Stacks.AlgebraicGeometry.isQuasicoherentModules X).IsClosedUnderIsomorphisms where
   of_iso e hM := (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso e hM
 
 /-- The quasi-coherent sheaves of modules on a scheme contain a zero object. -/
-instance isQuasicoherentModules_containsZero (X : Scheme.{u}) :
-    (isQuasicoherentModules X).ContainsZero :=
-  ⟨0, isZero_zero X.Modules, isQuasicoherent_zero X⟩
+instance _root_.Stacks.AlgebraicGeometry.isQuasicoherentModules_containsZero (X : Scheme.{u}) :
+    (Stacks.AlgebraicGeometry.isQuasicoherentModules X).ContainsZero :=
+  ⟨0, isZero_zero X.Modules, Stacks.AlgebraicGeometry.isQuasicoherent_zero X⟩
 
 section Scheme
 
@@ -281,7 +281,7 @@ variable (X : Scheme.{u})
     (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))]
   (N : ℕ)
   (hRF : ∀ M : X.Modules, M.IsQuasicoherent → ∀ p : ℤ, (N : ℤ) ≤ p →
-    IsZero ((F.rightDerivedPlus p).obj M))
+    IsZero (((Stacks.CategoryTheory.Functor.rightDerivedPlus F p)).obj M))
 
 include F alpha hRF in
 /-- **Stacks 08D4, part (3), the upper bound.** Let `X` be a scheme, let `F` be an additive
@@ -295,10 +295,10 @@ part in degrees `≤ b - 1`. The second is handled by the derived limit of its t
 each stage is bounded, so the bounded statement applies with `N - 1`, [Stacks, Tag 08U1] carries
 the derived limit through `RF`, and the derived limit costs the one further degree. -/
 @[stacks 08D4 "part (3), upper bound"]
-theorem isLE_rightDerivedFunctor_obj_addCommGrpCat (E : DerivedCategory X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.isLE_rightDerivedFunctor_obj_addCommGrpCat (E : DerivedCategory X.Modules)
     (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent)
     (b : ℤ) (hE : E.IsLE b) : (RF.obj E).IsLE (b + (N : ℤ) - 1) := by
-  let P := isQuasicoherentModules X
+  let P := Stacks.AlgebraicGeometry.isQuasicoherentModules X
   have hres : ∀ K : CochainComplex X.Modules ℤ, ∃ (I : CochainComplex X.Modules ℤ) (f : K ⟶ I),
       I.IsKInjective ∧ QuasiIso f := fun K ↦
     ⟨(Stacks.Injectives.functorialKInjectiveResolution X.Modules).functor.obj K,
@@ -322,7 +322,7 @@ theorem isLE_rightDerivedFunctor_obj_addCommGrpCat (E : DerivedCategory X.Module
       (∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj K).IsQuasicoherent) →
       ∀ c : ℤ, K.IsLE c → (RF.obj K).IsLE (c + (N : ℤ)) := by
     intro K hK c hc
-    obtain ⟨hprod, q, hq⟩ := exists_isDerivedLimit_truncGETower_of_isQuasicoherent X K hK
+    obtain ⟨hprod, q, hq⟩ := Stacks.AlgebraicGeometry.exists_isDerivedLimit_truncGETower_of_isQuasicoherent X K hK
     have := hprod
     obtain ⟨hprod', δ, hδ⟩ := Stacks.Injectives.isDerivedLimit_map_rightDerivedFunctor
       F RF alpha (Stacks.DerivedLimit.truncGETower X.Modules K) K q hq
@@ -336,7 +336,7 @@ theorem isLE_rightDerivedFunctor_obj_addCommGrpCat (E : DerivedCategory X.Module
       have hle : ((Stacks.DerivedLimit.truncGETower X.Modules K).obj ⟨n⟩).IsLE c :=
         inferInstanceAs (((DerivedCategory.TStructure.t.truncGE (-(n : ℤ))).obj K).IsLE c)
       exact Stacks.SmallDerivedCategory.isLE_obj_of_isGE P RF ((N : ℤ) - 1) hSingle _
-        (DerivedCategory.prop_homologyFunctor_truncGE_obj P K hK (-(n : ℤ))) (-(n : ℤ)) c
+        (Stacks.DerivedCategory.prop_homologyFunctor_truncGE_obj P K hK (-(n : ℤ))) (-(n : ℤ)) c
     have h := Stacks.SmallDerivedCategory.isLE_of_isDerivedLimit
       (Stacks.DerivedLimit.truncGETower X.Modules K ⋙ RF) (RF.obj K)
       ⟨_, δ, hδ⟩ (c + ((N : ℤ) - 1)) hbound
@@ -344,13 +344,13 @@ theorem isLE_rightDerivedFunctor_obj_addCommGrpCat (E : DerivedCategory X.Module
       (by omega)
   have hle₁ : ((DerivedCategory.TStructure.t.truncLE (b - 1)).obj E).IsLE (b - 1) :=
     DerivedCategory.TStructure.t.isLE_truncLE_obj E (b - 1) (b - 1) le_rfl
-  have h₁ := hweak _ (DerivedCategory.prop_homologyFunctor_truncLE_obj P E hcoh (b - 1)) (b - 1)
+  have h₁ := hweak _ (Stacks.DerivedCategory.prop_homologyFunctor_truncLE_obj P E hcoh (b - 1)) (b - 1)
     hle₁
   have h := Stacks.SmallDerivedCategory.isLE_obj_of_isLE_truncLE_of_isLE_truncGE RF
     ((N : ℤ) - 1) E b
     (DerivedCategory.TStructure.t.isLE_of_le _ (b - 1 + (N : ℤ)) (b + ((N : ℤ) - 1)) (by omega))
     (Stacks.SmallDerivedCategory.isLE_obj_of_isGE_of_isLE_single P RF ((N : ℤ) - 1)
-      hSingle _ (DerivedCategory.prop_homologyFunctor_truncGE_obj P E hcoh b) b)
+      hSingle _ (Stacks.DerivedCategory.prop_homologyFunctor_truncGE_obj P E hcoh b) b)
   exact DerivedCategory.TStructure.t.isLE_of_le _ (b + ((N : ℤ) - 1)) (b + (N : ℤ) - 1)
     (by omega)
 
@@ -363,13 +363,13 @@ The truncation triangle at `a = b - N + 1` has first vertex in degrees `≤ a - 
 bound puts its `RF`-image in degrees `≤ a - 1 + N - 1 = b - 1`; the long exact homology sequence
 then makes the second map invertible on `H^i` for every `i ≥ b`. -/
 @[stacks 08D4 "part (2)"]
-theorem isIso_homologyFunctor_map_rightDerivedFunctor_truncGEπ_addCommGrpCat
+theorem _root_.Stacks.AlgebraicGeometry.isIso_homologyFunctor_map_rightDerivedFunctor_truncGEπ_addCommGrpCat
     (E : DerivedCategory X.Modules)
     (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent)
     (b i : ℤ) (hi : b ≤ i) :
     IsIso ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).map
       (RF.map ((DerivedCategory.TStructure.t.truncGEπ (b - (N : ℤ) + 1)).app E))) := by
-  let P := isQuasicoherentModules X
+  let P := Stacks.AlgebraicGeometry.isQuasicoherentModules X
   let a : ℤ := b - (N : ℤ) + 1
   let _ := Functor.IsRightDerivedFunctor.commShift RF alpha
     (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) ℤ
@@ -380,8 +380,8 @@ theorem isIso_homologyFunctor_map_rightDerivedFunctor_truncGEπ_addCommGrpCat
     RF.map_distinguished _
       (DerivedCategory.TStructure.t.triangleLEGE_distinguished (a - 1) a (by omega) E)
   have h₁ : T.obj₁.IsLE (a - 1 + (N : ℤ) - 1) :=
-    isLE_rightDerivedFunctor_obj_addCommGrpCat X F RF alpha N hRF _
-      (DerivedCategory.prop_homologyFunctor_truncLE_obj P E hcoh (a - 1)) (a - 1)
+    Stacks.AlgebraicGeometry.isLE_rightDerivedFunctor_obj_addCommGrpCat X F RF alpha N hRF _
+      (Stacks.DerivedCategory.prop_homologyFunctor_truncLE_obj P E hcoh (a - 1)) (a - 1)
       (DerivedCategory.TStructure.t.isLE_truncLE_obj E (a - 1) (a - 1) le_rfl)
   have hz := DerivedCategory.isZero_of_isLE T.obj₁ (a - 1 + (N : ℤ) - 1) i (by dsimp [a]; omega)
   have hz' := DerivedCategory.isZero_of_isLE T.obj₁ (a - 1 + (N : ℤ) - 1) (i + 1)

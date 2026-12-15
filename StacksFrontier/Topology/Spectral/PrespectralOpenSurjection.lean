@@ -39,6 +39,7 @@ and have the finite intersection property, and the image of a point of their int
 generic point.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalSpace Topology
@@ -126,3 +127,4 @@ theorem spectralSpace_of_isOpenMap_surjective {X Y : Type*}
   exact SpectralSpace.mk
 
 end
+end Stacks

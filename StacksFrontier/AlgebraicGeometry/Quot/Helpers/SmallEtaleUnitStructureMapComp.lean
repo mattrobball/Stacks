@@ -27,13 +27,15 @@ Both in the namespace `AlgebraicGeometry`.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules (hom_ext_moduleSheafFunctor)
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 universe v₁ u₁ w₁ v₂ u₂ w₂
 
@@ -56,7 +58,7 @@ theorem unitStructureMap_comp_pushforwardModulesIsoOfPushforwardIso_hom_app
       pullbackRingSheaf Y.J H.toToposHom.pushforward
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))
     (hβ : (sheafCompose Y.J (forget RingCat.{w₂})).map β =
-      θ.hom.app (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)))
+      θ.hom.app (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)))
     (hstruct : F.structureRingMap ≫ β = H.structureRingMap) :
     unitStructureMap F ≫ (pushforwardModulesIsoOfPushforwardIso F H θ β hβ hstruct).hom.app
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) =
@@ -72,10 +74,11 @@ theorem unitStructureMap_comp_pushforwardModulesIsoOfPushforwardIso_hom_app
 end AlgebraicGeometry.RingedToposHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The structure map of `k = f ≫ g` is that of `g` followed by `g_*` of that of `f`**, read
@@ -104,3 +107,4 @@ theorem unitStructureMap_comp_map_unitStructureMap_comp_modulePushforwardCompIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -61,7 +61,8 @@ by [Stacks, Tag 0D5W], and `Lq^*𝒪_W = 𝒪_{W'}`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Modules (toShHom_comm)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.DerivedBaseChange
 
@@ -165,3 +166,4 @@ theorem nonempty_extendScalarsDerived_derivedGlobalSectionsOver_iso_of_flat {W W
 end Affine
 
 end AlgebraicGeometry
+end Stacks

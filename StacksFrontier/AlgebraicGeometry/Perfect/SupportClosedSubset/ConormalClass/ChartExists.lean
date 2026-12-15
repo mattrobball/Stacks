@@ -82,7 +82,7 @@ theorem exists_isGeneratedByOn_affine [LocallyOfFinitePresentation i] (x : X) :
     ∃ (V : X.Opens) (_ : x ∈ V) (r : ℕ) (g : Fin r → Γ(X, V)),
       IsGeneratedByOn X.toRingedSpace (definingIdealOfHom i) V g := by
   obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (X := X) (U := ⊤) (x := x) trivial
-  have hfg := (locallyOfFinitePresentation_iff_fg_ker i).mp inferInstance ⟨V, hV⟩
+  have hfg := (AlgebraicGeometry.locallyOfFinitePresentation_iff_fg_ker i).mp inferInstance ⟨V, hV⟩
   rw [Scheme.Hom.ker_apply] at hfg
   obtain ⟨r, g, hg⟩ := Submodule.fg_iff_exists_fin_generating_family.mp hfg
   exact ⟨V, hxV, r, g,

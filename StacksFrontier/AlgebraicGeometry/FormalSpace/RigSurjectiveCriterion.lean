@@ -22,21 +22,23 @@ and faithfully flat for `n = 1`, then `Spf C → Spf A` is rig-surjective.
   rig-surjectivity of `Spf C → Spf A`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Cardinal CategoryTheory
+open _root_.Cardinal _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Cardinality
 
 /-- The spectrum of a ring is smaller than the cutoff of the site iff the ring is. -/
 private theorem size_spec_lt_cutoff_iff {R : Type u} [CommRing R] :
-    (Spec (CommRingCat.of R)).size < B.cutoff ↔ #R < B.cutoff := by
+    (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of R))) < B.cutoff ↔ #R < B.cutoff := by
   rw [Scheme.size_Spec, max_lt_iff, and_iff_right B.aleph0_lt_cutoff]
 
 /-- A complete adic ring carrying a quotient system over `S` is smaller than the cutoff of the
@@ -100,13 +102,13 @@ private theorem overS_quotientMap_eq [TopologicalSpace A] (D : QuotientSystem B 
     (φ : A →+* C)
     (J L : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
     (K : Ideal C) (hJ : J.val ≤ K.comap φ) (hL : L.val ≤ K.comap φ) :
-    Spec.map (CommRingCat.ofHom (Ideal.quotientMap K φ hJ)) ≫ D.overS J =
-      Spec.map (CommRingCat.ofHom (Ideal.quotientMap K φ hL)) ≫ D.overS L := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K φ hJ)) ≫ D.overS J =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K φ hL)) ≫ D.overS L := by
   let M : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I } :=
     ⟨J.val ⊓ L.val,
       TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right J.property L.property.1⟩
   rw [← D.compatible M J inf_le_left, ← D.compatible M L inf_le_right,
-    ← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp,
+    ← Category.assoc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp,
     ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
   congr 2
   ext x
@@ -130,10 +132,10 @@ theorem exists_quotientSystem_continuousHom
   · intro K
     exact size_spec_lt_cutoff_iff.mpr
       ((mk_le_of_surjective (Ideal.Quotient.mk_surjective (I := K.val))).trans_lt hC)
-  · exact fun K => Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ (hJ K))) ≫
+  · exact fun K => AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ (hJ K))) ≫
       D.overS (J K)
   · intro K L hKL
-    rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     have he : (Ideal.Quotient.factor hKL).comp (Ideal.quotientMap K.val φ (hJ K)) =
         Ideal.quotientMap L.val φ ((hJ K).trans (Ideal.comap_mono hKL)) := by
       ext x
@@ -154,7 +156,7 @@ theorem exists_continuousHom_of_comp {R : Type u} [CommRing R]
     ∃ g' : ContinuousHom E F, g'.toRingHom = g := by
   refine ⟨⟨g, hg, fun J K hJK => ?_⟩, rfl⟩
   obtain ⟨I, hI⟩ := exists_weakIdeal_le_comap_ideal hA f.toRingHom f.continuous J.val J.property.1
-  rw [← f.overS I J hI, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+  rw [← f.overS I J hI, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
     quotientMap_comp]
   have hIK : I.val ≤ K.val.comap h.toRingHom := by
     rw [← hcomp]
@@ -180,7 +182,7 @@ theorem exists_continuousHom_comp {R : Type u} [CommRing R]
   obtain ⟨L, hL⟩ := exists_weakIdeal_le_comap_ideal hA f.toRingHom f.continuous J.val J.property.1
   rw [overS_quotientMap_eq D _ I L K.val hIK (hL.trans (Ideal.comap_mono hJK)),
     ← quotientMap_comp f.toRingHom g.toRingHom L.val J.val K.val hL hJK,
-    CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, f.overS L J hL]
+    CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc, f.overS L J hL]
   exact g.overS J K hJK
 
 end Plumbing
@@ -256,3 +258,4 @@ theorem isRigSurjective_formalSpectrumMap
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

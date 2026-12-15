@@ -134,9 +134,10 @@ with the bifunctor throughout.
 * [Stacks Project, Tag 01CA](https://stacks.math.columbia.edu/tag/01CA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open SheafOfModules.SymPresentation
 
 /-! The ring sheaf underlying `Osharp` has two spellings here: `CategoryTheory.Sheaf.toRingCat`,
@@ -158,10 +159,11 @@ universe u
 /-! ### The multiplication of an exterior algebra is surjective in the last degree -/
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {M : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : GradedAlgebra.{u, u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+  {M : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
   (gen : M ⟶ A.piece 1)
 
 /-- The stalk of the multiplication `A_k ⊗ A_1 ⟶ A_{k+1}` on the germ of a pure tensor of two
@@ -231,11 +233,12 @@ theorem epi_mulSheaf_one_right (k : ℕ) : Epi (mulSheaf A (k : ℤ) 1) := by
 end SheafOfModules.GradedAlgebra
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open MonoidalCategory
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F G H : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {F G H : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
   (AG : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) G)
   (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
@@ -249,7 +252,7 @@ latter takes at every occurrence. -/
 @[instance_reducible]
 local instance monoidalSheaves :
     MonoidalCategory
-      (SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
+      (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
   Stacks.TensorSheafWorld.monoidalCategory Osharp
 
 /-! Sheaves of modules over the ring sheaf underlying `Osharp` form an abelian category, which
@@ -297,7 +300,7 @@ theorem prodWedgeHomIdRight_val_app_tensorSheafUnit (p q : ℕ) (U : (Opens ↥X
 
 /-- The tensor bifunctor on a pair of morphisms is the second component followed by the first. -/
 private theorem sheafTensor_map_eq_id_comp {A₁ A₂ B₁ B₂ : SheafOfModules.{u}
-      (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (f : A₁ ⟶ A₂) (g : B₁ ⟶ B₂) :
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (f : A₁ ⟶ A₂) (g : B₁ ⟶ B₂) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Osharp)).map
         ((f, g) : (A₁, B₁) ⟶ (A₂, B₂)) =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Osharp)).map
@@ -309,7 +312,7 @@ private theorem sheafTensor_map_eq_id_comp {A₁ A₂ B₁ B₂ : SheafOfModules
 
 /-- The tensor bifunctor on a pair of morphisms is the first component followed by the second. -/
 private theorem sheafTensor_map_eq_comp_id {A₁ A₂ B₁ B₂ : SheafOfModules.{u}
-      (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (f : A₁ ⟶ A₂) (g : B₁ ⟶ B₂) :
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (f : A₁ ⟶ A₂) (g : B₁ ⟶ B₂) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Osharp)).map
         ((f, g) : (A₁, B₁) ⟶ (A₂, B₂)) =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Osharp)).map
@@ -524,7 +527,7 @@ this is what lets the case `iG = 𝟙 H` of the associativity square be applied 
 factor. The tail `c` is carried along so that the step applies where that square has already
 been expanded. -/
 theorem mulSheafTensorPieceMap_eq_pieceMapRight_comp_mulSheafTensorId (k j p : ℕ)
-    {W : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {W : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (c : (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         Osharp)).obj (AF.exteriorPower (k + j), A.exteriorPower p) ⟶ W) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Osharp)).map
@@ -561,7 +564,7 @@ a factor of `F` be moved across while the second structural map is a section of 
 rather than the identity. The tail `c` is carried along so that the step applies where the
 associativity square has already been expanded. -/
 theorem whiskerLeft_pieceMap_comp_associator_hom_comp (k j p : ℕ)
-    {W : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {W : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (c : AF.exteriorPower k ⊗ A.exteriorPower (j + p) ⟶ W) :
     ((AF.exteriorPower k ⊗ AF.exteriorPower j) ◁
           AG.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra iG (p : ℤ)) ≫
@@ -699,14 +702,14 @@ gives the action of a scalar on a local section, because the comparison homomorp
 theorem oneTensorId_comp_prodWedgeHom (n : ℕ) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Osharp)).map
         ((GradedAlgebra.oneHom AF.exterior, 𝟙 (A.exteriorPower n)) :
-          (𝟙_ (SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)),
+          (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)),
             A.exteriorPower n) ⟶ (AF.exteriorPower 0, A.exteriorPower n)) ≫
         prodWedgeHom AF A A iF (𝟙 H) 0 n =
       (λ_ (A.exteriorPower n)).hom ≫
         eqToHom (congrArg A.exterior.piece (zero_add (n : ℤ)).symm) := by
   have hO := Stacks.SheafOfModules.TensorEncodings.isSheaf_structureRingPresheaf Osharp
   refine PresheafOfModules.tensorSheaf_hom_ext (Osharp := Osharp)
-    (F := 𝟙_ (SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)))
+    (F := 𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)))
     (G := A.exteriorPower n) fun U r b => ?_
   have e3 : ((AF.exterior_isExteriorAlgebra.map A.exterior_isExteriorAlgebra iF).app
         0).val.app U ((GradedAlgebra.oneHom AF.exterior).val.app U r) =
@@ -720,7 +723,7 @@ theorem oneTensorId_comp_prodWedgeHom (n : ℕ) :
     exact (GradedAlgebra.oneHom_val_app A.exterior U r).symm
   refine Eq.trans (congrArg ((prodWedgeHom AF A A iF (𝟙 H) 0 n).val.app U)
     (Stacks.TensorSheafWorld.tensorSheafBifunctor_map_val_app_tensorSheafUnit Osharp
-      (𝟙_ (SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)))
+      (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)))
       (A.exteriorPower n) (GradedAlgebra.oneHom AF.exterior)
       (𝟙 (A.exteriorPower n)) U r b)) ?_
   refine Eq.trans (prodWedgeHomIdRight_val_app_tensorSheafUnit AF A iF 0 n U
@@ -737,7 +740,7 @@ morphism on the left. -/
 theorem epi_prodWedgeHom_zero_left (n : ℕ) : Epi (prodWedgeHom AF A A iF (𝟙 H) 0 n) := by
   have : Epi ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Osharp)).map
       ((GradedAlgebra.oneHom AF.exterior, 𝟙 (A.exteriorPower n)) :
-        (𝟙_ (SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)),
+        (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)),
           A.exteriorPower n) ⟶ (AF.exteriorPower 0, A.exteriorPower n)) ≫
       prodWedgeHom AF A A iF (𝟙 H) 0 n) := by
     rw [oneTensorId_comp_prodWedgeHom AF A iF n]
@@ -745,7 +748,7 @@ theorem epi_prodWedgeHom_zero_left (n : ℕ) : Epi (prodWedgeHom AF A A iF (𝟙
       eqToIso (congrArg A.exterior.piece (zero_add (n : ℤ)).symm)))
   exact epi_of_epi ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Osharp)).map
       ((GradedAlgebra.oneHom AF.exterior, 𝟙 (A.exteriorPower n)) :
-        (𝟙_ (SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)),
+        (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)),
           A.exteriorPower n) ⟶ (AF.exteriorPower 0, A.exteriorPower n)))
     (prodWedgeHom AF A A iF (𝟙 H) 0 n)
 
@@ -805,7 +808,7 @@ theorem epi_prodWedgeHomOfEq_zero_left (q n : ℕ) (h : 0 + q = n) :
 degree-zero wedge-product morphism `⋀^0 F ⊗ ⋀ⁿ H ⟶ ⋀ⁿ H` is an epimorphism. -/
 theorem exteriorImageFiltration_zero (n : ℕ) : exteriorImageFiltration AF A iF n 0 = ⊤ := by
   rw [exteriorImageFiltration_of_le AF A iF n 0 (Nat.zero_le n)]
-  exact @Subobject.imageSubobject_eq_top_of_epi _ _ _ _ _ _ _
+  exact @CategoryTheory.Subobject.imageSubobject_eq_top_of_epi _ _ _ _ _ _ _
     (epi_prodWedgeHomOfEq_zero_left AF A iF (n - 0) n (Nat.add_sub_cancel' (Nat.zero_le n)))
 
 end SheafOfModules
@@ -813,8 +816,9 @@ end SheafOfModules
 /-! ### The filtration of the relative forms of a morphism of schemes -/
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y S : Scheme.{u}}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The filtration of `Ω^n_{X/S}` by the forms pulled back from `Y`.** For `f : X ⟶ Y` over a
 base `S` the transitivity sequence `0 ⟶ f^*Ω_{Y/S} ⟶ Ω_{X/S} ⟶ Ω_{X/Y} ⟶ 0` induces on
@@ -825,12 +829,12 @@ base `S` the transitivity sequence `0 ⟶ f^*Ω_{Y/S} ⟶ Ω_{X/S} ⟶ Ω_{X/Y} 
 This is the filtration of the single sheaf `Ω^n_{X/S}` whose graded pieces
 [Stacks, Section 0FMK] identifies. -/
 noncomputable abbrev relativeDifferentialsExteriorFiltration (f : X ⟶ Y) (g : Y ⟶ S) (n k : ℕ) :
-    Subobject ((_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+    Subobject ((SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
       (relativeDifferentialsShortComplex f g).X₂).exteriorPower n) :=
-  _root_.SheafOfModules.exteriorImageFiltration
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+  SheafOfModules.exteriorImageFiltration
+    (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
       (relativeDifferentialsShortComplex f g).X₁)
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+    (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
       (relativeDifferentialsShortComplex f g).X₂)
     (relativeDifferentialsShortComplex f g).f n k
 
@@ -847,9 +851,10 @@ statement is proved at binders where the abelian structure is named. -/
 theorem relativeDifferentialsExteriorFiltration_spec (f : X ⟶ Y) (g : Y ⟶ S) (n : ℕ) :
     relativeDifferentialsExteriorFiltration f g n 0 = ⊤ ∧
       Antitone (relativeDifferentialsExteriorFiltration f g n) :=
-  ⟨_root_.SheafOfModules.exteriorImageFiltration_zero _ _ _ n,
-    _root_.SheafOfModules.exteriorImageFiltration_antitone _ _ _ n⟩
+  ⟨SheafOfModules.exteriorImageFiltration_zero _ _ _ n,
+    SheafOfModules.exteriorImageFiltration_antitone _ _ _ n⟩
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

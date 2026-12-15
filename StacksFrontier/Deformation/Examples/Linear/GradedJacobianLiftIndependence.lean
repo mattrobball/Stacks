@@ -103,9 +103,10 @@ related only by a truncated subtraction, so no such equation is available.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open MvPolynomial TensorProduct
+open _root_.MvPolynomial TensorProduct
 
 universe w u v t t₂ x y
 
@@ -134,7 +135,7 @@ theorem mul_aeval_pderiv_mem (𝒞 : ℕ → Submodule R S) [SetLike.GradedMonoi
     have hprod := SetLike.mul_mem_graded hp
       (aeval_mem_of_isWeightedHomogeneous 𝒞 x d hx hd)
     rwa [Nat.add_sub_cancel' hle] at hprod
-  · rw [hφ.pderiv_eq_zero_of_lt hlt, map_zero, mul_zero]
+  · rw [(IsWeightedHomogeneous.pderiv_eq_zero_of_lt hφ hlt), map_zero, mul_zero]
     exact zero_mem _
 
 end MvPolynomial
@@ -183,8 +184,8 @@ theorem mul_eq_zero_of_reduction_eq_zero
     (hsq : RingHom.ker (algebraMap A k) * RingHom.ker (algebraMap A k) = ⊥)
     {redₗ : Q →ₗ[A] P} (hredₗ : ∀ q : Q, redₗ q = red q) (hbcQ : IsBaseChange k redₗ)
     {z z' : Q} (hz : red z = 0) (hz' : red z' = 0) : z * z' = 0 := by
-  have hker := hbcQ.ker_eq_ker_algebraMap_smul_top
-    (SquareZeroRetraction.surjective_algebraMap hret)
+  have hker := (Stacks.IsBaseChange.ker_eq_ker_algebraMap_smul_top hbcQ
+    (SquareZeroRetraction.surjective_algebraMap hret))
   have hmem : ∀ w : Q, red w = 0 → w ∈ RingHom.ker (algebraMap A k) • (⊤ : Submodule A Q) :=
     fun w hw ↦ by rw [← hker, LinearMap.mem_ker, hredₗ]; exact hw
   refine Submodule.smul_induction_on (hmem z hz) ?_ fun w w' hw hw' ↦ ?_
@@ -641,3 +642,4 @@ end Independence
 end GradedDeformation
 
 end
+end Stacks

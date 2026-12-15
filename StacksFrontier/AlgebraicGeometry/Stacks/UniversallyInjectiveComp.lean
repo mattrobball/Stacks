@@ -44,15 +44,17 @@ fact that the comparison is an equivalence of the underlying categories
 * [Stacks Project, Tag 0CI4](https://stacks.math.columbia.edu/tag/0CI4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -64,16 +66,16 @@ Terminality of `Q` and of `P` gives a pre-morphism `d : Q ⟶ P` whose two compo
 equivalent to the identities by invertible 2-morphisms, and the map on points is unchanged by a
 2-morphism. -/
 theorem bijective_pointsMap_preHom {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
-    {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {P Q : Bicategory.TwoCommSq f g}
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q)
-    (c : Bicategory.TwoCommSq.PreHom P Q) :
+    {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {P Q : CategoryTheory.Bicategory.TwoCommSq f g}
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+    (c : CategoryTheory.Bicategory.TwoCommSq.PreHom P Q) :
     Function.Bijective (pointsMap B S hS c.hom) := by
   classical
   obtain ⟨d, -⟩ := Quotient.exists_rep (hP.from Q)
   obtain ⟨θ, -, -⟩ := Quotient.exact
-    (hP.hom_ext (Quotient.mk _ (c.comp d)) (Quotient.mk _ (Bicategory.TwoCommSq.PreHom.id P)))
+    (hP.hom_ext (Quotient.mk _ (c.comp d)) (Quotient.mk _ (CategoryTheory.Bicategory.TwoCommSq.PreHom.id P)))
   obtain ⟨ε, -, -⟩ := Quotient.exact
-    (hQ.hom_ext (Quotient.mk _ (d.comp c)) (Quotient.mk _ (Bicategory.TwoCommSq.PreHom.id Q)))
+    (hQ.hom_ext (Quotient.mk _ (d.comp c)) (Quotient.mk _ (CategoryTheory.Bicategory.TwoCommSq.PreHom.id Q)))
   have key : ∀ {𝒜 ℬ : Stack.AlgebraicStacks.{u, w} B S hS} (a : 𝒜 ⟶ ℬ) (b : ℬ ⟶ 𝒜)
       (θ : a ≫ b ⟶ 𝟙 𝒜), pointsMap B S hS b ∘ pointsMap B S hS a = id := fun a b θ => by
     rw [← pointsMap_comp, pointsMap_eq_of_hom₂ B S hS θ, pointsMap_id]
@@ -87,8 +89,8 @@ projection of one 2-fibre product of a cospan of algebraic stacks is injective o
 is the first projection of any other. -/
 theorem injective_pointsMap_fst_of_isTwoFibreProduct
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵}
-    {P Q : Bicategory.TwoCommSq f g} (hP : Bicategory.IsTwoFibreProduct P)
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    {P Q : CategoryTheory.Bicategory.TwoCommSq f g} (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (h : Function.Injective (AlgebraicStacks.pointsMap B S hS Q.fst)) :
     Function.Injective (AlgebraicStacks.pointsMap B S hS P.fst) := by
   classical
@@ -118,8 +120,9 @@ theorem universallyInjective_comp {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S h
     rw [AlgebraicStacks.pointsMap_comp]
     exact (hg 𝒲 k Q hQ).comp (hf Q.pt Q.snd R hR)
   exact injective_pointsMap_fst_of_isTwoFibreProduct B S hS hP
-    (Bicategory.isTwoFibreProduct_pasteSnd Q hQ R hR) hTfst
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd Q hQ R hR) hTfst
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -55,21 +55,23 @@ instance has to be found for a projection of a structure built in a proof.
 * [Stacks Project, Tag 057I](https://stacks.math.columbia.edu/tag/057I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Morphisms Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Morphisms _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.ConnectedComponentSection
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism together with a section, as a `AlgebraicGeometry.ConnectedAlongSection`. -/
-abbrev ofSection {X Y : Scheme.{u}} (F : X ⟶ Y) (s : Y ⟶ X) (hs : s ≫ F = 𝟙 Y) :
+abbrev ofSection {X Y : AlgebraicGeometry.Scheme.{u}} (F : X ⟶ Y) (s : Y ⟶ X) (hs : s ≫ F = 𝟙 Y) :
     ConnectedAlongSection.{u} := ⟨X, Y, F, s, hs⟩
 
 /-- The base change of `f : X ⟶ Y` along `k : P ⟶ Y`, sectioned by a factorization `t` of `k`
 through `f`. -/
-noncomputable abbrev sectionedPullback {X Y P : Scheme.{u}} (f : X ⟶ Y) (k : P ⟶ Y)
+noncomputable abbrev sectionedPullback {X Y P : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (k : P ⟶ Y)
     (t : P ⟶ X) (ht : t ≫ f = k) : ConnectedAlongSection.{u} :=
   ofSection (pullback.snd f k)
     (pullback.lift t (𝟙 P) (ht.trans (Category.id_comp k).symm)) (pullback.lift_snd _ _ _)
@@ -81,56 +83,56 @@ theorem fiberComponent_eq_connectedComponent (D : ConnectedAlongSection.{u}) (z 
 
 /-- **Stacks Project, Tag 055P**, in the shape of `AlgebraicGeometry.Statement055P`. -/
 theorem isLocallyConstructible_locus (h055P : Statement055P.{u})
-    (D : ConnectedAlongSection.{u}) (hlfp : LocallyOfFinitePresentation D.f)
-    (hqc : QuasiCompact D.f) (hqs : QuasiSeparated D.f) :
+    (D : ConnectedAlongSection.{u}) (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation D.f)
+    (hqc : AlgebraicGeometry.QuasiCompact D.f) (hqs : AlgebraicGeometry.QuasiSeparated D.f) :
     IsLocallyConstructible D.locus := @h055P D hlfp hqc hqs
 
 /-- **Stacks Project, Tag 055R**, in the shape of `AlgebraicGeometry.Statement055R`. -/
 theorem isOpen_locus (h055R : Statement055R.{u}) (D : ConnectedAlongSection.{u})
-    (hfp : FinitePresentation D.f) (hflat : Flat D.f)
-    (hred : GeometricallyReduced D.f) : IsOpen D.locus := @h055R D hfp hflat hred
+    (hfp : FinitePresentation D.f) (hflat : AlgebraicGeometry.Flat D.f)
+    (hred : AlgebraicGeometry.GeometricallyReduced D.f) : IsOpen D.locus := @h055R D hfp hflat hred
 
 /-- Granted Tag 055R, the locus of a sectioned base change of a flat, finitely presented
 morphism with geometrically reduced fibres is open. -/
 theorem sectionedPullback_locus_isOpen (h055R : Statement055R.{u})
-    {X Y P : Scheme.{u}} (f : X ⟶ Y) (k : P ⟶ Y) (t : P ⟶ X) (ht : t ≫ f = k)
-    (hfp : FinitePresentation f) (hflat : Flat f)
-    (hreduced : ∀ y : Y, GeometricallyReduced (f.fiberToSpecResidueField y)) :
+    {X Y P : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (k : P ⟶ Y) (t : P ⟶ X) (ht : t ≫ f = k)
+    (hfp : FinitePresentation f) (hflat : AlgebraicGeometry.Flat f)
+    (hreduced : ∀ y : Y, AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)) :
     IsOpen (sectionedPullback f k t ht).locus := by
-  let : LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
-  let : QuasiCompact f := hfp.quasiCompact
-  let : QuasiSeparated f := hfp.quasiSeparated
-  let : Flat f := hflat
-  let : GeometricallyReduced f := geometricallyReduced_of_fibers f hreduced
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
+  let : AlgebraicGeometry.QuasiCompact f := hfp.quasiCompact
+  let : AlgebraicGeometry.QuasiSeparated f := hfp.quasiSeparated
+  let : AlgebraicGeometry.Flat f := hflat
+  let : AlgebraicGeometry.GeometricallyReduced f := geometricallyReduced_of_fibers f hreduced
   exact isOpen_locus h055R _
     (FinitePresentation.mk inferInstance inferInstance inferInstance)
     inferInstance inferInstance
 
 /-- A point in the image of the fibre inclusion over `y` lies over `y`. -/
-private theorem apply_eq_of_fiberι_eq {X Y : Scheme.{u}} (F : X ⟶ Y) {y : Y} {x : F.fiber y}
+private theorem apply_eq_of_fiberι_eq {X Y : AlgebraicGeometry.Scheme.{u}} (F : X ⟶ Y) {y : Y} {x : F.fiber y}
     {a : X} (h : F.fiberι y x = a) : F a = y := by
   have : a ∈ Set.range (F.fiberι y) := ⟨x, h⟩
   rw [F.range_fiberι] at this
   simpa using this
 
 /-- A section of `F` sends each point of the base to a point lying over it. -/
-private theorem apply_section {X Y : Scheme.{u}} {F : X ⟶ Y} {s : Y ⟶ X} (hs : s ≫ F = 𝟙 Y)
+private theorem apply_section {X Y : AlgebraicGeometry.Scheme.{u}} {F : X ⟶ Y} {s : Y ⟶ X} (hs : s ≫ F = 𝟙 Y)
     (y : Y) : F (s y) = y := by
   simpa using congrArg (fun m : Y ⟶ Y => m y) hs
 
 /-- The two projections of a pullback agree on points after composing with the structure maps. -/
-private theorem pullback_condition_apply {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z)
+private theorem pullback_condition_apply {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z)
     (e : ↥(pullback f g)) : f (pullback.fst f g e) = g (pullback.snd f g e) := by
   simpa using congrArg (fun φ : pullback f g ⟶ Z => φ e) (pullback.condition (f := f) (g := g))
 
 /-- A point whose fibre is geometrically connected lies in the sectioned locus `X⁰`. -/
 theorem mem_locus_of_geometricallyConnected_fiber (D : ConnectedAlongSection.{u}) (z : D.Y)
-    (hconn : GeometricallyConnected (D.f.fiberToSpecResidueField z)) (e : D.X)
+    (hconn : AlgebraicGeometry.GeometricallyConnected (D.f.fiberToSpecResidueField z)) (e : D.X)
     (he : D.f e = z) : e ∈ D.locus := by
   subst he
-  let : GeometricallyConnected (D.f.fiberToSpecResidueField (D.f e)) := hconn
+  let : AlgebraicGeometry.GeometricallyConnected (D.f.fiberToSpecResidueField (D.f e)) := hconn
   have : ConnectedSpace (D.f.fiber (D.f e)) :=
-    GeometricallyConnected.connectedSpace_of_subsingleton
+    AlgebraicGeometry.GeometricallyConnected.connectedSpace_of_subsingleton
       (f := D.f.fiberToSpecResidueField (D.f e))
   refine (D.mem_locus e).mpr ⟨D.f e, D.f.asFiber e, ?_, D.f.fiberι_asFiber e⟩
   rw [fiberComponent_eq_connectedComponent, PreconnectedSpace.connectedComponent_eq_univ]
@@ -138,9 +140,9 @@ theorem mem_locus_of_geometricallyConnected_fiber (D : ConnectedAlongSection.{u}
 
 /-- Every point of a geometrically connected fibre of `f` lies in the locus of the sectioned
 base change of `f` along a map through which the section factors. -/
-theorem mem_sectionedPullback_locus_of_fiber {X Y P : Scheme.{u}} (f : X ⟶ Y) (k : P ⟶ Y)
+theorem mem_sectionedPullback_locus_of_fiber {X Y P : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (k : P ⟶ Y)
     (t : P ⟶ X) (ht : t ≫ f = k) (y : Y)
-    (hconn : GeometricallyConnected (f.fiberToSpecResidueField y))
+    (hconn : AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField y))
     (e : ↥(pullback f k)) (he : (pullback.fst f k ≫ f) e = y) :
     e ∈ (sectionedPullback f k t ht).locus := by
   have hy : k ((pullback.snd f k) e) = y := (pullback_condition_apply f k e).symm.trans he
@@ -152,7 +154,7 @@ theorem mem_sectionedPullback_locus_of_fiber {X Y P : Scheme.{u}} (f : X ⟶ Y) 
 `f` along `k` is the preimage, under a cartesian comparison map over `π`, of the locus of the
 base change along `g`. -/
 @[sga "3 VIB 4.2" "more general"]
-theorem sectionedPullback_locus_eq_preimage {X Y Z P : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y)
+theorem sectionedPullback_locus_eq_preimage {X Y Z P : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y)
     (σ : Z ⟶ X) (hσ : σ ≫ f = g) (π : P ⟶ Z) (k : P ⟶ Y)
     (ht : (π ≫ σ) ≫ f = k) (m : pullback f k ⟶ pullback f g)
     (hm : IsPullback m (pullback.snd f k) (pullback.snd f g) π)
@@ -174,7 +176,7 @@ theorem sectionedPullback_locus_eq_preimage {X Y Z P : Scheme.{u}} (f : X ⟶ Y)
 
 /-- The loci attached to two sections of one morphism agree over any set of base points at
 which the two sections select the same fibrewise connected component. -/
-theorem locus_congr_of_cross_component {X Y : Scheme.{u}} (F : X ⟶ Y) (s₀ s₁ : Y ⟶ X)
+theorem locus_congr_of_cross_component {X Y : AlgebraicGeometry.Scheme.{u}} (F : X ⟶ Y) (s₀ s₁ : Y ⟶ X)
     (hs₀ : s₀ ≫ F = 𝟙 Y) (hs₁ : s₁ ≫ F = 𝟙 Y) (S : Set Y)
     (hcross₀₁ : ∀ y ∈ S, (ofSection F s₀ hs₀).sectionPoint y ∈
       connectedComponent ((ofSection F s₁ hs₁).sectionPoint y))
@@ -197,7 +199,7 @@ theorem locus_congr_of_cross_component {X Y : Scheme.{u}} (F : X ⟶ Y) (s₀ s�
 
 /-- If the value of one section lies in the locus attached to another section, then the two
 sections select the same fibrewise connected component there. -/
-theorem sectionPoint_mem_connectedComponent_of_mem_locus {X Y : Scheme.{u}} (F : X ⟶ Y)
+theorem sectionPoint_mem_connectedComponent_of_mem_locus {X Y : AlgebraicGeometry.Scheme.{u}} (F : X ⟶ Y)
     (s₀ s₁ : Y ⟶ X) (hs₀ : s₀ ≫ F = 𝟙 Y) (hs₁ : s₁ ≫ F = 𝟙 Y) (y : Y)
     (h : s₀ y ∈ (ofSection F s₁ hs₁).locus) :
     (ofSection F s₀ hs₀).sectionPoint y ∈
@@ -216,10 +218,10 @@ theorem sectionPoint_mem_connectedComponent_of_mem_locus {X Y : Scheme.{u}} (F :
 /-- Granted Tag 055R, the two tautological sections of the base change of `f` along
 `Z ×_Y Z ⟶ Y` select the same fibrewise connected component over a neighbourhood of `y`. -/
 theorem exists_nhd_cross_section (h055R : Statement055R.{u})
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) (y : Y)
-    (hfp : FinitePresentation f) (hflat : Flat f) [IsFiniteLocallyFree g]
-    (hreduced : ∀ y' : Y, GeometricallyReduced (f.fiberToSpecResidueField y'))
-    (hconnected : GeometricallyConnected (f.fiberToSpecResidueField y))
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) (y : Y)
+    (hfp : FinitePresentation f) (hflat : AlgebraicGeometry.Flat f) [IsFiniteLocallyFree g]
+    (hreduced : ∀ y' : Y, AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y'))
+    (hconnected : AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField y))
     {σ : Z ⟶ X} (hk₀ : (pullback.fst g g ≫ σ) ≫ f = pullback.fst g g ≫ g)
     (hk₁ : (pullback.snd g g ≫ σ) ≫ f = pullback.fst g g ≫ g) :
     ∃ V : Set Y, IsOpen V ∧ y ∈ V ∧ ∀ w : ↥(pullback g g),
@@ -233,8 +235,8 @@ theorem exists_nhd_cross_section (h055R : Statement055R.{u})
               (pullback.fst g g ≫ σ) hk₀).sectionPoint w) := by
   have hflf :=
     (isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation g).mp inferInstance
-  let : IsFinite g := hflf.1
-  let : IsFinite (pullback.fst g g ≫ g) := inferInstance
+  let : AlgebraicGeometry.IsFinite g := hflf.1
+  let : AlgebraicGeometry.IsFinite (pullback.fst g g ≫ g) := inferInstance
   have hO : IsOpen ((sectionedPullback f (pullback.fst g g ≫ g)
       (pullback.fst g g ≫ σ) hk₀).s ⁻¹'
       (sectionedPullback f (pullback.fst g g ≫ g) (pullback.snd g g ≫ σ) hk₁).locus) :=
@@ -266,3 +268,4 @@ theorem exists_nhd_cross_section (h055R : Statement055R.{u})
 end AlgebraicGeometry.ConnectedComponentSection
 
 end
+end Stacks

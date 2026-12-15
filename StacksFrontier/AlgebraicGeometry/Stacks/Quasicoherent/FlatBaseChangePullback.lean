@@ -67,9 +67,10 @@ The module sections are pinned to the universe `u` of the schemes, as the compar
 * [Stacks Project, Tag 07AQ](https://stacks.math.columbia.edu/tag/07AQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u w
 
@@ -83,7 +84,7 @@ over the structure sheaf of a category fibred in groupoids: local quasi-coherenc
 `AlgebraicGeometry.Stack.isLocallyQuasicoherent_of_iso` and the flat base change property by
 `AlgebraicGeometry.Stack.hasFlatBaseChangeProperty_of_iso`. -/
 theorem isLocallyQuasicoherentWithFlatBaseChange_of_iso {𝒳 : Type*} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {F G : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)).obj} (e : F ≅ G)
     (hF : IsLocallyQuasicoherentWithFlatBaseChange B E h S hS p hp F) :
@@ -115,12 +116,12 @@ theorem isLocallyQuasicoherentWithFlatBaseChange_stackModulePresheafPullback
     (hF : IsLocallyQuasicoherentWithFlatBaseChange B E h S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids F)
     (hfbc : HasFlatBaseChangeProperty B E h S hS
-      (CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS g.hom) (etaleTopology B)
       (etaleTopology_le_topology B)
       ((stackModulePresheafPullback.{u, w, u} B S hS g).obj F)) :
     IsLocallyQuasicoherentWithFlatBaseChange B E h S hS
-      (CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS g.hom)
       ((stackModulePresheafPullback.{u, w, u} B S hS g).obj F) :=
   ⟨isLocallyQuasicoherent_stackModulePresheafPullback B E h S hS g F hF.1, hfbc⟩
@@ -128,3 +129,4 @@ theorem isLocallyQuasicoherentWithFlatBaseChange_stackModulePresheafPullback
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

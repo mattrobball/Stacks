@@ -20,6 +20,7 @@ some prime fails to contain `I`, which forces `I ≠ ⊥`.
 Dedekind domains satisfy both hypotheses, so the statements are recorded for them as well.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- In a ring of Krull dimension at most one, any prime containing a nonzero ideal `I` is already
@@ -38,7 +39,7 @@ theorem PrimeSpectrum.finite_zeroLocus {A : Type*} [CommRing A] [IsNoetherianRin
     (PrimeSpectrum.zeroLocus (I : Set A)).Finite :=
   Set.Finite.subset (Set.Finite.preimage (fun _ _ _ _ h ↦ PrimeSpectrum.ext h)
       (Ideal.finite_minimalPrimes_of_isNoetherianRing A I))
-    fun q hq ↦ Ideal.isMinimalPrime_of_ne_bot hI q.isPrime ((mem_zeroLocus _ _).mp hq)
+    fun q hq ↦ Ideal.isMinimalPrime_of_ne_bot hI q.isPrime ((_root_.PrimeSpectrum.mem_zeroLocus _ _).mp hq)
 
 /-- **Every proper closed subset of the prime spectrum of a Noetherian ring of Krull dimension at
 most one is finite.** Properness is what rules out the vanishing locus of the zero ideal, which is
@@ -46,7 +47,7 @@ the whole space. -/
 theorem PrimeSpectrum.finite_of_isClosed_of_ne_univ {A : Type*} [CommRing A] [IsNoetherianRing A]
     [Ring.DimensionLEOne A] {Z : Set (PrimeSpectrum A)} (hZ : IsClosed Z) (hZ' : Z ≠ Set.univ) :
     Z.Finite := by
-  obtain ⟨I, rfl⟩ := (isClosed_iff_zeroLocus_ideal Z).mp hZ
+  obtain ⟨I, rfl⟩ := (_root_.PrimeSpectrum.isClosed_iff_zeroLocus_ideal Z).mp hZ
   obtain ⟨p, hp⟩ := (Set.ne_univ_iff_exists_notMem _).mp hZ'
   refine finite_zeroLocus fun h ↦ hp ?_
   rw [h]
@@ -64,3 +65,4 @@ theorem IsDedekindDomain.finite_of_isClosed_of_ne_univ {A : Type*} [CommRing A]
   PrimeSpectrum.finite_of_isClosed_of_ne_univ hZ hZ'
 
 end
+end Stacks

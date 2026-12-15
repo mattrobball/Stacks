@@ -62,15 +62,17 @@ are wanted here.
 * [Stacks Project, Tag 0DJ7](https://stacks.math.columbia.edu/tag/0DJ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 open scoped ChangeOfRings
 
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-! ### Scalar multiplication through derived functors -/
 
@@ -382,7 +384,7 @@ theorem exists_unique_ringBaseChangeCohomologyMap
       Tg.isLeftDerived Th.isLeftDerived).2.val
     let H := baseChangeCohomology (R := R) (R' := R') K n
     let H' := (DerivedCategory.homologyFunctor (ModuleCat.{u} A') n).obj K'
-    let e' := ((ModuleCat.restrictScalars i).mapDerivedCategoryHomologyIso n).app K'
+    let e' := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars i) n)).app K'
     ∃! b : (ModuleCat.extendScalars k).obj H ⟶ H',
       ∀ m : H,
         b.hom ((1 : A') ⊗ₜ[B, k] m) =
@@ -406,7 +408,7 @@ theorem exists_unique_ringBaseChangeCohomologyMap
       rw [← Category.assoc, τ.naturality]
       change (τ.app K ≫ C.map (Th.functor.map (a • 𝟙 K))) ≫ C.map φ = _
       rw [Category.assoc, ← C.map_comp, hφ, C.map_comp, Category.assoc]
-    have hn := ((ModuleCat.restrictScalars i).mapDerivedCategoryHomologyIso n).hom.naturality
+    have hn := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars i) n)).hom.naturality
       (h a • 𝟙 K')
     let _ := DerivedCategory.homologyFunctor_linear (C := ModuleCat.{u} A') A' n
     have hnat : J.map (((ModuleCat.restrictScalars f).mapDerivedCategory ⋙ Tg.functor).map
@@ -415,7 +417,7 @@ theorem exists_unique_ringBaseChangeCohomologyMap
       rw [← Category.assoc, ← J.map_comp, hd, J.map_comp, Category.assoc]
       change _ ≫ ((((ModuleCat.restrictScalars i).mapDerivedCategory ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map (h a • 𝟙 K')) ≫
-          ((ModuleCat.restrictScalars i).mapDerivedCategoryHomologyIso n).hom.app K') = _
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars i) n)).hom.app K') = _
       rw [hn]
       dsimp only [Functor.comp_map]
       rw [Functor.map_smul, CategoryTheory.Functor.map_id]
@@ -453,3 +455,4 @@ theorem exists_unique_ringBaseChangeCohomologyMap
 end RingTheory.TorIndependence
 
 end
+end Stacks

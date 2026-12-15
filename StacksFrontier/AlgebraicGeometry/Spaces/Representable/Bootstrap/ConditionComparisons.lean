@@ -39,15 +39,17 @@ groupoid shape of condition (1), and condition (3), from the pre-relation shape 
 * [Stacks Project, Tag 04S6](https://stacks.math.columbia.edu/tag/04S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {A : AlgebraicSpaces C S hS}
 
 /-- The target map of the pre-relation of a groupoid in algebraic spaces is the groupoid's own
@@ -78,8 +80,9 @@ theorem theorem04S6Quotient_of_quotientSheaf
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The two shapes of condition (3) of [Stacks, Tag 04S6] are equivalent:
 `AlgebraicGeometry.Stack.Bootstrap04S6Spaces` holds if and only if
@@ -100,3 +103,4 @@ theorem bootstrap04S6Spaces_of_quotientSheaf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

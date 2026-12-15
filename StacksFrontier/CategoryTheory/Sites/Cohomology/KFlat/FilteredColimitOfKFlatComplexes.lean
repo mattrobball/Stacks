@@ -79,7 +79,8 @@ all three are instances: the first two come from `SheafOfModules.instAbelian` an
 third from `Mathlib/Algebra/Category/ModuleCat/Sheaf/Colimits.lean`.
 -/
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe w v u
 
@@ -454,3 +455,4 @@ theorem colim_of_system_KFlat_isKFlat (D : SystemOfComplexes (ringSheaf O))
     (fun E hE => CochainComplex.KFlat.acyclic_colimit E hE) D hD
 
 end SheafTensor
+end Stacks

@@ -40,10 +40,11 @@ every irreducible component of `Spec C^∧` lying over it. This is the commutati
 * [Stacks Project, Tag 07C0](https://stacks.math.columbia.edu/tag/07C0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -71,7 +72,7 @@ theorem extendedMaximalIdeal_eq_maximalIdeal_of_isRegularRingHom
   have : IsRegularRing ((maximalIdeal R).Fiber R') :=
     isRegularRing_of_isGeometricallyRegular hfib.2
   have : IsRegularRing (R' ⧸ extendedMaximalIdeal R R') :=
-    IsRegularRing.of_ringEquiv ((maximalIdeal R).quotientMapRingEquivFiber (R' := R')).symm
+    IsRegularRing.of_ringEquiv ((Stacks.Ideal.quotientMapRingEquivFiber (maximalIdeal R) (R' := R'))).symm
   have : Nontrivial (R' ⧸ extendedMaximalIdeal R R') :=
     Ideal.Quotient.nontrivial_iff.mpr (IsLocalRing.map_maximalIdeal_lt_top _).ne
   have : IsLocalRing (R' ⧸ extendedMaximalIdeal R R') :=
@@ -147,3 +148,4 @@ theorem length_localization_comap_eq_of_isGRing
     ((isGRing_iff_isRegularRingHom_completion C).mp hC) P hP
 
 end
+end Stacks

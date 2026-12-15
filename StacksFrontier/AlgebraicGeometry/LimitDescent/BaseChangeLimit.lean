@@ -57,16 +57,18 @@ towards `X` is read off at the terminal object `Over.mk (𝟙 i)` of `Over i`.
 
 @[expose] public section
 
+namespace Stacks
 universe v uI u
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.LimitDescent
+open scoped _root_.AlgebraicGeometry
 
 attribute [local simp] pullback.lift_fst pullback.lift_snd
   pullback.lift_fst_assoc pullback.lift_snd_assoc
 
-variable {I : Type uI} [Category.{v} I] (D : I ⥤ Scheme.{u}) (c : Cone D) (i : I)
+variable {I : Type uI} [Category.{v} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (i : I)
   (X : Over (D.obj i))
 
 /-! ### The diagram of base changes -/
@@ -94,7 +96,7 @@ lemma bcMap_snd {j k : Over i} (g : j ⟶ k) :
 
 /-- The diagram of base changes `j ↦ X ×_{D i} D j`, indexed by the objects of `I` over `i`. -/
 @[reducible]
-noncomputable def bcDiagram : Over i ⥤ Scheme.{u} where
+noncomputable def bcDiagram : Over i ⥤ AlgebraicGeometry.Scheme.{u} where
   obj j := pullback X.hom (D.map j.hom)
   map g := bcMap D i X g
   map_id j := pullback.hom_ext (by simp) (by simp)
@@ -247,27 +249,27 @@ lemma isPullback_bcMap {j k : Over i} (g : j ⟶ k) :
 
 /-- If the transition morphisms of `D` are affine, then so are those of the diagram of base
 changes. -/
-instance isAffineHom_bcMap [∀ {j k : I} (g : j ⟶ k), IsAffineHom (D.map g)]
-    {j k : Over i} (g : j ⟶ k) : IsAffineHom (bcMap D i X g) :=
+instance isAffineHom_bcMap [∀ {j k : I} (g : j ⟶ k), AlgebraicGeometry.IsAffineHom (D.map g)]
+    {j k : Over i} (g : j ⟶ k) : AlgebraicGeometry.IsAffineHom (bcMap D i X g) :=
   MorphismProperty.of_isPullback (isPullback_bcMap D i X g) inferInstance
 
 /-- If the transition morphisms of `D` are affine, then so are those of `bcDiagram D i X`. -/
-instance isAffineHom_bcDiagram_map [∀ {j k : I} (g : j ⟶ k), IsAffineHom (D.map g)]
-    {j k : Over i} (g : j ⟶ k) : IsAffineHom ((bcDiagram D i X).map g) :=
+instance isAffineHom_bcDiagram_map [∀ {j k : I} (g : j ⟶ k), AlgebraicGeometry.IsAffineHom (D.map g)]
+    {j k : Over i} (g : j ⟶ k) : AlgebraicGeometry.IsAffineHom ((bcDiagram D i X).map g) :=
   isAffineHom_bcMap D i X g
 
 /-- If the transition morphisms of `D` are affine and `X` is quasi-compact, then every stage of
 `bcDiagram D i X` is quasi-compact. -/
-instance compactSpace_bcDiagram_obj [∀ {j k : I} (g : j ⟶ k), IsAffineHom (D.map g)]
+instance compactSpace_bcDiagram_obj [∀ {j k : I} (g : j ⟶ k), AlgebraicGeometry.IsAffineHom (D.map g)]
     [CompactSpace X.left] (j : Over i) : CompactSpace ((bcDiagram D i X).obj j) :=
-  QuasiCompact.compactSpace_of_compactSpace (pullback.fst X.hom (D.map j.hom))
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst X.hom (D.map j.hom))
 
 /-- If the transition morphisms of `D` are affine and `X` is quasi-separated, then every stage of
 `bcDiagram D i X` is quasi-separated. -/
-instance quasiSeparatedSpace_bcDiagram_obj [∀ {j k : I} (g : j ⟶ k), IsAffineHom (D.map g)]
+instance quasiSeparatedSpace_bcDiagram_obj [∀ {j k : I} (g : j ⟶ k), AlgebraicGeometry.IsAffineHom (D.map g)]
     [QuasiSeparatedSpace X.left] (j : Over i) :
     QuasiSeparatedSpace ((bcDiagram D i X).obj j) :=
-  quasiSeparatedSpace_of_quasiSeparated (pullback.fst X.hom (D.map j.hom))
+  AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst X.hom (D.map j.hom))
 
 /-- The natural family of morphisms from the base-changed diagram to the stage `D i`. -/
 @[simps]
@@ -278,3 +280,4 @@ noncomputable def bcToBase : bcDiagram D i X ⟶ (Functor.const (Over i)).obj (D
     rw [← Category.assoc, bcMap_fst]
 
 end AlgebraicGeometry.LimitDescent
+end Stacks

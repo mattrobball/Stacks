@@ -108,7 +108,7 @@ source written the second way, and the squares and the top row are restated thro
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules Stacks.Immersion Stacks.Thickenings
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
@@ -125,7 +125,7 @@ monomorphisms, `v : A ⟶ Q₁` a cokernel of `u : K ⟶ A`, `b : B ⟶ P` a cok
 and `p : B ⟶ Q` a cokernel of `u ≫ a`. Then the induced maps `l : A/K ⟶ B/K` and
 `m : B/K ⟶ B/A` form a short exact sequence `0 ⟶ A/K ⟶ B/K ⟶ B/A ⟶ 0`. The exactness
 hypotheses are stated as the minimal ones the chase uses. -/
-theorem shortExact_of_quotients {u : K ⟶ A} {v : A ⟶ Q₁} {a : A ⟶ B} {b : B ⟶ P}
+theorem _root_.Stacks.CategoryTheory.ShortComplex.shortExact_of_quotients {u : K ⟶ A} {v : A ⟶ Q₁} {a : A ⟶ B} {b : B ⟶ P}
     {p : B ⟶ Q} {l : Q₁ ⟶ Q} {m : Q ⟶ P} [Epi v] [Mono a] [Epi b] [Epi p]
     (huv : u ≫ v = 0) (hab : a ≫ b = 0) (hexab : (ShortComplex.mk a b hab).Exact)
     (hp : (u ≫ a) ≫ p = 0) (hexp : (ShortComplex.mk (u ≫ a) p hp).Exact)
@@ -291,7 +291,7 @@ theorem shortExact_pullback_kernelSequence :
     ((ShortComplex.mk (kernel.ι D.bundleYX.conormalSurjection) D.bundleYX.conormalSurjection
       (kernel.condition _)).map (Scheme.Modules.pullback i)).ShortExact := by
   have := isFiniteLocallyFree_conormalModule j hj
-  exact Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree i _
+  exact AlgebraicGeometry.Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree i _
     D.bundleYX.shortExact_kernel_surjection
 
 /-- The pulled-back surjection `i^*(𝒩'')^∨ ⟶ i^*𝒞_{Y/X}` is an epimorphism. -/
@@ -522,7 +522,7 @@ theorem shortExact_excessLeft_excessRight :
   have := htop.epi_g
   have := (D.shortExact_dualMap_excessMap hj).epi_g
   have := D.epi_pullback_map_conormalSurjection hj
-  exact ShortComplex.shortExact_of_quotients D.pullback_map_kernel_ι_comp_conormalSurjection
+  exact CategoryTheory.ShortComplex.shortExact_of_quotients D.pullback_map_kernel_ι_comp_conormalSurjection
     D.dualLeftHom_comp_dualRight htop.exact
     (D.excessDualMap_comp_dualMap_kernel_ι hj) (D.exact_excessDualMap hj)
     (D.pullback_map_conormalSurjection_comp_excessLeft hj)

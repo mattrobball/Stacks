@@ -34,27 +34,30 @@ a flat local homomorphism of local rings, hence faithfully flat by
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The target of a flat surjective morphism of schemes with reduced source is reduced. -/
 @[stacks 06QM, sga "3 VIB 2.1.2" "partial"]
-lemma isReduced_of_flat_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Flat f] [Surjective f] [IsReduced X] : IsReduced Y := by
-  refine @isReduced_of_isReduced_stalk Y (fun y => ?_)
+lemma isReduced_of_flat_of_surjective {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsReduced X] : AlgebraicGeometry.IsReduced Y := by
+  refine @AlgebraicGeometry.isReduced_of_isReduced_stalk Y (fun y => ?_)
   obtain ⟨x, rfl⟩ := f.surjective y
   have hff : (f.stalkMap x).hom.FaithfullyFlat := by
     let : Algebra (Y.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
     have : Module.Flat (Y.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
-      Flat.stalkMap f x
+      AlgebraicGeometry.Flat.stalkMap f x
     have : IsLocalHom
         (algebraMap (Y.presheaf.stalk (f.base x)) (X.presheaf.stalk x)) :=
       inferInstanceAs (IsLocalHom (f.stalkMap x).hom)
     exact Module.FaithfullyFlat.of_flat_of_isLocalHom
-  exact hff.isReduced
+  exact (RingHom.FaithfullyFlat.isReduced hff)
 
 end AlgebraicGeometry
+end Stacks

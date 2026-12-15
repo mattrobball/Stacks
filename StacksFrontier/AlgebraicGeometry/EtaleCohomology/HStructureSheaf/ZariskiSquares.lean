@@ -42,11 +42,13 @@ and every function on `V₀ ∩ V₁` is the sum of a function on `V₀` and a f
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' v u
 
 namespace CategoryTheory.Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 variable {C : Type*} [Category* C]
 
@@ -100,8 +102,9 @@ theorem isPullback_map_of_isSheafFor_pair (F : Cᵒᵖ ⥤ Type w) {X U V W : C}
 end CategoryTheory.Presieve
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Open subschemes of objects of the site -/
 
@@ -132,7 +135,7 @@ def openSubHomOfLE (W : BigHOver B S hS) {V V' : ((BigHOver.toScheme B S hS).obj
   Over.homMk (ObjectProperty.homMk (((BigHOver.toScheme B S hS).obj W).homOfLE h)) (by
     apply ObjectProperty.hom_ext
     change ((BigHOver.toScheme B S hS).obj W).homOfLE h ≫ (V'.ι ≫ W.hom.hom) = V.ι ≫ W.hom.hom
-    rw [← Category.assoc, Scheme.homOfLE_ι])
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι])
 
 /-- The underlying morphism of schemes of `openSubHomOfLE W h` is the inclusion of opens
 `homOfLE h`. -/
@@ -149,7 +152,7 @@ theorem toScheme_map_openSubHomOfLE (W : BigHOver B S hS)
 theorem openSubHomOfLE_openSubι (W : BigHOver B S hS)
     {V V' : ((BigHOver.toScheme B S hS).obj W).Opens} (h : V ≤ V') :
     openSubHomOfLE W h ≫ openSubι W V' = openSubι W V :=
-  (BigHOver.toScheme B S hS).map_injective (Scheme.homOfLE_ι _ h)
+  (BigHOver.toScheme B S hS).map_injective (AlgebraicGeometry.Scheme.homOfLE_ι _ h)
 
 /-- The inclusion of an open subscheme of an object of the site is a monomorphism. -/
 instance (W : BigHOver B S hS) (V : ((BigHOver.toScheme B S hS).obj W).Opens) :
@@ -175,7 +178,7 @@ theorem isPullback_twoOpensSquare (W : BigHOver B S hS)
     (V₀ V₁ : ((BigHOver.toScheme B S hS).obj W).Opens) :
     IsPullback (openSubHomOfLE W (inf_le_left : V₀ ⊓ V₁ ≤ V₀))
       (openSubHomOfLE W (inf_le_right : V₀ ⊓ V₁ ≤ V₁)) (openSubι W V₀) (openSubι W V₁) :=
-  IsPullback.of_map_of_faithful (BigHOver.toScheme B S hS) (isPullback_opens_inf V₀ V₁)
+  IsPullback.of_map_of_faithful (BigHOver.toScheme B S hS) (AlgebraicGeometry.isPullback_opens_inf V₀ V₁)
 
 /-- **An fppf sheaf sends the square of two covering opens to a cartesian square of sets.** -/
 theorem isPullback_map_twoOpensSquare (W : BigHOver B S hS)
@@ -185,13 +188,13 @@ theorem isPullback_map_twoOpensSquare (W : BigHOver B S hS)
       (F.map (openSubHomOfLE W (inf_le_left : V₀ ⊓ V₁ ≤ V₀)).op)
       (F.map (openSubHomOfLE W (inf_le_right : V₀ ⊓ V₁ ≤ V₁)).op) := by
   let E : PreZeroHypercover.{u + 1} W :=
-    ⟨ULift.{u + 1} Bool, Presieve.pairObj (U := openSub W V₀) (V := openSub W V₁),
-      Presieve.pairHom (openSubι W V₀) (openSubι W V₁)⟩
+    ⟨ULift.{u + 1} Bool, CategoryTheory.Presieve.pairObj (U := openSub W V₀) (V := openSub W V₁),
+      CategoryTheory.Presieve.pairHom (openSubι W V₀) (openSubι W V₁)⟩
   have hE : (E.map (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.fppfPrecoverage ((BigHOver.toScheme B S hS).obj W) := by
-    refine Scheme.zariskiPrecoverage_le_fppfPrecoverage _ ?_
-    change Presieve.ofArrows _ _ ∈ Scheme.precoverage @IsOpenImmersion _
-    rw [Scheme.ofArrows_mem_precoverage_iff]
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigHOver.toScheme B S hS).obj W) := by
+    refine AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ ?_
+    change Presieve.ofArrows _ _ ∈ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.IsOpenImmersion _
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, fun c ↦ ?_⟩
     · have hx : x ∈ V₀ ⊔ V₁ := by
         rw [hV]
@@ -200,9 +203,9 @@ theorem isPullback_map_twoOpensSquare (W : BigHOver B S hS)
       · exact ⟨⟨true⟩, ⟨⟨x, hx⟩, rfl⟩⟩
       · exact ⟨⟨false⟩, ⟨⟨x, hx⟩, rfl⟩⟩
     · rcases c with ⟨_ | _⟩
-      · exact inferInstanceAs (IsOpenImmersion V₁.ι)
-      · exact inferInstanceAs (IsOpenImmersion V₀.ι)
-  exact Presieve.isPullback_map_of_isSheafFor_pair F (openSubι W V₀) (openSubι W V₁) _ _
+      · exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion V₁.ι)
+      · exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion V₀.ι)
+  exact CategoryTheory.Presieve.isPullback_map_of_isSheafFor_pair F (openSubι W V₀) (openSubι W V₁) _ _
     (isPullback_twoOpensSquare W V₀ V₁) ((isSheaf_fppfTopology_iff B S hS F).mp hF W E hE)
 
 /-- **`h_W^# = h_{V₀}^# ∐_{h_{V₀ ∩ V₁}^#} h_{V₁}^#` for two covering opens.** The fppf sheafified
@@ -211,20 +214,20 @@ Yoneda's lemma for sheaves this is the cartesianness of the image of the square 
 sheaf of sets. -/
 theorem isPushout_sheafifiedYoneda_twoOpensSquare (W : BigHOver B S hS)
     (V₀ V₁ : ((BigHOver.toScheme B S hS).obj W).Opens) (hV : V₀ ⊔ V₁ = ⊤) :
-    ((twoOpensSquare W V₀ V₁).map (Sheaf.sheafifiedYoneda (fppfTopology B S hS))).IsPushout := by
+    ((twoOpensSquare W V₀ V₁).map (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS))).IsPushout := by
   set J := fppfTopology B S hS
   set sq := twoOpensSquare W V₀ V₁
   rw [Square.isPushout_iff_op_map_yoneda_isPullback]
   intro F
   refine (Square.IsPullback.iff_of_iso (Square.isoMk
-    (sq₁ := (sq.map (Sheaf.sheafifiedYoneda J)).op.map (yoneda.obj F))
+    (sq₁ := (sq.map (CategoryTheory.Sheaf.sheafifiedYoneda J)).op.map (yoneda.obj F))
     (sq₂ := sq.op.map F.obj)
-    (Equiv.toIso (Sheaf.sectionEquiv J)) (Equiv.toIso (Sheaf.sectionEquiv J))
-    (Equiv.toIso (Sheaf.sectionEquiv J)) (Equiv.toIso (Sheaf.sectionEquiv J))
-    (by ext α; exact Sheaf.sectionEquiv_map_comp J sq.f₂₄ α)
-    (by ext α; exact Sheaf.sectionEquiv_map_comp J sq.f₃₄ α)
-    (by ext α; exact Sheaf.sectionEquiv_map_comp J sq.f₁₂ α)
-    (by ext α; exact Sheaf.sectionEquiv_map_comp J sq.f₁₃ α))).mpr ?_
+    (Equiv.toIso (CategoryTheory.Sheaf.sectionEquiv J)) (Equiv.toIso (CategoryTheory.Sheaf.sectionEquiv J))
+    (Equiv.toIso (CategoryTheory.Sheaf.sectionEquiv J)) (Equiv.toIso (CategoryTheory.Sheaf.sectionEquiv J))
+    (by ext α; exact CategoryTheory.Sheaf.sectionEquiv_map_comp J sq.f₂₄ α)
+    (by ext α; exact CategoryTheory.Sheaf.sectionEquiv_map_comp J sq.f₃₄ α)
+    (by ext α; exact CategoryTheory.Sheaf.sectionEquiv_map_comp J sq.f₁₂ α)
+    (by ext α; exact CategoryTheory.Sheaf.sectionEquiv_map_comp J sq.f₁₃ α))).mpr ?_
   exact (isPullback_map_twoOpensSquare W V₀ V₁ hV F.obj
     ((isSheaf_iff_isSheaf_of_type _ _).mp F.property)).flip
 
@@ -232,13 +235,13 @@ theorem isPushout_sheafifiedYoneda_twoOpensSquare (W : BigHOver B S hS)
 representables. -/
 theorem mono_sheafifiedYoneda_twoOpensSquare (W : BigHOver B S hS)
     (V₀ V₁ : ((BigHOver.toScheme B S hS).obj W).Opens) :
-    Mono ((Sheaf.sheafifiedYoneda (fppfTopology B S hS)).map (twoOpensSquare W V₀ V₁).f₁₂) :=
+    Mono ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS)).map (twoOpensSquare W V₀ V₁).f₁₂) :=
   have : Mono (twoOpensSquare W V₀ V₁).f₁₂ := inferInstanceAs (Mono (openSubHomOfLE W _))
-  Sheaf.mono_sheafifiedYoneda_map (J := fppfTopology B S hS) (twoOpensSquare W V₀ V₁).f₁₂
+  CategoryTheory.Sheaf.mono_sheafifiedYoneda_map (J := fppfTopology B S hS) (twoOpensSquare W V₀ V₁).f₁₂
 
 /-- Restricting a section along two composable inclusions of opens is restricting along their
 composite. -/
-private theorem presheaf_map_map_apply {X : Scheme.{u}} {U V W : X.Opensᵒᵖ} (i : U ⟶ V)
+private theorem presheaf_map_map_apply {X : AlgebraicGeometry.Scheme.{u}} {U V W : X.Opensᵒᵖ} (i : U ⟶ V)
     (j : V ⟶ W) (x : X.presheaf.obj U) :
     X.presheaf.map j (X.presheaf.map i x) = X.presheaf.map (i ≫ j) x := by
   rw [Functor.map_comp, ConcreteCategory.comp_apply]
@@ -246,7 +249,7 @@ private theorem presheaf_map_map_apply {X : Scheme.{u}} {U V W : X.Opensᵒᵖ} 
 /-- Sums of restrictions to an intersection of opens, read on the open subschemes: if every
 section over `V₀ ∩ V₁` is a sum of restrictions of sections over `V₀` and over `V₁`, the same holds
 for the global functions on the three open subschemes and the inclusions between them. -/
-theorem _root_.AlgebraicGeometry.Scheme.exists_appTop_homOfLE_add_eq (X : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.exists_appTop_homOfLE_add_eq (X : AlgebraicGeometry.Scheme.{u})
     (V₀ V₁ : X.Opens)
     (hΓ : ∀ c : Γ(X, V₀ ⊓ V₁), ∃ a b, X.presheaf.map (homOfLE inf_le_left).op a +
       X.presheaf.map (homOfLE inf_le_right).op b = c) (c : Γ((V₀ ⊓ V₁).toScheme, ⊤)) :
@@ -257,7 +260,7 @@ theorem _root_.AlgebraicGeometry.Scheme.exists_appTop_homOfLE_add_eq (X : Scheme
   refine ⟨V₀.topIso.inv a, V₁.topIso.inv b, ?_⟩
   apply (ConcreteCategory.bijective_of_isIso (V₀ ⊓ V₁).topIso.hom).1
   rw [map_add, ← hab]
-  simp only [Scheme.Opens.topIso_hom, Scheme.Opens.topIso_inv, Scheme.homOfLE_appTop]
+  simp only [AlgebraicGeometry.Scheme.Opens.topIso_hom, AlgebraicGeometry.Scheme.Opens.topIso_inv, AlgebraicGeometry.Scheme.homOfLE_appTop]
   exact congrArg₂ (· + ·)
     ((congrArg _ (presheaf_map_map_apply _ _ _)).trans ((presheaf_map_map_apply _ _ _).trans
       (congrArg (fun φ ↦ X.presheaf.map φ a) (Subsingleton.elim _ _))))
@@ -287,7 +290,7 @@ sections functor over `W` carries an injective resolution of `𝒪^{perf}` to a 
 `𝒪^{perf}` has no higher fppf cohomology over `W`. -/
 theorem quasiIso_sections_map_ι'_of_twoOpens (W : BigHOver B S hS)
     (V₀ V₁ : ((BigHOver.toScheme B S hS).obj W).Opens) (hV : V₀ ⊔ V₁ = ⊤)
-    (h₀ : IsAffineOpen V₀) (h₁ : IsAffineOpen V₁) (h₀₁ : IsAffineOpen (V₀ ⊓ V₁))
+    (h₀ : AlgebraicGeometry.IsAffineOpen V₀) (h₁ : AlgebraicGeometry.IsAffineOpen V₁) (h₀₁ : AlgebraicGeometry.IsAffineOpen (V₀ ⊓ V₁))
     (hΓ : ∀ c : Γ((BigHOver.toScheme B S hS).obj (openSub W (V₀ ⊓ V₁)), ⊤), ∃ a b,
       ((BigHOver.toScheme B S hS).map (openSubHomOfLE W (inf_le_left : V₀ ⊓ V₁ ≤ V₀))).appTop a +
         ((BigHOver.toScheme B S hS).map
@@ -296,9 +299,9 @@ theorem quasiIso_sections_map_ι'_of_twoOpens (W : BigHOver B S hS)
     QuasiIso ((Stacks.MayerVietoris.CanonicalMapOfComplexes.sectionsComplex.{u + 1, u + 1}
       (perfectionRing B S hS) W).map Rs.ι') := by
   let sq := twoOpensSquare W V₀ V₁
-  have : IsAffine ((BigHOver.toScheme B S hS).obj (openSub W V₀)) := h₀
-  have : IsAffine ((BigHOver.toScheme B S hS).obj (openSub W V₁)) := h₁
-  have hX₁ : IsAffine ((BigHOver.toScheme B S hS).obj (openSub W (V₀ ⊓ V₁))) := h₀₁
+  have : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj (openSub W V₀)) := h₀
+  have : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj (openSub W V₁)) := h₁
+  have hX₁ : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj (openSub W (V₀ ⊓ V₁))) := h₀₁
   have := quasiIso_sections_map_ι'_perfectionModule B S hS p hSp sq.X₁ hX₁ Rs
   have := quasiIso_sections_map_ι'_perfectionModule B S hS p hSp sq.X₂ h₁ Rs
   have := quasiIso_sections_map_ι'_perfectionModule B S hS p hSp sq.X₃ h₀ Rs
@@ -342,7 +345,7 @@ every function on `V₀ ∩ V₁` is a sum of restrictions stated for the sectio
 scheme of `W` over the three opens. -/
 theorem quasiIso_sections_map_ι'_of_twoOpens' (W : BigHOver B S hS)
     (V₀ V₁ : ((BigHOver.toScheme B S hS).obj W).Opens) (hV : V₀ ⊔ V₁ = ⊤)
-    (h₀ : IsAffineOpen V₀) (h₁ : IsAffineOpen V₁) (h₀₁ : IsAffineOpen (V₀ ⊓ V₁))
+    (h₀ : AlgebraicGeometry.IsAffineOpen V₀) (h₁ : AlgebraicGeometry.IsAffineOpen V₁) (h₀₁ : AlgebraicGeometry.IsAffineOpen (V₀ ⊓ V₁))
     (hΓ : ∀ c : Γ((BigHOver.toScheme B S hS).obj W, V₀ ⊓ V₁), ∃ a b,
       ((BigHOver.toScheme B S hS).obj W).presheaf.map (homOfLE inf_le_left).op a +
         ((BigHOver.toScheme B S hS).obj W).presheaf.map (homOfLE inf_le_right).op b = c)
@@ -362,29 +365,29 @@ that cover vanishes. -/
 theorem quasiIso_sections_map_ι'_of_iso_proj (W : BigHOver B S hS) {σ : Type*} {A : Type u}
     [CommRing A] [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜] {f g : A}
     (hf : f ∈ 𝒜 1) (hg : g ∈ 𝒜 1) (hspan : ∀ n, 0 < n → ∀ a ∈ 𝒜 n, a ∈ Ideal.span {f, g})
-    (e : (BigHOver.toScheme B S hS).obj W ≅ Proj 𝒜)
+    (e : (BigHOver.toScheme B S hS).obj W ≅ AlgebraicGeometry.Proj 𝒜)
     (Rs : InjectiveResolution (perfectionModule B S hS)) :
     QuasiIso ((Stacks.MayerVietoris.CanonicalMapOfComplexes.sectionsComplex.{u + 1, u + 1}
       (perfectionRing B S hS) W).map Rs.ι') := by
   let X := (BigHOver.toScheme B S hS).obj W
-  have hinf : e.hom ⁻¹ᵁ Proj.basicOpen 𝒜 f ⊓ e.hom ⁻¹ᵁ Proj.basicOpen 𝒜 g =
-      e.hom ⁻¹ᵁ Proj.basicOpen 𝒜 (f * g) := by
-    rw [Proj.basicOpen_mul]
+  have hinf : e.hom ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f ⊓ e.hom ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 g =
+      e.hom ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (f * g) := by
+    rw [AlgebraicGeometry.Proj.basicOpen_mul]
     rfl
-  refine quasiIso_sections_map_ι'_of_twoOpens' p hSp W (e.hom ⁻¹ᵁ Proj.basicOpen 𝒜 f)
-    (e.hom ⁻¹ᵁ Proj.basicOpen 𝒜 g) ?_ ((Proj.isAffineOpen_basicOpen 𝒜 f hf one_pos).preimage _)
-    ((Proj.isAffineOpen_basicOpen 𝒜 g hg one_pos).preimage _) ?_ (fun c ↦ ?_) Rs
+  refine quasiIso_sections_map_ι'_of_twoOpens' p hSp W (e.hom ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)
+    (e.hom ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 g) ?_ ((AlgebraicGeometry.Proj.isAffineOpen_basicOpen 𝒜 f hf one_pos).preimage _)
+    ((AlgebraicGeometry.Proj.isAffineOpen_basicOpen 𝒜 g hg one_pos).preimage _) ?_ (fun c ↦ ?_) Rs
   · ext x
-    have hx : e.hom x ∈ Proj.basicOpen 𝒜 f ⊔ Proj.basicOpen 𝒜 g := by
+    have hx : e.hom x ∈ AlgebraicGeometry.Proj.basicOpen 𝒜 f ⊔ AlgebraicGeometry.Proj.basicOpen 𝒜 g := by
       rw [Proj.basicOpen_sup_basicOpen_eq_top 𝒜 hspan]
       trivial
     simpa using hx
   · rw [hinf]
-    exact (Proj.isAffineOpen_basicOpen 𝒜 (f * g) (SetLike.mul_mem_graded hf hg)
+    exact (AlgebraicGeometry.Proj.isAffineOpen_basicOpen 𝒜 (f * g) (SetLike.mul_mem_graded hf hg)
       (by norm_num)).preimage _
-  · let U := Proj.basicOpen 𝒜 (f * g)
-    have h₁ : U ≤ Proj.basicOpen 𝒜 f := Proj.basicOpen_mono 𝒜 f (f * g) ⟨g, rfl⟩
-    have h₂ : U ≤ Proj.basicOpen 𝒜 g := Proj.basicOpen_mono 𝒜 g (f * g) ⟨f, mul_comm f g⟩
+  · let U := AlgebraicGeometry.Proj.basicOpen 𝒜 (f * g)
+    have h₁ : U ≤ AlgebraicGeometry.Proj.basicOpen 𝒜 f := AlgebraicGeometry.Proj.basicOpen_mono 𝒜 f (f * g) ⟨g, rfl⟩
+    have h₂ : U ≤ AlgebraicGeometry.Proj.basicOpen 𝒜 g := AlgebraicGeometry.Proj.basicOpen_mono 𝒜 g (f * g) ⟨f, mul_comm f g⟩
     obtain ⟨c', hc'⟩ := (ConcreteCategory.bijective_of_isIso (e.hom.app U)).2
       (X.presheaf.map (eqToHom hinf.symm).op c)
     obtain ⟨t₁, t₂, ht⟩ := Proj.exists_sections_eq_add 𝒜 hf hg hspan U rfl h₁ h₂ c'
@@ -404,3 +407,4 @@ theorem quasiIso_sections_map_ι'_of_iso_proj (W : BigHOver B S hS) {σ : Type*}
 end MayerVietoris
 
 end AlgebraicGeometry.BigHOver
+end Stacks

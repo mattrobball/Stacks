@@ -60,7 +60,7 @@ If for every `n` the hypercohomology `H^n(X, F^pF^•)` vanishes for `p ≫ 0` a
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HypercohomologyEdge.HomologyComparison
 
 universe u
@@ -146,7 +146,7 @@ lemma isIso_unit_app_of_isKInjective
     IsIso (α.app ((HomotopyCategory.quotient
       (SheafOfModules.{u} (structureSheafRing X)) (ComplexShape.up ℤ)).obj I)) := by
   have : IsGrothendieckAbelian.{u} (SheafOfModules.{u} (structureSheafRing X)) := inferInstance
-  exact (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (homotopySections (structureSheafRing X) (⊤ : Opens X.carrier))
     (fun L ↦ ⟨(Stacks.Injectives.kInjectiveResolutionFunctor
         (SheafOfModules.{u} (structureSheafRing X))).obj L,
@@ -216,7 +216,7 @@ of module sheaves. -/
 def globalSectionsFilteredComplex
     (J : CochainComplex.Filtered (SheafOfModules.{u} (structureSheafRing X))) :
     CochainComplex.Filtered (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤))) :=
-  J.mapOfMono (globalSectionsComplexFunctor X) (fun _ ↦ inferInstance)
+  (CategoryTheory.FilteredObject.mapOfMono (A := J) (globalSectionsComplexFunctor X) (fun _ ↦ inferInstance))
 
 /-- The underlying complex of `globalSectionsFilteredComplex X J` is the complex of global sections
 of that of `J`. -/
@@ -257,7 +257,7 @@ structure FilteredKInjectiveResolution
   /-- The map is a quasi-isomorphism on every filtration step. -/
   quasiIso_step (p : ℤ) : QuasiIso (map.natTrans.app (op p))
   /-- The map is a quasi-isomorphism on every graded piece. -/
-  quasiIso_gr (p : ℤ) : QuasiIso ((FilteredObject.gr p).map map)
+  quasiIso_gr (p : ℤ) : QuasiIso ((CategoryTheory.FilteredObject.gr p).map map)
   /-- Every filtration step of the resolution is termwise injective. -/
   injective_step (p n : ℤ) : Injective ((obj.filtration.obj (op p)).X n)
   /-- The ambient complex of the resolution is K-injective. -/
@@ -265,7 +265,7 @@ structure FilteredKInjectiveResolution
   /-- Every filtration step of the resolution is K-injective. -/
   isKInjective_step (p : ℤ) : (obj.filtration.obj (op p)).IsKInjective
   /-- Every graded piece of the resolution is K-injective. -/
-  isKInjective_gr (p : ℤ) : ((FilteredObject.gr p).obj obj).IsKInjective
+  isKInjective_gr (p : ℤ) : ((CategoryTheory.FilteredObject.gr p).obj obj).IsKInjective
 
 namespace FilteredKInjectiveResolution
 
@@ -368,7 +368,7 @@ lemma nonempty_firstPageIso (p q : ℤ) :
     Nonempty
       (((CochainComplex.Filtered.spectralSequenceFunctor.obj
           (globalSectionsFilteredComplex X R.obj)).page 1 (by omega)).X (p, q) ≅
-        hypercohomology X RΓ ((FilteredObject.gr p).obj K) (p + q)) := by
+        hypercohomology X RΓ ((CategoryTheory.FilteredObject.gr p).obj K) (p + q)) := by
   obtain ⟨_, _, _, hgr⟩ := FilteredComplexSpectralSequence.exists_iso_gradedPiece_zeroPage
     (globalSectionsFilteredComplex X R.obj)
     (CochainComplex.filtrationSubobject (globalSectionsFilteredComplex X R.obj))
@@ -376,25 +376,25 @@ lemma nonempty_firstPageIso (p q : ℤ) :
     (CochainComplex.filtrationSubobject_antitone (globalSectionsFilteredComplex X R.obj))
   obtain ⟨ePage⟩ := hgr p q (p + q) rfl
   have := R.isKInjective_gr p
-  have : QuasiIso ((FilteredObject.gr p).map R.map) := R.quasiIso_gr p
-  have hq : IsIso (DerivedCategory.Q.map ((FilteredObject.gr p).map R.map)) := inferInstance
-  let egr : (FilteredObject.gr p).obj (globalSectionsFilteredComplex X R.obj) ≅
-      (globalSectionsComplexFunctor X).obj ((FilteredObject.gr p).obj R.obj) := by
+  have : QuasiIso ((CategoryTheory.FilteredObject.gr p).map R.map) := R.quasiIso_gr p
+  have hq : IsIso (DerivedCategory.Q.map ((CategoryTheory.FilteredObject.gr p).map R.map)) := inferInstance
+  let egr : (CategoryTheory.FilteredObject.gr p).obj (globalSectionsFilteredComplex X R.obj) ≅
+      (globalSectionsComplexFunctor X).obj ((CategoryTheory.FilteredObject.gr p).obj R.obj) := by
     change cokernel ((globalSectionsComplexFunctor X).map
-        (R.obj.filtration.step (FilteredObject.succHom p))) ≅
+        ((CategoryTheory.Filtration.step R.obj.filtration (CategoryTheory.FilteredObject.succHom p)))) ≅
       (globalSectionsComplexFunctor X).obj
-        (cokernel (R.obj.filtration.step (FilteredObject.succHom p)))
+        (cokernel ((CategoryTheory.Filtration.step R.obj.filtration (CategoryTheory.FilteredObject.succHom p))))
     exact CochainComplex.cokernelMapIsoOfInjective
       (SheafOfModules.evaluation (structureSheafRing X) (op ⊤))
-      (R.obj.filtration.step (FilteredObject.succHom p))
+      ((CategoryTheory.Filtration.step R.obj.filtration (CategoryTheory.FilteredObject.succHom p)))
       (fun n ↦ R.injective_step (p + 1) n)
   exact ⟨ePage ≪≫
     (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) (p + q)).mapIso egr ≪≫
     (hypercohomologyIsoGlobalSectionsHomology X RΓ α
-      ((FilteredObject.gr p).obj R.obj) (p + q)).symm ≪≫
+      ((CategoryTheory.FilteredObject.gr p).obj R.obj) (p + q)).symm ≪≫
     ((DerivedCategory.homologyFunctor
       (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤))) (p + q)).mapIso
-      (RΓ.mapIso (asIso (DerivedCategory.Q.map ((FilteredObject.gr p).map R.map))))).symm⟩
+      (RΓ.mapIso (asIso (DerivedCategory.Q.map ((CategoryTheory.FilteredObject.gr p).map R.map))))).symm⟩
 
 include α in
 /-- Eventual vanishing and eventual invertibility of the hypercohomology of the filtration steps,
@@ -429,11 +429,11 @@ lemma converges
         (∀ n p : ℤ, F n p = imageSubobject
           (hypercohomologyMap X RΓ (K.filtration.ι.app (op p)) n)) ∧
         (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ F n a = ⊤ ∧ F n b = ⊥) ∧
-        (∀ p q : ℤ, (CochainComplex.Filtered.spectralSequenceFunctor.obj
-          (globalSectionsFilteredComplex X R.obj)).HasPageInfinityAt (p, q)) ∧
+        (∀ p q : ℤ, (CategoryTheory.SpectralSequence.HasPageInfinityAt (CochainComplex.Filtered.spectralSequenceFunctor.obj
+          (globalSectionsFilteredComplex X R.obj)) (p, q))) ∧
         ∀ p q : ℤ, Nonempty
-          ((CochainComplex.Filtered.spectralSequenceFunctor.obj
-              (globalSectionsFilteredComplex X R.obj)).pageInfinity (p, q) ≅
+          ((CategoryTheory.SpectralSequence.pageInfinity (CochainComplex.Filtered.spectralSequenceFunctor.obj
+              (globalSectionsFilteredComplex X R.obj)) (p, q)) ≅
             cokernel (Subobject.ofLE (F (p + q) (p + 1)) (F (p + q) p)
               (hF (p + q) (by omega)))) := by
   classical
@@ -443,7 +443,7 @@ lemma converges
         Subobject (hypercohomology X RΓ K.X n))) := by
     intro n p p' hpp'
     have hcomp : K.filtration.diagram.map (homOfLE hpp').op ≫ K.filtration.ι.app (op p) =
-        K.filtration.ι.app (op p') := K.filtration.diagram_map_comp_ι_app _
+        K.filtration.ι.app (op p') := (CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration _)
     apply imageSubobject_le (hypercohomologyMap X RΓ (K.filtration.ι.app (op p')) n)
       (hypercohomologyMap X RΓ (K.filtration.diagram.map (homOfLE hpp').op) n ≫
         factorThruImageSubobject
@@ -461,7 +461,7 @@ lemma converges
     refine ⟨p₀, max p₀ p₁, le_max_left _ _, ?_, ?_⟩
     · have h := hp₀ p₀ le_rfl
       change imageSubobject (hypercohomologyMap X RΓ (K.filtration.ι.app (op p₀)) n) = ⊤
-      exact Subobject.imageSubobject_eq_top_of_epi _
+      exact CategoryTheory.Subobject.imageSubobject_eq_top_of_epi _
     · have hz := hp₁ (max p₀ p₁) (le_max_right _ _)
       change imageSubobject (hypercohomologyMap X RΓ
         (K.filtration.ι.app (op (max p₀ p₁))) n) = ⊥
@@ -478,7 +478,7 @@ lemma converges
         (Subobject.map (R.cmpTotal RΓ α (p + q)).hom).obj (imageSubobject
             (hypercohomologyMap X RΓ (K.filtration.ι.app (op s)) (p + q))) =
           (globalSectionsFilteredComplex X R.obj).inducedFiltrationStep (p + q) s := by
-      rw [Subobject.map_imageSubobject
+      rw [CategoryTheory.Subobject.map_imageSubobject
         (hypercohomologyMap X RΓ (K.filtration.ι.app (op s)) (p + q))
         (R.cmpTotal RΓ α (p + q))]
       calc
@@ -498,8 +498,8 @@ lemma converges
         rw [← hImage s]
         simp_rw [← Subobject.map_comp, Iso.hom_inv_id, Subobject.map_id]
       exact h
-    exact ⟨eGr ≪≫ Subobject.cokernelMapIso (R.cmpTotal RΓ α (p + q)).symm _ _ hleFH ≪≫
-      Subobject.cokernelOfLEIsoOfEq
+    exact ⟨eGr ≪≫ CategoryTheory.Subobject.cokernelMapIso (R.cmpTotal RΓ α (p + q)).symm _ _ hleFH ≪≫
+      CategoryTheory.Subobject.cokernelOfLEIsoOfEq
         ((Subobject.mapIsoToOrderIso (R.cmpTotal RΓ α (p + q)).symm).map_rel_iff'.2 hleFH)
         (hFHyp (p + q) (show p ≤ p + 1 by omega)) (hImage' (p + 1)) (hImage' p)⟩
 
@@ -526,11 +526,11 @@ theorem spectralSequence_of_filteredKInjectiveResolution
     (j : K ⟶ J)
     (hj : QuasiIso j.hom)
     (hjStep : ∀ p : ℤ, QuasiIso (j.natTrans.app (op p)))
-    (hjGraded : ∀ p : ℤ, QuasiIso ((FilteredObject.gr p).map j))
+    (hjGraded : ∀ p : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr p).map j))
     (hStepInjective : ∀ p n : ℤ, Injective ((J.filtration.obj (op p)).X n))
     (hKInjective : J.X.IsKInjective)
     (hStepKInjective : ∀ p : ℤ, (J.filtration.obj (op p)).IsKInjective)
-    (hGradedKInjective : ∀ p : ℤ, ((FilteredObject.gr p).obj J).IsKInjective) :
+    (hGradedKInjective : ∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj J).IsKInjective) :
     let E := CochainComplex.Filtered.spectralSequenceFunctor.obj
       (globalSectionsFilteredComplex X J)
     ∃ (F : ∀ (_p n : ℤ), Subobject ((globalSectionsFilteredComplex X J).X.X n))
@@ -562,7 +562,7 @@ theorem spectralSequence_of_filteredKInjectiveResolution
                   (e r (p + r) (q - r + 1) (n + 1) hr (by omega)).inv) ∧
         (∀ p q : ℤ, Nonempty
           ((E.page 1 (by omega)).X (p, q) ≅
-            hypercohomology X RΓ ((FilteredObject.gr p).obj K) (p + q))) ∧
+            hypercohomology X RΓ ((CategoryTheory.FilteredObject.gr p).obj K) (p + q))) ∧
         ((∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p →
             IsZero (hypercohomology X RΓ (K.filtration.obj (op p)) n)) →
           (∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p ≤ p₁ →
@@ -573,9 +573,9 @@ theorem spectralSequence_of_filteredKInjectiveResolution
               (∀ n p : ℤ, F n p = imageSubobject
                 (hypercohomologyMap X RΓ (K.filtration.ι.app (op p)) n)) ∧
               (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ F n a = ⊤ ∧ F n b = ⊥) ∧
-              (∀ p q : ℤ, E.HasPageInfinityAt (p, q)) ∧
+              (∀ p q : ℤ, (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q))) ∧
               ∀ p q : ℤ, Nonempty
-                (E.pageInfinity (p, q) ≅
+                ((CategoryTheory.SpectralSequence.pageInfinity E (p, q)) ≅
                   cokernel (Subobject.ofLE (F (p + q) (p + 1)) (F (p + q) p)
                     (hF (p + q) (by omega))))) := by
   have := hRΓ
@@ -605,10 +605,10 @@ theorem exists_spectralSequence_of_filteredComplex :
       ∃ (J : CochainComplex.Filtered (SheafOfModules.{u} (structureSheafRing X))) (j : K ⟶ J),
       QuasiIso j.hom ∧
       (∀ p : ℤ, QuasiIso (j.natTrans.app (op p))) ∧
-      (∀ p : ℤ, QuasiIso ((FilteredObject.gr p).map j)) ∧
+      (∀ p : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr p).map j)) ∧
       (∀ n : ℤ, Injective (J.X.X n)) ∧
       (∀ p n : ℤ, Injective ((J.filtration.obj (op p)).X n)) ∧
-      (∀ p n : ℤ, Injective (((FilteredObject.gr p).obj J).X n)) ∧
+      (∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj J).X n)) ∧
       ∃ (E : CohomologicalSpectralSequence
           (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤))) 0)
         (F : ∀ (_p n : ℤ), Subobject ((globalSectionsFilteredComplex X J).X.X n))
@@ -640,7 +640,7 @@ theorem exists_spectralSequence_of_filteredComplex :
                   (e r (p + r) (q - r + 1) (n + 1) hr (by omega)).inv) ∧
         (∀ p q : ℤ, Nonempty
           ((E.page 1 (by omega)).X (p, q) ≅
-            hypercohomology X RΓ ((FilteredObject.gr p).obj K) (p + q))) ∧
+            hypercohomology X RΓ ((CategoryTheory.FilteredObject.gr p).obj K) (p + q))) ∧
         ((∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p →
             IsZero (hypercohomology X RΓ (K.filtration.obj (op p)) n)) →
           (∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p ≤ p₁ →
@@ -651,9 +651,9 @@ theorem exists_spectralSequence_of_filteredComplex :
               (∀ n p : ℤ, F n p = imageSubobject
                 (hypercohomologyMap X RΓ (K.filtration.ι.app (op p)) n)) ∧
               (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ F n a = ⊤ ∧ F n b = ⊥) ∧
-              (∀ p q : ℤ, E.HasPageInfinityAt (p, q)) ∧
+              (∀ p q : ℤ, (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q))) ∧
               ∀ p q : ℤ, Nonempty
-                (E.pageInfinity (p, q) ≅
+                ((CategoryTheory.SpectralSequence.pageInfinity E (p, q)) ≅
                   cokernel (Subobject.ofLE (F (p + q) (p + 1)) (F (p + q) p)
                     (hF (p + q) (by omega))))) := by
   have : IsGrothendieckAbelian.{u} (SheafOfModules.{u} (structureSheafRing X)) := inferInstance
@@ -668,11 +668,11 @@ theorem exists_spectralSequence_of_filteredComplex :
   have hj := h.2.2.2.2.2.2.2.2.1
   have hjStep := h.2.2.2.2.2.2.2.2.2.1
   have hjSubquot := h.2.2.2.2.2.2.2.2.2.2.2
-  have hIGraded (p n : ℤ) : Injective (((FilteredObject.gr p).obj J).X n) :=
+  have hIGraded (p n : ℤ) : Injective (((CategoryTheory.FilteredObject.gr p).obj J).X n) :=
     hISubquot p (p + 1) (by omega) n
-  have hKIGraded (p : ℤ) : ((FilteredObject.gr p).obj J).IsKInjective :=
+  have hKIGraded (p : ℤ) : ((CategoryTheory.FilteredObject.gr p).obj J).IsKInjective :=
     hKISubquot p (p + 1) (by omega)
-  have hjGraded (p : ℤ) : QuasiIso ((FilteredObject.gr p).map j) :=
+  have hjGraded (p : ℤ) : QuasiIso ((CategoryTheory.FilteredObject.gr p).map j) :=
     hjSubquot p (p + 1) (by omega)
   have hRΓ : (derivedSections (structureSheafRing X) (⊤ : Opens X.carrier)).IsRightDerivedFunctor
       ((homotopySections (structureSheafRing X) (⊤ : Opens X.carrier)).totalRightDerivedUnit

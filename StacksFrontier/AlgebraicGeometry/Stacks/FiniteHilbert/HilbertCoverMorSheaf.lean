@@ -42,13 +42,15 @@ No `@[stacks]` attribute is attached. Condition (2) is one of the three conditio
 Stacks 026F and one of the three of Stacks 02ZI, and neither tag is proved by it alone.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-- **Condition (2) of Stacks 026F for the category of degree-`d` finite locally free covers.**
 The presheaves `Mor(x, y)` of Stacks 02ZB attached to two degree-`d` finite locally free covers
@@ -61,22 +63,22 @@ spaces (`AlgebraicGeometry.Stack.hasRepresentableDiagonal_finiteCoverFibered`, r
 fibred in groupoids, so each `Isom` presheaf is the whole of the corresponding `Mor` presheaf
 (`CategoryTheory.Functor.isomSubpresheaf` is the top subpresheaf), and being a sheaf is invariant
 under isomorphism of presheaves. -/
-theorem isMorSheaf_finiteCoverFibered (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isMorSheaf_finiteCoverFibered (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (d : ℕ) :
     letI : (finiteCoverFibered B S hS d).val.p.IsFibered :=
       (finiteCoverFibered B S hS d).isFiberedInGroupoids.isFibered
     ∀ (U : BigFppfOver B S hS) (x y : (finiteCoverFibered B S hS d).val.p.Fiber U),
-      (finiteCoverFibered B S hS d).val.p.IsMorSheaf (BigFppfOver.topology B S hS) U x y := by
+      (CategoryTheory.Functor.IsMorSheaf (finiteCoverFibered B S hS d).val.p (BigFppfOver.topology B S hS) U x y) := by
   let : (finiteCoverFibered B S hS d).val.p.IsFibered :=
     (finiteCoverFibered B S hS d).isFiberedInGroupoids.isFibered
   intro U x y
-  have htop : (finiteCoverFibered B S hS d).val.p.isomSubpresheaf x y = ⊤ :=
+  have htop : (CategoryTheory.Functor.isomSubpresheaf (finiteCoverFibered B S hS d).val.p x y) = ⊤ :=
     le_antisymm le_top fun g m _ => by
       have := (finiteCoverFibered B S hS d).isFiberedInGroupoids.fiber_isGroupoid g.unop.left
-      rw [Functor.mem_isomSubpresheaf_obj]
+      rw [CategoryTheory.Functor.mem_isomSubpresheaf_obj]
       infer_instance
-  have hι : IsIso ((finiteCoverFibered B S hS d).val.p.isomSubpresheaf x y).ι :=
-    ((finiteCoverFibered B S hS d).val.p.isomSubpresheaf x y).eq_top_iff_isIso.1 htop
+  have hι : IsIso ((CategoryTheory.Functor.isomSubpresheaf (finiteCoverFibered B S hS d).val.p x y)).ι :=
+    ((CategoryTheory.Functor.isomSubpresheaf (finiteCoverFibered B S hS d).val.p x y)).eq_top_iff_isIso.1 htop
   exact (Presheaf.isSheaf_of_iso_iff (@asIso _ _ _ _ _ hι)).1
     (isSheaf_isomPresheaf_of_hasRepresentableDiagonal B S hS (finiteCoverFibered B S hS d)
       (hasRepresentableDiagonal_finiteCoverFibered B S hS d) U x y)
@@ -84,3 +86,4 @@ theorem isMorSheaf_finiteCoverFibered (B : BigFppfSite.{u}) (S : Scheme.{u})
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

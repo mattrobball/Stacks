@@ -59,17 +59,19 @@ surjection from the fibre over the composite `Spec k̄ ⟶ Spec k ⟶ Y` with `k
 * [Stacks Project, Tag 0A1A](https://stacks.math.columbia.edu/tag/0A1A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A proper morphism onto an irreducible space whose generic fibre has nonzero global functions
 is surjective.**  The fibre `X ×_Y Spec κ` over a field-valued point `p` of `Y` with class `ξ` is
@@ -86,13 +88,13 @@ theorem isSurjective_of_bijective_globalFunctionsMap_genericFibre {X Y : Algebra
   let ρ : schemeSpace (p.siteObject B S hS Y.obj) ⟶ Y :=
     ObjectProperty.homMk (fieldMorphism B S hS Y.obj p)
   have : Nontrivial Γ((BigFppfOver.toScheme B S hS).obj (p.siteObject B S hS Y.obj), ⊤) :=
-    (Scheme.ΓSpecIso (CommRingCat.of p.carrier)).commRingCatIsoToRingEquiv.toEquiv.nontrivial
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of p.carrier)).commRingCatIsoToRingEquiv.toEquiv.nontrivial
   have : Nontrivial (globalFunctions B S hS (schemeSpace (p.siteObject B S hS Y.obj)).obj) :=
     (globalFunctionsYonedaRingEquiv B S hS (p.siteObject B S hS Y.obj)).toEquiv.nontrivial
-  have : Nontrivial (globalFunctions B S hS (pullback f ρ).obj) :=
+  have : Nontrivial (globalFunctions B S hS (Limits.pullback f ρ).obj) :=
     (RingEquiv.ofBijective _ h6).symm.toEquiv.nontrivial
   obtain ⟨x'⟩ := nonempty_points_of_nontrivial_globalFunctions (B := B) (S := S) (hS := hS)
-    (F := (pullback f ρ).obj)
+    (F := (Limits.pullback f ρ).obj)
   have hfx : pointsMap B S hS X.obj f.hom
       (pointsMap B S hS _ (pullback.fst f ρ).hom x') = ξ := by
     rw [← pointsMap_comp_apply, ← ObjectProperty.FullSubcategory.comp_hom, pullback.condition,
@@ -116,7 +118,7 @@ theorem connectedPullback_fieldMorphism_of_isProper_of_isIso_fSharp {X Y : Algeb
     ConnectedPullback B S hS f.hom (fieldMorphism B S hS Y.obj p) := by
   let k := p.carrier
   let Ω := AlgebraicClosure k
-  have hΩ : B.Contains (Spec (.of Ω)) := contains_specAlgebraicClosure B k p.contained
+  have hΩ : B.Contains (AlgebraicGeometry.Spec (.of Ω)) := contains_specAlgebraicClosure B k p.contained
   let c : (Over.mk (fieldExtensionMap B k Ω p.contained hΩ ≫ (⟨p.toBase⟩ : B.obj p.contained ⟶
       B.obj hS)) : BigFppfOver B S hS) ⟶ p.siteObject B S hS Y.obj :=
     Over.homMk (fieldExtensionMap B k Ω p.contained hΩ) rfl
@@ -131,9 +133,9 @@ theorem connectedPullback_fieldMorphism_of_isProper_of_isIso_fSharp {X Y : Algeb
     connectedPullback_of_isProper_of_isSurjective_of_isIso_fSharp f hf hfs
       ⟨gp, (inferInstance : IsAlgClosed Ω)⟩
   have : ConnectedSpace (points B S hS
-      (pullback (pullback.snd f.hom (fieldMorphism B S hS Y.obj p)) (yoneda.map c))) :=
+      (Limits.pullback (pullback.snd f.hom (fieldMorphism B S hS Y.obj p)) (yoneda.map c))) :=
     connectedSpace_of_presheafIso B S hS
-      (pullback_point_compIso f.hom (fieldMorphism B S hS Y.obj p) (yoneda.map c)
+      (CategoryTheory.Limits.pullback_point_compIso f.hom (fieldMorphism B S hS Y.obj p) (yoneda.map c)
         (fieldMorphism B S hS Y.obj gp) hfac) hconn
   have hsurj : Function.Surjective
       (pointsMap B S hS (yoneda.obj (gp.siteObject B S hS Y.obj)) (yoneda.map c)) := fun _ =>
@@ -169,8 +171,8 @@ theorem isIso_fSharp_and_connectedPullback_of_isNormal_of_isIntegralSpace
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : IsProper B S hS f.hom) (hYint : IsIntegralSpace B S hS Y.obj)
     {ξ : points B S hS Y.obj} (hξ : IsGenericPoint ξ Set.univ)
-    (hYnormal : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsNormal T))
-    (hXred : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsReduced T))
+    (hYnormal : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNormal T))
+    (hXred : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (hgen : ∀ x ∈ genericPoints (points B S hS X.obj), pointsMap B S hS X.obj f.hom x = ξ)
     (h6 : Function.Bijective (globalFunctionsMap B S hS (pullback.snd f
       (ObjectProperty.homMk (residueFieldMorphism B S hS Y.obj hYint.2.1 ξ) :
@@ -189,3 +191,4 @@ theorem isIso_fSharp_and_connectedPullback_of_isNormal_of_isIntegralSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

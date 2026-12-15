@@ -36,7 +36,8 @@ germ there.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat Opposite
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.TopCat Opposite
 
 universe u t
 
@@ -48,12 +49,12 @@ variable {Y Z Z' Z'' : TopCat.{u}}
 
 /-- The total space of germs of a presheaf of types `𝒢` on `Y`: a point of `Y` together with an
 element of the stalk of `𝒢` there. -/
-def Germs (𝒢 : Y.Presheaf (Type (max u t))) : Type (max u t) := Σ y : Y, 𝒢.stalkOfSize y
+def Germs (𝒢 : Y.Presheaf (Type (max u t))) : Type (max u t) := Σ y : Y, (TopCat.Presheaf.stalkOfSize 𝒢 y)
 
 /-- Two germs of the same section of `𝒢`, taken at equal points, are equal. -/
 lemma Germs.mk_eq_mk {𝒢 : Y.Presheaf (Type (max u t))} {V : Opens Y} (s : 𝒢.obj (op V))
     {y y' : Y} (e : y = y') (hy : y ∈ V) (hy' : y' ∈ V) :
-    (⟨y, 𝒢.germOfSize V y hy s⟩ : Germs 𝒢) = ⟨y', 𝒢.germOfSize V y' hy' s⟩ := by
+    (⟨y, (TopCat.Presheaf.germOfSize 𝒢 V y hy s)⟩ : Germs 𝒢) = ⟨y', (TopCat.Presheaf.germOfSize 𝒢 V y' hy' s)⟩ := by
   subst e; rfl
 
 /-- The prelocal predicate on `Germs 𝒢`-valued functions on `Z` which says that the function is
@@ -61,7 +62,7 @@ the family of germs of a single section of `𝒢` defined on an open containing 
 def pre (g : Z → Y) (𝒢 : Y.Presheaf (Type (max u t))) :
     PrelocalPredicate (fun _ : Z ↦ Germs 𝒢) where
   pred {W} σ := ∃ (V : Opens Y) (hV : ∀ z : W, g z.val ∈ V) (s : 𝒢.obj (op V)),
-    ∀ z : W, σ z = ⟨g z.val, 𝒢.germOfSize V (g z.val) (hV z) s⟩
+    ∀ z : W, σ z = ⟨g z.val, (TopCat.Presheaf.germOfSize 𝒢 V (g z.val) (hV z) s)⟩
   res i σ h := by
     obtain ⟨V, hV, s, hs⟩ := h
     exact ⟨V, fun z ↦ hV (i z), s, fun z ↦ hs (i z)⟩
@@ -88,20 +89,20 @@ lemma val_map_apply {W W' : Opens Z} (i : W' ⟶ W) (σ : (sheaf g 𝒢).preshea
 /-- Near every point, a section of `g⁻¹𝒢` is the family of germs of a section of `𝒢`. -/
 lemma exists_repr {W : Opens Z} (σ : (sheaf g 𝒢).presheaf.obj (op W)) {z : Z} (hz : z ∈ W) :
     ∃ (W₀ : Opens Z) (_ : z ∈ W₀) (i : W₀ ⟶ W) (V : Opens Y) (hV : ∀ x : W₀, g x.val ∈ V)
-      (s : 𝒢.obj (op V)), ∀ x : W₀, σ.val (i x) = ⟨g x.val, 𝒢.germOfSize V (g x.val) (hV x) s⟩ :=
+      (s : 𝒢.obj (op V)), ∀ x : W₀, σ.val (i x) = ⟨g x.val, (TopCat.Presheaf.germOfSize 𝒢 V (g x.val) (hV x) s)⟩ :=
   σ.property ⟨z, hz⟩
 
 /-- The germwise pullback of a section: if `g` maps `W` into `V`, then a section `s ∈ 𝒢(V)`
 determines the section `z ↦ ⟨g z, germ_{g z} s⟩` of `g⁻¹𝒢` over `W`. -/
 def ofSection {W : Opens Z} {V : Opens Y} (hV : ∀ z : W, g z.val ∈ V) (s : 𝒢.obj (op V)) :
     (sheaf g 𝒢).presheaf.obj (op W) :=
-  ⟨fun z ↦ ⟨g z.val, 𝒢.germOfSize V (g z.val) (hV z) s⟩,
+  ⟨fun z ↦ ⟨g z.val, (TopCat.Presheaf.germOfSize 𝒢 V (g z.val) (hV z) s)⟩,
     PrelocalPredicate.sheafifyOf (P := pre g 𝒢) ⟨V, hV, s, fun _ ↦ rfl⟩⟩
 
 /-- The germwise pullback of `s ∈ 𝒢(V)` takes at `z ∈ W` the value `⟨g z, germ_{g z} s⟩`. -/
 @[simp]
 lemma ofSection_val {W : Opens Z} {V : Opens Y} (hV : ∀ z : W, g z.val ∈ V) (s : 𝒢.obj (op V))
-    (z : W) : (ofSection hV s).val z = ⟨g z.val, 𝒢.germOfSize V (g z.val) (hV z) s⟩ := rfl
+    (z : W) : (ofSection hV s).val z = ⟨g z.val, (TopCat.Presheaf.germOfSize 𝒢 V (g z.val) (hV z) s)⟩ := rfl
 
 /-! ### Germs determine sections locally -/
 
@@ -109,10 +110,10 @@ lemma ofSection_val {W : Opens Z} {V : Opens Y} (hV : ∀ z : W, g z.val ∈ V) 
 `s` to `V' ⊆ V`, at points of `A` lying over `V'`. -/
 private lemma sigma_apply_eq_germ_map {W A : Opens Z} {σ : ∀ _ : W, Germs 𝒢} {j : A ⟶ W}
     {V V' : Opens Y} {hV : ∀ x : A, g x.val ∈ V} {s : 𝒢.obj (op V)}
-    (hs : ∀ x : A, σ (j x) = ⟨g x.val, 𝒢.germOfSize V (g x.val) (hV x) s⟩) (k : V' ⟶ V) (x : A)
+    (hs : ∀ x : A, σ (j x) = ⟨g x.val, (TopCat.Presheaf.germOfSize 𝒢 V (g x.val) (hV x) s)⟩) (k : V' ⟶ V) (x : A)
     (hx : g x.val ∈ V') :
-    σ (j x) = ⟨g x.val, 𝒢.germOfSize V' (g x.val) hx (𝒢.map k.op s)⟩ := by
-  rw [hs x, 𝒢.germOfSize_res_apply]
+    σ (j x) = ⟨g x.val, (TopCat.Presheaf.germOfSize 𝒢 V' (g x.val) hx (𝒢.map k.op s))⟩ := by
+  rw [hs x, (TopCat.Presheaf.germOfSize_res_apply 𝒢)]
 
 /-- If two locally-germwise functions have the same value — that is, the same germ — at a point,
 then they agree on a neighbourhood of that point.  This is the statement that the value of a
@@ -125,13 +126,13 @@ lemma eventually_eq_of_apply_eq (hg : Continuous g) {W₁ W₂ : Opens Z}
       ∀ x : W, σ₁ (i₁ x) = σ₂ (i₂ x) := by
   obtain ⟨A₁, hzA₁, j₁, V₁, hV₁, s₁, hs₁⟩ := h₁ ⟨z, hz₁⟩
   obtain ⟨A₂, hzA₂, j₂, V₂, hV₂, s₂, hs₂⟩ := h₂ ⟨z, hz₂⟩
-  have e₁ : σ₁ ⟨z, hz₁⟩ = ⟨g z, 𝒢.germOfSize V₁ (g z) (hV₁ ⟨z, hzA₁⟩) s₁⟩ := hs₁ ⟨z, hzA₁⟩
-  have e₂ : σ₂ ⟨z, hz₂⟩ = ⟨g z, 𝒢.germOfSize V₂ (g z) (hV₂ ⟨z, hzA₂⟩) s₂⟩ := hs₂ ⟨z, hzA₂⟩
-  have hgerm : 𝒢.germOfSize V₁ (g z) (hV₁ ⟨z, hzA₁⟩) s₁ =
-      𝒢.germOfSize V₂ (g z) (hV₂ ⟨z, hzA₂⟩) s₂ :=
+  have e₁ : σ₁ ⟨z, hz₁⟩ = ⟨g z, (TopCat.Presheaf.germOfSize 𝒢 V₁ (g z) (hV₁ ⟨z, hzA₁⟩) s₁)⟩ := hs₁ ⟨z, hzA₁⟩
+  have e₂ : σ₂ ⟨z, hz₂⟩ = ⟨g z, (TopCat.Presheaf.germOfSize 𝒢 V₂ (g z) (hV₂ ⟨z, hzA₂⟩) s₂)⟩ := hs₂ ⟨z, hzA₂⟩
+  have hgerm : (TopCat.Presheaf.germOfSize 𝒢 V₁ (g z) (hV₁ ⟨z, hzA₁⟩) s₁) =
+      (TopCat.Presheaf.germOfSize 𝒢 V₂ (g z) (hV₂ ⟨z, hzA₂⟩) s₂) :=
     eq_of_heq ((Sigma.mk.injEq _ _ _ _).mp (e₁.symm.trans (he.trans e₂))).2
   obtain ⟨V₃, hzV₃, k₁, k₂, hk⟩ :=
-    𝒢.germOfSize_eq (g z) (hV₁ ⟨z, hzA₁⟩) (hV₂ ⟨z, hzA₂⟩) s₁ s₂ hgerm
+    (TopCat.Presheaf.germOfSize_eq 𝒢 (g z) (hV₁ ⟨z, hzA₁⟩) (hV₂ ⟨z, hzA₂⟩) s₁ s₂ hgerm)
   refine ⟨A₁ ⊓ A₂ ⊓ ⟨g ⁻¹' (V₃ : Set Y), V₃.isOpen.preimage hg⟩, ⟨⟨hzA₁, hzA₂⟩, hzV₃⟩,
     homOfLE (le_trans inf_le_left inf_le_left) ≫ j₁,
     homOfLE (le_trans inf_le_left inf_le_right) ≫ j₂, fun x ↦ ?_⟩
@@ -243,3 +244,5 @@ lemma comap_ofSection (hh : Continuous h) (hcomp : ∀ z, g' z = g (h z)) {W : O
   exact Germs.mk_eq_mk s (hcomp z.val).symm _ _
 
 end GermPullback
+end
+end Stacks

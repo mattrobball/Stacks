@@ -101,9 +101,10 @@ hypothesis `EssentiallySmall.{v} X.C`, automatic when `u = v`.
 * [Stacks Project, Tag 0791](https://stacks.math.columbia.edu/tag/0791)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -294,9 +295,9 @@ noncomputable def relocalizationFibrePresheafIso (a : H ⟶ K) :
       ((Functor.whiskeringLeft _ _ (Type v)).obj
         (CostructuredArrow.map a.hom).op) ≪≫
     Functor.isoWhiskerLeft (Over.post (X := K) (sheafToPresheaf X.J (Type v)))
-      (restrictedYonedaCompPullbackIso ((sheafToPresheaf X.J (Type v)).map a)).symm ≪≫
+      (CategoryTheory.restrictedYonedaCompPullbackIso ((sheafToPresheaf X.J (Type v)).map a)).symm ≪≫
     Functor.isoWhiskerRight
-      (Over.postPullbackIso (sheafToPresheaf X.J (Type v)) a).symm
+      (CategoryTheory.Over.postPullbackIso (sheafToPresheaf X.J (Type v)) a).symm
       (overEquivPresheafCostructuredArrow H.obj).functor ≪≫
     Functor.isoWhiskerLeft (Over.pullback a) (localizationEquivalence_fibers X H).symm
 
@@ -318,23 +319,23 @@ theorem fst_app_val_fibrePullbackComparison (a : H ⟶ K) (S : Over K)
       ((CostructuredArrow.map ((sheafToPresheaf X.J (Type v)).map a)).obj Z).hom) :
     (pullback.fst S.hom a).hom.app (op Z.left)
         (((Functor.isoWhiskerLeft (Over.post (X := K) (sheafToPresheaf X.J (Type v)))
-                (restrictedYonedaCompPullbackIso ((sheafToPresheaf X.J (Type v)).map a)).symm ≪≫
+                (CategoryTheory.restrictedYonedaCompPullbackIso ((sheafToPresheaf X.J (Type v)).map a)).symm ≪≫
               Functor.isoWhiskerRight
-                (Over.postPullbackIso (sheafToPresheaf X.J (Type v)) a).symm
+                (CategoryTheory.Over.postPullbackIso (sheafToPresheaf X.J (Type v)) a).symm
                 (overEquivPresheafCostructuredArrow H.obj).functor).hom.app S).app (op Z) q).val =
       q.val := by
-  have h := OverPresheafAux.overArrowsPullbackEquiv_val ((sheafToPresheaf X.J (Type v)).map a)
+  have h := CategoryTheory.OverPresheafAux.overArrowsPullbackEquiv_val ((sheafToPresheaf X.J (Type v)).map a)
     ((Over.post (X := K) (sheafToPresheaf X.J (Type v))).obj S) Z
-    ((OverPresheafAux.overArrowsPullbackEquiv ((sheafToPresheaf X.J (Type v)).map a)
+    ((CategoryTheory.OverPresheafAux.overArrowsPullbackEquiv ((sheafToPresheaf X.J (Type v)).map a)
       ((Over.post (X := K) (sheafToPresheaf X.J (Type v))).obj S) Z).symm q)
   rw [Equiv.apply_symm_apply] at h
   change (pullback.fst S.hom a).hom.app (op Z.left)
       ((PreservesPullback.iso (sheafToPresheaf X.J (Type v)) S.hom a).inv.app (op Z.left)
-        ((OverPresheafAux.overArrowsPullbackEquiv ((sheafToPresheaf X.J (Type v)).map a)
+        ((CategoryTheory.OverPresheafAux.overArrowsPullbackEquiv ((sheafToPresheaf X.J (Type v)).map a)
           ((Over.post (X := K) (sheafToPresheaf X.J (Type v))).obj S) Z).symm q).val) = q.val
   rw [h]
   exact congrArg (fun g => (ConcreteCategory.hom g)
-      ((OverPresheafAux.overArrowsPullbackEquiv ((sheafToPresheaf X.J (Type v)).map a)
+      ((CategoryTheory.OverPresheafAux.overArrowsPullbackEquiv ((sheafToPresheaf X.J (Type v)).map a)
         ((Over.post (X := K) (sheafToPresheaf X.J (Type v))).obj S) Z).symm q).val)
     (NatTrans.congr_app
       (PreservesPullback.iso_inv_fst (sheafToPresheaf X.J (Type v)) S.hom a) (op Z.left))
@@ -453,9 +454,9 @@ private theorem key_relocalizationFibre (a : H ⟶ K) (G : X.Topos) :
         ((X.sheafLocalizationMorphism K).toToposHom.inverseImage.obj G)).hom a ≫
           (X.localizationShriekAdjunction K).counit.app G) Z
       ((((Functor.isoWhiskerLeft (Over.post (X := K) (sheafToPresheaf X.J (Type v)))
-                (restrictedYonedaCompPullbackIso ((sheafToPresheaf X.J (Type v)).map a)).symm ≪≫
+                (CategoryTheory.restrictedYonedaCompPullbackIso ((sheafToPresheaf X.J (Type v)).map a)).symm ≪≫
               Functor.isoWhiskerRight
-                (Over.postPullbackIso (sheafToPresheaf X.J (Type v)) a).symm
+                (CategoryTheory.Over.postPullbackIso (sheafToPresheaf X.J (Type v)) a).symm
                 (overEquivPresheafCostructuredArrow H.obj).functor).hom.app
             ((localizationEquivalence X K).functor.obj
               ((X.sheafLocalizationMorphism K).toToposHom.inverseImage.obj G))).app (op Z)
@@ -511,7 +512,7 @@ theorem forget_map_relocalizationInverseImageSliceIso_hom_app (a : H ⟶ K) (G :
             ((localizationEquivalence X K).functor.obj
               ((X.sheafLocalizationMorphism K).toToposHom.inverseImage.obj G))) from by
     rw [X.relocalizationInverseImageSliceIso_hom_app a, ← Category.assoc, ← Functor.map_comp]
-    exact Equivalence.inverse_map_functor_map_comp_counit _ _]
+    exact CategoryTheory.Equivalence.inverse_map_functor_map_comp_counit _ _]
   exact (Category.assoc _ _ _).trans
     ((congrArg (fun z => (localizationEquivalence X H).unitInv.app
         ((X.relocalizationMorphismOfTopoi a).inverseImage.obj
@@ -540,17 +541,17 @@ theorem localizationInverseImageIso_eq_relocalization (a : H ⟶ K) :
       Functor.isoWhiskerLeft (X.sheafLocalizationMorphism K).toToposHom.inverseImage
           (X.relocalizationInverseImageSliceIso a) ≪≫
         Functor.isoWhiskerRight (localizationInverseImageIso X K) (Over.pullback a) ≪≫
-          toOverCompPullbackIso a := by
+          CategoryTheory.toOverCompPullbackIso a := by
   refine (localizationInverseImageIso_eq X H _ ?_).symm
   intro G
   have hglue : (Over.forget H).map ((Over.pullback a).map
           ((localizationInverseImageIso X K).hom.app G)) ≫
-        (Over.forget H).map ((toOverCompPullbackIso a).hom.app G) ≫
+        (Over.forget H).map ((CategoryTheory.toOverCompPullbackIso a).hom.app G) ≫
           (forgetAdjToOver H).counit.app G =
       pullback.fst ((localizationEquivalence X K).functor.obj
           ((X.sheafLocalizationMorphism K).toToposHom.inverseImage.obj G)).hom a ≫
         (X.localizationShriekAdjunction K).counit.app G := by
-    rw [forget_map_toOverCompPullbackIso_hom_app, ← Category.assoc,
+    rw [CategoryTheory.forget_map_toOverCompPullbackIso_hom_app, ← Category.assoc,
       show (Over.forget H).map ((Over.pullback a).map
               ((localizationInverseImageIso X K).hom.app G)) ≫
             pullback.fst ((toOver K).obj G).hom a =
@@ -568,3 +569,4 @@ theorem localizationInverseImageIso_eq_relocalization (a : H ⟶ K) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

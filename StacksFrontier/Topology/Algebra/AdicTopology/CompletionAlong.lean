@@ -28,6 +28,7 @@ over that completion.
 * [Stacks Project, Tag 0F1S](https://stacks.math.columbia.edu/tag/0F1S)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -926,3 +927,4 @@ end OverOpenSubmodules
 end TopologicalRing
 
 end
+end Stacks

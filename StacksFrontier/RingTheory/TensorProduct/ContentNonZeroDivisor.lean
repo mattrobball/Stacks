@@ -43,6 +43,7 @@ maximal ideal, whence `γ = 0`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
@@ -339,3 +340,4 @@ theorem mem_nonZeroDivisors_of_forall_residueField_ne_zero {k C A : Type u} [Fie
     mem_nonZeroDivisors_of_ne_zero (h p)
 
 end TensorProduct
+end Stacks

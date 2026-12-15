@@ -69,9 +69,10 @@ with a declared type and not a `rfl` a caller can supply inline.
 * [Stacks Project, Tag 04EX](https://stacks.math.columbia.edu/tag/04EX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -85,7 +86,7 @@ sheaf with its identities and composition; so invertibility in either category i
 invertibility in the other. -/
 theorem isIso_unitToPushforwardObjUnit_of_isIso_unitToPushforwardUnit {W Z : Scheme.{u}}
     (g : W ⟶ Z) :
-    IsIso (C := Z.Modules) (Scheme.Modules.unitToPushforwardUnit g) ↔
+    IsIso (C := Z.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit g) ↔
       IsIso (SheafOfModules.unitToPushforwardObjUnit g.toRingCatSheafHom) :=
   Iff.rfl
 
@@ -132,27 +133,28 @@ Together with `Deformation.Examples.isHomeomorph_specialTarget` this is all the 
 target family carries: its space is the space of `Y` and its structure sheaf is determined by
 the source family. -/
 def structureSheafIsoPushforwardSource
-    (h0 : IsIso (C := Y.Modules) (Scheme.Modules.unitToPushforwardUnit f))
+    (h0 : IsIso (C := Y.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit f))
     (hR : IsZero (((Scheme.Modules.pushforward f).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf)))
     (Q : schemeMorphismDeformationCategory f pX pY hf) :
-    Scheme.unitModule Q.left.target ≅
-      (Scheme.Modules.pushforward Q.left.morphism).obj (Scheme.unitModule Q.left.source) :=
+    AlgebraicGeometry.Scheme.unitModule Q.left.target ≅
+      (Scheme.Modules.pushforward Q.left.morphism).obj (AlgebraicGeometry.Scheme.unitModule Q.left.source) :=
   haveI := isIso_unitToPushforwardUnit_of_deformation f pX pY hf h0 hR Q
-  asIso (C := Q.left.target.Modules) (Scheme.Modules.unitToPushforwardUnit Q.left.morphism)
+  asIso (C := Q.left.target.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit Q.left.morphism)
 
 /-- The isomorphism `structureSheafIsoPushforwardSource` is the comparison map
 `𝒪_{Q.target} ⟶ (Q.morphism)_* 𝒪_{Q.source}`. -/
 @[simp]
 theorem structureSheafIsoPushforwardSource_hom
-    (h0 : IsIso (C := Y.Modules) (Scheme.Modules.unitToPushforwardUnit f))
+    (h0 : IsIso (C := Y.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit f))
     (hR : IsZero (((Scheme.Modules.pushforward f).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf)))
     (Q : schemeMorphismDeformationCategory f pX pY hf) :
     (structureSheafIsoPushforwardSource f pX pY hf h0 hR Q).hom =
-      Scheme.Modules.unitToPushforwardUnit Q.left.morphism :=
+      AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit Q.left.morphism :=
   rfl
 
 end Deformation.Examples
 
 end
+end Stacks

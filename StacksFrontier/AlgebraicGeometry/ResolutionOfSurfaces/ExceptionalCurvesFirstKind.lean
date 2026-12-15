@@ -51,11 +51,13 @@ properness asked for in the source is a consequence rather than a condition.
 * [Stacks Project, Section 0C2I](https://stacks.math.columbia.edu/tag/0C2I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 0C2I "an exceptional curve of the first kind: an effective Cartier divisor E with \
   an isomorphism 𝐏¹_k ≅ E under which the normal sheaf of E pulls back to 𝒪(-1)"
@@ -72,18 +74,19 @@ blowing up of `X'` at `x`. -/
 @[stacks 0C2I "there exists a contraction of E: a morphism X ⟶ X' to a Noetherian scheme \
 carrying E to a closed point x with O_{X',x} regular of dimension 2 and exhibiting X as the \
 blowing up of X' at x", sga "7 X 1.14" "partial"]
-def Scheme.IdealSheafData.ExistsContraction {X : Scheme.{u}} (D : X.IdealSheafData) : Prop :=
-  ∃ (X' : Scheme.{u}) (b : X ⟶ X'), IsContractionOfExceptionalCurve D b
+def Scheme.IdealSheafData.ExistsContraction {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) : Prop :=
+  ∃ (X' : AlgebraicGeometry.Scheme.{u}) (b : X ⟶ X'), IsContractionOfExceptionalCurve D b
 
 /-- The blowing up of a Noetherian scheme in a closed point with regular local ring of dimension
 two is a contraction of its exceptional divisor. -/
-theorem existsContraction_exceptionalIdeal {Z : Scheme.{u}} [IsNoetherian Z] (z : Z)
+theorem existsContraction_exceptionalIdeal {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Z] (z : Z)
     (hz : IsClosed ({z} : Set Z)) (hreg : IsRegularLocalRing (Z.presheaf.stalk z))
     (hdim : ringKrullDim (Z.presheaf.stalk z) = 2) :
-    (exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal
-      (⟨{z}, hz⟩ : TopologicalSpace.Closeds Z))).ExistsContraction :=
+    (AlgebraicGeometry.Scheme.IdealSheafData.ExistsContraction (exceptionalIdeal (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+      (⟨{z}, hz⟩ : TopologicalSpace.Closeds Z)))) :=
   ⟨Z, _, isContractionOfExceptionalCurve_blowUpToBase z hz hreg hdim⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

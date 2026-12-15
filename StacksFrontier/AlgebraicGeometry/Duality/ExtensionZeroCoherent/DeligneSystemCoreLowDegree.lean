@@ -57,17 +57,19 @@ and the source runs its two diagram chases.
 * [Stacks Project, Tag 01Y0](https://stacks.math.columbia.edu/tag/01Y0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 
 attribute [local instance] HasDerivedCategory.standard CategoryTheory.HasExt.standard
 
 universe u
 
 namespace AlgebraicGeometry.DeligneSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {U X : Scheme.{u}} {j : U ⟶ X} [IsOpenImmersion j] [IsNoetherian X]
+variable {U X : AlgebraicGeometry.Scheme.{u}} {j : U ⟶ X} [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X]
   (D : DeligneSystem j)
 
 /-- **The image of `j` is the complement of the vanishing locus of the ideal sheaf of a Deligne
@@ -90,15 +92,16 @@ degree-`p` short complex.
 
 This is what the degree-zero `Ext`-colimit statement needs of the module whose ideal powers it
 runs over, namely `H^p(𝓕^•)`. -/
-public lemma isCoherent_homology (p : ℤ) : (D.complex.homology p).IsCoherent := by
+public lemma isCoherent_homology (p : ℤ) : (Root.SheafOfModules.IsCoherent (D.complex.homology p)) := by
   let := isWeakSerreClass_coherentModules X
-  have : ((D.complex.sc p).X₁).IsCoherent := D.isCoherent_complex _
-  have : ((D.complex.sc p).X₂).IsCoherent := D.isCoherent_complex _
-  have : ((D.complex.sc p).X₃).IsCoherent := D.isCoherent_complex _
-  have : (kernel (D.complex.sc p).g).IsCoherent := isCoherent_kernel _
-  exact ObjectProperty.prop_of_iso (P := fun F : X.Modules => F.IsCoherent)
+  have h₁ : Root.SheafOfModules.IsCoherent (D.complex.sc p).X₁ := D.isCoherent_complex _
+  have : (Root.SheafOfModules.IsCoherent ((D.complex.sc p).X₂)) := D.isCoherent_complex _
+  have : (Root.SheafOfModules.IsCoherent ((D.complex.sc p).X₃)) := D.isCoherent_complex _
+  have hk : Root.SheafOfModules.IsCoherent (kernel (D.complex.sc p).g) :=
+    Stacks.AlgebraicGeometry.isCoherent_kernel (X := X) _
+  exact ObjectProperty.prop_of_iso (P := fun F : X.Modules => (Root.SheafOfModules.IsCoherent F))
     (ShortComplex.homologyIsoCokernelLift (D.complex.sc p)).symm
-    (isCoherent_cokernel
+    (@Stacks.AlgebraicGeometry.isCoherent_cokernel X inferInstance _ _ h₁ hk
       (kernel.lift (D.complex.sc p).g (D.complex.sc p).f (D.complex.sc p).zero))
 
 /-- **The core case of [Stacks, Tag 0G2H] for a target in a degree `q ≥ p`.** The identification
@@ -120,11 +123,11 @@ public lemma restrictionLifting_truncGELE_of_le (p q : ℤ) (hpq : p ≤ q)
     (L : BoundedCoherentDerived X)
     (hGE : (boundedCoherentTStructure X).IsGE L q)
     (hLE : (boundedCoherentTStructure X).IsLE L q) :
-    RestrictionLifting (D.system ⋙ (boundedCoherentTStructure X).truncGELE p p)
+    CategoryTheory.RestrictionLifting (D.system ⋙ (boundedCoherentTStructure X).truncGELE p p)
       (restrictBoundedCoherent j) L := by
   refine D.restrictionLifting_truncGELE_of_single_degree p q L hGE hLE fun B hB => ?_
   rcases lt_or_eq_of_le hpq with h | h
-  · exact restrictionLifting_singleFunctor_of_lt _ _ _ p q h
+  · exact CategoryTheory.restrictionLifting_singleFunctor_of_lt _ _ _ p q h
   · subst h
     have := D.isCoherent_homology p
     have := hB
@@ -146,7 +149,7 @@ public theorem isIso_restrictionNatTrans_of_core_pos (K : BoundedCoherentDerived
       (Functor.const ℕᵒᵖ).obj ((boundedCoherentDerived U).ι.obj K))
     (hcore : ∀ p q : ℤ, q < p → ∀ L : BoundedCoherentDerived X,
       (boundedCoherentTStructure X).IsGE L q → (boundedCoherentTStructure X).IsLE L q →
-      RestrictionLifting (D.system ⋙ (boundedCoherentTStructure X).truncGELE p p)
+      CategoryTheory.RestrictionLifting (D.system ⋙ (boundedCoherentTStructure X).truncGELE p p)
         (restrictBoundedCoherent j) L) :
     IsIso (D.restrictionNatTrans K e) :=
   D.isIso_restrictionNatTrans_of_core K e fun p q L hq hq' => by
@@ -157,3 +160,4 @@ public theorem isIso_restrictionNatTrans_of_core_pos (K : BoundedCoherentDerived
 end AlgebraicGeometry.DeligneSystem
 
 end
+end Stacks

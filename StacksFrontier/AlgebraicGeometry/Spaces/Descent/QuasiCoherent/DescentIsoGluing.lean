@@ -71,11 +71,13 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory.Iso
 
 universe v₁ u₁
 
@@ -111,8 +113,9 @@ end CategoryTheory.Iso
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Gluing
 
@@ -233,7 +236,7 @@ theorem canonicalComparison_naturality_unreadIso (hG : ReadingsAgree B S hS N Z 
     (pairFst B S hS Z c k k') (pairSnd B S hS Z c k k') (c k) (c k')
     (pair_condition B S hS Z c k k') (pairFst B S hS Z c k k' ≫ c k) rfl
     (pair_condition B S hS Z c k k').symm M
-  refine Iso.conj_comp_eq_comp_conj _ (hcomp _) (hcomp _)
+  refine CategoryTheory.Iso.conj_comp_eq_comp_conj _ (hcomp _) (hcomp _)
     (comp_unreadIso B S hS N c₁ c₂ (c k) (x k) (y k) (hx k) (hy k) (G k)
       (pairFst B S hS Z c k k') (pairFst B S hS Z c k k' ≫ c k) rfl
       ((pairFst B S hS Z c k k' ≫ c k) ≫ c₁) ((pairFst B S hS Z c k k' ≫ c k) ≫ c₂) rfl rfl
@@ -317,7 +320,7 @@ to `A`.**
 The two halves of the full-faithfulness clause of Stacks 04W8 are what this rests on: fullness
 descends the family and the family of inverses, and faithfulness identifies the two composites
 with the identities. -/
-theorem exists_mapIso_eq_unreadIso (hN : N.IsQuasicoherentOnSite)
+theorem exists_mapIso_eq_unreadIso (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (hcov : IsFpqcCovering B S hS fun k => (c k).hom)
     (hG : ReadingsAgree B S hS N Z x y G) :
     ∃ Φ : (modulePullback B S hS c₁).obj N ≅ (modulePullback B S hS c₂).obj N,
@@ -346,3 +349,4 @@ end Glued
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

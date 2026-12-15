@@ -30,11 +30,13 @@ calculations small, and lets the ringed-space and ringed-topos developments shar
   `φ ×ₘ 𝟙 B` is `(F.map φ).app B`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped CategoryTheory.Prod
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -42,26 +44,26 @@ universe v₁ v₂ v₃ u₁ u₂ u₃
 
 section Bifunctor
 
-variable {C₁ : Type u₁} [Category.{v₁} C₁] {C₂ : Type u₂} [Category.{v₂} C₂]
-  {C₃ : Type u₃} [Category.{v₃} C₃] (B : C₁ × C₂ ⥤ C₃)
+variable {C₁ : Type u₁} [CategoryTheory.Category.{v₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃} C₃] (B : C₁ × C₂ ⥤ C₃)
 
 /-- A composition in the first factor of a bifunctor splits off. -/
 lemma bifunctor_map_comp_left {P P' P'' : C₁} {Q Q' : C₂} (x : P ⟶ P') (y : P' ⟶ P'')
     (z : Q ⟶ Q') :
     B.map ((x ≫ y) ×ₘ z) = B.map (x ×ₘ 𝟙 Q) ≫ B.map (y ×ₘ z) := by
-  rw [← B.map_comp, prod_comp, Category.id_comp]
+  rw [← B.map_comp, CategoryTheory.prod_comp, CategoryTheory.Category.id_comp]
 
 /-- A composition in the second factor of a bifunctor splits off. -/
 lemma bifunctor_map_comp_right {P P' : C₁} {Q Q' Q'' : C₂} (x : P ⟶ P') (y : Q ⟶ Q')
     (z : Q' ⟶ Q'') :
     B.map (x ×ₘ (y ≫ z)) = B.map (𝟙 P ×ₘ y) ≫ B.map (x ×ₘ z) := by
-  rw [← B.map_comp, prod_comp, Category.id_comp]
+  rw [← B.map_comp, CategoryTheory.prod_comp, CategoryTheory.Category.id_comp]
 
 /-- A composition in both factors of a bifunctor splits. -/
 lemma bifunctor_map_comp_both {P P' P'' : C₁} {Q Q' Q'' : C₂} (x : P ⟶ P') (y : P' ⟶ P'')
     (z : Q ⟶ Q') (w : Q' ⟶ Q'') :
     B.map ((x ≫ y) ×ₘ (z ≫ w)) = B.map (x ×ₘ z) ≫ B.map (y ×ₘ w) := by
-  rw [← B.map_comp, prod_comp]
+  rw [← B.map_comp, CategoryTheory.prod_comp]
 
 end Bifunctor
 
@@ -69,7 +71,7 @@ end Bifunctor
 
 section Comparison
 
-variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D] {L : C ⥤ D}
+variable {C : Type u₁} {D : Type u₂} [CategoryTheory.Category.{v₁} C] [CategoryTheory.Category.{v₂} D] {L : C ⥤ D}
   (A : C × C ⥤ C) (B : D × D ⥤ D) (α : A ⋙ L ⟶ L.prod L ⋙ B)
 
 /-- Naturality of the comparison `α` of the bifunctor `A` on the source with the bifunctor `B` on
@@ -83,11 +85,12 @@ end Comparison
 
 /-- The uncurried functor of `F : C ⥤ D ⥤ E` sends `φ ×ₘ 𝟙 B` to `(F.map φ).app B`.  Stated
 over three arbitrary categories, so that it is applied by one unification. -/
-theorem uncurry_map_mkHom_id {C D E : Type*} [Category C] [Category D] [Category E]
+theorem uncurry_map_mkHom_id {C D E : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] [CategoryTheory.Category E]
     (F : C ⥤ D ⥤ E) {A A' : C} (φ : A ⟶ A') (B : D) :
-    (Functor.uncurry.obj F).map (φ ×ₘ 𝟙 B) = (F.map φ).app B := by
-  simp [Functor.uncurry]
+    (CategoryTheory.Functor.uncurry.obj F).map (φ ×ₘ 𝟙 B) = (F.map φ).app B := by
+  simp [CategoryTheory.Functor.uncurry]
 
 end CategoryTheory
 
 end
+end Stacks

@@ -40,6 +40,7 @@ geometric conditions of a disjoint-union base are detected on its pieces because
 point of the base lands in exactly one of them.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CommRingCat
@@ -47,38 +48,40 @@ open CategoryTheory CategoryTheory.Limits CommRingCat
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The spectrum of a componentwise product of ring maps is the coproduct of the two induced
 morphisms.** The square formed by the two comparison isomorphisms
 `AlgebraicGeometry.coprodSpec` commutes. -/
 public theorem coprodMap_specMap_comp_coprodSpec {R₁ R₂ A₁ A₂ : Type u} [CommRing R₁]
     [CommRing R₂] [CommRing A₁] [CommRing A₂] (f₁ : R₁ →+* A₁) (f₂ : R₂ →+* A₂) :
-    coprod.map (Spec.map (ofHom f₁)) (Spec.map (ofHom f₂)) ≫ coprodSpec R₁ R₂ =
-      coprodSpec A₁ A₂ ≫ Spec.map (ofHom (f₁.prodMap f₂)) := by
+    coprod.map (AlgebraicGeometry.Spec.map (ofHom f₁)) (AlgebraicGeometry.Spec.map (ofHom f₂)) ≫ AlgebraicGeometry.coprodSpec R₁ R₂ =
+      AlgebraicGeometry.coprodSpec A₁ A₂ ≫ AlgebraicGeometry.Spec.map (ofHom (f₁.prodMap f₂)) := by
   ext1
-  · rw [coprod.inl_map_assoc, coprodSpec_inl, ← Category.assoc, coprodSpec_inl,
-      ← Spec.map_comp, ← Spec.map_comp, ← ofHom_comp, ← ofHom_comp]
+  · rw [coprod.inl_map_assoc, AlgebraicGeometry.coprodSpec_inl, ← Category.assoc, AlgebraicGeometry.coprodSpec_inl,
+      ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← ofHom_comp, ← ofHom_comp]
     rfl
-  · rw [coprod.inr_map_assoc, coprodSpec_inr, ← Category.assoc, coprodSpec_inr,
-      ← Spec.map_comp, ← Spec.map_comp, ← ofHom_comp, ← ofHom_comp]
+  · rw [coprod.inr_map_assoc, AlgebraicGeometry.coprodSpec_inr, ← Category.assoc, AlgebraicGeometry.coprodSpec_inr,
+      ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← ofHom_comp, ← ofHom_comp]
     rfl
 
 /-- **A property of morphisms of schemes that is Zariski-local at the target is detected on the
 pieces of a disjoint-union base.** If `P` holds for `Spec A₁ ⟶ Spec R₁` and for
 `Spec A₂ ⟶ Spec R₂`, then it holds for `Spec (A₁ × A₂) ⟶ Spec (R₁ × R₂)`. -/
-public theorem IsZariskiLocalAtTarget.specMap_prodMap {P : MorphismProperty Scheme.{u}}
-    [IsZariskiLocalAtTarget P] {R₁ R₂ A₁ A₂ : Type u} [CommRing R₁] [CommRing R₂] [CommRing A₁]
-    [CommRing A₂] (f₁ : R₁ →+* A₁) (f₂ : R₂ →+* A₂) (h₁ : P (Spec.map (ofHom f₁)))
-    (h₂ : P (Spec.map (ofHom f₂))) : P (Spec.map (ofHom (f₁.prodMap f₂))) := by
-  have hfac : Spec.map (ofHom (f₁.prodMap f₂)) =
-      inv (coprodSpec A₁ A₂) ≫
-        coprod.map (Spec.map (ofHom f₁)) (Spec.map (ofHom f₂)) ≫ coprodSpec R₁ R₂ := by
+public theorem IsZariskiLocalAtTarget.specMap_prodMap {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsZariskiLocalAtTarget P] {R₁ R₂ A₁ A₂ : Type u} [CommRing R₁] [CommRing R₂] [CommRing A₁]
+    [CommRing A₂] (f₁ : R₁ →+* A₁) (f₂ : R₂ →+* A₂) (h₁ : P (AlgebraicGeometry.Spec.map (ofHom f₁)))
+    (h₂ : P (AlgebraicGeometry.Spec.map (ofHom f₂))) : P (AlgebraicGeometry.Spec.map (ofHom (f₁.prodMap f₂))) := by
+  have hfac : AlgebraicGeometry.Spec.map (ofHom (f₁.prodMap f₂)) =
+      inv (AlgebraicGeometry.coprodSpec A₁ A₂) ≫
+        coprod.map (AlgebraicGeometry.Spec.map (ofHom f₁)) (AlgebraicGeometry.Spec.map (ofHom f₂)) ≫ AlgebraicGeometry.coprodSpec R₁ R₂ := by
     rw [coprodMap_specMap_comp_coprodSpec, IsIso.inv_hom_id_assoc]
   rw [hfac]
-  exact MorphismProperty.RespectsIso.precomp _ (inv (coprodSpec A₁ A₂)) _
-    (MorphismProperty.RespectsIso.postcomp _ (coprodSpec R₁ R₂) _
-      (IsZariskiLocalAtTarget.coprodMap _ _ h₁ h₂))
+  exact MorphismProperty.RespectsIso.precomp _ (inv (AlgebraicGeometry.coprodSpec A₁ A₂)) _
+    (MorphismProperty.RespectsIso.postcomp _ (AlgebraicGeometry.coprodSpec R₁ R₂) _
+      (AlgebraicGeometry.IsZariskiLocalAtTarget.coprodMap _ _ h₁ h₂))
 
 end AlgebraicGeometry
 
 end
+end Stacks

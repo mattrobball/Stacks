@@ -53,13 +53,15 @@ in which the sheafification of abelian presheaves on these slices is available.
 * [Stacks Project, Tag 04BH](https://stacks.math.columbia.edu/tag/04BH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A slice of a category with fibre products has equalizers: it also has a terminal object,
 hence binary products, and fibre products together with binary products give equalizers. -/
@@ -194,3 +196,4 @@ public theorem bigSyntomicLowerShriek_preservesFiniteColimits
 end AlgebraicGeometry
 
 end
+end Stacks

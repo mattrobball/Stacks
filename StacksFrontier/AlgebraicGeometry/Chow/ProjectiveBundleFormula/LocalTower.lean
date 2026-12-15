@@ -53,7 +53,7 @@ def restrictFreeOfLE {X : Scheme.{u}} (E : X.Modules) {U V : X.Opens} (hVU : V �
   (Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι hVU).symm).app E ≪≫
     (Scheme.Modules.restrictFunctorComp (X.homOfLE hVU) U.ι).app E ≪≫
     (Scheme.Modules.restrictFunctor (X.homOfLE hVU)).mapIso e ≪≫
-    (Scheme.Modules.restrictFreeIso (X.homOfLE hVU) (ULift.{u} (Fin r))).symm
+    (AlgebraicGeometry.Scheme.Modules.restrictFreeIso (X.homOfLE hVU) (ULift.{u} (Fin r))).symm
 
 /-- **Every point has an affine open neighbourhood on which a module finite locally free of rank
 `r` is free of rank `r`.** -/

@@ -77,13 +77,15 @@ where `gradedModule_ab5` lives; the site universes `u`, `v` and the algebra univ
 * [Stacks Project, Tag 079B](https://stacks.math.columbia.edu/tag/079B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t a m w w' v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -147,3 +149,4 @@ noncomputable instance differentialGradedModule_ab5
 end SheafOfModules
 
 end
+end Stacks

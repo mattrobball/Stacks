@@ -57,17 +57,17 @@ namespace AlgebraicGeometry
 /-- **The internal hom of two coherent modules has its associated points among those of the
 target**, for the coherent internal hom `Stacks.Algebraization.internalHomCoherent` used by the
 completion functor. -/
-public theorem associatedPoints_internalHomCoherent_subset {X : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.associatedPoints_internalHomCoherent_subset {X : Scheme.{u}}
     [IsLocallyNoetherian X]
-    (G F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) :
+    (G F : Stacks.AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) :
     Stacks.Divisors.associatedPoints (Stacks.Algebraization.internalHomCoherent X G F).obj ⊆
       Stacks.Divisors.associatedPoints F.obj := by
-  have hG : _root_.SheafOfModules.IsCoherent G.obj := G.property
-  have hF : _root_.SheafOfModules.IsCoherent F.obj := F.property
-  have hH : _root_.SheafOfModules.IsCoherent
-      (internalHomOf (Stacks.SheafOfModules.internalHomSheafHom X.sheaf G.obj F.obj)) :=
+  have hG : Stacks.Root.SheafOfModules.IsCoherent G.obj := G.property
+  have hF : Stacks.Root.SheafOfModules.IsCoherent F.obj := F.property
+  have hH : Stacks.Root.SheafOfModules.IsCoherent
+      (Stacks.AlgebraicGeometry.internalHomOf (Stacks.SheafOfModules.internalHomSheafHom X.sheaf G.obj F.obj)) :=
     (Stacks.Algebraization.internalHomCoherent X G F).property
-  exact associatedPoints_internalHomOf_subset G.obj F.obj
+  exact Stacks.AlgebraicGeometry.associatedPoints_internalHomOf_subset G.obj F.obj
     (Stacks.SheafOfModules.internalHomSheafHom X.sheaf G.obj F.obj)
 
 end AlgebraicGeometry
@@ -103,10 +103,10 @@ public theorem nbhdHomComparison_bijective_of_completedComplement
     Function.Bijective (nbhdHomComparison A I a G F) := by
   have _ : IsLocallyNoetherian (complementZeroLocus A a : Scheme) :=
     AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion (complementZeroLocus A a).ι
-  have hcoh : (internalHomNear A a G F).obj.IsCoherent := (internalHomNear A a G F).property
+  have hcoh : (Root.SheafOfModules.IsCoherent (internalHomNear A a G F).obj) := (internalHomNear A a G F).property
   have hboot : BootstrapHypotheses A I a (internalHomNear A a G F).obj :=
     ⟨hIa, hcomplete, hdualizing, fun x hx =>
-      hdim x (associatedPoints_internalHomCoherent_subset G F hx)⟩
+      hdim x (AlgebraicGeometry.associatedPoints_internalHomCoherent_subset G F hx)⟩
   have hiso : IsIso (comparisonMap A I a (internalHomNear A a G F).obj) :=
     isIso_comparisonMap_of_bootstrapHypotheses_of_completedComplement A I a h0BLX
       (internalHomNear A a G F).obj hboot
@@ -167,7 +167,7 @@ arbitrarily small open neighbourhoods of `U ∩ V(I)` to the compatible families
 `F / Iⁿ F` on `U`, is an isomorphism. -/
 public theorem isIso_comparisonMap_of_bootstrapHypotheses (A : Type u) [CommRing A]
     [IsNoetherianRing A] (I a : Ideal A)
-    (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent]
+    (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : BootstrapHypotheses A I a F) :
     IsIso (comparisonMap A I a F) :=
   isIso_comparisonMap_of_bootstrapHypotheses_of_completedComplement A I a

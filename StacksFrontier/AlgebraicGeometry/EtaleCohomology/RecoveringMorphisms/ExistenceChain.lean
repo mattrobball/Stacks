@@ -610,13 +610,15 @@ two.
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigEtaleSite.{u}}
 
@@ -641,7 +643,7 @@ theorem existsUnique_of_clause04I7 (h : Clause04I7 B) (X Y : B.Scheme)
 /-- **The existence clause of Stacks 04I6 gives that lemma's full statement**, by the same
 uniqueness as `AlgebraicGeometry.existsUnique_of_clause04I7`. -/
 theorem existsUnique_affine_of_clause04I6 (h : Clause04I6 B) (X Y : B.Scheme)
-    (hX : IsAffine X.obj) (hY : IsAffine Y.obj)
+    (hX : AlgebraicGeometry.IsAffine X.obj) (hY : AlgebraicGeometry.IsAffine Y.obj)
     (g : RingedToposHom
       (RingedSite.toRingedTopos (smallEtaleRingedSite B X.obj X.property))
       (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)))
@@ -661,7 +663,7 @@ be affine.  That is recorded separately as
 actually consumes — see the module documentation. -/
 theorem clause04I6 (B : BigEtaleSite.{u}) : Clause04I6 B := by
   intro X Y _ hY g hg
-  have : IsAffine Y.obj := hY
+  have : AlgebraicGeometry.IsAffine Y.obj := hY
   exact exists_schemeHom_twoIso_of_isLocallyRinged B g hg
 
 /-- **Stacks 04I6's existence clause with only the target assumed affine.**  This is the
@@ -672,16 +674,17 @@ only over the target.
 
 Compare `AlgebraicGeometry.clause04I6`, which is this with the redundant hypothesis on `X` put
 back so as to match the tag's own statement. -/
-theorem clause04I6_affineTarget (B : BigEtaleSite.{u}) (X Y : B.Scheme) (hY : IsAffine Y.obj)
+theorem clause04I6_affineTarget (B : BigEtaleSite.{u}) (X Y : B.Scheme) (hY : AlgebraicGeometry.IsAffine Y.obj)
     (g : RingedToposHom
       (RingedSite.toRingedTopos (smallEtaleRingedSite B X.obj X.property))
       (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)))
     (hg : g.IsLocallyRinged) :
     ∃ f : X ⟶ Y, Nonempty (RingedToposHom.TwoIso.{u, u + 1, u, u, u + 1, u} g
       (smallEtaleRingedToposHom B f)) := by
-  have : IsAffine Y.obj := hY
+  have : AlgebraicGeometry.IsAffine Y.obj := hY
   exact exists_schemeHom_twoIso_of_isLocallyRinged B g hg
 
 end AlgebraicGeometry
 
 end
+end Stacks

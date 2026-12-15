@@ -26,15 +26,16 @@ an `I`-power torsion module.
 * `FormalGlueing.glueingComplex_exact_two`: exactness of the glueing complex at its third term.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace FormalGlueing
 
-open TensorProduct Cech
+open TensorProduct Cech _root_.Stacks.Root.Cech
 
 universe u v w w'
 
-open _root_.IPowerTorsion (unitMap)
+open _root_.Stacks.IPowerTorsion (unitMap)
 
 section Torsion
 
@@ -543,3 +544,4 @@ end Main
 end FormalGlueing
 
 end
+end Stacks

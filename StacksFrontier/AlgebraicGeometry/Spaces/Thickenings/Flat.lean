@@ -67,27 +67,29 @@ the image point, so Tag 04NC turns the single germ into the every-chart conditio
 * [Stacks Project, Tag 0CG6](https://stacks.math.columbia.edu/tag/0CG6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The germ morphism induced by a morphism of schemes at a point of its source is flat, in the
 sense of [Stacks Project, Tag 04ND], as soon as the induced homomorphism of local rings at that
 point is flat: the germ is represented on the whole source scheme, and composing with the
 canonical isomorphism from the top open subscheme does not change flatness of the stalk map. -/
-private theorem isFlat_ofSchemeHom_of_flat_stalkMap {U V : Scheme.{u}} (g : U ⟶ V) (x : U)
+private theorem isFlat_ofSchemeHom_of_flat_stalkMap {U V : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ V) (x : U)
     (hg : (g.stalkMap x).hom.Flat) :
     MorphismOfGerms.IsFlat (MorphismOfGerms.ofSchemeHom g x) := by
   refine ⟨⟨⊤, by simp, U.topIso.hom ≫ g, by change g x = g x; rfl⟩, rfl, ?_⟩
   change ((U.topIso.hom ≫ g).stalkMap ⟨x, by simp⟩).hom.Flat
   exact (congrArg (fun k => k.hom.Flat)
-    (Scheme.Hom.stalkMap_comp U.topIso.hom g ⟨x, by simp⟩)).mpr
-      (hg.comp (Flat.stalkMap U.topIso.hom ⟨x, by simp⟩))
+    (AlgebraicGeometry.Scheme.Hom.stalkMap_comp U.topIso.hom g ⟨x, by simp⟩)).mpr
+      (hg.comp (AlgebraicGeometry.Flat.stalkMap U.topIso.hom ⟨x, by simp⟩))
 
 /-- Lifting a map out of a chart along a pullback square of charts. -/
 private theorem exists_chart_lift {C : Type*} [Category.{u} C] {F F' : Cᵒᵖ ⥤ Type u}
@@ -123,7 +125,7 @@ private theorem isPullback_chart_of_paste {C : Type*} [Category.{u} C] {F F' : C
 
 namespace CartesianFiniteOrderDeformation
 
-variable {T : BigFppfSite.{u}} {S : Scheme.{u}} {hS : T.Contains S}
+variable {T : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : T.Contains S}
     (D : CartesianFiniteOrderDeformation T S hS)
 
 /-- **The ambient target of a cartesian finite-order deformation is flat over the ambient base
@@ -135,16 +137,16 @@ theorem isFlatAt_g'_of_isFlat_f (hf : IsFlat T S hS D.f)
     IsFlatAt T S hS D.g' (pointsMap T S hS D.X'.obj D.f' x') := by
   classical
   let Tscheme := BigFppfOver.toScheme T S hS
-  have : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       Tscheme).IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange T S hS inferInstance
-  have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       Tscheme).IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange T S hS inferInstance
-  have : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       Tscheme).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
-  have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       Tscheme).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   -- Compatible charts of the three ambient corners.
@@ -163,10 +165,10 @@ theorem isFlatAt_g'_of_isFlat_f (hf : IsFlat T S hS D.f)
   obtain ⟨W₀, jX, pX, hpbX, hXthick⟩ :=
     exists_thickening_chart_pullback_subfunctor T S hS D.source_thickening W' qX'
   have hqY₀etale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) Tscheme).presheaf pY :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tscheme).presheaf pY :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpbY.flip hqYetale
   have hqX₀etale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) Tscheme).presheaf pX :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tscheme).presheaf pX :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpbX.flip hqXetale
   -- The charts of the unprimed corners lie over the chart of the unprimed base.
   have hgcompat : pY ≫ D.g ≫ D.B.ι = yoneda.map (jY ≫ α) ≫ qB' :=
@@ -186,7 +188,7 @@ theorem isFlatAt_g'_of_isFlat_f (hf : IsFlat T S hS D.f)
     isPullback_chart_of_paste hpbB (hpbX.flip.paste_vert D.isPullback_X)
       (by rw [Functor.map_comp, Category.assoc, hg₀pB, ← Category.assoc, hf₀pY, Category.assoc])
       hβaQ (by rw [Category.assoc, hg₀jB, ← Category.assoc, hf₀jY, Category.assoc])
-  have hqX'flat : Flat (Tscheme.map (β ≫ α)) :=
+  have hqX'flat : AlgebraicGeometry.Flat (Tscheme.map (β ≫ α)) :=
     D.flat_X' W' U' qX' qB' (β ≫ α) hqXetale hqB'etale hβaQ
   -- The resulting cartesian finite-order deformation diagram of schemes.
   let E : Stacks.Thickenings.CartesianFiniteOrderDeformationDiagram.{u} :=
@@ -215,7 +217,7 @@ theorem isFlatAt_g'_of_isFlat_f (hf : IsFlat T S hS D.f)
       X_cartesian := hpbXchartSite.map Tscheme
       Y_cartesian := hpbYchartSite.map Tscheme
       X'_flat := hqX'flat }
-  have hfChart : Flat (Tscheme.map f₀) := hf W₀ V₀ pX pY f₀ hqX₀etale hqY₀etale hf₀pY
+  have hfChart : AlgebraicGeometry.Flat (Tscheme.map f₀) := hf W₀ V₀ pX pY f₀ hqX₀etale hqY₀etale hf₀pY
   -- A point of the chart of the ambient source over the given point.
   obtain ⟨z, hz⟩ := (surjective_iff_pointsMap_surjective T S hS
     (isAlgebraicSpace_yoneda T S hS W') D.X'.property qX' hqXsurj.1).mp hqXsurj x'
@@ -247,7 +249,7 @@ theorem isFlatAt_g'_of_isFlat_f (hf : IsFlat T S hS D.f)
     D.g' _).mpr ⟨c, ?_⟩
   have hpoint : c.sourcePoint T S hS =
       (Tscheme.map β) ((Tscheme.map p.value) (⟨⊥, inferInstance⟩ :
-        Spec (.of p.carrier))) := by
+        AlgebraicGeometry.Spec (.of p.carrier))) := by
     change (Tscheme.map (p.value ≫ β)) _ = _
     rw [Tscheme.map_comp]
     rfl
@@ -259,7 +261,7 @@ theorem isFlatAt_g'_of_isFlat_f (hf : IsFlat T S hS D.f)
 
 end CartesianFiniteOrderDeformation
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X' Y' B' : AlgebraicSpaces B S hS}
 variable {X : Subfunctor X'.obj} {Y : Subfunctor Y'.obj} {B₀ : Subfunctor B'.obj}
 variable (f : X.toFunctor ⟶ Y.toFunctor) (f' : X'.obj ⟶ Y'.obj)
@@ -335,3 +337,4 @@ theorem isFlatAt_base_of_isFlat_restriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -47,6 +47,7 @@ attribute.
 * [Stacks Project, Tag 0EG2](https://stacks.math.columbia.edu/tag/0EG2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -122,3 +123,4 @@ theorem associatedPrimes_quotient_primaryComponent
     exact mem_of_pow_mul_mem hp hgp k ((hax _).mpr (by rw [mul_smul]; exact hgk))
 
 end
+end Stacks

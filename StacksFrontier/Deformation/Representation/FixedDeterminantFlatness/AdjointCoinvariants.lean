@@ -18,13 +18,14 @@ with `ℓ ∤ n`. Then the differences `g • X - X` (`g ∈ N`, `X ∈ ad⁰ ρ
 * `Deformation.AdZero.span_smul_sub_eq_top`: the `N`-coinvariants of `ad⁰ ρ₀` vanish.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace Deformation.AdZero
 
-open Matrix
+open _root_.Matrix
 
 variable {G : Type u} [Group G] {n ℓ : ℕ} [Fact ℓ.Prime]
   {ρ : G →* Matrix.GeneralLinearGroup (Fin n) (ZMod ℓ)}
@@ -120,3 +121,4 @@ theorem span_smul_sub_eq_top (N : Subgroup G) (hirr : IsAbsolutelyIrreducible fu
 end Deformation.AdZero
 
 end
+end Stacks

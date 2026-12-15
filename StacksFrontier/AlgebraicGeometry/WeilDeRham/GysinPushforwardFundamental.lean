@@ -49,7 +49,7 @@ section General
 
 variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] {f : X ⟶ Y} [LocallyOfFiniteType f]
-  (hf : f ≫ sY = sX) (hlci : IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f)
+  (hf : f ≫ sY = sX) (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f)
   {n m : ℤ}
   (hXn : ∀ W : irreducibleComponents X,
     deltaDimension C sX
@@ -87,9 +87,9 @@ variable {T : Scheme.{u}} (t : T ⟶ Y) [IsProper t] {m' : ℤ}
   (hTm' : ∀ W : irreducibleComponents T,
     deltaDimension C (t ≫ sY)
       ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set T) W.property⟩ = m')
-  (hdim : ∀ ξ : (pullback f t : Scheme.{u}),
+  (hdim : ∀ ξ : (Limits.pullback f t : Scheme.{u}),
     relativeDimension C.dimensionFunction (pullback.fst f t ≫ sX) ξ ≤ m' - (m - n))
-  (hCM : ∀ ξ : (pullback f t : Scheme.{u}),
+  (hCM : ∀ ξ : (Limits.pullback f t : Scheme.{u}),
     relativeDimension C.dimensionFunction (pullback.fst f t ≫ sX) ξ = m' - (m - n) →
     letI : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian (t ≫ sY)
     IsCohenMacaulayLocalRing (T.presheaf.stalk (pullback.snd f t ξ)))
@@ -107,7 +107,7 @@ theorem lciGysinChow_properChowPushforward_fundamentalChowClass :
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   set c := lciGysinMapComponent C sX sY hf hlci h (m - n)
-  set h' : pullback f t ⟶ pullback f (𝟙 Y) := pullback.fst f t ≫ (pullbackIdIso f).hom
+  set h' : Limits.pullback f t ⟶ Limits.pullback f (𝟙 Y) := pullback.fst f t ≫ (pullbackIdIso f).hom
   have hfst : h' ≫ pullback.fst f (𝟙 Y) = pullback.fst f t := by simp [h']
   have hsnd : h' ≫ pullback.snd f (𝟙 Y) = pullback.snd f t ≫ t := by
     simp [h', pullback.condition]
@@ -136,11 +136,11 @@ open Stacks.WeilCohomology (deltaDimension_irreducibleComponent_of_relativeDimen
 
 variable (k : Type u) [Field k] {X Y T : Scheme.{u}} (sX : X ⟶ (fieldChowSituation k).S)
   [Smooth sX] (sY : Y ⟶ (fieldChowSituation k).S) [Smooth sY] {f : X ⟶ Y} [LocallyOfFiniteType f]
-  (hf : f ≫ sY = sX) (hlci : IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f)
+  (hf : f ≫ sY = sX) (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f)
   (t : T ⟶ Y) [IsProper t] [Smooth (t ≫ sY)]
-  [IsNoetherian T] [IsNoetherian (pullback f t)] [Flat (pullback.fst f t ≫ sX)]
-  {n m m' N : ℕ} (hX : RelativeDimension sX n) (hY : RelativeDimension sY m)
-  (hT : RelativeDimension (t ≫ sY) m') (hP : RelativeDimension (pullback.fst f t ≫ sX) N)
+  [AlgebraicGeometry.IsNoetherian T] [AlgebraicGeometry.IsNoetherian (Limits.pullback f t)] [Flat (pullback.fst f t ≫ sX)]
+  {n m m' N : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX n) (hY : AlgebraicGeometry.RelativeDimension sY m)
+  (hT : AlgebraicGeometry.RelativeDimension (t ≫ sY) m') (hP : AlgebraicGeometry.RelativeDimension (pullback.fst f t ≫ sX) N)
   (hN : (N : ℤ) = m' - (m - n))
 
 include hX hY hT hP hN in
@@ -158,22 +158,22 @@ theorem lciGysinRational_rationalProperChowPushforward_rationalFundamentalClass 
   have hXn := deltaDimension_irreducibleComponent_of_relativeDimension k sX n hX
   have hYm := deltaDimension_irreducibleComponent_of_relativeDimension k sY m hY
   have hTm := deltaDimension_irreducibleComponent_of_relativeDimension k (t ≫ sY) m' hT
-  have hgen : ∀ W : irreducibleComponents (pullback f t : Scheme.{u}),
+  have hgen : ∀ W : irreducibleComponents (Limits.pullback f t : Scheme.{u}),
       relativeDimension (fieldChowSituation k).dimensionFunction (pullback.fst f t ≫ sX)
         W.property.1.genericPoint = N := fun W ↦
     relativeDimension_of_mem_irreducibleComponents_of_relativeDimension k _ N hP _ (by
       rw [(W.property.1.isGenericPoint_genericPoint
         (isClosed_of_mem_irreducibleComponents _ W.property)).def]
       exact W.property)
-  have hdim : ∀ ξ : (pullback f t : Scheme.{u}),
+  have hdim : ∀ ξ : (Limits.pullback f t : Scheme.{u}),
       relativeDimension (fieldChowSituation k).dimensionFunction (pullback.fst f t ≫ sX) ξ ≤
         m' - (m - n) := fun ξ ↦ hN ▸ relativeDimension_le_of_forall_genericPoint _ _ hgen ξ
-  have hCM : ∀ ξ : (pullback f t : Scheme.{u}),
+  have hCM : ∀ ξ : (Limits.pullback f t : Scheme.{u}),
       relativeDimension (fieldChowSituation k).dimensionFunction (pullback.fst f t ≫ sX) ξ =
         m' - (m - n) →
       IsCohenMacaulayLocalRing (T.presheaf.stalk (pullback.snd f t ξ)) := fun ξ _ ↦
-    isCohenMacaulayLocalRing_stalk T
-      (isCohenMacaulay_of_isRegular (isRegular_of_smooth_over_field (t ≫ sY))) _
+    AlgebraicGeometry.isCohenMacaulayLocalRing_stalk T
+      (AlgebraicGeometry.isCohenMacaulay_of_isRegular (AlgebraicGeometry.isRegular_of_smooth_over_field (t ≫ sY))) _
   have hsupp : lciGysinSupport (fieldChowSituation k) sX sY hf hlci h ⊆
       (({(m : ℤ) - n} : Finset ℤ) : Set ℤ) := by
     intro q hq

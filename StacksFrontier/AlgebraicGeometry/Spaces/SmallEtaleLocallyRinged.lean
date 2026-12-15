@@ -53,18 +53,20 @@ the elements of the geometric fibre, which identifies the two colimit shapes.
 * [Stacks Project, Tag 04KH](https://stacks.math.columbia.edu/tag/04KH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- Every point of a scheme lies either in the nonvanishing locus of a global regular function
 or in the nonvanishing locus of its complement, because the local ring at that point is a local
 ring and in a local ring one of `a`, `1 - a` is a unit. -/
-theorem mem_basicOpen_or_mem_basicOpen_one_sub (Y : Scheme.{u}) (a : Γ(Y, ⊤)) (z : Y) :
+theorem mem_basicOpen_or_mem_basicOpen_one_sub (Y : AlgebraicGeometry.Scheme.{u}) (a : Γ(Y, ⊤)) (z : Y) :
     z ∈ Y.basicOpen a ∨ z ∈ Y.basicOpen (1 - a) := by
   rcases IsLocalRing.isUnit_or_isUnit_one_sub_self
       ((Y.presheaf.germ ⊤ z trivial).hom a) with h | h
@@ -74,6 +76,7 @@ theorem mem_basicOpen_or_mem_basicOpen_one_sub (Y : Scheme.{u}) (a : Γ(Y, ⊤))
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Raising the rings of sections one universe preserves filtered colimits: the forgetful
 functor of `CommRingCat` does, in either universe, and it reflects isomorphisms. -/
@@ -92,7 +95,7 @@ private theorem commRingULiftFunctor_preservesFilteredColimits :
     infer_instance
   exact preservesColimit_of_reflects_of_preserves commRingULiftFunctor.{u, u + 1} G
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The stalk of the structure sheaf of the small étale site of an algebraic space, taken at
@@ -151,14 +154,14 @@ theorem isUnit_res_chartBasicOpen (U : SmallEtale B S hS F)
         (((BigFppfOver.toScheme B S hS).obj U.obj.left).basicOpen b)).op) b) := by
   have h := chartOpenRestrictionHom_toScheme B S hS F U
     (((BigFppfOver.toScheme B S hS).obj U.obj.left).basicOpen b)
-  change IsUnit ((Scheme.Γ.map
+  change IsUnit ((AlgebraicGeometry.Scheme.Γ.map
     ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).map
       (chartOpenRestrictionHom B S hS F U _)).op) b)
   rw [h]
   let Y := (BigFppfOver.toScheme B S hS).obj U.obj.left
   change IsUnit ((Y.presheaf.map
     (homOfLE (x := (Y.basicOpen b).ι ''ᵁ ⊤) le_top).op) b)
-  rw [Scheme.Opens.ι_image_top]
+  rw [AlgebraicGeometry.Scheme.Opens.ι_image_top]
   exact Y.toRingedSpace.isUnit_res_basicOpen b
 
 /-- A point of an étale chart lying in the nonvanishing locus of a global function on the chart
@@ -223,3 +226,4 @@ theorem locallyEitherUnit_smallEtaleRingedSite (hF : IsAlgebraicSpace B S hS F) 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

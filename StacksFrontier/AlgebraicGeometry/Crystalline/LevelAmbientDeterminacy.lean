@@ -92,6 +92,7 @@ statement.  What has changed is that the condition is now weak finality alone.
 * [Stacks Project, Tag 01PC](https://stacks.math.columbia.edu/tag/01PC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -101,7 +102,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u uI
 
@@ -147,7 +148,7 @@ restriction; that condition always holds, and the sheaf of modules it produces i
 `...SmallSite.CohomologyRestriction.moduleRestrictionSheaf`. -/
 theorem isQuasicoherentOnSite_moduleRestrictionSheaf
     {M : SheafOfModules.{u} (structureSheaf S)} (hM : IsLocallyQuasiCoherent M)
-    (A : CrystallineThickening S) : (moduleRestrictionSheaf M A).IsQuasicoherentOnSite :=
+    (A : CrystallineThickening S) : (Stacks.SheafOfModules.IsQuasicoherentOnSite (moduleRestrictionSheaf M A)) :=
   (hM A).choose_spec
 
 /-- **The restriction of a locally quasi-coherent sheaf of `𝒪_{X/S}`-modules on `Cris(X/S)` to
@@ -329,3 +330,4 @@ end SmallSite
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

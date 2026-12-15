@@ -47,17 +47,19 @@ scheme have no higher cohomology.
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 -- The ambient-universe instance `sheafOfModules_hasDerivedCategory` states its module universe as
 -- a `max` pattern which the module universe below does not match syntactically.
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- If `P ⋙ G ≅ H` with `P` exact and carrying injectives to injectives, and `G`, `H` additive,
 then vanishing of `Rⁿ G` at `P M` gives vanishing of `Rⁿ H` at `M`. -/
@@ -68,9 +70,9 @@ private theorem isZero_rightDerived_of_comp_iso {C D E : Type*} [Category* C] [C
     (hP : ∀ I : C, Injective I → Injective (P.obj I)) (e : P ⋙ G ≅ H) (M : C) (n : ℕ)
     (h : IsZero ((G.rightDerived n).obj (P.obj M))) : IsZero ((H.rightDerived n).obj M) := by
   have : P.Additive := Functor.additive_of_preserves_binary_products _
-  exact h.of_iso (Functor.rightDerivedObjIsoOfComp P G H hP e M n).symm
+  exact h.of_iso (CategoryTheory.Functor.rightDerivedObjIsoOfComp P G H hP e M n).symm
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A quasi-coherent module on a small étale site has no higher cohomology over an affine
 object**, with its sections in `Type (u + 1)`: for an object `T` of `S_étale` with affine
@@ -78,10 +80,10 @@ underlying scheme and `n > 0`, the `n`-th derived functor of abelian sections ov
 on the underlying abelian sheaf. -/
 @[sga "4 VII 4.4" "more general"]
 theorem isZero_rightDerived_sections_of_isQuasicoherentOnSite
-    (G : SheafOfModules.{u + 1} (structureSheaf B S hS)) (hG : G.IsQuasicoherentOnSite)
+    (G : SheafOfModules.{u + 1} (structureSheaf B S hS)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
     (T : SmallEtale B S hS) (hT : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T))
     (n : ℕ) (hn : 0 < n) :
-    letI := GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} (topology B S hS)
+    letI := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} (topology B S hS)
     letI := Stacks.Cohomology.SiteModules.site_enoughInjectives_addCommGrp.{u + 1, u, 0}
       (J := topology B S hS)
     IsZero ((((sheafSections (topology B S hS) AddCommGrpCat.{u + 1}).obj (op T)).rightDerived
@@ -91,8 +93,8 @@ theorem isZero_rightDerived_sections_of_isQuasicoherentOnSite
   let J := topology B S hS
   let J' := SmallAffineEtale.topology B S hS
   let j := SmallAffineEtale.inclusion B S hS
-  let := GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} J
-  let := GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} J'
+  let := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} J
+  let := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} J'
   let := AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1,
     u} J'
   let := Stacks.Cohomology.SiteModules.site_enoughInjectives_addCommGrp.{u + 1, u, 0} (J := J)
@@ -122,13 +124,14 @@ theorem isZero_rightDerived_sections_of_isQuasicoherentOnSite
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Limits
 
-variable (U : Scheme.{u}) (hU : E.Contains U)
+variable (U : AlgebraicGeometry.Scheme.{u}) (hU : E.Contains U)
 
 /-- The inclusion of the small étale site of `U` into the slice at `U` of a big fppf site with the
 same size cutoff preserves fibre products, as the functor of underlying schemes does
@@ -162,7 +165,7 @@ theorem preservesEqualizers_smallEtaleInclusion_fppf :
 end Limits
 
 variable {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 attribute [local instance] Stacks.SheafOfModulesEvaluation.evaluation_additive
 
@@ -175,12 +178,12 @@ theorem isZero_rightDerived_evaluation_of_isLocallyQuasicoherent
     (F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)))
     (hF : IsLocallyQuasicoherent B E h S hS p hp F.val) (x : 𝒳)
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))) (n : ℕ) (hn : 0 < n) :
+    (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))) (n : ℕ) (hn : 0 < n) :
     letI := hasSheafify_associatedTopology_of_category_succ B S hS p
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS p
     letI := enoughInjectives_moduleSheaves.{u, u + 1, u, u + 1} B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)
-    IsZero (((SheafOfModules.evaluation.{u + 1} (ringStructureSheafCore B S hS p hp
+    IsZero (((_root_.SheafOfModules.evaluation.{u + 1} (ringStructureSheafCore B S hS p hp
       (etaleTopology B) (etaleTopology_le_topology B)) (op x)).rightDerived n).obj F) := by
   let := hasSheafify_associatedTopology_of_category_succ B S hS p
   let := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS p
@@ -197,7 +200,7 @@ theorem isZero_rightDerived_evaluation_of_isLocallyQuasicoherent
   obtain ⟨hq₁, hq₂⟩ := isContinuous_and_isCocontinuous_restrictToSmallEtale B E h S hS p hp x
   have : q.IsContinuous J K := hq₁
   have : q.IsCocontinuous J K := hq₂
-  let := GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} J
+  let := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} J
   let := Stacks.Cohomology.SiteModules.site_enoughInjectives_addCommGrp.{u + 1, u, 0} (J := J)
   let := Stacks.Cohomology.SiteModules.site_enoughInjectives_addCommGrp.{u + 1, u, 0} (J := K)
   let := Stacks.Cohomology.SiteModules.site_hasExt_addCommGrp.{u + 1, u, 0} (J := K)
@@ -239,3 +242,4 @@ theorem isZero_rightDerived_evaluation_of_isLocallyQuasicoherent
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

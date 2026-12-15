@@ -85,10 +85,10 @@ namespace Stacks.Algebraization
 
 /-- Every term of a coherent adic system along `I` is supported on the closed set cut out
 by `I`: the term is annihilated by a power of `I`. -/
-public theorem supp_coherentAdicSystem_obj_subset {X : Scheme.{u}} [IsNoetherian X]
+public theorem supp_coherentAdicSystem_obj_subset {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     {I : X.IdealSheafData} (F : Stacks.Coherent.CoherentAdicSystems I) (n : ℕ) :
     SheafOfModules.supp (F.obj.obj (op n)) ⊆ I.support := by
-  have hcoh : (F.obj.obj (op n)).IsCoherent := F.property.1 n
+  have hcoh : (Root.SheafOfModules.IsCoherent (F.obj.obj (op n))) := F.property.1 n
   exact (Stacks.IdealPowerSupport.exists_idealPowerMultiple_eq_bot_iff_supp_subset
     (F.obj.obj (op n)) I).mp ⟨n + 1, F.property.2.1 n⟩
 
@@ -159,19 +159,19 @@ the module extends to the whole affine scheme by
 then restricted to the intermediate open. -/
 public theorem exists_isCoherent_restrict_iso_of_opens {X : Scheme.{u}} [IsLocallyNoetherian X]
     [IsAffine X] (U : X.Opens) (V : U.toScheme.Opens)
-    (G : V.toScheme.Modules) [_root_.SheafOfModules.IsCoherent G] :
-    ∃ E : U.toScheme.Modules, _root_.SheafOfModules.IsCoherent E ∧
+    (G : V.toScheme.Modules) [Root.SheafOfModules.IsCoherent G] :
+    ∃ E : U.toScheme.Modules, Root.SheafOfModules.IsCoherent E ∧
       Nonempty ((Scheme.Modules.restrictFunctor V.ι).obj E ≅ G) := by
   let W : X.Opens := U.ι ''ᵁ V
   let φ : V.toScheme ≅ W.toScheme := U.ι.isoImage V
   have hφ : φ.hom ≫ W.ι = V.ι ≫ U.ι := Scheme.Hom.isoImage_hom_ι U.ι V
   have hGq : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
   let G' : W.toScheme.Modules := (Scheme.Modules.pushforward φ.hom).obj G
-  have hG'c : _root_.SheafOfModules.IsCoherent G' :=
+  have hG'c : Root.SheafOfModules.IsCoherent G' :=
     Stacks.AlgebraicGeometry.PushforwardCoherent.pushforward_isCoherent_of_isFinite φ.hom G
   obtain ⟨E, hEc, ⟨e⟩⟩ :=
     Stacks.FundamentalGroup.ExtendedEtaleFold.exists_isCoherent_restrict_iso W G'
-  have hEr : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor U.ι).obj E) :=
+  have hEr : Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor U.ι).obj E) :=
     @isCoherent_restrict_of_isOpenImmersion X U.toScheme U.ι inferInstance inferInstance E hEc
   refine ⟨(Scheme.Modules.restrictFunctor U.ι).obj E, hEr, ⟨?_⟩⟩
   calc (Scheme.Modules.restrictFunctor V.ι).obj ((Scheme.Modules.restrictFunctor U.ι).obj E)
@@ -234,8 +234,8 @@ public theorem isCompletion_iff_nearClosed (S : AlgebraizationSituation.{u})
         Functor.isoWhiskerRight ((ObjectProperty.ι _).mapIso e)
           (Scheme.Modules.restrictFunctor (⊤ : S.U.toScheme.Opens).ι)
   · have hNoeth : NoetherianSpace S.U.toScheme := NoetherianSpace.set (S.U : Set S.X)
-    have hN : IsNoetherian S.U.toScheme := ⟨⟩
-    have hGc : _root_.SheafOfModules.IsCoherent G.obj := G.property
+    have hN : AlgebraicGeometry.IsNoetherian S.U.toScheme := ⟨⟩
+    have hGc : Root.SheafOfModules.IsCoherent G.obj := G.property
     obtain ⟨E, hEc, ⟨eEG⟩⟩ := exists_isCoherent_restrict_iso_of_opens S.U V G.obj
     let H : AlgebraicGeometry.SheafOfModules.CoherentModules S.U.toScheme.ringCatSheaf :=
       ⟨E, hEc⟩
@@ -264,7 +264,7 @@ public theorem isCompletion_iff_ofRestriction (S : AlgebraizationSituation.{u})
     (completionFunctor S.U.toScheme (S.Yι.ker.comap S.U.ι)).essImage F ↔
       IsCompletionOfRestriction S F := by
   refine ⟨fun ⟨G, ⟨e⟩⟩ => ?_, fun ⟨_, H, _, ⟨e⟩⟩ => ⟨H, ⟨e⟩⟩⟩
-  have hGc : _root_.SheafOfModules.IsCoherent G.obj := G.property
+  have hGc : Root.SheafOfModules.IsCoherent G.obj := G.property
   obtain ⟨G', hG'c, ⟨e'⟩⟩ :=
     Stacks.FundamentalGroup.ExtendedEtaleFold.exists_isCoherent_restrict_iso S.U G.obj
   exact ⟨⟨G', hG'c⟩, G, ⟨e'⟩, ⟨e⟩⟩

@@ -22,7 +22,8 @@ public import StacksFrontier.CategoryTheory.Sites.MorphismOfSites.MorphismsOfSit
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -53,7 +54,7 @@ theorem isIso_transitionA_over (F : SheafOfModules.{u} O) (Q : (situation C).com
 
 /-- **The forward direction of Stacks 0D7M in case (A), cartesian half.** -/
 theorem isIso_transitionA_of_isQuasicoherentOnSite (F : SheafOfModules.{u} O)
-    (hF : F.IsQuasicoherentOnSite) : IsIso (transitionA C O φ F) := by
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) : IsIso (transitionA C O φ F) := by
   have : PreservesLimit (Functor.empty.{0} (Sheaf ((situation C).componentTopology n) (Type u)))
       ((transitionFunctorA C φ).sheafPullback (Type u) ((situation C).componentTopology n)
         ((situation C).componentTopology m)) :=
@@ -73,3 +74,4 @@ theorem isIso_transitionA_of_isQuasicoherentOnSite (F : SheafOfModules.{u} O)
   exact isIso_transitionA_over C O φ F i.val i.property
 
 end CategoryTheory.SimplicialSite.CartesianSlice
+end Stacks

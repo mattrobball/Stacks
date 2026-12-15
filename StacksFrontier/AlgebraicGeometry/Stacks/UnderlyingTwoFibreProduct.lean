@@ -59,16 +59,18 @@ so the conclusion — which is data — is read off its non-emptiness.
 * [Stacks Project, Tag 04TF](https://stacks.math.columbia.edu/tag/04TF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The square of categories fibred in groupoids underlying a 2-fibre product of algebraic
 stacks is a 2-fibre product.** If a 2-commutative square `P` over a cospan of algebraic stacks
@@ -86,12 +88,13 @@ whose underlying square is the canonical square of categories fibred in groupoid
 product unconditionally. That the canonical apex is again an algebraic stack is Stacks 04TF. -/
 noncomputable def isTwoFibreProduct_underlying_algebraicStacks
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵}
-    (P : Bicategory.TwoCommSq f g) (hP : Bicategory.IsTwoFibreProduct P) :
-    Bicategory.IsTwoFibreProduct P.underlying :=
-  Bicategory.isTwoFibreProduct_underlying (twoFibreProductSquareAlgebraicStacks B S hS f g) hP
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (P : CategoryTheory.Bicategory.TwoCommSq f g) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
+    CategoryTheory.Bicategory.IsTwoFibreProduct P.underlying :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_underlying (twoFibreProductSquareAlgebraicStacks B S hS f g) hP
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       f.hom g.hom)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

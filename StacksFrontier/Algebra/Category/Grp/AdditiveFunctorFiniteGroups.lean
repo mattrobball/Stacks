@@ -30,11 +30,13 @@ cyclic one.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v w
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-- **An additive functor killing every `ℤ/dℤ` with `d ∣ n` kills every finitely generated
 abelian group annihilated by `n`.** Write the group as `ℤ^m ⊕ ⨁ ℤ/p^eℤ`; a generator of each
@@ -82,7 +84,7 @@ theorem isZero_obj_of_fg_of_zsmul_eq_zero {C : Type*} [Category.{w} C] [Preaddit
     apply φ.injective
     rw [map_add, map_sum, map_sum, AddCommGrpCat.hom_id, AddMonoidHom.id_apply]
     refine Prod.ext ?_ ?_ <;> simp only [Prod.fst_add, Prod.snd_add, Prod.fst_sum, Prod.snd_sum,
-      AddEquiv.toAddMonoidHom_eq_coe, hom_comp, ConcreteCategory.hom_ofHom,
+      AddEquiv.toAddMonoidHom_eq_coe, _root_.AddCommGrpCat.hom_comp, ConcreteCategory.hom_ofHom,
       AddMonoidHom.coe_comp, AddMonoidHom.coe_ofClass, AddMonoidHom.coe_fst, Function.comp_apply,
       Finsupp.applyAddHom_apply, Finsupp.singleAddHom_apply, AddMonoidHom.inl_apply,
       AddEquiv.apply_symm_apply, LinearMap.toAddMonoidHom_coe, AddMonoidHom.coe_snd,
@@ -96,3 +98,4 @@ theorem isZero_obj_of_fg_of_zsmul_eq_zero {C : Type*} [Category.{w} C] [Preaddit
   rw [T.map_comp, (hT _ (hdvd k)).eq_zero_of_tgt (T.map (π k)), zero_comp]
 
 end AddCommGrpCat
+end Stacks

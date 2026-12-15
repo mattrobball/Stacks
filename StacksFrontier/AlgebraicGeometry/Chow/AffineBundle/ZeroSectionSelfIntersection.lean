@@ -159,7 +159,7 @@ theorem Situation.basePullbackInverse_eq :
 the multiplication law of the tensor powers in degrees `(1, -1)`, the degree-zero power being
 the unit on the nose. -/
 def Situation.tensorBaseInverseUnitIso :
-    Scheme.Modules.tensorObj D.L D.baseInverse ≅ SheafOfModules.unit D.X.ringCatSheaf :=
+    AlgebraicGeometry.Scheme.Modules.tensorObj D.L D.baseInverse ≅ SheafOfModules.unit D.X.ringCatSheaf :=
   _root_.Stacks.SheafOfModules.TensorPower.tensorSheafMapIso D.X.presheaf
         (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf D.X)
         (_root_.Stacks.SheafOfModules.TensorPower.tensorPowerOneIso D.X.presheaf

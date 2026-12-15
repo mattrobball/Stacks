@@ -77,7 +77,7 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
 its maximal spectrum installed. -/
 private theorem exists_prepared_extension_symbolValue (hdim : ringKrullDim A = 1) {a₁ a₂ : A}
     (ha₁ : IsRegular a₁) (ha₂ : IsRegular a₂) :
-    ∃ (E : PreparedTameSymbolExtension ![a₁, a₂]) (_ : Fintype (MaximalSpectrum E.extension))
+    ∃ (E : AlgebraicGeometry.PreparedTameSymbolExtension ![a₁, a₂]) (_ : Fintype (MaximalSpectrum E.extension))
       (_ : ∀ q : MaximalSpectrum E.extension,
         IsLocalHom (algebraMap A (Localization.AtPrime q.asIdeal))),
       tameSymbolFormula hdim a₁ a₂ ha₁ ha₂ = E.preparation.symbolValue 0 1 := by
@@ -92,12 +92,12 @@ private theorem exists_prepared_extension_symbolValue (hdim : ringKrullDim A = 1
 Stacks 0EAR. -/
 theorem tameSymbolFormula_eq_symbolValue (hdim : ringKrullDim A = 1) {a₁ a₂ : A}
     (ha₁ : IsRegular a₁) (ha₂ : IsRegular a₂) {B : Type v} [CommRing B] [Algebra A B]
-    (P : TameSymbolPreparation ![a₁, a₂] B) [Fintype (MaximalSpectrum B)]
+    (P : AlgebraicGeometry.TameSymbolPreparation ![a₁, a₂] B) [Fintype (MaximalSpectrum B)]
     [∀ q : MaximalSpectrum B, IsLocalHom (algebraMap A (Localization.AtPrime q.asIdeal))] :
     tameSymbolFormula hdim a₁ a₂ ha₁ ha₂ = P.symbolValue 0 1 := by
   have : Ring.KrullDimLE 1 A := krullDimLE_one_of_ringKrullDim_eq_one hdim
   obtain ⟨E, _, _, h⟩ := exists_prepared_extension_symbolValue hdim ha₁ ha₂
-  exact h.trans (TameSymbolPreparation.symbolValue_eq_symbolValue _ P 0 1)
+  exact h.trans (AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_symbolValue _ P 0 1)
 
 /-- **The tame symbol of two units is `1`.** -/
 theorem tameSymbolFormula_eq_one (hdim : ringKrullDim A = 1) {a₁ a₂ : A}
@@ -150,7 +150,7 @@ theorem normPushforward_eq_tameSymbolFormula (hdim : ringKrullDim R = 1)
     exact isRegular_iff_mem_nonZeroDivisors.mpr
         (toExtensionNonZeroDivisor hD s ⟨_, hmem i⟩).property
   choose π u e hπ h using hreg
-  let Q : TameSymbolPreparation ![(x : R), (y : R)] D :=
+  let Q : AlgebraicGeometry.TameSymbolPreparation ![(x : R), (y : R)] D :=
     { finite := inferInstance
       algebraMap_injective := hinj
       quotient_annihilated_by_maximalIdeal_power := hquot
@@ -181,7 +181,7 @@ local rings of `B'` (a preparation) give factorizations of its image in every lo
 semilocalization `C_𝔮` of `C` at a maximal ideal `𝔮` of `B`: that local ring is the local ring of
 `C` at a maximal ideal `𝔯`, which receives the local ring of `B'` at `𝔯 ∩ B'`. -/
 theorem exists_factorization_semilocalization {r : ℕ} {a : Fin r → A}
-    (P : TameSymbolPreparation a B') (q : MaximalSpectrum B)
+    (P : AlgebraicGeometry.TameSymbolPreparation a B') (q : MaximalSpectrum B)
     (v : MaximalSpectrum (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl))) :
     ∃ (π : Localization.AtPrime v.asIdeal) (u : Fin r → (Localization.AtPrime v.asIdeal)ˣ)
       (e : Fin r → ℕ), ∀ i,

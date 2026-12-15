@@ -63,8 +63,8 @@ immediate, since a free chart has finite free stalks.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
-  AlgebraicGeometry.RingedSpace.PseudoCoherence
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
+  _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence
 
 namespace Stacks.Cohomology.PerfectComplexes
 
@@ -79,7 +79,7 @@ local instance : HasColimitsOfSize.{v, v} RingCat.{max u v} :=
 section
 
 universe w
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 attribute [local instance] liftModulesFunctor_additive
 /-- Presheaves of abelian groups on the open sets of `B` admit a sheafification. -/
 local instance (B : Type v) [TopologicalSpace B] :
@@ -692,7 +692,7 @@ on which it is isomorphic to a finite free one. -/
 private lemma isFiniteLocallyFree_iff_exists_local_free'
     {Y : TopCat.{v}} {R : Sheaf (Opens.grothendieckTopology Y) RingCat.{max u v}}
     (M : SheafOfModules.{max u v} R) :
-    SheafOfModules.IsFiniteLocallyFree M ↔ ∀ y : Y, ∃ U : Opens Y, y ∈ U ∧ ∃ n : ℕ,
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree M ↔ ∀ y : Y, ∃ U : Opens Y, y ∈ U ∧ ∃ n : ℕ,
       Nonempty (M.over U ≅ SheafOfModules.free (ULift.{max u v} (Fin n))) :=
   isFiniteLocallyFree_iff_exists_local_free M
 

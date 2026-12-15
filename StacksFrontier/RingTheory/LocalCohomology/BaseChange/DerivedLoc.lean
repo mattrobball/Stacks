@@ -42,7 +42,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace Stacks.LocalCohomology
 
-export Dualizing.Coreflection (complexUnit derivedUnit derivedUnit_app_Q isIso_app_of_iso
+export _root_.Stacks.Dualizing.Coreflection (complexUnit derivedUnit derivedUnit_app_Q isIso_app_of_iso
   derivedUnit_obj_isIso derivedUnit_map_isIso isZero_iff_zero_isIso isZero_iff_homology)
 
 section Loc

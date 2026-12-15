@@ -164,16 +164,18 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 084R](https://stacks.math.columbia.edu/tag/084R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 07SQ for bounded base changes.** In the situation of Stacks 084R, if the limit `X`
 of the inverse system is an affine algebraic space then `X_i` is an affine algebraic space for
@@ -281,7 +283,7 @@ theorem DescentSituation.exists_isAffineSpace_system_obj_of_locallyOfFiniteType
     {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)] (E : DescentSituation B S hS hZ J)
     (hJ : #J < B.cutoff)
     (htr : ∀ {i j : Jᵒᵖ} (f : i ⟶ j),
-      (MorphismProperty.inverseImage (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (E.system.map f))
     (hX : IsAffineSpace B S hS E.limitCone.pt) :
     ∃ j, E.base ≤ j ∧ IsAffineSpace B S hS (E.system.obj (op j)) :=
@@ -300,9 +302,9 @@ theorem DescentSituation.exists_isAffineSpace_system_obj_of_etaleCharts
     (hJ : #J < B.cutoff) {ν : Cardinal.{u}} (hν : ν < B.cutoff)
     (hcharts : ∀ j : J, ∃ (V : BigFppfOver B S hS) (v : yoneda.obj V ⟶ E.system.obj (op j)),
       IsEtale B S hS v ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf v ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ ν)
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ ν)
     (hX : IsAffineSpace B S hS E.limitCone.pt) :
     ∃ j, E.base ≤ j ∧ IsAffineSpace B S hS (E.system.obj (op j)) :=
   E.exists_isAffineSpace_system_obj_of_bounded B S hS hZ (fun i _ =>
@@ -327,3 +329,4 @@ theorem hasAffineStageDescent : HasAffineStageDescentOfSmallIndex B S hS hZ := b
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -32,6 +32,7 @@ product `(D_{a} ×_{𝒵_a} 𝒴_{p}) ×_{𝒴_p} 𝒳_i` on one side and the fi
 * [Stacks Project, Tag 02VT](https://stacks.math.columbia.edu/tag/02VT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -39,12 +40,13 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace DescentData
 
-variable {ι : Type v} {S : Scheme.{u}} {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ S}
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
 
 /-- **A morphism of descent data read on the literal fibre products.** Morphisms of the
 components whose induced maps on the sources and targets of the gluing isomorphisms commute with
@@ -97,7 +99,7 @@ end DescentData
 
 namespace MorphismOfSchemeFamilies
 
-variable {R T W : Scheme.{u}} {𝒳 : PreZeroHypercover.{u} R} {𝒴 : PreZeroHypercover.{u} T}
+variable {R T W : AlgebraicGeometry.Scheme.{u}} {𝒳 : PreZeroHypercover.{u} R} {𝒴 : PreZeroHypercover.{u} T}
   {𝒵 : PreZeroHypercover.{u} W} {g : R ⟶ T} {h : T ⟶ W} {k : R ⟶ W}
 
 attribute [local implicit_reducible] CategoryTheory.PreZeroHypercover.HomOver.comp
@@ -105,7 +107,7 @@ attribute [local implicit_reducible] CategoryTheory.PreZeroHypercover.HomOver.co
 /-- The identification of a component of a pulled-back datum with its chosen fibre product is
 the identity on underlying schemes. -/
 private lemma objIso_hom_left_comp (F : MorphismOfSchemeFamilies.{u})
-    (D : DescentData F.targetFamily.f) (i : F.sourceFamily.I₀) {Z : Scheme.{u}}
+    (D : DescentData F.targetFamily.f) (i : F.sourceFamily.I₀) {Z : AlgebraicGeometry.Scheme.{u}}
     (p : ((Over.pullback (F.familyHom.h₀ i)).obj (D.obj (F.familyHom.s₀ i))).left ⟶ Z) :
     (pulledBackDatumObjIso F D i).hom.left ≫ p = p :=
   Category.id_comp p
@@ -113,7 +115,7 @@ private lemma objIso_hom_left_comp (F : MorphismOfSchemeFamilies.{u})
 /-- Two morphisms into a component of a pulled-back datum agree as soon as they agree after the
 projection onto the component of the original datum and after the structure morphism. -/
 private lemma hom_ext_objIso (F : MorphismOfSchemeFamilies.{u})
-    (D : DescentData F.targetFamily.f) (j : F.sourceFamily.I₀) {Z : Scheme.{u}}
+    (D : DescentData F.targetFamily.f) (j : F.sourceFamily.I₀) {Z : AlgebraicGeometry.Scheme.{u}}
     {a b : Z ⟶ ((pulledBackDatum F D).obj j).left}
     (h₁ : a ≫ (pulledBackDatumObjIso F D j).hom.left ≫
           pullback.fst (D.obj (F.familyHom.s₀ j)).hom (F.familyHom.h₀ j) =
@@ -189,7 +191,7 @@ obtained by pulling `D` back along `ψ` and then along `φ` is the iterated fibr
 `(D_{ψ(φ(i))} ×_{𝒵} 𝒴_{φ(i)}) ×_{𝒴} 𝒳_i`, and the component at `i` of the pullback along the
 composite is `D_{ψ(φ(i))} ×_{𝒵} 𝒳_i`; the two are identified by collapsing the iterated fibre
 product. -/
-def pulledBackDatumCompObjIso (φ : 𝒳.HomOver 𝒴 g) (ψ : 𝒴.HomOver 𝒵 h) (hk : g ≫ h = k)
+def pulledBackDatumCompObjIso (φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒳 𝒴 g)) (ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒴 𝒵 h)) (hk : g ≫ h = k)
     (D : DescentData 𝒵.f) (i : 𝒳.I₀) :
     (pulledBackDatum (ofHomOver 𝒳 𝒴 g φ)
         (pulledBackDatum (ofHomOver 𝒴 𝒵 h ψ) D)).obj i ≅
@@ -200,7 +202,7 @@ def pulledBackDatumCompObjIso (φ : 𝒳.HomOver 𝒴 g) (ψ : 𝒴.HomOver 𝒵
 /-- The identification of the components of the two pulled-back data preserves the projection
 onto the component of the original datum. -/
 @[reassoc]
-private lemma compObjIso_fst (φ : 𝒳.HomOver 𝒴 g) (ψ : 𝒴.HomOver 𝒵 h) (hk : g ≫ h = k)
+private lemma compObjIso_fst (φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒳 𝒴 g)) (ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒴 𝒵 h)) (hk : g ≫ h = k)
     (D : DescentData 𝒵.f) (i : 𝒳.I₀) :
     (pulledBackDatumCompObjIso φ ψ hk D i).hom.left ≫
         (pulledBackDatumObjIso (ofHomOver 𝒳 𝒵 k (φ.comp ψ hk)) D i).hom.left ≫
@@ -217,7 +219,7 @@ private lemma compObjIso_fst (φ : 𝒳.HomOver 𝒴 g) (ψ : 𝒴.HomOver 𝒵 
 /-- The comparison map on the sources of the gluing isomorphisms of the datum pulled back along
 `ψ`, read at the indices coming from `φ`. -/
 @[reassoc]
-private lemma sourceMapMid_fst (φ : 𝒳.HomOver 𝒴 g) (ψ : 𝒴.HomOver 𝒵 h) (hk : g ≫ h = k)
+private lemma sourceMapMid_fst (φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒳 𝒴 g)) (ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒴 𝒵 h)) (hk : g ≫ h = k)
     (D : DescentData 𝒵.f) (i j : 𝒳.I₀) :
     pulledBackDatumSourceMap (ofHomOver 𝒴 𝒵 h ψ) D (φ.s₀ i) (φ.s₀ j) ≫
         pullback.fst ((D.obj ((φ.comp ψ hk).s₀ i)).hom ≫ 𝒵.f ((φ.comp ψ hk).s₀ i))
@@ -232,7 +234,7 @@ private lemma sourceMapMid_fst (φ : 𝒳.HomOver 𝒴 g) (ψ : 𝒴.HomOver �
 /-- The comparison map on the sources of the gluing isomorphisms of the datum pulled back along
 `ψ` projects to the member of the family at the second index. -/
 @[reassoc]
-private lemma sourceMapMid_snd (φ : 𝒳.HomOver 𝒴 g) (ψ : 𝒴.HomOver 𝒵 h) (hk : g ≫ h = k)
+private lemma sourceMapMid_snd (φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒳 𝒴 g)) (ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒴 𝒵 h)) (hk : g ≫ h = k)
     (D : DescentData 𝒵.f) (i j : 𝒳.I₀) :
     pulledBackDatumSourceMap (ofHomOver 𝒴 𝒵 h ψ) D (φ.s₀ i) (φ.s₀ j) ≫
         pullback.snd ((D.obj ((φ.comp ψ hk).s₀ i)).hom ≫ 𝒵.f ((φ.comp ψ hk).s₀ i))
@@ -244,7 +246,7 @@ private lemma sourceMapMid_snd (φ : 𝒳.HomOver 𝒴 g) (ψ : 𝒴.HomOver �
 
 /-- **The comparison maps on the sources of the gluing isomorphisms are compatible with the
 identification of the components.** -/
-lemma srcGluingMap_comp_pulledBackDatumSourceMap (φ : 𝒳.HomOver 𝒴 g) (ψ : 𝒴.HomOver 𝒵 h)
+lemma srcGluingMap_comp_pulledBackDatumSourceMap (φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒳 𝒴 g)) (ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒴 𝒵 h))
     (hk : g ≫ h = k) (D : DescentData 𝒵.f) (i j : 𝒳.I₀) :
     DescentData.srcGluingMap
           (fun i ↦ (pulledBackDatumCompObjIso φ ψ hk D i).hom) i j ≫
@@ -268,7 +270,7 @@ lemma srcGluingMap_comp_pulledBackDatumSourceMap (φ : 𝒳.HomOver 𝒴 g) (ψ 
     rfl
 
 /-- The identification of the components is compatible with the gluing isomorphisms. -/
-lemma pulledBackDatumCompObjIso_gluing (φ : 𝒳.HomOver 𝒴 g) (ψ : 𝒴.HomOver 𝒵 h)
+lemma pulledBackDatumCompObjIso_gluing (φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒳 𝒴 g)) (ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒴 𝒵 h))
     (hk : g ≫ h = k) (D : DescentData 𝒵.f) (i j : 𝒳.I₀) :
     DescentData.srcGluingMap
           (fun i ↦ (pulledBackDatumCompObjIso φ ψ hk D i).hom) i j ≫
@@ -302,7 +304,7 @@ back along their composite.** Let `φ : 𝒳 ⟶ 𝒴` and `ψ : 𝒴 ⟶ 𝒵` 
 schemes with fixed target, over `g : R ⟶ T` and `h : T ⟶ W`, and let `k = g ≫ h`. For a descent
 datum `D` relative to `𝒵`, the datum obtained by pulling `D` back along `ψ` and then along `φ`
 is canonically isomorphic to the datum obtained by pulling it back along `φ ≫ ψ`. -/
-def pulledBackDatumCompIso (φ : 𝒳.HomOver 𝒴 g) (ψ : 𝒴.HomOver 𝒵 h) (hk : g ≫ h = k)
+def pulledBackDatumCompIso (φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒳 𝒴 g)) (ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒴 𝒵 h)) (hk : g ≫ h = k)
     (D : DescentData 𝒵.f) :
     pulledBackDatum (ofHomOver 𝒳 𝒴 g φ) (pulledBackDatum (ofHomOver 𝒴 𝒵 h ψ) D) ≅
       pulledBackDatum (ofHomOver 𝒳 𝒵 k (φ.comp ψ hk)) D :=
@@ -316,3 +318,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

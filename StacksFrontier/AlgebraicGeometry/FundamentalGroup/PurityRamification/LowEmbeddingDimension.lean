@@ -38,11 +38,13 @@ step that upgrades this to a unit of `𝒪_{X, x}` itself: Krull's principal ide
   theorem)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- In a Noetherian local ring of dimension at least two, an element which lies in no prime ideal
 other than the maximal ideal is a unit.  Otherwise a minimal prime over the principal ideal it
@@ -51,7 +53,7 @@ ideal, whose height is the dimension of the ring; but it contains the element. -
 @[sga "2 X 2.1" "Hauptidealsatz step"]
 theorem isUnit_of_forall_notMem_of_two_le_ringKrullDim {B : Type*} [CommRing B]
     [IsNoetherianRing B] [IsLocalRing B] (hdim : 2 ≤ ringKrullDim B) {b : B}
-    (hb : ∀ p : Ideal B, p.IsPrime → p ≠ maximalIdeal B → b ∉ p) : IsUnit b := by
+    (hb : ∀ p : Ideal B, p.IsPrime → p ≠ _root_.IsLocalRing.maximalIdeal B → b ∉ p) : IsUnit b := by
   by_contra hu
   have hne : Ideal.span {b} ≠ ⊤ := by rwa [Ne, Ideal.span_singleton_eq_top]
   obtain ⟨p, hp⟩ := Ideal.nonempty_minimalPrimes hne
@@ -72,7 +74,7 @@ theorem subsingleton_of_square_presentation {B : Type*} [CommRing B] [IsNoetheri
     [IsLocalRing B] (hdim : 2 ≤ ringKrullDim B) {M : Type*} [AddCommGroup M] [Module B M]
     {n : ℕ} (φ : (Fin n → B) →ₗ[B] (Fin n → B)) (π : (Fin n → B) →ₗ[B] M)
     (hπ : Function.Surjective π) (hex : LinearMap.range φ = LinearMap.ker π)
-    (hloc : ∀ p : Ideal B, p.IsPrime → p ≠ maximalIdeal B → ∃ s ∉ p, ∀ m : M, s • m = 0) :
+    (hloc : ∀ p : Ideal B, p.IsPrime → p ≠ _root_.IsLocalRing.maximalIdeal B → ∃ s ∉ p, ∀ m : M, s • m = 0) :
     Subsingleton M := by
   have hdet : IsUnit (LinearMap.det φ) := by
     refine isUnit_of_forall_notMem_of_two_le_ringKrullDim hdim fun p hp hpm hmem => ?_
@@ -156,15 +158,15 @@ by a prime element of the factorial ring `R`) when `dim R = 3`. -/
 theorem spanFinrank_ker_add_two_le_of_ker_le_sq {R S : Type*} [CommRing R] [IsRegularLocalRing R]
     [CommRing S] [IsLocalRing S] [IsDomain S] [IsNoetherianRing S] (π : R →+* S)
     (hπ : Function.Surjective π) (hdim : ringKrullDim S = 2)
-    (hemb : (maximalIdeal S).spanFinrank ≤ 3) (hsq : RingHom.ker π ≤ maximalIdeal R ^ 2) :
-    (RingHom.ker π).spanFinrank + 2 ≤ (maximalIdeal R).spanFinrank := by
+    (hemb : (_root_.IsLocalRing.maximalIdeal S).spanFinrank ≤ 3) (hsq : RingHom.ker π ≤ _root_.IsLocalRing.maximalIdeal R ^ 2) :
+    (RingHom.ker π).spanFinrank + 2 ≤ (_root_.IsLocalRing.maximalIdeal R).spanFinrank := by
   have _ : IsLocalHom π := hπ.isLocalHom
   have _ : IsDomain R := IsRegularLocalRing.isDomain R
-  have hle3 : (maximalIdeal R).spanFinrank ≤ 3 :=
+  have hle3 : (_root_.IsLocalRing.maximalIdeal R).spanFinrank ≤ 3 :=
     (spanFinrank_maximalIdeal_le_of_surjective π hπ hsq).trans hemb
-  have hdR : ((maximalIdeal R).spanFinrank : WithBot ℕ∞) = ringKrullDim R :=
+  have hdR : ((_root_.IsLocalRing.maximalIdeal R).spanFinrank : WithBot ℕ∞) = ringKrullDim R :=
     IsRegularLocalRing.spanFinrank_maximalIdeal
-  have hge2 : 2 ≤ (maximalIdeal R).spanFinrank := by
+  have hge2 : 2 ≤ (_root_.IsLocalRing.maximalIdeal R).spanFinrank := by
     exact_mod_cast (hdim.symm.trans_le (ringKrullDim_le_of_surjective π hπ)).trans_eq hdR.symm
   by_cases hbot : RingHom.ker π = ⊥
   · rw [hbot, Submodule.spanFinrank_bot]
@@ -176,7 +178,7 @@ theorem spanFinrank_ker_add_two_le_of_ker_le_sq {R S : Type*} [CommRing R] [IsRe
     have := ringKrullDim_add_one_le_of_mem_ker ρ hρ ht hρt
     rw [hdim] at this
     exact le_trans (by norm_num) this
-  have h3 : (maximalIdeal R).spanFinrank = 3 :=
+  have h3 : (_root_.IsLocalRing.maximalIdeal R).spanFinrank = 3 :=
     hle3.antisymm (by exact_mod_cast (hdrop π hπ hr0 hrk).trans_eq hdR.symm)
   have _ : UniqueFactorizationMonoid R := IsRegularLocalRing.uniqueFactorizationMonoid R
   obtain ⟨q, hqk, hq⟩ := (RingHom.ker_isPrime π).exists_mem_prime_of_ne_bot hbot
@@ -211,25 +213,25 @@ the kernel of `π`; otherwise the kernel lies in `𝔪²` and
 theorem spanFinrank_ker_add_two_le {R : Type u} [CommRing R] [IsRegularLocalRing R]
     {S : Type*} [CommRing S] [IsLocalRing S] [IsDomain S] [IsNoetherianRing S] (π : R →+* S)
     (hπ : Function.Surjective π) (hdim : ringKrullDim S = 2)
-    (hemb : (maximalIdeal S).spanFinrank ≤ 3) :
-    (RingHom.ker π).spanFinrank + 2 ≤ (maximalIdeal R).spanFinrank := by
+    (hemb : (_root_.IsLocalRing.maximalIdeal S).spanFinrank ≤ 3) :
+    (RingHom.ker π).spanFinrank + 2 ≤ (_root_.IsLocalRing.maximalIdeal R).spanFinrank := by
   suffices h : ∀ n : ℕ, ∀ (R : Type u) [CommRing R] [IsRegularLocalRing R] (π : R →+* S),
-      Function.Surjective π → (maximalIdeal R).spanFinrank = n →
+      Function.Surjective π → (_root_.IsLocalRing.maximalIdeal R).spanFinrank = n →
         (RingHom.ker π).spanFinrank + 2 ≤ n from h _ R π hπ rfl
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   intro R _ _ π hπ hn
-  by_cases hsq : RingHom.ker π ≤ maximalIdeal R ^ 2
+  by_cases hsq : RingHom.ker π ≤ _root_.IsLocalRing.maximalIdeal R ^ 2
   · exact hn ▸ spanFinrank_ker_add_two_le_of_ker_le_sq π hπ hdim hemb hsq
   obtain ⟨x, hxk, hx2⟩ := Set.not_subset.mp hsq
-  have hxm : x ∈ maximalIdeal R := le_maximalIdeal (RingHom.ker_ne_top π) hxk
+  have hxm : x ∈ _root_.IsLocalRing.maximalIdeal R := _root_.IsLocalRing.le_maximalIdeal (RingHom.ker_ne_top π) hxk
   obtain ⟨hreg, hdimq⟩ := quotient_isRegularLocalRing R x hxm hx2
   have hx := apply_eq_zero_of_mem_span_singleton π hxk
   have hπ' : Function.Surjective (Ideal.Quotient.lift (Ideal.span {x}) π hx) :=
     Ideal.Quotient.lift_surjective_of_surjective _ _ hπ
-  have hn' : (maximalIdeal (R ⧸ Ideal.span {x})).spanFinrank + 1 = n := by
-    have : (((maximalIdeal (R ⧸ Ideal.span {x})).spanFinrank + 1 : ℕ) : WithBot ℕ∞) =
+  have hn' : (_root_.IsLocalRing.maximalIdeal (R ⧸ Ideal.span {x})).spanFinrank + 1 = n := by
+    have : (((_root_.IsLocalRing.maximalIdeal (R ⧸ Ideal.span {x})).spanFinrank + 1 : ℕ) : WithBot ℕ∞) =
         (n : WithBot ℕ∞) := by
       push_cast
       rw [IsRegularLocalRing.spanFinrank_maximalIdeal, hdimq, ← hn,
@@ -242,3 +244,4 @@ theorem spanFinrank_ker_add_two_le {R : Type u} [CommRing R] [IsRegularLocalRing
 end IsLocalRing
 
 end
+end Stacks

@@ -73,7 +73,7 @@ type with a `CommRing` instance. The statements below are at the latter and inse
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.ProEtale
+open _root_.Stacks.AlgebraicGeometry.ProEtale
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -85,7 +85,7 @@ namespace CategoryTheory.Limits
 functors `F ≅ G` and a cone `c` on a diagram `Dg`, the limit comparison of `F.mapCone c` and the
 limit comparison of `G.mapCone c` differ by the component of the isomorphism at the vertex and
 the isomorphism of the two limits; so one is invertible exactly when the other is. -/
-public theorem limit_lift_mapCone_comp_isoOfNatIso {J : Type v₁} [Category.{u₁} J]
+public theorem _root_.Stacks.CategoryTheory.Limits.limit_lift_mapCone_comp_isoOfNatIso {J : Type v₁} [Category.{u₁} J]
     {C : Type v₂} [Category.{u₂} C] {D : Type v₃} [Category.{u₃} D]
     {Dg : J ⥤ C} (F G : C ⥤ D) (e : F ≅ G) (c : Cone Dg)
     [HasLimit (Dg ⋙ F)] [HasLimit (Dg ⋙ G)] :
@@ -98,14 +98,14 @@ public theorem limit_lift_mapCone_comp_isoOfNatIso {J : Type v₁} [Category.{u�
   exact e.hom.naturality (c.π.app j)
 
 /-- **The two limit comparisons are invertible together.** -/
-public theorem isIso_limit_lift_mapCone_iff {J : Type v₁} [Category.{u₁} J]
+public theorem _root_.Stacks.CategoryTheory.Limits.isIso_limit_lift_mapCone_iff {J : Type v₁} [Category.{u₁} J]
     {C : Type v₂} [Category.{u₂} C] {D : Type v₃} [Category.{u₃} D]
     {Dg : J ⥤ C} (F G : C ⥤ D) (e : F ≅ G) (c : Cone Dg)
     [HasLimit (Dg ⋙ F)] [HasLimit (Dg ⋙ G)] :
     IsIso (limit.lift (Dg ⋙ F) (F.mapCone c)) ↔
       IsIso (limit.lift (Dg ⋙ G) (G.mapCone c)) := by
   rw [← isIso_comp_right_iff _ (HasLimit.isoOfNatIso (Functor.isoWhiskerLeft Dg e)).hom,
-    limit_lift_mapCone_comp_isoOfNatIso, isIso_comp_left_iff]
+    Stacks.CategoryTheory.Limits.limit_lift_mapCone_comp_isoOfNatIso, isIso_comp_left_iff]
 
 end CategoryTheory.Limits
 
@@ -184,7 +184,7 @@ theorem isIso_complementAdicQuotientToLimit_of_natIso (I J : Ideal A) (hJ : J.FG
     (h : IsIso (localCohomologyAdicQuotientToLimit A I J hJ M ((p : ℤ) + 1))) :
     IsIso (complementAdicQuotientToLimit A I J M p) := by
   rw [localCohomologyAdicQuotientToLimit_eq_lift_mapCone] at h
-  exact (isIso_limit_lift_mapCone_iff
+  exact (CategoryTheory.Limits.isIso_limit_lift_mapCone_iff
     (complementCohomologyBaseFunctor (A := CommRingCat.of A) J p)
     (localCohomologyDegreeFunctor A J hJ ((p : ℤ) + 1)) e
     (Dualizing.adicQuotientModuleCone A I M)).2 h

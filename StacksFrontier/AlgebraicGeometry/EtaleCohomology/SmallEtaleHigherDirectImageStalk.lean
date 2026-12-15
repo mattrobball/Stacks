@@ -336,7 +336,7 @@ def smallEtaleHigherDirectImageStalkIsoSectionsOfIsInitial
     {V : (Scheme.pointSmallEtale x).fiber.Elements} (hV : IsInitial V) :
     (smallEtaleStalkAb x).obj (((etaleAbelianDirectImage.{u, u + 1} f).rightDerived n).obj F) ≅
       ((sheafToPresheaf X.smallEtaleTopology Ab.{u + 1} ⋙
-        (evaluation X.Etaleᵒᵖ Ab.{u + 1}).obj
+        (CategoryTheory.evaluation X.Etaleᵒᵖ Ab.{u + 1}).obj
           (op ((smallEtaleBaseChange f).obj V.obj))).rightDerived n).obj F :=
   smallEtaleHigherDirectImageStalkIsoOfIsColimit f x F n _
       (isColimitSmallEtaleHigherDirectImageCohomologyCoconeOfIsInitial f x F n hV) ≪≫
@@ -344,7 +344,7 @@ def smallEtaleHigherDirectImageStalkIsoSectionsOfIsInitial
         sheafToPresheaf Y.smallEtaleTopology Ab.{u + 1}).Additive := ⟨by intros; rfl⟩
     DerivedFunctor.rightDerivedEvaluationIso
       (etaleAbelianDirectImage.{u, u + 1} f ⋙ sheafToPresheaf Y.smallEtaleTopology Ab.{u + 1})
-      ((evaluation Y.Etaleᵒᵖ Ab.{u + 1}).obj (op V.obj)) F n
+      ((CategoryTheory.evaluation Y.Etaleᵒᵖ Ab.{u + 1}).obj (op V.obj)) F n
 
 /-- **[Stacks, Tag 03Q9] where the initial étale neighbourhood of `x` is the final object of
 `Y_étale`: the stalk `(R^n f_* F)_x` is the étale cohomology `H^n(X_étale, F)`.** The base change
@@ -384,7 +384,7 @@ density of the affine objects alone. -/
 theorem isZero_rightDerived_etaleAbelianDirectImage_of_forall_affine_level
     (h : ∀ (V : Y.Etale) [IsAffine V.left],
       IsZero (((sheafToPresheaf X.smallEtaleTopology Ab.{u + 1} ⋙
-        (evaluation X.Etaleᵒᵖ Ab.{u + 1}).obj
+        (CategoryTheory.evaluation X.Etaleᵒᵖ Ab.{u + 1}).obj
           (op ((smallEtaleBaseChange f).obj V))).rightDerived n).obj F)) :
     IsZero (((etaleAbelianDirectImage.{u, u + 1} f).rightDerived n).obj F) :=
   isZero_rightDerived_smallEtalePushforward_of_isAffine_sections f F n fun V _ => h V
@@ -402,7 +402,7 @@ above is enough for them — but the two are one step apart. -/
 theorem isZero_smallEtaleStalkAb_rightDerived_etaleAbelianDirectImage
     (h : ∀ (V : Y.Etale) [IsAffine V.left],
       IsZero (((sheafToPresheaf X.smallEtaleTopology Ab.{u + 1} ⋙
-        (evaluation X.Etaleᵒᵖ Ab.{u + 1}).obj
+        (CategoryTheory.evaluation X.Etaleᵒᵖ Ab.{u + 1}).obj
           (op ((smallEtaleBaseChange f).obj V))).rightDerived n).obj F)) :
     IsZero ((smallEtaleStalkAb x).obj
       (((etaleAbelianDirectImage.{u, u + 1} f).rightDerived n).obj F)) :=

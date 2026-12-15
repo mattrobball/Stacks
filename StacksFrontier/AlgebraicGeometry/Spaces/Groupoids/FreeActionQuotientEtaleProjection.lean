@@ -51,17 +51,19 @@ that the sign-twist development of Section 69.6 needs and that Tag 071S stops ju
 * [Stacks Project, Tag 0AHD](https://stacks.math.columbia.edu/tag/0AHD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Groupoids
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {G : Type u} [Group G]
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} [∀ T, MulAction G (X.obj T)]
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
@@ -105,10 +107,10 @@ theorem isChartSurjective_and_isChartEtale_twistQuotientChart
       (Over.post B.inclusion) (relation B S hS s t) := ⟨quotientMap B S hS s t⟩
   have hsq := isPullback_twistRelation hnat φ hrep hfree
   have hsq' := quotientMap_isPullback B S hS s t
-  have hcq := Sheaf.isColimitCoforkOfKernelPair tf sf qf (Sheaf.hom_ext hsq.w)
+  have hcq := CategoryTheory.Sheaf.isColimitCoforkOfKernelPair tf sf qf (Sheaf.hom_ext hsq.w)
     (fun V x y hxy => Limits.Types.exists_of_isPullback (hsq.app (Opposite.op V)) x y hxy)
     (isLocallySurjective_twistQuotientChart hnat φ hsurj hetale)
-  have hcp := Sheaf.isColimitCoforkOfKernelPair tf sf pf (Sheaf.hom_ext hsq'.w)
+  have hcp := CategoryTheory.Sheaf.isColimitCoforkOfKernelPair tf sf pf (Sheaf.hom_ext hsq'.w)
     (fun V x y hxy => Limits.Types.exists_of_isPullback (hsq'.app (Opposite.op V)) x y hxy)
     (isLocallySurjective_of_surjective_etale B S hS _
       (quotientMap_surjective_unconditional B S hS s t)
@@ -121,12 +123,12 @@ theorem isChartSurjective_and_isChartEtale_twistQuotientChart
   rw [← hfac']
   exact ⟨MorphismProperty.RespectsIso.postcomp
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)))
       e.hom.hom _ (quotientMap_surjective_unconditional B S hS s t),
     MorphismProperty.RespectsIso.postcomp
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)))
       e.hom.hom _ (quotientMap_etale_unconditional B S hS s t)⟩
 
@@ -180,3 +182,4 @@ theorem isEtale_toOrbitQuotient
 end AlgebraicGeometry.Space
 
 end
+end Stacks

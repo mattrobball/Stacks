@@ -63,22 +63,22 @@ local notation "𝔅" => fieldExtensionBaseChangeSituation k k'
 /-- **A point in the image of an open immersion along which `X` has relative dimension `d` lies in
 the part of dimension `d`.** -/
 theorem mem_dimPart_of_relativeDimension {S W Y : Scheme.{u}} (sY : Y ⟶ S) [Smooth sY]
-    (j : W ⟶ Y) [IsOpenImmersion j] {d : ℕ} (h : RelativeDimension (j ≫ sY) d) {y : Y}
+    (j : W ⟶ Y) [IsOpenImmersion j] {d : ℕ} (h : AlgebraicGeometry.RelativeDimension (j ≫ sY) d) {y : Y}
     (hy : y ∈ j.opensRange) : y ∈ dimPart sY d := by
-  have hU : RelativeDimension (j.opensRange.ι ≫ sY) d := by
+  have hU : AlgebraicGeometry.RelativeDimension (j.opensRange.ι ≫ sY) d := by
     have sq : IsPullback j.isoOpensRange.inv (j.opensRange.ι ≫ sY) (j ≫ sY) (𝟙 _) :=
       IsPullback.of_horiz_isIso ⟨by
         rw [Category.comp_id, ← Category.assoc, Scheme.Hom.isoOpensRange_inv_comp]⟩
-    exact RelativeDimension.of_isPullback sq h
-  change y ∈ relativeDimensionOpen _ _ d
-  rw [mem_relativeDimensionOpen]
-  have h1 := topologicalKrullDimAt_fiber_eq_of_relativeDimension sY j.opensRange d hU y hy
-  have h2 := relativeDimensionFunction_apply sY (fun s ↦ isCohenMacaulay_fiber_of_smooth sY s) y
+    exact AlgebraicGeometry.RelativeDimension.of_isPullback sq h
+  change y ∈ AlgebraicGeometry.relativeDimensionOpen _ _ d
+  rw [AlgebraicGeometry.mem_relativeDimensionOpen]
+  have h1 := AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_relativeDimension sY j.opensRange d hU y hy
+  have h2 := AlgebraicGeometry.relativeDimensionFunction_apply sY (fun s ↦ AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth sY s) y
   exact_mod_cast h2.symm.trans h1
 
 /-- **A scheme of relative dimension `n` has empty parts in all other dimensions.** -/
 theorem isEmpty_dimPart_of_relativeDimension {S Y : Scheme.{u}} (sY : Y ⟶ S) [Smooth sY]
-    {n : ℕ} (h : RelativeDimension sY n) {m : ℕ} (hm : m ≠ n) :
+    {n : ℕ} (h : AlgebraicGeometry.RelativeDimension sY n) {m : ℕ} (hm : m ≠ n) :
     IsEmpty (dimPart sY m).toScheme := by
   refine ⟨fun y => ?_⟩
   have h1 : y.val ∈ dimPart sY n :=
@@ -89,7 +89,7 @@ theorem isEmpty_dimPart_of_relativeDimension {S Y : Scheme.{u}} (sY : Y ⟶ S) [
 
 /-- **The part of `X'` of dimension `d` contains the inverse image of the part of `X` of
 dimension `d`.** -/
-theorem mem_dimPart_pullbackSnd {d : ℕ} (x : (pullback sX (𝔅).g : Scheme.{u}))
+theorem mem_dimPart_pullbackSnd {d : ℕ} (x : (Limits.pullback sX (𝔅).g : Scheme.{u}))
     (hx : (pullback.fst sX (𝔅).g).base x ∈ dimPart sX d) :
     x ∈ dimPart (pullback.snd sX (𝔅).g) d := by
   have hrange := opensRange_baseChangeMorphism (𝔅) sX (dimPart sX d).ι
@@ -97,7 +97,7 @@ theorem mem_dimPart_pullbackSnd {d : ℕ} (x : (pullback sX (𝔅).g : Scheme.{u
   have hxm : x ∈ (baseChangeMorphism (𝔅) sX (dimPart sX d).ι).opensRange := by
     rw [hrange]
     exact hx
-  have hrel : RelativeDimension
+  have hrel : AlgebraicGeometry.RelativeDimension
       (baseChangeMorphism (𝔅) sX (dimPart sX d).ι ≫ pullback.snd sX (𝔅).g) d := by
     convert relativeDimension_pullbackSnd _ (relativeDimension_partBase sX d) (𝔅).g using 1
     exact baseChangeMorphism_comp_snd _ _ _
@@ -168,7 +168,7 @@ theorem chowGroupRestrict_baseChangeChowPullback_partPushforward_of_ne {d e : �
 
 /-- If `X` is quasi-compact, then so is its base change `X ×_k k'`. -/
 instance compactSpace_pullback_fieldExtension [CompactSpace X] :
-    CompactSpace (pullback sX (𝔅).g : Scheme.{u}) := by
+    CompactSpace (Limits.pullback sX (𝔅).g : Scheme.{u}) := by
   have : QuasiCompact sX := (quasiCompact_iff_compactSpace sX).mpr inferInstance
   exact (quasiCompact_iff_compactSpace (pullback.snd sX (𝔅).g)).mp inferInstance
 
@@ -223,11 +223,11 @@ theorem codimensionToRationalChow_codimensionChowBaseChange [CompactSpace X] (i 
 
 /-! ### The identity of Stacks 0FVT on `CH^*(X) ⊗ 𝐐 ≅ K_0(Vect(X)) ⊗ 𝐐` -/
 
-variable [IsNoetherian X] [IsSeparated sX]
+variable [AlgebraicGeometry.IsNoetherian X] [IsSeparated sX]
 
 /-- For `X` separated over `k`, the diagonal of the base change `X ×_k k'` is affine. -/
 instance isAffineHom_diagonal_pullback_fieldExtension :
-    IsAffineHom (pullback.diagonal (terminal.from (pullback sX (𝔅).g : Scheme.{u}))) :=
+    IsAffineHom (pullback.diagonal (terminal.from (Limits.pullback sX (𝔅).g : Scheme.{u}))) :=
   isAffineHom_diagonal_of_isSeparated_fieldChowSituation k' (pullback.snd sX (𝔅).g)
 
 variable [IsAffineHom (pullback.diagonal (terminal.from X))]
@@ -237,25 +237,25 @@ variable [IsAffineHom (pullback.diagonal (terminal.from X))]
 `g^*a ∈ CH^i(X')` corresponds to the pullback of `α'` to `X'`. -/
 theorem symm_rationalChernCharacterAlgEquiv_codimensionChowBaseChange (i : ℤ)
     (a : codimensionChowGroup k sX i) :
-    (rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field (pullback.snd sX (𝔅).g))
+    (rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field (pullback.snd sX (𝔅).g))
         (exists_bounds_relativeDimension_fieldChowSituation k' (pullback.snd sX (𝔅).g))).symm
       (smoothChowEquiv (pullback.snd sX (𝔅).g)
         (codimensionToRationalChow k' (pullback.snd sX (𝔅).g) i
           (codimensionChowBaseChange k k' sX i a))) =
-      (VectorBundleKZero.pullback (pullback.fst sX (𝔅).g)).toIntLinearMap.baseChange ℚ
-        ((rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field sX)
+      (AlgebraicGeometry.VectorBundleKZero.pullback (pullback.fst sX (𝔅).g)).toIntLinearMap.baseChange ℚ
+        ((rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field sX)
           (exists_bounds_relativeDimension_fieldChowSituation k sX)).symm
           (smoothChowEquiv sX (codimensionToRationalChow k sX i a))) := by
   set sX' := pullback.snd sX (𝔅).g
   rw [AlgEquiv.symm_apply_eq, rationalChernCharacterAlgEquiv_apply]
-  set β := (rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field sX)
+  set β := (rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field sX)
     (exists_bounds_relativeDimension_fieldChowSituation k sX)).symm
       (smoothChowEquiv sX (codimensionToRationalChow k sX i a)) with hβ
   have hβ' : rationalChernCharacterCap (fieldChowSituation k) sX β
       (rationalFundamentalClass (fieldChowSituation k) sX) =
         codimensionToRationalChow k sX i a := by
     have h := congrArg (RationalIntersectionRing.equiv _ _).symm
-      ((rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field sX)
+      ((rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field sX)
         (exists_bounds_relativeDimension_fieldChowSituation k sX)).apply_symm_apply
         (smoothChowEquiv sX (codimensionToRationalChow k sX i a)))
     rw [rationalChernCharacterAlgEquiv_apply] at h

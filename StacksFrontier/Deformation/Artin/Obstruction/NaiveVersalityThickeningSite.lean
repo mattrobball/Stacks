@@ -78,7 +78,8 @@ compatibility is imposed, and in particular the base map `Spec Λ ⟶ S` and its
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -147,7 +148,7 @@ namespace Deformation.Artin
 section Site
 
 variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A]
-  (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
   (baseMap : Spec (.of Λ) ⟶ S)
   (hbase : Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ baseMap = toS)
@@ -275,3 +276,4 @@ public theorem mul_ker_eq_bot_of_linearEquiv_residueField
 end Kernel
 
 end Deformation.Artin
+end Stacks

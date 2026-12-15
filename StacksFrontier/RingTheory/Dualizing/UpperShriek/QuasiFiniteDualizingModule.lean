@@ -65,10 +65,11 @@ that `H⁰` commutes with it.  By [Stacks, Tag 0C0G]
 * [Stacks Project, Tag 0BZT](https://stacks.math.columbia.edu/tag/0BZT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.Discriminant
-open scoped TensorProduct
+open _root_.CategoryTheory Stacks.Discriminant
+open scoped _root_.TensorProduct
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Stacks.Discriminant.algebraDualModule
@@ -294,3 +295,4 @@ public theorem nonempty_dualizingModule_linearEquiv_homologyZero_relativeDualizi
 end Dualizing
 
 end
+end Stacks

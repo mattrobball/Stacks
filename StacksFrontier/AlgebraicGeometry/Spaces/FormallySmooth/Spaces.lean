@@ -61,6 +61,7 @@ property `AlgebraicGeometry.FormallyEtale` of Tag 02HG and independent of this f
 * [Stacks Project, Tag 061F](https://stacks.math.columbia.edu/tag/061F)
 -/
 
+namespace Stacks
 add_to_stacks 05ZZ AlgebraicGeometry.Space.formallyUnramified_comp
 
 add_to_stacks 0612 AlgebraicGeometry.Space.formallyEtale_comp
@@ -73,17 +74,18 @@ add_to_stacks 061F AlgebraicGeometry.Space.FormallySmooth.baseChange
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Formal étaleness of a transformation of set-valued functors on the big fppf site of `S` is
 unchanged by precomposition with an isomorphism of its source: the unique lift of a square for
 the isomorphic source is the image under the isomorphism of the unique lift of the original
 square, and back. -/
-public theorem FormallyEtale.isoComp {B : BigFppfSite.{u}} {S : Scheme.{u}}
+public theorem FormallyEtale.isoComp {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {F' F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v} (e : F' ≅ F) {a : F ⟶ G}
     (ha : FormallyEtale a) : FormallyEtale (e.hom ≫ a) := by
   intro T T' hT hT' i hi x t hxt
@@ -108,7 +110,7 @@ public theorem FormallyEtale.isoComp {B : BigFppfSite.{u}} {S : Scheme.{u}}
 formally étale: if `fst, snd, f, g` is a cartesian square of algebraic spaces over `S` and `f`
 is formally étale, then so is `snd`. -/
 @[stacks 0613]
-public theorem formallyEtale_of_isPullback (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem formallyEtale_of_isPullback (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y Z W : AlgebraicSpaces B S hS} {f : X ⟶ Z} {g : Y ⟶ Z}
     {fst : W ⟶ X} {snd : W ⟶ Y} (sq : IsPullback fst snd f g)
     (hf : FormallyEtale f.hom) : FormallyEtale snd.hom := by
@@ -123,3 +125,4 @@ public theorem formallyEtale_of_isPullback (B : BigFppfSite.{u}) (S : Scheme.{u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

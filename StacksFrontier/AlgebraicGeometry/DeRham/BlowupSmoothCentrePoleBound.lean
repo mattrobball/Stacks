@@ -76,14 +76,14 @@ variable (c : BlowupEtaleChart f i)
 /-- Over a chart, the cokernel of the restricted first canonical map is that of the common model
 `chartFormsMap`. -/
 def cokernelRestrictIsoChart (a : ℕ) :
-    cokernel ((Scheme.Modules.pullback (blowUpToBase i.ker ⁻¹ᵁ c.U).ι).map
-      (relativeDifferentialFormsMap (blowUpToBase i.ker) f (blowUpToBase i.ker ≫ f) (𝟙 S)
+    cokernel ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι).map
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (AlgebraicGeometry.blowUpToBase i.ker) f (AlgebraicGeometry.blowUpToBase i.ker ≫ f) (𝟙 S)
         (by simp) (a : ℤ))) ≅ cokernel (c.chartFormsMap (a : ℤ)) :=
   cokernelIsoOfCompIso _ _
-    ((Scheme.Modules.pullbackComp (blowUpToBase i.ker ⁻¹ᵁ c.U).ι (blowUpToBase i.ker)).app _ ≪≫
-      (Scheme.Modules.pullbackCongr (morphismRestrict_ι (blowUpToBase i.ker) c.U).symm).app _ ≪≫
-      ((Scheme.Modules.pullbackComp (blowUpToBase i.ker ∣_ c.U) c.U.ι).app _).symm ≪≫
-      (Scheme.Modules.pullback (blowUpToBase i.ker ∣_ c.U)).mapIso
+    ((Scheme.Modules.pullbackComp (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι (AlgebraicGeometry.blowUpToBase i.ker)).app _ ≪≫
+      (Scheme.Modules.pullbackCongr (morphismRestrict_ι (AlgebraicGeometry.blowUpToBase i.ker) c.U).symm).app _ ≪≫
+      ((Scheme.Modules.pullbackComp (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U) c.U.ι).app _).symm ≪≫
+      (Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U)).mapIso
         (asIso (c.ambientFormsRestrict (a : ℤ))))
     (asIso (c.blowupFormsRestrict (a : ℤ)))
     (by simpa [Category.assoc] using c.restrict_blowupFormsMap (a : ℤ))
@@ -96,8 +96,8 @@ def cokernelChartIsoChart (a : ℕ) :
   cokernelIsoOfCompIso _ _
     ((Scheme.Modules.pullbackComp c.blowupMap (coordinateBlowupToAmbient c.R c.m c.n)).app _ ≪≫
       (Scheme.Modules.pullbackCongr c.blowupMap_comm.symm).app _ ≪≫
-      ((Scheme.Modules.pullbackComp (blowUpToBase i.ker ∣_ c.U) c.g).app _).symm ≪≫
-      (Scheme.Modules.pullback (blowUpToBase i.ker ∣_ c.U)).mapIso
+      ((Scheme.Modules.pullbackComp (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U) c.g).app _).symm ≪≫
+      (Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U)).mapIso
         (asIso (c.ambientFormsChart (a : ℤ))))
     (asIso (c.blowupFormsChart (a : ℤ)))
     (by simpa [Category.assoc, blowupFormsPullbackMap] using c.chart_blowupFormsMap (a : ℤ))
@@ -107,15 +107,15 @@ canonical map is killed by the inverse image of the ideal of `(n-1)E` of the coo
 theorem isAnnihilatedBy_cokernel_restrict (a : ℕ) :
     Stacks.Divisors.IsAnnihilatedBy
       ((coordinateExceptional c.R c.m c.n ^ (c.n - 1)).comap c.blowupMap)
-      ((cokernel (relativeDifferentialFormsMap (blowUpToBase i.ker) f (blowUpToBase i.ker ≫ f)
-        (𝟙 S) (by simp) (a : ℤ))).restrict (blowUpToBase i.ker ⁻¹ᵁ c.U).ι) := by
+      ((cokernel (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (AlgebraicGeometry.blowUpToBase i.ker) f (AlgebraicGeometry.blowUpToBase i.ker ≫ f)
+        (𝟙 S) (by simp) (a : ℤ))).restrict (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι) := by
   let := c.commRing
-  have hF := Scheme.Hom.isQuasicoherent_relativeDifferentialForms
+  have hF := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
     (coordinateAmbientToBase c.R c.m c.n) a
   have hF' : ((Scheme.Modules.pullback (coordinateBlowupToAmbient c.R c.m c.n)).obj
-      (relativeDifferentialForms (coordinateAmbientToBase c.R c.m c.n) (a : ℤ))).IsQuasicoherent :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase c.R c.m c.n) (a : ℤ))).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ _
-  have hG := Scheme.Hom.isQuasicoherent_relativeDifferentialForms
+  have hG := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
     (coordinateBlowupToBase c.R c.m c.n) a
   have h1 := (isAnnihilatedBy_cokernel_blowupFormsPullbackMap c.R c.m c.n a).pullback c.blowupMap
   refine h1.of_iso ?_
@@ -129,19 +129,19 @@ end BlowupEtaleChart
 ideal sheaf on the blowup whose restriction over every chart is the inverse image of the ideal of
 `(n-1)E` of the coordinate model.  Then `ℐ_𝒟 · Ω^a_{X'/S} ⊆ b^*Ω^a_{X/S}`. -/
 theorem poleBound_of_comap_eq [IsClosedImmersion i] [Smooth f] [Smooth (i ≫ f)]
-    (D : (blowUp i.ker).IdealSheafData)
-    (hD : ∀ c : BlowupEtaleChart f i, D.comap (blowUpToBase i.ker ⁻¹ᵁ c.U).ι =
+    (D : (AlgebraicGeometry.blowUp i.ker).IdealSheafData)
+    (hD : ∀ c : BlowupEtaleChart f i, D.comap (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι =
       (coordinateExceptional c.R c.m c.n ^ (c.n - 1)).comap c.blowupMap) (a : ℕ) :
-    Stacks.Divisors.idealAction D (relativeDifferentialForms (blowUpToBase i.ker ≫ f) a) ≫
-      cokernel.π (relativeDifferentialFormsMap (blowUpToBase i.ker) f (blowUpToBase i.ker ≫ f)
+    Stacks.Divisors.idealAction D (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (AlgebraicGeometry.blowUpToBase i.ker ≫ f) a) ≫
+      cokernel.π (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (AlgebraicGeometry.blowUpToBase i.ker) f (AlgebraicGeometry.blowUpToBase i.ker ≫ f)
         (𝟙 S) (by simp) (a : ℤ)) = 0 := by
   classical
   refine Stacks.Divisors.idealAction_comp_cokernelπ_eq_zero _ _ ?_
   have hloc : ∀ x : X, ∃ V : X.Opens, x ∈ V ∧
-      Stacks.Divisors.IsAnnihilatedBy (D.comap (blowUpToBase i.ker ⁻¹ᵁ V).ι)
-        ((cokernel (relativeDifferentialFormsMap (blowUpToBase i.ker) f
-          (blowUpToBase i.ker ≫ f) (𝟙 S) (by simp) (a : ℤ))).restrict
-          (blowUpToBase i.ker ⁻¹ᵁ V).ι) := by
+      Stacks.Divisors.IsAnnihilatedBy (D.comap (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ V).ι)
+        ((cokernel (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (AlgebraicGeometry.blowUpToBase i.ker) f
+          (AlgebraicGeometry.blowUpToBase i.ker ≫ f) (𝟙 S) (by simp) (a : ℤ))).restrict
+          (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ V).ι) := by
     intro x
     by_cases hx : x ∈ Set.range i.base
     · obtain ⟨z, rfl⟩ := hx
@@ -152,15 +152,15 @@ theorem poleBound_of_comap_eq [IsClosedImmersion i] [Smooth f] [Smooth (i ≫ f)
     · let W : X.Opens :=
         ⟨(Set.range i.base)ᶜ, i.isClosedEmbedding.isClosed_range.isOpen_compl⟩
       have := isIso_blowUpToBase_restrict_compl_range (i := i)
-      have : Etale ((blowUpToBase i.ker ⁻¹ᵁ W).ι ≫ blowUpToBase i.ker) := by
+      have : Etale ((AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ W).ι ≫ AlgebraicGeometry.blowUpToBase i.ker) := by
         rw [← morphismRestrict_ι]; infer_instance
-      have := isIso_pullback_ι_blowupFormsMap_of_etale (f := f) (blowUpToBase i.ker)
-        (blowUpToBase i.ker ⁻¹ᵁ W) (a : ℤ)
+      have := isIso_pullback_ι_blowupFormsMap_of_etale (f := f) (AlgebraicGeometry.blowUpToBase i.ker)
+        (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ W) (a : ℤ)
       refine ⟨W, hx, Stacks.Divisors.isAnnihilatedBy_of_isZero _ ?_⟩
       exact (isZero_cokernel_of_epi _).of_iso (restrictCokernelIso _ _)
   choose V hxV hV using hloc
   refine Stacks.Divisors.isAnnihilatedBy_of_cover D _
-    (fun y => blowUpToBase i.ker ⁻¹ᵁ V (blowUpToBase i.ker y)) ?_ fun y => hV _
+    (fun y => AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ V (AlgebraicGeometry.blowUpToBase i.ker y)) ?_ fun y => hV _
   exact top_le_iff.1 fun y _ => TopologicalSpace.Opens.mem_iSup.2 ⟨y, hxV _⟩
 
 /-- **(E3) The pole bound for the twisting divisor `𝒟 = Σ (c - 1)E_c`** of the blowing up of a
@@ -168,8 +168,8 @@ smooth centre: `ℐ_𝒟 · Ω^a_{X'/S} ⊆ b^*Ω^a_{X/S}`, stated as the vanish
 modulo the first canonical map.  No hypothesis on the interior of the centre is needed. -/
 theorem blowupTwistDivisor_poleBound [IsClosedImmersion i] [Smooth f] [Smooth (i ≫ f)] (a : ℕ) :
     Stacks.Divisors.idealAction (blowupTwistDivisor f i)
-        (relativeDifferentialForms (blowUpToBase i.ker ≫ f) a) ≫
-      cokernel.π (relativeDifferentialFormsMap (blowUpToBase i.ker) f (blowUpToBase i.ker ≫ f)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (AlgebraicGeometry.blowUpToBase i.ker ≫ f) a) ≫
+      cokernel.π (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (AlgebraicGeometry.blowUpToBase i.ker) f (AlgebraicGeometry.blowUpToBase i.ker ≫ f)
         (𝟙 S) (by simp) (a : ℤ)) = 0 :=
   poleBound_of_comap_eq _ (fun c => c.comap_blowupTwistDivisor) a
 

@@ -66,15 +66,17 @@ surjective on the sections over every affine chart diagram.
 * [Stacks Project, Tag 03G3](https://stacks.math.columbia.edu/tag/03G3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : AlgebraicSpaces B S hS}
 
 /-- **An étale chart of `X` carrying an affine chart diagram over `g`.**  An étale scheme chart
@@ -86,10 +88,10 @@ Such a `W` is precisely the chart of `X` of a commutative diagram of étale sche
 `g` — an `AlgebraicGeometry.Space.ChartDiagram` of [Stacks Project, Tag 03G3] — whose two charts
 are affine: the diagram is `⟨W, V, q, _⟩`. -/
 def HasAffineChartDiagram (g : X ⟶ X') (W : SmallEtale B S hS X.obj) : Prop :=
-  IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧
+  AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧
     ∃ (V : SmallEtale B S hS X'.obj) (q : W.obj.left ⟶ V.obj.left),
       yoneda.map q ≫ V.obj.hom = W.obj.hom ≫ g.hom ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)
 
 /-- **Every point of a chart of `X` lifts to a chart carrying an affine chart diagram over
 `g`.**  For an étale scheme chart `U` of `X` and a point `z` of its underlying scheme there is
@@ -115,8 +117,8 @@ theorem exists_hasAffineChartDiagram (g : X ⟶ X') (U : SmallEtale B S hS X.obj
     ⟨hT₃aff, U'', (SmallEtale.toOver B S hS X.obj).map π₃ ≫ p₂, ?_, hU''aff⟩, w₃, ?_⟩
   · rw [Functor.map_comp, Category.assoc, hp₂, ← Category.assoc]
     exact congrArg (fun φ => φ ≫ g.hom) (CostructuredArrow.w (π₃.hom))
-  · rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply,
-      Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, hw₃, hw₂, hz₁]
+  · rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply,
+      Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw₃, hw₂, hz₁]
 
 /-- **The charts of `X` carrying an affine chart diagram over `g` are cover-dense.**  A sieve of
 an étale scheme chart `U` of `X` which contains every morphism to `U` whose source carries an
@@ -138,3 +140,4 @@ theorem mem_topology_of_hasAffineChartDiagram (g : X ⟶ X') (U : SmallEtale B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

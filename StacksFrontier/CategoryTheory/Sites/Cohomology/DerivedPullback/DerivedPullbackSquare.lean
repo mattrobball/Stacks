@@ -62,7 +62,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X' X Y' Y : RingedSite.{u, u, u}}
+variable {X' X Y' Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget RingCat.{u})]
   [Y'.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -77,26 +77,26 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X'.J (Type u)] [HasSheafify X.J (Type u)]
   [HasSheafify Y'.J (Type u)] [HasSheafify Y.J (Type u)]
-  {f : RingedToposHom X Y} {g : RingedToposHom Y' Y} {f' : RingedToposHom X' Y'}
-  {g' : RingedToposHom X' X} (s : TwoIso (g.comp f') (f.comp g'))
+  {f : Stacks.AlgebraicGeometry.RingedToposHom X Y} {g : Stacks.AlgebraicGeometry.RingedToposHom Y' Y} {f' : Stacks.AlgebraicGeometry.RingedToposHom X' Y'}
+  {g' : Stacks.AlgebraicGeometry.RingedToposHom X' X} (s : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f') (f.comp g'))
 
 /-- The isomorphism `m : (f')^* g^* ≅ (g')^* f^*` of the pullbacks around the square, on the
 unbounded homotopy categories. -/
-def squarePullbackHomotopyIso :
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackHomotopyIso :
     Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy g ⋙
         Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy f' ≅
       Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy f ⋙
         Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy g' :=
   Quotient.natIsoLift _ (NatIso.ofComponents
     (fun K => (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).mapIso
-      (squarePullbackComplexIso s K))
+      (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s K))
     (fun {K L} φ => by
-      have h := squarePullbackComplexIso_hom_naturality s φ
+      have h := Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso_hom_naturality s φ
       change (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
           ((pullbackComplexFunctor f'.toModulesHom).map
             ((pullbackComplexFunctor g.toModulesHom).map φ)) ≫
-          (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (squarePullbackComplexIso s L).hom =
-        (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (squarePullbackComplexIso s K).hom ≫
+          (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s L).hom =
+        (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s K).hom ≫
           (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
             ((pullbackComplexFunctor g'.toModulesHom).map
               ((pullbackComplexFunctor f.toModulesHom).map φ))
@@ -106,15 +106,15 @@ omit [HasSheafify X'.J (Type u)] [HasSheafify X.J (Type u)] [HasSheafify Y'.J (T
   [HasSheafify Y.J (Type u)] in
 /-- On the image of a complex `K`, the isomorphism `squarePullbackHomotopyIso s` is the image
 of `squarePullbackComplexIso s K` in the homotopy category. -/
-theorem squarePullbackHomotopyIso_hom_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackHomotopyIso_hom_app
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
-    (squarePullbackHomotopyIso s).hom.app
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackHomotopyIso s).hom.app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K) =
-      (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (squarePullbackComplexIso s K).hom :=
+      (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s K).hom :=
   rfl
 
 /-- The comparison of `L(f')^* ∘ Lg^*` with the degreewise pullbacks along `g` and `f'`. -/
-def squareCounitLeft :
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitLeft :
     DerivedCategory.Qh ⋙ (derivedPullback g ⋙ derivedPullback f') ⟶
       Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy g ⋙
         Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy f' ⋙ DerivedCategory.Qh :=
@@ -123,7 +123,7 @@ def squareCounitLeft :
       (derivedPullbackComparison f')
 
 /-- The comparison of `L(g')^* ∘ Lf^*` with the degreewise pullbacks along `f` and `g'`. -/
-def squareCounitRight :
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitRight :
     DerivedCategory.Qh ⋙ (derivedPullback f ⋙ derivedPullback g') ⟶
       Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy f ⋙
         Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy g' ⋙ DerivedCategory.Qh :=
@@ -133,10 +133,10 @@ def squareCounitRight :
 
 /-- The component of `squareCounitRight` at `K` is `L(g')^*` applied to the comparison for `f`
 at `K`, followed by the comparison for `g'` at the degreewise pullback of `K` along `f`. -/
-theorem squareCounitRight_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitRight_app
     (K : HomotopyCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ)) :
-    (squareCounitRight (f := f) (g' := g')).app K =
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitRight (f := f) (g' := g')).app K =
       (derivedPullback g').map ((derivedPullbackComparison f).app K) ≫
         (derivedPullbackComparison g').app
           ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy f).obj K) :=
@@ -144,10 +144,10 @@ theorem squareCounitRight_app
 
 /-- The component of `squareCounitLeft` at `K` is `L(f')^*` applied to the comparison for `g`
 at `K`, followed by the comparison for `f'` at the degreewise pullback of `K` along `g`. -/
-theorem squareCounitLeft_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitLeft_app
     (K : HomotopyCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ)) :
-    (squareCounitLeft (g := g) (f' := f')).app K =
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitLeft (g := g) (f' := f')).app K =
       (derivedPullback f').map ((derivedPullbackComparison g).app K) ≫
         (derivedPullbackComparison f').app
           ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy g).obj K) :=
@@ -157,7 +157,7 @@ omit [HasSheafify X'.J (Type u)] [HasSheafify X.J (Type u)] [HasSheafify Y'.J (T
   [HasSheafify Y.J (Type u)] in
 /-- The degreewise pullback along `f` followed by the one along `g'` carries a quasi-isomorphism
 between K-flat complexes with flat terms to an isomorphism of `D(𝒪_{𝒞'})`. -/
-theorem squarePullback_invertsQuasiIso
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullback_invertsQuasiIso
     {K M : HomotopyCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ)} (t : K ⟶ M) (ht : quasiIsoTarget (Y := Y) t)
     (hK : IsKFlat (Y := Y) K) (hM : IsKFlat (Y := Y) M) :
@@ -172,18 +172,18 @@ theorem squarePullback_invertsQuasiIso
 
 /-- `L(g')^* ∘ Lf^*` is a left derived functor of the degreewise pullback along `f` followed by
 the one along `g'`. -/
-theorem isLeftDerivedFunctor_squareCounitRight :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.isLeftDerivedFunctor_squareCounitRight :
     (derivedPullback f ⋙ derivedPullback g').IsLeftDerivedFunctor
-      (squareCounitRight (f := f) (g' := g')) (quasiIsoTarget (Y := Y)) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
+      (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitRight (f := f) (g' := g')) (quasiIsoTarget (Y := Y)) :=
+  Stacks.CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
     (quasiIsoTarget (Y := Y)) (IsKFlat (Y := Y))
     (Stacks.Cohomology.DerivedPullbackCompositionOfToposHom.hasResolutions_isKFlat' (Y := Y))
     (Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy f ⋙
       Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy g' ⋙ DerivedCategory.Qh)
-    (fun t ht hK hM => squarePullback_invertsQuasiIso t ht hK hM)
-    DerivedCategory.Qh (derivedPullback f ⋙ derivedPullback g') squareCounitRight
+    (fun t ht hK hM => Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullback_invertsQuasiIso t ht hK hM)
+    DerivedCategory.Qh (derivedPullback f ⋙ derivedPullback g') Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitRight
     (fun K hK => by
-      rw [squareCounitRight_app]
+      rw [Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitRight_app]
       open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom in
       have h₁ := isIso_derivedPullbackComparison_app_isKFlat f K hK
       open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom in
@@ -193,72 +193,72 @@ theorem isLeftDerivedFunctor_squareCounitRight :
 
 /-- The comparison of `L(f')^* ∘ Lg^*` with the degreewise pullbacks, followed by `m`: a map to
 the degreewise pullback along `f` followed by the one along `g'`. -/
-def squareCounitLeftTransported :
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitLeftTransported :
     DerivedCategory.Qh ⋙ (derivedPullback g ⋙ derivedPullback f') ⟶
       Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy f ⋙
         Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy g' ⋙ DerivedCategory.Qh :=
-  squareCounitLeft ≫ Functor.whiskerRight (squarePullbackHomotopyIso s).hom DerivedCategory.Qh
+  Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitLeft ≫ Functor.whiskerRight (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackHomotopyIso s).hom DerivedCategory.Qh
 
 omit [HasSheafify X.J (Type u)] in
 /-- `L(f')^* ∘ Lg^*` is also a left derived functor of the degreewise pullback along `f`
 followed by the one along `g'`, through `m`. -/
-theorem isLeftDerivedFunctor_squareCounitLeftTransported :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.isLeftDerivedFunctor_squareCounitLeftTransported :
     (derivedPullback g ⋙ derivedPullback f').IsLeftDerivedFunctor
-      (squareCounitLeftTransported s) (quasiIsoTarget (Y := Y)) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
+      (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitLeftTransported s) (quasiIsoTarget (Y := Y)) :=
+  Stacks.CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
     (quasiIsoTarget (Y := Y)) (IsKFlat (Y := Y))
     (Stacks.Cohomology.DerivedPullbackCompositionOfToposHom.hasResolutions_isKFlat' (Y := Y))
     (Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy f ⋙
       Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy g' ⋙ DerivedCategory.Qh)
-    (fun t ht hK hM => squarePullback_invertsQuasiIso t ht hK hM)
-    DerivedCategory.Qh (derivedPullback g ⋙ derivedPullback f') (squareCounitLeftTransported s)
+    (fun t ht hK hM => Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullback_invertsQuasiIso t ht hK hM)
+    DerivedCategory.Qh (derivedPullback g ⋙ derivedPullback f') (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitLeftTransported s)
     (fun K hK => by
       open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom in
       have h₁ := isIso_derivedPullbackComparison_app_isKFlat g K hK
       open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom in
       have h₂ := isIso_derivedPullbackComparison_app_isKFlat f' _
         (Stacks.Sheaves.DerivedPullback.KFlatPullbackOfToposHom.isKFlat_pullbackMapHomotopy g K hK)
-      change IsIso ((squareCounitLeft (g := g) (f' := f')).app K ≫
-        DerivedCategory.Qh.map ((squarePullbackHomotopyIso s).hom.app K))
-      rw [squareCounitLeft_app]
+      change IsIso ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitLeft (g := g) (f' := f')).app K ≫
+        DerivedCategory.Qh.map ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackHomotopyIso s).hom.app K))
+      rw [Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitLeft_app]
       infer_instance)
 
 /-- **The two derived pullbacks around a 2-commutative square of ringed topoi agree**:
 `Σ : L(f')^* ∘ Lg^* ≅ L(g')^* ∘ Lf^*`, the isomorphism of left derived functors of the degreewise
 pullback along the composite induced by the isomorphism `m` of the underived pullbacks. -/
-def derivedPullbackSquareIso :
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso :
     derivedPullback g ⋙ derivedPullback f' ≅ derivedPullback f ⋙ derivedPullback g' :=
-  have := isLeftDerivedFunctor_squareCounitRight (f := f) (g' := g')
-  have := isLeftDerivedFunctor_squareCounitLeftTransported s
-  have : IsIso ((derivedPullback f ⋙ derivedPullback g').leftDerivedLift squareCounitRight
+  have := Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.isLeftDerivedFunctor_squareCounitRight (f := f) (g' := g')
+  have := Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.isLeftDerivedFunctor_squareCounitLeftTransported s
+  have : IsIso ((derivedPullback f ⋙ derivedPullback g').leftDerivedLift Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitRight
       (quasiIsoTarget (Y := Y)) (derivedPullback g ⋙ derivedPullback f')
-      (squareCounitLeftTransported s)) :=
+      (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitLeftTransported s)) :=
     ((derivedPullback f ⋙ derivedPullback g').isLeftDerivedFunctor_iff_isIso_leftDerivedLift
-      squareCounitRight (quasiIsoTarget (Y := Y)) _ _).1 inferInstance
-  asIso ((derivedPullback f ⋙ derivedPullback g').leftDerivedLift squareCounitRight
+      Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitRight (quasiIsoTarget (Y := Y)) _ _).1 inferInstance
+  asIso ((derivedPullback f ⋙ derivedPullback g').leftDerivedLift Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitRight
       (quasiIsoTarget (Y := Y)) (derivedPullback g ⋙ derivedPullback f')
-      (squareCounitLeftTransported s))
+      (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitLeftTransported s))
 
 /-- **`Σ` is compatible with the comparisons to the underived pullbacks**: at an object of the
 homotopy category, `Σ` followed by the comparisons along `f` and `g'` is the comparisons along
 `g` and `f'` followed by `m`. -/
-theorem derivedPullbackSquareIso_hom_app_comp
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso_hom_app_comp
     (K : HomotopyCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ)) :
-    (derivedPullbackSquareIso s).hom.app (DerivedCategory.Qh.obj K) ≫
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s).hom.app (DerivedCategory.Qh.obj K) ≫
         (derivedPullback g').map ((derivedPullbackComparison f).app K) ≫
         (derivedPullbackComparison g').app
           ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy f).obj K) =
       (derivedPullback f').map ((derivedPullbackComparison g).app K) ≫
         (derivedPullbackComparison f').app
           ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy g).obj K) ≫
-        DerivedCategory.Qh.map ((squarePullbackHomotopyIso s).hom.app K) := by
-  have := isLeftDerivedFunctor_squareCounitRight (f := f) (g' := g')
-  have h := (derivedPullback f ⋙ derivedPullback g').leftDerived_fac_app squareCounitRight
+        DerivedCategory.Qh.map ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackHomotopyIso s).hom.app K) := by
+  have := Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.isLeftDerivedFunctor_squareCounitRight (f := f) (g' := g')
+  have h := (derivedPullback f ⋙ derivedPullback g').leftDerived_fac_app Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitRight
     (quasiIsoTarget (Y := Y)) (derivedPullback g ⋙ derivedPullback f')
-    (squareCounitLeftTransported s) K
-  rw [squareCounitRight_app] at h
-  simpa [squareCounitLeftTransported, squareCounitLeft_app, derivedPullbackSquareIso] using h
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitLeftTransported s) K
+  rw [Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitRight_app] at h
+  simpa [Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitLeftTransported, Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squareCounitLeft_app, Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso] using h
 
 end AlgebraicGeometry.RingedToposHom.TwoIso
 

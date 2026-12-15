@@ -74,21 +74,21 @@ variable {A : Type u} [CommRing A] {C : Type u₁} [Category.{v₁} C]
 /-- Extension of scalars to a restricted domain of algebras commutes with all colimits of any
 shape admitted by abelian groups: it is extension of scalars on all algebras followed by
 reindexing, and each of those preserves such colimits. -/
-public instance moduleExtensionFunctorOn_preservesColimitsOfShape
+public instance _root_.Stacks.AdequateFunctor.moduleExtensionFunctorOn_preservesColimitsOfShape
     (ι : C ⥤ CommAlgCat.{max u v} A) (J : Type u₃) [Category.{v₃} J]
     [HasColimitsOfShape J AddCommGrpCat.{max u v w}] :
-    PreservesColimitsOfShape J (moduleExtensionFunctorOn.{max u v w, v} ι) :=
+    PreservesColimitsOfShape J (Stacks.AdequateFunctor.moduleExtensionFunctorOn.{max u v w, v} ι) :=
   have _ : PreservesColimitsOfShape J
-      (PresheafOfModules.pushforward₀.{max u v w} ι.op (algebraRingDiagram.{v} A)) :=
-    pushforward₀_preservesColimitsOfShape.{max u v w} ι.op (algebraRingDiagram.{v} A) J
+      (PresheafOfModules.pushforward₀.{max u v w} ι.op (Stacks.AdequateFunctor.algebraRingDiagram.{v} A)) :=
+    Stacks.AdequateFunctor.pushforward₀_preservesColimitsOfShape.{max u v w} ι.op (Stacks.AdequateFunctor.algebraRingDiagram.{v} A) J
   comp_preservesColimitsOfShape _ _
 
 /-- Coproducts of module-valued functors on a restricted domain of algebras, indexed by a type in
 the value universe, are exact: they are computed objectwise on the underlying presheaves of
 abelian groups, where exactness is the corresponding Grothendieck axiom. -/
-public lemma hasExactColimitsOfShape_moduleValuedFunctorOn (ι : C ⥤ CommAlgCat.{max u v} A)
+public lemma _root_.Stacks.AdequateFunctor.hasExactColimitsOfShape_moduleValuedFunctorOn (ι : C ⥤ CommAlgCat.{max u v} A)
     (K : Type w) :
-    HasExactColimitsOfShape (Discrete K) (ModuleValuedFunctorOn.{max u v w, v} ι) :=
+    HasExactColimitsOfShape (Discrete K) (Stacks.AdequateFunctor.ModuleValuedFunctorOn.{max u v w, v} ι) :=
   let _ : AB4OfSize.{w} AddCommGrpCat.{max u v w} :=
     AB4OfSize_shrink.{w, max u v w} (C := AddCommGrpCat.{max u v w})
   let _ := AB4OfSize.ofShape (C := AddCommGrpCat.{max u v w}) K
@@ -98,46 +98,46 @@ public lemma hasExactColimitsOfShape_moduleValuedFunctorOn (ι : C ⥤ CommAlgCa
     hasCoproducts_shrink.{w, max u v} (C := AddCommGrpCat.{max u v w})
   let _ : HasCoproducts.{w} (Cᵒᵖᵒᵖ ⥤ AddCommGrpCat.{max u v w}) :=
     ⟨fun _ => functorCategoryHasColimitsOfShape⟩
-  let _ : HasCoproducts.{w} (ModuleValuedFunctorOn.{max u v w, v} ι) :=
+  let _ : HasCoproducts.{w} (Stacks.AdequateFunctor.ModuleValuedFunctorOn.{max u v w, v} ι) :=
     ⟨fun _ => PresheafOfModules.hasColimitsOfShape _ _⟩
   HasExactColimitsOfShape.domain_of_functor (Discrete K)
-    (PresheafOfModules.toPresheaf.{max u v w} (algebraRingDiagramOn.{v} ι))
+    (PresheafOfModules.toPresheaf.{max u v w} (Stacks.AdequateFunctor.algebraRingDiagramOn.{v} ι))
 
 /-- Adequacy on a domain of algebras with a base object can equivalently be witnessed by any
 morphism between module extensions: fullness of extension of scalars there supplies the
 underlying map of modules. This is `AdequateFunctor.isAdequate_iff` on a restricted domain. -/
-public lemma isAdequate_iff_on {ι : C ⥤ CommAlgCat.{max u v} A} (b : BaseAlgebraObject.{v} ι)
-    (F : ModuleValuedFunctorOn.{max u v w, v} ι) :
-    IsAdequate.{max u v w, v} ι F ↔
+public lemma _root_.Stacks.AdequateFunctor.isAdequate_iff_on {ι : C ⥤ CommAlgCat.{max u v} A} (b : Stacks.AdequateFunctor.BaseAlgebraObject.{v} ι)
+    (F : Stacks.AdequateFunctor.ModuleValuedFunctorOn.{max u v w, v} ι) :
+    Stacks.AdequateFunctor.IsAdequate.{max u v w, v} ι F ↔
       ∃ (M N : ModuleCat.{max u v w} A)
-        (f : (moduleExtensionFunctorOn.{max u v w, v} ι).obj M ⟶
-          (moduleExtensionFunctorOn.{max u v w, v} ι).obj N), Nonempty (F ≅ kernel f) := by
-  let e := presheafOfModulesUliftIso.{max u v, max u v w} (algebraRingDiagramOn.{v} ι) F
+        (f : (Stacks.AdequateFunctor.moduleExtensionFunctorOn.{max u v w, v} ι).obj M ⟶
+          (Stacks.AdequateFunctor.moduleExtensionFunctorOn.{max u v w, v} ι).obj N), Nonempty (F ≅ kernel f) := by
+  let e := Stacks.AdequateFunctor.presheafOfModulesUliftIso.{max u v, max u v w} (Stacks.AdequateFunctor.algebraRingDiagramOn.{v} ι) F
   constructor
   · rintro ⟨M, N, f, ⟨i⟩⟩
-    exact ⟨M, N, (moduleExtensionFunctorOn.{max u v w, v} ι).map f, ⟨e.symm ≪≫ i⟩⟩
+    exact ⟨M, N, (Stacks.AdequateFunctor.moduleExtensionFunctorOn.{max u v w, v} ι).map f, ⟨e.symm ≪≫ i⟩⟩
   · rintro ⟨M, N, f, ⟨i⟩⟩
-    exact ⟨M, N, moduleHomOfExtensionNatTransOn.{max u v w} b f,
-      ⟨e ≪≫ i ≪≫ kernelIsoOfEq (moduleExtension_natTransOn_eq_map.{max u v w} b f)⟩⟩
+    exact ⟨M, N, Stacks.AdequateFunctor.moduleHomOfExtensionNatTransOn.{max u v w} b f,
+      ⟨e ≪≫ i ≪≫ kernelIsoOfEq (Stacks.AdequateFunctor.moduleExtension_natTransOn_eq_map.{max u v w} b f)⟩⟩
 
 /-- A coproduct of adequate module-valued functors on a domain of algebras is adequate: each
 summand is the restriction of an adequate functor on all algebras, reindexing preserves
 coproducts, and a coproduct of adequate functors on all algebras is adequate. -/
-public theorem isAdequate_coproduct_on {ι : C ⥤ CommAlgCat.{max u v} A}
-    {J : Type (max u v w)} (L : J → ModuleValuedFunctorOn.{max u v w, v} ι)
-    (hL : ∀ j, IsAdequate.{max u v w, v} ι (L j)) :
-    IsAdequate.{max u v w, v} ι (∐ L) := by
+public theorem _root_.Stacks.AdequateFunctor.isAdequate_coproduct_on {ι : C ⥤ CommAlgCat.{max u v} A}
+    {J : Type (max u v w)} (L : J → Stacks.AdequateFunctor.ModuleValuedFunctorOn.{max u v w, v} ι)
+    (hL : ∀ j, Stacks.AdequateFunctor.IsAdequate.{max u v w, v} ι (L j)) :
+    Stacks.AdequateFunctor.IsAdequate.{max u v w, v} ι (∐ L) := by
   classical
-  choose G hG eG using fun j => IsAdequate.exists_extension.{max u v w} ι (L j) (hL j)
-  let R := AdequateFunctor.restrictDomain.{max u v w, v} ι (𝟭 (CommAlgCat.{max u v} A))
+  choose G hG eG using fun j => Stacks.AdequateFunctor.IsAdequate.exists_extension.{max u v w} ι (L j) (hL j)
+  let R := Stacks.AdequateFunctor.restrictDomain.{max u v w, v} ι (𝟭 (CommAlgCat.{max u v} A))
   have : PreservesColimitsOfShape (Discrete J) R :=
-    pushforward₀_preservesColimitsOfShape.{max u v w} ι.op (algebraRingDiagram.{v} A) (Discrete J)
-  refine (IsAdequate.restrictDomain.{max u v w, v} ι (𝟭 _) (∐ G)
-    (isAdequate_coproduct G hG)).of_iso ?_
+    Stacks.AdequateFunctor.pushforward₀_preservesColimitsOfShape.{max u v w} ι.op (Stacks.AdequateFunctor.algebraRingDiagram.{v} A) (Discrete J)
+  refine (Stacks.AdequateFunctor.IsAdequate.restrictDomain.{max u v w, v} ι (𝟭 _) (∐ G)
+    (Stacks.AdequateFunctor.isAdequate_coproduct G hG)).of_iso ?_
   let eD : Discrete.functor L ≅ Discrete.functor G ⋙ R :=
     Discrete.natIso fun j =>
-      (presheafOfModulesUliftIso.{max u v, max u v w}
-        (algebraRingDiagramOn.{v} ι) (L j.as)).symm ≪≫ (eG j.as).some
+      (Stacks.AdequateFunctor.presheafOfModulesUliftIso.{max u v, max u v w}
+        (Stacks.AdequateFunctor.algebraRingDiagramOn.{v} ι) (L j.as)).symm ≪≫ (eG j.as).some
   exact HasColimit.isoOfNatIso eD ≪≫ (preservesColimitIso R (Discrete.functor G)).symm
 /-- **Stacks Lemma 06V4 on a restricted domain of algebras.** A colimit of adequate module-valued
 functors on a domain of algebras, over a shape in the value universe, is adequate, given a base
@@ -147,22 +147,22 @@ The colimit is the cokernel of the difference of two maps between the direct sum
 morphisms of the shape and the direct sum over its objects, both of which are adequate by
 `AdequateFunctor.isAdequate_coproduct_on`; [Stacks, Tag 06V2] on the domain then makes the
 cokernel adequate. -/
-public lemma isAdequate_colimit_on {ι : C ⥤ CommAlgCat.{max u v} A}
-    (b : BaseAlgebraObject.{v} ι) (hlift : FiniteFreeKernelLifting.{w, v} ι)
+public lemma _root_.Stacks.AdequateFunctor.isAdequate_colimit_on {ι : C ⥤ CommAlgCat.{max u v} A}
+    (b : Stacks.AdequateFunctor.BaseAlgebraObject.{v} ι) (hlift : Stacks.AdequateFunctor.FiniteFreeKernelLifting.{w, v} ι)
     {J : Type (max u v w)} [Category.{max u v w} J]
-    (F : J ⥤ ModuleValuedFunctorOn.{max u v w, v} ι)
-    (hF : ∀ a, IsAdequate.{max u v w, v} ι (F.obj a)) :
-    IsAdequate.{max u v w, v} ι (colimit F) := by
+    (F : J ⥤ Stacks.AdequateFunctor.ModuleValuedFunctorOn.{max u v w, v} ι)
+    (hF : ∀ a, Stacks.AdequateFunctor.IsAdequate.{max u v w, v} ι (F.obj a)) :
+    Stacks.AdequateFunctor.IsAdequate.{max u v w, v} ι (colimit F) := by
   let s : (∐ fun x : Σ p : J × J, p.1 ⟶ p.2 => F.obj x.1.1) ⟶ ∐ F.obj :=
     CategoryTheory.Limits.Sigma.desc fun x =>
       F.map x.2 ≫ colimit.ι (Discrete.functor F.obj) ⟨x.1.2⟩
   let t : (∐ fun x : Σ p : J × J, p.1 ⟶ p.2 => F.obj x.1.1) ⟶ ∐ F.obj :=
     CategoryTheory.Limits.Sigma.desc fun x => colimit.ι (Discrete.functor F.obj) ⟨x.1.1⟩
-  have hP : IsAdequate.{max u v w, v} ι (∐ F.obj) := isAdequate_coproduct_on.{w} F.obj hF
-  have hQ : IsAdequate.{max u v w, v} ι
+  have hP : Stacks.AdequateFunctor.IsAdequate.{max u v w, v} ι (∐ F.obj) := Stacks.AdequateFunctor.isAdequate_coproduct_on.{w} F.obj hF
+  have hQ : Stacks.AdequateFunctor.IsAdequate.{max u v w, v} ι
       (∐ fun x : Σ p : J × J, p.1 ⟶ p.2 => F.obj x.1.1) :=
-    isAdequate_coproduct_on.{w} _ (fun _ => hF _)
-  refine (isAdequate_cokernel_on.{w} b hlift (s - t) hQ hP).of_iso ?_
+    Stacks.AdequateFunctor.isAdequate_coproduct_on.{w} _ (fun _ => hF _)
+  refine (Stacks.AdequateFunctor.isAdequate_cokernel_on.{w} b hlift (s - t) hQ hP).of_iso ?_
   refine (colimit.isoColimitCocone (colimitCoconeOfCoequalizerAndCoproduct F)) ≪≫ ?_
   exact IsColimit.coconePointUniqueUpToIso
     (CategoryTheory.Preadditive.isColimitCokernelCoforkOfCofork
@@ -184,15 +184,15 @@ functors on the algebras whose spectra have size below the cutoff is adequate.
 The two inputs of `AdequateFunctor.isAdequate_colimit_on` are the base ring as an object of the
 site, `AdequateFunctor.BaseAlgebraObject.siteOfSpecMem`, and the lifting property of
 [Stacks, Tag 06V0] there, `AdequateFunctor.finiteFreeKernelLifting_site`. -/
-public theorem isAdequate_colimit_site (A : Type u) [CommRing A]
-    (hA : (Spec (CommRingCat.of A)).size < κ)
+public theorem _root_.Stacks.AdequateFunctor.isAdequate_colimit_site (A : Type u) [CommRing A]
+    (hA : (Stacks.AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < κ)
     {J : Type (max u w)} [Category.{max u w} J]
-    (F : J ⥤ ModuleValuedFunctorOn.{max u w, u}
-      (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)))
-    (hF : ∀ a, IsAdequate (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) (F.obj a)) :
-    IsAdequate (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) (colimit F) :=
-  isAdequate_colimit_on.{w, u} (BaseAlgebraObject.siteOfSpecMem (schemeSizeBelow κ) hA)
-    (finiteFreeKernelLifting_site.{w} hκ hsl A hA) F hF
+    (F : J ⥤ Stacks.AdequateFunctor.ModuleValuedFunctorOn.{max u w, u}
+      (Stacks.AdequateFunctor.siteAlgebraInclusion.{u, u} A (Stacks.AlgebraicGeometry.schemeSizeBelow κ)))
+    (hF : ∀ a, Stacks.AdequateFunctor.IsAdequate (Stacks.AdequateFunctor.siteAlgebraInclusion.{u, u} A (Stacks.AlgebraicGeometry.schemeSizeBelow κ)) (F.obj a)) :
+    Stacks.AdequateFunctor.IsAdequate (Stacks.AdequateFunctor.siteAlgebraInclusion.{u, u} A (Stacks.AlgebraicGeometry.schemeSizeBelow κ)) (colimit F) :=
+  Stacks.AdequateFunctor.isAdequate_colimit_on.{w, u} (Stacks.AdequateFunctor.BaseAlgebraObject.siteOfSpecMem (Stacks.AlgebraicGeometry.schemeSizeBelow κ) hA)
+    (Stacks.AdequateFunctor.finiteFreeKernelLifting_site.{w} hκ hsl A hA) F hF
 
 end Site
 
@@ -200,7 +200,7 @@ end AdequateFunctor
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 /-- `Stacks.Adequate.AffineAdequateColimits` holds for every shape: adequacy of module-valued
 functors on the algebras of the site over an affine scheme of the site is closed under colimits
@@ -214,7 +214,7 @@ public theorem affineAdequateColimits (J : Type (max u m)) [Category.{max u m} J
   intro A hA K c hc hK
   have hcol : HasColimit K := ⟨⟨c, hc⟩⟩
   refine (AdequateFunctor.isAdequate_colimit_site.{m}
-    (lt_of_le_of_lt (Scheme.aleph0_le_size (Spec A)) hA)
+    (lt_of_le_of_lt (AlgebraicGeometry.Scheme.aleph0_le_size (Spec A)) hA)
     B.cutoff_isStrongPrelimit A hA K hK).of_iso ?_
   exact hc.coconePointUniqueUpToIso (colimit.isColimit K)
 

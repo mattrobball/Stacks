@@ -145,7 +145,7 @@ theorem chowGroupCongr_chowPushforwardOfIso_target (C : ChowSituation.{u}) {A B 
 equality `h ≫ g = m` instead of being the literal composite. For `m = h ≫ g` this is
 `Stacks.Chow.bivariantBaseChangeMap`. -/
 def baseChangeMapOfEq {X Y T T' : Scheme.{u}} (f : X ⟶ Y) (g : T ⟶ Y) (h : T' ⟶ T) (m : T' ⟶ Y)
-    (hm : h ≫ g = m) : pullback f m ⟶ pullback f g :=
+    (hm : h ≫ g = m) : Limits.pullback f m ⟶ Limits.pullback f g :=
   pullback.map f m f g (𝟙 X) h (𝟙 Y) (by simp) (by rw [Category.comp_id]; exact hm.symm)
 
 @[reassoc (attr := simp)]
@@ -249,7 +249,7 @@ def zeroSchemeFibreProductIso {A T : Scheme.{u}} (q : A ⟶ T) (L : T.Modules)
     (s : Γ(L, ⊤)) :
     (Stacks.Divisors.zeroScheme A ((Scheme.Modules.pullback q).obj L)
         (AlgebraicGeometry.pullbackGlobalSections q L s)).subscheme ≅
-      pullback q (Stacks.Divisors.zeroScheme T L s).subschemeι :=
+      Limits.pullback q (Stacks.Divisors.zeroScheme T L s).subschemeι :=
   (eqToIso (congrArg Scheme.IdealSheafData.subscheme
       (Stacks.Divisors.zeroScheme_pullback q L s))).trans
     ((Stacks.Divisors.zeroScheme T L s).comapIso q)
@@ -295,8 +295,8 @@ Then the base change of `g` along `D ⟶ T ⟶ Z` is the zero scheme of the sect
 def bivariantDivisorBaseChangeIso {Y Z T : Scheme.{u}} (g : Y ⟶ Z) (t : T ⟶ Z) (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) :
-    pullback g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≅
-      (Stacks.Divisors.zeroScheme (pullback g t)
+    Limits.pullback g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≅
+      (Stacks.Divisors.zeroScheme (Limits.pullback g t)
         ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subscheme :=
   (pullbackLeftPullbackSndIso g t (Stacks.Divisors.zeroScheme T L s).subschemeι).symm.trans
@@ -309,7 +309,7 @@ theorem bivariantDivisorBaseChangeIso_hom_subschemeι {Y Z T : Scheme.{u}} (g : 
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) :
     (bivariantDivisorBaseChangeIso g t L s).hom ≫
-        (Stacks.Divisors.zeroScheme (pullback g t)
+        (Stacks.Divisors.zeroScheme (Limits.pullback g t)
           ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι =
       bivariantBaseChangeMap g t (Stacks.Divisors.zeroScheme T L s).subschemeι := by
@@ -366,7 +366,7 @@ theorem BivariantClass.proper_naturality_of_test_eq {X Y : Scheme.{u}} {sX : X �
     [LocallyOfFiniteType sX] {sY : Y ⟶ C.S} [LocallyOfFiniteType sY] {f : X ⟶ Y}
     [LocallyOfFiniteType f] {hf : f ≫ sY = sX} {p : ℤ} (c : BivariantClass C G sX sY f hf p)
     {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h]
-    (m : T' ⟶ Y) [LocallyOfFiniteType m] (hm : h ≫ g = m) (h' : pullback f m ⟶ pullback f g)
+    (m : T' ⟶ Y) [LocallyOfFiniteType m] (hm : h ≫ g = m) (h' : Limits.pullback f m ⟶ Limits.pullback f g)
     (sq : IsPullback (pullback.snd f m) h' h (pullback.snd f g))
     (hfst : h' ≫ pullback.fst f g = pullback.fst f m) (k : ℤ)
     (hmb : h ≫ (g ≫ sY) = m ≫ sY) :
@@ -389,7 +389,7 @@ theorem BivariantClass.flat_naturality_of_test_eq {X Y : Scheme.{u}} {sX : X ⟶
     [LocallyOfFiniteType f] {hf : f ≫ sY = sX} {p : ℤ} (c : BivariantClass C G sX sY f hf p)
     {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (h : T' ⟶ T)
     [LocallyOfFiniteType h] [Flat h] (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension h r)
-    (m : T' ⟶ Y) [LocallyOfFiniteType m] (hm : h ≫ g = m) (h' : pullback f m ⟶ pullback f g)
+    (m : T' ⟶ Y) [LocallyOfFiniteType m] (hm : h ≫ g = m) (h' : Limits.pullback f m ⟶ Limits.pullback f g)
     (sq : IsPullback (pullback.snd f m) h' h (pullback.snd f g))
     (hfst : h' ≫ pullback.fst f g = pullback.fst f m) (k : ℤ)
     (hmb : h ≫ (g ≫ sY) = m ≫ sY) :
@@ -415,7 +415,7 @@ theorem BivariantClass.flat_naturality_of_test_eq {X Y : Scheme.{u}} {sX : X ⟶
 viewed as a morphism of test schemes over `Y`. This is the morphism along which the inner class
 `b` of a composite is natural. -/
 abbrev compositeMiddleBaseChange {Y Z T T' : Scheme.{u}} (g : Y ⟶ Z) (t : T ⟶ Z) (h : T' ⟶ T) :
-    pullback g (h ≫ t) ⟶ pullback g t :=
+    Limits.pullback g (h ≫ t) ⟶ Limits.pullback g t :=
   bivariantBaseChangeMap g t h
 
 /-- The middle base change is compatible with the projections to `Y`. -/
@@ -437,7 +437,7 @@ projection `T ×_Z Y ⟶ Y`. This is the morphism along which the outer class `a
 natural. -/
 abbrev compositeTopBaseChange {X Y Z T T' : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (t : T ⟶ Z)
     (h : T' ⟶ T) :
-    pullback f (pullback.fst g (h ≫ t)) ⟶ pullback f (pullback.fst g t) :=
+    Limits.pullback f (pullback.fst g (h ≫ t)) ⟶ Limits.pullback f (pullback.fst g t) :=
   baseChangeMapOfEq f (pullback.fst g t) (compositeMiddleBaseChange g t h)
     (pullback.fst g (h ≫ t)) (compositeMiddleBaseChange_fst g t h)
 
@@ -446,7 +446,7 @@ abbrev compositeTopBaseChange {X Y Z T T' : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶
 pullbacks. -/
 theorem compositeTopBaseChange_comp_pullbackRightPullbackFstIso {X Y Z T T' : Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) (t : T ⟶ Z) (h : T' ⟶ T)
-    (h' : pullback (f ≫ g) (h ≫ t) ⟶ pullback (f ≫ g) t)
+    (h' : Limits.pullback (f ≫ g) (h ≫ t) ⟶ Limits.pullback (f ≫ g) t)
     (sq : IsPullback (pullback.snd (f ≫ g) (h ≫ t)) h' h (pullback.snd (f ≫ g) t))
     (hfst : h' ≫ pullback.fst (f ≫ g) t = pullback.fst (f ≫ g) (h ≫ t)) :
     compositeTopBaseChange f g t h ≫ (pullbackRightPullbackFstIso g t f).hom =
@@ -545,7 +545,7 @@ functoriality of proper pushforward (Stacks 02R5) traverses the square
 `Stacks.Chow.compositeTopBaseChange_comp_pullbackRightPullbackFstIso` both ways. -/
 theorem bivariantCompositeOuterCap_proper_naturality {T T' : Scheme.{u}} (t : T ⟶ Z)
     [LocallyOfFiniteType t] (h : T' ⟶ T) [IsProper h]
-    (h' : pullback (f ≫ g) (h ≫ t) ⟶ pullback (f ≫ g) t)
+    (h' : Limits.pullback (f ≫ g) (h ≫ t) ⟶ Limits.pullback (f ≫ g) t)
     (sq : IsPullback (pullback.snd (f ≫ g) (h ≫ t)) h' h (pullback.snd (f ≫ g) t))
     (hfst : h' ≫ pullback.fst (f ≫ g) t = pullback.fst (f ≫ g) (h ≫ t)) (m : ℤ)
     (β : chowGroup C (pullback.fst g (h ≫ t) ≫ sY) m) :
@@ -596,7 +596,7 @@ cap. -/
 @[stacks 0B75 "the proper-pushforward condition of the composite"]
 theorem bivariantCompositeCap_proper_naturality {T T' : Scheme.{u}} (t : T ⟶ Z)
     [LocallyOfFiniteType t] (h : T' ⟶ T) [IsProper h]
-    (h' : pullback (f ≫ g) (h ≫ t) ⟶ pullback (f ≫ g) t)
+    (h' : Limits.pullback (f ≫ g) (h ≫ t) ⟶ Limits.pullback (f ≫ g) t)
     (sq : IsPullback (pullback.snd (f ≫ g) (h ≫ t)) h' h (pullback.snd (f ≫ g) t))
     (hfst : h' ≫ pullback.fst (f ≫ g) t = pullback.fst (f ≫ g) (h ≫ t)) (k : ℤ)
     (α : chowGroup C ((h ≫ t) ≫ sZ) k) :
@@ -632,7 +632,7 @@ reconciled. -/
 theorem bivariantCompositeOuterCap_flat_naturality {T T' : Scheme.{u}} (t : T ⟶ Z)
     [LocallyOfFiniteType t] (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (r : ℕ)
     (hr : AlgebraicGeometry.RelativeDimension h r)
-    (h' : pullback (f ≫ g) (h ≫ t) ⟶ pullback (f ≫ g) t)
+    (h' : Limits.pullback (f ≫ g) (h ≫ t) ⟶ Limits.pullback (f ≫ g) t)
     (sq : IsPullback (pullback.snd (f ≫ g) (h ≫ t)) h' h (pullback.snd (f ≫ g) t))
     (hfst : h' ≫ pullback.fst (f ≫ g) t = pullback.fst (f ≫ g) (h ≫ t)) (m : ℤ) :
     letI : LocallyOfFiniteType h' :=
@@ -716,7 +716,7 @@ cap. -/
 theorem bivariantCompositeCap_flat_naturality_of_factors {T T' : Scheme.{u}} (t : T ⟶ Z)
     [LocallyOfFiniteType t] (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (r : ℕ)
     (hr : AlgebraicGeometry.RelativeDimension h r)
-    (h' : pullback (f ≫ g) (h ≫ t) ⟶ pullback (f ≫ g) t)
+    (h' : Limits.pullback (f ≫ g) (h ≫ t) ⟶ Limits.pullback (f ≫ g) t)
     (sq : IsPullback (pullback.snd (f ≫ g) (h ≫ t)) h' h (pullback.snd (f ≫ g) t))
     (hfst : h' ≫ pullback.fst (f ≫ g) t = pullback.fst (f ≫ g) (h ≫ t)) (k : ℤ) :
     letI : LocallyOfFiniteType h' :=

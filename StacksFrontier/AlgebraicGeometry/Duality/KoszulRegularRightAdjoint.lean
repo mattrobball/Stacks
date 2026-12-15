@@ -65,14 +65,14 @@ terms of `⋀^r 𝒩 [-r]`, and formality over the disjoint cover of `X` by the 
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.ExtensionByZeroModules
 
 universe u
 
@@ -138,8 +138,8 @@ theorem nonempty_normalExteriorComplex_iso_rightAdjoint_structureSheaf
     (adj : DerivedPushforward.qcqsRestrictedDerivedPushforward i ⊣ a) :
     Nonempty ((DerivedCategory.Q (C := X.Modules)).obj (normalExteriorComplex i hi) ≅
       (a.obj (DerivedPushforward.derivedStructureSheaf Y)).obj) := by
-  have hpc : PseudoCoherent i := by
-    have := perfect_of_isKoszulRegularImmersion i hi
+  have hpc : AlgebraicGeometry.PseudoCoherent i := by
+    have := AlgebraicGeometry.perfect_of_isKoszulRegularImmersion i hi
     infer_instance
   -- [Stacks, Tag 0A9X]: `a(𝒪_Y) = R ℰom(𝒪_X, 𝒪_Y)`
   obtain ⟨e⟩ := LocallySmall.isDerivedSheafHomRightAdjoint_of_isClosedImmersion i hpc a adj

@@ -51,6 +51,7 @@ categories.
 * [Stacks Project, Tag 00QO](https://stacks.math.columbia.edu/tag/00QO)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -107,3 +108,4 @@ theorem isIndZariski_of_colimitPresentation {A : Type u} {B : Type v} [CommRing 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -28,40 +28,43 @@ with `(a_i) ↦ ∑ ξ_i ∪ f^*a_i`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **The affine opens of `Y` mapping into an affine open of `S` form a basis of the topology of
 `Y`**, for any morphism `g : Y ⟶ S`: this is the basis on which the proof of Proposition 0FMR
 checks the isomorphism, reducing it to the case of affine `Y` and `S`. -/
-theorem isBasis_affine_le_preimage_affine {Y S : Scheme.{u}} (g : Y ⟶ S) :
+theorem isBasis_affine_le_preimage_affine {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) :
     TopologicalSpace.Opens.IsBasis
-      {V : Y.Opens | IsAffineOpen V ∧ ∃ W : S.Opens, IsAffineOpen W ∧ V ≤ g ⁻¹ᵁ W} := by
+      {V : Y.Opens | AlgebraicGeometry.IsAffineOpen V ∧ ∃ W : S.Opens, AlgebraicGeometry.IsAffineOpen W ∧ V ≤ g ⁻¹ᵁ W} := by
   rw [TopologicalSpace.Opens.isBasis_iff_nbhd]
   intro U x hx
   obtain ⟨W, hW, hgx, -⟩ :=
-    TopologicalSpace.Opens.isBasis_iff_nbhd.mp (Scheme.isBasis_affineOpens S)
+    TopologicalSpace.Opens.isBasis_iff_nbhd.mp (AlgebraicGeometry.Scheme.isBasis_affineOpens S)
       (show g.base x ∈ (⊤ : S.Opens) from trivial)
   obtain ⟨V, hV, hxV, hVU⟩ :=
-    TopologicalSpace.Opens.isBasis_iff_nbhd.mp (Scheme.isBasis_affineOpens Y)
+    TopologicalSpace.Opens.isBasis_iff_nbhd.mp (AlgebraicGeometry.Scheme.isBasis_affineOpens Y)
       (show x ∈ U ⊓ g ⁻¹ᵁ W from ⟨hx, hgx⟩)
   exact ⟨V, ⟨hV, W, hW, hVU.trans inf_le_right⟩, hxV, hVU.trans inf_le_left⟩
 
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.DeRhamLerayHirsch
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 
 /-- **Over an affine base, `ξ̃` induces bijections on cohomology** (Lemma 0FUM read through
 `sum_deRhamCohomologyCup_eq_lerayCohomologyIso`): for `f : X ⟶ Y` smooth proper with `Y` and `S`
 affine and classes `ξ_i` restricting to a basis of the de Rham cohomology of every fibre, the map
 `H^k(Y, ⨁ Ω^•_{Y/S}[-n_i]) ⟶ H^k(Y, Rf_*Ω^•_{X/S})` induced by `ξ̃` is bijective for every `k`. -/
-theorem bijective_cohomologyFunctor_lerayHirschMorphism [Smooth f] [IsProper f] [IsAffine Y]
-    [IsAffine S] {r : ℕ} (n : Fin r → ℕ)
+theorem bijective_cohomologyFunctor_lerayHirschMorphism [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsAffine Y]
+    [AlgebraicGeometry.IsAffine S] {r : ℕ} (n : Fin r → ℕ)
     (ξ : ∀ i, SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras (f ≫ g))
       (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ))
     (hb : ∀ y : Y, ∃ b : Module.Basis (Fin r) (Y.residueField y)
@@ -74,3 +77,4 @@ theorem bijective_cohomologyFunctor_lerayHirschMorphism [Smooth f] [IsProper f] 
     (bijective_sum_deRhamCup_pullback f g n ξ hb k)
 
 end AlgebraicGeometry.DeRhamLerayHirsch
+end Stacks

@@ -33,22 +33,25 @@ In each degree the isomorphism is the one of
 * [Stacks Project, Tag 0G46](https://stacks.math.columbia.edu/tag/0G46)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasColimits_sheafOfModules_toRingCat
 attribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 open FiniteOrderDifferentialOperatorCategory
 
-variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
 /-- For two morphisms of schemes `a : X ⟶ S` and `b : Y ⟶ S` there is a canonical isomorphism of
 complexes
@@ -79,3 +82,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

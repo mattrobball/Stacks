@@ -42,15 +42,17 @@ supplying it gives Stacks 087C with no hypotheses beyond the source's, namely
 used through `exists_isBlowupAlong_sum_isFinitePresentation_isFlatOver` and need nothing
 further. -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 087C, flattening by blowing up, over Stacks 07VR (`h07VR`).**
 Let `A` be a quasi-compact and quasi-separated algebraic space over `S`, let `f : X ⟶ A` be
@@ -60,7 +62,7 @@ be a quasi-compact open subspace such that `F_U` is of finite presentation and f
 Then there is a blowup `b : A' ⟶ A` in a finitely presented closed subspace `Z` disjoint from
 `U` — a `U`-admissible blowup — such that the strict transform of `F` is of finite presentation
 and flat over `A'`. -/
-theorem exists_isFlatteningBlowup (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isFlatteningBlowup (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {A : AlgebraicSpaces B S hS} (hAqc : IsQuasiCompactSpace B S hS A.obj)
     (hAqs : IsAbsolutelyQuasiSeparated B S hS hZ A.obj) (U : OpenSubspaces B S hS A.obj)
     (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
@@ -74,9 +76,9 @@ theorem exists_isFlatteningBlowup (hZ : B.Contains (⊤_ Scheme.{u}))
           IsClosedImmersion B S hS (s.diagram.map (homOfLE h).op))
     {X : AlgebraicSpaces B S hS} (f : X ⟶ A)
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hf : IsLocallyOfFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : F.IsQuasicoherentOnSite)
-    (hFft : F.IsFiniteTypeOnSite)
-    (hFUfp : ((modulePullback B S hS (restrictOverι f U)).obj F).IsFinitePresentationOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hFft : (SheafOfModules.IsFiniteTypeOnSite F))
+    (hFUfp : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f U)).obj F)))
     (hFUflat : IsFlatOver B S hS (restrictOver f U).property (restrictOverHom f U).hom
       ((modulePullback B S hS (restrictOverι f U)).obj F)) :
     ∃ (Z : ClosedSubspaces B S hS A.obj) (A' : AlgebraicSpaces B S hS) (b : A' ⟶ A),
@@ -89,3 +91,4 @@ theorem exists_isFlatteningBlowup (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

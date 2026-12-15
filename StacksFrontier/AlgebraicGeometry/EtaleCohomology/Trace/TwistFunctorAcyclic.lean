@@ -111,7 +111,7 @@ variable [Finite D]
 /-- **`Hom_{k₀}(D, -)` is exact on a short exact sequence of sheaves with flat first term.** -/
 theorem shortExact_map_sourceHomFunctor {X : Scheme.{u}}
     (S : ShortComplex (EtaleModules.{u, 0} (ZMod (ℓ ^ M)) X)) (hS : S.ShortExact)
-    (h₁ : PowExact ℓ M S.X₁) :
+    (h₁ : CategoryTheory.Abelian.PowExact ℓ M S.X₁) :
     (S.map (sheafCompose X.smallEtaleTopology (sourceHomFunctor (ZMod (ℓ ^ M)) Λ D))).ShortExact :=
   ShortExact.reflects_shortExact_of_faithful
     (etaleModuleRestrictScalars (algebraMap (ZMod (ℓ ^ M)) Λ) X)
@@ -133,11 +133,11 @@ theorem isAcyclicEverywhere_sourceHomFunctor_obj {X : Scheme.{u}}
 
 /-- **Flat sheaves of `k₀`-modules are acyclic for `Hom_{k₀}(D, -)`** (Tag 05T8). -/
 theorem rightAcyclic_sourceHomFunctor_of_powExact {X : Scheme.{u}}
-    (J : EtaleModules.{u, 0} (ZMod (ℓ ^ M)) X) (hJ : PowExact ℓ M J) :
-    (sheafCompose X.smallEtaleTopology (sourceHomFunctor (ZMod (ℓ ^ M)) Λ D)).rightAcyclic J :=
-  Functor.le_rightAcyclic _ (PowExact ℓ M)
+    (J : EtaleModules.{u, 0} (ZMod (ℓ ^ M)) X) (hJ : CategoryTheory.Abelian.PowExact ℓ M J) :
+    (CategoryTheory.Functor.rightAcyclic (sheafCompose X.smallEtaleTopology (sourceHomFunctor (ZMod (ℓ ^ M)) Λ D)) J) :=
+  CategoryTheory.Functor.le_rightAcyclic _ (CategoryTheory.Abelian.PowExact ℓ M)
     (fun A => ⟨Injective.under A, powExact_of_injective _, Injective.ι A, inferInstance⟩)
-    (fun S hS h₁ h₂ => ⟨PowExact.of_shortExact hS h₁ h₂ (etaleModules_pow_nsmul_id _),
+    (fun S hS h₁ h₂ => ⟨CategoryTheory.Abelian.PowExact.of_shortExact hS h₁ h₂ (etaleModules_pow_nsmul_id _),
       shortExact_map_sourceHomFunctor ℓ M Λ D S hS h₁⟩) J hJ
 
 end Coefficients
@@ -169,17 +169,17 @@ def twistFunctorCoinductionIso (X : Scheme.{u}) :
 omit [Fintype G] in
 /-- **A sheaf coinduced from a flat sheaf of `k₀`-modules is acyclic for the twist functor.** -/
 theorem rightAcyclic_twistFunctor_coinduction [Finite G] {X : Scheme.{u}}
-    (J : EtaleModules.{u, 0} k₀ X) (hJ : PowExact ℓ M J) :
-    (Ψ X).rightAcyclic ((etaleModuleCoinduction k₀ G X).obj J) := by
+    (J : EtaleModules.{u, 0} k₀ X) (hJ : CategoryTheory.Abelian.PowExact ℓ M J) :
+    (CategoryTheory.Functor.rightAcyclic (Ψ X) ((etaleModuleCoinduction k₀ G X).obj J)) := by
   have := Fintype.ofFinite G
   have hFG : ∀ I : EtaleModules.{u, 0} k₀ X, Injective I →
-      (Ψ X).rightAcyclic ((etaleModuleCoinduction k₀ G X).obj I) := fun I hI =>
+      (CategoryTheory.Functor.rightAcyclic (Ψ X) ((etaleModuleCoinduction k₀ G X).obj I)) := fun I hI =>
     have := (etaleModuleCoinduction k₀ G X).injective_obj_of_injective hI
-    Functor.rightAcyclic_of_injective _ _
-  have hS : (etaleModuleCoinduction k₀ G X).rightAcyclic J :=
+    CategoryTheory.Functor.rightAcyclic_of_injective _ _
+  have hS : (CategoryTheory.Functor.rightAcyclic (etaleModuleCoinduction k₀ G X) J) :=
     Stacks.Cohomology.ModuleComparison.rightAcyclic_of_exact _ J
-  have hcomp : (etaleModuleCoinduction k₀ G X ⋙ (Ψ X)).rightAcyclic J :=
-    Functor.rightAcyclic_of_iso (twistFunctorCoinductionIso ℓ M G Λ E ρ X).symm J
+  have hcomp : (CategoryTheory.Functor.rightAcyclic (etaleModuleCoinduction k₀ G X ⋙ (Ψ X)) J) :=
+    CategoryTheory.Functor.rightAcyclic_of_iso (twistFunctorCoinductionIso ℓ M G Λ E ρ X).symm J
       (rightAcyclic_sourceHomFunctor_of_powExact ℓ M Λ (TwistDual k₀ G Λ E ρ) J hJ)
   rw [Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat] at hcomp ⊢
   exact fun n hn => (hcomp n hn).of_iso
@@ -203,12 +203,12 @@ private theorem rightAcyclic_map_of_coextend_unit {R H : Type} [CommRing R] [Gro
     (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] {X : Scheme.{u}}
     (P : EtaleModules.{u, 0} (MonoidAlgebra R H) X ⥤ C)
     (I : EtaleModules.{u, 0} (MonoidAlgebra R H) X) [Injective I]
-    (h : F.rightAcyclic (P.obj
+    (h : (CategoryTheory.Functor.rightAcyclic F (P.obj
       ((etaleModuleCoextendScalars (groupRingScalars R H) X).obj
-        ((etaleModuleRestrictScalars (groupRingScalars R H) X).obj I)))) :
-    F.rightAcyclic (P.obj I) := by
+        ((etaleModuleRestrictScalars (groupRingScalars R H) X).obj I))))) :
+    (CategoryTheory.Functor.rightAcyclic F (P.obj I)) := by
   obtain ⟨r, hr⟩ := exists_retract_coinduction R H I
-  exact Functor.rightAcyclic_of_retract _ (P.map
+  exact CategoryTheory.Functor.rightAcyclic_of_retract _ (P.map
     ((etaleModuleCoextendScalarsAdj (groupRingScalars R H) X).unit.app I)) (P.map r)
     (by rw [← Functor.map_comp, hr, CategoryTheory.Functor.map_id]) h
 
@@ -238,14 +238,14 @@ theorem rightAcyclic_twistFunctor_map_injective [Finite G] {X Y : Scheme.{u}}
     [PreservesFiniteLimits P₀] [PreservesFiniteColimits P₀]
     (eCo : etaleModuleCoinduction k₀ G Y ⋙ P ≅ P₀ ⋙ etaleModuleCoinduction k₀ G X)
     (I : EtaleModules.{u, 0} (MonoidAlgebra k₀ G) Y) (hI : Injective I) :
-    (Ψ X).rightAcyclic (P.obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (Ψ X) (P.obj I)) := by
   have := Fintype.ofFinite G
   have : Injective ((etaleModuleRestrictScalars (groupRingScalars k₀ G) Y).obj I) :=
     (etaleModuleRestrictScalars (groupRingScalars k₀ G) Y).injective_obj_of_injective hI
   exact rightAcyclic_map_of_coextend_unit _ P I
     (Stacks.RightAcyclicProduct.rightAcyclic_of_iso _ (eCo.app _).symm
       (rightAcyclic_twistFunctor_coinduction ℓ M G Λ E ρ _
-        (PowExact.map P₀ (etaleModules_pow_nsmul_id _) (powExact_of_injective _))))
+        (CategoryTheory.Abelian.PowExact.map P₀ (etaleModules_pow_nsmul_id _) (powExact_of_injective _))))
 
 /-- The comparison `g^{-1}(Ψ 𝒩) ≅ Ψ(g^{-1} 𝒩)`. -/
 def twistFunctorInverseImageIso {X Y : Scheme.{u}} (g : X ⟶ Y) :
@@ -262,15 +262,15 @@ def twistFunctorExtensionByZeroIso {U X : Scheme.{u}} (j : U ⟶ X) [Etale j] :
     (Ψ U) ⋙ etaleModuleExtensionByZero.{u, 0} Λ j ≅
       etaleModuleExtensionByZero.{u, 0} (MonoidAlgebra k₀ G) j ⋙ (Ψ X) :=
   haveI := isIso_extensionByZeroMate_twistFunctor k₀ G Λ E ρ j
-  asIso (sheafComposeCoefficientMate (Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
+  asIso (sheafComposeCoefficientMate (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
     X.smallEtaleTopology (etaleModuleExtensionByZeroAdj.{u, 0} (MonoidAlgebra k₀ G) j)
     (etaleModuleExtensionByZeroAdj.{u, 0} Λ j) (twistFunctor k₀ G Λ E ρ))
 
 omit [Fintype G] in
 /-- **Inverse image preserves acyclicity for the twist functor** (Tag 015M). -/
 theorem rightAcyclic_twistFunctor_inverseImage [Finite G] {X Y : Scheme.{u}} (g : X ⟶ Y)
-    (N : EtaleModules.{u, 0} (MonoidAlgebra k₀ G) Y) (hN : (Ψ Y).rightAcyclic N) :
-    (Ψ X).rightAcyclic ((etaleModuleInverseImage.{u, 0} (MonoidAlgebra k₀ G) g).obj N) :=
+    (N : EtaleModules.{u, 0} (MonoidAlgebra k₀ G) Y) (hN : (CategoryTheory.Functor.rightAcyclic (Ψ Y) N)) :
+    (CategoryTheory.Functor.rightAcyclic (Ψ X) ((etaleModuleInverseImage.{u, 0} (MonoidAlgebra k₀ G) g).obj N)) :=
   have := Fintype.ofFinite G
   have := etaleModuleInverseImage_preservesFiniteLimits.{u, 0} k₀ g
   have := etaleModuleInverseImage_preservesFiniteColimits.{u, 0} k₀ g
@@ -278,17 +278,17 @@ theorem rightAcyclic_twistFunctor_inverseImage [Finite G] {X Y : Scheme.{u}} (g 
   have := etaleModuleInverseImage_preservesFiniteColimits.{u, 0} Λ g
   have := etaleModuleInverseImage_preservesFiniteLimits.{u, 0} (MonoidAlgebra k₀ G) g
   have := etaleModuleInverseImage_preservesFiniteColimits.{u, 0} (MonoidAlgebra k₀ G) g
-  Functor.rightAcyclic_obj_of_rightAcyclic _ _ _ _ (twistFunctorInverseImageIso ℓ M G Λ E ρ g)
+  CategoryTheory.Functor.rightAcyclic_obj_of_rightAcyclic _ _ _ _ (twistFunctorInverseImageIso ℓ M G Λ E ρ g)
     (rightAcyclic_twistFunctor_map_injective ℓ M G Λ E ρ _ _
       (etaleModuleInverseImageCoinductionIso k₀ G g)) N hN
 
 omit [Fintype G] in
 /-- **Extension by zero preserves acyclicity for the twist functor** (Tag 015M). -/
 theorem rightAcyclic_twistFunctor_extensionByZero [Finite G] {U X : Scheme.{u}} (j : U ⟶ X)
-    [Etale j] (N : EtaleModules.{u, 0} (MonoidAlgebra k₀ G) U) (hN : (Ψ U).rightAcyclic N) :
-    (Ψ X).rightAcyclic ((etaleModuleExtensionByZero.{u, 0} (MonoidAlgebra k₀ G) j).obj N) :=
+    [Etale j] (N : EtaleModules.{u, 0} (MonoidAlgebra k₀ G) U) (hN : (CategoryTheory.Functor.rightAcyclic (Ψ U) N)) :
+    (CategoryTheory.Functor.rightAcyclic (Ψ X) ((etaleModuleExtensionByZero.{u, 0} (MonoidAlgebra k₀ G) j).obj N)) :=
   have := Fintype.ofFinite G
-  Functor.rightAcyclic_obj_of_rightAcyclic _ _ _ _ (twistFunctorExtensionByZeroIso ℓ M G Λ E ρ j)
+  CategoryTheory.Functor.rightAcyclic_obj_of_rightAcyclic _ _ _ _ (twistFunctorExtensionByZeroIso ℓ M G Λ E ρ j)
     (rightAcyclic_twistFunctor_map_injective ℓ M G Λ E ρ _ _
       (etaleModuleExtensionByZeroCoinductionIso k₀ G j)) N hN
 
@@ -296,8 +296,8 @@ omit [Fintype G] in
 /-- **Acyclicity for the twist functor descends along a surjective étale morphism.** -/
 theorem rightAcyclic_twistFunctor_of_inverseImage [Finite G] {V Y : Scheme.{u}} (π : Y ⟶ V)
     [Etale π] [Surjective π] (N : EtaleModules.{u, 0} (MonoidAlgebra k₀ G) V)
-    (hN : (Ψ Y).rightAcyclic ((etaleModuleInverseImage.{u, 0} (MonoidAlgebra k₀ G) π).obj N)) :
-    (Ψ V).rightAcyclic N :=
+    (hN : (CategoryTheory.Functor.rightAcyclic (Ψ Y) ((etaleModuleInverseImage.{u, 0} (MonoidAlgebra k₀ G) π).obj N))) :
+    (CategoryTheory.Functor.rightAcyclic (Ψ V) N) :=
   have := Fintype.ofFinite G
   have := etaleModuleInverseImage_preservesFiniteLimits.{u, 0} k₀ π
   have := etaleModuleInverseImage_preservesFiniteColimits.{u, 0} k₀ π
@@ -306,7 +306,7 @@ theorem rightAcyclic_twistFunctor_of_inverseImage [Finite G] {V Y : Scheme.{u}} 
   have := etaleModuleInverseImage_preservesFiniteLimits.{u, 0} (MonoidAlgebra k₀ G) π
   have := etaleModuleInverseImage_preservesFiniteColimits.{u, 0} (MonoidAlgebra k₀ G) π
   have := reflectsIsomorphisms_etaleModuleInverseImage Λ π
-  Functor.rightAcyclic_of_rightAcyclic_obj _ _ _ _ (twistFunctorInverseImageIso ℓ M G Λ E ρ π)
+  CategoryTheory.Functor.rightAcyclic_of_rightAcyclic_obj _ _ _ _ (twistFunctorInverseImageIso ℓ M G Λ E ρ π)
     (rightAcyclic_twistFunctor_map_injective ℓ M G Λ E ρ _ _
       (etaleModuleInverseImageCoinductionIso k₀ G π)) N hN
 

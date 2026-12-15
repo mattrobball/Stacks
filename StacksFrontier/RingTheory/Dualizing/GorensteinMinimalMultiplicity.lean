@@ -52,7 +52,8 @@ field, so Gorenstein, of the same dimension and with the same lengths `ℓ(· / 
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u
 
@@ -124,13 +125,13 @@ private theorem exists_slice [IsNoetherianRing R] [Infinite (ResidueField R)]
         r ∈ maximalIdeal R ^ n := by
   classical
   let Ps := (minimalPrimes.finite_of_isNoetherianRing R).toFinset
-  obtain ⟨a, ha, haP, N, hN⟩ := exists_mem_maximalIdeal_forall_mul_mem_pow_imp_mem_pow Ps
+  obtain ⟨a, ha, haP, N, hN⟩ := Stacks.IsLocalRing.exists_mem_maximalIdeal_forall_mul_mem_pow_imp_mem_pow Ps
     fun P hP => not_maximalIdeal_le_of_mem_minimalPrimes hdim
       ((Set.Finite.mem_toFinset _).mp hP)
   have hmin : ∀ P ∈ minimalPrimes R, a ∉ P := fun P hP =>
     haP P ((Set.Finite.mem_toFinset _).mpr hP)
   have hreg := hCM.isSMulRegular_of_notMem_minimalPrimes ha hmin
-  obtain ⟨N', hN'⟩ := exists_forall_mul_mem_pow_succ_imp_mem_pow hreg hN
+  obtain ⟨N', hN'⟩ := Stacks.IsLocalRing.exists_forall_mul_mem_pow_succ_imp_mem_pow hreg hN
   exact ⟨a, ha, hmin, hreg, N', hN'⟩
 
 /-- The residue field of a local ring has length one. -/
@@ -150,7 +151,7 @@ private theorem length_quotient_slice_pow_succ_eq {a : R} (ha : a ∈ maximalIde
     Module.length (R ⧸ Ideal.span {a}) ((R ⧸ Ideal.span {a}) ⧸
       maximalIdeal (R ⧸ Ideal.span {a}) ^ (n + 1)) = m := by
   rw [length_quotient_maximalIdeal_pow_eq (Ideal.span {a})]
-  have h3 := length_quotient_span_singleton_sup_add_length_quotient_pow ha h
+  have h3 := Stacks.IsLocalRing.length_quotient_span_singleton_sup_add_length_quotient_pow ha h
   rw [hn, hn1] at h3
   exact enat_eq_of_add_eq h3
 
@@ -160,7 +161,7 @@ private theorem length_quotient_pow_two_le_slice {a : R} (ha : a ∈ maximalIdea
     Module.length R (R ⧸ maximalIdeal R ^ 2) ≤ Module.length (R ⧸ Ideal.span {a})
       ((R ⧸ Ideal.span {a}) ⧸ maximalIdeal (R ⧸ Ideal.span {a}) ^ 2) + 1 := by
   rw [length_quotient_maximalIdeal_pow_eq (Ideal.span {a})]
-  refine length_quotient_le_length_quotient_span_singleton_sup_add_one fun c hc => ?_
+  refine Stacks.IsLocalRing.length_quotient_le_length_quotient_span_singleton_sup_add_one fun c hc => ?_
   rw [pow_two]
   exact Ideal.mul_mem_mul hc ha
 
@@ -309,7 +310,7 @@ theorem IsGorensteinLocalRing.le_two_of_length_quotient_pow_succ_of_infinite
   -- the socle of `C` is one-dimensional
   obtain ⟨x, hx⟩ := hGC.exists_maximalIdeal_eq_span_singleton hdimC' hsq
   have hxm : x ∈ maximalIdeal C := hx ▸ Ideal.mem_span_singleton_self x
-  have hfin := length_quotient_le_length_quotient_span_singleton_sup_add_one (J := (⊥ : Ideal C))
+  have hfin := Stacks.IsLocalRing.length_quotient_le_length_quotient_span_singleton_sup_add_one (J := (⊥ : Ideal C))
     (s := x) fun c hc => by
       have := Ideal.mul_mem_mul hc hxm
       rwa [← pow_two, hsq] at this
@@ -326,7 +327,7 @@ theorem IsGorensteinLocalRing.le_two_of_length_quotient_pow_succ
       Module.length R (R ⧸ maximalIdeal R ^ n) + ((n * e + 1 : ℕ) : ℕ∞)) :
     e ≤ 2 := by
   obtain ⟨S, _, _, _, _, _, hflat, hmap, _⟩ :=
-    exists_flat_isNoetherianRing_infinite_residueField R
+    Stacks.IsLocalRing.exists_flat_isNoetherianRing_infinite_residueField R
   -- the closed fibre is the residue field, so `S` is Gorenstein
   have hGS : IsGorensteinLocalRing S := by
     refine (isGorensteinLocalRing_iff_of_flat R S).mpr ⟨hG, ?_⟩
@@ -353,3 +354,4 @@ theorem IsGorensteinLocalRing.le_two_of_length_quotient_pow_succ
     rw [hlen, hlen, hL]
 
 end Dualizing
+end Stacks

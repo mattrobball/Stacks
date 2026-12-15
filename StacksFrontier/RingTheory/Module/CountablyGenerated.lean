@@ -31,6 +31,7 @@ with `Q ⊆ Im (S ⊗[R] P → S ⊗[R] M)`.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 /-- A submodule `p` is *countably generated* if it is spanned by some countable subset,
@@ -46,8 +47,8 @@ generated `R`-submodule of `M`. -/
 private theorem exists_countablyGenerated_le_baseChange_aux
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     {M : Type*} [AddCommGroup M] [Module R M]
-    (Q : Submodule S (S ⊗[R] M)) (hQ : Q.IsCountablyGenerated) :
-    ∃ P : Submodule R M, P.IsCountablyGenerated ∧ Q ≤ P.baseChange S := by
+    (Q : Submodule S (S ⊗[R] M)) (hQ : (Stacks.Submodule.IsCountablyGenerated Q)) :
+    ∃ P : Submodule R M, (Stacks.Submodule.IsCountablyGenerated P) ∧ Q ≤ P.baseChange S := by
   classical
   obtain ⟨s, hs_count, hs_span⟩ := hQ
   set G : Set M :=
@@ -78,8 +79,8 @@ is induced by the inclusion `P ↪ M`. -/
 theorem exists_countablyGenerated_submodule_le_baseChange_range
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     {M : Type*} [AddCommGroup M] [Module R M]
-    (Q : Submodule S (S ⊗[R] M)) (hQ : Q.IsCountablyGenerated) :
-    ∃ P : Submodule R M, P.IsCountablyGenerated ∧
+    (Q : Submodule S (S ⊗[R] M)) (hQ : (Stacks.Submodule.IsCountablyGenerated Q)) :
+    ∃ P : Submodule R M, (Stacks.Submodule.IsCountablyGenerated P) ∧
       Q ≤ LinearMap.range (LinearMap.baseChange S P.subtype) := by
   exact exists_countablyGenerated_le_baseChange_aux Q hQ
 
@@ -148,14 +149,14 @@ countably generated `R`-submodule `P ⊆ M`.
 `Q` of `M ⊗_R S` is contained in the image `P.baseChange S` of some countably
 generated `R`-submodule `P ⊆ M`. -/
 theorem exists_countablyGenerated_of_le_baseChange
-    (Q : Submodule S (TensorProduct R S M)) (hQ : Q.IsCountablyGenerated) :
-    ∃ P : Submodule R M, P.IsCountablyGenerated ∧ Q ≤ P.baseChange S := by
+    (Q : Submodule S (TensorProduct R S M)) (hQ : (Stacks.Submodule.IsCountablyGenerated Q)) :
+    ∃ P : Submodule R M, (Stacks.Submodule.IsCountablyGenerated P) ∧ Q ≤ P.baseChange S := by
   exact exists_countablyGenerated_le_baseChange_aux Q hQ
 
 /-- A countable supremum of countably generated submodules is countably generated. -/
 theorem Submodule.isCountablyGenerated_biSup {ι R M : Type*} [Semiring R] [AddCommMonoid M]
-    [Module R M] {Q : ι → Submodule R M} (hQ : ∀ i, (Q i).IsCountablyGenerated) {J : Set ι}
-    (hJ : J.Countable) : (⨆ i ∈ J, Q i).IsCountablyGenerated := by
+    [Module R M] {Q : ι → Submodule R M} (hQ : ∀ i, (Stacks.Submodule.IsCountablyGenerated (Q i))) {J : Set ι}
+    (hJ : J.Countable) : (Stacks.Submodule.IsCountablyGenerated (⨆ i ∈ J, Q i)) := by
   choose s hs hspan using hQ
   exact ⟨⋃ i ∈ J, s i, hJ.biUnion fun i _ => hs i, by simp only [Submodule.span_iUnion₂, hspan]⟩
 
@@ -168,10 +169,10 @@ the partial direct sum `⨁_{i ∈ I'} Q_i` over some subset `I' ⊆ I`. -/
 theorem exists_countablyGenerated_baseChange_eq_iSup_of_internal_directSum
     (Q : I → Submodule S (TensorProduct R S M))
     (hQ : DirectSum.IsInternal Q)
-    (hQcg : ∀ i, (Q i).IsCountablyGenerated)
-    (N : Submodule R M) (hN : N.IsCountablyGenerated) :
+    (hQcg : ∀ i, (Stacks.Submodule.IsCountablyGenerated (Q i)))
+    (N : Submodule R M) (hN : (Stacks.Submodule.IsCountablyGenerated N)) :
     ∃ (N' : Submodule R M) (I' : Set I),
-      N'.IsCountablyGenerated ∧ N ≤ N' ∧
+      (Stacks.Submodule.IsCountablyGenerated N') ∧ N ≤ N' ∧
       N'.baseChange S = ⨆ i : I', Q i := by
   classical
   let := hQ.chooseDecomposition Q
@@ -210,3 +211,5 @@ theorem exists_countablyGenerated_baseChange_eq_iSup_of_internal_directSum
     rw [← hg_succ] at h
     exact (le_iSup₂ (f := fun j (_ : j ∈ bsupp (g n)) => Q j) i hin).trans
       (h.trans (Submodule.baseChange_mono _ (Submodule.span_mono (hgn_sub (n + 1)))))
+end
+end Stacks

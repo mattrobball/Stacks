@@ -42,58 +42,60 @@ distinct irreducible components in the fibre.
 * [Stacks Project, Tag 0554](https://stacks.math.columbia.edu/tag/0554)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The reduced closed subscheme of `X` cut out by the closure of the image of a subset of
 the fibre of `f` over `η`. -/
-noncomputable def componentClosureSubscheme {X Y : Scheme.{u}} (f : X ⟶ Y) (η : Y)
+noncomputable def componentClosureSubscheme {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (η : Y)
     (C : Set (f.fiber η)) : X.IdealSheafData :=
-  Scheme.IdealSheafData.vanishingIdeal ⟨closure (f.fiberι η '' C), isClosed_closure⟩
+  AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨closure (f.fiberι η '' C), isClosed_closure⟩
 
 /-- The support of `componentClosureSubscheme f η C` is the closure of the image of `C`. -/
-theorem componentClosureSubscheme_support {X Y : Scheme.{u}} (f : X ⟶ Y) (η : Y)
+theorem componentClosureSubscheme_support {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (η : Y)
     (C : Set (f.fiber η)) :
     (componentClosureSubscheme f η C).support = closure (f.fiberι η '' C) := by
-  simp [componentClosureSubscheme, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+  simp [componentClosureSubscheme, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
 
 /-- The inclusion of the reduction of a scheme is a homeomorphism. -/
-private theorem isHomeomorph_nilradical_subschemeι (Y : Scheme.{u}) :
+private theorem isHomeomorph_nilradical_subschemeι (Y : AlgebraicGeometry.Scheme.{u}) :
     IsHomeomorph Y.nilradical.subschemeι :=
   (universalHomeomorphism_nilradical_subschemeι Y).universally_isHomeomorph _ _ _
     IsPullback.of_id_snd
 
 /-- The canonical factorization of `I.subschemeι ≫ f` through the reduction of `Y`, available
 because `I.subscheme` is reduced. -/
-private noncomputable def componentClosureMap {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (I : X.IdealSheafData) [IsReduced I.subscheme] : I.subscheme ⟶ Y.nilradical.subscheme :=
+private noncomputable def componentClosureMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme] : I.subscheme ⟶ Y.nilradical.subscheme :=
   Classical.choose (Scheme.existsUnique_lift_nilradical_subschemeι (I.subschemeι ≫ f))
 
-private theorem componentClosureMap_fac {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (I : X.IdealSheafData) [IsReduced I.subscheme] :
+private theorem componentClosureMap_fac {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme] :
     componentClosureMap f I ≫ Y.nilradical.subschemeι = I.subschemeι ≫ f :=
   (Classical.choose_spec
     (Scheme.existsUnique_lift_nilradical_subschemeι (I.subschemeι ≫ f))).1
 
-private theorem componentClosureMap_locallyOfFiniteType {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (I : X.IdealSheafData) [IsReduced I.subscheme] :
-    LocallyOfFiniteType (componentClosureMap f I) := by
-  have hcomp : LocallyOfFiniteType (componentClosureMap f I ≫ Y.nilradical.subschemeι) := by
+private theorem componentClosureMap_locallyOfFiniteType {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme] :
+    AlgebraicGeometry.LocallyOfFiniteType (componentClosureMap f I) := by
+  have hcomp : AlgebraicGeometry.LocallyOfFiniteType (componentClosureMap f I ≫ Y.nilradical.subschemeι) := by
     rw [componentClosureMap_fac]
     infer_instance
-  exact locallyOfFiniteType_of_comp (componentClosureMap f I) Y.nilradical.subschemeι
+  exact AlgebraicGeometry.locallyOfFiniteType_of_comp (componentClosureMap f I) Y.nilradical.subschemeι
 
-private theorem componentClosureMap_quasiCompact {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] (I : X.IdealSheafData) [IsReduced I.subscheme] :
-    QuasiCompact (componentClosureMap f I) := by
+private theorem componentClosureMap_quasiCompact {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme] :
+    AlgebraicGeometry.QuasiCompact (componentClosureMap f I) := by
   let r := Y.nilradical.subschemeι
   have hr : IsHomeomorph r := isHomeomorph_nilradical_subschemeι Y
-  have htotal : QuasiCompact (componentClosureMap f I ≫ r) := by
+  have htotal : AlgebraicGeometry.QuasiCompact (componentClosureMap f I ≫ r) := by
     rw [componentClosureMap_fac]
     infer_instance
   constructor
@@ -108,17 +110,17 @@ private theorem componentClosureMap_quasiCompact {X Y : Scheme.{u}} (f : X ⟶ Y
   exact htotal.isCompact_preimage (r '' U) (hr.isOpenMap _ hU) (hcompact.image hr.continuous)
 
 /-- Generic flatness for the canonical map to the reduction of the base. -/
-private theorem componentClosure_denseFlat {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f] (I : X.IdealSheafData)
-    [IsReduced I.subscheme] :
+private theorem componentClosure_denseFlat {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsReduced I.subscheme] :
     ∃ U : Y.nilradical.subscheme.Opens, Dense (U : Set Y.nilradical.subscheme) ∧
-      Flat ((componentClosureMap f I).resLE U ((componentClosureMap f I) ⁻¹ᵁ U) le_rfl) ∧
+      AlgebraicGeometry.Flat ((componentClosureMap f I).resLE U ((componentClosureMap f I) ⁻¹ᵁ U) le_rfl) ∧
       FinitePresentation
         ((componentClosureMap f I).resLE U ((componentClosureMap f I) ⁻¹ᵁ U) le_rfl) := by
-  have : LocallyOfFiniteType (componentClosureMap f I) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (componentClosureMap f I) :=
     componentClosureMap_locallyOfFiniteType f I
-  have : QuasiCompact (componentClosureMap f I) := componentClosureMap_quasiCompact f I
-  have : IsReduced Y.nilradical.subscheme := isReduced_nilradical_subscheme Y
+  have : AlgebraicGeometry.QuasiCompact (componentClosureMap f I) := componentClosureMap_quasiCompact f I
+  have : AlgebraicGeometry.IsReduced Y.nilradical.subscheme := isReduced_nilradical_subscheme Y
   let F : I.subscheme.Modules := SheafOfModules.unit _
   have : F.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit I.subscheme
@@ -128,19 +130,19 @@ private theorem componentClosure_denseFlat {X Y : Scheme.{u}} (f : X ⟶ Y)
   exact ⟨U, hU, hflat, hfin⟩
 
 /-- The fibres of a finite type morphism are Noetherian. -/
-theorem fiber_isNoetherian {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    [QuasiCompact f] (y : Y) : IsNoetherian (f.fiber y) := by
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField y) := by
-    change LocallyOfFiniteType (pullback.snd f (Y.fromSpecResidueField y))
+theorem fiber_isNoetherian {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.QuasiCompact f] (y : Y) : AlgebraicGeometry.IsNoetherian (f.fiber y) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField y) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f (Y.fromSpecResidueField y))
     infer_instance
-  have : IsLocallyNoetherian (f.fiber y) :=
-    LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
   exact ⟨⟩
 
 /-- If a closed subscheme of `X` meets the fibre over the generic point, then it meets the
 fibre over every point of some open neighbourhood of the generic point. -/
-theorem componentClosure_exists_open_image {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f] (I : X.IdealSheafData) [IsReduced I.subscheme]
+theorem componentClosure_exists_open_image {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme]
     (η : Y) (hη : IsGenericPoint η Set.univ)
     (hηI : ∃ x : I.subscheme, (I.subschemeι ≫ f) x = η) :
     ∃ V : Set Y, IsOpen V ∧ η ∈ V ∧
@@ -151,11 +153,11 @@ theorem componentClosure_exists_open_image {X Y : Scheme.{u}} (f : X ⟶ Y)
   let eRed : Y.nilradical.subscheme ≃ₜ Y :=
     hr.isEmbedding.toHomeomorphOfSurjective hr.surjective
   have : Nonempty Y.nilradical.subscheme := ⟨eRed.symm η⟩
-  have : IsReduced Y.nilradical.subscheme := isReduced_nilradical_subscheme Y
+  have : AlgebraicGeometry.IsReduced Y.nilradical.subscheme := isReduced_nilradical_subscheme Y
   let g := componentClosureMap f I
   obtain ⟨U, hU, hflat, hfin⟩ := componentClosure_denseFlat f I
-  have : Flat (g.resLE U (g ⁻¹ᵁ U) le_rfl) := hflat
-  have : LocallyOfFinitePresentation (g.resLE U (g ⁻¹ᵁ U) le_rfl) :=
+  have : AlgebraicGeometry.Flat (g.resLE U (g ⁻¹ᵁ U) le_rfl) := hflat
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (g.resLE U (g ⁻¹ᵁ U) le_rfl) :=
     hfin.locallyOfFinitePresentation
   let η' : Y.nilradical.subscheme := eRed.symm η
   have hη' : IsGenericPoint η' (Set.univ : Set Y.nilradical.subscheme) := by
@@ -168,13 +170,13 @@ theorem componentClosure_exists_open_image {X Y : Scheme.{u}} (f : X ⟶ Y)
     obtain ⟨x, hx⟩ := hηI
     have hred : eRed (g x) = η := by
       change r (g x) = η
-      rw [← Scheme.Hom.comp_apply, componentClosureMap_fac]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, componentClosureMap_fac]
       exact hx
     exact ⟨x, eRed.injective (by simpa [η'] using hred)⟩
   let q := g.resLE U (g ⁻¹ᵁ U) le_rfl ≫ U.ι
   have hqOpen : IsOpenMap q :=
     (U.ι).isOpenMap.comp (g.resLE U (g ⁻¹ᵁ U) le_rfl).isOpenMap
-  have q_apply (x : g ⁻¹ᵁ U) : q x = g x.val := Scheme.Hom.coe_resLE_apply g le_rfl x
+  have q_apply (x : g ⁻¹ᵁ U) : q x = g x.val := AlgebraicGeometry.Scheme.Hom.coe_resLE_apply g le_rfl x
   have hqRange : IsOpen (Set.range q) := by
     simpa [Set.image_univ] using hqOpen Set.univ isOpen_univ
   have hη'q : η' ∈ Set.range q := by
@@ -190,32 +192,32 @@ theorem componentClosure_exists_open_image {X Y : Scheme.{u}} (f : X ⟶ Y)
   have hcomp : (componentClosureMap f I ≫ r) x.val = y := by
     have hzy' : eRed (q x) = y := by rwa [hx]
     rw [q_apply x] at hzy'
-    rw [Scheme.Hom.comp_apply]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hzy'
   rwa [componentClosureMap_fac] at hcomp
 
 /-- Compatibility of `fiberMapComp` with the inclusions of the fibres. -/
-private theorem fiberι_fiberMapComp_apply {X Y Z : Scheme.{u}} (g : Z ⟶ X) (f : X ⟶ Y) (y : Y)
-    (z : (g ≫ f).fiber y) : f.fiberι y (g.fiberMapComp f y z) = g ((g ≫ f).fiberι y z) := by
-  simpa [Scheme.Hom.comp_apply] using
+private theorem fiberι_fiberMapComp_apply {X Y Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) (f : X ⟶ Y) (y : Y)
+    (z : (g ≫ f).fiber y) : f.fiberι y ((AlgebraicGeometry.Scheme.Hom.fiberMapComp g f y z)) = g ((g ≫ f).fiberι y z) := by
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using
     congrArg (fun k => k z) (Scheme.Hom.fiberMapComp_fiberι g f y)
 
 /-- A closed subset of the generic fibre is recovered as the part of that fibre lying in the
 support of the closed subscheme it cuts out. -/
-theorem componentClosureSubscheme_preimage_support {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem componentClosureSubscheme_preimage_support {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (η : Y) (C : Set (f.fiber η)) (hC : IsClosed C) :
     (f.fiberι η) ⁻¹' (componentClosureSubscheme f η C).support = C := by
   rw [componentClosureSubscheme_support,
     ← (f.fiberι η).isEmbedding.closure_eq_preimage_closure_image, hC.closure_eq]
 
-private theorem componentClosure_support_iff {X Y : Scheme.{u}} (f : X ⟶ Y) (η : Y)
+private theorem componentClosure_support_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (η : Y)
     (C : Set (f.fiber η)) (hC : IsClosed C) (x : f.fiber η) :
     f.fiberι η x ∈ (componentClosureSubscheme f η C).support ↔ x ∈ C :=
   Set.ext_iff.mp (componentClosureSubscheme_preimage_support f η C hC) x
 
 /-- The generic fibre of the subscheme cut out by a closed subset of the generic fibre is
 that closed subset. -/
-private theorem range_fiberMapComp_componentClosureSubscheme {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem range_fiberMapComp_componentClosureSubscheme {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (η : Y) (C : Set (f.fiber η)) (hC : IsClosed C) :
     Set.range (Scheme.Hom.fiberMapComp (componentClosureSubscheme f η C).subschemeι f η) =
       C := by
@@ -243,7 +245,7 @@ private theorem range_fiberMapComp_componentClosureSubscheme {X Y : Scheme.{u}} 
       exact hx'
     obtain ⟨z, hz⟩ := hmem
     have hzbase : (I.subschemeι ≫ f) z = η := by
-      rw [Scheme.Hom.comp_apply, hz]
+      rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hz]
       exact Scheme.Hom.apply_fiberι f η x
     refine ⟨((I.subschemeι ≫ f).fiberHomeo η).symm ⟨z, hzbase⟩, ?_⟩
     refine (f.fiberι η).isEmbedding.injective ?_
@@ -254,8 +256,8 @@ private theorem range_fiberMapComp_componentClosureSubscheme {X Y : Scheme.{u}} 
 generic point, the number of irreducible components of the fibres is at least the number for
 the generic fibre over a nonempty open subset of the base. -/
 @[stacks 0554, ega "IV 9.7.1" "irreducible components"]
-theorem exists_open_ncard_irreducibleComponents_fiber_ge {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f] (η : Y) (hη : IsGenericPoint η Set.univ)
+theorem exists_open_ncard_irreducibleComponents_fiber_ge {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (η : Y) (hη : IsGenericPoint η Set.univ)
     (n : ℕ) (hcomp : (irreducibleComponents (f.fiber η)).ncard = n) :
     ∃ V : Set Y, IsOpen V ∧ V.Nonempty ∧
       ∀ y ∈ V, n ≤ (irreducibleComponents (f.fiber y)).ncard := by
@@ -263,7 +265,7 @@ theorem exists_open_ncard_irreducibleComponents_fiber_ge {X Y : Scheme.{u}} (f :
   by_cases hn : n = 0
   · exact ⟨Set.univ, isOpen_univ, ⟨η, Set.mem_univ _⟩, fun y _ => hn ▸ Nat.zero_le _⟩
   have : IrreducibleSpace Y := (irreducibleSpace_def Y).2 hη.isIrreducible
-  have : IsNoetherian (f.fiber η) := fiber_isNoetherian f η
+  have : AlgebraicGeometry.IsNoetherian (f.fiber η) := fiber_isNoetherian f η
   let : Fintype (irreducibleComponents (f.fiber η)) :=
     (NoetherianSpace.finite_irreducibleComponents (α := f.fiber η)).fintype
   have hcard : Fintype.card (irreducibleComponents (f.fiber η)) = n := by simpa using hcomp
@@ -280,7 +282,7 @@ theorem exists_open_ncard_irreducibleComponents_fiber_ge {X Y : Scheme.{u}} (f :
     obtain ⟨D, hD, hxD⟩ := Set.mem_sUnion.mp hx
     exact ⟨e.symm ⟨D, hD⟩, by simpa [C] using hxD⟩
   let I : Fin n → X.IdealSheafData := fun i => componentClosureSubscheme f η (C i)
-  have hIred (i : Fin n) : IsReduced (I i).subscheme :=
+  have hIred (i : Fin n) : AlgebraicGeometry.IsReduced (I i).subscheme :=
     Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal
       (⟨closure (f.fiberι η '' C i), isClosed_closure⟩ : Closeds X)
   have hOpenImage : ∀ i : Fin n, ∃ V : Set Y, IsOpen V ∧ η ∈ V ∧
@@ -294,7 +296,7 @@ theorem exists_open_ncard_irreducibleComponents_fiber_ge {X Y : Scheme.{u}} (f :
       exact (componentClosure_support_iff f η (C i) (hCclosed i) c).2 hc
     obtain ⟨x, hx⟩ := hrange
     refine ⟨x, ?_⟩
-    rw [Scheme.Hom.comp_apply, hx]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hx]
     exact Scheme.Hom.apply_fiberι f η c
   have hOpenBad : ∀ i : Fin n, ∃ V : Set Y, IsOpen V ∧ η ∈ V ∧ ∀ y ∈ V,
       IsNowhereDense (((I i).subschemeι ≫ f).fiberι y ⁻¹'
@@ -302,8 +304,8 @@ theorem exists_open_ncard_irreducibleComponents_fiber_ge {X Y : Scheme.{u}} (f :
     intro i
     let := hIred i
     let g := (I i).subschemeι ≫ f
-    have : LocallyOfFiniteType g := inferInstance
-    have : QuasiCompact g := inferInstance
+    have : AlgebraicGeometry.LocallyOfFiniteType g := inferInstance
+    have : AlgebraicGeometry.QuasiCompact g := inferInstance
     let D : Set X := ⋃ j ∈ Finset.univ.erase i, (I j).support
     let Z : Set (I i).subscheme := (I i).subschemeι ⁻¹' D
     have hZclosed : IsClosed Z :=
@@ -335,7 +337,7 @@ theorem exists_open_ncard_irreducibleComponents_fiber_ge {X Y : Scheme.{u}} (f :
       exact (Finset.mem_erase.mp hj).1
         (e.injective (Subtype.ext (Set.Subset.antisymm ((hCmem i).2 (hCmem j).1 hsub) hsub)))
     have hbadSource : IsNowhereDense (eI ⁻¹' Bη) :=
-      (eI.isNowhereDense_preimage_iff Bη).mpr
+      ((Homeomorph.isNowhereDense_preimage_iff eI Bη)).mpr
         (isNowhereDense_of_isClosed_ne_univ_subtype (C i) (hCmem i).1 Bη
           (((Finset.univ.erase i).finite_toSet.isClosed_biUnion
             fun j _ => hCclosed j).preimage continuous_subtypeVal) hBηproper)
@@ -397,7 +399,7 @@ theorem exists_open_ncard_irreducibleComponents_fiber_ge {X Y : Scheme.{u}} (f :
     · change (I i).subschemeι (g.fiberι y z') ∈ ⋃ j ∈ Finset.univ.erase i, (I j).support
       rw [← hfac]
       exact Set.mem_iUnion₂.mpr ⟨j, Finset.mem_erase.mpr ⟨hji, Finset.mem_univ _⟩, hxj⟩
-  have : IsNoetherian (f.fiber y) := fiber_isNoetherian f y
+  have : AlgebraicGeometry.IsNoetherian (f.fiber y) := fiber_isNoetherian f y
   exact le_ncard_irreducibleComponents_of_isClosed_cover n S hSclosed hScover hSexclusive
 
 /-- Stacks Tag 0554 discharges the hypothesis
@@ -409,3 +411,4 @@ theorem irreducibleComponentsLowerBoundAfterShrinking :
 end AlgebraicGeometry
 
 end
+end Stacks

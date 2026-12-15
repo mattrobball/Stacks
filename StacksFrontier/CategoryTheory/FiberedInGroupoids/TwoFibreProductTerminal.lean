@@ -31,7 +31,8 @@ a limit over the opposite of this comma category, hence the value at the termina
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.TwoFibreProductOver.TerminalArrow
 
@@ -116,7 +117,7 @@ lemma lift_cond (c : CostructuredArrow F (y.obj (Over.mk (𝟙 A)))) :
   ext
   simp [baseArrow]
 
-variable (hp𝒴 : p𝒴.IsFiberedInGroupoids)
+variable (hp𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
 include hp𝒴
 
 /-- Two morphisms over one base morphism with a common composite to a third object agree: every
@@ -162,12 +163,12 @@ def liftIso (c : CostructuredArrow F (y.obj (Over.mk (𝟙 A)))) :
   inv := liftInv hF hy hp𝒴 c
   hom_inv_id := eq_of_comp_eq hp𝒴 _ _ (y.map (toTop (objOver hF hy c)))
     (by rw [Functor.map_comp, (liftHom_spec hF hy hp𝒴 c).1, (liftInv_spec hF hy hp𝒴 c).1,
-      eqToHom_trans, eqToHom_refl, Functor.map_id])
+      eqToHom_trans, eqToHom_refl, CategoryTheory.Functor.map_id])
     (by rw [Category.assoc, (liftInv_spec hF hy hp𝒴 c).2, (liftHom_spec hF hy hp𝒴 c).2,
       Category.id_comp])
   inv_hom_id := eq_of_comp_eq hp𝒴 _ _ c.hom
     (by rw [Functor.map_comp, (liftHom_spec hF hy hp𝒴 c).1, (liftInv_spec hF hy hp𝒴 c).1,
-      eqToHom_trans, eqToHom_refl, Functor.map_id])
+      eqToHom_trans, eqToHom_refl, CategoryTheory.Functor.map_id])
     (by rw [Category.assoc, (liftHom_spec hF hy hp𝒴 c).2, (liftInv_spec hF hy hp𝒴 c).2,
       Category.id_comp])
 
@@ -340,10 +341,11 @@ represented by `W ∈ 𝒞/A`, the arrow `F x₀ ⟶ y(A/A)` of the object `x₀
 is terminal in `CostructuredArrow F (y(A/A))`; `x₀` lies over `W`
 (`p𝒳_obj_representingObject_y`). -/
 def isTerminalRepresentingArrow (hF : F ⋙ p𝒴 = p𝒳) (hy : y ⋙ p𝒴 = Over.map g)
-    (hp𝒴 : p𝒴.IsFiberedInGroupoids) :
+    (hp𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) :
     IsTerminal (toCostructuredArrow g p𝒳 p𝒴 F y (representingObject g p𝒳 p𝒴 F y e)) :=
   isTerminalToCostructuredArrow hF hy hp𝒴 (isTerminalRepresentingObject g p𝒳 p𝒴 F y e)
 
 end Representable
 
 end CategoryTheory.TwoFibreProductOver.TerminalArrow
+end Stacks

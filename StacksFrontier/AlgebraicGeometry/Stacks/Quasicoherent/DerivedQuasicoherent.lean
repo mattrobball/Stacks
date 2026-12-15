@@ -94,16 +94,18 @@ of modules unchanged and the conditions can be read directly off an fppf module.
 * [Stacks Project, Tag 07B6](https://stacks.math.columbia.edu/tag/07B6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- The category `Mod(𝒪_𝒳)` of modules on the fppf site associated with an algebraic stack. -/
 abbrev fppfModules :=
@@ -216,3 +218,4 @@ theorem derivedQuasicoherentW_eq_trW
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

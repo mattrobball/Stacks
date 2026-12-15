@@ -41,8 +41,8 @@ the sharpened reduction of the bundle.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -119,11 +119,11 @@ theorem exists_finset_add_nsmul_of_finite_quotient {A : Type*} [AddCommGroup A] 
 locally of finite type over an algebraically closed field `k`, for `ℓ ≠ 0`: modulo the constants
 they are finitely generated (Tag 04L6), and the constants are `ℓ`-th powers. -/
 theorem finite_units_quotient_powMonoidHom_range (k : Type u) [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsIntegral X] [LocallyOfFiniteType f]
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsIntegral X] [LocallyOfFiniteType f]
     {ℓ : ℕ} (hℓ : ℓ ≠ 0) :
     Finite (Γ(X, ⊤)ˣ ⧸ (powMonoidHom ℓ : Γ(X, ⊤)ˣ →* Γ(X, ⊤)ˣ).range) := by
   let φ := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
-  have hfg := fg_units_quotient_of_connectedSpace_of_isReduced k f
+  have hfg := AlgebraicGeometry.fg_units_quotient_of_connectedSpace_of_isReduced k f
     (by rw [irreducibleComponents_eq_singleton]; exact Set.finite_singleton _)
   have hC : (Units.map φ.toMonoidHom).range ≤ (powMonoidHom ℓ : Γ(X, ⊤)ˣ →* Γ(X, ⊤)ˣ).range := by
     rintro _ ⟨c, rfl⟩
@@ -171,7 +171,7 @@ private theorem finite_sheafH_succ_rootsOfUnitySheaf_of_finite {X : Scheme.{u}} 
 section Curve
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g]
+  [AlgebraicGeometry.IsCurve k g] [Smooth g]
   [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
 
 include g

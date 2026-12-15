@@ -66,18 +66,20 @@ variable, the cone over the stages is the explicit
 * [Stacks Project, Tag 05N0](https://stacks.math.columbia.edu/tag/05N0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison pullbackComparison_trans_hom
+open _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison pullbackComparison_trans_hom
   pullbackComparison_trans_inv)
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 section PullbackLift
@@ -97,7 +99,7 @@ theorem mk_comp_eq_of {A₀ X A : CoherentObject D} (b : A₀.T ⟶ X.T)
   coherentHom_eq_of_heq hb (by
     rw [CoherentHom.comp_fibre]
     dsimp only
-    exact heq_of_eq_eqToHom_comp
+    exact CategoryTheory.heq_of_eq_eqToHom_comp
       (congrArg (fun t => (modulePullback B S hS (D.relativeMap t)).obj A.F) hb) m.fibre h)
 
 /-- The form of `mk_comp_eq_of` with both factors given by their base maps and module
@@ -114,7 +116,7 @@ theorem mk_comp_mk_eq_of {A₀ X A : CoherentObject D} (b : A₀.T ⟶ X.T)
   coherentHom_eq_of_heq hb (by
     rw [CoherentHom.comp_fibre]
     dsimp only
-    exact heq_of_eq_eqToHom_comp
+    exact CategoryTheory.heq_of_eq_eqToHom_comp
       (congrArg (fun t => (modulePullback B S hS (D.relativeMap t)).obj A.F) hb) m.fibre h)
 
 /-- The composite comparison of `mk_comp_eq_of`, written through the comparison of Stacks 03LU at
@@ -124,7 +126,7 @@ theorem compComparison_app_eq {A₀ X A : CoherentObject D} (b : A₀.T ⟶ X.T)
     (hr : D.relativeMap b ≫ D.relativeMap n = D.relativeMap m) :
     (D.compComparison b n).hom.app A.F =
       eqToHom (congrArg (fun t => (modulePullback B S hS (D.relativeMap t)).obj A.F) hb) ≫
-        (pullbackComparison B S hS (D.relativeMap b) (D.relativeMap n) (D.relativeMap m) hr
+        (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap b) (D.relativeMap n) (D.relativeMap m) hr
           A.F).hom := by
   subst hb
   rw [← Iso.app_hom, D.compComparison_app]
@@ -144,13 +146,13 @@ theorem exists_lift_comp_eq {A₀ A A' X : CoherentObject D} (δ : CoherentHom A
     (hb' : b ≫ dX.base = δ.base) (hc' : b ≫ h' = ζ.base)
     (g : (modulePullback B S hS (D.relativeMap h')).obj A'.F ⟶ X.F) (hgi : IsIso g)
     (hg : (modulePullback B S hS (D.relativeMap b)).map g =
-      (pullbackComparison B S hS (D.relativeMap b) (D.relativeMap h') (D.relativeMap ζ.base)
+      (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap b) (D.relativeMap h') (D.relativeMap ζ.base)
         hc A'.F).inv ≫ ζ.fibre ≫ inv δ.fibre ≫
-      (pullbackComparison B S hS (D.relativeMap b) (D.relativeMap dX.base) (D.relativeMap δ.base)
+      (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap b) (D.relativeMap dX.base) (D.relativeMap δ.base)
         hb A.F).hom ≫ (modulePullback B S hS (D.relativeMap b)).map dX.fibre) :
     ∃ δ' : CoherentHom A₀ X, δ'.base = b ∧ δ'.comp dX = δ ∧ δ'.comp ⟨h', g, hgi⟩ = ζ := by
   let fδ := (modulePullback B S hS (D.relativeMap b)).map (inv dX.fibre) ≫
-    (pullbackComparison B S hS (D.relativeMap b) (D.relativeMap dX.base) (D.relativeMap δ.base)
+    (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap b) (D.relativeMap dX.base) (D.relativeMap δ.base)
       hb A.F).inv ≫ δ.fibre
   refine ⟨⟨b, fδ, inferInstance⟩, rfl, ?_, ?_⟩
   · refine D.mk_comp_eq_of b fδ _ dX δ hb' ?_
@@ -183,30 +185,30 @@ theorem map_stageIso_eq {Q Pj Pk Z Z' : AlgebraicSpaces B S hS} (b : Q ⟶ Pj) (
       (modulePullback B S hS ex).obj ((modulePullback B S hS u).obj F))
     (hψ : moduleHomRestrict ((modulePullback B S hS u').obj F') ((modulePullback B S hS u).obj F)
       b ex pk hce ψ.hom =
-      ((pullbackComparison B S hS pk u' ζb hζ' F').symm ≪≫ asIso ζf ≪≫ (asIso δf).symm ≪≫
-        pullbackComparison B S hS pk u δb hδ' F).hom) :
-    (modulePullback B S hS b).map (pullbackComparison B S hS ex u' wx' hw' F' ≪≫ ψ ≪≫
-        (pullbackComparison B S hS ex u dxb hw F).symm).hom =
-      (pullbackComparison B S hS b wx' ζb hζj F').inv ≫ ζf ≫ inv δf ≫
-        (pullbackComparison B S hS b dxb δb hδj F).hom := by
+      ((QuasiCoherentDescent.pullbackComparison B S hS pk u' ζb hζ' F').symm ≪≫ asIso ζf ≪≫ (asIso δf).symm ≪≫
+        QuasiCoherentDescent.pullbackComparison B S hS pk u δb hδ' F).hom) :
+    (modulePullback B S hS b).map (QuasiCoherentDescent.pullbackComparison B S hS ex u' wx' hw' F' ≪≫ ψ ≪≫
+        (QuasiCoherentDescent.pullbackComparison B S hS ex u dxb hw F).symm).hom =
+      (QuasiCoherentDescent.pullbackComparison B S hS b wx' ζb hζj F').inv ≫ ζf ≫ inv δf ≫
+        (QuasiCoherentDescent.pullbackComparison B S hS b dxb δb hδj F).hom := by
   have hmap : (modulePullback B S hS b).map ψ.hom =
-      (pullbackComparison B S hS b ex pk hce _).inv ≫
-        ((pullbackComparison B S hS pk u' ζb hζ' F').symm ≪≫ asIso ζf ≪≫ (asIso δf).symm ≪≫
-          pullbackComparison B S hS pk u δb hδ' F).hom ≫
-        (pullbackComparison B S hS b ex pk hce _).hom := by
+      (QuasiCoherentDescent.pullbackComparison B S hS b ex pk hce _).inv ≫
+        ((QuasiCoherentDescent.pullbackComparison B S hS pk u' ζb hζ' F').symm ≪≫ asIso ζf ≪≫ (asIso δf).symm ≪≫
+          QuasiCoherentDescent.pullbackComparison B S hS pk u δb hδ' F).hom ≫
+        (QuasiCoherentDescent.pullbackComparison B S hS b ex pk hce _).hom := by
     rw [← hψ]
     simp [moduleHomRestrict]
   have t₁ := pullbackComparison_trans_hom B S hS b ex u' wx' hw' pk hce ζb hζj hζ' F'
   have t₂ := pullbackComparison_trans_inv B S hS b ex u dxb hw pk hce δb hδj hδ' F
-  have hA' : (modulePullback B S hS b).map (pullbackComparison B S hS ex u' wx' hw' F').hom =
-      (pullbackComparison B S hS b wx' ζb hζj F').inv ≫
-        (pullbackComparison B S hS pk u' ζb hζ' F').hom ≫
-        (pullbackComparison B S hS b ex pk hce _).hom := by
+  have hA' : (modulePullback B S hS b).map (QuasiCoherentDescent.pullbackComparison B S hS ex u' wx' hw' F').hom =
+      (QuasiCoherentDescent.pullbackComparison B S hS b wx' ζb hζj F').inv ≫
+        (QuasiCoherentDescent.pullbackComparison B S hS pk u' ζb hζ' F').hom ≫
+        (QuasiCoherentDescent.pullbackComparison B S hS b ex pk hce _).hom := by
     rw [← t₁, Iso.inv_hom_id_assoc]
-  have hA : (modulePullback B S hS b).map (pullbackComparison B S hS ex u dxb hw F).inv =
-      (pullbackComparison B S hS b ex pk hce _).inv ≫
-        (pullbackComparison B S hS pk u δb hδ' F).inv ≫
-        (pullbackComparison B S hS b dxb δb hδj F).hom := by
+  have hA : (modulePullback B S hS b).map (QuasiCoherentDescent.pullbackComparison B S hS ex u dxb hw F).inv =
+      (QuasiCoherentDescent.pullbackComparison B S hS b ex pk hce _).inv ≫
+        (QuasiCoherentDescent.pullbackComparison B S hS pk u δb hδ' F).inv ≫
+        (QuasiCoherentDescent.pullbackComparison B S hS b dxb δb hδj F).hom := by
     rw [← Category.assoc, ← t₂, Category.assoc, Iso.inv_hom_id, Category.comp_id]
   simp only [Iso.trans_hom, Iso.symm_hom, CategoryTheory.Functor.map_comp]
   rw [hA', hmap, hA]
@@ -231,10 +233,10 @@ theorem exists_stage_lift {A₀ A A' X : CoherentObject D} (δ : CoherentHom A�
       ((modulePullback B S hS (D.relativeMap u)).obj A.F) (D.relativeMap πj) (D.relativeMap ex)
       (D.relativeMap πk)
       ((baseChangeMap_comp D.f πj ex).symm.trans (congrArg (baseChangeMap D.f) hπ)) ψ.hom =
-      ((pullbackComparison B S hS (D.relativeMap πk) (D.relativeMap u') (D.relativeMap ζ.base)
+      ((QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap πk) (D.relativeMap u') (D.relativeMap ζ.base)
           ((baseChangeMap_comp D.f πk u').symm.trans (congrArg (baseChangeMap D.f) hζ.symm))
           A'.F).symm ≪≫ asIso ζ.fibre ≪≫ (asIso δ.fibre).symm ≪≫
-        pullbackComparison B S hS (D.relativeMap πk) (D.relativeMap u) (D.relativeMap δ.base)
+        QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap πk) (D.relativeMap u) (D.relativeMap δ.base)
           ((baseChangeMap_comp D.f πk u).symm.trans (congrArg (baseChangeMap D.f) hδ.symm))
           A.F).hom) :
     ∃ (δk : CoherentHom A₀ X) (n : CoherentHom X A'), δk.base = πj ∧ n.base = ex ≫ u' ∧
@@ -258,22 +260,22 @@ theorem exists_stage_lift {A₀ A A' X : CoherentObject D} (δ : CoherentHom A�
     rw [hdX, ← Category.assoc, hπ, hδ]
   have hjw' : πj ≫ (ex ≫ u') = ζ.base := by
     rw [← Category.assoc, hπ, hζ]
-  let gI := pullbackComparison B S hS (D.relativeMap ex) (D.relativeMap u')
+  let gI := QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap ex) (D.relativeMap u')
       (D.relativeMap (ex ≫ u')) hw' A'.F ≪≫ ψ ≪≫
-    (pullbackComparison B S hS (D.relativeMap ex) (D.relativeMap u)
+    (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap ex) (D.relativeMap u)
       (D.relativeMap dX.base) hw A.F).symm
   have hg₀ : (modulePullback B S hS (D.relativeMap πj)).map gI.hom =
-      (pullbackComparison B S hS (D.relativeMap πj) (D.relativeMap (ex ≫ u'))
+      (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap πj) (D.relativeMap (ex ≫ u'))
         (D.relativeMap ζ.base) hζj A'.F).inv ≫ ζ.fibre ≫ inv δ.fibre ≫
-      (pullbackComparison B S hS (D.relativeMap πj) (D.relativeMap dX.base)
+      (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap πj) (D.relativeMap dX.base)
         (D.relativeMap δ.base) hδj A.F).hom :=
     map_stageIso_eq (D.relativeMap πj) (D.relativeMap ex) (D.relativeMap πk) (D.relativeMap u)
       (D.relativeMap u') (D.relativeMap dX.base) (D.relativeMap (ex ≫ u')) (D.relativeMap δ.base)
       (D.relativeMap ζ.base) hce hw hw' hδ' hζ' hδj hζj δ.fibre ζ.fibre ψ hψ
   have hg : (modulePullback B S hS (D.relativeMap πj)).map (gI.hom ≫ dX.fibre) =
-      (pullbackComparison B S hS (D.relativeMap πj) (D.relativeMap (ex ≫ u'))
+      (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap πj) (D.relativeMap (ex ≫ u'))
         (D.relativeMap ζ.base) hζj A'.F).inv ≫ ζ.fibre ≫ inv δ.fibre ≫
-      (pullbackComparison B S hS (D.relativeMap πj) (D.relativeMap dX.base)
+      (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap πj) (D.relativeMap dX.base)
         (D.relativeMap δ.base) hδj A.F).hom ≫
       (modulePullback B S hS (D.relativeMap πj)).map dX.fibre := by
     rw [CategoryTheory.Functor.map_comp, hg₀]
@@ -368,11 +370,11 @@ theorem descentHom_coherent (hY : IsLocallyOfFinitePresentation B S hS (terminal
     rw [hζb, CostructuredArrow.comp_left, hπleft]
     change _ = (eqToHom hA₀ ≫ incl.map (c.π.app k)) ≫ incl.map (E.map s) ≫ eqToHom hA'.symm
     rw [Category.assoc, ← Category.assoc (incl.map (c.π.app k)), ← Functor.map_comp, c.w]
-  let χ := (pullbackComparison B S hS (D.relativeMap (πT k')) (D.relativeMap u')
+  let χ := (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap (πT k')) (D.relativeMap u')
         (D.relativeMap ζ.base)
           ((baseChangeMap_comp D.f (πT k') u').symm.trans (congrArg (baseChangeMap D.f) hζdec.symm))
           A'.F).symm ≪≫ asIso ζ.fibre ≪≫ (asIso δ.fibre).symm ≪≫
-        pullbackComparison B S hS (D.relativeMap (πT k')) (D.relativeMap u) (D.relativeMap δ.base)
+        QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap (πT k')) (D.relativeMap u) (D.relativeMap δ.base)
           ((baseChangeMap_comp D.f (πT k') u).symm.trans (congrArg (baseChangeMap D.f) hδdec.symm))
           A.F
   obtain ⟨j, e, ψ, hψ⟩ := D.exists_stage_iso_of_cone Tsys cT hZ
@@ -416,3 +418,4 @@ theorem descentHom_coherent (hY : IsLocallyOfFinitePresentation B S hS (terminal
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

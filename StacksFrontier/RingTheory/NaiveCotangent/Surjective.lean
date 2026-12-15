@@ -27,6 +27,7 @@ cotangent complex `NL_{B/A}` is homotopy equivalent to the two-term complex `(I/
 * [Stacks Project, Tag 07BP](https://stacks.math.columbia.edu/tag/07BP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
@@ -34,7 +35,7 @@ variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 
 namespace NaiveCotangent
 
-open Algebra
+open _root_.Algebra
 
 /-- The extension `A → B` of `B` over `A` for a surjective `algebraMap A B`, with ring `A` and
 kernel `I := RingHom.ker (algebraMap A B)`: `Algebra.Extension.ofSurjective` at `Algebra.ofId A B`.
@@ -147,3 +148,4 @@ theorem nlToConormalOfSurjective_isHomotopyEquiv (h : Function.Surjective (algeb
 end NaiveCotangent
 
 end
+end Stacks

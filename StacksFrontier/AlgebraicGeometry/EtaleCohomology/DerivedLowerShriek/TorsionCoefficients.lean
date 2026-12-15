@@ -62,8 +62,8 @@ All names below are in the namespace `Stacks.EtaleCohomology`.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -99,8 +99,8 @@ theorem isLE_rightDerived_obj_of_isZero_rightDerived (F : C ⥤ D) [F.Additive]
       (F.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor C 0).obj A))) :=
     fun A => (hn A).of_iso
       ((Stacks.Cohomology.HigherDirectImagePresheaf.derivedPlusToStandard F n).app A)
-  exact ((((Functor.hasRightDerivedFunctor_of_isZero_rightDerived F F.rightDerivedFunctorPlus
-    F.rightDerivedFunctorPlusUnith F.rightAcyclic
+  exact ((((CategoryTheory.Functor.hasRightDerivedFunctor_of_isZero_rightDerived F F.rightDerivedFunctorPlus
+    F.rightDerivedFunctorPlusUnith (CategoryTheory.Functor.rightAcyclic F)
     (Stacks.Cohomology.CompactExtensionByZero.rightAcyclic_iff_computesRightDerived F)
     (Stacks.Cohomology.CompactExtensionByZero.exists_mono_rightAcyclic F) n hn').2.2
       RF α).2 E).2.2.2 b hE)
@@ -205,7 +205,7 @@ theorem isLE_etaleModuleDerivedDirectImageUnbounded_obj_of_isAddTorsion
   exact DerivedCategory.TStructure.t.isLE_of_le _ (b + ((2 * d + 1 : ℕ) : ℤ) - 1) _
     (by push_cast; omega)
 
-variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : CompactificationOf (Over.mk f))
+variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- The torsion bound on the right for `Rf̄_* ∘ j_!` applied to `E ≤ b`. -/
 private theorem isLE_mapDerivedCategory_comp_directImage_obj_of_isAddTorsion

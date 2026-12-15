@@ -31,6 +31,7 @@ algebra universe `max u v` and the value universe `w` independent.
 * [Stacks Project, Tag 06Z4](https://stacks.math.columbia.edu/tag/06Z4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AdequateFunctor
@@ -567,3 +568,4 @@ end
 end AdequateFunctor
 
 end
+end Stacks

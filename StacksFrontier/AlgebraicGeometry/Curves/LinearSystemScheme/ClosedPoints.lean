@@ -41,16 +41,16 @@ def isoPullbackInvOfIso {Y Y' : Scheme.{u}} (e : Y ≅ Y') {A : Y'.Modules} {B :
     (Scheme.Modules.pullback e.inv).mapIso i
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] [Smooth f]
+  [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f]
   (D : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D]
 
 /-- The identification `X ×_k k ≅ X`. -/
-abbrev basePointIso : pullback f (𝟙 (Spec (.of k))) ≅ X :=
+abbrev basePointIso : Limits.pullback f (𝟙 (Spec (.of k))) ≅ X :=
   asIso (pullback.fst f (𝟙 (Spec (.of k))))
 
 /-- **The members of `|D|` as `k`-points of the fibre of `γ_d`.** -/
 def pointOfMem {d : ℕ}
-    (hd : invertibleCurveDegree k f (topologicalKrullDim_le_one k f)
+    (hd : AlgebraicGeometry.invertibleCurveDegree k f (topologicalKrullDim_le_one k f)
       (Stacks.Divisors.modulesInvertibleSheaf D) = d)
     (E : X.IdealSheafData) (hE : E ∈ Stacks.Divisors.completeLinearSystem D) :
     abelFibre f D d (Stacks.Hilbert.fieldPoint k) := by
@@ -66,12 +66,12 @@ def pointOfMem {d : ℕ}
         (IsPullback.of_hasPullback f (𝟙 _))
     let : Algebra k Γ(E.subscheme, ⊤) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ (E.subschemeι ≫ f).appTop).hom.toAlgebra
-    have h1 := isFiniteLocallyFreeOfRank_divisorSubscheme k f (topologicalKrullDim_le_one k f) E
-    have h2 := invertibleCurveDegree_invertibleSheaf_eq_finrank_globalSections k f
+    have h1 := AlgebraicGeometry.isFiniteLocallyFreeOfRank_divisorSubscheme k f (topologicalKrullDim_le_one k f) E
+    have h2 := AlgebraicGeometry.invertibleCurveDegree_invertibleSheaf_eq_finrank_globalSections k f
       (topologicalKrullDim_le_one k f) E
-    have h3 : invertibleCurveDegree k f (topologicalKrullDim_le_one k f)
+    have h3 : AlgebraicGeometry.invertibleCurveDegree k f (topologicalKrullDim_le_one k f)
         (Stacks.Divisors.modulesInvertibleSheaf E) = d :=
-      (invertibleCurveDegree_eq_of_iso k f _ hE.2.some).trans hd
+      (AlgebraicGeometry.invertibleCurveDegree_eq_of_iso k f _ hE.2.some).trans hd
     have hr : Module.finrank k Γ(E.subscheme, ⊤) = d := by
       have := h2.symm.trans h3; exact_mod_cast this
     rw [hr] at h1
@@ -94,7 +94,7 @@ def pointOfMem {d : ℕ}
       (Scheme.Modules.pullback (j ≫ π)).mapIso hE.2.some ≪≫
       (Scheme.Modules.pullbackCongr hjπ).app _⟩
 
-omit [IsAlgClosed k] [IsProjectiveVariety k f] [Divisors.IsEffectiveCartierDivisor D] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsProjectiveVariety k f] [Divisors.IsEffectiveCartierDivisor D] in
 /-- **A `k`-point of the fibre of `γ_d` is a member of `|D|`.** -/
 theorem mem_of_point {d : ℕ} (Z : abelFibre f D d (Stacks.Hilbert.fieldPoint k)) :
     Z.val.ideal.comap (inv (pullback.fst f (𝟙 (Spec (.of k))))) ∈
@@ -109,7 +109,7 @@ theorem mem_of_point {d : ℕ} (Z : abelFibre f D d (Stacks.Hilbert.fieldPoint k
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ d
       (h := Z.val.isFiniteLocallyFreeOfRank)
   have hZ : Stacks.Divisors.IsEffectiveCartierDivisor Z.val.ideal :=
-    (isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree
+    (AlgebraicGeometry.isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree
       (pullback.snd f (𝟙 (Spec (.of k)))) Z.val.ideal).1
   have hE : Stacks.Divisors.IsEffectiveCartierDivisor (Z.val.ideal.comap (inv π)) :=
     Stacks.Divisors.isPullbackDefined_of_flat _ _ hZ
@@ -138,7 +138,7 @@ theorem mem_of_point {d : ℕ} (Z : abelFibre f D d (Stacks.Hilbert.fieldPoint k
 /-- **The `k`-points of the fibre of `γ_d` over the point of `𝒪_X(D)` are `|D|`**, a family
 `Z ⊆ X ×_k k` corresponding to its image in `X`. -/
 def abelFibreSpecEquiv {d : ℕ}
-    (hd : invertibleCurveDegree k f (topologicalKrullDim_le_one k f)
+    (hd : AlgebraicGeometry.invertibleCurveDegree k f (topologicalKrullDim_le_one k f)
       (Stacks.Divisors.modulesInvertibleSheaf D) = d) :
     abelFibre f D d (Stacks.Hilbert.fieldPoint k) ≃ Stacks.Divisors.completeLinearSystem D where
   toFun Z := ⟨_, mem_of_point k f D Z⟩

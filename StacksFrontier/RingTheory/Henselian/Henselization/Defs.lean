@@ -166,8 +166,8 @@ constructs. `Rh` being a filtered colimit of étale `R`-algebras is `(CommAlgCat
 in Lemmas 04GN and 04GP, and the residue field condition is item (5) of Lemma 04GP. Locality of
 `R → Rh` and `𝔪 Rh = 𝔪_{Rh}` are consequences, not fields. See the module docstring.",
   ega "IV 18.8.7"]
-public class IsLocalRing.IsHenselization (R : Type u) [CommRing R] [IsLocalRing R]
-    (L : Type v) [Field L] [Algebra (ResidueField R) L]
+public class _root_.Stacks.IsLocalRing.IsHenselization (R : Type u) [CommRing R] [IsLocalRing R]
+    (L : Type v) [Field L] [Algebra (_root_.IsLocalRing.ResidueField R) L]
     (Rh : Type w) [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh] : Prop where
   /-- A henselization is a henselian local ring. -/
   henselian : HenselianLocalRing Rh
@@ -177,8 +177,8 @@ public class IsLocalRing.IsHenselization (R : Type u) [CommRing R] [IsLocalRing 
     (CommAlgCat.of R (ULift.{u} Rh))
   /-- The residue field of a henselization of `R` with residue field `L` is `L`, compatibly with
   the given extension `κ ⊆ L` of the residue field of `R`. -/
-  exists_residueFieldEquiv : ∃ e : L ≃+* ResidueField Rh, ∀ x : R,
-    e (algebraMap (ResidueField R) L (residue R x)) = residue Rh (algebraMap R Rh x)
+  exists_residueFieldEquiv : ∃ e : L ≃+* _root_.IsLocalRing.ResidueField Rh, ∀ x : R,
+    e (algebraMap (_root_.IsLocalRing.ResidueField R) L (_root_.IsLocalRing.residue R x)) = _root_.IsLocalRing.residue Rh (algebraMap R Rh x)
 
 
 namespace IsLocalRing.IsHenselization
@@ -186,51 +186,51 @@ namespace IsLocalRing.IsHenselization
 open CategoryTheory CategoryTheory.Limits IsLocalRing
 
 /-- In a common universe, the lifted colimit condition is the usual ind-étale condition. -/
-public theorem ind_etale_of_universe_le {R : Type u} [CommRing R] [IsLocalRing R]
+public theorem _root_.Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le {R : Type u} [CommRing R] [IsLocalRing R]
     (L : Type v) [Field L] [Algebra (ResidueField R) L]
     {Rh : Type (max u w)} [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh]
-    [IsHenselization R L Rh] :
+    [Stacks.IsLocalRing.IsHenselization R L Rh] :
     (CommAlgCat.etale.{max u w} R).ind.{max u w} (CommAlgCat.of R Rh) :=
   (CommAlgCat.etale R).ind.prop_of_iso (CommAlgCat.isoMk (ULift.algEquiv : ULift.{u} Rh ≃ₐ[R] Rh))
-    (ind_etale (R := R) (L := L) (Rh := Rh))
+    (Stacks.IsLocalRing.IsHenselization.ind_etale (R := R) (L := L) (Rh := Rh))
 
 /-- Construct a henselization from an unlifted presentation in a common universe. -/
-public theorem of_ind_etale {R : Type u} [CommRing R] [IsLocalRing R]
+public theorem _root_.Stacks.IsLocalRing.IsHenselization.of_ind_etale {R : Type u} [CommRing R] [IsLocalRing R]
     {L : Type v} [Field L] [Algebra (ResidueField R) L]
     {Rh : Type (max u w)} [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh]
     (hh : HenselianLocalRing Rh)
     (hi : (CommAlgCat.etale.{max u w} R).ind.{max u w} (CommAlgCat.of R Rh))
     (he : ∃ e : L ≃+* ResidueField Rh, ∀ x : R,
       e (algebraMap (ResidueField R) L (residue R x)) = residue Rh (algebraMap R Rh x)) :
-    IsHenselization R L Rh :=
+    Stacks.IsLocalRing.IsHenselization R L Rh :=
   ⟨hh, (CommAlgCat.etale R).ind.prop_of_iso
     (CommAlgCat.isoMk (ULift.algEquiv : ULift.{u} Rh ≃ₐ[R] Rh).symm) hi, he⟩
 
 /-- The structure map of a henselization is local. This follows from the compatible
 identification of its residue field with the prescribed extension of the residue field of `R`. -/
-public theorem isLocalHom {R : Type u} [CommRing R] [IsLocalRing R]
+public theorem _root_.Stacks.IsLocalRing.IsHenselization.isLocalHom {R : Type u} [CommRing R] [IsLocalRing R]
     {L : Type v} [Field L] [Algebra (ResidueField R) L]
     {Rh : Type w} [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh]
-    [IsHenselization R L Rh] : IsLocalHom (algebraMap R Rh) := by
-  obtain ⟨e, he⟩ := exists_residueFieldEquiv (R := R) (L := L) (Rh := Rh)
+    [Stacks.IsLocalRing.IsHenselization R L Rh] : IsLocalHom (algebraMap R Rh) := by
+  obtain ⟨e, he⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := R) (L := L) (Rh := Rh)
   apply ((local_hom_tfae (algebraMap R Rh)).out 4 1).mp
   intro x hx
   apply (residue_eq_zero_iff _).mp
   rw [← he x, (residue_eq_zero_iff _).mpr hx, map_zero, map_zero]
 
-private theorem exists_rep_fin {R : Type u} [CommRing R]
+private theorem _root_.Stacks.IsLocalRing.IsHenselization.exists_rep_fin {R : Type u} [CommRing R]
     {J : Type w} [Category J] [IsFiltered J] {F : J ⥤ CommAlgCat.{w} R}
     (c : Cocone F) (hc : IsColimit c) {l : ℕ} (x : Fin l → (c.pt : Type w)) :
     ∃ j : J, ∃ y : Fin l → (F.obj j : Type w), ∀ i, (c.ι.app j).hom (y i) = x i := by
   classical
   have : Nonempty J := IsFiltered.nonempty
-  choose j y hy using fun i => CommAlgCat.exists_app_eq hc (x i)
-  obtain ⟨k, hk⟩ := (CommAlgCat.directed_range c).finset_le (Finset.univ.image j)
+  choose j y hy using fun i => Stacks.CommAlgCat.exists_app_eq hc (x i)
+  obtain ⟨k, hk⟩ := (Stacks.CommAlgCat.directed_range c).finset_le (Finset.univ.image j)
   choose z hz using fun i => hk (j i) (Finset.mem_image_of_mem _ (Finset.mem_univ i)) ⟨y i, hy i⟩
   exact ⟨k, z, hz⟩
 
 /-- Forgetting the algebra structure preserves the given filtered colimit. -/
-private noncomputable def isColimitForget {R : Type u} [CommRing R]
+private noncomputable def _root_.Stacks.IsLocalRing.IsHenselization.isColimitForget {R : Type u} [CommRing R]
     {J : Type w} [Category J] [IsFiltered J] {F : J ⥤ CommAlgCat.{w} R}
     (c : Cocone F) (hc : IsColimit c) :
     IsColimit ((forget₂ (CommAlgCat.{w} R) CommRingCat).mapCocone c) := by
@@ -270,7 +270,7 @@ private noncomputable def isColimitForget {R : Type u} [CommRing R]
     exact ConcreteCategory.congr_hom (colimit.ι_desc t j) x
   · intro t m hm
     ext x
-    obtain ⟨j, y, rfl⟩ := CommAlgCat.exists_app_eq hc x
+    obtain ⟨j, y, rfl⟩ := Stacks.CommAlgCat.exists_app_eq hc x
     have h := ConcreteCategory.congr_hom (hc.fac d j) y
     change (hc.desc d).hom ((c.ι.app j).hom y) = (colimit.ι D j).hom y at h
     change m.hom ((c.ι.app j).hom y) =
@@ -280,19 +280,19 @@ private noncomputable def isColimitForget {R : Type u} [CommRing R]
       (ConcreteCategory.congr_hom (colimit.ι_desc t j) y).symm
 
 /-- A filtered colimit of étale algebras is flat (Stacks 00U2 and 05UT). -/
-public theorem _root_.CommAlgCat.flat_of_ind_etale {R : Type u} {S : Type w}
+public theorem _root_.Stacks.CommAlgCat.flat_of_ind_etale {R : Type u} {S : Type w}
     [CommRing R] [CommRing S] [Algebra R S]
     (hind : (CommAlgCat.etale.{w} R).ind.{w} (CommAlgCat.of R S)) : Module.Flat R S := by
   classical
   obtain ⟨J, _, _, pres, hpres⟩ := hind
   rw [Module.Flat.iff_forall_isTrivialRelation]
   intro l f x hx
-  obtain ⟨j, y, hy⟩ := exists_rep_fin pres.cocone pres.isColimit x
+  obtain ⟨j, y, hy⟩ := Stacks.IsLocalRing.IsHenselization.exists_rep_fin pres.cocone pres.isColimit x
   have hz : (pres.ι.app j).hom (∑ i, f i • y i) = (pres.ι.app j).hom 0 := by
     simpa only [map_sum, map_smul, map_zero, hy] using hx
   obtain ⟨k, a, b, hab⟩ := Concrete.isColimit_exists_of_rep_eq
     (pres.diag ⋙ forget₂ (CommAlgCat.{w} R) CommRingCat)
-    (isColimitForget pres.cocone pres.isColimit) (∑ i, f i • y i) 0 hz
+    (Stacks.IsLocalRing.IsHenselization.isColimitForget pres.cocone pres.isColimit) (∑ i, f i • y i) 0 hz
   have hrel : ∑ i, f i • (pres.diag.map a).hom (y i) = 0 := by
     change (pres.diag.map a).hom (∑ i, f i • y i) = (pres.diag.map b).hom 0 at hab
     simpa only [map_sum, map_smul, map_zero] using hab
@@ -310,7 +310,7 @@ public theorem _root_.CommAlgCat.flat_of_ind_etale {R : Type u} {S : Type w}
 
 /-- Flatness over the base implies flatness over an ind-étale algebra. Every finite
 relation has its coefficients in one étale stage, where this is the unramified case. -/
-public theorem _root_.CommAlgCat.flat_of_ind_etale_restrictScalars
+public theorem _root_.Stacks.CommAlgCat.flat_of_ind_etale_restrictScalars
     {R : Type u} {A : Type v} {B : Type w}
     [CommRing R] [CommRing A] [CommRing B]
     [Algebra R A] [Algebra R B] [Algebra A B] [IsScalarTower R A B]
@@ -321,7 +321,7 @@ public theorem _root_.CommAlgCat.flat_of_ind_etale_restrictScalars
   obtain ⟨J, _, _, pres, hpres⟩ := hind
   rw [Module.Flat.iff_forall_isTrivialRelation]
   intro l f x hx
-  obtain ⟨j, g, hg⟩ := exists_rep_fin pres.cocone pres.isColimit f
+  obtain ⟨j, g, hg⟩ := Stacks.IsLocalRing.IsHenselization.exists_rep_fin pres.cocone pres.isColimit f
   let T := (pres.diag.obj j : Type v)
   let φ : T →ₐ[R] A := (pres.ι.app j).hom
   let : Algebra T B := ((algebraMap A B).comp φ.toRingHom).toAlgebra
@@ -341,7 +341,7 @@ public theorem _root_.CommAlgCat.flat_of_ind_etale_restrictScalars
   · intro k
     simpa only [map_sum, map_mul, φ, hg, map_zero] using congrArg φ (hcoeff k)
 
-private theorem exists_mul_mem_map_maximalIdeal {R : Type u} {A : Type w}
+private theorem _root_.Stacks.IsLocalRing.IsHenselization.exists_mul_mem_map_maximalIdeal {R : Type u} {A : Type w}
     [CommRing R] [IsLocalRing R]
     [CommRing A] [Algebra R A] [Algebra.Etale R A] (q : Ideal A) [q.IsPrime]
     [q.LiesOver (maximalIdeal R)] {y : A} (hy : y ∈ q) :
@@ -359,7 +359,7 @@ private theorem exists_mul_mem_map_maximalIdeal {R : Type u} {A : Type w}
     (S := Localization.AtPrime q) _ _).1 h
 
 /-- The maximal ideal of a local ind-étale algebra is extended from the base. -/
-public theorem _root_.CommAlgCat.map_maximalIdeal_of_ind_etale {R : Type u} {S : Type w}
+public theorem _root_.Stacks.CommAlgCat.map_maximalIdeal_of_ind_etale {R : Type u} {S : Type w}
     [CommRing R] [IsLocalRing R]
     [CommRing S] [IsLocalRing S] [Algebra R S] [IsLocalHom (algebraMap R S)]
     (hind : (CommAlgCat.etale.{w} R).ind.{w} (CommAlgCat.of R S)) :
@@ -369,7 +369,7 @@ public theorem _root_.CommAlgCat.map_maximalIdeal_of_ind_etale {R : Type u} {S :
   apply le_antisymm
   · exact Ideal.map_le_iff_le_comap.2 (maximalIdeal_comap (algebraMap R S)).ge
   · intro x hx
-    obtain ⟨j, y, hy⟩ := CommAlgCat.exists_app_eq pres.isColimit x
+    obtain ⟨j, y, hy⟩ := Stacks.CommAlgCat.exists_app_eq pres.isColimit x
     let q := (maximalIdeal S).comap (pres.ι.app j).hom
     have : (maximalIdeal S).IsPrime := (maximalIdeal.isMaximal S).isPrime
     have : q.IsPrime := Ideal.IsPrime.comap (pres.ι.app j).hom
@@ -381,7 +381,7 @@ public theorem _root_.CommAlgCat.map_maximalIdeal_of_ind_etale {R : Type u} {S :
     have hyq : y ∈ q := by
       change (pres.ι.app j).hom y ∈ maximalIdeal S
       rwa [hy]
-    obtain ⟨g, hg, hgy⟩ := exists_mul_mem_map_maximalIdeal (R := R) q hyq
+    obtain ⟨g, hg, hgy⟩ := Stacks.IsLocalRing.IsHenselization.exists_mul_mem_map_maximalIdeal (R := R) q hyq
     let gs : S := (pres.ι.app j).hom g
     have hgu : IsUnit gs := notMem_maximalIdeal.mp (by simpa [gs, q] using hg)
     rw [← hy]
@@ -392,31 +392,31 @@ public theorem _root_.CommAlgCat.map_maximalIdeal_of_ind_etale {R : Type u} {S :
 
 /-- A henselization is flat over its base ring, since it is a filtered colimit of étale
 algebras. -/
-public theorem flat {R : Type u} [CommRing R] [IsLocalRing R]
+public theorem _root_.Stacks.IsLocalRing.IsHenselization.flat {R : Type u} [CommRing R] [IsLocalRing R]
     {L : Type v} [Field L] [Algebra (ResidueField R) L]
     {Rh : Type w} [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh]
-    [IsHenselization R L Rh] : Module.Flat R Rh := by
+    [Stacks.IsLocalRing.IsHenselization R L Rh] : Module.Flat R Rh := by
   have : Module.Flat R (ULift.{u} Rh) :=
-    CommAlgCat.flat_of_ind_etale (ind_etale (R := R) (L := L) (Rh := Rh))
+    Stacks.CommAlgCat.flat_of_ind_etale (Stacks.IsLocalRing.IsHenselization.ind_etale (R := R) (L := L) (Rh := Rh))
   exact Module.Flat.of_linearEquiv (ULift.algEquiv : ULift.{u} Rh ≃ₐ[R] Rh).symm.toLinearEquiv
 
 /-- A henselization of a local ring is faithfully flat. -/
-public theorem faithfullyFlat {R : Type u} [CommRing R] [IsLocalRing R]
+public theorem _root_.Stacks.IsLocalRing.IsHenselization.faithfullyFlat {R : Type u} [CommRing R] [IsLocalRing R]
     {L : Type v} [Field L] [Algebra (ResidueField R) L]
     {Rh : Type w} [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh]
-    [IsHenselization R L Rh] : Module.FaithfullyFlat R Rh :=
-  have : Module.Flat R Rh := flat (L := L)
-  have : IsLocalHom (algebraMap R Rh) := isLocalHom (L := L)
+    [Stacks.IsLocalRing.IsHenselization R L Rh] : Module.FaithfullyFlat R Rh :=
+  have : Module.Flat R Rh := Stacks.IsLocalRing.IsHenselization.flat (L := L)
+  have : IsLocalHom (algebraMap R Rh) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := L)
   Module.FaithfullyFlat.of_flat_of_isLocalHom
 
 /-- The maximal ideal of a henselization is generated by the maximal ideal of its base. -/
 @[ega "IV 18.6.6" "(iii) 𝔪·^hA maximal"]
-public theorem map_maximalIdeal {R : Type u} [CommRing R] [IsLocalRing R]
+public theorem _root_.Stacks.IsLocalRing.IsHenselization.map_maximalIdeal {R : Type u} [CommRing R] [IsLocalRing R]
     {L : Type v} [Field L] [Algebra (ResidueField R) L]
     {Rh : Type w} [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh]
-    [IsHenselization R L Rh] :
+    [Stacks.IsLocalRing.IsHenselization R L Rh] :
     (maximalIdeal R).map (algebraMap R Rh) = maximalIdeal Rh := by
-  have : IsLocalHom (algebraMap R Rh) := isLocalHom (L := L)
+  have : IsLocalHom (algebraMap R Rh) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := L)
   let e : ULift.{u} Rh ≃ₐ[R] Rh := ULift.algEquiv
   have : IsLocalRing (ULift.{u} Rh) := e.symm.toRingEquiv.isLocalRing
   have he : e.toRingHom.comp (algebraMap R (ULift.{u} Rh)) = algebraMap R Rh :=
@@ -424,8 +424,8 @@ public theorem map_maximalIdeal {R : Type u} [CommRing R] [IsLocalRing R]
   have : IsLocalHom (algebraMap R (ULift.{u} Rh)) := by
     rw [← e.symm.toAlgHom.comp_algebraMap]
     infer_instance
-  have h := CommAlgCat.map_maximalIdeal_of_ind_etale
-    (ind_etale (R := R) (L := L) (Rh := Rh))
+  have h := Stacks.CommAlgCat.map_maximalIdeal_of_ind_etale
+    (Stacks.IsLocalRing.IsHenselization.ind_etale (R := R) (L := L) (Rh := Rh))
   have h' := congrArg (Ideal.map e.toRingHom) h
   simpa only [Ideal.map_map, he,
     map_maximalIdeal_of_surjective e.toRingHom e.surjective] using h'
@@ -434,7 +434,7 @@ end IsLocalRing.IsHenselization
 
 namespace Stacks.Henselization.Shared
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open CategoryTheory CategoryTheory.Limits _root_.IsLocalRing
 
 /-- Restriction of scalars along a ring equivalence `e : R ≃+* S`, as a functor from
 commutative `S`-algebras to commutative `R`-algebras. -/

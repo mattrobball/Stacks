@@ -53,13 +53,15 @@ transport.
 * [Stacks Project, Tag 09IK](https://stacks.math.columbia.edu/tag/09IK)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A B₀ B₁ : Type u} [CommRing A] [CommRing B₀] [CommRing B₁] [IsNoetherianRing B₀]
   [IsNoetherianRing B₁] [Algebra A B₀] [Algebra B₀ B₁]
@@ -80,53 +82,53 @@ normalization of `W₀_red ×_{Spec B₀} Spec B₁` with that of `Y₀ ×_{Spec
 change of `W₀_red ⟶ W₀` is a surjective closed immersion, which does not change the
 normalization, and `(X ×_{Spec A} Spec B₀) ×_{Spec B₀} Spec B₁` is `X ×_{Spec A} Spec B₁`. -/
 theorem exists_normalizationScheme_iso_normalization_pullback_tower (hB₀ : IsNagataRing B₀)
-    [UniversallyOpen (Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)))]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] [QuasiCompact f]
-    (g₀ : Spec (.of B₀) ⟶ Spec (.of A))
-    (hW₀ : ∀ U : (pullback f g₀ : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback f g₀ : Scheme.{u})) → (irreducibleComponents U).Finite)
-    (hV : ∀ U : (pullback ((pullback f g₀ : Scheme.{u}).normalization hW₀ ≫
-          pullback.snd f g₀) (Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)))
-            : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback ((pullback f g₀ : Scheme.{u}).normalization hW₀ ≫
-        pullback.snd f g₀) (Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)))
-          : Scheme.{u})) → (irreducibleComponents U).Finite)
-    (hW₁ : ∀ U : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)) ≫ g₀)
-        : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback f (Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)) ≫ g₀)
-        : Scheme.{u})) → (irreducibleComponents U).Finite) :
-    ∃ e : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)) ≫ g₀)
-          : Scheme.{u}).normalizationScheme hW₁ ≅
-        (pullback ((pullback f g₀ : Scheme.{u}).normalization hW₀ ≫ pullback.snd f g₀)
-          (Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)))
-            : Scheme.{u}).normalizationScheme hV,
-      e.hom ≫ (pullback ((pullback f g₀ : Scheme.{u}).normalization hW₀ ≫
-            pullback.snd f g₀) (Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)))
-              : Scheme.{u}).normalization hV ≫
-          pullback.snd ((pullback f g₀ : Scheme.{u}).normalization hW₀ ≫
-            pullback.snd f g₀) (Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁))) =
-        (pullback f (Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)) ≫ g₀)
-          : Scheme.{u}).normalization hW₁ ≫
-          pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)) ≫ g₀) := by
-  set h := Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)) with hhdef
-  set W₀ := (pullback f g₀ : Scheme.{u}) with hW₀def
-  set q₀ : W₀ ⟶ Spec (.of B₀) := pullback.snd f g₀ with hq₀def
+    [AlgebraicGeometry.UniversallyOpen (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)))]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    (g₀ : AlgebraicGeometry.Spec (.of B₀) ⟶ AlgebraicGeometry.Spec (.of A))
+    (hW₀ : ∀ U : (Limits.pullback f g₀ : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (Limits.pullback f g₀ : AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents U).Finite)
+    (hV : ∀ U : (Limits.pullback ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g₀ : AlgebraicGeometry.Scheme.{u}) hW₀) ≫
+          pullback.snd f g₀) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)))
+            : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (Limits.pullback ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g₀ : AlgebraicGeometry.Scheme.{u}) hW₀) ≫
+        pullback.snd f g₀) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)))
+          : AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents U).Finite)
+    (hW₁ : ∀ U : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)) ≫ g₀)
+        : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)) ≫ g₀)
+        : AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents U).Finite) :
+    ∃ e : (AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)) ≫ g₀)
+          : AlgebraicGeometry.Scheme.{u}) hW₁) ≅
+        (AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g₀ : AlgebraicGeometry.Scheme.{u}) hW₀) ≫ pullback.snd f g₀)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)))
+            : AlgebraicGeometry.Scheme.{u}) hV),
+      e.hom ≫ (AlgebraicGeometry.Scheme.normalization (Limits.pullback ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g₀ : AlgebraicGeometry.Scheme.{u}) hW₀) ≫
+            pullback.snd f g₀) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)))
+              : AlgebraicGeometry.Scheme.{u}) hV) ≫
+          pullback.snd ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g₀ : AlgebraicGeometry.Scheme.{u}) hW₀) ≫
+            pullback.snd f g₀) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁))) =
+        (AlgebraicGeometry.Scheme.normalization (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)) ≫ g₀)
+          : AlgebraicGeometry.Scheme.{u}) hW₁) ≫
+          pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)) ≫ g₀) := by
+  set h := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B₀ B₁)) with hhdef
+  set W₀ := (Limits.pullback f g₀ : AlgebraicGeometry.Scheme.{u}) with hW₀def
+  set q₀ : W₀ ⟶ AlgebraicGeometry.Spec (.of B₀) := pullback.snd f g₀ with hq₀def
   -- the reduction of `W₀` is reduced, and surjects onto `W₀`
-  have hRred : IsReduced W₀.nilradical.subscheme := by
-    simpa only [Scheme.IdealSheafData.vanishingIdeal_top] using
+  have hRred : AlgebraicGeometry.IsReduced W₀.nilradical.subscheme := by
+    simpa only [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top] using
       Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (X := W₀) ⊤
-  have hRsurj : Surjective W₀.nilradical.subschemeι := ⟨fun x ↦
-    Set.mem_range.mp (by rw [W₀.nilradical.range_subschemeι, Scheme.support_nilradical]; trivial)⟩
+  have hRsurj : AlgebraicGeometry.Surjective W₀.nilradical.subschemeι := ⟨fun x ↦
+    Set.mem_range.mp (by rw [W₀.nilradical.range_subschemeι, AlgebraicGeometry.Scheme.support_nilradical]; trivial)⟩
   have _ := hRred
   have _ := hRsurj
   -- the normalization of `W₀` is the normalization of its reduction
   obtain ⟨dR, hdR⟩ := Scheme.exists_normalizationScheme_iso_of_surjective
-    W₀.nilradical.subschemeι (W₀.finite_irreducibleComponents_reduction hW₀) hW₀
-  set r₀ : W₀.normalizationScheme hW₀ ⟶ Spec (.of B₀) :=
-    W₀.normalization hW₀ ≫ q₀ with hr₀def
+    W₀.nilradical.subschemeι ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction W₀ hW₀)) hW₀
+  set r₀ : (AlgebraicGeometry.Scheme.normalizationScheme W₀ hW₀) ⟶ AlgebraicGeometry.Spec (.of B₀) :=
+    (AlgebraicGeometry.Scheme.normalization W₀ hW₀) ≫ q₀ with hr₀def
   -- the two base changes along `h`
   have hsqV : IsPullback (pullback.fst r₀ h ≫ dR.hom) (pullback.snd r₀ h)
-      (W₀.nilradical.subscheme.normalization (W₀.finite_irreducibleComponents_reduction hW₀) ≫
+      ((AlgebraicGeometry.Scheme.normalization W₀.nilradical.subscheme ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction W₀ hW₀))) ≫
         W₀.nilradical.subschemeι ≫ q₀) h := by
     refine (IsPullback.of_hasPullback r₀ h).of_iso (Iso.refl _) dR (Iso.refl _) (Iso.refl _)
       (by simp) (by simp) ?_ (by simp)
@@ -136,44 +138,44 @@ theorem exists_normalizationScheme_iso_normalization_pullback_tower (hB₀ : IsN
       (pullback.snd (W₀.nilradical.subschemeι ≫ q₀) h)
       (W₀.nilradical.subschemeι ≫ q₀) h := IsPullback.of_hasPullback _ _
   -- the reduction is of finite type over the Nagata base, so its normalization is finite
-  have _ : LocallyOfFiniteType (W₀.nilradical.subschemeι ≫ q₀) := inferInstance
-  have _ : QuasiCompact (W₀.nilradical.subschemeι ≫ q₀) := inferInstance
-  have hfinR : IsFinite (W₀.nilradical.subscheme.normalization
-      (W₀.finite_irreducibleComponents_reduction hW₀)) :=
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (W₀.nilradical.subschemeι ≫ q₀) := inferInstance
+  have _ : AlgebraicGeometry.QuasiCompact (W₀.nilradical.subschemeι ≫ q₀) := inferInstance
+  have hfinR : AlgebraicGeometry.IsFinite ((AlgebraicGeometry.Scheme.normalization W₀.nilradical.subscheme
+      ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction W₀ hW₀)))) :=
     Scheme.isFinite_normalization
       (isNagataScheme_of_isNagataRing (W₀.nilradical.subschemeι ≫ q₀) hB₀) _
   -- the two projections are open
-  have hopenW : UniversallyOpen (pullback.fst (W₀.nilradical.subschemeι ≫ q₀) h) :=
-    MorphismProperty.of_isPullback (P := @UniversallyOpen) hsqW.flip inferInstance
-  have hopenV : UniversallyOpen (pullback.fst r₀ h) :=
-    MorphismProperty.of_isPullback (P := @UniversallyOpen)
+  have hopenW : AlgebraicGeometry.UniversallyOpen (pullback.fst (W₀.nilradical.subschemeι ≫ q₀) h) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.UniversallyOpen) hsqW.flip inferInstance
+  have hopenV : AlgebraicGeometry.UniversallyOpen (pullback.fst r₀ h) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.UniversallyOpen)
       (IsPullback.of_hasPullback r₀ h).flip inferInstance
   have _ := hopenV
   have _ := hopenW
-  have _ : UniversallyOpen (pullback.fst r₀ h ≫ dR.hom) := inferInstance
+  have _ : AlgebraicGeometry.UniversallyOpen (pullback.fst r₀ h ≫ dR.hom) := inferInstance
   -- the comparison of iterated normalized base changes, on the reduction
   obtain ⟨g, e₃, hg, he₃⟩ :=
     open NormalizedBaseChange in
     exists_normalizationScheme_iso_baseChangeMap_normalization_of_isNoetherianRing
-      (W₀.nilradical.subschemeι ≫ q₀) (W₀.finite_irreducibleComponents_reduction hW₀) hfinR
+      (W₀.nilradical.subschemeι ≫ q₀) ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction W₀ hW₀)) hfinR
       hsqV hsqW (pullback.fst (W₀.nilradical.subschemeι ≫ q₀) h).isOpenMap
       (pullback.fst r₀ h ≫ dR.hom).isOpenMap
   -- the base change of the reduction morphism is a surjective closed immersion
   have hbcmpb := NormalizedBaseChange.isPullback_baseChangeMap hsqW
     (IsPullback.of_hasPullback q₀ h)
-  have _ : IsClosedImmersion
+  have _ : AlgebraicGeometry.IsClosedImmersion
       (NormalizedBaseChange.baseChangeMap hsqW (IsPullback.of_hasPullback q₀ h)) :=
-    MorphismProperty.of_isPullback (P := @IsClosedImmersion) hbcmpb.flip inferInstance
-  have _ : Surjective
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsClosedImmersion) hbcmpb.flip inferInstance
+  have _ : AlgebraicGeometry.Surjective
       (NormalizedBaseChange.baseChangeMap hsqW (IsPullback.of_hasPullback q₀ h)) :=
-    MorphismProperty.of_isPullback (P := @Surjective) hbcmpb.flip inferInstance
-  have hfinW' : ∀ U : (pullback (W₀.nilradical.subschemeι ≫ q₀) h : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback (W₀.nilradical.subschemeι ≫ q₀) h : Scheme.{u})) →
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) hbcmpb.flip inferInstance
+  have hfinW' : ∀ U : (Limits.pullback (W₀.nilradical.subschemeι ≫ q₀) h : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (Limits.pullback (W₀.nilradical.subschemeι ≫ q₀) h : AlgebraicGeometry.Scheme.{u})) →
         (irreducibleComponents U).Finite :=
     finite_irreducibleComponents_isCompact_of_locallyOfFiniteType
       (pullback.snd (W₀.nilradical.subschemeι ≫ q₀) h)
-  have hfinW₀' : ∀ U : (pullback q₀ h : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback q₀ h : Scheme.{u})) → (irreducibleComponents U).Finite :=
+  have hfinW₀' : ∀ U : (Limits.pullback q₀ h : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (Limits.pullback q₀ h : AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents U).Finite :=
     finite_irreducibleComponents_isCompact_of_locallyOfFiniteType (pullback.snd q₀ h)
   obtain ⟨e₂, he₂⟩ := Scheme.exists_normalizationScheme_iso_of_surjective
     (NormalizedBaseChange.baseChangeMap hsqW (IsPullback.of_hasPullback q₀ h)) hfinW' hfinW₀'
@@ -182,25 +184,26 @@ theorem exists_normalizationScheme_iso_normalization_pullback_tower (hB₀ : IsN
     (pullbackLeftPullbackSndIso f g₀ h) hfinW₀' hW₁
   refine ⟨d₁.symm ≪≫ e₂ ≪≫ e₃, ?_⟩
   -- the three comparisons, each read against the structure morphism to `Spec B₁`
-  have comp : ∀ {P Q R S T : Scheme.{u}} (e : P ⟶ Q) (n : Q ⟶ R) (n' : P ⟶ S) (φ : R ⟶ S)
+  have comp : ∀ {P Q R S T : AlgebraicGeometry.Scheme.{u}} (e : P ⟶ Q) (n : Q ⟶ R) (n' : P ⟶ S) (φ : R ⟶ S)
       (s : S ⟶ T) (s' : R ⟶ T), (e ≫ n) ≫ φ = n' → φ ≫ s = s' → e ≫ n ≫ s' = n' ≫ s := by
     rintro _ _ _ _ _ _ _ _ _ _ _ rfl rfl
     simp
-  have key₃ := comp e₃.hom ((pullback r₀ h).normalization hV) _ _ _ _ (by rw [he₃, hg])
+  have key₃ := comp e₃.hom ((AlgebraicGeometry.Scheme.normalization (Limits.pullback r₀ h) hV)) _ _ _ _ (by rw [he₃, hg])
     (NormalizedBaseChange.baseChangeMap_comp_snd hsqV hsqW)
-  have key₂ := comp e₂.hom ((pullback (W₀.nilradical.subschemeι ≫ q₀) h).normalization hfinW')
+  have key₂ := comp e₂.hom ((AlgebraicGeometry.Scheme.normalization (Limits.pullback (W₀.nilradical.subschemeι ≫ q₀) h) hfinW'))
     _ _ _ _ (by rw [Category.assoc, he₂])
     (NormalizedBaseChange.baseChangeMap_comp_snd hsqW (IsPullback.of_hasPullback q₀ h))
-  have key₁ := comp d₁.inv ((pullback q₀ h).normalization hfinW₀') _ _ _ _
+  have key₁ := comp d₁.inv ((AlgebraicGeometry.Scheme.normalization (Limits.pullback q₀ h) hfinW₀')) _ _ _ _
     (by rw [Category.assoc, ← hd₁, Iso.inv_hom_id_assoc])
     (pullbackLeftPullbackSndIso_hom_snd f g₀ h)
-  calc (d₁.symm ≪≫ e₂ ≪≫ e₃).hom ≫ (pullback r₀ h : Scheme.{u}).normalization hV ≫
+  calc (d₁.symm ≪≫ e₂ ≪≫ e₃).hom ≫ (AlgebraicGeometry.Scheme.normalization (Limits.pullback r₀ h : AlgebraicGeometry.Scheme.{u}) hV) ≫
         pullback.snd r₀ h
-      = d₁.inv ≫ e₂.hom ≫ (e₃.hom ≫ (pullback r₀ h : Scheme.{u}).normalization hV ≫
+      = d₁.inv ≫ e₂.hom ≫ (e₃.hom ≫ (AlgebraicGeometry.Scheme.normalization (Limits.pullback r₀ h : AlgebraicGeometry.Scheme.{u}) hV) ≫
         pullback.snd r₀ h) := by simp
-    _ = (pullback f (h ≫ g₀) : Scheme.{u}).normalization hW₁ ≫ pullback.snd f (h ≫ g₀) := by
+    _ = (AlgebraicGeometry.Scheme.normalization (Limits.pullback f (h ≫ g₀) : AlgebraicGeometry.Scheme.{u}) hW₁) ≫ pullback.snd f (h ≫ g₀) := by
         rw [key₃, key₂, key₁]
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -65,15 +65,17 @@ The source's `f|_{X'}` is the composite `U.ι ≫ f`.
 * [Stacks Project, Tag 03XJ](https://stacks.math.columbia.edu/tag/03XJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 03XF, part (1).** A morphism of algebraic spaces over `S` is *locally of
@@ -82,7 +84,7 @@ which is locally of finite type. -/
 @[stacks 03XF "part (1): locally of finite type", ega "I 6.6.2"]
 abbrev IsLocallyOfFiniteType (f : X ⟶ Y) : Prop :=
   HoldsOnEveryEtaleChart B S hS
-    (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty Scheme.{u}) f
+    (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u}) f
 
 /-- **Stacks 03XF, part (3).** A morphism of algebraic spaces over `S` is *of finite type*
 when it is locally of finite type and quasi-compact. -/
@@ -96,8 +98,8 @@ which is locally of finite type and locally quasi-finite. -/
 @[stacks 03XJ "part (1): locally quasi-finite morphisms"]
 abbrev IsLocallyQuasiFinite (f : X ⟶ Y) : Prop :=
   HoldsOnEveryEtaleChart B S hS
-    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) f
+    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) f
 
 /-- **Stacks 03XJ, part (3).** A morphism of algebraic spaces over `S` is *quasi-finite*
 when it is locally quasi-finite and quasi-compact. -/
@@ -166,3 +168,4 @@ theorem IsQuasiFiniteAt.exists_mem_range_pointsMap {f : X ⟶ Y} {x : points B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

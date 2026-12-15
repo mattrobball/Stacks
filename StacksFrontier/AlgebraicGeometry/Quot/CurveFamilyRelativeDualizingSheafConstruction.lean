@@ -41,28 +41,30 @@ one input not available here; they are taken as the hypothesis `hEt`.
 * `AlgebraicGeometry.CurveFamily.isInvertible_relativeDualizingSheaf`: `ω_{X/S}` is invertible.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-! ### Module transitions of squares with a transition isomorphism -/
 
 section ModuleTransition
 
-variable {X S X' S' : Scheme.{u}}
+variable {X S X' S' : AlgebraicGeometry.Scheme.{u}}
 
 /-- The module `H^{-1}(ω^•_{X/S})` of the chosen relative dualizing complex. -/
-abbrev relDualizingSheafNegOne (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f] :
+abbrev relDualizingSheafNegOne (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     X.Modules :=
   letI := HasDerivedCategory.standard X.Modules
   (DerivedCategory.homologyFunctor X.Modules (-1)).obj (relDualizingComplex f)
 
-variable {f : X ⟶ S} {f' : X' ⟶ S'} [Flat f] [LocallyOfFinitePresentation f] [Flat f']
-  [LocallyOfFinitePresentation f']
+variable {f : X ⟶ S} {f' : X' ⟶ S'} [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f']
+  [AlgebraicGeometry.LocallyOfFinitePresentation f']
 
 /-- **The module transition of a square with a transition isomorphism**: the transition
 `L(g')^*ω^•_{X/S} ≅ ω^•_{X'/S'}` read in degree `-1`, for `ω^•_{X/S}` without cohomology above
@@ -72,12 +74,12 @@ def relDualizingModuleTransition (g' : X' ⟶ X) (g : S' ⟶ S) (comm : g' ≫ f
     (hK : letI :=
         HasDerivedCategory.standard (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)
       DerivedCategory.TStructure.t.IsLE (relDualizingComplex f) (-1)) :
-    (Scheme.Modules.pullback g').obj (relDualizingSheafNegOne f) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback g').obj (relDualizingSheafNegOne f) ≅
       relDualizingSheafNegOne f' :=
-  letI (T : RingedSpace.{u, u}) :=
+  letI (T : AlgebraicGeometry.RingedSpace.{u, u}) :=
     HasDerivedCategory.standard (StrictlyPerfect.OXMod.{u, u} T)
-  letI (T : Scheme.{u}) := HasDerivedCategory.standard T.Modules
-  letI (T : Scheme.{u}) :=
+  letI (T : AlgebraicGeometry.Scheme.{u}) := HasDerivedCategory.standard T.Modules
+  letI (T : AlgebraicGeometry.Scheme.{u}) :=
     HasDerivedCategory.standard (SheafOfModules (structureSheafRing T.toRingedSpace))
   Stacks.AlgebraicGeometry.TopDegreeBaseChange.topDegreeTransition g'.toLRSHom.toShHom (-1) hK
     (relDualizingTransition g' g comm h)
@@ -98,9 +100,9 @@ end ModuleTransition
 
 section ModuleTransitionComp
 
-variable {X₁ X₂ X₃ S₁ S₂ S₃ : Scheme.{u}} {f₁ : X₁ ⟶ S₁} {f₂ : X₂ ⟶ S₂} {f₃ : X₃ ⟶ S₃}
-  [Flat f₁] [LocallyOfFinitePresentation f₁] [Flat f₂] [LocallyOfFinitePresentation f₂]
-  [Flat f₃] [LocallyOfFinitePresentation f₃]
+variable {X₁ X₂ X₃ S₁ S₂ S₃ : AlgebraicGeometry.Scheme.{u}} {f₁ : X₁ ⟶ S₁} {f₂ : X₂ ⟶ S₂} {f₃ : X₃ ⟶ S₃}
+  [AlgebraicGeometry.Flat f₁] [AlgebraicGeometry.LocallyOfFinitePresentation f₁] [AlgebraicGeometry.Flat f₂] [AlgebraicGeometry.LocallyOfFinitePresentation f₂]
+  [AlgebraicGeometry.Flat f₃] [AlgebraicGeometry.LocallyOfFinitePresentation f₃]
 
 /-- **The cocycle law of module transitions**: for squares `(g₁', g₁)` from `f₁` to `f₂` and
 `(g₂', g₂)` from `f₂` to `f₃` with transition isomorphisms, `g₂'^*` of the first module
@@ -117,14 +119,14 @@ theorem relDualizingModuleTransition_comp {g₁' : X₂ ⟶ X₁} {g₁ : S₂ �
     (hK₂ : letI :=
         HasDerivedCategory.standard (StrictlyPerfect.OXMod.{u, u} X₂.toRingedSpace)
       DerivedCategory.TStructure.t.IsLE (relDualizingComplex f₂) (-1)) :
-    (Scheme.Modules.pullback g₂').map (relDualizingModuleTransition g₁' g₁ comm₁ h₁ hK₁).hom ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback g₂').map (relDualizingModuleTransition g₁' g₁ comm₁ h₁ hK₁).hom ≫
         (relDualizingModuleTransition g₂' g₂ comm₂ h₂ hK₂).hom =
-      (Scheme.Modules.pullbackComp g₂' g₁').hom.app (relDualizingSheafNegOne f₁) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp g₂' g₁').hom.app (relDualizingSheafNegOne f₁) ≫
         (relDualizingModuleTransition (g₂' ≫ g₁') c comm h hK₁).hom := by
-  let (T : RingedSpace.{u, u}) :=
+  let (T : AlgebraicGeometry.RingedSpace.{u, u}) :=
     HasDerivedCategory.standard (StrictlyPerfect.OXMod.{u, u} T)
-  let (T : Scheme.{u}) := HasDerivedCategory.standard T.Modules
-  let (T : Scheme.{u}) :=
+  let (T : AlgebraicGeometry.Scheme.{u}) := HasDerivedCategory.standard T.Modules
+  let (T : AlgebraicGeometry.Scheme.{u}) :=
     HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing T.toRingedSpace))
   subst hc
   have e := relDualizingTransition_comp h₁ h₂ comm h
@@ -139,12 +141,12 @@ end ModuleTransitionComp
 
 section EtaleSquare
 
-variable {X S X' : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S}
+variable {X S X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S}
 
 /-- **A square over the identity of the base whose map of total spaces is étale is a chart
 square**: its gap map is the étale map followed by the inverse of the isomorphism
 `X ×_S S ⟶ X`. -/
-abbrev ChartSquare.ofEtale (e : X' ⟶ X) [Etale e] (comm : e ≫ f = f' ≫ 𝟙 S) :
+abbrev ChartSquare.ofEtale (e : X' ⟶ X) [AlgebraicGeometry.Etale e] (comm : e ≫ f = f' ≫ 𝟙 S) :
     ChartSquare f f' where
   g' := e
   g := 𝟙 S
@@ -160,19 +162,20 @@ end EtaleSquare
 /-- **Every chart square has a transition isomorphism, given transitions for squares over the
 identity of the base with étale map of total spaces** (`hEt`): the gap square of a chart square
 is such a square. -/
-theorem ChartSquare.hasRelDualizingTransition_of_etale {X S X' S' : Scheme.{u}} {f : X ⟶ S}
-    {f' : X' ⟶ S'} [Flat f] [LocallyOfFinitePresentation f] [Flat f']
-    [LocallyOfFinitePresentation f'] (sq : ChartSquare f f')
-    (hEt : ∀ {Y T X' : Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [Flat fY]
-      [LocallyOfFinitePresentation fY] [Flat f'] [LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
-      [Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
+theorem ChartSquare.hasRelDualizingTransition_of_etale {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    {f' : X' ⟶ S'} [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f']
+    [AlgebraicGeometry.LocallyOfFinitePresentation f'] (sq : ChartSquare f f')
+    (hEt : ∀ {Y T X' : AlgebraicGeometry.Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [AlgebraicGeometry.Flat fY]
+      [AlgebraicGeometry.LocallyOfFinitePresentation fY] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
+      [AlgebraicGeometry.Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
     HasRelDualizingTransition sq.g' sq.g sq.comm := by
-  have : Etale sq.gap := sq.etale_gap
+  have : AlgebraicGeometry.Etale sq.gap := sq.etale_gap
   exact sq.hasRelDualizingTransition_of_gap (hEt sq.gap sq.gap_comm)
 
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase} {F : CurveFamily B hZ}
 
@@ -209,10 +212,10 @@ theorem isLE_chartDualizingComplex (hF : Space.IsAtWorstNodalOfRelativeDimension
     letI := HasDerivedCategory.standard
       (StrictlyPerfect.OXMod.{u, u} (Space.chartScheme U).toRingedSpace)
     DerivedCategory.TStructure.t.IsLE (F.chartDualizingComplex U) (-1) :=
-  let (T : RingedSpace.{u, u}) :=
+  let (T : AlgebraicGeometry.RingedSpace.{u, u}) :=
     HasDerivedCategory.standard (StrictlyPerfect.OXMod.{u, u} T)
-  let (T : Scheme.{u}) := HasDerivedCategory.standard T.Modules
-  letI (T : Scheme.{u}) :=
+  let (T : AlgebraicGeometry.Scheme.{u}) := HasDerivedCategory.standard T.Modules
+  letI (T : AlgebraicGeometry.Scheme.{u}) :=
     HasDerivedCategory.standard (SheafOfModules (structureSheafRing T.toRingedSpace))
   (DerivedCategory.isLE_iff _ _).2 fun i hi => (chartDualizingComplex_shape hF U).1 i (by omega)
 
@@ -222,11 +225,11 @@ variable (F)
 charts `g : V ⟶ U`, the module transition `g^*ω_{U/S} ≅ ω_{V/S}` of its chart square. -/
 def chartDualizingTransition (hF : Space.IsAtWorstNodalOfRelativeDimensionOne B
       integerBase hZ F.toBase.hom)
-    (hEt : ∀ {Y T X' : Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [Flat fY]
-      [LocallyOfFinitePresentation fY] [Flat f'] [LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
-      [Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm)
+    (hEt : ∀ {Y T X' : AlgebraicGeometry.Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [AlgebraicGeometry.Flat fY]
+      [AlgebraicGeometry.LocallyOfFinitePresentation fY] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
+      [AlgebraicGeometry.Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm)
     {U V : Space.SmallEtale B integerBase hZ F.total.obj} (g : V ⟶ U) :
-    (Scheme.Modules.pullback (Space.chartSchemeMap g)).obj (F.chartDualizingSheaf U) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback (Space.chartSchemeMap g)).obj (F.chartDualizingSheaf U) ≅
       F.chartDualizingSheaf V :=
   Scheme.Hom.relDualizingModuleTransition (chartHomChartSquare g).g' (chartHomChartSquare g).g
     (chartHomChartSquare g).comm
@@ -237,9 +240,9 @@ def chartDualizingTransition (hF : Space.IsAtWorstNodalOfRelativeDimensionOne B
 charts.** -/
 theorem isChartSchemeModuleCocycle_chartDualizingTransition
     (hF : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ F.toBase.hom)
-    (hEt : ∀ {Y T X' : Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [Flat fY]
-      [LocallyOfFinitePresentation fY] [Flat f'] [LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
-      [Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
+    (hEt : ∀ {Y T X' : AlgebraicGeometry.Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [AlgebraicGeometry.Flat fY]
+      [AlgebraicGeometry.LocallyOfFinitePresentation fY] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
+      [AlgebraicGeometry.Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
     Space.IsChartSchemeModuleCocycle B integerBase hZ F.total F.chartDualizingSheaf
       (fun g => F.chartDualizingTransition hF hEt g) := by
   intro W V U g h
@@ -251,9 +254,9 @@ nodal family of curves: `ω_{U/S}` on the scheme of every étale chart `U`, with
 transitions of the chart squares of the morphisms of charts. -/
 def dualizingSystem (hF : Space.IsAtWorstNodalOfRelativeDimensionOne B
       integerBase hZ F.toBase.hom)
-    (hEt : ∀ {Y T X' : Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [Flat fY]
-      [LocallyOfFinitePresentation fY] [Flat f'] [LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
-      [Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
+    (hEt : ∀ {Y T X' : AlgebraicGeometry.Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [AlgebraicGeometry.Flat fY]
+      [AlgebraicGeometry.LocallyOfFinitePresentation fY] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
+      [AlgebraicGeometry.Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
     Space.ChartSchemeModuleSystem B integerBase hZ F.total where
   M := F.chartDualizingSheaf
   isQuasicoherent U := by
@@ -268,9 +271,9 @@ def dualizingSystem (hF : Space.IsAtWorstNodalOfRelativeDimensionOne B
 small étale site of the total space glued from the relative dualizing sheaves of the charts. -/
 def gluedRelativeDualizingSheaf (hF : Space.IsAtWorstNodalOfRelativeDimensionOne B
       integerBase hZ F.toBase.hom)
-    (hEt : ∀ {Y T X' : Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [Flat fY]
-      [LocallyOfFinitePresentation fY] [Flat f'] [LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
-      [Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
+    (hEt : ∀ {Y T X' : AlgebraicGeometry.Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [AlgebraicGeometry.Flat fY]
+      [AlgebraicGeometry.LocallyOfFinitePresentation fY] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
+      [AlgebraicGeometry.Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
     Space.Modules.{u, u} B integerBase hZ F.total.obj F.total.property :=
   (F.dualizingSystem hF hEt).glue
 
@@ -278,9 +281,9 @@ def gluedRelativeDualizingSheaf (hF : Space.IsAtWorstNodalOfRelativeDimensionOne
 étale ringed site of the total space: its chart modules are invertible. -/
 theorem isInvertible_relativeDualizingSheaf (hF : Space.IsAtWorstNodalOfRelativeDimensionOne B
       integerBase hZ F.toBase.hom)
-    (hEt : ∀ {Y T X' : Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [Flat fY]
-      [LocallyOfFinitePresentation fY] [Flat f'] [LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
-      [Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
+    (hEt : ∀ {Y T X' : AlgebraicGeometry.Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T} [AlgebraicGeometry.Flat fY]
+      [AlgebraicGeometry.LocallyOfFinitePresentation fY] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f'] (e : X' ⟶ Y)
+      [AlgebraicGeometry.Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T), Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm) :
     Stacks.SheafOfModules.IsInvertible (Space.structurePresheaf B integerBase hZ F.total.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.smallEtaleRingedSite B integerBase hZ F.total.obj F.total.property).O)).property
@@ -290,3 +293,4 @@ theorem isInvertible_relativeDualizingSheaf (hF : Space.IsAtWorstNodalOfRelative
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

@@ -110,7 +110,7 @@ namespace Stacks.AlgebraPullbackQcoh
 section Unit
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
-  {R R' : Sheaf J RingCat.{u}}
+  {R R' : CategoryTheory.Sheaf J RingCat.{u}}
 
 /-- **The morphism `unit R ⟶ (restrictScalars ρ).obj (unit R')` attached to a morphism
 `ρ : R ⟶ R'` of sheaves of rings.**  On sections it is `ρ`; it is linear because `ρ` is

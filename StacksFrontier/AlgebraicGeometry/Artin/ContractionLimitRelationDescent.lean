@@ -32,13 +32,15 @@ relation `R ⊆ N ×_V N` (reflexivity, symmetry, transitivity) from the limit t
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace CategoryTheory.IsPullback
+open scoped _root_.CategoryTheory.IsPullback
 
 variable {C : Type*} [Category C] {P X Y Z : C} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z}
   {g : Y ⟶ Z}
@@ -75,17 +77,18 @@ noncomputable abbrev relTrans : pullback (ι ≫ prod.snd) (ι ≫ prod.fst) ⟶
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type u} [Category.{u} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-  (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-  [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+  (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+  [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
 
 include hc in
 /-- **A factorization through a closed immersion over the limit exists at a stage.** -/
 theorem exists_factor_baseChange_of_isClosedImmersion (i₀ : I)
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
-    {X₀ P₀ R₀ : Over (D.obj i₀)} (ι : R₀ ⟶ P₀) [IsClosedImmersion ι.left]
-    [LocallyOfFinitePresentation ι.left] (φ : X₀ ⟶ P₀) [CompactSpace X₀.left]
+    {X₀ P₀ R₀ : Over (D.obj i₀)} (ι : R₀ ⟶ P₀) [AlgebraicGeometry.IsClosedImmersion ι.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation ι.left] (φ : X₀ ⟶ P₀) [CompactSpace X₀.left]
     [QuasiSeparatedSpace X₀.left]
     (hlim : ∃ ψ, ψ ≫ (Over.pullback (c.π.app i₀)).map ι = (Over.pullback (c.π.app i₀)).map φ) :
     ∃ (i : I) (g : i ⟶ i₀) (ψ : (Over.pullback (D.map g)).obj X₀ ⟶
@@ -97,17 +100,17 @@ theorem exists_factor_baseChange_of_isClosedImmersion (i₀ : I)
   let π₂ : Q₀ ⟶ R₀ := pullback.snd φ ι
   have hsq : IsPullback π₁ π₂ φ ι := IsPullback.of_hasPullback φ ι
   have hsqS : IsPullback π₁.left π₂.left φ.left ι.left := hsq.map (Over.forget _)
-  have : IsClosedImmersion π₁.left :=
-    MorphismProperty.of_isPullback (P := @IsClosedImmersion) hsqS.flip inferInstance
-  have : LocallyOfFinitePresentation π₁.left :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hsqS.flip inferInstance
-  have : CompactSpace Q₀.left := QuasiCompact.compactSpace_of_compactSpace π₁.left
-  have : QuasiSeparatedSpace Q₀.left := quasiSeparatedSpace_of_quasiSeparated π₁.left
+  have : AlgebraicGeometry.IsClosedImmersion π₁.left :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsClosedImmersion) hsqS.flip inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation π₁.left :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hsqS.flip inferInstance
+  have : CompactSpace Q₀.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace π₁.left
+  have : QuasiSeparatedSpace Q₀.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated π₁.left
   obtain ⟨ψ, hψ⟩ := hlim
   have hF : IsIso ((Over.pullback (c.π.app i₀)).map π₁) := by
     have h := hsq.map (Over.pullback (c.π.app i₀))
     have : Mono ((Over.pullback (c.π.app i₀)).map ι) := inferInstance
-    exact h.isIso_fst_of_mono_of_factors hψ
+    exact (CategoryTheory.IsPullback.isIso_fst_of_mono_of_factors h hψ)
   have : IsIso ((Over.pullback (c.π.app i₀)).map π₁).left :=
     inferInstanceAs (IsIso ((Over.forget _).map ((Over.pullback (c.π.app i₀)).map π₁)))
   obtain ⟨i, g, hg⟩ := exists_isIso_baseChange_of_isIso_limitBaseChange D c hc i₀ Q₀ X₀ π₁
@@ -117,7 +120,7 @@ theorem exists_factor_baseChange_of_isClosedImmersion (i₀ : I)
   refine ⟨i, g, inv ((Over.pullback (D.map g)).map π₁) ≫ (Over.pullback (D.map g)).map π₂, ?_⟩
   rw [Category.assoc, ← Functor.map_comp, ← hsq.w, Functor.map_comp, IsIso.inv_hom_id_assoc]
 
-omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] in
+omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] in
 /-- **A limit isomorphism of `π₁ : φ⁻¹(R₀) ⟶ X₀`** from a factorization over the limit: the
 pullback of a monomorphism along a map factoring through it is an isomorphism. -/
 theorem isIso_pullback_fst_left_of_factor (i₀ : I) {X₀ P₀ R₀ : Over (D.obj i₀)} (ι : R₀ ⟶ P₀)
@@ -127,12 +130,12 @@ theorem isIso_pullback_fst_left_of_factor (i₀ : I) {X₀ P₀ R₀ : Over (D.o
       (Over.pullback (c.π.app i₀)).map φ) :
     IsIso ((Over.pullback (c.π.app i₀)).map (pullback.fst φ ι)).left := by
   have : IsIso ((Over.pullback (c.π.app i₀)).map (pullback.fst φ ι)) :=
-    ((IsPullback.of_hasPullback φ ι).map (Over.pullback (c.π.app i₀))).isIso_fst_of_mono_of_factors
-      hψ
+    (CategoryTheory.IsPullback.isIso_fst_of_mono_of_factors ((IsPullback.of_hasPullback φ ι).map (Over.pullback (c.π.app i₀)))
+      hψ)
   exact inferInstanceAs (IsIso ((Over.forget (c.pt)).map
     ((Over.pullback (c.π.app i₀)).map (pullback.fst φ ι))))
 
-omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] in
+omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] in
 /-- **From an isomorphism of `π₁ : φ⁻¹(R₀) ⟶ X₀` at a stage, a factorization at that stage.** -/
 theorem exists_factor_of_isIso_pullback_fst_left {i₀ k : I} (g : k ⟶ i₀)
     {X₀ P₀ R₀ : Over (D.obj i₀)} (ι : R₀ ⟶ P₀) (φ : X₀ ⟶ P₀)
@@ -152,23 +155,23 @@ include hc in
 form used by `AlgebraicGeometry.common_stage_of_finite`. -/
 theorem exists_isIso_pullback_fst_left (i₀ : I)
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
-    {X₀ P₀ R₀ : Over (D.obj i₀)} (ι : R₀ ⟶ P₀) [QuasiCompact ι.left] [QuasiSeparated ι.left]
-    [LocallyOfFinitePresentation ι.left] [Mono ((Over.pullback (c.π.app i₀)).map ι)]
+    {X₀ P₀ R₀ : Over (D.obj i₀)} (ι : R₀ ⟶ P₀) [AlgebraicGeometry.QuasiCompact ι.left] [AlgebraicGeometry.QuasiSeparated ι.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation ι.left] [Mono ((Over.pullback (c.π.app i₀)).map ι)]
     (φ : X₀ ⟶ P₀) [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     (hlim : ∃ ψ, ψ ≫ (Over.pullback (c.π.app i₀)).map ι = (Over.pullback (c.π.app i₀)).map φ) :
     ∃ a : Over i₀, IsIso ((Over.pullback (D.map a.hom)).map (pullback.fst φ ι)).left := by
   have hsqS : IsPullback (pullback.fst φ ι).left (pullback.snd φ ι).left φ.left ι.left :=
     (IsPullback.of_hasPullback φ ι).map (Over.forget _)
-  have : QuasiCompact (pullback.fst φ ι).left :=
-    MorphismProperty.of_isPullback (P := @QuasiCompact) hsqS.flip inferInstance
-  have : LocallyOfFinitePresentation (pullback.fst φ ι).left :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hsqS.flip inferInstance
+  have : AlgebraicGeometry.QuasiCompact (pullback.fst φ ι).left :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact) hsqS.flip inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (pullback.fst φ ι).left :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hsqS.flip inferInstance
   have : CompactSpace (pullback φ ι).left :=
-    QuasiCompact.compactSpace_of_compactSpace (pullback.fst φ ι).left
-  have : QuasiSeparated (pullback.fst φ ι).left :=
-    MorphismProperty.of_isPullback (P := @QuasiSeparated) hsqS.flip inferInstance
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst φ ι).left
+  have : AlgebraicGeometry.QuasiSeparated (pullback.fst φ ι).left :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiSeparated) hsqS.flip inferInstance
   have : QuasiSeparatedSpace (pullback φ ι).left :=
-    quasiSeparatedSpace_of_quasiSeparated (pullback.fst φ ι).left
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst φ ι).left
   obtain ⟨ψ, hψ⟩ := hlim
   have := isIso_pullback_fst_left_of_factor D c i₀ ι φ hψ
   obtain ⟨i, g, hg⟩ := exists_isIso_baseChange_of_isIso_limitBaseChange D c hc i₀ _ X₀
@@ -177,10 +180,10 @@ theorem exists_isIso_pullback_fst_left (i₀ : I)
 
 section Relation
 
-omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] in
+omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] in
 /-- A property of morphisms stable under base change, holding for the base change to a stage
 `b` over `i₀`, holds for the base change to any later stage `a ⟶ b`. -/
-theorem prop_overPullback_map_of_hom {i₀ : I} (P : MorphismProperty Scheme.{u})
+theorem prop_overPullback_map_of_hom {i₀ : I} (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] {X Y : Over (D.obj i₀)} (f : X ⟶ Y) {a b : Over i₀} (g : a ⟶ b)
     (h : P ((Over.pullback (D.map b.hom)).map f).left) :
     P ((Over.pullback (D.map a.hom)).map f).left := by
@@ -203,26 +206,26 @@ theorem exists_stage_relation
     [QuasiSeparatedSpace (N₀ ⨯ N₀).left]
     [CompactSpace (pullback (ι₀ ≫ prod.snd) (ι₀ ≫ prod.fst)).left]
     [QuasiSeparatedSpace (pullback (ι₀ ≫ prod.snd) (ι₀ ≫ prod.fst)).left]
-    [LocallyOfFinitePresentation ι₀.left] [LocallyOfFinitePresentation (ι₀ ≫ prod.fst).left]
-    [LocallyOfFinitePresentation (ι₀ ≫ prod.snd).left]
-    (hci : IsClosedImmersion ((Over.pullback (c.π.app i₀)).map ι₀).left)
-    (het₁ : Etale ((Over.pullback (c.π.app i₀)).map (ι₀ ≫ prod.fst)).left)
-    (het₂ : Etale ((Over.pullback (c.π.app i₀)).map (ι₀ ≫ prod.snd)).left)
+    [AlgebraicGeometry.LocallyOfFinitePresentation ι₀.left] [AlgebraicGeometry.LocallyOfFinitePresentation (ι₀ ≫ prod.fst).left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation (ι₀ ≫ prod.snd).left]
+    (hci : AlgebraicGeometry.IsClosedImmersion ((Over.pullback (c.π.app i₀)).map ι₀).left)
+    (het₁ : AlgebraicGeometry.Etale ((Over.pullback (c.π.app i₀)).map (ι₀ ≫ prod.fst)).left)
+    (het₂ : AlgebraicGeometry.Etale ((Over.pullback (c.π.app i₀)).map (ι₀ ≫ prod.snd)).left)
     (hrefl : ∃ ψ, ψ ≫ (Over.pullback (c.π.app i₀)).map ι₀ =
-      (Over.pullback (c.π.app i₀)).map (relRefl N₀))
+      (Over.pullback (c.π.app i₀)).map (CategoryTheory.Limits.relRefl N₀))
     (hsymm : ∃ ψ, ψ ≫ (Over.pullback (c.π.app i₀)).map ι₀ =
-      (Over.pullback (c.π.app i₀)).map (relSymm ι₀))
+      (Over.pullback (c.π.app i₀)).map (CategoryTheory.Limits.relSymm ι₀))
     (htrans : ∃ ψ, ψ ≫ (Over.pullback (c.π.app i₀)).map ι₀ =
-      (Over.pullback (c.π.app i₀)).map (relTrans ι₀)) :
+      (Over.pullback (c.π.app i₀)).map (CategoryTheory.Limits.relTrans ι₀)) :
     ∃ a : Over i₀,
-      IsClosedImmersion ((Over.pullback (D.map a.hom)).map ι₀).left ∧
-      Etale ((Over.pullback (D.map a.hom)).map (ι₀ ≫ prod.fst)).left ∧
-      Etale ((Over.pullback (D.map a.hom)).map (ι₀ ≫ prod.snd)).left ∧
-      IsIso ((Over.pullback (D.map a.hom)).map (pullback.fst (relRefl N₀) ι₀)).left ∧
-      IsIso ((Over.pullback (D.map a.hom)).map (pullback.fst (relSymm ι₀) ι₀)).left ∧
-      IsIso ((Over.pullback (D.map a.hom)).map (pullback.fst (relTrans ι₀) ι₀)).left := by
+      AlgebraicGeometry.IsClosedImmersion ((Over.pullback (D.map a.hom)).map ι₀).left ∧
+      AlgebraicGeometry.Etale ((Over.pullback (D.map a.hom)).map (ι₀ ≫ prod.fst)).left ∧
+      AlgebraicGeometry.Etale ((Over.pullback (D.map a.hom)).map (ι₀ ≫ prod.snd)).left ∧
+      IsIso ((Over.pullback (D.map a.hom)).map (pullback.fst (CategoryTheory.Limits.relRefl N₀) ι₀)).left ∧
+      IsIso ((Over.pullback (D.map a.hom)).map (pullback.fst (CategoryTheory.Limits.relSymm ι₀) ι₀)).left ∧
+      IsIso ((Over.pullback (D.map a.hom)).map (pullback.fst (CategoryTheory.Limits.relTrans ι₀) ι₀)).left := by
   -- the closed immersion at a stage
-  have : LocallyOfFiniteType ι₀.left := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType ι₀.left := inferInstance
   obtain ⟨k₀, g₀, hg₀⟩ := exists_isClosedImmersion_baseChange_of_isLimit D c hc i₀ R₀ _ ι₀
   -- the étale projections at a stage
   obtain ⟨a₁, ha₁⟩ := exists_etale_pullback_of_isLimit D c hc i₀ R₀ N₀ (ι₀ ≫ prod.fst)
@@ -231,25 +234,25 @@ theorem exists_stage_relation
   have : Mono ((Over.pullback (c.π.app i₀)).map ι₀) :=
     (Over.forget _).mono_of_mono_map
       (inferInstanceAs (Mono ((Over.pullback (c.π.app i₀)).map ι₀).left))
-  have : QuasiCompact ι₀.left := quasiCompact_of_compactSpace ι₀.left
-  have : QuasiSeparated ι₀.left := QuasiSeparated.of_quasiSeparatedSpace ι₀.left
-  obtain ⟨a₃, ha₃⟩ := exists_isIso_pullback_fst_left D c hc i₀ ι₀ (relRefl N₀) hrefl
-  obtain ⟨a₄, ha₄⟩ := exists_isIso_pullback_fst_left D c hc i₀ ι₀ (relSymm ι₀) hsymm
-  obtain ⟨a₅, ha₅⟩ := exists_isIso_pullback_fst_left D c hc i₀ ι₀ (relTrans ι₀) htrans
+  have : AlgebraicGeometry.QuasiCompact ι₀.left := AlgebraicGeometry.quasiCompact_of_compactSpace ι₀.left
+  have : AlgebraicGeometry.QuasiSeparated ι₀.left := AlgebraicGeometry.QuasiSeparated.of_quasiSeparatedSpace ι₀.left
+  obtain ⟨a₃, ha₃⟩ := exists_isIso_pullback_fst_left D c hc i₀ ι₀ (CategoryTheory.Limits.relRefl N₀) hrefl
+  obtain ⟨a₄, ha₄⟩ := exists_isIso_pullback_fst_left D c hc i₀ ι₀ (CategoryTheory.Limits.relSymm ι₀) hsymm
+  obtain ⟨a₅, ha₅⟩ := exists_isIso_pullback_fst_left D c hc i₀ ι₀ (CategoryTheory.Limits.relTrans ι₀) htrans
   -- a common stage
   let Q : Over i₀ → Fin 6 → Prop := fun a => ![
-    IsClosedImmersion ((Over.pullback (D.map a.hom)).map ι₀).left,
-    Etale ((Over.pullback (D.map a.hom)).map (ι₀ ≫ prod.fst)).left,
-    Etale ((Over.pullback (D.map a.hom)).map (ι₀ ≫ prod.snd)).left,
-    IsIso ((Over.pullback (D.map a.hom)).map (pullback.fst (relRefl N₀) ι₀)).left,
-    IsIso ((Over.pullback (D.map a.hom)).map (pullback.fst (relSymm ι₀) ι₀)).left,
-    IsIso ((Over.pullback (D.map a.hom)).map (pullback.fst (relTrans ι₀) ι₀)).left]
+    AlgebraicGeometry.IsClosedImmersion ((Over.pullback (D.map a.hom)).map ι₀).left,
+    AlgebraicGeometry.Etale ((Over.pullback (D.map a.hom)).map (ι₀ ≫ prod.fst)).left,
+    AlgebraicGeometry.Etale ((Over.pullback (D.map a.hom)).map (ι₀ ≫ prod.snd)).left,
+    IsIso ((Over.pullback (D.map a.hom)).map (pullback.fst (CategoryTheory.Limits.relRefl N₀) ι₀)).left,
+    IsIso ((Over.pullback (D.map a.hom)).map (pullback.fst (CategoryTheory.Limits.relSymm ι₀) ι₀)).left,
+    IsIso ((Over.pullback (D.map a.hom)).map (pullback.fst (CategoryTheory.Limits.relTrans ι₀) ι₀)).left]
   obtain ⟨a, ha⟩ := common_stage_of_finite i₀ Q
     (fun {a b} g j hj => by
       fin_cases j
-      · exact prop_overPullback_map_of_hom D (@IsClosedImmersion) ι₀ g hj
-      · exact prop_overPullback_map_of_hom D (@Etale) _ g hj
-      · exact prop_overPullback_map_of_hom D (@Etale) _ g hj
+      · exact prop_overPullback_map_of_hom D (@AlgebraicGeometry.IsClosedImmersion) ι₀ g hj
+      · exact prop_overPullback_map_of_hom D (@AlgebraicGeometry.Etale) _ g hj
+      · exact prop_overPullback_map_of_hom D (@AlgebraicGeometry.Etale) _ g hj
       · exact prop_overPullback_map_of_hom D (MorphismProperty.isomorphisms _) _ g hj
       · exact prop_overPullback_map_of_hom D (MorphismProperty.isomorphisms _) _ g hj
       · exact prop_overPullback_map_of_hom D (MorphismProperty.isomorphisms _) _ g hj)
@@ -263,17 +266,17 @@ theorem exists_stage_relation
       · exact ⟨a₅, ha₅⟩)
   exact ⟨a, ha 0, ha 1, ha 2, ha 3, ha 4, ha 5⟩
 
-omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+omit [IsCofiltered I] [EssentiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
   [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)] in
 /-- **The equivalence relation at a stage.** At a stage where the base change of `ι₀` is a
 closed immersion with étale projections and the three test maps factor through it, the two
 projections `s, t` of the base-changed relation are étale and jointly monic, and reflexivity,
 symmetry and transitivity hold, with witnesses. -/
 theorem exists_relationData {k : I} (g : k ⟶ i₀)
-    (hci : IsClosedImmersion ((Over.pullback (D.map g)).map ι₀).left)
-    (hrefl : IsIso ((Over.pullback (D.map g)).map (pullback.fst (relRefl N₀) ι₀)).left)
-    (hsymm : IsIso ((Over.pullback (D.map g)).map (pullback.fst (relSymm ι₀) ι₀)).left)
-    (htrans : IsIso ((Over.pullback (D.map g)).map (pullback.fst (relTrans ι₀) ι₀)).left) :
+    (hci : AlgebraicGeometry.IsClosedImmersion ((Over.pullback (D.map g)).map ι₀).left)
+    (hrefl : IsIso ((Over.pullback (D.map g)).map (pullback.fst (CategoryTheory.Limits.relRefl N₀) ι₀)).left)
+    (hsymm : IsIso ((Over.pullback (D.map g)).map (pullback.fst (CategoryTheory.Limits.relSymm ι₀) ι₀)).left)
+    (htrans : IsIso ((Over.pullback (D.map g)).map (pullback.fst (CategoryTheory.Limits.relTrans ι₀) ι₀)).left) :
     let G := Over.pullback (D.map g)
     let sR := G.map (ι₀ ≫ prod.fst)
     let tR := G.map (ι₀ ≫ prod.snd)
@@ -301,15 +304,15 @@ theorem exists_relationData {k : I} (g : k ⟶ i₀)
     apply hjm
     · rw [Category.assoc, Category.assoc, hfst, h₁]
     · rw [Category.assoc, Category.assoc, hsnd, h₂]
-  · obtain ⟨r, hr⟩ := exists_factor_of_isIso_pullback_fst_left D g ι₀ (relRefl N₀) hrefl
+  · obtain ⟨r, hr⟩ := exists_factor_of_isIso_pullback_fst_left D g ι₀ (CategoryTheory.Limits.relRefl N₀) hrefl
     refine ⟨r, ?_, ?_⟩
     · rw [← hfst, ← Category.assoc, hr, ← G.map_comp, prod.lift_fst, G.map_id]
     · rw [← hsnd, ← Category.assoc, hr, ← G.map_comp, prod.lift_snd, G.map_id]
-  · obtain ⟨σ, hσ⟩ := exists_factor_of_isIso_pullback_fst_left D g ι₀ (relSymm ι₀) hsymm
+  · obtain ⟨σ, hσ⟩ := exists_factor_of_isIso_pullback_fst_left D g ι₀ (CategoryTheory.Limits.relSymm ι₀) hsymm
     refine ⟨σ, ?_, ?_⟩
     · rw [← hfst, ← Category.assoc, hσ, ← G.map_comp, Category.assoc, prod.lift_fst]
     · rw [← hsnd, ← Category.assoc, hσ, ← G.map_comp, Category.assoc, prod.lift_snd]
-  · obtain ⟨τ, hτ⟩ := exists_factor_of_isIso_pullback_fst_left D g ι₀ (relTrans ι₀) htrans
+  · obtain ⟨τ, hτ⟩ := exists_factor_of_isIso_pullback_fst_left D g ι₀ (CategoryTheory.Limits.relTrans ι₀) htrans
     let e := PreservesPullback.iso G (ι₀ ≫ prod.snd) (ι₀ ≫ prod.fst)
     refine ⟨e.inv ≫ τ, ?_, ?_⟩
     · calc (e.inv ≫ τ) ≫ sR = e.inv ≫ ((τ ≫ G.map ι₀) ≫ G.map prod.fst) := by
@@ -330,3 +333,4 @@ end Relation
 end AlgebraicGeometry
 
 end
+end Stacks

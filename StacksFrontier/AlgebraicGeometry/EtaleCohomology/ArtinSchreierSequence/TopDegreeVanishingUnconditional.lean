@@ -64,17 +64,17 @@ public theorem subsingleton_etaleH_constantZMod_of_isAlgClosed_unconditional {p 
   rcases Nat.lt_or_ge q (d + 2) with hq₂ | hq₂
   · obtain rfl : q = d + 1 := by omega
     have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    have hO : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+    have hO : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
       Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
     refine subsingleton_sheafH_X₁_of_shortExact_of_surjective
       (constantArtinSchreierSequence_shortExact.{u, 0} X hpp hX) d (d + 1) rfl
       (surjective_sheafH_map_artinSchreierMap.{u, 0} hpp k f hX d
-        (finiteDimensional_cohomologyOverField_of_topologicalKrullDim_le k d f inferInstance
+        (AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_topologicalKrullDim_le k d f inferInstance
           inferInstance inferInstance hd _ hO))
       (subsingleton_sheafH_additiveSheaf_of_isZero_hgroup_unconditional.{w, 0} X (d + 1) (by omega)
         ?_)
-    exact (isZero_cohomologyOverField_iff_isZero_hgroup k f _ (d + 1)).mp
-      (_root_.AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_le' k f _ hd
+    exact (AlgebraicGeometry.isZero_cohomologyOverField_iff_isZero_hgroup k f _ (d + 1)).mp
+      (AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_le' k f _ hd
         (by omega))
   · exact subsingleton_etaleH_constantZMod_of_topologicalKrullDim_le_unconditional p X hX d hd q hq₂
 

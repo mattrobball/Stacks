@@ -34,6 +34,7 @@ beyond the basic opens, and it is all that the descent of a "for general `v`" as
 such an assertion being monotone in the open.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace
@@ -41,6 +42,7 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.AffineSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.AffineSpace
 
 attribute [local instance] MvPolynomial.algebraMvPolynomial
 
@@ -86,15 +88,15 @@ open `U₀ ⊂ 𝔸^n_k` whose preimage under `π : 𝔸^n_K ⟶ 𝔸^n_k` is co
 This is the missing input to the descent of a "for general `v`" assertion from `𝔸^n_K` back to
 `𝔸^n_k`. -/
 theorem exists_nonempty_preimage_map_le {n : Type u} (k K : Type u) [Field k] [Field K]
-    [Algebra k K] [Algebra.IsAlgebraic k K] (U : (𝔸(n; Spec (.of K))).Opens)
+    [Algebra k K] [Algebra.IsAlgebraic k K] (U : (𝔸(n; AlgebraicGeometry.Spec (.of K))).Opens)
     (hU : U.carrier.Nonempty) :
-    ∃ U₀ : (𝔸(n; Spec (.of k))).Opens, U₀.carrier.Nonempty ∧
-      map n (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⁻¹ᵁ U₀ ≤ U := by
+    ∃ U₀ : (𝔸(n; AlgebraicGeometry.Spec (.of k))).Opens, U₀.carrier.Nonempty ∧
+      AlgebraicGeometry.AffineSpace.map n (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) ⁻¹ᵁ U₀ ≤ U := by
   classical
-  set eK := SpecIso n (CommRingCat.of K) with heK
-  set ek := SpecIso n (CommRingCat.of k) with hek
+  set eK := AlgebraicGeometry.AffineSpace.SpecIso n (CommRingCat.of K) with heK
+  set ek := AlgebraicGeometry.AffineSpace.SpecIso n (CommRingCat.of k) with hek
   have hKid : ∀ y, eK.inv.base (eK.hom.base y) = y := fun y =>
-    (Scheme.homeoOfIso eK).symm_apply_apply y
+    (AlgebraicGeometry.Scheme.homeoOfIso eK).symm_apply_apply y
   -- `U` read as an open subset of `Spec (MvPolynomial n K)`, which is nonempty.
   have hWne : (eK.inv ⁻¹ᵁ U).carrier.Nonempty := by
     obtain ⟨x, hx⟩ := hU
@@ -106,9 +108,9 @@ theorem exists_nonempty_preimage_map_le {n : Type u} (k K : Type u) [Field k] [F
     exists_ne_zero_forall_mem_of_isAlgebraic k K (W := (eK.inv ⁻¹ᵁ U).carrier)
         (eK.inv ⁻¹ᵁ U).is_open' hWne
   -- `π` is the spectrum of `MvPolynomial.map`, conjugated by the two identifications.
-  have hcomp : map n (Spec.map (CommRingCat.ofHom (algebraMap k K))) ≫ ek.hom =
-      eK.hom ≫ Spec.map (CommRingCat.ofHom (MvPolynomial.map (algebraMap k K))) := by
-    rw [heK, hek, map_SpecMap]
+  have hcomp : AlgebraicGeometry.AffineSpace.map n (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) ≫ ek.hom =
+      eK.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.map (algebraMap k K))) := by
+    rw [heK, hek, AlgebraicGeometry.AffineSpace.map_SpecMap]
     simp
   refine ⟨ek.hom ⁻¹ᵁ PrimeSpectrum.basicOpen h, ?_, ?_⟩
   · -- `D(h)` is nonempty because `MvPolynomial n k` is a domain, and `ek.hom` is a homeomorphism.
@@ -116,13 +118,13 @@ theorem exists_nonempty_preimage_map_le {n : Type u} (k K : Type u) [Field k] [F
       rw [Ne, PrimeSpectrum.basicOpen_eq_bot_iff]
       simpa using hh0
     exact Set.Nonempty.preimage ((Opens.ne_bot_iff_nonempty _).mp hbot)
-      (Scheme.homeoOfIso ek).surjective
+      (AlgebraicGeometry.Scheme.homeoOfIso ek).surjective
   · -- `π⁻¹ D(h) = D(h_K)`, and `h_K` lies in the ideal cutting out the complement of `U`.
     intro p hp
-    have hpt : ek.hom ((map n (Spec.map (CommRingCat.ofHom (algebraMap k K)))) p) =
-        (Spec.map (CommRingCat.ofHom (MvPolynomial.map (algebraMap k K)))) (eK.hom p) := by
-      rw [← Scheme.Hom.comp_apply, hcomp, Scheme.Hom.comp_apply]
-    replace hp : ek.hom ((map n (Spec.map (CommRingCat.ofHom (algebraMap k K)))) p) ∈
+    have hpt : ek.hom ((AlgebraicGeometry.AffineSpace.map n (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) p) =
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.map (algebraMap k K)))) (eK.hom p) := by
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomp, AlgebraicGeometry.Scheme.Hom.comp_apply]
+    replace hp : ek.hom ((AlgebraicGeometry.AffineSpace.map n (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) p) ∈
       PrimeSpectrum.basicOpen h := hp
     rw [hpt] at hp
     have hnot : MvPolynomial.map (algebraMap k K) h ∉ (eK.hom p).asIdeal := by
@@ -135,3 +137,4 @@ theorem exists_nonempty_preimage_map_le {n : Type u} (k K : Type u) [Field k] [F
 end AlgebraicGeometry.AffineSpace
 
 end
+end Stacks

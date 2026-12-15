@@ -78,18 +78,18 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
 `Stacks.SheafOfModules.isIso_derivedTensorDualToSheafHom_self` being discharged at an object
 that `Stacks.SheafOfModules.not_isZero_derivedStructureSheaf` shows is not zero. -/
 theorem isIso_derivedTensorDualToSheafHom_self_derivedStructureSheaf :
-    IsIso (derivedTensorDualToSheafHom Rc (RingedSite.derivedStructureSheaf (ringedSite Rc))
-      (RingedSite.derivedStructureSheaf (ringedSite Rc))) :=
-  isIso_derivedTensorDualToSheafHom_self Rc (RingedSite.derivedStructureSheaf (ringedSite Rc))
+    IsIso (derivedTensorDualToSheafHom Rc (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))
+      (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) :=
+  isIso_derivedTensorDualToSheafHom_self Rc (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))
     (isPerfect_derivedStructureSheaf Rc)
 
 /-- **The coevaluation of Example 0FPC at `O_X[0]`**, `η : O_X ⟶ O_X ⊗^L_{O_X} (O_X)^∨`. -/
 def derivedDualCoevaluation_derivedStructureSheaf :
     letI := derivedMonoidalStructure Rc
     𝟙_ (DerivedCategory (StructureSheafModules Rc)) ⟶
-      RingedSite.derivedStructureSheaf (ringedSite Rc) ⊗
-        derivedDual Rc (RingedSite.derivedStructureSheaf (ringedSite Rc)) :=
-  derivedDualCoevaluation Rc (RingedSite.derivedStructureSheaf (ringedSite Rc))
+      AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc) ⊗
+        derivedDual Rc (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) :=
+  derivedDualCoevaluation Rc (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))
     (isPerfect_derivedStructureSheaf Rc)
 
 /-- **The defining property of the coevaluation, at `O_X[0]`.** The source's "sending `1` to the
@@ -97,13 +97,13 @@ section corresponding to `id_K`" at `K = O_X[0]`: this is the equation that pins
 at an object the library proves is not a zero object, so the clause is not discharged by
 vanishing. -/
 theorem derivedDualCoevaluation_comp_derivedStructureSheaf :
-    derivedDualCoevaluation Rc (RingedSite.derivedStructureSheaf (ringedSite Rc))
+    derivedDualCoevaluation Rc (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))
           (isPerfect_derivedStructureSheaf Rc) ≫
-        derivedTensorDualToSheafHom Rc (RingedSite.derivedStructureSheaf (ringedSite Rc))
-          (RingedSite.derivedStructureSheaf (ringedSite Rc)) =
-      RingedSite.derivedIdentitySection (ringedSite Rc)
-        (RingedSite.derivedStructureSheaf (ringedSite Rc)) :=
-  derivedDualCoevaluation_comp Rc (RingedSite.derivedStructureSheaf (ringedSite Rc))
+        derivedTensorDualToSheafHom Rc (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) =
+      AlgebraicGeometry.RingedSite.derivedIdentitySection (ringedSite Rc)
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) :=
+  derivedDualCoevaluation_comp Rc (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))
     (isPerfect_derivedStructureSheaf Rc)
 
 end Stacks.SheafOfModules

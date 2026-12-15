@@ -43,13 +43,15 @@ size, which for a site with objects in `Type u` and morphisms in `Type v` means 
 * [Stacks Project, Tag 099B](https://stacks.math.columbia.edu/tag/099B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
   (𝓘 : SheafOfModules.Submodule
@@ -81,3 +83,4 @@ def moduleEquivFinitelyGeneratedLocus
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

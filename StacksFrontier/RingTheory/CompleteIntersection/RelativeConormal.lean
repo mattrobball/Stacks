@@ -81,9 +81,10 @@ one over `p = 𝔮' ∩ R`, being a base change of it along the residue field ex
   one part is `Ideal.free_and_finrank_cotangent_of_isWeaklyRegular`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open MvPolynomial TensorProduct
+open _root_.MvPolynomial _root_.TensorProduct
 
 universe u
 
@@ -459,7 +460,7 @@ private lemma exists_descent {R : Type u} [CommRing R] [Finite ι] (f : Fin c �
   have hfam : (fun j ↦ MvPolynomial.map
       ((algebraMap R (Q.under R).ResidueField).comp (algebraMap R₀ R)) (g₀ (Sum.inl j))) =
       fun j ↦ MvPolynomial.map (algebraMap R (Q.under R).ResidueField) (f j) :=
-    funext fun j ↦ by rw [← MvPolynomial.map_map, hf]
+    _root_.funext fun j ↦ by rw [← MvPolynomial.map_map, hf]
   have hdim₀ := ringKrullDim_fiber_le_of_algebraMap (R₀ := R₀) (R := R) _ (Q.under R)
     (by rw [hfam]; exact hdim)
   exact ⟨↥R₀, inferInstance, inferInstance, fun j ↦ g₀ (Sum.inl j), fun j ↦ g₀ (Sum.inr j),
@@ -830,7 +831,7 @@ private lemma exists_notMem_mul_mem {R : Type*} [CommRing R] {ι : Type*} [Finit
   refine ⟨MvPolynomial.map (algebraMap R₀ R) t, ht, ?_⟩
   have := Ideal.mem_map_of_mem (MvPolynomial.map (algebraMap R₀ R)) hmem₀
   rw [Ideal.map_span, ← Set.range_comp, show (MvPolynomial.map (algebraMap R₀ R)) ∘ f₀ = f from
-    funext hf, map_mul, haa] at this
+    _root_.funext hf, map_mul, haa] at this
   exact this
 
 
@@ -911,7 +912,7 @@ private lemma span_relation_le_comap (q : Ideal S) :
 
 /-- For a relative global complete intersection, the fibre `κ(p)[xᵢ]/(f̄)` over the prime `p` of
 `R` below any prime of `S` has dimension `n - c`, written additively. -/
-private lemma ringKrullDim_quotient_add_eq [Finite ι] [P.IsRelativeGlobalCompleteIntersection]
+private lemma ringKrullDim_quotient_add_eq [Finite ι] [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)]
     (q : Ideal S)
     [q.IsPrime] :
     ringKrullDim
@@ -930,7 +931,7 @@ private lemma ringKrullDim_quotient_add_eq [Finite ι] [P.IsRelativeGlobalComple
   have hnt : Nontrivial (((q.comap (algebraMap P.Ring S)).under R).Fiber S) :=
     PrimeSpectrum.nonempty_iff_nontrivial.1
       ⟨PrimeSpectrum.primesOverOrderIsoFiber R S _ ⟨q, ⟨‹_›, ‹_›⟩⟩⟩
-  have h := ‹P.IsRelativeGlobalCompleteIntersection›.ringKrullDim_fiber_add_card_eq_card _ hnt
+  have h := ‹(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)›.ringKrullDim_fiber_add_card_eq_card _ hnt
   rwa [Nat.card_eq_fintype_card, Fintype.card_fin] at h
 
 end Presentation
@@ -946,7 +947,7 @@ clause included, for the list of images of `f_1, …, f_c` in `Localization.AtPr
 `𝔮' = 𝔮 ∩ R[x_1, …, x_n]`."]
 theorem Algebra.Presentation.isRegular_localization_relation {R : Type*} [CommRing R] {S : Type*}
     [CommRing S] [Algebra R S] {ι : Type*} [Finite ι] {c : ℕ}
-    (P : Algebra.Presentation R S ι (Fin c)) [P.IsRelativeGlobalCompleteIntersection]
+    (P : Algebra.Presentation R S ι (Fin c)) [(IsRelativeGlobalCompleteIntersection P)]
     (q : Ideal S) [q.IsPrime] :
     RingTheory.Sequence.IsRegular (Localization.AtPrime (q.comap (algebraMap P.Ring S)))
       ((List.ofFn P.relation).map
@@ -963,7 +964,7 @@ over `R`. -/
 every `i : ℕ` (`List.take` saturates at `c`)."]
 theorem Algebra.Presentation.flat_localization_quotient_relation {R : Type*} [CommRing R]
     {S : Type*} [CommRing S] [Algebra R S] {ι : Type*} [Finite ι] {c : ℕ}
-    (P : Algebra.Presentation R S ι (Fin c)) [P.IsRelativeGlobalCompleteIntersection]
+    (P : Algebra.Presentation R S ι (Fin c)) [(IsRelativeGlobalCompleteIntersection P)]
     (q : Ideal S) [q.IsPrime] (i : ℕ) :
     Module.Flat R (Localization.AtPrime (q.comap (algebraMap P.Ring S)) ⧸
       Ideal.ofList (((List.ofFn P.relation).map
@@ -980,7 +981,7 @@ global complete intersection (Definition 00SP). Then the conormal module `I/I²`
 pinned: its `i`-th vector is the class of the relation `f_i`."]
 theorem Algebra.Presentation.exists_basis_cotangent_relation {R : Type*} [CommRing R] {S : Type*}
     [CommRing S] [Algebra R S] {ι : Type*} [Finite ι] {c : ℕ}
-    (P : Algebra.Presentation R S ι (Fin c)) [P.IsRelativeGlobalCompleteIntersection] :
+    (P : Algebra.Presentation R S ι (Fin c)) [(IsRelativeGlobalCompleteIntersection P)] :
     ∃ b : Module.Basis (Fin c) S P.toExtension.Cotangent,
       ∀ i, b i = Algebra.Extension.Cotangent.mk ⟨P.relation i, P.relation_mem_ker i⟩ := by
   classical
@@ -1048,3 +1049,4 @@ theorem Algebra.Presentation.exists_basis_cotangent_relation {R : Type*} [CommRi
   simp
 
 end
+end Stacks

@@ -62,7 +62,7 @@ open Stacks.BaseAdicFiltration Stacks.Algebraization Stacks.ModuleSkyscraper
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.AlgebraicGeometry.FreenessOverDVR
 
@@ -128,7 +128,7 @@ def adicMul (F : X.Modules) (j e : ℕ) :
 def adicIncl (F : X.Modules) {j m : ℕ} (h : j ≤ m) :
     ((adicFiltration p (Ideal.span {π}) m F).toSheafOfModules : X.Modules) ⟶
       ((adicFiltration p (Ideal.span {π}) j F).toSheafOfModules : X.Modules) :=
-  SheafOfModules.Submodule.homOfLE (adicFiltration_antitone p (Ideal.span {π}) F h)
+  Root.SheafOfModules.Submodule.homOfLE (adicFiltration_antitone p (Ideal.span {π}) F h)
 
 /-- `adicMul` is multiplication by `ϖ ^ e`, read inside `F`. -/
 theorem adicMul_comp_ι (F : X.Modules) (j e : ℕ) :
@@ -245,7 +245,7 @@ theorem isIso_adicMul (F : X.Modules) [F.IsQuasicoherent] {k j : ℕ}
 /-- **The kernel of the stalk of `F ⟶ F / πⁿ F` is `ϖ_xⁿ F_x`**, elementwise. -/
 theorem mem_ker_stalk_adicProj_iff (F : X.Modules) [F.IsQuasicoherent] (x : X) (n : ℕ)
     (z : (modulesStalkFunctor X x).obj F) :
-    ((modulesStalkFunctor X x).map (adicProj p (Ideal.span {π}) n F)).hom z = 0 ↔
+    ((modulesStalkFunctor X x).map (BaseAdicFiltration.adicProj p (Ideal.span {π}) n F)).hom z = 0 ↔
       ∃ v, (X.presheaf.Γgerm x).hom (baseScalarMap p π) ^ n • v = z := by
   rw [← LinearMap.mem_ker, ker_stalk_adicProj, ← range_stalk_adicFiltration_ι]
   exact mem_range_stalk_adicFiltration_ι_iff p π F x n z
@@ -261,7 +261,7 @@ abbrev adicImage (F : X.Modules) (k m : ℕ) :
 def adicReduce (F : X.Modules) (k m : ℕ) :
     ((adicFiltration p (Ideal.span {π}) k F).toSheafOfModules : X.Modules) ⟶
       ((adicImage p π F k m).toSheafOfModules : X.Modules) :=
-  sheafSubmoduleMap (adicProj p (Ideal.span {π}) (k + m) F) _ _
+  sheafSubmoduleMap (BaseAdicFiltration.adicProj p (Ideal.span {π}) (k + m) F) _ _
     (idealPowerMultiple_le_sheafSubmoduleComap _ k _ _ le_rfl)
 
 /-- The reduction is the quotient projection, read inside the ambient sheaves. -/
@@ -270,7 +270,7 @@ theorem adicReduce_comp_ι (F : X.Modules) (k m : ℕ) :
         ((adicImage p π F k m).toSheafOfModules : X.Modules) ⟶ _) =
       ((adicFiltration p (Ideal.span {π}) k F).ι :
         ((adicFiltration p (Ideal.span {π}) k F).toSheafOfModules : X.Modules) ⟶ F) ≫
-        adicProj p (Ideal.span {π}) (k + m) F :=
+        BaseAdicFiltration.adicProj p (Ideal.span {π}) (k + m) F :=
   sheafSubmoduleMap_comp_ι _ _ _ _
 
 /-- On stalks, the reduction is the quotient projection. -/
@@ -279,7 +279,7 @@ theorem stalk_ι_adicReduce (F : X.Modules) (k m : ℕ) (x : X)
       ((adicFiltration p (Ideal.span {π}) k F).toSheafOfModules : X.Modules)) :
     ((modulesStalkFunctor X x).map (adicImage p π F k m).ι).hom
         (((modulesStalkFunctor X x).map (adicReduce p π F k m)).hom y) =
-      ((modulesStalkFunctor X x).map (adicProj p (Ideal.span {π}) (k + m) F)).hom
+      ((modulesStalkFunctor X x).map (BaseAdicFiltration.adicProj p (Ideal.span {π}) (k + m) F)).hom
         (((modulesStalkFunctor X x).map (adicFiltration p (Ideal.span {π}) k F).ι).hom y) := by
   exact stalk_map_comp_eq _ _ _ _ (adicReduce_comp_ι p π F k m) x y
 
@@ -293,11 +293,11 @@ def adicReductionComplex (F : X.Modules) (k m : ℕ) : ShortComplex X.Modules :=
       refine (congrArg (globalSmul (baseScalarMap p π ^ m) _ ≫ ·)
         (adicReduce_comp_ι p π F k m)).trans ?_
       refine (Category.assoc _ _ _).symm.trans ?_
-      refine (congrArg (· ≫ adicProj p (Ideal.span {π}) (k + m) F)
+      refine (congrArg (· ≫ BaseAdicFiltration.adicProj p (Ideal.span {π}) (k + m) F)
         (comp_globalSmul _ ((adicFiltration p (Ideal.span {π}) k F).ι :
           ((adicFiltration p (Ideal.span {π}) k F).toSheafOfModules : X.Modules) ⟶ F)).symm).trans
         ?_
-      refine (congrArg (· ≫ adicProj p (Ideal.span {π}) (k + m) F)
+      refine (congrArg (· ≫ BaseAdicFiltration.adicProj p (Ideal.span {π}) (k + m) F)
         (adicMul_comp_ι p π F k m).symm).trans ?_
       refine (Category.assoc _ _ _).trans ?_
       refine (congrArg (adicMul p π F k m ≫ ·)
@@ -344,7 +344,7 @@ theorem adicReductionComplex_shortExact (F : X.Modules) [F.IsQuasicoherent] {k :
         ((adicFiltration p (Ideal.span {π}) k F).toSheafOfModules : X.Modules))).hom := by
     intro y hy
     rw [LinearMap.mem_ker] at hy
-    have h0 : ((modulesStalkFunctor X x).map (adicProj p (Ideal.span {π}) (k + m) F)).hom
+    have h0 : ((modulesStalkFunctor X x).map (BaseAdicFiltration.adicProj p (Ideal.span {π}) (k + m) F)).hom
         (((modulesStalkFunctor X x).map (adicFiltration p (Ideal.span {π}) k F).ι).hom y) = 0 := by
       rw [← stalk_ι_adicReduce, hy, map_zero]
     obtain ⟨v, hv⟩ := (mem_ker_stalk_adicProj_iff p π F x (k + m) _).1 h0

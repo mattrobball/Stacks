@@ -65,7 +65,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry TopologicalSpace
 open scoped AlgebraicGeometry
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -138,7 +138,7 @@ public theorem idealPowerMultiple_eq_bot (k : ℕ) :
 /-- A morphism into the limit whose `n`-th projection vanishes factors through `I^(n+1)` of the
 limit: that subsheaf is the kernel of the projection. -/
 private theorem exists_factor_of_limitProjection_eq_zero
-    (hI : Scheme.IdealSheafData.IsFiniteType S.I) (n : ℕ) (T : S.X.Modules)
+    (hI : AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType S.I) (n : ℕ) (T : S.X.Modules)
     (f : T ⟶ S.limitModule)
     (hf : f ≫ limit.π S.system (op n) = (0 : T ⟶ S.system.obj (op n))) :
     ∃ g : T ⟶ (idealPowerMultiple S.I (n + 1) S.limitModule).toSheafOfModules,
@@ -157,7 +157,7 @@ private theorem exists_factor_of_limitProjection_eq_zero
 its projections to the terms `F_m`, for `m ≥ n`, factor through `I ^ n F_m`. This is the
 canonical limit description of the ideal-power submodule. -/
 @[stacks 0EI8 "ideal_powers"]
-public theorem idealPowerMultiple_limit (hI : Scheme.IdealSheafData.IsFiniteType S.I) (n : ℕ)
+public theorem idealPowerMultiple_limit (hI : AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType S.I) (n : ℕ)
     (T : S.X.Modules) (f : T ⟶ S.limitModule) :
     (∃ g : T ⟶ (idealPowerMultiple S.I n S.limitModule).toSheafOfModules,
       g ≫ (idealPowerMultiple S.I n S.limitModule).ι = f) ↔

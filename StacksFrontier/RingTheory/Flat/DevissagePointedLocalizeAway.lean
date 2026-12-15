@@ -88,7 +88,7 @@ public theorem topologicalKrullDimAt_preimage_comap_away (X : Set (PrimeSpectrum
   have : IsLocalization.Away (algebraMap R C a) C' := isLocalizationAway_algebraMap a C'
   have hoe : Topology.IsOpenEmbedding (PrimeSpectrum.comap (algebraMap C C')) :=
     PrimeSpectrum.localization_away_isOpenEmbedding C' (algebraMap R C a)
-  exact ((hoe.restrictPreimage X).topologicalKrullDimAt_eq ⟨z, hz⟩).symm
+  exact ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq (hoe.restrictPreimage X) ⟨z, hz⟩)).symm
 
 variable {M M' : Type*} [AddCommGroup M] [Module C M] [Module.Finite C M]
   [AddCommGroup M'] [Module C M'] [Module C' M'] [IsScalarTower C C' M']
@@ -100,8 +100,8 @@ include a f in
 image of the support of `M` under `Spec C_a → Spec C`. -/
 public theorem support_away_eq_preimage :
     Module.support C' M' = PrimeSpectrum.comap (algebraMap C C') ⁻¹' Module.support C M :=
-  (IsLocalizedModule.isBaseChange (Algebra.algebraMapSubmonoid C (Submonoid.powers a)) C'
-    f).support_eq_preimage_comap
+  (IsBaseChange.support_eq_preimage_comap (IsLocalizedModule.isBaseChange (Algebra.algebraMapSubmonoid C (Submonoid.powers a)) C'
+    f))
 
 end AwayAlgebra
 
@@ -435,15 +435,15 @@ end Stacks.Flatness
 
 namespace Module.DevissageStageData.Pointed
 
-variable {R : Type u} [CommRing R] {r : Ideal R} [r.IsPrime] {st : DevissageStageData.{u, w} R r}
+variable {R : Type u} [CommRing R] {r : Ideal R} [r.IsPrime] {st : Stacks.Module.DevissageStageData.{u, w} R r}
   (P : st.Pointed)
 
 /-- The chosen lower prime of a stage contracts to the base prime. -/
-public theorem lowerPrime_comap : P.lowerPrime.comap (algebraMap R st.B) = r :=
+public theorem _root_.Stacks.Module.DevissageStageData.Pointed.lowerPrime_comap : P.lowerPrime.comap (algebraMap R st.B) = r :=
   P.lowerPrime_liesOver.over.symm
 
 /-- The chosen upper prime of a stage contracts to the base prime. -/
-public theorem upperPrime_comap : P.upperPrime.comap (algebraMap R st.A) = r := by
+public theorem _root_.Stacks.Module.DevissageStageData.Pointed.upperPrime_comap : P.upperPrime.comap (algebraMap R st.A) = r := by
   rw [← st.toLeft.comp_algebraMap, ← Ideal.comap_comap]
   exact (congrArg _ P.upperPrime_under).trans P.lowerPrime_comap
 
@@ -453,20 +453,20 @@ namespace Module.CompleteDevissage
 
 variable {R : Type u} {S : Type v} {N : Type w} [CommRing R] [CommRing S] [Algebra R S]
   [Algebra.FiniteType R S] [AddCommGroup N] [Module S N] [Module.Finite S N] {r : Ideal R}
-  [r.IsPrime] (D : CompleteDevissage R S N r) (a : R)
+  [r.IsPrime] (D : Stacks.Module.CompleteDevissage R S N r) (a : R)
 
 
 /-! ### The away-localized stage primes -/
 
 /-- The away-localization of the chosen lower prime of a stage: the ideal it generates in the
 away-localized lower algebra. -/
-public noncomputable def locAwayLowerPrime (i : Fin (D.stepCount + 1))
+public noncomputable def _root_.Stacks.Module.CompleteDevissage.locAwayLowerPrime (i : Fin (D.stepCount + 1))
     (P : (D.stages i).Pointed) : Ideal (D.locAwayB a i) :=
   Ideal.map (algebraMap (D.B i) (D.locAwayB a i)) P.lowerPrime
 
 /-- The away-localization of the chosen upper prime of a stage: the ideal it generates in the
 away-localized upper algebra. -/
-public noncomputable def locAwayUpperPrime (i : Fin (D.stepCount + 1))
+public noncomputable def _root_.Stacks.Module.CompleteDevissage.locAwayUpperPrime (i : Fin (D.stepCount + 1))
     (P : (D.stages i).Pointed) : Ideal (D.locAwayA a i) :=
   Ideal.map (algebraMap (D.A i) (D.locAwayA a i)) P.upperPrime
 
@@ -475,7 +475,7 @@ variable (ha : a ∈ r.primeCompl)
 include ha in
 /-- If `a ∉ r`, the away-localized lower stage prime contracts to the original lower stage prime.
 -/
-public theorem comap_locAwayLowerPrime (i : Fin (D.stepCount + 1)) (P : (D.stages i).Pointed) :
+public theorem _root_.Stacks.Module.CompleteDevissage.comap_locAwayLowerPrime (i : Fin (D.stepCount + 1)) (P : (D.stages i).Pointed) :
     (D.locAwayLowerPrime a i P).comap (algebraMap (D.B i) (D.locAwayB a i)) = P.lowerPrime :=
   IsLocalization.under_map_of_isPrime_disjoint
     (Algebra.algebraMapSubmonoid (D.B i) (Submonoid.powers a)) (D.locAwayB a i)
@@ -485,7 +485,7 @@ public theorem comap_locAwayLowerPrime (i : Fin (D.stepCount + 1)) (P : (D.stage
 include ha in
 /-- If `a ∉ r`, the away-localized upper stage prime contracts to the original upper stage prime.
 -/
-public theorem comap_locAwayUpperPrime (i : Fin (D.stepCount + 1)) (P : (D.stages i).Pointed) :
+public theorem _root_.Stacks.Module.CompleteDevissage.comap_locAwayUpperPrime (i : Fin (D.stepCount + 1)) (P : (D.stages i).Pointed) :
     (D.locAwayUpperPrime a i P).comap (algebraMap (D.A i) (D.locAwayA a i)) = P.upperPrime :=
   IsLocalization.under_map_of_isPrime_disjoint
     (Algebra.algebraMapSubmonoid (D.A i) (Submonoid.powers a)) (D.locAwayA a i)
@@ -494,7 +494,7 @@ public theorem comap_locAwayUpperPrime (i : Fin (D.stepCount + 1)) (P : (D.stage
 
 include ha in
 /-- **The away-localized lower stage prime is prime.** -/
-public theorem locAwayLowerPrime_isPrime (i : Fin (D.stepCount + 1))
+public theorem _root_.Stacks.Module.CompleteDevissage.locAwayLowerPrime_isPrime (i : Fin (D.stepCount + 1))
     (P : (D.stages i).Pointed) : (D.locAwayLowerPrime a i P).IsPrime :=
   IsLocalization.isPrime_of_isPrime_disjoint
     (Algebra.algebraMapSubmonoid (D.B i) (Submonoid.powers a)) (D.locAwayB a i) _
@@ -503,7 +503,7 @@ public theorem locAwayLowerPrime_isPrime (i : Fin (D.stepCount + 1))
 
 include ha in
 /-- **The away-localized upper stage prime is prime.** -/
-public theorem locAwayUpperPrime_isPrime (i : Fin (D.stepCount + 1))
+public theorem _root_.Stacks.Module.CompleteDevissage.locAwayUpperPrime_isPrime (i : Fin (D.stepCount + 1))
     (P : (D.stages i).Pointed) : (D.locAwayUpperPrime a i P).IsPrime :=
   IsLocalization.isPrime_of_isPrime_disjoint
     (Algebra.algebraMapSubmonoid (D.A i) (Submonoid.powers a)) (D.locAwayA a i) _
@@ -512,7 +512,7 @@ public theorem locAwayUpperPrime_isPrime (i : Fin (D.stepCount + 1))
 
 include ha in
 /-- If `a ∉ r`, the away-localized lower stage prime contracts to the extension of `r` to `R_a`. -/
-public theorem locAwayLowerPrime_under (i : Fin (D.stepCount + 1)) (P : (D.stages i).Pointed) :
+public theorem _root_.Stacks.Module.CompleteDevissage.locAwayLowerPrime_under (i : Fin (D.stepCount + 1)) (P : (D.stages i).Pointed) :
     (D.locAwayLowerPrime a i P).comap (algebraMap (Localization.Away a) (D.locAwayB a i))
       = Ideal.map (algebraMap R (Localization.Away a)) r := by
   exact Stacks.Flatness.comap_algebraMap_eq_map_of_comap_eq (B := D.B i) ha
@@ -521,7 +521,7 @@ public theorem locAwayLowerPrime_under (i : Fin (D.stepCount + 1)) (P : (D.stage
 include ha in
 /-- If `a ∉ r`, the away-localized upper stage prime contracts, along the away-localization of
 `toLeft`, to the away-localized lower stage prime. -/
-public theorem locAwayUpperPrime_under (i : Fin (D.stepCount + 1)) (P : (D.stages i).Pointed) :
+public theorem _root_.Stacks.Module.CompleteDevissage.locAwayUpperPrime_under (i : Fin (D.stepCount + 1)) (P : (D.stages i).Pointed) :
     (D.locAwayUpperPrime a i P).comap (D.locAwayToLeft a i).toRingHom
       = D.locAwayLowerPrime a i P :=
   Stacks.Flatness.comap_map_eq_map_of_comap_eq
@@ -535,7 +535,7 @@ public theorem locAwayUpperPrime_under (i : Fin (D.stepCount + 1)) (P : (D.stage
 include ha in
 /-- If `a ∉ r`, the away-localized upper stage prime is the unique prime of the away-localized
 upper algebra contracting to the away-localized lower stage prime. -/
-public theorem locAwayUpperPrime_unique (i : Fin (D.stepCount + 1)) (P : (D.stages i).Pointed)
+public theorem _root_.Stacks.Module.CompleteDevissage.locAwayUpperPrime_unique (i : Fin (D.stepCount + 1)) (P : (D.stages i).Pointed)
     (p : Ideal (D.locAwayA a i)) (hp : p.IsPrime)
     (h : p.comap (D.locAwayToLeft a i).toRingHom = D.locAwayLowerPrime a i P) :
     p = D.locAwayUpperPrime a i P := by
@@ -561,7 +561,7 @@ include ha in
 /-- The away-localized pointed datum of a stage of a complete dévissage, for `a ∉ r`: its chosen
 primes are the ideals generated by the original chosen primes in the away-localized stage algebras.
 -/
-public noncomputable def locAwayPointed
+public noncomputable def _root_.Stacks.Module.CompleteDevissage.locAwayPointed
     [(Ideal.map (algebraMap R (Localization.Away a)) r).IsPrime]
     (S' : Type v) [CommRing S'] [Algebra R S'] [Algebra S S'] [IsScalarTower R S S']
     [IsLocalization (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) S']
@@ -655,11 +655,11 @@ namespace Module.PointedCompleteDevissage
 
 variable {R : Type u} {S : Type v} {N : Type w} [CommRing R] [CommRing S] [Algebra R S]
   [Algebra.FiniteType R S] [AddCommGroup N] [Module S N] [Module.Finite S N] {r : Ideal R}
-  [r.IsPrime] {q : Ideal S} [q.IsPrime] (E : PointedCompleteDevissage R S N r q) (a : R)
+  [r.IsPrime] {q : Ideal S} [q.IsPrime] (E : Stacks.Module.PointedCompleteDevissage R S N r q) (a : R)
 
 /-- An element of `R` has image in the prime `q` at which a pointed complete dévissage is pointed
 if and only if it lies in the base prime `r`. -/
-private theorem algebraMap_mem_iff (E : PointedCompleteDevissage R S N r q) (x : R) :
+private theorem _root_.Stacks.Module.PointedCompleteDevissage.algebraMap_mem_iff (E : Stacks.Module.PointedCompleteDevissage R S N r q) (x : R) :
     algebraMap R S x ∈ q ↔ x ∈ r := by
   rw [← SetLike.ext_iff.mp E.initial_under, ← SetLike.ext_iff.mp (E.pointed 0).upperPrime_comap x]
   exact Iff.of_eq
@@ -668,22 +668,22 @@ private theorem algebraMap_mem_iff (E : PointedCompleteDevissage R S N r q) (x :
 include E in
 /-- If `a ∉ r`, the image in `S` of the powers of `a` is disjoint from the prime `q` at which a
 pointed complete dévissage is pointed. -/
-public theorem disjoint_algebraMapSubmonoid_powers (ha : a ∈ r.primeCompl) :
+public theorem _root_.Stacks.Module.PointedCompleteDevissage.disjoint_algebraMapSubmonoid_powers (ha : a ∈ r.primeCompl) :
     Disjoint ((Algebra.algebraMapSubmonoid S (Submonoid.powers a) : Submonoid S) : Set S)
       (q : Set S) := by
   rw [Set.disjoint_left]
   rintro y ⟨z, ⟨k, rfl⟩, rfl⟩ hy
-  exact r.primeCompl.pow_mem ha k ((algebraMap_mem_iff E _).mp hy)
+  exact r.primeCompl.pow_mem ha k ((Stacks.Module.PointedCompleteDevissage.algebraMap_mem_iff E _).mp hy)
 
 include E in
 /-- The prime `q` at which a pointed complete dévissage is pointed contracts to the base prime `r`.
 -/
-public theorem under_eq : q.comap (algebraMap R S) = r :=
-  Ideal.ext fun x => algebraMap_mem_iff E x
+public theorem _root_.Stacks.Module.PointedCompleteDevissage.under_eq : q.comap (algebraMap R S) = r :=
+  Ideal.ext fun x => Stacks.Module.PointedCompleteDevissage.algebraMap_mem_iff E x
 
 include E in
 /-- If `a ∉ r`, the extension of `q` to `S'` contracts to the extension of `r` to `R_a`. -/
-public theorem under_map_algebraMap (ha : a ∈ r.primeCompl) (S' : Type v) [CommRing S']
+public theorem _root_.Stacks.Module.PointedCompleteDevissage.under_map_algebraMap (ha : a ∈ r.primeCompl) (S' : Type v) [CommRing S']
     [Algebra R S'] [Algebra S S'] [IsScalarTower R S S']
     [IsLocalization (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) S']
     [Algebra (Localization.Away a) S'] [IsScalarTower R (Localization.Away a) S'] :
@@ -697,7 +697,7 @@ public theorem under_map_algebraMap (ha : a ∈ r.primeCompl) (S' : Type v) [Com
 
 include E in
 /-- If `a ∉ r`, the extension of `q` to `S'` is prime. -/
-public theorem isPrime_map_algebraMap (ha : a ∈ r.primeCompl) (S' : Type v) [CommRing S']
+public theorem _root_.Stacks.Module.PointedCompleteDevissage.isPrime_map_algebraMap (ha : a ∈ r.primeCompl) (S' : Type v) [CommRing S']
     [Algebra S S'] [IsLocalization (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) S'] :
     (Ideal.map (algebraMap S S') q).IsPrime :=
   IsLocalization.isPrime_of_isPrime_disjoint
@@ -707,7 +707,7 @@ public theorem isPrime_map_algebraMap (ha : a ∈ r.primeCompl) (S' : Type v) [C
 include E in
 /-- If `a ∉ r`, the first away-localized upper prime contracts, along the away-localization of
 `toA₀`, to the extension of `q` to `S'`. -/
-public theorem locAwayInitial_under (ha : a ∈ r.primeCompl) (S' : Type v) [CommRing S']
+public theorem _root_.Stacks.Module.PointedCompleteDevissage.locAwayInitial_under (ha : a ∈ r.primeCompl) (S' : Type v) [CommRing S']
     [Algebra R S'] [Algebra S S'] [IsScalarTower R S S']
     [IsLocalization (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) S']
     [Algebra (Localization.Away a) S'] [IsScalarTower R (Localization.Away a) S'] :
@@ -728,7 +728,7 @@ public theorem locAwayInitial_under (ha : a ∈ r.primeCompl) (S' : Type v) [Com
 include E in
 /-- If `a ∉ r`, the away-localized upper prime of stage `i + 1` contracts, along the
 away-localization of `toRight`, to the away-localized lower prime of stage `i`. -/
-public theorem locAwayTransition_under (ha : a ∈ r.primeCompl)
+public theorem _root_.Stacks.Module.PointedCompleteDevissage.locAwayTransition_under (ha : a ∈ r.primeCompl)
     (i : Fin E.toCompleteDevissage.stepCount) :
     (E.toCompleteDevissage.locAwayUpperPrime a i.succ (E.pointed i.succ)).comap
         (E.toCompleteDevissage.locAwayToRight a i).toRingHom
@@ -749,7 +749,7 @@ public theorem locAwayTransition_under (ha : a ∈ r.primeCompl)
 an element outside its base prime: given a pointed complete dévissage of `N/S/R` over `r`, pointed
 at `q`, and `a ∉ r`, localizing every ring and module at the image of the powers of `a` gives a
 pointed complete dévissage of `N'/S'/R_a` over `rR_a`, pointed at `qS'`. -/
-public noncomputable def localizeAway (ha : a ∈ r.primeCompl)
+public noncomputable def _root_.Stacks.Module.PointedCompleteDevissage.localizeAway (ha : a ∈ r.primeCompl)
     [(Ideal.map (algebraMap R (Localization.Away a)) r).IsPrime]
     (S' : Type v) [CommRing S'] [Algebra R S'] [Algebra S S'] [IsScalarTower R S S']
     [IsLocalization (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) S']
@@ -759,7 +759,7 @@ public noncomputable def localizeAway (ha : a ∈ r.primeCompl)
     [IsLocalizedModule (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) gN]
     [Algebra.FiniteType (Localization.Away a) S']
     [(Ideal.map (algebraMap S S') q).IsPrime] :
-    PointedCompleteDevissage (Localization.Away a) S' N'
+    Stacks.Module.PointedCompleteDevissage (Localization.Away a) S' N'
       (Ideal.map (algebraMap R (Localization.Away a)) r)
       (Ideal.map (algebraMap S S') q) where
   toCompleteDevissage := E.toCompleteDevissage.localizeAway a S' N' gN ha
@@ -768,7 +768,7 @@ public noncomputable def localizeAway (ha : a ∈ r.primeCompl)
   transition_under i := E.locAwayTransition_under a ha i
 
 /-- The away-localized dévissage has as many stages as the original. -/
-public theorem stepCount_localizeAway (ha : a ∈ r.primeCompl)
+public theorem _root_.Stacks.Module.PointedCompleteDevissage.stepCount_localizeAway (ha : a ∈ r.primeCompl)
     [(Ideal.map (algebraMap R (Localization.Away a)) r).IsPrime]
     (S' : Type v) [CommRing S'] [Algebra R S'] [Algebra S S'] [IsScalarTower R S S']
     [IsLocalization (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) S']
@@ -787,11 +787,11 @@ namespace Module.NonemptyCompleteDevissageAt
 
 variable {R : Type u} {S : Type v} {N : Type w} [CommRing R] [CommRing S] [Algebra R S]
   [Algebra.FiniteType R S] [AddCommGroup N] [Module S N] [Module.Finite S N] {q : Ideal S}
-  [q.IsPrime] (E : NonemptyCompleteDevissageAt R S N q) (a : R)
+  [q.IsPrime] (E : Stacks.Module.NonemptyCompleteDevissageAt R S N q) (a : R)
 
 /-- A nonempty complete dévissage at `q` as a pointed complete dévissage over `q.under R`, pointed
 at `q`. -/
-public def toPointedCompleteDevissage : PointedCompleteDevissage R S N (q.under R) q where
+public def _root_.Stacks.Module.NonemptyCompleteDevissageAt.toPointedCompleteDevissage : Stacks.Module.PointedCompleteDevissage R S N (q.under R) q where
   toCompleteDevissage := E.toCompleteDevissage
   pointed := E.pointedStages
   initial_under := E.initial_under
@@ -799,7 +799,7 @@ public def toPointedCompleteDevissage : PointedCompleteDevissage R S N (q.under 
 
 /-- The base change of a nonempty complete dévissage at a prime `q` along the localization of its
 base away from an element outside `q.under R`. -/
-public noncomputable def localizeAway (ha : a ∈ (q.under R).primeCompl)
+public noncomputable def _root_.Stacks.Module.NonemptyCompleteDevissageAt.localizeAway (ha : a ∈ (q.under R).primeCompl)
     [(Ideal.map (algebraMap R (Localization.Away a)) (q.under R)).IsPrime]
     (S' : Type v) [CommRing S'] [Algebra R S'] [Algebra S S'] [IsScalarTower R S S']
     [IsLocalization (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) S']
@@ -809,7 +809,7 @@ public noncomputable def localizeAway (ha : a ∈ (q.under R).primeCompl)
     [IsLocalizedModule (Algebra.algebraMapSubmonoid S (Submonoid.powers a)) gN]
     [Algebra.FiniteType (Localization.Away a) S']
     [(Ideal.map (algebraMap S S') q).IsPrime] :
-    NonemptyCompleteDevissageAt (Localization.Away a) S' N' (Ideal.map (algebraMap S S') q) :=
+    Stacks.Module.NonemptyCompleteDevissageAt (Localization.Away a) S' N' (Ideal.map (algebraMap S S') q) :=
   (E.toPointedCompleteDevissage.localizeAway a ha S' N' gN).toNonemptyCompleteDevissageAt
     (E.toPointedCompleteDevissage.under_map_algebraMap a ha S')
 

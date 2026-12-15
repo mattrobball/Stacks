@@ -54,7 +54,7 @@ universe u v
 namespace Stacks.LocalCohomology.CechFormula
 
 open CochainComplex.DerivedTensor
-open Dualizing.Coreflection (isZero_iff_homology)
+open _root_.Stacks.Dualizing.Coreflection (isZero_iff_homology)
 
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive
@@ -62,7 +62,7 @@ attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
 /-- A complex concentrated in one degree on a flat module is K-flat. -/
 theorem single_isKFlat {A : Type u} [CommRing A]
     (M : ModuleCat.{max u v} A) [Module.Flat A M] (n : ℤ) :
-    ((CochainComplex.singleFunctor (ModuleCat.{max u v} A) n).obj M).KFlat := by
+    (CochainComplex.KFlat ((CochainComplex.singleFunctor (ModuleCat.{max u v} A) n).obj M)) := by
   let K := (CochainComplex.singleFunctor (ModuleCat.{max u v} A) n).obj M
   have (i : ℤ) : Module.Flat A (K.X i) := by
     by_cases hi : i = n
@@ -84,7 +84,7 @@ theorem flat_tensor_preservesFinite {A : Type u} [CommRing A]
 theorem exists_kFlat_representative {A : Type u} [CommRing A]
     (X : DerivedCategory (ModuleCat.{max u v} A)) :
     ∃ K : CochainComplex (ModuleCat.{max u v} A) ℤ,
-      K.KFlat ∧ Nonempty (DerivedCategory.Q.obj K ≅ X) := by
+      (CochainComplex.KFlat K) ∧ Nonempty (DerivedCategory.Q.obj K ≅ X) := by
   let M := DerivedCategory.Q.objPreimage X
   obtain ⟨K, p, hK, _, hp, _⟩ := CochainComplex.KFlat.exists_kFlat_resolution M
   exact ⟨K, hK,
@@ -210,10 +210,10 @@ theorem powerTorsion_iff_localizedTensor_isZero {A : Type u} [CommRing A]
 /-- Each term of the Čech complex of a family `f` on the regular module is flat: it is a finite
 direct sum of localizations of the ring. -/
 theorem cechTerm_flat {A : Type u} [CommRing A] {r : ℕ}
-    (f : Fin r → A) (p : ℕ) : Module.Flat A (Cech.cechTerm f (ULift.{v} A) p) := by
+    (f : Fin r → A) (p : ℕ) : Module.Flat A (Root.Cech.cechTerm f (ULift.{v} A) p) := by
   have (s : {s : Finset (Fin r) // s.card = p}) :
       Module.Flat A (Cech.cechMod f (ULift.{v} A) s.val) := localized_flat (Cech.cechSub f s.val)
-  unfold Cech.cechTerm
+  unfold Root.Cech.cechTerm
   infer_instance
 
 end Stacks.LocalCohomology.CechFormula

@@ -100,7 +100,7 @@ theorem module_finite_integralClosure_of_fractionRing (R : Type u) [CommRing R] 
 
 section Stalk
 
-variable {W : Scheme.{u}} [IsIntegral W] [IsLocallyNoetherian W] {K : Type u} [Field K]
+variable {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] [IsLocallyNoetherian W] {K : Type u} [Field K]
   (e : ↥W.functionField ≃+* K)
 
 /-- **In degree two the general tame symbol at a one-dimensional point is the tame symbol of

@@ -75,9 +75,10 @@ file is the one-line change that would retire these four.
 * [Stacks Project, Tag 08JH](https://stacks.math.columbia.edu/tag/08JH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
 universe u
 
@@ -271,3 +272,4 @@ end Split
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -45,11 +45,13 @@ for consumers that present it that way.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {V : Type*} [Category* V] [Preadditive V] {ι : Type*} {c : ComplexShape ι}
 
@@ -79,16 +81,17 @@ lemma quasiIso_of_homotopy_comp [CategoryWithHomology V] {K L M : HomologicalCom
     (f : K ⟶ L) (g : L ⟶ M) (h : K ⟶ M) (hf : QuasiIso f) (hh : QuasiIso h)
     (e : Homotopy (f ≫ g) h) : QuasiIso g := by
   refine ⟨fun i => (quasiIsoAt_iff_isIso_homologyMap g i).2 ?_⟩
-  have hfg : homologyMap f i ≫ homologyMap g i = homologyMap h i := by
-    rw [← homologyMap_comp, e.homologyMap_eq i]
-  have : IsIso (homologyMap f i) := (quasiIsoAt_iff_isIso_homologyMap f i).1 (hf.quasiIsoAt i)
-  have : IsIso (homologyMap h i) := (quasiIsoAt_iff_isIso_homologyMap h i).1 (hh.quasiIsoAt i)
-  have : IsIso (homologyMap f i ≫ homologyMap g i) := by rw [hfg]; infer_instance
-  exact IsIso.of_isIso_comp_left (homologyMap f i) (homologyMap g i)
+  have hfg : _root_.HomologicalComplex.homologyMap f i ≫ _root_.HomologicalComplex.homologyMap g i = _root_.HomologicalComplex.homologyMap h i := by
+    rw [← _root_.HomologicalComplex.homologyMap_comp, e.homologyMap_eq i]
+  have : IsIso (_root_.HomologicalComplex.homologyMap f i) := (quasiIsoAt_iff_isIso_homologyMap f i).1 (hf.quasiIsoAt i)
+  have : IsIso (_root_.HomologicalComplex.homologyMap h i) := (quasiIsoAt_iff_isIso_homologyMap h i).1 (hh.quasiIsoAt i)
+  have : IsIso (_root_.HomologicalComplex.homologyMap f i ≫ _root_.HomologicalComplex.homologyMap g i) := by rw [hfg]; infer_instance
+  exact IsIso.of_isIso_comp_left (_root_.HomologicalComplex.homologyMap f i) (_root_.HomologicalComplex.homologyMap g i)
 
 end HomologicalComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -174,3 +177,4 @@ lemma quasiIso_natTrans_app_of_filteredHomotopic
 end FilteredSteps
 
 end CochainComplex
+end Stacks

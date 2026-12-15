@@ -41,12 +41,14 @@ two presentations.
 * [Stacks Project, Tag 046Q](https://stacks.math.columbia.edu/tag/046Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pseudofunctor Opposite
+open _root_.CategoryTheory CategoryTheory.Pseudofunctor Opposite
 open scoped CategoryTheory.Pseudofunctor.StrongTrans
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w u₁ u₂
 
@@ -92,7 +94,7 @@ theorem evaluation_id {D : Type u} [Category.{v} D]
     Deformation.GroupoidInFunctors.Hom.evaluation_map_arrow
       (Deformation.GroupoidInFunctors.Hom.id G) T m
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- Evaluating a morphism of groupoids in presheaves commutes strictly with pullback of points:
@@ -178,15 +180,15 @@ noncomputable def quotientPointwiseMapData {G H : GroupoidInAlgebraicSpaces C S 
 algebraic spaces. -/
 noncomputable def quotientPointwiseMap {G H : GroupoidInAlgebraicSpaces C S hS B}
     (f : GroupoidInAlgebraicSpaces.Hom G H) :
-    BasedFunctor (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors))
-      (presheafOfGroupoids (evaluationGroupoidFunctor H.toGroupoidInFunctors)) where
+    BasedFunctor (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors))
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor H.toGroupoidInFunctors)) where
   toFunctor := CoGrothendieck.map (quotientPointwiseMapData f).val
   w := CoGrothendieck.map_comp_forget (quotientPointwiseMapData f).val
 
 /-- The canonical map from the pointwise groupoid fibration to the quotient stack, packaged as a
 functor over the big fppf site. -/
 noncomputable def pointwiseToQuotientStackBased (G : GroupoidInAlgebraicSpaces C S hS B) :
-    BasedFunctor (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors))
+    BasedFunctor (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors))
       (quotientStack G) where
   toFunctor := pointwiseToQuotientStack G
   w := (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq
@@ -292,7 +294,7 @@ noncomputable def quotientStackMap_commutes {G H : GroupoidInAlgebraicSpaces C S
           ((quotientPointwiseMap f).toFunctor ⋙ pointwiseToQuotientStack H))).symm)
   exact BasedNatIso.mkNatIso φ (by
     intro x
-    let source := presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)
+    let source := CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)
     have hbase : (quotientPrestack G).p.obj (e.functor.obj x) = source.p.obj x := rfl
     change (quotientStack H).p.IsHomLift (𝟙 (source.p.obj x)) _
     dsimp [φ]
@@ -324,3 +326,4 @@ noncomputable def quotientStackMap_commutes {G H : GroupoidInAlgebraicSpaces C S
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -97,7 +97,7 @@ subjects no composite of morphisms of the unbounded derived category to a rewrit
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open DerivedCategory
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -134,7 +134,7 @@ theorem homologyFunctorDerivedPushforwardIso_hom_naturality (f : X ⟶ Y)
           ((derivedPushforward f.toLRSHom.toShHom).map ((singleFunctor X.Modules 0).map φ)) ≫
         (homologyFunctorDerivedPushforwardIso f G i).hom =
       (homologyFunctorDerivedPushforwardIso f F i).hom ≫
-        ((Scheme.Modules.pushforward f).rightDerivedPlus i).map φ :=
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).map φ :=
   map_comp_eq_map_comp (homologyFunctor Y.Modules i)
     ((boundedDerivedPushforwardIso f.toLRSHom.toShHom).inv.naturality
       ((DerivedCategory.Plus.singleFunctor X.Modules 0).map φ))
@@ -150,7 +150,7 @@ bounded below model rewrites it into the unbounded one. Like the `hom` form it c
 hypothesis. -/
 theorem homologyFunctorDerivedPushforwardIso_inv_naturality (f : X ⟶ Y)
     {F G : X.Modules} (φ : F ⟶ G) (i : ℤ) :
-    ((Scheme.Modules.pushforward f).rightDerivedPlus i).map φ ≫
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).map φ ≫
         (homologyFunctorDerivedPushforwardIso f G i).inv =
       (homologyFunctorDerivedPushforwardIso f F i).inv ≫
         (homologyFunctor Y.Modules i).map

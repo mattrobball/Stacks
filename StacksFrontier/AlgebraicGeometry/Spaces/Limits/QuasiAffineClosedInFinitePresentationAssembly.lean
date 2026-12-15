@@ -31,15 +31,17 @@ an algebraic space `X'` of finite presentation over `X` and a closed immersion `
   presentation over `X`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `f : Y ⟶ X` be quasi-affine and locally of finite type with `X` quasi-compact and
 quasi-separated.  There are an affine étale chart `U` of `X` and finitely many sections `s` of
@@ -48,10 +50,10 @@ quasi-coherent algebra of finite presentation (with fewer than `B.cutoff` sectio
 chart) whose image over `U` contains `s` gives a closed immersion of `Y` into an algebraic space
 of finite presentation over `X`. -/
 theorem exists_finset_forall_algebraHom_exists_isClosedImmersion
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hfqa : IsQuasiAffineHom B S hS f.hom) (hft : IsLocallyOfFiniteType B S hS f.hom)
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) :
-    ∃ (U : SmallEtale B S hS X.obj), IsAffine (chartScheme U) ∧
+    ∃ (U : SmallEtale B S hS X.obj), AlgebraicGeometry.IsAffine (chartScheme U) ∧
       ∃ (s : Finset ((pushforwardAlgebra B S hS (Over.mk f)).right.obj.obj (op U))),
       ∀ (C : QuasicoherentAlgebra B S hS X), AlgebraSheaf.SectionsBelowCutoff B S hS C.obj →
         C.obj.IsFinitePresentation →
@@ -83,14 +85,14 @@ theorem exists_finset_forall_algebraHom_exists_isClosedImmersion
     rwa [hinvhom e]
   have himm : IsImmersion B S hS g.left.hom := hs P g hrange
   have hfpre : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f.hom :=
     ((isQuasiAffineHom_tfae_of_isAlgebraicSpace Y.property X.property f.hom).out 2 1).mp hfqa
   have hfqc : IsQuasiCompact B S hS f.hom :=
     isQuasiCompact_of_presheaf_quasiCompact B S hS
       (MorphismProperty.relative_monotone (MorphismProperty.monotone_inverseImage _
-        (fun X' Y' k (hk : @_root_.AlgebraicGeometry.IsQuasiAffineHom X' Y' k) => by
-          have := hk; exact (inferInstance : QuasiCompact k))) _ hfpre)
+        (fun X' Y' k (hk : @AlgebraicGeometry.IsQuasiAffineHom X' Y' k) => by
+          have := hk; exact (inferInstance : AlgebraicGeometry.QuasiCompact k))) _ hfpre)
   have hYqc : IsQuasiCompactSpace B S hS Y.obj :=
     (hfqc X.obj X.property hXqc (𝟙 X.obj)).of_iso B S hS (asIso (pullback.snd (𝟙 X.obj) f.hom))
   obtain ⟨V, h, hV, hVqc, hcl, hhV⟩ :=
@@ -123,3 +125,4 @@ theorem exists_finset_forall_algebraHom_exists_isClosedImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

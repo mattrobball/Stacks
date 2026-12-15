@@ -56,9 +56,10 @@ The fibre on the right is the fibre over the scheme point, not the geometric fib
 * [Stacks Project, Tag 0E0W](https://stacks.math.columbia.edu/tag/0E0W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v
 
@@ -70,12 +71,12 @@ theorem ringKrullDim_quotient_map_eq_of_isHenselization
     {A : Type u} [CommRing A] [IsLocalRing A]
     {Ash : Type u} [CommRing Ash] [IsLocalRing Ash] [Algebra A Ash]
     (L : Type v) [Field L] [Algebra (ResidueField A) L] [IsSepClosure (ResidueField A) L]
-    [IsHenselization A L Ash] (I : Ideal A) (hI : I ≤ maximalIdeal A) :
+    [IsLocalRing.IsHenselization A L Ash] (I : Ideal A) (hI : I ≤ maximalIdeal A) :
     ringKrullDim (Ash ⧸ I.map (algebraMap A Ash)) = ringKrullDim (A ⧸ I) := by
-  have : IsLocalHom (algebraMap A Ash) := IsHenselization.isLocalHom (L := L)
-  have : HenselianLocalRing Ash := IsHenselization.henselian (R := A) (L := L)
+  have : IsLocalHom (algebraMap A Ash) := IsLocalRing.IsHenselization.isLocalHom (L := L)
+  have : HenselianLocalRing Ash := IsLocalRing.IsHenselization.henselian (R := A) (L := L)
   obtain ⟨a, _, hsep, hres⟩ :=
-    IsHenselization.exists_residueFieldAlgebra (R := A) (L := L) (Rh := Ash)
+    IsLocalRing.IsHenselization.exists_residueFieldAlgebra (R := A) (L := L) (Rh := Ash)
   have halg : a = ResidueField.instAlgebra (R := A) (S := Ash) :=
     Algebra.algebra_ext _ _ fun z ↦ by
       obtain ⟨r, rfl⟩ := residue_surjective z
@@ -84,11 +85,11 @@ theorem ringKrullDim_quotient_map_eq_of_isHenselization
   have : IsSepClosure (ResidueField A) (ResidueField Ash) := hsep inferInstance
   obtain ⟨_, _, _, hhens, hind, _, _⟩ :=
     IsLocalRing.strictHenselization_quotient (R := A) (Rsh := Ash)
-      (IsHenselization.ind_etale_of_universe_le.{u, v, u} L)
-      (IsHenselization.map_maximalIdeal (R := A) (L := L) (Rh := Ash)) I hI
-  have : IsHenselization (A ⧸ I) (ResidueField (Ash ⧸ I.map (algebraMap A Ash)))
+      (IsLocalRing.IsHenselization.ind_etale_of_universe_le.{u, v, u} L)
+      (IsLocalRing.IsHenselization.map_maximalIdeal (R := A) (L := L) (Rh := Ash)) I hI
+  have : IsLocalRing.IsHenselization (A ⧸ I) (ResidueField (Ash ⧸ I.map (algebraMap A Ash)))
       (Ash ⧸ I.map (algebraMap A Ash)) :=
-    IsHenselization.of_ind_etale hhens hind
+    IsLocalRing.IsHenselization.of_ind_etale hhens hind
       ⟨RingEquiv.refl _, fun z ↦ ResidueField.algebraMap_residue z⟩
   obtain ⟨Ah, _, _, _, _⟩ := IsLocalRing.exists_isHenselization_residueField (A ⧸ I)
   obtain ⟨hd₁, hd₂⟩ := ringKrullDim_eq_henselization_eq_strictHenselization (A ⧸ I) Ah
@@ -96,6 +97,7 @@ theorem ringKrullDim_quotient_map_eq_of_isHenselization
   exact (hd₁.trans hd₂).symm
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The closed fibre of a map of étale local rings has the dimension of the local ring of the
 scheme-theoretic fibre.** For a morphism `q : Z ⟶ W` of schemes with affine target, read through
@@ -103,20 +105,20 @@ chosen strict henselizations `C` of `𝒪_{W, q(z)}` and `D` of `𝒪_{Z, z}` an
 between them compatible with the germs of global sections,
 
 `dim(D / 𝔪_C·D) = dim(𝒪_{Z_{q(z)}, z})`. -/
-theorem ringKrullDim_quotient_maximalIdeal_map_eq_fiberStalk {Z W : Scheme.{u}} [IsAffine W]
+theorem ringKrullDim_quotient_maximalIdeal_map_eq_fiberStalk {Z W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W]
     (q : Z ⟶ W) (z : Z) (w : W) (hzw : q z = w) {K L : Type u} [Field K]
     [Algebra (ResidueField (W.presheaf.stalk w)) K]
     [IsSepClosure (ResidueField (W.presheaf.stalk w)) K] [Field L]
     [Algebra (ResidueField (Z.presheaf.stalk z)) L]
     [IsSepClosure (ResidueField (Z.presheaf.stalk z)) L]
-    (T : HenselizationTower (W.presheaf.stalk w) K)
-    (U : HenselizationTower (Z.presheaf.stalk z) L) {C D : Type*} [CommRing C] [IsLocalRing C]
+    (T : IsLocalRing.HenselizationTower (W.presheaf.stalk w) K)
+    (U : IsLocalRing.HenselizationTower (Z.presheaf.stalk z) L) {C D : Type*} [CommRing C] [IsLocalRing C]
     [CommRing D] (eW : T.strictHenselization ≃+* C) (eZ : U.strictHenselization ≃+* D)
     (φ : C →+* D)
     (hc : ∀ a : Γ(W, ⊤),
       φ (eW (algebraMap _ T.strictHenselization (W.presheaf.germ ⊤ w trivial a))) =
         eZ (algebraMap _ U.strictHenselization
-          (Z.presheaf.germ ⊤ z trivial ((Scheme.Γ.map q.op).hom a)))) :
+          (Z.presheaf.germ ⊤ z trivial ((AlgebraicGeometry.Scheme.Γ.map q.op).hom a)))) :
     ringKrullDim (D ⧸ (maximalIdeal C).map φ) =
       ringKrullDim ((q.fiber (q z)).presheaf.stalk (q.asFiber z)) := by
   subst hzw
@@ -136,7 +138,7 @@ theorem ringKrullDim_quotient_maximalIdeal_map_eq_fiberStalk {Z W : Scheme.{u}} 
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The closed fibre of the map of étale local rings has the dimension of the local ring of
@@ -151,7 +153,7 @@ theorem ringKrullDim_closedFibreEtaleLocalRing_eq_fiberStalk
     (V : SmallEtaleNeighborhood (geometricPointMap f x))
     (g : U.chart.obj.left ⟶ V.chart.obj.left)
     (hcomm : U.chart.obj.hom ≫ f = yoneda.map g ≫ V.chart.obj.hom)
-    (hpoint : U.point ≫ g = V.point) (hVaffine : IsAffine (chartScheme V.chart))
+    (hpoint : U.point ≫ g = V.point) (hVaffine : AlgebraicGeometry.IsAffine (chartScheme V.chart))
     (q : chartScheme U.chart ⟶ chartScheme V.chart)
     (hq : q = (BigFppfOver.toScheme B S hS).map g) (u : chartScheme U.chart)
     (hu : u = (chartGeometricPoint U).hom
@@ -160,8 +162,8 @@ theorem ringKrullDim_closedFibreEtaleLocalRing_eq_fiberStalk
       ringKrullDim ((q.fiber (q u)).presheaf.stalk (q.asFiber u)) := by
   subst hq
   subst hu
-  have _ : IsAffine (chartScheme V.chart) := hVaffine
-  have _ : IsAffine (neighborhoodChartScheme V) := hVaffine
+  have _ : AlgebraicGeometry.IsAffine (chartScheme V.chart) := hVaffine
+  have _ : AlgebraicGeometry.IsAffine (neighborhoodChartScheme V) := hVaffine
   set E := bigEtaleSiteOfFppfSite B
   set v := (chartGeometricPoint V).hom
     (IsLocalRing.closedPoint (chartGeometricPoint V).residueField)
@@ -174,9 +176,9 @@ theorem ringKrullDim_closedFibreEtaleLocalRing_eq_fiberStalk
   set RU := (neighborhoodChartScheme U).presheaf.stalk ((chartGeometricPoint U).hom
     (IsLocalRing.closedPoint (chartGeometricPoint U).residueField))
   set RV := (neighborhoodChartScheme V).presheaf.stalk v
-  set TU := henselizationTower RU
+  set TU := IsLocalRing.henselizationTower RU
     (separableClosure (ResidueField RU) (chartGeometricPoint U).residueField)
-  set TV := henselizationTower RV
+  set TV := IsLocalRing.henselizationTower RV
     (separableClosure (ResidueField RV) (chartGeometricPoint V).residueField)
   have _ : IsLocalRing (etaleLocalRing B S hS Y (geometricPointMap f x)) :=
     isLocalRing_etaleLocalRing B S hS Y hY (geometricPointMap f x)
@@ -197,12 +199,12 @@ theorem ringKrullDim_closedFibreEtaleLocalRing_eq_fiberStalk
       congrArg _ (strictHenselizationEquivEtaleLocalRing_germ hY V E
         V.chart.obj.left.left.property TV a)
     _ = etaleLocalRingGerm B S hS X x (Opposite.op U)
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom a) :=
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom a) :=
       (congrArg (fun k => k a)
         (etaleLocalRingMap_isEtaleLocalRingMap hX f x U V g hcomm hpoint)).symm
     _ = _ := (strictHenselizationEquivEtaleLocalRing_germ hX U E
       U.chart.obj.left.left.property TU
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom a)).symm
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom a)).symm
 
 /-- The scheme morphism underlying a square of étale charts of a smooth morphism of algebraic
 spaces is smooth. -/
@@ -211,7 +213,7 @@ theorem smooth_toSchemeMap_of_isSmooth {f : X ⟶ Y} (hf : IsSmooth B S hS f)
     (V : SmallEtaleNeighborhood (geometricPointMap f x))
     (g : U.chart.obj.left ⟶ V.chart.obj.left)
     (hcomm : U.chart.obj.hom ≫ f = yoneda.map g ≫ V.chart.obj.hom) :
-    Smooth ((BigFppfOver.toScheme B S hS).map g) :=
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map g) :=
   hf _ _ U.chart.obj.hom V.chart.obj.hom g U.chart.property V.chart.property hcomm.symm
 
 /-- **A pointed affine chart square computing the closed fibre's dimension exists.** For
@@ -225,7 +227,7 @@ theorem exists_chartSquare_ringKrullDim_closedFibreEtaleLocalRing_eq_fiberStalk
     ∃ (U : SmallEtaleNeighborhood x) (V : SmallEtaleNeighborhood (geometricPointMap f x))
       (g : U.chart.obj.left ⟶ V.chart.obj.left),
       U.chart.obj.hom ≫ f = yoneda.map g ≫ V.chart.obj.hom ∧ U.point ≫ g = V.point ∧
-      IsAffine (chartScheme V.chart) ∧
+      AlgebraicGeometry.IsAffine (chartScheme V.chart) ∧
       ringKrullDim (closedFibreEtaleLocalRing B S hS hX f x) =
         ringKrullDim ((((BigFppfOver.toScheme B S hS).map g).fiber
             (((BigFppfOver.toScheme B S hS).map g)
@@ -333,7 +335,7 @@ theorem exists_pointed_affine_chart_over {W U : (BigFppfOver B S hS)ᵒᵖ ⥤ T
     (V : SmallEtaleNeighborhood w) (Q : SmallEtaleNeighborhood (geometricPointMap k w)) :
     ∃ (N : SmallEtaleNeighborhood w) (π : N.chart ⟶ V.chart)
       (q : N.chart.obj.left ⟶ Q.chart.obj.left),
-      IsAffine (chartScheme N.chart) ∧
+      AlgebraicGeometry.IsAffine (chartScheme N.chart) ∧
         yoneda.map q ≫ Q.chart.obj.hom = N.chart.obj.hom ≫ k ∧
           N.point ≫ (SmallEtale.toOver B S hS W).map π = V.point ∧
             N.point ≫ q = Q.point := by
@@ -350,3 +352,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -56,36 +56,38 @@ given local priority here as `AlgebraicGeometry.mathlibStalkModule'`.
 * [Stacks Project, Tag 0098](https://stacks.math.columbia.edu/tag/0098)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A sheaf of `𝒪_Z`-modules read as a presheaf of modules over the structure sheaf in the
 syntactic form at which Mathlib registers the action of `𝒪_Z(V)` on the sections over `V`;
 instance search does not cross between this form and
 `AlgebraicGeometry.LocallyRingedSpace.ringCatSheaf`. -/
-abbrev valOn {Z : LocallyRingedSpace.{u}}
+abbrev valOn {Z : AlgebraicGeometry.LocallyRingedSpace.{u}}
     (N : SheafOfModules.{u} (LocallyRingedSpace.ringCatSheaf Z)) :
     PresheafOfModules.{u} (Z.presheaf ⋙ forget₂ CommRingCat RingCat) := N.val
 
 /-- The image in `𝒦_Z` of a section of `𝒪_Z`, at the declared type at which the action on the
 sections of a sheaf of meromorphic sections is registered. -/
-abbrev toKScalar (Z : LocallyRingedSpace.{u}) (V : Opens Z) (b : Z.presheaf.obj (op V)) :
+abbrev toKScalar (Z : AlgebraicGeometry.LocallyRingedSpace.{u}) (V : Opens Z) (b : Z.presheaf.obj (op V)) :
     (LocallyRingedSpace.totalQuotientRingCatSheaf Z).obj.obj (op V) :=
   ((LocallyRingedSpace.toTotalQuotientRingCatSheaf Z).hom.app (op V)).hom b
 
 /-- The image of a section of a sheaf of `𝒪_Z`-modules in its sheaf of meromorphic sections, at
 the declared type at which the action of `𝒦_Z(V)` is registered. -/
-abbrev toKModule {Z : LocallyRingedSpace.{u}}
+abbrev toKModule {Z : AlgebraicGeometry.LocallyRingedSpace.{u}}
     (N : SheafOfModules.{u} (LocallyRingedSpace.ringCatSheaf Z)) (V : Opens Z)
     (t : N.val.obj (op V)) : (meromorphicSectionSheaf Z.sheaf N).val.obj (op V) :=
   ((Stacks.Divisors.toMeromorphicSectionSheaf Z.sheaf N).app (op V)).hom t
 
-variable {X Y : LocallyRingedSpace.{u}} {f : X ⟶ Y} (hf : PullbacksMeromorphicSections f)
+variable {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}} {f : X ⟶ Y} (hf : PullbacksMeromorphicSections f)
   (F : SheafOfModules.{u} (LocallyRingedSpace.ringCatSheaf Y))
 
 /-- **The value of the pullback of a meromorphic section over the preimage of an open set** is the
@@ -243,3 +245,4 @@ theorem bijective_smul_germ_pullbackUnit' (f : X ⟶ Y)
 end AlgebraicGeometry
 
 end
+end Stacks

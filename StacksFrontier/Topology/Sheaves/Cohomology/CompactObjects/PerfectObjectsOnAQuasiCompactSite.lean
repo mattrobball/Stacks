@@ -122,7 +122,7 @@ namespace Stacks.Cohomology.QuasiCompactSite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (X : RingedSite.{u, u, u}) [EssentiallySmall.{u} X.C]
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) [EssentiallySmall.{u} X.C]
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{u}]
@@ -139,7 +139,7 @@ variable (X : RingedSite.{u, u, u}) [EssentiallySmall.{u} X.C]
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (X.over V).O).Additive]
   [∀ (V : X.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (X.over V).O).obj M).Additive]
-  [∀ (V : X.C) (K L : CochainComplex (RingedSite.Modules.{u, u, u} (X.over V)) ℤ),
+  [∀ (V : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} (X.over V)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over V).O) (ComplexShape.up ℤ)]
 
@@ -163,17 +163,17 @@ into finite Tor dimension: finitely many members of the local covering already c
 intervals merge into one, which descends to the site. -/
 @[sga "6 I 7.3" "special case"]
 theorem hasFiniteTorDimension_derivedDual_of_isPerfect (X₀ : X.C) (hterm : IsTerminal X₀)
-    (hqc : X.J.IsQuasiCompactObject X₀)
+    (hqc : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J X₀))
     (K : DerivedCategory (_root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) (hK : X.IsPerfect K) :
     Stacks.SheafOfModules.DerivedTensorProduct.HasFiniteTorDimension
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct X)
-      (RingedSite.derivedDual X K) :=
+      (AlgebraicGeometry.RingedSite.derivedDual X K) :=
   Stacks.SheafOfModules.DerivedTensorProduct.hasFiniteTorDimension_of_locallyHasFiniteTorDimension
     X _ (fun V => Stacks.SheafOfModules.canonicalDerivedTensorProduct (X.over V)) _
     (SheafOfModules.DerivedTensorProduct.locallyHasFiniteTorDimension_of_isPerfect_anyUniverse
       (X := X) _ _
-      (RingedSite.isPerfect_derivedDual X K hK))
+      (AlgebraicGeometry.RingedSite.isPerfect_derivedDual X K hK))
     X₀ hterm hqc
 
 omit [EssentiallySmall.{u} X.C]
@@ -191,7 +191,7 @@ omit [EssentiallySmall.{u} X.C]
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (X.over V).O).Additive]
   [∀ (V : X.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (X.over V).O).obj M).Additive]
-  [∀ (V : X.C) (K L : CochainComplex (RingedSite.Modules.{u, u, u} (X.over V)) ℤ),
+  [∀ (V : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} (X.over V)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over V).O) (ComplexShape.up ℤ)] in
 /-- **The cohomology of module sheaves over `X₀` commutes with direct sums**, from hypotheses (2)
@@ -244,7 +244,7 @@ theorem hom_coproduct_bijective_and_isCompactObject_of_isPerfect
       Stacks.Cohomology.HasIntersectionsIn B F)
     (hcofinal : ∀ (U : X.C), U ∈ B → ∀ S ∈ X.J U,
       ∃ F : PreZeroHypercover.{c} U, F ∈ Cov U ∧ F.sieve₀ ≤ S)
-    (X₀ : X.C) (hterm : IsTerminal X₀) (hqc : X.J.IsQuasiCompactObject X₀) (hX₀ : X₀ ∈ B)
+    (X₀ : X.C) (hterm : IsTerminal X₀) (hqc : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J X₀)) (hX₀ : X₀ ∈ B)
     (K : DerivedCategory (_root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) (hK : X.IsPerfect K) :
     (∀ {I : Type u} [DecidableEq I]
@@ -257,14 +257,14 @@ theorem hom_coproduct_bijective_and_isCompactObject_of_isPerfect
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O)), d < (p : ℤ) →
           IsZero (((_root_.SheafOfModules.evaluation.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op X₀)).rightDerived p).obj G)) →
-        IsCompactObject.{u} K) := by
+        CategoryTheory.IsCompactObject.{u} K) := by
   refine ⟨fun {I} _ M _ hplus => ?_, fun hcd => ?_⟩
   · exact
-      RingedSite.hom_coproduct_bijective_of_isPerfect_of_hasFiniteTorDimension_anyCoveringUniverse X
+      AlgebraicGeometry.RingedSite.hom_coproduct_bijective_of_isPerfect_of_hasFiniteTorDimension_anyCoveringUniverse X
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct X) B Cov hCov hfinite hcofinal
       X₀ hX₀ hterm K hK
       (hasFiniteTorDimension_derivedDual_of_isPerfect X X₀ hterm hqc K hK) M hplus
-  · exact RingedSite.isCompactObject_of_isPerfect_of_isTerminal X X₀ hterm K hK hcd
+  · exact AlgebraicGeometry.RingedSite.isCompactObject_of_isPerfect_of_isTerminal X X₀ hterm K hK hcd
       fun p I => preservesCoproducts_rightDerived_evaluation_of_covers X B Cov hCov hfinite
         hcofinal X₀ hX₀ p I
 
@@ -300,14 +300,14 @@ The statement is then `hom_coproduct_bijective_and_isCompactObject_of_isPerfect`
 @[stacks 09JC "both clauses, under hypotheses (1)-(3) of the tag; the 08JJ reduction, the Tor \
   amplitude of the dual and the 0739 sums are all proved, none assumed"]
 theorem hom_coproduct_bijective_and_isCompactObject_of_isPerfect_of_isQuasiCompactObject
-    (X₀ : X.C) (hterm : IsTerminal X₀) (hqc : X.J.IsQuasiCompactObject X₀)
-    (hcofinal : ∀ U : X.C, X.J.IsQuasiCompactObject U → ∀ S ∈ X.J U,
+    (X₀ : X.C) (hterm : IsTerminal X₀) (hqc : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J X₀))
+    (hcofinal : ∀ U : X.C, (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J U) → ∀ S ∈ X.J U,
       ∃ F : PreZeroHypercover.{u} U, F.sieve₀ ∈ X.J U ∧ F.sieve₀ ≤ S ∧ Finite F.I₀ ∧
-        ∀ i, X.J.IsQuasiCompactObject (F.X i))
+        ∀ i, (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J (F.X i)))
     (hfibre : ∀ (U : X.C) (F : PreZeroHypercover.{u} U), F.sieve₀ ∈ X.J U → Finite F.I₀ →
-      X.J.IsQuasiCompactObject U → (∀ i, X.J.IsQuasiCompactObject (F.X i)) →
+      (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J U) → (∀ i, (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J (F.X i))) →
       ∀ i j, ∃ t : PullbackCone (F.f i) (F.f j), Nonempty (IsLimit t) ∧
-        X.J.IsQuasiCompactObject t.pt)
+        (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J t.pt))
     (K : DerivedCategory (_root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) (hK : X.IsPerfect K) :
     (∀ {I : Type u} [DecidableEq I]
@@ -320,14 +320,14 @@ theorem hom_coproduct_bijective_and_isCompactObject_of_isPerfect_of_isQuasiCompa
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O)), d < (p : ℤ) →
           IsZero (((_root_.SheafOfModules.evaluation.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op X₀)).rightDerived p).obj G)) →
-        IsCompactObject.{u} K) :=
+        CategoryTheory.IsCompactObject.{u} K) :=
   hom_coproduct_bijective_and_isCompactObject_of_isPerfect X
-    {U | X.J.IsQuasiCompactObject U}
-    (fun U => {F | F.sieve₀ ∈ X.J U ∧ Finite F.I₀ ∧ X.J.IsQuasiCompactObject U ∧
-      ∀ i, X.J.IsQuasiCompactObject (F.X i)})
+    {U | (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J U)}
+    (fun U => {F | F.sieve₀ ∈ X.J U ∧ Finite F.I₀ ∧ (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J U) ∧
+      ∀ i, (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J (F.X i))})
     (fun _ _ h => h.1)
     (fun _ F h => Stacks.Cohomology.hasIntersectionsIn_of_exists_pullback X.J
-      {U | X.J.IsQuasiCompactObject U}
+      {U | (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J U)}
       (fun U F hfin hU hX hF => hfibre U F hF hfin hU hX) F h.2.1 h.2.2.1 h.2.2.2 h.1)
     (fun U hU S hS => by
       obtain ⟨F, hF, hle, hfin, hX⟩ := hcofinal U hU S hS

@@ -42,25 +42,25 @@ theorem nsmul_id_rightDerivedPlus_one_eq_zero (F : C ⥤ AddCommGrpCat.{w}) [F.A
     [PreservesFiniteLimits F] {S : ShortComplex C} (hS : S.ShortExact)
     (hinj : Injective S.X₂) (e : ℕ)
     (hg : ∀ y : F.obj S.X₃, ∃ x : F.obj S.X₂, (F.map S.g).hom x = e • y) :
-    e • 𝟙 ((F.rightDerivedPlus 1).obj S.X₁) = 0 := by
+    e • 𝟙 (((CategoryTheory.Functor.rightDerivedPlus F 1)).obj S.X₁) = 0 := by
   have := hinj
   let Δ := Stacks.DerivedIndexing.rightDerivedPlusDeltaFunctor F
     (Stacks.DerivedIndexing.derivedDeltaFunctorStructure F)
     (Stacks.DerivedIndexing.canonicalδ F) (fun _ _ ↦ rfl)
   have h1 : (Δ.functor 1).map S.f = 0 :=
-    (Functor.isZero_rightDerivedPlus_obj_injective F 1 one_ne_zero S.X₂).eq_of_tgt _ _
+    (CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective F 1 one_ne_zero S.X₂).eq_of_tgt _ _
   have hsurj : Function.Surjective (Δ.δ hS 0).hom :=
     (AddCommGrpCat.epi_iff_surjective _).1 (Δ.epi_δ_of_map_f_eq_zero hS 0 h1)
   let iso := rightDerivedPlusZeroIso F
   have hnat : ∀ x : F.obj S.X₂, (iso.hom.app S.X₃).hom ((F.map S.g).hom x) =
-      ((F.rightDerivedPlus 0).map S.g).hom ((iso.hom.app S.X₂).hom x) := fun x =>
+      (((CategoryTheory.Functor.rightDerivedPlus F 0)).map S.g).hom ((iso.hom.app S.X₂).hom x) := fun x =>
     ConcreteCategory.congr_hom (iso.hom.naturality S.g) x
   suffices h : e • 𝟙 ((Δ.functor (0 + 1)).obj S.X₁) = 0 from h
   ext z
   obtain ⟨y', rfl⟩ := hsurj z
   obtain ⟨x, hx⟩ := hg ((iso.inv.app S.X₃).hom y')
   have hy' : e • y' = ((Δ.functor 0).map S.g).hom ((iso.hom.app S.X₂).hom x) := by
-    change e • y' = ((F.rightDerivedPlus 0).map S.g).hom ((iso.hom.app S.X₂).hom x)
+    change e • y' = (((CategoryTheory.Functor.rightDerivedPlus F 0)).map S.g).hom ((iso.hom.app S.X₂).hom x)
     rw [← hnat, hx, map_nsmul]
     congr 1
     exact (ConcreteCategory.congr_hom (iso.inv_hom_id_app S.X₃) y').symm

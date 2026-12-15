@@ -133,7 +133,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite Topological
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Cohomology.FormalFunctions
 
@@ -298,7 +298,7 @@ private theorem cokernel_π_app_eq_zero_of_mem {Z : Scheme.{u}} {G : Z.Modules}
 
 section Locality
 
-variable {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
   (J : Y.IdealSheafData)
   (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
 
@@ -359,7 +359,7 @@ public theorem isDirectImageAdicBoundedOn_of_forall_affineOpens (V : Y.Opens) (c
           s ∈ J.ideal W ^ (n + 1) •
             (⊤ : Submodule Γ(Y, W.val) Γ((Scheme.Modules.pushforward f).obj F.obj, W.val))) :
     IsDirectImageAdicBoundedOn f J F V := by
-  have hcoh : ((Scheme.Modules.pushforward f).obj F.obj).IsCoherent :=
+  have hcoh : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F.obj)) :=
     (properPushforwardCoherent f F).property
   have hqc : ((Scheme.Modules.pushforward f).obj F.obj).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent

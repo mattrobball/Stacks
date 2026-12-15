@@ -41,28 +41,30 @@ source's statement and is not used by the argument.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [-instance] CategoryTheory.catToReflQuiver
 
 attribute [local instance] Space.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- At a closed point `v` of a scheme `U` locally of finite type over `S`, the morphism
 `Spec κ(v) ⟶ S` is of finite type and `κ(v)` is finite over the local ring of `S` at the image
 of `v` (Tag 01TA). -/
 theorem finite_stalkClosedPointTo_of_isClosed (U : Over S)
     [AlgebraicGeometry.LocallyOfFiniteType U.hom] (v : U.left) (hvc : IsClosed ({v} : Set U.left)) :
-    (Scheme.stalkClosedPointTo (Deformation.Artin.residueFieldBasePoint U v)).hom.Finite ∧
+    (AlgebraicGeometry.Scheme.stalkClosedPointTo (Deformation.Artin.residueFieldBasePoint U v)).hom.Finite ∧
       AlgebraicGeometry.LocallyOfFiniteType (U.left.fromSpecResidueField v ≫ U.hom) ∧
-      QuasiCompact (U.left.fromSpecResidueField v ≫ U.hom) := by
+      AlgebraicGeometry.QuasiCompact (U.left.fromSpecResidueField v ≫ U.hom) := by
   have : AlgebraicGeometry.IsClosedImmersion (U.left.fromSpecResidueField v) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hvc
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hvc
   let f := U.left.fromSpecResidueField v ≫ U.hom
   have hlft : AlgebraicGeometry.LocallyOfFiniteType f :=
     MorphismProperty.comp_mem (W := @AlgebraicGeometry.LocallyOfFiniteType) _ _ inferInstance
@@ -70,9 +72,9 @@ theorem finite_stalkClosedPointTo_of_isClosed (U : Over S)
   have htfae := finiteType_specField_tfae f
   obtain ⟨_, _, _, _, _, hfin⟩ := (htfae.out 2 4).mp hlft
   refine ⟨?_, (htfae.out 1 2).mpr hlft⟩
-  have hres := @Scheme.residue_descResidueField (U.left.residueField v) _ S _
-    (Scheme.stalkClosedPointTo f) (Scheme.isLocalHom_stalkClosedPointTo f)
-  change (Scheme.stalkClosedPointTo f).hom.Finite
+  have hres := @AlgebraicGeometry.Scheme.residue_descResidueField (U.left.residueField v) _ S _
+    (AlgebraicGeometry.Scheme.stalkClosedPointTo f) (AlgebraicGeometry.Scheme.isLocalHom_stalkClosedPointTo f)
+  change (AlgebraicGeometry.Scheme.stalkClosedPointTo f).hom.Finite
   rw [← hres, CommRingCat.hom_comp]
   exact RingHom.Finite.comp hfin (RingHom.Finite.of_surjective _ IsLocalRing.residue_surjective)
 
@@ -104,36 +106,36 @@ theorem exists_affineOver_isOpenImmersion_of_locallyOfFiniteType
     [AlgebraicGeometry.IsLocallyNoetherian S] (V : BigFppfOver B S hS)
     (hV : AlgebraicGeometry.LocallyOfFiniteType ((Over.post B.inclusion).obj V : Over S).hom)
     (v : ((Over.post B.inclusion).obj V : Over S).left) :
-    ∃ (R : Type u) (_ : CommRing R) (_ : IsNoetherianRing R) (hR : B.Contains (Spec (.of R)))
-      (s : Spec (.of R) ⟶ S) (k : affineOver B S hS hR s ⟶ V)
+    ∃ (R : Type u) (_ : CommRing R) (_ : IsNoetherianRing R) (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+      (s : AlgebraicGeometry.Spec (.of R) ⟶ S) (k : affineOver B S hS hR s ⟶ V)
       (u : (BigFppfOver.toScheme B S hS).obj (affineOver B S hS hR s)),
-      IsOpenImmersion ((BigFppfOver.toScheme B S hS).map k) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map k) ∧
         (BigFppfOver.toScheme B S hS).map k u = v ∧ AlgebraicGeometry.LocallyOfFiniteType s := by
   let Sch := BigFppfOver.toScheme B S hS
   let U₀ := (Over.post B.inclusion).obj V
   have : AlgebraicGeometry.IsLocallyNoetherian (B.inclusion.obj (B.obj hS)) :=
     inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian S)
   have : AlgebraicGeometry.IsLocallyNoetherian U₀.left :=
-    LocallyOfFiniteType.isLocallyNoetherian U₀.hom
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian U₀.hom
   obtain ⟨_, ⟨O, hO, rfl⟩, hvO, -⟩ :=
     U₀.left.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ v) isOpen_univ
   let O' : U₀.left.Opens := O
   let Y := BigFppfOver.openSubObj B S hS V O
   let jO : Y ⟶ V := BigFppfOver.openSubHom B S hS V O
-  have : IsAffine (Sch.obj Y) := hO
+  have : AlgebraicGeometry.IsAffine (Sch.obj Y) := hO
   have : AlgebraicGeometry.IsLocallyNoetherian (Sch.obj Y) :=
     inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian O'.toScheme)
   have : AlgebraicGeometry.IsNoetherian (Sch.obj Y) := {}
   obtain ⟨R, _, _, hR, s, ιY, hιY⟩ := Space.exists_isIso_affineOver Y
   let k : affineOver B S hS hR s ⟶ V := ιY ≫ jO
-  have : IsOpenImmersion (Sch.map jO) := inferInstanceAs (IsOpenImmersion O'.ι)
-  have hk' : IsOpenImmersion (Sch.map k) := by
-    change IsOpenImmersion (Sch.map (ιY ≫ jO))
+  have : AlgebraicGeometry.IsOpenImmersion (Sch.map jO) := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion O'.ι)
+  have hk' : AlgebraicGeometry.IsOpenImmersion (Sch.map k) := by
+    change AlgebraicGeometry.IsOpenImmersion (Sch.map (ιY ≫ jO))
     rw [Functor.map_comp]
     infer_instance
   have hinvx : ∀ z, Sch.map ιY ((inv (Sch.map ιY)) z) = z := by
     intro z
-    rw [← Scheme.Hom.comp_apply, IsIso.inv_hom_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsIso.inv_hom_id]
     rfl
   let vY : Sch.obj Y := ⟨v, hvO⟩
   let u : Sch.obj (affineOver B S hS hR s) := (inv (Sch.map ιY)) vY
@@ -172,7 +174,7 @@ theorem exists_isOpenImmersion_smooth_of_isVersalAtCompletion
     (hvZ : v ∈ Space.pointsToScheme B S hS V '' Z)
     (hvers : IsVersalAtCompletion B S hS V Z W g v) :
     ∃ (U : BigFppfOver B S hS) (i : U ⟶ V),
-      IsOpenImmersion ((BigFppfOver.toScheme B S hS).map i) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map i) ∧
       v ∈ Set.range ((BigFppfOver.toScheme B S hS).map i) ∧
       ∃ hrep, Space.HasPropertyULift.{u + 1} B S hS
         (fun _ _ a ↦ Space.IsSmoothULift.{u + 1} B S hS a.hom)
@@ -224,3 +226,4 @@ theorem exists_isOpenImmersion_smooth_of_isVersalAtCompletion
     exact ⟨hrep', hsm'⟩
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

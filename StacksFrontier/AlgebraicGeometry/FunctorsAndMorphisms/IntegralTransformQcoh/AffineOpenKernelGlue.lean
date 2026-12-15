@@ -44,10 +44,11 @@ them into a single quasi-coherent module on `X ×_R Y`, which is construction (1
 * [Stacks Project, Tag 00AM](https://stacks.math.columbia.edu/tag/00AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -117,7 +118,7 @@ along a chain `U'' ≤ U' ≤ U`. -/
 structure AffineOpenKernelFamily (R : Type u) [CommRing R] (X Y : Over (Spec (.of R))) where
   /-- The kernel attached to an affine open `U` of `X`, on the chart `U ×_R Y`. -/
   ker : ∀ {U : X.left.Opens}, IsAffineOpen U →
-    Scheme.QuasicoherentModules (pullback (openSubOver R X U).hom Y.hom)
+    Scheme.QuasicoherentModules (Limits.pullback (openSubOver R X U).hom Y.hom)
   /-- The inverse image of the kernel of `U` along the chart map of a smaller affine open `U'`
   is the kernel of `U'`. -/
   iso : ∀ {U U' : X.left.Opens} (hU : IsAffineOpen U) (hU' : IsAffineOpen U') (hle : U' ≤ U),
@@ -149,14 +150,14 @@ def rho {U U' : X.left.Opens} (hU : IsAffineOpen U) (hU' : IsAffineOpen U') (hle
     (Scheme.Modules.pullback (sourceChangeMap R (openSubOver R X U) (openSubOver R X U') Y
         (openSubInclusionOver R X hle))).obj (D.ker hU).obj ≅ (D.ker hU').obj :=
   (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-    (pullback (openSubOver R X U').hom Y.hom).ringCatSheaf)).mapIso (D.iso hU hU' hle)
+    (Limits.pullback (openSubOver R X U').hom Y.hom).ringCatSheaf)).mapIso (D.iso hU hU' hle)
 
 /-- The hom of `rho` is the underlying morphism of sheaves of modules of the hom of `iso`. -/
 theorem rho_hom {U U' : X.left.Opens} (hU : IsAffineOpen U) (hU' : IsAffineOpen U')
     (hle : U' ≤ U) :
     (D.rho hU hU' hle).hom =
       (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-        (pullback (openSubOver R X U').hom Y.hom).ringCatSheaf)).map
+        (Limits.pullback (openSubOver R X U').hom Y.hom).ringCatSheaf)).map
           (D.iso hU hU' hle).hom := rfl
 
 /-- **The cocycle condition of the family, read on the inverse images of the underlying sheaves
@@ -234,7 +235,7 @@ variable {R : Type u} [CommRing R] {X Y : Over (Spec (.of R))}
 /-- **The comparison, over an open contained in both charts, of the restrictions of the kernels
 of two affine opens `U` and `V`**, taken through the chart of the affine open `U ⊓ V`. -/
 def middleIso {U V : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    {Z : (pullback X.hom Y.hom).Opens}
+    {Z : (Limits.pullback X.hom Y.hom).Opens}
     (hZU : Z ≤ (baseChangeOpenTargetMap R X Y U).opensRange)
     (hZV : Z ≤ (baseChangeOpenTargetMap R X Y V).opensRange) :
     Scheme.Modules.restrict (D.ker hU).obj
@@ -252,7 +253,7 @@ def middleIso {U V : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
 over an open `Z` contained in the charts of `U`, `V` and `W`, the comparison for `(U, V)`
 followed by the comparison for `(V, W)` is the comparison for `(U, W)`. -/
 theorem middleIso_trans {U V W : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    (hW : IsAffineOpen W) {Z : (pullback X.hom Y.hom).Opens}
+    (hW : IsAffineOpen W) {Z : (Limits.pullback X.hom Y.hom).Opens}
     (hZU : Z ≤ (baseChangeOpenTargetMap R X Y U).opensRange)
     (hZV : Z ≤ (baseChangeOpenTargetMap R X Y V).opensRange)
     (hZW : Z ≤ (baseChangeOpenTargetMap R X Y W).opensRange) :
@@ -299,7 +300,7 @@ theorem middleIso_trans {U V W : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAff
 /-- **The comparison of the two charts over an open contained in both:** the identification of
 the restrictions to `Z` of the pushforwards of the kernels of `U` and `V` along their charts. -/
 def chartComparison {U V : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    {Z : (pullback X.hom Y.hom).Opens}
+    {Z : (Limits.pullback X.hom Y.hom).Opens}
     (hZU : Z ≤ (baseChangeOpenTargetMap R X Y U).opensRange)
     (hZV : Z ≤ (baseChangeOpenTargetMap R X Y V).opensRange) :
     (Scheme.Modules.restrict ((Scheme.Modules.pushforward
@@ -312,7 +313,7 @@ def chartComparison {U V : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpe
 
 /-- The comparison of two charts over an open is compatible with shrinking the open. -/
 theorem restrictLocal_chartComparison {U V : X.left.Opens} (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) {Z Z' : (pullback X.hom Y.hom).Opens}
+    (hV : IsAffineOpen V) {Z Z' : (Limits.pullback X.hom Y.hom).Opens}
     (hZU : Z ≤ (baseChangeOpenTargetMap R X Y U).opensRange)
     (hZV : Z ≤ (baseChangeOpenTargetMap R X Y V).opensRange) (hZ' : Z' ≤ Z) :
     restrictLocal (D.chartComparison hU hV hZU hZV).hom hZ' =
@@ -333,7 +334,7 @@ theorem restrictLocal_chartComparison {U V : X.left.Opens} (hU : IsAffineOpen U)
 
 /-- The comparisons of the charts over an open contained in three of them compose. -/
 theorem chartComparison_trans {U V W : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    (hW : IsAffineOpen W) {Z : (pullback X.hom Y.hom).Opens}
+    (hW : IsAffineOpen W) {Z : (Limits.pullback X.hom Y.hom).Opens}
     (hZU : Z ≤ (baseChangeOpenTargetMap R X Y U).opensRange)
     (hZV : Z ≤ (baseChangeOpenTargetMap R X Y V).opensRange)
     (hZW : Z ≤ (baseChangeOpenTargetMap R X Y W).opensRange) :
@@ -354,7 +355,7 @@ charts are the open immersions `U ×_R Y ⟶ X ×_R Y` for `U` an affine open of
 the `U`-th chart is the kernel of `U`, and the comparison over an open contained in two charts is
 `AlgebraicGeometry.AffineOpenKernelFamily.chartComparison`. -/
 def glueData :
-    RestrictIsoGlueData (pullback X.hom Y.hom)
+    RestrictIsoGlueData (Limits.pullback X.hom Y.hom)
       (fun U : X.left.affineOpens ↦ baseChangeOpenTargetMap R X Y (U : X.left.Opens)) where
   mod U := (D.ker U.property).obj
   iso U V {_Z} hZU hZV := D.chartComparison U.property V.property hZU hZV
@@ -365,7 +366,7 @@ def glueData :
 
 /-- **The quasi-coherent module on `X ×_R Y` glued from a family of kernels on the charts of the
 affine opens of `X`.** -/
-def gluedKernel : Scheme.QuasicoherentModules (pullback X.hom Y.hom) :=
+def gluedKernel : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom) :=
   ⟨D.glueData.glued,
     D.glueData.isQuasicoherent_glued (iSup_opensRange_baseChangeOpenTargetMap R X Y)
       fun U ↦ (D.ker U.property).property⟩
@@ -407,7 +408,7 @@ def openKernelFamily : AffineOpenKernelFamily R X Y where
 
 /-- **The quasi-coherent module on `X ×_R Y` glued from the kernels of the affine opens of
 `X`:** construction (1) of [Stacks, Tag 0GPA]. -/
-def gluedKernel : Scheme.QuasicoherentModules (pullback X.hom Y.hom) :=
+def gluedKernel : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom) :=
   (openKernelFamily R X Y F hF).gluedKernel
 
 /-- **The glued kernel of [Stacks, Tag 0GPA] restricts along the chart of an affine open `U` of
@@ -423,3 +424,4 @@ end Glued
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -25,18 +25,20 @@ is again good over the base.
 * [Stacks Project, Tag 0ERT](https://stacks.math.columbia.edu/tag/0ERT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
   {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u} (sX : X ⟶ D.space) (hX : D.IsGood sX)
   (E : Modules.{u, u} D.site D.base D.base_mem X hX.1)
-  [E.IsQuasicoherentOnSite] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
+  [(SheafOfModules.IsQuasicoherentOnSite E)] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-- The projective bundle of a finite locally free module on a good algebraic space is good over
 the base, with the projection followed by the structure morphism of `X` as structure morphism. -/
@@ -54,3 +56,4 @@ theorem isGood_projectiveBundleProj_comp :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

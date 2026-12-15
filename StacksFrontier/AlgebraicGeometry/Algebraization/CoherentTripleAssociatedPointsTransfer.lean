@@ -132,7 +132,7 @@ public theorem CoherentTriple.mono_onClosedFibre_quotientTriple_of_nonvanishing
     [IsLocalRing (A ⧸ Ideal.span {f})] (hf : f ∈ maximalIdeal A) (T L : CoherentTriple A f)
     (hL : IsInvertibleTriple L) (x : Γ(L.F, ⊤)) (x₀ : Γ(L.F₀, ⊤))
     (hx : globalSectionsMap A f L x =
-      pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀)
+      AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀)
     (n : ℤ) {N₀ : (closedFibre A f).Modules}
     (hq : (((T.quotientTriple hf).twistZ L hL n).F₀).IsQuasicoherent)
     (hq' : (Stacks.RelativeVeryAmple.tensorModules (closedFibre A f)
@@ -188,7 +188,7 @@ public theorem exists_sectionPair_mono_quotientTriple
       (((T.quotientTriple hf).twistZ L hL n).F₀) L.F₀).IsQuasicoherent) :
     ∃ (x : Γ(L.F, ⊤)) (x₀ : Γ(L.F₀, ⊤))
       (hx : globalSectionsMap A f L x =
-        pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀),
+        AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀),
       Mono ((T.quotientTriple hf).mulSectionTwistZOfGlobalSections L hL x x₀ hx n).onPunctured ∧
         IsFTorsionFree A f
           (cokernel

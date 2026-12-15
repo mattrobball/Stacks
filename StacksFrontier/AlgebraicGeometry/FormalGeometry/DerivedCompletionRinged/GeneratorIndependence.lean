@@ -105,13 +105,15 @@ rather than proving them.
 * [Stacks Project, Tag 0CQI](https://stacks.math.columbia.edu/tag/0CQI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Sieves
 
@@ -137,12 +139,12 @@ end Sieves
 section Independence
 
 variable {X : RingedSite.{u, v, w}} {r s : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
 
 /-- **The sieve of objects over which a global section of `𝒪` is an `𝒪`-linear combination of
 `f_1, …, f_r`.** It is a sieve because the restriction of a combination is the combination of
 the restrictions, the `f_i` being global sections. -/
-def sectionSpanSieve (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+def sectionSpanSieve (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
     (V : X.C) : Sieve V where
   arrows := fun {W} _ ↦ globalSectionVal h (op W) ∈ sectionSpan f (op W)
   downward_closed := by
@@ -152,7 +154,7 @@ def sectionSpanSieve (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCa
 
 /-- An arrow `p : W ⟶ V` lies in `sectionSpanSieve f h V` exactly when the value of `h` over `W`
 lies in the span of the values of `f_1, …, f_r` over `W`. -/
-theorem mem_sectionSpanSieve_iff (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+theorem mem_sectionSpanSieve_iff (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
     {V W : X.C} (p : W ⟶ V) :
     (sectionSpanSieve f h V).arrows p ↔
       globalSectionVal h (op W) ∈ sectionSpan f (op W) := Iff.rfl
@@ -161,7 +163,7 @@ theorem mem_sectionSpanSieve_iff (h : Presheaf.globalSections (X.O.obj ⋙ forge
 `f_1, …, f_r`.** This is the local description of that ideal sheaf,
 `AlgebraicGeometry.RingedSite.exists_sieve_of_mem_generatedIdealSheaf`, read as a statement
 about the sieve. -/
-theorem sectionSpanSieve_mem (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+theorem sectionSpanSieve_mem (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
     (V : X.C) (hh : globalSectionVal h (op V) ∈ (generatedIdealSheaf f).obj (op V)) :
     sectionSpanSieve f h V ∈ X.J V := by
   obtain ⟨S, hS, hc⟩ := exists_sieve_of_mem_generatedIdealSheaf f hh
@@ -170,7 +172,7 @@ theorem sectionSpanSieve_mem (h : Presheaf.globalSections (X.O.obj ⋙ forget Co
   refine (mem_sectionSpanSieve_iff f h p).2 ((mem_sectionSpan_iff f (op W) _).2 ⟨c, ?_⟩)
   rw [hcw, globalSectionVal_map]
 
-variable (g : Fin s → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+variable (g : Fin s → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
 
 /-- The sieve above which each member of each of the two families lies in the span of the
 other. -/
@@ -188,7 +190,7 @@ theorem spanAgreementSieve_mem (V : X.C)
     (sieve_iInf_mem X.J _ fun i ↦ sectionSpanSieve_mem g (f i) V (hfg i))
 
 /-- The span of the `f_i` over `U` lies in the span of the `g_j` once every `f_i` does. -/
-private theorem sectionSpan_le_of_forall_mem (g : Fin s → Presheaf.globalSections _) (U : X.Cᵒᵖ)
+private theorem sectionSpan_le_of_forall_mem (g : Fin s → CategoryTheory.Presheaf.globalSections _) (U : X.Cᵒᵖ)
     (h : ∀ i, globalSectionVal (f i) U ∈ sectionSpan g U) : sectionSpan f U ≤ sectionSpan g U :=
   Ideal.span_le.2 (Set.range_subset_iff.2 h)
 
@@ -244,7 +246,7 @@ def completionUnitOf {K : DerivedCategory
         completionFunctorOf X K :=
   (derivedStructureSheafHomNatIso X).inv ≫ (derivedSheafHomBifunctor X).map κ.op
 
-variable {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable {r : ℕ} (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- The Čech completion functor of [Stacks, Tag 099B] is the completion functor of the extended
 alternating Čech complex. -/
@@ -307,8 +309,8 @@ theorem idealSectionVal_map (s : 𝓘.toSheafOfModules.sections) {U V : X.Cᵒ�
 presheaf.** A section of `ℐ` over the whole site is a compatible family of local sections of
 `ℐ`, hence of `𝒪`. -/
 def globalSectionOfIdealSection (s : 𝓘.toSheafOfModules.sections) :
-    Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}) :=
-  (Presheaf.globalSectionsEquivSections _).symm
+    CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}) :=
+  (CategoryTheory.Presheaf.globalSectionsEquivSections _).symm
     ⟨idealSectionVal 𝓘 s, fun g ↦ idealSectionVal_map 𝓘 s g⟩
 
 /-- The value over `U` of `globalSectionOfIdealSection 𝓘 s` is the value of `s` over `U`. -/
@@ -316,8 +318,8 @@ def globalSectionOfIdealSection (s : 𝓘.toSheafOfModules.sections) :
 theorem globalSectionVal_globalSectionOfIdealSection (s : 𝓘.toSheafOfModules.sections)
     (U : X.Cᵒᵖ) :
     globalSectionVal (globalSectionOfIdealSection 𝓘 s) U = idealSectionVal 𝓘 s U := by
-  change (Presheaf.globalSectionsEquivSections _
-    ((Presheaf.globalSectionsEquivSections _).symm _)).val U = _
+  change (CategoryTheory.Presheaf.globalSectionsEquivSections _
+    ((CategoryTheory.Presheaf.globalSectionsEquivSections _).symm _)).val U = _
   rw [Equiv.apply_symm_apply]
 
 variable [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -354,7 +356,7 @@ The converse, that a `generatedIdealSheaf` has such a family, is
 `AlgebraicGeometry.RingedSite.generatingSections`. -/
 theorem exists_eq_generatedIdealSheaf_of_generatingSections
     (σ : 𝓘.toSheafOfModules.GeneratingSections) [Finite σ.I] :
-    ∃ (r : ℕ) (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})),
+    ∃ (r : ℕ) (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})),
       𝓘 = generatedIdealSheaf f := by
   obtain ⟨r, ⟨e⟩⟩ := Finite.exists_equiv_fin σ.I
   refine ⟨r, fun i ↦ globalSectionOfIdealSection 𝓘 (σ.s (e.symm i)), ?_⟩
@@ -417,7 +419,7 @@ theorem exists_eq_generatedIdealSheaf_overIdeal (U : X.C)
     [HasSheafify (X.J.over U) AddCommGrpCat.{w}]
     [(X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
     (σ : (𝓘.toSheafOfModules.over U).GeneratingSections) [Finite σ.I] :
-    ∃ (r : ℕ) (f : Fin r → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w})),
+    ∃ (r : ℕ) (f : Fin r → CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w})),
       overIdeal 𝓘 U = generatedIdealSheaf f := by
   have h1 : HasSheafify (X.over U).J AddCommGrpCat.{w} :=
     inferInstanceAs (HasSheafify (X.J.over U) AddCommGrpCat.{w})
@@ -441,12 +443,12 @@ theorem exists_coversTop_eq_generatedIdealSheaf_of_isFiniteType
     (h : 𝓘.toSheafOfModules.IsFiniteType) :
     ∃ (ι : Type u) (V : ι → X.C) (_ : X.J.CoversTop V) (r : ι → ℕ)
       (f : ∀ i, Fin (r i) →
-        Presheaf.globalSections ((X.over (V i)).O.obj ⋙ forget CommRingCat.{w})),
+        CategoryTheory.Presheaf.globalSections ((X.over (V i)).O.obj ⋙ forget CommRingCat.{w})),
       ∀ i, overIdeal 𝓘 (V i) = generatedIdealSheaf (f i) := by
   obtain ⟨σ, hσ⟩ := h.exists_localGeneratorsData
   have hfin : ∀ i : σ.I, Finite (σ.generators i).I := fun i ↦ (hσ.isFiniteType i).finite
   have hex : ∀ i : σ.I, ∃ (r : ℕ) (f : Fin r →
-      Presheaf.globalSections ((X.over (σ.X i)).O.obj ⋙ forget CommRingCat.{w})),
+      CategoryTheory.Presheaf.globalSections ((X.over (σ.X i)).O.obj ⋙ forget CommRingCat.{w})),
       overIdeal 𝓘 (σ.X i) = generatedIdealSheaf f := fun i ↦
     have := hfin i
     exists_eq_generatedIdealSheaf_overIdeal 𝓘 (σ.X i) (σ.generators i)
@@ -464,9 +466,9 @@ structure sheaf of the slice site over `U`.** Its value over an object `V ⟶ W`
 value of the given section over the object `V ⟶ W ⟶ U` of `𝒞/U`, i.e. over
 `(CategoryTheory.Over.map h).obj V`; the family is compatible because the given one is. -/
 def overGlobalSectionRestrict {U W : X.C} (h : W ⟶ U)
-    (g : Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w})) :
-    Presheaf.globalSections ((X.over W).O.obj ⋙ forget CommRingCat.{w}) :=
-  (Presheaf.globalSectionsEquivSections _).symm
+    (g : CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w})) :
+    CategoryTheory.Presheaf.globalSections ((X.over W).O.obj ⋙ forget CommRingCat.{w}) :=
+  (CategoryTheory.Presheaf.globalSectionsEquivSections _).symm
     ⟨fun V ↦ globalSectionVal g (op ((Over.map h).obj V.unop)),
       fun {_ _} φ ↦ globalSectionVal_map g ((Over.map h).map φ.unop).op⟩
 
@@ -474,7 +476,7 @@ def overGlobalSectionRestrict {U W : X.C} (h : W ⟶ U)
 over `(CategoryTheory.Over.map h).obj V`. -/
 @[simp]
 theorem globalSectionVal_overGlobalSectionRestrict {U W : X.C} (h : W ⟶ U)
-    (g : Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w}))
+    (g : CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w}))
     (V : (Over W)ᵒᵖ) :
     globalSectionVal (overGlobalSectionRestrict h g) V =
       globalSectionVal g (op ((Over.map h).obj V.unop)) := by
@@ -497,7 +499,7 @@ non-definitional step is that a sieve of `V` in `𝒞/W` covers as soon as its i
 topologies test a sieve by the sieve of `V.left` it induces on `𝒞`, and those two sieves of
 `V.left` coincide. -/
 theorem overIdeal_eq_generatedIdealSheaf_overGlobalSectionRestrict {U W : X.C} (h : W ⟶ U)
-    {r : ℕ} {f : Fin r → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w})}
+    {r : ℕ} {f : Fin r → CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w})}
     (hf : overIdeal 𝓘 U = generatedIdealSheaf f) :
     overIdeal 𝓘 W = generatedIdealSheaf fun i ↦ overGlobalSectionRestrict h (f i) := by
   refine le_antisymm (SheafOfModules.Submodule.le_iff.2 fun V x hx ↦ ?_)
@@ -528,7 +530,7 @@ of `𝒪` over `U`, the object `𝟙 : U ⟶ U` being terminal in `𝒞/U`
 `AlgebraicGeometry.RingedSite.generatedIdealSheaf` that the Čech complex of
 [Stacks, Tag 099B] is built from. -/
 def IsFinitelyGeneratedOver (U : X.C) : Prop :=
-  ∃ (r : ℕ) (f : Fin r → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w})),
+  ∃ (r : ℕ) (f : Fin r → CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{w})),
     overIdeal 𝓘 U = generatedIdealSheaf f
 
 /-- **The finitely-generated locus is stable under arrows**: finite generation of `ℐ` is a
@@ -631,3 +633,4 @@ end CoverDense
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

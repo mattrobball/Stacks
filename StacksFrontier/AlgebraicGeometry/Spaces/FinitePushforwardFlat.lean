@@ -38,15 +38,17 @@ is flat over `T` along `φ ≫ g`.  Then the direct image `φ_*𝒢` is flat ove
 * [Stacks Project, Tag 03LX](https://stacks.math.columbia.edu/tag/03LX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Chart
 
@@ -70,8 +72,8 @@ the cartesian projection `U ×_Y X ⟶ U`, of the restriction of `𝒢` to the c
 `X`. -/
 def restrictToChartSchemeModulePushforwardIso (G : Modules.{u, u} B S hS X.obj X.property) :
     restrictToChartScheme B S hS Y.obj Y.property ((modulePushforward B S hS f).obj G) U ≅
-      (Scheme.Modules.pushforward
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (AlgebraicGeometry.Scheme.Modules.pushforward
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             (baseChangeChartHom B S hS f hrep U).left)).obj
         (restrictToChartScheme B S hS X.obj X.property G (baseChangeChart B S hS f hrep U)) := by
   rw [restrictToChartScheme_eq_atIdEtaleChart B S hS Y U,
@@ -90,7 +92,7 @@ end Chart
 `φ ≫ g`.  Then `φ_*𝒢` is flat over `T` along `g`. -/
 theorem isFlatOver_modulePushforward_of_isFinite {Z Y T : AlgebraicSpaces B S hS} (φ : Z ⟶ Y)
     (hφ : IsFinite B S hS φ.hom) (g : Y ⟶ T) (G : Modules.{u, u} B S hS Z.obj Z.property)
-    (hG : G.IsQuasicoherentOnSite) (hflat : IsFlatOver B S hS Z.property (φ ≫ g).hom G) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hflat : IsFlatOver B S hS Z.property (φ ≫ g).hom G) :
     IsFlatOver B S hS Y.property g.hom ((modulePushforward B S hS φ).obj G) := by
   intro d
   let hrep := relativelyRepresentable_hom_of_isFinite B S hS φ hφ
@@ -117,9 +119,9 @@ theorem isFlatOver_modulePushforward_of_isFinite {Z Y T : AlgebraicSpaces B S hS
   have : SheafOfModules.IsQuasicoherent (restrictToChartScheme B S hS Z.obj Z.property G W) := by
     rw [← restrictToChart_eq_restrictToChartScheme]; infer_instance
   have : _root_.AlgebraicGeometry.IsAffineHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (SmallEtale.schemeHom (associatedBigEtaleSite B)
         (baseChangeChartHom B S hS φ hrep d.U).left) := by
-    have : _root_.AlgebraicGeometry.IsFinite (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    have : _root_.AlgebraicGeometry.IsFinite (SmallEtale.schemeHom
         (associatedBigEtaleSite B) (baseChangeChartHom B S hS φ hrep d.U).left) := hp
     infer_instance
   exact (AlgebraicGeometry.isFlatOver_pushforward_iff _ ((BigFppfOver.toScheme B S hS).map d.g)
@@ -128,3 +130,4 @@ theorem isFlatOver_modulePushforward_of_isFinite {Z Y T : AlgebraicSpaces B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

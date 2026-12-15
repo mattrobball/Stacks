@@ -41,6 +41,7 @@ before `Hom(𝒪_X, -[i])` is read as hypercohomology.
 * [Stacks Project, Tag 08J8](https://stacks.math.columbia.edu/tag/08J8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -49,9 +50,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- An isomorphism `uncurry T ⋙ G ≅ (F × F) ⋙ uncurry T'`, evaluated with a fixed first
 argument `P`: `T(P, -) ⋙ G ≅ F ⋙ T'(F P, -)`. -/
@@ -72,21 +74,22 @@ theorem map_comp_shiftFunctorAdd'_inv_commShiftIso {C D : Type*} [Category C] [C
     F.map (a⟦i⟧' ≫ (shiftFunctorAdd' C 1 i j h).inv.app N) ≫ (F.commShiftIso j).hom.app N =
       (F.commShiftIso i).hom.app M ≫ (F.map a ≫ (F.commShiftIso (1 : ℤ)).hom.app N)⟦i⟧' ≫
         (shiftFunctorAdd' D 1 i j h).inv.app (F.obj N) := by
-  rw [F.commShiftIso_add' h, CommShift.isoAdd'_hom_app, F.map_comp, Category.assoc,
+  rw [F.commShiftIso_add' h, Functor.CommShift.isoAdd'_hom_app, F.map_comp, Category.assoc,
     ← F.map_comp_assoc ((shiftFunctorAdd' C 1 i j h).inv.app N), Iso.inv_hom_id_app,
-    F.map_id, Category.id_comp, commShiftIso_hom_naturality_assoc, Functor.map_comp,
+    F.map_id, Category.id_comp, Functor.commShiftIso_hom_naturality_assoc, Functor.map_comp,
     Category.assoc]
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- For a perfect object `E` on an algebraic space, the isomorphism of functors
 `RSheafHom(E, -) ≅ E^∨ ⊗^L -`. -/
@@ -116,7 +119,7 @@ def smallEtaleDerivedSheafHomTensorDualNatIso
         (e.functor.obj (smallEtaleDerivedDual B S hS X E)) :=
     (Stacks.SheafOfModules.derivedTensorProductFunctor M).mapIso
       (smallEtaleModelDerivedDualIso B S hS X E).symm
-  let δ := Functor.objIsoOfUncurryIso (smallEtaleModelDerivedTensorIso B S hS X)
+  let δ := CategoryTheory.Functor.objIsoOfUncurryIso (smallEtaleModelDerivedTensorIso B S hS X)
     (smallEtaleDerivedDual B S hS X E)
   Functor.isoWhiskerLeft e.functor (Functor.isoWhiskerRight (α ≪≫ β ≪≫ γ) e.inverse) ≪≫
     Functor.isoWhiskerRight δ.symm e.inverse ≪≫
@@ -227,10 +230,11 @@ theorem smallEtaleExtAddEquivUnitTensorDual_shift
   dsimp only [smallEtaleExtAddEquivUnitTensorDual, AddEquiv.trans_apply, AddEquiv.coe_mk,
     Equiv.coe_fn_mk, Iso.app_hom]
   rw [smallEtaleHomAddEquivUnitTensorDual_naturality, Category.assoc,
-    Functor.map_comp_shiftFunctorAdd'_inv_commShiftIso
+    CategoryTheory.Functor.map_comp_shiftFunctorAdd'_inv_commShiftIso
       ((smallEtaleDerivedTensor B S hS X).obj (smallEtaleDerivedDual B S hS X E)) a i j h,
     Category.assoc]
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -59,9 +59,11 @@ tags is claimed here.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -69,40 +71,41 @@ universe u
 étale, hence locally of finite type, and local finite type is stable under composition. -/
 @[ega "I 6.6.6" "(ii), special case", ega "IV 1.3.4" "(ii), special case"]
 instance respectsRight_isOpenImmersion_locallyOfFiniteType :
-    MorphismProperty.RespectsRight (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
-      (@IsOpenImmersion : MorphismProperty Scheme.{u}) where
+    MorphismProperty.RespectsRight (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   postcomp g hg f hf := by
-    have : IsOpenImmersion g := hg
-    have : LocallyOfFiniteType f := hf
+    have : AlgebraicGeometry.IsOpenImmersion g := hg
+    have : AlgebraicGeometry.LocallyOfFiniteType f := hf
     infer_instance
 
 /-- Local finite type of a morphism of schemes is étale local on the source. -/
 instance isLocalAtSource_etalePrecoverage_locallyOfFiniteType :
     MorphismProperty.IsLocalAtSource
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
-  have _ : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFiniteType.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})
   isLocalAtSource_etalePrecoverage_of_zariski_of_descent _
-    (fun g f hg hf => have : Etale g := hg; have : LocallyOfFiniteType f := hf; inferInstance)
+    (fun g f hg hf => have : AlgebraicGeometry.Etale g := hg; have : AlgebraicGeometry.LocallyOfFiniteType f := hf; inferInstance)
     locallyOfFiniteType_of_comp_surjective_etale
 
 /-- Local finite type of a morphism of schemes is étale local on the target. -/
 instance isLocalAtTarget_etalePrecoverage_locallyOfFiniteType :
     MorphismProperty.IsLocalAtTarget
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
-  have _ : IsZariskiLocalAtTarget (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @LocallyOfFiniteType.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  have _ : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})
   isLocalAtTarget_etalePrecoverage_of_zariski_of_descent _
-    (fun f g hf hg => have : Etale g := hg; have : LocallyOfFiniteType f := hf; inferInstance)
+    (fun f g hf hg => have : AlgebraicGeometry.Etale g := hg; have : AlgebraicGeometry.LocallyOfFiniteType f := hf; inferInstance)
     locallyOfFiniteType_of_comp_surjective_etale
 
 /-- **Local finite type is étale local on the source and target**, which is item (3) of the
 list of Stacks 04R3. The two separate localities are combined by the criterion of Stacks 04R2,
 `AlgebraicGeometry.isEtaleLocalOnSourceAndTarget_of_isLocalAtSource_isLocalAtTarget`. -/
 theorem isEtaleLocalOnSourceAndTarget_locallyOfFiniteType :
-    IsEtaleLocalOnSourceAndTarget (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) :=
+    IsEtaleLocalOnSourceAndTarget (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   isEtaleLocalOnSourceAndTarget_of_isLocalAtSource_isLocalAtTarget _
 
 end AlgebraicGeometry
+end Stacks

@@ -34,33 +34,35 @@ canonical closed immersion into `S`.
 * [Stacks Project, Tag 05P8](https://stacks.math.columbia.edu/tag/05P8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The closed subscheme of `S` cut out by the `r`-th Fitting ideal of a finite type
 quasi-coherent module `F`, recorded together with its closed immersion into `S` as an object of
 `Over S`. At a negative index, in particular at `r = -1`, this is the whole of `S`. -/
 @[implicit_reducible]
-noncomputable def fittingClosedSubscheme {S : Scheme.{u}} (F : S.Modules)
+noncomputable def fittingClosedSubscheme {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] (r : ℤ) : Over S :=
   if r < 0 then Over.mk (𝟙 S) else Over.mk (fittingIdeal F r).subschemeι
 
 /-- At a negative index, in particular at `-1`, the Fitting closed subscheme is the whole base
 scheme. -/
 @[simp]
-theorem fittingClosedSubscheme_neg {S : Scheme.{u}} (F : S.Modules)
+theorem fittingClosedSubscheme_neg {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] (r : ℤ) (hr : r < 0) :
     fittingClosedSubscheme F r = Over.mk (𝟙 S) := by
   simp [fittingClosedSubscheme, hr]
 
 /-- At a nonnegative index the Fitting closed subscheme is the subscheme cut out by the
 corresponding Fitting ideal sheaf. -/
-theorem fittingClosedSubscheme_of_nonneg {S : Scheme.{u}} (F : S.Modules)
+theorem fittingClosedSubscheme_of_nonneg {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] {r : ℤ} (hr : 0 ≤ r) :
     fittingClosedSubscheme F r = Over.mk (fittingIdeal F r).subschemeι := by
   simp [fittingClosedSubscheme, not_lt.mpr hr]
@@ -68,21 +70,22 @@ theorem fittingClosedSubscheme_of_nonneg {S : Scheme.{u}} (F : S.Modules)
 /-- At an index coming from a natural number the Fitting closed subscheme is the subscheme cut
 out by the corresponding Fitting ideal sheaf. -/
 @[simp]
-theorem fittingClosedSubscheme_ofNat {S : Scheme.{u}} (F : S.Modules)
+theorem fittingClosedSubscheme_ofNat {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] (r : ℕ) :
     fittingClosedSubscheme F (r : ℤ) = Over.mk (fittingIdeal F (r : ℤ)).subschemeι :=
   fittingClosedSubscheme_of_nonneg F (Int.natCast_nonneg r)
 
 /-- The structural morphism of a Fitting closed subscheme is a closed immersion. -/
-instance fittingClosedSubscheme_isClosedImmersion {S : Scheme.{u}} (F : S.Modules)
+instance fittingClosedSubscheme_isClosedImmersion {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] (r : ℤ) :
-    IsClosedImmersion (fittingClosedSubscheme F r).hom := by
+    AlgebraicGeometry.IsClosedImmersion (fittingClosedSubscheme F r).hom := by
   by_cases hr : r < 0
   · rw [fittingClosedSubscheme_neg F r hr]
-    exact inferInstanceAs (IsClosedImmersion (𝟙 S))
+    exact inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (𝟙 S))
   · rw [fittingClosedSubscheme_of_nonneg F (not_lt.mp hr)]
-    exact inferInstanceAs (IsClosedImmersion (fittingIdeal F r).subschemeι)
+    exact inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (fittingIdeal F r).subschemeι)
 
 end AlgebraicGeometry
 
 end
+end Stacks

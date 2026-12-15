@@ -13,7 +13,8 @@ localization at a prime is the localization of one defined over a principal loca
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 open scoped TensorProduct ChangeOfRings
 
@@ -530,3 +531,4 @@ theorem exists_away_homotopy_model
 end HomEquations
 
 end StacksDraft.Perfect
+end Stacks

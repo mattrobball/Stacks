@@ -65,17 +65,19 @@ which they are defined, and the only geometry is Mathlib's Stacks 01UA for schem
 * [Stacks Project, Tag 0AMM](https://stacks.math.columbia.edu/tag/0AMM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -107,9 +109,9 @@ theorem isOpenMap_pointsMap_of_isFlat_of_isLocallyOfFinitePresentation_yoneda
   have hh : yoneda.map (yoneda.preimage (a ≫ f)) = a ≫ f := yoneda.map_preimage _
   have hsq : yoneda.map (yoneda.preimage (a ≫ f)) ≫ yoneda.map (𝟙 V) = a ≫ f := by
     simp
-  have hflatScheme : Flat ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ f))) :=
+  have hflatScheme : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ f))) :=
     hflat U V a (yoneda.map (𝟙 V)) _ haetale (presheaf_yoneda_map_id_etale B S hS V) hsq
-  have hfpScheme : LocallyOfFinitePresentation
+  have hfpScheme : AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ f))) :=
     hfp U V a (yoneda.map (𝟙 V)) _ haetale (presheaf_yoneda_map_id_etale B S hS V) hsq
   have hopenScheme : IsOpenMap
@@ -139,7 +141,7 @@ theorem isOpenMorphism_of_isFlat_of_isLocallyOfFinitePresentation
     IsOpenMorphism B S hS f := by
   obtain ⟨V, b, hbsurj, hbetale⟩ := hG.exists_atlas
   have hV : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
-  have hQ : IsAlgebraicSpace B S hS (pullback b f) :=
+  have hQ : IsAlgebraicSpace B S hS (Limits.pullback b f) :=
     isAlgebraicSpace_pullback B S hS b f hV hF hG
   have hflat' : IsFlat B S hS (pullback.fst b f) :=
     holdsOnEveryEtaleChart_pullback_fst_of_isAlgebraicSpace B S hS _
@@ -147,7 +149,7 @@ theorem isOpenMorphism_of_isFlat_of_isLocallyOfFinitePresentation
   have hfp' : IsLocallyOfFinitePresentation B S hS (pullback.fst b f) :=
     holdsOnEveryEtaleChart_pullback_fst_of_isAlgebraicSpace B S hS _
       LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget inferInstance hF hG hV b f hfp
-  have hopen' : IsOpenMap (pointsMap B S hS (pullback b f) (pullback.fst b f)) :=
+  have hopen' : IsOpenMap (pointsMap B S hS (Limits.pullback b f) (pullback.fst b f)) :=
     isOpenMap_pointsMap_of_isFlat_of_isLocallyOfFinitePresentation_yoneda B S hS hQ V _
       hflat' hfp'
   have hquot : Topology.IsQuotientMap (pointsMap B S hS (yoneda.obj V) b) :=
@@ -162,3 +164,4 @@ theorem isOpenMorphism_of_isFlat_of_isLocallyOfFinitePresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -56,9 +56,10 @@ argument of `AlgebraicGeometry.Scheme.Modules.pullback` exhausts the elaborator.
 * [Stacks Project, Tag 0EK2](https://stacks.math.columbia.edu/tag/0EK2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -213,3 +214,4 @@ end AlgebraicGeometry
 
 end
 
+end Stacks

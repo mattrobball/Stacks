@@ -42,13 +42,15 @@ fraction field, and the residue fields agree because that of `A` is algebraicall
 * [Stacks Project, Tag 0C0Q](https://stacks.math.columbia.edu/tag/0C0Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A pullback taken in two steps -/
 
@@ -62,7 +64,7 @@ This is the converse of
 factorization: `pullbackLeftPullbackSndIso` writes the projection `X ×_S W ⟶ X` as an isomorphism
 followed by the composite of the other two, so base change along the composite is an equivalence,
 and `CategoryTheory.Functor.isEquivalence_of_comp_right` removes the second factor. -/
-theorem isEquivalence_finiteEtaleBaseChange_pullback_fst_of_comp {X S Z W : Scheme.{u}}
+theorem isEquivalence_finiteEtaleBaseChange_pullback_fst_of_comp {X S Z W : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (b : Z ⟶ S) (a : W ⟶ Z)
     (hab : (finiteEtaleBaseChange (pullback.fst f (a ≫ b))).IsEquivalence)
     (ha : (finiteEtaleBaseChange (pullback.fst (pullback.snd f b) a)).IsEquivalence) :
@@ -102,34 +104,35 @@ theorem isEquivalence_finiteEtaleBaseChange_pullback_fst_of_bijective_residueFie
     (R A : Type u) [CommRing R] [CommRing A] [HenselianLocalRing R] [HenselianLocalRing A]
     [Algebra R A] [IsLocalHom (algebraMap R A)]
     (hres : Function.Bijective (ResidueField.map (algebraMap R A)))
-    {Y : Scheme.{u}} (π : Y ⟶ Spec (.of R)) [IsProper π] :
+    {Y : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper π] :
     (finiteEtaleBaseChange (pullback.fst π
-      (Spec.map (CommRingCat.ofHom (algebraMap R A))))).IsEquivalence := by
-  let g : Spec (.of A) ⟶ Spec (.of R) := Spec.map (CommRingCat.ofHom (algebraMap R A))
-  let qR : Spec (.of (ResidueField R)) ⟶ Spec (.of R) :=
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal R)))
-  let qA : Spec (.of (ResidueField A)) ⟶ Spec (.of A) :=
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))))).IsEquivalence := by
+  let g : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of R) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))
+  let qR : AlgebraicGeometry.Spec (.of (ResidueField R)) ⟶ AlgebraicGeometry.Spec (.of R) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal R)))
+  let qA : AlgebraicGeometry.Spec (.of (ResidueField A)) ⟶ AlgebraicGeometry.Spec (.of A) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A)))
   let ρ : CommRingCat.of (ResidueField R) ⟶ CommRingCat.of (ResidueField A) :=
     CommRingCat.ofHom (ResidueField.map (algebraMap R A))
   have : IsIso ρ := (ConcreteCategory.isIso_iff_bijective ρ).mpr hres
-  let θ : Spec (.of (ResidueField A)) ⟶ Spec (.of (ResidueField R)) := Spec.map ρ
-  have : IsIso θ := inferInstanceAs (IsIso (Spec.map ρ))
+  let θ : AlgebraicGeometry.Spec (.of (ResidueField A)) ⟶ AlgebraicGeometry.Spec (.of (ResidueField R)) := AlgebraicGeometry.Spec.map ρ
+  have : IsIso θ := inferInstanceAs (IsIso (AlgebraicGeometry.Spec.map ρ))
   have hsq : qA ≫ g = θ ≫ qR := by
-    simp only [qA, g, θ, qR, ← Spec.map_comp]
-    exact congrArg Spec.map
+    simp only [qA, g, θ, qR, ← AlgebraicGeometry.Spec.map_comp]
+    exact congrArg AlgebraicGeometry.Spec.map
       (CommRingCat.hom_ext (ResidueField.map_comp_residue (algebraMap R A)).symm)
   have hcomp : (finiteEtaleBaseChange (pullback.fst π (qA ≫ g))).IsEquivalence := by
     rw [hsq]
     exact isEquivalence_finiteEtaleBaseChange_pullback_fst_comp π qR θ
       (isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianLocalRing R π)
       (isEquivalence_finiteEtaleBaseChange_of_isIso _)
-  have : IsProper (pullback.snd π g) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsProper)
-      (IsPullback.of_hasPullback π g) ‹IsProper π›
+  have : AlgebraicGeometry.IsProper (pullback.snd π g) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsProper)
+      (IsPullback.of_hasPullback π g) ‹AlgebraicGeometry.IsProper π›
   exact isEquivalence_finiteEtaleBaseChange_pullback_fst_of_comp π g qA hcomp
     (isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianLocalRing A (pullback.snd π g))
 
 end AlgebraicGeometry
 
 end
+end Stacks

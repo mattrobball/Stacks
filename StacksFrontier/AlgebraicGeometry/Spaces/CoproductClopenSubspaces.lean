@@ -95,13 +95,15 @@ subspace properties of the pieces are taken from here.
 * [Stacks Project, Tag 082H](https://stacks.math.columbia.edu/tag/082H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits ConcreteCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ConcreteCategory Opposite
 
 universe w u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 /-- **A universal subobject carrying a section presents the base change of a subfunctor.**
 Let `G` be a subfunctor of a presheaf of types `F`, let `x` be a section of `F` over `W`, and
@@ -143,7 +145,7 @@ theorem isPullback_yoneda_of_forall_exists {C : Type u} [Category.{w} C]
         intro T T' f
         refine hom_ext _ _ fun e => ?_
         refine (cancel_mono p).1 ?_
-        simp only [comp_apply, TypeCat.ofHom_apply, yoneda_obj_map]
+        simp only [CategoryTheory.comp_apply, TypeCat.ofHom_apply, yoneda_obj_map]
         rw [hfac s T' ((s.pt.map f) e), Category.assoc, hfac s T e]
         simp }
   have hL : ∀ (s : PullbackCone G.ι (yonedaEquiv.symm x)) (T : Cᵒᵖ) (e : s.pt.obj T),
@@ -176,8 +178,9 @@ theorem ι_eq_inv_toRange_comp {C : Type u} [Category.{w} C] {F F' : Cᵒᵖ ⥤
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Pieces
 
@@ -211,7 +214,7 @@ theorem Sheaf.exists_isPullback_range_cofan_inj (ι : ∀ i, F i ⟶ P)
     ∃ (W₀ : BigFppfOver B S hS)
       (a : yoneda.obj W₀ ⟶ (Subfunctor.range (ι i₀).hom).toFunctor) (p : W₀ ⟶ W),
       IsPullback a (yoneda.map p) (Subfunctor.range (ι i₀).hom).ι t ∧
-      IsOpenImmersion ((BigFppfOver.toScheme B S hS).map p) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map p) ∧
       IsClosed (Set.range ((BigFppfOver.toScheme B S hS).map p)) := by
   classical
   obtain ⟨W', p, hoi, hsec, hdisj, hcov, huniv⟩ :=
@@ -219,7 +222,7 @@ theorem Sheaf.exists_isPullback_range_cofan_inj (ι : ∀ i, F i ⟶ P)
   obtain ⟨z, hz⟩ := hsec i₀
   have hmono : Mono (p i₀) :=
     have := hoi i₀
-    (BigFppfOver.toScheme B S hS).mono_of_mono_map (IsOpenImmersion.mono _)
+    (BigFppfOver.toScheme B S hS).mono_of_mono_map (AlgebraicGeometry.IsOpenImmersion.mono _)
   -- the image of the `i₀`-th piece is closed: its complement is the union of the others
   have hcompl : (Set.range ((BigFppfOver.toScheme B S hS).map (p i₀)))ᶜ
       = ⋃ i : {i : I // i ≠ i₀}, Set.range ((BigFppfOver.toScheme B S hS).map (p i.val)) := by
@@ -232,10 +235,10 @@ theorem Sheaf.exists_isPullback_range_cofan_inj (ι : ∀ i, F i ⟶ P)
     rw [← isOpen_compl_iff, hcompl]
     exact isOpen_iUnion fun i =>
       have := hoi i.val
-      IsOpenImmersion.isOpen_range ((BigFppfOver.toScheme B S hS).map (p i.val))
+      AlgebraicGeometry.IsOpenImmersion.isOpen_range ((BigFppfOver.toScheme B S hS).map (p i.val))
   refine ⟨W' i₀, yonedaEquiv.symm ⟨P.obj.map (p i₀).op (yonedaEquiv t), z, hz⟩, p i₀, ?_,
     hoi i₀, hclosed⟩
-  have hpb := Subfunctor.isPullback_yoneda_of_forall_exists (Subfunctor.range (ι i₀).hom)
+  have hpb := CategoryTheory.Subfunctor.isPullback_yoneda_of_forall_exists (Subfunctor.range (ι i₀).hom)
     (p i₀) (yonedaEquiv t) ⟨P.obj.map (p i₀).op (yonedaEquiv t), z, hz⟩ rfl
     (fun T s hs => huniv i₀ T s hs)
   rwa [Equiv.symm_apply_apply] at hpb
@@ -265,14 +268,14 @@ theorem Space.isClosedSubspace_range_cofan_inj (ι : ∀ i, F i ⟶ P)
     Space.IsClosedSubspace B S hS (Subfunctor.range (ι i₀).hom) := by
   have hmono : Mono (ι i₀).hom := Sheaf.mono_hom_cofan_inj ι hP i₀
   have hRI : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   refine ⟨halg.of_iso (asIso (Subfunctor.toRange (ι i₀).hom)),
     MorphismProperty.relative.of_exists fun {W} t => ?_⟩
   obtain ⟨W₀, a, p, hpb, hoi, hclosed⟩ := Sheaf.exists_isPullback_range_cofan_inj ι hP i₀ W t
   have := hoi
-  exact ⟨W₀, a, p, hpb, IsClosedImmersion.of_isPreimmersion _ hclosed⟩
+  exact ⟨W₀, a, p, hpb, AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ hclosed⟩
 
 end Pieces
 
@@ -343,3 +346,4 @@ end Transfer
 end AlgebraicGeometry
 
 end
+end Stacks

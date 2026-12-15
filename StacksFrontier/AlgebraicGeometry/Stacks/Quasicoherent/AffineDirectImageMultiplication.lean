@@ -52,24 +52,26 @@ sheaves, which exceeds the heartbeat budget inside the sections formulas.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.MonoidalCategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (g : 𝒰 ⟶ 𝒳)
 
 /-- The structure map of the canonical direct image along `g`. -/
 local notation "𝔣" => moduleDirectImageStructureMap B S hS 𝒰.val.val.p
   𝒳.val.val.p 𝒰.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-  (CatFiberedInGroupoids.homFunctor g.hom) (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+  (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
   B.topology le_rfl
 
 /-- The structure sheaf of `𝒰`, as a quasi-coherent module. -/
 abbrev quasicoherentUnit (𝒰 : AlgebraicStacks.{u, w} B S hS) : quasicoherentModules B S hS 𝒰 :=
-  ⟨(SheafOfModules.unit _ : Stack.fppfModules B S hS 𝒰), SheafOfModules.isQuasicoherentOnSite_unit
+  ⟨(SheafOfModules.unit _ : Stack.fppfModules B S hS 𝒰), Root.SheafOfModules.isQuasicoherentOnSite_unit
       _⟩
 
 section Legs
@@ -87,41 +89,41 @@ abbrev directImageMulSections (y : 𝒳.val.val.obj) :=
 /-- The leg at `j = (x, g x ⟶ y)` of the limit computing `(g_*𝒪_𝒰)(y)`, with values in the ring
 `𝒪_𝒰(x)`. -/
 abbrev directImageUnitLeg
-    (j : StructuredArrow (op y) (CatFiberedInGroupoids.homFunctor g.hom).op) :
+    (j : StructuredArrow (op y) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op) :
     ((ranDirectImage g).obj (quasicoherentUnit 𝒰).obj).val.obj (op y) →+
       FibredSite.objRing B S hS 𝒰.val.val.p j.right.unop :=
-  (Stacks.SheafOfModules.ranπ (CatFiberedInGroupoids.homFunctor g.hom).op
+  (Stacks.SheafOfModules.ranπ (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op
     (quasicoherentUnit 𝒰).obj.val.presheaf (op y) j).hom
 
 variable {g} in
 /-- The legs of `g_*𝒪_𝒰` are semilinear along the ring maps `𝒪_𝒳(y) ⟶ 𝒪_𝒰(x)`. -/
 theorem directImageUnitLeg_smul
-    (j : StructuredArrow (op y) (CatFiberedInGroupoids.homFunctor g.hom).op)
+    (j : StructuredArrow (op y) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op)
     (r : (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
         .fppf).obj.obj (op y))
     (s : ((ranDirectImage g).obj (quasicoherentUnit 𝒰).obj).val.obj (op y)) :
     directImageUnitLeg g j (r • s) =
       (show FibredSite.objRing B S hS 𝒰.val.val.p j.right.unop from
-        (Stacks.SheafOfModules.scalarπ (CatFiberedInGroupoids.homFunctor g.hom) (𝔣).hom
+        (Stacks.SheafOfModules.scalarπ (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (𝔣).hom
           (op y) j).hom r) *
         directImageUnitLeg g j s :=
   ConcreteCategory.congr_hom (Stacks.SheafOfModules.ranSMul_π
-    (CatFiberedInGroupoids.homFunctor g.hom) (𝔣).hom (quasicoherentUnit 𝒰).obj.val (op y) r j) s
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (𝔣).hom (quasicoherentUnit 𝒰).obj.val (op y) r j) s
 
 variable {g} in
 /-- The legs of `g_*𝒪_𝒰` form a cone of rings. -/
 theorem directImageUnitLeg_naturality
-    {j₁ j₂ : StructuredArrow (op y) (CatFiberedInGroupoids.homFunctor g.hom).op} (φ : j₁ ⟶ j₂)
+    {j₁ j₂ : StructuredArrow (op y) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op} (φ : j₁ ⟶ j₂)
     (s : ((ranDirectImage g).obj (quasicoherentUnit 𝒰).obj).val.obj (op y)) :
     ((FibredSite.ringStructureSheafCore B S hS 𝒰.val.val.p 𝒰.val.isFiberedInGroupoids
         .fppf).obj.map φ.right).hom (directImageUnitLeg g j₁ s) = directImageUnitLeg g j₂ s :=
   ConcreteCategory.congr_hom
-    (Stacks.SheafOfModules.ranπ_naturality (CatFiberedInGroupoids.homFunctor g.hom).op
+    (Stacks.SheafOfModules.ranπ_naturality (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op
       (quasicoherentUnit 𝒰).obj.val.presheaf φ) s
 
 /-- The leg at `j = (x, g x ⟶ y)` of the multiplication: `s ⊗ s' ↦ s_j · s'_j`. -/
 def directImageMulLeg
-    (j : StructuredArrow (op y) (CatFiberedInGroupoids.homFunctor g.hom).op) :
+    (j : StructuredArrow (op y) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op) :
     directImageMulSections g y →+ FibredSite.objRing B S hS 𝒰.val.val.p j.right.unop :=
   TensorProduct.liftAddHom
     ((AddMonoidHom.mul.comp (directImageUnitLeg g j)).compl₂ (directImageUnitLeg g j))
@@ -132,7 +134,7 @@ def directImageMulLeg
 
 /-- **The multiplication on a leg**: `s ⊗ s' ↦ s_j · s'_j`. -/
 theorem directImageMulLeg_tmul
-    (j : StructuredArrow (op y) (CatFiberedInGroupoids.homFunctor g.hom).op)
+    (j : StructuredArrow (op y) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op)
     (s s' : ((ranDirectImage g).obj (quasicoherentUnit 𝒰).obj).val.obj (op y)) :
     directImageMulLeg g j (s ⊗ₜ s') = directImageUnitLeg g j s * directImageUnitLeg g j s' :=
   rfl
@@ -140,7 +142,7 @@ theorem directImageMulLeg_tmul
 variable {g} in
 /-- The legs of the multiplication form a cone. -/
 theorem directImageMulLeg_naturality
-    {j₁ j₂ : StructuredArrow (op y) (CatFiberedInGroupoids.homFunctor g.hom).op} (φ : j₁ ⟶ j₂)
+    {j₁ j₂ : StructuredArrow (op y) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op} (φ : j₁ ⟶ j₂)
     (z : directImageMulSections g y) :
     ((FibredSite.ringStructureSheafCore B S hS 𝒰.val.val.p 𝒰.val.isFiberedInGroupoids
         .fppf).obj.map φ.right).hom (directImageMulLeg g j₁ z) = directImageMulLeg g j₂ z := by
@@ -157,7 +159,7 @@ variable (y) in
 /-- The cone of multiplication legs over the diagram computing the sections of `g_*𝒪_𝒰` over
 `y`. -/
 def directImageMulCone : Cone (StructuredArrow.proj (op y)
-    (CatFiberedInGroupoids.homFunctor g.hom).op ⋙
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op ⋙
       (quasicoherentUnit 𝒰).obj.val.presheaf) where
   pt := AddCommGrpCat.of (directImageMulSections g y)
   π :=
@@ -172,21 +174,21 @@ variable (y) in
 def directImageMulApp :
     AddCommGrpCat.of (directImageMulSections g y) ⟶
       ((ranDirectImage g).obj (quasicoherentUnit 𝒰).obj).val.presheaf.obj (op y) :=
-  (Stacks.SheafOfModules.ranIsLimit (CatFiberedInGroupoids.homFunctor g.hom).op
+  (Stacks.SheafOfModules.ranIsLimit (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op
     (quasicoherentUnit 𝒰).obj.val.presheaf (op y)).lift (directImageMulCone g y)
 
 /-- **The legs of the multiplication** at `y` are the products of the legs. -/
 theorem ranπ_directImageMulApp
-    (j : StructuredArrow (op y) (CatFiberedInGroupoids.homFunctor g.hom).op)
+    (j : StructuredArrow (op y) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op)
     (z : directImageMulSections g y) :
     directImageUnitLeg g j ((directImageMulApp g y).hom z) = directImageMulLeg g j z :=
   ConcreteCategory.congr_hom ((Stacks.SheafOfModules.ranIsLimit
-    (CatFiberedInGroupoids.homFunctor g.hom).op
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op
     (quasicoherentUnit 𝒰).obj.val.presheaf (op y)).fac (directImageMulCone g y) j) z
 
 /-- The multiplication legs are compatible with restriction along `y' ⟶ y`. -/
 theorem directImageMulLeg_map {y' : 𝒳.val.val.obj} (k : op y ⟶ op y')
-    (j : StructuredArrow (op y') (CatFiberedInGroupoids.homFunctor g.hom).op)
+    (j : StructuredArrow (op y') (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op)
     (z : directImageMulSections g y) :
     directImageMulLeg g j ((PresheafOfModulesOfCommRing.Monoidal.tensorObj
       (R := (FibredSite.structureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf).obj)
@@ -197,7 +199,7 @@ theorem directImageMulLeg_map {y' : 𝒳.val.val.obj} (k : op y ⟶ op y')
       (((ranDirectImage g).obj (quasicoherentUnit 𝒰).obj).val.map k s) =
         directImageUnitLeg g ((StructuredArrow.map k).obj j) s := fun s =>
     ConcreteCategory.congr_hom (Stacks.SheafOfModules.ranπ_map
-      (CatFiberedInGroupoids.homFunctor g.hom).op (quasicoherentUnit 𝒰).obj.val.presheaf k j) s
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op (quasicoherentUnit 𝒰).obj.val.presheaf k j) s
   induction z using TensorProduct.inductionOn with
   | tmul s s' =>
     exact (directImageMulLeg_tmul g j _ _).trans ((congrArg₂ (· * ·) (h1 s) (h1 s')).trans
@@ -214,12 +216,12 @@ theorem directImageMulLeg_map {y' : 𝒳.val.val.obj} (k : op y ⟶ op y')
 variable {g} in
 /-- The multiplication legs are semilinear along the ring maps `𝒪_𝒳(y) ⟶ 𝒪_𝒰(x)`. -/
 theorem directImageMulLeg_smul
-    (j : StructuredArrow (op y) (CatFiberedInGroupoids.homFunctor g.hom).op)
+    (j : StructuredArrow (op y) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op)
     (r : (((FibredSite.structureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf).obj ⋙
         forget₂ CommRingCat RingCat).obj (op y))) (z : directImageMulSections g y) :
     directImageMulLeg g j (r • z) =
       (show FibredSite.objRing B S hS 𝒰.val.val.p j.right.unop from
-        (Stacks.SheafOfModules.scalarπ (CatFiberedInGroupoids.homFunctor g.hom) (𝔣).hom
+        (Stacks.SheafOfModules.scalarπ (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (𝔣).hom
           (op y) j).hom r) *
         directImageMulLeg g j z := by
   induction z using TensorProduct.inductionOn with
@@ -254,14 +256,14 @@ def directImageMulPresheafMap :
         ext z
         exact (ranπ_directImageMulApp g j _).trans ((directImageMulLeg_map g k j z).trans
           ((ranπ_directImageMulApp g _ z).symm.trans (ConcreteCategory.congr_hom
-            (Stacks.SheafOfModules.ranπ_map (CatFiberedInGroupoids.homFunctor g.hom).op
+            (Stacks.SheafOfModules.ranπ_map (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op
               (quasicoherentUnit 𝒰).obj.val.presheaf k j) _).symm)) }
     (fun X r z => by
       let σ : AddCommGrpCat.of (directImageMulSections g X.unop) ⟶
           AddCommGrpCat.of (directImageMulSections g X.unop) :=
         AddCommGrpCat.ofHom (AddMonoidHom.mk' (fun m => r • m) (smul_add r))
       have h : σ ≫ directImageMulApp g X.unop = directImageMulApp g X.unop ≫
-          Stacks.SheafOfModules.ranSMul (CatFiberedInGroupoids.homFunctor g.hom) (𝔣).hom
+          Stacks.SheafOfModules.ranSMul (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (𝔣).hom
             (quasicoherentUnit 𝒰).obj.val X r := by
         refine Stacks.SheafOfModules.ran_hom_ext _
           (quasicoherentUnit 𝒰).obj.val.presheaf (fun j => ?_)
@@ -269,10 +271,10 @@ def directImageMulPresheafMap :
         exact (ranπ_directImageMulApp g j _).trans ((directImageMulLeg_smul j r z).trans
           ((congrArg (fun n : FibredSite.objRing B S hS 𝒰.val.val.p j.right.unop =>
             (show FibredSite.objRing B S hS 𝒰.val.val.p j.right.unop from
-              (Stacks.SheafOfModules.scalarπ (CatFiberedInGroupoids.homFunctor g.hom) (𝔣).hom
+              (Stacks.SheafOfModules.scalarπ (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (𝔣).hom
                 X j).hom r) * n) (ranπ_directImageMulApp g j z).symm).trans
             (ConcreteCategory.congr_hom (Stacks.SheafOfModules.ranSMul_π
-              (CatFiberedInGroupoids.homFunctor g.hom) (𝔣).hom
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (𝔣).hom
               (quasicoherentUnit 𝒰).obj.val X r j) _).symm))
       exact ConcreteCategory.congr_hom h z)
 
@@ -366,7 +368,7 @@ arrow `(x₀, g x₀ ⟶ y)`, through `Γ(y, g_*𝒪_𝒰) ≅ Γ(x₀, 𝒪_�
 of `s ⊗ s'` in the sections of the tensor product to the product of the functions corresponding
 to `s` and `s'`. -/
 theorem fppfModulesPushforwardSectionsIsoOfIsTerminal_affineDirectImageMul {y : 𝒳.val.val.obj}
-    {t : CostructuredArrow (CatFiberedInGroupoids.homFunctor g.hom) y} (ht : IsTerminal t)
+    {t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) y} (ht : IsTerminal t)
     (s s' : (modulesPresheaf B S hS 𝒳
       ((affineQuasicoherentDirectImage B S hS g hg).obj (quasicoherentUnit 𝒰))).obj (op y)) :
     (show FibredSite.objRing B S hS 𝒰.val.val.p t.left from
@@ -397,8 +399,8 @@ theorem fppfModulesPushforwardSectionsIsoOfIsTerminal_affineDirectImageMul {y : 
 section Point
 
 variable {R : Type u} [CommRing R] {y : 𝒳.val.val.obj}
-  (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ Spec (CommRingCat.of R))
-  {t : CostructuredArrow (CatFiberedInGroupoids.homFunctor g.hom) y} (ht : IsTerminal t)
+  (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
+  {t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) y} (ht : IsTerminal t)
 
 /-- The identification `y^*(g_*𝒪_𝒰) ≃ Γ(x₀, 𝒪_𝒰)` at a terminal arrow `(x₀, g x₀ ⟶ y)`, with
 values in the ring of functions of `x₀`. -/
@@ -469,3 +471,4 @@ end Point
 end Quasicoherent
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

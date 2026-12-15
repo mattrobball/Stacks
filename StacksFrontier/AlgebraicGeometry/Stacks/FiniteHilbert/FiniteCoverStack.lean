@@ -25,15 +25,17 @@ term of `CategoryTheory.Functor.IsStackInGroupoids`.
 * [Stacks Project, Tag 05WC](https://stacks.math.columbia.edu/tag/05WC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
 
 /-- **The category `ℋ_d` of degree-`d` finite locally free covers is a stack in groupoids over
 the big fppf site of `S`.** -/
@@ -45,15 +47,15 @@ All three conditions of Stacks 02ZI are discharged: condition (1) is
 descent data, is `AlgebraicGeometry.Stack.descentDatum_isEffective_finiteCoverProjection`.",
   sga "3 IV 4.5.13" "special case"]
 theorem isStackInGroupoids_finiteCoverProjection :
-    (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsStackInGroupoids.{w}
-      (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
+      (BigFppfOver.topology B S hS)) :=
   ⟨isFiberedInGroupoids_finiteCoverProjection, isom_isSheaf_finiteCoverProjection,
     descentDatum_isEffective_finiteCoverProjection⟩
 
 /-- The category `ℋ_d` of degree-`d` finite locally free covers as a bundled stack in groupoids
 over the big fppf site of `S`. -/
-def finiteCoverStack (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (d : ℕ) :
-    StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+def finiteCoverStack (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (d : ℕ) :
+    CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
       (BigFppfOver.topology B S hS) where
   toBasedCategory := finiteCoverCategory (B := B) (S := S) (hS := hS) (d := d)
   isStackInGroupoids := isStackInGroupoids_finiteCoverProjection
@@ -61,3 +63,4 @@ def finiteCoverStack (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

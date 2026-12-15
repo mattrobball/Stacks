@@ -38,11 +38,13 @@ elements of a filtered colimit of types, which is
 * [Stacks Project, Tag 0CMS](https://stacks.math.columbia.edu/tag/0CMS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace CategoryTheory.Cat
+open scoped _root_.CategoryTheory.Cat
 
 section ColimitBridge
 
@@ -619,3 +621,4 @@ end ColimitBridge
 end CategoryTheory.Cat
 
 end
+end Stacks

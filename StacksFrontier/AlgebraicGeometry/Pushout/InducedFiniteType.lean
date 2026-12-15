@@ -33,9 +33,10 @@ constructors are therefore made locally reducible.
 * [Stacks Project, Tag 08KQ](https://stacks.math.columbia.edu/tag/08KQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -43,36 +44,37 @@ attribute [local implicit_reducible] CommRingCat.pullbackCone
   CategoryTheory.IsPullback.cone
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Affine charts of a cartesian square of schemes give a pushout square of rings of sections: if
 `W` is the fibre product of `X` and `Y` over `Z`, the four opens are affine and compatible, and
 the open in `W` is the intersection of the inverse images of the opens in `X` and `Y`, then the
 square of restriction maps on sections is a pushout square of rings. -/
 private theorem isPushout_appLE_of_isPullback
-    {X Y Z W : Scheme.{u}} {g : W ⟶ X} {iY : W ⟶ Y} {iX : X ⟶ Z} {f : Y ⟶ Z}
+    {X Y Z W : AlgebraicGeometry.Scheme.{u}} {g : W ⟶ X} {iY : W ⟶ Y} {iX : X ⟶ Z} {f : Y ⟶ Z}
     (H : IsPullback g iY iX f)
-    (UZ : Z.Opens) (hUZ : IsAffineOpen UZ)
-    (UY : Y.Opens) (hUY : IsAffineOpen UY) (hUYle : UY ≤ f ⁻¹ᵁ UZ)
-    (UX : X.Opens) (hUX : IsAffineOpen UX) (hUXle : UX ≤ iX ⁻¹ᵁ UZ)
-    (UW : W.Opens) (hUW : UW = g ⁻¹ᵁ UX ⊓ iY ⁻¹ᵁ UY) (hUWaff : IsAffineOpen UW) :
+    (UZ : Z.Opens) (hUZ : AlgebraicGeometry.IsAffineOpen UZ)
+    (UY : Y.Opens) (hUY : AlgebraicGeometry.IsAffineOpen UY) (hUYle : UY ≤ f ⁻¹ᵁ UZ)
+    (UX : X.Opens) (hUX : AlgebraicGeometry.IsAffineOpen UX) (hUXle : UX ≤ iX ⁻¹ᵁ UZ)
+    (UW : W.Opens) (hUW : UW = g ⁻¹ᵁ UX ⊓ iY ⁻¹ᵁ UY) (hUWaff : AlgebraicGeometry.IsAffineOpen UW) :
     IsPushout (f.appLE UZ UY hUYle) (iX.appLE UZ UX hUXle)
       (iY.appLE UY UW (by rw [hUW]; simp)) (g.appLE UX UW (by rw [hUW]; simp)) := by
-  have hres := Scheme.Hom.isPullback_resLE H hUYle hUXle hUW
+  have hres := AlgebraicGeometry.Scheme.Hom.isPullback_resLE H hUYle hUXle hUW
   have hSpec : IsPullback
-      (Scheme.Spec.map ((iY.appLE UY UW (by rw [hUW]; simp)).op))
-      (Scheme.Spec.map ((g.appLE UX UW (by rw [hUW]; simp)).op))
-      (Scheme.Spec.map ((f.appLE UZ UY hUYle).op))
-      (Scheme.Spec.map ((iX.appLE UZ UX hUXle).op)) :=
+      (AlgebraicGeometry.Scheme.Spec.map ((iY.appLE UY UW (by rw [hUW]; simp)).op))
+      (AlgebraicGeometry.Scheme.Spec.map ((g.appLE UX UW (by rw [hUW]; simp)).op))
+      (AlgebraicGeometry.Scheme.Spec.map ((f.appLE UZ UY hUYle).op))
+      (AlgebraicGeometry.Scheme.Spec.map ((iX.appLE UZ UX hUXle).op)) :=
     .of_iso hres.flip hUWaff.isoSpec hUY.isoSpec hUX.isoSpec hUZ.isoSpec
-      (by rw [IsAffineOpen.isoSpec_hom, IsAffineOpen.isoSpec_hom]
-          exact (Scheme.Opens.toSpecΓ_SpecMap_appLE iY UY UW (by rw [hUW]; simp)).symm)
-      (by rw [IsAffineOpen.isoSpec_hom, IsAffineOpen.isoSpec_hom]
-          exact (Scheme.Opens.toSpecΓ_SpecMap_appLE g UX UW (by rw [hUW]; simp)).symm)
-      (by rw [IsAffineOpen.isoSpec_hom, IsAffineOpen.isoSpec_hom]
-          exact (Scheme.Opens.toSpecΓ_SpecMap_appLE f UZ UY hUYle).symm)
-      (by rw [IsAffineOpen.isoSpec_hom, IsAffineOpen.isoSpec_hom]
-          exact (Scheme.Opens.toSpecΓ_SpecMap_appLE iX UZ UX hUXle).symm)
-  exact (IsPullback.of_map_of_faithful Scheme.Spec hSpec).unop.flip
+      (by rw [AlgebraicGeometry.IsAffineOpen.isoSpec_hom, AlgebraicGeometry.IsAffineOpen.isoSpec_hom]
+          exact (AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_appLE iY UY UW (by rw [hUW]; simp)).symm)
+      (by rw [AlgebraicGeometry.IsAffineOpen.isoSpec_hom, AlgebraicGeometry.IsAffineOpen.isoSpec_hom]
+          exact (AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_appLE g UX UW (by rw [hUW]; simp)).symm)
+      (by rw [AlgebraicGeometry.IsAffineOpen.isoSpec_hom, AlgebraicGeometry.IsAffineOpen.isoSpec_hom]
+          exact (AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_appLE f UZ UY hUYle).symm)
+      (by rw [AlgebraicGeometry.IsAffineOpen.isoSpec_hom, AlgebraicGeometry.IsAffineOpen.isoSpec_hom]
+          exact (AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_appLE iX UZ UX hUXle).symm)
+  exact (IsPullback.of_map_of_faithful AlgebraicGeometry.Scheme.Spec hSpec).unop.flip
 
 /-- A map between the vertices of two cartesian squares of rings is of finite type as soon as its
 two components are, provided the right-hand map of the lower square is surjective and the upper
@@ -161,7 +163,7 @@ private theorem finiteType_of_isPullback_of_isPushout
   exact (RingHom.finiteType_respectsIso.arrow_mk_iso_iff hiso).mpr htoD'
 
 /-- If `a' ≫ h = f ≫ a`, then `h` maps `U ≤ h ⁻¹ᵁ V` into `V` compatibly with `f` and `a`. -/
-private theorem preimage_le_of_comp_eq {X' X P P' : Scheme.{u}} {f : X' ⟶ X} {a : X ⟶ P}
+private theorem preimage_le_of_comp_eq {X' X P P' : AlgebraicGeometry.Scheme.{u}} {f : X' ⟶ X} {a : X ⟶ P}
     {a' : X' ⟶ P'} {h : P' ⟶ P} (hcomp : a' ≫ h = f ≫ a) {V : P.Opens} {U : P'.Opens}
     (hUV : U ≤ h ⁻¹ᵁ V) : a' ⁻¹ᵁ U ≤ f ⁻¹ᵁ (a ⁻¹ᵁ V) := by
   intro x hx
@@ -171,51 +173,51 @@ private theorem preimage_le_of_comp_eq {X' X P P' : Scheme.{u}} {f : X' ⟶ X} {
 
 /-- The restriction maps of `h` and `f` on sections are compatible with `a` and `a'`, when
 `a' ≫ h = f ≫ a`. -/
-private theorem appLE_comp_app_eq {X' X P P' : Scheme.{u}} {f : X' ⟶ X} {a : X ⟶ P}
+private theorem appLE_comp_app_eq {X' X P P' : AlgebraicGeometry.Scheme.{u}} {f : X' ⟶ X} {a : X ⟶ P}
     {a' : X' ⟶ P'} {h : P' ⟶ P} (hcomp : a' ≫ h = f ≫ a) {V : P.Opens} {U : P'.Opens}
     (hUV : U ≤ h ⁻¹ᵁ V) (hbase : a' ⁻¹ᵁ U ≤ f ⁻¹ᵁ (a ⁻¹ᵁ V)) :
     h.appLE V U hUV ≫ a'.app U = a.app V ≫ f.appLE (a ⁻¹ᵁ V) (a' ⁻¹ᵁ U) hbase := by
-  rw [Scheme.Hom.app_eq_appLE, Scheme.Hom.app_eq_appLE]
-  refine (Scheme.Hom.appLE_comp_appLE a' h V U (a' ⁻¹ᵁ U) hUV le_rfl).trans ?_
+  rw [AlgebraicGeometry.Scheme.Hom.app_eq_appLE, AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
+  refine (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE a' h V U (a' ⁻¹ᵁ U) hUV le_rfl).trans ?_
   refine (appLE_eq_appLE_of_eq hcomp V (a' ⁻¹ᵁ U) (a'.preimage_mono hUV) hbase).trans ?_
-  exact (Scheme.Hom.appLE_comp_appLE f a V (a ⁻¹ᵁ V) (a' ⁻¹ᵁ U) le_rfl hbase).symm
+  exact (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE f a V (a ⁻¹ᵁ V) (a' ⁻¹ᵁ U) le_rfl hbase).symm
 
 /-- For a pushout square `i, j, a, b` of schemes with `i`, `j` closed immersions and `a` affine,
 the sections over `V` form a cartesian square, with `i` and `j` restricted to
 `j ⁻¹ᵁ (b ⁻¹ᵁ V)`. -/
-private theorem isPullback_appLE_of_isPushout {Z X Y P : Scheme.{u}} {i : Z ⟶ X} {j : Z ⟶ Y}
-    {a : X ⟶ P} {b : Y ⟶ P} [IsClosedImmersion i] [IsClosedImmersion j] [IsAffineHom a]
+private theorem isPullback_appLE_of_isPushout {Z X Y P : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ X} {j : Z ⟶ Y}
+    {a : X ⟶ P} {b : Y ⟶ P} [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion j] [AlgebraicGeometry.IsAffineHom a]
     (hT : IsPushout i j a b) (V : P.Opens)
     (hle : j ⁻¹ᵁ (b ⁻¹ᵁ V) ≤ i ⁻¹ᵁ (a ⁻¹ᵁ V)) :
     IsPullback (b.app V) (a.app V) (j.appLE (b ⁻¹ᵁ V) (j ⁻¹ᵁ (b ⁻¹ᵁ V)) le_rfl)
       (i.appLE (a ⁻¹ᵁ V) (j ⁻¹ᵁ (b ⁻¹ᵁ V)) hle) := by
   have heV : i ⁻¹ᵁ (a ⁻¹ᵁ V) = j ⁻¹ᵁ (b ⁻¹ᵁ V) := congrArg (fun k : Z ⟶ P ↦ k ⁻¹ᵁ V) hT.w
-  rw [Scheme.Hom.appLE_eq_app, ← app_comp_eqToHom_eq_appLE i heV hle]
+  rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app, ← app_comp_eqToHom_eq_appLE i heV hle]
   exact structureSheaf_isPullback_of_isPushout_of_isAffineHom hT V
 
 /-- For a morphism `h` between two pushout squares along closed immersions whose two component
 squares are cartesian, the restriction map on sections over a pair of affine opens is of finite
 type as soon as the two components are locally of finite type. -/
 private theorem finiteType_appLE_of_isPushout
-    {Z X Y Z' X' Y' P P' : Scheme.{u}}
+    {Z X Y Z' X' Y' P P' : AlgebraicGeometry.Scheme.{u}}
     {i : Z ⟶ X} {j : Z ⟶ Y} {i' : Z' ⟶ X'} {j' : Z' ⟶ Y'} {φ : Z' ⟶ Z}
     {f : X' ⟶ X} {g : Y' ⟶ Y}
     {a : X ⟶ P} {b : Y ⟶ P} {a' : X' ⟶ P'} {b' : Y' ⟶ P'} {h : P' ⟶ P}
-    [IsClosedImmersion i] [IsClosedImmersion j] [IsClosedImmersion i'] [IsClosedImmersion j']
-    [IsAffineHom a] [IsAffineHom b] [IsAffineHom a'] [IsAffineHom b']
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion j] [AlgebraicGeometry.IsClosedImmersion i'] [AlgebraicGeometry.IsClosedImmersion j']
+    [AlgebraicGeometry.IsAffineHom a] [AlgebraicGeometry.IsAffineHom b] [AlgebraicGeometry.IsAffineHom a'] [AlgebraicGeometry.IsAffineHom b']
     (hT : IsPushout i j a b) (hQ : IsPushout i' j' a' b')
     (hX : IsPullback i' φ f i) (hY : IsPullback j' φ g j)
     (hcompX : a' ≫ h = f ≫ a) (hcompY : b' ≫ h = g ≫ b)
-    (hf : LocallyOfFiniteType f) (hg : LocallyOfFiniteType g)
-    {V : P.Opens} (hV : IsAffineOpen V) {U : P'.Opens} (hU : IsAffineOpen U)
+    (hf : AlgebraicGeometry.LocallyOfFiniteType f) (hg : AlgebraicGeometry.LocallyOfFiniteType g)
+    {V : P.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {U : P'.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (hUV : U ≤ h ⁻¹ᵁ V) :
     (h.appLE V U hUV).hom.FiniteType := by
-  have hVx : IsAffineOpen (a ⁻¹ᵁ V) := hV.preimage a
-  have hVy : IsAffineOpen (b ⁻¹ᵁ V) := hV.preimage b
-  have hVz : IsAffineOpen (j ⁻¹ᵁ (b ⁻¹ᵁ V)) := hVy.preimage j
-  have hUx : IsAffineOpen (a' ⁻¹ᵁ U) := hU.preimage a'
-  have hUy : IsAffineOpen (b' ⁻¹ᵁ U) := hU.preimage b'
-  have hUz : IsAffineOpen (j' ⁻¹ᵁ (b' ⁻¹ᵁ U)) := hUy.preimage j'
+  have hVx : AlgebraicGeometry.IsAffineOpen (a ⁻¹ᵁ V) := hV.preimage a
+  have hVy : AlgebraicGeometry.IsAffineOpen (b ⁻¹ᵁ V) := hV.preimage b
+  have hVz : AlgebraicGeometry.IsAffineOpen (j ⁻¹ᵁ (b ⁻¹ᵁ V)) := hVy.preimage j
+  have hUx : AlgebraicGeometry.IsAffineOpen (a' ⁻¹ᵁ U) := hU.preimage a'
+  have hUy : AlgebraicGeometry.IsAffineOpen (b' ⁻¹ᵁ U) := hU.preimage b'
+  have hUz : AlgebraicGeometry.IsAffineOpen (j' ⁻¹ᵁ (b' ⁻¹ᵁ U)) := hUy.preimage j'
   have heV : i ⁻¹ᵁ (a ⁻¹ᵁ V) = j ⁻¹ᵁ (b ⁻¹ᵁ V) := congrArg (fun k : Z ⟶ P ↦ k ⁻¹ᵁ V) hT.w
   have heU : i' ⁻¹ᵁ (a' ⁻¹ᵁ U) = j' ⁻¹ᵁ (b' ⁻¹ᵁ U) :=
     congrArg (fun k : Z' ⟶ P' ↦ k ⁻¹ᵁ U) hQ.w
@@ -262,8 +264,8 @@ private theorem induced_comp_eqs (S : CompatiblePushoutMorphismSituation.{u}) :
 /-- The induced morphism between the two pushouts is locally of finite type as soon as both of
 its pieces are. -/
 private theorem induced_locallyOfFiniteType (S : CompatiblePushoutMorphismSituation.{u})
-    (hf : LocallyOfFiniteType S.f) (hg : LocallyOfFiniteType S.g) :
-    LocallyOfFiniteType S.induced := by
+    (hf : AlgebraicGeometry.LocallyOfFiniteType S.f) (hg : AlgebraicGeometry.LocallyOfFiniteType S.g) :
+    AlgebraicGeometry.LocallyOfFiniteType S.induced := by
   have hT : IsPushout S.i S.j (pushout.inl S.i S.j) (pushout.inr S.i S.j) :=
     IsPushout.of_hasPushout S.i S.j
   have hQ : IsPushout S.toX' S.toY' (pushout.inl S.toX' S.toY')
@@ -285,18 +287,19 @@ the induced morphism from the glued scheme `X' ⨿_{X' ×_X Z} Y'` to the pushou
 locally of finite type if and only if `f` and `g` are locally of finite type. -/
 @[stacks 0CYY "locally_of_finite_type"]
 theorem induced_locallyOfFiniteType_iff (S : CompatiblePushoutMorphismSituation.{u}) :
-    LocallyOfFiniteType S.induced ↔
-      LocallyOfFiniteType S.f ∧ LocallyOfFiniteType S.g := by
+    AlgebraicGeometry.LocallyOfFiniteType S.induced ↔
+      AlgebraicGeometry.LocallyOfFiniteType S.f ∧ AlgebraicGeometry.LocallyOfFiniteType S.g := by
   refine ⟨fun hh ↦ ?_, fun hh ↦ induced_locallyOfFiniteType S hh.1 hh.2⟩
   obtain ⟨hcompX, hcompY⟩ := induced_comp_eqs S
-  let : LocallyOfFiniteType S.induced := hh
-  have : LocallyOfFiniteType (S.f ≫ pushout.inl S.i S.j) := by
+  let : AlgebraicGeometry.LocallyOfFiniteType S.induced := hh
+  have : AlgebraicGeometry.LocallyOfFiniteType (S.f ≫ pushout.inl S.i S.j) := by
     rw [← hcompX]; infer_instance
-  have : LocallyOfFiniteType (S.g ≫ pushout.inr S.i S.j) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (S.g ≫ pushout.inr S.i S.j) := by
     rw [← hcompY]; infer_instance
-  exact ⟨locallyOfFiniteType_of_comp S.f (pushout.inl S.i S.j),
-    locallyOfFiniteType_of_comp S.g (pushout.inr S.i S.j)⟩
+  exact ⟨AlgebraicGeometry.locallyOfFiniteType_of_comp S.f (pushout.inl S.i S.j),
+    AlgebraicGeometry.locallyOfFiniteType_of_comp S.g (pushout.inr S.i S.j)⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -26,15 +26,17 @@ charts `v` of `X'` for which `v ≫ g` factors through an étale chart of `X`.
 * [Stacks Project, Tag 03LY](https://stacks.math.columbia.edu/tag/03LY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A surjective étale chart of `X'` whose composite with `g : X' ⟶ X` factors through an étale
 chart of `X`.** -/
@@ -86,3 +88,4 @@ theorem hom_ext_of_chart_factorization {X X' : AlgebraicSpaces B S hS} (g : X' �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

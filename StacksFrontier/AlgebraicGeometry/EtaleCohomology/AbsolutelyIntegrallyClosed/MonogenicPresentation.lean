@@ -40,6 +40,7 @@ generator require only the polynomial identity.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 /-- The `A`-algebra map from the localization of `A[X]` at `π^ℓX + 1` to the localization of
@@ -217,3 +218,4 @@ theorem localization_isAdjoinRootMonic_of_power_eq
   change e (AdjoinRoot.mkₐ P X) = s
   simpa [e, qToS] using hrootToS
 
+end Stacks

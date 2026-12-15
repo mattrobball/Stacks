@@ -80,7 +80,7 @@ universe u v w
 
 namespace Stacks.FittingFiltration
 
-open Stacks.ScaledPresentation Matrix
+open Stacks.ScaledPresentation _root_.Matrix
 
 variable {R : Type u} [CommRing R]
 

@@ -53,16 +53,18 @@ section rings with the sections of a fibre product of schemes through Mathlib's
 * [Stacks Project, Tag 0ECL](https://stacks.math.columbia.edu/tag/0ECL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Equal morphisms of schemes induce equal maps on sections over a fixed pair of opens. -/
-theorem Scheme.Hom.appLE_congr_hom {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g)
+theorem Scheme.Hom.appLE_congr_hom {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y} (h : f = g)
     (U : Y.Opens) (V : X.Opens) (hf : V ≤ f ⁻¹ᵁ U) (hg : V ≤ g ⁻¹ᵁ U) :
     f.appLE U V hf = g.appLE U V hg := by
   subst h
@@ -73,49 +75,49 @@ if `W` is the fibre product of `X` and `Y` over `Z` and the four opens are affin
 with the open in `W` the intersection of the preimages of the opens in `X` and `Y`, then the
 square of restriction maps on sections is a pushout square of rings. -/
 theorem isPushout_appLE_of_isPullback_of_isAffineOpen
-    {X Y Z W : Scheme.{u}} {g : W ⟶ X} {iY : W ⟶ Y}
+    {X Y Z W : AlgebraicGeometry.Scheme.{u}} {g : W ⟶ X} {iY : W ⟶ Y}
     {iX : X ⟶ Z} {f : Y ⟶ Z} (H : IsPullback g iY iX f)
-    (UZ : Z.Opens) (hUZ : IsAffineOpen UZ)
-    (UY : Y.Opens) (hUY : IsAffineOpen UY) (hUYle : UY ≤ f ⁻¹ᵁ UZ)
-    (UX : X.Opens) (hUX : IsAffineOpen UX) (hUXle : UX ≤ iX ⁻¹ᵁ UZ)
+    (UZ : Z.Opens) (hUZ : AlgebraicGeometry.IsAffineOpen UZ)
+    (UY : Y.Opens) (hUY : AlgebraicGeometry.IsAffineOpen UY) (hUYle : UY ≤ f ⁻¹ᵁ UZ)
+    (UX : X.Opens) (hUX : AlgebraicGeometry.IsAffineOpen UX) (hUXle : UX ≤ iX ⁻¹ᵁ UZ)
     (UW : W.Opens) (hUW : UW = g ⁻¹ᵁ UX ⊓ iY ⁻¹ᵁ UY)
-    (hUWaff : IsAffineOpen UW) :
+    (hUWaff : AlgebraicGeometry.IsAffineOpen UW) :
     IsPushout (CommRingCat.ofHom (f.appLE UZ UY hUYle).hom)
       (CommRingCat.ofHom (iX.appLE UZ UX hUXle).hom)
       (CommRingCat.ofHom (iY.appLE UY UW (by rw [hUW]; simp)).hom)
       (CommRingCat.ofHom (g.appLE UX UW (by rw [hUW]; simp)).hom) := by
   have hSpec : IsPullback
-      (Scheme.Spec.map ((iY.appLE UY UW (hUW.trans_le inf_le_right)).op))
-      (Scheme.Spec.map ((g.appLE UX UW (hUW.trans_le inf_le_left)).op))
-      (Scheme.Spec.map ((f.appLE UZ UY hUYle).op))
-      (Scheme.Spec.map ((iX.appLE UZ UX hUXle).op)) :=
-    .of_iso (Scheme.Hom.isPullback_resLE H hUYle hUXle hUW).flip hUWaff.isoSpec hUY.isoSpec
+      (AlgebraicGeometry.Scheme.Spec.map ((iY.appLE UY UW (hUW.trans_le inf_le_right)).op))
+      (AlgebraicGeometry.Scheme.Spec.map ((g.appLE UX UW (hUW.trans_le inf_le_left)).op))
+      (AlgebraicGeometry.Scheme.Spec.map ((f.appLE UZ UY hUYle).op))
+      (AlgebraicGeometry.Scheme.Spec.map ((iX.appLE UZ UX hUXle).op)) :=
+    .of_iso (AlgebraicGeometry.Scheme.Hom.isPullback_resLE H hUYle hUXle hUW).flip hUWaff.isoSpec hUY.isoSpec
       hUX.isoSpec hUZ.isoSpec
-      (by rw [IsAffineOpen.isoSpec_hom, IsAffineOpen.isoSpec_hom]
-          exact (Scheme.Opens.toSpecΓ_SpecMap_appLE iY UY UW (hUW.trans_le inf_le_right)).symm)
-      (by rw [IsAffineOpen.isoSpec_hom, IsAffineOpen.isoSpec_hom]
-          exact (Scheme.Opens.toSpecΓ_SpecMap_appLE g UX UW (hUW.trans_le inf_le_left)).symm)
-      (by rw [IsAffineOpen.isoSpec_hom, IsAffineOpen.isoSpec_hom]
-          exact (Scheme.Opens.toSpecΓ_SpecMap_appLE f UZ UY hUYle).symm)
-      (by rw [IsAffineOpen.isoSpec_hom, IsAffineOpen.isoSpec_hom]
-          exact (Scheme.Opens.toSpecΓ_SpecMap_appLE iX UZ UX hUXle).symm)
-  exact (IsPullback.of_map_of_faithful Scheme.Spec hSpec).unop.flip
+      (by rw [AlgebraicGeometry.IsAffineOpen.isoSpec_hom, AlgebraicGeometry.IsAffineOpen.isoSpec_hom]
+          exact (AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_appLE iY UY UW (hUW.trans_le inf_le_right)).symm)
+      (by rw [AlgebraicGeometry.IsAffineOpen.isoSpec_hom, AlgebraicGeometry.IsAffineOpen.isoSpec_hom]
+          exact (AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_appLE g UX UW (hUW.trans_le inf_le_left)).symm)
+      (by rw [AlgebraicGeometry.IsAffineOpen.isoSpec_hom, AlgebraicGeometry.IsAffineOpen.isoSpec_hom]
+          exact (AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_appLE f UZ UY hUYle).symm)
+      (by rw [AlgebraicGeometry.IsAffineOpen.isoSpec_hom, AlgebraicGeometry.IsAffineOpen.isoSpec_hom]
+          exact (AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_appLE iX UZ UX hUXle).symm)
+  exact (IsPullback.of_map_of_faithful AlgebraicGeometry.Scheme.Spec hSpec).unop.flip
 
 /-- A morphism of schemes is universally closed as soon as its composites with two jointly
 surjective morphisms are. -/
 theorem universallyClosed_of_jointly_surjective
-    {X A B Y : Scheme.{u}} (i : A ⟶ X) (j : B ⟶ X) (f : X ⟶ Y)
+    {X A B Y : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ X) (j : B ⟶ X) (f : X ⟶ Y)
     (hcover : ∀ x : X, x ∈ Set.range i ∨ x ∈ Set.range j)
-    [UniversallyClosed (i ≫ f)] [UniversallyClosed (j ≫ f)] :
-    UniversallyClosed f := by
+    [AlgebraicGeometry.UniversallyClosed (i ≫ f)] [AlgebraicGeometry.UniversallyClosed (j ≫ f)] :
+    AlgebraicGeometry.UniversallyClosed f := by
   constructor
   intro X' Y' i₁ i₂ f' H
   let p₁ := pullback.fst i₁ i
   let p₂ := pullback.fst i₁ j
   have hc₁ (x : X') : x ∈ Set.range p₁ ∨ x ∈ Set.range p₂ := by
     rcases hcover (i₁ x) with ⟨a, ha⟩ | ⟨b, hb⟩
-    · exact .inl (by rw [Scheme.Pullback.range_fst]; exact ⟨a, ha⟩)
-    · exact .inr (by rw [Scheme.Pullback.range_fst]; exact ⟨b, hb⟩)
+    · exact .inl (by rw [AlgebraicGeometry.Scheme.Pullback.range_fst]; exact ⟨a, ha⟩)
+    · exact .inr (by rw [AlgebraicGeometry.Scheme.Pullback.range_fst]; exact ⟨b, hb⟩)
   have H₁ : IsPullback (p₁ ≫ f') (pullback.snd i₁ i) i₂ (i ≫ f) :=
     (IsPullback.of_hasPullback i₁ i).paste_horiz H
   have H₂ : IsPullback (p₂ ≫ f') (pullback.snd i₁ j) i₂ (j ≫ f) :=
@@ -132,8 +134,8 @@ theorem universallyClosed_of_jointly_surjective
       · exact ⟨p₁ z, hz, rfl⟩
       · exact ⟨p₂ z, hz, rfl⟩
   rw [hEq]
-  exact (UniversallyClosed.universally_isClosedMap _ _ _ H₁ _ (hC.preimage p₁.continuous)).union
-    (UniversallyClosed.universally_isClosedMap _ _ _ H₂ _ (hC.preimage p₂.continuous))
+  exact (AlgebraicGeometry.UniversallyClosed.universally_isClosedMap _ _ _ H₁ _ (hC.preimage p₁.continuous)).union
+    (AlgebraicGeometry.UniversallyClosed.universally_isClosedMap _ _ _ H₂ _ (hC.preimage p₂.continuous))
 
 end AlgebraicGeometry
 
@@ -338,15 +340,16 @@ theorem isIso_of_isIso_baseChange_of_isPullback
 end MilnorPatching
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `U ≤ a ⁻¹ᵁ V`, the preimage of `U` under the first projection of `pullback a b` lies in
 the preimage of `b ⁻¹ᵁ V` under the second projection. -/
-private theorem preimage_fst_le_preimage_snd {X Y P : Scheme.{u}} (a : X ⟶ P) (b : Y ⟶ P)
+private theorem preimage_fst_le_preimage_snd {X Y P : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ P) (b : Y ⟶ P)
     {U : X.Opens} {V : P.Opens} (h : U ≤ a ⁻¹ᵁ V) :
     pullback.fst a b ⁻¹ᵁ U ≤ pullback.snd a b ⁻¹ᵁ (b ⁻¹ᵁ V) := by
   intro x hx
   change b (pullback.snd a b x) ∈ V
-  rw [← Scheme.Hom.comp_apply, ← pullback.condition, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact h hx
 
 /-- Base change of the sections of a flat morphism along an affine morphism, computed as a
@@ -354,11 +357,11 @@ pushout of rings: if `c : G ⟶ W` is a morphism over `P` between two flat schem
 base change along `j : Z ⟶ P` is an isomorphism, then the induced map between the pushouts of
 sections over an affine open `V ⊆ P` and an affine open `U ⊆ w ⁻¹ V` is an isomorphism. -/
 theorem isIso_sectionsPushoutMap_of_isIso_pullback
-    {P Z G W : Scheme.{u}} (g : G ⟶ P) (w : W ⟶ P) (c : G ⟶ W)
+    {P Z G W : AlgebraicGeometry.Scheme.{u}} (g : G ⟶ P) (w : W ⟶ P) (c : G ⟶ W)
     (j : Z ⟶ P) (hc : c ≫ w = g)
-    [Flat g] [Flat w] [IsAffineHom c] [IsAffineHom j]
-    {V : P.Opens} (hV : IsAffineOpen V)
-    {U : W.Opens} (hU : IsAffineOpen U) (hUV : U ≤ w ⁻¹ᵁ V)
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.Flat w] [AlgebraicGeometry.IsAffineHom c] [AlgebraicGeometry.IsAffineHom j]
+    {V : P.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
+    {U : W.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ w ⁻¹ᵁ V)
     (hPB : IsIso (((Over.pullback j).map
       (Over.homMk (U := Over.mk g) (V := Over.mk w) c hc)).left)) :
     let S := c ⁻¹ᵁ U
@@ -367,7 +370,7 @@ theorem isIso_sectionsPushoutMap_of_isIso_pullback
       calc
         S = c ⁻¹ᵁ U := rfl
         _ ≤ c ⁻¹ᵁ (w ⁻¹ᵁ V) := c.preimage_mono hUV
-        _ = (c ≫ w) ⁻¹ᵁ V := (Scheme.Hom.comp_preimage c w V).symm
+        _ = (c ≫ w) ⁻¹ᵁ V := (AlgebraicGeometry.Scheme.Hom.comp_preimage c w V).symm
         _ = g ⁻¹ᵁ V := by rw [hc]
     let cObj : CommRingCat.flat.Under ⊤ (CommRingCat.of Γ(P, V)) :=
       MorphismProperty.Under.mk ⊤ (w.appLE V U hUV) (by
@@ -378,18 +381,18 @@ theorem isIso_sectionsPushoutMap_of_isIso_pullback
           rw [CommRingCat.flat_iff]
           exact g.flat_appLE hV (by
             dsimp [S]
-            exact ‹IsAffineHom c›.isAffine_preimage U hU) (by
+            exact ‹AlgebraicGeometry.IsAffineHom c›.isAffine_preimage U hU) (by
               exact hSV))
     let fObj : cObj ⟶ dObj :=
       MorphismProperty.Under.homMk (c.appLE U S (by rfl)) (by
         change w.appLE V U hUV ≫ c.appLE U S (by rfl) = g.appLE V S _
         cases hc
-        exact Scheme.Hom.appLE_comp_appLE c w V U S hUV (by rfl))
+        exact AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE c w V U S hUV (by rfl))
     IsIso ((MorphismProperty.Under.pushout CommRingCat.flat ⊤
       (j.appLE V VZ le_rfl)).map fObj) := by
   classical
   intro S VZ hSV Cobj Dobj fObj
-  have hVZ : IsAffineOpen VZ := hV.preimage j
+  have hVZ : AlgebraicGeometry.IsAffineOpen VZ := hV.preimage j
   let Fprop := MorphismProperty.Under.pushout CommRingCat.flat ⊤
     (j.appLE V VZ le_rfl)
   let q : pullback g j ⟶ pullback w j := ((Over.pullback j).map
@@ -409,20 +412,20 @@ theorem isIso_sectionsPushoutMap_of_isIso_pullback
       (pullback.fst g j) ⁻¹ᵁ S ⊓ (pullback.snd g j) ⁻¹ᵁ VZ := by
     have hSourceLe := preimage_fst_le_preimage_snd g j hSV
     dsimp [sourceOpen, targetOpen]
-    rw [← Scheme.Hom.comp_preimage q (pullback.fst w j) U, hqFst]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage q (pullback.fst w j) U, hqFst]
     have heq : (pullback.fst g j ≫ c) ⁻¹ᵁ U = (pullback.fst g j) ⁻¹ᵁ S := by
       simp [S]
     rw [heq]
     exact (le_inf le_rfl hSourceLe).antisymm inf_le_left
   have : IsIso q := hPB
-  let τW := pushoutSection (IsPullback.of_hasPullback w j) le_rfl hUV hTargetEq
-  let τG := pushoutSection (IsPullback.of_hasPullback g j) le_rfl hSV hSourceEq
-  have hτW : IsIso τW := isIso_pushoutSection_of_isAffineOpen
+  let τW := AlgebraicGeometry.pushoutSection (IsPullback.of_hasPullback w j) le_rfl hUV hTargetEq
+  let τG := AlgebraicGeometry.pushoutSection (IsPullback.of_hasPullback g j) le_rfl hSV hSourceEq
+  have hτW : IsIso τW := AlgebraicGeometry.isIso_pushoutSection_of_isAffineOpen
     (IsPullback.of_hasPullback w j) le_rfl hUV hTargetEq hV hVZ hU
-  have hτG : IsIso τG := isIso_pushoutSection_of_isAffineOpen
+  have hτG : IsIso τG := AlgebraicGeometry.isIso_pushoutSection_of_isAffineOpen
     (IsPullback.of_hasPullback g j) le_rfl hSV hSourceEq hV hVZ (hU.preimage c)
   have hqApp : IsIso (q.appLE targetOpen sourceOpen le_rfl) := by
-    simpa only [Scheme.Hom.app_eq_appLE] using (inferInstance : IsIso (q.app targetOpen))
+    simpa only [AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using (inferInstance : IsIso (q.app targetOpen))
   have hfstG : sourceOpen ≤ (pullback.fst g j) ⁻¹ᵁ S := hSourceEq.trans_le inf_le_left
   have hfstW : targetOpen ≤ (pullback.fst w j) ⁻¹ᵁ U := le_rfl
   have hFst : c.appLE U S le_rfl ≫
@@ -431,9 +434,9 @@ theorem isIso_sectionsPushoutMap_of_isIso_pullback
         q.appLE targetOpen sourceOpen le_rfl := by
     calc
       _ = (pullback.fst g j ≫ c).appLE U sourceOpen _ :=
-        Scheme.Hom.appLE_comp_appLE (pullback.fst g j) c U S sourceOpen le_rfl hfstG
+        AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE (pullback.fst g j) c U S sourceOpen le_rfl hfstG
       _ = (q ≫ pullback.fst w j).appLE U sourceOpen _ := by simp only [hqFst]
-      _ = _ := (Scheme.Hom.appLE_comp_appLE q (pullback.fst w j)
+      _ = _ := (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE q (pullback.fst w j)
         U targetOpen sourceOpen hfstW le_rfl).symm
   have hsndG : sourceOpen ≤ (pullback.snd g j) ⁻¹ᵁ VZ := hSourceEq.trans_le inf_le_right
   have hsndW : targetOpen ≤ (pullback.snd w j) ⁻¹ᵁ VZ := hTargetEq.trans_le inf_le_right
@@ -444,7 +447,7 @@ theorem isIso_sectionsPushoutMap_of_isIso_pullback
     calc
       _ = (q ≫ pullback.snd w j).appLE VZ sourceOpen hsndComp :=
         (Scheme.Hom.appLE_congr_hom hqSnd VZ sourceOpen hsndComp hsndG).symm
-      _ = _ := (Scheme.Hom.appLE_comp_appLE q (pullback.snd w j)
+      _ = _ := (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE q (pullback.snd w j)
         VZ targetOpen sourceOpen hsndW le_rfl).symm
   have hmapInl : pushout.inl Cobj.hom (j.appLE V VZ le_rfl) ≫ (Fprop.map fObj).right =
       (c.appLE U S le_rfl) ≫ pushout.inl Dobj.hom (j.appLE V VZ le_rfl) := by
@@ -481,3 +484,4 @@ theorem isIso_sectionsPushoutMap_of_isIso_pullback
 end AlgebraicGeometry
 
 end
+end Stacks

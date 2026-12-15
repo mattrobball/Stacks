@@ -127,7 +127,7 @@ structure presheaf is spelled at `X.toSheafedSpace` on one side of
 equal but not type-correct at `implicit` transparency, so `rw` fails on its motive. -/
 theorem appTop_homOfLE_chartRatio {V : X.Opens} (hV : V ≤ nonvanishingChart L (s i)) :
     (X.homOfLE hV).appTop.hom (chartRatio L s i k) = ratioOn L s i k hV :=
-  (homOfLE_appTop_topIso_inv hV _).trans
+  (AlgebraicGeometry.homOfLE_appTop_topIso_inv hV _).trans
     (congrArg V.topIso.inv.hom
       ((SheafOfModules.map_divBySection L (s i) hV le_rfl _).trans
         (congrArg (SheafOfModules.divBySection (X := X.toRingedSpace) L (s i) hV)
@@ -184,7 +184,7 @@ theorem homOn_eq_transitionUnit_pow_mul (hVi : V ≤ nonvanishingChart L (s i))
       = (transitionUnit L s i j hVi hVj : Γ(V.toScheme, ⊤)) ^ d * homOn L s j hVj a := by
   rw [homOn, homOn,
     funext fun m => ratioOn_eq_transitionUnit_mul L s i j hVi hVj m]
-  exact ((MvPolynomial.mem_homogeneousSubmodule d a).1 ha).eval₂Hom_const_mul _ _ _
+  exact (MvPolynomial.IsHomogeneous.eval₂Hom_const_mul ((MvPolynomial.mem_homogeneousSubmodule d a).1 ha) _ _ _)
 
 /-- **The charts of `φ_{(L, s)}` agree on their overlaps.** On an open where both `sᵢ` and `sⱼ`
 are nonvanishing the two chart morphisms restrict to the same morphism to `ℙⁿ`: by
@@ -201,14 +201,14 @@ theorem homOfLE_comp_chartMorphism_eq (hVi : V ≤ nonvanishingChart L (s i))
     intro d a ha
     rw [appTop_homOfLE_comp_chartHom L s i hVi, appTop_homOfLE_comp_chartHom L s j hVj]
     exact homOn_eq_transitionUnit_pow_mul L s i j hVi hVj d a ha
-  exact (Proj.comp_fromOfGlobalSections _ (X.homOfLE hVi) (chartHom L s i)
+  exact (AlgebraicGeometry.Proj.comp_fromOfGlobalSections _ (X.homOfLE hVi) (chartHom L s i)
       (map_irrelevant_chartHom_eq_top L s i)
-      (Proj.map_irrelevant_comp_appTop_eq_top _ _ _ (map_irrelevant_chartHom_eq_top L s i))).trans
-    (((Proj.fromOfGlobalSections_congr_unit _ _ _ (transitionUnit L s i j hVi hVj)
+      (AlgebraicGeometry.Proj.map_irrelevant_comp_appTop_eq_top _ _ _ (map_irrelevant_chartHom_eq_top L s i))).trans
+    (((AlgebraicGeometry.Proj.fromOfGlobalSections_congr_unit _ _ _ (transitionUnit L s i j hVi hVj)
         hff' _ _).symm).trans
-      (Proj.comp_fromOfGlobalSections _ (X.homOfLE hVj) (chartHom L s j)
+      (AlgebraicGeometry.Proj.comp_fromOfGlobalSections _ (X.homOfLE hVj) (chartHom L s j)
         (map_irrelevant_chartHom_eq_top L s j)
-        (Proj.map_irrelevant_comp_appTop_eq_top _ _ _
+        (AlgebraicGeometry.Proj.map_irrelevant_comp_appTop_eq_top _ _ _
           (map_irrelevant_chartHom_eq_top L s j))).symm)
 
 end Overlap
@@ -239,7 +239,7 @@ theorem pullback_fst_comp_chartMorphism (i j : Fin (n + 1)) :
 module.** This is the morphism `φ_{(L, s)} : X ⟶ ℙⁿ` of the discussion following
 [Stacks, Tag 01NF](https://stacks.math.columbia.edu/tag/01NF): on the chart `X_{sᵢ}`, where `sᵢ`
 trivializes `L`, it is the morphism defined by the functions `s₀/sᵢ, …, sₙ/sᵢ`. -/
-noncomputable def morphismAtUniverse : X ⟶ projectiveSpaceAtUniverse.{u} n :=
+noncomputable def morphismAtUniverse : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n :=
   (chartCover L s hs).glueMorphisms (fun i => chartMorphism L s i)
     fun i j => pullback_fst_comp_chartMorphism L s i j
 
@@ -251,20 +251,20 @@ noncomputable def morphismAtUniverse : X ⟶ projectiveSpaceAtUniverse.{u} n :=
 /-- **The morphism to relative projective space defined by a family of generating sections.** The
 lift of `morphismAtUniverse` along a structure morphism `f : X ⟶ S`, by the universal property of
 the pullback defining `projectiveSpaceOver`. -/
-noncomputable def morphismOver {S : Scheme.{u}} (f : X ⟶ S) : X ⟶ projectiveSpaceOver n S :=
-  projectiveSpaceOver.liftAtUniverse n f (morphismAtUniverse L s hs)
+noncomputable def morphismOver {S : Scheme.{u}} (f : X ⟶ S) : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S :=
+  AlgebraicGeometry.projectiveSpaceOver.liftAtUniverse n f (morphismAtUniverse L s hs)
 
 /-- Composing `morphismOver` with the projection to `S` gives the structure morphism `f`. -/
 @[simp] theorem morphismOver_fst {S : Scheme.{u}} (f : X ⟶ S) :
     morphismOver L s hs f ≫ pullback.fst _ _ = f :=
-  projectiveSpaceOver.liftAtUniverse_fst _ _ _
+  AlgebraicGeometry.projectiveSpaceOver.liftAtUniverse_fst _ _ _
 
 /-- Composing `morphismOver` with the projection to `projectiveSpaceAtUniverse` gives
 `morphismAtUniverse`. -/
 @[simp] theorem morphismOver_toIntegralAtUniverse {S : Scheme.{u}} (f : X ⟶ S) :
-    morphismOver L s hs f ≫ projectiveSpaceOver.toIntegralAtUniverse n S
+    morphismOver L s hs f ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S
       = morphismAtUniverse L s hs :=
-  projectiveSpaceOver.liftAtUniverse_toIntegralAtUniverse _ _ _
+  AlgebraicGeometry.projectiveSpaceOver.liftAtUniverse_toIntegralAtUniverse _ _ _
 
 end Glue
 

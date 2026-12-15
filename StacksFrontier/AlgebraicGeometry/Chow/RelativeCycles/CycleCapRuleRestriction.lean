@@ -225,7 +225,7 @@ theorem restrictCap_eq {T : Scheme.{u}} (h : T ⟶ T₀) [LocallyOfFiniteType h]
 through the pasting isomorphism. -/
 theorem restrictCap_apply {T : Scheme.{u}} (h : T ⟶ T₀) [LocallyOfFiniteType h] (e : ℤ)
     (β : CycleGroup C (h ≫ w ≫ sY) e) (β' : CycleGroup C ((h ≫ w) ≫ sY) e) (hβ : β.val = β'.val)
-    (z : ↥(pullback (pullback.snd p w) h)) :
+    (z : ↥(Limits.pullback (pullback.snd p w) h)) :
     (c.restrictCap w h e β).val z =
       (c.cap (h ≫ w) e β').val ((pullbackLeftPullbackSndIso p w h).hom z) := by
   rw [restrictCap_eq, show cycleGroupStructureCongr C (Category.assoc h w sY).symm e β = β' from
@@ -237,7 +237,7 @@ at `h ≫ g ≫ w`, read through the pasting isomorphism and the reassociation o
 private theorem restrictCap_comp_apply {T T' : Scheme.{u}} (g : T ⟶ T₀) [LocallyOfFiniteType g]
     (h : T' ⟶ T) [LocallyOfFiniteType h] (e : ℤ) (β : CycleGroup C ((h ≫ g) ≫ w ≫ sY) e)
     (β' : CycleGroup C ((h ≫ g ≫ w) ≫ sY) e) (hβ : β.val = β'.val)
-    (x : ↥(pullback (pullback.snd p w) (h ≫ g))) :
+    (x : ↥(Limits.pullback (pullback.snd p w) (h ≫ g))) :
     (c.restrictCap w (h ≫ g) e β).val x =
       (c.cap (h ≫ g ≫ w) e β').val
         (((pullbackLeftPullbackSndIso p w (h ≫ g)).trans
@@ -372,7 +372,7 @@ theorem CycleCapRule.restrict_cap_apply (c : CycleCapRule C sY p r)
     {T₀ : Scheme.{u}} (w : T₀ ⟶ Y) [LocallyOfFiniteType w] {T : Scheme.{u}} (h : T ⟶ T₀)
     [LocallyOfFiniteType h] (e : ℤ) (β : CycleGroup C (h ≫ w ≫ sY) e)
     (β' : CycleGroup C ((h ≫ w) ≫ sY) e) (hβ : β.val = β'.val)
-    (z : ↥(pullback (pullback.snd p w) h)) :
+    (z : ↥(Limits.pullback (pullback.snd p w) h)) :
     ((c.restrict w).cap h e β).val z =
       (c.cap (h ≫ w) e β').val ((pullbackLeftPullbackSndIso p w h).hom z) :=
   c.restrictCap_apply w h e β β' hβ z
@@ -461,11 +461,11 @@ theorem CompatibleCycleCapRule.restrictCap_gysinCycleMapPushforward
         (pullbackLeftPullbackSndIso_inv_comp_structure sY p w g) ((r : ℤ) + e + 1)
         (cycleGroupCongr C _ (add_assoc (r : ℤ) e 1).symm γ) :=
     rfl
-  have hZ : Stacks.Divisors.zeroScheme (pullback p (g ≫ w)) (bivariantPullbackModule p (g ≫ w) L)
+  have hZ : Stacks.Divisors.zeroScheme (Limits.pullback p (g ≫ w)) (bivariantPullbackModule p (g ≫ w) L)
         (bivariantPullbackSection p (g ≫ w) L s) =
-      Stacks.Divisors.zeroScheme (pullback p (g ≫ w))
+      Stacks.Divisors.zeroScheme (Limits.pullback p (g ≫ w))
         ((Scheme.Modules.pullback j.inv).obj (bivariantPullbackModule (pullback.snd p w) g L))
-        (pullbackGlobalSections j.inv _ (bivariantPullbackSection (pullback.snd p w) g L s)) := by
+        (AlgebraicGeometry.pullbackGlobalSections j.inv _ (bivariantPullbackSection (pullback.snd p w) g L s)) := by
     rw [Stacks.Divisors.zeroScheme_pullback j.inv, Stacks.Divisors.zeroScheme_pullback,
       Stacks.Divisors.zeroScheme_pullback, ← Scheme.IdealSheafData.comap_comp, hj,
       pullbackLeftPullbackSndIso_inv_snd_snd]

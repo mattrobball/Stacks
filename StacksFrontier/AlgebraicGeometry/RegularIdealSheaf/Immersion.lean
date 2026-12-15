@@ -75,7 +75,7 @@ proved here is the weaker statement that each condition may be read off any idea
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.QuasiRegular
 open Stacks.RingedSpace
 

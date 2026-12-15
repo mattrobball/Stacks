@@ -63,15 +63,17 @@ The object-level step is not re-proved: it is
 * [Stacks Project, Tag 06WE](https://stacks.math.columbia.edu/tag/06WE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (g : 𝒴 ⟶ 𝒳) (τ : SiteKind)
 
 /-- The structure presheaf of rings of the source of a 1-morphism of algebraic stacks is the
@@ -137,3 +139,4 @@ theorem isParasitic_modulePresheafPullbackOfHom
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

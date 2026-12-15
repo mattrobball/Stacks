@@ -53,9 +53,10 @@ shift `(xₙ) ↦ xₙ₊₁` is such an endomorphism, and `1 - a·shift` *is* t
 * [Stacks Project, Tag 091S](https://stacks.math.columbia.edu/tag/091S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -237,3 +238,4 @@ end Ideal
 end
 
 end
+end Stacks

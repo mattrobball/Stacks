@@ -28,14 +28,16 @@ cohomology by derived base change.
 * [Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -293,14 +295,14 @@ theorem homology_restrictSquareDerivedIso (f : R →+* A) (g : R →+* R') (h : 
     (i : R' →+* A') (sq : h.comp f = i.comp g) (Z : DerivedCategory (ModuleCat.{u} A')) (n : ℤ) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).map
           ((restrictSquareDerivedIso.{u, u, u, u, u} f g h i sq).hom.app Z) ≫
-        ((ModuleCat.restrictScalars.{u} g).mapDerivedCategoryHomologyIso n).hom.app
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} g) n)).hom.app
           ((ModuleCat.restrictScalars.{u} i).mapDerivedCategory.obj Z) ≫
         (ModuleCat.restrictScalars.{u} g).map
-          (((ModuleCat.restrictScalars.{u} i).mapDerivedCategoryHomologyIso n).hom.app Z) =
-      ((ModuleCat.restrictScalars.{u} f).mapDerivedCategoryHomologyIso n).hom.app
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} i) n)).hom.app Z) =
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} f) n)).hom.app
           ((ModuleCat.restrictScalars.{u} h).mapDerivedCategory.obj Z) ≫
         (ModuleCat.restrictScalars.{u} f).map
-          (((ModuleCat.restrictScalars.{u} h).mapDerivedCategoryHomologyIso n).hom.app Z) ≫
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} h) n)).hom.app Z) ≫
         (restrictSquareIso.{u, u, u, u, u} f g h i sq).hom.app
           ((DerivedCategory.homologyFunctor (ModuleCat.{u} A') n).obj Z) := by
   let c := ComplexShape.up ℤ
@@ -312,10 +314,10 @@ theorem homology_restrictSquareDerivedIso (f : R →+* A) (g : R →+* R') (h : 
   let HA := DerivedCategory.homologyFunctor (ModuleCat.{u} A) n
   let HR' := DerivedCategory.homologyFunctor (ModuleCat.{u} R') n
   let HA' := DerivedCategory.homologyFunctor (ModuleCat.{u} A') n
-  let ιf := (rf.mapDerivedCategoryHomologyIso n).hom
-  let ιg := (rg.mapDerivedCategoryHomologyIso n).hom
-  let ιh := (rh.mapDerivedCategoryHomologyIso n).hom
-  let ιi := (ri.mapDerivedCategoryHomologyIso n).hom
+  let ιf := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso rf n)).hom
+  let ιg := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso rg n)).hom
+  let ιh := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso rh n)).hom
+  let ιi := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso ri n)).hom
   let ρ := restrictSquareDerivedIso.{u, u, u, u, u} f g h i sq
   let τ := (restrictSquareIso.{u, u, u, u, u} f g h i sq).hom
   have hQ : ∀ L : CochainComplex (ModuleCat.{u} A') ℤ,
@@ -341,13 +343,13 @@ theorem homology_restrictSquareDerivedIso (f : R →+* A) (g : R →+* R') (h : 
           DerivedCategory.Q.map ((NatTrans.mapHomologicalComplex τ c).app L) ≫
           fg.inv.app Li ≫ rg.mapDerivedCategory.map (fi.inv.app L) :=
       restrictSquareDerivedIso_hom_app_q_obj.{u, u, u, u, u} f g h i sq L
-    have hf := Functor.mapDerivedCategoryHomologyIso_hom_app_Q
+    have hf := CategoryTheory.Functor.mapDerivedCategoryHomologyIso_hom_app_Q
       rf n Lh
-    have hg := Functor.mapDerivedCategoryHomologyIso_hom_app_Q
+    have hg := CategoryTheory.Functor.mapDerivedCategoryHomologyIso_hom_app_Q
       rg n Li
-    have hh := Functor.mapDerivedCategoryHomologyIso_hom_app_Q
+    have hh := CategoryTheory.Functor.mapDerivedCategoryHomologyIso_hom_app_Q
       rh n L
-    have hi := Functor.mapDerivedCategoryHomologyIso_hom_app_Q
+    have hi := CategoryTheory.Functor.mapDerivedCategoryHomologyIso_hom_app_Q
       ri n L
     -- moving the comparisons of `h` and `i` inside
     have nf : ιf.app (rh.mapDerivedCategory.obj (DerivedCategory.Q.obj L)) =
@@ -403,8 +405,8 @@ theorem homology_restrictSquareDerivedIso (f : R →+* A) (g : R →+* R') (h : 
         HR.map (rf.mapDerivedCategory.map (fh.hom.app L)) ≫ HR.map (ff.hom.app Lh) ≫
           hR.hom.app ((rf.mapHomologicalComplex c).obj Lh) ≫
           (HcR.map ((NatTrans.mapHomologicalComplex τ c).app L) ≫
-            (rg.mapHomologicalComplexHomologyIso c n).hom.app Li ≫
-            rg.map ((ri.mapHomologicalComplexHomologyIso c n).hom.app L)) ≫
+            ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso rg c n)).hom.app Li ≫
+            rg.map (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso ri c n)).hom.app L)) ≫
           rg.map (ri.map (hA'.inv.app L)) := by
       rw [hρ, hi]
       simp only [Functor.map_comp, Category.assoc]
@@ -421,8 +423,8 @@ theorem homology_restrictSquareDerivedIso (f : R →+* A) (g : R →+* R') (h : 
           rf.map (ιh.app (DerivedCategory.Q.obj L)) ≫ τ.app (HA'.obj (DerivedCategory.Q.obj L)) =
         HR.map (rf.mapDerivedCategory.map (fh.hom.app L)) ≫ HR.map (ff.hom.app Lh) ≫
           hR.hom.app ((rf.mapHomologicalComplex c).obj Lh) ≫
-          ((rf.mapHomologicalComplexHomologyIso c n).hom.app Lh ≫
-            rf.map ((rh.mapHomologicalComplexHomologyIso c n).hom.app L)) ≫
+          (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso rf c n)).hom.app Lh ≫
+            rf.map (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso rh c n)).hom.app L)) ≫
           rf.map (rh.map (hA'.inv.app L)) ≫ τ.app (HA'.obj (DerivedCategory.Q.obj L)) := by
       rw [nf, hf, hh]
       simp only [Functor.map_comp, Category.assoc]
@@ -786,7 +788,7 @@ def secondSquareHomologyMap (K : DerivedCategory (ModuleCat.{u} A)) (n : ℤ) :
         (baseChangeCohomologyOverBase (R := R₁) (R' := R₁') ((dext (algebraMap A A₁)).obj K) n) :=
   (DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
       (secondSquareDerivedMap (R₁ := R₁) (A₁ := A₁) (R₁' := R₁') K) ≫
-    ((ModuleCat.restrictScalars (algebraMap R' R₁')).mapDerivedCategoryHomologyIso n).hom.app _
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (algebraMap R' R₁')) n)).hom.app _
 
 /-- `secondSquareHomologyMap` carries the action of `a ∈ A` to the action of its image in `A₁`. -/
 theorem secondSquareHomologyMap_action (K : DerivedCategory (ModuleCat.{u} A)) (n : ℤ) (a : A)
@@ -800,7 +802,7 @@ theorem secondSquareHomologyMap_action (K : DerivedCategory (ModuleCat.{u} A)) (
   let HR' := DerivedCategory.homologyFunctor (ModuleCat.{u} R') n
   let HR₁' := DerivedCategory.homologyFunctor (ModuleCat.{u} R₁') n
   let rb := ModuleCat.restrictScalars.{u} (algebraMap R' R₁')
-  let ιb := (rb.mapDerivedCategoryHomologyIso n).hom
+  let ιb := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso rb n)).hom
   let Z := (dext (algebraMap R₁ R₁')).map
     ((ModuleCat.restrictScalars (algebraMap R₁ A₁)).mapDerivedCategory.map
       ((dext (algebraMap A A₁)).map (a • 𝟙 K)))
@@ -850,10 +852,10 @@ theorem cohomologyComparisonMap_secondSquare (K : DerivedCategory (ModuleCat.{u}
   let ri := ModuleCat.restrictScalars.{u} (algebraMap R' A')
   let ri₁ := ModuleCat.restrictScalars.{u} (algebraMap R₁' A₁')
   let rs := ModuleCat.restrictScalars.{u} (algebraMap A' A₁')
-  let ιb := (rb.mapDerivedCategoryHomologyIso n).hom
-  let ιi := (ri.mapDerivedCategoryHomologyIso n).hom
-  let ιi₁ := (ri₁.mapDerivedCategoryHomologyIso n).hom
-  let ιs := (rs.mapDerivedCategoryHomologyIso n).hom
+  let ιb := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso rb n)).hom
+  let ιi := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso ri n)).hom
+  let ιi₁ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso ri₁ n)).hom
+  let ιs := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso rs n)).hom
   let K₁' := (dext (algebraMap A' A₁')).obj K'
   let τ₀ := (squareDerivedComparison (R := R) (A := A) (R' := R') (A' := A')).app K
   let τ₁ := (squareDerivedComparison (R := R₁) (A := A₁) (R' := R₁') (A' := A₁')).app
@@ -911,3 +913,4 @@ end SecondSquare
 end RingTheory.TorIndependence
 
 end
+end Stacks

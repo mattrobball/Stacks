@@ -73,13 +73,15 @@ finite locally free of rank `g`) for `𝒱 = 𝓜̄_g`; then `𝒱 ⊆ 𝒰` is 
 * [Stacks Project, Tag 06N3](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation.Examples
+open _root_.CategoryTheory Deformation.Examples
 
 universe w u
 
 namespace AlgebraicGeometry.curvesSmall
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
   (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
@@ -91,12 +93,12 @@ point `Spec K → Curves` classifying `X` to the object of `y`: pull `y` back to
 as an object of the site, where its family is the family of a proper scheme (Stacks 0ADD). -/
 theorem exists_curveFieldPoint_hom
     (y : Stack.FieldValuedPoint B integerBase hZ (curvesAlgebraicStack B hZ h).val.val) :
-    ∃ (hK : B.Contains (Spec (.of y.carrier))) (X : Over (Spec (.of y.carrier)))
-      (_ : IsProper X.hom) (hdim : topologicalKrullDim X.left ≤ 1),
+    ∃ (hK : B.Contains (AlgebraicGeometry.Spec (.of y.carrier))) (X : Over (AlgebraicGeometry.Spec (.of y.carrier)))
+      (_ : AlgebraicGeometry.IsProper X.hom) (hdim : topologicalKrullDim X.left ≤ 1),
       Nonempty ((curveFieldPoint X hK hdim h).obj ⟶ y.obj) := by
   have hK := Stack.contains_spectrum_fieldValuedPoint B integerBase hZ y
   have hspec : Stack.spectrumSiteObject B integerBase hZ y = integerSiteObject B hZ hK :=
-    congrArg Over.mk (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+    congrArg Over.mk (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
   let β : integerSiteObject B hZ hK ⟶ y.base :=
     eqToHom hspec.symm ≫ (Stack.spectrumSiteObjectIso B integerBase hZ y).hom
   obtain ⟨z, φ, hφ⟩ := (curvesAlgebraicStack B hZ h).val.property.exists_lift β y.obj y.over
@@ -115,25 +117,25 @@ automorphism group algebraic space of the point `Spec k → Curves` classifying 
 unramifiedness by Stacks 0E6G. Unregistered. -/
 theorem isUnramifiedAutomorphismGroupSpace_curveFieldPoint_of_stable
     (hIsomSep : ∀ {U : BigFppfOver B integerBase hZ} (y₁ y₂ : (curvesSmall B hZ).val.p.Fiber U),
-      Space.IsSeparated B integerBase hZ (OverShriek.relocalizeToYoneda U.hom
+      Space.IsSeparated B integerBase hZ (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
         (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂)))
-    (hvan : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))] [ConnectedSpace X] (_ : topologicalKrullDim X = 1)
-      (_ : Stacks.Curves.HasAtWorstNodalSingularities k X) (_ : 2 ≤ genus (X ↘ Spec (.of k)))
+    (hvan : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] [ConnectedSpace X] (_ : topologicalKrullDim X = 1)
+      (_ : Stacks.Curves.HasAtWorstNodalSingularities k X) (_ : 2 ≤ genus (X ↘ AlgebraicGeometry.Spec (.of k)))
       (_ : ∀ C : X.IdealSheafData, ¬ IsRationalTail k X C)
       (_ : ∀ C : X.IdealSheafData, ¬ IsRationalBridge k X C),
       Subsingleton (Stacks.Curves.SheafDerivation k X))
-    {k : Type u} [Field k] [IsAlgClosed k] (X : Over (Spec (.of k))) [IsProper X.hom]
-    (hk : B.Contains (Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
-    (hnodal : letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
+    {k : Type u} [Field k] [IsAlgClosed k] (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
+    (hnodal : letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X.left)
     (hdim1 : topologicalKrullDim X.left = 1)
-    (hH0 : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop))
+    (hH0 : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop))
     (hstab : HasGenusTwoNoRationalTailNoRationalBridge k X.hom) :
     Stack.IsUnramifiedAutomorphismGroupSpace B integerBase hZ (curvesAlgebraicStack B hZ h)
       (curveFieldPoint X hk hdim h) := by
-  let : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
-  have : IsProper (X.left ↘ Spec (.of k)) := ‹IsProper X.hom›
+  let : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
+  have : AlgebraicGeometry.IsProper (X.left ↘ AlgebraicGeometry.Spec (.of k)) := ‹AlgebraicGeometry.IsProper X.hom›
   have : ConnectedSpace X.left := connectedSpace_of_isIso_globalSections k X.hom
   obtain ⟨hg, htail, hbridge⟩ := hstab
   have hD : Subsingleton (schemeMorphismDerivations (Λ := k) (k := k) (𝟙 X.left) X.hom) :=
@@ -153,11 +155,11 @@ least two, no rational tails or bridges. Then `𝓜̄` and `𝓜̄_g` are open s
 are DM (Stacks 050D) and are Deligne–Mumford stacks (Stacks 03YO). Unregistered. -/
 theorem le_and_isAbsolutelyDM_and_isDeligneMumfordStack_of_stable
     (hIsomSep : ∀ {U : BigFppfOver B integerBase hZ} (y₁ y₂ : (curvesSmall B hZ).val.p.Fiber U),
-      Space.IsSeparated B integerBase hZ (OverShriek.relocalizeToYoneda U.hom
+      Space.IsSeparated B integerBase hZ (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
         (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂)))
-    (hvan : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))] [ConnectedSpace X] (_ : topologicalKrullDim X = 1)
-      (_ : Stacks.Curves.HasAtWorstNodalSingularities k X) (_ : 2 ≤ genus (X ↘ Spec (.of k)))
+    (hvan : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] [ConnectedSpace X] (_ : topologicalKrullDim X = 1)
+      (_ : Stacks.Curves.HasAtWorstNodalSingularities k X) (_ : 2 ≤ genus (X ↘ AlgebraicGeometry.Spec (.of k)))
       (_ : ∀ C : X.IdealSheafData, ¬ IsRationalTail k X C)
       (_ : ∀ C : X.IdealSheafData, ¬ IsRationalBridge k X C),
       Subsingleton (Stacks.Curves.SheafDerivation k X))
@@ -167,13 +169,13 @@ theorem le_and_isAbsolutelyDM_and_isDeligneMumfordStack_of_stable
           V.toAlgebraicStack →
         V.property ≤ W.property)
     (U V : Stack.OpenSubstack (curvesAlgebraicStack B hZ h)) (hVU : V.property ≤ U.property)
-    (hU : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Over (Spec (.of k))) [IsProper X.hom]
-      (hk : B.Contains (Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1),
+    (hU : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
+      (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1),
       U.property (curveFieldPoint X hk hdim h).obj →
-        (letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩;
+        (letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩;
           Stacks.Curves.HasAtWorstNodalSingularities k X.left) ∧
         topologicalKrullDim X.left = 1 ∧
-        IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧
+        IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧
         HasGenusTwoNoRationalTailNoRationalBridge k X.hom) :
     (U.property ≤ W.property ∧
       Stack.AlgebraicStacks.IsAbsolutelyDM B integerBase hZ B.contains_terminal
@@ -206,22 +208,22 @@ such that `𝓜̄` and `𝓜̄_g` are open substacks of it, DM (Stacks 050D) and
 `hvan` Stacks 0E69 and `hU` part (2) of Stacks 0E76. -/
 theorem exists_curvesDM_and_le_and_isDeligneMumfordStack_of_stable
     (hIsomSep : ∀ {U : BigFppfOver B integerBase hZ} (y₁ y₂ : (curvesSmall B hZ).val.p.Fiber U),
-      Space.IsSeparated B integerBase hZ (OverShriek.relocalizeToYoneda U.hom
+      Space.IsSeparated B integerBase hZ (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
         (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂)))
-    (hvan : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))] [ConnectedSpace X] (_ : topologicalKrullDim X = 1)
-      (_ : Stacks.Curves.HasAtWorstNodalSingularities k X) (_ : 2 ≤ genus (X ↘ Spec (.of k)))
+    (hvan : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] [ConnectedSpace X] (_ : topologicalKrullDim X = 1)
+      (_ : Stacks.Curves.HasAtWorstNodalSingularities k X) (_ : 2 ≤ genus (X ↘ AlgebraicGeometry.Spec (.of k)))
       (_ : ∀ C : X.IdealSheafData, ¬ IsRationalTail k X C)
       (_ : ∀ C : X.IdealSheafData, ¬ IsRationalBridge k X C),
       Subsingleton (Stacks.Curves.SheafDerivation k X))
     (U V : Stack.OpenSubstack (curvesAlgebraicStack B hZ h)) (hVU : V.property ≤ U.property)
-    (hU : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Over (Spec (.of k))) [IsProper X.hom]
-      (hk : B.Contains (Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1),
+    (hU : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
+      (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1),
       U.property (curveFieldPoint X hk hdim h).obj →
-        (letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩;
+        (letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩;
           Stacks.Curves.HasAtWorstNodalSingularities k X.left) ∧
         topologicalKrullDim X.left = 1 ∧
-        IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧
+        IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧
         HasGenusTwoNoRationalTailNoRationalBridge k X.hom) :
     ∃ W : Stack.OpenSubstack (curvesAlgebraicStack B hZ h),
       W.property =
@@ -243,3 +245,4 @@ theorem exists_curvesDM_and_le_and_isDeligneMumfordStack_of_stable
 end AlgebraicGeometry.curvesSmall
 
 end
+end Stacks

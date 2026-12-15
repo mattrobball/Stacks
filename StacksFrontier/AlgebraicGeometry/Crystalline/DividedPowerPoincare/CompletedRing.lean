@@ -19,20 +19,22 @@ divided powers to it (`Crystalline.CompletedPoincare.exists_continuousDividedPow
 
 * [Stacks Project, Tag 07LC](https://stacks.math.columbia.edu/tag/07LC)
 -/
+namespace Stacks
 @[expose] public section
 
 universe u v w uA uW uM
 
 namespace Crystalline
+open scoped _root_.Crystalline
 
 attribute [local implicit_reducible] RestrictScalars
 
-open DividedPowers
+open _root_.DividedPowers
 open scoped TensorProduct
 
 section OrdinaryExactness
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped RightActions
 
 variable (A : Type u) [CommRing A] (W : Type w)
@@ -47,8 +49,8 @@ attribute [local instance low] indexedDividedPowerPolynomialFinsuppModule
 attribute [local instance low] indexedDividedPowerPolynomialFinsuppModuleOp
 attribute [local instance low] indexedDividedPowerPolynomialFinsuppCentral
 
-open scoped ExteriorAlgebra
-open Module
+open scoped _root_.ExteriorAlgebra
+open _root_.Module
 
 attribute [local implicit_reducible] augmentedDividedPowerDeRhamTerm
   augmentedDividedPowerDeRhamDifferential
@@ -170,12 +172,12 @@ variable (p : ℕ) (D : Type*) [CommRing D] (Omega : Type*) [AddCommGroup Omega]
 
 /-- The completed tensor product `M ⊗̂_D Ω`: the `p`-adic completion of `M ⊗_D Ω`. -/
 public abbrev completedTensor (M : Type*) [AddCommGroup M] [Module D M] :=
-  AdicCompletion (pAdicIdeal (A := D) p) (M ⊗[D] Omega)
+  AdicCompletion (DividedPowers.pAdicIdeal (A := D) p) (M ⊗[D] Omega)
 
 /-- The canonical map `M ⊗_D Ω → M ⊗̂_D Ω`. -/
 public noncomputable abbrev toCompletedTensorOf (M : Type*) [AddCommGroup M] [Module D M] :
     (M ⊗[D] Omega) →ₗ[D] completedTensor p D Omega M :=
-  AdicCompletion.of (pAdicIdeal (A := D) p) (M ⊗[D] Omega)
+  AdicCompletion.of (DividedPowers.pAdicIdeal (A := D) p) (M ⊗[D] Omega)
 
 end CompletedTensorProduct
 
@@ -188,13 +190,13 @@ variable (p : ℕ) (A : Type uA) [CommRing A] (W : Type uW)
 
 /-- The divided power polynomial ring `P = A⟨x_w : w ∈ W⟩` of Tag 07H6. -/
 public abbrev dividedPowerPolynomialRing : Type (max uA uW) :=
-  setIndexedDividedPowerPolynomialAlgebra A W
+  DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W
 
 /-- The augmentation ideal `P₊` of `P`, in the form in which it carries the canonical divided
 powers: the divided power ideal `⊥ · P + P₊` of Tag 07H5 for `A` with the trivial divided
 powers on its zero ideal. -/
 public abbrev augmentationIdeal : Ideal (dividedPowerPolynomialRing A W) :=
-  dividedPowerPolynomialIdeal (coefficientDividedPowerRing A).ideal W
+  DividedPowers.dividedPowerPolynomialIdeal (coefficientDividedPowerRing A).ideal W
 
 /-- The canonical divided powers on the augmentation ideal of `P` (Tag 07H6). -/
 public abbrev canonicalDividedPowers : DividedPowers (augmentationIdeal A W) :=
@@ -202,7 +204,7 @@ public abbrev canonicalDividedPowers : DividedPowers (augmentationIdeal A W) :=
 
 /-- The ring `D`, the `p`-adic completion of `P`. -/
 public abbrev completedRing : Type (max uA uW) :=
-  AdicCompletion (pAdicIdeal (A := dividedPowerPolynomialRing A W) p)
+  AdicCompletion (DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p)
     (dividedPowerPolynomialRing A W)
 
 /-- The canonical map `P → D`. -/
@@ -212,14 +214,14 @@ public abbrev toCompletedRing : dividedPowerPolynomialRing A W →+* completedRi
 /-- The closure `⋂ₙ (P₊ D + pⁿ D)` in `D` of the image of the augmentation ideal of `P`. -/
 public def completedAugmentationIdeal : Ideal (completedRing p A W) :=
   ⨅ n : ℕ, Ideal.map (toCompletedRing p A W) (augmentationIdeal A W) ⊔
-    pAdicIdeal (A := completedRing p A W) p ^ n
+    DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ n
 
 /-- An element of `D` lies in the closure of the augmentation ideal exactly when it is
 congruent to an element of `P₊ D` modulo `pⁿ` for every `n`. -/
 public theorem mem_completedAugmentationIdeal_iff (x : completedRing p A W) :
     x ∈ completedAugmentationIdeal p A W ↔
       ∀ n : ℕ, ∃ y ∈ Ideal.map (toCompletedRing p A W) (augmentationIdeal A W),
-        x - y ∈ pAdicIdeal (A := completedRing p A W) p ^ n := by
+        x - y ∈ DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ n := by
   simp only [completedAugmentationIdeal, Submodule.mem_iInf, Submodule.mem_sup]
   refine forall_congr' fun n ↦ ⟨?_, ?_⟩
   · rintro ⟨y, hy, z, hz, rfl⟩
@@ -241,20 +243,20 @@ public structure ContinuousDividedPowers where
   /-- Divided powers preserve congruences modulo each `p`-adic neighborhood. -/
   dpow_congr : ∀ (n e : ℕ) (x y : completedAugmentationIdeal p A W),
     (x : completedRing p A W) - y ∈
-      pAdicIdeal (A := completedRing p A W) p ^ e →
+      DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e →
     dividedPowers.dpow n (x : completedRing p A W) -
         dividedPowers.dpow n (y : completedRing p A W) ∈
-      pAdicIdeal (A := completedRing p A W) p ^ e
+      DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e
 
 private theorem completedRing_mem_pAdicPow_of_eval_eq_zero (e : ℕ)
     (x : completedRing p A W)
-    (hx : AdicCompletion.evalₐ (pAdicIdeal p) e x = 0) :
-    x ∈ pAdicIdeal (A := completedRing p A W) p ^ e := by
+    (hx : AdicCompletion.evalₐ (DividedPowers.pAdicIdeal p) e x = 0) :
+    x ∈ DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e := by
   let P := dividedPowerPolynomialRing A W
-  let I : Ideal P := pAdicIdeal (A := P) p
-  let J : Ideal (completedRing p A W) := pAdicIdeal p
+  let I : Ideal P := DividedPowers.pAdicIdeal (A := P) p
+  let J : Ideal (completedRing p A W) := DividedPowers.pAdicIdeal p
   have hfg : I.FG := by
-    dsimp [I, pAdicIdeal]
+    dsimp [I, DividedPowers.pAdicIdeal]
     exact Submodule.fg_span_singleton (p : P)
   have hfactor : I ^ e ≤ I ^ e • (⊤ : Submodule P P) := by
     rw [Ideal.smul_eq_mul, Ideal.mul_top]
@@ -266,7 +268,7 @@ private theorem completedRing_mem_pAdicPow_of_eval_eq_zero (e : ℕ)
     rw [AdicCompletion.pow_smul_top_eq_ker_eval hfg, LinearMap.mem_ker]
     exact heval
   have hmap : Ideal.map (algebraMap P (completedRing p A W)) I = J := by
-    simp [I, J, pAdicIdeal, Ideal.map_span]
+    simp [I, J, DividedPowers.pAdicIdeal, Ideal.map_span]
   have hmapPow : Ideal.map (algebraMap P (completedRing p A W)) (I ^ e) = J ^ e := by
     rw [Ideal.map_pow, hmap]
   let : IsScalarTower P (completedRing p A W) (completedRing p A W) :=
@@ -299,9 +301,9 @@ private theorem completedRing_exists_polynomial_approximation
     (x : completedRing p A W) (e : ℕ) :
     ∃ a : dividedPowerPolynomialRing A W,
       x - toCompletedRing p A W a ∈
-        pAdicIdeal (A := completedRing p A W) p ^ e := by
+        DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e := by
   obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective
-    (AdicCompletion.evalₐ (pAdicIdeal (A := dividedPowerPolynomialRing A W) p) e x)
+    (AdicCompletion.evalₐ (DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p) e x)
   refine ⟨a, completedRing_mem_pAdicPow_of_eval_eq_zero p A W e _ ?_⟩
   change AdicCompletion.evalₐ _ e (x - AdicCompletion.of _ _ a) = 0
   rw [map_sub, AdicCompletion.evalₐ_of, sub_eq_zero]
@@ -314,7 +316,7 @@ private theorem completedRing_idealMap_exists_polynomial_approximation
     ∃ a : dividedPowerPolynomialRing A W,
       a ∈ augmentationIdeal A W ∧
       x - toCompletedRing p A W a ∈
-        pAdicIdeal (A := completedRing p A W) p ^ e := by
+        DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e := by
   rw [Ideal.map] at hx
   induction hx using Submodule.span_induction with
   | mem z hz =>
@@ -330,7 +332,7 @@ private theorem completedRing_idealMap_exists_polynomial_approximation
       have : x + y - (toCompletedRing p A W a + toCompletedRing p A W b) =
           (x - toCompletedRing p A W a) + (y - toCompletedRing p A W b) := by ring
       rw [this]
-      exact (pAdicIdeal (A := completedRing p A W) p ^ e).add_mem hxa hyb
+      exact (DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e).add_mem hxa hyb
   | smul r x hx ih =>
       obtain ⟨a, ha, hxa⟩ := ih
       obtain ⟨r₀, hr₀⟩ := completedRing_exists_polynomial_approximation p A W r e
@@ -340,35 +342,35 @@ private theorem completedRing_idealMap_exists_polynomial_approximation
           (r - toCompletedRing p A W r₀) * x +
             toCompletedRing p A W r₀ * (x - toCompletedRing p A W a) := by ring
       rw [this]
-      exact (pAdicIdeal (A := completedRing p A W) p ^ e).add_mem
-        ((pAdicIdeal (A := completedRing p A W) p ^ e).mul_mem_right x hr₀)
-        ((pAdicIdeal (A := completedRing p A W) p ^ e).mul_mem_left
+      exact (DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e).add_mem
+        ((DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e).mul_mem_right x hr₀)
+        ((DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e).mul_mem_left
           (toCompletedRing p A W r₀) hxa)
 
 private theorem augmentationIdeal_eq_augmentationKer :
     augmentationIdeal A W =
-      RingHom.ker (dividedPowerPolynomialAugmentation A W).toRingHom := by
-  change dividedPowerPolynomialIdeal (⊥ : Ideal A) W = _
-  rw [dividedPowerPolynomialIdeal,
-    dividedPowerPolynomialPositiveIdeal]
+      RingHom.ker (DividedPowers.dividedPowerPolynomialAugmentation A W).toRingHom := by
+  change DividedPowers.dividedPowerPolynomialIdeal (⊥ : Ideal A) W = _
+  rw [DividedPowers.dividedPowerPolynomialIdeal,
+    DividedPowers.dividedPowerPolynomialPositiveIdeal]
   rw [Ideal.map_bot, Ideal.add_eq_sup, bot_sup_eq]
 
 private theorem augmentationIdeal_pAdic_smul
     {x : dividedPowerPolynomialRing A W} (hx : x ∈ augmentationIdeal A W)
-    (e : ℕ) (hxpow : x ∈ pAdicIdeal
+    (e : ℕ) (hxpow : x ∈ DividedPowers.pAdicIdeal
       (A := dividedPowerPolynomialRing A W) p ^ e) :
-    x ∈ pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ e •
+    x ∈ DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ e •
       (augmentationIdeal A W : Submodule (dividedPowerPolynomialRing A W)
         (dividedPowerPolynomialRing A W)) := by
   let P := dividedPowerPolynomialRing A W
-  let ε := dividedPowerPolynomialAugmentation A W
+  let ε := DividedPowers.dividedPowerPolynomialAugmentation A W
   have hεx : ε.toRingHom x = 0 := by
     have hxker : x ∈ RingHom.ker ε.toRingHom := by
       rw [← augmentationIdeal_eq_augmentationKer (A := A) (W := W)]
       exact hx
     exact (RingHom.mem_ker).mp hxker
   have hprincipal : x ∈ (Ideal.span {(p : P) ^ e} : Ideal P) • (⊤ : Submodule P P) := by
-    simpa [pAdicIdeal, Ideal.span_singleton_pow,
+    simpa [DividedPowers.pAdicIdeal, Ideal.span_singleton_pow,
       Ideal.smul_eq_mul, Ideal.mul_top] using hxpow
   rw [Submodule.ideal_span_singleton_smul] at hprincipal
   obtain ⟨y, hy, hEq⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).mp hprincipal
@@ -391,19 +393,19 @@ private theorem augmentationIdeal_pAdic_smul
         _ = 0 := by rw [hcoeff]; simp
     rw [show y' = y - algebraMap A P (ε.toRingHom y) from rfl, mul_sub, hEqmul, hconst,
       sub_zero]
-  have hp : (p : P) ^ e ∈ pAdicIdeal (A := P) p ^ e := by
-    rw [pAdicIdeal, Ideal.span_singleton_pow]
+  have hp : (p : P) ^ e ∈ DividedPowers.pAdicIdeal (A := P) p ^ e := by
+    rw [DividedPowers.pAdicIdeal, Ideal.span_singleton_pow]
     exact Ideal.mem_span_singleton_self _
   have hmem := Submodule.smul_mem_smul hp hy'
   rw [← hfactor]
   simpa [smul_eq_mul] using hmem
 
 private theorem completedRing_eval_kills_pAdicPow (e : ℕ) :
-    (pAdicIdeal (A := completedRing p A W) p) ^ e ≤
+    (DividedPowers.pAdicIdeal (A := completedRing p A W) p) ^ e ≤
       RingHom.ker (AdicCompletion.evalₐ
-        (pAdicIdeal (A := dividedPowerPolynomialRing A W) p) e) := by
+        (DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p) e) := by
   let P := dividedPowerPolynomialRing A W
-  let I : Ideal P := pAdicIdeal (A := P) p
+  let I : Ideal P := DividedPowers.pAdicIdeal (A := P) p
   change (Ideal.span {(p : completedRing p A W)} : Ideal (completedRing p A W)) ^ e ≤ _
   rw [Ideal.span_singleton_pow, Ideal.span_le]
   intro x hx
@@ -431,16 +433,16 @@ private theorem completedAugmentationRepresentative_spec
     completedAugmentationRepresentative p A W x n ∈ augmentationIdeal A W ∧
       (x : completedRing p A W) -
         toCompletedRing p A W (completedAugmentationRepresentative p A W x n) ∈
-          pAdicIdeal (A := completedRing p A W) p ^ n := by
+          DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ n := by
   let y := completedAugmentationNear p A W x n
   have hy : y ∈ Ideal.map (toCompletedRing p A W) (augmentationIdeal A W) ∧
-      (x : completedRing p A W) - y ∈ pAdicIdeal p ^ n := by
+      (x : completedRing p A W) - y ∈ DividedPowers.pAdicIdeal p ^ n := by
     simpa [y, completedAugmentationNear] using Classical.choose_spec
       ((mem_completedAugmentationIdeal_iff p A W (x : completedRing p A W)).mp x.property n)
   have ha := Classical.choose_spec
     (completedRing_idealMap_exists_polynomial_approximation p A W y hy.1 n)
   refine ⟨ha.1, ?_⟩
-  have hsum := (pAdicIdeal (A := completedRing p A W) p ^ n).add_mem hy.2 ha.2
+  have hsum := (DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ n).add_mem hy.2 ha.2
   simpa [completedAugmentationRepresentative, completedAugmentationNear, y] using
     (show (x : completedRing p A W) - toCompletedRing p A W
         (Classical.choose (completedRing_idealMap_exists_polynomial_approximation
@@ -450,10 +452,10 @@ private theorem completedAugmentationRepresentative_spec
 private noncomputable def completedAugmentationRepSequence
     (x : completedAugmentationIdeal p A W) :
     AdicCompletion.AdicCauchySequence
-      (pAdicIdeal (A := dividedPowerPolynomialRing A W) p)
+      (DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p)
       (augmentationIdeal A W) := by
   classical
-  let J : Ideal (completedRing p A W) := pAdicIdeal p
+  let J : Ideal (completedRing p A W) := DividedPowers.pAdicIdeal p
   let rep := completedAugmentationRepresentative p A W x
   have rep_spec := completedAugmentationRepresentative_spec p A W x
   refine ⟨fun n => ⟨rep n, (rep_spec n).1⟩, ?_⟩
@@ -473,22 +475,22 @@ private noncomputable def completedAugmentationRepSequence
     rw [heq]
     exact h
   have heval : AdicCompletion.evalₐ
-      (pAdicIdeal (A := dividedPowerPolynomialRing A W) p) m
+      (DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p) m
         (toCompletedRing p A W (rep m - rep n)) = 0 :=
     RingHom.mem_ker.mpr <| completedRing_eval_kills_pAdicPow p A W m hmapdiff
   have hpow : rep m - rep n ∈
-    pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ m := by
+    DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ m := by
     change AdicCompletion.evalₐ
-      (pAdicIdeal (A := dividedPowerPolynomialRing A W) p) m
+      (DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p) m
       (AdicCompletion.of
-        (pAdicIdeal (A := dividedPowerPolynomialRing A W) p)
+        (DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p)
         (dividedPowerPolynomialRing A W) (rep m - rep n)) = 0 at heval
     rw [AdicCompletion.evalₐ_of] at heval
     exact Ideal.Quotient.eq_zero_iff_mem.mp heval
   have hdiffI : rep m - rep n ∈ augmentationIdeal A W :=
     (augmentationIdeal A W).sub_mem (rep_spec m).1 (rep_spec n).1
   have hsat := augmentationIdeal_pAdic_smul p A W hdiffI m hpow
-  have hrel := (mem_ideal_smul_iff_subtype_mem_smul hdiffI).mp hsat
+  have hrel := (DividedPowers.mem_ideal_smul_iff_subtype_mem_smul hdiffI).mp hsat
   have hsubseq : (⟨rep m, (rep_spec m).1⟩ : augmentationIdeal A W) -
       ⟨rep n, (rep_spec n).1⟩ = ⟨rep m - rep n, hdiffI⟩ := by
     apply Subtype.ext
@@ -498,13 +500,13 @@ private noncomputable def completedAugmentationRepSequence
 
 private theorem completedAugmentationRepSequence_map_eq
     (x : completedAugmentationIdeal p A W) :
-    AdicCompletion.map (pAdicIdeal (A := dividedPowerPolynomialRing A W) p)
+    AdicCompletion.map (DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p)
       (augmentationIdeal A W).subtype
       (AdicCompletion.mk _ _ (completedAugmentationRepSequence p A W x)) =
         (x : completedRing p A W) := by
   classical
   let P := dividedPowerPolynomialRing A W
-  let I : Ideal P := pAdicIdeal (A := P) p
+  let I : Ideal P := DividedPowers.pAdicIdeal (A := P) p
   let c := completedAugmentationRepSequence p A W x
   have hcoord (e : ℕ) : (AdicCompletion.eval I P e) (x : completedRing p A W) =
       (I ^ e • (⊤ : Submodule P P)).mkQ
@@ -541,15 +543,15 @@ private theorem completedAugmentationRepSequence_map_eq
 
 private theorem completedAugmentationMap_mk_mem
     (c : AdicCompletion.AdicCauchySequence
-      (pAdicIdeal (A := dividedPowerPolynomialRing A W) p)
+      (DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p)
       (augmentationIdeal A W)) :
-    AdicCompletion.map (pAdicIdeal
+    AdicCompletion.map (DividedPowers.pAdicIdeal
         (A := dividedPowerPolynomialRing A W) p)
         (augmentationIdeal A W).subtype
         (AdicCompletion.mk _ _ c) ∈ completedAugmentationIdeal p A W := by
   classical
   let P := dividedPowerPolynomialRing A W
-  let I : Ideal P := pAdicIdeal (A := P) p
+  let I : Ideal P := DividedPowers.pAdicIdeal (A := P) p
   apply (mem_completedAugmentationIdeal_iff p A W _).2
   intro e
   let y : completedRing p A W := toCompletedRing p A W (c e)
@@ -570,19 +572,19 @@ private theorem completedAugmentationMap_mk_mem
 
 private theorem augmentationIdeal_inf_isSubDPIdeal (e : ℕ) :
     (canonicalDividedPowers A W).IsSubDPIdeal
-      (pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ e ⊓
+      (DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ e ⊓
         augmentationIdeal A W) := by
   refine ⟨inf_le_right, ?_⟩
   intro n hn x hx
   have hsat := augmentationIdeal_pAdic_smul p A W hx.2 e hx.1
-  have hcont := dpow_congr_pAdic (augmentationIdeal A W)
+  have hcont := DividedPowers.dpow_congr_pAdic (augmentationIdeal A W)
     (canonicalDividedPowers A W) p n e (augmentationIdeal A W).zero_mem hx.2
     (by simpa using hsat)
   rw [(canonicalDividedPowers A W).dpow_eval_zero hn, sub_zero] at hcont
   refine ⟨?_, (canonicalDividedPowers A W).dpow_mem hn hx.2⟩
-  have hle : pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ e •
+  have hle : DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ e •
       (augmentationIdeal A W : Submodule _ _) ≤
-      pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ e •
+      DividedPowers.pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ e •
         (⊤ : Submodule _ _) := smul_mono_right _ le_top
   simpa [Ideal.smul_eq_mul, Ideal.mul_top] using hle hcont
 
@@ -594,7 +596,7 @@ private def completedAugmentationDpow (n : ℕ) (x : completedRing p A W) :
     completedRing p A W := by
   classical
   exact if hx : x ∈ completedAugmentationIdeal p A W then
-    AdicCompletion.mk _ _ (dividedPowerSequence (augmentationIdeal A W)
+    AdicCompletion.mk _ _ (DividedPowers.dividedPowerSequence (augmentationIdeal A W)
       (canonicalDividedPowers A W) p n (completedAugmentationRepSequence p A W ⟨x, hx⟩))
     else 0
 
@@ -603,13 +605,13 @@ private theorem completedAugmentationDpow_mem (n : ℕ) (hn : n ≠ 0)
     completedAugmentationDpow p A W n x ∈ completedAugmentationIdeal p A W := by
   classical
   rw [completedAugmentationDpow, dite_eq_left hx]
-  rw [← map_dividedPowerSequenceInIdeal _ _ _ n hn]
+  rw [← DividedPowers.map_dividedPowerSequenceInIdeal _ _ _ n hn]
   exact completedAugmentationMap_mk_mem p A W _
 
 private theorem completedAugmentation_eval_mem (e : ℕ)
     (x : completedRing p A W) (hx : x ∈ completedAugmentationIdeal p A W) :
-    AdicCompletion.evalₐ (pAdicIdeal p) e x ∈
-      (augmentationIdeal A W).map (Ideal.Quotient.mk (pAdicIdeal p ^ e)) := by
+    AdicCompletion.evalₐ (DividedPowers.pAdicIdeal p) e x ∈
+      (augmentationIdeal A W).map (Ideal.Quotient.mk (DividedPowers.pAdicIdeal p ^ e)) := by
   have h := completedAugmentationRepSequence_map_eq p A W ⟨x, hx⟩
   change _ = x at h
   rw [← h, AdicCompletion.map_mk, AdicCompletion.evalₐ_mk]
@@ -617,13 +619,13 @@ private theorem completedAugmentation_eval_mem (e : ℕ)
 
 private theorem completedAugmentationDpow_eval (n e : ℕ)
     (x : completedRing p A W) (hx : x ∈ completedAugmentationIdeal p A W) :
-    AdicCompletion.evalₐ (pAdicIdeal p) e
+    AdicCompletion.evalₐ (DividedPowers.pAdicIdeal p) e
       (completedAugmentationDpow p A W n x) =
       (quotientAugmentationDividedPowers p A W e).dpow n
-        (AdicCompletion.evalₐ (pAdicIdeal p) e x) := by
+        (AdicCompletion.evalₐ (DividedPowers.pAdicIdeal p) e x) := by
   classical
   rw [completedAugmentationDpow, dite_eq_left hx, AdicCompletion.evalₐ_mk]
-  have h := congrArg (AdicCompletion.evalₐ (pAdicIdeal p) e)
+  have h := congrArg (AdicCompletion.evalₐ (DividedPowers.pAdicIdeal p) e)
     (completedAugmentationRepSequence_map_eq p A W ⟨x, hx⟩)
   rw [AdicCompletion.map_mk, AdicCompletion.evalₐ_mk] at h
   rw [← h]
@@ -701,34 +703,34 @@ public theorem exists_continuousDividedPowers :
   · intro n x hx xhat hhat
     apply AdicCompletion.ext_evalₐ
     intro e
-    change AdicCompletion.evalₐ (pAdicIdeal p) e
+    change AdicCompletion.evalₐ (DividedPowers.pAdicIdeal p) e
       (completedAugmentationDpow p A W n xhat) = _
     rw [completedAugmentationDpow_eval p A W n e xhat xhat.property, hhat]
     exact DividedPowers.Quotient.dpow_apply (canonicalDividedPowers A W)
       (augmentationIdeal_inf_isSubDPIdeal p A W e) hx
   · intro n e x y hxy
     apply completedRing_mem_pAdicPow_of_eval_eq_zero p A W e
-    change AdicCompletion.evalₐ (pAdicIdeal p) e
+    change AdicCompletion.evalₐ (DividedPowers.pAdicIdeal p) e
       (completedAugmentationDpow p A W n x - completedAugmentationDpow p A W n y) = 0
     rw [map_sub, completedAugmentationDpow_eval p A W n e x x.property,
       completedAugmentationDpow_eval p A W n e y y.property]
     have h := completedRing_eval_kills_pAdicPow p A W e hxy
-    change AdicCompletion.evalₐ (pAdicIdeal p) e
+    change AdicCompletion.evalₐ (DividedPowers.pAdicIdeal p) e
       ((x : completedRing p A W) - (y : completedRing p A W)) = 0 at h
     rw [map_sub, sub_eq_zero] at h
     rw [h, sub_self]
 
 private theorem completedRing_pAdic_isHausdorff :
-    IsHausdorff (pAdicIdeal (A := completedRing p A W) p)
+    IsHausdorff (DividedPowers.pAdicIdeal (A := completedRing p A W) p)
       (completedRing p A W) := by
   let P := dividedPowerPolynomialRing A W
-  let I : Ideal P := pAdicIdeal (A := P) p
-  let J : Ideal (completedRing p A W) := pAdicIdeal p
+  let I : Ideal P := DividedPowers.pAdicIdeal (A := P) p
+  let J : Ideal (completedRing p A W) := DividedPowers.pAdicIdeal p
   have hsource : IsHausdorff I (completedRing p A W) := by
     dsimp [I, completedRing, P]
     infer_instance
   have hmap : Ideal.map (algebraMap P (completedRing p A W)) I = J := by
-    simp [I, J, pAdicIdeal, Ideal.map_span]
+    simp [I, J, DividedPowers.pAdicIdeal, Ideal.map_span]
   change IsHausdorff J (completedRing p A W)
   rw [← hmap]
   exact (IsHausdorff.map_algebraMap_iff (I := I) (S := completedRing p A W)
@@ -747,7 +749,7 @@ public theorem continuousDividedPowers_unique
         apply DividedPowers.ext
         intro n x hx
         apply (IsHausdorff.eq_iff_smodEq
-          (I := pAdicIdeal (A := completedRing p A W) p)).2
+          (I := DividedPowers.pAdicIdeal (A := completedRing p A W) p)).2
         intro e
         obtain ⟨y, hy, hxy⟩ := (mem_completedAugmentationIdeal_iff p A W x).mp hx e
         obtain ⟨z, hz, hzy⟩ :=
@@ -758,8 +760,8 @@ public theorem continuousDividedPowers_unique
               ⟨toCompletedRing p A W z, Ideal.mem_map_of_mem _ hz, by simp⟩⟩
         let x' : completedAugmentationIdeal p A W := ⟨x, hx⟩
         have hxy' : (x : completedRing p A W) - (y' : completedRing p A W) ∈
-            pAdicIdeal (A := completedRing p A W) p ^ e := by
-          have hxysum := (pAdicIdeal (A := completedRing p A W) p ^ e).add_mem hxy hzy
+            DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e := by
+          have hxysum := (DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e).add_mem hxy hzy
           convert hxysum using 1 ; ring
         have hδ := hδcont n e x' y' hxy'
         have hε := hεcont n e x' y' hxy'
@@ -771,14 +773,14 @@ public theorem continuousDividedPowers_unique
           hεext n z hz y' rfl
         have hdiff : δ.dpow n (x : completedRing p A W) -
             ε.dpow n (x : completedRing p A W) ∈
-              pAdicIdeal (A := completedRing p A W) p ^ e := by
+              DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e := by
           have hsum :
               (δ.dpow n (x : completedRing p A W) - δ.dpow n (y' : completedRing p A W)) +
                 (ε.dpow n (y' : completedRing p A W) - ε.dpow n (x : completedRing p A W)) ∈
-                  pAdicIdeal (A := completedRing p A W) p ^ e :=
-            (pAdicIdeal (A := completedRing p A W) p ^ e).add_mem hδ (by
+                  DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e :=
+            (DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e).add_mem hδ (by
               simpa [x'] using
-                (pAdicIdeal (A := completedRing p A W) p ^ e).neg_mem hε)
+                (DividedPowers.pAdicIdeal (A := completedRing p A W) p ^ e).neg_mem hε)
           rw [hδy, hεy] at hsum
           convert hsum using 1 ; ring
         rw [SModEq.sub_mem]
@@ -793,3 +795,4 @@ end CompletedPoincare
 end Crystalline
 
 end
+end Stacks

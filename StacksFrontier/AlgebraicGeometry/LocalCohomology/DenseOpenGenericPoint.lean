@@ -76,7 +76,7 @@ theorem genericPoint_mem_of_isOpen {α : Type*} [TopologicalSpace α] [QuasiSobe
   (genericPoint_specializes h.choose).mem_open hs h.choose_spec
 
 /-- **A nonempty open of an integral scheme pulls back to a nonempty open of `Spec 𝒪_{X,z}`.** -/
-theorem nonempty_preimage_fromSpecStalk {X : Scheme.{u}} [IsIntegral X] (z : X) (U : X.Opens)
+theorem nonempty_preimage_fromSpecStalk {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (z : X) (U : X.Opens)
     (hU : (U : Set X).Nonempty) :
     Nonempty (X.fromSpecStalk z ⁻¹ᵁ U) := by
   obtain ⟨w, hw⟩ : genericPoint (X : Type u) ∈ Set.range (X.fromSpecStalk z) := by
@@ -139,7 +139,7 @@ theorem module_finite_sections_of_le (R : CommRingCat.{u}) [IsNoetherianRing R] 
 Let `X` be an integral locally Noetherian scheme, `U` a nonempty open and `z ∈ X ∖ U`. If the
 sections of `𝒪_{Spec 𝒪_{X,z}}` over the preimage of `U` are a finite `𝒪_{X,z}`-module, then so
 are the sections over the whole punctured spectrum of `𝒪_{X,z}`. -/
-theorem module_finite_sections_puncturedSpectrum_of_preimage {X : Scheme.{u}} [IsIntegral X]
+theorem module_finite_sections_puncturedSpectrum_of_preimage {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] (z : X) (U : X.Opens) (hU : (U : Set X).Nonempty) (hz : z ∉ U)
     (hfin : Module.Finite (ToType (X.presheaf.stalk z))
       Γ(Spec (X.presheaf.stalk z), X.fromSpecStalk z ⁻¹ᵁ U)) :

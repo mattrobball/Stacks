@@ -124,32 +124,32 @@ private theorem fpqcCover_reflection
     ⟨fun h i ↦ D.isSurjectiveAfterBaseChange_of_hom (localHom i) h, ?_⟩,
     ⟨fun h i ↦ D.isZeroAfterBaseChange_of_hom (localHom i) h, ?_⟩⟩
   · intro h
-    refine (SheafOfModules.mono_iff_injective_stalkMap (D.baseChangeMap T)).2 fun z ↦ ?_
+    refine (AlgebraicGeometry.SheafOfModules.mono_iff_injective_stalkMap (D.baseChangeMap T)).2 fun z ↦ ?_
     obtain ⟨i, y, hy⟩ := hlift z
     have hq : Flat (D.baseChangeTransition (localHom i)) :=
       D.baseChangeTransition_flat (localHom i) (hflat i)
     have hmono := (D.isInjectiveAfterBaseChange_iff_mono_pullback (localHom i)).mp (h i)
-    have := (injective_stalkMap_modulePullback_iff (D.baseChangeTransition (localHom i))
-      (D.baseChangeMap T) y).mp ((SheafOfModules.mono_iff_injective_stalkMap _).mp hmono y)
+    have := (AlgebraicGeometry.injective_stalkMap_modulePullback_iff (D.baseChangeTransition (localHom i))
+      (D.baseChangeMap T) y).mp ((AlgebraicGeometry.SheafOfModules.mono_iff_injective_stalkMap _).mp hmono y)
     rwa [hy] at this
   · intro h
-    refine (SheafOfModules.epi_iff_surjective_stalkMap (D.baseChangeMap T)).2 fun z ↦ ?_
+    refine (AlgebraicGeometry.SheafOfModules.epi_iff_surjective_stalkMap (D.baseChangeMap T)).2 fun z ↦ ?_
     obtain ⟨i, y, hy⟩ := hlift z
     have hq : Flat (D.baseChangeTransition (localHom i)) :=
       D.baseChangeTransition_flat (localHom i) (hflat i)
     have hepi := (D.isSurjectiveAfterBaseChange_iff_epi_pullback (localHom i)).mp (h i)
-    have := (surjective_stalkMap_modulePullback_iff (D.baseChangeTransition (localHom i))
-      (D.baseChangeMap T) y).mp ((SheafOfModules.epi_iff_surjective_stalkMap _).mp hepi y)
+    have := (AlgebraicGeometry.surjective_stalkMap_modulePullback_iff (D.baseChangeTransition (localHom i))
+      (D.baseChangeMap T) y).mp ((AlgebraicGeometry.SheafOfModules.epi_iff_surjective_stalkMap _).mp hepi y)
     rwa [hy] at this
   · intro h
-    refine (SheafOfModules.eq_zero_iff_stalkMap_apply_eq_zero _ (D.baseChangeMap T)).2
+    refine (AlgebraicGeometry.SheafOfModules.eq_zero_iff_stalkMap_apply_eq_zero _ (D.baseChangeMap T)).2
       fun z m ↦ ?_
     obtain ⟨i, y, hy⟩ := hlift z
     have hq : Flat (D.baseChangeTransition (localHom i)) :=
       D.baseChangeTransition_flat (localHom i) (hflat i)
     have hzero := (D.isZeroAfterBaseChange_iff_pullback_eq_zero (localHom i)).mp (h i)
-    have hst := (SheafOfModules.eq_zero_iff_stalkMap_apply_eq_zero _ _).mp hzero y
-    have := (stalkMap_modulePullback_eq_zero_iff (D.baseChangeTransition (localHom i))
+    have hst := (AlgebraicGeometry.SheafOfModules.eq_zero_iff_stalkMap_apply_eq_zero _ _).mp hzero y
+    have := (AlgebraicGeometry.stalkMap_modulePullback_eq_zero_iff (D.baseChangeTransition (localHom i))
       (D.baseChangeMap T) y).mp hst
     rw [hy] at this
     exact this m

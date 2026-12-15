@@ -20,6 +20,7 @@ algebra maps for any third field.
 * [Stacks Project, Tag 037I](https://stacks.math.columbia.edu/tag/037I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -51,3 +52,4 @@ theorem IsAlgClosedIn.of_ringEquiv_square {k K k' K' : Type u} [Field k] [Field 
   exact ⟨eBase a, ha⟩
 
 end
+end Stacks

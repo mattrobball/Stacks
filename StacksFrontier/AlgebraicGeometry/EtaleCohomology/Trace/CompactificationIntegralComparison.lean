@@ -129,7 +129,7 @@ end Cartesian
 section Compactification
 
 variable (Λ : Type) [Ring Λ] {X S : Scheme.{u}} {φ : X ⟶ S}
-  (c c' : CompactificationOf (Over.mk φ)) (g : c.space ⟶ c'.space) [IsIntegralHom g]
+  (c c' : AlgebraicGeometry.CompactificationOf (Over.mk φ)) (g : c.space ⟶ c'.space) [IsIntegralHom g]
   (hbase : g ≫ c'.toBase = c.toBase) (sq : IsPullback (𝟙 X) c.immersion c'.immersion g)
 
 /-- **The derived lower shriek functors of two compactifications related by an integral
@@ -144,7 +144,7 @@ def derivedLowerShriekIsoOfIntegral :
       (etaleModuleDerivedDirectImageComp.{u, 0} Λ g c'.toBase c.toBase hbase.symm) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
-      (Functor.rightDerivedFunctorPlusCompIsoOfExact
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact
         (etaleModuleExtensionByZero.{u, 0} Λ c.immersion) (etaleModuleDirectImage.{u, 0} Λ g)
         (etaleModuleExtensionByZero.{u, 0} Λ c'.immersion)
         (extensionByZeroIntegralCartesianIso Λ c.immersion c'.immersion g sq))

@@ -30,15 +30,17 @@ every `K ∈ D_QCoh(𝒪_X)`
 * `AlgebraicGeometry.CoherentConverse.nonempty_retract_chowDatum`: the retract.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.CoherentConverse
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -48,7 +50,7 @@ open DerivedChow
 sheaf.** For `i : W ⟶ Y` quasi-compact and quasi-separated and `M ∈ D_QCoh(𝒪_Y)`,
 `M ⊗^𝐋 Ri_*𝒪_W ≅ Ri_*(Li^*M)`: [Stacks, Tag 08EU] at `E = 𝒪_W[0]`, preceded by the commutativity
 constraint and followed by the left unit constraint of [Stacks, Tag 0FPT]. -/
-def closedProjectionIso {W Y : Scheme.{u}} (i : W ⟶ Y) [QuasiCompact i] [QuasiSeparated i]
+def closedProjectionIso {W Y : AlgebraicGeometry.Scheme.{u}} (i : W ⟶ Y) [AlgebraicGeometry.QuasiCompact i] [AlgebraicGeometry.QuasiSeparated i]
     (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)))
     (hM : Stacks.DerivedQCoh.IsDQCoh (R := structureSheafRing Y.toRingedSpace) M) :
     ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf).obj M).obj
@@ -64,7 +66,7 @@ def closedProjectionIso {W Y : Scheme.{u}} (i : W ⟶ Y) [QuasiCompact i] [Quasi
       ((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct W.sheaf).leftUnitIso
         (RingedSpace.ringedSite W.toRingedSpace) _)
 
-variable {X P T Z : Scheme.{u}} (p : T ⟶ X) (q : T ⟶ P) (iZ : Z ⟶ T) (U : X.Opens) (V : P.Opens)
+variable {X P T Z : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ X) (q : T ⟶ P) (iZ : Z ⟶ T) (U : X.Opens) (V : P.Opens)
   (hb : IsIso ((iZ ≫ p) ∣_ U)) (hW : (iZ ≫ p) ⁻¹ᵁ U = (iZ ≫ q) ⁻¹ᵁ V)
   (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
 
@@ -126,7 +128,7 @@ def chowDatumTailIso :
 /-- **The Fourier–Mukai transform of a Chow datum contains the closed immersion `U ⟶ V`.** If
 `Ri_*𝒪_W` is a retract of `Lj^*E'`, then for `K ∈ D_QCoh(𝒪_X)` the complex
 `R(c ∘ (b|_U)⁻¹)_*(K|_U)` is a retract of `Rq_*(Lp^*K ⊗^𝐋 E')|_V`. -/
-theorem nonempty_retract_chowDatum [IsClosedImmersion iZ]
+theorem nonempty_retract_chowDatum [AlgebraicGeometry.IsClosedImmersion iZ]
     (E' : DerivedCategory (SheafOfModules.{u} (structureSheafRing T.toRingedSpace)))
     (ρ : Retract ((derivedPushforward (ofScheme (iZ ∣_ (q ⁻¹ᵁ V)))).obj
         (structureSheafSingle (iZ ⁻¹ᵁ (q ⁻¹ᵁ V)).toScheme))
@@ -138,7 +140,7 @@ theorem nonempty_retract_chowDatum [IsClosedImmersion iZ]
       ((derivedPullback (ofScheme V.ι)).obj ((derivedPushforward (ofScheme q)).obj
         (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor T.sheaf).obj
           ((derivedPullback (ofScheme p)).obj K)).obj E')))) := by
-  have : IsClosedImmersion (iZ ∣_ (q ⁻¹ᵁ V)) := IsZariskiLocalAtTarget.restrict ‹_› _
+  have : AlgebraicGeometry.IsClosedImmersion (iZ ∣_ (q ⁻¹ᵁ V)) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict ‹_› _
   let L := (derivedPullback (ofScheme (q ⁻¹ᵁ V).ι)).obj ((derivedPullback (ofScheme p)).obj K)
   have hL : Stacks.DerivedQCoh.IsDQCoh (R := structureSheafRing (q ⁻¹ᵁ V).toScheme.toRingedSpace)
       L :=
@@ -165,3 +167,4 @@ theorem nonempty_retract_chowDatum [IsClosedImmersion iZ]
 end AlgebraicGeometry.CoherentConverse
 
 end
+end Stacks

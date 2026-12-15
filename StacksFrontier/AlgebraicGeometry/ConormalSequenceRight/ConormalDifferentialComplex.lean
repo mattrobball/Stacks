@@ -137,7 +137,7 @@ noncomputable def conormalDifferentialComplexXIsoNegOne :
 /-- The degree `0` term is the pullback `i^*Ω_{X/S}`. -/
 noncomputable def conormalDifferentialComplexXIsoZero :
     (conormalDifferentialComplex i p).X 0 ≅
-      (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p) :=
+      (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) :=
   HomologicalComplex.doubleXIso₁ _ ComplexShape.upIntRelNegOneZero (by decide)
 
 /-- The complex has no terms outside degrees `-1` and `0`. -/
@@ -169,7 +169,7 @@ cokernel of its first arrow is `Ω_{Z/S}`.
 
 No hypothesis beyond `IsImmersion i` is used; in particular `p` is arbitrary. -/
 noncomputable def conormalDifferentialComplexHomologyZeroIso :
-    (conormalDifferentialComplex i p).homology 0 ≅ Scheme.Hom.relativeDifferentials (i ≫ p) :=
+    (conormalDifferentialComplex i p).homology 0 ≅ AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ p) :=
   HomologicalComplex.doubleHomologyIsoCokernel (conormalDifferential i p)
       ComplexShape.upIntRelNegOneZero (by decide) ≪≫
     conormalShortComplexCokernelIso i p
@@ -188,9 +188,9 @@ This is *weaker* than [Stacks, Tag 0FV4], which asserts an isomorphism of the tw
 `-1` cohomology sheaves are not compared, and no object of `D(𝒪_Z)` appears. No attribute is
 attached for that reason. -/
 noncomputable def naiveCotangentComplexHomologyZeroIso :
-    (Scheme.naiveCotangentComplex (i ≫ p)).homology 0 ≅
+    (AlgebraicGeometry.Scheme.naiveCotangentComplex (i ≫ p)).homology 0 ≅
       (conormalDifferentialComplex i p).homology 0 :=
-  Scheme.naiveCotangentComplexHomologyZeroIso (i ≫ p) ≪≫
+  AlgebraicGeometry.Scheme.naiveCotangentComplexHomologyZeroIso (i ≫ p) ≪≫
     (conormalDifferentialComplexHomologyZeroIso i p).symm
 
 end Stacks.ConormalSequenceRight

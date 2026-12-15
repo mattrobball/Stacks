@@ -37,6 +37,7 @@ of functions from the image open (`AlgebraicGeometry.Space.representedTransposeR
   exact** on sheaves of modules with sections in `Type (u + 1)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedSmallEtale_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedZariski_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_representedEpsilonFunctor
@@ -47,13 +48,14 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **On a member of the affine-image covering, the restriction `𝒪_S(f(V)) ⟶ Γ(V, 𝒪_V)` is
 flat**, being an étale ring map. -/
@@ -74,14 +76,15 @@ theorem flat_imageSectionsRestriction_affineImageCover (T : SmallEtale B S hS)
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **The image open is left adjoint to `ε`'s site functor** on the small étale site of `h_U`. -/
 def representedImageOpenEpsilonAdjunction :
     representedImageOpenFunctor B S hS U ⊣ representedEpsilonFunctor B S hS U :=
   (representedSmallEtaleEquivalence B S hS U).toAdjunction.comp
-    (_root_.AlgebraicGeometry.SmallEtale.imageOpenAdjunction (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.imageOpenAdjunction (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
 
 /-- `ε^♯` on sections over a Zariski open `Z` of `X₀` is the identification of the sections of
@@ -90,14 +93,14 @@ theorem representedToZariskiRingedToposSiteHom_fSharp_app_apply
     (Z : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (t : ((BigFppfOver.toScheme B S hS).obj U).presheaf.obj (op Z)) :
     ((representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom.app (op Z)).hom t =
-      (Scheme.Opens.topIso Z).inv.hom t :=
+      (AlgebraicGeometry.Scheme.Opens.topIso Z).inv.hom t :=
   representedToSchemeZariskiRingedToposHom_forgetFSharp_app B S hS U Z t
 
 /-- The structure sheaf of `X = h_U` is the structure sheaf of the small étale site of `X₀` read
 through the equivalence of the two sites, on restriction maps too. -/
 theorem representedStructureSheaf_map {V V' : SmallEtale B S hS (yoneda.obj U)} (g : V ⟶ V') :
     (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.map g.op =
-      (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj.map
         ((representedSmallEtaleEquivalence B S hS U).functor.map g).op := rfl
 
@@ -106,7 +109,7 @@ the factorization of an étale `X₀`-scheme through its image open. -/
 theorem representedImageOpenEpsilonAdjunction_unit_map (V : SmallEtale B S hS (yoneda.obj U)) :
     (representedSmallEtaleEquivalence B S hS U).functor.map
       ((representedImageOpenEpsilonAdjunction B S hS U).unit.app V) =
-    _root_.AlgebraicGeometry.SmallEtale.toImageOpen (associatedBigEtaleSite B)
+    AlgebraicGeometry.SmallEtale.toImageOpen (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property
       ((representedSmallEtaleEquivalence B S hS U).functor.obj V) := by
   rw [representedImageOpenEpsilonAdjunction, Adjunction.comp_unit_app]
@@ -121,7 +124,7 @@ functions along the structure morphism of `V` over its image open. -/
 theorem representedTransposeRingHom_app (V : SmallEtale B S hS (yoneda.obj U)) :
     (Stacks.PullbackLeftAdjoint.transposeRingHom (representedImageOpenEpsilonAdjunction B S hS U)
       ((representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom)).app (op V) =
-    (_root_.AlgebraicGeometry.SmallEtale.imageSectionsRestriction (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.imageSectionsRestriction (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).app
         (op ((representedSmallEtaleEquivalence B S hS U).functor.obj V)) := by
   refine CommRingCat.hom_ext (RingHom.ext fun t => ?_)
@@ -137,12 +140,12 @@ theorem representedTransposeRingHom_app (V : SmallEtale B S hS (yoneda.obj U)) :
 /-- **The transposed ring maps of `ε^♯` are flat on a covering of every étale chart of `X`**:
 the charts corresponding to the affine opens with affine image of an étale `X₀`-scheme. -/
 theorem generate_flat_mem_topology (P : SmallEtale B S hS (yoneda.obj U) → Prop)
-    (hP : ∀ (Y : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (hP : ∀ (Y : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-      (i : _root_.AlgebraicGeometry.SmallEtale.AffineImageIndex (associatedBigEtaleSite B)
+      (i : AlgebraicGeometry.SmallEtale.AffineImageIndex (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property Y),
       P ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.affineImageCover (associatedBigEtaleSite B)
+        ((AlgebraicGeometry.SmallEtale.affineImageCover (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property Y).X i)))
     (V : SmallEtale B S hS (yoneda.obj U)) :
     Sieve.generate (fun W (_ : W ⟶ V) => P W) ∈ SmallEtale.topology B S hS (yoneda.obj U) V := by
@@ -150,12 +153,12 @@ theorem generate_flat_mem_topology (P : SmallEtale B S hS (yoneda.obj U) → Pro
   rw [← representedSmallEtaleEquivalence_topology B S hS U,
     Functor.mem_inducedTopology_iff_of_isCoverDense]
   refine GrothendieckTopology.superset_covering _ ?_
-    (_root_.AlgebraicGeometry.SmallEtale.mem_topology_sieve₀_affineImageCover
+    (AlgebraicGeometry.SmallEtale.mem_topology_sieve₀_affineImageCover
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property
       (e.functor.obj V))
   refine (Sieve.generate_le_iff _ _).2 ((Presieve.ofArrows_le_iff).2 fun i => ?_)
   refine ⟨e.inverse.obj _, e.inverse.map
-      ((_root_.AlgebraicGeometry.SmallEtale.affineImageCover (associatedBigEtaleSite B)
+      ((AlgebraicGeometry.SmallEtale.affineImageCover (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property (e.functor.obj V)).f i) ≫
       e.unitIso.inv.app V, 𝟙 _, ⟨_, 𝟙 _, _, hP _ i, Category.id_comp _⟩, ?_⟩
   rw [Functor.map_comp, representedSmallEtaleEquivalence_functor_map_inverse_map,
@@ -164,17 +167,17 @@ theorem generate_flat_mem_topology (P : SmallEtale B S hS (yoneda.obj U) → Pro
 
 /-- The transposed ring maps of `ε^♯` are flat on the charts of the affine-image covering. -/
 theorem flat_representedTransposeRingHom
-    (Y : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (Y : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-    (i : _root_.AlgebraicGeometry.SmallEtale.AffineImageIndex (associatedBigEtaleSite B)
+    (i : AlgebraicGeometry.SmallEtale.AffineImageIndex (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property Y) :
     ((Stacks.PullbackLeftAdjoint.transposeRingHom (representedImageOpenEpsilonAdjunction B S hS U)
       ((representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom)).app
         (op ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-          ((_root_.AlgebraicGeometry.SmallEtale.affineImageCover (associatedBigEtaleSite B)
+          ((AlgebraicGeometry.SmallEtale.affineImageCover (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property Y).X i)))).hom.Flat := by
   rw [representedTransposeRingHom_app]
-  exact _root_.AlgebraicGeometry.SmallEtale.flat_imageSectionsRestriction_affineImageCover
+  exact AlgebraicGeometry.SmallEtale.flat_imageSectionsRestriction_affineImageCover
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property Y i
 
 /-- **`ε^*` on sheaves of modules with sections in `Type (u + 1)` is exact** (Stacks 08H8, second
@@ -211,3 +214,4 @@ theorem preservesFiniteLimits_representedEpsilonModulePullback :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

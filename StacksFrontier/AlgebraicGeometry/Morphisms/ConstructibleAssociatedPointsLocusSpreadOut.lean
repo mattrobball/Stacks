@@ -53,9 +53,9 @@ universe u
 namespace AlgebraicGeometry
 
 /-- A morphism that is surjective on stalks induces an isomorphism on residue fields. -/
-instance isIso_residueFieldMap_of_surjectiveOnStalks {X Y : Scheme.{u}} (f : X ⟶ Y)
+instance _root_.Stacks.AlgebraicGeometry.isIso_residueFieldMap_of_surjectiveOnStalks {X Y : Scheme.{u}} (f : X ⟶ Y)
     [SurjectiveOnStalks f] (x : X) : IsIso (f.residueFieldMap x) :=
-  AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_surjectiveOnStalks f x
+  Stacks.AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_surjectiveOnStalks f x
 
 section BaseChangeFiber
 
@@ -64,13 +64,13 @@ variable {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (z : Y')
 /-- The fibre of the inverse image of an open subscheme under the projection of a base change
 is the inverse image, under the induced morphism of fibres, of the fibre of that open
 subscheme. -/
-theorem preimage_baseChangeFiberMap_eq (U : X.Opens) :
+theorem _root_.Stacks.AlgebraicGeometry.preimage_baseChangeFiberMap_eq (U : X.Opens) :
     (pullback.snd f g).fiberι z ⁻¹' (pullback.fst f g ⁻¹' (U : Set X)) =
-      baseChangeFiberMap f g z ⁻¹' (f.fiberι (g z) ⁻¹' (U : Set X)) := by
+      Stacks.AlgebraicGeometry.baseChangeFiberMap f g z ⁻¹' (f.fiberι (g z) ⁻¹' (U : Set X)) := by
   ext x
   have h : pullback.fst f g ((pullback.snd f g).fiberι z x) =
-      f.fiberι (g z) (baseChangeFiberMap f g z x) := by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, baseChangeFiberMap_comp_fiberι]
+      f.fiberι (g z) (Stacks.AlgebraicGeometry.baseChangeFiberMap f g z x) := by
+    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, Stacks.AlgebraicGeometry.baseChangeFiberMap_comp_fiberι]
   simp only [Set.mem_preimage, h]
 
 end BaseChangeFiber
@@ -102,7 +102,7 @@ theorem isLocallyConstructible_setOf_associatedPoints_fiber_subset_of_spreadOut
     IsLocallyConstructible
       {y : Y | associatedPoints ((Scheme.Modules.pullback (f.fiberι y)).obj F) ⊆
         f.fiberι y ⁻¹' (U : Set X)} := by
-  refine isLocallyConstructible_of_isGenericPoint_dichotomy hmem fun Z η hZ hZc hη hηE => ?_
+  refine AlgebraicGeometry.isLocallyConstructible_of_isGenericPoint_dichotomy hmem fun Z η hZ hZc hη hηE => ?_
   obtain ⟨V, hVo, hVne, hV⟩ := hnmem Z η hZ hZc hη hηE
   exact ⟨V, hVo, hVne, Set.disjoint_left.2 hV⟩
 

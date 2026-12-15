@@ -92,9 +92,10 @@ on quotients compose to the identity on the nose, by `Deformation.quotientMap_co
 * [Stacks Project, Tag 0DR3](https://stacks.math.columbia.edu/tag/0DR3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace Deformation
 
@@ -314,8 +315,9 @@ end Unwinding
 end Deformation
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u w
 
@@ -347,3 +349,4 @@ theorem isVersalRingAt_base
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

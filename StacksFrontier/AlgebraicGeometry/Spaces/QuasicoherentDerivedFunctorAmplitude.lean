@@ -77,17 +77,19 @@ the statements are given at a free module universe `m`.
 * [Stacks Project, Tag 08F6](https://stacks.math.columbia.edu/tag/08F6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u m g
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
   [HasSheafify (smallEtaleRingedSite B S hS X hX).J AddCommGrpCat.{m}]
   [(smallEtaleRingedSite B S hS X hX).J.WEqualsLocallyBijective AddCommGrpCat.{m}]
@@ -131,8 +133,8 @@ and the hypotheses (2), (3) on F enter, is not proved — it needs the clause q 
 03DW, which this repository does not carry"]
 theorem isZero_homology_rightDerived_of_isZero_lt
     (E : DerivedCategory (Modules.{u, m} B S hS X hX))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, m} B S hS X hX) q).obj E).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, m} B S hS X hX) q).obj E)))
     (a : ℤ)
     (hE : ∀ j : ℤ, j < a → IsZero ((DerivedCategory.homologyFunctor
       (Modules.{u, m} B S hS X hX) j).obj E))
@@ -164,8 +166,8 @@ integer `N` is used — none of them occurs in Tag 05TC either. -/
 hypotheses (2), (3) on F and the integer N play no part in that assertion and are not binders"]
 theorem isIso_homologyFunctor_map_rightDerived_truncLE
     (E : DerivedCategory (Modules.{u, m} B S hS X hX))
-    (hqc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, m} B S hS X hX) q).obj E).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, m} B S hS X hX) q).obj E)))
     (a i : ℤ) (hi : i ≤ a) :
     IsIso ((DerivedCategory.homologyFunctor AddCommGrpCat.{m} i).map
       (RF.map ((DerivedCategory.TStructure.t.truncLEι a).app E))) := by
@@ -197,3 +199,4 @@ theorem isIso_homologyFunctor_map_rightDerived_truncLE
 end AlgebraicGeometry.Space
 
 end
+end Stacks

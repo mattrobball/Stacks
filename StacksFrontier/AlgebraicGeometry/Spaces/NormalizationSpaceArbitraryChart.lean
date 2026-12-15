@@ -52,9 +52,10 @@ a surjective open immersion of algebraic spaces is an isomorphism.
 * [Stacks Project, Tag 07U4](https://stacks.math.columbia.edu/tag/07U4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -340,10 +341,10 @@ theorem isIso_of_isIso_pullback_snd {N M : BigFppfOver B S hS}
   exact isIso_of_presheaf_isOpenImmersion_of_presheafSurjective B S hS _
     (presheaf_of_surjectiveEtaleChart
       (isEffectiveDescentAlongSurjectiveEtale_isOpenImmersion B S hS) hN hP hcs hce
-      (MorphismProperty.presheaf_of_isIso _ _))
+      (CategoryTheory.MorphismProperty.presheaf_of_isIso _ _))
     (presheaf_surjective_and_etale_of_surjectiveEtaleChart_unconditional B S hS hN hP hcs hce
-      (MorphismProperty.presheaf_of_isIso _ _) (MorphismProperty.presheaf_of_isIso _ _)
-      (MorphismProperty.presheaf_of_isIso _ _)).1
+      (CategoryTheory.MorphismProperty.presheaf_of_isIso _ _) (CategoryTheory.MorphismProperty.presheaf_of_isIso _ _)
+      (CategoryTheory.MorphismProperty.presheaf_of_isIso _ _)).1
 
 include hjk in
 /-- The comparison `W^ν ⟶ (U^ν/R^ν) ×_F W` induced by a descended morphism is an isomorphism. -/
@@ -450,3 +451,4 @@ theorem exists_chartMap_of_etaleChart :
 end AlgebraicGeometry.Space.NormSpaceGluing
 
 end
+end Stacks

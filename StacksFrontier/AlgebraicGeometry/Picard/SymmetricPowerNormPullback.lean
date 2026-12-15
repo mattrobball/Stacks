@@ -30,7 +30,7 @@ This file proves the formula, written additively in the Picard group, for an arb
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Nat RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory Nat _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -48,20 +48,20 @@ which for `P = Xⁿ`, `Q = Sⁿ(X)` and `𝒩 = Norm_π(ℒ₁)` is the formula
 `π^*𝒩 = (ℒ₁ ⊗ … ⊗ ℒₙ)^{⊗(n-1)!}`, written additively. -/
 theorem pullbackPicardClass_eq_factorial_nsmul_sum {P Q : Scheme.{u}} (π : P ⟶ Q) {n : ℕ}
     (i₀ : Fin n) (L : Fin n → SheafOfModules.{u} (structureSheafRing P.toRingedSpace))
-    (hL : ∀ i, IsInvertible P.presheaf P.ringCatIsSheaf (L i))
+    (hL : ∀ i, IsInvertible P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P) (L i))
     (N : SheafOfModules.{u} (structureSheafRing Q.toRingedSpace))
-    (hN : IsInvertible Q.presheaf Q.ringCatIsSheaf N)
+    (hN : IsInvertible Q.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Q) N)
     (a : Equiv.Perm (Fin n) → (P ⟶ P))
     (horbit : ∀ σ : Equiv.Perm (Fin n),
       pullbackPicardClass (a σ) (L i₀) (hL i₀) =
-        picardClass P.presheaf P.ringCatIsSheaf (L (σ i₀)) (hL (σ i₀)))
+        picardClass P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P) (L (σ i₀)) (hL (σ i₀)))
     (hnorm : pullbackPicardClass π N hN =
       ∑ σ : Equiv.Perm (Fin n), pullbackPicardClass (a σ) (L i₀) (hL i₀)) :
     pullbackPicardClass π N hN =
-      (n - 1)! • ∑ i, picardClass P.presheaf P.ringCatIsSheaf (L i) (hL i) := by
+      (n - 1)! • ∑ i, picardClass P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P) (L i) (hL i) := by
   rw [hnorm, Finset.sum_congr rfl fun σ _ ↦ horbit σ]
   exact Stacks.Chow.sum_perm_apply_eq_factorial_nsmul_sum
-    (fun i ↦ picardClass P.presheaf P.ringCatIsSheaf (L i) (hL i)) i₀
+    (fun i ↦ picardClass P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P) (L i) (hL i)) i₀
 
 end Stacks.SheafOfModules
 

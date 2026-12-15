@@ -29,6 +29,7 @@ cohomology killed by `p ^ n`: that is `annihilation07Q9_of_chainConeAnnihilation
 * [Stacks Project, Lemma 60.26.3, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -41,7 +42,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe w w' u
 
@@ -57,7 +58,7 @@ maps into an affine open `V` of the divided power base, has affine preimage `f�
 `f^♯`. -/
 def IsChainOpen07Q9 (n : ℕ) (W : T.X.Opens) : Prop :=
   ∃ V : T.S.scheme.Opens, IsAffineOpen V ∧ IsAffineOpen W ∧ W ≤ sourceToBase T ⁻¹ᵁ V ∧
-    IsAffineOpen (f ⁻¹ᵁ W) ∧ ∃ (ch : AlphaPChain T.p Γ(T.X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top),
+    IsAffineOpen (f ⁻¹ᵁ W) ∧ ∃ (ch : AlgebraicGeometry.AlphaPChain T.p Γ(T.X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top),
       f.app W ≫ e.hom = ch.toTop
 
 variable {T f}
@@ -65,15 +66,15 @@ variable {T f}
 /-- **The chain opens form a basis of the opens of `X`**, with the length of the chain the
 exponent of the degree: around every point of an open `N` there is an open `W ⊆ N` over which `f`
 is a chain of `n` successive `α_p`-extensions with `q = p ^ n`. -/
-theorem isBasis_isChainOpen07Q9 (hf : IsIteratedAlphaPCover T.p f) {q : ℕ}
-    (hq : HasConstantDegree f q) :
+theorem isBasis_isChainOpen07Q9 (hf : AlgebraicGeometry.IsIteratedAlphaPCover T.p f) {q : ℕ}
+    (hq : AlgebraicGeometry.HasConstantDegree f q) :
     Opens.IsBasis {W : T.X.Opens | ∃ n : ℕ, q = T.p ^ n ∧ IsChainOpen07Q9 T f n W} := by
   refine Opens.isBasis_iff_nbhd.mpr fun {N x} hx => ?_
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ := T.S.scheme.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ (sourceToBase T x)) isOpen_univ
   have hxN : x ∈ N ⊓ sourceToBase T ⁻¹ᵁ V := ⟨hx, hxV⟩
   obtain ⟨W, hW, hW₂, hxW, hWN, n, ch, e, he, hqn⟩ :=
-    exists_alphaPChain_and_eq_pow_of_hasConstantDegree (Fact.out : T.p.Prime).ne_zero hf hq hxN
+    AlgebraicGeometry.exists_alphaPChain_and_eq_pow_of_hasConstantDegree (Fact.out : T.p.Prime).ne_zero hf hq hxN
   exact ⟨W, ⟨n, hqn, V, hV, hW, hWN.trans inf_le_right, hW₂, ch, e, he⟩, hxW,
     hWN.trans inf_le_left⟩
 
@@ -89,8 +90,8 @@ chain of `n` successive `α_p`-extensions the sections over `W` of the lift of t
 `F ⟶ f_{cris, *}f_cris^*F` to injective resolutions have mapping cone with cohomology killed by
 `p ^ n`, then the cone of the comparison map of [Stacks, Tag 07Q9] has cohomology sheaves killed
 by `q`. -/
-theorem annihilation07Q9_of_chainConeAnnihilation (hf : IsIteratedAlphaPCover T.p f) {q : ℕ}
-    (hq : HasConstantDegree f q) (F : ModuleSheaf T)
+theorem annihilation07Q9_of_chainConeAnnihilation (hf : AlgebraicGeometry.IsIteratedAlphaPCover T.p f) {q : ℕ}
+    (hq : AlgebraicGeometry.HasConstantDegree f q) (F : ModuleSheaf T)
     (hper : ∀ (n : ℕ) (W : T.X.Opens), IsChainOpen07Q9 T f n W →
       ChainConeAnnihilation (T.p ^ n) (sectionsChainMap T W
         (crisResolutionMap (overSituation T f) T (𝟙 T.S) f (overSituation_compat T f) F
@@ -103,3 +104,6 @@ theorem annihilation07Q9_of_chainConeAnnihilation (hf : IsIteratedAlphaPCover T.
       exact_mod_cast hper n W hW
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

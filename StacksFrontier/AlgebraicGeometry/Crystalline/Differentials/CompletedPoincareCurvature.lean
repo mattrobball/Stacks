@@ -70,6 +70,7 @@ the forms of `D'` is integrable as soon as the connection on `Ω̂¹_D` is.
 * [Stacks Project, Remark 60.5.4, Tag 07I0](https://stacks.math.columbia.edu/tag/07I0)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -79,9 +80,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v w uA uB uM uW
 
@@ -456,7 +457,7 @@ theorem completedFormsComparison_eq [LinearOrder W] (n : ℕ) :
 theorem completedFormsComparison_apply (n : ℕ)
     (x : completedDividedPowerForms p A B.dividedPowers n) :
     completedFormsComparison A B W p n x =
-      PAdicCompletion.mapAddHom p (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W)
+      PAdicCompletion.mapAddHom p (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
         (coefficientFormsMap A B W n).toAddMonoidHom x :=
   rfl
 
@@ -464,7 +465,7 @@ theorem completedFormsComparison_apply (n : ℕ)
 theorem completedPolynomialForms_isGradedLeibniz :
     CompletedDeRham.IsGradedLeibniz (completedDividedPowerRing p (B := (B : Type uB)))
       (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
-      (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W))
+      (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))
       (completedPolynomialFormsDifferential A B W p) :=
   let : LinearOrder W := IsWellOrder.linearOrder WellOrderingRel
   isGradedLeibniz_completedPolynomialForms A B W p
@@ -512,7 +513,7 @@ def completedTargetDifferential
         (completedPolynomialForms A B W p (i + 1)) M :=
   CompletedDeRham.differential p (completedDividedPowerRing p (B := (B : Type uB)))
     (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
-    (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W)) M
+    (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M
     (completedPushedConnection A B W p M nabla) (completedPolynomialForms_isGradedLeibniz A B W p) i
 
 /-- **The canonical comparison `1_M ⊗ ψ̂ : M ⊗̂_D Ω̂^i_D → M ⊗̂_D Ω̂^i_{D'}`.** -/
@@ -552,7 +553,7 @@ theorem hasIntegrableConnection_completedPushedConnection
       (isGradedLeibniz_completedDividedPower p A B.dividedPowers)) :
     CompletedDeRham.HasIntegrableConnection p (completedDividedPowerRing p (B := (B : Type uB)))
       (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
-      (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W)) M
+      (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M
       (completedPushedConnection A B W p M nabla)
       (completedPolynomialForms_isGradedLeibniz A B W p) := by
   intro m
@@ -565,7 +566,7 @@ def completedPolynomialFormsWedgeTwo (i : ℕ) :
       completedPolynomialForms A B W p (1 + 1) →ₗ[completedDividedPowerRing p (B := (B : Type uB))]
         completedPolynomialForms A B W p (i + 1 + 1) :=
   restrictScalarsBilinear (completedCoefficientRingHom A B W p)
-    (completedDividedPowerWedgeTwo p A (setIndexedDividedPowerPolynomialDividedPowers B W) i)
+    (completedDividedPowerWedgeTwo p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) i)
     (completedPolynomialForms_smul A B W p i) (completedPolynomialForms_smul A B W p (1 + 1))
     (completedPolynomialForms_smul A B W p (i + 1 + 1))
 
@@ -600,17 +601,17 @@ theorem isSquareZero_polynomial_of_hasIntegrableConnection
       (isGradedLeibniz_completedDividedPower p A B.dividedPowers)) :
     CompletedDeRham.IsSquareZero p (completedDividedPowerRing p (B := (B : Type uB)))
       (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
-      (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W)) M
+      (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M
       (completedPushedConnection A B W p M nabla)
       (completedPolynomialForms_isGradedLeibniz A B W p) :=
   CompletedDeRham.isSquareZero_of_hasIntegrableConnection p _ _ _ _ M _ _
     (completedPolynomialFormsWedgeTwo A B W p)
     (isGradedExterior_completedDividedPower p A
-      (setIndexedDividedPowerPolynomialDividedPowers B W)).deRham_deRham
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)).deRham_deRham
     (completedDividedPowerWedge_completedDividedPowerWedge p A
-      (setIndexedDividedPowerPolynomialDividedPowers B W))
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))
     (completedDividedPowerDeRham_completedDividedPowerWedge p A
-      (setIndexedDividedPowerPolynomialDividedPowers B W))
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))
     (hasIntegrableConnection_completedPushedConnection A B W p nabla hint)
 
 /-- **The canonical comparison has a homotopy inverse**: for a `D`-module `M` with an integrable
@@ -696,7 +697,7 @@ read in the forms of `D'`. -/
 def completedTargetDeRhamComplex : CochainComplex AddCommGrpCat.{max uB uM} ℕ :=
   CompletedDeRham.complex p (completedDividedPowerRing p (B := (B : Type uB)))
     (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
-    (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W)) M
+    (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M
     (completedPushedConnection A B W p M nabla) (completedPolynomialForms_isGradedLeibniz A B W p)
     (isSquareZero_polynomial_of_hasIntegrableConnection A B W p nabla hint)
 
@@ -857,3 +858,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

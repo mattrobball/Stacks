@@ -46,6 +46,7 @@ The proof of the second result is the first one transported along the two identi
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 namespace Koszul
@@ -201,3 +202,4 @@ theorem span_koszul_tmul_eq_ker_map_id (b : Module.Basis ι R A) (e : M ≃ₗ[R
 end TensorKernel
 
 end Koszul
+end Stacks

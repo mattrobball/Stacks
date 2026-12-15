@@ -56,14 +56,14 @@ All in the namespace `Stacks.AlgebraicGeometry.ProperFlatGlobalSections`.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open StacksDraft.Perfect
+open _root_.Stacks.StacksDraft.Perfect
 open scoped ChangeOfRings
 
 universe u
@@ -379,7 +379,7 @@ theorem isFiniteLocallyFree_homology_one [IsProper f] [Flat f] [LocallyOfFiniteP
       (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))).hom)
     (hvan : ∀ (p : Ideal A) [p.IsPrime] (j : ℕ), 2 ≤ j → Subsingleton
       (((moduleGlobalSections
-        (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))).rightDerived
+        (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))).rightDerived
           j).obj ((Scheme.Modules.pullback
             (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))).obj
               (SheafOfModules.unit X.ringCatSheaf)))) :

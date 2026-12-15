@@ -35,6 +35,7 @@ which the source uses, read on the model `P` of `E`.
 * [Stacks Project, Tag 08IS](https://stacks.math.columbia.edu/tag/08IS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -46,11 +47,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open DerivedCategoryB
 
@@ -58,14 +60,14 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] smallEtaleRingedSite_essentiallySmall
   Stacks.hasSheafCompose_forget₂_commRingCat pointTopology isGrothendieckAbelian_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 0DKK.**  Let `Y` be a Noetherian algebraic space and `f : X ⟶ Y` a morphism locally
 of finite type and quasi-separated.  Let `E` be a perfect object of `D(𝒪_X)` and `𝒢^•` a bounded
 complex of coherent `𝒪_X`-modules, flat over `Y`, with support proper over `Y`.  Then
 `Rf_* RSheafHom(E, 𝒢^•)` is a perfect object of `D(𝒪_Y)`. -/
 @[stacks 0DKK]
-theorem isPerfect_derivedModulePushforward_derivedSheafHom (hTop : B.Contains (⊤_ Scheme.{u}))
+theorem isPerfect_derivedModulePushforward_derivedSheafHom (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hY : IsNoetherian B S hS hTop Y.obj)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
@@ -109,3 +111,4 @@ theorem isPerfect_derivedModulePushforward_derivedSheafHom (hTop : B.Contains (�
 end AlgebraicGeometry.Space
 
 end
+end Stacks

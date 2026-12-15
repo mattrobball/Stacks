@@ -361,7 +361,7 @@ theorem derivedPullbackTensorIso_braiding_app_of_kFlat
       ((pullbackComplex f).obj K) hLx hKx) :=
     IsIso.comp_isIso' (@Functor.map_isIso _ _ _ _ _ _ _ _ hpair)
       (isIso_canonicalComparisonHom X _ _ hLx hKx)
-  exact bifunctor_comparison_braiding_of_models
+  exact CategoryTheory.bifunctor_comparison_braiding_of_models
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf))
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf))
     (derivedPullbackTensorIso f).hom

@@ -32,19 +32,21 @@ cartesianness of the square of schemes underlying `(z, b, e, p)`.
 * [Stacks Project, Tag 0EU5](https://stacks.math.columbia.edu/tag/0EU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
 section Interlude
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {F : (BigHOver B S hS)ᵒᵖ ⥤ Type v}
 
 /-! ### Restriction along commuting squares -/
@@ -124,7 +126,7 @@ private theorem nonempty_subschemeIso_map_pullback_fst
   let e₃ : Over.mk (pullback.fst (K.map g) I.subschemeι) ≅
       Over.mk (I.comap (K.map g)).subschemeι :=
     Over.isoMk (I.comapIso (K.map g)).symm
-      (Scheme.IdealSheafData.comapIso_inv_subschemeι I (K.map g))
+      (AlgebraicGeometry.Scheme.IdealSheafData.comapIso_inv_subschemeι I (K.map g))
   exact ⟨e₁ ≪≫ e₂ ≪≫ e₃⟩
 
 /-- Under condition (3) of Stacks 0EVF, the base change of an almost blowup square of the site
@@ -137,13 +139,13 @@ private theorem isPullback_map_pullback_of_isAffine
     (I : ((BigHOver.toScheme B S hS).obj X).IdealSheafData)
     (hb : IsAlmostBlowUpSquare I ((BigHOver.toScheme B S hS).map b))
     (hZiso : Nonempty (Over.mk ((BigHOver.toScheme B S hS).map z) ≅ Over.mk I.subschemeι))
-    (hY : IsAffine ((BigHOver.toScheme B S hS).obj Y)) :
+    (hY : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj Y)) :
     IsPullback (F.map (pullback.fst g z).op) (F.map (pullback.fst g b).op)
       (F.map (pullback.fst (pullback.fst g z) (pullback.fst g b)).op)
       (F.map (pullback.snd (pullback.fst g z) (pullback.fst g b)).op) := by
   let := schemeSizeBelow_isClosedUnderLimitsOfShape_walkingCospan B.cutoff
   let : PreservesLimitsOfShape WalkingCospan (BigHOver.toScheme B S hS) := inferInstance
-  exact h3 Y (pullback g b) (pullback g z) (pullback (pullback.fst g z) (pullback.fst g b))
+  exact h3 Y (Limits.pullback g b) (Limits.pullback g z) (Limits.pullback (pullback.fst g z) (pullback.fst g b))
     (pullback.fst g b) (pullback.fst g z)
     (pullback.snd (pullback.fst g z) (pullback.fst g b))
     (pullback.fst (pullback.fst g z) (pullback.fst g b))
@@ -168,13 +170,13 @@ private theorem eq_of_map_op_eq
     {s t : F.obj (op X)} (hz : F.map z.op s = F.map z.op t)
     (hbb : F.map b.op s = F.map b.op t) : s = t := by
   let Xs := (BigHOver.toScheme B S hS).obj X
-  let U₀ := (Scheme.affineOpenCover.{u} Xs).openCover
-  let U : Scheme.OpenCover.{u + 1, u} Xs := U₀.reindex (Equiv.ulift.{u + 1, u})
+  let U₀ := (AlgebraicGeometry.Scheme.affineOpenCover.{u} Xs).openCover
+  let U : AlgebraicGeometry.Scheme.OpenCover.{u + 1, u} Xs := U₀.reindex (Equiv.ulift.{u + 1, u})
   apply (preZeroHypercoverOfOpenCover_isSheafFor hZsh X U).isSeparatedFor.ext
   rintro V f ⟨i⟩
-  have hA : IsAffine
+  have hA : AlgebraicGeometry.IsAffine
       ((BigHOver.toScheme B S hS).obj ((preZeroHypercoverOfOpenCover U).X i)) :=
-    Scheme.isAffine_affineOpenCover _ _ (Equiv.ulift.{u + 1, u} i)
+    AlgebraicGeometry.Scheme.isAffine_affineOpenCover _ _ (Equiv.ulift.{u + 1, u} i)
   refine Types.ext_of_isPullback
     (isPullback_map_pullback_of_isAffine h3 b z ((preZeroHypercoverOfOpenCover U).f i) I hb
       hZiso hA) ?_ ?_
@@ -189,7 +191,7 @@ private theorem eq_of_map_op_eq
 
 end Interlude
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
 
 /-- Let `F` be a presheaf of sets on the big h
@@ -218,14 +220,14 @@ public theorem isPullback_of_isAffineAlmostBlowUpSheaf
   let : PreservesLimitsOfShape WalkingCospan (BigHOver.toScheme B S hS) := inferInstance
   have hsq' : IsPullback e p z b := IsPullback.of_map_of_faithful (BigHOver.toScheme B S hS) hsq
   let Xs := (BigHOver.toScheme B S hS).obj X
-  let U₀ := (Scheme.affineOpenCover.{u} Xs).openCover
-  let U : Scheme.OpenCover.{u + 1, u} Xs := U₀.reindex (Equiv.ulift.{u + 1, u})
+  let U₀ := (AlgebraicGeometry.Scheme.affineOpenCover.{u} Xs).openCover
+  let U : AlgebraicGeometry.Scheme.OpenCover.{u + 1, u} Xs := U₀.reindex (Equiv.ulift.{u + 1, u})
   let EX := preZeroHypercoverOfOpenCover U
-  have hA : ∀ i, IsAffine ((BigHOver.toScheme B S hS).obj (EX.X i)) := fun i ↦
-    Scheme.isAffine_affineOpenCover _ _ (Equiv.ulift.{u + 1, u} i)
+  have hA : ∀ i, AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj (EX.X i)) := fun i ↦
+    AlgebraicGeometry.Scheme.isAffine_affineOpenCover _ _ (Equiv.ulift.{u + 1, u} i)
   have hEX : Presieve.IsSheafFor F (Presieve.ofArrows EX.X EX.f) :=
     preZeroHypercoverOfOpenCover_isSheafFor hZ X U
-  have hU : (EX.map (BigHOver.toScheme B S hS)).presieve₀ ∈ Scheme.zariskiPrecoverage Xs := by
+  have hU : (EX.map (BigHOver.toScheme B S hS)).presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage Xs := by
     simpa [EX, preZeroHypercoverOfOpenCover, PreZeroHypercover.presieve₀,
       PreZeroHypercover.map] using U.mem₀
   rw [Types.isPullback_iff]
@@ -280,3 +282,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

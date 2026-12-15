@@ -98,7 +98,7 @@ variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier}
 
 section Generic
 
-variable (𝒜 : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u}
+variable (𝒜 : SheafOfModules.DifferentialGradedAlgebra.{u, u}
   (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A))
 
 /-- **The cup product on the cohomology of a sheaf of differential graded algebras**
@@ -108,12 +108,12 @@ variable (𝒜 : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u}
 the global cup product of Cohomology, Section 0FKU, followed by the canonical map from the derived
 to the ordinary tensor product, and by the multiplication `Tot(𝒜 ⊗_A 𝒜) ⟶ 𝒜`, the action of `𝒜`
 on itself as a right differential graded module. The class `ξ` is the first factor. -/
-def dgaCohomologyCup (n m : ℤ) (ξ : dgaCohomology 𝒜 n) (η : dgaCohomology 𝒜 m) :
-    dgaCohomology 𝒜 (n + m) :=
-  (totalCupPairing (S := baseRingedSpace A) 𝒜.complex 𝒜.complex n m ≫
-    (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (baseRingedSpace A))) (n + m)).map
-      ((baseSections (baseRingedSpace A)).map (DerivedCategory.Q.map
-        (dgAction (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜))))).hom
+def dgaCohomologyCup (n m : ℤ) (ξ : AlgebraicGeometry.SheafOfModules.dgaCohomology 𝒜 n) (η : AlgebraicGeometry.SheafOfModules.dgaCohomology 𝒜 m) :
+    AlgebraicGeometry.SheafOfModules.dgaCohomology 𝒜 (n + m) :=
+  (totalCupPairing (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) 𝒜.complex 𝒜.complex n m ≫
+    (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (AlgebraicGeometry.SheafOfModules.baseRingedSpace A))) (n + m)).map
+      ((baseSections (AlgebraicGeometry.SheafOfModules.baseRingedSpace A)).map (DerivedCategory.Q.map
+        (AlgebraicGeometry.SheafOfModules.dgAction (SheafOfModules.DifferentialGradedModule.regularModule 𝒜))))).hom
     (ξ ⊗ₜ η)
 
 /-- **Section 0FU3, property (3) of Remark 0FU7, for a bounded below sheaf of differential graded
@@ -121,54 +121,54 @@ algebras.** The morphism `ξ' : 𝒜 ⟶ 𝒜[n]` of `D(A)` attached to `ξ ∈ 
 `η ∈ H^m(X, 𝒜)` to `ξ ∪ η ∈ H^{n + m}(X, 𝒜)`: the map `ξ'` induces on `H^m(X, -)`, read through
 `H^m(X, 𝒜[n]) = H^{n + m}(X, 𝒜)`, is left cup product with `ξ`. -/
 theorem dgaCohomologyCup_eq_dgaClassMorphism (h𝒜 : ∃ k : ℤ, 𝒜.complex.IsStrictlyGE k)
-    (n m : ℤ) (ξ : dgaCohomology 𝒜 n) (η : dgaCohomology 𝒜 m) :
+    (n m : ℤ) (ξ : AlgebraicGeometry.SheafOfModules.dgaCohomology 𝒜 n) (η : AlgebraicGeometry.SheafOfModules.dgaCohomology 𝒜 m) :
     dgaCohomologyCup 𝒜 n m ξ η =
-      (dgaShiftHomologyIso 𝒜 n m (n + m) rfl).hom
+      (AlgebraicGeometry.SheafOfModules.dgaShiftHomologyIso 𝒜 n m (n + m) rfl).hom
         ((DerivedCategory.homologyFunctor _ m).map
-          ((derivedSectionsBase A).map (dgaClassMorphism 𝒜 n ξ)) η) := by
-  have G := derivedForgetShiftedHom_cup (S := baseRingedSpace A) 𝒜 h𝒜 n m
-    (dgaClassDerivedEquiv 𝒜 n ξ)
-    (ModuleCat.ofHom (LinearMap.toSpanSingleton (baseRing (baseRingedSpace A))
-      (cohomologyModule (S := baseRingedSpace A) (DerivedCategory.Q.obj 𝒜.complex) m) η))
+          ((AlgebraicGeometry.SheafOfModules.derivedSectionsBase A).map (AlgebraicGeometry.SheafOfModules.dgaClassMorphism 𝒜 n ξ)) η) := by
+  have G := AlgebraicGeometry.SheafOfModules.derivedForgetShiftedHom_cup (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) 𝒜 h𝒜 n m
+    (AlgebraicGeometry.SheafOfModules.dgaClassDerivedEquiv 𝒜 n ξ)
+    (ModuleCat.ofHom (LinearMap.toSpanSingleton (baseRing (AlgebraicGeometry.SheafOfModules.baseRingedSpace A))
+      (cohomologyModule (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) (DerivedCategory.Q.obj 𝒜.complex) m) η))
   have G1 := ConcreteCategory.congr_hom G 1
-  have hξ := (globalCycleClass_unitCycleHom_comp_apply (S := baseRingedSpace A)
-    (DerivedCategory.Q.map (dgUnitComplexHom 𝒜)) (dgaClassMorphism 𝒜 n ξ)
-    (Stacks.Cohomology.RealizationShift.shiftHomologyIsoU (baseSections (baseRingedSpace A))
+  have hξ := (AlgebraicGeometry.SheafOfModules.globalCycleClass_unitCycleHom_comp_apply (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A)
+    (DerivedCategory.Q.map (AlgebraicGeometry.SheafOfModules.dgUnitComplexHom 𝒜)) (AlgebraicGeometry.SheafOfModules.dgaClassMorphism 𝒜 n ξ)
+    (Stacks.Cohomology.RealizationShift.shiftHomologyIsoU (baseSections (AlgebraicGeometry.SheafOfModules.baseRingedSpace A))
       (DerivedCategory.Q.obj 𝒜.complex) n 0 n (add_zero n)).hom).trans
-    (dgaEvalOne_dgaClassMorphism 𝒜 n ξ)
-  have hη : (ModuleCat.ofHom (LinearMap.toSpanSingleton (baseRing (baseRingedSpace A))
-      (cohomologyModule (S := baseRingedSpace A) (DerivedCategory.Q.obj 𝒜.complex) m) η)).hom 1 =
+    (AlgebraicGeometry.SheafOfModules.dgaEvalOne_dgaClassMorphism 𝒜 n ξ)
+  have hη : (ModuleCat.ofHom (LinearMap.toSpanSingleton (baseRing (AlgebraicGeometry.SheafOfModules.baseRingedSpace A))
+      (cohomologyModule (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) (DerivedCategory.Q.obj 𝒜.complex) m) η)).hom 1 =
       η :=
     one_smul _ _
   refine Eq.trans ?_ (G1.symm.trans ?_)
-  · exact (congrArg (fun t => (totalCupPairing (S := baseRingedSpace A) 𝒜.complex 𝒜.complex n m ≫
-        (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (baseRingedSpace A))) (n + m)).map
-          ((baseSections (baseRingedSpace A)).map (DerivedCategory.Q.map
-            (dgAction (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜))))).hom
+  · exact (congrArg (fun t => (totalCupPairing (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) 𝒜.complex 𝒜.complex n m ≫
+        (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (AlgebraicGeometry.SheafOfModules.baseRingedSpace A))) (n + m)).map
+          ((baseSections (AlgebraicGeometry.SheafOfModules.baseRingedSpace A)).map (DerivedCategory.Q.map
+            (AlgebraicGeometry.SheafOfModules.dgAction (SheafOfModules.DifferentialGradedModule.regularModule 𝒜))))).hom
           (t ⊗ₜ η)) hξ.symm).trans
-      (congrArg (fun t => (totalCupPairing (S := baseRingedSpace A) 𝒜.complex 𝒜.complex n m ≫
-        (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (baseRingedSpace A))) (n + m)).map
-          ((baseSections (baseRingedSpace A)).map (DerivedCategory.Q.map
-            (dgAction (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜))))).hom
+      (congrArg (fun t => (totalCupPairing (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) 𝒜.complex 𝒜.complex n m ≫
+        (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (AlgebraicGeometry.SheafOfModules.baseRingedSpace A))) (n + m)).map
+          ((baseSections (AlgebraicGeometry.SheafOfModules.baseRingedSpace A)).map (DerivedCategory.Q.map
+            (AlgebraicGeometry.SheafOfModules.dgAction (SheafOfModules.DifferentialGradedModule.regularModule 𝒜))))).hom
           (_ ⊗ₜ t)) hη.symm)
-  · exact congrArg (fun t => (dgaShiftHomologyIso 𝒜 n m (n + m) rfl).hom.hom
-      (((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (baseRingedSpace A))) (m)).map
-          ((baseSections (baseRingedSpace A)).map ((dgaClassMorphism 𝒜 n ξ)))).hom t)) hη
+  · exact congrArg (fun t => (AlgebraicGeometry.SheafOfModules.dgaShiftHomologyIso 𝒜 n m (n + m) rfl).hom.hom
+      (((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (AlgebraicGeometry.SheafOfModules.baseRingedSpace A))) (m)).map
+          ((baseSections (AlgebraicGeometry.SheafOfModules.baseRingedSpace A)).map ((AlgebraicGeometry.SheafOfModules.dgaClassMorphism 𝒜 n ξ)))).hom t)) hη
 
 end Generic
 
 /-! ### The Hodge complex -/
 
 variable {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
 
 /-- **The Hodge complex** `ℋ = ⨁_p Ω^p[-p]`, indexed by `ℤ`: its degree-`p` term is the sheaf
 `Ω^p` of relative differential `p`-forms, zero in negative degrees, and its differential is zero.
 The terms are those of the relative de Rham complex extended by zero. -/
 def hodgeComplexInt : CochainComplex
     (_root_.SheafOfModules.{u} (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)) ℤ where
-  X := (deRhamComplexInt B (deRhamDifferential B)).X
+  X := (AlgebraicGeometry.SheafOfModules.deRhamComplexInt B (AlgebraicGeometry.SheafOfModules.deRhamDifferential B)).X
   d _ _ := 0
   shape _ _ _ := rfl
   d_comp_d' _ _ _ _ _ := Limits.zero_comp
@@ -176,7 +176,7 @@ def hodgeComplexInt : CochainComplex
 /-- The terms of the Hodge complex are those of the extended relative de Rham complex. -/
 @[simp]
 theorem hodgeComplexInt_X (i : ℤ) :
-    (hodgeComplexInt B).X i = (deRhamComplexInt B (deRhamDifferential B)).X i := rfl
+    (hodgeComplexInt B).X i = (AlgebraicGeometry.SheafOfModules.deRhamComplexInt B (AlgebraicGeometry.SheafOfModules.deRhamDifferential B)).X i := rfl
 
 /-- The differential of the Hodge complex vanishes. -/
 @[simp]
@@ -185,14 +185,14 @@ theorem hodgeComplexInt_d (i j : ℤ) : (hodgeComplexInt B).d i j = 0 := rfl
 /-- In a nonnegative degree `i` the term of the Hodge complex **is** the sheaf `Ω^i` of relative
 differential `i`-forms. -/
 theorem hodgeComplexInt_X_of_nonneg (i : ℤ) (hi : 0 ≤ i) :
-    (hodgeComplexInt B).X i = deRhamTermInt B i :=
-  deRhamComplexInt_X_of_nonneg B (deRhamDifferential B) i hi
+    (hodgeComplexInt B).X i = AlgebraicGeometry.SheafOfModules.deRhamTermInt B i :=
+  AlgebraicGeometry.SheafOfModules.deRhamComplexInt_X_of_nonneg B (AlgebraicGeometry.SheafOfModules.deRhamDifferential B) i hi
 
 /-- The Hodge complex lives in nonnegative degrees. -/
 instance isStrictlyGE_hodgeComplexInt : (hodgeComplexInt B).IsStrictlyGE 0 := by
   rw [CochainComplex.isStrictlyGE_iff]
   intro i hi
-  exact CochainComplex.isZero_of_isStrictlyGE (deRhamComplexInt B (deRhamDifferential B)) 0 i hi
+  exact CochainComplex.isZero_of_isStrictlyGE (AlgebraicGeometry.SheafOfModules.deRhamComplexInt B (AlgebraicGeometry.SheafOfModules.deRhamDifferential B)) 0 i hi
 
 /-- The local sections of a negative-degree term of the Hodge complex vanish. -/
 theorem hodgeComplexInt_section_eq_zero (a : ℤ) (ha : a < 0) (U : (Opens X.carrier)ᵒᵖ)
@@ -204,18 +204,18 @@ theorem hodgeComplexInt_section_eq_zero (a : ℤ) (ha : a < 0) (U : (Opens X.car
 
 /-- **The Hodge complex `⨁_p Ω^p[-p]` as a sheaf of differential graded `A`-algebras**: wedge
 multiplication and the unit of the exterior algebra, with zero differential. -/
-def hodgeDGA : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u}
+def hodgeDGA : SheafOfModules.DifferentialGradedAlgebra.{u, u}
     (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A) where
   complex := hodgeComplexInt B
-  mul := (deRhamDifferentialGradedAlgebra B (deRhamDifferential B)).mul
-  one := (deRhamDifferentialGradedAlgebra B (deRhamDifferential B)).one
-  mul_assoc := (deRhamDifferentialGradedAlgebra B (deRhamDifferential B)).mul_assoc
-  one_mul := (deRhamDifferentialGradedAlgebra B (deRhamDifferential B)).one_mul
-  mul_one := (deRhamDifferentialGradedAlgebra B (deRhamDifferential B)).mul_one
+  mul := (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra B (AlgebraicGeometry.SheafOfModules.deRhamDifferential B)).mul
+  one := (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra B (AlgebraicGeometry.SheafOfModules.deRhamDifferential B)).one
+  mul_assoc := (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra B (AlgebraicGeometry.SheafOfModules.deRhamDifferential B)).mul_assoc
+  one_mul := (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra B (AlgebraicGeometry.SheafOfModules.deRhamDifferential B)).one_mul
+  mul_one := (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra B (AlgebraicGeometry.SheafOfModules.deRhamDifferential B)).mul_one
   leibniz n m U x y := by
     have h0 : ∀ {i j : ℤ} (z : ((hodgeComplexInt B).X i).val.obj U),
         ((hodgeComplexInt B).d i j).val.app U z = 0 := fun _ => rfl
-    simp only [h0, map_zero, AddMonoidHom.zero_apply, _root_.SheafOfModules.gradedCast_zero,
+    simp only [h0, map_zero, AddMonoidHom.zero_apply, SheafOfModules.gradedCast_zero,
       smul_zero, add_zero]
 
 /-- The complex underlying the Hodge differential graded algebra is the Hodge complex. -/
@@ -233,30 +233,30 @@ theorem hodgeDGA_mul (p q : ℕ) (U : (Opens X.carrier)ᵒᵖ)
     (η : ((hodgeDGA B).complex.X (q : ℤ)).val.obj U)
     (ω' : (B.exteriorPower p).val.obj U) (η' : (B.exteriorPower q).val.obj U)
     (hω : HEq ω ω') (hη : HEq η η') :
-    HEq (((hodgeDGA B).mul (p : ℤ) (q : ℤ)).app U ω η) (formProduct B p q U ω' η') :=
-  deRhamDifferentialGradedAlgebra_mul B (deRhamDifferential B) p q U ω η ω' η' hω hη
+    HEq (((hodgeDGA B).mul (p : ℤ) (q : ℤ)).app U ω η) (AlgebraicGeometry.SheafOfModules.formProduct B p q U ω' η') :=
+  AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra_mul B (AlgebraicGeometry.SheafOfModules.deRhamDifferential B) p q U ω η ω' η' hω hη
 
 /-- The unit of the Hodge differential graded algebra is the unit of the exterior algebra. -/
 theorem hodgeDGA_one (U : (Opens X.carrier)ᵒᵖ) :
     HEq ((hodgeDGA B).one.eval U) (B.exterior.one.eval U) :=
-  deRhamDifferentialGradedAlgebra_one B (deRhamDifferential B) U
+  AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra_one B (AlgebraicGeometry.SheafOfModules.deRhamDifferential B) U
 
 /-! ### Property (3) of Remark 0FU7 for Hodge cohomology -/
 
 /-- The cup product on the cohomology `H^*(X, ℋ)` of the Hodge complex. -/
-abbrev hodgeDgaCup (n m : ℤ) (ξ : dgaCohomology (hodgeDGA B) n)
-    (η : dgaCohomology (hodgeDGA B) m) : dgaCohomology (hodgeDGA B) (n + m) :=
+abbrev hodgeDgaCup (n m : ℤ) (ξ : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA B) n)
+    (η : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA B) m) : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA B) (n + m) :=
   dgaCohomologyCup (hodgeDGA B) n m ξ η
 
 /-- **Stacks Project, Remark 0FU7, property (3), for the Hodge complex.** The morphism
 `ξ' : ℋ ⟶ ℋ[n]` of `D(A)` attached by Section 0FU3 to `ξ ∈ H^n(X, ℋ)` sends `η ∈ H^m(X, ℋ)` to
 `ξ ∪ η ∈ H^{n + m}(X, ℋ)`. -/
-theorem hodgeDgaCup_eq_dgaClassMorphism (n m : ℤ) (ξ : dgaCohomology (hodgeDGA B) n)
-    (η : dgaCohomology (hodgeDGA B) m) :
+theorem hodgeDgaCup_eq_dgaClassMorphism (n m : ℤ) (ξ : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA B) n)
+    (η : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA B) m) :
     hodgeDgaCup B n m ξ η =
-      (dgaShiftHomologyIso (hodgeDGA B) n m (n + m) rfl).hom
+      (AlgebraicGeometry.SheafOfModules.dgaShiftHomologyIso (hodgeDGA B) n m (n + m) rfl).hom
         ((DerivedCategory.homologyFunctor _ m).map
-          ((derivedSectionsBase A).map (dgaClassMorphism (hodgeDGA B) n ξ)) η) :=
+          ((AlgebraicGeometry.SheafOfModules.derivedSectionsBase A).map (AlgebraicGeometry.SheafOfModules.dgaClassMorphism (hodgeDGA B) n ξ)) η) :=
   dgaCohomologyCup_eq_dgaClassMorphism (hodgeDGA B) ⟨0, isStrictlyGE_hodgeDGA B⟩ n m ξ η
 
 /-! ### Pulling back the Hodge complex along a commutative square of schemes -/
@@ -274,12 +274,12 @@ differential `p`-forms, the degree-`p` component of the canonical map of extende
 complexes `Stacks.DeRhamBaseChange.deRhamPushforwardInt`. Both differentials vanish, so these
 components form a map of complexes. -/
 def hodgeDgaPushforward :
-    (hodgeDGA (Scheme.Hom.deRhamAlgebras f)).complex ⟶
+    (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)).complex ⟶
       (Stacks.Cohomology.NaiveCupProductOnRingedSpaces.pushforwardComplex
         (inverseImageBaseMap g' f' f g w :
-          baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf) ⟶
-            baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf))).obj
-        (hodgeDGA (Scheme.Hom.deRhamAlgebras f')).complex where
+          AlgebraicGeometry.SheafOfModules.baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf) ⟶
+            AlgebraicGeometry.SheafOfModules.baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf))).obj
+        (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')).complex where
   f n := (deRhamPushforwardInt g' f' f g w).f n
   comm' i j _ := by
     refine (congrArg ((deRhamPushforwardInt g' f' f g w).f i ≫ ·)
@@ -294,15 +294,15 @@ theorem hodgeDgaPushforward_f (n : ℤ) :
 /-- **The canonical map of Hodge complexes on local sections** is the pullback of differential
 forms, in every nonnegative degree. -/
 theorem hodgeDgaPushforward_f_app_heq (i : ℤ) (q : ℕ) (hi : i = q) (U : (Opens X.carrier)ᵒᵖ)
-    (x : ((hodgeDGA (Scheme.Hom.deRhamAlgebras f)).complex.X i).val.obj U)
-    (x' : Γ(Scheme.Hom.relativeDifferentialForms f (q : ℤ), U.unop)) (hx : HEq x x') :
+    (x : ((hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)).complex.X i).val.obj U)
+    (x' : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (q : ℤ), U.unop)) (hx : HEq x x') :
     HEq (((hodgeDgaPushforward g' f' f g w).f i).val.app U x)
-      (Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (q : ℤ) U.unop x') := by
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (q : ℤ) U.unop x') := by
   subst hi
   rw [hodgeDgaPushforward_f, deRhamPushforwardInt_f g' f' f g w q]
-  refine (heq_of_eq (_root_.SheafOfModules.comp_comp_val_app_eq _ _ _ rfl rfl rfl)).trans ?_
+  refine (heq_of_eq (SheafOfModules.comp_comp_val_app_eq _ _ _ rfl rfl rfl)).trans ?_
   refine (Stacks.DeRhamSmooth.extendXIso_inv_val_app_heq _ _ _ _).trans ?_
-  have h₁ : ((ProperSmoothDeRham.deRhamComplexNat f).extendXIso ComplexShape.embeddingUpNat
+  have h₁ : ((AlgebraicGeometry.ProperSmoothDeRham.deRhamComplexNat f).extendXIso ComplexShape.embeddingUpNat
       (i := q) rfl).hom.val.app U x = x' := by
     refine eq_of_heq (HEq.trans ?_ hx)
     simp only [HomologicalComplex.extendXIso, HomologicalComplex.extend.XIso, eqToIso.hom]
@@ -313,14 +313,14 @@ theorem hodgeDgaPushforward_f_app_heq (i : ℤ) (q : ℕ) (hi : i = q) (U : (Ope
 /-- **The canonical map of Hodge complexes is multiplicative on local sections**: it carries the
 wedge product of two local forms to the wedge product of their pullbacks. -/
 theorem hodgeDgaPushforward_mul (a b : ℤ) (U : (Opens X.carrier)ᵒᵖ)
-    (x : ((hodgeDGA (Scheme.Hom.deRhamAlgebras f)).complex.X a).val.obj U)
-    (y : ((hodgeDGA (Scheme.Hom.deRhamAlgebras f)).complex.X b).val.obj U) :
+    (x : ((hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)).complex.X a).val.obj U)
+    (y : ((hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)).complex.X b).val.obj U) :
     ((hodgeDgaPushforward g' f' f g w).f (a + b)).val.app U
-        (((hodgeDGA (Scheme.Hom.deRhamAlgebras f)).mul a b).app U x y) =
-      ((hodgeDGA (Scheme.Hom.deRhamAlgebras f')).mul a b).app
+        (((hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)).mul a b).app U x y) =
+      ((hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')).mul a b).app
         ((Opens.map (inverseImageBaseMap g' f' f g w :
-          baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf) ⟶
-            baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
+          AlgebraicGeometry.SheafOfModules.baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf) ⟶
+            AlgebraicGeometry.SheafOfModules.baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
               S.sheaf)).hom.base).op.obj U)
         (((hodgeDgaPushforward g' f' f g w).f a).val.app U x)
         (((hodgeDgaPushforward g' f' f g w).f b).val.app U y) := by
@@ -328,80 +328,80 @@ theorem hodgeDgaPushforward_mul (a b : ℤ) (U : (Opens X.carrier)ᵒᵖ)
   · by_cases hb : 0 ≤ b
     · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le ha
       obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hb
-      let x' : Γ(Scheme.Hom.relativeDifferentialForms f (m : ℤ), U.unop) :=
+      let x' : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (m : ℤ), U.unop) :=
         cast (congrArg (fun M : _root_.SheafOfModules.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
             ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)) =>
               (M.val.obj U : Type u))
-          (hodgeComplexInt_X_of_nonneg (Scheme.Hom.deRhamAlgebras f) (m : ℤ)
+          (hodgeComplexInt_X_of_nonneg (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) (m : ℤ)
             (Int.natCast_nonneg m))) x
-      let y' : Γ(Scheme.Hom.relativeDifferentialForms f (n : ℤ), U.unop) :=
+      let y' : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ), U.unop) :=
         cast (congrArg (fun M : _root_.SheafOfModules.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
             ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)) =>
               (M.val.obj U : Type u))
-          (hodgeComplexInt_X_of_nonneg (Scheme.Hom.deRhamAlgebras f) (n : ℤ)
+          (hodgeComplexInt_X_of_nonneg (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) (n : ℤ)
             (Int.natCast_nonneg n))) y
       have hx : HEq x x' := (cast_heq _ x).symm
       have hy : HEq y y' := (cast_heq _ y).symm
       have hL := hodgeDgaPushforward_f_app_heq g' f' f g w ((m : ℤ) + (n : ℤ)) (m + n)
         (by push_cast; rfl) U
-        (((hodgeDGA (Scheme.Hom.deRhamAlgebras f)).mul m n).app U x y)
-        (((Scheme.Hom.relativeDifferentialFormsAlgebra f).mul m n).app (op U.unop) x' y')
-        (hodgeDGA_mul (Scheme.Hom.deRhamAlgebras f) m n U x y x' y' hx hy)
-      have hM := Scheme.Hom.relativeDifferentialFormsPullback_mul g' f f' g w (m : ℤ) (n : ℤ)
+        (((hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)).mul m n).app U x y)
+        (((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).mul m n).app (op U.unop) x' y')
+        (hodgeDGA_mul (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) m n U x y x' y' hx hy)
+      have hM := AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_mul g' f f' g w (m : ℤ) (n : ℤ)
         U.unop x' y'
-      have hR := hodgeDGA_mul (Scheme.Hom.deRhamAlgebras f') m n
+      have hR := hodgeDGA_mul (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f') m n
         ((Opens.map (inverseImageBaseMap g' f' f g w :
-          baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf) ⟶
-            baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
+          AlgebraicGeometry.SheafOfModules.baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf) ⟶
+            AlgebraicGeometry.SheafOfModules.baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
               S.sheaf)).hom.base).op.obj U)
         (((hodgeDgaPushforward g' f' f g w).f m).val.app U x)
         (((hodgeDgaPushforward g' f' f g w).f n).val.app U y)
-        (Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (m : ℤ) U.unop x')
-        (Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (n : ℤ) U.unop y')
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (m : ℤ) U.unop x')
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (n : ℤ) U.unop y')
         (hodgeDgaPushforward_f_app_heq g' f' f g w m m rfl U x x' hx)
         (hodgeDgaPushforward_f_app_heq g' f' f g w n n rfl U y y' hy)
       exact eq_of_heq (hL.trans ((heq_of_eq hM).trans hR.symm))
-    · have hy := hodgeComplexInt_section_eq_zero (Scheme.Hom.deRhamAlgebras f) b (by omega) U y
+    · have hy := hodgeComplexInt_section_eq_zero (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) b (by omega) U y
       subst hy
       refine (congrArg (fun z => ((hodgeDgaPushforward g' f' f g w).f (a + b)).val.app U z)
-        (map_zero ((((hodgeDGA (Scheme.Hom.deRhamAlgebras f)).mul a b).app U) x))).trans ?_
+        (map_zero ((((hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)).mul a b).app U) x))).trans ?_
       refine (map_zero _).trans ?_
-      refine (map_zero ((((hodgeDGA (Scheme.Hom.deRhamAlgebras f')).mul a b).app _)
+      refine (map_zero ((((hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')).mul a b).app _)
         (((hodgeDgaPushforward g' f' f g w).f a).val.app U x))).symm.trans ?_
       exact congrArg _ (map_zero _).symm
-  · have hx := hodgeComplexInt_section_eq_zero (Scheme.Hom.deRhamAlgebras f) a (by omega) U x
+  · have hx := hodgeComplexInt_section_eq_zero (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) a (by omega) U x
     subst hx
     refine (congrArg (fun z => ((hodgeDgaPushforward g' f' f g w).f (a + b)).val.app U z)
-      ((DFunLike.congr_fun (map_zero (((hodgeDGA (Scheme.Hom.deRhamAlgebras f)).mul a b).app
+      ((DFunLike.congr_fun (map_zero (((hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)).mul a b).app
         U)) y).trans (AddMonoidHom.zero_apply y))).trans ?_
     refine (map_zero _).trans ?_
-    refine ((DFunLike.congr_fun (map_zero (((hodgeDGA (Scheme.Hom.deRhamAlgebras f')).mul a
+    refine ((DFunLike.congr_fun (map_zero (((hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')).mul a
       b).app _)) (((hodgeDgaPushforward g' f' f g w).f b).val.app U y)).trans
         (AddMonoidHom.zero_apply _)).symm.trans ?_
-    exact congrArg (fun z => (((hodgeDGA (Scheme.Hom.deRhamAlgebras f')).mul a b).app _ z)
+    exact congrArg (fun z => (((hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')).mul a b).app _ z)
       (((hodgeDgaPushforward g' f' f g w).f b).val.app U y)) (map_zero _).symm
 
 /-- **The canonical map of Hodge complexes is unital**: it carries the unit of `ℋ_{X/S}` to the
 unit of `ℋ_{X'/S'}`. -/
 theorem hodgeDgaPushforward_one (U : (Opens X.carrier)ᵒᵖ) :
     ((hodgeDgaPushforward g' f' f g w).f 0).val.app U
-        ((hodgeDGA (Scheme.Hom.deRhamAlgebras f)).one.eval U) =
-      (hodgeDGA (Scheme.Hom.deRhamAlgebras f')).one.eval
+        ((hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)).one.eval U) =
+      (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')).one.eval
         ((Opens.map (inverseImageBaseMap g' f' f g w :
-          baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf) ⟶
-            baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
+          AlgebraicGeometry.SheafOfModules.baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf) ⟶
+            AlgebraicGeometry.SheafOfModules.baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
               S.sheaf)).hom.base).op.obj U) := by
   have hL := hodgeDgaPushforward_f_app_heq g' f' f g w 0 0 rfl U
-    ((hodgeDGA (Scheme.Hom.deRhamAlgebras f)).one.eval U)
-    ((Scheme.Hom.relativeDifferentialFormsAlgebra f).one.eval (op U.unop))
-    (hodgeDGA_one (Scheme.Hom.deRhamAlgebras f) U)
-  have hM := Scheme.Hom.relativeDifferentialFormsPullback_one g' f f' g w U.unop
-  have hR := hodgeDGA_one (Scheme.Hom.deRhamAlgebras f')
+    ((hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)).one.eval U)
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).one.eval (op U.unop))
+    (hodgeDGA_one (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) U)
+  have hM := AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_one g' f f' g w U.unop
+  have hR := hodgeDGA_one (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
     ((Opens.map (inverseImageBaseMap g' f' f g w :
-      baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf) ⟶
-        baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
+      AlgebraicGeometry.SheafOfModules.baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f'.base).obj S'.sheaf) ⟶
+        AlgebraicGeometry.SheafOfModules.baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
           S.sheaf)).hom.base).op.obj U)
   exact eq_of_heq (hL.trans ((heq_of_eq hM).trans hR.symm))
 

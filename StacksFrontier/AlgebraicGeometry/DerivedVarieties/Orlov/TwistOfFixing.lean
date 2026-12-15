@@ -88,16 +88,16 @@ so is `Φ_K`, by [Stacks, Tag 0FZV] (`AlgebraicGeometry.AreSiblingsPerfect.isEqu
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Cohomology.PerfectComplexes
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 open CategoryTheory.MonoidalCategory
-open AlgebraicGeometry.CoherentModuleFunctors (coherentToModules)
+open _root_.Stacks.AlgebraicGeometry.CoherentModuleFunctors (coherentToModules)
 
 universe u
 
@@ -119,7 +119,7 @@ theorem essSurj_of_fixes_zeroDimensional (hX : IsRegular X.left)
     (F : PerfectDerivedCategory X.left ⥤ PerfectDerivedCategory X.left) [F.CommShift ℤ]
     [F.IsTriangulated]
     (hlin : letI : Linear k X.left.Modules := modulesLinear k X; F.Linear k)
-    (hfix : ∀ (𝓕 : X.left.Modules), 𝓕.IsCoherent →
+    (hfix : ∀ (𝓕 : X.left.Modules), (Root.SheafOfModules.IsCoherent 𝓕) →
       topologicalKrullDim (SheafOfModules.supp 𝓕) = 0 →
       ∀ h𝓕 : IsPerfect (X := X.left.toRingedSpace)
           ((DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕),
@@ -150,12 +150,12 @@ theorem exists_areSiblingsPerfect_of_fixes_zeroDimensional (hX : IsRegular X.lef
     (F : PerfectDerivedCategory X.left ⥤ PerfectDerivedCategory X.left) [F.CommShift ℤ]
     [F.IsTriangulated]
     (hlin : letI : Linear k X.left.Modules := modulesLinear k X; F.Linear k)
-    (hfix : ∀ (𝓕 : X.left.Modules), 𝓕.IsCoherent →
+    (hfix : ∀ (𝓕 : X.left.Modules), (Root.SheafOfModules.IsCoherent 𝓕) →
       topologicalKrullDim (SheafOfModules.supp 𝓕) = 0 →
       ∀ h𝓕 : IsPerfect (X := X.left.toRingedSpace)
           ((DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕),
         Nonempty ((F.obj ⟨_, h𝓕⟩).obj ≅ (DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕)) :
-    haveI : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+    haveI : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
     ∃ (f : X.left ≅ X.left) (L : X.left.Modules)
       (hL : Stacks.SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.property L),
       f.hom ≫ X.hom = X.hom ∧ (∀ x : X.left, f.hom x = x) ∧
@@ -195,7 +195,7 @@ theorem twistOfFixingZeroDimensional (K : Type u) [Field K] [IsAlgClosed K] :
 
 section QuasiInverse
 
-variable {X : Scheme.{u}} (hX : IsRegular X) [IsNoetherian X] (f : X ≅ X) (L : X.Modules)
+variable {X : Scheme.{u}} (hX : IsRegular X) [AlgebraicGeometry.IsNoetherian X] (f : X ≅ X) (L : X.Modules)
   (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L)
 
 /-- **The functor `M ↦ L(f⁻¹)^*(M ⊗^𝐋 ℒ^∨)` on perfect complexes**, for an automorphism `f` and an
@@ -243,11 +243,11 @@ include hL in
 /-- **`𝓕 ↦ (f⁻¹)^*(𝓕 ⊗ ℒ^∨)` preserves coherence**: tensoring with an invertible module does, and
 so does the inverse image along an isomorphism (quasi-coherence and finite type are preserved,
 and on a Noetherian scheme that is coherence, [Stacks, Tag 01XZ]). -/
-theorem isCoherent_pullback_tensor_dualSheaf (M : X.Modules) (hM : M.IsCoherent) :
-    ((Scheme.Modules.pullback f.inv).obj
+theorem isCoherent_pullback_tensor_dualSheaf (M : X.Modules) (hM : (Root.SheafOfModules.IsCoherent M)) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback f.inv).obj
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).flip.obj
         (Stacks.SheafOfModules.dualSheaf X.presheaf X.ringCatSheaf.property L)).obj
-            M)).IsCoherent := by
+            M))) := by
   have := hL
   have := hM
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
@@ -335,25 +335,25 @@ theorem nonempty_iso_and_forall_nonempty_iso_of_rightInverse {C₀ C D : Type*} 
 section Kernel
 
 variable (Y) (f : X.left ≅ X.left) (hf : f.hom ≫ X.hom = X.hom) (L : X.left.Modules)
-  (P : DerivedCategory (pullback X.hom Y.hom).Modules)
+  (P : DerivedCategory (Limits.pullback X.hom Y.hom).Modules)
 
 /-- **The twisted kernel** `L pr_1^*ℒ^∨ ⊗^𝐋 L(f × 𝟙)^* P` on `X ×_k Y`, whose Fourier-Mukai functor
 is `M ↦ Φ_P(L(f⁻¹)^*(M ⊗^𝐋 ℒ^∨))` (`perfectFourierMukaiOverInverseTwistIso`). -/
-def inverseTwistKernel : DerivedCategory (pullback X.hom Y.hom).Modules :=
+def inverseTwistKernel : DerivedCategory (Limits.pullback X.hom Y.hom).Modules :=
   (dtenR _ ((dpull (pullbackMapIsoOfIso Y.hom f hf).hom).obj P)).obj
     ((fourierMukaiPullback X.hom Y.hom).obj ((DerivedCategory.singleFunctor X.left.Modules 0).obj
       (Stacks.SheafOfModules.dualSheaf X.left.presheaf X.left.ringCatSheaf.property L)))
 
 variable {Y} {L} (hL : Stacks.SheafOfModules.IsInvertible X.left.presheaf
     X.left.ringCatSheaf.property L)
-  {P} (hP : IsPerfect (X := (pullback X.hom Y.hom).toRingedSpace) P) (hX : IsRegular X.left)
-  [IsNoetherian X.left] [IsNoetherian Y.left]
+  {P} (hP : IsPerfect (X := (Limits.pullback X.hom Y.hom).toRingedSpace) P) (hX : IsRegular X.left)
+  [AlgebraicGeometry.IsNoetherian X.left] [AlgebraicGeometry.IsNoetherian Y.left]
 
 omit [IsProper X.hom] [IsProper Y.hom] [AlgebraicGeometry.IsNoetherian Y.left] in
 include hL hP hX in
 /-- The twisted kernel of a perfect kernel is perfect ([Stacks, Tag 09J5]). -/
 theorem isPerfect_inverseTwistKernel :
-    IsPerfect (X := (pullback X.hom Y.hom).toRingedSpace) (inverseTwistKernel Y f hf L P) := by
+    IsPerfect (X := (Limits.pullback X.hom Y.hom).toRingedSpace) (inverseTwistKernel Y f hf L P) := by
   have := hL
   exact isPerfect_dtenR _ _ (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _
       (isPerfect_single_of_isInvertible hX _
@@ -404,29 +404,29 @@ theorem exists_areSiblingsPerfectRegularSource_perfectFourierMukaiOver (hX : IsR
     (hGlin : letI : Linear k X.left.Modules := modulesLinear k X
       letI : Linear k Y.left.Modules := modulesLinear k Y
       G.Linear k)
-    (hagree : ∀ (M : X.left.Modules), M.IsCoherent →
+    (hagree : ∀ (M : X.left.Modules), (Root.SheafOfModules.IsCoherent M) →
       topologicalKrullDim (SheafOfModules.supp M) = 0 →
       ∀ (hM : IsPerfect (X := X.left.toRingedSpace)
           ((DerivedCategory.singleFunctor X.left.Modules 0).obj M)),
         Nonempty (F.obj (⟨_, hM⟩ : PerfectDerivedCategory X.left) ≅
           G.obj (⟨_, hM⟩ : PerfectDerivedCategory X.left)))
     (hFF : Nonempty F.FullyFaithful)
-    (hG : haveI : IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
-      ∃ (P : DerivedCategory (pullback X.hom Y.hom).Modules)
-        (hP : IsPerfect (X := (pullback X.hom Y.hom).toRingedSpace) P),
+    (hG : haveI : AlgebraicGeometry.IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
+      ∃ (P : DerivedCategory (Limits.pullback X.hom Y.hom).Modules)
+        (hP : IsPerfect (X := (Limits.pullback X.hom Y.hom).toRingedSpace) P),
         Nonempty (G ≅ perfectFourierMukaiOver k X Y hP)) :
-    haveI : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
-    haveI : IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
-    ∃ (P' : DerivedCategory (pullback X.hom Y.hom).Modules)
-      (hP' : IsPerfect (X := (pullback X.hom Y.hom).toRingedSpace) P'),
+    haveI : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+    haveI : AlgebraicGeometry.IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
+    ∃ (P' : DerivedCategory (Limits.pullback X.hom Y.hom).Modules)
+      (hP' : IsPerfect (X := (Limits.pullback X.hom Y.hom).toRingedSpace) P'),
       @AreSiblingsPerfectRegularSource X.left Y.left hX _ _ F (perfectFourierMukaiOver k X Y hP')
         ‹_› ‹_›
         (@commShift_fourierMukaiOn _ _ _ X.hom Y.hom _ _ _
           (isTriangulated_perfectInModules X.left) (isTriangulated_perfectInModules Y.left) _)
         (@isTriangulated_fourierMukaiOn _ _ _ X.hom Y.hom _ _ _
           (isTriangulated_perfectInModules X.left) (isTriangulated_perfectInModules Y.left) _) := by
-  have : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
-  have : IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
+  have : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+  have : AlgebraicGeometry.IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
   let : Linear k X.left.Modules := modulesLinear k X
   let : Linear k Y.left.Modules := modulesLinear k Y
   have : F.Linear k := hFlin
@@ -439,7 +439,7 @@ theorem exists_areSiblingsPerfectRegularSource_perfectFourierMukaiOver (hX : IsR
   let := hRc
   have : R.Linear k := Stacks.LocalCohomology.rightAdjoint_linear adj
   let H := G ⋙ R
-  have hfix : ∀ (𝓕 : X.left.Modules), 𝓕.IsCoherent →
+  have hfix : ∀ (𝓕 : X.left.Modules), (Root.SheafOfModules.IsCoherent 𝓕) →
       topologicalKrullDim (SheafOfModules.supp 𝓕) = 0 →
       ∀ h𝓕 : IsPerfect (X := X.left.toRingedSpace)
           ((DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕),
@@ -492,21 +492,21 @@ variable (k : Type u) [Field k] (X Y : Over (Spec (.of k))) [Smooth X.hom] [IsPr
 kernel `P` on `X ×_k Y` with `F(𝓕) ≅ Φ_P(𝓕)` in `D_perf(𝒪_Y)` for every coherent `𝒪_X`-module
 `𝓕` with zero-dimensional support: `AlgebraicGeometry.fourierMukaiAgreesOnZeroDimensional`, read
 in the perfect derived category. -/
-theorem _root_.AlgebraicGeometry.exists_perfectFourierMukaiOver_agrees_zeroDimensional
+theorem _root_.Stacks.AlgebraicGeometry.exists_perfectFourierMukaiOver_agrees_zeroDimensional
     (F : PerfectDerivedCategory X.left ⥤ PerfectDerivedCategory Y.left)
     [F.CommShift ℤ] [F.IsTriangulated]
     (hlin : letI : Linear k X.left.Modules := modulesLinear k X
       letI : Linear k Y.left.Modules := modulesLinear k Y
       F.Linear k)
     (hF : Nonempty F.FullyFaithful) :
-    haveI : IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
-    ∃ (P : DerivedCategory (pullback X.hom Y.hom).Modules)
-      (hP : IsPerfect (X := (pullback X.hom Y.hom).toRingedSpace) P),
-      ∀ (𝓕 : X.left.Modules), 𝓕.IsCoherent → topologicalKrullDim (SheafOfModules.supp 𝓕) = 0 →
+    haveI : AlgebraicGeometry.IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
+    ∃ (P : DerivedCategory (Limits.pullback X.hom Y.hom).Modules)
+      (hP : IsPerfect (X := (Limits.pullback X.hom Y.hom).toRingedSpace) P),
+      ∀ (𝓕 : X.left.Modules), (Root.SheafOfModules.IsCoherent 𝓕) → topologicalKrullDim (SheafOfModules.supp 𝓕) = 0 →
         ∀ h𝓕 : IsPerfect (X := X.left.toRingedSpace)
             ((DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕),
           Nonempty (F.obj ⟨_, h𝓕⟩ ≅ (perfectFourierMukaiOver k X Y hP).obj ⟨_, h𝓕⟩) := by
-  have : IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
+  have : AlgebraicGeometry.IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
   obtain ⟨P, hP, hPF⟩ := fourierMukaiAgreesOnZeroDimensional k X Y inferInstance inferInstance
     inferInstance inferInstance F hlin ‹_› ‹_› hF
   exact ⟨P, hP, fun 𝓕 hcoh hdim h𝓕 => ⟨perfectIsoMk (hPF 𝓕 hcoh hdim h𝓕).some.symm⟩⟩
@@ -521,7 +521,7 @@ of [Stacks, Section 0G07]
 (`AlgebraicGeometry.exists_perfectFourierMukaiOver_agrees_zeroDimensional`), which agrees with
 `F` on the coherent modules with zero-dimensional support. -/
 @[stacks 0G0B]
-theorem _root_.AlgebraicGeometry.exists_fourierMukai_areSiblingsPerfect
+theorem _root_.Stacks.AlgebraicGeometry.exists_fourierMukai_areSiblingsPerfect
     (F : PerfectDerivedCategory X.left ⥤ PerfectDerivedCategory Y.left)
     [hFs : F.CommShift ℤ] [hFt : F.IsTriangulated]
     (hlin : letI : Linear k X.left.Modules := modulesLinear k X
@@ -530,15 +530,15 @@ theorem _root_.AlgebraicGeometry.exists_fourierMukai_areSiblingsPerfect
     (hF : Nonempty F.FullyFaithful) :
     haveI : CompactSpace X.left := (quasiCompact_iff_compactSpace X.hom).mp inferInstance
     haveI : CompactSpace Y.left := (quasiCompact_iff_compactSpace Y.hom).mp inferInstance
-    haveI : IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
-    ∃ (K : DerivedCategory (pullback X.hom Y.hom).Modules)
-      (hK : IsPerfect (X := (pullback X.hom Y.hom).toRingedSpace) K),
+    haveI : AlgebraicGeometry.IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
+    ∃ (K : DerivedCategory (Limits.pullback X.hom Y.hom).Modules)
+      (hK : IsPerfect (X := (Limits.pullback X.hom Y.hom).toRingedSpace) K),
       @AreSiblingsPerfect X.left Y.left (isRegular_of_smooth_over_field X.hom)
         (isRegular_of_smooth_over_field Y.hom) _ _ F (perfectFourierMukaiOver k X Y hK) hFs hFt
         (commShift_fourierMukaiOn _ _ _ _ _ _) (isTriangulated_fourierMukaiOn _ _ _ _ _ _) := by
   have : CompactSpace X.left := (quasiCompact_iff_compactSpace X.hom).mp inferInstance
   have : CompactSpace Y.left := (quasiCompact_iff_compactSpace Y.hom).mp inferInstance
-  have : IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
+  have : AlgebraicGeometry.IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
   obtain ⟨P, hP, hPF⟩ := exists_perfectFourierMukaiOver_agrees_zeroDimensional k X Y F hlin hF
   obtain ⟨K, hK, h⟩ := exists_areSiblingsPerfectRegularSource_perfectFourierMukaiOver
     (isRegular_of_smooth_over_field X.hom) F (perfectFourierMukaiOver k X Y hP) hlin
@@ -552,7 +552,7 @@ an equivalence and a sibling of `F`. The functor of [Stacks, Tag 0G0B] is a sibl
 sibling of an equivalence is an equivalence by [Stacks, Tag 0FZV]
 (`AlgebraicGeometry.AreSiblingsPerfect.isEquivalence`). -/
 @[stacks 0G0D]
-theorem _root_.AlgebraicGeometry.exists_fourierMukai_isEquivalence_areSiblingsPerfect
+theorem _root_.Stacks.AlgebraicGeometry.exists_fourierMukai_isEquivalence_areSiblingsPerfect
     (F : PerfectDerivedCategory X.left ⥤ PerfectDerivedCategory Y.left)
     [hFs : F.CommShift ℤ] [hFt : F.IsTriangulated]
     (hlin : letI : Linear k X.left.Modules := modulesLinear k X
@@ -561,15 +561,15 @@ theorem _root_.AlgebraicGeometry.exists_fourierMukai_isEquivalence_areSiblingsPe
     [F.IsEquivalence] :
     haveI : CompactSpace X.left := (quasiCompact_iff_compactSpace X.hom).mp inferInstance
     haveI : CompactSpace Y.left := (quasiCompact_iff_compactSpace Y.hom).mp inferInstance
-    haveI : IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
-    ∃ (K : DerivedCategory (pullback X.hom Y.hom).Modules)
-      (hK : IsPerfect (X := (pullback X.hom Y.hom).toRingedSpace) K),
+    haveI : AlgebraicGeometry.IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
+    ∃ (K : DerivedCategory (Limits.pullback X.hom Y.hom).Modules)
+      (hK : IsPerfect (X := (Limits.pullback X.hom Y.hom).toRingedSpace) K),
       (perfectFourierMukaiOver k X Y hK).IsEquivalence ∧
         @AreSiblingsPerfect X.left Y.left (isRegular_of_smooth_over_field X.hom)
           (isRegular_of_smooth_over_field Y.hom) _ _ F (perfectFourierMukaiOver k X Y hK) hFs hFt
           (commShift_fourierMukaiOn _ _ _ _ _ _) (isTriangulated_fourierMukaiOn _ _ _ _ _ _) := by
-  have : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
-  have : IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
+  have : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+  have : AlgebraicGeometry.IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
   obtain ⟨K, hK, hsib⟩ := exists_fourierMukai_areSiblingsPerfect k X Y F hlin
     ⟨Functor.FullyFaithful.ofFullyFaithful F⟩
   exact ⟨K, hK, hsib.isEquivalence (hF := ‹_›), hsib⟩
@@ -605,8 +605,8 @@ of [Stacks, Tag 0FDB] being an equivalence, the isomorphism on `D^b(Coh(𝒪_X))
 `D^b_Coh(𝒪_X)`. The remaining sentences of the remark (that siblings are not known to be
 isomorphic in general, the case of [Stacks, Tag 0G00], the reference to Noah's work and the
 invitation to email) are commentary, with no mathematical content to formalize. -/
-theorem _root_.AlgebraicGeometry.nonempty_iso_of_areSiblings_coherentToModulesDerivedBounded
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsReduced X]
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_iso_of_areSiblings_coherentToModulesDerivedBounded
+    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [AlgebraicGeometry.IsReduced X]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L)
     {D : Type*} [Category* D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [IsTriangulated D]
@@ -615,7 +615,7 @@ theorem _root_.AlgebraicGeometry.nonempty_iso_of_areSiblings_coherentToModulesDe
     (h : AreSiblings (coherentToModulesDerivedBounded X ⋙ F)
       (coherentToModulesDerivedBounded X ⋙ F'))
     (hF : Nonempty F.FullyFaithful) : Nonempty (F ≅ F') := by
-  have : IsNoetherian X := isNoetherian_of_isProper_spec f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_spec f
   obtain ⟨hF⟩ := hF
   have hEF : Nonempty (coherentToModulesDerivedBounded X ⋙ F).FullyFaithful :=
     ⟨(Functor.FullyFaithful.ofFullyFaithful (coherentToModulesDerivedBounded X)).comp hF⟩
@@ -630,8 +630,8 @@ over a field and the first sibling is fully faithful: on a regular scheme `D_per
 out of `D^b_Coh(𝒪_X)` ([Stacks, Tag 0FZZ]), to which
 `AlgebraicGeometry.nonempty_iso_of_areSiblings_coherentToModulesDerivedBounded` applies. This is
 the step of the proof of [Stacks, Tag 0G0C] which upgrades a sibling to an isomorphism. -/
-theorem _root_.AlgebraicGeometry.nonempty_iso_of_areSiblingsPerfect
-    {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsReduced X]
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_iso_of_areSiblingsPerfect
+    {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [AlgebraicGeometry.IsReduced X]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L)
     (hX : IsRegular X) (hY : IsRegular Y) [CompactSpace X] [CompactSpace Y]
     (F F' : (perfectInModules X).FullSubcategory ⥤ (perfectInModules Y).FullSubcategory)
@@ -676,7 +676,7 @@ positive-dimensional part, where the coherent modules have enough negative objec
 negative powers of `ℒ`), and its isolated points, where they form a semisimple category:
 `AlgebraicGeometry.nonempty_iso_of_areSiblingsPerfect`, `X` being reduced as it is smooth over
 a field. -/
-theorem _root_.AlgebraicGeometry.exists_iso_perfectFourierMukaiOver
+theorem _root_.Stacks.AlgebraicGeometry.exists_iso_perfectFourierMukaiOver
     (L : X.left.Modules) [Stacks.Ample.IsInvertibleModule X.left L]
     (hL : Stacks.Ample.IsAmple X.left L)
     (F : PerfectDerivedCategory X.left ⥤ PerfectDerivedCategory Y.left)
@@ -685,15 +685,15 @@ theorem _root_.AlgebraicGeometry.exists_iso_perfectFourierMukaiOver
       letI : Linear k Y.left.Modules := modulesLinear k Y
       F.Linear k)
     (hF : Nonempty F.FullyFaithful) :
-    haveI : IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
-    ∃ (K : DerivedCategory (pullback X.hom Y.hom).Modules)
-      (hK : IsPerfect (X := (pullback X.hom Y.hom).toRingedSpace) K),
+    haveI : AlgebraicGeometry.IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
+    ∃ (K : DerivedCategory (Limits.pullback X.hom Y.hom).Modules)
+      (hK : IsPerfect (X := (Limits.pullback X.hom Y.hom).toRingedSpace) K),
       Nonempty (F ≅ perfectFourierMukaiOver k X Y hK) := by
   have : CompactSpace X.left := (quasiCompact_iff_compactSpace X.hom).mp inferInstance
   have : CompactSpace Y.left := (quasiCompact_iff_compactSpace Y.hom).mp inferInstance
-  have : IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
+  have : AlgebraicGeometry.IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
   obtain ⟨K, hK, hsib⟩ := exists_fourierMukai_areSiblingsPerfect k X Y F hlin hF
-  have : IsReduced X.left := isReduced_of_smooth X.hom
+  have : AlgebraicGeometry.IsReduced X.left := isReduced_of_smooth X.hom
   exact ⟨K, hK, @nonempty_iso_of_areSiblingsPerfect k _ X.left Y.left X.hom _ _ L _ hL
     (isRegular_of_smooth_over_field X.hom) (isRegular_of_smooth_over_field Y.hom) _ _
     F (perfectFourierMukaiOver k X Y hK) hFs hFt
@@ -717,7 +717,7 @@ invertible module.** This is conditions (1) ⟹ (5) of [Stacks, Tag 0B45]
 (`AlgebraicGeometry.isProjective_tfae_seven_of_exists_isAmple`) at an affine base, whose structure
 sheaf is ample by [Stacks, Tag 01QE] (`Stacks.HProjective.exists_isAmple_of_isAffine`). -/
 @[ega "III 7.7.9", sga "6 VII 3.3" "special case", sga "6 VIII 3.1" "special case"]
-theorem _root_.AlgebraicGeometry.IsProjective.isProper_and_exists_isAmple_of_isAffine
+theorem _root_.Stacks.AlgebraicGeometry.IsProjective.isProper_and_exists_isAmple_of_isAffine
     {X S : Scheme.{u}} [IsAffine S] {f : X ⟶ S} (hf : AlgebraicGeometry.IsProjective f) :
     IsProper f ∧
       ∃ (L : X.Modules) (hL : Stacks.Ample.IsInvertibleModule X L),
@@ -742,9 +742,9 @@ to Noah's work and the invitation to email) are commentary, with no mathematical
 formalize. -/
 @[stacks 0G01 "first sentence: siblings out of D^b_Coh of a reduced projective scheme over a \
 field, the first fully faithful, are isomorphic; the remaining sentences are commentary"]
-theorem _root_.AlgebraicGeometry.nonempty_iso_of_areSiblings_of_isProjective
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_iso_of_areSiblings_of_isProjective
     {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (hf : AlgebraicGeometry.IsProjective f) [IsReduced X]
+    (hf : AlgebraicGeometry.IsProjective f) [AlgebraicGeometry.IsReduced X]
     {D : Type*} [Category* D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [IsTriangulated D]
     (F F' : (DerivedCategoryB.derivedCategoryBBounded (coherentInModules X)).FullSubcategory ⥤ D)
@@ -771,7 +771,7 @@ A projective `k`-scheme carries an ample invertible module
 `AlgebraicGeometry.exists_iso_perfectFourierMukaiOver`, whose proof is the source's: a
 Fourier-Mukai sibling from [Stacks, Tag 0G0B], made isomorphic to `F` by [Stacks, Tag 0FZW]. -/
 @[stacks 0G0C]
-theorem _root_.AlgebraicGeometry.exists_iso_perfectFourierMukaiOver_of_isProjective
+theorem _root_.Stacks.AlgebraicGeometry.exists_iso_perfectFourierMukaiOver_of_isProjective
     (hX : AlgebraicGeometry.IsProjective X.hom)
     (F : PerfectDerivedCategory X.left ⥤ PerfectDerivedCategory Y.left)
     [hFs : F.CommShift ℤ] [hFt : F.IsTriangulated]
@@ -779,9 +779,9 @@ theorem _root_.AlgebraicGeometry.exists_iso_perfectFourierMukaiOver_of_isProject
       letI : Linear k Y.left.Modules := modulesLinear k Y
       F.Linear k)
     (hF : Nonempty F.FullyFaithful) :
-    haveI : IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
-    ∃ (K : DerivedCategory (pullback X.hom Y.hom).Modules)
-      (hK : IsPerfect (X := (pullback X.hom Y.hom).toRingedSpace) K),
+    haveI : AlgebraicGeometry.IsNoetherian Y.left := isNoetherian_of_locallyOfFiniteType Y.hom
+    ∃ (K : DerivedCategory (Limits.pullback X.hom Y.hom).Modules)
+      (hK : IsPerfect (X := (Limits.pullback X.hom Y.hom).toRingedSpace) K),
       Nonempty (F ≅ perfectFourierMukaiOver k X Y hK) := by
   obtain ⟨-, L, hL, hample⟩ := hX.isProper_and_exists_isAmple_of_isAffine
   let := hL

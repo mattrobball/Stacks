@@ -56,22 +56,22 @@ universe u d
 
 namespace Stacks.SheafOfModules.DerivedTensorProduct
 
-variable {X : RingedSite.{u, u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} X)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
 
-omit [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} X)] in
+omit [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)] in
 /-- The total tensor complex of two complexes vanishing below `a` and below `n` vanishes below
 `a + n`. Every summand `P^p ⊗_O Z^q` of the term in a degree `i < a + n` has `p < a` or `q < n`,
 so one factor vanishes and the summand vanishes with it. -/
 theorem isStrictlyGE_mapBifunctor
-    (P Z : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ) (a n : ℤ)
+    (P Z : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ) (a n : ℤ)
     [CochainComplex.IsStrictlyGE P a] [CochainComplex.IsStrictlyGE Z n] :
     CochainComplex.IsStrictlyGE (HomologicalComplex.mapBifunctor P Z
       (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) (a + n) := by
@@ -94,7 +94,7 @@ vanishes below `n`, then the cohomology of `E ⊗^L_O W` vanishes below `a + n`.
 about the cohomology of `E` beyond what the Tor bound gives. -/
 @[sga "4 XVII 4.1.9" "(i)⇒(ii)"]
 theorem isGE_tensor_of_hasTorAmplitudeGE (T : DerivedTensorProduct.{u, u, u, d} X)
-    (E W : RingedSite.DerivedModules.{u, u, u, d} X) (a n : ℤ)
+    (E W : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X) (a n : ℤ)
     (hE : HasTorAmplitudeGE T E a) (hW : W.IsGE n) :
     ((T.tensor.obj E).obj W).IsGE (a + n) := by
   obtain ⟨P, hPflat, -, hPzero, ⟨eP⟩⟩ :=
@@ -119,7 +119,7 @@ cohomologically bounded below: the lower end of the Tor-amplitude interval of `E
 bound of `W`. -/
 @[sga "6 I 5.3" "partial"]
 theorem isBoundedBelow_tensor_of_hasFiniteTorDimension (T : DerivedTensorProduct.{u, u, u, d} X)
-    (E W : RingedSite.DerivedModules.{u, u, u, d} X)
+    (E W : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X)
     (hE : HasFiniteTorDimension T E) (hW : DerivedCategoryB.IsBoundedBelow W) :
     DerivedCategoryB.IsBoundedBelow ((T.tensor.obj E).obj W) := by
   obtain ⟨a, b, hab⟩ := hE

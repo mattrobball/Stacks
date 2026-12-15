@@ -82,13 +82,15 @@ Three measurements shape everything below.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe v' u₁ v₁
 
@@ -155,8 +157,9 @@ theorem comp_bridge_uncancel {C : Type*} [Category C] {A₀ A₁ A₂ A₃ P : C
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### Sections of the restrictions -/
@@ -753,7 +756,7 @@ theorem chartModuleSliceBridge
       etaleModulePullbackCompInvApp B S hS (chartMap B S hS X g) (chartMap B S hS X f)
         (isEtale_chartMap B S hS X g) (isEtale_chartMap B S hS X f)
         (isEtale_chartMap_comp B S hS X f g) M))
-  exact comp_bridge_uncancel
+  exact CategoryTheory.comp_bridge_uncancel
     ((modulePullbackIsoEtaleModulePullback B S hS (chartMap B S hS X g)
         (isEtale_chartMap B S hS X g)).hom.app
       ((modulePullback B S hS (chartMap B S hS X f)).obj M))
@@ -818,7 +821,7 @@ theorem chartModuleInverseImageSliceIso_comp_aux
   have hbr := chartModuleSliceBridge B S hS X hcoh f g
     ((chartModuleSliceReindex B S hS X U).obj T)
   have hcps := chartModuleSliceTail_comp B S hS X f g T
-  exact comp_bridge_rearrange_split hnat hbr hcps
+  exact CategoryTheory.comp_bridge_rearrange_split hnat hbr hcps
     (etaleModulePullbackCompInvApp_comp_hom B S hS (chartMap B S hS X g)
       (chartMap B S hS X f) (isEtale_chartMap B S hS X g) (isEtale_chartMap B S hS X f)
       (isEtale_chartMap_comp B S hS X f g) ((chartModuleSliceReindex B S hS X U).obj T))
@@ -911,7 +914,7 @@ theorem isChartModuleCocycle_sliceToChartModuleTransitionFamily_of_etaleRestrict
           Functor.whiskerRight (modulePullbackIsoEtaleModulePullback B S hS g' hg').hom
               (etaleModulePullback.{u, u} B S hS h' hh') ≫
             (etaleModulePullbackComp B S hS h' g' hh' hg' hhg').hom)
-    (D : SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X)) :
+    (D : CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X)) :
     IsChartModuleCocycle B S hS X (sliceToChartModuleFamily B S hS X D)
       (sliceToChartModuleTransitionFamily B S hS X D) :=
   isChartModuleCocycle_sliceToChartModuleTransitionFamily_of_square B S hS X D
@@ -920,3 +923,4 @@ theorem isChartModuleCocycle_sliceToChartModuleTransitionFamily_of_etaleRestrict
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -55,18 +55,20 @@ morphism of small étale ringed topoi.  Then the direct image carries injective 
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The direct image on the quasi-coherent modules -/
@@ -74,21 +76,21 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- The direct image `f_*` along `f : X ⟶ Y` carries quasi-coherent `𝒪_X`-modules to
 quasi-coherent `𝒪_Y`-modules. -/
 def PushforwardPreservesQuasicoherence (f : X ⟶ Y) : Prop :=
-  ∀ F : Modules.{u, u} B S hS X.obj X.property, F.IsQuasicoherentOnSite →
-    ((modulePushforward B S hS f).obj F).IsQuasicoherentOnSite
+  ∀ F : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite F) →
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj F))
 
 /-- A quasi-compact, quasi-separated morphism of algebraic spaces has a direct image preserving
 quasi-coherence, granted `haffine`: the same conclusion for the base change of `f` along every
 affine étale scheme chart of `Y`. -/
 theorem pushforwardPreservesQuasicoherence_of_forall_affine (f : X ⟶ Y)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (haffine : ∀ F : Modules.{u, u} B S hS X.obj X.property, F.IsQuasicoherentOnSite →
+    (haffine : ∀ F : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite F) →
       ∀ V : SmallEtale B S hS Y.obj,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)) →
         IsQuasiCompact B S hS (chartBaseChangeProjection B S hS f V).hom →
         IsQuasiSeparated B S hS (chartBaseChangeProjection B S hS f V).hom →
-        ((chartLocalizedModulePushforward B S hS f V).obj
-          ((moduleChartBaseChangeRestriction B S hS f V).obj F)).IsQuasicoherentOnSite) :
+        (SheafOfModules.IsQuasicoherentOnSite ((chartLocalizedModulePushforward B S hS f V).obj
+          ((moduleChartBaseChangeRestriction B S hS f V).obj F)))) :
     PushforwardPreservesQuasicoherence B S hS f := fun F hF =>
   pushforward_isQuasicoherentOnSite_of_forall_affine B S hS f hfqc hfqs F (haffine F hF)
 
@@ -203,3 +205,4 @@ theorem injective_quasicoherentPushforward_obj (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

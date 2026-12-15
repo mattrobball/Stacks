@@ -38,13 +38,15 @@ finite presentation (Stacks 05VG) and commuting with the pullbacks (Stacks 03LC)
 * [Stacks Project, Tag 03LC](https://stacks.math.columbia.edu/tag/03LC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {I : Type u} [Category.{u} I] [IsCofiltered I]
   (X : I ⥤ B.Scheme) (c : Cone X)
@@ -73,11 +75,11 @@ abbrev smallEtalePullbackSystem : Stacks.ModuleColimit.PullbackSystem.{u, u, u +
 abbrev zariskiSystem : Stacks.ModuleColimit.PullbackSystem.{u, u, u, u + 1} I where
   C j := (X.obj j).obj.Modules
   L := c.pt.obj.Modules
-  pb e := Scheme.Modules.pullback (schemeHom B (X.map e))
-  pbL j := Scheme.Modules.pullback (schemeHom B (X := c.pt) (c.π.app j))
-  comp {j k} e := (Scheme.Modules.pullbackComp (schemeHom B (X := c.pt) (c.π.app j))
+  pb e := AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B (X.map e))
+  pbL j := AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B (X := c.pt) (c.π.app j))
+  comp {j k} e := (AlgebraicGeometry.Scheme.Modules.pullbackComp (schemeHom B (X := c.pt) (c.π.app j))
       (schemeHom B (X.map e)) ≪≫
-    Scheme.Modules.pullbackCongr (show schemeHom B (X := c.pt) (c.π.app j) ≫
+    AlgebraicGeometry.Scheme.Modules.pullbackCongr (show schemeHom B (X := c.pt) (c.π.app j) ≫
       schemeHom B (X.map e) = schemeHom B (X := c.pt) (c.π.app k) from
         congrArg B.inclusion.map (c.w e))).symm
   P _ M := M.IsFinitePresentation
@@ -88,8 +90,8 @@ arbitrary factorization `a ≫ b = p`. -/
 theorem associatedModuleObjBaseChangeIso_coherence {W Y Z : B.Scheme} (a : W ⟶ Y)
     (b : Y ⟶ Z) (p : W ⟶ Z) (h : a ≫ b = p) (𝓖 : Z.obj.Modules) :
     (associatedModule B W.obj W.property).map
-        (((Scheme.Modules.pullbackComp (schemeHom B a) (schemeHom B b) ≪≫
-          Scheme.Modules.pullbackCongr (show schemeHom B a ≫ schemeHom B b = schemeHom B p from
+        (((AlgebraicGeometry.Scheme.Modules.pullbackComp (schemeHom B a) (schemeHom B b) ≪≫
+          AlgebraicGeometry.Scheme.Modules.pullbackCongr (show schemeHom B a ≫ schemeHom B b = schemeHom B p from
             congrArg B.inclusion.map h)).symm).hom.app 𝓖) =
       (associatedModuleBaseChangeIso B p).hom.app 𝓖 ≫
         ((smallEtalePullbackCompIso B a b ≪≫
@@ -98,20 +100,20 @@ theorem associatedModuleObjBaseChangeIso_coherence {W Y Z : B.Scheme} (a : W ⟶
         (SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)).map
           ((associatedModuleBaseChangeIso B b).inv.app 𝓖) ≫
         (associatedModuleBaseChangeIso B a).inv.app
-          ((Scheme.Modules.pullback (schemeHom B b)).obj 𝓖) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B b)).obj 𝓖) := by
   subst h
-  have e₁ : Scheme.Modules.pullbackCongr (show schemeHom B a ≫ schemeHom B b =
+  have e₁ : AlgebraicGeometry.Scheme.Modules.pullbackCongr (show schemeHom B a ≫ schemeHom B b =
       schemeHom B (a ≫ b) from congrArg B.inclusion.map rfl) = Iso.refl _ := eqToIso_refl _
   have hc := associatedModuleObjBaseChangeIso_comp B a b 𝓖
   simp only [associatedModuleObjBaseChangeIso, Iso.app_hom] at hc
   rw [e₁]
   simp only [Iso.symm_hom, eqToIso_refl, Iso.trans_refl]
   have hepi : Epi ((associatedModule B W.obj W.property).map
-      ((Scheme.Modules.pullbackComp (schemeHom B a) (schemeHom B b)).hom.app 𝓖)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp (schemeHom B a) (schemeHom B b)).hom.app 𝓖)) :=
     @IsIso.epi_of_iso _ _ _ _ _ ((associatedModule B W.obj W.property).mapIso
-      ((Scheme.Modules.pullbackComp (schemeHom B a) (schemeHom B b)).app 𝓖)).isIso_hom
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp (schemeHom B a) (schemeHom B b)).app 𝓖)).isIso_hom
   rw [← cancel_epi ((associatedModule B W.obj W.property).map
-    ((Scheme.Modules.pullbackComp (schemeHom B a) (schemeHom B b)).hom.app 𝓖)),
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (schemeHom B a) (schemeHom B b)).hom.app 𝓖)),
     ← Functor.map_comp, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, reassoc_of% hc.symm]
   simp only [Iso.hom_inv_id_app_assoc, ← Functor.map_comp_assoc, Iso.hom_inv_id_app]
   dsimp only [Functor.comp_obj]
@@ -119,7 +121,7 @@ theorem associatedModuleObjBaseChangeIso_coherence {W Y Z : B.Scheme} (a : W ⟶
   rfl
 
 /-- Faithfulness of `𝓕 ↦ 𝓕^a` on quasi-coherent modules. -/
-theorem associatedModule_map_injective_of_isQuasicoherent (S : Scheme.{u}) (hS : B.Contains S)
+theorem associatedModule_map_injective_of_isQuasicoherent (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {M N : S.Modules} (hM : M.IsQuasicoherent) (hN : N.IsQuasicoherent) (f g : M ⟶ N)
     (h : (associatedModule B S hS).map f = (associatedModule B S hS).map g) : f = g := by
   have := (associatedModuleQcoh B S hS).map_injective
@@ -128,7 +130,7 @@ theorem associatedModule_map_injective_of_isQuasicoherent (S : Scheme.{u}) (hS :
   exact congrArg (fun φ => φ.hom) this
 
 /-- Fullness of `𝓕 ↦ 𝓕^a` on quasi-coherent modules. -/
-theorem associatedModule_map_surjective_of_isQuasicoherent (S : Scheme.{u}) (hS : B.Contains S)
+theorem associatedModule_map_surjective_of_isQuasicoherent (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {M N : S.Modules} (hM : M.IsQuasicoherent) (hN : N.IsQuasicoherent)
     (f : (associatedModule B S hS).obj M ⟶ (associatedModule B S hS).obj N) :
     ∃ g : M ⟶ N, (associatedModule B S hS).map g = f :=
@@ -139,12 +141,12 @@ theorem associatedModule_map_surjective_of_isQuasicoherent (S : Scheme.{u}) (hS 
 
 /-- Essential surjectivity of `𝓕 ↦ 𝓕^a` onto the modules of finite presentation, with preimages
 of finite presentation. -/
-theorem exists_isFinitePresentation_associatedModule_iso (S : Scheme.{u})
+theorem exists_isFinitePresentation_associatedModule_iso (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (G : SheafOfModules.{u} (structureSheaf B S hS))
     (hG : G.IsFinitePresentation) :
     ∃ M : S.Modules, M.IsFinitePresentation ∧
       Nonempty ((associatedModule B S hS).obj M ≅ G) := by
-  have hq : G.IsQuasicoherentOnSite := SheafOfModules.isQuasicoherentOnSite_of_isQuasicoherent G
+  have hq : (SheafOfModules.IsQuasicoherentOnSite G) := SheafOfModules.isQuasicoherentOnSite_of_isQuasicoherent G
   obtain ⟨M, ⟨e⟩⟩ := quasicoherentIsEssImageAssociatedModule B S hS G hq
   refine ⟨M.obj, ?_, ⟨e⟩⟩
   refine (isFinitePresentation_associatedModule_iff B S hS M.obj M.property).2 ?_
@@ -184,11 +186,11 @@ def associatedModuleTransferUp :
     exact Stacks.Modules.isQuasicoherent_of_isFinitePresentation M
   Q_pb e M hM := by
     have : M.IsQuasicoherent := hM
-    change ((Scheme.Modules.pullback _).obj M).IsQuasicoherent
+    change ((AlgebraicGeometry.Scheme.Modules.pullback _).obj M).IsQuasicoherent
     infer_instance
   QL_pbL j M hM := by
     have : M.IsQuasicoherent := hM
-    change ((Scheme.Modules.pullback _).obj M).IsQuasicoherent
+    change ((AlgebraicGeometry.Scheme.Modules.pullback _).obj M).IsQuasicoherent
     infer_instance
   faithful j _ _ hM hN f g h := associatedModule_map_injective_of_isQuasicoherent B _ _ hM hN f g h
   full j _ _ hM hN f := associatedModule_map_surjective_of_isQuasicoherent B _ _ hM hN f
@@ -198,7 +200,7 @@ def associatedModuleTransferUp :
   essSurjP j G hG := exists_isFinitePresentation_associatedModule_iso B _ _ G hG
   essSurjL G hG := exists_isFinitePresentation_associatedModule_iso B _ _ G hG
 
-variable [∀ {i j : I} (f : i ⟶ j), IsAffineHom ((X ⋙ B.inclusion).map f)]
+variable [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom ((X ⋙ B.inclusion).map f)]
   [∀ i, CompactSpace ((X ⋙ B.inclusion).obj i)] [∀ i, QuasiSeparatedSpace ((X ⋙ B.inclusion).obj i)]
 
 omit [∀ i, QuasiSeparatedSpace ((X ⋙ B.inclusion).obj i)] in
@@ -220,7 +222,7 @@ theorem zariskiSystem_fullness (hc : IsLimit (B.inclusion.mapCone c)) :
   obtain ⟨j, e, φj, h⟩ := Stacks.AlgebraicGeometry.ModuleLimits.exists_map_of_pullback_of_isLimit
     (X ⋙ B.inclusion) (B.inclusion.mapCone c) hc k M N φ
   refine ⟨j, e, φj, ?_⟩
-  have h₂ : (Scheme.Modules.pullback (schemeHom B (X := c.pt) (c.π.app j))).map φj ≫
+  have h₂ : (AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B (X := c.pt) (c.π.app j))).map φj ≫
       ((zariskiSystem B X c).comp e).inv.app N = ((zariskiSystem B X c).comp e).inv.app M ≫ φ := by
     simp only [Iso.symm_inv, Iso.trans_hom, NatTrans.comp_app, Category.assoc]
     exact h
@@ -279,3 +281,4 @@ theorem smallEtale_essSurj (hc : IsLimit (B.inclusion.mapCone c))
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

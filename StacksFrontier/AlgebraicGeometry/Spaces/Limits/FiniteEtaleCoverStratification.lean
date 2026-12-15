@@ -36,15 +36,17 @@ and `AlgebraicGeometry.Space.exists_isCoverStratified_of_closedImmersion` perfor
 * [Stacks Project, Tag 0GUP](https://stacks.math.columbia.edu/tag/0GUP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -54,7 +56,7 @@ presentation and `Z₀ ⊆ X` a thickening, such that for each `i < t` there is 
 surjective, finite and finitely presented morphism `Y_i ⟶ Z_i` which is finite étale over the
 open subspace `Z_i ∖ Z_{i+1}` (`AlgebraicGeometry.Space.IsFiniteEtaleCoverStep`). -/
 @[stacks 0GUP]
-theorem exists_finiteEtaleCoverStratification (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_finiteEtaleCoverStratification (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hXqc : IsQuasiCompactSpace B S hS X) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X) :
     ∃ (t : ℕ) (Z : ℕ → Subfunctor X),
@@ -126,3 +128,4 @@ theorem exists_finiteEtaleCoverStratification (hZ : B.Contains (⊤_ Scheme.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

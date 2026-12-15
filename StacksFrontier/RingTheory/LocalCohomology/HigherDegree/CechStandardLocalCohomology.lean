@@ -93,7 +93,7 @@ def cechStandardHomologyIsoCechComplexHomology (q : ℕ) :
     ((CategoryTheory.cechComplexFunctor (cechStandardOpen f)).obj
         (associatedAbPresheaf M)).homology (q + 1) ≅
       (forget₂ (ModuleCat.{max u v} A) AddCommGrpCat.{max u v}).obj
-        ((_root_.Cech.cechComplex f (M : Type _)).homology (q + 2)) :=
+        ((Root.Cech.cechComplex f (M : Type _)).homology (q + 2)) :=
   (Stacks.Cech.orderedCechHomologyIso (cechStandardOpen f) (associatedAbPresheaf M)
       (q + 1)).symm ≪≫
     orderedCechHomologyIsoCechComplexHomology f M q
@@ -102,7 +102,7 @@ def cechStandardHomologyIsoCechComplexHomology (q : ℕ) :
 degrees, is the degree-`q+2` cohomology of the natural-number-indexed complex. -/
 def extendedCechHomologyIso (q : ℕ) :
     (extendedCechComplex f M).homology ((q : ℤ) + 2) ≅
-      (_root_.Cech.cechComplex f (M : Type _)).homology (q + 2) :=
+      (Root.Cech.cechComplex f (M : Type _)).homology (q + 2) :=
   HomologicalComplex.extendHomologyIso _ ComplexShape.embeddingUpNat
     (by change ((q + 2 : ℕ) : ℤ) = (q : ℤ) + 2; push_cast; ring)
 

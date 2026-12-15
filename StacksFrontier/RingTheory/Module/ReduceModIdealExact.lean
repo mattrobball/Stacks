@@ -13,7 +13,9 @@ modulo `I` differ from one in the image of `f` by an element of `I • ⊤`.
 
 @[expose] public section
 
+namespace Stacks
 namespace LinearMap
+open scoped _root_.LinearMap
 
 /-- The reductions of `f` and `g` modulo `I` are exact, for `f` and `g` exact with `g`
 surjective. -/
@@ -40,3 +42,4 @@ theorem reduceModIdeal_exact {R : Type*} [CommRing R] {K L M : Type*} [AddCommGr
         rw [hfg.apply_apply_eq_zero x, Submodule.Quotient.mk_zero]
 
 end LinearMap
+end Stacks

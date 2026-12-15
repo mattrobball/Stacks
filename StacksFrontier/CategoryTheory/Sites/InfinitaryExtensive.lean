@@ -77,13 +77,15 @@ below it asks only for `Small.{w} I`.
 * [Stacks Project, Tag 02WQ](https://stacks.math.columbia.edu/tag/02WQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v' v u
 
 namespace CategoryTheory.Limits.Types
+open scoped _root_.CategoryTheory.Limits.Types
 
 
 section Cofan
@@ -190,7 +192,7 @@ theorem isVanKampenColimit_of_isColimit_discrete {I : Type v'} [Small.{w} I]
     {F : Discrete I ⥤ Type w} {c : Cocone F} (hc : IsColimit c) : IsVanKampenColimit c := by
   refine (IsVanKampenColimit.whiskerEquivalence_iff
     (Discrete.equivalence (equivShrink.{w} I)).symm).mp ?_
-  exact _root_.CategoryTheory.isVanKampenColimit_of_isColimit_discreteTypes
+  exact isVanKampenColimit_of_isColimit_discreteTypes
     ((IsColimit.whiskerEquivalenceEquiv (Discrete.equivalence (equivShrink.{w} I)).symm) hc)
 
 end VanKampen
@@ -207,7 +209,7 @@ variable {C : Type u} [Category.{v} C]
 theorem isVanKampenColimit_of_isColimit_discrete_presheaf {I : Type v'} [Small.{w} I]
     (F : Discrete I ⥤ C ⥤ Type w) (c : Cocone F) (hc : IsColimit c) : IsVanKampenColimit c :=
   isVanKampenColimit_of_evaluation F c fun x ↦
-    Types.isVanKampenColimit_of_isColimit_discrete
+    Limits.Types.isVanKampenColimit_of_isColimit_discrete
       (isColimitOfPreserves ((evaluation C (Type w)).obj x) hc)
 
 /-- **An arbitrary colimit cofan of sheaves of types is a van Kampen colimit**, hence in
@@ -293,3 +295,4 @@ theorem Sheaf.exists_isColimit_cofan_pullback_of_comp (J : GrothendieckTopology 
 end CategoryTheory
 
 end
+end Stacks

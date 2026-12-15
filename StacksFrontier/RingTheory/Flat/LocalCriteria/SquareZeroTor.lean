@@ -92,6 +92,7 @@ the corresponding `Ideal.comap`. The quotient `M / IM` is `M ⧸ I • (⊤ : Su
 carrying a canonical `R ⧸ I`-module structure, and flatness is `Module.Flat`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -787,3 +788,4 @@ lemma step3_assembly_lTensor_subtype
   exact hu.symm
 
 end
+end Stacks

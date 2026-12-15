@@ -59,7 +59,7 @@ universe u
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 variable {X : TopCat.{u}}
   (A A' B B' : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u})
@@ -133,7 +133,7 @@ theorem spaceNaiveCotangentComplexMapOfSquare_comp :
             (ComplexShape.up ℤ)).map
           (spaceNaiveCotangentComplexMapOfSquare A' A'' B' B'' a' a'' f' β' hsq') =
       spaceNaiveCotangentComplexMapOfSquare A A'' B B'' a a'' (f ≫ f') (β ≫ β')
-        (square_comp hsq hsq') :=
+        (CategoryTheory.square_comp hsq hsq') :=
   naiveCotangentComplexMapOfSquare_comp.{u, u, u, u} (Opens.grothendieckTopology X)
     A B a A' B' a' f β hsq A'' B'' a'' f' β' hsq'
 

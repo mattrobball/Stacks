@@ -85,13 +85,15 @@ made for that clause.
   on relative differentials and its characterization.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The universal differential of a section pulls back to the universal differential of its
 restriction.**  For an open `U` of `X` and a section `a` of `𝒪_X` over `U`, the pullback to the
@@ -103,22 +105,22 @@ This is the characterizing property of the canonical morphism of Stacks 01UV, ta
 the left-hand side to `d_{U/Y}` of the restriction of `a`, and
 `AlgebraicGeometry.etaleAssociatedDerivation` is `d_{U/Y}` read back through that comparison. -/
 theorem pullbackSectionHom_universalRelativeDerivation
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (U : X.Opens) (a : Γ(X, U)) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : X.Opens) (a : Γ(X, U)) :
     pullbackSectionHom U.ι (Scheme.Hom.relativeDifferentials f) U ⊤
         (Scheme.Opens.top_le_ι_preimage le_rfl)
         ((Scheme.Hom.universalRelativeDerivation f).d a) =
-      etaleAssociatedDerivation f U.ι ((Scheme.Opens.topIso U).inv.hom a) := by
+      etaleAssociatedDerivation f U.ι ((AlgebraicGeometry.Scheme.Opens.topIso U).inv.hom a) := by
   have hle : (⊤ : U.toScheme.Opens) ≤ U.ι ⁻¹ᵁ U := Scheme.Opens.top_le_ι_preimage le_rfl
   have hchar := Scheme.Hom.isRelativeDifferentialsMap_etaleRelativeDifferentialsIso
     U.ι f (U.ι ≫ f) rfl U a
   -- the restriction of `a` to the open subscheme `U`, in the two spellings
   have hsec : (Scheme.Hom.relativeDifferentials (U.ι ≫ f)).presheaf.map (homOfLE hle).op
         ((Scheme.Hom.universalRelativeDerivation (U.ι ≫ f)).d
-          ((Scheme.Hom.app U.ι U).hom a)) =
+          ((AlgebraicGeometry.Scheme.Hom.app U.ι U).hom a)) =
       (Scheme.Hom.universalRelativeDerivation (U.ι ≫ f)).d
-        ((Scheme.Opens.topIso U).inv.hom a) := by
+        ((AlgebraicGeometry.Scheme.Opens.topIso U).inv.hom a) := by
     refine Eq.trans ((Scheme.Hom.universalRelativeDerivation (U.ι ≫ f)).d_map
-      (homOfLE hle).op ((Scheme.Hom.app U.ι U).hom a)).symm ?_
+      (homOfLE hle).op ((AlgebraicGeometry.Scheme.Hom.app U.ι U).hom a)).symm ?_
     refine congrArg (Scheme.Hom.universalRelativeDerivation (U.ι ≫ f)).d ?_
     refine Eq.trans (ConcreteCategory.comp_apply _ _ a).symm ?_
     exact congrArg (fun g : Γ(X, U) ⟶ Γ(U.toScheme, ⊤) => ConcreteCategory.hom g a)
@@ -128,13 +130,13 @@ theorem pullbackSectionHom_universalRelativeDerivation
       (pullbackSectionHom U.ι (Scheme.Hom.relativeDifferentials f) U ⊤ hle
         ((Scheme.Hom.universalRelativeDerivation f).d a)) =
       (Scheme.Hom.universalRelativeDerivation (U.ι ≫ f)).d
-        ((Scheme.Opens.topIso U).inv.hom a) := by
+        ((AlgebraicGeometry.Scheme.Opens.topIso U).inv.hom a) := by
     refine Eq.trans ?_ (Eq.trans (congrArg
       ((Scheme.Hom.relativeDifferentials (U.ι ≫ f)).presheaf.map (homOfLE hle).op) hchar) hsec)
     exact PresheafOfModules.naturality_apply
       (Scheme.Hom.etaleRelativeDifferentialsIso U.ι f (U.ι ≫ f) rfl).hom.val
       (homOfLE hle).op
-      (((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app
         (Scheme.Hom.relativeDifferentials f)).app U
           ((Scheme.Hom.universalRelativeDerivation f).d a))
   rw [etaleAssociatedDerivation_apply, ← hA]
@@ -143,10 +145,11 @@ theorem pullbackSectionHom_universalRelativeDerivation
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : S.Modules) [F.IsQuasicoherent]
 
 /-- **The adjunct of the isomorphism of Stacks 070S (2) is the section-pullback map.**
@@ -173,7 +176,7 @@ public theorem homEquiv_associatedModuleIsoSectionsSheaf_hom :
         (restrictModule B S hS).map ((associatedModuleSheafificationIso B S hS).hom.app F) =
       (SheafOfModules.PullbackConstruction.adjunction.{u} (structureMap B S hS)).unit.app F :=
     Adjunction.unit_leftAdjointUniq_hom_app _ _ F
-  have hkey := Adjunction.unit_comp_map_unit_comp
+  have hkey := CategoryTheory.Adjunction.unit_comp_map_unit_comp
       (PresheafOfModules.pullbackPushforwardAdjunction.{u} (structureMap B S hS).hom)
       (PresheafOfModules.sheafificationAdjunction (𝟙 (structureSheaf B S hS).obj))
       ((SheafOfModules.forget S.ringCatSheaf).obj F)
@@ -228,7 +231,7 @@ end
 
 section
 
-variable (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (f : X ⟶ Y)
+variable (B : BigEtaleSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (f : X ⟶ Y)
 
 /-- **The small Zariski restriction of `d^a` is `d_{X/Y}` followed by the section-pullback
 map.**  Over an open `W` of `X` the restriction of `d^a` to the small Zariski site is, by
@@ -240,7 +243,7 @@ pullback to `W` of `d_{X/Y}`.
 This is the objectwise half of the key compatibility of Stacks 04CS, assembled over the small
 Zariski site; the coefficient sheaf is taken in the sections form of `(Ω_{X/Y})^a`. -/
 public theorem universalRelativeDerivation_postcomp_sectionsUnit :
-    (f.universalRelativeDerivation).postcomp
+    ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f)).postcomp
         (sectionsUnit B X hX (Scheme.Hom.relativeDifferentials f)) =
       zariskiRestriction B hX f (associatedSectionsDerivation B hX f)
         (associatedSectionsDerivation_pullbackSection_eq_zero B hX f) := by
@@ -307,13 +310,13 @@ public theorem differentialsComparison_associatedDerivation :
         (associatedModuleIsoSectionsSheaf B X hX
           (Scheme.Hom.relativeDifferentials f)).inv).val) h) (hcollapse C))
   refine hcancel _ _ ?_
-  have hcomb : ((f.universalRelativeDerivation).postcomp
+  have hcomb : (((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f)).postcomp
         (((associatedModuleAdjunction B X hX).homEquiv (Scheme.Hom.relativeDifferentials f)
           (associatedRelativeDifferentials B hX f))
             (𝟙 (associatedRelativeDifferentials B hX f))).val).postcomp
       ((restrictModule B X hX).map (associatedModuleIsoSectionsSheaf B X hX
         (Scheme.Hom.relativeDifferentials f)).hom).val =
-      (f.universalRelativeDerivation).postcomp
+      ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f)).postcomp
         ((((associatedModuleAdjunction B X hX).homEquiv (Scheme.Hom.relativeDifferentials f)
             (associatedRelativeDifferentials B hX f))
               (𝟙 (associatedRelativeDifferentials B hX f)) ≫
@@ -364,3 +367,4 @@ end
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -56,31 +56,33 @@ about finite type quasi-coherent submodules. Both follow from `IsNoetherian X`, 
 * [Stacks Project, Tag 0GN6](https://stacks.math.columbia.edu/tag/0GN6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The property of a subobject of `F` that its underlying module is coherent. -/
-def coherentSubobjectProperty {X : Scheme.{u}} (F : X.Modules) :
+def coherentSubobjectProperty {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) :
     ObjectProperty (Subobject F) :=
-  fun G => SheafOfModules.IsCoherent (G : X.Modules)
+  fun G => Root.SheafOfModules.IsCoherent (G : X.Modules)
 
 /-- The category of coherent submodules of an `𝒪_X`-module `F`. -/
-abbrev CoherentSubobject {X : Scheme.{u}} (F : X.Modules) :=
+abbrev CoherentSubobject {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) :=
   (coherentSubobjectProperty F).FullSubcategory
 
 /-- The diagram of all coherent submodules of `F`. -/
-noncomputable def coherentSubobjectFunctor {X : Scheme.{u}} (F : X.Modules) :
+noncomputable def coherentSubobjectFunctor {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) :
     CoherentSubobject F ⥤ X.Modules :=
   (coherentSubobjectProperty F).ι ⋙ Subobject.underlying
 
 /-- The canonical cocone from the coherent submodules of `F` to `F`, whose legs are their
 inclusions. -/
-noncomputable def coherentSubobjectCocone {X : Scheme.{u}} (F : X.Modules) :
+noncomputable def coherentSubobjectCocone {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) :
     Cocone (coherentSubobjectFunctor F) :=
   Cocone.mk F
     { app := fun G => G.obj.arrow
@@ -89,16 +91,16 @@ noncomputable def coherentSubobjectCocone {X : Scheme.{u}} (F : X.Modules) :
 
 /-- On a locally Noetherian scheme a submodule of an `𝒪_X`-module is coherent exactly when it
 is quasi-coherent and of finite type. -/
-lemma isCoherent_subobject_iff {X : Scheme.{u}} [IsLocallyNoetherian X]
+lemma isCoherent_subobject_iff {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (F : X.Modules) (G : Subobject F) :
-    SheafOfModules.IsCoherent (G : X.Modules) ↔
+    Root.SheafOfModules.IsCoherent (G : X.Modules) ↔
       SheafOfModules.IsQuasicoherent (G : X.Modules) ∧
         SheafOfModules.IsFiniteType (G : X.Modules) :=
   (Stacks.AlgebraicGeometry.CoherentTFAE.coherent_tfae X (G : X.Modules)).out 1 2
 
 /-- On a locally Noetherian scheme the coherent submodules of `F` and its finite type
 quasi-coherent submodules are the same submodules, hence equivalent categories. -/
-noncomputable def coherentSubobjectEquiv {X : Scheme.{u}} [IsLocallyNoetherian X]
+noncomputable def coherentSubobjectEquiv {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (F : X.Modules) :
     CoherentSubobject F ≌ FiniteTypeQuasicoherentSubobject F := by
   have hPQ : coherentSubobjectProperty F ≤ finiteTypeQuasicoherentSubobjectProperty F :=
@@ -118,15 +120,15 @@ noncomputable def coherentSubobjectEquiv {X : Scheme.{u}} [IsLocallyNoetherian X
 /-- **Stacks Project, Tag 0GN6 (directedness).** The coherent submodules of a quasi-coherent
 module on a Noetherian scheme form a filtered category. -/
 @[stacks 0GN6 "directedness", ega "I 1.5.4" "filtered system"]
-instance coherentSubobject_isFiltered {X : Scheme.{u}} (F : X.Modules)
-    [IsNoetherian X] [F.IsQuasicoherent] : IsFiltered (CoherentSubobject F) :=
+instance coherentSubobject_isFiltered {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
+    [AlgebraicGeometry.IsNoetherian X] [F.IsQuasicoherent] : IsFiltered (CoherentSubobject F) :=
   IsFiltered.of_equivalence (coherentSubobjectEquiv F).symm
 
 /-- **Stacks Project, Tag 0GN6 (colimit).** A quasi-coherent module on a Noetherian scheme is
 the filtered colimit of its coherent submodules. -/
 @[stacks 0GN6 "colimit", ega "I 1.5.4" "colimit", ega "I 9.4.9" "Noetherian scheme"]
-noncomputable def isColimit_coherentSubobjectCocone {X : Scheme.{u}} (F : X.Modules)
-    [IsNoetherian X] [F.IsQuasicoherent] :
+noncomputable def isColimit_coherentSubobjectCocone {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
+    [AlgebraicGeometry.IsNoetherian X] [F.IsQuasicoherent] :
     IsColimit (coherentSubobjectCocone F) :=
   (isColimit_finiteTypeQuasicoherentSubobjectCocone F).whiskerEquivalence
     (coherentSubobjectEquiv F)
@@ -134,3 +136,4 @@ noncomputable def isColimit_coherentSubobjectCocone {X : Scheme.{u}} (F : X.Modu
 end AlgebraicGeometry
 
 end
+end Stacks

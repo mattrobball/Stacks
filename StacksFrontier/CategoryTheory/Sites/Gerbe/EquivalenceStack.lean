@@ -25,14 +25,17 @@ read through `CategoryTheory.isGerbeOver_id_iff`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒳' : Type u₃} [Category.{v₃} 𝒳'] {p : 𝒳 ⥤ 𝒞} {r : 𝒳' ⥤ 𝒞} {a : 𝒳 ⥤ 𝒳'}
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒳' : Type u₃} [CategoryTheory.Category.{v₃} 𝒳'] {p : 𝒳 ⥤ 𝒞} {r : 𝒳' ⥤ 𝒞} {a : 𝒳 ⥤ 𝒳'}
 
 /-- Being a stack in groupoids (`CategoryTheory.Functor.IsStackInGroupoids`, Stacks 02ZI)
 transports along an equivalence over `𝒞`: if `a : 𝒳 ⥤ 𝒳'` is a 1-morphism over `𝒞` which is an
@@ -41,9 +44,9 @@ equivalence over `𝒞` and `p` is a stack in groupoids, then so is `r`.
 The quasi-inverse `e.inv` is fully faithful, strictly over `𝒞`, and every object of `𝒳` is
 isomorphic over an identity to one in its image by the unit, so
 `CategoryTheory.Functor.IsStackInGroupoids.comp_of_full_of_faithful` applies to it. -/
-theorem IsStackInGroupoids.of_isEquivalenceOver {J : GrothendieckTopology 𝒞} (ha : a ⋙ r = p)
-    (e : IsEquivalenceOver p r a) (h : p.IsStackInGroupoids.{w} J) :
-    r.IsStackInGroupoids.{w} J := by
+theorem IsStackInGroupoids.of_isEquivalenceOver {J : CategoryTheory.GrothendieckTopology 𝒞} (ha : a ⋙ r = p)
+    (e : IsEquivalenceOver p r a) (h : (IsStackInGroupoids.{w} p J)) :
+    (IsStackInGroupoids.{w} r J) := by
   have hr := IsFiberedInGroupoids.of_isEquivalenceOver ha e h.isFiberedInGroupoids
   obtain ⟨b, hb, unitIso, counitIso, hu, -⟩ := e
   subst hb
@@ -56,15 +59,15 @@ in groupoids (`CategoryTheory.Functor.IsStackInGroupoids`, Stacks 02ZI) at the s
 Stacks 042X for that rendering of "stack in groupoids"; the rendering through
 `CategoryTheory.Functor.IsStack` is
 `CategoryTheory.BasedCategory.isFiberedInGroupoids_and_isStack_iff_of_equivalence`. -/
-theorem IsStackInGroupoids.iff_of_isEquivalenceOver {J : GrothendieckTopology 𝒞}
+theorem IsStackInGroupoids.iff_of_isEquivalenceOver {J : CategoryTheory.GrothendieckTopology 𝒞}
     (ha : a ⋙ r = p) (e : IsEquivalenceOver p r a) :
-    p.IsStackInGroupoids.{w} J ↔ r.IsStackInGroupoids.{w} J :=
+    (IsStackInGroupoids.{w} p J) ↔ (IsStackInGroupoids.{w} r J) :=
   ⟨of_isEquivalenceOver ha e, of_isEquivalenceOver e.inv_over (e.symm ha)⟩
 
 end Functor
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒳' : Type u₃} [Category.{v₃} 𝒳']
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒳' : Type u₃} [CategoryTheory.Category.{v₃} 𝒳']
 
 /-- **Stacks 06P0.** Let `(𝒞, J)` be a site and let `p : 𝒳 ⥤ 𝒞`, `p' : 𝒳' ⥤ 𝒞` be categories
 over `𝒞` which are equivalent as categories over `𝒞`: `a : 𝒳 ⥤ 𝒳'` is a 1-morphism over `𝒞`
@@ -77,9 +80,9 @@ As in the source, the stack clause is Stacks 042X,
 local connectedness transport by `isGerbeOver_iff_of_isEquivalenceOver` read through
 `isGerbeOver_id_iff`. -/
 @[stacks 06P0]
-theorem Functor.isGerbe_iff_of_isEquivalenceOver {J : GrothendieckTopology 𝒞} {p : 𝒳 ⥤ 𝒞}
+theorem Functor.isGerbe_iff_of_isEquivalenceOver {J : CategoryTheory.GrothendieckTopology 𝒞} {p : 𝒳 ⥤ 𝒞}
     {p' : 𝒳' ⥤ 𝒞} {a : 𝒳 ⥤ 𝒳'} (ha : a ⋙ p' = p) (e : Functor.IsEquivalenceOver p p' a) :
-    p.IsGerbe.{w} J ↔ p'.IsGerbe.{w} J := by
+    (IsGerbe.{w} p J) ↔ (IsGerbe.{w} p' J) := by
   have key := isGerbeOver_iff_of_isEquivalenceOver (J := J) (q := 𝟭 𝒞) ha e
   rw [isGerbeOver_id_iff, isGerbeOver_id_iff] at key
   constructor
@@ -91,3 +94,4 @@ theorem Functor.isGerbe_iff_of_isEquivalenceOver {J : GrothendieckTopology 𝒞}
     exact ⟨hs.of_isEquivalenceOver e.inv_over (e.symm ha), hn', hc'⟩
 
 end CategoryTheory
+end Stacks

@@ -54,13 +54,15 @@ Noetherian or finiteness hypothesis on `X` is made.
 * [Stacks Project, Tag 0GIY](https://stacks.math.columbia.edu/tag/0GIY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0GIY.** Let `X` be an irreducible, geometrically unibranch scheme, let
 `x` be a geometric point of `X` and let `Λ` be a ring. The finite type locally constant sheaves of
@@ -74,7 +76,7 @@ universe. -/
 @[stacks 0GIY "the equivalence for an irreducible geometrically unibranch scheme, an arbitrary \
 geometric point and an arbitrary ring Λ, on Mathlib's small étale site with module sheaves valued \
 in the universe max (u + 1) r"]
-public def finiteTypeLocallyConstantEquivContinuousModuleUniv (X : Scheme.{u}) [IrreducibleSpace X]
+public def finiteTypeLocallyConstantEquivContinuousModuleUniv (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X]
     (hX : IsGeometricallyUnibranch X) (x : GeometricPoint X) (Λ : Type r) [Ring Λ] :
     Stacks.ConstantSheaf.FiniteTypeLocallyConstantModuleCategory.{max (u + 1) r, u + 1, u, r} Λ
         X.smallEtaleTopology ≌
@@ -85,3 +87,4 @@ public def finiteTypeLocallyConstantEquivContinuousModuleUniv (X : Scheme.{u}) [
 end AlgebraicGeometry
 
 end
+end Stacks

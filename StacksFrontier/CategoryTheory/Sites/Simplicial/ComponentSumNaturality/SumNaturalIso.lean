@@ -118,7 +118,7 @@ theorem lanObjObjIsoColimit_naturality_presheaf {C D : Type u} [SmallCategory C]
       colimMap (Functor.whiskerLeft (StructuredArrow.proj V L).op β)
   exact comp_eq_comp_of_two_squares hA hB
 
-variable {Cs : SimplicialSite.{u}} {m n : SimplexCategory}
+variable {Cs : CategoryTheory.SimplicialSite.{u}} {m n : SimplexCategory}
 
 /-- **The two reindexing maps of the summand decomposition commute.** For a morphism
 `f : W' ⟶ W` of the degree-`m` component, reindexing a colimit over the comma category of the

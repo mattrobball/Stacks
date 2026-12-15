@@ -60,16 +60,18 @@ for.
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- **Restriction of scalars along the stage-`n + j` coprojection, followed by `j` restrictions
 of scalars along Frobenius, is restriction of scalars along the stage-`n` coprojection.** This
@@ -77,13 +79,13 @@ is the functor-level form of `ι_n = ι_{n + j} ∘ φ^j`, and unlike the compar
 extensions of scalars it is an equality of functors. -/
 lemma pushforward_frobeniusStage_comp_iter (n j : ℕ) :
     _root_.SheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX (n + j)) ⋙
-        (_root_.SheafOfModules.pushforward.{u} (frobeniusSelfStructureMap X p hX)).endoIter j =
+        (CategoryTheory.Functor.endoIter (_root_.SheafOfModules.pushforward.{u} (frobeniusSelfStructureMap X p hX)) j) =
       _root_.SheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX n) := by
   induction j generalizing n with
   | zero => exact Functor.comp_id _
   | succ j ih =>
       have h : n + (j + 1) = n + 1 + j := by omega
-      rw [Functor.endoIter_succ, ← Functor.assoc, h, ih (n + 1),
+      rw [CategoryTheory.Functor.endoIter_succ, ← Functor.assoc, h, ih (n + 1),
         pushforward_frobeniusStage_comp]
 
 /-- **Extending scalars `j` times along Frobenius and then once along the stage-`n + j`
@@ -93,7 +95,7 @@ of. It is the composite of the `j` Frobenius adjunctions with the stage-`n + j` 
 right adjoint being rewritten by
 `AlgebraicGeometry.pushforward_frobeniusStage_comp_iter`. -/
 noncomputable def frobeniusStageExtendScalarsAdjunctionIter (n : ℕ) : ∀ j : ℕ,
-    (frobeniusExtendScalars X p hX).endoIter j ⋙
+    (CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j) ⋙
         frobeniusStageExtendScalars X p hX (n + j) ⊣
       _root_.SheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX n)
   | 0 =>
@@ -101,9 +103,10 @@ noncomputable def frobeniusStageExtendScalarsAdjunctionIter (n : ℕ) : ∀ j : 
         (frobeniusStageStructureMap X p hX n)
   | j + 1 =>
       Adjunction.ofNatIsoLeft (frobeniusStageExtendScalarsAdjunctionIter n j)
-        (Functor.isoWhiskerLeft ((frobeniusExtendScalars X p hX).endoIter j)
+        (Functor.isoWhiskerLeft ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j))
           (frobeniusExtendScalarsStageIso X p hX (n + j))).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

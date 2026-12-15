@@ -35,9 +35,10 @@ base field.
 * [Stacks Project, Tag 0B2G](https://stacks.math.columbia.edu/tag/0B2G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v
 
@@ -81,6 +82,7 @@ public theorem le_map_add_sq_iff_of_surjective {A : Type u} {B : Type v} [CommRi
 end IsLocalRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.stalkResidueAlgebra
   AlgebraicGeometry.stalkMapAlgebra AlgebraicGeometry.stalkMapIsLocalHom
@@ -89,8 +91,8 @@ attribute [local instance] AlgebraicGeometry.stalkResidueAlgebra
 
 /-- **A morphism locally of finite type is unramified at a point exactly when the relative
 cotangent space of its stalk map there vanishes.** -/
-public theorem unramifiedAt_iff_subsingleton_relativeCotangentSpace {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] (x : X)
+public theorem unramifiedAt_iff_subsingleton_relativeCotangentSpace {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hsep : Algebra.IsSeparable (S.residueField (f.base x)) (X.residueField x)) :
     UnramifiedAt f x ↔
       Subsingleton (Deformation.relativeCotangentSpace (f.stalkMap x).hom) := by
@@ -102,3 +104,4 @@ public theorem unramifiedAt_iff_subsingleton_relativeCotangentSpace {X S : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

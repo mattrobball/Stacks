@@ -55,28 +55,30 @@ by descending an equality of closed subschemes of the relations.
 * [Stacks Project, Tag 04AI](https://stacks.math.columbia.edu/tag/04AI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks in presheaf categories on the big fppf site (instance search times out without
 this shortcut). -/
 local instance (priority := high) hasPullback_presheaf_HilbertLimitStage
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 /-- Pullbacks in presheaf categories on the big fppf site. -/
 local instance hasPullbacks_presheaf_HilbertLimitStage
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- A property of morphisms of algebraic spaces stable under base change passes from `f` to the
@@ -122,16 +124,16 @@ finite presentation and `T₀` an affine scheme over `Y`, the base change `X_{T�
 finite presentation, and whose relation `U ×_{X_{T₀}} U` is presented by an affine scheme. -/
 theorem exists_affine_fibreProductChart (hfp : IsFinitePresentation B S hS f.hom)
     (hsep : IsSeparated B S hS f.hom) (T₀ : SchemesOverPresheaf B S hS Y)
-    (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀.left)) :
+    (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀.left)) :
     ∃ (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ schemeBaseChange f T₀) (u : U ⟶ T₀.left)
       (_ : yoneda.map u = φ ≫ pullback.snd f.hom T₀.hom) (R : BigFppfOver B S hS)
       (rt rs : R ⟶ U),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj R) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R) ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ ∧
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ ∧
       IsPullback (yoneda.map rt) (yoneda.map rs) φ φ ∧
       FinitePresentation ((BigFppfOver.toScheme B S hS).map u) := by
   have hsfp := isFinitePresentation_pullback_snd_schemeBaseChange f hfp T₀
@@ -160,7 +162,7 @@ theorem exists_affine_fibreProductChart (hfp : IsFinitePresentation B S hS f.hom
   refine ⟨U, φ, u, hu, (BigAffineFppf.inclusion B S hS).obj W, Yoneda.fullyFaithful.preimage p,
     q, hU, W.property, hs, he, by rw [hp]; exact hpq, ?_⟩
   have := isMultiplicative_presheaf_etale B S hS
-  have hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map u) :=
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map u) :=
     hsfp.1 U T₀.left φ (𝟙 _) u he (MorphismProperty.id_mem _ _) (by rw [Category.comp_id, hu])
   exact ⟨hlfp, inferInstance, inferInstance⟩
 
@@ -169,12 +171,12 @@ section Limit
 variable {J : Type u} [Category.{u} J] [IsCofiltered J]
     (Dy : J ⥤ SchemesOverPresheaf B S hS Y) (cy : Cone Dy)
     (hc : IsLimit ((CostructuredArrow.proj yoneda Y.obj ⋙ BigFppfOver.toScheme B S hS).mapCone cy))
-    (hD : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (Dy.obj j).left))
+    (hD : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Dy.obj j).left))
 
 /-- Transport of a property of the second projection of a cartesian square to the second
 projection of the chosen fibre product. -/
-private theorem prop_pullback_snd_of_isPullback (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    {W A C D : Scheme.{u}} {a : W ⟶ A} {b : W ⟶ C} {f₀ : A ⟶ D} {g : C ⟶ D}
+private theorem prop_pullback_snd_of_isPullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    {W A C D : AlgebraicGeometry.Scheme.{u}} {a : W ⟶ A} {b : W ⟶ C} {f₀ : A ⟶ D} {g : C ⟶ D}
     (h : IsPullback a b f₀ g) (hb : P b) : P (pullback.snd f₀ g) := by
   have e := h.isoIsPullback_hom_snd _ _ (IsPullback.of_hasPullback f₀ g)
   rw [← e] at hb
@@ -182,8 +184,8 @@ private theorem prop_pullback_snd_of_isPullback (P : MorphismProperty Scheme.{u}
 
 /-- Transport of a property of the second projection of the chosen fibre product to the second
 projection of a cartesian square. -/
-private theorem prop_snd_of_isPullback (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    {W A C D : Scheme.{u}} {a : W ⟶ A} {b : W ⟶ C} {f₀ : A ⟶ D} {g : C ⟶ D}
+private theorem prop_snd_of_isPullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    {W A C D : AlgebraicGeometry.Scheme.{u}} {a : W ⟶ A} {b : W ⟶ C} {f₀ : A ⟶ D} {g : C ⟶ D}
     (h : IsPullback a b f₀ g) (hb : P (pullback.snd f₀ g)) : P b := by
   have e := h.isoIsPullback_hom_snd _ _ (IsPullback.of_hasPullback f₀ g)
   rw [← e]
@@ -205,14 +207,14 @@ theorem exists_closedSubspace_stage_of_hilbertFamily (hfp : IsFinitePresentation
   let E := Dy ⋙ G
   let cS := G.mapCone cy
   let F := BigFppfOver.toScheme B S hS
-  have hLFPri : MorphismProperty.RespectsIso (@LocallyOfFinitePresentation.{u}) :=
+  have hLFPri : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hFlatri : MorphismProperty.RespectsIso (@Flat.{u}) :=
+  have hFlatri : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   obtain ⟨i₀⟩ := IsCofiltered.nonempty (C := J)
   obtain ⟨U, φ, u, hu, R, rt, rs, hU, hR, hs, he, hRφ, hufp⟩ :=
     exists_affine_fibreProductChart f hfp hsep (Dy.obj i₀) (hD i₀)
-  have hEaff : ∀ j, IsAffine (E.obj j) := hD
+  have hEaff : ∀ j, AlgebraicGeometry.IsAffine (E.obj j) := hD
   have := hU
   have := hR
   have := hufp.1
@@ -226,31 +228,31 @@ theorem exists_closedSubspace_stage_of_hilbertFamily (hfp : IsFinitePresentation
   have := hCTci
   have hψT : yoneda.map (stageFst B S hS gT.left u) = φT ≫ pullback.snd f.hom cy.pt.hom :=
     (fibreProductChart_snd B S hS f φ u hu gT).symm
-  have hCTlfp : LocallyOfFinitePresentation
+  have hCTlfp : AlgebraicGeometry.LocallyOfFinitePresentation
       (CT.arrow ≫ pullback.fst (F.map gT.left) (F.map u)) :=
     prop_arrow_comp_of_holdsOnEveryEtaleChart B S hS _ _ hψT inferInstance hzCT
-      (@LocallyOfFinitePresentation) heT z.finitePresentation.1
-  have hCTflat : Flat (CT.arrow ≫ pullback.fst (F.map gT.left) (F.map u)) :=
+      (@AlgebraicGeometry.LocallyOfFinitePresentation) heT z.finitePresentation.1
+  have hCTflat : AlgebraicGeometry.Flat (CT.arrow ≫ pullback.fst (F.map gT.left) (F.map u)) :=
     prop_arrow_comp_of_holdsOnEveryEtaleChart B S hS _ _ hψT inferInstance hzCT
-      (@Flat) heT z.flat
-  have : LocallyOfFiniteType (F.map u) := inferInstance
-  have hfst : ∀ {Z : Scheme.{u}} (t : Z ⟶ F.obj (Dy.obj i₀).left),
+      (@AlgebraicGeometry.Flat) heT z.flat
+  have : AlgebraicGeometry.LocallyOfFiniteType (F.map u) := inferInstance
+  have hfst : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (t : Z ⟶ F.obj (Dy.obj i₀).left),
       FinitePresentation (pullback.fst t (F.map u)) := fun t =>
     have h := (IsPullback.of_hasPullback t (F.map u)).flip
     ⟨MorphismProperty.of_isPullback h hufp.1, MorphismProperty.of_isPullback h hufp.2.1,
       MorphismProperty.of_isPullback h hufp.2.2⟩
-  have hfstLFT : ∀ {Z : Scheme.{u}} (t : Z ⟶ F.obj (Dy.obj i₀).left),
-      LocallyOfFiniteType (pullback.fst t (F.map u)) := fun t =>
+  have hfstLFT : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (t : Z ⟶ F.obj (Dy.obj i₀).left),
+      AlgebraicGeometry.LocallyOfFiniteType (pullback.fst t (F.map u)) := fun t =>
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback t (F.map u)).flip
-      (inferInstance : LocallyOfFiniteType (F.map u))
+      (inferInstance : AlgebraicGeometry.LocallyOfFiniteType (F.map u))
   have hCTfp : FinitePresentation CT.arrow :=
     ⟨@locallyOfFinitePresentation_of_comp _ _ _ CT.arrow
       (pullback.fst (F.map gT.left) (F.map u)) hCTlfp (hfstLFT _), inferInstance, inferInstance⟩
   let N := pullbackDiagram E i₀ (F.map u)
   let cN := pullbackCone E cS i₀ (F.map u)
   have hN : IsLimit cN := isLimitPullbackCone E cS hc i₀ (F.map u)
-  have hNaff : ∀ j : Over i₀, IsAffine (N.obj j) := fun j => by
-    change IsAffine (pullback (E.map j.hom) (F.map u)); infer_instance
+  have hNaff : ∀ j : Over i₀, AlgebraicGeometry.IsAffine (N.obj j) := fun j => by
+    change AlgebraicGeometry.IsAffine (Limits.pullback (E.map j.hom) (F.map u)); infer_instance
   let CT' : Subobject cN.pt := CT
   have : _root_.AlgebraicGeometry.IsClosedImmersion CT'.arrow := hCTci
   obtain ⟨k, Ck, hCkci, hCkfp, hCk⟩ := exists_pullback_subobject_eq_of_isLimit N cN hN CT' hCTfp
@@ -261,33 +263,33 @@ theorem exists_closedSubspace_stage_of_hilbertFamily (hfp : IsFinitePresentation
   have hX₀fp : FinitePresentation X₀.hom := FinitePresentation.comp hCkfp (hfstfp k)
   have sq₀ := (Subobject.isPullback (cN.π.app k) Ck).paste_vert
     (isPullback_pullbackCone_π_app E cS i₀ (F.map u) k)
-  have hflat₀ : Flat (((Subobject.pullback (cN.π.app k)).obj Ck).arrow ≫
+  have hflat₀ : AlgebraicGeometry.Flat (((Subobject.pullback (cN.π.app k)).obj Ck).arrow ≫
       pullback.fst (cS.π.app i₀) (F.map u)) := by
     rw [hCk]; exact hCTflat
-  have hflatsnd : Flat (pullback.snd X₀.hom (cS.π.app k.left)) :=
-    prop_pullback_snd_of_isPullback (@Flat) sq₀ hflat₀
-  have : IsAffine (Ck : Scheme.{u}) := isAffine_of_isAffineHom Ck.arrow
+  have hflatsnd : AlgebraicGeometry.Flat (pullback.snd X₀.hom (cS.π.app k.left)) :=
+    prop_pullback_snd_of_isPullback (@AlgebraicGeometry.Flat) sq₀ hflat₀
+  have : AlgebraicGeometry.IsAffine (Ck : AlgebraicGeometry.Scheme.{u}) := AlgebraicGeometry.isAffine_of_isAffineHom Ck.arrow
   have : CompactSpace (Over.mk (𝟙 (E.obj k.left))).left :=
     inferInstanceAs (CompactSpace (E.obj k.left))
   have : QuasiSeparatedSpace (Over.mk (𝟙 (E.obj k.left))).left :=
     inferInstanceAs (QuasiSeparatedSpace (E.obj k.left))
-  have : CompactSpace X₀.left := inferInstanceAs (CompactSpace (Ck : Scheme.{u}))
-  have : QuasiSeparatedSpace X₀.left := inferInstanceAs (QuasiSeparatedSpace (Ck : Scheme.{u}))
+  have : CompactSpace X₀.left := inferInstanceAs (CompactSpace (Ck : AlgebraicGeometry.Scheme.{u}))
+  have : QuasiSeparatedSpace X₀.left := inferInstanceAs (QuasiSeparatedSpace (Ck : AlgebraicGeometry.Scheme.{u}))
   let t₀ : X₀ ⟶ Over.mk (𝟙 (E.obj k.left)) := Over.homMk X₀.hom (Category.comp_id _)
-  have : LocallyOfFinitePresentation t₀.left := hX₀fp.1
-  have : Flat ((Over.pullback (cS.π.app k.left)).map t₀).left :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation t₀.left := hX₀fp.1
+  have : AlgebraicGeometry.Flat ((Over.pullback (cS.π.app k.left)).map t₀).left :=
     (flat_overPullback_terminal_iff _ X₀).2 hflatsnd
   obtain ⟨m, g, hm⟩ := exists_flat_baseChange_of_limitBaseChange E cS k.left X₀
     (Over.mk (𝟙 (E.obj k.left))) t₀ hc
-  have hflatg : Flat (pullback.snd X₀.hom (E.map g)) :=
+  have hflatg : AlgebraicGeometry.Flat (pullback.snd X₀.hom (E.map g)) :=
     (flat_overPullback_terminal_iff (E.map g) X₀).1 hm
   let k' : Over i₀ := Over.mk (g ≫ k.hom)
   let a : k' ⟶ k := Over.homMk g rfl
   let Ck' := (Subobject.pullback (N.map a)).obj Ck
   have sqa := (Subobject.isPullback (N.map a) Ck).paste_vert
     (isPullback_pullbackDiagram_map E i₀ (F.map u) a)
-  have hCk'flat : Flat (Ck'.arrow ≫ pullback.fst (E.map k'.hom) (F.map u)) :=
-    prop_snd_of_isPullback (@Flat) sqa hflatg
+  have hCk'flat : AlgebraicGeometry.Flat (Ck'.arrow ≫ pullback.fst (E.map k'.hom) (F.map u)) :=
+    prop_snd_of_isPullback (@AlgebraicGeometry.Flat) sqa hflatg
   have hpba := Subobject.isPullback (N.map a) Ck
   have hCk'ci : _root_.AlgebraicGeometry.IsClosedImmersion Ck'.arrow :=
     MorphismProperty.of_isPullback hpba hCkci
@@ -300,8 +302,8 @@ theorem exists_closedSubspace_stage_of_hilbertFamily (hfp : IsFinitePresentation
   let M := pullbackDiagram E i₀ (F.map (rs ≫ u))
   let cM := pullbackCone E cS i₀ (F.map (rs ≫ u))
   have hM : IsLimit cM := isLimitPullbackCone E cS hc i₀ (F.map (rs ≫ u))
-  have hMaff : ∀ j : Over i₀, IsAffine (M.obj j) := fun j => by
-    change IsAffine (pullback (E.map j.hom) (F.map (rs ≫ u))); infer_instance
+  have hMaff : ∀ j : Over i₀, AlgebraicGeometry.IsAffine (M.obj j) := fun j => by
+    change AlgebraicGeometry.IsAffine (Limits.pullback (E.map j.hom) (F.map (rs ≫ u))); infer_instance
   let τ : ∀ {T' : SchemesOverPresheaf B S hS Y} (g' : T' ⟶ Dy.obj i₀),
       stageObj B S hS g'.left (rs ≫ u) ⟶ stageObj B S hS g'.left u :=
     fun g' => stageMapRight B S hS g'.left u rt hrt
@@ -380,7 +382,7 @@ theorem exists_closedSubspace_stage_of_hilbertFamily (hfp : IsFinitePresentation
       MorphismProperty.of_isPullback hpbb hCk'fp.2.2⟩
   have hClfp' : FinitePresentation (Cl.arrow ≫ pullback.fst (E.map l.hom) (F.map u)) :=
     FinitePresentation.comp hClfp (hfstfp l)
-  have hClflat : Flat (Cl.arrow ≫ pullback.fst (E.map l.hom) (F.map u)) :=
+  have hClflat : AlgebraicGeometry.Flat (Cl.arrow ≫ pullback.fst (E.map l.hom) (F.map u)) :=
     MorphismProperty.of_isPullback (hpbb.paste_vert
       (isPullback_pullbackDiagram_map E i₀ (F.map u) b)) hCk'flat
   have hP := isAlgebraicSpace_schemeBaseChange f (Dy.obj l.left)
@@ -396,14 +398,14 @@ theorem exists_closedSubspace_stage_of_hilbertFamily (hfp : IsFinitePresentation
     infer_instance
   refine ⟨l.left, invariantSubspace B S hS φl Cl, hWl, ⟨?_, ?_, ?_⟩, ?_, ?_⟩
   · exact holdsOnEveryEtaleChart_of_prop_arrow_comp B S hS _ _ hψl hClim hWlC
-      (@LocallyOfFinitePresentation) LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget
+      (@AlgebraicGeometry.LocallyOfFinitePresentation) LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget
       hWl.1 hsl hel hClfp'.1
   · exact isQuasiCompact_comp B S hS hP hYl _ _ (isQuasiCompact_of_isClosedImmersion' B S hS hWl.2)
       hsnd.2.1
   · exact isQuasiSeparated_comp B S hS hWl.1 hP _ _
       (isQuasiSeparated_of_isClosedImmersion B S hS hWl.2) hsnd.2.2
   · exact holdsOnEveryEtaleChart_of_prop_arrow_comp B S hS _ _ hψl hClim hWlC
-      (@Flat) Flat.isEtaleLocalOnSourceAndTarget hWl.1 hsl hel hClflat
+      (@AlgebraicGeometry.Flat) Flat.isEtaleLocalOnSourceAndTarget hWl.1 hsl hel hClflat
   · have hm := stageMap_fibreProductChart B S hS f φ u hu gl (cy.π.app l.left) (cy.w l.hom)
     have h₁ := preimage_preimage_eq_subschemePoints_pullback B S hS
       (schemeBaseChangeMap f (cy.π.app l.left)) _ hm hWlC
@@ -435,16 +437,16 @@ theorem exists_preimage_eq_of_preimage_eq_limit (hfp : IsFinitePresentation B S 
   let E := Dy ⋙ G
   let cS := G.mapCone cy
   let F := BigFppfOver.toScheme B S hS
-  have hLFPri : MorphismProperty.RespectsIso (@LocallyOfFinitePresentation.{u}) :=
+  have hLFPri : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   obtain ⟨U, φ, u, hu, R, rt, rs, hU, hR, hs, he, hRφ, hufp⟩ :=
     exists_affine_fibreProductChart f hfp hsep (Dy.obj i) (hD i)
-  have hEaff : ∀ j, IsAffine (E.obj j) := hD
+  have hEaff : ∀ j, AlgebraicGeometry.IsAffine (E.obj j) := hD
   have := hU
   have := hufp.1
   have := hufp.2.1
   have := hufp.2.2
-  have : LocallyOfFiniteType (F.map u) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType (F.map u) := inferInstance
   have hfpC : ∀ {V : Subfunctor (schemeBaseChange f (Dy.obj i))}, IsClosedSubspace B S hS V →
       IsLocallyOfFinitePresentation B S hS (V.ι ≫ pullback.snd f.hom (Dy.obj i).hom) →
       ∃ C : Subobject (F.obj U), _root_.AlgebraicGeometry.IsClosedImmersion C.arrow ∧
@@ -452,9 +454,9 @@ theorem exists_preimage_eq_of_preimage_eq_limit (hfp : IsFinitePresentation B S 
     intro V hV hVfp
     obtain ⟨C, hCci, -, hVC⟩ := exists_preimage_eq_subschemePoints B S hS hs hV
     have := hCci
-    have hlfp : LocallyOfFinitePresentation (C.arrow ≫ F.map u) :=
+    have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (C.arrow ≫ F.map u) :=
       prop_arrow_comp_of_holdsOnEveryEtaleChart B S hS _ _ hu inferInstance hVC
-        (@LocallyOfFinitePresentation) he hVfp
+        (@AlgebraicGeometry.LocallyOfFinitePresentation) he hVfp
     exact ⟨C, hCci, ⟨locallyOfFinitePresentation_of_comp C.arrow (F.map u), inferInstance,
       inferInstance⟩, hVC⟩
   obtain ⟨C, hCci, hCfp, hWC⟩ := hfpC hW hWfp
@@ -467,11 +469,11 @@ theorem exists_preimage_eq_of_preimage_eq_limit (hfp : IsFinitePresentation B S 
           ((Subobject.pullback (F.map (stageSnd B S hS g'.left u))).obj D) :=
     fun g' _ _ hVD => preimage_preimage_eq_subschemePoints_pullback B S hS _ _
       (fibreProductChart_comp_schemeBaseChangeMap B S hS f φ u hu g').symm hVD
-  have himm : ∀ {Z : Scheme.{u}} (t : Z ⟶ F.obj U) {D : Subobject (F.obj U)},
+  have himm : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (t : Z ⟶ F.obj U) {D : Subobject (F.obj U)},
       _root_.AlgebraicGeometry.IsClosedImmersion D.arrow →
       _root_.AlgebraicGeometry.IsClosedImmersion ((Subobject.pullback t).obj D).arrow :=
     fun t D hD => MorphismProperty.of_isPullback (Subobject.isPullback t D) hD
-  have hfpb : ∀ {Z : Scheme.{u}} (t : Z ⟶ F.obj U) {D : Subobject (F.obj U)},
+  have hfpb : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (t : Z ⟶ F.obj U) {D : Subobject (F.obj U)},
       FinitePresentation D.arrow → FinitePresentation ((Subobject.pullback t).obj D).arrow :=
     fun t D hD =>
       have hp := Subobject.isPullback t D
@@ -491,8 +493,8 @@ theorem exists_preimage_eq_of_preimage_eq_limit (hfp : IsFinitePresentation B S 
   let N := pullbackDiagram E i (F.map u)
   let cN := pullbackCone E cS i (F.map u)
   have hN : IsLimit cN := isLimitPullbackCone E cS hc i (F.map u)
-  have hNaff : ∀ j : Over i, IsAffine (N.obj j) := fun j => by
-    change IsAffine (pullback (E.map j.hom) (F.map u)); infer_instance
+  have hNaff : ∀ j : Over i, AlgebraicGeometry.IsAffine (N.obj j) := fun j => by
+    change AlgebraicGeometry.IsAffine (Limits.pullback (E.map j.hom) (F.map u)); infer_instance
   let j₀ : Over i := Over.mk (𝟙 i)
   let Cj₀ : Subobject (N.obj j₀) :=
     (Subobject.pullback (F.map (stageSnd B S hS (Dy.map j₀.hom).left u))).obj C
@@ -539,3 +541,4 @@ end Limit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -45,11 +45,13 @@ differential graded category occurs.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
-open CochainComplex.HomComplex
+open _root_.CochainComplex.HomComplex
 
 universe v u
 
@@ -136,3 +138,4 @@ theorem dgShiftAxiomBIso_roundTripCoherent (B : Type u) [Category.{v} B] [Preadd
   exact h1.trans (congrArg Cochain.ofHom h2)
 
 end CochainComplex
+end Stacks

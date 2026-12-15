@@ -58,10 +58,11 @@ cokernel of any map it kills — and no ideal product has to be computed.
 * [Stacks Project, Tag 08M4](https://stacks.math.columbia.edu/tag/08M4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap multiplicationMap reductionTensorMap
   multiplicationMap_eq_of_tmul reductionTensorMap_tmul tensorRight_map_tmul)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
@@ -468,7 +469,7 @@ private theorem isIso_canonicalFirstFactor_iff_isIso_right_route :
               i.toToposHom).obj X.O)).flip.obj F).obj
             hi.I)) :=
   ⟨fun h ↦ IsIso.comp_isIso' (isIso_reductionTensorMapBaseStructureRestrict i t f f' ht comm F)
-      (IsIso.comp_isIso' (Functor.isIso_map_of_isIso (SheafOfModules.restrictScalars
+      (IsIso.comp_isIso' (CategoryTheory.Functor.isIso_map_of_isIso (SheafOfModules.restrictScalars
           (Stacks.FlatChangeOfRings.ringSheafMap (inverseImageBaseReduction t f'))) _ h)
         (isIso_squareTransport_idealTensor i t f f' hi comm F)),
     fun h ↦ isIso_of_isIso_restrictScalars_map
@@ -510,7 +511,7 @@ theorem isIso_tensor_pullbackBaseIdealMap_iff_isIso_canonicalFirstFactor :
               ((SheafOfModules.restrictScalars (ringMap i.fSharp)).obj F) F (𝟙 _))) :=
   ⟨fun h ↦ IsIso.comp_isIso'
         (Stacks.FlatChangeOfRings.isIso_cancelExtendScalarsTensorMap f'.fSharpInverseImage _ _)
-        (Functor.isIso_map_of_isIso (SheafOfModules.restrictScalars
+        (CategoryTheory.Functor.isIso_map_of_isIso (SheafOfModules.restrictScalars
           (Stacks.FlatChangeOfRings.ringSheafMap f'.fSharpInverseImage)) _
           (IsIso.comp_isIso' h (isIso_reductionTensorMapStructureRestrict i hi F))),
       fun h ↦ AlgebraicGeometry.RingedSpaceThickening.isIso_of_isIso_comp_right _ _
@@ -530,3 +531,4 @@ end Square
 end Deformation.ToposThickening
 
 end
+end Stacks

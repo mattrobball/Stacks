@@ -39,7 +39,7 @@ hypothesis `hiso`.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open StacksDraft.StupidTruncation HomologicalComplex ComplexShape
+open _root_.Stacks.StacksDraft.StupidTruncation HomologicalComplex ComplexShape
 
 namespace Stacks.DerivedCategory.BoundedInduction
 

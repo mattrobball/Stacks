@@ -23,15 +23,17 @@ in schemes over `S`, which is the form the hypotheses of Stacks 0DT9 take.
 * `AlgebraicGeometry.Space.comp_eq_of_forall_site`: the transfer.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) {S : Scheme.{u}} (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : C.Contains S)
 
 /-- **An equational implication tested on objects of the site holds on all schemes over `S`.** -/
 theorem comp_eq_of_forall_site {V U U' : BigFppfOver C S hS} (X Y : V ⟶ U) (X' Y' : V ⟶ U')
@@ -67,3 +69,4 @@ theorem comp_eq_of_forall_site {V U U' : BigFppfOver C S hS} (X Y : V ⟶ U) (X'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

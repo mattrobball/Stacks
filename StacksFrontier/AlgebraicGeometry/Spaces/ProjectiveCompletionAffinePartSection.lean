@@ -34,26 +34,28 @@ on the scheme is one. On the presenting chart `U` of `X`, the readings of the pr
 * [Stacks Project, Tag 01NS](https://stacks.math.columbia.edu/tag/01NS)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_representedSmallEtaleModuleEquivalence_functor
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A map of quasi-coherent modules on a representable algebraic space whose reading on the
 scheme is an isomorphism is an isomorphism.** -/
 theorem isIso_of_isIso_representedZariski_map {T : BigFppfOver B S hS}
     {M N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (f : M ⟶ N)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (f : M ⟶ N)
     (hf : IsIso ((SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
         ((representedSmallEtaleModuleEquivalence B S hS T).inverse.map f))) :
@@ -194,3 +196,4 @@ end Completion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

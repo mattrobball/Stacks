@@ -49,15 +49,15 @@ namespace TotalChowClass
 
 /-- **The power sums of classes of `K_0(Vect(X))` commute with base change**: `P_p(α)` on `X`
 and `P_p(α')` on `X'` are compatible with base change, `α'` the pullback of `α` to `X'`. -/
-theorem baseChangeCompatible_powerSumKHom (p : ℕ) (a : VectorBundleKZero X) :
+theorem baseChangeCompatible_powerSumKHom (p : ℕ) (a : AlgebraicGeometry.VectorBundleKZero X) :
     BaseChangeCompatible (powerSumKHom B.base sX p a)
       (powerSumKHom B.baseChange (pullback.snd sX B.g) p
-        (VectorBundleKZero.pullback (pullback.fst sX B.g) a)) := by
+        (AlgebraicGeometry.VectorBundleKZero.pullback (pullback.fst sX B.g) a)) := by
   induction a using induction_on_classOf with
   | hclass M hM =>
     have := hM
     have := isFiniteLocallyFree_pullbackObj M (pullback.fst sX B.g)
-    rw [VectorBundleKZero.pullback_classOf, powerSumKHom_classOf, powerSumKHom_classOf]
+    rw [AlgebraicGeometry.VectorBundleKZero.pullback_classOf, powerSumKHom_classOf, powerSumKHom_classOf]
     exact baseChangeCompatible_powerSumOfFiniteLocallyFree B sX M _ (Iso.refl _) p
   | hzero => simpa using BaseChangeCompatible.zero
   | hadd a b ha hb => simpa using ha.add hb
@@ -97,14 +97,14 @@ theorem rationalBaseChangeChowPullback_of_tmul (n : ℤ) (r : ℚ) (α : chowGro
     AddMonoidHom.coe_toIntLinearMap, DirectSum.lof_eq_of]
 
 /-- **Base change commutes with `ch_p(α) ∩ -`** on `CH_*(X) ⊗ 𝐐`, for `α ∈ K_0(Vect(X))`. -/
-theorem rationalBaseChangeChowPullback_rationalChowCap (a : VectorBundleKZero X) (p : ℕ)
+theorem rationalBaseChangeChowPullback_rationalChowCap (a : AlgebraicGeometry.VectorBundleKZero X) (p : ℕ)
     (x : CHQ(B.base, sX)) :
     rationalBaseChangeChowPullback B sX
         (rationalChowCap B.base (gysinSystemOfInvertible B.base) sX p
           (chernCharacterVectorBundle B.base sX a p) x) =
       rationalChowCap B.baseChange (gysinSystemOfInvertible B.baseChange) (pullback.snd sX B.g) p
         (chernCharacterVectorBundle B.baseChange (pullback.snd sX B.g)
-          (VectorBundleKZero.pullback (pullback.fst sX B.g) a) p)
+          (AlgebraicGeometry.VectorBundleKZero.pullback (pullback.fst sX B.g) a) p)
         (rationalBaseChangeChowPullback B sX x) := by
   have h := TotalChowClass.baseChangeCompatible_powerSumKHom B sX p a
   induction x using DirectSum.induction_on with
@@ -127,22 +127,22 @@ theorem rationalBaseChangeChowPullback_chernCharacterCap
     (hX : BddBelow (Set.range (relativeDimension B.base.dimensionFunction sX)))
     (hX' : BddBelow (Set.range
       (relativeDimension B.baseChange.dimensionFunction (pullback.snd sX B.g))))
-    (a : VectorBundleKZero X) (β : CHQ(B.base, sX)) :
+    (a : AlgebraicGeometry.VectorBundleKZero X) (β : CHQ(B.base, sX)) :
     rationalBaseChangeChowPullback B sX (chernCharacterCap B.base sX a β) =
       chernCharacterCap B.baseChange (pullback.snd sX B.g)
-        (VectorBundleKZero.pullback (pullback.fst sX B.g) a)
+        (AlgebraicGeometry.VectorBundleKZero.pullback (pullback.fst sX B.g) a)
         (rationalBaseChangeChowPullback B sX β) := by
   obtain ⟨lo, hlo⟩ := hX
   obtain ⟨lo', hlo'⟩ := hX'
   have hX₁ : ∀ x : X, lo ≤ relativeDimension B.base.dimensionFunction sX x :=
     fun x => hlo ⟨x, rfl⟩
-  have hX₂ : ∀ x : (pullback sX B.g : Scheme.{u}),
+  have hX₂ : ∀ x : (Limits.pullback sX B.g : Scheme.{u}),
       lo' ≤ relativeDimension B.baseChange.dimensionFunction (pullback.snd sX B.g) x :=
     fun x => hlo' ⟨x, rfl⟩
   refine LinearMap.congr_fun (f := rationalBaseChangeChowPullback B sX ∘ₗ
       chernCharacterCap B.base sX a)
     (g := chernCharacterCap B.baseChange (pullback.snd sX B.g)
-        (VectorBundleKZero.pullback (pullback.fst sX B.g) a) ∘ₗ
+        (AlgebraicGeometry.VectorBundleKZero.pullback (pullback.fst sX B.g) a) ∘ₗ
       rationalBaseChangeChowPullback B sX) (DirectSum.linearMap_ext ℚ fun k => ?_) β
   refine LinearMap.ext fun t => ?_
   set N : ℕ := (k - lo).toNat + (k + B.c - lo').toNat
@@ -164,10 +164,10 @@ theorem rationalBaseChangeChowPullback_rationalChernCharacterCap
     (hX : BddBelow (Set.range (relativeDimension B.base.dimensionFunction sX)))
     (hX' : BddBelow (Set.range
       (relativeDimension B.baseChange.dimensionFunction (pullback.snd sX B.g))))
-    (x : ℚ ⊗[ℤ] VectorBundleKZero X) (β : CHQ(B.base, sX)) :
+    (x : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X) (β : CHQ(B.base, sX)) :
     rationalBaseChangeChowPullback B sX (rationalChernCharacterCap B.base sX x β) =
       rationalChernCharacterCap B.baseChange (pullback.snd sX B.g)
-        ((VectorBundleKZero.pullback (pullback.fst sX B.g)).toIntLinearMap.baseChange ℚ x)
+        ((AlgebraicGeometry.VectorBundleKZero.pullback (pullback.fst sX B.g)).toIntLinearMap.baseChange ℚ x)
         (rationalBaseChangeChowPullback B sX β) := by
   induction x using TensorProduct.inductionOn with
   | tmul r a =>

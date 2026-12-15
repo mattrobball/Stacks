@@ -35,15 +35,17 @@ factor.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {ι : Type v} {ι' : Type w}
 variable {X : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 variable {X' : ι' → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -114,17 +116,17 @@ over `T`. -/
 private def componentProjection (D : DescentData f hT hX)
     (P : PulledBackDatum f f' hT hX hT' hX' α gᵢ D) (i : ι') :
     (Over.map g).obj (component f' hT' hX' P.datum i) ⟶ component f hT hX D (α i) :=
-  overStructureProjection (f (α i)) (f' i) g (gᵢ i) (commα i) (D.obj (α i)) (P.datum.obj i)
+  CategoryTheory.overStructureProjection (f (α i)) (f' i) g (gᵢ i) (commα i) (D.obj (α i)) (P.datum.obj i)
     (P.objMap i) (P.obj_isPullback i)
 
 /-- The component pullback square, as a base-change square for the structure maps. -/
 private def componentLift (D : DescentData f hT hX)
     (P : PulledBackDatum f f' hT hX hT' hX' α gᵢ D) (i : ι') :
-    BaseChangeSquare (Over.map g) (structureMap (f (α i)) (D.obj (α i)))
+    CategoryTheory.BaseChangeSquare (Over.map g) (structureMap (f (α i)) (D.obj (α i)))
       (structureMap (f' i) (P.datum.obj i))
       (componentProjection f f' hT hX hT' hX' α g gᵢ commα D P i)
       (baseProjection f f' α g gᵢ commα i) :=
-  overBaseChangeSquare (f (α i)) (f' i) g (gᵢ i) (commα i) (D.obj (α i)) (P.datum.obj i)
+  CategoryTheory.overBaseChangeSquare (f (α i)) (f' i) g (gᵢ i) (commα i) (D.obj (α i)) (P.datum.obj i)
     (P.objMap i) (P.obj_isPullback i)
 
 /-- The move operation of a pulled-back datum is the base change of the move operation of the
@@ -141,13 +143,13 @@ private lemma projection_move (D : DescentData f hT hX)
         ((Over.map g).map v ≫ componentProjection f f' hT hX hT' hX' α g gᵢ commα D P i)
         ((Over.map g).map y ≫ baseProjection f f' α g gᵢ commα j)).left =
       (prod.lift v y).left ≫ P.gluingSourceMap i j := by
-    apply Over.prod_left_ext
+    apply CategoryTheory.Over.prod_left_ext
     · rw [Category.assoc, P.gluingSource_fst, ← Over.comp_left, prod.lift_fst]
       simp only [Over.comp_left, Over.map_map_left, componentProjection,
-        overStructureProjection_left]
+        CategoryTheory.overStructureProjection_left]
       rw [← Category.assoc, ← Over.comp_left, prod.lift_fst]
     · rw [Category.assoc, P.gluingSource_snd, ← Over.comp_left, prod.lift_snd]
-      simp only [Over.comp_left, Over.map_map_left, baseProjection, overStructureBase_left]
+      simp only [Over.comp_left, Over.map_map_left, baseProjection, CategoryTheory.overStructureBase_left]
       rw [← Category.assoc, ← Over.comp_left, prod.lift_snd]
   have hg := P.gluing_comm i j
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at hg
@@ -249,7 +251,7 @@ private lemma comparison_comp (D : DescentData f hT hX)
     (Q : PulledBackDatum f f' hT hX hT' hX' β hᵢ D) (i : ι') :
     comparison f f' hT hX hT' hX' α β g gᵢ hᵢ commα commβ D P Q i ≫
       comparison f f' hT hX hT' hX' β α g hᵢ gᵢ commβ commα D Q P i = 𝟙 _ := by
-  refine Over.map_injective (f' i) ?_
+  refine CategoryTheory.Over.map_injective (f' i) ?_
   rw [Functor.map_comp, CategoryTheory.Functor.map_id]
   refine (componentLift f f' hT hX hT' hX' α g gᵢ commα D P i).hom_ext _ _ ?_ ?_
   · rw [comp_comparison_projection, comparison_projection, structureMap_naturality,
@@ -288,7 +290,7 @@ private lemma comparison_naturality {D E : DescentData f hT hX} (φ : D ⟶ E)
       comparisonHom f f' hT hX hT' hX' α β g gᵢ hᵢ commα commβ D P Q ≫ n := by
   apply DescentData.Hom.ext
   funext i
-  refine Over.map_injective (f' i) ?_
+  refine CategoryTheory.Over.map_injective (f' i) ?_
   change (Over.map (f' i)).map (m.hom i ≫
       comparison f f' hT hX hT' hX' α β g gᵢ hᵢ commα commβ E R U i) =
     (Over.map (f' i)).map (
@@ -350,9 +352,10 @@ public def pullbackFunctorIso :
       (pullbackDatum f f' hT hX hT' hX' β hᵢ D g commβ) i).left ≫
       (pullbackDatum f f' hT hX hT' hX' β hᵢ D g commβ).objMap i = _
     simpa only [DescentData.transport_move, Over.comp_left, Over.map_map_left,
-      componentProjection, overStructureProjection_left, Over.homMk_left, eqToHom_refl,
+      componentProjection, CategoryTheory.overStructureProjection_left, Over.homMk_left, eqToHom_refl,
       Category.id_comp] using hc)
 
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

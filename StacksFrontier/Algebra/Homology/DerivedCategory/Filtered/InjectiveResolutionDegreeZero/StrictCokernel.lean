@@ -13,11 +13,12 @@ filtered objects together with its filtration, its graded pieces and the short e
 they form.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
-open CategoryTheory Limits Opposite HomologicalComplex
+open _root_.CategoryTheory Limits Opposite _root_.HomologicalComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -25,8 +26,9 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 section FilteredInjectiveResolutionDegreeZero
 
 namespace CochainComplex.FilteredInjective.Resolution
+open scoped _root_.CochainComplex
 
-open CategoryTheory Limits Opposite CategoryTheory.FilteredObject
+open _root_.CategoryTheory Limits Opposite _root_.CategoryTheory.FilteredObject
 
 section Auxiliary
 
@@ -49,7 +51,7 @@ private lemma isZero_X_of_isZero {Z : CochainComplex 𝒜 ℤ} (hZ : IsZero Z) (
 
 /-- The filtration of a filtered complex with finite filtration is finite in every degree. -/
 private lemma isFinite_eval {K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ}
-    (hK : K.filtration.IsFinite) (n : ℤ) : (evalFil K n).filtration.IsFinite := by
+    (hK : (CategoryTheory.Filtration.IsFinite K.filtration)) (n : ℤ) : (CategoryTheory.Filtration.IsFinite (evalFil K n).filtration) := by
   refine .of_exists ?_ ?_
   · obtain ⟨p, hp⟩ := hK.exists_isIso_ι
     refine ⟨p, ?_⟩
@@ -142,12 +144,12 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 /-- A finite filtration has a pair of bounds: an index `a` at which it exhausts its ambient object
 and an index `b + 1 > a` at which it vanishes. This is the `a ≤ b` with which the source's
 construction of a filtered injective object begins. -/
-private lemma exists_bounds {X : 𝒜} (F : Filtration X ℤᵒᵖ) (hF : F.IsFinite) :
+private lemma exists_bounds {X : 𝒜} (F : Filtration X ℤᵒᵖ) (hF : (CategoryTheory.Filtration.IsFinite F)) :
     ∃ a b : ℤ, a ≤ b ∧ IsIso (F.ι.app (op a)) ∧ IsZero (F.obj (op (b + 1))) := by
   obtain ⟨p, hp⟩ := hF.exists_isIso_ι
   obtain ⟨q, hq⟩ := hF.exists_isZero_obj
-  exact ⟨min p q, max p q, min_le_max, Filtration.isIso_ι_app_of_le F (min_le_left p q) hp,
-    Filtration.isZero_obj_of_le F (le_trans (le_max_right p q) (Int.le_add_one le_rfl)) hq⟩
+  exact ⟨min p q, max p q, min_le_max, CategoryTheory.Filtration.isIso_ι_app_of_le F (min_le_left p q) hp,
+    CategoryTheory.Filtration.isZero_obj_of_le F (le_trans (le_max_right p q) (Int.le_add_one le_rfl)) hq⟩
 
 /-- The `i`-th step of the quotient filtration on the cokernel of a strict morphism `u : A ⟶ I` of
 filtered objects: the image of `F^i I` in `Coker(u)`, realised as `F^i I / F^i A` and included in
@@ -170,7 +172,7 @@ public lemma cokernelStep_naturality {A I : FilteredObject 𝒜 ℤᵒᵖ} (u : 
         (u.natTrans.naturality f) ≫ cokernelStep u j = cokernelStep u i := by
   apply coequalizer.hom_ext
   simp only [cokernelStep, cokernel.π_desc_assoc, cokernel.π_desc, Category.assoc]
-  rw [← Category.assoc, Filtration.diagram_map_comp_ι_app]
+  rw [← Category.assoc, CategoryTheory.Filtration.diagram_map_comp_ι_app]
 
 /-- The quotient filtration on the cokernel of a strict morphism `u : A ⟶ I` of filtered objects:
 the subobject `F^i Coker(u) = F^i I / F^i A` of `Coker(u)`, functorially in `i`. -/
@@ -237,7 +239,7 @@ private lemma comp_cokernelπ_hom {A I : FilteredObject 𝒜 ℤᵒᵖ} (u : A �
 /-- The quotient filtration of the cokernel of a strict morphism between finitely filtered objects
 is again finite. -/
 lemma cokernelObj_filtration_isFinite {A I : FilteredObject 𝒜 ℤᵒᵖ} (u : A ⟶ I)
-    [IsStrictHom u] (hI : I.filtration.IsFinite) : (cokernelObj u).filtration.IsFinite := by
+    [IsStrictHom u] (hI : (CategoryTheory.Filtration.IsFinite I.filtration)) : (CategoryTheory.Filtration.IsFinite (cokernelObj u).filtration) := by
   refine .of_exists ?_ ?_
   · obtain ⟨p, hp⟩ := hI.exists_isIso_ι
     refine ⟨p, ?_⟩
@@ -261,13 +263,13 @@ private lemma isPullback_diagram_map {A I : FilteredObject 𝒜 ℤᵒᵖ} (u : 
       (u.natTrans.app (op (p + 1))) (u.natTrans.app (op p))
       (I.filtration.diagram.map (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op) := by
   refine IsPullback.of_right ?_ (u.natTrans.naturality _) (IsStrictHom.isPullback u (op p)).flip
-  rw [Filtration.diagram_map_comp_ι_app, Filtration.diagram_map_comp_ι_app]
+  rw [CategoryTheory.Filtration.diagram_map_comp_ι_app, CategoryTheory.Filtration.diagram_map_comp_ι_app]
   exact (IsStrictHom.isPullback u (op (p + 1))).flip
 
 /-- **Stacks 0127, the injective half.** The graded pieces of a strict morphism of filtered objects
 are monomorphisms. -/
 private lemma mono_gradedPiece_map {A I : FilteredObject 𝒜 ℤᵒᵖ} (u : A ⟶ I) [IsStrictHom u]
-    (p : ℤ) : Mono ((gr p).map u) :=
+    (p : ℤ) : Mono ((CategoryTheory.FilteredObject.gr p).map u) :=
   Abelian.mono_cokernel_map_of_isPullback (isPullback_diagram_map u p)
 
 /-! ### Cokernels commute with cokernels -/
@@ -309,8 +311,8 @@ private lemma π_comp_cokernelObj_diagram_map {A I : FilteredObject 𝒜 ℤᵒ�
 `gr^p I ⟶ gr^p Coker(u)` is a cokernel of `gr^p A ⟶ gr^p I`. -/
 private noncomputable def isColimit_cokernelCofork_gradedPiece_cokernelπ
     {A I : FilteredObject 𝒜 ℤᵒᵖ} (u : A ⟶ I) [IsStrictHom u] (p : ℤ)
-    (w : (gr p).map u ≫ (gr p).map (cokernelπ u) = 0) :
-    IsColimit (CokernelCofork.ofπ ((gr p).map (cokernelπ u)) w) :=
+    (w : (CategoryTheory.FilteredObject.gr p).map u ≫ (CategoryTheory.FilteredObject.gr p).map (cokernelπ u) = 0) :
+    IsColimit (CokernelCofork.ofπ ((CategoryTheory.FilteredObject.gr p).map (cokernelπ u)) w) :=
   isColimit_cokernelCofork_of_cokernel_π
     (π₁ := cokernel.π (u.natTrans.app (op (p + 1))))
     (π_comp_cokernelObj_diagram_map u _) (cokernel.π_desc _ _ _) (cokernel.π_desc _ _ _) w
@@ -321,7 +323,7 @@ graded pieces in every degree. -/
 @[ega "IV 19.6.1" "more general"]
 lemma shortExact_gradedPiece_cokernelπ {A I : FilteredObject 𝒜 ℤᵒᵖ} (u : A ⟶ I)
     [IsStrictHom u] (p : ℤ)
-    (w : (gr p).map u ≫ (gr p).map (cokernelπ u) = 0) :
+    (w : (CategoryTheory.FilteredObject.gr p).map u ≫ (CategoryTheory.FilteredObject.gr p).map (cokernelπ u) = 0) :
     (ShortComplex.mk _ _ w).ShortExact where
   exact := ShortComplex.exact_of_g_is_cokernel _
     (isColimit_cokernelCofork_gradedPiece_cokernelπ u p w)
@@ -355,15 +357,15 @@ private lemma exact_of_eq {X Y Z : 𝒜} {f f' : X ⟶ Y} {g g' : Y ⟶ Z} {h : 
 /-- The composite `gr^p A ⟶ gr^p I ⟶ gr^p Coker(u)` vanishes. -/
 lemma gradedPiece_map_comp_cokernelπ {A I : FilteredObject 𝒜 ℤᵒᵖ} (u : A ⟶ I)
     [IsStrictHom u] (p : ℤ) :
-    (gr p).map u ≫ (gr p).map (cokernelπ u) = 0 := by
-  rw [← cancel_epi (grMapπ (succHom p) A), comp_zero, ← Category.assoc, grMapπ_map,
-    Category.assoc, grMapπ_map, ← Category.assoc,
+    (CategoryTheory.FilteredObject.gr p).map u ≫ (CategoryTheory.FilteredObject.gr p).map (cokernelπ u) = 0 := by
+  rw [← cancel_epi (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) A), comp_zero, ← Category.assoc, CategoryTheory.FilteredObject.grMapπ_map,
+    Category.assoc, CategoryTheory.FilteredObject.grMapπ_map, ← Category.assoc,
     natTrans_app_comp_cokernelπ_natTrans_app, zero_comp]
 
 /-- **Stacks 0127, the surjectivity half.** The graded pieces of the projection onto the cokernel
 of a strict morphism of filtered objects are epimorphisms. -/
 private lemma epi_gradedPiece_map_cokernelπ {A I : FilteredObject 𝒜 ℤᵒᵖ} (u : A ⟶ I)
-    [IsStrictHom u] (p : ℤ) : Epi ((gr p).map (cokernelπ u)) :=
+    [IsStrictHom u] (p : ℤ) : Epi ((CategoryTheory.FilteredObject.gr p).map (cokernelπ u)) :=
   Cofork.IsColimit.epi
     (isColimit_cokernelCofork_gradedPiece_cokernelπ u p (gradedPiece_map_comp_cokernelπ u p))
 
@@ -374,3 +376,4 @@ end CochainComplex.FilteredInjective.Resolution
 end FilteredInjectiveResolutionDegreeZero
 
 end
+end Stacks

@@ -94,13 +94,15 @@ sources it comes with.
 * [Stacks Project, Tag 0D05](https://stacks.math.columbia.edu/tag/0D05)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w' w v u
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type*} [Category* C] (J : GrothendieckTopology C) (Q : C → Prop)
   (hQ : ∀ X : C, ∃ (I : Type w) (Y : I → C) (g : ∀ i, Y i ⟶ X),
@@ -113,7 +115,7 @@ covering family whose sources satisfy `Q`**, provided the objects satisfying `Q`
 object.  The arrows of the sieve with source satisfying `Q` generate a covering sieve, a finite
 subfamily of that one still covers, and each of its members factors through one of the retained
 arrows; the arrows factored through form the required family. -/
-theorem exists_finite_ofArrows_le {X : C} (hX : J.HasFiniteSubcovering X) (S : Sieve X)
+theorem exists_finite_ofArrows_le {X : C} (hX : (HasFiniteSubcovering J X)) (S : Sieve X)
     (hS : S ∈ J X) :
     ∃ (n : ℕ) (Y : Fin n → C) (g : ∀ i, Y i ⟶ X), (∀ i, Q (Y i)) ∧ (∀ i, S (g i)) ∧
       Sieve.ofArrows Y g ∈ J X := by
@@ -128,23 +130,24 @@ theorem exists_finite_ofArrows_le {X : C} (hX : J.HasFiniteSubcovering X) (S : S
 end CategoryTheory.GrothendieckTopology
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
 /-- The image in schemes of a selected covering family is an fppf covering family. -/
-private theorem _root_.AlgebraicGeometry.BigFppfSite.ofArrows_inclusion_mem_fppfPrecoverage
+private theorem _root_.Stacks.AlgebraicGeometry.BigFppfSite.ofArrows_inclusion_mem_fppfPrecoverage
     (B : BigFppfSite.{u}) {T : B.Schemes} {E : PreZeroHypercover.{u + 1} T}
     (hE : B.IsCovering ⟨T, E⟩) :
     Presieve.ofArrows (fun i => B.inclusion.obj (E.X i)) (fun i => B.inclusion.map (E.f i)) ∈
-      Scheme.fppfPrecoverage (B.inclusion.obj T) := by
+      AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj T) := by
   have h := hE.1
   rwa [IsFppfCovering, Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map,
     PreZeroHypercover.presieve₀] at h
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- A morphism into the image of an object of a category fibred in groupoids lifts to a morphism
 whose image is that morphism up to an equality of sources. -/
-private theorem exists_lift_map_eq_eqToHom_comp (hp : p.IsFiberedInGroupoids) {w : 𝒳}
+private theorem exists_lift_map_eq_eqToHom_comp (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {w : 𝒳}
     {X : BigFppfOver B S hS} (c : X ⟶ p.obj w) :
     ∃ (z : 𝒳) (ψ : z ⟶ w) (h : p.obj z = X), p.map ψ = eqToHom h ≫ c := by
   obtain ⟨z, ψ, hψ⟩ := hp.exists_lift c w rfl
@@ -154,7 +157,7 @@ private theorem exists_lift_map_eq_eqToHom_comp (hp : p.IsFiberedInGroupoids) {w
 /-- Every object of the associated fppf site carries a covering family by affine objects which
 is, up to equalities of sources, the image of a covering family of the big site whose image in
 schemes is fppf. -/
-private theorem exists_affine_ofArrows_aux (hp : p.IsFiberedInGroupoids) (W : 𝒳) :
+private theorem exists_affine_ofArrows_aux (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (W : 𝒳) :
     ∃ (I : Type (u + 1)) (y : I → 𝒳) (φ : ∀ j, y j ⟶ W),
       (∀ j, IsAffineOver B S hS (p.obj (y j))) ∧
         Sieve.ofArrows y φ ∈ BigFppfOver.associatedTopology B S hS p .fppf W ∧
@@ -162,20 +165,20 @@ private theorem exists_affine_ofArrows_aux (hp : p.IsFiberedInGroupoids) (W : �
           (∀ j, p.map (φ j) = eqToHom (hdom j) ≫ g j) ∧
             Presieve.ofArrows (fun j => (BigFppfOver.toScheme B S hS).obj (X j))
                 (fun j => (BigFppfOver.toScheme B S hS).map (g j)) ∈
-              Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj W)) := by
+              AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj W)) := by
   classical
   obtain ⟨V, hV, hVU⟩ := exists_isCovering_tautologicallyEquivalent_openCover B
     (p.obj W).left (B.inclusion.obj (p.obj W).left).affineOpenCover.openCover
   obtain ⟨-, β, hβ⟩ := hVU
-  have hVaff : ∀ j, IsAffine (B.inclusion.obj (V.X j)) := by
+  have hVaff : ∀ j, AlgebraicGeometry.IsAffine (B.inclusion.obj (V.X j)) := by
     intro j
     obtain ⟨e, -⟩ := hβ j
-    have : IsAffine
+    have : AlgebraicGeometry.IsAffine
         ((B.inclusion.obj (p.obj W).left).affineOpenCover.openCover.X (β j)) := by
-      change IsAffine (Spec ((B.inclusion.obj (p.obj W).left).affineOpenCover.X (β j)))
-      exact isAffine_Spec _
+      change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec ((B.inclusion.obj (p.obj W).left).affineOpenCover.X (β j)))
+      exact AlgebraicGeometry.isAffine_Spec _
     have hIso : IsIso e.hom := e.isIso_hom
-    exact @IsAffine.of_isIso _ _ e.hom hIso inferInstance
+    exact @AlgebraicGeometry.IsAffine.of_isIso _ _ e.hom hIso inferInstance
   let Vobj (j : V.I₀) : BigFppfOver B S hS := Over.mk (V.f j ≫ (p.obj W).hom)
   let vmap (j : V.I₀) : Vobj j ⟶ p.obj W := Over.homMk (V.f j)
   have hBcover : Sieve.ofArrows Vobj vmap ∈
@@ -193,10 +196,10 @@ private theorem exists_affine_ofArrows_aux (hp : p.IsFiberedInGroupoids) (W : �
   have hfib : p.IsFibered := hp.isFibered
   refine ⟨V.I₀, y, φ, fun j => ?_, ?_, Vobj, vmap, hdom, hmapφ,
     B.ofArrows_inclusion_mem_fppfPrecoverage hV⟩
-  · change IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y j)))
+  · change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y j)))
     rw [hdom j]
     exact hVaff j
-  · refine (Functor.isInheritedTopology_inheritedTopology p
+  · refine (CategoryTheory.Functor.isInheritedTopology_inheritedTopology p
       (BigFppfOver.baseOverTopology B S hS .fppf) y φ hcart).2 ?_
     refine (BigFppfOver.baseOverTopology B S hS .fppf).superset_covering ?_ hBcover
     intro Z g hg
@@ -211,7 +214,7 @@ combinatorial representative inside the chosen size-bounded category of schemes,
 site's covering families; lifting its members along `p` — possible because `p` is fibred in
 groupoids, which also makes every lift strongly cartesian — produces a covering family for the
 inherited topology whose members are affine. -/
-theorem exists_affine_ofArrows (hp : p.IsFiberedInGroupoids) (W : 𝒳) :
+theorem exists_affine_ofArrows (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (W : 𝒳) :
     ∃ (I : Type (u + 1)) (y : I → 𝒳) (φ : ∀ j, y j ⟶ W),
       (∀ j, IsAffineOver B S hS (p.obj (y j))) ∧
         Sieve.ofArrows y φ ∈ BigFppfOver.associatedTopology B S hS p .fppf W := by
@@ -221,7 +224,7 @@ theorem exists_affine_ofArrows (hp : p.IsFiberedInGroupoids) (W : 𝒳) :
 /-- **Every object of a slice of the associated fppf site carries a covering family by affine
 objects.**  The family of `AlgebraicGeometry.FibredSite.exists_affine_ofArrows` at the underlying
 object, each member equipped with the composite structure morphism. -/
-theorem exists_affine_ofArrows_over (hp : p.IsFiberedInGroupoids) (x : 𝒳) (W : Over x) :
+theorem exists_affine_ofArrows_over (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳) (W : Over x) :
     ∃ (I : Type (u + 1)) (Y : I → Over x) (a : ∀ j, Y j ⟶ W),
       (∀ j, IsAffineOver B S hS (p.obj (Y j).left)) ∧
         Sieve.ofArrows Y a ∈ ((BigFppfOver.associatedTopology B S hS p .fppf).over x) W := by
@@ -232,34 +235,34 @@ theorem exists_affine_ofArrows_over (hp : p.IsFiberedInGroupoids) (x : 𝒳) (W 
 
 /-- The covering families of the associated fppf site all of whose members have affine source. -/
 abbrev affinePrecoverage : Precoverage 𝒳 :=
-  (BigFppfOver.associatedTopology B S hS p .fppf).precoverageOfObjects
+  (CategoryTheory.GrothendieckTopology.precoverageOfObjects (BigFppfOver.associatedTopology B S hS p .fppf))
     fun x => IsAffineOver B S hS (p.obj x)
 
 /-- The covering families of a slice of the associated fppf site all of whose members have affine
 source. -/
 abbrev affinePrecoverageOver (x : 𝒳) : Precoverage (Over x) :=
-  ((BigFppfOver.associatedTopology B S hS p .fppf).over x).precoverageOfObjects
+  (CategoryTheory.GrothendieckTopology.precoverageOfObjects ((BigFppfOver.associatedTopology B S hS p .fppf).over x))
     fun W => IsAffineOver B S hS (p.obj W.left)
 
 /-- **The covering families by affine objects generate the inherited fppf topology.** -/
-theorem generates_affinePrecoverage (hp : p.IsFiberedInGroupoids) :
+theorem generates_affinePrecoverage (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     (affinePrecoverage B S hS p).Generates
       (BigFppfOver.associatedTopology B S hS p .fppf) :=
-  GrothendieckTopology.generates_precoverageOfObjects _ _ (exists_affine_ofArrows B S hS p hp)
+  CategoryTheory.GrothendieckTopology.generates_precoverageOfObjects _ _ (exists_affine_ofArrows B S hS p hp)
 
 /-- **The covering families by affine objects generate the inherited fppf topology of a
 slice.** -/
-theorem generates_affinePrecoverageOver (hp : p.IsFiberedInGroupoids) (x : 𝒳) :
+theorem generates_affinePrecoverageOver (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳) :
     (affinePrecoverageOver B S hS p x).Generates
       ((BigFppfOver.associatedTopology B S hS p .fppf).over x) :=
-  GrothendieckTopology.generates_precoverageOfObjects _ _
+  CategoryTheory.GrothendieckTopology.generates_precoverageOfObjects _ _
     (exists_affine_ofArrows_over B S hS p hp x)
 
 variable {A : Type*} [Category* A]
 
 /-- **A presheaf on the associated fppf site which satisfies the sheaf condition for the covering
 families by affine objects is a sheaf.** -/
-theorem isSheaf_of_isSheafFor_affine (hp : p.IsFiberedInGroupoids) (F : 𝒳ᵒᵖ ⥤ A)
+theorem isSheaf_of_isSheafFor_affine (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (F : 𝒳ᵒᵖ ⥤ A)
     (hF : ∀ ⦃W : 𝒳⦄ (R : Presieve W),
       Sieve.generate R ∈ BigFppfOver.associatedTopology B S hS p .fppf W →
       (∀ ⦃y : 𝒳⦄ (f : y ⟶ W), R f → IsAffineOver B S hS (p.obj y)) →
@@ -270,7 +273,7 @@ theorem isSheaf_of_isSheafFor_affine (hp : p.IsFiberedInGroupoids) (F : 𝒳ᵒ�
 /-- **A presheaf on a slice of the associated fppf site which satisfies the sheaf condition for
 the covering families by affine objects is a sheaf.**  This is the criterion a module whose
 sections are only computable over affine objects is proved to be a sheaf by. -/
-theorem isSheaf_over_of_isSheafFor_affine (hp : p.IsFiberedInGroupoids) (x : 𝒳)
+theorem isSheaf_over_of_isSheafFor_affine (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
     (F : (Over x)ᵒᵖ ⥤ A)
     (hF : ∀ ⦃W : Over x⦄ (R : Presieve W),
       Sieve.generate R ∈ ((BigFppfOver.associatedTopology B S hS p .fppf).over x) W →
@@ -285,7 +288,7 @@ the covering families of arrows with affine source is a sheaf.**  This is
 `AlgebraicGeometry.FibredSite.isSheaf_over_of_isSheafFor_affine` with the covering presieve
 presented as a family of arrows, which is the form in which the sheaf condition for a covering is
 verified. -/
-theorem isSheaf_over_of_isSheafFor_affine_ofArrows (hp : p.IsFiberedInGroupoids) (x : 𝒳)
+theorem isSheaf_over_of_isSheafFor_affine_ofArrows (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
     (F : (Over x)ᵒᵖ ⥤ A)
     (hF : ∀ (W : Over x) (I : Type (max v w)) (Y : I → Over x) (a : ∀ j, Y j ⟶ W),
       (∀ j, IsAffineOver B S hS (p.obj (Y j).left)) →
@@ -301,14 +304,14 @@ finite covering family of affine objects.**  An affine object has the finite sub
 (`AlgebraicGeometry.BigFppfOver.hasFiniteSubcovering_over_associatedTopology`), and the affine
 objects cover every object, so
 `CategoryTheory.GrothendieckTopology.exists_finite_ofArrows_le` applies. -/
-theorem exists_finite_affine_ofArrows_le_over (hp : p.IsFiberedInGroupoids) {x y : 𝒳} (f : y ⟶ x)
+theorem exists_finite_affine_ofArrows_le_over (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : 𝒳} (f : y ⟶ x)
     (hy : IsAffineOver B S hS (p.obj y)) (S' : Sieve (Over.mk f))
     (hS' : S' ∈ ((BigFppfOver.associatedTopology B S hS p .fppf).over x) (Over.mk f)) :
     ∃ (n : ℕ) (Y : Fin n → Over x) (a : ∀ i, Y i ⟶ Over.mk f),
       (∀ i, IsAffineOver B S hS (p.obj (Y i).left)) ∧ (∀ i, S' (a i)) ∧
         Sieve.ofArrows Y a ∈ ((BigFppfOver.associatedTopology B S hS p .fppf).over x)
           (Over.mk f) :=
-  GrothendieckTopology.exists_finite_ofArrows_le _
+  CategoryTheory.GrothendieckTopology.exists_finite_ofArrows_le _
     (fun W : Over x => IsAffineOver B S hS (p.obj W.left))
     (exists_affine_ofArrows_over B S hS p hp x)
     (BigFppfOver.hasFiniteSubcovering_over_associatedTopology B S hS p hp f hy) S' hS'
@@ -326,6 +329,7 @@ because the morphism is flat and the family is jointly surjective.  The statemen
 same refinements with the fppf condition of the refined family recorded. -/
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **Membership in the fppf precoverage transports along isomorphisms of the sources.**  The
 range of a morphism is unchanged by precomposing an isomorphism, and flatness and local finite
@@ -333,15 +337,15 @@ presentation are preserved by it.
 
 This is what carries the fppf condition of a family of morphisms of schemes across the equality
 of objects which a lift along a functor fibred in groupoids comes with. -/
-theorem mem_fppfPrecoverage_of_forall_eq_comp {T : Scheme.{u}} {I : Type w'}
-    {X X' : I → Scheme.{u}} {g : ∀ i, X i ⟶ T} {g' : ∀ i, X' i ⟶ T} (e : ∀ i, X' i ≅ X i)
+theorem mem_fppfPrecoverage_of_forall_eq_comp {T : AlgebraicGeometry.Scheme.{u}} {I : Type w'}
+    {X X' : I → AlgebraicGeometry.Scheme.{u}} {g : ∀ i, X i ⟶ T} {g' : ∀ i, X' i ⟶ T} (e : ∀ i, X' i ≅ X i)
     (he : ∀ i, g' i = (e i).hom ≫ g i)
-    (hg : Presieve.ofArrows X g ∈ Scheme.fppfPrecoverage T) :
-    Presieve.ofArrows X' g' ∈ Scheme.fppfPrecoverage T := by
-  rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at hg ⊢
+    (hg : Presieve.ofArrows X g ∈ AlgebraicGeometry.Scheme.fppfPrecoverage T) :
+    Presieve.ofArrows X' g' ∈ AlgebraicGeometry.Scheme.fppfPrecoverage T := by
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hg ⊢
   refine ⟨fun z => ?_, fun i => ?_⟩
   · obtain ⟨i, hi⟩ := hg.1 z
-    exact ⟨i, (mem_range_iff_of_surjective (g' i) (g i) (e i).hom (he i).symm z).2 hi⟩
+    exact ⟨i, (AlgebraicGeometry.mem_range_iff_of_surjective (g' i) (g i) (e i).hom (he i).symm z).2 hi⟩
   · have h1 := (hg.2 i).1
     have h2 := (hg.2 i).2
     rw [he i]
@@ -350,11 +354,11 @@ theorem mem_fppfPrecoverage_of_forall_eq_comp {T : Scheme.{u}} {I : Type w'}
 /-- **Membership in the fppf precoverage transports along a reindexing of the family.**  Composing
 the index with an equivalence changes neither the set of morphisms of the family nor the union of
 their ranges. -/
-theorem mem_fppfPrecoverage_of_equiv {T : Scheme.{u}} {I : Type w} {J : Type w'} (e : J ≃ I)
-    {X : I → Scheme.{u}} {g : ∀ i, X i ⟶ T}
-    (hg : Presieve.ofArrows X g ∈ Scheme.fppfPrecoverage T) :
-    Presieve.ofArrows (fun j => X (e j)) (fun j => g (e j)) ∈ Scheme.fppfPrecoverage T := by
-  rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at hg ⊢
+theorem mem_fppfPrecoverage_of_equiv {T : AlgebraicGeometry.Scheme.{u}} {I : Type w} {J : Type w'} (e : J ≃ I)
+    {X : I → AlgebraicGeometry.Scheme.{u}} {g : ∀ i, X i ⟶ T}
+    (hg : Presieve.ofArrows X g ∈ AlgebraicGeometry.Scheme.fppfPrecoverage T) :
+    Presieve.ofArrows (fun j => X (e j)) (fun j => g (e j)) ∈ AlgebraicGeometry.Scheme.fppfPrecoverage T := by
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hg ⊢
   refine ⟨fun z => ?_, fun j => hg.2 (e j)⟩
   obtain ⟨i, hi⟩ := hg.1 z
   exact ⟨e.symm i, by rwa [e.apply_symm_apply]⟩
@@ -362,6 +366,7 @@ theorem mem_fppfPrecoverage_of_equiv {T : Scheme.{u}} {I : Type w} {J : Type w'}
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **A covering sieve of a big fppf site contains a family whose image in schemes is an fppf
 covering family.**  A covering sieve contains a selected covering family
@@ -371,7 +376,7 @@ theorem exists_fppf_ofArrows_le (B : BigFppfSite.{u}) {T : B.Schemes} {Sv : Siev
     (hSv : Sv ∈ B.topology T) :
     ∃ (I : Type (u + 1)) (X : I → B.Schemes) (g : ∀ i, X i ⟶ T), (∀ i, Sv (g i)) ∧
       Presieve.ofArrows (fun i => B.inclusion.obj (X i)) (fun i => B.inclusion.map (g i)) ∈
-        Scheme.fppfPrecoverage (B.inclusion.obj T) := by
+        AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj T) := by
   obtain ⟨E, hE, hES⟩ := B.exists_isCovering_sieve₀_le hSv
   exact ⟨E.I₀, E.X, E.f, fun i => hES _ (Sieve.le_generate _ _ _ (Presieve.ofArrows.mk i)),
     B.ofArrows_inclusion_mem_fppfPrecoverage hE⟩
@@ -379,8 +384,9 @@ theorem exists_fppf_ofArrows_le (B : BigFppfSite.{u}) {T : B.Schemes} {Sv : Siev
 end AlgebraicGeometry.BigFppfSite
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A covering sieve of the big fppf category over a scheme contains a family whose image in
 schemes is an fppf covering family.**  The correspondence between sieves of a slice and sieves of
@@ -393,7 +399,7 @@ theorem exists_fppf_ofArrows_le_baseOverTopology {T : BigFppfOver B S hS} {Sv : 
     ∃ (I : Type (u + 1)) (X : I → BigFppfOver B S hS) (g : ∀ i, X i ⟶ T), (∀ i, Sv (g i)) ∧
       Presieve.ofArrows (fun i => (toScheme B S hS).obj (X i))
           (fun i => (toScheme B S hS).map (g i)) ∈
-        Scheme.fppfPrecoverage ((toScheme B S hS).obj T) := by
+        AlgebraicGeometry.Scheme.fppfPrecoverage ((toScheme B S hS).obj T) := by
   change Sv ∈ (B.topology.over (B.obj hS)) T at hSv
   rw [GrothendieckTopology.mem_over_iff] at hSv
   obtain ⟨I, X, g, hmem, hfppf⟩ := B.exists_fppf_ofArrows_le hSv
@@ -403,8 +409,9 @@ theorem exists_fppf_ofArrows_le_baseOverTopology {T : BigFppfOver B S hS} {Sv : 
 end AlgebraicGeometry.BigFppfOver
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- **A covering sieve of the associated fppf site contains a family whose image in schemes is an
@@ -415,14 +422,14 @@ of whose members factors through the image of a member of the first family; and 
 factorizations lifts along the structure functor, the fibred category being fibred in groupoids,
 to a morphism of the fibred category which lies in the sieve and whose image agrees with the fppf
 morphism up to the isomorphism of sources the lift comes with. -/
-theorem exists_fppf_ofArrows_le (hp : p.IsFiberedInGroupoids) {x : 𝒳} {Sv : Sieve x}
+theorem exists_fppf_ofArrows_le (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳} {Sv : Sieve x}
     (hSv : Sv ∈ BigFppfOver.associatedTopology B S hS p .fppf x) :
     ∃ (I : Type (u + 1)) (z : I → 𝒳) (φ : ∀ i, z i ⟶ x), (∀ i, Sv (φ i)) ∧
       Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (p.obj (z i)))
           (fun i => (BigFppfOver.toScheme B S hS).map (p.map (φ i))) ∈
-        Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj x)) := by
+        AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj x)) := by
   have hfib : p.IsFibered := hp.isFibered
-  rw [BigFppfOver.associatedTopology, Functor.inheritedTopology,
+  rw [BigFppfOver.associatedTopology, CategoryTheory.Functor.inheritedTopology,
     Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition] at hSv
   obtain ⟨R, hR, hRS⟩ := hSv
   have hbase : Sieve.generate (R.map p) ∈
@@ -451,13 +458,13 @@ image in schemes is an fppf covering family.**  This is
 recorded: the affine open cover the family is built from is replaced by a selected covering family
 of the big site, which is fppf in schemes by definition, and lifting along a functor fibred in
 groupoids changes the family only by the isomorphism of sources the lift comes with. -/
-theorem exists_affine_fppf_ofArrows (hp : p.IsFiberedInGroupoids) (W : 𝒳) :
+theorem exists_affine_fppf_ofArrows (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (W : 𝒳) :
     ∃ (I : Type (u + 1)) (y : I → 𝒳) (φ : ∀ j, y j ⟶ W),
       (∀ j, IsAffineOver B S hS (p.obj (y j))) ∧
         Sieve.ofArrows y φ ∈ BigFppfOver.associatedTopology B S hS p .fppf W ∧
         Presieve.ofArrows (fun j => (BigFppfOver.toScheme B S hS).obj (p.obj (y j)))
             (fun j => (BigFppfOver.toScheme B S hS).map (p.map (φ j))) ∈
-          Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj W)) := by
+          AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj W)) := by
   obtain ⟨I, y, φ, haff, hcov, X, g, hdom, hmapφ, hfppf⟩ :=
     exists_affine_ofArrows_aux B S hS p hp W
   refine ⟨I, y, φ, haff, hcov, Scheme.mem_fppfPrecoverage_of_forall_eq_comp
@@ -476,7 +483,7 @@ sieve, makes every source affine, and keeps it fppf because the fppf precoverage
 stable under composition; and the underlying scheme of an affine object is quasi-compact, so
 finitely many members of the composite family already cover
 (`AlgebraicGeometry.Scheme.exists_finset_ofArrows_mem_fppfPrecoverage`). -/
-theorem exists_finite_affine_fppf_ofArrows_le (hp : p.IsFiberedInGroupoids) {x : 𝒳}
+theorem exists_finite_affine_fppf_ofArrows_le (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳}
     (hx : IsAffineOver B S hS (p.obj x)) {Sv : Sieve x}
     (hSv : Sv ∈ BigFppfOver.associatedTopology B S hS p .fppf x) :
     ∃ (n : ℕ) (z : Fin n → 𝒳) (φ : ∀ i, z i ⟶ x),
@@ -484,7 +491,7 @@ theorem exists_finite_affine_fppf_ofArrows_le (hp : p.IsFiberedInGroupoids) {x :
         Sieve.ofArrows z φ ∈ BigFppfOver.associatedTopology B S hS p .fppf x ∧
         Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (p.obj (z i)))
             (fun i => (BigFppfOver.toScheme B S hS).map (p.map (φ i))) ∈
-          Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj x)) := by
+          AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj x)) := by
   classical
   obtain ⟨I, zb, φb, hmemb, hfppfb⟩ := exists_fppf_ofArrows_le B S hS p hp hSv
   choose Ji yi ψi haffi hcovi hfppfi using
@@ -493,9 +500,9 @@ theorem exists_finite_affine_fppf_ofArrows_le (hp : p.IsFiberedInGroupoids) {x :
       (fun k : Σ i, Ji i => (BigFppfOver.toScheme B S hS).obj (p.obj (yi k.1 k.2)))
       (fun k : Σ i, Ji i =>
         (BigFppfOver.toScheme B S hS).map (p.map (ψi k.1 k.2 ≫ φb k.1))) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj x)) := by
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj x)) := by
     have h := Precoverage.comp_mem_coverings
-      (J := Scheme.fppfPrecoverage) (fun i => (BigFppfOver.toScheme B S hS).map (p.map (φb i)))
+      (J := AlgebraicGeometry.Scheme.fppfPrecoverage) (fun i => (BigFppfOver.toScheme B S hS).map (p.map (φb i)))
       hfppfb (fun i j => (BigFppfOver.toScheme B S hS).map (p.map (ψi i j))) hfppfi
     simpa only [p.map_comp, Functor.map_comp] using h
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj (p.obj x)) :=
@@ -521,7 +528,7 @@ of the refined family recorded, and that condition is what descent needs: the ri
 the family induces on global functions is faithfully flat, because the member is flat and the
 family is jointly surjective, so the Amitsur complex of that ring map computes the sections over
 the affine object. -/
-theorem exists_finite_affine_fppf_ofArrows_le_over (hp : p.IsFiberedInGroupoids) {x y : 𝒳}
+theorem exists_finite_affine_fppf_ofArrows_le_over (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : 𝒳}
     (f : y ⟶ x) (hy : IsAffineOver B S hS (p.obj y)) (S' : Sieve (Over.mk f))
     (hS' : S' ∈ ((BigFppfOver.associatedTopology B S hS p .fppf).over x) (Over.mk f)) :
     ∃ (n : ℕ) (Y : Fin n → Over x) (a : ∀ i, Y i ⟶ Over.mk f),
@@ -530,7 +537,7 @@ theorem exists_finite_affine_fppf_ofArrows_le_over (hp : p.IsFiberedInGroupoids)
           (Over.mk f) ∧
         Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (p.obj (Y i).left))
             (fun i => (BigFppfOver.toScheme B S hS).map (p.map (a i).left)) ∈
-          Scheme.fppfPrecoverage
+          AlgebraicGeometry.Scheme.fppfPrecoverage
             ((BigFppfOver.toScheme B S hS).obj (p.obj (Over.mk f).left)) := by
   rw [GrothendieckTopology.mem_over_iff] at hS'
   obtain ⟨n, z, φ, haff, hmem, hcov, hfppf⟩ :=
@@ -543,3 +550,4 @@ theorem exists_finite_affine_fppf_ofArrows_le_over (hp : p.IsFiberedInGroupoids)
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

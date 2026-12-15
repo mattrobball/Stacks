@@ -62,6 +62,7 @@ search can find it, which is what lets a consumer of a graded `A ⧸ I`-algebra 
 * [Stacks Project, Section 15.4](https://stacks.math.columbia.edu/tag/07VD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped DirectSum
@@ -209,3 +210,4 @@ end Congr
 end AssociatedGraded
 
 end
+end Stacks

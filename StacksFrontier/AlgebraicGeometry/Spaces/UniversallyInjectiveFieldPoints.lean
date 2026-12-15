@@ -96,15 +96,17 @@ proved here.
 * [Stacks Project, Tag 0APL](https://stacks.math.columbia.edu/tag/0APL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Condition (1): injectivity on field-valued points -/
@@ -116,7 +118,7 @@ A field over `S` is a field `K` together with a morphism `Spec(K) ⟶ S`, and it
 the object of the site it represents, so the quantifier runs over the fields whose spectrum
 satisfies the site's size cutoff. -/
 def InjectiveOnFieldPoints (f : X ⟶ Y) : Prop :=
-  ∀ (K : Type u) [Field K] (hK : B.Contains (Spec (.of K))) (b : Spec (.of K) ⟶ S),
+  ∀ (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of K) ⟶ S),
     Function.Injective (f.app (op (Over.mk (⟨b⟩ : B.obj hK ⟶ B.obj hS))))
 
 /-! ### Condition (1) implies condition (2) -/
@@ -149,9 +151,9 @@ field extension is a free module, and a morphism of affine schemes is quasi-comp
   ega "IV 8.1.2" "partial",
   ega "IV 9.1.3" "more general"]
 private theorem surjective_flat_quasiCompact_of_fieldSpecHom {K L : Type u} [Field K] [Field L]
-    (e : Spec (.of L) ⟶ Spec (.of K)) :
-    Surjective e ∧ Flat e ∧ QuasiCompact e := by
-  obtain ⟨φ, rfl⟩ := Spec.map_surjective e
+    (e : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of K)) :
+    AlgebraicGeometry.Surjective e ∧ AlgebraicGeometry.Flat e ∧ AlgebraicGeometry.QuasiCompact e := by
+  obtain ⟨φ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective e
   exact ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-- **Two sections of an algebraic space over a field spectrum which agree after one
@@ -164,8 +166,8 @@ algebraic space is a sheaf for that topology by [Stacks Project, Tag 0APL], henc
 for that sieve. This is the one use of Tag 0APL in the proof of
 [Stacks Project, Tag 040X]. -/
 theorem eq_of_map_eq_of_fieldSpecHom (hX : IsAlgebraicSpace B S hS X)
-    {K L : Type u} [Field K] [Field L] {hK : B.Contains (Spec (.of K))}
-    {hL : B.Contains (Spec (.of L))} {bK : Spec (.of K) ⟶ S} {bL : Spec (.of L) ⟶ S}
+    {K L : Type u} [Field K] [Field L] {hK : B.Contains (AlgebraicGeometry.Spec (.of K))}
+    {hL : B.Contains (AlgebraicGeometry.Spec (.of L))} {bK : AlgebraicGeometry.Spec (.of K) ⟶ S} {bL : AlgebraicGeometry.Spec (.of L) ⟶ S}
     (α : (Over.mk (⟨bL⟩ : B.obj hL ⟶ B.obj hS)) ⟶ Over.mk (⟨bK⟩ : B.obj hK ⟶ B.obj hS))
     {a₁ a₂ : X.obj (op (Over.mk (⟨bK⟩ : B.obj hK ⟶ B.obj hS)))}
     (h : X.map α.op a₁ = X.map α.op a₂) :
@@ -298,3 +300,4 @@ theorem injectiveOnFieldPoints_tfae (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

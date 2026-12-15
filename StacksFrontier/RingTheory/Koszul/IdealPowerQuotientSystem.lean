@@ -36,7 +36,8 @@ degree zero, indexed by `ℕᵒᵖ` with the stage `n` carrying the exponent `n 
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -153,3 +154,4 @@ def powQuotientIdealPowProIso (f : Fin r → R) :
   inv_hom := fun _ => degreeZero_quotient_hom_ext _ _
 
 end Koszul
+end Stacks

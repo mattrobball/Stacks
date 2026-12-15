@@ -40,9 +40,10 @@ of the two ringed topoi agree.
 * [Stacks Project, Tag 04H7](https://stacks.math.columbia.edu/tag/04H7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
@@ -61,3 +62,4 @@ theorem RingedSite.isLocallyRinged_iff_of_equivalence {X : RingedSite.{u, u, u}}
 end AlgebraicGeometry
 
 end
+end Stacks

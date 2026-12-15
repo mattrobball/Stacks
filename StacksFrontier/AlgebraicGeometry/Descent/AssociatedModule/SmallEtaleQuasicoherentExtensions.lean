@@ -48,15 +48,17 @@ term.
 * [Stacks Project, Tag 03FJ](https://stacks.math.columbia.edu/tag/03FJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CechSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CechSite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The canonical functor from the small étale site of `S` to the schemes over `S` preserves
 fibre products: it does so after forgetting the structure morphism, and `Over.forget` reflects
@@ -96,7 +98,7 @@ theorem isZero_cechCohomology_quasiCoherentPresheaf (F : S.Modules) [F.IsQuasico
     { finite_index := hfin
       affine_source := haff
       jointly_surjective := Set.eq_univ_of_forall fun x ↦ Set.mem_iUnion.2 (hsurj x)
-      standard := fun i ↦ inferInstanceAs (Etale ((toScheme B S hS).map (E.f i))) }
+      standard := fun i ↦ inferInstanceAs (AlgebraicGeometry.Etale ((toScheme B S hS).map (E.f i))) }
   exact (isZero_cechCohomology_succ_quasiCoherentPresheaf ((toOver B S hS).obj V) .etale F
       (E.map (toOver B S hS)) h p hp).of_iso
     ((HomologicalComplex.homologyFunctor AddCommGrpCat.{u} (ComplexShape.up ℕ) p).mapIso
@@ -127,7 +129,7 @@ theorem exists_finite_affine_le {V : SmallEtale B S hS}
     refine ⟨openSubObj B S hS W U, openSubHom B S hS W U ≫ g, R.downward_closed hg _, hU,
       ⟨⟨y, hyU⟩, ?_⟩⟩
     rw [Functor.map_comp]
-    exact (Scheme.Hom.comp_apply _ _ _).trans (congrArg _ (Scheme.Opens.ι_apply U ⟨y, hyU⟩))
+    exact (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).trans (congrArg _ (AlgebraicGeometry.Scheme.Opens.ι_apply U ⟨y, hyU⟩))
   choose W g hg hW hx using key
   have hopen : ∀ x, IsOpen (Set.range ((toScheme B S hS).map (g x))) := fun x ↦ by
     simpa only [Set.image_univ] using
@@ -151,7 +153,7 @@ the first term vanishes: that term is `𝓕^a` for its restriction `𝓕` to the
 and `AlgebraicGeometry.SmallEtale.isZero_cechCohomology_quasiCoherentPresheaf` applies. -/
 theorem surjective_val_app_g_of_shortExact
     (T : ShortComplex (SheafOfModules.{u} (structureSheaf B S hS))) (hT : T.ShortExact)
-    (h₁ : T.X₁.IsQuasicoherentOnSite) {V : SmallEtale B S hS}
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) {V : SmallEtale B S hS}
     (hV : _root_.AlgebraicGeometry.IsAffine ((toScheme B S hS).obj V)) :
     Function.Surjective (T.g.val.app (op V)) := by
   have hT' : (T.map (SheafOfModules.toSheaf (structureSheaf B S hS))).ShortExact :=
@@ -238,3 +240,4 @@ instance isClosedUnderExtensions_isQuasicoherentOnSite :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

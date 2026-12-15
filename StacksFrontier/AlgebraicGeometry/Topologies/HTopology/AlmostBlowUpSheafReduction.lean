@@ -66,17 +66,19 @@ presentation.
 * [Stacks Project, Tag 04EX](https://stacks.math.columbia.edu/tag/04EX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
 
 /-- Base changing along a thickening of finite presentation does not change the sheaf condition
@@ -123,7 +125,7 @@ public theorem isSheafFor_singleton_of_isSheafFor_singleton_of_isThickening
   -- The comparison morphism is again a base change of `u`, so all three comparison morphisms
   -- are thickenings of finite presentation and Interlude A sends them to bijections.
   have hQ := Functor.map_isPullback (BigHOver.toScheme B S hS)
-    ((IsPullback.pullbackFst hcartSite).paste_vert hcartSite)
+    ((CategoryTheory.IsPullback.pullbackFst hcartSite).paste_vert hcartSite)
   -- Interlude A applies to every base change of `u` along a morphism of the site.
   have key : ∀ {T T' : BigHOver B S hS} (w : T ⟶ T') {c d},
       IsPullback ((BigHOver.toScheme B S hS).map w) c d ((BigHOver.toScheme B S hS).map u) →
@@ -133,7 +135,7 @@ public theorem isSheafFor_singleton_of_isSheafFor_singleton_of_isThickening
       (MorphismProperty.of_isPullback hP.flip hfp)
   rw [isSheafFor_singleton_iff_bijective_mapToEqualizer f _ _ hWsite]
   rw [isSheafFor_singleton_iff_bijective_mapToEqualizer f₀ _ _ hW₀site] at h
-  exact regularTopology.bijective_mapToEqualizer_of_bijective F f _ _ hWsite.w f₀ _ _ hW₀site.w
+  exact CategoryTheory.regularTopology.bijective_mapToEqualizer_of_bijective F f _ _ hWsite.w f₀ _ _ hW₀site.w
     u v _ hsq (pullback.lift_fst _ _ _).symm
     (pullback.lift_snd _ _ _).symm
     (bijective_map_of_isThickening B S hS F hZ h3 u hthick hfp)
@@ -144,3 +146,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -79,13 +79,15 @@ degreewise `CochainComplex.homGradingEquiv` by
   `Hom(K, -)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGradedModule
 
 universe w u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{0} A] [Preadditive A] (K : CochainComplex A ℤ)
 
@@ -183,3 +185,4 @@ theorem derivedForgetHomologyIso_hom_app (n : ℤ) (M : DifferentialGradedModule
 end DifferentialGradedModule
 
 end
+end Stacks

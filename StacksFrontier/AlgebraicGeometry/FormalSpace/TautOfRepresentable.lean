@@ -51,9 +51,10 @@ of that lemma — to tautness.
 * [Stacks Project, Tag 0AMY](https://stacks.math.columbia.edu/tag/0AMY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -73,19 +74,19 @@ private theorem exists_weakIdeal_classifying_stage_baseChange
     (D : QuotientSystem B S hS A) (E : QuotientSystem B S hS C) (f : ContinuousHom D E)
     (I : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
     (V : BigFppfOver B S hS)
-    (p : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E)
+    (p : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E)
     (q : V ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage I))
-    (hpb : IsPullback p ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q)
+    (hpb : IsPullback p ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q)
       (formalSpectrumMap hA f) (formalSpectrumInclusion D I)) :
     ∃ J : { J : Ideal C // TopologicalRing.IsWeakIdealOfDefinition J },
       I.val.map f.toRingHom ≤ J.val ∧
         ∀ K : { K : Ideal C // TopologicalRing.IsWeakIdealOfDefinition K },
           I.val.map f.toRingHom ≤ K.val → J.val ≤ K.val := by
   classical
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let T := BigAffineFppf.inclusion B S hS
   have _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  let _ : F.Full := Sheaf.sheafifiedYoneda_full (BigFppfOver.topology B S hS)
+  let _ : F.Full := CategoryTheory.Sheaf.sheafifiedYoneda_full (BigFppfOver.topology B S hS)
   let _ : (MorphismProperty.relative F
       (MorphismProperty.inverseImage
         (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
@@ -128,9 +129,9 @@ theorem isWeakIdealOfDefinition_closure_map_of_isPullback_stage
     (D : QuotientSystem B S hS A) (E : QuotientSystem B S hS C) (f : ContinuousHom D E)
     (I : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
     (V : BigFppfOver B S hS)
-    (p : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E)
+    (p : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E)
     (q : V ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage I))
-    (hpb : IsPullback p ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q)
+    (hpb : IsPullback p ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q)
       (formalSpectrumMap hA f) (formalSpectrumInclusion D I)) :
     TopologicalRing.IsWeakIdealOfDefinition (Ideal.closure (I.val.map f.toRingHom)) := by
   obtain ⟨J, hIJ, hmin⟩ :=
@@ -182,7 +183,7 @@ formal spectrum map is representable by objects of the site is taut. -/
 theorem isTaut_of_relativelyRepresentable_formalSpectrumMap
     (hA : TopologicalRing.IsWeaklyAdmissible A) (hC : TopologicalRing.IsWeaklyAdmissible C)
     (D : QuotientSystem B S hS A) (E : QuotientSystem B S hS C) (f : ContinuousHom D E)
-    (hrep : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+    (hrep : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
       (formalSpectrumMap hA f)) :
     RingHom.IsTaut f.toRingHom :=
   isTaut_of_isWeakIdealOfDefinition_closure_map hA hC f.toRingHom f.continuous fun I ↦
@@ -193,3 +194,4 @@ theorem isTaut_of_relativelyRepresentable_formalSpectrumMap
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

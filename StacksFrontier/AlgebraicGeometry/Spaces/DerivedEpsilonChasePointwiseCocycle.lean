@@ -61,13 +61,15 @@ does not fit.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -77,10 +79,10 @@ attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
 attribute [local instance] additive_extendScalars_ofRingHom
   additive_pullbackModules_ofRepresentedSpaceMap additive_associated_ofAffineRepresentable
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {U'' U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'')] (h : U'' ⟶ U') (g : U' ⟶ U)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {U'' U' U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'')] (h : U'' ⟶ U') (g : U' ⟶ U)
 
 /-- **The underived base change cocycle of a composite of affine representables, at a module.**
 Given the composition coherence `hcoh` of
@@ -126,3 +128,4 @@ theorem representedAffineAssociatedPullbackIso_cocycle_app
 end AlgebraicGeometry.Space
 
 end
+end Stacks

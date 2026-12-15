@@ -56,16 +56,18 @@ functor `F_n` on schemes over `S`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Flatness over the base in dimensions `≥ n` depends only on the isomorphism class of the
 module. -/
-public theorem IsFlatOverInDimensionsGE.of_moduleIso {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] {F G : X.Modules} [F.IsQuasicoherent] [F.IsFiniteType]
+public theorem IsFlatOverInDimensionsGE.of_moduleIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] {F G : X.Modules} [F.IsQuasicoherent] [F.IsFiniteType]
     [G.IsQuasicoherent] [G.IsFiniteType] (e : F ≅ G) {n : ℕ}
     (hF : IsFlatOverInDimensionsGE f F n) : IsFlatOverInDimensionsGE f G n := by
   rw [isFlatOverInDimensionsGE_iff_forall_topologicalKrullDim_lt] at hF ⊢
@@ -82,13 +84,13 @@ module `F` of finite type on `X` and a bound `n` on fibre dimensions. -/
 @[stacks 05MT "the situation"]
 public structure FlatDimensionSituation where
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The total space. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The morphism whose base changes are tested. -/
   f : X ⟶ S
   /-- The morphism is locally of finite type. -/
-  [locallyOfFiniteType : LocallyOfFiniteType f]
+  [locallyOfFiniteType : AlgebraicGeometry.LocallyOfFiniteType f]
   /-- The module on the total space. -/
   F : X.Modules
   /-- The module is quasi-coherent. -/
@@ -105,21 +107,21 @@ attribute [instance] locallyOfFiniteType isQuasicoherent isFiniteType
 /-- The base-changed morphism `X_T = X ×_S T ⟶ T`. -/
 @[stacks 05MT "the base-changed morphism"]
 public noncomputable abbrev baseChangeMap (D : FlatDimensionSituation.{u}) (T : Over D.S) :
-    pullback D.f T.hom ⟶ T.left :=
+    Limits.pullback D.f T.hom ⟶ T.left :=
   pullback.snd D.f T.hom
 
 /-- The base change `F_T` of the module, i.e. its pullback along the projection
 `X_T = X ×_S T ⟶ X`. -/
 @[stacks 05MT "the base-changed module"]
 public noncomputable abbrev baseChangeModule (D : FlatDimensionSituation.{u}) (T : Over D.S) :
-    (pullback D.f T.hom).Modules :=
-  (Scheme.Modules.pullback (pullback.fst D.f T.hom)).obj D.F
+    (Limits.pullback D.f T.hom).Modules :=
+  (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst D.f T.hom)).obj D.F
 
 /-- The base-changed morphism `X_T ⟶ T` is again locally of finite type. -/
 @[stacks 05MT "X_T → T is of finite type"]
 public instance baseChangeMap_locallyOfFiniteType (D : FlatDimensionSituation.{u})
-    (T : Over D.S) : LocallyOfFiniteType (D.baseChangeMap T) :=
-  locallyOfFiniteType_isStableUnderBaseChange.of_isPullback
+    (T : Over D.S) : AlgebraicGeometry.LocallyOfFiniteType (D.baseChangeMap T) :=
+  AlgebraicGeometry.locallyOfFiniteType_isStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback D.f T.hom) D.locallyOfFiniteType
 
 /-- The base-changed module `F_T` is again of finite type. -/
@@ -144,11 +146,11 @@ public noncomputable abbrev IsFlatInDimensionsGEAfterBaseChange
 `X_{T'} ⟶ X_T` is canonically isomorphic to the base change `F_{T'}`. -/
 public noncomputable def baseChangeModuleIso (D : FlatDimensionSituation.{u})
     {T T' : Over D.S} (g : T' ⟶ T) :
-    (Scheme.Modules.pullback (Stacks.BaseChange.transition D.f g)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (Stacks.BaseChange.transition D.f g)).obj
         (D.baseChangeModule T) ≅ D.baseChangeModule T' :=
-  (Scheme.Modules.pullbackComp (Stacks.BaseChange.transition D.f g)
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp (Stacks.BaseChange.transition D.f g)
       (pullback.fst D.f T.hom)).app D.F ≪≫
-    (Scheme.Modules.pullbackCongr (Stacks.BaseChange.transition_comp_fst D.f g)).app D.F
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Stacks.BaseChange.transition_comp_fst D.f g)).app D.F
 
 /-- Flatness of the base-changed module in dimensions `≥ n` is inherited along a morphism
 `T' ⟶ T` of schemes over `S`. -/
@@ -199,3 +201,4 @@ flat over the base in dimensions `≥ n`. -/
 end FlatDimensionSituation
 
 end AlgebraicGeometry
+end Stacks

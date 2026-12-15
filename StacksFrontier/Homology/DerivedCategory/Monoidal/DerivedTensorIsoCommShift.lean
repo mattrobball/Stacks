@@ -37,14 +37,16 @@ commutes with the shift, in each variable separately.
 * [The Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CategoryTheory.Localization CochainComplex.KFlatBifunctor
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.Localization CochainComplex.KFlatBifunctor
 
 universe w v u
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [(curriedTensor A).Additive] [∀ X : A, ((curriedTensor A).obj X).Additive]
@@ -76,8 +78,8 @@ theorem derivedMonoidalTensorIso_commShift₂ :
   let := kFlatQLeft_isLocalization (curriedTensor A) (exists_kFlatLeft_quasiIso A hres)
   let := derivedMonoidal A hres
   let := derivedMonoidal_commShift₂Int A hres
-  have := Functor.CommShift₂.ofIsoInt_commShift₂ (derivedMonoidalTensorIso A hres).symm
-  exact NatTrans.CommShift₂.of_iso_invInt (derivedMonoidalTensorIso A hres).symm
+  have := CategoryTheory.Functor.CommShift₂.ofIsoInt_commShift₂ (derivedMonoidalTensorIso A hres).symm
+  exact CategoryTheory.NatTrans.CommShift₂.of_iso_invInt (derivedMonoidalTensorIso A hres).symm
 
 /-! ### The comparison at a fixed first factor -/
 
@@ -141,7 +143,7 @@ theorem derivedTensorSecondIso_commShift (K : CochainComplex A ℤ)
   have hτ : NatTrans.CommShift
       ((kFlatComplexQ (curriedTensor A)).whiskerLeft
         ((derivedMonoidalTensorIso A hres).app (DerivedCategory.Q.obj K)).hom) ℤ := inferInstance
-  exact NatTrans.commShift_comp_of_eq_data _ _ hτ
+  exact CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ hτ
     (comparisonSecond_commShift (curriedTensor A) K hK)
 
 /-! ### The comparison at a fixed second factor -/
@@ -161,7 +163,7 @@ def derivedTensorFirstIso (L : CochainComplex A ℤ) (hL : KFlat (curriedTensor 
   letI := kFlatQLeft_isLocalization (curriedTensor A) (exists_kFlatLeft_quasiIso A hres)
   letI := derivedMonoidal A hres
   Functor.isoWhiskerLeft (kFlatComplexQLeft (curriedTensor A))
-      ((Functor.CommShift₂.flipIso (derivedMonoidalTensorIso A hres)).app
+      ((CategoryTheory.Functor.CommShift₂.flipIso (derivedMonoidalTensorIso A hres)).app
         (DerivedCategory.Q.obj L)) ≪≫
     comparisonFirst (curriedTensor A) L hL
 
@@ -180,7 +182,7 @@ theorem derivedTensorFirstIso_hom_app {K L : CochainComplex A ℤ}
   let := derivedMonoidal A hres
   dsimp only [derivedTensorFirstIso, Iso.trans_hom, Functor.isoWhiskerLeft_hom,
     NatTrans.comp_app, Functor.whiskerLeft_app, Iso.app_hom,
-    Functor.CommShift₂.flipIso, Functor.mapIso_hom, flipFunctor_map_app_app]
+    CategoryTheory.Functor.CommShift₂.flipIso, Functor.mapIso_hom, flipFunctor_map_app_app]
   rw [comparisonFirst_hom_app, derivedMonoidalTensorIso_hom]
   exact derivedTensorCompare_comp_comparison A hres hK hL
 
@@ -199,18 +201,19 @@ theorem derivedTensorFirstIso_commShift (L : CochainComplex A ℤ)
   let := derivedMonoidal_commShift₂Int A hres
   have := derivedMonoidalTensorIso_commShift₂ A hres
   have : NatTrans.CommShift
-      ((Functor.CommShift₂.flipIso (derivedMonoidalTensorIso A hres)).app
+      ((CategoryTheory.Functor.CommShift₂.flipIso (derivedMonoidalTensorIso A hres)).app
         (DerivedCategory.Q.obj L)).hom ℤ :=
     NatTrans.CommShift₂.commShift_flipApp (τ := (derivedMonoidalTensorIso A hres).hom)
       (h := CommShift₂Setup.int) (DerivedCategory.Q.obj L)
   dsimp only [derivedTensorFirstIso, Iso.trans_hom, Functor.isoWhiskerLeft_hom]
   have hτ : NatTrans.CommShift
       ((kFlatComplexQLeft (curriedTensor A)).whiskerLeft
-        ((Functor.CommShift₂.flipIso (derivedMonoidalTensorIso A hres)).app
+        ((CategoryTheory.Functor.CommShift₂.flipIso (derivedMonoidalTensorIso A hres)).app
           (DerivedCategory.Q.obj L)).hom) ℤ := inferInstance
-  exact NatTrans.commShift_comp_of_eq_data _ _ hτ
+  exact CategoryTheory.NatTrans.commShift_comp_of_eq_data _ _ hτ
     (comparisonFirst_commShift (curriedTensor A) L hL)
 
 end CochainComplex.KFlatMonoidal
 
 end
+end Stacks

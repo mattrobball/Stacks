@@ -27,40 +27,42 @@ sheafification is isomorphic to `F`, then the degree-`n` exterior power
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite
 
 universe v u w
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
-open PresheafOfModules Stacks.GradedAlgebra
+open _root_.PresheafOfModules Stacks.GradedAlgebra
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (P : PresheafOfModules.{w} (toRingCat J Osharp).obj)
+  (P : PresheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
 
-variable {F : SheafOfModules.{w} (toRingCat J Osharp)}
+variable {F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (A : TensorExteriorSymmetricAlgebras J F) (e : F ≅ sheafifyModulePresheaf J P)
 
 /-- The sheafified sectionwise exterior algebra of a presheaf model of `F` is an exterior algebra
 of `F`. -/
 theorem isExteriorAlgebra_sheafifyModulePresheaf :
     GradedAlgebra.IsExteriorAlgebra
-      ((exteriorAlgebraGradedAlgebra P).sheafify (𝟙 (toRingCat J Osharp).obj))
-      (e.hom ≫ (exteriorAlgebraGradedAlgebra P).sheafifyGen
-        (𝟙 (toRingCat J Osharp).obj) (exteriorAlgebraGen P)) :=
+      ((PresheafOfModules.exteriorAlgebraGradedAlgebra P).sheafify (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj))
+      (e.hom ≫ (PresheafOfModules.exteriorAlgebraGradedAlgebra P).sheafifyGen
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (PresheafOfModules.exteriorAlgebraGen P)) :=
   GradedAlgebra.isExteriorAlgebra_ofIso e
-    (isExteriorAlgebra_sheafify_exteriorAlgebra (𝟙 (toRingCat J Osharp).obj) P)
+    (PresheafOfModules.isExteriorAlgebra_sheafify_exteriorAlgebra (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) P)
 
 /-- The exterior power of a sheaf of modules is the sheafification of the sectionwise exterior
 power of any presheaf model of it. -/
 noncomputable def presheafModelExteriorPowerIso (n : ℤ) :
-    (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).obj
-        (exteriorAlgebraPiece n P) ≅ A.exterior.piece n :=
+    (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).obj
+        (PresheafOfModules.exteriorAlgebraPiece n P) ≅ A.exterior.piece n :=
   GradedAlgebra.IsUniversal.pieceIso
     (isExteriorAlgebra_sheafifyModulePresheaf J P e).isUniversal
     A.exterior_isExteriorAlgebra.isUniversal n
@@ -68,8 +70,8 @@ noncomputable def presheafModelExteriorPowerIso (n : ℤ) :
 /-- The comparison carries the unit to the unit. -/
 theorem presheafModelExteriorPowerIso_one (X : Cᵒᵖ) :
     (presheafModelExteriorPowerIso J P A e 0).hom.val.app X
-        (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
-          (exteriorAlgebraPiece 0 P)) X ((exteriorAlgebraGradedAlgebra P).one.eval X)) =
+        (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
+          (PresheafOfModules.exteriorAlgebraPiece 0 P)) X ((PresheafOfModules.exteriorAlgebraGradedAlgebra P).one.eval X)) =
       A.exterior.one.eval X :=
   GradedAlgebra.IsUniversal.pieceIso_one
     (isExteriorAlgebra_sheafifyModulePresheaf J P e).isUniversal
@@ -77,13 +79,13 @@ theorem presheafModelExteriorPowerIso_one (X : Cᵒᵖ) :
 
 /-- The comparison is multiplicative on homogeneous local sections. -/
 theorem presheafModelExteriorPowerIso_mul (i j : ℤ) (X : Cᵒᵖ)
-    (x : ((PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).obj
-      (exteriorAlgebraPiece i P)).val.obj X)
-    (y : ((PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).obj
-      (exteriorAlgebraPiece j P)).val.obj X) :
+    (x : ((PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).obj
+      (PresheafOfModules.exteriorAlgebraPiece i P)).val.obj X)
+    (y : ((PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).obj
+      (PresheafOfModules.exteriorAlgebraPiece j P)).val.obj X) :
     (presheafModelExteriorPowerIso J P A e (i + j)).hom.val.app X
-        (((exteriorAlgebraGradedAlgebra P).sheafify
-          (𝟙 (toRingCat J Osharp).obj)).mul i j |>.app X x y) =
+        (((PresheafOfModules.exteriorAlgebraGradedAlgebra P).sheafify
+          (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).mul i j |>.app X x y) =
       (A.exterior.mul i j).app X
         ((presheafModelExteriorPowerIso J P A e i).hom.val.app X x)
         ((presheafModelExteriorPowerIso J P A e j).hom.val.app X y) :=
@@ -93,8 +95,8 @@ theorem presheafModelExteriorPowerIso_mul (i j : ℤ) (X : Cᵒᵖ)
 
 /-- The comparison matches the degree-one generators. -/
 theorem presheafModelExteriorPowerIso_generator :
-    (e.hom ≫ (exteriorAlgebraGradedAlgebra P).sheafifyGen
-          (𝟙 (toRingCat J Osharp).obj) (exteriorAlgebraGen P)) ≫
+    (e.hom ≫ (PresheafOfModules.exteriorAlgebraGradedAlgebra P).sheafifyGen
+          (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (PresheafOfModules.exteriorAlgebraGen P)) ≫
         (presheafModelExteriorPowerIso J P A e 1).hom =
       A.exteriorGenerator :=
   GradedAlgebra.IsUniversal.pieceIso_generator
@@ -104,3 +106,4 @@ theorem presheafModelExteriorPowerIso_generator :
 end SheafOfModules
 
 end
+end Stacks

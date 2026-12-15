@@ -10,9 +10,10 @@ Stacks 0CF1 for the induced property of morphisms of schemes over `S`, and Stack
 `AlgebraicGeometry.Space.isEtaleSmoothLocalOnSourceAndTarget_of_local`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -221,7 +222,7 @@ attribute [local instance] reindex_isOver
 
 section RelativeConclusion
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (P : MorphismProperty (AlgebraicSpaces B S hS))
@@ -326,3 +327,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

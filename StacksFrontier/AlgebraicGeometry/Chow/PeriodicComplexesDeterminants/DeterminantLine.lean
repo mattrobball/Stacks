@@ -36,9 +36,11 @@ vanishes exactly when its sequence fails to span.
 
 @[expose] public section
 
+namespace Stacks
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -105,3 +107,4 @@ theorem linearEquiv_eq_det_smul_id
   rw [hc, hdet]
 
 end AlgebraicGeometry
+end Stacks

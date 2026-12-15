@@ -36,6 +36,7 @@ The statements below preserve that universe, so each result holds for field exte
 every universe.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -227,3 +228,4 @@ theorem geometricallyReduced_polynomial
   exact isReduced_tensor_polynomial k R K
 
 end
+end Stacks

@@ -50,15 +50,17 @@ closed immersion does not already supply.
 * [Stacks Project, Tag 0CL1](https://stacks.math.columbia.edu/tag/0CL1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CL1.** A closed immersion of algebraic stacks over `S` is quasi-compact.
 
@@ -79,3 +81,4 @@ theorem isQuasiCompactMorphism_of_isClosedImmersion
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

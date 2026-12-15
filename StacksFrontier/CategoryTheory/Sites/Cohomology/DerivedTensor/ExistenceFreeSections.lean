@@ -78,8 +78,8 @@ of its slices, since a slice of a `RingedSite.{c, v, w}` is a `RingedSite.{max c
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open CochainComplex.KFlatBifunctor
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe c v w d
 

@@ -85,9 +85,10 @@ they record that `L` inverts the structural morphism of an object of `Y/S`, and 
   [Stacks, Tag 05Q1].
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.MorphismProperty
 
 universe w v v₂ u u₂
 
@@ -155,7 +156,7 @@ lemma map_leftFraction_comp_right {K Y : C} (A B : W.Under ⊤ Y) (α : A ⟶ B)
 fraction `s⁻¹ f`. Unlike `underHomCocone`, this relates the universe of the morphisms of the
 localization to the universe of the morphisms of `C` in no way. -/
 noncomputable def underHomCoconeULift (K Y : C) :
-    Cocone (W.underHomDiagram K Y ⋙ uliftFunctor.{v₂}) where
+    Cocone ((underHomDiagram W K Y) ⋙ uliftFunctor.{v₂}) where
   pt := ULift.{v} (L.obj K ⟶ L.obj Y)
   ι :=
     { app := fun A => ↾fun f => ULift.up
@@ -163,13 +164,13 @@ noncomputable def underHomCoconeULift (K Y : C) :
           (Localization.inverts L W))
       naturality := fun A B α => by
         ext f
-        exact congrArg ULift.up (W.map_leftFraction_comp_right L A B α f.down) }
+        exact congrArg ULift.up ((MorphismProperty.map_leftFraction_comp_right W L A B α f.down)) }
 
 /-- The leg of `underHomCoconeULift` at `s : Y ⟶ Y'` sends `f : K ⟶ Y'` to `s⁻¹ f`. -/
 @[simp]
 lemma underHomCoconeULift_ι_app_apply (K Y : C) (A : W.Under ⊤ Y)
     (f : ULift.{v₂} (K ⟶ A.right)) :
-    (W.underHomCoconeULift L K Y).ι.app A f =
+    ((MorphismProperty.underHomCoconeULift W L K Y)).ι.app A f =
       ULift.up ((LeftFraction.mk (W := W) (X := K) (Y := Y) f.down A.hom A.prop).map L
         (Localization.inverts L W)) :=
   rfl
@@ -180,16 +181,16 @@ that are `LeftFractionRel`-related: the relation provides a third object of `Y/S
 two given ones, and the two cocone relations at it are compared using that the relation also
 equalizes the numerators. -/
 lemma coconeULift_app_eq_of_rel {K Y : C}
-    (c : Cocone (W.underHomDiagram K Y ⋙ uliftFunctor.{v₂}))
+    (c : Cocone ((underHomDiagram W K Y) ⋙ uliftFunctor.{v₂}))
     (A B : W.Under ⊤ Y) (f : K ⟶ A.right) (g : K ⟶ B.right)
     (h : LeftFractionRel (LeftFraction.mk (W := W) (X := K) (Y := Y) f A.hom A.prop)
       (LeftFraction.mk (W := W) (X := K) (Y := Y) g B.hom B.prop)) :
     c.ι.app A (ULift.up f) = c.ι.app B (ULift.up g) := by
   obtain ⟨Z, t₁, t₂, hs, hf, hW⟩ := h
   have h₁ := types_congr_hom
-    (c.w (Under.homMk (A := A) (B := Under.mk ⊤ (A.hom ≫ t₁) hW) t₁ rfl)) (ULift.up f)
+    (c.w (MorphismProperty.Under.homMk (A := A) (B := MorphismProperty.Under.mk ⊤ (A.hom ≫ t₁) hW) t₁ rfl)) (ULift.up f)
   have h₂ := types_congr_hom
-    (c.w (Under.homMk (A := B) (B := Under.mk ⊤ (A.hom ≫ t₁) hW) t₂ hs.symm)) (ULift.up g)
+    (c.w (MorphismProperty.Under.homMk (A := B) (B := MorphismProperty.Under.mk ⊤ (A.hom ≫ t₁) hW) t₂ hs.symm)) (ULift.up g)
   rw [← h₁, ← h₂]
   exact congrArg _ (congrArg ULift.up hf)
 
@@ -201,21 +202,21 @@ multiplicative system `W` on `C`, a localization functor `L : C ⥤ D` of `C` at
 `underHomCoconeULift`. -/
 @[sga "4 VI 6.5"]
 noncomputable def isColimitUnderHomCoconeULift (K Y : C) :
-    IsColimit (W.underHomCoconeULift L K Y) where
+    IsColimit ((MorphismProperty.underHomCoconeULift W L K Y)) where
   desc c := ↾fun g =>
-    c.ι.app (Under.mk ⊤ (Localization.exists_leftFraction L W g.down).choose.s
+    c.ι.app (MorphismProperty.Under.mk ⊤ (Localization.exists_leftFraction L W g.down).choose.s
       (Localization.exists_leftFraction L W g.down).choose.hs)
       (ULift.up (Localization.exists_leftFraction L W g.down).choose.f)
   fac c A := by
     ext f
-    refine W.coconeULift_app_eq_of_rel c _ A _ f.down ((LeftFraction.map_eq_iff L W _ _).1 ?_)
+    refine (MorphismProperty.coconeULift_app_eq_of_rel W c _ A _ f.down ((LeftFraction.map_eq_iff L W _ _).1 ?_))
     exact ((Localization.exists_leftFraction L W _).choose_spec).symm
   uniq c m hm := by
     ext g
     refine (congrArg m (congrArg ULift.up
       (Localization.exists_leftFraction L W g.down).choose_spec)).trans ?_
     exact types_congr_hom
-      (hm (Under.mk ⊤ (Localization.exists_leftFraction L W g.down).choose.s
+      (hm (MorphismProperty.Under.mk ⊤ (Localization.exists_leftFraction L W g.down).choose.s
         (Localization.exists_leftFraction L W g.down).choose.hs))
       (ULift.up (Localization.exists_leftFraction L W g.down).choose.f)
 
@@ -229,8 +230,8 @@ variable {M : Type w} [AddMonoid M] [HasShift C M] [W.IsCompatibleWithShift M] (
 morphism `s⟦n⟧ : X⟦n⟧ ⟶ Y⟦n⟧`, which again belongs to `W` because `W` is compatible with the
 shift, and a morphism `a : Y ⟶ Y'` of `X/S` to `a⟦n⟧`. -/
 def underShiftFunctor : W.Under ⊤ X ⥤ W.Under ⊤ (X⟦n⟧) where
-  obj A := Under.mk ⊤ (A.hom⟦n⟧') (W.shift A.prop n)
-  map {A B} α := Under.homMk (α.right⟦n⟧') (by
+  obj A := MorphismProperty.Under.mk ⊤ (A.hom⟦n⟧') (W.shift A.prop n)
+  map {A B} α := MorphismProperty.Under.homMk (α.right⟦n⟧') (by
     change (CategoryTheory.shiftFunctor C n).map A.hom ≫
         (CategoryTheory.shiftFunctor C n).map α.right =
       (CategoryTheory.shiftFunctor C n).map B.hom
@@ -243,14 +244,14 @@ def underShiftFunctor : W.Under ⊤ X ⥤ W.Under ⊤ (X⟦n⟧) where
 `underShiftFunctor` is `Y⟦n⟧`. -/
 @[simp]
 lemma underShiftFunctor_obj_right (A : W.Under ⊤ X) :
-    ((W.underShiftFunctor X n).obj A).right = A.right⟦n⟧ :=
+    (((MorphismProperty.underShiftFunctor W X n)).obj A).right = A.right⟦n⟧ :=
   rfl
 
 /-- The structural morphism of the image of an object `s : X ⟶ Y` of `X/S` under
 `underShiftFunctor` is `s⟦n⟧`. -/
 @[simp]
 lemma underShiftFunctor_obj_hom (A : W.Under ⊤ X) :
-    ((W.underShiftFunctor X n).obj A).hom = A.hom⟦n⟧' :=
+    (((MorphismProperty.underShiftFunctor W X n)).obj A).hom = A.hom⟦n⟧' :=
   rfl
 
 section
@@ -258,18 +259,18 @@ section
 variable [(CategoryTheory.shiftFunctor C n).IsEquivalence]
 
 /-- When shifting by `n` is an equivalence of `C`, `underShiftFunctor` is faithful. -/
-instance : (W.underShiftFunctor X n).Faithful where
+instance : ((MorphismProperty.underShiftFunctor W X n)).Faithful where
   map_injective {A B} _ _ h := MorphismProperty.Under.Hom.ext
     ((CategoryTheory.shiftFunctor C n).map_injective
-      (congrArg (fun γ : (W.underShiftFunctor X n).obj A ⟶ (W.underShiftFunctor X n).obj B =>
+      (congrArg (fun γ : ((MorphismProperty.underShiftFunctor W X n)).obj A ⟶ ((MorphismProperty.underShiftFunctor W X n)).obj B =>
         γ.right) h))
 
 /-- When shifting by `n` is an equivalence of `C`, `underShiftFunctor` is full. -/
-instance : (W.underShiftFunctor X n).Full where
+instance : ((MorphismProperty.underShiftFunctor W X n)).Full where
   map_surjective {A B} g := by
     obtain ⟨b, hb⟩ := (CategoryTheory.shiftFunctor C n).map_surjective
       (show A.right⟦n⟧ ⟶ B.right⟦n⟧ from g.right)
-    refine ⟨Under.homMk b ?_, MorphismProperty.Under.Hom.ext hb⟩
+    refine ⟨MorphismProperty.Under.homMk b ?_, MorphismProperty.Under.Hom.ext hb⟩
     apply (CategoryTheory.shiftFunctor C n).map_injective
     rw [Functor.map_comp, hb]
     exact MorphismProperty.Under.w g
@@ -278,33 +279,33 @@ variable [W.RespectsIso]
 
 /-- When shifting by `n` is an equivalence of `C` and `W` respects isomorphisms,
 `underShiftFunctor` is essentially surjective. -/
-instance : (W.underShiftFunctor X n).EssSurj where
+instance : ((MorphismProperty.underShiftFunctor W X n)).EssSurj where
   mem_essImage A := by
     obtain ⟨b, hb⟩ := (CategoryTheory.shiftFunctor C n).map_surjective
       (A.hom ≫ ((CategoryTheory.shiftFunctor C n).objObjPreimageIso A.right).inv)
     have hbW : W b := by
       rw [← MorphismProperty.IsCompatibleWithShift.iff W b n, hb]
       exact (W.cancel_right_of_respectsIso _ _).2 A.prop
-    refine ⟨Under.mk ⊤ b hbW, ⟨Under.isoMk
+    refine ⟨MorphismProperty.Under.mk ⊤ b hbW, ⟨MorphismProperty.Under.isoMk
       ((CategoryTheory.shiftFunctor C n).objObjPreimageIso A.right) ?_⟩⟩
     change (CategoryTheory.shiftFunctor C n).map b ≫ _ = A.hom
     rw [hb, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
 /-- When shifting by `n` is an equivalence of `C` and `W` respects isomorphisms,
 `underShiftFunctor` is an equivalence. -/
-instance : (W.underShiftFunctor X n).IsEquivalence where
+instance : ((MorphismProperty.underShiftFunctor W X n)).IsEquivalence where
 
 /-- Shifting by `n` as an equivalence `X/S ≌ X⟦n⟧/S`. It is an equivalence because shifting by `n`
 is an equivalence of `C` and `W` is compatible with the shift, so that a morphism of `C` out of
 `X` belongs to `W` exactly when its shift by `n` does; `W` is also assumed to respect
 isomorphisms. -/
 noncomputable def underShiftEquivalence : W.Under ⊤ X ≌ W.Under ⊤ (X⟦n⟧) :=
-  (W.underShiftFunctor X n).asEquivalence
+  ((MorphismProperty.underShiftFunctor W X n)).asEquivalence
 
 /-- The functor underlying `underShiftEquivalence` is `underShiftFunctor`. -/
 @[simp]
 lemma underShiftEquivalence_functor :
-    (W.underShiftEquivalence X n).functor = W.underShiftFunctor X n :=
+    ((MorphismProperty.underShiftEquivalence W X n)).functor = (MorphismProperty.underShiftFunctor W X n) :=
   rfl
 
 end
@@ -330,15 +331,15 @@ cocone `underHomCoconeULift W L K (X⟦n⟧)` reindexed along the equivalence
 `underShiftEquivalence W X n`, so its diagram sends an object `s : X ⟶ Y` of `X/S` to the lift of
 `Mor_C(K, Y⟦n⟧)` and its leg there sends `f : K ⟶ Y⟦n⟧` to the left fraction `(s⟦n⟧)⁻¹ f`. -/
 noncomputable def shiftedUnderHomCocone :
-    Cocone (Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙
+    Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙
       CategoryTheory.shiftFunctor C n ⋙ coyoneda.obj (Opposite.op K) ⋙ uliftFunctor.{v₂}) :=
-  (W.underHomCoconeULift L K (X⟦n⟧)).whisker (W.underShiftEquivalence X n).functor
+  ((MorphismProperty.underHomCoconeULift W L K (X⟦n⟧))).whisker ((MorphismProperty.underShiftEquivalence W X n)).functor
 
 /-- The leg of `shiftedUnderHomCocone` at an object `s : X ⟶ Y` of `X/S` sends `f : K ⟶ Y⟦n⟧` to
 the left fraction `(s⟦n⟧)⁻¹ f`. -/
 @[simp]
 lemma shiftedUnderHomCocone_ι_app_apply (A : W.Under ⊤ X) (f : ULift.{v₂} (K ⟶ A.right⟦n⟧)) :
-    (W.shiftedUnderHomCocone L K X n).ι.app A f =
+    ((MorphismProperty.shiftedUnderHomCocone W L K X n)).ι.app A f =
       ULift.up ((LeftFraction.mk (W := W) (X := K) (Y := X⟦n⟧) f.down (A.hom⟦n⟧')
         (W.shift A.prop n)).map L (Localization.inverts L W)) :=
   rfl
@@ -348,9 +349,9 @@ lemma shiftedUnderHomCocone_ι_app_apply (A : W.Under ⊤ X) (f : ULift.{v₂} (
 objects `(s : X ⟶ Y)` of `X/S`, at the cocone `shiftedUnderHomCocone` whose leg at `s` sends `f`
 to the left fraction `(s⟦n⟧)⁻¹ f`. -/
 noncomputable def isColimitShiftedUnderHomCocone :
-    IsColimit (W.shiftedUnderHomCocone L K X n) :=
-  (W.isColimitUnderHomCoconeULift L K (X⟦n⟧)).whiskerEquivalence
-    (W.underShiftEquivalence X n)
+    IsColimit ((MorphismProperty.shiftedUnderHomCocone W L K X n)) :=
+  ((MorphismProperty.isColimitUnderHomCoconeULift W L K (X⟦n⟧))).whiskerEquivalence
+    ((MorphismProperty.underShiftEquivalence W X n))
 
 variable [HasShift D M] [L.CommShift M]
 
@@ -358,13 +359,13 @@ variable [HasShift D M] [L.CommShift M]
 `shiftedUnderHomCocone` with its vertex transported along postcomposition with
 `(L.commShiftIso n).hom.app X`. -/
 noncomputable def shiftedUnderHomCoconeCommShift :
-    Cocone (Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙
+    Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙
       CategoryTheory.shiftFunctor C n ⋙ coyoneda.obj (Opposite.op K) ⋙ uliftFunctor.{v₂}) :=
-  (W.shiftedUnderHomCocone L K X n).extend (Functor.commShiftVertexIso L K X n).hom
+  ((MorphismProperty.shiftedUnderHomCocone W L K X n)).extend (Functor.commShiftVertexIso L K X n).hom
 
 /-- The vertex of `shiftedUnderHomCoconeCommShift` is the lift of `L.obj K ⟶ (L.obj X)⟦n⟧`. -/
 lemma shiftedUnderHomCoconeCommShift_pt :
-    (W.shiftedUnderHomCoconeCommShift L K X n).pt = ULift.{v} (L.obj K ⟶ (L.obj X)⟦n⟧) :=
+    ((MorphismProperty.shiftedUnderHomCoconeCommShift W L K X n)).pt = ULift.{v} (L.obj K ⟶ (L.obj X)⟦n⟧) :=
   rfl
 
 /-- The leg of `shiftedUnderHomCoconeCommShift` at an object `s : X ⟶ Y` of `X/S` sends
@@ -373,21 +374,21 @@ lemma shiftedUnderHomCoconeCommShift_pt :
 @[simp]
 lemma shiftedUnderHomCoconeCommShift_ι_app_apply (A : W.Under ⊤ X)
     (f : ULift.{v₂} (K ⟶ A.right⟦n⟧)) :
-    (W.shiftedUnderHomCoconeCommShift L K X n).ι.app A f =
+    ((MorphismProperty.shiftedUnderHomCoconeCommShift W L K X n)).ι.app A f =
       ULift.up (L.map f.down ≫ (L.commShiftIso n).hom.app A.right ≫
         inv ((L.map A.hom)⟦n⟧')) := by
   refine congrArg ULift.up ?_
   change (L.map f.down ≫ inv (L.map (A.hom⟦n⟧'))) ≫ (L.commShiftIso n).hom.app X = _
   rw [Category.assoc,
-    L.inv_map_shift_comp_commShiftIso_hom (X := X) (Y := A.right) A.hom n]
+    (Functor.inv_map_shift_comp_commShiftIso_hom L (X := X) (Y := A.right) A.hom n)]
 
 /-- The reindexed form of **Stacks 05Q0** in its shifted shape: for a localization functor `L`
 commuting with the shift, the lift of the set of morphisms `L.obj K ⟶ (L.obj X)⟦n⟧` of `W⁻¹C` is
 the colimit of the lifted sets `Mor_C(K, Y⟦n⟧)` over the objects `(s : X ⟶ Y)` of `X/S`, at the
 cocone whose leg at `s` sends `f` to the left fraction `L(s)⟦n⟧⁻¹ ∘ L(f)`. -/
 noncomputable def isColimitShiftedUnderHomCoconeCommShift :
-    IsColimit (W.shiftedUnderHomCoconeCommShift L K X n) :=
-  IsColimit.ofIsoColimit (W.isColimitShiftedUnderHomCocone L K X n)
+    IsColimit ((MorphismProperty.shiftedUnderHomCoconeCommShift W L K X n)) :=
+  IsColimit.ofIsoColimit ((MorphismProperty.isColimitShiftedUnderHomCocone W L K X n))
     (Cocone.ext (Functor.commShiftVertexIso L K X n) fun _ => rfl)
 
 end Combination
@@ -395,3 +396,4 @@ end Combination
 end CategoryTheory.MorphismProperty
 
 end
+end Stacks

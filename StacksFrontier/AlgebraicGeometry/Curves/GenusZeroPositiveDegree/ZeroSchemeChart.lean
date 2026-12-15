@@ -41,16 +41,18 @@ kernel the ideal of `D` over the affine open `X_b` (Mathlib's
 * [Stacks Project, Tag 01CY](https://stacks.math.columbia.edu/tag/01CY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.ProjectiveFromSections (nvOpen div resT div_smul)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} {L : X.Modules}
+variable {X : AlgebraicGeometry.Scheme.{u}} {L : X.Modules}
 
 /-- Invertibility in the ampleness spelling gives invertibility in the spelling of the zero scheme
 construction; the two are definitionally equal. -/
@@ -65,7 +67,7 @@ attribute [local instance] isInvertible_sheaf_obj_of_isInvertibleModule
 functional sends `a` into the ideal `(a / b)`, and division by `b` is a linear functional sending
 `a` to `a / b`. -/
 theorem zeroScheme_ideal_nvOpen_eq_span [Stacks.Ample.IsInvertibleModule X L] (a b : Γ(L, ⊤))
-    (hV : IsAffineOpen (nvOpen L b)) :
+    (hV : AlgebraicGeometry.IsAffineOpen (nvOpen L b)) :
     (zeroScheme X L a).ideal ⟨nvOpen L b, hV⟩ =
       Ideal.span {div b le_rfl (resT (nvOpen L b) a)} := by
   rw [zeroScheme_ideal]
@@ -92,28 +94,28 @@ theorem zeroScheme_ideal_nvOpen_eq_span [Stacks.Ample.IsInvertibleModule X L] (a
     rw [eq_comm, LinearEquiv.symm_apply_eq]
     exact hr.symm
 
-variable {k : Type u} [Field k] (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The auxiliary form of `AlgebraicGeometry.finrank_quotient_span_ratio_eq`, for a section given
 as a restriction-compatible family, which is the spelling of the degree identity. -/
-theorem finrank_quotient_span_ratio_eq_of_sections [IsProper f] [IsIntegral X]
+theorem finrank_quotient_span_ratio_eq_of_sections [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (s : L.sections) (b : Γ(L, ⊤)) (hs : s.eval (op ⊤) ≠ 0)
-    (hcov : nvOpen L (s.eval (op ⊤)) ⊔ nvOpen L b = ⊤) (hV : IsAffineOpen (nvOpen L b)) :
-    letI : Algebra k Γ(X, nvOpen L b) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    (hcov : nvOpen L (s.eval (op ⊤)) ⊔ nvOpen L b = ⊤) (hV : AlgebraicGeometry.IsAffineOpen (nvOpen L b)) :
+    letI : Algebra k Γ(X, nvOpen L b) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.presheaf.map (homOfLE (le_top : nvOpen L b ≤ ⊤)).op).hom.toAlgebra
     (Module.finrank k (Γ(X, nvOpen L b) ⧸
         Ideal.span {div b le_rfl (resT (nvOpen L b) (s.eval (op ⊤)))}) : ℤ) =
       invertibleCurveDegree k f hdim L ∧
     FiniteDimensional k (Γ(X, nvOpen L b) ⧸
         Ideal.span {div b le_rfl (resT (nvOpen L b) (s.eval (op ⊤)))}) := by
-  let : Algebra k Γ(X, nvOpen L b) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+  let : Algebra k Γ(X, nvOpen L b) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
     X.presheaf.map (homOfLE (le_top : nvOpen L b ≤ ⊤)).op).hom.toAlgebra
   set D := zeroScheme X L (s.eval (op ⊤))
   -- the degree is the dimension of the global functions on `D`
   have hdeg : invertibleCurveDegree k f hdim L =
       (Module.finrank k (cohomologyOverField k (D.subschemeι ≫ f)
-        ((Scheme.Modules.pullback D.subschemeι).obj L) 0) : ℤ) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj L) 0) : ℤ) :=
     invertibleCurveDegree_eq_finrank_cohomologyOverField_zero_zeroScheme k f hdim L s hs
       (forall_finiteDimensional_cohomologyOverField_unit k f)
   obtain ⟨e⟩ := nonempty_pullback_zeroScheme_iso_unit k f hdim L s hs
@@ -161,19 +163,19 @@ theorem finrank_quotient_span_ratio_eq_of_sections [IsProper f] [IsIntegral X]
       Γ(D.subscheme, ⊤) :=
     (Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective hsurj)
   let : Algebra k Γ(D.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
   have hmk : ∀ x : Γ(X, (nvOpen L b)), eR (Ideal.Quotient.mk _ x) = h.hom x := fun x => rfl
-  have hmor : ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+  have hmor : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.presheaf.map (homOfLE (le_top : (nvOpen L b) ≤ ⊤)).op) ≫ h =
-        (Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop := by
-    simp only [Category.assoc, h, Scheme.Hom.map_appLE, appLE_top_top_eq_appTop,
-      Scheme.Hom.comp_appTop]
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop := by
+    simp only [Category.assoc, h, AlgebraicGeometry.Scheme.Hom.map_appLE, appLE_top_top_eq_appTop,
+      AlgebraicGeometry.Scheme.Hom.comp_appTop]
   have hcomm : ∀ c : k,
       h.hom (algebraMap k Γ(X, (nvOpen L b)) c) = algebraMap k Γ(D.subscheme, ⊤) c :=
     fun c => by
-      change h.hom (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+      change h.hom (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.presheaf.map (homOfLE (le_top : (nvOpen L b) ≤ ⊤)).op).hom c) =
-          ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom c
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom c
       rw [← hmor]
       rfl
   let eL : (Γ(X, nvOpen L b) ⧸
@@ -194,11 +196,11 @@ over a field `k` of dimension at most one, `ℒ` invertible on `X` and `a`, `b` 
 `ℒ` with `a ≠ 0`, `X = X_a ∪ X_b` and `X_b` affine. Then
 `dim_k Γ(X_b, 𝒪_X) ⧸ (a / b) = deg(ℒ)`, the quotient being the global functions on the zero
 scheme of `a`. -/
-theorem finrank_quotient_span_ratio_eq [IsProper f] [IsIntegral X]
+theorem finrank_quotient_span_ratio_eq [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (a b : Γ(L, ⊤)) (ha : a ≠ 0) (hcov : nvOpen L a ⊔ nvOpen L b = ⊤)
-    (hV : IsAffineOpen (nvOpen L b)) :
-    letI : Algebra k Γ(X, nvOpen L b) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    (hV : AlgebraicGeometry.IsAffineOpen (nvOpen L b)) :
+    letI : Algebra k Γ(X, nvOpen L b) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.presheaf.map (homOfLE (le_top : nvOpen L b ≤ ⊤)).op).hom.toAlgebra
     (Module.finrank k (Γ(X, nvOpen L b) ⧸ Ideal.span {div b le_rfl (resT (nvOpen L b) a)}) :
       ℤ) = invertibleCurveDegree k f hdim L := by
@@ -209,11 +211,11 @@ theorem finrank_quotient_span_ratio_eq [IsProper f] [IsIntegral X]
 `AlgebraicGeometry.finrank_quotient_span_ratio_eq`: the quotient is the ring of global functions
 on the zero scheme of `a`, a scheme proper over `k`, and that ring is finite dimensional by
 [Stacks, Tag 02O6]. -/
-theorem finiteDimensional_quotient_span_ratio [IsProper f] [IsIntegral X]
+theorem finiteDimensional_quotient_span_ratio [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (a b : Γ(L, ⊤)) (ha : a ≠ 0) (hcov : nvOpen L a ⊔ nvOpen L b = ⊤)
-    (hV : IsAffineOpen (nvOpen L b)) :
-    letI : Algebra k Γ(X, nvOpen L b) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    (hV : AlgebraicGeometry.IsAffineOpen (nvOpen L b)) :
+    letI : Algebra k Γ(X, nvOpen L b) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.presheaf.map (homOfLE (le_top : nvOpen L b ≤ ⊤)).op).hom.toAlgebra
     FiniteDimensional k (Γ(X, nvOpen L b) ⧸ Ideal.span {div b le_rfl (resT (nvOpen L b) a)}) := by
   obtain ⟨s, rfl⟩ := (Stacks.NonvanishingSpelling.sectionsEquiv X L).surjective a
@@ -221,11 +223,11 @@ theorem finiteDimensional_quotient_span_ratio [IsProper f] [IsIntegral X]
 
 /-- **The dimension of the chart quotient is at most the degree**, the inequality form of
 `AlgebraicGeometry.finrank_quotient_span_ratio_eq`. -/
-theorem finrank_quotient_span_ratio_le [IsProper f] [IsIntegral X]
+theorem finrank_quotient_span_ratio_le [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (a b : Γ(L, ⊤)) (ha : a ≠ 0) (hcov : nvOpen L a ⊔ nvOpen L b = ⊤)
-    (hV : IsAffineOpen (nvOpen L b)) :
-    letI : Algebra k Γ(X, nvOpen L b) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    (hV : AlgebraicGeometry.IsAffineOpen (nvOpen L b)) :
+    letI : Algebra k Γ(X, nvOpen L b) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.presheaf.map (homOfLE (le_top : nvOpen L b ≤ ⊤)).op).hom.toAlgebra
     (Module.finrank k (Γ(X, nvOpen L b) ⧸ Ideal.span {div b le_rfl (resT (nvOpen L b) a)}) :
       ℤ) ≤ invertibleCurveDegree k f hdim L :=
@@ -234,3 +236,4 @@ theorem finrank_quotient_span_ratio_le [IsProper f] [IsIntegral X]
 end AlgebraicGeometry
 
 end
+end Stacks

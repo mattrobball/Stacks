@@ -57,22 +57,24 @@ for an arbitrary presheaf over `S`; `chartFunctionsToSmall_bijective` takes the 
 * [Stacks Project, Tag 0DF9](https://stacks.math.columbia.edu/tag/0DF9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Global regular functions on the big fppf site over `S` form a sheaf of types. -/
 theorem isSheaf_gammaBigFppfOver :
     Presieve.IsSheaf (BigFppfOver.topology B S hS)
-      ((BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ.{u} ⋙ forget CommRingCat) := by
+      ((BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ.{u} ⋙ forget CommRingCat) := by
   have h : Presheaf.IsSheaf B.topology
-      (B.inclusion.op ⋙ Scheme.Γ.{u} ⋙ forget CommRingCat) :=
+      (B.inclusion.op ⋙ AlgebraicGeometry.Scheme.Γ.{u} ⋙ forget CommRingCat) :=
     (isSheaf_iff_isSheaf_of_type _ _).2 (B.isSheaf_globalSections)
   rw [← isSheaf_iff_isSheaf_of_type]
   exact (Sheaf.over (⟨_, h⟩ : Sheaf B.topology (Type u)) (B.obj hS)).property
@@ -80,8 +82,8 @@ theorem isSheaf_gammaBigFppfOver :
 /-- A surjective étale morphism of the big fppf site over `S` generates a covering sieve. -/
 theorem generate_singleton_mem_bigFppfOver_topology
     {X Y : BigFppfOver B S hS} (f : Y ⟶ X)
-    (hs : Surjective ((BigFppfOver.toScheme B S hS).map f))
-    (he : Etale ((BigFppfOver.toScheme B S hS).map f)) :
+    (hs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f))
+    (he : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f)) :
     Sieve.generate (Presieve.singleton f) ∈ BigFppfOver.topology B S hS X := by
   have hB : Sieve.generate (Presieve.singleton ((BigFppfOver.forget B S hS).map f)) ∈
       B.topology ((BigFppfOver.forget B S hS).obj X) :=
@@ -93,15 +95,15 @@ theorem generate_singleton_mem_bigFppfOver_topology
 /-- Global regular functions descend along a surjective étale morphism of the big fppf site. -/
 theorem existsUnique_gamma_of_etale_surjection
     {X Y : BigFppfOver B S hS} (f : Y ⟶ X)
-    (hs : Surjective ((BigFppfOver.toScheme B S hS).map f))
-    (he : Etale ((BigFppfOver.toScheme B S hS).map f))
+    (hs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f))
+    (he : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f))
     (s : Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤))
     (hmatch : ∀ {Z : BigFppfOver B S hS} (g₁ g₂ : Z ⟶ Y), g₁ ≫ f = g₂ ≫ f →
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g₁).op).hom s =
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g₂).op).hom s) :
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g₁).op).hom s =
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g₂).op).hom s) :
     ∃! t : Γ((BigFppfOver.toScheme B S hS).obj X, ⊤),
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f).op).hom t = s := by
-  set Gamma := (BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ.{u} ⋙ forget CommRingCat with hG
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f).op).hom t = s := by
+  set Gamma := (BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ.{u} ⋙ forget CommRingCat with hG
   have hsingle : Presieve.IsSheafFor Gamma (Presieve.singleton f) := by
     refine (Presieve.isSheafFor_iff_generate (P := Gamma) (Presieve.singleton f)).2 ?_
     exact isSheaf_gammaBigFppfOver B S hS _
@@ -113,29 +115,29 @@ theorem existsUnique_gamma_of_etale_surjection
 is injective. -/
 theorem gamma_injective_of_etale_surjection
     {X Y : BigFppfOver B S hS} (f : Y ⟶ X)
-    (hs : Surjective ((BigFppfOver.toScheme B S hS).map f))
-    (he : Etale ((BigFppfOver.toScheme B S hS).map f)) :
+    (hs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f))
+    (he : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f)) :
     Function.Injective
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f).op).hom) := by
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f).op).hom) := by
   intro s₁ s₂ h
   have hmatch : ∀ {Z : BigFppfOver B S hS} (g₁ g₂ : Z ⟶ Y), g₁ ≫ f = g₂ ≫ f →
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g₁).op).hom
-          ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f).op).hom s₁) =
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g₂).op).hom
-          ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f).op).hom s₁) := by
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g₁).op).hom
+          ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f).op).hom s₁) =
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g₂).op).hom
+          ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f).op).hom s₁) := by
     intro Z g₁ g₂ hcomp
     have hm := congrArg
-      (fun k => (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom s₁) hcomp
+      (fun k => (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom s₁) hcomp
     simpa only [Functor.map_comp, op_comp, CommRingCat.comp_apply] using hm
   obtain ⟨t, ht, hu⟩ := existsUnique_gamma_of_etale_surjection B S hS f hs he
-    ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f).op).hom s₁) hmatch
+    ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f).op).hom s₁) hmatch
   exact (hu s₁ rfl).trans (hu s₂ h.symm).symm
 
 /-- Pullback of global functions is contravariantly functorial. -/
-theorem gamma_map_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (s : Γ(Z, ⊤)) :
-    (Scheme.Γ.map f.op).hom ((Scheme.Γ.map g.op).hom s) =
-      (Scheme.Γ.map (f ≫ g).op).hom s := by
-  change (Scheme.Γ.map g.op ≫ Scheme.Γ.map f.op).hom s = _
+theorem gamma_map_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (s : Γ(Z, ⊤)) :
+    (AlgebraicGeometry.Scheme.Γ.map f.op).hom ((AlgebraicGeometry.Scheme.Γ.map g.op).hom s) =
+      (AlgebraicGeometry.Scheme.Γ.map (f ≫ g).op).hom s := by
+  change (AlgebraicGeometry.Scheme.Γ.map g.op ≫ AlgebraicGeometry.Scheme.Γ.map f.op).hom s = _
   rw [← Functor.map_comp, ← op_comp]
 
 variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -148,7 +150,7 @@ abbrev globalFunctions' :=
 
 /-- The presheaf of global regular functions on all scheme charts of `F`. -/
 abbrev chartPresheaf : (CostructuredArrow yoneda F)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (CostructuredArrow.proj yoneda F ⋙ BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ.{u}
+  (CostructuredArrow.proj yoneda F ⋙ BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ.{u}
 
 /-- Regular functions compatible on all scheme charts of `F`. -/
 abbrev chartFunctions :=
@@ -191,9 +193,9 @@ theorem chartFunctionsToSmall_injective (hF : IsAlgebraicSpace B S hS F) :
   obtain ⟨A, q, hqSurj, hqEtale⟩ := hF.exists_atlas
   let AChart : SmallEtale B S hS F := ⟨CostructuredArrow.mk q, hqEtale⟩
   obtain ⟨P, α, p, hpb⟩ := hqEtale.1 j.unop.hom
-  have hαEtale : Etale ((BigFppfOver.toScheme B S hS).map α) :=
+  have hαEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map α) :=
     hqEtale.2 j.unop.hom p α hpb
-  have hαSurj : Surjective ((BigFppfOver.toScheme B S hS).map α) :=
+  have hαSurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map α) :=
     hqSurj.2 j.unop.hom p α hpb
   have hp_inj := gamma_injective_of_etale_surjection B S hS α hαSurj hαEtale
   let jA : CostructuredArrow yoneda F := CostructuredArrow.mk q
@@ -208,13 +210,13 @@ theorem chartFunctionsToSmall_injective (hF : IsAlgebraicSpace B S hS F) :
     exact hpb.w.symm)
   have hA : s.val (Opposite.op jA) = t.val (Opposite.op jA) :=
     congrFun (congrArg Subtype.val hst) (Opposite.op AChart)
-  have hsAP : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom
+  have hsAP : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom
       (s.val (Opposite.op jA)) = s.val (Opposite.op jP) := s.property gAP.op
-  have htAP : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom
+  have htAP : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom
       (t.val (Opposite.op jA)) = t.val (Opposite.op jP) := t.property gAP.op
-  have hsPW : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map α).op).hom
+  have hsPW : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map α).op).hom
       (s.val (Opposite.op jW)) = s.val (Opposite.op jP) := s.property gPW.op
-  have htPW : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map α).op).hom
+  have htPW : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map α).op).hom
       (t.val (Opposite.op jW)) = t.val (Opposite.op jP) := t.property gPW.op
   refine hp_inj ?_
   rw [hsPW, htPW, ← hsAP, ← htAP, hA]
@@ -223,7 +225,7 @@ theorem chartFunctionsToSmall_injective (hF : IsAlgebraicSpace B S hS F) :
 depend on which of two parallel maps into it is used. -/
 theorem atlasPullback_sections_match
     (A : BigFppfOver B S hS) (q : yoneda.obj A ⟶ F)
-    (hqEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hqEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (s : globalFunctions' B S hS F)
     {j : CostructuredArrow yoneda F} {P : BigFppfOver B S hS}
@@ -231,15 +233,15 @@ theorem atlasPullback_sections_match
     (hpb : IsPullback p (yoneda.map α) q j.hom)
     (pHom : P ⟶ A) (hpHom : yoneda.map pHom = p) :
     ∀ {Z : BigFppfOver B S hS} (g₁ g₂ : Z ⟶ P), g₁ ≫ α = g₂ ≫ α →
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (g₁ ≫ pHom)).op).hom
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (g₁ ≫ pHom)).op).hom
           (s.val (Opposite.op (⟨CostructuredArrow.mk q, hqEtale⟩ : SmallEtale B S hS F))) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (g₂ ≫ pHom)).op).hom
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (g₂ ≫ pHom)).op).hom
           (s.val (Opposite.op (⟨CostructuredArrow.mk q, hqEtale⟩ : SmallEtale B S hS F))) := by
   classical
   let Tscheme := BigFppfOver.toScheme B S hS
   let AChart : SmallEtale B S hS F := ⟨CostructuredArrow.mk q, hqEtale⟩
   obtain ⟨R, β, r, hR⟩ := hqEtale.1 q
-  have hβEtale : Etale (Tscheme.map β) := hqEtale.2 q r β hR
+  have hβEtale : AlgebraicGeometry.Etale (Tscheme.map β) := hqEtale.2 q r β hR
   have hRChart' : IsEtaleChart B S hS F (CostructuredArrow.mk (yoneda.map β ≫ q)) :=
     etale_comp_of_scheme B S hS β q hβEtale hqEtale
   let RChart : SmallEtale B S hS F :=
@@ -251,11 +253,11 @@ theorem atlasPullback_sections_match
       change yoneda.map rHom ≫ q = r ≫ q
       rw [hrHom])
   let gR₂ : RChart ⟶ AChart := ObjectProperty.homMk <| CostructuredArrow.homMk β hR.w.symm
-  have hsR₁ : (Scheme.Γ.map (Tscheme.map rHom).op).hom
+  have hsR₁ : (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map rHom).op).hom
       (s.val (Opposite.op AChart)) = s.val (Opposite.op RChart) := by
     convert s.property gR₁.op using 1
     rfl
-  have hsR₂ : (Scheme.Γ.map (Tscheme.map β).op).hom
+  have hsR₂ : (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map β).op).hom
       (s.val (Opposite.op AChart)) = s.val (Opposite.op RChart) := by
     convert s.property gR₂.op using 1
     rfl
@@ -275,19 +277,19 @@ theorem atlasPullback_sections_match
   have hcomp₂ : dHom ≫ β = g₂ ≫ pHom := by
     apply Yoneda.fullyFaithful.map_injective
     rw [Functor.map_comp, hdHom, hd₂]
-  calc (Scheme.Γ.map (Tscheme.map (g₁ ≫ pHom)).op).hom (s.val (Opposite.op AChart))
-      = (Scheme.Γ.map (Tscheme.map (dHom ≫ rHom)).op).hom
+  calc (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map (g₁ ≫ pHom)).op).hom (s.val (Opposite.op AChart))
+      = (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map (dHom ≫ rHom)).op).hom
           (s.val (Opposite.op AChart)) := by rw [hcomp₁]
-    _ = (Scheme.Γ.map (Tscheme.map dHom).op).hom (s.val (Opposite.op RChart)) := by
+    _ = (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map dHom).op).hom (s.val (Opposite.op RChart)) := by
         rw [Functor.map_comp]
         exact (gamma_map_comp (Tscheme.map dHom) (Tscheme.map rHom) _).symm.trans
-          (congrArg ((Scheme.Γ.map (Tscheme.map dHom).op).hom) hsR₁)
-    _ = (Scheme.Γ.map (Tscheme.map (dHom ≫ β)).op).hom
+          (congrArg ((AlgebraicGeometry.Scheme.Γ.map (Tscheme.map dHom).op).hom) hsR₁)
+    _ = (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map (dHom ≫ β)).op).hom
           (s.val (Opposite.op AChart)) := by
         rw [Functor.map_comp]
-        exact (congrArg ((Scheme.Γ.map (Tscheme.map dHom).op).hom) hsR₂.symm).trans
+        exact (congrArg ((AlgebraicGeometry.Scheme.Γ.map (Tscheme.map dHom).op).hom) hsR₂.symm).trans
           (gamma_map_comp (Tscheme.map dHom) (Tscheme.map β) _)
-    _ = (Scheme.Γ.map (Tscheme.map (g₂ ≫ pHom)).op).hom
+    _ = (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map (g₂ ≫ pHom)).op).hom
           (s.val (Opposite.op AChart)) := by rw [hcomp₂]
 
 /-- The data extending an étale-chart section of `F` to one scheme chart `j`: a base change of
@@ -308,34 +310,34 @@ structure AtlasExtensionAt
   /-- The defining pullback square. -/
   hpb : IsPullback p (yoneda.map α) c.obj.hom j.hom
   /-- The projection to `j` is étale. -/
-  hαEtale : Etale ((BigFppfOver.toScheme B S hS).map α)
+  hαEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map α)
   /-- The projection to `j` is surjective. -/
-  hαSurj : Surjective ((BigFppfOver.toScheme B S hS).map α)
+  hαSurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map α)
   /-- The extended global function on `j`. -/
   value : Γ((BigFppfOver.toScheme B S hS).obj j.left, ⊤)
   /-- It restricts along `α` to the section's value on the atlas chart. -/
   value_spec :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map α).op).hom value =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom (s.val (Opposite.op c))
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map α).op).hom value =
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom (s.val (Opposite.op c))
 
 /-- Given an étale atlas `q` of `F` and a section `s` on the étale charts, an extension of `s` to
 the scheme chart `j` along `q` exists. -/
 theorem atlas_extension_at_nonempty
     (A : BigFppfOver B S hS) (q : yoneda.obj A ⟶ F)
-    (hqSurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hqSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
-    (hqEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hqEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (s : globalFunctions' B S hS F) (j : CostructuredArrow yoneda F) :
     Nonempty (AtlasExtensionAt B S hS F ⟨CostructuredArrow.mk q, hqEtale⟩ s j) := by
   classical
   obtain ⟨P, α, p, hpb⟩ := hqEtale.1 j.hom
-  have hαEtale : Etale ((BigFppfOver.toScheme B S hS).map α) := hqEtale.2 j.hom p α hpb
-  have hαSurj : Surjective ((BigFppfOver.toScheme B S hS).map α) := hqSurj.2 j.hom p α hpb
+  have hαEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map α) := hqEtale.2 j.hom p α hpb
+  have hαSurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map α) := hqSurj.2 j.hom p α hpb
   let pHom := Yoneda.fullyFaithful.preimage p
   have hpHom : yoneda.map pHom = p := Yoneda.fullyFaithful.map_preimage p
   obtain ⟨t, ht, _hu⟩ := existsUnique_gamma_of_etale_surjection B S hS α hαSurj hαEtale
-    ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom
+    ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom
       (s.val (Opposite.op (⟨CostructuredArrow.mk q, hqEtale⟩ : SmallEtale B S hS F)))) (by
       intro Z g₁ g₂ h
       have hm := atlasPullback_sections_match B S hS F A q hqEtale s α p hpb pHom hpHom g₁ g₂ h
@@ -346,9 +348,9 @@ theorem atlas_extension_at_nonempty
 /-- A choice of such an extension at every scheme chart. -/
 noncomputable def atlasExtensionAt
     (A : BigFppfOver B S hS) (q : yoneda.obj A ⟶ F)
-    (hqSurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hqSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
-    (hqEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hqEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (s : globalFunctions' B S hS F) (j : CostructuredArrow yoneda F) :
     AtlasExtensionAt B S hS F ⟨CostructuredArrow.mk q, hqEtale⟩ s j :=
@@ -387,44 +389,44 @@ theorem atlas_extension_gamma_compatible
     {Pj Pk : BigFppfOver B S hS} (αj : Pj ⟶ j.left) (αk : Pk ⟶ k.left)
     (pjHom : Pj ⟶ A) (pkHom : Pk ⟶ A)
     (d : Pj ⟶ Pk) (hdP : d ≫ pkHom = pjHom) (hdAlpha : d ≫ αk = αj ≫ f.left)
-    (hαjEtale : Etale ((BigFppfOver.toScheme B S hS).map αj))
-    (hαjSurj : Surjective ((BigFppfOver.toScheme B S hS).map αj))
+    (hαjEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map αj))
+    (hαjSurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map αj))
     (sA : Γ((BigFppfOver.toScheme B S hS).obj A, ⊤))
     (vj : Γ((BigFppfOver.toScheme B S hS).obj j.left, ⊤))
     (vk : Γ((BigFppfOver.toScheme B S hS).obj k.left, ⊤))
-    (hvj : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map αj).op).hom vj =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pjHom).op).hom sA)
-    (hvk : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map αk).op).hom vk =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pkHom).op).hom sA) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f.left).op).hom vk = vj := by
+    (hvj : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map αj).op).hom vj =
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pjHom).op).hom sA)
+    (hvk : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map αk).op).hom vk =
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pkHom).op).hom sA) :
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f.left).op).hom vk = vj := by
   classical
   let Tscheme := BigFppfOver.toScheme B S hS
   refine gamma_injective_of_etale_surjection B S hS αj hαjSurj hαjEtale ?_
-  calc (Scheme.Γ.map (Tscheme.map αj).op).hom
-          ((Scheme.Γ.map (Tscheme.map f.left).op).hom vk)
-      = (Scheme.Γ.map (Tscheme.map (αj ≫ f.left)).op).hom vk := by
+  calc (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map αj).op).hom
+          ((AlgebraicGeometry.Scheme.Γ.map (Tscheme.map f.left).op).hom vk)
+      = (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map (αj ≫ f.left)).op).hom vk := by
         simp only [Functor.map_comp]
         exact gamma_map_comp (Tscheme.map αj) (Tscheme.map f.left) vk
-    _ = (Scheme.Γ.map (Tscheme.map (d ≫ αk)).op).hom vk := by rw [hdAlpha]
-    _ = (Scheme.Γ.map (Tscheme.map d).op).hom
-          ((Scheme.Γ.map (Tscheme.map αk).op).hom vk) := by
+    _ = (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map (d ≫ αk)).op).hom vk := by rw [hdAlpha]
+    _ = (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map d).op).hom
+          ((AlgebraicGeometry.Scheme.Γ.map (Tscheme.map αk).op).hom vk) := by
         simpa only [Functor.map_comp] using
           (gamma_map_comp (Tscheme.map d) (Tscheme.map αk) vk).symm
-    _ = (Scheme.Γ.map (Tscheme.map d).op).hom
-          ((Scheme.Γ.map (Tscheme.map pkHom).op).hom sA) :=
-        congrArg ((Scheme.Γ.map (Tscheme.map d).op).hom) hvk
-    _ = (Scheme.Γ.map (Tscheme.map (d ≫ pkHom)).op).hom sA := by
+    _ = (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map d).op).hom
+          ((AlgebraicGeometry.Scheme.Γ.map (Tscheme.map pkHom).op).hom sA) :=
+        congrArg ((AlgebraicGeometry.Scheme.Γ.map (Tscheme.map d).op).hom) hvk
+    _ = (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map (d ≫ pkHom)).op).hom sA := by
         simpa only [Functor.map_comp] using
           gamma_map_comp (Tscheme.map d) (Tscheme.map pkHom) sA
-    _ = (Scheme.Γ.map (Tscheme.map pjHom).op).hom sA := by rw [hdP]
-    _ = (Scheme.Γ.map (Tscheme.map αj).op).hom vj := hvj.symm
+    _ = (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map pjHom).op).hom sA := by rw [hdP]
+    _ = (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map αj).op).hom vj := hvj.symm
 
 /-- On an étale chart the extension returns the section's own value there. -/
 theorem atlas_extension_restrict_small
     (A : BigFppfOver B S hS) (q : yoneda.obj A ⟶ F)
-    (hqSurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hqSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
-    (hqEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hqEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (s : globalFunctions' B S hS F) (c : SmallEtale B S hS F) :
     (atlasExtensionAt B S hS F A q hqSurj hqEtale s c.obj).value = s.val (Opposite.op c) := by
@@ -434,7 +436,7 @@ theorem atlas_extension_restrict_small
   let AChart : SmallEtale B S hS F := ⟨CostructuredArrow.mk q, hqEtale⟩
   have hpb' : IsPullback (yoneda.map ext.pHom) (yoneda.map ext.α) q c.obj.hom := by
     rw [ext.hpHom]; exact ext.hpb
-  have hpEtale : Etale (Tscheme.map ext.pHom) :=
+  have hpEtale : AlgebraicGeometry.Etale (Tscheme.map ext.pHom) :=
     c.property.2 q (yoneda.map ext.α) ext.pHom hpb'.flip
   have hPChart' : IsEtaleChart B S hS F
       (CostructuredArrow.mk (yoneda.map ext.pHom ≫ q)) :=
@@ -446,13 +448,13 @@ theorem atlas_extension_restrict_small
       change yoneda.map ext.α ≫ c.obj.hom = yoneda.map ext.pHom ≫ q
       rw [ext.hpHom]; exact ext.hpb.w.symm)
   let hp : PChart ⟶ AChart := ObjectProperty.homMk <| CostructuredArrow.homMk ext.pHom rfl
-  have hsα : (Scheme.Γ.map (Tscheme.map ext.α).op).hom (s.val (Opposite.op c)) =
+  have hsα : (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map ext.α).op).hom (s.val (Opposite.op c)) =
       s.val (Opposite.op PChart) := s.property hα.op
-  have hsp : (Scheme.Γ.map (Tscheme.map ext.pHom).op).hom (s.val (Opposite.op AChart)) =
+  have hsp : (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map ext.pHom).op).hom (s.val (Opposite.op AChart)) =
       s.val (Opposite.op PChart) := s.property hp.op
   refine gamma_injective_of_etale_surjection B S hS ext.α ext.hαSurj ext.hαEtale ?_
-  have hval : (Scheme.Γ.map (Tscheme.map ext.α).op).hom ext.value =
-      (Scheme.Γ.map (Tscheme.map ext.pHom).op).hom (s.val (Opposite.op AChart)) := by
+  have hval : (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map ext.α).op).hom ext.value =
+      (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map ext.pHom).op).hom (s.val (Opposite.op AChart)) := by
     simpa [AChart, Tscheme, BigFppfOver.toScheme] using ext.value_spec
   exact hval.trans hsp |>.trans hsα.symm
 
@@ -460,9 +462,9 @@ theorem atlas_extension_restrict_small
 chosen atlas. -/
 noncomputable def atlasGlobalFunctionsExtension
     (A : BigFppfOver B S hS) (q : yoneda.obj A ⟶ F)
-    (hqSurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hqSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
-    (hqEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hqEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (s : globalFunctions' B S hS F) : chartFunctions B S hS F := by
   classical
@@ -550,3 +552,4 @@ noncomputable def globalFunctionsPresheaf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

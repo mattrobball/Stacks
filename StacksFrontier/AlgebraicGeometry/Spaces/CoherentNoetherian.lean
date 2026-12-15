@@ -91,15 +91,17 @@ general forms are.
 * [Stacks Project, Tag 03E6](https://stacks.math.columbia.edu/tag/03E6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- An étale chart of `F` is a *Noetherian affine chart* when the scheme underlying it is affine
@@ -115,7 +117,7 @@ phrased with the composite functor `SmallEtale.toOver ⋙ BigFppfOver.toScheme` 
 one with `AlgebraicGeometry.Space.chartRing`. -/
 abbrev IsNoetherianAffineChart (A : SmallEtale B S hS F) : Prop :=
   IsAffineChart B S hS F A ∧
-    IsNoetherianRing (Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj
+    IsNoetherianRing (AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj A))))
 
 /-- **The relations clause of coherence on a locally Noetherian algebraic space.**  The
@@ -126,7 +128,7 @@ at `U`.
 This is `AlgebraicGeometry.Space.isFiniteType_relations_of_isCartesian` with its covering
 hypotheses discharged at the Noetherian affine charts. -/
 theorem isFiniteType_relations_of_isCartesian_of_isLocallyNoetherian
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (M : Modules.{u, m} B S hS F hF) (hcart : IsCartesianOnAffineCharts M)
     (U : (smallEtaleRingedSite B S hS F hF).C) (n : ℕ) (s : Fin n → M.val.obj (op U)) :
     PresheafOfModules.IsFiniteType ((smallEtaleRingedSite B S hS F hF).J.over U)
@@ -144,7 +146,7 @@ Quasi-coherence of the module is not used: it is the base change criterion `hcar
 replaces it, and over an affine chart that criterion is what quasi-coherence gives by
 Stacks 03DX(2). -/
 theorem isCoherentOnSite_of_isCartesian_of_isLocallyNoetherian
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (M : Modules.{u, m} B S hS F hF) (hcart : IsCartesianOnAffineCharts M)
     (hft : PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS F hF).J M.val) :
     SheafOfModules.IsCoherentOnSite M :=
@@ -164,10 +166,10 @@ universe is free, as it is in Stacks 07UB(2).
 The single hypothesis `hcart` is Stacks 03DX(2) for the charts of `F`, so this statement does
 not carry `@[stacks 07UB]`. -/
 theorem isCoherent_iff_isQuasicoherent_and_isFiniteType_of_isCartesian_of_isLocallyNoetherian
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (M : Modules.{u, m} B S hS F hF) (hcart : IsCartesianOnAffineCharts M) :
     IsCoherent B S hS F hF M ↔
-      (M.IsQuasicoherentOnSite ∧
+      ((SheafOfModules.IsQuasicoherentOnSite M) ∧
         PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS F hF).J M.val) :=
   isCoherent_iff_isQuasicoherent_and_isFiniteType_of_isCartesian B S hS F hF M
     (IsNoetherianAffineChart B S hS F)
@@ -178,3 +180,4 @@ theorem isCoherent_iff_isQuasicoherent_and_isFiniteType_of_isCartesian_of_isLoca
 end AlgebraicGeometry.Space
 
 end
+end Stacks

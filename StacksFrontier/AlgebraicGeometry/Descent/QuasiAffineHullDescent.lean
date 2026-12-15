@@ -37,13 +37,15 @@ datum descends, and `Spec C` is the affine hull of the object which the datum wo
 -/
 
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The descended algebra of a quasi-affine datum -/
 
@@ -58,8 +60,8 @@ there is a ring `C` under `Γ(Sa)` and injectively over `Γ(Sv)`, with `Γ(Sv)` 
 invariant under the datum: the action `s` and the projection `ρ₂` restrict to the same map on
 it. -/
 theorem exists_descentPushout_of_isQuasiAffineHom
-    {Sa Sc Sv P₁ P₂ W : Scheme.{u}} [IsAffine Sa] [IsAffine Sc]
-    {Q : Sc ⟶ Sa} {w : Sv ⟶ Sc} (hQs : Surjective Q) (hQf : Flat Q)
+    {Sa Sc Sv P₁ P₂ W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Sa] [AlgebraicGeometry.IsAffine Sc]
+    {Q : Sc ⟶ Sa} {w : Sv ⟶ Sc} (hQs : AlgebraicGeometry.Surjective Q) (hQf : AlgebraicGeometry.Flat Q)
     (hw : IsQuasiAffineHom w)
     {π₁ : P₁ ⟶ Sv} {π₂ : P₁ ⟶ Sc} (sq₁ : IsPullback π₁ π₂ (w ≫ Q) Q)
     {ρ₁ : P₂ ⟶ Sc} {ρ₂ : P₂ ⟶ Sv} (sq₂ : IsPullback ρ₁ ρ₂ Q (w ≫ Q))
@@ -75,7 +77,7 @@ theorem exists_descentPushout_of_isQuasiAffineHom
         p ≫ s.appTop = p ≫ ρ₂.appTop := by
   have := hQf
   have := hw
-  have hSv : Scheme.IsQuasiAffine Sv := (isQuasiAffineHom_iff_isQuasiAffine w).1 hw
+  have hSv : AlgebraicGeometry.Scheme.IsQuasiAffine Sv := (isQuasiAffineHom_iff_isQuasiAffine w).1 hw
   have : CompactSpace Sv := inferInstance
   have : QuasiSeparatedSpace Sv := inferInstance
   have hQqa : IsQuasiAffineHom Q :=
@@ -83,7 +85,7 @@ theorem exists_descentPushout_of_isQuasiAffineHom
   have hρ₁ : IsQuasiAffineHom ρ₁ :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sq₂.flip
       (MorphismProperty.comp_mem (@IsQuasiAffineHom) w Q hw hQqa)
-  have hP₂ : Scheme.IsQuasiAffine P₂ := (isQuasiAffineHom_iff_isQuasiAffine ρ₁).1 hρ₁
+  have hP₂ : AlgebraicGeometry.Scheme.IsQuasiAffine P₂ := (isQuasiAffineHom_iff_isQuasiAffine ρ₁).1 hρ₁
   have : CompactSpace P₂ := inferInstance
   have : QuasiSeparatedSpace P₂ := inferInstance
   let _ : Algebra ↥Γ(Sa, ⊤) ↥Γ(Sc, ⊤) := Q.appTop.hom.toAlgebra
@@ -100,27 +102,27 @@ theorem exists_descentPushout_of_isQuasiAffineHom
   have po₃ := (isPushout_appTop_of_flat sq₃.flip).flip
   rw [← hWQ', ← hQ'] at po₁
   rw [← hWQ', ← hQ'] at po₂
-  rw [Scheme.Hom.comp_appTop, ← hQ'] at po₃
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, ← hQ'] at po₃
   have happIso : (Scheme.appTopIso φ).hom = φ.inv.appTop := rfl
   have hsapp : π₁.appTop ≫ φ.inv.appTop = s.appTop := by
-    rw [← Scheme.Hom.comp_appTop, hφ₁]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hφ₁]
   have h1 : (ofHom (algebraMap ↥Γ(Sc, ⊤) ↥Γ(Sv, ⊤)) : Γ(Sc, ⊤) ⟶ Γ(Sv, ⊤)) ≫
       π₁.appTop ≫ (Scheme.appTopIso φ).hom = ρ₁.appTop := by
-    rw [hW', happIso, hsapp, ← Scheme.Hom.comp_appTop, hs₁]
+    rw [hW', happIso, hsapp, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hs₁]
   have h2 : π₂.appTop ≫ (Scheme.appTopIso φ).hom
       = (ofHom (algebraMap ↥Γ(Sc, ⊤) ↥Γ(Sv, ⊤)) : Γ(Sc, ⊤) ⟶ Γ(Sv, ⊤)) ≫ ρ₂.appTop := by
-    rw [hW', happIso, ← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, hφ₂]
+    rw [hW', happIso, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hφ₂]
   have hΛ₁ : ρ₁.appTop ≫ l.appTop = ω₁.appTop := by
-    rw [← Scheme.Hom.comp_appTop, hl₁]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hl₁]
   have hΛ₂ : ρ₂.appTop ≫ l.appTop = (π₁.appTop ≫ (Scheme.appTopIso φ).hom) ≫ ω₂.appTop := by
-    rw [happIso, hsapp, ← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, hl₂]
+    rw [happIso, hsapp, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hl₂]
   have hΛ₁' : ρ₁.appTop ≫ l'.appTop = ω₁.appTop := by
-    rw [← Scheme.Hom.comp_appTop, hl₁']
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hl₁']
   have hΛ₂' : ρ₂.appTop ≫ l'.appTop = ρ₂.appTop ≫ ω₂.appTop := by
-    rw [← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, hl₂']
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hl₂']
   have hcocr : (π₁.appTop ≫ (Scheme.appTopIso φ).hom) ≫ l.appTop
       = (π₁.appTop ≫ (Scheme.appTopIso φ).hom) ≫ l'.appTop := by
-    rw [happIso, hsapp, ← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, hcoc]
+    rw [happIso, hsapp, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hcoc]
   obtain ⟨τ, hτ, hinv, hkey⟩ := exists_transition_unitCoassoc_of_isPushout po₁ po₂ po₃
     (Scheme.appTopIso φ) h1 h2 hΛ₁ hΛ₂ hΛ₁' hΛ₂' hcocr
   have hff : Module.FaithfullyFlat ↥Γ(Sa, ⊤) ↥Γ(Sc, ⊤) :=
@@ -158,7 +160,7 @@ theorem exists_descentPushout_of_isQuasiAffineHom
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     {a c : BigFppfOver B S hS} {h : yoneda.obj a ⟶ Y} {q : c ⟶ a}
     {A₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {m : A₀ ⟶ X} {r : A₀ ⟶ yoneda.obj c}
@@ -170,7 +172,7 @@ alone.** Let `r : A₀ ⟶ yoneda.obj c` be representable with all of its repres
 carrying a property `P` of morphisms of schemes. Then there are an object `v` of the site, a
 morphism `w : v ⟶ c` carrying `P`, an isomorphism `A₀ ≅ yoneda.obj v` identifying `r` with `w`,
 and objects `P₁` and `P₂` presenting the fibre products `v ×_a c` and `c ×_a v`. -/
-theorem exists_descentSquares_of_presheaf {P : MorphismProperty Scheme.{u}}
+theorem exists_descentSquares_of_presheaf {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hr : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r) :
     ∃ (v : BigFppfOver B S hS) (w : v ⟶ c) (e : A₀ ≅ yoneda.obj v),
       P ((BigFppfOver.toScheme B S hS).map w) ∧
@@ -199,14 +201,14 @@ with `Γ(v)` the pushout of `Γ(c) ← Γ(a) → C`, that is, `Spec Γ(v) = c ×
 and `ρ₂` induce the same map. -/
 theorem exists_descentHullPushout_of_isPullback
     (sq : IsPullback m r f (yoneda.map q ≫ h))
-    (hr : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u})
+    (hr : (MorphismProperty.inverseImage (@AlgebraicGeometry.IsQuasiAffineHom.{u})
       (BigFppfOver.toScheme B S hS)).presheaf r)
-    (ha : IsAffine ((BigFppfOver.toScheme B S hS).obj a))
-    (hc : IsAffine ((BigFppfOver.toScheme B S hS).obj c))
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqf : Flat ((BigFppfOver.toScheme B S hS).map q)) :
+    (ha : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a))
+    (hc : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q)) :
     ∃ (v : BigFppfOver B S hS) (w : v ⟶ c) (e : A₀ ≅ yoneda.obj v),
-      _root_.AlgebraicGeometry.IsQuasiAffineHom ((BigFppfOver.toScheme B S hS).map w) ∧
+      AlgebraicGeometry.IsQuasiAffineHom ((BigFppfOver.toScheme B S hS).map w) ∧
       e.hom ≫ yoneda.map w = r ∧
       ∃ (P : BigFppfOver B S hS) (ρ₁ : P ⟶ c) (ρ₂ s : P ⟶ v),
         IsPullback ρ₁ ρ₂ q (w ≫ q) ∧ s ≫ w = ρ₁ ∧
@@ -254,3 +256,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

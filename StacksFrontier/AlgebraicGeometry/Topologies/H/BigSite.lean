@@ -51,7 +51,8 @@ by finiteness of the index type.
 
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.Cardinal _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -82,7 +83,7 @@ public structure BigHSite where
   /-- The cutoff has uncountable cofinality. -/
   aleph0_lt_cutoff_cof : ℵ₀ < cutoff.ord.cof
   /-- Every initially chosen scheme is in the cutoff category. -/
-  initialSchemes_mem : ∀ X ∈ initialSchemes, X.size < cutoff
+  initialSchemes_mem : ∀ X ∈ initialSchemes, (AlgebraicGeometry.Scheme.size X) < cutoff
   /-- The initially chosen h covering families among the initial schemes. -/
   initialCoverings : Set (Covering (AlgebraicGeometry.SchemeBelow cutoff))
   /-- The initial collection of coverings is small. -/
@@ -127,7 +128,7 @@ public abbrev inclusion (B : BigHSite.{u}) : B.Schemes ⥤ Scheme.{u} :=
   AlgebraicGeometry.schemeBelowInclusion B.cutoff
 
 /-- A scheme lies in a big h site precisely when it is below the site's cutoff. -/
-public abbrev Contains (B : BigHSite.{u}) (X : Scheme.{u}) : Prop := X.size < B.cutoff
+public abbrev Contains (B : BigHSite.{u}) (X : Scheme.{u}) : Prop := (AlgebraicGeometry.Scheme.size X) < B.cutoff
 
 /-- A scheme contained in a big h site, regarded as an object of its category. -/
 public abbrev obj (B : BigHSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) : B.Schemes :=
@@ -253,3 +254,4 @@ public abbrev topology : GrothendieckTopology (BigAffineH B S hS) :=
 end BigAffineH
 
 end AlgebraicGeometry
+end Stacks

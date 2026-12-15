@@ -60,9 +60,10 @@ the obstruction and leaves the transport, which was described as free.
 * [Stacks Project, Tag 04J0](https://stacks.math.columbia.edu/tag/04J0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -84,14 +85,14 @@ theorem localizedInverseImageMate_eq_mate :
 /-- **The Beck-Chevalley comparison of the localization square is an isomorphism.**  It is the
 mate of clause (d) of Stacks 03CF, which is clause (b) of the same tag by
 `overPullbackCompSheafPullbackOverPostIso_hom` and therefore invertible. -/
-theorem isIso_localizedInverseImageMate (hu : u.IsMorphismOfSites J K) :
+theorem isIso_localizedInverseImageMate (hu : (Functor.IsMorphismOfSites u J K)) :
     IsIso (localizedInverseImageMate J K u V) :=
   isIso_overPullbackCompSheafPullbackOverPostMate J K u V hu
 
 /-- Each component of the Beck-Chevalley comparison is an isomorphism.  This is the form in which
 the units square of `AlgebraicGeometry.RingedSite.Hom.localized` consumes it: the square has to be
 transported at the two sheaves `O'` and `O'^*` and at nothing else. -/
-theorem isIso_localizedInverseImageMate_app (hu : u.IsMorphismOfSites J K)
+theorem isIso_localizedInverseImageMate_app (hu : (Functor.IsMorphismOfSites u J K))
     (G : Sheaf J (Type u)) :
     IsIso ((localizedInverseImageMate J K u V).app G) :=
   have := isIso_localizedInverseImageMate J K u V hu
@@ -100,3 +101,4 @@ theorem isIso_localizedInverseImageMate_app (hu : u.IsMorphismOfSites J K)
 end CategoryTheory.SliceTopos
 
 end
+end Stacks

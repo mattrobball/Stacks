@@ -38,7 +38,8 @@ short exact sequence with a projective resolution of the second variable.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CategoryTheory.ShortComplex
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.CategoryTheory.ShortComplex
 open Stacks.Tor.SixTermSequence (homologyZeroIso homologyFunctor_map_comp_homologyZeroIso_hom)
 open Stacks.Tor.FunctorSequence (homologyFunctor_map_comp_isoLeftDerivedObj_inv)
 
@@ -387,3 +388,4 @@ lemma factor_through_free_of_tor_one_map_eq_zero
       f.hom = f.hom.comp (q.hom.comp s) := by rw [hs, LinearMap.comp_id]
       _ = ε.comp (u.hom.comp s) := by rw [← LinearMap.comp_assoc, ← hdiag, LinearMap.comp_assoc]
   exact ⟨M', u.hom.comp s, ε, hfactor⟩
+end Stacks

@@ -77,15 +77,17 @@ source-locality assertion for it.
 * [Stacks Project, Tag 0CID](https://stacks.math.columbia.edu/tag/0CID)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Chart
 
@@ -100,11 +102,11 @@ variable (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
   (hP : IsAlgebraicSpace B S hS P) (hQ : IsAlgebraicSpace B S hS Q)
   (eP : StacksRepresentableCFG.EquivalenceOver
     (Stack.twoFibreProductSquareAlgebraicStacks B S hS a f).pt.val.val.p
-    (presheafOfCategories (P ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
   (eQ : StacksRepresentableCFG.EquivalenceOver
     (Stack.restrictionSquare.{u, w} B S hS 𝒳 U W hU hW ι f
       (Stack.algebraicSpaceStack.{u, w} B S hS V hV) a).pt.val.val.p
-    (presheafOfCategories (Q ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
 
 /-- The marked point of the chart of a 2-fibre product square, read through the representing
 equivalence of its apex, is the point of the right-hand factor the square's second projection
@@ -113,7 +115,7 @@ theorem spacePointMap_equivalenceOverInvMap_comp_eq
     {𝒜 ℬ : Stack.AlgebraicStacks.{u, w} B S hS} (g : 𝒜 ⟶ ℬ)
     (A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eA : StacksRepresentableCFG.EquivalenceOver 𝒜.val.val.p
-      (presheafOfCategories (A ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p)
     (t : Space.points B S hS A) :
     Stack.spacePointMap B S hS A ℬ.val
         (Stack.equivalenceOverInvMap B S hS A eA ≫ g.hom).hom t =
@@ -198,16 +200,16 @@ theorem isFlatAt_restrictionSquare_iff (hι : Space.IsOpenImmersion B S hS ι)
     (StacksRepresentableCFG.EquivalenceOver.refl _) eQ
   have hrest := isFlatAt_spacePointMap_iff_of_representedTwoFibreProduct B S hS
     (Stack.algebraicSpaceStackMap.{u, w} B S hS hW hU ι ≫ f) hQ hV eQ hasm
-    (Bicategory.isTwoFibreProduct_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_underlying
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS a
         (Stack.algebraicSpaceStackMap.{u, w} B S hS hW hU ι ≫ f))
       (Stack.isTwoFibreProduct_restrictionSquare.{u, w} B S hS 𝒳 U W hU hW ι f
         (Stack.algebraicSpaceStack.{u, w} B S hS V hV) a)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         a.hom (Stack.algebraicSpaceStackMap.{u, w} B S hS hW hU ι ≫ f).hom)) q
   refine hrest.trans (Iff.trans ?_
     (isFlatAt_spacePointMap_iff_of_representedTwoFibreProduct B S hS f hP hV eP hasm
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         a.hom f.hom) _).symm)
   exact (iff_of_eq (congrArg (Space.IsFlatAt B S hS · q) hfst)).trans
     (Space.isFlatAt_comp_iff_of_isOpenImmersion B S hS hP hQ hV _ hmOpen _ q)
@@ -332,3 +334,4 @@ theorem isFlat_comp_algebraicSpaceStackMap_of_forall_isFlatAt
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

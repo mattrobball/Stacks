@@ -85,7 +85,7 @@ variable (R : Type u) (A : Type v) (M : Type w) [CommRing R] [CommRing A] [Algeb
 of the cosimplicial module `(A/R)_• ⊗_R M`, indexed so that its degree-`p` term is
 `(A/R)_p ⊗_R M`, i.e. the `(p + 1)`-fold tensor power of `A` over `R` tensored with `M`. -/
 noncomputable def amitsurCochainComplex : CochainComplex (ModuleCat.{max u v w} R) ℕ :=
-  (alternatingCofaceMapComplex (ModuleCat.{max u v w} R)).obj (amitsurAugmentation R A M).right
+  (alternatingCofaceMapComplex (ModuleCat.{max u v w} R)).obj (AlgebraicTopology.amitsurAugmentation R A M).right
 
 /-- **The complex `s((A/R)_• ⊗_R M)` is exact in every positive degree** when `A` is a
 faithfully flat `R`-algebra. -/
@@ -211,7 +211,7 @@ together with its naturality in the simplex category, the Čech complex of `{U_i
 isomorphic to `s((A/R)_• ⊗_R M)`. -/
 noncomputable def cechComplexIsoAmitsurOfSingletonCosimplicial
     (η : cechCosimplicialObject (PreZeroHypercover.singleton.{max u v w} (Sigma.desc E.f)) F ≅
-      (amitsurAugmentation R A M).right) :
+      (AlgebraicTopology.amitsurAugmentation R A M).right) :
     cechComplex E F ≅ amitsurCochainComplex R A M :=
   cechComplexIsoAmitsurOfSingleton E F
     (cechComplexIsoOfCosimplicialIso (PreZeroHypercover.singleton.{max u v w} (Sigma.desc E.f))
@@ -223,7 +223,7 @@ identification of the one-element case.** For `A` faithfully flat over
 `(A/R)_• ⊗_R M` forces `Ȟ^p({U_i → T}, ℱ) = 0` for every `p ≥ 1`. -/
 theorem isZero_cechCohomology_succ_of_singletonCosimplicialIso [Module.FaithfullyFlat R A]
     (η : cechCosimplicialObject (PreZeroHypercover.singleton.{max u v w} (Sigma.desc E.f)) F ≅
-      (amitsurAugmentation R A M).right) (p : ℕ) :
+      (AlgebraicTopology.amitsurAugmentation R A M).right) (p : ℕ) :
     IsZero (cechCohomology E F (p + 1)) :=
   isZero_cechCohomology_of_iso_of_exactAt E F
     (cechComplexIsoAmitsurOfSingletonCosimplicial E F η)
@@ -246,7 +246,7 @@ single morphism `V → T` and coefficients `ℱ` whose Čech cosimplicial object
 `s((A/R)_• ⊗_R M)` and its cohomology vanishes in every positive degree. -/
 theorem isZero_cechCohomology_singleton_succ [Module.FaithfullyFlat R A]
     (η : cechCosimplicialObject (PreZeroHypercover.singleton.{max u v w} h) F ≅
-      (amitsurAugmentation R A M).right) (p : ℕ) :
+      (AlgebraicTopology.amitsurAugmentation R A M).right) (p : ℕ) :
     IsZero (cechCohomology (PreZeroHypercover.singleton.{max u v w} h) F (p + 1)) :=
   isZero_cechCohomology_of_iso_of_exactAt (PreZeroHypercover.singleton.{max u v w} h) F
     (cechComplexIsoOfCosimplicialIso (PreZeroHypercover.singleton.{max u v w} h) F η)

@@ -41,9 +41,11 @@ infinite case.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 /-- The irreducible closed subset of a subset `T` of the prime spectrum obtained as the closure
 of a point of `T`. -/
@@ -56,7 +58,7 @@ irreducible closed subsets of `T`: a smaller prime has a larger closure. -/
 theorem primePointClosure_strictMono {A : Type u} [CommRing A] (T : Set (PrimeSpectrum A)) :
     StrictMono (fun p : (↥T)ᵒᵈ => primePointClosure T (OrderDual.ofDual p)) := by
   have key : ∀ a b : ↥T, a ∈ closure {b} → b ≤ a := fun _ _ h =>
-    (le_iff_specializes _ _).mpr
+    (_root_.PrimeSpectrum.le_iff_specializes _ _).mpr
       ((subtype_specializes_iff _ _).mp (specializes_iff_mem_closure.mpr h))
   apply Monotone.strictMono_of_injective
   · intro x y hxy
@@ -64,7 +66,7 @@ theorem primePointClosure_strictMono {A : Type u} [CommRing A] (T : Set (PrimeSp
     have hle : (OrderDual.ofDual y : ↥T) ≤ OrderDual.ofDual x := hxy
     have hx : (OrderDual.ofDual x : ↥T) ∈ closure {OrderDual.ofDual y} :=
       specializes_iff_mem_closure.mp
-        ((subtype_specializes_iff _ _).mpr ((le_iff_specializes _ _).mp hle))
+        ((subtype_specializes_iff _ _).mpr ((_root_.PrimeSpectrum.le_iff_specializes _ _).mp hle))
     exact closure_minimal (Set.singleton_subset_iff.mpr hx) isClosed_closure
   · intro x y hxy
     have hset : closure {OrderDual.ofDual x} = closure {OrderDual.ofDual y} :=
@@ -89,7 +91,7 @@ theorem krullDim_orderDual_le_topologicalKrullDim {A : Type u} [CommRing A]
 dimension of the ring. -/
 private theorem topologicalKrullDim_subtype_le_ringKrullDim {A : Type u} [CommRing A]
     (T : Set (PrimeSpectrum A)) : topologicalKrullDim (↥T) ≤ ringKrullDim A :=
-  (topologicalKrullDim_subspace_le _ T).trans (topologicalKrullDim_eq_ringKrullDim A).le
+  (topologicalKrullDim_subspace_le _ T).trans (_root_.PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim A).le
 
 /-- The Krull dimension of the order dual of a subset `T` of the prime spectrum is at most the
 Krull dimension of the ring. -/
@@ -178,3 +180,4 @@ theorem nonminimalDim_nonminimalPrimes_lt {A : Type u} [CommRing A] [IsNoetheria
   exact_mod_cast hlt
 
 end PrimeSpectrum
+end Stacks

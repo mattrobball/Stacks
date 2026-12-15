@@ -446,22 +446,22 @@ The intersections of charts are affine by
 *equal* to the preimages of those of `ℙⁿ_A` by
 `Stacks.ProjectiveCohomology.preimage_chartAtUniverse`. No flatness of `A ⟶ B` is used; it is
 needed only to pass from these complexes to their cohomology. -/
-public def cechBaseChangeIsoChart (F : (projectiveSpaceOverRing n A).Modules)
+public def cechBaseChangeIsoChart (F : (AlgebraicGeometry.projectiveSpaceOverRing n A).Modules)
     [F.IsQuasicoherent] :
     ((baseRestrictScalars (pullback.fst (terminal.from (Spec A))
-              (terminal.from (projectiveSpaceAtUniverse.{u} n))) ⋙
+              (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))) ⋙
           baseExtendScalars (Spec.map φ)).mapHomologicalComplex (ComplexShape.up ℕ)).obj
         (Stacks.Cohomology.CechSheaf.cechComplex.{u, u, u, u}
-          (R := (projectiveSpaceOverRing n A).ringCatSheaf) ⊤ (chartAtUniverse n A)
+          (R := (AlgebraicGeometry.projectiveSpaceOverRing n A).ringCatSheaf) ⊤ (chartAtUniverse n A)
           (iSup_chartAtUniverse_eq_top n A).symm F) ≅
       ((baseRestrictScalars (pullback.fst (terminal.from (Spec B))
-            (terminal.from (projectiveSpaceAtUniverse.{u} n)))).mapHomologicalComplex
+            (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)))).mapHomologicalComplex
           (ComplexShape.up ℕ)).obj
         (Stacks.Cohomology.CechSheaf.cechComplex.{u, u, u, u}
-          (R := (projectiveSpaceOverRing n B).ringCatSheaf) ⊤ (chartAtUniverse n B)
+          (R := (AlgebraicGeometry.projectiveSpaceOverRing n B).ringCatSheaf) ⊤ (chartAtUniverse n B)
           (iSup_chartAtUniverse_eq_top n B).symm
-          ((Scheme.Modules.pullback (projectiveSpaceOverRingMap n φ)).obj F)) :=
-  cechBaseChangeIsoOfPreimage (isPullback_projectiveSpaceOverMap n (Spec.map φ)) F
+          ((Scheme.Modules.pullback (AlgebraicGeometry.projectiveSpaceOverRingMap n φ)).obj F)) :=
+  cechBaseChangeIsoOfPreimage (AlgebraicGeometry.isPullback_projectiveSpaceOverMap n (Spec.map φ)) F
     (chartAtUniverse n A) (iSup_chartAtUniverse_eq_top n A).symm
     (fun x => isAffineOpen_iInf_chartAtUniverse n A x)
     (chartAtUniverse n B) (preimage_chartAtUniverse n φ)

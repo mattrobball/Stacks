@@ -49,11 +49,13 @@ universe of the site, as required by the available sheafification construction.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w w' z z' zC zD
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The unit of sheafification is locally surjective and locally injective in the value
 universe used here, obtained by transporting along the equivalence with the hom-lifted site. -/
@@ -94,7 +96,7 @@ private theorem toSheafify_isLocallyBijective_large
 /-- A section of a sheafification over an object of the big fppf site over `S` comes, on an
 fppf covering of that object, from a section of the presheaf. -/
 private theorem exists_fppf_local_sections
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max (u + 1) v)}
     (X : BigFppfOver B S hS)
     (y : (sheafify (BigFppfOver.topology B S hS) G).obj
@@ -131,7 +133,7 @@ private theorem exists_fppf_local_sections
 
 /-- The underlying section of a point of a section fibre. -/
 private def sectionFiber_val
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (a : F ⟶ G) (X : BigFppfOver B S hS) (y : G.obj (Opposite.op X)) :
     sectionFiber B S hS a X y ⟶ (Over.forget X).op ⋙ F where
@@ -141,7 +143,7 @@ private def sectionFiber_val
 /-- The section fibre of a transformation of fppf sheaves is a sheaf for the localized
 topology. -/
 private theorem sectionFiber_isSheaf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (a : F ⟶ G) (X : BigFppfOver B S hS)
     (y : G.obj (Opposite.op X))
@@ -179,7 +181,7 @@ private theorem sectionFiber_isSheaf
 /-- Restricting a section fibre along a morphism gives the section fibre over the restricted
 section. -/
 private noncomputable def sectionFiber_baseChangeIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max (u + 1) v)}
     (a : F ⟶ G) {X Y : BigFppfOver B S hS} (f : Y ⟶ X)
     (y : G.obj (Opposite.op X)) (z : G.obj (Opposite.op Y))
@@ -226,7 +228,7 @@ private noncomputable def sheafify_equiv_iso
 /-- The comparison map from the section fibre of a transformation to the section fibre of its
 sheafification over the image of the chosen section. -/
 private noncomputable def sectionFiber_toSheafifyMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max (u + 1) v)}
     (a : F ⟶ G) (X : BigFppfOver B S hS) (y : G.obj (Opposite.op X)) :
     sectionFiber B S hS a X y ⟶
@@ -270,7 +272,7 @@ private noncomputable def sectionFiber_toSheafifyMap
 
 /-- The comparison map of section fibres is locally injective. -/
 private theorem sectionFiber_toSheafifyMap_locallyInjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max (u + 1) v)}
     (a : F ⟶ G) (X : BigFppfOver B S hS) (y : G.obj (Opposite.op X)) :
     Presheaf.IsLocallyInjective (BigFppfOver.topology B S hS |>.over X)
@@ -288,7 +290,7 @@ private theorem sectionFiber_toSheafifyMap_locallyInjective
 
 /-- The comparison map of section fibres is locally surjective. -/
 private theorem sectionFiber_toSheafifyMap_locallySurjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max (u + 1) v)}
     (a : F ⟶ G) (X : BigFppfOver B S hS) (y : G.obj (Opposite.op X)) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS |>.over X)
@@ -396,7 +398,7 @@ private theorem sectionFiber_toSheafifyMap_locallySurjective
 /-- The sheafification of a section fibre is the section fibre of the sheafified
 transformation, over the image of the chosen section. -/
 private noncomputable def sectionFiber_sheafificationComparison
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max (u + 1) v)}
     (a : F ⟶ G) (X : BigFppfOver B S hS) (y : G.obj (Opposite.op X)) :
     sheafify (BigFppfOver.topology B S hS |>.over X)
@@ -444,7 +446,7 @@ private noncomputable def sectionFiber_sheafificationComparison
 /-- The section fibre of the sheafified transformation over the image of a section is limit
 preserving as soon as the section fibre of the original transformation is. -/
 private theorem limitPreserving_sheafified_sectionFiber [UnivLE.{max w w', u}]
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max (u + 1) v)}
     (a : F ⟶ G) (Y : BigFppfOver B S hS) (y : G.obj (Opposite.op Y))
     (hP : LimitPreserving.{u, max (u + 1) v, w, w', u + 1, u}
@@ -480,7 +482,7 @@ private theorem limitPreserving_sheafified_sectionFiber [UnivLE.{max w w', u}]
 /-- Limit preservation of the section fibre of the sheafified transformation, restricted to
 the slice over a member of a covering on which the chosen section comes from the presheaf. -/
 private theorem limitPreserving_local_sectionFiber [UnivLE.{max w w', u}]
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max (u + 1) v)}
     (a : F ⟶ G) (X : BigFppfOver B S hS)
     (y : (sheafify (BigFppfOver.topology B S hS) G).obj (Opposite.op X))
@@ -537,7 +539,7 @@ private theorem limitPreserving_local_sectionFiber [UnivLE.{max w w', u}]
 of presheaves on the big fppf site. -/
 @[stacks 049Q]
 public theorem relativelyLimitPreserving_sheafifyMap [UnivLE.{max w w', u}]
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max (u + 1) v)}
     (a : F ⟶ G)
     (ha : RelativelyLimitPreserving.{u, max (u + 1) v, w, w'}
@@ -598,7 +600,7 @@ public theorem relativelyLimitPreserving_sheafifyMap [UnivLE.{max w w', u}]
 /-- A section fibre of a transformation of fppf sheaves receiving a locally bijective map
 from a limit-preserving presheaf on the slice is limit preserving. -/
 public theorem limitPreserving_sectionFiber_of_isLocallyBijective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G)
@@ -639,3 +641,4 @@ public theorem limitPreserving_sectionFiber_of_isLocallyBijective
     (limitPreserving_whiskerEquivalence e (by rfl) (e.inverse.op ⋙ Q) hres)
 
 end AlgebraicGeometry
+end Stacks

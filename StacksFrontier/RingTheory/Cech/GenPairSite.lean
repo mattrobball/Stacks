@@ -344,7 +344,7 @@ def sectionsCoconeNat (P : GenPair.{u} r) :
 /-- **The leg of the sections cocone at one generating index**, with its target written as
 `Stacks.GenPairSite.sectionsNat` rather than as the value at `S` of a constant functor. -/
 def sectionsLegNat (P : GenPair.{u} r) (S : GenSet P.ring (ideal P)) :
-    Cech.cechComplex (fam S) P.ring ⟶ sectionsNat P :=
+    Root.Cech.cechComplex (fam S) P.ring ⟶ sectionsNat P :=
   (sectionsCoconeNat P).ι.app S
 
 /-- In each degree, the leg `sectionsLegNat P S` is the colimit inclusion at `S`. -/

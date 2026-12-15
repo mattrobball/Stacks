@@ -92,15 +92,17 @@ place monicity of `j` is used.
 * [Stacks Project, Tag 0AMM](https://stacks.math.columbia.edu/tag/0AMM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
 
 /-! ### Surjectivity of the quotient map -/
 
@@ -118,7 +120,7 @@ theorem isLocallySurjective_toSheafify_bigFppfOver
 
 /-- The relative version, over yoneda, of the inverse image under `BigFppfOver.toScheme` of a
 base-change stable property of schemes is stable under base change. -/
-private theorem presheaf_inverseImage_isStableUnderBaseChange {P : MorphismProperty Scheme.{u}}
+private theorem presheaf_inverseImage_isStableUnderBaseChange {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : P.IsStableUnderBaseChange) :
     (P.inverseImage (BigFppfOver.toScheme site S hS)).presheaf.IsStableUnderBaseChange :=
   have := inverseImage_isStableUnderBaseChange site S hS hP
@@ -126,7 +128,7 @@ private theorem presheaf_inverseImage_isStableUnderBaseChange {P : MorphismPrope
 
 /-- The relative version, over yoneda, of the inverse image under `BigFppfOver.toScheme` of a
 composition stable property of schemes is stable under composition. -/
-private theorem presheaf_inverseImage_isStableUnderComposition {P : MorphismProperty Scheme.{u}}
+private theorem presheaf_inverseImage_isStableUnderComposition {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : P.IsStableUnderComposition) :
     (P.inverseImage (BigFppfOver.toScheme site S hS)).presheaf.IsStableUnderComposition :=
   have := inverseImage_isStableUnderComposition site S hS hP
@@ -243,7 +245,7 @@ theorem isPullback_toQuotientSheaf (j : PreRelation R U)
     (by simpa only [lift, Category.assoc, pullback.lift_snd] using hab =≫ pullback.snd _ _)⟩
   let liftSheaf : (⟨R.left, hR⟩ : Sheaf J (Type u)) ⟶
       ⟨pullback (toQuotientSheaf j) (toQuotientSheaf j),
-        Presheaf.isSheaf_pullback J (toQuotientSheaf j) (toQuotientSheaf j) hU hU
+        CategoryTheory.Presheaf.isSheaf_pullback J (toQuotientSheaf j) (toQuotientSheaf j) hU hU
           (quotientSheaf j).property⟩ :=
     ⟨lift⟩
   have _ : Presheaf.IsLocallySurjective J lift :=
@@ -268,23 +270,23 @@ product of schemes: the base change of the chart along the morphism of the site 
 chart of the fibre square's source, so the property holds of it, and the fibre product of
 schemes is identified with the image of the fibre product taken in the site. -/
 private theorem holdsOnEveryEtaleChart_pullbackSnd_of_isPullback
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     {X Y : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u} {A V W : BigFppfOver site S hS}
     {f : X ⟶ yoneda.obj V} {m : Y ⟶ X} {n : Y ⟶ yoneda.obj W} {k : W ⟶ V}
     (sq : IsPullback m n f (yoneda.map k))
     (hn : HoldsOnEveryEtaleChart site S hS P n)
     (a : yoneda.obj A ⟶ X) (h : A ⟶ V)
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme site S hS)).presheaf a)
     (comm : yoneda.map h = a ≫ f) :
     P (pullback.snd ((BigFppfOver.toScheme site S hS).map h)
       ((BigFppfOver.toScheme site S hS).map k)) := by
   let T := BigFppfOver.toScheme site S hS
   let E := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have _ : E.presheaf.IsStableUnderBaseChange :=
-    presheaf_inverseImage_isStableUnderBaseChange Etale.etale_isStableUnderBaseChange
+    presheaf_inverseImage_isStableUnderBaseChange AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   let r := pullback.fst h k
   let s := pullback.snd h k
   let p : yoneda.obj (pullback h k) ⟶ Y :=
@@ -317,7 +319,7 @@ the target map. -/
 private theorem holdsOnEveryEtaleChart_pullbackSnd_of_mem_imageSieve (j : PreRelation R U)
     (hR : IsAlgebraicSpace site S hS R.left) (hU : IsAlgebraicSpace site S hS U.left)
     (hpull : IsPullback j.source.left j.target.left (toQuotientSheaf j) (toQuotientSheaf j))
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     (hbc : MorphismProperty.IsStableUnderBaseChange
       (fun ⦃F G : AlgebraicSpaces site S hS⦄ (f : F ⟶ G) =>
         HoldsOnEveryEtaleChart site S hS P f.hom))
@@ -325,7 +327,7 @@ private theorem holdsOnEveryEtaleChart_pullbackSnd_of_mem_imageSieve (j : PreRel
     {A V W : BigFppfOver site S hS} {b : yoneda.obj V ⟶ (quotientSheaf j).obj}
     (a : yoneda.obj A ⟶ pullback (toQuotientSheaf j) b)
     (haE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme site S hS)).presheaf a)
     {h : A ⟶ V} (hh : yoneda.map h = a ≫ pullback.snd (toQuotientSheaf j) b) {k : W ⟶ V}
     (hk : Presheaf.imageSieve (toQuotientSheaf j) (yonedaEquiv b) k) :
@@ -368,7 +370,7 @@ holds of the projection of `a` to `V`: it holds over a covering of `V` on which 
 private theorem toScheme_map_of_comp_pullbackSnd_toQuotientSheaf (j : PreRelation R U)
     (hj : CategoryTheory.IsEquivalenceRelation j.target j.source)
     (hR : IsAlgebraicSpace site S hS R.left) (hU : IsAlgebraicSpace site S hS U.left)
-    (P : MorphismProperty Scheme.{u}) [P.IsLocalAtTarget Scheme.fpqcPrecoverage]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fpqcPrecoverage]
     (hbc : MorphismProperty.IsStableUnderBaseChange
       (fun ⦃F G : AlgebraicSpaces site S hS⦄ (f : F ⟶ G) =>
         HoldsOnEveryEtaleChart site S hS P f.hom))
@@ -376,7 +378,7 @@ private theorem toScheme_map_of_comp_pullbackSnd_toQuotientSheaf (j : PreRelatio
     {A V : BigFppfOver site S hS} {b : yoneda.obj V ⟶ (quotientSheaf j).obj}
     (a : yoneda.obj A ⟶ pullback (toQuotientSheaf j) b)
     (haE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme site S hS)).presheaf a)
     {h : A ⟶ V} (hh : yoneda.map h = a ≫ pullback.snd (toQuotientSheaf j) b) :
     P ((BigFppfOver.toScheme site S hS).map h) := by
@@ -385,11 +387,11 @@ private theorem toScheme_map_of_comp_pullbackSnd_toQuotientSheaf (j : PreRelatio
     (Presheaf.imageSieve (toQuotientSheaf j) (yonedaEquiv b))
     (Presheaf.imageSieve_mem (BigFppfOver.topology site S hS) (toQuotientSheaf j) (yonedaEquiv b))
   have hcov : ((E.map (BigFppfOver.forget site S hS)).map site.inclusion).presieve₀ ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme site S hS).obj V) := by
-    simpa [IsFppfCovering, Scheme.fppfPrecoverage, PreZeroHypercover.presieve₀_map]
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme site S hS).obj V) := by
+    simpa [IsFppfCovering, AlgebraicGeometry.Scheme.fppfPrecoverage, PreZeroHypercover.presieve₀_map]
       using site.isFppfCovering_of_isCovering hE
   apply MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
-    (P := P) (Scheme.fppfPrecoverage_le_fpqcPrecoverage _ hcov)
+    (P := P) (AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ hcov)
   rintro _ _ _ ⟨i⟩
   exact holdsOnEveryEtaleChart_pullbackSnd_of_mem_imageSieve j hR hU
     (isPullback_toQuotientSheaf j hj hR.isSheaf hU.isSheaf) P hbc ht a haE hh
@@ -409,8 +411,8 @@ theorem holdsOnEveryEtaleChart_toQuotientSheaf (j : PreRelation R U)
     (hj : CategoryTheory.IsEquivalenceRelation j.target j.source)
     (hR : IsAlgebraicSpace site S hS R.left) (hU : IsAlgebraicSpace site S hS U.left)
     (hF : IsAlgebraicSpace site S hS (quotientSheaf j).obj)
-    (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
-    [P.IsLocalAtTarget Scheme.fpqcPrecoverage]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fpqcPrecoverage]
     (hbc : MorphismProperty.IsStableUnderBaseChange
       (fun ⦃F G : AlgebraicSpaces site S hS⦄ (f : F ⟶ G) =>
         HoldsOnEveryEtaleChart site S hS P f.hom))
@@ -419,11 +421,11 @@ theorem holdsOnEveryEtaleChart_toQuotientSheaf (j : PreRelation R U)
   let q := toQuotientSheaf j
   let T := BigFppfOver.toScheme site S hS
   let Et := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let Su := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) T
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have _ : Et.presheaf.IsStableUnderBaseChange :=
-    presheaf_inverseImage_isStableUnderBaseChange Etale.etale_isStableUnderBaseChange
+    presheaf_inverseImage_isStableUnderBaseChange AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   have _ : Su.presheaf.IsStableUnderBaseChange :=
     presheaf_inverseImage_isStableUnderBaseChange inferInstance
   have _ : Et.presheaf.IsStableUnderComposition :=
@@ -464,10 +466,10 @@ theorem isFlat_toQuotientSheaf
     IsFlat site S hS (toQuotientSheaf (groupoidPreRelation G)) :=
   holdsOnEveryEtaleChart_toQuotientSheaf (groupoidPreRelation G) hrel
     G.arrows.property G.objects.property hF
-    (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     Flat.isEtaleLocalOnSourceAndTarget
     (holdsOnEveryEtaleChart_isStableUnderBaseChange site S hS
-      (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       Flat.isEtaleLocalOnSourceAndTarget)
     (by simpa [groupoidPreRelation, PreRelation.target] using ht)
 
@@ -484,13 +486,14 @@ theorem isLocallyOfFinitePresentation_toQuotientSheaf
     IsLocallyOfFinitePresentation site S hS (toQuotientSheaf (groupoidPreRelation G)) :=
   holdsOnEveryEtaleChart_toQuotientSheaf (groupoidPreRelation G) hrel
     G.arrows.property G.objects.property hF
-    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget
     (holdsOnEveryEtaleChart_isStableUnderBaseChange site S hS
-      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget)
     (by simpa [groupoidPreRelation, PreRelation.target] using ht)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

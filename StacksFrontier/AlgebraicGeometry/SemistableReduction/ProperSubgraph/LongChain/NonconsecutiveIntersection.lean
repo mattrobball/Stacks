@@ -24,9 +24,11 @@ chain that are not consecutive do not meet.
 
 @[expose] public section
 
-open Matrix
+namespace Stacks
+open _root_.Matrix
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 abbrev ChainEndpointScale (T : NumericalType) (a b : Fin T.componentCount)
     (W : ℤ) : Prop :=
@@ -406,3 +408,4 @@ lemma no_nonconsecutive_intersection {t : ℕ} (T : NumericalType)
       (hwt _ _ (by omega)) (hwt _ _ (by omega)) hcrossPos)
 
 end AlgebraicGeometry.NumericalType
+end Stacks

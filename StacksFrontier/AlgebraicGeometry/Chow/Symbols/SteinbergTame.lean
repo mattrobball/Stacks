@@ -47,7 +47,9 @@ two nonzerodivisors of Tag 02Q7, which
 
 noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -155,3 +157,4 @@ theorem tameSymbol_one_sub_mk0 {A : Type u} [CommRing A] [IsDomain A]
   tameSymbol_one_sub hdim _ _ rfl
 
 end AlgebraicGeometry
+end Stacks

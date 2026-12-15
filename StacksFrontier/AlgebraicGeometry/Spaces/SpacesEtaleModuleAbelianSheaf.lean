@@ -33,13 +33,15 @@ restriction functor is an equivalence with no further input.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **Restriction of abelian sheaves from `X_{spaces,étale}` to `X_étale`** along the comparison
 functor of Stacks 03G1; an equivalence. -/
@@ -77,3 +79,4 @@ theorem nonempty_iso_spacesEtaleAbelianSheaf_iff
       (e ≪≫ (spacesEtaleAbelianSheafRestrictionIso B S hS X M).symm)⟩⟩
 
 end AlgebraicGeometry.Space
+end Stacks

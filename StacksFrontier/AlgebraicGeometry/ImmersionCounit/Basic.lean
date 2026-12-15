@@ -56,16 +56,16 @@ universe u
 namespace TopCat.Sheaf.LocalModuleEquiv
 
 /-- The restriction of a local isomorphism over `W₁` to a smaller open `W₀ ≤ W₁`. -/
-public def ofLE {X : TopCat.{u}} {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}}
-    {M N : PresheafOfModules.{u} 𝒪} {W₀ W₁ : Opens X} (e : LocalModuleEquiv M N W₁)
-    (h : W₀ ≤ W₁) : LocalModuleEquiv M N W₀ where
+public def _root_.Stacks.TopCat.Sheaf.LocalModuleEquiv.ofLE {X : TopCat.{u}} {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}}
+    {M N : PresheafOfModules.{u} 𝒪} {W₀ W₁ : Opens X} (e : Stacks.TopCat.Sheaf.LocalModuleEquiv M N W₁)
+    (h : W₀ ≤ W₁) : Stacks.TopCat.Sheaf.LocalModuleEquiv M N W₀ where
   app V hV := e.app V (hV.trans h)
   naturality hV hWV s := e.naturality (hV.trans h) hWV s
 
 /-- The component of `e.ofLE h` over `V ≤ W₀` is the component of `e` over `V`. -/
 @[simp]
-public theorem ofLE_app {X : TopCat.{u}} {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}}
-    {M N : PresheafOfModules.{u} 𝒪} {W₀ W₁ : Opens X} (e : LocalModuleEquiv M N W₁)
+public theorem _root_.Stacks.TopCat.Sheaf.LocalModuleEquiv.ofLE_app {X : TopCat.{u}} {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}}
+    {M N : PresheafOfModules.{u} 𝒪} {W₀ W₁ : Opens X} (e : Stacks.TopCat.Sheaf.LocalModuleEquiv M N W₁)
     (h : W₀ ≤ W₁) (V : Opens X) (hV : V ≤ W₀) (s : M.obj (op V)) :
     (e.ofLE h).app V hV s = e.app V (hV.trans h) s :=
   rfl

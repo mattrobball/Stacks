@@ -118,9 +118,9 @@ Leray comparison over the affine base. -/
 theorem isZero_blowupH_of_fibreDim_lt [IsNoetherianRing A] (F : (blowupScheme I).Modules)
     [F.IsQuasicoherent] {i : ℕ} (hi : fibreDim I < i) : IsZero (blowupH I i F) := by
   have hvan : ∀ q : ℕ, fibreDim I + 1 ≤ q →
-      IsZero (((Scheme.Modules.pushforward (Stacks.Blowup.toSpec I)).rightDerivedPlus
-        (q : ℤ)).obj F) := fun q hq =>
-    isZero_of_forall_isZero_stalk _ fun s => open Stacks.AlgebraicGeometry in
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (Stacks.Blowup.toSpec I))
+        (q : ℤ))).obj F) := fun q hq =>
+    AlgebraicGeometry.isZero_of_forall_isZero_stalk _ fun s => open Stacks.AlgebraicGeometry in
       FibreDimension.isZero_stalk_rightDerivedPlus_of_fiber_dimension_le_of_isQuasicoherent
         (Stacks.Blowup.toSpec I) s (fibreDim I) (topologicalKrullDim_fiber_le_fibreDim I s) F
         (q : ℤ) (by lia)

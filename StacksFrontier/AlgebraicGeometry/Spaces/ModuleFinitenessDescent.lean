@@ -100,6 +100,7 @@ The module sections live in the universe `u` of the schemes, as they do for
 * [Stacks Project, Tag 0419](https://stacks.math.columbia.edu/tag/0419)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_over_hasWeakSheafify_over
@@ -111,15 +112,16 @@ attribute [local instance]
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A finite morphism of algebraic spaces is representable. -/
 theorem relativelyRepresentable_hom_of_isFinite {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
@@ -189,7 +191,7 @@ abbrev ChartFinitePresentationDescent {I : Type v} {X : AlgebraicSpaces B S hS}
     (r : ∀ i, (W i).obj.left ⟶ V.obj.left),
     Presieve.ofArrows (fun i ↦ (BigFppfOver.toScheme B S hS).obj (W i).obj.left)
         (fun i ↦ (BigFppfOver.toScheme B S hS).map (r i)) ∈
-      Scheme.fpqcPrecoverage (etaleChartScheme B S hS V) →
+      AlgebraicGeometry.Scheme.fpqcPrecoverage (etaleChartScheme B S hS V) →
     (∀ i, yoneda.map (r i) ≫ V.obj.hom = (W i).obj.hom ≫ (g i).hom) →
     (∀ i, SheafOfModules.IsFinitePresentation
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -273,3 +275,4 @@ theorem isFinitePresentation_iff_smallBaseChangePushforward {X Y : AlgebraicSpac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

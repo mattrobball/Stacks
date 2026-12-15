@@ -234,7 +234,7 @@ private lemma subsingleton_stalk_homology_iff_of_isDualizingModelOn
     Subsingleton (((DerivedCategory.homologyFunctor X.Modules i).obj K).presheaf.stalk y) ↔
       Subsingleton (LocalizedModule (hU.primeIdealOf ⟨y, hy⟩).asIdeal.primeCompl
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(X, U)) i).obj ω)) := by
-  have : _root_.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K) :=
+  have : Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K) :=
     isCoherent_homology_of_isDualizingComplex hK i
   have : ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsQuasicoherent :=
     (isQuasicoherent_isFiniteType_of_isCoherent _).1
@@ -383,7 +383,7 @@ public theorem isUniversallyCatenary_and_exists_dimensionFunction_of_isDualizing
     {K : DerivedCategory X.Modules} (hK : IsDualizingComplex K) :
     AlgebraicGeometry.Scheme.IsUniversallyCatenary X ∧
       ∃ δ : X → ℤ, IsDualizingShiftFunction K δ ∧
-        ∃ d : DimensionFunction X, ∀ x : X, d x = δ x := by
+        ∃ d : TopologicalSpace.DimensionFunction X, ∀ x : X, d x = δ x := by
   obtain ⟨δ, hδ⟩ := exists_isDualizingShiftFunction hK
   exact ⟨isUniversallyCatenary_of_isDualizingComplex hK, δ, hδ,
     exists_dimensionFunction_of_isDualizingShiftFunction K δ hδ⟩

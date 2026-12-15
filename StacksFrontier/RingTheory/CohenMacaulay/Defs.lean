@@ -38,6 +38,7 @@ public import Mathlib.Topology.Sheaves.Init
 public import StacksFrontier.RingTheory.Depth.Defs.Defs
 import StacksCore.Tactic.EgaSgaAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -125,6 +126,7 @@ end
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Cohen–Macaulay module.** An `R`-module `M` is *Cohen–Macaulay* if for every prime `𝔭` in
 the support of `M` the localisation `M_𝔭` is a Cohen–Macaulay module over the local ring `R_𝔭`,
@@ -140,11 +142,11 @@ that is `depth_{𝔭R_𝔭}(M_𝔭) = dim Supp(M_𝔭)`, the equation being read
   ega "IV 7.5.3"]
 public def IsCohenMacaulay (R : Type*) [CommRing R] (M : Type*) [AddCommGroup M]
     [Module R M] : Prop :=
-  ∀ p ∈ support R M,
+  ∀ p ∈ _root_.Module.support R M,
     (depth (Localization.AtPrime p.asIdeal)
         (IsLocalRing.maximalIdeal (Localization.AtPrime p.asIdeal))
         (LocalizedModule p.asIdeal.primeCompl M) : WithBot ℕ∞) =
-      supportDim (Localization.AtPrime p.asIdeal) (LocalizedModule p.asIdeal.primeCompl M)
+      _root_.Module.supportDim (Localization.AtPrime p.asIdeal) (LocalizedModule p.asIdeal.primeCompl M)
 
 end Module
 
@@ -257,3 +259,4 @@ theorem isCohenMacaulayRing_iff (R : Type*) [CommRing R] [IsNoetherianRing R] :
         IsCohenMacaulayLocalRingPropForm (Localization.AtPrime P) := Iff.rfl
 
 end
+end Stacks

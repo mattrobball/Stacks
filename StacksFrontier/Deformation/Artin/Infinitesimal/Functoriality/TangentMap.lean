@@ -131,9 +131,10 @@ proves is the first exactness assertion, at `Inf_w(M)`.  The whole sequence is
 * [Stacks Project, Tag 0DNN](https://stacks.math.columbia.edu/tag/0DNN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -144,7 +145,7 @@ namespace Deformation.Artin
 /-! ### Fibres along a composite -/
 
 section FiberComp
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
@@ -155,7 +156,7 @@ factor. -/
 public theorem isHomLift_map_of_comp (G : 𝒳 ⥤ 𝒴) (r : 𝒴 ⥤ 𝒮) {R S : 𝒮} {a b : 𝒳}
     (f : R ⟶ S) (φ : a ⟶ b) (h : (G ⋙ r).IsHomLift f φ) : r.IsHomLift f (G.map φ) := by
   obtain ⟨⟩ := h
-  exact IsHomLift.map r (G.map φ)
+  exact CategoryTheory.IsHomLift.map r (G.map φ)
 
 /-- The functor on fibres induced by a functor over the base. -/
 public def fiberOfComp (G : 𝒳 ⥤ 𝒴) (r : 𝒴 ⥤ 𝒮) (T : 𝒮) :
@@ -170,7 +171,7 @@ end FiberComp
 /-! ### Lifts under an object and the functor induced on them -/
 
 section UnderFiber
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {C : Type u₁} [Category.{v₁} C] {X : Type u₂} [Category.{v₂} X]
@@ -304,7 +305,7 @@ end UnderFiber
 /-! ### Linearity from naturality over a split square -/
 
 section Linearity
-open CategoryTheory
+open _root_.CategoryTheory
 universe uR uD vD z₁ z₂
 
 /-- A natural family of maps between the values of two linear functors is linear at every
@@ -363,7 +364,7 @@ end Linearity
 section SiteModuleSplit
 universe u z₁ z₂
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u})
   (hA : B.Contains (Spec (.of A)))
 
 /-- The first inclusion into a product of site modules. -/
@@ -416,12 +417,12 @@ end SiteModuleSplit
 /-! ### A lift class determines its pullback -/
 
 section LiftPullbackUnique
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u v w
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
 
 /-- **The pullback of a lift class along a module map is unique.** Two classes of lifts over
@@ -431,7 +432,7 @@ arrows, and is an isomorphism because the lifts of `x` form a category fibred in
 
 This is what turns the *relational* naturality field
 `Deformation.Artin.TangentFunctorData.liftEquiv_natural` into an equation. -/
-public theorem isPullbackOfSquareZeroLift_unique (hp : p.IsFiberedInGroupoids)
+public theorem isPullbackOfSquareZeroLift_unique (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {M N : SiteModule A B} (f : M ⟶ N)
     {a : squareZeroLiftClasses A B S hS toS hA p x hx M}
     {b b' : squareZeroLiftClasses A B S hS toS hA p x hx N}
@@ -489,13 +490,13 @@ end LiftPullbackUnique
 /-! ### The tangent functor along a 1-morphism -/
 
 section TangentOneMorphism
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u v₁ w₁ v₂ w₂
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 variable {X : Type v₁} [Category.{w₁} X] {Y : Type v₂} [Category.{w₂} Y]
-  (p : X ⥤ BigFppfOver B S hS) (q : Y ⥤ BigFppfOver B S hS)
+  (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (q : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (F : X ⥤ Y) (hF : F ⋙ q = p)
   (x : X) (hx : p.obj x = algebraOver A B S hS toS hA)
 
@@ -532,7 +533,7 @@ public theorem liftClassOfOneMorphism_mk (M : SiteModule A B)
 
 /-- The image of a pullback of lifts is a pullback of lifts: a `1`-morphism of categories
 fibred in groupoids preserves strongly cartesian arrows. -/
-public theorem isPullbackOfSquareZeroLift_map (hq : q.IsFiberedInGroupoids)
+public theorem isPullbackOfSquareZeroLift_map (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     {M N : SiteModule A B} (f : M ⟶ N)
     (a : squareZeroLiftClasses A B S hS toS hA p x hx M)
     (b : squareZeroLiftClasses A B S hS toS hA p x hx N)
@@ -575,7 +576,7 @@ public theorem liftEquiv_tangentMapOfOneMorphism (M : SiteModule A B) (z : T.fun
   (T'.liftEquiv M).apply_symm_apply _
 
 /-- The induced map is natural in the coordinate module. -/
-public theorem tangentMapOfOneMorphism_natural (hq : q.IsFiberedInGroupoids)
+public theorem tangentMapOfOneMorphism_natural (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     {M N : SiteModule A B} (f : M ⟶ N) (z : T.functor.obj M) :
     tangentMapOfOneMorphism A B S hS toS hA p q F hF x hx T T' N (T.functor.map f z) =
       T'.functor.map f (tangentMapOfOneMorphism A B S hS toS hA p q F hF x hx T T' M z) := by
@@ -589,7 +590,7 @@ public theorem tangentMapOfOneMorphism_natural (hq : q.IsFiberedInGroupoids)
   exact isPullbackOfSquareZeroLift_unique A B S hS toS hA q (F.obj x) _ hq f h2 h3
 
 /-- **The induced map on tangent functors is `A`-linear.** -/
-public theorem isLinearMap_tangentMapOfOneMorphism (hq : q.IsFiberedInGroupoids)
+public theorem isLinearMap_tangentMapOfOneMorphism (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (M : SiteModule A B) :
     IsLinearMap A (tangentMapOfOneMorphism A B S hS toS hA p q F hF x hx T T' M) :=
   isLinearMap_of_natural_siteModule A B hA T.functor T'.functor
@@ -597,13 +598,13 @@ public theorem isLinearMap_tangentMapOfOneMorphism (hq : q.IsFiberedInGroupoids)
     (fun g z => tangentMapOfOneMorphism_natural A B S hS toS hA p q F hF x hx T T' hq g z) M
 
 /-- The induced map `T_x(M) ⟶ T_{F x}(M)`, as an `A`-linear map. -/
-public def tangentLinearMapOfOneMorphism (hq : q.IsFiberedInGroupoids) (M : SiteModule A B) :
+public def tangentLinearMapOfOneMorphism (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (M : SiteModule A B) :
     T.functor.obj M →ₗ[A] T'.functor.obj M :=
   IsLinearMap.mk' (tangentMapOfOneMorphism A B S hS toS hA p q F hF x hx T T' M)
     (isLinearMap_tangentMapOfOneMorphism A B S hS toS hA p q F hF x hx T T' hq M)
 
 @[simp]
-public theorem tangentLinearMapOfOneMorphism_apply (hq : q.IsFiberedInGroupoids)
+public theorem tangentLinearMapOfOneMorphism_apply (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (M : SiteModule A B) (z : T.functor.obj M) :
     tangentLinearMapOfOneMorphism A B S hS toS hA p q F hF x hx T T' hq M z =
       tangentMapOfOneMorphism A B S hS toS hA p q F hF x hx T T' M z := rfl
@@ -613,13 +614,13 @@ end TangentOneMorphism
 /-! ### The trivial deformation as a pullback along the retraction -/
 
 section TrivialRetract
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u v w
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The chosen cartesian arrow exhibiting the trivial deformation of `x` as the pullback of
 `x` along the retraction `Spec A[M] ⟶ Spec A`, read in `𝒳` rather than in the lifts. -/
@@ -653,14 +654,14 @@ public def trivialTransitionUnder {M N : SiteModule A B} (f : M ⟶ N) :
     (trivialDeformation A B S hS toS hA p x hx hp N).val ⟶
       (trivialDeformation A B S hS toS hA p x hx hp M).val :=
   letI : (Under.post p : Under x ⥤ Under (p.obj x)).IsFibered := underPost_isFibered p hp x
-  Functor.pullbackFiberMap (Under.post p) (liftId A B S hS toS hA p x hx)
+  CategoryTheory.Functor.pullbackFiberMap (Under.post p) (liftId A B S hS toS hA p x hx)
     (liftBaseOverMap A B S hS toS hA p x hx f)
 
 public theorem trivialTransitionUnder_isHomLift {M N : SiteModule A B} (f : M ⟶ N) :
     (Under.post p).IsHomLift (liftBaseThickeningMap A B S hS toS hA p x hx f)
       (trivialTransitionUnder A B S hS toS hA p x hx hp f) := by
   have := underPost_isFibered p hp x
-  exact Functor.pullbackFiberMap_isHomLift (Under.post p) (liftId A B S hS toS hA p x hx)
+  exact CategoryTheory.Functor.pullbackFiberMap_isHomLift (Under.post p) (liftId A B S hS toS hA p x hx)
     (liftBaseOverMap A B S hS toS hA p x hx f)
 
 /-- The transition arrow of the trivial deformations along a module map, read in `𝒳`. -/
@@ -682,7 +683,7 @@ public theorem trivialTransition_comp_retract {M N : SiteModule A B} (f : M ⟶ 
         trivialRetract A B S hS toS hA p x hx hp M =
       trivialRetract A B S hS toS hA p x hx hp N := by
   have := underPost_isFibered p hp x
-  have h := Functor.pullbackFiberMap_fac (Under.post p) (liftId A B S hS toS hA p x hx)
+  have h := CategoryTheory.Functor.pullbackFiberMap_fac (Under.post p) (liftId A B S hS toS hA p x hx)
     (liftBaseOverMap A B S hS toS hA p x hx f)
   exact congrArg Under.Hom.right h
 
@@ -703,3 +704,4 @@ end TrivialRetract
 end Deformation.Artin
 
 end
+end Stacks

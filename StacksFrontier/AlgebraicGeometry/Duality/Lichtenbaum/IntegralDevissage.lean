@@ -69,13 +69,13 @@ coherent sheaf of ideals `𝓘 ⊆ 𝒪_Z`, then `Hⁿ(X, F)` vanishes for every
 This is the second paragraph of the proof of [Stacks, Tag 0G5F], read contrapositively: the
 filtration of [Stacks, Tag 01YF] has successive quotients `i_* 𝓘`, and the long exact sequences
 of cohomology carry vanishing up the filtration. -/
-theorem isZero_rightDerived_of_forall_integral_ideal (X : Scheme.{u}) [IsNoetherian X] (n : ℕ)
-    (h : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
-      (I : (_root_.SheafOfModules.unit Z.ringCatSheaf).Submodule), I.toSheafOfModules.IsCoherent →
+theorem isZero_rightDerived_of_forall_integral_ideal (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (n : ℕ)
+    (h : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
+      (I : (_root_.SheafOfModules.unit Z.ringCatSheaf).Submodule), (Root.SheafOfModules.IsCoherent I.toSheafOfModules) →
       ¬ IsZero I.toSheafOfModules →
       IsZero (((AlgebraicGeometry.moduleGlobalSections Z).rightDerived n).obj
         I.toSheafOfModules))
-    (F : X.Modules) [F.IsCoherent] :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived n).obj F) := by
   obtain ⟨m, G, hG, hbot, htop, -, hquot⟩ :=
     Stacks.AlgebraicGeometry.CoherentDevissage.exists_filtration_by_integral_ideal_pushforwards
@@ -86,7 +86,7 @@ theorem isZero_rightDerived_of_forall_integral_ideal (X : Scheme.{u}) [IsNoether
     induction j using Fin.induction with
     | zero =>
       rw [hbot]
-      have := Stacks.DerivedLinear.rightDerived_additive (moduleGlobalSections X) n
+      have := Stacks.DerivedLinear.rightDerived_additive (AlgebraicGeometry.moduleGlobalSections X) n
       exact Q.map_isZero (isZero_zero X.Modules |>.of_iso Subobject.botCoeIsoZero)
     | succ j ih =>
       obtain ⟨Z, i, hi, hZ, I, hIc, hI0, ⟨e⟩⟩ := hquot j

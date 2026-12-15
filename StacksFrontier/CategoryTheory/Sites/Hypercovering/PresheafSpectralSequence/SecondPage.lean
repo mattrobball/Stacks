@@ -287,8 +287,8 @@ def hypercoverPresheafDoubleHomologyNatIso (p : ℕ) (r : ℤ) :
         Functor.isoWhiskerLeft
           (HomologicalComplex.homologyFunctor
             (CochainComplex AddCommGrpCat.{max (max u v) (max q w)} ℕ) (ComplexShape.up ℤ) r)
-          (ComplexShape.embeddingUpNat.extendFunctorHomologyIso
-            AddCommGrpCat.{max (max u v) (max q w)} p (p : ℤ) rfl)) ≪≫
+          ((ComplexShape.Embedding.extendFunctorHomologyIso ComplexShape.embeddingUpNat
+            AddCommGrpCat.{max (max u v) (max q w)}) p (p : ℤ) rfl)) ≪≫
     Functor.isoWhiskerRight
       (Functor.isoWhiskerLeft
         ((sheafToPresheaf J.toGrothendieck

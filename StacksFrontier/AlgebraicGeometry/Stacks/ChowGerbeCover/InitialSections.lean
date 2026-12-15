@@ -43,15 +43,17 @@ and it contains every open subspace `V` over which the base change of `f` is sur
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The points of the stack of an algebraic space, read as the points of the space through the
 tautological chart, are carried along the 1-morphism attached to a morphism of algebraic spaces
@@ -100,10 +102,10 @@ private theorem mem_range_pointsMap_of_section {Y : (BigFppfOver B S hS)ᵒᵖ �
   apply (class_eq_class_iff_hasCommonExtension B S hS _ _ _ _).2
   refine ⟨fieldValuedPointMap B S hS _ f.hom.hom q, ⟨𝟙 _⟩, ⟨?_⟩⟩
   have hsec := obj_eq_mk_section B S hS f.hom w'
-  let H := (Y ⋙ typeToGrpd) ⋙ Grpd.forgetToCat
-  refine eqToHom hsec ≫ (PresheafOfCategories.homEquiv H _ _).symm
+  let H := (Y ⋙ CategoryTheory.typeToGrpd) ⋙ Grpd.forgetToCat
+  refine eqToHom hsec ≫ (CategoryTheory.PresheafOfCategories.homEquiv H _ _).symm
     ⟨eqToHom hdom, eqToHom (congrArg Discrete.mk ?_)⟩
-  have h1 := PresheafOfCategories.sectionOfBasedFunctor_map f.hom.hom.toFunctor f.hom.hom.w φ
+  have h1 := CategoryTheory.PresheafOfCategories.sectionOfBasedFunctor_map f.hom.hom.toFunctor f.hom.hom.w φ
   have hfac := IsHomLift.fac' 𝒳.val.val.p p.value φ
   change _ = Y.map (eqToHom hdom).op (Y.map p.value.op (algebraicSpaceStackSection f ξ))
   rw [← h1, hfac, ← Functor.map_comp_apply, ← op_comp]
@@ -223,7 +225,7 @@ theorem exists_sectionFamily_of_isFlat
   -- presentation
   let P := twoFibreProductSquareAlgebraicStacks B S hS
     (algebraicSpaceStackMap.{u, w} B S hS hW.1 hY W.ι) f
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ f
   have hPeq : P.fst ≫ algebraicSpaceStackMap.{u, w} B S hS hW.1 hY W.ι = P.snd ≫ f :=
     Bicategory.InducedBicategory.hom_ext (hom_eq_of_hom₂ B S hS P.iso.hom.hom)
@@ -327,3 +329,4 @@ theorem exists_sectionFamily_of_isFlat
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

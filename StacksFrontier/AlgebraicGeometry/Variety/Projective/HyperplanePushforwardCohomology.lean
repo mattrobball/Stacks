@@ -64,14 +64,16 @@ syntactically equal, so `rw` does not.
 * [Stacks Project, Tag 089Z](https://stacks.math.columbia.edu/tag/089Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -88,12 +90,12 @@ isomorphism of *functors* — so what has to be supplied here is only that
 `AlgebraicGeometry.cohomologyOverFieldMap` is the derived global sections of `φ` with scalars
 restricted, which is what `@[expose]` on that definition makes visible. -/
 theorem cohomologyOverFieldMap_comp_pushforwardIso_hom (k : Type u) [Field k]
-    {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (f : X ⟶ Spec (.of k))
+    {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     {M N : Z.Modules} (φ : M ⟶ N) (n : ℕ) :
     cohomologyOverFieldMap k (i ≫ f) φ n ≫
         (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k i f N n).hom =
       (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k i f M n).hom ≫
-        cohomologyOverFieldMap k f ((Scheme.Modules.pushforward i).map φ) n := by
+        cohomologyOverFieldMap k f ((AlgebraicGeometry.Scheme.Modules.pushforward i).map φ) n := by
   have hB := (Stacks.Cohomology.ClosedImmersion.closedImmersionCohomologyIso i n).hom.naturality φ
   refine ModuleCat.hom_ext (LinearMap.ext fun a => ?_)
   with_unfolding_all exact congrFun (congrArg (fun g => (ConcreteCategory.hom g : _ → _)) hB) a
@@ -108,11 +110,11 @@ the hypothesis `hj` says that morphism **is** the canonical structure morphism o
 is what makes the source `AlgebraicGeometry.projectiveH`. -/
 def projectiveHPushforwardIso (k : Type u) [Field k] {m n : ℕ}
     (j : projectiveSpaceOverRing m (.of k) ⟶ projectiveSpaceOverRing n (.of k))
-    [IsClosedImmersion j]
+    [AlgebraicGeometry.IsClosedImmersion j]
     (hj : j ≫ projectiveSpaceToBase k n = projectiveSpaceToBase k m)
     (G : (projectiveSpaceOverRing m (.of k)).Modules) (i : ℕ) :
     projectiveH k m G i ≅
-      projectiveH k n ((Scheme.Modules.pushforward j).obj G) i :=
+      projectiveH k n ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj G) i :=
   eqToIso (congrArg (fun φ => cohomologyOverField k φ G i) hj).symm ≪≫
     cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k j (projectiveSpaceToBase k n) G i
 
@@ -120,8 +122,8 @@ def projectiveHPushforwardIso (k : Type u) [Field k] {m n : ℕ}
 transported by the induced equality of the two cohomologies. This is needed because
 `AlgebraicGeometry.projectiveHPushforwardIso` carries the rewrite of the structure morphism of
 its source as an `eqToIso`, so its naturality statement has those transports in it. -/
-theorem cohomologyOverFieldMap_congr (k : Type u) [Field k] {X : Scheme.{u}}
-    {f f' : X ⟶ Spec (.of k)} (h : f = f') {A B : X.Modules} (φ : A ⟶ B) (i : ℕ) :
+theorem cohomologyOverFieldMap_congr (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    {f f' : X ⟶ AlgebraicGeometry.Spec (.of k)} (h : f = f') {A B : X.Modules} (φ : A ⟶ B) (i : ℕ) :
     cohomologyOverFieldMap k f φ i =
       eqToHom (congrArg (fun g => cohomologyOverField k g A i) h) ≫
         cohomologyOverFieldMap k f' φ i ≫
@@ -138,18 +140,18 @@ whose two sides are separated by exactly such a conjugation — equivalent to a 
 direct image, hence to a statement about sheaves rather than about cohomology. -/
 theorem cohomologyOverFieldMap_pushforward_eq_conj (k : Type u) [Field k] {m n : ℕ}
     (j : projectiveSpaceOverRing m (.of k) ⟶ projectiveSpaceOverRing n (.of k))
-    [IsClosedImmersion j]
+    [AlgebraicGeometry.IsClosedImmersion j]
     (hj : j ≫ projectiveSpaceToBase k n = projectiveSpaceToBase k m)
     {A B : (projectiveSpaceOverRing m (.of k)).Modules} (φ : A ⟶ B) (i : ℕ) :
     cohomologyOverFieldMap k (projectiveSpaceToBase k n)
-        ((Scheme.Modules.pushforward j).map φ) i =
+        ((AlgebraicGeometry.Scheme.Modules.pushforward j).map φ) i =
       (projectiveHPushforwardIso k j hj A i).inv ≫
         cohomologyOverFieldMap k (projectiveSpaceToBase k m) φ i ≫
           (projectiveHPushforwardIso k j hj B i).hom := by
   have hnat := cohomologyOverFieldMap_comp_pushforwardIso_hom k j
     (projectiveSpaceToBase k n) φ i
   have key : cohomologyOverFieldMap k (projectiveSpaceToBase k n)
-        ((Scheme.Modules.pushforward j).map φ) i =
+        ((AlgebraicGeometry.Scheme.Modules.pushforward j).map φ) i =
       (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k j
           (projectiveSpaceToBase k n) A i).inv ≫
         cohomologyOverFieldMap k (j ≫ projectiveSpaceToBase k n) φ i ≫
@@ -167,18 +169,18 @@ This is `AlgebraicGeometry.exists_restrictionSequences` with the `compare` claus
 closed immersion over `Spec k`, so `AlgebraicGeometry.projectiveHPushforwardIso` applies to it
 in every cohomological degree and at every twist. -/
 theorem exists_restrictionSequences_compare (k : Type u) [Field k] [Infinite k] (m : ℕ)
-    (F : (projectiveSpaceOverRing (m + 1) (.of k)).Modules) (hFc : F.IsCoherent) :
-    ∃ (G : (projectiveSpaceOverRing m (.of k)).Modules) (_ : G.IsCoherent)
+    (F : (projectiveSpaceOverRing (m + 1) (.of k)).Modules) (hFc : (Root.SheafOfModules.IsCoherent F)) :
+    ∃ (G : (projectiveSpaceOverRing m (.of k)).Modules) (_ : (Root.SheafOfModules.IsCoherent G))
       (j : projectiveSpaceOverRing m (.of k) ⟶ projectiveSpaceOverRing (m + 1) (.of k))
-      (_ : IsAffineHom j) (_ : IsClosedImmersion j)
+      (_ : AlgebraicGeometry.IsAffineHom j) (_ : AlgebraicGeometry.IsClosedImmersion j)
       (_ : ∀ (A : (projectiveSpaceOverRing m (.of k)).Modules) (i : ℕ),
           projectiveH k m A i ≅
-            projectiveH k (m + 1) ((Scheme.Modules.pushforward j).obj A) i)
-      (s : (twistOver (m + 1) (Spec (.of k)) 1).sections),
+            projectiveH k (m + 1) ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj A) i)
+      (s : (twistOver (m + 1) (AlgebraicGeometry.Spec (.of k)) 1).sections),
       HasMulRestrictionSequences k m F G j s ∧
       ∀ d : ℤ, ∃ (a : projectiveTwist (m + 1) F (d - 1) ⟶ projectiveTwist (m + 1) F d)
         (b : projectiveTwist (m + 1) F d ⟶
-          (Scheme.Modules.pushforward j).obj (projectiveTwist m G d))
+          (AlgebraicGeometry.Scheme.Modules.pushforward j).obj (projectiveTwist m G d))
         (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact := by
   obtain ⟨G, hGc, j, hjaff, hjover, hjci, s, hmul, hseq⟩ :=
     exists_restrictionSequences k m F hFc
@@ -188,3 +190,4 @@ theorem exists_restrictionSequences_compare (k : Type u) [Field k] [Infinite k] 
 end AlgebraicGeometry
 
 end
+end Stacks

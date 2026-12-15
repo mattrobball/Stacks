@@ -23,7 +23,7 @@ class in `H^q(X, Ω^p_{X/S})` of a Čech `q`-cocycle of `Ω^p_{X/S}` on an open 
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
 open Stacks.Cohomology.CechSheaf (abSections)
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent deRhamTerm baseRingedSpace)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent deRhamTerm baseRingedSpace)
 
 universe u
 
@@ -50,7 +50,7 @@ def hodgeCechClass (p : ℕ) {q : ℕ}
     (c : CechCochains.Cochain U (abSections (deRhamTerm (formsAlgebras f) p)) q)
     (hc : CechCochains.cechD U (abSections (deRhamTerm (formsAlgebras f) p)) q c = 0) :
     hodgeCohomologyComponent (formsAlgebras f) p (q : ℤ) :=
-  cechSheafClass (baseRingedSpace (f.inverseImageRingSheaf)) U hU
+  cechSheafClass (baseRingedSpace ((AlgebraicGeometry.Scheme.Hom.inverseImageRingSheaf f))) U hU
     (deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p) c hc
 
 end Stacks.HodgeWeil

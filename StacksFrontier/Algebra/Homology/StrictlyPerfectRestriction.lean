@@ -227,28 +227,28 @@ open Stacks.SheafOfModules
 
 /-- Restriction of `O_X`-modules to the open subspace `U` of a ringed space `X`, with values in the
 modules on the ringed space `X.restrict U.isOpenEmbedding`. -/
-def restrictModules (X : RingedSpace.{r, t}) (U : Opens X.carrier) :
-    OXMod.{r, w, t} X ⥤ OXMod.{r, w, t} (X.restrict U.isOpenEmbedding) :=
-  restrictSheafOfModules U.isOpenEmbedding (structureSheafOfRings X)
+def _root_.Stacks.StrictlyPerfect.restrictModules (X : RingedSpace.{r, t}) (U : Opens X.carrier) :
+    Stacks.StrictlyPerfect.OXMod.{r, w, t} X ⥤ Stacks.StrictlyPerfect.OXMod.{r, w, t} (X.restrict U.isOpenEmbedding) :=
+  restrictSheafOfModules U.isOpenEmbedding (Stacks.StrictlyPerfect.structureSheafOfRings X)
 
 /-- Restriction of `O_X`-modules to an open subspace is additive. -/
-instance (X : RingedSpace.{r, t}) (U : Opens X.carrier) : (restrictModules X U).Additive :=
+instance _root_.Stacks.StrictlyPerfect.instAdditiveOXModRestrictCommRingCatRestrictModules (X : RingedSpace.{r, t}) (U : Opens X.carrier) : (Stacks.StrictlyPerfect.restrictModules X U).Additive :=
   inferInstanceAs (restrictSheafOfModules U.isOpenEmbedding
-    (structureSheafOfRings X)).Additive
+    (Stacks.StrictlyPerfect.structureSheafOfRings X)).Additive
 
 /-- Restriction of a complex of `O_X`-modules to the open subspace `U`. -/
-def restrictComplex {X : RingedSpace.{r, t}} (E : CochainComplex (OXMod.{r, w, t} X) ℤ)
+def _root_.Stacks.StrictlyPerfect.restrictComplex {X : RingedSpace.{r, t}} (E : CochainComplex (Stacks.StrictlyPerfect.OXMod.{r, w, t} X) ℤ)
     (U : Opens X.carrier) :
-    CochainComplex (OXMod.{r, w, t} (X.restrict U.isOpenEmbedding)) ℤ :=
-  ((restrictModules X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj E
+    CochainComplex (Stacks.StrictlyPerfect.OXMod.{r, w, t} (X.restrict U.isOpenEmbedding)) ℤ :=
+  ((Stacks.StrictlyPerfect.restrictModules X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj E
 
 variable {X : RingedSpace.{r, t}}
 
 /-- Restriction sends the structure sheaf, viewed as a module over itself, to the structure sheaf
 of the open subspace. -/
-lemma restrictModules_obj_structureModule (U : Opens X.carrier) :
-    (restrictModules X U).obj (structureModule X) =
-      structureModule (X.restrict U.isOpenEmbedding) :=
+lemma _root_.Stacks.StrictlyPerfect.restrictModules_obj_structureModule (U : Opens X.carrier) :
+    (Stacks.StrictlyPerfect.restrictModules X U).obj (Stacks.StrictlyPerfect.structureModule X) =
+      Stacks.StrictlyPerfect.structureModule (X.restrict U.isOpenEmbedding) :=
   rfl
 
 /-! ### Lifting maps out of a direct summand of a finite free `O_X`-module -/
@@ -266,12 +266,12 @@ has an open neighbourhood `U` and a morphism `β : E|_U ⟶ G|_U` with `β ≫ p
 `restrictModules`. Strictly more general than the collapsed form in \
 `StacksFrontier/AlgebraicGeometry/PseudoCoherent/StrictlyPerfectLift.lean`, strictly less \
 than the arbitrary-module-universe form in `StrictlyPerfectLiftModuleUniverse.lean`."]
-theorem exists_local_lift_of_isDirectSummandOfFiniteFree {E F G : OXMod.{r, r} X}
-    (hE : IsDirectSummandOfFiniteFree E) (α : E ⟶ F) (p : G ⟶ F) [Epi p] (x : X.carrier) :
+theorem _root_.Stacks.StrictlyPerfect.exists_local_lift_of_isDirectSummandOfFiniteFree {E F G : Stacks.StrictlyPerfect.OXMod.{r, r} X}
+    (hE : Stacks.StrictlyPerfect.IsDirectSummandOfFiniteFree E) (α : E ⟶ F) (p : G ⟶ F) [Epi p] (x : X.carrier) :
     ∃ U : Opens X.carrier, x ∈ U ∧
-      ∃ β : (restrictModules X U).obj E ⟶ (restrictModules X U).obj G,
-        β ≫ (restrictModules X U).map p = (restrictModules X U).map α := by
-  obtain ⟨n, ⟨ρ⟩⟩ := (isDirectSummandOfFiniteFree_iff_retract E).mp hE
+      ∃ β : (Stacks.StrictlyPerfect.restrictModules X U).obj E ⟶ (Stacks.StrictlyPerfect.restrictModules X U).obj G,
+        β ≫ (Stacks.StrictlyPerfect.restrictModules X U).map p = (Stacks.StrictlyPerfect.restrictModules X U).map α := by
+  obtain ⟨n, ⟨ρ⟩⟩ := (Stacks.StrictlyPerfect.isDirectSummandOfFiniteFree_iff_retract E).mp hE
   exact exists_restrict_lift_of_retract p ρ α x
 
 end RingedSpaceSpecialisation

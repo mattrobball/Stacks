@@ -47,9 +47,10 @@ bounded module is not enlarged.
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -166,7 +167,7 @@ theorem chartLimitsInSite_of_lt_cof (hSize : Cardinal.mk I < B.cutoff.ord.cof)
   let V : Over i ⥤ Scheme.{u} := ((W ⋙ AlgebraicGeometry.BigAffineFppf.inclusion B S hS) ⋙
     AlgebraicGeometry.BigFppfOver.forget B S hS) ⋙ B.inclusion
   have hV : ∀ j, IsAffine (V.obj j) := fun j => (W.obj j).property
-  have hsize : ∀ j, (V.obj j).size < B.cutoff := fun j => (W.obj j).obj.left.property
+  have hsize : ∀ j, (Scheme.size (V.obj j)) < B.cutoff := fun j => (W.obj j).obj.left.property
   exact Scheme.size_lt_of_isLimit_of_isAffine B.aleph0_lt_cutoff V hV
     (mk_over_lt B.aleph0_lt_cutoff_cof hSize hHomSize i) hsize hc
 
@@ -322,3 +323,4 @@ end ChartLimitsInSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

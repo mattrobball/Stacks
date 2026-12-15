@@ -60,16 +60,18 @@ sheaf of rings. The two spellings are definitionally equal but not syntactically
 * [Stacks Project, Tag 009F](https://stacks.math.columbia.edu/tag/009F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open Stacks.Frobenius TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open Stacks.Frobenius _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-! ### The presheaf colimit -/
 
@@ -211,18 +213,18 @@ theorem exists_pow_eq_of_frobeniusStructureSheafι_app_eq (U : X.Opens)
   choose W f hWmem hWmem' using fun i : (U : Set X) ↦ hsieve i.val i.property
   have hres : ∀ i : (U : Set X),
       (frobeniusRingPresheafι X p hX n).app (op (W i))
-          (X.ringSheafOnOpens.obj.map (f i).op a)
+          ((AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj.map (f i).op a)
         = (frobeniusRingPresheafι X p hX n).app (op (W i))
-          (X.ringSheafOnOpens.obj.map (f i).op b) := by
+          ((AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj.map (f i).op b) := by
     intro i
     exact (NatTrans.naturality_apply (frobeniusRingPresheafι X p hX n) (f i).op a).trans
       ((hWmem i).trans
         (NatTrans.naturality_apply (frobeniusRingPresheafι X p hX n) (f i).op b).symm)
   choose k hk using fun i ↦ exists_pow_eq_of_frobeniusRingPresheafι_app_eq X p hX (W i) n
-    (X.ringSheafOnOpens.obj.map (f i).op a) (X.ringSheafOnOpens.obj.map (f i).op b) (hres i)
+    ((AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj.map (f i).op a) ((AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj.map (f i).op b) (hres i)
   obtain ⟨t, ht⟩ := exists_finset_le_iSup X hU W hWmem'
   refine ⟨t.sup k, ?_⟩
-  refine TopCat.Sheaf.eq_of_locally_eq' (F := X.ringSheafOnOpens)
+  refine TopCat.Sheaf.eq_of_locally_eq' (F := (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
     (fun i : (t : Finset (U : Set X)) ↦ W i.val) U (fun i ↦ f i.val) ht _ _ ?_
   · intro i
     change X.presheaf.map (f i.val).op (a ^ p ^ t.sup k) = X.presheaf.map (f i.val).op (b ^
@@ -243,13 +245,13 @@ theorem exists_frobeniusStructureSheafι_app_eq [QuasiSeparatedSpace X] (U : X.O
       (Presheaf.imageSieve (toFrobeniusColimitRingSheaf X p hX) s).arrows g ∧ x ∈ V :=
     Presheaf.imageSieve_mem (Opens.grothendieckTopology (X : TopCat))
       (toFrobeniusColimitRingSheaf X p hX) s
-  have hrefine : ∀ i : (U : Set X), ∃ W : X.Opens, IsAffineOpen W ∧ (i : X) ∈ W ∧
+  have hrefine : ∀ i : (U : Set X), ∃ W : X.Opens, AlgebraicGeometry.IsAffineOpen W ∧ (i : X) ∈ W ∧
       ∃ h : W ≤ U, ∃ t : ToType ((frobeniusRingPresheaf X p hX).obj (op W)),
         (toFrobeniusColimitRingSheaf X p hX).app (op W) t
           = (frobeniusColimitRingSheaf X p hX).obj.map (homOfLE h).op s := by
     intro i
     obtain ⟨V, g, hg, hiV⟩ := himg i.val i.property
-    obtain ⟨W, hWaff, hiW, hWV⟩ := exists_isAffineOpen_mem_and_subset hiV
+    obtain ⟨W, hWaff, hiW, hWV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hiV
     have hWU : W ≤ U := le_trans hWV g.le
     have hg' := (Presheaf.imageSieve (toFrobeniusColimitRingSheaf X p hX) s).downward_closed
       hg (homOfLE (show W ≤ V from hWV))
@@ -288,7 +290,7 @@ theorem exists_frobeniusStructureSheafι_app_eq [QuasiSeparatedSpace X] (U : X.O
     rfl
   choose! kk hkk using hoverlap
   set K := tfin.sup (fun i ↦ tfin.sup (fun j ↦ kk i j)) with hK
-  have hcompat : TopCat.Presheaf.IsCompatible X.ringSheafOnOpens.obj
+  have hcompat : TopCat.Presheaf.IsCompatible (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj
       (fun i : (tfin : Finset (U : Set X)) ↦ W i.val)
       (fun i ↦ (aa i.val ^ p ^ (n - nn i.val)) ^ p ^ K) := by
     intro i j
@@ -306,7 +308,7 @@ theorem exists_frobeniusStructureSheafι_app_eq [QuasiSeparatedSpace X] (U : X.O
         (homOfLE inf_le_right)]
     simp only [map_pow] at h ⊢
     exact h
-  obtain ⟨b, hb, -⟩ := TopCat.Sheaf.existsUnique_gluing' (F := X.ringSheafOnOpens)
+  obtain ⟨b, hb, -⟩ := TopCat.Sheaf.existsUnique_gluing' (F := (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
     (fun i : (tfin : Finset (U : Set X)) ↦ W i.val) U (fun i ↦ homOfLE (hWU i.val)) hcover
     (fun i ↦ (aa i.val ^ p ^ (n - nn i.val)) ^ p ^ K) hcompat
   refine ⟨n + K, b, ?_⟩
@@ -321,3 +323,4 @@ theorem exists_frobeniusStructureSheafι_app_eq [QuasiSeparatedSpace X] (U : X.O
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -44,6 +44,7 @@ rig-flatness arguments), and the fourth paragraph of Tag 0GGR is written with th
 * [Stacks Project, Tag 0GBW](https://stacks.math.columbia.edu/tag/0GBW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -60,12 +61,12 @@ public theorem exists_restrictedPowerSeriesSurjection {A C : Type u} [CommRing A
     (hA : TopologicalRing.IsAdic A) (hC : TopologicalRing.IsAdic C)
     (hAfg : ∃ I : Ideal A, TopologicalRing.IsIdealOfDefinition I ∧ I.FG)
     (hCfg : ∃ J : Ideal C, TopologicalRing.IsIdealOfDefinition J ∧ J.FG)
-    (hadic : _root_.RingHom.IsAdic (algebraMap A C))
+    (hadic : RingHom.IsAdic (algebraMap A C))
     (hft : TopologicalRing.IsTopologicallyOfFiniteType (algebraMap A C)) :
     ∃ I : Ideal A, TopologicalRing.IsIdealOfDefinition I ∧ ∃ n : ℕ,
       ∃ π : RestrictedPowerSeries I (Fin n) →+* C, Function.Surjective π ∧
         π.comp (RestrictedPowerSeries.coefficientRingHom I (Fin n)) = algebraMap A C := by
-  have h1 : _root_.RingHom.IsAdic (algebraMap A C) ∧
+  have h1 : RingHom.IsAdic (algebraMap A C) ∧
       TopologicalRing.IsTopologicallyOfFiniteType (algebraMap A C) := ⟨hadic, hft⟩
   have h8 : HasCompletedPolynomialPresentation (algebraMap A C) :=
     ((adicFiniteType_tfae (algebraMap A C) hA hC hAfg hCfg).out 1 8).mp h1
@@ -96,27 +97,27 @@ development take their variables in the universe of the coefficient ring. -/
 public theorem exists_restrictedPowerSeriesReindex {A : Type*} [CommRing A] (I : Ideal A)
     {σ τ : Type*} (e : σ ≃ τ) :
     ∃ E : RestrictedPowerSeries I σ ≃+* RestrictedPowerSeries I τ,
-      ∀ a : A, E (_root_.RestrictedPowerSeries.coefficientRingHom I σ a) =
-        _root_.RestrictedPowerSeries.coefficientRingHom I τ a := by
+      ∀ a : A, E (RestrictedPowerSeries.coefficientRingHom I σ a) =
+        RestrictedPowerSeries.coefficientRingHom I τ a := by
   have hmap : (I.map (MvPolynomial.C : A →+* MvPolynomial σ A)).map
       (MvPolynomial.renameEquiv A e).toRingEquiv.toRingHom =
       I.map (MvPolynomial.C : A →+* MvPolynomial τ A) := by
     rw [Ideal.map_map]
     congr 1
     exact RingHom.ext fun x => by simp
-  refine ⟨(_root_.RestrictedPowerSeries.adicCompletionEquiv I σ).trans
+  refine ⟨(RestrictedPowerSeries.adicCompletionEquiv I σ).trans
     ((adicCompletionCongr (MvPolynomial.renameEquiv A e).toRingEquiv _ _ hmap).trans
-      (_root_.RestrictedPowerSeries.adicCompletionEquiv I τ).symm), fun a => ?_⟩
-  have h1 : _root_.RestrictedPowerSeries.adicCompletionEquiv I σ
-      (_root_.RestrictedPowerSeries.coefficientRingHom I σ a) =
+      (RestrictedPowerSeries.adicCompletionEquiv I τ).symm), fun a => ?_⟩
+  have h1 : RestrictedPowerSeries.adicCompletionEquiv I σ
+      (RestrictedPowerSeries.coefficientRingHom I σ a) =
       AdicCompletion.of (I.map (MvPolynomial.C : A →+* MvPolynomial σ A)) (MvPolynomial σ A)
         (MvPolynomial.C a) :=
-    _root_.RestrictedPowerSeries.adicCompletionEquiv_polynomialRingHom I σ (MvPolynomial.C a)
-  have h2 : _root_.RestrictedPowerSeries.adicCompletionEquiv I τ
-      (_root_.RestrictedPowerSeries.coefficientRingHom I τ a) =
+    RestrictedPowerSeries.adicCompletionEquiv_polynomialRingHom I σ (MvPolynomial.C a)
+  have h2 : RestrictedPowerSeries.adicCompletionEquiv I τ
+      (RestrictedPowerSeries.coefficientRingHom I τ a) =
       AdicCompletion.of (I.map (MvPolynomial.C : A →+* MvPolynomial τ A)) (MvPolynomial τ A)
         (MvPolynomial.C a) :=
-    _root_.RestrictedPowerSeries.adicCompletionEquiv_polynomialRingHom I τ (MvPolynomial.C a)
+    RestrictedPowerSeries.adicCompletionEquiv_polynomialRingHom I τ (MvPolynomial.C a)
   rw [RingEquiv.trans_apply, RingEquiv.trans_apply, h1, adicCompletionCongr_of,
     RingEquiv.symm_apply_eq, h2]
   simp
@@ -168,12 +169,12 @@ public theorem exists_restrictedPowerSeriesQuotientMap {A C : Type u} [CommRing 
     (hA : TopologicalRing.IsAdic A) (hC : TopologicalRing.IsAdic C)
     (hAfg : ∃ I : Ideal A, TopologicalRing.IsIdealOfDefinition I ∧ I.FG)
     (hCfg : ∃ J : Ideal C, TopologicalRing.IsIdealOfDefinition J ∧ J.FG)
-    (hadic : _root_.RingHom.IsAdic (algebraMap A C))
+    (hadic : RingHom.IsAdic (algebraMap A C))
     (hft : TopologicalRing.IsTopologicallyOfFiniteType (algebraMap A C)) :
     ∃ I : Ideal A, TopologicalRing.IsIdealOfDefinition I ∧ ∃ σ : Type u, ∃ _ : Finite σ,
       ∃ π : RestrictedPowerSeries I σ →+* C, Function.Surjective π ∧
         Continuous π ∧ IsOpenMap π ∧
-        π.comp (_root_.RestrictedPowerSeries.coefficientRingHom I σ) = algebraMap A C := by
+        π.comp (RestrictedPowerSeries.coefficientRingHom I σ) = algebraMap A C := by
   obtain ⟨I, hIdef, n, π₀, hsurj₀, hπcomp₀⟩ :=
     exists_restrictedPowerSeriesSurjection hA hC hAfg hCfg hadic hft
   obtain ⟨I₀, hI₀def, hI₀adic⟩ := hA.1
@@ -183,24 +184,24 @@ public theorem exists_restrictedPowerSeriesQuotientMap {A C : Type u} [CommRing 
   refine ⟨I, hIdef, ULift.{u, 0} (Fin n), inferInstance, π₀.comp E.symm.toRingHom,
     hsurj₀.comp E.symm.surjective, ?_⟩
   have hπcomp : (π₀.comp E.symm.toRingHom).comp
-      (_root_.RestrictedPowerSeries.coefficientRingHom I (ULift.{u, 0} (Fin n))) =
+      (RestrictedPowerSeries.coefficientRingHom I (ULift.{u, 0} (Fin n))) =
       algebraMap A C := by
     refine RingHom.ext fun a => ?_
-    change π₀ (E.symm (_root_.RestrictedPowerSeries.coefficientRingHom I _ a)) = algebraMap A C a
-    rw [show E.symm (_root_.RestrictedPowerSeries.coefficientRingHom I _ a) =
-        _root_.RestrictedPowerSeries.coefficientRingHom I (Fin n) a from
+    change π₀ (E.symm (RestrictedPowerSeries.coefficientRingHom I _ a)) = algebraMap A C a
+    rw [show E.symm (RestrictedPowerSeries.coefficientRingHom I _ a) =
+        RestrictedPowerSeries.coefficientRingHom I (Fin n) a from
       E.injective ((E.apply_symm_apply _).trans (hE a).symm)]
     exact DFunLike.congr_fun hπcomp₀ a
   have hcoef : _root_.IsAdic
-      (_root_.RestrictedPowerSeries.coefficientIdeal I (ULift.{u, 0} (Fin n))) :=
-    _root_.RestrictedPowerSeries.isAdic_coefficientIdeal I (Ideal.fg_of_isNoetherianRing I) _
+      (RestrictedPowerSeries.coefficientIdeal I (ULift.{u, 0} (Fin n))) :=
+    RestrictedPowerSeries.isAdic_coefficientIdeal I (Ideal.fg_of_isNoetherianRing I) _
   have hJadic : _root_.IsAdic (I.map (algebraMap A C)) :=
-    _root_.RingHom.isAdic_map_of_isAdic (algebraMap A C) hadic hIadic
-  have hmap : (_root_.RestrictedPowerSeries.coefficientIdeal I
+    RingHom.isAdic_map_of_isAdic (algebraMap A C) hadic hIadic
+  have hmap : (RestrictedPowerSeries.coefficientIdeal I
         (ULift.{u, 0} (Fin n))).map (π₀.comp E.symm.toRingHom) =
       I.map (algebraMap A C) := by
-    rw [show _root_.RestrictedPowerSeries.coefficientIdeal I (ULift.{u, 0} (Fin n)) =
-        I.map (_root_.RestrictedPowerSeries.coefficientRingHom I
+    rw [show RestrictedPowerSeries.coefficientIdeal I (ULift.{u, 0} (Fin n)) =
+        I.map (RestrictedPowerSeries.coefficientRingHom I
           (ULift.{u, 0} (Fin n))) from rfl, Ideal.map_map, hπcomp]
   exact ⟨continuous_of_isAdic_of_map_le hcoef hJadic _ (le_of_eq hmap),
     isOpenMap_of_surjective_of_isAdic _ (hsurj₀.comp E.symm.surjective) hcoef (hmap ▸ hJadic),
@@ -221,3 +222,4 @@ public theorem module_finite_of_restrictedPowerSeriesSurjection {A C : Type u} [
 end Rig
 
 end
+end Stacks

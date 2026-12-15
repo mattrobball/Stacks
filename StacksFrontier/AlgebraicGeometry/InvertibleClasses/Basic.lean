@@ -105,21 +105,21 @@ namespace AlgebraicGeometry.SheafOfModules
 Tag 0B8M, which `Stacks.SheafOfModules.Scheme.isInvertible_iff_isFiniteLocallyFreeOfRank_one`
 proves for `Stacks.SheafOfModules.IsInvertible`, transported along
 `Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry`. -/
-instance (priority := 100) isFiniteLocallyFreeOfRank_one_of_isInvertible (X : Scheme.{u})
-    (L : X.Modules) [hL : IsInvertible X.presheaf X.ringCatSheaf.property L] :
-    IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
+instance (priority := 100) _root_.Stacks.AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_one_of_isInvertible (X : Scheme.{u})
+    (L : X.Modules) [hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
   (Stacks.SheafOfModules.Scheme.isInvertible_iff_isFiniteLocallyFreeOfRank_one X L).1
     ((Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L).2 hL)
+      (Stacks.structureSheafRing X.toRingedSpace).property L).2 hL)
 
 /-- **An invertible module on a scheme is of finite presentation.** It is finite locally free of
 rank one, hence finite locally free, hence of finite presentation by
 `Stacks.FiniteLocallyFree.isFinitePresentation`, which is the finite-presentation half of
 (4) ⟹ (1) of Tag 05P2. This is the hypothesis Tag 01CE places on the factor it tensors a
 coherent module by. -/
-instance (priority := 100) isFinitePresentation_of_isInvertible (X : Scheme.{u}) (L : X.Modules)
-    [IsInvertible X.presheaf X.ringCatSheaf.property L] : L.IsFinitePresentation :=
-  have h := IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
+instance (priority := 100) _root_.Stacks.AlgebraicGeometry.SheafOfModules.isFinitePresentation_of_isInvertible (X : Scheme.{u}) (L : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] : L.IsFinitePresentation :=
+  have h := Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
   have := (Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry L).2 h
   Stacks.FiniteLocallyFree.isFinitePresentation L
 
@@ -131,26 +131,26 @@ namespace AlgebraicGeometry
 hypothesis. Tag 0AYR defines the two separately; since invertibility implies rank-one local
 freeness, the comparison
 `AlgebraicGeometry.invertibleCurveDegree_eq_curveDegree` applies to every invertible sheaf. -/
-theorem invertibleCurveDegree_eq_curveDegree_one (k : Type u) [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_curveDegree_one (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
-    invertibleCurveDegree k f hdim L = curveDegree k f hdim L 1 :=
-  invertibleCurveDegree_eq_curveDegree k f hdim L
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
+    Stacks.AlgebraicGeometry.invertibleCurveDegree k f hdim L = Stacks.AlgebraicGeometry.curveDegree k f hdim L 1 :=
+  Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_curveDegree k f hdim L
 
 /-- **An invertible sheaf isomorphic to the structure sheaf has degree zero.** The degree is an
 isomorphism invariant (`AlgebraicGeometry.invertibleCurveDegree_eq_of_iso`) and the structure
 sheaf has degree zero (`AlgebraicGeometry.invertibleCurveDegree_unit_eq_zero`, whose proof is
 `sub_self`). This is the trivial case of the degree computations that Tags 0AYX and 0B40
 require. -/
-theorem invertibleCurveDegree_eq_zero_of_iso_unit (k : Type u) [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_zero_of_iso_unit (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (e : L ≅ SheafOfModules.unit X.ringCatSheaf) :
-    invertibleCurveDegree k f hdim L = 0 :=
-  have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
+    Stacks.AlgebraicGeometry.invertibleCurveDegree k f hdim L = 0 :=
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (SheafOfModules.unit X.ringCatSheaf) :=
     Stacks.SheafOfModules.isInvertible_unit _ _
-  (invertibleCurveDegree_eq_of_iso k f hdim e).trans (sub_self _)
+  (Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_of_iso k f hdim e).trans (sub_self _)
 
 end AlgebraicGeometry
 

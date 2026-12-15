@@ -69,15 +69,17 @@ same and a consolidation pass should route that one through this file.
 * [Stacks Project, Tag 02W2](https://stacks.math.columbia.edu/tag/02W2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     {a c v o : BigFppfOver B S hS} {h : yoneda.obj a ⟶ Y} {q : c ⟶ a} {w : v ⟶ c}
     {n : o ⟶ a} {t : v ⟶ o}
@@ -89,8 +91,8 @@ private theorem isSheafFor_singleton_of_isSheaf'
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
-    (hgs : Surjective ((BigFppfOver.toScheme B S hS).map g))
-    (hge : Etale ((BigFppfOver.toScheme B S hS).map g)) :
+    (hgs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map g))
+    (hge : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g)) :
     Presieve.IsSheafFor F (Presieve.singleton g) :=
   ((isSheaf_iff_isSheaf_of_type _ _).1 hF).isSheafFor _
     (sieve_generate_singleton_mem_topology_over B S hS g hgs hge)
@@ -113,8 +115,8 @@ implementation notes of this file. -/
 theorem exists_isIso_comp_pullback_snd_of_descendedObject
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y)
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     {A₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {m : A₀ ⟶ X} {r : A₀ ⟶ yoneda.obj c}
     (sq : IsPullback m r f (yoneda.map q ≫ h))
     (e : A₀ ≅ yoneda.obj v) (hew : e.hom ≫ yoneda.map w = r)
@@ -134,9 +136,9 @@ theorem exists_isIso_comp_pullback_snd_of_descendedObject
       σ ≫ pullback.fst f h = e.inv ≫ m ∧ σ ≫ pullback.snd f h = yoneda.map (w ≫ q) :=
     ⟨pullback.lift _ _ (by rw [vsq.w, Functor.map_comp, Category.assoc]),
       pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
-  have hts : Surjective ((BigFppfOver.toScheme B S hS).map t) :=
+  have hts : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map t) :=
     MorphismProperty.of_isPullback sqv hqs
-  have hte : Etale ((BigFppfOver.toScheme B S hS).map t) :=
+  have hte : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t) :=
     MorphismProperty.of_isPullback sqv hqe
   have hFsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (pullback f h) :=
     BigFppfOver.isSheaf_pullback_yoneda_obj f h hX hY
@@ -277,12 +279,12 @@ under base change, then the base change of `f` along `h` is representable with `
 
 This is the shape in which `AlgebraicGeometry.Space.IsEffectiveDescentAlongSurjectiveEtale`
 consumes the comparison. -/
-theorem presheaf_pullback_snd_of_descendedObject {P : MorphismProperty Scheme.{u}}
+theorem presheaf_pullback_snd_of_descendedObject {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : P.IsStableUnderBaseChange)
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y)
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     {A₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {m : A₀ ⟶ X} {r : A₀ ⟶ yoneda.obj c}
     (sq : IsPullback m r f (yoneda.map q ≫ h))
     (e : A₀ ≅ yoneda.obj v) (hew : e.hom ≫ yoneda.map w = r)
@@ -306,3 +308,4 @@ theorem presheaf_pullback_snd_of_descendedObject {P : MorphismProperty Scheme.{u
 end AlgebraicGeometry.Space
 
 end
+end Stacks

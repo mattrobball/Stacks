@@ -31,9 +31,11 @@ image on a set `N` is finite, then two distinct members of the sequence agree on
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open scoped PowerSeries.WithPiTopology
 
 namespace PowerSeries.WithPiTopology
+open scoped _root_.PowerSeries
 
 /-- A map into a power series ring with the coefficientwise topology is continuous as soon as
 each of its coefficients is. -/
@@ -234,3 +236,4 @@ theorem exists_ne_eqOn_of_finite_image_blockRepresentation [IsTopologicalGroup Ï
   rw [hk, hk, heq]
 
 end Deformation
+end Stacks

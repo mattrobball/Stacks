@@ -57,16 +57,18 @@ along equalities of geometric points, since the three geometric points `pr₁(e,
 * [Stacks Project, Tag 092Z](https://stacks.math.columbia.edu/tag/092Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Two transports of the étale local ring compose to the transport along the composite
@@ -131,8 +133,9 @@ theorem comp_etaleLocalRingMap_apply_of_factors {H K : (BigFppfOver B S hS)ᵒ�
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   (z : Space.GeometricPoint C S hS G.objects.obj)
 
@@ -253,11 +256,11 @@ theorem geometricPairIdeal_eq_sup :
   have := Space.strictlyHenselianLocalRing_etaleLocalRing C S hS G.objects.obj
     G.objects.property w₀
   have := Space.strictlyHenselianLocalRing_etaleLocalRing C S hS
-    (pullback G.source.hom G.target.hom) (isAlgebraicSpace_composablePairs G) x'
+    (Limits.pullback G.source.hom G.target.hom) (isAlgebraicSpace_composablePairs G) x'
   obtain ⟨φ, hφl, hφr, hφw⟩ : ∃ φ : Space.etaleLocalRing C S hS G.arrows.obj y₁ ⊗[
         Space.etaleLocalRing C S hS G.objects.obj w₀]
         Space.etaleLocalRing C S hS G.arrows.obj y₂ →+*
-        Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom) x',
+        Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom) x',
       φ.comp Algebra.TensorProduct.includeLeftRingHom =
           Space.etaleLocalRingMap (isAlgebraicSpace_composablePairs G)
             (pullback.fst G.source.hom G.target.hom) x' ∧
@@ -297,7 +300,7 @@ theorem geometricPairIdeal_eq_sup :
       Space.etaleLocalRing C S hS G.objects.obj w₀ :=
     cA.symm.toRingHom.comp
       ((identityStalk G z).comp (Space.etaleLocalRingCongr hsnd).toRingHom) with hresB
-  set ε₀ : Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom) x' →+*
+  set ε₀ : Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom) x' →+*
       Space.etaleLocalRing C S hS G.objects.obj w₀ :=
     cA.symm.toRingHom.comp ((identityStalk G z).comp (identityPairFst G z)) with hε₀
   have h₁ (b : Space.etaleLocalRing C S hS G.arrows.obj y₁) :
@@ -426,3 +429,4 @@ theorem identityPairComp_comp_sourceStalk :
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

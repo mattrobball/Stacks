@@ -82,8 +82,8 @@ theorem primeIdealOf_fromSpec {Z : Scheme.{u}} {V : Z.Opens} (hV : IsAffineOpen 
 any open are a subsingleton, hence a finite module. -/
 theorem isCoherent_pushforward_structureSheaf_bot (R : CommRingCat.{u}) [IsNoetherianRing R]
     {V : (Spec R).Opens} (hV : V = ⊥) :
-    ((Scheme.Modules.pushforward V.ι).obj
-      (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward V.ι).obj
+      (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf))) := by
   refine isCoherent_pushforward_structureSheaf_of_module_finite_sections R V ?_
   have hsub : Subsingleton Γ(Spec R, V) := by rw [hV]; infer_instance
   exact Module.Finite.of_surjective (Algebra.linearMap (ToType R) Γ(Spec R, V))
@@ -167,15 +167,15 @@ those are primes of the stalk, while the hypothesis is available at primes of th
 theorem isCoherent_pushforward_structureSheaf_puncturedSpectrum_comap {R : Type u} [CommRing R]
     [IsNoetherianRing R] (p : Ideal R) [p.IsPrime]
     (q : Ideal (Localization.AtPrime p)) [q.IsPrime]
-    (h : ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum
         (Localization.AtPrime (q.comap (algebraMap R (Localization.AtPrime p))))).ι).obj
       (SheafOfModules.unit.{u} (Stacks.Divisors.puncturedSpectrum
         (Localization.AtPrime
-          (q.comap (algebraMap R (Localization.AtPrime p))))).toScheme.ringCatSheaf)).IsCoherent) :
-    ((Scheme.Modules.pushforward
+          (q.comap (algebraMap R (Localization.AtPrime p))))).toScheme.ringCatSheaf)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward
         (Stacks.Divisors.puncturedSpectrum (Localization.AtPrime q)).ι).obj
       (SheafOfModules.unit.{u} (Stacks.Divisors.puncturedSpectrum
-        (Localization.AtPrime q)).toScheme.ringCatSheaf)).IsCoherent :=
+        (Localization.AtPrime q)).toScheme.ringCatSheaf))) :=
   have : IsNoetherianRing
       (Localization.AtPrime (q.comap (algebraMap R (Localization.AtPrime p)))) :=
     IsLocalization.isNoetherianRing
@@ -208,9 +208,9 @@ theorem le_of_lt_natCast_of_le_succ {x : WithBot ℕ∞} {d m : ℕ} (hm : d ≤
 ring: the direct image of the structure sheaf of the punctured spectrum of `A` is coherent. -/
 @[ega "IV 5.11.5" "special case"]
 abbrev PuncturedSpectrumCoherent (A : Type u) [CommRing A] [IsLocalRing A] : Prop :=
-  ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum A).ι).obj
+  (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum A).ι).obj
     (SheafOfModules.unit.{u}
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf)).IsCoherent
+      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf)))
 
 /-! ### The opening reduction, and the hypothesis read at a prime of an affine chart -/
 
@@ -230,13 +230,13 @@ theorem isCoherent_pushforward_structureSheaf_of_forall_affineOpen_prime {W Z : 
     (j' : W ⟶ Z) [IsOpenImmersion j'] [IsLocallyNoetherian Z]
     (hstep : ∀ (V : Z.Opens) (hV : IsAffineOpen V), Nonempty V →
       ∀ p : PrimeSpectrum (ToType Γ(Z, V)),
-      ((Scheme.Modules.pushforward (Spec.map (CommRingCat.ofHom
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (Spec.map (CommRingCat.ofHom
             (algebraMap (ToType Γ(Z, V)) (Localization.AtPrime p.asIdeal))) ⁻¹ᵁ
           (hV.fromSpec ⁻¹ᵁ j'.opensRange)).ι).obj
         (SheafOfModules.unit.{u} (Spec.map (CommRingCat.ofHom
             (algebraMap (ToType Γ(Z, V)) (Localization.AtPrime p.asIdeal))) ⁻¹ᵁ
-          (hV.fromSpec ⁻¹ᵁ j'.opensRange)).toScheme.ringCatSheaf)).IsCoherent) :
-    ((Scheme.Modules.pushforward j').obj (SheafOfModules.unit.{u} W.ringCatSheaf)).IsCoherent := by
+          (hV.fromSpec ⁻¹ᵁ j'.opensRange)).toScheme.ringCatSheaf)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j').obj (SheafOfModules.unit.{u} W.ringCatSheaf))) := by
   refine isCoherent_pushforward_structureSheaf_of_forall_affineOpen j' fun Vp => ?_
   obtain ⟨V, hV⟩ := Vp
   have : IsNoetherianRing Γ(Z, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
@@ -295,12 +295,12 @@ theorem ringKrullDim_localization_eq_stalk {Z : Scheme.{u}} [IsLocallyNoetherian
 the local rings along the complement bounded by `d`. This is the statement the Noetherian
 induction of [Stacks, Tag 0BK1] runs on. -/
 def ReductionBoundedBy (d : ℕ) : Prop :=
-  ∀ (W Z : Scheme.{u}) (j' : W ⟶ Z) [IsOpenImmersion j'] [IsIntegral Z]
+  ∀ (W Z : Scheme.{u}) (j' : W ⟶ Z) [IsOpenImmersion j'] [AlgebraicGeometry.IsIntegral Z]
     [IsLocallyNoetherian Z] [Nonempty W],
     (∀ z : Z, z ∉ Set.range j'.base → PuncturedSpectrumCoherent.{u} (Z.presheaf.stalk z)) →
     (∀ z : Z, z ∉ Set.range j'.base →
       ringKrullDim (Z.presheaf.stalk z) ≤ (d : WithBot ℕ∞)) →
-    ((Scheme.Modules.pushforward j').obj (SheafOfModules.unit.{u} W.ringCatSheaf)).IsCoherent
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j').obj (SheafOfModules.unit.{u} W.ringCatSheaf)))
 
 /-- **The affine-local case of [Stacks, Tag 0BK1], granted the statement below `d`.** Let `A` be
 a Noetherian local domain of dimension at most `d` and `V'` an open of `Spec A`. If the punctured
@@ -326,8 +326,8 @@ theorem isCoherent_pushforward_structureSheaf_localRing (d : ℕ)
       PuncturedSpectrumCoherent.{u} A)
     (hcohA : ∀ q : PrimeSpectrum A, q ∉ V' →
       PuncturedSpectrumCoherent.{u} (Localization.AtPrime q.asIdeal)) :
-    ((Scheme.Modules.pushforward V'.ι).obj
-      (SheafOfModules.unit.{u} V'.toScheme.ringCatSheaf)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward V'.ι).obj
+      (SheafOfModules.unit.{u} V'.toScheme.ringCatSheaf))) := by
   have : IsNoetherianRing (CommRingCat.of A) := ‹IsNoetherianRing A›
   by_cases hWbot : V' = ⊥
   · exact isCoherent_pushforward_structureSheaf_bot _ hWbot
@@ -348,7 +348,7 @@ theorem isCoherent_pushforward_structureSheaf_localRing (d : ℕ)
   have hPne : Nonempty (Stacks.Divisors.puncturedSpectrum A).toScheme := ⟨⟨y₀, hWle hy₀⟩⟩
   have : Nonempty ((Stacks.Divisors.puncturedSpectrum A).ι ⁻¹ᵁ V').toScheme :=
     ⟨⟨⟨y₀, hWle hy₀⟩, hy₀⟩⟩
-  have : IsIntegral (Stacks.Divisors.puncturedSpectrum A).toScheme :=
+  have : AlgebraicGeometry.IsIntegral (Stacks.Divisors.puncturedSpectrum A).toScheme :=
     isIntegral_puncturedSpectrum A
   have : AlgebraicGeometry.IsNoetherian (Stacks.Divisors.puncturedSpectrum A).toScheme :=
     isNoetherian_puncturedSpectrum A
@@ -432,9 +432,9 @@ affine charts and at their primes, and the bound on the Krull dimension of the l
 feeds the induction `reductionBoundedBy`. -/
 @[ega "I 1.5.2" "special case"]
 theorem puncturedSpectrumReduction {W Z : Scheme.{u}} (j' : W ⟶ Z) [IsOpenImmersion j']
-    [IsIntegral Z] [IsLocallyNoetherian Z] [Nonempty W]
+    [AlgebraicGeometry.IsIntegral Z] [IsLocallyNoetherian Z] [Nonempty W]
     (hcoh : ∀ z : Z, z ∉ Set.range j'.base → PuncturedSpectrumCoherent.{u} (Z.presheaf.stalk z)) :
-    ((Scheme.Modules.pushforward j').obj (SheafOfModules.unit.{u} W.ringCatSheaf)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j').obj (SheafOfModules.unit.{u} W.ringCatSheaf))) := by
   refine isCoherent_pushforward_structureSheaf_of_forall_affineOpen_prime j'
     fun V hV hVne p => ?_
   have : IsNoetherianRing Γ(Z, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩

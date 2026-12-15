@@ -48,13 +48,14 @@ identity carries that reading of the type), and every shift in a statement is th
 * [Stacks Project, Tag 0B68](https://stacks.math.columbia.edu/tag/0B68)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.StandardDerivedModel
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward
   derivedPushforwardCommShift derivedPushforward_isTriangulated)
@@ -65,13 +66,14 @@ open Stacks.DeRhamDirectImage (inverseImageBase inverseImageBaseProjection)
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The push data of the relative cup product along `(X, f⁻¹𝒪_S) ⟶ (S, 𝒪_S)`**: `Rf_*` in both
 variables, the relative cup product of [Stacks, Tag 0B68] and its naturality. -/
 def deRhamPushDataBase :
-    Functor.PairingPushData (derivedTensorProductFunctor (inverseImageBase f).sheaf)
+    CategoryTheory.Functor.PairingPushData (derivedTensorProductFunctor (inverseImageBase f).sheaf)
       (derivedTensorProductFunctor S.toRingedSpace.sheaf)
       (derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection f)) :=
   letI : ((fun F : DerivedModules.{u + 1, u} (inverseImageBase f).sheaf ⥤
@@ -86,7 +88,7 @@ def deRhamPushDataBase :
     fun Z => (canonicalDerivedTensorProduct S.toRingedSpace.sheaf).commShift_right Z
   haveI : ∀ Z, ((derivedTensorProductFunctor S.toRingedSpace.sheaf).obj Z).IsTriangulated :=
     fun Z => (canonicalDerivedTensorProduct S.toRingedSpace.sheaf).exact_right Z
-  Functor.PairingPushData.ofIsTriangulated
+  CategoryTheory.Functor.PairingPushData.ofIsTriangulated
     (derivedPushforward (inverseImageBaseProjection f))
     (derivedPushforward (inverseImageBaseProjection f))
     (Stacks.Cohomology.DerivedRelativeCupProduct.relativeCupProduct (inverseImageBaseProjection f))
@@ -97,7 +99,7 @@ def deRhamPushDataBase :
 /-- **The push data of the pairings of [Stacks, Tag 0G8K]**: the relative cup product along
 `(X, f⁻¹𝒪_S) ⟶ (S, 𝒪_S)` with the second variable and the target shifted by `m` inside `Rf_*`. -/
 def deRhamPushData (m : ℤ) :
-    Functor.PairingPushData (derivedTensorProductFunctor (inverseImageBase f).sheaf)
+    CategoryTheory.Functor.PairingPushData (derivedTensorProductFunctor (inverseImageBase f).sheaf)
       (derivedTensorProductFunctor S.toRingedSpace.sheaf)
       (shiftFunctor (DerivedModules.{u + 1, u} (inverseImageBase f).sheaf) m ⋙
         derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection f)) :=
@@ -116,16 +118,18 @@ theorem deRhamPoincarePairing_eq_pushedPairing (m : ℤ)
         ((shiftFunctor (DerivedModules.{u + 1, u} (inverseImageBase f).sheaf) m).obj
           (Scheme.deRhamDerived f)) ⟶
       (Stacks.Duality.derivedStructureSheafInDegree S 0).obj) :
-    f.deRhamPoincarePairing m t =
-      (f.deRhamPushData m).pushedPairing t (SheafOfModules.deRhamDerivedMul _ _) := by
+    (deRhamPoincarePairing f m t) =
+      ((Hom.deRhamPushData f m)).pushedPairing t (SheafOfModules.deRhamDerivedMul _ _) := by
   let := (canonicalDerivedTensorProduct (inverseImageBase f).sheaf
     ).commShift₂
   let : ∀ Z, ((derivedTensorProductFunctor S.toRingedSpace.sheaf).obj Z).CommShift ℤ :=
     fun Z => (canonicalDerivedTensorProduct S.toRingedSpace.sheaf).commShift_right Z
   have : ∀ Z, ((derivedTensorProductFunctor S.toRingedSpace.sheaf).obj Z).IsTriangulated :=
     fun Z => (canonicalDerivedTensorProduct S.toRingedSpace.sheaf).exact_right Z
-  refine Eq.trans ?_ (Functor.PairingPushData.pushedPairing_shiftTarget (deRhamPushDataBase f) m t
+  refine Eq.trans ?_ (CategoryTheory.Functor.PairingPushData.pushedPairing_shiftTarget (deRhamPushDataBase f) m t
     (SheafOfModules.deRhamDerivedMul _ _)).symm
   rfl
 
 end AlgebraicGeometry.Scheme.Hom
+end
+end Stacks

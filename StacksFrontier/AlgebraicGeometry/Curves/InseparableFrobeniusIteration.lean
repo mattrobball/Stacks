@@ -49,9 +49,10 @@ Frobenius twist is a base change.
 * [Stacks Project, Tag 0CCZ](https://stacks.math.columbia.edu/tag/0CCZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Frobenius
 
 universe u
@@ -360,7 +361,7 @@ theorem isReduced_nFoldFrobeniusTwist
     {k : Type u} [Field k] (p : ℕ) [Fact p.Prime] [CharP k p]
     (hS : IsInCharacteristic (Spec (.of k)) p) (n : ℕ)
     (X : Over (Spec (.of k))) (hX : Smooth X.hom) :
-    IsReduced (nFoldFrobeniusTwist (Spec (.of k)) p hS n X).left := by
+    AlgebraicGeometry.IsReduced (nFoldFrobeniusTwist (Spec (.of k)) p hS n X).left := by
   have hsmooth : Smooth (nFoldFrobeniusTwist (Spec (.of k)) p hS n X).hom := by
     change Smooth (pullback.snd X.hom (absoluteFrobeniusPow (Spec (.of k)) p hS n))
     infer_instance
@@ -431,11 +432,11 @@ theorem isCurve_nFoldFrobeniusTwist
     (hXcurve : IsCurve k X.hom) (hXsmooth : Smooth X.hom) :
     IsCurve k (nFoldFrobeniusTwist (Spec (.of k)) p hS n X).hom := by
   have hh := isHomeomorph_nFoldRelativeFrobenius (Spec (.of k)) p hS X n
-  have : IsReduced (nFoldFrobeniusTwist (Spec (.of k)) p hS n X).left :=
+  have : AlgebraicGeometry.IsReduced (nFoldFrobeniusTwist (Spec (.of k)) p hS n X).left :=
     isReduced_nFoldFrobeniusTwist p hS n X hXsmooth
   have : IrreducibleSpace (nFoldFrobeniusTwist (Spec (.of k)) p hS n X).left :=
     Function.Surjective.irreducibleSpace hh.continuous hh.surjective
-  have : IsIntegral (nFoldFrobeniusTwist (Spec (.of k)) p hS n X).left :=
+  have : AlgebraicGeometry.IsIntegral (nFoldFrobeniusTwist (Spec (.of k)) p hS n X).left :=
     isIntegral_of_irreducibleSpace_of_isReduced _
   have : IsSeparated (nFoldFrobeniusTwist (Spec (.of k)) p hS n X).hom := by
     change IsSeparated (pullback.snd X.hom (absoluteFrobeniusPow (Spec (.of k)) p hS n))
@@ -486,7 +487,7 @@ theorem residueDegree_nFoldRelativeFrobenius
           have hTsmooth : Smooth
               (nFoldFrobeniusTwist (Spec (.of k)) p hS (l + 1) X).hom :=
             smooth_nFoldFrobeniusTwist (Spec (.of k)) p hS (l + 1) X hXsmooth
-          have hTred : IsReduced
+          have hTred : AlgebraicGeometry.IsReduced
               (nFoldFrobeniusTwist (Spec (.of k)) p hS (l + 1) X).left :=
             isReduced_nFoldFrobeniusTwist p hS (l + 1) X hXsmooth
           have hh := isHomeomorph_nFoldRelativeFrobenius (Spec (.of k)) p hS X (l + 1)
@@ -575,7 +576,7 @@ theorem existsUnique_iso_nFoldFrobeniusTwist_of_inseparable_chain
         simp
       _ = Over.homMk f hf := hpath
   refine ⟨iXtw.symm ≪≫ eChain.symm ≪≫ iY, hmain, fun e' he' => ?_⟩
-  have hred : IsReduced (nFoldFrobeniusTwist (Spec (.of k)) p hS n (Over.mk pX)).left :=
+  have hred : AlgebraicGeometry.IsReduced (nFoldFrobeniusTwist (Spec (.of k)) p hS n (Over.mk pX)).left :=
     isReduced_nFoldFrobeniusTwist p hS n (Over.mk pX) (inferInstanceAs (Smooth pX))
   have hdom : IsDominant
       (nFoldRelativeFrobenius (Spec (.of k)) p hS n (Over.mk pX)).left :=
@@ -681,3 +682,4 @@ theorem existsUnique_nat_existsUnique_iso_nFoldFrobeniusTwist_of_inseparable_cha
 end AlgebraicGeometry
 
 end
+end Stacks

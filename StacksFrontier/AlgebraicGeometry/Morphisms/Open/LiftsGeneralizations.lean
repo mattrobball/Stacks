@@ -36,21 +36,24 @@ which is again locally of finite presentation.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 01U1**, part (2). A morphism of schemes which is locally of finite
 presentation and along every base change of which generalizations lift is universally open. -/
 @[stacks 01U1 "part (2): lfp and generalizations lift along every base change implies univ. open",
   ega "IV 1.10.4" "b) ⇒ a), special case"]
-public lemma universallyOpen_of_universally_generalizingMap {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f]
-    (hf : universally (topologically @GeneralizingMap) f) : UniversallyOpen f := by
-  refine ⟨universally_mk' (topologically @IsOpenMap) f fun {T} g _ => ?_⟩
-  exact isOpenMap_of_generalizingMap (pullback.fst g f)
+public lemma universallyOpen_of_universally_generalizingMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    (hf : universally (AlgebraicGeometry.topologically @GeneralizingMap) f) : AlgebraicGeometry.UniversallyOpen f := by
+  refine ⟨universally_mk' (AlgebraicGeometry.topologically @IsOpenMap) f fun {T} g _ => ?_⟩
+  exact AlgebraicGeometry.isOpenMap_of_generalizingMap (pullback.fst g f)
     (hf (pullback.snd g f) g (pullback.fst g f) (IsPullback.of_hasPullback g f))
 
 end AlgebraicGeometry
+end Stacks

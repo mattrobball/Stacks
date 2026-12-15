@@ -46,14 +46,16 @@ quasi-coherent.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped ChangeOfRings TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped ChangeOfRings _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Bijectivity of a map out of a base change, read through a model -/
 
@@ -96,7 +98,7 @@ end Model
 
 section Comparison
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Z : AlgebraicSpaces B S hS} (a : X ⟶ Z)
     (V : SmallEtale B S hS Z.obj) (W : SmallEtale B S hS X.obj)
     (g : (SmallEtale.toOver B S hS X.obj).obj W ⟶ (SmallEtale.toOver B S hS Z.obj).obj V)
@@ -112,7 +114,7 @@ def chartOpenDiagramHomOfLE (O : (etaleChartScheme B S hS V).Opens)
     (((BigFppfOver.toScheme B S hS).map g).resLE O O' hle)) (by
       apply ObjectProperty.hom_ext
       change ((BigFppfOver.toScheme B S hS).map g).resLE O O' hle ≫ O.ι ≫ _ = _
-      rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc]
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc]
       exact congrArg (fun k ↦ O'.ι ≫ k) (congrArg (fun m ↦ m.hom) (Over.w g)))
 
 /-- The restriction of `g` to `O' ⊆ g⁻¹ O` is compatible with the inclusions of the two opens into
@@ -124,7 +126,7 @@ theorem chartOpenDiagramHomOfLE_comp_ι (O : (etaleChartScheme B S hS V).Opens)
       chartOpenDiagramHomOfLE B S hS V W g O O' hle ≫ chartOpenOverι B S hS V O := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  exact (Scheme.Hom.resLE_comp_ι ((BigFppfOver.toScheme B S hS).map g) hle).symm
+  exact (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι ((BigFppfOver.toScheme B S hS).map g) hle).symm
 
 /-- The diagram of étale scheme charts over `a` cut out by a pair of Zariski opens `O' ⊆ g⁻¹ O`:
 the chart `O'` cuts out of `W` above, the chart `O` cuts out of `V` below, and the restriction of
@@ -149,10 +151,10 @@ variable (G : Modules.{u, u} B S hS Z.obj Z.property)
 `AlgebraicGeometry.Space.chartRestrictionPushforwardHom` along the Zariski pullback–pushforward
 adjunction of `g`. -/
 def chartRestrictionPullbackComparison :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
         (chartRestrictionSheaf B S hS Z G V) ⟶
       chartRestrictionSheaf B S hS X ((modulePullback B S hS a).obj G) W :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map g)).homEquiv
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map g)).homEquiv
     _ _).symm (chartRestrictionPushforwardHom B S hS a V W g hg G)
 
 /-- For Zariski opens `O' ⊆ g⁻¹ O` and a section `x` of `G|_V` over `O`, that is a section of
@@ -180,36 +182,36 @@ theorem chartRestrictionPullbackComparison_pullbackSection
       change (etaleChartScheme B S hS W).homOfLE hle ≫
           ((BigFppfOver.toScheme B S hS).map g).resLE O _ le_rfl =
         ((BigFppfOver.toScheme B S hS).map g).resLE O O' hle ≫ 𝟙 _
-      rw [Scheme.Hom.map_resLE, Category.comp_id]) x.down
+      rw [AlgebraicGeometry.Scheme.Hom.map_resLE, Category.comp_id]) x.down
   refine h.symm.trans ?_
   congr 1
   exact congrArg (fun k => k x.down) (congrArg ConcreteCategory.hom (G.val.map_id _))
 
 /-- Pulling back regular functions along the restriction of `f` to `V ⊆ f⁻¹ U`, read on the two
 open subschemes, is pulling back along `f` from `U` to `V`. -/
-theorem topIso_hom_comp_appLE {A C : Scheme.{u}} (f : A ⟶ C) (U : C.Opens) (V : A.Opens)
+theorem topIso_hom_comp_appLE {A C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ C) (U : C.Opens) (V : A.Opens)
     (hVU : V ≤ f ⁻¹ᵁ U) :
     U.topIso.hom ≫ f.appLE U V hVU = (f.resLE U V hVU).appTop ≫ V.topIso.hom := by
   rw [← cancel_epi U.topIso.inv, ← Category.assoc, Iso.inv_hom_id, Category.id_comp,
     ← cancel_mono V.topIso.inv, Category.assoc, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  have hι : ∀ {Y : Scheme.{u}} (T : Y.Opens),
-      Scheme.Hom.appLE T.ι T ⊤ (Scheme.Opens.ι_preimage_self T).ge = T.topIso.inv := fun T =>
-    (Scheme.Opens.ι_appLE T T ⊤ _).trans (Scheme.Opens.topIso_inv T).symm
-  have hB : Scheme.Hom.appLE (f.resLE U V hVU) ⊤ ⊤
-        (Scheme.Hom.preimage_top (f.resLE U V hVU)).ge = (f.resLE U V hVU).appTop := by
-    rw [show Scheme.Hom.appLE (f.resLE U V hVU) ⊤ ⊤
-          (Scheme.Hom.preimage_top (f.resLE U V hVU)).ge =
+  have hι : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (T : Y.Opens),
+      AlgebraicGeometry.Scheme.Hom.appLE T.ι T ⊤ (AlgebraicGeometry.Scheme.Opens.ι_preimage_self T).ge = T.topIso.inv := fun T =>
+    (AlgebraicGeometry.Scheme.Opens.ι_appLE T T ⊤ _).trans (AlgebraicGeometry.Scheme.Opens.topIso_inv T).symm
+  have hB : AlgebraicGeometry.Scheme.Hom.appLE (f.resLE U V hVU) ⊤ ⊤
+        (AlgebraicGeometry.Scheme.Hom.preimage_top (f.resLE U V hVU)).ge = (f.resLE U V hVU).appTop := by
+    rw [show AlgebraicGeometry.Scheme.Hom.appLE (f.resLE U V hVU) ⊤ ⊤
+          (AlgebraicGeometry.Scheme.Hom.preimage_top (f.resLE U V hVU)).ge =
         (f.resLE U V hVU).appTop ≫ V.toScheme.presheaf.map (𝟙 (op ⊤)) from rfl,
       CategoryTheory.Functor.map_id, Category.comp_id]
-  rw [← hι U, ← hB, ← hι V, Scheme.Hom.appLE_comp_appLE, Scheme.Hom.appLE_comp_appLE]
+  rw [← hι U, ← hB, ← hι V, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
   congr 1
-  exact (Scheme.Hom.resLE_comp_ι f hVU).symm
+  exact (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hVU).symm
 
 /-- The comparison on sections over a Zariski open `O'`, read as a morphism of modules over the
 regular functions on `O'`. -/
 def chartRestrictionPullbackComparisonApp (O' : (etaleChartScheme B S hS W).Opens) :
     ModuleCat.of Γ(etaleChartScheme B S hS W, O')
-        Γ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj
           (chartRestrictionSheaf B S hS Z G V), O') ⟶
       ModuleCat.of Γ(etaleChartScheme B S hS W, O')
         Γ(chartRestrictionSheaf B S hS X ((modulePullback B S hS a).obj G) W, O') :=
@@ -217,9 +219,9 @@ def chartRestrictionPullbackComparisonApp (O' : (etaleChartScheme B S hS W).Open
 
 /-- Over affine opens `O' ⊆ g⁻¹ O`, the comparison is bijective on sections, for `G`
 quasi-coherent. -/
-theorem bijective_chartRestrictionPullbackComparison_app (hG : G.IsQuasicoherentOnSite)
-    (O : (etaleChartScheme B S hS V).Opens) (hO : IsAffineOpen O)
-    (O' : (etaleChartScheme B S hS W).Opens) (hO' : IsAffineOpen O')
+theorem bijective_chartRestrictionPullbackComparison_app (hG : (SheafOfModules.IsQuasicoherentOnSite G))
+    (O : (etaleChartScheme B S hS V).Opens) (hO : AlgebraicGeometry.IsAffineOpen O)
+    (O' : (etaleChartScheme B S hS W).Opens) (hO' : AlgebraicGeometry.IsAffineOpen O')
     (hle : O' ≤ (BigFppfOver.toScheme B S hS).map g ⁻¹ᵁ O) :
     Function.Bijective
       ((chartRestrictionPullbackComparison B S hS a V W g hg G).val.app (op O')).hom := by
@@ -279,11 +281,11 @@ theorem bijective_chartRestrictionPullbackComparison_app (hG : G.IsQuasicoherent
 
 /-- For `G` quasi-coherent the canonical comparison `g^*(G|_V) ⟶ (a^*G)|_W` is an
 isomorphism. -/
-theorem isIso_chartRestrictionPullbackComparison (hG : G.IsQuasicoherentOnSite) :
+theorem isIso_chartRestrictionPullbackComparison (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     IsIso (chartRestrictionPullbackComparison B S hS a V W g hg G) := by
   let φ := (BigFppfOver.toScheme B S hS).map g
   let I := {p : (etaleChartScheme B S hS V).Opens × (etaleChartScheme B S hS W).Opens //
-    IsAffineOpen p.1 ∧ IsAffineOpen p.2 ∧ p.2 ≤ φ ⁻¹ᵁ p.1}
+    AlgebraicGeometry.IsAffineOpen p.1 ∧ AlgebraicGeometry.IsAffineOpen p.2 ∧ p.2 ≤ φ ⁻¹ᵁ p.1}
   let Bf : I → (etaleChartScheme B S hS W).Opens := fun p => p.val.2
   have hbasis : Opens.IsBasis (Set.range Bf) := by
     rw [Opens.isBasis_iff_nbhd]
@@ -299,8 +301,8 @@ theorem isIso_chartRestrictionPullbackComparison (hG : G.IsQuasicoherentOnSite) 
     exact ⟨O', ⟨⟨(O, O'), hO, hO', hle.trans inf_le_right⟩, rfl⟩, hxO', hle.trans inf_le_left⟩
   let c := chartRestrictionPullbackComparison B S hS a V W g hg G
   let M' : TopCat.Sheaf AddCommGrpCat (etaleChartScheme B S hS W) :=
-    ⟨((Scheme.Modules.pullback φ).obj (chartRestrictionSheaf B S hS Z G V)).presheaf,
-      ((Scheme.Modules.pullback φ).obj (chartRestrictionSheaf B S hS Z G V)).isSheaf⟩
+    ⟨((AlgebraicGeometry.Scheme.Modules.pullback φ).obj (chartRestrictionSheaf B S hS Z G V)).presheaf,
+      ((AlgebraicGeometry.Scheme.Modules.pullback φ).obj (chartRestrictionSheaf B S hS Z G V)).isSheaf⟩
   let N' : TopCat.Sheaf AddCommGrpCat (etaleChartScheme B S hS W) :=
     ⟨(chartRestrictionSheaf B S hS X ((modulePullback B S hS a).obj G) W).presheaf,
       (chartRestrictionSheaf B S hS X ((modulePullback B S hS a).obj G) W).isSheaf⟩
@@ -310,12 +312,13 @@ theorem isIso_chartRestrictionPullbackComparison (hG : G.IsQuasicoherentOnSite) 
       (bijective_chartRestrictionPullbackComparison_app B S hS a V W g hg G hG p.val.1
           p.property.1 p.val.2
         p.property.2.1 p.property.2.2))
-  have : IsIso ((Scheme.Modules.toPresheaf (etaleChartScheme B S hS W)).map c) :=
+  have : IsIso ((AlgebraicGeometry.Scheme.Modules.toPresheaf (etaleChartScheme B S hS W)).map c) :=
     (TopCat.Sheaf.forget AddCommGrpCat (etaleChartScheme B S hS W)).map_isIso c'
-  exact isIso_of_reflects_iso c (Scheme.Modules.toPresheaf (etaleChartScheme B S hS W))
+  exact isIso_of_reflects_iso c (AlgebraicGeometry.Scheme.Modules.toPresheaf (etaleChartScheme B S hS W))
 
 end Comparison
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

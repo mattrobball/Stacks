@@ -73,7 +73,7 @@ theorem IsDualizingModuleOf.restrict {ω : X.Modules} {K : DerivedCategory X.Mod
       ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj K) ≅
         (Scheme.Modules.restrictFunctor U.ι).obj
           ((DerivedCategory.homologyFunctor X.Modules i).obj K) := fun i =>
-    ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategoryHomologyIso i).app K
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor U.ι) i)).app K
   have hle : n ≤ nU := by
     by_contra hlt
     exact hU.nonzero ((Functor.map_isZero _ (h.isZero_of_lt nU (by omega))).of_iso (e nU))
@@ -119,7 +119,7 @@ theorem associatedShiftFunction_restrict {K : DerivedCategory X.Modules}
       IsZero ((modulesStalkFunctor (U.ι x)).obj
         ((DerivedCategory.homologyFunctor X.Modules j).obj K)) := fun j =>
     (((modulesStalkFunctor x).mapIso
-      (((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategoryHomologyIso j).app K)).isZero_iff
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor U.ι) j)).app K)).isZero_iff
       ).trans (isZero_modulesStalkFunctor_restrict_iff U.ι _ x)
   rw [associatedShiftFunction_eq_of_stalk_homology hKU x d hdU _
     (fun hz => not_isZero_stalk_homology_of_isDualizingComplex hK (U.ι x) d hd ((hst _).mp hz))

@@ -90,21 +90,23 @@ Stacks 0EPX.
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Order
+open _root_.CategoryTheory Opposite _root_.Order
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 attribute [local instance] nonempty_top_chartScheme
 attribute [local instance] chartMeromorphicFunctionAlgebra chartFunctionFieldAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
@@ -134,9 +136,9 @@ nonvanishing of the ratio that Hartogs needs is regularity of `t`
 (`AlgebraicGeometry.Space.chartRatio_ne_zero_of_isRegularMeromorphicSection`). -/
 theorem generatesOnChart_of_forall_isUnit_functionFieldToEtaleFractionRing
     [AlgebraicGeometry.IsIntegral (chartScheme V)]
-    [IsLocallyNoetherian (chartScheme V)]
+    [AlgebraicGeometry.IsLocallyNoetherian (chartScheme V)]
     [AlgebraicGeometry.IsNormal (chartScheme V)]
-    (hV : IsAffine (chartScheme V))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (hreg : IsRegularMeromorphicSection.{u, u} B S hS X.obj X.property L t)
     (hunit : ∀ (z : chartScheme V) (xbar : GeometricPoint B S hS X.obj)
       (p : xbar.val.siteObject ⟶ V.obj.left)
@@ -185,11 +187,11 @@ Noetherianness (`AlgebraicGeometry.Space.isLocallyNoetherian_chartScheme`) and n
 (`AlgebraicGeometry.Space.isNormal_iff_forall_etale`), which hold of *every* chart. -/
 theorem picardClass_eq_zero_of_forall_isUnit_functionFieldToEtaleFractionRing
     (hNormal : IsNormal B S hS X.obj) (hintegral : IsIntegralSpace B S hS X.obj)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hL : IsInvertibleModule (B := B) X L)
     (hreg : IsRegularMeromorphicSection.{u, u} B S hS X.obj X.property L t)
     (hunit : ∀ (V : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsIntegral (chartScheme V)]
-      (hV : IsAffine (chartScheme V))
+      (hV : AlgebraicGeometry.IsAffine (chartScheme V))
       (e : (W : SmallEtale B S hS X.obj) → (W ⟶ V) → L.val.obj (op W))
       (hcompat : ∀ (W W' : SmallEtale B S hS X.obj) (k : W ⟶ V) (g : W' ⟶ W),
         (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -212,7 +214,7 @@ theorem picardClass_eq_zero_of_forall_isUnit_functionFieldToEtaleFractionRing
     hintegral
     L hL t fun V hV hVint ⟨e, hcompat, hfree⟩ => ?_
   have : AlgebraicGeometry.IsIntegral (chartScheme V) := hVint
-  have : IsLocallyNoetherian (chartScheme V) := isLocallyNoetherian_chartScheme B S hS X hN V
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V) := isLocallyNoetherian_chartScheme B S hS X hN V
   have : AlgebraicGeometry.IsNormal (chartScheme V) :=
     (isNormal_iff_forall_etale B S hS X.obj X.property).mp hNormal V.obj.left V.obj.hom V.property
   exact generatesOnChart_of_forall_isUnit_functionFieldToEtaleFractionRing B S hS X hwa hfin L V
@@ -253,11 +255,11 @@ on which map is supplied: a unit has unit image under any ring homomorphism. -/
 theorem picardClass_eq_zero_of_forall_isUnit_mul_canonicalGenericRatio
     (hL : IsInvertibleModule (B := B) X L)
     (hdec : IsDecentSpace B S hS X.obj) (hInt : IsIntegralSpace B S hS X.obj)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hNormal : IsNormal B S hS X.obj)
     (hreg : IsRegularMeromorphicSection.{u, u} B S hS X.obj X.property L t)
     (hcomp : ∀ (V : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsIntegral (chartScheme V)]
-      (hV : IsAffine (chartScheme V))
+      (hV : AlgebraicGeometry.IsAffine (chartScheme V))
       (e : (W : SmallEtale B S hS X.obj) → (W ⟶ V) → L.val.obj (op W))
       (hcompat : ∀ (W W' : SmallEtale B S hS X.obj) (k : W ⟶ V) (g : W' ⟶ W),
         (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -303,3 +305,4 @@ theorem picardClass_eq_zero_of_forall_isUnit_mul_canonicalGenericRatio
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -21,23 +21,25 @@ the proof of the second sentence of [Stacks, Tag 0EA2].
 * `AlgebraicGeometry.DualizingDivisor.nonempty_stalk_linearEquiv_of_pullback_fromSpecStalk_iso`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits ZeroObject
+open _root_.CategoryTheory Limits ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry.DualizingDivisor
+open scoped _root_.AlgebraicGeometry
 
-variable {X Z₁ Z₂ : Scheme.{u}} (g₁ : Z₁ ⟶ X) (g₂ : Z₂ ⟶ X) [Flat g₁] [Flat g₂]
+variable {X Z₁ Z₂ : AlgebraicGeometry.Scheme.{u}} (g₁ : Z₁ ⟶ X) (g₂ : Z₂ ⟶ X) [AlgebraicGeometry.Flat g₁] [AlgebraicGeometry.Flat g₂]
 
 /-- **A morphism of modules is an isomorphism if its pullbacks along two flat morphisms whose
 images cover the scheme are isomorphisms**: it is then an isomorphism on every stalk
 (`AlgebraicGeometry.VectorBundleCodimensionOne.isIso_stalk_of_isIso_pullback_map`). -/
 theorem isIso_of_isIso_pullback_map_of_cover
     (hcov : ∀ x : X, x ∈ Set.range g₁ ∨ x ∈ Set.range g₂) {F G : X.Modules} (φ : F ⟶ G)
-    (h₁ : IsIso ((Scheme.Modules.pullback g₁).map φ))
-    (h₂ : IsIso ((Scheme.Modules.pullback g₂).map φ)) : IsIso φ := by
+    (h₁ : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback g₁).map φ))
+    (h₂ : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback g₂).map φ)) : IsIso φ := by
   refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_stalk φ fun x => ?_
   rcases hcov x with ⟨z, rfl⟩ | ⟨z, rfl⟩
   · exact VectorBundleCodimensionOne.isIso_stalk_of_isIso_pullback_map g₁ φ h₁ z
@@ -46,12 +48,12 @@ theorem isIso_of_isIso_pullback_map_of_cover
 /-- **A module whose pullbacks along two flat morphisms with covering images vanish is zero.** -/
 theorem isZero_of_isZero_pullback_of_cover
     (hcov : ∀ x : X, x ∈ Set.range g₁ ∨ x ∈ Set.range g₂) {F : X.Modules}
-    (h₁ : IsZero ((Scheme.Modules.pullback g₁).obj F))
-    (h₂ : IsZero ((Scheme.Modules.pullback g₂).obj F)) : IsZero F := by
-  have hz : ∀ {Z : Scheme.{u}} (g : Z ⟶ X), IsZero ((Scheme.Modules.pullback g).obj F) →
-      IsIso ((Scheme.Modules.pullback g).map (0 : F ⟶ 0)) := fun g hg =>
-    have : (Scheme.Modules.pullback g).IsLeftAdjoint :=
-      ⟨_, ⟨Scheme.Modules.pullbackPushforwardAdjunction g⟩⟩
+    (h₁ : IsZero ((AlgebraicGeometry.Scheme.Modules.pullback g₁).obj F))
+    (h₂ : IsZero ((AlgebraicGeometry.Scheme.Modules.pullback g₂).obj F)) : IsZero F := by
+  have hz : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X), IsZero ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) →
+      IsIso ((AlgebraicGeometry.Scheme.Modules.pullback g).map (0 : F ⟶ 0)) := fun g hg =>
+    have : (AlgebraicGeometry.Scheme.Modules.pullback g).IsLeftAdjoint :=
+      ⟨_, ⟨AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g⟩⟩
     ⟨⟨0, hg.eq_of_src _ _, (Functor.map_isZero _ (isZero_zero _)).eq_of_src _ _⟩⟩
   have := isIso_of_isIso_pullback_map_of_cover g₁ g₂ hcov (0 : F ⟶ 0) (hz g₁ h₁) (hz g₂ h₂)
   exact (isZero_zero _).of_iso (asIso (0 : F ⟶ 0))
@@ -60,18 +62,18 @@ theorem isZero_of_isZero_pullback_of_cover
 has stalk at `y` free of rank one**: the global sections of that pullback are the stalk
 (`AlgebraicGeometry.fromSpecStalkSectionsStalkEquiv`), and those of the structure sheaf of
 `Spec 𝒪_{Y,y}` are `𝒪_{Y,y}`. -/
-theorem nonempty_stalk_linearEquiv_of_pullback_fromSpecStalk_iso {Y : Scheme.{u}} (M : Y.Modules)
+theorem nonempty_stalk_linearEquiv_of_pullback_fromSpecStalk_iso {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules)
     [M.IsQuasicoherent] (y : Y)
-    (e : (Scheme.Modules.pullback (Y.fromSpecStalk y)).obj M ≅
-      SheafOfModules.unit (Spec (Y.presheaf.stalk y)).ringCatSheaf) :
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback (Y.fromSpecStalk y)).obj M ≅
+      SheafOfModules.unit (AlgebraicGeometry.Spec (Y.presheaf.stalk y)).ringCatSheaf) :
     letI := Stacks.ModuleStalkSpecialization.stalkModule M y
     Nonempty (M.presheaf.stalk y ≃ₗ[Y.presheaf.stalk y] Y.presheaf.stalk y) := by
-  obtain ⟨U, hU, hy, -⟩ := exists_isAffineOpen_mem_and_subset (x := y) (U := ⊤) trivial
+  obtain ⟨U, hU, hy, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := y) (U := ⊤) trivial
   let := fromSpecStalkPullbackModule M y
-  let R := Spec (Y.presheaf.stalk y)
-  let φ := Scheme.ΓSpecIso (Y.presheaf.stalk y)
+  let R := AlgebraicGeometry.Spec (Y.presheaf.stalk y)
+  let φ := AlgebraicGeometry.Scheme.ΓSpecIso (Y.presheaf.stalk y)
   let : Module (Y.presheaf.stalk y) Γ(R, ⊤) := Module.compHom _ φ.inv.hom
-  let E₂ : Γ((Scheme.Modules.pullback (Y.fromSpecStalk y)).obj M, ⊤) ≃ₗ[Y.presheaf.stalk y]
+  let E₂ : Γ((AlgebraicGeometry.Scheme.Modules.pullback (Y.fromSpecStalk y)).obj M, ⊤) ≃ₗ[Y.presheaf.stalk y]
       Γ(R, ⊤) :=
     { toFun := fun a => (e.hom.val.app (Opposite.op ⊤)).hom a
       invFun := fun a => (e.inv.val.app (Opposite.op ⊤)).hom a
@@ -103,3 +105,4 @@ theorem nonempty_stalk_linearEquiv_of_pullback_fromSpecStalk_iso {Y : Scheme.{u}
 end AlgebraicGeometry.DualizingDivisor
 
 end
+end Stacks

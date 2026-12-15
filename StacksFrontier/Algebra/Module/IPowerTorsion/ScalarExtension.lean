@@ -36,6 +36,7 @@ at every positive power of `I`.
 * [The Stacks Project, Tag 0BNK](https://stacks.math.columbia.edu/tag/0BNK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -294,3 +295,4 @@ public theorem tensorProduct_mk_bijective_of_ideal_power_torsion
     torsion_tensor_mk_bijective I hM fun n _ => adic_completion_quotient_map_bijective I hI n⟩
 
 end
+end Stacks

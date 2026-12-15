@@ -50,18 +50,20 @@ coming from surjectivity of `j.appTop`.
 * [Stacks Project, Tag 09AC](https://stacks.math.columbia.edu/tag/09AC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Under the affine identifications `isoSpec`, `j` is `Spec.map j.appTop` on underlying points. -/
-private theorem isoSpec_hom_base_map {W U : Scheme.{u}} (j : W ⟶ U) [IsAffine U] [IsAffine W]
-    (w : W) : U.isoSpec.hom.base (j.base w) = (Spec.map j.appTop).base (W.isoSpec.hom.base w) := by
-  rw [← Scheme.Hom.comp_apply, ← Scheme.isoSpec_hom_naturality, Scheme.Hom.comp_apply]
+private theorem isoSpec_hom_base_map {W U : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ U) [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine W]
+    (w : W) : U.isoSpec.hom.base (j.base w) = (AlgebraicGeometry.Spec.map j.appTop).base (W.isoSpec.hom.base w) := by
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.isoSpec_hom_naturality, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- **The ideal of a closed subscheme swallowing every specialization lies in the Jacobson
 radical.** Let `j : W ⟶ U` be a closed immersion of affine schemes such that every point of `U`
@@ -70,8 +72,8 @@ specializes to a point of `W`. A maximal ideal `m` of `A = Γ(U, ⊤)` is a clos
 whose image lies in the closure of `{x}`, which is `{x}` itself, so `x` lies in the image of `j`.
 That image is the zero locus of `RingHom.ker j.appTop.hom`, because `j.appTop` is surjective, and
 so this kernel is contained in `m`. -/
-theorem le_ringJacobson_ker_appTop_of_specializes {W U : Scheme.{u}} (j : W ⟶ U)
-    [IsAffine U] [IsAffine W] [IsClosedImmersion j]
+theorem le_ringJacobson_ker_appTop_of_specializes {W U : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ U)
+    [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsClosedImmersion j]
     (hspec : ∀ x : U, ∃ w : W, x ⤳ j.base w) :
     RingHom.ker j.appTop.hom ≤ Ring.jacobson Γ(U, ⊤) := by
   have hsurj : Function.Surjective j.appTop.hom := surjective_appTop_hom j
@@ -79,15 +81,15 @@ theorem le_ringJacobson_ker_appTop_of_specializes {W U : Scheme.{u}} (j : W ⟶ 
   refine le_sInf fun m hm => ?_
   have hmm : m.IsMaximal := hm
   -- The closed point of `Spec Γ(U, ⊤)` cut out by `m`.
-  let p : ↥(Spec Γ(U, ⊤)) := ⟨m, hmm.isPrime⟩
-  have hclosed : IsClosed ({p} : Set ↥(Spec Γ(U, ⊤))) :=
+  let p : ↥(AlgebraicGeometry.Spec Γ(U, ⊤)) := ⟨m, hmm.isPrime⟩
+  have hclosed : IsClosed ({p} : Set ↥(AlgebraicGeometry.Spec Γ(U, ⊤))) :=
     (PrimeSpectrum.isClosed_singleton_iff_isMaximal p).2 hmm
   obtain ⟨w, hw⟩ := hspec (U.isoSpec.inv.base p)
   have hmap := hw.map (f := U.isoSpec.hom.base) U.isoSpec.hom.base.hom.continuous
   rw [show U.isoSpec.hom.base (U.isoSpec.inv.base p) = p by
-    rw [← Scheme.Hom.comp_apply, U.isoSpec.inv_hom_id]; rfl] at hmap
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, U.isoSpec.inv_hom_id]; rfl] at hmap
   -- A specialization of a closed point is that point.
-  have hmem : (Spec.map j.appTop).base (W.isoSpec.hom.base w) = p := by
+  have hmem : (AlgebraicGeometry.Spec.map j.appTop).base (W.isoSpec.hom.base w) = p := by
     rw [← isoSpec_hom_base_map]
     exact hmap.mem_closed hclosed rfl
   have hrange : (⟨m, hmm.isPrime⟩ : PrimeSpectrum ↥Γ(U, ⊤)) ∈
@@ -99,8 +101,8 @@ radical.** This is the converse of `le_ringJacobson_ker_appTop_of_specializes`: 
 the surjection `Γ(U, ⊤) → Γ(W, ⊤)` lies in the Jacobson radical, then the prime corresponding to a
 point of `U` lies in a maximal ideal, which contains that kernel and hence is the image of a
 point of `W`. -/
-theorem exists_specializes_of_ker_appTop_le_ringJacobson {W U : Scheme.{u}} (j : W ⟶ U)
-    [IsAffine U] [IsAffine W] [IsClosedImmersion j]
+theorem exists_specializes_of_ker_appTop_le_ringJacobson {W U : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ U)
+    [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsClosedImmersion j]
     (hI : RingHom.ker j.appTop.hom ≤ Ring.jacobson Γ(U, ⊤)) (x : U) :
     ∃ w : W, x ⤳ j.base w := by
   have hsurj : Function.Surjective j.appTop.hom := surjective_appTop_hom j
@@ -114,22 +116,22 @@ theorem exists_specializes_of_ker_appTop_le_ringJacobson {W U : Scheme.{u}} (j :
       Set.range (PrimeSpectrum.comap j.appTop.hom) := by
     rwa [_root_.range_comap_of_surjective _ _ hsurj]
   obtain ⟨q, hq⟩ := hrange
-  let q' : Spec Γ(W, ⊤) := q
+  let q' : AlgebraicGeometry.Spec Γ(W, ⊤) := q
   refine ⟨W.isoSpec.inv.base q', ?_⟩
   have hspec : p ⤳ ⟨m, hm.isPrime⟩ := (PrimeSpectrum.le_iff_specializes _ _).mp hle
   have h1 : U.isoSpec.hom.base (j.base (W.isoSpec.inv.base q')) = ⟨m, hm.isPrime⟩ := by
-    rw [isoSpec_hom_base_map, ← Scheme.Hom.comp_apply W.isoSpec.inv, W.isoSpec.inv_hom_id]
+    rw [isoSpec_hom_base_map, ← AlgebraicGeometry.Scheme.Hom.comp_apply W.isoSpec.inv, W.isoSpec.inv_hom_id]
     exact hq
   have hmap := hspec.map (f := U.isoSpec.inv.base) U.isoSpec.inv.base.hom.continuous
-  rw [← h1, hp, ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, U.isoSpec.hom_inv_id] at hmap
+  rw [← h1, hp, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, U.isoSpec.hom_inv_id] at hmap
   simpa using hmap
 
 /-- **W-contractibility passes to a closed subscheme swallowing every specialization.** The ideal
 `I` cutting out `W` lies in the Jacobson radical of `A = Γ(U, ⊤)`, so `A ⧸ I` is w-contractible;
 and `Γ(W, ⊤)` is isomorphic to `A ⧸ I`, the morphism `j.appTop` being surjective with kernel
 `I`. -/
-theorem isWContractible_appTop_of_specializes {W U : Scheme.{u}} (j : W ⟶ U)
-    [IsAffine U] [IsAffine W] [IsClosedImmersion j]
+theorem isWContractible_appTop_of_specializes {W U : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ U)
+    [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsClosedImmersion j]
     (hA : ProetaleWContractible.IsWContractible.{u, u} Γ(U, ⊤))
     (hspec : ∀ x : U, ∃ w : W, x ⤳ j.base w) :
     ProetaleWContractible.IsWContractible.{u, u} Γ(W, ⊤) :=
@@ -139,10 +141,10 @@ theorem isWContractible_appTop_of_specializes {W U : Scheme.{u}} (j : W ⟶ U)
       (le_ringJacobson_ker_appTop_of_specializes j hspec))
 
 variable (B : BigProetaleSite.{u}) {W U : B.Scheme} (j : W ⟶ U)
-  [IsAffine U.obj] [IsAffine W.obj] [IsClosedImmersion (B.inclusion.map j)]
+  [AlgebraicGeometry.IsAffine U.obj] [AlgebraicGeometry.IsAffine W.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map j)]
 
-private instance isAffine_inclusion_obj (X : B.Scheme) [IsAffine X.obj] :
-    IsAffine (B.inclusion.obj X) := ‹IsAffine X.obj›
+private instance isAffine_inclusion_obj (X : B.Scheme) [AlgebraicGeometry.IsAffine X.obj] :
+    AlgebraicGeometry.IsAffine (B.inclusion.obj X) := ‹AlgebraicGeometry.IsAffine X.obj›
 
 /-- **Stacks 09AC, the Jacobson radical assertion for a big pro-étale site.** For a closed
 immersion of affine objects of a chosen big pro-étale site all of whose points specialize into the
@@ -166,3 +168,4 @@ theorem isWContractible_appTop_of_isWContractible_of_specializes
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

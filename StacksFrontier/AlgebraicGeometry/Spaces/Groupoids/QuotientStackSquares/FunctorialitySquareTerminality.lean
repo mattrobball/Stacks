@@ -73,17 +73,19 @@ consumes are then supplied by Stacks 003Z (2),
 * [Stacks Project, Tag 04ZN](https://stacks.math.columbia.edu/tag/04ZN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 /-! ### The 2-fibre product of the cospan is a stack -/
@@ -93,8 +95,8 @@ fppf site. The three categories of the cospan are stacks, the two legs are 1-mor
 categories, and the universe-independent form of Stacks 026G applies — the hom universe of the
 site is `u` and that of the three categories is `u + 1`. -/
 theorem isStack_functorialityTwoFibreProduct (φ : Hom G G') :
-    Functor.IsStack (functorialityTwoFibreProduct φ) (BigFppfOver.topology C S hS) :=
-  TwoFibreProductOver.isStack_structureFunctor _ _ _ _ _
+    CategoryTheory.Functor.IsStack (functorialityTwoFibreProduct φ) (BigFppfOver.topology C S hS) :=
+  CategoryTheory.TwoFibreProductOver.isStack_structureFunctor _ _ _ _ _
     (BigFppfOver.topology C S hS) (isStack_quotientStack G)
     (liftedFibredCategory_isStack G'.objects) (isStack_quotientStack G')
     (isFibredOneMorphism_quotientStackMap φ)
@@ -104,7 +106,7 @@ theorem isStack_functorialityTwoFibreProduct (φ : Hom G G') :
 groupoids over the big fppf site, being a stack (Stacks 026G) that is fibred in groupoids
 (Stacks 0041). -/
 theorem isStackInGroupoids_functorialityTwoFibreProduct (φ : Hom G G') :
-    (functorialityTwoFibreProduct φ).IsStackInGroupoids (BigFppfOver.topology C S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids (functorialityTwoFibreProduct φ) (BigFppfOver.topology C S hS)) :=
   (isStack_functorialityTwoFibreProduct φ).isStackInGroupoids
     (isFiberedInGroupoids_functorialityTwoFibreProduct φ)
 
@@ -113,13 +115,13 @@ theorem isStackInGroupoids_functorialityTwoFibreProduct (φ : Hom G G') :
 /-- The quotient stack of a groupoid in algebraic spaces, as an object of the 2-category of
 stacks in groupoids over the big fppf site. -/
 noncomputable abbrev quotientStackInGroupoids (G : GroupoidInAlgebraicSpaces C S hS B) :
-    StackInGroupoids (BigFppfOver C S hS) (BigFppfOver.topology C S hS) :=
+    CategoryTheory.StackInGroupoids (BigFppfOver C S hS) (BigFppfOver.topology C S hS) :=
   ⟨quotientStack G, isStackInGroupoids_quotientStack G⟩
 
 /-- The universe-enlarged fibred category of an algebraic space, as an object of the 2-category of
 stacks in groupoids over the big fppf site. -/
 noncomputable abbrev liftedFibredCategoryInGroupoids (X : AlgebraicSpaces C S hS) :
-    StackInGroupoids (BigFppfOver C S hS) (BigFppfOver.topology C S hS) :=
+    CategoryTheory.StackInGroupoids (BigFppfOver C S hS) (BigFppfOver.topology C S hS) :=
   ⟨liftedFibredCategory X, isStackInGroupoids_liftedFibredCategory X⟩
 
 /-! ### The reduction -/
@@ -139,9 +141,9 @@ category of 2-commutative squares over the cospan transports along it, exactly a
 Stacks 04M9. -/
 noncomputable def isTwoFibreProduct_functorialitySquare (φ : Hom G G')
     (hfull : (functorialityComparison φ).Full)
-    (hloc : Functor.LocallyEssSurjOnFibers (isFibered_functorialityTwoFibreProduct φ)
+    (hloc : CategoryTheory.Functor.LocallyEssSurjOnFibers (isFibered_functorialityTwoFibreProduct φ)
       (isFibredOneMorphism_functorialityComparison φ).comp_eq (BigFppfOver.topology C S hS)) :
-    Bicategory.IsTwoFibreProduct (functorialitySquare φ) := by
+    CategoryTheory.Bicategory.IsTwoFibreProduct (functorialitySquare φ) := by
   refine Nonempty.some ?_
   let h₀ : quotientStackInGroupoids G ⟶ quotientStackInGroupoids G' :=
     Bicategory.InducedBicategory.mkHom (quotientStackMap φ)
@@ -161,12 +163,12 @@ noncomputable def isTwoFibreProduct_functorialitySquare (φ : Hom G G')
   have hce : (functorialityComparison φ).IsEquivalence :=
     (CategoryTheory.Equivalence.mk (functorialityComparison φ) hequiv.inv
       hequiv.unitIso.symm hequiv.counitIso).isEquivalence_functor
-  obtain ⟨K, hK, η, ε, hη, hε⟩ := Functor.IsFiberedInGroupoids.isEquivalence_over
+  obtain ⟨K, hK, η, ε, hη, hε⟩ := CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over
     (liftedFibredCategory G.objects).p (functorialityTwoFibreProduct φ)
     (isFiberedInGroupoids_uliftHom _ (fibredCategory C S hS G.objects.obj).property)
     (isFiberedInGroupoids_functorialityTwoFibreProduct φ)
     (functorialityComparison φ) (functorialityComparison_comp φ) hce
-  exact ⟨Bicategory.isTwoFibreProduct_of_section hP
+  exact ⟨CategoryTheory.Bicategory.isTwoFibreProduct_of_section hP
     (k.ofSection (Bicategory.InducedBicategory.mkHom ⟨K, hK⟩)
       (Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso ε hε)))
     k.hom (Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso η hη))⟩
@@ -174,3 +176,4 @@ noncomputable def isTwoFibreProduct_functorialitySquare (φ : Hom G G')
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

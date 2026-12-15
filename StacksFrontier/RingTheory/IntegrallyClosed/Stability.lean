@@ -41,6 +41,7 @@ public import Mathlib.RingTheory.Polynomial.RationalRoot
 public import Mathlib.RingTheory.PrincipalIdealDomain
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -285,3 +286,4 @@ theorem isNormalRing_pi
   exact ⟨hdom, IsIntegrallyClosed.of_equiv e.symm⟩
 
 end
+end Stacks

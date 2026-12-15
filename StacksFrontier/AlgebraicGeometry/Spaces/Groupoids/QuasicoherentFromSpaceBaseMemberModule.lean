@@ -67,17 +67,19 @@ partially applied constants (`legSect_congr`, `etaleSect_congr`, `val_app_congr`
 * [Stacks Project, Tag 04W6](https://stacks.math.columbia.edu/tag/04W6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open QuasiCoherentDescent
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The identifications of Stacks 03LW on sections are morphisms of modules -/
 
@@ -586,3 +588,4 @@ end CoverDense
 end AlgebraicGeometry.Space
 
 end
+end Stacks

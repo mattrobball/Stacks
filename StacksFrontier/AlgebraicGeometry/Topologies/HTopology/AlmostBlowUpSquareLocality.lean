@@ -40,17 +40,19 @@ making the two squares over `U` commute.  Every base change of the square is of 
 * [Stacks Project, Tag 0EU5](https://stacks.math.columbia.edu/tag/0EU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
 
 /-- The two restriction maps of a square of the big h category over `S` are jointly injective:
@@ -113,7 +115,7 @@ public theorem isSeparatedSquare_of_zariskiCover
     {X X' Z : BigHOver B S hS} (b : X' ⟶ X) (z : Z ⟶ X)
     (E : PreZeroHypercover.{u + 1} X)
     (hE : (E.map (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X))
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X))
     (X'i Zi : E.I₀ → BigHOver B S hS)
     (bi : ∀ i, X'i i ⟶ E.X i) (zi : ∀ i, Zi i ⟶ E.X i)
     (qb : ∀ i, X'i i ⟶ X') (qz : ∀ i, Zi i ⟶ Z)
@@ -153,7 +155,7 @@ public theorem isPullback_of_zariskiCover
       IsSeparatedSquare B S hS F bw zw)
     (C : PreZeroHypercover.{u + 1} X)
     (hC : (C.map (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X))
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X))
     (X'i Zi Ei : C.I₀ → BigHOver B S hS)
     (bi : ∀ i, X'i i ⟶ C.X i) (zi : ∀ i, Zi i ⟶ C.X i)
     (di : ∀ i, Ei i ⟶ X'i i) (ei : ∀ i, Ei i ⟶ Zi i)
@@ -163,10 +165,10 @@ public theorem isPullback_of_zariskiCover
     (hqd : ∀ i, di i ≫ qb i = qe i ≫ d) (hqe : ∀ i, ei i ≫ qz i = qe i ≫ e)
     (hCb : ((PreZeroHypercover.mk C.I₀ X'i qb).map
       (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X'))
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X'))
     (hCz : ((PreZeroHypercover.mk C.I₀ Zi qz).map
       (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj Z))
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj Z))
     (hcart : ∀ i, IsPullback (F.map (zi i).op) (F.map (bi i).op)
       (F.map (ei i).op) (F.map (di i).op)) :
     IsPullback (F.map z.op) (F.map b.op) (F.map e.op) (F.map d.op) := by
@@ -219,3 +221,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

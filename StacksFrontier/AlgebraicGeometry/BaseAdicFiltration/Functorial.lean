@@ -76,7 +76,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 /-! The scalar action on `Γ(M, U)` is declared over `X.ringCatSheaf.obj.obj U` and instance search
 does not cross the `TopCat.Sheaf` definition to recognize that as `Γ(X, U)`.  The bridges are the

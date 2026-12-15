@@ -69,10 +69,10 @@ direct image of the structure-sheaf comparison followed by an isomorphism. -/
 theorem pushforwardUnitComparison_eq {W V : Scheme.{u}} (j : V ⟶ W) (w : W ⟶ Z) {v : V ⟶ Z}
     (hw : j ≫ w = v) :
     pushforwardUnitComparison (Z := Z) j w hw =
-      (Scheme.Modules.pushforward w).map (Scheme.Modules.unitToPushforwardUnit j) ≫
-        ((Scheme.Modules.pushforwardComp j w).hom.app (Scheme.unitModule V) ≫
+      (Scheme.Modules.pushforward w).map (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit j) ≫
+        ((Scheme.Modules.pushforwardComp j w).hom.app (AlgebraicGeometry.Scheme.unitModule V) ≫
           eqToHom (congrArg
-            (fun f : V ⟶ Z => (Scheme.Modules.pushforward f).obj (Scheme.unitModule V)) hw)) :=
+            (fun f : V ⟶ Z => (Scheme.Modules.pushforward f).obj (AlgebraicGeometry.Scheme.unitModule V)) hw)) :=
   rfl
 
 /-- **The direct image of the ideal sheaf of a morphism is the kernel of the comparison.** For
@@ -81,23 +81,23 @@ theorem pushforwardUnitComparison_eq {W V : Scheme.{u}} (j : V ⟶ W) (w : W ⟶
 def pushforwardKernelUnitComparisonIso {W V : Scheme.{u}} (j : V ⟶ W) (w : W ⟶ Z) {v : V ⟶ Z}
     (hw : j ≫ w = v) :
     (Scheme.Modules.pushforward w).obj
-        (kernel (Scheme.Modules.unitToPushforwardUnit j)) ≅
+        (kernel (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit j)) ≅
       kernel (pushforwardUnitComparison (Z := Z) j w hw) :=
   haveI : PreservesLimits (Scheme.Modules.pushforward w) :=
     (Scheme.Modules.pullbackPushforwardAdjunction w).rightAdjoint_preservesLimits
-  haveI : Mono ((Scheme.Modules.pushforwardComp j w).hom.app (Scheme.unitModule V) ≫
+  haveI : Mono ((Scheme.Modules.pushforwardComp j w).hom.app (AlgebraicGeometry.Scheme.unitModule V) ≫
       eqToHom (congrArg
-        (fun f : V ⟶ Z => (Scheme.Modules.pushforward f).obj (Scheme.unitModule V)) hw)) :=
+        (fun f : V ⟶ Z => (Scheme.Modules.pushforward f).obj (AlgebraicGeometry.Scheme.unitModule V)) hw)) :=
     @mono_comp _ _ _ _ _ _ (@IsIso.mono_of_iso _ _ _ _ _ (((Scheme.Modules.pushforwardComp j w).app
-      (Scheme.unitModule V)).isIso_hom)) _ (@IsIso.mono_of_iso _ _ _ _ _ (eqToIso (congrArg
-        (fun f : V ⟶ Z => (Scheme.Modules.pushforward f).obj (Scheme.unitModule V)) hw)).isIso_hom)
+      (AlgebraicGeometry.Scheme.unitModule V)).isIso_hom)) _ (@IsIso.mono_of_iso _ _ _ _ _ (eqToIso (congrArg
+        (fun f : V ⟶ Z => (Scheme.Modules.pushforward f).obj (AlgebraicGeometry.Scheme.unitModule V)) hw)).isIso_hom)
   PreservesKernel.iso (Scheme.Modules.pushforward w)
-      (Scheme.Modules.unitToPushforwardUnit j) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit j) ≪≫
     (kernelCompMono (Scheme.Modules.pushforward w |>.map
-        (Scheme.Modules.unitToPushforwardUnit j))
-        ((Scheme.Modules.pushforwardComp j w).hom.app (Scheme.unitModule V) ≫
+        (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit j))
+        ((Scheme.Modules.pushforwardComp j w).hom.app (AlgebraicGeometry.Scheme.unitModule V) ≫
           eqToHom (congrArg
-            (fun f : V ⟶ Z => (Scheme.Modules.pushforward f).obj (Scheme.unitModule V))
+            (fun f : V ⟶ Z => (Scheme.Modules.pushforward f).obj (AlgebraicGeometry.Scheme.unitModule V))
             hw))).symm ≪≫
       kernelIsoOfEq (pushforwardUnitComparison_eq j w hw).symm
 
@@ -114,9 +114,9 @@ variable {Z : Scheme.{u}} (J : Z.IdealSheafData) {n m : ℕ} (h : n ≤ m)
 isomorphic to the kernel of `Stacks.Cohomology.FormalFunctions.idealPowerQuotientSubschemeDrop`,
 on the direct images of the structure sheaves of the closed subschemes. -/
 def kernelIdealPowerQuotientDropIso :
-    kernel (idealPowerQuotientDrop J h (Scheme.unitModule Z)) ≅
+    kernel (idealPowerQuotientDrop J h (AlgebraicGeometry.Scheme.unitModule Z)) ≅
       kernel (idealPowerQuotientSubschemeDrop J h) :=
-  kernel.mapIso (idealPowerQuotientDrop J h (Scheme.unitModule Z))
+  kernel.mapIso (idealPowerQuotientDrop J h (AlgebraicGeometry.Scheme.unitModule Z))
     (idealPowerQuotientSubschemeDrop J h)
     (idealPowerQuotientSubschemeIso J m) (idealPowerQuotientSubschemeIso J n)
     (idealPowerQuotientSubschemeIso_naturality J h)
@@ -127,9 +127,9 @@ kernel of the exponent-lowering map of the quotients.** For `n ≤ m`, the inclu
 `(𝓘ᵐ).subschemeι` is the kernel of `𝒪_Z/𝓘ᵐ𝒪_Z ⟶ 𝒪_Z/𝓘ⁿ𝒪_Z`. -/
 def pushforwardKernelIsoKernelIdealPowerQuotientDrop :
     (Scheme.Modules.pushforward (J ^ m).subschemeι).obj
-        (kernel (Scheme.Modules.unitToPushforwardUnit
+        (kernel (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit
           (idealPowerSubschemeInclusion J h))) ≅
-      kernel (idealPowerQuotientDrop J h (Scheme.unitModule Z)) :=
+      kernel (idealPowerQuotientDrop J h (AlgebraicGeometry.Scheme.unitModule Z)) :=
   pushforwardKernelUnitComparisonIso (idealPowerSubschemeInclusion J h) (J ^ m).subschemeι
       (Scheme.IdealSheafData.inclusion_subschemeι _) ≪≫
     (kernelIdealPowerQuotientDropIso J h).symm
@@ -182,11 +182,11 @@ first-order thickening; its ideal sheaf is the kernel of the structure-sheaf com
 `ι_{n+1} : U_{n+1} ⟶ U` is the graded piece `Iⁿ⁺¹(𝒪_U/Iⁿ⁺²𝒪_U)`. -/
 def pushforwardKernelAdicStageSuccIsoGradedPiece :
     (Scheme.Modules.pushforward (adicStageι p I (n + 1))).obj
-        (kernel (Scheme.Modules.unitToPushforwardUnit (adicStageSucc p I n))) ≅
-      (gradedPiece p I (n + 1) (Scheme.unitModule U)).toSheafOfModules :=
+        (kernel (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit (adicStageSucc p I n))) ≅
+      (gradedPiece p I (n + 1) (AlgebraicGeometry.Scheme.unitModule U)).toSheafOfModules :=
   pushforwardKernelIsoKernelIdealPowerQuotientDrop (baseIdeal p I)
       (Nat.le_succ (n + 1)) ≪≫
-    (gradedPieceIsoKernelIdealPowerQuotientDrop p I (n + 1) (Scheme.unitModule U)).symm
+    (gradedPieceIsoKernelIdealPowerQuotientDrop p I (n + 1) (AlgebraicGeometry.Scheme.unitModule U)).symm
 
 /-- **The ideal sheaf of one step of the adic tower is the graded piece, with the structure-sheaf
 comparison written as `SheafOfModules.unitToPushforwardObjUnit`.** This is

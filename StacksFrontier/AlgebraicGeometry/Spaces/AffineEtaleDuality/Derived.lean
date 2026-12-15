@@ -56,17 +56,19 @@ K-injective complexes (`B' ⊗_A I` is a bounded complex of injectives by Stacks
 * [Stacks Project, Tag 0E50](https://stacks.math.columbia.edu/tag/0E50)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.AffineEtaleDuality.epsT_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 
 universe w w' u
 
 namespace AlgebraicGeometry.AffineEtaleDuality
+open scoped _root_.AlgebraicGeometry
 
-variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (Spec A))
+variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (AlgebraicGeometry.Spec A))
 
 /-- The universe lift `Up A B hX` preserves finite limits. -/
 scoped instance up_preservesFiniteLimits : PreservesFiniteLimits (Up A B hX) :=
@@ -81,31 +83,31 @@ scoped instance up_additive : (Up A B hX).Additive :=
   Functor.additive_of_preserves_binary_products _
 
 /-- The functor `M ↦ M̃` from `A`-modules to `𝒪_{Spec A}`-modules preserves finite limits. -/
-scoped instance tilde_preservesFiniteLimits : PreservesFiniteLimits (tilde.functor A) :=
+scoped instance tilde_preservesFiniteLimits : PreservesFiniteLimits (AlgebraicGeometry.tilde.functor A) :=
   AlgebraicGeometry.tilde.preservesFiniteLimits A
 
 /-- The functor `M ↦ M̃` from `A`-modules to `𝒪_{Spec A}`-modules preserves finite colimits. -/
-scoped instance tilde_preservesFiniteColimits : PreservesFiniteColimits (tilde.functor A) :=
+scoped instance tilde_preservesFiniteColimits : PreservesFiniteColimits (AlgebraicGeometry.tilde.functor A) :=
   Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor A
 
 /-- The functor `M ↦ M̃` from `A`-modules to `𝒪_{Spec A}`-modules is additive. -/
-scoped instance tilde_additive : (tilde.functor A).Additive :=
+scoped instance tilde_additive : (AlgebraicGeometry.tilde.functor A).Additive :=
   Functor.additive_of_preserves_binary_products _
 
 /-- `ε^*`, the associated module on the small étale site of `Spec A`. -/
-abbrev epsStar : (Spec A).Modules ⥤ Mod A B hX := SmallEtale.associatedModule B (Spec A) hX
+abbrev epsStar : (AlgebraicGeometry.Spec A).Modules ⥤ Mod A B hX := SmallEtale.associatedModule B (AlgebraicGeometry.Spec A) hX
 
 /-- `ε^*` preserves finite limits. -/
 theorem epsStar_preservesFiniteLimits : PreservesFiniteLimits (epsStar A B hX) :=
-  SmallEtale.preservesFiniteLimits_associatedModuleOfSheaf B (Spec A) hX
+  SmallEtale.preservesFiniteLimits_associatedModuleOfSheaf B (AlgebraicGeometry.Spec A) hX
 
 attribute [local instance] AlgebraicGeometry.AffineEtaleDuality.epsStar_preservesFiniteLimits
 
 /-- `ε^*` preserves finite colimits. -/
 instance epsStar_preservesFiniteColimits : PreservesFiniteColimits (epsStar A B hX) := by
-  have : PreservesColimitsOfSize.{0, 0} (SmallEtale.associatedModule B (Spec A) hX) :=
-    (SmallEtale.associatedModuleAdjunction B (Spec A) hX).leftAdjoint_preservesColimits
-  exact PreservesColimitsOfSize.preservesFiniteColimits (SmallEtale.associatedModule B (Spec A) hX)
+  have : PreservesColimitsOfSize.{0, 0} (SmallEtale.associatedModule B (AlgebraicGeometry.Spec A) hX) :=
+    (SmallEtale.associatedModuleAdjunction B (AlgebraicGeometry.Spec A) hX).leftAdjoint_preservesColimits
+  exact PreservesColimitsOfSize.preservesFiniteColimits (SmallEtale.associatedModule B (AlgebraicGeometry.Spec A) hX)
 
 /-- `ε^*` is additive. -/
 theorem epsStar_additive : (epsStar A B hX).Additive :=
@@ -161,13 +163,13 @@ def chainComparison : chainSource A B hX ⟶ chainTarget A B hX where
       RingedSite.homMap (Xs A B hX) (𝟙 _) ((RE A B hX).map ((EC A B hX).map ((RA A).map f.2)))
     rw [RingedSite.homMap_comp, Category.id_comp, Category.id_comp]
 
-variable [HasDerivedCategory.{w} (ModuleCat.{u} A)] [HasDerivedCategory.{w'} (Spec A).Modules]
+variable [HasDerivedCategory.{w} (ModuleCat.{u} A)] [HasDerivedCategory.{w'} (AlgebraicGeometry.Spec A).Modules]
   [HasDerivedCategory.{u + 1} (Mod A B hX)]
   [HasDerivedCategory.{u + 2} (SheafOfModules.{u + 1} (O A B hX))]
 
 /-- `M ↦ ε^* M̃` on derived categories. -/
 abbrev epsTD : DerivedCategory (ModuleCat.{u} A) ⥤ DerivedCategory (Mod A B hX) :=
-  (tilde.functor A).mapDerivedCategory ⋙ (epsStar A B hX).mapDerivedCategory
+  (AlgebraicGeometry.tilde.functor A).mapDerivedCategory ⋙ (epsStar A B hX).mapDerivedCategory
 
 /-- The source of the comparison: `(K, L) ↦ (ε^* (R Hom_A(K, L))~)^lift`. -/
 abbrev sourceFunctor :
@@ -181,7 +183,7 @@ abbrev targetFunctor :
     (DerivedCategory (ModuleCat.{u} A))ᵒᵖ × DerivedCategory (ModuleCat.{u} A) ⥤
       DerivedCategory (SheafOfModules.{u + 1} (O A B hX)) :=
   (epsTD A B hX).op.prod (epsTD A B hX) ⋙
-    Functor.uncurry.obj (SmallEtale.derivedSheafHomBifunctor B (Spec A) hX)
+    Functor.uncurry.obj (SmallEtale.derivedSheafHomBifunctor B (AlgebraicGeometry.Spec A) hX)
 
 /-! ### The comparison on derived categories -/
 
@@ -225,9 +227,9 @@ abbrev qResE : EC A B hX ⋙ (DerivedCategory.Q : CochainComplex (Mod A B hX) �
 
 /-- `ε^*T` commutes with localization. -/
 def epsTDFactors : DerivedCategory.Q ⋙ epsTD A B hX ≅ EC A B hX ⋙ DerivedCategory.Q :=
-  (Functor.isoWhiskerRight (tilde.functor A).mapDerivedCategoryFactors
+  (Functor.isoWhiskerRight (AlgebraicGeometry.tilde.functor A).mapDerivedCategoryFactors
       (epsStar A B hX).mapDerivedCategory) ≪≫
-    Functor.isoWhiskerLeft ((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ))
+    Functor.isoWhiskerLeft ((AlgebraicGeometry.tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ))
       (epsStar A B hX).mapDerivedCategoryFactors
 
 /-- `(ε^*T)^lift` commutes with localization. -/
@@ -269,7 +271,7 @@ def targetBifunctorIso : (EC A B hX).op.prod (RA A ⋙ EC A B hX) ⋙
       Functor.uncurry.obj ((((Functor.whiskeringLeft₂ _).obj DerivedCategory.Q.op).obj
         DerivedCategory.Q).obj (RingedSite.Raised.mixedDerivedSheafHomBifunctor (Xs A B hX))) ≅
     (EC A B hX ⋙ DerivedCategory.Q).op.prod (RA A ⋙ EC A B hX ⋙ DerivedCategory.Q) ⋙
-      Functor.uncurry.obj (SmallEtale.derivedSheafHomBifunctor B (Spec A) hX) :=
+      Functor.uncurry.obj (SmallEtale.derivedSheafHomBifunctor B (AlgebraicGeometry.Spec A) hX) :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun _ =>
     (Category.comp_id _).trans (Category.id_comp _).symm)
 
@@ -281,10 +283,10 @@ def targetIso : chainTarget A B hX ⋙ DerivedCategory.Q ≅ LQ A ⋙ targetFunc
         (RingedSite.Raised.mixedDerivedSheafHomNatIso (Xs A B hX)))).symm ≪≫
     targetBifunctorIso A B hX ≪≫
     Functor.isoWhiskerRight (NatIso.prod (Iso.refl _) (qResE A B hX).symm)
-      (Functor.uncurry.obj (SmallEtale.derivedSheafHomBifunctor B (Spec A) hX)) ≪≫
+      (Functor.uncurry.obj (SmallEtale.derivedSheafHomBifunctor B (AlgebraicGeometry.Spec A) hX)) ≪≫
     Functor.isoWhiskerRight
       (NatIso.prod (NatIso.op (epsTDFactors A B hX)) (epsTDFactors A B hX).symm)
-      (Functor.uncurry.obj (SmallEtale.derivedSheafHomBifunctor B (Spec A) hX))
+      (Functor.uncurry.obj (SmallEtale.derivedSheafHomBifunctor B (AlgebraicGeometry.Spec A) hX))
 
 /-- **The canonical comparison of Stacks 0E50** on pairs of complexes. -/
 def comparisonOnComplexes : LQ A ⋙ sourceFunctor A B hX ⟶ LQ A ⋙ targetFunctor A B hX :=
@@ -294,14 +296,14 @@ def comparisonOnComplexes : LQ A ⋙ sourceFunctor A B hX ⟶ LQ A ⋙ targetFun
 /-- The target of the comparison is `R SheafHom(ε^* K̃, ε^* L̃)`. -/
 lemma targetFunctor_obj (K L : DerivedCategory (ModuleCat.{u} A)) :
     (targetFunctor A B hX).obj (op K, L) =
-      SmallEtale.derivedSheafHom B (Spec A) hX ((epsTD A B hX).obj K) ((epsTD A B hX).obj L) :=
+      SmallEtale.derivedSheafHom B (AlgebraicGeometry.Spec A) hX ((epsTD A B hX).obj K) ((epsTD A B hX).obj L) :=
   rfl
 
 /-- The source of the comparison is `(ε^* (R Hom_A(K, L))~)^lift`. -/
 lemma sourceFunctor_obj (K L : DerivedCategory (ModuleCat.{u} A)) :
     (sourceFunctor A B hX).obj (op K, L) =
       (Up A B hX).mapDerivedCategory.obj ((epsStar A B hX).mapDerivedCategory.obj
-        ((tilde.functor A).mapDerivedCategory.obj
+        ((AlgebraicGeometry.tilde.functor A).mapDerivedCategory.obj
           ((StacksDraft.DerivedHom.derivedHomAdjunction (R := A)).hom.obj (op K, L)))) :=
   rfl
 
@@ -328,7 +330,7 @@ lemma comparison_app_LQ (X : (CochainComplex (ModuleCat.{u} A) ℤ)ᵒᵖ ×
   rw [comparison, Localization.liftNatTrans_app]
   exact (Category.id_comp _).trans (Category.comp_id _)
 
-omit [HasDerivedCategory.{w} (ModuleCat.{u} A)] [HasDerivedCategory.{w'} (Spec A).Modules]
+omit [HasDerivedCategory.{w} (ModuleCat.{u} A)] [HasDerivedCategory.{w'} (AlgebraicGeometry.Spec A).Modules]
   [HasDerivedCategory.{u + 1} (Mod A B hX)]
   [HasDerivedCategory.{u + 2} (SheafOfModules.{u + 1} (O A B hX))] in
 /-- **The chain-level comparison is a quasi-isomorphism** at a complex `P` with finite cohomology
@@ -400,3 +402,4 @@ theorem isIso_comparison_app [IsNoetherianRing A] (K L : DerivedCategory (Module
 end AlgebraicGeometry.AffineEtaleDuality
 
 end
+end Stacks

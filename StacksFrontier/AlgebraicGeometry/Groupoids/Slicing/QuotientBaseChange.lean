@@ -44,6 +44,7 @@ of ring maps checked on elements.
 * [Stacks Project, Tag 0461](https://stacks.math.columbia.edu/tag/0461)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TensorProduct
@@ -51,17 +52,18 @@ open CategoryTheory CategoryTheory.Limits TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] (I : Ideal A)
 
 /-- **The base change of a quotient immersion.** The fibre product of `Spec(A/I) ⟶ Spec(A)` with
 `Spec(B) ⟶ Spec(A)` is `Spec(B/IB)`. -/
 public noncomputable def quotientBaseChangeIso :
-    pullback (Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ I))))
-        (Spec.map (CommRingCat.ofHom (algebraMap A B))) ≅
-      Spec (CommRingCat.of (B ⧸ I.map (algebraMap A B))) :=
-  pullbackSpecIso A (A ⧸ I) B ≪≫
-    Scheme.Spec.mapIso (Iso.op
+    pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ I))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) ≅
+      AlgebraicGeometry.Spec (CommRingCat.of (B ⧸ I.map (algebraMap A B))) :=
+  AlgebraicGeometry.pullbackSpecIso A (A ⧸ I) B ≪≫
+    AlgebraicGeometry.Scheme.Spec.mapIso (Iso.op
       (Algebra.TensorProduct.quotIdealMapEquivQuotTensor B I).toRingEquiv.toCommRingCatIso)
 
 /-- The quotient map `B ⟶ B/IB` is carried by `Algebra.TensorProduct.quotIdealMapEquivQuotTensor`
@@ -80,16 +82,17 @@ private lemma ofHom_mk_comp_quotIdealMapEquivQuotTensor :
 the fibre product to `Spec(B)`. -/
 public lemma quotientBaseChangeIso_hom_snd :
     (quotientBaseChangeIso I).hom ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map (algebraMap A B)))) =
-      pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ I))))
-        (Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
-  rw [← pullbackSpecIso_hom_snd A (A ⧸ I) B, quotientBaseChangeIso, Iso.trans_hom,
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map (algebraMap A B)))) =
+      pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ I))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
+  rw [← AlgebraicGeometry.pullbackSpecIso_hom_snd A (A ⧸ I) B, quotientBaseChangeIso, Iso.trans_hom,
     Category.assoc]
-  refine congrArg (fun m => (pullbackSpecIso A (A ⧸ I) B).hom ≫ m) ?_
-  rw [Functor.mapIso_hom, Iso.op_hom, Scheme.Spec_map, Quiver.Hom.unop_op, ← Spec.map_comp,
+  refine congrArg (fun m => (AlgebraicGeometry.pullbackSpecIso A (A ⧸ I) B).hom ≫ m) ?_
+  rw [Functor.mapIso_hom, Iso.op_hom, AlgebraicGeometry.Scheme.Spec_map, Quiver.Hom.unop_op, ← AlgebraicGeometry.Spec.map_comp,
     ofHom_mk_comp_quotIdealMapEquivQuotTensor]
   rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

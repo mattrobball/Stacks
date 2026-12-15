@@ -67,6 +67,7 @@ form should write `⟨T.structureCoherentModuleWithConnection⟩`.
 * [Stacks Project, Tag 07I0](https://stacks.math.columbia.edu/tag/07I0)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -77,7 +78,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -108,7 +109,7 @@ theorem isLocallyNoetherian_source : IsLocallyNoetherian T.Y :=
 /-- **In the situation of [Stacks, Tag 07MZ] the structure sheaf of `Y` is coherent**,
 [Stacks, Tag 01BV]: `Y` is locally Noetherian. -/
 theorem isCoherent_structureSheaf :
-    _root_.SheafOfModules.IsCoherent (_root_.SheafOfModules.unit T.Y.ringCatSheaf) :=
+    Root.SheafOfModules.IsCoherent (_root_.SheafOfModules.unit T.Y.ringCatSheaf) :=
   have := T.isLocallyNoetherian_source
   Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit T.Y
 
@@ -134,3 +135,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MZ
 end
 
 end
+end Stacks

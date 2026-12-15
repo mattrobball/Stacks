@@ -54,12 +54,13 @@ termwise tensor product commutes with those colimits.
 * [Stacks Project, Tag 0E9Q](https://stacks.math.columbia.edu/tag/0E9Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
   RingTheory.TorIndependence
 open Stacks.HomologyColimit
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -76,14 +77,14 @@ private theorem isZero_functor_of_retract {C D : Type*} [Category C] [Category D
 /-- Every complex of `R`-modules admits a K-flat resolution. -/
 private lemma exists_kFlat_resolution_with_quasiIso {R : Type u} [CommRing R]
     (X : CochainComplex (ModuleCat.{u} R) ℤ) :
-    ∃ (P : CochainComplex (ModuleCat.{u} R) ℤ) (pr : P ⟶ X), P.KFlat ∧ QuasiIso pr := by
+    ∃ (P : CochainComplex (ModuleCat.{u} R) ℤ) (pr : P ⟶ X), (Stacks.CochainComplex.KFlat P) ∧ QuasiIso pr := by
   obtain ⟨P, pr, hP, -, hpr, -⟩ := CochainComplex.KFlat.exists_kFlat_resolution X
   exact ⟨P, pr, hP, hpr⟩
 
 /-- Every object of the derived category of `R` is represented by a K-flat complex. -/
 private lemma exists_kFlat_iso_derived {R : Type u} [CommRing R]
     (K : DerivedCategory (ModuleCat.{u} R)) :
-    ∃ E : CochainComplex (ModuleCat.{u} R) ℤ, E.KFlat ∧ Nonempty (DerivedCategory.Q.obj E ≅ K) := by
+    ∃ E : CochainComplex (ModuleCat.{u} R) ℤ, (Stacks.CochainComplex.KFlat E) ∧ Nonempty (DerivedCategory.Q.obj E ≅ K) := by
   obtain ⟨E, pr, hE, hpr⟩ := exists_kFlat_resolution_with_quasiIso (DerivedCategory.Q.objPreimage K)
   exact ⟨E, hE, ⟨asIso (DerivedCategory.Q.map pr) ≪≫ DerivedCategory.Q.objObjPreimageIso K⟩⟩
 
@@ -91,7 +92,7 @@ private lemma exists_kFlat_iso_derived {R : Type u} [CommRing R]
 category. -/
 private lemma exists_kFlat_resolution_single0 {R : Type u} [CommRing R] (M : ModuleCat.{u} R) :
     ∃ (P : CochainComplex (ModuleCat.{u} R) ℤ)
-      (s : P ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M), P.KFlat ∧ QuasiIso s ∧
+      (s : P ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M), (Stacks.CochainComplex.KFlat P) ∧ QuasiIso s ∧
       Nonempty (DerivedCategory.Q.obj P ≅
         (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M) := by
   obtain ⟨P, s, hP, hs⟩ := exists_kFlat_resolution_with_quasiIso
@@ -130,7 +131,7 @@ private lemma nonempty_projectionFormulaIso
       R S _ _ f _ _ L comparison hL P hP
   let EP : CochainComplex (ModuleCat.{u} S) ℤ := (CochainComplex.extendScalars f).obj P
   let eL := L.mapIso eK.symm ≪≫ asIso (comparison.app P)
-  have hEP : EP.KFlat := kFlat_baseChange f P hP
+  have hEP : (Stacks.CochainComplex.KFlat EP) := kFlat_baseChange f P hP
   let S_R : ModuleCat.{u} R := (ModuleCat.restrictScalars f).obj M
   obtain ⟨V, s, hV, hs, ⟨eV⟩⟩ := exists_kFlat_resolution_single0 M
   let UV : CochainComplex (ModuleCat.{u} R) ℤ :=
@@ -265,7 +266,7 @@ tensor product with that module in degree zero. -/
 private lemma nonempty_derivedTensor_kFlatRepresentativeIso
     {R : Type u} [CommRing R]
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct R)
-    (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : E.KFlat)
+    (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : (Stacks.CochainComplex.KFlat E))
     (K : DerivedCategory (ModuleCat.{u} R)) (eK : DerivedCategory.Q.obj E ≅ K)
     (M : ModuleCat.{u} R) :
     Nonempty ((T.tensor.obj K).obj ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M) ≅
@@ -322,7 +323,7 @@ private noncomputable def moduleTermwiseTensorInclusion
     (E : CochainComplex (ModuleCat.{u} R) ℤ) :
     (((tensoringRight (ModuleCat.{u} R)).obj M).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj E ⟶
-      (tensorRight ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M)).obj E where
+      (MonoidalCategory.tensorRight ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M)).obj E where
   f n := HomologicalComplex.ιTensorObj E
     ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M) n 0 n (add_zero n)
   comm' n n' h := by
@@ -347,7 +348,7 @@ private lemma moduleTermwiseTensorInclusion_isIso
     IsIso (moduleTermwiseTensorInclusion M E) := by
   have hn : ∀ n, IsIso ((moduleTermwiseTensorInclusion M E).f n) := by
     intro n
-    let pr : ((tensorRight
+    let pr : ((MonoidalCategory.tensorRight
         ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M)).obj E).X n ⟶ E.X n ⊗ M :=
       HomologicalComplex.mapBifunctorDesc (K₁ := E)
         (K₂ := (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M)
@@ -385,7 +386,7 @@ private noncomputable def moduleTermwiseTensorInclusionIso
     (E : CochainComplex (ModuleCat.{u} R) ℤ) :
     (((tensoringRight (ModuleCat.{u} R)).obj M).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj E ≅
-      (tensorRight ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M)).obj E := by
+      (MonoidalCategory.tensorRight ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M)).obj E := by
   let := moduleTermwiseTensorInclusion_isIso M E
   exact asIso (moduleTermwiseTensorInclusion M E)
 
@@ -397,7 +398,7 @@ private theorem tensor_isZero_of_finitePresentation
     {R : Type u} [CommRing R] (a b : ℤ)
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct R)
     (K : DerivedCategory (ModuleCat.{u} R))
-    (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : E.KFlat)
+    (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : (Stacks.CochainComplex.KFlat E))
     (eK : DerivedCategory.Q.obj E ≅ K)
     (hfp : ∀ (M : ModuleCat.{u} R) [Module.FinitePresentation R M] (i : ℤ), i ∉ Set.Icc a b →
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj
@@ -522,3 +523,4 @@ theorem upperShriekFunctor_hasTorAmplitude_of_fiber_dimension_le
 end Dualizing
 
 end
+end Stacks

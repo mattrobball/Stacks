@@ -46,8 +46,8 @@ by `n` on cohomology.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -77,12 +77,12 @@ lemma comp_extClass_comp_f (hS : S.ShortExact) {Y : C} {q : ℕ} (y : Ext.{w} Y 
 end General
 
 variable (X : Scheme.{u}) (n : ℕ)
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
     HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
 
 /-- The `n`-th power map induces multiplication by `n` on the étale cohomology of `𝐆_m`. -/
 public theorem sheafH_map_powMap (q : ℕ)
-    (x : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (x : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Sheaf.H.{w} (multiplicativeSheaf.{u, v} X) q) :
     Sheaf.H.map (powMap.{u, v} X n) q x = n • x :=
   by
@@ -121,7 +121,7 @@ include hn0 hX in
 exactly when it comes from `H^q(X, μ_n)`. -/
 @[sga "4 IX 4.6" "Exactness at H^q(X", sga "7 XI 1.9" "partial"]
 public theorem mem_range_sheafH_map_rootsOfUnityι_iff (q : ℕ)
-    (x : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (x : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Sheaf.H.{w} (multiplicativeSheaf.{u, v} X) q) :
     x ∈ (Sheaf.H.map (rootsOfUnityι.{u, v} X n) q).range ↔
       Sheaf.H.map (powMap.{u, v} X n) q x = 0 :=
@@ -137,7 +137,7 @@ include hn0 hX in
 /-- **Exactness at `H^q(X, 𝐆_m)`, on the left.** A class is in the image of the `n`-th power map
 exactly when its Kummer coboundary vanishes. -/
 public theorem mem_range_sheafH_map_powMap_iff (q : ℕ)
-    (x : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (x : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Sheaf.H.{w} (multiplicativeSheaf.{u, v} X) q) :
     x ∈ (Sheaf.H.map (powMap.{u, v} X n) q).range ↔ kummerδ X hn0 hX q x = 0 :=
   by
@@ -151,7 +151,7 @@ include hn0 hX in
 /-- **Exactness at `H^{q+1}(X, μ_n)`.** A class maps to zero in `H^{q+1}(X, 𝐆_m)` exactly when
 it is a Kummer coboundary. -/
 public theorem mem_range_kummerδ_iff (q : ℕ)
-    (x : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (x : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Sheaf.H.{w} (rootsOfUnitySheaf.{u, v} X n) (q + 1)) :
     x ∈ (kummerδ X hn0 hX q).range ↔
       Sheaf.H.map (rootsOfUnityι.{u, v} X n) (q + 1) x = 0 :=
@@ -166,7 +166,7 @@ include hn0 hX in
 /-- **`H¹(X, μ_n)` is the `n`-torsion of `H¹(X, 𝐆_m)`** when every global unit of `X` is an
 `n`-th power in degree zero cohomology: the map `H¹(X, μ_n) ⟶ H¹(X, 𝐆_m)` is injective. -/
 public theorem injective_sheafH_map_rootsOfUnityι_one
-    (hsurj : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hsurj : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Function.Surjective (Sheaf.H.map.{w} (powMap.{u, v} X n) 0)) :
     Function.Injective (Sheaf.H.map.{w} (rootsOfUnityι.{u, v} X n) 1) :=
   by
@@ -177,7 +177,7 @@ public theorem injective_sheafH_map_rootsOfUnityι_one
 include hn0 hX in
 /-- The Kummer coboundary `H¹(X, 𝐆_m) ⟶ H²(X, μ_n)` is surjective when `H²(X, 𝐆_m) = 0`. -/
 public theorem surjective_kummerδ_one
-    (h2 : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (h2 : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Subsingleton (Sheaf.H.{w} (multiplicativeSheaf.{u, v} X) 2)) :
     Function.Surjective (kummerδ X hn0 hX 1) :=
   fun x => (mem_range_kummerδ_iff X hn0 hX 1 x).2 (Subsingleton.elim _ _)
@@ -185,9 +185,9 @@ public theorem surjective_kummerδ_one
 include hn0 hX in
 /-- `H^{q+1}(X, μ_n) = 0` as soon as `H^q(X, 𝐆_m)` and `H^{q+1}(X, 𝐆_m)` vanish. -/
 public theorem subsingleton_sheafH_rootsOfUnitySheaf (q : ℕ)
-    (hq : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hq : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Subsingleton (Sheaf.H.{w} (multiplicativeSheaf.{u, v} X) q))
-    (hq' : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hq' : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Subsingleton (Sheaf.H.{w} (multiplicativeSheaf.{u, v} X) (q + 1))) :
     Subsingleton (Sheaf.H.{w} (rootsOfUnitySheaf.{u, v} X n) (q + 1)) :=
   by

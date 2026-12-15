@@ -32,13 +32,15 @@ criterion `AlgebraicGeometry.exists_grp_iso_of_representable_openSubfunctor` (Ta
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {P : (Over S)ᵒᵖ ⥤ Type u}
+variable {S : AlgebraicGeometry.Scheme.{u}} {P : (Over S)ᵒᵖ ⥤ Type u}
 
 /-- **An open subfunctor** ([Stacks, Tag 01JI]): every section of the ambient presheaf has an
 open of its base where exactly the restrictions lying in the subfunctor live. -/
@@ -48,9 +50,9 @@ def IsOpenSubfunctor (F : Subfunctor P) : Prop :=
 
 /-- Being an open immersion on underlying schemes is invariant under isomorphism of arrows of
 `S`-schemes. -/
-instance respectsIso_isOpenImmersion_over : (IsOpenImmersion.over (X := S)).RespectsIso :=
+instance respectsIso_isOpenImmersion_over : (AlgebraicGeometry.IsOpenImmersion.over (X := S)).RespectsIso :=
   MorphismProperty.RespectsIso.of_respects_arrow_iso _ fun _ _ e hf =>
-    (MorphismProperty.arrow_mk_iso_iff @IsOpenImmersion ((Over.forget S).mapArrow.mapIso e)).1 hf
+    (MorphismProperty.arrow_mk_iso_iff @AlgebraicGeometry.IsOpenImmersion ((Over.forget S).mapArrow.mapIso e)).1 hf
 
 namespace IsOpenSubfunctor
 
@@ -80,8 +82,8 @@ private theorem isPullback (T : Over S) (x : P.obj (op T)) (U : T.left.Opens)
     have hmem : P.map α.op x ∈ F.obj W := h ▸ β.property
     have hrange : Set.range α.left ⊆ Set.range U.ι.base := by
       simpa using (hU W.unop α).mp hmem
-    let c : W.unop.left ⟶ U := IsOpenImmersion.lift U.ι α.left hrange
-    have hc : c ≫ U.ι = α.left := IsOpenImmersion.lift_fac _ _ _
+    let c : W.unop.left ⟶ U := AlgebraicGeometry.IsOpenImmersion.lift U.ι α.left hrange
+    have hc : c ≫ U.ι = α.left := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
     let cO : W.unop ⟶ overOpen T U :=
       Over.homMk c (show c ≫ U.ι ≫ T.hom = W.unop.hom by rw [← Category.assoc, hc, Over.w α])
     have hcO : cO ≫ overOpenι T U = α := Over.OverMorphism.ext hc
@@ -92,14 +94,15 @@ private theorem isPullback (T : Over S) (x : P.obj (op T)) (U : T.left.Opens)
 
 /-- **The inclusion of an open subfunctor is representable by open immersions.** -/
 theorem isOpenImmersion_presheaf_ι (hF : IsOpenSubfunctor F) :
-    (IsOpenImmersion.over (X := S)).presheaf F.ι := by
+    (AlgebraicGeometry.IsOpenImmersion.over (X := S)).presheaf F.ι := by
   refine MorphismProperty.relative.of_exists fun T g ↦ ?_
   obtain ⟨x, rfl⟩ := yonedaEquiv.symm.surjective g
   obtain ⟨U, hU⟩ := hF T x
   exact ⟨overOpen T U, _, overOpenι T U,
     isPullback T x U hU ⟨P.map (overOpenι T U).op x, (hU _ _).2 (by simp)⟩ rfl,
-    show IsOpenImmersion U.ι from inferInstance⟩
+    show AlgebraicGeometry.IsOpenImmersion U.ι from inferInstance⟩
 
 end IsOpenSubfunctor
 
 end AlgebraicGeometry
+end Stacks

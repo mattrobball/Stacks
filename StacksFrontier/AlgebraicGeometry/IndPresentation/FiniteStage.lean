@@ -60,6 +60,7 @@ not an assertion of it; the tag is placed where Tag 0EUJ's own statements are pr
 * [Stacks Project, Tag 0EUJ](https://stacks.math.columbia.edu/tag/0EUJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
@@ -67,6 +68,7 @@ open CategoryTheory Limits
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FilteredStage
 
@@ -301,12 +303,12 @@ private lemma exists_stage_surjective_to_apex
 private lemma kernel_le_nilradical_of_universalHomeomorphism
     {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B)
     (h : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom f).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op)) :
     RingHom.ker f ≤ nilradical A := by
   have hsurj : Function.Surjective (PrimeSpectrum.comap f) := by
     have hs := (universalHomeomorphism_iff_integral_universallyInjective_surjective
-      (Scheme.Spec.map (CommRingCat.ofHom f).op)).mp h |>.2.2
-    rw [surjective_iff] at hs
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op)).mp h |>.2.2
+    rw [AlgebraicGeometry.surjective_iff] at hs
     exact fun p => by
       obtain ⟨q, hq⟩ := hs p
       refine ⟨q, ?_⟩
@@ -328,19 +330,19 @@ private lemma universalHomeomorphism_of_surjective_nil_kernel
     {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B)
     (hf : Function.Surjective f) (hker : RingHom.ker f ≤ nilradical A) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom f).op) := by
-  let g := Scheme.Spec.map (CommRingCat.ofHom f).op
-  have hint : IsIntegralHom g := by
-    change IsIntegralHom (Spec.map (CommRingCat.ofHom f))
-    rw [IsIntegralHom.SpecMap_iff]
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op) := by
+  let g := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op
+  have hint : AlgebraicGeometry.IsIntegralHom g := by
+    change AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f))
+    rw [AlgebraicGeometry.IsIntegralHom.SpecMap_iff]
     exact RingHom.isIntegral_of_surjective f hf
-  have hclosed : IsClosedImmersion g := by
-    change IsClosedImmersion (Spec.map (CommRingCat.ofHom f))
-    exact IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom f) hf
-  have hinj : UniversallyInjective g := by
-    have : IsClosedImmersion g := hclosed
+  have hclosed : AlgebraicGeometry.IsClosedImmersion g := by
+    change AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f))
+    exact AlgebraicGeometry.IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom f) hf
+  have hinj : AlgebraicGeometry.UniversallyInjective g := by
+    have : AlgebraicGeometry.IsClosedImmersion g := hclosed
     infer_instance
-  have hsurj : Surjective g := by
+  have hsurj : AlgebraicGeometry.Surjective g := by
     refine ⟨fun p => ?_⟩
     change ∃ q : PrimeSpectrum B, PrimeSpectrum.comap f q = p
     have hrange : Set.range (PrimeSpectrum.comap f) =
@@ -359,16 +361,16 @@ private lemma image_property_iff
     (hker : RingHom.ker (algebraMap A S) ≤ nilradical A) (r : Prop) :
     let C := (Algebra.ofId A S).range
     (UniversalHomeomorphism
-        (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op) ∧
-      (r → ∀ x, IsIso ((Scheme.Spec.map
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op) ∧
+      (r → ∀ x, IsIso ((AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (algebraMap A S)).op).residueFieldMap x))) ↔
     (UniversalHomeomorphism
-        (Scheme.Spec.map (CommRingCat.ofHom (algebraMap C S)).op) ∧
-      (r → ∀ x, IsIso ((Scheme.Spec.map
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap C S)).op) ∧
+      (r → ∀ x, IsIso ((AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (algebraMap C S)).op).residueFieldMap x))) := by
   let C := (Algebra.ofId A S).range
-  let f := Scheme.Spec.map (CommRingCat.ofHom (algebraMap C S)).op
-  let g := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op
+  let f := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap C S)).op
+  let g := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op
   have hsurj : Function.Surjective (algebraMap A C) := by
     rintro ⟨x, a, ha⟩
     exact ⟨a, Subtype.ext ha⟩
@@ -379,11 +381,11 @@ private lemma image_property_iff
     exact RingHom.mem_ker.mpr (by simpa using H)
   have hg : UniversalHomeomorphism g :=
     universalHomeomorphism_of_surjective_nil_kernel _ hsurj hker'
-  have : IsClosedImmersion g := IsClosedImmersion.spec_of_surjective
+  have : AlgebraicGeometry.IsClosedImmersion g := AlgebraicGeometry.IsClosedImmersion.spec_of_surjective
     (CommRingCat.ofHom (algebraMap A C)) hsurj
-  have hcomp : f ≫ g = Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op := by
-    change Spec.map _ ≫ Spec.map _ = Spec.map _
-    rw [← Spec.map_comp]
+  have hcomp : f ≫ g = AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op := by
+    change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _
+    rw [← AlgebraicGeometry.Spec.map_comp]
     rfl
   have hUH : UniversalHomeomorphism (f ≫ g) ↔
       UniversalHomeomorphism f := by
@@ -392,13 +394,13 @@ private lemma image_property_iff
         f g hg h
     · exact fun h => universalHomeomorphism_hasTwoOutOfThreeProperty.comp_mem
         f g h hg
-  have hres (x : Spec (.of S)) :
+  have hres (x : AlgebraicGeometry.Spec (.of S)) :
       IsIso ((f ≫ g).residueFieldMap x) ↔ IsIso (f.residueFieldMap x) := by
-    rw [Scheme.residueFieldMap_comp]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     exact @isIso_comp_left_iff _ _ _ _ _
       (g.residueFieldMap (f x)) (f.residueFieldMap x)
       (isIso_residueFieldMap_of_isClosedImmersion g (f x))
-  change (_ ∧ (r → ∀ x, IsIso ((Scheme.Spec.map
+  change (_ ∧ (r → ∀ x, IsIso ((AlgebraicGeometry.Scheme.Spec.map
     (CommRingCat.ofHom (algebraMap A S)).op).residueFieldMap x))) ↔ _
   rw [← hcomp, hUH]
   simp only [hres]
@@ -432,8 +434,8 @@ private def ElementaryRelation (A : Type u) [CommRing A] {S : Type u} [CommRing 
 private lemma exists_elementary_generators
     {A S : Type u} [CommRing A] [CommRing S] [Algebra A S] [Algebra.FiniteType A S]
     (h : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op))
-    (r : Prop) (hres : r → ∀ x, IsIso ((Scheme.Spec.map
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op))
+    (r : Prop) (hres : r → ∀ x, IsIso ((AlgebraicGeometry.Scheme.Spec.map
       (CommRingCat.ofHom (algebraMap A S)).op).residueFieldMap x)) :
     ∃ (n : ℕ) (b : Fin n → S) (p : Fin n → Option ℕ),
       Algebra.adjoin A (Set.range b) = ⊤ ∧
@@ -478,8 +480,8 @@ private lemma property_of_elementary_generators
     (hr : ∀ k, ElementaryRelation A b (p k) k)
     (r : Prop) (hp : r → ∀ k, p k = none) :
     UniversalHomeomorphism
-        (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op) ∧
-      (r → ∀ x, IsIso ((Scheme.Spec.map
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op) ∧
+      (r → ∀ x, IsIso ((AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (algebraMap A S)).op).residueFieldMap x)) := by
   let C := (Algebra.ofId A S).range
   have hinj : Function.Injective (algebraMap C S) := Subtype.val_injective
@@ -688,13 +690,13 @@ private lemma eventually_property
     (hfp : ∀ i, Algebra.FinitePresentation A (B.obj i))
     (hsurj : ∀ {i j} (f : i ⟶ j), Function.Surjective (B.map f))
     (hUH : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op))
-    (r : Prop) (hres : r → ∀ x, IsIso ((Scheme.Spec.map
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op))
+    (r : Prop) (hres : r → ∀ x, IsIso ((AlgebraicGeometry.Scheme.Spec.map
       (CommRingCat.ofHom (algebraMap A B')).op).residueFieldMap x)) :
     ∃ i : I, ∀ {j : I} (_ : i ⟶ j),
       UniversalHomeomorphism
-          (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (B.obj j))).op) ∧
-        (r → ∀ x, IsIso ((Scheme.Spec.map
+          (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (B.obj j))).op) ∧
+        (r → ∀ x, IsIso ((AlgebraicGeometry.Scheme.Spec.map
           (CommRingCat.ofHom (algebraMap A (B.obj j))).op).residueFieldMap x)) := by
   obtain ⟨i, hi⟩ := exists_stage_surjective_to_apex B ι hcol
   let := hfp i
@@ -724,18 +726,18 @@ private lemma eventually_at_finite_stage
     (hfp : ∀ i, Algebra.FinitePresentation A (B.obj i))
     (hsurj : ∀ {i j} (f : i ⟶ j), Function.Surjective (B.map f))
     [UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op)] :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op)] :
     (∃ i : I, ∀ {j : I} (_ : i ⟶ j),
       UniversalHomeomorphism
-        (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (B.obj j))).op)) ∧
-    ((∀ x : Spec (.of B'),
-        IsIso ((Scheme.Spec.map
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (B.obj j))).op)) ∧
+    ((∀ x : AlgebraicGeometry.Spec (.of B'),
+        IsIso ((AlgebraicGeometry.Scheme.Spec.map
           (CommRingCat.ofHom (algebraMap A B')).op).residueFieldMap x)) →
       ∃ i : I, ∀ {j : I} (_ : i ⟶ j),
         UniversalHomeomorphism
-            (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (B.obj j))).op) ∧
-        (∀ x : Spec (.of (B.obj j)),
-          IsIso ((Scheme.Spec.map
+            (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (B.obj j))).op) ∧
+        (∀ x : AlgebraicGeometry.Spec (.of (B.obj j)),
+          IsIso ((AlgebraicGeometry.Scheme.Spec.map
             (CommRingCat.ofHom (algebraMap A (B.obj j))).op).residueFieldMap x))) := by
   constructor
   · obtain ⟨i, hi⟩ := eventually_property B ι hcol hfp hsurj inferInstance False
@@ -763,10 +765,10 @@ public theorem eventually_universalHomeomorphism_of_isColimit
     (hfp : ∀ i, Algebra.FinitePresentation A (B.obj i))
     (hsurj : ∀ {i j} (f : i ⟶ j), Function.Surjective (B.map f))
     [UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op)] :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op)] :
     ∃ i : I, ∀ {j : I} (_ : i ⟶ j),
       UniversalHomeomorphism
-        (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (B.obj j))).op) :=
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (B.obj j))).op) :=
   (FilteredStage.eventually_at_finite_stage B ι hcol hfp hsurj).1
 
 /-- If, in addition, the original universal homeomorphism induces isomorphisms on residue
@@ -780,18 +782,19 @@ public theorem eventually_universalHomeomorphism_and_isIso_residueFieldMap_of_is
     (hfp : ∀ i, Algebra.FinitePresentation A (B.obj i))
     (hsurj : ∀ {i j} (f : i ⟶ j), Function.Surjective (B.map f))
     [UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op)]
-    (hres : ∀ x : Spec (.of B'),
-      IsIso ((Scheme.Spec.map
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op)]
+    (hres : ∀ x : AlgebraicGeometry.Spec (.of B'),
+      IsIso ((AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (algebraMap A B')).op).residueFieldMap x)) :
     ∃ i : I, ∀ {j : I} (_ : i ⟶ j),
       UniversalHomeomorphism
-          (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (B.obj j))).op) ∧
-        (∀ x : Spec (.of (B.obj j)),
-          IsIso ((Scheme.Spec.map
+          (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (B.obj j))).op) ∧
+        (∀ x : AlgebraicGeometry.Spec (.of (B.obj j)),
+          IsIso ((AlgebraicGeometry.Scheme.Spec.map
             (CommRingCat.ofHom (algebraMap A (B.obj j))).op).residueFieldMap x)) :=
   (FilteredStage.eventually_at_finite_stage B ι hcol hfp hsurj).2 hres
 
 end AlgebraicGeometry
 
 end
+end Stacks

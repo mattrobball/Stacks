@@ -73,24 +73,26 @@ second is a 1-morphism out of the quotient stack of the first.
 * [Stacks Project, Tag 0DU2](https://stacks.math.columbia.edu/tag/0DU2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 /-- **The square of Stacks 04Y4, read in the 2-category of categories fibred in groupoids.**
 Apex, legs and filler are those of `AlgebraicGeometry.Stack.auxQuotientSquare`; only the ambient
 2-category differs. -/
 noncomputable def auxQuotientSquareFibred (φ : Hom G G') :
-    Bicategory.TwoCommSq
+    CategoryTheory.Bicategory.TwoCommSq
       (Bicategory.InducedBicategory.mkHom (quotientStackMap φ) :
         quotientStackCFG C S hS G ⟶ quotientStackCFG C S hS G')
       (Bicategory.InducedBicategory.mkHom (liftedQuotientStackProjection G') :
@@ -115,23 +117,23 @@ categories fibred in groupoids over the big fppf site: the pre-morphism of Stack
 canonical 2-fibre product has underlying functor the comparison of Stacks 04Y4, which is an
 equivalence, and terminality transports along it. -/
 noncomputable def isTwoFibreProduct_auxQuotientSquareFibred (φ : Hom G G') :
-    Bicategory.IsTwoFibreProduct (auxQuotientSquareFibred φ) :=
-  Bicategory.isTwoFibreProduct_of_isEquivalence_to
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
-    (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
+    CategoryTheory.Bicategory.IsTwoFibreProduct (auxQuotientSquareFibred φ) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
+    (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
       (auxQuotientSquareFibred φ))
     (isEquivalence_auxQuotientComparison φ)
 
 /-- The square of Stacks 04Y4 over the cospan `(π, [φ])`, in the orientation Stacks 045D
 consumes: its first leg is the descended morphism `[U''/R''] ⟶ S_{U'}`. -/
 noncomputable abbrev auxQuotientSquareFibredSwap (φ : Hom G G') :
-    Bicategory.TwoCommSq (quotientStackProjectionHom G') (quotientStackMapCFGHom φ) :=
+    CategoryTheory.Bicategory.TwoCommSq (quotientStackProjectionHom G') (quotientStackMapCFGHom φ) :=
   (auxQuotientSquareFibred φ).swap
 
 /-- The swapped square of Stacks 04Y4 is a 2-fibre product of categories fibred in groupoids. -/
 noncomputable def isTwoFibreProduct_auxQuotientSquareFibredSwap (φ : Hom G G') :
-    Bicategory.IsTwoFibreProduct (auxQuotientSquareFibredSwap φ) :=
-  Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_auxQuotientSquareFibred φ)
+    CategoryTheory.Bicategory.IsTwoFibreProduct (auxQuotientSquareFibredSwap φ) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_auxQuotientSquareFibred φ)
 
 /-- **The 0DU1 comparison of the auxiliary groupoid, against the first leg of the square.** The
 comparison `[U''/R''] ⟶ U''/R''` followed by the structure morphism `U''/R'' ⟶ U'` is the
@@ -177,7 +179,7 @@ theorem hasRelativeProperty_etale_quotientStackMap {H : GroupoidInAlgebraicSpace
   have hopen'' := isOpenImmersion_auxGroupoidPreRelation φ hobj hopen
   let X : AlgebraicSpaces C S hS := quotientSheafSpace G'' hflat hlfp hopen''
   let Q := auxQuotientSquareFibredSwap φ
-  have hQ : Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_auxQuotientSquareFibredSwap φ
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_auxQuotientSquareFibredSwap φ
   have hQfst : IsRepresentableByAlgebraicSpaces C S hS Q.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u + 1, u + 1} C S hS _ _ _
       (quotientStackMapCFGHom φ) (quotientStackProjectionHom H) Q hQ hrep
@@ -202,12 +204,12 @@ theorem hasRelativeProperty_etale_quotientStackMap {H : GroupoidInAlgebraicSpace
     exact isEtale_auxQuotientSheafToBase φ hobj hopen hsflat hslfp
   exact hasRelativeProperty_of_baseChange.{u, u + 1, u + 1, u} C S hS _ _ _
     (Space.etaleMorphisms C S hS) (quotientStackMapCFGHom φ) (quotientStackProjectionHom H)
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
     hrep (localEssSurj_quotientStackProjectionHom H)
     (hasRelativeProperty_fst_of_isTwoFibreProduct_representingMap C S hS
       (Space.etaleMorphisms C S hS)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
       hQ _ hQfst a (isRepresentableByAlgebraicSpaces_associatedMap _) p q α X.obj H.objects.obj
       X.property H.objects.property (StacksRepresentableCFG.EquivalenceOver.refl _)
       (StacksRepresentableCFG.EquivalenceOver.refl _) hprop)
@@ -215,3 +217,4 @@ theorem hasRelativeProperty_etale_quotientStackMap {H : GroupoidInAlgebraicSpace
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

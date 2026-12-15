@@ -50,9 +50,10 @@ quotients and of the stages of a system. It is part of
 `StacksFrontier.AlgebraicGeometry.FormalSpace.Affine.FiniteTypeClassification`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -215,13 +216,13 @@ theorem pullbackCocone_equifibered
       ((evaluation J C).obj i)
   intro i j g
   apply IsPullback.of_right (p := α.naturality g) (t := (hp j).flip)
-  have hb : (pullback c.ι ((Functor.const J).map f)).map g ≫ β.app j = β.app i :=
+  have hb : (Limits.pullback c.ι ((Functor.const J).map f)).map g ≫ β.app j = β.app i :=
     (β.naturality g).trans (Category.comp_id _)
   simpa only [hb, c.w g] using (hp i).flip
 
 /-- Cartesian diagrams over a connected exact colimit recover the slice category. -/
 private noncomputable def cartesianDiagramColimitEquivalence
-    {J : Type w} [Category J] [IsConnected J] {C : Type u} [Category.{v} C]
+    {J : Type w} [Category J] [CategoryTheory.IsConnected J] {C : Type u} [Category.{v} C]
     [HasPullbacks C] [HasColimitsOfShape J C] [HasExactColimitsOfShape J C]
     (H : J ⥤ C)
     (hcart : ∀ (F : Over H), F.hom.Equifibered → ∀ i,
@@ -243,7 +244,7 @@ private noncomputable def cartesianDiagramColimitEquivalence
     let α := pullback.fst c.ι ((Functor.const J).map f)
     let F : P.FullSubcategory :=
       ⟨Over.mk α, pullbackCocone_equifibered c f⟩
-    let e : colimit (pullback c.ι ((Functor.const J).map f)) ≅ Y.left :=
+    let e : colimit (Limits.pullback c.ι ((Functor.const J).map f)) ≅ Y.left :=
       (colimit.isColimit _).coconePointUniqueUpToIso
         ((colimit.isColimit H).pullbackOfHasExactColimitsOfShape f)
     have he (i : J) : colimit.ι _ i ≫ e.hom = β.app i :=
@@ -261,7 +262,7 @@ private noncomputable def cartesianDiagramColimitEquivalence
 
 attribute [local instance] bigFppfOver_subcanonical
 
-attribute [local instance] Sheaf.sheafifiedYoneda_full Sheaf.sheafifiedYoneda_faithful
+attribute [local instance] CategoryTheory.Sheaf.sheafifiedYoneda_full CategoryTheory.Sheaf.sheafifiedYoneda_faithful
 
 /-- View each ideal in the chosen basis as an object of the canonical weak
 ideal index from the presenting ring data. -/
@@ -379,3 +380,4 @@ end FiniteTypeAlgebraSystem
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

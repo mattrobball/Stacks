@@ -36,15 +36,17 @@ and the affine case of Stacks 0DPB is
 * [Stacks Project, Tag 0D31](https://stacks.math.columbia.edu/tag/0D31)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModuleBase
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
 open ProjectiveQuot ProjectiveQuotOverSpace
 
@@ -77,7 +79,7 @@ theorem isProperAlgebraicSpaceOver_hilbertPolynomialQuot_of_isRelativelyAmple
       (productFst n (schemeSpace W)) (twistingModuleBase B n))
     (fun n W => isoReadingTwistingModuleIso n W)
     (fun n W hW G hG hGft _P' _p' hP' =>
-      have : IsAffine ((BigFppfOver.toScheme B integerBase B.contains_integerBase).obj W) := hW
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase B.contains_integerBase).obj W) := hW
       isRepresentedProper_hilbertPolynomialQuot_twistingModule_of_affine
         (situation n (schemeSpace W) G hG) (situationFrame n (schemeSpace W) G hG) (Iso.refl _)
         hGft hP')
@@ -85,3 +87,4 @@ theorem isProperAlgebraicSpaceOver_hilbertPolynomialQuot_of_isRelativelyAmple
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

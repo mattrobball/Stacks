@@ -53,11 +53,13 @@ over an arbitrary base category and apply in particular to `AlgebraicGeometry.Bi
 * [Stacks Project, Tag 06WZ](https://stacks.math.columbia.edu/tag/06WZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -65,9 +67,9 @@ universe u
 scheme has fibre products. -/
 @[stacks 06WY "part (1)"]
 theorem hasPullbacks_of_isFiberedInGroupoids
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type*} [Category 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) :
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     HasPullbacks 𝒳 :=
   @hasPullbacks_of_hasLimit_cospan _ _ fun {_ _ _} {f g} => hp.hasPullback p f g
 
@@ -116,7 +118,7 @@ variable {A B C : Type*} [Category A] [Category B] [Category C]
 
 /-- A monomorphism of a category fibred in groupoids has monic image in the base: lifting the
 two competing base morphisms and using the fill-in axiom identifies them already upstairs. -/
-theorem mono_map_of_mono (p : A ⥤ C) (hp : p.IsFiberedInGroupoids) {x y : A} (f : x ⟶ y)
+theorem mono_map_of_mono (p : A ⥤ C) (hp : (Functor.IsFiberedInGroupoids p)) {x y : A} (f : x ⟶ y)
     [Mono f] : Mono (p.map f) := by
   refine ⟨fun {z} a b hab => ?_⟩
   obtain ⟨x₁, m₁, hm₁⟩ := hp.exists_lift a x rfl
@@ -159,7 +161,7 @@ theorem forkMap_condition (F : A ⥤ B) {X Y : A} {f g : X ⟶ Y} (t : Fork f g)
 /-- A faithful functor between two categories fibred in groupoids over a common base carries
 an equalizer fork to an equalizer fork. -/
 noncomputable def isLimitForkMap (F : A ⥤ B) (p : A ⥤ C) (q : B ⥤ C) (h : F ⋙ q = p)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (Functor.IsFiberedInGroupoids p)) (hq : (Functor.IsFiberedInGroupoids q))
     [Functor.Faithful F] {X Y : A} {f g : X ⟶ Y} (t : Fork f g) (ht : IsLimit t) :
     IsLimit (Fork.ofι (F.map t.ι) (forkMap_condition F t)) := by
   refine Fork.IsLimit.mk' _ fun s => ?_
@@ -239,3 +241,4 @@ end Equalizers
 end CategoryTheory.CatFiberedInGroupoids
 
 end
+end Stacks

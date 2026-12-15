@@ -159,14 +159,16 @@ the triangle consumes.
 * [Stacks Project, Tag 08SE](https://stacks.math.columbia.edu/tag/08SE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Opposite Simplicial
-open AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor Opposite Simplicial
+open _root_.AlgebraicTopology
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {A : Type u} [CommRing A] {B C : CommAlgCat.{u} A}
 
@@ -216,7 +218,7 @@ theorem trivialKanFibrations_baseChangedStandardResolution (f : B ⟶ C)
     ext n x
     rfl
   exact hforget ▸
-    SimplicialObject.trivialKanFibrations_whiskerRight_forget_of_surjective_of_quasiIso _
+    CategoryTheory.SimplicialObject.trivialKanFibrations_whiskerRight_forget_of_surjective_of_quasiIso _
       (fun n => surjective_baseChangedStandardResolution_hom f n)
 
 /-- **`Q̄_• = Q_• ⊗_{P_•} B` is a resolution of `C` over `B`, granted that its augmentation is a
@@ -358,7 +360,7 @@ theorem trivialKanFibrations_baseChangedStandardResolution_of_quasiIso_leg
 
 attribute [local instance] HasDerivedCategory.standard
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- **Stacks Project, Tag 08QX, under one carried hypothesis.** The fundamental triangle
 
 `L_{B/A} ⊗^𝐋_B C ⟶ L_{C/A} ⟶ L_{C/B} ⟶ (L_{B/A} ⊗^𝐋_B C)[1]`
@@ -386,3 +388,4 @@ end Tower
 end CommAlgCat
 
 end
+end Stacks

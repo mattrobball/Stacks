@@ -42,9 +42,10 @@ finite type modulo `I`, presented as `B = A⟨x₁, …, x_r⟩/J`.  Suppose giv
 * [Stacks Project, Tag 0ALR](https://stacks.math.columbia.edu/tag/0ALR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MvPolynomial
+open _root_.CategoryTheory _root_.MvPolynomial
 
 namespace Rig
 
@@ -167,7 +168,7 @@ end MultiSmooth
 
 section FactorizationTransfer
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- A chain map of two-term complexes which is bijective in both degrees carries a
 factorization of multiplication by a scalar through the differential of its source to one
@@ -248,7 +249,7 @@ private theorem smul_ext_one_of_factorization_differential
     (h : (Fin P.variableCount → B.carrier) →ₗ[B.carrier] P.extension.Cotangent)
     (hh : h ∘ₗ (completedNaiveCotangentComplex B P).differential = y • LinearMap.id) :
     ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext
+      (ξ : CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (completedNaiveCotangentComplex B P).cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       y • ξ = 0 := by
@@ -323,7 +324,7 @@ public theorem smul_ext_one_multiJacobianCompletedPresentation_eq_zero (hm : m �
     (hI : I = Ideal.span (Set.range a)) (y : A)
     (hy : y ∈ I ^ (1 + t * ((t + 1) * c - 1)))
     (N : ModuleCat.{u} (adicCompletionObj I (B := MultiJacobianAlgebra hm f a c)).carrier)
-    (ξ : DerivedCategory.Ext
+    (ξ : CategoryTheory.DerivedCategory.Ext
       (DerivedCategory.Q.obj (completedNaiveCotangentComplex
         (adicCompletionObj I (B := MultiJacobianAlgebra hm f a c))
         (multiJacobianCompletedPresentation I hm f a c)).cochainComplex)
@@ -702,7 +703,7 @@ public theorem exists_finiteType_algEquiv_adicCompletion_of_jacobianChart
   obtain ⟨c₂, hc₂⟩ := hconormal C φ hφsurj hBsmooth
     (isRigSmooth_adicCompletionObj_of_smoothAwayFrom I
       (smoothAwayFrom_multiJacobianAlgebra hm f' agen c₁ hagen.symm))
-  exact _root_.exists_finiteType_algEquiv_adicCompletion_of_cotangent_annihilated A C B.carrier I
+  exact exists_finiteType_algEquiv_adicCompletion_of_cotangent_annihilated A C B.carrier I
     φ hφsurj c₂ hc₂
 
 end Main
@@ -710,3 +711,4 @@ end Main
 end Rig
 
 end
+end Stacks

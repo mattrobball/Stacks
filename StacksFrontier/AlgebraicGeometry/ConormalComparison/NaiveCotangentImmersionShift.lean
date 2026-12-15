@@ -82,7 +82,7 @@ noncomputable section
 namespace CategoryTheory.Limits
 
 /-- A morphism between two zero objects is an isomorphism. -/
-theorem isIso_of_isZero_of_isZero {C : Type*} [Category C] [HasZeroObject C] {A B : C}
+theorem _root_.Stacks.CategoryTheory.Limits.isIso_of_isZero_of_isZero {C : Type*} [Category C] [HasZeroObject C] {A B : C}
     (hA : IsZero A) (hB : IsZero B) (f : A ⟶ B) : IsIso f := by
   have h : f = (hA.isoZero ≪≫ hB.isoZero.symm).hom := hA.eq_of_src _ _
   rw [h]

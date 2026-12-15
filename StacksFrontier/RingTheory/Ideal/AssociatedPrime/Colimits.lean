@@ -55,11 +55,12 @@ AB4 follows from AB5, so colimits over `J` are exact.
 * [Stacks Project, Tag 04B0](https://stacks.math.columbia.edu/tag/04B0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u u₁ v₁
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 section Pushout
 
@@ -169,7 +170,7 @@ private lemma isFiltered_of_isPreconnected {K : Type u₁} [Category.{v₁} K] [
     (hspan : ∀ ⦃x y z : K⦄ (a : x ⟶ y) (b : x ⟶ z), ∃ (t : K) (c : y ⟶ t) (d : z ⟶ t),
       a ≫ c = b ≫ d)
     (hpar : ∀ ⦃x y : K⦄ (a b : x ⟶ y), ∃ (z : K) (c : y ⟶ z), a ≫ c = b ≫ c) : IsFiltered K where
-  cocone_objs x y := exists_cocone_of_zigzag hspan (isPreconnected_zigzag x y)
+  cocone_objs x y := CategoryTheory.exists_cocone_of_zigzag hspan (isPreconnected_zigzag x y)
   cocone_maps := hpar
 
 /-- The objects of a connected component are closed under zigzags. -/
@@ -300,3 +301,4 @@ theorem CategoryTheory.hasExactColimitsOfShape_of_isPseudofiltered {C : Type u}
   exact HasExactColimitsOfShape.of_domain_equivalence C decomposedEquiv
 
 end
+end Stacks

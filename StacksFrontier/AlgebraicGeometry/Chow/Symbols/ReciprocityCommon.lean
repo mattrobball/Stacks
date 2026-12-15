@@ -32,11 +32,13 @@ The second concerns a pair of endomorphisms `f, g` of a module with `range f = k
 it has finite length and multiplicity zero.
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -179,3 +181,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

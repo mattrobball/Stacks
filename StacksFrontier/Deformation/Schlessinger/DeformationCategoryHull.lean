@@ -47,9 +47,10 @@ objects of `𝓕`, not in the morphism universe of `𝒞_Λ`.
 * [Stacks Project, Tag 06JM](https://stacks.math.columbia.edu/tag/06JM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation
 
@@ -223,3 +224,4 @@ end Classical
 end Deformation
 
 end
+end Stacks

@@ -38,15 +38,17 @@ hypothesis at all, and it records the finiteness properties of that relative spe
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X : AlgebraicSpaces B S hS}
 
@@ -60,7 +62,7 @@ theorem AlgebraSheaf.sectionsBelowCutoff_of_isFiniteType
       (A.right.obj ⋙ CategoryTheory.forget CommRingCat.{u}) :=
     (isSheaf_iff_isSheaf_of_type _ _).1
       (GrothendieckTopology.HasSheafCompose.isSheaf _ A.right.property)
-  set μ : Cardinal.{u} := (chartScheme V).size with hμ
+  set μ : Cardinal.{u} := (AlgebraicGeometry.Scheme.size (chartScheme V)) with hμ
   have hμ0 : ℵ₀ ≤ μ := Scheme.aleph0_le_size _
   have hμc : μ < B.cutoff := SmallEtale.contains_chartScheme B S hS X.obj V
   let r : A.right.obj.obj (op V) → ∀ O : (chartScheme V).affineOpens,
@@ -85,7 +87,7 @@ theorem AlgebraSheaf.sectionsBelowCutoff_of_isFiniteType
     have : Algebra.FiniteType
         (↥((structureSheaf B S hS X.obj X.property).obj.obj (op (openChart B S hS X.obj V O.val))))
         (↥(A.right.obj.obj (op (openChart B S hS X.obj V O.val)))) := hf
-    exact (mk_le_of_algebra_finiteType
+    exact (Cardinal.mk_le_of_algebra_finiteType
         (↥((structureSheaf B S hS X.obj X.property).obj.obj (op (openChart B S hS X.obj V O.val))))
         (↥(A.right.obj.obj (op (openChart B S hS X.obj V O.val))))).trans (max_le hμ0
       ((Scheme.mk_sections_coe_opens (chartScheme V) O.val).le.trans
@@ -178,12 +180,12 @@ chart is integral.** -/
 theorem AlgebraSheaf.isIntegral_of_isIntegral_affineChart (C : QuasicoherentAlgebra B S hS X)
     (hC : C.obj.IsFiniteType) {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ X.obj}
     (hqs : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hqe : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (hint : RingHom.IsIntegral (C.obj.algebraMap (op ⟨CostructuredArrow.mk q, hqe⟩))) :
     C.obj.IsIntegral := by
   let C0 : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk q, hqe⟩
@@ -257,3 +259,4 @@ end Lift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

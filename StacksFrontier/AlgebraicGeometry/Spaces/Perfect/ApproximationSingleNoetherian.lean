@@ -27,6 +27,7 @@ approximation holds for the triple `(X, 𝓕, m)` in the sense of Stacks 08HI.  
 * [Stacks Project, Tag 08IK](https://stacks.math.columbia.edu/tag/08IK)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -36,11 +37,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -48,16 +50,16 @@ attribute [local instance 10000] HasDerivedCategory.standard smallEtaleRingedSit
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Approximation of a module of finite type on a Noetherian algebraic space.**  Let `X` be a
 Noetherian algebraic space and `𝓕` a quasi-coherent `𝒪_X`-module of finite type.  For every integer
 `m` some perfect object `P` of `D(𝒪_X)` maps to `𝓕[0]` by a map inducing isomorphisms on `Hⁱ` for
 `i > m` and a surjection on `Hᵐ`. -/
 theorem exists_perfect_approximation_singleFunctor_of_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (hXN : IsNoetherian B S hS hZ X.obj) (F : Modules.{u, u} B S hS X.obj X.property)
-    [hFq : F.IsQuasicoherentOnSite] (hFt : SheafOfModules.IsFiniteTypeOnSite F) (m : ℤ) :
+    [hFq : (SheafOfModules.IsQuasicoherentOnSite F)] (hFt : SheafOfModules.IsFiniteTypeOnSite F) (m : ℤ) :
     ∃ (P : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
       (_ : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect P)
       (α : P ⟶ (DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).obj F),
@@ -66,7 +68,7 @@ theorem exists_perfect_approximation_singleFunctor_of_isNoetherian
             i).map α)) ∧
       Epi ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) m).map α) := by
   have : Fact (HasEtaleLocalProperty B S hS X.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hXN.2.2⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hXN.2.2⟩
   have hFc : IsCoherent B S hS X.obj X.property F :=
     (isCoherent_iff_isQuasicoherentOnSite_and_isFiniteType B S hS X.obj X.property F).2
       ⟨hFq, Stacks.SheafOfModules.presheafIsFiniteType_of_isFiniteTypeOnSite F hFt⟩
@@ -99,3 +101,4 @@ theorem exists_perfect_approximation_singleFunctor_of_isNoetherian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -55,6 +55,7 @@ declaration rather than on an alias.  The adjunction is produced from a hom-set 
 * [Stacks Project, Tag 0D2F](https://stacks.math.columbia.edu/tag/0D2F)
 -/
 
+namespace Stacks
 section
 
 open Submodule LinearEquiv
@@ -640,3 +641,4 @@ end MilnorPatching
 end
 
 end
+end Stacks

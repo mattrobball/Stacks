@@ -94,15 +94,17 @@ derived category is left free.
 * [Stacks Project, Tag 0BCI](https://stacks.math.columbia.edu/tag/0BCI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d w w'
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- The `𝒪_{X, x}`-module structure on the stalk at `x` of an `𝒪_X`-module. This is Mathlib's
 presheaf-of-modules stalk-module instance, named because instance search does not fire through
@@ -318,19 +320,19 @@ local-ring hypothesis are stated. They agree through `SemilinearStalk.commStalkR
 
 /-- The stalk of the structure sheaf of rings at a point, as a (not necessarily commutative)
 ring. This is the ring over which the stalk functor on sheaves of modules is stated. -/
-abbrev ringCatStalk (X : RingedSpace.{u, u}) (x : X.carrier) : Type u :=
+abbrev ringCatStalk (X : AlgebraicGeometry.RingedSpace.{u, u}) (x : X.carrier) : Type u :=
   ToType (TopCat.Presheaf.stalk (C := RingCat.{u}) (structureSheafOfRings X).obj x)
 
 /-- Taking the stalk at a point of an `𝒪_X`-module, as an exact functor to modules over the
 `RingCat`-valued stalk of the structure sheaf of rings. -/
-abbrev moduleStalkFunctor (X : RingedSpace.{u, u}) (x : X.carrier) :
+abbrev moduleStalkFunctor (X : AlgebraicGeometry.RingedSpace.{u, u}) (x : X.carrier) :
     OXMod.{u, u} X ⥤ ModuleCat.{u} (TopCat.Presheaf.stalk (C := RingCat.{u})
       (structureSheafOfRings X).obj x) :=
   AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafOfRings X) x
 
 /-- The comparison isomorphism between the `RingCat`-valued and the `CommRingCat`-valued stalk
 of the structure sheaf at a point. -/
-def ringCatStalkEquiv (X : RingedSpace.{u, u}) (x : X.carrier) :
+def ringCatStalkEquiv (X : AlgebraicGeometry.RingedSpace.{u, u}) (x : X.carrier) :
     ringCatStalk X x ≃+* ToType (X.presheaf.stalk x) :=
   SemilinearStalk.commStalkRingEquiv X.presheaf x
 
@@ -734,3 +736,4 @@ theorem isOpen_cohomologyFiniteFreeLocus
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

@@ -45,15 +45,17 @@ them has to respect.
 * [Stacks Project, Tag 040Q](https://stacks.math.columbia.edu/tag/040Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.SheafOfModules (IsInvertible)
 open Stacks.SheafOfModules.Picard (PicardGroup classOf classOf_eq_classOf_iff classOf_tensor)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The pairs coming from a global unit -/
 
@@ -62,8 +64,8 @@ unit to the structure sheaf trivialized by that unit. The global units are writt
 as for `AlgebraicGeometry.kummerBoundaryHom`; additivity is
 `AlgebraicGeometry.pairIsoTensorPairUnitPair`, that the tensor product of two unit pairs is the
 unit pair of the product of the two units. -/
-def unitPairHom (S : Scheme.{u}) (n : ℕ) :
-    Additive (Scheme.Γ.obj (op S))ˣ →+ PairClasses S n where
+def unitPairHom (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) :
+    Additive (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ →+ PairClasses S n where
   toFun f := pairClass (unitPair S n (Additive.toMul f))
   map_zero' := rfl
   map_add' f g :=
@@ -71,24 +73,24 @@ def unitPairHom (S : Scheme.{u}) (n : ℕ) :
       ⟨pairIsoTensorPairUnitPair (Additive.toMul f) (Additive.toMul g)⟩).symm
 
 /-- The unit-pair homomorphism sends a global unit to the class of its unit pair. -/
-theorem unitPairHom_apply (S : Scheme.{u}) (n : ℕ) (f : (Scheme.Γ.obj (op S))ˣ) :
+theorem unitPairHom_apply (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (f : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ) :
     unitPairHom S n (Additive.ofMul f) = pairClass (unitPair S n f) := rfl
 
 /-- **Two global units have the same class of pairs exactly when they differ by an `n`-th
 power.** -/
-theorem unitPairHom_eq_iff (S : Scheme.{u}) (n : ℕ)
-    (f g : Additive (Scheme.Γ.obj (op S))ˣ) :
+theorem unitPairHom_eq_iff (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ)
+    (f g : Additive (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ) :
     unitPairHom S n f = unitPairHom S n g ↔
-      ∃ u : (Scheme.Γ.obj (op S))ˣ,
+      ∃ u : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ,
         Additive.toMul f = u ^ n * Additive.toMul g :=
   (pairClass_eq_iff _ _).trans (pairIso_unitPair_iff S n _ _)
 
 /-- **The kernel of the unit-pair homomorphism is the `n`-th powers of the global units**, so its
 image is the global units modulo `n`-th powers. -/
-theorem unitPairHom_eq_zero_iff (S : Scheme.{u}) (n : ℕ)
-    (f : Additive (Scheme.Γ.obj (op S))ˣ) :
+theorem unitPairHom_eq_zero_iff (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ)
+    (f : Additive (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ) :
     unitPairHom S n f = 0 ↔
-      ∃ u : (Scheme.Γ.obj (op S))ˣ, Additive.toMul f = u ^ n := by
+      ∃ u : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ, Additive.toMul f = u ^ n := by
   refine Iff.trans (unitPairHom_eq_iff S n f 0) (exists_congr fun u => ?_)
   rw [toMul_zero, mul_one]
 
@@ -97,7 +99,7 @@ theorem unitPairHom_eq_zero_iff (S : Scheme.{u}) (n : ℕ)
 /-- The Picard class of the invertible sheaf of a pair, read on isomorphism classes of pairs: an
 isomorphism of pairs is in particular an isomorphism of the invertible sheaves, so the Picard
 class is the same. -/
-def pairSheafClass (S : Scheme.{u}) (n : ℕ) :
+def pairSheafClass (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) :
     PairClasses S n → PicardGroup S.presheaf (ringSheafCond S) :=
   Quotient.lift (fun P => classOf S.presheaf (ringSheafCond S) P.sheaf P.invertible) (by
     rintro P Q ⟨φ⟩
@@ -108,7 +110,7 @@ def pairSheafClass (S : Scheme.{u}) (n : ℕ) :
 only the invertible sheaf. It is additive because addition in the Picard group is the tensor
 product sheaf, which is `Stacks.SheafOfModules.Picard.classOf_tensor` of Tag 01CX, and the
 invertible sheaf of a tensor product of pairs is the tensor product sheaf. -/
-def pairSheafClassHom (S : Scheme.{u}) (n : ℕ) :
+def pairSheafClassHom (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) :
     PairClasses S n →+ PicardGroup S.presheaf (ringSheafCond S) where
   toFun := pairSheafClass S n
   map_zero' := classOf_unit_eq_zero S
@@ -119,14 +121,14 @@ def pairSheafClassHom (S : Scheme.{u}) (n : ℕ) :
 
 /-- The Picard-class homomorphism sends the class of a pair to the Picard class of its
 invertible sheaf. -/
-theorem pairSheafClassHom_pairClass (S : Scheme.{u}) (n : ℕ) (P : TrivializedPower S n) :
+theorem pairSheafClassHom_pairClass (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (P : TrivializedPower S n) :
     pairSheafClassHom S n (pairClass P) =
       classOf S.presheaf (ringSheafCond S) P.sheaf P.invertible := rfl
 
 /-- The composite of the two homomorphisms is zero: a pair coming from a global unit has the
 structure sheaf as its invertible sheaf. -/
-theorem pairSheafClassHom_unitPairHom (S : Scheme.{u}) (n : ℕ)
-    (f : Additive (Scheme.Γ.obj (op S))ˣ) :
+theorem pairSheafClassHom_unitPairHom (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ)
+    (f : Additive (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ) :
     pairSheafClassHom S n (unitPairHom S n f) = 0 := classOf_unit_eq_zero S
 
 /-- **Stacks Project, Tag 040Q, exactness in the middle of the pair side.** A class of pairs has
@@ -138,9 +140,9 @@ isomorphic to the structure sheaf is isomorphic to a unit pair. -/
 the kernel of the homomorphism from the isomorphism classes of pairs to the Picard group is the \
 image of the homomorphism from the global units; neither the cohomology group nor the \
 comparison with it occurs"]
-theorem pairSheafClassHom_eq_zero_iff (S : Scheme.{u}) (n : ℕ) (x : PairClasses S n) :
+theorem pairSheafClassHom_eq_zero_iff (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (x : PairClasses S n) :
     pairSheafClassHom S n x = 0 ↔
-      ∃ f : Additive (Scheme.Γ.obj (op S))ˣ, unitPairHom S n f = x := by
+      ∃ f : Additive (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ, unitPairHom S n f = x := by
   refine Quotient.inductionOn x fun P => ?_
   constructor
   · intro h
@@ -158,7 +160,7 @@ classes of pairs. -/
 @[stacks 040Q "the image of the homomorphism from the isomorphism classes of pairs to the \
 Picard group is exactly the n-torsion, as abelian groups; this is the surjectivity half of the \
 pair side of the extension, and the cohomology group does not occur"]
-theorem exists_pairSheafClassHom_eq_iff (S : Scheme.{u}) (n : ℕ)
+theorem exists_pairSheafClassHom_eq_iff (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ)
     (c : PicardGroup S.presheaf (ringSheafCond S)) :
     (∃ x : PairClasses S n, pairSheafClassHom S n x = c) ↔ n • c = 0 := by
   refine Iff.trans ⟨?_, ?_⟩ (exists_trivializedPower_classOf_iff S n c)
@@ -170,3 +172,4 @@ theorem exists_pairSheafClassHom_eq_iff (S : Scheme.{u}) (n : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

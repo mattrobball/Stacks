@@ -99,17 +99,19 @@ case `a = 0` over a field.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Duality (singleQuasiCoherent)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **`Hᵃ(K⟦n⟧) ≅ H^{n+a}(K)`** on the derived category of an abelian category, as a natural
 isomorphism of functors. The homology functors form a shift sequence
@@ -134,8 +136,8 @@ implementation notes of `…/Homology/PseudoCoherentRelative/TildeOpenImmersion.
 def derivedTildeSingleIso (R : CommRingCat.{u}) (M : ModuleCat.{u} R) (m : ℤ) :
     ((derivedTilde R).obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) m).obj M)).obj ≅
-      (DerivedCategory.singleFunctor (Spec R).Modules m).obj ((tilde.functor R).obj M) :=
-  (derivedTildeCompι R).app _ ≪≫ ((tilde.functor R).mapDerivedCategorySingleFunctor m).app M
+      (DerivedCategory.singleFunctor (AlgebraicGeometry.Spec R).Modules m).obj ((AlgebraicGeometry.tilde.functor R).obj M) :=
+  (derivedTildeCompι R).app _ ≪≫ ((AlgebraicGeometry.tilde.functor R).mapDerivedCategorySingleFunctor m).app M
 
 namespace RationalSingularitySituation
 
@@ -168,10 +170,10 @@ def baseDualizingComplexShiftIso (ωA : ModuleCat.{u} S.A) :
   (ObjectProperty.fullyFaithfulι _).preimageIso
     (((ObjectProperty.ι _).commShiftIso
         (Dualizing.localRingDimension S.A : ℤ)).app (S.baseDualizingComplex ωA) ≪≫
-      ((DerivedCategory.singleFunctors (Spec (CommRingCat.of S.A)).Modules).shiftIso
+      ((DerivedCategory.singleFunctors (AlgebraicGeometry.Spec (CommRingCat.of S.A)).Modules).shiftIso
           (Dualizing.localRingDimension S.A : ℤ)
           (-(Dualizing.localRingDimension S.A : ℤ)) 0 (by omega)).app
-        ((tilde.functor (CommRingCat.of S.A)).obj ωA) ≪≫
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of S.A)).obj ωA) ≪≫
       (derivedTildeSingleIso (CommRingCat.of S.A) ωA
         (-(Dualizing.localRingDimension S.A : ℤ))).symm)
 
@@ -196,7 +198,7 @@ theorem nonempty_homology_twistedInverseImage_relativeDualizingComplex_iso_duali
       ((@DerivedCategory.singleFunctor (ModuleCat.{u} S.A) _ _
         (HasDerivedCategory.standard (ModuleCat.{u} S.A)) n).obj ωA))
     (m : ℤ) (hm : (Dualizing.localRingDimension S.A : ℤ) = m + 1) :
-    letI : IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
+    letI : AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
       (cohenMacaulayCurveSituationExceptionalDivisor S).proper
     letI := BlowUpDualizing.compactSpace_blowUpScheme S
     letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
@@ -208,7 +210,7 @@ theorem nonempty_homology_twistedInverseImage_relativeDualizingComplex_iso_duali
           ((rationalSingularitySituationBlowUp S).relativeDualizingComplex ωA)).obj ≅
       Stacks.Duality.dualizingSheafOverField
         (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))) := by
-  let : IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
+  let : AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
     (cohenMacaulayCurveSituationExceptionalDivisor S).proper
   let := BlowUpDualizing.compactSpace_blowUpScheme S
   let := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
@@ -261,7 +263,7 @@ theorem nonempty_homologyOne_twistedInverseImage_relativeDualizingComplex_iso_du
     (hn : @Dualizing.IsDualizingComplex S.A _ _ (HasDerivedCategory.standard (ModuleCat.{u} S.A))
       ((@DerivedCategory.singleFunctor (ModuleCat.{u} S.A) _ _
         (HasDerivedCategory.standard (ModuleCat.{u} S.A)) n).obj ωA)) :
-    letI : IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
+    letI : AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
       (cohenMacaulayCurveSituationExceptionalDivisor S).proper
     letI := BlowUpDualizing.compactSpace_blowUpScheme S
     letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
@@ -296,10 +298,10 @@ theorem nonempty_homologyOne_twistedInverseImage_iso_dualizingSheaf_of_dualizing
       ((@DerivedCategory.singleFunctor (ModuleCat.{u} S.A) _ _
         (HasDerivedCategory.standard (ModuleCat.{u} S.A)) n).obj ωA))
     (ωX : (BlowUpDualizing.blowUpScheme S.A).Modules) (hq : ωX.IsQuasicoherent)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         BlowUpDualizing.isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX) :
-    letI : IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
+    letI : AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
       (cohenMacaulayCurveSituationExceptionalDivisor S).proper
     letI := BlowUpDualizing.compactSpace_blowUpScheme S
     letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
@@ -311,12 +313,12 @@ theorem nonempty_homologyOne_twistedInverseImage_iso_dualizingSheaf_of_dualizing
           (singleQuasiCoherent ωX hq 0)).obj ≅
       Stacks.Duality.dualizingSheafOverField
         (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))) := by
-  let : IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
+  let : AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
     (cohenMacaulayCurveSituationExceptionalDivisor S).proper
   let := BlowUpDualizing.compactSpace_blowUpScheme S
   let := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
     (BlowUpDualizing.exceptionalImmersion S.A)
-  let : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+  let : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
     BlowUpDualizing.isLocallyNoetherian_blowUpScheme S.A
   obtain ⟨e⟩ :=
     S.nonempty_homologyOne_twistedInverseImage_relativeDualizingComplex_iso_dualizingSheaf ωA n hn
@@ -336,3 +338,4 @@ end RationalSingularitySituation
 end AlgebraicGeometry
 
 end
+end Stacks

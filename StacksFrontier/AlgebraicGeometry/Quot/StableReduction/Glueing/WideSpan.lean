@@ -30,6 +30,7 @@ transition passes through `W`. This generalises the two-member glueing
 * `AlgebraicGeometry.WideSpanGlue.ι_desc`: the descended morphism restricts to the given ones.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -37,31 +38,32 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.WideSpanGlue
+open scoped _root_.AlgebraicGeometry
 
-variable {J : Type u} {W : Scheme.{u}} (X : J → Scheme.{u}) (g : ∀ i, W ⟶ X i)
-  [∀ i, IsOpenImmersion (g i)]
+variable {J : Type u} {W : AlgebraicGeometry.Scheme.{u}} (X : J → AlgebraicGeometry.Scheme.{u}) (g : ∀ i, W ⟶ X i)
+  [∀ i, AlgebraicGeometry.IsOpenImmersion (g i)]
 
 /-- The wide span `W ⟶ Xᵢ`, as a diagram of shape `WidePushoutShape J`. -/
-def diagram : WidePushoutShape J ⥤ Scheme.{u} :=
+def diagram : WidePushoutShape J ⥤ AlgebraicGeometry.Scheme.{u} :=
   WidePushoutShape.wideSpan W X g
 
 /-- Every morphism of the wide span `W ⟶ Xᵢ` is an open immersion. -/
 instance isOpenImmersion_diagram_map :
-    ∀ {i j : WidePushoutShape J} (f : i ⟶ j), IsOpenImmersion ((diagram X g).map f) := by
+    ∀ {i j : WidePushoutShape J} (f : i ⟶ j), AlgebraicGeometry.IsOpenImmersion ((diagram X g).map f) := by
   intro i j f
   cases f with
-  | id => exact inferInstanceAs (IsOpenImmersion (𝟙 _))
+  | id => exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (𝟙 _))
   | init i => dsimp [diagram]; infer_instance
 
 /-- The scheme obtained by glueing the `Xᵢ` along the common open subscheme `W`. -/
-def glued : Scheme.{u} := colimit (diagram X g)
+def glued : AlgebraicGeometry.Scheme.{u} := colimit (diagram X g)
 
 /-- The `i`-th chart of the glueing. -/
 def ι (i : J) : X i ⟶ glued X g := colimit.ι (diagram X g) (some i)
 
 /-- Every chart `Xᵢ ⟶ glued X g` is an open immersion. -/
-instance isOpenImmersion_ι (i : J) : IsOpenImmersion (ι X g i) :=
-  inferInstanceAs (IsOpenImmersion (colimit.ι (diagram X g) (some i)))
+instance isOpenImmersion_ι (i : J) : AlgebraicGeometry.IsOpenImmersion (ι X g i) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (colimit.ι (diagram X g) (some i)))
 
 /-- The chart of the common open subscheme factors through every chart. -/
 theorem ι_none_eq (i : J) : colimit.ι (diagram X g) none = g i ≫ ι X g i :=
@@ -74,7 +76,7 @@ theorem glue_condition (i j : J) : g i ≫ ι X g i = g j ≫ ι X g j :=
 
 /-- **The charts cover the glued scheme**, as soon as there is at least one chart. -/
 theorem ι_jointly_surjective [Nonempty J] (x : glued X g) : ∃ (i : J) (y : X i), ι X g i y = x := by
-  obtain ⟨i, y, hy⟩ := Scheme.IsLocallyDirected.ι_jointly_surjective (diagram X g) x
+  obtain ⟨i, y, hy⟩ := AlgebraicGeometry.Scheme.IsLocallyDirected.ι_jointly_surjective (diagram X g) x
   match i with
   | none =>
     obtain ⟨i₀⟩ := ‹Nonempty J›
@@ -85,7 +87,7 @@ theorem ι_jointly_surjective [Nonempty J] (x : glued X g) : ∃ (i : J) (y : X 
 
 section Desc
 
-variable {T : Scheme.{u}} (q : ∀ i, X i ⟶ T) (q₀ : W ⟶ T) (hq : ∀ i, g i ≫ q i = q₀)
+variable {T : AlgebraicGeometry.Scheme.{u}} (q : ∀ i, X i ⟶ T) (q₀ : W ⟶ T) (hq : ∀ i, g i ≫ q i = q₀)
 
 /-- The cocone on the wide span given by a family of morphisms restricting to `q₀` on `W`. -/
 def cocone : Cocone (diagram X g) where
@@ -114,3 +116,4 @@ end Desc
 end AlgebraicGeometry.WideSpanGlue
 
 end
+end Stacks

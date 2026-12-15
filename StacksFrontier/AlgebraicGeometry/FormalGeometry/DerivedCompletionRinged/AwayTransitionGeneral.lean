@@ -55,16 +55,18 @@ structure sheaf of a ringed site at a global section, and the source states none
 * [Stacks Project, Tag 099B](https://stacks.math.columbia.edu/tag/099B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
-  {h h' : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
+  {h h' : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})}
 
 /-- **The general-section form of `isIso_awayTransition_of_isUnit`.** A map `𝒪_h ⟶ 𝒪_{h'}` of
 sheaves of rings over `𝒪` is invertible as soon as every power of `h'` is already invertible in
@@ -76,7 +78,7 @@ theorem isIso_of_toAwaySheaf_comp (φ : awaySheaf h ⟶ awaySheaf h')
       IsUnit (((toAwaySheaf h).hom.app U).hom (globalSectionVal h' U ^ n))) :
     IsIso φ := by
   obtain ⟨ψ, hψ, -⟩ := existsUnique_lift_toAwaySheaf h' (awaySheaf h) (toAwaySheaf h) hu
-  have key : ∀ (k : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  have key : ∀ (k : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
       (χ : awaySheaf k ⟶ awaySheaf k), toAwaySheaf k ≫ χ = toAwaySheaf k → χ = 𝟙 _ := by
     intro k χ hχ
     obtain ⟨_, -, huniq⟩ := existsUnique_lift_toAwaySheaf k (awaySheaf k) (toAwaySheaf k)
@@ -96,7 +98,7 @@ def awayModuleMapOfComp (φ : awaySheaf h ⟶ awaySheaf h')
 /-- For `S ⊆ T` the transition map of the Čech system is this general map, at the ring map chosen
 by the universal property. -/
 theorem awayModuleTransition_eq_awayModuleMapOfComp {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     {S T : Finset (Fin r)} (hST : S ⊆ T) :
     awayModuleTransition X f hST =
       awayModuleMapOfComp X (awayTransition f hST) (toAwaySheaf_comp_awayTransition f hST) :=
@@ -138,7 +140,7 @@ theorem bijective_smul_awayModule_of_isUnit (U : X.Cᵒᵖ) (n : ℕ)
 factors through `𝒪_h`, then every section invertible in `𝒪_h` is invertible in `𝒪_{h'}`. -/
 theorem isUnit_toAwaySheaf_of_comp (φ : awaySheaf h ⟶ awaySheaf h')
     (hφ : toAwaySheaf h ≫ φ = toAwaySheaf h')
-    {k : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})} (U : X.Cᵒᵖ) (n : ℕ)
+    {k : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})} (U : X.Cᵒᵖ) (n : ℕ)
     (hu : IsUnit (((toAwaySheaf h).hom.app U).hom (globalSectionVal k U ^ n))) :
     IsUnit (((toAwaySheaf h').hom.app U).hom (globalSectionVal k U ^ n)) := by
   have heq : ((toAwaySheaf h').hom.app U).hom (globalSectionVal k U ^ n) =
@@ -150,3 +152,4 @@ theorem isUnit_toAwaySheaf_of_comp (φ : awaySheaf h ⟶ awaySheaf h')
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

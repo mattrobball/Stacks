@@ -38,13 +38,15 @@ choosing a field-valued representative of a point of the source chart.
 * [Stacks Project, Tag 0E0V](https://stacks.math.columbia.edu/tag/0E0V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A flat morphism of algebraic spaces over `S` which is locally of finite presentation
 admits, over a given surjective étale chart `q` of its target, a compatible surjective étale
@@ -52,23 +54,23 @@ chart `p` of its source whose presenting morphism `h` of the site is again flat 
 of finite presentation, and the Cohen–Macaulay locus of `h` is the preimage under `p` of the
 Cohen–Macaulay locus of the given morphism. -/
 theorem exists_etale_presentation_cohenMacaulayLocus
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hf_flat : IsFlat B S hS f)
     (hf_lfp : IsLocallyOfFinitePresentation B S hS f)
     (V : BigFppfOver B S hS) (q : yoneda.obj V ⟶ Y)
     (hq_surjective : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hq_etale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q) :
     ∃ (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ X) (h : U ⟶ V),
       p ≫ f = yoneda.map h ≫ q ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p ∧
       IsFlat B S hS (yoneda.map h) ∧
       IsLocallyOfFinitePresentation B S hS (yoneda.map h) ∧
@@ -88,3 +90,4 @@ theorem exists_etale_presentation_cohenMacaulayLocus
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -129,12 +129,12 @@ namespace AlgebraicGeometry
 /-- A flat morphism locally of finite presentation is syntomic exactly when each of its fibres
 is a local complete intersection over the residue field of its base point. -/
 @[ega "IV 19.3.6"]
-theorem syntomic_iff_isLocalCompleteIntersection_fiber {X S : Scheme.{u}} (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.syntomic_iff_isLocalCompleteIntersection_fiber {X S : Scheme.{u}} (f : X ⟶ S)
     [Flat f] [LocallyOfFinitePresentation f] :
-    Syntomic f ↔
-      ∀ s : S, IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField s) := by
-  refine ⟨fun hf s y => ?_, syntomic_of_lci_fibers f⟩
-  have hloc := syntomicLocus_eq_preimage (f.fiberι s) (f.fiberToSpecResidueField s) f
+    Stacks.AlgebraicGeometry.Syntomic f ↔
+      ∀ s : S, Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField s) := by
+  refine ⟨fun hf s y => ?_, Stacks.AlgebraicGeometry.syntomic_of_lci_fibers f⟩
+  have hloc := Stacks.AlgebraicGeometry.syntomicLocus_eq_preimage (f.fiberι s) (f.fiberToSpecResidueField s) f
     (S.fromSpecResidueField s) (IsPullback.of_hasPullback ..)
   exact (Set.ext_iff.mp hloc y).mpr (hf (f.fiberι s y))
 
@@ -142,25 +142,25 @@ theorem syntomic_iff_isLocalCompleteIntersection_fiber {X S : Scheme.{u}} (f : X
 
 /-- Having every nonempty fibre equidimensional of dimension `d` is the same as having local
 fibre dimension `d` at every point of the source. -/
-theorem relativeDimension_iff_forall_topologicalKrullDimAt {X S : Scheme.{u}} (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.relativeDimension_iff_forall_topologicalKrullDimAt {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (d : ℕ) :
-    RelativeDimension f d ↔
-      ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (d : WithBot ℕ∞) := by
+    Stacks.AlgebraicGeometry.RelativeDimension f d ↔
+      ∀ x : X, Stacks.topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (d : WithBot ℕ∞) := by
   constructor
   · intro hf x
-    have := Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField f (f x)
+    have := Stacks.AlgebraicGeometry.Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField f (f x)
     obtain ⟨heq, hdim⟩ := hf (f x) ⟨f.asFiber x⟩
-    exact topologicalKrullDimAt_eq_of_equidimensional (S.residueField (f x))
+    exact Stacks.AlgebraicGeometry.topologicalKrullDimAt_eq_of_equidimensional (S.residueField (f x))
       (f.fiber (f x)) (f.fiberToSpecResidueField (f x)) heq hdim (f.asFiber x)
   · intro hd s hs
-    have := Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField f s
-    have hlocal : ∀ w : f.fiber s, topologicalKrullDimAt (f.fiber s) w = (d : WithBot ℕ∞) := by
+    have := Stacks.AlgebraicGeometry.Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField f s
+    have hlocal : ∀ w : f.fiber s, Stacks.topologicalKrullDimAt (f.fiber s) w = (d : WithBot ℕ∞) := by
       intro w
-      rw [← Scheme.Hom.topologicalKrullDimAt_fiber_fiberι f s w]
+      rw [← Stacks.AlgebraicGeometry.Scheme.Hom.topologicalKrullDimAt_fiber_fiberι f s w]
       exact hd (f.fiberι s w)
-    refine ⟨equidimensional_of_topologicalKrullDimAt_eq (S.residueField s) (f.fiber s)
+    refine ⟨Stacks.AlgebraicGeometry.equidimensional_of_topologicalKrullDimAt_eq (S.residueField s) (f.fiber s)
       (f.fiberToSpecResidueField s) hlocal, ?_⟩
-    simp_rw [topologicalKrullDim_eq_iSup_localKrullDim, ← topologicalKrullDimAt_eq_localKrullDim,
+    simp_rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim, ← Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim,
       hlocal]
     have : Nonempty (f.fiber s) := hs
     exact iSup_const
@@ -169,23 +169,23 @@ theorem relativeDimension_iff_forall_topologicalKrullDimAt {X S : Scheme.{u}} (f
 
 /-- The clauses of Tag 0C59 other than the nodal singularities of the fibres and the
 unramifiedness of the singular subscheme. -/
-theorem syntomicOfRelativeDimension_iff_flat_locallyOfFinitePresentation_lci_fibres
+theorem _root_.Stacks.AlgebraicGeometry.syntomicOfRelativeDimension_iff_flat_locallyOfFinitePresentation_lci_fibres
     {X S : Scheme.{u}} (f : X ⟶ S) (d : ℕ) :
-    SyntomicOfRelativeDimension d f ↔
+    Stacks.AlgebraicGeometry.SyntomicOfRelativeDimension d f ↔
       (Flat f ∧ LocallyOfFinitePresentation f ∧
         (∀ s : S, Nonempty (f.fiber s) →
-          Equidimensional (f.fiber s) ∧
+          Stacks.TopologicalSpace.Equidimensional (f.fiber s) ∧
             topologicalKrullDim (f.fiber s) = (d : WithBot ℕ∞)) ∧
-        ∀ s : S, IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField s)) := by
+        ∀ s : S, Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField s)) := by
   constructor
   · rintro ⟨hsyn, hdim⟩
-    have hflat : Flat f := flat hsyn
-    have hlfp : LocallyOfFinitePresentation f := locallyOfFinitePresentation hsyn
-    exact ⟨hflat, hlfp, (relativeDimension_iff_forall_topologicalKrullDimAt f d).mpr hdim,
-      (syntomic_iff_isLocalCompleteIntersection_fiber f).mp hsyn⟩
+    have hflat : Flat f := Stacks.AlgebraicGeometry.flat hsyn
+    have hlfp : LocallyOfFinitePresentation f := Stacks.AlgebraicGeometry.locallyOfFinitePresentation hsyn
+    exact ⟨hflat, hlfp, (Stacks.AlgebraicGeometry.relativeDimension_iff_forall_topologicalKrullDimAt f d).mpr hdim,
+      (Stacks.AlgebraicGeometry.syntomic_iff_isLocalCompleteIntersection_fiber f).mp hsyn⟩
   · rintro ⟨hflat, hlfp, hrd, hlci⟩
-    exact ⟨(syntomic_iff_isLocalCompleteIntersection_fiber f).mpr hlci,
-      (relativeDimension_iff_forall_topologicalKrullDimAt f d).mp hrd⟩
+    exact ⟨(Stacks.AlgebraicGeometry.syntomic_iff_isLocalCompleteIntersection_fiber f).mpr hlci,
+      (Stacks.AlgebraicGeometry.relativeDimension_iff_forall_topologicalKrullDimAt f d).mp hrd⟩
 
 /-! ### The fibrewise criterion for unramifiedness -/
 
@@ -193,34 +193,34 @@ theorem syntomicOfRelativeDimension_iff_flat_locallyOfFinitePresentation_lci_fib
 unramifiedness as local finite type together with formal unramifiedness are stable under
 composition. -/
 @[sga "1 I 3.5" "more general"]
-theorem unramified_comp {A B C : Scheme.{u}} (i : A ⟶ B) (p : B ⟶ C) (hi : Unramified i)
-    (hp : Unramified p) : Unramified (i ≫ p) := by
-  rw [unramified_iff_locallyOfFiniteType_and_formallyUnramified]
-  have hi' := (unramified_iff_locallyOfFiniteType_and_formallyUnramified i).mp hi
-  have hp' := (unramified_iff_locallyOfFiniteType_and_formallyUnramified p).mp hp
+theorem _root_.Stacks.AlgebraicGeometry.unramified_comp {A B C : Scheme.{u}} (i : A ⟶ B) (p : B ⟶ C) (hi : Stacks.AlgebraicGeometry.Unramified i)
+    (hp : Stacks.AlgebraicGeometry.Unramified p) : Stacks.AlgebraicGeometry.Unramified (i ≫ p) := by
+  rw [Stacks.AlgebraicGeometry.unramified_iff_locallyOfFiniteType_and_formallyUnramified]
+  have hi' := (Stacks.AlgebraicGeometry.unramified_iff_locallyOfFiniteType_and_formallyUnramified i).mp hi
+  have hp' := (Stacks.AlgebraicGeometry.unramified_iff_locallyOfFiniteType_and_formallyUnramified p).mp hp
   exact ⟨MorphismProperty.comp_mem @LocallyOfFiniteType _ _ hi'.1 hp'.1,
     MorphismProperty.comp_mem @FormallyUnramified _ _ hi'.2 hp'.2⟩
 
 /-- An isomorphism is unramified. -/
-theorem unramified_of_isIso {A B : Scheme.{u}} (e : A ⟶ B) [IsIso e] : Unramified e :=
-  (unramified_iff_locallyOfFiniteType_and_formallyUnramified e).mpr ⟨inferInstance, inferInstance⟩
+theorem _root_.Stacks.AlgebraicGeometry.unramified_of_isIso {A B : Scheme.{u}} (e : A ⟶ B) [IsIso e] : Stacks.AlgebraicGeometry.Unramified e :=
+  (Stacks.AlgebraicGeometry.unramified_iff_locallyOfFiniteType_and_formallyUnramified e).mpr ⟨inferInstance, inferInstance⟩
 
 /-- Precomposition with an isomorphism does not affect unramifiedness. -/
-theorem unramified_isoHom_comp_iff {A B C : Scheme.{u}} (e : A ≅ B) (p : B ⟶ C) :
-    Unramified (e.hom ≫ p) ↔ Unramified p := by
-  refine ⟨fun h => ?_, fun h => unramified_comp _ _ (unramified_of_isIso e.hom) h⟩
-  simpa using unramified_comp e.inv (e.hom ≫ p) (unramified_of_isIso e.inv) h
+theorem _root_.Stacks.AlgebraicGeometry.unramified_isoHom_comp_iff {A B C : Scheme.{u}} (e : A ≅ B) (p : B ⟶ C) :
+    Stacks.AlgebraicGeometry.Unramified (e.hom ≫ p) ↔ Stacks.AlgebraicGeometry.Unramified p := by
+  refine ⟨fun h => ?_, fun h => Stacks.AlgebraicGeometry.unramified_comp _ _ (Stacks.AlgebraicGeometry.unramified_of_isIso e.hom) h⟩
+  simpa using Stacks.AlgebraicGeometry.unramified_comp e.inv (e.hom ≫ p) (Stacks.AlgebraicGeometry.unramified_of_isIso e.inv) h
 
 /-- A morphism locally of finite type is unramified exactly when each of its fibres is
 unramified over the residue field of its base point. -/
-theorem unramified_iff_unramified_fiberToSpecResidueField {Z S : Scheme.{u}} (g : Z ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.unramified_iff_unramified_fiberToSpecResidueField {Z S : Scheme.{u}} (g : Z ⟶ S)
     [LocallyOfFiniteType g] :
-    Unramified g ↔ ∀ s : S, Unramified (g.fiberToSpecResidueField s) := by
+    Stacks.AlgebraicGeometry.Unramified g ↔ ∀ s : S, Stacks.AlgebraicGeometry.Unramified (g.fiberToSpecResidueField s) := by
   constructor
-  · exact fun hg s => ⟨fun y => (unramifiedAt_iff_of_isPullback
+  · exact fun hg s => ⟨fun y => (Stacks.AlgebraicGeometry.unramifiedAt_iff_of_isPullback
       (IsPullback.of_hasPullback g (S.fromSpecResidueField s)) y).mp (hg.unramifiedAt _)⟩
   · intro h
-    exact ⟨fun z => Scheme.Hom.fiberι_asFiber g z ▸ (unramifiedAt_iff_of_isPullback
+    exact ⟨fun z => Scheme.Hom.fiberι_asFiber g z ▸ (Stacks.AlgebraicGeometry.unramifiedAt_iff_of_isPullback
       (IsPullback.of_hasPullback g (S.fromSpecResidueField (g z))) (g.asFiber z)).mpr
         ((h (g z)).unramifiedAt (g.asFiber z))⟩
 
@@ -228,7 +228,7 @@ theorem unramified_iff_unramified_fiberToSpecResidueField {Z S : Scheme.{u}} (g 
 
 /-- The fibre of the closed subscheme cut out by an ideal sheaf is the closed subscheme cut out
 by the inverse image of that ideal sheaf. -/
-theorem isPullback_subschemeι_comap_fiberι {X S : Scheme.{u}} (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.isPullback_subschemeι_comap_fiberι {X S : Scheme.{u}} (f : X ⟶ S)
     (I : X.IdealSheafData) (s : S) :
     IsPullback ((I.comapIso (f.fiberι s)).hom ≫ pullback.snd _ _)
       ((I.comap (f.fiberι s)).subschemeι ≫ f.fiberToSpecResidueField s)
@@ -249,30 +249,30 @@ theorem isPullback_subschemeι_comap_fiberι {X S : Scheme.{u}} (f : X ⟶ S)
 /-- **Stacks Project, Tag 0C3I, on a fibre.** The singular subscheme of a fibre is the fibre of
 the singular subscheme: the first Fitting ideal of the relative differentials pulls back along
 the fibre inclusion to the first Fitting ideal of the relative differentials of the fibre. -/
-theorem relativeSingularIdeal_comap_fiberι {X S : Scheme.{u}} (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.relativeSingularIdeal_comap_fiberι {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (s : S) :
-    (relativeSingularIdeal f).comap (f.fiberι s) =
-      relativeSingularIdeal (f.fiberToSpecResidueField s) :=
-  fittingIdeal_relativeDifferentials_comap (f.fiberι s) (f.fiberToSpecResidueField s) f
+    (Stacks.AlgebraicGeometry.relativeSingularIdeal f).comap (f.fiberι s) =
+      Stacks.AlgebraicGeometry.relativeSingularIdeal (f.fiberToSpecResidueField s) :=
+  Stacks.AlgebraicGeometry.fittingIdeal_relativeDifferentials_comap (f.fiberι s) (f.fiberToSpecResidueField s) f
     (S.fromSpecResidueField s) (IsPullback.of_hasPullback ..) 1
 
 /-- The singular subscheme of a morphism is unramified over the base exactly when the singular
 subscheme of every fibre is unramified over the residue field of its base point. -/
-theorem unramified_relativeSingularIdeal_iff_fibres {X S : Scheme.{u}} (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.unramified_relativeSingularIdeal_iff_fibres {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] :
-    Unramified ((relativeSingularIdeal f).subschemeι ≫ f) ↔
-      ∀ s : S, Unramified ((relativeSingularIdeal (f.fiberToSpecResidueField s)).subschemeι ≫
+    Stacks.AlgebraicGeometry.Unramified ((Stacks.AlgebraicGeometry.relativeSingularIdeal f).subschemeι ≫ f) ↔
+      ∀ s : S, Stacks.AlgebraicGeometry.Unramified ((Stacks.AlgebraicGeometry.relativeSingularIdeal (f.fiberToSpecResidueField s)).subschemeι ≫
         f.fiberToSpecResidueField s) := by
-  set I := relativeSingularIdeal f
-  rw [unramified_iff_unramified_fiberToSpecResidueField (I.subschemeι ≫ f)]
+  set I := Stacks.AlgebraicGeometry.relativeSingularIdeal f
+  rw [Stacks.AlgebraicGeometry.unramified_iff_unramified_fiberToSpecResidueField (I.subschemeι ≫ f)]
   refine forall_congr' fun s => ?_
-  have hp := isPullback_subschemeι_comap_fiberι f I s
+  have hp := Stacks.AlgebraicGeometry.isPullback_subschemeι_comap_fiberι f I s
   -- the two candidate fibres are isomorphic over `Spec κ(s)`
   have hsnd : hp.isoPullback.hom ≫ (I.subschemeι ≫ f).fiberToSpecResidueField s =
       (I.comap (f.fiberι s)).subschemeι ≫ f.fiberToSpecResidueField s :=
     hp.isoPullback_hom_snd
-  rw [← relativeSingularIdeal_comap_fiberι f s, ← hsnd]
-  exact (unramified_isoHom_comp_iff _ _).symm
+  rw [← Stacks.AlgebraicGeometry.relativeSingularIdeal_comap_fiberι f s, ← hsnd]
+  exact (Stacks.AlgebraicGeometry.unramified_isoHom_comp_iff _ _).symm
 
 /-! ### The fibrewise criterion with the nodal condition read through Tag 0C4E -/
 
@@ -289,25 +289,25 @@ which turns this into Tag 0C59 itself:
 The syntomic half is Tag 01UF together with Tags 01UK and 01UL and the translation between the
 two spellings of relative dimension one; the unramified half is Tag 0C3I together with the
 fibrewise criterion for unramifiedness. -/
-theorem isAtWorstNodalOfRelativeDimensionOne_iff_fibres {X S : Scheme.{u}} (f : X ⟶ S) :
-    IsAtWorstNodalOfRelativeDimensionOne f ↔
+theorem _root_.Stacks.AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_iff_fibres {X S : Scheme.{u}} (f : X ⟶ S) :
+    Stacks.AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f ↔
       (Flat f ∧ LocallyOfFinitePresentation f ∧
         (∀ s : S, Nonempty (f.fiber s) →
-          Equidimensional (f.fiber s) ∧
+          Stacks.TopologicalSpace.Equidimensional (f.fiber s) ∧
             topologicalKrullDim (f.fiber s) = (1 : WithBot ℕ∞)) ∧
-        ∀ s : S, IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField s) ∧
-          Unramified ((relativeSingularIdeal (f.fiberToSpecResidueField s)).subschemeι ≫
+        ∀ s : S, Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField s) ∧
+          Stacks.AlgebraicGeometry.Unramified ((Stacks.AlgebraicGeometry.relativeSingularIdeal (f.fiberToSpecResidueField s)).subschemeι ≫
             f.fiberToSpecResidueField s)) := by
   constructor
   · rintro ⟨hsrd, hsing⟩
     obtain ⟨hflat, hlfp, hrd, hlci⟩ :=
-      (syntomicOfRelativeDimension_iff_flat_locallyOfFinitePresentation_lci_fibres f 1).mp hsrd
+      (Stacks.AlgebraicGeometry.syntomicOfRelativeDimension_iff_flat_locallyOfFinitePresentation_lci_fibres f 1).mp hsrd
     exact ⟨hflat, hlfp, hrd,
-      fun s => ⟨hlci s, (unramified_relativeSingularIdeal_iff_fibres f).mp hsing s⟩⟩
+      fun s => ⟨hlci s, (Stacks.AlgebraicGeometry.unramified_relativeSingularIdeal_iff_fibres f).mp hsing s⟩⟩
   · rintro ⟨hflat, hlfp, hrd, hfib⟩
-    exact ⟨(syntomicOfRelativeDimension_iff_flat_locallyOfFinitePresentation_lci_fibres f 1).mpr
+    exact ⟨(Stacks.AlgebraicGeometry.syntomicOfRelativeDimension_iff_flat_locallyOfFinitePresentation_lci_fibres f 1).mpr
         ⟨hflat, hlfp, hrd, fun s => (hfib s).1⟩,
-      (unramified_relativeSingularIdeal_iff_fibres f).mpr fun s => (hfib s).2⟩
+      (Stacks.AlgebraicGeometry.unramified_relativeSingularIdeal_iff_fibres f).mpr fun s => (hfib s).2⟩
 
 end AlgebraicGeometry
 
@@ -346,15 +346,15 @@ finite type of the fibre's structure morphism, which follows from local finite p
 @[stacks 0C59 "condition (1) is `Stacks.Curves.HasAtWorstNodalFibresOfDimensionOne` and \
 condition (2) is `AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne`"]
 theorem hasAtWorstNodalFibresOfDimensionOne_iff {X S : Scheme.{u}} (f : X ⟶ S) :
-    HasAtWorstNodalFibresOfDimensionOne f ↔ IsAtWorstNodalOfRelativeDimensionOne f := by
+    HasAtWorstNodalFibresOfDimensionOne f ↔ AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f := by
   have hfibre : LocallyOfFinitePresentation f → ∀ s : S,
       TopologicalSpace.Equidimensional (f.fiber s) →
       topologicalKrullDim (f.fiber s) = (1 : WithBot ℕ∞) →
       let : (f.fiber s).Over (Spec (.of (S.residueField s))) :=
         ⟨f.fiberToSpecResidueField s⟩
       (HasAtWorstNodalSingularities (S.residueField s) (f.fiber s) ↔
-        IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField s) ∧
-          Unramified ((relativeSingularIdeal (f.fiberToSpecResidueField s)).subschemeι ≫
+        AlgebraicGeometry.IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField s) ∧
+          AlgebraicGeometry.Unramified ((AlgebraicGeometry.relativeSingularIdeal (f.fiberToSpecResidueField s)).subschemeι ≫
             f.fiberToSpecResidueField s)) := by
     intro hlfp s hequi hdim
     let : (f.fiber s).Over (Spec (.of (S.residueField s))) := ⟨f.fiberToSpecResidueField s⟩
@@ -362,7 +362,7 @@ theorem hasAtWorstNodalFibresOfDimensionOne_iff {X S : Scheme.{u}} (f : X ⟶ S)
       inferInstanceAs (LocallyOfFiniteType (f.fiberToSpecResidueField s))
     exact hasAtWorstNodalSingularities_iff_lci_and_unramified_relativeSingularIdeal
       (S.residueField s) (f.fiber s) hequi hdim
-  rw [isAtWorstNodalOfRelativeDimensionOne_iff_fibres f]
+  rw [AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_iff_fibres f]
   constructor
   · rintro ⟨hflat, hlfp, hfib⟩
     refine ⟨hflat, hlfp, fun s hs => ⟨(hfib s hs).1, (hfib s hs).2.1⟩, fun s => ?_⟩
@@ -370,7 +370,7 @@ theorem hasAtWorstNodalFibresOfDimensionOne_iff {X S : Scheme.{u}} (f : X ⟶ S)
     · obtain ⟨heq, hdim, hnodal⟩ := hfib s hs
       exact (hfibre hlfp s heq hdim).mp hnodal
     · exact ⟨fun y => absurd ⟨y⟩ hs,
-        ⟨fun z => absurd ⟨(relativeSingularIdeal
+        ⟨fun z => absurd ⟨(AlgebraicGeometry.relativeSingularIdeal
           (f.fiberToSpecResidueField s)).subschemeι.base z⟩ hs⟩⟩
   · rintro ⟨hflat, hlfp, hrd, hfib⟩
     refine ⟨hflat, hlfp, fun s hs => ⟨(hrd s hs).1, (hrd s hs).2, ?_⟩⟩

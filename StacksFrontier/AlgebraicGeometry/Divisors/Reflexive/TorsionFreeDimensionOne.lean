@@ -30,9 +30,10 @@ exactly when it is finite locally free.
 * [Stacks Project, Tag 0CC4](https://stacks.math.columbia.edu/tag/0CC4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
@@ -61,17 +62,18 @@ theorem Module.free_of_isTorsionFree_of_ringKrullDim_le_one
     exact Module.free_iff_isTorsionFree.mpr inferInstance
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On an integral regular scheme of dimension at most one a coherent module is torsion free if
 and only if it is finite locally free. -/
 @[stacks 0CC4]
-theorem isTorsionFree_iff_isFiniteLocallyFree {X : Scheme.{u}} [IsIntegral X]
+theorem isTorsionFree_iff_isFiniteLocallyFree {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (hregular : IsRegular X) (hdim : topologicalKrullDim X ≤ 1)
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] :
-    (let : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F] :
+    (let : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
      IsTorsionFree F) ↔ SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) F := by
-  let : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
-  let : F.IsFiniteType := _root_.IsCoherent.toIsFiniteType F
+  let : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
+  let : F.IsFiniteType := IsCoherent.toIsFiniteType F
   have hreg : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x) :=
     (((isRegular_tfae X).out 1 2 rfl rfl).mp hregular).2
   have hstalkdim (x : X) : ringKrullDim (X.presheaf.stalk x) ≤ 1 :=
@@ -95,7 +97,7 @@ theorem isTorsionFree_iff_isFiniteLocallyFree {X : Scheme.{u}} [IsIntegral X]
         Stacks.StalkFiniteType.finite_stalk F x
       exact Module.free_of_isTorsionFree_of_ringKrullDim_le_one (hstalkdim x)
     apply ((Scheme.Modules.flat_finitePresentation_locallyFree_fiberRank_tfae F).out 2 4).mp
-    exact ⟨_root_.isFinitePresentation_of_isCoherent F, hstalkFree⟩
+    exact ⟨isFinitePresentation_of_isCoherent F, hstalkFree⟩
   · have hstalkFree :=
       ((Scheme.Modules.flat_finitePresentation_locallyFree_fiberRank_tfae F).out 4 2).mp hFree
     refine (isTorsionFree_iff_forall_stalk F).mpr fun x => ?_
@@ -107,3 +109,4 @@ theorem isTorsionFree_iff_isFiniteLocallyFree {X : Scheme.{u}} [IsIntegral X]
 end AlgebraicGeometry
 
 end
+end Stacks

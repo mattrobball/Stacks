@@ -87,7 +87,7 @@ finite. -/
 public theorem finite_residueField {k : Type u} [Field k] [Finite k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : X) (hx : IsClosed ({x} : Set X)) :
     Finite (X.residueField x) := by
-  let _ : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+  let _ : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
   have : Algebra.FiniteType k (X.residueField x) := finiteType_fieldToResidue f x hx
   have : Module.Finite k (X.residueField x) :=
     finite_of_finite_type_of_isJacobsonRing k (X.residueField x)
@@ -97,29 +97,29 @@ public theorem finite_residueField {k : Type u} [Field k] [Finite k] {X : Scheme
 
 section Geometric
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
   [HasColimitsOfSize.{u, u} (ModuleCat.{w} Λ)] [HasLimitsOfSize.{u, u} (ModuleCat.{w} Λ)]
-  (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
+  (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
 
 /-- The étale stalk of `F` at the geometric point at `x`, read on Mathlib's small étale site. -/
 public abbrev frobeniusStalkModule (x : X.obj) : ModuleCat.{w} Λ :=
   ((Scheme.pointSmallEtale (geometricPointAt X.obj x).hom).sheafFiber
       (A := ModuleCat.{w} Λ)).obj
-    ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).functor.obj F)
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).functor.obj F)
 
 /-- If the étale stalk of `F` at `s` is projective, so is the stalk at `s` of the corresponding
 sheaf on Mathlib's small étale site. -/
-public theorem projective_sheafFiber_sheafEquiv (s : GeometricPoint X.obj)
-    (hF : Module.Projective Λ ((etaleModuleStalkFunctor B X Λ s).obj F)) :
+public theorem projective_sheafFiber_sheafEquiv (s : AlgebraicGeometry.GeometricPoint X.obj)
+    (hF : Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F)) :
     Module.Projective Λ (((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{w} Λ)).obj
-      ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).functor.obj F)) :=
-  Module.Projective.of_equiv ((sheafEquivCompSheafFiberIso B X Λ s).app F).symm.toLinearEquiv
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).functor.obj F)) :=
+  Module.Projective.of_equiv ((AlgebraicGeometry.sheafEquivCompSheafFiberIso B X Λ s).app F).symm.toLinearEquiv
 
 variable [IsLocalRing Λ] {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f]
-  (hfin : ∀ s : GeometricPoint X.obj, Module.Finite Λ ((etaleModuleStalkFunctor B X Λ s).obj F))
-  (hproj : ∀ s : GeometricPoint X.obj,
-    Module.Projective Λ ((etaleModuleStalkFunctor B X Λ s).obj F))
+  (hfin : ∀ s : AlgebraicGeometry.GeometricPoint X.obj, Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F))
+  (hproj : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+    Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F))
 
 /-- The geometric Frobenius at a closed point, as an endomorphism of the stalk there. -/
 @[sga "4½ Rapport 1.5"]
@@ -127,14 +127,14 @@ public def frobeniusStalkEnd (x : closedPoints X.obj) :
     ↥(frobeniusStalkModule B X Λ F x.val) →ₗ[Λ] ↥(frobeniusStalkModule B X Λ F x.val) :=
   haveI := finite_residueField f x.val x.property
   (frobeniusStalk (ModuleCat.{w} Λ) X.obj x.val
-    ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).functor.obj F)).hom
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).functor.obj F)).hom
 
 /-- **The Frobenius matrices of a sheaf.** The rank at a closed point is the rank of the stalk
 there and the matrix is that of the geometric Frobenius acting on it, both read off the sheaf. -/
 public def frobeniusMatricesOfSheaf : FrobeniusMatrices f Λ where
   rank x := rankOf Λ ↥(frobeniusStalkModule B X Λ F x.val)
   matrix x :=
-    haveI := finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) F (hfin _)
+    haveI := AlgebraicGeometry.finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) F (hfin _)
     haveI := projective_sheafFiber_sheafEquiv B X Λ F (geometricPointAt X.obj x.val) (hproj _)
     matrixOf Λ ↥(frobeniusStalkModule B X Λ F x.val) (frobeniusStalkEnd B X Λ F f x)
 
@@ -149,7 +149,7 @@ endomorphism of the stalk. -/
 public theorem charPowerSeries_frobeniusStalkEnd (x : closedPoints X.obj) (d : ℕ) :
     charPowerSeries (frobeniusStalkEnd B X Λ F f x) d =
       localCharSeries ((frobeniusMatricesOfSheaf B X Λ F f hfin hproj).matrix x) d :=
-  have := finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) F (hfin _)
+  have := AlgebraicGeometry.finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) F (hfin _)
   have := projective_sheafFiber_sheafEquiv B X Λ F (geometricPointAt X.obj x.val) (hproj _)
   charPowerSeries_eq_localCharSeries_matrixOf Λ _ (frobeniusStalkEnd B X Λ F f x) d
 

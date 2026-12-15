@@ -125,7 +125,7 @@ omit [s.IsPrime] in
 /-- Distinct `a` give distinct points. -/
 theorem fibrePrime_injective [s.IsPrime] : Function.Injective (fibrePrime k s) := by
   intro a b hab
-  have hmem : Ideal.Quotient.mk _ (X 0 - C (Polynomial.C a)) ∈ (fibrePrime k s a).asIdeal := by
+  have hmem : Ideal.Quotient.mk _ (MvPolynomial.X 0 - C (Polynomial.C a)) ∈ (fibrePrime k s a).asIdeal := by
     simp [fibrePrime, fibrePoint, fibrePointPoly]
   rw [hab] at hmem
   simp only [fibrePrime, RingHom.mem_ker, fibrePoint, Ideal.Quotient.lift_mk, fibrePointPoly,

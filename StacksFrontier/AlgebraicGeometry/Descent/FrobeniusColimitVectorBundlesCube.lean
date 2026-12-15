@@ -60,14 +60,16 @@ side commutativities as ordinary equations between morphisms of schemes.
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
@@ -75,7 +77,7 @@ variable (p : ℕ) [Fact p.Prime]
 
 section Triangle
 
-variable {Q R S T : Scheme.{u}}
+variable {Q R S T : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The comparison of the two transition functors attached to a commuting triangle of
 schemes**, on the finite locally free modules over the Frobenius colimits. -/
@@ -118,7 +120,7 @@ end Triangle
 
 section Paste
 
-variable {X Y Z X' Y' Z' : Scheme.{u}}
+variable {X Y Z X' Y' Z' : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The comparison attached to a horizontal pasting of two commutative squares of schemes is the
 pasting of the two comparisons, on the finite locally free modules**, stated on an object. -/
@@ -155,7 +157,7 @@ end Paste
 
 section Cube
 
-variable {R S₁ S₂ T : Scheme.{u}}
+variable {R S₁ S₂ T : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Two factorisations of one morphism differ by the square comparison of the square they
 span**, on the finite locally free modules. -/
@@ -179,7 +181,7 @@ end Cube
 
 section CubeFaces
 
-variable {X X' Z E V V' W D : Scheme.{u}}
+variable {X X' Z E V V' W D : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The cube coherence of the square comparisons, on the finite locally free modules over the
 Frobenius colimits.**  Given two commutative squares of schemes in characteristic `p` — a
@@ -248,3 +250,4 @@ end CubeFaces
 end AlgebraicGeometry
 
 end
+end Stacks

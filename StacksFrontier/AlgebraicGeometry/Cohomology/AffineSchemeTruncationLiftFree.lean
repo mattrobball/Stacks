@@ -40,17 +40,19 @@ tags stay where they are.
 * [Stacks Project, Tag 08HE](https://stacks.math.columbia.edu/tag/08HE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (F : DerivedCategory X.Modules)
+variable (X : AlgebraicGeometry.Scheme.{u}) (F : DerivedCategory X.Modules)
 
 /-- **A morphism out of a finite free module in degree zero into a truncation lifts, on a scheme
 whose total space is affine.**  For `F` in `D(𝒪_X)` with quasi-coherent cohomology, a finite index
@@ -66,18 +68,19 @@ theorem exists_lift_truncGEπ_zero_single_free_of_isAffineOpen_top
     (hX : (⊤ : X.Opens) ∈ X.affineOpens) (ι : Type u) [Finite ι]
     (g : (DerivedCategory.singleFunctor X.Modules 0).obj
         (SheafOfModules.free
-          (R := (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)) ι) ⟶
+          (R := (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O)) ι) ⟶
       (DerivedCategory.TStructure.t.truncGE 0).obj F) :
     ∃ f : (DerivedCategory.singleFunctor X.Modules 0).obj
         (SheafOfModules.free
-          (R := (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)) ι) ⟶ F,
+          (R := (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O)) ι) ⟶ F,
       f ≫ (DerivedCategory.TStructure.t.truncGEπ 0).app F = g :=
   exists_lift_truncGEπ_zero_cofan_of_isAffineOpen X F hF ⊤ hX
     (Stacks.Sites.ExtensionByZero.freeCofanSingleExtensionByZeroUnit
-      X.zariskiRingedSite ⊤ isTerminalTop ι)
+      (AlgebraicGeometry.Scheme.zariskiRingedSite X) ⊤ isTerminalTop ι)
     (Stacks.Sites.ExtensionByZero.isColimitFreeCofanSingleExtensionByZeroUnit
-      X.zariskiRingedSite ⊤ isTerminalTop ι) g
+      (AlgebraicGeometry.Scheme.zariskiRingedSite X) ⊤ isTerminalTop ι) g
 
 end AlgebraicGeometry
 
 end
+end Stacks

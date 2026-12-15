@@ -22,20 +22,22 @@ cartesian on the affine charts, hence quasi-coherent by Stacks 03DX.
 * `AlgebraicGeometry.Space.isCartesianOnAffineCharts_meromorphicDenominatorIdeal`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_structureSheaf
 
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (L : Modules.{u, u} B S hS X.obj X.property)
   (t : MeromorphicSection.{u, u} B S hS X.obj X.property L)
   (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
@@ -70,7 +72,7 @@ include hL hwa hfin in
 sense of `Module.denominatorIdeal`, of any meromorphic section of the presheaf `𝒦_X ⊗ ℒ` whose
 sheafification is `t`. -/
 theorem mem_meromorphicDenominatorIdeal_iff_of_isAffine (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine (smallEtaleScheme B S hS X.obj U))
+    (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X.obj U))
     (x : (meromorphicSectionStructureModule B S hS X L).obj (op U))
     (hx : toMeromorphicSectionSheaf B S hS X.obj X.property L U x = t.eval (op U))
     (r : chartRing B S hS X.obj X.property U) :
@@ -97,7 +99,7 @@ theorem isCartesianOnAffineCharts_meromorphicDenominatorIdeal :
     moduleFlat_chartRing_of_isAffine f hU hV
   have hLq := isQuasicoherentOnSite_of_isInvertible B S hS X L hL
   set P := meromorphicSectionStructureModule B S hS X L with hP
-  have hbij : ∀ (W : SmallEtale B S hS X.obj) (hW : IsAffine (smallEtaleScheme B S hS X.obj W)),
+  have hbij : ∀ (W : SmallEtale B S hS X.obj) (hW : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X.obj W)),
       Function.Bijective (toMeromorphicSectionSheaf B S hS X.obj X.property L W) := fun W hW =>
     bijective_toMeromorphicSectionSheaf_of_isQuasicoherentOnSite B S hS X L hLq hwa hfin W hW
   obtain ⟨x₀, hx⟩ := (hbij U hU).2 (t.eval (op U))
@@ -173,7 +175,7 @@ include hL hwa hfin in
 /-- The ideal of denominators of a meromorphic section of an invertible module is
 quasi-coherent. -/
 theorem isQuasicoherentOnSite_meromorphicDenominatorIdeal :
-    (meromorphicDenominatorIdeal B S hS X L t hL).toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (meromorphicDenominatorIdeal B S hS X L t hL).toSheafOfModules) :=
   (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS X.obj X.property _).2
     (isCartesianOnAffineCharts_meromorphicDenominatorIdeal B S hS X L t hL hwa hfin)
 
@@ -181,7 +183,7 @@ include hL hwa hfin in
 /-- **The ideal of denominators of a meromorphic section of an invertible module on a locally
 Noetherian algebraic space is coherent.** -/
 theorem isCoherent_meromorphicDenominatorIdeal
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))] :
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))] :
     IsCoherent B S hS X.obj X.property (meromorphicDenominatorIdeal B S hS X L t
         hL).toSheafOfModules :=
   isCoherent_of_mono_of_isQuasicoherentOnSite B S hS X.obj X.property
@@ -191,3 +193,4 @@ theorem isCoherent_meromorphicDenominatorIdeal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

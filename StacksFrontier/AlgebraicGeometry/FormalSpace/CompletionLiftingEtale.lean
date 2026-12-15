@@ -21,15 +21,17 @@ completion `V'_{/f⁻¹Z} ⟶ V_{/Z}` along a set `Z` of points of `V` is formal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [-instance] CategoryTheory.catToReflQuiver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A section of the sheafified universe lift of a sheaf comes from a section of the sheaf. -/
 theorem toSheafify_ambientRead {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -73,8 +75,8 @@ theorem exists_presheafSection_eq_of_map_eq {V' T T' : BigFppfOver B S hS}
 restrictions along a square-zero closed immersion `i : T ⟶ T'` and their images agree. -/
 private theorem eq_of_map_eq_of_formallyEtale {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
     {a : F ⟶ G} (ha : Space.FormallyEtale a) {T T' : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] (i : T ⟶ T')
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] (i : T ⟶ T')
     (hi : Space.IsSquareZeroClosedImmersion B S hS i) {z₁ z₂ : F.obj (op T')}
     (h₁ : F.map i.op z₁ = F.map i.op z₂) (h₂ : a.app (op T') z₁ = a.app (op T') z₂) :
     z₁ = z₂ :=
@@ -86,8 +88,8 @@ private theorem eq_of_map_eq_of_formallyEtale {F G : (BigFppfOver B S hS)ᵒᵖ 
 `g (c w)` after applying `ψ` is `G' w`. -/
 private theorem eq_of_comp_eq_of_formallyEtale {X Y W W' : FppfSheaf B S hS} (c : X ⟶ Y)
     (g : Y ⟶ W) (ψ : W' ⟶ W) (G' : X ⟶ W') (hw : c ≫ g = G' ≫ ψ) (hψf : Space.FormallyEtale ψ.hom)
-    {T T' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] (i : T ⟶ T')
+    {T T' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] (i : T ⟶ T')
     (hi : Space.IsSquareZeroClosedImmersion B S hS i) {w : X.obj.obj (op T')}
     {z : W'.obj.obj (op T')} (h₁ : W'.obj.map i.op (G'.hom.app _ w) = W'.obj.map i.op z)
     (h₂ : g.hom.app _ (c.hom.app _ w) = ψ.hom.app _ z) : G'.hom.app _ w = z :=
@@ -98,10 +100,10 @@ private theorem eq_of_comp_eq_of_formallyEtale {X Y W W' : FppfSheaf B S hS} (c 
 /-- The morphism `Spec D ⟶ Spec D'` induced by a small extension `φ : D' ⟶ D`, as a morphism of
 the site over `S`, is a square-zero closed immersion. -/
 private theorem isSquareZeroClosedImmersion_affineOverHom_specMap {D' D : CommRingCat.{u}}
-    (φ : D' ⟶ D) (hφ : InfinitesimalLifting.IsSmallExtension φ) (hD : B.Contains (Spec (.of D)))
-    (hD' : B.Contains (Spec (.of D'))) (s : Spec (.of D') ⟶ S) :
-    Space.IsSquareZeroClosedImmersion B S hS (affineOverHom B S hS hD (Spec.map φ ≫ s)
-      (V := affineOver B S hS hD' s) (Spec.map φ) rfl) := by
+    (φ : D' ⟶ D) (hφ : InfinitesimalLifting.IsSmallExtension φ) (hD : B.Contains (AlgebraicGeometry.Spec (.of D)))
+    (hD' : B.Contains (AlgebraicGeometry.Spec (.of D'))) (s : AlgebraicGeometry.Spec (.of D') ⟶ S) :
+    Space.IsSquareZeroClosedImmersion B S hS (affineOverHom B S hS hD (AlgebraicGeometry.Spec.map φ ≫ s)
+      (V := affineOver B S hS hD' s) (AlgebraicGeometry.Spec.map φ) rfl) := by
   obtain ⟨-, -, hsurj, hker⟩ := InfinitesimalLifting.IsSmallExtension.isSquareZeroSurjection φ hφ
   exact Space.isSquareZeroClosedImmersion_of_specMap B S hS φ hsurj hker _ _ _ (Iso.refl _)
     (Iso.refl _) ((Category.id_comp _).trans (Category.comp_id _)).symm
@@ -112,8 +114,8 @@ in the completions, lifts to a morphism `x : T' ⟶ V'` into the completion with
 private theorem exists_completion_lift_of_formallyEtale {V' V T T' : BigFppfOver B S hS}
     (f : V' ⟶ V) (Z : Set (Space.points B S hS (yoneda.obj V)))
     (hcf : Space.FormallyEtale (Space.completionSheafMap B S hS (yoneda.map f) Z).hom)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] (i : T ⟶ T')
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] (i : T ⟶ T')
     (hi : Space.IsSquareZeroClosedImmersion B S hS i) (a : T ⟶ V')
     (ha : Space.HasImageIn B S hS (yoneda.obj V')
       (Space.pointsMap B S hS (yoneda.obj V') (yoneda.map f) ⁻¹' Z) T a)
@@ -169,15 +171,15 @@ theorem liftsAtCompletion_of_formallyEtale {V' V : BigFppfOver B S hS} (f : V' �
   subst hpt
   let fS : ((Over.post B.inclusion).obj V' : Over S).left ⟶
       ((Over.post B.inclusion).obj V : Over S).left := ((Over.post B.inclusion).map f).left
-  have hα' : (α ≫ fS) ≫ ((Over.post B.inclusion).obj V : Over S).hom = Spec.map φ ≫ s :=
+  have hα' : (α ≫ fS) ≫ ((Over.post B.inclusion).obj V : Over S).hom = AlgebraicGeometry.Spec.map φ ≫ s :=
     (Category.assoc _ _ _).trans
       ((congrArg (α ≫ ·) (Over.w ((Over.post B.inclusion).map f))).trans hα)
   have hfin' : ((α ≫ fS).residueFieldMap (IsLocalRing.closedPoint D)).hom.Finite := by
-    rw [Scheme.residueFieldMap_comp α fS (IsLocalRing.closedPoint D)]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp α fS (IsLocalRing.closedPoint D)]
     exact hfinα.comp hfin
   let T' := affineOver B S hS hD' s
-  let T := affineOver B S hS hD (Spec.map φ ≫ s)
-  let i : T ⟶ T' := affineOverHom B S hS hD (Spec.map φ ≫ s) (V := T') (Spec.map φ) rfl
+  let T := affineOver B S hS hD (AlgebraicGeometry.Spec.map φ ≫ s)
+  let i : T ⟶ T' := affineOverHom B S hS hD (AlgebraicGeometry.Spec.map φ ≫ s) (V := T') (AlgebraicGeometry.Spec.map φ) rfl
   have ha' := (hasImageIn_preimage_iff B S hS (yoneda.map f) Z _ _).mp ha
   have hcs := completionSheafMap_presheafSection B S hS (yoneda.map f) Z
     (affineOverHom B S hS hD _ α hα) ha ha'
@@ -190,14 +192,14 @@ theorem liftsAtCompletion_of_formallyEtale {V' V : BigFppfOver B S hS} (f : V' �
   -- the thickening `Spec D ⟶ Spec D'`
   have hi : Space.IsSquareZeroClosedImmersion B S hS i :=
     isSquareZeroClosedImmersion_affineOverHom_specMap B S hS φ hφ hD hD' s
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := inferInstanceAs (IsAffine (Spec _))
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T') := inferInstanceAs (IsAffine (Spec _))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
   -- the lift of `β` to the completion of `V'`
   have hib : i ≫ affineOverHom B S hS hD' s β hβ = affineOverHom B S hS hD _ α hα ≫ f :=
     Over.OverMorphism.ext (ObjectProperty.hom_ext _ h1)
   obtain ⟨wτ, x, hxI, hwτ1, hwτ2, hwx, hix⟩ :=
     exists_completion_lift_of_formallyEtale B S hS f Z hcf i hi _ ha _ hb hib
-  let β' : Spec (.of D') ⟶ ((Over.post B.inclusion).obj V' : Over S).left :=
+  let β' : AlgebraicGeometry.Spec (.of D') ⟶ ((Over.post B.inclusion).obj V' : Over S).left :=
     (BigFppfOver.toScheme B S hS).map x
   have hβ' : β' ≫ ((Over.post B.inclusion).obj V' : Over S).hom = s :=
     congrArg B.inclusion.map (Over.w x)
@@ -215,3 +217,4 @@ theorem liftsAtCompletion_of_formallyEtale {V' V : BigFppfOver B S hS} (f : V' �
   exact (congrArg (G'.hom.app (op T')) (hsec.trans hwx.symm)).trans hG'w
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

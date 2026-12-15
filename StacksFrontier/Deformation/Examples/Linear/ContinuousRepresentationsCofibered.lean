@@ -62,7 +62,8 @@ exactly what makes a full subcategory of a category cofibered in groupoids again
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -200,3 +201,4 @@ public abbrev continuousDeformationCategory (V : Type m) [AddCommGroup V]
 end FiniteProjectiveRepresentation
 
 end Deformation.Examples
+end Stacks

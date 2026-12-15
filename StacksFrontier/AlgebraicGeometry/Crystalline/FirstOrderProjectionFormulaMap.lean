@@ -26,9 +26,10 @@ unit factor `𝒪_{T'} ⊗_{𝒪_{T'}} p₀^* M` collapsed by the left unitor.
 * [Stacks Project, Tag 07J2](https://stacks.math.columbia.edu/tag/07J2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry MonoidalCategory
 
 universe u
 
@@ -66,3 +67,4 @@ end Crystalline
 end
 
 end
+end Stacks

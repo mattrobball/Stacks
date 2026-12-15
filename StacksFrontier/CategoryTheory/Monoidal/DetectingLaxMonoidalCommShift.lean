@@ -45,23 +45,26 @@ is a morphism of bifunctors, but writing it as one would require naming the two 
 sign coherence between the two variables, neither of which either conclusion needs.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
 universe v₁ v₂ v v' u₁ u₂ u u'
 
 namespace Functor.LaxMonoidal
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.LaxMonoidal
 
-variable {E : Type u₁} [Category.{v₁} E] [MonoidalCategory E]
-  {A : Type u₂} [Category.{v₂} A] [MonoidalCategory A]
+variable {E : Type u₁} [CategoryTheory.Category.{v₁} E] [CategoryTheory.MonoidalCategory E]
+  {A : Type u₂} [CategoryTheory.Category.{v₂} A] [CategoryTheory.MonoidalCategory A]
   (R : E ⥤ A) [R.LaxMonoidal]
-  (T : Type*) [AddMonoid T] [HasShift E T] [HasShift A T] [R.CommShift T]
+  (T : Type*) [AddMonoid T] [CategoryTheory.HasShift E T] [CategoryTheory.HasShift A T] [R.CommShift T]
   [∀ X : E, (tensorLeft X).CommShift T] [∀ Y : E, (tensorRight Y).CommShift T]
   [∀ X : A, (tensorLeft X).CommShift T] [∀ Y : A, (tensorRight Y).CommShift T]
-  [TensorCommShift E T] [TensorCommShift A T]
+  [MonoidalCategory.TensorCommShift E T] [MonoidalCategory.TensorCommShift A T]
 
 /-- **The condition on the first reading of the tensorator depends on the fixed second object
 only up to isomorphism.**  By `CategoryTheory.Functor.LaxMonoidal.μ_natural_right` the
@@ -69,64 +72,64 @@ transformation at `Y` is the conjugate of the one at `Y'` by the images of the c
 isomorphism under the two tensor products, and those are shift-compatible by
 `CategoryTheory.MonoidalCategory.TensorCommShift`. -/
 theorem commShift_μNatTransFst_of_iso {Y Y' : E} (e : Y ≅ Y')
-    (h : NatTrans.CommShift (μNatTransFst R Y') T) :
-    NatTrans.CommShift (μNatTransFst R Y) T := by
+    (h : CategoryTheory.NatTrans.CommShift (μNatTransFst R Y') T) :
+    CategoryTheory.NatTrans.CommShift (μNatTransFst R Y) T := by
   have := h
-  have : NatTrans.CommShift ((curriedTensor A).flip.map (R.map e.hom)) T :=
-    TensorCommShift.commShift_curriedTensor_flip_map (R.map e.hom)
-  have : NatTrans.CommShift ((curriedTensor E).flip.map e.hom) T :=
-    TensorCommShift.commShift_curriedTensor_flip_map e.hom
-  have : NatTrans.CommShift
-      (Functor.isoWhiskerLeft R ((curriedTensor A).flip.mapIso (R.mapIso e))).hom T :=
-    inferInstanceAs (NatTrans.CommShift
-      (Functor.whiskerLeft R ((curriedTensor A).flip.map (R.map e.hom))) T)
-  have : NatTrans.CommShift
-      (Functor.isoWhiskerRight ((curriedTensor E).flip.mapIso e) R).hom T :=
-    inferInstanceAs (NatTrans.CommShift
-      (Functor.whiskerRight ((curriedTensor E).flip.map e.hom) R) T)
+  have : CategoryTheory.NatTrans.CommShift ((curriedTensor A).flip.map (R.map e.hom)) T :=
+    MonoidalCategory.TensorCommShift.commShift_curriedTensor_flip_map (R.map e.hom)
+  have : CategoryTheory.NatTrans.CommShift ((curriedTensor E).flip.map e.hom) T :=
+    MonoidalCategory.TensorCommShift.commShift_curriedTensor_flip_map e.hom
+  have : CategoryTheory.NatTrans.CommShift
+      (CategoryTheory.Functor.isoWhiskerLeft R ((curriedTensor A).flip.mapIso (R.mapIso e))).hom T :=
+    inferInstanceAs (CategoryTheory.NatTrans.CommShift
+      (CategoryTheory.Functor.whiskerLeft R ((curriedTensor A).flip.map (R.map e.hom))) T)
+  have : CategoryTheory.NatTrans.CommShift
+      (CategoryTheory.Functor.isoWhiskerRight ((curriedTensor E).flip.mapIso e) R).hom T :=
+    inferInstanceAs (CategoryTheory.NatTrans.CommShift
+      (CategoryTheory.Functor.whiskerRight ((curriedTensor E).flip.map e.hom) R) T)
   refine NatTrans.commShift_of_eq_conj
-    (Functor.isoWhiskerLeft R ((curriedTensor A).flip.mapIso (R.mapIso e)))
-    (Functor.isoWhiskerRight ((curriedTensor E).flip.mapIso e) R) (μNatTransFst R Y') ?_
+    (CategoryTheory.Functor.isoWhiskerLeft R ((curriedTensor A).flip.mapIso (R.mapIso e)))
+    (CategoryTheory.Functor.isoWhiskerRight ((curriedTensor E).flip.mapIso e) R) (μNatTransFst R Y') ?_
   ext X
-  dsimp only [NatTrans.comp_app, Iso.trans_hom, Functor.isoWhiskerLeft_hom,
-    Functor.isoWhiskerRight_inv, Functor.whiskerLeft_app, Functor.whiskerRight_app,
-    Functor.mapIso_hom, Functor.mapIso_inv, Functor.flip_map_app, curriedTensor_obj_map,
+  dsimp only [CategoryTheory.NatTrans.comp_app, CategoryTheory.Iso.trans_hom, CategoryTheory.Functor.isoWhiskerLeft_hom,
+    CategoryTheory.Functor.isoWhiskerRight_inv, CategoryTheory.Functor.whiskerLeft_app, CategoryTheory.Functor.whiskerRight_app,
+    CategoryTheory.Functor.mapIso_hom, CategoryTheory.Functor.mapIso_inv, CategoryTheory.Functor.flip_map_app, curriedTensor_obj_map,
     μNatTransFst_app]
-  rw [μ_natural_right_assoc, ← R.map_comp, ← MonoidalCategory.whiskerLeft_comp,
-    e.hom_inv_id, MonoidalCategory.whiskerLeft_id, R.map_id, Category.comp_id]
+  rw [CategoryTheory.Functor.LaxMonoidal.μ_natural_right_assoc, ← R.map_comp, ← whiskerLeft_comp,
+    e.hom_inv_id, whiskerLeft_id, R.map_id, CategoryTheory.Category.comp_id]
 
 /-- **The condition on the second reading of the tensorator depends on the fixed first object
 only up to isomorphism**, the mirror of
 `CategoryTheory.Functor.LaxMonoidal.commShift_μNatTransFst_of_iso` through
 `CategoryTheory.Functor.LaxMonoidal.μ_natural_left`. -/
 theorem commShift_μNatTransSnd_of_iso {X X' : E} (e : X ≅ X')
-    (h : NatTrans.CommShift (μNatTransSnd R X') T) :
-    NatTrans.CommShift (μNatTransSnd R X) T := by
+    (h : CategoryTheory.NatTrans.CommShift (μNatTransSnd R X') T) :
+    CategoryTheory.NatTrans.CommShift (μNatTransSnd R X) T := by
   have := h
-  have : NatTrans.CommShift ((curriedTensor A).map (R.map e.hom)) T :=
-    TensorCommShift.commShift_curriedTensor_map (R.map e.hom)
-  have : NatTrans.CommShift ((curriedTensor E).map e.hom) T :=
-    TensorCommShift.commShift_curriedTensor_map e.hom
-  have : NatTrans.CommShift
-      (Functor.isoWhiskerLeft R ((curriedTensor A).mapIso (R.mapIso e))).hom T :=
-    inferInstanceAs (NatTrans.CommShift
-      (Functor.whiskerLeft R ((curriedTensor A).map (R.map e.hom))) T)
-  have : NatTrans.CommShift
-      (Functor.isoWhiskerRight ((curriedTensor E).mapIso e) R).hom T :=
-    inferInstanceAs (NatTrans.CommShift
-      (Functor.whiskerRight ((curriedTensor E).map e.hom) R) T)
+  have : CategoryTheory.NatTrans.CommShift ((curriedTensor A).map (R.map e.hom)) T :=
+    MonoidalCategory.TensorCommShift.commShift_curriedTensor_map (R.map e.hom)
+  have : CategoryTheory.NatTrans.CommShift ((curriedTensor E).map e.hom) T :=
+    MonoidalCategory.TensorCommShift.commShift_curriedTensor_map e.hom
+  have : CategoryTheory.NatTrans.CommShift
+      (CategoryTheory.Functor.isoWhiskerLeft R ((curriedTensor A).mapIso (R.mapIso e))).hom T :=
+    inferInstanceAs (CategoryTheory.NatTrans.CommShift
+      (CategoryTheory.Functor.whiskerLeft R ((curriedTensor A).map (R.map e.hom))) T)
+  have : CategoryTheory.NatTrans.CommShift
+      (CategoryTheory.Functor.isoWhiskerRight ((curriedTensor E).mapIso e) R).hom T :=
+    inferInstanceAs (CategoryTheory.NatTrans.CommShift
+      (CategoryTheory.Functor.whiskerRight ((curriedTensor E).map e.hom) R) T)
   refine NatTrans.commShift_of_eq_conj
-    (Functor.isoWhiskerLeft R ((curriedTensor A).mapIso (R.mapIso e)))
-    (Functor.isoWhiskerRight ((curriedTensor E).mapIso e) R) (μNatTransSnd R X') ?_
+    (CategoryTheory.Functor.isoWhiskerLeft R ((curriedTensor A).mapIso (R.mapIso e)))
+    (CategoryTheory.Functor.isoWhiskerRight ((curriedTensor E).mapIso e) R) (μNatTransSnd R X') ?_
   ext Y
-  dsimp only [NatTrans.comp_app, Iso.trans_hom, Functor.isoWhiskerLeft_hom,
-    Functor.isoWhiskerRight_inv, Functor.whiskerLeft_app, Functor.whiskerRight_app,
-    Functor.mapIso_hom, Functor.mapIso_inv, curriedTensor_map_app, μNatTransSnd_app]
-  rw [μ_natural_left_assoc, ← R.map_comp, ← MonoidalCategory.comp_whiskerRight,
-    e.hom_inv_id, MonoidalCategory.id_whiskerRight, R.map_id, Category.comp_id]
+  dsimp only [CategoryTheory.NatTrans.comp_app, CategoryTheory.Iso.trans_hom, CategoryTheory.Functor.isoWhiskerLeft_hom,
+    CategoryTheory.Functor.isoWhiskerRight_inv, CategoryTheory.Functor.whiskerLeft_app, CategoryTheory.Functor.whiskerRight_app,
+    CategoryTheory.Functor.mapIso_hom, CategoryTheory.Functor.mapIso_inv, curriedTensor_map_app, μNatTransSnd_app]
+  rw [CategoryTheory.Functor.LaxMonoidal.μ_natural_left_assoc, ← R.map_comp, ← comp_whiskerRight,
+    e.hom_inv_id, id_whiskerRight, R.map_id, CategoryTheory.Category.comp_id]
 
-variable {V : Type u} [Category.{v} V] [HasShift V T]
-  {V' : Type u'} [Category.{v'} V'] [HasShift V' T]
+variable {V : Type u} [CategoryTheory.Category.{v} V] [CategoryTheory.HasShift V T]
+  {V' : Type u'} [CategoryTheory.Category.{v'} V'] [CategoryTheory.HasShift V' T]
 
 /-- **The tensorator of a lax monoidal functor commutes with the shift as soon as both of its
 one-variable readings do after restriction along two essentially surjective shift-compatible
@@ -143,8 +146,8 @@ first variable, is an isomorphism of functors on the *left* K-flat complexes at 
 K-flat fixed object, and the other way round in the second variable. -/
 theorem CommShift.of_essSurj₂ (q : V ⥤ E) [q.EssSurj] [q.CommShift T]
     (q' : V' ⥤ E) [q'.EssSurj] [q'.CommShift T]
-    (h₁ : ∀ L : V', NatTrans.CommShift (Functor.whiskerLeft q (μNatTransFst R (q'.obj L))) T)
-    (h₂ : ∀ K : V, NatTrans.CommShift (Functor.whiskerLeft q' (μNatTransSnd R (q.obj K))) T) :
+    (h₁ : ∀ L : V', CategoryTheory.NatTrans.CommShift (CategoryTheory.Functor.whiskerLeft q (μNatTransFst R (q'.obj L))) T)
+    (h₂ : ∀ K : V, CategoryTheory.NatTrans.CommShift (CategoryTheory.Functor.whiskerLeft q' (μNatTransSnd R (q.obj K))) T) :
     LaxMonoidal.CommShift R T where
   commShift_μNatTransFst Y :=
     commShift_μNatTransFst_of_iso R T (q'.objObjPreimageIso Y).symm
@@ -156,8 +159,8 @@ theorem CommShift.of_essSurj₂ (q : V ⥤ E) [q.EssSurj] [q.CommShift T]
 /-- **`CategoryTheory.Functor.LaxMonoidal.CommShift.of_essSurj₂` with one functor for both
 variables.** -/
 theorem CommShift.of_essSurj (q : V ⥤ E) [q.EssSurj] [q.CommShift T]
-    (h₁ : ∀ L : V, NatTrans.CommShift (Functor.whiskerLeft q (μNatTransFst R (q.obj L))) T)
-    (h₂ : ∀ K : V, NatTrans.CommShift (Functor.whiskerLeft q (μNatTransSnd R (q.obj K))) T) :
+    (h₁ : ∀ L : V, CategoryTheory.NatTrans.CommShift (CategoryTheory.Functor.whiskerLeft q (μNatTransFst R (q.obj L))) T)
+    (h₂ : ∀ K : V, CategoryTheory.NatTrans.CommShift (CategoryTheory.Functor.whiskerLeft q (μNatTransSnd R (q.obj K))) T) :
     LaxMonoidal.CommShift R T :=
   CommShift.of_essSurj₂ R T q q h₁ h₂
 
@@ -166,3 +169,4 @@ end Functor.LaxMonoidal
 end CategoryTheory
 
 end
+end Stacks

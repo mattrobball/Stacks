@@ -25,13 +25,15 @@ site, carried as the hypothesis `hM`, through the comparison of the two presenta
   statement above, given `hM`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) (y : GeometricPoint Y.obj)
   (hy : B.Contains y.source)
@@ -48,11 +50,11 @@ some `X_V`.
 The hypothesis `hM` is the proper base change theorem in degree zero for Mathlib's model of the
 small étale site (Stacks 095T); it is not discharged here. -/
 theorem exists_geometricFibreRestriction_eq_of_isProper_of_sets
-    [IsProper (B.inclusion.map f)]
-    (hM : ∀ (H : Sheaf (Scheme.smallEtaleTopology X.obj) (Type (max (u + 1) v)))
+    [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+    (hM : ∀ (H : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X.obj) (Type (max (u + 1) v)))
       (t : ((Stacks.EtaleCohomology.smallEtaleInverseImage.{u, v}
           (B.inclusion.map (geometricFibreProj B f y hy))).obj H).obj.obj
-            (op (Scheme.Etale.mk (𝟙 (geometricFibreObj B f y hy).obj)))),
+            (op (AlgebraicGeometry.Scheme.Etale.mk (𝟙 (geometricFibreObj B f y hy).obj)))),
       ∃ (N : (geometricPointFiber B Y.obj Y.property y).Elements)
         (s : H.obj.obj (op ((toEtaleSite B X.obj X.property).obj
           ((smallEtaleBaseChange B f).obj N.obj)))),
@@ -85,3 +87,4 @@ theorem exists_geometricFibreRestriction_eq_of_isProper_of_sets
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

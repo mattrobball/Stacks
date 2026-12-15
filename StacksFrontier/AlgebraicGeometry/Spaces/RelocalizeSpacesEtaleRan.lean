@@ -24,15 +24,17 @@ equivalent.
 * `AlgebraicGeometry.Space.relocalizeRanIso`: `Λ ⋙ Ran_{cmp_{Λ X}} G ≅ Ran_{cmp_X} (e_X^* G)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS) (X : AlgebraicSpaces B T hT)
 
 /-- Right Kan extensions along the comparison functor of `Λ X` exist; this is
@@ -157,3 +159,4 @@ theorem relocalizeRanIso_hom_naturality
 end AlgebraicGeometry.Space
 
 end
+end Stacks

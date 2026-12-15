@@ -87,7 +87,7 @@ theorem HilbertFamily.isRelativeEffectiveCartierDivisor {S : Scheme.{u}} {X T : 
   have := Z.isFiniteLocallyFreeOfRank
   have := Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
     (Z.ideal.subschemeι ≫ ((Over.pullback T.hom).obj X).hom) d
-  isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree _ _
+  AlgebraicGeometry.isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree _ _
 
 /-! ### The functor of degree-`d` relative effective Cartier divisors -/
 
@@ -130,7 +130,7 @@ def RelativeEffectiveCartierDivisorOfRank.baseChange {S : Scheme.{u}} (X : Over 
   ideal := D.ideal.comap (familyBaseChangeMap X g)
   isRelativeEffectiveCartierDivisor :=
     have := D.isRelativeEffectiveCartierDivisor.2
-    ⟨isEffectiveCartierDivisor_comap_of_isPullback _ _
+    ⟨AlgebraicGeometry.isEffectiveCartierDivisor_comap_of_isPullback _ _
         (isPullback_familyBaseChangeMap X g).flip D.ideal D.isRelativeEffectiveCartierDivisor.1,
       Flat.isStableUnderBaseChange.of_isPullback
         (isPullback_familyBaseChangeMap_subschemeι X g D.ideal)

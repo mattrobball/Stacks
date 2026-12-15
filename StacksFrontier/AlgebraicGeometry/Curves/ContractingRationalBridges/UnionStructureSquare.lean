@@ -61,23 +61,25 @@ kernel's heartbeat budget, so the surjectivity statement cannot be transported t
 * [Stacks Project, Tag 0E25](https://stacks.math.columbia.edu/tag/0E25)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (I J : S.IdealSheafData)
+variable {S : AlgebraicGeometry.Scheme.{u}} (I J : S.IdealSheafData)
 
 /-- **Two closed subschemes whose scheme-theoretic union is the whole scheme exhibit it as the
 pushout of their inclusions along their scheme-theoretic intersection.** This is
 [Stacks, Tag 0C4J] with the vertex `V(I ⊓ J)` of the pushout square identified with `S`, which
 happens exactly when `I ⊓ J = ⊥`. -/
 theorem isPushout_subscheme_of_inf_eq_bot (hbot : I ⊓ J = ⊥) :
-    IsPushout (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right)
-      (Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left)
+    IsPushout (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right)
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left)
       J.subschemeι I.subschemeι := by
   have : IsIso (I ⊓ J).subschemeι := hbot ▸ inferInstance
   refine ((Scheme.IdealSheafData.isPushout_subscheme_inf I J).flip).of_iso (Iso.refl _)
@@ -95,43 +97,43 @@ theorem isPullback_structureSheaf_union (hbot : I ⊓ J = ⊥) :
     IsPullback (structureSheafToPushforward J.subschemeι)
       (structureSheafToPushforward I.subschemeι)
       (pushedForwardStructureSheafToComposite
-        (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) J.subschemeι)
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) J.subschemeι)
       (pushedForwardStructureSheafToComposite
-          (Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left) I.subschemeι ≫
-        (Scheme.Modules.pushforwardCongr
+          (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left) I.subschemeι ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforwardCongr
           (isPushout_subscheme_of_inf_eq_bot I J hbot).w.symm).hom.app _) :=
   pushoutModuleSquare_isPullback _ _ _ _ (isPushout_subscheme_of_inf_eq_bot I J hbot)
     fun U => structureSheaf_isPullback_of_isPushout_of_isAffineHom
       (isPushout_subscheme_of_inf_eq_bot I J hbot) U
 
 /-- **The comparison map of a closed immersion is an epimorphism of structure sheaves.** -/
-theorem epi_structureSheafToPushforward_of_isClosedImmersion {Z W : Scheme.{u}} (i : Z ⟶ W)
-    [IsClosedImmersion i] : Epi (structureSheafToPushforward i) :=
+theorem epi_structureSheafToPushforward_of_isClosedImmersion {Z W : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ W)
+    [AlgebraicGeometry.IsClosedImmersion i] : Epi (structureSheafToPushforward i) :=
   Stacks.AlgebraicGeometry.ClosedImmersionTFAE.epi_unitToPushforwardObjUnit_of_isClosedImmersion i
 
 /-- **The comparison map of a closed immersion stays an epimorphism after a direct image along
 an affine morphism.** The direct image along an affine morphism is right exact on quasi-coherent
 modules (`Stacks.AlgebraicGeometry.AffineQcohExactness.epi_pushforward_map`). -/
-theorem epi_pushforward_map_structureSheafToPushforward {Z W P : Scheme.{u}} (i : Z ⟶ W)
-    (g : W ⟶ P) [IsClosedImmersion i] [IsAffineHom g] :
-    Epi ((Scheme.Modules.pushforward g).map (structureSheafToPushforward i)) := by
+theorem epi_pushforward_map_structureSheafToPushforward {Z W P : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ W)
+    (g : W ⟶ P) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsAffineHom g] :
+    Epi ((AlgebraicGeometry.Scheme.Modules.pushforward g).map (structureSheafToPushforward i)) := by
   have : Epi (structureSheafToPushforward i) :=
     epi_structureSheafToPushforward_of_isClosedImmersion i
   have : (structureSheafModule Z).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit Z
-  have : ((Scheme.Modules.pushforward i).obj (structureSheafModule Z)).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (structureSheafModule Z)).IsQuasicoherent :=
     inferInstance
   exact Stacks.AlgebraicGeometry.AffineQcohExactness.epi_pushforward_map g _
 
 /-- **The restriction of structure sheaves along a closed immersion stays an epimorphism after a
 direct image along an affine morphism.** The comparison map of the composition is the
 pushed-forward comparison map followed by an isomorphism. -/
-theorem epi_pushedForwardStructureSheafToComposite {Z W P : Scheme.{u}} (i : Z ⟶ W) (a : W ⟶ P)
-    [IsClosedImmersion i] [IsAffineHom a] :
+theorem epi_pushedForwardStructureSheafToComposite {Z W P : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ W) (a : W ⟶ P)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsAffineHom a] :
     Epi (pushedForwardStructureSheafToComposite i a) := by
   have := epi_pushforward_map_structureSheafToPushforward i a
-  exact epi_comp ((Scheme.Modules.pushforward a).map (structureSheafToPushforward i))
-    ((Scheme.Modules.pushforwardComp i a).hom.app (structureSheafModule Z))
+  exact epi_comp ((AlgebraicGeometry.Scheme.Modules.pushforward a).map (structureSheafToPushforward i))
+    ((AlgebraicGeometry.Scheme.Modules.pushforwardComp i a).hom.app (structureSheafModule Z))
 
 /-- **A direct image carries the restriction of structure sheaves along a closed immersion to an
 epimorphism as soon as it is affine on the larger subscheme.** This is the surjectivity the
@@ -139,15 +141,15 @@ contraction of a rational bridge needs: functions on the larger closed subscheme
 the smaller one, and that stays so after a direct image which is affine there. -/
 @[ega "I 4.1.7" "special case"]
 theorem epi_pushforward_map_pushedForwardStructureSheafToComposite
-    {Z W P T : Scheme.{u}} (i : Z ⟶ W) (a : W ⟶ P) (g : P ⟶ T)
-    [IsClosedImmersion i] [IsAffineHom (a ≫ g)] :
-    Epi ((Scheme.Modules.pushforward g).map (pushedForwardStructureSheafToComposite i a)) := by
-  have : Epi ((Scheme.Modules.pushforward g).map
-      ((Scheme.Modules.pushforward a).map (structureSheafToPushforward i))) :=
+    {Z W P T : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ W) (a : W ⟶ P) (g : P ⟶ T)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsAffineHom (a ≫ g)] :
+    Epi ((AlgebraicGeometry.Scheme.Modules.pushforward g).map (pushedForwardStructureSheafToComposite i a)) := by
+  have : Epi ((AlgebraicGeometry.Scheme.Modules.pushforward g).map
+      ((AlgebraicGeometry.Scheme.Modules.pushforward a).map (structureSheafToPushforward i))) :=
     epi_pushforward_map_structureSheafToPushforward i (a ≫ g)
   have hdef : pushedForwardStructureSheafToComposite i a =
-      (Scheme.Modules.pushforward a).map (structureSheafToPushforward i) ≫
-        (Scheme.Modules.pushforwardComp i a).hom.app (structureSheafModule Z) := rfl
+      (AlgebraicGeometry.Scheme.Modules.pushforward a).map (structureSheafToPushforward i) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforwardComp i a).hom.app (structureSheafModule Z) := rfl
   rw [hdef, Functor.map_comp]
   exact epi_comp _ _
 
@@ -164,13 +166,13 @@ restrictions to the scheme-theoretic intersection. -/
 def unionBiprodToIntersection (hbot : I ⊓ J = ⊥) :
     pushedForwardStructureSheaf J.subschemeι ⊞ pushedForwardStructureSheaf I.subschemeι ⟶
       pushedForwardStructureSheaf
-        (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right ≫ J.subschemeι) :=
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right ≫ J.subschemeι) :=
   biprod.desc
     (pushedForwardStructureSheafToComposite
-      (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) J.subschemeι)
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) J.subschemeι)
     (-(pushedForwardStructureSheafToComposite
-        (Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left) I.subschemeι ≫
-      (Scheme.Modules.pushforwardCongr
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left) I.subschemeι ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforwardCongr
         (isPushout_subscheme_of_inf_eq_bot I J hbot).w.symm).hom.app _))
 
 /-- Restricting a function from the closed subscheme cut out by `J` and taking the difference of
@@ -180,21 +182,21 @@ theorem biprod_inl_comp_unionBiprodToIntersection (hbot : I ⊓ J = ⊥) :
     (biprod.inl : pushedForwardStructureSheaf J.subschemeι ⟶ _) ≫
       unionBiprodToIntersection I J hbot =
       pushedForwardStructureSheafToComposite
-        (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) J.subschemeι := by
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) J.subschemeι := by
   simp [unionBiprodToIntersection]
 
 /-- **A direct image which is affine on the closed subscheme cut out by `J` carries the second
 arrow of the union sequence to an epimorphism.** The witness is the first summand, where the
 arrow is restriction from `V(J)` to the intersection. -/
-theorem epi_pushforward_map_unionBiprodToIntersection {T : Scheme.{u}} (hbot : I ⊓ J = ⊥)
-    (g : S ⟶ T) [IsAffineHom (J.subschemeι ≫ g)] :
-    Epi ((Scheme.Modules.pushforward g).map (unionBiprodToIntersection I J hbot)) := by
+theorem epi_pushforward_map_unionBiprodToIntersection {T : AlgebraicGeometry.Scheme.{u}} (hbot : I ⊓ J = ⊥)
+    (g : S ⟶ T) [AlgebraicGeometry.IsAffineHom (J.subschemeι ≫ g)] :
+    Epi ((AlgebraicGeometry.Scheme.Modules.pushforward g).map (unionBiprodToIntersection I J hbot)) := by
   have := epi_pushforward_map_pushedForwardStructureSheafToComposite
-    (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) J.subschemeι g
-  refine epi_of_epi_fac (f := (Scheme.Modules.pushforward g).map
+    (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) J.subschemeι g
+  refine epi_of_epi_fac (f := (AlgebraicGeometry.Scheme.Modules.pushforward g).map
       (biprod.inl : pushedForwardStructureSheaf J.subschemeι ⟶ _))
-    (h := (Scheme.Modules.pushforward g).map (pushedForwardStructureSheafToComposite
-      (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) J.subschemeι)) ?_
+    (h := (AlgebraicGeometry.Scheme.Modules.pushforward g).map (pushedForwardStructureSheafToComposite
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) J.subschemeι)) ?_
   rw [← Functor.map_comp, biprod_inl_comp_unionBiprodToIntersection I J hbot]
 
 /-- **The union sequence of [Stacks, Tag 0C4J] for two closed subschemes covering the whole
@@ -217,7 +219,7 @@ theorem unionStructureSheafShortComplex_shortExact (hbot : I ⊓ J = ⊥) :
   have hepi : Epi (ShortComplex.mk (unionStructureSheafToBiprod I J)
       (unionBiprodToIntersection I J hbot) hzero).g := by
     have : Epi (pushedForwardStructureSheafToComposite
-        (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) J.subschemeι) :=
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) J.subschemeι) :=
       epi_pushedForwardStructureSheafToComposite _ _
     exact epi_of_epi_fac (biprod_inl_comp_unionBiprodToIntersection I J hbot)
   exact ShortComplex.ShortExact.mk' hex hmono hepi
@@ -225,3 +227,4 @@ theorem unionStructureSheafShortComplex_shortExact (hbot : I ⊓ J = ⊥) :
 end AlgebraicGeometry
 
 end
+end Stacks

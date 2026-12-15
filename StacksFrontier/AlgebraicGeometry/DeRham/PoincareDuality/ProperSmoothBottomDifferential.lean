@@ -44,10 +44,11 @@ canonical complex `AlgebraicGeometry.Scheme.Hom.deRhamComplex`, which is the onl
 * [Stacks Project, Tag 0FKM](https://stacks.math.columbia.edu/tag/0FKM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace RingedSpaceModuleAdjunction
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace RingedSpaceModuleAdjunction
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -56,9 +57,9 @@ namespace AlgebraicGeometry
 /-- **The degree-zero de Rham differential vanishes over an open with unramified functions.** If
 `Γ(S, W) ⟶ Γ(X, f⁻¹W)` is formally unramified, the degree-zero differential of the relative de
 Rham complex of `f` is zero on sections over `f⁻¹W`. -/
-theorem deRhamComplex_d_zero_app_preimage_eq_zero_of_formallyUnramified {X S : Scheme.{u}}
+theorem deRhamComplex_d_zero_app_preimage_eq_zero_of_formallyUnramified {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (W : S.Opens) (hW : (f.app W).hom.FormallyUnramified)
-    (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (B : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier)
       (SheafOfModules.moduleOfDifferentials.{u, u, u} (inverseImageStructureMap f)))
     (D : SheafOfModules.DeRhamDifferential B) :
@@ -100,9 +101,9 @@ theorem deRhamComplex_d_zero_app_preimage_eq_zero_of_formallyUnramified {X S : S
 For `f : X ⟶ S` proper and smooth and every open `V` of `S`, the degree-zero differential of the
 relative de Rham complex of `f` is zero on sections over `f⁻¹V`: the morphism
 `f_*d : f_*𝒪_X ⟶ f_*Ω¹_{X/S}` is zero. -/
-theorem deRhamComplex_d_zero_app_preimage_eq_zero {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f]
-    [Smooth f] (V : S.Opens)
-    (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+theorem deRhamComplex_d_zero_app_preimage_eq_zero {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.Smooth f] (V : S.Opens)
+    (B : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier)
       (SheafOfModules.moduleOfDifferentials.{u, u, u} (inverseImageStructureMap f)))
     (D : SheafOfModules.DeRhamDifferential B) :
@@ -113,7 +114,7 @@ theorem deRhamComplex_d_zero_app_preimage_eq_zero {X S : Scheme.{u}} (f : X ⟶ 
   open Stacks.AlgebraicGeometry.ProperFlatGlobalSections in
   obtain ⟨G, hsG, r, b, H⟩ := exists_nhds_globalFunctions_finiteEtale_and_split f (f x)
   obtain ⟨W, hW, hxW, hWle⟩ :=
-    exists_isAffineOpen_mem_and_subset (x := f x) (U := G ⊓ V) ⟨hsG, hx⟩
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := f x) (U := G ⊓ V) ⟨hsG, hx⟩
   obtain ⟨X', f', j, hsq, ⟨hEt, hFin⟩, -⟩ := H W hW (fun y hy => (hWle hy).1)
   have hWV : f ⁻¹ᵁ W ≤ f ⁻¹ᵁ V := fun y hy => (hWle hy).2
   refine ⟨f ⁻¹ᵁ W, hxW, hWV, ?_⟩
@@ -125,3 +126,4 @@ theorem deRhamComplex_d_zero_app_preimage_eq_zero {X S : Scheme.{u}} (f : X ⟶ 
 end AlgebraicGeometry
 
 end
+end Stacks

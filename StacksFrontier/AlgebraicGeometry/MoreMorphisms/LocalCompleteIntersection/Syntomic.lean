@@ -71,53 +71,55 @@ complete intersection homomorphism by Stacks 07DB, hence syntomic by Stacks 07D3
 * [The Stacks Project, Lemma 29.39.2 (04II)](https://stacks.math.columbia.edu/tag/04II)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 069K, the implication (2) ⇒ (1) for the Koszul condition.** A syntomic morphism of
 schemes is a local complete intersection morphism. -/
-theorem isLocalCompleteIntersectionMorphism_of_syntomic {X S : Scheme.{u}} {f : X ⟶ S}
+theorem isLocalCompleteIntersectionMorphism_of_syntomic {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (hf : Syntomic f) : IsLocalCompleteIntersectionMorphism f := by
-  have : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := locallyOfFinitePresentation hf
   intro x
-  obtain ⟨V, hV, hfxV, -⟩ := exists_isAffineOpen_mem_and_subset (x := f.base x) (U := ⊤) trivial
-  obtain ⟨U, hU, hxU, hUV : _ ≤ f ⁻¹ᵁ V⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V, hV, hfxV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := f.base x) (U := ⊤) trivial
+  obtain ⟨U, hU, hxU, hUV : _ ≤ f ⁻¹ᵁ V⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show x ∈ (f ⁻¹ᵁ V : X.Opens) from hfxV)
   lift V to S.affineOpens using hV
   lift U to X.affineOpens using hU
-  have : IsAffine U.val.toScheme := U.property
-  have : IsAffine V.val.toScheme := V.property
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
   obtain ⟨n, j, _, hjfac⟩ := exists_immersion_affineSpace (f.resLE V.val U.val hUV)
-  have : Smooth (AffineSpace (ULift.{u} (Fin n)) V.val.toScheme ↘ V.val.toScheme) :=
+  have : AlgebraicGeometry.Smooth (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.val.toScheme ↘ V.val.toScheme) :=
     smooth_affineSpace_over _ _
   have hfac : U.val.ι ≫ f =
-      j ≫ (AffineSpace (ULift.{u} (Fin n)) V.val.toScheme ↘ V.val.toScheme) ≫ V.val.ι := by
-    rw [← Category.assoc, hjfac, Scheme.Hom.resLE_comp_ι]
+      j ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.val.toScheme ↘ V.val.toScheme) ≫ V.val.ι := by
+    rw [← Category.assoc, hjfac, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   have hsyn : Syntomic
-      (j ≫ (AffineSpace (ULift.{u} (Fin n)) V.val.toScheme ↘ V.val.toScheme) ≫ V.val.ι) := by
+      (j ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.val.toScheme ↘ V.val.toScheme) ≫ V.val.ι) := by
     rw [← hfac]
     exact MorphismProperty.comp_mem _ _ _ (syntomic_of_isOpenImmersion U.val.ι) hf
   have hjreg : IsKoszulRegularImmersion j :=
     isKoszulRegularImmersion_of_isRegularImmersion j
       (Stacks.AlgebraicGeometry.isRegularImmersion_of_syntomic_of_smooth j
-        ((AffineSpace (ULift.{u} (Fin n)) V.val.toScheme ↘ V.val.toScheme) ≫ V.val.ι) hsyn)
+        ((AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.val.toScheme ↘ V.val.toScheme) ≫ V.val.ι) hsyn)
   exact ⟨finiteTypeAt_of_locallyOfFiniteType f x, U.val, hxU,
-    AffineSpace (ULift.{u} (Fin n)) V.val.toScheme, j,
-    (AffineSpace (ULift.{u} (Fin n)) V.val.toScheme ↘ V.val.toScheme) ≫ V.val.ι,
+    AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.val.toScheme, j,
+    (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.val.toScheme ↘ V.val.toScheme) ≫ V.val.ι,
         inferInstance, hjreg,
     inferInstance, hfac⟩
 
 /-- **Stacks 069K, the implication (2) ⇒ (1).** A syntomic morphism of schemes is flat and a
 local complete intersection morphism. -/
 @[stacks 069K "(2) ⇒ (1): a syntomic morphism is flat and a local complete intersection morphism"]
-theorem flat_and_isLocalCompleteIntersectionMorphism_of_syntomic {X S : Scheme.{u}} {f : X ⟶ S}
-    (hf : Syntomic f) : Flat f ∧ IsLocalCompleteIntersectionMorphism f :=
+theorem flat_and_isLocalCompleteIntersectionMorphism_of_syntomic {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    (hf : Syntomic f) : AlgebraicGeometry.Flat f ∧ IsLocalCompleteIntersectionMorphism f :=
   ⟨flat hf, isLocalCompleteIntersectionMorphism_of_syntomic hf⟩
 
 /-- **Stacks 069K, the implication (1) ⇒ (2).** A flat local complete intersection morphism of
@@ -125,31 +127,32 @@ schemes is syntomic.
 
 Near a point of the source the morphism restricts to a morphism of affine schemes which is flat
 and a local complete intersection, so the induced ring map is syntomic by Stacks 07D3. -/
-theorem syntomic_of_flat_of_isLocalCompleteIntersectionMorphism {X S : Scheme.{u}} {f : X ⟶ S}
-    (hflat : Flat f) (hlci : IsLocalCompleteIntersectionMorphism f) : Syntomic f := by
+theorem syntomic_of_flat_of_isLocalCompleteIntersectionMorphism {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    (hflat : AlgebraicGeometry.Flat f) (hlci : IsLocalCompleteIntersectionMorphism f) : Syntomic f := by
   intro x
   obtain ⟨V, U, hxU, hUV, -⟩ := (hlci x).1
-  have : IsAffine U.val.toScheme := U.property
-  have : IsAffine V.val.toScheme := V.property
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
   have hflatTop : (f.resLE V.val U.val hUV).appTop.hom.Flat := by
-    rw [← HasRingHomProperty.iff_of_isAffine (P := @Flat)]
+    rw [← AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Flat)]
     infer_instance
-  have hlciTop : (f.resLE V.val U.val hUV).appTop.hom.IsLocalCompleteIntersection :=
+  have hlciTop : (RingHom.IsLocalCompleteIntersection (f.resLE V.val U.val hUV).appTop.hom) :=
     (isLocalCompleteIntersectionMorphism_iff_appTop _).mp
       (isLocalCompleteIntersectionMorphism_resLE f hlci V.val U.val hUV)
   exact ⟨U, hxU, V, hUV, (RingHom.syntomic_respectsIso.arrow_mk_iso_iff
-      (arrowResLEAppIso f V.val U.val hUV)).mp
+      (AlgebraicGeometry.arrowResLEAppIso f V.val U.val hUV)).mp
     ((RingHom.syntomic_iff _).mpr
       ((RingHom.syntomic_iff_flat_and_isLocalCompleteIntersection _).mpr ⟨hflatTop, hlciTop⟩))⟩
 
 /-- **Stacks 069K.** A morphism of schemes is syntomic if and only if it is flat and a local
 complete intersection morphism. -/
 @[stacks 069K "the equivalence of (1) and (2)"]
-theorem syntomic_iff_flat_and_isLocalCompleteIntersectionMorphism {X S : Scheme.{u}} (f : X ⟶ S) :
-    Syntomic f ↔ Flat f ∧ IsLocalCompleteIntersectionMorphism f :=
+theorem syntomic_iff_flat_and_isLocalCompleteIntersectionMorphism {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    Syntomic f ↔ AlgebraicGeometry.Flat f ∧ IsLocalCompleteIntersectionMorphism f :=
   ⟨flat_and_isLocalCompleteIntersectionMorphism_of_syntomic,
     fun ⟨h1, h2⟩ => syntomic_of_flat_of_isLocalCompleteIntersectionMorphism h1 h2⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -43,9 +43,9 @@ is
 `Stacks.AlgebraicGeometry.ProperSupportCoherent.isPerfect_derivedPushforward_of_isProperOver_supp`,
 whose proof establishes this half as well. -/
 @[sga "6 IV 2.11.1" "partial", sga "6 XIV 2.2" "special case"]
-theorem isPseudoCoherent_derivedPushforward_of_isProperOver_supp_unconditional [IsNoetherian S]
+theorem isPseudoCoherent_derivedPushforward_of_isProperOver_supp_unconditional [AlgebraicGeometry.IsNoetherian S]
     [LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (hsupp : ∀ j : ℤ, IsProperOver f
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules j).obj E),
         @SheafOfModules.isClosed_supp _ _ _ (hcoh j).isFiniteType⟩)
@@ -67,9 +67,9 @@ Tor-dimension clause of the tag as
 itself is
 `Stacks.AlgebraicGeometry.ProperSupportCoherent.isPerfect_derivedPushforward_of_isProperOver_supp`.
 No label is attached here. -/
-theorem isPerfect_derivedPushforward_of_locallyHasFiniteTorDimension_unconditional [IsNoetherian S]
+theorem isPerfect_derivedPushforward_of_locallyHasFiniteTorDimension_unconditional [AlgebraicGeometry.IsNoetherian S]
     [LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (hsupp : ∀ j : ℤ, IsProperOver f
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules j).obj E),
         @SheafOfModules.isClosed_supp _ _ _ (hcoh j).isFiniteType⟩)

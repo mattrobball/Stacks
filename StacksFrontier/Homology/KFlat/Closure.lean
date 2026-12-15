@@ -5,6 +5,7 @@ public import StacksFrontier.Algebra.Homology.DerivedCategory.KInjective
 public import StacksFrontier.Homology.KFlat.Flat
 public import StacksFrontier.Homology.KFlat.Triangle
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -72,18 +73,19 @@ category of `ModuleCat.{u} R` is where the triangle lives.
   the total tensor product with the translation.
 -/
 
-open CategoryTheory MonoidalCategory Limits
+open _root_.CategoryTheory MonoidalCategory Limits
 
 universe u v
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- **K-flatness transports along an isomorphism of complexes.** Tensoring with a fixed complex
 is a functor, so it carries an isomorphism `K ≅ L` to an isomorphism `Tot(M ⊗_R K) ≅
 Tot(M ⊗_R L)`, and acyclicity transports along that. Every closure property below is stated for
 one representative of an isomorphism class and reaches the others through this. -/
 theorem kFlat_of_iso {R : Type u} [CommRing R]
-    {K L : CochainComplex (ModuleCat.{max u v} R) ℤ} (e : K ≅ L) (hK : K.KFlat) : L.KFlat := by
+    {K L : CochainComplex (ModuleCat.{max u v} R) ℤ} (e : K ≅ L) (hK : (Stacks.CochainComplex.KFlat K)) : (Stacks.CochainComplex.KFlat L) := by
   let _ := ModuleCat.liftedModuleMonoidalStruct.{u, v} (R := R)
   let _ := ModuleCat.liftedModuleMonoidal.{u, v} (R := R)
   intro M hM
@@ -93,13 +95,14 @@ theorem kFlat_of_iso {R : Type u} [CommRing R]
 end CochainComplex
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 /-- **A translate of a K-flat complex is K-flat.** Tensoring with a fixed complex commutes with
 the translation (Stacks 0FNG, the `Functor.CommShift` instance of
 `Functor.map₂CochainComplex`), and a translate of an acyclic complex is acyclic. -/
 theorem kFlat_shift {R : Type u} [CommRing R]
-    (K : CochainComplex (ModuleCat.{max u v} R) ℤ) (hK : K.KFlat) (n : ℤ) :
-    (K⟦n⟧).KFlat := by
+    (K : CochainComplex (ModuleCat.{max u v} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) (n : ℤ) :
+    (Stacks.CochainComplex.KFlat (K⟦n⟧)) := by
   let _ := ModuleCat.liftedModuleMonoidalStruct.{u, v} (R := R)
   let _ := ModuleCat.liftedModuleMonoidal.{u, v} (R := R)
   intro M hM
@@ -112,7 +115,7 @@ coproducts, and a coproduct of acyclic complexes of modules is acyclic because c
 exact in a module category. -/
 theorem kFlat_coproduct {R : Type u} [CommRing R] {ι : Type (max u v)}
     (K : ι → CochainComplex (ModuleCat.{max u v} R) ℤ)
-    (hK : ∀ i, (K i).KFlat) : (∐ K).KFlat := by
+    (hK : ∀ i, (Stacks.CochainComplex.KFlat (K i))) : (Stacks.CochainComplex.KFlat (∐ K)) := by
   let _ := ModuleCat.liftedModuleMonoidalStruct.{u, v} (R := R)
   let _ := ModuleCat.liftedModuleMonoidal.{u, v} (R := R)
   intro M hM
@@ -147,12 +150,13 @@ theorem kFlat_two_out_of_three_of_degreewiseSplit {R : Type u} [CommRing R]
     (S : ShortComplex (CochainComplex (ModuleCat.{u} R) ℤ))
     (σ : ∀ n, (S.map
       (HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.up ℤ) n)).Splitting) :
-    (S.X₂.KFlat → S.X₃.KFlat → S.X₁.KFlat) ∧
-      (S.X₁.KFlat → S.X₃.KFlat → S.X₂.KFlat) ∧
-      (S.X₁.KFlat → S.X₂.KFlat → S.X₃.KFlat) :=
+    ((Stacks.CochainComplex.KFlat S.X₂) → (Stacks.CochainComplex.KFlat S.X₃) → (Stacks.CochainComplex.KFlat S.X₁)) ∧
+      ((Stacks.CochainComplex.KFlat S.X₁) → (Stacks.CochainComplex.KFlat S.X₃) → (Stacks.CochainComplex.KFlat S.X₂)) ∧
+      ((Stacks.CochainComplex.KFlat S.X₁) → (Stacks.CochainComplex.KFlat S.X₂) → (Stacks.CochainComplex.KFlat S.X₃)) :=
   kFlat_two_out_of_three_of_distTriang _ _ _
     (CochainComplex.trianglehOfDegreewiseSplit_distinguished S σ)
 
 end CochainComplex.KFlat
 
 end
+end Stacks

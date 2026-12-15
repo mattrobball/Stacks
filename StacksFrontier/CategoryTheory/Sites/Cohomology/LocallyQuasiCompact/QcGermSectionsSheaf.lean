@@ -54,7 +54,7 @@ namespace Stacks.Topology
 /-- A quasi-compact covering is jointly surjective. -/
 theorem exists_apply_eq_of_isQcCovering {ι : Type*} {X : ι → Type*} {Y : Type*}
     [∀ i, TopologicalSpace (X i)] [TopologicalSpace Y] {f : ∀ i, X i → Y}
-    (hcov : _root_.IsQcCovering f) (y : Y) : ∃ (i : ι) (z : X i), f i z = y := by
+    (hcov : IsQcCovering f) (y : Y) : ∃ (i : ι) (z : X i), f i z = y := by
   obtain ⟨s, E, -, hN⟩ := hcov y
   obtain ⟨i, -, z, -, hz⟩ := Set.mem_iUnion₂.1 (mem_of_mem_nhds hN)
   exact ⟨i, z, hz⟩
@@ -64,7 +64,7 @@ subset whose preimage in each `X i` is open. Then `D` is a neighbourhood of ever
 points. -/
 theorem mem_nhds_of_isQcCovering {ι : Type*} {X : ι → Type*} {Y : Type*}
     [∀ i, TopologicalSpace (X i)] [TopologicalSpace Y] [T2Space Y] {f : ∀ i, X i → Y}
-    (hf : ∀ i, Continuous (f i)) (hcov : _root_.IsQcCovering f)
+    (hf : ∀ i, Continuous (f i)) (hcov : IsQcCovering f)
     {D : Set Y} (hD : ∀ i, IsOpen (f i ⁻¹' D)) {y : Y} (hy : y ∈ D) :
     D ∈ nhds y := by
   classical
@@ -94,47 +94,47 @@ namespace GermPullback
 `q ∘ e`. Given a section `t` of `q^{-1}𝒢` over an open `B ⊆ Y` and a section `σ` of `q'^{-1}𝒢`
 over all of `Z`, the set of points of `Z` which `e` maps into `B` and at which `σ` and `t` have
 the same germ is open. -/
-lemma isOpen_germAgree_comap {X Y Z : TopCat.{u}} {𝒢 : X.Presheaf (Type (max u t))}
+lemma _root_.Stacks.GermPullback.isOpen_germAgree_comap {X Y Z : TopCat.{u}} {𝒢 : X.Presheaf (Type (max u t))}
     {q : Y → X} {e : Z → Y} {q' : Z → X}
     (he : Continuous e) (hq' : Continuous q') (hcomp : ∀ z, q' z = q (e z))
-    {B : Opens Y} (t : (sheaf q 𝒢).presheaf.obj (op B))
-    (σ : (sheaf q' 𝒢).presheaf.obj (op ⊤)) :
+    {B : Opens Y} (t : (Stacks.GermPullback.sheaf q 𝒢).presheaf.obj (op B))
+    (σ : (Stacks.GermPullback.sheaf q' 𝒢).presheaf.obj (op ⊤)) :
     IsOpen {z : Z | ∃ hz : e z ∈ B, σ.val ⟨z, trivial⟩ = t.val ⟨e z, hz⟩} :=
-  isOpen_agreeSet hq'
-    ((sheaf q' 𝒢).presheaf.map
+  Stacks.GermPullback.isOpen_agreeSet hq'
+    ((Stacks.GermPullback.sheaf q' 𝒢).presheaf.map
       (homOfLE le_top : (⟨e ⁻¹' (B : Set Y), B.isOpen.preimage he⟩ : Opens Z) ⟶ ⊤).op σ)
-    (comap he hcomp (fun z => z.property) t)
+    (Stacks.GermPullback.comap he hcomp (fun z => z.property) t)
 
 /-- Let `q : Y → X` be a continuous map with `Y` Hausdorff, let `e i : Z i → Y` be a
 quasi-compact covering by continuous maps, and let `q' i : Z i → X` agree pointwise with
 `q ∘ e i`. If a function `ρ : Y → Germs 𝒢` pulls back along each `e i` to a section `σ i` of
 `q' i ^{-1}𝒢` over all of `Z i`, then `ρ` is itself a section of `q^{-1}𝒢` over all of `Y`. -/
-lemma exists_germSections_of_isQcCovering {X Y : TopCat.{u}} {𝒢 : X.Presheaf (Type (max u t))}
+lemma _root_.Stacks.GermPullback.exists_germSections_of_isQcCovering {X Y : TopCat.{u}} {𝒢 : X.Presheaf (Type (max u t))}
     [T2Space Y] {q : Y → X} (hq : Continuous q)
     {ι : Type*} {Z : ι → TopCat.{u}} {e : ∀ i, Z i → Y} {q' : ∀ i, Z i → X}
     (he : ∀ i, Continuous (e i)) (hq' : ∀ i, Continuous (q' i))
     (hcomp : ∀ (i : ι) (z : Z i), q' i z = q (e i z))
-    (hcov : _root_.IsQcCovering e) (ρ : Y → Germs 𝒢)
-    (σ : ∀ i, (sheaf (q' i) 𝒢).presheaf.obj (op ⊤))
+    (hcov : Stacks.IsQcCovering e) (ρ : Y → Stacks.GermPullback.Germs 𝒢)
+    (σ : ∀ i, (Stacks.GermPullback.sheaf (q' i) 𝒢).presheaf.obj (op ⊤))
     (hσ : ∀ (i : ι) (z : Z i), (σ i).val ⟨z, trivial⟩ = ρ (e i z)) :
-    ∃ τ : (sheaf q 𝒢).presheaf.obj (op ⊤), ∀ y : Y, τ.val ⟨y, trivial⟩ = ρ y := by
+    ∃ τ : (Stacks.GermPullback.sheaf q 𝒢).presheaf.obj (op ⊤), ∀ y : Y, τ.val ⟨y, trivial⟩ = ρ y := by
   classical
   refine ⟨⟨fun y => ρ y.val, fun y₀ => ?_⟩, fun _ => rfl⟩
   obtain ⟨i₀, z₀, hz₀⟩ := Stacks.Topology.exists_apply_eq_of_isQcCovering hcov y₀.val
   obtain ⟨A₀, hA₀, incl, V₀, hV₀, s₀, hs₀⟩ :=
-    exists_repr (σ i₀) (show z₀ ∈ (⊤ : Opens (Z i₀)) from trivial)
+    Stacks.GermPullback.exists_repr (σ i₀) (show z₀ ∈ (⊤ : Opens (Z i₀)) from trivial)
   have hy₀V : q y₀.val ∈ V₀ := by
     have h := hV₀ ⟨z₀, hA₀⟩
     rwa [hcomp i₀ z₀, hz₀] at h
   set B : Opens Y := ⟨q ⁻¹' (V₀ : Set X), V₀.isOpen.preimage hq⟩ with hB
   have hy₀B : y₀.val ∈ B := hy₀V
-  set t : (sheaf q 𝒢).presheaf.obj (op B) := ofSection (fun z => z.property) s₀ with ht
+  set t : (Stacks.GermPullback.sheaf q 𝒢).presheaf.obj (op B) := Stacks.GermPullback.ofSection (fun z => z.property) s₀ with ht
   have hy₀ : ρ y₀.val = t.val ⟨y₀.val, hy₀B⟩ :=
     (congrArg ρ hz₀.symm).trans
       ((((hσ i₀ z₀).symm.trans
         (congrArg (fun v => (σ i₀).val v) (Subtype.ext rfl))).trans
           (hs₀ ⟨z₀, hA₀⟩)).trans
-        (Germs.mk_eq_mk s₀ ((hcomp i₀ z₀).trans (congrArg q hz₀)) _ _))
+        (Stacks.GermPullback.Germs.mk_eq_mk s₀ ((hcomp i₀ z₀).trans (congrArg q hz₀)) _ _))
   have hDopen : ∀ i, IsOpen (e i ⁻¹' {y : Y | ∃ hy : y ∈ B, ρ y = t.val ⟨y, hy⟩}) := by
     intro i
     have hset : e i ⁻¹' {y : Y | ∃ hy : y ∈ B, ρ y = t.val ⟨y, hy⟩} =
@@ -142,7 +142,7 @@ lemma exists_germSections_of_isQcCovering {X Y : TopCat.{u}} {𝒢 : X.Presheaf 
       Set.ext fun z => ⟨fun ⟨hz, hh⟩ => ⟨hz, (hσ i z).trans hh⟩,
         fun ⟨hz, hh⟩ => ⟨hz, (hσ i z).symm.trans hh⟩⟩
     rw [hset]
-    exact isOpen_germAgree_comap (he i) (hq' i) (hcomp i) t (σ i)
+    exact Stacks.GermPullback.isOpen_germAgree_comap (he i) (hq' i) (hcomp i) t (σ i)
   obtain ⟨A, hAD, hAopen, hy₀A⟩ := mem_nhds_iff.mp
     (Stacks.Topology.mem_nhds_of_isQcCovering he hcov hDopen ⟨hy₀B, hy₀⟩)
   exact ⟨⟨A, hAopen⟩, hy₀A, homOfLE le_top, V₀,
@@ -221,7 +221,7 @@ theorem isSheaf_qc_germSectionsPresheaf
     simpa only [R₀.presieve₀_preZeroHypercover] using R₀.preZeroHypercover.presieve₀_f i
   have hRg : ∀ i, R (kk i) := fun i =>
     (Sieve.overEquiv_iff R (gg i)).mp (hR₀le _ _ (hmem i))
-  have hqc : _root_.IsQcCovering (fun i => ⇑((siteToTop S).map (gg i))) :=
+  have hqc : IsQcCovering (fun i => ⇑((siteToTop S).map (gg i))) :=
     S.qcSite.covering_is_qc R₀ hR₀
   have hc : ∀ {A B : S.category} (f : A ⟶ B), Continuous ⇑((siteToTop S).map f) := fun f =>
     (ConcreteCategory.hom ((siteToTop S).map f)).continuous

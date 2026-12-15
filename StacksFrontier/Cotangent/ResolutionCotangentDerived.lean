@@ -56,14 +56,16 @@ chosen to produce it.
 * [Stacks Project, Tag 08QI](https://stacks.math.columbia.edu/tag/08QI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology
 open Stacks.ChaoticSite.ModuleValued
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 section Derived
 
@@ -177,3 +179,4 @@ end Standard
 end CommAlgCat
 
 end
+end Stacks

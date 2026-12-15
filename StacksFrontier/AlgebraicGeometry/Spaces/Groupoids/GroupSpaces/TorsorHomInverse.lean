@@ -21,6 +21,7 @@ on a cartesian square whose base map is invertible, read through a functor.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
@@ -54,12 +55,13 @@ functor's value. -/
 theorem IsPullback.hom_comp_map_inv [IsIso m] :
     T'.hom ≫ F.map (inv b) = inv m ≫ T.hom := by
   rw [F.map_inv]
-  exact (hp.inv_fst_comp_hom F b).symm
+  exact ((inv_fst_comp_hom (hp := hp) F b)).symm
 
 include hp in
 /-- The inverse of a cartesian square over an invertible base map is cartesian. -/
 theorem IsPullback.inv_fst [IsIso m] :
     IsPullback (inv m) T'.hom T.hom (F.map (inv b)) :=
-  IsPullback.of_horiz_isIso ⟨(hp.hom_comp_map_inv F b).symm⟩
+  IsPullback.of_horiz_isIso ⟨((hom_comp_map_inv (hp := hp) F b)).symm⟩
 
 end CategoryTheory
+end Stacks

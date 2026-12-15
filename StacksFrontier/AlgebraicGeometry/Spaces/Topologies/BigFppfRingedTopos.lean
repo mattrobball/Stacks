@@ -44,16 +44,18 @@ for the comparison `π_X` of the big étale site, with the big fppf topology in 
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S)
 
 /-- The big fppf site of an algebraic space together with its sheaf of global regular functions,
 as a ringed topos. -/
@@ -108,3 +110,4 @@ end AlgebraicGeometry.BigFppfSpaceSite
 
 
 end
+end Stacks

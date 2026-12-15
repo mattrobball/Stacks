@@ -120,15 +120,17 @@ proved here.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS}
 
 /-! ### The cartesian projection to the source space -/
@@ -286,10 +288,10 @@ theorem smallBaseChangeOverMap_appTop_comp_cartesianProjectionAppTop (f : Y ⟶ 
         ((BigFppfOver.toScheme B S hS).map
           (smallBaseChangeOverMap B S hS f hY hZ V)).appTop =
       ((BigFppfOver.toScheme B S hS).map (hY.snd V.obj.hom)).appTop :=
-  (Scheme.Hom.comp_appTop ((BigFppfOver.toScheme B S hS).map
+  (AlgebraicGeometry.Scheme.Hom.comp_appTop ((BigFppfOver.toScheme B S hS).map
         (smallBaseChangeOverMap B S hS f hY hZ V))
       ((BigFppfOver.toScheme B S hS).map (hZ.snd V.obj.hom))).symm.trans
-    (congrArg (fun m => Scheme.Hom.appTop m)
+    (congrArg (fun m => AlgebraicGeometry.Scheme.Hom.appTop m)
       (((BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans
         (congrArg (fun m => (BigFppfOver.toScheme B S hS).map m)
           (smallBaseChangeOverMap_snd B S hS f hY hZ V))))
@@ -354,3 +356,4 @@ theorem pushforwardRingMap_app_eq_of_surjective (f : Y ⟶ Z)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

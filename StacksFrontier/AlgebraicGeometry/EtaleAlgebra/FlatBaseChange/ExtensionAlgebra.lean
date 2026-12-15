@@ -190,7 +190,7 @@ public theorem algebraHom_ext_of_isPushout {X X' : Scheme.{u}} {g : X' ⟶ X}
     {m : (TopCat.Sheaf.pullback CommRingCat g.base).obj A.right ⟶ B.right}
     (hm : IsPushout
       ((TopCat.Sheaf.pullback CommRingCat g.base).map A.hom)
-      (inverseImageStructureMap g) m B.hom)
+      (AlgebraicGeometry.inverseImageStructureMap g) m B.hom)
     (φ ψ : B ⟶ C) (h : m ≫ φ.right = m ≫ ψ.right) : φ = ψ :=
   Under.UnderMorphism.ext (hm.hom_ext h ((Under.w φ).trans (Under.w ψ).symm))
 
@@ -203,7 +203,7 @@ public theorem algebraIso_eq_of_isPushout {X X' : Scheme.{u}} {g : X' ⟶ X}
     {m : (TopCat.Sheaf.pullback CommRingCat g.base).obj A.right ⟶ B.right}
     (hm : IsPushout
       ((TopCat.Sheaf.pullback CommRingCat g.base).map A.hom)
-      (inverseImageStructureMap g) m B.hom)
+      (AlgebraicGeometry.inverseImageStructureMap g) m B.hom)
     {n : (TopCat.Sheaf.pullback CommRingCat g.base).obj A.right ⟶ C.right}
     (i₁ i₂ : B ≅ C) (h₁ : m ≫ i₁.hom.right = n) (h₂ : m ≫ i₂.hom.right = n) : i₁ = i₂ :=
   Iso.ext (algebraHom_ext_of_isPushout hm i₁.hom i₂.hom (h₁.trans h₂.symm))
@@ -224,7 +224,7 @@ public theorem exists_algebraIso_pushforwardAlgebra_of_isPushout {V X X' : Schem
     (m : (TopCat.Sheaf.pullback CommRingCat g.base).obj (pushforwardAlgebra f).right ⟶ B.right)
     (hm : IsPushout
       ((TopCat.Sheaf.pullback CommRingCat g.base).map (pushforwardAlgebra f).hom)
-      (inverseImageStructureMap g) m B.hom)
+      (AlgebraicGeometry.inverseImageStructureMap g) m B.hom)
     {W' : Over X'} (e : W' ≅ (Over.pullback g).obj (Over.mk f)) :
     ∃ i : B ≅ pushforwardAlgebra W'.hom,
       m ≫ i.hom.right =

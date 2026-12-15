@@ -69,15 +69,17 @@ For one morphism this is `AlgebraicGeometry.DescentDatum.ofPullbackIso`, which i
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-variable {ι : Type v} {S : Scheme.{u}} {X : ι → Scheme.{u}}
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : ι → AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The action of gluing data on the fibre products -/
 
@@ -90,7 +92,7 @@ variable (f : ∀ i, X i ⟶ S) (V : ∀ i, Over (X i))
 `V i` and a point `x` of `X j` lying over one point of `S` name a point of `V i ×_S X j`; the
 `V j`-component of its image under the gluing map is a point of `V j`, lying over `x` by
 `AlgebraicGeometry.DescentData.fibreAct_comp_hom`. -/
-def fibreAct (i j : ι) {Z : Scheme.{u}} (v : Z ⟶ (V i).left) (x : Z ⟶ X j)
+def fibreAct (i j : ι) {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ (V i).left) (x : Z ⟶ X j)
     (h : v ≫ (V i).hom ≫ f i = x ≫ f j) : Z ⟶ (V j).left :=
   pullback.lift v x h ≫ t i j ≫ pullback.snd (f i) ((V j).hom ≫ f j)
 
@@ -98,21 +100,21 @@ def fibreAct (i j : ι) {Z : Scheme.{u}} (v : Z ⟶ (V i).left) (x : Z ⟶ X j)
 lemma fibreAct_comp_hom (i j : ι)
     (ht₂ : t i j ≫ pullback.snd (f i) ((V j).hom ≫ f j) ≫ (V j).hom =
       pullback.snd ((V i).hom ≫ f i) (f j))
-    {Z : Scheme.{u}} (v : Z ⟶ (V i).left) (x : Z ⟶ X j)
+    {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ (V i).left) (x : Z ⟶ X j)
     (h : v ≫ (V i).hom ≫ f i = x ≫ f j) :
     fibreAct f V t i j v x h ≫ (V j).hom = x := by
   rw [fibreAct, Category.assoc, Category.assoc, ht₂, pullback.lift_snd]
 
 /-- The action depends on its two points only through their values, not through the proof that
 they lie over one point of `S`. -/
-lemma fibreAct_congr (i j : ι) {Z : Scheme.{u}} {v v' : Z ⟶ (V i).left} {x x' : Z ⟶ X j}
+lemma fibreAct_congr (i j : ι) {Z : AlgebraicGeometry.Scheme.{u}} {v v' : Z ⟶ (V i).left} {x x' : Z ⟶ X j}
     (hv : v = v') (hx : x = x') (h : v ≫ (V i).hom ≫ f i = x ≫ f j)
     (h' : v' ≫ (V i).hom ≫ f i = x' ≫ f j) :
     fibreAct f V t i j v x h = fibreAct f V t i j v' x' h' := by
   subst hv; subst hx; rfl
 
 /-- The action commutes with change of test scheme. -/
-lemma comp_fibreAct (i j : ι) {Z Z' : Scheme.{u}} (k : Z' ⟶ Z) (v : Z ⟶ (V i).left)
+lemma comp_fibreAct (i j : ι) {Z Z' : AlgebraicGeometry.Scheme.{u}} (k : Z' ⟶ Z) (v : Z ⟶ (V i).left)
     (x : Z ⟶ X j) (h : v ≫ (V i).hom ≫ f i = x ≫ f j)
     (h' : (k ≫ v) ≫ (V i).hom ≫ f i = (k ≫ x) ≫ f j) :
     k ≫ fibreAct f V t i j v x h = fibreAct f V t i j (k ≫ v) (k ≫ x) h' := by
@@ -127,7 +129,7 @@ condition. -/
 lemma fibreAct_comp_hom_comp (i j k : ι)
     (ht₂ : t i j ≫ pullback.snd (f i) ((V j).hom ≫ f j) ≫ (V j).hom =
       pullback.snd ((V i).hom ≫ f i) (f j))
-    {Z : Scheme.{u}} (v : Z ⟶ (V i).left) (x : Z ⟶ X j) (y : Z ⟶ X k)
+    {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ (V i).left) (x : Z ⟶ X j) (y : Z ⟶ X k)
     (hv : v ≫ (V i).hom ≫ f i = x ≫ f j) (hw : x ≫ f j = y ≫ f k) :
     fibreAct f V t i j v x hv ≫ (V j).hom ≫ f j = y ≫ f k := by
   rw [← Category.assoc, fibreAct_comp_hom f V t i j ht₂, hw]
@@ -135,7 +137,7 @@ lemma fibreAct_comp_hom_comp (i j k : ι)
 /-- **The cocycle condition on the action of gluing data on the fibre products**: acting by a
 point of `X j` and then by a point of `X k` is acting by the point of `X k` directly. -/
 def FibreCocycle : Prop :=
-  ∀ (i j k : ι) {Z : Scheme.{u}} (v : Z ⟶ (V i).left) (x : Z ⟶ X j) (y : Z ⟶ X k)
+  ∀ (i j k : ι) {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ (V i).left) (x : Z ⟶ X j) (y : Z ⟶ X k)
     (hv : v ≫ (V i).hom ≫ f i = x ≫ f j) (hw : x ≫ f j = y ≫ f k)
     (hvx : fibreAct f V t i j v x hv ≫ (V j).hom ≫ f j = y ≫ f k),
       fibreAct f V t j k (fibreAct f V t i j v x hv) y hvx =
@@ -311,8 +313,8 @@ lemma cocycle_of_prodLift_snd
         prod.lift (prod.lift v x ≫ Φ i j ≫ prod.snd) y ≫ Φ j k ≫ prod.snd =
           prod.lift v y ≫ Φ i k ≫ prod.snd)
     (i j k : ι) :
-    prod.map (Φ i j) (𝟙 (Over.mk (f k))) ≫ prodMapLastTwo (Φ j k) =
-      prodMapFirstThird (Φ i k) := by
+    prod.map (Φ i j) (𝟙 (Over.mk (f k))) ≫ CategoryTheory.Limits.prodMapLastTwo (Φ j k) =
+      CategoryTheory.Limits.prodMapFirstThird (Φ i k) := by
   obtain ⟨v, hv⟩ : ∃ v : ((Over.map (f i)).obj (V i) ⨯ Over.mk (f j)) ⨯ Over.mk (f k) ⟶
       (Over.map (f i)).obj (V i), v = prod.fst ≫ prod.fst := ⟨_, rfl⟩
   obtain ⟨x, hx⟩ : ∃ x : ((Over.map (f i)).obj (V i) ⨯ Over.mk (f j)) ⨯ Over.mk (f k) ⟶
@@ -320,28 +322,28 @@ lemma cocycle_of_prodLift_snd
   have huniv : prod.lift (prod.lift v x)
       (prod.snd : ((Over.map (f i)).obj (V i) ⨯ Over.mk (f j)) ⨯ Over.mk (f k) ⟶
         Over.mk (f k)) = 𝟙 _ := by
-    rw [hv, hx]; exact prodLift_triple_eq_id _ _ _
+    rw [hv, hx]; exact CategoryTheory.Limits.prodLift_triple_eq_id _ _ _
   have hL1 : prod.lift (prod.lift v x) prod.snd ≫ prod.map (Φ i j) (𝟙 (Over.mk (f k))) ≫
-      prodMapLastTwo (Φ j k) ≫ prod.fst = prod.lift (v ≫ structureMap (f i) (V i)) x := by
-    simp only [prodMapLastTwo, prod.associator_hom, prod.associator_inv]
+      CategoryTheory.Limits.prodMapLastTwo (Φ j k) ≫ prod.fst = prod.lift (v ≫ structureMap (f i) (V i)) x := by
+    simp only [CategoryTheory.Limits.prodMapLastTwo, prod.associator_hom, prod.associator_inv]
     refine prod.hom_ext ?_ ?_
     · simp [prod.comp_lift, ← prod.lift_fst_comp_snd_comp, h1]
     · simp [prod.comp_lift, ← prod.lift_fst_comp_snd_comp, h1, h2]
-  have hR1 : prod.lift (prod.lift v x) prod.snd ≫ prodMapFirstThird (Φ i k) ≫ prod.fst =
+  have hR1 : prod.lift (prod.lift v x) prod.snd ≫ CategoryTheory.Limits.prodMapFirstThird (Φ i k) ≫ prod.fst =
       prod.lift (v ≫ structureMap (f i) (V i)) x := by
-    simp only [prodMapFirstThird, prodMapLastTwo, prod.associator_hom, prod.associator_inv,
+    simp only [CategoryTheory.Limits.prodMapFirstThird, CategoryTheory.Limits.prodMapLastTwo, prod.associator_hom, prod.associator_inv,
       prod.braiding_hom]
     refine prod.hom_ext ?_ ?_
     · simp [prod.comp_lift, ← prod.lift_fst_comp_snd_comp, h1]
     · simp [prod.comp_lift, ← prod.lift_fst_comp_snd_comp]
   have hL2 : prod.lift (prod.lift v x) prod.snd ≫ prod.map (Φ i j) (𝟙 (Over.mk (f k))) ≫
-        prodMapLastTwo (Φ j k) ≫ prod.snd =
+        CategoryTheory.Limits.prodMapLastTwo (Φ j k) ≫ prod.snd =
       prod.lift (prod.lift v x ≫ Φ i j ≫ prod.snd) prod.snd ≫ Φ j k ≫ prod.snd := by
-    simp only [prodMapLastTwo, prod.associator_hom, prod.associator_inv]
+    simp only [CategoryTheory.Limits.prodMapLastTwo, prod.associator_hom, prod.associator_inv]
     simp [prod.comp_lift, prod.comp_lift_assoc, ← prod.lift_fst_comp_snd_comp]
-  have hR2 : prod.lift (prod.lift v x) prod.snd ≫ prodMapFirstThird (Φ i k) ≫ prod.snd =
+  have hR2 : prod.lift (prod.lift v x) prod.snd ≫ CategoryTheory.Limits.prodMapFirstThird (Φ i k) ≫ prod.snd =
       prod.lift v prod.snd ≫ Φ i k ≫ prod.snd := by
-    simp only [prodMapFirstThird, prodMapLastTwo, prod.associator_hom, prod.associator_inv,
+    simp only [CategoryTheory.Limits.prodMapFirstThird, CategoryTheory.Limits.prodMapLastTwo, prod.associator_hom, prod.associator_inv,
       prod.braiding_hom]
     simp [prod.comp_lift, prod.comp_lift_assoc, ← prod.lift_fst_comp_snd_comp]
   rw [huniv, Category.id_comp] at hL1 hR1 hL2 hR2
@@ -498,3 +500,4 @@ end Constructor
 end AlgebraicGeometry.DescentData
 
 end
+end Stacks

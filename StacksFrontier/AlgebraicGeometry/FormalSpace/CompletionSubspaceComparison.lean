@@ -103,16 +103,18 @@ so `AlgebraicGeometry.Scheme.ker_pow_eq_bot_iff_of_isAffine` does not apply ther
 * [Stacks Project, Tag 0H8N](https://stacks.math.columbia.edu/tag/0H8N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The point set of a subspace -/
 
@@ -259,7 +261,7 @@ theorem isNthOrderThickening_of_isRepresentedAtOrder (n : ℕ)
         (hG.2.rep.snd (W.obj.hom : yoneda.obj W.obj.left ⟶ yoneda.obj V))).appTop.hom ^ (n + 1) =
       ⊥ :=
     Scheme.ker_appTop_pow_eq_bot _ (by have := hn.1; infer_instance) hn.2
-  rw [definingIdealAt_eq_ker B S hS ((schemeSpaceFunctor B S hS).obj V) ⟨G, hG⟩ W, Scheme.Γ_map_op]
+  rw [definingIdealAt_eq_ker B S hS ((schemeSpaceFunctor B S hS).obj V) ⟨G, hG⟩ W, AlgebraicGeometry.Scheme.Γ_map_op]
   exact hkey
 
 /-- A closed subspace of a representable algebraic space all of whose represented base changes
@@ -288,7 +290,7 @@ theorem isRepresentedAtOrder_preimage (n : ℕ) {U V : BigFppfOver B S hS}
     (hQ : IsRepresentedAtOrder B S hS n G) :
     IsRepresentedAtOrder B S hS n (G.preimage k) :=
   (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
-    (Subfunctor.isPullback_preimage k G) hQ
+    (CategoryTheory.Subfunctor.isPullback_preimage k G) hQ
 
 /-- Being represented by `n`th-order thickenings passes to the inverse image along any
 morphism of representable presheaves: the inverse image is a base change of the subspace by
@@ -341,7 +343,7 @@ topological criterion. A finitely generated ideal inside the nilradical is nilpo
 an affine scheme the kernel ideal sheaf is determined by its global ideal, so a power of the
 kernel ideal sheaf vanishes. -/
 private theorem exists_isRepresentedNthOrder_of_isAffine {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (G : Subfunctor (yoneda.obj V)) (hG : IsClosedSubspace B S hS G)
     (hfp : IsFinitePresentation B S hS G.ι)
     (hsurj : Function.Surjective (pointsMap B S hS G.toFunctor G.ι)) :
@@ -349,14 +351,14 @@ private theorem exists_isRepresentedNthOrder_of_isAffine {V : BigFppfOver B S hS
   have hid : (𝟙 (yoneda.obj V) : yoneda.obj V ⟶ yoneda.obj V) = yoneda.map (𝟙 V) := by
     rw [yoneda.map_id]
   have hEt : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj V)) := by
     rw [hid]
     refine (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ (𝟙 V)).2 ?_
     rw [CategoryTheory.Functor.map_id]
     exact inferInstance
   have hSurjChart : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj V)) := by
     rw [hid]
     refine (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ (𝟙 V)).2 ?_
@@ -370,12 +372,12 @@ private theorem exists_isRepresentedNthOrder_of_isAffine {V : BigFppfOver B S hS
   have := hci
   -- the ideal is finitely generated over the whole of `V`
   have hfg : (f₀.ker.ideal
-      ⟨⊤, isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj V)⟩).FG :=
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj V)⟩).FG :=
     (isFinitePresentation_iff_fg_ker_of_surjectiveEtaleChart B S hS
       (ObjectProperty.homMk G.ι :
         (⟨G.toFunctor, hG.1⟩ : AlgebraicSpaces B S hS) ⟶ (schemeSpaceFunctor B S hS).obj V)
       hG.2 hEt hSurjChart).1 hfp _
-  rw [Scheme.Hom.ker_apply] at hfg
+  rw [AlgebraicGeometry.Scheme.Hom.ker_apply] at hfg
   -- and it lies in the nilradical, because the closed immersion is surjective
   have hsurj₀ : Function.Surjective ⇑f₀ :=
     (surjective_pointsMap_yoneda_iff B S hS i₀).1
@@ -384,7 +386,7 @@ private theorem exists_isRepresentedNthOrder_of_isAffine {V : BigFppfOver B S hS
       nilradical Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) :=
     Stacks.LiftInvertible.ker_app_le_nilradical f₀
       (Stacks.LiftInvertible.ker_le_nilradical_of_surjective f₀ hsurj₀)
-      ⟨⊤, isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj V)⟩
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj V)⟩
   obtain ⟨m, hm⟩ := hfg.isNilpotent_iff_le_nilradical.mpr hnil
   refine ⟨m, ?_⟩
   have hpow : f₀.ker ^ (m + 1) = ⊥ := by
@@ -433,7 +435,7 @@ base changes, which is exactly the required finite order. -/
 private theorem mem_completionSubspaceSubfunctor_of_hasImageIn_of_isAffine
     (X : AlgebraicSpaces B S hS) (Z : Subfunctor X.obj) (hZ : IsClosedSubspace B S hS Z)
     (hfp : IsFinitePresentation B S hS Z.ι) {U : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (g : X.obj.obj (op U))
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (g : X.obj.obj (op U))
     (hg : HasImageIn B S hS X.obj (subspacePoints B S hS Z) U g) :
     (ULift.up g : (X.obj ⋙ uliftFunctor.{u + 1}).obj (op U)) ∈
       (completionSubspaceSubfunctor B S hS X Z).obj (op U) := by
@@ -451,7 +453,7 @@ private theorem mem_completionSubspaceSubfunctor_of_hasImageIn_of_isAffine
       (ObjectProperty.homMk h : (schemeSpaceFunctor B S hS).obj U ⟶ X) :=
     IsPullback.of_map_of_faithful
       (F := ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
-        IsAlgebraicSpace B S hS T)) (Subfunctor.isPullback_preimage h Z)
+        IsAlgebraicSpace B S hS T)) (CategoryTheory.Subfunctor.isPullback_preimage h Z)
   have hfp' : IsFinitePresentation B S hS (Z.preimage h).ι :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) ↦
@@ -492,7 +494,7 @@ theorem isIso_completionSubspaceComparison (X : AlgebraicSpaces B S hS) (Z : Sub
     refine (BigFppfOver.topology B S hS).superset_covering ?_
       (Functor.is_cover_of_isCoverDense (BigAffineFppf.inclusion B S hS) _ U)
     rintro V k ⟨⟨W₀, lift, map₀, hfac⟩⟩
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((BigAffineFppf.inclusion B S hS).obj W₀)) :=
       BigAffineFppf.isAffine_toScheme_obj B S hS W₀
     set t₀ := (completionSubfunctor B S hS X.obj (subspacePoints B S hS Z)).toFunctor.map
@@ -525,3 +527,4 @@ theorem isIso_completionSubspaceComparison (X : AlgebraicSpaces B S hS) (Z : Sub
 end AlgebraicGeometry.Space
 
 end
+end Stacks

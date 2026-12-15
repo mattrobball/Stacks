@@ -72,10 +72,10 @@ theorem comp_leftDerivedIsoMapDerivedCategory_hom :
     c ≫ (leftDerivedIsoMapDerivedCategory H LH αH).hom =
       NatTrans.hcomp (leftDerivedIsoMapDerivedCategory F LF αF).hom
           (leftDerivedIsoMapDerivedCategory G LG αG).hom ≫
-        (Functor.mapDerivedCategoryCompIsoOfCompIso e).hom := by
+        (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).hom := by
   suffices key : c = NatTrans.hcomp (leftDerivedIsoMapDerivedCategory F LF αF).hom
           (leftDerivedIsoMapDerivedCategory G LG αG).hom ≫
-        (Functor.mapDerivedCategoryCompIsoOfCompIso e).hom ≫
+        (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).hom ≫
           (leftDerivedIsoMapDerivedCategory H LH αH).inv
             by
     rw [key]
@@ -84,7 +84,7 @@ theorem comp_leftDerivedIsoMapDerivedCategory_hom :
   ext J
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Category.assoc]
   rw [hc J, ← leftDerivedIsoMapDerivedCategory_hom_app H LH αH J, Iso.inv_hom_id_app_assoc,
-    Functor.mapDerivedCategoryCompIso_hom_app_Qh, NatTrans.hcomp_app,
+    CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Qh, NatTrans.hcomp_app,
     ← NatTrans.naturality (leftDerivedIsoMapDerivedCategory G LG αG).hom]
   simp only [Category.assoc, Iso.inv_hom_id_app]
   rw [← leftDerivedIsoMapDerivedCategory_hom_app F LF αF J, Functor.map_comp, Category.assoc]
@@ -102,16 +102,16 @@ include hc in
 /-- **A comparison of left derived functors of exact functors is induced degreewise** by the
 comparison `e` acting on cochain complexes. -/
 theorem isInducedBy_of_leftDerived_comp :
-    NatTrans.IsInducedBy
-      (Functor.compFactorization (leftDerivedFactors F LF αF) (leftDerivedFactors G LG αG))
+    CategoryTheory.NatTrans.IsInducedBy
+      (CategoryTheory.Functor.compFactorization (leftDerivedFactors F LF αF) (leftDerivedFactors G LG αG))
       (leftDerivedFactors H LH αH) c
       (Functor.mapHomologicalComplexCompIso e (ComplexShape.up ℤ)).hom := fun K => by
   have h₁ := NatTrans.congr_app (comp_leftDerivedIsoMapDerivedCategory_hom F G H e LF αF LG αG LH αH
     c hc) (DerivedCategory.Q.obj K)
-  have h₂ := Functor.mapDerivedCategoryCompIso_isInducedBy e K
+  have h₂ := CategoryTheory.Functor.mapDerivedCategoryCompIso_isInducedBy e K
   simp only [NatTrans.comp_app] at h₁
   simp only [leftDerivedFactors, Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerLeft_hom,
-    Functor.whiskerLeft_app, Functor.compFactorization_hom_app, Functor.map_comp,
+    Functor.whiskerLeft_app, CategoryTheory.Functor.compFactorization_hom_app, Functor.map_comp,
     Category.assoc] at h₂ ⊢
   rw [reassoc_of% h₁, h₂, NatTrans.hcomp_app,
     ← NatTrans.naturality (leftDerivedIsoMapDerivedCategory G LG αG).hom]

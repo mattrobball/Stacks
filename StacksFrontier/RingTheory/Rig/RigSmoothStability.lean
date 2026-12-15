@@ -40,6 +40,7 @@ rig-smooth over `C`.  The same holds with rig-smooth replaced by rig-étale thro
 * [Stacks Project, Tag 0GCV](https://stacks.math.columbia.edu/tag/0GCV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace TopologicalRing
@@ -49,9 +50,9 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra
 universe u
 
 open Filter
-open CategoryTheory
+open _root_.CategoryTheory
 open Rig
-open scoped Topology TensorProduct
+open scoped Topology _root_.TensorProduct
 
 private theorem isAdic_map_of_idealOfDefinition
     {R S : Type*} [CommRing R] [TopologicalSpace R]
@@ -860,3 +861,4 @@ public theorem rigEtale_isStableUnderBaseChangeByAdic
 end TopologicalRing
 
 end
+end Stacks

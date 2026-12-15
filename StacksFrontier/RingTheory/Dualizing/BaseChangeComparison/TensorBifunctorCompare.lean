@@ -61,9 +61,10 @@ rewritten in.  The instantiation is done once, at the end, through
 * [Stacks Project, Tag 068I](https://stacks.math.columbia.edu/tag/068I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open scoped MonoidalCategory
 open CochainComplex.DerivedTensor
 open ModuleSystemRlimTensor
@@ -289,3 +290,4 @@ two canonical data are identified by `Dualizing.canonicalDerivedTensorGeneralNat
 end Dualizing
 
 end
+end Stacks

@@ -45,9 +45,10 @@ instances, because that is how Stacks 06IH exposes the vector-space structure to
 search; this is why the conclusion is stated under a `letI` prefix.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -142,3 +143,4 @@ theorem finiteDimensional_artinianTangentSpace_of_natural_injection
 end Deformation
 
 end
+end Stacks

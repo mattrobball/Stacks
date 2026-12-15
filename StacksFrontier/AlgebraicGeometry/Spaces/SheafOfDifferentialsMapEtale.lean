@@ -30,16 +30,18 @@ Let `a ≫ f = ψ ≫ b` be a commutative square of algebraic spaces over `S` wi
 * [Stacks Project, Tag 04CX](https://stacks.math.columbia.edu/tag/04CX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.RingedToposModules (derivationSheafHom derivationSheafHom_postcomp)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section EtaleSource
 
@@ -191,29 +193,29 @@ theorem isSheafOfDifferentialsMap_comp_of_universalDerivationHom (f : X' ⟶ X) 
     (hc : IsSheafOfDifferentialsMap B S hS f p p' c)
     (g : sheafOfDifferentials B S hS p' ⟶ sheafOfDifferentials B S hS p'')
     (hg : universalDerivationHom B S hS p' ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map g =
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map g =
       universalDerivationHom B S hS p'') :
     IsSheafOfDifferentialsMap B S hS f p p'' (c ≫ g) := by
   have key : universalDerivationHom B S hS p ≫
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((modulePullbackAdjunction B S hS f).homEquiv (sheafOfDifferentials B S hS p)
           (sheafOfDifferentials B S hS p'') (c ≫ g)) =
       structureSharpSet B S hS f ≫
         (smallEtaleDirectImage B S hS f).map (universalDerivationHom B S hS p'') := by
     refine (congrArg (fun m ↦ universalDerivationHom B S hS p ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map m)
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map m)
       (Adjunction.homEquiv_naturality_right _ c g)).trans ?_
     refine (congrArg (fun m ↦ universalDerivationHom B S hS p ≫ m)
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _)).trans ?_
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _)).trans ?_
     refine (Category.assoc _ _ _).symm.trans ?_
     refine (congrArg (fun m ↦ m ≫ (smallEtaleDirectImage B S hS f).map
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map g))
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map g))
       (universalDerivationHom_comp_homEquiv B S hS f p p' hc)).trans ?_
     refine (Category.assoc _ _ _).trans ?_
     refine congrArg (fun m ↦ structureSharpSet B S hS f ≫ m) ?_
     exact ((smallEtaleDirectImage B S hS f).map_comp _ _).symm.trans
       (congrArg (smallEtaleDirectImage B S hS f).map hg)
-  exact fun V t ↦ Sheaf.sections_congr key V t
+  exact fun V t ↦ CategoryTheory.Sheaf.sections_congr key V t
 
 /-- The backward comparison of the étale-base step of [Stacks Project, Tag 04CU] carries the
 universal derivation `d_{X/Z}` to `d_{X/Y}`, on underlying sheaves of sets. -/
@@ -221,7 +223,7 @@ theorem universalDerivationHom_comp_sharpIsoInv (p : X ⟶ Y) (q : X ⟶ Y')
     (e : inverseImageStructureSheaf B S hS q ≅ inverseImageStructureSheaf B S hS p)
     (he : e.hom ≫ structureSharpInverseImage B S hS p = structureSharpInverseImage B S hS q) :
     universalDerivationHom B S hS q ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
           (sharpIsoInv B S hS p q e he) =
       universalDerivationHom B S hS p :=
   CategoryTheory.Sheaf.hom_ext_sections fun _ x ↦
@@ -240,7 +242,7 @@ theorem exists_isIso_universalDerivationHom_comp_eq (ψ : U ⟶ V) (b : V ⟶ Y)
     (hb : IsEtale B S hS b.hom) (g : U ⟶ Y) (hg : g = ψ ≫ b) :
     ∃ k : sheafOfDifferentials B S hS g ⟶ sheafOfDifferentials B S hS ψ, IsIso k ∧
       universalDerivationHom B S hS g ≫
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map k =
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map k =
         universalDerivationHom B S hS ψ := by
   subst hg
   exact ⟨_, (sheafOfDifferentialsIsoOfSharpIso B S hS ψ (ψ ≫ b)
@@ -274,3 +276,4 @@ end EtaleSquare
 end AlgebraicGeometry.Space
 
 end
+end Stacks

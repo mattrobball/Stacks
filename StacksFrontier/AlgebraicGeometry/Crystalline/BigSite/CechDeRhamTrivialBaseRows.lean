@@ -60,6 +60,7 @@ comparison is a quasi-isomorphism by two out of three.
 * [Stacks Project, Tag 07N5](https://stacks.math.columbia.edu/tag/07N5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -72,7 +73,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite DividedPowers
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.DividedPowers
 
 universe u
 
@@ -206,7 +207,7 @@ def trivialChartHom (i : ι) :
 `(U_i, U_i, 0)`**: `C^a(⦋n⦌) = ∏_x N(U_x, U_x, 0) ⊗ Ω^a_{Γ(U_x)/A}`, for a quasi-coherent module
 `N` on `CRIS(X/S)`, `U_x` running over the intersections `U_{x 0} ∩ ⋯ ∩ U_{x n}`. -/
 def trivialCechDeRhamDoubleComplex (U : ι → S.X.Opens) [∀ i, IsAffine (U i)]
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : N.IsQuasicoherentOnSite) :
+    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     CochainComplex (CosimplicialObject (ModuleCat.{u} Γ(S.S.scheme, ⊤))) ℕ :=
   doubleComplex (chartOpen U) ((trivialThickeningFunctor S).op ⋙ bigCrystalDeRhamPresheaf hN)
 
@@ -214,7 +215,7 @@ def trivialCechDeRhamDoubleComplex (U : ι → S.X.Opens) [∀ i, IsAffine (U i)
 `(U_i, U_i, 0) ⟶ D_i`: on the factor indexed by a tuple `x`, the restriction along
 `(U_x, U_x, 0) ⟶ D_x`. -/
 def trivialRowHom (N : SheafOfModules.{u} (crystallineStructureSheaf S))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     cechDeRhamDoubleComplex hp L N hN ⟶ trivialCechDeRhamDoubleComplex U N hN :=
   (doubleComplexComparison _ (trivialThickeningFunctor S) (trivialChartHom hp L)).app
     (bigCrystalDeRhamPresheaf hN)
@@ -348,7 +349,7 @@ theorem quasiIso_map_trivialRetractionHom (hI : (baseSectionsRing S).ideal = ⊥
       (DeRhamPair.polyRing (interDividedPowerRing (U := U) hI) W).dividedPowers)
     (h1 : ∀ c, e.toRingHom (algebraMap (interDividedPowerRing (U := U) hI) _ c) = σ c)
     (h3 : ∀ x, e.toRingHom (e'.toRingHom x) = x) (h4 : ∀ y, e'.toRingHom (e.toRingHom y) = y)
-    {N : SheafOfModules.{u} (crystallineStructureSheaf S)} (hN : N.IsQuasicoherentOnSite) :
+    {N : SheafOfModules.{u} (crystallineStructureSheaf S)} (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     QuasiIso ((bigCrystalDeRhamPresheaf hN).map (trivialRetractionHom hp L σ hσA hσ).op) := by
   set k := trivialRetractionHom hp L σ hσA hσ
   set B₁ := sectionsDPRing S ((trivialThickeningFunctor S).obj (interAffineOpen U)).obj.obj
@@ -450,7 +451,7 @@ quasi-isomorphism (`CechEnvelope.quasiIso_map_trivialRetractionHom`); the compos
 theorem quasiIso_map_interComparison (hI : (baseSectionsRing S).ideal = ⊥) {d : ι → ℕ}
     (t : ∀ i, Fin (d i) → (L i).ring)
     (ht : ∀ i, (MvPolynomial.aeval (R := baseSectionsRing S) (t i)).toRingHom.Etale)
-    {N : SheafOfModules.{u} (crystallineStructureSheaf S)} (hN : N.IsQuasicoherentOnSite)
+    {N : SheafOfModules.{u} (crystallineStructureSheaf S)} (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
     (c : ∀ i, (trivialThickeningFunctor S).obj (chartOpen U i) ⟶ affineObject hp L i)
     {n : ℕ} (x : Fin (n + 1) → ι) :
     QuasiIso ((bigCrystalDeRhamPresheaf hN).map
@@ -483,7 +484,7 @@ with smooth lifts carrying étale coordinates. -/
 theorem quasiIso_rowMap_trivialRowHom [Finite ι] (hI : (baseSectionsRing S).ideal = ⊥)
     {d : ι → ℕ} (t : ∀ i, Fin (d i) → (L i).ring)
     (ht : ∀ i, (MvPolynomial.aeval (R := baseSectionsRing S) (t i)).toRingHom.Etale)
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : N.IsQuasicoherentOnSite)
+    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
     (b : ℕ) : QuasiIso (rowMap (trivialRowHom hp L N hN) b) :=
   quasiIso_rowMap_doubleComplexComparison (trivialThickeningFunctor S) (trivialChartHom hp L)
     (bigCrystalDeRhamPresheaf hN) (fun _ x ↦ quasiIso_map_interComparison hp L hI t ht hN _ x) b
@@ -495,7 +496,7 @@ coordinates: the comparison `CechEnvelope.trivialRowHom` is a quasi-isomorphism 
 def trivialRowsHomologyIso [Finite ι] (hI : (baseSectionsRing S).ideal = ⊥)
     {d : ι → ℕ} (t : ∀ i, Fin (d i) → (L i).ring)
     (ht : ∀ i, (MvPolynomial.aeval (R := baseSectionsRing S) (t i)).toRingHom.Etale)
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : N.IsQuasicoherentOnSite)
+    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
     (n : ℤ) :
     (((Crystalline.CosimplicialDoubleComplex.functor _).obj
         (cechDeRhamDoubleComplex hp L N hN)).total (ComplexShape.up ℤ)).homology n ≅
@@ -507,3 +508,5 @@ def trivialRowsHomologyIso [Finite ι] (hI : (baseSectionsRing S).ideal = ⊥)
 end Rows
 
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
+end
+end Stacks

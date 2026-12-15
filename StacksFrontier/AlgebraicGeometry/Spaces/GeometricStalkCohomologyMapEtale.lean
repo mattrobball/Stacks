@@ -18,18 +18,20 @@ map of Stacks 0DJ7 of the second square of stalk rings, at the base changes of t
 * `AlgebraicGeometry.Space.isIso_geometricStalkBaseChangeCohomologyMap_iff_of_isEtale_square`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open RingTheory.TorIndependence
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Cube
 
@@ -489,3 +491,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

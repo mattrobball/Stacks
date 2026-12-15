@@ -43,18 +43,20 @@ and `p⁻¹𝒪_X` being `R`, `B`, `C` and `A`.
 * [Stacks Project, Tag 08T0](https://stacks.math.columbia.edu/tag/08T0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
 attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z W : AlgebraicSpaces B S hS} {f : X ⟶ Z} {g : Y ⟶ Z} {p : W ⟶ X} {q : W ⟶ Y}
 
 attribute [local instance] HasDerivedCategory.standard
@@ -70,7 +72,7 @@ cotangent complexes ending in `L_{W/X}`. -/
 theorem fibreProductColumnUnit_comp_transitivityCounit (h : p ≫ f = q ≫ g) :
     fibreProductColumnUnit h ≫ transitivityCounit p f =
       (derivedPullbackCotangentComplexIso q g).hom ≫
-        DerivedCategory.Q.map (Sheaf.towerCotangentBaseChange.{u + 1, u, u}
+        DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentBaseChange.{u + 1, u, u}
             (SmallEtale.topology B S hS W.obj)
             (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u + 1, u + 1}
               (smallEtaleRingedToposHomULift g) (smallEtaleRingedToposHomULift q))
@@ -82,7 +84,7 @@ theorem fibreProductColumnUnit_comp_transitivityCounit (h : p ≫ f = q ≫ g) :
         DerivedCategory.Q.map (compCotangentComplexULiftIso p f).inv ≫
         DerivedCategory.Q.map
           (RingedToposHom.compCotangentComplexIso.{u, u + 1, u, u, u + 1} _ _).hom ≫
-        DerivedCategory.Q.map (Sheaf.towerCotangentChangeOfBase.{u + 1, u, u}
+        DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentChangeOfBase.{u + 1, u, u}
           (SmallEtale.topology B S hS W.obj)
           (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u + 1, u + 1}
             (smallEtaleRingedToposHomULift f) (smallEtaleRingedToposHomULift p))
@@ -127,13 +129,13 @@ theorem towerStructureMap_eq (k : W ⟶ Y) (l : Y ⟶ Z) :
 /-- The cotangent complex of the tower of `k` and `l` is `L_{W/Z}`: the comparison of the base
 rings, followed by restriction of scalars along the identity. -/
 abbrev towerULiftCotangentIso (k : W ⟶ Y) (l : Y ⟶ Z) :
-    Sheaf.cotangentComplex.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
+    CategoryTheory.Sheaf.cotangentComplex.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
         (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u + 1, u + 1}
             (smallEtaleRingedToposHomULift l) (smallEtaleRingedToposHomULift k) ≫
           (smallEtaleRingedToposHomULift k).fSharpInverseImage) ≅
-      Sheaf.cotangentComplex.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
+      CategoryTheory.Sheaf.cotangentComplex.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
         (liftedStructureMap (k ≫ l)) :=
-  Sheaf.squareCotangentComplexIso.{u + 1, u, u} (J := SmallEtale.topology B S hS W.obj)
+  CategoryTheory.Sheaf.squareCotangentComplexIso.{u + 1, u, u} (J := SmallEtale.topology B S hS W.obj)
       (a := (towerBaseULiftIso k l).hom) (b := 𝟙 _) (towerStructureMap_eq k l) ≪≫
     SheafOfModules.restrictScalarsIdComplexIso _ (CategoryTheory.Functor.map_id _ _) _
 
@@ -147,17 +149,17 @@ abbrev compBaseIso (k : W ⟶ Y) (l : Y ⟶ Z) :=
 /-- The identification of the cotangent complex of the composite of the lifted morphisms of
 ringed topoi with that of their tower changes the base along the comparison of base rings. -/
 theorem isPointStalkBaseMap_compCotangentComplexIso_hom (k : W ⟶ Y) (l : Y ⟶ Z) :
-    Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
+    CategoryTheory.Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
       (compBaseIso k l).hom
       (RingedToposHom.comp_fSharpInverseImage_eq_tower.{u, u + 1, u, u, u + 1} _ _)
       (RingedToposHom.compCotangentComplexIso.{u, u + 1, u, u, u + 1}
         (smallEtaleRingedToposHomULift l) (smallEtaleRingedToposHomULift k)).hom :=
-  Sheaf.isPointStalkBaseMap_squareCotangentComplexIso.{u + 1, u, u} _ Φ _ _
+  CategoryTheory.Sheaf.isPointStalkBaseMap_squareCotangentComplexIso.{u + 1, u, u} _ Φ _ _
 
 /-- The inverse form of `isPointStalkBaseMap_compCotangentComplexIso_hom`. -/
 theorem isPointStalkBaseMap_compCotangentComplexIso_inv (k : W ⟶ Y) (l : Y ⟶ Z)
     (hsq : _ ≫ 𝟙 _ = (compBaseIso k l).inv ≫ _) :
-    Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
+    CategoryTheory.Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
       (compBaseIso k l).inv hsq
       (RingedToposHom.compCotangentComplexIso.{u, u + 1, u, u, u + 1}
         (smallEtaleRingedToposHomULift l) (smallEtaleRingedToposHomULift k)).inv :=
@@ -168,11 +170,11 @@ theorem isPointStalkBaseMap_compCotangentComplexIso_inv (k : W ⟶ Y) (l : Y ⟶
 theorem isPointStalkBaseMap_compCotangentComplexULiftIso_hom (k : W ⟶ Y) (l : Y ⟶ Z)
     (hsq : _ ≫ 𝟙 _ = ((compBaseIso k l).hom ≫ (towerBaseULiftIso k l).hom) ≫
       liftedStructureMap (k ≫ l)) :
-    Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
+    CategoryTheory.Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
       ((compBaseIso k l).hom ≫ (towerBaseULiftIso k l).hom) hsq
       (compCotangentComplexULiftIso k l).hom :=
   (isPointStalkBaseMap_compCotangentComplexIso_hom Φ k l).comp.{u + 1, u, u} _ Φ
-    (Sheaf.isPointStalkBaseMap_squareCotangentComplexIso_hom.{u + 1, u, u} _ Φ
+    (CategoryTheory.Sheaf.isPointStalkBaseMap_squareCotangentComplexIso_hom.{u + 1, u, u} _ Φ
       (towerBaseULiftIso k l) (towerStructureMap_eq k l)) hsq
 
 /-- A square over `D` along an isomorphism of base rings gives one along its inverse. -/
@@ -186,12 +188,12 @@ private theorem square_inv_of_iso
 theorem isPointStalkBaseMap_compCotangentComplexULiftIso_inv (k : W ⟶ Y) (l : Y ⟶ Z)
     (hsq : liftedStructureMap (k ≫ l) ≫ 𝟙 _ =
       ((towerBaseULiftIso k l).inv ≫ (compBaseIso k l).inv) ≫ _) :
-    Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
+    CategoryTheory.Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
       ((towerBaseULiftIso k l).inv ≫ (compBaseIso k l).inv) hsq
       (compCotangentComplexULiftIso k l).inv := by
-  have h₁ : Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
+  have h₁ : CategoryTheory.Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
       (towerBaseULiftIso k l).hom (towerStructureMap_eq k l) (towerULiftCotangentIso k l).hom :=
-    Sheaf.isPointStalkBaseMap_squareCotangentComplexIso_hom.{u + 1, u, u} _ Φ
+    CategoryTheory.Sheaf.isPointStalkBaseMap_squareCotangentComplexIso_hom.{u + 1, u, u} _ Φ
       (towerBaseULiftIso k l) (towerStructureMap_eq k l)
   have h₂ := h₁.iso_inv.{u + 1, u, u} _ Φ
     (square_inv_of_iso _ (towerStructureMap_eq k l))
@@ -205,33 +207,35 @@ theorem isPointStalkBaseMap_eqToHom {k₁ k₂ : W ⟶ Z} (e : k₁ = k₂)
     (hsq : liftedStructureMap k₁ ≫ 𝟙 _ =
       eqToHom (congrArg (fun k => liftedBaseRing (B := B) (S := S) (hS := hS) k) e) ≫
         liftedStructureMap k₂) :
-    Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
+    CategoryTheory.Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
       (eqToHom (congrArg (fun k => liftedBaseRing (B := B) (S := S) (hS := hS) k) e)) hsq
       (eqToHom (congrArg (cotangentComplex B S hS) e)) := by
   subst e
-  exact Sheaf.isPointStalkBaseMap_id.{u + 1, u, u} _ Φ hsq
+  exact CategoryTheory.Sheaf.isPointStalkBaseMap_id.{u + 1, u, u} _ Φ hsq
 
 /-- The second arrow of Tag 08SZ for the tower of `k` and `l` changes the base along the lower
 homomorphism of the tower. -/
 theorem isPointStalkBaseMap_towerCotangentChangeOfBase (k : W ⟶ Y) (l : Y ⟶ Z) :
-    Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
+    CategoryTheory.Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
       (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u + 1, u + 1}
         (smallEtaleRingedToposHomULift l) (smallEtaleRingedToposHomULift k)) (by simp)
-      (Sheaf.towerCotangentChangeOfBase.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
+      (CategoryTheory.Sheaf.towerCotangentChangeOfBase.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
         (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u + 1, u + 1}
           (smallEtaleRingedToposHomULift l) (smallEtaleRingedToposHomULift k))
         (smallEtaleRingedToposHomULift k).fSharpInverseImage) :=
-  Sheaf.isPointStalkBaseMap_squareCotangentComplexMap.{u + 1, u, u} _ Φ _ _
+  CategoryTheory.Sheaf.isPointStalkBaseMap_squareCotangentComplexMap.{u + 1, u, u} _ Φ _ _
 
 /-- The identification of the cotangent complex of the lifted morphism of ringed topoi of `k`
 with `L_{W/Y}` changes the base along the comparison of the inverse images at the two
 universes. -/
 theorem isPointStalkBaseMap_cotangentComplexIso (k : W ⟶ Y) (hsq) :
-    Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
+    CategoryTheory.Sheaf.IsPointStalkBaseMap.{u + 1, u, u} (SmallEtale.topology B S hS W.obj) Φ
       ((smallEtaleInverseImageRingULiftIso k).inv.app (smallEtaleRingedTopos B S hS Y).O) hsq
       (smallEtaleRingedToposHomULift_cotangentComplexIso k).hom :=
-  Sheaf.isPointStalkBaseMap_squareCotangentComplexIso.{u + 1, u, u} _ Φ _ _
+  CategoryTheory.Sheaf.isPointStalkBaseMap_squareCotangentComplexIso.{u + 1, u, u} _ Φ _ _
 
 end Pieces
 
 end AlgebraicGeometry.Space
+end
+end Stacks

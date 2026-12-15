@@ -59,13 +59,15 @@ variables, so the relations are killed because they are zero in the quotient, an
 * [Stacks Project, Tag 084U](https://stacks.math.columbia.edu/tag/084U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite MvPolynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A homomorphism out of a presentation is evaluation at the variables -/
 
@@ -115,20 +117,20 @@ theorem coordinateHom_eq_of_comp_eq {A R : Type u} [CommRing A] [CommRing R] {n 
 
 /-! ### The presentation of an étale chart -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Restriction of global functions along an étale morphism of affine objects of the site is an
 étale ring map.** Étaleness of a morphism of presheaves between two representables is étaleness
 of the morphism of schemes, and étaleness of morphisms of schemes is a ring-homomorphism
 property, so between affine schemes it is `RingHom.Etale` of the map on global sections. -/
 theorem etale_appTop_of_isEtale {U V : BigFppfOver B S hS}
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (φ : U ⟶ V) (h : IsEtale B S hS (yoneda.map φ)) :
     RingHom.Etale ((BigFppfOver.toScheme B S hS).map φ).appTop.hom := by
   have _ := hU
   have _ := hV
-  exact (HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale.{u})
+  exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale.{u})
       (f := (BigFppfOver.toScheme B S hS).map φ)).1
     ((presheaf_yoneda_map_etale_iff B S hS φ).1
       ((isEtale_iff_presheaf_of_yoneda B S hS (yoneda.map φ)).1 h))
@@ -142,12 +144,12 @@ along `φ`.
 This is the appeal to Stacks 00U9 in the proof of Stacks 07SQ, at the étale chart of an affine
 algebraic space. -/
 theorem exists_standardEtalePresentation_of_isEtale {U V : BigFppfOver B S hS}
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (φ : U ⟶ V) (h : IsEtale B S hS (yoneda.map φ)) :
     ∃ (n : ℕ) (g : Fin n → MvPolynomial (Fin n) Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
       (ε : presentationAlgebra g ≃+* Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)),
-      IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (detJacobian g)) ∧
+      IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (Stacks.MvPolynomial.detJacobian g)) ∧
         ε.toRingHom.comp (presentationStructureHom g)
           = ((BigFppfOver.toScheme B S hS).map φ).appTop.hom :=
   RingHom.exists_isUnit_detJacobian_of_etale (etale_appTop_of_isEtale B S hS hU hV φ h)
@@ -160,14 +162,14 @@ determine is a bijection.
 
 This is the data the square of Stacks 084U is formed from. -/
 theorem exists_coordinateHom_bijective_of_isEtale {U V : BigFppfOver B S hS}
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (φ : U ⟶ V) (hφ : IsEtale B S hS (yoneda.map φ)) :
     ∃ (n : ℕ) (g : Fin n → MvPolynomial (Fin n) Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
       (h : Fin n → Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))
       (hrel : ∀ l, MvPolynomial.eval₂
         ((BigFppfOver.toScheme B S hS).map φ).appTop.hom h (g l) = 0),
-      IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (detJacobian g)) ∧
+      IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (Stacks.MvPolynomial.detJacobian g)) ∧
         Function.Bijective (coordinateHom g
           ((BigFppfOver.toScheme B S hS).map φ).appTop.hom h hrel) := by
   obtain ⟨n, g, ε, hunit, hcomp⟩ :=
@@ -181,3 +183,4 @@ theorem exists_coordinateHom_bijective_of_isEtale {U V : BigFppfOver B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

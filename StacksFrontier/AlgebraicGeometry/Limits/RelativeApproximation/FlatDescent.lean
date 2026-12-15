@@ -56,17 +56,19 @@ flatness theorem for modules over a filtered colimit of rings.
 * [Stacks Project, Tag 05LY](https://stacks.math.columbia.edu/tag/05LY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Reading a module on a scheme as a module on its underlying ringed space
 
@@ -76,18 +78,18 @@ three lemmas below state that identification once, as checked facts, and everyth
 goes through them instead of relying on the elaborator to unfold. -/
 
 /-- Quasi-coherence of a module on a scheme, read on the underlying ringed space. -/
-public lemma isQuasicoherent_ringSheaf {X : Scheme.{u}} (F : X.Modules)
+public lemma isQuasicoherent_ringSheaf {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [hF : F.IsQuasicoherent] :
     SheafOfModules.IsQuasicoherent (R := structureSheafRing X.toRingedSpace) F := hF
 
 /-- Quasi-coherence of a module on the underlying ringed space, read on the scheme. -/
-private lemma isQuasicoherent_scheme {X : Scheme.{u}}
+private lemma isQuasicoherent_scheme {X : AlgebraicGeometry.Scheme.{u}}
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     [hF : SheafOfModules.IsQuasicoherent (R := structureSheafRing X.toRingedSpace) F] :
     SheafOfModules.IsQuasicoherent (R := X.ringCatSheaf) F := hF
 
 /-- Finite presentation of a module on the underlying ringed space, read on the scheme. -/
-private lemma isFinitePresentation_scheme {X : Scheme.{u}}
+private lemma isFinitePresentation_scheme {X : AlgebraicGeometry.Scheme.{u}}
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     [hF : SheafOfModules.IsFinitePresentation.{u, u, u}
       (R := structureSheafRing X.toRingedSpace) F] :
@@ -95,18 +97,18 @@ private lemma isFinitePresentation_scheme {X : Scheme.{u}}
 
 /-- **Stacks 01U8** for a morphism of schemes: the pullback of a quasi-coherent module flat over
 the base is flat over the new base. -/
-private lemma pullback_isFlatOver {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
+private lemma pullback_isFlatOver {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
     {g' : X' ⟶ X} {f' : X' ⟶ S'} (h : IsPullback g' f' f g)
     (F : X.Modules) [hF : F.IsQuasicoherent]
     (hflat : IsFlatOver f.toLRSHom.toShHom F) :
-    IsFlatOver f'.toLRSHom.toShHom ((Scheme.Modules.pullback g').obj F) :=
+    IsFlatOver f'.toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) :=
   @modulePullback_isFlatOver _ _ _ _ f g g' f' h F hF hflat
 
 /-- **Stacks 01BQ** for a morphism of schemes: the pullback of a finitely presented module is
 finitely presented. -/
-private lemma pullback_isFinitePresentation {X Y : Scheme.{u}} (f : X ⟶ Y) (F : Y.Modules)
+private lemma pullback_isFinitePresentation {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (F : Y.Modules)
     [hF : F.IsFinitePresentation] :
-    ((Scheme.Modules.pullback f).obj F).IsFinitePresentation :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).IsFinitePresentation :=
   @Stacks.SheafOfModules.modulePullback_isFinitePresentation _ _ f.toLRSHom.toShHom F hF
 
 
@@ -114,7 +116,7 @@ private lemma pullback_isFinitePresentation {X Y : Scheme.{u}} (f : X ⟶ Y) (F 
 arrows into `i₀` form a limit diagram. -/
 private noncomputable def isLimit_baseChange_diagram
     {I : Type v} [Category.{w} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
     (i₀ : I) (X₀ : Over (D.obj i₀)) :
     IsLimit ((Over.pullback X₀.hom ⋙ Over.forget _).mapCone
       ((Over.conePost D i₀).obj c)) :=
@@ -122,40 +124,40 @@ private noncomputable def isLimit_baseChange_diagram
 
 /-- In the affine case, every stage of the base-changed diagram is affine. -/
 private lemma isAffine_baseChange_stage
-    {I : Type v} [Category.{w} I] (D : I ⥤ Scheme.{u}) (i₀ : I)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
-    (X₀ : Over (D.obj i₀)) [IsAffine X₀.left] (A : Over i₀) :
-    IsAffine ((Over.post D ⋙ Over.pullback X₀.hom ⋙ Over.forget _).obj A) := by
-  have : IsAffineHom (D.map A.hom) := inferInstance
-  exact IsAffine.of_isPullback
+    {I : Type v} [Category.{w} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (i₀ : I)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
+    (X₀ : Over (D.obj i₀)) [AlgebraicGeometry.IsAffine X₀.left] (A : Over i₀) :
+    AlgebraicGeometry.IsAffine ((Over.post D ⋙ Over.pullback X₀.hom ⋙ Over.forget _).obj A) := by
+  have : AlgebraicGeometry.IsAffineHom (D.map A.hom) := inferInstance
+  exact AlgebraicGeometry.IsAffine.of_isPullback
     (IsPullback.of_hasPullback (D.map A.hom) X₀.hom).flip
 
 /-- Global sections of the affine base-change diagram form a filtered colimit. -/
 private lemma sections_colimit_baseChange_diagram
     {I : Type v} [Category.{w} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c) (i₀ : I)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
-    (X₀ : Over (D.obj i₀)) [IsAffine X₀.left] :
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c) (i₀ : I)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
+    (X₀ : Over (D.obj i₀)) [AlgebraicGeometry.IsAffine X₀.left] :
     let _F := Over.post D ⋙ Over.pullback X₀.hom ⋙ Over.forget _
     let c' := (Over.pullback X₀.hom ⋙ Over.forget _).mapCone
       ((Over.conePost D i₀).obj c)
-    Nonempty (IsColimit (Scheme.Γ.mapCocone c'.op)) := by
+    Nonempty (IsColimit (AlgebraicGeometry.Scheme.Γ.mapCocone c'.op)) := by
   let F := Over.post D ⋙ Over.pullback X₀.hom ⋙ Over.forget _
   let c' : Cone F := (Over.pullback X₀.hom ⋙ Over.forget _).mapCone
     ((Over.conePost D i₀).obj c)
-  have : ∀ {A B : Over i₀} (g : A ⟶ B), IsAffineHom (F.map g) := by
+  have : ∀ {A B : Over i₀} (g : A ⟶ B), AlgebraicGeometry.IsAffineHom (F.map g) := by
     intro A B g
-    have : IsAffineHom ((Over.post D).map g).left := by
-      change IsAffineHom (D.map g.left)
+    have : AlgebraicGeometry.IsAffineHom ((Over.post D).map g).left := by
+      change AlgebraicGeometry.IsAffineHom (D.map g.left)
       infer_instance
-    exact MorphismProperty.overPullbackMap (P := @IsAffineHom) X₀.hom
+    exact MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.IsAffineHom) X₀.hom
       ((Over.post D).map g) inferInstance
-  have (A : Over i₀) : IsAffine (F.obj A) := isAffine_baseChange_stage D i₀ X₀ A
+  have (A : Over i₀) : AlgebraicGeometry.IsAffine (F.obj A) := isAffine_baseChange_stage D i₀ X₀ A
   have (A : Over i₀) : CompactSpace (F.obj A) := inferInstance
   have (A : Over i₀) : QuasiSeparatedSpace (F.obj A) := inferInstance
-  have : ∀ A : (Over i₀)ᵒᵖ, IsAffine (F.op.obj A).unop := fun A =>
+  have : ∀ A : (Over i₀)ᵒᵖ, AlgebraicGeometry.IsAffine (F.op.obj A).unop := fun A =>
     isAffine_baseChange_stage D i₀ X₀ A.unop
-  exact ⟨isColimitOfPreserves Scheme.Γ (isLimit_baseChange_diagram D c hc i₀ X₀).op⟩
+  exact ⟨isColimitOfPreserves AlgebraicGeometry.Scheme.Γ (isLimit_baseChange_diagram D c hc i₀ X₀).op⟩
 
 /-- A directed colimit of rings whose structure maps respect a fixed algebra
 structure is a directed colimit in the elementwise sense used by flat descent. -/
@@ -347,12 +349,12 @@ private theorem tensor_module_eventually_flat
   let N : α → Type u := fun i => B i ⊗[R₀] M₀
   let b : ∀ i j (h : i ≤ j), B i →+* B j := fun i j h => (bAlg i j h).toRingHom
   let n : ∀ i j (h : i ≤ j), N i →ₛₗ[b i j h] N j := fun i j h =>
-    (bAlg i j h).rTensorSemilinear M₀
+    (AlgHom.rTensorSemilinear (bAlg i j h) M₀)
   let ν : ∀ i, N i →ₛₗ[σ i] (S ⊗[R₀] M₀) := fun i =>
     { toFun := LinearMap.rTensor M₀ (g i).toLinearMap
       map_add' := (LinearMap.rTensor M₀ (g i).toLinearMap).map_add
       map_smul' := fun r x => by
-        rw [hσg i]; exact (g i).rTensorSemilinear M₀ |>.map_smul' r x }
+        rw [hσg i]; exact (AlgHom.rTensorSemilinear (g i) M₀) |>.map_smul' r x }
   have hn_eq : ∀ i j (h : i ≤ j) x,
       n i j h x = LinearMap.rTensor M₀ (bAlg i j h).toLinearMap x := by
     intro i j h x
@@ -453,7 +455,7 @@ private theorem eventually_flat_tensor_of_cocones
 /-- On affine schemes, relative flatness of a quasi-coherent module is equivalent
 to flatness of its module of global sections over the target ring. -/
 private theorem flatOver_iff_flat_sections
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S)
     (F : X.Modules) [F.IsQuasicoherent] :
     IsFlatOver f.toLRSHom.toShHom F ↔
       (letI : Module Γ(S, ⊤) Γ(F, ⊤) :=
@@ -462,18 +464,18 @@ private theorem flatOver_iff_flat_sections
   let : Module Γ(S, ⊤) Γ(F, ⊤) :=
     Module.compHom _ (f.appLE ⊤ ⊤ (by simp)).hom
   refine ⟨fun hF => ?_, fun hM => ?_⟩
-  · have hcrit : ∀ (U : X.Opens) (_ : IsAffineOpen U) (V : S.Opens)
-        (_ : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V),
+  · have hcrit : ∀ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens)
+        (_ : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V),
         let : Module Γ(S, V) Γ(F, U) :=
           Module.compHom _ (f.appLE V U hUV).hom
         Module.Flat Γ(S, V) Γ(F, U) :=
       ((isFlatOver_tfae f F).out 1 2).mp hF
-    exact hcrit ⊤ (isAffineOpen_top X) ⊤ (isAffineOpen_top S) (by simp)
+    exact hcrit ⊤ (AlgebraicGeometry.isAffineOpen_top X) ⊤ (AlgebraicGeometry.isAffineOpen_top S) (by simp)
   · have hiff :
         (∃ (J : Type u) (V : J → S.Opens), TopologicalSpace.IsOpenCover V ∧
-          (∀ j, IsAffineOpen (V j)) ∧
+          (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧
           ∀ j, ∃ (I : Type u) (U : I → X.Opens) (hU : (⨆ i, U i) = f ⁻¹ᵁ V j),
-            (∀ i, IsAffineOpen (U i)) ∧
+            (∀ i, AlgebraicGeometry.IsAffineOpen (U i)) ∧
             ∀ i, let hUV : U i ≤ f ⁻¹ᵁ V j := (le_iSup U i).trans hU.le
                  let : Module Γ(S, V j) Γ(F, U i) :=
                    Module.compHom _ (f.appLE (V j) (U i) hUV).hom
@@ -481,82 +483,82 @@ private theorem flatOver_iff_flat_sections
           IsFlatOver f.toLRSHom.toShHom F :=
       (isFlatOver_tfae f F).out 4 1 rfl rfl
     refine hiff.mp ⟨PUnit, fun _ => ⊤, TopologicalSpace.IsOpenCover.mk (by simp),
-      fun _ => isAffineOpen_top S, fun _ => ⟨PUnit, fun _ => ⊤, by simp,
-        fun _ => isAffineOpen_top X, fun _ => by simpa using hM⟩⟩
+      fun _ => AlgebraicGeometry.isAffineOpen_top S, fun _ => ⟨PUnit, fun _ => ⊤, by simp,
+        fun _ => AlgebraicGeometry.isAffineOpen_top X, fun _ => by simpa using hM⟩⟩
 
 /-- The affine pullback formula written intrinsically for affine schemes rather
 than for spectra. The two `isoSpec` identifications reduce it to the
 tilde--pullback comparison `AlgebraicGeometry.specPullbackSectionsIso`. -/
 private noncomputable def affinePullbackSectionsIso
-    {X T : Scheme.{u}} [IsAffine X] [IsAffine T]
+    {X T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine T]
     (q : T ⟶ X) (F : X.Modules) [F.IsQuasicoherent] :
-    (moduleSpecΓFunctor (R := CommRingCat.of Γ(T, ⊤))).obj
-        ((Scheme.Modules.pullback (T.isoSpec.inv)).obj
-          ((Scheme.Modules.pullback q).obj F)) ≅
+    (AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of Γ(T, ⊤))).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (T.isoSpec.inv)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback q).obj F)) ≅
     (ModuleCat.extendScalars q.appTop.hom).obj
-        ((moduleSpecΓFunctor (R := CommRingCat.of Γ(X, ⊤))).obj
-          ((Scheme.Modules.pullback (X.isoSpec.inv)).obj F)) := by
-  haveI : ((Scheme.Modules.pullback (X.isoSpec.inv)).obj F).IsQuasicoherent :=
+        ((AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of Γ(X, ⊤))).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (X.isoSpec.inv)).obj F)) := by
+  haveI : ((AlgebraicGeometry.Scheme.Modules.pullback (X.isoSpec.inv)).obj F).IsQuasicoherent :=
     pullback_isQuasicoherent X.isoSpec.inv F
   have eMid :
-      (Scheme.Modules.pullback (T.isoSpec.inv ≫ q)).obj F ≅
-        (Scheme.Modules.pullback (Spec.map q.appTop ≫ X.isoSpec.inv)).obj F := by
-    rw [← Scheme.isoSpec_inv_naturality q]
+      (AlgebraicGeometry.Scheme.Modules.pullback (T.isoSpec.inv ≫ q)).obj F ≅
+        (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map q.appTop ≫ X.isoSpec.inv)).obj F := by
+    rw [← AlgebraicGeometry.Scheme.isoSpec_inv_naturality q]
   let e :
-      (Scheme.Modules.pullback (T.isoSpec.inv)).obj
-          ((Scheme.Modules.pullback q).obj F) ≅
-        (Scheme.Modules.pullback (Spec.map q.appTop)).obj
-          ((Scheme.Modules.pullback (X.isoSpec.inv)).obj F) :=
-    (Scheme.Modules.pullbackComp T.isoSpec.inv q).app F ≪≫ eMid ≪≫
-      ((Scheme.Modules.pullbackComp (Spec.map q.appTop) X.isoSpec.inv).app F).symm
-  exact (moduleSpecΓFunctor (R := CommRingCat.of Γ(T, ⊤))).mapIso e ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (T.isoSpec.inv)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback q).obj F) ≅
+        (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map q.appTop)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (X.isoSpec.inv)).obj F) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp T.isoSpec.inv q).app F ≪≫ eMid ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp (AlgebraicGeometry.Spec.map q.appTop) X.isoSpec.inv).app F).symm
+  exact (AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of Γ(T, ⊤))).mapIso e ≪≫
     specPullbackSectionsIso (CommRingCat.of Γ(X, ⊤))
       (CommRingCat.of Γ(T, ⊤)) q.appTop
-      ((Scheme.Modules.pullback (X.isoSpec.inv)).obj F)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (X.isoSpec.inv)).obj F)
 
 
 section Stalks
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 
 /-- An isomorphism of schemes maps `inv j x` to `x`. -/
-private theorem apply_inv_apply_of_isIso {W X : Scheme.{u}} (j : W ⟶ X) [IsIso j] (x : X) :
+private theorem apply_inv_apply_of_isIso {W X : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ X) [IsIso j] (x : X) :
     j (inv j x) = x := by
-  rw [← Scheme.Hom.comp_apply, IsIso.inv_hom_id]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsIso.inv_hom_id]
   rfl
 
 private theorem isFlatOverAt_pullback_open_iff
-    {W X S : Scheme.{u}} (j : W ⟶ X) [IsOpenImmersion j]
+    {W X S : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
     (f : X ⟶ S) (F : X.Modules) (w : W) :
     IsFlatOverAt (j ≫ f).toLRSHom.toShHom
-        ((Scheme.Modules.pullback j).obj F) w ↔
+        ((AlgebraicGeometry.Scheme.Modules.pullback j).obj F) w ↔
       IsFlatOverAt f.toLRSHom.toShHom F (j w) :=
   (flatOverAt_iff_of_iso (j ≫ f)
-    ((Scheme.Modules.restrictFunctorIsoPullback j).app F).symm w).trans
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j).app F).symm w).trans
       (AlgebraicGeometry.isFlatOverAt_restrict_iff j f F w)
 
 private theorem isFlatOver_pullback_iso_iff
-    {W X S : Scheme.{u}} (j : W ⟶ X) [IsIso j]
+    {W X S : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ X) [IsIso j]
     (f : X ⟶ S) (F : X.Modules) :
     IsFlatOver (j ≫ f).toLRSHom.toShHom
-        ((Scheme.Modules.pullback j).obj F) ↔
+        ((AlgebraicGeometry.Scheme.Modules.pullback j).obj F) ↔
       IsFlatOver f.toLRSHom.toShHom F := by
   refine ⟨fun h x => ?_, fun h w => (isFlatOverAt_pullback_open_iff j f F w).mpr (h _)⟩
   simpa only [apply_inv_apply_of_isIso] using
     (isFlatOverAt_pullback_open_iff j f F (inv j x)).mp (h _)
 
 private theorem isFlatOverAt_chart_iff
-    {U V X Y : Scheme.{u}} (a : U ⟶ X) (b : V ⟶ Y)
-    [IsOpenImmersion a] [IsOpenImmersion b]
+    {U V X Y : AlgebraicGeometry.Scheme.{u}} (a : U ⟶ X) (b : V ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion a] [AlgebraicGeometry.IsOpenImmersion b]
     (f : X ⟶ Y) (p : U ⟶ V) (hp : p ≫ b = a ≫ f)
     (F : X.Modules) [F.IsQuasicoherent] (x : U) :
-    IsFlatOverAt p.toLRSHom.toShHom ((Scheme.Modules.pullback a).obj F) x ↔
+    IsFlatOverAt p.toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Modules.pullback a).obj F) x ↔
       IsFlatOverAt f.toLRSHom.toShHom F (a x) := by
-  have : ((Scheme.Modules.pullback a).obj F).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback a).obj F).IsQuasicoherent :=
     pullback_isQuasicoherent a F
   rw [← isFlatOverAt_comp_iff_of_etale p b
-    ((Scheme.Modules.pullback a).obj F) x, hp]
+    ((AlgebraicGeometry.Scheme.Modules.pullback a).obj F) x, hp]
   exact isFlatOverAt_pullback_open_iff a f F x
 
 end Stalks
@@ -567,7 +569,7 @@ natural transformation over the whole category of schemes over `S`. Naturality o
 `Over S`, rather than over a diagram of stages, is what makes the comparison available at the
 legs of a limit cone. -/
 private noncomputable def baseChangeNatTrans
-    {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) :
+    {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) :
     Over.pullback X.hom ⋙ Over.forget X.left ⟶
       Over.pullback Y.hom ⋙ Over.forget Y.left where
   app Z := baseChangeMap Z.hom X Y f
@@ -576,12 +578,12 @@ private noncomputable def baseChangeNatTrans
 
 @[simp]
 private theorem baseChangeNatTrans_app
-    {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) (Z : Over S) :
+    {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) (Z : Over S) :
     (baseChangeNatTrans f).app Z = baseChangeMap Z.hom X Y f :=
   rfl
 
 private theorem baseChangeNatTrans_equifibered
-    {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) :
+    {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) :
     NatTrans.Equifibered (baseChangeNatTrans f) := by
   intro A B g
   apply IsPullback.of_bot (v₂₁ := pullback.fst A.hom Y.hom)
@@ -592,16 +594,16 @@ private theorem baseChangeNatTrans_equifibered
   · exact (overPullback_isPullback Y.hom A B g).flip
 
 private theorem isFlatOver_baseChangeNatTrans_iff
-    {S T : Scheme.{u}} (g : T ⟶ S) (X Y : Over S) (f : X ⟶ Y)
+    {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (X Y : Over S) (f : X ⟶ Y)
     (F : X.left.Modules) [F.IsQuasicoherent] :
     IsFlatOver ((baseChangeNatTrans f).app (Over.mk g)).toLRSHom.toShHom
-        ((Scheme.Modules.pullback (pullback.snd g X.hom)).obj F) ↔
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd g X.hom)).obj F) ↔
       IsFlatOver ((Over.pullback g).map f).left.toLRSHom.toShHom
-        ((Scheme.Modules.pullback (pullback.fst X.hom g)).obj F) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X.hom g)).obj F) := by
   let a := (pullbackSymmetry X.hom g).hom
   let b := (pullbackSymmetry Y.hom g).hom
   let f' := (baseChangeNatTrans f).app (Over.mk g)
-  let F' := (Scheme.Modules.pullback (pullback.snd g X.hom)).obj F
+  let F' := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd g X.hom)).obj F
   have : IsIso a := inferInstance
   have : IsIso b := inferInstance
   have : F'.IsQuasicoherent :=
@@ -611,9 +613,9 @@ private theorem isFlatOver_baseChangeNatTrans_iff
       simp [a, b, f', baseChangeNatTrans_app, baseChangeMap, Over.pullback_map_left]
   have eq : a ≫ pullback.snd g X.hom = pullback.fst X.hom g := by
     simp [a]
-  let ei : (Scheme.Modules.pullback a).obj F' ≅
-      (Scheme.Modules.pullback (pullback.fst X.hom g)).obj F :=
-    (Scheme.Modules.pullbackComp a (pullback.snd g X.hom)).app F ≪≫
+  let ei : (AlgebraicGeometry.Scheme.Modules.pullback a).obj F' ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X.hom g)).obj F :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp a (pullback.snd g X.hom)).app F ≪≫
       (by rw [eq])
   rw [← isFlatOver_iff_of_iso ((Over.pullback g).map f).left ei]
   refine ⟨fun h x =>
@@ -628,55 +630,55 @@ private theorem isFlatOver_baseChangeNatTrans_iff
 
 
 private theorem isFlatOver_baseChangeNatTrans_of_hom
-    {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
+    {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
     (F : X.left.Modules) [F.IsQuasicoherent]
     {A B : Over S} (g : A ⟶ B)
     (hflat : IsFlatOver ((baseChangeNatTrans f).app B).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.snd B.hom X.hom)).obj F)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd B.hom X.hom)).obj F)) :
     IsFlatOver ((baseChangeNatTrans f).app A).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.snd A.hom X.hom)).obj F) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd A.hom X.hom)).obj F) := by
   let a := ((Over.pullback X.hom).map g).left
-  let G := (Scheme.Modules.pullback (pullback.snd B.hom X.hom)).obj F
+  let G := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd B.hom X.hom)).obj F
   have : G.IsQuasicoherent :=
     pullback_isQuasicoherent (pullback.snd B.hom X.hom) F
   have ha : a ≫ pullback.snd B.hom X.hom = pullback.snd A.hom X.hom := by
     simp only [a, Over.pullback_map_left, Over.pullback_obj_left, pullback.lift_snd]
-  let ei : (Scheme.Modules.pullback a).obj G ≅
-      (Scheme.Modules.pullback (pullback.snd A.hom X.hom)).obj F :=
-    (Scheme.Modules.pullbackComp a (pullback.snd B.hom X.hom)).app F ≪≫
+  let ei : (AlgebraicGeometry.Scheme.Modules.pullback a).obj G ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd A.hom X.hom)).obj F :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp a (pullback.snd B.hom X.hom)).app F ≪≫
       (by rw [ha])
   exact (isFlatOver_iff_of_iso _ ei).mp
     (pullback_isFlatOver (baseChangeNatTrans_equifibered f g) G hflat)
 
 private theorem isFlatOverAt_baseChange_chart_iff
-    {S T : Scheme.{u}} (g : T ⟶ S) {U V X Y : Over S}
+    {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) {U V X Y : Over S}
     (a : U ⟶ X) (b : V ⟶ Y) (f : X ⟶ Y) (p : U ⟶ V)
-    [IsOpenImmersion a.left] [IsOpenImmersion b.left]
+    [AlgebraicGeometry.IsOpenImmersion a.left] [AlgebraicGeometry.IsOpenImmersion b.left]
     (hp : p ≫ b = a ≫ f) (F : X.left.Modules) [F.IsQuasicoherent]
     (x : ((Over.pullback g).obj U).left) :
     IsFlatOverAt ((Over.pullback g).map p).left.toLRSHom.toShHom
-        ((Scheme.Modules.pullback (pullback.fst U.hom g)).obj
-          ((Scheme.Modules.pullback a.left).obj F)) x ↔
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst U.hom g)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback a.left).obj F)) x ↔
       IsFlatOverAt ((Over.pullback g).map f).left.toLRSHom.toShHom
-        ((Scheme.Modules.pullback (pullback.fst X.hom g)).obj F)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X.hom g)).obj F)
         (((Over.pullback g).map a).left x) := by
   let a' := ((Over.pullback g).map a).left
   let b' := ((Over.pullback g).map b).left
-  let G := (Scheme.Modules.pullback (pullback.fst X.hom g)).obj F
+  let G := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X.hom g)).obj F
   have : G.IsQuasicoherent :=
     pullback_isQuasicoherent (pullback.fst X.hom g) F
-  have : IsOpenImmersion a' :=
-    MorphismProperty.overPullbackMap (P := @IsOpenImmersion) g a inferInstance
-  have : IsOpenImmersion b' :=
-    MorphismProperty.overPullbackMap (P := @IsOpenImmersion) g b inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion a' :=
+    MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.IsOpenImmersion) g a inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion b' :=
+    MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.IsOpenImmersion) g b inferInstance
   have ha : a' ≫ pullback.fst X.hom g = pullback.fst U.hom g ≫ a.left := by
     simp only [a', Over.pullback_map_left, Over.pullback_obj_left, pullback.lift_fst]
-  let ei : (Scheme.Modules.pullback a').obj G ≅
-      (Scheme.Modules.pullback (pullback.fst U.hom g)).obj
-        ((Scheme.Modules.pullback a.left).obj F) :=
-    (Scheme.Modules.pullbackComp a' (pullback.fst X.hom g)).app F ≪≫
+  let ei : (AlgebraicGeometry.Scheme.Modules.pullback a').obj G ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst U.hom g)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback a.left).obj F) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp a' (pullback.fst X.hom g)).app F ≪≫
       (by rw [ha]) ≪≫
-      ((Scheme.Modules.pullbackComp (pullback.fst U.hom g) a.left).app F).symm
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp (pullback.fst U.hom g) a.left).app F).symm
   rw [← flatOverAt_iff_of_iso ((Over.pullback g).map p).left ei x]
   apply isFlatOverAt_chart_iff a' b' ((Over.pullback g).map f).left
     ((Over.pullback g).map p).left _ G x
@@ -685,28 +687,28 @@ private theorem isFlatOverAt_baseChange_chart_iff
   exact congrArg Over.Hom.left he
 
 private theorem flatOver_iff_flat_affineSections
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
     (F : X.Modules) [F.IsQuasicoherent] :
     IsFlatOver f.toLRSHom.toShHom F ↔
-      (let M := (moduleSpecΓFunctor (R := Γ(X, ⊤))).obj
-        ((Scheme.Modules.pullback X.isoSpec.inv).obj F)
+      (let M := (AlgebraicGeometry.moduleSpecΓFunctor (R := Γ(X, ⊤))).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback X.isoSpec.inv).obj F)
        letI : Module Γ(Y, ⊤) M := Module.compHom M f.appTop.hom
        Module.Flat Γ(Y, ⊤) M) := by
-  let G := (Scheme.Modules.pullback X.isoSpec.inv).obj F
+  let G := (AlgebraicGeometry.Scheme.Modules.pullback X.isoSpec.inv).obj F
   have : G.IsQuasicoherent :=
     pullback_isQuasicoherent X.isoSpec.inv F
   rw [← isFlatOver_pullback_iso_iff X.isoSpec.inv f F,
     flatOver_iff_flat_sections]
-  let M := (moduleSpecΓFunctor (R := Γ(X, ⊤))).obj G
+  let M := (AlgebraicGeometry.moduleSpecΓFunctor (R := Γ(X, ⊤))).obj G
   have hm : Module.compHom Γ(G, ⊤) ((X.isoSpec.inv ≫ f).appLE ⊤ ⊤ (by simp)).hom =
       Module.compHom M f.appTop.hom := by
     apply Module.ext'
     intro r m
     change ((X.isoSpec.inv ≫ f).appLE ⊤ ⊤ (by simp)).hom r • m = _
     have h : (X.isoSpec.inv ≫ f).appLE ⊤ ⊤ (by simp) =
-        f.appTop ≫ (Scheme.ΓSpecIso Γ(X, ⊤)).inv := by
+        f.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, ⊤)).inv := by
       change (X.isoSpec.inv ≫ f).appTop = _
-      rw [Scheme.Hom.comp_appTop, Stacks.RelativeSpec.isoSpec_inv_appTop]
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Stacks.RelativeSpec.isoSpec_inv_appTop]
     rw [h]
     rfl
   change @Module.Flat _ _ _ _ (Module.compHom Γ(G, ⊤)
@@ -716,23 +718,23 @@ private theorem flatOver_iff_flat_affineSections
   rfl
 
 private theorem flatOver_pullback_iff_flat_tensor
-    {X T V : Scheme.{u}} [IsAffine X] [IsAffine T] [IsAffine V]
+    {X T V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine V]
     (q : T ⟶ X) (f : T ⟶ V) (F : X.Modules) [F.IsQuasicoherent] :
-    IsFlatOver f.toLRSHom.toShHom ((Scheme.Modules.pullback q).obj F) ↔
-      (let M := (moduleSpecΓFunctor (R := Γ(X, ⊤))).obj
-        ((Scheme.Modules.pullback X.isoSpec.inv).obj F)
+    IsFlatOver f.toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Modules.pullback q).obj F) ↔
+      (let M := (AlgebraicGeometry.moduleSpecΓFunctor (R := Γ(X, ⊤))).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback X.isoSpec.inv).obj F)
        letI := q.appTop.hom.toAlgebra
        letI := Module.compHom (Γ(T, ⊤) ⊗[Γ(X, ⊤)] M) f.appTop.hom
        Module.Flat Γ(V, ⊤) (Γ(T, ⊤) ⊗[Γ(X, ⊤)] M)) := by
-  have : ((Scheme.Modules.pullback q).obj F).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback q).obj F).IsQuasicoherent :=
     pullback_isQuasicoherent q F
   rw [flatOver_iff_flat_affineSections]
   let := q.appTop.hom.toAlgebra
   let := f.appTop.hom.toAlgebra
-  let M := (moduleSpecΓFunctor (R := Γ(X, ⊤))).obj
-    ((Scheme.Modules.pullback X.isoSpec.inv).obj F)
-  let N := (moduleSpecΓFunctor (R := Γ(T, ⊤))).obj
-    ((Scheme.Modules.pullback T.isoSpec.inv).obj ((Scheme.Modules.pullback q).obj F))
+  let M := (AlgebraicGeometry.moduleSpecΓFunctor (R := Γ(X, ⊤))).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback X.isoSpec.inv).obj F)
+  let N := (AlgebraicGeometry.moduleSpecΓFunctor (R := Γ(T, ⊤))).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback T.isoSpec.inv).obj ((AlgebraicGeometry.Scheme.Modules.pullback q).obj F))
   let : Module Γ(V, ⊤) N := Module.compHom N f.appTop.hom
   let : Module Γ(V, ⊤) (Γ(T, ⊤) ⊗[Γ(X, ⊤)] M) :=
     Module.compHom _ f.appTop.hom
@@ -758,27 +760,27 @@ private theorem eventually_isFlatOver_affine_diagram
     {J : Type v} [Category.{w} J]
     {α : Type u} [PartialOrder α] [Nonempty α] [IsDirected α (· ≤ ·)]
     (e : α ⥤ Jᵒᵖ) [e.Final]
-    (X Y : J ⥤ Scheme.{u}) (cX : Cone X) (cY : Cone Y)
-    [∀ j, IsAffine (X.obj j)] [∀ j, IsAffine (Y.obj j)]
-    [IsAffine cX.pt] [IsAffine cY.pt]
-    (hcX : IsColimit (Scheme.Γ.mapCocone cX.op))
-    (hcY : IsColimit (Scheme.Γ.mapCocone cY.op))
+    (X Y : J ⥤ AlgebraicGeometry.Scheme.{u}) (cX : Cone X) (cY : Cone Y)
+    [∀ j, AlgebraicGeometry.IsAffine (X.obj j)] [∀ j, AlgebraicGeometry.IsAffine (Y.obj j)]
+    [AlgebraicGeometry.IsAffine cX.pt] [AlgebraicGeometry.IsAffine cY.pt]
+    (hcX : IsColimit (AlgebraicGeometry.Scheme.Γ.mapCocone cX.op))
+    (hcY : IsColimit (AlgebraicGeometry.Scheme.Γ.mapCocone cY.op))
     (f : X ⟶ Y) (fLimit : cX.pt ⟶ cY.pt)
     (hf : ∀ j, cX.π.app j ≫ f.app j = fLimit ≫ cY.π.app j)
-    (X₀ : Scheme.{u}) [IsAffine X₀]
+    (X₀ : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X₀]
     (q : X ⟶ (Functor.const J).obj X₀) (qLimit : cX.pt ⟶ X₀)
     (hq : ∀ j, cX.π.app j ≫ q.app j = qLimit)
     (F : X₀.Modules) [F.IsQuasicoherent] [F.IsFinitePresentation]
-    [∀ j, LocallyOfFinitePresentation (f.app j)] [LocallyOfFinitePresentation fLimit]
+    [∀ j, AlgebraicGeometry.LocallyOfFinitePresentation (f.app j)] [AlgebraicGeometry.LocallyOfFinitePresentation fLimit]
     (hpush : NatTrans.Equifibered f)
-    (hflat : IsFlatOver fLimit.toLRSHom.toShHom ((Scheme.Modules.pullback qLimit).obj F)) :
+    (hflat : IsFlatOver fLimit.toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Modules.pullback qLimit).obj F)) :
     ∃ j, IsFlatOver (f.app j).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (q.app j)).obj F) := by
-  let A := e ⋙ Y.op ⋙ Scheme.Γ
-  let B := e ⋙ X.op ⋙ Scheme.Γ
-  let cA : Cocone A := (Scheme.Γ.mapCocone cY.op).whisker e
-  let cB : Cocone B := (Scheme.Γ.mapCocone cX.op).whisker e
-  let p : A ⟶ B := Functor.whiskerLeft e (Functor.whiskerRight (NatTrans.op f) Scheme.Γ)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (q.app j)).obj F) := by
+  let A := e ⋙ Y.op ⋙ AlgebraicGeometry.Scheme.Γ
+  let B := e ⋙ X.op ⋙ AlgebraicGeometry.Scheme.Γ
+  let cA : Cocone A := (AlgebraicGeometry.Scheme.Γ.mapCocone cY.op).whisker e
+  let cB : Cocone B := (AlgebraicGeometry.Scheme.Γ.mapCocone cX.op).whisker e
+  let p : A ⟶ B := Functor.whiskerLeft e (Functor.whiskerRight (NatTrans.op f) AlgebraicGeometry.Scheme.Γ)
   let r : (Functor.const α).obj Γ(X₀, ⊤) ⟶ B :=
     { app := fun i => (q.app (e.obj i).unop).appTop
       naturality := by
@@ -786,14 +788,14 @@ private theorem eventually_isFlatOver_affine_diagram
         change (q.app (e.obj j).unop).appTop =
           (q.app (e.obj i).unop).appTop ≫
             (X.map (e.map h).unop).appTop
-        rw [← Scheme.Hom.comp_appTop]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop]
         congr 1
         simp }
-  let M := (moduleSpecΓFunctor (R := Γ(X₀, ⊤))).obj
-    ((Scheme.Modules.pullback X₀.isoSpec.inv).obj F)
-  have : ((Scheme.Modules.pullback X₀.isoSpec.inv).obj F).IsQuasicoherent :=
+  let M := (AlgebraicGeometry.moduleSpecΓFunctor (R := Γ(X₀, ⊤))).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback X₀.isoSpec.inv).obj F)
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback X₀.isoSpec.inv).obj F).IsQuasicoherent :=
     pullback_isQuasicoherent X₀.isoSpec.inv F
-  have : ((Scheme.Modules.pullback X₀.isoSpec.inv).obj F).IsFinitePresentation :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback X₀.isoSpec.inv).obj F).IsFinitePresentation :=
     pullback_isFinitePresentation X₀.isoSpec.inv F
   have : Module.FinitePresentation Γ(X₀, ⊤) M :=
     finitePresentation_sections_of_affine _
@@ -807,20 +809,20 @@ private theorem eventually_isFlatOver_affine_diagram
     (fun i => by
       change (f.app (e.obj i).unop).appTop ≫ (cX.π.app (e.obj i).unop).appTop =
         (cY.π.app (e.obj i).unop).appTop ≫ fLimit.appTop
-      simpa only [← Scheme.Hom.comp_appTop] using
-        congrArg Scheme.Hom.appTop (hf (e.obj i).unop))
+      simpa only [← AlgebraicGeometry.Scheme.Hom.comp_appTop] using
+        congrArg AlgebraicGeometry.Scheme.Hom.appTop (hf (e.obj i).unop))
     Γ(X₀, ⊤) r qLimit.appTop
     (fun i => by
       change (q.app (e.obj i).unop).appTop ≫ (cX.π.app (e.obj i).unop).appTop = _
-      rw [← Scheme.Hom.comp_appTop, hq]) M
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hq]) M
     (fun i => (f.app (e.obj i).unop).finitePresentation_appTop)
     fLimit.finitePresentation_appTop
     (fun i j h => by
-      exact (isPushout_appTop_of_isPullback
+      exact (AlgebraicGeometry.isPushout_appTop_of_isPullback
         (hpush (e.map (homOfLE h)).unop)).flip)
     ((flatOver_pullback_iff_flat_tensor qLimit fLimit F).mp hflat)
-  have : IsAffine (((Functor.const J).obj X₀).obj (e.obj i).unop) :=
-    inferInstanceAs (IsAffine X₀)
+  have : AlgebraicGeometry.IsAffine (((Functor.const J).obj X₀).obj (e.obj i).unop) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine X₀)
   exact ⟨(e.obj i).unop,
     (flatOver_pullback_iff_flat_tensor (q.app (e.obj i).unop)
       (f.app (e.obj i).unop) F).mpr hi⟩
@@ -840,27 +842,27 @@ private lemma exists_small_directed_cofinal_over
 
 private theorem eventually_isFlatOver_affine_baseChange
     {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
-    (i : I) (X Y : Over (D.obj i)) [IsAffine X.left] [IsAffine Y.left]
-    (f : X ⟶ Y) [LocallyOfFinitePresentation f.left]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
+    (i : I) (X Y : Over (D.obj i)) [AlgebraicGeometry.IsAffine X.left] [AlgebraicGeometry.IsAffine Y.left]
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFinitePresentation f.left]
     (F : X.left.Modules) [F.IsQuasicoherent] [F.IsFinitePresentation]
     (hflat : IsFlatOver ((Over.pullback (c.π.app i)).map f).left.toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst X.hom (c.π.app i))).obj F)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X.hom (c.π.app i))).obj F)) :
     ∃ (j : I) (g : j ⟶ i), IsFlatOver
       ((Over.pullback (D.map g)).map f).left.toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst X.hom (D.map g))).obj F) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X.hom (D.map g))).obj F) := by
   let DX := Over.post D ⋙ Over.pullback X.hom ⋙ Over.forget _
   let DY := Over.post D ⋙ Over.pullback Y.hom ⋙ Over.forget _
   let c₀ := (Over.conePost D i).obj c
   let cX : Cone DX := (Over.pullback X.hom ⋙ Over.forget _).mapCone c₀
   let cY : Cone DY := (Over.pullback Y.hom ⋙ Over.forget _).mapCone c₀
-  have (a : Over i) : IsAffine (DX.obj a) := isAffine_baseChange_stage D i X a
-  have (a : Over i) : IsAffine (DY.obj a) := isAffine_baseChange_stage D i Y a
-  have : IsAffine cX.pt :=
-    Scheme.isAffine_of_isLimit cX (isLimit_baseChange_diagram D c hc i X)
-  have : IsAffine cY.pt :=
-    Scheme.isAffine_of_isLimit cY (isLimit_baseChange_diagram D c hc i Y)
+  have (a : Over i) : AlgebraicGeometry.IsAffine (DX.obj a) := isAffine_baseChange_stage D i X a
+  have (a : Over i) : AlgebraicGeometry.IsAffine (DY.obj a) := isAffine_baseChange_stage D i Y a
+  have : AlgebraicGeometry.IsAffine cX.pt :=
+    AlgebraicGeometry.Scheme.isAffine_of_isLimit cX (isLimit_baseChange_diagram D c hc i X)
+  have : AlgebraicGeometry.IsAffine cY.pt :=
+    AlgebraicGeometry.Scheme.isAffine_of_isLimit cY (isLimit_baseChange_diagram D c hc i Y)
   let f' : DX ⟶ DY := Functor.whiskerLeft (Over.post D) (baseChangeNatTrans f)
   let fLimit : cX.pt ⟶ cY.pt := (baseChangeNatTrans f).app c₀.pt
   let q : DX ⟶ (Functor.const (Over i)).obj X.left :=
@@ -870,11 +872,11 @@ private theorem eventually_isFlatOver_affine_baseChange
         dsimp [DX, Over.pullback]
         exact pullback.lift_snd _ _ _ }
   let qLimit : cX.pt ⟶ X.left := pullback.snd (c.π.app i) X.hom
-  have (a : Over i) : LocallyOfFinitePresentation (f'.app a) :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation)
+  have (a : Over i) : AlgebraicGeometry.LocallyOfFinitePresentation (f'.app a) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
       (baseChangeMap_isPullback (D.map a.hom) X Y f).flip inferInstance
-  have : LocallyOfFinitePresentation fLimit :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation fLimit :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
       (baseChangeMap_isPullback (c.π.app i) X Y f).flip inferInstance
   have hdir : ∃ (α : Type u) (_ : PartialOrder α) (_ : IsDirected α (· ≤ ·))
       (_ : Nonempty α) (e : α ⥤ (Over i)ᵒᵖ), e.Final :=
@@ -898,8 +900,8 @@ flat over that target after passing to some later stage. -/
 @[stacks 05LY, ega "IV 11.2.6" "(ii)"]
 theorem eventually_isFlatOver_modulePullback
     {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i : I) (X Y : Over (D.obj i))
@@ -916,18 +918,18 @@ theorem eventually_isFlatOver_modulePullback
       ((modulePullback
         (pullback.fst X.hom (D.map e)).toLRSHom.toShHom).obj F) := by
   classical
-  let : QuasiCompact X.hom := hX.2.1
-  let : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
-  let : LocallyOfFinitePresentation X.hom := hX.1
-  let : LocallyOfFinitePresentation Y.hom := hY.1
-  let : LocallyOfFinitePresentation (f.left ≫ Y.hom) := by simpa only [Over.w] using hX.1
-  let : LocallyOfFinitePresentation f.left := locallyOfFinitePresentation_of_comp f.left Y.hom
+  let : AlgebraicGeometry.QuasiCompact X.hom := hX.2.1
+  let : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
+  let : AlgebraicGeometry.LocallyOfFinitePresentation X.hom := hX.1
+  let : AlgebraicGeometry.LocallyOfFinitePresentation Y.hom := hY.1
+  let : AlgebraicGeometry.LocallyOfFinitePresentation (f.left ≫ Y.hom) := by simpa only [Over.w] using hX.1
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f.left := locallyOfFinitePresentation_of_comp f.left Y.hom
   obtain ⟨C, hCfinite, hCaffine, V, b, p, hVaffine, hb, hp⟩ :=
     exists_finite_affine_charts f.left
   let : Finite C.I₀ := hCfinite
-  let (j : C.I₀) : IsAffine (C.X j) := hCaffine j
-  let (j : C.I₀) : IsAffine (V j) := hVaffine j
-  let (j : C.I₀) : IsOpenImmersion (b j) := hb j
+  let (j : C.I₀) : AlgebraicGeometry.IsAffine (C.X j) := hCaffine j
+  let (j : C.I₀) : AlgebraicGeometry.IsAffine (V j) := hVaffine j
+  let (j : C.I₀) : AlgebraicGeometry.IsOpenImmersion (b j) := hb j
   let U₀ (j : C.I₀) : Over (D.obj i) := Over.mk (C.f j ≫ X.hom)
   let V₀ (j : C.I₀) : Over (D.obj i) := Over.mk (b j ≫ Y.hom)
   let a₀ (j : C.I₀) : U₀ j ⟶ X := Over.homMk (C.f j)
@@ -935,31 +937,31 @@ theorem eventually_isFlatOver_modulePullback
   let p₀ (j : C.I₀) : U₀ j ⟶ V₀ j := Over.homMk (p j) (by
     change p j ≫ (b j ≫ Y.hom) = C.f j ≫ X.hom
     rw [← Category.assoc, hp, Category.assoc, Over.w])
-  have (j : C.I₀) : IsAffine (U₀ j).left := hCaffine j
-  have (j : C.I₀) : IsAffine (V₀ j).left := hVaffine j
-  have (j : C.I₀) : IsOpenImmersion (a₀ j).left := C.map_prop j
-  have (j : C.I₀) : IsOpenImmersion (b₀ j).left := hb j
+  have (j : C.I₀) : AlgebraicGeometry.IsAffine (U₀ j).left := hCaffine j
+  have (j : C.I₀) : AlgebraicGeometry.IsAffine (V₀ j).left := hVaffine j
+  have (j : C.I₀) : AlgebraicGeometry.IsOpenImmersion (a₀ j).left := C.map_prop j
+  have (j : C.I₀) : AlgebraicGeometry.IsOpenImmersion (b₀ j).left := hb j
   have hp₀ (j : C.I₀) : p₀ j ≫ b₀ j = a₀ j ≫ f := by ext; exact hp j
   have hFqc : SheafOfModules.IsQuasicoherent (R := X.left.ringCatSheaf) F :=
     isQuasicoherent_scheme F
   have hFfp : SheafOfModules.IsFinitePresentation.{u, u, u} (R := X.left.ringCatSheaf) F :=
     isFinitePresentation_scheme F
-  let F₀ (j : C.I₀) := (Scheme.Modules.pullback (C.f j)).obj F
+  let F₀ (j : C.I₀) := (AlgebraicGeometry.Scheme.Modules.pullback (C.f j)).obj F
   have (j : C.I₀) : (F₀ j).IsQuasicoherent :=
     pullback_isQuasicoherent (C.f j) F
   have (j : C.I₀) : (F₀ j).IsFinitePresentation :=
     pullback_isFinitePresentation (C.f j) F
-  have (j : C.I₀) : LocallyOfFinitePresentation (p₀ j).left :=
-    have : LocallyOfFinitePresentation (p j ≫ b j) := by rw [hp j]; infer_instance
+  have (j : C.I₀) : AlgebraicGeometry.LocallyOfFinitePresentation (p₀ j).left :=
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (p j ≫ b j) := by rw [hp j]; infer_instance
     locallyOfFinitePresentation_of_comp (p j) (b j)
   let P (A : Over i) (j : C.I₀) : Prop :=
     IsFlatOver ((baseChangeNatTrans (p₀ j)).app ((Over.post D).obj A)).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.snd (D.map A.hom) (U₀ j).hom)).obj (F₀ j))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd (D.map A.hom) (U₀ j).hom)).obj (F₀ j))
   have hP {A B : Over i} (g : A ⟶ B) (j : C.I₀) : P B j → P A j :=
     isFlatOver_baseChangeNatTrans_of_hom (p₀ j) (F₀ j) ((Over.post D).map g)
   have hstage (j : C.I₀) : ∃ A : Over i, P A j := by
     have hflat₀ : IsFlatOver ((Over.pullback (c.π.app i)).map (p₀ j)).left.toLRSHom.toShHom
-        ((Scheme.Modules.pullback (pullback.fst (U₀ j).hom (c.π.app i))).obj (F₀ j)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (U₀ j).hom (c.π.app i))).obj (F₀ j)) := by
       intro x
       exact (isFlatOverAt_baseChange_chart_iff (c.π.app i) (a₀ j) (b₀ j) f
         (p₀ j) (hp₀ j) F x).mpr (hflat _)
@@ -970,7 +972,7 @@ theorem eventually_isFlatOver_modulePullback
   obtain ⟨A, hA⟩ := common_stage_of_finite i P hP hstage
   refine ⟨A.left, A.hom, fun x => ?_⟩
   obtain ⟨j, y, hy⟩ := C.exists_eq ((pullback.fst X.hom (D.map A.hom)) x)
-  obtain ⟨z, hz, rfl⟩ := Scheme.exists_preimage_of_isPullback
+  obtain ⟨z, hz, rfl⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
     (overPullback_isPullback (D.map A.hom) (U₀ j) X (a₀ j)) y x hy
   exact (isFlatOverAt_baseChange_chart_iff (D.map A.hom) (a₀ j) (b₀ j) f (p₀ j) (hp₀ j) F z).mp
     ((isFlatOver_baseChangeNatTrans_iff (D.map A.hom) (U₀ j) (V₀ j) (p₀ j) (F₀ j)).mp (hA j) z)
@@ -980,3 +982,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

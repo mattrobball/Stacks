@@ -110,7 +110,7 @@ lives in `StacksFrontier.Homology.Tor.DerivedChangeOfRings`; unifying the two is
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor AlgebraicGeometry
   TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 /-! ### `Tot(F(-, N[0]))` is `F(-, N)` degreewise, naturally -/
 
@@ -127,41 +127,41 @@ variable {C₁ : Type u₁} {C₂ : Type u₂} {D : Type u'} [Category.{v₁} C�
 
 /-- The bidegree-`(i, 0)` inclusion into `Tot(F(K, N[0]))` is natural in `K`: a morphism of
 complexes acts on that summand by `F(f^i, N)`. -/
-theorem singleRightι_mapBifunctorMap {K K' : CochainComplex C₁ ℤ} (f : K ⟶ K') (i : ℤ) :
-    singleRightι F K N i ≫
+theorem _root_.Stacks.HomologicalComplex.singleRightι_mapBifunctorMap {K K' : CochainComplex C₁ ℤ} (f : K ⟶ K') (i : ℤ) :
+    Stacks.HomologicalComplex.singleRightι F K N i ≫
         (mapBifunctorMap f (𝟙 ((CochainComplex.singleFunctor C₂ 0).obj N)) F
           (ComplexShape.up ℤ)).f i =
       (F.map (f.f i)).app (((CochainComplex.singleFunctor C₂ 0).obj N).X 0) ≫
-        singleRightι F K' N i := by
-  simp [singleRightι]
+        Stacks.HomologicalComplex.singleRightι F K' N i := by
+  simp [Stacks.HomologicalComplex.singleRightι]
 
 variable [(F.flip.obj N).Additive]
 
 /-- The identification of `F(-, N)` applied degreewise with `Tot(F(-, N[0]))` is natural in the
 complex. -/
-theorem singleRightIsoMapBifunctor_naturality {K K' : CochainComplex C₁ ℤ} (f : K ⟶ K') :
+theorem _root_.Stacks.HomologicalComplex.singleRightIsoMapBifunctor_naturality {K K' : CochainComplex C₁ ℤ} (f : K ⟶ K') :
     ((F.flip.obj N).mapHomologicalComplex (ComplexShape.up ℤ)).map f ≫
-        (singleRightIsoMapBifunctor F K' N).hom =
-      (singleRightIsoMapBifunctor F K N).hom ≫
+        (Stacks.HomologicalComplex.singleRightIsoMapBifunctor F K' N).hom =
+      (Stacks.HomologicalComplex.singleRightIsoMapBifunctor F K N).hom ≫
         mapBifunctorMap f (𝟙 ((CochainComplex.singleFunctor C₂ 0).obj N)) F
           (ComplexShape.up ℤ) := by
   ext i
-  change (F.map (f.f i)).app N ≫ (mapBifunctorSingleRightXIso F K' N i).inv =
-    (mapBifunctorSingleRightXIso F K N i).inv ≫
+  change (F.map (f.f i)).app N ≫ (Stacks.HomologicalComplex.mapBifunctorSingleRightXIso F K' N i).inv =
+    (Stacks.HomologicalComplex.mapBifunctorSingleRightXIso F K N i).inv ≫
       (mapBifunctorMap f (𝟙 ((CochainComplex.singleFunctor C₂ 0).obj N)) F
         (ComplexShape.up ℤ)).f i
-  rw [mapBifunctorSingleRightXIso_inv, mapBifunctorSingleRightXIso_inv, Category.assoc,
-    singleRightι_mapBifunctorMap F N f i, ← Category.assoc, ← Category.assoc]
-  exact congrArg (fun g => g ≫ singleRightι F K' N i)
+  rw [Stacks.HomologicalComplex.mapBifunctorSingleRightXIso_inv, Stacks.HomologicalComplex.mapBifunctorSingleRightXIso_inv, Category.assoc,
+    Stacks.HomologicalComplex.singleRightι_mapBifunctorMap F N f i, ← Category.assoc, ← Category.assoc]
+  exact congrArg (fun g => g ≫ Stacks.HomologicalComplex.singleRightι F K' N i)
     ((F.map (f.f i)).naturality (singleObjXSelf (ComplexShape.up ℤ) 0 N).inv).symm
 
 /-- **`Tot(F(-, N[0]))` is `F(-, N)` applied degreewise, naturally in the complex.** The second
 variable contributes no differential, and only the bidegree-`(i, 0)` summand survives. -/
-def map₂SingleRightNatIso :
+def _root_.Stacks.HomologicalComplex.map₂SingleRightNatIso :
     (F.flip.obj N).mapHomologicalComplex (ComplexShape.up ℤ) ≅
       F.map₂CochainComplex.flip.obj ((CochainComplex.singleFunctor C₂ 0).obj N) :=
-  NatIso.ofComponents (fun K => singleRightIsoMapBifunctor F K N)
-    (fun f => singleRightIsoMapBifunctor_naturality F N f)
+  NatIso.ofComponents (fun K => Stacks.HomologicalComplex.singleRightIsoMapBifunctor F K N)
+    (fun f => Stacks.HomologicalComplex.singleRightIsoMapBifunctor_naturality F N f)
 
 end HomologicalComplex
 
@@ -182,7 +182,7 @@ invertible at every complex in `P`. Then `β` exhibits `G` as the total left der
 The quasi-isomorphisms of complexes admit no calculus of fractions, so the resolving-class
 criterion is applied on the homotopy category, where they do, and transported back along the
 homotopy quotient, which is fully faithful on functor categories. -/
-theorem isLeftDerivedFunctor_of_isIso_on_resolvingComplexes
+theorem _root_.Stacks.CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolvingComplexes
     (P : CochainComplex A ℤ → Prop)
     (hP : ∀ Y : HomotopyCategory A (ComplexShape.up ℤ),
       ∃ (Z : HomotopyCategory A (ComplexShape.up ℤ)) (_ : P Z.as) (s : Z ⟶ Y),
@@ -221,7 +221,7 @@ theorem isLeftDerivedFunctor_of_isIso_on_resolvingComplexes
     rw [← isIso_comp_left_iff (α.app Y), ← α.naturality s]
     dsimp only [Functor.comp_map]
     infer_instance
-  have := isLeftDerivedFunctor_of_isIso_on_resolutions
+  have := Stacks.CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) (fun Y => P Y.as) hP Uh hUh
     DerivedCategory.Qh G α hα
   have := Functor.IsLeftDerivedFunctor.isRightKanExtension G α
@@ -230,7 +230,7 @@ theorem isLeftDerivedFunctor_of_isIso_on_resolvingComplexes
     apply (Functor.isRightKanExtension_iff_of_iso₂
       ((Functor.associator Qt DerivedCategory.Qh G).hom ≫ whiskerLeft Qt α)
       (whiskerRight q.hom G ≫ β) e (Iso.refl G) ?_).mp
-      (StacksDraft.Perfect.isRightKanExtension_precomp Qt DerivedCategory.Qh Uh G α)
+      (Stacks.StacksDraft.Perfect.isRightKanExtension_precomp Qt DerivedCategory.Qh Uh G α)
     rw [hα₀]
     ext Y
     simp [α₀]
@@ -291,9 +291,9 @@ variable (X : RingedSpace.{u, u})
 
 /-- Tensoring on the right with a fixed `𝒪_X`-module is additive, because `⊗_{𝒪_X}` is additive
 in its first variable. -/
-instance sheafTensor_flip_additive (F : OXMod.{u, u} X) :
+instance _root_.Stacks.AlgebraicGeometry.RingedSpace.sheafTensor_flip_additive (F : OXMod.{u, u} X) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).flip.obj F).Additive :=
-  haveI := KFlatDerivedPullback.sheafTensor_additive X
+  haveI := Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.sheafTensor_additive X
   { map_add := fun {_ _ f g} =>
       congrArg (fun α => NatTrans.app α F)
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -301,12 +301,12 @@ instance sheafTensor_flip_additive (F : OXMod.{u, u} X) :
 
 /-- **Stacks 06YS on the homotopy category.** Every object of `K(𝒪_X)` receives a
 quasi-isomorphism from a K-flat complex. -/
-theorem exists_kFlat_resolution_homotopy
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.exists_kFlat_resolution_homotopy
     (Y : HomotopyCategory (OXMod.{u, u} X) (ComplexShape.up ℤ)) :
     ∃ (Z : HomotopyCategory (OXMod.{u, u} X) (ComplexShape.up ℤ))
-      (_ : KFlatDerivedPullback.KFlat X Z.as) (s : Z ⟶ Y),
+      (_ : Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat X Z.as) (s : Z ⟶ Y),
       HomotopyCategory.quasiIso (OXMod.{u, u} X) (ComplexShape.up ℤ) s := by
-  obtain ⟨K, p, hK, -, hp, -⟩ := KFlatDerivedPullback.exists_kFlatResolution X Y.as
+  obtain ⟨K, p, hK, -, hp, -⟩ := Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.exists_kFlatResolution X Y.as
   exact ⟨(HomotopyCategory.quotient _ _).obj K, hK, (HomotopyCategory.quotient _ _).map p,
     (HomotopyCategory.quotient_map_mem_quasiIso_iff p).2 hp⟩
 
@@ -320,7 +320,7 @@ attribute [local instance] _root_.Stacks.Cohomology.TorAmplitude.hasDerivedCateg
 /-- **The canonical map from `- ⊗^{L}_{𝒪_X} ℱ[0]` to the total tensor complex `Tot(- ⊗ ℱ[0])`.**
 It is the `toTensor` field of the derived tensor product of Stacks 06YU, read as a natural
 transformation of functors on complexes. -/
-def derivedToTotalTensor (F : OXMod.{u, u} X) :
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.derivedToTotalTensor (F : OXMod.{u, u} X) :
     DerivedCategory.Q (C := OXMod.{u, u} X) ⋙
         (Stacks.Cohomology.TorAmplitude.derTensor X).tensor.flip.obj
           ((DerivedCategory.singleFunctor (OXMod.{u, u} X) 0).obj F) ⟶
@@ -335,7 +335,7 @@ def derivedToTotalTensor (F : OXMod.{u, u} X) :
 
 /-- **`Tot(- ⊗_{𝒪_X} ℱ[0])` is `- ⊗_{𝒪_X} ℱ` read degreewise**, after the localization: the
 second factor contributes no differential, so only one summand of the total complex survives. -/
-def totalTensorSingleIso (F : OXMod.{u, u} X) :
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.totalTensorSingleIso (F : OXMod.{u, u} X) :
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).map₂CochainComplex.flip.obj
           ((CochainComplex.singleFunctor (OXMod.{u, u} X) 0).obj F) ⋙
         DerivedCategory.Q (C := OXMod.{u, u} X) ≅
@@ -343,14 +343,14 @@ def totalTensorSingleIso (F : OXMod.{u, u} X) :
           X.sheaf).flip.obj F).mapHomologicalComplex
           (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q (C := OXMod.{u, u} X) :=
-  Functor.isoWhiskerRight (HomologicalComplex.map₂SingleRightNatIso
+  Functor.isoWhiskerRight (Stacks.HomologicalComplex.map₂SingleRightNatIso
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf) F).symm
     (DerivedCategory.Q (C := OXMod.{u, u} X))
 
 /-- **Comparison of `- ⊗^{L}_{𝒪_X} ℱ[0]` with termwise tensoring by `ℱ`.** On a complex `K` it
 is the canonical map of Stacks 06YU to the total tensor complex `Tot(K ⊗_{𝒪_X} ℱ[0])`, followed
 by the identification of that complex with `K ⊗_{𝒪_X} ℱ` read degreewise. -/
-def canonicalSheafTensorComparison (F : OXMod.{u, u} X) :
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.canonicalSheafTensorComparison (F : OXMod.{u, u} X) :
     DerivedCategory.Q (C := OXMod.{u, u} X) ⋙
         (Stacks.Cohomology.TorAmplitude.derTensor X).tensor.flip.obj
           ((DerivedCategory.singleFunctor (OXMod.{u, u} X) 0).obj F) ⟶
@@ -358,22 +358,22 @@ def canonicalSheafTensorComparison (F : OXMod.{u, u} X) :
           X.sheaf).flip.obj F).mapHomologicalComplex
           (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q (C := OXMod.{u, u} X) :=
-  derivedToTotalTensor X F ≫ (totalTensorSingleIso X F).hom
+  Stacks.AlgebraicGeometry.RingedSpace.derivedToTotalTensor X F ≫ (Stacks.AlgebraicGeometry.RingedSpace.totalTensorSingleIso X F).hom
 
 /-- **At a K-flat complex the comparison is invertible.** The canonical map of Stacks 06YU to
 the total tensor complex is an isomorphism as soon as the left factor is K-flat, and the
 degreewise identification is an isomorphism always. -/
-theorem isIso_canonicalSheafTensorComparison_app (F : OXMod.{u, u} X)
-    (K : CochainComplex (OXMod.{u, u} X) ℤ) (hK : KFlatDerivedPullback.KFlat X K) :
-    IsIso ((canonicalSheafTensorComparison X F).app K) := by
-  have h₁ : IsIso ((derivedToTotalTensor X F).app K) :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.isIso_canonicalSheafTensorComparison_app (F : OXMod.{u, u} X)
+    (K : CochainComplex (OXMod.{u, u} X) ℤ) (hK : Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat X K) :
+    IsIso ((Stacks.AlgebraicGeometry.RingedSpace.canonicalSheafTensorComparison X F).app K) := by
+  have h₁ : IsIso ((Stacks.AlgebraicGeometry.RingedSpace.derivedToTotalTensor X F).app K) :=
     (Stacks.Cohomology.TorAmplitude.derTensor X).isIso_toTensor_of_kFlatLeft K
       ((CochainComplex.singleFunctor (OXMod.{u, u} X) 0).obj F) hK
-  exact IsIso.comp_isIso' h₁ ((totalTensorSingleIso X F).app K).isIso_hom
+  exact IsIso.comp_isIso' h₁ ((Stacks.AlgebraicGeometry.RingedSpace.totalTensorSingleIso X F).app K).isIso_hom
 
 /-- Termwise tensoring by `ℱ` read on the homotopy category, precomposed with the homotopy
 quotient, is termwise tensoring on complexes followed by the localization. -/
-def quotientCompTermwiseSheafTensorIso (F : OXMod.{u, u} X) :
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.quotientCompTermwiseSheafTensorIso (F : OXMod.{u, u} X) :
     HomotopyCategory.quotient (OXMod.{u, u} X) (ComplexShape.up ℤ) ⋙
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             X.sheaf).flip.obj F).mapHomotopyCategory
@@ -401,35 +401,35 @@ complex and the K-flat complexes resolve every complex (Stacks 06YS).
 
 This is the certificate at which Stacks 08CG, and everything parameterised by a certificate,
 says what its source says. -/
-def canonicalCertifiedDerivedSheafTensoringOfResolvingComplexes :
-    CertifiedDerivedSheafTensoring.{d, u} X where
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringOfResolvingComplexes :
+    Stacks.AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring.{d, u} X where
   tensor := Stacks.SheafOfModules.Tensor.sheafTensor ⟨(X).presheaf, (X).IsSheaf⟩
-  additive F := sheafTensor_flip_additive X F
+  additive F := Stacks.AlgebraicGeometry.RingedSpace.sheafTensor_flip_additive X F
   derivedTensor := (Stacks.Cohomology.TorAmplitude.derTensor X).tensor
-  comparison := canonicalSheafTensorComparison X
+  comparison := Stacks.AlgebraicGeometry.RingedSpace.canonicalSheafTensorComparison X
   isLeftDerived := fun F =>
-    CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolvingComplexes
-      (fun K => KFlatDerivedPullback.KFlat X K) (exists_kFlat_resolution_homotopy X) _
+    Stacks.CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolvingComplexes
+      (fun K => Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat X K) (Stacks.AlgebraicGeometry.RingedSpace.exists_kFlat_resolution_homotopy X) _
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           X.sheaf).flip.obj F).mapHomotopyCategory
         (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh (C := OXMod.{u, u} X))
-      (quotientCompTermwiseSheafTensorIso X F) _ (canonicalSheafTensorComparison X F)
-      (fun K hK => isIso_canonicalSheafTensorComparison_app X F K hK)
+      (Stacks.AlgebraicGeometry.RingedSpace.quotientCompTermwiseSheafTensorIso X F) _ (Stacks.AlgebraicGeometry.RingedSpace.canonicalSheafTensorComparison X F)
+      (fun K hK => Stacks.AlgebraicGeometry.RingedSpace.isIso_canonicalSheafTensorComparison_app X F K hK)
 
 /-- **Stacks 08CG (1) at the canonical certificate is Stacks 08CG (1) at the pinned derived
 tensor product.** The two are the same proposition, since the certificate's derived operation is
 the derived tensor product of Stacks 06YU. -/
-theorem hasTorAmplitudeIn_canonicalCertified_iff
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.hasTorAmplitudeIn_canonicalCertified_iff
     (E : DerivedCategory (OXMod.{u, u} X)) (a b : ℤ) :
-    (canonicalCertifiedDerivedSheafTensoringOfResolvingComplexes X).HasTorAmplitudeIn E a b ↔
+    (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringOfResolvingComplexes X).HasTorAmplitudeIn E a b ↔
       Stacks.Cohomology.TorAmplitude.HasTorAmplitude X E a b :=
   Iff.rfl
 
 /-- **Stacks 08CG (2) at the canonical certificate is Stacks 08CG (2) at the pinned derived
 tensor product.** -/
-theorem hasFiniteTorDimension_canonicalCertified_iff
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.hasFiniteTorDimension_canonicalCertified_iff
     (E : DerivedCategory (OXMod.{u, u} X)) :
-    (canonicalCertifiedDerivedSheafTensoringOfResolvingComplexes X).HasFiniteTorDimension E ↔
+    (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringOfResolvingComplexes X).HasFiniteTorDimension E ↔
       Stacks.Cohomology.TorAmplitude.HasFiniteTorDimension X E :=
   Iff.rfl
 
@@ -440,13 +440,13 @@ derived tensor product.** The certificate-family form quantifies over a derived 
 every open subspace; taking each to be the canonical one of Stacks 06YU there makes it the same
 proposition as the form with nothing assumed, since both predicates mention only
 `derivedTensor`. -/
-theorem locallyHasFiniteTorDimension_canonicalCertified_iff
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.locallyHasFiniteTorDimension_canonicalCertified_iff
     [∀ U : Opens X.carrier,
       HasDerivedCategory.{d'} (OXMod.{u, u} (X.restrict U.isOpenEmbedding))]
     (E : DerivedCategory (OXMod.{u, u} X)) :
-    LocallyHasFiniteTorDimension X
+    Stacks.AlgebraicGeometry.RingedSpace.LocallyHasFiniteTorDimension X
         (fun U =>
-          canonicalCertifiedDerivedSheafTensoringOfResolvingComplexes
+          Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringOfResolvingComplexes
             (X.restrict U.isOpenEmbedding)) E ↔
       Stacks.Cohomology.TorAmplitude.LocallyHasFiniteTorDimension X E :=
   Iff.rfl

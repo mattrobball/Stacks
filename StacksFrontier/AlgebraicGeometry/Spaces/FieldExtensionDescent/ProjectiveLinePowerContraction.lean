@@ -48,16 +48,18 @@ the projective line has a rational point over any field.
 * [Stacks Project, Tag 0AEN](https://stacks.math.columbia.edu/tag/0AEN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)))
 
 /-- **The contraction step of Stacks 0AEM descends from the algebraic closure to the ground
 field, at a finite power of the projective line.** Let `k` be a field, let `Z` be an algebraic
@@ -73,39 +75,39 @@ to the family of coordinate projections of `(ℙ¹_k)^n`, whose index type is `F
 the reducedness of the source and the sections of the projections are supplied by
 `StacksFrontier/AlgebraicGeometry/Spaces/Groupoids/GroupSpaces/CoordinateProjectionSection.lean`. -/
 theorem exists_coordinateProjection_finite_fibres_of_algebraicClosure (n : ℕ)
-    {Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
+    {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
     (qZ : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))))
-    (hqZ : IsSeparated B (Spec (CommRingCat.of k)) hk qZ)
+    (hqZ : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk qZ)
     (f : projectiveLinePower k B hk (Fin n) ⟶ Z)
     (hbase : ∃ (I : Finset (Fin n)) (u :
-        (OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj
+        (CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj
             (projectiveLinePower k B hk I) ⟶
-          (OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj Z),
-      (OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map f =
-          (OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map
+          (CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj Z),
+      (CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map f =
+          (CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map
             (coordinateProjection k B hk n I) ≫ u ∧
-        ∀ z : points B (Spec (CommRingCat.of (AlgebraicClosure k)))
+        ∀ z : points B (AlgebraicGeometry.Spec (CommRingCat.of (AlgebraicClosure k)))
             (B.contains_spec_algebraicClosure k hk)
-            ((OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj Z),
-          {x : points B (Spec (CommRingCat.of (AlgebraicClosure k)))
+            ((CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj Z),
+          {x : points B (AlgebraicGeometry.Spec (CommRingCat.of (AlgebraicClosure k)))
               (B.contains_spec_algebraicClosure k hk)
-              ((OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj
+              ((CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj
                 (projectiveLinePower k B hk I)) |
-            pointsMap B (Spec (CommRingCat.of (AlgebraicClosure k)))
+            pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of (AlgebraicClosure k)))
                 (B.contains_spec_algebraicClosure k hk)
-                ((OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj
+                ((CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj
                   (projectiveLinePower k B hk I)) u x = z}.Finite) :
     ∃ (I : Finset (Fin n)) (g : projectiveLinePower k B hk I ⟶ Z),
       f = coordinateProjection k B hk n I ≫ g ∧
-        ∀ y : points B (Spec (CommRingCat.of k)) hk Z,
-          {x : points B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) |
-            pointsMap B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) g x =
+        ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z,
+          {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) |
+            pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) g x =
               y}.Finite :=
   exists_index_factorization_finite_fibres_of_algebraicClosure B k hk
     (fun I : Finset (Fin n) => projectiveLinePower k B hk I)
     (base_isTerminal k B hk)
-    (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _)
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _)
     (isAlgebraicSpace_projectiveLinePowerFin k B hk n) hZ
     (hasEtaleLocalProperty_isReduced_projectiveLinePower k B hk n)
     qZ hqZ (coordinateProjection k B hk n) (coordinateProjectionSection k B hk n)
@@ -114,3 +116,4 @@ theorem exists_coordinateProjection_finite_fibres_of_algebraicClosure (n : ℕ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

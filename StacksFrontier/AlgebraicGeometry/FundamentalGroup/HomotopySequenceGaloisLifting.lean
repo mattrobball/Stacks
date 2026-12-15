@@ -32,9 +32,10 @@ the object as the image of a finite coproduct in `C`.
   connected objects with that property do.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v u' v' u'' v'' w
 
@@ -101,3 +102,4 @@ theorem essImage_of_trivial_of_connected_lifting {C : Type u} [Category.{v, u} C
 end CategoryTheory
 
 end
+end Stacks

@@ -44,9 +44,10 @@ rank one because `X'` is flat over the dual numbers
 * [Stacks Project, Tag 04CT](https://stacks.math.columbia.edu/tag/04CT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.Space
 
 universe u
@@ -55,7 +56,7 @@ universe u
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
 
 /-! ### The dual-number element of the base -/
@@ -76,9 +77,9 @@ theorem exists_epsilon_of_isCanonicalDualNumberPair
 /-! ### Inverse image along an isomorphism -/
 
 /-- The inverse image of modules along an isomorphism of algebraic spaces is an equivalence. -/
-def modulePullbackEquivalenceOfIso {X Y : AlgebraicSpaces B (Spec (.of Λ)) hΛ} (e : X ≅ Y) :
-    Space.Modules.{u, u} B (Spec (.of Λ)) hΛ Y.obj Y.property ≌
-      Space.Modules.{u, u} B (Spec (.of Λ)) hΛ X.obj X.property :=
+def modulePullbackEquivalenceOfIso {X Y : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ} (e : X ≅ Y) :
+    AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of Λ)) hΛ Y.obj Y.property ≌
+      AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of Λ)) hΛ X.obj X.property :=
   CategoryTheory.Equivalence.mk (modulePullback B (Spec (.of Λ)) hΛ e.hom)
     (modulePullback B (Spec (.of Λ)) hΛ e.inv)
     ((modulePullbackIdIso B (Spec (.of Λ)) hΛ Y).symm ≪≫
@@ -89,8 +90,8 @@ def modulePullbackEquivalenceOfIso {X Y : AlgebraicSpaces B (Spec (.of Λ)) hΛ}
       modulePullbackIdIso B (Spec (.of Λ)) hΛ X)
 
 /-- Hom groups out of and into inverse images along an isomorphism, additively. -/
-def modulePullbackHomAddEquivOfIso {X Y : AlgebraicSpaces B (Spec (.of Λ)) hΛ} (e : X ≅ Y)
-    (M N : Space.Modules.{u, u} B (Spec (.of Λ)) hΛ Y.obj Y.property) :
+def modulePullbackHomAddEquivOfIso {X Y : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ} (e : X ≅ Y)
+    (M N : AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of Λ)) hΛ Y.obj Y.property) :
     (M ⟶ N) ≃+ ((modulePullback B (Spec (.of Λ)) hΛ e.hom).obj M ⟶
       (modulePullback B (Spec (.of Λ)) hΛ e.hom).obj N) :=
   haveI := modulePullback_additive (B := B) (S := Spec (.of Λ)) (hS := hΛ) e.hom
@@ -111,25 +112,25 @@ def homAddEquivOfIso {C : Type*} [Category C] [Preadditive C] {M M' N N' : C} (a
 /-! ### The group of linear maps is `Hom(Ω_{X/k}, 𝒪_X)` -/
 
 /-- The structure sheaf `𝒪_Y` of an algebraic space, as an `𝒪_Y`-module. -/
-def spaceStructureModule (Y : AlgebraicSpaces B (Spec (.of Λ)) hΛ) :
-    Space.Modules.{u, u} B (Spec (.of Λ)) hΛ Y.obj Y.property :=
+def spaceStructureModule (Y : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ) :
+    AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of Λ)) hΛ Y.obj Y.property :=
   SheafOfModules.unit (structureRingSheaf B (Spec (.of Λ)) hΛ Y)
 
 /-- **`Der_k(𝒪_X, 𝒪_X)`**: the derivations of `𝒪_Y` over `f⁻¹𝒪_Z` with values in `𝒪_Y`, for a
 morphism `f : Y ⟶ Z` of algebraic spaces. -/
-def SpaceDerivations {Y Z : AlgebraicSpaces B (Spec (.of Λ)) hΛ} (f : Y ⟶ Z) : Type _ :=
+def SpaceDerivations {Y Z : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ} (f : Y ⟶ Z) : Type _ :=
   PresheafOfModulesOfCommRing.Derivation' (spaceStructureModule B hΛ Y).val
     (structureSharpInverseImage B (Spec (.of Λ)) hΛ f).hom
 
 /-- The derivations of `𝒪_Y` over `f⁻¹𝒪_Z` form an additive commutative group. -/
-instance {Y Z : AlgebraicSpaces B (Spec (.of Λ)) hΛ} (f : Y ⟶ Z) :
+instance {Y Z : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ} (f : Y ⟶ Z) :
     AddCommGroup (SpaceDerivations B hΛ f) :=
   derivationAddCommGroupModules B _ hΛ f _
 
 section Lifts
 
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 variable {Aε : ArtinianLocalAlgCat.{u, u, u} Λ k}
@@ -250,3 +251,4 @@ end Lifts
 end Deformation.Examples
 
 end
+end Stacks

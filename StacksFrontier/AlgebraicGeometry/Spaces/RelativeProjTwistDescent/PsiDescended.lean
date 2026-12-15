@@ -51,11 +51,12 @@ taken over the represented algebraic spaces `⟨yoneda.obj _, _⟩`.
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
 
@@ -98,16 +99,16 @@ theorem isoMk_pullbackIsoOfSquare_hom_eq_comp₂ {W V U R : BigFppfOver B S hS} 
         ((BigFppfOver.toScheme B S hS).map k) e₂ T) :
         quasicoherentPullbackObj B S hS y (quasicoherentPullbackObj B S hS fU NU) ≅
           quasicoherentPullbackObj B S hS fR NR).hom =
-      comp₂ (quasicoherentPullbackCompIso B S hS y fU NU).hom
-        (comp₂ (eqToHom (congrArg (fun g => quasicoherentPullbackObj B S hS g NU) e :
+      CategoryTheory.comp₂ (quasicoherentPullbackCompIso B S hS y fU NU).hom
+        (CategoryTheory.comp₂ (eqToHom (congrArg (fun g => quasicoherentPullbackObj B S hS g NU) e :
             quasicoherentPullbackObj B S hS (y ≫ fU) NU =
               quasicoherentPullbackObj B S hS (fR ≫ k) NU))
-          (comp₂ (quasicoherentPullbackCompIso B S hS fR k NU).inv
+          (CategoryTheory.comp₂ (quasicoherentPullbackCompIso B S hS fR k NU).inv
             (quasicoherentPullbackMap B S hS fR
               (ObjectProperty.homMk t : quasicoherentPullbackObj B S hS k NU ⟶ NR)))) := by
   subst ht
   ext1
-  rw [comp₂_eq, comp₂_eq, comp₂_eq, ObjectProperty.FullSubcategory.comp_hom,
+  rw [CategoryTheory.comp₂_eq, CategoryTheory.comp₂_eq, CategoryTheory.comp₂_eq, ObjectProperty.FullSubcategory.comp_hom,
     ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.comp_hom,
     eqToHom_hom_eq_pullbackCongr_hom_app e e₂]
   rfl
@@ -116,9 +117,9 @@ theorem isoMk_pullbackIsoOfSquare_hom_eq_comp₂ {W V U R : BigFppfOver B S hS} 
 compose to the identity, as named binary composites. -/
 theorem map_hom_comp₂_map_inv_hom {C D : Type*} [Category C] [Category D]
     {P : ObjectProperty D} (F : C ⥤ P.FullSubcategory) {X Y : C} (e : X ≅ Y) :
-    comp₂ (F.map (Iso.hom (X := X) (Y := Y) e)).hom (F.map (Iso.inv (X := X) (Y := Y) e)).hom =
+    CategoryTheory.comp₂ (F.map (Iso.hom (X := X) (Y := Y) e)).hom (F.map (Iso.inv (X := X) (Y := Y) e)).hom =
       𝟙 _ := by
-  rw [comp₂_eq, ← ObjectProperty.FullSubcategory.comp_hom, ← F.map_comp, e.hom_inv_id,
+  rw [CategoryTheory.comp₂_eq, ← ObjectProperty.FullSubcategory.comp_hom, ← F.map_comp, e.hom_inv_id,
     F.map_id]
   rfl
 
@@ -128,16 +129,16 @@ theorem eq_comp₂_map_comp₂_map_of_eq {C D : Type*} [Category C] [Category D]
     {P : ObjectProperty D} (F : C ⥤ P.FullSubcategory) {X Y Z : C} {A₀ A₁ : D}
     (Ct : A₀ ≅ (F.obj X).obj) (Cs : A₁ ≅ (F.obj Z).obj) (f : X ⟶ Y) (g : Y ⟶ Z) (τ : A₀ ⟶ A₁)
     (hτ : τ = Ct.hom ≫ (F.map (f ≫ g)).hom ≫ Cs.inv) :
-    τ = comp₂ Ct.hom (comp₂ (F.map f).hom (comp₂ (F.map g).hom Cs.inv)) := by
+    τ = CategoryTheory.comp₂ Ct.hom (CategoryTheory.comp₂ (F.map f).hom (CategoryTheory.comp₂ (F.map g).hom Cs.inv)) := by
   subst hτ
-  rw [comp₂_eq, comp₂_eq, comp₂_eq, F.map_comp, ObjectProperty.FullSubcategory.comp_hom,
+  rw [CategoryTheory.comp₂_eq, CategoryTheory.comp₂_eq, CategoryTheory.comp₂_eq, F.map_comp, ObjectProperty.FullSubcategory.comp_hom,
     Category.assoc]
 
 /-- An identity `a ≫ b ≫ c ≫ d = e ≫ f ≫ g` written with named binary composites. -/
 theorem comp₂_comp₂_comp₂_eq_of_eq {C : Type*} [Category C] {X Y₁ Y₂ Y₃ Z Y₁' Y₂' : C}
     {a : X ⟶ Y₁} {b : Y₁ ⟶ Y₂} {c : Y₂ ⟶ Y₃} {d : Y₃ ⟶ Z} {e : X ⟶ Y₁'} {f : Y₁' ⟶ Y₂'}
     {g : Y₂' ⟶ Z} (h : a ≫ b ≫ c ≫ d = e ≫ f ≫ g) :
-    comp₂ a (comp₂ b (comp₂ c d)) = comp₂ e (comp₂ f g) :=
+    CategoryTheory.comp₂ a (CategoryTheory.comp₂ b (CategoryTheory.comp₂ c d)) = CategoryTheory.comp₂ e (CategoryTheory.comp₂ f g) :=
   h
 
 end Generic
@@ -298,7 +299,7 @@ theorem pointPieceChainIso_hom_eq_comp₂ (n : ℤ) :
         s.shrink.algebra
               s.shrink.isQuasicoherent v n)))
       (s.pointPieceChainIso k hv y hy n) =
-      comp₂ (quasicoherentPullbackCompIso s.site s.base s.containsBase y
+      CategoryTheory.comp₂ (quasicoherentPullbackCompIso s.site s.base s.containsBase y
           (s.relativeProjPoints.fibreHom U u)
           (zariskiReadingQcoh U ((etalePointAlgebra (B := s.site) (S := s.base)
               (hS := s.containsBase) (X := s.space)
@@ -307,7 +308,7 @@ theorem pointPieceChainIso_hom_eq_comp₂ (n : ℤ) :
                 (hS := s.containsBase) (X := s.space)
         s.shrink.algebra
               s.shrink.isQuasicoherent u n))).hom
-        (comp₂ (eqToHom (congrArg (fun g => quasicoherentPullbackObj s.site s.base s.containsBase
+        (CategoryTheory.comp₂ (eqToHom (congrArg (fun g => quasicoherentPullbackObj s.site s.base s.containsBase
             g (zariskiReadingQcoh U ((etalePointAlgebra (B := s.site) (S := s.base)
                 (hS := s.containsBase) (X := s.space)
         s.shrink.algebra U u).piece n)
@@ -333,7 +334,7 @@ theorem pointPieceChainIso_hom_eq_comp₂ (n : ℤ) :
                       (hS := s.containsBase) (X := s.space)
         s.shrink.algebra
                     s.shrink.isQuasicoherent u n))))
-          (comp₂ (quasicoherentPullbackCompIso s.site s.base s.containsBase
+          (CategoryTheory.comp₂ (quasicoherentPullbackCompIso s.site s.base s.containsBase
               (s.relativeProjPoints.fibreHom V v) k
               (zariskiReadingQcoh U ((etalePointAlgebra (B := s.site) (S := s.base)
                   (hS := s.containsBase) (X := s.space)
@@ -398,7 +399,7 @@ theorem modulePullback_map_psiChartSourceIso_hom_comp₂_eq (n : ℤ) (k : Px.R 
     (y : s.relativeProjPoints.fibre Px.R (RelativeProjPoints.relationPoint Px) ⟶
       s.relativeProjPoints.fibre Px.U Px.toSpace)
     (hy : s.relativeProjPoints.LiesOver y k) :
-    comp₂ ((modulePullback s.site s.base s.containsBase
+    CategoryTheory.comp₂ ((modulePullback s.site s.base s.containsBase
         (representedSpaceMap s.site s.base s.containsBase y)).map (Iso.hom (X :=
         (modulePullback s.site s.base s.containsBase (X := (⟨yoneda.obj
             (s.relativeProjPoints.fibre Px.U Px.toSpace),
@@ -426,7 +427,7 @@ theorem modulePullback_map_psiChartSourceIso_hom_comp₂_eq (n : ℤ) (k : Px.R 
         s.shrink.algebra s.shrink.isQuasicoherent Px.toSpace n)))).obj)
         (s.relativeProjPoints.chartPullbackIso Px s.isAlgebraicSpace_relativeProjFunctor
           s.shrink.algebra s.shrink.isQuasicoherent n)))
-      (comp₂ (modulePullbackRepresentedQuasicoherentIso s.site s.base s.containsBase y
+      (CategoryTheory.comp₂ (modulePullbackRepresentedQuasicoherentIso s.site s.base s.containsBase y
           (quasicoherentPullbackObj s.site s.base s.containsBase
           (s.relativeProjPoints.fibreHom Px.U Px.toSpace) (zariskiReadingQcoh Px.U
               ((etalePointAlgebra (B := s.site) (S := s.base) (hS := s.containsBase) (X := s.space)
@@ -458,7 +459,7 @@ theorem modulePullback_map_psiChartSourceIso_hom_comp₂_eq (n : ℤ) (k : Px.R 
         s.shrink.algebra
                 s.shrink.isQuasicoherent (RelativeProjPoints.relationPoint Px) n)))
             (s.pointPieceChainIso k hv y hy n))).hom) =
-    comp₂ (comp₂ ((modulePullbackCompIso s.site s.base s.containsBase (Z :=
+    CategoryTheory.comp₂ (CategoryTheory.comp₂ ((modulePullbackCompIso s.site s.base s.containsBase (Z :=
         (⟨s.relativeProjFunctor, s.isAlgebraicSpace_relativeProjFunctor⟩ :
       AlgebraicSpaces s.site s.base s.containsBase))
         (representedSpaceMap s.site s.base s.containsBase y) (presentationAtlas
@@ -469,7 +470,7 @@ theorem modulePullback_map_psiChartSourceIso_hom_comp₂_eq (n : ℤ) (k : Px.R 
       AlgebraicSpaces s.site s.base s.containsBase) ⟶ s.space)).obj
           (SheafOfModules.GradedAlgebra.piece
         (R := structureRingSheaf s.site s.base s.containsBase s.space) s.shrink.algebra n)))
-        (comp₂ ((modulePullbackCompIso s.site s.base s.containsBase (Y :=
+        (CategoryTheory.comp₂ ((modulePullbackCompIso s.site s.base s.containsBase (Y :=
             (⟨s.relativeProjFunctor, s.isAlgebraicSpace_relativeProjFunctor⟩ :
       AlgebraicSpaces s.site s.base s.containsBase))
             (CategoryStruct.comp (obj := AlgebraicSpaces s.site s.base s.containsBase) (Z :=
@@ -488,12 +489,12 @@ theorem modulePullback_map_psiChartSourceIso_hom_comp₂_eq (n : ℤ) (k : Px.R 
         (R := structureRingSheaf s.site s.base s.containsBase s.space) s.shrink.algebra n)
             (s.relativeProjPoints.comp_presentationAtlas_comp_homMk_of_liesOver Px
             s.isAlgebraicSpace_relativeProjFunctor y hy))))
-      (comp₂ ((modulePullbackCompIso s.site s.base s.containsBase
+      (CategoryTheory.comp₂ ((modulePullbackCompIso s.site s.base s.containsBase
           (representedSpaceMap s.site s.base s.containsBase (s.relativeProjPoints.fibreHom Px.R
           (RelativeProjPoints.relationPoint Px))) (pointHom
               (RelativeProjPoints.relationPoint Px))).inv.app (SheafOfModules.GradedAlgebra.piece
         (R := structureRingSheaf s.site s.base s.containsBase s.space) s.shrink.algebra n))
-        (comp₂ ((modulePullback s.site s.base s.containsBase
+        (CategoryTheory.comp₂ ((modulePullback s.site s.base s.containsBase
             (representedSpaceMap s.site s.base s.containsBase (s.relativeProjPoints.fibreHom Px.R
             (RelativeProjPoints.relationPoint Px)))).map (zariskiReadingQuasicoherentIso Px.R
                 ((etalePointAlgebra (B := s.site) (S := s.base) (hS := s.containsBase)
@@ -841,7 +842,7 @@ theorem transitionCommutes_psiChartHomOfAdjoint (n : ℕ) :
                     (s.relativeProjPoints.spaceSource Px s.isAlgebraicSpace_relativeProjFunctor)
                         (s.relativeProjPoints.liesOver_spaceSource Px
                             s.isAlgebraicSpace_relativeProjFunctor) n))).hom hchS
-    (comp₂ ((modulePullbackCompIso s.site s.base s.containsBase (Z :=
+    (CategoryTheory.comp₂ ((modulePullbackCompIso s.site s.base s.containsBase (Z :=
         (⟨s.relativeProjFunctor, s.isAlgebraicSpace_relativeProjFunctor⟩ :
       AlgebraicSpaces s.site s.base s.containsBase))
         (representedSpaceMap s.site s.base s.containsBase
@@ -854,7 +855,7 @@ theorem transitionCommutes_psiChartHomOfAdjoint (n : ℕ) :
       AlgebraicSpaces s.site s.base s.containsBase) ⟶ s.space)).obj
           (SheafOfModules.GradedAlgebra.piece
         (R := structureRingSheaf s.site s.base s.containsBase s.space) s.shrink.algebra n)))
-        (comp₂ ((modulePullbackCompIso s.site s.base s.containsBase (Y :=
+        (CategoryTheory.comp₂ ((modulePullbackCompIso s.site s.base s.containsBase (Y :=
             (⟨s.relativeProjFunctor, s.isAlgebraicSpace_relativeProjFunctor⟩ :
       AlgebraicSpaces s.site s.base s.containsBase))
             (CategoryStruct.comp (obj := AlgebraicSpaces s.site s.base s.containsBase) (Z :=
@@ -876,7 +877,7 @@ theorem transitionCommutes_psiChartHomOfAdjoint (n : ℕ) :
             s.isAlgebraicSpace_relativeProjFunctor
                 (s.relativeProjPoints.spaceTarget Px s.isAlgebraicSpace_relativeProjFunctor)
                     (s.relativeProjPoints.liesOver_spaceTarget Px
-                        s.isAlgebraicSpace_relativeProjFunctor))))) (comp₂
+                        s.isAlgebraicSpace_relativeProjFunctor))))) (CategoryTheory.comp₂
                             ((modulePullbackCompIso s.site s.base s.containsBase (Z :=
                                 (⟨s.relativeProjFunctor, s.isAlgebraicSpace_relativeProjFunctor⟩ :
       AlgebraicSpaces s.site s.base s.containsBase))
@@ -890,7 +891,7 @@ theorem transitionCommutes_psiChartHomOfAdjoint (n : ℕ) :
       AlgebraicSpaces s.site s.base s.containsBase) ⟶ s.space)).obj
           (SheafOfModules.GradedAlgebra.piece
         (R := structureRingSheaf s.site s.base s.containsBase s.space) s.shrink.algebra n)))
-        (comp₂ ((modulePullbackCompIso s.site s.base s.containsBase (Y :=
+        (CategoryTheory.comp₂ ((modulePullbackCompIso s.site s.base s.containsBase (Y :=
             (⟨s.relativeProjFunctor, s.isAlgebraicSpace_relativeProjFunctor⟩ :
       AlgebraicSpaces s.site s.base s.containsBase))
             (CategoryStruct.comp (obj := AlgebraicSpaces s.site s.base s.containsBase) (Z :=
@@ -912,14 +913,14 @@ theorem transitionCommutes_psiChartHomOfAdjoint (n : ℕ) :
             s.isAlgebraicSpace_relativeProjFunctor
                 (s.relativeProjPoints.spaceSource Px s.isAlgebraicSpace_relativeProjFunctor)
                     (s.relativeProjPoints.liesOver_spaceSource Px
-                        s.isAlgebraicSpace_relativeProjFunctor))))) (comp₂
+                        s.isAlgebraicSpace_relativeProjFunctor))))) (CategoryTheory.comp₂
                             ((modulePullbackCompIso s.site s.base s.containsBase
                                 (representedSpaceMap s.site s.base s.containsBase
                                     (s.relativeProjPoints.fibreHom Px.R
           (RelativeProjPoints.relationPoint Px))) (pointHom
               (RelativeProjPoints.relationPoint Px))).inv.app (SheafOfModules.GradedAlgebra.piece
         (R := structureRingSheaf s.site s.base s.containsBase s.space) s.shrink.algebra n))
-        (comp₂ ((modulePullback s.site s.base s.containsBase
+        (CategoryTheory.comp₂ ((modulePullback s.site s.base s.containsBase
             (representedSpaceMap s.site s.base s.containsBase (s.relativeProjPoints.fibreHom Px.R
             (RelativeProjPoints.relationPoint Px)))).map (zariskiReadingQuasicoherentIso Px.R
                 ((etalePointAlgebra (B := s.site) (S := s.base) (hS := s.containsBase)
@@ -996,3 +997,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -63,7 +63,7 @@ private theorem isCoherent_and_isReflexive_restrict_isAffineOpen {U X V : Scheme
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))
     (W : X.Opens) (hW : IsAffineOpen W) :
-    _root_.SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent
         ((AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))).restrict W.ι) ∧
       IsReflexive
         ((AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))).restrict W.ι) := by
@@ -80,17 +80,17 @@ private theorem isCoherent_and_isReflexive_restrict_isAffineOpen {U X V : Scheme
   have : IsLocallyNoetherian T.toScheme := isLocallyNoetherian_of_isOpenImmersion b
   have : IsLocallyNoetherian b.opensRange.toScheme :=
     isLocallyNoetherian_of_isOpenImmersion b.opensRange.ι
-  have hM : _root_.SheafOfModules.IsCoherent
+  have hM : Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra a)) :=
     isCoherent_underlyingModule_pushforwardAlgebra_of_isOpenImmersion b a
   have hMq : (AlgebraSheaf.underlyingModule (pushforwardAlgebra a)).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent _
-  have hA : _root_.SheafOfModules.IsCoherent
+  have hA : Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward b.isoOpensRange.hom).obj
         (AlgebraSheaf.underlyingModule (pushforwardAlgebra a))) :=
     Stacks.AlgebraicGeometry.PushforwardCoherent.pushforward_isCoherent_of_isFinite
       b.isoOpensRange.hom (AlgebraSheaf.underlyingModule (pushforwardAlgebra a))
-  have hG : _root_.SheafOfModules.IsCoherent
+  have hG : Root.SheafOfModules.IsCoherent
       ((AlgebraSheaf.underlyingModule (pushforwardAlgebra (a ≫ b))).restrict
         b.opensRange.ι) :=
     _root_.Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
@@ -98,7 +98,7 @@ private theorem isCoherent_and_isReflexive_restrict_isAffineOpen {U X V : Scheme
         (AlgebraSheaf.underlyingModule (pushforwardAlgebra a)))
   obtain ⟨E, hEc, ⟨eE⟩⟩ := exists_isCoherent_restrict_iso b.opensRange
     ((AlgebraSheaf.underlyingModule (pushforwardAlgebra (a ≫ b))).restrict b.opensRange.ι)
-  have : _root_.SheafOfModules.IsCoherent E := hEc
+  have : Root.SheafOfModules.IsCoherent E := hEc
   have hd : ∀ x : W.toScheme, x ∉ (b.opensRange : Set W.toScheme) →
       (2 : ℕ∞) ≤ Module.depth (W.toScheme.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (W.toScheme.presheaf.stalk x))
@@ -117,9 +117,9 @@ private theorem isCoherent_and_isReflexive_restrict_isAffineOpen {U X V : Scheme
     exact Subtype.ext ((morphismRestrict_base_coe j W ⟨y, hyW⟩).trans hy)
   obtain ⟨hc, hr⟩ :=
     isCoherent_and_isReflexive_underlyingModule_pushforwardAlgebra_of_extension' b a E eE hd
-  have : _root_.SheafOfModules.IsCoherent
+  have : Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (a ≫ b))) := hc
-  have hcr : _root_.SheafOfModules.IsCoherent
+  have hcr : Root.SheafOfModules.IsCoherent
       ((AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))).restrict W.ι) :=
     _root_.Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso q
   exact ⟨hcr, isReflexive_of_iso q.symm hr⟩
@@ -136,7 +136,7 @@ public theorem extendedEtaleAlgebra_isCoherent {U X V : Scheme.{u}} [IsLocallyNo
     (hdepth : ∀ x : X, x ∉ (j.opensRange : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
-    _root_.SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
   isCoherent_of_isAffineOpen_restrict _ fun W hW =>
     (isCoherent_and_isReflexive_restrict_isAffineOpen j π hdepth W hW).1
@@ -152,7 +152,7 @@ public theorem extendedEtaleAlgebra_isReflexive {U X V : Scheme.{u}} [IsLocallyN
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
     IsReflexive (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
-  have : _root_.SheafOfModules.IsCoherent
+  have : Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
     extendedEtaleAlgebra_isCoherent j π hdepth
   isReflexive_of_isAffineOpen_restrict _ fun W hW =>
@@ -168,7 +168,7 @@ public def extendedEtaleSituation {U X V : Scheme.{u}} [IsLocallyNoetherian X] (
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
     Stacks.RelativeSpec.RelativeSpecSituation.{u} :=
-  letI : _root_.SheafOfModules.IsCoherent
+  letI : Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
     extendedEtaleAlgebra_isCoherent j π hdepth
   letI : (pushforwardAlgebra (π ≫ j)).IsQuasicoherent := isQuasicoherent_of_isCoherent _

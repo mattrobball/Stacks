@@ -43,25 +43,27 @@ property of its irreducible components as a hypothesis.
 * [Stacks Project, Tag 0DRX](https://stacks.math.columbia.edu/tag/0DRX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0DRT at an irreducible closed subset.** On a Jacobson, catenary, locally Noetherian
 scheme, a nonempty open piece `Z ∩ O` of an irreducible closed subset `Z` has the dimension of
 `Z`. -/
 @[ega "IV 10.6.3" "special case", sga "3 VIB 1.5" "more general"]
 theorem topologicalKrullDim_inter_eq_of_isIrreducible_isClosed
-    (X : Scheme.{u}) [JacobsonSpace X] [IsLocallyNoetherian X]
+    (X : AlgebraicGeometry.Scheme.{u}) [JacobsonSpace X] [AlgebraicGeometry.IsLocallyNoetherian X]
     (hcat : IrreducibleClosedsCodim.IsCatenarySpace X)
     {Z : Set X} (hZ : IsIrreducible Z) (hZc : IsClosed Z)
     {O : Set X} (hO : IsOpen O) (hne : (Z ∩ O).Nonempty) :
     topologicalKrullDim (Z ∩ O : Set X) = topologicalKrullDim (Z : Set X) := by
-  set I := Scheme.IdealSheafData.vanishingIdeal (⟨Z, hZc⟩ : Closeds X) with hIdef
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨Z, hZc⟩ : Closeds X) with hIdef
   have hrange : Set.range I.subschemeι = Z :=
     Scheme.IdealSheafData.range_subschemeι_vanishingIdeal (⟨Z, hZc⟩ : Closeds X)
   have hemb : Topology.IsEmbedding (I.subschemeι.base) := I.subschemeι.isEmbedding
@@ -69,7 +71,7 @@ theorem topologicalKrullDim_inter_eq_of_isIrreducible_isClosed
     Scheme.IdealSheafData.irreducibleSpace_subscheme X I (by rw [hrange]; exact hZ)
   have : JacobsonSpace I.subscheme :=
     JacobsonSpace.of_isClosedEmbedding I.subschemeι.isClosedEmbedding
-  have : IsLocallyNoetherian I.subscheme :=
+  have : AlgebraicGeometry.IsLocallyNoetherian I.subscheme :=
     Scheme.IdealSheafData.isLocallyNoetherian_subscheme I
   have hcatI : IrreducibleClosedsCodim.IsCatenarySpace I.subscheme :=
     IsCatenarySpace.of_isImmersion I.subschemeι hcat
@@ -192,15 +194,15 @@ theorem exists_isOpen_isIrreducible_topologicalKrullDimAt_eq_of_noetherianSpace
 nearby open irreducible subset.** At every point `x` there is a nonempty open irreducible `V` whose
 closure contains `x` with `dim_x(X) = dim(V)`, and with `dim_v(X) = dim(V)` at every `v ∈ V`. -/
 theorem exists_isOpen_isIrreducible_topologicalKrullDimAt_eq
-    (X : Scheme.{u}) [JacobsonSpace X] [IsLocallyNoetherian X]
+    (X : AlgebraicGeometry.Scheme.{u}) [JacobsonSpace X] [AlgebraicGeometry.IsLocallyNoetherian X]
     (hcat : IrreducibleClosedsCodim.IsCatenarySpace X) (x : X) :
     ∃ V : Set X, IsOpen V ∧ IsIrreducible V ∧ x ∈ closure V ∧
       topologicalKrullDimAt X x = topologicalKrullDim (V : Set X) ∧
       ∀ v ∈ V, topologicalKrullDimAt X v = topologicalKrullDim (V : Set X) := by
   obtain ⟨W, hWaff, hxW, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := ⊤) trivial
-  have : IsAffine W.toScheme := hWaff
-  have : IsNoetherian W.toScheme := ⟨⟩
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := ⊤) trivial
+  have : AlgebraicGeometry.IsAffine W.toScheme := hWaff
+  have : AlgebraicGeometry.IsNoetherian W.toScheme := ⟨⟩
   have : JacobsonSpace W.toScheme := jacobsonSpace_open ‹JacobsonSpace X› W
   have hcatW : IrreducibleClosedsCodim.IsCatenarySpace W.toScheme :=
     IsCatenarySpace.of_isImmersion W.ι hcat
@@ -218,10 +220,11 @@ theorem exists_isOpen_isIrreducible_topologicalKrullDimAt_eq
     hV'irr.image _ W.ι.continuous.continuousOn, ?_, ?_, ?_⟩
   · rw [← hx']
     exact image_closure_subset_closure_image W.ι.continuous ⟨x', hxV', rfl⟩
-  · rw [← hx', hemb.topologicalKrullDimAt_eq x', hdimx', hdim]
+  · rw [← hx', (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hemb x'), hdimx', hdim]
   · rintro v ⟨v', hv', rfl⟩
-    rw [hemb.topologicalKrullDimAt_eq v', hdimv' v' hv', hdim]
+    rw [(Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hemb v'), hdimv' v' hv', hdim]
 
 end AlgebraicGeometry
 
 end
+end Stacks

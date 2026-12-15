@@ -49,62 +49,64 @@ structure morphism of `V`, and the `A`-algebra structure on `Γ(V, ⊤)` is the 
 * [Stacks Project, Tag 0BLK](https://stacks.math.columbia.edu/tag/0BLK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private lemma toSpecΓ_comp_baseMap
-    (A : Type u) [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) :
+    (A : Type u) [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) :
     X.toSpecΓ ≫
-      Spec.map ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop) = f := by
-  rw [Spec.map_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality f,
+      AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop) = f := by
+  rw [AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality f,
     Category.assoc]
-  simp [toSpecΓ_SpecMap_ΓSpecIso_inv]
+  simp [AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv]
 
 private lemma affineCover_isPullback_of_globalSectionsIso
-    (A : Type u) [CommRing A] (U : (Spec (.of A)).Opens)
-    (hqc : CompactSpace U.toScheme) (V : Scheme.{u}) (π : V ⟶ U.toScheme) [IsAffineHom π]
-    [IsIso (Spec.map ((Scheme.ΓSpecIso (.of A)).inv ≫
+    (A : Type u) [CommRing A] (U : (AlgebraicGeometry.Spec (.of A)).Opens)
+    (hqc : CompactSpace U.toScheme) (V : AlgebraicGeometry.Scheme.{u}) (π : V ⟶ U.toScheme) [AlgebraicGeometry.IsAffineHom π]
+    [IsIso (AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
       U.ι.appTop))] :
     IsPullback π V.toSpecΓ U.ι
-      (Spec.map ((Scheme.ΓSpecIso (.of A)).inv ≫
+      (AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
         (π ≫ U.ι).appTop)) := by
-  let e := (Scheme.ΓSpecIso (.of A)).inv ≫ U.ι.appTop
+  let e := (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ U.ι.appTop
   have := hqc
-  have : U.toScheme.IsQuasiAffine := Scheme.IsQuasiAffine.of_isImmersion U.ι
-  apply (Scheme.isPullback_toSpecΓ_toSpecΓ π).of_iso
-    (Iso.refl _) (Iso.refl _) (Iso.refl _) (asIso (Spec.map e))
+  have : U.toScheme.IsQuasiAffine := AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion U.ι
+  apply (AlgebraicGeometry.Scheme.isPullback_toSpecΓ_toSpecΓ π).of_iso
+    (Iso.refl _) (Iso.refl _) (Iso.refl _) (asIso (AlgebraicGeometry.Spec.map e))
   · simp
   · simp
   · simpa [e] using toSpecΓ_comp_baseMap A U.ι
   · simp only [asIso_hom, Iso.refl_hom, Category.id_comp]
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
 
 private lemma exists_extension_of_sections_finiteEtale
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (V : Scheme.{u}) (π : V ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme)
-    [IsFinite π]
-    [IsIso (Spec.map ((Scheme.ΓSpecIso (.of A)).inv ≫
+    (V : AlgebraicGeometry.Scheme.{u}) (π : V ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme)
+    [AlgebraicGeometry.IsFinite π]
+    [IsIso (AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
       (Stacks.Divisors.puncturedSpectrum A).ι.appTop))]
     (h : letI : Algebra A Γ(V, ⊤) :=
-      ((Scheme.ΓSpecIso (.of A)).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
         (π ≫ (Stacks.Divisors.puncturedSpectrum A).ι).appTop).hom.toAlgebra
       Module.Finite A Γ(V, ⊤) ∧ Algebra.Etale A Γ(V, ⊤)) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)) (g : V ⟶ Y),
-      IsFinite f ∧ Etale f ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) (g : V ⟶ Y),
+      AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.Etale f ∧
         IsPullback π g (Stacks.Divisors.puncturedSpectrum A).ι f := by
   let : Algebra A Γ(V, ⊤) :=
-    ((Scheme.ΓSpecIso (.of A)).inv ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
       (π ≫ (Stacks.Divisors.puncturedSpectrum A).ι).appTop).hom.toAlgebra
-  exact ⟨Spec Γ(V, ⊤), Spec.map (CommRingCat.ofHom (algebraMap A Γ(V, ⊤))), V.toSpecΓ,
-    (IsFinite.SpecMap_iff _).2 (RingHom.finite_algebraMap.mpr h.1),
-    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @Etale)
+  exact ⟨AlgebraicGeometry.Spec Γ(V, ⊤), AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Γ(V, ⊤))), V.toSpecΓ,
+    (AlgebraicGeometry.IsFinite.SpecMap_iff _).2 (RingHom.finite_algebraMap.mpr h.1),
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)
       (Q := RingHom.Etale)).2 (RingHom.etale_algebraMap.mpr h.2),
     affineCover_isPullback_of_globalSectionsIso A _
       (@NoetherianSpace.compactSpace _ _
@@ -113,29 +115,29 @@ private lemma exists_extension_of_sections_finiteEtale
 
 private noncomputable def localStalkEquiv
     (A : Type u) [CommRing A] [IsLocalRing A] :
-    A ≃+* (Spec (.of A)).presheaf.stalk (IsLocalRing.closedPoint A) :=
+    A ≃+* (AlgebraicGeometry.Spec (.of A)).presheaf.stalk (IsLocalRing.closedPoint A) :=
   ((IsLocalization.atUnits A (IsLocalRing.maximalIdeal A).primeCompl
     (S := Localization.AtPrime (IsLocalRing.maximalIdeal A))
       (fun _ hx => IsLocalRing.notMem_maximalIdeal.mp hx)).toRingEquiv).trans
-    (Spec.stalkIso (.of A) (IsLocalRing.closedPoint A)).commRingCatIsoToRingEquiv.symm
+    (AlgebraicGeometry.Spec.stalkIso (.of A) (IsLocalRing.closedPoint A)).commRingCatIsoToRingEquiv.symm
 
 private lemma spec_depth_at_closed_points
     (A : Type u) [CommRing A] [IsLocalRing A]
     {d : ℕ∞} (hdepth : d ≤ Module.depth A (IsLocalRing.maximalIdeal A) A) :
-    ∀ y : Spec (.of A), IsClosed ({y} : Set (Spec (.of A))) →
-      d ≤ Module.depth ((Spec (.of A)).presheaf.stalk y)
-        (IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk y))
-        ((Spec (.of A)).presheaf.stalk y) := by
+    ∀ y : AlgebraicGeometry.Spec (.of A), IsClosed ({y} : Set (AlgebraicGeometry.Spec (.of A))) →
+      d ≤ Module.depth ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk y)
+        (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk y))
+        ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk y) := by
   intro y hy
   obtain rfl : y = IsLocalRing.closedPoint A :=
     PrimeSpectrum.ext ((IsLocalRing.isMaximal_iff (R := A)).mp
       ((PrimeSpectrum.isClosed_singleton_iff_isMaximal y).mp hy))
-  have := (Spec (.of A)).isLocalRing (IsLocalRing.closedPoint A)
+  have := (AlgebraicGeometry.Spec (.of A)).isLocalRing (IsLocalRing.closedPoint A)
   exact hdepth.trans (Module.depth_self_eq_of_ringEquiv (localStalkEquiv A)).le
 
 private lemma depth_le_stalk_of_flat
-    {X Y : Scheme.{u}} [IsLocallyNoetherian Y]
-    (f : Y ⟶ X) [Flat f] (y : Y) {d : ℕ∞}
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian Y]
+    (f : Y ⟶ X) [AlgebraicGeometry.Flat f] (y : Y) {d : ℕ∞}
     (hdepth : d ≤ Module.depth (X.presheaf.stalk (f y))
       (IsLocalRing.maximalIdeal (X.presheaf.stalk (f y)))
       (X.presheaf.stalk (f y))) :
@@ -145,7 +147,7 @@ private lemma depth_le_stalk_of_flat
   let : Algebra (X.presheaf.stalk (f y)) (Y.presheaf.stalk y) :=
     (f.stalkMap y).hom.toAlgebra
   have : Module.Flat (X.presheaf.stalk (f y)) (Y.presheaf.stalk y) :=
-    Flat.stalkMap f y
+    AlgebraicGeometry.Flat.stalkMap f y
   have : IsLocalHom (algebraMap (X.presheaf.stalk (f y)) (Y.presheaf.stalk y)) :=
     inferInstanceAs (IsLocalHom (f.stalkMap y).hom)
   rw [Module.depth_self_eq_depth_self_add_depth_quotient_map_maximalIdeal
@@ -154,20 +156,20 @@ private lemma depth_le_stalk_of_flat
 
 private lemma depth_at_closed_point_of_finiteFlat
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    {Y : Scheme.{u}} (f : Y ⟶ Spec (.of A)) [IsFinite f] [Flat f]
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Flat f]
     {d : ℕ∞} (hdepth : d ≤ Module.depth A (IsLocalRing.maximalIdeal A) A)
     (y : Y) (hy : IsClosed ({y} : Set Y)) :
     d ≤ Module.depth (Y.presheaf.stalk y)
       (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))
       (Y.presheaf.stalk y) := by
-  have hclosed : IsClosed ({f y} : Set (Spec (.of A))) := by
-    simpa only [Set.image_singleton] using (Scheme.Hom.isClosedMap f) {y} hy
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian f
+  have hclosed : IsClosed ({f y} : Set (AlgebraicGeometry.Spec (.of A))) := by
+    simpa only [Set.image_singleton] using (AlgebraicGeometry.Scheme.Hom.isClosedMap f) {y} hy
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   exact depth_le_stalk_of_flat f y
     (spec_depth_at_closed_points A hdepth (f y) hclosed)
 
 private lemma open_appTop_topIso
-    (X : Scheme.{u}) (U : X.Opens) :
+    (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) :
     U.ι.appTop ≫ U.topIso.hom =
       X.presheaf.map (homOfLE le_top).op := by
   let f : (Opposite.op (⊤ : X.Opens)) ⟶
@@ -176,33 +178,33 @@ private lemma open_appTop_topIso
   let g : Opposite.op (U.ι ''ᵁ (⊤ : U.toScheme.Opens)) ⟶ Opposite.op U :=
     (eqToHom U.ι_image_top.symm).op
   have hfg : f ≫ g = (homOfLE le_top).op := Subsingleton.elim _ _
-  simp only [Scheme.Opens.ι_appTop, Scheme.Opens.topIso_hom, ← hfg]
+  simp only [AlgebraicGeometry.Scheme.Opens.ι_appTop, AlgebraicGeometry.Scheme.Opens.topIso_hom, ← hfg]
   convert (X.presheaf.map_comp f g).symm using 1
   congr 1
 
 private lemma sections_appTop_isIso
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    {Y : Scheme.{u}} (f : Y ⟶ Spec (.of A)) [IsFinite f] [Flat f]
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Flat f]
     (hdepth : 2 ≤ Module.depth A (IsLocalRing.maximalIdeal A) A) :
     IsIso (f ⁻¹ᵁ (Stacks.Divisors.puncturedSpectrum A)).ι.appTop := by
-  have : IsAffine Y := isAffine_of_isAffineHom f
+  have : AlgebraicGeometry.IsAffine Y := AlgebraicGeometry.isAffine_of_isAffineHom f
   obtain ⟨e, he⟩ := exists_iso_spec_sections_punctured_spectrum
     A f (depth_at_closed_point_of_finiteFlat A f hdepth)
   let r := Y.presheaf.map
     (homOfLE (show f ⁻¹ᵁ (Stacks.Divisors.puncturedSpectrum A) ≤ ⊤ from le_top)).op
-  have hr : IsIso (Spec.map r) :=
+  have hr : IsIso (AlgebraicGeometry.Spec.map r) :=
     @IsIso.of_isIso_fac_left _ _ _ _ _ _ _ _ e.isIso_hom
-      (IsAffine.affine : IsIso Y.toSpecΓ) he
+      (AlgebraicGeometry.IsAffine.affine : IsIso Y.toSpecΓ) he
   exact @IsIso.of_isIso_fac_right _ _ _ _ _ _ _ _
     (f ⁻¹ᵁ (Stacks.Divisors.puncturedSpectrum A)).topIso.isIso_hom
-    ((ConcreteCategory.isIso_iff_bijective r).2 (isIso_SpecMap_iff.1 hr))
+    ((ConcreteCategory.isIso_iff_bijective r).2 (AlgebraicGeometry.isIso_SpecMap_iff.1 hr))
     (open_appTop_topIso _ _)
 
 private lemma extension_appTop_isIso
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (V : Scheme.{u}) (π : V ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme)
-    {Y : Scheme.{u}} (f : Y ⟶ Spec (.of A)) (g : V ⟶ Y)
-    [IsFinite f] [Flat f]
+    (V : AlgebraicGeometry.Scheme.{u}) (π : V ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme)
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) (g : V ⟶ Y)
+    [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Flat f]
     (hp : IsPullback π g (Stacks.Divisors.puncturedSpectrum A).ι f)
     (hdepth : 2 ≤ Module.depth A (IsLocalRing.maximalIdeal A) A) :
     IsIso g.appTop := by
@@ -210,60 +212,60 @@ private lemma extension_appTop_isIso
   let W := f ⁻¹ᵁ U
   have hW : IsIso W.ι.appTop := sections_appTop_isIso A f hdepth
   let e : V ≅ W.toScheme :=
-    hp.isoPullback ≪≫ pullbackSymmetry U.ι f ≪≫ pullbackRestrictIsoRestrict f U
+    hp.isoPullback ≪≫ pullbackSymmetry U.ι f ≪≫ AlgebraicGeometry.pullbackRestrictIsoRestrict f U
   have heg : e.hom ≫ W.ι = g := by
     change ((hp.isoPullback.hom ≫ (pullbackSymmetry U.ι f).hom) ≫
-      (pullbackRestrictIsoRestrict f U).hom) ≫ W.ι = g
-    rw [Category.assoc, pullbackRestrictIsoRestrict_hom_ι,
+      (AlgebraicGeometry.pullbackRestrictIsoRestrict f U).hom) ≫ W.ι = g
+    rw [Category.assoc, AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_ι,
       Category.assoc, pullbackSymmetry_hom_comp_fst, hp.isoPullback_hom_snd]
   have heapp : IsIso e.hom.appTop :=
-    @Scheme.Hom.instIsIsoCommRingCatApp _ _ e.hom e.isIso_hom ⊤
-  simpa only [← Scheme.Hom.comp_appTop, heg] using
+    @AlgebraicGeometry.Scheme.Hom.instIsIsoCommRingCatApp _ _ e.hom e.isIso_hom ⊤
+  simpa only [← AlgebraicGeometry.Scheme.Hom.comp_appTop, heg] using
     (IsIso.comp_isIso' hW heapp : IsIso (W.ι.appTop ≫ e.hom.appTop))
 
 private lemma sections_finiteEtale_of_extension
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (V : Scheme.{u}) (π : V ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme)
-    {Y : Scheme.{u}} (f : Y ⟶ Spec (.of A)) (g : V ⟶ Y)
-    [IsFinite f] [Etale f]
+    (V : AlgebraicGeometry.Scheme.{u}) (π : V ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme)
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) (g : V ⟶ Y)
+    [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
     (hp : IsPullback π g (Stacks.Divisors.puncturedSpectrum A).ι f)
     (hdepth : 2 ≤ Module.depth A (IsLocalRing.maximalIdeal A) A) :
     letI : Algebra A Γ(V, ⊤) :=
-      ((Scheme.ΓSpecIso (.of A)).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
         (π ≫ (Stacks.Divisors.puncturedSpectrum A).ι).appTop).hom.toAlgebra
     Module.Finite A Γ(V, ⊤) ∧ Algebra.Etale A Γ(V, ⊤) := by
-  have : IsAffine Y := isAffine_of_isAffineHom f
-  let a := (Scheme.ΓSpecIso (.of A)).inv
+  have : AlgebraicGeometry.IsAffine Y := AlgebraicGeometry.isAffine_of_isAffineHom f
+  let a := (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv
   let b := f.appTop
   let c := g.appTop
   have haBij := (ConcreteCategory.isIso_iff_bijective a).1 inferInstance
   have hcBij :=
     (ConcreteCategory.isIso_iff_bijective c).1 (extension_appTop_isIso A V π f g hp hdepth)
   have hmap : (π ≫ (Stacks.Divisors.puncturedSpectrum A).ι).appTop = b ≫ c := by
-    rw [hp.w, Scheme.Hom.comp_appTop]
+    rw [hp.w, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   let h := a ≫ (π ≫ (Stacks.Divisors.puncturedSpectrum A).ι).appTop
   have hcomp : h = (a ≫ b) ≫ c := by simp only [h, hmap, Category.assoc]
   have hFin : h.hom.Finite := hcomp.symm ▸
     RingHom.Finite.comp (RingHom.Finite.of_surjective _ hcBij.2)
-      (RingHom.Finite.comp (Scheme.Hom.finite_appTop f) (RingHom.Finite.of_surjective _ haBij.2))
+      (RingHom.Finite.comp (AlgebraicGeometry.Scheme.Hom.finite_appTop f) (RingHom.Finite.of_surjective _ haBij.2))
   have hEt : h.hom.Etale := hcomp.symm ▸
     RingHom.Etale.stableUnderComposition _ _
       (RingHom.Etale.stableUnderComposition _ _ (RingHom.Etale.of_bijective haBij)
-        (HasRingHomProperty.appTop (P := @Etale) f ‹Etale f›)) (RingHom.Etale.of_bijective hcBij)
+        (AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) f ‹AlgebraicGeometry.Etale f›)) (RingHom.Etale.of_bijective hcBij)
   let : Algebra A Γ(V, ⊤) := h.hom.toAlgebra
   exact ⟨RingHom.finite_algebraMap.mp hFin, RingHom.etale_algebraMap.mp hEt⟩
 
 private lemma puncturedSpectrum_baseMap_isIso
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     (hdepth : 2 ≤ Module.depth A (IsLocalRing.maximalIdeal A) A) :
-    IsIso (Spec.map ((Scheme.ΓSpecIso (.of A)).inv ≫
+    IsIso (AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
       (Stacks.Divisors.puncturedSpectrum A).ι.appTop)) := by
   let U := Stacks.Divisors.puncturedSpectrum A
   have happ : IsIso U.ι.appTop := by
     have h := sections_appTop_isIso A (𝟙 _) hdepth
-    simp only [Scheme.Hom.id_preimage] at h
+    simp only [AlgebraicGeometry.Scheme.Hom.id_preimage] at h
     exact h
-  have : IsIso ((Scheme.ΓSpecIso (.of A)).inv ≫ U.ι.appTop) :=
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ U.ι.appTop) :=
     IsIso.comp_isIso' inferInstance happ
   infer_instance
 
@@ -273,13 +275,13 @@ spectrum if and only if its ring of global sections is finite étale over the ri
 @[stacks 0BLK]
 lemma exists_finiteEtale_extension_iff_globalSections_finiteEtale
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (V : Scheme.{u}) (π : V ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme)
-    [IsFinite π] [Etale π]
+    (V : AlgebraicGeometry.Scheme.{u}) (π : V ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme)
+    [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.Etale π]
     (hdepth : 2 ≤ Module.depth A (IsLocalRing.maximalIdeal A) A) :
-    (∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)) (g : V ⟶ Y),
-      IsFinite f ∧ Etale f ∧ IsPullback π g (Stacks.Divisors.puncturedSpectrum A).ι f) ↔
+    (∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) (g : V ⟶ Y),
+      AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.Etale f ∧ IsPullback π g (Stacks.Divisors.puncturedSpectrum A).ι f) ↔
       letI : Algebra A Γ(V, ⊤) :=
-        ((Scheme.ΓSpecIso (.of A)).inv ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
           (π ≫ (Stacks.Divisors.puncturedSpectrum A).ι).appTop).hom.toAlgebra
       Module.Finite A Γ(V, ⊤) ∧ Algebra.Etale A Γ(V, ⊤) := by
   have := puncturedSpectrum_baseMap_isIso A hdepth
@@ -289,3 +291,4 @@ lemma exists_finiteEtale_extension_iff_globalSections_finiteEtale
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -45,15 +45,17 @@ system, for a source of finite presentation and a quasi-coherent target:
 * [Stacks Project, Tag 04W8](https://stacks.math.columbia.edu/tag/04W8)
 -/
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -79,7 +81,7 @@ morphism. -/
 private theorem restrict_map {p : P ⟶ W} {q : Q ⟶ W} (a : Q ⟶ P) (ha : a ≫ p = q) (φ : E ⟶ G) :
     restrictPullbackHom a ha ((modulePullback B S hS p).map φ) =
       (modulePullback B S hS q).map φ := by
-  unfold restrictPullbackHom Functor.conjHom
+  unfold restrictPullbackHom CategoryTheory.Functor.conjHom
   have h := (modulePullbackTriangle B S hS ha).hom.naturality φ
   simp only [Functor.comp_map] at h
   rw [← Category.assoc, ← h, Category.assoc, Iso.hom_inv_id_app, Category.comp_id]
@@ -120,9 +122,9 @@ private theorem conj_coherence {C D₁ D₂ D₃ : Type*} [Category* C] [Categor
     (h : T₃ ≪≫ Functor.isoWhiskerLeft Pp T₂ =
       T₄ ≪≫ Functor.isoWhiskerRight T Pa ≪≫ Functor.associator Pp Px Pa)
     {E G : C} (φ : Px.obj (Pp.obj E) ⟶ Px.obj (Pp.obj G)) :
-    Functor.conjHom T₄ (T.hom.app E ≫ φ ≫ T.inv.app G) =
-      T₃.hom.app E ≫ Functor.conjHom T₂ φ ≫ T₃.inv.app G := by
-  unfold Functor.conjHom
+    CategoryTheory.Functor.conjHom T₄ (T.hom.app E ≫ φ ≫ T.inv.app G) =
+      T₃.hom.app E ≫ CategoryTheory.Functor.conjHom T₂ φ ≫ T₃.inv.app G := by
+  unfold CategoryTheory.Functor.conjHom
   have hE := congrArg (fun t => t.hom.app E) h
   have hG := congrArg (fun t => t.inv.app G) h
   simp only [Iso.trans_hom, Iso.trans_inv, NatTrans.comp_app, Functor.isoWhiskerLeft_hom,
@@ -158,7 +160,7 @@ private theorem restrict_eq_of_map_eq {p : P ⟶ W} {q : Q ⟶ W} (a : Q ⟶ P) 
     (α β : (modulePullback B S hS p).obj E ⟶ (modulePullback B S hS p).obj G)
     (h : (modulePullback B S hS a).map α = (modulePullback B S hS a).map β) :
     restrictPullbackHom a ha α = restrictPullbackHom a ha β := by
-  unfold restrictPullbackHom Functor.conjHom
+  unfold restrictPullbackHom CategoryTheory.Functor.conjHom
   rw [h]
 
 /-- Two composites of restrictions along equal composites agree. -/
@@ -188,7 +190,7 @@ end Calculus
 /-- A surjective étale morphism of algebraic spaces is a one-member fpqc covering. -/
 private theorem isFpqcCovering_of_etale_surjective {P W : AlgebraicSpaces B S hS} (a : P ⟶ W)
     (he : IsEtale B S hS a.hom)
-    (hs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a.hom) :
     IsFpqcCovering B S hS (fun _ : PUnit.{1} ↦ a.hom) :=
   isFpqcCovering_of_isFppfCovering B S hS _ _
@@ -200,7 +202,7 @@ private theorem restrict_injective {P Q W : AlgebraicSpaces B S hS}
     {E G : Modules.{u, u} B S hS W.obj W.property} {p : P ⟶ W} {q : Q ⟶ W} (a : Q ⟶
         P) (ha : a ≫ p = q)
     (he : IsEtale B S hS a.hom)
-    (hs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a.hom)
     {α β : (modulePullback B S hS p).obj E ⟶ (modulePullback B S hS p).obj G}
     (h : restrictPullbackHom a ha α = restrictPullbackHom a ha β) : α = β :=
@@ -214,12 +216,12 @@ private theorem isEtale_and_presheafSurjective_of_isPullback
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R U : BigFppfOver B S hS}
     {g : yoneda.obj U ⟶ G} {f : F ⟶ G} {f' : yoneda.obj R ⟶ yoneda.obj U} {g' : yoneda.obj R ⟶ F}
     (sq : IsPullback f' g' g f) (he : IsEtale B S hS g)
-    (hs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g) :
     IsEtale B S hS g' ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf g' := by
-  have : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact ⟨isEtale_of_isPullback_yoneda B S hS sq he, MorphismProperty.of_isPullback sq hs⟩
@@ -229,7 +231,7 @@ private theorem exists_affine_etale_presheafSurjective {X : (BigFppfOver B S hS)
     (hX : IsAlgebraicSpace B S hS X) (hq : IsQuasiCompactSpace B S hS X) :
     ∃ (U₀ : BigAffineFppf B S hS) (f : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ X),
       IsEtale B S hS f ∧
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf f := by
   obtain ⟨W₀, w₀, hW₀, hs₀, he₀⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X hX).mp hq
@@ -241,14 +243,14 @@ section Affine
 
 variable {J : Type u} [Category.{u} J] [IsCofiltered J] (V : J ⥤ BigFppfOver B S hS)
   (c : Cone V) (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-  (hV : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
-  (hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
+  (hV : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
+  (hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
   {W : AlgebraicSpaces B S hS} (p : ∀ j, (schemeSpaceFunctor B S hS).obj (V.obj j) ⟶ W)
   (pc : (schemeSpaceFunctor B S hS).obj c.pt ⟶ W)
   (hp : ∀ {j j' : J} (e : j' ⟶ j), (schemeSpaceFunctor B S hS).map (V.map e) ≫ p j = p j')
   (hpc : ∀ j, (schemeSpaceFunctor B S hS).map (c.π.app j) ≫ p j = pc)
-  {E G : Modules.{u, u} B S hS W.obj W.property} (hE : E.IsFinitePresentationOnSite)
-  (hG : G.IsQuasicoherentOnSite)
+  {E G : Modules.{u, u} B S hS W.obj W.property} (hE : (SheafOfModules.IsFinitePresentationOnSite E))
+  (hG : (SheafOfModules.IsQuasicoherentOnSite G))
 
 include hc hV hpt hE hG hp in
 /-- **The affine fullness clause, read on homomorphisms of inverse images of `E` and `G`.** -/
@@ -453,7 +455,7 @@ morphism from a quasi-compact algebraic space to a stage and `ρ : X_a ⟶ W`. T
 private theorem eventually_restrict_eq {a : I} {T W : AlgebraicSpaces B S hS}
     (τ : T ⟶ stSp B S hS D hD a) (ρ : stSp B S hS D hD a ⟶ W)
     (hT : IsQuasiCompactSpace B S hS T.obj) {E G : Modules.{u, u} B S hS W.obj W.property}
-    (hE : E.IsFinitePresentationOnSite) (hG : G.IsQuasicoherentOnSite)
+    (hE : (SheafOfModules.IsFinitePresentationOnSite E)) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (ζ ζ' : (modulePullback B S hS (τ ≫ ρ)).obj E ⟶ (modulePullback B S hS (τ ≫ ρ)).obj G)
     (h : restrictPullbackHom (fiberFst τ (limProj B S hS D hD hXl a))
         (rfl : fiberFst τ (limProj B S hS D hD hXl a) ≫ τ ≫ ρ = _) ζ =
@@ -548,7 +550,7 @@ include hAffine hconv in
 private theorem eventually_map_eq {k : I} (hQc : IsQuasiCompactSpace B S hS (D.obj k))
     {E G : Modules.{u, u} B S hS (stSp B S hS D hD k).obj
       (stSp B S hS D hD k).property}
-    (hE : E.IsFinitePresentationOnSite) (hG : G.IsQuasicoherentOnSite) (φ ψ : E ⟶ G)
+    (hE : (SheafOfModules.IsFinitePresentationOnSite E)) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (φ ψ : E ⟶ G)
     (h : (modulePullback B S hS (limProj B S hS D hD hXl k)).map φ =
       (modulePullback B S hS (limProj B S hS D hD hXl k)).map ψ) :
     ∃ (j : I) (e : j ⟶ k), (modulePullback B S hS (stTr B S hS D hD e)).map φ =
@@ -588,11 +590,11 @@ variable {I : Type u} [Category.{u} I] [IsCofiltered I] {D : I ⥤ (BigFppfOver 
 include hAffine hconv in
 /-- **Fullness**, in the calculus of restrictions: a homomorphism `π_k^*E ⟶ π_k^*G` over the
 limit is the restriction of a homomorphism at a later stage. -/
-private theorem exists_restrict_eq_of_stage (hZ : B.Contains (⊤_ Scheme.{u}))
+private theorem exists_restrict_eq_of_stage (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i))
     (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i)) {k : I}
     {E G : Modules.{u, u} B S hS (stSp B S hS D hD k).obj (stSp B S hS D hD k).property}
-    (hE : E.IsFinitePresentationOnSite) (hG : G.IsQuasicoherentOnSite)
+    (hE : (SheafOfModules.IsFinitePresentationOnSite E)) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (φ : (modulePullback B S hS (limProj B S hS D hD hXl k)).obj E ⟶
       (modulePullback B S hS (limProj B S hS D hD hXl k)).obj G) :
     ∃ (j : I) (e : j ⟶ k) (ψ : (modulePullback B S hS (stTr B S hS D hD e)).obj E ⟶
@@ -627,7 +629,7 @@ private theorem exists_restrict_eq_of_stage (hZ : B.Contains (⊤_ Scheme.{u}))
       simp only [ρ, chartToTarget, cs, Category.assoc]
     rw [e₂, ← hw]
   have hqcU : IsQuasiCompactSpace B S hS (yoneda.obj (C.siteDiagram.obj s)) := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj s)) := C.isAffine_obj s
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj s)) := C.isAffine_obj s
     exact isQuasiCompactSpace_yoneda_obj B S hS inferInstance
   have hTqc : IsQuasiCompactSpace B S hS (AlgebraicSpaces.fiberProduct B S hS cs cs).obj :=
     isQuasiCompactSpace_pullback B S hS hZ cs.hom cs.hom (isAlgebraicSpace_yoneda B S hS _)
@@ -678,7 +680,7 @@ private theorem exists_restrict_eq_of_stage (hZ : B.Contains (⊤_ Scheme.{u}))
   have hq : ∀ i, c i ≫ (stTr B S hS D hD s'.hom ≫ 𝟙 X) = q i := fun _ => rfl
   obtain ⟨hcs'et, hcs's⟩ := isEtale_and_presheafSurjective_of_isPullback
     (isPullback_stM C s').flip he₀' hs₀'
-  have hEq : E.IsQuasicoherentOnSite := by have := hE; infer_instance
+  have hEq : (SheafOfModules.IsQuasicoherentOnSite E) := by have := hE; infer_instance
   let o₁ := overlapFst c PUnit.unit PUnit.unit
   let o₂ := overlapSnd c PUnit.unit PUnit.unit
   have hnat : yoneda.map (C.siteDiagram.map d) ≫ stM C s = stM C s' ≫ D.map r.hom :=
@@ -764,7 +766,7 @@ end Full
 
 section Interface
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 private theorem stage_map_eq_aux
@@ -774,7 +776,7 @@ private theorem stage_map_eq_aux
     (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i)) {k : I}
     {E G : Modules.{u, u} B S hS (⟨D.obj k, hD k⟩ : AlgebraicSpaces B S hS).obj
       (⟨D.obj k, hD k⟩ : AlgebraicSpaces B S hS).property}
-    (hE : E.IsFinitePresentationOnSite) (hG : G.IsQuasicoherentOnSite) (φ ψ : E ⟶ G)
+    (hE : (SheafOfModules.IsFinitePresentationOnSite E)) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (φ ψ : E ⟶ G)
     (h : (modulePullback B S hS
         (ObjectProperty.homMk (limit.π D k) :
           (⟨limit D, isAlgebraicSpace_limit_of_siteContainsBaseChangeLimits B S hS D hconv hD
@@ -798,12 +800,12 @@ private theorem stage_map_eq_conj_aux
     (hconv : SiteContainsBaseChangeLimits B S hS D)
     (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
     (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f))
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i))
     (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i)) {k : I}
     {E G : Modules.{u, u} B S hS (⟨D.obj k, hD k⟩ : AlgebraicSpaces B S hS).obj
       (⟨D.obj k, hD k⟩ : AlgebraicSpaces B S hS).property}
-    (hE : E.IsFinitePresentationOnSite) (hG : G.IsQuasicoherentOnSite)
+    (hE : (SheafOfModules.IsFinitePresentationOnSite E)) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (φ : (modulePullback B S hS
         (ObjectProperty.homMk (limit.π D k) :
           (⟨limit D, isAlgebraicSpace_limit_of_siteContainsBaseChangeLimits B S hS D hconv hD
@@ -849,13 +851,14 @@ end
 
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- **Equality of morphisms of modules on a stage is detected at a later stage**, for a system
@@ -873,7 +876,7 @@ theorem exists_stage_modulePullback_map_eq_of_siteContainsBaseChangeLimits
     (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i)) {k : I}
     {E G : Modules.{u, u} B S hS (⟨D.obj k, hD k⟩ : AlgebraicSpaces B S hS).obj
       (⟨D.obj k, hD k⟩ : AlgebraicSpaces B S hS).property}
-    (hE : E.IsFinitePresentationOnSite) (hG : G.IsQuasicoherentOnSite) (φ ψ : E ⟶ G)
+    (hE : (SheafOfModules.IsFinitePresentationOnSite E)) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (φ ψ : E ⟶ G)
     (h : (modulePullback B S hS
         (ObjectProperty.homMk (limit.π D k) :
           (⟨limit D, isAlgebraicSpace_limit_of_siteContainsBaseChangeLimits B S hS D hconv hD
@@ -909,12 +912,12 @@ theorem exists_stage_restrictPullbackHom_eq_of_siteContainsBaseChangeLimits
     (hconv : SiteContainsBaseChangeLimits B S hS D)
     (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
     (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f))
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i))
     (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i)) {k : I}
     {E G : Modules.{u, u} B S hS (⟨D.obj k, hD k⟩ : AlgebraicSpaces B S hS).obj
       (⟨D.obj k, hD k⟩ : AlgebraicSpaces B S hS).property}
-    (hE : E.IsFinitePresentationOnSite) (hG : G.IsQuasicoherentOnSite)
+    (hE : (SheafOfModules.IsFinitePresentationOnSite E)) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (φ : (modulePullback B S hS
         (ObjectProperty.homMk (limit.π D k) :
           (⟨limit D, isAlgebraicSpace_limit_of_siteContainsBaseChangeLimits B S hS D hconv hD
@@ -951,3 +954,4 @@ theorem exists_stage_restrictPullbackHom_eq_of_siteContainsBaseChangeLimits
 end AlgebraicGeometry.Space
 
 end
+end Stacks

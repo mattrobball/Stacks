@@ -34,20 +34,22 @@ This is the fibred-site counterpart of `AlgebraicGeometry.Space.SmallEtale.tenso
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct ChangeOfRings
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe v u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : SiteKind) (x : 𝒳)
   (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ))
 
 /-- The scheme an object of `𝒳` lies over. -/
-abbrev schemeOf (z : 𝒳) : Scheme.{u} := (BigFppfOver.toScheme B S hS).obj (p.obj z)
+abbrev schemeOf (z : 𝒳) : AlgebraicGeometry.Scheme.{u} := (BigFppfOver.toScheme B S hS).obj (p.obj z)
 
 /-- The functor `𝒳/x ⥤ Sch/X` induced by the structure functor `p`. -/
 abbrev sliceToSchemes : Over x ⥤ Over (schemeOf B S hS p x) :=
@@ -60,14 +62,14 @@ abbrev abelianPresheaf : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{u} :=
 
 /-- The sections of `ℱ` over `z` are a module over the coordinate ring of the scheme below `z`. -/
 instance instModuleAbelianPresheaf (z : 𝒳) :
-    Module (Scheme.Γ.obj (op (schemeOf B S hS p z)) : Type u)
+    Module (AlgebraicGeometry.Scheme.Γ.obj (op (schemeOf B S hS p z)) : Type u)
       ((abelianPresheaf B S hS p hp τ F).obj (op z) : Type u) :=
   inferInstanceAs (Module ((ringStructureSheafCore B S hS p hp τ).obj.obj (op z))
     (F.val.obj (op z)))
 
 /-- The coordinate algebra of an object of the slice at `x`. -/
 abbrev sliceGammaAlg :
-    (Over x)ᵒᵖ ⥤ CommAlgCat.{u} (ULift.{u} (Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u)) :=
+    (Over x)ᵒᵖ ⥤ CommAlgCat.{u} (ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u)) :=
   (sliceToSchemes B S hS p x).op ⋙ overGammaAlg (schemeOf B S hS p x)
 
 /-- The sections of `ℱ` over an object of the slice are a module over its coordinate algebra. -/
@@ -78,10 +80,10 @@ instance instModuleSliceGammaAlg (Z : (Over x)ᵒᵖ) :
 
 /-- Restriction of sections of `ℱ` is semilinear. -/
 theorem abelianPresheaf_map_smul {z z' : 𝒳} (f : z' ⟶ z)
-    (r : (Scheme.Γ.obj (op (schemeOf B S hS p z)) : Type u))
+    (r : (AlgebraicGeometry.Scheme.Γ.obj (op (schemeOf B S hS p z)) : Type u))
     (s : ((abelianPresheaf B S hS p hp τ F).obj (op z) : Type u)) :
     (abelianPresheaf B S hS p hp τ F).map f.op (r • s) =
-      (show (Scheme.Γ.obj (op (schemeOf B S hS p z')) : Type u) from
+      (show (AlgebraicGeometry.Scheme.Γ.obj (op (schemeOf B S hS p z')) : Type u) from
         ((ringStructureSheafCore B S hS p hp τ).obj.map f.op).hom r) •
         (abelianPresheaf B S hS p hp τ F).map f.op s :=
   F.val.map_smul f.op r s
@@ -94,10 +96,10 @@ abbrev coeffRestrict (Z : (Over x)ᵒᵖ) :
 
 /-- Restriction to the slice is semilinear over the lifted base ring. -/
 theorem coeffRestrict_smul (Z : (Over x)ᵒᵖ)
-    (c : ULift.{u} (Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u))
+    (c : ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u))
     (s : ((abelianPresheaf B S hS p hp τ F).obj (op x) : Type u)) :
     coeffRestrict B S hS p hp τ x F Z (c • s) =
-      algebraMap (ULift.{u} (Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u))
+      algebraMap (ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u))
           (((sliceGammaAlg B S hS p x).obj Z : CommAlgCat.{u} _) : Type u) c •
         coeffRestrict B S hS p hp τ x F Z s :=
   abelianPresheaf_map_smul B S hS p hp τ F Z.unop.hom c.down s
@@ -132,7 +134,7 @@ theorem tensorBilin_apply (Z : (Over x)ᵒᵖ)
 
 /-- `tensorBilin` is balanced over `Γ(X, 𝒪)`: `(c • a, s)` and `(a, c • s)` have the same image. -/
 theorem tensorBilin_balanced (Z : (Over x)ᵒᵖ)
-    (c : ULift.{u} (Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u))
+    (c : ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u))
     (a : (((sliceGammaAlg B S hS p x).obj Z : CommAlgCat.{u} _) : Type u))
     (s : ((abelianPresheaf B S hS p hp τ F).obj (op x) : Type u)) :
     tensorBilin B S hS p hp τ x F Z (c • a) s = tensorBilin B S hS p hp τ x F Z a (c • s) := by
@@ -153,7 +155,7 @@ theorem tensorToSectionsApp_tmul (Z : (Over x)ᵒᵖ)
     (a : (((sliceGammaAlg B S hS p x).obj Z : CommAlgCat.{u} _) : Type u))
     (s : ((abelianPresheaf B S hS p hp τ F).obj (op x) : Type u)) :
     tensorToSectionsApp B S hS p hp τ x F Z
-        (a ⊗ₜ[ULift.{u} (Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u)] s) =
+        (a ⊗ₜ[ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u)] s) =
       a • coeffRestrict B S hS p hp τ x F Z s :=
   (TensorProduct.liftAddHom_tmul (tensorBilin B S hS p hp τ x F Z)
     (tensorBilin_balanced B S hS p hp τ x F Z) a s).trans
@@ -166,9 +168,9 @@ theorem overTensorPresheaf_slice_map_tmul {Z Z' : (Over x)ᵒᵖ} (g : Z ⟶ Z')
     ((sliceToSchemes B S hS p x).op ⋙
           overTensorPresheaf (schemeOf B S hS p x)
             ((abelianPresheaf B S hS p hp τ F).obj (op x) : Type u)).map g
-        (a ⊗ₜ[ULift.{u} (Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u)] s) =
+        (a ⊗ₜ[ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u)] s) =
       (sliceGammaAlg B S hS p x).map g a
-        ⊗ₜ[ULift.{u} (Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u)] s :=
+        ⊗ₜ[ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u)] s :=
   rfl
 
 /-- The comparison commutes with restriction along a morphism `g` of the slice on pure tensors:
@@ -178,10 +180,10 @@ theorem tensorToSectionsApp_naturality {Z Z' : (Over x)ᵒᵖ} (g : Z ⟶ Z')
     (s : ((abelianPresheaf B S hS p hp τ F).obj (op x) : Type u)) :
     tensorToSectionsApp B S hS p hp τ x F Z'
         ((sliceGammaAlg B S hS p x).map g a
-          ⊗ₜ[ULift.{u} (Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u)] s) =
+          ⊗ₜ[ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u)] s) =
       (abelianPresheaf B S hS p hp τ F).map g.unop.left.op
         (tensorToSectionsApp B S hS p hp τ x F Z
-          (a ⊗ₜ[ULift.{u} (Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u)] s)) := by
+          (a ⊗ₜ[ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u)] s)) := by
   rw [tensorToSectionsApp_tmul, tensorToSectionsApp_tmul, coeffMap_smul]
   congr 1
   simp only [coeffRestrict, ← ConcreteCategory.comp_apply,
@@ -198,7 +200,7 @@ def tensorToSections :
   naturality Z Z' g := by
     apply AddCommGrpCat.hom_ext
     refine Stacks.Sites.addHom_ext_tmul
-      (Rr := ULift.{u} (Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u))
+      (Rr := ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u))
       (Mm := (((sliceGammaAlg B S hS p x).obj Z : CommAlgCat.{u} _) : Type u))
       (Nn := ((abelianPresheaf B S hS p hp τ F).obj (op x) : Type u))
       (Pp := ((abelianPresheaf B S hS p hp τ F).obj (op Z'.unop.left) : Type u))
@@ -215,7 +217,7 @@ theorem isIso_tensorToSectionsApp_of_isIso_restrictionBaseChange (Z : Over x)
   let Rr := (structureSheaf B S hS p hp τ).obj
   let Aa := (((sliceGammaAlg B S hS p x).obj (op Z) : CommAlgCat.{u} _) : Type u)
   let Mm := ((abelianPresheaf B S hS p hp τ F).obj (op x) : Type u)
-  let Uu := ULift.{u} (Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u)
+  let Uu := ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u)
   let N : PresheafOfModules.{u} (Rr ⋙ forget₂ CommRingCat RingCat) := F.val
   let d : ((ModuleCat.extendScalars (Rr.map Z.hom.op).hom).obj (N.obj (op x)) : Type u) →+
       (Aa ⊗[Uu] Mm) :=
@@ -253,3 +255,4 @@ theorem isIso_tensorToSectionsApp_of_isIso_restrictionBaseChange (Z : Over x)
     exact ⟨d u, hTd u⟩
 
 end AlgebraicGeometry.FibredSite
+end Stacks

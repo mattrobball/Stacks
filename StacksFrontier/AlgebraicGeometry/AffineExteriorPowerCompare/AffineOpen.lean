@@ -46,7 +46,7 @@ for `F` quasi-coherent, and proves it natural in `F`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open SheafOfModules.GradedAlgebra (IsExteriorAlgebra SquareZero UnitalHom)
+open _root_.Stacks.SheafOfModules.GradedAlgebra (IsExteriorAlgebra SquareZero UnitalHom)
 
 universe u
 
@@ -85,7 +85,7 @@ def restrictΓIso (F : X.Modules) (hU : IsAffineOpen U) :
 theorem restrictΓIso_natural {F G : X.Modules} (φ : F ⟶ G) (hU : IsAffineOpen U) :
     moduleSpecΓFunctor.map ((Scheme.Modules.restrictFunctor hU.fromSpec).map φ) ≫
         (restrictΓIso G hU).hom =
-      (restrictΓIso F hU).hom ≫ ModuleCat.ofHom (Scheme.Modules.sectionsLinearMap φ U) := by
+      (restrictΓIso F hU).hom ≫ ModuleCat.ofHom (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap φ U) := by
   ext x
   exact (congr($(φ.mapPresheaf.naturality
     (eqToHom (Stacks.Modules.image_top_fromSpec hU).symm).op) x)).symm
@@ -114,7 +114,7 @@ theorem pullbackFromSpecΓIso_natural {F G : X.Modules} (φ : F ⟶ G) (hU : IsA
     moduleSpecΓFunctor.map ((Scheme.Modules.pullback hU.fromSpec).map φ) ≫
         (pullbackFromSpecΓIso G hU).hom =
       (pullbackFromSpecΓIso F hU).hom ≫
-        ModuleCat.ofHom (Scheme.Modules.sectionsLinearMap φ U) := by
+        ModuleCat.ofHom (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap φ U) := by
   rw [pullbackFromSpecΓIso_hom, pullbackFromSpecΓIso_hom, ← Functor.map_comp_assoc,
     (Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).inv.naturality φ,
     Functor.map_comp_assoc, restrictΓIso_natural φ hU, Category.assoc]
@@ -145,10 +145,10 @@ def exteriorPowerFromSpecIso
       (Stacks.RingedSpace.structureRingSheaf X.toRingedSpace)} {gen : F ⟶ E.piece 1}
     (hE : IsExteriorAlgebra E gen) (n : ℤ) :
     (Scheme.Modules.pullback hU.fromSpec).obj (E.piece n) ≅
-      Scheme.Modules.exteriorPower ((Scheme.Modules.pullback hU.fromSpec).obj F) n :=
+      AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback hU.fromSpec).obj F) n :=
   Stacks.PullbackExteriorAlgebra.pieceIso hU.fromSpec.toLRSHom.toShHom E hE
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _).1
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) n
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _).1
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) n
 
 /-- The isomorphism `Stacks.AffineExteriorPower.exteriorPowerFromSpecIso` is natural in the
 module. -/
@@ -157,20 +157,20 @@ theorem exteriorPowerFromSpecIso_natural {G : X.Modules}
       (Stacks.RingedSpace.structureRingSheaf X.toRingedSpace)} {gen : F ⟶ E.piece 1}
     {gen' : G ⟶ E'.piece 1} (hE : IsExteriorAlgebra E gen) (hE' : IsExteriorAlgebra E' gen')
     {φ : F ⟶ G} (u : UnitalHom E E') (hu : gen ≫ u.app 1 = φ ≫ gen')
-    (v : UnitalHom (Scheme.Modules.exteriorAlgebra
+    (v : UnitalHom (AlgebraicGeometry.Scheme.Modules.exteriorAlgebra
         ((Scheme.Modules.pullback hU.fromSpec).obj F))
-      (Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback hU.fromSpec).obj G)))
-    (hv : Scheme.Modules.exteriorGenerator
+      (AlgebraicGeometry.Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback hU.fromSpec).obj G)))
+    (hv : AlgebraicGeometry.Scheme.Modules.exteriorGenerator
         ((Scheme.Modules.pullback hU.fromSpec).obj F) ≫ v.app 1 =
       (Scheme.Modules.pullback hU.fromSpec).map φ ≫
-        Scheme.Modules.exteriorGenerator ((Scheme.Modules.pullback hU.fromSpec).obj G))
+        AlgebraicGeometry.Scheme.Modules.exteriorGenerator ((Scheme.Modules.pullback hU.fromSpec).obj G))
     (n : ℤ) :
     (Scheme.Modules.pullback hU.fromSpec).map (u.app n) ≫
         (exteriorPowerFromSpecIso G hU hE' n).hom =
       (exteriorPowerFromSpecIso F hU hE n).hom ≫ v.app n :=
   Stacks.PullbackExteriorAlgebra.pieceIso_natural hU.fromSpec.toLRSHom.toShHom hE hE'
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) u hu v hv n
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) u hu v hv n
 
 variable [F.IsQuasicoherent]
 
@@ -188,7 +188,7 @@ def affineOpenExteriorPowerΓIso
   (pullbackFromSpecΓIso (E.piece (n : ℤ)) hU).symm ≪≫
     moduleSpecΓFunctor.mapIso (exteriorPowerFromSpecIso F hU hE (n : ℤ)) ≪≫
     quasicoherentExteriorPowerΓIso ((Scheme.Modules.pullback hU.fromSpec).obj F)
-      (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) n ≪≫
+      (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) n ≪≫
     (exteriorPowerCongr (pullbackFromSpecΓIso F hU).toLinearEquiv n).toModuleIso
 
 /-- The three factors of `Stacks.AffineExteriorPower.affineOpenExteriorPowerΓIso` that follow
@@ -201,7 +201,7 @@ def affineOpenExteriorPowerΓIsoTail
       ModuleCat.of Γ(X, U) (⋀[Γ(X, U)]^n Γ(F, U)) :=
   moduleSpecΓFunctor.mapIso (exteriorPowerFromSpecIso F hU hE (n : ℤ)) ≪≫
     quasicoherentExteriorPowerΓIso ((Scheme.Modules.pullback hU.fromSpec).obj F)
-      (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) n ≪≫
+      (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) n ≪≫
     (exteriorPowerCongr (pullbackFromSpecΓIso F hU).toLinearEquiv n).toModuleIso
 
 /-- The forward map of `Stacks.AffineExteriorPower.affineOpenExteriorPowerΓIso` is the inverse of
@@ -225,7 +225,7 @@ theorem affineOpenExteriorPowerΓIsoTail_hom
     (affineOpenExteriorPowerΓIsoTail F hU hE n).hom =
       moduleSpecΓFunctor.map (exteriorPowerFromSpecIso F hU hE (n : ℤ)).hom ≫
         (quasicoherentExteriorPowerΓIso ((Scheme.Modules.pullback hU.fromSpec).obj F)
-            (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) n).hom ≫
+            (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) n).hom ≫
           (exteriorPowerCongr (pullbackFromSpecΓIso F hU).toLinearEquiv n).toModuleIso.hom :=
   rfl
 
@@ -248,7 +248,7 @@ theorem exteriorPowerCongr_pullbackFromSpecΓIso_natural (n : ℕ) :
           (moduleSpecΓFunctor.map ((Scheme.Modules.pullback hU.fromSpec).map φ)).hom) ≫
         (exteriorPowerCongr (pullbackFromSpecΓIso G hU).toLinearEquiv n).toModuleIso.hom =
       (exteriorPowerCongr (pullbackFromSpecΓIso F hU).toLinearEquiv n).toModuleIso.hom ≫
-        ModuleCat.ofHom (exteriorPower.map n (Scheme.Modules.sectionsLinearMap φ U)) := by
+        ModuleCat.ofHom (exteriorPower.map n (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap φ U)) := by
   have hlin := congrArg ModuleCat.Hom.hom (pullbackFromSpecΓIso_natural φ hU)
   simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom] at hlin
   refine ModuleCat.hom_ext ?_
@@ -264,17 +264,17 @@ theorem affineOpenExteriorPowerΓIsoTail_natural (n : ℕ) :
     moduleSpecΓFunctor.map ((Scheme.Modules.pullback hU.fromSpec).map (u.app (n : ℤ))) ≫
         (affineOpenExteriorPowerΓIsoTail G hU hE' n).hom =
       (affineOpenExteriorPowerΓIsoTail F hU hE n).hom ≫
-        ModuleCat.ofHom (exteriorPower.map n (Scheme.Modules.sectionsLinearMap φ U)) := by
-  set v := (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra
+        ModuleCat.ofHom (exteriorPower.map n (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap φ U)) := by
+  set v := (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra
       ((Scheme.Modules.pullback hU.fromSpec).obj F)).map
-      (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra
+      (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra
         ((Scheme.Modules.pullback hU.fromSpec).obj G))
       ((Scheme.Modules.pullback hU.fromSpec).map φ) with hvdef
-  have hv : Scheme.Modules.exteriorGenerator
+  have hv : AlgebraicGeometry.Scheme.Modules.exteriorGenerator
         ((Scheme.Modules.pullback hU.fromSpec).obj F) ≫ v.app 1 =
       (Scheme.Modules.pullback hU.fromSpec).map φ ≫
-        Scheme.Modules.exteriorGenerator ((Scheme.Modules.pullback hU.fromSpec).obj G) :=
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _).map_app_one _ _
+        AlgebraicGeometry.Scheme.Modules.exteriorGenerator ((Scheme.Modules.pullback hU.fromSpec).obj G) :=
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _).map_app_one _ _
   have h01CI : moduleSpecΓFunctor.map
         ((Scheme.Modules.pullback hU.fromSpec).map (u.app (n : ℤ))) ≫
       moduleSpecΓFunctor.map (exteriorPowerFromSpecIso G hU hE' (n : ℤ)).hom =
@@ -284,8 +284,8 @@ theorem affineOpenExteriorPowerΓIsoTail_natural (n : ℕ) :
     exact Functor.map_comp _ _ _
   have hqc := Stacks.AffineExteriorPower.quasicoherentExteriorPowerΓIso_natural
     ((Scheme.Modules.pullback hU.fromSpec).map φ)
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) v hv n
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) v hv n
   simp only [affineOpenExteriorPowerΓIsoTail_hom, Category.assoc]
   rw [reassoc_of% h01CI, reassoc_of% hqc,
     exteriorPowerCongr_pullbackFromSpecΓIso_natural hU n]
@@ -296,12 +296,12 @@ homomorphism `u : E ⟶ E'` of exterior algebras extending `φ : F ⟶ G` on the
 generators, the sections over `U` of its degree-`n` component become
 `exteriorPower.map n` of the sections of `φ`. -/
 theorem affineOpenExteriorPowerΓIso_natural (n : ℕ) :
-    ModuleCat.ofHom (Scheme.Modules.sectionsLinearMap (M := pieceModules E (n : ℤ))
+    ModuleCat.ofHom (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (M := pieceModules E (n : ℤ))
           (N := pieceModules E' (n : ℤ)) (u.app (n : ℤ)) U) ≫
         (affineOpenExteriorPowerΓIso G hU hE' n).hom =
       (affineOpenExteriorPowerΓIso F hU hE n).hom ≫
-        ModuleCat.ofHom (exteriorPower.map n (Scheme.Modules.sectionsLinearMap φ U)) := by
-  have hA : ModuleCat.ofHom (Scheme.Modules.sectionsLinearMap (M := pieceModules E (n : ℤ))
+        ModuleCat.ofHom (exteriorPower.map n (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap φ U)) := by
+  have hA : ModuleCat.ofHom (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (M := pieceModules E (n : ℤ))
           (N := pieceModules E' (n : ℤ)) (u.app (n : ℤ)) U) ≫
         (pullbackFromSpecΓIso (pieceModules E' (n : ℤ)) hU).inv =
       (pullbackFromSpecΓIso (pieceModules E (n : ℤ)) hU).inv ≫
@@ -315,11 +315,11 @@ theorem affineOpenExteriorPowerΓIso_natural (n : ℕ) :
 /-- **Conjugating the degree-`n` component of the canonical induced homomorphism of exterior
 algebras by the two comparisons gives `exteriorPower.map n` of the map on sections.** -/
 theorem affineOpenExteriorPowerΓIso_conj_pieceMap (n : ℕ) :
-    ModuleCat.ofHom (Scheme.Modules.sectionsLinearMap (M := pieceModules E (n : ℤ))
+    ModuleCat.ofHom (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (M := pieceModules E (n : ℤ))
           (N := pieceModules E' (n : ℤ)) (hE.pieceMap hE' φ (n : ℤ)) U) ≫
         (affineOpenExteriorPowerΓIso G hU hE' n).hom =
       (affineOpenExteriorPowerΓIso F hU hE n).hom ≫
-        ModuleCat.ofHom (exteriorPower.map n (Scheme.Modules.sectionsLinearMap φ U)) :=
+        ModuleCat.ofHom (exteriorPower.map n (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap φ U)) :=
   affineOpenExteriorPowerΓIso_natural hU hE hE' (hE.map hE' φ) (hE.map_app_one hE' φ) n
 
 end Natural

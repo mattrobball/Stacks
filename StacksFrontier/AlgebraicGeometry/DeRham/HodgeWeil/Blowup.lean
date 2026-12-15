@@ -85,13 +85,13 @@ The derived categories are those of `HasDerivedCategory.standard`, in which the 
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
 open Stacks.WeilCohomology Stacks.WeilCohomology.SmoothProjectiveScheme
 open Stacks.Cohomology.GlobalKunneth (baseSections)
 open Stacks.Cohomology.LerayCupPairing (lerayCohomologyIso)
@@ -223,7 +223,7 @@ variable {X X' S : Scheme.{u}}
 abbrev formsSingleComplex (g : X ⟶ S) (p : ℕ) :
     CochainComplex (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) ℤ :=
   (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
-    (Scheme.Hom.relativeDifferentialForms g (p : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (p : ℤ))
 
 variable (f : X ⟶ S) (b : X' ⟶ X) (p : ℕ)
 
@@ -233,7 +233,7 @@ degree `0`. -/
 def formsSingleDirectImage :
     formsSingleComplex f p ⟶
       (pushforwardComplex b.toLRSHom.toShHom).obj (formsSingleComplex (b ≫ f) p) :=
-  (HomologicalComplex.single _ _ 0).map (Scheme.Hom.formsDirectImageComparison b f p) ≫
+  (HomologicalComplex.single _ _ 0).map (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison b f p) ≫
     (HomologicalComplex.singleMapHomologicalComplex (Scheme.Modules.pushforward b)
       (ComplexShape.up ℤ) 0).inv.app _
 
@@ -253,14 +253,14 @@ def formsSingleRestrictScalars (g : X ⟶ S) (p : ℕ) :
     formsSingle g p ⟶ (pushforwardComplex (toInverseImageBase g)).obj (formsSingleComplex g p) :=
   (HomologicalComplex.singleMapHomologicalComplex
     (StacksDraft.KFlat.modulePushforward (toInverseImageBase g)) (ComplexShape.up ℤ) 0).inv.app
-      (Scheme.Hom.relativeDifferentialForms g (p : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (p : ℤ))
 
 /-- The identification `formsSingleRestrictScalars` is an isomorphism of complexes. -/
 instance isIso_formsSingleRestrictScalars (g : X ⟶ S) (p : ℕ) :
     IsIso (formsSingleRestrictScalars g p) :=
   Iso.isIso_inv ((HomologicalComplex.singleMapHomologicalComplex
     (StacksDraft.KFlat.modulePushforward (toInverseImageBase g)) (ComplexShape.up ℤ) 0).app
-      (Scheme.Hom.relativeDifferentialForms g (p : ℤ)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (p : ℤ)))
 
 variable (w : b ≫ f = (b ≫ f) ≫ 𝟙 S)
 
@@ -289,7 +289,7 @@ theorem formsSinglePushforward_comp_restrictScalars :
     (((formsSingleRestrictScalars f p ≫ (pushforwardComplex (toInverseImageBase f)).map
         (formsSingleDirectImage f b p) ≫
         pushforwardCompComplexInv b.toLRSHom.toShHom (toInverseImageBase f) _).f 0).val.app U x)
-  have hR : HEq (Scheme.Hom.relativeDifferentialFormsPullback b f (b ≫ f) (𝟙 S) w (p : ℤ) U.unop x)
+  have hR : HEq (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback b f (b ≫ f) (𝟙 S) w (p : ℤ) U.unop x)
       (((formsSinglePushforward b (b ≫ f) f (𝟙 S) w p ≫
         (pushforwardComplex (inverseImageBaseMap b (b ≫ f) f (𝟙 S) w)).map
           (formsSingleRestrictScalars (b ≫ f) p)).f 0).val.app U x) :=
@@ -391,21 +391,21 @@ let `I` cut out a closed subscheme `Z` of `X` which is smooth over `S` and has e
 `D(𝒪_X)`. -/
 theorem injective_hodgePullback_blowUpToBase_ker (f : X ⟶ S) [Smooth f] {Z : Scheme.{u}}
     (i : Z ⟶ X) [IsClosedImmersion i] [Smooth (i ≫ f)] (hint : interior (Set.range i.base) = ∅)
-    (f' : blowUp i.ker ⟶ S) (w : blowUpToBase i.ker ≫ f = f' ≫ 𝟙 S) (p : ℕ) (q : ℤ) :
-    Function.Injective (hodgePullback (blowUpToBase i.ker) f' f (𝟙 S) w p q) := by
+    (f' : AlgebraicGeometry.blowUp i.ker ⟶ S) (w : AlgebraicGeometry.blowUpToBase i.ker ≫ f = f' ≫ 𝟙 S) (p : ℕ) (q : ℤ) :
+    Function.Injective (hodgePullback (AlgebraicGeometry.blowUpToBase i.ker) f' f (𝟙 S) w p q) := by
   obtain ⟨r, hr, -⟩ := Stacks.DeRham.existsUnique_blowUpFormsRetraction_blowUpToBase f i hint p
-  exact injective_hodgePullback_of_retraction f (blowUpToBase i.ker) f' w p ⟨r, hr⟩ q
+  exact injective_hodgePullback_of_retraction f (AlgebraicGeometry.blowUpToBase i.ker) f' w p ⟨r, hr⟩ q
 
 /-- **Hodge cohomology injects into that of the blowing up of a smooth centre**, for the centre
 the closed subscheme of a quasi-coherent ideal `I`: `injective_hodgePullback_blowUpToBase_ker`
 for its closed immersion `I.subschemeι`, whose ideal is `I`. -/
 theorem injective_hodgePullback_blowUpToBase (f : X ⟶ S) [Smooth f] (I : X.IdealSheafData)
     [Smooth (I.subschemeι ≫ f)] (hint : interior (Set.range I.subschemeι.base) = ∅)
-    (f' : blowUp I ⟶ S) (w : blowUpToBase I ≫ f = f' ≫ 𝟙 S) (p : ℕ) (q : ℤ) :
-    Function.Injective (hodgePullback (blowUpToBase I) f' f (𝟙 S) w p q) := by
-  have key : ∀ (J : X.IdealSheafData), I.subschemeι.ker = J → ∀ (f' : blowUp J ⟶ S)
-      (w : blowUpToBase J ≫ f = f' ≫ 𝟙 S),
-      Function.Injective (hodgePullback (blowUpToBase J) f' f (𝟙 S) w p q) := by
+    (f' : AlgebraicGeometry.blowUp I ⟶ S) (w : AlgebraicGeometry.blowUpToBase I ≫ f = f' ≫ 𝟙 S) (p : ℕ) (q : ℤ) :
+    Function.Injective (hodgePullback (AlgebraicGeometry.blowUpToBase I) f' f (𝟙 S) w p q) := by
+  have key : ∀ (J : X.IdealSheafData), I.subschemeι.ker = J → ∀ (f' : AlgebraicGeometry.blowUp J ⟶ S)
+      (w : AlgebraicGeometry.blowUpToBase J ≫ f = f' ≫ 𝟙 S),
+      Function.Injective (hodgePullback (AlgebraicGeometry.blowUpToBase J) f' f (𝟙 S) w p q) := by
     rintro J rfl f' w
     exact injective_hodgePullback_blowUpToBase_ker f I.subschemeι hint f' w p q
   exact key I (Scheme.IdealSheafData.ker_subschemeι I) f' w
@@ -416,21 +416,21 @@ isomorphism `X' ≅ AlgebraicGeometry.blowUp i.ker`, under the hypotheses of
 `injective_hodgePullback_blowUpToBase_ker`. -/
 theorem injective_hodgePullback_of_isBlowUp_ker (f : X ⟶ S) [Smooth f] {Z : Scheme.{u}}
     (i : Z ⟶ X) [IsClosedImmersion i] [Smooth (i ≫ f)] (hint : interior (Set.range i.base) = ∅)
-    (b : X' ⟶ X) (f' : X' ⟶ S) (w : b ≫ f = f' ≫ 𝟙 S) (e : X' ≅ blowUp i.ker)
-    (he : e.hom ≫ blowUpToBase i.ker = b) (p : ℕ) (q : ℤ) :
+    (b : X' ⟶ X) (f' : X' ⟶ S) (w : b ≫ f = f' ≫ 𝟙 S) (e : X' ≅ AlgebraicGeometry.blowUp i.ker)
+    (he : e.hom ≫ AlgebraicGeometry.blowUpToBase i.ker = b) (p : ℕ) (q : ℤ) :
     Function.Injective (hodgePullback b f' f (𝟙 S) w p q) := by
   subst he
-  have w₁ : blowUpToBase i.ker ≫ f = (blowUpToBase i.ker ≫ f) ≫ 𝟙 S := (Category.comp_id _).symm
-  have w₂ : e.hom ≫ blowUpToBase i.ker ≫ f = f' ≫ 𝟙 S := by
+  have w₁ : AlgebraicGeometry.blowUpToBase i.ker ≫ f = (AlgebraicGeometry.blowUpToBase i.ker ≫ f) ≫ 𝟙 S := (Category.comp_id _).symm
+  have w₂ : e.hom ≫ AlgebraicGeometry.blowUpToBase i.ker ≫ f = f' ≫ 𝟙 S := by
     rw [← Category.assoc]
     exact w
   intro x y hxy
-  rw [hodgePullback_comp_overBase (blowUpToBase i.ker) f (blowUpToBase i.ker ≫ f) f' e.hom w₁ w₂
+  rw [hodgePullback_comp_overBase (AlgebraicGeometry.blowUpToBase i.ker) f (AlgebraicGeometry.blowUpToBase i.ker ≫ f) f' e.hom w₁ w₂
       w p q x,
-    hodgePullback_comp_overBase (blowUpToBase i.ker) f (blowUpToBase i.ker ≫ f) f' e.hom w₁ w₂
+    hodgePullback_comp_overBase (AlgebraicGeometry.blowUpToBase i.ker) f (AlgebraicGeometry.blowUpToBase i.ker ≫ f) f' e.hom w₁ w₂
       w p q y] at hxy
   exact injective_hodgePullback_blowUpToBase_ker f i hint _ w₁ p q
-    ((bijective_hodgePullback_of_isIso e.hom (blowUpToBase i.ker ≫ f) f' w₂ p q).1 hxy)
+    ((bijective_hodgePullback_of_isIso e.hom (AlgebraicGeometry.blowUpToBase i.ker ≫ f) f' w₂ p q).1 hxy)
 
 /-- **Hodge cohomology injects into that of a blowing up of a smooth centre**, for a morphism
 `b : X' ⟶ X` of `S`-schemes identified with `AlgebraicGeometry.blowUpToBase I` by an isomorphism
@@ -438,11 +438,11 @@ theorem injective_hodgePullback_of_isBlowUp_ker (f : X ⟶ S) [Smooth f] {Z : Sc
 `injective_hodgePullback_blowUpToBase`. -/
 theorem injective_hodgePullback_of_isBlowUp (f : X ⟶ S) [Smooth f] (I : X.IdealSheafData)
     [Smooth (I.subschemeι ≫ f)] (hint : interior (Set.range I.subschemeι.base) = ∅)
-    (b : X' ⟶ X) (f' : X' ⟶ S) (w : b ≫ f = f' ≫ 𝟙 S) (e : X' ≅ blowUp I)
-    (he : e.hom ≫ blowUpToBase I = b) (p : ℕ) (q : ℤ) :
+    (b : X' ⟶ X) (f' : X' ⟶ S) (w : b ≫ f = f' ≫ 𝟙 S) (e : X' ≅ AlgebraicGeometry.blowUp I)
+    (he : e.hom ≫ AlgebraicGeometry.blowUpToBase I = b) (p : ℕ) (q : ℤ) :
     Function.Injective (hodgePullback b f' f (𝟙 S) w p q) := by
-  have key : ∀ (J : X.IdealSheafData), I.subschemeι.ker = J → ∀ (e : X' ≅ blowUp J),
-      e.hom ≫ blowUpToBase J = b → Function.Injective (hodgePullback b f' f (𝟙 S) w p q) := by
+  have key : ∀ (J : X.IdealSheafData), I.subschemeι.ker = J → ∀ (e : X' ≅ AlgebraicGeometry.blowUp J),
+      e.hom ≫ AlgebraicGeometry.blowUpToBase J = b → Function.Injective (hodgePullback b f' f (𝟙 S) w p q) := by
     rintro J rfl e he
     exact injective_hodgePullback_of_isBlowUp_ker f I.subschemeι hint b f' w e he p q
   exact key I (Scheme.IdealSheafData.ker_subschemeι I) e he

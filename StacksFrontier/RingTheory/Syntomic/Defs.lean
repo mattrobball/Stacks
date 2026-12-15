@@ -57,6 +57,7 @@ type, over `κ(p)`.
   is `IsGlobalCompleteIntersection` and `IsLocalCompleteIntersection`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- A ring map `R → S` is **syntomic**, and `S` is a **flat local complete intersection over
@@ -81,3 +82,4 @@ public class Algebra.Syntomic (R : Type*) [CommRing R] (S : Type*) [CommRing S] 
 attribute [instance] Algebra.Syntomic.flat Algebra.Syntomic.finitePresentation
 
 end
+end Stacks

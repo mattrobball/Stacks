@@ -36,33 +36,36 @@ the bound required by the definition.
 * [Stacks Project, Tag 03J5](https://stacks.math.columbia.edu/tag/03J5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An integer bounds the degrees of the fibres of `f` if each fibre is finite locally free of
 some rank no greater than that integer. -/
 @[stacks 03J4 "part (1)"]
-public abbrev BoundsFiberDegrees {X Y : Scheme.{u}} (f : X ⟶ Y) (n : ℤ) : Prop :=
+public abbrev BoundsFiberDegrees {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (n : ℤ) : Prop :=
   ∀ y : Y, ∃ r : ℕ, (r : ℤ) ≤ n ∧
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank (f.fiberToSpecResidueField y) r
 
 /-- The fibres of `f` are universally bounded if their degrees have a common integer bound. -/
 @[stacks 03J4 "part (2)"]
-public abbrev HasUniversallyBoundedFibers {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
+public abbrev HasUniversallyBoundedFibers {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : Prop :=
   ∃ n : ℤ, BoundsFiberDegrees f n
 
 /-- A common integer bound on the degrees of the fibres makes those fibres universally
 bounded. -/
 @[stacks 03J5 "universally_bounded"]
-public lemma hasUniversallyBoundedFibers_of_boundsFiberDegrees {X Y : Scheme.{u}} (f : X ⟶ Y)
+public lemma hasUniversallyBoundedFibers_of_boundsFiberDegrees {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (n : ℤ) (h : BoundsFiberDegrees f n) : HasUniversallyBoundedFibers f :=
   ⟨n, h⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

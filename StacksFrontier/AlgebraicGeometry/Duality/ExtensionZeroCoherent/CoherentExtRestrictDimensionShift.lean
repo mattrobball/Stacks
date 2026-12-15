@@ -72,19 +72,19 @@ induction on `i` in the proof of the core case of [Stacks, Tag 0G2H], where the 
 effaced is given on `U` and not on `X`. It is
 `Stacks.ExtEffacement.exists_shortExact_extClass_comp_eq_of_pos` for the Noetherian scheme `U`,
 whose two coherence hypotheses are the coherence of the restrictions. -/
-public theorem exists_shortExact_extClass_comp_eq_restrict_of_pos [IsNoetherian X]
-    (U : X.Opens) [HasExt.{w} U.toScheme.Modules] {F G : X.Modules} [F.IsCoherent] [G.IsCoherent]
+public theorem exists_shortExact_extClass_comp_eq_restrict_of_pos [AlgebraicGeometry.IsNoetherian X]
+    (U : X.Opens) [HasExt.{w} U.toScheme.Modules] {F G : X.Modules} [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)]
     {i : ℕ}
-    (η : Ext.{w} ((Scheme.Modules.restrictFunctor U.ι).obj F)
+    (η : Abelian.Ext.{w} ((Scheme.Modules.restrictFunctor U.ι).obj F)
       ((Scheme.Modules.restrictFunctor U.ι).obj G) (i + 1)) :
     ∃ (H : U.toScheme.Modules) (φ : H ⟶ (Scheme.Modules.restrictFunctor U.ι).obj F)
-      (_ : H.IsCoherent) (_ : Epi φ) (_ : (kerMod φ).IsCoherent)
+      (_ : (Root.SheafOfModules.IsCoherent H)) (_ : Epi φ) (_ : (Root.SheafOfModules.IsCoherent (kerMod φ)))
       (hS : (ShortComplex.mk (kerInclusion φ) φ (kerInclusion_comp φ)).ShortExact)
-      (η' : Ext.{w} (kerMod φ) ((Scheme.Modules.restrictFunctor U.ι).obj G) i),
+      (η' : Abelian.Ext.{w} (kerMod φ) ((Scheme.Modules.restrictFunctor U.ι).obj G) i),
       hS.extClass.comp η' (Nat.add_comm 1 i) = η := by
-  have : ((Scheme.Modules.restrictFunctor U.ι).obj F).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor U.ι).obj F)) :=
     AlgebraicGeometry.Modules.isCoherent_restrict F U
-  have : ((Scheme.Modules.restrictFunctor U.ι).obj G).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor U.ι).obj G)) :=
     AlgebraicGeometry.Modules.isCoherent_restrict G U
   exact exists_shortExact_extClass_comp_eq_of_pos.{w} η
 

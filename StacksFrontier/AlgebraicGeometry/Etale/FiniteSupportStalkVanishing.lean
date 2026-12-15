@@ -56,17 +56,19 @@ morphism being a closed map.
 * [Stacks Project, Tag 0F6M](https://stacks.math.columbia.edu/tag/0F6M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Germ
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (t : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (t : GeometricPoint S)
   [UnivLE.{u, v}] (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
   [HasColimit (etaleStalkDiagram B S hS t F.obj)]
 
@@ -115,7 +117,7 @@ discarding that image is the required shrinking, and vanishing on the preimage i
 part (2). -/
 public theorem exists_opens_map_openObjectι_eq_zero (V : SmallEtale B Y.obj Y.property)
     (O : ((SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V)).Opens)
-    (hfin : IsFinite (O.ι ≫ B.inclusion.map (pullback.fst V.obj.hom f)))
+    (hfin : AlgebraicGeometry.IsFinite (O.ι ≫ B.inclusion.map (pullback.fst V.obj.hom f)))
     (b : F.obj.obj (op (openObject B X.obj X.property (baseChange B f V) O)))
     (v : (SmallEtale.toScheme B Y.obj Y.property).obj V)
     (hfib : (O.ι ≫ B.inclusion.map (pullback.fst V.obj.hom f)).base ⁻¹' {v} ⊆
@@ -145,3 +147,4 @@ end Shrink
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

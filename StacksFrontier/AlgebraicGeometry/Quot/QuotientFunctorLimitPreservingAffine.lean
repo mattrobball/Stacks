@@ -34,6 +34,7 @@ Stacks 082Q.
 * [Stacks Project, Tag 02JO](https://stacks.math.columbia.edu/tag/02JO)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance]
   AlgebraicGeometry.Space.modulePullback_representedSpaceMap_preservesZeroMorphisms
@@ -45,7 +46,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
@@ -53,6 +54,7 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} {D₁ : Type*} {D₂ : Type*} {D₃ : Type*} [Category* C] [Category* D₁]
   [Category* D₂] [Category* D₃] [Abelian D₁] [Abelian D₂] [Abelian D₃]
@@ -115,13 +117,13 @@ theorem app_symm_coherence_of_pasting {C₁ C₂ C₃ C₄ : Type*} [Category* C
     [Category* C₃] [Category* C₄] {Pp : C₄ ⥤ C₃} {Pq : C₄ ⥤ C₂} {Pr : C₄ ⥤ C₁} {Pk : C₃ ⥤ C₁}
     {Pg : C₃ ⥤ C₂} {Pf : C₂ ⥤ C₁} (tk : Pk ≅ Pg ⋙ Pf) (tq : Pq ≅ Pp ⋙ Pg) (tr : Pr ≅ Pq ⋙ Pf)
     (tkr : Pr ≅ Pp ⋙ Pk)
-    (h : tkr ≪≫ isoWhiskerLeft Pp tk = tr ≪≫ isoWhiskerRight tq Pf ≪≫ associator Pp Pg Pf)
+    (h : tkr ≪≫ Functor.isoWhiskerLeft Pp tk = tr ≪≫ Functor.isoWhiskerRight tq Pf ≪≫ Functor.associator Pp Pg Pf)
     (F : C₄) :
     tk.hom.app (Pp.obj F) ≫ Pf.map (compIsoAppSymm tq F).hom ≫ (compIsoAppSymm tr F).hom =
       (compIsoAppSymm tkr F).hom := by
   have H := congrArg (fun i => i.hom.app F) h
-  simp only [Iso.trans_hom, NatTrans.comp_app, isoWhiskerLeft_hom, whiskerLeft_app,
-    isoWhiskerRight_hom, whiskerRight_app, associator_hom_app, Category.comp_id] at H
+  simp only [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app,
+    Functor.isoWhiskerRight_hom, Functor.whiskerRight_app, Functor.associator_hom_app, Category.comp_id] at H
   have ha : tk.hom.app (Pp.obj F) = tkr.inv.app F ≫ tr.hom.app F ≫ Pf.map (tq.hom.app F) := by
     rw [← H, Iso.inv_hom_id_app_assoc]
   simp only [compIsoAppSymm_hom, ha, Category.assoc]
@@ -136,7 +138,7 @@ theorem app_symm_coherence_of_pasting_of_heq {C₁ C₂ C₃ C₄ : Type*} [Cate
     [Category* C₂] [Category* C₃] [Category* C₄] {Pp : C₄ ⥤ C₃} {Pq : C₄ ⥤ C₂} {Pr : C₄ ⥤ C₁}
     {Pk : C₃ ⥤ C₁} {Pg : C₃ ⥤ C₂} {Pf : C₂ ⥤ C₁} (tk : Pk ≅ Pg ⋙ Pf) (tq : Pq ≅ Pp ⋙ Pg)
     (tr : Pr ≅ Pq ⋙ Pf) (tkr : Pr ≅ Pp ⋙ Pk)
-    (h : tkr ≪≫ isoWhiskerLeft Pp tk = tr ≪≫ isoWhiskerRight tq Pf ≪≫ associator Pp Pg Pf)
+    (h : tkr ≪≫ Functor.isoWhiskerLeft Pp tk = tr ≪≫ Functor.isoWhiskerRight tq Pf ≪≫ Functor.associator Pp Pg Pf)
     (F : C₄) {M : C₃} (hM : M = Pp.obj F) {N : C₂} (hN : N = Pq.obj F) {L : C₁}
     (hL : L = Pr.obj F) (σ : Pg.obj M ≅ N) (hσ : HEq σ (compIsoAppSymm tq F))
     (τj : Pf.obj N ≅ L) (hτj : HEq τj (compIsoAppSymm tr F)) (τk : Pk.obj M ≅ L)
@@ -165,10 +167,11 @@ theorem conjSubobject_eq_kernelSubobject_of_heq {C : Type*} {D₁ : Type*} {D₂
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space.QuotientSituation
+open scoped _root_.AlgebraicGeometry
 
 open HomSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
@@ -217,8 +220,8 @@ end Fiber
 finite presentation** (Stacks 0H98 on the small étale ringed site). -/
 theorem isFinitePresentationOnSite_cokernel_of_isFinitePresentationOnSite
     {X : AlgebraicSpaces B S hS} {M N : Modules.{u, u} B S hS X.obj X.property} (f : M ⟶ N)
-    (hM : M.IsFinitePresentationOnSite) (hN : N.IsFinitePresentationOnSite) :
-    (cokernel f).IsFinitePresentationOnSite := by
+    (hM : (SheafOfModules.IsFinitePresentationOnSite M)) (hN : (SheafOfModules.IsFinitePresentationOnSite N)) :
+    (SheafOfModules.IsFinitePresentationOnSite (cokernel f)) := by
   rw [SheafOfModules.isFinitePresentationOnSite_iff_isFinitePresentation] at hM hN ⊢
   exact Stacks.SheafOfModules.LocalCokernel.isFinitePresentation_cokernel _ f
 
@@ -238,7 +241,7 @@ section Translation
 variable {U T₀ : BigFppfOver B S hS} (f₀ : U ⟶ T₀)
   (F : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj U).obj
     ((schemeSpaceFunctor B S hS).obj U).property)
-  (hFq : F.IsQuasicoherentOnSite)
+  (hFq : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- The quotient situation of `F` along the represented morphism `f₀ : U ⟶ T₀`. -/
 abbrev affineQuotientSituation : QuotientSituation B S hS :=
@@ -323,7 +326,7 @@ end Translation
 section Stage
 
 variable {I : Type u} [Category.{u} I] [IsCofiltered I] (V : I ⥤ BigFppfOver B S hS)
-  (cV : Cone V) (hV : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
+  (cV : Cone V) (hV : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
   (hcV : IsLimit ((BigFppfOver.toScheme B S hS).mapCone cV))
   {X : AlgebraicSpaces B S hS} (F : Modules.{u, u} B S hS X.obj X.property)
   (b : ∀ j, representedAlgebraicSpace B S hS (V.obj j) ⟶ X)
@@ -344,7 +347,7 @@ represented algebraic spaces. -/
 def affineSystemStageTau (j : I) :
     ((affineSpacePullbackSystem B S hS V cV).pbL j).obj (affineSystemStageModule V F b j) ≅
       (modulePullback B S hS bL).obj F :=
-  Functor.compIsoAppSymm (L := (affineSpacePullbackSystem B S hS V cV).pbL j)
+  CategoryTheory.Functor.compIsoAppSymm (L := (affineSpacePullbackSystem B S hS V cV).pbL j)
     (modulePullbackTriangle B S hS (hbL j)) F
 
 /-- The identification of the inverse image along a transition morphism of the inverse image of
@@ -353,7 +356,7 @@ system of the represented algebraic spaces. -/
 def affineSystemStageSigma {j k : I} (e : j ⟶ k) :
     ((affineSpacePullbackSystem B S hS V cV).pb e).obj (affineSystemStageModule V F b k) ≅
       affineSystemStageModule V F b j :=
-  Functor.compIsoAppSymm (L := (affineSpacePullbackSystem B S hS V cV).pb e)
+  CategoryTheory.Functor.compIsoAppSymm (L := (affineSpacePullbackSystem B S hS V cV).pb e)
     (modulePullbackTriangle B S hS (hb e)) F
 
 include hV hcV hb hbL in
@@ -361,11 +364,11 @@ include hV hcV hb hbL in
 affine schemes of the site read on their represented algebraic spaces, and the inverse images of
 a module of finite presentation along compatible morphisms to an algebraic space `X`
 (Stacks 07V7 and 05LI). -/
-theorem exists_stage_quotient_of_affineSystem (hF : F.IsFinitePresentationOnSite)
+theorem exists_stage_quotient_of_affineSystem (hF : (SheafOfModules.IsFinitePresentationOnSite F))
     (Kz : Subobject ((modulePullback B S hS bL).obj F))
-    (hKz : (cokernel Kz.arrow).IsFinitePresentationOnSite) :
+    (hKz : (SheafOfModules.IsFinitePresentationOnSite (cokernel Kz.arrow))) :
     ∃ (j : I) (Kj : Subobject ((modulePullback B S hS (b j)).obj F)),
-      (cokernel Kj.arrow).IsFinitePresentationOnSite ∧
+      (SheafOfModules.IsFinitePresentationOnSite (cokernel Kj.arrow)) ∧
         quotientRestrictOver (representedSpaceMap B S hS (conePr B S hS V cV j)) (hbL j) F Kj =
           Kz := by
   have hFa := affineSpacePullbackSystem_faithfulness B S hS V cV hV hcV
@@ -391,7 +394,7 @@ theorem exists_stage_quotient_of_affineSystem (hF : F.IsFinitePresentationOnSite
       (ML := (modulePullback B S hS bL).obj F)
       (affineSystemStageTau V cV F b bL hbL)
       (fun e ↦ affineSystemStageSigma V cV F b hb e)
-      (fun {j k} e ↦ Functor.app_symm_coherence_of_pasting_of_heq
+      (fun {j k} e ↦ CategoryTheory.Functor.app_symm_coherence_of_pasting_of_heq
         ((affineSpacePullbackSystem B S hS V cV).comp e)
         (modulePullbackTriangle B S hS (hb e)) (modulePullbackTriangle B S hS (hbL j))
         (modulePullbackTriangle B S hS (hbL k))
@@ -407,9 +410,9 @@ theorem exists_stage_quotient_of_affineSystem (hF : F.IsFinitePresentationOnSite
   have := hψ
   refine ⟨j, kernelSubobject ψ, ?_, ?_⟩
   · exact SheafOfModules.IsFinitePresentationOnSite.of_iso
-      (Abelian.cokernelKernelSubobjectIso ψ).symm hN
-  · refine Eq.trans ?_ (kernelSubobject_cokernel_π Kz)
-    exact Functor.conjSubobject_eq_kernelSubobject_of_heq
+      (CategoryTheory.Abelian.cokernelKernelSubobjectIso ψ).symm hN
+  · refine Eq.trans ?_ (CategoryTheory.Limits.kernelSubobject_cokernel_π Kz)
+    exact CategoryTheory.Functor.conjSubobject_eq_kernelSubobject_of_heq
       (L := (affineSpacePullbackSystem B S hS V cV).pbL j)
       (modulePullbackTriangle B S hS (hbL j)) (M := F) (M₁ := affineSystemStageModule V F b j)
       rfl (affineSystemStageTau V cV F b bL hbL j) HEq.rfl ψ (kernelSubobject ψ) HEq.rfl
@@ -431,10 +434,10 @@ include hV hcV hb hbL in
 /-- **Two finitely presented quotients at a stage with the same restriction to the limit agree at
 a later stage**, for an inverse system of affine schemes of the site read on their represented
 algebraic spaces (Stacks 07V7). -/
-theorem eventually_eq_of_affineSystem (hF : F.IsFinitePresentationOnSite) (i : I)
+theorem eventually_eq_of_affineSystem (hF : (SheafOfModules.IsFinitePresentationOnSite F)) (i : I)
     (K K' : Subobject ((modulePullback B S hS (b i)).obj F))
-    (hK : (cokernel K.arrow).IsFinitePresentationOnSite)
-    (hK' : (cokernel K'.arrow).IsFinitePresentationOnSite)
+    (hK : (SheafOfModules.IsFinitePresentationOnSite (cokernel K.arrow)))
+    (hK' : (SheafOfModules.IsFinitePresentationOnSite (cokernel K'.arrow)))
     (h : quotientRestrictOver (representedSpaceMap B S hS (conePr B S hS V cV i)) (hbL i) F K =
       quotientRestrictOver (representedSpaceMap B S hS (conePr B S hS V cV i)) (hbL i) F K') :
     ∃ (j : I) (e : j ⟶ i),
@@ -455,7 +458,7 @@ theorem eventually_eq_of_affineSystem (hF : F.IsFinitePresentationOnSite) (i : I
   have : ∀ {j k : I} (e : j ⟶ k), PreservesColimitsOfShape WalkingParallelPair
       ((affineSpacePullbackSystem B S hS V cV).pb e) := fun _ ↦
     AlgebraicGeometry.Space.modulePullback_preservesColimitsOfShape B S hS _
-  obtain ⟨ι, hι⟩ := Functor.exists_iso_of_conjSubobject_eq
+  obtain ⟨ι, hι⟩ := CategoryTheory.Functor.exists_iso_of_conjSubobject_eq
     (L := (affineSpacePullbackSystem B S hS V cV).pbL i)
     (modulePullbackTriangle B S hS (hbL i)) K K' h
   obtain ⟨j₁, e₁, j₂, e₂, j₃, e₃, j₄, e₄, hker⟩ :=
@@ -466,18 +469,18 @@ theorem eventually_eq_of_affineSystem (hF : F.IsFinitePresentationOnSite) (i : I
       (M := (modulePullback B S hS (b i)).obj F)
       (isFinitePresentationOnSite_modulePullback B S hS _ F hF) hK hK'
       (cokernel.π K.arrow) (cokernel.π K'.arrow) ι hι
-  have h₀ := Abelian.exists_iso_of_kernelSubobject_eq _ _ hker
-  have h₁ := Functor.exists_iso_map_conjSubobject
+  have h₀ := CategoryTheory.Abelian.exists_iso_of_kernelSubobject_eq _ _ hker
+  have h₁ := CategoryTheory.Functor.exists_iso_map_conjSubobject
     (L := (affineSpacePullbackSystem B S hS V cV).pb e₁)
     (modulePullbackTriangle B S hS (hb e₁)) K K' _ h₀
-  have h₂ := Functor.exists_iso_map_conjSubobject
+  have h₂ := CategoryTheory.Functor.exists_iso_map_conjSubobject
     (L := (affineSpacePullbackSystem B S hS V cV).pb e₂)
     (modulePullbackTriangle B S hS (hb e₂)) _ _ _ h₁
-  have h₃ := Functor.exists_iso_map_conjSubobject
+  have h₃ := CategoryTheory.Functor.exists_iso_map_conjSubobject
     (L := (affineSpacePullbackSystem B S hS V cV).pb e₃)
     (modulePullbackTriangle B S hS (hb e₃)) _ _ _ h₂
   obtain ⟨ι₄, hι₄⟩ := h₃
-  have h₄ := Functor.conjSubobject_eq_of_iso_comp
+  have h₄ := CategoryTheory.Functor.conjSubobject_eq_of_iso_comp
     (L := (affineSpacePullbackSystem B S hS V cV).pb e₄)
     (modulePullbackTriangle B S hS (hb e₄)) _ _ ι₄ hι₄
   refine ⟨j₄, e₄ ≫ e₃ ≫ e₂ ≫ e₁, ?_⟩
@@ -493,7 +496,7 @@ section AffineCase
 variable {U T₀ : BigFppfOver B S hS} (f₀ : U ⟶ T₀)
   (F : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj U).obj
     ((schemeSpaceFunctor B S hS).obj U).property)
-  (hFq : F.IsQuasicoherentOnSite)
+  (hFq : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- **The affine case of Stacks 082Q, for a morphism of the site.**  For affine `U` and `T₀`, a
 morphism `f₀ : U ⟶ T₀` locally of finite presentation and a quasi-coherent module `F` of finite
@@ -511,17 +514,17 @@ at a later stage by Stacks 02JO
 quotients at a stage with the same pullback to the limit agree at a later stage by Stacks 07V7
 (`AlgebraicGeometry.Space.QuotientSituation.eventually_eq_of_affineSystem`). -/
 theorem limitPreserving_affineQuotientSituation
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
     (hlfp : IsLocallyOfFinitePresentation B S hS ((schemeSpaceFunctor B S hS).map f₀).hom)
-    (hF : F.IsFinitePresentationOnSite) :
+    (hF : (SheafOfModules.IsFinitePresentationOnSite F)) :
     LimitPreserving.{u, u + 1, u, u} (affineQuotientSituation f₀ F hFq).testScheme
       (affineQuotientSituation f₀ F hFq).finitePresentationQuotientsFunctor := by
   intro I _ _ E c hc hE hpt
   have hqc : IsQuasiCompact B S hS (affineQuotientSituation f₀ F hFq).f.hom :=
     isQuasiCompact_yoneda_of_isAffine B S hS (yoneda.map f₀) hU hT₀
   have hcV := isLimitAffineFiberMapCone f₀ c hc
-  have hV : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj ((E ⋙ affineFiber f₀).obj i)) :=
+  have hV : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((E ⋙ affineFiber f₀).obj i)) :=
     fun i ↦ isAffine_affineFiber f₀ hU hT₀ _ (hE i)
   have hb : ∀ {j k : I} (e : j ⟶ k), representedSpaceMap B S hS ((E ⋙ affineFiber f₀).map e) ≫
       affineFiberToSource f₀ (E.obj k) = affineFiberToSource f₀ (E.obj j) :=
@@ -532,8 +535,8 @@ theorem limitPreserving_affineQuotientSituation
     fun j ↦ affineFiberMap_comp_toSource f₀ (c.π.app j)
   have hfp : ∀ (T : SchemesOver ((schemeSpaceFunctor B S hS).obj T₀))
       (K : Subobject ((affineQuotientSituation f₀ F hFq).baseChangeModule T)),
-      (cokernel K.arrow).IsFinitePresentationOnSite →
-        (cokernel (affineFiberQuotient f₀ F hFq T K).arrow).IsFinitePresentationOnSite :=
+      (SheafOfModules.IsFinitePresentationOnSite (cokernel K.arrow)) →
+        (SheafOfModules.IsFinitePresentationOnSite (cokernel (affineFiberQuotient f₀ F hFq T K).arrow)) :=
     fun T K hK ↦ SheafOfModules.IsFinitePresentationOnSite.of_iso
       (affineFiberQuotientCokernelIso f₀ F hFq T K).symm
       (isFinitePresentationOnSite_modulePullback B S hS _ _ hK)
@@ -611,13 +614,13 @@ The morphism `f_U` is the image of a morphism `f₀ : U ⟶ T₀` of the site (Y
 of such a morphism is
 `AlgebraicGeometry.Space.QuotientSituation.limitPreserving_affineQuotientSituation`. -/
 theorem limitPreserving_finitePresentationQuotientsFunctor_affine
-    (U T₀ : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+    (U T₀ : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
     (fU : (schemeSpaceFunctor B S hS).obj U ⟶ (schemeSpaceFunctor B S hS).obj T₀)
     (hfU : IsLocallyOfFinitePresentation B S hS fU.hom)
     (F' : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj U).obj
       ((schemeSpaceFunctor B S hS).obj U).property)
-    (hF'q : F'.IsQuasicoherentOnSite) (hF' : F'.IsFinitePresentationOnSite) :
+    (hF'q : (SheafOfModules.IsQuasicoherentOnSite F')) (hF' : (SheafOfModules.IsFinitePresentationOnSite F')) :
     LimitPreserving.{u, u + 1, u, u} (QuotientSituation.mk _ _ fU F' hF'q).testScheme
       (QuotientSituation.mk _ _ fU F' hF'q).finitePresentationQuotientsFunctor := by
   obtain ⟨f₀, rfl⟩ : ∃ f₀ : U ⟶ T₀, (schemeSpaceFunctor B S hS).map f₀ = fU :=
@@ -630,3 +633,4 @@ end AffineCase
 end AlgebraicGeometry.Space.QuotientSituation
 
 end
+end Stacks

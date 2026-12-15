@@ -33,22 +33,24 @@ the two about the module being automatic for the structure sheaf.
 * [Stacks Project, Tag 052B](https://stacks.math.columbia.edu/tag/052B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite type morphism to a reduced scheme is flat and of finite presentation over a dense
 open subset of the target. -/
 theorem exists_dense_open_flat_finitePresentation_structureSheaf
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsReduced Y]
-    [LocallyOfFiniteType f] [QuasiCompact f] :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsReduced Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     ∃ U : Y.Opens,
       Dense (U : Set Y) ∧
-        Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) ∧
+        AlgebraicGeometry.Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) ∧
         FinitePresentation (f.resLE U (f ⁻¹ᵁ U) le_rfl) := by
   let F : X.Modules := SheafOfModules.unit.{u} X.ringCatSheaf
   have : F.IsQuasicoherent := Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X
@@ -59,19 +61,19 @@ theorem exists_dense_open_flat_finitePresentation_structureSheaf
 /-- Generic flatness applied simultaneously to `f` and to the reduced closed subscheme cut out by
 a closed subset `Z` of its source: dense opens `U` and `V` of the base over which each of the two
 morphisms to the base is flat and of finite presentation. -/
-theorem exists_dense_opens_flat_source_and_closed {X Y : Scheme.{u}} (f : X ⟶ Y) [IsReduced Y]
-    [LocallyOfFiniteType f] [QuasiCompact f] (Z : Set X) (hZ : IsClosed Z) :
+theorem exists_dense_opens_flat_source_and_closed {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsReduced Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (Z : Set X) (hZ : IsClosed Z) :
     ∃ U V : Y.Opens, Dense (U : Set Y) ∧ Dense (V : Set Y) ∧
-      Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) ∧
+      AlgebraicGeometry.Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) ∧
       FinitePresentation (f.resLE U (f ⁻¹ᵁ U) le_rfl) ∧
-      Flat (((Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩).subschemeι ≫ f).resLE
-        V (((Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩).subschemeι ≫ f) ⁻¹ᵁ V) le_rfl) ∧
-      FinitePresentation (((Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩).subschemeι ≫ f).resLE
-        V (((Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩).subschemeι ≫ f) ⁻¹ᵁ V) le_rfl) := by
-  let I : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩
+      AlgebraicGeometry.Flat (((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩).subschemeι ≫ f).resLE
+        V (((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩).subschemeι ≫ f) ⁻¹ᵁ V) le_rfl) ∧
+      FinitePresentation (((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩).subschemeι ≫ f).resLE
+        V (((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩).subschemeι ≫ f) ⁻¹ᵁ V) le_rfl) := by
+  let I : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩
   let g : I.subscheme ⟶ Y := I.subschemeι ≫ f
-  have : LocallyOfFiniteType g := inferInstance
-  have : QuasiCompact g := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType g := inferInstance
+  have : AlgebraicGeometry.QuasiCompact g := inferInstance
   obtain ⟨U, hU, hflat, hfp⟩ := exists_dense_open_flat_finitePresentation_structureSheaf f
   obtain ⟨V, hV, hflatZ, hfpZ⟩ := exists_dense_open_flat_finitePresentation_structureSheaf g
   exact ⟨U, V, hU, hV, hflat, hfp, hflatZ, hfpZ⟩
@@ -79,3 +81,4 @@ theorem exists_dense_opens_flat_source_and_closed {X Y : Scheme.{u}} (f : X ⟶ 
 end AlgebraicGeometry
 
 end
+end Stacks

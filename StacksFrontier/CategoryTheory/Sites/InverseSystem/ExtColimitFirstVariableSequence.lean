@@ -49,13 +49,12 @@ then carries it from affine opens to every quasi-compact open of a quasi-separat
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
-open CategoryTheory.Sites.InverseSystem
 
 universe v u w t
 
 namespace Stacks.WeakSites.ExtColimit
 
-open InverseSystemOfFiniteSites Stacks.Homology Stacks.WeakSites.ColimitSiteCohomology
+open InverseSystemOfFiniteSites _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites Stacks.Homology Stacks.WeakSites.ColimitSiteCohomology
 
 variable {D : InverseSystemOfFiniteSites.{v, u, max u v w}}
   {C : Type (max u v w)} [SmallCategory C]

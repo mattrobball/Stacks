@@ -141,7 +141,7 @@ is the zero presheaf, all of its values being zero. -/
 theorem isZero_rightDerived_cohomologyPresheaf_succ (q : ℕ) :
     IsZero (((pushforwardCohomologyPresheaf (K := K) AddCommGrpCat.{max u₁ v₁ t} u).rightDerived
       (q + 1)).obj ((SheafOfModules.toSheaf R).obj I)) :=
-  Functor.isZero_of_isZero_obj _ fun V ↦
+  CategoryTheory.Functor.isZero_of_isZero_obj _ fun V ↦
     IsZero.of_iso (isZero_rightDerived_cohomologyPresheaf_obj_succ.{t} K u R I V.unop q)
       ((pushforwardCohomologyPresheafEvaluationIso AddCommGrpCat.{max u₁ v₁ t} u (q + 1)
         V.unop).app ((SheafOfModules.toSheaf R).obj I)).symm

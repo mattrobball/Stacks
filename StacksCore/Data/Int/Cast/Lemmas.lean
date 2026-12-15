@@ -6,6 +6,7 @@ public import Mathlib.Data.Int.Cast.Lemmas
 
 @[expose] public section
 
+namespace Stacks
 /-- **Stacks 09FR** (for the literal formulation of `ringChar R = 0`, use `ringChar.eq_zero`).
 A ring `R` has characteristic zero whenever the canonical map `ℤ → R` is injective; that is, the
 condition `ℤ ⊂ R` from the Stacks definition of characteristic is equivalent to `CharZero R`. -/
@@ -15,3 +16,4 @@ theorem CharZero.of_intCast_injective {R : Type*} [AddGroupWithOne R]
   cast_injective := by
     convert h.comp Nat.cast_injective
     ext; simp
+end Stacks

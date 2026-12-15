@@ -34,6 +34,7 @@ with `HomologicalComplex.toCycles` commute, and the two cokernel presentations a
 that square.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -124,3 +125,4 @@ end
 end StacksDraft.HomologyBaseChange
 
 end
+end Stacks

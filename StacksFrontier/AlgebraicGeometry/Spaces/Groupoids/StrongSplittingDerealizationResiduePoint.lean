@@ -71,12 +71,12 @@ namespace Stacks.Groupoids.GroupoidScheme
 
 open AlgebraicGeometry.Space
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left)
+  (hP : C.Contains (Limits.pullback G.source G.target).left)
   {Y : Over S} (hY : C.Contains Y.left) (q : Y ⟶ G.objects) (u : G.objects.left)
   (hK : C.Contains (Spec (G.objects.left.residueField u)))
-  {U' : AlgebraicSpaces C S hS} (e : yoneda.obj (schemeSiteObject C hS hY) ≅ U'.obj)
+  {U' : AlgebraicGeometry.AlgebraicSpaces C S hS} (e : yoneda.obj (schemeSiteObject C hS hY) ≅ U'.obj)
   (v : U'.obj.obj (Opposite.op (schemeSiteObject C hS (X := residueOver G u) hK)))
 
 /-! ### Comparing the two descriptions of the point
@@ -146,8 +146,8 @@ the identity on the presheaves they compare, so only the identification of the p
 represented by `Y` with `U'` remains. -/
 theorem pointsMap_derealizedObjectPoint_eq
     (g : U' ⟶ (G.realization C hS hU hR hP).objects)
-    (R : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP) g)
-    (Rs : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
+    (R : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP) g)
+    (Rs : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
       (realizationMap G C hS hU hR hP hY q))
     (Gr : AlgebraicGeometry.GroupoidScheme.Restriction G q) (y : Y.left)
     (hy : y = (derealizeResiduePoint G C hS hY e u hK v).left.base
@@ -193,34 +193,34 @@ represented by `Y`, by
 de-realized by
 `Stacks.Groupoids.GroupoidScheme.isStronglySplitAt_of_contains_arrows`. -/
 theorem isStronglySplitAt_of_derealize
-    (hA : C.Contains (pullback q G.target).left)
-    (hB : C.Contains (pullback G.source q).left)
+    (hA : C.Contains (Limits.pullback q G.target).left)
+    (hB : C.Contains (Limits.pullback G.source q).left)
     (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G q).left)
     (hCP : C.Contains (restrictionComposablePairs G q).left)
     (g : U' ⟶ (G.realization C hS hU hR hP).objects)
     (he : e.hom ≫ g.hom = yoneda.map (schemeSiteMap C hS hY hU q))
-    (hsplit : GroupoidInAlgebraicSpaces.IsStronglySplitAt
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid
+    (hsplit : AlgebraicGeometry.GroupoidInAlgebraicSpaces.IsStronglySplitAt
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid
       ((residueSectionValuedPoint G C hS u hK U' v).class C S hS U'.obj))
     (Gr : AlgebraicGeometry.GroupoidScheme.Restriction G q) (y : Y.left)
     (hy : y = (derealizeResiduePoint G C hS hY e u hK v).left.base
       (IsLocalRing.closedPoint (G.objects.left.residueField u))) :
     IsStronglySplitAt Gr.groupoid ((eqToHom Gr.objects_eq.symm).left.base y) := by
   obtain ⟨Q⟩ := hsplit
-  have hfix : ∀ w : Space.points C S hS U'.obj,
+  have hfix : ∀ w : AlgebraicGeometry.Space.points C S hS U'.obj,
       pointsMap C S hS U'.obj
-        (eqToHom (GroupoidInAlgebraicSpaces.restrict
+        (eqToHom (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict
           (G.realization C hS hU hR hP) g).objects_eq.symm).hom w = w :=
     fun w => congrFun (pointsMap_id C S hS U'.obj) w
-  obtain ⟨Q'⟩ := GroupoidInAlgebraicSpaces.nonempty_strongSplitting_of_eq
+  obtain ⟨Q'⟩ := AlgebraicGeometry.GroupoidInAlgebraicSpaces.nonempty_strongSplitting_of_eq
     (derealizeSpaceIso C hS hY e)
-    (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g) Q
+    (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g) Q
     (realizationMap G C hS hU hR hP hY q)
     (derealizeSpaceIso_hom_comp G C hS hU hR hP hY q e g he)
-    (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
+    (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
       (realizationMap G C hS hU hR hP hY q))
     (derealizedObjectPoint G C hS hU hR hP hY q
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
         (realizationMap G C hS hU hR hP hY q)) Gr
       ((eqToHom Gr.objects_eq.symm).left.base y))
     ((pointsMap_derealizedObjectPoint_eq G C hS hU hR hP hY q u hK e v g _ _ Gr y hy).trans
@@ -272,9 +272,9 @@ containments for the fibre products of the restriction follow from those for `U`
 `AlgebraicGeometry.BigFppfSite.contains_pullback_left`. -/
 theorem exists_etale_separated_scheme_isStronglySplitAt
     (D : AlgebraicGeometry.Space.StrongSplittingSituation.{u})
-    (C : BigFppfSite.{u}) (hS : C.Contains D.S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left) (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u)))
     (hflat : AlgebraicGeometry.Flat D.groupoid.source.left)
     (hfp : AlgebraicGeometry.LocallyOfFinitePresentation D.groupoid.source.left) :
@@ -287,9 +287,9 @@ theorem exists_etale_separated_scheme_isStronglySplitAt
     nonempty_etaleStrongSplitting D C hS hU hR hP hK hflat hfp
   obtain ⟨Y, hY, q, e, hqet, he⟩ :=
     exists_etale_scheme_of_isRepresentable D.groupoid C hS hU hR hP U' hrep g hetale
-  have hA : C.Contains (pullback q D.groupoid.target).left :=
+  have hA : C.Contains (Limits.pullback q D.groupoid.target).left :=
     C.contains_pullback_left q D.groupoid.target hY hR
-  have hB : C.Contains (pullback D.groupoid.source q).left :=
+  have hB : C.Contains (Limits.pullback D.groupoid.source q).left :=
     C.contains_pullback_left D.groupoid.source q hR hY
   have hRA : C.Contains (AlgebraicGeometry.restrictionArrows D.groupoid q).left :=
     C.contains_pullback_left (pullback.snd q D.groupoid.target)

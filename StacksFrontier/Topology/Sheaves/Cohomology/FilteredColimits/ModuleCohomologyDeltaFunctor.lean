@@ -48,7 +48,7 @@ corepresents `secF R U` on `SheafOfModules R` itself, and
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open ModuleSheafCohomology
+open _root_.Stacks.ModuleSheafCohomology
 
 universe u
 
@@ -81,7 +81,7 @@ def sectionsCorepresentation :
 transporting the `δ`-functor structure of `Ext` along `sectionsCorepresentation`.  Its `δ` is the
 connecting map, and `DeltaFunctor.scδ₁_exact`/`scδ₂_exact` are the exactness of the resulting
 long sequence. -/
-def cohomologyDeltaFunctor : DeltaFunctor (SheafOfModules.{u} R) AddCommGrpCat.{u} :=
+def cohomologyDeltaFunctor : CategoryTheory.DeltaFunctor (SheafOfModules.{u} R) AddCommGrpCat.{u} :=
   selfDerivedDeltaFunctor (secF R U) _ (sectionsCorepresentation R U)
 
 /-- The components of `cohomologyDeltaFunctor` are the cohomology functors `H^n(U, -)`. -/

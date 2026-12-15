@@ -24,23 +24,25 @@ cochain complexes (`AlgebraicGeometry.Space.isLeftDerivedFunctor_derivedPullComp
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullbackDataTopos_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin Deformation.ComplexLift
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation.Artin Deformation.ComplexLift
   Stacks.TensorByBaseModule
 
 universe d u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section DerivedPull
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- Degreewise pullback of modules along `f` read on the homotopy category and localized,
@@ -118,8 +120,8 @@ section Retraction
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {k : Type u} [CommRing k] {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {toS : Spec (.of k) ⟶ S} {hk : B.Contains (Spec (.of k))} {V : SiteModule k B}
+variable {k : Type u} [CommRing k] {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {toS : AlgebraicGeometry.Spec (.of k) ⟶ S} {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} {V : SiteModule k B}
   {X X' : AlgebraicSpaces B S hS} {i : X ⟶ X'} (hi : IsThickeningHom B S hS i)
   {q : X' ⟶ X} (h : i ≫ q = 𝟙 X) {hq : yoneda.relativelyRepresentable q.hom}
   {p : X.obj ⟶ yoneda.obj (algebraOver k B S hS toS hk)}
@@ -255,12 +257,12 @@ section TestScheme
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentSituation
 
 variable (D : CoherentSituation B S hS) {T₀ T : SchemesOver D.Y}
-  {k : Type u} [CommRing k] {toS : Spec (.of k) ⟶ S} {hk : B.Contains (Spec (.of k))}
+  {k : Type u} [CommRing k] {toS : AlgebraicGeometry.Spec (.of k) ⟶ S} {hk : B.Contains (AlgebraicGeometry.Spec (.of k))}
   {V : SiteModule k B} {b : T₀ ⟶ T} {t : T ⟶ T₀}
   (hbt : b ≫ t = 𝟙 T₀) (hb : IsSquareZeroClosedImmersion B S hS b.left)
   (hT₀ : T₀.left = algebraOver k B S hS toS hk) (hT : T.left = squareZeroOver k B S hS toS V)
@@ -297,3 +299,4 @@ end TestScheme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

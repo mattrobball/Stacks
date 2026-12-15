@@ -61,13 +61,15 @@ left open.
 * [Stacks Project, Tag 05X3](https://stacks.math.columbia.edu/tag/05X3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -82,16 +84,16 @@ This is one direction of `AlgebraicGeometry.MorphismOfGerms.isFlat_ofSchemeHom_i
 here so that this file does not import the strict henselization theory on which the converse
 direction of that equivalence rests; the same statement already appears privately in
 `StacksFrontier/AlgebraicGeometry/Spaces/Thickenings/Flat.lean`. -/
-private theorem isFlat_ofSchemeHom_of_isFlatAt {U V : Scheme.{u}} (g : U ⟶ V) (x : U)
-    (hg : _root_.AlgebraicGeometry.IsFlatAt g.toLRSHom.toShHom x) :
+private theorem isFlat_ofSchemeHom_of_isFlatAt {U V : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ V) (x : U)
+    (hg : AlgebraicGeometry.IsFlatAt g.toLRSHom.toShHom x) :
     MorphismOfGerms.IsFlat (MorphismOfGerms.ofSchemeHom g x) := by
   refine ⟨⟨⊤, by simp, U.topIso.hom ≫ g, rfl⟩, rfl, ?_⟩
   change ((U.topIso.hom ≫ g).stalkMap ⟨x, by simp⟩).hom.Flat
   exact (congrArg (fun k => k.hom.Flat)
-    (Scheme.Hom.stalkMap_comp U.topIso.hom g ⟨x, by simp⟩)).mpr
-      (hg.comp (Flat.stalkMap U.topIso.hom ⟨x, by simp⟩))
+    (AlgebraicGeometry.Scheme.Hom.stalkMap_comp U.topIso.hom g ⟨x, by simp⟩)).mpr
+      (hg.comp (AlgebraicGeometry.Flat.stalkMap U.topIso.hom ⟨x, by simp⟩))
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Flatness at a point, read on charts -/
 
@@ -109,12 +111,12 @@ private theorem isFlatAt_iff_of_chart {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
 morphism of charts in a commuting square of étale charts over it. -/
 theorem isFlatAt_chart_iff {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (h : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (comm : a ≫ f = yoneda.map h ≫ b)
-    (p : FieldValuedPoint B S hS (yoneda.obj U)) (t : Spec (.of p.carrier)) :
+    (p : FieldValuedPoint B S hS (yoneda.obj U)) (t : AlgebraicGeometry.Spec (.of p.carrier)) :
     IsFlatAt B S hS (yoneda.map h) (p.class B S hS (yoneda.obj U)) ↔
       IsFlatAt B S hS f
         (pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U))) := by
@@ -130,7 +132,7 @@ of the underlying morphism of schemes at the corresponding scheme point. -/
 theorem isFlatAt_yoneda_iff (U V : BigFppfOver B S hS) (h : U ⟶ V)
     (p : FieldValuedPoint B S hS (yoneda.obj U)) :
     IsFlatAt B S hS (yoneda.map h) (p.class B S hS (yoneda.obj U)) ↔
-      _root_.AlgebraicGeometry.IsFlatAt
+      AlgebraicGeometry.IsFlatAt
         ((BigFppfOver.toScheme B S hS).map h).toLRSHom.toShHom (schemePoint B S hS U p) := by
   let c := etaleChartAtPointOfId B S hS U V h p (IsLocalRing.closedPoint p.carrier)
   exact (isFlatAt_iff_of_chart B S hS _ _ c).trans
@@ -139,12 +141,12 @@ theorem isFlatAt_yoneda_iff (U V : BigFppfOver B S hS) (h : U ⟶ V)
 /-- For a morphism of represented presheaves locally of finite presentation, the set of
 points of the source at which it is flat is open in the point topology of Stacks 03BX. -/
 theorem isOpen_setOf_isFlatAt_yoneda (U V : BigFppfOver B S hS) (h : U ⟶ V)
-    [LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h)] :
+    [AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h)] :
     IsOpen {u : points B S hS (yoneda.obj U) | IsFlatAt B S hS (yoneda.map h) u} :=
   (isOpen_yoneda_iff_isSchemeOpen B S hS U _).mpr
-    ⟨{z | _root_.AlgebraicGeometry.IsFlatAt
+    ⟨{z | AlgebraicGeometry.IsFlatAt
         ((BigFppfOver.toScheme B S hS).map h).toLRSHom.toShHom z},
-      _root_.AlgebraicGeometry.isOpen_setOf_isFlatAt _,
+      AlgebraicGeometry.isOpen_setOf_isFlatAt _,
       fun p => isFlatAt_yoneda_iff B S hS U V h p⟩
 
 /-! ### Openness of the flat locus -/
@@ -165,7 +167,7 @@ theorem isOpen_setOf_isFlatAt (hX : IsAlgebraicSpace B S hS X)
   obtain ⟨V, b, hbSurj, hbEtale⟩ := hY.exists_atlas
   obtain ⟨U, a, α, hcomm, haSurj, haEtale⟩ :=
     exists_surjective_etale_presentation_lift B S hS hX hY f V b hbSurj hbEtale
-  have _ : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map α) :=
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map α) :=
     hf U V a b α haEtale hbEtale hcomm.symm
   have hpre : {z : points B S hS (yoneda.obj U) | IsFlatAt B S hS (yoneda.map α) z} =
       pointsMap B S hS (yoneda.obj U) a ⁻¹' {x : points B S hS X | IsFlatAt B S hS f x} := by
@@ -204,3 +206,4 @@ theorem isOpen_setOf_isFlatAt_of_isLocallyOfFinitePresentation_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

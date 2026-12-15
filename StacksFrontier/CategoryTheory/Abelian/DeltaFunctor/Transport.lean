@@ -39,16 +39,18 @@ transport only use preadditivity of the source and the target.
 
 @[expose] public section
 
+namespace Stacks
 universe v v' u u'
 
 namespace CategoryTheory.DeltaFunctor
+open scoped _root_.CategoryTheory
 
-open Limits Category
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Category
 
 section OfIso
 
-variable {A : Type u} [Category.{v} A] [Preadditive A] {B : Type u'} [Category.{v'} B]
-  [Preadditive B] (D : DeltaFunctor A B) (G : ℕ → A ⥤ B) (e : ∀ n, D.functor n ≅ G n)
+variable {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Preadditive A] {B : Type u'} [CategoryTheory.Category.{v'} B]
+  [CategoryTheory.Preadditive B] (D : DeltaFunctor A B) (G : ℕ → A ⥤ B) (e : ∀ n, D.functor n ≅ G n)
 
 /-- **Transport of a cohomological δ-functor along degreewise isomorphisms.** Given a δ-functor
 `D` and natural isomorphisms `e n : Dⁿ ≅ Gⁿ`, this is the δ-functor whose component functors
@@ -58,7 +60,7 @@ morphism of `D`. Marked `implicit_reducible`, so that its component functors are
 @[implicit_reducible]
 def ofIso : DeltaFunctor A B where
   functor := G
-  additive := fun n ↦ Functor.additive_of_iso (e n)
+  additive := fun n ↦ CategoryTheory.Functor.additive_of_iso (e n)
   δ := fun {S} hS n ↦ (e n).inv.app S.X₃ ≫ D.δ hS n ≫ (e (n + 1)).hom.app S.X₁
   map_g_δ := fun {S} hS n ↦ by
     rw [← assoc, (e n).inv.naturality S.g, assoc, D.map_g_δ_assoc, zero_comp, comp_zero]
@@ -68,20 +70,20 @@ def ofIso : DeltaFunctor A B where
     have := D.mono_map_f hS
     have h : (G 0).map S.f
         = (e 0).inv.app S.X₁ ≫ (D.functor 0).map S.f ≫ (e 0).hom.app S.X₂ := by
-      rw [(e 0).hom.naturality S.f, Iso.inv_hom_id_app_assoc]
+      rw [(e 0).hom.naturality S.f, CategoryTheory.Iso.inv_hom_id_app_assoc]
     rw [h]
     infer_instance
   exact_map := fun {S} hS n ↦ by
-    have := Functor.additive_of_iso (e n)
-    exact ShortComplex.exact_of_iso (S.mapNatIso (e n)) (D.exact_map hS n)
+    have := CategoryTheory.Functor.additive_of_iso (e n)
+    exact CategoryTheory.ShortComplex.exact_of_iso (S.mapNatIso (e n)) (D.exact_map hS n)
   exact_δ₁ := fun {S} hS n ↦
-    ShortComplex.exact_of_iso
-      (ShortComplex.isoMk ((e n).app S.X₂) ((e n).app S.X₃) ((e (n + 1)).app S.X₁)
+    CategoryTheory.ShortComplex.exact_of_iso
+      (CategoryTheory.ShortComplex.isoMk ((e n).app S.X₂) ((e n).app S.X₃) ((e (n + 1)).app S.X₁)
         ((e n).hom.naturality S.g).symm ((e n).hom_inv_id_app_assoc S.X₃ _))
       (D.exact_δ₁ hS n)
   exact_δ₂ := fun {S} hS n ↦
-    ShortComplex.exact_of_iso
-      (ShortComplex.isoMk ((e n).app S.X₃) ((e (n + 1)).app S.X₁) ((e (n + 1)).app S.X₂)
+    CategoryTheory.ShortComplex.exact_of_iso
+      (CategoryTheory.ShortComplex.isoMk ((e n).app S.X₃) ((e (n + 1)).app S.X₁) ((e (n + 1)).app S.X₂)
         ((e n).hom_inv_id_app_assoc S.X₃ _) ((e (n + 1)).hom.naturality S.f).symm)
       (D.exact_δ₂ hS n)
   δ_naturality := fun {S T} hS hT φ n ↦ by
@@ -95,7 +97,7 @@ lemma ofIso_functor : (D.ofIso G e).functor = G := rfl
 /-- The connecting morphism of the transported δ-functor is the conjugate of the connecting
 morphism of the original one. Every consumer of `DeltaFunctor.ofIso` needs this. -/
 @[simp]
-lemma ofIso_δ {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ) :
+lemma ofIso_δ {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (n : ℕ) :
     (D.ofIso G e).δ hS n = (e n).inv.app S.X₃ ≫ D.δ hS n ≫ (e (n + 1)).hom.app S.X₁ :=
   rfl
 
@@ -104,7 +106,7 @@ the inverse of the transporting isomorphism `e n`. -/
 def ofIsoHom : D.ofIso G e ⟶ D where
   app n := (e n).inv
   comm := fun {S} hS n ↦ by
-    rw [ofIso_δ, assoc, assoc, Iso.hom_inv_id_app, comp_id]
+    rw [ofIso_δ, assoc, assoc, CategoryTheory.Iso.hom_inv_id_app, comp_id]
 
 /-- The degree-`n` component of `DeltaFunctor.ofIsoHom` is the inverse of `e n`. -/
 @[simp]
@@ -157,8 +159,8 @@ end OfIso
 
 section OfIsoSucc
 
-variable {A : Type u} [Category.{v} A] [Preadditive A] {B : Type u'} [Category.{v'} B]
-  [Preadditive B] (D : DeltaFunctor A B) (G : ℕ → A ⥤ B) (e₀ : D.functor 0 ≅ G 0)
+variable {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Preadditive A] {B : Type u'} [CategoryTheory.Category.{v'} B]
+  [CategoryTheory.Preadditive B] (D : DeltaFunctor A B) (G : ℕ → A ⥤ B) (e₀ : D.functor 0 ≅ G 0)
   (e : ∀ n : ℕ, D.functor (n + 1) ≅ G (n + 1))
 
 /-- The family of degreewise isomorphisms assembled from an isomorphism in degree zero and a
@@ -188,13 +190,13 @@ lemma ofIsoSucc_functor : (D.ofIsoSucc G e₀ e).functor = G := rfl
 
 /-- The degree-zero connecting morphism of `DeltaFunctor.ofIsoSucc`. -/
 @[simp]
-lemma ofIsoSucc_δ_zero {S : ShortComplex A} (hS : S.ShortExact) :
+lemma ofIsoSucc_δ_zero {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) :
     (D.ofIsoSucc G e₀ e).δ hS 0 = e₀.inv.app S.X₃ ≫ D.δ hS 0 ≫ (e 0).hom.app S.X₁ :=
   rfl
 
 /-- The positive-degree connecting morphisms of `DeltaFunctor.ofIsoSucc`. -/
 @[simp]
-lemma ofIsoSucc_δ_succ {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ) :
+lemma ofIsoSucc_δ_succ {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (n : ℕ) :
     (D.ofIsoSucc G e₀ e).δ hS (n + 1)
       = (e n).inv.app S.X₃ ≫ D.δ hS (n + 1) ≫ (e (n + 1)).hom.app S.X₁ :=
   rfl
@@ -212,8 +214,8 @@ end OfIsoSucc
 
 section RightDerived
 
-variable {A : Type u} [Category.{v} A] [Abelian A] [EnoughInjectives A] {B : Type u'}
-  [Category.{v'} B] [Abelian B]
+variable {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A] [CategoryTheory.EnoughInjectives A] {B : Type u'}
+  [CategoryTheory.Category.{v'} B] [CategoryTheory.Abelian B]
 
 /-- **A δ-functor whose positive-degree components are isomorphic to the right derived functors
 of its degree-zero component is universal.** The isomorphism-valued form of the corresponding
@@ -223,8 +225,9 @@ injective objects. -/
 theorem isUniversal_of_functor_iso_rightDerived (D : DeltaFunctor A B)
     (hD : ∀ n : ℕ, D.functor (n + 1) ≅ (D.functor 0).rightDerived (n + 1)) : D.IsUniversal :=
   isUniversal_of_isZero_injective D fun n I _ ↦
-    IsZero.of_iso (Functor.isZero_rightDerived_obj_injective_succ _ n I) ((hD n).app I)
+    IsZero.of_iso (CategoryTheory.Functor.isZero_rightDerived_obj_injective_succ _ n I) ((hD n).app I)
 
 end RightDerived
 
 end CategoryTheory.DeltaFunctor
+end Stacks

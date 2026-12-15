@@ -54,19 +54,21 @@ This file records both halves in one statement, in the namespace
 * [Stacks Project, Tag 0GHD](https://stacks.math.columbia.edu/tag/0GHD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionEqualizer
+open scoped _root_.AlgebraicGeometry
 
 open ContractionSituation
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0GHD, final conclusion, corrected.** In the situation of Stacks 0GH8, over a locally
 Noetherian scheme `S`, let `V` be a locally Noetherian scheme over `S` and `d` the data of Stacks
@@ -93,15 +95,15 @@ literal notion of solution of Situation 0GH8 (part 2, over any nonempty S); it h
 solutions whose open subspace U is the complement E ∖ T, the reading of condition (2) the \
 source's proof of 0GHB uses (part 1)"]
 theorem nonempty_iso_diagonalFibre_of_solution_and_not_forall
-    (hSN : IsLocallyNoetherian S) :
+    (hSN : AlgebraicGeometry.IsLocallyNoetherian S) :
     (∀ (c : ContractionSituation B S hS) (V : BigFppfOver B S hS)
-        (d : ContractionEqualizer c V) (hVN : IsLocallyNoetherian V.left.obj)
+        (d : ContractionEqualizer c V) (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj)
         (E : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
         (s : Solution (d.situation hVN) E),
         s.U = Space.openSubspaceOfPoints B V.left.obj V.left.property E s.Tᶜ →
           Nonempty (morOnLocallyNoetherian B V.left.obj V.left.property E ≅ d.diagonalFibre)) ∧
       (Nonempty S → ¬ ∀ (c : ContractionSituation B S hS) (V : BigFppfOver B S hS)
-        (d : ContractionEqualizer c V) (hVN : IsLocallyNoetherian V.left.obj)
+        (d : ContractionEqualizer c V) (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj)
         (E : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u),
         Solution (d.situation hVN) E →
           Nonempty (morOnLocallyNoetherian B V.left.obj V.left.property E ≅ d.diagonalFibre)) := by
@@ -112,3 +114,4 @@ theorem nonempty_iso_diagonalFibre_of_solution_and_not_forall
 end AlgebraicGeometry.Artin.ContractionEqualizer
 
 end
+end Stacks

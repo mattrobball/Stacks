@@ -130,7 +130,7 @@ theorem ι_image_basicOpen_eq_basicOpen_of_extension {Y : Scheme.{u}} (U : Y.Ope
 morphism onto an integral normal scheme. -/
 @[stacks 0BD5 "integral normal target case"]
 theorem isQuasiAffine_of_isFinite_surjective_of_isNormal {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsFinite f] [Surjective f] [IsIntegral Y] [IsNormal Y] [Scheme.IsQuasiAffine X] :
+    [IsFinite f] [Surjective f] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y] [Scheme.IsQuasiAffine X] :
     Scheme.IsQuasiAffine Y := by
   obtain ⟨x, hx⟩ := f.surjective (genericPoint Y)
   set C : Set X := irreducibleComponent x with hC
@@ -142,9 +142,9 @@ theorem isQuasiAffine_of_isFinite_surjective_of_isNormal {X Y : Scheme.{u}} (f :
     rw [hI, Scheme.IdealSheafData.coe_support_vanishingIdeal]; rfl
   have : IrreducibleSpace X' :=
     Subtype.irreducibleSpace (hsupport.symm ▸ isIrreducible_irreducibleComponent)
-  have : IsReduced X' :=
-    Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
-  have : IsIntegral X' :=
+  have : AlgebraicGeometry.IsReduced X' :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  have : AlgebraicGeometry.IsIntegral X' :=
     (isIntegral_iff_irreducibleSpace_and_isReduced X').2 ⟨inferInstance, inferInstance⟩
   have : IsFinite i := IsFinite.instOfIsClosedImmersion i
   have : IsFinite (i ≫ f) := IsFinite.instCompScheme i f

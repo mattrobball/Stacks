@@ -56,6 +56,7 @@ rather than over objects, since in a general filtered category it is the morphis
 target, that carries the information.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u u₁ u₂
@@ -63,6 +64,7 @@ universe v u u₁ u₂
 open CategoryTheory CategoryTheory.Limits
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {R : Type u} [CommRing R] {I : Type u₁} [Category.{u₂} I]
   {F : I ⥤ CommAlgCat.{v} R} {c : Cocone F}
@@ -299,3 +301,4 @@ end EventualKernel
 end CommAlgCat
 
 end
+end Stacks

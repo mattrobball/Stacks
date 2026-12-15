@@ -65,7 +65,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
 
 /-- **A sieve on an object of the small étale site of an integral normal scheme containing every
 morphism from an integral object is a covering sieve.** -/
@@ -89,7 +89,7 @@ theorem mem_smallEtaleTopology_of_forall_isIntegral {U : X.Etale} (S : Sieve U)
 def isIntegralEtale (X : Scheme.{u}) : ObjectProperty X.Etale :=
   fun U => AlgebraicGeometry.IsIntegral U.left
 
-omit [AlgebraicGeometry.IsIntegral X] [IsNormal X] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] in
 /-- An object of the small étale site satisfies `Stacks.EtaleCohomology.isIntegralEtale` if and
 only if its underlying scheme is integral. -/
 theorem isIntegralEtale_iff {U : X.Etale} :

@@ -59,13 +59,15 @@ image `φ^*Y` goes through
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The abstract shape of `AlgebraicGeometry.Space.spaceBaseDescent_structureSheaf`, at
 variables. -/
@@ -98,7 +100,7 @@ private theorem descend_unit_compatible_of_readings {CU CV : Type*} [Category CU
 
 section Unit
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The composition law of the identification `h^*𝒪 ≅ 𝒪` of Stacks 03LU**, in the direction of
 `AlgebraicGeometry.Space.modulePullbackCompHom`: for `f : X ⟶ Y` and `g : Y ⟶ Z`, the comparison
@@ -191,11 +193,11 @@ section Descent
 attribute [local irreducible] CategoryTheory.yoneda
 
 /-- The structure sheaf `𝒪_X` of an algebraic space, as a quasi-coherent `𝒪_X`-module. -/
-abbrev quasicoherentSheavesUnit {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+abbrev quasicoherentSheavesUnit {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (X : AlgebraicSpaces B S hS) : QuasicoherentSheaves.{u, u} B S hS X.obj X.property :=
-  ⟨SheafOfModules.unit (structureRingSheaf B S hS X), SheafOfModules.isQuasicoherentOnSite_unit _⟩
+  ⟨SheafOfModules.unit (structureRingSheaf B S hS X), Root.SheafOfModules.isQuasicoherentOnSite_unit _⟩
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (P : Presentation B S hS X.obj X.property)
   {M : (SheafOfModules.isQuasicoherent
     ((BigFppfOver.toScheme B S hS).obj P.U).ringCatSheaf).FullSubcategory}
@@ -354,3 +356,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -95,8 +95,8 @@ variable {T M N : Type u} [CommRing T] [AddCommGroup M] [Module T M] [AddCommGro
   [Module T N]
 
 /-- A module with a basis of `r` elements is finite locally free of rank `r`. -/
-theorem isFiniteLocallyFreeOfRank_of_basis {r : ℕ} (b : Module.Basis (Fin r) T M) :
-    Module.IsFiniteLocallyFreeOfRank T M r := by
+theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.isFiniteLocallyFreeOfRank_of_basis {r : ℕ} (b : Module.Basis (Fin r) T M) :
+    Stacks.Module.IsFiniteLocallyFreeOfRank T M r := by
   refine ⟨PUnit.{u + 1}, fun _ ↦ 1, ?_, fun _ ↦ ⟨?_⟩⟩
   · rw [show Set.range (fun _ : PUnit.{u + 1} ↦ (1 : T)) = {1} from Set.range_const,
       Ideal.span_singleton_one]
@@ -106,7 +106,7 @@ theorem isFiniteLocallyFreeOfRank_of_basis {r : ℕ} (b : Module.Basis (Fin r) T
 /-- **A linear map out of a free module of rank one has a kernel with zero annihilator exactly
 when it vanishes.** If `L` vanishes its kernel is free of rank one; conversely, for every linear
 form `φ` on the projective target, `φ (L e)` kills the kernel, `e` being the basis vector. -/
-theorem _root_.LinearMap.forall_smul_ker_eq_zero_iff [Module.Projective T N]
+theorem _root_.Stacks.LinearMap.forall_smul_ker_eq_zero_iff [Module.Projective T N]
     (b : Module.Basis (Fin 1) T M) (L : M →ₗ[T] N) :
     (∀ t : T, (∀ m ∈ LinearMap.ker L, t • m = 0) → t = 0) ↔ L = 0 := by
   have hm : ∀ m : M, b.repr m 0 • b 0 = m := fun m => by
@@ -125,14 +125,14 @@ theorem _root_.LinearMap.forall_smul_ker_eq_zero_iff [Module.Projective T N]
 
 /-- **A linear map out of a free module of rank at most one over a nonzero ring whose kernel has
 zero annihilator has a kernel free of rank one.** -/
-theorem _root_.LinearMap.isFiniteLocallyFreeOfRank_ker_of_forall_smul_eq_zero [Nontrivial T]
+theorem _root_.Stacks.LinearMap.isFiniteLocallyFreeOfRank_ker_of_forall_smul_eq_zero [Nontrivial T]
     [Module.Projective T N] {n : ℕ} (hn : n ≤ 1) (b : Module.Basis (Fin n) T M) (L : M →ₗ[T] N)
     (h : ∀ t : T, (∀ m ∈ LinearMap.ker L, t • m = 0) → t = 0) :
-    Module.IsFiniteLocallyFreeOfRank T (LinearMap.ker L) 1 := by
+    Stacks.Module.IsFiniteLocallyFreeOfRank T (LinearMap.ker L) 1 := by
   obtain rfl | rfl : n = 0 ∨ n = 1 := by omega
   · exact absurd (h 1 fun m _ => b.ext_elem fun i => i.elim0) one_ne_zero
-  · have hL := (LinearMap.forall_smul_ker_eq_zero_iff b L).1 h
-    exact isFiniteLocallyFreeOfRank_of_basis
+  · have hL := (Stacks.LinearMap.forall_smul_ker_eq_zero_iff b L).1 h
+    exact Stacks.AlgebraicGeometry.BottomRankStratum.isFiniteLocallyFreeOfRank_of_basis
       (b.map (LinearEquiv.ofTop _ (by rw [hL, LinearMap.ker_zero])).symm)
 
 end Ring
@@ -142,13 +142,13 @@ section Annihilator
 variable {Y : Scheme.{u}}
 
 /-- Membership in the annihilator of an `𝒪_Y`-module, in terms of sections over smaller opens. -/
-theorem mem_annihilatorSheaf_iff (F : Y.Modules) (U : Y.Opens) (r : Γ(Y, U)) :
+theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.mem_annihilatorSheaf_iff (F : Y.Modules) (U : Y.Opens) (r : Γ(Y, U)) :
     r ∈ (Stacks.SheafOfModules.annihilatorSheaf Y.toRingedSpace F).toSubmodule.obj (op U) ↔
       ∀ (V : Y.Opens) (hVU : V ≤ U) (m : Γ(F, V)), Y.presheaf.map (homOfLE hVU).op r • m = 0 :=
   ⟨fun h V hVU m => h (op V) (homOfLE hVU).op m, fun h V f m => h V.unop f.unop.le m⟩
 
 /-- A section of the structure sheaf vanishing on a neighbourhood of every point vanishes. -/
-theorem eq_zero_of_forall_exists_map_eq_zero (U : Y.Opens) (r : Γ(Y, U))
+theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.eq_zero_of_forall_exists_map_eq_zero (U : Y.Opens) (r : Γ(Y, U))
     (h : ∀ y ∈ U, ∃ (V : Y.Opens) (hVU : V ≤ U), y ∈ V ∧ Y.presheaf.map (homOfLE hVU).op r = 0) :
     r = 0 := by
   refine TopCat.Presheaf.section_ext Y.sheaf U r 0 fun y hy => ?_
@@ -157,7 +157,7 @@ theorem eq_zero_of_forall_exists_map_eq_zero (U : Y.Opens) (r : Γ(Y, U))
   rw [← Y.presheaf.germ_res_apply (homOfLE hVU) y hyV, hV, map_zero, map_zero]
 
 /-- An element of `R` killing an `R`-module `M` kills every section of `M~`. -/
-theorem tilde_smul_eq_zero {R : CommRingCat.{u}} (M : ModuleCat.{u} R) (t : R)
+theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.tilde_smul_eq_zero {R : CommRingCat.{u}} (M : ModuleCat.{u} R) (t : R)
     (ht : ∀ m : M, t • m = 0) (U : (Spec R).Opens) (x : Γ(tilde M, U)) : t • x = 0 := by
   apply Subtype.ext
   funext p
@@ -171,12 +171,12 @@ variable {T : CommRingCat.{u}} (w : Spec T ⟶ Y) [IsOpenImmersion w] {F : Y.Mod
 
 /-- An element of `T` killing `M` gives a section of the annihilator of `F` over the image of
 `Spec T`, when `F` restricts to `M~` on `Spec T`. -/
-theorem mem_annihilatorSheaf_of_smul_eq_zero (e : F.restrict w ≅ tilde M) (t : T)
+theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.mem_annihilatorSheaf_of_smul_eq_zero (e : F.restrict w ≅ tilde M) (t : T)
     (ht : ∀ m : M, t • m = 0) :
     (w.appIso ⊤).inv ((Scheme.ΓSpecIso T).inv t) ∈
       (Stacks.SheafOfModules.annihilatorSheaf Y.toRingedSpace F).toSubmodule.obj
         (op (w ''ᵁ ⊤)) := by
-  rw [mem_annihilatorSheaf_iff]
+  rw [Stacks.AlgebraicGeometry.BottomRankStratum.mem_annihilatorSheaf_iff]
   intro V hV m
   obtain ⟨V', rfl⟩ : ∃ V', w ''ᵁ V' = V := ⟨w ⁻¹ᵁ V, by
     rw [Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right]
@@ -194,11 +194,11 @@ theorem mem_annihilatorSheaf_of_smul_eq_zero (e : F.restrict w ≅ tilde M) (t :
     rw [hs, map_zero]
   apply (ConcreteCategory.bijective_of_isIso (e.hom.app V')).1
   rw [map_zero, Scheme.Modules.Hom.app_smul]
-  exact tilde_smul_eq_zero M t ht V' _
+  exact Stacks.AlgebraicGeometry.BottomRankStratum.tilde_smul_eq_zero M t ht V' _
 
 /-- A section of the annihilator of `F` over the image of `Spec T` kills `M`, when `F` restricts
 to `M~` on `Spec T`. -/
-theorem smul_eq_zero_of_mem_annihilatorSheaf (e : F.restrict w ≅ tilde M) (r : Γ(Y, w ''ᵁ ⊤))
+theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.smul_eq_zero_of_mem_annihilatorSheaf (e : F.restrict w ≅ tilde M) (r : Γ(Y, w ''ᵁ ⊤))
     (hr : r ∈ (Stacks.SheafOfModules.annihilatorSheaf Y.toRingedSpace F).toSubmodule.obj
       (op (w ''ᵁ ⊤))) (m : M) :
     (Scheme.ΓSpecIso T).hom ((w.appIso ⊤).hom r) • m = 0 := by
@@ -206,7 +206,7 @@ theorem smul_eq_zero_of_mem_annihilatorSheaf (e : F.restrict w ≅ tilde M) (r :
       ((Scheme.ΓSpecIso T).inv ((Scheme.ΓSpecIso T).hom ((w.appIso ⊤).hom r)))) := by
     simp
   let m' : Γ(F.restrict w, ⊤) := e.inv.app ⊤ (tilde.toOpen M ⊤ m)
-  have hx := (mem_annihilatorSheaf_iff F _ r).1 hr (w ''ᵁ ⊤) le_rfl
+  have hx := (Stacks.AlgebraicGeometry.BottomRankStratum.mem_annihilatorSheaf_iff F _ r).1 hr (w ''ᵁ ⊤) le_rfl
     ((F.restrictAppIso w ⊤).hom m')
   simp only [homOfLE_refl, op_id, CategoryTheory.Functor.map_id, ConcreteCategory.id_apply] at hx
   rw [hrt, ← Scheme.Modules.smul_restrictAppIso_hom_apply] at hx
@@ -229,7 +229,7 @@ variable {X : Scheme.{u}} {E : DerivedCategory X.Modules} {a : ℤ}
 
 /-- **Affine pieces over a chart.** Around a point of an open `U` whose image lies in a chart,
 there is an affine open inside `U` on which the morphism factors through the chart. -/
-theorem exists_affine_piece {Y : Scheme.{u}} (f : Y ⟶ X) (c : Chart E a) (U : Y.Opens) (y : Y)
+theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.exists_affine_piece {Y : Scheme.{u}} (f : Y ⟶ X) (c : Stacks.AlgebraicGeometry.BottomRankStratum.Chart E a) (U : Y.Opens) (y : Y)
     (hyU : y ∈ U) (hy : f.base y ∈ Set.range c.ι.base) :
     ∃ (T : CommRingCat.{u}) (w : Spec T ⟶ Y) (_ : IsOpenImmersion w) (ψ : c.R ⟶ T),
       y ∈ Set.range w.base ∧ w ''ᵁ ⊤ ≤ U ∧ w ≫ f = Spec.map ψ ≫ c.ι := by
@@ -252,10 +252,10 @@ theorem exists_affine_piece {Y : Scheme.{u}} (f : Y ⟶ X) (c : Chart E a) (U : 
 
 /-- On an affine piece over a chart, the bottom cohomology of the derived pullback restricts to the
 sheaf associated to the kernel of the base changed bottom differential. -/
-def chartPieceIso {Y : Scheme.{u}} (f : Y ⟶ X) (c : Chart E a) {T : CommRingCat.{u}}
+def _root_.Stacks.AlgebraicGeometry.BottomRankStratum.chartPieceIso {Y : Scheme.{u}} (f : Y ⟶ X) (c : Stacks.AlgebraicGeometry.BottomRankStratum.Chart E a) {T : CommRingCat.{u}}
     (w : Spec T ⟶ Y) [IsOpenImmersion w] (ψ : c.R ⟶ T) (h : w ≫ f = Spec.map ψ ≫ c.ι) :
-    (pullbackHomology E a f).restrict w ≅ tilde (c.kernel ψ) :=
-  (pullbackHomologyRestrictIso E a w f).symm ≪≫ eqToIso (by rw [h]) ≪≫ c.pullbackHomologyIso ψ
+    (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology E a f).restrict w ≅ tilde (c.kernel ψ) :=
+  (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomologyRestrictIso E a w f).symm ≪≫ eqToIso (by rw [h]) ≪≫ c.pullbackHomologyIso ψ
 
 end Pieces
 
@@ -265,22 +265,22 @@ variable {X : Scheme.{u}}
 
 /-- When `β_a ≤ 1` everywhere and `H^a(Lf^* E)` is finite locally free of rank one, the scalar
 action `𝒪_Y ⟶ SheafHom(H^a(Lf^* E), H^a(Lf^* E))` is a monomorphism. -/
-theorem mono_scalarAction_of_isFiniteLocallyFreeOfRank_one {E : DerivedCategory X.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.mono_scalarAction_of_isFiniteLocallyFreeOfRank_one {E : DerivedCategory X.Modules}
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E) {a : ℤ} (b : ℤ)
     (htor : Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace E a b)
-    (hβ : ∀ x : X, DerivedFibreBetti.derivedFiberBetti X E
-      (Scheme.Modules.isPseudoCoherent_of_isPerfect E hE) a x ≤ 1)
+    (hβ : ∀ x : X, Stacks.AlgebraicGeometry.DerivedFibreBetti.derivedFiberBetti X E
+      (Stacks.AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_of_isPerfect E hE) a x ≤ 1)
     {Y : Scheme.{u}} (f : Y ⟶ X)
-    (hF : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (pullbackHomology E a f) 1) :
-    Mono (Stacks.SheafOfModules.scalarAction Y.toRingedSpace (pullbackHomology E a f)
+    (hF : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology E a f) 1) :
+    Mono (Stacks.SheafOfModules.scalarAction Y.toRingedSpace (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology E a f)
       (Stacks.Cohomology.SheafHomComplex.sheafHom Y.sheaf _ _)) := by
   refine (Stacks.SheafOfModules.mono_scalarAction_iff _ _ _).2 fun U s hs => ?_
   let U' : Y.Opens := U.unop
-  have hf : IsUniversallyFreeBottom E a 1 f :=
-    isUniversallyFreeBottom_of_isFiniteLocallyFreeOfRank 1 hE b htor hβ f hF
-  refine eq_zero_of_forall_exists_map_eq_zero U' s fun y hy => ?_
+  have hf : Stacks.AlgebraicGeometry.BottomRankStratum.IsUniversallyFreeBottom E a 1 f :=
+    Stacks.AlgebraicGeometry.BottomRankStratum.isUniversallyFreeBottom_of_isFiniteLocallyFreeOfRank 1 hE b htor hβ f hF
+  refine Stacks.AlgebraicGeometry.BottomRankStratum.eq_zero_of_forall_exists_map_eq_zero U' s fun y hy => ?_
   obtain ⟨T, w, hw, c, ψ, hyw, hwf, hd, ⟨eM⟩⟩ :=
-    exists_piece hE b htor (U'.ι ≫ f) (hf.comp _) ⟨y, hy⟩
+    Stacks.AlgebraicGeometry.BottomRankStratum.exists_piece hE b htor (U'.ι ≫ f) (hf.comp _) ⟨y, hy⟩
   let w' := w ≫ U'.ι
   have hle : w' ''ᵁ ⊤ ≤ U' := by
     simpa only [w', Scheme.Hom.comp_image] using U'.ι_image_le _
@@ -292,16 +292,16 @@ theorem mono_scalarAction_of_isFiniteLocallyFreeOfRank_one {E : DerivedCategory 
     rfl
   have hmem : Y.presheaf.map (homOfLE hle).op s ∈
       (Stacks.SheafOfModules.annihilatorSheaf Y.toRingedSpace
-        (pullbackHomology E a f)).toSubmodule.obj (op (w' ''ᵁ ⊤)) := by
-    rw [mem_annihilatorSheaf_iff]
+        (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology E a f)).toSubmodule.obj (op (w' ''ᵁ ⊤)) := by
+    rw [Stacks.AlgebraicGeometry.BottomRankStratum.mem_annihilatorSheaf_iff]
     intro V hV m
     rw [← ConcreteCategory.comp_apply, ← Functor.map_comp]
-    exact (mem_annihilatorSheaf_iff _ U' s).1 hs V (hV.trans hle) m
+    exact (Stacks.AlgebraicGeometry.BottomRankStratum.mem_annihilatorSheaf_iff _ U' s).1 hs V (hV.trans hle) m
   have hw'f : w' ≫ f = Spec.map ψ ≫ c.ι := by
     simpa only [w', Category.assoc] using hwf
-  have ht := smul_eq_zero_of_mem_annihilatorSheaf w' (chartPieceIso f c w' ψ hw'f) _ hmem
+  have ht := Stacks.AlgebraicGeometry.BottomRankStratum.smul_eq_zero_of_mem_annihilatorSheaf w' (Stacks.AlgebraicGeometry.BottomRankStratum.chartPieceIso f c w' ψ hw'f) _ hmem
   let := ψ.hom.toAlgebra
-  have ht0 := (LinearMap.forall_smul_ker_eq_zero_iff
+  have ht0 := (Stacks.LinearMap.forall_smul_ker_eq_zero_iff
     ((Module.Basis.ofEquivFun eM).baseChange T) (c.d.hom.baseChange T)).2
     (congrArg ModuleCat.Hom.hom hd) _ fun m hm => congrArg Subtype.val (ht ⟨m, hm⟩)
   rw [← Iso.hom_inv_id_apply (w'.appIso ⊤) (Y.presheaf.map (homOfLE hle).op s),
@@ -310,36 +310,36 @@ theorem mono_scalarAction_of_isFiniteLocallyFreeOfRank_one {E : DerivedCategory 
 /-- When `β_a ≤ 1` everywhere and the scalar action
 `𝒪_Y ⟶ SheafHom(H^a(Lf^* E), H^a(Lf^* E))` is a monomorphism, `H^a(Lf^* E)` is finite locally
 free of rank one. -/
-theorem isFiniteLocallyFreeOfRank_one_of_mono_scalarAction {E : DerivedCategory X.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.isFiniteLocallyFreeOfRank_one_of_mono_scalarAction {E : DerivedCategory X.Modules}
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E) {a : ℤ} (b : ℤ)
     (htor : Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace E a b)
-    (hβ : ∀ x : X, DerivedFibreBetti.derivedFiberBetti X E
-      (Scheme.Modules.isPseudoCoherent_of_isPerfect E hE) a x ≤ 1)
+    (hβ : ∀ x : X, Stacks.AlgebraicGeometry.DerivedFibreBetti.derivedFiberBetti X E
+      (Stacks.AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_of_isPerfect E hE) a x ≤ 1)
     {Y : Scheme.{u}} (f : Y ⟶ X)
-    (hm : Mono (Stacks.SheafOfModules.scalarAction Y.toRingedSpace (pullbackHomology E a f)
+    (hm : Mono (Stacks.SheafOfModules.scalarAction Y.toRingedSpace (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology E a f)
       (Stacks.Cohomology.SheafHomComplex.sheafHom Y.sheaf _ _))) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (pullbackHomology E a f) 1 := by
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology E a f) 1 := by
   have hann := (Stacks.SheafOfModules.mono_scalarAction_iff _ _ _).1 hm
-  rw [← Scheme.Modules.isFiniteLocallyFreeOfRank_iff]
-  refine isFiniteLocallyFreeOfRank_of_forall_exists_openImmersion _ 1 fun y => ?_
-  let c := chartAt hE b htor (f.base y)
+  rw [← Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff]
+  refine Stacks.AlgebraicGeometry.BottomRankStratum.isFiniteLocallyFreeOfRank_of_forall_exists_openImmersion _ 1 fun y => ?_
+  let c := Stacks.AlgebraicGeometry.BottomRankStratum.chartAt hE b htor (f.base y)
   obtain ⟨T, w, hw, ψ, hyw, -, hwf⟩ :=
-    exists_affine_piece f c ⊤ y trivial (mem_range_chartAt hE b htor _)
+    Stacks.AlgebraicGeometry.BottomRankStratum.exists_affine_piece f c ⊤ y trivial (Stacks.AlgebraicGeometry.BottomRankStratum.mem_range_chartAt hE b htor _)
   refine ⟨Spec T, w, hw, hyw, ?_⟩
   obtain ⟨p, -⟩ := hyw
   have : Nontrivial T := PrimeSpectrum.nontrivial p
-  obtain ⟨eM⟩ := nonempty_chartAt_X_equiv hE b htor (f.base y) a
+  obtain ⟨eM⟩ := Stacks.AlgebraicGeometry.BottomRankStratum.nonempty_chartAt_X_equiv hE b htor (f.base y) a
   let := ψ.hom.toAlgebra
-  have hFLF : Module.IsFiniteLocallyFreeOfRank T (LinearMap.ker (c.d.hom.baseChange T)) 1 := by
-    refine LinearMap.isFiniteLocallyFreeOfRank_ker_of_forall_smul_eq_zero (hβ _)
+  have hFLF : Stacks.Module.IsFiniteLocallyFreeOfRank T (LinearMap.ker (c.d.hom.baseChange T)) 1 := by
+    refine Stacks.LinearMap.isFiniteLocallyFreeOfRank_ker_of_forall_smul_eq_zero (hβ _)
       ((Module.Basis.ofEquivFun eM).baseChange T) _ fun t ht => ?_
-    have h0 := hann _ _ (mem_annihilatorSheaf_of_smul_eq_zero w (chartPieceIso f c w ψ hwf) t
+    have h0 := hann _ _ (Stacks.AlgebraicGeometry.BottomRankStratum.mem_annihilatorSheaf_of_smul_eq_zero w (Stacks.AlgebraicGeometry.BottomRankStratum.chartPieceIso f c w ψ hwf) t
       fun m => Subtype.ext (ht m.val m.property))
     exact (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso T).inv).1
       (((ConcreteCategory.bijective_of_isIso (w.appIso ⊤).inv).1
         (h0.trans (map_zero _).symm)).trans (map_zero _).symm)
   exact ((c.isFiniteLocallyFreeOfRank_pullbackHomology_iff ψ 1).2 hFLF).of_iso
-    (eqToIso (by rw [hwf]) ≪≫ pullbackHomologyRestrictIso E a w f)
+    (eqToIso (by rw [hwf]) ≪≫ Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomologyRestrictIso E a w f)
 
 /-- **The bottom rank stratum of a perfect complex.** Let `E` be perfect of Tor amplitude in
 `[a, b]` and `r` a natural number. There is a locally closed immersion `j : Z ⟶ X` with
@@ -351,25 +351,25 @@ a closed immersion, a morphism `f` factors through `Z` exactly when `H^a(Lf^* E)
 locally free of rank `r`, and, when `r = 1`, exactly when the scalar action
 `𝒪_Y ⟶ SheafHom(H^a(Lf^* E), H^a(Lf^* E))` is a monomorphism. -/
 @[stacks 0BDL]
-theorem exists_isBottomRankStratum (E : DerivedCategory X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.BottomRankStratum.exists_isBottomRankStratum (E : DerivedCategory X.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E) (a b : ℤ)
     (htor : Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace E a b) (r : ℕ) :
-    ∃ (Z : Scheme.{u}) (j : Z ⟶ X), IsBottomRankStratum E a r j ∧ FinitePresentation j ∧
-      (∀ (Y : Scheme.{u}) (g : Y ⟶ Z), Nonempty (pullbackHomology E a (g ≫ j) ≅
-        (Scheme.Modules.pullback g).obj (pullbackHomology E a j))) ∧
-      ((∀ x : X, DerivedFibreBetti.derivedFiberBetti X E
-          (Scheme.Modules.isPseudoCoherent_of_isPerfect E hE) a x ≤ r) →
+    ∃ (Z : Scheme.{u}) (j : Z ⟶ X), Stacks.AlgebraicGeometry.BottomRankStratum.IsBottomRankStratum E a r j ∧ Stacks.AlgebraicGeometry.FinitePresentation j ∧
+      (∀ (Y : Scheme.{u}) (g : Y ⟶ Z), Nonempty (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology E a (g ≫ j) ≅
+        (Scheme.Modules.pullback g).obj (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology E a j))) ∧
+      ((∀ x : X, Stacks.AlgebraicGeometry.DerivedFibreBetti.derivedFiberBetti X E
+          (Stacks.AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_of_isPerfect E hE) a x ≤ r) →
         IsClosedImmersion j ∧
         (∀ (Y : Scheme.{u}) (f : Y ⟶ X), (∃ g : Y ⟶ Z, g ≫ j = f) ↔
-          SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (pullbackHomology E a f) r) ∧
+          Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology E a f) r) ∧
         (r = 1 → ∀ (Y : Scheme.{u}) (f : Y ⟶ X), (∃ g : Y ⟶ Z, g ≫ j = f) ↔
-          Mono (Stacks.SheafOfModules.scalarAction Y.toRingedSpace (pullbackHomology E a f)
+          Mono (Stacks.SheafOfModules.scalarAction Y.toRingedSpace (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology E a f)
             (Stacks.Cohomology.SheafHomComplex.sheafHom Y.sheaf _ _)))) := by
-  obtain ⟨Z, j, hmono, hj⟩ := exists_mono_factorsThrough_iff (E := E) (a := a) r hE b htor
-  have hjF : IsUniversallyFreeBottom E a r j := (hj Z j).1 ⟨𝟙 _, Category.id_comp _⟩
+  obtain ⟨Z, j, hmono, hj⟩ := Stacks.AlgebraicGeometry.BottomRankStratum.exists_mono_factorsThrough_iff (E := E) (a := a) r hE b htor
+  have hjF : Stacks.AlgebraicGeometry.BottomRankStratum.IsUniversallyFreeBottom E a r j := (hj Z j).1 ⟨𝟙 _, Category.id_comp _⟩
   have hprop := fun (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTarget P]
-      (h : ∀ x : X, P ((chartAt hE b htor x).stratum r).hom) =>
-    prop_of_forall_chartAt r hE b htor P j hj h
+      (h : ∀ x : X, P ((Stacks.AlgebraicGeometry.BottomRankStratum.chartAt hE b htor x).stratum r).hom) =>
+    Stacks.AlgebraicGeometry.BottomRankStratum.prop_of_forall_chartAt r hE b htor P j hj h
   have hLFP : IsZariskiLocalAtTarget @LocallyOfFinitePresentation.{u} :=
     @HasRingHomProperty.instIsZariskiLocalAtTarget @LocallyOfFinitePresentation _
       instHasRingHomPropertyLocallyOfFinitePresentationFinitePresentation
@@ -379,26 +379,26 @@ theorem exists_isBottomRankStratum (E : DerivedCategory X.Modules)
   have hQS : IsZariskiLocalAtTarget @QuasiSeparated.{u} :=
     @HasAffineProperty.instIsZariskiLocalAtTarget @QuasiSeparated _
       instHasAffinePropertyQuasiSeparatedQuasiSeparatedSpaceCarrierCarrierCommRingCat
-  refine ⟨Z, j, ⟨hprop @IsImmersion fun x => isImmersion_fittingRankStratum _ r, hjF.self, hj⟩,
+  refine ⟨Z, j, ⟨hprop @IsImmersion fun x => Stacks.AlgebraicGeometry.isImmersion_fittingRankStratum _ r, hjF.self, hj⟩,
     ⟨@hprop @LocallyOfFinitePresentation hLFP fun x =>
-        (finitePresentation_fittingRankStratum _ r).1,
-      @hprop @QuasiCompact hQC fun x => (finitePresentation_fittingRankStratum _ r).2.1,
-      @hprop @QuasiSeparated hQS fun x => (finitePresentation_fittingRankStratum _ r).2.2⟩,
-    fun Y g => nonempty_pullbackHomology_comp_iso_of_isUniversallyFreeBottom hE b htor j hjF g,
+        (Stacks.AlgebraicGeometry.finitePresentation_fittingRankStratum _ r).1,
+      @hprop @QuasiCompact hQC fun x => (Stacks.AlgebraicGeometry.finitePresentation_fittingRankStratum _ r).2.1,
+      @hprop @QuasiSeparated hQS fun x => (Stacks.AlgebraicGeometry.finitePresentation_fittingRankStratum _ r).2.2⟩,
+    fun Y g => Stacks.AlgebraicGeometry.BottomRankStratum.nonempty_pullbackHomology_comp_iso_of_isUniversallyFreeBottom hE b htor j hjF g,
     fun hβ => ?_⟩
   have hab : ∀ (Y : Scheme.{u}) (f : Y ⟶ X), (∃ g : Y ⟶ Z, g ≫ j = f) ↔
-      SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (pullbackHomology E a f) r := by
+      Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Stacks.AlgebraicGeometry.BottomRankStratum.pullbackHomology E a f) r := by
     intro Y f
     rw [hj]
-    exact ⟨IsUniversallyFreeBottom.self,
-      isUniversallyFreeBottom_of_isFiniteLocallyFreeOfRank r hE b htor hβ f⟩
+    exact ⟨Stacks.AlgebraicGeometry.BottomRankStratum.IsUniversallyFreeBottom.self,
+      Stacks.AlgebraicGeometry.BottomRankStratum.isUniversallyFreeBottom_of_isFiniteLocallyFreeOfRank r hE b htor hβ f⟩
   refine ⟨hprop @IsClosedImmersion fun x =>
-      isClosedImmersion_fittingRankStratum_of_isGeneratedByNear _ r fun y =>
-        ((chartAt hE b htor x).isGeneratedByNear_dualCoker_iff _ r y).2 (hβ _), hab, ?_⟩
+      Stacks.AlgebraicGeometry.BottomRankStratum.isClosedImmersion_fittingRankStratum_of_isGeneratedByNear _ r fun y =>
+        ((Stacks.AlgebraicGeometry.BottomRankStratum.chartAt hE b htor x).isGeneratedByNear_dualCoker_iff _ r y).2 (hβ _), hab, ?_⟩
   rintro rfl Y f
   rw [hab]
-  exact ⟨mono_scalarAction_of_isFiniteLocallyFreeOfRank_one hE b htor hβ f,
-    isFiniteLocallyFreeOfRank_one_of_mono_scalarAction hE b htor hβ f⟩
+  exact ⟨Stacks.AlgebraicGeometry.BottomRankStratum.mono_scalarAction_of_isFiniteLocallyFreeOfRank_one hE b htor hβ f,
+    Stacks.AlgebraicGeometry.BottomRankStratum.isFiniteLocallyFreeOfRank_one_of_mono_scalarAction hE b htor hβ f⟩
 
 end Main
 

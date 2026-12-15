@@ -33,10 +33,11 @@ covering. This file states that comparison for bounded below `E`.
 * [The Stacks Project, Definition 15.82.4 (065I)](https://stacks.math.columbia.edu/tag/065I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry
 
@@ -44,14 +45,14 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- For a compatible pair of affine opens `U ⊆ f ⁻¹ᵁ V`, the complex of `Γ(X, U)`-modules
 `RΓ(U, E)` is `m`-pseudo-coherent relative to `Γ(S, V)`, where `Γ(X, U)` is a finite type
 `Γ(S, V)`-algebra through `f`. -/
-public abbrev Scheme.Hom.DerivedSectionsPseudoCoherentOn [LocallyOfFiniteType f]
-    (E : DerivedCategory.Plus X.Modules) (m : ℤ) {U : X.Opens} (hU : IsAffineOpen U)
-    {V : S.Opens} (hV : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V) : Prop :=
+public abbrev Scheme.Hom.DerivedSectionsPseudoCoherentOn [AlgebraicGeometry.LocallyOfFiniteType f]
+    (E : DerivedCategory.Plus X.Modules) (m : ℤ) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V) : Prop :=
   letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
   letI : Algebra.FiniteType Γ(S, V) Γ(X, U) := algebraFiniteType_appLE f U hU V hV e
   PseudoCoherence.IsRelativelyPseudoCoherentFrom (R := Γ(S, V)) (A := Γ(X, U))
@@ -68,7 +69,7 @@ following three conditions are equivalent:
    for each member `U` of the latter;
 3. `RΓ(U, E)` is `m`-pseudo-coherent relative to `Γ(S, V)` for *every* compatible pair of affine
    opens `U ⊆ f ⁻¹ᵁ V`. -/
-public abbrev DerivedSectionsPseudoCoherentComparison [LocallyOfFiniteType f]
+public abbrev DerivedSectionsPseudoCoherentComparison [AlgebraicGeometry.LocallyOfFiniteType f]
     (E : DerivedCategory.Plus X.Modules)
     (_hE : ∀ i : ℤ,
       ((DerivedCategory.Plus.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
@@ -80,27 +81,28 @@ public abbrev DerivedSectionsPseudoCoherentComparison [LocallyOfFiniteType f]
         ∀ i, ∃ (κ : Type u) (U : κ → X.affineOpens),
           (⨆ j, (U j : X.Opens)) = f ⁻¹ᵁ (V i).val ∧
             ∀ j, ∃ h : (U j).val ≤ f ⁻¹ᵁ (V i).val,
-              f.DerivedSectionsPseudoCoherentOn E m (U j).property (V i).property h,
-    ∀ (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens) (hV : IsAffineOpen V)
-      (e : U ≤ f ⁻¹ᵁ V), f.DerivedSectionsPseudoCoherentOn E m hU hV e]
+              (AlgebraicGeometry.Scheme.Hom.DerivedSectionsPseudoCoherentOn f E m (U j).property (V i).property h),
+    ∀ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
+      (e : U ≤ f ⁻¹ᵁ V), (AlgebraicGeometry.Scheme.Hom.DerivedSectionsPseudoCoherentOn f E m hU hV e)]
 
 /-- If the derived sections `RΓ(U, E)` are `m`-pseudo-coherent relative to `Γ(S, V)` for every
 compatible pair of affine opens, then this holds on an affine open covering: all the affine opens
 of `S`, and over each of them all the affine opens of `X` contained in its inverse image. -/
-public theorem exists_affineCover_derivedSectionsPseudoCoherentOn [LocallyOfFiniteType f]
+public theorem exists_affineCover_derivedSectionsPseudoCoherentOn [AlgebraicGeometry.LocallyOfFiniteType f]
     (E : DerivedCategory.Plus X.Modules) (m : ℤ)
-    (h : ∀ (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens) (hV : IsAffineOpen V)
-      (e : U ≤ f ⁻¹ᵁ V), f.DerivedSectionsPseudoCoherentOn E m hU hV e) :
+    (h : ∀ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
+      (e : U ≤ f ⁻¹ᵁ V), (AlgebraicGeometry.Scheme.Hom.DerivedSectionsPseudoCoherentOn f E m hU hV e)) :
     ∃ (ι : Type u) (V : ι → S.affineOpens),
       (⨆ i, (V i : S.Opens)) = ⊤ ∧
         ∀ i, ∃ (κ : Type u) (U : κ → X.affineOpens),
           (⨆ j, (U j : X.Opens)) = f ⁻¹ᵁ (V i).val ∧
             ∀ j, ∃ h : (U j).val ≤ f ⁻¹ᵁ (V i).val,
-              f.DerivedSectionsPseudoCoherentOn E m (U j).property (V i).property h :=
-  ⟨S.affineOpens, id, iSup_affineOpens_eq_top S, fun V ↦
+              (AlgebraicGeometry.Scheme.Hom.DerivedSectionsPseudoCoherentOn f E m (U j).property (V i).property h) :=
+  ⟨S.affineOpens, id, AlgebraicGeometry.iSup_affineOpens_eq_top S, fun V ↦
     ⟨{U : X.affineOpens // U.val ≤ f ⁻¹ᵁ (V : S.Opens)}, fun U ↦ U.val,
       iSup_affineOpens_subtype_eq _, fun U ↦ ⟨U.property, h _ U.val.property _ V.property _⟩⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

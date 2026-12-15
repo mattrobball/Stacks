@@ -40,13 +40,15 @@ No `@[stacks]` attribute is attached: the tag is an input to [Stacks, Tag 0BHY] 
 * [Stacks Project, Tag 0B4U](https://stacks.math.columbia.edu/tag/0B4U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0B4U].** Let `p` be a prime number, `R` a complete regular local ring of
 dimension two and characteristic `p`, and `A` a Noetherian complete local normal domain, finite
@@ -73,8 +75,8 @@ theorem isReductionToRationalSingularitiesPossible_of_inseparable (p : ℕ) [Fac
   obtain ⟨c, hc, hdata⟩ := PuncturedRestriction.exists_frobeniusData p R A hR hins
   refine isReductionToRationalSingularitiesPossible_of_forall_smul_eq_zero R A hRN hAN hR hdimA
     c hc fun X Y _ _ f g π hf hg hπ hπs hcomm x => ?_
-  have : IsIntegral X := hf.source_isIntegral
-  have : IsIntegral Y := hg.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral Y := hg.source_isIntegral
   obtain ⟨hchar, hpow, n, b, β, θ, Θ, hΘ, hid⟩ := hdata X Y f g π hf hg hcomm
   exact smul_firstCohomology_eq_zero_of_frobenius R A hdimA f g π hg hcomm
     (isZero_hgroup_of_isModification_of_isRegularLocalRing R hR f hf) p hpow c b β θ Θ hΘ hid x
@@ -82,3 +84,4 @@ theorem isReductionToRationalSingularitiesPossible_of_inseparable (p : ℕ) [Fac
 end AlgebraicGeometry
 
 end
+end Stacks

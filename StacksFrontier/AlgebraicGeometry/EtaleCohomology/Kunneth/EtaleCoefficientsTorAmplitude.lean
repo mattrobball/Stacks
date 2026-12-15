@@ -67,17 +67,17 @@ universe u
 
 namespace Stacks.SheafOfModules.DerivedTensorProduct
 
-open HomologicalComplex ComplexShape StacksDraft.StupidTruncation
+open _root_.HomologicalComplex _root_.ComplexShape StacksDraft.StupidTruncation
 
 section StupidTruncation
 
-variable {X : RingedSite.{u, u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
 
 /-- **A stupid truncation of a complex of flat modules has flat terms**: each of its terms is a
 term of the complex or zero. -/
 theorem isFlat_stupidTrunc_X {ι : Type*} {c : ComplexShape ι} (e : c.Embedding (.up ℤ))
     [e.IsRelIff]
-    (K : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ)
     (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) (K.X i))
     (i : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) ((K.stupidTrunc e).X i) := by
@@ -91,7 +91,7 @@ variable [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCom
 
 /-- **A quotient stupid truncation `σ^{≤N}K` of a complex of flat modules is K-flat**: it is a
 bounded above complex of flat modules (Stacks 06YQ). -/
-theorem isKFlat_stupidTruncLE (K : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ)
+theorem isKFlat_stupidTruncLE (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ)
     (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) (K.X i))
     (N : ℤ) : Stacks.SheafOfModules.IsKFlat X.O (K.stupidTrunc (embeddingUpIntLE N)) :=
   Stacks.SheafOfModules.kFlat_of_boundedAbove_of_flat X.O _ ⟨N, inferInstance⟩
@@ -100,7 +100,7 @@ theorem isKFlat_stupidTruncLE (K : CochainComplex (RingedSite.Modules.{u, u, u} 
 /-- **A stupid truncation `σ^{≥N}K` of a K-flat complex of flat modules is K-flat**: in the short
 exact sequence `0 ⟶ σ^{≥N}K ⟶ K ⟶ σ^{≤N-1}K ⟶ 0` the other two terms are K-flat and the third has
 flat terms (Stacks 0G7B). -/
-theorem isKFlat_stupidTruncGE (K : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ)
+theorem isKFlat_stupidTruncGE (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ)
     (hK : Stacks.SheafOfModules.IsKFlat X.O K)
     (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) (K.X i))
     (N : ℤ) : Stacks.SheafOfModules.IsKFlat X.O (K.stupidTrunc (embeddingUpIntGE N)) :=
@@ -215,7 +215,7 @@ theorem hasTorAmplitudeGE_singleFunctor_obj
     (Stacks.SheafOfModules.kFlat_of_boundedAbove_of_flat _ _ ⟨k, inferInstance⟩ hflat)
     (fun i hi => HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) k M i (by omega))
 
-open HomologicalComplex ComplexShape in
+open _root_.HomologicalComplex _root_.ComplexShape in
 /-- **The stupid truncation `σ^{≥N}K` of a K-flat complex of flat sheaves of `Λ̲`-modules has Tor
 amplitude in `[N, ∞]`.** -/
 theorem hasTorAmplitudeGE_Q_obj_stupidTruncGE

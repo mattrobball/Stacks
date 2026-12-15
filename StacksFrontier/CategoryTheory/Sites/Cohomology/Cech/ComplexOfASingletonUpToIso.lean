@@ -59,7 +59,7 @@ universe w v v' u u'
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local implicit_reducible] cechFormalCoproduct cechFormalCoproductMap
   CategoryTheory.PreZeroHypercover.singleton
@@ -70,8 +70,8 @@ variable {C : Type u} [Category.{v} C] [HasFiniteWidePullbacks C] {U X Y : C}
 /-- An isomorphism over `U` between the covering objects of two one-member coverings of `U`,
 read as a morphism of families over `𝟙 U`. -/
 noncomputable def singletonHomOver (ε : Over.mk h₁ ≅ Over.mk h₂) :
-    (PreZeroHypercover.singleton.{w} h₁).HomOver
-      (PreZeroHypercover.singleton.{w} h₂) (𝟙 U) where
+    (CategoryTheory.PreZeroHypercover.HomOver (PreZeroHypercover.singleton.{w} h₁)
+      (PreZeroHypercover.singleton.{w} h₂) (𝟙 U)) where
   s₀ _ := PUnit.unit
   h₀ _ := ε.hom.left
   w₀ _ := (Over.w ε.hom).trans (Category.comp_id h₁).symm

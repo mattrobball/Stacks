@@ -112,6 +112,7 @@ Nothing here touches the residual recorded in `SmallSite/CompleteComparison.lean
 * [Stacks Project, Tag 08TC](https://stacks.math.columbia.edu/tag/08TC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -124,7 +125,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w w' w'' u
 
@@ -323,7 +324,7 @@ def pAdicLevelStepDerivedGlobalSectionsMap {m e : ℕ} (hm : IsPAdicLevel I γ p
       ((DerivedCategory.Plus.singleFunctor _ 0).obj
         ((pAdicLevelSheafRestriction I γ p he X toCF hX).obj F)) ≫
     (derivedGlobalSectionsFunctor (pAdicLevelSituation I γ p hm X toCF hX)).map
-      ((Functor.rightDerivedFunctorPlusObjSingleIso
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusObjSingleIso
           (pAdicLevelStepSheafRestriction I γ p hm he hme X toCF hX)
           ((pAdicLevelSheafRestriction I γ p he X toCF hX).obj F)).hom ≫
         (DerivedCategory.Plus.singleFunctor _ 0).map
@@ -428,3 +429,4 @@ end Level
 end Crystalline
 
 end
+end Stacks

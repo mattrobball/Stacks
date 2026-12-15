@@ -345,11 +345,11 @@ a section on a test scheme `g : T ⟶ Y` with the zero scheme of the section pul
 def zeroSchemeBaseChangeIso {X Y T : Scheme.{u}} (f : X ⟶ Y) (g : T ⟶ Y) (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
     (s : Γ(L, ⊤))
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback f g).sheaf.obj
-      (pullback f g).ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback f g).sheaf.obj
+      (Limits.pullback f g).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd f g)).obj L)] :
-    pullback f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≅
-      (Stacks.Divisors.zeroScheme (pullback f g)
+    Limits.pullback f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≅
+      (Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subscheme :=
   (pullbackLeftPullbackSndIso f g (Stacks.Divisors.zeroScheme T L s).subschemeι).symm.trans
@@ -363,11 +363,11 @@ theorem zeroSchemeBaseChangeIso_hom_subschemeι {X Y T : Scheme.{u}} (f : X ⟶ 
     (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
     (s : Γ(L, ⊤))
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback f g).sheaf.obj
-      (pullback f g).ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback f g).sheaf.obj
+      (Limits.pullback f g).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd f g)).obj L)] :
     (zeroSchemeBaseChangeIso f g L s).hom ≫
-        (Stacks.Divisors.zeroScheme (pullback f g)
+        (Stacks.Divisors.zeroScheme (Limits.pullback f g)
           ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι =
       bivariantBaseChangeMap f g (Stacks.Divisors.zeroScheme T L s).subschemeι := by
@@ -388,7 +388,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) {I J : Type u} (UX : I → X.Opens) (U
 /-- The comparison `X_i ×_{Y_{a(i)}} T ⟶ X ×_Y T` at a test morphism `g : T ⟶ Y_{a(i)}`, read
 against a morphism `m : T ⟶ Y` presented by an equality with `g ≫ (Y_{a(i)} ⟶ Y)` rather than as
 that literal composite. For `m` that composite itself it is `Stacks.Chow.pieceComparison`. -/
-def pieceComparisonCongr : pullback (pieceMap f UX UY a ha i) g ⟶ pullback f m :=
+def pieceComparisonCongr : Limits.pullback (pieceMap f UX UY a ha i) g ⟶ Limits.pullback f m :=
   pullback.lift (pullback.fst (pieceMap f UX UY a ha i) g ≫ (UX i).ι)
     (pullback.snd (pieceMap f UX UY a ha i) g) (by
       rw [Category.assoc, ← hm, ← pieceMap_comp_ι f UX UY a ha i, ← Category.assoc,
@@ -506,7 +506,7 @@ theorem bivariantPieceRestrictionCap_eq (c : BivariantClass C G sX sY f hf p) {T
     (g : T ⟶ (UY (a i) : Scheme.{u})) [LocallyOfFiniteType g] (m : T ⟶ Y)
     [LocallyOfFiniteType m] (hm : g ≫ (UY (a i)).ι = m)
     (hmY : g ≫ ((UY (a i)).ι ≫ sY) = m ≫ sY)
-    (w : pullback (pieceMap f UX UY a ha i) g ⟶ pullback f m) [IsOpenImmersion w]
+    (w : Limits.pullback (pieceMap f UX UY a ha i) g ⟶ Limits.pullback f m) [IsOpenImmersion w]
     (hwfst : w ≫ pullback.fst f m = pullback.fst (pieceMap f UX UY a ha i) g ≫ (UX i).ι)
     (hwsnd : w ≫ pullback.snd f m = pullback.snd (pieceMap f UX UY a ha i) g) (k : ℤ)
     (hbase : w ≫ (pullback.fst f m ≫ sX) =
@@ -549,7 +549,7 @@ private theorem isPullback_pieceComparisonCongr_comp_bivariantBaseChangeMap
     {X Y : Scheme.{u}} (f : X ⟶ Y) {I J : Type u} (UX : I → X.Opens) (UY : J → Y.Opens)
     (a : I → J) (ha : ∀ i, UX i ≤ f ⁻¹ᵁ UY (a i)) (i : I) {T T' : Scheme.{u}}
     (g : T ⟶ (UY (a i) : Scheme.{u})) (q : T' ⟶ T)
-    (q' : pullback (pieceMap f UX UY a ha i) (q ≫ g) ⟶ pullback (pieceMap f UX UY a ha i) g)
+    (q' : Limits.pullback (pieceMap f UX UY a ha i) (q ≫ g) ⟶ Limits.pullback (pieceMap f UX UY a ha i) g)
     (sq : IsPullback (pullback.snd (pieceMap f UX UY a ha i) (q ≫ g)) q' q
       (pullback.snd (pieceMap f UX UY a ha i) g))
     (hfst : q' ≫ pullback.fst (pieceMap f UX UY a ha i) g =
@@ -586,7 +586,7 @@ proper morphism. -/
 theorem bivariantPieceRestrictionCap_proper_naturality (c : BivariantClass C G sX sY f hf p)
     {T T' : Scheme.{u}} (g : T ⟶ (UY (a i) : Scheme.{u})) [LocallyOfFiniteType g] (q : T' ⟶ T)
     [IsProper q]
-    (q' : pullback (pieceMap f UX UY a ha i) (q ≫ g) ⟶ pullback (pieceMap f UX UY a ha i) g)
+    (q' : Limits.pullback (pieceMap f UX UY a ha i) (q ≫ g) ⟶ Limits.pullback (pieceMap f UX UY a ha i) g)
     (sq : IsPullback (pullback.snd (pieceMap f UX UY a ha i) (q ≫ g)) q' q
       (pullback.snd (pieceMap f UX UY a ha i) g))
     (hfst : q' ≫ pullback.fst (pieceMap f UX UY a ha i) g =
@@ -676,7 +676,7 @@ theorem bivariantPieceRestrictionCap_flat_naturality
     (c : BivariantClass C G sX sY f hf p) {T T' : Scheme.{u}}
     (g : T ⟶ (UY (a i) : Scheme.{u})) [LocallyOfFiniteType g] (q : T' ⟶ T)
     [LocallyOfFiniteType q] [Flat q] (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension q r)
-    (q' : pullback (pieceMap f UX UY a ha i) (q ≫ g) ⟶ pullback (pieceMap f UX UY a ha i) g)
+    (q' : Limits.pullback (pieceMap f UX UY a ha i) (q ≫ g) ⟶ Limits.pullback (pieceMap f UX UY a ha i) g)
     (sq : IsPullback (pullback.snd (pieceMap f UX UY a ha i) (q ≫ g)) q' q
       (pullback.snd (pieceMap f UX UY a ha i) g))
     (hfst : q' ≫ pullback.fst (pieceMap f UX UY a ha i) g =
@@ -783,16 +783,16 @@ theorem bivariantPieceRestrictionCap_gysin_naturality (hgys : G.IsNaturalUnderOp
     [LocallyOfFiniteType g] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
     [AlgebraicGeometry.SheafOfModules.IsInvertible
-      (pullback (pieceMap f UX UY a ha i) g).sheaf.obj
-      (pullback (pieceMap f UX UY a ha i) g).ringCatSheaf.property
+      (Limits.pullback (pieceMap f UX UY a ha i) g).sheaf.obj
+      (Limits.pullback (pieceMap f UX UY a ha i) g).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd (pieceMap f UX UY a ha i) g)).obj L)]
     (s : Γ(L, ⊤)) (k : ℤ) :
     let D := Stacks.Divisors.zeroScheme T L s
     let L' := (Scheme.Modules.pullback (pullback.snd (pieceMap f UX UY a ha i) g)).obj L
     let s' := AlgebraicGeometry.pullbackGlobalSections
       (pullback.snd (pieceMap f UX UY a ha i) g) L s
-    let E := Stacks.Divisors.zeroScheme (pullback (pieceMap f UX UY a ha i) g) L' s'
-    ∀ (e : pullback (pieceMap f UX UY a ha i) (D.subschemeι ≫ g) ≅ E.subscheme)
+    let E := Stacks.Divisors.zeroScheme (Limits.pullback (pieceMap f UX UY a ha i) g) L' s'
+    ∀ (e : Limits.pullback (pieceMap f UX UY a ha i) (D.subschemeι ≫ g) ≅ E.subscheme)
       (_he : e.hom ≫ E.subschemeι =
         bivariantBaseChangeMap (pieceMap f UX UY a ha i) g D.subschemeι)
       (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst (pieceMap f UX UY a ha i) g ≫
@@ -838,12 +838,12 @@ theorem bivariantPieceRestrictionCap_gysin_naturality (hgys : G.IsNaturalUnderOp
     (pullback.snd f (g ≫ (UY (a i)).ι)) (pieceComparison f UX UY a ha i g) hW0snd L s
   have hj : zeroSchemeRestrictMap (pullback.snd (pieceMap f UX UY a ha i) g)
         (pullback.snd f (g ≫ (UY (a i)).ι)) (pieceComparison f UX UY a ha i g) hW0snd L s ≫
-      ((Stacks.Divisors.zeroScheme (pullback f (g ≫ (UY (a i)).ι))
+      ((Stacks.Divisors.zeroScheme (Limits.pullback f (g ≫ (UY (a i)).ι))
           ((Scheme.Modules.pullback (pullback.snd f (g ≫ (UY (a i)).ι))).obj L)
           (AlgebraicGeometry.pullbackGlobalSections
             (pullback.snd f (g ≫ (UY (a i)).ι)) L s)).subschemeι ≫
         pullback.fst f (g ≫ (UY (a i)).ι) ≫ sX) =
-      (Stacks.Divisors.zeroScheme (pullback (pieceMap f UX UY a ha i) g)
+      (Stacks.Divisors.zeroScheme (Limits.pullback (pieceMap f UX UY a ha i) g)
         ((Scheme.Modules.pullback (pullback.snd (pieceMap f UX UY a ha i) g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections
           (pullback.snd (pieceMap f UX UY a ha i) g) L s)).subschemeι ≫
@@ -857,7 +857,7 @@ theorem bivariantPieceRestrictionCap_gysin_naturality (hgys : G.IsNaturalUnderOp
         pullback.fst f
           ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g ≫ (UY (a i)).ι) := by simp
   have hêbase : (zeroSchemeBaseChangeIso f (g ≫ (UY (a i)).ι) L s).hom ≫
-      ((Stacks.Divisors.zeroScheme (pullback f (g ≫ (UY (a i)).ι))
+      ((Stacks.Divisors.zeroScheme (Limits.pullback f (g ≫ (UY (a i)).ι))
           ((Scheme.Modules.pullback (pullback.snd f (g ≫ (UY (a i)).ι))).obj L)
           (AlgebraicGeometry.pullbackGlobalSections
             (pullback.snd f (g ≫ (UY (a i)).ι)) L s)).subschemeι ≫
@@ -878,7 +878,7 @@ theorem bivariantPieceRestrictionCap_gysin_naturality (hgys : G.IsNaturalUnderOp
       (zeroSchemeBaseChangeIso f (g ≫ (UY (a i)).ι) L s).hom =
       e.hom ≫ zeroSchemeRestrictMap (pullback.snd (pieceMap f UX UY a ha i) g)
         (pullback.snd f (g ≫ (UY (a i)).ι)) (pieceComparison f UX UY a ha i g) hW0snd L s := by
-    rw [← cancel_mono (Stacks.Divisors.zeroScheme (pullback f (g ≫ (UY (a i)).ι))
+    rw [← cancel_mono (Stacks.Divisors.zeroScheme (Limits.pullback f (g ≫ (UY (a i)).ι))
       ((Scheme.Modules.pullback (pullback.snd f (g ≫ (UY (a i)).ι))).obj L)
       (AlgebraicGeometry.pullbackGlobalSections
         (pullback.snd f (g ≫ (UY (a i)).ι)) L s)).subschemeι, Category.assoc, Category.assoc,
@@ -927,14 +927,14 @@ theorem bivariantPieceRestrictionCap_gysin_naturality (hgys : G.IsNaturalUnderOp
       (c.cap (g ≫ (UY (a i)).ι) (k + 1) (chowGroupCongr C hgY (k + 1) α)))
   have hPR := chowGroupRestrict_properChowPushforward C
     (pullback.fst f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g ≫ (UY (a i)).ι) ≫ sX)
-    ((Stacks.Divisors.zeroScheme (pullback f (g ≫ (UY (a i)).ι))
+    ((Stacks.Divisors.zeroScheme (Limits.pullback f (g ≫ (UY (a i)).ι))
         ((Scheme.Modules.pullback (pullback.snd f (g ≫ (UY (a i)).ι))).obj L)
         (AlgebraicGeometry.pullbackGlobalSections
           (pullback.snd f (g ≫ (UY (a i)).ι)) L s)).subschemeι ≫
       pullback.fst f (g ≫ (UY (a i)).ι) ≫ sX)
     (pullback.fst (pieceMap f UX UY a ha i)
       ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ ((UX i).ι ≫ sX))
-    ((Stacks.Divisors.zeroScheme (pullback (pieceMap f UX UY a ha i) g)
+    ((Stacks.Divisors.zeroScheme (Limits.pullback (pieceMap f UX UY a ha i) g)
         ((Scheme.Modules.pullback (pullback.snd (pieceMap f UX UY a ha i) g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections
           (pullback.snd (pieceMap f UX UY a ha i) g) L s)).subschemeι ≫

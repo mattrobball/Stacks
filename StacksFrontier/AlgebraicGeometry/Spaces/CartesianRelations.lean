@@ -217,7 +217,7 @@ The inverse is the morphism out of the colimiting cofan of abelian groups whose 
 because the comparison map is `R(X)`-linear by construction. -/
 theorem bijective_familySectionsMap {I : Type s} {E P : SheafOfModules.{s} R}
     (ι : ∀ _ : I, E ⟶ P) (hP : IsColimit (Cofan.mk P ι))
-    (W : C) (hW : J.IsQuasiCompactObject W) :
+    (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W)) :
     Function.Bijective (familySectionsMap ι (op W)).hom := by
   classical
   have hpres := sheafOfModules_sections_preserves_coproducts.{s, s} J R W hW I
@@ -293,7 +293,7 @@ Mathlib's `TensorProduct.finsuppScalarRight`.  It is the companion of
 `AlgebraicGeometry.Space.bijective_baseChange_of_exact`, which runs the same argument for the
 kernel of a map rather than for the span of its relations and uses, in addition, flatness in
 its injectivity form. -/
-theorem ker_eq_span_image_mapRange_of_flat {A A' : Type*} [instA : CommRing A]
+theorem _root_.Stacks.AlgebraicGeometry.Space.ker_eq_span_image_mapRange_of_flat {A A' : Type*} [instA : CommRing A]
     [instA' : CommRing A'] [instAlg : Algebra A A'] [instFlat : Module.Flat A A']
     {I : Type*} {M₀ : Type*} [AddCommGroup M₀] [Module A M₀]
     {M₁ : Type*} [AddCommGroup M₁] [Module A' M₁]
@@ -358,12 +358,12 @@ end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
 
 section Relations
 
-variable (V : (smallEtaleRingedSite B S hS F hF).C)
+variable (V : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C)
 
 /-- **A regular function on a chart `V`, read as a global section of the structure sheaf of the
 slice of the small étale site at `V`.**
@@ -373,20 +373,20 @@ the restriction of a sheaf is the same thing as a section over `V`; this is
 `Stacks.SheafOfModules.sectionsOverEquivFreeUniverse` applied to the structure sheaf, which is
 legitimate because the restriction of `SheafOfModules.unit` to a slice *is* the unit module of
 the restricted sheaf of rings, on the nose. -/
-noncomputable def chartUnitSection (a : chartRing B S hS F hF V) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartUnitSection (a : Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) :
     (_root_.SheafOfModules.unit
       (((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O)).over V)).sections :=
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V)).sections :=
   (Stacks.SheafOfModules.sectionsOverEquivFreeUniverse
     (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS F hF).O)))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)))
     V).symm a
 
 /-- The component of `AlgebraicGeometry.Space.chartUnitSection` at an object `Z` of the slice is
 the restriction of the function along the structure morphism of `Z`.  It holds by `rfl`, and it is
 what drives every computation with the relations morphism below. -/
-theorem chartUnitSection_eval (a : chartRing B S hS F hF V) (Z : Over V) :
-    (chartUnitSection V a).eval (op Z) = chartRestrict (hF := hF) Z.hom a := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartUnitSection_eval (a : Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (Z : Over V) :
+    (Stacks.AlgebraicGeometry.Space.chartUnitSection V a).eval (op Z) = Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) Z.hom a := rfl
 
 /-- **Evaluation of a finitely supported family of regular functions at the tautological
 generating family of `G` over the chart `V`**: the `𝒪_F(V)`-linear map sending a family
@@ -397,17 +397,17 @@ in which `SheafOfModules.HasGlobalPresentation` indexes its coproducts, and `i.d
 section of `G` over `V` that the index `i` names.  It is Mathlib's
 `Finsupp.linearCombination`, so its API — in particular `Finsupp.linearCombination_apply` — is
 available; the kernel of this map is the module of relations among the generators. -/
-noncomputable def chartGeneratorsCombination (G : Modules.{u, m} B S hS F hF) :
-    (chartGeneratorsIndex V G →₀ chartRing B S hS F hF V) →ₗ[chartRing B S hS F hF V]
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartGeneratorsCombination (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) :
+    (Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) →ₗ[Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V]
       (G.val.obj (op V) : Type m) :=
-  Finsupp.linearCombination (chartRing B S hS F hF V)
-    (fun i : chartGeneratorsIndex V G => (i.down : (G.val.obj (op V) : Type m)))
+  Finsupp.linearCombination (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
+    (fun i : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G => (i.down : (G.val.obj (op V) : Type m)))
 
 /-- `AlgebraicGeometry.Space.chartGeneratorsCombination` is the finite sum of the coefficients
 acting on the generators.  This is `Finsupp.linearCombination_apply`. -/
-theorem chartGeneratorsCombination_apply (G : Modules.{u, m} B S hS F hF)
-    (p : chartGeneratorsIndex V G →₀ chartRing B S hS F hF V) :
-    chartGeneratorsCombination V G p =
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartGeneratorsCombination_apply (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (p : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) :
+    Stacks.AlgebraicGeometry.Space.chartGeneratorsCombination V G p =
       ∑ i ∈ p.support, p i • (i.down : (G.val.obj (op V) : Type m)) :=
   Finsupp.linearCombination_apply _ _
 
@@ -421,40 +421,40 @@ chosen family, and that is deliberate: the relations morphism below is indexed b
 relations, so the obligation "the chosen family generates the relations" is discharged by
 definition.  Its universe is `max (u + 1) m`, as `AlgebraicGeometry.Space.chartGeneratorsIndex`
 is, so it fits the index slot of `SheafOfModules.HasGlobalPresentation` at the small étale site. -/
-abbrev chartRelationsIndex (G : Modules.{u, m} B S hS F hF) : Type (max (u + 1) m) :=
-  ↥(LinearMap.ker (chartGeneratorsCombination V G))
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartRelationsIndex (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) : Type (max (u + 1) m) :=
+  ↥(LinearMap.ker (Stacks.AlgebraicGeometry.Space.chartGeneratorsCombination V G))
 
 /-- Restriction to a smaller chart carries a linear combination of the tautological generators
 to the combination of the restricted generators with the restricted coefficients.  Restriction of
 sections is only semilinear, so this is `map_sum` together with the scalar law
 `AlgebraicGeometry.Space.chartSectionsModule_smul`. -/
-theorem chartRestrictLinear_chartGeneratorsCombination (G : Modules.{u, m} B S hS F hF)
-    (Z : Over V) (p : chartGeneratorsIndex V G →₀ chartRing B S hS F hF V) :
-    chartRestrictLinear G Z.hom (chartGeneratorsCombination V G p) =
-      ∑ i ∈ p.support, chartRestrict (hF := hF) Z.hom (p i) •
-        chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m)) := by
-  let _ := chartSectionsModule G Z.hom
-  rw [chartGeneratorsCombination_apply, map_sum]
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartRestrictLinear_chartGeneratorsCombination (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (Z : Over V) (p : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) :
+    Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom (Stacks.AlgebraicGeometry.Space.chartGeneratorsCombination V G p) =
+      ∑ i ∈ p.support, Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) Z.hom (p i) •
+        Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m)) := by
+  let _ := Stacks.AlgebraicGeometry.Space.chartSectionsModule G Z.hom
+  rw [Stacks.AlgebraicGeometry.Space.chartGeneratorsCombination_apply, map_sum]
   exact Finset.sum_congr rfl fun i _ =>
-    (chartRestrictLinear G Z.hom).map_smul (p i) (i.down : (G.val.obj (op V) : Type m))
+    (Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom).map_smul (p i) (i.down : (G.val.obj (op V) : Type m))
 
 variable
-  [HasSheafify ((smallEtaleRingedSite B S hS F hF).J.over V) AddCommGrpCat.{max (u + 1) m}]
-  [((smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
+  [HasSheafify ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over V) AddCommGrpCat.{max (u + 1) m}]
+  [((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
     AddCommGrpCat.{max (u + 1) m}]
 
 /-- The coproduct injections of `AlgebraicGeometry.Space.chartGeneratorsSource`, named so that
 the statements below fit on a line.  It is an `abbrev`, hence reducible, so that it is
 interchangeable with the spelled-out `CategoryTheory.Limits.Sigma.ι` that
 `AlgebraicGeometry.Space.chartGenerators` is defined by. -/
-noncomputable abbrev chartGeneratorsInj (G : Modules.{u, m} B S hS F hF) :
-    ∀ _ : chartGeneratorsIndex V G,
-      _root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
-        (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over V) ⟶
-      chartGeneratorsSource V G :=
-  Sigma.ι (fun _ : chartGeneratorsIndex V G =>
-    _root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
-      (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over V))
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.chartGeneratorsInj (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) :
+    ∀ _ : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G,
+      Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+        (((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V) ⟶
+      Stacks.AlgebraicGeometry.Space.chartGeneratorsSource V G :=
+  Sigma.ι (fun _ : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G =>
+    Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+      (((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V))
 
 /-- **The sections of `AlgebraicGeometry.Space.chartGeneratorsSource` over an affine object of
 the slice are the finitely supported families of regular functions on it.**
@@ -465,72 +465,72 @@ This closes, for the coproduct a global presentation actually takes, the computa
 `AlgebraicGeometry.Space.isQuasiCompactObject_over_of_isAffine`.  Affineness of the object is not
 a convenience; see the implementation notes of
 `StacksFrontier.AlgebraicGeometry.Spaces.FreeModuleSections`. -/
-theorem bijective_chartGeneratorsSectionsMap (G : Modules.{u, m} B S hS F hF) (Z : Over V)
-    (hZ : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z.left)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_chartGeneratorsSectionsMap (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) (Z : Over V)
+    (hZ : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z.left)) :
     Function.Bijective
-      (Stacks.Sites.familySectionsMap (chartGeneratorsInj V G) (op Z)).hom :=
+      (Stacks.Sites.familySectionsMap (Stacks.AlgebraicGeometry.Space.chartGeneratorsInj V G) (op Z)).hom :=
   Stacks.Sites.bijective_familySectionsMap _
-    (coproductIsCoproduct (fun _ : chartGeneratorsIndex V G =>
-      _root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
-        (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over V)))
-    Z (isQuasiCompactObject_over_of_isAffine V Z hZ)
+    (coproductIsCoproduct (fun _ : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G =>
+      Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+        (((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V)))
+    Z (Stacks.AlgebraicGeometry.Space.isQuasiCompactObject_over_of_isAffine V Z hZ)
 
 /-- The generating family `AlgebraicGeometry.Space.chartGenerators` sends the image of a lifted
 regular function under the `i`-th coproduct injection to that function acting on the restriction
 of the `i`-th generator.  This is `AlgebraicGeometry.Space.iota_comp_chartGenerators` read on
 sections. -/
-theorem chartGenerators_val_app_inj (G : Modules.{u, m} B S hS F hF) (Z : Over V)
-    (i : chartGeneratorsIndex V G)
-    (x : (_root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartGenerators_val_app_inj (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) (Z : Over V)
+    (i : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G)
+    (x : (Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
       (((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O)).over V)).val.obj (op Z)) :
-    (chartGenerators V G).val.app (op Z) ((chartGeneratorsInj V G i).val.app (op Z) x) =
-      ULift.up ((ULift.down x : chartRing B S hS F hF Z.left) •
-        chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m))) := by
-  rw [← _root_.SheafOfModules.comp_val_app_apply, iota_comp_chartGenerators,
-    _root_.SheafOfModules.liftSectionHomPresentation_val_app_apply]
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V)).val.obj (op Z)) :
+    (Stacks.AlgebraicGeometry.Space.chartGenerators V G).val.app (op Z) ((Stacks.AlgebraicGeometry.Space.chartGeneratorsInj V G i).val.app (op Z) x) =
+      ULift.up ((ULift.down x : Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left) •
+        Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m))) := by
+  rw [← Stacks.Root.SheafOfModules.comp_val_app_apply, Stacks.AlgebraicGeometry.Space.iota_comp_chartGenerators,
+    Stacks.SheafOfModules.liftSectionHomPresentation_val_app_apply]
   rfl
 
 /-- The generating family sends a finite sum of coproduct injections of lifted coefficients to
 the corresponding combination of the restricted generators. -/
-private theorem chartGenerators_val_app_sum (G : Modules.{u, m} B S hS F hF) (Z : Over V)
-    (s : Finset (chartGeneratorsIndex V G))
-    (x : chartGeneratorsIndex V G →
-      (_root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.chartGenerators_val_app_sum (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) (Z : Over V)
+    (s : Finset (Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G))
+    (x : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →
+      (Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
         (((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS F hF).O)).over V)).val.obj (op Z)) :
-    (chartGenerators V G).val.app (op Z)
-        (∑ i ∈ s, (chartGeneratorsInj V G i).val.app (op Z) (x i)) =
-      ULift.up (∑ i ∈ s, (ULift.down (x i) : chartRing B S hS F hF Z.left) •
-        chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m))) := by
-  rw [map_sum, _root_.SheafOfModules.uliftForPresentation_up_sum.{u + 1, u, u, m, u + 1}]
-  exact Finset.sum_congr rfl fun i _ => chartGenerators_val_app_inj V G Z i (x i)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V)).val.obj (op Z)) :
+    (Stacks.AlgebraicGeometry.Space.chartGenerators V G).val.app (op Z)
+        (∑ i ∈ s, (Stacks.AlgebraicGeometry.Space.chartGeneratorsInj V G i).val.app (op Z) (x i)) =
+      ULift.up (∑ i ∈ s, (ULift.down (x i) : Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left) •
+        Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m))) := by
+  rw [map_sum, Stacks.SheafOfModules.uliftForPresentation_up_sum.{u + 1, u, u, m, u + 1}]
+  exact Finset.sum_congr rfl fun i _ => Stacks.AlgebraicGeometry.Space.chartGenerators_val_app_inj V G Z i (x i)
 
 /-- The generating family, evaluated on a finitely supported family of coefficients through
 `Stacks.Sites.familySectionsMap`, is the corresponding combination of the restricted
 generators. -/
-theorem chartGenerators_val_app_familySectionsMap (G : Modules.{u, m} B S hS F hF) (Z : Over V)
-    (t : chartGeneratorsIndex V G →₀
-      ((_root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartGenerators_val_app_familySectionsMap (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) (Z : Over V)
+    (t : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀
+      ((Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
         (((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS F hF).O)).over V)).val.obj (op Z) :
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V)).val.obj (op Z) :
           Type (max (u + 1) m))) :
-    (chartGenerators V G).val.app (op Z)
-        ((Stacks.Sites.familySectionsMap (chartGeneratorsInj V G) (op Z)).hom t) =
-      ULift.up (t.sum fun i x => (ULift.down x : chartRing B S hS F hF Z.left) •
-        chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m))) := by
+    (Stacks.AlgebraicGeometry.Space.chartGenerators V G).val.app (op Z)
+        ((Stacks.Sites.familySectionsMap (Stacks.AlgebraicGeometry.Space.chartGeneratorsInj V G) (op Z)).hom t) =
+      ULift.up (t.sum fun i x => (ULift.down x : Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left) •
+        Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m))) := by
   rw [Stacks.Sites.familySectionsMap_apply, Finsupp.sum, Finsupp.sum]
-  exact chartGenerators_val_app_sum V G Z _ t
+  exact Stacks.AlgebraicGeometry.Space.chartGenerators_val_app_sum V G Z _ t
 
 /-- The source of the canonical relations morphism: the coproduct, indexed by the relations
 among the generators of `G` over `V`, of copies of the universe-lifted structure sheaf of the
 slice at `V`.  This is the second coproduct of a global presentation. -/
-noncomputable abbrev chartRelationsSource (G : Modules.{u, m} B S hS F hF) :
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.chartRelationsSource (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) :
     SheafOfModules.{max (u + 1) m}
-      (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over V) :=
-  ∐ (fun _ : chartRelationsIndex V G =>
-    _root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
-      (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over V))
+      (((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V) :=
+  ∐ (fun _ : Stacks.AlgebraicGeometry.Space.chartRelationsIndex V G =>
+    Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+      (((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V))
 
 /-- The leg of the relations morphism at a finitely supported family `k` of regular functions on
 `V`: the finite sum, over the support of `k`, of multiplication by `k i` followed by the `i`-th
@@ -540,14 +540,14 @@ This is the arbitrary-index analogue of `SheafOfModules.powRel`, which does the 
 `Fin p`-indexed family of relations among `Fin n` generators using biproducts.  It is defined for
 *every* coefficient family, not only for the relations, because that is what makes the
 computation of its sections independent of the kernel condition. -/
-noncomputable def chartRelationsLeg (G : Modules.{u, m} B S hS F hF)
-    (k : chartGeneratorsIndex V G →₀ chartRing B S hS F hF V) :
-    _root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
-        (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over V) ⟶
-      chartGeneratorsSource V G :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartRelationsLeg (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (k : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) :
+    Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+        (((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V) ⟶
+      Stacks.AlgebraicGeometry.Space.chartGeneratorsSource V G :=
   ∑ i ∈ k.support,
-    _root_.SheafOfModules.liftSectionHomPresentation.{u + 1, u, u, u, m}
-      (chartUnitSection V (k i)) ≫ chartGeneratorsInj V G i
+    Stacks.SheafOfModules.liftSectionHomPresentation.{u + 1, u, u, u, m}
+      (Stacks.AlgebraicGeometry.Space.chartUnitSection V (k i)) ≫ Stacks.AlgebraicGeometry.Space.chartGeneratorsInj V G i
 
 /-- **The canonical relations morphism**: the morphism out of the coproduct indexed by the
 relations among the generators of `G` over `V` whose leg at a relation `k` is
@@ -557,46 +557,46 @@ Together with `AlgebraicGeometry.Space.chartGenerators` this is the two-term com
 presentation of the restriction of `G` to the slice at an affine chart is built from; that it
 composes to zero is `AlgebraicGeometry.Space.chartRelations_comp_chartGenerators` and that it
 exhausts the relations is `AlgebraicGeometry.Space.epi_kernelLift_chartRelations`. -/
-noncomputable def chartRelations (G : Modules.{u, m} B S hS F hF) :
-    chartRelationsSource V G ⟶ chartGeneratorsSource V G :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartRelations (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) :
+    Stacks.AlgebraicGeometry.Space.chartRelationsSource V G ⟶ Stacks.AlgebraicGeometry.Space.chartGeneratorsSource V G :=
   Cofan.IsColimit.desc
-    (coproductIsCoproduct (fun _ : chartRelationsIndex V G =>
-      _root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
-        (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over V)))
-    (fun k => chartRelationsLeg V G k.val)
+    (coproductIsCoproduct (fun _ : Stacks.AlgebraicGeometry.Space.chartRelationsIndex V G =>
+      Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+        (((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V)))
+    (fun k => Stacks.AlgebraicGeometry.Space.chartRelationsLeg V G k.val)
 
 /-- The leg of `AlgebraicGeometry.Space.chartRelations` at a relation is
 `AlgebraicGeometry.Space.chartRelationsLeg` of that relation. -/
-theorem inj_comp_chartRelations (G : Modules.{u, m} B S hS F hF)
-    (k : chartRelationsIndex V G) :
-    Sigma.ι (fun _ : chartRelationsIndex V G =>
-        _root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+theorem _root_.Stacks.AlgebraicGeometry.Space.inj_comp_chartRelations (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (k : Stacks.AlgebraicGeometry.Space.chartRelationsIndex V G) :
+    Sigma.ι (fun _ : Stacks.AlgebraicGeometry.Space.chartRelationsIndex V G =>
+        Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
           (((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS F hF).O)).over V)) k ≫
-      chartRelations V G = chartRelationsLeg V G k.val :=
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V)) k ≫
+      Stacks.AlgebraicGeometry.Space.chartRelations V G = Stacks.AlgebraicGeometry.Space.chartRelationsLeg V G k.val :=
   Cofan.IsColimit.fac
-    (coproductIsCoproduct (fun _ : chartRelationsIndex V G =>
-      _root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+    (coproductIsCoproduct (fun _ : Stacks.AlgebraicGeometry.Space.chartRelationsIndex V G =>
+      Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
         (((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS F hF).O)).over V))) _ k
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V))) _ k
 
 /-- A relation leg, read on the sections over an object `Z` of the slice: the image of a lifted
 regular function `c` on `Z` is the family of coefficients `c · (k i)|_Z`, placed in the coproduct
 by the injections.  This is `SheafOfModules.liftSectionHomPresentation_val_app_apply` together with
 `AlgebraicGeometry.Space.chartUnitSection_eval`. -/
-theorem chartRelationsLeg_val_app (G : Modules.{u, m} B S hS F hF)
-    (k : chartGeneratorsIndex V G →₀ chartRing B S hS F hF V) (Z : Over V)
-    (c : (_root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartRelationsLeg_val_app (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (k : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (Z : Over V)
+    (c : (Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
       (((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O)).over V)).val.obj (op Z)) :
-    (chartRelationsLeg V G k).val.app (op Z) c =
-      k.sum fun i a => (chartGeneratorsInj V G i).val.app (op Z)
-        (ULift.up ((ULift.down c : chartRing B S hS F hF Z.left) *
-          chartRestrict (hF := hF) Z.hom a)) := by
-  rw [chartRelationsLeg, _root_.SheafOfModules.sum_val_app_apply, Finsupp.sum]
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V)).val.obj (op Z)) :
+    (Stacks.AlgebraicGeometry.Space.chartRelationsLeg V G k).val.app (op Z) c =
+      k.sum fun i a => (Stacks.AlgebraicGeometry.Space.chartGeneratorsInj V G i).val.app (op Z)
+        (ULift.up ((ULift.down c : Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left) *
+          Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) Z.hom a)) := by
+  rw [Stacks.AlgebraicGeometry.Space.chartRelationsLeg, Stacks.SheafOfModules.sum_val_app_apply, Finsupp.sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [_root_.SheafOfModules.comp_val_app_apply,
-    _root_.SheafOfModules.liftSectionHomPresentation_val_app_apply]
+  rw [Stacks.Root.SheafOfModules.comp_val_app_apply,
+    Stacks.SheafOfModules.liftSectionHomPresentation_val_app_apply]
   rfl
 
 end Relations
@@ -607,13 +607,13 @@ namespace AlgebraicGeometry.Space
 
 section Core
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
-variable (V : (smallEtaleRingedSite B S hS F hF).C)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
+variable (V : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C)
 
 variable
-  [HasSheafify ((smallEtaleRingedSite B S hS F hF).J.over V) AddCommGrpCat.{max (u + 1) m}]
-  [((smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
+  [HasSheafify ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over V) AddCommGrpCat.{max (u + 1) m}]
+  [((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
     AddCommGrpCat.{max (u + 1) m}]
 
 /-- **A relation leg composed with the generating family is zero.**  For a coefficient family
@@ -625,24 +625,24 @@ The computation is on sections over an arbitrary object of the slice — no affi
 and it reduces, through
 `AlgebraicGeometry.Space.chartRestrictLinear_chartGeneratorsCombination`, to the restriction of
 the vanishing combination. -/
-theorem chartRelationsLeg_comp_chartGenerators (G : Modules.{u, m} B S hS F hF)
-    (k : chartGeneratorsIndex V G →₀ chartRing B S hS F hF V)
-    (hk : chartGeneratorsCombination V G k = 0) :
-    chartRelationsLeg V G k ≫ chartGenerators V G = 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartRelationsLeg_comp_chartGenerators (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (k : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
+    (hk : Stacks.AlgebraicGeometry.Space.chartGeneratorsCombination V G k = 0) :
+    Stacks.AlgebraicGeometry.Space.chartRelationsLeg V G k ≫ Stacks.AlgebraicGeometry.Space.chartGenerators V G = 0 := by
   classical
   ext X z
   obtain ⟨Z⟩ := X
-  rw [_root_.SheafOfModules.zero_val_app_apply,
-    _root_.SheafOfModules.comp_val_app_apply, chartRelationsLeg_val_app, Finsupp.sum]
-  refine (chartGenerators_val_app_sum V G Z k.support fun i =>
-    ULift.up ((ULift.down z : chartRing B S hS F hF Z.left) *
-      chartRestrict (hF := hF) Z.hom (k i))).trans ?_
+  rw [Stacks.Root.SheafOfModules.zero_val_app_apply,
+    Stacks.Root.SheafOfModules.comp_val_app_apply, Stacks.AlgebraicGeometry.Space.chartRelationsLeg_val_app, Finsupp.sum]
+  refine (Stacks.AlgebraicGeometry.Space.chartGenerators_val_app_sum V G Z k.support fun i =>
+    ULift.up ((ULift.down z : Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left) *
+      Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) Z.hom (k i))).trans ?_
   refine congrArg ULift.up ?_
-  have hzero : (∑ i ∈ k.support, chartRestrict (hF := hF) Z.hom (k i) •
-      chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m))) = 0 :=
-    (chartRestrictLinear_chartGeneratorsCombination V G Z k).symm.trans
-      ((congrArg (fun w : (G.val.obj (op V) : Type m) => chartRestrictLinear G Z.hom w)
-        hk).trans (map_zero (chartRestrictLinear G Z.hom)))
+  have hzero : (∑ i ∈ k.support, Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) Z.hom (k i) •
+      Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m))) = 0 :=
+    (Stacks.AlgebraicGeometry.Space.chartRestrictLinear_chartGeneratorsCombination V G Z k).symm.trans
+      ((congrArg (fun w : (G.val.obj (op V) : Type m) => Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom w)
+        hk).trans (map_zero (Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom)))
   simp only [mul_smul, ← Finset.smul_sum, hzero, smul_zero]
   rfl
 
@@ -650,16 +650,16 @@ theorem chartRelationsLeg_comp_chartGenerators (G : Modules.{u, m} B S hS F hF)
 clause of `hrel` in
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isCartesianOnAffineCharts_of_rel`, and it
 holds over an arbitrary chart: no affineness and no cartesian hypothesis is used. -/
-theorem chartRelations_comp_chartGenerators (G : Modules.{u, m} B S hS F hF) :
-    chartRelations V G ≫ chartGenerators V G = 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartRelations_comp_chartGenerators (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) :
+    Stacks.AlgebraicGeometry.Space.chartRelations V G ≫ Stacks.AlgebraicGeometry.Space.chartGenerators V G = 0 := by
   refine Cofan.IsColimit.hom_ext
-    (coproductIsCoproduct (fun _ : chartRelationsIndex V G =>
-      _root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+    (coproductIsCoproduct (fun _ : Stacks.AlgebraicGeometry.Space.chartRelationsIndex V G =>
+      Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
         (((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS F hF).O)).over V))) _ _ (fun k => ?_)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V))) _ _ (fun k => ?_)
   rw [comp_zero, ← Category.assoc]
-  exact (congrArg (· ≫ chartGenerators V G) (inj_comp_chartRelations V G k)).trans
-    (chartRelationsLeg_comp_chartGenerators V G k.val k.property)
+  exact (congrArg (· ≫ Stacks.AlgebraicGeometry.Space.chartGenerators V G) (Stacks.AlgebraicGeometry.Space.inj_comp_chartRelations V G k)).trans
+    (Stacks.AlgebraicGeometry.Space.chartRelationsLeg_comp_chartGenerators V G k.val k.property)
 
 end Core
 
@@ -669,9 +669,9 @@ namespace AlgebraicGeometry.Space
 
 section Core2
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
-variable (V : (smallEtaleRingedSite B S hS F hF).C)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
+variable (V : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C)
 
 /-- **The commuting square of the base change comparison, in the shape
 `AlgebraicGeometry.Space.ker_eq_span_image_mapRange_of_flat` consumes.**
@@ -685,48 +685,48 @@ right-hand side is `AlgebraicGeometry.Space.chartBaseChange_tmul` followed by
 
 No affineness and no cartesian hypothesis is used: this is the compatibility of the comparison
 with the generating family, not its bijectivity. -/
-theorem chartGeneratorsCombination_baseChange_square (G : Modules.{u, m} B S hS F hF)
-    (Z : Over V) (b : chartRing B S hS F hF Z.left)
-    (q : chartGeneratorsIndex V G →₀ chartRing B S hS F hF V) :
-    letI := chartRing_commRing B S hS F hF V
-    letI := chartRing_commRing B S hS F hF Z.left
-    letI := chartAlgebra (hF := hF) Z.hom
-    letI := chartSectionsModule G Z.hom
-    Finsupp.linearCombination (chartRing B S hS F hF Z.left)
-        (fun i : chartGeneratorsIndex V G =>
-          chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m)))
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartGeneratorsCombination_baseChange_square (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (Z : Over V) (b : Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left)
+    (q : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) :
+    letI := Stacks.AlgebraicGeometry.Space.chartRing_commRing B S hS F hF V
+    letI := Stacks.AlgebraicGeometry.Space.chartRing_commRing B S hS F hF Z.left
+    letI := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) Z.hom
+    letI := Stacks.AlgebraicGeometry.Space.chartSectionsModule G Z.hom
+    Finsupp.linearCombination (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left)
+        (fun i : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G =>
+          Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m)))
         (b • Finsupp.mapRange
-          (algebraMap (chartRing B S hS F hF V) (chartRing B S hS F hF Z.left))
+          (algebraMap (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left))
           (map_zero _) q) =
-      sectionsBaseChange G Z.hom
-        (TensorProduct.tmul _ b (chartGeneratorsCombination V G q)) := by
+      Stacks.AlgebraicGeometry.Space.sectionsBaseChange G Z.hom
+        (TensorProduct.tmul _ b (Stacks.AlgebraicGeometry.Space.chartGeneratorsCombination V G q)) := by
   classical
-  let _ := chartRing_commRing B S hS F hF V
-  let _ := chartRing_commRing B S hS F hF Z.left
-  let _ := chartAlgebra (hF := hF) Z.hom
-  let _ := chartSectionsModule G Z.hom
-  have _ := chartSections_isScalarTower G Z.hom
+  let _ := Stacks.AlgebraicGeometry.Space.chartRing_commRing B S hS F hF V
+  let _ := Stacks.AlgebraicGeometry.Space.chartRing_commRing B S hS F hF Z.left
+  let _ := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) Z.hom
+  let _ := Stacks.AlgebraicGeometry.Space.chartSectionsModule G Z.hom
+  have _ := Stacks.AlgebraicGeometry.Space.chartSections_isScalarTower G Z.hom
   have hsub : (b • Finsupp.mapRange
-      (algebraMap (chartRing B S hS F hF V) (chartRing B S hS F hF Z.left))
-      (map_zero (algebraMap (chartRing B S hS F hF V)
-        (chartRing B S hS F hF Z.left))) q).support ⊆ q.support :=
+      (algebraMap (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left))
+      (map_zero (algebraMap (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
+        (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left))) q).support ⊆ q.support :=
     (Finsupp.support_smul).trans Finsupp.support_mapRange
   have hL := Finsupp.sum_of_support_subset _ hsub
-    (fun (i : chartGeneratorsIndex V G) (a : chartRing B S hS F hF Z.left) =>
-      a • chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m)))
+    (fun (i : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G) (a : Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left) =>
+      a • Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m)))
     (fun i _ => zero_smul _ _)
   refine Eq.trans (Finsupp.linearCombination_apply _ _) (Eq.trans hL ?_)
   refine Eq.trans (Finset.sum_congr rfl fun i _ => mul_smul b
-    (algebraMap (chartRing B S hS F hF V) (chartRing B S hS F hF Z.left) (q i))
-    (chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m)))) ?_
+    (algebraMap (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left) (q i))
+    (Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m)))) ?_
   refine Eq.trans (Finset.smul_sum (r := b)
-    (f := fun i : chartGeneratorsIndex V G =>
-      algebraMap (chartRing B S hS F hF V) (chartRing B S hS F hF Z.left) (q i) •
-        chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m)))
+    (f := fun i : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G =>
+      algebraMap (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left) (q i) •
+        Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m)))
     (s := q.support)).symm ?_
   refine Eq.trans (congrArg (fun w : (G.val.obj (op Z.left) : Type m) => b • w)
-    (chartRestrictLinear_chartGeneratorsCombination V G Z q).symm) ?_
-  exact (chartBaseChange_tmul G Z.hom b (chartGeneratorsCombination V G q)).symm
+    (Stacks.AlgebraicGeometry.Space.chartRestrictLinear_chartGeneratorsCombination V G Z q).symm) ?_
+  exact (Stacks.AlgebraicGeometry.Space.chartBaseChange_tmul G Z.hom b (Stacks.AlgebraicGeometry.Space.chartGeneratorsCombination V G q)).symm
 
 end Core2
 
@@ -736,9 +736,9 @@ namespace AlgebraicGeometry.Space
 
 section Core3
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
-variable (V : (smallEtaleRingedSite B S hS F hF).C)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
+variable (V : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C)
 
 /-- **The relations among the restricted generators over a smaller affine chart are generated by
 the restrictions of the relations over the larger one.**
@@ -755,32 +755,32 @@ the commutative ring structure of `AlgebraicGeometry.Space.chartRing_commRing` a
 structure of `AlgebraicGeometry.Space.chartAlgebra` are stated for an object of
 `AlgebraicGeometry.Space.SmallEtale`, and instance search does not unfold the projection `.C` of
 `AlgebraicGeometry.Space.smallEtaleRingedSite` to find them; see the implementation notes. -/
-theorem mem_span_image_mapRange_ker_chartGeneratorsCombination
-    (G : Modules.{u, m} B S hS F hF) (hG : IsCartesianOnAffineCharts G)
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_span_image_mapRange_ker_chartGeneratorsCombination
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) (hG : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts G)
+    (hV : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V))
     (Z : Over V)
-    (hZ : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z.left))
-    (y : chartGeneratorsIndex V G →₀ chartRing B S hS F hF Z.left)
-    (hy : Finsupp.linearCombination (chartRing B S hS F hF Z.left)
-      (fun i : chartGeneratorsIndex V G =>
-        chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m))) y = 0) :
-    y ∈ Submodule.span (chartRing B S hS F hF Z.left)
-      ((fun q : chartGeneratorsIndex V G →₀ chartRing B S hS F hF V =>
-          Finsupp.mapRange (chartRestrict (hF := hF) Z.hom)
-            (map_zero (chartRestrict (hF := hF) Z.hom)) q) ''
-        (LinearMap.ker (chartGeneratorsCombination V G) :
-          Set (chartGeneratorsIndex V G →₀ chartRing B S hS F hF V))) := by
-  have hker := ker_eq_span_image_mapRange_of_flat
-    (instA := chartRing_commRing B S hS F hF V)
-    (instA' := chartRing_commRing B S hS F hF Z.left)
-    (instAlg := chartAlgebra (hF := hF) Z.hom)
-    (instFlat := moduleFlat_chartRing_of_isAffine (hF := hF) Z.hom hV hZ)
-    (chartGeneratorsCombination V G)
-    (Finsupp.linearCombination (chartRing B S hS F hF Z.left)
-      (fun i : chartGeneratorsIndex V G =>
-        chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m))))
-    (sectionsBaseChange G Z.hom).toAddMonoidHom (hG V Z.left hV hZ Z.hom).1
-    (fun b q => chartGeneratorsCombination_baseChange_square V G Z b q)
+    (hZ : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z.left))
+    (y : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left)
+    (hy : Finsupp.linearCombination (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left)
+      (fun i : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G =>
+        Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m))) y = 0) :
+    y ∈ Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left)
+      ((fun q : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V =>
+          Finsupp.mapRange (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) Z.hom)
+            (map_zero (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) Z.hom)) q) ''
+        (LinearMap.ker (Stacks.AlgebraicGeometry.Space.chartGeneratorsCombination V G) :
+          Set (Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V))) := by
+  have hker := Stacks.AlgebraicGeometry.Space.ker_eq_span_image_mapRange_of_flat
+    (instA := Stacks.AlgebraicGeometry.Space.chartRing_commRing B S hS F hF V)
+    (instA' := Stacks.AlgebraicGeometry.Space.chartRing_commRing B S hS F hF Z.left)
+    (instAlg := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) Z.hom)
+    (instFlat := Stacks.AlgebraicGeometry.Space.moduleFlat_chartRing_of_isAffine (hF := hF) Z.hom hV hZ)
+    (Stacks.AlgebraicGeometry.Space.chartGeneratorsCombination V G)
+    (Finsupp.linearCombination (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left)
+      (fun i : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G =>
+        Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m))))
+    (Stacks.AlgebraicGeometry.Space.sectionsBaseChange G Z.hom).toAddMonoidHom (hG V Z.left hV hZ Z.hom).1
+    (fun b q => Stacks.AlgebraicGeometry.Space.chartGeneratorsCombination_baseChange_square V G Z b q)
   exact hker ▸ LinearMap.mem_ker.2 hy
 
 end Core3
@@ -791,13 +791,13 @@ namespace AlgebraicGeometry.Space
 
 section Core4
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
-variable (V : (smallEtaleRingedSite B S hS F hF).C)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
+variable (V : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C)
 
 variable
-  [HasSheafify ((smallEtaleRingedSite B S hS F hF).J.over V) AddCommGrpCat.{max (u + 1) m}]
-  [((smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
+  [HasSheafify ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over V) AddCommGrpCat.{max (u + 1) m}]
+  [((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
     AddCommGrpCat.{max (u + 1) m}]
 
 /-- **The comparison from the finitely supported families of regular functions on an object `Z`
@@ -809,131 +809,131 @@ It is `AlgebraicGeometry.Space.chartGeneratorsInj` read through
 induction below free of hand-rolled additivity and homogeneity lemmas.  It agrees with
 `Stacks.Sites.familySectionsMap` through the universe lift of the coefficients, by
 `AlgebraicGeometry.Space.chartGeneratorsCoeffMap_mapRange_down`. -/
-noncomputable def chartGeneratorsCoeffMap (G : Modules.{u, m} B S hS F hF) (Z : Over V) :
-    (chartGeneratorsIndex V G →₀
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) (Z : Over V) :
+    (Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀
         ((((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) :
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) :
           Type u)) →ₗ[((((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS F hF).O)).over
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over
         V).obj.obj (op Z) : Type u)]
-      ((chartGeneratorsSource V G).val.obj (op Z) : Type (max (u + 1) m)) :=
-  Finsupp.linearCombination _ (fun i : chartGeneratorsIndex V G =>
-    (chartGeneratorsInj V G i).val.app (op Z) (ULift.up
+      ((Stacks.AlgebraicGeometry.Space.chartGeneratorsSource V G).val.obj (op Z) : Type (max (u + 1) m)) :=
+  Finsupp.linearCombination _ (fun i : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G =>
+    (Stacks.AlgebraicGeometry.Space.chartGeneratorsInj V G i).val.app (op Z) (ULift.up
       (1 : ((((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) :
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) :
         Type u))))
 
 /-- A regular function acting on the image of the lift of `1` under a coproduct injection is the
 image of the lift of that function. -/
-theorem smul_chartGeneratorsInj_one (G : Modules.{u, m} B S hS F hF) (Z : Over V)
-    (i : chartGeneratorsIndex V G)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smul_chartGeneratorsInj_one (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) (Z : Over V)
+    (i : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G)
     (a : ((((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) :
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) :
       Type u)) :
-    a • ((chartGeneratorsInj V G i).val.app (op Z) (ULift.up
-        (1 : ((((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over
+    a • ((Stacks.AlgebraicGeometry.Space.chartGeneratorsInj V G i).val.app (op Z) (ULift.up
+        (1 : ((((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over
           V).obj.obj (op Z) : Type u)))) =
-      (chartGeneratorsInj V G i).val.app (op Z) (ULift.up a) :=
-  (map_smul ((chartGeneratorsInj V G i).val.app (op Z)).hom a _).symm.trans
-    (congrArg (fun z => (chartGeneratorsInj V G i).val.app (op Z) z)
+      (Stacks.AlgebraicGeometry.Space.chartGeneratorsInj V G i).val.app (op Z) (ULift.up a) :=
+  (map_smul ((Stacks.AlgebraicGeometry.Space.chartGeneratorsInj V G i).val.app (op Z)).hom a _).symm.trans
+    (congrArg (fun z => (Stacks.AlgebraicGeometry.Space.chartGeneratorsInj V G i).val.app (op Z) z)
       (congrArg ULift.up (mul_one a)))
 
 /-- `AlgebraicGeometry.Space.chartGeneratorsCoeffMap` is the finite sum of the images of the
 lifted coefficients under the coproduct injections. -/
-theorem chartGeneratorsCoeffMap_apply (G : Modules.{u, m} B S hS F hF) (Z : Over V)
-    (w : chartGeneratorsIndex V G →₀
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap_apply (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) (Z : Over V)
+    (w : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀
       ((((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) :
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) :
         Type u)) :
-    chartGeneratorsCoeffMap V G Z w =
-      w.sum fun i a => (chartGeneratorsInj V G i).val.app (op Z) (ULift.up a) :=
+    Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap V G Z w =
+      w.sum fun i a => (Stacks.AlgebraicGeometry.Space.chartGeneratorsInj V G i).val.app (op Z) (ULift.up a) :=
   (Finsupp.linearCombination_apply _ _).trans
-    (Finsupp.sum_congr fun i _ => smul_chartGeneratorsInj_one V G Z i (w i))
+    (Finsupp.sum_congr fun i _ => Stacks.AlgebraicGeometry.Space.smul_chartGeneratorsInj_one V G Z i (w i))
 
 /-- `AlgebraicGeometry.Space.chartGeneratorsCoeffMap` is homogeneous.  It is stated separately,
 with its scalar in the spelling the slice site gives it, so that it can be applied to a scalar
 written in the chart spelling without a scalar action having to be synthesized there; see the
 implementation notes. -/
-theorem chartGeneratorsCoeffMap_smul (G : Modules.{u, m} B S hS F hF) (Z : Over V)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap_smul (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) (Z : Over V)
     (a : ((((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) :
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) :
       Type u))
-    (w : chartGeneratorsIndex V G →₀
+    (w : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀
       ((((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) :
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) :
         Type u)) :
-    chartGeneratorsCoeffMap V G Z (a • w) = a • chartGeneratorsCoeffMap V G Z w :=
+    Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap V G Z (a • w) = a • Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap V G Z w :=
   map_smul _ _ _
 
 /-- `AlgebraicGeometry.Space.chartGeneratorsCoeffMap` is `Stacks.Sites.familySectionsMap`
 precomposed with the universe lift of the coefficients. -/
-theorem chartGeneratorsCoeffMap_mapRange_down (G : Modules.{u, m} B S hS F hF) (Z : Over V)
-    (t : chartGeneratorsIndex V G →₀
-      ((_root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap_mapRange_down (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) (Z : Over V)
+    (t : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀
+      ((Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
         (((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS F hF).O)).over V)).val.obj (op Z) :
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V)).val.obj (op Z) :
           Type (max (u + 1) m))) :
-    chartGeneratorsCoeffMap V G Z (Finsupp.mapRange
-        (fun x : ((_root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+    Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap V G Z (Finsupp.mapRange
+        (fun x : ((Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
           (((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS F hF).O)).over V)).val.obj (op Z) :
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V)).val.obj (op Z) :
             Type (max (u + 1) m)) => ULift.down x) rfl t) =
-      (Stacks.Sites.familySectionsMap (chartGeneratorsInj V G) (op Z)).hom t :=
-  (chartGeneratorsCoeffMap_apply V G Z _).trans
+      (Stacks.Sites.familySectionsMap (Stacks.AlgebraicGeometry.Space.chartGeneratorsInj V G) (op Z)).hom t :=
+  (Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap_apply V G Z _).trans
     ((Finsupp.sum_mapRange_index
-        (f := fun x : ((_root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+        (f := fun x : ((Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
           (((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS F hF).O)).over V)).val.obj (op Z) :
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V)).val.obj (op Z) :
             Type (max (u + 1) m)) => ULift.down x) (hf := rfl) (g := t)
-        (h := fun i a => (chartGeneratorsInj V G i).val.app (op Z) (ULift.up a))
+        (h := fun i a => (Stacks.AlgebraicGeometry.Space.chartGeneratorsInj V G i).val.app (op Z) (ULift.up a))
         (h0 := fun _ => map_zero _)).trans
       ((Finsupp.sum_congr fun _ _ => rfl).trans
-        (Stacks.Sites.familySectionsMap_apply (chartGeneratorsInj V G) (op Z) t).symm))
+        (Stacks.Sites.familySectionsMap_apply (Stacks.AlgebraicGeometry.Space.chartGeneratorsInj V G) (op Z) t).symm))
 
 /-- **Every section of the generating coproduct over an affine object of the slice is a finite
 combination of the images of the lift of `1`.**  This is
 `AlgebraicGeometry.Space.bijective_chartGeneratorsSectionsMap` transported along the universe
 lift of the coefficients. -/
-theorem surjective_chartGeneratorsCoeffMap (G : Modules.{u, m} B S hS F hF) (Z : Over V)
-    (hZ : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z.left)) :
-    Function.Surjective (chartGeneratorsCoeffMap V G Z) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.surjective_chartGeneratorsCoeffMap (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) (Z : Over V)
+    (hZ : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z.left)) :
+    Function.Surjective (Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap V G Z) := by
   intro p
-  obtain ⟨t, ht⟩ := (bijective_chartGeneratorsSectionsMap V G Z hZ).2 p
-  exact ⟨_, (chartGeneratorsCoeffMap_mapRange_down V G Z t).trans ht⟩
+  obtain ⟨t, ht⟩ := (Stacks.AlgebraicGeometry.Space.bijective_chartGeneratorsSectionsMap V G Z hZ).2 p
+  exact ⟨_, (Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap_mapRange_down V G Z t).trans ht⟩
 
 /-- The generating family, evaluated on a family of coefficients through
 `AlgebraicGeometry.Space.chartGeneratorsCoeffMap`, is the combination of the restricted
 generators with those coefficients. -/
-theorem chartGenerators_val_app_chartGeneratorsCoeffMap (G : Modules.{u, m} B S hS F hF)
-    (Z : Over V) (w : chartGeneratorsIndex V G →₀
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartGenerators_val_app_chartGeneratorsCoeffMap (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (Z : Over V) (w : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀
       ((((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) :
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) :
         Type u)) :
-    (chartGenerators V G).val.app (op Z) (chartGeneratorsCoeffMap V G Z w) =
-      ULift.up (∑ i ∈ w.support, (@id (chartRing B S hS F hF Z.left) (w i)) •
-        chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m))) := by
-  rw [chartGeneratorsCoeffMap_apply, Finsupp.sum]
-  exact chartGenerators_val_app_sum V G Z _ fun i => ULift.up (w i)
+    (Stacks.AlgebraicGeometry.Space.chartGenerators V G).val.app (op Z) (Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap V G Z w) =
+      ULift.up (∑ i ∈ w.support, (@id (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left) (w i)) •
+        Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m))) := by
+  rw [Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap_apply, Finsupp.sum]
+  exact Stacks.AlgebraicGeometry.Space.chartGenerators_val_app_sum V G Z _ fun i => ULift.up (w i)
 
 /-- The restriction of a coefficient family, read through
 `AlgebraicGeometry.Space.chartGeneratorsCoeffMap`, is the value of the corresponding relation leg
 at the lift of `1`.  This is what identifies the generators of the span produced by the flat base
 change lemma with sections in the image of `AlgebraicGeometry.Space.chartRelations`. -/
-theorem chartGeneratorsCoeffMap_mapRange_chartRestrict (G : Modules.{u, m} B S hS F hF)
-    (Z : Over V) (q : chartGeneratorsIndex V G →₀ chartRing B S hS F hF V) :
-    chartGeneratorsCoeffMap V G Z (Finsupp.mapRange (chartRestrict (hF := hF) Z.hom)
-        (map_zero (chartRestrict (hF := hF) Z.hom)) q) =
-      (chartRelationsLeg V G q).val.app (op Z) (ULift.up
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap_mapRange_chartRestrict (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (Z : Over V) (q : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) :
+    Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap V G Z (Finsupp.mapRange (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) Z.hom)
+        (map_zero (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) Z.hom)) q) =
+      (Stacks.AlgebraicGeometry.Space.chartRelationsLeg V G q).val.app (op Z) (ULift.up
         (1 : ((((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) :
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) :
           Type u))) := by
-  refine Eq.trans (chartGeneratorsCoeffMap_apply V G Z _) ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap_apply V G Z _) ?_
   refine Eq.trans (Finsupp.sum_mapRange_index (fun i => map_zero _)) ?_
-  refine Eq.trans ?_ (chartRelationsLeg_val_app V G q Z _).symm
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.Space.chartRelationsLeg_val_app V G q Z _).symm
   exact Finsupp.sum_congr fun i _ => congrArg
-    (fun a : chartRing B S hS F hF Z.left =>
-      (chartGeneratorsInj V G i).val.app (op Z) (ULift.up a))
-    (one_mul (chartRestrict (hF := hF) Z.hom (q i))).symm
+    (fun a : Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left =>
+      (Stacks.AlgebraicGeometry.Space.chartGeneratorsInj V G i).val.app (op Z) (ULift.up a))
+    (one_mul (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) Z.hom (q i))).symm
 
 end Core4
 
@@ -943,13 +943,13 @@ namespace AlgebraicGeometry.Space
 
 section Core5
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
-variable (V : (smallEtaleRingedSite B S hS F hF).C)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
+variable (V : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C)
 
 variable
-  [HasSheafify ((smallEtaleRingedSite B S hS F hF).J.over V) AddCommGrpCat.{max (u + 1) m}]
-  [((smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
+  [HasSheafify ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over V) AddCommGrpCat.{max (u + 1) m}]
+  [((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
     AddCommGrpCat.{max (u + 1) m}]
 
 /-- **Every relation among the chart generators, over an affine object of the slice, is in the
@@ -966,69 +966,69 @@ restriction is the value of a leg of the relations morphism
 (`AlgebraicGeometry.Space.chartGeneratorsCoeffMap_mapRange_chartRestrict`).  The passage from the
 generators of the span to the whole span is `Submodule.span_induction`, whose three closure
 clauses are the linearity of `AlgebraicGeometry.Space.chartGeneratorsCoeffMap`. -/
-theorem mem_range_chartRelations_val_app (G : Modules.{u, m} B S hS F hF)
-    (hG : IsCartesianOnAffineCharts G)
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_range_chartRelations_val_app (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (hG : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts G)
+    (hV : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V))
     (Z : Over V)
-    (hZ : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z.left))
-    (p : (chartGeneratorsSource V G).val.obj (op Z))
-    (hp : (chartGenerators V G).val.app (op Z) p = 0) :
-    p ∈ LinearMap.range ((chartRelations V G).val.app (op Z)).hom := by
+    (hZ : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z.left))
+    (p : (Stacks.AlgebraicGeometry.Space.chartGeneratorsSource V G).val.obj (op Z))
+    (hp : (Stacks.AlgebraicGeometry.Space.chartGenerators V G).val.app (op Z) p = 0) :
+    p ∈ LinearMap.range ((Stacks.AlgebraicGeometry.Space.chartRelations V G).val.app (op Z)).hom := by
   classical
-  obtain ⟨y, hy⟩ := surjective_chartGeneratorsCoeffMap V G Z hZ p
-  have hzero : Finsupp.linearCombination (chartRing B S hS F hF Z.left)
-      (fun i : chartGeneratorsIndex V G =>
-        chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m))) y = 0 := by
-    have h1 := chartGenerators_val_app_chartGeneratorsCoeffMap V G Z y
+  obtain ⟨y, hy⟩ := Stacks.AlgebraicGeometry.Space.surjective_chartGeneratorsCoeffMap V G Z hZ p
+  have hzero : Finsupp.linearCombination (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left)
+      (fun i : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G =>
+        Stacks.AlgebraicGeometry.Space.chartRestrictLinear G Z.hom (i.down : (G.val.obj (op V) : Type m))) y = 0 := by
+    have h1 := Stacks.AlgebraicGeometry.Space.chartGenerators_val_app_chartGeneratorsCoeffMap V G Z y
     rw [hy, hp] at h1
     exact (congrArg ULift.down h1).symm
-  have hspan := mem_span_image_mapRange_ker_chartGeneratorsCombination V G hG hV Z hZ y hzero
-  have key : ∀ w : chartGeneratorsIndex V G →₀ chartRing B S hS F hF Z.left,
-      w ∈ Submodule.span (chartRing B S hS F hF Z.left)
-        ((fun q : chartGeneratorsIndex V G →₀ chartRing B S hS F hF V =>
-            Finsupp.mapRange (chartRestrict (hF := hF) Z.hom)
-              (map_zero (chartRestrict (hF := hF) Z.hom)) q) ''
-          (LinearMap.ker (chartGeneratorsCombination V G) :
-            Set (chartGeneratorsIndex V G →₀ chartRing B S hS F hF V))) →
-      chartGeneratorsCoeffMap V G Z w ∈
-        LinearMap.range ((chartRelations V G).val.app (op Z)).hom := by
+  have hspan := Stacks.AlgebraicGeometry.Space.mem_span_image_mapRange_ker_chartGeneratorsCombination V G hG hV Z hZ y hzero
+  have key : ∀ w : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left,
+      w ∈ Submodule.span (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF Z.left)
+        ((fun q : Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V =>
+            Finsupp.mapRange (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) Z.hom)
+              (map_zero (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) Z.hom)) q) ''
+          (LinearMap.ker (Stacks.AlgebraicGeometry.Space.chartGeneratorsCombination V G) :
+            Set (Stacks.AlgebraicGeometry.Space.chartGeneratorsIndex V G →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V))) →
+      Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap V G Z w ∈
+        LinearMap.range ((Stacks.AlgebraicGeometry.Space.chartRelations V G).val.app (op Z)).hom := by
     intro w hw
     induction hw using Submodule.span_induction with
     | mem x hx =>
       obtain ⟨q, hq, rfl⟩ := hx
-      refine LinearMap.mem_range.2 ⟨(Sigma.ι (fun _ : chartRelationsIndex V G =>
-        _root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
-          (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over V))
+      refine LinearMap.mem_range.2 ⟨(Sigma.ι (fun _ : Stacks.AlgebraicGeometry.Space.chartRelationsIndex V G =>
+        Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+          (((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V))
         ⟨q, hq⟩).val.app (op Z) (ULift.up
           (1 : ((((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS F hF).O)).over
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over
             V).obj.obj (op Z) : Type u))), ?_⟩
-      exact (_root_.SheafOfModules.comp_val_app_apply _ (chartRelations V G) (op Z) _).symm.trans
-        ((congrArg (fun ρ : _ ⟶ chartGeneratorsSource V G => ρ.val.app (op Z) (ULift.up
+      exact (Stacks.Root.SheafOfModules.comp_val_app_apply _ (Stacks.AlgebraicGeometry.Space.chartRelations V G) (op Z) _).symm.trans
+        ((congrArg (fun ρ : _ ⟶ Stacks.AlgebraicGeometry.Space.chartGeneratorsSource V G => ρ.val.app (op Z) (ULift.up
           (1 : ((((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) : Type u))))
-          (inj_comp_chartRelations V G ⟨q, hq⟩)).trans
-          (chartGeneratorsCoeffMap_mapRange_chartRestrict V G Z q).symm)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) : Type u))))
+          (Stacks.AlgebraicGeometry.Space.inj_comp_chartRelations V G ⟨q, hq⟩)).trans
+          (Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap_mapRange_chartRestrict V G Z q).symm)
     | zero =>
       exact LinearMap.mem_range.2 ⟨0, (map_zero _).trans
-        (map_zero (chartGeneratorsCoeffMap V G Z)).symm⟩
+        (map_zero (Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap V G Z)).symm⟩
     | add x x' hx hx' ihx ihx' =>
       obtain ⟨q, hq⟩ := LinearMap.mem_range.1 ihx
       obtain ⟨q', hq'⟩ := LinearMap.mem_range.1 ihx'
       refine LinearMap.mem_range.2 ⟨q + q', ?_⟩
       refine Eq.trans (map_add _ q q') ?_
       refine Eq.trans (congrArg
-        (fun z => z + ((chartRelations V G).val.app (op Z)).hom q') hq) ?_
-      exact (congrArg (fun z => chartGeneratorsCoeffMap V G Z x + z) hq').trans
-        (map_add (chartGeneratorsCoeffMap V G Z) x x').symm
+        (fun z => z + ((Stacks.AlgebraicGeometry.Space.chartRelations V G).val.app (op Z)).hom q') hq) ?_
+      exact (congrArg (fun z => Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap V G Z x + z) hq').trans
+        (map_add (Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap V G Z) x x').symm
     | smul a x hx ih =>
       obtain ⟨q, hq⟩ := LinearMap.mem_range.1 ih
       refine LinearMap.mem_range.2 ⟨(@id ((((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) : Type u) a) • q, ?_⟩
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) : Type u) a) • q, ?_⟩
       refine Eq.trans (map_smul _ _ q) ?_
       refine Eq.trans (congrArg (fun z => (@id ((((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) : Type u) a) • z) hq) ?_
-      exact (chartGeneratorsCoeffMap_smul V G Z a x).symm
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V).obj.obj (op Z) : Type u) a) • z) hq) ?_
+      exact (Stacks.AlgebraicGeometry.Space.chartGeneratorsCoeffMap_smul V G Z a x).symm
   exact hy ▸ key y hspan
 
 end Core5
@@ -1039,13 +1039,13 @@ namespace AlgebraicGeometry.Space
 
 section Final
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
-variable (V : (smallEtaleRingedSite B S hS F hF).C)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
+variable (V : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C)
 
 variable
-  [HasSheafify ((smallEtaleRingedSite B S hS F hF).J.over V) AddCommGrpCat.{max (u + 1) m}]
-  [((smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
+  [HasSheafify ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over V) AddCommGrpCat.{max (u + 1) m}]
+  [((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
     AddCommGrpCat.{max (u + 1) m}]
 
 /-- The lift of the relations morphism to the kernel of the generating family is surjective on
@@ -1055,28 +1055,28 @@ Sections take a kernel to a kernel (`SheafOfModules.exact_kernel_ι_val_app`), s
 kernel is a relation among the generators; it is hit by
 `AlgebraicGeometry.Space.mem_range_chartRelations_val_app`, and the inclusion of the kernel is
 injective on sections, so the lift hits the section itself. -/
-theorem surjective_kernelLift_chartRelations_val_app (G : Modules.{u, m} B S hS F hF)
-    (hG : IsCartesianOnAffineCharts G)
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+theorem _root_.Stacks.AlgebraicGeometry.Space.surjective_kernelLift_chartRelations_val_app (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (hG : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts G)
+    (hV : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V))
     (Z : Over V)
-    (hZ : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z.left)) :
-    Function.Surjective ((kernel.lift (chartGenerators V G) (chartRelations V G)
-      (chartRelations_comp_chartGenerators V G)).val.app (op Z)) := by
+    (hZ : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z.left)) :
+    Function.Surjective ((kernel.lift (Stacks.AlgebraicGeometry.Space.chartGenerators V G) (Stacks.AlgebraicGeometry.Space.chartRelations V G)
+      (Stacks.AlgebraicGeometry.Space.chartRelations_comp_chartGenerators V G)).val.app (op Z)) := by
   intro n
-  have h0 : (chartGenerators V G).val.app (op Z)
-      ((kernel.ι (chartGenerators V G)).val.app (op Z) n) = 0 :=
-    (_root_.SheafOfModules.exact_kernel_ι_val_app (chartGenerators V G)
+  have h0 : (Stacks.AlgebraicGeometry.Space.chartGenerators V G).val.app (op Z)
+      ((kernel.ι (Stacks.AlgebraicGeometry.Space.chartGenerators V G)).val.app (op Z) n) = 0 :=
+    (Stacks.SheafOfModules.exact_kernel_ι_val_app (Stacks.AlgebraicGeometry.Space.chartGenerators V G)
       (op Z)).apply_apply_eq_zero n
   obtain ⟨q, hq⟩ := LinearMap.mem_range.1
-    (mem_range_chartRelations_val_app V G hG hV Z hZ _ h0)
-  refine ⟨q, _root_.SheafOfModules.kernel_ι_val_app_injective (chartGenerators V G) (op Z) ?_⟩
-  refine Eq.trans (Eq.trans (_root_.SheafOfModules.comp_val_app_apply
-    (kernel.lift (chartGenerators V G) (chartRelations V G)
-      (chartRelations_comp_chartGenerators V G)) (kernel.ι (chartGenerators V G))
+    (Stacks.AlgebraicGeometry.Space.mem_range_chartRelations_val_app V G hG hV Z hZ _ h0)
+  refine ⟨q, Stacks.SheafOfModules.kernel_ι_val_app_injective (Stacks.AlgebraicGeometry.Space.chartGenerators V G) (op Z) ?_⟩
+  refine Eq.trans (Eq.trans (Stacks.Root.SheafOfModules.comp_val_app_apply
+    (kernel.lift (Stacks.AlgebraicGeometry.Space.chartGenerators V G) (Stacks.AlgebraicGeometry.Space.chartRelations V G)
+      (Stacks.AlgebraicGeometry.Space.chartRelations_comp_chartGenerators V G)) (kernel.ι (Stacks.AlgebraicGeometry.Space.chartGenerators V G))
     (op Z) q).symm ?_) hq
-  exact congrArg (fun ρ : chartRelationsSource V G ⟶ chartGeneratorsSource V G =>
-    ρ.val.app (op Z) q) (kernel.lift_ι (chartGenerators V G) (chartRelations V G)
-      (chartRelations_comp_chartGenerators V G))
+  exact congrArg (fun ρ : Stacks.AlgebraicGeometry.Space.chartRelationsSource V G ⟶ Stacks.AlgebraicGeometry.Space.chartGeneratorsSource V G =>
+    ρ.val.app (op Z) q) (kernel.lift_ι (Stacks.AlgebraicGeometry.Space.chartGenerators V G) (Stacks.AlgebraicGeometry.Space.chartRelations V G)
+      (Stacks.AlgebraicGeometry.Space.chartRelations_comp_chartGenerators V G))
 
 /-- **The relations among the chart generators are generated by global ones.**  The lift of
 `AlgebraicGeometry.Space.chartRelations` to the kernel of `AlgebraicGeometry.Space.chartGenerators`
@@ -1088,19 +1088,19 @@ cover-dense by `AlgebraicGeometry.Space.isCoverDense_affineChartsOver`, hence it
 surjective by
 `Stacks.PresheafOfModules.isLocallySurjective_of_surjective_of_isCoverDense`, and a locally
 surjective morphism of sheaves of modules is an epimorphism. -/
-theorem epi_kernelLift_chartRelations (G : Modules.{u, m} B S hS F hF)
-    (hG : IsCartesianOnAffineCharts G)
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
-    Epi (kernel.lift (chartGenerators V G) (chartRelations V G)
-      (chartRelations_comp_chartGenerators V G)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.epi_kernelLift_chartRelations (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (hG : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts G)
+    (hV : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)) :
+    Epi (kernel.lift (Stacks.AlgebraicGeometry.Space.chartGenerators V G) (Stacks.AlgebraicGeometry.Space.chartRelations V G)
+      (Stacks.AlgebraicGeometry.Space.chartRelations_comp_chartGenerators V G)) := by
   have hls := Stacks.PresheafOfModules.isLocallySurjective_of_surjective_of_isCoverDense
-    ((smallEtaleRingedSite B S hS F hF).J.over V)
-    (ObjectProperty.ι (fun Z : Over V => IsAffineChart B S hS F Z.left))
-    (isCoverDense_affineChartsOver hF V)
-    (kernel.lift (chartGenerators V G) (chartRelations V G)
-      (chartRelations_comp_chartGenerators V G)).val
-    (fun A => surjective_kernelLift_chartRelations_val_app V G hG hV A.obj A.property)
-  exact _root_.SheafOfModules.epi_of_isLocallySurjective _ hls
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over V)
+    (ObjectProperty.ι (fun Z : Over V => Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS F Z.left))
+    (Stacks.AlgebraicGeometry.Space.isCoverDense_affineChartsOver hF V)
+    (kernel.lift (Stacks.AlgebraicGeometry.Space.chartGenerators V G) (Stacks.AlgebraicGeometry.Space.chartRelations V G)
+      (Stacks.AlgebraicGeometry.Space.chartRelations_comp_chartGenerators V G)).val
+    (fun A => Stacks.AlgebraicGeometry.Space.surjective_kernelLift_chartRelations_val_app V G hG hV A.obj A.property)
+  exact Stacks.SheafOfModules.epi_of_isLocallySurjective _ hls
 
 end Final
 
@@ -1110,8 +1110,8 @@ namespace AlgebraicGeometry.Space
 
 section Final2
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
 
 /-- **The hypothesis `hrel` of
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isCartesianOnAffineCharts_of_rel`,
@@ -1121,27 +1121,27 @@ of the canonical generating family.
 
 The witnesses are `AlgebraicGeometry.Space.chartRelationsIndex`,
 `AlgebraicGeometry.Space.chartRelationsSource` and `AlgebraicGeometry.Space.chartRelations`. -/
-theorem exists_chartRelations_epi_kernelLift (V : (smallEtaleRingedSite B S hS F hF).C)
-    [HasSheafify ((smallEtaleRingedSite B S hS F hF).J.over V) AddCommGrpCat.{max (u + 1) m}]
-    [((smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_chartRelations_epi_kernelLift (V : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C)
+    [HasSheafify ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over V) AddCommGrpCat.{max (u + 1) m}]
+    [((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
       AddCommGrpCat.{max (u + 1) m}]
-    (G : Modules.{u, m} B S hS F hF) (hG : IsCartesianOnAffineCharts G)
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) (hG : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts G)
+    (hV : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)) :
     ∃ (K : Type (max (u + 1) m))
       (Q : SheafOfModules.{max (u + 1) m}
-        (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over V))
-      (κ : ∀ _ : K, _root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+        (((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V))
+      (κ : ∀ _ : K, Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
         (((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS F hF).O)).over V) ⟶ Q)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V) ⟶ Q)
       (_ : IsColimit (Cofan.mk Q κ))
-      (a : Q ⟶ chartGeneratorsSource V G) (hab : a ≫ chartGenerators V G = 0),
-      Epi (kernel.lift (chartGenerators V G) a hab) :=
-  ⟨chartRelationsIndex V G, chartRelationsSource V G,
-    Sigma.ι (fun _ : chartRelationsIndex V G =>
-      _root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
-        (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over V)),
-    coproductIsCoproduct _, chartRelations V G,
-    chartRelations_comp_chartGenerators V G, epi_kernelLift_chartRelations V G hG hV⟩
+      (a : Q ⟶ Stacks.AlgebraicGeometry.Space.chartGeneratorsSource V G) (hab : a ≫ Stacks.AlgebraicGeometry.Space.chartGenerators V G = 0),
+      Epi (kernel.lift (Stacks.AlgebraicGeometry.Space.chartGenerators V G) a hab) :=
+  ⟨Stacks.AlgebraicGeometry.Space.chartRelationsIndex V G, Stacks.AlgebraicGeometry.Space.chartRelationsSource V G,
+    Sigma.ι (fun _ : Stacks.AlgebraicGeometry.Space.chartRelationsIndex V G =>
+      Stacks.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
+        (((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V)),
+    coproductIsCoproduct _, Stacks.AlgebraicGeometry.Space.chartRelations V G,
+    Stacks.AlgebraicGeometry.Space.chartRelations_comp_chartGenerators V G, Stacks.AlgebraicGeometry.Space.epi_kernelLift_chartRelations V G hG hV⟩
 
 /-- **A module cartesian on affine charts is quasi-coherent on the small étale site of the
 algebraic space**, at an arbitrary universe of module sections.
@@ -1155,24 +1155,24 @@ by `AlgebraicGeometry.Space.hasSheafify_over_presentationUniverse` and
 hypothesis `hrel` discharged by
 `AlgebraicGeometry.Space.exists_chartRelations_epi_kernelLift`.  The converse implication is
 `AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite_anyUniverse`. -/
-theorem isQuasicoherentOnSite_of_isCartesianOnAffineCharts_anyUniverse
-    (G : Modules.{u, m} B S hS F hF) (hG : IsCartesianOnAffineCharts G) :
-    G.IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_of_isCartesianOnAffineCharts_of_rel G hG
-    (fun W => hasSheafify_over_presentationUniverse.{u, m} W)
-    (fun W => wEqualsLocallyBijective_over_presentationUniverse.{u, m} W)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isCartesianOnAffineCharts_anyUniverse
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) (hG : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts G) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite G) :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isCartesianOnAffineCharts_of_rel G hG
+    (fun W => Stacks.AlgebraicGeometry.Space.hasSheafify_over_presentationUniverse.{u, m} W)
+    (fun W => Stacks.AlgebraicGeometry.Space.wEqualsLocallyBijective_over_presentationUniverse.{u, m} W)
     (fun W hW =>
-      let := hasSheafify_over_presentationUniverse.{u, m} W
-      let := wEqualsLocallyBijective_over_presentationUniverse.{u, m} W
-      exists_chartRelations_epi_kernelLift W G hG hW)
+      let := Stacks.AlgebraicGeometry.Space.hasSheafify_over_presentationUniverse.{u, m} W
+      let := Stacks.AlgebraicGeometry.Space.wEqualsLocallyBijective_over_presentationUniverse.{u, m} W
+      Stacks.AlgebraicGeometry.Space.exists_chartRelations_epi_kernelLift W G hG hW)
 
 /-- **A module cartesian on affine charts is quasi-coherent on the small étale site of the
 algebraic space**, for module sections in the universe of the schemes.  This is
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isCartesianOnAffineCharts_anyUniverse` at that
 universe. -/
-theorem isQuasicoherentOnSite_of_isCartesianOnAffineCharts (G : Modules.{u, u} B S hS F hF)
-    (hG : IsCartesianOnAffineCharts G) : G.IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_of_isCartesianOnAffineCharts_anyUniverse G hG
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isCartesianOnAffineCharts (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (hG : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts G) : (Stacks.SheafOfModules.IsQuasicoherentOnSite G) :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isCartesianOnAffineCharts_anyUniverse G hG
 
 end Final2
 

@@ -32,6 +32,7 @@ quotients: the descent map out of `T(A)` is the `MvPolynomial.aeval` of the func
 variable `⟨p, i⟩` to the image of `X i` under the leg of the cocone at the singleton `{p}`.
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits MvPolynomial
 
 @[expose] public section
@@ -533,3 +534,4 @@ lemma splittingAlgebra_ind_etale (A : Type u) [CommRing A] :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

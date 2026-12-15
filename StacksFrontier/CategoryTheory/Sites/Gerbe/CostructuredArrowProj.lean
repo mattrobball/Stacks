@@ -38,44 +38,47 @@ itself.  So the local data over the costructured arrows are the local data over 
 lie over an identity of the costructured arrows, which is the discreteness of the fibres of `j`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace CostructuredArrow
+open scoped _root_.CategoryTheory.CostructuredArrow
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] {G : C ⥤ D} {Y : D}
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] {G : C ⥤ D} {Y : D}
 
 /-- **The fibres of the projection of the costructured arrows are discrete**: a morphism of
 costructured arrows whose component in `C` is the identity, read along an equality of the two
 underlying objects, has equal source and target. -/
-lemma eq_of_left_eq_eqToHom {T T' : CostructuredArrow G Y} (g : T ⟶ T') (h : T.left = T'.left)
-    (hg : g.left = eqToHom h) : T = T' :=
-  CostructuredArrow.obj_ext T T' h (by rw [← hg]; exact CostructuredArrow.w g)
+lemma eq_of_left_eq_eqToHom {T T' : CategoryTheory.CostructuredArrow G Y} (g : T ⟶ T') (h : T.left = T'.left)
+    (hg : g.left = CategoryTheory.eqToHom h) : T = T' :=
+  CategoryTheory.CostructuredArrow.obj_ext T T' h (by rw [← hg]; exact CategoryTheory.CostructuredArrow.w g)
 
 /-- A morphism of costructured arrows whose component in `C` is an identity is the identity, read
 along the equality of its source and target. -/
-lemma eq_eqToHom_of_left_eq_eqToHom {T T' : CostructuredArrow G Y} (g : T ⟶ T')
-    (h : T.left = T'.left) (hg : g.left = eqToHom h) :
-    g = eqToHom (eq_of_left_eq_eqToHom g h hg) := by
+lemma eq_eqToHom_of_left_eq_eqToHom {T T' : CategoryTheory.CostructuredArrow G Y} (g : T ⟶ T')
+    (h : T.left = T'.left) (hg : g.left = CategoryTheory.eqToHom h) :
+    g = CategoryTheory.eqToHom (eq_of_left_eq_eqToHom g h hg) := by
   ext
-  rw [hg, CostructuredArrow.eqToHom_left]
+  rw [hg, CategoryTheory.CostructuredArrow.eqToHom_left]
 
 end CostructuredArrow
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] {G : C ⥤ D} {Y : D}
-  {K : GrothendieckTopology C} {𝒳 : Type u₃} [Category.{v₃} 𝒳] {𝒴 : Type u₄} [Category.{v₄} 𝒴]
-  {q : 𝒴 ⥤ CostructuredArrow G Y} {F : 𝒳 ⥤ 𝒴}
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] {G : C ⥤ D} {Y : D}
+  {K : CategoryTheory.GrothendieckTopology C} {𝒳 : Type u₃} [CategoryTheory.Category.{v₃} 𝒳] {𝒴 : Type u₄} [CategoryTheory.Category.{v₄} 𝒴]
+  {q : 𝒴 ⥤ CategoryTheory.CostructuredArrow G Y} {F : 𝒳 ⥤ 𝒴}
 
 /-- **A gerbe over the costructured arrows is a gerbe over the base.**  If `F : 𝒳 ⥤ 𝒴` makes
 `𝒳` a gerbe over `𝒴` (Stacks 06P2) for the structure functor `q : 𝒴 ⥤ CostructuredArrow G Y`
 and the topology restricted from `K` along the projection `j`, then it does so for the structure
 functor `q ⋙ j : 𝒴 ⥤ C` and the topology `K`. -/
 theorem IsGerbeOver.comp_costructuredArrowProj
-    (h : IsGerbeOver ((CostructuredArrow.proj G Y).restrictedTopology K) q F) :
-    IsGerbeOver K (q ⋙ CostructuredArrow.proj G Y) F where
+    (h : IsGerbeOver ((CategoryTheory.CostructuredArrow.proj G Y).restrictedTopology K) q F) :
+    IsGerbeOver K (q ⋙ CategoryTheory.CostructuredArrow.proj G Y) F where
   base_isFiberedInGroupoids :=
     Functor.IsFiberedInGroupoids.comp q _ h.base_isFiberedInGroupoids
       (Functor.IsFiberedInGroupoids.costructuredArrow_proj G Y)
@@ -86,36 +89,37 @@ theorem IsGerbeOver.comp_costructuredArrowProj
     intro U y hy
     subst hy
     obtain ⟨R, hR, hcov⟩ := h.locally_essSurj y rfl
-    refine ⟨R.functorPushforward (CostructuredArrow.proj G Y),
+    refine ⟨R.functorPushforward (CategoryTheory.CostructuredArrow.proj G Y),
       (CostructuredArrow.mem_restrictedTopology_proj_iff G Y K _ R).1 hR, ?_⟩
     intro V f hf
     obtain ⟨x, ψ, hψ⟩ := hcov _
       ((CostructuredArrow.mem_functorPushforward_proj_liftHom_iff G Y R f).1 hf)
-    exact ⟨x, ψ, Functor.isHomLift_comp_functor (CostructuredArrow.proj G Y) _ ψ hψ⟩
+    exact ⟨x, ψ, Functor.isHomLift_comp_functor (CategoryTheory.CostructuredArrow.proj G Y) _ ψ hψ⟩
   locally_full := by
     intro U x x' b hb
-    have hU := IsHomLift.domain_eq (q ⋙ CostructuredArrow.proj G Y) (𝟙 U) b
-    have hU' := IsHomLift.codomain_eq (q ⋙ CostructuredArrow.proj G Y) (𝟙 U) b
-    have hfac := IsHomLift.fac' (q ⋙ CostructuredArrow.proj G Y) (𝟙 U) b
+    have hU := CategoryTheory.IsHomLift.domain_eq (q ⋙ CategoryTheory.CostructuredArrow.proj G Y) (𝟙 U) b
+    have hU' := CategoryTheory.IsHomLift.codomain_eq (q ⋙ CategoryTheory.CostructuredArrow.proj G Y) (𝟙 U) b
+    have hfac := CategoryTheory.IsHomLift.fac' (q ⋙ CategoryTheory.CostructuredArrow.proj G Y) (𝟙 U) b
     subst hU
-    have hl : (q.map b).left = eqToHom hU'.symm := by
+    have hl : (q.map b).left = CategoryTheory.eqToHom hU'.symm := by
       simpa using hfac
     have hT := CostructuredArrow.eq_of_left_eq_eqToHom (q.map b) hU'.symm hl
     have hlift : q.IsHomLift (𝟙 (q.obj (F.obj x))) b :=
-      IsHomLift.of_fac' q _ b rfl hT.symm (by
+      CategoryTheory.IsHomLift.of_fac' q _ b rfl hT.symm (by
         rw [CostructuredArrow.eq_eqToHom_of_left_eq_eqToHom (q.map b) hU'.symm hl]
         simp)
     obtain ⟨R, hR, hcov⟩ := h.locally_full b hlift
-    refine ⟨R.functorPushforward (CostructuredArrow.proj G Y),
+    refine ⟨R.functorPushforward (CategoryTheory.CostructuredArrow.proj G Y),
       (CostructuredArrow.mem_restrictedTopology_proj_iff G Y K _ R).1 hR, ?_⟩
     intro V f hf
     obtain ⟨x₁, x₁', ξ, ξ', a, hξ, hξ', ha, hsq⟩ := hcov _
       ((CostructuredArrow.mem_functorPushforward_proj_liftHom_iff G Y R f).1 hf)
     exact ⟨x₁, x₁', ξ, ξ', a,
-      Functor.isHomLift_comp_functor (CostructuredArrow.proj G Y) _ ξ hξ,
-      Functor.isHomLift_comp_functor (CostructuredArrow.proj G Y) _ ξ' hξ',
-      Functor.isHomLift_comp_functor (CostructuredArrow.proj G Y) _ a ha, hsq⟩
+      Functor.isHomLift_comp_functor (CategoryTheory.CostructuredArrow.proj G Y) _ ξ hξ,
+      Functor.isHomLift_comp_functor (CategoryTheory.CostructuredArrow.proj G Y) _ ξ' hξ',
+      Functor.isHomLift_comp_functor (CategoryTheory.CostructuredArrow.proj G Y) _ a ha, hsq⟩
 
 end CategoryTheory
 
 end
+end Stacks

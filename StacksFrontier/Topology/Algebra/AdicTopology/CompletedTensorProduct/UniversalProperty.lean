@@ -38,6 +38,7 @@ the target lands in `K`, and similarly in the second variable.
 * [Stacks Project, Tag 0AMU](https://stacks.math.columbia.edu/tag/0AMU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Filter
@@ -256,3 +257,4 @@ theorem completedTensorProduct_ringHom_ext [T2Space T]
 end TopologicalRing
 
 end
+end Stacks

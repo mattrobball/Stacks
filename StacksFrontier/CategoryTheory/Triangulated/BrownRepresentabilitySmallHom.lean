@@ -75,11 +75,12 @@ assumed, so that nothing propagates out to 09LK.
 * [Stacks Project, Tag 0A8G](https://stacks.math.columbia.edu/tag/0A8G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w v' v u' u
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open CategoryTheory.ObjectProperty
 
 namespace CategoryTheory.ObjectProperty
@@ -275,3 +276,4 @@ end Pretriangulated
 end CategoryTheory
 
 end
+end Stacks

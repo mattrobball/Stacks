@@ -101,15 +101,17 @@ which establishes **use** and not necessity.
 * [Stacks Project, Tag 05W6](https://stacks.math.columbia.edu/tag/05W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace Space
 
@@ -127,15 +129,15 @@ theorem isUnramified_of_mono {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (g : F ⟶ G) (hmono : Mono g)
     (hft : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g) :
     IsUnramified B S hS g := by
   have _ : MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+      (@AlgebraicGeometry.Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   have := hmono
   refine (holdsOnEveryEtaleChart_iff_relative B S hS
-    (@AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     AlgebraicGeometry.Unramified.isEtaleLocalOnSourceAndTarget hF hG g hft.1).2 ⟨hft.1, ?_⟩
   intro a b h fst snd hpb
   have _ : AlgebraicGeometry.LocallyOfFiniteType
@@ -181,3 +183,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

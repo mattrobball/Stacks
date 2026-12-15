@@ -43,13 +43,15 @@ finite.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- A point whose residue field is algebraic over that of its image is closed in its fibre. -/
 @[stacks 01TE "part (1)"]
@@ -62,23 +64,23 @@ public theorem isClosed_asFiber_of_isAlgebraic_residueField (f : X ⟶ S) (x : X
   let Z := f.fiber (f x)
   let y : Z := f.asFiber x
   rw [(show TopologicalSpace.IsOpenCover (fun U : Z.affineOpens ↦ U.val) from
-    iSup_affineOpens_eq_top Z).isClosed_iff_coe_preimage]
+    AlgebraicGeometry.iSup_affineOpens_eq_top Z).isClosed_iff_coe_preimage]
   intro U
   by_cases hy : y ∈ U.val
-  · let l : Spec (X.residueField x) ⟶ U.val.toScheme :=
-      IsOpenImmersion.lift U.val.ι (f.asFiberHom x) (by
+  · let l : AlgebraicGeometry.Spec (X.residueField x) ⟶ U.val.toScheme :=
+      AlgebraicGeometry.IsOpenImmersion.lift U.val.ι (f.asFiberHom x) (by
         rintro _ ⟨z, rfl⟩
         exact ⟨⟨y, hy⟩, (f.asFiberHom_apply x z).symm⟩)
-    have : IsIntegralHom (l ≫ U.val.ι ≫ f.fiberToSpecResidueField (f x)) := by
-      change IsIntegralHom ((l ≫ U.val.ι) ≫ f.fiberToSpecResidueField (f x))
-      rw [show l ≫ U.val.ι = f.asFiberHom x from IsOpenImmersion.lift_fac _ _ _,
+    have : AlgebraicGeometry.IsIntegralHom (l ≫ U.val.ι ≫ f.fiberToSpecResidueField (f x)) := by
+      change AlgebraicGeometry.IsIntegralHom ((l ≫ U.val.ι) ≫ f.fiberToSpecResidueField (f x))
+      rw [show l ≫ U.val.ι = f.asFiberHom x from AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _,
         f.asFiberHom_fiberToSpecResidueField]
-      exact IsIntegralHom.SpecMap_iff.mpr (Algebra.isIntegral_def.mp inferInstance)
-    have : IsIntegralHom l :=
-      IsIntegralHom.of_comp l (U.val.ι ≫ f.fiberToSpecResidueField (f x))
+      exact AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr (Algebra.isIntegral_def.mp inferInstance)
+    have : AlgebraicGeometry.IsIntegralHom l :=
+      AlgebraicGeometry.IsIntegralHom.of_comp l (U.val.ι ≫ f.fiberToSpecResidueField (f x))
     have hl : l default = (⟨y, hy⟩ : U.val) :=
-      Subtype.ext ((congrArg (fun q : Spec (X.residueField x) ⟶ Z ↦ q default)
-        (IsOpenImmersion.lift_fac U.val.ι (f.asFiberHom x) _)).trans (f.asFiberHom_apply x default))
+      Subtype.ext ((congrArg (fun q : AlgebraicGeometry.Spec (X.residueField x) ⟶ Z ↦ q default)
+        (AlgebraicGeometry.IsOpenImmersion.lift_fac U.val.ι (f.asFiberHom x) _)).trans (f.asFiberHom_apply x default))
     rw [show Subtype.val ⁻¹' ({y} : Set Z) = ({⟨y, hy⟩} : Set U.val) by
       ext z
       simp only [Set.mem_preimage, Set.mem_singleton_iff]
@@ -106,23 +108,24 @@ public theorem isClosed_of_isAlgebraic_residueField (f : X ⟶ S) (x : X)
 /-- A point of a fibre of a locally finite type morphism is closed exactly when its residue
 field is finite over the residue field of its image. -/
 @[stacks 01TF]
-public theorem isClosed_asFiber_iff_finite_residueField (f : X ⟶ S) [LocallyOfFiniteType f]
+public theorem isClosed_asFiber_iff_finite_residueField (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (x : X) :
     IsClosed ({f.asFiber x} : Set (f.fiber (f x))) ↔
       letI := (f.residueFieldMap x).hom.toAlgebra
       Module.Finite (S.residueField (f x)) (X.residueField x) := by
   refine ⟨fun hclosed ↦ ?_, fun _ ↦ isClosed_asFiber_of_isAlgebraic_residueField f x
     (by infer_instance)⟩
-  have : IsClosedImmersion (f.asFiberHom x) :=
-    IsClosedImmersion.of_isPreimmersion _
-      (by simpa only [Scheme.Hom.range_asFiberHom] using hclosed)
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
-    dsimp [Scheme.Hom.fiberToSpecResidueField, Scheme.Hom.fiber]
+  have : AlgebraicGeometry.IsClosedImmersion (f.asFiberHom x) :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _
+      (by simpa only [AlgebraicGeometry.Scheme.Hom.range_asFiberHom] using hclosed)
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
+    dsimp [AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField, AlgebraicGeometry.Scheme.Hom.fiber]
     infer_instance
   have : RingHom.FiniteType (f.residueFieldMap x).hom :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mp (by
-      rw [← Scheme.Hom.asFiberHom_fiberToSpecResidueField]; infer_instance)
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mp (by
+      rw [← AlgebraicGeometry.Scheme.Hom.asFiberHom_fiberToSpecResidueField]; infer_instance)
   algebraize [(f.residueFieldMap x).hom]
   exact finite_of_finite_type_of_isJacobsonRing _ _
 
 end AlgebraicGeometry
+end Stacks

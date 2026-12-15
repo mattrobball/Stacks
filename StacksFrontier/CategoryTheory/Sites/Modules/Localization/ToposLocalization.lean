@@ -84,7 +84,8 @@ be localized.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe v u u'
@@ -198,3 +199,4 @@ theorem localization_fSharp_inverseImage :
   rw [Equiv.symm_apply_apply]
 
 end AlgebraicGeometry.RingedSite
+end Stacks

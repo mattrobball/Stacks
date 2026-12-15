@@ -86,13 +86,15 @@ multiplicativity and differential compatibility already proved for it.
 
 @[expose] public section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+namespace Stacks
+open CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
 
 universe u v
 
 variable {R : Type u} [CommRing R]
 
 namespace CochainComplex.HomComplex.Cochain
+open scoped _root_.CochainComplex.HomComplex.Cochain
 
 variable {C : Type*} [Category C] [Preadditive C]
 
@@ -161,12 +163,12 @@ private noncomputable def oppEndRightAction (A : DifferentialGradedAlgebra.{u, v
     have h : (⟨(oppEndOpposite M).equiv (τ.toAlgebraHom 1), by
           simpa using ((oppEndOpposite M).mem_grading_iff 0 (τ.toAlgebraHom 1)).mp
             (τ.map_grading 0 1 (SetLike.one_mem_graded A.grading))⟩ :
-          (endomorphismDGA M).algebra.grading 0) =
-        ⟨1, SetLike.one_mem_graded (endomorphismDGA M).algebra.grading⟩ :=
+          (Stacks.CochainComplex.endomorphismDGA M).algebra.grading 0) =
+        ⟨1, SetLike.one_mem_graded (Stacks.CochainComplex.endomorphismDGA M).algebra.grading⟩ :=
       Subtype.ext (by simp)
-    change (endomorphismDGA M).cochainEquiv 0 _ = _
+    change (Stacks.CochainComplex.endomorphismDGA M).cochainEquiv 0 _ = _
     rw [h]
-    exact (endomorphismDGA M).map_one
+    exact (Stacks.CochainComplex.endomorphismDGA M).map_one
   map_mul n m a b := by
     refine Cochain.ext _ _ fun p q hpq => ?_
     change (oppEndCochain A M τ (n + m)
@@ -232,11 +234,11 @@ noncomputable def LeftAction.shift (act : A.LeftAction M) (k : ℤ) : A.LeftActi
         exact smul_comm _ _ _ }
   map_one := by
     simp only [LinearMap.coe_mk, AddHom.coe_mk, Cochain.shiftLinearMap_apply, act.map_one,
-      zero_mul, Int.negOnePow_zero, one_smul, Cochain.shift_ofHom_id]
+      zero_mul, Int.negOnePow_zero, one_smul, Stacks.CochainComplex.HomComplex.Cochain.shift_ofHom_id]
   map_mul n m a b := by
     simp only [LinearMap.coe_mk, AddHom.coe_mk, Cochain.shiftLinearMap_apply, act.map_mul n m a b]
     rw [Cochain.units_smul_comp, Cochain.comp_units_smul, smul_smul, ← Int.negOnePow_add,
-      Cochain.shift_comp]
+      Stacks.CochainComplex.HomComplex.Cochain.shift_comp]
     congr 2
     ring
   map_d n a := by
@@ -264,11 +266,11 @@ noncomputable def RightAction.shift (t : A.RightAction M) (k : ℤ) : A.RightAct
         exact smul_comm _ _ _ }
   map_one := by
     simp only [LinearMap.coe_mk, AddHom.coe_mk, Cochain.shiftLinearMap_apply, t.map_one,
-      zero_mul, Int.negOnePow_zero, one_smul, Cochain.shift_ofHom_id]
+      zero_mul, Int.negOnePow_zero, one_smul, Stacks.CochainComplex.HomComplex.Cochain.shift_ofHom_id]
   map_mul n m a b := by
     simp only [LinearMap.coe_mk, AddHom.coe_mk, Cochain.shiftLinearMap_apply, t.map_mul n m a b]
     rw [Cochain.shift_units_smul, Cochain.units_smul_comp, Cochain.comp_units_smul,
-      Cochain.shift_comp, smul_smul, smul_smul, smul_smul, ← Int.negOnePow_add,
+      Stacks.CochainComplex.HomComplex.Cochain.shift_comp, smul_smul, smul_smul, smul_smul, ← Int.negOnePow_add,
       ← Int.negOnePow_add, ← Int.negOnePow_add]
     congr 2
     ring
@@ -287,13 +289,13 @@ theorem RightAction.shift_action (t : A.RightAction M) (k p : ℤ) (a : A.gradin
 every homogeneous cochain. This is `ModuleCat.hom_ext` with the source read as a module of
 cochains, which is what keeps the cochain lemmas applicable to the resulting goal. -/
 theorem homComplexR_hom_ext {M N : CochainComplex (ModuleCat.{u} R) ℤ} {q r : ℤ}
-    {f g : (HomComplexR R M N).X q ⟶ (HomComplexR R M N).X r}
+    {f g : (Stacks.CochainComplex.HomComplexR R M N).X q ⟶ (Stacks.CochainComplex.HomComplexR R M N).X r}
     (h : ∀ z : Cochain M N q, f.hom z = g.hom z) : f = g :=
   ModuleCat.hom_ext (LinearMap.ext h)
 
 /-- The action of a homogeneous element of degree `p` on a homogeneous cochain of degree `q`, for
 a left differential graded action on a Hom complex. -/
-noncomputable def LeftAction.homAction (s : A.LeftAction (HomComplexR R M N)) (p q r : ℤ)
+noncomputable def LeftAction.homAction (s : A.LeftAction (Stacks.CochainComplex.HomComplexR R M N)) (p q r : ℤ)
     (h : q + p = r) (a : A.grading p) (z : Cochain M N q) : Cochain M N r :=
   ((s.action p a).v q r h).hom z
 
@@ -313,7 +315,7 @@ noncomputable def RightAction.homLeftActionComponent (t : A.RightAction M)
 a degree-`p` cochain of the Hom complex `Hom^•(M, N)`. -/
 noncomputable def RightAction.homLeftActionCochain (t : A.RightAction M)
     (N : CochainComplex (ModuleCat.{u} R) ℤ) (p : ℤ) (a : A.grading p) :
-    Cochain (HomComplexR R M N) (HomComplexR R M N) p :=
+    Cochain (Stacks.CochainComplex.HomComplexR R M N) (Stacks.CochainComplex.HomComplexR R M N) p :=
   Cochain.mk fun q r h => ModuleCat.ofHom (t.homLeftActionComponent N p q r h a)
 
 /-- **Stacks 0FQ2.** The components of the signed precomposition cochain. -/
@@ -328,7 +330,7 @@ theorem RightAction.homLeftActionCochain_v_apply (t : A.RightAction M)
 differential graded action on `M`: a homogeneous element of degree `p` acts on a cochain of degree
 `q` by `(-1)^{pq}` times precomposition with the signed right action. -/
 noncomputable def RightAction.homLeftAction (t : A.RightAction M)
-    (N : CochainComplex (ModuleCat.{u} R) ℤ) : A.LeftAction (HomComplexR R M N) where
+    (N : CochainComplex (ModuleCat.{u} R) ℤ) : A.LeftAction (Stacks.CochainComplex.HomComplexR R M N) where
   action p :=
     { toFun := t.homLeftActionCochain N p
       map_add' a b := by
@@ -532,3 +534,4 @@ theorem Opposite.rightAction_action (O : Opposite R A)
   rfl
 
 end DifferentialGradedAlgebra
+end Stacks

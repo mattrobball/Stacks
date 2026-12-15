@@ -24,17 +24,19 @@ points.
 * [Stacks Project, Tag 0BBP](https://stacks.math.columbia.edu/tag/0BBP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **One neighbourhood of Section 0BH9.** At a point `x` of a decent algebraic space `X` and a
 finite set `T` of closed points not containing `x`, there is an elementary étale neighbourhood of
@@ -46,7 +48,7 @@ theorem exists_elementaryEtaleNeighborhood_avoiding_of_isDecentSpace
     (hdec : IsDecentSpace B S hS X) (x : points B S hS X) (T : Set (points B S hS X))
     (hT : T.Finite) (hTc : ∀ t ∈ T, IsClosed ({t} : Set (points B S hS X))) (hxT : x ∉ T) :
     ∃ E : ElementaryEtaleNeighborhood B S hS X hX x,
-      IsAffine E.scheme.left.obj ∧
+      AlgebraicGeometry.IsAffine E.scheme.left.obj ∧
       (∀ y : points B S hS (yoneda.obj E.scheme),
         pointsMap B S hS (yoneda.obj E.scheme) E.toSpace y = x →
           y = presheafPoint B S hS E.scheme E.point E.residueField_contained) ∧
@@ -69,8 +71,8 @@ theorem exists_elementaryEtaleNeighborhood_avoiding_of_isDecentSpace
     simpa only [pointsToScheme_presheafPoint] using
       (hπpt (presheafPoint B S hS E.scheme E.point E.residueField_contained)).trans E.map_point
   let O : Es.Opens := ⟨(π ⁻¹' T)ᶜ, (hTclosed.preimage hπc).isOpen_compl⟩
-  have hEaff' : IsAffine Es := hEaff
-  obtain ⟨f, hfle, hfmem⟩ := (isAffineOpen_top Es).exists_basicOpen_le (V := O)
+  have hEaff' : AlgebraicGeometry.IsAffine Es := hEaff
+  obtain ⟨f, hfle, hfmem⟩ := (AlgebraicGeometry.isAffineOpen_top Es).exists_basicOpen_le (V := O)
     ⟨E.point, fun h => hxT (hptx ▸ h)⟩ (Set.mem_univ _)
   let W : Es.Opens := Es.basicOpen f
   let E' := openRestrictionNeighborhood B S hS X hX x E W hfmem
@@ -81,7 +83,7 @@ theorem exists_elementaryEtaleNeighborhood_avoiding_of_isDecentSpace
       pointsToScheme_pointsMap_yoneda]
     rfl
   refine ⟨E', ?_, ?_, ?_⟩
-  · exact ((isAffineOpen_top Es).basicOpen f : IsAffineOpen W)
+  · exact ((AlgebraicGeometry.isAffineOpen_top Es).basicOpen f : AlgebraicGeometry.IsAffineOpen W)
   · intro y hy
     rw [hpts] at hy
     have hw : W.ι (pointsToScheme B S hS E'.scheme y) = E.point := by
@@ -94,7 +96,7 @@ theorem exists_elementaryEtaleNeighborhood_avoiding_of_isDecentSpace
     exact W.ι.isOpenEmbedding.injective hw
   · intro y hy
     rw [hpts] at hy
-    exact hfle ((Scheme.Opens.range_ι W).subset (Set.mem_range_self _)) hy
+    exact hfle ((AlgebraicGeometry.Scheme.Opens.range_ι W).subset (Set.mem_range_self _)) hy
 
 namespace ClosedPointNeighborhoods
 
@@ -133,3 +135,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

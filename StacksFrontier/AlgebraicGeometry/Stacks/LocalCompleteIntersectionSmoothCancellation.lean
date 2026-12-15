@@ -56,15 +56,17 @@ and a 2-isomorphism `f ≫ g ≅ h`, which is what a 2-commutative triangle of a
 * [Stacks Project, Tag 06FQ](https://stacks.math.columbia.edu/tag/06FQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Cancellation of the existential smooth-diagram criterion of Stacks 06FM, for a property
 stable under flat base change.** Let `P` and `Q` be properties of morphisms of algebraic spaces
@@ -105,15 +107,15 @@ theorem hasPropertyOnSomeSmoothDiagram_of_comp_of_flatBaseChange
         (StacksRepresentableCFG.EquivalenceOver.refl _) ht₀sm (Space.isFlat_id B S hS hV₀))
   -- the base change of the presentation along `g`
   set A := twoFibreProductSquareAlgebraicStacks B S hS g t with hAdef
-  have hA : Bicategory.IsTwoFibreProduct A :=
+  have hA : CategoryTheory.Bicategory.IsTwoFibreProduct A :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g t
-  have hAu : Bicategory.IsTwoFibreProduct A.underlying :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom t₀
+  have hAu : CategoryTheory.Bicategory.IsTwoFibreProduct A.underlying :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom t₀
   have hpsm : IsRelativelySmooth.{u, u, u + 1} B S hS A.fst.hom :=
     isRelativelySmooth_baseChange.{u, u, u + 1} B S hS (fibredCategory B S hS V₀) 𝒵.val 𝒴.val
       t₀ g.hom A.underlying hAu ht₀sm
   have hpsu : IsSurjectiveOnObjects B S hS A.pt.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor A.fst.hom) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor A.fst.hom) :=
     (isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u} B S hS A.fst.hom
       hpsm.1).2
       (hasRelativeProperty_baseChange.{u, u, u + 1, u} B S hS
@@ -123,11 +125,11 @@ theorem hasPropertyOnSomeSmoothDiagram_of_comp_of_flatBaseChange
           ht₀sm.1).1 ht₀su))
   -- the base change of `f` along that, and the pasted rectangle over `(t, f ≫ g)`
   set C := twoFibreProductSquareAlgebraicStacks B S hS A.fst f with hCdef
-  have hC : Bicategory.IsTwoFibreProduct C :=
+  have hC : CategoryTheory.Bicategory.IsTwoFibreProduct C :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS A.fst f
-  have hAsw : Bicategory.IsTwoFibreProduct A.swap := Bicategory.isTwoFibreProduct_swap hA
-  have hRout : Bicategory.IsTwoFibreProduct (A.swap.paste C) :=
-    Bicategory.isTwoFibreProduct_paste hAsw hC
+  have hAsw : CategoryTheory.Bicategory.IsTwoFibreProduct A.swap := CategoryTheory.Bicategory.isTwoFibreProduct_swap hA
+  have hRout : CategoryTheory.Bicategory.IsTwoFibreProduct (A.swap.paste C) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_paste hAsw hC
   -- base change both hypotheses to the representable `𝒯`; for `P` along the flat `t`
   have h1 : HasPropertyOnSomeSmoothDiagram B S hS P (C.fst ≫ A.swap.fst).hom :=
     hasPropertyOnSomeSmoothDiagram_baseChange_of_isFlat.{u, w} B S hS P hPiso hPbc (f ≫ g) t
@@ -143,9 +145,9 @@ theorem hasPropertyOnSomeSmoothDiagram_of_comp_of_flatBaseChange
       ((hasPropertyOnEverySmoothDiagram_iff_some.{u, w} B S hS Q hQ A.pt.property
         𝒯.property A.swap.fst.hom).2 h2)
   exact hasPropertyOnSomeSmoothDiagram_of_baseChange_along_atlas B S hS P f.hom A.fst.hom
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} A.fst.hom f.hom).swap
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} A.fst.hom f.hom).swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         A.fst.hom f.hom))
     hpsm hpsu h3
 
@@ -192,7 +194,7 @@ theorem isLocalCompleteIntersection_of_isLocalCompleteIntersection_comp_of_isSmo
   have hfgsome : Stack.HasPropertyOnSomeSmoothDiagram B S hS
       (fun _ _ k => Space.IsLocalCompleteIntersection B S hS k) (f ≫ g).hom :=
     Stack.hasPropertyOnSomeSmoothDiagram_of_twoIso B S hS _
-      (Bicategory.InducedBicategory.isoHom e.symm) hhsome
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom e.symm) hhsome
   exact (Stack.hasPropertyOnEverySmoothDiagram_iff_some.{u, w} B S hS
       (fun _ _ k => Space.IsLocalCompleteIntersection B S hS k) hlci
       𝒳.property 𝒴.property f.hom).2
@@ -209,3 +211,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -68,11 +68,12 @@ longer apply to what is in the goal.
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Deformation.Examples.MaurerCartanWindow
 open Stacks.ULiftTransport
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -403,3 +404,4 @@ theorem not_flatModuleLiftBaseChangeStatement_ulift :
 end Deformation.Examples.ArtinSchreier
 
 end
+end Stacks

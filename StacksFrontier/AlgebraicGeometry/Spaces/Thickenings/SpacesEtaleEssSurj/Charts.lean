@@ -26,44 +26,46 @@ thickening and across a surjective closed immersion, and the charts and the two 
 lifted étale presentation.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Étaleness and surjectivity as relative properties on the site -/
 
 /-- Surjectivity of scheme morphisms, read as a property of morphisms of the big fppf site. -/
 abbrev SurjSite : MorphismProperty (BigFppfOver B S hS) :=
-  MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
 
 private instance :
     MorphismProperty.IsMultiplicative (AlgebraicGeometry.FormalSpace.etaleProperty B S hS) where
   id_mem A := by
-    change Etale ((BigFppfOver.toScheme B S hS).map (𝟙 A))
-    simpa using (inferInstance : Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj A)))
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (𝟙 A))
+    simpa using (inferInstance : AlgebraicGeometry.Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj A)))
   comp_mem {A C D} p q hp hq := by
-    have hp' : Etale ((BigFppfOver.toScheme B S hS).map p) := hp
-    have hq' : Etale ((BigFppfOver.toScheme B S hS).map q) := hq
-    change Etale ((BigFppfOver.toScheme B S hS).map (p ≫ q))
+    have hp' : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) := hp
+    have hq' : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) := hq
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (p ≫ q))
     rw [Functor.map_comp]
     infer_instance
 
 private instance : MorphismProperty.IsMultiplicative (SurjSite B S hS) where
   id_mem A := by
-    change Surjective ((BigFppfOver.toScheme B S hS).map (𝟙 A))
-    simpa using (inferInstance : Surjective (𝟙 ((BigFppfOver.toScheme B S hS).obj A)))
+    change AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (𝟙 A))
+    simpa using (inferInstance : AlgebraicGeometry.Surjective (𝟙 ((BigFppfOver.toScheme B S hS).obj A)))
   comp_mem {A C D} p q hp hq := by
-    have hp' : Surjective ((BigFppfOver.toScheme B S hS).map p) := hp
-    have hq' : Surjective ((BigFppfOver.toScheme B S hS).map q) := hq
-    change Surjective ((BigFppfOver.toScheme B S hS).map (p ≫ q))
+    have hp' : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) := hp
+    have hq' : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) := hq
+    change AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (p ≫ q))
     rw [Functor.map_comp]
     infer_instance
 
@@ -71,19 +73,19 @@ private instance : (AlgebraicGeometry.FormalSpace.etaleProperty B S hS).Respects
   MorphismProperty.respectsIso_of_isStableUnderComposition
     (fun _ _ k hk ↦ by
       have : IsIso k := hk
-      exact (inferInstance : Etale ((BigFppfOver.toScheme B S hS).map k)))
+      exact (inferInstance : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map k)))
 
 private instance : (SurjSite B S hS).RespectsIso :=
   MorphismProperty.respectsIso_of_isStableUnderComposition
     (fun _ _ k hk ↦ by
       have : IsIso k := hk
-      exact (inferInstance : Surjective ((BigFppfOver.toScheme B S hS).map k)))
+      exact (inferInstance : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map k)))
 
 /-- Étaleness on the site is stable under base change. -/
 private theorem etaleSite_isStableUnderBaseChange :
     (AlgebraicGeometry.FormalSpace.etaleProperty B S hS).IsStableUnderBaseChange where
   of_isPullback sq hg :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Etale)
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Etale)
       (sq.map (BigFppfOver.toScheme B S hS)) hg
 
 /-! ### Transporting étaleness between its two spellings -/
@@ -118,7 +120,7 @@ given an isomorphism `e : pullback q j ≅ U` of the underlying schemes compatib
 `k`, `q` and `j` cartesian. -/
 theorem exists_isPullback_of_iso_pullback_toScheme {U V Z J : BigFppfOver B S hS}
     (q : V ⟶ Z) (j : J ⟶ Z) (k : U ⟶ J)
-    (e : pullback ((BigFppfOver.toScheme B S hS).map q)
+    (e : Limits.pullback ((BigFppfOver.toScheme B S hS).map q)
         ((BigFppfOver.toScheme B S hS).map j) ≅ (BigFppfOver.toScheme B S hS).obj U)
     (he : e.hom ≫ (BigFppfOver.toScheme B S hS).map k =
       pullback.snd ((BigFppfOver.toScheme B S hS).map q)
@@ -162,7 +164,7 @@ theorem exists_isPullback_presheaf_of_iso_pullback_toScheme
     (q : V ⟶ Z) (j : J ⟶ Z) (k : U ⟶ J)
     (η : yoneda.obj J ⟶ F) (ζ : yoneda.obj Z ⟶ G)
     (hchart : IsPullback (yoneda.map j) η ζ g)
-    (e : pullback ((BigFppfOver.toScheme B S hS).map q)
+    (e : Limits.pullback ((BigFppfOver.toScheme B S hS).map q)
         ((BigFppfOver.toScheme B S hS).map j) ≅ (BigFppfOver.toScheme B S hS).obj U)
     (he : e.hom ≫ (BigFppfOver.toScheme B S hS).map k =
       pullback.snd ((BigFppfOver.toScheme B S hS).map q)
@@ -190,7 +192,7 @@ private theorem isPullback_inv_toRange_range_ι {X Y : AlgebraicSpaces B S hS} (
 private theorem exists_isPullback_preimage_range {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     [Mono f.hom] {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (τ : F ⟶ Y.obj) :
     ∃ q, IsPullback ((Subfunctor.range f.hom).preimage τ).ι q τ f.hom := by
-  have hpaste := (Subfunctor.isPullback_preimage τ (Subfunctor.range f.hom)).paste_horiz
+  have hpaste := (CategoryTheory.Subfunctor.isPullback_preimage τ (Subfunctor.range f.hom)).paste_horiz
     (isPullback_inv_toRange_range_ι B S hS f)
   rw [Category.comp_id] at hpaste
   exact ⟨_, hpaste.flip⟩
@@ -471,7 +473,7 @@ theorem exists_liftedEtalePresentation_charts_of_isClosedImmersion_of_isSurjecti
         (c : yoneda.obj U ⟶ C.obj.left.obj) (a : U ⟶ V) (b : R ⟶ W) (s t : R ⟶ U),
       IsEtale B S hS v ∧ IsEtale B S hS w ∧ IsEtale B S hS c ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) c ∧
         IsPullback (yoneda.map a) (c ≫ C.obj.hom.hom) v f.hom ∧
         IsPullback (yoneda.map t) (yoneda.map s) c c ∧
@@ -543,7 +545,7 @@ theorem exists_liftedEtalePresentation_charts (f : X ⟶ Y) [Mono f.hom]
         (c : yoneda.obj U ⟶ C.obj.left.obj) (a : U ⟶ V) (b : R ⟶ W) (s t : R ⟶ U),
       IsEtale B S hS v ∧ IsEtale B S hS w ∧ IsEtale B S hS c ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) c ∧
         IsPullback (yoneda.map a) (c ≫ C.obj.hom.hom) v f.hom ∧
         IsPullback (yoneda.map t) (yoneda.map s) c c ∧
@@ -555,3 +557,4 @@ theorem exists_liftedEtalePresentation_charts (f : X ⟶ Y) [Mono f.hom]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -61,30 +61,32 @@ ring of the form `A[x]/(xᵖ - a)`.  Stacks 0AX6 itself is
 * [Stacks Project, Tag 0AY7](https://stacks.math.columbia.edu/tag/0AY7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveEquivalence
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.RelativeDifferentialStalkMap
-open scoped KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A linear map from the generic stalk of `f_*Ω^{t+1}_{Y/S}` to the generic stalk of
 `Ω^{t+1}_{X/S}` which, at every point of codimension one, carries the image of the source stalk
 into the image of the target stalk extends to a map of `𝒪_X`-modules
 `f_*Ω^{t+1}_{Y/S} ⟶ (Ω^{t+1}_{X/S})^∨∨` in exactly one way.  Existence is the criterion of
 [Stacks, Tag 0AY7]; uniqueness holds because the reflexive hull is torsion free. -/
-theorem existsUnique_lift_toReflexiveHull_relativeDifferentialForms {S X Y : Scheme.{u}}
+theorem existsUnique_lift_toReflexiveHull_relativeDifferentialForms {S X Y : AlgebraicGeometry.Scheme.{u}}
     (p : X ⟶ S) (f : Y ⟶ X) (t : ℕ)
-    [IsIntegral X] [IsIntegral Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [IsNormal X] [IsFinite f]
-    [(Scheme.Hom.relativeDifferentialForms p ((t + 1 : ℕ) : ℤ)).IsCoherent]
-    [(Scheme.Hom.relativeDifferentialForms (f ≫ p) ((t + 1 : ℕ) : ℤ)).IsCoherent]
-    (T : (((Scheme.Modules.pushforward f).obj
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    [IsNormal X] [AlgebraicGeometry.IsFinite f]
+    [(Root.SheafOfModules.IsCoherent (Scheme.Hom.relativeDifferentialForms p ((t + 1 : ℕ) : ℤ)))]
+    [(Root.SheafOfModules.IsCoherent (Scheme.Hom.relativeDifferentialForms (f ≫ p) ((t + 1 : ℕ) : ℤ)))]
+    (T : (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj
           (Scheme.Hom.relativeDifferentialForms (f ≫ p) ((t + 1 : ℕ) : ℤ))).presheaf.stalk
             (genericPoint X)) →ₗ[X.functionField]
         ((Scheme.Hom.relativeDifferentialForms p ((t + 1 : ℕ) : ℤ)).presheaf.stalk
@@ -92,18 +94,18 @@ theorem existsUnique_lift_toReflexiveHull_relativeDifferentialForms {S X Y : Sch
     (hT : ∀ x : X, ringKrullDim (X.presheaf.stalk x) = 1 →
       let h : genericPoint X ⤳ x := (genericPoint_spec X).specializes trivial
       Set.MapsTo T
-        (Set.range (((Scheme.Modules.pushforward f).obj
+        (Set.range (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj
           (Scheme.Hom.relativeDifferentialForms (f ≫ p)
             ((t + 1 : ℕ) : ℤ))).presheaf.stalkSpecializes h))
         (Set.range ((Scheme.Hom.relativeDifferentialForms p
           ((t + 1 : ℕ) : ℤ)).presheaf.stalkSpecializes h))) :
-    ∃! Tr : (Scheme.Modules.pushforward f).obj
+    ∃! Tr : (AlgebraicGeometry.Scheme.Modules.pushforward f).obj
           (Scheme.Hom.relativeDifferentialForms (f ≫ p) ((t + 1 : ℕ) : ℤ)) ⟶
         reflexiveHull (Scheme.Hom.relativeDifferentialForms p ((t + 1 : ℕ) : ℤ)),
       ∀ m, ((TopCat.Presheaf.stalkFunctor Ab (genericPoint X)).map
-          (Scheme.Modules.Hom.mapPresheaf (X := X) Tr)) m =
+          (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (X := X) Tr)) m =
         ((TopCat.Presheaf.stalkFunctor Ab (genericPoint X)).map
-          (Scheme.Modules.Hom.mapPresheaf (X := X)
+          (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (X := X)
             (toReflexiveHull (Scheme.Hom.relativeDifferentialForms p
               ((t + 1 : ℕ) : ℤ))).val)) (T m) :=
   existsUnique_lift_toReflexiveHull_of_codimension_one X _ _ T hT
@@ -120,7 +122,7 @@ noncomputable def extCongr {R M N : Type*} [CommRing R] [AddCommGroup M] [Module
 /-- **The stalk of `Ω^n_{X/S}` at a point `x` is `⋀ⁿ Ω[𝒪_{X,x}⁄𝒪_{S,q x}]`**: the stalk of an
 exterior power is the exterior power of the stalk, and the stalk of `Ω_{X/S}` is the module of
 Kähler differentials of the stalk map of `q`. -/
-noncomputable def formsStalkEquiv {S X : Scheme.{u}} (q : X ⟶ S) (n : ℕ) (x : X) :=
+noncomputable def formsStalkEquiv {S X : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ S) (n : ℕ) (x : X) :=
   letI := algebraStalkMap q x
   letI := Classical.decEq (OrderDual (TopologicalSpace.OpenNhds x))
   (SheafOfModules.exteriorPowerStalkEquiv
@@ -133,7 +135,7 @@ noncomputable def formsStalkEquiv {S X : Scheme.{u}} (q : X ⟶ S) (n : ℕ) (x 
 integral scheme `X` and `Λ` the local ring of `S` below the generic point.  This is
 `AlgebraicGeometry.formsStalkEquiv` at the generic point, with its scalar ring read as the
 function field. -/
-noncomputable def genericFormsStalkEquiv {S X : Scheme.{u}} (q : X ⟶ S) [IsIntegral X] (n : ℕ) :
+noncomputable def genericFormsStalkEquiv {S X : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ S) [AlgebraicGeometry.IsIntegral X] (n : ℕ) :
     letI : Algebra (ToType (S.presheaf.stalk (q.base (genericPoint X)))) ↑X.functionField :=
       algebraStalkMap q (genericPoint X)
     (⋀[↑X.functionField]^n
@@ -146,3 +148,4 @@ noncomputable def genericFormsStalkEquiv {S X : Scheme.{u}} (q : X ⟶ S) [IsInt
 end AlgebraicGeometry
 
 end
+end Stacks

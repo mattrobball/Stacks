@@ -51,6 +51,7 @@ the Hilbert basis theorem.
 @[expose] public section
 
 -- The former @[stacks 00FN "(1)"] theorem is the Mathlib theorem.
+namespace Stacks
 add_to_stacks 00FN "(1)" Algebra.FiniteType.isNoetherianRing
 add_to_sga "3 VIB 10.10" "more general" Algebra.FiniteType.isNoetherianRing
 add_to_sga "5 V 5.1.4" "special case" Algebra.FiniteType.isNoetherianRing
@@ -106,3 +107,4 @@ theorem noetherian_base_change_finite_type
   isNoetherianRing_of_ringEquiv _ (Algebra.TensorProduct.comm R S R').toRingEquiv
 
 add_to_ega "0 2.2.5" "affine case" TopologicalSpace.NoetherianSpace.finite_irreducibleComponents
+end Stacks

@@ -17,15 +17,17 @@ The projection of the formal neighbourhood `A = lim Γ(X, 𝒪_X/ℐⁿ)` to the
   step of the projection-kernel filtration.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
 
 /-! ### The residue map to the ground field -/
 
@@ -68,3 +70,4 @@ public theorem ker_formalNeighborhoodResidue (e : projectiveLineProj k ≅ D.sub
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

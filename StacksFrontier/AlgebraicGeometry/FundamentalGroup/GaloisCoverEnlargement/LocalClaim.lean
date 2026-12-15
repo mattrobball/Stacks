@@ -33,36 +33,38 @@ at a point of codimension at least two otherwise.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Algebraization (IsInfinitesimalSectionsComplete
   CompletionFullyFaithfulOnFiniteLocallyFree)
 
 universe v u
 
 namespace AlgebraicGeometry.Abhyankar
+open scoped _root_.AlgebraicGeometry
 
-variable {S X : Scheme.{u}} (f : X ⟶ S) [IsIntegral S]
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsIntegral S]
 
 /-- The map `Spec κ(η) ⟶ Spec 𝒪_{S, s}` induced by the generization `η ⤳ s` lands on the generic
 point of `Spec 𝒪_{S, s}`. -/
-lemma specMap_stalkSpecializes_residue_apply (s : S) [IsIntegral (Spec (S.presheaf.stalk s))]
-    (p : Spec (S.residueField (genericPoint S))) :
-    Spec.map (S.presheaf.stalkSpecializes (genericPoint_specializes s) ≫
-      S.residue (genericPoint S)) p = genericPoint (Spec (S.presheaf.stalk s)) := by
+lemma specMap_stalkSpecializes_residue_apply (s : S) [AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (S.presheaf.stalk s))]
+    (p : AlgebraicGeometry.Spec (S.residueField (genericPoint S))) :
+    AlgebraicGeometry.Spec.map (S.presheaf.stalkSpecializes (genericPoint_specializes s) ≫
+      S.residue (genericPoint S)) p = genericPoint (AlgebraicGeometry.Spec (S.presheaf.stalk s)) := by
   apply (S.fromSpecStalk s).isEmbedding.injective
-  rw [fromSpecStalk_genericPoint, ← Scheme.Hom.comp_apply, Spec.map_comp, Category.assoc,
-    Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
-  exact Scheme.fromSpecResidueField_apply _ _
+  rw [fromSpecStalk_genericPoint, ← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Spec.map_comp, Category.assoc,
+    AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
 
 /-- A morphism whose image lies in an open subscheme factors through its inclusion. -/
-private theorem exists_lift_opens_ι {X Y : Scheme.{u}} (U : Y.Opens) (g : X ⟶ Y)
+private theorem exists_lift_opens_ι {X Y : AlgebraicGeometry.Scheme.{u}} (U : Y.Opens) (g : X ⟶ Y)
     (h : ∀ x, g x ∈ U) : ∃ l : X ⟶ U.toScheme, l ≫ U.ι = g :=
-  ⟨IsOpenImmersion.lift U.ι g (by rintro _ ⟨x, rfl⟩; rw [Scheme.Opens.range_ι]; exact h x),
-    IsOpenImmersion.lift_fac _ _ _⟩
+  ⟨AlgebraicGeometry.IsOpenImmersion.lift U.ι g (by rintro _ ⟨x, rfl⟩; rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact h x),
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- If `j` is compatible with `a, b` and `a', b'`, an isomorphism of the base changes of `Y'` along
 `a` and of `Y` along `b` restricts along `j` to one for `a'` and `b'`. -/
-private theorem nonempty_iso_baseChange_of_comp {A B C D : Scheme.{u}} (j : A ⟶ B) (a : B ⟶ C)
+private theorem nonempty_iso_baseChange_of_comp {A B C D : AlgebraicGeometry.Scheme.{u}} (j : A ⟶ B) (a : B ⟶ C)
     (b : B ⟶ D) (a' : A ⟶ C) (b' : A ⟶ D) (ha : j ≫ a = a') (hb : b' = j ≫ b)
     (Y' : FiniteEtaleOver C) (Y : FiniteEtaleOver D)
     (e : (finiteEtaleBaseChange a).obj Y' ≅ (finiteEtaleBaseChange b).obj Y) :
@@ -75,35 +77,35 @@ connected.** More generally, for an open `V` of `X ×_S Spec 𝒪_{S, s}` lying 
 containing the generic fibre, the restriction of `Y` to `V` is connected: its points over the
 generic point of `Spec 𝒪_{S, s}` form a copy of the connected generic cover `Z`, and they are
 dense since the restriction is flat over `Spec 𝒪_{S, s}`. -/
-theorem connectedSpace_baseChange_of_stalk [Flat f] (s : S)
-    [IsIntegral (Spec (S.presheaf.stalk s))] {U : S.Opens} (hη : genericPoint S ∈ U)
+theorem connectedSpace_baseChange_of_stalk [AlgebraicGeometry.Flat f] (s : S)
+    [AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (S.presheaf.stalk s))] {U : S.Opens} (hη : genericPoint S ∈ U)
     {G : Type v} [Group G] [Finite G] (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
     (Y : FiniteEtaleOver (f ⁻¹ᵁ U).toScheme)
     (e : (finiteEtaleBaseChange (genericFiberToPreimage f U hη)).obj Y ≅ Z.obj)
-    (V : (pullback f (S.fromSpecStalk s)).Opens) (q : V.toScheme ⟶ (f ⁻¹ᵁ U).toScheme)
+    (V : (Limits.pullback f (S.fromSpecStalk s)).Opens) (q : V.toScheme ⟶ (f ⁻¹ᵁ U).toScheme)
     (hq : q ≫ (f ⁻¹ᵁ U).ι = V.ι ≫ pullback.fst f (S.fromSpecStalk s))
     (hVgen : ∀ x, pullback.snd f (S.fromSpecStalk s) x =
-      genericPoint (Spec (S.presheaf.stalk s)) → x ∈ V) :
+      genericPoint (AlgebraicGeometry.Spec (S.presheaf.stalk s)) → x ∈ V) :
     ConnectedSpace ((finiteEtaleBaseChange q).obj Y).left := by
   let ι := S.fromSpecStalk s
-  let c := Spec.map (S.presheaf.stalkSpecializes (genericPoint_specializes s) ≫
+  let c := AlgebraicGeometry.Spec.map (S.presheaf.stalkSpecializes (genericPoint_specializes s) ≫
     S.residue (genericPoint S))
   have hc : c ≫ ι = S.fromSpecResidueField (genericPoint S) := by
-    change Spec.map (_ ≫ _) ≫ _ = _
-    rw [Spec.map_comp, Category.assoc, Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
+    change AlgebraicGeometry.Spec.map (_ ≫ _) ≫ _ = _
+    rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
     rfl
   have hcgen := specMap_stalkSpecializes_residue_apply s
   -- the generic fibre of `X` inside `X ×_S Spec 𝒪_{S, s}`
-  let a' : f.fiber (genericPoint S) ⟶ pullback f ι :=
+  let a' : f.fiber (genericPoint S) ⟶ Limits.pullback f ι :=
     pullback.lift (f.fiberι (genericPoint S)) (f.fiberToSpecResidueField _ ≫ c)
       (by rw [Category.assoc, hc]; exact f.fiber_fac _)
-  have ha'snd (w) : pullback.snd f ι (a' w) = genericPoint (Spec (S.presheaf.stalk s)) := by
-    rw [← Scheme.Hom.comp_apply, pullback.lift_snd, Scheme.Hom.comp_apply]
+  have ha'snd (w) : pullback.snd f ι (a' w) = genericPoint (AlgebraicGeometry.Spec (S.presheaf.stalk s)) := by
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.lift_snd, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hcgen _
   -- every point over the generic point of `Spec 𝒪_{S, s}` comes from the generic fibre
-  have hra' (x) (hx : pullback.snd f ι x = genericPoint (Spec (S.presheaf.stalk s))) :
+  have hra' (x) (hx : pullback.snd f ι x = genericPoint (AlgebraicGeometry.Spec (S.presheaf.stalk s))) :
       x ∈ Set.range a' := by
-    let m : pullback (pullback.snd f ι) c ⟶ f.fiber (genericPoint S) :=
+    let m : Limits.pullback (pullback.snd f ι) c ⟶ f.fiber (genericPoint S) :=
       pullback.lift (pullback.fst _ c ≫ pullback.fst f ι) (pullback.snd _ c) (by
         rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.condition,
           Category.assoc, hc])
@@ -117,10 +119,10 @@ theorem connectedSpace_baseChange_of_stalk [Flat f] (s : S)
           _ = pullback.snd _ c ≫ c := congrArg (· ≫ c) (pullback.lift_snd _ _ _)
           _ = _ := pullback.condition.symm
     obtain ⟨w, rfl⟩ : x ∈ Set.range (pullback.fst (pullback.snd f ι) c) := by
-      rw [Scheme.Pullback.range_fst]
-      obtain ⟨p⟩ := (inferInstance : Nonempty (Spec (S.residueField (genericPoint S))))
+      rw [AlgebraicGeometry.Scheme.Pullback.range_fst]
+      obtain ⟨p⟩ := (inferInstance : Nonempty (AlgebraicGeometry.Spec (S.residueField (genericPoint S))))
       exact ⟨p, (hcgen p).trans hx.symm⟩
-    exact ⟨m w, by rw [← Scheme.Hom.comp_apply, hm]⟩
+    exact ⟨m w, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hm]⟩
   obtain ⟨a, haι⟩ := exists_lift_opens_ι V a' fun w ↦ hVgen _ (ha'snd w)
   have haq : a ≫ q = genericFiberToPreimage f U hη := by
     rw [← cancel_mono (f ⁻¹ᵁ U).ι, Category.assoc, hq, ← Category.assoc, haι,
@@ -140,14 +142,14 @@ theorem connectedSpace_baseChange_of_stalk [Flat f] (s : S)
   have : ConnectedSpace ((finiteEtaleBaseChange a).obj YV).left :=
     hs.connectedSpace eQL.continuous
   -- and it is dense
-  have : Etale YV.hom := YV.prop.2
+  have : AlgebraicGeometry.Etale YV.hom := YV.prop.2
   let φ := YV.hom ≫ V.ι ≫ pullback.snd f ι
   have hd : DenseRange (finiteEtaleBaseChangeProj a YV) := by
     intro y
-    obtain ⟨y', hy'y, hφy'⟩ := Flat.generalizingMap φ (genericPoint_specializes (φ y))
+    obtain ⟨y', hy'y, hφy'⟩ := AlgebraicGeometry.Flat.generalizingMap φ (genericPoint_specializes (φ y))
     refine hy'y.mem_closed isClosed_closure (subset_closure ?_)
     change y' ∈ Set.range (pullback.fst YV.hom a)
-    rw [Scheme.Pullback.range_fst]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_fst]
     obtain ⟨w, hw⟩ := hra' (V.ι (YV.hom y')) hφy'
     exact ⟨w, V.ι.isOpenEmbedding.injective (by rw [← hw, ← haι]; rfl)⟩
   have : PreconnectedSpace YV.left :=
@@ -167,17 +169,17 @@ theorem exists_finiteEtale_extension_to_stalk
       Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne S.U.ι S.f →
       Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (pullback.fst S.g S.U.ι)
         S.pulledBackCover)
-    [IsNoetherian S] [IsNormal S] [Smooth f] [GeometricallyConnected f]
+    [AlgebraicGeometry.IsNoetherian S] [IsNormal S] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
     (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S) (G : Type v) [Group G] [Finite G]
     (hG : ∀ s : S, IsUnit (Nat.card G : S.residueField s))
     (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
-    (z : Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
+    (z : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
     (hz : z ≫ Z.obj.hom = genericFiberSection f σ hσ)
     {U : S.Opens} (hη : genericPoint S ∈ U) (Y : FiniteEtaleGaloisCover (f ⁻¹ᵁ U).toScheme G)
     (e : (finiteEtaleBaseChange (genericFiberToPreimage f U hη)).obj Y.obj ≅ Z.obj)
-    (s : S) (hP : ∀ p : Spec (S.presheaf.stalk s),
+    (s : S) (hP : ∀ p : AlgebraicGeometry.Spec (S.presheaf.stalk s),
       S.fromSpecStalk s p ∈ U ↔ p ≠ IsLocalRing.closedPoint (S.presheaf.stalk s)) :
-    ∃ YO : FiniteEtaleOver (pullback f (S.fromSpecStalk s)),
+    ∃ YO : FiniteEtaleOver (Limits.pullback f (S.fromSpecStalk s)),
       Nonempty ((finiteEtaleBaseChange
           (pullback.fst f (S.fromSpecStalk s) ⁻¹ᵁ (f ⁻¹ᵁ U)).ι).obj YO ≅
         (finiteEtaleBaseChange (pullback.fst f (S.fromSpecStalk s) ∣_ (f ⁻¹ᵁ U))).obj Y.obj) := by
@@ -187,30 +189,30 @@ theorem exists_finiteEtale_extension_to_stalk
   let fO := pullback.snd f ι
   have : IsIntegrallyClosed O := IsNormal.stalk_normal s
   have : IsDomain O := IsNormal.stalk_isDomain s
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have : IsNormal X := isNormal_of_smooth f
-  let σO : Spec O ⟶ pullback f ι := pullback.lift (ι ≫ σ) (𝟙 _) (by
+  let σO : AlgebraicGeometry.Spec O ⟶ Limits.pullback f ι := pullback.lift (ι ≫ σ) (𝟙 _) (by
     rw [Category.assoc, hσ, Category.comp_id, Category.id_comp])
   have hσO : σO ≫ fO = 𝟙 _ := pullback.lift_snd _ _ _
   have hσOfst : σO ≫ pullback.fst f ι = ι ≫ σ := pullback.lift_fst _ _ _
   let XP := pullback.fst f ι ⁻¹ᵁ (f ⁻¹ᵁ U)
   let k := pullback.fst f ι ∣_ (f ⁻¹ᵁ U)
-  have hk : k ≫ (f ⁻¹ᵁ U).ι = XP.ι ≫ pullback.fst f ι := morphismRestrict_ι _ _
-  have hgenι : ι (genericPoint (Spec O)) = genericPoint S := fromSpecStalk_genericPoint s
-  have hXP (x : ↥(pullback f ι)) : x ∈ XP ↔ ι (fO x) ∈ U := by
+  have hk : k ≫ (f ⁻¹ᵁ U).ι = XP.ι ≫ pullback.fst f ι := AlgebraicGeometry.morphismRestrict_ι _ _
+  have hgenι : ι (genericPoint (AlgebraicGeometry.Spec O)) = genericPoint S := fromSpecStalk_genericPoint s
+  have hXP (x : ↥(Limits.pullback f ι)) : x ∈ XP ↔ ι (fO x) ∈ U := by
     change f (pullback.fst f ι x) ∈ U ↔ _
-    rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
-  have hgenP : genericPoint (Spec O) ≠ IsLocalRing.closedPoint O := (hP _).1 (by rwa [hgenι])
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
+  have hgenP : genericPoint (AlgebraicGeometry.Spec O) ≠ IsLocalRing.closedPoint O := (hP _).1 (by rwa [hgenι])
   -- the section of `Y` over `U` through `σ`
   obtain ⟨σU, hσUι⟩ := exists_lift_opens_ι (f ⁻¹ᵁ U) (U.ι ≫ σ) fun x ↦ by
     change (σ ≫ f) (U.ι x) ∈ U
     rw [hσ]
     exact x.property
   obtain ⟨ηU, hηUι⟩ := exists_lift_opens_ι U (S.fromSpecResidueField (genericPoint S)) fun p ↦ by
-    rw [Scheme.fromSpecResidueField_apply]
+    rw [AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
     exact hη
   let H := (finiteEtaleBaseChange σU).obj Y.obj
-  let pz : Spec (S.residueField (genericPoint S)) ⟶ Y.obj.left :=
+  let pz : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ Y.obj.left :=
     z ≫ e.inv.left ≫ finiteEtaleBaseChangeProj (genericFiberToPreimage f U hη) Y.obj
   have hpz : pz ≫ Y.obj.hom = ηU ≫ σU := by
     rw [← cancel_mono (f ⁻¹ᵁ U).ι]
@@ -218,7 +220,7 @@ theorem exists_finiteEtale_extension_to_stalk
       hσUι]
     rw [← Category.assoc e.inv.left, MorphismProperty.Over.w e.inv, ← Category.assoc, hz,
       genericFiberSection_fiberι, ← hηUι, Category.assoc]
-  let pH : Spec (S.residueField (genericPoint S)) ⟶ H.left := pullback.lift pz ηU hpz
+  let pH : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ H.left := pullback.lift pz ηU hpz
   have hpH : pH ≫ H.hom = ηU := pullback.lift_snd _ _ _
   obtain ⟨tH, htH⟩ := exists_section_of_genericPoint U hη H pH (by
     rw [← Category.assoc, hpH, hηUι])
@@ -227,7 +229,7 @@ theorem exists_finiteEtale_extension_to_stalk
     simp only [τ, Category.assoc, finiteEtaleBaseChangeProj_comp_hom]
     rw [← Category.assoc, htH, Category.id_comp]
   -- the order of `G` is invertible on `Spec 𝒪_{S, s}`
-  have hGres : ∀ p : Spec O, IsUnit (Nat.card G : (Spec O).residueField p) :=
+  have hGres : ∀ p : AlgebraicGeometry.Spec O, IsUnit (Nat.card G : (AlgebraicGeometry.Spec O).residueField p) :=
     isUnit_natCast_residueField_of_hom ι _ hG
   have hGO : IsUnit (Nat.card G : O) := by
     have h := hG s
@@ -236,30 +238,30 @@ theorem exists_finiteEtale_extension_to_stalk
     exact (isUnit_map_iff (S.residue s).hom _).mp h
   -- `𝒪_{S, s}` is not a field
   have hnf : ¬ IsField O := fun hF ↦ hgenP <| by
-    rw [genericPoint_eq_bot_of_affine]
+    rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine]
     exact PrimeSpectrum.ext (IsLocalRing.isField_iff_maximalIdeal_eq.mp hF).symm
   by_cases hdim : 2 ≤ ringKrullDim O
   · -- codimension at least two: the local claim
     let P := Stacks.puncturedSpectrum O
-    have hPU (p : Spec O) : p ∈ P ↔ ι p ∈ U :=
+    have hPU (p : AlgebraicGeometry.Spec O) : p ∈ P ↔ ι p ∈ U :=
       (Stacks.mem_puncturedSpectrum O).trans (hP p).symm
     let V := fO ⁻¹ᵁ P
     have hVX : V = XP := by
       ext x
       change fO x ∈ P ↔ x ∈ XP
       rw [hPU, hXP]
-    have hVgen (x) (hx : fO x = genericPoint (Spec O)) : x ∈ V := by
+    have hVgen (x) (hx : fO x = genericPoint (AlgebraicGeometry.Spec O)) : x ∈ V := by
       change fO x ∈ P
       rw [hx, hPU, hgenι]
       exact hη
-    let q := (pullback f ι).homOfLE hVX.le ≫ k
+    let q := (Limits.pullback f ι).homOfLE hVX.le ≫ k
     have hq : q ≫ (f ⁻¹ᵁ U).ι = V.ι ≫ pullback.fst f ι := by
-      rw [Category.assoc, hk, Scheme.homOfLE_ι_assoc]
+      rw [Category.assoc, hk, AlgebraicGeometry.Scheme.homOfLE_ι_assoc]
     let YJ := Y.baseChange q (connectedSpace_baseChange_of_stalk f s hη Z Y.obj e V q hq hVgen)
     obtain ⟨PU, hPUι⟩ := exists_lift_opens_ι U (P.ι ≫ ι) fun p ↦ (hPU p.val).1 p.property
     obtain ⟨σP, hσPι⟩ := exists_lift_opens_ι V (P.ι ≫ σO) fun p ↦ by
       change fO (σO (P.ι p)) ∈ P
-      rw [show fO (σO (P.ι p)) = P.ι p by rw [← Scheme.Hom.comp_apply, hσO]; rfl]
+      rw [show fO (σO (P.ι p)) = P.ι p by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hσO]; rfl]
       exact p.property
     have htw : (PU ≫ τ) ≫ Y.obj.hom = σP ≫ q := by
       rw [← cancel_mono (f ⁻¹ᵁ U).ι]
@@ -272,8 +274,8 @@ theorem exists_finiteEtale_extension_to_stalk
     obtain ⟨Y', e', -⟩ :=
       exists_finiteEtaleGaloisCover_extending_puncturedSpectrum O hdim fO σO hσO G hGO
         YJ t ht
-    let i := (pullback f ι).isoOfEq hVX
-    have hi : i.inv ≫ V.ι = XP.ι := Scheme.isoOfEq_inv_ι _ _
+    let i := (Limits.pullback f ι).isoOfEq hVX
+    have hi : i.inv ≫ V.ι = XP.ι := AlgebraicGeometry.Scheme.isoOfEq_inv_ι _ _
     have hik : k = i.inv ≫ q := by
       rw [← cancel_mono (f ⁻¹ᵁ U).ι, hk, Category.assoc, hq, ← Category.assoc, hi]
     exact ⟨Y'.obj, nonempty_iso_baseChange_of_comp i.inv V.ι q XP.ι k hi hik Y'.obj Y.obj e'⟩
@@ -290,24 +292,24 @@ theorem exists_finiteEtale_extension_to_stalk
         ringKrullDim O = 1 := ⟨inferInstance, inferInstance, inferInstance, inferInstance, hdim1⟩
     obtain ⟨_, hDVR⟩ := ((Stacks.DiscreteValuationRing.Criteria.solution O).out 5 1).mp h5
     have := hDVR
-    let F := fO.fiberι (genericPoint (Spec O))
-    have : IsOpenImmersion F :=
+    let F := fO.fiberι (genericPoint (AlgebraicGeometry.Spec O))
+    have : AlgebraicGeometry.IsOpenImmersion F :=
       @Stacks.Chow.isOpenImmersion_fiberι_genericPoint O _ (IsNormal.stalk_isDomain s) hDVR _ fO
-    have hgen (p : Spec O) : p ≠ IsLocalRing.closedPoint O ↔ p = genericPoint (Spec O) := by
+    have hgen (p : AlgebraicGeometry.Spec O) : p ≠ IsLocalRing.closedPoint O ↔ p = genericPoint (AlgebraicGeometry.Spec O) := by
       refine ⟨fun hp ↦ ?_, fun hp ↦ hp ▸ hgenP⟩
-      rw [genericPoint_eq_bot_of_affine]
+      rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine]
       by_contra hbot
       apply hp
       have hne : p.asIdeal ≠ ⊥ := fun h ↦ hbot (PrimeSpectrum.ext h)
       have := p.isPrime
       exact PrimeSpectrum.ext (IsLocalRing.eq_maximalIdeal (IsPrime.to_maximal_ideal hne))
     have hrange : Set.range F = Set.range XP.ι := by
-      rw [Scheme.Hom.range_fiberι, Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Hom.range_fiberι, AlgebraicGeometry.Scheme.Opens.range_ι]
       ext x
-      change fO x = genericPoint (Spec O) ↔ x ∈ XP
+      change fO x = genericPoint (AlgebraicGeometry.Spec O) ↔ x ∈ XP
       rw [hXP, hP, hgen]
-    let g := IsOpenImmersion.isoOfRangeEq F XP.ι hrange
-    have hg : g.hom ≫ XP.ι = F := IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+    let g := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq F XP.ι hrange
+    have hg : g.hom ≫ XP.ι = F := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
     have hconnXP := connectedSpace_baseChange_of_stalk f s hη Z Y.obj e XP k hk
       (fun x hx ↦ (hXP x).2 (by rw [hx, hgenι]; exact hη))
     let q₁ := g.hom ≫ k
@@ -324,8 +326,8 @@ theorem exists_finiteEtale_extension_to_stalk
       exact φ.inv.homeomorph.surjective.connectedSpace φ.inv.continuous
     let ZO := Y.baseChange q₁ hconn₁
     obtain ⟨ηO, hηOι⟩ := exists_lift_opens_ι U
-        ((Spec O).fromSpecResidueField (genericPoint (Spec O)) ≫ ι) fun p ↦ by
-      rw [Scheme.Hom.comp_apply, Scheme.fromSpecResidueField_apply, hgenι]
+        ((AlgebraicGeometry.Spec O).fromSpecResidueField (genericPoint (AlgebraicGeometry.Spec O)) ≫ ι) fun p ↦ by
+      rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.fromSpecResidueField_apply, hgenι]
       exact hη
     have hzw : (ηO ≫ τ) ≫ Y.obj.hom = genericFiberSection fO σO hσO ≫ q₁ := by
       rw [← cancel_mono (f ⁻¹ᵁ U).ι]
@@ -333,15 +335,16 @@ theorem exists_finiteEtale_extension_to_stalk
         F]
       have h1 := genericFiberSection_fiberι fO σO hσO
       rw [reassoc_of% h1, hσOfst]
-    let zO : Spec ((Spec O).residueField (genericPoint (Spec O))) ⟶ ZO.obj.left :=
+    let zO : AlgebraicGeometry.Spec ((AlgebraicGeometry.Spec O).residueField (genericPoint (AlgebraicGeometry.Spec O))) ⟶ ZO.obj.left :=
       pullback.lift (ηO ≫ τ) (genericFiberSection fO σO hσO) hzw
     have hzO : zO ≫ ZO.obj.hom = genericFiberSection fO σO hσO := pullback.lift_snd _ _ _
     obtain ⟨Y', e', -⟩ :=
       @exists_finiteEtaleGaloisCover_extending_genericFiber_of_isDiscreteValuationRing O _
         (IsNormal.stalk_isDomain s) hDVR _ fO h0EYD _ _ σO hσO G _ _ hGres ZO zO hzO
-    have hgι : g.inv ≫ F = XP.ι := IsOpenImmersion.isoOfRangeEq_inv_fac _ _ _
+    have hgι : g.inv ≫ F = XP.ι := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_inv_fac _ _ _
     have hgk : k = g.inv ≫ q₁ := by
       rw [Iso.inv_hom_id_assoc]
     exact ⟨Y'.obj, nonempty_iso_baseChange_of_comp g.inv F q₁ XP.ι k hgι hgk Y'.obj Y.obj e'⟩
 
 end AlgebraicGeometry.Abhyankar
+end Stacks

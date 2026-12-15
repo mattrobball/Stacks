@@ -36,9 +36,10 @@ over `U'`, compatibly.
 * [Stacks Project, Tag 0DNW](https://stacks.math.columbia.edu/tag/0DNW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
@@ -52,21 +53,21 @@ affine objects is the chosen pullback `CategoryTheory.Functor.pullbackFiber`. -/
   stacks 0DNW "formal smoothness of a morphism of algebraic stacks is formal smoothness on"]
 def IsFormallySmoothOnObjects
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (BigFppfOver B S hS)) (p : 𝒳 ⟶ 𝒴) : Prop :=
   letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   letI : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
-  let F := CatFiberedInGroupoids.homFunctor p
-  let hF := CatFiberedInGroupoids.homFunctor_comp_p p
-  let pU := fun U => Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p F hF U
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor p
+  let hF := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p
+  let pU := fun U => CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p F hF U
   let compare := fun (U U' : BigFppfOver B S hS)
       (i : U ⟶ U') (x' : 𝒳.val.p.Fiber U') =>
-    Functor.fiberIsoOfCartesian (p := 𝒴.val.p) i
+    CategoryTheory.Functor.fiberIsoOfCartesian (p := 𝒴.val.p) i
       (Functor.IsPreFibered.pullbackMap ((pU U').obj x').property i)
       (F.map (Functor.IsPreFibered.pullbackMap x'.property i))
       (by infer_instance)
       (@Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian _ _ _ _ _ _ _ _ _ _ _
-        (CatFiberedInGroupoids.isStronglyCartesian_map p i
+        (CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map p i
           (Functor.IsPreFibered.pullbackMap x'.property i)))
   ∀ (U U' : BigFppfOver B S hS) (i : U ⟶ U'),
     IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
@@ -74,13 +75,13 @@ def IsFormallySmoothOnObjects
     Stacks.Thickenings.IsFirstOrderThickening
       ((BigFppfOver.toScheme B S hS).map i) →
     ∀ (x : 𝒳.val.p.Fiber U) (y' : 𝒴.val.p.Fiber U')
-      (γ : (pU U).obj x ≅ Functor.pullbackFiber 𝒴.val.p y' i),
+      (γ : (pU U).obj x ≅ CategoryTheory.Functor.pullbackFiber 𝒴.val.p y' i),
       ∃ (x' : 𝒳.val.p.Fiber U')
-        (β : Functor.pullbackFiber 𝒳.val.p x' i ≅ x)
+        (β : CategoryTheory.Functor.pullbackFiber 𝒳.val.p x' i ≅ x)
         (γ' : (pU U').obj x' ≅ y'),
         ((compare U U' i x').hom ≫
           (pU U).map β.hom) ≫ γ.hom =
-          Functor.pullbackFiberHom (p := 𝒴.val.p) γ'.hom i
+          CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.p) γ'.hom i
 
 /-- The first-order lifting condition of `AlgebraicGeometry.Stack.IsFormallySmoothOnObjects`,
 for those first-order thickenings `i : U ⟶ U'` of affine objects whose larger object `U'`
@@ -88,21 +89,21 @@ satisfies `P`. -/
 def IsFormallySmoothOnObjectsOn
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (P : BigFppfOver B S hS → Prop)
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (BigFppfOver B S hS)) (p : 𝒳 ⟶ 𝒴) : Prop :=
   letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   letI : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
-  let F := CatFiberedInGroupoids.homFunctor p
-  let hF := CatFiberedInGroupoids.homFunctor_comp_p p
-  let pU := fun U => Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p F hF U
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor p
+  let hF := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p
+  let pU := fun U => CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p F hF U
   let compare := fun (U U' : BigFppfOver B S hS)
       (i : U ⟶ U') (x' : 𝒳.val.p.Fiber U') =>
-    Functor.fiberIsoOfCartesian (p := 𝒴.val.p) i
+    CategoryTheory.Functor.fiberIsoOfCartesian (p := 𝒴.val.p) i
       (Functor.IsPreFibered.pullbackMap ((pU U').obj x').property i)
       (F.map (Functor.IsPreFibered.pullbackMap x'.property i))
       (by infer_instance)
       (@Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian _ _ _ _ _ _ _ _ _ _ _
-        (CatFiberedInGroupoids.isStronglyCartesian_map p i
+        (CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map p i
           (Functor.IsPreFibered.pullbackMap x'.property i)))
   ∀ (U U' : BigFppfOver B S hS) (i : U ⟶ U'),
     IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
@@ -110,19 +111,19 @@ def IsFormallySmoothOnObjectsOn
     Stacks.Thickenings.IsFirstOrderThickening
       ((BigFppfOver.toScheme B S hS).map i) →
     ∀ (x : 𝒳.val.p.Fiber U) (y' : 𝒴.val.p.Fiber U')
-      (γ : (pU U).obj x ≅ Functor.pullbackFiber 𝒴.val.p y' i),
+      (γ : (pU U).obj x ≅ CategoryTheory.Functor.pullbackFiber 𝒴.val.p y' i),
       ∃ (x' : 𝒳.val.p.Fiber U')
-        (β : Functor.pullbackFiber 𝒳.val.p x' i ≅ x)
+        (β : CategoryTheory.Functor.pullbackFiber 𝒳.val.p x' i ≅ x)
         (γ' : (pU U').obj x' ≅ y'),
         ((compare U U' i x').hom ≫
           (pU U).map β.hom) ≫ γ.hom =
-          Functor.pullbackFiberHom (p := 𝒴.val.p) γ'.hom i
+          CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.p) γ'.hom i
 
 /-- Formal smoothness on objects gives the lifting condition for every class of larger test
 objects. -/
 theorem IsFormallySmoothOnObjects.isFormallySmoothOnObjectsOn
     {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} {p : 𝒳 ⟶ 𝒴}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} {p : 𝒳 ⟶ 𝒴}
     (hp : IsFormallySmoothOnObjects B S hS 𝒳 𝒴 p) (P : BigFppfOver B S hS → Prop) :
     IsFormallySmoothOnObjectsOn B S hS P 𝒳 𝒴 p :=
   fun U U' i hU hU' _ hi x y' γ => hp U U' i hU hU' hi x y' γ
@@ -130,7 +131,7 @@ theorem IsFormallySmoothOnObjects.isFormallySmoothOnObjectsOn
 /-- Against the class of all objects the lifting condition is formal smoothness on objects. -/
 theorem isFormallySmoothOnObjectsOn_true_iff
     {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴) :
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴) :
     IsFormallySmoothOnObjectsOn B S hS (fun _ => True) 𝒳 𝒴 p ↔
       IsFormallySmoothOnObjects B S hS 𝒳 𝒴 p :=
   ⟨fun h U U' i hU hU' hi x y' γ => h U U' i hU hU' trivial hi x y' γ,
@@ -139,3 +140,4 @@ theorem isFormallySmoothOnObjectsOn_true_iff
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

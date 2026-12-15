@@ -20,6 +20,7 @@ let `H` be an `I`-adically complete Noetherian `R`-algebra, flat over `R` after 
   surjection `T → S` of kernel `N T` and with `I`-adic completion `H`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -140,3 +141,4 @@ public theorem exists_squareZeroLift
 end Rig
 
 end
+end Stacks

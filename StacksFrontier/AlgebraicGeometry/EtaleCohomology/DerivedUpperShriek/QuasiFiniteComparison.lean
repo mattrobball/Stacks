@@ -71,14 +71,16 @@ of the schemes, `Λ : Type u`, which is where `f_!` with coefficients in `Λ` is
 * [Stacks Project, Tag 0F7I](https://stacks.math.columbia.edu/tag/0F7I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.EtaleCohomology
 
 universe w u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /- `etaleModules_enoughInjectives_univZero` is stated for the coefficient ring in `Type`; instance
 search would try to unify an arbitrary coefficient universe with it and fail on the universe
@@ -132,8 +134,8 @@ end Equivalence
 
 section Factorization
 
-variable {X Xb Y : B.Scheme} (j₀ : X ⟶ Xb) (fb : Xb ⟶ Y) [IsOpenImmersion (B.inclusion.map j₀)]
-  [IsFinite (B.inclusion.map fb)]
+variable {X Xb Y : B.Scheme} (j₀ : X ⟶ Xb) (fb : Xb ⟶ Y) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j₀)]
+  [AlgebraicGeometry.IsFinite (B.inclusion.map fb)]
 
 /-- The direct image of sheaves of `Λ`-modules on Mathlib's small étale sites along a finite
 morphism is exact, preserving finite limits: it is the transport of the direct image on the
@@ -184,19 +186,19 @@ def mapDerivedCategorySquareIso {C₁ C₂ C₃ C₄ : Type*} [Category C₁] [C
 /-- `j₀ ≫ f̄₀` is locally of finite type, `j₀` being an open immersion and `f̄₀` finite; stated
 directly since instance search for it times out here (Lean v4.35.0). -/
 local instance (priority := high) locallyOfFiniteType_inclusion_map_comp_of_isFinite :
-    LocallyOfFiniteType (B.inclusion.map (j₀ ≫ fb)) :=
-  @locallyOfFiniteType_comp _ _ _ (B.inclusion.map j₀) (B.inclusion.map fb)
-    (locallyOfFiniteType_of_isOpenImmersion (B.inclusion.map j₀))
-    ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType (B.inclusion.map fb)).mp ‹_›).2
+    AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j₀ ≫ fb)) :=
+  @AlgebraicGeometry.locallyOfFiniteType_comp _ _ _ (B.inclusion.map j₀) (B.inclusion.map fb)
+    (AlgebraicGeometry.locallyOfFiniteType_of_isOpenImmersion (B.inclusion.map j₀))
+    ((AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType (B.inclusion.map fb)).mp ‹_›).2
 
 /-- `j₀ ≫ f̄₀` is locally quasi-finite, `j₀` being an open immersion and `f̄₀` finite; stated
 directly since instance search for it times out here (Lean v4.35.0). -/
 local instance (priority := high) locallyQuasiFinite_inclusion_map_comp_of_isFinite :
-    LocallyQuasiFinite (B.inclusion.map (j₀ ≫ fb)) :=
-  MorphismProperty.comp_mem @LocallyQuasiFinite (B.inclusion.map j₀) (B.inclusion.map fb)
-    (HasRingHomProperty.of_isOpenImmersion (P := @LocallyQuasiFinite)
+    AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (j₀ ≫ fb)) :=
+  MorphismProperty.comp_mem @AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map j₀) (B.inclusion.map fb)
+    (AlgebraicGeometry.HasRingHomProperty.of_isOpenImmersion (P := @AlgebraicGeometry.LocallyQuasiFinite)
       RingHom.QuasiFinite.holdsForLocalizationAway.containsIdentities)
-    (instLocallyQuasiFiniteOfIsFinite (B.inclusion.map fb))
+    (AlgebraicGeometry.instLocallyQuasiFiniteOfIsFinite (B.inclusion.map fb))
 
 /-- On sheaves of `Λ`-modules, `(f̄₀)_* ∘ (j₀)_!` on Mathlib's small étale sites is the transport
 of `f_!` on the sites of Tag 021B, for `f = j₀ ≫ f̄₀`: extension by zero and direct image commute
@@ -207,7 +209,7 @@ def moduleSheafEquivExtensionByZeroDirectImageIso :
           etaleModuleDirectImage.{u, u} Λ (B.inclusion.map fb)) ≅
       fShriekMod.{u, u, u} B Λ (j₀ ≫ fb) ⋙ (moduleSheafEquiv B Λ Y).functor :=
   -- instance search for this times out here (Lean v4.35.0): supply Mathlib's instance directly
-  haveI : LocallyQuasiFinite (B.inclusion.map fb) := instLocallyQuasiFiniteOfIsFinite _
+  haveI : AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map fb) := AlgebraicGeometry.instLocallyQuasiFiniteOfIsFinite _
   (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (moduleSheafEquivExtensionByZeroIso B Λ j₀) _ ≪≫
     Functor.associator _ _ _ ≪≫
@@ -222,7 +224,7 @@ end Factorization
 section Comparison
 
 variable {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyQuasiFinite (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y Λ)]
 
@@ -240,7 +242,7 @@ def transportedModuleFShriekRUpperShriekAdjunction :
     ((moduleFShriekRUpperShriekAdjunction.{u, u, w, u} B Λ f).comp
       (moduleSheafDerivedEquiv B Λ Y).toAdjunction)
 
-variable [IsSeparated (B.inclusion.map f)] [QuasiCompact (B.inclusion.map f)]
+variable [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.QuasiCompact (B.inclusion.map f)]
   [CompactSpace Y.obj] [QuasiSeparatedSpace Y.obj] (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0)
 
 include hΛ in
@@ -252,8 +254,8 @@ compactification `(j₀, f̄₀)`, whose two factors are exact, and `f̄₀_* �
 `f_!`. -/
 def derivedLowerShriekUnboundedIsoOfFactorization
     (j : CompactificationOf (Over.mk (B.inclusion.map f)))
-    {Xb : B.Scheme} (j₀ : X ⟶ Xb) (fb : Xb ⟶ Y) [IsOpenImmersion (B.inclusion.map j₀)]
-    [IsFinite (B.inclusion.map fb)] (hfac : f = j₀ ≫ fb) :
+    {Xb : B.Scheme} (j₀ : X ⟶ Xb) (fb : Xb ⟶ Y) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j₀)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map fb)] (hfac : f = j₀ ≫ fb) :
     derivedLowerShriekUnbounded.{u, u} (B.inclusion.map f) j Λ ≅
       (moduleSheafDerivedEquiv B Λ X).inverse ⋙
         moduleFShriekDerivedFunctor.{u, u, w, u} B Λ f (fShriekMod.{u, u, u} B Λ f)
@@ -273,8 +275,8 @@ def derivedLowerShriekUnboundedIsoOfFactorization
   let j₁ : CompactificationOf (Over.mk (B.inclusion.map (j₀ ≫ fb))) :=
     ⟨StructuredArrow.mk (Y := Over.mk (B.inclusion.map fb))
         (Over.homMk (U := Over.mk (B.inclusion.map (j₀ ≫ fb))) (B.inclusion.map j₀) rfl),
-      ⟨inferInstanceAs (IsOpenImmersion (B.inclusion.map j₀)),
-        inferInstanceAs (IsProper (B.inclusion.map fb))⟩⟩
+      ⟨inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j₀)),
+        inferInstanceAs (AlgebraicGeometry.IsProper (B.inclusion.map fb))⟩⟩
   let sq : DX.functor ⋙ (jM ⋙ hM).mapDerivedCategory ≅
       (fShriekMod.{u, u, u} B Λ (j₀ ≫ fb)).mapDerivedCategory ⋙ DY.functor :=
     mapDerivedCategorySquareIso _ _ _ _ (moduleSheafEquivExtensionByZeroDirectImageIso B Λ j₀ fb)
@@ -324,3 +326,4 @@ end Comparison
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

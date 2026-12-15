@@ -59,7 +59,7 @@ variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 /-- **Transport of a right derived functor along an isomorphism of functors.** An isomorphism
 `F ≅ G` of additive functors induces an isomorphism `R^n F ≅ R^n G` of their right derived
 functors. -/
-def rightDerived (e : F ≅ G) (n : ℕ) : F.rightDerived n ≅ G.rightDerived n where
+def _root_.Stacks.CategoryTheory.NatIso.rightDerived (e : F ≅ G) (n : ℕ) : F.rightDerived n ≅ G.rightDerived n where
   hom := NatTrans.rightDerived e.hom n
   inv := NatTrans.rightDerived e.inv n
   hom_inv_id := by
@@ -109,7 +109,7 @@ public def integralCompRightDerivedIso {X Y Z : Scheme.{u}} (π : X ⟶ Y) [IsIn
         (fun n hn ↦ isZero_rightDerived_smallEtalePushforwardAb_of_isIntegralHom π A n hn)
         (fun n hn ↦ isZero_rightDerived_smallEtalePushforwardAb_of_isIntegralHom π B n hn)
         g).symm)) ≪≫
-    NatIso.rightDerived (smallEtalePushforwardAbCompIso π h) q
+    CategoryTheory.NatIso.rightDerived (smallEtalePushforwardAbCompIso π h) q
 
 end Stacks.EtaleCohomology
 

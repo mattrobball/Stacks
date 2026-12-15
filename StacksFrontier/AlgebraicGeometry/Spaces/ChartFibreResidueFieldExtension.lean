@@ -49,23 +49,25 @@ spelling the pullback out three times in one type is less legible than composing
 * [Stacks Project, Tag 04NG](https://stacks.math.columbia.edu/tag/04NG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Stacks.StrictHenselization
+open CategoryTheory CategoryTheory.Limits _root_.IsLocalRing Stacks.StrictHenselization
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The spectrum of a ring map out of a residue field is flat.** Every module over a field is
 free, hence flat. -/
-theorem flat_SpecMap_of_residueField {V : Scheme.{u}} {v : V} {S : CommRingCat.{u}}
-    (φ : V.residueField v ⟶ S) : Flat (Spec.map φ) := by
-  rw [Flat.SpecMap_iff]
+theorem flat_SpecMap_of_residueField {V : AlgebraicGeometry.Scheme.{u}} {v : V} {S : CommRingCat.{u}}
+    (φ : V.residueField v ⟶ S) : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ) := by
+  rw [AlgebraicGeometry.Flat.SpecMap_iff]
   let : Algebra (V.residueField v) S := φ.hom.toAlgebra
   exact (inferInstance : Module.Flat (V.residueField v) S)
 
-variable {U V : Scheme.{u}} (g : U ⟶ V) (v : V) {K : Type u} [Field K]
+variable {U V : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ V) (v : V) {K : Type u} [Field K]
   (φ : V.residueField v ⟶ .of K)
 
 /-- **The fibre over a `K`-valued point is the fibre over the residue field, base changed.** If
@@ -74,11 +76,11 @@ fibre `U_v = U ×_V Spec κ(v)` along `Spec K ⟶ Spec κ(v)` is the fibre produ
 `K`-valued point `Spec K ⟶ V` supported at `v`. -/
 @[ega "III 4.7.1" "X_y = X ×_Y Spec(κ(y))"]
 theorem Scheme.Hom.isPullback_fiber_extendResidueField :
-    IsPullback (pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ) ≫ g.fiberι v)
-      (pullback.snd (g.fiberToSpecResidueField v) (Spec.map φ)) g
-      (Spec.map φ ≫ V.fromSpecResidueField v) :=
+    IsPullback (pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ) ≫ g.fiberι v)
+      (pullback.snd (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ)) g
+      (AlgebraicGeometry.Spec.map φ ≫ V.fromSpecResidueField v) :=
   IsPullback.paste_horiz
-    (IsPullback.of_hasPullback (g.fiberToSpecResidueField v) (Spec.map φ))
+    (IsPullback.of_hasPullback (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ))
     (IsPullback.of_hasPullback g (V.fromSpecResidueField v))
 
 /-- **Extending the residue field is a flat base change of the fibre.** The projection
@@ -86,8 +88,8 @@ theorem Scheme.Hom.isPullback_fiber_extendResidueField :
 `K` is a vector space over `κ(v)`. -/
 @[ega "IV 20.6.9" "partial", sga "6 X 7.15" "partial"]
 theorem Scheme.Hom.flat_fst_fiber_extendResidueField :
-    Flat (pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ)) :=
-  have : Flat (Spec.map φ) := flat_SpecMap_of_residueField φ
+    AlgebraicGeometry.Flat (pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ)) :=
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ) := flat_SpecMap_of_residueField φ
   inferInstance
 
 /-- **The comparison of local rings along a residue field extension of the fibre is flat.** The
@@ -95,25 +97,26 @@ homomorphism `𝒪_{U_v, u} ⟶ 𝒪_{U_v ×_{κ(v)} Spec K, ū}` induced at a p
 changed fibre is flat, being a stalk map of a flat morphism. -/
 @[ega "IV 20.6.9" "partial"]
 theorem Scheme.Hom.flat_stalkMap_fiber_extendResidueField
-    (w : ↥(pullback (g.fiberToSpecResidueField v) (Spec.map φ))) :
-    (((pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ))).stalkMap w).hom.Flat :=
-  have : Flat (pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ)) :=
-    g.flat_fst_fiber_extendResidueField v φ
-  Flat.stalkMap _ w
+    (w : ↥(pullback (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ))) :
+    (((pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ))).stalkMap w).hom.Flat :=
+  have : AlgebraicGeometry.Flat (pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ)) :=
+    (flat_fst_fiber_extendResidueField g v φ)
+  AlgebraicGeometry.Flat.stalkMap _ w
 
 /-- **A strict henselization of the local ring at a point of a flat morphism is flat over the
 local ring of the target.** The homomorphism of local rings of a flat morphism of schemes is
 flat, a strict henselization is flat over the ring it henselizes, and flatness is stable under
 composition. -/
-theorem flat_comp_stalkMap_of_isStrictHenselization {W T : Scheme.{u}} (p : W ⟶ T) [Flat p]
+theorem flat_comp_stalkMap_of_isStrictHenselization {W T : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ T) [AlgebraicGeometry.Flat p]
     (w : W) {κsep : Type*} [Field κsep]
     [Algebra (maximalIdeal (W.presheaf.stalk w)).ResidueField κsep]
     [IsSepClosure (maximalIdeal (W.presheaf.stalk w)).ResidueField κsep]
     {A : Type v} [CommRing A] [IsLocalRing A] [Algebra (W.presheaf.stalk w) A]
     (h : IsStrictHenselization (W.presheaf.stalk w) κsep A) :
     ((algebraMap (W.presheaf.stalk w) A).comp (p.stalkMap w).hom).Flat :=
-  RingHom.Flat.comp (Flat.stalkMap p w) (RingHom.flat_algebraMap_iff.mpr h.flat)
+  RingHom.Flat.comp (AlgebraicGeometry.Flat.stalkMap p w) (RingHom.flat_algebraMap_iff.mpr h.flat)
 
 end AlgebraicGeometry
 
 end
+end Stacks

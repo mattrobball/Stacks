@@ -102,7 +102,7 @@ def HypercohomologyIsoOfProperFactor : Prop :=
     ∀ (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1}),
       (∀ (V : U.Etale) (x : 𝓕.obj.obj (op V)), n • x = 0) →
       ∀ i : ℤ, IsIso ((DerivedCategory.homologyFunctor Ab.{u + 1} i).map
-        ((smallEtaleDerivedGlobalSections (pullback sY sX)).map
+        ((smallEtaleDerivedGlobalSections (Limits.pullback sY sX)).map
           (DerivedCategory.Plus.ι.map (baseChangeMap sX sU sY j hj 𝓕))))
 
 variable {K : Type u} [Field K] {X U Y : Scheme.{u}}
@@ -124,7 +124,7 @@ theorem isIso_higherBaseChangeMapAb_of_isProper_of_isSepClosed
     (hK : HypercohomologyIsoOfProperFactor.{u}) [IsSepClosed K] [IsProper sY] {n : ℤ}
     (hn : IsUnit (n : K)) (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
     (h𝓕 : ∀ (V : U.Etale) (x : 𝓕.obj.obj (op V)), n • x = 0)
-    (hnc : ∀ (i : ℕ) (z : GeometricPoint (pullback sY sX)),
+    (hnc : ∀ (i : ℕ) (z : AlgebraicGeometry.GeometricPoint (Limits.pullback sY sX)),
       ¬ IsClosed ({z.hom default} : Set _) →
         IsIso ((smallEtaleStalkAb z.hom).map ((higherBaseChangeMapAb (q sX sY) j
           (h sX sU sY j hj) (p sU sY) (h_comp_q sX sU sY j hj) i).app 𝓕)))
@@ -152,15 +152,15 @@ theorem isIso_higherBaseChangeMapAb_of_isProper_of_isSepClosed
       rw [e', Functor.map_comp, Functor.map_comp, isIso_comp_left_iff, isIso_comp_right_iff]
       exact hnc k z hz
     · have : ((smallEtalePushforwardAb j).rightDerivedFunctorPlus.obj M).IsGE 0 :=
-        Functor.isGE_rightDerivedFunctorPlus_obj _ M 0
+        CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj _ M 0
       have : ((smallEtalePullbackAb (q sX sY)).rightDerivedFunctorPlus.obj
           ((smallEtalePushforwardAb j).rightDerivedFunctorPlus.obj M)).IsGE 0 :=
-        Functor.isGE_rightDerivedFunctorPlus_obj _ _ 0
+        CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj _ _ 0
       have : ((smallEtalePullbackAb (p sU sY)).rightDerivedFunctorPlus.obj M).IsGE 0 :=
-        Functor.isGE_rightDerivedFunctorPlus_obj _ M 0
+        CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj _ M 0
       have : ((smallEtalePushforwardAb (h sX sU sY j hj)).rightDerivedFunctorPlus.obj
           ((smallEtalePullbackAb (p sU sY)).rightDerivedFunctorPlus.obj M)).IsGE 0 :=
-        Functor.isGE_rightDerivedFunctorPlus_obj _ _ 0
+        CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj _ _ 0
       have z₁ := DerivedCategory.Plus.isZero_homology_of_isGE
         ((smallEtalePullbackAb (q sX sY)).rightDerivedFunctorPlus.obj
           ((smallEtalePushforwardAb j).rightDerivedFunctorPlus.obj M)) 0 m hm
@@ -188,7 +188,7 @@ theorem isIso_higherBaseChangeMapAb_of_isProper
     (hK : HypercohomologyIsoOfProperFactor.{u}) [IsProper sY] {n : ℤ}
     (hn : IsUnit (n : K)) (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
     (h𝓕 : ∀ (V : U.Etale) (x : 𝓕.obj.obj (op V)), n • x = 0)
-    (hnc : ∀ (i : ℕ) (z : GeometricPoint (pullback sY sX)),
+    (hnc : ∀ (i : ℕ) (z : AlgebraicGeometry.GeometricPoint (Limits.pullback sY sX)),
       ¬ IsClosed ({z.hom default} : Set _) →
         IsIso ((smallEtaleStalkAb z.hom).map ((higherBaseChangeMapAb (q sX sY) j
           (h sX sU sY j hj) (p sU sY) (h_comp_q sX sU sY j hj) i).app 𝓕)))
@@ -300,7 +300,7 @@ sheaf on `U_étale` whose stalks are torsion of orders invertible in `K`, every 
 theorem isIso_higherBaseChangeMapAb_of_hypercohomologyIsoOfProperFactor
     (hK : HypercohomologyIsoOfProperFactor.{u}) [LocallyOfFiniteType sY] [QuasiCompact sY]
     (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
-    (h𝓕 : ∀ (t : GeometricPoint U) (a : (smallEtaleStalkAb t.hom).obj 𝓕),
+    (h𝓕 : ∀ (t : AlgebraicGeometry.GeometricPoint U) (a : (smallEtaleStalkAb t.hom).obj 𝓕),
       ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : K) ∧ n • a = 0) (i : ℕ) :
     IsIso ((higherBaseChangeMapAb (q sX sY) j (h sX sU sY j hj) (p sU sY)
       (h_comp_q sX sU sY j hj) i).app 𝓕) := by
@@ -319,7 +319,7 @@ degree zero): its cohomology sheaves are the base change maps on higher direct i
 theorem isIso_baseChangeMap_of_hypercohomologyIsoOfProperFactor
     (hK : HypercohomologyIsoOfProperFactor.{u}) [LocallyOfFiniteType sY] [QuasiCompact sY]
     (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
-    (h𝓕 : ∀ (t : GeometricPoint U) (a : (smallEtaleStalkAb t.hom).obj 𝓕),
+    (h𝓕 : ∀ (t : AlgebraicGeometry.GeometricPoint U) (a : (smallEtaleStalkAb t.hom).obj 𝓕),
       ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : K) ∧ n • a = 0) :
     IsIso (baseChangeMap sX sU sY j hj 𝓕) :=
   (BaseChangeOverField.isIso_smallEtaleDerivedBaseChangeAb_app_single_iff _ _ _ _ _ 𝓕).2

@@ -39,39 +39,43 @@ Tag 05AF is the statement for an arbitrary quasi-compact open,
 * [Stacks Project, Tag 01Y0](https://stacks.math.columbia.edu/tag/01Y0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits TopologicalSpace
+open _root_.CategoryTheory Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.PrincipalIdealExtension
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The associated points of a coherent module on a locally Noetherian scheme whose underlying
 space is quasi-compact form a finite set. -/
-theorem associatedPoints_finite {X : Scheme.{u}} [IsLocallyNoetherian X] [CompactSpace X]
-    (F : X.Modules) [F.IsCoherent] : (Stacks.Divisors.associatedPoints F).Finite := by
+theorem associatedPoints_finite {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] [CompactSpace X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] : (Stacks.Divisors.associatedPoints F).Finite := by
   simpa using associatedPoints_inter_finite F ⊤ (by simpa using isCompact_univ (X := ↥X))
 
 /-- The points associated to either of two coherent modules on a locally Noetherian scheme whose
 underlying space is quasi-compact form a finite set. -/
-theorem associatedPoints_union_finite {X : Scheme.{u}} [IsLocallyNoetherian X] [CompactSpace X]
-    (F G : X.Modules) [F.IsCoherent] [G.IsCoherent] :
+theorem associatedPoints_union_finite {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] [CompactSpace X]
+    (F G : X.Modules) [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)] :
     (Stacks.Divisors.associatedPoints F ∪ Stacks.Divisors.associatedPoints G).Finite :=
   (associatedPoints_finite F).union (associatedPoints_finite G)
 
 /-- For a coherent module `ℱ` on a locally Noetherian scheme whose underlying space is
 quasi-compact, a global function `f` and an exponent `k`, the points associated to `ℱ` or to the
 quotient `ℱ/fᵏℱ` form a finite set. -/
-theorem associatedPoints_union_cokernel_smulPowHom_finite {X : Scheme.{u}}
-    [IsLocallyNoetherian X] [CompactSpace X] (F : X.Modules) [F.IsCoherent] (f : Γ(X, ⊤))
+theorem associatedPoints_union_cokernel_smulPowHom_finite {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] [CompactSpace X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (f : Γ(X, ⊤))
     (k : ℕ) :
     (Stacks.Divisors.associatedPoints F ∪
       Stacks.Divisors.associatedPoints (cokernel (smulPowHom F f k))).Finite := by
   have := isCoherent_cokernel (smulPowHom F f k)
-  exact associatedPoints_union_finite F _
+  exact @associatedPoints_union_finite X inferInstance inferInstance F
+    (cokernel (smulPowHom F f k) : X.Modules) inferInstance this
 
 end AlgebraicGeometry
 
 end
+end Stacks

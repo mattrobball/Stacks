@@ -49,14 +49,15 @@ descent past the acyclics, which is the one step 2 of the argument asks for.
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
 
 universe v u r
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 variable {R : Type r} [CommRing R] (C : DGCategory.{v, u} R) (K : C.Obj)
 
@@ -73,9 +74,9 @@ theorem isZero_derivedQ_evaluation (M : (rightModuleCategory.{v} C).K)
 quotient functor of `D(C)`. It exists because evaluation at `K` preserves acyclicity. -/
 noncomputable def derivedEvaluation :
     RightModule.derivedCategory C ⥤ RightModule.derivedCategory (endDGCategory C K) :=
-  (RightModule.acyclicProperty C).descend (RightModule.derivedQ C)
+  (CategoryTheory.ObjectProperty.descend (RightModule.acyclicProperty C) (RightModule.derivedQ C)
     (evaluationOnK.{v} C K ⋙ RightModule.derivedQ (endDGCategory C K))
-    (isZero_derivedQ_evaluation C K)
+    (isZero_derivedQ_evaluation C K))
 
 /-- **Evaluation at `K` on the derived categories agrees with evaluation at `K`.** Restricting
 `DGCategory.derivedEvaluation` along the quotient functor of `D(C)` gives back evaluation at
@@ -83,9 +84,9 @@ noncomputable def derivedEvaluation :
 noncomputable def derivedEvaluationCompIso :
     RightModule.derivedQ C ⋙ derivedEvaluation C K ≅
       evaluationOnK.{v} C K ⋙ RightModule.derivedQ (endDGCategory C K) :=
-  (RightModule.acyclicProperty C).descendCompIso (RightModule.derivedQ C)
+  (CategoryTheory.ObjectProperty.descendCompIso (RightModule.acyclicProperty C) (RightModule.derivedQ C)
     (evaluationOnK.{v} C K ⋙ RightModule.derivedQ (endDGCategory C K))
-    (isZero_derivedQ_evaluation C K)
+    (isZero_derivedQ_evaluation C K))
 
 /-- `DGCategory.derivedEvaluation` is a lift of evaluation at `K` followed by the quotient
 functor of `D(E)` along the localization functor `K(Mod^dg(C)) ⥤ D(C)`. -/
@@ -96,9 +97,9 @@ noncomputable instance : Localization.Lifting (RightModule.derivedQ C)
   inferInstanceAs (Localization.Lifting (RightModule.derivedQ C)
     (RightModule.acyclicProperty C).trW
     (evaluationOnK.{v} C K ⋙ RightModule.derivedQ (endDGCategory C K))
-    ((RightModule.acyclicProperty C).descend (RightModule.derivedQ C)
+    ((CategoryTheory.ObjectProperty.descend (RightModule.acyclicProperty C) (RightModule.derivedQ C)
       (evaluationOnK.{v} C K ⋙ RightModule.derivedQ (endDGCategory C K))
-      (isZero_derivedQ_evaluation C K)))
+      (isZero_derivedQ_evaluation C K))))
 
 /-- `DGCategory.derivedEvaluation` commutes with the shift functors on `D(C)` and `D(E)`. -/
 noncomputable instance : (derivedEvaluation C K).CommShift ℤ :=
@@ -109,10 +110,11 @@ noncomputable instance : (derivedEvaluation C K).CommShift ℤ :=
 
 /-- **Evaluation at `K` on the derived categories is exact.** -/
 instance isTriangulated_derivedEvaluation : (derivedEvaluation C K).IsTriangulated :=
-  (RightModule.acyclicProperty C).isTriangulated_descend (RightModule.derivedQ C)
+  (CategoryTheory.ObjectProperty.isTriangulated_descend (RightModule.acyclicProperty C) (RightModule.derivedQ C)
     (evaluationOnK.{v} C K ⋙ RightModule.derivedQ (endDGCategory C K))
-    (isZero_derivedQ_evaluation C K)
+    (isZero_derivedQ_evaluation C K))
 
 end DGCategory
 
 end
+end Stacks

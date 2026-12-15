@@ -15,14 +15,16 @@ Stacks 08CB (3).
 * `AlgebraicGeometry.RingedSpace.PseudoCoherence.isPseudoCoherent_ringedSite_iff`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry TopologicalSpace
 open StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSpace.PseudoCoherence
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 variable (X : RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u} X)]
 
@@ -38,3 +40,4 @@ theorem isPseudoCoherent_ringedSite_iff (E : DerivedCategory (OXMod.{u} X)) :
 end AlgebraicGeometry.RingedSpace.PseudoCoherence
 
 end
+end Stacks

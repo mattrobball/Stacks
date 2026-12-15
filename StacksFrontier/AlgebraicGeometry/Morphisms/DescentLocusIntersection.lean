@@ -59,29 +59,31 @@ and no existence statement is used.
 * [Stacks Project, Tag 0BDP](https://stacks.math.columbia.edu/tag/0BDP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
-open AlgebraicGeometry.SheafOfModules (IsTrivial IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsTrivial IsInvertible)
 open Stacks.Cohomology.GlobalKunneth (sectionsOverBase baseRing sectionsPullbackMap)
-open AlgebraicGeometry.BottomRankStratum (comp_toLRSHom_toShHom)
+open _root_.Stacks.AlgebraicGeometry.BottomRankStratum (comp_toLRSHom_toShHom)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Finite intersections of immersions.** Finitely many immersions `Z k ⟶ S` have a scheme
 theoretic intersection: an immersion `W ⟶ S` through which a morphism `g : T ⟶ S` factors exactly
 when `g` factors through every `Z k`. It is the iterated fibre product over `S`. -/
 @[ega "IV 17.13.11"]
-theorem exists_isImmersion_factorsThrough_iff_forall {S : Scheme.{u}} {ι : Type*} [Finite ι]
-    (Z : ι → Over S) (hZ : ∀ k, IsImmersion (Z k).hom) :
-    ∃ W : Over S, IsImmersion W.hom ∧ ∀ {T : Scheme.{u}} (g : T ⟶ S),
+theorem exists_isImmersion_factorsThrough_iff_forall {S : AlgebraicGeometry.Scheme.{u}} {ι : Type*} [Finite ι]
+    (Z : ι → Over S) (hZ : ∀ k, AlgebraicGeometry.IsImmersion (Z k).hom) :
+    ∃ W : Over S, AlgebraicGeometry.IsImmersion W.hom ∧ ∀ {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S),
       (∃ h : T ⟶ W.left, h ≫ W.hom = g) ↔ ∀ k, ∃ h : T ⟶ (Z k).left, h ≫ (Z k).hom = g := by
   classical
   have := Fintype.ofFinite ι
-  suffices H : ∀ A : Finset ι, ∃ W : Over S, IsImmersion W.hom ∧ ∀ {T : Scheme.{u}} (g : T ⟶ S),
+  suffices H : ∀ A : Finset ι, ∃ W : Over S, AlgebraicGeometry.IsImmersion W.hom ∧ ∀ {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S),
       (∃ h : T ⟶ W.left, h ≫ W.hom = g) ↔ ∀ k ∈ A, ∃ h : T ⟶ (Z k).left, h ≫ (Z k).hom = g by
     obtain ⟨W, hW, hg⟩ := H Finset.univ
     exact ⟨W, hW, fun g => (hg g).trans
@@ -89,13 +91,13 @@ theorem exists_isImmersion_factorsThrough_iff_forall {S : Scheme.{u}} {ι : Type
   intro A
   induction A using Finset.induction_on with
   | empty =>
-    exact ⟨Over.mk (𝟙 S), inferInstanceAs (IsImmersion (𝟙 S)), fun g =>
+    exact ⟨Over.mk (𝟙 S), inferInstanceAs (AlgebraicGeometry.IsImmersion (𝟙 S)), fun g =>
       ⟨fun _ k hk => absurd hk (Finset.notMem_empty k), fun _ => ⟨g, Category.comp_id g⟩⟩⟩
   | insert k₀ A _ ih =>
     obtain ⟨W, _, hg⟩ := ih
     have := hZ k₀
     refine ⟨Over.mk (pullback.fst W.hom (Z k₀).hom ≫ W.hom),
-      inferInstanceAs (IsImmersion (pullback.fst W.hom (Z k₀).hom ≫ W.hom)), fun g => ⟨?_, ?_⟩⟩
+      inferInstanceAs (AlgebraicGeometry.IsImmersion (pullback.fst W.hom (Z k₀).hom ≫ W.hom)), fun g => ⟨?_, ?_⟩⟩
     · rintro ⟨h, rfl⟩ k hk
       rcases Finset.mem_insert.1 hk with rfl | hk
       · exact ⟨h ≫ pullback.snd _ _, by
@@ -111,26 +113,26 @@ theorem exists_isImmersion_factorsThrough_iff_forall {S : Scheme.{u}} {ι : Type
 /-- **The residue field point of a point of a preimmersion factors through it.** If `s` lies in
 the image of a preimmersion `j : Z ⟶ S`, then `Spec κ(s) ⟶ S` factors through `j`: at a point
 `z` over `s` the map `κ(s) ⟶ κ(z)` is an isomorphism, `j` being surjective on stalks. -/
-theorem exists_comp_eq_fromSpecResidueField_of_mem_range {Z S : Scheme.{u}} (j : Z ⟶ S)
-    [IsPreimmersion j] (s : S) (hs : s ∈ Set.range j) :
-    ∃ t : Spec (S.residueField s) ⟶ Z, t ≫ j = S.fromSpecResidueField s := by
+theorem exists_comp_eq_fromSpecResidueField_of_mem_range {Z S : AlgebraicGeometry.Scheme.{u}} (j : Z ⟶ S)
+    [AlgebraicGeometry.IsPreimmersion j] (s : S) (hs : s ∈ Set.range j) :
+    ∃ t : AlgebraicGeometry.Spec (S.residueField s) ⟶ Z, t ≫ j = S.fromSpecResidueField s := by
   obtain ⟨z, rfl⟩ := hs
-  have := j.isIso_residueFieldMap_of_surjectiveOnStalks z
-  refine ⟨Spec.map (inv (j.residueFieldMap z)) ≫ Z.fromSpecResidueField z, ?_⟩
-  rw [Category.assoc, ← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField,
-    ← Spec.map_comp_assoc, IsIso.hom_inv_id, Spec.map_id, Category.id_comp]
+  have := (AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_surjectiveOnStalks j z)
+  refine ⟨AlgebraicGeometry.Spec.map (inv (j.residueFieldMap z)) ≫ Z.fromSpecResidueField z, ?_⟩
+  rw [Category.assoc, ← AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField,
+    ← AlgebraicGeometry.Spec.map_comp_assoc, IsIso.hom_inv_id, AlgebraicGeometry.Spec.map_id, Category.id_comp]
 
 /-- A morphism `t : Spec κ(s) ⟶ Z` over `Spec κ(s) ⟶ S` along `j : Z ⟶ S` sends every point to
 a point over `s`. -/
-private theorem apply_of_comp_eq_fromSpecResidueField {Z S : Scheme.{u}} {j : Z ⟶ S} {s : S}
-    {t : Spec (S.residueField s) ⟶ Z} (ht : t ≫ j = S.fromSpecResidueField s)
-    (x : Spec (S.residueField s)) : j (t x) = s := by
-  rw [← Scheme.Hom.comp_apply, ht]
-  exact Scheme.fromSpecResidueField_apply s x
+private theorem apply_of_comp_eq_fromSpecResidueField {Z S : AlgebraicGeometry.Scheme.{u}} {j : Z ⟶ S} {s : S}
+    {t : AlgebraicGeometry.Spec (S.residueField s) ⟶ Z} (ht : t ≫ j = S.fromSpecResidueField s)
+    (x : AlgebraicGeometry.Spec (S.residueField s)) : j (t x) = s := by
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ht]
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply s x
 
 /-- **Pullbacks along two factorizations agree.** If `a ≫ b = c ≫ d`, then `a^* b^* ℳ` and
 `c^* d^* ℳ` are isomorphic. -/
-private noncomputable def modulePullbackObjIsoOfCompEq {A B C D : Scheme.{u}} {a : A ⟶ B}
+private noncomputable def modulePullbackObjIsoOfCompEq {A B C D : AlgebraicGeometry.Scheme.{u}} {a : A ⟶ B}
     {b : B ⟶ D} {c : A ⟶ C} {d : C ⟶ D} (h : a ≫ b = c ≫ d)
     (M : SheafOfModules.{u} (structureSheafRing D.toRingedSpace)) :
     (modulePullback a.toLRSHom.toShHom).obj ((modulePullback b.toLRSHom.toShHom).obj M) ≅
@@ -141,24 +143,24 @@ private noncomputable def modulePullbackObjIsoOfCompEq {A B C D : Scheme.{u}} {a
       rw [← comp_toLRSHom_toShHom, h, comp_toLRSHom_toShHom])).app M ≪≫
     (modulePullbackComp c.toLRSHom.toShHom d.toLRSHom.toShHom).app M
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
   (E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
 
 /-- The base change of `a : Y ⟶ X` along `g` commutes with the projections to `T`. -/
-private theorem pullback_map_comp_snd {Y T : Scheme.{u}} (g : T ⟶ S) (a : Y ⟶ X) :
+private theorem pullback_map_comp_snd {Y T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (a : Y ⟶ X) :
     pullback.map (a ≫ f) g f g a (𝟙 _) (𝟙 _) (by simp) (by simp) ≫ pullback.snd f g =
       pullback.snd (a ≫ f) g := by
   simp only [pullback.map, pullback.lift_snd, Category.comp_id]
 
 /-- The base change of `a : Y ⟶ X` along `g` commutes with the projections to `X` and `Y`. -/
-private theorem pullback_map_comp_fst {Y T : Scheme.{u}} (g : T ⟶ S) (a : Y ⟶ X) :
+private theorem pullback_map_comp_fst {Y T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (a : Y ⟶ X) :
     pullback.map (a ≫ f) g f g a (𝟙 _) (𝟙 _) (by simp) (by simp) ≫ pullback.fst f g =
       pullback.fst (a ≫ f) g ≫ a := by
   simp only [pullback.map, pullback.lift_fst]
 
 /-- **Base change of a fibre square.** If `t : T ⟶ V` lies over `e : T ⟶ S`, then `X ×_S T` is
 the pullback of `X ×_S V ⟶ V` along `t`, through the lift of `t`. -/
-private theorem isPullback_lift_snd_of_comp_eq {V T : Scheme.{u}} {v : V ⟶ S} {e : T ⟶ S}
+private theorem isPullback_lift_snd_of_comp_eq {V T : AlgebraicGeometry.Scheme.{u}} {v : V ⟶ S} {e : T ⟶ S}
     {t : T ⟶ V} (ht : t ≫ v = e) :
     IsPullback (pullback.lift (pullback.fst f e) (pullback.snd f e ≫ t)
       (by rw [pullback.condition, Category.assoc, ht]))
@@ -171,27 +173,27 @@ private theorem isPullback_lift_snd_of_comp_eq {V T : Scheme.{u}} {v : V ⟶ S} 
 descends along `w : W ⟶ S` for `g k`, every point of `W` has an open neighbourhood `V` along which
 every `ℰ_k` is free, of some rank. -/
 private theorem DescendsFromBase.exists_opens_forall_isFreeAlong {ι : Type*} [Finite ι]
-    {Y : ι → Scheme.{u}} (g : ∀ k, Y k ⟶ S)
-    (M : ∀ k, SheafOfModules.{u} (structureSheafRing (Y k).toRingedSpace)) {W : Scheme.{u}}
+    {Y : ι → AlgebraicGeometry.Scheme.{u}} (g : ∀ k, Y k ⟶ S)
+    (M : ∀ k, SheafOfModules.{u} (structureSheafRing (Y k).toRingedSpace)) {W : AlgebraicGeometry.Scheme.{u}}
     {w : W ⟶ S} (h : ∀ k, DescendsFromBase (g k) (M k) w) (w₀ : W) :
     ∃ (V : W.Opens) (n : ι → ℕ), w₀ ∈ V ∧ ∀ k, IsFreeAlong (g k) (M k) (V.ι ≫ w) (n k) := by
   choose Vk hVk n hn using fun k => (h k).exists_isFreeAlong (g k) (M k) w₀
   let V : W.Opens := ⟨⋂ k, (Vk k : Set W), isOpen_iInter_of_finite fun k => (Vk k).is_open'⟩
   refine ⟨V, n, Set.mem_iInter.2 hVk, fun k => ?_⟩
   have := (hn k).comp (g k) (M k) (W.homOfLE (show V ≤ Vk k from Set.iInter_subset _ k))
-  rwa [← Category.assoc, Scheme.homOfLE_ι] at this
+  rwa [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι] at this
 
 /-- **An invertible module free along a base is trivial there.** If an invertible `ℰ` is free
 along `g : T ⟶ S` and `f x = g y`, then the pullback of `ℰ` to `X ×_S T` is trivial. -/
-private theorem IsFreeAlong.isTrivial_modulePullback_fst {T : Scheme.{u}} {g : T ⟶ S} {n : ℕ}
+private theorem IsFreeAlong.isTrivial_modulePullback_fst {T : AlgebraicGeometry.Scheme.{u}} {g : T ⟶ S} {n : ℕ}
     [IsInvertible X.presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) X.IsSheaf) E]
     (h : IsFreeAlong f E g n) {x : X} {y : T} (hxy : f x = g y) :
-    IsTrivial (pullback f g).presheaf
-      (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) (pullback f g).IsSheaf)
+    IsTrivial (Limits.pullback f g).presheaf
+      (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) (Limits.pullback f g).IsSheaf)
       ((modulePullback (pullback.fst f g).toLRSHom.toShHom).obj E) := by
-  obtain ⟨z, -, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := f) (g := g) x y hxy
-  have : Nonempty ↥(pullback f g : Scheme.{u}) := ⟨z⟩
+  obtain ⟨z, -, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := f) (g := g) x y hxy
+  have : Nonempty ↥(Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) := ⟨z⟩
   have := modulePullback_isInvertible_scheme (pullback.fst f g) E
   exact nonempty_iso_unit_of_iso_free _ h.some
 
@@ -199,29 +201,29 @@ private theorem IsFreeAlong.isTrivial_modulePullback_fst {T : Scheme.{u}} {g : T
 is an immersion and `ℰ` descends along `j ≫ w` for an open immersion `j : U ⟶ W`, then
 `j(U) = w⁻¹(U₀)` for an open `U₀` of `S` such that `ℰ` descends along every `h ≫ w` with image in
 `U₀`. -/
-private theorem DescendsFromBase.exists_opens_forall_of_isOpenImmersion {W U : Scheme.{u}}
-    {w : W ⟶ S} [IsImmersion w] {j : U ⟶ W} [IsOpenImmersion j]
+private theorem DescendsFromBase.exists_opens_forall_of_isOpenImmersion {W U : AlgebraicGeometry.Scheme.{u}}
+    {w : W ⟶ S} [AlgebraicGeometry.IsImmersion w] {j : U ⟶ W} [AlgebraicGeometry.IsOpenImmersion j]
     (hD : DescendsFromBase f E (j ≫ w)) :
-    ∃ U₀ : S.Opens, w ⁻¹' U₀ = Set.range j ∧ ∀ {T : Scheme.{u}} (h : T ⟶ W),
+    ∃ U₀ : S.Opens, w ⁻¹' U₀ = Set.range j ∧ ∀ {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ W),
       Set.range (h ≫ w) ⊆ U₀ → DescendsFromBase f E (h ≫ w) := by
   obtain ⟨U₀, hU₀, hpre⟩ := w.isEmbedding.isInducing.isOpen_iff.1 j.isOpenEmbedding.isOpen_range
   refine ⟨⟨U₀, hU₀⟩, hpre, fun h hh => ?_⟩
   have hr : Set.range h ⊆ Set.range j := by
     rintro _ ⟨x, rfl⟩
     rw [← hpre]
-    exact hh ⟨x, (Scheme.Hom.comp_apply h w x).symm⟩
-  rw [← IsOpenImmersion.lift_fac j h hr, Category.assoc]
+    exact hh ⟨x, (AlgebraicGeometry.Scheme.Hom.comp_apply h w x).symm⟩
+  rw [← AlgebraicGeometry.IsOpenImmersion.lift_fac j h hr, Category.assoc]
   exact hD.precomp _
 
 /-- **Descent from the base is inherited by pullbacks.** If `ℰ` descends along `g : T ⟶ S` for
 `f`, with descended module `N`, then for every `a : Y ⟶ X` the module `a^*ℰ` descends along `g`
 for `a ≫ f`, with the same descended module: the base change `Y ×_S T ⟶ X ×_S T` of `a`
 identifies the two pullbacks. -/
-theorem DescendsFromBase.comp_left {T : Scheme.{u}} {g : T ⟶ S}
-    (h : DescendsFromBase f E g) {Y : Scheme.{u}} (a : Y ⟶ X) :
+theorem DescendsFromBase.comp_left {T : AlgebraicGeometry.Scheme.{u}} {g : T ⟶ S}
+    (h : DescendsFromBase f E g) {Y : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ X) :
     DescendsFromBase (a ≫ f) ((modulePullback a.toLRSHom.toShHom).obj E) g := by
   obtain ⟨N, hN, ⟨e⟩⟩ := h
-  let m : pullback (a ≫ f) g ⟶ pullback f g :=
+  let m : Limits.pullback (a ≫ f) g ⟶ Limits.pullback f g :=
     pullback.map (a ≫ f) g f g a (𝟙 _) (𝟙 _) (by simp) (by simp)
   have hm₁ : m ≫ pullback.snd f g = pullback.snd (a ≫ f) g := pullback_map_comp_snd f g a
   have hm₂ : m ≫ pullback.fst f g = pullback.fst (a ≫ f) g ≫ a := pullback_map_comp_fst f g a
@@ -239,70 +241,70 @@ let `ℳ` be an invertible module on `X ×_S V` whose pullbacks to every `Y k ×
 `X_s` are trivial. Then `ℳ` is trivial over `X ×_S U'` for an open `U'` of `V` containing the
 image of `t`. -/
 private theorem exists_opens_isTrivial_of_injective_H1_of_comp_eq
-    [Flat f] [IsProper f] (hfp : FinitePresentation f) (s : S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] (hfp : FinitePresentation f) (s : S)
     (hO : IsIso (structureSheafHom (pullback.snd f (S.fromSpecResidueField s)).toLRSHom.toShHom))
-    {ι : Type u} [Finite ι] (Y : ι → Scheme.{u}) (i : ∀ k, Y k ⟶ X)
-    (hflat : ∀ k, Flat (i k ≫ f)) (hprop : ∀ k, IsProper (i k ≫ f))
+    {ι : Type u} [Finite ι] (Y : ι → AlgebraicGeometry.Scheme.{u}) (i : ∀ k, Y k ⟶ X)
+    (hflat : ∀ k, AlgebraicGeometry.Flat (i k ≫ f)) (hprop : ∀ k, AlgebraicGeometry.IsProper (i k ≫ f))
     (hfpk : ∀ k, FinitePresentation (i k ≫ f))
     (hOk : ∀ k, IsIso (structureSheafHom
       (pullback.snd (i k ≫ f) (S.fromSpecResidueField s)).toLRSHom.toShHom))
     (hinj : ∀ c : (DerivedCategory.homologyFunctor
-          (ModuleCat.{u} (baseRing (Spec (S.residueField s)).toRingedSpace)) 1).obj
+          (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (S.residueField s)).toRingedSpace)) 1).obj
         ((sectionsOverBase (pullback.snd f (S.fromSpecResidueField s)).toLRSHom.toShHom).obj
           (DerivedCategory.Q.obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
             (SheafOfModules.unit (structureSheafRing
-              (pullback f (S.fromSpecResidueField s)).toRingedSpace))))),
+              (Limits.pullback f (S.fromSpecResidueField s)).toRingedSpace))))),
       (∀ k, ((DerivedCategory.homologyFunctor _ 1).map
           (sectionsPullbackMap (pullback.snd f (S.fromSpecResidueField s)).toLRSHom.toShHom
             (pullback.map (i k ≫ f) (S.fromSpecResidueField s) f (S.fromSpecResidueField s)
               (i k) (𝟙 _) (𝟙 _) (by simp) (by simp)).toLRSHom.toShHom
             (DerivedCategory.Q.obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
               (SheafOfModules.unit (structureSheafRing
-                (pullback f (S.fromSpecResidueField s)).toRingedSpace)))))).hom c = 0) →
+                (Limits.pullback f (S.fromSpecResidueField s)).toRingedSpace)))))).hom c = 0) →
         c = 0)
-    {V : Scheme.{u}} (v : V ⟶ S) (t : Spec (S.residueField s) ⟶ V)
+    {V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ S) (t : AlgebraicGeometry.Spec (S.residueField s) ⟶ V)
     (ht : t ≫ v = S.fromSpecResidueField s)
-    (M : SheafOfModules.{u} (structureSheafRing (pullback f v).toRingedSpace))
-    [IsInvertible (pullback f v).presheaf
-      (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) (pullback f v).IsSheaf) M]
-    (htriv : ∀ k, IsTrivial (pullback (i k ≫ f) v).presheaf
+    (M : SheafOfModules.{u} (structureSheafRing (Limits.pullback f v).toRingedSpace))
+    [IsInvertible (Limits.pullback f v).presheaf
+      (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) (Limits.pullback f v).IsSheaf) M]
+    (htriv : ∀ k, IsTrivial (Limits.pullback (i k ≫ f) v).presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
-        (pullback (i k ≫ f) v).IsSheaf)
+        (Limits.pullback (i k ≫ f) v).IsSheaf)
       ((modulePullback (pullback.map (i k ≫ f) v f v (i k) (𝟙 _) (𝟙 _) (by simp)
         (by simp)).toLRSHom.toShHom).obj M))
-    (hFtriv : IsTrivial (pullback f (S.fromSpecResidueField s)).presheaf
+    (hFtriv : IsTrivial (Limits.pullback f (S.fromSpecResidueField s)).presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
-        (pullback f (S.fromSpecResidueField s)).IsSheaf)
+        (Limits.pullback f (S.fromSpecResidueField s)).IsSheaf)
       ((modulePullback (pullback.lift (pullback.fst f (S.fromSpecResidueField s))
         (pullback.snd f (S.fromSpecResidueField s) ≫ t)
         (by rw [pullback.condition, Category.assoc, ht])).toLRSHom.toShHom).obj M)) :
     ∃ U' : V.Opens, Set.range t ⊆ U' ∧
-      IsTrivial (pullback (pullback.snd f v) U'.ι).presheaf
+      IsTrivial (Limits.pullback (pullback.snd f v) U'.ι).presheaf
         (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
-          (pullback (pullback.snd f v) U'.ι).IsSheaf)
+          (Limits.pullback (pullback.snd f v) U'.ι).IsSheaf)
         ((modulePullback (pullback.fst (pullback.snd f v) U'.ι).toLRSHom.toShHom).obj M) := by
   classical
   let e := S.fromSpecResidueField s
   obtain ⟨_, _, _⟩ := hfp
   let p := pullback.snd f v
   have hpfp : FinitePresentation p := ⟨inferInstance, inferInstance, inferInstance⟩
-  let i' : ∀ k, pullback (i k ≫ f) v ⟶ pullback f v := fun k =>
+  let i' : ∀ k, Limits.pullback (i k ≫ f) v ⟶ Limits.pullback f v := fun k =>
     pullback.map (i k ≫ f) v f v (i k) (𝟙 _) (𝟙 _) (by simp) (by simp)
   have hi'p : ∀ k, i' k ≫ p = pullback.snd (i k ≫ f) v := (pullback_map_comp_snd f v <| i ·)
-  have hbase : ∀ k, Flat (i' k ≫ p) ∧ IsProper (i' k ≫ p) ∧ FinitePresentation (i' k ≫ p) := by
+  have hbase : ∀ k, AlgebraicGeometry.Flat (i' k ≫ p) ∧ AlgebraicGeometry.IsProper (i' k ≫ p) ∧ FinitePresentation (i' k ≫ p) := by
     intro k
     obtain ⟨_, _, _⟩ := hfpk k
     have := hflat k
     have := hprop k
     rw [hi'p]
     exact ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance⟩
-  let tF : pullback f e ⟶ pullback f v := pullback.lift (pullback.fst f e)
+  let tF : Limits.pullback f e ⟶ Limits.pullback f v := pullback.lift (pullback.fst f e)
     (pullback.snd f e ≫ t) (by rw [pullback.condition, Category.assoc, ht])
-  let isk : ∀ k, pullback (i k ≫ f) e ⟶ pullback f e := fun k =>
+  let isk : ∀ k, Limits.pullback (i k ≫ f) e ⟶ Limits.pullback f e := fun k =>
     pullback.map (i k ≫ f) e f e (i k) (𝟙 _) (𝟙 _) (by simp) (by simp)
   have hisk : ∀ k, isk k ≫ pullback.snd f e = pullback.snd (i k ≫ f) e :=
     (pullback_map_comp_snd f e <| i ·)
-  let tX : ∀ k, pullback (i k ≫ f) e ⟶ pullback (i k ≫ f) v := fun k =>
+  let tX : ∀ k, Limits.pullback (i k ≫ f) e ⟶ Limits.pullback (i k ≫ f) v := fun k =>
     pullback.lift (pullback.fst (i k ≫ f) e) (pullback.snd (i k ≫ f) e ≫ t)
       (by rw [pullback.condition, Category.assoc, ht])
   have hX : ∀ k, IsPullback (tX k) (isk k ≫ pullback.snd f e) (i' k ≫ p) t := fun k => by
@@ -320,9 +322,9 @@ private theorem exists_opens_isTrivial_of_injective_H1_of_comp_eq
     rw [hisk]
     exact hOk k
   exact SheafOfModules.exists_isTrivial_modulePullback_fst_ι_of_injective_H1_of_isPullback p hpfp
-    (fun k => pullback (i k ≫ f) v) i' (fun k => (hbase k).1) (fun k => (hbase k).2.1)
+    (fun k => Limits.pullback (i k ≫ f) v) i' (fun k => (hbase k).1) (fun k => (hbase k).2.1)
     (fun k => (hbase k).2.2) M htriv (K := S.residueField s) t tF (pullback.snd f e)
-    (isPullback_lift_snd_of_comp_eq f ht) hO hFtriv (fun k => pullback (i k ≫ f) e) isk tX hX
+    (isPullback_lift_snd_of_comp_eq f ht) hO hFtriv (fun k => Limits.pullback (i k ≫ f) e) isk tX hX
     hXF hXO hinj
 
 /-- **Descent near the fibre, over a base through which `Spec κ(s) ⟶ S` factors.** In the
@@ -330,56 +332,56 @@ situation of Tag 0BF2, let `t : Spec κ(s) ⟶ V` lie over `Spec κ(s) ⟶ S` al
 `ℒ` descend along `Spec κ(s) ⟶ S`, and let every `ℒ_k` be trivial over `Y k ×_S V`. Then `ℒ`
 descends along an open `U'` of `V` containing the image of `t`. -/
 private theorem exists_opens_descendsFromBase_of_isTrivial_of_injective_H1
-    [Flat f] [IsProper f] (hfp : FinitePresentation f) (s : S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] (hfp : FinitePresentation f) (s : S)
     (hO : IsIso (structureSheafHom (pullback.snd f (S.fromSpecResidueField s)).toLRSHom.toShHom))
-    {ι : Type u} [Finite ι] (Y : ι → Scheme.{u}) (i : ∀ k, Y k ⟶ X)
-    (hflat : ∀ k, Flat (i k ≫ f)) (hprop : ∀ k, IsProper (i k ≫ f))
+    {ι : Type u} [Finite ι] (Y : ι → AlgebraicGeometry.Scheme.{u}) (i : ∀ k, Y k ⟶ X)
+    (hflat : ∀ k, AlgebraicGeometry.Flat (i k ≫ f)) (hprop : ∀ k, AlgebraicGeometry.IsProper (i k ≫ f))
     (hfpk : ∀ k, FinitePresentation (i k ≫ f))
     (hOk : ∀ k, IsIso (structureSheafHom
       (pullback.snd (i k ≫ f) (S.fromSpecResidueField s)).toLRSHom.toShHom))
     (hinj : ∀ c : (DerivedCategory.homologyFunctor
-          (ModuleCat.{u} (baseRing (Spec (S.residueField s)).toRingedSpace)) 1).obj
+          (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (S.residueField s)).toRingedSpace)) 1).obj
         ((sectionsOverBase (pullback.snd f (S.fromSpecResidueField s)).toLRSHom.toShHom).obj
           (DerivedCategory.Q.obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
             (SheafOfModules.unit (structureSheafRing
-              (pullback f (S.fromSpecResidueField s)).toRingedSpace))))),
+              (Limits.pullback f (S.fromSpecResidueField s)).toRingedSpace))))),
       (∀ k, ((DerivedCategory.homologyFunctor _ 1).map
           (sectionsPullbackMap (pullback.snd f (S.fromSpecResidueField s)).toLRSHom.toShHom
             (pullback.map (i k ≫ f) (S.fromSpecResidueField s) f (S.fromSpecResidueField s)
               (i k) (𝟙 _) (𝟙 _) (by simp) (by simp)).toLRSHom.toShHom
             (DerivedCategory.Q.obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
               (SheafOfModules.unit (structureSheafRing
-                (pullback f (S.fromSpecResidueField s)).toRingedSpace)))))).hom c = 0) →
+                (Limits.pullback f (S.fromSpecResidueField s)).toRingedSpace)))))).hom c = 0) →
         c = 0)
     (L : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     [hL : IsInvertible X.presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) X.IsSheaf) L]
     (hDe : DescendsFromBase f L (S.fromSpecResidueField s))
-    {V : Scheme.{u}} (v : V ⟶ S) (t : Spec (S.residueField s) ⟶ V)
+    {V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ S) (t : AlgebraicGeometry.Spec (S.residueField s) ⟶ V)
     (ht : t ≫ v = S.fromSpecResidueField s)
-    (htrivV : ∀ k, IsTrivial (pullback (i k ≫ f) v).presheaf
+    (htrivV : ∀ k, IsTrivial (Limits.pullback (i k ≫ f) v).presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
-        (pullback (i k ≫ f) v).IsSheaf)
+        (Limits.pullback (i k ≫ f) v).IsSheaf)
       ((modulePullback (pullback.fst (i k ≫ f) v).toLRSHom.toShHom).obj
         ((modulePullback (i k).toLRSHom.toShHom).obj L))) :
     ∃ U' : V.Opens, Set.range t ⊆ U' ∧ DescendsFromBase f L (U'.ι ≫ v) := by
   let e := S.fromSpecResidueField s
   let q := pullback.fst f v
   let L' := (modulePullback q.toLRSHom.toShHom).obj L
-  have hL' : IsInvertible (pullback f v).presheaf
-      (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) (pullback f v).IsSheaf)
+  have hL' : IsInvertible (Limits.pullback f v).presheaf
+      (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) (Limits.pullback f v).IsSheaf)
       L' := Stacks.RingedSpace.modulePullback_isInvertible_algebraicGeometry _ L hL
-  let tF : pullback f e ⟶ pullback f v := pullback.lift (pullback.fst f e)
+  let tF : Limits.pullback f e ⟶ Limits.pullback f v := pullback.lift (pullback.fst f e)
     (pullback.snd f e ≫ t) (by rw [pullback.condition, Category.assoc, ht])
   have htF : tF ≫ q = pullback.fst f e := pullback.lift_fst _ _ _
   have hi'q : ∀ k, pullback.map (i k ≫ f) v f v (i k) (𝟙 _) (𝟙 _) (by simp) (by simp) ≫ q =
       pullback.fst (i k ≫ f) v ≫ i k := (pullback_map_comp_fst f v <| i ·)
   obtain ⟨x, hx⟩ : ∃ x, f x = s :=
     (isConnected_preimage_singleton_of_isIso_structureSheafHom f s hO).nonempty
-  obtain ⟨z, -, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := f) (g := e) x
+  obtain ⟨z, -, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := f) (g := e) x
     (IsLocalRing.closedPoint (S.residueField s))
-    (hx.trans (Scheme.fromSpecResidueField_apply s _).symm)
-  have : Nonempty ↥(pullback f e : Scheme.{u}) := ⟨z⟩
+    (hx.trans (AlgebraicGeometry.Scheme.fromSpecResidueField_apply s _).symm)
+  have : Nonempty ↥(Limits.pullback f e : AlgebraicGeometry.Scheme.{u}) := ⟨z⟩
   obtain ⟨U', htU', hU'⟩ := exists_opens_isTrivial_of_injective_H1_of_comp_eq f hfp s hO Y i
     hflat hprop hfpk hOk hinj v t ht L'
     (fun k => ⟨modulePullbackObjIsoOfCompEq (hi'q k) L ≪≫ (htrivV k).some⟩)
@@ -405,13 +407,13 @@ morphism `g : T ⟶ S` with image in `U` factors through `Z` if and only if it f
 `i k`. -/
 @[stacks 0BF2]
 theorem IsDescentLocus.exists_factorsThrough_iff_forall_of_injective_H1
-    [Flat f] [IsProper f] (hfp : FinitePresentation f)
-    (hO : ∀ {T : Scheme.{u}} (a : T ⟶ S),
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] (hfp : FinitePresentation f)
+    (hO : ∀ {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ S),
       IsIso (structureSheafHom (pullback.snd f a).toLRSHom.toShHom))
-    {ι : Type u} [Finite ι] (Y : ι → Scheme.{u}) (i : ∀ k, Y k ⟶ X)
-    (hflat : ∀ k, Flat (i k ≫ f)) (hprop : ∀ k, IsProper (i k ≫ f))
+    {ι : Type u} [Finite ι] (Y : ι → AlgebraicGeometry.Scheme.{u}) (i : ∀ k, Y k ⟶ X)
+    (hflat : ∀ k, AlgebraicGeometry.Flat (i k ≫ f)) (hprop : ∀ k, AlgebraicGeometry.IsProper (i k ≫ f))
     (hfpk : ∀ k, FinitePresentation (i k ≫ f))
-    (hOk : ∀ k {T : Scheme.{u}} (a : T ⟶ S),
+    (hOk : ∀ k {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ S),
       IsIso (structureSheafHom (pullback.snd (i k ≫ f) a).toLRSHom.toShHom))
     (L : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     [hL : IsInvertible X.presheaf
@@ -420,20 +422,20 @@ theorem IsDescentLocus.exists_factorsThrough_iff_forall_of_injective_H1
     (hZk : ∀ k, IsDescentLocus (i k ≫ f) ((modulePullback (i k).toLRSHom.toShHom).obj L) (Zk k))
     (s : S) (hs : s ∈ Set.range Z.hom)
     (hinj : ∀ c : (DerivedCategory.homologyFunctor
-          (ModuleCat.{u} (baseRing (Spec (S.residueField s)).toRingedSpace)) 1).obj
+          (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (S.residueField s)).toRingedSpace)) 1).obj
         ((sectionsOverBase (pullback.snd f (S.fromSpecResidueField s)).toLRSHom.toShHom).obj
           (DerivedCategory.Q.obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
             (SheafOfModules.unit (structureSheafRing
-              (pullback f (S.fromSpecResidueField s)).toRingedSpace))))),
+              (Limits.pullback f (S.fromSpecResidueField s)).toRingedSpace))))),
       (∀ k, ((DerivedCategory.homologyFunctor _ 1).map
           (sectionsPullbackMap (pullback.snd f (S.fromSpecResidueField s)).toLRSHom.toShHom
             (pullback.map (i k ≫ f) (S.fromSpecResidueField s) f (S.fromSpecResidueField s)
               (i k) (𝟙 _) (𝟙 _) (by simp) (by simp)).toLRSHom.toShHom
             (DerivedCategory.Q.obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
               (SheafOfModules.unit (structureSheafRing
-                (pullback f (S.fromSpecResidueField s)).toRingedSpace)))))).hom c = 0) →
+                (Limits.pullback f (S.fromSpecResidueField s)).toRingedSpace)))))).hom c = 0) →
         c = 0) :
-    ∃ U : S.Opens, s ∈ U ∧ ∀ {T : Scheme.{u}} (g : T ⟶ S), Set.range g ⊆ (U : Set S) →
+    ∃ U : S.Opens, s ∈ U ∧ ∀ {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S), Set.range g ⊆ (U : Set S) →
       ((∃ h : T ⟶ Z.left, h ≫ Z.hom = g) ↔
         ∀ k, ∃ h : T ⟶ (Zk k).left, h ≫ (Zk k).hom = g) := by
   classical
@@ -444,7 +446,7 @@ theorem IsDescentLocus.exists_factorsThrough_iff_forall_of_injective_H1
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) (Y k).IsSheaf) (Lk k) :=
     fun k => Stacks.RingedSpace.modulePullback_isInvertible_algebraicGeometry _ L hL
   -- `Z ⊆ ⋂ Z_k`
-  have hfwd : ∀ {T : Scheme.{u}} (g : T ⟶ S), DescendsFromBase f L g →
+  have hfwd : ∀ {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S), DescendsFromBase f L g →
       ∀ k, ∃ h : T ⟶ (Zk k).left, h ≫ (Zk k).hom = g :=
     fun g hg k => ((hZk k).factorsThrough_iff g).2 (hg.comp_left f L (i k))
   -- the scheme theoretic intersection `W` of the `Z_k`, and the point `w₀` of `W` over `s`
@@ -454,7 +456,7 @@ theorem IsDescentLocus.exists_factorsThrough_iff_forall_of_injective_H1
   obtain ⟨tZ, htZ⟩ := exists_comp_eq_fromSpecResidueField_of_mem_range Z.hom s hs
   have hDe : DescendsFromBase f L e := (hZ.factorsThrough_iff e).1 ⟨tZ, htZ⟩
   obtain ⟨tW, htW⟩ := (hWg e).2 (hfwd e hDe)
-  let pt : Spec (S.residueField s) := IsLocalRing.closedPoint (S.residueField s)
+  let pt : AlgebraicGeometry.Spec (S.residueField s) := IsLocalRing.closedPoint (S.residueField s)
   let w₀ : W.left := tW pt
   have hw₀ : W.hom w₀ = s := apply_of_comp_eq_fromSpecResidueField htW pt
   -- every `ℒ_k` is free, of some rank, over an open neighbourhood `V` of `w₀`
@@ -464,9 +466,9 @@ theorem IsDescentLocus.exists_factorsThrough_iff_forall_of_injective_H1
     DescendsFromBase.exists_opens_forall_isFreeAlong (fun k => i k ≫ f) Lk hDW w₀
   let v : V.toScheme ⟶ S := V.ι ≫ W.hom
   let v₀ : V.toScheme := ⟨w₀, hw₀V⟩
-  have hv₀ : v v₀ = s := by rwa [Scheme.Hom.comp_apply, Scheme.Opens.ι_apply]
+  have hv₀ : v v₀ = s := by rwa [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Opens.ι_apply]
   -- the point of `V` over `s`, with values in `κ(s)`
-  have : IsImmersion v := inferInstanceAs (IsImmersion (V.ι ≫ W.hom))
+  have : AlgebraicGeometry.IsImmersion v := inferInstanceAs (AlgebraicGeometry.IsImmersion (V.ι ≫ W.hom))
   obtain ⟨t, ht⟩ := exists_comp_eq_fromSpecResidueField_of_mem_range v s ⟨v₀, hv₀⟩
   -- every `ℒ_k` is trivial over `Y k ×_S V`, so the case of trivial faces applies over `V`
   obtain ⟨U', htU', hDU'⟩ := exists_opens_descendsFromBase_of_isTrivial_of_injective_H1 f hfp s
@@ -483,7 +485,7 @@ theorem IsDescentLocus.exists_factorsThrough_iff_forall_of_injective_H1
       rw [hpre]
       exact ⟨⟨t pt, Set.range_subset_iff.1 htU' pt⟩, rfl⟩
     have hs' : W.hom (V.ι (t pt)) = s := by
-      rw [← Scheme.Hom.comp_apply]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact apply_of_comp_eq_fromSpecResidueField ht pt
     rw [← hs']
     exact hmem
@@ -493,3 +495,4 @@ theorem IsDescentLocus.exists_factorsThrough_iff_forall_of_injective_H1
 end AlgebraicGeometry
 
 end
+end Stacks

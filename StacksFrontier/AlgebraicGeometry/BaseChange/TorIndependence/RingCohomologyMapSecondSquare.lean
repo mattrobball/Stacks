@@ -37,14 +37,16 @@ a family of second squares covering `Spec A'` the converse holds.
 * [Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -527,7 +529,7 @@ theorem cohomologyComparisonMap_id_naturality {Y Y' : DerivedCategory (ModuleCat
   let HR' := DerivedCategory.homologyFunctor (ModuleCat.{u} R') n
   let Rb := (ModuleCat.restrictScalars.{u} (algebraMap R' R₁')).mapDerivedCategory
   let τ := squareDerivedComparison (R := R) (A := R₁) (R' := R') (A' := R₁')
-  let ι := ((ModuleCat.restrictScalars.{u} (algebraMap R' R₁')).mapDerivedCategoryHomologyIso n).hom
+  let ι := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} (algebraMap R' R₁')) n)).hom
   have hFS : ∀ Z : DerivedCategory (ModuleCat.{u} R₁),
       cohomologyComparisonMap (R := R) (A := R₁) (R' := R') (A' := R₁') Z
         ((dext (algebraMap R₁ R₁')).obj Z) (𝟙 _) n =
@@ -770,7 +772,7 @@ theorem secondSquareHomologyMap_eq (K : DerivedCategory (ModuleCat.{u} A)) (n : 
   let Y := (ModuleCat.restrictScalars (algebraMap R₁ A₁)).mapDerivedCategory.obj
     ((dext (algebraMap A A₁)).obj K)
   let τ := squareDerivedComparison (R := R) (A := R₁) (R' := R') (A' := R₁')
-  let ι := ((ModuleCat.restrictScalars.{u} (algebraMap R' R₁')).mapDerivedCategoryHomologyIso n).hom
+  let ι := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} (algebraMap R' R₁')) n)).hom
   have e : τ.app Y ≫ Rb.map (𝟙 ((dext (algebraMap R₁ R₁')).obj Y)) = τ.app Y := by
     rw [CategoryTheory.Functor.map_id]
     exact Category.comp_id _
@@ -1044,3 +1046,4 @@ end Family
 end RingTheory.TorIndependence
 
 end
+end Stacks

@@ -78,45 +78,45 @@ variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClas
 /-! ### Pointwise formulas for the additive structure and for the degree transport -/
 
 /-- Sections of a twist are added pointwise. -/
-@[simp] public theorem add_apply (n : ℕ) (s t : twistGlobalSections 𝒮 n)
+@[simp] public theorem add_apply (n : ℕ) (s t : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
     (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) : (s + t).val x = s.val x + t.val x := rfl
 
 /-- The zero section of a twist vanishes at every point. -/
 @[simp] public theorem zero_apply (n : ℕ)
     (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) :
-    (0 : twistGlobalSections 𝒮 n).val x = 0 := rfl
+    (0 : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n).val x = 0 := rfl
 
 /-- Transporting a section along an equality of degrees does not change its values. -/
-@[simp] public theorem cast_apply {n m : ℕ} (h : n = m) (s : twistGlobalSections 𝒮 n)
+@[simp] public theorem cast_apply {n m : ℕ} (h : n = m) (s : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
     (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) :
-    (cast (congrArg (twistGlobalSections 𝒮) h) s).val x = s.val x := by
+    (cast (congrArg (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) h) s).val x = s.val x := by
   cases h
   rfl
 
 /-! ### Bilinearity of the product -/
 
 /-- The product of twist sections vanishes when its right factor does. -/
-public theorem mul_zero_right (n m : ℕ) (s : twistGlobalSections 𝒮 n) :
+public theorem mul_zero_right (n m : ℕ) (s : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n) :
     mul 𝒮 n m s 0 = 0 := by
   refine section_ext 𝒮 fun x => ?_
   rw [mul_apply, zero_apply, zero_apply, mul_zero]
 
 /-- The product of twist sections vanishes when its left factor does. -/
-public theorem zero_mul_left (n m : ℕ) (t : twistGlobalSections 𝒮 m) :
+public theorem zero_mul_left (n m : ℕ) (t : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 m) :
     mul 𝒮 n m 0 t = 0 := by
   refine section_ext 𝒮 fun x => ?_
   rw [mul_apply, zero_apply, zero_apply, zero_mul]
 
 /-- The product of twist sections is additive in its right factor. -/
-public theorem mul_add_right (n m : ℕ) (s : twistGlobalSections 𝒮 n)
-    (t₁ t₂ : twistGlobalSections 𝒮 m) :
+public theorem mul_add_right (n m : ℕ) (s : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
+    (t₁ t₂ : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 m) :
     mul 𝒮 n m s (t₁ + t₂) = mul 𝒮 n m s t₁ + mul 𝒮 n m s t₂ := by
   refine section_ext 𝒮 fun x => ?_
   rw [mul_apply, add_apply, add_apply, mul_apply, mul_apply, mul_add]
 
 /-- The product of twist sections is additive in its left factor. -/
-public theorem add_mul_left (n m : ℕ) (s₁ s₂ : twistGlobalSections 𝒮 n)
-    (t : twistGlobalSections 𝒮 m) :
+public theorem add_mul_left (n m : ℕ) (s₁ s₂ : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
+    (t : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 m) :
     mul 𝒮 n m (s₁ + s₂) t = mul 𝒮 n m s₁ t + mul 𝒮 n m s₂ t := by
   refine section_ext 𝒮 fun x => ?_
   rw [mul_apply, add_apply, add_apply, mul_apply, mul_apply, add_mul]
@@ -124,22 +124,22 @@ public theorem add_mul_left (n m : ℕ) (s₁ s₂ : twistGlobalSections 𝒮 n)
 /-! ### The monoid laws -/
 
 /-- The unit section is a left identity, the degree `0 + j` being transported to `j`. -/
-public theorem cast_one_mul (j : ℕ) (s : twistGlobalSections 𝒮 j) :
-    cast (congrArg (twistGlobalSections 𝒮) (zero_add j)) (mul 𝒮 0 j (one 𝒮) s) = s := by
+public theorem cast_one_mul (j : ℕ) (s : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 j) :
+    cast (congrArg (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) (zero_add j)) (mul 𝒮 0 j (one 𝒮) s) = s := by
   refine section_ext 𝒮 fun x => ?_
   rw [cast_apply 𝒮 (zero_add j), mul_apply, one_apply, one_mul]
 
 /-- The unit section is a right identity, the degree `j + 0` being transported to `j`. -/
-public theorem cast_mul_one (j : ℕ) (s : twistGlobalSections 𝒮 j) :
-    cast (congrArg (twistGlobalSections 𝒮) (add_zero j)) (mul 𝒮 j 0 s (one 𝒮)) = s := by
+public theorem cast_mul_one (j : ℕ) (s : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 j) :
+    cast (congrArg (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) (add_zero j)) (mul 𝒮 j 0 s (one 𝒮)) = s := by
   refine section_ext 𝒮 fun x => ?_
   rw [cast_apply 𝒮 (add_zero j), mul_apply, one_apply, mul_one]
 
 /-- The product of twist sections is associative, the degree `i + j + k` being transported to
 `i + (j + k)`. -/
-public theorem cast_mul_assoc (i j k : ℕ) (a : twistGlobalSections 𝒮 i)
-    (b : twistGlobalSections 𝒮 j) (c : twistGlobalSections 𝒮 k) :
-    cast (congrArg (twistGlobalSections 𝒮) (add_assoc i j k))
+public theorem cast_mul_assoc (i j k : ℕ) (a : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 i)
+    (b : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 j) (c : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 k) :
+    cast (congrArg (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) (add_assoc i j k))
         (mul 𝒮 (i + j) k (mul 𝒮 i j a b) c) =
       mul 𝒮 i (j + k) a (mul 𝒮 j k b c) := by
   refine section_ext 𝒮 fun x => ?_
@@ -147,9 +147,9 @@ public theorem cast_mul_assoc (i j k : ℕ) (a : twistGlobalSections 𝒮 i)
 
 /-- The product of twist sections is commutative, the degree `i + j` being transported to
 `j + i`. -/
-public theorem cast_mul_comm (i j : ℕ) (a : twistGlobalSections 𝒮 i)
-    (b : twistGlobalSections 𝒮 j) :
-    cast (congrArg (twistGlobalSections 𝒮) (add_comm i j)) (mul 𝒮 i j a b) =
+public theorem cast_mul_comm (i j : ℕ) (a : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 i)
+    (b : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 j) :
+    cast (congrArg (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) (add_comm i j)) (mul 𝒮 i j a b) =
       mul 𝒮 j i b a := by
   refine section_ext 𝒮 fun x => ?_
   rw [cast_apply 𝒮 (add_comm i j), mul_apply, mul_apply, mul_comm]
@@ -159,9 +159,9 @@ public theorem cast_mul_comm (i j : ℕ) (a : twistGlobalSections 𝒮 i)
 /-- The graded commutative ring structure on the twisted global sections: the product is
 pointwise multiplication of local fractions and the unit is the global section attached to the
 homogeneous element `1`. -/
-@[instance_reducible] public def gradedRing : DirectSum.GCommRing (twistGlobalSections 𝒮) := by
-  letI : GradedMonoid.GMul (twistGlobalSections 𝒮) := ⟨fun {n m} => mul 𝒮 n m⟩
-  letI : GradedMonoid.GOne (twistGlobalSections 𝒮) := ⟨one 𝒮⟩
+@[instance_reducible] public def gradedRing : DirectSum.GCommRing (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) := by
+  letI : GradedMonoid.GMul (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) := ⟨fun {n m} => mul 𝒮 n m⟩
+  letI : GradedMonoid.GOne (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) := ⟨one 𝒮⟩
   refine
     { mul := fun {n m} => mul 𝒮 n m
       one := one 𝒮
@@ -181,17 +181,17 @@ homogeneous element `1`. -/
       intCast_negSucc_ofNat := fun k => negSucc_zsmul (one 𝒮) k }
   · rintro ⟨j, s⟩
     exact Sigma.ext (zero_add j)
-      (heq_of_cast_eq (congrArg (twistGlobalSections 𝒮) (zero_add j)) (cast_one_mul 𝒮 j s))
+      (heq_of_cast_eq (congrArg (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) (zero_add j)) (cast_one_mul 𝒮 j s))
   · rintro ⟨j, s⟩
     exact Sigma.ext (add_zero j)
-      (heq_of_cast_eq (congrArg (twistGlobalSections 𝒮) (add_zero j)) (cast_mul_one 𝒮 j s))
+      (heq_of_cast_eq (congrArg (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) (add_zero j)) (cast_mul_one 𝒮 j s))
   · rintro ⟨i, a⟩ ⟨j, b⟩ ⟨k, c⟩
     exact Sigma.ext (add_assoc i j k)
-      (heq_of_cast_eq (congrArg (twistGlobalSections 𝒮) (add_assoc i j k))
+      (heq_of_cast_eq (congrArg (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) (add_assoc i j k))
         (cast_mul_assoc 𝒮 i j k a b c))
   · rintro ⟨i, a⟩ ⟨j, b⟩
     exact Sigma.ext (add_comm i j)
-      (heq_of_cast_eq (congrArg (twistGlobalSections 𝒮) (add_comm i j))
+      (heq_of_cast_eq (congrArg (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮) (add_comm i j))
         (cast_mul_comm 𝒮 i j a b))
 
 end Stacks.AlgebraicGeometry.ProjTwistSectionRing

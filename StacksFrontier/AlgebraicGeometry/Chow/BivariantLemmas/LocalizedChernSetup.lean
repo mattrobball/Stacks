@@ -62,8 +62,8 @@ either uses more than the structure sheaf, and the situation below applies them 
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
-open AlgebraicGeometry.RingedSpace.PseudoCoherence
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence
 
 universe u
 
@@ -76,9 +76,9 @@ The rank is allowed to vary from point to point, so this is a local, not a globa
 on a neighbourhood of each point the module is finite locally free of some rank `< p`. -/
 def IsFiniteLocallyFreeOfRankLT {X : RingedSpace.{u, u}} (M : OXMod.{u, u, u} X) (p : ℕ) :
     Prop :=
-  SheafOfModules.IsFiniteLocallyFree (R := structureSheafOfRings X) M ∧
+  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := structureSheafOfRings X) M ∧
     ∀ x : X.carrier, ∃ U : Opens X.carrier, x ∈ U ∧ ∃ r < p,
-      SheafOfModules.IsFiniteLocallyFreeOfRank
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank
         (R := structureSheafOfRings (X.restrict U.isOpenEmbedding))
         ((restrictModules X U).obj M) r
 
@@ -88,7 +88,7 @@ restrict to zero. The bounds may depend on the point, so the complex itself need
 bounded. -/
 def IsLocallyBoundedFiniteLocallyFree {X : RingedSpace.{u, u}}
     (P : CochainComplex (OXMod.{u, u, u} X) ℤ) : Prop :=
-  (∀ n : ℤ, SheafOfModules.IsFiniteLocallyFree (R := structureSheafOfRings X) (P.X n)) ∧
+  (∀ n : ℤ, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := structureSheafOfRings X) (P.X n)) ∧
     ∀ x : X.carrier, ∃ U : Opens X.carrier, x ∈ U ∧ ∃ lo hi : ℤ, ∀ n : ℤ,
       (n < lo ∨ hi < n) → IsZero ((restrictModules X U).obj (P.X n))
 

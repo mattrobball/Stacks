@@ -144,7 +144,7 @@ theorem cechZeroIso_cechGenMap {R : Type u} [CommRing R] {r s : ℕ} (f : Fin r 
 
 /-- **The filtered diagram of Čech complexes at a presented pair.** -/
 def cechDiagram (P : Pair.{u}) : PairGenSet P ⥤ CochainComplex (ModuleCat.{u} P.ring) ℕ where
-  obj S := Cech.cechComplex (fam S) P.ring
+  obj S := Root.Cech.cechComplex (fam S) P.ring
   map {_ _} h := Cech.cechGenMap (fam _) (fam _) (idxLe (leOfHom h))
     (exists_dvd_fam_of_le (leOfHom h)) P.ring
   map_id S := by
@@ -167,7 +167,7 @@ def cechDiagram (P : Pair.{u}) : PairGenSet P ⥤ CochainComplex (ModuleCat.{u} 
 /-- The value of the diagram at `S` is the Čech complex of the product family of `S`. -/
 @[simp]
 theorem cechDiagram_obj (P : Pair.{u}) (S : PairGenSet P) :
-    (cechDiagram P).obj S = Cech.cechComplex (fam S) P.ring := rfl
+    (cechDiagram P).obj S = Root.Cech.cechComplex (fam S) P.ring := rfl
 
 /-- The transition of the diagram along `S ≤ T` is the comparison map `Cech.cechGenMap` from
 the product family of `S` to that of `T`. -/
@@ -251,9 +251,9 @@ complex along the underlying ring map, followed by the same-ring comparison from
 the product family of `S` to the product family of the transported index — the composite being
 `Cech.cechGenRingMap` in one step. -/
 def cechTransport {P Q : Pair.{u}} (f : P ⟶ Q) (S : PairGenSet P) :
-    Cech.cechComplex (fam S) P.ring ⟶
+    Root.Cech.cechComplex (fam S) P.ring ⟶
       ((ModuleCat.restrictScalars f.toRingHom).mapHomologicalComplex (ComplexShape.up ℕ)).obj
-        (Cech.cechComplex (fam (pairGenMap f S)) Q.ring) :=
+        (Root.Cech.cechComplex (fam (pairGenMap f S)) Q.ring) :=
   Cech.cechGenRingMap f.toRingHom (fam S) (fam (pairGenMap f S))
     (idxMap f.toRingHom f.map_ideal S) (exists_dvd_map_fam f.toRingHom f.map_ideal S)
 
@@ -437,7 +437,7 @@ theorem ι_transportDesc {P Q : Pair.{u}} (f : P ⟶ Q) (n : ℕ) (S : PairGenSe
 inclusion `S ≤ pairGenMap (𝟙 P) S`, which is an equality of indices but only propositionally,
 `Finset.image` of the identity not being the identity on the nose. -/
 theorem cechTransport_id_apply (P : Pair.{u}) (S : PairGenSet P) (n : ℕ)
-    (x : Cech.cechTerm (fam S) P.ring n) :
+    (x : Root.Cech.cechTerm (fam S) P.ring n) :
     ((cechTransport (𝟙 P) S).f n).hom x =
       (((cechDiagram P).map (homOfLE (pairGenMap_id P S).ge)).f n).hom x := by
   refine Eq.trans (LinearMap.congr_fun (Cech.genRingTerm_id_ring (fam S)
@@ -469,7 +469,7 @@ theorem exists_dvd_idxMap_idxMap {P Q R : Pair.{u}} (f : P ⟶ Q) (g : Q ⟶ R) 
 `pairGenMap (f ≫ g) S ≤ pairGenMap g (pairGenMap f S)`; the first half, computing the composite
 of the two transports as a single comparison. -/
 theorem cechTransport_comp_apply₁ {P Q R : Pair.{u}} (f : P ⟶ Q) (g : Q ⟶ R) (S : PairGenSet P)
-    (n : ℕ) (x : Cech.cechTerm (fam S) P.ring n) :
+    (n : ℕ) (x : Root.Cech.cechTerm (fam S) P.ring n) :
     ((cechTransport g (pairGenMap f S)).f n).hom (((cechTransport f S).f n).hom x) =
       Cech.genRingTerm (g.toRingHom.comp f.toRingHom) (fam S)
         (fam (pairGenMap g (pairGenMap f S)))
@@ -485,7 +485,7 @@ theorem cechTransport_comp_apply₁ {P Q R : Pair.{u}} (f : P ⟶ Q) (g : Q ⟶ 
 
 /-- The second half: the single comparison factors through the transport along `f ≫ g`. -/
 theorem cechTransport_comp_apply₂ {P Q R : Pair.{u}} (f : P ⟶ Q) (g : Q ⟶ R) (S : PairGenSet P)
-    (n : ℕ) (x : Cech.cechTerm (fam S) P.ring n) :
+    (n : ℕ) (x : Root.Cech.cechTerm (fam S) P.ring n) :
     Cech.genRingTerm (g.toRingHom.comp f.toRingHom) (fam S)
         (fam (pairGenMap g (pairGenMap f S)))
         (idxMap f.toRingHom f.map_ideal S ∘
@@ -506,7 +506,7 @@ theorem cechTransport_comp_apply₂ {P Q R : Pair.{u}} (f : P ⟶ Q) (g : Q ⟶ 
 /-- **The transports compose**, up to the transition of the diagram along the inclusion
 `pairGenMap (f ≫ g) S ≤ pairGenMap g (pairGenMap f S)`. -/
 theorem cechTransport_comp_apply {P Q R : Pair.{u}} (f : P ⟶ Q) (g : Q ⟶ R) (S : PairGenSet P)
-    (n : ℕ) (x : Cech.cechTerm (fam S) P.ring n) :
+    (n : ℕ) (x : Root.Cech.cechTerm (fam S) P.ring n) :
     ((cechTransport g (pairGenMap f S)).f n).hom (((cechTransport f S).f n).hom x) =
       (((cechDiagram R).map (homOfLE (pairGenMap_comp f g S).ge)).f n).hom
         (((cechTransport (f ≫ g) S).f n).hom x) :=
@@ -783,7 +783,7 @@ def sectionsCoconeNat (P : Pair.{u}) : Cocone (cechDiagram P) where
 `Stacks.PairSite.sectionsNat` rather than as the value at `S` of a constant functor: the two
 are the same complex, but only the first spelling lets instance search see it. -/
 def sectionsLegNat (P : Pair.{u}) (S : PairGenSet P) :
-    Cech.cechComplex (fam S) P.ring ⟶ sectionsNat P :=
+    Root.Cech.cechComplex (fam S) P.ring ⟶ sectionsNat P :=
   (sectionsCoconeNat P).ι.app S
 
 /-- The degree-`n` component of the leg at `S` is the colimit inclusion at `S`. -/
@@ -821,7 +821,7 @@ def cechSectionsIota (P : Pair.{u}) (S : PairGenSet P) :
 theorem cechSectionsIota_f (P : Pair.{u}) (S : PairGenSet P) {n : ℕ} {i : ℤ}
     (h : ComplexShape.embeddingUpNat.f n = i) :
     (cechSectionsIota P S).f i =
-      (HomologicalComplex.extendXIso (Cech.cechComplex (fam S) P.ring)
+      (HomologicalComplex.extendXIso (Root.Cech.cechComplex (fam S) P.ring)
           ComplexShape.embeddingUpNat h).hom ≫
         colimit.ι (cechTermDiagram P n) S ≫
           (PairModule.evaluation P).map
@@ -901,7 +901,7 @@ theorem cechSectionsIota_comp_augmentation (P : Pair.{u}) (S : PairGenSet P) :
   refine Eq.trans (congrArg (fun w => w ≫ (sectionsIntAugmentation P).f 0)
     (cechSectionsIota_f P S ComplexShape.embeddingUpNat_f_zero)) ?_
   refine Eq.trans (congrArg (fun w =>
-    (HomologicalComplex.extendXIso (Cech.cechComplex (fam S) P.ring)
+    (HomologicalComplex.extendXIso (Root.Cech.cechComplex (fam S) P.ring)
         ComplexShape.embeddingUpNat ComplexShape.embeddingUpNat_f_zero).hom ≫
       colimit.ι (cechTermDiagram P 0) S ≫
         (PairModule.evaluation P).map cechComplexPairXZeroIso.{u}.inv ≫
@@ -909,13 +909,13 @@ theorem cechSectionsIota_comp_augmentation (P : Pair.{u}) (S : PairGenSet P) :
     (HomologicalComplex.singleMapHomologicalComplex_hom_app_self (PairModule.evaluation P)
       (ComplexShape.up ℤ) 0 structureModule.{u})) ?_
   refine Eq.trans (congrArg (fun w =>
-    (HomologicalComplex.extendXIso (Cech.cechComplex (fam S) P.ring)
+    (HomologicalComplex.extendXIso (Root.Cech.cechComplex (fam S) P.ring)
         ComplexShape.embeddingUpNat ComplexShape.embeddingUpNat_f_zero).hom ≫
       colimit.ι (cechTermDiagram P 0) S ≫ w ≫
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
           (ModuleCat.of P.ring P.ring)).inv) (evaluation_comp_augmentation P)) ?_
   refine Eq.trans (congrArg (fun w =>
-    (HomologicalComplex.extendXIso (Cech.cechComplex (fam S) P.ring)
+    (HomologicalComplex.extendXIso (Root.Cech.cechComplex (fam S) P.ring)
         ComplexShape.embeddingUpNat ComplexShape.embeddingUpNat_f_zero).hom ≫ w ≫
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
         (ModuleCat.of P.ring P.ring)).inv) (ι_augDesc P S)) ?_
@@ -947,17 +947,17 @@ def extendedCechTransport {P Q : Pair.{u}} (f : P ⟶ Q) (S : PairGenSet P) :
   HomologicalComplex.extendMap (cechTransport f S) ComplexShape.embeddingUpNat ≫
     (HomologicalComplex.mapHomologicalComplexExtendIso
       (ModuleCat.restrictScalars f.toRingHom)
-      (Cech.cechComplex (fam (pairGenMap f S)) Q.ring) ComplexShape.embeddingUpNat).hom
+      (Root.Cech.cechComplex (fam (pairGenMap f S)) Q.ring) ComplexShape.embeddingUpNat).hom
 
 /-- The comparison along a morphism of pairs in a degree coming from `ℕ`. -/
 theorem extendedCechTransport_f {P Q : Pair.{u}} (f : P ⟶ Q) (S : PairGenSet P) {n : ℕ} {i : ℤ}
     (h : ComplexShape.embeddingUpNat.f n = i) :
     (extendedCechTransport f S).f i =
-      (HomologicalComplex.extendXIso (Cech.cechComplex (fam S) P.ring)
+      (HomologicalComplex.extendXIso (Root.Cech.cechComplex (fam S) P.ring)
           ComplexShape.embeddingUpNat h).hom ≫
         (cechTransport f S).f n ≫
           (ModuleCat.restrictScalars f.toRingHom).map
-            (HomologicalComplex.extendXIso (Cech.cechComplex (fam (pairGenMap f S)) Q.ring)
+            (HomologicalComplex.extendXIso (Root.Cech.cechComplex (fam (pairGenMap f S)) Q.ring)
               ComplexShape.embeddingUpNat h).inv :=
   HomologicalComplex.extendMap_mapHomologicalComplexExtendIso_f _ _ _ _ h
 
@@ -974,14 +974,14 @@ theorem cechSectionsIota_comp_sectionsMap {P Q : Pair.{u}} (f : P ⟶ Q) (S : Pa
   · have h : ComplexShape.embeddingUpNat.f n = i :=
       ComplexShape.Embedding.f_eq_of_r_eq_some _ hi
     have hsplit : (ModuleCat.restrictScalars f.toRingHom).map
-          ((HomologicalComplex.extendXIso (Cech.cechComplex (fam (pairGenMap f S)) Q.ring)
+          ((HomologicalComplex.extendXIso (Root.Cech.cechComplex (fam (pairGenMap f S)) Q.ring)
               ComplexShape.embeddingUpNat h).hom ≫
             colimit.ι (cechTermDiagram Q n) (pairGenMap f S) ≫
               (PairModule.evaluation Q).map
                 (HomologicalComplex.extendXIso cechComplexPairNat.{u}
                   ComplexShape.embeddingUpNat h).inv) =
         (ModuleCat.restrictScalars f.toRingHom).map
-            (HomologicalComplex.extendXIso (Cech.cechComplex (fam (pairGenMap f S)) Q.ring)
+            (HomologicalComplex.extendXIso (Root.Cech.cechComplex (fam (pairGenMap f S)) Q.ring)
               ComplexShape.embeddingUpNat h).hom ≫
           (ModuleCat.restrictScalars f.toRingHom).map
               (colimit.ι (cechTermDiagram Q n) (pairGenMap f S)) ≫
@@ -991,7 +991,7 @@ theorem cechSectionsIota_comp_sectionsMap {P Q : Pair.{u}} (f : P ⟶ Q) (S : Pa
                   ComplexShape.embeddingUpNat h).inv) :=
       ((ModuleCat.restrictScalars f.toRingHom).map_comp _ _).trans
         (congrArg (fun w => (ModuleCat.restrictScalars f.toRingHom).map
-            (HomologicalComplex.extendXIso (Cech.cechComplex (fam (pairGenMap f S)) Q.ring)
+            (HomologicalComplex.extendXIso (Root.Cech.cechComplex (fam (pairGenMap f S)) Q.ring)
               ComplexShape.embeddingUpNat h).hom ≫ w)
           ((ModuleCat.restrictScalars f.toRingHom).map_comp _ _))
     have hnat := (PresheafOfModules.Hom.naturality
@@ -1000,11 +1000,11 @@ theorem cechSectionsIota_comp_sectionsMap {P Q : Pair.{u}} (f : P ⟶ Q) (S : Pa
     refine Eq.trans (congrArg (fun w => w ≫ (sectionsIntMap f).f i)
       (cechSectionsIota_f P S h)) ?_
     refine Eq.trans (congrArg (fun w =>
-      (HomologicalComplex.extendXIso (Cech.cechComplex (fam S) P.ring)
+      (HomologicalComplex.extendXIso (Root.Cech.cechComplex (fam S) P.ring)
           ComplexShape.embeddingUpNat h).hom ≫
         colimit.ι (cechTermDiagram P n) S ≫ w) hnat) ?_
     refine Eq.trans (congrArg (fun w => (HomologicalComplex.extendXIso
-        (Cech.cechComplex (fam S) P.ring) ComplexShape.embeddingUpNat h).hom ≫ w ≫
+        (Root.Cech.cechComplex (fam S) P.ring) ComplexShape.embeddingUpNat h).hom ≫ w ≫
         (ModuleCat.restrictScalars f.toRingHom).map
           ((PairModule.evaluation Q).map
             (HomologicalComplex.extendXIso cechComplexPairNat.{u}
@@ -1013,23 +1013,23 @@ theorem cechSectionsIota_comp_sectionsMap {P Q : Pair.{u}} (f : P ⟶ Q) (S : Pa
       (ModuleCat.restrictScalars f.toRingHom).map ((cechSectionsIota Q (pairGenMap f S)).f i))
       (extendedCechTransport_f f S h)).symm
     refine Eq.trans ?_ (congrArg (fun w =>
-      ((HomologicalComplex.extendXIso (Cech.cechComplex (fam S) P.ring)
+      ((HomologicalComplex.extendXIso (Root.Cech.cechComplex (fam S) P.ring)
             ComplexShape.embeddingUpNat h).hom ≫ (cechTransport f S).f n ≫
           (ModuleCat.restrictScalars f.toRingHom).map
-            (HomologicalComplex.extendXIso (Cech.cechComplex (fam (pairGenMap f S)) Q.ring)
+            (HomologicalComplex.extendXIso (Root.Cech.cechComplex (fam (pairGenMap f S)) Q.ring)
               ComplexShape.embeddingUpNat h).inv) ≫
         (ModuleCat.restrictScalars f.toRingHom).map w)
       (cechSectionsIota_f Q (pairGenMap f S) h)).symm
     refine Eq.trans ?_ (congrArg (fun w =>
-      ((HomologicalComplex.extendXIso (Cech.cechComplex (fam S) P.ring)
+      ((HomologicalComplex.extendXIso (Root.Cech.cechComplex (fam S) P.ring)
             ComplexShape.embeddingUpNat h).hom ≫ (cechTransport f S).f n ≫
           (ModuleCat.restrictScalars f.toRingHom).map
-            (HomologicalComplex.extendXIso (Cech.cechComplex (fam (pairGenMap f S)) Q.ring)
+            (HomologicalComplex.extendXIso (Root.Cech.cechComplex (fam (pairGenMap f S)) Q.ring)
               ComplexShape.embeddingUpNat h).inv) ≫ w) hsplit).symm
-    exact (congrArg (fun w => (HomologicalComplex.extendXIso (Cech.cechComplex (fam S) P.ring)
+    exact (congrArg (fun w => (HomologicalComplex.extendXIso (Root.Cech.cechComplex (fam S) P.ring)
         ComplexShape.embeddingUpNat h).hom ≫ (cechTransport f S).f n ≫ w)
       (CategoryTheory.Iso.inv_hom_id_map_assoc
-        (HomologicalComplex.extendXIso (Cech.cechComplex (fam (pairGenMap f S)) Q.ring)
+        (HomologicalComplex.extendXIso (Root.Cech.cechComplex (fam (pairGenMap f S)) Q.ring)
           ComplexShape.embeddingUpNat h)
         (ModuleCat.restrictScalars f.toRingHom)
         ((ModuleCat.restrictScalars f.toRingHom).map
@@ -1136,7 +1136,7 @@ theorem extendedCechTransport_eq {P Q : Pair.{u}} (f : P ⟶ Q) (S : PairGenSet 
         (CochainComplex.restrictScalars f.toRingHom).map (cechImageComparison f S) := by
   have hnat := HomologicalComplex.mapHomologicalComplexExtendIso_inv_naturality
     (ModuleCat.restrictScalars f.toRingHom)
-    (Cech.cechComplex (CechRingBaseChange.mapFamily f.toRingHom (fam S)) Q.ring)
+    (Root.Cech.cechComplex (CechRingBaseChange.mapFamily f.toRingHom (fam S)) Q.ring)
     (Cech.cechGenMap (CechRingBaseChange.mapFamily f.toRingHom (fam S))
       (fam (pairGenMap f S)) (idxMap f.toRingHom f.map_ideal S)
       (exists_dvd_mapFamily_fam f S) Q.ring) ComplexShape.embeddingUpNat
@@ -1148,16 +1148,16 @@ theorem extendedCechTransport_eq {P Q : Pair.{u}} (f : P ⟶ Q) (S : PairGenSet 
             (exists_dvd_mapFamily_fam f S) Q.ring)) ComplexShape.embeddingUpNat ≫
         (HomologicalComplex.mapHomologicalComplexExtendIso
           (ModuleCat.restrictScalars f.toRingHom)
-          (Cech.cechComplex (fam (pairGenMap f S)) Q.ring) ComplexShape.embeddingUpNat).hom =
+          (Root.Cech.cechComplex (fam (pairGenMap f S)) Q.ring) ComplexShape.embeddingUpNat).hom =
       (HomologicalComplex.mapHomologicalComplexExtendIso
             (ModuleCat.restrictScalars f.toRingHom)
-            (Cech.cechComplex (CechRingBaseChange.mapFamily f.toRingHom (fam S)) Q.ring)
+            (Root.Cech.cechComplex (CechRingBaseChange.mapFamily f.toRingHom (fam S)) Q.ring)
             ComplexShape.embeddingUpNat).hom ≫
         ((ModuleCat.restrictScalars f.toRingHom).mapHomologicalComplex
             (ComplexShape.up ℤ)).map (cechImageComparison f S) := by
     rw [← cancel_mono (HomologicalComplex.mapHomologicalComplexExtendIso
       (ModuleCat.restrictScalars f.toRingHom)
-      (Cech.cechComplex (fam (pairGenMap f S)) Q.ring) ComplexShape.embeddingUpNat).inv]
+      (Root.Cech.cechComplex (fam (pairGenMap f S)) Q.ring) ComplexShape.embeddingUpNat).inv]
     simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id]
     rw [cechImageComparison, hnat, ← Category.assoc, Iso.hom_inv_id, Category.id_comp]
   rw [extendedCechTransport, cechTransport_eq f S, HomologicalComplex.extendMap_comp]

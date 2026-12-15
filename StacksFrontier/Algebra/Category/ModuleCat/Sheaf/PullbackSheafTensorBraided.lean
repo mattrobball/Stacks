@@ -114,7 +114,7 @@ not to the braiding of `Stacks.PullbackGradedAlgebra.monoidalCategory`. -/
 @[instance_reducible] local instance symmetricSheafTensor (Z : RingedSpace.{u, u}) :
     @SymmetricCategory (_root_.SheafOfModules.{u} (structureRingSheaf Z)) _
       (monoidalSheafTensor Z) :=
-  _root_.SheafOfModules.symmetricCategorySheafTensor Z.sheaf
+  SheafOfModules.symmetricCategorySheafTensor Z.sheaf
 
 /-! ### The two monoidal structures have the same braiding -/
 
@@ -123,10 +123,10 @@ not to the braiding of `Stacks.PullbackGradedAlgebra.monoidalCategory`. -/
 which the braiding of `Stacks.PullbackGradedAlgebra.monoidalCategory` is conjugated. -/
 private theorem reseatIso_sheafTensorNatIso (Z : RingedSpace.{u, u})
     (A B : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.sheaf)) :
-    @reseatIso _ _ (_root_.SheafOfModules.monoidalCategory Z.sheaf) _
-        (_root_.SheafOfModules.sheafTensorNatIso Z.sheaf) A B =
+    @CategoryTheory.MonoidalCategory.reseatIso _ _ (Root.SheafOfModules.monoidalCategory Z.sheaf) _
+        (SheafOfModules.sheafTensorNatIso Z.sheaf) A B =
       Stacks.SheafOfModules.tensorObjIso Z.presheaf (structureSheafRing Z).property A B :=
-  Iso.ext ((_root_.SheafOfModules.sheafTensorNatIso_hom_app_app Z.sheaf A B).trans
+  Iso.ext ((SheafOfModules.sheafTensorNatIso_hom_app_app Z.sheaf A B).trans
     (Stacks.SheafOfModules.tensorObjIso_hom_eq Z.presheaf (structureSheafRing Z).property A B).symm)
 
 /-- **The two monoidal structures on `Mod(𝒪_Z)` whose tensor product is the tensor product sheaf
@@ -137,15 +137,15 @@ braiding of the localized structure conjugated by the re-seating isomorphism, by
 `Stacks.PullbackGradedAlgebra.monoidalCategory` by `Stacks.SheafOfModules.Strict.braiding_eq`. -/
 theorem braiding_eq_strict (Z : RingedSpace.{u, u})
     (A B : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.sheaf)) :
-    (@BraidedCategory.braiding _ _ (_root_.SheafOfModules.monoidalCategorySheafTensor Z.sheaf)
-        (_root_.SheafOfModules.symmetricCategorySheafTensor Z.sheaf).toBraidedCategory A B).hom =
+    (@BraidedCategory.braiding _ _ (SheafOfModules.monoidalCategorySheafTensor Z.sheaf)
+        (SheafOfModules.symmetricCategorySheafTensor Z.sheaf).toBraidedCategory A B).hom =
       (@BraidedCategory.braiding _ _ (Stacks.PullbackGradedAlgebra.monoidalCategory Z)
         (Stacks.PullbackTensorCoherence.braidedCategory Z) A B).hom := by
   rw [@CategoryTheory.MonoidalCategory.reseatSymmetric_braiding
     (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.sheaf)) _
-    (_root_.SheafOfModules.monoidalCategory Z.sheaf) _ _
-    (_root_.SheafOfModules.symmetricCategory Z.sheaf)
-    (_root_.SheafOfModules.sheafTensorNatIso Z.sheaf) (_root_.SheafOfModules.unitIso Z.sheaf) A B,
+    (Root.SheafOfModules.monoidalCategory Z.sheaf) _ _
+    (Root.SheafOfModules.symmetricCategory Z.sheaf)
+    (SheafOfModules.sheafTensorNatIso Z.sheaf) (SheafOfModules.unitIso Z.sheaf) A B,
     reseatIso_sheafTensorNatIso, reseatIso_sheafTensorNatIso]
   exact (congrArg Iso.hom
     (Stacks.SheafOfModules.Strict.braiding_eq Z.presheaf (structureSheafRing Z).property A B)).symm
@@ -221,7 +221,7 @@ its own. -/
 @[instance_reducible] local instance monoidalTensorRingSheaf (Z : RingedSpace.{u, u}) :
     MonoidalCategory
       (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.sheaf)) :=
-  _root_.SheafOfModules.monoidalCategorySheafTensor Z.sheaf
+  SheafOfModules.monoidalCategorySheafTensor Z.sheaf
 
 /-- The symmetry constraint at the same spelling; it is
 `Stacks.Cohomology.DerivedPullbackTensor.symmetricModules`, the braiding the lift to complexes
@@ -230,7 +230,7 @@ uses. -/
     @SymmetricCategory
       (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.sheaf)) _
       (monoidalTensorRingSheaf Z) :=
-  _root_.SheafOfModules.symmetricCategorySheafTensor Z.sheaf
+  SheafOfModules.symmetricCategorySheafTensor Z.sheaf
 
 attribute [local implicit_reducible] structureSheafRing
   StacksDraft.KFlat.modulePullback

@@ -100,49 +100,49 @@ namespace SheafOfModules.TensorExteriorSymmetricAlgebras
 
 variable {X : TopCat.{u}}
   {Osharp : Sheaf (Opens.grothendieckTopology (X : Type u)) CommRingCat.{u}}
-  {F : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
+  {F : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
 
 /-! ### Transport of homogeneous local sections along an equality of degrees -/
 
 section DegCast
 
-variable {P : ℤ → SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
+variable {P : ℤ → SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
   {U : (Opens (X : Type u))ᵒᵖ} {i j : ℤ}
 
 /-- Transport of a local section of `P i` to `P j` along an equality `i = j` of degrees. -/
-noncomputable abbrev sectionCast (P : ℤ → SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp))
+noncomputable abbrev _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast (P : ℤ → SheafOfModules.{u}
+      (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp))
     (U : (Opens (X : Type u))ᵒᵖ) (h : i = j) (y : ToType ((P i).val.obj U)) :
     ToType ((P j).val.obj U) :=
   Stacks.degCast (F := fun l : ℤ => ToType ((P l).val.obj U)) h y
 
 /-- A transported section vanishes exactly when the original section does. -/
-lemma sectionCast_eq_zero_iff (h : i = j) (y : ToType ((P i).val.obj U)) :
-    sectionCast P U h y = 0 ↔ y = 0 := by
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast_eq_zero_iff (h : i = j) (y : ToType ((P i).val.obj U)) :
+    Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast P U h y = 0 ↔ y = 0 := by
   subst h; exact Iff.rfl
 
 /-- Transport along an equality of degrees sends zero to zero. -/
-lemma sectionCast_zero (h : i = j) :
-    sectionCast P U h (0 : ToType ((P i).val.obj U)) = 0 := by
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast_zero (h : i = j) :
+    Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast P U h (0 : ToType ((P i).val.obj U)) = 0 := by
   subst h; rfl
 
 /-- Transport along an equality of degrees is additive. -/
-lemma sectionCast_add (h : i = j) (y z : ToType ((P i).val.obj U)) :
-    sectionCast P U h (y + z) = sectionCast P U h y + sectionCast P U h z := by
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast_add (h : i = j) (y z : ToType ((P i).val.obj U)) :
+    Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast P U h (y + z) = Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast P U h y + Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast P U h z := by
   subst h; rfl
 
 /-- Transport along an equality of degrees commutes with multiplication by a section of the
 structure sheaf. -/
-lemma sectionCast_smul (h : i = j) (a : ToType ((toRingCat
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast_smul (h : i = j) (a : ToType ((Stacks.CategoryTheory.Sheaf.toRingCat
       (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj U))
     (y : ToType ((P i).val.obj U)) :
-    sectionCast P U h (a • y) = a • sectionCast P U h y := by
+    Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast P U h (a • y) = a • Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast P U h y := by
   subst h; rfl
 
 /-- Transport along an equality of degrees commutes with restriction. -/
-lemma sectionCast_res {V : (Opens (X : Type u))ᵒᵖ} (h : i = j) (f : U ⟶ V)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast_res {V : (Opens (X : Type u))ᵒᵖ} (h : i = j) (f : U ⟶ V)
     (y : ToType ((P i).val.obj U)) :
-    (P j).val.map f (sectionCast P U h y) = sectionCast P V h ((P i).val.map f y) := by
+    (P j).val.map f (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast P U h y) = Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast P V h ((P i).val.map f y) := by
   subst h; rfl
 
 end DegCast
@@ -151,102 +151,102 @@ end DegCast
 
 section WedgeGen
 
-variable (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology (X : Type u)) F)
+variable (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology (X : Type u)) F)
 
 /-- The degree of the product of a degree-one and a degree-`n` homogeneous section. -/
-lemma one_add_natCast (n : ℕ) : (1 : ℤ) + (n : ℤ) = ((n + 1 : ℕ) : ℤ) := by
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.one_add_natCast (n : ℕ) : (1 : ℤ) + (n : ℤ) = ((n + 1 : ℕ) : ℤ) := by
   push_cast
   ring
 
 /-- The product of the exterior generator of a local section `m` of `F` with a local section of
 `⋀ⁿ F`, read in degree `n + 1`. Its vanishing is the condition defining the exterior
 annihilator. -/
-noncomputable def wedgeGen (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ) (m : ToType (F.val.obj U))
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ) (m : ToType (F.val.obj U))
     (s : ToType ((A.exteriorPower n).val.obj U)) :
     ToType ((A.exteriorPower (n + 1)).val.obj U) :=
-  sectionCast (fun l : ℤ => A.exterior.piece l) U (one_add_natCast n)
+  Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast (fun l : ℤ => A.exterior.piece l) U (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.one_add_natCast n)
     ((A.exterior.mul 1 (n : ℤ)).app U (A.exteriorGenerator.val.app U m) s)
 
 variable {A}
 
 /-- `wedgeGen n U m s` vanishes exactly when the untransported product of the generator of `m`
 with `s` does. -/
-lemma wedgeGen_eq_zero_iff (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ) (m : ToType (F.val.obj U))
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_eq_zero_iff (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ) (m : ToType (F.val.obj U))
     (s : ToType ((A.exteriorPower n).val.obj U)) :
     A.wedgeGen n U m s = 0 ↔
       (A.exterior.mul 1 (n : ℤ)).app U (A.exteriorGenerator.val.app U m) s = 0 :=
-  sectionCast_eq_zero_iff _ _
+  Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast_eq_zero_iff _ _
 
 /-- `wedgeGen` is additive in the section of `⋀ⁿ F`. -/
-lemma wedgeGen_add_right (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ) (m : ToType (F.val.obj U))
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_add_right (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ) (m : ToType (F.val.obj U))
     (s s' : ToType ((A.exteriorPower n).val.obj U)) :
     A.wedgeGen n U m (s + s') = A.wedgeGen n U m s + A.wedgeGen n U m s' := by
-  simp only [wedgeGen, map_add, sectionCast_add]
+  simp only [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen, map_add, Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast_add]
 
 /-- `wedgeGen` vanishes on the zero section of `⋀ⁿ F`. -/
-lemma wedgeGen_zero_right (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ) (m : ToType (F.val.obj U)) :
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_zero_right (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ) (m : ToType (F.val.obj U)) :
     A.wedgeGen n U m (0 : ToType ((A.exteriorPower n).val.obj U)) = 0 := by
-  simp only [wedgeGen, map_zero, sectionCast_zero]
+  simp only [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen, map_zero, Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast_zero]
 
 /-- `wedgeGen` is linear over the structure sheaf in the section of `⋀ⁿ F`. -/
-lemma wedgeGen_smul_right (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ) (m : ToType (F.val.obj U))
-    (a : ToType ((toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj U))
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_smul_right (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ) (m : ToType (F.val.obj U))
+    (a : ToType ((Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj U))
     (s : ToType ((A.exteriorPower n).val.obj U)) :
     A.wedgeGen n U m (a • s) = a • A.wedgeGen n U m s := by
-  simp only [wedgeGen]
-  rw [(A.exterior.mul 1 (n : ℤ)).map_smul_right, sectionCast_smul]
+  simp only [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen]
+  rw [(A.exterior.mul 1 (n : ℤ)).map_smul_right, Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast_smul]
 
 /-- `wedgeGen` commutes with finite sums in the section of `⋀ⁿ F`. -/
-lemma wedgeGen_sum_right {κ : Type*} (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_sum_right {κ : Type*} (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ)
     (m : ToType (F.val.obj U)) (t : Finset κ)
     (s : κ → ToType ((A.exteriorPower n).val.obj U)) :
     A.wedgeGen n U m (∑ k ∈ t, s k) = ∑ k ∈ t, A.wedgeGen n U m (s k) := by
   classical
   induction t using Finset.induction with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, wedgeGen_zero_right]
+  | empty => rw [Finset.sum_empty, Finset.sum_empty, Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_zero_right]
   | insert k t hk ih =>
-      rw [Finset.sum_insert hk, Finset.sum_insert hk, wedgeGen_add_right, ih]
+      rw [Finset.sum_insert hk, Finset.sum_insert hk, Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_add_right, ih]
 
 /-- `wedgeGen` is additive in the section of `F`. -/
-lemma wedgeGen_add_left (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ) (m m' : ToType (F.val.obj U))
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_add_left (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ) (m m' : ToType (F.val.obj U))
     (s : ToType ((A.exteriorPower n).val.obj U)) :
     A.wedgeGen n U (m + m') s = A.wedgeGen n U m s + A.wedgeGen n U m' s := by
-  simp only [wedgeGen, map_add, AddMonoidHom.add_apply, sectionCast_add]
+  simp only [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen, map_add, AddMonoidHom.add_apply, Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast_add]
 
 /-- `wedgeGen` vanishes on the zero section of `F`. -/
-lemma wedgeGen_zero_left (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_zero_left (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ)
     (s : ToType ((A.exteriorPower n).val.obj U)) :
     A.wedgeGen n U (0 : ToType (F.val.obj U)) s = 0 := by
-  simp only [wedgeGen, map_zero, AddMonoidHom.zero_apply, sectionCast_zero]
+  simp only [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen, map_zero, AddMonoidHom.zero_apply, Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast_zero]
 
 /-- `wedgeGen` is linear over the structure sheaf in the section of `F`. -/
-lemma wedgeGen_smul_left (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ)
-    (a : ToType ((toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj U))
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_smul_left (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ)
+    (a : ToType ((Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj U))
     (m : ToType (F.val.obj U)) (s : ToType ((A.exteriorPower n).val.obj U)) :
     A.wedgeGen n U (a • m) s = a • A.wedgeGen n U m s := by
   have hg : A.exteriorGenerator.val.app U (a • m) = a • A.exteriorGenerator.val.app U m :=
     (A.exteriorGenerator.val.app U).hom.map_smul a m
-  simp only [wedgeGen]
-  rw [hg, (A.exterior.mul 1 (n : ℤ)).map_smul_left, sectionCast_smul]
+  simp only [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen]
+  rw [hg, (A.exterior.mul 1 (n : ℤ)).map_smul_left, Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast_smul]
 
 /-- `wedgeGen` commutes with finite sums in the section of `F`. -/
-lemma wedgeGen_sum_left {κ : Type*} (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ) (t : Finset κ)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_sum_left {κ : Type*} (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ) (t : Finset κ)
     (m : κ → ToType (F.val.obj U)) (s : ToType ((A.exteriorPower n).val.obj U)) :
     A.wedgeGen n U (∑ k ∈ t, m k) s = ∑ k ∈ t, A.wedgeGen n U (m k) s := by
   classical
   induction t using Finset.induction with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, wedgeGen_zero_left]
+  | empty => rw [Finset.sum_empty, Finset.sum_empty, Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_zero_left]
   | insert k t hk ih =>
-      rw [Finset.sum_insert hk, Finset.sum_insert hk, wedgeGen_add_left, ih]
+      rw [Finset.sum_insert hk, Finset.sum_insert hk, Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_add_left, ih]
 
 /-- `wedgeGen` commutes with restriction to a smaller open set. -/
-lemma wedgeGen_res {U V : Opens (X : Type u)} (n : ℕ) (f : V ⟶ U)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_res {U V : Opens (X : Type u)} (n : ℕ) (f : V ⟶ U)
     (m : ToType (F.val.obj (op U))) (s : ToType ((A.exteriorPower n).val.obj (op U))) :
     Stacks.SheafOfModules.res (A.exteriorPower (n + 1)) f (A.wedgeGen n (op U) m s) =
       A.wedgeGen n (op V) (Stacks.SheafOfModules.res F f m)
         (Stacks.SheafOfModules.res (A.exteriorPower n) f s) := by
-  simp only [wedgeGen, Stacks.SheafOfModules.res]
-  rw [sectionCast_res, (A.exterior.mul 1 (n : ℤ)).naturality f.op,
+  simp only [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen, Stacks.SheafOfModules.res]
+  rw [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sectionCast_res, (A.exterior.mul 1 (n : ℤ)).naturality f.op,
     PresheafOfModules.naturality_apply A.exteriorGenerator.val f.op m]
 
 end WedgeGen
@@ -255,32 +255,32 @@ end WedgeGen
 
 section SubmoduleStalk
 
-variable {M : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
+variable {M : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
   (N : M.Submodule) (x : (X : Type u))
 
 /-- The map on stalks induced by the inclusion of a submodule of a sheaf of modules. -/
-noncomputable abbrev submoduleStalkι :
+noncomputable abbrev _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkι :
     ToType (TopCat.Presheaf.stalk N.toSheafOfModules.val.presheaf x) →ₗ[ToType
         (TopCat.Presheaf.stalk Osharp.obj x)]
       ToType (TopCat.Presheaf.stalk M.val.presheaf x) :=
-  PresheafOfModules.stalkMapL x N.ι.val
+  Stacks.PresheafOfModules.stalkMapL x N.ι.val
 
 variable {N}
 
 /-- `submoduleStalkι N x` sends the germ of a section of `N` to the germ of that section in the
 ambient sheaf. -/
-lemma submoduleStalkι_germ (U : Opens (X : Type u)) (hx : x ∈ U)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkι_germ (U : Opens (X : Type u)) (hx : x ∈ U)
     (t : ToType (N.toSheafOfModules.val.presheaf.obj (op U))) :
-    submoduleStalkι N x (TopCat.Presheaf.germ N.toSheafOfModules.val.presheaf U x hx t) =
+    Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkι N x (TopCat.Presheaf.germ N.toSheafOfModules.val.presheaf U x hx t) =
       TopCat.Presheaf.germ M.val.presheaf U x hx (N.ι.val.app (op U) t) :=
-  PresheafOfModules.stalkMapL_germ x N.ι.val U hx t
+  Stacks.PresheafOfModules.stalkMapL_germ x N.ι.val U hx t
 
 /-- The inclusion of a submodule of a sheaf of modules is injective on sections. -/
-lemma injective_ι_val_app (U : (Opens (X : Type u))ᵒᵖ) :
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.injective_ι_val_app (U : (Opens (X : Type u))ᵒᵖ) :
     Function.Injective (N.ι.val.app U) := fun _ _ h => Subtype.val_injective h
 
 /-- The image of a section of a submodule under its inclusion lies in that submodule. -/
-lemma ι_val_app_mem (U : (Opens (X : Type u))ᵒᵖ)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.ι_val_app_mem (U : (Opens (X : Type u))ᵒᵖ)
     (t : ToType (N.toSheafOfModules.val.presheaf.obj U)) :
     N.ι.val.app U t ∈ N.toSubmodule.obj U :=
   Subtype.property t
@@ -288,12 +288,12 @@ lemma ι_val_app_mem (U : (Opens (X : Type u))ᵒᵖ)
 /-- The stalk of a submodule of a sheaf of modules injects into the stalk of the ambient sheaf:
 a section of the submodule whose germ vanishes already vanishes on a smaller object, and then it
 vanishes as a section of the submodule. -/
-lemma injective_submoduleStalkι : Function.Injective (submoduleStalkι N x) := by
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.injective_submoduleStalkι : Function.Injective (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkι N x) := by
   refine (injective_iff_map_eq_zero _).mpr fun a ha => ?_
   obtain ⟨U, hx, t, ht⟩ := TopCat.Presheaf.exists_germ_eq N.toSheafOfModules.val.presheaf a
   rw [← ht] at ha
   have h0 : TopCat.Presheaf.germ M.val.presheaf U x hx (N.ι.val.app (op U) t) = 0 :=
-    (submoduleStalkι_germ x U hx t).symm.trans ha
+    (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkι_germ x U hx t).symm.trans ha
   have hz : TopCat.Presheaf.germ M.val.presheaf U x hx (N.ι.val.app (op U) t) =
       TopCat.Presheaf.germ M.val.presheaf U x hx
         (0 : ToType (M.val.presheaf.obj (op U))) := by
@@ -310,35 +310,35 @@ lemma injective_submoduleStalkι : Function.Injective (submoduleStalkι N x) := 
   have hz0 : N.ι.val.app (op W) (0 : ToType (N.toSheafOfModules.val.presheaf.obj (op W))) =
       (0 : ToType (M.val.presheaf.obj (op W))) := rfl
   have hzero : N.toSheafOfModules.val.presheaf.map i₁.op t = 0 :=
-    injective_ι_val_app (op W) (hnat.trans (he'.trans hz0.symm))
+    Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.injective_ι_val_app (op W) (hnat.trans (he'.trans hz0.symm))
   rw [← ht, ← TopCat.Presheaf.germ_res_apply N.toSheafOfModules.val.presheaf i₁ x hxW t,
     hzero, map_zero]
 
 /-- A germ lies in the range of the stalk of the inclusion exactly when it is the germ of a
 section lying in the submodule. -/
-lemma mem_range_submoduleStalkι_iff (ξ : ToType (TopCat.Presheaf.stalk M.val.presheaf x)) :
-    ξ ∈ LinearMap.range (submoduleStalkι N x) ↔
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.mem_range_submoduleStalkι_iff (ξ : ToType (TopCat.Presheaf.stalk M.val.presheaf x)) :
+    ξ ∈ LinearMap.range (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkι N x) ↔
       ∃ (U : Opens (X : Type u)) (hx : x ∈ U) (t : M.val.obj (op U)),
         t ∈ N.toSubmodule.obj (op U) ∧
           TopCat.Presheaf.germ M.val.presheaf U x hx t = ξ := by
   constructor
   · rintro ⟨a, rfl⟩
     obtain ⟨U, hx, t, ht⟩ := TopCat.Presheaf.exists_germ_eq N.toSheafOfModules.val.presheaf a
-    refine ⟨U, hx, N.ι.val.app (op U) t, ι_val_app_mem (op U) t, ?_⟩
+    refine ⟨U, hx, N.ι.val.app (op U) t, Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.ι_val_app_mem (op U) t, ?_⟩
     rw [← ht]
-    exact (submoduleStalkι_germ x U hx t).symm
+    exact (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkι_germ x U hx t).symm
   · rintro ⟨U, hx, t, htN, rfl⟩
     refine ⟨TopCat.Presheaf.germ N.toSheafOfModules.val.presheaf U x hx
       (show ToType (N.toSheafOfModules.val.presheaf.obj (op U)) from ⟨t, htN⟩), ?_⟩
-    exact submoduleStalkι_germ x U hx _
+    exact Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkι_germ x U hx _
 
 /-- The stalk of a submodule of a sheaf of modules, as the submodule of germs of its sections
 inside the stalk of the ambient sheaf. -/
-noncomputable def submoduleStalkEquiv :
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkEquiv :
     ToType (TopCat.Presheaf.stalk N.toSheafOfModules.val.presheaf x) ≃ₗ[ToType
         (TopCat.Presheaf.stalk Osharp.obj x)]
-      LinearMap.range (submoduleStalkι N x) :=
-  LinearEquiv.ofInjective _ (injective_submoduleStalkι x)
+      LinearMap.range (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkι N x) :=
+  LinearEquiv.ofInjective _ (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.injective_submoduleStalkι x)
 
 end SubmoduleStalk
 
@@ -346,19 +346,19 @@ end SubmoduleStalk
 
 section StalkFormula
 
-variable (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology (X : Type u)) F)
+variable (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology (X : Type u)) F)
   (x : (X : Type u))
 
 /-- The germ at `x` of a local section of `⋀ⁿ F`, carried by the comparison of Tag 01CH into
 `⋀ⁿ` of the stalk of `F` and then read inside the exterior algebra of the stalk. -/
-noncomputable def germWedge (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germWedge (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
     (s : ToType ((A.exteriorPower n).val.obj (op U))) :
     ExteriorAlgebra (ToType (TopCat.Presheaf.stalk Osharp.obj x))
       (ToType (TopCat.Presheaf.stalk F.val.presheaf x)) :=
   (A.exteriorPowerStalkEquiv n x (Stacks.SheafOfModules.germ (A.exteriorPower n) x hx s)).val
 
 /-- A local section of `⋀ⁿ F` whose `germWedge` vanishes has vanishing germ. -/
-lemma germ_eq_zero_of_germWedge_eq_zero (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germ_eq_zero_of_germWedge_eq_zero (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
     (s : ToType ((A.exteriorPower n).val.obj (op U))) (hs : A.germWedge x n hx s = 0) :
     Stacks.SheafOfModules.germ (A.exteriorPower n) x hx s = 0 := by
   have h : A.exteriorPowerStalkEquiv n x
@@ -367,37 +367,37 @@ lemma germ_eq_zero_of_germWedge_eq_zero (n : ℕ) {U : Opens (X : Type u)} (hx :
     (h.trans (map_zero (A.exteriorPowerStalkEquiv n x)).symm)
 
 /-- `germWedge` is unchanged by restriction to a smaller neighbourhood of `x`. -/
-lemma germWedge_res (n : ℕ) {U V : Opens (X : Type u)} (f : V ⟶ U) (hxV : x ∈ V) (hxU : x ∈ U)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germWedge_res (n : ℕ) {U V : Opens (X : Type u)} (f : V ⟶ U) (hxV : x ∈ V) (hxU : x ∈ U)
     (s : ToType ((A.exteriorPower n).val.obj (op U))) :
     A.germWedge x n hxV (Stacks.SheafOfModules.res (A.exteriorPower n) f s) =
       A.germWedge x n hxU s := by
-  simp only [germWedge]
+  simp only [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germWedge]
   rw [Stacks.SheafOfModules.germ_res x f hxV s]
 
 /-- `germWedge` sends the zero section to zero. -/
-lemma germWedge_zero (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U) :
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germWedge_zero (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U) :
     A.germWedge x n hx (0 : ToType ((A.exteriorPower n).val.obj (op U))) = 0 := by
   have h1 : Stacks.SheafOfModules.germ (A.exteriorPower n) x hx
       (0 : ToType ((A.exteriorPower n).val.obj (op U))) = 0 :=
     Stacks.SheafOfModules.germ_zero x hx
-  simp only [germWedge]
+  simp only [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germWedge]
   rw [h1, map_zero]
   rfl
 
 /-- If the germ of `s` is `ξ`, then `germWedge` of `s` is the image of `ξ` under
 `exteriorPowerStalkEquiv`. -/
-lemma germWedge_eq_of_germ_eq (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germWedge_eq_of_germ_eq (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
     (s : ToType ((A.exteriorPower n).val.obj (op U)))
     (ξ : ToType (TopCat.Presheaf.stalk (A.exteriorPower n).val.presheaf x))
     (h : Stacks.SheafOfModules.germ (A.exteriorPower n) x hx s = ξ) :
     A.germWedge x n hx s = (A.exteriorPowerStalkEquiv n x ξ).val := by
-  simp only [germWedge]
+  simp only [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germWedge]
   rw [h]
 
 /-- `Stacks.SheafOfModules.germ_res` with the membership proof at the larger object given
 explicitly, so that it can be used to rewrite. -/
-lemma germ_res' {M : SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germ_res' {M : SheafOfModules.{u}
+      (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
     {U V : Opens (X : Type u)} (f : V ⟶ U) (hxV : x ∈ V) (hxU : x ∈ U)
     (m : ToType (M.val.obj (op U))) :
     Stacks.SheafOfModules.germ M x hxV (Stacks.SheafOfModules.res M f m) =
@@ -406,8 +406,8 @@ lemma germ_res' {M : SheafOfModules.{u}
 
 /-- Two local sections with the same germ at `x` have equal restrictions to a neighbourhood of
 `x`. -/
-private lemma exists_res_eq_of_germ_eq {M : SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
+private lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exists_res_eq_of_germ_eq {M : SheafOfModules.{u}
+      (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
     {U : Opens (X : Type u)} (hxU : x ∈ U) (s s' : ToType (M.val.obj (op U)))
     (h : Stacks.SheafOfModules.germ M x hxU s = Stacks.SheafOfModules.germ M x hxU s') :
     ∃ (W : Opens (X : Type u)) (f : W ⟶ U) (_ : x ∈ W),
@@ -417,16 +417,16 @@ private lemma exists_res_eq_of_germ_eq {M : SheafOfModules.{u}
   exact ⟨W, i₁, hxW, he⟩
 
 /-- `germWedge` commutes with finite sums. -/
-lemma germWedge_sum {κ : Type*} (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U) (t : Finset κ)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germWedge_sum {κ : Type*} (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U) (t : Finset κ)
     (s : κ → ToType ((A.exteriorPower n).val.obj (op U))) :
     A.germWedge x n hx (∑ k ∈ t, s k) = ∑ k ∈ t, A.germWedge x n hx (s k) := by
-  simp only [germWedge]
+  simp only [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germWedge]
   rw [Stacks.SheafOfModules.germ_sum x hx t s, map_sum]
   exact AddSubmonoidClass.coe_finsetSum _ t
 
 /-- `germWedge` sends a scalar multiple `a • s` to the germ of `a` times `germWedge` of `s`. -/
-lemma germWedge_smul (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
-    (a : ToType ((toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj (op U)))
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germWedge_smul (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
+    (a : ToType ((Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj (op U)))
     (s : ToType ((A.exteriorPower n).val.obj (op U))) :
     A.germWedge x n hx (a • s) =
       TopCat.Presheaf.germ Osharp.obj U x hx a • A.germWedge x n hx s := by
@@ -434,27 +434,27 @@ lemma germWedge_smul (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
       TopCat.Presheaf.germ Osharp.obj U x hx a •
         Stacks.SheafOfModules.germ (A.exteriorPower n) x hx s :=
     PresheafOfModules.germ_smul (A.exteriorPower n).val x U hx a s
-  simp only [germWedge]
+  simp only [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germWedge]
   rw [h1, map_smul]
   rfl
 
 /-- The germ of an ordered product of generators of local sections of `F` is the wedge of their
 germs. This is Tag 01CH read in the ungraded exterior algebra of the stalk. -/
-lemma germWedge_homogeneousProd (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germWedge_homogeneousProd (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
     (v : Fin n → ToType (F.val.obj (op U))) :
     A.germWedge x n hx (A.exterior.toPresheafGradedAlgebra.homogeneousProd (op U) n
         fun i => A.exteriorGenerator.val.app (op U) (v i)) =
       ExteriorAlgebra.ιMulti (ToType (TopCat.Presheaf.stalk Osharp.obj x)) n
         fun i => Stacks.SheafOfModules.germ F x hx (v i) := by
-  simp only [germWedge]
+  simp only [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germWedge]
   refine Eq.trans (congrArg Subtype.val
-    (SheafOfModules.exteriorPowerStalkEquiv_germ_homogeneousProd A.exterior
+    (Stacks.SheafOfModules.exteriorPowerStalkEquiv_germ_homogeneousProd A.exterior
       A.exteriorGenerator A.exterior_isExteriorAlgebra n x U hx v)) ?_
   exact exteriorPower.ιMulti_apply_coe _ n _
 
 /-- The wedge of the generator of `m` with an ordered product of generators is the ordered
 product of the generators of `m` followed by the others. -/
-lemma wedgeGen_homogeneousProd (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_homogeneousProd (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ)
     (m : ToType (F.val.obj U)) (v : Fin n → ToType (F.val.obj U)) :
     A.wedgeGen n U m (A.exterior.toPresheafGradedAlgebra.homogeneousProd U n
         fun i => A.exteriorGenerator.val.app U (v i)) =
@@ -462,12 +462,12 @@ lemma wedgeGen_homogeneousProd (n : ℕ) (U : (Opens (X : Type u))ᵒᵖ)
         fun i => A.exteriorGenerator.val.app U
           ((Fin.cons m v : Fin (n + 1) → ToType (F.val.obj U)) i) := by
   rw [Stacks.GradedAlgebra.homogeneousProd_succ A.exterior.toPresheafGradedAlgebra U n
-    (one_add_natCast n) fun i => A.exteriorGenerator.val.app U
+    (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.one_add_natCast n) fun i => A.exteriorGenerator.val.app U
       ((Fin.cons m v : Fin (n + 1) → ToType (F.val.obj U)) i)]
   rfl
 
 /-- Two local sections of `⋀ⁿ F` with equal `germWedge` have equal germs at `x`. -/
-lemma germ_eq_of_germWedge_eq (n : ℕ) {U V : Opens (X : Type u)} (hxU : x ∈ U) (hxV : x ∈ V)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germ_eq_of_germWedge_eq (n : ℕ) {U V : Opens (X : Type u)} (hxU : x ∈ U) (hxV : x ∈ V)
     (s : ToType ((A.exteriorPower n).val.obj (op U)))
     (s' : ToType ((A.exteriorPower n).val.obj (op V)))
     (h : A.germWedge x n hxU s = A.germWedge x n hxV s') :
@@ -477,8 +477,8 @@ lemma germ_eq_of_germWedge_eq (n : ℕ) {U V : Opens (X : Type u)} (hxU : x ∈ 
 
 /-- The germ of a finite combination of ordered products of generators of local sections of `F`
 is the corresponding combination of wedges of germs. -/
-lemma germWedge_sum_smul_homogeneousProd (n N : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
-    (c : Fin N → ToType ((toRingCat (Opens.grothendieckTopology (X : Type u))
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germWedge_sum_smul_homogeneousProd (n N : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
+    (c : Fin N → ToType ((Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u))
       Osharp).obj.obj (op U)))
     (v : Fin N → Fin n → ToType (F.val.obj (op U))) :
     A.germWedge x n hx (∑ i, c i • A.exterior.toPresheafGradedAlgebra.homogeneousProd (op U) n
@@ -492,8 +492,8 @@ lemma germWedge_sum_smul_homogeneousProd (n N : ℕ) {U : Opens (X : Type u)} (h
 
 /-- Restricting a finite combination of ordered products of generators restricts the scalars and
 the sections. -/
-lemma res_sum_smul_homogeneousProd (n N : ℕ) {U V : Opens (X : Type u)} (f : V ⟶ U)
-    (c : Fin N → ToType ((toRingCat (Opens.grothendieckTopology (X : Type u))
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.res_sum_smul_homogeneousProd (n N : ℕ) {U V : Opens (X : Type u)} (f : V ⟶ U)
+    (c : Fin N → ToType ((Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u))
       Osharp).obj.obj (op U)))
     (v : Fin N → Fin n → ToType (F.val.obj (op U))) :
     Stacks.SheafOfModules.res (A.exteriorPower n) f
@@ -514,11 +514,11 @@ lemma res_sum_smul_homogeneousProd (n N : ℕ) {U V : Opens (X : Type u)} (f : V
 
 /-- Finitely many germs of the structure sheaf and of `F`, as prescribed by a combination of
 wedges, are realised by sections over one neighbourhood. -/
-lemma exists_germ_sum_smul_homogeneousProd (n N : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exists_germ_sum_smul_homogeneousProd (n N : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
     (fc : Fin N → ToType (TopCat.Presheaf.stalk Osharp.obj x))
     (w : Fin N → Fin n → ToType (TopCat.Presheaf.stalk F.val.presheaf x)) :
     ∃ (W : Opens (X : Type u)) (_ : W ⟶ U) (hxW : x ∈ W)
-      (c : Fin N → ToType ((toRingCat (Opens.grothendieckTopology (X : Type u))
+      (c : Fin N → ToType ((Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u))
         Osharp).obj.obj (op W)))
       (v : Fin N → Fin n → ToType (F.val.obj (op W))),
       (∀ i, TopCat.Presheaf.germ Osharp.obj W x hxW (c i) = fc i) ∧
@@ -541,10 +541,10 @@ lemma exists_germ_sum_smul_homogeneousProd (n N : ℕ) {U : Opens (X : Type u)} 
 generators.** The comparison of Tag 01CH identifies its germ with an element of `⋀ⁿ` of the
 stalk, which is spanned by wedges of germs; finitely many germs are realised by sections over a
 single neighbourhood, and the two sections then agree after one more shrinking. -/
-lemma exists_res_eq_sum_homogeneousProd (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exists_res_eq_sum_homogeneousProd (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
     (s : ToType ((A.exteriorPower n).val.obj (op U))) :
     ∃ (W : Opens (X : Type u)) (f : W ⟶ U) (_ : x ∈ W) (N : ℕ)
-      (c : Fin N → ToType ((toRingCat (Opens.grothendieckTopology (X : Type u))
+      (c : Fin N → ToType ((Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u))
         Osharp).obj.obj (op W)))
       (v : Fin N → Fin n → ToType (F.val.obj (op W))),
       Stacks.SheafOfModules.res (A.exteriorPower n) f s =
@@ -561,7 +561,7 @@ lemma exists_res_eq_sum_homogeneousProd (n : ℕ) {U : Opens (X : Type u)} (hx :
   obtain ⟨N, fc, g, hsum⟩ := Submodule.mem_span_set'.mp hy
   choose w hw using fun i : Fin N => (g i).property
   obtain ⟨W₀, fW₀, hxW₀, c, v, hgc, hgv⟩ :=
-    exists_germ_sum_smul_homogeneousProd (F := F) x n N hx fc w
+    Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exists_germ_sum_smul_homogeneousProd (F := F) x n N hx fc w
   have hgerm : Stacks.SheafOfModules.germ (A.exteriorPower n) x hxW₀
         (∑ i, c i • A.exterior.toPresheafGradedAlgebra.homogeneousProd (op W₀) n
           fun j => A.exteriorGenerator.val.app (op W₀) (v i j)) =
@@ -574,7 +574,7 @@ lemma exists_res_eq_sum_homogeneousProd (n : ℕ) {U : Opens (X : Type u)} (hx :
     rw [hgc i, ← hw i]
     exact congrArg (fun z => fc i • ExteriorAlgebra.ιMulti
       (ToType (TopCat.Presheaf.stalk Osharp.obj x)) n z) (funext fun j => hgv i j)
-  obtain ⟨W₁, i₁, hxW₁, hres⟩ := exists_res_eq_of_germ_eq x hxW₀ _ _ hgerm.symm
+  obtain ⟨W₁, i₁, hxW₁, hres⟩ := Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exists_res_eq_of_germ_eq x hxW₀ _ _ hgerm.symm
   refine ⟨W₁, i₁ ≫ fW₀, hxW₁, N, fun i => Stacks.SheafOfModules.resR _ i₁ (c i),
     fun i j => Stacks.SheafOfModules.res F i₁ (v i j), ?_⟩
   rw [← Stacks.SheafOfModules.res_res (A.exteriorPower n) fW₀ i₁ s,
@@ -582,9 +582,9 @@ lemma exists_res_eq_sum_homogeneousProd (n : ℕ) {U : Opens (X : Type u)} (hx :
   exact hres
 
 /-- The wedge of a generator with a finite combination of ordered products of generators. -/
-lemma wedgeGen_sum_smul_homogeneousProd (n N : ℕ) (U : (Opens (X : Type u))ᵒᵖ)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_sum_smul_homogeneousProd (n N : ℕ) (U : (Opens (X : Type u))ᵒᵖ)
     (m : ToType (F.val.obj U))
-    (c : Fin N → ToType ((toRingCat (Opens.grothendieckTopology (X : Type u))
+    (c : Fin N → ToType ((Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u))
       Osharp).obj.obj U))
     (v : Fin N → Fin n → ToType (F.val.obj U)) :
     A.wedgeGen n U m (∑ i, c i • A.exterior.toPresheafGradedAlgebra.homogeneousProd U n
@@ -592,12 +592,12 @@ lemma wedgeGen_sum_smul_homogeneousProd (n N : ℕ) (U : (Opens (X : Type u))ᵒ
       ∑ i, c i • A.exterior.toPresheafGradedAlgebra.homogeneousProd U (n + 1)
         fun j => A.exteriorGenerator.val.app U
           ((Fin.cons m (v i) : Fin (n + 1) → ToType (F.val.obj U)) j) := by
-  rw [wedgeGen_sum_right]
+  rw [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_sum_right]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [wedgeGen_smul_right, A.wedgeGen_homogeneousProd n U m (v i)]
+  rw [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_smul_right, A.wedgeGen_homogeneousProd n U m (v i)]
 
 /-- A wedge of `n + 1` vectors is the first vector times the wedge of the remaining `n`. -/
-private lemma ιMulti_cons {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
+private lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.ιMulti_cons {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
     (n : ℕ) (μ : M) (w : Fin n → M) :
     ExteriorAlgebra.ιMulti R (n + 1) (Fin.cons μ w) =
       ExteriorAlgebra.ι R μ * ExteriorAlgebra.ιMulti R n w := by
@@ -608,7 +608,7 @@ private lemma ιMulti_cons {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M]
   rfl
 
 /-- Multiplying a finite combination on the left distributes over the combination. -/
-private lemma mul_sum_smul {R : Type*} [CommRing R] {B : Type*} [Ring B] [Algebra R B]
+private lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.mul_sum_smul {R : Type*} [CommRing R] {B : Type*} [Ring B] [Algebra R B]
     {ι : Type*} (t : Finset ι) (a : B) (f : ι → R) (y : ι → B) :
     a * ∑ i ∈ t, f i • y i = ∑ i ∈ t, f i • (a * y i) := by
   rw [Finset.mul_sum]
@@ -616,9 +616,9 @@ private lemma mul_sum_smul {R : Type*} [CommRing R] {B : Type*} [Ring B] [Algebr
 
 /-- **Multiplicativity of the comparison of Tag 01CH in the degree-one variable**, for a
 section already presented as a combination of ordered products of generators. -/
-lemma germWedge_wedgeGen_sum (n N : ℕ) {W : Opens (X : Type u)} (hxW : x ∈ W)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germWedge_wedgeGen_sum (n N : ℕ) {W : Opens (X : Type u)} (hxW : x ∈ W)
     (m : ToType (F.val.obj (op W)))
-    (c : Fin N → ToType ((toRingCat (Opens.grothendieckTopology (X : Type u))
+    (c : Fin N → ToType ((Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u))
       Osharp).obj.obj (op W)))
     (v : Fin N → Fin n → ToType (F.val.obj (op W))) :
     A.germWedge x (n + 1) hxW (A.wedgeGen n (op W) m
@@ -631,7 +631,7 @@ lemma germWedge_wedgeGen_sum (n N : ℕ) {W : Opens (X : Type u)} (hxW : x ∈ W
             fun j => A.exteriorGenerator.val.app (op W) (v i j)) := by
   rw [A.wedgeGen_sum_smul_homogeneousProd n N (op W) m c v,
     A.germWedge_sum_smul_homogeneousProd x (n + 1) N hxW c _,
-    A.germWedge_sum_smul_homogeneousProd x n N hxW c v, mul_sum_smul]
+    A.germWedge_sum_smul_homogeneousProd x n N hxW c v, Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.mul_sum_smul]
   refine Finset.sum_congr rfl fun i _ => ?_
   have hcons : (fun j => Stacks.SheafOfModules.germ F x hxW
         ((Fin.cons m (v i) : Fin (n + 1) → ToType (F.val.obj (op W))) j)) =
@@ -641,7 +641,7 @@ lemma germWedge_wedgeGen_sum (n N : ℕ) {W : Opens (X : Type u)} (hxW : x ∈ W
     refine Fin.cases ?_ ?_ j
     · rfl
     · exact fun j' => rfl
-  rw [hcons, ιMulti_cons]
+  rw [hcons, Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.ιMulti_cons]
 
 /-- **Multiplicativity of the comparison of Tag 01CH in the degree-one variable.** The germ of
 the product of the exterior generator of a local section `m` of `F` with a local section `s` of
@@ -650,14 +650,14 @@ of `s`.
 
 Near `x` the section `s` is a combination of ordered products of generators, on which both sides
 are computed by the germ formula of Tag 01CH. -/
-theorem germWedge_wedgeGen (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germWedge_wedgeGen (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
     (m : ToType (F.val.obj (op U))) (s : ToType ((A.exteriorPower n).val.obj (op U))) :
     A.germWedge x (n + 1) hx (A.wedgeGen n (op U) m s) =
       ExteriorAlgebra.ι (ToType (TopCat.Presheaf.stalk Osharp.obj x))
           (Stacks.SheafOfModules.germ F x hx m) * A.germWedge x n hx s := by
   obtain ⟨W, f, hxW, N, c, v, hv⟩ := A.exists_res_eq_sum_homogeneousProd x n hx s
   rw [← A.germWedge_res x (n + 1) f hxW hx (A.wedgeGen n (op U) m s), A.wedgeGen_res n f m s,
-    ← A.germWedge_res x n f hxW hx s, ← germ_res' (M := F) x f hxW hx m, hv]
+    ← A.germWedge_res x n f hxW hx s, ← Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germ_res' (M := F) x f hxW hx m, hv]
   exact A.germWedge_wedgeGen_sum x n N hxW (Stacks.SheafOfModules.res F f m) c v
 
 /-! ### The stalk of the exterior annihilator -/
@@ -665,7 +665,7 @@ theorem germWedge_wedgeGen (n : ℕ) {U : Opens (X : Type u)} (hx : x ∈ U)
 /-- **A section killed by the generators of a local presentation is exterior annihilated.** The
 annihilation condition is linear in the degree-one factor, and every local section of `F` is,
 after shrinking, a combination of the generators; vanishing of a section of a sheaf is local. -/
-lemma isExteriorAnnihilated_of_forall_wedgeGen_eq_zero (n : ℕ)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.isExteriorAnnihilated_of_forall_wedgeGen_eq_zero (n : ℕ)
     (LP : Stacks.SheafOfModules.LocalPresentation F x)
     {W : Opens (X : Type u)} (fW : W ⟶ LP.nhd)
     (s : ToType ((A.exteriorPower n).val.obj (op W)))
@@ -700,9 +700,9 @@ lemma isExteriorAnnihilated_of_forall_wedgeGen_eq_zero (n : ℕ)
           (A.wedgeGen n (op V.unop) m
             (Stacks.SheafOfModules.res (A.exteriorPower n) (homOfLE hVW) s)) from rfl,
       A.wedgeGen_res n g m _, Stacks.SheafOfModules.res_res]
-  rw [hstep, hc, wedgeGen_sum_left]
+  rw [hstep, hc, Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_sum_left]
   refine Finset.sum_eq_zero fun k _ => ?_
-  rw [wedgeGen_smul_left]
+  rw [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_smul_left]
   refine Eq.trans (congrArg (fun z => c k • z) ?_) (smul_zero _)
   refine Eq.trans ?_ (Eq.trans (congrArg
     (Stacks.SheafOfModules.res (A.exteriorPower (n + 1)) (g ≫ homOfLE hVW)) (h k))
@@ -715,7 +715,7 @@ lemma isExteriorAnnihilated_of_forall_wedgeGen_eq_zero (n : ℕ)
 
 /-- The germ of an exterior annihilated section is annihilated by every degree-one element of
 the exterior algebra of the stalk. -/
-lemma mul_germWedge_eq_zero_of_isExteriorAnnihilated (n : ℕ) {U : Opens (X : Type u)}
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.mul_germWedge_eq_zero_of_isExteriorAnnihilated (n : ℕ) {U : Opens (X : Type u)}
     (hxU : x ∈ U) (t : ToType ((A.exteriorPower n).val.obj (op U)))
     (ht : A.IsExteriorAnnihilated n t)
     (μ : ToType (TopCat.Presheaf.stalk F.val.presheaf x)) :
@@ -726,7 +726,7 @@ lemma mul_germWedge_eq_zero_of_isExteriorAnnihilated (n : ℕ) {U : Opens (X : T
     (fun _ : Unit => V) (fun _ => hxV)
   have hμ : Stacks.SheafOfModules.germ F x hxW
       (Stacks.SheafOfModules.res F (homOfLE (hle ())) m) = μ :=
-    (germ_res' (M := F) x (homOfLE (hle ())) hxW hxV m).trans hm
+    (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germ_res' (M := F) x (homOfLE (hle ())) hxW hxV m).trans hm
   have hann : A.wedgeGen n (op W) (Stacks.SheafOfModules.res F (homOfLE (hle ())) m)
       (Stacks.SheafOfModules.res (A.exteriorPower n) fWU t) = 0 :=
     (A.wedgeGen_eq_zero_iff n (op W) _ _).mpr
@@ -740,7 +740,7 @@ lemma mul_germWedge_eq_zero_of_isExteriorAnnihilated (n : ℕ) {U : Opens (X : T
 /-- The sections killed by the germs of the generators of a local presentation, in the form
 `isExteriorAnnihilated_of_forall_wedgeGen_eq_zero` consumes: each of the finitely many conditions
 holds on a neighbourhood of `x`, so all of them hold on one. -/
-lemma exists_res_wedgeGen_gens_eq_zero [F.IsFinitePresentation] (n : ℕ)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exists_res_wedgeGen_gens_eq_zero [F.IsFinitePresentation] (n : ℕ)
     (LP : Stacks.SheafOfModules.LocalPresentation F x) {U : Opens (X : Type u)} (hxU : x ∈ U)
     (fLP : U ⟶ LP.nhd) (s : ToType ((A.exteriorPower n).val.obj (op U)))
     (hs : ∀ k : LP.Gen, Stacks.SheafOfModules.germ (A.exteriorPower (n + 1)) x hxU
@@ -753,7 +753,7 @@ lemma exists_res_wedgeGen_gens_eq_zero [F.IsFinitePresentation] (n : ℕ)
       Stacks.SheafOfModules.res (A.exteriorPower (n + 1)) gk
         (A.wedgeGen n (op U) (Stacks.SheafOfModules.res F fLP (LP.gens k)) s) = 0 := by
     intro k
-    obtain ⟨W', i₁, hxW', he⟩ := exists_res_eq_of_germ_eq x hxU _ 0
+    obtain ⟨W', i₁, hxW', he⟩ := Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exists_res_eq_of_germ_eq x hxU _ 0
       ((hs k).trans (Stacks.SheafOfModules.germ_zero x hxU).symm)
     exact ⟨W', i₁, hxW', he.trans (Stacks.SheafOfModules.res_zero _ i₁)⟩
   choose Wk gk hxWk hWk using hk
@@ -767,12 +767,12 @@ lemma exists_res_wedgeGen_gens_eq_zero [F.IsFinitePresentation] (n : ℕ)
 
 /-- A germ of `⋀ⁿ F` killed by every degree-one element of the exterior algebra of the stalk is
 the germ of an exterior annihilated section. -/
-lemma mem_range_exteriorAnnihilator_of_forall_mul_eq_zero [F.IsFinitePresentation] (n : ℕ)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.mem_range_exteriorAnnihilator_of_forall_mul_eq_zero [F.IsFinitePresentation] (n : ℕ)
     (ξ : ToType (TopCat.Presheaf.stalk (A.exteriorPower n).val.presheaf x))
     (hμ : ∀ μ : ToType (TopCat.Presheaf.stalk F.val.presheaf x),
       ExteriorAlgebra.ι (ToType (TopCat.Presheaf.stalk Osharp.obj x)) μ *
         (A.exteriorPowerStalkEquiv n x ξ).val = 0) :
-    ξ ∈ LinearMap.range (submoduleStalkι (A.exteriorAnnihilator n) x) := by
+    ξ ∈ LinearMap.range (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkι (A.exteriorAnnihilator n) x) := by
   obtain ⟨U₀, hxU₀, s, hgs⟩ :=
     TopCat.Presheaf.exists_germ_eq (A.exteriorPower n).val.presheaf ξ
   obtain ⟨LP⟩ := Stacks.SheafOfModules.nonempty_localPresentation F x
@@ -787,14 +787,14 @@ lemma mem_range_exteriorAnnihilator_of_forall_mul_eq_zero [F.IsFinitePresentatio
       refine A.germ_eq_zero_of_germWedge_eq_zero x (n + 1) hxU _ ?_
       rw [A.germWedge_wedgeGen x n hxU _ _, hgw]
       exact hμ _
-  refine (mem_range_submoduleStalkι_iff x ξ).mpr ⟨W, hxW,
+  refine (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.mem_range_submoduleStalkι_iff x ξ).mpr ⟨W, hxW,
     Stacks.SheafOfModules.res (A.exteriorPower n) fW
       (Stacks.SheafOfModules.res (A.exteriorPower n) fU s), ?_, ?_⟩
   · exact A.isExteriorAnnihilated_of_forall_wedgeGen_eq_zero x n LP
       (fW ≫ homOfLE (hleU ())) _ hW
   · refine Eq.trans ?_ hgs
-    exact (germ_res' (M := A.exteriorPower n) x fW hxW hxU _).trans
-      (germ_res' (M := A.exteriorPower n) x fU hxU hxU₀ s)
+    exact (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germ_res' (M := A.exteriorPower n) x fW hxW hxU _).trans
+      (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.germ_res' (M := A.exteriorPower n) x fU hxU hxU₀ s)
 
 /-- **The stalk of the exterior annihilator is the annihilator in the stalk.** A germ of `⋀ⁿ F`
 is the germ of an exterior annihilated section exactly when, read through the comparison of
@@ -804,14 +804,14 @@ The forward direction is the germ formula. For the converse, `F` is of finite pr
 near `x` it is generated by finitely many sections; the annihilation condition is linear in the
 degree-one factor, so being killed by those finitely many generators suffices, and each of those
 finitely many conditions holds on a neighbourhood of `x`. -/
-theorem mem_range_exteriorAnnihilator_iff [F.IsFinitePresentation] (n : ℕ)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.mem_range_exteriorAnnihilator_iff [F.IsFinitePresentation] (n : ℕ)
     (ξ : ToType (TopCat.Presheaf.stalk (A.exteriorPower n).val.presheaf x)) :
-    ξ ∈ LinearMap.range (submoduleStalkι (A.exteriorAnnihilator n) x) ↔
+    ξ ∈ LinearMap.range (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkι (A.exteriorAnnihilator n) x) ↔
       ∀ μ : ToType (TopCat.Presheaf.stalk F.val.presheaf x),
         ExteriorAlgebra.ι (ToType (TopCat.Presheaf.stalk Osharp.obj x)) μ *
           (A.exteriorPowerStalkEquiv n x ξ).val = 0 := by
   refine ⟨fun hξ μ => ?_, A.mem_range_exteriorAnnihilator_of_forall_mul_eq_zero x n ξ⟩
-  obtain ⟨U, hxU, t, htN, hgt⟩ := (mem_range_submoduleStalkι_iff x ξ).mp hξ
+  obtain ⟨U, hxU, t, htN, hgt⟩ := (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.mem_range_submoduleStalkι_iff x ξ).mp hξ
   rw [← A.germWedge_eq_of_germ_eq x n hxU t ξ hgt]
   exact A.mul_germWedge_eq_zero_of_isExteriorAnnihilated x n hxU t htN μ
 
@@ -967,16 +967,16 @@ namespace SheafOfModules.TensorExteriorSymmetricAlgebras
 
 variable {X : TopCat.{u}}
   {Osharp : Sheaf (Opens.grothendieckTopology (X : Type u)) CommRingCat.{u}}
-  {F : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
-  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology (X : Type u)) F)
+  {F : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology (X : Type u)) F)
   (x : (X : Type u))
 
 /-- The comparison of Tag 01CH carries the germ of an exterior annihilated section into the
 degree-`n` part of the annihilator of the degree-one elements in the exterior algebra of the
 stalk. -/
-lemma mem_part_of_mem_range [F.IsFinitePresentation] (n : ℕ)
+lemma _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.mem_part_of_mem_range [F.IsFinitePresentation] (n : ℕ)
     {ξ : ToType (TopCat.Presheaf.stalk (A.exteriorPower n).val.presheaf x)}
-    (hξ : ξ ∈ LinearMap.range (submoduleStalkι (A.exteriorAnnihilator n) x)) :
+    (hξ : ξ ∈ LinearMap.range (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkι (A.exteriorAnnihilator n) x)) :
     A.exteriorPowerStalkEquiv n x ξ ∈
       Stacks.ExteriorAnnihilator.part (ToType (TopCat.Presheaf.stalk Osharp.obj x))
         (ToType (TopCat.Presheaf.stalk F.val.presheaf x)) n :=
@@ -985,8 +985,8 @@ lemma mem_part_of_mem_range [F.IsFinitePresentation] (n : ℕ)
 
 /-- **The germs of the exterior annihilated sections are the degree-`n` part of the annihilator
 in the stalk**, as a linear equivalence. -/
-noncomputable def rangeEquivPart [F.IsFinitePresentation] (n : ℕ) :
-    ↥(LinearMap.range (submoduleStalkι (A.exteriorAnnihilator n) x))
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.rangeEquivPart [F.IsFinitePresentation] (n : ℕ) :
+    ↥(LinearMap.range (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkι (A.exteriorAnnihilator n) x))
       ≃ₗ[ToType (TopCat.Presheaf.stalk Osharp.obj x)]
       ↥(Stacks.ExteriorAnnihilator.part (ToType (TopCat.Presheaf.stalk Osharp.obj x))
         (ToType (TopCat.Presheaf.stalk F.val.presheaf x)) n) :=
@@ -1010,36 +1010,36 @@ noncomputable def rangeEquivPart [F.IsFinitePresentation] (n : ℕ) :
 
 /-- **The stalk of the degree-`n` exterior annihilator is the degree-`n` part of the annihilator
 in the stalk.** -/
-noncomputable def exteriorAnnihilatorStalkEquiv [F.IsFinitePresentation] (n : ℕ) :
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorAnnihilatorStalkEquiv [F.IsFinitePresentation] (n : ℕ) :
     ToType (TopCat.Presheaf.stalk (A.exteriorAnnihilator n).toSheafOfModules.val.presheaf x)
       ≃ₗ[ToType (TopCat.Presheaf.stalk Osharp.obj x)]
       Stacks.ExteriorAnnihilator.part (ToType (TopCat.Presheaf.stalk Osharp.obj x))
         (ToType (TopCat.Presheaf.stalk F.val.presheaf x)) n :=
-  (submoduleStalkEquiv (N := A.exteriorAnnihilator n) x).trans (A.rangeEquivPart x n)
+  (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkEquiv (N := A.exteriorAnnihilator n) x).trans (A.rangeEquivPart x n)
 
 /-- **The stalk of the determinant is the direct sum of the degreewise parts of the annihilator
 in the stalk.** The determinant is the direct sum of the degreewise annihilators, and the stalk
 of a coproduct is the direct sum of the stalks (Tag 01AH). -/
-noncomputable def determinantStalkDirectSumEquiv [F.IsFinitePresentation] :
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.determinantStalkDirectSumEquiv [F.IsFinitePresentation] :
     ToType (TopCat.Presheaf.stalk A.determinant.val.presheaf x)
       ≃ₗ[ToType (TopCat.Presheaf.stalk Osharp.obj x)]
       DirectSum ℕ fun n => ↥(Stacks.ExteriorAnnihilator.part
         (ToType (TopCat.Presheaf.stalk Osharp.obj x))
         (ToType (TopCat.Presheaf.stalk F.val.presheaf x)) n) :=
-  (SheafOfModules.natStalkCoprodEquiv
+  (Stacks.SheafOfModules.natStalkCoprodEquiv
       (fun n : ℕ => (A.exteriorAnnihilator n).toSheafOfModules) x).symm.trans
     (DirectSum.congrLinearEquiv fun n => A.exteriorAnnihilatorStalkEquiv x n)
 
 /-- **The stalk of the determinant subsheaf is the determinant line of the stalk**, for a sheaf
 of modules of finite presentation whose stalk at `x` is finite projective. -/
-theorem nonempty_determinantStalkEquiv [F.IsFinitePresentation]
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.nonempty_determinantStalkEquiv [F.IsFinitePresentation]
     (hfin : Module.Finite (ToType (TopCat.Presheaf.stalk Osharp.obj x))
       (ToType (TopCat.Presheaf.stalk F.val.presheaf x)))
     (hproj : Module.Projective (ToType (TopCat.Presheaf.stalk Osharp.obj x))
       (ToType (TopCat.Presheaf.stalk F.val.presheaf x))) :
     Nonempty (ToType (TopCat.Presheaf.stalk A.determinant.val.presheaf x)
       ≃ₗ[ToType (TopCat.Presheaf.stalk Osharp.obj x)]
-      ProjectiveDeterminant.module
+      Stacks.ProjectiveDeterminant.«module»
         (R := ToType (TopCat.Presheaf.stalk Osharp.obj x))
         (M := ToType (TopCat.Presheaf.stalk F.val.presheaf x))) := by
   have := hfin
@@ -1053,7 +1053,7 @@ theorem nonempty_determinantStalkEquiv [F.IsFinitePresentation]
 
 section RingedSpace
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 /-- **The stalk of the determinant subsheaf is the determinant of the stalk**, on a ringed
 space, in the shape Tag 0FJN consumes: the stalk of `det(F)` at `x` is the determinant line of
@@ -1062,18 +1062,18 @@ the stalk `F_x`, whenever that stalk is finite projective over the local ring.
 This is the step the source of Tag 0FJN marks as having details omitted. The module structures
 are supplied as `Stacks.SheafOfModules.stalkModule`, since the repository carries several
 definitionally equal copies between which instance synthesis does not cross. -/
-theorem nonempty_ringedSpaceDeterminantStalkEquiv {Y : RingedSpace.{u, u}}
-    (G : SheafOfModules.{u} (structureSheafRing Y)) [G.IsFinitePresentation]
-    (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier) G) (x : Y)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.nonempty_ringedSpaceDeterminantStalkEquiv {Y : RingedSpace.{u, u}}
+    (G : SheafOfModules.{u} (Stacks.structureSheafRing Y)) [G.IsFinitePresentation]
+    (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier) G) (x : Y)
     (hfin : @Module.Finite _ _ _ _ (Stacks.SheafOfModules.stalkModule G x))
     (hproj : @Module.Projective _ _ _ _ (Stacks.SheafOfModules.stalkModule G x)) :
     Nonempty (@LinearEquiv _ _ _ _ (RingHom.id _) (RingHom.id _) _ _
       (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) A.determinant.val.presheaf x))
-      (@ProjectiveDeterminant.module _ _ _ _ (Stacks.SheafOfModules.stalkModule G x)
+      (@Stacks.ProjectiveDeterminant.«module» _ _ _ _ (Stacks.SheafOfModules.stalkModule G x)
         hfin hproj) _ _
       (Stacks.SheafOfModules.stalkModule A.determinant x) _) :=
   let : SheafOfModules.IsFinitePresentation
-      (R := toRingCat (Opens.grothendieckTopology Y.carrier) Y.sheaf) G := ‹_›
+      (R := Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) Y.sheaf) G := ‹_›
   A.nonempty_determinantStalkEquiv x hfin hproj
 
 /-- **The stalks of the determinant are invertible modules.** Unconditionally: the stalk of `F`
@@ -1085,13 +1085,13 @@ This is as far as the stalks take Tag 0FJN. Invertibility of a sheaf of modules 
 stalkwise condition — see `Stacks.SheafOfModules.StalkwiseInvertibleDescent` for a sheaf of
 modules with invertible stalks that is not invertible — so the passage to `det(F)` itself needs
 the finite presentation of `det(F)` as well. -/
-theorem determinant_stalk_invertible {Y : RingedSpace.{u, u}}
-    (G : SheafOfModules.{u} (structureSheafRing Y)) [G.IsFinitePresentation]
-    (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier) G)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.determinant_stalk_invertible {Y : RingedSpace.{u, u}}
+    (G : SheafOfModules.{u} (Stacks.structureSheafRing Y)) [G.IsFinitePresentation]
+    (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier) G)
     (hflat : ∀ x : Y, @Module.Flat _ _ _ _ (Stacks.SheafOfModules.stalkModule G x)) (x : Y) :
     @Module.Invertible _ _ _ _ (Stacks.SheafOfModules.stalkModule A.determinant x) :=
-  stalk_invertible_of_determinantStalkEquiv G A hflat
-    (fun x hfin hproj => nonempty_ringedSpaceDeterminantStalkEquiv G A x hfin hproj) x
+  Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.stalk_invertible_of_determinantStalkEquiv G A hflat
+    (fun x hfin hproj => Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.nonempty_ringedSpaceDeterminantStalkEquiv G A x hfin hproj) x
 
 /-- **The determinant of a sheaf of modules with flat stalks is invertible.** For a sheaf of
 modules `F` of finite presentation on a ringed space whose stalks are flat, `det(F)` is an
@@ -1103,16 +1103,16 @@ stalks need not be invertible (see `Stacks.SheafOfModules.StalkwiseInvertibleDes
 `det(F)` locally free of rank one in general, by
 `Stacks.RingedSpace.exists_isInvertible_not_isFiniteLocallyFreeOfRank_one`, so the
 unconditional clause of Tag 0B8M cannot be used to finish. -/
-theorem determinant_isInvertible_of_finitePresentationDescent {Y : RingedSpace.{u, u}}
-    (G : SheafOfModules.{u} (structureSheafRing Y)) [G.IsFinitePresentation]
-    (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier) G)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.determinant_isInvertible_of_finitePresentationDescent {Y : RingedSpace.{u, u}}
+    (G : SheafOfModules.{u} (Stacks.structureSheafRing Y)) [G.IsFinitePresentation]
+    (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier) G)
     (hflat : ∀ x : Y, @Module.Flat _ _ _ _ (Stacks.SheafOfModules.stalkModule G x))
     (hdet : A.determinant.IsFinitePresentation) :
-    AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ Y.presheaf
         (forget₂ CommRingCat.{u} RingCat.{u}) Y.IsSheaf) A.determinant :=
   Stacks.SheafOfModules.stalkwiseInvertibleDescent Y A.determinant hdet
-    (determinant_stalk_invertible G A hflat)
+    (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.determinant_stalk_invertible G A hflat)
 
 end RingedSpace
 

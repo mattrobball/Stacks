@@ -55,11 +55,13 @@ global ones by Varieties, Lemma 0A21.
 * [Stacks Project, Tag 0B1I](https://stacks.math.columbia.edu/tag/0B1I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace IsRegularLocalRing
+open scoped _root_.IsRegularLocalRing
 
 /-- Nested ideals `I ≤ I'` of a commutative ring whose quotients have the same finite Krull
 dimension are equal as soon as `R ⧸ I` is a domain: an element of `I' \ I` is a nonzerodivisor of
@@ -92,7 +94,7 @@ private lemma isRegularLocalRing_quotient_and_eq_of_le_of_ringKrullDim_quotient_
     exists_isRegularSystemOfParameters_of_length_quotient_sup_eq_one I J hmult hproper
   have hreg := isRegularLocalRing_quotient_of_length_quotient_sup_eq_one I J hmult hproper
   exact ⟨hreg, fun I' hle hdim => (eq_of_le_of_ringKrullDim_quotient_eq hle
-    (_root_.IsRegularLocalRing.isDomain (A ⧸ I)) hdimIb (hdim.trans hdimIb)).symm⟩
+    (isDomain (A ⧸ I)) hdimIb (hdim.trans hdimIb)).symm⟩
 
 /-- **The local computation behind Stacks 0B1J, clauses (1), (2) and (3).** Let `A` be a
 regular local ring, let `I ≤ I₀` and `J ≤ J₀` be ideals with
@@ -113,7 +115,7 @@ theorem eq_and_isRegularLocalRing_quotient_and_localIntersectionMultiplicity_eq_
     (hproper : ringKrullDim A ≤ ringKrullDim (A ⧸ I₀) + ringKrullDim (A ⧸ J₀)) :
     I = I₀ ∧ J = J₀ ∧ I.IsPrime ∧ J.IsPrime ∧
       IsRegularLocalRing (A ⧸ I) ∧ IsRegularLocalRing (A ⧸ J) ∧
-      I.localIntersectionMultiplicity (A ⧸ J) = 1 := by
+      (Ideal.localIntersectionMultiplicity I (A ⧸ J)) = 1 := by
   have hproper' : ringKrullDim A ≤ ringKrullDim (A ⧸ I) + ringKrullDim (A ⧸ J) := by
     rw [hdimI, hdimJ]; exact hproper
   obtain ⟨hregI, hI'⟩ :=
@@ -123,8 +125,8 @@ theorem eq_and_isRegularLocalRing_quotient_and_localIntersectionMultiplicity_eq_
   have := hregI
   have := hregJ
   refine ⟨(hI' I₀ hI hdimI.symm).symm, (hJ' J₀ hJ hdimJ.symm).symm,
-    (Ideal.Quotient.isDomain_iff_prime I).mp (_root_.IsRegularLocalRing.isDomain (A ⧸ I)),
-    (Ideal.Quotient.isDomain_iff_prime J).mp (_root_.IsRegularLocalRing.isDomain (A ⧸ J)),
+    (Ideal.Quotient.isDomain_iff_prime I).mp (isDomain (A ⧸ I)),
+    (Ideal.Quotient.isDomain_iff_prime J).mp (isDomain (A ⧸ J)),
     hregI, hregJ,
     localIntersectionMultiplicity_eq_one_of_length_quotient_sup_eq_one I J hmult hproper'⟩
 
@@ -160,3 +162,4 @@ theorem eq_of_le_of_ringKrullDim_quotient_eq_of_length_quotient_sup_eq_one
 end IsRegularLocalRing
 
 end
+end Stacks

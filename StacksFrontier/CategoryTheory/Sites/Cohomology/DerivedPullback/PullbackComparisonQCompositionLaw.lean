@@ -70,7 +70,7 @@ lemma comp_of_three_factors {DY DX : Type*} [Category DY] [Category DX] (Lf : DY
   simp only [reassoc_of% hnat, reassoc_of% hfac, hb, Functor.map_comp, Category.assoc,
     reassoc_of% hcancel']
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -83,7 +83,7 @@ morphisms of ringed topoi `f : X ⟶ Y`, `g : Y ⟶ Z`, degreewise pullback alon
 degreewise pullback along `f` is degreewise pullback along `g ∘ f`, by the isomorphism
 `CategoryTheory.Functor.mapHomologicalComplexCompIso` induced by the underived composition law
 `AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso`. -/
-def pullbackComplexCompIso (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z) :
+def pullbackComplexCompIso (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g : AlgebraicGeometry.RingedToposSiteHom Y Z) :
     pullbackComplex g ⋙ pullbackComplex f ≅ pullbackComplex (g.comp f) :=
   Functor.mapHomologicalComplexCompIso
     (AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f g) (ComplexShape.up ℤ)
@@ -94,8 +94,8 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The composition law for degreewise pullback on complexes, in a single degree: it is the
 underived composition law at the term of that degree. -/
-lemma pullbackComplexCompIso_hom_app_f (f : RingedToposSiteHom X Y)
-    (g : RingedToposSiteHom Y Z)
+lemma pullbackComplexCompIso_hom_app_f (f : AlgebraicGeometry.RingedToposSiteHom X Y)
+    (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
     (M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) ℤ)
     (n : ℤ) :
     ((pullbackComplexCompIso f g).hom.app M).f n =
@@ -106,7 +106,7 @@ section Main
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z)
+variable (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
@@ -150,12 +150,12 @@ theorem pullbackOnHomotopyCompIso_hom_app_comp_quotientCompQhIso
 
 /-- The value of `Stacks.Sheaves.DerivedPullback.pullbackComparisonQ` at a cochain complex, written
 out as a composite of three maps. -/
-private lemma pullbackComparisonQ_eq {X Y : RingedSite.{u, u, u}}
+private lemma pullbackComparisonQ_eq {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-    (f : RingedToposSiteHom X Y)
+    (f : AlgebraicGeometry.RingedToposSiteHom X Y)
     [(pullbackOnHomotopy f).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         (ComplexShape.up ℤ))]
@@ -176,7 +176,7 @@ composable morphisms of ringed topoi `f : X ⟶ Y`, `g : Y ⟶ Z` and an arbitra
 carries the comparison for `g ∘ f` to the comparison for `g`, then the comparison for `f`, then
 the composition law `g^* ⋙ f^* ≅ (g ∘ f)^*` on complexes. -/
 theorem derivedPullbackCompIso_hom_app_comp_pullbackComparisonQ
-    (hmosf : f.u.IsMorphismOfSites Y.J X.J) (hmosg : g.u.IsMorphismOfSites Z.J Y.J)
+    (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Z.J Y.J))
     (M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) ℤ) :
     (derivedPullbackCompIso f g hmosf hmosg).hom.app (DerivedCategory.Q.obj M) ≫
         pullbackComparisonQ (g.comp f) M =

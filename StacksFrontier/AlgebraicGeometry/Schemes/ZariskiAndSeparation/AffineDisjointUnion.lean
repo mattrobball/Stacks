@@ -39,7 +39,7 @@ namespace Stacks.ZariskiAndSeparation.AffineDisjointUnion
 theorem isAffine_of_sup_eq_top_of_disjoint {X : Scheme.{u}} (U V : X.Opens)
     (hUV : U ⊔ V = ⊤) (hd : Disjoint U V) (hU : IsAffineOpen U) (hV : IsAffineOpen V) :
     IsAffine X := by
-  have hpair : Pairwise (Function.onFun Disjoint (fun b : Bool => cond b U V)) := by
+  have hpair : _root_.Pairwise (Function.onFun Disjoint (fun b : Bool => cond b U V)) := by
     rintro (_ | _) (_ | _) hij
     exacts [absurd rfl hij, hd.symm, hd, absurd rfl hij]
   have h := IsAffineOpen.iSup_of_disjoint (fun b => by cases b <;> assumption) hpair

@@ -57,15 +57,17 @@ that `(g h) x = g (h x)`; these two conditions, for every `T`, are the fields of
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace GroupSchemeOverPoints
 
-variable {S : Scheme.{u}} (G : GroupSchemeOverPoints S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : GroupSchemeOverPoints S)
 
 /-- Precomposition with a morphism `φ : T' ⟶ T` over `S` is multiplicative on points. -/
 lemma comp_mul {T T' : Over S} (φ : T' ⟶ T) (a b : T ⟶ G.obj) :
@@ -309,3 +311,4 @@ end Action
 end GroupSchemeOverPoints
 
 end AlgebraicGeometry
+end Stacks

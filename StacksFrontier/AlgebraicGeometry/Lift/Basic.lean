@@ -101,8 +101,8 @@ nonzerodivisor; `Stacks.AlgebraicGeometry.AffineBlowupLift.toBlowUp` then maps
 `Spec Γ(Y, V) ≅ V` into the blowup through the chart attached to `a`. -/
 theorem exists_affineOpen_hom_blowUp {Y : Scheme.{u}} (I : X.IdealSheafData) (f : Y ⟶ X)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor (I.comap f)) (y : Y) :
-    ∃ (V : Y.affineOpens) (g : (V : Y.Opens).toScheme ⟶ blowUp I),
-      y ∈ (V : Set Y) ∧ g ≫ blowUpToBase I = (V : Y.Opens).ι ≫ f := by
+    ∃ (V : Y.affineOpens) (g : (V : Y.Opens).toScheme ⟶ AlgebraicGeometry.blowUp I),
+      y ∈ (V : Set Y) ∧ g ≫ AlgebraicGeometry.blowUpToBase I = (V : Y.Opens).ι ≫ f := by
   obtain ⟨U, hU⟩ := Stacks.Divisors.exists_affineOpens_mem (f y)
   obtain ⟨V, hVU, hyV, a, haJ, hnzd, hgen⟩ :=
     exists_affineOpen_section_generator I f hD U (show y ∈ f ⁻¹ᵁ (U : X.Opens) from hU)
@@ -142,12 +142,12 @@ on overlaps by `over_hom_unique_of_dense`, whose density hypothesis is supplied 
 `isSchemeTheoreticallyDense_preimage` from the density on `Y`; and
 `AlgebraicGeometry.Scheme.Cover.glueMorphisms` glues them. -/
 theorem nonempty_over_hom_blowUp (I : X.IdealSheafData)
-    (hmono : Mono (blowUpToBase I ∣_ supportCompl I))
+    (hmono : Mono (AlgebraicGeometry.blowUpToBase I ∣_ supportCompl I))
     (Z : Over X) (hZ : IsCartierOver I Z) :
-    Nonempty (Z ⟶ Over.mk (blowUpToBase I)) := by
+    Nonempty (Z ⟶ Over.mk (AlgebraicGeometry.blowUpToBase I)) := by
   choose V g hmem hcomm using fun y : Z.left => exists_affineOpen_hom_blowUp I Z.hom hZ y
   -- The complement of the divisor is scheme-theoretically dense in `Z.left`.
-  have hdZ : Scheme.Opens.IsSchemeTheoreticallyDense (Z.hom ⁻¹ᵁ supportCompl I) := by
+  have hdZ : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense (Z.hom ⁻¹ᵁ supportCompl I) := by
     rw [preimage_supportCompl]
     exact Stacks.CartierAffineLocal.isSchemeTheoreticallyDense_supportCompl _ hZ
   -- The local morphisms agree on overlaps, by uniqueness over the dense complement.
@@ -159,32 +159,32 @@ theorem nonempty_over_hom_blowUp (I : X.IdealSheafData)
         (V x : Z.left.Opens).ι =
         pullback.snd (V x : Z.left.Opens).ι (V y : Z.left.Opens).ι ≫
           (V y : Z.left.Opens).ι := pullback.condition
-    have hdense : Scheme.Opens.IsSchemeTheoreticallyDense
+    have hdense : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense
         ((Over.mk (pullback.fst (V x : Z.left.Opens).ι (V y : Z.left.Opens).ι ≫
           (V x : Z.left.Opens).ι ≫ Z.hom) : Over X).hom ⁻¹ᵁ supportCompl I) := by
-      change Scheme.Opens.IsSchemeTheoreticallyDense
+      change AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense
         ((pullback.fst (V x : Z.left.Opens).ι (V y : Z.left.Opens).ι ≫
           (V x : Z.left.Opens).ι ≫ Z.hom) ⁻¹ᵁ supportCompl I)
       rw [← Category.assoc, Scheme.Hom.comp_preimage]
       exact isSchemeTheoreticallyDense_preimage _ hdZ
     have h1 : (pullback.fst (V x : Z.left.Opens).ι (V y : Z.left.Opens).ι ≫ g x) ≫
-        blowUpToBase I =
+        AlgebraicGeometry.blowUpToBase I =
         pullback.fst (V x : Z.left.Opens).ι (V y : Z.left.Opens).ι ≫
           (V x : Z.left.Opens).ι ≫ Z.hom := by
       rw [Category.assoc, hcomm x]
     have h2 : (pullback.snd (V x : Z.left.Opens).ι (V y : Z.left.Opens).ι ≫ g y) ≫
-        blowUpToBase I =
+        AlgebraicGeometry.blowUpToBase I =
         pullback.fst (V x : Z.left.Opens).ι (V y : Z.left.Opens).ι ≫
           (V x : Z.left.Opens).ι ≫ Z.hom := by
       rw [Category.assoc, hcomm y, ← Category.assoc, ← hq, Category.assoc]
     exact congrArg (fun h : (Over.mk (pullback.fst (V x : Z.left.Opens).ι
           (V y : Z.left.Opens).ι ≫ (V x : Z.left.Opens).ι ≫ Z.hom) : Over X) ⟶
-            Over.mk (blowUpToBase I) => h.left)
+            Over.mk (AlgebraicGeometry.blowUpToBase I) => h.left)
       (over_hom_unique_of_dense I hmono
         (Stacks.AlgebraicGeometry.BlowUpSeparatedInput.isSeparated_blowUpToBase I) hdense
         (Over.homMk _ h1) (Over.homMk _ h2))
   -- The affine opens cover `Z.left`, so the local morphisms glue.
-  obtain ⟨u, hu⟩ : ∃ u : Z.left ⟶ blowUp I, u ≫ blowUpToBase I = Z.hom := by
+  obtain ⟨u, hu⟩ : ∃ u : Z.left ⟶ AlgebraicGeometry.blowUp I, u ≫ AlgebraicGeometry.blowUpToBase I = Z.hom := by
     let 𝒰 : Z.left.OpenCover := Scheme.Cover.mkOfCovers Z.left
       (fun y => ((V y : Z.left.Opens)).toScheme) (fun y => (V y : Z.left.Opens).ι)
       (fun x => ⟨x, ⟨x, hmem x⟩, rfl⟩) (fun _ => inferInstance)
@@ -211,11 +211,11 @@ a lift is `nonempty_over_hom_blowUp` above.
 No `@[stacks 0806]` attribute is attached: two hypotheses Tag 0806 does not carry remain, and
 Tag 0806 has a single unlabelled tag, so there is no partial credit. -/
 theorem nonempty_isTerminal_blowUp_of''' (I : X.IdealSheafData)
-    (hcartier : IsCartierOver I (Over.mk (blowUpToBase I)))
-    (hiso : IsIso (blowUpToBase I ∣_ supportCompl I)) :
-    ∃ h : IsCartierOver I (Over.mk (blowUpToBase I)),
-      Nonempty (IsTerminal (⟨Over.mk (blowUpToBase I), h⟩ : CartierOver I)) := by
-  have hmono : Mono (blowUpToBase I ∣_ supportCompl I) := by
+    (hcartier : IsCartierOver I (Over.mk (AlgebraicGeometry.blowUpToBase I)))
+    (hiso : IsIso (AlgebraicGeometry.blowUpToBase I ∣_ supportCompl I)) :
+    ∃ h : IsCartierOver I (Over.mk (AlgebraicGeometry.blowUpToBase I)),
+      Nonempty (IsTerminal (⟨Over.mk (AlgebraicGeometry.blowUpToBase I), h⟩ : CartierOver I)) := by
+  have hmono : Mono (AlgebraicGeometry.blowUpToBase I ∣_ supportCompl I) := by
     have := hiso
     infer_instance
   exact Stacks.CartierAffineLocal.nonempty_isTerminal_blowUp_of'' I hcartier hiso

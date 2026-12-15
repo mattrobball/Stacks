@@ -47,37 +47,39 @@ for the underlying-scheme functor, as in `AlgebraicGeometry.isPullback_of_almost
 * [Stacks Project, Tag 02ZI](https://stacks.math.columbia.edu/tag/02ZI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {𝒳 : Type t} [Category.{v} 𝒳] {p : 𝒳 ⥤ BigHOver B S hS} [p.IsFibered]
 
 /-- Equality of the base changes of two morphisms of a fibre passes to a refinement. -/
 public theorem pullbackFiberHom_eq_of_fac {U A A' : BigHOver B S hS} {x y : p.Fiber U}
     (m m' : x ⟶ y) (b : A ⟶ U) (γ : A' ⟶ A) (b' : A' ⟶ U) (hγ : γ ≫ b = b')
-    (h : Functor.pullbackFiberHom m b = Functor.pullbackFiberHom m' b) :
-    Functor.pullbackFiberHom m b' = Functor.pullbackFiberHom m' b' := by
+    (h : CategoryTheory.Functor.pullbackFiberHom m b = CategoryTheory.Functor.pullbackFiberHom m' b) :
+    CategoryTheory.Functor.pullbackFiberHom m b' = CategoryTheory.Functor.pullbackFiberHom m' b' := by
   subst hγ
-  rw [Functor.pullbackFiberHom_comp_base, Functor.pullbackFiberHom_comp_base, h]
+  rw [CategoryTheory.Functor.pullbackFiberHom_comp_base, CategoryTheory.Functor.pullbackFiberHom_comp_base, h]
 
 /-- Equality of the base changes of two morphisms of a fibre along a morphism factoring through
 `b` is equality of the base changes, along the remaining factor, of their base changes along
 `b`. -/
 public theorem pullbackFiberHom_base_eq_of_fac {U A A' : BigHOver B S hS} {x y : p.Fiber U}
     (m m' : x ⟶ y) (b : A ⟶ U) (γ : A' ⟶ A) (b' : A' ⟶ U) (hγ : γ ≫ b = b')
-    (h : Functor.pullbackFiberHom m b' = Functor.pullbackFiberHom m' b') :
-    Functor.pullbackFiberHom (Functor.pullbackFiberHom m b) γ =
-      Functor.pullbackFiberHom (Functor.pullbackFiberHom m' b) γ := by
+    (h : CategoryTheory.Functor.pullbackFiberHom m b' = CategoryTheory.Functor.pullbackFiberHom m' b') :
+    CategoryTheory.Functor.pullbackFiberHom (CategoryTheory.Functor.pullbackFiberHom m b) γ =
+      CategoryTheory.Functor.pullbackFiberHom (CategoryTheory.Functor.pullbackFiberHom m' b) γ := by
   subst hγ
-  rw [Functor.pullbackFiberHom_comp_base, Functor.pullbackFiberHom_comp_base] at h
+  rw [CategoryTheory.Functor.pullbackFiberHom_comp_base, CategoryTheory.Functor.pullbackFiberHom_comp_base] at h
   rw [cancel_epi, cancel_mono] at h
   exact h
 
@@ -93,12 +95,12 @@ public theorem eq_of_pullbackFiberHom_eq_of_covering
     {U : BigHOver B S hS} {x y : p.Fiber U} (m m' : x ⟶ y)
     {I : Type (u + 1)} {V : I → BigHOver B S hS} (f : ∀ i, V i ⟶ U)
     (hf : Sieve.ofArrows V f ∈ BigHOver.topology B S hS U)
-    (hm : ∀ i, Functor.pullbackFiberHom m (f i) = Functor.pullbackFiberHom m' (f i)) :
+    (hm : ∀ i, CategoryTheory.Functor.pullbackFiberHom m (f i) = CategoryTheory.Functor.pullbackFiberHom m' (f i)) :
     m = m' := by
   classical
-  refine Functor.eq_of_pullbackFiberHom_eq m m' (𝟙 U) ?_
+  refine CategoryTheory.Functor.eq_of_pullbackFiberHom_eq m m' (𝟙 U) ?_
   refine of_localOnGenerators B S hS U
-    (fun Y ↦ Functor.pullbackFiberHom m Y.hom = Functor.pullbackFiberHom m' Y.hom)
+    (fun Y ↦ CategoryTheory.Functor.pullbackFiberHom m Y.hom = CategoryTheory.Functor.pullbackFiberHom m' Y.hom)
     (fun k hY ↦ pullbackFiberHom_eq_of_fac m m' _ k.left _ (Over.w k) hY) ?_ ?_ ?_ ?_ f hf hm
   · -- Zariski: the uniqueness half of condition (1)
     intro Y E hE hEi
@@ -106,12 +108,12 @@ public theorem eq_of_pullbackFiberHom_eq_of_covering
         zariskiTopology B S hS Y.left :=
       Precoverage.generate_mem_toGrothendieck
         ⟨⟨E.I₀, fun i ↦ (E.X i).left, fun i ↦ (E.f i).left⟩, rfl, hE⟩
-    have key := Functor.existsUnique_fiberHom_of_isStackInGroupoids h1
+    have key := CategoryTheory.Functor.existsUnique_fiberHom_of_isStackInGroupoids h1
       (fun i ↦ (E.f i).left) hcov
-      (fun i ↦ Functor.pullbackFiberHom (Functor.pullbackFiberHom m Y.hom) ((E.f i).left))
-      (fun i j Z ε ε' q h₁ h₂ ↦ Functor.baseChangeFiberMor_hom_eq
-        (((Functor.IsFibered.pullbackPseudofunctor p).toDescentData
-          (fun i ↦ (E.f i).left)).map (Functor.pullbackFiberHom m Y.hom)) ε ε' h₁ h₂)
+      (fun i ↦ CategoryTheory.Functor.pullbackFiberHom (CategoryTheory.Functor.pullbackFiberHom m Y.hom) ((E.f i).left))
+      (fun i j Z ε ε' q h₁ h₂ ↦ CategoryTheory.Functor.baseChangeFiberMor_hom_eq
+        (((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).toDescentData
+          (fun i ↦ (E.f i).left)).map (CategoryTheory.Functor.pullbackFiberHom m Y.hom)) ε ε' h₁ h₂)
     refine key.unique (fun i ↦ rfl) (fun i ↦ ?_)
     exact (pullbackFiberHom_base_eq_of_fac m m' Y.hom ((E.f i).left) (E.X i).hom
       (Over.w (E.f i)) (hEi i)).symm
@@ -120,11 +122,11 @@ public theorem eq_of_pullbackFiberHom_eq_of_covering
     intro Y Y' g hAff hflat hproper hsurj hfp hY'
     have hstep := pullbackFiberHom_base_eq_of_fac m m' Y.hom g.left Y'.hom (Over.w g) hY'
     have := h2 Y.left Y'.left g.left hAff hflat hproper hsurj hfp
-    refine ((Functor.IsFibered.pullbackPseudofunctor p).toDescentData
+    refine ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).toDescentData
       (fun _ : PUnit.{u + 2} ↦ g.left)).map_injective
       (Pseudofunctor.DescentData.hom_ext fun _ ↦ ?_)
-    exact (Functor.pullbackPseudofunctor_map_map p g.left _).trans
-      (hstep.trans (Functor.pullbackPseudofunctor_map_map p g.left _).symm)
+    exact (CategoryTheory.Functor.pullbackPseudofunctor_map_map p g.left _).trans
+      (hstep.trans (CategoryTheory.Functor.pullbackPseudofunctor_map_map p g.left _).symm)
   all_goals
     -- the squares of Examples 0EVG and 0EVH: faithfulness of the comparison functor of
     -- condition (3), respectively its two generator variant
@@ -143,3 +145,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

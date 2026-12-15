@@ -121,10 +121,10 @@ This is Stacks 0GMP (2): quasi-compactness passes along a surjection. -/
 theorem isQuasiCompact_prod_self (S : Set (Sheaf J (Type u)))
     (h_product : ∀ K ∈ S, ∀ K' ∈ S,
       ∃ K'' ∈ S, ∃ f : K'' ⟶ K ⨯ K', Sheaf.IsLocallySurjective f)
-    (h_quasiCompact : ∀ K ∈ S, Sheaf.IsQuasiCompact K)
-    (K : Sheaf J (Type u)) (hK : K ∈ S) : Sheaf.IsQuasiCompact (K ⨯ K) := by
+    (h_quasiCompact : ∀ K ∈ S, CategoryTheory.Sheaf.IsQuasiCompact K)
+    (K : Sheaf J (Type u)) (hK : K ∈ S) : CategoryTheory.Sheaf.IsQuasiCompact (K ⨯ K) := by
   obtain ⟨K'', hK''S, f, hf⟩ := h_product K hK K hK
-  exact Sheaf.isQuasiCompact_of_isLocallySurjective f hf (h_quasiCompact K'' hK''S)
+  exact CategoryTheory.Sheaf.isQuasiCompact_of_isLocallySurjective f hf (h_quasiCompact K'' hK''S)
 
 variable {I : Type u} [SmallCategory I] [IsFiltered I]
 
@@ -153,11 +153,11 @@ theorem isIso_colimit_post_rightDerived_globalSections_of_degreeZero_of_isZero
       IsZero (((Sheaf.Γ J Ab.{u}).rightDerived (n + 1)).obj (colimit E)))
     (p : ℕ) (F : I ⥤ Sheaf J Ab.{u}) :
     IsIso (colimit.post F ((Sheaf.Γ J Ab.{u}).rightDerived p)) :=
-  DeltaFunctor.isIso_colimit_post_of_isIso_zero
+  CategoryTheory.DeltaFunctor.isIso_colimit_post_of_isIso_zero
     (Stacks.Cohomology.CechDelta.rightDerivedDeltaFunctor (Sheaf.Γ J Ab.{u}))
     (fun G =>
       have := h0 G
-      Limits.isIso_colimit_post_of_natIso G (Sheaf.Γ J Ab.{u}).rightDerivedZeroIsoSelf)
+      CategoryTheory.Limits.isIso_colimit_post_of_natIso G (Sheaf.Γ J Ab.{u}).rightDerivedZeroIsoSelf)
     (fun Y hY n => have := hY;
       (Sheaf.Γ J Ab.{u}).isZero_rightDerived_obj_injective_succ n Y)
     hvan p F

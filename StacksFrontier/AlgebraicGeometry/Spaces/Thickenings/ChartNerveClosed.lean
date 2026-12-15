@@ -25,11 +25,13 @@ faithfully flat étale ring map `Γ(Q) → Γ(U ×_W Q)`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct
 
 universe u
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- **A pushout of a surjection of rings is a surjection.** In a pushout square
 `f : A → B`, `g : A → C`, `inl : B → P`, `inr : C → P` of commutative rings with `g` surjective,
@@ -38,7 +40,7 @@ theorem surjective_and_ker_of_isPushout {A B C P : CommRingCat.{u}} {f : A ⟶ B
     {inl : B ⟶ P} {inr : C ⟶ P} (H : IsPushout f g inl inr) (hg : Function.Surjective g.hom) :
     Function.Surjective inl.hom ∧ RingHom.ker inl.hom = (RingHom.ker g.hom).map f.hom := by
   have hw : ∀ a, inl.hom (f.hom a) = inr.hom (g.hom a) := fun a => by
-    rw [← RingHom.comp_apply, ← RingHom.comp_apply, ← hom_comp, ← hom_comp, H.w]
+    rw [← RingHom.comp_apply, ← RingHom.comp_apply, ← _root_.CommRingCat.hom_comp, ← _root_.CommRingCat.hom_comp, H.w]
   refine ⟨fun x => ?_, le_antisymm ?_ ?_⟩
   · have hle : Subring.closure (Set.range inl ∪ Set.range inr) ≤ inl.hom.range := by
       refine Subring.closure_le.2 (Set.union_subset ?_ ?_)
@@ -47,7 +49,7 @@ theorem surjective_and_ker_of_isPushout {A B C P : CommRingCat.{u}} {f : A ⟶ B
       · rintro _ ⟨c, rfl⟩
         obtain ⟨a, rfl⟩ := hg c
         exact ⟨f.hom a, hw a⟩
-    rw [closure_range_union_range_eq_top_of_isPushout H] at hle
+    rw [_root_.CommRingCat.closure_range_union_range_eq_top_of_isPushout H] at hle
     exact hle (Subring.mem_top x)
   · let J := (RingHom.ker g.hom).map f.hom
     let ψ : C →+* B ⧸ J := (Ideal.Quotient.lift (RingHom.ker g.hom) ((Ideal.Quotient.mk J).comp
@@ -59,11 +61,11 @@ theorem surjective_and_ker_of_isPushout {A B C P : CommRingCat.{u}} {f : A ⟶ B
         (RingEquiv.symm_apply_eq _).2 rfl
       simp only [ψ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, this,
         Ideal.Quotient.lift_mk]
-    let φ : P ⟶ of (B ⧸ J) := H.desc (ofHom (Ideal.Quotient.mk J)) (ofHom ψ) (by
+    let φ : P ⟶ _root_.CommRingCat.of (B ⧸ J) := H.desc (_root_.CommRingCat.ofHom (Ideal.Quotient.mk J)) (_root_.CommRingCat.ofHom ψ) (by
       ext a; exact (hψ a).symm)
     intro x hx
     have h1 : φ.hom (inl.hom x) = Ideal.Quotient.mk J x := by
-      rw [← RingHom.comp_apply, ← hom_comp, H.inl_desc]; rfl
+      rw [← RingHom.comp_apply, ← _root_.CommRingCat.hom_comp, H.inl_desc]; rfl
     rw [RingHom.mem_ker.1 hx, map_zero] at h1
     exact Ideal.Quotient.eq_zero_iff_mem.1 h1.symm
   · rw [Ideal.map_le_iff_le_comap]
@@ -78,16 +80,16 @@ theorem bijective_of_isPushout {A B C P : CommRingCat.{u}} [Algebra A B] [Algebr
     {fB : A ⟶ B} {fC : A ⟶ C} {u : B ⟶ P} {v : C ⟶ P} (H : IsPushout fB fC u v)
     (hB : algebraMap A B = fB.hom) (hC : algebraMap A C = fC.hom) (φ : B ⊗[A] C →+* P)
     (hφ : ∀ b c, φ (b ⊗ₜ c) = u b * v c) : Function.Bijective φ := by
-  have H' : IsPushout (ofHom (algebraMap A B)) (ofHom (algebraMap A C)) u v := by
+  have H' : IsPushout (_root_.CommRingCat.ofHom (algebraMap A B)) (_root_.CommRingCat.ofHom (algebraMap A C)) u v := by
     rw [hB, hC]; exact H
-  let e := (isPushout_tensorProduct A B C).isoIsPushout _ _ H'
+  let e := (_root_.CommRingCat.isPushout_tensorProduct A B C).isoIsPushout _ _ H'
   have heq : ∀ x, φ x = e.hom x := fun x => by
     induction x using TensorProduct.inductionOn with
     | tmul b c =>
       have h1 : e.hom (b ⊗ₜ 1) = u b :=
-        congr($((isPushout_tensorProduct A B C).inl_isoIsPushout_hom _ _ H').hom b)
+        congr($((_root_.CommRingCat.isPushout_tensorProduct A B C).inl_isoIsPushout_hom _ _ H').hom b)
       have h2 : e.hom (1 ⊗ₜ c) = v c :=
-        congr($((isPushout_tensorProduct A B C).inr_isoIsPushout_hom _ _ H').hom c)
+        congr($((_root_.CommRingCat.isPushout_tensorProduct A B C).inr_isoIsPushout_hom _ _ H').hom c)
       rw [hφ, ← h1, ← h2, ← map_mul, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
     | add x y hx hy => rw [map_add, map_add, hx, hy]
   have : (φ : B ⊗[A] C → P) = e.commRingCatIsoToRingEquiv := funext heq
@@ -97,6 +99,7 @@ theorem bijective_of_isPushout {A B C P : CommRingCat.{u}} [Algebra A B] [Algebr
 end CommRingCat
 
 namespace Module.Descent
+open scoped _root_.Module
 
 /-- **A diagram with compatible surjections onto a nerve modulo `0` is a nerve modulo the
 kernel.** Let `qB : B → B'`, `qC : C → C'`, `qD : D → D'` be surjective with kernels `K`,
@@ -141,26 +144,27 @@ theorem isNerveReduction_of_surjections {R R'' : Type u} [CommRing R] [CommRing 
 end Module.Descent
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Functions on the base change of a closed immersion of affine schemes.** In a pullback
 square `X' = X ×_Y Y'` of schemes with `X`, `Y`, `Y'` affine and `i : Y' → Y` a closed
 immersion, the restriction `Γ(X) → Γ(X')` is surjective with kernel the extension of the kernel
 of `Γ(Y) → Γ(Y')`. -/
-theorem surjective_and_ker_appTop_of_isPullback {X Y X' Y' : Scheme.{u}} [IsAffine X]
-    [IsAffine Y] [IsAffine Y'] {i' : X' ⟶ X} {g' : X' ⟶ Y'} {g : X ⟶ Y} {i : Y' ⟶ Y}
-    (h : IsPullback i' g' g i) [IsClosedImmersion i] :
+theorem surjective_and_ker_appTop_of_isPullback {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine Y'] {i' : X' ⟶ X} {g' : X' ⟶ Y'} {g : X ⟶ Y} {i : Y' ⟶ Y}
+    (h : IsPullback i' g' g i) [AlgebraicGeometry.IsClosedImmersion i] :
     Function.Surjective i'.appTop.hom ∧
       RingHom.ker i'.appTop.hom = (RingHom.ker i.appTop.hom).map g.appTop.hom :=
-  CommRingCat.surjective_and_ker_of_isPushout (isPushout_appTop_of_isPullback h)
-    (IsClosedImmersion.isAffine_surjective_of_isAffine i).2
+  CommRingCat.surjective_and_ker_of_isPushout (AlgebraicGeometry.isPushout_appTop_of_isPullback h)
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine i).2
 
 /-- Pulling functions back along `g` then `f` is pulling back along `f ≫ g`. -/
-theorem appTop_appTop {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (z : Γ(Z, ⊤)) :
+theorem appTop_appTop {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (z : Γ(Z, ⊤)) :
     f.appTop.hom (g.appTop.hom z) = (f ≫ g).appTop.hom z := by
-  rw [Scheme.Hom.comp_appTop]; rfl
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]; rfl
 
 /-- Two composites of pullbacks of functions agree when the composites of morphisms agree. -/
-private theorem appTop_appTop_eq {X Y Y' Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {f' : X ⟶ Y'}
+private theorem appTop_appTop_eq {X Y Y' Z : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {f' : X ⟶ Y'}
     {g' : Y' ⟶ Z} (h : f ≫ g = f' ≫ g') (z : Γ(Z, ⊤)) :
     f.appTop.hom (g.appTop.hom z) = f'.appTop.hom (g'.appTop.hom z) := by
   rw [appTop_appTop, appTop_appTop, h]
@@ -169,8 +173,8 @@ private theorem appTop_appTop_eq {X Y Y' Z : Scheme.{u}} {f : X ⟶ Y} {g : Y �
 `g : U₀ → T` be a surjective étale morphism of affine schemes, `tQ, sQ : R₀ ⇉ U₀` its kernel
 pair and `e₁₂, e₂₃ : W₀ ⇉ R₀` the fibre product `R₀ ×_{sQ, U₀, tQ} R₀`, with `e₁₃ : W₀ → R₀`
 satisfying the coface identities. Then the rings of functions form a nerve modulo `0`. -/
-theorem isNerveReduction_bot_of_isPullback {T U₀ R₀ W₀ : Scheme.{u}} [IsAffine T] [IsAffine U₀]
-    [IsAffine R₀] [IsAffine W₀] (g : U₀ ⟶ T) [Etale g] [Surjective g] {tQ sQ : R₀ ⟶ U₀}
+theorem isNerveReduction_bot_of_isPullback {T U₀ R₀ W₀ : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine U₀]
+    [AlgebraicGeometry.IsAffine R₀] [AlgebraicGeometry.IsAffine W₀] (g : U₀ ⟶ T) [AlgebraicGeometry.Etale g] [AlgebraicGeometry.Surjective g] {tQ sQ : R₀ ⟶ U₀}
     (hR : IsPullback tQ sQ g g) {e₁₂ e₁₃ e₂₃ : W₀ ⟶ R₀} (hW : IsPullback e₁₂ e₂₃ sQ tQ)
     (h₁₂₁₃ : e₁₂ ≫ tQ = e₁₃ ≫ tQ) (h₁₃₂₃ : e₁₃ ≫ sQ = e₂₃ ≫ sQ)
     {R'' : Type u} [CommRing R''] [Algebra R'' Γ(U₀, ⊤)] [Algebra R'' Γ(R₀, ⊤)]
@@ -202,10 +206,10 @@ theorem isNerveReduction_bot_of_isPullback {T U₀ R₀ W₀ : Scheme.{u}} [IsAf
   let e₁₃' : Γ(R₀, ⊤) →ₐ[Γ(T, ⊤)] Γ(W₀, ⊤) := { e₁₃.appTop.hom with commutes' := c₁₃ }
   let e₂₃' : Γ(R₀, ⊤) →ₐ[Γ(T, ⊤)] Γ(W₀, ⊤) := { e₂₃.appTop.hom with commutes' := c₂₃ }
   have : Algebra.Etale Γ(T, ⊤) Γ(U₀, ⊤) :=
-    RingHom.etale_algebraMap.1 (HasRingHomProperty.appTop (P := @Etale) g inferInstance)
+    RingHom.etale_algebraMap.1 (AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) g inferInstance)
   have : Module.FaithfullyFlat Γ(T, ⊤) Γ(U₀, ⊤) :=
     RingHom.faithfullyFlat_algebraMap_iff.1
-      ((Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).1 ⟨inferInstance, inferInstance⟩)
+      ((AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).1 ⟨inferInstance, inferInstance⟩)
   refine Module.Descent.isNerveReduction_bot_of_bijective _ _ _ _ _ p₁' p₂' e₁₂' e₁₃' e₂₃'
     (fun b => (hp₁ b).symm) (fun b => (hp₂ b).symm) (fun c => (hf₁₂ c).symm)
     (fun c => (hf₁₃ c).symm) (fun c => (hf₂₃ c).symm) ?_ ?_ ?_ ?_ ?_
@@ -215,13 +219,13 @@ theorem isNerveReduction_bot_of_isPullback {T U₀ R₀ W₀ : Scheme.{u}} [IsAf
     exact appTop_appTop_eq hW.w b
   · refine AlgHom.ext fun b => ?_
     exact appTop_appTop_eq h₁₃₂₃ b
-  · exact CommRingCat.bijective_of_isPushout (isPushout_appTop_of_isPullback hR) rfl rfl
+  · exact CommRingCat.bijective_of_isPushout (AlgebraicGeometry.isPushout_appTop_of_isPullback hR) rfl rfl
       (Module.Descent.chartMap p₁' p₂' (AlgHom.id _ _)).toRingHom fun b c => by
         simp only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, Module.Descent.chartMap_tmul,
           AlgHom.id_apply]
         rfl
   · have hP : IsPullback (e₁₂ ≫ tQ) e₂₃ g (tQ ≫ g) := (hW.flip.paste_vert hR.flip).flip
-    exact CommRingCat.bijective_of_isPushout (isPushout_appTop_of_isPullback hP) rfl rfl
+    exact CommRingCat.bijective_of_isPushout (AlgebraicGeometry.isPushout_appTop_of_isPullback hP) rfl rfl
       (Module.Descent.tripleMap p₁' e₁₂' e₂₃' (AlgHom.id _ _)).toRingHom fun b c => by
         simp only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, Module.Descent.tripleMap_tmul,
           AlgHom.id_apply]
@@ -237,10 +241,10 @@ scheme. Suppose `R₀ = R ×_{t, U} U₀` (with projections `r`, `tQ`), that `sQ
 `w`, `e₁₂Q`), and that `e₁₃Q, e₂₃Q : W₀ → R₀` lift `w ≫ e₁₃`, `w ≫ e₂₃` with `W₀` the fibre
 product `R₀ ×_{sQ, U₀, tQ} R₀` and the coface identities. Then the rings of functions of `U`,
 `R`, `W` form a nerve modulo the kernel of `Γ(U) → Γ(U₀)`. -/
-theorem isNerveReduction_of_isClosedImmersion {U R W U₀ R₀ W₀ T : Scheme.{u}} [IsAffine U]
-    [IsAffine R] [IsAffine W] [IsAffine U₀] [IsAffine R₀] [IsAffine W₀] [IsAffine T]
-    {t s : R ⟶ U} {e₁₂ e₁₃ e₂₃ : W ⟶ R} (i : U₀ ⟶ U) [IsClosedImmersion i] (g : U₀ ⟶ T)
-    [Etale g] [Surjective g] {r : R₀ ⟶ R} {tQ sQ : R₀ ⟶ U₀} {w : W₀ ⟶ W}
+theorem isNerveReduction_of_isClosedImmersion {U R W U₀ R₀ W₀ T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U]
+    [AlgebraicGeometry.IsAffine R] [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsAffine U₀] [AlgebraicGeometry.IsAffine R₀] [AlgebraicGeometry.IsAffine W₀] [AlgebraicGeometry.IsAffine T]
+    {t s : R ⟶ U} {e₁₂ e₁₃ e₂₃ : W ⟶ R} (i : U₀ ⟶ U) [AlgebraicGeometry.IsClosedImmersion i] (g : U₀ ⟶ T)
+    [AlgebraicGeometry.Etale g] [AlgebraicGeometry.Surjective g] {r : R₀ ⟶ R} {tQ sQ : R₀ ⟶ U₀} {w : W₀ ⟶ W}
     {e₁₂Q e₁₃Q e₂₃Q : W₀ ⟶ R₀} (hr : IsPullback r tQ t i) (hsQ : sQ ≫ i = r ≫ s)
     (hRQ : IsPullback tQ sQ g g) (hw : IsPullback w e₁₂Q e₁₂ r)
     (hWQ : IsPullback e₁₂Q e₂₃Q sQ tQ) (h₁₃ : e₁₃Q ≫ r = w ≫ e₁₃) (h₂₃ : e₂₃Q ≫ r = w ≫ e₂₃)
@@ -285,9 +289,10 @@ theorem isNerveReduction_of_isClosedImmersion {U R W U₀ R₀ W₀ T : Scheme.{
       commutes' := fun a => (c₂₃ _).symm.trans (congrArg _ (e₂₃'.commutes a)) }
   exact Module.Descent.isNerveReduction_of_surjections (p₁' := q₁) (p₂' := q₂) (e₁₂' := f₁₂)
     (e₁₃' := f₁₃) (e₂₃' := f₂₃) i.appTop.hom r.appTop.hom w.appTop.hom
-    (IsClosedImmersion.isAffine_surjective_of_isAffine i).2 hsC hsD _ rfl (by rw [hkC, hp₁'])
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine i).2 hsC hsD _ rfl (by rw [hkC, hp₁'])
     (by rw [hkD, hpe]) c₁ c₂ c₁₂ c₁₃ c₂₃
     (isNerveReduction_bot_of_isPullback g hRQ hWQ h₁₂₁₃Q h₁₃₂₃Q q₁ q₂ f₁₂ f₁₃ f₂₃
       (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl))
 
 end AlgebraicGeometry
+end Stacks

@@ -61,9 +61,10 @@ criterion for a presentation.
 * [Stacks Project, Tag 0507](https://stacks.math.columbia.edu/tag/0507)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory
 
@@ -137,10 +138,11 @@ theorem TwoFibreProductOver.exists_based_factorization_fst_iff (hb : b ⋙ p𝒳
 end CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Each of the three substack conditions of Stacks 04YM supplies strict fullness of the
 object property and algebraicity of the full subcategory it cuts out, and those are the only
@@ -189,28 +191,28 @@ theorem prop_of_locally_isoOverId
     {V : BigFppfOver B S hS} (x : 𝒳.val.val.p.Fiber V)
     {R : Sieve V} (hR : R ∈ BigFppfOver.topology B S hS V)
     (hloc : ∀ ⦃V' : BigFppfOver B S hS⦄ (k : V' ⟶ V), R.arrows k →
-      Functor.IsoOverId 𝒳.val.val.p P (Functor.pullbackFiber 𝒳.val.val.p x k).val) :
+      CategoryTheory.Functor.IsoOverId 𝒳.val.val.p P (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x k).val) :
     P x.val := by
-  have hstX : 𝒳.val.val.p.IsStack (BigFppfOver.topology B S hS) :=
+  have hstX : (CategoryTheory.Functor.IsStack 𝒳.val.val.p (BigFppfOver.topology B S hS)) :=
     isStack_of_isAlgebraicStack B S hS 𝒳.property
-  have hstP : (fullSubcategoryBased 𝒳 P).p.IsStack (BigFppfOver.topology B S hS) :=
+  have hstP : (CategoryTheory.Functor.IsStack (fullSubcategoryBased 𝒳 P).p (BigFppfOver.topology B S hS)) :=
     isStack_of_isAlgebraicStack B S hS hPalg
-  have hfibP : (Functor.restrict 𝒳.val.val.p P).IsFibered := hstP.isFibered
-  have hF : Functor.IsFibredOneMorphism (Functor.restrict 𝒳.val.val.p P) 𝒳.val.val.p P.ι :=
-    Functor.IsFiberedInGroupoids.isFibredOneMorphism 𝒳.val.property rfl
-  obtain ⟨x₁, ⟨e⟩⟩ := Functor.exists_iso_of_locally_essImage hF hstP.hasEffectiveDescent
+  have hfibP : (CategoryTheory.Functor.restrict 𝒳.val.val.p P).IsFibered := hstP.isFibered
+  have hF : CategoryTheory.Functor.IsFibredOneMorphism (CategoryTheory.Functor.restrict 𝒳.val.val.p P) 𝒳.val.val.p P.ι :=
+    CategoryTheory.Functor.IsFiberedInGroupoids.isFibredOneMorphism 𝒳.val.property rfl
+  obtain ⟨x₁, ⟨e⟩⟩ := CategoryTheory.Functor.exists_iso_of_locally_essImage hF hstP.hasEffectiveDescent
     (hstX.isMorSheaf V) x hR (fun {V'} k hk => by
       obtain ⟨y', hy', ey, hey⟩ := hloc k hk
-      have hpb : 𝒳.val.val.p.obj (Functor.pullbackFiber 𝒳.val.val.p x k).val = V' :=
-        (Functor.pullbackFiber 𝒳.val.val.p x k).property
-      have hy'o : (Functor.restrict 𝒳.val.val.p P).obj ⟨y', hy'⟩ = V' :=
+      have hpb : 𝒳.val.val.p.obj (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x k).val = V' :=
+        (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x k).property
+      have hy'o : (CategoryTheory.Functor.restrict 𝒳.val.val.p P).obj ⟨y', hy'⟩ = V' :=
         (IsHomLift.codomain_eq 𝒳.val.val.p
-          (𝟙 (𝒳.val.val.p.obj (Functor.pullbackFiber 𝒳.val.val.p x k).val)) ey.hom).trans hpb
-      refine ⟨⟨⟨y', hy'⟩, hy'o⟩, ⟨Functor.Fiber.isoMk ey.symm ?_⟩⟩
+          (𝟙 (𝒳.val.val.p.obj (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x k).val)) ey.hom).trans hpb
+      refine ⟨⟨⟨y', hy'⟩, hy'o⟩, ⟨CategoryTheory.Functor.Fiber.isoMk ey.symm ?_⟩⟩
       have hinv : 𝒳.val.val.p.IsHomLift
-          (𝟙 (𝒳.val.val.p.obj (Functor.pullbackFiber 𝒳.val.val.p x k).val)) ey.symm.hom := by
+          (𝟙 (𝒳.val.val.p.obj (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x k).val)) ey.symm.hom := by
         simpa using IsHomLift.inv 𝒳.val.val.p
-          (𝟙 (𝒳.val.val.p.obj (Functor.pullbackFiber 𝒳.val.val.p x k).val)) ey.hom
+          (𝟙 (𝒳.val.val.p.obj (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x k).val)) ey.hom
       rwa [hpb] at hinv)
   exact P.prop_of_iso ((Functor.Fiber.fiberInclusion (p := 𝒳.val.val.p)).mapIso e) x₁.val.property
 
@@ -225,7 +227,7 @@ theorem basedComp_obj {𝒞 : Type (u + 1)} [Category.{u} 𝒞]
 theorem homFunctor_quotientStackProjectionHom_obj
     {Bs : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS Bs)
     (z : (liftedObjectSpace G).val.obj) :
-    (CatFiberedInGroupoids.homFunctor (quotientStackProjectionHom G)).obj z
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (quotientStackProjectionHom G)).obj z
       = (quotientStackProjection G).obj ((objectSpaceLiftDown G).obj z) := rfl
 
 /-- **Part (1) of Stacks 044X along a presentation.** Every object of a fibre of a presented
@@ -247,7 +249,7 @@ theorem exists_local_hom_from_presentation
         ∃ (uu : (fibredCategory B S hS G.objects.obj).val.obj)
           (ζ : E.obj ((quotientStackProjection G).obj uu) ⟶ x.val),
           𝒳.val.val.p.IsHomLift k ζ := by
-  obtain ⟨Fi, hFi, η, ε, hη, hε⟩ := Functor.IsFiberedInGroupoids.isEquivalence_over
+  obtain ⟨Fi, hFi, η, ε, hη, hε⟩ := CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over
     (quotientStack G).p 𝒳.val.val.p (isFiberedInGroupoids_quotientStack G) 𝒳.val.property
     E hE inferInstance
   obtain ⟨xo, rfl⟩ := x
@@ -258,7 +260,7 @@ theorem exists_local_hom_from_presentation
   refine ⟨R, hR, fun V' k hk => ?_⟩
   obtain ⟨z, φ, hφ⟩ := hloc hk
   refine ⟨(objectSpaceLiftDown G).obj z, E.map φ ≫ ε.hom.app xo, ?_⟩
-  have h₁ : 𝒳.val.val.p.IsHomLift k (E.map φ) := Functor.isHomLift_map_of_comp_eq hE k φ
+  have h₁ : 𝒳.val.val.p.IsHomLift k (E.map φ) := CategoryTheory.Functor.isHomLift_map_of_comp_eq hE k φ
   have h₂ := hε xo
   simpa only [homFunctor_quotientStackProjectionHom_obj, Functor.id_obj, Category.comp_id] using
     IsHomLift.comp 𝒳.val.val.p k (𝟙 (𝒳.val.val.p.obj xo)) (E.map φ) (ε.hom.app xo)
@@ -282,7 +284,7 @@ theorem forall_prop_of_forall_twoFibreProduct
     {P : ObjectProperty 𝒳.val.val.obj} [P.IsClosedUnderIsomorphisms]
     (hPalg : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P))
     (fb : 𝒴.val.val ⥤ᵇ 𝒳.val.val)
-    (h : ∀ d : TwoFibreProductOver (fibredCategory B S hS G.objects.obj).val.p
+    (h : ∀ d : CategoryTheory.TwoFibreProductOver (fibredCategory B S hS G.objects.obj).val.p
           𝒴.val.val.p 𝒳.val.val.p
           ((quotientStackProjection G).comp
             (⟨E, hE⟩ : (quotientStack G) ⥤ᵇ 𝒳.val.val)).toFunctor fb.toFunctor,
@@ -309,18 +311,18 @@ theorem forall_prop_of_forall_twoFibreProduct
     IsHomLift.domain_eq 𝒳.val.val.p k ζ
   have hvert : 𝒳.val.val.p.IsHomLift (𝟙 V')
       (Functor.IsCartesian.domainUniqueUpToIso 𝒳.val.val.p k ζY ζ).hom := inferInstance
-  have hd : P (fb.obj (Functor.pullbackFiber 𝒴.val.val.p Yf k).val) :=
+  have hd : P (fb.obj (CategoryTheory.Functor.pullbackFiber 𝒴.val.val.p Yf k).val) :=
     h { base := V'
         x := uu
-        y := (Functor.pullbackFiber 𝒴.val.val.p Yf k).val
+        y := (CategoryTheory.Functor.pullbackFiber 𝒴.val.val.p Yf k).val
         hx := (((quotientStackProjection G).comp
           (⟨E, hE⟩ : (quotientStack G) ⥤ᵇ 𝒳.val.val)).w_obj uu).symm.trans hdomζ
-        hy := (Functor.pullbackFiber 𝒴.val.val.p Yf k).property
+        hy := (CategoryTheory.Functor.pullbackFiber 𝒴.val.val.p Yf k).property
         iso := (Functor.IsCartesian.domainUniqueUpToIso 𝒳.val.val.p k ζY ζ :
           E.obj ((quotientStackProjection G).obj uu) ≅
-            fb.obj (Functor.pullbackFiber 𝒴.val.val.p Yf k).val)
+            fb.obj (CategoryTheory.Functor.pullbackFiber 𝒴.val.val.p Yf k).val)
         vertical := hvert }
-  exact Functor.isoOverId_pullbackFiber 𝒳.val.val.p P ⟨fb.obj Y, fb.w_obj Y⟩ k ζY hcζY hd
+  exact CategoryTheory.Functor.isoOverId_pullbackFiber 𝒳.val.val.p P ⟨fb.obj Y, fb.w_obj Y⟩ k ζY hcζY hd
 
 /-- The factorization criterion of Stacks 0507 for any property `P` of the objects of `𝒳`
 which is closed under isomorphism and whose full subcategory is an algebraic stack (as it is for
@@ -346,30 +348,30 @@ theorem factorsThroughSubstack_iff_presentation_of_isAlgebraicStack
     let U := (fibredCategory B S hS G.objects.obj).val
     let p := (quotientStackProjection G).comp
       (⟨E, hE⟩ : (quotientStack G) ⥤ᵇ 𝒳.val.val)
-    let F := TwoFibreProductOver.structureFunctor U.p 𝒴.val.val.p 𝒳.val.val.p
+    let F := CategoryTheory.TwoFibreProductOver.structureFunctor U.p 𝒴.val.val.p 𝒳.val.val.p
       p.toFunctor f.hom.hom.toFunctor
     let D := BasedCategory.ofFunctor F
     let q : D ⥤ᵇ U :=
-      { toFunctor := TwoFibreProductOver.fst U.p 𝒴.val.val.p 𝒳.val.val.p
+      { toFunctor := CategoryTheory.TwoFibreProductOver.fst U.p 𝒴.val.val.p 𝒳.val.val.p
           p.toFunctor f.hom.hom.toFunctor
-        w := TwoFibreProductOver.fst_comp_eq }
+        w := CategoryTheory.TwoFibreProductOver.fst_comp_eq }
     let i := fullSubcategoryBasedInclusion 𝒳 P
     let Z := BasedCategory.ofFunctor
-      (TwoFibreProductOver.structureFunctor U.p
+      (CategoryTheory.TwoFibreProductOver.structureFunctor U.p
         (fullSubcategoryBased 𝒳 P).p
         𝒳.val.val.p p.toFunctor i.toFunctor)
     let z : Z ⥤ᵇ U :=
-      { toFunctor := TwoFibreProductOver.fst U.p
+      { toFunctor := CategoryTheory.TwoFibreProductOver.fst U.p
           (fullSubcategoryBased 𝒳 P).p
           𝒳.val.val.p p.toFunctor i.toFunctor
-        w := TwoFibreProductOver.fst_comp_eq }
+        w := CategoryTheory.TwoFibreProductOver.fst_comp_eq }
     (∃ g : 𝒴.val.val ⥤ᵇ fullSubcategoryBased 𝒳 P,
       Nonempty (g.comp i ≅ f.hom.hom)) ↔
       (∃ g : D ⥤ᵇ Z, Nonempty (g.comp z ≅ q)) := by
   intro U p F D q i Z z
   refine Iff.trans (exists_based_factorization_iff f.hom.hom) ?_
   refine Iff.trans ?_
-    (TwoFibreProductOver.exists_based_factorization_fst_iff f.hom.hom.w P).symm
+    (CategoryTheory.TwoFibreProductOver.exists_based_factorization_fst_iff f.hom.hom.w P).symm
   exact ⟨fun hY d => hY _,
     fun hd => forall_prop_of_forall_twoFibreProduct G E hE hPalg f.hom.hom hd⟩
 
@@ -397,23 +399,23 @@ theorem factorsThroughSubstack_iff_presentation
     let U := (fibredCategory B S hS G.objects.obj).val
     let p := (quotientStackProjection G).comp
       (⟨E, hE⟩ : (quotientStack G) ⥤ᵇ 𝒳.val.val)
-    let F := TwoFibreProductOver.structureFunctor U.p 𝒴.val.val.p 𝒳.val.val.p
+    let F := CategoryTheory.TwoFibreProductOver.structureFunctor U.p 𝒴.val.val.p 𝒳.val.val.p
       p.toFunctor f.hom.hom.toFunctor
     let D := BasedCategory.ofFunctor F
     let q : D ⥤ᵇ U :=
-      { toFunctor := TwoFibreProductOver.fst U.p 𝒴.val.val.p 𝒳.val.val.p
+      { toFunctor := CategoryTheory.TwoFibreProductOver.fst U.p 𝒴.val.val.p 𝒳.val.val.p
           p.toFunctor f.hom.hom.toFunctor
-        w := TwoFibreProductOver.fst_comp_eq }
+        w := CategoryTheory.TwoFibreProductOver.fst_comp_eq }
     let i := fullSubcategoryBasedInclusion 𝒳 P
     let Z := BasedCategory.ofFunctor
-      (TwoFibreProductOver.structureFunctor U.p
+      (CategoryTheory.TwoFibreProductOver.structureFunctor U.p
         (fullSubcategoryBased 𝒳 P).p
         𝒳.val.val.p p.toFunctor i.toFunctor)
     let z : Z ⥤ᵇ U :=
-      { toFunctor := TwoFibreProductOver.fst U.p
+      { toFunctor := CategoryTheory.TwoFibreProductOver.fst U.p
           (fullSubcategoryBased 𝒳 P).p
           𝒳.val.val.p p.toFunctor i.toFunctor
-        w := TwoFibreProductOver.fst_comp_eq }
+        w := CategoryTheory.TwoFibreProductOver.fst_comp_eq }
     (∃ g : 𝒴.val.val ⥤ᵇ fullSubcategoryBased 𝒳 P,
       Nonempty (g.comp i ≅ f.hom.hom)) ↔
       (∃ g : D ⥤ᵇ Z, Nonempty (g.comp z ≅ q)) := by
@@ -423,3 +425,4 @@ theorem factorsThroughSubstack_iff_presentation
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

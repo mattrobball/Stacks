@@ -40,11 +40,13 @@ localization at `𝔭ᶜ`.  The resulting comparison map is only `A`-linear; it 
 `LinearEquiv.extendScalarsOfIsLocalization`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- An ideal `a` of `A` is not contained in the contraction of `q ⊆ A ⧸ J` along the quotient map
 as soon as the image of `a` in `A ⧸ J` contains an element outside `q`. -/
@@ -150,3 +152,4 @@ theorem Module.free_localizedModule_atPrime_of_quotient {A : Type u} [CommRing A
   exact free_localizedModule_atPrime_of_quotient_aux J (N : Type u) q r e
 
 end
+end Stacks

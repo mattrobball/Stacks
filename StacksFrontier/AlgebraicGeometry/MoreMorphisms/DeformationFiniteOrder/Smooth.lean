@@ -72,7 +72,7 @@ theorem FlatDeformationDiagram.smooth_iff (D : FlatDeformationDiagram.{u}) :
     (D.isPullback_X.of_bot D.comm_f D.isPullback_Y)⟩
   have : LocallyOfFiniteType D.g' := D.finiteType_Y'
   have : LocallyOfFinitePresentation (D.f' ≫ D.g') := D.finitePresentation_X'
-  have : LocallyOfFinitePresentation D.f' := locallyOfFinitePresentation_of_comp D.f' D.g'
+  have : LocallyOfFinitePresentation D.f' := AlgebraicGeometry.locallyOfFinitePresentation_of_comp D.f' D.g'
   have : Flat D.f' := D.flat_iff.1 inferInstance
   exact smooth_of_isPullback_of_thickening D.iY_thickening D.isPullback_f hf
 

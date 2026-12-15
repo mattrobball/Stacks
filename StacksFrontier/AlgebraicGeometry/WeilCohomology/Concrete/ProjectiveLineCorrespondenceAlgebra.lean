@@ -59,32 +59,32 @@ universe u
 
 namespace CategoryTheory.GradedCategory
 
-variable {R : Type*} [CommRing R] {C : Type*} [Category C] [Preadditive C] [GradedCategory R C]
+variable {R : Type*} [CommRing R] {C : Type*} [Category C] [Preadditive C] [Stacks.CategoryTheory.GradedCategory R C]
 
 /-- The degree-zero endomorphisms of an object of a graded category, a subalgebra of its
 endomorphism algebra: identities have degree zero and composition adds degrees. -/
-def degreeZeroSubalgebra (X : C) : Subalgebra R (End X) where
-  carrier := {f | f.asHom ∈ grade (R := R) X X 0}
+def _root_.Stacks.CategoryTheory.GradedCategory.degreeZeroSubalgebra (X : C) : Subalgebra R (End X) where
+  carrier := {f | f.asHom ∈ Stacks.CategoryTheory.GradedCategory.grade (R := R) X X 0}
   mul_mem' {a b} ha hb := by
-    have h := comp_mem (R := R) ha hb
+    have h := Stacks.CategoryTheory.GradedCategory.comp_mem (R := R) ha hb
     rw [add_zero] at h
     exact h
-  add_mem' ha hb := (grade (R := R) X X 0).add_mem ha hb
-  zero_mem' := (grade (R := R) X X 0).zero_mem
+  add_mem' ha hb := (Stacks.CategoryTheory.GradedCategory.grade (R := R) X X 0).add_mem ha hb
+  zero_mem' := (Stacks.CategoryTheory.GradedCategory.grade (R := R) X X 0).zero_mem
   algebraMap_mem' r := by
     rw [Algebra.algebraMap_eq_smul_one]
-    exact (grade (R := R) X X 0).smul_mem r (id_mem (R := R) X)
+    exact (Stacks.CategoryTheory.GradedCategory.grade (R := R) X X 0).smul_mem r (Stacks.CategoryTheory.GradedCategory.id_mem (R := R) X)
 
 /-- An endomorphism lies in the degree-zero subalgebra if and only if it has degree zero. -/
-theorem mem_degreeZeroSubalgebra {X : C} {f : End X} :
-    f ∈ degreeZeroSubalgebra (R := R) X ↔ f.asHom ∈ grade (R := R) X X 0 :=
+theorem _root_.Stacks.CategoryTheory.GradedCategory.mem_degreeZeroSubalgebra {X : C} {f : End X} :
+    f ∈ Stacks.CategoryTheory.GradedCategory.degreeZeroSubalgebra (R := R) X ↔ f.asHom ∈ Stacks.CategoryTheory.GradedCategory.grade (R := R) X X 0 :=
   Iff.rfl
 
 end CategoryTheory.GradedCategory
 
 namespace Stacks.WeilCohomology
 
-open CategoryTheory.GradedCategory
+open _root_.CategoryTheory.GradedCategory
 
 variable (k : Type u) [Field k]
 
@@ -101,7 +101,7 @@ local notation "σ₂" => pullback.fst σ σ ≫ σ
 local notation "𝐗" => Functor.obj (canonicalGraphFunctor k) (Opposite.op (projectiveLineObj k))
 
 /-- The projective line has relative dimension one over `k`. -/
-theorem relativeDimension_projectiveLine : RelativeDimension σ 1 := by
+theorem relativeDimension_projectiveLine : AlgebraicGeometry.RelativeDimension σ 1 := by
   have h := relativeDimension_of_isIntegral_over_field k σ
   rwa [relativeDimension_projectiveLine_genericPoint] at h
 
@@ -125,16 +125,16 @@ def projectiveLineCorrBasis :
 correspondences of degree zero, `Corr⁰(P¹_k, P¹_k)`. -/
 def projectiveLineDegreeZeroEquiv :
     SmoothProjectiveCorr (projectiveLineObj k) (projectiveLineObj k) 0 ≃ₗ[ℚ]
-      degreeZeroSubalgebra (R := ℚ) 𝐗 :=
+      CategoryTheory.GradedCategory.degreeZeroSubalgebra (R := ℚ) 𝐗 :=
   LinearEquiv.ofBijective
     ((End.linearEquiv (R := ℚ) (X := 𝐗).symm.toLinearMap ∘ₗ DirectSum.lof ℚ ℤ
         (fun i ↦ SmoothProjectiveCorr (projectiveLineObj k) (projectiveLineObj k) i) 0).codRestrict
-      (degreeZeroSubalgebra (R := ℚ) 𝐗).toSubmodule
+      (CategoryTheory.GradedCategory.degreeZeroSubalgebra (R := ℚ) 𝐗).toSubmodule
       fun c ↦ (GradedCompositionData.mem_grade_iff _).2 ⟨c, (DirectSum.lof_eq_of ℚ ℤ _ 0 c).symm⟩)
     ⟨fun a b h ↦ DirectSum.of_injective (β := fun i ↦
         SmoothProjectiveCorr (projectiveLineObj k) (projectiveLineObj k) i) 0
         (((DirectSum.lof_eq_of ℚ ℤ _ 0 a).symm.trans
-          (congrArg (fun f : degreeZeroSubalgebra (R := ℚ) 𝐗 ↦ (f : End 𝐗).asHom) h)).trans
+          (congrArg (fun f : CategoryTheory.GradedCategory.degreeZeroSubalgebra (R := ℚ) 𝐗 ↦ (f : End 𝐗).asHom) h)).trans
           (DirectSum.lof_eq_of ℚ ℤ _ 0 b)),
       fun ⟨f, hf⟩ ↦ by
         obtain ⟨a, ha⟩ := (GradedCompositionData.mem_grade_iff _).1 hf
@@ -151,7 +151,7 @@ theorem projectiveLineDegreeZeroEquiv_apply
 
 /-- The basis `c₀, c₂` of the degree-zero endomorphism algebra of `P¹_k`. -/
 def projectiveLineDegreeZeroBasis :
-    Module.Basis (Fin 2) ℚ (degreeZeroSubalgebra (R := ℚ) 𝐗) :=
+    Module.Basis (Fin 2) ℚ (CategoryTheory.GradedCategory.degreeZeroSubalgebra (R := ℚ) 𝐗) :=
   (projectiveLineCorrBasis k).map (projectiveLineDegreeZeroEquiv k)
 
 variable {k} (x : (fieldChowSituation k).S ⟶ relativeProjectiveLine (Spec (CommRingCat.of k)))
@@ -348,7 +348,7 @@ theorem projectiveLineDegreeZeroBasis_mul_self :
 category of correspondences, with composition as multiplication, are the product algebra, via
 `(a, b) ↦ a c₀ + b c₂`. -/
 @[stacks 0FG6 "Corr⁰(X, X) = ℚ × ℚ as a ℚ-algebra"]
-def projectiveLineCorrAlgEquiv : (ℚ × ℚ) ≃ₐ[ℚ] degreeZeroSubalgebra (R := ℚ) 𝐗 :=
+def projectiveLineCorrAlgEquiv : (ℚ × ℚ) ≃ₐ[ℚ] CategoryTheory.GradedCategory.degreeZeroSubalgebra (R := ℚ) 𝐗 :=
   algEquivProdOfBasisOfAddEqOne (projectiveLineDegreeZeroBasis k)
     (projectiveLineDegreeZeroBasis_add k) (projectiveLineDegreeZeroBasis_mul_self k)
 

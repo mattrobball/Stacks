@@ -222,8 +222,8 @@ hypercovering is a quasi-compact object of the site, then the hypercover cochain
 abelian sheaf commutes with direct sums. -/
 private lemma preservesColimitsOfShape_hypercoverCochainInt
     [∀ n : ℕ, Unique (K.obj (op ⦋n⦌)).I] (ι : Type (max u v w))
-    (hqc : ∀ n : ℕ, J.toGrothendieck.IsQuasiCompactObject
-      ((K.obj (op ⦋n⦌)).obj default).left) :
+    (hqc : ∀ n : ℕ, (GrothendieckTopology.IsQuasiCompactObject J.toGrothendieck
+      ((K.obj (op ⦋n⦌)).obj default).left)) :
     PreservesColimitsOfShape (Discrete ι) (hypercoverCochainIntFunctor J U K) := by
   refine HomologicalComplex.preservesColimitsOfShape_of_eval _ (fun p => ?_)
   by_cases hp : 0 ≤ p
@@ -472,8 +472,8 @@ omit [HasSheafify J.toGrothendieck AddCommGrpCat.{u}]
 /-- **The hypercover total complex commutes with direct sums.** -/
 private lemma preservesColimitsOfShape_hypercoverTotalCochainFunctor
     [∀ n : ℕ, Unique (K.obj (op ⦋n⦌)).I] (ι : Type u)
-    (hqc : ∀ n : ℕ, J.toGrothendieck.IsQuasiCompactObject
-      ((K.obj (op ⦋n⦌)).obj default).left) :
+    (hqc : ∀ n : ℕ, (GrothendieckTopology.IsQuasiCompactObject J.toGrothendieck
+      ((K.obj (op ⦋n⦌)).obj default).left)) :
     PreservesColimitsOfShape (Discrete ι) (hypercoverTotalCochainFunctor J U K) := by
   have hcol := hasColimitsOfShape_sheaf J ι
   have h1 : PreservesColimitsOfShape (Discrete ι) (hypercoverCochainIntFunctor J U K) :=
@@ -511,7 +511,7 @@ public def IsSingletonExactQuasiCompact : Prop :=
   ∀ n : ℕ, ∃ i : (K.obj (op ⦋n⦌)).I, (∀ j, j = i) ∧
     exactFunctor (Sheaf J.toGrothendieck AddCommGrpCat.{u}) AddCommGrpCat.{u}
       (sheafSectionsFunctor J ((K.obj (op ⦋n⦌)).obj i).left) ∧
-    J.toGrothendieck.IsQuasiCompactObject ((K.obj (op ⦋n⦌)).obj i).left
+    (GrothendieckTopology.IsQuasiCompactObject J.toGrothendieck ((K.obj (op ⦋n⦌)).obj i).left)
 
 /-- Derived sections over `U` commute with direct sums: every colimit cocone on a family of
 objects of `D⁺(Sh(J, Ab))` is carried by `RΓ(U, -) : D⁺(Sh(J, Ab)) ⥤ D(Ab)` to a colimit cocone
@@ -530,8 +530,8 @@ public theorem preservesColimitsOfShape_discrete_derivedSectionsPlus
       (Sheaf J.toGrothendieck AddCommGrpCat.{u}) AddCommGrpCat.{u}
       (sheafSectionsFunctor J ((K.obj (op ⦋n⦌)).obj default).left) :=
     fun n => (hcov n).choose_spec.2.1
-  have hqc : ∀ n : ℕ, J.toGrothendieck.IsQuasiCompactObject
-      ((K.obj (op ⦋n⦌)).obj default).left := fun n => (hcov n).choose_spec.2.2
+  have hqc : ∀ n : ℕ, (GrothendieckTopology.IsQuasiCompactObject J.toGrothendieck
+      ((K.obj (op ⦋n⦌)).obj default).left) := fun n => (hcov n).choose_spec.2.2
   have htot : PreservesColimitsOfShape (Discrete ι) (hypercoverTotalCochainFunctor J U K) :=
     preservesColimitsOfShape_hypercoverTotalCochainFunctor J U K ι hqc
   constructor

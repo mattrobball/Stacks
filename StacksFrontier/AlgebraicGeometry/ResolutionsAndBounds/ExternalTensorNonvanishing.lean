@@ -31,26 +31,28 @@ of the equalities is nonzero".
 * [Stacks Project, Tag 0G0E](https://stacks.math.columbia.edu/tag/0G0E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (R : Type u) [CommRing R] [IsNoetherianRing R]
-  {X Y : Scheme.{u}} (f : X ⟶ Spec (.of R)) (g : Y ⟶ Spec (.of R))
-  [LocallyOfFiniteType f] [QuasiCompact f] [LocallyOfFiniteType g] [QuasiCompact g]
+  {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) (g : Y ⟶ AlgebraicGeometry.Spec (.of R))
+  [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.QuasiCompact g]
   [HasResolutionProperty X] [HasResolutionProperty Y]
 
 /-- **A nonzero coherent module on `X ×_R Y` receives a nonzero morphism from an external tensor
 product of finite locally free modules.** The surjection of [Stacks, Tag 0FZ0] is the morphism:
 were it zero, its target would be zero because it is an epimorphism. -/
 theorem exists_externalTensorProduct_hom_ne_zero
-    (F : (pullback f g).Modules) [F.IsCoherent] (hF : ¬ IsZero F) :
+    (F : (Limits.pullback f g).Modules) [(Root.SheafOfModules.IsCoherent F)] (hF : ¬ IsZero F) :
     ∃ (E : X.Modules) (G : Y.Modules)
       (_ : SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E)
       (_ : SheafOfModules.IsFiniteLocallyFree (R := Y.ringCatSheaf) G)
@@ -63,7 +65,7 @@ product of finite locally free modules is zero.** This is the contrapositive of
 `AlgebraicGeometry.exists_externalTensorProduct_hom_ne_zero`, and it is the form in which a
 vanishing argument uses [Stacks, Tag 0FZ0]. -/
 theorem isZero_of_forall_externalTensorProduct_hom_eq_zero
-    (F : (pullback f g).Modules) [F.IsCoherent]
+    (F : (Limits.pullback f g).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : ∀ (E : X.Modules) (G : Y.Modules),
       SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E →
         SheafOfModules.IsFiniteLocallyFree (R := Y.ringCatSheaf) G →
@@ -78,3 +80,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

@@ -49,7 +49,7 @@ variable (D : Situation.{u})
 /-- The pullback of forms along `π` on sections over an open `U` of `X`, with its value seated at
 `Γ(Ω^p_{𝕃/S}, π⁻¹U)`. -/
 def Situation.totalPullbackForms (p : ℕ) (U : D.X.Opens)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
     Γ(D.totalForms p, D.totalSpaceToBase ⁻¹ᵁ U) :=
   Stacks.AlgebraicGeometry.AffineOpenDeRham.deRhamFormsPushforwardSections
     D.totalSpaceToBase D.f D.totalToBase (𝟙 D.S) D.totalSpaceToBase_comp p ω
@@ -57,13 +57,13 @@ def Situation.totalPullbackForms (p : ℕ) (U : D.X.Opens)
 /-- `Situation.totalPullbackForms` is the pullback of forms `Situation.formsPullback` on sections
 over `U`. -/
 theorem Situation.totalPullbackForms_eq (p : ℕ) (U : D.X.Opens)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
     D.totalPullbackForms p U ω = (D.formsPullback p).app U ω :=
   rfl
 
 /-- The pullback of forms on sections is additive. -/
 theorem Situation.totalPullbackForms_add (p : ℕ) (U : D.X.Opens)
-    (ω χ : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
+    (ω χ : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
     D.totalPullbackForms p U (ω + χ) = D.totalPullbackForms p U ω + D.totalPullbackForms p U χ :=
   Stacks.AlgebraicGeometry.AffineOpenDeRham.deRhamFormsPushforwardSections_add _ _ _ _ _ p ω χ
 
@@ -156,7 +156,7 @@ theorem mapExteriorPower_gen (p : ℕ) (a : Fin (p + 1) → c.A) :
         KaehlerDifferential.D c.R c.B ((D.totalSpaceToBase.app c.U.val).hom (a i.succ)) := by
   rw [LinearMap.map_smul, KaehlerDifferential.mapExteriorPower_ιMulti, ← algebraMap_smul c.B (a 0)]
   exact congrArg (algebraMap c.A c.B (a 0) • ·) (congrArg (exteriorPower.ιMulti c.B p)
-    (funext fun i => KaehlerDifferential.map_D c.R c.R c.A c.B (a i.succ)))
+    (_root_.funext fun i => KaehlerDifferential.map_D c.R c.R c.A c.B (a i.succ)))
 
 /-- **The pullback of forms along `π`, read through the two identifications, is the restriction
 of Kähler forms along `Γ(X, U) → Γ(𝕃, π⁻¹U)`.** -/
@@ -190,7 +190,7 @@ abbrev equiv : c.A[X] ≃ₐ[c.A] c.B := D.polynomialChartAlgEquiv c.U.property 
 /-- **Over a chart the pullback of forms along `π` is injective on sections.** -/
 theorem injective_formsPullback (p : ℕ) : Function.Injective ((D.formsPullback p).app c.U.val) := by
   have hinj := PolynomialDeRham.injective_mapExteriorPower_of_algEquiv (R := c.R) c.equiv p
-  have key (ω : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+  have key (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
       (c.formsL p).hom (D.totalPullbackForms p c.U.val ω) =
         KaehlerDifferential.mapExteriorPower c.R c.A c.B p ((c.formsX p).hom ω) := by
     rw [← c.formsL_formsPullback, Iso.hom_inv_id_apply]
@@ -282,10 +282,10 @@ theorem formsLK_symm_mem_of_mem {p n : ℕ} {x : ⋀[c.B]^p Ω[c.B⁄c.R]}
         obtain ⟨_, ⟨d, rfl⟩, hd⟩ := (a i).property
         exact (D.exists_totalFunction_iff c.U c.basis (deg i) _).2 ⟨d, hd⟩
       have e : c.formsLK p ((a 0).val • id (α := Γ(D.totalForms p, D.totalSpaceToBase ⁻¹ᵁ c.U.val))
-          ((Scheme.Hom.deRhamAlgebras
+          ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras
               D.totalToBase).exterior.toPresheafGradedAlgebra.homogeneousProdLeft
             (op (D.totalSpaceToBase ⁻¹ᵁ c.U.val)) p fun i =>
-              SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras D.totalToBase) _ (a i.succ).val)) =
+              AlgebraicGeometry.SheafOfModules.exactOne (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.totalToBase) _ (a i.succ).val)) =
           (a 0).val • exteriorPower.ιMulti c.B p fun i =>
             KaehlerDifferential.D c.R c.B (a i.succ).val := by
         rw [formsLK_apply,
@@ -318,17 +318,17 @@ theorem Situation.injective_formsPullback_app (p : ℕ) (W : D.X.Opens) :
     Function.Injective ((D.formsPullback p).app W) := by
   intro ω₁ ω₂ h
   rw [← sub_eq_zero]
-  have hmem : ω₁ - ω₂ ∈ (_root_.SheafOfModules.Submodule.ker
-      (𝟙 (Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)))).obj (op W) := by
+  have hmem : ω₁ - ω₂ ∈ (SheafOfModules.Submodule.ker
+      (𝟙 (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)))).obj (op W) := by
     refine D.mem_of_forall_chart _ _ fun U V hUW hU hV e ⟨t⟩ => ?_
     let c : D.TotalChart := ⟨⟨⟨U, hU⟩, ⟨V, hV⟩, e⟩, t⟩
-    refine (_root_.SheafOfModules.Submodule.mem_ker _ _ _).2 (c.injective_formsPullback p ?_)
+    refine (SheafOfModules.Submodule.mem_ker _ _ _).2 (c.injective_formsPullback p ?_)
     refine (PresheafOfModules.naturality_apply (D.formsPullback p).val (homOfLE hUW).op
       (ω₁ - ω₂)).trans ?_
     have hz : (D.formsPullback p).val.app (op W) (ω₁ - ω₂) = 0 :=
       (map_sub ((D.formsPullback p).val.app (op W)).hom ω₁ ω₂).trans (sub_eq_zero.2 h)
     exact (congrArg _ hz).trans ((map_zero _).trans (map_zero _).symm)
-  exact (_root_.SheafOfModules.Submodule.mem_ker _ _ _).1 hmem
+  exact (SheafOfModules.Submodule.mem_ker _ _ _).1 hmem
 
 /-- **The pullback of forms along `π` is a monomorphism.** -/
 instance Situation.mono_formsPullback (p : ℕ) : Mono (D.formsPullback p) where
@@ -345,21 +345,21 @@ theorem Situation.formsPullback_smul_homogeneousProdLeft (p : ℕ) (W : D.X.Open
     (r₀ : Γ(D.X, W)) (r : Fin p → Γ(D.X, W)) :
     id (α := Γ(D.totalForms p, D.totalSpaceToBase ⁻¹ᵁ W)) ((D.formsPullback p).app W
       (id (α := D.X.sheaf.obj.obj (op W)) r₀ •
-        (Scheme.Hom.deRhamAlgebras D.f).exterior.toPresheafGradedAlgebra.homogeneousProdLeft
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f).exterior.toPresheafGradedAlgebra.homogeneousProdLeft
         (op W) p fun i =>
-          _root_.AlgebraicGeometry.SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras D.f)
+          AlgebraicGeometry.SheafOfModules.exactOne (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
             (op W) (r i))) =
       (D.totalSpaceToBase.app W).hom r₀ • id (α := Γ(D.totalForms p, D.totalSpaceToBase ⁻¹ᵁ W))
-        ((Scheme.Hom.deRhamAlgebras
+        ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras
             D.totalToBase).exterior.toPresheafGradedAlgebra.homogeneousProdLeft
           (op (D.totalSpaceToBase ⁻¹ᵁ W)) p fun i =>
-            SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras D.totalToBase) _
+            AlgebraicGeometry.SheafOfModules.exactOne (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.totalToBase) _
               ((D.totalSpaceToBase.app W).hom (r i))) :=
-  (Scheme.Hom.deRhamFormsPushforwardHom_smul D.totalSpaceToBase D.f D.totalToBase (𝟙 D.S)
+  (AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom_smul D.totalSpaceToBase D.f D.totalToBase (𝟙 D.S)
       D.totalSpaceToBase_comp (p : ℤ) (op W) r₀ _).trans
     (congrArg (fun z => (D.totalSpaceToBase.app W).hom r₀ •
         id (α := Γ(D.totalForms p, D.totalSpaceToBase ⁻¹ᵁ W)) z)
-      (Scheme.Hom.deRhamFormsPushforwardHom_homogeneousProdLeft D.totalSpaceToBase D.f
+      (AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom_homogeneousProdLeft D.totalSpaceToBase D.f
         D.totalToBase (𝟙 D.S) D.totalSpaceToBase_comp (op W) p r))
 
 /-- **Every homogeneous form of degree zero is pulled back from `X`.** -/
@@ -368,15 +368,15 @@ theorem Situation.exists_formsPullback_eq_of_isHomogeneousTotalForm {p : ℕ} {W
     ∃ α, (D.formsPullback p).app W α = ω := by
   obtain ⟨deg, a, ha, hn, rfl⟩ := hω
   obtain rfl : deg = fun _ => 0 :=
-    funext fun i => (Finset.sum_eq_zero_iff.1 hn.symm) i (Finset.mem_univ i)
+    _root_.funext fun i => (Finset.sum_eq_zero_iff.1 hn.symm) i (Finset.mem_univ i)
   choose x hx using ha
   choose r hr using fun i => D.exists_totalFunction_zero W (x i)
   obtain rfl : a = fun i => (D.totalSpaceToBase.app W).hom (r i) :=
-    funext fun i => (hx i).symm.trans (hr i)
+    _root_.funext fun i => (hx i).symm.trans (hr i)
   exact ⟨id (α := D.X.sheaf.obj.obj (op W)) (r 0) •
-    (Scheme.Hom.deRhamAlgebras D.f).exterior.toPresheafGradedAlgebra.homogeneousProdLeft
-    (op W) p fun i => _root_.AlgebraicGeometry.SheafOfModules.exactOne
-      (Scheme.Hom.deRhamAlgebras D.f) (op W) (r i.succ),
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f).exterior.toPresheafGradedAlgebra.homogeneousProdLeft
+    (op W) p fun i => AlgebraicGeometry.SheafOfModules.exactOne
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f) (op W) (r i.succ),
     D.formsPullback_smul_homogeneousProdLeft p W (r 0) fun i => r i.succ⟩
 
 /-- **The image of the pullback of forms `Ω^p_{X/S} ⟶ π_* Ω^p_{𝕃/S}` is the degree-zero part
@@ -396,7 +396,7 @@ theorem Situation.imageSubmodule_formsPullback (p : ℕ) :
 /-! ### The degreewise identification -/
 
 /-- Equal submodule sheaves have isomorphic sheaves of modules, compatibly with the inclusions. -/
-theorem _root_.SheafOfModules.Submodule.eqToHom_ι {C : Type*} [Category* C]
+theorem _root_.Stacks.SheafOfModules.Submodule.eqToHom_ι {C : Type*} [Category* C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}} {M : _root_.SheafOfModules.{u} R}
     {N₁ N₂ : M.Submodule} (h : N₁ = N₂) :
     eqToHom (congrArg _root_.SheafOfModules.Submodule.toSheafOfModules h) ≫ N₂.ι = N₁.ι := by
@@ -407,7 +407,7 @@ theorem _root_.SheafOfModules.Submodule.eqToHom_ι {C : Type*} [Category* C]
 relative `p`-forms of the total space**: `Ω^p_{X/S} ≅ Ω^p_{𝕃/S, 0}`, through the pullback of
 forms along `π`. -/
 def Situation.formsIsoGradedTotalForms (p : ℕ) :
-    Scheme.Hom.relativeDifferentialForms D.f (p : ℤ) ≅ (D.gradedTotalForms p 0).toSheafOfModules :=
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ) ≅ (D.gradedTotalForms p 0).toSheafOfModules :=
   haveI : @Mono (_root_.SheafOfModules.{u} D.X.ringCatSheaf) _ _ _ (D.formsPullback p) :=
     D.mono_formsPullback p
   Stacks.SheafOfModules.ImageSubsheaf.imageIso (D.formsPullback p) ≪≫
@@ -431,8 +431,8 @@ section Complex
 /-- The de Rham complex `Ω^•_{X/S}`, in abelian sheaves. -/
 abbrev Situation.baseDeRhamComplex :
     CochainComplex (Stacks.Cohomology.Leray.AbelianSheaf D.X.carrier) ℕ :=
-  _root_.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras D.f)
-    (_root_.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))
+  AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))
 
 /-- The pushforward `π_* Ω^•_{𝕃/S}` of the de Rham complex of the total space, in abelian
 sheaves on `X`. -/
@@ -440,10 +440,10 @@ abbrev Situation.totalDeRhamPushforwardComplex :
     CochainComplex (Stacks.Cohomology.Leray.AbelianSheaf D.X.carrier) ℕ :=
   ((Stacks.Cohomology.LerayLowDegree.abelianPushforward.{u, u}
       D.totalSpaceToBase.base).mapHomologicalComplex (ComplexShape.up ℕ)).obj
-    (_root_.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex
-      (Scheme.Hom.deRhamAlgebras D.totalToBase)
-      (_root_.AlgebraicGeometry.SheafOfModules.deRhamDifferential
-        (Scheme.Hom.deRhamAlgebras D.totalToBase)))
+    (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.totalToBase)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.totalToBase)))
 
 /-- The underlying abelian sheaf of `Ω^p_{𝕃/S, 0}`. -/
 abbrev Situation.totalWeightZeroTerm (p : ℕ) : Stacks.Cohomology.Leray.AbelianSheaf D.X.carrier :=

@@ -37,7 +37,7 @@ attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget�
 
 section Slice
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -60,10 +60,10 @@ theorem derivedSheafHomRestrictionDatum_eq_map_comp_counit
     derivedSheafHomRestrictionDatum X U L M =
       ((Stacks.SheafOfModules.derivedTensorProductFunctor (X.over U)).map
           (derivedSheafHomRestrictionTranspose X U L M)).app ((restrictD X U).obj L) ≫
-        RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L)
+        AlgebraicGeometry.RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L)
           ((restrictD X U).obj M) := by
   have ht := derivedSheafHomRestrictionDatum_eq_sliceCurryEquiv_transpose X U L M
-  rwa [sliceCurryEquiv_eq, RingedSite.derivedCurryHomEquiv_apply] at ht
+  rwa [sliceCurryEquiv_eq, AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply] at ht
 
 variable [HasBinaryProducts X.C] [IsIso (Over.forgetAdjStar U).unit]
 
@@ -74,23 +74,23 @@ unit of a monoidal structure) with `E|_U ≅ E'`, and suppose `R𝓗om_{O|_U}(K|
 theorem isIso_restrictD_map_of_isIso_evaluation
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     {E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-    (a : E ⟶ ((RingedSite.derivedSheafHomBifunctor X).obj (op K)).obj K)
+    (a : E ⟶ ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op K)).obj K)
     (ha : IsIso (((Stacks.SheafOfModules.derivedTensorProductFunctor X).map a).app K ≫
-      RingedSite.derivedSheafHomCounit X K K))
+      AlgebraicGeometry.RingedSite.derivedSheafHomCounit X K K))
     {E' : DerivedCategory (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O))}
     (hE' : ∀ f g : E' ⟶ E', f ≫ g = g ≫ f) (φ : (restrictD X U).obj E ≅ E')
-    (ψ : ((RingedSite.derivedSheafHomBifunctor (X.over U)).obj
+    (ψ : ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).obj
         (op ((restrictD X U).obj K))).obj ((restrictD X U).obj K) ≅ E') :
     IsIso ((restrictD X U).map a) := by
   have := isIso_derivedSheafHomRestrictionTranspose X U K K
   set r := restrictD X U
   set τ := derivedSheafHomRestrictionTranspose X U K K
   set T := (Stacks.SheafOfModules.derivedTensorProductFunctor (X.over U)).flip.obj (r.obj K)
-  set c := RingedSite.derivedSheafHomCounit (X.over U) (r.obj K) (r.obj K)
+  set c := AlgebraicGeometry.RingedSite.derivedSheafHomCounit (X.over U) (r.obj K) (r.obj K)
   have ht : T.map τ ≫ c = (sliceTensorRestrictionObjIso X U
-      (((RingedSite.derivedSheafHomBifunctor X).obj (op K)).obj K) K).inv ≫
-        r.map (RingedSite.derivedSheafHomCounit X K K) :=
+      (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op K)).obj K) K).inv ≫
+        r.map (AlgebraicGeometry.RingedSite.derivedSheafHomCounit X K K) :=
     (derivedSheafHomRestrictionDatum_eq_map_comp_counit X U K K).symm
   have hT : T.map (r.map a) = (sliceTensorRestrictionObjIso X U E K).inv ≫
       r.map (((Stacks.SheafOfModules.derivedTensorProductFunctor X).map a).app K) ≫
@@ -101,7 +101,7 @@ theorem isIso_restrictD_map_of_isIso_evaluation
     have e : T.map (φ.inv ≫ r.map a ≫ τ) ≫ c = T.map φ.inv ≫
         (sliceTensorRestrictionObjIso X U E K).inv ≫
           r.map (((Stacks.SheafOfModules.derivedTensorProductFunctor X).map a).app K ≫
-            RingedSite.derivedSheafHomCounit X K K) := by
+            AlgebraicGeometry.RingedSite.derivedSheafHomCounit X K K) := by
       rw [T.map_comp, T.map_comp, Category.assoc, Category.assoc, ht, hT, r.map_comp]
       simp only [Category.assoc, Iso.hom_inv_id_assoc]
     rw [e]
@@ -118,7 +118,7 @@ end Slice
 
 section Glueing
 
-variable (X : RingedSite.{u, u, u}) [HasBinaryProducts X.C]
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) [HasBinaryProducts X.C]
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(sheafTensor.{u, u, u, u, u} X.O).Additive]

@@ -51,24 +51,26 @@ identification is injective.
 * [Stacks Project, Tag 0DU5](https://stacks.math.columbia.edu/tag/0DU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.EtaleLocalStructure
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The tautological chart point map factors through the chart point map of a representing
 equivalence.** Composing the latter with the inverse based functor of the representing equivalence
 returns the former. -/
 theorem spacePointMap_id_eq_pointsMap_representing
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (z : Space.points B S hS F) :
     spacePointMap B S hS F (fibredCategory B S hS F)
         (BasedFunctor.id (fibredCategory B S hS F).val) z =
@@ -94,7 +96,7 @@ theorem spacePointMap_id_eq_pointsMap_representing
 represents is the class of the residue field point at the scheme point underlying it.** -/
 theorem pointClass_closedPointFieldValuedPoint_eq (U : BigFppfOver B S hS)
     (z : Space.points B S hS (yoneda.obj U))
-    (hz : B.Contains (Spec (.of (((BigFppfOver.toScheme B S hS).obj U).residueField
+    (hz : B.Contains (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B S hS).obj U).residueField
       (Space.pointsToScheme B S hS U z))))) :
     pointClass B S hS (schemeFibredCategory B S hS U).val
         (schemeFibredCategory B S hS U).property
@@ -108,3 +110,4 @@ theorem pointClass_closedPointFieldValuedPoint_eq (U : BigFppfOver B S hS)
 end AlgebraicGeometry.Stack.EtaleLocalStructure
 
 end
+end Stacks

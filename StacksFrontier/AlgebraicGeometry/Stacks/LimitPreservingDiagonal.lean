@@ -47,16 +47,18 @@ on the statement — omitted in the source — that filtered colimits of categor
 * [Stacks Project, Tag 04Z7](https://stacks.math.columbia.edu/tag/04Z7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w uX vX
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)}
 
 /-- **Stacks 0CMW, condition (2).** For every cofiltered inverse system of affine schemes over `S`
 whose image in schemes has a limiting cone `U = lim Uᵢ`, the canonical functor
@@ -82,8 +84,8 @@ abbrev IsFullyFaithfulOnAffineLimits (f : 𝒳 ⟶ 𝒴) : Prop :=
         (η : (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙
             AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}) ⋙
             AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙
-            Functor.fiberFunctorOfCompEq
-              (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
+            CategoryTheory.Functor.fiberFunctorOfCompEq
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
               AsSmall.up.{vX, uX, max v w vX (u + 1) uX u} ≅
           H ⋙ Deformation.Artin.colimitComparison 𝒴.val.p E d ⋙
             AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}),
@@ -91,7 +93,7 @@ abbrev IsFullyFaithfulOnAffineLimits (f : 𝒳 ⟶ 𝒴) : Prop :=
           (AsSmall.down ⋙ splitFiberMap B S hS f (E.obj i) ⋙
             AsSmall.up).toCatHom) ∧
           (H = (colimMap T).toFunctor) ∧
-          (∀ (i : I) (x : 𝒳.val.p.SplitFiber (E.obj i)),
+          (∀ (i : I) (x : (CategoryTheory.Functor.SplitFiber 𝒳.val.p (E.obj i))),
             HEq
               (AsSmall.down.map
                 ((η.app
@@ -100,29 +102,29 @@ abbrev IsFullyFaithfulOnAffineLimits (f : 𝒳 ⟶ 𝒴) : Prop :=
                     (AsSmall.up.{vX, max (u + 1) uX, max v w}.obj x))).hom))
               ((isFibredOneMorphism B S hS f).mapPullbackFiberIso x.obj
                 (d.π.app i ≫ x.hom)).inv) ∧
-          (Cat.toCategoricalPullbackFunctor
+          (CategoryTheory.Cat.toCategoricalPullbackFunctor
             ({ pt := (colimit (Deformation.Artin.fiberDiagram 𝒳.val.p E) : Cat)
                fst := (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙
                  AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom
                snd := H.toCatHom
                iso := Cat.Hom.isoMk η } :
-              Bicategory.TwoCommSq
+              CategoryTheory.Bicategory.TwoCommSq
                 (AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙
-                  Functor.fiberFunctorOfCompEq
-                  (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
+                  CategoryTheory.Functor.fiberFunctorOfCompEq
+                  (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
                   AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom
                 (Deformation.Artin.colimitComparison 𝒴.val.p E d ⋙
                   AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom)).Full ∧
-          (Cat.toCategoricalPullbackFunctor
+          (CategoryTheory.Cat.toCategoricalPullbackFunctor
             ({ pt := (colimit (Deformation.Artin.fiberDiagram 𝒳.val.p E) : Cat)
                fst := (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙
                  AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom
                snd := H.toCatHom
                iso := Cat.Hom.isoMk η } :
-              Bicategory.TwoCommSq
+              CategoryTheory.Bicategory.TwoCommSq
                 (AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙
-                  Functor.fiberFunctorOfCompEq
-                  (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
+                  CategoryTheory.Functor.fiberFunctorOfCompEq
+                  (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
                   AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom
                 (Deformation.Artin.colimitComparison 𝒴.val.p E d ⋙
                   AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom)).Faithful
@@ -138,9 +140,10 @@ theorem isFullyFaithfulOnAffineLimits_of_isLimitPreserving (f : 𝒳 ⟶ 𝒴)
   intro I _ _ D c hc
   obtain ⟨T, H, η, hT, hH, hη, hsq⟩ := hf I D c hc
   obtain ⟨hsq⟩ := hsq
-  have := Cat.isEquivalence_toCategoricalPullbackFunctor hsq
+  have := CategoryTheory.Cat.isEquivalence_toCategoricalPullbackFunctor hsq
   exact ⟨T, H, η, hT, hH, hη, inferInstance, inferInstance⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

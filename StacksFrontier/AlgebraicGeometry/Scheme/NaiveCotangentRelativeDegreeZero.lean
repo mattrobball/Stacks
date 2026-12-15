@@ -59,7 +59,7 @@ open Stacks.SheafOfModules
 open Stacks.NaiveCotangentAffineStalkLegs
 open Stacks.NaiveCotangentTowerStalk
 open Stacks.RelativeDifferentialStalk (algebraStalk)
-open AlgebraicGeometry.SheafOfModules (stalkFunctor)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (stalkFunctor)
 open Stacks.Sites.Conormal (stalkIsScalarTowerSquareTarget)
 
 universe u
@@ -90,7 +90,7 @@ theorem toRingHom_homCongrEq {R S R' S' : Type u} [CommRing R] [CommRing S] [Com
   subst hj
   rfl
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 variable {T : TopCat.{u}}
   (A B C : CategoryTheory.Sheaf (Opens.grothendieckTopology T) CommRingCat.{u})

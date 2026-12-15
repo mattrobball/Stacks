@@ -100,9 +100,10 @@ cluster; see the implementation notes of
 * [Stacks Project, Tag 06YS](https://stacks.math.columbia.edu/tag/06YS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 namespace AlgebraicGeometry.RingedSite
@@ -351,7 +352,7 @@ private lemma tensorHomRepresentativeIso_natural
     rw [Category.assoc]
     exact (Stacks.SheafOfModules.canonicalDerivedTensorProduct X).comparisonRight_naturality
       k l hL' hL
-  have ht := iso_inv_naturality
+  have ht := CategoryTheory.iso_inv_naturality
     ((Stacks.SheafOfModules.canonicalDerivedTensorProduct X).comparisonRight K' L' hL')
     ((Stacks.SheafOfModules.canonicalDerivedTensorProduct X).comparisonRight K L hL) _ _ ht0
   have hh := derivedSheafHomComparison_naturality X (tensorMap X k l) m
@@ -488,7 +489,7 @@ trifunctor `(K, L, M) ↦ RSheafHom(K, RSheafHom(L, M))` and the trifunctor
 the comparison on models. -/
 @[stacks 08J9 "functoriality in all three objects", sga "6 I 7.4" "first isomorphism"]
 def derivedCurryNatIso : iteratedHomFunctor X ≅ tensorHomFunctor X :=
-  NatIso.ofModels (iteratedHomFunctor X) (tensorHomFunctor X) (modelObject X)
+  CategoryTheory.NatIso.ofModels (iteratedHomFunctor X) (tensorHomFunctor X) (modelObject X)
     (modelCurrying X) (model_currying_natural X) (chosenModel X) (chosenModelIso X)
 
 /-- At a model triple the natural isomorphism is the comparison it was built from. -/
@@ -498,7 +499,7 @@ theorem derivedCurryNatIso_hom_app_model
     (derivedCurryNatIso X).hom.app (modelTriple X K L I) =
       (representativeCurryingIso X K L I hL).hom := by
   dsimp only [derivedCurryNatIso]
-  exact NatIso.ofModels_hom_app_models _ _ _ _ _ _ _
+  exact CategoryTheory.NatIso.ofModels_hom_app_models _ _ _ _ _ _ _
     ((K, ⟨L, hL⟩, ⟨I, inferInstance⟩) : homTensorModels X)
 
 /-- **The bundled natural isomorphism is the derived currying isomorphism at every triple of
@@ -591,3 +592,4 @@ theorem derivedCurryIso_comparison
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

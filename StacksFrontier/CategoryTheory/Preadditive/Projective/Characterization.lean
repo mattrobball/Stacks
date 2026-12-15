@@ -13,6 +13,7 @@ Stacks, Homological Algebra, Section 12.28 (Tag 013C) into `projective_tfae`. Th
 `CategoryTheory.projective_iff_subsingleton_ext_one`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -62,3 +63,4 @@ theorem projective_tfae [HasExt.{w} 𝒜] (P : 𝒜) :
   tfae_finish
 
 end
+end Stacks

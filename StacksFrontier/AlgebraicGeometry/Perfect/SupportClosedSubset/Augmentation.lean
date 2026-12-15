@@ -37,8 +37,9 @@ degrees.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
-open scoped AlgebraicGeometry
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -114,3 +115,4 @@ public theorem augmentation_natural {F G : X.Modules} (φ : F ⟶ G) :
     Category.assoc, hsingle, Category.assoc]
 
 end AlgebraicGeometry.ExtendedAlternatingCech
+end Stacks

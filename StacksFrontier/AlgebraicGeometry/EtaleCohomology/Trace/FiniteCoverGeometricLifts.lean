@@ -172,17 +172,17 @@ variable {k : Type u} [Field k] {S : Scheme.{u}} (K : Type u) [Field K] [IsAlgCl
   [Algebra k K] (s : Spec (.of k) ⟶ S)
 
 /-- Morphisms of geometric points are determined by their underlying morphisms of schemes. -/
-public theorem GeometricPoint.Hom.ext_of_hom {s t : GeometricPoint S}
-    {a b : GeometricPoint.Hom s t} (h : a.hom = b.hom) : a = b := by
+public theorem _root_.Stacks.AlgebraicGeometry.GeometricPoint.Hom.ext_of_hom {s t : Stacks.AlgebraicGeometry.GeometricPoint S}
+    {a b : Stacks.AlgebraicGeometry.GeometricPoint.Hom s t} (h : a.hom = b.hom) : a = b := by
   cases a
   cases b
   cases h
   rfl
 
 /-- The morphisms of geometric points attached to automorphisms compose as the automorphisms. -/
-public theorem galoisPointHom_comp (σ τ : K ≃ₐ[k] K) :
+public theorem _root_.Stacks.AlgebraicGeometry.galoisPointHom_comp (σ τ : K ≃ₐ[k] K) :
     (galoisPointHom K σ s).comp (galoisPointHom K τ s) = galoisPointHom K (σ * τ) s := by
-  refine GeometricPoint.Hom.ext_of_hom ?_
+  refine Stacks.AlgebraicGeometry.GeometricPoint.Hom.ext_of_hom ?_
   change Spec.map _ ≫ Spec.map _ = Spec.map _
   rw [← Spec.map_comp]
   rfl

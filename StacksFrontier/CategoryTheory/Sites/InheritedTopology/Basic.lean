@@ -18,11 +18,13 @@ inherited topology (Stacks 06NX).
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} {𝒳 : Type u₂} {𝒴 : Type u₃}
   [Category.{v₁} 𝒞] [Category.{v₂} 𝒳] [Category.{v₃} 𝒴]
@@ -37,7 +39,7 @@ theorem isStackInGroupoids_of_isFiberedInGroupoids
     (p : 𝒳 ⥤ 𝒞) (q : 𝒴 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒴)
     (hp : IsStackInGroupoids.{w} p J) (hq : IsStackInGroupoids.{w} q J)
     (hF₁ : F ⋙ q = p)
-    (hF₂ : F.IsFiberedInGroupoids)
+    (hF₂ : (IsFiberedInGroupoids F))
     (hJ𝒴 : IsInheritedTopology.{w} q J J𝒴) :
     IsStackInGroupoids.{w} F J𝒴 := by
   refine ⟨hF₂, ?_, ?_⟩
@@ -49,3 +51,4 @@ theorem isStackInGroupoids_of_isFiberedInGroupoids
       V f hf Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃ D
 
 end CategoryTheory.Functor
+end Stacks

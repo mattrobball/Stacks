@@ -48,9 +48,10 @@ module rather than a dependency of it.
 * [Stacks Project, Tag 0GAE](https://stacks.math.columbia.edu/tag/0GAE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Rig.CompletedPolynomialPresentation
 
 universe u v
@@ -111,3 +112,4 @@ theorem isRigSmooth_of_isRigEtale {A : Type u} [CommRing A] [IsNoetherianRing A]
 end Rig
 
 end
+end Stacks

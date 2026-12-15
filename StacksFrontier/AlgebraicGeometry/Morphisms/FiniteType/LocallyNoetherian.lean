@@ -23,7 +23,9 @@ quasi-separated.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory
 
@@ -31,9 +33,10 @@ universe u
 
 /-- A morphism locally of finite type over a locally Noetherian scheme is quasi-separated. -/
 @[stacks 01T7]
-instance quasiSeparated_of_locallyOfFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [IsLocallyNoetherian S] : QuasiSeparated f := by
-  have := LocallyOfFiniteType.isLocallyNoetherian f
+instance quasiSeparated_of_locallyOfFiniteType {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsLocallyNoetherian S] : AlgebraicGeometry.QuasiSeparated f := by
+  have := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   infer_instance
 
 end AlgebraicGeometry
+end Stacks

@@ -39,9 +39,11 @@ locally free sheaf of modules `F` of rank `d`, which the proof of [Stacks, Tag 0
 
 @[expose] public section
 
+namespace Stacks
 open Set Set.powersetCard
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {R M ι : Type*} [CommRing R] [AddCommGroup M] [Module R M] [LinearOrder ι]
 
@@ -98,13 +100,13 @@ theorem wedgeBasisMap_bijective (v : Module.Basis ι R M) {a b : ℕ}
     Function.Bijective (wedgeBasisMap v a b) := by
   classical
   have := subsingleton_powersetCard_card (ι := ι) hab
-  have hd : ∀ t : powersetCard ι a, Disjoint t.val ((compl hab).symm t).val := fun t =>
+  have hd : ∀ t : powersetCard ι a, Disjoint t.val ((Set.powersetCard.compl hab).symm t).val := fun t =>
     disjoint_compl_right
   have : Unique (powersetCard ι (a + b)) :=
     { default := ⟨Finset.univ, by rw [mem_iff, Finset.card_univ, hab]⟩
       uniq := fun _ => Subsingleton.elim _ _ }
   let eI : (Σ _ : powersetCard ι b, powersetCard ι (a + b)) ≃ powersetCard ι a :=
-    (Equiv.sigmaEquivProd _ _).trans ((Equiv.prodUnique _ _).trans (compl hab))
+    (Equiv.sigmaEquivProd _ _).trans ((Equiv.prodUnique _ _).trans (Set.powersetCard.compl hab))
   let w : powersetCard ι a → Rˣ := fun t =>
     Units.map (Int.castRingHom R).toMonoidHom (Equiv.Perm.sign (permOfDisjoint (hd t)))
   let B : Module.Basis (powersetCard ι a) R (powersetCard ι b → ⋀[R]^(a + b) M) :=
@@ -115,9 +117,9 @@ theorem wedgeBasisMap_bijective (v : Module.Basis ι R M) {a b : ℕ}
     rw [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Equiv.refl_apply,
       wedgeBasisMap_basis,
       Module.Basis.unitsSMul_apply, Module.Basis.reindex_apply, Pi.smul_apply]
-    have he : eI.symm t = ⟨(compl hab).symm t, default⟩ := rfl
+    have he : eI.symm t = ⟨(Set.powersetCard.compl hab).symm t, default⟩ := rfl
     rw [he, Pi.basis_apply]
-    by_cases hs : s = (compl hab).symm t
+    by_cases hs : s = (Set.powersetCard.compl hab).symm t
     · subst hs
       rw [dite_eq_left (hd t), Pi.single_eq_same, Subsingleton.elim (disjUnion (hd t)) default,
         Units.smul_def, Units.smul_def]
@@ -129,3 +131,4 @@ theorem wedgeBasisMap_bijective (v : Module.Basis ι R M) {a b : ℕ}
   exact LinearEquiv.bijective _
 
 end exteriorPower
+end Stacks

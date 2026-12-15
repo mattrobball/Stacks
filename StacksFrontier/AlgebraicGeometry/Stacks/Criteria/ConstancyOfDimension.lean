@@ -42,19 +42,21 @@ carrying the hypothesis keep it in the form the source gives them.
 
 @[expose] public section
 
-open TopologicalSpace
+namespace Stacks
+open _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On an irreducible locally Noetherian scheme, a point outside a nonempty open subset admits an
 immediate specialization to it: a point of the open subset specializing to the given point with no
 intermediate specialization. -/
 @[ega "IV 10.7.3" "partial"]
 private lemma exists_immediate_specialization_in_open
-    (X : Scheme.{u}) [IrreducibleSpace X] [QuasiSober X] [T0Space X]
-    [IsLocallyNoetherian X] (x : X) (U : Set X) (hU : IsOpen U)
+    (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X] [QuasiSober X] [T0Space X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) (U : Set X) (hU : IsOpen U)
     (hne : U.Nonempty) (hxU : x ∉ U) :
     ∃ y : X, y ∈ U ∧
       y ⤳ x ∧ y ≠ x ∧ ∀ z : X, y ⤳ z → z ⤳ x → z = y ∨ z = x := by
@@ -65,12 +67,12 @@ private lemma exists_immediate_specialization_in_open
   have : IsNoetherianRing R := inferInstance
   have : JacobsonSpace ↥S :=
     PrimeSpectrum.jacobsonSpace_compl_closedPoint R
-  have hm : f m = x := Scheme.fromSpecStalk_closedPoint
+  have hm : f m = x := AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
   let η : X := genericPoint (↥X)
   obtain ⟨x₀, hx₀U⟩ := hne
   have hηU : η ∈ U := (genericPoint_specializes x₀).mem_open hU hx₀U
   have hηx : η ⤳ x := genericPoint_specializes x
-  obtain ⟨t, ht⟩ : η ∈ Set.range f := by rwa [Scheme.range_fromSpecStalk]
+  obtain ⟨t, ht⟩ : η ∈ Set.range f := by rwa [AlgebraicGeometry.Scheme.range_fromSpecStalk]
   have htm : t ≠ m := fun e => hxU (ht.symm.trans ((congrArg f e).trans hm) ▸ hηU)
   let V : Set S := Subtype.val ⁻¹' (f ⁻¹' U)
   have hVopen : IsOpen V := (hU.preimage f.continuous).preimage continuous_subtypeVal
@@ -96,7 +98,7 @@ private lemma exists_immediate_specialization_in_open
   have hne' : f z₀ ≠ x := fun e => hxU (e ▸ hzU)
   refine ⟨f z₀, hzU, hrel, hne', ?_⟩
   intro w hyw hwx
-  obtain ⟨w₀, hw₀⟩ : w ∈ Set.range f := by rwa [Scheme.range_fromSpecStalk]
+  obtain ⟨w₀, hw₀⟩ : w ∈ Set.range f := by rwa [AlgebraicGeometry.Scheme.range_fromSpecStalk]
   have hzw₀ : z₀ ⤳ w₀ := by
     apply (f.isEmbedding.isInducing.specializes_iff).mp
     simpa [hw₀] using hyw
@@ -157,8 +159,8 @@ private lemma closure_singleton_covBy_of_immediate {X : Type*} [TopologicalSpace
 the dimension of the scheme.** No finiteness of that dimension is assumed. -/
 @[ega "IV 10.6.3" "special case", ega "IV 5.2.5" "special case", sga "3 VIB 1.5" "more general"]
 theorem topologicalKrullDim_isOpen_eq_of_catenary
-    (X : Scheme.{u}) [IrreducibleSpace X] [JacobsonSpace X]
-    (hcat : IrreducibleClosedsCodim.IsCatenarySpace X) [IsLocallyNoetherian X]
+    (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X] [JacobsonSpace X]
+    (hcat : IrreducibleClosedsCodim.IsCatenarySpace X) [AlgebraicGeometry.IsLocallyNoetherian X]
     (U : Set X) (hU : IsOpen U) (hne : U.Nonempty) :
     topologicalKrullDim U = topologicalKrullDim X := by
   refine le_antisymm (topologicalKrullDim_subspace_le X U) ?_
@@ -187,7 +189,7 @@ theorem topologicalKrullDim_isOpen_eq_of_catenary
     IrreducibleClosedsCodim.length_le_topCodim a top q hqhead hqlast
   by_cases hxU : x ∈ U
   · have h1 : (p.length : WithBot ℕ∞) ≤ (q.length : WithBot ℕ∞) := by exact_mod_cast hqlen
-    exact h1.trans (length_le_topologicalKrullDim_of_mem q U hU x hxU (by rw [hqhead]; rfl))
+    exact h1.trans (TopologicalSpace.length_le_topologicalKrullDim_of_mem q U hU x hxU (by rw [hqhead]; rfl))
   · obtain ⟨y, hyU, hyx⟩ := exists_immediate_specialization_in_open X x U hU hne hxU
     let b : IrreducibleCloseds X :=
       ⟨closure {y}, isIrreducible_singleton.closure, isClosed_closure⟩
@@ -219,14 +221,14 @@ theorem topologicalKrullDim_isOpen_eq_of_catenary
     have hqs : q.length ≤ s.length := by exact_mod_cast hqcod.trans_eq hslen.symm
     have h1 : (p.length : WithBot ℕ∞) ≤ (s.length : WithBot ℕ∞) := by
       exact_mod_cast hqlen.trans hqs
-    exact h1.trans (length_le_topologicalKrullDim_of_mem s U hU u huW.2 (by simp [s, c]))
+    exact h1.trans (TopologicalSpace.length_le_topologicalKrullDim_of_mem s U hU u huW.2 (by simp [s, c]))
 
 /-- A nonempty open subset of an irreducible, Jacobson, catenary, locally Noetherian scheme of
 finite dimension has the same dimension as the scheme. -/
 @[stacks 0DRT "dimension of nonempty opens", sga "3 VIB 1.5" "more general"]
 theorem topologicalKrullDim_eq_of_isOpen_of_catenary
-    (X : Scheme.{u}) [IrreducibleSpace X] [JacobsonSpace X]
-    (hcat : IrreducibleClosedsCodim.IsCatenarySpace X) [IsLocallyNoetherian X]
+    (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X] [JacobsonSpace X]
+    (hcat : IrreducibleClosedsCodim.IsCatenarySpace X) [AlgebraicGeometry.IsLocallyNoetherian X]
     (d : ℕ) (hX : topologicalKrullDim X = d)
     (U : Set X) (hU : IsOpen U) (hne : U.Nonempty) :
     topologicalKrullDim X = topologicalKrullDim U := by
@@ -239,8 +241,8 @@ theorem topologicalKrullDim_eq_of_isOpen_of_catenary
 local Krull dimension is constant. -/
 @[stacks 0DRT "constancy of local dimension"]
 theorem isConstant_topologicalKrullDimAt
-    (X : Scheme.{u}) [IrreducibleSpace X] [JacobsonSpace X]
-    (hcat : IrreducibleClosedsCodim.IsCatenarySpace X) [IsLocallyNoetherian X]
+    (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X] [JacobsonSpace X]
+    (hcat : IrreducibleClosedsCodim.IsCatenarySpace X) [AlgebraicGeometry.IsLocallyNoetherian X]
     (d : ℕ) (hX : topologicalKrullDim X = d) :
     ∀ x y : X, topologicalKrullDimAt X x = topologicalKrullDimAt X y := by
   intro x y
@@ -267,3 +269,4 @@ the order of irreducible closed subsets. -/
 alias covBy_closure_singleton_of_immediate := closure_singleton_covBy_of_immediate
 
 end AlgebraicGeometry
+end Stacks

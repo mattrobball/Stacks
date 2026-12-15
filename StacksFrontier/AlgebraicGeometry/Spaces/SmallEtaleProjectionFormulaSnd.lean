@@ -25,6 +25,7 @@ mirror image of the hexagon of Stacks 0E48, and over an affine target by déviss
 * [Stacks Project, Tag 08IN](https://stacks.math.columbia.edu/tag/08IN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -32,13 +33,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.Prod
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -47,7 +49,7 @@ attribute [local instance] isGrothendieckAbelian_modules_ringUniverse
 
 section Affine
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- The projection formula map `K ⊗^L Rf_*E ⟶ Rf_*(Lf^*K ⊗^L E)`. -/
 abbrev smallEtaleProjectionFormulaMapSnd (f : X ⟶ Y)
@@ -73,8 +75,8 @@ theorem isIso_smallEtaleProjectionFormulaMapSnd_of_iso (f : X ⟶ Y)
     (smallEtaleDerivedTensorProduct B S hS X).isEquivalence_tensor_obj_of_iso q
       (L.mapIso e ≪≫ Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullbackSingleUnitIso
         (smallEtaleRingedToposHom B S hS f) q)
-  have := isEquivalence_curry_uncurry_obj (smallEtaleDerivedTensor B S hS Y) K
-  have := isEquivalence_curry_uncurry_obj (smallEtaleDerivedTensor B S hS X) (L.obj K)
+  have := CategoryTheory.isEquivalence_curry_uncurry_obj (smallEtaleDerivedTensor B S hS Y) K
+  have := CategoryTheory.isEquivalence_curry_uncurry_obj (smallEtaleDerivedTensor B S hS X) (L.obj K)
   exact Stacks.ProjectionFormula.isIso_adjunctionTensorMapSnd_of_isEquivalence
     (smallEtaleDerivedModuleAdjunction B S hS f)
     (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS Y))
@@ -193,7 +195,7 @@ theorem isIso_smallEtaleProjectionFormulaMapSnd_of_isAffineSpace (f : X ⟶ Y)
 
 end Affine
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
 
 /-- **The projection formula map with the factors exchanged is compatible with étale base
@@ -275,3 +277,4 @@ theorem isIso_smallEtaleProjectionFormulaMapSnd (hfqc : IsQuasiCompact B S hS f.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

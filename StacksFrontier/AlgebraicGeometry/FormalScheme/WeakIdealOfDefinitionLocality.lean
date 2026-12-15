@@ -60,11 +60,13 @@ verbatim to the fundamental systems of ideals of definition of Stacks 0AIW.
 * [Stacks Project, Tag 0AIW](https://stacks.math.columbia.edu/tag/0AIW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry.LocallyTopologicallyRingedSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -236,3 +238,4 @@ theorem isFundamentalSystemOfWeakIdealsOfDefinitionOn_of_cover_of_directed {X : 
 end AlgebraicGeometry.LocallyTopologicallyRingedSpace
 
 end
+end Stacks

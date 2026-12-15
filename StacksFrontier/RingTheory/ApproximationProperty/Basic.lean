@@ -56,11 +56,12 @@ Mathlib's universal property `AdicCompletion.liftRingHom`.
 * [Stacks Project, Tag 07QY](https://stacks.math.columbia.edu/tag/07QY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 namespace IsLocalRing.HasApproximationProperty
 
@@ -364,3 +365,4 @@ theorem of_ringEquiv (hA : HasApproximationProperty A) {B : Type v} [CommRing B]
 end IsLocalRing.HasApproximationProperty
 
 end
+end Stacks

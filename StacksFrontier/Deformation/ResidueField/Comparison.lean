@@ -54,12 +54,13 @@ unchanged.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The comparison functor preserves surjections and fiber products -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u v w x
 
 /-- The comparison functor sends a surjective morphism of Artinian local algebras
@@ -296,7 +297,7 @@ end
 /-! ### Smoothness after change of residue field -/
 
 noncomputable section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u v w x u₁ v₁ u₂ v₂
 
 /-- The morphism obtained by changing the residue field of both categories
@@ -312,7 +313,7 @@ public def changeOfFieldsBasedFunctor
       (BasedCategory.ofFunctor (changeOfFieldsProjection S 𝓕.p))
       (BasedCategory.ofFunctor (changeOfFieldsProjection S 𝓖.p)) where
   toFunctor :=
-    CategoricalPullback.map 𝓕.p (comparisonFunctor S).functor
+    CategoryTheory.Limits.CategoricalPullback.map 𝓕.p (comparisonFunctor S).functor
       φ.toFunctor (𝟭 _) (𝟭 _) 𝓖.p (comparisonFunctor S).functor
       (Iso.refl _) (eqToIso φ.w.symm)
   w := by
@@ -398,7 +399,7 @@ public theorem isSmooth_changeOfFields
     simpa [hxdom, hcod] using
       (IsHomLift.fac' 𝓕.p (𝓖.p.map g.fst) h)
   have hziso : z.iso.hom = eqToHom hcod.symm ≫ x.iso.hom := by
-    have hh := CategoricalPullback.map_obj_iso_hom
+    have hh := CategoryTheory.Limits.CategoricalPullback.map_obj_iso_hom
         (H := 𝓕.p) (I := (comparisonFunctor S).functor)
       (L := φ.toFunctor) (K := 𝟭 _) (M := 𝟭 _) (F := 𝓖.p)
       (G := (comparisonFunctor S).functor)
@@ -446,20 +447,20 @@ public theorem isSmooth_changeOfFields
         rw [hxNewIso]
         simp [Category.assoc]
   have hchangeIso :
-      ((CategoricalPullback.map 𝓕.p (comparisonFunctor S).functor
+      ((CategoryTheory.Limits.CategoricalPullback.map 𝓕.p (comparisonFunctor S).functor
         φ.toFunctor (𝟭 _) (𝟭 _) 𝓖.p (comparisonFunctor S).functor
         (Iso.refl _) (eqToIso φ.w.symm)).obj xNewCP).iso.hom =
         eqToHom hcod'.symm ≫ xNewCP.iso.hom := by
     have hβ : (eqToIso φ.w.symm).inv.app x' = eqToHom hcod'.symm := by
       rw [eqToIso.inv, eqToHom_app]
-    rw [CategoricalPullback.map_obj_iso_hom]
+    rw [CategoryTheory.Limits.CategoricalPullback.map_obj_iso_hom]
     simp only [Iso.refl_inv]
     rw [hβ]
     simp
   let aNew : (changeOfFieldsBasedFunctor S φ).obj xNew ⟶ y := by
     refine ⟨a, 𝟙 yCP.snd, ?_⟩
     change 𝓖.p.map a ≫ yCP.iso.hom =
-      ((CategoricalPullback.map 𝓕.p (comparisonFunctor S).functor
+      ((CategoryTheory.Limits.CategoricalPullback.map 𝓕.p (comparisonFunctor S).functor
         φ.toFunctor (𝟭 _) (𝟭 _) 𝓖.p (comparisonFunctor S).functor
         (Iso.refl _) (eqToIso φ.w.symm)).obj xNewCP).iso.hom ≫
         (comparisonFunctor S).functor.map (𝟙 yCP.snd)
@@ -488,3 +489,4 @@ public theorem isSmooth_changeOfFields
 end
 
 end Deformation
+end Stacks

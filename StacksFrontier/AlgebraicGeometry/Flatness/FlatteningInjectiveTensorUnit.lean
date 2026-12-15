@@ -37,23 +37,25 @@ stalk of the structure sheaf of the base identified with the local ring by
 * [Stacks Project, Tag 05PD](https://stacks.math.columbia.edu/tag/05PD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TensorProduct Stacks.Divisors
+open _root_.CategoryTheory _root_.TensorProduct Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point of `X` is weakly associated to `F ⊗_{𝒪_X} f^* 𝒪_S` exactly when it is weakly
 associated to `F`: the two modules have linearly equivalent stalks at every point. -/
 theorem isWeaklyAssociatedPoint_tensorPullback_structureSheaf_iff
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X) :
     IsWeaklyAssociatedPoint
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((X.toLocallyRingedSpace.toRingedSpace)).presheaf,
               ((X.toLocallyRingedSpace.toRingedSpace)).IsSheaf⟩).obj (F)).obj
-          (((Scheme.Modules.pullback f).obj (structureSheafModule S))))) x ↔
+          (((AlgebraicGeometry.Scheme.Modules.pullback f).obj (structureSheafModule S))))) x ↔
       IsWeaklyAssociatedPoint F x := by
   classical
   let R := S.presheaf.stalk (f x)
@@ -65,7 +67,7 @@ theorem isWeaklyAssociatedPoint_tensorPullback_structureSheaf_iff
   let M := TopCat.Presheaf.stalk (C := Ab.{u}) (structureSheafModule S).val.presheaf (f x)
   let : Module R N := Module.compHom N φ
   have : IsScalarTower R B N := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  let P := (Scheme.Modules.pullback f).obj (structureSheafModule S)
+  let P := (AlgebraicGeometry.Scheme.Modules.pullback f).obj (structureSheafModule S)
   let tens := (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨((X.toLocallyRingedSpace.toRingedSpace)).presheaf,
         ((X.toLocallyRingedSpace.toRingedSpace)).IsSheaf⟩).obj (F)).obj (P))
@@ -87,3 +89,4 @@ theorem isWeaklyAssociatedPoint_tensorPullback_structureSheaf_iff
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -36,9 +36,11 @@ along the flat `A → S` (`Module.Descent.Datum.equivBaseChange`) identifies `S 
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 namespace Module.Descent
+open scoped _root_.Module
 
 variable {A : Type*} [CommRing A] {B C D : Type*} [CommRing B] [CommRing C] [CommRing D]
   [Algebra A B] [Algebra A C] [Algebra A D]
@@ -193,3 +195,4 @@ theorem bijective_of_bijective_chartMap {S : Type*} [CommRing S] [Algebra A S]
   exact ((LinearEquiv.ofBijective ι hι).lTensor S).bijective
 
 end Module.Descent
+end Stacks

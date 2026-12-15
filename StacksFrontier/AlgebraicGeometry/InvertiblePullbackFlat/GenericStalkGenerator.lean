@@ -93,9 +93,9 @@ namespace AlgebraicGeometry
 An invertible module is trivialized near the generic point, which supplies the element by which
 multiplication is bijective that
 `Stacks.SheafOfModules.injective_smul_of_bijective_smul_of_span_eq_top` asks for. -/
-theorem injective_smul_genericPoint_of_span_eq_top (X : Scheme.{u}) [IsIntegral X]
+theorem _root_.Stacks.AlgebraicGeometry.injective_smul_genericPoint_of_span_eq_top (X : Scheme.{u}) [IsIntegral X]
     (F : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property F]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property F]
     {m : F.presheaf.stalk (genericPoint X)}
     (hm : Submodule.span (X.presheaf.stalk (genericPoint X)) {m} = ⊤) :
     Function.Injective fun r : X.presheaf.stalk (genericPoint X) => r • m := by
@@ -106,27 +106,27 @@ theorem injective_smul_genericPoint_of_span_eq_top (X : Scheme.{u}) [IsIntegral 
 generation of the generic stalk rather than from injectivity of multiplication. This is the
 conjunct `IsRegularMeromorphicSection` of the family that proof's penultimate paragraph produces,
 discharged for the named section `AlgebraicGeometry.meromorphicSectionOfGenericStalk X F m`. -/
-theorem isRegularMeromorphicSection_of_span_eq_top_genericPoint (X : Scheme.{u}) [IsIntegral X]
+theorem _root_.Stacks.AlgebraicGeometry.isRegularMeromorphicSection_of_span_eq_top_genericPoint (X : Scheme.{u}) [IsIntegral X]
     (F : X.Modules) [F.IsQuasicoherent]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property F]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property F]
     {m : F.presheaf.stalk (genericPoint X)}
     (hm : Submodule.span (X.presheaf.stalk (genericPoint X)) {m} = ⊤) :
-    IsRegularMeromorphicSection X.sheaf F (meromorphicSectionOfGenericStalk X F m) :=
-  isRegularMeromorphicSection_meromorphicSectionOfGenericStalk X F
-    (injective_smul_genericPoint_of_span_eq_top X F hm)
+    Stacks.AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf F (Stacks.AlgebraicGeometry.meromorphicSectionOfGenericStalk X F m) :=
+  Stacks.AlgebraicGeometry.isRegularMeromorphicSection_meromorphicSectionOfGenericStalk X F
+    (Stacks.AlgebraicGeometry.injective_smul_genericPoint_of_span_eq_top X F hm)
 
 open Stacks.SheafOfModules.TensorStalkRingedSpace in
 /-- **The same, with the generation hypothesis read at the `TensorStalkRingedSpace` spelling.**
 The scalar action on `Stacks.SheafOfModules.TensorStalkRingedSpace.grpStalk` is Mathlib's on
 `F.presheaf.stalk`, seated at that spelling by
 `Stacks.SheafOfModules.TensorStalkRingedSpace.stalkModule`. -/
-theorem isRegularMeromorphicSection_of_span_eq_top_grpStalk (X : Scheme.{u}) [IsIntegral X]
+theorem _root_.Stacks.AlgebraicGeometry.isRegularMeromorphicSection_of_span_eq_top_grpStalk (X : Scheme.{u}) [IsIntegral X]
     (F : X.Modules) [F.IsQuasicoherent]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property F]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property F]
     (m : grpStalk X.toRingedSpace F.val (genericPoint X))
     (hm : letI := stalkModule X.toRingedSpace F.val (genericPoint X)
       Submodule.span (ringStalk X.toRingedSpace (genericPoint X)) {m} = ⊤) :
-    IsRegularMeromorphicSection X.sheaf F (meromorphicSectionOfGenericStalk X F m) := by
+    Stacks.AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf F (Stacks.AlgebraicGeometry.meromorphicSectionOfGenericStalk X F m) := by
   let := stalkModule X.toRingedSpace F.val (genericPoint X)
   obtain ⟨W, hηW, t, hbij⟩ :=
     Stacks.Divisors.isTrivializedNear_of_isInvertible F (genericPoint X)
@@ -135,7 +135,7 @@ theorem isRegularMeromorphicSection_of_span_eq_top_grpStalk (X : Scheme.{u}) [Is
       Submodule.span (ringStalk X.toRingedSpace (genericPoint X)) {m} := by
     rw [hm]; exact Submodule.mem_top
   obtain ⟨b, hb⟩ := Submodule.mem_span_singleton.1 htmem
-  refine isRegularMeromorphicSection_meromorphicSectionOfGenericStalk X F
+  refine Stacks.AlgebraicGeometry.isRegularMeromorphicSection_meromorphicSectionOfGenericStalk X F
     (Stacks.SheafOfModules.injective_smul_of_bijective_smul_of_smul_eq (hbij _ hηW)
       (b := b) ?_)
   exact hb

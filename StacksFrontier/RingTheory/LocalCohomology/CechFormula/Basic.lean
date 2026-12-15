@@ -76,7 +76,7 @@ arguments, since the library supplies them only as an existential statement
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.DerivedTensor
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -147,7 +147,7 @@ theorem isIso_map_cechAugmentation
     (F : DerivedCategory (ModuleCat.{u} A) ⥤ DerivedCategory (ModuleCat.{u} A))
     [F.CommShift ℤ] [F.IsTriangulated] (f : Fin r → A)
     (ht : ∀ p : ℕ, 0 < p → ∀ q : ℤ, IsZero (F.obj ((DerivedCategory.singleFunctor _ q).obj
-      (ModuleCat.of A (Cech.cechTerm f (ULift.{u} A) p))))) :
+      (ModuleCat.of A (Root.Cech.cechTerm f (ULift.{u} A) p))))) :
     IsIso (F.map (cechAugmentation A f)) := by
   have hmain : IsIso (F.map (DerivedCategory.Q.map
       (extendedCechAugmentation f (regularModule.{u, u} A)))) := by
@@ -164,7 +164,7 @@ theorem isIso_map_cechAugmentation
         · exact absurd rfl hi
         · exact hn
       exact (ht n hn q).of_iso (F.mapIso ((DerivedCategory.singleFunctor _ q).mapIso
-        (HomologicalComplex.extendXIso (Cech.cechComplex f (regularModule.{u, u} A))
+        (HomologicalComplex.extendXIso (Root.Cech.cechComplex f (regularModule.{u, u} A))
           ComplexShape.embeddingUpNat (i := n) (i' := (n : ℤ)) (by simp))))
     · exact F.map_isZero ((DerivedCategory.singleFunctor _ q).map_isZero
         (isZero_extendedCechComplex_X f (regularModule.{u, u} A) i
@@ -235,7 +235,7 @@ def tensorAssocIso (X Y Z : DerivedCategory (ModuleCat.{u} A)) :
         (((canonicalDerivedTensorProductFunctor A).obj Y).obj Z) :=
   ((t.app _).app _).symm ≪≫
     tensorIso ((t.app X).app Y).symm (Iso.refl Z) ≪≫
-    associator X Y Z ≪≫ tensorIso (Iso.refl X) ((t.app Y).app Z) ≪≫
+    MonoidalCategory.associator X Y Z ≪≫ tensorIso (Iso.refl X) ((t.app Y).app Z) ≪≫
     (t.app X).app _
 
 include t in
@@ -278,7 +278,7 @@ theorem isIso_tensorCech_map_app (f : Fin r → A)
   have hwl : IsIso (C ◁ a) := isIso_map_of_natIso (t.app C) a h
   have hl : IsIso (C ◁ (a ▷ X)) := by
     have he := associator_naturality_middle C a X
-    have hc : IsIso (((C ◁ a) ▷ X) ≫ (associator C (unitObject A) X).hom) := inferInstance
+    have hc : IsIso (((C ◁ a) ▷ X) ≫ (MonoidalCategory.associator C (unitObject A) X).hom) := inferInstance
     rw [he] at hc
     exact (isIso_comp_left_iff _ _).mp hc
   have hm : IsIso ((Tf.obj C).map (a ▷ X)) := isIso_map_of_natIso (t.app C).symm (a ▷ X) hl

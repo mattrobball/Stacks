@@ -256,7 +256,7 @@ theorem rightDerivedPlusδ_toRightDerivedZero (t : S.X₃.obj.obj (op ⊤))
           ((derivedPlusToStandard (sectionsFunctor X ⊤) 0).inv.app S.X₃
             ((sectionsFunctor X ⊤).toRightDerivedZero.app S.X₃ t))) =
       cechH1ToRightDerivedSections X ⊤ Ui hUi S.X₁ (CechCochains.cls Ui S.X₁.obj ω) := by
-  obtain ⟨I₁, I₂, I₃, f, g, w, hR, cf, cg, hsplit⟩ := hS.exists_injectiveResolution_shortExact
+  obtain ⟨I₁, I₂, I₃, f, g, w, hR, cf, cg, hsplit⟩ := (CategoryTheory.ShortComplex.ShortExact.exists_injectiveResolution_shortExact hS)
   have hFR : ((ShortComplex.mk f g w).map
       ((sectionsFunctor X ⊤).mapHomologicalComplex (ComplexShape.up ℕ))).ShortExact :=
     HomologicalComplex.shortExact_of_degreewise_shortExact _ fun n ↦

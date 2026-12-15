@@ -21,91 +21,95 @@ closure instances `postcomp`, `precomp₁` and `precomp₂` of `CategoryTheory.F
   three closure instances.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
 /-- `CategoryTheory.NatTrans.CommShift` transports along equalities of the source and target
 commutation data. -/
 theorem commShift_of_eq_data {C D : Type*} [Category* C] [Category* D]
-    {M : Type*} [AddMonoid M] [HasShift C M] [HasShift D M] {F G : C ⥤ D}
+    {M : Type*} [AddMonoid M] [CategoryTheory.HasShift C M] [CategoryTheory.HasShift D M] {F G : C ⥤ D}
     {dF dF' : F.CommShift M} {dG dG' : G.CommShift M} (hF : dF = dF') (hG : dG = dG')
-    (τ : F ⟶ G) (h : @NatTrans.CommShift _ _ _ _ F G τ M _ _ _ dF dG) :
-    @NatTrans.CommShift _ _ _ _ F G τ M _ _ _ dF' dG' := by
+    (τ : F ⟶ G) (h : @CategoryTheory.NatTrans.CommShift _ _ _ _ F G τ M _ _ _ dF dG) :
+    @CategoryTheory.NatTrans.CommShift _ _ _ _ F G τ M _ _ _ dF' dG' := by
   subst hF hG
   exact h
 
 end NatTrans
 
 namespace Functor.CommShift₂
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.CommShift₂
 
 variable {C₁ C₁' C₂ C₂' D D' : Type*} [Category* C₁] [Category* C₁'] [Category* C₂]
   [Category* C₂'] [Category* D] [Category* D']
-  {M : Type*} [AddCommMonoid M] [HasShift C₁ M] [HasShift C₁' M] [HasShift C₂ M]
-  [HasShift C₂' M] [HasShift D M] [HasShift D' M]
+  {M : Type*} [AddCommMonoid M] [CategoryTheory.HasShift C₁ M] [CategoryTheory.HasShift C₁' M] [CategoryTheory.HasShift C₂ M]
+  [CategoryTheory.HasShift C₂' M] [CategoryTheory.HasShift D M] [CategoryTheory.HasShift D' M]
 
 section Postcomp
 
 variable (G : C₁ ⥤ C₂ ⥤ D) (H : D ⥤ D') [H.CommShift M]
-  (h : CommShift₂Setup D M) (h' : CommShift₂Setup D' M) [G.CommShift₂ h]
+  (h : CategoryTheory.CommShift₂Setup D M) (h' : CategoryTheory.CommShift₂Setup D' M) [G.CommShift₂ h]
   (hε : ∀ (m n : M) (Z : D), H.map ((h.ε m n).val.app Z) = (h'.ε m n).val.app (H.obj Z))
 
 /-- The commutation datum that `CategoryTheory.Functor.CommShift₂.postcomp` puts on
 `(G ⋙ H).obj X₁` is `CategoryTheory.Functor.CommShift.comp` of the datum on `G.obj X₁` and the
 datum on `H`. -/
 theorem postcomp_commShiftObj (X₁ : C₁) :
-    commShiftObj (self := postcomp G H h h' hε) h' X₁ = CommShift.comp (G.obj X₁) H :=
+    CategoryTheory.Functor.CommShift₂.commShiftObj (self := postcomp G H h h' hε) h' X₁ = CategoryTheory.Functor.CommShift.comp (G.obj X₁) H :=
   rfl
 
 /-- The commutation datum that `CategoryTheory.Functor.CommShift₂.postcomp` puts on
 `(G ⋙ H).flip.obj X₂` is `CategoryTheory.Functor.CommShift.comp` of the datum on `G.flip.obj X₂`
 and the datum on `H`. -/
 theorem postcomp_commShiftFlipObj (X₂ : C₂) :
-    commShiftFlipObj (self := postcomp G H h h' hε) h' X₂ =
-      CommShift.comp (G.flip.obj X₂) H :=
+    CategoryTheory.Functor.CommShift₂.commShiftFlipObj (self := postcomp G H h h' hε) h' X₂ =
+      CategoryTheory.Functor.CommShift.comp (G.flip.obj X₂) H :=
   rfl
 
 end Postcomp
 
 section Precomp₁
 
-variable (F : C₁' ⥤ C₁) [F.CommShift M] (G : C₁ ⥤ C₂ ⥤ D) (h : CommShift₂Setup D M)
+variable (F : C₁' ⥤ C₁) [F.CommShift M] (G : C₁ ⥤ C₂ ⥤ D) (h : CategoryTheory.CommShift₂Setup D M)
   [G.CommShift₂ h]
 
 /-- The commutation datum that `CategoryTheory.Functor.CommShift₂.precomp₁` puts on
 `(F ⋙ G).obj X₁'` is the ambient datum on `G.obj (F.obj X₁')`. -/
 theorem precomp₁_commShiftObj (X₁' : C₁') :
-    commShiftObj (self := precomp₁ F G h) h X₁' = commShiftObj h (F.obj X₁') :=
+    CategoryTheory.Functor.CommShift₂.commShiftObj (self := CategoryTheory.Functor.CommShift₂.precomp₁ F G h) h X₁' = CategoryTheory.Functor.CommShift₂.commShiftObj h (F.obj X₁') :=
   rfl
 
 /-- The commutation datum that `CategoryTheory.Functor.CommShift₂.precomp₁` puts on
 `(F ⋙ G).flip.obj X₂` is `CategoryTheory.Functor.CommShift.comp` of the datum on `F` and the
 datum on `G.flip.obj X₂`. -/
 theorem precomp₁_commShiftFlipObj (X₂ : C₂) :
-    commShiftFlipObj (self := precomp₁ F G h) h X₂ = CommShift.comp F (G.flip.obj X₂) :=
+    CategoryTheory.Functor.CommShift₂.commShiftFlipObj (self := CategoryTheory.Functor.CommShift₂.precomp₁ F G h) h X₂ = CategoryTheory.Functor.CommShift.comp F (G.flip.obj X₂) :=
   rfl
 
 end Precomp₁
 
 section Precomp₂
 
-variable (F : C₂' ⥤ C₂) [F.CommShift M] (G : C₁ ⥤ C₂ ⥤ D) (h : CommShift₂Setup D M)
+variable (F : C₂' ⥤ C₂) [F.CommShift M] (G : C₁ ⥤ C₂ ⥤ D) (h : CategoryTheory.CommShift₂Setup D M)
   [G.CommShift₂ h]
 
 /-- The commutation datum that `CategoryTheory.Functor.CommShift₂.precomp₂` puts on
 `(G ⋙ (whiskeringLeft _ _ _).obj F).obj X₁` is `CategoryTheory.Functor.CommShift.comp` of the
 datum on `F` and the datum on `G.obj X₁`. -/
 theorem precomp₂_commShiftObj (X₁ : C₁) :
-    commShiftObj (self := precomp₂ F G h) h X₁ = CommShift.comp F (G.obj X₁) :=
+    CategoryTheory.Functor.CommShift₂.commShiftObj (self := CategoryTheory.Functor.CommShift₂.precomp₂ F G h) h X₁ = CategoryTheory.Functor.CommShift.comp F (G.obj X₁) :=
   rfl
 
 /-- The commutation datum that `CategoryTheory.Functor.CommShift₂.precomp₂` puts on
 `(G ⋙ (whiskeringLeft _ _ _).obj F).flip.obj X₂'` is the ambient datum on
 `G.flip.obj (F.obj X₂')`. -/
 theorem precomp₂_commShiftFlipObj (X₂' : C₂') :
-    commShiftFlipObj (self := precomp₂ F G h) h X₂' = commShiftFlipObj h (F.obj X₂') :=
+    CategoryTheory.Functor.CommShift₂.commShiftFlipObj (self := CategoryTheory.Functor.CommShift₂.precomp₂ F G h) h X₂' = CategoryTheory.Functor.CommShift₂.commShiftFlipObj h (F.obj X₂') :=
   rfl
 
 end Precomp₂
@@ -115,3 +119,4 @@ end Functor.CommShift₂
 end CategoryTheory
 
 end
+end Stacks

@@ -52,13 +52,15 @@ the general argument of `StacksFrontier.CategoryTheory.Sites.SheafificationOfClo
 * [Stacks Project, Tag 0AI4](https://stacks.math.columbia.edu/tag/0AI4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.TopologicalSheaf
+open scoped _root_.CategoryTheory
 
 section
 
-open CategoryTheory Opposite
+open CategoryTheory _root_.CategoryTheory Opposite
 
 universe w v u
 
@@ -89,7 +91,7 @@ end
 
 section
 
-open CategoryTheory Opposite
+open CategoryTheory _root_.CategoryTheory Opposite
 
 universe w w' v u
 
@@ -319,7 +321,7 @@ end
 
 section
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 open CategoryTheory.Limits
 open Opposite
 
@@ -456,3 +458,4 @@ end
 end CategoryTheory.TopologicalSheaf
 
 end
+end Stacks

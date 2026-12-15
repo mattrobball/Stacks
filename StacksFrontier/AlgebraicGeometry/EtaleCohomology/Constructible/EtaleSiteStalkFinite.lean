@@ -36,13 +36,15 @@ geometric stalks across it.
 * [Stacks Project, Tag 03RW](https://stacks.math.columbia.edu/tag/03RW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
 
@@ -69,15 +71,15 @@ theorem finite_sheafFiber_of_isConstructibleEtaleSiteModuleSheaf
     (ℱ : Sheaf X.obj.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ))
     (hℱ : IsConstructibleEtaleSiteModuleSheaf B X Λ ℱ) (s : GeometricPoint X.obj) :
     Module.Finite Λ
-      (((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{max (u + 1) r} Λ)).obj ℱ) := by
+      (((AlgebraicGeometry.Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{max (u + 1) r} Λ)).obj ℱ) := by
   set e := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ) with he
   have h2 := finite_sheafFiber_sheafEquiv B X Λ s (e.inverse.obj ℱ)
     ((ModuleCat.isFG_iff _).mp
       (isFG_etaleStalk_of_isConstructibleModuleSheaf B Λ X (e.inverse.obj ℱ) hℱ s))
-  have : Module.Finite Λ (((Scheme.pointSmallEtale s.hom).sheafFiber
+  have : Module.Finite Λ (((AlgebraicGeometry.Scheme.pointSmallEtale s.hom).sheafFiber
       (A := ModuleCat.{max (u + 1) r} Λ)).obj ((e.inverse ⋙ e.functor).obj ℱ)) := h2
   exact Module.Finite.equiv
-    (((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{max (u + 1) r} Λ)).mapIso
+    (((AlgebraicGeometry.Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{max (u + 1) r} Λ)).mapIso
       (e.counitIso.app ℱ)).toLinearEquiv
 
 omit [IsNoetherianRing Λ] in
@@ -88,13 +90,14 @@ theorem finite_sheafFiber_ulift_of_isConstructibleEtaleSiteModuleSheaf
     (ℱ : Sheaf X.obj.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ))
     (hℱ : IsConstructibleEtaleSiteModuleSheaf B X Λ ℱ) (s : GeometricPoint X.obj) :
     Module.Finite Λ
-      (((Scheme.pointSmallEtale s.hom).ulift.{max (u + 1) r}.sheafFiber
+      (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (AlgebraicGeometry.Scheme.pointSmallEtale s.hom)).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).obj ℱ) :=
   have := finite_sheafFiber_of_isConstructibleEtaleSiteModuleSheaf B X Λ ℱ hℱ s
   Module.Finite.equiv
-    (GrothendieckTopology.Point.sheafFiberUliftIso.{u, max (u + 1) r}
-      (Scheme.pointSmallEtale s.hom) ℱ).symm.toLinearEquiv
+    (CategoryTheory.GrothendieckTopology.Point.sheafFiberUliftIso.{u, max (u + 1) r}
+      (AlgebraicGeometry.Scheme.pointSmallEtale s.hom) ℱ).symm.toLinearEquiv
 
 end AlgebraicGeometry
 
 end
+end Stacks

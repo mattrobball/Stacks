@@ -55,15 +55,17 @@ carries two.
 * [Stacks Project, Tag 03IS](https://stacks.math.columbia.edu/tag/03IS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The affine base reduction for Stacks 04XW.** Let `f : X ⟶ Y` be a universally closed
 morphism of algebraic spaces over `S`. Suppose that every universally closed morphism of
@@ -81,7 +83,7 @@ theorem isQuasiCompact_of_universallyClosed_of_affine_base
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : UniversallyClosed B S hS f)
     (haffine : ∀ (V : BigFppfOver B S hS),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       ∀ (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS W →
         IsAlgebraicSpace B S hS (yoneda.obj V) → ∀ h : W ⟶ yoneda.obj V,
         UniversallyClosed B S hS h → IsQuasiCompactSpace B S hS W) :
@@ -110,3 +112,4 @@ theorem isQuasiCompact_of_universallyClosed_of_affine_base
 end AlgebraicGeometry.Space
 
 end
+end Stacks

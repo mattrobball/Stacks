@@ -82,9 +82,10 @@ Stacks 04XS gets the same `Prop` for an arbitrary 1-morphism.
 * [Stacks Project, Tag 04YQ](https://stacks.math.columbia.edu/tag/04YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
@@ -100,15 +101,15 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {X : Type u₃} [Category.{v�
 /-- The inclusion of the presheaf of vertical morphisms lying over the comparison isomorphism of
 `Y` into the presheaf of all vertical morphisms `Y₁ ⟶ Y₂`, i.e. the top arrow
 `Isom_𝒳(x, x') ×_{Isom_𝒴(f x, f x'), α} U ⟶ Isom_𝒳(x, x')` of the square 04XT. -/
-noncomputable def relVertHomInclusion (hq : q.IsFiberedInGroupoids)
-    (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
+noncomputable def relVertHomInclusion (hq : (Functor.IsFiberedInGroupoids q))
+    (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
     relVertHomPresheaf hq hp hY hF ⟶ VertHom.presheaf hp (h1' hY) (h2' hY) where
   app _ := ↾fun m => m.val
   naturality _ _ _ := rfl
 
 /-- The comparison isomorphism of `Y` as a section of `Isom_𝒴(f Y₁, f Y₂)`, i.e. the bottom
 arrow `U ⟶ Isom_𝒴(f x, f x')` of the square 04XT. -/
-noncomputable def alphaTerminalMap (hq : q.IsFiberedInGroupoids)
+noncomputable def alphaTerminalMap (hq : (Functor.IsFiberedInGroupoids q))
     (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
     (⊤_ (𝒯ᵒᵖ ⥤ Type v₃)) ⟶ VertHom.presheaf hq (VertHom.comp_comp_eq hF (h1' hY))
       (VertHom.comp_comp_eq hF (h2' hY)) where
@@ -124,8 +125,8 @@ of vertical morphisms `x ⟶ x'` whose image under `F` is `α` is the fibre prod
 `Isom_X(x, x') ×_{Isom_𝒴(F x, F x'), α} ⊤`
 
 of presheaves on `𝒯`. This is the cartesian square in the proof of Stacks 04XS. -/
-theorem isPullback_relVertHomPresheaf (hq : q.IsFiberedInGroupoids)
-    (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
+theorem isPullback_relVertHomPresheaf (hq : (Functor.IsFiberedInGroupoids q))
+    (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p) :
     IsPullback (relVertHomInclusion hq hp hY hF)
       (terminal.from (relVertHomPresheaf hq hp hY hF))
       (VertHom.presheafMap hq hp (h1' hY) (h2' hY) hF (VertHom.comp_comp_eq hF (h1' hY))
@@ -149,13 +150,14 @@ theorem isPullback_relVertHomPresheaf (hq : q.IsFiberedInGroupoids)
 end CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 open CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 universe u t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The left vertical arrow of the square 04XT is locally of finite type.** For a 1-morphism
 `f : 𝒳 ⟶ 𝒴` of algebraic stacks and a scheme-valued point `Y = (x, x', α)` of
@@ -166,13 +168,13 @@ Stacks 04XR makes `Isom_𝒳(x, x') ⟶ U` locally of finite type, hence Stacks 
 `Isom_𝒳(x, x') ⟶ Isom_𝒴(f x, f x')` locally of finite type, and Stacks 03XH carries that along
 the base change of the square 04XT. -/
 theorem isLocallyOfFiniteType_relVertHomPresheaf_of_isAlgebraicStack
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴)
     (h𝒳 : IsAlgebraicStack.{u, t} B S hS 𝒳.val)
     (h𝒴 : IsAlgebraicStack.{u, t} B S hS 𝒴.val)
     (U : BigFppfOver B S hS)
     (Y : BigFppfOver B U.left.obj U.left.property ⥤
-      TwoFibreProductOver 𝒳.val.p 𝒳.val.p 𝒴.val.p f.hom.toFunctor f.hom.toFunctor)
+      CategoryTheory.TwoFibreProductOver 𝒳.val.p 𝒳.val.p 𝒴.val.p f.hom.toFunctor f.hom.toFunctor)
     (hY : Y ⋙ RelProdP 𝒳.val.p 𝒴.val.p f.hom.toFunctor = Over.map U.hom) :
     Space.IsLocallyOfFiniteType B U.left.obj U.left.property
       (terminal.from (relVertHomPresheaf 𝒴.isFiberedInGroupoids 𝒳.isFiberedInGroupoids hY
@@ -185,26 +187,26 @@ theorem isLocallyOfFiniteType_relVertHomPresheaf_of_isAlgebraicStack
   set hp := 𝒳.isFiberedInGroupoids
   set hq := 𝒴.isFiberedInGroupoids
   -- The three presheaves of the square 04XT, and the terminal one.
-  set I𝒳 := VertHom.presheaf hp (h1' hY) (h2' hY)
-  set I𝒴 := VertHom.presheaf hq (VertHom.comp_comp_eq f.hom.w (h1' hY))
-    (VertHom.comp_comp_eq f.hom.w (h2' hY))
+  set I𝒳 := VertHom.presheaf hp (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h1' hY) (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h2' hY)
+  set I𝒴 := VertHom.presheaf hq (VertHom.comp_comp_eq f.hom.w (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h1' hY))
+    (VertHom.comp_comp_eq f.hom.w (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h2' hY))
   set R := relVertHomPresheaf hq hp hY f.hom.w
   -- The two corners on the right are isomorphism presheaves, hence algebraic spaces (045G).
-  set x₁ := Functor.sliceValue 𝒳.val.p U (Y₁' Y) (h1' hY)
-  set x₂ := Functor.sliceValue 𝒳.val.p U (Y₂' Y) (h2' hY)
-  have cmp𝒳 : I𝒳 ≅ (Over.iteratedSliceBackward U).op ⋙ 𝒳.val.p.isomPresheaf x₁ x₂ :=
-    Functor.vertHomPresheafIsoIsomPresheafOfPoint 𝒳.val.p hp U
-      (pairFunctor (h1' hY) (h2' hY)) (pairFunctor_comp (h1' hY) (h2' hY))
-  have cmp𝒴 : I𝒴 ≅ (Over.iteratedSliceBackward U).op ⋙ 𝒴.val.p.isomPresheaf
-      (Functor.sliceValue 𝒴.val.p U (Y₁' Y ⋙ f.hom.toFunctor)
-        (VertHom.comp_comp_eq f.hom.w (h1' hY)))
-      (Functor.sliceValue 𝒴.val.p U (Y₂' Y ⋙ f.hom.toFunctor)
-        (VertHom.comp_comp_eq f.hom.w (h2' hY))) :=
-    Functor.vertHomPresheafIsoIsomPresheafOfPoint 𝒴.val.p hq U
-      (pairFunctor (VertHom.comp_comp_eq f.hom.w (h1' hY))
-        (VertHom.comp_comp_eq f.hom.w (h2' hY)))
-      (pairFunctor_comp (VertHom.comp_comp_eq f.hom.w (h1' hY))
-        (VertHom.comp_comp_eq f.hom.w (h2' hY)))
+  set x₁ := CategoryTheory.Functor.sliceValue 𝒳.val.p U (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.Y₁' Y) (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h1' hY)
+  set x₂ := CategoryTheory.Functor.sliceValue 𝒳.val.p U (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.Y₂' Y) (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h2' hY)
+  have cmp𝒳 : I𝒳 ≅ (Over.iteratedSliceBackward U).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x₁ x₂) :=
+    CategoryTheory.Functor.vertHomPresheafIsoIsomPresheafOfPoint 𝒳.val.p hp U
+      (pairFunctor (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h1' hY) (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h2' hY)) (pairFunctor_comp (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h1' hY) (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h2' hY))
+  have cmp𝒴 : I𝒴 ≅ (Over.iteratedSliceBackward U).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒴.val.p
+      (CategoryTheory.Functor.sliceValue 𝒴.val.p U (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.Y₁' Y ⋙ f.hom.toFunctor)
+        (VertHom.comp_comp_eq f.hom.w (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h1' hY)))
+      (CategoryTheory.Functor.sliceValue 𝒴.val.p U (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.Y₂' Y ⋙ f.hom.toFunctor)
+        (VertHom.comp_comp_eq f.hom.w (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h2' hY)))) :=
+    CategoryTheory.Functor.vertHomPresheafIsoIsomPresheafOfPoint 𝒴.val.p hq U
+      (pairFunctor (VertHom.comp_comp_eq f.hom.w (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h1' hY))
+        (VertHom.comp_comp_eq f.hom.w (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h2' hY)))
+      (pairFunctor_comp (VertHom.comp_comp_eq f.hom.w (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h1' hY))
+        (VertHom.comp_comp_eq f.hom.w (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h2' hY)))
   obtain ⟨A, hA, ⟨eA⟩⟩ :=
     (hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳).mp hDX U x₁ x₂
   obtain ⟨A', hA', ⟨eA'⟩⟩ :=
@@ -232,8 +234,8 @@ theorem isLocallyOfFiniteType_relVertHomPresheaf_of_isAlgebraicStack
     (Space.isLocallyOfFiniteType_terminal_iff_of_iso B U.left.obj U.left.property cmp𝒳).mpr
       (isLocallyOfFiniteType_isomPresheaf B S hS 𝒳 h𝒳 U x₁ x₂)
   -- Stacks 0462: the pushforward of vertical morphisms is locally of finite type.
-  set pm := VertHom.presheafMap hq hp (h1' hY) (h2' hY) f.hom.w
-    (VertHom.comp_comp_eq f.hom.w (h1' hY)) (VertHom.comp_comp_eq f.hom.w (h2' hY))
+  set pm := VertHom.presheafMap hq hp (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h1' hY) (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h2' hY) f.hom.w
+    (VertHom.comp_comp_eq f.hom.w (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h1' hY)) (VertHom.comp_comp_eq f.hom.w (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.h2' hY))
   have hlftpm : Space.IsLocallyOfFiniteType B U.left.obj U.left.property pm := by
     refine Space.isLocallyOfFiniteType_of_comp B U.left.obj U.left.property hI𝒳 hI𝒴 hT pm
       (terminal.from I𝒴) ?_
@@ -275,10 +277,10 @@ theorem isLocallyOfFiniteType_relativeDiagonal_of_isAlgebraicStack
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
             (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p y
             (relativeDiagonalBasedFunctor B S hS 𝒳.val 𝒴.val f.hom.hom).toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.IsLocallyOfFiniteType B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨F, hF⟩)).hom := by
@@ -287,7 +289,7 @@ theorem isLocallyOfFiniteType_relativeDiagonal_of_isAlgebraicStack
   have hri : (Space.locallyOfFiniteTypeProperty B S hS).RespectsIso :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
       (P := Space.locallyOfFiniteTypeProperty B S hS)
-  obtain ⟨e⟩ := (nonempty_equivalenceOver_fst_iff 𝒴.val.isFiberedInGroupoids
+  obtain ⟨e⟩ := (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.nonempty_equivalenceOver_fst_iff 𝒴.val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids hy f.hom.hom.w F).mp hE
   have hiso : relVertHomPresheaf 𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids hy
       f.hom.hom.w ≅ F :=
@@ -307,3 +309,4 @@ theorem isLocallyOfFiniteType_relativeDiagonal_of_isAlgebraicStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

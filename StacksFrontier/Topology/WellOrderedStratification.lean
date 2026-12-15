@@ -27,11 +27,13 @@ subsets. This is the construction in the proof of **Stacks 06RF**.
 * [Stacks Project, Tag 06RF](https://stacks.math.columbia.edu/tag/06RF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 variable {X : Type v} [TopologicalSpace X]
 
@@ -288,3 +290,4 @@ theorem isWellOrderedStratification_stratificationIndex :
 end TopologicalSpace
 
 end
+end Stacks

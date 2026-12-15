@@ -63,12 +63,13 @@ that way lets both apply with `rfl`.
 * [Stacks Project, Tag 05MF](https://stacks.math.columbia.edu/tag/05MF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
-open scoped AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -101,15 +102,15 @@ projective. -/
 theorem exists_affineOpen_projective_sections_baseChange
     {X S Y T : Scheme.{u}} (f : X ⟶ S) (b : Y ⟶ S) (ρ : T ⟶ Y) [IsAffine Y] [IsAffine T]
     (F : X.Modules) [F.IsQuasicoherent] (x : X) (t : T)
-    (x₁ : (pullback f b : Scheme.{u})) (hx₁fst : pullback.fst f b x₁ = x)
+    (x₁ : (Limits.pullback f b : Scheme.{u})) (hx₁fst : pullback.fst f b x₁ = x)
     (hx₁snd : pullback.snd f b x₁ = ρ t)
-    (U' : (pullback f b : Scheme.{u}).Opens) (hU'aff : IsAffineOpen U') (hx₁U' : x₁ ∈ U')
+    (U' : (Limits.pullback f b : Scheme.{u}).Opens) (hU'aff : IsAffineOpen U') (hx₁U' : x₁ ∈ U')
     (hproj :
       letI : Module Γ(Y, ⊤) Γ((Scheme.Modules.pullback (pullback.fst f b)).obj F, U') :=
         Module.compHom _ ((pullback.snd f b).appLE ⊤ U' (by simp)).hom
       Module.Projective Γ(Y, ⊤) Γ((Scheme.Modules.pullback (pullback.fst f b)).obj F, U')) :
-    ∃ (x' : (pullback f (ρ ≫ b) : Scheme.{u}))
-      (W : (pullback f (ρ ≫ b) : Scheme.{u}).Opens),
+    ∃ (x' : (Limits.pullback f (ρ ≫ b) : Scheme.{u}))
+      (W : (Limits.pullback f (ρ ≫ b) : Scheme.{u}).Opens),
       pullback.fst f (ρ ≫ b) x' = x ∧ pullback.snd f (ρ ≫ b) x' = t ∧
         IsAffineOpen W ∧ x' ∈ W ∧
           letI : Module Γ(T, ⊤)
@@ -117,10 +118,10 @@ theorem exists_affineOpen_projective_sections_baseChange
             Module.compHom _ ((pullback.snd f (ρ ≫ b)).appLE ⊤ W (by simp)).hom
           Module.Projective Γ(T, ⊤)
             Γ((Scheme.Modules.pullback (pullback.fst f (ρ ≫ b))).obj F, W) := by
-  set r : (pullback f b : Scheme.{u}) ⟶ Y := pullback.snd f b
-  set q : (pullback f (ρ ≫ b) : Scheme.{u}) ⟶ T := pullback.snd f (ρ ≫ b)
+  set r : (Limits.pullback f b : Scheme.{u}) ⟶ Y := pullback.snd f b
+  set q : (Limits.pullback f (ρ ≫ b) : Scheme.{u}) ⟶ T := pullback.snd f (ρ ≫ b)
   -- the comparison `X ×_S T ⟶ X ×_S Y` and the cartesian square it sits in
-  set c : (pullback f (ρ ≫ b) : Scheme.{u}) ⟶ (pullback f b : Scheme.{u}) :=
+  set c : (Limits.pullback f (ρ ≫ b) : Scheme.{u}) ⟶ (Limits.pullback f b : Scheme.{u}) :=
     pullback.lift (pullback.fst f (ρ ≫ b)) (q ≫ ρ)
       (by rw [Category.assoc]; exact pullback.condition)
   have hcfst : c ≫ pullback.fst f b = pullback.fst f (ρ ≫ b) := pullback.lift_fst _ _ _
@@ -149,7 +150,7 @@ theorem exists_affineOpen_projective_sections_baseChange
   -- the affine open and the three ring maps of the pushout square
   have hUle : U' ≤ r ⁻¹ᵁ (⊤ : Y.Opens) := by simp
   have hTle : (⊤ : T.Opens) ≤ ρ ⁻¹ᵁ (⊤ : Y.Opens) := by simp
-  set W : (pullback f (ρ ≫ b) : Scheme.{u}).Opens := c ⁻¹ᵁ U' ⊓ q ⁻¹ᵁ ⊤ with hW
+  set W : (Limits.pullback f (ρ ≫ b) : Scheme.{u}).Opens := c ⁻¹ᵁ U' ⊓ q ⁻¹ᵁ ⊤ with hW
   have hWle : W ≤ c ⁻¹ᵁ U' := inf_le_left
   have hWleT : W ≤ q ⁻¹ᵁ (⊤ : T.Opens) := inf_le_right
   have hWaff : IsAffineOpen W :=
@@ -158,48 +159,48 @@ theorem exists_affineOpen_projective_sections_baseChange
   refine ⟨e.hom z, W, hxz, htz, hWaff, ⟨by rw [hW]; exact ⟨by simpa [hcz] using hx₁U', trivial⟩,
     ?_⟩⟩
   -- the algebra of the pushout square
-  let : Algebra Γ(Y, ⊤) Γ((pullback f b : Scheme.{u}), U') := (r.appLE ⊤ U' hUle).hom.toAlgebra
+  let : Algebra Γ(Y, ⊤) Γ((Limits.pullback f b : Scheme.{u}), U') := (r.appLE ⊤ U' hUle).hom.toAlgebra
   let : Algebra Γ(Y, ⊤) Γ(T, ⊤) := (ρ.appLE ⊤ ⊤ hTle).hom.toAlgebra
-  let : Algebra Γ((pullback f b : Scheme.{u}), U') Γ((pullback f (ρ ≫ b) : Scheme.{u}), W) :=
+  let : Algebra Γ((Limits.pullback f b : Scheme.{u}), U') Γ((Limits.pullback f (ρ ≫ b) : Scheme.{u}), W) :=
     (c.appLE U' W hWle).hom.toAlgebra
-  let : Algebra Γ(T, ⊤) Γ((pullback f (ρ ≫ b) : Scheme.{u}), W) :=
+  let : Algebra Γ(T, ⊤) Γ((Limits.pullback f (ρ ≫ b) : Scheme.{u}), W) :=
     (q.appLE ⊤ W hWleT).hom.toAlgebra
-  let : Algebra Γ(Y, ⊤) Γ((pullback f (ρ ≫ b) : Scheme.{u}), W) :=
+  let : Algebra Γ(Y, ⊤) Γ((Limits.pullback f (ρ ≫ b) : Scheme.{u}), W) :=
     (r.appLE ⊤ U' hUle ≫ c.appLE U' W hWle).hom.toAlgebra
   have hw := (isPushout_appLE_of_isPullback hPB (isAffineOpen_top Y) hU'aff hUle
     (isAffineOpen_top T) hTle rfl).w
-  have : IsScalarTower Γ(Y, ⊤) Γ((pullback f b : Scheme.{u}), U')
-      Γ((pullback f (ρ ≫ b) : Scheme.{u}), W) := .of_algebraMap_eq' rfl
-  have : IsScalarTower Γ(Y, ⊤) Γ(T, ⊤) Γ((pullback f (ρ ≫ b) : Scheme.{u}), W) :=
+  have : IsScalarTower Γ(Y, ⊤) Γ((Limits.pullback f b : Scheme.{u}), U')
+      Γ((Limits.pullback f (ρ ≫ b) : Scheme.{u}), W) := .of_algebraMap_eq' rfl
+  have : IsScalarTower Γ(Y, ⊤) Γ(T, ⊤) Γ((Limits.pullback f (ρ ≫ b) : Scheme.{u}), W) :=
     .of_algebraMap_eq' congr($(hw).hom)
-  have : Algebra.IsPushout Γ(Y, ⊤) Γ(T, ⊤) Γ((pullback f b : Scheme.{u}), U')
-      Γ((pullback f (ρ ≫ b) : Scheme.{u}), W) :=
+  have : Algebra.IsPushout Γ(Y, ⊤) Γ(T, ⊤) Γ((Limits.pullback f b : Scheme.{u}), U')
+      Γ((Limits.pullback f (ρ ≫ b) : Scheme.{u}), W) :=
     algebra_isPushout_appLE_of_isPullback hPB (isAffineOpen_top Y) hU'aff hUle
       (isAffineOpen_top T) hTle rfl (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
   -- the module of sections upstairs is the base change of the projective one downstairs
   set G := (Scheme.Modules.pullback (pullback.fst f b)).obj F
   have : G.IsQuasicoherent := Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ F
   let : Module Γ(Y, ⊤) Γ(G, U') := Module.compHom _ (r.appLE ⊤ U' hUle).hom
-  have : IsScalarTower Γ(Y, ⊤) Γ((pullback f b : Scheme.{u}), U') Γ(G, U') :=
+  have : IsScalarTower Γ(Y, ⊤) Γ((Limits.pullback f b : Scheme.{u}), U') Γ(G, U') :=
     ⟨fun a a' m => mul_smul ((r.appLE ⊤ U' hUle).hom a) a' m⟩
   have : Module.Projective Γ(Y, ⊤) Γ(G, U') := hproj
   have hTensor : Module.Projective Γ(T, ⊤)
-      (Γ((pullback f (ρ ≫ b) : Scheme.{u}), W) ⊗[Γ((pullback f b : Scheme.{u}), U')]
+      (Γ((Limits.pullback f (ρ ≫ b) : Scheme.{u}), W) ⊗[Γ((Limits.pullback f b : Scheme.{u}), U')]
         Γ(G, U')) :=
     projective_of_projective_pushout (R := Γ(Y, ⊤))
-      (A := Γ((pullback f b : Scheme.{u}), U')) (B := Γ(T, ⊤))
-      (T := Γ((pullback f (ρ ≫ b) : Scheme.{u}), W)) (M := Γ(G, U'))
+      (A := Γ((Limits.pullback f b : Scheme.{u}), U')) (B := Γ(T, ⊤))
+      (T := Γ((Limits.pullback f (ρ ≫ b) : Scheme.{u}), W)) (M := Γ(G, U'))
   let : Module Γ(T, ⊤) Γ((Scheme.Modules.pullback c).obj G, W) :=
     Module.compHom _ (q.appLE ⊤ W hWleT).hom
   let : Module Γ(T, ⊤) Γ((Scheme.Modules.pullback (pullback.fst f (ρ ≫ b))).obj F, W) :=
     Module.compHom _ (q.appLE ⊤ W hWleT).hom
   let : LinearMap.CompatibleSMul
-      (Γ((pullback f (ρ ≫ b) : Scheme.{u}), W) ⊗[Γ((pullback f b : Scheme.{u}), U')] Γ(G, U'))
+      (Γ((Limits.pullback f (ρ ≫ b) : Scheme.{u}), W) ⊗[Γ((Limits.pullback f b : Scheme.{u}), U')] Γ(G, U'))
       Γ((Scheme.Modules.pullback c).obj G, W) Γ(T, ⊤)
-      Γ((pullback f (ρ ≫ b) : Scheme.{u}), W) :=
+      Γ((Limits.pullback f (ρ ≫ b) : Scheme.{u}), W) :=
     ⟨fun k a m => k.map_smul ((q.appLE ⊤ W hWleT).hom a) m⟩
-  have eAff : Γ((pullback f (ρ ≫ b) : Scheme.{u}), W) ⊗[Γ((pullback f b : Scheme.{u}), U')]
-        Γ(G, U') ≃ₗ[Γ((pullback f (ρ ≫ b) : Scheme.{u}), W)]
+  have eAff : Γ((Limits.pullback f (ρ ≫ b) : Scheme.{u}), W) ⊗[Γ((Limits.pullback f b : Scheme.{u}), U')]
+        Γ(G, U') ≃ₗ[Γ((Limits.pullback f (ρ ≫ b) : Scheme.{u}), W)]
       Γ((Scheme.Modules.pullback c).obj G, W) :=
     (affinePullbackSectionsBaseChangeIso c G hU'aff hWaff hWle).toLinearEquiv
   have hSections : Module.Projective Γ(T, ⊤) Γ((Scheme.Modules.pullback c).obj G, W) :=
@@ -207,7 +208,7 @@ theorem exists_affineOpen_projective_sections_baseChange
   -- and the pullback along `c` of `G` is the pullback of `F` to `X ×_S T`
   let : LinearMap.CompatibleSMul Γ((Scheme.Modules.pullback c).obj G, W)
       Γ((Scheme.Modules.pullback (pullback.fst f (ρ ≫ b))).obj F, W) Γ(T, ⊤)
-      Γ((pullback f (ρ ≫ b) : Scheme.{u}), W) :=
+      Γ((Limits.pullback f (ρ ≫ b) : Scheme.{u}), W) :=
     ⟨fun k a m => k.map_smul ((q.appLE ⊤ W hWleT).hom a) m⟩
   have E : (Scheme.Modules.pullback c).obj G ≅
       (Scheme.Modules.pullback (pullback.fst f (ρ ≫ b))).obj F :=
@@ -231,7 +232,7 @@ theorem exists_affineOpen_projective_sections_stalk
     ∃ (N : EtaleNeighborhood S (f x)),
       N.IsElementary ∧ IsAffine N.scheme ∧
         let g := N.scheme.fromSpecStalk N.point ≫ N.toBase
-        let P := pullback f g
+        let P := Limits.pullback f g
         ∃ (x' : P) (W : P.Opens),
           pullback.fst f g x' = x ∧
             IsAffineOpen W ∧ x' ∈ W ∧
@@ -282,3 +283,4 @@ theorem exists_affineOpen_projective_sections_stalk
 end AlgebraicGeometry
 
 end
+end Stacks

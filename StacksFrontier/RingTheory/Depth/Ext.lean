@@ -32,6 +32,7 @@ Equivalently, writing `i(M)` for the smallest integer `i ≥ 0` with
 `Ext^i_R(κ, M)` nonzero, this minimum exists and `depth(M) = i(M)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 -- * `depth(M)` is the `𝔪`-depth of `M`, i.e. the supremum of the lengths of
@@ -1018,3 +1019,4 @@ theorem depth_eq_least_nonzero_ext {R : Type u} [CommRing R] [IsNoetherianRing R
     exact ext_eq_zero_of_lt_depth hM d hd i (Nat.lt_of_not_le h) hi
 
 end
+end Stacks

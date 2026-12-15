@@ -75,9 +75,10 @@ immersion is read off on the stages of `Spf A'`: over `Spec (A'/I)` the base cha
 * [Stacks Project, Tag 0ANT](https://stacks.math.columbia.edu/tag/0ANT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace TopologicalRing
 
@@ -175,7 +176,7 @@ section Taut
 /-- **Tautness of the second factor.** If `c : A → R` is taut and `ψ : R → C` is continuous
 with `ψ ∘ c` taut, then `ψ` is taut: every open ideal of `R` contains the closure of the
 extension of an open ideal of `A`, and closing before extending along `ψ` changes nothing. -/
-theorem _root_.RingHom.isTaut_of_isTaut_comp {A R C : Type*} [CommRing A] [TopologicalSpace A]
+theorem _root_.Stacks.RingHom.isTaut_of_isTaut_comp {A R C : Type*} [CommRing A] [TopologicalSpace A]
     [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [CommRing C] [TopologicalSpace C]
     [IsTopologicalRing C] (c : A →+* R) (ψ : R →+* C) (hc : RingHom.IsTaut c)
     (hψ : Continuous ψ) (h : RingHom.IsTaut (ψ.comp c)) : RingHom.IsTaut ψ := by
@@ -292,12 +293,13 @@ end Lift
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section ClosedImmersion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
   [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsLinearTopology C C]
 
@@ -350,14 +352,14 @@ theorem isClosedImmersion_formalSpectrumMap_of_isTaut_of_denseRange
   have hclosed : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigAffineFppf.toScheme B S hS).map (g.stageMap i.down K hIK)) := by
     change _root_.AlgebraicGeometry.IsClosedImmersion
-      (Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val g.toRingHom hIK)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val g.toRingHom hIK)))
     exact _root_.AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
       (surjective_quotientMap_of_denseRange g.toRingHom hdense i.down.val K.val K.property.1 hIK)
   have hrel : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (g.stageMap i.down K hIK))) := by
     have _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
     have _ := preservesLimitsOfShape_walkingCospan_sheafifiedYoneda B S hS
@@ -365,7 +367,7 @@ theorem isClosedImmersion_formalSpectrumMap_of_isTaut_of_denseRange
   have hm := isClosedImmersion_of_isClosedImmersionInto B S hS _ hrel
   have hpb2 := IsPullback.of_hasPullback (formalSpectrumMap hA g) (cc i)
   have hw : (hsq.isoIsPullback _ _ hpb2).inv ≫
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (g.stageMap i.down K hIK)) =
       pullback.snd (formalSpectrumMap hA g) (cc i) ≫ 𝟙 (Yi i) := by
     rw [Category.comp_id]
@@ -378,7 +380,7 @@ end ClosedImmersion
 
 section RelativeCompletion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A P : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
   [CommRing P]
 
@@ -388,13 +390,13 @@ omit [IsTopologicalRing A] [IsLinearTopology A A] in
 private theorem overS_quotientMap_eq' {C : Type u} [CommRing C] (D : QuotientSystem B S hS A)
     (φ : A →+* C) (J L : TopologicalRing.WeakIdealOfDefinitionIndex A)
     (K : Ideal C) (hJ : J.val ≤ K.comap φ) (hL : L.val ≤ K.comap φ) :
-    Spec.map (CommRingCat.ofHom (Ideal.quotientMap K φ hJ)) ≫ D.overS J =
-      Spec.map (CommRingCat.ofHom (Ideal.quotientMap K φ hL)) ≫ D.overS L := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K φ hJ)) ≫ D.overS J =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K φ hL)) ≫ D.overS L := by
   let M : TopologicalRing.WeakIdealOfDefinitionIndex A :=
     ⟨J.val ⊓ L.val,
         TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right J.property L.property.1⟩
   rw [← D.compatible M J inf_le_left, ← D.compatible M L inf_le_right,
-    ← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp,
+    ← Category.assoc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp,
     ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
   congr 2
   ext x
@@ -450,10 +452,10 @@ theorem exists_quotientSystem_completionOver_of_finiteType
       rw [TopologicalRing.CompletionOver.projection_ofTarget]
       exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_map_of_mem f ha)
     let q := Ideal.quotientMap K.val (TopologicalRing.CompletionOver.ofTarget f) hJK
-    let : AlgebraicGeometry.IsClosedImmersion (Spec.map (CommRingCat.ofHom q)) :=
+    let : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom q)) :=
       AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
         (surjective_quotientMap_ofTarget f J₀ K.val hJ₀ hJK)
-    refine Scheme.size_lt_of_isClosedImmersion (Spec.map (CommRingCat.ofHom q)) ?_
+    refine Scheme.size_lt_of_isClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom q)) ?_
     let b : A ⧸ J₀.val →+* P ⧸ TopologicalRing.extendedIdeal f J₀ :=
       Ideal.quotientMap (TopologicalRing.extendedIdeal f J₀) f Ideal.le_comap_map
     let : Algebra (A ⧸ J₀.val) (P ⧸ TopologicalRing.extendedIdeal f J₀) := b.toAlgebra
@@ -467,9 +469,9 @@ theorem exists_quotientSystem_completionOver_of_finiteType
       RingHom.finiteType_algebraMap.mp hbft
     exact Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
       (A ⧸ J₀.val) (P ⧸ TopologicalRing.extendedIdeal f J₀) (D.inSite J₀)
-  · exact fun K ↦ Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val c (hJ K))) ≫ D.overS (J K)
+  · exact fun K ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val c (hJ K))) ≫ D.overS (J K)
   · intro K L hKL
-    rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     rw [TopologicalRing.factor_comp_quotientMap c hKL _ ((hJ K).trans (Ideal.comap_mono hKL))]
     exact overS_quotientMap_eq' B S hS D c (J K) (J L) L.val _ _
   · exact fun L K h ↦ overS_quotientMap_eq' B S hS D c L (J K) K.val h (hJ K)
@@ -488,10 +490,10 @@ representable morphism. -/
 theorem isAffineFormalAlgebraicSpace_formalSpectrum_completionOver
     (hA : TopologicalRing.IsWeaklyAdmissible A) (f : A →+* P) (hf : f.FiniteType)
     (D : QuotientSystem B S hS A)
-    (hX : _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS (formalSpectrum D))
+    (hX : AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS (formalSpectrum D))
     (E : QuotientSystem B S hS (TopologicalRing.CompletionOver f)) (g : ContinuousHom D E)
     (hg : g.toRingHom = TopologicalRing.CompletionOver.canonicalMap f) :
-    _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS (formalSpectrum E) := by
+    AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS (formalSpectrum E) := by
   classical
   have hA' : TopologicalRing.IsWeaklyAdmissible (TopologicalRing.CompletionOver f) :=
     TopologicalRing.completionOver_isWeaklyAdmissible f hA
@@ -503,7 +505,7 @@ theorem isAffineFormalAlgebraicSpace_formalSpectrum_completionOver
       htaut (by
         rw [hg]
         exact TopologicalRing.isTopologicallyOfFiniteType_canonicalMap f hA.1 hf)
-  let G := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let T := BigFppfOver.topology B S hS
   let _ := CartesianColimit.small_of_setTheoreticCondition B S hS _ hX.1
   let _ := CartesianColimit.essentiallySmall_bigFppfOver B S hS
@@ -511,7 +513,7 @@ theorem isAffineFormalAlgebraicSpace_formalSpectrum_completionOver
     apply CartesianColimit.small_sections_of_affine B S hS
     intro U hU
     have : Small.{u} (G.obj U ⟶ formalSpectrum D) :=
-      small_of_injective (Sheaf.sectionEquiv T (X := U) (F := formalSpectrum D)).injective
+      small_of_injective (CategoryTheory.Sheaf.sectionEquiv T (X := U) (F := formalSpectrum D)).injective
     have : Small.{u} (G.obj U ⟶ formalSpectrum E) :=
       CartesianColimit.small_hom_of_represented_fibers.{u} G (formalSpectrumMap hA g) U
         (fun ξ ↦ by
@@ -519,22 +521,22 @@ theorem isAffineFormalAlgebraicSpace_formalSpectrum_completionOver
             exists_isPullback_affineFiniteType_formalSpectrumMap_of_isAffine B S hS hA hA' D E g
               hmod U hU ξ
           exact ⟨V, p, q, hp⟩)
-    exact small_of_surjective (Sheaf.sectionEquiv T (X := U)).surjective
+    exact small_of_surjective (CategoryTheory.Sheaf.sectionEquiv T (X := U)).surjective
   have _ : MorphismProperty.RespectsIso
-      (@IsAffineHom.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : MorphismProperty.RespectsIso
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : MorphismProperty.RespectsIso
-      ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u}) :=
+      ((@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
     MorphismProperty.RespectsIso.inf _ _
-  have hzlA : IsZariskiLocalAtTarget (@IsAffineHom.{u} : MorphismProperty Scheme.{u}) :=
-    @HasAffineProperty.instIsZariskiLocalAtTarget _ _ instHasAffinePropertyIsAffineHomIsAffine
-  have hzlT : IsZariskiLocalAtTarget (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget _
+  have hzlA : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _ AlgebraicGeometry.instHasAffinePropertyIsAffineHomIsAffine
+  have hzlT : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _
   have hrel : (MorphismProperty.inverseImage
-      ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u})
+      ((@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFiniteType.{u})
       (BigFppfOver.toScheme B S hS)).relative G (formalSpectrumMap hA g) := by
     refine CartesianColimit.relative_of_affineBaseChanges B S hS _
       (MorphismProperty.IsLocalAtTarget.inf _ _) _ (κ := 0)
@@ -543,11 +545,11 @@ theorem isAffineFormalAlgebraicSpace_formalSpectrum_completionOver
       exists_isPullback_affineFiniteType_formalSpectrumMap_of_isAffine B S hS hA hA' D E g
         hmod U hU ξ
     refine ⟨V, p, q, hq, ⟨hqa, hqt⟩, ?_⟩
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
-    have _ : IsAffineHom ((BigFppfOver.toScheme B S hS).map q) := hqa
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj V) :=
-      isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map q)
-    have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q) := hqt
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+    have _ : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map q) := hqa
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) :=
+      AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map q)
+    have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q) := hqt
     exact (Scheme.size_le_of_locallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map q)).trans (le_max_right _ _)
   exact ⟨satisfiesSetTheoreticCondition_of_relativelyRepresentable B S hS
@@ -557,7 +559,7 @@ end RelativeCompletion
 
 section Factorization
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
   [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsLinearTopology C C]
 
@@ -586,7 +588,7 @@ image. The affine space `Spf A{x₁, …, xᵣ}` is a McQuillan affine formal al
 theorem exists_isClosedImmersion_affineSpace_factorization
     (hA : TopologicalRing.IsWeaklyAdmissible A) (hC : TopologicalRing.IsWeaklyAdmissible C)
     (D : QuotientSystem B S hS A)
-    (hX : _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS (formalSpectrum D))
+    (hX : AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS (formalSpectrum D))
     (E : QuotientSystem B S hS C)
     (g : ContinuousHom D E) (htaut : RingHom.IsTaut g.toRingHom)
     (hft : TopologicalRing.IsTopologicallyOfFiniteType g.toRingHom) :
@@ -594,7 +596,7 @@ theorem exists_isClosedImmersion_affineSpace_factorization
         (TopologicalRing.CompletionOver (MvPolynomial.C : A →+* MvPolynomial (Fin r) A)))
       (π : ContinuousHom D E') (ι : ContinuousHom E' E),
       π.toRingHom = TopologicalRing.CompletionOver.canonicalMap MvPolynomial.C ∧
-        _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS (formalSpectrum E') ∧
+        AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS (formalSpectrum E') ∧
         HasSomeSurjectivePresentation B S hS (formalSpectrum E') ∧
         RingHom.IsTaut ι.toRingHom ∧ DenseRange ι.toRingHom ∧
         IsClosedImmersion B S hS (formalSpectrumMap
@@ -644,3 +646,4 @@ end Factorization
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

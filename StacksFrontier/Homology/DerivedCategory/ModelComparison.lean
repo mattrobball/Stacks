@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.Homology.Perfect.Characterizing
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -38,7 +39,7 @@ over a transport of normalized derived-functor data reduces to.
 * `StacksDraft.DerivedModel.modelEquiv_functor_additive` — the comparison is additive.
 -/
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 universe u v w z
 
@@ -103,3 +104,4 @@ theorem modelEquiv_functor_additive (h₁ : HasDerivedCategory.{w} C)
 end StacksDraft.DerivedModel
 
 end
+end Stacks

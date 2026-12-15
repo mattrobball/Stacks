@@ -46,36 +46,38 @@ the second categorical pullback projection, from `U' ×_{g, U, t} R` to `R`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The standing situation of a groupoid scheme with flat, locally finitely
 presented source and target maps, together with a locally finitely presented
 morphism `g : U' ⟶ U` to its object scheme. -/
 public structure FlatLocallyFinitelyPresentedGroupoidSituation where
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The groupoid scheme `(U, R, s, t, c, e, i)` over `S`. -/
   groupoid : GroupoidScheme S
   /-- The scheme `U'`. -/
-  U' : Scheme.{u}
+  U' : AlgebraicGeometry.Scheme.{u}
   /-- The morphism `g : U' ⟶ U`. -/
   g : U' ⟶ groupoid.objects.left
   /-- The source map `s : R ⟶ U` is flat. -/
-  [sourceFlat : Flat groupoid.source.left]
+  [sourceFlat : AlgebraicGeometry.Flat groupoid.source.left]
   /-- The target map `t : R ⟶ U` is flat. -/
-  [targetFlat : Flat groupoid.target.left]
+  [targetFlat : AlgebraicGeometry.Flat groupoid.target.left]
   /-- The source map `s : R ⟶ U` is locally of finite presentation. -/
   [sourceLocallyOfFinitePresentation :
-    LocallyOfFinitePresentation groupoid.source.left]
+    AlgebraicGeometry.LocallyOfFinitePresentation groupoid.source.left]
   /-- The target map `t : R ⟶ U` is locally of finite presentation. -/
   [targetLocallyOfFinitePresentation :
-    LocallyOfFinitePresentation groupoid.target.left]
+    AlgebraicGeometry.LocallyOfFinitePresentation groupoid.target.left]
   /-- The morphism `g : U' ⟶ U` is locally of finite presentation. -/
-  [gLocallyOfFinitePresentation : LocallyOfFinitePresentation g]
+  [gLocallyOfFinitePresentation : AlgebraicGeometry.LocallyOfFinitePresentation g]
 
 attribute [instance]
   FlatLocallyFinitelyPresentedGroupoidSituation.sourceFlat
@@ -88,7 +90,7 @@ namespace FlatLocallyFinitelyPresentedGroupoidSituation
 
 /-- The fibre product `U' ×_{g, U, t} R`. -/
 public noncomputable def fiberProduct
-    (D : FlatLocallyFinitelyPresentedGroupoidSituation) : Scheme.{u} :=
+    (D : FlatLocallyFinitelyPresentedGroupoidSituation) : AlgebraicGeometry.Scheme.{u} :=
   pullback D.g D.groupoid.target.left
 
 /-- The map `h : U' ×_{g, U, t} R ⟶ U`, obtained by projecting to the arrow
@@ -106,19 +108,19 @@ is imposed on either structure map.  This is the hypothesis under which the rela
 of `h` is defined. -/
 public structure LocallyOfFiniteTypeGroupoidSituation where
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The groupoid scheme `(U, R, s, t, c, e, i)` over `S`. -/
   groupoid : GroupoidScheme S
   /-- The scheme `U'`. -/
-  U' : Scheme.{u}
+  U' : AlgebraicGeometry.Scheme.{u}
   /-- The morphism `g : U' ⟶ U`. -/
   g : U' ⟶ groupoid.objects.left
   /-- The source map `s : R ⟶ U` is locally of finite type. -/
-  [sourceLocallyOfFiniteType : LocallyOfFiniteType groupoid.source.left]
+  [sourceLocallyOfFiniteType : AlgebraicGeometry.LocallyOfFiniteType groupoid.source.left]
   /-- The target map `t : R ⟶ U` is locally of finite type. -/
-  [targetLocallyOfFiniteType : LocallyOfFiniteType groupoid.target.left]
+  [targetLocallyOfFiniteType : AlgebraicGeometry.LocallyOfFiniteType groupoid.target.left]
   /-- The morphism `g : U' ⟶ U` is locally of finite type. -/
-  [gLocallyOfFiniteType : LocallyOfFiniteType g]
+  [gLocallyOfFiniteType : AlgebraicGeometry.LocallyOfFiniteType g]
 
 attribute [instance]
   LocallyOfFiniteTypeGroupoidSituation.sourceLocallyOfFiniteType
@@ -129,7 +131,7 @@ namespace LocallyOfFiniteTypeGroupoidSituation
 
 /-- The fibre product `U' ×_{g, U, t} R`. -/
 public noncomputable def fiberProduct
-    (D : LocallyOfFiniteTypeGroupoidSituation) : Scheme.{u} :=
+    (D : LocallyOfFiniteTypeGroupoidSituation) : AlgebraicGeometry.Scheme.{u} :=
   pullback D.g D.groupoid.target.left
 
 /-- The map `h : U' ×_{g, U, t} R ⟶ U`, obtained by projecting to the arrow
@@ -142,3 +144,4 @@ public noncomputable def h
 end LocallyOfFiniteTypeGroupoidSituation
 
 end AlgebraicGeometry
+end Stacks

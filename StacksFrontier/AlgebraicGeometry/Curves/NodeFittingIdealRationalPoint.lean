@@ -108,7 +108,7 @@ theorem stalk_fittingIdeal_eq_maximalIdeal_iff_hasNodalQuadraticRelation_of_rati
     (hrat : Function.Surjective ((X.residue x).hom.comp
       ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appTop ≫
         X.presheaf.germ ⊤ x (by simp)).hom)) :
-    IdealSheafData.stalk (fittingIdeal (Scheme.Hom.relativeDifferentials f) (1 : ℤ)) x =
+    AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (1 : ℤ)) x =
         maximalIdeal (X.presheaf.stalk x) ↔
       HasNodalQuadraticRelation (X.presheaf.stalk x) := by
   obtain ⟨U, hU, hxU, -⟩ :=
@@ -120,7 +120,7 @@ theorem stalk_fittingIdeal_eq_maximalIdeal_iff_hasNodalQuadraticRelation_of_rati
     (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv
   have : IsNoetherianRing Γ(Spec (CommRingCat.of k), ⊤) :=
     isNoetherianRing_of_ringEquiv k e.symm
-  have := finitePresentation_appLE f hU hV hUV
+  have := AlgebraicGeometry.finitePresentation_appLE f hU hV hUV
   obtain ⟨n, m, P, hvP⟩ := Algebra.Presentation.exists_centred
     (hU.primeIdealOf ⟨x, hxU⟩).asIdeal
     (exists_sub_algebraMap_mem_primeIdealOf k f x hrat hU hxU hUV)
@@ -140,8 +140,8 @@ theorem isNodalAlgebra_stalk_iff_of_rational
     (k₀ : Type u) [Field k₀] [Algebra k₀ (X.presheaf.stalk x)] :
     IsNodalAlgebra k₀ (X.presheaf.stalk x) ↔
       Algebra.IsTranscendentalSeparable k₀ (ResidueField (X.presheaf.stalk x)) ∧
-        IsReduced (X.presheaf.stalk x) ∧
-          IdealSheafData.stalk (fittingIdeal (Scheme.Hom.relativeDifferentials f) (1 : ℤ)) x =
+        _root_.IsReduced (X.presheaf.stalk x) ∧
+          AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (1 : ℤ)) x =
             maximalIdeal (X.presheaf.stalk x) := by
   have key := stalk_fittingIdeal_eq_maximalIdeal_iff_hasNodalQuadraticRelation_of_rational k f x
     hx hrat
@@ -193,7 +193,7 @@ theorem isNode_tfae_of_rational
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x (by simp)).hom
     letI : Algebra k (X.presheaf.stalk x) := kToStalk.toAlgebra
     letI : Algebra k (X.residueField x) := ((X.residue x).hom.comp kToStalk).toAlgebra
-    let omega := f.relativeDifferentials
+    let omega := (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)
     let fittingCondition : Prop :=
       AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal omega 1) x =
         maximalIdeal (X.presheaf.stalk x)
@@ -226,7 +226,7 @@ theorem isNode_tfae_of_rational
   let : Algebra k (X.presheaf.stalk x) := kToStalk.toAlgebra
   let : Algebra k (X.residueField x) := ((X.residue x).hom.comp kToStalk).toAlgebra
   have hNag : IsNagataRing (X.presheaf.stalk x) :=
-    isNagataRing_stalk_of_locallyOfFiniteType k f x
+    AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType k f x
   let : IsNoetherianRing (X.presheaf.stalk x) := hNag.isNoetherianRing
   have key : fittingCondition ↔ HasNodalQuadraticRelation (X.presheaf.stalk x) :=
     stalk_fittingIdeal_eq_maximalIdeal_iff_hasNodalQuadraticRelation_of_rational k f x hx hrat

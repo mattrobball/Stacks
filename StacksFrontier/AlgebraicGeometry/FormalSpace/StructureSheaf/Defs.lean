@@ -64,13 +64,15 @@ as in `AlgebraicGeometry.FormalSpace.IsAffineFormalAlgebraicSpace`, so the limit
 * [Stacks Project, Tag 0AI7](https://stacks.math.columbia.edu/tag/0AI7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Discrete rings of functions -/
 
@@ -100,12 +102,12 @@ theorem discreteRingULift_map_apply {R R' : CommRingCat.{u}} (f : R ⟶ R')
     discreteRingULift.{v}.map f x = ULift.up (f x.down) :=
   rfl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The global functions `Γ(T, 𝒪_T)` of the affine objects `T` of the big fppf site of `S`, as
 discrete topological rings in the universe of the formal algebraic spaces over `S`. -/
 noncomputable def discreteFunctions : (BigAffineFppf B S hS)ᵒᵖ ⥤ TopCommRingCat.{u + 1} :=
-  (BigAffineFppf.toScheme B S hS).op ⋙ Scheme.Γ ⋙ discreteRingULift.{u + 1}
+  (BigAffineFppf.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ ⋙ discreteRingULift.{u + 1}
 
 /-- The topology on `(discreteFunctions B S hS).obj T` is discrete. -/
 instance (T : (BigAffineFppf B S hS)ᵒᵖ) : DiscreteTopology ((discreteFunctions B S hS).obj T) :=
@@ -132,7 +134,7 @@ structure ThickeningPresentation (U : FppfSheaf B S hS) where
     Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (diagram.map f))
   /-- The identification of `U` with the colimit of the represented stages. -/
   iso : U ≅ colimit (diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
 
 attribute [instance] ThickeningPresentation.preorder ThickeningPresentation.nonempty
   ThickeningPresentation.directed
@@ -148,20 +150,20 @@ noncomputable abbrev rings : P.Indexᵒᵖ ⥤ TopCommRingCat.{u + 1} :=
 
 /-- The inclusion of the stage `U_λ` into `U`. -/
 noncomputable def stageMap (i : P.Index) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (P.diagram.obj i)) ⟶ U :=
   colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ P.iso.inv
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ P.iso.inv
 
 /-- The stage inclusions are compatible with the transition morphisms. -/
 @[reassoc]
 theorem map_stageMap {i j : P.Index} (f : i ⟶ j) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (P.diagram.map f)) ≫ P.stageMap j =
       P.stageMap i := by
   rw [stageMap, stageMap]
   exact colimit.w_assoc (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f P.iso.inv
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f P.iso.inv
 
 end ThickeningPresentation
 
@@ -191,7 +193,7 @@ sheafified representable is natural. -/
 @[reassoc]
 theorem sheafifiedYoneda_map_liftSheafYonedaSpaceIsoSheafifiedYoneda_inv
     {T T' : BigFppfOver B S hS} (f : T ⟶ T') :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f ≫
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f ≫
         (liftSheafYonedaSpaceIsoSheafifiedYoneda B S hS T').inv =
       (liftSheafYonedaSpaceIsoSheafifiedYoneda B S hS T).inv ≫
         liftSheafMap B S hS ((schemeSpaceFunctor B S hS).map f) :=
@@ -222,7 +224,7 @@ theorem map_affineChartSpaceMap {W W' : R.AffineEtale} (h : W ⟶ W') :
 /-- An affine object `W` of `X_affine,étale` as a morphism of fppf sheaves from the sheaf it
 represents to the reduction `X_red`: the universe lift of its chart morphism. -/
 noncomputable def affineChartMap (W : R.AffineEtale) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       liftSheaf B S hS R.space :=
   (liftSheafYonedaSpaceIsoSheafifiedYoneda B S hS (R.affineChartObj W)).inv ≫
     liftSheafMap B S hS (R.affineChartSpaceMap W)
@@ -231,7 +233,7 @@ noncomputable def affineChartMap (W : R.AffineEtale) :
 between them. -/
 @[reassoc]
 theorem map_affineChartMap {W W' : R.AffineEtale} (h : W ⟶ W') :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((Space.AffineEtale.toOver B S hS R.space.obj).map h) ≫ R.affineChartMap W' =
       R.affineChartMap W := by
   rw [affineChartMap, affineChartMap, ← Category.assoc,
@@ -262,7 +264,7 @@ along `t`. See the module docstring for why this is the source's "`=`". -/
 def IsStructureSheaf {X : FppfSheaf B S hS} (hX : IsFormalAlgebraicSpace B S hS X)
     (O : Sheaf (canonicalSmallEtaleTopology hX) TopCommRingCat.{u + 1}) : Prop :=
   ∃ compare : ∀ (U : AffineEtaleFormalCharts B S hS X) (W : canonicalAffineEtale hX)
-      (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((canonicalReduction hX).affineChartObj W) ⟶ U.obj.left),
       IsPullback a ((canonicalReduction hX).affineChartMap W) U.obj.hom
         (canonicalReduction hX).inclusion →
@@ -270,22 +272,22 @@ def IsStructureSheaf {X : FppfSheaf B S hS} (hX : IsFormalAlgebraicSpace B S hS 
         O.obj.obj (op ((Space.AffineEtale.inclusion B S hS (canonicalReduction hX).space.obj).obj
           W)) ≅ limit P.rings,
     ∀ (U V : AffineEtaleFormalCharts B S hS X) (W W' : canonicalAffineEtale hX)
-      (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((canonicalReduction hX).affineChartObj W) ⟶ U.obj.left)
-      (a' : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      (a' : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((canonicalReduction hX).affineChartObj W') ⟶ V.obj.left)
       (ha : IsPullback a ((canonicalReduction hX).affineChartMap W) U.obj.hom
         (canonicalReduction hX).inclusion)
       (ha' : IsPullback a' ((canonicalReduction hX).affineChartMap W') V.obj.hom
         (canonicalReduction hX).inclusion)
       (g : U ⟶ V) (h : W ⟶ W'),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((Space.AffineEtale.toOver B S hS (canonicalReduction hX).space.obj).map h) ≫ a' =
         a ≫ g.hom.left →
       ∀ (P : ThickeningPresentation B S hS U.obj.left)
         (Q : ThickeningPresentation B S hS V.obj.left) (i : P.Index) (j : Q.Index)
         (t : P.diagram.obj i ⟶ Q.diagram.obj j),
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
             ((BigAffineFppf.inclusion B S hS).map t) ≫ Q.stageMap j =
           P.stageMap i ≫ g.hom.left →
         O.obj.map ((Space.AffineEtale.inclusion B S hS
@@ -297,3 +299,4 @@ def IsStructureSheaf {X : FppfSheaf B S hS} (hX : IsFormalAlgebraicSpace B S hS 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

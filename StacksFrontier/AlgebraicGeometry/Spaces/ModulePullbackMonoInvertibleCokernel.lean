@@ -50,19 +50,21 @@ and the test morphism need not be flat.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Subobject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Subobject
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The abelian structure of the `𝒪_Z`-modules, at the universe of the schemes. -/
 local instance abelianModulesMonoInvertibleCokernel (Z : AlgebraicSpaces B S hS) :
@@ -233,7 +235,7 @@ theorem exists_filtration_modulePullback {X Y : AlgebraicSpaces B S hS} (a : X �
   have : PreservesColimitsOfShape WalkingParallelPair (modulePullback B S hS a) :=
     (modulePullbackAdjunction B S hS a).leftAdjoint_preservesColimits.preservesColimitsOfShape
   have := Functor.preservesZeroMorphisms_of_isLeftAdjoint (modulePullback B S hS a)
-  obtain ⟨F', hF', h0', hr', e'⟩ := exists_filtration_map (modulePullback B S hS a) F hF h0 hr
+  obtain ⟨F', hF', h0', hr', e'⟩ := CategoryTheory.Subobject.exists_filtration_map (modulePullback B S hS a) F hF h0 hr
     fun i ↦ by
       have : IsInvertibleModule Y (L i) := hL i
       exact mono_modulePullback_map_of_isInvertibleModule_cokernel B S hS a _
@@ -243,3 +245,4 @@ theorem exists_filtration_modulePullback {X Y : AlgebraicSpaces B S hS} (a : X �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

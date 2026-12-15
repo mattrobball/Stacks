@@ -92,15 +92,17 @@ These are **Chapter 74 results** (Descent on Spaces).
 * [Stacks Project, Tag 03Y8](https://stacks.math.columbia.edu/tag/03Y8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Lean v4.35.0: instance search for these limits on presheaves of the big fppf site times out;
 supply them directly. -/
@@ -114,7 +116,7 @@ local instance : HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferIn
 
 section CoveringTransfer
 
-variable (τ : Topology) (K : Precoverage Scheme.{u})
+variable (τ : Topology) (K : Precoverage AlgebraicGeometry.Scheme.{u})
   (hyoneda : ∀ {J : Type v} (U : J → BigFppfOver B S hS) (V : BigFppfOver B S hS)
     (f : ∀ j, U j ⟶ V),
     Topology.IsCovering τ B S hS (fun j => yoneda.obj (U j)) (fun j => yoneda.map (f j)) →
@@ -135,9 +137,9 @@ variable (τ : Topology) (K : Precoverage Scheme.{u})
     (V : AlgebraicSpaces B S hS) (g : ∀ j, Z j ⟶ V),
     Topology.IsCovering τ B S hS (fun j => (Z j).obj) (fun j => (g j).hom) →
     ∀ (U : J → BigFppfOver B S hS) (a : ∀ j, yoneda.obj (U j) ⟶ (Z j).obj),
-      (∀ j, (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (∀ j, (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (a j)) →
-      (∀ j, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (∀ j, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (a j)) →
       Topology.IsCovering τ B S hS
         (fun p : Σ _ : J, PUnit.{v + 1} => yoneda.obj (U p.1))
@@ -157,9 +159,9 @@ theorem exists_atlas_cover_of_coveringTransfer {I : Type v} {X : AlgebraicSpaces
       (wi : ∀ i, yoneda.obj (Wi i) ⟶ (Ai i).obj),
       (∀ i, IsPullback (qi i) (projZ i)
         (ObjectProperty.homMk a : representedAlgebraicSpace B S hS U ⟶ X) (gi i)) ∧
-      (∀ i, (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (wi i)) ∧
-      (∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (wi i)) ∧
       Presieve.ofArrows
         (fun p : Σ _ : I, PUnit.{v + 1} => (BigFppfOver.toScheme B S hS).obj (Wi p.1))
@@ -178,7 +180,7 @@ theorem exists_atlas_cover_of_coveringTransfer {I : Type v} {X : AlgebraicSpaces
 /-- Under the three covering-transfer inputs, if `P` is étale local on the source and target and
 local on the source for `K`, the chart property attached to `P` passes from `f` to its
 precomposition with each member of a `τ`-covering of its source. -/
-theorem holdsOnEveryEtaleChart_comp_of_coveringTransfer (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_comp_of_coveringTransfer (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P) (hlocal : P.IsLocalAtSource K) {I : Type v}
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : HoldsOnEveryEtaleChart B S hS P f.hom)
     (Zi : I → AlgebraicSpaces B S hS) (gi : ∀ i, Zi i ⟶ X)
@@ -229,7 +231,7 @@ theorem holdsOnEveryEtaleChart_comp_of_coveringTransfer (P : MorphismProperty Sc
 /-- Under the three covering-transfer inputs, if `P` is local on the source for `K`, the chart
 property attached to `P` holds for `f` once it holds for its precomposition with every member of
 a `τ`-covering of its source. -/
-theorem holdsOnEveryEtaleChart_of_comp_of_coveringTransfer (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_of_comp_of_coveringTransfer (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hlocal : P.IsLocalAtSource K) {I : Type v} {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (Zi : I → AlgebraicSpaces B S hS) (gi : ∀ i, Zi i ⟶ X)
     (hcover : Topology.IsCovering τ B S hS (fun i => (Zi i).obj) (fun i => (gi i).hom))
@@ -286,7 +288,7 @@ family of morphisms of the *site*, so the first input turns it into a `K`-coveri
 With both sides of the equivalence expressed on schemes, source locality of `P` for `K` gives
 the two implications, and Stacks 03MJ carries them back. -/
 theorem isLocalAtSource_of_schemes_of_coveringTransfer
-    (τ : Topology) (K : Precoverage Scheme.{u}) (P : MorphismProperty Scheme.{u})
+    (τ : Topology) (K : Precoverage AlgebraicGeometry.Scheme.{u}) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P) (hlocal : P.IsLocalAtSource K)
     (hyoneda : ∀ {J : Type v} (U : J → BigFppfOver B S hS) (V : BigFppfOver B S hS)
       (f : ∀ j, U j ⟶ V),
@@ -308,9 +310,9 @@ theorem isLocalAtSource_of_schemes_of_coveringTransfer
       (V : AlgebraicSpaces B S hS) (g : ∀ j, Z j ⟶ V),
       Topology.IsCovering τ B S hS (fun j => (Z j).obj) (fun j => (g j).hom) →
       ∀ (U : J → BigFppfOver B S hS) (a : ∀ j, yoneda.obj (U j) ⟶ (Z j).obj),
-        (∀ j, (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (∀ j, (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf (a j)) →
-        (∀ j, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (∀ j, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf (a j)) →
         Topology.IsCovering τ B S hS
           (fun p : Σ _ : J, PUnit.{v + 1} => yoneda.obj (U p.1))
@@ -380,7 +382,7 @@ private theorem jointly_surjective_atlases_comp
     (hbase : (⋃ i, Set.range (pointsMap B S hS (Z i).obj (g i).hom)) = Set.univ)
     (hspace : ∀ i, IsAlgebraicSpace B S hS (Z i).obj)
     (U : I → BigFppfOver B S hS) (a : ∀ i, yoneda.obj (U i) ⟶ (Z i).obj)
-    (hsurj : ∀ i, (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (a i)) :
     (⋃ p : Σ _ : I, PUnit.{v + 1},
       Set.range (pointsMap B S hS (yoneda.obj (U p.1)) (a p.1 ≫ (g p.1).hom))) = Set.univ := by
@@ -407,7 +409,7 @@ theorem isEtaleCovering_yoneda_of_isCovering
     Presieve.ofArrows
       (fun i => (BigFppfOver.toScheme B S hS).obj (U i))
       (fun i => (BigFppfOver.toScheme B S hS).map (f i)) ∈
-      Scheme.etalePrecoverage ((BigFppfOver.toScheme B S hS).obj V) :=
+      AlgebraicGeometry.Scheme.etalePrecoverage ((BigFppfOver.toScheme B S hS).obj V) :=
   ofArrows_mem_etalePrecoverage_iff.mpr
     ⟨scheme_family_jointly_surjective_of_points B S hS U V f hcover.2.2.jointly_surjective,
       fun i => (presheaf_yoneda_map_etale_iff B S hS (f i)).1
@@ -449,9 +451,9 @@ theorem etale_atlases_comp_isEtaleCovering
     (g : ∀ i, Z i ⟶ V)
     (hbase : Topology.IsCovering .etale B S hS (fun i => (Z i).obj) (fun i => (g i).hom))
     (U : I → BigFppfOver B S hS) (a : ∀ i, yoneda.obj (U i) ⟶ (Z i).obj)
-    (hsurj : ∀ i, (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (a i))
-    (hetale : ∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (a i)) :
     Topology.IsCovering .etale B S hS
       (fun p : Σ _ : I, PUnit.{v + 1} => yoneda.obj (U p.1))
@@ -475,12 +477,12 @@ local on the source for `AlgebraicGeometry.Scheme.etalePrecoverage` (**Stacks 04
 Deliberately untagged: Stacks 06ER asserts this for all five topologies of Stacks 03YH at once,
 and the syntomic case is still missing. -/
 theorem isLocalAtSource_etale_of_schemes'
-    (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P) :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P) :
     MorphismProperty.IsLocalAtSource
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) =>
         HoldsOnEveryEtaleChart B S hS P f.hom)
       (Topology.precoverage.{u, v} .etale B S hS) :=
-  isLocalAtSource_of_schemes_of_coveringTransfer B S hS .etale Scheme.etalePrecoverage P hP
+  isLocalAtSource_of_schemes_of_coveringTransfer B S hS .etale AlgebraicGeometry.Scheme.etalePrecoverage P hP
     (IsEtaleLocalOnSourceAndTarget.isLocalAtSource_etalePrecoverage P hP)
     (isEtaleCovering_yoneda_of_isCovering B S hS) (isEtaleCovering_baseChange_of_chart B S hS)
     (etale_atlases_comp_isEtaleCovering B S hS)
@@ -501,8 +503,8 @@ theorem isFppfCovering_yoneda_of_isCovering
     Presieve.ofArrows
       (fun i => (BigFppfOver.toScheme B S hS).obj (U i))
       (fun i => (BigFppfOver.toScheme B S hS).map (f i)) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj V) := by
-  rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj V) := by
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
   exact ⟨scheme_family_jointly_surjective_of_points B S hS U V f hcover.2.2.jointly_surjective,
     fun i => ⟨(hcover.2.2.flat i) (U i) V (𝟙 (yoneda.obj (U i))) (𝟙 (yoneda.obj V)) (f i)
       (presheaf_etale_id B S hS (U i)) (presheaf_etale_id B S hS V) (by simp),
@@ -549,9 +551,9 @@ theorem etale_atlases_comp_isFppfCovering
     (g : ∀ i, Z i ⟶ V)
     (hbase : Topology.IsCovering .fppf B S hS (fun i => (Z i).obj) (fun i => (g i).hom))
     (U : I → BigFppfOver B S hS) (a : ∀ i, yoneda.obj (U i) ⟶ (Z i).obj)
-    (hsurj : ∀ i, (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (a i))
-    (hetale : ∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (a i)) :
     Topology.IsCovering .fppf B S hS
       (fun p : Σ _ : I, PUnit.{v + 1} => yoneda.obj (U p.1))
@@ -578,16 +580,17 @@ source for the fppf topology of algebraic spaces.
 Deliberately untagged: Stacks 06ER asserts this for all five topologies of Stacks 03YH at once,
 and the syntomic case is still missing. -/
 theorem isLocalAtSource_fppf_of_schemes
-    (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
-    [P.IsLocalAtSource Scheme.fppfPrecoverage] :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
+    [P.IsLocalAtSource AlgebraicGeometry.Scheme.fppfPrecoverage] :
     MorphismProperty.IsLocalAtSource
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) =>
         HoldsOnEveryEtaleChart B S hS P f.hom)
       (Topology.precoverage.{u, v} .fppf B S hS) :=
-  isLocalAtSource_of_schemes_of_coveringTransfer B S hS .fppf Scheme.fppfPrecoverage P hP ‹_›
+  isLocalAtSource_of_schemes_of_coveringTransfer B S hS .fppf AlgebraicGeometry.Scheme.fppfPrecoverage P hP ‹_›
     (isFppfCovering_yoneda_of_isCovering B S hS) (isFppfCovering_baseChange_of_chart B S hS)
     (etale_atlases_comp_isFppfCovering B S hS)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

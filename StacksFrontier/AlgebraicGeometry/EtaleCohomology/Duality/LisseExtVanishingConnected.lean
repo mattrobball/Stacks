@@ -46,12 +46,12 @@ variable {p : ℕ} [Fact p.Prime]
 are `ℤ/p_T`: the long exact sequence of `Ext^q(-, K)` along each step. -/
 theorem subsingleton_ext_of_relSeries_constantRankOneStep {T : Scheme.{u}} (q : ℕ)
     (K : EtaleModules.{u, 0} (ZMod p) T)
-    (hΛ : Subsingleton (Ext (unitSheaf (X := T) p) K q))
+    (hΛ : Subsingleton (Abelian.Ext (unitSheaf (X := T) p) K q))
     (G : EtaleModules.{u, 0} (ZMod p) T) (Xs : RelSeries (ConstantRankOneStep.{0} p G))
     (hhead : IsZero (Subobject.underlying.obj Xs.head)) (hlast : IsIso Xs.last.arrow) :
-    Subsingleton (Ext G K q) := by
+    Subsingleton (Abelian.Ext G K q) := by
   have key : ∀ j : Fin (Xs.length + 1),
-      Subsingleton (Ext (Subobject.underlying.obj (Xs j)) K q) := by
+      Subsingleton (Abelian.Ext (Subobject.underlying.obj (Xs j)) K q) := by
     intro j
     induction j using Fin.induction with
     | zero =>
@@ -62,7 +62,7 @@ theorem subsingleton_ext_of_relSeries_constantRankOneStep {T : Scheme.{u}} (q : 
       let S := ShortComplex.mk (Subobject.ofLE _ _ hle) (cokernel.π (Subobject.ofLE _ _ hle))
         (cokernel.condition _)
       have hS : S.ShortExact := { exact := ShortComplex.exact_cokernel _ }
-      exact Ext.subsingleton_ext_left_X₂_of_shortExact hS _ ih
+      exact CategoryTheory.Abelian.Ext.subsingleton_ext_left_X₂_of_shortExact hS _ ih
         (AdequateFunctor.subsingleton_ext_of_iso_left e.symm q hΛ)
   exact AdequateFunctor.subsingleton_ext_of_iso_left (asIso Xs.last.arrow) q (key (Fin.last _))
 
@@ -73,10 +73,10 @@ then `Ext^q(F, G) = 0` for every sheaf `G` of `ℤ/p`-modules on `X`. -/
 theorem subsingleton_ext_of_isFiniteTypeLocallyConstant_of_connectedSpace {X : Scheme.{u}}
     [ConnectedSpace X] (q : ℕ)
     (hvan : ∀ (T : Scheme.{u}) (π : T ⟶ X) [IsFinite π] [Etale π]
-      (K : EtaleModules.{u, 0} (ZMod p) T), Subsingleton (Ext (unitSheaf (X := T) p) K q))
+      (K : EtaleModules.{u, 0} (ZMod p) T), Subsingleton (Abelian.Ext (unitSheaf (X := T) p) K q))
     (F : EtaleModules.{u, 0} (ZMod p) X)
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod p) X.smallEtaleTopology F)
-    (G : EtaleModules.{u, 0} (ZMod p) X) : Subsingleton (Ext F G q) := by
+    (G : EtaleModules.{u, 0} (ZMod p) X) : Subsingleton (Abelian.Ext F G q) := by
   obtain ⟨T, π, δ, hfin, het, -, hrank, hδ, Xs, hhead, hlast⟩ :=
     exists_connected_primeToEll_finiteEtale_relSeries_constantRankOneStep Fact.out F hF
   have := hfin
@@ -85,7 +85,7 @@ theorem subsingleton_ext_of_isFiniteTypeLocallyConstant_of_connectedSpace {X : S
   obtain ⟨i, r, hir⟩ := exists_comp_eq_id_directImage_inverseImage π δ hδ F
   refine subsingleton_ext_of_comp_eq_id i r hir _ ?_
   -- `Ext^q_X(π_* M, G) = Ext^q_T(M, π⁻¹ G)`
-  suffices hT : Subsingleton (Ext ((etaleModuleInverseImage.{u, 0} (ZMod p) π).obj F)
+  suffices hT : Subsingleton (Abelian.Ext ((etaleModuleInverseImage.{u, 0} (ZMod p) π).obj F)
       ((etaleModuleInverseImage.{u, 0} (ZMod p) π).obj G) q) from
     (extDirectImageLeftAddEquiv (ZMod p) π _ _ q).symm.toEquiv.subsingleton
   exact subsingleton_ext_of_relSeries_constantRankOneStep q _ (hvan T π _) _ Xs hhead hlast

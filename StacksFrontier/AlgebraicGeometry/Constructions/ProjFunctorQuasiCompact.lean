@@ -72,11 +72,13 @@ may live in two different universes.
 * [Stacks Project, Equation 01N5](https://stacks.math.columbia.edu/tag/01N5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace
 
 namespace AlgebraicGeometry.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Proj
 
 universe u w
 
@@ -94,13 +96,13 @@ theorem sup_degreeOpen_le {d d' : ℕ} (hd : 0 < d) (hd' : 0 < d') :
 `φ⁻¹(U_{e+1})`, `e : ℕ`, cover `T` because the `U_d` with `d ≥ 1` cover `Proj 𝒜`; by
 quasi-compactness finitely many of them do, and the product of the degrees involved is a positive
 degree divisible by each of them, so its degree open contains all of them. -/
-theorem exists_pos_range_subset_degreeOpen {T : Scheme.{u}} [CompactSpace T]
-    (φ : T ⟶ Proj 𝒜) :
-    ∃ d : ℕ, 0 < d ∧ Set.range φ.base ⊆ (degreeOpen 𝒜 d : Set (Proj 𝒜)) := by
+theorem exists_pos_range_subset_degreeOpen {T : AlgebraicGeometry.Scheme.{u}} [CompactSpace T]
+    (φ : T ⟶ AlgebraicGeometry.Proj 𝒜) :
+    ∃ d : ℕ, 0 < d ∧ Set.range φ.base ⊆ (degreeOpen 𝒜 d : Set (AlgebraicGeometry.Proj 𝒜)) := by
   have hcov : (Set.univ : Set T) ⊆
       ⋃ e : ℕ, ((φ ⁻¹ᵁ degreeOpen 𝒜 (e + 1) : T.Opens) : Set T) := by
     intro t _
-    have ht : φ.base t ∈ (⊤ : (Proj 𝒜).Opens) := trivial
+    have ht : φ.base t ∈ (⊤ : (AlgebraicGeometry.Proj 𝒜).Opens) := trivial
     rw [← iSup_degreeOpen_eq_top 𝒜] at ht
     obtain ⟨d, hd⟩ := Opens.mem_iSup.mp ht
     obtain ⟨hd0, hmem⟩ := Opens.mem_iSup.mp hd
@@ -117,26 +119,26 @@ theorem exists_pos_range_subset_degreeOpen {T : Scheme.{u}} [CompactSpace T]
 /-- **The factorization of a morphism into `Proj 𝒜` through a degree open containing its image.**
 This is the universal property of the open immersion `U_d ⟶ Proj 𝒜`, so the factorization is
 constructed rather than chosen. -/
-def factorThroughDegreeOpen {T : Scheme.{u}} (φ : T ⟶ Proj 𝒜) (d : ℕ)
-    (h : Set.range φ.base ⊆ (degreeOpen 𝒜 d : Set (Proj 𝒜))) :
+def factorThroughDegreeOpen {T : AlgebraicGeometry.Scheme.{u}} (φ : T ⟶ AlgebraicGeometry.Proj 𝒜) (d : ℕ)
+    (h : Set.range φ.base ⊆ (degreeOpen 𝒜 d : Set (AlgebraicGeometry.Proj 𝒜))) :
     T ⟶ (degreeOpen 𝒜 d).toScheme :=
-  IsOpenImmersion.lift (degreeOpen 𝒜 d).ι φ (by rw [Scheme.Opens.range_ι]; exact h)
+  AlgebraicGeometry.IsOpenImmersion.lift (degreeOpen 𝒜 d).ι φ (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact h)
 
 /-- The factorization through `U_d` composed with the inclusion `U_d ⟶ Proj 𝒜` is the original
 morphism. -/
 @[simp]
-theorem factorThroughDegreeOpen_comp_ι {T : Scheme.{u}} (φ : T ⟶ Proj 𝒜) (d : ℕ)
-    (h : Set.range φ.base ⊆ (degreeOpen 𝒜 d : Set (Proj 𝒜))) :
+theorem factorThroughDegreeOpen_comp_ι {T : AlgebraicGeometry.Scheme.{u}} (φ : T ⟶ AlgebraicGeometry.Proj 𝒜) (d : ℕ)
+    (h : Set.range φ.base ⊆ (degreeOpen 𝒜 d : Set (AlgebraicGeometry.Proj 𝒜))) :
     factorThroughDegreeOpen 𝒜 φ d h ≫ (degreeOpen 𝒜 d).ι = φ :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The factorization through `U_d` is the only morphism into `U_d` composing with the inclusion
 to give `φ`. -/
-theorem eq_factorThroughDegreeOpen {T : Scheme.{u}} (φ : T ⟶ Proj 𝒜) (d : ℕ)
-    (h : Set.range φ.base ⊆ (degreeOpen 𝒜 d : Set (Proj 𝒜)))
+theorem eq_factorThroughDegreeOpen {T : AlgebraicGeometry.Scheme.{u}} (φ : T ⟶ AlgebraicGeometry.Proj 𝒜) (d : ℕ)
+    (h : Set.range φ.base ⊆ (degreeOpen 𝒜 d : Set (AlgebraicGeometry.Proj 𝒜)))
     (l : T ⟶ (degreeOpen 𝒜 d).toScheme) (hl : l ≫ (degreeOpen 𝒜 d).ι = φ) :
     l = factorThroughDegreeOpen 𝒜 φ d h :=
-  IsOpenImmersion.lift_uniq _ _ _ l hl
+  AlgebraicGeometry.IsOpenImmersion.lift_uniq _ _ _ l hl
 
 /-- **Every morphism from a quasi-compact scheme into `Proj 𝒜` factors uniquely through some
 `U_d` with `d ≥ 1`.** This is the first of the two verifications the Stacks Project omits in its
@@ -146,8 +148,8 @@ from a single `F_d(T)`, whose representing object is `U_d`.
 It is a step in that proof and not the lemma, so it carries no tag; the lemma is
 `Stacks.AlgebraicGeometry.ProjTripleDegreeFunctor.F.representableBy`, which consumes this through
 `Stacks.AlgebraicGeometry.ProjTripleDegreeFunctor.Fd.exists_pos_classifyingMorphism_eq`. -/
-theorem exists_pos_existsUnique_factorization {T : Scheme.{u}} [CompactSpace T]
-    (φ : T ⟶ Proj 𝒜) :
+theorem exists_pos_existsUnique_factorization {T : AlgebraicGeometry.Scheme.{u}} [CompactSpace T]
+    (φ : T ⟶ AlgebraicGeometry.Proj 𝒜) :
     ∃ d : ℕ, 0 < d ∧ ∃! ψ : T ⟶ (degreeOpen 𝒜 d).toScheme,
       ψ ≫ (degreeOpen 𝒜 d).ι = φ := by
   obtain ⟨d, hd, hrange⟩ := exists_pos_range_subset_degreeOpen 𝒜 φ
@@ -158,3 +160,4 @@ theorem exists_pos_existsUnique_factorization {T : Scheme.{u}} [CompactSpace T]
 end AlgebraicGeometry.Proj
 
 end
+end Stacks

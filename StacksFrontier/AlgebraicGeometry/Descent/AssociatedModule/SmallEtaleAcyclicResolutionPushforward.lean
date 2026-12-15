@@ -83,13 +83,15 @@ degree zero and not the tag; the resolution it consumes is not constructed here.
 * [Stacks Project, Tag 0734](https://stacks.math.columbia.edu/tag/0734)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
@@ -154,11 +156,11 @@ public theorem isQuasicoherentOnSite_rightDerived_pushforward_of_acyclic
       (structureSheaf B X.obj X.property))).obj 𝓜 ⟶ K) [QuasiIso ε]
     (hK : ∀ q, Stacks.RightDerivedComp.acyclic
       (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)) (K.X q))
-    (hqc : ∀ q, ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
-      (K.X q)).IsQuasicoherentOnSite)
+    (hqc : ∀ q, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
+      (K.X q))))
     (n : ℕ) :
-    (((SheafOfModules.pushforward.{u}
-      (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓜).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (((SheafOfModules.pushforward.{u}
+      (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓜)) :=
   isQuasicoherentOnSite_of_iso_homology B Y.obj Y.property (pushforwardCochainComplex B a K)
     hqc n (rightDerivedPushforwardIsoHomologyOfAcyclic B a ε hK n)
 
@@ -176,8 +178,8 @@ public theorem isCartesianOnAffines_rightDerived_pushforward_of_acyclic
       (structureSheaf B X.obj X.property))).obj 𝓜 ⟶ K) [QuasiIso ε]
     (hK : ∀ q, Stacks.RightDerivedComp.acyclic
       (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)) (K.X q))
-    (hqc : ∀ q, ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
-      (K.X q)).IsQuasicoherentOnSite)
+    (hqc : ∀ q, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
+      (K.X q))))
     (n : ℕ) :
     IsCartesianOnAffines B Y.obj Y.property
       (((SheafOfModules.pushforward.{u}
@@ -188,3 +190,4 @@ public theorem isCartesianOnAffines_rightDerived_pushforward_of_acyclic
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

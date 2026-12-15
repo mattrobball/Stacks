@@ -77,10 +77,10 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 /-- An invertible module, in the `AlgebraicGeometry` sense, on a locally Noetherian scheme is
 coherent. -/
-private theorem isCoherent_of_algebraicGeometry_isInvertible (X : AlgebraicGeometry.Scheme.{u})
+private theorem _root_.Stacks.isCoherent_of_algebraicGeometry_isInvertible (X : AlgebraicGeometry.Scheme.{u})
     [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules)
-    (h : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property F) :
-    _root_.SheafOfModules.IsCoherent F :=
+    (h : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property F) :
+    Stacks.Root.SheafOfModules.IsCoherent F :=
   have : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property F :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mpr h
   Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X F
@@ -93,20 +93,20 @@ They are invertible, by
 `AlgebraicGeometry.Proj` of a Noetherian graded ring is a Noetherian scheme by [Stacks, Tag
 0B5Q], so an invertible module on it is coherent by [Stacks, Tag 01XZ]. -/
 @[ega "III 2.3.4" "partial"]
-public theorem isCoherent_twistingSheaf {S : Type u} {σ : Type w} [CommRing S]
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.isCoherent_twistingSheaf {S : Type u} {σ : Type w} [CommRing S]
     [IsNoetherianRing S] [SetLike σ S] [AddSubgroupClass σ S] (𝒮 : ℕ → σ) [GradedRing 𝒮]
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤) (n : ℤ) :
-    _root_.SheafOfModules.IsCoherent (twistingSheaf 𝒮 n) :=
-  isCoherent_of_algebraicGeometry_isInvertible (AlgebraicGeometry.Proj 𝒮) _
-    (algebraicGeometry_isInvertible_twistingSheaf 𝒮 hgen n)
+    Stacks.Root.SheafOfModules.IsCoherent (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) :=
+  Stacks.isCoherent_of_algebraicGeometry_isInvertible (AlgebraicGeometry.Proj 𝒮) _
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf 𝒮 hgen n)
 
 /-- **The twisting sheaves on `Proj R[T₀, …, Tₙ]` are coherent** for a Noetherian coefficient
 ring: a polynomial ring is generated in degree one and is Noetherian. -/
-public theorem isCoherent_twistingSheaf_polyGrading (R : Type u) [CommRing R]
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.isCoherent_twistingSheaf_polyGrading (R : Type u) [CommRing R]
     [IsNoetherianRing R] (n : ℕ) (d : ℤ) :
-    _root_.SheafOfModules.IsCoherent (twistingSheaf (polyGrading R n) d) :=
-  isCoherent_twistingSheaf (polyGrading R n)
-    (MvPolynomial.adjoin_homogeneousSubmodule_one_eq_top (Fin (n + 1)) R) d
+    Stacks.Root.SheafOfModules.IsCoherent (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) :=
+  Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.isCoherent_twistingSheaf (polyGrading R n)
+    (Stacks.MvPolynomial.adjoin_homogeneousSubmodule_one_eq_top (Fin (n + 1)) R) d
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
@@ -121,16 +121,16 @@ Tag 01XZ] applies exactly as it does on the `Proj` model.
 
 The two models of projective space are not identified here and nothing below needs them to be:
 this is the same two-step argument run a second time, not a transport. -/
-public theorem isCoherent_pullback_projectiveSpaceAtUniverseTwistingSheaf (R : Type u)
+public theorem _root_.Stacks.AlgebraicGeometry.isCoherent_pullback_projectiveSpaceAtUniverseTwistingSheaf (R : Type u)
     [CommRing R] [IsNoetherianRing R] (n : ℕ) (d : ℤ) :
-    _root_.SheafOfModules.IsCoherent
+    Stacks.Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pullback
-        (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of R)))).obj
-        (projectiveSpaceAtUniverseTwistingSheaf n d)) :=
-  have : IsLocallyNoetherian (projectiveSpaceOverRing n (.of R)) :=
-    projectiveSpaceOver_isLocallyNoetherian n (Spec (.of R))
-  isCoherent_of_algebraicGeometry_isInvertible (projectiveSpaceOverRing n (.of R)) _
-    (isInvertible_pullback_projectiveSpaceAtUniverseTwistingSheaf (R := R) n d)
+        (Stacks.AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of R)))).obj
+        (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf n d)) :=
+  have : IsLocallyNoetherian (Stacks.AlgebraicGeometry.projectiveSpaceOverRing n (.of R)) :=
+    Stacks.AlgebraicGeometry.projectiveSpaceOver_isLocallyNoetherian n (Spec (.of R))
+  Stacks.isCoherent_of_algebraicGeometry_isInvertible (Stacks.AlgebraicGeometry.projectiveSpaceOverRing n (.of R)) _
+    (Stacks.AlgebraicGeometry.isInvertible_pullback_projectiveSpaceAtUniverseTwistingSheaf (R := R) n d)
 
 end AlgebraicGeometry
 
@@ -139,7 +139,7 @@ namespace Stacks.ProjectiveCohomology
 -- `open AlgebraicGeometry` inside a `Stacks.*` namespace resolves to `Stacks.AlgebraicGeometry`,
 -- which exists and does not contain these names; the `_root_.` prefix is load-bearing.
 open _root_.AlgebraicGeometry
-open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (twistingSheaf isCoherent_twistingSheaf_polyGrading)
 
 /-- **The dévissage of [Stacks, Tag 02O6] on `Proj k[T₀, …, Tₙ]` at the family of twists.**
@@ -155,16 +155,16 @@ model comparison. -/
 public theorem forall_finiteDimensional_cohomologyOverField_projModel_twistingSheaf
     (k : Type u) [Field k] (n : ℕ)
     (hTle : ∀ d : ℕ, ∀ q ≤ n, FiniteDimensional k
-      (cohomologyOverField k (projModelToSpec k n)
+      (AlgebraicGeometry.cohomologyOverField k (projModelToSpec k n)
         (twistingSheaf (polyGrading k n) (-(d : ℤ))) q))
     (hgen : ∀ G : (AlgebraicGeometry.Proj (polyGrading k n)).Modules,
-      _root_.SheafOfModules.IsCoherent G →
-      ∃ d r : ℕ, ∃ φ : Scheme.Modules.biprodPow
+      Root.SheafOfModules.IsCoherent G →
+      ∃ d r : ℕ, ∃ φ : AlgebraicGeometry.Scheme.Modules.biprodPow
         (X := AlgebraicGeometry.Proj (polyGrading k n))
         (twistingSheaf (polyGrading k n) (-(d : ℤ))) r ⟶ G, Epi φ) :
     ∀ G : (AlgebraicGeometry.Proj (polyGrading k n)).Modules,
-      _root_.SheafOfModules.IsCoherent G →
-      ∀ q : ℕ, FiniteDimensional k (cohomologyOverField k (projModelToSpec k n) G q) :=
+      Root.SheafOfModules.IsCoherent G →
+      ∀ q : ℕ, FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k (projModelToSpec k n) G q) :=
   forall_finiteDimensional_cohomologyOverField_projModel_of_epi_biprodPow k n
     (fun d => twistingSheaf (polyGrading k n) (-(d : ℤ)))
     (fun d => isCoherent_twistingSheaf_polyGrading k n (-(d : ℤ))) hTle hgen

@@ -75,15 +75,17 @@ fppf precoverage is **Stacks 0429** for the fpqc precoverage carried across
 * [Stacks Project, Tag 07AK](https://stacks.math.columbia.edu/tag/07AK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A composite of smooth 1-morphisms of categories fibred in groupoids is smooth**, smoothness
 being the existential smooth-diagram criterion of **Stacks 06FM** at smoothness of morphisms of
@@ -94,7 +96,7 @@ algebraic spaces over `S`. This is
 same reason: it is stated for arbitrary categories fibred in groupoids, while the tag names the
 statement for algebraic stacks. -/
 theorem hasPropertyOnSomeSmoothDiagram_isSmooth_comp
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hf : HasPropertyOnSomeSmoothDiagram B S hS (fun _ _ k => Space.IsSmooth B S hS k) f)
     (hg : HasPropertyOnSomeSmoothDiagram B S hS (fun _ _ k => Space.IsSmooth B S hS k) g) :
@@ -156,3 +158,4 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

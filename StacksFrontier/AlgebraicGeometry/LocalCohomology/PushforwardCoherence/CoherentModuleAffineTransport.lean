@@ -50,19 +50,19 @@ namespace AlgebraicGeometry
 /-! ### At an arbitrary open of a spectrum, keeping the isomorphism -/
 
 /-- The ring of global sections of an affine locally Noetherian scheme is Noetherian. -/
-private instance isNoetherianRing_globalSections_top {T : Scheme.{u}} [IsAffine T]
+private instance _root_.Stacks.AlgebraicGeometry.isNoetherianRing_globalSections_top {T : Scheme.{u}} [IsAffine T]
     [IsLocallyNoetherian T] : IsNoetherianRing Γ(T, (⊤ : T.Opens)) :=
   IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top T⟩
 
 /-- **Coherence of the higher direct images is read across an isomorphism of the modules.** For
 `e : M̃|_W ≅ ℱ` on an open `W` of `Spec A`, the higher direct images of the two modules along
 the inclusion of `W` are coherent together. -/
-public theorem isCoherent_rightDerived_iff_of_tilde_restrict_iso {A : CommRingCat.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.isCoherent_rightDerived_iff_of_tilde_restrict_iso {A : CommRingCat.{u}}
     (W : (Spec A).Opens) (G : W.toScheme.Modules) (M : ModuleCat.{u} A)
     (e : (tilde M).restrict W.ι ≅ G) (p : ℕ) :
-    (((Scheme.Modules.pushforward W.ι).rightDerived p).obj
-        ((tilde M).restrict W.ι)).IsCoherent ↔
-      (((Scheme.Modules.pushforward W.ι).rightDerived p).obj G).IsCoherent :=
+    (Stacks.Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward W.ι).rightDerived p).obj
+        ((tilde M).restrict W.ι))) ↔
+      (Stacks.Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward W.ι).rightDerived p).obj G)) :=
   ⟨fun _ => isCoherent_of_iso (((Scheme.Modules.pushforward W.ι).rightDerived p).mapIso e.symm),
     fun _ => isCoherent_of_iso (((Scheme.Modules.pushforward W.ι).rightDerived p).mapIso e)⟩
 
@@ -70,20 +70,20 @@ public theorem isCoherent_rightDerived_iff_of_tilde_restrict_iso {A : CommRingCa
 `W` is the complement of a vanishing locus.** For a Noetherian ring `A`, an open `W` of `Spec A`
 and a coherent module `ℱ` on `W`, there are an ideal `I` with `Spec A ∖ V(I) = W` and a finite
 `A`-module `M` with `M̃|_W ≅ ℱ`. -/
-public theorem exists_ideal_eq_finiteModule_tilde_restrict_iso {A : CommRingCat.{u}}
-    [IsNoetherianRing A] (W : (Spec A).Opens) (G : W.toScheme.Modules) [G.IsCoherent] :
-    ∃ I : Ideal A, zeroLocusCompl I = W ∧
+public theorem _root_.Stacks.AlgebraicGeometry.exists_ideal_eq_finiteModule_tilde_restrict_iso {A : CommRingCat.{u}}
+    [IsNoetherianRing A] (W : (Spec A).Opens) (G : W.toScheme.Modules) [(Stacks.Root.SheafOfModules.IsCoherent G)] :
+    ∃ I : Ideal A, Stacks.AlgebraicGeometry.zeroLocusCompl I = W ∧
       ∃ M : ModuleCat.{u} A, Module.Finite A M ∧
         Nonempty ((tilde M).restrict W.ι ≅ G) := by
   obtain ⟨I, hI⟩ := (PrimeSpectrum.isClosed_iff_zeroLocus_ideal ((W : Set (Spec A)))ᶜ).mp
     W.isOpen.isClosed_compl
-  have hW : zeroLocusCompl I = W := Opens.ext <| by
+  have hW : Stacks.AlgebraicGeometry.zeroLocusCompl I = W := Opens.ext <| by
     change (PrimeSpectrum.zeroLocus (I : Set (ToType A)))ᶜ = _
     rw [← hI]
     exact compl_compl _
   refine ⟨I, hW, ?_⟩
   subst hW
-  exact exists_finiteModule_tilde_restrict_zeroLocusCompl I G
+  exact Stacks.AlgebraicGeometry.exists_finiteModule_tilde_restrict_zeroLocusCompl I G
 
 /-! ### At an arbitrary open of a spectrum -/
 
@@ -91,17 +91,17 @@ public theorem exists_ideal_eq_finiteModule_tilde_restrict_iso {A : CommRingCat.
 vanishing locus, for a finite `A`-module `M`.** The open `W` is the complement of the vanishing
 locus of an ideal `I`, and the higher direct images of the two modules along the inclusion of
 that open are coherent together. -/
-public theorem exists_ideal_finiteModule_isCoherent_rightDerived_iff_opens
+public theorem _root_.Stacks.AlgebraicGeometry.exists_ideal_finiteModule_isCoherent_rightDerived_iff_opens
     {A : CommRingCat.{u}} [IsNoetherianRing A] (W : (Spec A).Opens)
-    (G : W.toScheme.Modules) [G.IsCoherent] :
+    (G : W.toScheme.Modules) [(Stacks.Root.SheafOfModules.IsCoherent G)] :
     ∃ (I : Ideal A) (M : ModuleCat.{u} A), Module.Finite A M ∧
       ∀ p : ℕ,
-        ((((Scheme.Modules.pushforward (zeroLocusCompl I).ι).rightDerived p).obj
-            ((tilde M).restrict (zeroLocusCompl I).ι)).IsCoherent ↔
-          (((Scheme.Modules.pushforward W.ι).rightDerived p).obj G).IsCoherent) := by
-  obtain ⟨I, hW, M, hMfin, ⟨e⟩⟩ := exists_ideal_eq_finiteModule_tilde_restrict_iso W G
+        ((Stacks.Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.zeroLocusCompl I).ι).rightDerived p).obj
+            ((tilde M).restrict (Stacks.AlgebraicGeometry.zeroLocusCompl I).ι))) ↔
+          (Stacks.Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward W.ι).rightDerived p).obj G))) := by
+  obtain ⟨I, hW, M, hMfin, ⟨e⟩⟩ := Stacks.AlgebraicGeometry.exists_ideal_eq_finiteModule_tilde_restrict_iso W G
   subst hW
-  exact ⟨I, M, hMfin, isCoherent_rightDerived_iff_of_tilde_restrict_iso _ G M e⟩
+  exact ⟨I, M, hMfin, Stacks.AlgebraicGeometry.isCoherent_rightDerived_iff_of_tilde_restrict_iso _ G M e⟩
 
 /-! ### Along an open immersion into an affine scheme -/
 
@@ -110,19 +110,19 @@ finite module on the base.** For an open immersion `g : W ⟶ T` with `T` affine
 Noetherian and a coherent `𝒪_W`-module `ℱ`, there are an ideal `I ⊆ Γ(T, ⊤)` and a finite
 `Γ(T, ⊤)`-module `M` whose higher direct images along the inclusion of `Spec Γ(T, ⊤) ∖ V(I)` are
 coherent exactly when those of `ℱ` along `g` are. -/
-public theorem exists_ideal_finiteModule_isCoherent_rightDerived_iff_affine
+public theorem _root_.Stacks.AlgebraicGeometry.exists_ideal_finiteModule_isCoherent_rightDerived_iff_affine
     {W T : Scheme.{u}} [IsAffine T] [IsLocallyNoetherian T] (g : W ⟶ T) [IsOpenImmersion g]
-    (F : W.Modules) [F.IsCoherent] :
+    (F : W.Modules) [(Stacks.Root.SheafOfModules.IsCoherent F)] :
     ∃ (I : Ideal Γ(T, (⊤ : T.Opens))) (M : ModuleCat.{u} Γ(T, (⊤ : T.Opens))),
       Module.Finite Γ(T, (⊤ : T.Opens)) M ∧
       ∀ p : ℕ,
-        ((((Scheme.Modules.pushforward (zeroLocusCompl I).ι).rightDerived p).obj
-            ((tilde M).restrict (zeroLocusCompl I).ι)).IsCoherent ↔
-          (((Scheme.Modules.pushforward g).rightDerived p).obj F).IsCoherent) := by
-  have hGcoh : ((Scheme.Modules.pushforward
-      (Scheme.Hom.isoOpensRange (g ≫ T.isoSpec.hom)).hom).obj F).IsCoherent :=
+        ((Stacks.Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.zeroLocusCompl I).ι).rightDerived p).obj
+            ((tilde M).restrict (Stacks.AlgebraicGeometry.zeroLocusCompl I).ι))) ↔
+          (Stacks.Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived p).obj F))) := by
+  have hGcoh : (Stacks.Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward
+      (Scheme.Hom.isoOpensRange (g ≫ T.isoSpec.hom)).hom).obj F)) :=
     isCoherent_pushforward_of_isFinite (Scheme.Hom.isoOpensRange (g ≫ T.isoSpec.hom)).hom F
-  obtain ⟨I, M, hMfin, hiff⟩ := exists_ideal_finiteModule_isCoherent_rightDerived_iff_opens
+  obtain ⟨I, M, hMfin, hiff⟩ := Stacks.AlgebraicGeometry.exists_ideal_finiteModule_isCoherent_rightDerived_iff_opens
     (Scheme.Hom.opensRange (g ≫ T.isoSpec.hom))
     ((Scheme.Modules.pushforward (Scheme.Hom.isoOpensRange (g ≫ T.isoSpec.hom)).hom).obj F)
   refine ⟨I, M, hMfin, fun p => (hiff p).trans ?_⟩
@@ -146,7 +146,7 @@ finite `A`-module `M` such that, granted Serre's condition `(Sₙ)` on the forma
 `𝔭 ⊆ 𝔮` of `A` with `𝔭 ∉ V(I)`, `𝔮 ∈ V(I)` and `M_𝔭 ≠ 0`. -/
 public theorem exists_ideal_finiteModule_forall_lt_depth_add_height_iff
     {W T : Scheme.{u}} [IsAffine T] [IsLocallyNoetherian T] (g : W ⟶ T) [IsOpenImmersion g]
-    (F : W.Modules) [F.IsCoherent] (n : ℕ)
+    (F : W.Modules) [(Root.SheafOfModules.IsCoherent F)] (n : ℕ)
     (hA : Ring.IsUniversallyCatenary (ToType Γ(T, (⊤ : T.Opens)))) :
     ∃ (I : Ideal Γ(T, (⊤ : T.Opens))) (M : ModuleCat.{u} Γ(T, (⊤ : T.Opens))),
       Module.Finite Γ(T, (⊤ : T.Opens)) M ∧
@@ -161,7 +161,7 @@ public theorem exists_ideal_finiteModule_forall_lt_depth_add_height_iff
                   (LocalizedModule p.asIdeal.primeCompl M) +
                 (q.asIdeal.map (Ideal.Quotient.mk p.asIdeal)).height) ↔
           ∀ p : ℕ, p < n →
-            (((Scheme.Modules.pushforward g).rightDerived p).obj F).IsCoherent)) := by
+            (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived p).obj F)))) := by
   obtain ⟨I, M, hMfin, hiff⟩ :=
     AlgebraicGeometry.exists_ideal_finiteModule_isCoherent_rightDerived_iff_affine g F
   exact ⟨I, M, hMfin, fun hformal =>

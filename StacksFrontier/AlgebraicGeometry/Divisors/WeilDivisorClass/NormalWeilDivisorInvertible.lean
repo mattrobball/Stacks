@@ -61,15 +61,17 @@ invertible module there.
 * [Stacks Project, Tag 0AG8](https://stacks.math.columbia.edu/tag/0AG8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order TopologicalSpace
+open _root_.CategoryTheory _root_.Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The generic point lies outside every prime divisor -/
 
@@ -77,7 +79,7 @@ variable {X : Scheme.{u}}
 generic point of the prime divisor would specialize to it, forcing that generic point to be the
 top element of the specialization order and hence to have coheight zero, while the generic point
 of a prime divisor has coheight one. -/
-theorem PrimeDivisor.genericPoint_notMem_support [IsIntegral X] (Z : PrimeDivisor X) :
+theorem PrimeDivisor.genericPoint_notMem_support [AlgebraicGeometry.IsIntegral X] (Z : PrimeDivisor X) :
     _root_.genericPoint X ∉ Z.support := by
   intro hmem
   have hspec : Z.genericPoint ⤳ _root_.genericPoint X :=
@@ -87,17 +89,17 @@ theorem PrimeDivisor.genericPoint_notMem_support [IsIntegral X] (Z : PrimeDiviso
     coheight_eq_zero.2 (isMax_genericPoint X)] at hcoh
   exact zero_ne_one hcoh
 
-variable [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsLocallyNoetherian X]
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- **The ideal sheaf of the positive part of a Weil divisor is the unit ideal at the generic
 point** of an integral scheme: every prime divisor misses that point, so every factor of the
 product is the unit ideal there. -/
-theorem positiveWeilIdeal_stalk_genericPoint_eq_top [IsIntegral X] (D : WeilDivisor X) :
+theorem positiveWeilIdeal_stalk_genericPoint_eq_top [AlgebraicGeometry.IsIntegral X] (D : WeilDivisor X) :
     IdealSheafData.stalk (positiveWeilIdeal D) (genericPoint X) = ⊤ := by
   classical
   obtain ⟨W, hW, hηW, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := ⊤) (x := genericPoint X) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := genericPoint X) trivial
   rw [IdealSheafData.stalk_eq_map_germ _ (genericPoint X) ⟨W, hW⟩ hηW, positiveWeilIdeal_ideal,
     show Ideal.map (X.presheaf.germ (⟨W, hW⟩ : X.affineOpens).val (genericPoint X) hηW).hom
         (∏ Z ∈ (finite_primeDivisors_meeting_affine D ⟨W, hW⟩).toFinset,
@@ -115,7 +117,7 @@ theorem positiveWeilIdeal_stalk_genericPoint_eq_top [IsIntegral X] (D : WeilDivi
 
 /-! ### The invertibility locus of `𝒪_X(D)` -/
 
-variable [IsIntegral X] [IsNormal X]
+variable [AlgebraicGeometry.IsIntegral X] [IsNormal X]
 
 /-- **The open subscheme on which `𝒪_X(D)` is invertible**: the locus where the ideal sheaf of
 the positive part of `D` is principal. -/
@@ -142,17 +144,17 @@ generic point of a prime divisor is in it because the ideal sheaf is a power of 
 of a discrete valuation ring there; so every point outside has coheight at least two. -/
 theorem two_le_codimension_compl_weilDivisorInvertibleOpen (D : WeilDivisor X) (x : X)
     (hx : x ∉ weilDivisorInvertibleOpen D) :
-    (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x) := by
+    (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) := by
   rw [← coheight_eq_codimension_closureSingleton]
   by_contra hlt
   refine hx (IdealSheafData.mem_principalOpen_of_stalk_isPrincipal _ ?_)
   rcases Order.le_one_iff.mp (ENat.lt_two_iff.mp (lt_of_not_ge hlt)) with
     hzero | hone
   · have hle : x ≤ genericPoint X :=
-      Scheme.le_iff_specializes.mpr (genericPoint_specializes x)
+      AlgebraicGeometry.Scheme.le_iff_specializes.mpr (genericPoint_specializes x)
     have htop : genericPoint X = x :=
-      ((Scheme.le_iff_specializes.mp hle).antisymm
-        (Scheme.le_iff_specializes.mp (coheight_eq_zero.mp hzero hle))).eq
+      ((AlgebraicGeometry.Scheme.le_iff_specializes.mp hle).antisymm
+        (AlgebraicGeometry.Scheme.le_iff_specializes.mp (coheight_eq_zero.mp hzero hle))).eq
     refine htop ▸ ?_
     rw [positiveWeilIdeal_stalk_genericPoint_eq_top D]
     exact ⟨1, by simp⟩
@@ -166,7 +168,7 @@ omit [IsNormal X] in
 subscheme of the invertibility locus**: there it is principal in every local ring, with a nonzero
 generator. -/
 theorem isEffectiveCartierDivisor_comap_positiveWeilIdeal (D : WeilDivisor X) (U : X.Opens)
-    [IsIntegral U.toScheme] (hU : U ≤ weilDivisorInvertibleOpen D) :
+    [AlgebraicGeometry.IsIntegral U.toScheme] (hU : U ≤ weilDivisorInvertibleOpen D) :
     Stacks.Divisors.IsEffectiveCartierDivisor ((positiveWeilIdeal D).comap U.ι) :=
   IdealSheafData.isEffectiveCartierDivisor_comap_of_le_principalOpen _
     (positiveWeilIdeal_stalk_genericPoint_eq_top D) U hU
@@ -174,11 +176,11 @@ theorem isEffectiveCartierDivisor_comap_positiveWeilIdeal (D : WeilDivisor X) (U
 section CodimensionTwoComplement
 
 variable (U : X.Opens)
-  (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+  (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
 
 include hU
 
-omit [IsLocallyNoetherian X] [IsIntegral X] [IsNormal X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] [IsNormal X] in
 /-- **The order of `𝒪_X(D)` along a prime divisor of the open subscheme.**  The ideal sheaf
 induces, in the local ring at the generic point of a prime divisor `W` of `U`, the `D_Z`-th power
 of the maximal ideal, where `Z` is the prime divisor of `X` that `W` comes from. -/
@@ -197,16 +199,16 @@ sheaf is a power of the maximal ideal of a discrete valuation ring, and a genera
 power of that maximal ideal has order of vanishing `n`. -/
 theorem weilDivisorClassOfInvertibleSheaf_comap_positiveWeilIdeal (D : WeilDivisor X)
     (hUle : U ≤ weilDivisorInvertibleOpen D) :
-    letI : IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
-    letI : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
+    letI : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
+    letI : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
     letI : Stacks.Divisors.IsEffectiveCartierDivisor ((positiveWeilIdeal D).comap U.ι) :=
       isEffectiveCartierDivisor_comap_positiveWeilIdeal D U hUle
     weilDivisorClassOfInvertibleSheaf U.toScheme
         (Stacks.Divisors.modulesInvertibleSheaf ((positiveWeilIdeal D).comap U.ι)) =
       (weilDivisorRestrictEquiv U hU (positiveWeilDivisor D) :
         weilDivisorClassGroup U.toScheme) := by
-  have : IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
-  have : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
+  have : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
   have : IsNormal U.toScheme := isNormal_of_isOpenImmersion U.ι
   have : Stacks.Divisors.IsEffectiveCartierDivisor ((positiveWeilIdeal D).comap U.ι) :=
     isEffectiveCartierDivisor_comap_positiveWeilIdeal D U hUle
@@ -236,18 +238,18 @@ their Picard classes is represented by an invertible module on `U`, and the firs
 `U` is a homomorphism, so that module has Weil divisor class the restriction of `D`. -/
 theorem exists_weilClassOfCodimTwoInvertible_eq (c : weilDivisorClassGroup X) :
     ∃ (V : X.Opens)
-      (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+      (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
       (L : V.toScheme.Modules) (hL : SheafOfModules.IsInvertible V.toScheme.sheaf.obj
         V.toScheme.ringCatSheaf.property L), weilClassOfCodimTwoInvertible V hV L hL = c := by
   obtain ⟨D, rfl⟩ := QuotientAddGroup.mk_surjective c
   set U : X.Opens := weilDivisorInvertibleOpen D ⊓ weilDivisorInvertibleOpen (-D) with hUdef
   have hU : ∀ x : X, x ∉ U →
-      (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x) :=
+      (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) :=
     two_le_codimension_compl_inf _ _ (two_le_codimension_compl_weilDivisorInvertibleOpen D)
       (two_le_codimension_compl_weilDivisorInvertibleOpen (-D))
-  have : IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
-  have : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
-  have : IsDominant U.ι := isDominant_opensι (U := U)
+  have : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
+  have : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsDominant U.ι := isDominant_opensι (U := U)
   have h1 : Stacks.Divisors.IsEffectiveCartierDivisor ((positiveWeilIdeal D).comap U.ι) :=
     isEffectiveCartierDivisor_comap_positiveWeilIdeal D U inf_le_left
   have h2 : Stacks.Divisors.IsEffectiveCartierDivisor ((positiveWeilIdeal (-D)).comap U.ι) :=
@@ -295,3 +297,4 @@ theorem exists_weilClassOfCodimTwoInvertible_eq (c : weilDivisorClassGroup X) :
 end AlgebraicGeometry
 
 end
+end Stacks

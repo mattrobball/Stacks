@@ -115,10 +115,10 @@ variable (h : FunctorialFirstQuadrantAbutsTo E H)
 /-- The projection of the `i`-th filtration step of the abutment in degree `i` onto the `i`-th
 graded piece is invertible, the `(i + 1)`-st step being zero. -/
 lemma isIso_grMapπ (i : ℕ) (K : D) :
-    IsIso (FilteredObject.grMapπ (FilteredObject.succHom (i : ℤ))
+    IsIso (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (i : ℤ))
       ((h.filtration i).obj K)) :=
   cokernel.π_of_zero
-    (((Filtration.subobject_eq_bot_iff ((h.filtration i).obj K).filtration
+    (((CategoryTheory.Filtration.subobject_eq_bot_iff ((h.filtration i).obj K).filtration
       (op ((i : ℤ) + 1))).1 (h.isBot K i)).some.isZero.eq_zero_of_src _)
 
 attribute [local instance] isIso_grMapπ
@@ -126,24 +126,24 @@ attribute [local instance] isIso_grMapπ
 /-- The infinity page at `(i, 0)` is the `i`-th graded piece of the abutment in degree `i`:
 the field `gradedIso` at `q = 0`, with the total degree written `i` rather than `i + 0`. -/
 def bottomGradedIso (i : ℕ) (K : D) :
-    (E.obj K).pageInfinity (i, 0) ≅
-      (FilteredObject.gr (i : ℤ)).obj ((h.filtration i).obj K) :=
+    (CategoryTheory.SpectralSequence.pageInfinity (E.obj K) (i, 0)) ≅
+      (CategoryTheory.FilteredObject.gr (i : ℤ)).obj ((h.filtration i).obj K) :=
   h.gradedIso K i 0
 
 /-- `bottomGradedIso` is natural in the parameter: the field `gradedIso_naturality` at `q = 0`. -/
 lemma bottomGradedIso_naturality (i : ℕ) {K L : D} (φ : K ⟶ L) :
-    SpectralSequence.Hom.mapPageInfinity (E.map φ) (i, 0) ≫ (h.bottomGradedIso i L).hom =
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity (E.map φ) (i, 0) ≫ (h.bottomGradedIso i L).hom =
       (h.bottomGradedIso i K).hom ≫
-        (FilteredObject.gr (i : ℤ)).map ((h.filtration i).map φ) :=
+        (CategoryTheory.FilteredObject.gr (i : ℤ)).map ((h.filtration i).map φ) :=
   h.gradedIso_naturality φ i 0
 
 /-- The naturality square of the composite of the edge epimorphism at `(i, 0)` with the graded
 identification. -/
 lemma bottomRowSquare (i : ℕ) {K L : D} (φ : K ⟶ L) :
-    ((E.map φ).hom 2).f (i, 0) ≫ ((E.obj L).edgeEpi (i, 0) 2 ≫ (h.bottomGradedIso i L).hom) =
-      ((E.obj K).edgeEpi (i, 0) 2 ≫ (h.bottomGradedIso i K).hom) ≫
-        (FilteredObject.gr (i : ℤ)).map ((h.filtration i).map φ) := by
-  rw [← Category.assoc, SpectralSequence.Hom.edgeEpi_naturality (E.map φ) (i, 0) 2,
+    ((E.map φ).hom 2).f (i, 0) ≫ ((CategoryTheory.SpectralSequence.edgeEpi (E.obj L) (i, 0) 2) ≫ (h.bottomGradedIso i L).hom) =
+      ((CategoryTheory.SpectralSequence.edgeEpi (E.obj K) (i, 0) 2) ≫ (h.bottomGradedIso i K).hom) ≫
+        (CategoryTheory.FilteredObject.gr (i : ℤ)).map ((h.filtration i).map φ) := by
+  rw [← Category.assoc, CategoryTheory.SpectralSequence.Hom.edgeEpi_naturality (E.map φ) (i, 0) 2,
     Category.assoc, h.bottomGradedIso_naturality i φ, Category.assoc]
 
 /-- The edge epimorphism of the bottom row onto the graded piece of the abutment,
@@ -151,27 +151,27 @@ lemma bottomRowSquare (i : ℕ) {K L : D} (φ : K ⟶ L) :
 def bottomRowGrHom (i : ℕ) :
     E ⋙ CategoryTheory.SpectralSequence.pageFunctor _ _ 2 2 ⋙
         HomologicalComplex.eval _ _ ((i : ℕ), (0 : ℕ)) ⟶
-      h.filtration i ⋙ FilteredObject.gr (i : ℤ) where
-  app K := (E.obj K).edgeEpi (i, 0) 2 ≫ (h.bottomGradedIso i K).hom
+      h.filtration i ⋙ CategoryTheory.FilteredObject.gr (i : ℤ) where
+  app K := (CategoryTheory.SpectralSequence.edgeEpi (E.obj K) (i, 0) 2) ≫ (h.bottomGradedIso i K).hom
   naturality _ _ φ := h.bottomRowSquare i φ
 
 /-- The `i`-th graded piece of the abutment in degree `i` is its `i`-th filtration step,
 naturally, the `(i + 1)`-st step being zero. -/
 def grIsoEval (i : ℕ) :
-    h.filtration i ⋙ FilteredObject.gr (i : ℤ) ≅
-      h.filtration i ⋙ FilteredObject.eval (op (i : ℤ)) :=
+    h.filtration i ⋙ CategoryTheory.FilteredObject.gr (i : ℤ) ≅
+      h.filtration i ⋙ CategoryTheory.FilteredObject.eval (op (i : ℤ)) :=
   NatIso.ofComponents
-    (fun K ↦ (asIso (FilteredObject.grMapπ (FilteredObject.succHom (i : ℤ))
+    (fun K ↦ (asIso (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (i : ℤ))
       ((h.filtration i).obj K))).symm)
     (fun {_ _} φ ↦ by
-      dsimp only [Functor.comp_map, Iso.symm_hom, asIso_inv, FilteredObject.eval_map]
+      dsimp only [Functor.comp_map, Iso.symm_hom, asIso_inv, CategoryTheory.FilteredObject.eval_map]
       rw [IsIso.eq_inv_comp, ← Category.assoc, IsIso.comp_inv_eq]
-      exact FilteredObject.grMapπ_map _ ((h.filtration i).map φ))
+      exact CategoryTheory.FilteredObject.grMapπ_map _ ((h.filtration i).map φ))
 
 /-- The inclusion of the `i`-th filtration step of the abutment in degree `i`, `F^i H^i ⟶ H^i`,
 naturally. -/
 def evalHomForget (i : ℕ) :
-    h.filtration i ⋙ FilteredObject.eval (op (i : ℤ)) ⟶
+    h.filtration i ⋙ CategoryTheory.FilteredObject.eval (op (i : ℤ)) ⟶
       h.filtration i ⋙ FilteredObject.forget where
   app K := ((h.filtration i).obj K).filtration.ι.app (op (i : ℤ))
   naturality _ _ φ := FilteredObject.Hom.comm ((h.filtration i).map φ) (op (i : ℤ))
@@ -192,8 +192,8 @@ def bottomRowEdge (i : ℕ) :
 /-- The value of the bottom-row edge map at an object of the parameter category. -/
 lemma bottomRowEdge_app (i : ℕ) (K : D) :
     (h.bottomRowEdge i).app K =
-      (E.obj K).edgeEpi (i, 0) 2 ≫ (h.bottomGradedIso i K).hom ≫
-        inv (FilteredObject.grMapπ (FilteredObject.succHom (i : ℤ))
+      (CategoryTheory.SpectralSequence.edgeEpi (E.obj K) (i, 0) 2) ≫ (h.bottomGradedIso i K).hom ≫
+        inv (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (i : ℤ))
           ((h.filtration i).obj K)) ≫
         ((h.filtration i).obj K).filtration.ι.app (op (i : ℤ)) ≫
         (h.abutmentIso i).hom.app K := by

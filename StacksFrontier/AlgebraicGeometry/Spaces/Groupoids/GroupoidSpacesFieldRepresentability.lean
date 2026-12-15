@@ -53,15 +53,17 @@ transferred across that composition by invariance of the every-étale-chart cond
 * [Stacks Project, Tag 06N0](https://stacks.math.columbia.edu/tag/06N0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
 
 /-- **The object space of a groupoid in algebraic spaces identified with the presheaf of an
@@ -86,17 +88,17 @@ This is **Stacks 06LZ** at condition (2): the source, read through the identific
 object space, is a morphism of the arrow space to the presheaf of the field spectrum which is
 locally of finite type, so
 `AlgebraicGeometry.Space.isRepresentable_of_isLocallyOfFiniteType_over_field_of_base` applies. -/
-theorem isRepresentable_arrows (hZ : C.Contains (⊤_ Scheme.{u}))
+theorem isRepresentable_arrows (hZ : C.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {K : BigFppfOver C S hS} (e : G.objects.obj ≅ yoneda.obj K)
     {k : Type u} [Field k]
-    (eK : (BigFppfOver.toScheme C S hS).obj K ≅ Spec (.of k))
+    (eK : (BigFppfOver.toScheme C S hS).obj K ≅ AlgebraicGeometry.Spec (.of k))
     (hsrc : Space.IsLocallyOfFiniteType C S hS G.source.hom)
     (hdim : Space.dimension C S hS G.arrows.obj G.arrows.property = 0) :
     G.arrows.obj.IsRepresentable := by
   let : MorphismProperty.RespectsIso
       (fun ⦃F F' : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u⦄ (f : F ⟶ F') =>
         Space.HoldsOnEveryEtaleChart C S hS
-          (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) f) :=
+          (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f) :=
     Space.holdsOnEveryEtaleChart_respectsIso_presheaf C S hS _
   exact Space.isRepresentable_of_isLocallyOfFiniteType_over_field_of_base C S hS hZ
     G.arrows.property eK (m := G.source.hom ≫ e.hom)
@@ -109,10 +111,10 @@ That inequality is the unconditional form of zero-dimensionality — the dimensi
 **Stacks 04N6** is a supremum in `WithBot ℕ∞`, so the empty space has dimension `⊥` — and it is
 what **Stacks 06FF** and **Stacks 0ACA** deliver. The point that promotes it to an equality is
 the identity arrow at a point of the object space. -/
-theorem isRepresentable_arrows_of_dimension_le_zero (hZ : C.Contains (⊤_ Scheme.{u}))
+theorem isRepresentable_arrows_of_dimension_le_zero (hZ : C.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {K : BigFppfOver C S hS} (e : G.objects.obj ≅ yoneda.obj K)
     {k : Type u} [Field k]
-    (eK : (BigFppfOver.toScheme C S hS).obj K ≅ Spec (.of k))
+    (eK : (BigFppfOver.toScheme C S hS).obj K ≅ AlgebraicGeometry.Spec (.of k))
     (hsrc : Space.IsLocallyOfFiniteType C S hS G.source.hom)
     (hdim : Space.dimension C S hS G.arrows.obj G.arrows.property ≤ 0)
     (hne : Nonempty (Space.points C S hS G.objects.obj)) :
@@ -124,3 +126,4 @@ theorem isRepresentable_arrows_of_dimension_le_zero (hZ : C.Contains (⊤_ Schem
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

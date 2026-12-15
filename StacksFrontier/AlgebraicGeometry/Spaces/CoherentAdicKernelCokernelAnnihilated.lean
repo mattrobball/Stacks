@@ -88,19 +88,21 @@ The systems are indexed from `0`, the term at `n` being the source's term at `n 
 * [Stacks Project, Tag 07UK](https://stacks.math.columbia.edu/tag/07UK)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### Sections of a kernel and of a cokernel over a chart -/
@@ -127,7 +129,7 @@ cokernel of the map on sections, so an element of the ring of the chart kills ev
 `Coker(f)` exactly when it carries every section of the target into the image of `f`. -/
 theorem forall_smul_cokernel_eq_zero_iff {M N : Modules.{u, u} B S hS F hF}
     (hM : IsCoherent B S hS F hF M) (hN : IsCoherent B S hS F hF N) (f : M ⟶ N)
-    {U : SmallEtale B S hS F} (hU : IsAffine (chartScheme U)) (r : chartRing B S hS F hF U) :
+    {U : SmallEtale B S hS F} (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (r : chartRing B S hS F hF U) :
     (∀ z : (cokernel f).val.obj (op U), r • z = 0) ↔
       ∀ y : N.val.obj (op U), ∃ x : M.val.obj (op U), f.val.app (op U) x = r • y := by
   have hMc := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF M
@@ -166,10 +168,10 @@ nontrivial direction is the globalisation step of Stacks 07UK,
 theorem idealPowerMultiple_eq_bot_iff_of_surjective_affine_chart
     (𝓚 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
-    (h𝓚 : 𝓚.toSheafOfModules.IsQuasicoherentOnSite)
-    (Q : Modules.{u, u} B S hS F hF) (hQ : Q.IsQuasicoherentOnSite)
-    {U : SmallEtale B S hS F} (hU : IsAffine (chartScheme U))
-    (hUsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (h𝓚 : (SheafOfModules.IsQuasicoherentOnSite 𝓚.toSheafOfModules))
+    (Q : Modules.{u, u} B S hS F hF) (hQ : (SheafOfModules.IsQuasicoherentOnSite Q))
+    {U : SmallEtale B S hS F} (hU : AlgebraicGeometry.IsAffine (chartScheme U))
+    (hUsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf U.obj.hom) (t : ℕ) :
     idealPowerMultiple B S hS F hF 𝓚 t Q = ⊥ ↔
       ∀ r ∈ chartIdeal B S hS ⟨F, hF⟩ 𝓚 U ^ t, ∀ z : Q.val.obj (op U), r • z = 0 := by
@@ -212,10 +214,10 @@ coherent adic systems and a surjective étale chart `U` with affine underlying s
 (1) holds exactly when one integer `t ≥ 1` makes `K ^ t = 𝓚(U) ^ t` kill the kernel and the
 cokernel of every map of sections `α_n(U) : F_n(U) ⟶ G_n(U)`. -/
 theorem isKernelCokernelAnnihilatedByPower_iff_chartSections
-    (h𝓚 : 𝓚.toSheafOfModules.IsQuasicoherentOnSite)
+    (h𝓚 : (SheafOfModules.IsQuasicoherentOnSite 𝓚.toSheafOfModules))
     {E E' : CoherentAdicSystems B S hS F hF 𝓘} (α : E ⟶ E')
-    {U : SmallEtale B S hS F} (hU : IsAffine (chartScheme U))
-    (hUsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    {U : SmallEtale B S hS F} (hU : AlgebraicGeometry.IsAffine (chartScheme U))
+    (hUsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf U.obj.hom) :
     IsKernelCokernelAnnihilatedByPower B S hS F hF 𝓚 α.hom ↔
       ∃ t : ℕ, 0 < t ∧ ∀ n : ℕ,
@@ -334,20 +336,20 @@ theorem exists_chartSections_iff_isChartKernelCokernelAnnihilated
 ideals `𝓘, 𝓚`, a morphism `α` of `Coh(X, 𝓘)` and a surjective étale chart `U` with affine
 underlying scheme, condition (1) holds exactly when condition (2) holds at `U`. -/
 theorem isKernelCokernelAnnihilatedByPower_iff_isChartKernelCokernelAnnihilated
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
-    (h𝓘 : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
-    (h𝓚 : 𝓚.toSheafOfModules.IsQuasicoherentOnSite)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
+    (h𝓘 : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
+    (h𝓚 : (SheafOfModules.IsQuasicoherentOnSite 𝓚.toSheafOfModules))
     {E E' : CoherentAdicSystems B S hS F hF 𝓘} (α : E ⟶ E')
-    {U : SmallEtale B S hS F} (hU : IsAffine (chartScheme U))
-    (hUsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    {U : SmallEtale B S hS F} (hU : AlgebraicGeometry.IsAffine (chartScheme U))
+    (hUsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf U.obj.hom) :
     IsKernelCokernelAnnihilatedByPower B S hS F hF 𝓚 α.hom ↔
       IsChartKernelCokernelAnnihilated B S hS F hF 𝓘 𝓚 α.hom U := by
-  have hLN : IsLocallyNoetherian (chartScheme U) :=
-    (exists_atlas_iff_forall_etale B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T)
+  have hLN : AlgebraicGeometry.IsLocallyNoetherian (chartScheme U) :=
+    (exists_atlas_iff_forall_etale B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
       hF).1 hN.2.2 U.obj.left U.obj.hom U.property
   have hUN : IsNoetherianAffineChart B S hS F U :=
-    ⟨hU, IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top (chartScheme U)⟩⟩
+    ⟨hU, AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme U)⟩⟩
   rw [isKernelCokernelAnnihilatedByPower_iff_chartSections B S hS F hF 𝓘 𝓚 h𝓚 α hU hUsurj]
   exact exists_chartSections_iff_isChartKernelCokernelAnnihilated B S hS F hF 𝓘 𝓚
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF _ h𝓘) α hUN
@@ -373,18 +375,18 @@ from (2). -/
 @[stacks 08BA "the equivalence of (1) with (2) for any, and for some, surjective etale affine \
 chart U = Spec(A), with alpha_U the map of 087W"]
 theorem isKernelCokernelAnnihilatedByPower_tfae
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
-    (h𝓘 : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
-    (h𝓚 : 𝓚.toSheafOfModules.IsQuasicoherentOnSite)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
+    (h𝓘 : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
+    (h𝓚 : (SheafOfModules.IsQuasicoherentOnSite 𝓚.toSheafOfModules))
     {E E' : CoherentAdicSystems B S hS F hF 𝓘} (α : E ⟶ E') :
     List.TFAE
       [IsKernelCokernelAnnihilatedByPower B S hS F hF 𝓚 α.hom,
-        ∀ U : SmallEtale B S hS F, IsAffine (chartScheme U) →
-          (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        ∀ U : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme U) →
+          (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)).presheaf U.obj.hom →
           IsChartKernelCokernelAnnihilated B S hS F hF 𝓘 𝓚 α.hom U,
-        ∃ U : SmallEtale B S hS F, IsAffine (chartScheme U) ∧
-          (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        ∃ U : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme U) ∧
+          (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)).presheaf U.obj.hom ∧
           IsChartKernelCokernelAnnihilated B S hS F hF 𝓘 𝓚 α.hom U] := by
   tfae_have 1 → 2 := fun h U hU hUsurj =>
@@ -402,3 +404,4 @@ theorem isKernelCokernelAnnihilatedByPower_tfae
 end AlgebraicGeometry.Space
 
 end
+end Stacks

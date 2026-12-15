@@ -33,6 +33,7 @@ Tags covered: 03HU.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 universe v u
 
@@ -64,3 +65,4 @@ theorem overShriek_sheafify_yoneda_natIso :
   sheafPullback_sheafify_yoneda_natIso (Over.forget U) (J.over U) J
 
 end CategoryTheory
+end Stacks

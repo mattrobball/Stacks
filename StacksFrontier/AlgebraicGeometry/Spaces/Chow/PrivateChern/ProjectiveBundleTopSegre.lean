@@ -32,13 +32,15 @@ injectivity of `q^*` on Chow groups after every base change (the injectivity hal
 * [Stacks Project, Tag 0ERV](https://stacks.math.columbia.edu/tag/0ERV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -122,11 +124,11 @@ theorem hasInjectiveChowBaseChange_of_charts {X : D.Ambient} {sX : X ⟶ D.space
     (hcharts : ∀ ⦃Y : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u⦄ (sY : Y ⟶ D.space)
       (_ : D.IsGood sY) (f : Y ⟶ X) (_ : f ≫ sX = sY)
       (hQ : D.IsGood (pullback.fst f P.proj ≫ sY)) (y : points D.site D.base D.base_mem Y),
-      let p : (⟨pullback f P.proj, hQ.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶
+      let p : (⟨Limits.pullback f P.proj, hQ.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶
         ⟨P.space, P.isGood.1⟩ := ObjectProperty.homMk (pullback.snd f P.proj)
       ∃ (W QW : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u) (sW : W ⟶ D.space)
         (hW : D.IsGood sW) (sQW : QW ⟶ D.space) (hQW : D.IsGood sQW) (g : W ⟶ Y)
-        (g' : QW ⟶ pullback f P.proj) (qW : QW ⟶ W) (_ : IsPullback g' qW (pullback.fst f P.proj) g)
+        (g' : QW ⟶ Limits.pullback f P.proj) (qW : QW ⟶ W) (_ : IsPullback g' qW (pullback.fst f P.proj) g)
         (_ : g ≫ sY = sW) (hqW : qW ≫ sW = sQW) (_ : g' ≫ pullback.fst f P.proj ≫ sY = sQW)
         (_ : IsEtale D.site D.base D.base_mem g)
         (_ : y ∈ Set.range (pointsMap D.site D.base D.base_mem W g))
@@ -168,3 +170,4 @@ theorem hasInjectiveChowBaseChange_of_charts {X : D.Ambient} {sX : X ⟶ D.space
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

@@ -88,38 +88,38 @@ attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
 
 /-- The sets `E_a` increase with `a`. -/
-theorem Scheme.trdegLESet_mono (K : Type u) [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
-    {a a' : ℕ} (h : a ≤ a') : Scheme.trdegLESet K f a ⊆ Scheme.trdegLESet K f a' := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.trdegLESet_mono (K : Type u) [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
+    {a a' : ℕ} (h : a ≤ a') : Stacks.AlgebraicGeometry.Scheme.trdegLESet K f a ⊆ Stacks.AlgebraicGeometry.Scheme.trdegLESet K f a' := by
   intro x hx
-  simp only [Scheme.trdegLESet, Set.mem_ofPred_eq] at hx ⊢
+  simp only [Stacks.AlgebraicGeometry.Scheme.trdegLESet, Set.mem_ofPred_eq] at hx ⊢
   exact hx.trans (by exact_mod_cast h)
 
 /-- **Cohomology of a sheaf supported in transcendence degree `δ`, on a scheme of finite type
 over a field, vanishes above `2δ + cd(K)`.** Let `X` be quasi-compact and locally of finite type
 over a field `K`, and `A` a torsion abelian sheaf on `X_étale` whose support lies in the set
 `E_δ` of points `x` with `trdeg_K κ(x) ≤ δ`. Then `H^b(X, A) = 0` for `b > 2δ + cd(K)`. -/
-theorem subsingleton_H_of_smallEtaleSupport_subset_trdegLESet_twice (K : Type u) [Field K]
+theorem _root_.Stacks.AlgebraicGeometry.subsingleton_H_of_smallEtaleSupport_subset_trdegLESet_twice (K : Type u) [Field K]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [CompactSpace X] [LocallyOfFiniteType f] (δ : ℕ)
     (A : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hA : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology A)
-    (hsupp : smallEtaleSupport A ⊆ Scheme.trdegLESet K f δ) (b : ℕ)
-    (hb : ((2 * δ : ℕ) : ℕ∞) + Scheme.etaleCohomologicalDimension (Spec (.of K)) < b) :
+    (hsupp : smallEtaleSupport A ⊆ Stacks.AlgebraicGeometry.Scheme.trdegLESet K f δ) (b : ℕ)
+    (hb : ((2 * δ : ℕ) : ℕ∞) + Stacks.AlgebraicGeometry.Scheme.etaleCohomologicalDimension (Spec (.of K)) < b) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} A b) :=
-  subsingleton_H_of_smallEtaleSupport_subset_of_finiteTypeBound K f δ _
-    (fun Z g _ _ hZ G hG b' hb' ↦ subsingleton_H_of_topologicalKrullDim_le K δ Z g hZ G hG b' hb')
+  Stacks.AlgebraicGeometry.subsingleton_H_of_smallEtaleSupport_subset_of_finiteTypeBound K f δ _
+    (fun Z g _ _ hZ G hG b' hb' ↦ Stacks.AlgebraicGeometry.subsingleton_H_of_topologicalKrullDim_le K δ Z g hZ G hG b' hb')
     A hA hsupp b hb
 
 /-- **Over a separably closed field, cohomology of a sheaf supported in transcendence degree `δ`
 vanishes above `2δ`.** This is the previous statement with `cd(K) = 0`
 (`AlgebraicGeometry.Scheme.etaleCohomologicalDimension_spec_le_zero_of_isSepClosed`). -/
-theorem subsingleton_H_of_smallEtaleSupport_subset_trdegLESet_twice_of_isSepClosed (K : Type u)
+theorem _root_.Stacks.AlgebraicGeometry.subsingleton_H_of_smallEtaleSupport_subset_trdegLESet_twice_of_isSepClosed (K : Type u)
     [Field K] [IsSepClosed K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [CompactSpace X]
     [LocallyOfFiniteType f] (δ : ℕ) (A : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hA : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology A)
-    (hsupp : smallEtaleSupport A ⊆ Scheme.trdegLESet K f δ) (b : ℕ) (hb : 2 * δ < b) :
+    (hsupp : smallEtaleSupport A ⊆ Stacks.AlgebraicGeometry.Scheme.trdegLESet K f δ) (b : ℕ) (hb : 2 * δ < b) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} A b) := by
-  refine subsingleton_H_of_smallEtaleSupport_subset_trdegLESet_twice K f δ A hA hsupp b ?_
-  have h0 := Scheme.etaleCohomologicalDimension_spec_le_zero_of_isSepClosed K
+  refine Stacks.AlgebraicGeometry.subsingleton_H_of_smallEtaleSupport_subset_trdegLESet_twice K f δ A hA hsupp b ?_
+  have h0 := Stacks.AlgebraicGeometry.Scheme.etaleCohomologicalDimension_spec_le_zero_of_isSepClosed K
   rw [nonpos_iff_eq_zero.1 h0, add_zero]
   exact_mod_cast hb
 
@@ -127,21 +127,21 @@ theorem subsingleton_H_of_smallEtaleSupport_subset_trdegLESet_twice_of_isSepClos
 over a separably closed field `K`, and `A` a torsion abelian sheaf on `X_étale`. If every point
 `x` of the support of `A` has `2 trdeg_K κ(x) < b` (that is, lies in some `E_a` with `2a < b`),
 then `H^b(X, A) = 0`. For `b = 0` the hypothesis says the support is empty. -/
-theorem subsingleton_H_of_forall_mem_smallEtaleSupport_two_mul_lt (K : Type u) [Field K]
+theorem _root_.Stacks.AlgebraicGeometry.subsingleton_H_of_forall_mem_smallEtaleSupport_two_mul_lt (K : Type u) [Field K]
     [IsSepClosed K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [CompactSpace X]
     [LocallyOfFiniteType f] (A : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hA : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology A) (b : ℕ)
-    (hsupp : ∀ x ∈ smallEtaleSupport A, ∃ a : ℕ, 2 * a < b ∧ x ∈ Scheme.trdegLESet K f a) :
+    (hsupp : ∀ x ∈ smallEtaleSupport A, ∃ a : ℕ, 2 * a < b ∧ x ∈ Stacks.AlgebraicGeometry.Scheme.trdegLESet K f a) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} A b) := by
   rcases Nat.eq_zero_or_pos b with rfl | hb
   · refine subsingleton_H_of_smallEtaleSupport_eq_empty A ?_ 0
     refine Set.eq_empty_of_forall_notMem fun x hx ↦ ?_
     obtain ⟨a, ha, -⟩ := hsupp x hx
     omega
-  · refine subsingleton_H_of_smallEtaleSupport_subset_trdegLESet_twice_of_isSepClosed K f
+  · refine Stacks.AlgebraicGeometry.subsingleton_H_of_smallEtaleSupport_subset_trdegLESet_twice_of_isSepClosed K f
       ((b - 1) / 2) A hA (fun x hx ↦ ?_) b (by omega)
     obtain ⟨a, ha, hxa⟩ := hsupp x hx
-    exact Scheme.trdegLESet_mono K f (by omega) hxa
+    exact Stacks.AlgebraicGeometry.Scheme.trdegLESet_mono K f (by omega) hxa
 
 end AlgebraicGeometry
 

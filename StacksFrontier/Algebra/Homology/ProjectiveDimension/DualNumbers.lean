@@ -49,7 +49,8 @@ by generalising that binder to `Type u` and deleting the private helpers below.
 * [Stacks Project, Tag 0A5Q](https://stacks.math.columbia.edu/tag/0A5Q)
 -/
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 namespace StacksDraft.ProjectiveDimension
 
@@ -311,3 +312,4 @@ public theorem dualNumber_quotient_eps_periodic_resolution_infinite_dimension
   rfl
 
 end StacksDraft.ProjectiveDimension
+end Stacks

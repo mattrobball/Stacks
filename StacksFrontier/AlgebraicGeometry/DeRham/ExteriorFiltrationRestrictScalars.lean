@@ -45,19 +45,21 @@ of the `k`-th step agree on the nose, with no comparison of their sources.
 * [Stacks Project, Tag 03CU](https://stacks.math.columbia.edu/tag/03CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.SheafOfModules.TensorRestrictScalars
-open PresheafOfModules (ringedSpaceOfSheaf)
+open _root_.Stacks.PresheafOfModules (ringedSpaceOfSheaf)
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Abase Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
   (ρ : Abase ⟶ Osharp)
-  {F H : SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {F H : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
   (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
   (iF : F ⟶ H)
@@ -114,3 +116,4 @@ theorem mapSubobjects_exteriorImageFiltration (n k : ℕ) (hk : k ≤ n) :
 end SheafOfModules
 
 end
+end Stacks

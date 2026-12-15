@@ -103,15 +103,17 @@ Stacks 0B7Z, where the reducedness half of the source proof uses neither.
 * [Stacks Project, Tag 0B7Z](https://stacks.math.columbia.edu/tag/0B7Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The chain step of Stacks 0B7Y.** The infimum of a nonempty chain of closed subspaces of a
 quasi-compact quasi-separated algebraic space, none of which is a scheme, is not a scheme.
@@ -127,7 +129,7 @@ permits, and the limit situation is assembled there.
 Nothing is asked of the size of the chain: the transition morphisms of the system are closed
 immersions, hence monomorphisms, so the system is small for the site by
 `AlgebraicGeometry.Space.IsSiteSmall.of_mono` whatever its index. -/
-private theorem not_isRepresentable_sInf_of_chain (hT : B.Contains (⊤_ Scheme.{u}))
+private theorem not_isRepresentable_sInf_of_chain (hT : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hqc : IsQuasiCompactSpace B S hS X)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hT X)
@@ -207,7 +209,7 @@ the library's Stacks 07SR, whose smallness hypothesis is met through
 `AlgebraicGeometry.Space.IsSiteSmall.of_mono` because the transition morphisms of the chain are
 closed immersions, hence monomorphisms. -/
 @[stacks 0B7Y]
-theorem exists_isClosedSubspace_minimal_not_isRepresentable (hT : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isClosedSubspace_minimal_not_isRepresentable (hT : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hT X)
@@ -278,3 +280,4 @@ theorem exists_isClosedSubspace_minimal_not_isRepresentable (hT : B.Contains (�
 end AlgebraicGeometry.Space
 
 end
+end Stacks

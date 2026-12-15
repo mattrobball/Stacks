@@ -22,6 +22,7 @@ closures of its points.
   a finite family of pieces.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Set TopologicalSpace
@@ -96,3 +97,4 @@ public theorem topologicalKrullDim_biUnion_le [QuasiSober X] {ι : Type*} (t : F
   exact le_trans (topologicalKrullDim_le_of_subset Set.inter_subset_right) (hc i hi)
 
 end
+end Stacks

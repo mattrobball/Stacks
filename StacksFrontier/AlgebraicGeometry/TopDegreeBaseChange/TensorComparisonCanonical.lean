@@ -206,13 +206,13 @@ canonicity condition is discharged by
 `isHigherDirectImageTensorMap_higherDirectImageTensorMap`, so what remains of the conclusion is
 the invertibility of one named morphism. -/
 def topDirectImageTensorComparisonOfIsIso' [IsIso (higherDirectImageTensorMap f F G n)] :
-    { e : ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+    { e : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj
             ((Scheme.Modules.pullback f).obj G))) ≅
       (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨Y.toRingedSpace.presheaf, Y.toRingedSpace.IsSheaf⟩).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F)).obj G) //
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F)).obj G) //
       IsHigherDirectImageTensorMap f F G n e.inv } :=
   topDirectImageTensorComparisonOfIsIso f F G n (higherDirectImageTensorMap f F G n)
     (isHigherDirectImageTensorMap_higherDirectImageTensorMap f F G n)

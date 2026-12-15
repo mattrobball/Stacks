@@ -22,6 +22,7 @@ derivations (`comp_infOf`).
 * `AlgebraicGeometry.Stack.GroupoidLift.comp_infOf`: composition is addition.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -765,3 +766,4 @@ end Natural
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

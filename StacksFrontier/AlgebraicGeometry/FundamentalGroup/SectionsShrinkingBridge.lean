@@ -367,7 +367,7 @@ sections over `Y`. This is `bijective_restrictSection_nthOrderInclusion`, a cons
 argument of `exists_shrink_eq_of_restrict_eq` and `exists_section_on_open_of_bridge`, so it
 records that the two bridges can be fed. -/
 public theorem bijective_restrictSection_nthOrder_finiteEtale {Y : Scheme.{u}} (c : Y ⟶ S)
-    [IsClosedImmersion c] (V : FiniteEtaleOver S) (n : ℕ) :
+    [IsClosedImmersion c] (V : AlgebraicGeometry.FiniteEtaleOver S) (n : ℕ) :
     Function.Bijective
       (fun t : {t : nthOrderInfinitesimalNeighbourhood c n ⟶ V.left //
           t ≫ V.hom = nthOrderToBase c n} =>

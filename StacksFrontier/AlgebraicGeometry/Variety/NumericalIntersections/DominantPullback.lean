@@ -23,51 +23,53 @@ with `deg(f) = [R(Y) : R(X)]` the degree of [Stacks, Tag 02NY].
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {Y X : Scheme.{u}} (pY : Y ⟶ Spec (.of k))
-  (pX : X ⟶ Spec (.of k)) [IsProper pY] [IsProper pX] [IsIntegral Y] [IsIntegral X]
+variable (k : Type u) [Field k] {Y X : AlgebraicGeometry.Scheme.{u}} (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+  (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper pY] [AlgebraicGeometry.IsProper pX] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral X]
   (f : Y ⟶ X) (hf : f ≫ pX = pY) (d : ℕ)
 
 include hf
 
 /-- **[Stacks, Tag 0BET] for a dominant morphism of proper varieties of the same dimension.**
 `(f^*𝓛^d · Y) = deg(f) (𝓛^d · X)`. -/
-theorem selfIntersectionNumber_pullback_of_isDominant [IsDominant f] [LocallyOfFiniteType f]
+theorem selfIntersectionNumber_pullback_of_isDominant [AlgebraicGeometry.IsDominant f] [AlgebraicGeometry.LocallyOfFiniteType f]
     (hY : topologicalKrullDim Y = (d : WithBot ℕ∞)) (hX : topologicalKrullDim X = (d : WithBot ℕ∞))
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
-    selfIntersectionNumber k pY (𝟙 Y) d hY.le ((Scheme.Modules.pullback f).obj L) =
+    selfIntersectionNumber k pY (𝟙 Y) d hY.le ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L) =
       (degreeOver f : ℤ) * selfIntersectionNumber k pX (𝟙 X) d hX.le L := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
-  have hP : IsProper (𝟙 Y ≫ f) := isProper_comp_of_structureMap k pY pX f hf (𝟙 Y)
-  have : IsProper f := by
-    have : IsProper (f ≫ pX) := by rw [hf]; infer_instance
-    exact IsProper.of_comp f pX
-  have : Surjective (𝟙 Y ≫ f) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pX
+  have hP : AlgebraicGeometry.IsProper (𝟙 Y ≫ f) := isProper_comp_of_structureMap k pY pX f hf (𝟙 Y)
+  have : AlgebraicGeometry.IsProper f := by
+    have : AlgebraicGeometry.IsProper (f ≫ pX) := by rw [hf]; infer_instance
+    exact AlgebraicGeometry.IsProper.of_comp f pX
+  have : AlgebraicGeometry.Surjective (𝟙 Y ≫ f) := by
     rw [Category.id_comp]
     refine ⟨fun x => ?_⟩
-    have hx := (isDominant_iff f).mp ‹IsDominant f› x
+    have hx := (AlgebraicGeometry.isDominant_iff f).mp ‹AlgebraicGeometry.IsDominant f› x
     rwa [f.isClosedMap.isClosed_range.closure_eq] at hx
-  have : Surjective (𝟙 Y ≫ f).imageι := surjective_imageι (𝟙 Y ≫ f)
+  have : AlgebraicGeometry.Surjective (𝟙 Y ≫ f).imageι := surjective_imageι (𝟙 Y ≫ f)
   have : IsIso (𝟙 Y ≫ f).imageι :=
-    isIso_of_isClosedImmersion_of_surjective (𝟙 Y ≫ f).imageι
-  have : IsIntegral (𝟙 Y ≫ f).image := Stacks.Chow.isIntegral_image (𝟙 Y ≫ f)
-  have : IsProper (𝟙 Y ≫ f).toImage := Stacks.Chow.isProper_toImage (𝟙 Y ≫ f)
+    AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective (𝟙 Y ≫ f).imageι
+  have : AlgebraicGeometry.IsIntegral (𝟙 Y ≫ f).image := Stacks.Chow.isIntegral_image (𝟙 Y ≫ f)
+  have : AlgebraicGeometry.IsProper (𝟙 Y ≫ f).toImage := Stacks.Chow.isProper_toImage (𝟙 Y ≫ f)
   have hIm : topologicalKrullDim (𝟙 Y ≫ f).image = (d : WithBot ℕ∞) :=
     (IsHomeomorph.topologicalKrullDim_eq (𝟙 Y ≫ f).imageι
       (isHomeomorph_iff_isEmbedding_surjective.mpr
         ⟨(𝟙 Y ≫ f).imageι.isEmbedding, (𝟙 Y ≫ f).imageι.surjective⟩)).trans hX
   have hpull := intersectionNumber_pullback_eq_degreeOver_mul k pY pX f hf (𝟙 Y) d hY
     (fun _ : Fin d => L) hIm
-  have : IsDominant (𝟙 Y ≫ f).toImage := by
-    refine (isDominant_iff _).mpr (Function.Surjective.denseRange fun y => ?_)
+  have : AlgebraicGeometry.IsDominant (𝟙 Y ≫ f).toImage := by
+    refine (AlgebraicGeometry.isDominant_iff _).mpr (Function.Surjective.denseRange fun y => ?_)
     obtain ⟨a, ha⟩ := (𝟙 Y ≫ f).surjective ((𝟙 Y ≫ f).imageι y)
     refine ⟨a, imageι_injective (𝟙 Y ≫ f) ?_⟩
-    rw [← Scheme.Hom.comp_apply, Scheme.Hom.toImage_imageι, ha]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.toImage_imageι, ha]
   have hdeg : degreeOver f = degreeOver (𝟙 Y ≫ f).toImage :=
     degreeOver_eq_degreeOver_of_isIso f (𝟙 Y ≫ f).toImage (𝟙 Y ≫ f).imageι
       ((𝟙 Y ≫ f).toImage_imageι.trans (Category.id_comp f))
@@ -79,18 +81,18 @@ theorem selfIntersectionNumber_pullback_of_isDominant [IsDominant f] [LocallyOfF
 
 /-- **[Stacks, Tag 0BET] for a morphism which is not dominant.** If `X` is integral of dimension
 `d ≥ 1` and `f : Y ⟶ X` is not dominant, then `(f^*𝓛^d · Y) = 0`. -/
-theorem selfIntersectionNumber_pullback_eq_zero_of_not_isDominant (hf' : ¬ IsDominant f)
+theorem selfIntersectionNumber_pullback_eq_zero_of_not_isDominant (hf' : ¬ AlgebraicGeometry.IsDominant f)
     (hd0 : 0 < d) (hY : topologicalKrullDim Y ≤ (d : WithBot ℕ∞))
     (hX : topologicalKrullDim X = (d : WithBot ℕ∞))
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
-    selfIntersectionNumber k pY (𝟙 Y) d hY ((Scheme.Modules.pullback f).obj L) = 0 := by
-  have hP : IsProper (𝟙 Y ≫ f) := isProper_comp_of_structureMap k pY pX f hf (𝟙 Y)
+    selfIntersectionNumber k pY (𝟙 Y) d hY ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L) = 0 := by
+  have hP : AlgebraicGeometry.IsProper (𝟙 Y ≫ f) := isProper_comp_of_structureMap k pY pX f hf (𝟙 Y)
   set V : Set X := Set.range (𝟙 Y ≫ f).imageι with hV
   have hVc : IsClosed V := (𝟙 Y ≫ f).imageι.isClosedEmbedding.isClosed_range
   have hVne : V ≠ Set.univ := by
     intro h
     apply hf'
-    refine (isDominant_iff f).mpr ?_
+    refine (AlgebraicGeometry.isDominant_iff f).mpr ?_
     rw [DenseRange, Dense]
     intro x
     have hx : x ∈ V := h ▸ Set.mem_univ x
@@ -111,3 +113,4 @@ theorem selfIntersectionNumber_pullback_eq_zero_of_not_isDominant (hf' : ¬ IsDo
   exact intersectionNumber_pullback_eq_zero k pY pX f hf (𝟙 Y) d hY (fun _ => L) hlt
 
 end AlgebraicGeometry
+end Stacks

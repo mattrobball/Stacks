@@ -34,24 +34,26 @@ followed by the étale base change `U ×_S A ⟶ X ×_S A` of `u`, which is flat
 * [Stacks Project, Tag 0CTA](https://stacks.math.columbia.edu/tag/0CTA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For `x : X ⟶ S`, `y : Y ⟶ S` and `s : S' ⟶ S`, the scheme `(X ×_S S') ×_{S'} (Y ×_S S')` with
 its comparison map to `X ×_S Y` and its map to `S'` is the base change of `X ×_S Y` along `s`. -/
-theorem isPullback_pullbackProductLift {S S' X Y : Scheme.{u}} (x : X ⟶ S) (y : Y ⟶ S)
+theorem isPullback_pullbackProductLift {S S' X Y : AlgebraicGeometry.Scheme.{u}} (x : X ⟶ S) (y : Y ⟶ S)
     (s : S' ⟶ S) :
     IsPullback
       (pullback.lift
         (pullback.fst (pullback.snd x s) (pullback.snd y s) ≫ pullback.fst x s)
         (pullback.snd (pullback.snd x s) (pullback.snd y s) ≫ pullback.fst y s)
         (by simp only [Category.assoc, pullback.condition]
-            rw [← Category.assoc, pullback.condition, Category.assoc]) : _ ⟶ pullback x y)
+            rw [← Category.assoc, pullback.condition, Category.assoc]) : _ ⟶ Limits.pullback x y)
       (pullback.fst (pullback.snd x s) (pullback.snd y s) ≫ pullback.snd x s)
       (pullback.fst x y ≫ x) s := by
   refine IsPullback.paste_vert ?_ (IsPullback.of_hasPullback x s)
@@ -62,7 +64,7 @@ theorem isPullback_pullbackProductLift {S S' X Y : Scheme.{u}} (x : X ⟶ S) (y 
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -165,7 +167,7 @@ morphism from a scheme to an algebraic space over `S`, `A` a scheme flat over `S
 `κ : Y' ⟶ X ×_S A` be the base change of `X ×_S A ⟶ S` along a morphism of schemes `S' ⟶ S`.
 Then `W` and `Y'` are Tor independent over `X ×_S A`. -/
 theorem torIndependent_graph_baseChange {Xs Bs Wsp Y' : AlgebraicSpaces B S hS}
-    (Zs As Ys : BigFppfOver B S hS) [hAflat : Flat As.hom.hom]
+    (Zs As Ys : BigFppfOver B S hS) [hAflat : AlgebraicGeometry.Flat As.hom.hom]
     (u : yoneda.obj Zs ⟶ Xs.obj) (hu : IsEtale B S hS u) (jA : Zs ⟶ As)
     (pX : Bs ⟶ Xs) (pA : Bs.obj ⟶ yoneda.obj As)
     (hBs : IsPullback pX.hom pA ((isTerminal_yoneda_obj_base B S hS).from Xs.obj)
@@ -181,7 +183,7 @@ theorem torIndependent_graph_baseChange {Xs Bs Wsp Y' : AlgebraicSpaces B S hS}
   let s : (BigFppfOver.toScheme B S hS).obj Ys ⟶ S := Ys.hom.hom
   have hz : 𝟙 _ ≫ x = (BigFppfOver.toScheme B S hS).map jA ≫ y :=
     (Category.id_comp x).trans (congrArg (fun k => k.hom) (Over.w jA)).symm
-  have hP : B.Contains (pullback (pullback.snd x s) (pullback.snd y s)) :=
+  have hP : B.Contains (Limits.pullback (pullback.snd x s) (pullback.snd y s)) :=
     Scheme.size_pullback_lt _ _ (Scheme.size_pullback_lt x s Zs.left.property Ys.left.property)
       (Scheme.size_pullback_lt y s As.left.property Ys.left.property)
   have hsq := isPullback_pullbackProductLift x y s
@@ -219,3 +221,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

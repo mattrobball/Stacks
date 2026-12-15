@@ -96,7 +96,7 @@ a normalized dualizing complex over `𝒪_{X,x}`; moreover `e + dim(𝒪_{X,x}) 
 
 The shift is recorded through its effect on cohomology: `H^i(K)_x ≃ H^{i + e}(L)` for every `i`,
 where `L` is the normalized complex. -/
-structure HasNormalizedStalks {X : Scheme.{u}} [IsNoetherian X]
+structure HasNormalizedStalks {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     [HasDerivedCategory.{w} X.Modules] (K : DerivedCategory X.Modules) (n : ℕ) : Prop where
   /-- `n` is the dimension of `X`. -/
   dim_eq : topologicalKrullDim X = (n : WithBot ℕ∞)
@@ -106,14 +106,14 @@ structure HasNormalizedStalks {X : Scheme.{u}} [IsNoetherian X]
   point, is a normalized dualizing complex over the local ring. -/
   exists_normalized : ∀ x : X,
     ∃ (L : StandardDerivedCategory (X.presheaf.stalk x)) (e h : ℕ),
-      _root_.Dualizing.IsNormalizedDualizingComplex.{u, u} L ∧
+      Dualizing.IsNormalizedDualizingComplex.{u, u} L ∧
         topologicalKrullDim (closure ({x} : Set X)) = (e : WithBot ℕ∞) ∧
           ringKrullDim (X.presheaf.stalk x) = (h : WithBot ℕ∞) ∧ e + h ≤ n ∧
             ∀ i : ℤ, Nonempty
               (moduleStalkAtPoint ((DerivedCategory.homologyFunctor X.Modules i).obj K) x
                 ≃ₗ[X.presheaf.stalk x] standardHomology L (i + (e : ℤ)))
 
-variable {X : Scheme.{u}} [IsNoetherian X] [HasDerivedCategory.{w} X.Modules]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [HasDerivedCategory.{w} X.Modules]
   {K : DerivedCategory X.Modules} {n : ℕ}
 
 /-- **The two bounds at a point.** If the stalk of `H^i(K)` at `x` is nonzero, then the dimension
@@ -128,17 +128,17 @@ theorem exists_bounds_of_nontrivial_stalk_homology (hloc : HasNormalizedStalks K
   obtain ⟨L, e, h, hL, he, hh, hle, hiso⟩ := hloc.exists_normalized x
   obtain ⟨φ⟩ := hiso i
   have hnt := φ.toEquiv.nontrivial_congr.mp hx
-  have hbd := _root_.Dualizing.mem_Icc_of_nontrivial_homology L hL h hh (i + (e : ℤ)) hnt
+  have hbd := Dualizing.mem_Icc_of_nontrivial_homology L hL h hh (i + (e : ℤ)) hnt
   exact ⟨e, h, he, hh, hle, hbd.1, hbd.2⟩
 
 /-- A point in the support of `H^i(K)` forces `i ∈ {-n, …, 0}` and bounds the dimension of the
 closure of that point by `-i`. -/
 theorem mem_Icc_of_mem_supp_homology (hloc : HasNormalizedStalks K n) (i : ℤ) {x : X}
-    (hx : x ∈ _root_.SheafOfModules.supp
+    (hx : x ∈ SheafOfModules.supp
       ((DerivedCategory.homologyFunctor X.Modules i).obj K)) :
     i ∈ Set.Icc (-(n : ℤ)) 0 ∧
       topologicalKrullDim (closure ({x} : Set X)) ≤ ((Int.toNat (-i) : ℕ) : WithBot ℕ∞) := by
-  have hnt := (_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).mp hx
+  have hnt := (SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).mp hx
   obtain ⟨e, h, he, hh, hle, hlow, hhigh⟩ :=
     exists_bounds_of_nontrivial_stalk_homology hloc i x hnt
   refine ⟨⟨by omega, by omega⟩, ?_⟩
@@ -158,7 +158,7 @@ theorem mem_Icc_of_not_isZero_homology (hloc : HasNormalizedStalks K n) (i : ℤ
 /-- **Stacks Project, Tag 0AWN, part (2).** In the situation of [Stacks, Tag 0AWI] the support of
 `H^i(ω_X^•)` has dimension at most `-i`. -/
 theorem topologicalKrullDim_supp_homology_le (hloc : HasNormalizedStalks K n) (i : ℤ) :
-    topologicalKrullDim (_root_.SheafOfModules.supp
+    topologicalKrullDim (SheafOfModules.supp
         ((DerivedCategory.homologyFunctor X.Modules i).obj K)) ≤
       ((Int.toNat (-i) : ℕ) : WithBot ℕ∞) :=
   topologicalKrullDim_le_of_forall_closure
@@ -169,12 +169,12 @@ theorem topologicalKrullDim_supp_homology_le (hloc : HasNormalizedStalks K n) (i
 /-- The support of `H^{-n}(K)` is the set of points at which the dimension of the closure and the
 dimension of the local ring add up to `n`. -/
 theorem supp_homology_neg_eq_setOf (hloc : HasNormalizedStalks K n) :
-    _root_.SheafOfModules.supp
+    SheafOfModules.supp
         ((DerivedCategory.homologyFunctor X.Modules (-(n : ℤ))).obj K) =
       {x : X | topologicalKrullDim (closure ({x} : Set X)) +
         ringKrullDim (X.presheaf.stalk x) = (n : WithBot ℕ∞)} := by
   ext x
-  refine (_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).trans ?_
+  refine (SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).trans ?_
   change _ ↔ topologicalKrullDim (closure ({x} : Set X)) +
     ringKrullDim (X.presheaf.stalk x) = (n : WithBot ℕ∞)
   constructor
@@ -190,7 +190,7 @@ theorem supp_homology_neg_eq_setOf (hloc : HasNormalizedStalks K n) :
     have hdeg : -(n : ℤ) + (e : ℤ) = -(h : ℤ) := by omega
     refine φ.toEquiv.nontrivial_congr.mpr ?_
     rw [hdeg]
-    exact _root_.Dualizing.nontrivial_homology_neg_ringKrullDim L hL h hh
+    exact Dualizing.nontrivial_homology_neg_ringKrullDim L hL h hh
 
 /-- The support of `H^{-n}(K)` is the union of the irreducible components of dimension `n`, once
 the locus where the dimension of the closure and the dimension of the local ring add up to `n` is
@@ -199,7 +199,7 @@ theorem supp_homology_neg_eq_topDimensionalComponents (hloc : HasNormalizedStalk
     (hcomp : ∀ x : X, topologicalKrullDim (closure ({x} : Set X)) +
           ringKrullDim (X.presheaf.stalk x) = (n : WithBot ℕ∞) ↔
         x ∈ ⋃₀ {C ∈ irreducibleComponents X | topologicalKrullDim C = (n : WithBot ℕ∞)}) :
-    _root_.SheafOfModules.supp
+    SheafOfModules.supp
         ((DerivedCategory.homologyFunctor X.Modules (-(n : ℤ))).obj K) =
       ⋃₀ {C ∈ irreducibleComponents X | topologicalKrullDim C = (n : WithBot ℕ∞)} := by
   rw [supp_homology_neg_eq_setOf hloc]
@@ -208,14 +208,14 @@ theorem supp_homology_neg_eq_topDimensionalComponents (hloc : HasNormalizedStalk
 /-- **Serre's condition `(S₂)` for `H^{-n}(K)`.** If `K` has normalized stalks on `X` of
 dimension `n`, then `H^{-n}(K)` satisfies Serre's condition `(S₂)`. -/
 theorem sheafHasPropertySk_two_homology_neg (hloc : HasNormalizedStalks K n) :
-    SheafHasPropertySk X ((DerivedCategory.homologyFunctor X.Modules (-(n : ℤ))).obj K) 2 := by
+    AlgebraicGeometry.SheafHasPropertySk X ((DerivedCategory.homologyFunctor X.Modules (-(n : ℤ))).obj K) 2 := by
   intro x
   obtain ⟨L, e, h, hL, he, hh, hle, hiso⟩ := hloc.exists_normalized x
   obtain ⟨φ⟩ := hiso (-(n : ℤ))
   rcases eq_or_lt_of_le hle with heq | hlt
   · have hdeg : -(n : ℤ) + (e : ℤ) = -(h : ℤ) := by omega
     rw [hdeg] at φ
-    have hdepth := _root_.Dualizing.min_two_le_depth_canonicalModule h L hL hh
+    have hdepth := Dualizing.min_two_le_depth_canonicalModule h L hL hh
     rw [← Module.depth_eq_depth_of_linearEquiv _ φ] at hdepth
     have hsupp := (Module.supportDim_eq_of_equiv φ).trans_le
       ((Module.supportDim_le_ringKrullDim _ _).trans (le_of_eq hh))
@@ -227,7 +227,7 @@ theorem sheafHasPropertySk_two_homology_neg (hloc : HasNormalizedStalks K n) :
       rw [min_eq_right hcase] at hdepth
       exact WithBot.coe_le_coe.mpr hdepth
   · have hdeg : -(n : ℤ) + (e : ℤ) < -(h : ℤ) := by omega
-    have hzero := _root_.Dualizing.isZero_homology_of_lt_neg_ringKrullDim L hL h hh
+    have hzero := Dualizing.isZero_homology_of_lt_neg_ringKrullDim L hL h hh
       (-(n : ℤ) + (e : ℤ)) hdeg
     have hsubL := ModuleCat.isZero_iff_subsingleton.mp hzero
     have := (φ.toEquiv.subsingleton_congr).mpr hsubL
@@ -266,7 +266,7 @@ which `dim(closure {x}) + dim(𝒪_{X,x}) = dim(X)`. This is the intrinsic form 
 [Stacks, Tag 0AWN]. -/
 theorem supp_relativeDualizingModule_eq_setOf
     (hloc : HasNormalizedStalks (relativeDualizingComplex f hpush ωY).obj n) :
-    _root_.SheafOfModules.supp (relativeDualizingModule f hpush ωY) =
+    SheafOfModules.supp (relativeDualizingModule f hpush ωY) =
       {x : X | topologicalKrullDim (closure ({x} : Set X)) +
         ringKrullDim (X.presheaf.stalk x) = (n : WithBot ℕ∞)} := by
   rw [relativeDualizingModule_eq_homology f hpush ωY hloc.dim_eq]
@@ -293,7 +293,7 @@ theorem supp_relativeDualizingModule_eq_topDimensionalComponents
     (hcomp : ∀ x : X, topologicalKrullDim (closure ({x} : Set X)) +
           ringKrullDim (X.presheaf.stalk x) = (n : WithBot ℕ∞) ↔
         x ∈ ⋃₀ {C ∈ irreducibleComponents X | topologicalKrullDim C = (n : WithBot ℕ∞)}) :
-    _root_.SheafOfModules.supp (relativeDualizingModule f hpush ωY) =
+    SheafOfModules.supp (relativeDualizingModule f hpush ωY) =
       ⋃₀ {C ∈ irreducibleComponents X | topologicalKrullDim C = (n : WithBot ℕ∞)} := by
   rw [relativeDualizingModule_eq_homology f hpush ωY hloc.dim_eq]
   exact supp_homology_neg_eq_topDimensionalComponents hloc hcomp

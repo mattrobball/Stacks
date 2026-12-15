@@ -35,14 +35,16 @@ the form in which a geometric construction can supply it.
 * [Stacks Project, Tag 04WI](https://stacks.math.columbia.edu/tag/04WI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.PullbackAdjunction
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type u₂} [Category.{v₂} 𝒟]
-  {𝒮 : Type u₃} [Category.{v₃} 𝒮] {𝒯 : Type u₄} [Category.{v₄} 𝒯]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒟 : Type u₂} [CategoryTheory.Category.{v₂} 𝒟]
+  {𝒮 : Type u₃} [CategoryTheory.Category.{v₃} 𝒮] {𝒯 : Type u₄} [CategoryTheory.Category.{v₄} 𝒯]
 
 variable (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟)
 
@@ -51,14 +53,14 @@ of `𝒮` lies over.** The structure morphism of the presentation is the given m
 followed by the transport comparing the image of the domain with the morphism of `𝒞`. -/
 theorem comp_map_eqToHom_of_isHomLift {x₁ x₀ : 𝒮} {e : x₁ ⟶ x₀} {W : 𝒞} {dd : W ⟶ p.obj x₀}
     (he : p.IsHomLift dd e) {V₁ : 𝒟} (χ : V₁ ⟶ u.obj W) :
-    (χ ≫ u.map (eqToHom (IsHomLift.domain_eq p dd e).symm)) ≫ (p ⋙ u).map e =
+    (χ ≫ u.map (CategoryTheory.eqToHom (CategoryTheory.IsHomLift.domain_eq p dd e).symm)) ≫ (p ⋙ u).map e =
       χ ≫ u.map dd := by
-  have hd : p.obj x₁ = W := IsHomLift.domain_eq p dd e
-  have hc : p.obj x₀ = p.obj x₀ := IsHomLift.codomain_eq p dd e
-  have hfac : p.map e = eqToHom hd ≫ dd ≫ eqToHom hc.symm := IsHomLift.fac' p dd e
-  rw [Functor.comp_map, hfac]
-  rw [eqToHom_refl _ hc.symm]
-  simp [eqToHom_map]
+  have hd : p.obj x₁ = W := CategoryTheory.IsHomLift.domain_eq p dd e
+  have hc : p.obj x₀ = p.obj x₀ := CategoryTheory.IsHomLift.codomain_eq p dd e
+  have hfac : p.map e = CategoryTheory.eqToHom hd ≫ dd ≫ CategoryTheory.eqToHom hc.symm := CategoryTheory.IsHomLift.fac' p dd e
+  rw [CategoryTheory.Functor.comp_map, hfac]
+  rw [CategoryTheory.eqToHom_refl _ hc.symm]
+  simp [CategoryTheory.eqToHom_map]
 
 variable (q : 𝒯 ⥤ 𝒟) [q.IsFibered] (F : 𝒮 ⥤ 𝒯) (hF : F ⋙ q = p ⋙ u)
 
@@ -69,8 +71,8 @@ omit [q.IsFibered] in
 object of `𝒟` the domain is known to lie over. -/
 theorem exists_isHomLift_of_obj_eq {z : 𝒯} {V : 𝒟} (hz : q.obj z = V) {y : 𝒮} (Θ : z ⟶ F.obj y) :
     ∃ ψ : V ⟶ u.obj (p.obj y), q.IsHomLift ψ Θ := by
-  refine ⟨eqToHom hz.symm ≫ q.map Θ ≫ eqToHom (Functor.congr_obj hF y),
-    IsHomLift.of_fac' q _ Θ hz (Functor.congr_obj hF y) ?_⟩
+  refine ⟨CategoryTheory.eqToHom hz.symm ≫ q.map Θ ≫ CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hF y),
+    CategoryTheory.IsHomLift.of_fac' q _ Θ hz (CategoryTheory.Functor.congr_obj hF y) ?_⟩
   simp
 
 variable (hFsc : ∀ {x y : 𝒮} (α : x ⟶ y), p.IsStronglyCartesian (p.map α) α →
@@ -87,7 +89,7 @@ The chosen pullback `φ^* F(x₀)` is one such strongly cartesian morphism, and
 `CategoryTheory.PullbackAdjunction.exists_iso_leftToRightMap` identifies the morphism of chosen
 pullbacks induced by the resulting presentation with the restriction produced by the
 hypothesis. -/
-theorem hfull_of_core (K : GrothendieckTopology 𝒟)
+theorem hfull_of_core (K : CategoryTheory.GrothendieckTopology 𝒟)
     (hcore : ∀ (x₀ y : 𝒮) (V : 𝒟) (φ : V ⟶ u.obj (p.obj x₀)) (z : 𝒯) (μ : z ⟶ F.obj x₀),
       q.IsStronglyCartesian φ μ → ∀ Θ : z ⟶ F.obj y,
       ∃ T ∈ K V, ∀ ⦃V₁ : 𝒟⦄ ⦃β : V₁ ⟶ V⦄, T.arrows β →
@@ -96,12 +98,12 @@ theorem hfull_of_core (K : GrothendieckTopology 𝒟)
           stronglyCartesianOver p e ∧ φ₁ ≫ (p ⋙ u).map e = β ≫ φ ∧
             q.IsStronglyCartesian φ₁ μ₁ ∧ q.IsHomLift β ν ∧
             ν ≫ μ = μ₁ ≫ F.map e ∧ ν ≫ Θ = μ₁ ≫ F.map α)
-    (Z : Comma (𝟭 𝒟) (p ⋙ u)) {y : 𝒮} (Θ : leftToRightObj p u q F hF Z ⟶ F.obj y) :
+    (Z : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)) {y : 𝒮} (Θ : leftToRightObj p u q F hF Z ⟶ F.obj y) :
     ∃ T ∈ K Z.left, ∀ ⦃V₁ : 𝒟⦄ ⦃β : V₁ ⟶ Z.left⦄, T.arrows β →
       ∃ (x₁ : 𝒮) (e : x₁ ⟶ Z.right) (φ₁ : V₁ ⟶ u.obj (p.obj x₁))
         (_ : stronglyCartesianOver p e) (hw : φ₁ ≫ (p ⋙ u).map e = β ≫ Z.hom) (α : x₁ ⟶ y),
         leftToRightHom p u q F hF (commaHomOf p u Z e β φ₁ hw) ≫ Θ =
-          leftToRightMap p u q F hF (Comma.mk V₁ x₁ φ₁) ≫ F.map α := by
+          leftToRightMap p u q F hF (CategoryTheory.Comma.mk V₁ x₁ φ₁) ≫ F.map α := by
   obtain ⟨T, hT, hspec⟩ := hcore Z.right y Z.left Z.hom (leftToRightObj p u q F hF Z)
     (leftToRightMap p u q F hF Z) (leftToRightMap_isStronglyCartesian p u q F hF Z) Θ
   refine ⟨T, hT, ?_⟩
@@ -110,10 +112,11 @@ theorem hfull_of_core (K : GrothendieckTopology 𝒟)
   obtain ⟨ι, hιμ, hιν⟩ := exists_iso_leftToRightMap p u q F hF Z e β φ₁ hw hμ₁ hν hfacν
   refine ⟨x₁, e, φ₁, hsc, hw, α, ?_⟩
   refine Eq.trans (congrArg (fun t => t ≫ Θ) hιν.symm) ?_
-  refine Eq.trans (Category.assoc ι ν Θ) ?_
+  refine Eq.trans (CategoryTheory.Category.assoc ι ν Θ) ?_
   refine Eq.trans (congrArg (fun t => ι ≫ t) hΘ) ?_
-  exact (Category.assoc ι μ₁ (F.map α)).symm.trans (congrArg (fun t => t ≫ F.map α) hιμ)
+  exact (CategoryTheory.Category.assoc ι μ₁ (F.map α)).symm.trans (congrArg (fun t => t ≫ F.map α) hιμ)
 
 end CategoryTheory.PullbackAdjunction
 
 end
+end Stacks

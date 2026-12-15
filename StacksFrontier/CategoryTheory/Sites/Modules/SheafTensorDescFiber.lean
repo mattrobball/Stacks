@@ -22,11 +22,13 @@ coefficients `ℱ_ρ ⊗ ℱ_{ρ^∨} → ℤ/ℓ^kℤ` of the purity half of
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Limits Opposite Functor
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Limits Opposite Functor
 
 universe w' w v₁ u₁ u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Type u} [CommRing R]
   (Φ : J.Point.{w'}) [LocallySmall.{w'} C]
@@ -34,7 +36,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : T
   [∀ X : ModuleCat.{max w u} R, PreservesFilteredColimitsOfSize.{w', w'} (tensorLeft X)]
   [∀ X : ModuleCat.{max w u} R, PreservesFilteredColimitsOfSize.{w', w'} (tensorRight X)]
 
-attribute [local instance] monoidalCategory
+attribute [local instance] Sheaf.monoidalCategory
 
 variable [(J.W (A := ModuleCat.{max w u} R)).IsMonoidal] [HasWeakSheafify J (ModuleCat.{max w u} R)]
 
@@ -92,7 +94,7 @@ theorem toPresheafFiber_tensorHom_μ_sheafFiber_map_tensorDesc
           (Category.id_comp _)
     have h2 : Φ.sheafFiber.map (OplaxMonoidal.δ L F.obj G.obj) ≫
         Φ.sheafFiber.map (LaxMonoidal.μ L F.obj G.obj) = 𝟙 _ := by
-      rw [← Φ.sheafFiber.map_comp, Monoidal.δ_μ, Functor.map_id]
+      rw [← Φ.sheafFiber.map_comp, Monoidal.δ_μ, CategoryTheory.Functor.map_id]
     have h3 : e.inv.app (F.obj ⊗ G.obj) ≫ Φ.sheafFiber.map (L.map (presheafTensorDesc β hβ)) =
         Φ.presheafFiber.map (presheafTensorDesc β hβ) ≫ e.inv.app H.obj := hnat.symm
     rw [← LaxMonoidal.μ_natural_assoc, hμ]
@@ -118,3 +120,4 @@ theorem sheafFiber_tensorDesc_tmul {F G H : Sheaf J (ModuleCat.{max w u} R)}
     (toPresheafFiber_tensorHom_μ_sheafFiber_map_tensorDesc Φ β hβ U x) (a ⊗ₜ b)
 
 end CategoryTheory.Sheaf
+end Stacks

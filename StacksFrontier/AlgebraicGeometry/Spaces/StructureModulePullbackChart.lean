@@ -79,15 +79,17 @@ it mentions one spelling only.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 attribute [local instance] isContinuous_smallBaseChange
@@ -157,7 +159,7 @@ theorem modulePushforwardChartIso_structureModuleFMap_app (f : X ⟶ Y)
     (SheafOfModules.unit (structureRingSheaf B S hS Y))
     (structureModuleFMap B S hS f) V z) ?_
   exact congrArg (fun m ↦ ((forget₂ CommRingCat.{u} RingCat.{u}).map
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op)) z)
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op)) z)
     (chartBaseChangeMap_smallBaseChangeIndex B S hS f hf V)
 
 /-- **The transpose of the canonical map `f^*𝒪_Y ⟶ 𝒪_X`, read through the identification of the
@@ -174,7 +176,7 @@ theorem modulePushforwardChartIso_structureModuleFMap (f : X ⟶ Y)
       SheafOfModules.unitToPushforwardObjUnit (smallBaseChangeSharp B S hS f hf) := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext (fun W ↦ ModuleCat.hom_ext
     (LinearMap.ext (fun z ↦ ?_))))
-  refine Eq.trans (SheafOfModules.comp_val_app_apply
+  refine Eq.trans (Root.SheafOfModules.comp_val_app_apply
     ((modulePushforwardHomEquiv B S hS f (SheafOfModules.unit (structureRingSheaf B S hS X))
         (SheafOfModules.unit (structureRingSheaf B S hS Y))).symm
       (structureModuleFMap B S hS f))
@@ -242,7 +244,7 @@ theorem structureModulePullbackMap_eq_modulePullbackChartIso_comp (f : X ⟶ Y)
           (SheafOfModules.unit (structureRingSheaf B S hS Y)) ≫
         SheafOfModules.pullbackObjUnitToUnit (smallBaseChangeSharp B S hS f hf) := by
   rw [modulePullbackChartIso_eq B S hS f hf]
-  exact Adjunction.eq_leftAdjointUniq_hom_app_comp
+  exact CategoryTheory.Adjunction.eq_leftAdjointUniq_hom_app_comp
     ((modulePullbackAdjunction B S hS f).ofNatIsoRight (modulePushforwardChartIso B S hS f hf))
     (smallBaseChangeModulePullbackAdjunction B S hS f hf)
     (SheafOfModules.unit (structureRingSheaf B S hS Y))
@@ -253,3 +255,4 @@ theorem structureModulePullbackMap_eq_modulePullbackChartIso_comp (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

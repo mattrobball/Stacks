@@ -33,15 +33,17 @@ changes is Tor independent from `Z'` over the fibre product `X' ×_{S'} Y'`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The fibre product of two base changes along `s : S ⟶ S'`, compared with the fibre product
 of `X' ×_{S'} Y'` and `X' ×_{S'} S` over `X'`. -/
-private noncomputable def pullbackProductIsoPullbackFst {S S' X' Y' : Scheme.{u}}
+private noncomputable def pullbackProductIsoPullbackFst {S S' X' Y' : AlgebraicGeometry.Scheme.{u}}
     (x : X' ⟶ S') (y : Y' ⟶ S') (s : S ⟶ S') :
     pullback (pullback.snd x s) (pullback.snd y s) ≅
       pullback (pullback.fst x y) (pullback.fst x s) := by
@@ -179,7 +181,7 @@ private noncomputable def tensorLeftExtendRestrictIso
 
 /-- An additive functor preserving homology carries exactness at an index to exactness at that
 index. -/
-private alias exactAt_mapHomologicalComplex := _root_.exactAt_mapHomologicalComplex
+private alias exactAt_mapHomologicalComplex := Stacks.exactAt_mapHomologicalComplex
 
 /-- Vanishing of the higher Tor modules of an extension of scalars against a flat algebra: if
 `A → B` and `A → D` are flat and `B → D` is an `A`-algebra map, then
@@ -270,10 +272,10 @@ over the base and of the upper-left object over the lower-left object implies th
 independence after arbitrary base change. -/
 @[stacks 0CTA]
 theorem torIndependent_pullback_product_of_flat
-    {S S' X' Y' Z' : Scheme.{u}}
+    {S S' X' Y' Z' : AlgebraicGeometry.Scheme.{u}}
     (s : S ⟶ S') (x : X' ⟶ S') (y : Y' ⟶ S')
     (zx : Z' ⟶ X') (zy : Z' ⟶ Y') (hz : zx ≫ x = zy ≫ y)
-    [Flat y] [Flat zx] :
+    [AlgebraicGeometry.Flat y] [AlgebraicGeometry.Flat zx] :
     let _X := pullback x s
     let _Y := pullback y s
     let P := pullback (pullback.snd x s) (pullback.snd y s)
@@ -351,15 +353,15 @@ theorem torIndependent_pullback_product_of_flat
   let : Algebra B0 D0 :=
     ((eqToHom (congrArg P'.presheaf.stalk hqZ) ≫ zToP'.stalkMap z).hom).toAlgebra
   have hxTower : (algebraMap B0 D0).comp (algebraMap R0 B0) = algebraMap R0 D0 := by
-    have hpointf := Scheme.Hom.stalkMap_congr_point (pullback.fst x y)
+    have hpointf := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_point (pullback.fst x y)
       (pX.base q) (zToP'.base z) hqZ
     rw [stalkCongr_of_eq P'.presheaf hqZ,
       stalkCongr_of_eq X'.presheaf (congrArg (pullback.fst x y).base hqZ)] at hpointf
-    have hpointcomp := Scheme.Hom.stalkMap_congr_hom
+    have hpointcomp := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom
       (zToP' ≫ pullback.fst x y) zx hzmap z
     rw [stalkCongr_of_eq X'.presheaf
       (congrArg (fun k : Z' ⟶ X' => k.base z) hzmap)] at hpointcomp
-    rw [Scheme.Hom.stalkMap_comp] at hpointcomp
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hpointcomp
     change (zToP'.stalkMap z).hom.comp
         ((eqToHom (congrArg P'.presheaf.stalk hqZ)).hom.comp
           ((pullback.fst x y).stalkMap (qP.base q)).hom) =
@@ -407,13 +409,13 @@ theorem torIndependent_pullback_product_of_flat
   let : Algebra B0 T := Algebra.TensorProduct.leftAlgebra
   let : Algebra R0 T := inferInstance
   let : IsScalarTower R0 B0 T := IsScalarTower.of_algebraMap_eq' rfl
-  let : Flat (pullback.fst x y) := by infer_instance
-  have hBflat : RingHom.Flat (algebraMap R0 B0) := Flat.stalkMap (pullback.fst x y) (qP.base q)
+  let : AlgebraicGeometry.Flat (pullback.fst x y) := by infer_instance
+  have hBflat : RingHom.Flat (algebraMap R0 B0) := AlgebraicGeometry.Flat.stalkMap (pullback.fst x y) (qP.base q)
   have hDflat : RingHom.Flat (algebraMap R0 D0) := by
     change RingHom.Flat ((zx.stalkMap z).hom.comp
       (eqToHom (congrArg X'.presheaf.stalk hxpt')).hom)
     exact RingHom.Flat.comp
-      (.of_bijective (ConcreteCategory.bijective_of_isIso _)) (Flat.stalkMap zx z)
+      (.of_bijective (ConcreteCategory.bijective_of_isIso _)) (AlgebraicGeometry.Flat.stalkMap zx z)
   have hT : Algebra.TorIndependent B0 T D0 := by
     rw [Algebra.torIndependent_iff]
     intro i hi
@@ -462,8 +464,8 @@ theorem torIndependent_pullback_product_of_flat
     rw [hmapBC]
     change eStalkIso.hom.hom ((qP.stalkMap q).hom a) =
       ((pToP'.stalkMap p).hom (eRHom.hom a))
-    have hmap := Scheme.Hom.stalkMap_comp e.hom qP p
-    have hcmp := Scheme.Hom.stalkMap_congr_hom (e.hom ≫ qP) pToP' heP' p
+    have hmap := AlgebraicGeometry.Scheme.Hom.stalkMap_comp e.hom qP p
+    have hcmp := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (e.hom ≫ qP) pToP' heP' p
     rw [stalkCongr_of_eq] at hcmp
     rotate_left
     · exact hqP
@@ -492,3 +494,4 @@ theorem torIndependent_pullback_product_of_flat
     (P.presheaf.stalk p) D0).mp hresult
 
 end AlgebraicGeometry
+end Stacks

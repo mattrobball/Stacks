@@ -104,15 +104,17 @@ Stacks 0AP4 as `hglueing`.
 * [Stacks Project, Tag 023G](https://stacks.math.columbia.edu/tag/023G)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct
 
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R A C : Type u} [CommRing R] [CommRing A] [CommRing C] [Algebra R A] [Algebra A C]
     [Algebra R C] [IsScalarTower R A C] {P Q Q₃ : CommRingCat.{u}}
@@ -337,19 +339,20 @@ theorem exists_cocycleDiagram_of_algebra (R A : Type u) [CommRing R] [CommRing A
 end ModuleCat
 
 namespace AlgebraicGeometry.DescentDatum
+open scoped _root_.AlgebraicGeometry
 
 section StepFour
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (E : Set D.over.left)
-    [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-    [Algebra ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-    [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (E : Set D.over.left)
+    [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+    [Algebra ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+    [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
     (hRA : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) = f.appTop)
-    (hRC : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E)) =
-      (D.over.hom ≫ f).appTop ≫ D.over.left.topToSubset E)
-    (hAC : CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)) =
-      D.over.hom.appTop ≫ D.over.left.topToSubset E)
-    [IsAffine S] [IsAffine X] [Flat f] [QuasiSeparatedSpace D.over.left]
+    (hRC : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) =
+      (D.over.hom ≫ f).appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E))
+    (hAC : CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) =
+      D.over.hom.appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E))
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f] [QuasiSeparatedSpace D.over.left]
     {I : Type u} [Nonempty I] (U : I → D.over.left.Opens)
     (hU : ∀ i, IsCompact (U i : Set D.over.left)) (hE : E = ⋂ i, (U i : Set D.over.left))
     (h₁ : (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E) ⊆
@@ -357,9 +360,9 @@ variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (E : Set D.over.l
     (h₂ : (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) ⊆
       ⇑D.transitionPullbackIso.inv ⁻¹' (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E))
 
-omit [Algebra ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-  [Algebra ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-  [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)] in
+omit [Algebra ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+  [Algebra ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+  [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))] in
 include hRA hU hE in
 /-- **The third instance of Stacks 0APJ needed by step 4 of the proof of
 [Stacks, Tag 0APK](https://stacks.math.columbia.edu/tag/0APK).**  For `f : X ⟶ S` flat between
@@ -382,41 +385,41 @@ theorem isPushout_algebraMap_transitionTargetBaseChange :
     IsPushout (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)))
       (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) ≫
         (pullback.fst f (D.over.hom ≫ f)).appTop ≫
-          (pullback f (D.over.hom ≫ f)).topToSubset
-            (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E))
-      ((pullback.snd (pullback.fst f (D.over.hom ≫ f) ≫ f) f).appTop ≫
-        (pullback (pullback.fst f (D.over.hom ≫ f) ≫ f) f).topToSubset
-          (⇑(pullback.fst (pullback.fst f (D.over.hom ≫ f) ≫ f) f) ⁻¹'
+          (AlgebraicGeometry.Scheme.topToSubset (pullback f (D.over.hom ≫ f))
             (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)))
+      ((pullback.snd (pullback.fst f (D.over.hom ≫ f) ≫ f) f).appTop ≫
+        (AlgebraicGeometry.Scheme.topToSubset (pullback (pullback.fst f (D.over.hom ≫ f) ≫ f) f)
+          (⇑(pullback.fst (pullback.fst f (D.over.hom ≫ f) ≫ f) f) ⁻¹'
+            (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E))))
       (Scheme.sectionsRingOnSubsetMap (pullback.fst (pullback.fst f (D.over.hom ≫ f) ≫ f) f)
         (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)
         (⇑(pullback.fst (pullback.fst f (D.over.hom ≫ f) ≫ f) f) ⁻¹'
           (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)) (Set.Subset.refl _)) := by
-  have _hqs : QuasiSeparatedSpace ((pullback f (D.over.hom ≫ f) : Scheme.{u}) : Type u) :=
-    quasiSeparatedSpace_of_quasiSeparated (pullback.snd f (D.over.hom ≫ f))
+  have _hqs : QuasiSeparatedSpace ((pullback f (D.over.hom ≫ f) : AlgebraicGeometry.Scheme.{u}) : Type u) :=
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.snd f (D.over.hom ≫ f))
   have hπ : IsPullback (pullback.fst (pullback.fst f (D.over.hom ≫ f) ≫ f) f)
       (pullback.snd (pullback.fst f (D.over.hom ≫ f) ≫ f) f)
       (pullback.fst f (D.over.hom ≫ f) ≫ f) f := IsPullback.of_hasPullback _ _
   obtain ⟨U', hU'eq⟩ : ∃ U' : I → (pullback f (D.over.hom ≫ f)).Opens,
       ∀ i, U' i = (pullback.snd f (D.over.hom ≫ f)) ⁻¹ᵁ (U i) :=
     ⟨fun i => (pullback.snd f (D.over.hom ≫ f)) ⁻¹ᵁ (U i), fun _ => rfl⟩
-  have hU'c : ∀ i, IsCompact (U' i : Set ↥(pullback f (D.over.hom ≫ f) : Scheme.{u})) := fun i => by
+  have hU'c : ∀ i, IsCompact (U' i : Set ↥(pullback f (D.over.hom ≫ f) : AlgebraicGeometry.Scheme.{u})) := fun i => by
     rw [hU'eq]
-    exact QuasiCompact.isCompact_preimage (f := pullback.snd f (D.over.hom ≫ f)) _
+    exact AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := pullback.snd f (D.over.hom ≫ f)) _
       (U i).isOpen (hU i)
   have hE' : (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) =
-      ⋂ i, (U' i : Set ↥(pullback f (D.over.hom ≫ f) : Scheme.{u})) := by
+      ⋂ i, (U' i : Set ↥(pullback f (D.over.hom ≫ f) : AlgebraicGeometry.Scheme.{u})) := by
     rw [hE, Set.preimage_iInter]
     exact Set.iInter_congr fun i => by rw [hU'eq]; rfl
   have hpush := (isPushout_sectionsRingOnSubsetMap_of_flat_of_isAffine hπ _ hU'c
     (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) hE').flip
   rw [hRA]
   have hcomp : (pullback.fst f (D.over.hom ≫ f) ≫ f).appTop ≫
-      (pullback f (D.over.hom ≫ f)).topToSubset (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)
+      (AlgebraicGeometry.Scheme.topToSubset (pullback f (D.over.hom ≫ f)) (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E))
       = f.appTop ≫ (pullback.fst f (D.over.hom ≫ f)).appTop ≫
-        (pullback f (D.over.hom ≫ f)).topToSubset
-          (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) := by
-    rw [Scheme.Hom.comp_appTop, Category.assoc]
+        (AlgebraicGeometry.Scheme.topToSubset (pullback f (D.over.hom ≫ f))
+          (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)) := by
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc]
   rw [← hcomp]
   exact hpush
 
@@ -446,26 +449,26 @@ Geometrically `Λ` is restriction along `(x₁, v, x₂) ↦ (x₂, x₁ · v)` 
 two compatibilities of `Φ` with `Γ(X, ⊤) ⊗_{Γ(S, ⊤)} Γ(X, ⊤)`. -/
 theorem unitCoassoc_descentAlgebraTransition
     {Q₃ : CommRingCat.{u}} {i₃ : CommRingCat.of ↥Γ(X, ⊤) ⟶ Q₃}
-    {j₃ : (pullback f (D.over.hom ≫ f)).sectionsRingOnSubset
-        (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) ⟶ Q₃}
+    {j₃ : (AlgebraicGeometry.Scheme.sectionsRingOnSubset (pullback f (D.over.hom ≫ f))
+        (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)) ⟶ Q₃}
     (hQ₃ : IsPushout (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)))
       (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) ≫
         (pullback.fst f (D.over.hom ≫ f)).appTop ≫
-          (pullback f (D.over.hom ≫ f)).topToSubset
-            (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)) i₃ j₃)
-    {Λ Λ' : (pullback f (D.over.hom ≫ f)).sectionsRingOnSubset
-        (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) ⟶ Q₃}
+          (AlgebraicGeometry.Scheme.topToSubset (pullback f (D.over.hom ≫ f))
+            (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E))) i₃ j₃)
+    {Λ Λ' : (AlgebraicGeometry.Scheme.sectionsRingOnSubset (pullback f (D.over.hom ≫ f))
+        (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)) ⟶ Q₃}
     (hΛ₁ : ((pullback.fst f (D.over.hom ≫ f)).appTop ≫
-        (pullback f (D.over.hom ≫ f)).topToSubset
-          (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)) ≫ Λ = i₃)
+        (AlgebraicGeometry.Scheme.topToSubset (pullback f (D.over.hom ≫ f))
+          (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E))) ≫ Λ = i₃)
     (hΛ₂ : Scheme.sectionsRingOnSubsetMap (pullback.snd f (D.over.hom ≫ f)) E
         (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) (Set.Subset.refl _) ≫ Λ =
       (Scheme.sectionsRingOnSubsetMap (pullback.fst (D.over.hom ≫ f) f) E
           (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E) (Set.Subset.refl _) ≫
         (D.transitionSectionsIso E h₁ h₂).hom) ≫ j₃)
     (hΛ₁' : ((pullback.fst f (D.over.hom ≫ f)).appTop ≫
-        (pullback f (D.over.hom ≫ f)).topToSubset
-          (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)) ≫ Λ' = i₃)
+        (AlgebraicGeometry.Scheme.topToSubset (pullback f (D.over.hom ≫ f))
+          (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E))) ≫ Λ' = i₃)
     (hΛ₂' : Scheme.sectionsRingOnSubsetMap (pullback.snd f (D.over.hom ≫ f)) E
         (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) (Set.Subset.refl _) ≫ Λ' =
       Scheme.sectionsRingOnSubsetMap (pullback.snd f (D.over.hom ≫ f)) E
@@ -476,14 +479,14 @@ theorem unitCoassoc_descentAlgebraTransition
       (Scheme.sectionsRingOnSubsetMap (pullback.fst (D.over.hom ≫ f) f) E
           (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E) (Set.Subset.refl _) ≫
         (D.transitionSectionsIso E h₁ h₂).hom) ≫ Λ') :
-    ∀ c : ↥(D.over.left.sectionsRingOnSubset E),
+    ∀ c : ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)),
       LinearMap.lTensor ↥Γ(X, ⊤)
           (ModuleCat.algebraUnitTransition ↥Γ(S, ⊤) ↥Γ(X, ⊤) _
             (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂))
           (ModuleCat.algebraUnitTransition ↥Γ(S, ⊤) ↥Γ(X, ⊤) _
             (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂) c) =
         LinearMap.lTensor ↥Γ(X, ⊤)
-          (TensorProduct.mk ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E) 1)
+          (TensorProduct.mk ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)) 1)
           (ModuleCat.algebraUnitTransition ↥Γ(S, ⊤) ↥Γ(X, ⊤) _
             (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂) c) :=
   ModuleCat.unitCoassoc_algebraTransitionOfPushout
@@ -498,7 +501,7 @@ end StepFour
 
 section Residue
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
 
 /-- **The residue of [Stacks, Tag 0APK](https://stacks.math.columbia.edu/tag/0APK) over an affine
 base, with the coassociativity obligation replaced by a cocycle diagram.**  Let `f : X ⟶ S` be a
@@ -530,17 +533,17 @@ only `Λ`, `Λ'` and their five equations.
 **This is not Stacks 0APK and carries no tag.**  It is a reduction: a statement with four
 hypotheses which no declaration of this repository discharges. -/
 theorem isEffective_of_cocycleDiagram_of_legs_of_restrictOpen
-    [IsAffine S] [IsAffine X] [Flat f] [Surjective f] [QuasiCompact f]
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.QuasiCompact f]
     [IsIndQuasiAffineHom D.over.hom]
     (hcocycle : ∀ (E : Set D.over.left)
-      [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-      [Algebra ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-      [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
+      [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+      [Algebra ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+      [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
       (_hRA : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) = f.appTop)
-      (_hRC : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E)) =
-        (D.over.hom ≫ f).appTop ≫ D.over.left.topToSubset E)
-      (_hAC : CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)) =
-        D.over.hom.appTop ≫ D.over.left.topToSubset E)
+      (_hRC : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) =
+        (D.over.hom ≫ f).appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E))
+      (_hAC : CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) =
+        D.over.hom.appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E))
       [QuasiSeparatedSpace D.over.left] {I : Type u} [Nonempty I] (U : I → D.over.left.Opens)
       (_hU : ∀ i, IsCompact (U i : Set D.over.left))
       (_hE : E = ⋂ i, (U i : Set D.over.left))
@@ -549,24 +552,24 @@ theorem isEffective_of_cocycleDiagram_of_legs_of_restrictOpen
       (h₂ : (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) ⊆
         ⇑D.transitionPullbackIso.inv ⁻¹' (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E)),
       ∃ (Q₃ : CommRingCat.{u}) (i₃ : CommRingCat.of ↥Γ(X, ⊤) ⟶ Q₃)
-        (j₃ Λ Λ' : (pullback f (D.over.hom ≫ f)).sectionsRingOnSubset
-          (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) ⟶ Q₃),
+        (j₃ Λ Λ' : (AlgebraicGeometry.Scheme.sectionsRingOnSubset (pullback f (D.over.hom ≫ f))
+          (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)) ⟶ Q₃),
         IsPushout (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)))
             (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) ≫
               (pullback.fst f (D.over.hom ≫ f)).appTop ≫
-                (pullback f (D.over.hom ≫ f)).topToSubset
-                  (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)) i₃ j₃ ∧
+                (AlgebraicGeometry.Scheme.topToSubset (pullback f (D.over.hom ≫ f))
+                  (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E))) i₃ j₃ ∧
           ((pullback.fst f (D.over.hom ≫ f)).appTop ≫
-            (pullback f (D.over.hom ≫ f)).topToSubset
-              (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)) ≫ Λ = i₃ ∧
+            (AlgebraicGeometry.Scheme.topToSubset (pullback f (D.over.hom ≫ f))
+              (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E))) ≫ Λ = i₃ ∧
           Scheme.sectionsRingOnSubsetMap (pullback.snd f (D.over.hom ≫ f)) E
               (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) (Set.Subset.refl _) ≫ Λ =
             (Scheme.sectionsRingOnSubsetMap (pullback.fst (D.over.hom ≫ f) f) E
                 (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E) (Set.Subset.refl _) ≫
               (D.transitionSectionsIso E h₁ h₂).hom) ≫ j₃ ∧
           ((pullback.fst f (D.over.hom ≫ f)).appTop ≫
-            (pullback f (D.over.hom ≫ f)).topToSubset
-              (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)) ≫ Λ' = i₃ ∧
+            (AlgebraicGeometry.Scheme.topToSubset (pullback f (D.over.hom ≫ f))
+              (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E))) ≫ Λ' = i₃ ∧
           Scheme.sectionsRingOnSubsetMap (pullback.snd f (D.over.hom ≫ f)) E
               (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) (Set.Subset.refl _) ≫ Λ' =
             Scheme.sectionsRingOnSubsetMap (pullback.snd f (D.over.hom ≫ f)) E
@@ -582,24 +585,24 @@ theorem isEffective_of_cocycleDiagram_of_legs_of_restrictOpen
       (_hE : E = ⋂ i, (U i : Set D.over.left)) (hEinv : D.IsTransitionInvariantSet E)
       (W : D.over.left.Opens) (_hWinv : D.IsTransitionInvariant W)
       (_hWE : (W : Set D.over.left) ⊆ E),
-      (Spec.map (Scheme.sectionsRingOnSubsetMap (pullback.fst (D.over.hom ≫ f) f) E
+      (AlgebraicGeometry.Spec.map (Scheme.sectionsRingOnSubsetMap (pullback.fst (D.over.hom ≫ f) f) E
             (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E) (Set.Subset.refl _) ≫
           (D.transitionSectionsIso E
             (D.subset_preimage_transitionPullbackIso_hom_of_invariantSet E hEinv)
             (D.subset_preimage_transitionPullbackIso_inv_of_invariantSet E hEinv)).hom)).base ⁻¹'
           subsetΓSpecImage D.over.left E (W : Set D.over.left) =
-        (Spec.map (Scheme.sectionsRingOnSubsetMap (pullback.snd f (D.over.hom ≫ f)) E
+        (AlgebraicGeometry.Spec.map (Scheme.sectionsRingOnSubsetMap (pullback.snd f (D.over.hom ≫ f)) E
             (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) (Set.Subset.refl _))).base ⁻¹'
           subsetΓSpecImage D.over.left E (W : Set D.over.left))
     (hrestrict : ∀ (E : Set D.over.left)
-      [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-      [Algebra ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-      [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
+      [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+      [Algebra ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+      [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
       (hRA : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) = f.appTop)
-      (hRC : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E)) =
-        (D.over.hom ≫ f).appTop ≫ D.over.left.topToSubset E)
-      (hAC : CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)) =
-        D.over.hom.appTop ≫ D.over.left.topToSubset E)
+      (hRC : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) =
+        (D.over.hom ≫ f).appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E))
+      (hAC : CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) =
+        D.over.hom.appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E))
       [QuasiSeparatedSpace D.over.left] {I : Type u} [Nonempty I] (U : I → D.over.left.Opens)
       (hU : ∀ i, IsCompact (U i : Set D.over.left)) (hE : E = ⋂ i, (U i : Set D.over.left))
       (h₁ : (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E) ⊆
@@ -608,16 +611,16 @@ theorem isEffective_of_cocycleDiagram_of_legs_of_restrictOpen
         ⇑D.transitionPullbackIso.inv ⁻¹' (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E))
       (W : D.over.left.Opens) (hWinv : D.IsTransitionInvariant W)
       (_hWE : (W : Set D.over.left) ⊆ E)
-      (W₀ : (Spec (CommRingCat.of ↥(ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤)
-          ↥(D.over.left.sectionsRingOnSubset E)
+      (W₀ : (AlgebraicGeometry.Spec (CommRingCat.of ↥(ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤)
+          ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))
           (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂)))).Opens)
-      (_hW₀ : ((Spec.map (CommRingCat.ofHom (algebraMap
+      (_hW₀ : ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
             (ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤)
-              ↥(D.over.left.sectionsRingOnSubset E)
+              ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))
               (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂))
-            ↥(D.over.left.sectionsRingOnSubset E))) ⁻¹ᵁ W₀ :
-            (Spec (CommRingCat.of ↥(D.over.left.sectionsRingOnSubset E))).Opens) :
-          Set (Spec (CommRingCat.of ↥(D.over.left.sectionsRingOnSubset E)))) =
+            ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))) ⁻¹ᵁ W₀ :
+            (AlgebraicGeometry.Spec (CommRingCat.of ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))).Opens) :
+          Set (AlgebraicGeometry.Spec (CommRingCat.of ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))))) =
         subsetΓSpecImage D.over.left E (W : Set D.over.left)),
       DescentData.IsEffective (D.restrictOpen W hWinv))
     (hglueing : (∀ v : D.over.left, ∃ (W : D.over.left.Opens) (hW : D.IsTransitionInvariant W),
@@ -638,3 +641,4 @@ end AlgebraicGeometry.DescentDatum
 end
 
 end
+end Stacks

@@ -46,7 +46,7 @@ section Generic
 variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 
 /-- **A chain map nonzero on one homology object is nonzero in the derived category.** -/
-theorem Q_map_ne_zero_of_homologyMap_ne_zero {A B : CochainComplex C ℤ} (φ : A ⟶ B) (p : ℤ)
+theorem _root_.Stacks.StacksDraft.DerivedCategoryHomology.Q_map_ne_zero_of_homologyMap_ne_zero {A B : CochainComplex C ℤ} (φ : A ⟶ B) (p : ℤ)
     (h : HomologicalComplex.homologyMap φ p ≠ 0) : DerivedCategory.Q.map φ ≠ 0 := by
   refine fun hQ ↦ h ?_
   have hn : (DerivedCategory.homologyFunctor C p).map (DerivedCategory.Q.map φ) ≫
@@ -63,7 +63,7 @@ omit [HasDerivedCategory C] in
 `f : A ⟶ Z^p(H)` the chain map `(single A in degree p) ⟶ H` built from `f ≫ H.iCycles p` by
 `CategoryTheory.HomologicalComplex.mkHomFromSingle` has degree-`p` homology map nonzero as soon
 as `f ≫ H.homologyπ p ≠ 0`. -/
-theorem homologyMap_mkHomFromSingle_ne_zero (H : CochainComplex C ℤ) (p : ℤ) {A : C}
+theorem _root_.Stacks.StacksDraft.DerivedCategoryHomology.homologyMap_mkHomFromSingle_ne_zero (H : CochainComplex C ℤ) (p : ℤ) {A : C}
     (f : A ⟶ H.cycles p) (hf : f ≫ H.homologyπ p ≠ 0)
     (hφ : ∀ k, (ComplexShape.up ℤ).Rel p k → (f ≫ H.iCycles p) ≫ H.d p k = 0) :
     HomologicalComplex.homologyMap
@@ -79,7 +79,7 @@ theorem homologyMap_mkHomFromSingle_ne_zero (H : CochainComplex C ℤ) (p : ℤ)
 /-- **From the degree-`p` single object to the degree-`0` one.** For `ψ` a nonzero morphism out of
 `(singleFunctor C p).obj A` the morphism `𝒪[0] ⟶ Z⟦p⟧` obtained by shifting it by `p` and
 precomposing with `CategoryTheory.SingleFunctors.shiftIso` is nonzero. -/
-theorem shiftedSingleHom_ne_zero {A : C} {Z : DerivedCategory C} (p : ℤ)
+theorem _root_.Stacks.StacksDraft.DerivedCategoryHomology.shiftedSingleHom_ne_zero {A : C} {Z : DerivedCategory C} (p : ℤ)
     (ψ : (DerivedCategory.singleFunctor C p).obj A ⟶ Z) (hψ : ψ ≠ 0) :
     (((DerivedCategory.singleFunctors C).shiftIso p 0 p (add_zero p)).app A).inv ≫
         (shiftFunctor (DerivedCategory C) p).map ψ ≠ 0 := by

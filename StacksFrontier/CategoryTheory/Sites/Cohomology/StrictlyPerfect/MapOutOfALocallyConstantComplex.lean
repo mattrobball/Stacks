@@ -174,11 +174,11 @@ namespace StacksDraft.Perfect
 
 /-- A bounded complex of finite projective `Λ`-modules represents a perfect object of the derived
 category of `Λ`-modules, namely its own image under the localisation functor. -/
-theorem isPerfect_Q_obj_of_finite_projective {Λ : Type w} [Ring Λ]
+theorem _root_.Stacks.StacksDraft.Perfect.isPerfect_Q_obj_of_finite_projective {Λ : Type w} [Ring Λ]
     [HasDerivedCategory.{d} (ModuleCat.{w} Λ)] (P : CochainComplex (ModuleCat.{w} Λ) ℤ) (a b : ℤ)
     [P.IsStrictlyGE a] [P.IsStrictlyLE b]
     (hfin : ∀ i : ℤ, Module.Finite Λ (P.X i)) (hproj : ∀ i : ℤ, Module.Projective Λ (P.X i)) :
-    IsPerfect (DerivedCategory.Q.obj P) :=
+    Stacks.StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj P) :=
   ⟨P, a, b, inferInstance, inferInstance, hfin, hproj, ⟨Iso.refl _⟩⟩
 
 end StacksDraft.Perfect
@@ -187,7 +187,7 @@ namespace AlgebraicGeometry.RingedSite
 
 section AnyValueUniverse
 
-variable (X : RingedSite.{u, v, w}) (U : X.C)
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}) (U : X.C)
 variable [∀ W : X.C, HasSheafify (X.J.over W) AddCommGrpCat.{w}]
 variable [∀ W : X.C, (X.J.over W).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
@@ -199,7 +199,7 @@ taking `Λ` to the unit object, with modules in an arbitrary universe `w`. Let `
 complex of finite projective `Λ`-modules and `L^•` a complex of sheaves of `O|_U`-modules. Any
 morphism `Φ(K^•) ⟶ L^•` of `D(O|_U)` is, after restriction along the arrows of a covering sieve
 of `U`, the image under the localisation functor of a morphism of complexes. -/
-theorem exists_coveringSieve_complexMap_of_finite_projective_valueUniverse
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_coveringSieve_complexMap_of_finite_projective_valueUniverse
     {Λ : Type w} [Ring Λ]
     (Φ : ModuleCat.{w} Λ ⥤ SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
     [Φ.Additive]
@@ -236,13 +236,13 @@ theorem exists_coveringSieve_complexMap_of_finite_projective_valueUniverse
                 H.mapDerivedCategoryFactors.hom.app
                     ((Φ.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
                   DerivedCategory.Q.map β :=
-  exists_coveringSieve_complexMap_independentUniverses X U
+  Stacks.AlgebraicGeometry.RingedSite.exists_coveringSieve_complexMap_independentUniverses X U
     (Stacks.SheafOfModules.isStrictlyPerfect_mapHomologicalComplex_of_finite_projective Φ e
       (Stacks.SheafOfModules.finite_notIsZero_of_strictlyBounded P a b) hfin hproj) α
 
 end AnyValueUniverse
 
-variable (X : RingedSite.{u, u, 0}) (U : X.C)
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, 0}) (U : X.C)
 variable [∀ W : X.C, HasSheafify (X.J.over W) AddCommGrpCat.{0}]
 variable [∀ W : X.C, (X.J.over W).WEqualsLocallyBijective AddCommGrpCat.{0}]
 
@@ -255,7 +255,7 @@ and `L^•` a complex of sheaves of `O|_U`-modules. Any morphism `Φ(K^•) ⟶ 
 after restriction along the arrows of a covering sieve of `U`, the image under the localisation
 functor of a morphism of complexes. -/
 @[stacks 09BD "local_representation_for_a_transported_finite_projective_complex"]
-theorem exists_coveringSieve_complexMap_of_finite_projective
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_coveringSieve_complexMap_of_finite_projective
     {Λ : Type} [Ring Λ]
     (Φ : ModuleCat.{0} Λ ⥤ SheafOfModules.{0} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
     [Φ.Additive]
@@ -292,7 +292,7 @@ theorem exists_coveringSieve_complexMap_of_finite_projective
                 H.mapDerivedCategoryFactors.hom.app
                     ((Φ.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
                   DerivedCategory.Q.map β :=
-  exists_coveringSieve_complexMap_of_finite_projective_valueUniverse X U Φ e a b hfin hproj α
+  Stacks.AlgebraicGeometry.RingedSite.exists_coveringSieve_complexMap_of_finite_projective_valueUniverse X U Φ e a b hfin hproj α
 
 end AlgebraicGeometry.RingedSite
 

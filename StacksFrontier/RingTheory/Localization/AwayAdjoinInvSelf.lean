@@ -29,11 +29,13 @@ For a graded polynomial ring `S = k[x, y, z]` and a variable `z` this is the ide
 * [Stacks Project, Tag 01ML](https://stacks.math.columbia.edu/tag/01ML)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
 
 namespace IsLocalization.Away
+open scoped _root_.IsLocalization _root_.IsLocalization.Away
 
 /-- A localization away from one element is generated, as an algebra over the base ring, by
 the inverse of that element. -/
@@ -49,3 +51,4 @@ public theorem adjoin_invSelf_eq_top (R : Type u) [CommRing R]
 end IsLocalization.Away
 
 end
+end Stacks

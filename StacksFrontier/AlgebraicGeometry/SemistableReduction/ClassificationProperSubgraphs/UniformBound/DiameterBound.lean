@@ -30,9 +30,11 @@ Assembling the reductions gives the uniform bound.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 private def minusTwoComponentGraph (T : NumericalType) (i : Fin T.componentCount) :
     SimpleGraph (MinusTwoComponent T i) :=
@@ -419,3 +421,4 @@ public lemma multiplicity_mul_abs_intersection_le
       omega
 
 end AlgebraicGeometry.NumericalType
+end Stacks

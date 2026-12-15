@@ -24,7 +24,7 @@ realization acts on a morphism of motives whose name is a class `z` by the actio
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
-  CategoryTheory.GradedCategory Stacks.Chow
+  _root_.Stacks.CategoryTheory.GradedCategory Stacks.Chow
 
 universe u w
 
@@ -63,7 +63,7 @@ on the integral classes**: for `X`, `Y` equidimensional of dimensions `d`, `e`,
 dividing by integers. -/
 theorem CorrAction.ext_of_integral [CharZero F] (T T' : W.CorrAction)
     {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
-    (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e) (n : ℤ)
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) (n : ℤ)
     (h : ∀ α : chowGroup (fieldChowSituation k) (prodBase X.obj.hom Y.obj.hom) ((e : ℤ) - 0),
       T.act (corrDz X Y ((corrEquivCorrespondence k X.obj.hom Y.obj.hom hX hY 0).symm
         ((1 : ℚ) ⊗ₜ[ℤ] α))) n =
@@ -118,7 +118,7 @@ theorem corrMap_corrEquivCorrespondence_symm_tmul {X Y : (SmoothProjectiveScheme
     (a : W.grade X n) :
     (corrMap hA hB hC X Y 0 n ((corrEquivCorrespondence k X.obj.hom Y.obj.hom
         hX.relativeDimension hY.relativeDimension 0).symm ((1 : ℚ) ⊗ₜ[ℤ] α)) a : W.H Y) =
-      (W.blockAct hA.perfectPairing hX hY (W.cycleClassRing (prod X Y) d
+      (W.blockAct hA.perfectPairing hX hY (W.cycleClassRing (WeilCohomology.SmoothProjectiveScheme.prod X Y) d
         (chowGroupToCodimension (X ⊗ Y).obj.hom ((e : ℤ) - 0) d α)) n a : W.H Y) := by
   have := isIso_dimPart_self_ι X.obj.hom hX.relativeDimension
   have := isIso_dimPart_self_ι Y.obj.hom hY.relativeDimension
@@ -173,8 +173,8 @@ private theorem map_inv_map_hom_apply
 theorem map_unitTwistTensorIsoOfEq_inv_gradedOne (d : ℤ) :
     G.functorTK.map (TwistedKaroubi.unitTwistTensorIsoOfEq (R := ℚ)
         (C := (canonicalCorrespondenceCompositionData k).Obj) (-d) d 0 (neg_add_cancel d)).inv 0
-        (Functor.gradedOne G.functorTK) =
-      Functor.gradedMul G.functorTK (ChowMotiveCat.tate k (-d))
+        (CategoryTheory.Functor.gradedOne G.functorTK) =
+      CategoryTheory.Functor.gradedMul G.functorTK (ChowMotiveCat.tate k (-d))
         (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) (2 * d)
         (-2 * d) 0 (by ring) (ChowMotiveCat.tateGenNeg G.functorTK G.tateGen d) (G.tateGen d) := by
   have h := TwistedKaroubi.eq_map_tateTensorHomOfEq_of_heq (G := G.functorTK) G.tate_degree
@@ -184,7 +184,7 @@ theorem map_unitTwistTensorIsoOfEq_inv_gradedOne (d : ℤ) :
     (P := TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj 0)
     rfl rfl rfl (show -2 * -d = 2 * d by ring) rfl (by ring) (by ring)
     (ChowMotiveCat.tateGenNeg G.functorTK G.tateGen d) (G.tateGen d)
-    (Functor.gradedOne G.functorTK) (G.tateGenNeg_heq d) HEq.rfl G.tateGen_zero_heq.symm
+    (CategoryTheory.Functor.gradedOne G.functorTK) (G.tateGenNeg_heq d) HEq.rfl G.tateGen_zero_heq.symm
   rw [TwistedKaroubi.tateTensorHomOfEq_rfl, TwistedKaroubi.tateTensorHom] at h
   refine (congrArg (G.functorTK.map (TwistedKaroubi.unitTwistTensorIsoOfEq (R := ℚ)
     (C := (canonicalCorrespondenceCompositionData k).Obj) (-d) d 0 (neg_add_cancel d)).inv 0)
@@ -218,8 +218,8 @@ theorem corrMapG_eq_blockAct_of_name (hP : G.toWeilData.PerfectPairing)
     (u : 𝟙_ (TwistedKaroubi ℚ (canonicalCorrespondenceCompositionData k).Obj) ⟶
       TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj (-(d : ℤ)) ⊗
         TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)
-    (hu : G.functorTK.map u 0 (Functor.gradedOne G.functorTK) =
-      Functor.gradedMul G.functorTK _ _ (2 * d) (-2 * d) 0 (by ring)
+    (hu : G.functorTK.map u 0 (CategoryTheory.Functor.gradedOne G.functorTK) =
+      CategoryTheory.Functor.gradedMul G.functorTK _ _ (2 * d) (-2 * d) 0 (by ring)
         (ChowMotiveCat.tateGenNeg G.functorTK G.tateGen d) (G.tateGen d))
     (P : TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj (-(d : ℤ)) ⟶
       TwistedKaroubi.ofObj (R := ℚ) (𝐎 (X ⊗ Y)))
@@ -237,12 +237,12 @@ theorem corrMapG_eq_blockAct_of_name (hP : G.toWeilData.PerfectPairing)
           (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)).hom)
     (n : ℤ) (a : G.toWeilData.grade X n) :
     G.corrMapG f n a =
-      G.toWeilData.blockAct hP hX hY (DirectSum.of (G.cohAlg (prod X Y)).piece (2 * d)
+      G.toWeilData.blockAct hP hX hY (DirectSum.of (G.cohAlg (WeilCohomology.SmoothProjectiveScheme.prod X Y)).piece (2 * d)
         (G.functorTK.map P (2 * d) (ChowMotiveCat.tateGenNeg G.functorTK G.tateGen d))) n a := by
-  have e1 := Functor.map_whiskerRight_gradedMul (G := G.functorTK) P
+  have e1 := CategoryTheory.Functor.map_whiskerRight_gradedMul (G := G.functorTK) P
     (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) (2 * d)
     (-2 * d) 0 (by ring) (ChowMotiveCat.tateGenNeg G.functorTK G.tateGen d) (G.tateGen d)
-  have e2 := Functor.map_whiskerRight_gradedMul (G := G.functorTK) K.inv
+  have e2 := CategoryTheory.Functor.map_whiskerRight_gradedMul (G := G.functorTK) K.inv
     (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) (2 * d)
     (-2 * d) 0 (by ring)
     (G.functorTK.map P (2 * d) (ChowMotiveCat.tateGenNeg G.functorTK G.tateGen d)) (G.tateGen d)
@@ -251,11 +251,11 @@ theorem corrMapG_eq_blockAct_of_name (hP : G.toWeilData.PerfectPairing)
       (K.inv ▷ TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) ≫
       (α_ (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X)) (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
         (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)).hom) 0
-        (Functor.gradedOne G.functorTK) =
+        (CategoryTheory.Functor.gradedOne G.functorTK) =
       G.functorTK.map (α_ (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
         (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y))
         (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)).hom 0
-        (Functor.gradedMul G.functorTK _
+        (CategoryTheory.Functor.gradedMul G.functorTK _
           (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)
           (2 * d) (-2 * d) 0 (by ring) (G.functorTK.map K.inv (2 * d)
             (G.functorTK.map P (2 * d) (ChowMotiveCat.tateGenNeg G.functorTK G.tateGen d)))
@@ -269,7 +269,7 @@ theorem corrMapG_eq_blockAct_of_name (hP : G.toWeilData.PerfectPairing)
       ((congrArg (G.functorTK.map (K.inv ▷
         TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) 0) e1).trans
         e2)
-  have hv := (congrArg (fun φ ↦ G.functorTK.map φ 0 (Functor.gradedOne G.functorTK)) hname).trans
+  have hv := (congrArg (fun φ ↦ G.functorTK.map φ 0 (CategoryTheory.Functor.gradedOne G.functorTK)) hname).trans
     hR
   have hκ : G.functorTK.map (kunnethMot X Y) (2 * d) (G.functorTK.map K.inv (2 * d)
       (G.functorTK.map P (2 * d) (ChowMotiveCat.tateGenNeg G.functorTK G.tateGen d))) =
@@ -354,9 +354,9 @@ theorem corrMapG_eq_corrHomMap_of_equidimensional {X Y : (SmoothProjectiveScheme
   change _ = (WeilData.corrHomMap hA hB hC (WeilData.corrDz X Y _) n a : G.toWeilData.H Y)
   rw [WeilData.corrHomMap_corrDz, WeilData.corrMap_corrEquivCorrespondence_symm_tmul hA hB hC hX hY]
   exact congrArg (fun z ↦ (G.toWeilData.blockAct hA.perfectPairing hX hY z n a : G.toWeilData.H Y))
-    ((congrArg (DirectSum.of (G.cohAlg (prod X Y)).piece (2 * d))
+    ((congrArg (DirectSum.of (G.cohAlg (WeilCohomology.SmoothProjectiveScheme.prod X Y)).piece (2 * d))
       (G.map_namePointHom_tateGenNeg α)).trans
-      (of_cycleClassMotive G (prod X Y) d
+      (of_cycleClassMotive G (WeilCohomology.SmoothProjectiveScheme.prod X Y) d
         (chowGroupToCodimension (X ⊗ Y).obj.hom ((e : ℤ) - 0) d α)))
 
 /-- **Lieberman's lemma** (proof of Stacks 0FHM): the realization `G(c)` of every correspondence

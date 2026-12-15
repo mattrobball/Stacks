@@ -53,6 +53,7 @@ not used: what is needed downstream is an isomorphism of objects of `D⁺(Ab)`.
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -63,7 +64,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w₁ w₂ w₃ w₄ u
 
@@ -99,7 +100,7 @@ omit [HasDerivedCategory (ModuleSheaf S)]
 /-- **The underlying abelian sheaf of an injective sheaf of `𝒪_{X/S}`-modules is right acyclic
 for `Γ(Cris(X/S), -)`**: the single complex on it computes `RΓ(Cris(X/S), -)`. -/
 theorem rightAcyclic_toAbelianSheaf_obj_of_injective (M : ModuleSheaf S) [Injective M] :
-    (globalSections S).rightAcyclic ((toAbelianSheaf S).obj M) :=
+    (CategoryTheory.Functor.rightAcyclic (globalSections S) ((toAbelianSheaf S).obj M)) :=
   Stacks.Cohomology.GlobalSections.rightAcyclic_Γ_toSheaf_obj_of_injective.{w₃, w₄, u, u, u,
     u + 1} (smallTopology S) (structureSheaf S) M
 
@@ -108,10 +109,10 @@ theorem rightAcyclic_toAbelianSheaf_obj_of_injective (M : ModuleSheaf S) [Inject
 complex of abelian sheaves and then taking `RΓ(Cris(X/S), -)` is the same as taking the
 `A`-module-valued `RΓ(Cris(X/S), -)` and then forgetting the `A`-module structure. -/
 def derivedModuleGlobalSectionsFunctorForgetIso :
-    (toAbelianSheaf S).mapDerivedCategoryPlus ⋙ derivedGlobalSectionsFunctor S ≅
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (toAbelianSheaf S)) ⋙ derivedGlobalSectionsFunctor S ≅
       derivedModuleGlobalSectionsFunctor S ⋙
-        (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))
-          AddCommGrpCat.{u + 1}).mapDerivedCategoryPlus :=
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))
+          AddCommGrpCat.{u + 1})) :=
   Stacks.Cohomology.BoundedBelowComplexes.derivedBaseChangePlusIso (toAbelianSheaf S)
     (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) AddCommGrpCat.{u + 1})
     (baseModuleGlobalSections S) (globalSections S) (globalSectionsForgetIso S)
@@ -121,8 +122,8 @@ def derivedModuleGlobalSectionsFunctorForgetIso :
 `𝒪_{X/S}`-modules `M`, each placed in degree zero. -/
 def derivedModuleGlobalSectionsForgetIso :
     derivedModuleGlobalSections S ⋙
-        (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))
-          AddCommGrpCat.{u + 1}).mapDerivedCategoryPlus ≅
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))
+          AddCommGrpCat.{u + 1})) ≅
       toAbelianSheaf S ⋙ derivedGlobalSections S :=
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft (DerivedCategory.Plus.singleFunctor (ModuleSheaf S) 0)
@@ -131,7 +132,7 @@ def derivedModuleGlobalSectionsForgetIso :
     Functor.isoWhiskerRight
       ((DerivedCategory.TStructure.t.plus.fullyFaithfulι.whiskeringRight _).preimageIso
         (X := DerivedCategory.Plus.singleFunctor (ModuleSheaf S) 0 ⋙
-          (toAbelianSheaf S).mapDerivedCategoryPlus)
+          (CategoryTheory.Functor.mapDerivedCategoryPlus (toAbelianSheaf S)))
         (Y := toAbelianSheaf S ⋙
           DerivedCategory.Plus.singleFunctor (Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) 0)
         ((toAbelianSheaf S).mapDerivedCategorySingleFunctor 0))
@@ -146,8 +147,8 @@ abelian-valued derived global sections of the abelian sheaf of `F` (`toAbelianSh
 identifies the two abelian sheaves by `rfl`). -/
 def moduleULiftDerivedGlobalSectionsForgetIso :
     moduleULiftDerivedGlobalSectionsFunctor S ⋙
-        (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))
-          AddCommGrpCat.{u + 1}).mapDerivedCategoryPlus ≅
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))
+          AddCommGrpCat.{u + 1})) ≅
       moduleULift S ⋙ toAbelianSheaf S ⋙ derivedGlobalSections S :=
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft (moduleULift S) (derivedModuleGlobalSectionsForgetIso S)
@@ -155,8 +156,8 @@ def moduleULiftDerivedGlobalSectionsForgetIso :
 /-- `moduleULiftDerivedGlobalSectionsForgetIso` at a fixed sheaf of `𝒪_{X/S}`-modules `F`. -/
 def moduleULiftDerivedGlobalSectionsForgetIsoObj
     (F : _root_.SheafOfModules.{u} (structureSheaf S)) :
-    (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))
-        AddCommGrpCat.{u + 1}).mapDerivedCategoryPlus.obj
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))
+        AddCommGrpCat.{u + 1})).obj
         (moduleULiftDerivedGlobalSections S F) ≅
       (derivedGlobalSections S).obj (abelianSheaf F) :=
   (moduleULiftDerivedGlobalSectionsForgetIso S).app F
@@ -166,8 +167,8 @@ omit [HasDerivedCategory (ModuleSheaf S)]
 /-- **A morphism of `D⁺(Mod_A)` is an isomorphism if and only if its image in `D⁺(Ab)` is.** -/
 theorem isIso_iff_isIso_forget₂_mapDerivedCategoryPlus_map
     {K L : DerivedCategory.Plus (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))} (φ : K ⟶ L) :
-    IsIso φ ↔ IsIso ((forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))
-      AddCommGrpCat.{u + 1}).mapDerivedCategoryPlus.map φ) :=
+    IsIso φ ↔ IsIso ((CategoryTheory.Functor.mapDerivedCategoryPlus (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))
+      AddCommGrpCat.{u + 1})).map φ) :=
   (Stacks.Cohomology.isIso_forget₂_mapDerivedCategoryPlus_map_iff φ).symm
 
 end Derived
@@ -175,3 +176,4 @@ end Derived
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

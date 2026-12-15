@@ -101,15 +101,17 @@ there and this file states nothing about `τ = étale`.
 * [Stacks Project, Tag 03DV](https://stacks.math.columbia.edu/tag/03DV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The effectivity hypothesis of Stacks 03DX (1), as a theorem.**  Every quasi-coherent
 descent datum for an fpqc covering family of an arbitrary scheme, indexed at the universe `u + 1`
@@ -121,8 +123,8 @@ forces, and it is the hypothesis `hEff` that
 `AlgebraicGeometry.BigFppfOver.essImageAssociatedModuleQcohGlue_of_isEffective` and its companions
 carry. -/
 @[sga "1 VIII 1.1" "partial", sga "1 VIII 1.3" "more general"]
-public theorem isEffective_fpqcPrecoverage_siteIndex {T : Scheme.{u}}
-    (𝒰 : PreZeroHypercover.{u + 1} T) (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} T)
+public theorem isEffective_fpqcPrecoverage_siteIndex {T : AlgebraicGeometry.Scheme.{u}}
+    (𝒰 : PreZeroHypercover.{u + 1} T) (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} T)
     (D : QuasicoherentDescentData 𝒰.f) : D.IsEffective :=
   QuasicoherentDescentData.isEffective_fpqcPrecoverage 𝒰 h𝒰 D
 
@@ -158,8 +160,8 @@ descent datum at each base alone.  This is the shape in which
 consumes essential surjectivity: its hypothesis quantifies over every scheme of the site, not
 only over `S`. -/
 public theorem forall_quasicoherentIsEssImageAssociatedModule_of_descentDatum
-    (hD : ∀ (T : Scheme.{u}) (hT : B.Contains T), AssociatedModuleGlueDescentDatum B T hT) :
-    ∀ (T : Scheme.{u}) (hT : B.Contains T), QuasicoherentIsEssImageAssociatedModule B T hT :=
+    (hD : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T), AssociatedModuleGlueDescentDatum B T hT) :
+    ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T), QuasicoherentIsEssImageAssociatedModule B T hT :=
   fun T hT => quasicoherentIsEssImageAssociatedModule_of_descentDatum B T hT (hD T hT)
 
 /-- **Stacks 03DX (1), essential surjectivity, over the two-family form of the descent datum
@@ -209,3 +211,4 @@ public theorem quasicoherentIsEssImageAssociatedModule_of_refinedDatum
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

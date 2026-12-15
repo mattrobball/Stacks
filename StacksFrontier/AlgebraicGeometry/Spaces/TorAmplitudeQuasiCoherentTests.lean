@@ -55,20 +55,22 @@ The module universe is the universe `u` of the structure rings.
 * [Stacks Project, Tag 03G9](https://stacks.math.columbia.edu/tag/03G9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules (DerivedTensorProduct)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
   [HasDerivedCategory.{d} (Modules.{u, u} B S hS F hF)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
@@ -88,7 +90,7 @@ def HasTorAmplitudeOnQuasicoherent
     (T : DerivedTensorProduct.{u + 1, u, u, d} (smallEtaleRingedSite B S hS F hF))
     (E : RingedSite.DerivedModules.{u + 1, u, u, d} (smallEtaleRingedSite B S hS F hF))
     (a b : ℤ) : Prop :=
-  ∀ M : Modules.{u, u} B S hS F hF, M.IsQuasicoherentOnSite → ∀ i : ℤ, i ∉ Set.Icc a b →
+  ∀ M : Modules.{u, u} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite M) → ∀ i : ℤ, i ∉ Set.Icc a b →
     IsZero ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS F hF) i).obj
       ((T.tensor.obj E).obj
         ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS F hF) 0).obj M)))
@@ -130,3 +132,4 @@ theorem HasTorAmplitudeOnQuasicoherent.mono
 end AlgebraicGeometry.Space
 
 end
+end Stacks

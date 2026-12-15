@@ -70,7 +70,7 @@ category, functor and object a variable, and the two uses below are instances of
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.DerivedGlueing
 
@@ -100,7 +100,7 @@ theorem restrictHomBelow_eq_restrictDerivedHom_forall (S : LocallyGiven X) :
       (hTW : T ≤ W) (hWO : W ≤ O)
       (φ : (S.restriction W O hWO).obj K ⟶ (S.restriction W O hWO).obj L),
       homEquivSlice S K L (hTW.trans hWO) (restrictHomBelow S hTW hWO φ) =
-        RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
+        AlgebraicGeometry.RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
           ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj K)
           ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj L)
           (homEquivSlice S K L hWO φ) :=
@@ -171,7 +171,7 @@ theorem restrictHomBelow_eq_restrictDerivedHom_unconditional (S : LocallyGiven X
     (hTW : T ≤ W) (hWO : W ≤ O)
     (φ : (S.restriction W O hWO).obj K ⟶ (S.restriction W O hWO).obj L) :
     homEquivSlice S K L (hTW.trans hWO) (restrictHomBelow S hTW hWO φ) =
-      RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
+      AlgebraicGeometry.RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
         ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj K)
         ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj L)
         (homEquivSlice S K L hWO φ) :=
@@ -242,12 +242,12 @@ theorem restrictHomBelow_topHomEquiv_eq_restrictDerivedHom (S : LocallyGiven X)
     (χ : siteRestrictOfTop W K ⟶ siteRestrictOfTop W L) :
     homEquivSlice S K L (hTW.trans (le_top : W ≤ ⊤))
         (restrictHomBelow S hTW (le_top : W ≤ ⊤) (topHomEquiv S W K L χ)) =
-      RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
+      AlgebraicGeometry.RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
         (globalObjOfTop K) (globalObjOfTop L) χ :=
   (restrictHomBelow_eq_restrictDerivedHom S K L hTW (le_top : W ≤ ⊤)
       (topHomEquiv S W K L χ)).trans
     (congrArg
-      (RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
+      (AlgebraicGeometry.RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
         (globalObjOfTop K) (globalObjOfTop L))
       (homEquivSlice_topHomEquiv S W K L le_top χ))
 
@@ -266,7 +266,7 @@ theorem hasHomRestrictionDictionary_unconditional (S : LocallyGiven X) :
   fun K L T W hTW χ =>
     (homEquivSlice S K L (hTW.trans (le_top : W ≤ ⊤))).injective
       ((homEquivSlice_topHomEquiv S T K L (hTW.trans (le_top : W ≤ ⊤))
-          (RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
+          (AlgebraicGeometry.RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
             (globalObjOfTop K) (globalObjOfTop L) χ)).trans
         (restrictHomBelow_topHomEquiv_eq_restrictDerivedHom S K L hTW χ).symm)
 

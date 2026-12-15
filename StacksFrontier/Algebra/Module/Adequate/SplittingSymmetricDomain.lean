@@ -56,6 +56,7 @@ The exactness step of `weightOne_lift_additive` is
 * [Stacks Project, Tag 06V7](https://stacks.math.columbia.edu/tag/06V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -413,3 +414,4 @@ public lemma evaluate_primitive_add {M : Type (max u v)} {B : Type (max u v)}
 end AdequateFunctor.LaurentDomain
 
 end
+end Stacks

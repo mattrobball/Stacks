@@ -19,6 +19,7 @@ and any localized module `M → M'` at `𝔮`.
   localization `M'` over any localization `R'` of `A` at `𝔮`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Dualizing
@@ -120,3 +121,4 @@ theorem moduleDepth_and_ringKrullDim_of_isLocalizedModule_atPrime {A : Type u} [
     hsurj M').symm
 
 end
+end Stacks

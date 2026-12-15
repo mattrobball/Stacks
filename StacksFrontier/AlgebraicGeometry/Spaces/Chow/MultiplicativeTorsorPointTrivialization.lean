@@ -37,13 +37,15 @@ statements below.
 * [Stacks Project, Tag 0EQG](https://stacks.math.columbia.edu/tag/0EQG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
@@ -55,7 +57,7 @@ variable (D : BaseSpaceDimensionSituation.{u})
 
 section Locality
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Sections of a sheaf of modules on the small étale site are determined locally around every
 point**: two sections over a chart `V` agree as soon as every point of `V` lies in the image of
@@ -128,13 +130,13 @@ agree everywhere.** -/
 theorem moduleFMap_app_eq_of_isAffine {A A' : AlgebraicSpaces B S hS} (g : A ⟶ A')
     {N : Modules.{u, u} B S hS A.obj A.property} {M M' : Modules.{u, u} B S hS A'.obj A'.property}
     (φ : ModuleFMap B S hS g N M) (ψ : ModuleFMap B S hS g N M') (τ : M ⟶ M')
-    (h : ∀ (d : ChartDiagram B S hS A.obj A'.obj g.hom), IsAffine (chartScheme d.V) →
+    (h : ∀ (d : ChartDiagram B S hS A.obj A'.obj g.hom), AlgebraicGeometry.IsAffine (chartScheme d.V) →
       ∀ s : M.val.obj (op d.V), φ.app d s = ψ.app d (τ.val.app (op d.V) s))
     (d : ChartDiagram B S hS A.obj A'.obj g.hom) (s : M.val.obj (op d.V)) :
     φ.app d s = ψ.app d (τ.val.app (op d.V) s) := by
   refine modules_eq_of_forall_point B S hS _ d.U _ _ fun z => ?_
   obtain ⟨P, hP, hzP, -⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp
-    (Scheme.isBasis_affineOpens ((BigFppfOver.toScheme B S hS).obj
+    (AlgebraicGeometry.Scheme.isBasis_affineOpens ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS A'.obj).obj d.V)))
     (show (BigFppfOver.toScheme B S hS).map d.g z ∈ (⊤ : _) from trivial)
   let O := (BigFppfOver.toScheme B S hS).map d.g ⁻¹ᵁ P
@@ -293,7 +295,7 @@ end Locality
 
 section AffineChart
 
-variable (V : SmallEtale D.site D.base D.base_mem X) [IsAffine (chartScheme V)]
+variable (V : SmallEtale D.site D.base D.base_mem X) [AlgebraicGeometry.IsAffine (chartScheme V)]
 
 /-- The étale chart `Spec 𝒜(V) ⟶ T` of `T` over an affine étale chart `V` of `X`. -/
 def torsorAffineChart :
@@ -523,7 +525,7 @@ end Comp
 /-- **Every chart diagram over `t ≫ q` with affine chart of `X` factors through the chart of `T`
 over that chart.** -/
 theorem exists_eq_comp_torsorAffineChart (d : ChartDiagram D.site D.base D.base_mem Z.obj X
-    (t ≫ torsorOfInvertibleProjection D p hp L hL).hom) [IsAffine (chartScheme d.V)] :
+    (t ≫ torsorOfInvertibleProjection D p hp L hL).hom) [AlgebraicGeometry.IsAffine (chartScheme d.V)] :
     ∃ (a : (SmallEtale.toOver D.site D.base D.base_mem Z.obj).obj d.U ⟶
         (SmallEtale.toOver D.site D.base D.base_mem _).obj (torsorAffineChart D p hp L hL d.V))
       (_ : d.U.obj.hom ≫ t.hom = yoneda.map a ≫ (torsorAffineChart D p hp L hL d.V).obj.hom),
@@ -549,7 +551,7 @@ theorem exists_eq_comp_torsorAffineChart (d : ChartDiagram D.site D.base D.base_
 /-- The pullback of `α` along `t` on chart sections, over a chart diagram whose chart of `X` is
 affine. -/
 theorem torsorTrivialization_fmap_of_isAffine (d : ChartDiagram D.site D.base D.base_mem Z.obj X
-    (t ≫ torsorOfInvertibleProjection D p hp L hL).hom) [IsAffine (chartScheme d.V)]
+    (t ≫ torsorOfInvertibleProjection D p hp L hL).hom) [AlgebraicGeometry.IsAffine (chartScheme d.V)]
     (s : L.val.obj (op d.V)) :
     (modulePullbackHomFMap D.site D.base D.base_mem
       (t ≫ torsorOfInvertibleProjection D p hp L hL) L _
@@ -643,3 +645,4 @@ end Point
 end AlgebraicGeometry.Space
 
 end
+end Stacks

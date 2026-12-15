@@ -36,11 +36,13 @@ cartesianness proof; that it lies below the site's size cutoff is `Scheme.size_p
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism `f : T ⟶ S` of a big étale site together with an object `g : S' ⟶ S` of the big
 étale category over `S`, along which `f` is to be base changed. -/
@@ -80,3 +82,4 @@ public noncomputable def f' (D : CartesianBaseChangeSituation.{u}) : D.T' ⟶ D.
 end CartesianBaseChangeSituation
 
 end AlgebraicGeometry
+end Stacks

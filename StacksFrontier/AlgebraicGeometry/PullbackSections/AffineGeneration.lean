@@ -43,6 +43,7 @@ site, where local generation becomes generation as a sheaf after refining the Za
 * [Stacks Project, Tag 01BG](https://stacks.math.columbia.edu/tag/01BG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite
@@ -51,17 +52,18 @@ open scoped ChangeOfRings
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The set of sections of `f^*F` over `V` obtained by pulling back the sections of `F` over
 `U`. -/
-public def pullbackSectionRange {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) (U : X.Opens)
-    (V : Y.Opens) (hVU : V ≤ f ⁻¹ᵁ U) : Set Γ((Scheme.Modules.pullback f).obj F, V) :=
+public def pullbackSectionRange {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) (U : X.Opens)
+    (V : Y.Opens) (hVU : V ≤ f ⁻¹ᵁ U) : Set Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V) :=
   Set.range fun a : Γ(F, U) => pullbackSection f F U V hVU a
 
 /-- A pulled-back section belongs to `AlgebraicGeometry.Scheme.Modules.pullbackSectionRange`. -/
-public theorem pullbackSection_mem_pullbackSectionRange {X Y : Scheme.{u}} (f : Y ⟶ X)
+public theorem pullbackSection_mem_pullbackSectionRange {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (F : X.Modules) (U : X.Opens) (V : Y.Opens) (hVU : V ≤ f ⁻¹ᵁ U) (a : Γ(F, U)) :
-    (pullbackSection f F U V hVU a : Γ((Scheme.Modules.pullback f).obj F, V)) ∈
+    (pullbackSection f F U V hVU a : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V)) ∈
       pullbackSectionRange f F U V hVU :=
   ⟨a, rfl⟩
 
@@ -73,11 +75,11 @@ Composing with the base-change comparison
 cancelled, turns the claim into the equality of two maps out of an extension of scalars; those
 are determined by their values on `1 ⊗ a`, which the comparison carries to the pullback of
 `a`. -/
-public theorem hom_ext_of_pullbackSection {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U) {V : Y.Opens}
-    (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
+public theorem hom_ext_of_pullbackSection {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
     {P : Type u} [AddCommGroup P] [Module Γ(Y, V) P]
-    {α β : Γ((Scheme.Modules.pullback f).obj F, V) →ₗ[Γ(Y, V)] P}
+    {α β : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V) →ₗ[Γ(Y, V)] P}
     (h : ∀ a : Γ(F, U), α (pullbackSection f F U V hVU a) = β (pullbackSection f F U V hVU a)) :
     α = β := by
   have key : (affinePullbackSectionsBaseChangeIso f F hU hV hVU).hom ≫ ModuleCat.ofHom α =
@@ -100,13 +102,13 @@ sections of the pullback over an affine open above it.**  For `U ⊆ X` and `V �
 The quotient map by that submodule and the zero map agree on the pulled-back sections, hence
 agree by `AlgebraicGeometry.Scheme.Modules.hom_ext_of_pullbackSection`, so the submodule is the
 kernel of the zero map. -/
-public theorem span_range_pullbackSection_eq_top {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U) {V : Y.Opens}
-    (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) :
+public theorem span_range_pullbackSection_eq_top {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) :
     Submodule.span Γ(Y, V) (pullbackSectionRange f F U V hVU) = ⊤ := by
   have key : (Submodule.span Γ(Y, V) (pullbackSectionRange f F U V hVU)).mkQ = 0 := by
     refine hom_ext_of_pullbackSection f F hU hV hVU fun a => ?_
-    have hmem : (pullbackSection f F U V hVU a : Γ((Scheme.Modules.pullback f).obj F, V)) ∈
+    have hmem : (pullbackSection f F U V hVU a : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V)) ∈
         Submodule.span Γ(Y, V) (pullbackSectionRange f F U V hVU) :=
       Submodule.subset_span (pullbackSection_mem_pullbackSectionRange f F U V hVU a)
     have h0 : (Submodule.span Γ(Y, V) (pullbackSectionRange f F U V hVU)).mkQ
@@ -120,3 +122,4 @@ public theorem span_range_pullbackSection_eq_top {X Y : Scheme.{u}} (f : Y ⟶ X
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

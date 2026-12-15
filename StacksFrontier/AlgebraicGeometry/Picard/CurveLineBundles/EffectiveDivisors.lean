@@ -71,7 +71,7 @@ private alias divisorSheafGlobalSection_ne_zero' :=
 a proper integral scheme of dimension at most one over `k`, `deg [D] = dim_k Γ(D, 𝒪_D)`, which is
 the rank of the finite locally free morphism `D ⟶ Spec k`
 (`AlgebraicGeometry.isFiniteLocallyFreeOfRank_divisorSubscheme`). -/
-theorem ofSchemeDegree_divisorPicardClass [IsProper f] [IsIntegral X]
+theorem ofSchemeDegree_divisorPicardClass [IsProper f] [AlgebraicGeometry.IsIntegral X]
     (hdim : topologicalKrullDim X ≤ 1) (D : X.IdealSheafData) [IsEffectiveCartierDivisor D] :
     letI : Algebra k Γ(D.subscheme, ⊤) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
@@ -79,7 +79,7 @@ theorem ofSchemeDegree_divisorPicardClass [IsProper f] [IsIntegral X]
       (Module.finrank k Γ(D.subscheme, ⊤) : ℤ) :=
   (ofSchemeDegree_picardClass k f hdim (invertibleSheaf' D)
     (Stacks.Divisors.isInvertible_invertibleSheaf_picard D)).trans
-    (@invertibleCurveDegree_eq_finrank_globalSections_zeroScheme k _ X f _ hdim _
+    (@AlgebraicGeometry.invertibleCurveDegree_eq_finrank_globalSections_zeroScheme k _ X f _ hdim _
       (divisorSheaf D) (Stacks.Divisors.isInvertible_divisorSheaf D) (canonicalSection' D)
       (divisorSheafGlobalSection_ne_zero' D) D (Stacks.Divisors.zeroScheme_canonicalSection D))
 
@@ -89,21 +89,21 @@ smooth ([Stacks, Tag 0B8Y]), finite locally free of rank one over `k`, whose cla
 one. No smoothness of `X` is assumed: a curve over a perfect field is smooth at some closed
 point. -/
 theorem exists_isEffectiveCartierDivisor_ofSchemeDegree_divisorPicardClass_eq_one [IsAlgClosed k]
-    [IsProper f] [IsCurve k f] (hdim : topologicalKrullDim X ≤ 1) :
+    [IsProper f] [AlgebraicGeometry.IsCurve k f] (hdim : topologicalKrullDim X ≤ 1) :
     ∃ (D : X.IdealSheafData) (_ : IsEffectiveCartierDivisor D),
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D.subschemeι ≫ f) 1 ∧
         ofSchemeDegree k f hdim (Stacks.Divisors.picardClass D) = 1 := by
   obtain ⟨y, -, hys, hyc⟩ :=
-    exists_closedPoint_smoothAt_mem k f isOpen_univ Set.univ_nonempty
+    AlgebraicGeometry.exists_closedPoint_smoothAt_mem k f isOpen_univ Set.univ_nonempty
   let D := Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hyc⟩ : TopologicalSpace.Closeds X)
   have hD : IsEffectiveCartierDivisor D :=
-    isEffectiveCartierDivisor_vanishingIdeal_of_smoothAt k f hyc hys
-  have : IsIntegral D.subscheme := isIntegral_subscheme_vanishingIdeal hyc
+    AlgebraicGeometry.isEffectiveCartierDivisor_vanishingIdeal_of_smoothAt k f hyc hys
+  have : AlgebraicGeometry.IsIntegral D.subscheme := AlgebraicGeometry.isIntegral_subscheme_vanishingIdeal hyc
   let : Algebra k Γ(D.subscheme, ⊤) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom.toAlgebra
   have hone : Module.finrank k Γ(D.subscheme, ⊤) = 1 :=
-    finrank_globalSections_eq_one k (D.subschemeι ≫ f)
-  have hrank := isFiniteLocallyFreeOfRank_divisorSubscheme k f hdim D
+    AlgebraicGeometry.finrank_globalSections_eq_one k (D.subschemeι ≫ f)
+  have hrank := AlgebraicGeometry.isFiniteLocallyFreeOfRank_divisorSubscheme k f hdim D
   rw [hone] at hrank
   refine ⟨D, hD, hrank, ?_⟩
   rw [ofSchemeDegree_divisorPicardClass k f hdim D, hone, Nat.cast_one]
@@ -117,19 +117,19 @@ This is the surjectivity on `k`-points of the Abel map `γ_d : Hilb^d_{X/k} ⟶ 
 `AlgebraicGeometry.exists_isEffectiveCartierDivisor_of_genus_le_invertibleCurveDegree` applied to
 a representative of `x`. -/
 theorem exists_eq_picardClass_of_genus_le_ofSchemeDegree [IsAlgClosed k] [IsProper f]
-    [IsCurve k f] (hdim : topologicalKrullDim X ≤ 1) (x : ofScheme X)
-    (hx : (genus f : ℤ) ≤ ofSchemeDegree k f hdim x) :
+    [AlgebraicGeometry.IsCurve k f] (hdim : topologicalKrullDim X ≤ 1) (x : ofScheme X)
+    (hx : (AlgebraicGeometry.genus f : ℤ) ≤ ofSchemeDegree k f hdim x) :
     ∃ (D : X.IdealSheafData) (_ : IsEffectiveCartierDivisor D) (d : ℕ),
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D.subschemeι ≫ f) d ∧
         (d : ℤ) = ofSchemeDegree k f hdim x ∧ x = Stacks.Divisors.picardClass D := by
   have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) :=
-    isIso_globalSections_of_isAlgClosed k f
+    AlgebraicGeometry.isIso_globalSections_of_isAlgClosed k f
   set L := (picardRepresentative X.toRingedSpace x).obj
   let hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L :=
     isInvertible_ringCatSheaf_of_isInvertible L (picardRepresentative X.toRingedSpace x).property
-  have hdegx : ofSchemeDegree k f hdim x = invertibleCurveDegree k f hdim L := rfl
+  have hdegx : ofSchemeDegree k f hdim x = AlgebraicGeometry.invertibleCurveDegree k f hdim L := rfl
   obtain ⟨D, d, hD, ⟨e⟩, hrank, hd⟩ :=
-    exists_isEffectiveCartierDivisor_of_genus_le_invertibleCurveDegree k f hdim L
+    AlgebraicGeometry.exists_isEffectiveCartierDivisor_of_genus_le_invertibleCurveDegree k f hdim L
       (hdegx ▸ hx)
   refine ⟨D, hD, d, hrank, hd.trans hdegx.symm, ?_⟩
   rw [← classOf_picardRepresentative X.toRingedSpace x]
@@ -143,26 +143,26 @@ over `k`.
 Let `y` be `g` times the class of a `k`-rational point; then `y` and `x + y` both
 have degree `g`, so both are effective by
 `Stacks.Picard.exists_eq_picardClass_of_genus_le_ofSchemeDegree`. -/
-theorem exists_eq_sub_of_mem_ofSchemeDegreeZero [IsAlgClosed k] [IsProper f] [IsCurve k f]
+theorem exists_eq_sub_of_mem_ofSchemeDegreeZero [IsAlgClosed k] [IsProper f] [AlgebraicGeometry.IsCurve k f]
     (hdim : topologicalKrullDim X ≤ 1) (x : ofScheme X) (hx : x ∈ ofSchemeDegreeZero k f hdim) :
     ∃ (D D' : X.IdealSheafData) (_ : IsEffectiveCartierDivisor D)
       (_ : IsEffectiveCartierDivisor D'),
-      Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D.subschemeι ≫ f) (genus f) ∧
-        Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D'.subschemeι ≫ f) (genus f) ∧
+      Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D.subschemeι ≫ f) (AlgebraicGeometry.genus f) ∧
+        Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D'.subschemeι ≫ f) (AlgebraicGeometry.genus f) ∧
           x = Stacks.Divisors.picardClass D - Stacks.Divisors.picardClass D' := by
   have hx0 : ofSchemeDegree k f hdim x = 0 := hx
   obtain ⟨P, _, -, hP⟩ :=
     exists_isEffectiveCartierDivisor_ofSchemeDegree_divisorPicardClass_eq_one k f hdim
-  set y := (genus f : ℤ) • Stacks.Divisors.picardClass P
-  have hy : ofSchemeDegree k f hdim y = genus f := by
+  set y := (AlgebraicGeometry.genus f : ℤ) • Stacks.Divisors.picardClass P
+  have hy : ofSchemeDegree k f hdim y = AlgebraicGeometry.genus f := by
     rw [map_zsmul, hP, smul_eq_mul, mul_one]
   obtain ⟨D', hD', d', hrank', hd', hy'⟩ :=
     exists_eq_picardClass_of_genus_le_ofSchemeDegree k f hdim y hy.ge
-  have hxy : ofSchemeDegree k f hdim (x + y) = genus f := by rw [map_add, hx0, hy, zero_add]
+  have hxy : ofSchemeDegree k f hdim (x + y) = AlgebraicGeometry.genus f := by rw [map_add, hx0, hy, zero_add]
   obtain ⟨D, hD, d, hrank, hd, hxy'⟩ :=
     exists_eq_picardClass_of_genus_le_ofSchemeDegree k f hdim (x + y) hxy.ge
-  obtain rfl : d' = genus f := by exact_mod_cast hd'.trans hy
-  obtain rfl : d = genus f := by exact_mod_cast hd.trans hxy
+  obtain rfl : d' = AlgebraicGeometry.genus f := by exact_mod_cast hd'.trans hy
+  obtain rfl : d = AlgebraicGeometry.genus f := by exact_mod_cast hd.trans hxy
   refine ⟨D, D', hD, hD', hrank, hrank', ?_⟩
   rw [← hxy', ← hy', add_sub_cancel_right]
 

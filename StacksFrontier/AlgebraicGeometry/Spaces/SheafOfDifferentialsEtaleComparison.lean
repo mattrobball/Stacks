@@ -97,9 +97,10 @@ comparison map, `AlgebraicGeometry.Space.eq_of_isSheafOfDifferentialsMap`, appli
   `a^* ⊣ a_*` and its two spellings.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.RingedToposModules (pullbackAdjPushforwardModules
   inverseImageDerivationEquiv derivationSheafHom
   derivationSheafHom_inverseImageDerivationEquiv)
@@ -107,8 +108,9 @@ open Stacks.Sheaves.RingedToposModules (pullbackAdjPushforwardModules
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y U : AlgebraicSpaces B S hS}
 
 /-! ### Stacks 04CU as the comparison map of Stacks 04CX -/
@@ -136,3 +138,4 @@ theorem isIso_of_isSheafOfDifferentialsMap_etale (a : U ⟶ X) (ha : IsEtale B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

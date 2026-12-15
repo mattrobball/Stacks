@@ -68,20 +68,22 @@ applied to a covering with one member.
 * [Stacks Project, Tag 09VF](https://stacks.math.columbia.edu/tag/09VF)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The pullback of Remark 0CSW at a represented algebraic space -/
 
@@ -172,10 +174,10 @@ theorem isPseudoCoherentFromOnEtaleSquare_iff (U V : BigFppfOver B S hS) (a : yo
     (hb : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) b)
     (hc : yoneda.map g ≫ b = a ≫ f) :
     IsPseudoCoherentFromOnEtaleSquare hX f hf E m U V a b g ha hb hc ↔
-      haveI : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
-      ((BigFppfOver.toScheme B S hS).map g).IsPseudoCoherentFrom
-        (chartComplex B S hS hX E ha (representedZariskiComparison B S hS U)).obj m := by
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
+      haveI : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
+      (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom ((BigFppfOver.toScheme B S hS).map g)
+        (chartComplex B S hS hX E ha (representedZariskiComparison B S hS U)).obj m) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
   let K := chartComplex B S hS hX E ha (representedZariskiComparison B S hS U)
   have eK := representableDerivedPullbackChartComplexIso hX E ha
   rw [IsPseudoCoherentFromOnEtaleSquare, isRepresentablyRelativelyPseudoCoherentFrom_iff]
@@ -186,12 +188,12 @@ theorem isPseudoCoherentFromOnEtaleSquare_iff (U V : BigFppfOver B S hS) (a : yo
 
 /-- The derived sections condition of Stacks 09VF depends on the complex only through its
 isomorphism class. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.derivedSectionsPseudoCoherentOn'_iff_of_iso
-    {Z T : Scheme.{u}} (q : Z ⟶ T) [LocallyOfFiniteType q] {K K' : DerivedCategory Z.Modules}
-    (e : K ≅ K') (m : ℤ) {U : Z.Opens} (hU : IsAffineOpen U) {V : T.Opens} (hV : IsAffineOpen V)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.derivedSectionsPseudoCoherentOn'_iff_of_iso
+    {Z T : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ T) [AlgebraicGeometry.LocallyOfFiniteType q] {K K' : DerivedCategory Z.Modules}
+    (e : K ≅ K') (m : ℤ) {U : Z.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : T.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : U ≤ q ⁻¹ᵁ V) :
-    q.DerivedSectionsPseudoCoherentOn' K m hU hV hUV ↔
-      q.DerivedSectionsPseudoCoherentOn' K' m hU hV hUV :=
+    (AlgebraicGeometry.Scheme.Hom.DerivedSectionsPseudoCoherentOn' q K m hU hV hUV) ↔
+      (AlgebraicGeometry.Scheme.Hom.DerivedSectionsPseudoCoherentOn' q K' m hU hV hUV) :=
   let : Algebra Γ(T, V) Γ(Z, U) := (q.appLE V U hUV).hom.toAlgebra
   let : Algebra.FiniteType Γ(T, V) Γ(Z, U) := algebraFiniteType_appLE q U hU V hV hUV
   ⟨RingHom.isRelativelyPseudoCoherentFrom_of_iso (R := Γ(T, V))
@@ -208,13 +210,13 @@ abbrev DerivedSectionsPseudoCoherentOnEtaleSquare (U V : BigFppfOver B S hS)
     (ha : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) a)
     (hb : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) b)
     (hc : yoneda.map g ≫ b = a ≫ f)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) : Prop :=
-  haveI : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
-  ((BigFppfOver.toScheme B S hS).map g).DerivedSectionsPseudoCoherentOn'
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) : Prop :=
+  haveI : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
+  (AlgebraicGeometry.Scheme.Hom.DerivedSectionsPseudoCoherentOn' ((BigFppfOver.toScheme B S hS).map g)
     (representableDerivedDescent B S hS (isAlgebraicSpace_yoneda B S hS U)
       (Iso.refl (yoneda.obj U)) (chartDerivedPullback B S hS hX E ha)) m
-    (isAffineOpen_top _) (isAffineOpen_top _) (by simp)
+    (AlgebraicGeometry.isAffineOpen_top _) (AlgebraicGeometry.isAffineOpen_top _) (by simp))
 
 /-- The derived sections condition read on `E₀` is the one read on the complex `E|_U` of
 `AlgebraicGeometry.Space.representedZariskiComparison`, the two being isomorphic. -/
@@ -223,14 +225,14 @@ theorem derivedSectionsPseudoCoherentOnEtaleSquare_iff (U V : BigFppfOver B S hS
     (ha : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) a)
     (hb : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) b)
     (hc : yoneda.map g ≫ b = a ≫ f)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     DerivedSectionsPseudoCoherentOnEtaleSquare hX f hf E m U V a b g ha hb hc hU hV ↔
-      haveI : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
-      ((BigFppfOver.toScheme B S hS).map g).DerivedSectionsPseudoCoherentOn'
+      haveI : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
+      (AlgebraicGeometry.Scheme.Hom.DerivedSectionsPseudoCoherentOn' ((BigFppfOver.toScheme B S hS).map g)
         (chartComplex B S hS hX E ha (representedZariskiComparison B S hS U)).obj m
-        (isAffineOpen_top _) (isAffineOpen_top _) (by simp) := by
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
+        (AlgebraicGeometry.isAffineOpen_top _) (AlgebraicGeometry.isAffineOpen_top _) (by simp)) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
   obtain ⟨e⟩ := nonempty_iso_representableDerivedDescent B S hS
     (isAlgebraicSpace_yoneda B S hS U) (Iso.refl _) (chartDerivedPullback B S hS hX E ha)
     _ (chartComplex B S hS hX E ha (representedZariskiComparison B S hS U)).property
@@ -280,18 +282,18 @@ theorem derivedSectionsPseudoCoherentOnEtaleSquare_of_forall
     (ha : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) a)
     (hb : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) b)
     (hc : yoneda.map g ≫ b = a ≫ f)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     DerivedSectionsPseudoCoherentOnEtaleSquare hX f hf E m U V a b g ha hb hc hU hV := by
   have := hU
   have := hV
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
   rw [derivedSectionsPseudoCoherentOnEtaleSquare_iff]
   have hiff := (derivedSectionsPseudoCoherentComparison' ((BigFppfOver.toScheme B S hS).map g)
     (chartComplex B S hS hX E ha (representedZariskiComparison B S hS U)).obj
     (chartComplex B S hS hX E ha (representedZariskiComparison B S hS U)).property m).out 1 3
   exact hiff.mp ((isPseudoCoherentFromOnEtaleSquare_iff hX f hf E m U V a b g ha hb hc).mp
-    (hall U V a b g ha hb hc)) ⊤ (isAffineOpen_top _) ⊤ (isAffineOpen_top _) (by simp)
+    (hall U V a b g ha hb hc)) ⊤ (AlgebraicGeometry.isAffineOpen_top _) ⊤ (AlgebraicGeometry.isAffineOpen_top _) (by simp)
 
 /-- **Stacks 0CSX, (3) ⟹ (1).**  A square of étale charts is covered by squares of affine
 charts: choose an affine open of `V` around the image of a point of `U` and an affine open of `U`
@@ -303,8 +305,8 @@ theorem isPseudoCoherentFromOnEtaleSquare_of_forall_derivedSections
       (g : U ⟶ V) (ha : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) a)
       (hb : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) b)
       (hc : yoneda.map g ≫ b = a ≫ f)
-      (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-      (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)),
+      (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+      (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)),
       DerivedSectionsPseudoCoherentOnEtaleSquare hX f hf E m U V a b g ha hb hc hU hV)
     (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (g : U ⟶ V)
     (ha : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) a)
@@ -313,13 +315,13 @@ theorem isPseudoCoherentFromOnEtaleSquare_of_forall_derivedSections
     IsPseudoCoherentFromOnEtaleSquare hX f hf E m U V a b g ha hb hc := by
   let T := BigFppfOver.toScheme B S hS
   have := hf U V a b g ha hb hc
-  have : LocallyOfFiniteType (T.map g) := hf U V a b g ha hb hc
+  have : AlgebraicGeometry.LocallyOfFiniteType (T.map g) := hf U V a b g ha hb hc
   rw [isPseudoCoherentFromOnEtaleSquare_iff]
   let K := chartComplex B S hS hX E ha (representedZariskiComparison B S hS U)
   refine Scheme.Hom.isPseudoCoherentFrom_of_forall_exists_opens (T.map g) K.obj m fun x => ?_
-  obtain ⟨Vx, hVxAffine, hxVx, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨Vx, hVxAffine, hxVx, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := T.obj V) (U := ⊤) (x := (T.map g).base x) (by trivial)
-  obtain ⟨Ux, hUxAffine, hxUx, hUxV'⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨Ux, hUxAffine, hxUx, hUxV'⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := T.obj U) (U := T.map g ⁻¹ᵁ Vx) (x := x) hxVx
   have hUxV : Ux ≤ T.map g ⁻¹ᵁ Vx := hUxV'
   refine ⟨Ux, hxUx, ?_⟩
@@ -327,18 +329,18 @@ theorem isPseudoCoherentFromOnEtaleSquare_of_forall_derivedSections
   let tIncl := openChartMap B S hS V Vx
   have hsEtale : AlgebraicGeometry.Etale (T.map sIncl) := etale_openChartMap B S hS U Ux
   have htEtale : AlgebraicGeometry.Etale (T.map tIncl) := etale_openChartMap B S hS V Vx
-  have : IsAffine (T.obj (openChartObject B S hS U Ux)) := hUxAffine
-  have : IsAffine (T.obj (openChartObject B S hS V Vx)) := hVxAffine
+  have : AlgebraicGeometry.IsAffine (T.obj (openChartObject B S hS U Ux)) := hUxAffine
+  have : AlgebraicGeometry.IsAffine (T.obj (openChartObject B S hS V Vx)) := hVxAffine
   let rmap : openChartObject B S hS U Ux ⟶ openChartObject B S hS V Vx :=
     Over.homMk ⟨(T.map g).resLE Vx Ux hUxV⟩ (by
       apply ObjectProperty.hom_ext
       change (T.map g).resLE Vx Ux hUxV ≫ (Vx.ι ≫ V.hom.hom) = Ux.ι ≫ U.hom.hom
-      rw [← Category.assoc, Scheme.Hom.resLE_comp_ι]
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
       exact congrArg (fun φ ↦ Ux.ι ≫ φ) (congrArg (fun φ ↦ φ.hom) g.w))
   have hsquare : rmap ≫ tIncl = sIncl ≫ g := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    exact Scheme.Hom.resLE_comp_ι _ _
+    exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
   have hse : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) (yoneda.map sIncl ≫ a) :=
     etale_comp_of_scheme B S hS sIncl a hsEtale ha
   have hte : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) (yoneda.map tIncl ≫ b) :=
@@ -348,11 +350,11 @@ theorem isPseudoCoherentFromOnEtaleSquare_of_forall_derivedSections
     simp only [Category.assoc, hc]
   have := hf _ _ _ _ rmap hse hte hcomm
   let K' := chartComplex B S hS hX E hse (representedZariskiComparison B S hS _)
-  have haffine : (T.map rmap).IsPseudoCoherentFrom K'.obj m := by
+  have haffine : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (T.map rmap) K'.obj m) := by
     refine ((derivedSectionsPseudoCoherentComparison' (T.map rmap) K'.obj K'.property m).out 2
       1).mp ?_
-    refine ⟨PUnit.{u + 1}, fun _ ↦ ⟨⊤, isAffineOpen_top _⟩, by simp, fun _ ↦ ?_⟩
-    refine ⟨PUnit.{u + 1}, fun _ ↦ ⟨⊤, isAffineOpen_top _⟩, by simp, fun _ ↦ ?_⟩
+    refine ⟨PUnit.{u + 1}, fun _ ↦ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, by simp, fun _ ↦ ?_⟩
+    refine ⟨PUnit.{u + 1}, fun _ ↦ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, by simp, fun _ ↦ ?_⟩
     exact ⟨by simp, (derivedSectionsPseudoCoherentOnEtaleSquare_iff hX f hf E m _ _ _ _ rmap hse
       hte hcomm inferInstance inferInstance).mp
         (hall _ _ _ _ rmap hse hte hcomm inferInstance inferInstance)⟩
@@ -362,8 +364,8 @@ theorem isPseudoCoherentFromOnEtaleSquare_of_forall_derivedSections
     have hT : T.map (sIncl ≫ g) = T.map (rmap ≫ tIncl) := congrArg T.map hsquare.symm
     rw [T.map_comp, T.map_comp] at hT
     exact hT
-  have hUxType : LocallyOfFiniteType (Ux.ι ≫ T.map g) := inferInstance
-  have honOpen : (Ux.ι ≫ T.map g).IsPseudoCoherentFrom K'.obj m :=
+  have hUxType : AlgebraicGeometry.LocallyOfFiniteType (Ux.ι ≫ T.map g) := inferInstance
+  have honOpen : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (Ux.ι ≫ T.map g) K'.obj m) :=
     (@Scheme.Hom.isPseudoCoherentFrom_congr_hom _ _ _ _ hmapEq.symm inferInstance hUxType _
       m).mp hover
   obtain ⟨iso⟩ := nonempty_chartComplex_iso_derivedPullback hX E sIncl hsEtale ha hse
@@ -387,13 +389,13 @@ theorem exists_surjective_etale_isPseudoCoherentFrom_derivedPullback
     (ha' : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) a')
     (hb' : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) b')
     (hc' : yoneda.map g' ≫ b' = a' ≫ f) :
-    haveI : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g') :=
+    haveI : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g') :=
       hf U' V' a' b' g' ha' hb' hc'
-    ∃ (W : Scheme.{u}) (p : W ⟶ (BigFppfOver.toScheme B S hS).obj U')
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (p : W ⟶ (BigFppfOver.toScheme B S hS).obj U')
       (_ : AlgebraicGeometry.Surjective p) (_ : AlgebraicGeometry.Etale p),
-      (p ≫ (BigFppfOver.toScheme B S hS).map g').IsPseudoCoherentFrom
+      (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (p ≫ (BigFppfOver.toScheme B S hS).map g')
         ((derivedPullback p.toLRSHom.toShHom).obj
-          (chartComplex B S hS hX E ha' (representedZariskiComparison B S hS U')).obj) m := by
+          (chartComplex B S hS hX E ha' (representedZariskiComparison B S hS U')).obj) m) := by
   let T := BigFppfOver.toScheme B S hS
   have := hf U V a b g ha hb hc
   have hcond' := (isPseudoCoherentFromOnEtaleSquare_iff hX f hf E m U V a b g ha hb hc).mp hcond
@@ -424,22 +426,22 @@ theorem exists_surjective_etale_isPseudoCoherentFrom_derivedPullback
     rw [← T.map_comp, hliftLeft, T.map_comp]
   have hrightEq : T.map lift ≫ T.map tright = T.map right ≫ T.map g' := by
     rw [← T.map_comp, hliftRight, T.map_comp]
-  have hliftType : LocallyOfFiniteType (T.map lift) := by
-    have : LocallyOfFiniteType (T.map lift ≫ T.map tleft) := by
+  have hliftType : AlgebraicGeometry.LocallyOfFiniteType (T.map lift) := by
+    have : AlgebraicGeometry.LocallyOfFiniteType (T.map lift ≫ T.map tleft) := by
       rw [hleftEq]
       infer_instance
-    exact locallyOfFiniteType_of_comp (T.map lift) (T.map tleft)
+    exact AlgebraicGeometry.locallyOfFiniteType_of_comp (T.map lift) (T.map tleft)
   have hga : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) (yoneda.map left ≫ a) :=
     etale_comp_of_scheme B S hS left a hleft ha
   have hga' : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) (yoneda.map right ≫ a') :=
     etale_comp_of_scheme B S hS right a' hright ha'
   let K := chartComplex B S hS hX E ha (representedZariskiComparison B S hS U)
   let K' := chartComplex B S hS hX E ha' (representedZariskiComparison B S hS U')
-  have hpulled : (T.map left ≫ T.map g).IsPseudoCoherentFrom
-      ((derivedPullback (T.map left).toLRSHom.toShHom).obj K.obj) m :=
+  have hpulled : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (T.map left ≫ T.map g)
+      ((derivedPullback (T.map left).toLRSHom.toShHom).obj K.obj) m) :=
     Scheme.Hom.isPseudoCoherentFrom_comp_derivedPullback (T.map left) (T.map g) _ m hcond'
-  have hoverLeft : (T.map lift ≫ T.map tleft).IsPseudoCoherentFrom
-      ((derivedPullback (T.map left).toLRSHom.toShHom).obj K.obj) m :=
+  have hoverLeft : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (T.map lift ≫ T.map tleft)
+      ((derivedPullback (T.map left).toLRSHom.toShHom).obj K.obj) m) :=
     (Scheme.Hom.isPseudoCoherentFrom_congr_hom hleftEq.symm _ m).mp hpulled
   have hoverRight := (Scheme.Hom.isPseudoCoherentFrom_comp_iff_of_flat (T.map lift)
       (T.map tright) _ m).mpr
@@ -495,8 +497,8 @@ theorem relativePseudoCoherence_etaleSquare_tfae :
           (ha : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) a)
           (hb : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) b)
           (hc : yoneda.map g ≫ b = a ≫ f)
-          (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-          (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)),
+          (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+          (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)),
           DerivedSectionsPseudoCoherentOnEtaleSquare hX f hf E m U V a b g ha hb hc hU hV] := by
   tfae_have 1 → 2 := exists_surjective_isPseudoCoherentFromOnEtaleSquare hX hY f hf E m
   tfae_have 1 → 3 := derivedSectionsPseudoCoherentOnEtaleSquare_of_forall hX f hf E m
@@ -508,8 +510,8 @@ theorem relativePseudoCoherence_etaleSquare_tfae :
     obtain ⟨W, p, hp, hpe, hW⟩ := exists_surjective_etale_isPseudoCoherentFrom_derivedPullback
       hX f hf E m U V a b g ha hb hsurj hc hcond U' V' a' b' g' ha' hb' hc'
     have hcover : Presieve.ofArrows (fun _ : PUnit.{u + 1} ↦ W) (fun _ ↦ p) ∈
-        Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj U') :=
-      (Scheme.ofArrows_mem_precoverage_iff _).mpr
+        AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj U') :=
+      (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mpr
         ⟨fun x ↦ ⟨PUnit.unit, hp.surj x⟩, fun _ ↦ ⟨inferInstance, inferInstance⟩⟩
     exact (Scheme.Hom.isPseudoCoherentFrom_iff_forall_derivedPullback_of_mem_fppfPrecoverage
       (fun _ : PUnit.{u + 1} ↦ W) (fun _ ↦ p) _ hcover _
@@ -524,3 +526,4 @@ end StandardModel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

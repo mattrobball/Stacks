@@ -98,7 +98,7 @@ public def smallEtaleDerivedPullbackComp (f'' : X'' ⟶ X') (f' : X' ⟶ S) :
     (smallEtalePullbackAb (f'' ≫ f')).rightDerivedFunctorPlus ≅
       (smallEtalePullbackAb f').rightDerivedFunctorPlus ⋙
         (smallEtalePullbackAb f'').rightDerivedFunctorPlus :=
-  Functor.rightDerivedFunctorPlusNatIso (smallEtalePullbackAbTowerCompIso f'' f').symm ≪≫
+  CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (smallEtalePullbackAbTowerCompIso f'' f').symm ≪≫
     smallEtaleDerivedPullbackCompIso f' f''
 
 /-- **Base functoriality of the bounded below derived étale base change comparison.**  For a

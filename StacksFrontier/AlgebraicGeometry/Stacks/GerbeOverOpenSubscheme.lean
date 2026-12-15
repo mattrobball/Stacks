@@ -49,9 +49,10 @@ hence a gerbe, and gerbes compose.
 * [Stacks Project, Tag 0GWC](https://stacks.math.columbia.edu/tag/0GWC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory
 
@@ -64,7 +65,7 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.
 and `𝒴` is fibred in groupoids over `𝒞`, then `a` makes `𝒳` a gerbe over `𝒴`. -/
 theorem isGerbeOver_of_isEquivalenceOver (J : GrothendieckTopology 𝒞) {p : 𝒳 ⥤ 𝒞}
     {q : 𝒴 ⥤ 𝒞} {a : 𝒳 ⥤ 𝒴} (ha : a ⋙ q = p) (e : Functor.IsEquivalenceOver p q a)
-    (hq : q.IsFiberedInGroupoids) : IsGerbeOver J q a := by
+    (hq : (Functor.IsFiberedInGroupoids q)) : IsGerbeOver J q a := by
   subst ha
   exact IsGerbeOver.of_isEquivalenceOver_base_symm (F' := 𝟭 𝒴) (Functor.comp_id a) e
     (isGerbeOver_id J hq)
@@ -90,16 +91,17 @@ noncomputable def BasedCategory.Equivalence.toFunctorIsEquivalenceOver
 fibred in groupoids. -/
 theorem BasedCategory.Equivalence.isGerbeOver_functor (J : GrothendieckTopology 𝒞)
     {𝒳 𝒴 : BasedCategory.{v₁, u₂} 𝒞} (E : BasedCategory.Equivalence 𝒳 𝒴)
-    (h𝒴 : 𝒴.p.IsFiberedInGroupoids) : IsGerbeOver J 𝒴.p E.functor.toFunctor :=
+    (h𝒴 : (Functor.IsFiberedInGroupoids 𝒴.p)) : IsGerbeOver J 𝒴.p E.functor.toFunctor :=
   isGerbeOver_of_isEquivalenceOver J E.functor.w E.toFunctorIsEquivalenceOver h𝒴
 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06R8.** A composite of 1-morphisms of algebraic stacks each of which makes its
 source a gerbe over its target makes its source a gerbe over the final target. -/
@@ -107,15 +109,15 @@ theorem isGerbeOver_comp {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} 
     (g : 𝒴 ⟶ 𝒵) (hf : IsGerbeOver B S hS f) (hg : IsGerbeOver B S hS g) :
     IsGerbeOver B S hS (f ≫ g) := by
   have hf' : CategoryTheory.IsGerbeOver (BigFppfOver.topology B S hS)
-      (CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒵.val.val.p)
-      (CatFiberedInGroupoids.homFunctor f.hom) := by
-    rw [CatFiberedInGroupoids.homFunctor_comp_p]
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒵.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) := by
+    rw [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]
     exact hf
   exact hf'.comp hg
 
 /-- **The forward 1-morphism of an equivalence of algebraic stacks over the site is a gerbe.** -/
 theorem isGerbeOver_mkHom_basedEquivalence {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
-    (E : BasedCategory.Equivalence 𝒳.val.val 𝒴.val.val) :
+    (E : CategoryTheory.BasedCategory.Equivalence 𝒳.val.val 𝒴.val.val) :
     IsGerbeOver B S hS (Bicategory.InducedBicategory.mkHom
       (Bicategory.InducedBicategory.mkHom E.functor) : 𝒳 ⟶ 𝒴) :=
   E.isGerbeOver_functor _ 𝒴.val.property
@@ -137,13 +139,13 @@ theorem exists_openSubstack_isGerbeOver_of_isOpenImmersion
   let i := P.fst ≫ W.inclusion
   have hi : IsOpenImmersion B S hS i :=
     isOpenImmersion_comp B S hS _ _
-      (isOpenImmersion_baseChange_snd B S hS P.swap (Bicategory.isTwoFibreProduct_swap hP) hj)
+      (isOpenImmersion_baseChange_snd B S hS P.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hj)
       W.isOpenImmersion
   have hiImm : IsImmersion B S hS i :=
     ⟨hi.1, fun U y hy F hF he =>
       Space.isImmersion_of_isOpenImmersion B S hS (hi.2 U y hy F hF he)⟩
   let 𝒰 : OpenSubstack 𝒳 :=
-    ⟨(CatFiberedInGroupoids.homFunctor i.hom).essImage, inferInstance,
+    ⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage, inferInstance,
       isAlgebraicStack_essImage i hiImm,
       isOpenImmersion_essImageInclusion i hi hiImm (isAlgebraicStack_essImage i hiImm)⟩
   let E := essImageEquivalence i hiImm
@@ -165,9 +167,9 @@ theorem isOpenImmersion_of_isOpenImmersion_representingMap
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G) (h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳.val)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒳.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver 𝒴.val.val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (hf : Space.IsOpenImmersion B S hS (representingMap B S hS 𝒳.val 𝒴.val F G eF eG f.hom)) :
     IsOpenImmersion B S hS f := by
   have : (Space.openImmersionProperty B S hS).IsLocalAtTarget
@@ -181,3 +183,4 @@ theorem isOpenImmersion_of_isOpenImmersion_representingMap
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -59,13 +59,15 @@ pairing.
 * [Stacks Project, Tag 083B](https://stacks.math.columbia.edu/tag/083B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Opposite
+open _root_.CategoryTheory MonoidalCategory Opposite
 open Stacks.PresheafOfModules.TensorInternalHom
 open Stacks.SheafOfModules.Invertible
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -91,7 +93,7 @@ private theorem mono_of_mono_map_of_faithful {C D : Type*} [Category C] [Categor
 
 /-! ### Multiplication by the canonical section -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (D : ClosedSubspaces B S hS X.obj)
     (hD : IsEffectiveCartierDivisor B S hS X D)
 
@@ -308,3 +310,4 @@ theorem canonicalSection_isRegular :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

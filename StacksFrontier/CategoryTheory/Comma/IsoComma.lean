@@ -34,6 +34,7 @@ and morphism assignments land in the comma category, and the side condition hold
 comparison morphism is a component of a natural *isomorphism*.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -97,3 +98,4 @@ end IsoComma
 end CategoryTheory
 
 end
+end Stacks

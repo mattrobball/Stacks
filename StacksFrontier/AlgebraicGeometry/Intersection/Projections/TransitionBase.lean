@@ -51,9 +51,10 @@ written a third time.
 * [Stacks Project, Tag 020J](https://stacks.math.columbia.edu/tag/020J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -74,7 +75,7 @@ public theorem irreducibleSpace_closedSubschemeOf (hXc : IsClosed X) (hXirr : Is
 /-- The structure morphism of the reduced closed subscheme on an irreducible closed subset is
 geometrically irreducible, over an algebraically closed field. -/
 private theorem geometricallyIrreducible_closedSubschemeOfToSpec [IsAlgClosed k] (hXc : IsClosed X)
-    (hXirr : IsIrreducible X) : GeometricallyIrreducible (closedSubschemeOfToSpec k V X hXc) :=
+    (hXirr : IsIrreducible X) : AlgebraicGeometry.GeometricallyIrreducible (closedSubschemeOfToSpec k V X hXc) :=
   haveI := irreducibleSpace_closedSubschemeOf k V X hXc hXirr
   geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k _ _
 
@@ -120,3 +121,4 @@ public theorem isProper_prodOfClosedToProdTwo_comp_toSpec [FiniteDimensional k V
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

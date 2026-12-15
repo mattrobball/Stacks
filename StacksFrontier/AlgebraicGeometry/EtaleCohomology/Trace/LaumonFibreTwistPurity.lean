@@ -30,7 +30,7 @@ of unity `ψ(k')`, of absolute value `1`
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Polynomial
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Polynomial
 
 universe u
 
@@ -109,16 +109,16 @@ public theorem laumonFibreTwistPurityInput : LaumonFibreTwistPurityInput.{u} := 
   obtain ⟨w, hw, hzw⟩ := exists_isRoot_of_isRoot_charpoly_smul ι' _ _ (by
     rw [Stacks.ArtinSchreier.artinSchreierCharacter_apply]
     exact norm_map_addChar_eq_one p' ι' _ _) hz
-  obtain ⟨h, hh⟩ := exists_etaleFundamentalGroupMap_geometricFrobeniusFamily_eq_conj_pow g x' y hy
+  obtain ⟨h, hh⟩ := AlgebraicGeometry.exists_etaleFundamentalGroupMap_geometricFrobeniusFamily_eq_conj_pow g x' y hy
     f f'
-  change ((((σ (etaleFundamentalGroupMap g x' (geometricFrobeniusFamily f' x' y)) :
+  change ((((σ (AlgebraicGeometry.etaleFundamentalGroupMap g x' (geometricFrobeniusFamily f' x' y)) :
     GL (Fin m) E) : Matrix (Fin m) (Fin m) E).charpoly.map ι').IsRoot w) at hw
   rw [hh, map_mul, map_mul, map_inv, charpoly_conj_val, map_pow, Units.val_pow_eq_pow_val,
     ← Matrix.charpoly_mulVecLin, Matrix.mulVecLin_pow] at hw
   have := finite_residueField f' y.val y.property
   have := finite_residueField f (g.base y.val) hy
   obtain ⟨v, hv, rfl⟩ := exists_isRoot_charpoly_map_pow_eq ι' _
-    (residueFieldMapDegree_ne_zero g y) hw
+    (AlgebraicGeometry.residueFieldMapDegree_ne_zero g y) hw
   rw [Matrix.charpoly_mulVecLin] at hv
   have hvn := hpure ⟨g.base y.val, hy⟩ v hv
   have key : ∀ Q D r : ℕ, (((Q : ℕ) : ℝ) ^ (((D : ℤ) * β : ℝ) / 2)) ^ r =
@@ -129,18 +129,18 @@ public theorem laumonFibreTwistPurityInput : LaumonFibreTwistPurityInput.{u} := 
     congr 1
     push_cast
     ring
-  have hnat : (p ^ n) ^ (residueDegree f (g.base y.val) * residueFieldMapDegree g y) =
+  have hnat : (p ^ n) ^ (residueDegree f (g.base y.val) * AlgebraicGeometry.residueFieldMapDegree g y) =
       (p' ^ n') ^ (residueDegree f' y.val * 1) := by
-    have h₁ := natCard_residueField_eq (p := p) (n := n) (f := f) (y := ⟨g.base y.val, hy⟩) hcard
-    have h₂ := natCard_residueField_eq (p := p') (n := n') (f := f') (y := y) hcard'
+    have h₁ := AlgebraicGeometry.natCard_residueField_eq (p := p) (n := n) (f := f) (y := ⟨g.base y.val, hy⟩) hcard
+    have h₂ := AlgebraicGeometry.natCard_residueField_eq (p := p') (n := n') (f := f') (y := y) hcard'
     let := (g.residueFieldMap y.val).hom.toAlgebra
     have : Module.Finite (U.obj.residueField (g.base y.val))
         ((Spec (.of (Polynomial k'))).residueField y.val) := Module.Finite.of_finite
     have h₃ := Module.natCard_eq_pow_finrank (K := U.obj.residueField (g.base y.val))
       (V := (Spec (.of (Polynomial k'))).residueField y.val)
     rw [mul_one, ← pow_mul, ← pow_mul, ← h₂]
-    rw [show n * (residueDegree f (g.base y.val) * residueFieldMapDegree g y) =
-      n * residueDegree f (g.base y.val) * residueFieldMapDegree g y by ring, pow_mul, ← h₁, h₃]
+    rw [show n * (residueDegree f (g.base y.val) * AlgebraicGeometry.residueFieldMapDegree g y) =
+      n * residueDegree f (g.base y.val) * AlgebraicGeometry.residueFieldMapDegree g y by ring, pow_mul, ← h₁, h₃]
     rfl
   have hR : ((p' ^ n' : ℕ) : ℝ) ^ (((residueDegree f' y.val : ℤ) * β : ℝ) / 2) =
       (((p' ^ n') ^ (residueDegree f' y.val * 1) : ℕ) : ℝ) ^ ((β : ℝ) / 2) := by

@@ -74,7 +74,7 @@ namespace Polynomial
 
 /-- In `k[x]` over a nontrivial ring no equation `x^j = x^{j+1} b` holds: the coefficient of
 `x^j` in `x^j (1 - x b)` is `1`. -/
-theorem pow_X_mul_one_sub_mul_ne_zero {k : Type u} [CommRing k] [Nontrivial k] (j : ℕ)
+theorem _root_.Stacks.Polynomial.pow_X_mul_one_sub_mul_ne_zero {k : Type u} [CommRing k] [Nontrivial k] (j : ℕ)
     (b : Polynomial k) :
     (Polynomial.X : Polynomial k) ^ j * (1 - Polynomial.X * b) ≠ 0 := by
   intro hzero
@@ -141,7 +141,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 /-- Sections of a product of sheaves of modules are products of sections: over each object, any
 family of sections of the factors is the family of projections of one section of the
 product. -/
-theorem exists_app_eq_of_isLimit {ι : Type} {F : ι → SheafOfModules.{m} R}
+theorem _root_.Stacks.Root.SheafOfModules.exists_app_eq_of_isLimit {ι : Type} {F : ι → SheafOfModules.{m} R}
     {c : Fan F} (hc : IsLimit c) (X : Cᵒᵖ) (a : ∀ j, (F j).val.obj X) :
     ∃ s : c.pt.val.obj X, ∀ j, (c.π.app ⟨j⟩).val.app X s = a j := by
   let G := SheafOfModules.evaluation R X ⋙ CategoryTheory.forget (ModuleCat (R.obj.obj X))
@@ -160,18 +160,18 @@ end SheafOfModules
 
 namespace AlgebraicGeometry.Stack
 
-variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (E : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The functor from the small étale site of the scheme `U` below an object `x` of a category
 fibred in groupoids to that category: include the small étale site into the schemes over `U`,
 transport along the localization equivalence of Stacks 06W0 and forget the map to `x`. This is
 the functor along which `AlgebraicGeometry.Stack.restrictModuleToSmallEtale` restricts. -/
-noncomputable def smallEtaleToFibred {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x : 𝒳) :
-    SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x) ⥤ 𝒳 :=
-  letI _ := isEquivalence_overPost B S hS p hp x
-  smallEtaleInclusion B E h (p.obj x).left.obj (contains_base B E h S hS p x) ⋙
+noncomputable def _root_.Stacks.AlgebraicGeometry.Stack.smallEtaleToFibred {𝒳 : Type v} [Category.{w} 𝒳]
+    (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳) :
+    Stacks.AlgebraicGeometry.SmallEtale E (p.obj x).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x) ⥤ 𝒳 :=
+  letI _ := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp x
+  Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B E h (p.obj x).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x) ⋙
     (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).inv ⋙ Over.forget x
 
 /-- **A product of copies of the structure sheaf is not locally quasi-coherent**, presheaf
@@ -181,44 +181,44 @@ sections of the target is the family of images of one section of `F`. If some ob
 over an affine scheme with a function `r` admitting no equation `r^j (1 - r b) = 0`, then `F` is
 not locally quasi-coherent: its restriction to the small étale site of the scheme below `x` is
 not cartesian along the inclusion of the basic open `D(r)`. -/
-theorem not_isLocallyQuasicoherent_of_forall_exists_app_eq {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.not_isLocallyQuasicoherent_of_forall_exists_app_eq {𝒳 : Type v} [Category.{w} 𝒳]
+    (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
     (F : PresheafOfModules.{u + 1}
-      (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).obj)
     (π : ℕ → (F ⟶ (Stacks.SheafOfModules.uliftUnit.{u + 1}
-      (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B))).val))
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B))).val))
     (hπ : ∀ (z : 𝒳ᵒᵖ) (a : ℕ → (Stacks.SheafOfModules.uliftUnit.{u + 1}
-      (ringStructureSheafCore B S hS p hp (etaleTopology B)
-        (etaleTopology_le_topology B))).val.obj z),
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B))).val.obj z),
       ∃ s : F.obj z, ∀ j, (π j).app z s = a j)
     (x : 𝒳) (hx : IsAffine (p.obj x).left.obj) (r : Γ((p.obj x).left.obj, ⊤))
     (hr : ∀ (j : ℕ) (b : Γ((p.obj x).left.obj, ⊤)), r ^ j * (1 - r * b) ≠ 0) :
-    ¬ IsLocallyQuasicoherent B E h S hS p hp F := by
+    ¬ Stacks.AlgebraicGeometry.Stack.IsLocallyQuasicoherent B E h S hS p hp F := by
   intro hF
   have := hx
   obtain ⟨hM, hqc⟩ := hF.2 x
   -- the final object `X₀` of the small étale site and its basic open `Y₀ = D(r)`
-  let X₀ : SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x) :=
-    SmallEtale.final E (p.obj x).left.obj (contains_base B E h S hS p x)
+  let X₀ : Stacks.AlgebraicGeometry.SmallEtale E (p.obj x).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x) :=
+    Stacks.AlgebraicGeometry.SmallEtale.final E (p.obj x).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)
   let W : ((p.obj x).left.obj).Opens := ((p.obj x).left.obj).basicOpen r
   have hW : E.Contains W.toScheme :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion W.ι) (contains_base B E h S hS p x)
-  let Y₀ : SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x) :=
-    SmallEtale.openObj X₀ W hW
-  let ι₀ : Y₀ ⟶ X₀ := SmallEtale.openObjHom X₀ W hW
-  have hX₀ : IsAffine ((SmallEtale.toScheme E _ (contains_base B E h S hS p x)).obj X₀) := hx
-  have hY₀ : IsAffine ((SmallEtale.toScheme E _ (contains_base B E h S hS p x)).obj Y₀) :=
+    lt_of_le_of_lt (Stacks.AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion W.ι) (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)
+  let Y₀ : Stacks.AlgebraicGeometry.SmallEtale E (p.obj x).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x) :=
+    Stacks.AlgebraicGeometry.SmallEtale.openObj X₀ W hW
+  let ι₀ : Y₀ ⟶ X₀ := Stacks.AlgebraicGeometry.SmallEtale.openObjHom X₀ W hW
+  have hX₀ : IsAffine ((Stacks.AlgebraicGeometry.SmallEtale.toScheme E _ (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj X₀) := hx
+  have hY₀ : IsAffine ((Stacks.AlgebraicGeometry.SmallEtale.toScheme E _ (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj Y₀) :=
     (isAffineOpen_top ((p.obj x).left.obj)).basicOpen r
   have hbij :=
-    SmallEtale.bijective_restrictionBaseChange_of_isQuasicoherentOnSite_freeModuleUniverse.{u, 0}
-      E (p.obj x).left.obj (contains_base B E h S hS p x) ⟨_, hM⟩ hqc hY₀ hX₀ ι₀
+    Stacks.AlgebraicGeometry.SmallEtale.bijective_restrictionBaseChange_of_isQuasicoherentOnSite_freeModuleUniverse.{u, 0}
+      E (p.obj x).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x) ⟨_, hM⟩ hqc hY₀ hX₀ ι₀
   -- the ring map `Γ(X₀) ⟶ Γ(Y₀)` is a localization away from `r`
-  let φ := (SmallEtale.commStructurePresheaf E _ (contains_base B E h S hS p x)).map ι₀.op
-  let r' : (SmallEtale.commStructurePresheaf E _ (contains_base B E h S hS p x)).obj (op X₀) := r
+  let φ := (Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf E _ (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).map ι₀.op
+  let r' : (Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf E _ (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj (op X₀) := r
   have : IsLocalization.Away r Γ(W.toScheme, ⊤) := Γ_restrict_isLocalization _ r
-  have ht : ∀ a : (SmallEtale.commStructurePresheaf E _ (contains_base B E h S hS p x)).obj
+  have ht : ∀ a : (Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf E _ (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj
         (op Y₀),
-      ∃ (b : (SmallEtale.commStructurePresheaf E _ (contains_base B E h S hS p x)).obj
+      ∃ (b : (Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf E _ (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj
         (op X₀)) (n : ℕ), a * φ.hom r' ^ n = φ.hom b := by
     intro a
     obtain ⟨⟨b, ⟨_, n, rfl⟩⟩, hb⟩ :=
@@ -227,37 +227,37 @@ theorem not_isLocallyQuasicoherent_of_forall_exists_app_eq {𝒳 : Type v} [Cate
     rw [← map_pow]
     exact hb
   -- the restriction to the small étale site and the identification of structure sheaves
-  let Rx := ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)
+  let Rx := Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)
   let L := (Stacks.SheafOfModules.uliftUnit.{u + 1} Rx).val
-  let q := smallEtaleToFibred B E h S hS p hp x
+  let q := Stacks.AlgebraicGeometry.Stack.smallEtaleToFibred B E h S hS p hp x
   let Φ : PresheafOfModules.{u + 1} Rx.obj ⥤ PresheafOfModules.{u + 1}
-      (SmallEtale.structureSheaf E _ (contains_base B E h S hS p x)).obj :=
-    restrictModuleToSmallEtaleFunctor B E h S hS p hp (etaleTopology B)
-      (etaleTopology_le_topology B) x
-  let α := localStructurePresheafIso B E h S hS p hp x (etaleTopology B)
-    (etaleTopology_le_topology B)
-  let ψ := ((SmallEtale.structureSheaf E _ (contains_base B E h S hS p x)).obj.map ι₀.op).hom
-  let r'' : (SmallEtale.structureSheaf E _ (contains_base B E h S hS p x)).obj.obj (op X₀) := r
-  let u' : (SmallEtale.structureSheaf E _ (contains_base B E h S hS p x)).obj.obj (op Y₀) :=
+      (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf E _ (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj :=
+    Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtaleFunctor B E h S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) x
+  let α := Stacks.AlgebraicGeometry.Stack.localStructurePresheafIso B E h S hS p hp x (Stacks.AlgebraicGeometry.etaleTopology B)
+    (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)
+  let ψ := ((Stacks.AlgebraicGeometry.SmallEtale.structureSheaf E _ (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj.map ι₀.op).hom
+  let r'' : (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf E _ (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj.obj (op X₀) := r
+  let u' : (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf E _ (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj.obj (op Y₀) :=
     ψ r''
   have hu : IsUnit u' := IsLocalization.Away.algebraMap_isUnit (S := Γ(W.toScheme, ⊤)) r
   have hv : IsUnit ((α.app (op Y₀)).hom u') := hu.map (α.app (op Y₀)).hom.hom
   let dY : (Φ.obj L).obj (op Y₀) →
-      (restrictToSmallEtale B E h S hS p hp x Rx.obj).obj (op Y₀) := fun ℓ => ULift.down ℓ
+      (Stacks.AlgebraicGeometry.Stack.restrictToSmallEtale B E h S hS p hp x Rx.obj).obj (op Y₀) := fun ℓ => ULift.down ℓ
   let dX : (Φ.obj L).obj (op X₀) →
-      (restrictToSmallEtale B E h S hS p hp x Rx.obj).obj (op X₀) := fun ℓ => ULift.down ℓ
+      (Stacks.AlgebraicGeometry.Stack.restrictToSmallEtale B E h S hS p hp x Rx.obj).obj (op X₀) := fun ℓ => ULift.down ℓ
   -- the section `(r^{-j})_j` over `Y₀`, and a power of `r` carrying it to a restriction
-  let wv : ℕ → (restrictToSmallEtale B E h S hS p hp x Rx.obj).obj (op Y₀) :=
+  let wv : ℕ → (Stacks.AlgebraicGeometry.Stack.restrictToSmallEtale B E h S hS p hp x Rx.obj).obj (op Y₀) :=
     fun j => Units.val (hv.unit⁻¹ ^ j)
   obtain ⟨s₀, hs⟩ := hπ (op (q.obj Y₀)) fun j => ULift.up (wv j)
   let s : (Φ.obj F).obj (op Y₀) := s₀
   obtain ⟨n, y, hny⟩ :=
     Stacks.PresheafOfModules.exists_pow_smul_eq_map_of_surjective_restrictionBaseChange.{
         u + 1, u, u, u + 1}
-      (R := SmallEtale.commStructurePresheaf E _ (contains_base B E h S hS p x))
+      (R := Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf E _ (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x))
       (Φ.obj F) ι₀.op hbij.2 r' ht s
   have key := congrArg (fun t => dY ((Φ.map (π (n + 1))).app (op Y₀) t)) hny
-  obtain ⟨c, hc⟩ : ∃ c : (SmallEtale.structureSheaf E _ (contains_base B E h S hS p x)).obj.obj
+  obtain ⟨c, hc⟩ : ∃ c : (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf E _ (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj.obj
       (op X₀), (α.app (op X₀)).hom c = dX ((Φ.map (π (n + 1))).app (op X₀) y) :=
     (α.app (op X₀)).ringCatIsoToRingEquiv.surjective _
   -- the coordinate `n + 1` of both sides
@@ -305,31 +305,31 @@ topology `τ` coarser than the fppf topology, a product of countably many copies
 sheaf of a category fibred in groupoids, with sections raised to the universe `u + 1`, is not
 locally quasi-coherent as soon as some object lies over an affine scheme with a function `r`
 admitting no equation `r^j (1 - r b) = 0`. -/
-theorem not_isLocallyQuasicoherent_of_isLimit {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.not_isLocallyQuasicoherent_of_isLimit {𝒳 : Type v} [Category.{w} 𝒳]
+    (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
     {c : Fan fun _ : ℕ =>
-      Stacks.SheafOfModules.uliftUnit.{u + 1} (ringStructureSheafCore B S hS p hp τ hτ)}
+      Stacks.SheafOfModules.uliftUnit.{u + 1} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp τ hτ)}
     (hc : IsLimit c) (x : 𝒳) (hx : IsAffine (p.obj x).left.obj) (r : Γ((p.obj x).left.obj, ⊤))
     (hr : ∀ (j : ℕ) (b : Γ((p.obj x).left.obj, ⊤)), r ^ j * (1 - r * b) ≠ 0) :
-    ¬ IsLocallyQuasicoherent B E h S hS p hp c.pt.val :=
-  not_isLocallyQuasicoherent_of_forall_exists_app_eq B E h S hS p hp c.pt.val
-    (fun j => (c.π.app ⟨j⟩).val) (fun z a => SheafOfModules.exists_app_eq_of_isLimit hc z a)
+    ¬ Stacks.AlgebraicGeometry.Stack.IsLocallyQuasicoherent B E h S hS p hp c.pt.val :=
+  Stacks.AlgebraicGeometry.Stack.not_isLocallyQuasicoherent_of_forall_exists_app_eq B E h S hS p hp c.pt.val
+    (fun j => (c.π.app ⟨j⟩).val) (fun z a => Stacks.Root.SheafOfModules.exists_app_eq_of_isLimit hc z a)
     x hx r hr
 
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack
 
-variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (E : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 
 /-- The coordinate function `x` on `Spec k[x]` admits no equation `x^j (1 - x b) = 0`. -/
-theorem pow_mul_one_sub_mul_ne_zero_spec_polynomial {k : Type u} [CommRing k] [Nontrivial k]
+theorem _root_.Stacks.AlgebraicGeometry.Stack.pow_mul_one_sub_mul_ne_zero_spec_polynomial {k : Type u} [CommRing k] [Nontrivial k]
     (j : ℕ) (b : Γ(Spec (CommRingCat.of (Polynomial k)), ⊤)) :
     (Scheme.ΓSpecIso (CommRingCat.of (Polynomial k))).inv Polynomial.X ^ j *
       (1 - (Scheme.ΓSpecIso (CommRingCat.of (Polynomial k))).inv Polynomial.X * b) ≠ 0 := by
   intro hzero
-  apply Polynomial.pow_X_mul_one_sub_mul_ne_zero j
+  apply Stacks.Polynomial.pow_X_mul_one_sub_mul_ne_zero j
     ((Scheme.ΓSpecIso (CommRingCat.of (Polynomial k))).hom b)
   have := congrArg (fun z => (Scheme.ΓSpecIso (CommRingCat.of (Polynomial k))).hom z) hzero
   simpa using this
@@ -339,46 +339,46 @@ theorem pow_mul_one_sub_mul_ne_zero_spec_polynomial {k : Type u} [CommRing k] [N
 ring. The product is taken among the fppf modules with sections in the universe `u + 1`. This
 is the degree zero cohomology sheaf of the derived pushforward in the counterexample of
 Stacks 07DC. -/
-theorem not_isLocallyQuasicoherent_pi_uliftUnit_polynomial (k : Type u) [CommRing k]
+theorem _root_.Stacks.AlgebraicGeometry.Stack.not_isLocallyQuasicoherent_pi_uliftUnit_polynomial (k : Type u) [CommRing k]
     [Nontrivial k] (hS : B.Contains (Spec (CommRingCat.of (Polynomial k)))) :
-    ¬ IsLocallyQuasicoherent B E h _ hS
-      (schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))).val.val.p
-      (schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))).val.isFiberedInGroupoids
+    ¬ Stacks.AlgebraicGeometry.Stack.IsLocallyQuasicoherent B E h _ hS
+      (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))).val.val.p
+      (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))).val.isFiberedInGroupoids
       (∏ᶜ fun _ : ℕ =>
         (Stacks.SheafOfModules.uliftUnit.{u + 1} _ :
-          fppfModulesUnivLE.{u, w, u + 1} B _ hS
-            (schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))))).val :=
-  not_isLocallyQuasicoherent_of_isLimit B E h _ hS
-    (schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))).val.val.p
-    (schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))).val.isFiberedInGroupoids
+          Stacks.AlgebraicGeometry.Stack.fppfModulesUnivLE.{u, w, u + 1} B _ hS
+            (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))))).val :=
+  Stacks.AlgebraicGeometry.Stack.not_isLocallyQuasicoherent_of_isLimit B E h _ hS
+    (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))).val.val.p
+    (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))).val.isFiberedInGroupoids
     (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf) (limit.isLimit _)
     (Over.mk (𝟙 (Over.mk (𝟙 (B.obj hS)))))
     (inferInstanceAs (IsAffine (Spec (CommRingCat.of (Polynomial k)))))
     ((Scheme.ΓSpecIso (CommRingCat.of (Polynomial k))).inv Polynomial.X)
-    pow_mul_one_sub_mul_ne_zero_spec_polynomial
+    Stacks.AlgebraicGeometry.Stack.pow_mul_one_sub_mul_ne_zero_spec_polynomial
 
 /-- **No fppf module isomorphic to the countable product of copies of the structure sheaf of
 the algebraic stack of `Spec k[x]` lies in `LQCoh^fbc`**, at the module universe `u + 1`: it is
 not even locally quasi-coherent. -/
-theorem not_mem_locallyQuasicoherentFlatBaseChange_of_iso_pi (k : Type u) [CommRing k]
+theorem _root_.Stacks.AlgebraicGeometry.Stack.not_mem_locallyQuasicoherentFlatBaseChange_of_iso_pi (k : Type u) [CommRing k]
     [Nontrivial k] (hS : B.Contains (Spec (CommRingCat.of (Polynomial k))))
-    (F : fppfModulesUnivLE.{u, w, u + 1} B _ hS
-      (schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))))
+    (F : Stacks.AlgebraicGeometry.Stack.fppfModulesUnivLE.{u, w, u + 1} B _ hS
+      (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))))
     (e : F ≅ ∏ᶜ fun _ : ℕ =>
       (Stacks.SheafOfModules.uliftUnit.{u + 1} _ :
-          fppfModulesUnivLE.{u, w, u + 1} B _ hS
-            (schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))))) :
-    ¬ locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, u + 1} B E h _ hS
-      (schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))) F := fun hF =>
-  not_isLocallyQuasicoherent_of_isLimit B E h _ hS
-    (schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))).val.val.p
-    (schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))).val.isFiberedInGroupoids
+          Stacks.AlgebraicGeometry.Stack.fppfModulesUnivLE.{u, w, u + 1} B _ hS
+            (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))))) :
+    ¬ Stacks.AlgebraicGeometry.Stack.locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, u + 1} B E h _ hS
+      (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))) F := fun hF =>
+  Stacks.AlgebraicGeometry.Stack.not_isLocallyQuasicoherent_of_isLimit B E h _ hS
+    (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))).val.val.p
+    (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B _ hS (Over.mk (𝟙 (B.obj hS)))).val.isFiberedInGroupoids
     (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf)
     (IsLimit.extendIso e.hom (limit.isLimit _))
     (Over.mk (𝟙 (Over.mk (𝟙 (B.obj hS)))))
     (inferInstanceAs (IsAffine (Spec (CommRingCat.of (Polynomial k)))))
     ((Scheme.ΓSpecIso (CommRingCat.of (Polynomial k))).inv Polynomial.X)
-    pow_mul_one_sub_mul_ne_zero_spec_polynomial hF.1
+    Stacks.AlgebraicGeometry.Stack.pow_mul_one_sub_mul_ne_zero_spec_polynomial hF.1
 
 end AlgebraicGeometry.Stack
 

@@ -32,9 +32,10 @@ made once over variables (`CategoryTheory.map_comp_hom_app_eq_of_heq`,
 * [Stacks Project, Tag 08VW](https://stacks.math.columbia.edu/tag/08VW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 
@@ -91,23 +92,24 @@ theorem comp_heq_of_heq_iso {X M₁ M₂ A₁ A₂ : Type*} [Category* X] [Categ
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y} {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
   {r : T' ⟶ ξ.T} {r₂ : T'₂ ⟶ ξ.T} (hr : h ≫ r = 𝟙 ξ.T) (hr₂ : h₂ ≫ r₂ = 𝟙 ξ.T)
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
   (hh₂ : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h₂.left))
   (hfl : IsFlat B S hS (D.projection T').hom) (hfl₂ : IsFlat B S hS (D.projection T'₂).hom)
   (g : T'₂ ⟶ T') (hg : h₂ ≫ g = h) (hgr : r₂ = g ≫ r)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
 
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)] in
 /-- The quotient `i₂_*𝒢` of the extension attached to a lift across `h₂`, in the spelling of
 `Deformation.ToposThickening.thickenedModulesFunctor`. -/
 theorem structureRestrict_obj_thickenedModule_eq :
@@ -121,9 +123,9 @@ theorem structureRestrict_obj_thickenedModule_eq :
             ξ.F)) :=
   rfl
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)] in
 /-- **The quotient square of the unit `𝒢' ⟶ (X_g)_*(X_g)^*𝒢'`, read on `X_T`**, at the quotient
 `i₂_*𝒢` of the extension attached to the pullback
 (`retraction_map_thickeningLiftPullbackQuotientMap_comp_eq` across the identification of objects
@@ -138,10 +140,11 @@ theorem retraction_map_thickeningLiftPullbackQuotientMap_comp_eq_thickenedModule
             (smallEtaleRingedToposHom B S hS (D.relativeSquareSituation.relativeMap h₂))).obj
           (thickenedModule ξ h₂)) =
       (thickenedModuleRetractionIso h r hr).hom ≫ (thickenedModuleRetractionIso h₂ r₂ hr₂).inv :=
-  map_comp_hom_app_eq_of_heq _ _ rfl HEq.rfl rfl
+  CategoryTheory.map_comp_hom_app_eq_of_heq _ _ rfl HEq.rfl rfl
     (structureRestrict_obj_thickenedModule_eq (ξ := ξ) (h₂ := h₂))
     HEq.rfl HEq.rfl (retraction_map_thickeningLiftPullbackQuotientMap_comp_eq g hg hr hr₂ hgr)
 
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

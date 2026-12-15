@@ -183,7 +183,7 @@ theorem isQuasicoherent_idealSmulSubalg :
 submodule of a coherent module, hence coherent, hence of finite type; the subalgebra it
 generates is then finite over an integral `A` by `isFinite_genSubalg`. -/
 theorem isFinite_idealSmulSubalg [IsLocallyNoetherian X] (hAint : A.IsIntegral)
-    [(AlgebraSheaf.underlyingModule A : X.Modules).IsCoherent] :
+    [(Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule A : X.Modules))] :
     (AlgebraSheaf.Subalg.toAlgebraSheaf (idealSmulSubalg A I)).IsFinite :=
   isFinite_genSubalg A hAint (idealSmulModule A I) (isCompatible_idealSmulModule A I)
     (isQuasicoherent_idealSmulModule A I)
@@ -197,7 +197,7 @@ private theorem mem_primeIdealOf_iff_germ_mem_maximalIdeal {X : Scheme.{u}} {U :
     (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) (r : Γ(X, U)) :
     r ∈ (hU.primeIdealOf ⟨x, hx⟩).asIdeal ↔
       X.presheaf.germ U x hx r ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
-  rw [← IsAffineOpen.comap_maximalIdeal_germ hU (⟨x, hx⟩ : U), Ideal.mem_comap]
+  rw [← AlgebraicGeometry.IsAffineOpen.comap_maximalIdeal_germ hU (⟨x, hx⟩ : U), Ideal.mem_comap]
 
 /-- **Germs of sections of `𝒪_X + ℐ · f_*𝒪_{X'}`.** If `ℐ(U)` lies in the prime cut out by
 `x ∈ U`, the germ at `x` of a section of `𝒪_X + ℐ · f_*𝒪_{X'}` over the affine open `U` lies in
@@ -274,7 +274,7 @@ theorem mem_addMapMaximalIdeal_of_forall_germ_mem {X' X : Scheme.{u}} (f : X' �
       addMapMaximalIdeal (X.presheaf.stalk x) ((f.base _* X'.presheaf).stalk x) := h
   have hloc : IsLocalization (Algebra.algebraMapSubmonoid Γ(X', f ⁻¹ᵁ U)
       (hU.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl) ((f.base _* X'.presheaf).stalk x) :=
-    IsAffineOpen.isLocalization_pushforwardStalk f hU hx
+    AlgebraicGeometry.IsAffineOpen.isLocalization_pushforwardStalk f hU hx
   obtain ⟨⟨b, sden⟩, hbs⟩ := IsLocalization.surj (Algebra.algebraMapSubmonoid Γ(X', f ⁻¹ᵁ U)
     (hU.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl) b'
   obtain ⟨r, hr, hrs⟩ := sden.property
@@ -335,7 +335,7 @@ which is proper over `U`**, namely `𝒪_X + ℐ_x · f_*𝒪_{X'}` for `ℐ_x` 
 reduced point. -/
 theorem exists_isFinite_subalg_ne_top {X' X : Scheme.{u}} (f : X' ⟶ X) [IsFinite f]
     [IsLocallyNoetherian X] [AlgebraSheaf.IsQuasicoherent (pushforwardAlgebra f)]
-    [(AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules))]
     {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) (hcl : IsClosed ({x} : Set X))
     (hne : letI : Algebra (X.presheaf.stalk x) ((f.base _* X'.presheaf).stalk x) :=
         ((TopCat.Presheaf.stalkFunctor CommRingCat.{u} x).map f.c).hom.toAlgebra

@@ -15,9 +15,10 @@ extension, then `L ⊗[k] A` is a finite central simple algebra over `L`. This c
 
 @[expose] public section
 
+namespace Stacks
 variable {k A : Type*} [Field k] [Ring A] [Algebra k A]
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- **Stacks 074H.** If `A` is a finite central simple algebra over a field `k` and `L / k` is a
 field extension, then `L ⊗[k] A` is a finite central simple algebra over `L`: it is
@@ -31,3 +32,4 @@ theorem Algebra.IsCentral.finiteDimensional_isCentral_isSimpleRing_baseChange (L
     FiniteDimensional L (L ⊗[k] A) ∧ Algebra.IsCentral L (L ⊗[k] A) ∧
       IsSimpleRing (L ⊗[k] A) :=
   ⟨Module.Finite.base_change k L A, inferInstance, inferInstance⟩
+end Stacks

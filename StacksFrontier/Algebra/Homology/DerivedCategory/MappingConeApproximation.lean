@@ -29,6 +29,7 @@ The statement is about `HomologicalComplex.homology` rather than about `D(A)`. T
 * [Stacks Project, Tag 05TC](https://stacks.math.columbia.edu/tag/05TC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -36,6 +37,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 universe w v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
   {K L : CochainComplex A ℤ} (α : K ⟶ L)
@@ -56,8 +58,8 @@ cohomology in degree `m`, then `H^i(mappingCone α) = 0` for every `i ≥ m`. -/
 theorem isZero_homology_mappingCone_of_approximation (m : ℤ)
     (hiso : ∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap α j))
     (hepi : Epi (HomologicalComplex.homologyMap α m)) (i : ℤ) (hi : m ≤ i) :
-    IsZero ((mappingCone α).homology i) := by
-  have hLE : (DerivedCategory.Q.obj (mappingCone α)).IsLE (m - 1) :=
+    IsZero ((_root_.CochainComplex.mappingCone α).homology i) := by
+  have hLE : (DerivedCategory.Q.obj (_root_.CochainComplex.mappingCone α)).IsLE (m - 1) :=
     DerivedCategory.triangle_obj₃_isLE_of_approximation _
       (DerivedCategory.mappingCone_triangle_distinguished α) m
       (fun j hj => (NatIso.isIso_map_iff (DerivedCategory.homologyFunctorFactors A j) α).mpr
@@ -65,8 +67,9 @@ theorem isZero_homology_mappingCone_of_approximation (m : ℤ)
       (epi_map_of_natIso (DerivedCategory.homologyFunctorFactors A m) α hepi)
   have := hLE
   exact (DerivedCategory.isZero_of_isLE _ (m - 1) i (by omega)).of_iso
-    ((DerivedCategory.homologyFunctorFactors A i).app (mappingCone α)).symm
+    ((DerivedCategory.homologyFunctorFactors A i).app (_root_.CochainComplex.mappingCone α)).symm
 
 end CochainComplex
 
 end
+end Stacks

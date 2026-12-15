@@ -61,13 +61,14 @@ of Stacks 0H0K.
 * [Stacks Project, Tag 00X6](https://stacks.math.columbia.edu/tag/00X6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.EtaleSlice Stacks.AffineSiteBaseChange
 open Stacks.ModulesOnACategory.QuasiCoherentEquivalence
 open Stacks.ModulesOnACategory.ChaoticComparison
@@ -75,21 +76,22 @@ open Stacks.ModulesOnACategory.PullbackQuasiCoherentBaseChange (baseChangeDataOf
 open Stacks.Cohomology.SubsiteQuasiCoherentEquivalence
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t t'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-! ### The underlying affine schemes of the lifted affine site -/
 
 /-- The underlying affine scheme of an object of the lifted affine site `X↑`. -/
-abbrev affineLiftedToScheme : (affineLiftedSite.{u, v, w, t} B S hS p hp).C ⥤ Scheme.{u} :=
+abbrev affineLiftedToScheme : (affineLiftedSite.{u, v, w, t} B S hS p hp).C ⥤ AlgebraicGeometry.Scheme.{u} :=
   AsSmall.down ⋙ AffineCategory.toScheme B S hS p
 
 /-- The underlying schemes of the objects of the lifted affine site are affine. -/
 theorem isAffine_affineLiftedToScheme_obj (x : (affineLiftedSite.{u, v, w, t} B S hS p hp).C) :
-    IsAffine ((affineLiftedToScheme.{u, v, w, t} B S hS p hp).obj x) :=
+    AlgebraicGeometry.IsAffine ((affineLiftedToScheme.{u, v, w, t} B S hS p hp).obj x) :=
   AffineCategory.isAffine_toScheme_obj B S hS p _
 
 attribute [local instance] AlgebraicGeometry.Stack.isAffine_affineLiftedToScheme_obj
@@ -207,7 +209,7 @@ def affineLiftedEtaleSliceHom :
     haveI := preservesPullbacks_affineLiftedToScheme.{u, v, w, t} B S hS p hp
     haveI := affineLiftedEtaleSlice_isContinuous.{u, v, w, t} B S hS p hp x
     haveI := preservesPullbacks_ι (affineLiftedToScheme.{u, v, w, t} B S hS p hp) x
-    Functor.isMorphismOfSites_of_isTerminal _ _ _ (isTerminal _ x) (isTerminal_ι_obj _ x)
+    CategoryTheory.Functor.isMorphismOfSites_of_isTerminal _ _ _ (isTerminal _ x) (isTerminal_ι_obj _ x)
   fsharp := 𝟙 _
 
 /-- The functor of the morphism of ringed sites `X↑/x ⟶ X↑_{x, ét}` is the inclusion. -/
@@ -227,7 +229,7 @@ attribute [local instance] AlgebraicGeometry.Stack.affineLiftedEtaleSliceHom_fsh
 /-- The underlying scheme functor of the small étale site of an object of the lifted affine
 site. -/
 abbrev affineLiftedEtaleSliceToScheme :
-    (affineLiftedEtaleSlice.{u, v, w, t} B S hS p hp x).C ⥤ Scheme.{u} :=
+    (affineLiftedEtaleSlice.{u, v, w, t} B S hS p hp x).C ⥤ AlgebraicGeometry.Scheme.{u} :=
   Stacks.EtaleSlice.toScheme (affineLiftedToScheme.{u, v, w, t} B S hS p hp) x
 
 /-- The ring transport from the global functions of the underlying affine schemes to the
@@ -246,7 +248,7 @@ abbrev affineLiftedEtaleSliceRingTransport :
 /-- The underlying schemes of the objects of the small étale site are affine. -/
 private theorem isAffine_affineLiftedEtaleSliceToScheme_obj
     (Y : (affineLiftedEtaleSlice.{u, v, w, t} B S hS p hp x).C) :
-    IsAffine ((affineLiftedEtaleSliceToScheme.{u, v, w, t} B S hS p hp x).obj Y) :=
+    AlgebraicGeometry.IsAffine ((affineLiftedEtaleSliceToScheme.{u, v, w, t} B S hS p hp x).obj Y) :=
   isAffine_affineLiftedToScheme_obj.{u, v, w, t} B S hS p hp _
 
 /-- The topology of the small étale site is flatly cofinal for its underlying scheme
@@ -289,7 +291,7 @@ theorem isPushout_affineLiftedEtaleSlice_map
   have := isAffine_affineLiftedEtaleSliceToScheme_obj.{u, v, w, t} B S hS p hp x
   have hpb := Functor.map_isPullback (affineLiftedEtaleSliceToScheme.{u, v, w, t} B S hS p hp x)
     (IsPullback.of_hasPullback f h)
-  have h₂ := isPushout_appTop_of_isPullback hpb
+  have h₂ := AlgebraicGeometry.isPushout_appTop_of_isPullback hpb
   exact CommRingCat.isPushout_ulift.{u, max v w t} h₂
 
 /-- Cartesian presheaves of modules on a slice of the small étale site are sheaves. -/
@@ -310,7 +312,7 @@ theorem isSheaf_of_isCartesianPresheaf_affineLiftedEtaleSlice_over
   have : PreservesLimitsOfShape WalkingCospan
       (Over.forget U ⋙ affineLiftedEtaleSliceToScheme.{u, v, w, t} B S hS p hp x) :=
     comp_preservesLimitsOfShape _ _
-  have : ∀ Y, IsAffine ((Over.forget U ⋙
+  have : ∀ Y, AlgebraicGeometry.IsAffine ((Over.forget U ⋙
       affineLiftedEtaleSliceToScheme.{u, v, w, t} B S hS p hp x).obj Y) :=
     fun Y => isAffine_affineLiftedEtaleSliceToScheme_obj.{u, v, w, t} B S hS p hp x Y.left
   exact isSheaf_of_isCartesianPresheaf_of_ringTransport.{u, max v w t}
@@ -358,7 +360,7 @@ theorem isIso_comparison_of_etaleCover (x : (affineLiftedSite.{u, v, w, t} B S h
     {I : Type*} [Finite I] (obj : I → (affineLiftedSite.{u, v, w, t} B S hS p hp).C)
     (π : ∀ i, obj i ⟶ x)
     (hπ : Sieve.ofArrows obj π ∈ (affineLiftedSite.{u, v, w, t} B S hS p hp).J x)
-    (het : ∀ i, Etale ((affineLiftedToScheme.{u, v, w, t} B S hS p hp).map (π i)))
+    (het : ∀ i, AlgebraicGeometry.Etale ((affineLiftedToScheme.{u, v, w, t} B S hS p hp).map (π i)))
     (L : DerivedCategory (SheafOfModules.{max v w u t}
       (Stacks.SheafOfModules.Tensor.ringSheaf (affineLiftedSite.{u, v, w, t} B S hS p hp).O))) :
     letI := Stacks.ModulesOnACategory.TildePullback.commSections_ringSheaf
@@ -392,11 +394,11 @@ theorem isIso_comparison_of_etaleCover (x : (affineLiftedSite.{u, v, w, t} B S h
   have : g.u.IsCocontinuous Sm.J (X.over x).J :=
     affineLiftedEtaleSlice_isCocontinuous.{u, v, w, t} B S hS p hp x
   let ts : I → Sm.C := fun i => ⟨Over.mk (π i ≫ (Over.mk (𝟙 x)).hom), by
-    change Etale (Lx.map (π i ≫ 𝟙 x))
+    change AlgebraicGeometry.Etale (Lx.map (π i ≫ 𝟙 x))
     rw [Category.comp_id]
     exact het i⟩
-  let q : ∀ i, ts i ⟶ terminal Lx x := fun i => ObjectProperty.homMk (Over.homMk (π i))
-  have hcov : Sieve.ofArrows ts q ∈ Sm.J (terminal Lx x) := by
+  let q : ∀ i, ts i ⟶ EtaleSlice.terminal Lx x := fun i => ObjectProperty.homMk (Over.homMk (π i))
+  have hcov : Sieve.ofArrows ts q ∈ Sm.J (EtaleSlice.terminal Lx x) := by
     refine ofArrows_mem_topology x (isEtaleCofinal_affineLiftedSite.{u, v, w, t} B S hS p hp)
       ts q ?_
     rw [GrothendieckTopology.mem_over_iff]
@@ -422,7 +424,7 @@ theorem isIso_comparison_of_etaleCover (x : (affineLiftedSite.{u, v, w, t} B S h
         (hL (g.u.map b).left i ⟨(g.u.map s).left⟩)) (q i))
 
 variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-  (e : StacksRepresentableCFG.EquivalenceOver p (presheafOfCategories (F ⋙ typeToCat)).p)
+  (e : StacksRepresentableCFG.EquivalenceOver p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 /-- **Every object of the lifted affine site has a descent cover for the morphism of lifted
 ringed sites of Stacks 0H0K.** For an object `x` of the lift `X↑` of `𝒳_{affine, étale}`, the
@@ -443,8 +445,8 @@ theorem nonempty_descentCover (x : (affineLiftedSite.{u, v, w, t} B S hS p hp).C
     rintro _ _ ⟨j⟩
     exact Sieve.ofArrows_mk (fun j : ULift.{t'} (Fin n) => obj j.down) (fun j => π j.down) ⟨j⟩
   have het' : ∀ j : ULift.{t'} (Fin n),
-      Etale ((affineLiftedToScheme.{u, v, w, t} B S hS p hp).map (π j.down)) :=
-    fun j => ((Scheme.presieve₀_mem_precoverage_iff _).1 het).2 j.down
+      AlgebraicGeometry.Etale ((affineLiftedToScheme.{u, v, w, t} B S hS p hp).map (π j.down)) :=
+    fun j => ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).1 het).2 j.down
   exact ⟨⟨ULift.{t'} (Fin n), fun j => obj j.down, fun j => π j.down, hπ', fun j => hhom j.down,
     fun L hL j => isIso_comparison_of_etaleCover.{u, v, w, t} B S hS p hp x
       (fun j : ULift.{t'} (Fin n) => obj j.down) (fun j : ULift.{t'} (Fin n) => π j.down) hπ'
@@ -453,3 +455,5 @@ theorem nonempty_descentCover (x : (affineLiftedSite.{u, v, w, t} B S hS p hp).C
 end Descent
 
 end AlgebraicGeometry.Stack
+end
+end Stacks

@@ -139,7 +139,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] {I₁ I₂ : Type*}
 /-- The comparison in degree `n`: the degree-`n` term of `H^q_I(K^{•,•}.flip)` is the homology
 at `q` of the column `K^{n,•}`.  Homology in the category of complexes is computed degreewise,
 which is to say that `HomologicalComplex.eval C c₁ n` preserves homology. -/
-def flipHomologyIsoX (n : I₁) : (K.X n).homology q ≅ (K.flip.homology q).X n :=
+def _root_.Stacks.HomologicalComplex₂.flipHomologyIsoX (n : I₁) : (K.X n).homology q ≅ (K.flip.homology q).X n :=
   (K.flip.sc q).mapHomologyIso (HomologicalComplex.eval C c₁ n)
 
 /-- **Homology of the flip of a double complex in its outer direction is the complex of
@@ -148,11 +148,11 @@ complexes in the remaining degree.  The commutation square is naturality of
 `ShortComplex.mapHomologyIso` in the *functor*, applied to
 `HomologicalComplex.dNatTrans`; this is the same square as the one in the first direction of
 `HomologicalComplex₃.homologyIsoOfComplexValuedFunctor`. -/
-def flipHomologyIso :
+def _root_.Stacks.HomologicalComplex₂.flipHomologyIso :
     ((HomologicalComplex.homologyFunctor C c₂ q).mapHomologicalComplex c₁).obj K ≅
       K.flip.homology q :=
-  HomologicalComplex.Hom.isoOfComponents (K.flipHomologyIsoX q)
-    (fun n n' _ => (HomologicalComplex.mapHomologyIso_hom_naturality_natTrans
+  HomologicalComplex.Hom.isoOfComponents ((Stacks.HomologicalComplex₂.flipHomologyIsoX K q))
+    (fun n n' _ => (Stacks.HomologicalComplex.mapHomologyIso_hom_naturality_natTrans
       (HomologicalComplex.dNatTrans C c₁ n n') K.flip q).symm)
 
 end HomologicalComplex₂

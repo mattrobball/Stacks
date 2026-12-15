@@ -63,13 +63,15 @@ stalk map of `φ`, an isomorphism; injectivity of germs on an integral scheme th
 * [Stacks Project, Tag 0F74](https://stacks.math.columbia.edu/tag/0F74)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section AdditiveGroup
 
@@ -77,7 +79,7 @@ variable (B : BigEtaleSite.{u})
 
 /-- The additive group `𝔾_a` on the small étale site of `S`: the sheaf `V ↦ Γ(V, 𝒪_V)` of
 global functions, as a sheaf of abelian groups. -/
-public abbrev additiveStructureSheaf (S : Scheme.{u}) (hS : B.Contains S) :
+public abbrev additiveStructureSheaf (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{u} :=
   (sheafCompose (SmallEtale.topology B S hS)
     (forget₂ CommRingCat.{u} RingCat.{u} ⋙ forget₂ RingCat.{u} AddCommGrpCat.{u})).obj
@@ -85,8 +87,8 @@ public abbrev additiveStructureSheaf (S : Scheme.{u}) (hS : B.Contains S) :
 
 /-- On an integral scheme, a global function lying in the zero open of `𝔾_a` at some point is
 zero: it vanishes on a nonempty Zariski open, and germs on an integral scheme are injective. -/
-public theorem eq_zero_of_mem_zeroOpen_additiveStructureSheaf (S : Scheme.{u})
-    (hS : B.Contains S) [IsIntegral S]
+public theorem eq_zero_of_mem_zeroOpen_additiveStructureSheaf (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) [AlgebraicGeometry.IsIntegral S]
     (a : (additiveStructureSheaf B S hS).obj.obj (op (SmallEtale.final B S hS)))
     {x : (SmallEtale.toScheme B S hS).obj (SmallEtale.final B S hS)}
     (hx : x ∈ zeroOpen B S hS (additiveStructureSheaf B S hS) (SmallEtale.final B S hS) a) :
@@ -96,23 +98,23 @@ public theorem eq_zero_of_mem_zeroOpen_additiveStructureSheaf (S : Scheme.{u})
   obtain ⟨y, rfl⟩ : x ∈ Set.range ((SmallEtale.toScheme B S hS).map g).base := by
     rwa [← hrange]
   let φ := (SmallEtale.toScheme B S hS).map g
-  have : IsIntegral ((SmallEtale.toScheme B S hS).obj (SmallEtale.final B S hS)) :=
-    inferInstanceAs (IsIntegral S)
+  have : AlgebraicGeometry.IsIntegral ((SmallEtale.toScheme B S hS).obj (SmallEtale.final B S hS)) :=
+    inferInstanceAs (AlgebraicGeometry.IsIntegral S)
   let T := (SmallEtale.toScheme B S hS).obj (SmallEtale.final B S hS)
   let a' : Γ(T, ⊤) := a
   have hmem : φ.base y ∈ (⊤ : T.Opens) := Set.mem_univ _
   have key : φ.stalkMap y (T.presheaf.germ ⊤ (φ.base y) hmem a') = 0 := by
-    refine (Scheme.Hom.germ_stalkMap_apply φ ⊤ y hmem a').trans ?_
+    refine (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply φ ⊤ y hmem a').trans ?_
     change ((SmallEtale.toScheme B S hS).obj V).presheaf.germ _ y _ (φ.appTop a') = 0
     rw [show φ.appTop a' = 0 from hzero, map_zero]
   change a' = 0
-  apply germ_injective_of_isIntegral T (φ.base y) hmem
+  apply AlgebraicGeometry.germ_injective_of_isIntegral T (φ.base y) hmem
   apply (ConcreteCategory.bijective_of_isIso (φ.stalkMap y)).1
   rw [key, map_zero, map_zero]
 
 /-- On an integral scheme, a global function of `𝔾_a` whose support misses some point is zero. -/
-public theorem eq_zero_of_supportSection_ne_univ_additiveStructureSheaf (S : Scheme.{u})
-    (hS : B.Contains S) [IsIntegral S]
+public theorem eq_zero_of_supportSection_ne_univ_additiveStructureSheaf (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) [AlgebraicGeometry.IsIntegral S]
     (a : (additiveStructureSheaf B S hS).obj.obj (op (SmallEtale.final B S hS)))
     (ha : supportSection B S hS (additiveStructureSheaf B S hS) (SmallEtale.final B S hS) a ≠
       Set.univ) :
@@ -132,9 +134,9 @@ extension-by-zero maps `H^0_c(U₁, 𝔾_a) ⊕ H^0_c(U₂, 𝔾_a) → H^0_c(X,
 zero, because a compactly supported section on `Uᵢ` extends to a global function vanishing on the
 nonempty open `X \ Uᵢ`, while the function `1` is compactly supported and nonzero. -/
 public theorem not_surjective_compactlySupportedSections_openInclusion_coprod
-    {X₁ X₂ X : B.Scheme} (j₁ : X₁ ⟶ X) (j₂ : X₂ ⟶ X) (f : X.obj ⟶ Spec (.of k))
-    [IsProper f] [IsIntegral X.obj]
-    [IsOpenImmersion (B.inclusion.map j₁)] [IsOpenImmersion (B.inclusion.map j₂)]
+    {X₁ X₂ X : B.Scheme} (j₁ : X₁ ⟶ X) (j₂ : X₂ ⟶ X) (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X.obj]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j₁)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j₂)]
     (h₁ : Set.range (B.inclusion.map j₁).base ≠ Set.univ)
     (h₂ : Set.range (B.inclusion.map j₂).base ≠ Set.univ) :
     ¬ Function.Surjective
@@ -144,13 +146,13 @@ public theorem not_surjective_compactlySupportedSections_openInclusion_coprod
           (additiveStructureSheaf B X.obj X.property)).val) := by
   let G := additiveStructureSheaf B X.obj X.property
   let T := (SmallEtale.toScheme B X.obj X.property).obj (SmallEtale.final B X.obj X.property)
-  have : IsIntegral T := inferInstanceAs (IsIntegral X.obj)
+  have : AlgebraicGeometry.IsIntegral T := inferInstanceAs (AlgebraicGeometry.IsIntegral X.obj)
   let one : G.obj.obj (op (SmallEtale.final B X.obj X.property)) := (1 : Γ(T, ⊤))
   have hone : one ∈ compactlySupportedSections k X.obj f B X.property G := by
     rw [mem_compactlySupportedSections]
-    change IsProper ((Scheme.IdealSheafData.vanishingIdeal _).subschemeι ≫ f)
+    change AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal _).subschemeι ≫ f)
     infer_instance
-  have hzero (Y : B.Scheme) (j : Y ⟶ X) [IsOpenImmersion (B.inclusion.map j)]
+  have hzero (Y : B.Scheme) (j : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
       (hj : Set.range (B.inclusion.map j).base ≠ Set.univ) (s) :
       ((compactlySupportedSections_openInclusion k B j f G).val s).val = 0 := by
     apply eq_zero_of_supportSection_ne_univ_additiveStructureSheaf B X.obj X.property
@@ -176,16 +178,16 @@ Zariski site in the literal sense; it is a precosheaf with injective transition 
 ℙ¹_k by two opens on which the sum map H^0_c(U₁) ⊕ H^0_c(U₂) → H^0_c(ℙ¹_k, 𝔾_a) is not \
 surjective"]
 public theorem exists_zariskiCovering_not_surjective_compactlySupportedSections
-    (hP : B.Contains (Stacks.Chow.relativeProjectiveLine (Spec (.of k)))) :
-    ∃ (X X₁ X₂ : B.Scheme) (j₁ : X₁ ⟶ X) (j₂ : X₂ ⟶ X) (f : X.obj ⟶ Spec (.of k))
-      (_ : IsProper f) (_ : IsOpenImmersion (B.inclusion.map j₁))
-      (_ : IsOpenImmersion (B.inclusion.map j₂)),
+    (hP : B.Contains (Stacks.Chow.relativeProjectiveLine (AlgebraicGeometry.Spec (.of k)))) :
+    ∃ (X X₁ X₂ : B.Scheme) (j₁ : X₁ ⟶ X) (j₂ : X₂ ⟶ X) (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+      (_ : AlgebraicGeometry.IsProper f) (_ : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j₁))
+      (_ : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j₂)),
       Set.range (B.inclusion.map j₁).base ∪ Set.range (B.inclusion.map j₂).base = Set.univ ∧
       ∃ F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u},
         ¬ Function.Surjective
           ((compactlySupportedSections_openInclusion k B j₁ f F).val.coprod
             (compactlySupportedSections_openInclusion k B j₂ f F).val) := by
-  let S : Scheme.{u} := Spec (.of k)
+  let S : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of k)
   let P := Stacks.Chow.relativeProjectiveLine S
   let R₀ : Set P := Set.range (Stacks.Chow.lineZeroSection S)
   let R₁ : Set P := Set.range (Stacks.Chow.lineInfinitySection S)
@@ -200,16 +202,16 @@ public theorem exists_zariskiCovering_not_surjective_compactlySupportedSections
   let j₁ : X₁ ⟶ X := ObjectProperty.homMk U₁.ι
   have hj₀ : B.inclusion.map j₀ = U₀.ι := rfl
   have hj₁ : B.inclusion.map j₁ = U₁.ι := rfl
-  have : IsOpenImmersion (B.inclusion.map j₀) := inferInstanceAs (IsOpenImmersion U₀.ι)
-  have : IsOpenImmersion (B.inclusion.map j₁) := inferInstanceAs (IsOpenImmersion U₁.ι)
-  let f : X.obj ⟶ Spec (.of k) := P ↘ S
-  have : IsProper f := Stacks.Chow.isProper_relativeProjectiveLine_over S
-  have : IsIntegral X.obj := inferInstanceAs (IsIntegral P)
+  have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j₀) := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion U₀.ι)
+  have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j₁) := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion U₁.ι)
+  let f : X.obj ⟶ AlgebraicGeometry.Spec (.of k) := P ↘ S
+  have : AlgebraicGeometry.IsProper f := Stacks.Chow.isProper_relativeProjectiveLine_over S
+  have : AlgebraicGeometry.IsIntegral X.obj := inferInstanceAs (AlgebraicGeometry.IsIntegral P)
   have hr₀ : Set.range (B.inclusion.map j₀).base = R₀ᶜ := by
-    rw [hj₀, Scheme.Opens.range_ι]
+    rw [hj₀, AlgebraicGeometry.Scheme.Opens.range_ι]
     rfl
   have hr₁ : Set.range (B.inclusion.map j₁).base = R₁ᶜ := by
-    rw [hj₁, Scheme.Opens.range_ι]
+    rw [hj₁, AlgebraicGeometry.Scheme.Opens.range_ι]
     rfl
   obtain ⟨s⟩ : Nonempty S := inferInstance
   refine ⟨X, X₀, X₁, j₀, j₁, f, inferInstance, inferInstance, inferInstance, ?_,
@@ -232,3 +234,4 @@ end NotCosheaf
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

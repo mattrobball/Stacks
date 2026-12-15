@@ -42,15 +42,17 @@ This file sets up the comparison: it makes an `A`-module killed by `𝔪_A` a `k
 * [Stacks Project, Tag 08QQ](https://stacks.math.columbia.edu/tag/08QQ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.Artin
+open _root_.CategoryTheory Deformation Deformation.Artin
 
 namespace AlgebraicGeometry.ProperFlatSpaceDeformation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -110,25 +112,25 @@ end ResidueModule
 
 /-! ### The special fibre over its chart -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {x₀ : CartesianProperFlatSpaces B S hS}
   {hx₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
 
 variable (x₀ hx₀) in
 include hx₀ in
 /-- The spectrum of the residue field belongs to the site. -/
-theorem contains_specialFibre : B.Contains (Spec (.of k)) := by
+theorem contains_specialFibre : B.Contains (AlgebraicGeometry.Spec (.of k)) := by
   have h := congrArg Over.left hx₀
-  change ((cartesianProperFlatProjection B S hS).obj x₀).left.obj = Spec (.of k) at h
+  change ((cartesianProperFlatProjection B S hS).obj x₀).left.obj = AlgebraicGeometry.Spec (.of k) at h
   exact h ▸ ((cartesianProperFlatProjection B S hS).obj x₀).left.property
 
 variable (x₀ hx₀) in
 /-- `x₀` lies over the chart `Spec k ⟶ Spec Λ ⟶ S`, as an object of the site. -/
 theorem obj_eq_specialFibre :
     (cartesianProperFlatProjection B S hS).obj x₀ =
-      algebraOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+      algebraOver k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
         (contains_specialFibre x₀ hx₀) :=
   BigFppfOver.obj_injective_post_inclusion B S hS hx₀
 
@@ -190,3 +192,4 @@ theorem deformationObstructionGroupsVanish_of_embed_of_subsingleton
 end AlgebraicGeometry.ProperFlatSpaceDeformation
 
 end
+end Stacks

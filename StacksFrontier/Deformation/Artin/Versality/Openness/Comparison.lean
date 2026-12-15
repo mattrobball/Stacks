@@ -33,11 +33,12 @@ smooth on predeformation categories.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Artin
 
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v v' w w' vX vY vZ wX wY wZ
 
@@ -64,7 +65,7 @@ composes it with the library's form of Stacks 07XV. -/
 
 noncomputable section Comparison
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe uA uB vA vB
 
@@ -315,13 +316,13 @@ preimage of a reversed arrow; the conclusion itself needs no hypothesis on eithe
 An isomorphism of categories over the site is the case this exists for: it lets the condition be
 transported from one presentation of a 2-fibre product to another. -/
 public theorem isSmoothOnPredeformationCategories_of_full_of_surjective_obj
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : Type vX} [Category.{wX} X] {Y : Type vY} [Category.{wY} Y]
-    (pX : X ⥤ BigFppfOver B S hS) (pY : Y ⥤ BigFppfOver B S hS)
+    (pX : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (pY : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
     (F : X ⥤ Y) (hF : F ⋙ pY = pX) [F.Full] [F.Faithful]
     (hsurj : Function.Surjective F.obj) :
     IsSmoothOnPredeformationCategories B S hS pX pY F hF := by
-  let Q : BigFppfOver B S hS ⥤ Over S := Over.post B.inclusion
+  let Q : AlgebraicGeometry.BigFppfOver B S hS ⥤ Over S := Over.post B.inclusion
   dsimp [IsSmoothOnPredeformationCategories]
   intro Λ k _ _ _ iΛ x₀ hx₀ _ _ _
   have hF' : F ⋙ pY ⋙ Q = pX ⋙ Q := comp_over_eq hF Q
@@ -348,20 +349,20 @@ the Stacks project, which works with 1-morphisms up to 2-isomorphism throughout.
 *establishes* the condition for a comparison that is full and surjective on objects, this
 *transports* it along an arbitrary 2-isomorphism; neither hypothesis implies the other. -/
 public theorem isSmoothOnPredeformationCategories_of_natIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : Type vX} [Category.{wX} X] {Y : Type vY} [Category.{wY} Y]
-    (pX : X ⥤ BigFppfOver B S hS) (pY : Y ⥤ BigFppfOver B S hS)
+    (pX : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (pY : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
     (F G : X ⥤ Y) (hF : F ⋙ pY = pX) (hG : G ⋙ pY = pX) (α : F ≅ G)
     (hα : ∀ x : X, pY.IsHomLift (𝟙 (pX.obj x)) (α.hom.app x))
     (h : IsSmoothOnPredeformationCategories B S hS pX pY F hF) :
     IsSmoothOnPredeformationCategories B S hS pX pY G hG := by
-  let Q : BigFppfOver B S hS ⥤ Over S := Over.post B.inclusion
+  let Q : AlgebraicGeometry.BigFppfOver B S hS ⥤ Over S := Over.post B.inclusion
   dsimp [IsSmoothOnPredeformationCategories] at h ⊢
   intro Λ k _ _ _ iΛ x₀ hx₀ hLFT hQC hOpen
   have hF' : F ⋙ pY ⋙ Q = pX ⋙ Q := comp_over_eq hF Q
   have hG' : G ⋙ pY ⋙ Q = pX ⋙ Q := comp_over_eq hG Q
   have hαQ : ∀ x : X, (pY ⋙ Q).IsHomLift (𝟙 ((pX ⋙ Q).obj x)) (α.hom.app x) := fun x => by
-    have H := Functor.isHomLift_comp_functor (p := pY) Q (𝟙 (pX.obj x)) (α.hom.app x) (hα x)
+    have H := CategoryTheory.Functor.isHomLift_comp_functor (p := pY) Q (𝟙 (pX.obj x)) (α.hom.app x) (hα x)
     rw [Q.map_id] at H
     exact H
   refine (isSmooth_explicitMap_iff iΛ (pX ⋙ Q) x₀ hx₀ (pY ⋙ Q) G hG'
@@ -375,22 +376,22 @@ public theorem isSmoothOnPredeformationCategories_of_natIso
 `CategoryTheory.TwoFibreProductOver.swap` is full, faithful and an involution on objects on the
 nose, and it is strictly over the site, so the previous result applies to it. -/
 public theorem isSmoothOnPredeformationCategories_twoFibreProductSwap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : Type vX} [Category.{wX} X] {Y : Type vY} [Category.{wY} Y]
     {Z : Type vZ} [Category.{wZ} Z]
-    (pX : X ⥤ BigFppfOver B S hS) (pZ : Z ⥤ BigFppfOver B S hS)
-    (pY : Y ⥤ BigFppfOver B S hS) (f : X ⥤ Y) (g : Z ⥤ Y) :
+    (pX : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (pZ : Z ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pY : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS) (f : X ⥤ Y) (g : Z ⥤ Y) :
     IsSmoothOnPredeformationCategories B S hS
-      (TwoFibreProductOver.structureFunctor pZ pX pY g f)
-      (TwoFibreProductOver.structureFunctor pX pZ pY f g)
-      (TwoFibreProductOver.swap pZ pX pY g f)
-      (TwoFibreProductOver.swap_comp_structureFunctor pZ pX pY g f) :=
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pZ pX pY g f)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g)
+      (CategoryTheory.TwoFibreProductOver.swap pZ pX pY g f)
+      (CategoryTheory.TwoFibreProductOver.swap_comp_structureFunctor pZ pX pY g f) :=
   isSmoothOnPredeformationCategories_of_full_of_surjective_obj B S hS
-    (TwoFibreProductOver.structureFunctor pZ pX pY g f)
-    (TwoFibreProductOver.structureFunctor pX pZ pY f g)
-    (TwoFibreProductOver.swap pZ pX pY g f)
-    (TwoFibreProductOver.swap_comp_structureFunctor pZ pX pY g f)
-    (fun P => ⟨(TwoFibreProductOver.swap pX pZ pY f g).obj P, rfl⟩)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pZ pX pY g f)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g)
+    (CategoryTheory.TwoFibreProductOver.swap pZ pX pY g f)
+    (CategoryTheory.TwoFibreProductOver.swap_comp_structureFunctor pZ pX pY g f)
+    (fun P => ⟨(CategoryTheory.TwoFibreProductOver.swap pX pZ pY f g).obj P, rfl⟩)
 
 /-- **Stacks 07XV at the other ordering of the cospan.** The library's form of Stacks 07XV,
 `Deformation.Artin.isSmoothOnPredeformationCategories_twoFibreProductSnd`, concludes the
@@ -402,25 +403,25 @@ presents a base change along a scheme-valued point of the target.
 It carries no tag: it is Stacks 07XV composed, by Stacks 07XU, with the exchange of
 the two factors, so the tag is already registered on the declaration carrying the content. -/
 public theorem isSmoothOnPredeformationCategories_twoFibreProductFst
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
     {X : Type vX} [Category.{wX} X] {Y : Type vY} [Category.{wY} Y]
     {Z : Type vZ} [Category.{wZ} Z]
-    (pX : X ⥤ BigFppfOver B S hS) (pY : Y ⥤ BigFppfOver B S hS)
-    (pZ : Z ⥤ BigFppfOver B S hS) (f : X ⥤ Y) (g : Z ⥤ Y)
-    (hpX : pX.IsFiberedInGroupoids) (hpY : pY.IsFiberedInGroupoids)
-    (hpZ : pZ.IsFiberedInGroupoids)
+    (pX : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (pY : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pZ : Z ⥤ AlgebraicGeometry.BigFppfOver B S hS) (f : X ⥤ Y) (g : Z ⥤ Y)
+    (hpX : (CategoryTheory.Functor.IsFiberedInGroupoids pX)) (hpY : (CategoryTheory.Functor.IsFiberedInGroupoids pY))
+    (hpZ : (CategoryTheory.Functor.IsFiberedInGroupoids pZ))
     (hf : f ⋙ pY = pX) (hg : g ⋙ pY = pZ)
     (h : IsSmoothOnPredeformationCategories B S hS pX pY f hf) :
     IsSmoothOnPredeformationCategories B S hS
-      (TwoFibreProductOver.structureFunctor pZ pX pY g f) pZ
-      (TwoFibreProductOver.fst pZ pX pY g f)
-      (TwoFibreProductOver.fst_comp_eq) :=
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pZ pX pY g f) pZ
+      (CategoryTheory.TwoFibreProductOver.fst pZ pX pY g f)
+      (CategoryTheory.TwoFibreProductOver.fst_comp_eq) :=
   isSmoothOnPredeformationCategories_comp B S hS
-    (TwoFibreProductOver.structureFunctor pZ pX pY g f)
-    (TwoFibreProductOver.structureFunctor pX pZ pY f g) pZ
-    (TwoFibreProductOver.swap pZ pX pY g f) (TwoFibreProductOver.snd pX pZ pY f g)
-    (TwoFibreProductOver.swap_comp_structureFunctor pZ pX pY g f)
-    TwoFibreProductOver.snd_comp_eq
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pZ pX pY g f)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g) pZ
+    (CategoryTheory.TwoFibreProductOver.swap pZ pX pY g f) (CategoryTheory.TwoFibreProductOver.snd pX pZ pY f g)
+    (CategoryTheory.TwoFibreProductOver.swap_comp_structureFunctor pZ pX pY g f)
+    CategoryTheory.TwoFibreProductOver.snd_comp_eq
     (isSmoothOnPredeformationCategories_twoFibreProductSwap B S hS pX pZ pY f g)
     (isSmoothOnPredeformationCategories_twoFibreProductSnd B S hS pX pY pZ f g
       hpX hpY hpZ hf hg h)
@@ -430,3 +431,4 @@ end Comparison
 end
 
 end Deformation.Artin
+end Stacks

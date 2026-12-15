@@ -35,14 +35,16 @@ categories.
 * [Stacks Project, Tag 0EL1](https://stacks.math.columbia.edu/tag/0EL1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.FormalFunctions (baseIdealSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Algebraization
 open Stacks.Descent (pushUnit pullbackCompHom)
@@ -76,8 +78,8 @@ private theorem unit_comp_map_comp_eq_of_projection {C : Type*} [Category C]
 
 section Compare
 
-variable (A : Type u) [CommRing A] (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-  [IsLocallyNoetherian X] [LocallyOfFiniteType f]
+variable (A : Type u) [CommRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+  [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.LocallyOfFiniteType f]
   (P : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
   (S : AdicCoherentModuleSystem A I f)
   (β : ∀ n : ℕ, ((completionFunctor X (baseIdealSheaf A I f)).obj P).obj.obj (op n) ≅
@@ -94,7 +96,7 @@ public def adicThickeningEssSurjIso (n : ℕ) :
 given comparison `β n`, composed with the inverse of
 `AlgebraicGeometry.adicThickeningCompletionPushforwardIso`. -/
 public theorem map_adicThickeningEssSurjIso (n : ℕ) :
-    (Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).map
+    (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).map
         (adicThickeningEssSurjIso A I f P S β n).hom =
       (adicThickeningCompletionPushforwardIso A I f P n).inv ≫ (β n).hom :=
   (Stacks.ClosedImmersion.fullyFaithfulPushforward
@@ -107,7 +109,7 @@ public theorem adicThickeningEssSurjIso_comm
           (homOfLE (Nat.le_succ n)).op ≫ (β n).hom =
         (β (n + 1)).hom ≫ adicPushforwardTransition A I f S n)
     (n : ℕ) :
-    (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map
           (adicThickeningEssSurjIso A I f P S β (n + 1)).hom ≫ (S.transitionIso n).hom =
       (adicThickeningCompletionTransition A I f P.obj n).hom ≫
         (adicThickeningEssSurjIso A I f P S β n).hom := by
@@ -141,8 +143,8 @@ end Compare
 
 section SystemIso
 
-variable (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of A)) [IsLocallyNoetherian X] [LocallyOfFiniteType f]
+variable (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.LocallyOfFiniteType f]
   (Q : CoherentModulesProperOver f) (S : AdicCoherentModuleSystem A I f)
   (β : ∀ n : ℕ, ((completionFunctor X (baseIdealSheaf A I f)).obj Q.obj).obj.obj (op n) ≅
     adicPushforwardObj A I f S n)
@@ -160,7 +162,7 @@ public def adicThickeningEssSurjSystemIso
   inv :=
     { app := fun n => (adicThickeningEssSurjIso A I f Q.obj S β n).inv
       comm := fun n => inv_comp_eq_comp_inv_of_comm
-        ((Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).mapIso
+        ((AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).mapIso
           (adicThickeningEssSurjIso A I f Q.obj S β (n + 1)))
         (adicThickeningEssSurjIso A I f Q.obj S β n)
         (adicThickeningEssSurjIso_comm A I f Q.obj S β hβ n) }
@@ -175,8 +177,8 @@ end SystemIso
 
 section Degreewise
 
-variable (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of A)) [IsLocallyNoetherian X] [LocallyOfFiniteType f]
+variable (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.LocallyOfFiniteType f]
   (P : CoherentModulesProperOver f) (S : AdicCoherentModuleSystem A I f)
 
 /-- The underlying isomorphism of inverse systems of `𝒪_X`-modules. -/
@@ -221,10 +223,10 @@ coherent modules on the adic thickenings, with the support of its first term pro
 over `A`. -/
 public theorem essSurj_adicThickeningCompletionFunctor
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     (adicThickeningCompletionFunctor A I f).EssSurj := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have := isEquivalence_completionFunctorProperOver_holds A I f
   refine ⟨fun S => ?_⟩
   let e := (completionFunctorProperOver A I f).objObjPreimageIso (adicPushforwardSystem A I f S)
@@ -244,8 +246,8 @@ to the systems (F n, phi n) of clauses (1), (2) and (3) is an equivalence of cat
 Noetherian and I-adically complete and X -> Spec A separated and of finite type"]
 public theorem isEquivalence_adicThickeningCompletionFunctor
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     (adicThickeningCompletionFunctor A I f).IsEquivalence :=
   isEquivalence_adicThickeningCompletionFunctor_of_essSurj A I f
     (essSurj_adicThickeningCompletionFunctor A I f)
@@ -253,3 +255,4 @@ public theorem isEquivalence_adicThickeningCompletionFunctor
 end AlgebraicGeometry
 
 end
+end Stacks

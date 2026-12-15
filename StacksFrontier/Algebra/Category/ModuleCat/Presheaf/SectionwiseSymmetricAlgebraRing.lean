@@ -35,13 +35,15 @@ charts in `StacksFrontier.AlgebraicGeometry.Spaces.Limits.SymmetricSectionsAlgeb
   family of linear maps.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ u₁ w
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 
@@ -58,7 +60,7 @@ noncomputable def sectionwiseSymAlg (F : PresheafOfModules.{w} (O ⋙ forget₂ 
       (fun r => congrArg (fun φ : (O ⋙ forget₂ _ RingCat).obj X ⟶
         (O ⋙ forget₂ _ RingCat).obj X => (ConcreteCategory.hom φ) r)
         ((O ⋙ forget₂ _ RingCat).map_id X))
-      (fun m => F.map_id_apply_ungraded X m) x
+      (fun m => (map_id_apply_ungraded F X m)) x
   map_comp {X _ Z} f g := by
     ext x
     exact SymmetricAlgebra.mapₛₗ_eq_comp (F.restrictₛₗ f) (F.restrictₛₗ g) (F.restrictₛₗ (f ≫ g))
@@ -230,3 +232,4 @@ theorem sectionwiseSymAlg_hom_ext {g g' : sectionwiseSymAlg F ⟶ A}
 end PresheafOfModules
 
 end
+end Stacks

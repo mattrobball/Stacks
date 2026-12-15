@@ -86,18 +86,20 @@ tag.
 * [Stacks Project, Tag 0AGQ](https://stacks.math.columbia.edu/tag/0AGQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A scheme with a point whose local ring has Krull dimension two has a second point.** Were
 `y` the only point, the space would be discrete and so of topological Krull dimension zero,
 while the local ring at a point never exceeds the dimension of the space. -/
-public theorem exists_ne_of_ringKrullDim_stalk_eq_two {Y : Scheme.{u}} (y : Y)
+public theorem exists_ne_of_ringKrullDim_stalk_eq_two {Y : AlgebraicGeometry.Scheme.{u}} (y : Y)
     (hdim : ringKrullDim (Y.presheaf.stalk y) = 2) :
     ∃ y₀ : Y, y₀ ≠ y := by
   by_contra hno
@@ -111,17 +113,17 @@ public theorem exists_ne_of_ringKrullDim_stalk_eq_two {Y : Scheme.{u}} (y : Y)
 /-- **The binder `hI0` discharged.** On a reduced scheme the vanishing ideal of a closed point
 whose local ring has dimension two is nonzero, because the dimension forces a second point and
 `AlgebraicGeometry.vanishingIdeal_singleton_ne_bot` asks for nothing more. -/
-public theorem vanishingIdeal_singleton_ne_bot_of_ringKrullDim_stalk_eq_two {Y : Scheme.{u}}
-    [IsReduced Y] (y : Y) (hy : IsClosed ({y} : Set Y))
+public theorem vanishingIdeal_singleton_ne_bot_of_ringKrullDim_stalk_eq_two {Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsReduced Y] (y : Y) (hy : IsClosed ({y} : Set Y))
     (hdim : ringKrullDim (Y.presheaf.stalk y) = 2) :
-    Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ≠ ⊥ :=
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ≠ ⊥ :=
   let ⟨_y₀, hy₀⟩ := exists_ne_of_ringKrullDim_stalk_eq_two y hdim
   vanishingIdeal_singleton_ne_bot y hy hy₀
 
 /-- **A closed point whose local ring has dimension two is not the generic point.** Otherwise
 `{y}`, being closed, would equal the closure of the generic point, that is the whole space,
 leaving `Y` with no second point. -/
-public theorem genericPoint_ne_of_isClosed_of_ringKrullDim_stalk_eq_two {Y : Scheme.{u}}
+public theorem genericPoint_ne_of_isClosed_of_ringKrullDim_stalk_eq_two {Y : AlgebraicGeometry.Scheme.{u}}
     [IrreducibleSpace Y] (y : Y) (hy : IsClosed ({y} : Set Y))
     (hdim : ringKrullDim (Y.presheaf.stalk y) = 2) :
     genericPoint Y ≠ y := by
@@ -148,13 +150,13 @@ The name is longer than it needs to be on purpose:
 pointwise binders for the integrality that the chapter grants anyway. -/
 @[ega "I 6.5.5" "(ii), special case"]
 public theorem isBirational_of_isIso_morphismRestrict_of_genericPoint_mem
-    {X Y : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] (f : X ⟶ Y) (W : Y.Opens) (hiso : IsIso (f ∣_ W))
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) (W : Y.Opens) (hiso : IsIso (f ∣_ W))
     (hηY : genericPoint Y ∈ W) :
     IsBirational f := by
-  obtain ⟨x', hx'⟩ := (Scheme.homeoOfIso (asIso (f ∣_ W))).surjective ⟨genericPoint Y, hηY⟩
+  obtain ⟨x', hx'⟩ := (AlgebraicGeometry.Scheme.homeoOfIso (asIso (f ∣_ W))).surjective ⟨genericPoint Y, hηY⟩
   have hx'eq : f.base x'.val = genericPoint Y := by
-    have hcoe := morphismRestrict_base_coe f W x'
+    have hcoe := AlgebraicGeometry.morphismRestrict_base_coe f W x'
     rw [← hcoe]
     exact congrArg Subtype.val hx'
   have hgen : f.base (genericPoint X) = genericPoint Y := by
@@ -181,8 +183,8 @@ That dimension puts the generic point of the base inside `W = Y ∖ {y}`
 morphism is an isomorphism by
 `AlgebraicGeometry.isIso_morphismRestrict_of_isIso_c_of_quasiFiniteAt`: the setup grants
 `f_* 𝒪_X = 𝒪_Y`, and every point over `W` is off the curve because the curve is carried to `y`. -/
-public theorem isBirational_of_steinSetup {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
-    {D : X.IdealSheafData} (f : X ⟶ Y) (y : Y) (hsetup : D.IsSteinContractionSetup f y)
+public theorem isBirational_of_steinSetup {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    {D : X.IdealSheafData} (f : X ⟶ Y) (y : Y) (hsetup : (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f y))
     (hdim : ringKrullDim (Y.presheaf.stalk y) = 2) :
     IsBirational f := by
   have := hsetup.isProper
@@ -190,7 +192,7 @@ public theorem isBirational_of_steinSetup {X Y : Scheme.{u}} [IsIntegral X] [IsI
   obtain ⟨W, hWc⟩ : ∃ W : Y.Opens, (W : Set Y) = ({y} : Set Y)ᶜ :=
     ⟨⟨{y}ᶜ, hsetup.isClosed_singleton.isOpen_compl⟩, rfl⟩
   have hsupp : ∀ x ∈ (D.support : Set X), f.base x = y :=
-    (D.forall_subschemeι_base_eq_iff_forall_mem_support f y).1 hsetup.base_eq
+    ((AlgebraicGeometry.Scheme.IdealSheafData.forall_subschemeι_base_eq_iff_forall_mem_support D f y)).1 hsetup.base_eq
   have hiso : IsIso (f ∣_ W) := by
     refine isIso_morphismRestrict_of_isIso_c_of_quasiFiniteAt f W fun x hx ↦
       hsetup.quasiFinite_of_notMem x fun hmem ↦ ?_
@@ -203,3 +205,4 @@ public theorem isBirational_of_steinSetup {X Y : Scheme.{u}} [IsIntegral X] [IsI
 end AlgebraicGeometry
 
 end
+end Stacks

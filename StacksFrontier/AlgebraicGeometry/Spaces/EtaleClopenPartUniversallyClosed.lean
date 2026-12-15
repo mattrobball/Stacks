@@ -63,17 +63,19 @@ steps 1 to 5 of the source proof.
 * [Stacks Project, Tag 08AJ](https://stacks.math.columbia.edu/tag/08AJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The factorisation through the subspace cut out by the image -/
 
@@ -225,3 +227,4 @@ theorem exists_clopen_part_universallyClosed_of_isEtale_of_isFinite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

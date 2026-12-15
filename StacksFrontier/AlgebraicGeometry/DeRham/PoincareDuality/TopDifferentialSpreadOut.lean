@@ -48,12 +48,12 @@ last one supplies it by [Stacks, Tag 0FVV], part (7).
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace ModuleCat AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace ModuleCat _root_.Stacks.CategoryTheory.ModuleCat AlgebraicGeometry
 open Stacks.Cohomology.Leray (sectionsFunctor)
 open Stacks.Duality (dualizingModule)
 
@@ -92,11 +92,11 @@ on `Hⁿ` exactly when the de Rham differential of the base change is. -/
 theorem homologyMap_extendScalars_deRham_eq_zero_iff (e n : ℕ) :
     HomologicalComplex.homologyMap
         (((ModuleCat.extendScalars φ).mapHomologicalComplex (ComplexShape.up ℕ)).map
-          (alternatingCechModulePush f U (Scheme.Hom.deRhamPresheafD f e)
-            (Scheme.Hom.deRhamPresheafD_app_smul f e))) n = 0 ↔
+          (alternatingCechModulePush f U (AlgebraicGeometry.Scheme.Hom.deRhamPresheafD f e)
+            (AlgebraicGeometry.Scheme.Hom.deRhamPresheafD_app_smul f e))) n = 0 ↔
       HomologicalComplex.homologyMap
-        (alternatingCechModulePush f' (fun i => g ⁻¹ᵁ U i) (Scheme.Hom.deRhamPresheafD f' e)
-          (Scheme.Hom.deRhamPresheafD_app_smul f' e)) n = 0 := by
+        (alternatingCechModulePush f' (fun i => g ⁻¹ᵁ U i) (AlgebraicGeometry.Scheme.Hom.deRhamPresheafD f' e)
+          (AlgebraicGeometry.Scheme.Hom.deRhamPresheafD_app_smul f' e)) n = 0 := by
   have sq := congrArg (fun ψ => HomologicalComplex.homologyMap ψ n)
     (formsCechBaseChangeIso_comm φ f f' g hsq U hUaff e)
   simp only [HomologicalComplex.homologyMap_comp] at sq
@@ -122,13 +122,13 @@ open Stacks.Cech
 characteristic**: such a residue field is finite over `ℤ` (`ℤ` is a Jacobson ring), so integral
 over `ℤ`, and `ℤ` is not a field. -/
 @[ega "IV 10.4.6" "base ring Z"]
-theorem exists_prime_charP_quotient_of_finiteType {R : Type u} [CommRing R]
+theorem _root_.Stacks.AlgebraicGeometry.TopDegreeDifferential.exists_prime_charP_quotient_of_finiteType {R : Type u} [CommRing R]
     [Algebra.FiniteType ℤ R] (m : Ideal R) [m.IsMaximal] :
     ∃ p : ℕ, p.Prime ∧ CharP (R ⧸ m) p := by
   let := Ideal.Quotient.field m
   have : Algebra.FiniteType ℤ (R ⧸ m) :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ ℤ m) Ideal.Quotient.mk_surjective
-  have := int_isJacobsonRing
+  have := Stacks.int_isJacobsonRing
   have : Module.Finite ℤ (R ⧸ m) := finite_of_finite_type_of_isJacobsonRing ℤ (R ⧸ m)
   have : Algebra.IsIntegral ℤ (R ⧸ m) := Algebra.IsIntegral.of_finite ℤ (R ⧸ m)
   have hninj : ¬ Function.Injective (algebraMap ℤ (R ⧸ m)) := fun h =>
@@ -144,18 +144,18 @@ theorem exists_prime_charP_quotient_of_finiteType {R : Type u} [CommRing R]
 type over `ℤ`, base changed to a residue field at a maximal ideal, is zero on top cohomology**,
 given the identification of the dualizing module of smooth proper schemes over fields with their
 top forms: the residue field is finite. -/
-private theorem homologyMap_extendScalars_quotient_deRham_eq_zero
+private theorem _root_.Stacks.AlgebraicGeometry.TopDegreeDifferential.homologyMap_extendScalars_quotient_deRham_eq_zero
     (hω : ∀ {K : Type u} [Field K] {Z : Scheme.{u}} (h : Z ⟶ Spec (.of K)) [IsProper h]
       (n : ℕ) [SmoothOfRelativeDimension n h],
-      Nonempty (dualizingModule h ≅ Scheme.Hom.relativeDifferentialForms h n))
+      Nonempty (dualizingModule h ≅ Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h n))
     {R : Type u} [CommRing R] [Algebra.FiniteType ℤ R] {Y : Scheme.{u}}
     (h : Y ⟶ Spec (.of R)) [IsProper h] (e : ℕ) [SmoothOfRelativeDimension (e + 1) h]
     {I : Type u} [Finite I] [LinearOrder I] (U : I → Y.Opens) (hU : (⊤ : Y.Opens) = ⨆ i, U i)
     (hUaff : ∀ i, IsAffineOpen (U i)) (m : Ideal R) [m.IsMaximal] :
     HomologicalComplex.homologyMap
       (((extendScalars (Ideal.Quotient.mk m)).mapHomologicalComplex (ComplexShape.up ℕ)).map
-        (alternatingCechModulePush h U (Scheme.Hom.deRhamPresheafD h e)
-          (Scheme.Hom.deRhamPresheafD_app_smul h e))) (e + 1) = 0 := by
+        (alternatingCechModulePush h U (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamPresheafD h e)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamPresheafD_app_smul h e))) (e + 1) = 0 := by
   let πm : R →+* R ⧸ m := Ideal.Quotient.mk m
   set g := pullback.snd h (Spec.map (CommRingCat.ofHom πm))
   have hsqm : IsPullback (pullback.fst h (Spec.map (CommRingCat.ofHom πm))) g h
@@ -176,14 +176,14 @@ private theorem homologyMap_extendScalars_quotient_deRham_eq_zero
     rw [← Scheme.Hom.preimage_iSup, ← hU, Scheme.Hom.preimage_top]
   rw [← rightDerived_map_deRham_d_eq_zero_iff_homologyMap _ _ hUm
     (fun i => (hUaff i).preimage _) e e]
-  obtain ⟨p, hp, hcp⟩ := exists_prime_charP_quotient_of_finiteType m
+  obtain ⟨p, hp, hcp⟩ := Stacks.AlgebraicGeometry.TopDegreeDifferential.exists_prime_charP_quotient_of_finiteType m
   have := Fact.mk hp
   let := Ideal.Quotient.field m
   have : Smooth g := SmoothOfRelativeDimension.smooth (e + 1) _
-  exact rightDerived_map_deRham_d_eq_zero_of_charP hω p g
-    (equidimensional_of_topologicalKrullDimAt_eq (R ⧸ m) _ g (d := e + 1) fun z =>
-      topologicalKrullDimAt_eq_of_smoothOfRelativeDimension_over_field (e + 1) g z) e
-    (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field (e + 1) g)
+  exact Stacks.AlgebraicGeometry.TopDegreeDifferential.rightDerived_map_deRham_d_eq_zero_of_charP hω p g
+    (Stacks.AlgebraicGeometry.equidimensional_of_topologicalKrullDimAt_eq (R ⧸ m) _ g (d := e + 1) fun z =>
+      Stacks.AlgebraicGeometry.topologicalKrullDimAt_eq_of_smoothOfRelativeDimension_over_field (e + 1) g z) e
+    (Stacks.AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field (e + 1) g)
 
 /-- **The top differential on the Čech complexes of a smooth proper scheme over a ring of finite
 type over `ℤ`, base changed to a field containing the ring, is zero on top cohomology**, given the
@@ -192,10 +192,10 @@ It is zero on top cohomology over every residue field at a maximal ideal, which 
 (`AlgebraicGeometry.TopDegreeDifferential.rightDerived_map_deRham_d_eq_zero_of_charP`), and the
 Čech complexes satisfy the hypotheses of
 `Stacks.FlatComplexTopDegree.homologyMap_extendScalars_eq_zero_of_forall_isMaximal`. -/
-theorem homologyMap_extendScalars_deRham_eq_zero_of_finiteType
+theorem _root_.Stacks.AlgebraicGeometry.TopDegreeDifferential.homologyMap_extendScalars_deRham_eq_zero_of_finiteType
     (hω : ∀ {K : Type u} [Field K] {Z : Scheme.{u}} (h : Z ⟶ Spec (.of K)) [IsProper h]
       (n : ℕ) [SmoothOfRelativeDimension n h],
-      Nonempty (dualizingModule h ≅ Scheme.Hom.relativeDifferentialForms h n))
+      Nonempty (dualizingModule h ≅ Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h n))
     {R : Type u} [CommRing R] [IsDomain R] [Algebra.FiniteType ℤ R] {Y : Scheme.{u}}
     (h : Y ⟶ Spec (.of R)) [IsProper h] (e : ℕ) [SmoothOfRelativeDimension (e + 1) h]
     {I : Type u} [Finite I] [LinearOrder I] (U : I → Y.Opens) (hU : (⊤ : Y.Opens) = ⨆ i, U i)
@@ -203,55 +203,55 @@ theorem homologyMap_extendScalars_deRham_eq_zero_of_finiteType
     (hι : Function.Injective ι) :
     HomologicalComplex.homologyMap
       (((extendScalars ι).mapHomologicalComplex (ComplexShape.up ℕ)).map
-        (alternatingCechModulePush h U (Scheme.Hom.deRhamPresheafD h e)
-          (Scheme.Hom.deRhamPresheafD_app_smul h e))) (e + 1) = 0 := by
+        (alternatingCechModulePush h U (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamPresheafD h e)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamPresheafD_app_smul h e))) (e + 1) = 0 := by
   classical
   have := Fintype.ofFinite I
   have : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
-  have := int_isJacobsonRing
+  have := Stacks.int_isJacobsonRing
   have : IsJacobsonRing R := isJacobsonRing_of_finiteType (A := ℤ)
   have : Smooth h := SmoothOfRelativeDimension.smooth (e + 1) h
   have hflat : ∀ p : ℕ, ∀ i, Module.Flat R
-      ((alternatingCechModuleComplex h U (h.relativeDifferentialForms (p : ℤ))).X i) := fun p =>
-    have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms h p
-    have := ProperSmoothDeRham.isFiniteLocallyFree_relativeDifferentialForms h p
+      ((alternatingCechModuleComplex h U ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h (p : ℤ)))).X i) := fun p =>
+    have := Stacks.AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms h p
+    have := Stacks.AlgebraicGeometry.ProperSmoothDeRham.isFiniteLocallyFree_relativeDifferentialForms h p
     alternatingCechModuleComplex_flat h U _ hUaff
-      (VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree h _)
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms h e
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms h (e + 1)
+      (Stacks.AlgebraicGeometry.VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree h _)
+  have := Stacks.AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms h e
+  have := Stacks.AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms h (e + 1)
   have := hflat e
   have := hflat (e + 1)
-  have := Scheme.Hom.isCoherent_relativeDifferentialForms h e
-  have := Scheme.Hom.isCoherent_relativeDifferentialForms h (e + 1)
+  have := Stacks.AlgebraicGeometry.Scheme.Hom.isCoherent_relativeDifferentialForms h e
+  have := Stacks.AlgebraicGeometry.Scheme.Hom.isCoherent_relativeDifferentialForms h (e + 1)
   have : Module.Finite R ((alternatingCechModuleComplex h U
-      (h.relativeDifferentialForms ((e + 1 : ℕ) : ℤ))).homology (e + 1)) :=
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h ((e + 1 : ℕ) : ℤ)))).homology (e + 1)) :=
     moduleFinite_homology_alternatingCechModuleComplex h U hU _ hUaff (e + 1)
-  have hfib := topologicalKrullDim_fiber_le_of_smoothOfRelativeDimension (e + 1) h
+  have hfib := Stacks.AlgebraicGeometry.topologicalKrullDim_fiber_le_of_smoothOfRelativeDimension (e + 1) h
   exact Stacks.FlatComplexTopDegree.homologyMap_extendScalars_eq_zero_of_forall_isMaximal
-    (alternatingCechModulePush h U (Scheme.Hom.deRhamPresheafD h e)
-      (Scheme.Hom.deRhamPresheafD_app_smul h e)) e (Fintype.card I)
+    (alternatingCechModulePush h U (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamPresheafD h e)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamPresheafD_app_smul h e)) e (Fintype.card I)
     (fun i hi => subsingleton_alternatingSubmodule h U _ hi)
     (fun i hi => subsingleton_alternatingSubmodule h U _ hi)
     (fun i hi => isZero_homology_alternatingCechModuleComplex h U hU _ hUaff hfib hi)
     (fun i hi => isZero_homology_alternatingCechModuleComplex h U hU _ hUaff hfib hi)
-    (fun m _ => homologyMap_extendScalars_quotient_deRham_eq_zero hω h e U hU hUaff m) ι hι
+    (fun m _ => Stacks.AlgebraicGeometry.TopDegreeDifferential.homologyMap_extendScalars_quotient_deRham_eq_zero hω h e U hU hUaff m) ι hι
 
 /-- **The top differential vanishes on cohomology, for a scheme smooth of relative dimension
 `e + 1` and proper over a field**, given the identification of the dualizing module of smooth
 proper schemes over fields with their top forms. -/
-theorem rightDerived_map_deRham_d_eq_zero_of_smoothOfRelativeDimension
+theorem _root_.Stacks.AlgebraicGeometry.TopDegreeDifferential.rightDerived_map_deRham_d_eq_zero_of_smoothOfRelativeDimension
     (hω : ∀ {K : Type u} [Field K] {Z : Scheme.{u}} (h : Z ⟶ Spec (.of K)) [IsProper h]
       (n : ℕ) [SmoothOfRelativeDimension n h],
-      Nonempty (dualizingModule h ≅ Scheme.Hom.relativeDifferentialForms h n))
+      Nonempty (dualizingModule h ≅ Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h n))
     {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (e : ℕ)
     [SmoothOfRelativeDimension (e + 1) f] :
     ((sectionsFunctor X.carrier ⊤).rightDerived (e + 1)).map
-      ((SheafOfModules.toSheaf _).map (f.deRhamComplex.d e (e + 1))) = 0 := by
+      ((SheafOfModules.toSheaf _).map ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamComplex f).d e (e + 1))) = 0 := by
   classical
   obtain ⟨j, Y, h, q', hprop, hsm, hpb⟩ :=
-    exists_isPullback_specAdjoin_smoothOfRelativeDimension k f (e + 1)
+    Stacks.AlgebraicGeometry.exists_isPullback_specAdjoin_smoothOfRelativeDimension k f (e + 1)
   let R₀ := Algebra.adjoin ℤ ((j.unop : Finset k) : Set k)
-  have : Algebra.FiniteType ℤ R₀ := finiteType_adjoinFinset_int k j.unop
+  have : Algebra.FiniteType ℤ R₀ := Stacks.AlgebraicGeometry.finiteType_adjoinFinset_int k j.unop
   let h₀ : Y ⟶ Spec (.of R₀) := h
   have : IsProper h₀ := hprop
   have : SmoothOfRelativeDimension (e + 1) h₀ := hsm
@@ -270,28 +270,28 @@ theorem rightDerived_map_deRham_d_eq_zero_of_smoothOfRelativeDimension
   rw [rightDerived_map_deRham_d_eq_zero_iff_homologyMap f (fun i => q' ⁻¹ᵁ U i) hU'
     (fun i => (hUaff i).preimage q') e e]
   exact (homologyMap_extendScalars_deRham_eq_zero_iff ι h₀ f q' hsq U hUaff e (e + 1)).1
-    (homologyMap_extendScalars_deRham_eq_zero_of_finiteType hω h₀ e U hU hUaff ι
+    (Stacks.AlgebraicGeometry.TopDegreeDifferential.homologyMap_extendScalars_deRham_eq_zero_of_finiteType hω h₀ e U hU hUaff ι
       Subtype.val_injective)
 
 /-- **The top differential of a smooth proper scheme over a field vanishes on top cohomology**
 ([Stacks, Tag 0FW6]), given the identification of the dualizing module of smooth proper schemes
 over fields with their top forms: for `X` smooth and proper over `k`, equidimensional of
 dimension `d`, `d : Hᵈ(X, Ω^{d-1}_{X/k}) ⟶ Hᵈ(X, Ω^d_{X/k})` is zero. -/
-theorem rightDerived_map_deRham_d_eq_zero
+theorem _root_.Stacks.AlgebraicGeometry.TopDegreeDifferential.rightDerived_map_deRham_d_eq_zero
     (hω : ∀ {K : Type u} [Field K] {Z : Scheme.{u}} (h : Z ⟶ Spec (.of K)) [IsProper h]
       (n : ℕ) [SmoothOfRelativeDimension n h],
-      Nonempty (dualizingModule h ≅ Scheme.Hom.relativeDifferentialForms h n))
+      Nonempty (dualizingModule h ≅ Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h n))
     {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
-    (hequi : TopologicalSpace.Equidimensional X) (d : ℕ)
+    (hequi : Stacks.TopologicalSpace.Equidimensional X) (d : ℕ)
     (hd : topologicalKrullDim X = (d : WithBot ℕ∞)) :
     ((sectionsFunctor X.carrier ⊤).rightDerived d).map
-      ((SheafOfModules.toSheaf _).map (f.deRhamComplex.d (d - 1) d)) = 0 := by
+      ((SheafOfModules.toSheaf _).map ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamComplex f).d (d - 1) d)) = 0 := by
   cases d with
   | zero =>
     rw [HomologicalComplex.shape _ _ _ (by simp), Functor.map_zero, Functor.map_zero]
   | succ e =>
-    have := smoothOfRelativeDimension_of_equidimensional k f hequi (e + 1) hd
-    exact rightDerived_map_deRham_d_eq_zero_of_smoothOfRelativeDimension hω f e
+    have := Stacks.AlgebraicGeometry.smoothOfRelativeDimension_of_equidimensional k f hequi (e + 1) hd
+    exact Stacks.AlgebraicGeometry.TopDegreeDifferential.rightDerived_map_deRham_d_eq_zero_of_smoothOfRelativeDimension hω f e
 
 /-- **[Stacks, Tag 0FW6].** Let `k` be a field and `X` a smooth proper scheme over `k`,
 equidimensional of dimension `d`. Then the map `d : Hᵈ(X, Ω^{d-1}_{X/k}) ⟶ Hᵈ(X, Ω^d_{X/k})`
@@ -299,13 +299,13 @@ induced by the de Rham differential is zero. The dualizing module of a smooth pr
 a field is its sheaf of top forms by [Stacks, Tag 0FVV], part (7). -/
 @[stacks 0FW6 "for X smooth proper over a field k, equidimensional of dimension d, the map \
 d : H^d(X, Omega^{d-1}_{X/k}) -> H^d(X, Omega^d_{X/k}) is zero"]
-theorem rightDerived_map_deRham_d_eq_zero_of_isProper_of_smooth {k : Type u} [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.TopDegreeDifferential.rightDerived_map_deRham_d_eq_zero_of_isProper_of_smooth {k : Type u} [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
-    (hequi : TopologicalSpace.Equidimensional X) (d : ℕ)
+    (hequi : Stacks.TopologicalSpace.Equidimensional X) (d : ℕ)
     (hd : topologicalKrullDim X = (d : WithBot ℕ∞)) :
     ((sectionsFunctor X.carrier ⊤).rightDerived d).map
-      ((SheafOfModules.toSheaf _).map (f.deRhamComplex.d (d - 1) d)) = 0 :=
-  rightDerived_map_deRham_d_eq_zero
+      ((SheafOfModules.toSheaf _).map ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamComplex f).d (d - 1) d)) = 0 :=
+  Stacks.AlgebraicGeometry.TopDegreeDifferential.rightDerived_map_deRham_d_eq_zero
     (@fun _ _ _ h _ n _ => And.right <|
       Stacks.Duality.nonempty_relativeDualizingComplex_iso_and_relativeDualizingModule_iso_of_smooth
         h n)

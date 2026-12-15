@@ -44,9 +44,10 @@ is what the component formula is phrased in.
 * [Stacks Project, Tag 0BYX](https://stacks.math.columbia.edu/tag/0BYX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -108,3 +109,4 @@ theorem derivedRestrictionComp_hom_app (φ : A.Hom B) (ψ : B.Hom C) (X : Homoto
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -32,17 +32,19 @@ so every passage between them is made in a separate lemma about variables:
 `unitHomEquiv_symm_eq_of_eq_globalSectionsPushforwardEquiv_unit`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Stacks 0732 at the module spelling of the direct image, on a global section: the
 ringed-topos comparison of global sections after the identification of the two direct images. -/
@@ -187,3 +189,4 @@ theorem unitHomEquiv_symm_globalSectionsPullbackMap {Y Y' : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

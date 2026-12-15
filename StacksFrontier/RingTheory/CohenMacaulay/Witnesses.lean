@@ -66,9 +66,10 @@ dimension zero is a field; the two constructors therefore cover different rings,
 subsumes the other.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- **A regular local ring is Cohen–Macaulay.** A minimal generating sequence of the maximal ideal
 of a regular local ring is a regular sequence of length `dim R`, so `depth_𝔪(R) ≥ dim R`, while
@@ -145,3 +146,4 @@ public theorem exists_isLocalRing_and_isCohenMacaulayLocalRing_quotient_ofList {
   exact ⟨inst, (isCohenMacaulayLocalRing_iff_isMaximalCohenMacaulay (R ⧸ Ideal.ofList xs)).mpr hCM⟩
 
 end
+end Stacks

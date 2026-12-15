@@ -28,11 +28,13 @@ are the adjoints of `F_{n+1} → Fₙ → f_* f⁻¹ Fₙ`; its scalar reduction
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigEtaleSite.{u}} {X Y : B.Scheme} (f : X ⟶ Y) {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
@@ -86,7 +88,7 @@ public def levelPushforwardRestrictIso (n : ℕ) :
       levelPushforward (ℓ := ℓ) f n ⋙ levelRestrict Y n :=
   NatIso.ofComponents (fun _ => Iso.refl _) fun _ => rfl
 
-variable [IsNoetherian X.obj] [IsNoetherian Y.obj]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj]
 
 /-- The transition maps of `f⁻¹F`: the adjoints of `F_{n+1} → Fₙ → f_* f⁻¹ Fₙ`. -/
 public def inverseImageTransition (F : LAdicSheaf.{u, u + 1} B Y ℓ) (n : ℕ) :
@@ -96,7 +98,7 @@ public def inverseImageTransition (F : LAdicSheaf.{u, u + 1} B Y ℓ) (n : ℕ) 
     (F.transition n ≫ (levelRestrict Y n).map ((levelAdjunction f n).unit.app (F.level n)) ≫
       (levelPushforwardRestrictIso f n).inv.app _)
 
-omit [IsNoetherian X.obj] in
+omit [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- The reduction maps of `f⁻¹F` are isomorphisms. -/
 public theorem isIso_inverseImage_scalarReductionMap (F : LAdicSheaf.{u, u + 1} B Y ℓ) (n : ℕ) :
     IsIso (FiniteLevelSheaf.scalarReductionMap B X ℓ n _ _ (inverseImageTransition f F n)) := by
@@ -172,3 +174,4 @@ public def inverseImageFunctor : LAdicSheaf.{u, u + 1} B Y ℓ ⥤ LAdicSheaf.{u
 end LAdicSheaf
 
 end AlgebraicGeometry.SmallEtale
+end Stacks

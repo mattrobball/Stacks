@@ -83,9 +83,10 @@ lower pushout, and both of those are separated.
 * [Stacks Project, Tag 0ECK](https://stacks.math.columbia.edu/tag/0ECK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -210,55 +211,56 @@ theorem finiteType_and_isPushout_of_fibreProduct
 end MilnorPatching
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A pushout square of the rings of global sections of four affine schemes is a cartesian square
 of those schemes. -/
 public theorem isPullback_of_isPushout_appTop
-    {P X Y S : Scheme.{u}} [IsAffine P] [IsAffine X] [IsAffine Y] [IsAffine S]
+    {P X Y S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine P] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S]
     {p : P ⟶ X} {q : P ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S}
     (H : IsPushout f.appTop g.appTop p.appTop q.appTop) : IsPullback p q f g :=
-  (H.op.flip.map Scheme.Spec).of_iso P.isoSpec.symm X.isoSpec.symm
-    Y.isoSpec.symm S.isoSpec.symm (Scheme.isoSpec_inv_naturality p)
-    (Scheme.isoSpec_inv_naturality q) (Scheme.isoSpec_inv_naturality f)
-    (Scheme.isoSpec_inv_naturality g)
+  (H.op.flip.map AlgebraicGeometry.Scheme.Spec).of_iso P.isoSpec.symm X.isoSpec.symm
+    Y.isoSpec.symm S.isoSpec.symm (AlgebraicGeometry.Scheme.isoSpec_inv_naturality p)
+    (AlgebraicGeometry.Scheme.isoSpec_inv_naturality q) (AlgebraicGeometry.Scheme.isoSpec_inv_naturality f)
+    (AlgebraicGeometry.Scheme.isoSpec_inv_naturality g)
 
 /-- A pushout square of the rings of sections over four compatible affine opens is a cartesian
 square of the corresponding open subschemes. -/
 private theorem isPullback_resLE_of_isPushout_appLE
-    {P X Y S : Scheme.{u}} {p : P ⟶ X} {q : P ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S}
+    {P X Y S : AlgebraicGeometry.Scheme.{u}} {p : P ⟶ X} {q : P ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S}
     (UP : P.Opens) (UX : X.Opens) (UY : Y.Opens) (US : S.Opens)
     (hp : UP ≤ p ⁻¹ᵁ UX) (hq : UP ≤ q ⁻¹ᵁ UY)
     (hf : UX ≤ f ⁻¹ᵁ US) (hg : UY ≤ g ⁻¹ᵁ US)
-    (hP : IsAffineOpen UP) (hX : IsAffineOpen UX)
-    (hY : IsAffineOpen UY) (hS : IsAffineOpen US)
+    (hP : AlgebraicGeometry.IsAffineOpen UP) (hX : AlgebraicGeometry.IsAffineOpen UX)
+    (hY : AlgebraicGeometry.IsAffineOpen UY) (hS : AlgebraicGeometry.IsAffineOpen US)
     (H : IsPushout (f.appLE US UX hf) (g.appLE US UY hg)
       (p.appLE UX UP hp) (q.appLE UY UP hq)) :
     IsPullback (p.resLE UX UP hp) (q.resLE UY UP hq)
       (f.resLE US UX hf) (g.resLE US UY hg) := by
-  have : IsAffine UP.toScheme := hP
-  have : IsAffine UX.toScheme := hX
-  have : IsAffine UY.toScheme := hY
-  have : IsAffine US.toScheme := hS
+  have : AlgebraicGeometry.IsAffine UP.toScheme := hP
+  have : AlgebraicGeometry.IsAffine UX.toScheme := hX
+  have : AlgebraicGeometry.IsAffine UY.toScheme := hY
+  have : AlgebraicGeometry.IsAffine US.toScheme := hS
   refine isPullback_of_isPushout_appTop
     (H.of_iso US.topIso.symm UX.topIso.symm UY.topIso.symm UP.topIso.symm ?_ ?_ ?_ ?_) <;>
-    simp only [Scheme.Hom.resLE_app_top, Iso.symm_hom, Iso.inv_hom_id_assoc]
+    simp only [AlgebraicGeometry.Scheme.Hom.resLE_app_top, Iso.symm_hom, Iso.inv_hom_id_assoc]
 
 /-- A square of schemes is cartesian as soon as every point of the lower left corner has an open
 neighbourhood over which it becomes cartesian. -/
 public theorem isPullback_of_forall_exists_restrict
-    {P X Y S : Scheme.{u}} (p : P ⟶ X) (q : P ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S)
+    {P X Y S : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ X) (q : P ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S)
     (H : ∀ x : X, ∃ V : X.Opens, x ∈ V ∧
       IsPullback (p ∣_ V) ((p ⁻¹ᵁ V).ι ≫ q) (V.ι ≫ f) g) :
     IsPullback p q f g := by
   classical
   choose V hx hV using H
-  let cov : X.OpenCover := Scheme.Cover.mkOfCovers X (fun x => (V x).toScheme)
+  let cov : X.OpenCover := AlgebraicGeometry.Scheme.Cover.mkOfCovers X (fun x => (V x).toScheme)
     (fun x => (V x).ι) (fun x => ⟨x, ⟨x, hx x⟩, rfl⟩)
-  apply Scheme.isPullback_of_openCover p q f g cov
+  apply AlgebraicGeometry.Scheme.isPullback_of_openCover p q f g cov
   intro x
   change IsPullback (Limits.pullback.snd p (V x).ι)
     (Limits.pullback.fst p (V x).ι ≫ q) ((V x).ι ≫ f) g
-  let e := (isPullback_morphismRestrict p (V x)).flip.isoPullback
+  let e := (AlgebraicGeometry.isPullback_morphismRestrict p (V x)).flip.isoPullback
   apply (hV x).of_iso e (Iso.refl _) (Iso.refl _) (Iso.refl _)
   · simp [e]
   · simp [e]
@@ -268,9 +270,9 @@ public theorem isPullback_of_forall_exists_restrict
 /-- A square of schemes whose two vertical morphisms are affine is cartesian as soon as the
 induced squares of sections over affine opens are pushout squares of rings. -/
 private theorem isPullback_of_affine_appLE
-    {P X Y S : Scheme.{u}} (p : P ⟶ X) (q : P ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S)
-    [IsAffineHom p] [IsAffineHom g]
-    (H : ∀ (U : S.Opens), IsAffineOpen U → ∀ (V : X.Opens), IsAffineOpen V →
+    {P X Y S : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ X) (q : P ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S)
+    [AlgebraicGeometry.IsAffineHom p] [AlgebraicGeometry.IsAffineHom g]
+    (H : ∀ (U : S.Opens), AlgebraicGeometry.IsAffineOpen U → ∀ (V : X.Opens), AlgebraicGeometry.IsAffineOpen V →
       ∀ hVU : V ≤ f ⁻¹ᵁ U,
       ∃ hq : p ⁻¹ᵁ V ≤ q ⁻¹ᵁ (g ⁻¹ᵁ U),
         IsPushout (f.appLE U V hVU) (g.app U) (p.app V)
@@ -278,35 +280,35 @@ private theorem isPullback_of_affine_appLE
     IsPullback p q f g := by
   apply isPullback_of_forall_exists_restrict
   intro x
-  obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨U, hU, hxU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show f x ∈ (⊤ : S.Opens) from trivial)
-  obtain ⟨V, hV, hxV, hVU₀⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V, hV, hxV, hVU₀⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show x ∈ f ⁻¹ᵁ U from hxU)
   have hVU : V ≤ f ⁻¹ᵁ U := hVU₀
   obtain ⟨hq, hsq⟩ := H U hU V hV hVU
   have hres := isPullback_resLE_of_isPushout_appLE
     (p ⁻¹ᵁ V) V (g ⁻¹ᵁ U) U le_rfl hq hVU le_rfl
-    (hV.preimage p) hV (hU.preimage g) hU (by simpa only [Scheme.Hom.appLE_eq_app] using hsq)
+    (hV.preimage p) hV (hU.preimage g) hU (by simpa only [AlgebraicGeometry.Scheme.Hom.appLE_eq_app] using hsq)
   have hres' : IsPullback (p ∣_ V) (q.resLE (g ⁻¹ᵁ U) (p ⁻¹ᵁ V) hq)
       (f.resLE U V hVU) (g ∣_ U) := by
-    simpa only [Scheme.Hom.resLE_eq_morphismRestrict] using hres
+    simpa only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using hres
   refine ⟨V, hxV, ?_⟩
-  simpa only [Scheme.Hom.resLE_comp_ι] using hres'.paste_vert (isPullback_morphismRestrict g U)
+  simpa only [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι] using hres'.paste_vert (AlgebraicGeometry.isPullback_morphismRestrict g U)
 
 /-- In a cartesian square whose right-hand morphism restricts to an isomorphism over an open `U`,
 the left-hand morphism restricts over `U` to a morphism that is locally quasi-finite as soon as
 the morphism opposite to it is. -/
 private theorem locallyQuasiFinite_morphismRestrict_of_isPullback
-    {P X Y S : Scheme.{u}} {p : P ⟶ X} {q : P ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S}
-    (H : IsPullback p q f g) [LocallyQuasiFinite q]
-    (U : S.Opens) [IsIso (g ∣_ U)] : LocallyQuasiFinite (f ∣_ U) := by
-  have hres := Scheme.Hom.isPullback_resLE H (US := U)
+    {P X Y S : AlgebraicGeometry.Scheme.{u}} {p : P ⟶ X} {q : P ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S}
+    (H : IsPullback p q f g) [AlgebraicGeometry.LocallyQuasiFinite q]
+    (U : S.Opens) [IsIso (g ∣_ U)] : AlgebraicGeometry.LocallyQuasiFinite (f ∣_ U) := by
+  have hres := AlgebraicGeometry.Scheme.Hom.isPullback_resLE H (US := U)
     (UT := g ⁻¹ᵁ U) (UX := f ⁻¹ᵁ U) le_rfl le_rfl
     (UY := p ⁻¹ᵁ (f ⁻¹ᵁ U) ⊓ q ⁻¹ᵁ (g ⁻¹ᵁ U)) rfl
-  simp only [Scheme.Hom.resLE_eq_morphismRestrict] at hres
+  simp only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] at hres
   have hiso : IsIso (p.resLE (f ⁻¹ᵁ U) (p ⁻¹ᵁ (f ⁻¹ᵁ U) ⊓ q ⁻¹ᵁ (g ⁻¹ᵁ U)) inf_le_left) :=
     hres.isIso_fst_of_isIso
-  have hcomp : LocallyQuasiFinite
+  have hcomp : AlgebraicGeometry.LocallyQuasiFinite
       (p.resLE (f ⁻¹ᵁ U) (p ⁻¹ᵁ (f ⁻¹ᵁ U) ⊓ q ⁻¹ᵁ (g ⁻¹ᵁ U)) inf_le_left ≫ (f ∣_ U)) := by
     rw [show p.resLE (f ⁻¹ᵁ U) (p ⁻¹ᵁ (f ⁻¹ᵁ U) ⊓ q ⁻¹ᵁ (g ⁻¹ᵁ U)) inf_le_left ≫ (f ∣_ U) = _
       from hres.w]
@@ -319,60 +321,60 @@ private theorem locallyQuasiFinite_morphismRestrict_of_isPullback
 /-- If the restriction of `f` over an open `U` is locally quasi-finite, then the fibre of `f`
 over a point of `U` is discrete. -/
 private theorem isDiscrete_preimage_singleton_of_morphismRestrict
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) [LocallyQuasiFinite (f ∣_ U)]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) [AlgebraicGeometry.LocallyQuasiFinite (f ∣_ U)]
     (x : U) : _root_.IsDiscrete (f ⁻¹' {x.val}) := by
   have hs := ((f ∣_ U).isDiscrete_preimage_singleton x).image
     (f ⁻¹ᵁ U).ι.isEmbedding.toIsInducing
   have he : (f ⁻¹ᵁ U).ι '' ((f ∣_ U) ⁻¹' {x}) = f ⁻¹' {x.val} := by
     apply Set.eq_of_subset_of_subset
     · rintro _ ⟨z, hz, rfl⟩
-      exact (morphismRestrict_base_coe f U z).symm.trans (congrArg Subtype.val hz)
+      exact (AlgebraicGeometry.morphismRestrict_base_coe f U z).symm.trans (congrArg Subtype.val hz)
     · intro y hy
       have hyU : f y ∈ U := by
         rw [show f y = x.val from hy]
         exact x.property
-      exact ⟨⟨y, hyU⟩, Subtype.ext ((morphismRestrict_base_coe f U ⟨y, hyU⟩).trans hy), rfl⟩
+      exact ⟨⟨y, hyU⟩, Subtype.ext ((AlgebraicGeometry.morphismRestrict_base_coe f U ⟨y, hyU⟩).trans hy), rfl⟩
   exact he ▸ hs
 
 /-- Affine charts of a cartesian square of schemes give a pushout square of the rings of
 sections, the open in the fibre product being the intersection of the two inverse images. -/
 private theorem isPushout_sections_of_isPullback
-    {P X Y Z : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y}
+    {P X Y Z : AlgebraicGeometry.Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y}
     {f : X ⟶ Z} {g : Y ⟶ Z} (H : IsPullback fst snd f g)
-    (US : Z.Opens) (hUS : IsAffineOpen US)
-    (UT : Y.Opens) (hUT : IsAffineOpen UT) (hUTle : UT ≤ g ⁻¹ᵁ US)
-    (UX : X.Opens) (hUX : IsAffineOpen UX) (hUXle : UX ≤ f ⁻¹ᵁ US)
+    (US : Z.Opens) (hUS : AlgebraicGeometry.IsAffineOpen US)
+    (UT : Y.Opens) (hUT : AlgebraicGeometry.IsAffineOpen UT) (hUTle : UT ≤ g ⁻¹ᵁ US)
+    (UX : X.Opens) (hUX : AlgebraicGeometry.IsAffineOpen UX) (hUXle : UX ≤ f ⁻¹ᵁ US)
     (UP : P.Opens) (hUP : UP = fst ⁻¹ᵁ UX ⊓ snd ⁻¹ᵁ UT) :
     IsPushout
       (f.appLE US UX hUXle) (g.appLE US UT hUTle)
       (fst.appLE UX UP (by rw [hUP]; exact inf_le_left))
       (snd.appLE UT UP (by rw [hUP]; exact inf_le_right)) := by
-  have hres := Scheme.Hom.isPullback_resLE H hUTle hUXle hUP
-  have : IsAffine UX.toScheme := hUX
-  have : IsAffine UT.toScheme := hUT
-  have : IsAffine US.toScheme := hUS
-  refine (isPushout_appTop_of_isPullback hres).of_iso US.topIso UX.topIso UT.topIso UP.topIso
+  have hres := AlgebraicGeometry.Scheme.Hom.isPullback_resLE H hUTle hUXle hUP
+  have : AlgebraicGeometry.IsAffine UX.toScheme := hUX
+  have : AlgebraicGeometry.IsAffine UT.toScheme := hUT
+  have : AlgebraicGeometry.IsAffine US.toScheme := hUS
+  refine (AlgebraicGeometry.isPushout_appTop_of_isPullback hres).of_iso US.topIso UX.topIso UT.topIso UP.topIso
     ?_ ?_ ?_ ?_ <;>
-    simp only [Scheme.Hom.resLE_app_top, Category.assoc, Iso.inv_hom_id, Category.comp_id]
+    simp only [AlgebraicGeometry.Scheme.Hom.resLE_app_top, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
 /-- The map on sections over an open whose inverse image is a given open is the map on sections
 over the whole inverse image, transported along that equality of opens. -/
 private theorem appLE_eq_app_comp_eqToHom
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (V : X.Opens) (e : f ⁻¹ᵁ U = V) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (V : X.Opens) (e : f ⁻¹ᵁ U = V) :
     f.appLE U V (by rw [← e]) = f.app U ≫ eqToHom (congrArg (fun W => Γ(X, W)) e) := by
   subst V
-  simp [Scheme.Hom.appLE]
+  simp [AlgebraicGeometry.Scheme.Hom.appLE]
 
 /-- If a square of schemes commutes, the preimage of an open `V` of the lower right corner, which
 lies over `U`, lies over the preimage of `U` in the upper left corner. -/
 private theorem preimage_le_preimage_preimage_of_comp_eq
-    {X' X Z' Z : Scheme.{u}} {f : X' ⟶ X} {a : X ⟶ Z} {a' : X' ⟶ Z'} {m : Z' ⟶ Z}
+    {X' X Z' Z : AlgebraicGeometry.Scheme.{u}} {f : X' ⟶ X} {a : X ⟶ Z} {a' : X' ⟶ Z'} {m : Z' ⟶ Z}
     (w : f ≫ a = a' ≫ m) {U : Z.Opens} {V : Z'.Opens} (hVU : V ≤ m ⁻¹ᵁ U) :
     a' ⁻¹ᵁ V ≤ f ⁻¹ᵁ (a ⁻¹ᵁ U) := by
   intro x hx
   have h : m (a' x) ∈ U := hVU hx
   change a (f x) ∈ U
-  rwa [← Scheme.Hom.comp_apply, w, Scheme.Hom.comp_apply]
+  rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, w, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- **Stacks Project, Tag 0ECK.** The morphism `Y' ⨿_{Z'} X' ⟶ Y ⨿_Z X` induced by a cartesian
 diagram over a pushout situation, obtained from the universal property of the upper pushout. -/
@@ -395,7 +397,7 @@ private theorem pushoutStructureSheaf_isPullback_appLE
       (s.j.appLE (pushoutInr s ⁻¹ᵁ U) (s.j ⁻¹ᵁ (pushoutInr s ⁻¹ᵁ U)) le_rfl)
       (s.i.appLE (pushoutInl s ⁻¹ᵁ U) (s.j ⁻¹ᵁ (pushoutInr s ⁻¹ᵁ U)) (by rw [← he])) := by
   have hi := appLE_eq_app_comp_eqToHom s.i _ _ he
-  simpa only [Scheme.Hom.appLE_eq_app, hi] using pushoutStructureSheaf_isPullback s U
+  simpa only [AlgebraicGeometry.Scheme.Hom.appLE_eq_app, hi] using pushoutStructureSheaf_isPullback s U
 
 /-- The joint content of [Stacks Project, Tag 0ECK] over a pair of affine opens: the map on
 sections induced by `AlgebraicGeometry.pushoutMap` over an affine open `V` of the upper pushout
@@ -403,8 +405,8 @@ above an affine open `U` of the lower one is of finite type, and each of its two
 to the sections of `X` and to the sections of `Y` — is a pushout square of rings. -/
 private theorem pushoutMap_appLE_properties
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (d : CartesianDiagram s)
-    (U : (pushoutScheme s).Opens) (hU : IsAffineOpen U)
-    (V : (pushoutScheme (inducedSituation s d)).Opens) (hV : IsAffineOpen V)
+    (U : (pushoutScheme s).Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
+    (V : (pushoutScheme (inducedSituation s d)).Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hVU : V ≤ (pushoutMap s d) ⁻¹ᵁ U) :
     let Ux := pushoutInl s ⁻¹ᵁ U
     let Uy := pushoutInr s ⁻¹ᵁ U
@@ -428,11 +430,11 @@ private theorem pushoutMap_appLE_properties
   let Vx := a' ⁻¹ᵁ V
   let Vy := b' ⁻¹ᵁ V
   let Vz := s'.j ⁻¹ᵁ Vy
-  have hUx : IsAffineOpen Ux := hU.preimage a
-  have hUy : IsAffineOpen Uy := hU.preimage b
-  have hUz : IsAffineOpen Uz := hUy.preimage s.j
-  have hVx : IsAffineOpen Vx := hV.preimage a'
-  have hVy : IsAffineOpen Vy := hV.preimage b'
+  have hUx : AlgebraicGeometry.IsAffineOpen Ux := hU.preimage a
+  have hUy : AlgebraicGeometry.IsAffineOpen Uy := hU.preimage b
+  have hUz : AlgebraicGeometry.IsAffineOpen Uz := hUy.preimage s.j
+  have hVx : AlgebraicGeometry.IsAffineOpen Vx := hV.preimage a'
+  have hVy : AlgebraicGeometry.IsAffineOpen Vy := hV.preimage b'
   have he : s.i ⁻¹ᵁ Ux = Uz :=
     congrArg (fun k : s.Z ⟶ pushoutScheme s ↦ k ⁻¹ᵁ U)
       (pushoutAlongClosedImmersionAndIntegral s).isPushout.w
@@ -469,21 +471,21 @@ private theorem pushoutMap_appLE_properties
   have hTarget := pushoutStructureSheaf_isPullback_appLE s' V he'
   have hsurjection : Function.Surjective (s.i.appLE Ux Uz (by rw [← he])).hom := by
     have hsurj' : Function.Surjective ((s.i.appLE Ux (s.i ⁻¹ᵁ Ux) le_rfl).hom) := by
-      simpa only [Scheme.Hom.appLE_eq_app] using s.i.app_surjective Ux hUx
+      simpa only [AlgebraicGeometry.Scheme.Hom.appLE_eq_app] using s.i.app_surjective Ux hUx
     exact (s.i.appLE_congr le_rfl rfl he (fun k => Function.Surjective k.hom)).mp hsurj'
   have hBcompat : b.appLE U Uy le_rfl ≫ d.g.appLE Uy Vy hVyle =
       (pushoutMap s d).appLE U V hVU ≫ b'.appLE V Vy le_rfl := by
-    simp [Scheme.Hom.appLE_comp_appLE, pushoutMap, b, b']
+    simp [AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE, pushoutMap, b, b']
   have hAcompat : a.appLE U Ux le_rfl ≫ d.f.appLE Ux Vx hVxle =
       (pushoutMap s d).appLE U V hVU ≫ a'.appLE V Vx le_rfl := by
-    simp [Scheme.Hom.appLE_comp_appLE, pushoutMap, a, a']
+    simp [AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE, pushoutMap, a, a']
   obtain ⟨hft, hleft, hright⟩ :=
     MilnorPatching.finiteType_and_isPushout_of_fibreProduct hSource hTarget hD hC'
-    hsurjection hBcompat hAcompat (LocallyOfFiniteType.finiteType_appLE d.g hUy hVy hVyle)
-    (LocallyOfFiniteType.finiteType_appLE d.f hUx hVx hVxle)
+    hsurjection hBcompat hAcompat (AlgebraicGeometry.LocallyOfFiniteType.finiteType_appLE d.g hUy hVy hVyle)
+    (AlgebraicGeometry.LocallyOfFiniteType.finiteType_appLE d.f hUx hVx hVxle)
   refine ⟨hVxle, hVyle, hft, ?_, ?_⟩
-  · simpa only [s', a, a', Ux, Vx, Scheme.Hom.appLE_eq_app] using hleft
-  · simpa only [s', b, b', Uy, Vy, Scheme.Hom.appLE_eq_app] using hright
+  · simpa only [s', a, a', Ux, Vx, AlgebraicGeometry.Scheme.Hom.appLE_eq_app] using hleft
+  · simpa only [s', b, b', Uy, Vy, AlgebraicGeometry.Scheme.Hom.appLE_eq_app] using hright
 
 /-- **Stacks Project, Tag 0ECK, part (3).** The square relating the two canonical maps from `X`
 and `X'` to the two pushouts is cartesian. -/
@@ -511,13 +513,13 @@ theorem pushoutMap_right_isPullback
 @[stacks 0ECK "part (2), separated"]
 instance pushoutMap_isSeparated
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (d : CartesianDiagram s) :
-    IsSeparated (pushoutMap s d) := by
+    AlgebraicGeometry.IsSeparated (pushoutMap s d) := by
   have hcm : pushoutCoprodDesc (inducedSituation s d) ≫ pushoutMap s d =
       coprod.map d.g d.f ≫ pushoutCoprodDesc s := by
     apply coprod.hom_ext <;> simp [pushoutCoprodDesc, pushoutMap]
-  have hmsep : IsSeparated (coprod.map d.g d.f) :=
-    IsZariskiLocalAtTarget.coprodMap (P := @IsSeparated) d.g d.f inferInstance inferInstance
-  have hcomp : IsSeparated (pushoutCoprodDesc (inducedSituation s d) ≫ pushoutMap s d) := by
+  have hmsep : AlgebraicGeometry.IsSeparated (coprod.map d.g d.f) :=
+    AlgebraicGeometry.IsZariskiLocalAtTarget.coprodMap (P := @AlgebraicGeometry.IsSeparated) d.g d.f inferInstance inferInstance
+  have hcomp : AlgebraicGeometry.IsSeparated (pushoutCoprodDesc (inducedSituation s d) ≫ pushoutMap s d) := by
     rw [hcm]
     infer_instance
   let source : Over (pushoutScheme s) :=
@@ -525,10 +527,10 @@ instance pushoutMap_isSeparated
   let target : Over (pushoutScheme s) := Over.mk (pushoutMap s d)
   let e : source ⟶ target :=
     Over.homMk (pushoutCoprodDesc (inducedSituation s d)) (by simp [source, target])
-  have : Surjective e.left := by simpa [e] using pushoutCoprodDesc_surjective (inducedSituation s d)
-  have : UniversallyClosed e.left := by
+  have : AlgebraicGeometry.Surjective e.left := by simpa [e] using pushoutCoprodDesc_surjective (inducedSituation s d)
+  have : AlgebraicGeometry.UniversallyClosed e.left := by
     simpa [e] using pushoutCoprodDesc_universallyClosed (inducedSituation s d)
-  have : IsSeparated source.hom := hcomp
+  have : AlgebraicGeometry.IsSeparated source.hom := hcomp
   exact isSeparated_of_surjective_universallyClosed e
 
 /-- **Stacks Project, Tag 0ECK, part (2).** The induced morphism of pushouts is locally of finite
@@ -536,8 +538,8 @@ type. -/
 @[stacks 0ECK "part (2), locally of finite type"]
 instance pushoutMap_locallyOfFiniteType
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (d : CartesianDiagram s) :
-    LocallyOfFiniteType (pushoutMap s d) := by
-  rw [HasRingHomProperty.iff_exists_appLE (P := @LocallyOfFiniteType)
+    AlgebraicGeometry.LocallyOfFiniteType (pushoutMap s d) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := @AlgebraicGeometry.LocallyOfFiniteType)
     (RingHom.finiteType_stableUnderComposition.stableUnderCompositionWithLocalizationAway
       RingHom.finiteType_holdsForLocalizationAway).left]
   intro x
@@ -555,15 +557,15 @@ quasi-finite fibres. -/
 @[stacks 0ECK "part (2), locally quasi-finite fibres"]
 instance pushoutMap_locallyQuasiFinite
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) (d : CartesianDiagram s) :
-    LocallyQuasiFinite (pushoutMap s d) := by
+    AlgebraicGeometry.LocallyQuasiFinite (pushoutMap s d) := by
   classical
-  rw [locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
+  rw [AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
   intro p
   by_cases hp : p ∈ Set.range (pushoutInr s)
   · obtain ⟨y, rfl⟩ := hp
     have he : pushoutInr (inducedSituation s d) '' (d.g ⁻¹' {y}) =
         pushoutMap s d ⁻¹' {pushoutInr s y} := by
-      simpa only [Set.image_singleton] using Scheme.image_preimage_eq_of_isPullback
+      simpa only [Set.image_singleton] using AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback
         (pushoutMap_right_isPullback s d).flip {y}
     rw [← he]
     exact (d.g.isDiscrete_preimage_singleton y).image
@@ -575,10 +577,11 @@ instance pushoutMap_locallyQuasiFinite
       ext y
       simp [U]
     have : IsIso (pushoutInl s ∣_ U) := pushoutInl_isIso_morphismRestrict s U hU
-    have : LocallyQuasiFinite (pushoutMap s d ∣_ U) :=
+    have : AlgebraicGeometry.LocallyQuasiFinite (pushoutMap s d ∣_ U) :=
       locallyQuasiFinite_morphismRestrict_of_isPullback (pushoutMap_left_isPullback s d) U
     exact isDiscrete_preimage_singleton_of_morphismRestrict (pushoutMap s d) U ⟨p, hp⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

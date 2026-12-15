@@ -48,17 +48,19 @@ three into `AlgebraicGeometry.Space.isProper_of_isColimit_cofan`.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology AlgebraicGeometry.BigFppfOver.hasSheafify_type
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -157,19 +159,19 @@ theorem universallyClosed_of_isColimit_cofan {I : Type u} [Finite I]
     ⟨Y, hY.isSheaf⟩ := ObjectProperty.homMk g
   let fs : P ⟶ (⟨Y, hY.isSheaf⟩ : Sheaf (BigFppfOver.topology B S hS) (Type u)) :=
     ObjectProperty.homMk f
-  let t : pullback gs fs ⟶ P := pullback.snd gs fs
+  let t : Limits.pullback gs fs ⟶ P := pullback.snd gs fs
   have hsq : IsPullback (pullback.fst gs fs).hom t.hom g f :=
     isPullback_hom_of_sheaf (IsPullback.of_hasPullback gs fs)
-  let eA : pullback g f ≅ (pullback gs fs).obj :=
+  let eA : Limits.pullback g f ≅ (Limits.pullback gs fs).obj :=
     (IsPullback.of_hasPullback g f).isoIsPullback _ _ hsq
   have hpaste : ∀ i, IsPullback ((pullback.snd (ι i) t).hom ≫ (pullback.fst gs fs).hom)
       (pullback.fst (ι i) t).hom g ((ι i).hom ≫ f) := fun i ↦
     (isPullback_hom_of_sheaf (IsPullback.of_hasPullback (ι i) t)).flip.paste_horiz hsq
-  let eP : ∀ i, pullback g ((ι i).hom ≫ f) ≅ (pullback (ι i) t).obj := fun i ↦
+  let eP : ∀ i, Limits.pullback g ((ι i).hom ≫ f) ≅ (Limits.pullback (ι i) t).obj := fun i ↦
     (IsPullback.of_hasPullback g ((ι i).hom ≫ f)).isoIsPullback _ _ (hpaste i)
-  have hialg : ∀ i, IsAlgebraicSpace B S hS (pullback (ι i) t).obj := fun i ↦
+  have hialg : ∀ i, IsAlgebraicSpace B S hS (Limits.pullback (ι i) t).obj := fun i ↦
     (isAlgebraicSpace_pullback B S hS g ((ι i).hom ≫ f) hZ (hF i) hY).of_iso (eP i)
-  have hAalg : IsAlgebraicSpace B S hS (pullback gs fs).obj :=
+  have hAalg : IsAlgebraicSpace B S hS (Limits.pullback gs fs).obj :=
     (isAlgebraicSpace_pullback B S hS g f hZ hPalg hY).of_iso eA
   have hm : ∀ i, IsClosedMorphism B S hS
       ((pullback.snd (ι i) t).hom ≫ (pullback.fst gs fs).hom) := fun i ↦
@@ -205,3 +207,4 @@ theorem isProper_of_isColimit_cofan_of_isSeparated {I : Type u} [Finite I]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

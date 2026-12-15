@@ -26,19 +26,21 @@ flatness of the composite descends to the first map of the tower of local rings.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 02JZ (second global consequence).** If `f : X ⟶ Y`
 is surjective and flat and `X` is flat over `S`, then `Y` is flat over `S`. -/
 @[stacks 02JZ "descent of scheme flatness"]
 public theorem flat_of_comp_of_surjective_flat
-    {X Y S : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S)
-    [Surjective f] [Flat f] [Flat (f ≫ q)] : Flat q := by
-  refine (Flat.iff_flat_stalkMap q).2 fun y => ?_
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S)
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Flat (f ≫ q)] : AlgebraicGeometry.Flat q := by
+  refine (AlgebraicGeometry.Flat.iff_flat_stalkMap q).2 fun y => ?_
   obtain ⟨x, rfl⟩ := f.surjective y
   let A := S.presheaf.stalk (q (f x))
   let B := Y.presheaf.stalk (f x)
@@ -47,20 +49,21 @@ public theorem flat_of_comp_of_surjective_flat
   let g : B →+* C := (f.stalkMap x).hom
   have hcomp : ((f ≫ q).stalkMap x).hom = g.comp h := by
     simpa [h, g, RingHom.comp_apply] using
-      congrArg CommRingCat.Hom.hom (Scheme.Hom.stalkMap_comp f q x)
+      congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap_comp f q x)
   let : Algebra A B := h.toAlgebra
   let : Algebra B C := g.toAlgebra
   let : Algebra A C := (g.comp h).toAlgebra
   let : IsScalarTower A B C := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have : Module.Flat B C := Flat.stalkMap f x
+  have : Module.Flat B C := AlgebraicGeometry.Flat.stalkMap f x
   have : IsLocalHom (algebraMap B C) := by
     rw [RingHom.algebraMap_toAlgebra]
     infer_instance
   have : Module.FaithfullyFlat B C := Module.FaithfullyFlat.of_flat_of_isLocalHom
   have : Module.Flat A C := RingHom.flat_algebraMap_iff.mp <| by
     rw [RingHom.algebraMap_toAlgebra (g.comp h), ← hcomp]
-    exact Flat.stalkMap (f ≫ q) x
+    exact AlgebraicGeometry.Flat.stalkMap (f ≫ q) x
   exact RingHom.flat_algebraMap_iff.mpr
     (Stacks.Flatness.NilpotentFibreCriterion.flat_of_flat_of_faithfullyFlat C)
 
 end AlgebraicGeometry
+end Stacks

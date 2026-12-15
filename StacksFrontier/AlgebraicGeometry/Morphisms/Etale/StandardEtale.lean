@@ -47,7 +47,8 @@ transport along the two `eqToHom`s separate from the shrinking argument.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Polynomial
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory _root_.Polynomial
 
 universe u
 
@@ -204,3 +205,4 @@ public lemma etaleAt_iff_exists_isStandardEtale_restrict
         (arrowResLEAppIso f V U e)).1 hring⟩
 
 end AlgebraicGeometry
+end Stacks

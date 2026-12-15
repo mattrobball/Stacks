@@ -127,7 +127,7 @@ exact complex, finite free module, fibre, flat ring map, Cohen-Macaulay ring, op
 namespace Stacks.Flatness.FibreExactnessLocus
 open Stacks.RegularSequence.FibrewiseLocus
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- Exactness of the complex `0 → A ⊗ F_{e+1} → ⋯ → A ⊗ F_0` obtained from
 `0 → F_{e+1} →[φ e] ⋯ →[φ 0] F_0` by base change along `S → A`, at every term but the last. -/
@@ -1229,15 +1229,15 @@ the source's own statement asks only that the fibres be Cohen–Macaulay of dime
 `isOpen_setOf_exact_baseChange_fiber_of_flat_of_isMaximalCohenMacaulay`, proved from Theorem 00RC.
 See the module docstring. -/
 public theorem
-  isOpen_setOf_exact_baseChange_fiber_of_flat_of_isMaximalCohenMacaulay_of_equidimensional
+  _root_.Stacks.Algebra.isOpen_setOf_exact_baseChange_fiber_of_flat_of_isMaximalCohenMacaulay_of_equidimensional
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [IsNoetherianRing R]
     [Algebra.FiniteType R S] [Module.Flat R S] (d : ℕ)
     (hfib :
       ∀ (p : Ideal R) [p.IsPrime],
         Nontrivial (p.Fiber S) →
           (∀ (Q : Ideal (p.Fiber S)) [Q.IsPrime],
-              Module.IsMaximalCohenMacaulay (Localization.AtPrime Q) (Localization.AtPrime Q)) ∧
-            TopologicalSpace.Equidimensional (PrimeSpectrum (p.Fiber S)) ∧
+              Stacks.Module.IsMaximalCohenMacaulay (Localization.AtPrime Q) (Localization.AtPrime Q)) ∧
+            Stacks.TopologicalSpace.Equidimensional (PrimeSpectrum (p.Fiber S)) ∧
             ringKrullDim (p.Fiber S) = (d : WithBot ℕ∞))
     (e : ℕ) (F : ℕ → Type*) [∀ i, AddCommGroup (F i)] [∀ i, Module S (F i)]
     [∀ i, Module.Free S (F i)] [∀ i, Module.Finite S (F i)] (φ : ∀ i, F (i + 1) →ₗ[S] F i)

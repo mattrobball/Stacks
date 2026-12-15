@@ -71,7 +71,8 @@ two are carried into one another by `commGroupAddCommGroupEquivalence`, whose un
 -/
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.Torsors
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.Torsors
 
 universe x w w' v₁ u₁ v₂ u₂
 
@@ -84,7 +85,7 @@ private noncomputable def bandEndEquiv
     (p : S ⥤ C) [p.IsFibered] {J : GrothendieckTopology C}
     (G : Sheaf J AddCommGrpCat.{max w v₂}) {U : C} (y : p.Fiber U)
     (θ : (Over.forget U).op ⋙ G.obj ⋙ AddCommGrpCat.toCommGrp ⋙ forget CommGrpCat ≅
-      p.morPresheaf y y ⋙ uliftFunctor.{w, v₂}) :
+      (Functor.morPresheaf p y y) ⋙ uliftFunctor.{w, v₂}) :
     G.obj.obj (op U) ≃ (y ⟶ y) :=
   ((θ.app (op (Over.mk (𝟙 U)))).toEquiv.trans Equiv.ulift).trans
     (Iso.homCongr (Functor.pullbackFiberIdIso y) (Functor.pullbackFiberIdIso y))
@@ -94,7 +95,7 @@ private lemma bandEndEquiv_apply
     (p : S ⥤ C) [p.IsFibered] {J : GrothendieckTopology C}
     (G : Sheaf J AddCommGrpCat.{max w v₂}) {U : C} (y : p.Fiber U)
     (θ : (Over.forget U).op ⋙ G.obj ⋙ AddCommGrpCat.toCommGrp ⋙ forget CommGrpCat ≅
-      p.morPresheaf y y ⋙ uliftFunctor.{w, v₂}) (a : G.obj.obj (op U)) :
+      (Functor.morPresheaf p y y) ⋙ uliftFunctor.{w, v₂}) (a : G.obj.obj (op U)) :
     bandEndEquiv p G y θ a = (Functor.pullbackFiberIdIso y).inv ≫
       (θ.hom.app (op (Over.mk (𝟙 U))) (Multiplicative.ofAdd a)).down ≫
         (Functor.pullbackFiberIdIso y).hom := rfl
@@ -115,7 +116,7 @@ private lemma bandEndEquiv_restrict
     (p : S ⥤ C) [p.IsFibered] {J : GrothendieckTopology C}
     (G : Sheaf J AddCommGrpCat.{max w v₂}) {V W : C} (y : p.Fiber V)
     (θ : (Over.forget V).op ⋙ G.obj ⋙ AddCommGrpCat.toCommGrp ⋙ forget CommGrpCat ≅
-      p.morPresheaf y y ⋙ uliftFunctor.{w, v₂})
+      (Functor.morPresheaf p y y) ⋙ uliftFunctor.{w, v₂})
     (f : W ⟶ V) (a : G.obj.obj (op V)) :
     (θ.hom.app (op (Over.mk f)) (Multiplicative.ofAdd (G.obj.map f.op a))).down =
       Functor.pullbackFiberHom (bandEndEquiv p G y θ a) f := by
@@ -124,8 +125,8 @@ private lemma bandEndEquiv_restrict
     (θ.hom.naturality k.op)
   change (θ.hom.app (op (Over.mk f))
       (Multiplicative.ofAdd (G.obj.map f.op a))).down =
-    p.morRestrict y y k
-      ((θ.hom.app (op (Over.mk (𝟙 V))) (Multiplicative.ofAdd a)).down) at hn
+    (Functor.morRestrict p y y k
+      ((θ.hom.app (op (Over.mk (𝟙 V))) (Multiplicative.ofAdd a)).down)) at hn
   rw [hn, Functor.morRestrict_eq_pullbackFiberHom, bandEndEquiv_apply,
     Functor.pullbackFiberHom_comp, Functor.pullbackFiberHom_comp,
     Functor.pullbackFiberHom_pullbackFiberIdIso_inv_eq,
@@ -137,7 +138,7 @@ private lemma bandEndEquiv_add
     (p : S ⥤ C) [p.IsFibered] {J : GrothendieckTopology C}
     (G : Sheaf J AddCommGrpCat.{max w v₂}) {U : C} (y : p.Fiber U)
     (θ : (Over.forget U).op ⋙ G.obj ⋙ AddCommGrpCat.toCommGrp ⋙ forget CommGrpCat ≅
-      p.morPresheaf y y ⋙ uliftFunctor.{w, v₂})
+      (Functor.morPresheaf p y y) ⋙ uliftFunctor.{w, v₂})
     (hθ : ∀ a b : G.obj.obj (op U),
       (θ.hom.app (op (Over.mk (𝟙 U))) (Multiplicative.ofAdd (a + b))).down =
         (θ.hom.app (op (Over.mk (𝟙 U))) (Multiplicative.ofAdd a)).down ≫
@@ -161,16 +162,16 @@ private lemma bandEndEquiv_pullback_of_coherence
     (G : Sheaf J AddCommGrpCat.{max w v₂}) {V W : C} (y : p.Fiber V)
     (f : W ⟶ V)
     (θ : (Over.forget V).op ⋙ G.obj ⋙ AddCommGrpCat.toCommGrp ⋙ forget CommGrpCat ≅
-      p.morPresheaf y y ⋙ uliftFunctor.{w, v₂})
+      (Functor.morPresheaf p y y) ⋙ uliftFunctor.{w, v₂})
     (η : (Over.forget W).op ⋙ G.obj ⋙ AddCommGrpCat.toCommGrp ⋙ forget CommGrpCat ≅
-      p.morPresheaf (p.pullbackFiber y f) (p.pullbackFiber y f) ⋙ uliftFunctor.{w, v₂})
+      (Functor.morPresheaf p ((Functor.pullbackFiber p y f)) ((Functor.pullbackFiber p y f))) ⋙ uliftFunctor.{w, v₂})
     (hcoh : ∀ b : G.obj.obj (op W),
       (θ.hom.app (op (Over.mk f)) (Multiplicative.ofAdd b)).down =
-        (Functor.pullbackFiberIdIso (p.pullbackFiber y f)).inv ≫
+        (Functor.pullbackFiberIdIso ((Functor.pullbackFiber p y f))).inv ≫
           (η.hom.app (op (Over.mk (𝟙 W))) (Multiplicative.ofAdd b)).down ≫
-            (Functor.pullbackFiberIdIso (p.pullbackFiber y f)).hom)
+            (Functor.pullbackFiberIdIso ((Functor.pullbackFiber p y f))).hom)
     (a : G.obj.obj (op V)) :
-    bandEndEquiv p G (p.pullbackFiber y f) η (G.obj.map f.op a) =
+    bandEndEquiv p G ((Functor.pullbackFiber p y f)) η (G.obj.map f.op a) =
       Functor.pullbackFiberHom (bandEndEquiv p G y θ a) f := by
   rw [bandEndEquiv_apply, ← hcoh]
   exact bandEndEquiv_restrict p G y θ f a
@@ -181,9 +182,9 @@ private lemma bandEndEquiv_conj
     (G : Sheaf J AddCommGrpCat.{max w v₂}) {U : C} (y z : p.Fiber U)
     (φ : y ⟶ z) [IsIso φ]
     (θy : (Over.forget U).op ⋙ G.obj ⋙ AddCommGrpCat.toCommGrp ⋙ forget CommGrpCat ≅
-      p.morPresheaf y y ⋙ uliftFunctor.{w, v₂})
+      (Functor.morPresheaf p y y) ⋙ uliftFunctor.{w, v₂})
     (θz : (Over.forget U).op ⋙ G.obj ⋙ AddCommGrpCat.toCommGrp ⋙ forget CommGrpCat ≅
-      p.morPresheaf z z ⋙ uliftFunctor.{w, v₂})
+      (Functor.morPresheaf p z z) ⋙ uliftFunctor.{w, v₂})
     (hθ : ∀ a : G.obj.obj (op U),
       (θz.hom.app (op (Over.mk (𝟙 U))) (Multiplicative.ofAdd a)).down =
         Functor.pullbackFiberHom (inv φ) (𝟙 U) ≫
@@ -275,15 +276,15 @@ private noncomputable def morPseudoTorsor
     [∀ V : C, IsGroupoid (p.Fiber V)]
     {U : C} (a b : p.Fiber U)
     (H : Sheaf (J.over U) AddCommGrpCat.{max w' v₂})
-    (hSheaf : p.IsMorSheaf J U a b)
+    (hSheaf : (Functor.IsMorSheaf p J U a b))
     (θ : (abelianSheafAsGroupSheaf H).presheaf ≅
-      p.morPresheaf a a ⋙ uliftFunctor.{w', v₂})
+      (Functor.morPresheaf p a a) ⋙ uliftFunctor.{w', v₂})
     (hθ : ∀ (V : (Over U)ᵒᵖ) (g h : H.obj.obj V),
       (θ.hom.app V (Multiplicative.ofAdd (g + h))).down =
       (θ.hom.app V (Multiplicative.ofAdd g)).down ≫
       (θ.hom.app V (Multiplicative.ofAdd h)).down) :
     PseudoTorsor (abelianSheafAsGroupSheaf H) where
-  presheaf := p.morPresheaf a b ⋙ uliftFunctor.{w', v₂}
+  presheaf := (Functor.morPresheaf p a b) ⋙ uliftFunctor.{w', v₂}
   isSheaf := Presheaf.isSheaf_comp_of_isSheaf _ _ _ hSheaf
   act V g s := ⟨(θ.hom.app V g).down ≫ s.down⟩
   one_act V s := by
@@ -334,16 +335,16 @@ private noncomputable def morPseudoTorsor
 private lemma locally_nonempty_morPresheaf
     {C : Type u₁} {S : Type u₂} [Category.{v₁} C] [Category.{v₂} S]
     {J : GrothendieckTopology C} (p : S ⥤ C)
-    (hp : p.IsFiberedInGroupoids) (hlc : p.LocallyConnected J)
+    (hp : (Functor.IsFiberedInGroupoids p)) (hlc : (Functor.LocallyConnected p J))
     {U : C} (a b : p.Fiber U) :
     haveI : p.IsFibered := hp.isFibered
     ∀ V : Over U, ∃ R ∈ (J.over U) V,
       ∀ ⦃W : Over U⦄ ⦃f : W ⟶ V⦄, R f →
-        Nonempty ((p.morPresheaf a b ⋙ uliftFunctor.{w', v₂}).obj (op W)) := by
+        Nonempty (((Functor.morPresheaf p a b) ⋙ uliftFunctor.{w', v₂}).obj (op W)) := by
   let : p.IsFibered := hp.isFibered
   intro V
-  let a' := p.pullbackFiber a V.hom
-  let b' := p.pullbackFiber b V.hom
+  let a' := (Functor.pullbackFiber p a V.hom)
+  let b' := (Functor.pullbackFiber p b V.hom)
   obtain ⟨R, hR, hloc⟩ := hlc a'.val b'.val a'.property b'.property
   refine ⟨(Sieve.overEquiv V).symm R, J.overEquiv_symm_mem_over V R hR, ?_⟩
   intro W f hf
@@ -356,18 +357,18 @@ private lemma locally_nonempty_morPresheaf
     Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p f.left ξ
   have hυcart : p.IsCartesian f.left υ :=
     Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p f.left υ
-  let i₁ : p.pullbackFiber a' f.left ≅
+  let i₁ : (Functor.pullbackFiber p a' f.left) ≅
       (Functor.Fiber.mk (IsHomLift.domain_eq p f.left ξ) : p.Fiber W.left) :=
     Functor.fiberIsoOfCartesian f.left (Functor.IsPreFibered.pullbackMap a'.property f.left) ξ
       (Functor.IsPreFibered.pullbackMap.IsCartesian _ _) hξcart
   let i₂ : (Functor.Fiber.mk (IsHomLift.domain_eq p f.left υ) : p.Fiber W.left) ≅
-      p.pullbackFiber b' f.left :=
+      (Functor.pullbackFiber p b' f.left) :=
     Functor.fiberIsoOfCartesian f.left υ (Functor.IsPreFibered.pullbackMap b'.property f.left)
       hυcart (Functor.IsPreFibered.pullbackMap.IsCartesian _ _)
   let e' : (Functor.Fiber.mk (IsHomLift.domain_eq p f.left ξ) : p.Fiber W.left) ≅
       (Functor.Fiber.mk (IsHomLift.domain_eq p f.left υ) : p.Fiber W.left) :=
     Functor.Fiber.isoMk e he
-  let i : p.pullbackFiber a (f.left ≫ V.hom) ≅ p.pullbackFiber b (f.left ≫ V.hom) :=
+  let i : (Functor.pullbackFiber p a (f.left ≫ V.hom)) ≅ (Functor.pullbackFiber p b (f.left ≫ V.hom)) :=
     (Functor.pullbackFiberCompIso a V.hom f.left).symm ≪≫ i₁ ≪≫ e' ≪≫ i₂ ≪≫
       Functor.pullbackFiberCompIso b V.hom f.left
   rw [Over.w f] at i
@@ -377,13 +378,13 @@ private theorem nonempty_fiberIso_of_subsingleton_H1
     {C : Type u₁} {S : Type u₂} [Category.{v₁} C] [Category.{v₂} S]
     {J : GrothendieckTopology C} (p : S ⥤ C) [p.IsFibered]
     [∀ V : C, IsGroupoid (p.Fiber V)]
-    (hp : p.IsFiberedInGroupoids) (hst : p.IsStack J) (hlc : p.LocallyConnected J)
+    (hp : (Functor.IsFiberedInGroupoids p)) (hst : (Functor.IsStack p J)) (hlc : (Functor.LocallyConnected p J))
     {U : C} (a b : p.Fiber U)
     [HasSheafify (J.over U) AddCommGrpCat.{max w' v₂}]
     [HasExt.{x} (Sheaf (J.over U) AddCommGrpCat.{max w' v₂})]
     (H : Sheaf (J.over U) AddCommGrpCat.{max w' v₂})
     (θ : (abelianSheafAsGroupSheaf H).presheaf ≅
-      p.morPresheaf a a ⋙ uliftFunctor.{w', v₂})
+      (Functor.morPresheaf p a a) ⋙ uliftFunctor.{w', v₂})
     (hθ : ∀ (V : (Over U)ᵒᵖ) (g h : H.obj.obj V),
       (θ.hom.app V (Multiplicative.ofAdd (g + h))).down =
       (θ.hom.app V (Multiplicative.ofAdd g)).down ≫
@@ -393,7 +394,7 @@ private theorem nonempty_fiberIso_of_subsingleton_H1
   have hF : F.IsTorsor := locally_nonempty_morPresheaf p hp hlc a b
   obtain ⟨s⟩ := torsor_has_global_section_of_subsingleton_H1 H ⟨F, hF⟩ hH1
   let V : (Over U)ᵒᵖ := op (Over.mk (𝟙 U))
-  let m : p.pullbackFiber a (𝟙 U) ⟶ p.pullbackFiber b (𝟙 U) :=
+  let m : (Functor.pullbackFiber p a (𝟙 U)) ⟶ (Functor.pullbackFiber p b (𝟙 U)) :=
     (s.app V (termIso.inv.app V PUnit.unit)).down
   exact ⟨(Functor.pullbackFiberIdIso a).symm ≪≫ asIso m ≪≫ Functor.pullbackFiberIdIso b⟩
 
@@ -909,14 +910,14 @@ private abbrev familyObject {C : Type u} {S : Type u₂} [Category.{v} C] [Categ
     (p : S ⥤ C) [p.IsFibered] {U : C} (E : PreZeroHypercover.{w} U)
     (x : ∀ i : E.I₀, p.Fiber (E.X i)) {V : Over U}
     (a : (familyPresheaf (fun i => Over.mk (E.f i))).obj (op V)) : p.Fiber V.left :=
-  p.pullbackFiber (x (a.f PUnit.unit)) (a.φ PUnit.unit).left
+  (Functor.pullbackFiber p (x (a.f PUnit.unit)) (a.φ PUnit.unit).left)
 
 private def familyOverlap {C : Type u} {S : Type u₂} [Category.{v} C] [Category.{v₂} S]
     (p : S ⥤ C) [p.IsFibered] {U : C} (E : PreZeroHypercover.{w} U)
     [∀ i j : E.I₀, HasPullback (E.f i) (E.f j)]
     (x : ∀ i : E.I₀, p.Fiber (E.X i))
-    (φ : ∀ i j, p.pullbackFiber (x i) (pullback.fst (E.f i) (E.f j)) ⟶
-      p.pullbackFiber (x j) (pullback.snd (E.f i) (E.f j)))
+    (φ : ∀ i j, (Functor.pullbackFiber p (x i) (pullback.fst (E.f i) (E.f j))) ⟶
+      (Functor.pullbackFiber p (x j) (pullback.snd (E.f i) (E.f j))))
     {V : Over U} (a b : (familyPresheaf (fun i => Over.mk (E.f i))).obj (op V)) :
     familyObject p E x a ⟶ familyObject p E x b :=
   Pseudofunctor.DescentData'.pullHom' (F := Functor.IsFibered.pullbackPseudofunctor p)
@@ -928,8 +929,8 @@ private lemma familyOverlap_map
     (p : S ⥤ C) [p.IsFibered] {U : C} (E : PreZeroHypercover.{w} U)
     [∀ i j : E.I₀, HasPullback (E.f i) (E.f j)]
     (x : ∀ i : E.I₀, p.Fiber (E.X i))
-    (φ : ∀ i j, p.pullbackFiber (x i) (pullback.fst (E.f i) (E.f j)) ⟶
-      p.pullbackFiber (x j) (pullback.snd (E.f i) (E.f j)))
+    (φ : ∀ i j, (Functor.pullbackFiber p (x i) (pullback.fst (E.f i) (E.f j))) ⟶
+      (Functor.pullbackFiber p (x j) (pullback.snd (E.f i) (E.f j))))
     {V W : Over U} (f : W ⟶ V)
     (a b : (familyPresheaf (fun i => Over.mk (E.f i))).obj (op V)) :
     familyOverlap p E x φ ((familyPresheaf _).map f.op a) ((familyPresheaf _).map f.op b) =
@@ -947,8 +948,8 @@ private lemma fiberHom_transport_defect
     {C : Type u} {S : Type u₂} [Category.{v} C] [Category.{v₂} S]
     (p : S ⥤ C) [p.IsFibered] [∀ V, IsGroupoid (p.Fiber V)]
     {V W : C} (f : W ⟶ V) {a b c : p.Fiber V} {a' b' c' : p.Fiber W}
-    (α : a' ≅ p.pullbackFiber a f) (β : b' ≅ p.pullbackFiber b f)
-    (γ : c' ≅ p.pullbackFiber c f) (m : a ⟶ b) (n : b ⟶ c) (o : a ⟶ c) :
+    (α : a' ≅ (Functor.pullbackFiber p a f)) (β : b' ≅ (Functor.pullbackFiber p b f))
+    (γ : c' ≅ (Functor.pullbackFiber p c f)) (m : a ⟶ b) (n : b ⟶ c) (o : a ⟶ c) :
     (α.hom ≫ Functor.pullbackFiberHom m f ≫ β.inv) ≫
       (β.hom ≫ Functor.pullbackFiberHom n f ≫ γ.inv) ≫
       inv (α.hom ≫ Functor.pullbackFiberHom o f ≫ γ.inv) =
@@ -968,8 +969,8 @@ private lemma autEquiv_map_eq_conj_pullbackFiberHom
     (hconj : ∀ V (y z : p.Fiber V) (f : y ⟶ z) a,
       ε V z a = inv f ≫ ε V y a ≫ f)
     (hres : ∀ {V W} (y : p.Fiber V) (f : W ⟶ V) a,
-      ε W (p.pullbackFiber y f) (G.obj.map f.op a) = Functor.pullbackFiberHom (ε V y a) f)
-    {V W : C} (y : p.Fiber V) (f : W ⟶ V) {y' : p.Fiber W} (α : p.pullbackFiber y f ≅ y')
+      ε W ((Functor.pullbackFiber p y f)) (G.obj.map f.op a) = Functor.pullbackFiberHom (ε V y a) f)
+    {V W : C} (y : p.Fiber V) (f : W ⟶ V) {y' : p.Fiber W} (α : (Functor.pullbackFiber p y f) ≅ y')
     (t : G.obj.obj (op V)) :
     ε W y' (G.obj.map f.op t) = α.inv ≫ Functor.pullbackFiberHom (ε V y t) f ≫ α.hom := by
   rw [hconj _ _ _ α.hom, hres, IsIso.Iso.inv_hom]
@@ -1023,10 +1024,10 @@ private lemma nonempty_descentData_of_pair_cochain
     (hconj : ∀ V (y z : p.Fiber V) (f : y ⟶ z) a,
       ε V z a = inv f ≫ ε V y a ≫ f)
     (hres : ∀ {V W} (y : p.Fiber V) (f : W ⟶ V) a,
-      ε W (p.pullbackFiber y f) (G.obj.map f.op a) = Functor.pullbackFiberHom (ε V y a) f)
+      ε W ((Functor.pullbackFiber p y f)) (G.obj.map f.op a) = Functor.pullbackFiberHom (ε V y a) f)
     (x : ∀ i : E.I₀, p.Fiber (E.X i))
-    (φ : ∀ i j, p.pullbackFiber (x i) (pullback.fst (E.f i) (E.f j)) ⟶
-      p.pullbackFiber (x j) (pullback.snd (E.f i) (E.f j)))
+    (φ : ∀ i j, (Functor.pullbackFiber p (x i) (pullback.fst (E.f i) (E.f j))) ⟶
+      (Functor.pullbackFiber p (x j) (pullback.snd (E.f i) (E.f j))))
     (b : ∀ V, (familyPresheaf (fun i => Over.mk (E.f i))).obj V →
       (familyPresheaf (fun i => Over.mk (E.f i))).obj V → (G.over U).obj.obj V)
     (hbNat : ∀ {V W} (f : V ⟶ W) a c,
@@ -1088,10 +1089,10 @@ private lemma exists_corrected_familyOverlap
     (hconj : ∀ V (y z : p.Fiber V) (f : y ⟶ z) a,
       ε V z a = inv f ≫ ε V y a ≫ f)
     (hres : ∀ {V W} (y : p.Fiber V) (f : W ⟶ V) a,
-      ε W (p.pullbackFiber y f) (G.obj.map f.op a) = Functor.pullbackFiberHom (ε V y a) f)
+      ε W ((Functor.pullbackFiber p y f)) (G.obj.map f.op a) = Functor.pullbackFiberHom (ε V y a) f)
     (x : ∀ i : E.I₀, p.Fiber (E.X i))
-    (φ : ∀ i j, p.pullbackFiber (x i) (pullback.fst (E.f i) (E.f j)) ⟶
-      p.pullbackFiber (x j) (pullback.snd (E.f i) (E.f j)))
+    (φ : ∀ i j, (Functor.pullbackFiber p (x i) (pullback.fst (E.f i) (E.f j))) ⟶
+      (Functor.pullbackFiber p (x j) (pullback.snd (E.f i) (E.f j))))
     (hE : E.sieve₀ ∈ J U)
     (hH1 : ∀ i, Subsingleton (Sheaf.H (G.over (E.X i)) 1))
     (hH2 : Subsingleton (Sheaf.H (G.over U) 2)) :
@@ -1144,7 +1145,7 @@ end
 private theorem exists_covering_family_with_objects
     {C : Type u₁} {S : Type u₂} [Category.{v₁} C]
     [Category.{v₂} S] (J : GrothendieckTopology C) (p : S ⥤ C)
-    (hne : p.LocallyNonempty J) (U : C)
+    (hne : (Functor.LocallyNonempty p J)) (U : C)
     (Cov : Set (PreZeroHypercover.{w} U))
     (hCofinal : ∀ R ∈ J U,
       ∃ E : PreZeroHypercover.{w} U, E ∈ Cov ∧ E.sieve₀ ≤ R) :
@@ -1175,8 +1176,8 @@ public theorem nonempty_fiber_of_cohomology_vanishing
     {C : Type u₁} {S : Type u₂}
     [Category.{v₁} C] [Category.{v₂} S]
     (J : GrothendieckTopology C) (p : S ⥤ C)
-    (hp : p.IsFiberedInGroupoids) (hst : p.IsStack J)
-    (hne : p.LocallyNonempty J) (hlc : p.LocallyConnected J)
+    (hp : (Functor.IsFiberedInGroupoids p)) (hst : (Functor.IsStack p J))
+    (hne : (Functor.LocallyNonempty p J)) (hlc : (Functor.LocallyConnected p J))
     [∀ X : C, HasSheafify (J.over X) AddCommGrpCat.{max u₁ v₁ v₂}]
     [∀ X : C, HasExt.{x} (Sheaf (J.over X) AddCommGrpCat.{max u₁ v₁ v₂})]
     (G : Sheaf J AddCommGrpCat.{max u₁ v₁ v₂})
@@ -1186,7 +1187,7 @@ public theorem nonempty_fiber_of_cohomology_vanishing
       ∃ (θ : ∀ (V : C) (y : p.Fiber V),
           (Over.forget V).op ⋙ G.obj ⋙ AddCommGrpCat.toCommGrp.{max u₁ v₁ v₂} ⋙
               forget CommGrpCat.{max u₁ v₁ v₂} ≅
-            p.morPresheaf y y ⋙ uliftFunctor.{max u₁ v₁, v₂}),
+            (Functor.morPresheaf p y y) ⋙ uliftFunctor.{max u₁ v₁, v₂}),
         (∀ (V : C) (y : p.Fiber V) (g : Over V) (a b : G.obj.obj (op g.left)),
           ((θ V y).hom.app (op g) (Multiplicative.ofAdd (a + b))).down =
             ((θ V y).hom.app (op g) (Multiplicative.ofAdd a)).down ≫
@@ -1200,10 +1201,10 @@ public theorem nonempty_fiber_of_cohomology_vanishing
         (∀ (V : C) (y : p.Fiber V) (g : Over V)
             (a : G.obj.obj (op g.left)),
           ((θ V y).hom.app (op g) (Multiplicative.ofAdd a)).down =
-            (Functor.pullbackFiberIdIso (p.pullbackFiber y g.hom)).inv ≫
-              ((θ g.left (p.pullbackFiber y g.hom)).hom.app
+            (Functor.pullbackFiberIdIso ((Functor.pullbackFiber p y g.hom))).inv ≫
+              ((θ g.left ((Functor.pullbackFiber p y g.hom))).hom.app
                 (op (Over.mk (𝟙 g.left))) (Multiplicative.ofAdd a)).down ≫
-                  (Functor.pullbackFiberIdIso (p.pullbackFiber y g.hom)).hom))
+                  (Functor.pullbackFiberIdIso ((Functor.pullbackFiber p y g.hom))).hom))
     (U : C) (Cov : Set (PreZeroHypercover.{max u₁ v₁ v₂} U))
     (hCover : ∀ E ∈ Cov, E.sieve₀ ∈ J U)
     (hCofinal : ∀ R ∈ J U, ∃ E : PreZeroHypercover.{max u₁ v₁ v₂} U,
@@ -1226,22 +1227,22 @@ public theorem nonempty_fiber_of_cohomology_vanishing
   let x : ∀ i : E.I₀, p.Fiber (E.X i) := fun i => (hObj i).some
   let : ∀ i j : E.I₀, HasPullback (E.f i) (E.f j) := hPullback E hE
   have hIso : ∀ i j : E.I₀,
-      Nonempty (p.pullbackFiber (x i) (pullback.fst (E.f i) (E.f j)) ≅
-        p.pullbackFiber (x j) (pullback.snd (E.f i) (E.f j))) := by
+      Nonempty ((Functor.pullbackFiber p (x i) (pullback.fst (E.f i) (E.f j))) ≅
+        (Functor.pullbackFiber p (x j) (pullback.snd (E.f i) (E.f j)))) := by
     intro i j
     let V := pullback (E.f i) (E.f j)
-    let a := p.pullbackFiber (x i) (pullback.fst (E.f i) (E.f j))
-    let b := p.pullbackFiber (x j) (pullback.snd (E.f i) (E.f j))
+    let a := (Functor.pullbackFiber p (x i) (pullback.fst (E.f i) (E.f j)))
+    let b := (Functor.pullbackFiber p (x j) (pullback.snd (E.f i) (E.f j)))
     exact nonempty_fiberIso_of_subsingleton_H1 p hp hst hlc a b (G.over V)
       (θ V a) (fun W g h => hθadd V a W.unop g h) (hH1pair E hE i j)
   let φ := fun i j => (hIso i j).some
   have hRestrict : ∀ {V W : C} (y : p.Fiber V) (f : W ⟶ V)
       (a : G.obj.obj (op V)),
-      bandEndEquiv p G (p.pullbackFiber y f) (θ W (p.pullbackFiber y f))
+      bandEndEquiv p G ((Functor.pullbackFiber p y f)) (θ W ((Functor.pullbackFiber p y f)))
           (G.obj.map f.op a) =
         Functor.pullbackFiberHom (bandEndEquiv p G y (θ V y) a) f :=
     fun y f a => bandEndEquiv_pullback_of_coherence p G y f (θ _ y)
-      (θ _ (p.pullbackFiber y f)) (hθbase _ y (Over.mk f)) a
+      (θ _ ((Functor.pullbackFiber p y f))) (hθbase _ y (Over.mk f)) a
   obtain ⟨D⟩ := exists_corrected_familyOverlap J p E G
     (fun V y => bandEndEquiv p G y (θ V y))
     (fun V y => bandEndEquiv_add p G y (θ V y) (hθadd V y (Over.mk (𝟙 V))))
@@ -1274,8 +1275,8 @@ public theorem exists_band_nonempty_fiber_of_cohomology_vanishing
     {C : Type u₁} {S : Type u₂}
     [Category.{v₁} C] [Category.{v₂} S]
     (J : GrothendieckTopology C) (p : S ⥤ C)
-    (hp : p.IsFiberedInGroupoids) (hst : p.IsStack J)
-    (hne : p.LocallyNonempty J) (hlc : p.LocallyConnected J)
+    (hp : (Functor.IsFiberedInGroupoids p)) (hst : (Functor.IsStack p J))
+    (hne : (Functor.LocallyNonempty p J)) (hlc : (Functor.LocallyConnected p J))
     (habel : ∀ (V : C) (y : p.Fiber V) (α β : y ⟶ y), α ≫ β = β ≫ α)
     [∀ X : C, HasSheafify (J.over X) AddCommGrpCat.{max u₁ v₁ v₂}]
     [∀ X : C, HasExt.{x} (Sheaf (J.over X) AddCommGrpCat.{max u₁ v₁ v₂})] :
@@ -1285,7 +1286,7 @@ public theorem exists_band_nonempty_fiber_of_cohomology_vanishing
       (θ : ∀ (V : C) (y : p.Fiber V),
         (Over.forget V).op ⋙ G.obj ⋙ AddCommGrpCat.toCommGrp.{max u₁ v₁ v₂} ⋙
             forget CommGrpCat.{max u₁ v₁ v₂} ≅
-          p.morPresheaf y y ⋙ uliftFunctor.{max u₁ v₁, v₂}),
+          (Functor.morPresheaf p y y) ⋙ uliftFunctor.{max u₁ v₁, v₂}),
       (∀ (V : C) (y : p.Fiber V) (g : Over V) (a b : G.obj.obj (op g.left)),
           ((θ V y).hom.app (op g) (Multiplicative.ofAdd (a + b))).down =
             ((θ V y).hom.app (op g) (Multiplicative.ofAdd a)).down ≫
@@ -1299,10 +1300,10 @@ public theorem exists_band_nonempty_fiber_of_cohomology_vanishing
         (∀ (V : C) (y : p.Fiber V) (g : Over V)
             (a : G.obj.obj (op g.left)),
           ((θ V y).hom.app (op g) (Multiplicative.ofAdd a)).down =
-            (Functor.pullbackFiberIdIso (p.pullbackFiber y g.hom)).inv ≫
-              ((θ g.left (p.pullbackFiber y g.hom)).hom.app
+            (Functor.pullbackFiberIdIso ((Functor.pullbackFiber p y g.hom))).inv ≫
+              ((θ g.left ((Functor.pullbackFiber p y g.hom))).hom.app
                 (op (Over.mk (𝟙 g.left))) (Multiplicative.ofAdd a)).down ≫
-                  (Functor.pullbackFiberIdIso (p.pullbackFiber y g.hom)).hom) ∧
+                  (Functor.pullbackFiberIdIso ((Functor.pullbackFiber p y g.hom))).hom) ∧
         ∀ (U : C) (Cov : Set (PreZeroHypercover.{max u₁ v₁ v₂} U)),
           (∀ E ∈ Cov, E.sieve₀ ∈ J U) →
           (∀ R ∈ J U, ∃ E : PreZeroHypercover.{max u₁ v₁ v₂} U, E ∈ Cov ∧ E.sieve₀ ≤ R) →
@@ -1333,3 +1334,4 @@ public theorem exists_band_nonempty_fiber_of_cohomology_vanishing
     U Cov hCover hCofinal hPullback hH1 hH1pair hH2
 
 end CategoryTheory.Gerbe
+end Stacks

@@ -53,17 +53,17 @@ the abbreviation `Stacks.ProperFlatPullbackLimit.StdDerived`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -89,7 +89,7 @@ lemma preservesLimitsOfShape_singleFunctor_moduleCat (R : CommRingCat.{u})
 into the `Ñₙ`. -/
 theorem bijective_comp_singleFunctor_tilde_map_π (R : CommRingCat.{u}) (N : ℕ → ModuleCat.{u} R) :
     letI := HasDerivedCategory.standard (Spec R).Modules
-    ∀ (Q : DerivedCategory (Spec R).Modules), StandardModel.derivedQuasicoherent R Q →
+    ∀ (Q : DerivedCategory (Spec R).Modules), AlgebraicGeometry.StandardModel.derivedQuasicoherent R Q →
     Function.Bijective (fun φ : Q ⟶ (DerivedCategory.singleFunctor (Spec R).Modules 0).obj
         ((tilde.functor R).obj (∏ᶜ N)) =>
       fun n => φ ≫ (DerivedCategory.singleFunctor (Spec R).Modules 0).map
@@ -98,21 +98,21 @@ theorem bijective_comp_singleFunctor_tilde_map_π (R : CommRingCat.{u}) (N : ℕ
   let := HasDerivedCategory.standard (ModuleCat.{u} R)
   intro Q hQ
   have := preservesLimitsOfShape_singleFunctor_moduleCat R
-  obtain ⟨L, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage (F := derivedTilde R)
-    (⟨Q, hQ⟩ : (StandardModel.derivedQuasicoherent R).FullSubcategory)
-  let ι' := (StandardModel.derivedQuasicoherent R).ι
-  let FF := StandardModel.derivedTildeCompιFullyFaithful R
-  let α : DerivedCategory.singleFunctor (ModuleCat.{u} R) 0 ⋙ (derivedTilde R ⋙ ι') ≅
+  obtain ⟨L, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage (F := AlgebraicGeometry.derivedTilde R)
+    (⟨Q, hQ⟩ : (AlgebraicGeometry.StandardModel.derivedQuasicoherent R).FullSubcategory)
+  let ι' := (AlgebraicGeometry.StandardModel.derivedQuasicoherent R).ι
+  let FF := AlgebraicGeometry.StandardModel.derivedTildeCompιFullyFaithful R
+  let α : DerivedCategory.singleFunctor (ModuleCat.{u} R) 0 ⋙ (AlgebraicGeometry.derivedTilde R ⋙ ι') ≅
       tilde.functor R ⋙ DerivedCategory.singleFunctor (Spec R).Modules 0 :=
-    Functor.isoWhiskerLeft _ (derivedTildeCompι R) ≪≫
+    Functor.isoWhiskerLeft _ (AlgebraicGeometry.derivedTildeCompι R) ≪≫
       (tilde.functor R).mapDerivedCategorySingleFunctor 0
   let β : ∀ M : ModuleCat.{u} R,
       (Q ⟶ (tilde.functor R ⋙ DerivedCategory.singleFunctor (Spec R).Modules 0).obj M) ≃
         (L ⟶ (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M) := fun M =>
     ((ι'.mapIso e).homCongr (α.app M)).symm.trans FF.homEquiv.symm
-  refine bijective_comp_map_π_of_equiv (A := tilde.functor R ⋙
+  refine CategoryTheory.Limits.bijective_comp_map_π_of_equiv (A := tilde.functor R ⋙
       DerivedCategory.singleFunctor (Spec R).Modules 0) β ?_ N
-    (bijective_comp_map_π_of_preservesLimit _ N L)
+    (CategoryTheory.Limits.bijective_comp_map_π_of_preservesLimit _ N L)
   intro M M' g φ
   apply FF.map_injective
   simp only [β, Equiv.trans_apply, Iso.homCongr_symm, Iso.homCongr_apply, Iso.symm_inv,
@@ -182,31 +182,31 @@ theorem bijective_comp_singleFunctor_pullback_map_π [IsProper f] [Flat f]
   -- `Q = Rf_*E^∨` is perfect, and so is its dual `Q'`
   let Q : StdDerived (Spec R) := G.obj E'
   have hQ : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (Spec R).toRingedSpace) Q :=
-    (Stacks.Cohomology.PerfectComplexes.isPerfect_iff_ringedSpace _).2 <| isPerfect_of_iso_scheme
+    (Stacks.Cohomology.PerfectComplexes.isPerfect_iff_ringedSpace _).2 <| AlgebraicGeometry.isPerfect_of_iso_scheme
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
-        f.toLRSHom.toShHom).mapIso (ProperFlatBaseChange.tensorStructureDegreeComplexIso E'))
-      (isPerfect_derivedPushforward_tensor_of_isAffine f E'
+        f.toLRSHom.toShHom).mapIso (AlgebraicGeometry.ProperFlatBaseChange.tensorStructureDegreeComplexIso E'))
+      (AlgebraicGeometry.isPerfect_derivedPushforward_tensor_of_isAffine f E'
         ((Stacks.Cohomology.PerfectComplexes.isPerfect_iff_ringedSpace _).1 hE')
-        (ProperFlatBaseChange.structureDegreeComplex X)
-        (ProperFlatBaseChange.flatProperSupportFinitelyPresented_structure f))
+        (AlgebraicGeometry.ProperFlatBaseChange.structureDegreeComplex X)
+        (AlgebraicGeometry.ProperFlatBaseChange.flatProperSupportFinitelyPresented_structure f))
   let Q' : StdDerived (Spec R) := Stacks.SheafOfModules.derivedDual (Spec R).toRingedSpace.sheaf Q
   let : ExactPairing Q Q' := Stacks.SheafOfModules.exactPairingDerivedDual _ Q
     (Stacks.Cohomology.PerfectComplexes.isPerfect_ringedSite_of_isPerfect _ Q hQ)
-  have hQ' : StandardModel.derivedQuasicoherent R Q' := fun n =>
-    PerfectApproximation.isQuasicoherent_homology_of_isPerfect (Spec R) Q'
+  have hQ' : AlgebraicGeometry.StandardModel.derivedQuasicoherent R Q' := fun n =>
+    AlgebraicGeometry.PerfectApproximation.isQuasicoherent_homology_of_isPerfect (Spec R) Q'
       (Stacks.SheafOfModules.isPerfect_derivedDual_of_isPerfectSpace _ Q hQ) n
   -- the projection formula along `H = (-)^~[0]`
   let H : ModuleCat.{u} R ⥤ StdDerived (Spec R) :=
     tilde.functor R ⋙ DerivedCategory.singleFunctor (Spec R).Modules 0
   have hE'qc : Stacks.Cohomology.SupportedComplexes.quasicoherentDerivedProperty X E' := fun n =>
-    ProperFlatBaseChange.isQuasicoherent_homology_of_isPerfect E' hE' n
+    AlgebraicGeometry.ProperFlatBaseChange.isQuasicoherent_homology_of_isPerfect E' hE' n
   have hHqc : ∀ M : ModuleCat.{u} R,
       Stacks.Cohomology.SupportedComplexes.quasicoherentDerivedProperty (Spec R) (H.obj M) :=
     fun M n =>
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).prop_of_iso
         ((DerivedCategory.homologyFunctor (Spec R).Modules n).mapIso
           (((tilde.functor R).mapDerivedCategorySingleFunctor 0).app M))
-        (isQuasicoherent_homology_mapDerivedCategory_obj R _ n)
+        (AlgebraicGeometry.isQuasicoherent_homology_mapDerivedCategory_obj R _ n)
   have hPf : ∀ M : ModuleCat.{u} R, IsIso
       (Stacks.Cohomology.DerivedProjectionFormula.projectionFormulaMap
         f.toLRSHom.toShHom E' (H.obj M)) := fun M =>
@@ -247,16 +247,16 @@ theorem bijective_comp_singleFunctor_pullback_map_π [IsProper f] [Flat f]
   let e₁ : ∀ M : ModuleCat.{u} R, (E ⟶ A.obj M) ≃ (E₀ ⟶ F.obj (H.obj M)) := fun M =>
     (γ.app M).homToEquiv
   let β : ∀ M : ModuleCat.{u} R, (E ⟶ A.obj M) ≃ (Q' ⟶ H.obj M) := fun M =>
-    (e₁ M).trans (MonoidalCategory.dualHomEquiv adj eF H E₀ E' Q Q' p M)
-  refine bijective_comp_map_π_of_equiv β ?_ N
+    (e₁ M).trans (CategoryTheory.MonoidalCategory.dualHomEquiv adj eF H E₀ E' Q Q' p M)
+  refine CategoryTheory.Limits.bijective_comp_map_π_of_equiv β ?_ N
     (bijective_comp_singleFunctor_tilde_map_π R N Q' hQ')
   intro M M' g ψ
   have h₁ : β M' (ψ ≫ A.map g) =
-      MonoidalCategory.dualHomEquiv adj eF H E₀ E' Q Q' p M' ((ψ ≫ A.map g) ≫ (γ.app M').hom) :=
+      CategoryTheory.MonoidalCategory.dualHomEquiv adj eF H E₀ E' Q Q' p M' ((ψ ≫ A.map g) ≫ (γ.app M').hom) :=
     rfl
-  have h₂ : β M ψ = MonoidalCategory.dualHomEquiv adj eF H E₀ E' Q Q' p M (ψ ≫ (γ.app M).hom) :=
+  have h₂ : β M ψ = CategoryTheory.MonoidalCategory.dualHomEquiv adj eF H E₀ E' Q Q' p M (ψ ≫ (γ.app M).hom) :=
     rfl
-  rw [h₁, h₂, ← MonoidalCategory.dualHomEquiv_naturality]
+  rw [h₁, h₂, ← CategoryTheory.MonoidalCategory.dualHomEquiv_naturality]
   congr 1
   exact (Category.assoc _ _ _).trans
     ((congrArg (ψ ≫ ·) (γ.hom.naturality g)).trans (Category.assoc _ _ _).symm)

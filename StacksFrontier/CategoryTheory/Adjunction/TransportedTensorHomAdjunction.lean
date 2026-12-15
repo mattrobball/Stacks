@@ -36,9 +36,10 @@ clause of Stacks 08J8 that makes the comparison map of Stacks 08I3 natural in th
 * `CategoryTheory.TransportedTensorHom.adjunction_homEquiv_symm_dinatural`: dinaturality.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.TransportedTensorHom
 
@@ -137,3 +138,4 @@ theorem adjunction_homEquiv_symm_dinatural
 end CategoryTheory.TransportedTensorHom
 
 end
+end Stacks

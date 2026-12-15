@@ -99,8 +99,8 @@ be restricted to `V` first; that is [Stacks, Tag 01E5], in the same four steps a
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Topology TopologicalSpace
-open TopologicalSpace.IrreducibleCloseds (closureSingleton)
-open IrreducibleClosedsCodim (topCodim topCodim_closureSingleton_map_isOpenEmbedding)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton)
+open _root_.Stacks.IrreducibleClosedsCodim (topCodim topCodim_closureSingleton_map_isOpenEmbedding)
 open Stacks.AlgebraicGeometry.CoherentDevissage (isCoherent_of_iso)
 open Stacks.AlgebraicGeometry.ProperCohomologyFinite
   (isCoherent_rightDerivedPlus_of_forall_isAffineOpen)
@@ -118,7 +118,7 @@ namespace AlgebraicGeometry
 the image of `j`.** The square `(j ∣_ V) ≫ V.ι = (j ⁻¹ᵁ V).ι ≫ j` of
 `AlgebraicGeometry.morphismRestrict_ι` gives one direction on the nose; for the other, a point of
 `U` over `z ∈ V` lies in `j ⁻¹ᵁ V`, and `V.ι` is injective. -/
-public theorem mem_range_morphismRestrict_iff {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
+public theorem _root_.Stacks.AlgebraicGeometry.mem_range_morphismRestrict_iff {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
     (V : X.Opens) (z : V.toScheme) :
     z ∈ Set.range (j ∣_ V).base ↔ V.ι.base z ∈ Set.range j.base := by
   have hVemb : IsOpenEmbedding V.ι.base := V.ι.isOpenEmbedding
@@ -138,7 +138,7 @@ public theorem mem_range_morphismRestrict_iff {U X : Scheme.{u}} (j : U ⟶ X) [
 `V.toScheme` at `z` and the stalk of `X` at `V.ι z` are isomorphic rings, the stalk map of an open
 immersion being an isomorphism, so
 `Stacks.LocalCohomology.formalFibersHavePropertySk_iff_of_ringEquiv` applies. -/
-public theorem formalFibersHavePropertySk_stalk_opens_iff {X : Scheme.{u}} (V : X.Opens)
+public theorem _root_.Stacks.AlgebraicGeometry.formalFibersHavePropertySk_stalk_opens_iff {X : Scheme.{u}} (V : X.Opens)
     (z : V.toScheme) (n : ℕ) :
     Stacks.LocalCohomology.FormalFibersHavePropertySk (X.presheaf.stalk (V.ι.base z)) n ↔
       Stacks.LocalCohomology.FormalFibersHavePropertySk (V.toScheme.presheaf.stalk z) n :=
@@ -150,7 +150,7 @@ public theorem formalFibersHavePropertySk_stalk_opens_iff {X : Scheme.{u}} (V : 
 /-- **The reduced closure of a point `x` lies over the closure of `{x}`.** The image of the
 closed immersion of the reduced closed subscheme on `closure {x}` is that closure; the
 declaration is `Stacks.Chow.range_subschemeι_vanishingIdeal_closure`. -/
-alias range_subschemeι_vanishingIdeal_closure :=
+alias _root_.Stacks.AlgebraicGeometry.range_subschemeι_vanishingIdeal_closure :=
   Stacks.Chow.range_subschemeι_vanishingIdeal_closure
 
 /-- **The dimension of the local ring of the reduced closure of a point is a codimension.** Let
@@ -164,7 +164,7 @@ the height of the image of the prime of `z` in `Γ(X, V) ⧸ 𝔭_x` for an affi
 `Stacks.AlgebraicGeometry.CodimensionOneObstruction.ringKrullDim_stalk_vanishingIdeal_closure`
 for the left side and `topCodim_closureSingleton_eq_height_primeIdealOf` for the right. -/
 @[ega "IV 21.6.2" "special case"]
-public theorem ringKrullDim_stalk_vanishingIdeal_closure_eq_topCodim {X : Scheme.{u}} (x : X)
+public theorem _root_.Stacks.AlgebraicGeometry.ringKrullDim_stalk_vanishingIdeal_closure_eq_topCodim {X : Scheme.{u}} (x : X)
     (y : (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme) :
     ringKrullDim ((Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set X))).subscheme.presheaf.stalk y) =
@@ -173,7 +173,7 @@ public theorem ringKrullDim_stalk_vanishingIdeal_closure_eq_topCodim {X : Scheme
         WithBot ℕ∞) := by
   have hzx : (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subschemeι.base y ∈ closure ({x} : Set X) := by
-    rw [← range_subschemeι_vanishingIdeal_closure x]
+    rw [← Stacks.AlgebraicGeometry.range_subschemeι_vanishingIdeal_closure x]
     exact ⟨y, rfl⟩
   obtain ⟨V, hzV⟩ : ∃ V : X.affineOpens, (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subschemeι.base y ∈ (V : X.Opens) := by
@@ -186,7 +186,7 @@ public theorem ringKrullDim_stalk_vanishingIdeal_closure_eq_topCodim {X : Scheme
       (V : X.Opens).isOpen hzV
   rw [Stacks.AlgebraicGeometry.CodimensionOneObstruction.ringKrullDim_stalk_vanishingIdeal_closure
       V.property hxV rfl y hzV,
-    topCodim_closureSingleton_eq_height_primeIdealOf V.property hxV hzV hzx]
+    Stacks.AlgebraicGeometry.topCodim_closureSingleton_eq_height_primeIdealOf V.property hxV hzV hzx]
 
 end AlgebraicGeometry
 
@@ -237,22 +237,22 @@ public theorem forall_lt_depth_add_topCodim_restrict_iff {U X : Scheme.{u}} (j :
   refine ⟨fun hcond x hxV hx z hzV hz hzx => ?_, fun hcond x hx z hz hzx => ?_⟩
   · have hx' : (⟨x, hxV⟩ : (j ⁻¹ᵁ V).toScheme) ∈
         SheafOfModules.supp (F.restrict (j ⁻¹ᵁ V).ι) := by
-      rw [Scheme.Modules.supp_restrict (j ⁻¹ᵁ V).ι F]
+      rw [AlgebraicGeometry.Scheme.Modules.supp_restrict (j ⁻¹ᵁ V).ι F]
       exact hx
     have key := hcond ⟨x, hxV⟩ hx' ⟨z, hzV⟩
-      (fun hc => hz ((mem_range_morphismRestrict_iff j V ⟨z, hzV⟩).mp hc))
+      (fun hc => hz ((AlgebraicGeometry.mem_range_morphismRestrict_iff j V ⟨z, hzV⟩).mp hc))
       ((hclos ((j ∣_ V).base ⟨x, hxV⟩) ⟨z, hzV⟩).mpr (by rw [hbase ⟨x, hxV⟩]; exact hzx))
-    rw [Scheme.Modules.depth_stalk_restrict (j ⁻¹ᵁ V).ι F ⟨x, hxV⟩,
+    rw [AlgebraicGeometry.Scheme.Modules.depth_stalk_restrict (j ⁻¹ᵁ V).ι F ⟨x, hxV⟩,
       ← topCodim_closureSingleton_map_isOpenEmbedding hVemb (⟨z, hzV⟩ : V.toScheme)
         ((j ∣_ V).base ⟨x, hxV⟩), hbase ⟨x, hxV⟩] at key
     exact key
   · have hx' : (j ⁻¹ᵁ V).ι.base x ∈ SheafOfModules.supp F := by
-      rw [Scheme.Modules.supp_restrict (j ⁻¹ᵁ V).ι F] at hx
+      rw [AlgebraicGeometry.Scheme.Modules.supp_restrict (j ⁻¹ᵁ V).ι F] at hx
       exact hx
     have key := hcond ((j ⁻¹ᵁ V).ι.base x) x.property hx' (V.ι.base z) z.property
-      (fun hc => hz ((mem_range_morphismRestrict_iff j V z).mpr hc))
+      (fun hc => hz ((AlgebraicGeometry.mem_range_morphismRestrict_iff j V z).mpr hc))
       (by rw [← hbase x]; exact (hclos ((j ∣_ V).base x) z).mp hzx)
-    rw [Scheme.Modules.depth_stalk_restrict (j ⁻¹ᵁ V).ι F x,
+    rw [AlgebraicGeometry.Scheme.Modules.depth_stalk_restrict (j ⁻¹ᵁ V).ι F x,
       ← topCodim_closureSingleton_map_isOpenEmbedding hVemb z ((j ∣_ V).base x), hbase x]
     exact key
 
@@ -282,8 +282,8 @@ side is local because a pair `x`, `z` with `z ∈ closure {j(x)}` lies inside ev
 conditions are matched by `forall_lt_depth_add_topCodim_restrict_iff`. -/
 @[sga "2 VIII 2.3" "(i) ⇔ (iv)"]
 public theorem forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerived {U X : Scheme.{u}}
-    [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] (F : U.Modules) [F.IsCoherent]
-    (n : ℕ) (hX : Scheme.IsUniversallyCatenary X)
+    [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] (F : U.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (n : ℕ) (hX : AlgebraicGeometry.Scheme.IsUniversallyCatenary X)
     (hformal : ∀ z : X, z ∉ Set.range j.base →
       Stacks.LocalCohomology.FormalFibersHavePropertySk (X.presheaf.stalk z) n) :
     (∀ x : U, x ∈ SheafOfModules.supp F →
@@ -293,7 +293,7 @@ public theorem forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerived {
                 (F.presheaf.stalk x) +
               topCodim (closureSingleton z) (closureSingleton (j.base x))) ↔
       ∀ p : ℕ, p < n →
-        (((Scheme.Modules.pushforward j).rightDerived p).obj F).IsCoherent := by
+        (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward j).rightDerived p).obj F)) := by
   have hUN : IsLocallyNoetherian U := isLocallyNoetherian_of_isOpenImmersion j
   obtain ⟨hqc, -⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F
@@ -308,43 +308,43 @@ public theorem forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerived {
                   (F.presheaf.stalk x) +
                 topCodim (closureSingleton z) (closureSingleton (j.base x))) ↔
         ∀ p : ℕ, p < n →
-          (((Scheme.Modules.pushforward (j ∣_ (V : X.Opens))).rightDerived p).obj
-            (F.restrict (j ⁻¹ᵁ (V : X.Opens)).ι)).IsCoherent) := by
+          (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (j ∣_ (V : X.Opens))).rightDerived p).obj
+            (F.restrict (j ⁻¹ᵁ (V : X.Opens)).ι)))) := by
     intro V
     let hVaff : IsAffine (V : X.Opens).toScheme := V.property
     let hVN : IsLocallyNoetherian (V : X.Opens).toScheme :=
       isLocallyNoetherian_of_isOpenImmersion (V : X.Opens).ι
-    have hVcat : Scheme.IsUniversallyCatenary (V : X.Opens).toScheme := by
+    have hVcat : AlgebraicGeometry.Scheme.IsUniversallyCatenary (V : X.Opens).toScheme := by
       intro Y f _
       have hι : LocallyOfFiniteType (V : X.Opens).ι :=
         @locallyOfFiniteType_of_isOpenImmersion _ _ (V : X.Opens).ι inferInstance
-      exact @Scheme.IsUniversallyCatenary.isCatenarySpace X _ _ hX (f ≫ (V : X.Opens).ι)
+      exact @AlgebraicGeometry.Scheme.IsUniversallyCatenary.isCatenarySpace X _ _ hX (f ≫ (V : X.Opens).ι)
         (@locallyOfFiniteType_comp _ _ _ f (V : X.Opens).ι ‹_› hι)
-    have hFVcoh : (F.restrict (j ⁻¹ᵁ (V : X.Opens)).ι).IsCoherent :=
+    have hFVcoh : (Root.SheafOfModules.IsCoherent (F.restrict (j ⁻¹ᵁ (V : X.Opens)).ι)) :=
       Stacks.AlgebraicGeometry.ReflexiveModules.isCoherent_restrict_of_isOpenImmersion
-        (j ⁻¹ᵁ (V : X.Opens)).ι F ‹F.IsCoherent›
+        (j ⁻¹ᵁ (V : X.Opens)).ι F ‹(Root.SheafOfModules.IsCoherent F)›
     have := hFVcoh
     refine Iff.trans (forall_lt_depth_add_topCodim_restrict_iff j (V : X.Opens) F n).symm ?_
     refine forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerived_affine
       (j ∣_ (V : X.Opens)) (F.restrict (j ⁻¹ᵁ (V : X.Opens)).ι) n hVcat (fun z hz => ?_)
-    exact (formalFibersHavePropertySk_stalk_opens_iff (V : X.Opens) z n).mp
-      (hformal _ (fun hc => hz ((mem_range_morphismRestrict_iff j (V : X.Opens) z).mpr hc)))
+    exact (AlgebraicGeometry.formalFibersHavePropertySk_stalk_opens_iff (V : X.Opens) z n).mp
+      (hformal _ (fun hc => hz ((AlgebraicGeometry.mem_range_morphismRestrict_iff j (V : X.Opens) z).mpr hc)))
   -- coherence of a higher direct image restricts to an affine open of `X`
   have hrestrictCoh : ∀ (V : X.affineOpens) (p : ℕ),
-      (((Scheme.Modules.pushforward j).rightDerived p).obj F).IsCoherent →
-      (((Scheme.Modules.pushforward (j ∣_ (V : X.Opens))).rightDerived p).obj
-        (F.restrict (j ⁻¹ᵁ (V : X.Opens)).ι)).IsCoherent := by
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward j).rightDerived p).obj F)) →
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (j ∣_ (V : X.Opens))).rightDerived p).obj
+        (F.restrict (j ⁻¹ᵁ (V : X.Opens)).ι))) := by
     intro V p hp
-    have h2 : (((Scheme.Modules.pushforward j).rightDerivedPlus (p : ℤ)).obj F).IsCoherent := by
+    have h2 : (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward j) (p : ℤ))).obj F)) := by
       have := hp
       exact isCoherent_of_iso
         ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward j) p).app F).symm
-    have h3 : ((Scheme.Modules.restrictFunctor (V : X.Opens).ι).obj
-        (((Scheme.Modules.pushforward j).rightDerivedPlus (p : ℤ)).obj F)).IsCoherent :=
+    have h3 : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor (V : X.Opens).ι).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward j) (p : ℤ))).obj F))) :=
       Stacks.AlgebraicGeometry.ReflexiveModules.isCoherent_restrict_of_isOpenImmersion
         (V : X.Opens).ι _ h2
-    have h4 : (((Scheme.Modules.pushforward (j ∣_ (V : X.Opens))).rightDerivedPlus (p : ℤ)).obj
-        ((Scheme.Modules.restrictFunctor (j ⁻¹ᵁ (V : X.Opens)).ι).obj F)).IsCoherent := by
+    have h4 : (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (j ∣_ (V : X.Opens))) (p : ℤ))).obj
+        ((Scheme.Modules.restrictFunctor (j ⁻¹ᵁ (V : X.Opens)).ι).obj F))) := by
       have := h3
       exact isCoherent_of_iso (rightDerivedPlusRestrictObjIso j (V : X.Opens) p F)
     have := h4
@@ -352,7 +352,7 @@ public theorem forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerived {
       ((Stacks.DerivedIndexing.rightDerivedIso
         (Scheme.Modules.pushforward (j ∣_ (V : X.Opens))) p).app _)
   refine ⟨fun hcond p hp => ?_, fun hcoh x hx z hz hzx => ?_⟩
-  · have key : (((Scheme.Modules.pushforward j).rightDerivedPlus (p : ℤ)).obj F).IsCoherent := by
+  · have key : (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward j) (p : ℤ))).obj F)) := by
       refine isCoherent_rightDerivedPlus_of_forall_isAffineOpen j F p (fun V => ?_)
       exact (hstepV V).mp (fun x _ hx' z _ hz' hzx' => hcond x hx' z hz' hzx') p hp
     have := key
@@ -390,7 +390,7 @@ The proof rewrites (a) pointwise by
 @[stacks 0BJY, sga "2 VIII 2.3" "(i) ⇔ (iv)"]
 public theorem forall_lt_depth_add_ringKrullDim_iff_forall_isCoherent_rightDerived
     {U X : Scheme.{u}} [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] (F : U.Modules)
-    [F.IsCoherent] (n : ℕ) (hX : Scheme.IsUniversallyCatenary X)
+    [(Root.SheafOfModules.IsCoherent F)] (n : ℕ) (hX : AlgebraicGeometry.Scheme.IsUniversallyCatenary X)
     (hformal : ∀ z : X, z ∉ Set.range j.base →
       Stacks.LocalCohomology.FormalFibersHavePropertySk (X.presheaf.stalk z) n) :
     (∀ x : U, x ∈ SheafOfModules.supp F →
@@ -404,22 +404,22 @@ public theorem forall_lt_depth_add_ringKrullDim_iff_forall_isCoherent_rightDeriv
               ringKrullDim ((Scheme.IdealSheafData.vanishingIdeal
                 (Closeds.closure ({j.base x} : Set X))).subscheme.presheaf.stalk y))) ↔
       ∀ p : ℕ, p < n →
-        (((Scheme.Modules.pushforward j).rightDerived p).obj F).IsCoherent := by
+        (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward j).rightDerived p).obj F)) := by
   refine Iff.trans ?_
     (forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerived j F n hX hformal)
   refine forall_congr' fun x => forall_congr' fun _ => ⟨fun h z hz hzx => ?_, fun h y hy => ?_⟩
-  · rw [← range_subschemeι_vanishingIdeal_closure (j.base x)] at hzx
+  · rw [← AlgebraicGeometry.range_subschemeι_vanishingIdeal_closure (j.base x)] at hzx
     obtain ⟨y, rfl⟩ := hzx
     have key := h y hz
-    rw [ringKrullDim_stalk_vanishingIdeal_closure_eq_topCodim, ← WithBot.coe_add,
+    rw [AlgebraicGeometry.ringKrullDim_stalk_vanishingIdeal_closure_eq_topCodim, ← WithBot.coe_add,
       WithBot.coe_lt_coe] at key
     exact key
   · have hyx : (Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({j.base x} : Set X))).subschemeι.base y ∈
           closure ({j.base x} : Set X) := by
-      rw [← range_subschemeι_vanishingIdeal_closure (j.base x)]
+      rw [← AlgebraicGeometry.range_subschemeι_vanishingIdeal_closure (j.base x)]
       exact ⟨y, rfl⟩
-    rw [ringKrullDim_stalk_vanishingIdeal_closure_eq_topCodim, ← WithBot.coe_add,
+    rw [AlgebraicGeometry.ringKrullDim_stalk_vanishingIdeal_closure_eq_topCodim, ← WithBot.coe_add,
       WithBot.coe_lt_coe]
     exact h _ hy hyx
 
@@ -435,7 +435,7 @@ It carries no tag attribute of its own: the tag is registered on
 case `j = U.ι` of its codimension form. -/
 public theorem forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerived_opens_ι
     {X : Scheme.{u}} [IsLocallyNoetherian X] (U : X.Opens) (F : U.toScheme.Modules)
-    [F.IsCoherent] (n : ℕ) (hX : Scheme.IsUniversallyCatenary X)
+    [(Root.SheafOfModules.IsCoherent F)] (n : ℕ) (hX : AlgebraicGeometry.Scheme.IsUniversallyCatenary X)
     (hformal : ∀ z : X, z ∉ (U : Set X) →
       Stacks.LocalCohomology.FormalFibersHavePropertySk (X.presheaf.stalk z) n) :
     (∀ x : U.toScheme, x ∈ SheafOfModules.supp F →
@@ -446,7 +446,7 @@ public theorem forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerived_o
                 (F.presheaf.stalk x) +
               topCodim (closureSingleton z) (closureSingleton (U.ι.base x))) ↔
       ∀ p : ℕ, p < n →
-        (((Scheme.Modules.pushforward U.ι).rightDerived p).obj F).IsCoherent := by
+        (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward U.ι).rightDerived p).obj F)) := by
   have hrange : ∀ z : X, (z ∉ Set.range U.ι.base ↔ z ∉ (U : Set X)) := by
     intro z
     rw [Scheme.Opens.range_ι]

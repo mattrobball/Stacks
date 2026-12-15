@@ -44,9 +44,10 @@ epimorphism of the point's topos being split; the argument is stated here for an
 morphism of ringed topoi with that one input named.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 namespace CategoryTheory.Functor
 
@@ -72,6 +73,7 @@ instance preservesEpimorphisms_sheafPushforwardContinuous :
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 universe w w' v u v' u'
 
@@ -102,19 +104,19 @@ theorem preservesEpimorphisms_pushforwardModules
     PreservesEpimorphisms (pushforwardModules f) := by
   have : X.J.HasSheafCompose (forget (Type w)) := ⟨fun {_} hP ↦ hP⟩
   have hX : PreservesEpimorphisms
-      (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) :=
+      (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) :=
     Stacks.Sheaves.RingedPoint.preservesEpimorphisms_moduleSheafFunctor X.J _
   have hcomp : PreservesEpimorphisms
       (pushforwardModules f ⋙
-        Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) :=
+        CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) :=
     PreservesEpimorphisms.of_iso f.pushforwardModulesUnderlyingIso.symm
-      (F := Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
+      (F := CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
         f.toToposHom.pushforward)
   have : ReflectsEpimorphisms
-      (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) :=
+      (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) :=
     Functor.reflectsEpimorphisms_of_faithful _
   exact Functor.preservesEpimorphisms_of_preserves_of_reflects (pushforwardModules f)
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
 
 /-- **The direct image of sheaves of modules is right exact when the direct image of sheaves of
 sets preserves epimorphisms.** The direct image of modules is additive and left exact for every
@@ -150,3 +152,4 @@ theorem exactFunctor_pushforwardModules
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

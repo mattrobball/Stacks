@@ -53,15 +53,17 @@ directly rather than through `Scheme.IdealSheafData.ofIdeals`.
 * [Stacks Project, Tag 0FZQ](https://stacks.math.columbia.edu/tag/0FZQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-! ### The scheme-theoretic support
 
@@ -71,7 +73,7 @@ Everything in this section is [Stacks, Tag 05JU] read at
 presented differently.
 -/
 
-variable {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
+variable {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
 
 /-- The annihilators of the sections of a finite type quasi-coherent module, assembled into an
 ideal sheaf. -/
@@ -83,7 +85,7 @@ private def annihilatorSheaf : X.IdealSheafData where
 the modules of sections as its components. -/
 private theorem annihilatorIdeal_eq_annihilatorSheaf :
     Scheme.Modules.annihilatorIdeal F = annihilatorSheaf F :=
-  Scheme.IdealSheafData.ofIdeals_ideal (annihilatorSheaf F)
+  AlgebraicGeometry.Scheme.IdealSheafData.ofIdeals_ideal (annihilatorSheaf F)
 
 /-- The component of the annihilator ideal sheaf at an affine open is the annihilator of the
 module of sections there. -/
@@ -115,18 +117,18 @@ private theorem smul_eq_zero_of_annihilatorIdeal_subschemeι_app_eq_zero
   refine ⟨V, hVU, hxV, ?_⟩
   have hpre : i ⁻¹ᵁ V ≤ i ⁻¹ᵁ U := fun z hz ↦ hVU hz
   have hzero : i.appLE V (i ⁻¹ᵁ V) le_rfl (X.presheaf.map (homOfLE hVU).op a) = 0 := by
-    have h₁ : i.appLE U (i ⁻¹ᵁ U) le_rfl a = 0 := by simpa [Scheme.Hom.appLE] using ha
+    have h₁ : i.appLE U (i ⁻¹ᵁ U) le_rfl a = 0 := by simpa [AlgebraicGeometry.Scheme.Hom.appLE] using ha
     have h₂ : i.appLE U (i ⁻¹ᵁ V) hpre a = 0 := by
       have h := congrArg (fun φ ↦ φ.hom a)
         (i.appLE_map (U := U) (V := i ⁻¹ᵁ U) le_rfl (homOfLE hpre).op)
       rw [CommRingCat.hom_comp, RingHom.comp_apply, h₁] at h
-      simpa [Scheme.Hom.appLE] using h.symm
+      simpa [AlgebraicGeometry.Scheme.Hom.appLE] using h.symm
     have h₃ := congrArg (fun φ ↦ φ.hom a)
       (i.map_appLE (U := V) (U' := U) (V := i ⁻¹ᵁ V) le_rfl (homOfLE hVU).op)
-    simpa [Scheme.Hom.appLE] using h₃.trans h₂
+    simpa [AlgebraicGeometry.Scheme.Hom.appLE] using h₃.trans h₂
   have hmem : X.presheaf.map (homOfLE hVU).op a ∈ Module.annihilator Γ(X, V) Γ(F, V) :=
     mem_annihilator_of_subschemeι_app_eq_zero F ⟨V, hV⟩ _
-      (by simpa [Scheme.Hom.appLE] using hzero)
+      (by simpa [AlgebraicGeometry.Scheme.Hom.appLE] using hzero)
   have hsmul : F.presheaf.map (homOfLE hVU).op (a • m) =
       X.presheaf.map (homOfLE hVU).op a • F.presheaf.map (homOfLE hVU).op m :=
     F.map_smul (homOfLE hVU) a m
@@ -134,30 +136,30 @@ private theorem smul_eq_zero_of_annihilatorIdeal_subschemeι_app_eq_zero
   exact hsmul.trans (Module.mem_annihilator.mp hmem _)
 
 private instance isIso_unit_app_annihilatorIdeal :
-    IsIso ((Scheme.Modules.pullbackPushforwardAdjunction
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       (Scheme.Modules.annihilatorIdeal F).subschemeι).unit.app F) :=
   Stacks.ClosedImmersion.isIso_unit_app_of_smul_eq_zero _ F
     (smul_eq_zero_of_annihilatorIdeal_subschemeι_app_eq_zero F)
 
 /-- The direct image of the restriction of `F` to its scheme-theoretic support is `F`. -/
 private def pushforwardPullbackAnnihilatorIso :
-    (Scheme.Modules.pushforward (Scheme.Modules.annihilatorIdeal F).subschemeι).obj
-        ((Scheme.Modules.pullback (Scheme.Modules.annihilatorIdeal F).subschemeι).obj F) ≅ F :=
-  (asIso ((Scheme.Modules.pullbackPushforwardAdjunction
+    (AlgebraicGeometry.Scheme.Modules.pushforward (Scheme.Modules.annihilatorIdeal F).subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Scheme.Modules.annihilatorIdeal F).subschemeι).obj F) ≅ F :=
+  (asIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
     (Scheme.Modules.annihilatorIdeal F).subschemeι).unit.app F)).symm
 
 /-- Any module on the scheme-theoretic support of `F` whose direct image is `F` is isomorphic to
 the pullback of `F`. -/
 private def isoPullback_of_pushforwardIso_annihilatorIdeal
     (G : (Scheme.Modules.annihilatorIdeal F).subscheme.Modules)
-    (e : (Scheme.Modules.pushforward
+    (e : (AlgebraicGeometry.Scheme.Modules.pushforward
       (Scheme.Modules.annihilatorIdeal F).subschemeι).obj G ≅ F) :
-    G ≅ (Scheme.Modules.pullback (Scheme.Modules.annihilatorIdeal F).subschemeι).obj F :=
+    G ≅ (AlgebraicGeometry.Scheme.Modules.pullback (Scheme.Modules.annihilatorIdeal F).subschemeι).obj F :=
   (Stacks.ClosedImmersion.fullyFaithfulPushforward _).preimageIso
     (e ≪≫ (pushforwardPullbackAnnihilatorIso F).symm)
 
 private instance isFiniteType_pullback_annihilatorIdeal :
-    ((Scheme.Modules.pullback
+    ((AlgebraicGeometry.Scheme.Modules.pullback
       (Scheme.Modules.annihilatorIdeal F).subschemeι).obj F).IsFiniteType :=
   SheafOfModules.pullback_isFiniteType
     (Scheme.Modules.annihilatorIdeal F).subschemeι.toLRSHom.toShHom F
@@ -167,9 +169,9 @@ finite type on its scheme-theoretic support. -/
 private theorem exists_module_on_annihilatorIdeal :
     ∃ G : (Scheme.Modules.annihilatorIdeal F).subscheme.Modules,
       G.IsQuasicoherent ∧ G.IsFiniteType ∧
-        Nonempty ((Scheme.Modules.pushforward
+        Nonempty ((AlgebraicGeometry.Scheme.Modules.pushforward
           (Scheme.Modules.annihilatorIdeal F).subschemeι).obj G ≅ F) :=
-  ⟨(Scheme.Modules.pullback (Scheme.Modules.annihilatorIdeal F).subschemeι).obj F,
+  ⟨(AlgebraicGeometry.Scheme.Modules.pullback (Scheme.Modules.annihilatorIdeal F).subschemeι).obj F,
     inferInstance, inferInstance, ⟨pushforwardPullbackAnnihilatorIso F⟩⟩
 
 /-- **A quasi-coherent module of finite type is the direct image of a quasi-coherent module of
@@ -181,11 +183,11 @@ alias exists_isQuasicoherent_isFiniteType_pushforward_annihilatorIdeal :=
 scheme-theoretic support of `F`. -/
 private theorem annihilatorIdeal_isSmallest (J : X.IdealSheafData)
     (G : J.subscheme.Modules)
-    (e : (Scheme.Modules.pushforward J.subschemeι).obj G ≅ F) :
+    (e : (AlgebraicGeometry.Scheme.Modules.pushforward J.subschemeι).obj G ≅ F) :
     J ≤ Scheme.Modules.annihilatorIdeal F := by
   have hkill :=
     (Stacks.ClosedImmersion.pushforward_essImage_iff J.subschemeι F).mp ⟨G, ⟨e⟩⟩
-  refine Scheme.IdealSheafData.le_def.mpr fun U a ha ↦ ?_
+  refine AlgebraicGeometry.Scheme.IdealSheafData.le_def.mpr fun U a ha ↦ ?_
   rw [annihilatorIdeal_ideal F U]
   refine Module.mem_annihilator.mpr fun m ↦ hkill U.val a ?_ m
   exact RingHom.mem_ker.mp (by rw [J.ker_subschemeι_app U]; exact ha)
@@ -193,7 +195,7 @@ private theorem annihilatorIdeal_isSmallest (J : X.IdealSheafData)
 /-- Every descent of `F` to its scheme-theoretic support is of finite type. -/
 private theorem module_on_annihilatorIdeal_isFiniteType
     (G : (Scheme.Modules.annihilatorIdeal F).subscheme.Modules)
-    (e : (Scheme.Modules.pushforward
+    (e : (AlgebraicGeometry.Scheme.Modules.pushforward
       (Scheme.Modules.annihilatorIdeal F).subschemeι).obj G ≅ F) :
     G.IsFiniteType :=
   isFiniteType_of_scheme_iso (isoPullback_of_pushforwardIso_annihilatorIdeal F G e).symm
@@ -210,21 +212,21 @@ private theorem supp_eq_support_annihilatorIdeal :
   have hsupp : x ∈ (Scheme.Modules.annihilatorIdeal F).support ↔
       x ∈ X.zeroLocus (U := U) (Module.annihilator Γ(X, U) Γ(F, U)) := by
     rw [← annihilatorIdeal_ideal F ⟨U, hU⟩]
-    exact Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨U, hU⟩) hxU
+    exact AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨U, hU⟩) hxU
   exact hsec.symm.trans (hloc.symm.trans hsupp.symm)
 
 /-! ### Sections of an invertible module over an affine open -/
 
 /-- An invertible module on a scheme is finite locally free of rank one, in the form of Tag
 01C6 (3). -/
-private theorem sheafRank_one_of_isInvertible (Y : Scheme.{u}) (L : Y.Modules)
+private theorem sheafRank_one_of_isInvertible (Y : AlgebraicGeometry.Scheme.{u}) (L : Y.Modules)
     (h : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
   (Stacks.SheafOfModules.Scheme.isInvertible_iff_isFiniteLocallyFreeOfRank_one Y L).mp
     ((Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ L).mpr h)
 
 /-- A module which is finite locally free of some rank is quasi-coherent. -/
-private theorem isQuasicoherent_of_sheafRank {Y : Scheme.{u}} (L : Y.Modules) (r : ℕ)
+private theorem isQuasicoherent_of_sheafRank {Y : AlgebraicGeometry.Scheme.{u}} (L : Y.Modules) (r : ℕ)
     (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L r) :
     L.IsQuasicoherent := by
   obtain ⟨q, hfree, -⟩ := h.exists_isFiniteLocallyFreeOfRankData
@@ -233,12 +235,12 @@ private theorem isQuasicoherent_of_sheafRank {Y : Scheme.{u}} (L : Y.Modules) (r
 
 /-- The module of sections of a quasi-coherent module of rank one over an affine open is an
 invertible module over the functions on that open. -/
-private theorem invertible_sections_of_rank_one {Y : Scheme.{u}} (L : Y.Modules)
-    [L.IsQuasicoherent] (h : L.IsFiniteLocallyFreeOfRank 1) (U : Y.affineOpens) :
+private theorem invertible_sections_of_rank_one {Y : AlgebraicGeometry.Scheme.{u}} (L : Y.Modules)
+    [L.IsQuasicoherent] (h : (IsFiniteLocallyFreeOfRank L 1)) (U : Y.affineOpens) :
     Module.Invertible Γ(Y, U.val) Γ(L, U.val) := by
-  have : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
   refine Stacks.PicardUFD.invertible_of_isFiniteLocallyFreeOfRank_one
-    ((_root_.tilde_isFiniteLocallyFreeOfRank_iff Γ(Y, U.val) Γ(L, U.val) 1).mp ?_)
+    ((tilde_isFiniteLocallyFreeOfRank_iff Γ(Y, U.val) Γ(L, U.val) 1).mp ?_)
   exact IsFiniteLocallyFreeOfRank.of_iso
     (Stacks.Modules.tildeIsoRestrictFromSpec L U.property).symm
     (IsFiniteLocallyFreeOfRank.restrict U.property.fromSpec h)
@@ -246,65 +248,65 @@ private theorem invertible_sections_of_rank_one {Y : Scheme.{u}} (L : Y.Modules)
 /-! ### An invertible direct image supported finitely over the base -/
 
 /-- The underlying map of a section `s` of `f` is a right inverse of the underlying map of `f`. -/
-private theorem base_section_apply {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
+private theorem base_section_apply {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
     (hs : s ≫ f = 𝟙 Y) (y : Y) : f.base (s.base y) = y := by
-  simpa [Scheme.Hom.comp_base] using congrArg (fun q : Y ⟶ Y => q.base y) hs
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_base] using congrArg (fun q : Y ⟶ Y => q.base y) hs
 
 /-- A section of a separated morphism is a closed immersion. -/
-private theorem isClosedImmersion_of_section {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
-    [IsSeparated f] (hs : s ≫ f = 𝟙 Y) : IsClosedImmersion s := by
-  have : IsClosedImmersion (s ≫ f) := by
+private theorem isClosedImmersion_of_section {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
+    [AlgebraicGeometry.IsSeparated f] (hs : s ≫ f = 𝟙 Y) : AlgebraicGeometry.IsClosedImmersion s := by
+  have : AlgebraicGeometry.IsClosedImmersion (s ≫ f) := by
     rw [hs]
     infer_instance
-  exact IsClosedImmersion.of_comp (f := s) (g := f)
+  exact AlgebraicGeometry.IsClosedImmersion.of_comp (f := s) (g := f)
 
 /-- An invertible module is finite locally free of rank one and quasi-coherent. -/
-private theorem isFiniteLocallyFreeOfRank_one_and_isQuasicoherent (Y : Scheme.{u})
+private theorem isFiniteLocallyFreeOfRank_one_and_isQuasicoherent (Y : AlgebraicGeometry.Scheme.{u})
     (L : Y.Modules)
     (h : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L) :
-    L.IsFiniteLocallyFreeOfRank 1 ∧ L.IsQuasicoherent :=
+    (IsFiniteLocallyFreeOfRank L 1) ∧ L.IsQuasicoherent :=
   have hsheaf := sheafRank_one_of_isInvertible Y L h
   ⟨isFiniteLocallyFreeOfRank_of_sheafOfModules L 1 hsheaf,
     isQuasicoherent_of_sheafRank L 1 hsheaf⟩
 
 /-- An affine morphism which is bijective on the functions of every affine open of the target is
 an isomorphism. -/
-private theorem isIso_of_affineOpen_app_bijective {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsAffineHom f]
-    (h : ∀ U : Y.Opens, IsAffineOpen U → Function.Bijective (f.app U).hom) : IsIso f := by
-  apply IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict
-    (P := MorphismProperty.isomorphisms Scheme)
+private theorem isIso_of_affineOpen_app_bijective {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f]
+    (h : ∀ U : Y.Opens, AlgebraicGeometry.IsAffineOpen U → Function.Bijective (f.app U).hom) : IsIso f := by
+  apply AlgebraicGeometry.IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict
+    (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme)
   intro y
   obtain ⟨_, ⟨U, hU, rfl⟩, hyU, _⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ y) isOpen_univ
   have : IsIso (f.app U) := (ConcreteCategory.isIso_iff_bijective _).mpr (h U hU)
-  exact ⟨U, hyU, (isIso_morphismRestrict_iff_isIso_app (f := f) hU).2 this⟩
+  exact ⟨U, hyU, (AlgebraicGeometry.isIso_morphismRestrict_iff_isIso_app (f := f) hU).2 this⟩
 
 /-- If a module `F` on `X` is the direct image of a module on a scheme `Z` mapping
 isomorphically to `Y` over `f`, then `f` has a section `s` and `F` is the direct image of
 `f_* F` along `s`. -/
 private theorem exists_section_iso_of_isIso_map
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (k : Z ⟶ X)
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (k : Z ⟶ X)
     (F : X.Modules) (G : Z.Modules)
-    (e : (Scheme.Modules.pushforward k).obj G ≅ F)
+    (e : (AlgebraicGeometry.Scheme.Modules.pushforward k).obj G ≅ F)
     (h : IsIso (k ≫ f)) :
     ∃ s : Y ⟶ X, s ≫ f = 𝟙 Y ∧
-      Nonempty (F ≅ (Scheme.Modules.pushforward s).obj
-        ((Scheme.Modules.pushforward f).obj F)) := by
+      Nonempty (F ≅ (AlgebraicGeometry.Scheme.Modules.pushforward s).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F)) := by
   let g := k ≫ f
   let : IsIso g := h
   let s : Y ⟶ X := inv g ≫ k
   have hs : s ≫ f = 𝟙 Y := by simp [s, g]
-  let eL : (Scheme.Modules.pushforward g).obj G ≅ (Scheme.Modules.pushforward f).obj F :=
-    ((Scheme.Modules.pushforwardComp k f).app G).symm ≪≫
-      (Scheme.Modules.pushforward f).mapIso e
-  let eZG : (Scheme.Modules.pushforward (inv g)).obj ((Scheme.Modules.pushforward f).obj F) ≅ G :=
-    (Scheme.Modules.pushforward (inv g)).mapIso eL.symm ≪≫
-      (Scheme.Modules.pushforwardComp g (inv g)).app G ≪≫
-      (Scheme.Modules.pushforwardCongr (by simp : g ≫ inv g = 𝟙 _)).app G ≪≫
-      (Scheme.Modules.pushforwardId _).app G
-  exact ⟨s, hs, ⟨e.symm ≪≫ (Scheme.Modules.pushforward k).mapIso eZG.symm ≪≫
-    (Scheme.Modules.pushforwardComp (inv g) k).app ((Scheme.Modules.pushforward f).obj F)⟩⟩
+  let eL : (AlgebraicGeometry.Scheme.Modules.pushforward g).obj G ≅ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj F :=
+    ((AlgebraicGeometry.Scheme.Modules.pushforwardComp k f).app G).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward f).mapIso e
+  let eZG : (AlgebraicGeometry.Scheme.Modules.pushforward (inv g)).obj ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) ≅ G :=
+    (AlgebraicGeometry.Scheme.Modules.pushforward (inv g)).mapIso eL.symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pushforwardComp g (inv g)).app G ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pushforwardCongr (by simp : g ≫ inv g = 𝟙 _)).app G ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pushforwardId _).app G
+  exact ⟨s, hs, ⟨e.symm ≪≫ (AlgebraicGeometry.Scheme.Modules.pushforward k).mapIso eZG.symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pushforwardComp (inv g) k).app ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F)⟩⟩
 
 /-- An algebra map is bijective when the algebra acts faithfully on a module which is invertible
 over the base ring. -/
@@ -331,9 +333,9 @@ private theorem algebraMap_bijective_of_faithful_invertible
 own scheme-theoretic support is a closed subscheme of `X` from which `F` is a direct image, so
 minimality forces it to be everything. -/
 private theorem annihilatorIdeal_on_support_eq_bot
-    {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
+    {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (G : (Scheme.Modules.annihilatorIdeal F).subscheme.Modules) [G.IsQuasicoherent]
-    (e : (Scheme.Modules.pushforward
+    (e : (AlgebraicGeometry.Scheme.Modules.pushforward
       (Scheme.Modules.annihilatorIdeal F).subschemeι).obj G ≅ F) :
     Scheme.Modules.annihilatorIdeal G = ⊥ := by
   let I := Scheme.Modules.annihilatorIdeal F
@@ -345,25 +347,25 @@ private theorem annihilatorIdeal_on_support_eq_bot
   obtain ⟨G', hG'qc, _, ⟨e'⟩⟩ := exists_module_on_annihilatorIdeal G
   let : G'.IsQuasicoherent := hG'qc
   let eJ : K.subscheme ≅ J.subscheme := asIso j.toImage
-  let GJ : J.subscheme.Modules := (Scheme.Modules.pushforward eJ.hom).obj G'
+  let GJ : J.subscheme.Modules := (AlgebraicGeometry.Scheme.Modules.pushforward eJ.hom).obj G'
   let : GJ.IsQuasicoherent := inferInstance
   have hfac : eJ.hom ≫ J.subschemeι = j := j.toImage_imageι
-  let eJpush : (Scheme.Modules.pushforward J.subschemeι).obj GJ ≅
-      (Scheme.Modules.pushforward j).obj G' :=
-    (Scheme.Modules.pushforwardComp eJ.hom J.subschemeι).app G' ≪≫
-      (Scheme.Modules.pushforwardCongr hfac).app G'
-  let eF : (Scheme.Modules.pushforward J.subschemeι).obj GJ ≅ F :=
-    eJpush ≪≫ ((Scheme.Modules.pushforwardComp k I.subschemeι).app G').symm ≪≫
-      (Scheme.Modules.pushforward I.subschemeι).mapIso e' ≪≫ e
+  let eJpush : (AlgebraicGeometry.Scheme.Modules.pushforward J.subschemeι).obj GJ ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward j).obj G' :=
+    (AlgebraicGeometry.Scheme.Modules.pushforwardComp eJ.hom J.subschemeι).app G' ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pushforwardCongr hfac).app G'
+  let eF : (AlgebraicGeometry.Scheme.Modules.pushforward J.subschemeι).obj GJ ≅ F :=
+    eJpush ≪≫ ((AlgebraicGeometry.Scheme.Modules.pushforwardComp k I.subschemeι).app G').symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward I.subschemeι).mapIso e' ≪≫ e
   have hsmall : J ≤ I := annihilatorIdeal_isSmallest F J GJ eF
   have hlarge : I ≤ J := by
     rw [← I.ker_subschemeι]
-    exact Scheme.Hom.le_ker_comp k I.subschemeι
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp k I.subschemeι
   have hker : j.ker = I.subschemeι.ker := (le_antisymm hsmall hlarge).trans I.ker_subschemeι.symm
   have hkIso : IsIso k :=
-    IsClosedImmersion.isIso_of_ker_eq j I.subschemeι k (by rfl) hker
+    AlgebraicGeometry.IsClosedImmersion.isIso_of_ker_eq j I.subschemeι k (by rfl) hker
   rw [show Scheme.Modules.annihilatorIdeal G = K from rfl, ← K.ker_subschemeι]
-  exact Scheme.Hom.ker_eq_bot_of_isIso k
+  exact AlgebraicGeometry.Scheme.Hom.ker_eq_bot_of_isIso k
 
 /-- Let `f : X ⟶ Y` be a separated morphism of finite type and let `F` be a quasi-coherent
 `𝒪_X`-module of finite type whose scheme-theoretic support is finite over `Y`. If the direct
@@ -371,15 +373,15 @@ image `f_* F` is invertible, then `f` admits a section `s`, and `F` is the direc
 of `f_* F`. -/
 @[stacks 0FZP]
 public theorem exists_section_iso_pushforward_of_invertible_pushforward
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsSeparated f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
-    [IsFinite ((Scheme.Modules.annihilatorIdeal F).subschemeι ≫ f)]
+    [AlgebraicGeometry.IsFinite ((Scheme.Modules.annihilatorIdeal F).subschemeι ≫ f)]
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
-      ((Scheme.Modules.pushforward f).obj F)] :
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F)] :
     ∃ s : Y ⟶ X, s ≫ f = 𝟙 Y ∧
-      Nonempty (F ≅ (Scheme.Modules.pushforward s).obj
-        ((Scheme.Modules.pushforward f).obj F)) := by
+      Nonempty (F ≅ (AlgebraicGeometry.Scheme.Modules.pushforward s).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F)) := by
   classical
   let I := Scheme.Modules.annihilatorIdeal F
   let i := I.subschemeι
@@ -387,12 +389,12 @@ public theorem exists_section_iso_pushforward_of_invertible_pushforward
   let : G.IsQuasicoherent := hGqc
   let : G.IsFiniteType := hGft
   let g : I.subscheme ⟶ Y := i ≫ f
-  let L : Y.Modules := (Scheme.Modules.pushforward f).obj F
-  let H : Y.Modules := (Scheme.Modules.pushforward g).obj G
-  let eH : H ≅ L := ((Scheme.Modules.pushforwardComp i f).app G).symm ≪≫
-    (Scheme.Modules.pushforward f).mapIso e
+  let L : Y.Modules := (AlgebraicGeometry.Scheme.Modules.pushforward f).obj F
+  let H : Y.Modules := (AlgebraicGeometry.Scheme.Modules.pushforward g).obj G
+  let eH : H ≅ L := ((AlgebraicGeometry.Scheme.Modules.pushforwardComp i f).app G).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pushforward f).mapIso e
   obtain ⟨hLrank, hLqc⟩ := isFiniteLocallyFreeOfRank_one_and_isQuasicoherent Y L inferInstance
-  have hHrank : H.IsFiniteLocallyFreeOfRank 1 :=
+  have hHrank : (IsFiniteLocallyFreeOfRank H 1) :=
     IsFiniteLocallyFreeOfRank.of_iso eH.symm hLrank
   let : L.IsQuasicoherent := hLqc
   let : H.IsQuasicoherent :=
@@ -435,8 +437,8 @@ private theorem annihilator_eq_bot_of_invertible (R M : Type u) [CommRing R] [Ad
 
 /-- The support of a quasi-coherent module of rank one is the whole scheme: over an affine open
 its sections form an invertible module, whose annihilator vanishes. -/
-private theorem supp_eq_univ_of_rank_one {Y : Scheme.{u}} (L : Y.Modules) [L.IsQuasicoherent]
-    (h : L.IsFiniteLocallyFreeOfRank 1) : SheafOfModules.supp L = Set.univ := by
+private theorem supp_eq_univ_of_rank_one {Y : AlgebraicGeometry.Scheme.{u}} (L : Y.Modules) [L.IsQuasicoherent]
+    (h : (IsFiniteLocallyFreeOfRank L 1)) : SheafOfModules.supp L = Set.univ := by
   refine Set.eq_univ_of_forall fun y => ?_
   obtain ⟨_, ⟨U, hU, rfl⟩, hyU, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ y) isOpen_univ
@@ -449,16 +451,16 @@ private theorem supp_eq_univ_of_rank_one {Y : Scheme.{u}} (L : Y.Modules) [L.IsQ
 /-- The image of a closed immersion lies in the support of the direct image of a module whose
 own support is everything. -/
 private theorem range_subset_supp_pushforward
-    {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (M : Z.Modules)
+    {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (M : Z.Modules)
     (hM : SheafOfModules.supp M = Set.univ) :
-    Set.range i.base ⊆ SheafOfModules.supp ((Scheme.Modules.pushforward i).obj M) := by
+    Set.range i.base ⊆ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M) := by
   intro x hx
   obtain ⟨z, rfl⟩ := hx
   refine (SheafOfModules.mem_supp_iff_nontrivial_stalk
-    ((Scheme.Modules.pushforward i).obj M) (i.base z)).mpr ?_
-  have hnt : Nontrivial (((Scheme.Modules.toPresheaf Z).obj M).stalk z) :=
+    ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M) (i.base z)).mpr ?_
+  have hnt : Nontrivial (((AlgebraicGeometry.Scheme.Modules.toPresheaf Z).obj M).stalk z) :=
     (SheafOfModules.mem_supp_iff_nontrivial_stalk M z).mp (hM ▸ Set.mem_univ z)
-  let α := ((Scheme.Modules.toPresheaf Z).obj M).stalkPushforward Ab.{u} i.base z
+  let α := ((AlgebraicGeometry.Scheme.Modules.toPresheaf Z).obj M).stalkPushforward Ab.{u} i.base z
   have hα : IsIso α :=
     TopCat.Presheaf.stalkPushforward.stalkPushforward_iso_of_isInducing Ab.{u}
       i.isClosedEmbedding.isInducing _ z
@@ -472,28 +474,28 @@ private theorem range_subset_supp_pushforward
 finite over the base: it is injective over the base, hence locally quasi-finite, and the base
 change of the section is a closed immersion through which the base change of the subscheme
 factors, so the morphism is universally closed. -/
-private theorem finite_of_range_subset_section {X Y Z : Scheme.{u}}
+private theorem finite_of_range_subset_section {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (f : X ⟶ Y) (s : Y ⟶ X)
-    [IsClosedImmersion i] [IsClosedImmersion s] [IsSeparated f]
-    [LocallyOfFiniteType (i ≫ f)]
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion s] [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.LocallyOfFiniteType (i ≫ f)]
     (hs : s ≫ f = 𝟙 Y)
-    (hsub : Set.range i.base ⊆ Set.range s.base) : IsFinite (i ≫ f) := by
+    (hsub : Set.range i.base ⊆ Set.range s.base) : AlgebraicGeometry.IsFinite (i ≫ f) := by
   have hinj : Function.Injective (i ≫ f).base := by
     intro a b hab
     obtain ⟨ya, hya⟩ := hsub ⟨a, rfl⟩
     obtain ⟨yb, hyb⟩ := hsub ⟨b, rfl⟩
     have hh : f.base (i.base a) = f.base (i.base b) := by
-      simpa [Scheme.Hom.comp_base] using hab
+      simpa [AlgebraicGeometry.Scheme.Hom.comp_base] using hab
     have hyab : ya = yb := by
       rw [← base_section_apply f s hs ya, ← base_section_apply f s hs yb, hya, hyb]
       exact hh
     apply_fun s.base at hyab
     rw [hya, hyb] at hyab
-    exact (Scheme.Hom.isClosedEmbedding i).injective hyab
-  have hqf : LocallyQuasiFinite (i ≫ f) := LocallyQuasiFinite.of_injective (f := i ≫ f) hinj
-  have huc : UniversallyClosed (i ≫ f) := by
-    rw [universallyClosed_eq]
-    apply MorphismProperty.universally_mk' (P := topologically @IsClosedMap) (i ≫ f)
+    exact (AlgebraicGeometry.Scheme.Hom.isClosedEmbedding i).injective hyab
+  have hqf : AlgebraicGeometry.LocallyQuasiFinite (i ≫ f) := AlgebraicGeometry.LocallyQuasiFinite.of_injective (f := i ≫ f) hinj
+  have huc : AlgebraicGeometry.UniversallyClosed (i ≫ f) := by
+    rw [AlgebraicGeometry.universallyClosed_eq]
+    apply MorphismProperty.universally_mk' (P := AlgebraicGeometry.topologically @IsClosedMap) (i ≫ f)
     intro T g _
     let XT := Limits.pullback g f
     let qT : XT ⟶ T := pullback.fst g f
@@ -513,8 +515,8 @@ private theorem finite_of_range_subset_section {X Y Z : Scheme.{u}}
       change (k ≫ qT).base t = t
       rw [hkT]
       rfl
-    have : IsClosedImmersion (k ≫ qT) := by rw [hkT]; infer_instance
-    have : IsClosedImmersion k := IsClosedImmersion.of_comp k qT
+    have : AlgebraicGeometry.IsClosedImmersion (k ≫ qT) := by rw [hkT]; infer_instance
+    have : AlgebraicGeometry.IsClosedImmersion k := AlgebraicGeometry.IsClosedImmersion.of_comp k qT
     have hXT : pullback.fst qX s ≫ qT ≫ k = pullback.fst qX s := by
       apply pullback.hom_ext (f := g) (g := f)
       · calc
@@ -592,9 +594,9 @@ private theorem finite_of_range_subset_section {X Y Z : Scheme.{u}}
             change (e.inv.base ≫ e.hom.base) x = x
             simp
           rw [Set.range_comp, Set.range_eq_univ.mpr hsurj, Set.image_univ]
-        _ = qX.base ⁻¹' Set.range s.base := Scheme.Pullback.range_fst qX s
+        _ = qX.base ⁻¹' Set.range s.base := AlgebraicGeometry.Scheme.Pullback.range_fst qX s
     have hjRange : Set.range j.base = qX.base ⁻¹' Set.range i.base :=
-      Scheme.Pullback.range_fst qX i
+      AlgebraicGeometry.Scheme.Pullback.range_fst qX i
     have hjSub : Set.range j.base ⊆ Set.range k.base := by
       rw [hjRange, hkRange]
       exact Set.preimage_mono hsub
@@ -603,7 +605,7 @@ private theorem finite_of_range_subset_section {X Y Z : Scheme.{u}}
       have ht' : k.base t = j.base z := ht
       have hrt : r.base z = t := by
         have hqt : qT.base (j.base z) = t := by rw [← ht']; exact hkT' t
-        simpa [r, Scheme.Hom.comp_base] using hqt
+        simpa [r, AlgebraicGeometry.Scheme.Hom.comp_base] using hqt
       rw [hrt]
       exact ht'.symm
     have hsqP : IsPullback r l g (i ≫ f) := by
@@ -612,7 +614,7 @@ private theorem finite_of_range_subset_section {X Y Z : Scheme.{u}}
         (IsPullback.of_hasPullback g f)
     have hr : IsClosedMap r.base := by
       intro C hC
-      have hj : IsClosed (j.base '' C) := (Scheme.Hom.isClosedEmbedding j).isClosedMap C hC
+      have hj : IsClosed (j.base '' C) := (AlgebraicGeometry.Scheme.Hom.isClosedEmbedding j).isClosedMap C hC
       have himg : r.base '' C = k.base ⁻¹' (j.base '' C) := by
         ext y
         constructor
@@ -624,25 +626,25 @@ private theorem finite_of_range_subset_section {X Y Z : Scheme.{u}}
           obtain ⟨z, hz, hzy⟩ := hy
           refine ⟨z, hz, ?_⟩
           have hqt : qT.base (j.base z) = y := by rw [hzy]; exact hkT' y
-          simpa [r, Scheme.Hom.comp_base] using hqt
+          simpa [r, AlgebraicGeometry.Scheme.Hom.comp_base] using hqt
       rw [himg]
-      exact hj.preimage (Scheme.Hom.continuous k)
+      exact hj.preimage (AlgebraicGeometry.Scheme.Hom.continuous k)
     have hcanon : IsClosedMap (pullback.fst g (i ≫ f)).base := by
-      have hcomp : topologically @IsClosedMap
+      have hcomp : AlgebraicGeometry.topologically @IsClosedMap
           (hsqP.isoPullback.hom ≫ pullback.fst g (i ≫ f)) := by
         change IsClosedMap (hsqP.isoPullback.hom ≫ pullback.fst g (i ≫ f)).base
         simpa [hsqP.isoPullback_hom_fst] using hr
       have h := MorphismProperty.cancel_left_of_respectsIso
-        (P := topologically @IsClosedMap) hsqP.isoPullback.hom
+        (P := AlgebraicGeometry.topologically @IsClosedMap) hsqP.isoPullback.hom
         (pullback.fst g (i ≫ f))
-      exact h.mp (by simpa [Scheme.Hom.comp_base] using hcomp)
+      exact h.mp (by simpa [AlgebraicGeometry.Scheme.Hom.comp_base] using hcomp)
     change IsClosedMap (pullback.fst g (i ≫ f)).base
     exact hcanon
-  let : UniversallyClosed (i ≫ f) := huc
-  let : LocallyOfFiniteType (i ≫ f) := inferInstance
-  let : IsProper (i ≫ f) := IsProper.mk
-  let : LocallyQuasiFinite (i ≫ f) := hqf
-  exact (IsFinite.iff_isProper_and_locallyQuasiFinite (i ≫ f)).2 ⟨inferInstance, inferInstance⟩
+  let : AlgebraicGeometry.UniversallyClosed (i ≫ f) := huc
+  let : AlgebraicGeometry.LocallyOfFiniteType (i ≫ f) := inferInstance
+  let : AlgebraicGeometry.IsProper (i ≫ f) := AlgebraicGeometry.IsProper.mk
+  let : AlgebraicGeometry.LocallyQuasiFinite (i ≫ f) := hqf
+  exact (AlgebraicGeometry.IsFinite.iff_isProper_and_locallyQuasiFinite (i ≫ f)).2 ⟨inferInstance, inferInstance⟩
 
 /-- A reduced closed subscheme is the vanishing-ideal subscheme of its support. -/
 private alias ker_eq_vanishingIdeal_of_reduced_closed_immersion :=
@@ -653,35 +655,35 @@ reduced. A quasi-coherent `𝒪_X`-module `F` of finite type supported on the im
 invertible direct image `f_* F` is the direct image along `s` of `f_* F`. -/
 @[stacks 0FZQ]
 public theorem iso_pushforward_section_of_invertible_pushforward
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-    (hs : s ≫ f = 𝟙 Y) [IsReduced Y]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsSeparated f]
+    (hs : s ≫ f = 𝟙 Y) [AlgebraicGeometry.IsReduced Y]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hsupp : SheafOfModules.supp F ⊆ Set.range s.base)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
-      ((Scheme.Modules.pushforward f).obj F)] :
-    Nonempty (F ≅ (Scheme.Modules.pushforward s).obj
-      ((Scheme.Modules.pushforward f).obj F)) := by
-  have : IsClosedImmersion s := isClosedImmersion_of_section f s hs
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F)] :
+    Nonempty (F ≅ (AlgebraicGeometry.Scheme.Modules.pushforward s).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F)) := by
+  have : AlgebraicGeometry.IsClosedImmersion s := isClosedImmersion_of_section f s hs
   let I := Scheme.Modules.annihilatorIdeal F
   have hsub : Set.range I.subschemeι.base ⊆ Set.range s.base := by
     rw [show Set.range I.subschemeι.base = (I.support : Set X) from I.range_subschemeι,
       ← supp_eq_support_annihilatorIdeal F]
     exact hsupp
-  have : LocallyOfFiniteType (I.subschemeι ≫ f) := inferInstance
-  let : IsFinite (I.subschemeι ≫ f) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (I.subschemeι ≫ f) := inferInstance
+  let : AlgebraicGeometry.IsFinite (I.subschemeι ≫ f) :=
     finite_of_range_subset_section I.subschemeι f s hs hsub
   obtain ⟨s', hs', ⟨e⟩⟩ := exists_section_iso_pushforward_of_invertible_pushforward f F
-  have : IsClosedImmersion s' := isClosedImmersion_of_section f s' hs'
-  let L := (Scheme.Modules.pushforward f).obj F
+  have : AlgebraicGeometry.IsClosedImmersion s' := isClosedImmersion_of_section f s' hs'
+  let L := (AlgebraicGeometry.Scheme.Modules.pushforward f).obj F
   obtain ⟨hLrank, hLqc⟩ := isFiniteLocallyFreeOfRank_one_and_isQuasicoherent Y L inferInstance
   let : L.IsQuasicoherent := hLqc
   have hLsupp : SheafOfModules.supp L = Set.univ := supp_eq_univ_of_rank_one L hLrank
   have hrangePush : Set.range s'.base ⊆
-      SheafOfModules.supp ((Scheme.Modules.pushforward s').obj L) :=
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward s').obj L) :=
     range_subset_supp_pushforward s' L hLsupp
   have hsuppIso : SheafOfModules.supp F =
-      SheafOfModules.supp ((Scheme.Modules.pushforward s').obj L) :=
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward s').obj L) :=
     SheafOfModules.supp_eq_of_iso e
   have hrange : Set.range s'.base ⊆ Set.range s.base :=
     (hrangePush.trans hsuppIso.symm.subset).trans hsupp
@@ -696,14 +698,14 @@ public theorem iso_pushforward_section_of_invertible_pushforward
   have hkerSupport : s'.ker.support = s.ker.support := by
     apply SetLike.coe_injective
     calc
-      s'.ker.support = closure (Set.range s'.base) := Scheme.Hom.support_ker s'
+      s'.ker.support = closure (Set.range s'.base) := AlgebraicGeometry.Scheme.Hom.support_ker s'
       _ = closure (Set.range s.base) := congrArg closure hrangeEq
-      _ = s.ker.support := (Scheme.Hom.support_ker s).symm
+      _ = s.ker.support := (AlgebraicGeometry.Scheme.Hom.support_ker s).symm
   have hker : s'.ker = s.ker := by
     rw [ker_eq_vanishingIdeal_of_reduced_closed_immersion s',
       ker_eq_vanishingIdeal_of_reduced_closed_immersion s, hkerSupport]
-  let t := IsClosedImmersion.lift s s' hker.symm.le
-  have ht : t ≫ s = s' := IsClosedImmersion.lift_fac s s' hker.symm.le
+  let t := AlgebraicGeometry.IsClosedImmersion.lift s s' hker.symm.le
+  have ht : t ≫ s = s' := AlgebraicGeometry.IsClosedImmersion.lift_fac s s' hker.symm.le
   have htId : t = 𝟙 Y := by
     calc
       t = t ≫ (s ≫ f) := by rw [hs]; simp
@@ -715,3 +717,4 @@ public theorem iso_pushforward_section_of_invertible_pushforward
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

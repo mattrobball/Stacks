@@ -28,6 +28,7 @@ Unramifiedness is the local affine condition of Tag 02G4.
 * [Stacks Project, Tag 04XV](https://stacks.math.columbia.edu/tag/04XV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -35,21 +36,22 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem properMono_iff_universallyClosed_unramifiedMono
-    {X S : Scheme.{u}} (f : X ⟶ S) :
-    IsProper f ∧ Mono f ↔
-      UniversallyClosed f ∧ (Unramified f ∧ Mono f) := by
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    AlgebraicGeometry.IsProper f ∧ Mono f ↔
+      AlgebraicGeometry.UniversallyClosed f ∧ (Unramified f ∧ Mono f) := by
   have h := universallyInjective_unramified_tfae f
   have h31 := h.out 3 1
   constructor
   · rintro ⟨hp, hm⟩
-    have : IsProper f := hp
+    have : AlgebraicGeometry.IsProper f := hp
     exact ⟨inferInstance, h31.mp ⟨inferInstance, hm⟩⟩
   · rintro ⟨huc, hram⟩
     have : Mono f := hram.2
-    have : UniversallyClosed f := huc
-    have : LocallyOfFiniteType f := (h31.mpr hram).1
+    have : AlgebraicGeometry.UniversallyClosed f := huc
+    have : AlgebraicGeometry.LocallyOfFiniteType f := (h31.mpr hram).1
     exact ⟨⟨⟩, hram.2⟩
 
 /-- The six equivalent characterizations of a proper monomorphism, hence of a closed immersion,
@@ -57,16 +59,16 @@ in parts (2) through (7). -/
 @[stacks 04XV "(2) <=> (3) <=> (4) <=> (5) <=> (6) <=> (7)",
   ega "IV 18.12.6" "b) <=> c)",
   ega "IV 8.11.5" "b) <=> c)"]
-public theorem closedImmersion_conditions_tfae {X S : Scheme.{u}} (f : X ⟶ S) :
+public theorem closedImmersion_conditions_tfae {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     List.TFAE
-      [ IsProper f ∧ Mono f,
-        IsProper f ∧ (Unramified f ∧ UniversallyInjective f),
-        UniversallyClosed f ∧ (Unramified f ∧ Mono f),
-        UniversallyClosed f ∧ (Unramified f ∧ UniversallyInjective f),
-        UniversallyClosed f ∧ (LocallyOfFiniteType f ∧ Mono f),
-        UniversallyClosed f ∧
-          (UniversallyInjective f ∧ (LocallyOfFiniteType f ∧ FormallyUnramified f)) ] := by
-  refine List.tfae_of_forall (b := UniversallyClosed f ∧ (Unramified f ∧ Mono f)) fun p hp ↦ ?_
+      [ AlgebraicGeometry.IsProper f ∧ Mono f,
+        AlgebraicGeometry.IsProper f ∧ (Unramified f ∧ AlgebraicGeometry.UniversallyInjective f),
+        AlgebraicGeometry.UniversallyClosed f ∧ (Unramified f ∧ Mono f),
+        AlgebraicGeometry.UniversallyClosed f ∧ (Unramified f ∧ AlgebraicGeometry.UniversallyInjective f),
+        AlgebraicGeometry.UniversallyClosed f ∧ (AlgebraicGeometry.LocallyOfFiniteType f ∧ Mono f),
+        AlgebraicGeometry.UniversallyClosed f ∧
+          (AlgebraicGeometry.UniversallyInjective f ∧ (AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.FormallyUnramified f)) ] := by
+  refine List.tfae_of_forall (b := AlgebraicGeometry.UniversallyClosed f ∧ (Unramified f ∧ Mono f)) fun p hp ↦ ?_
   have h := universallyInjective_unramified_tfae f
   have h21 := h.out 2 1
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
@@ -87,3 +89,4 @@ public theorem closedImmersion_conditions_tfae {X S : Scheme.{u}} (f : X ⟶ S) 
 end AlgebraicGeometry
 
 end
+end Stacks

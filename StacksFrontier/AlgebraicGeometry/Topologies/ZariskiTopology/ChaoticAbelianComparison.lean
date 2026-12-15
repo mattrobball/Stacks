@@ -66,9 +66,10 @@ condition (1) is automatic.
 * [Stacks Project, Tag 0EWK](https://stacks.math.columbia.edu/tag/0EWK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
 open Stacks.MayerVietoris Stacks.Cohomology.MayerVietoris
 
 universe u
@@ -76,8 +77,9 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.SmallAffineZariski
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The chaotic topology on the affine opens of `S`: only the maximal sieve covers, so every
 presheaf is a sheaf. -/
@@ -222,7 +224,7 @@ lemma op_map_isPullback_of_abelian {sq : Square (SmallAffineZariski B S hS)}
 representables.** A section over `U` is a map out of the free abelian sheaf on `h_U`, and an
 injective sheaf extends it along the monomorphism of free abelian sheaves induced by `g`. -/
 lemma epi_map_of_injective {U V : SmallAffineZariski B S hS} (g : U ⟶ V)
-    (hmono : Mono ((Sheaf.sheafifiedYoneda (topology B S hS)).map g))
+    (hmono : Mono ((CategoryTheory.Sheaf.sheafifiedYoneda (topology B S hS)).map g))
     (G : Sheaf (topology B S hS) AddCommGrpCat.{u + 1}) [Injective G] :
     Epi (G.obj.map g.op) := by
   have : HasSheafify (topology B S hS) AddCommGrpCat.{u + 1} := inferInstance
@@ -230,16 +232,16 @@ lemma epi_map_of_injective {U V : SmallAffineZariski B S hS} (g : U ⟶ V)
   rw [AddCommGrpCat.epi_iff_surjective]
   intro s
   let J := topology B S hS
-  let adj : Presheaf.freeAbelianSheaf.{u + 1} J ⊣
-      sheafToPresheaf J AddCommGrpCat.{u + 1} ⋙ Presheaf.forgetAbelian :=
-    Presheaf.freeAbelianSheafAdj.{u + 1} J
-  have hm : Mono ((Presheaf.freeAbelianSheaf.{u + 1} J).map (uliftYoneda.{u + 1}.map g)) :=
+  let adj : CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1} J ⊣
+      sheafToPresheaf J AddCommGrpCat.{u + 1} ⋙ CategoryTheory.Presheaf.forgetAbelian :=
+    CategoryTheory.Presheaf.freeAbelianSheafAdj.{u + 1} J
+  have hm : Mono ((CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1} J).map (uliftYoneda.{u + 1}.map g)) :=
     PresheafSquare.mono_freeAbelianSheaf_map J _ hmono
-  let φ : (Presheaf.freeAbelianSheaf.{u + 1} J).obj (uliftYoneda.{u + 1}.obj U) ⟶ G :=
+  let φ : (CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1} J).obj (uliftYoneda.{u + 1}.obj U) ⟶ G :=
     (adj.homEquiv _ _).symm (uliftYonedaEquiv.{u + 1}.symm s)
-  let ψ := Injective.factorThru φ ((Presheaf.freeAbelianSheaf.{u + 1} J).map
+  let ψ := Injective.factorThru φ ((CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1} J).map
     (uliftYoneda.{u + 1}.map g))
-  have hψ := Injective.comp_factorThru φ ((Presheaf.freeAbelianSheaf.{u + 1} J).map
+  have hψ := Injective.comp_factorThru φ ((CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1} J).map
     (uliftYoneda.{u + 1}.map g))
   refine ⟨uliftYonedaEquiv.{u + 1} (adj.homEquiv _ _ ψ), ?_⟩
   have hnat := adj.homEquiv_naturality_left (uliftYoneda.{u + 1}.map g) ψ
@@ -418,7 +420,7 @@ lemma isZero_of_forall_isCSquareIso_of_abelianPullback_isZero
       ((abelianPullbackAdjPushforward B S hS).isIso_unit_app_iff_mem_essImage).2 himage
     have hpull : IsZero ((abelianPullback B S hS).obj Mn) :=
       ((DerivedCategory.homologyFunctor _ n).map_isZero hzero).of_iso
-        (((abelianPullback B S hS).mapDerivedCategoryHomologyIso n).app M).symm
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (abelianPullback B S hS) n)).app M).symm
     exact ((abelianPushforward B S hS).map_isZero hpull).of_iso
       (asIso ((abelianPullbackAdjPushforward B S hS).unit.app Mn))
   obtain ⟨bound, hbound⟩ := hplus
@@ -490,7 +492,7 @@ theorem abelian_fullyFaithful_and_essImage_iff :
     (DerivedCategory.isGE_iff _ _).2 (fun i hi ↦
       ((abelianPullback B S hS).map_isZero
         ((DerivedCategory.isGE_iff K _).1 hbound i hi)).of_iso
-        (((abelianPullback B S hS).mapDerivedCategoryHomologyIso i).app K))
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (abelianPullback B S hS) i)).app K))
   have hright : (Rε.obj ((abelianPullback B S hS).mapDerivedCategory.obj K)).IsGE bound :=
     isGE_rightDerived_obj (abelianPushforward B S hS) Rε η _ _ hleft
   obtain ⟨cone, hconeplus, second, third, htriangle⟩ :=
@@ -532,3 +534,4 @@ end Derived
 end AlgebraicGeometry.SmallAffineZariski
 
 end
+end Stacks

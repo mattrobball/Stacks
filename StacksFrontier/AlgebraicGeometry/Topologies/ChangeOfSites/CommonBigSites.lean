@@ -52,11 +52,13 @@ under them.
 
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.Cardinal _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v u' v'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A cardinal dominating a family of cardinals indexed by a type that is small at the
 universe of those cardinals: the sum over a small model of the index type. -/
@@ -112,7 +114,7 @@ private lemma trivial_isSite {C : Type u} [Category.{v} C] [HasPullbacks C] :
 
 /-- The families of a size-bounded category of schemes whose image lies in a precoverage with
 isomorphisms, stable under composition and base change, satisfy the site axioms. -/
-private lemma isSite_of_cutoff_precoverage {Q : Precoverage Scheme.{u}}
+private lemma isSite_of_cutoff_precoverage {Q : Precoverage AlgebraicGeometry.Scheme.{u}}
     [Precoverage.HasIsos Q] [Q.IsStableUnderComposition] [Q.IsStableUnderBaseChange]
     (κ : Cardinal.{u}) :
     IsSite (fun E : Covering.{u + 1, u, u + 1}
@@ -138,37 +140,37 @@ private lemma exists_common_schemeCutoff {ι : Type v} [Small.{u} ι]
 
 private lemma isSite_zariskiCutoff (κ : Cardinal.{u}) :
     IsSite (IsZariskiCovering (κ := κ)) := by
-  let P : MorphismProperty Scheme.{u} := @IsOpenImmersion
-  let Q := Scheme.zariskiPretopology.toPrecoverage
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.IsOpenImmersion
+  let Q := AlgebraicGeometry.Scheme.zariskiPretopology.toPrecoverage
   have : MorphismProperty.IsStableUnderComposition P :=
     (inferInstance : MorphismProperty.IsMultiplicative P).toIsStableUnderComposition
   have : Q.IsStableUnderComposition :=
     schemePrecoverage_stableUnderComposition P
   have : Q.IsStableUnderBaseChange :=
     schemePrecoverage_stableUnderBaseChange P
-  have : Precoverage.HasIsos Q := ⟨fun f _ ↦ Scheme.zariskiPretopology.has_isos f⟩
+  have : Precoverage.HasIsos Q := ⟨fun f _ ↦ AlgebraicGeometry.Scheme.zariskiPretopology.has_isos f⟩
   have h := isSite_of_cutoff_precoverage (Q := Q) κ
   change IsSite (fun E =>
     (E.2.map (AlgebraicGeometry.schemeBelowInclusion κ)).presieve₀ ∈
-      Scheme.zariskiPretopology E.1.obj)
-  simpa [Q, Scheme.zariskiPretopology] using h
+      AlgebraicGeometry.Scheme.zariskiPretopology E.1.obj)
+  simpa [Q, AlgebraicGeometry.Scheme.zariskiPretopology] using h
 
 /-- The étale covering families of the schemes of size below `κ` satisfy the site axioms. -/
 public theorem isSite_etaleCutoff (κ : Cardinal.{u}) :
     IsSite (AlgebraicGeometry.IsEtaleCovering (κ := κ)) := by
-  let P : MorphismProperty Scheme.{u} := @Etale
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.Etale
   have : MorphismProperty.IsStableUnderComposition P :=
     (inferInstance : MorphismProperty.IsMultiplicative P).toIsStableUnderComposition
-  have : Scheme.etalePrecoverage.IsStableUnderComposition :=
+  have : AlgebraicGeometry.Scheme.etalePrecoverage.IsStableUnderComposition :=
     schemePrecoverage_stableUnderComposition P
-  have : Scheme.etalePrecoverage.IsStableUnderBaseChange :=
+  have : AlgebraicGeometry.Scheme.etalePrecoverage.IsStableUnderBaseChange :=
     schemePrecoverage_stableUnderBaseChange P
-  have : Precoverage.HasIsos Scheme.etalePrecoverage :=
-    ⟨fun f _ ↦ Scheme.etalePretopology.has_isos f⟩
-  have h := isSite_of_cutoff_precoverage (Q := Scheme.etalePrecoverage) κ
+  have : Precoverage.HasIsos AlgebraicGeometry.Scheme.etalePrecoverage :=
+    ⟨fun f _ ↦ AlgebraicGeometry.Scheme.etalePretopology.has_isos f⟩
+  have h := isSite_of_cutoff_precoverage (Q := AlgebraicGeometry.Scheme.etalePrecoverage) κ
   change IsSite (fun E : Covering (AlgebraicGeometry.SchemeBelow κ) =>
     (E.2.map (AlgebraicGeometry.schemeBelowInclusion κ)).presieve₀ ∈
-      Scheme.etalePrecoverage
+      AlgebraicGeometry.Scheme.etalePrecoverage
         ((AlgebraicGeometry.schemeBelowInclusion κ).obj E.1))
   simpa [AlgebraicGeometry.IsEtaleCovering] using h
 
@@ -182,31 +184,31 @@ cutoff, not only to `AlgebraicGeometry.exists_common_bigFppfSite` below; see
 `AlgebraicGeometry.BigFppfSite.exists_containing`. -/
 public lemma isSite_fppfCutoff (κ : Cardinal.{u}) :
     IsSite (AlgebraicGeometry.IsFppfCovering (κ := κ)) := by
-  let P : MorphismProperty Scheme.{u} :=
-    @Flat ⊓ @LocallyOfFinitePresentation
-  have : MorphismProperty.IsStableUnderBaseChange (@Flat) := inferInstance
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
+    @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation
+  have : MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.Flat) := inferInstance
   have : MorphismProperty.IsStableUnderBaseChange
-      (@LocallyOfFinitePresentation) := inferInstance
+      (@AlgebraicGeometry.LocallyOfFinitePresentation) := inferInstance
   have : MorphismProperty.IsStableUnderBaseChange P := ⟨by
     intro X Y Y' S f g f' g' sq hg
     exact ⟨(inferInstance : MorphismProperty.IsStableUnderBaseChange
-      (@Flat)).of_isPullback sq hg.1,
+      (@AlgebraicGeometry.Flat)).of_isPullback sq hg.1,
       (inferInstance : MorphismProperty.IsStableUnderBaseChange
-      (@LocallyOfFinitePresentation)).of_isPullback sq hg.2⟩⟩
+      (@AlgebraicGeometry.LocallyOfFinitePresentation)).of_isPullback sq hg.2⟩⟩
   have : MorphismProperty.IsStableUnderComposition P := ⟨fun f g hf hg =>
-    ⟨MorphismProperty.comp_mem @Flat f g hf.1 hg.1,
-      MorphismProperty.comp_mem @LocallyOfFinitePresentation f g hf.2 hg.2⟩⟩
+    ⟨MorphismProperty.comp_mem @AlgebraicGeometry.Flat f g hf.1 hg.1,
+      MorphismProperty.comp_mem @AlgebraicGeometry.LocallyOfFinitePresentation f g hf.2 hg.2⟩⟩
   have : MorphismProperty.ContainsIdentities P := ⟨fun _ ↦ ⟨inferInstance, inferInstance⟩⟩
-  have : Precoverage.HasIsos Scheme.fppfPrecoverage := by
-    unfold Scheme.fppfPrecoverage
+  have : Precoverage.HasIsos AlgebraicGeometry.Scheme.fppfPrecoverage := by
+    unfold AlgebraicGeometry.Scheme.fppfPrecoverage
     infer_instance
-  have : Scheme.fppfPrecoverage.IsStableUnderComposition :=
+  have : AlgebraicGeometry.Scheme.fppfPrecoverage.IsStableUnderComposition :=
     schemePrecoverage_stableUnderComposition P
-  have : Scheme.fppfPrecoverage.IsStableUnderBaseChange :=
+  have : AlgebraicGeometry.Scheme.fppfPrecoverage.IsStableUnderBaseChange :=
     schemePrecoverage_stableUnderBaseChange P
-  have h := isSite_of_cutoff_precoverage (Q := Scheme.fppfPrecoverage) κ
+  have h := isSite_of_cutoff_precoverage (Q := AlgebraicGeometry.Scheme.fppfPrecoverage) κ
   change IsSite (fun E : Covering (AlgebraicGeometry.SchemeBelow κ) =>
-    E.2.presieve₀ ∈ Scheme.fppfPrecoverage.comap
+    E.2.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.comap
       (AlgebraicGeometry.schemeBelowInclusion κ) E.1)
   simpa [AlgebraicGeometry.IsFppfCovering, Precoverage.mem_comap_iff,
     PreZeroHypercover.presieve₀, PreZeroHypercover.map] using h
@@ -337,3 +339,4 @@ public theorem exists_common_bigEtaleSite {ι : Type v} [Small.{u} ι]
   exact ⟨C, fun i => ⟨(hκ i).le, hb i⟩⟩
 
 end AlgebraicGeometry
+end Stacks

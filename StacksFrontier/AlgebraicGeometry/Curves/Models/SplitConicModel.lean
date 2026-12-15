@@ -56,7 +56,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 variable {R : Type u} [CommRing R] (a : R)
 
 /-- The quadratic form `T₁T₂ - aT₀²`. -/
-def conicEquation : MvPolynomial (Fin 3) R := X 1 * X 2 - C a * X 0 ^ 2
+def conicEquation : MvPolynomial (Fin 3) R := _root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 2 - C a * _root_.MvPolynomial.X 0 ^ 2
 
 /-- The form `T₁T₂ - aT₀²` is homogeneous of degree `2`. -/
 theorem isHomogeneous_conicEquation : (conicEquation a).IsHomogeneous 2 := by
@@ -78,11 +78,11 @@ abbrev conicIdeal : Ideal (MvPolynomial (Fin 3) R) :=
 
 /-- The image of the coordinate `Tᵢ` in `R[T₀, T₁, T₂]/(T₁T₂ - aT₀²)`. -/
 abbrev conicCoord (i : Fin 3) : MvPolynomial (Fin 3) R ⧸ conicIdeal a :=
-  Ideal.Quotient.mk (conicIdeal a) (X i)
+  Ideal.Quotient.mk (conicIdeal a) (_root_.MvPolynomial.X i)
 
 /-- The coordinate `T₀` does not divide `T₁T₂ - aT₀²`: the form is `1` at `(0 : 1 : 1)`. -/
 theorem not_X_zero_dvd_conicEquation [Nontrivial R] :
-    ¬ (X 0 : MvPolynomial (Fin 3) R) ∣ conicEquation a :=
+    ¬ (_root_.MvPolynomial.X 0 : MvPolynomial (Fin 3) R) ∣ conicEquation a :=
   PlaneCurveModel.not_X_dvd_of_eval_ne_zero (conicEquation a) (v := ![0, 1, 1]) rfl
     (by simp [conicEquation])
 
@@ -106,7 +106,7 @@ theorem dehomCoeff_conicEquation_zero :
 
 /-- The dehomogenization of `T₁T₂ - aT₀²` at `T₁` is `Y₁ - aY₀²`. -/
 theorem dehomCoeff_conicEquation_one :
-    Stacks.ProjectiveChart.dehomCoeff R 1 (conicEquation a) = X 1 - C a * X 0 ^ 2 := by
+    Stacks.ProjectiveChart.dehomCoeff R 1 (conicEquation a) = _root_.MvPolynomial.X 1 - C a * _root_.MvPolynomial.X 0 ^ 2 := by
   have h0 : finSuccEquiv' (1 : Fin 3) 0 = some 0 := by decide
   have h1 : finSuccEquiv' (1 : Fin 3) 1 = none := by decide
   have h2 : finSuccEquiv' (1 : Fin 3) 2 = some 1 := by decide
@@ -117,7 +117,7 @@ theorem dehomCoeff_conicEquation_one :
 
 /-- The dehomogenization of `T₁T₂ - aT₀²` at `T₂` is `Y₁ - aY₀²`. -/
 theorem dehomCoeff_conicEquation_two :
-    Stacks.ProjectiveChart.dehomCoeff R 2 (conicEquation a) = X 1 - C a * X 0 ^ 2 := by
+    Stacks.ProjectiveChart.dehomCoeff R 2 (conicEquation a) = _root_.MvPolynomial.X 1 - C a * _root_.MvPolynomial.X 0 ^ 2 := by
   have h0 : finSuccEquiv' (2 : Fin 3) 0 = some 0 := by decide
   have h1 : finSuccEquiv' (2 : Fin 3) 1 = some 1 := by decide
   have h2 : finSuccEquiv' (2 : Fin 3) 2 = none := by decide
@@ -137,38 +137,38 @@ and `a ≠ 0`: as a polynomial in `T₂` it is `T₁ · T₂ - aT₀²`, of degr
 coefficients. -/
 theorem prime_conicEquation (ha : a ≠ 0) : Prime (conicEquation a) := by
   let σ : Fin 3 ≃ Fin 3 := Equiv.swap 0 2
-  let e := (renameEquiv R σ).trans (finSuccEquiv R 2)
-  have hX0 : (X 0 : MvPolynomial (Fin 2) R) ≠ 0 := X_ne_zero 0
-  have hndvd : ¬ (X 0 : MvPolynomial (Fin 2) R) ∣ -(C a * X 1 ^ 2) := by
+  let e := (renameEquiv R σ).trans (_root_.MvPolynomial.finSuccEquiv R 2)
+  have hX0 : (_root_.MvPolynomial.X 0 : MvPolynomial (Fin 2) R) ≠ 0 := X_ne_zero 0
+  have hndvd : ¬ (_root_.MvPolynomial.X 0 : MvPolynomial (Fin 2) R) ∣ -(C a * _root_.MvPolynomial.X 1 ^ 2) := by
     rintro ⟨g, hg⟩
     apply ha
     have hev := congrArg (MvPolynomial.eval ![0, 1]) hg
     simpa using hev
-  have hrel : IsRelPrime (X 0 : MvPolynomial (Fin 2) R) (-(C a * X 1 ^ 2)) :=
+  have hrel : IsRelPrime (_root_.MvPolynomial.X 0 : MvPolynomial (Fin 2) R) (-(C a * _root_.MvPolynomial.X 1 ^ 2)) :=
     (MvPolynomial.prime_X (σ := Fin 2) (R := R) (i := 0)).irreducible.isRelPrime_iff_not_dvd.2
       hndvd
   have hirr : Prime
-      (Polynomial.C (X 0 : MvPolynomial (Fin 2) R) * Polynomial.X +
-        Polynomial.C (-(C a * X 1 ^ 2))) :=
+      (Polynomial.C (_root_.MvPolynomial.X 0 : MvPolynomial (Fin 2) R) * Polynomial.X +
+        Polynomial.C (-(C a * _root_.MvPolynomial.X 1 ^ 2))) :=
     (UniqueFactorizationMonoid.irreducible_iff_prime
       (α := Polynomial (MvPolynomial (Fin 2) R))).1
       (Polynomial.irreducible_C_mul_X_add_C hX0 hrel)
-  have he0 : e (X 0) = Polynomial.C (X 1) := by
-    change finSuccEquiv R 2 (rename σ (X 0)) = _
+  have he0 : e (_root_.MvPolynomial.X 0) = Polynomial.C (_root_.MvPolynomial.X 1) := by
+    change _root_.MvPolynomial.finSuccEquiv R 2 (rename σ (_root_.MvPolynomial.X 0)) = _
     rw [rename_X, show σ 0 = Fin.succ 1 from rfl, finSuccEquiv_X_succ]
-  have he1 : e (X 1) = Polynomial.C (X 0) := by
-    change finSuccEquiv R 2 (rename σ (X 1)) = _
+  have he1 : e (_root_.MvPolynomial.X 1) = Polynomial.C (_root_.MvPolynomial.X 0) := by
+    change _root_.MvPolynomial.finSuccEquiv R 2 (rename σ (_root_.MvPolynomial.X 1)) = _
     rw [rename_X, show σ 1 = Fin.succ 0 from rfl, finSuccEquiv_X_succ]
-  have he2 : e (X 2) = Polynomial.X := by
-    change finSuccEquiv R 2 (rename σ (X 2)) = _
+  have he2 : e (_root_.MvPolynomial.X 2) = Polynomial.X := by
+    change _root_.MvPolynomial.finSuccEquiv R 2 (rename σ (_root_.MvPolynomial.X 2)) = _
     rw [rename_X, show σ 2 = 0 from rfl, finSuccEquiv_X_zero]
   have heC : e (C a) = Polynomial.C (C a) := by
-    change finSuccEquiv R 2 (rename σ (C a)) = _
+    change _root_.MvPolynomial.finSuccEquiv R 2 (rename σ (C a)) = _
     rw [rename_C]
-    simpa using (finSuccEquiv R 2).commutes a
+    simpa using (_root_.MvPolynomial.finSuccEquiv R 2).commutes a
   have key : e (conicEquation a) =
-      Polynomial.C (X 0 : MvPolynomial (Fin 2) R) * Polynomial.X +
-        Polynomial.C (-(C a * X 1 ^ 2)) := by
+      Polynomial.C (_root_.MvPolynomial.X 0 : MvPolynomial (Fin 2) R) * Polynomial.X +
+        Polynomial.C (-(C a * _root_.MvPolynomial.X 1 ^ 2)) := by
     rw [conicEquation, map_sub, map_mul, map_mul, map_pow, he0, he1, he2, heC, map_neg,
       Polynomial.C_mul, Polynomial.C_pow]
     ring
@@ -193,7 +193,7 @@ end Prime
 theorem irrelevant_le_span_mk_X {F : MvPolynomial (Fin 3) R} {d : ℕ} (hF : F.IsHomogeneous d) :
     (HomogeneousIdeal.irrelevant (PlaneCurveModel.grading F hF)).toIdeal ≤
       Ideal.span (Set.range fun i : Fin 3 =>
-        Ideal.Quotient.mk (PlaneCurveModel.equationIdeal F hF).toIdeal (X i)) := by
+        Ideal.Quotient.mk (PlaneCurveModel.equationIdeal F hF).toIdeal (_root_.MvPolynomial.X i)) := by
   refine (HomogeneousIdeal.toIdeal_irrelevant_le _).mpr fun i hi x hx => ?_
   obtain ⟨p, hp, rfl⟩ := (Stacks.HomogeneousIdeal.mem_quotientGrading_iff _ x).1 hx
   have hspan := Stacks.AlgebraicGeometry.ProjPolyChart.homogeneous_mem_span_X R 2 hi hp
@@ -210,13 +210,13 @@ variable {π : R} [IsDomain R] [IsDiscreteValuationRing R]
 /-- `R[Y₀, Y₁]/(Y₁ - aY₀²)` is a regular ring: the partial derivative of the equation in `Y₁` is
 `1`. -/
 theorem isRegularRing_chart_one (a : R) :
-    IsRegularRing (MvPolynomial (Fin 2) R ⧸ Ideal.span {(X 1 - C a * X 0 ^ 2 :
+    IsRegularRing (MvPolynomial (Fin 2) R ⧸ Ideal.span {(_root_.MvPolynomial.X 1 - C a * _root_.MvPolynomial.X 0 ^ 2 :
       MvPolynomial (Fin 2) R)}) := by
   refine isRegularRing_quotient_span_singleton_of_forall_notMem_sq _ ?_
   intro p hp hfp
   refine notMem_sq_of_derivation ((MvPolynomial.pderiv (R := R) 1).restrictScalars ℤ) ?_
-  change (MvPolynomial.pderiv (R := R) 1) (X 1 - C a * X 0 ^ 2) ∉ p
-  have hd : (MvPolynomial.pderiv (R := R) 1) (X 1 - C a * X 0 ^ 2 :
+  change (MvPolynomial.pderiv (R := R) 1) (_root_.MvPolynomial.X 1 - C a * _root_.MvPolynomial.X 0 ^ 2) ∉ p
+  have hd : (MvPolynomial.pderiv (R := R) 1) (_root_.MvPolynomial.X 1 - C a * _root_.MvPolynomial.X 0 ^ 2 :
       MvPolynomial (Fin 2) R) = 1 := by
     simp [pderiv_X]
   rw [hd]
@@ -224,7 +224,7 @@ theorem isRegularRing_chart_one (a : R) :
 
 /-- **The conic `V(T₁T₂ - πT₀²) ⊆ ℙ²_R` is regular**, for `π` a uniformizer of a discrete
 valuation ring. Its three standard charts have regular rings. -/
-theorem isRegular_conicScheme (hπ : Irreducible π) : IsRegular (conicScheme π) := by
+theorem isRegular_conicScheme (hπ : Irreducible π) : AlgebraicGeometry.IsRegular (conicScheme π) := by
   intro x
   have hx : x ∈ (⨆ k : Fin 3, PlaneCurveModel.chart (conicEquation π)
       (isHomogeneous_conicEquation π) k) := by
@@ -280,7 +280,7 @@ theorem mk_C_mul_eq_zero (hπ : Irreducible π) (x : MvPolynomial (Fin 3) R ⧸
   have hres0 : res π = 0 := (IsLocalRing.residue_eq_zero_iff π).2 hπ.not_isUnit
   rw [map_mul, map_mul, map_C, map_conicEquation, hres0, map_zero, zero_mul] at hmap
   simp only [conicEquation, map_zero, zero_mul, sub_zero] at hmap
-  have hne : (X 1 * X 2 : MvPolynomial (Fin 3) (IsLocalRing.ResidueField R)) ≠ 0 :=
+  have hne : (_root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 2 : MvPolynomial (Fin 3) (IsLocalRing.ResidueField R)) ≠ 0 :=
     mul_ne_zero (X_ne_zero _) (X_ne_zero _)
   have hh0 : MvPolynomial.map res h = 0 := (mul_eq_zero.mp hmap.symm).resolve_left hne
   have hker : h ∈ RingHom.ker (MvPolynomial.map res : MvPolynomial (Fin 3) R →+* _) := hh0

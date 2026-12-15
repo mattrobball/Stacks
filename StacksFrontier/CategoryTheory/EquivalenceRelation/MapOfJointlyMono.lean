@@ -27,9 +27,10 @@ binary products.
   `CategoryTheory.TransitiveRelation.mapCone` is limiting.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂
 
@@ -73,7 +74,7 @@ of the limiting cone of the transitivity datum is limiting. -/
 theorem isEquivalenceRelation_map_of_jointlyMono₂_of_isLimit (G : C ⥤ D)
     {R X : C} {p₁ p₂ : R ⟶ X} (e : EquivalenceRelation p₁ p₂)
     (hjm : JointlyMono₂ (G.map p₁) (G.map p₂))
-    (hc : IsLimit (e.toTransitiveRelation.mapCone G)) :
+    (hc : IsLimit ((CategoryTheory.TransitiveRelation.mapCone (et := e.toTransitiveRelation) G))) :
     IsEquivalenceRelation (G.map p₁) (G.map p₂) :=
   EquivalenceRelation.isEquivalenceRelation
     { toJointlyMono₂ := hjm
@@ -83,7 +84,7 @@ theorem isEquivalenceRelation_map_of_jointlyMono₂_of_isLimit (G : C ⥤ D)
       s := G.map e.s
       symmetry₁ := by rw [← G.map_comp, e.symmetry₁]
       symmetry₂ := by rw [← G.map_comp, e.symmetry₂]
-      c := e.toTransitiveRelation.mapCone G
+      c := (CategoryTheory.TransitiveRelation.mapCone (et := e.toTransitiveRelation) G)
       isLimit := hc
       t := G.map e.t
       transitivity₁ := by
@@ -96,3 +97,4 @@ theorem isEquivalenceRelation_map_of_jointlyMono₂_of_isLimit (G : C ⥤ D)
 end CategoryTheory
 
 end
+end Stacks

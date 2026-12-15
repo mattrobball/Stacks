@@ -48,9 +48,10 @@ is the class `Pull(X')` whose difference with `Push(Y')` is the obstruction of
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open RingedSpaceModuleAdjunction AlgebraicGeometry.RingedSpaceThickening
-open AlgebraicGeometry.RingedSpace (inverseImage inverseImageProjection inverseImageSourceInclusion)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace (inverseImage inverseImageProjection inverseImageSourceInclusion)
 
 universe u
 
@@ -242,7 +243,7 @@ def schemeMorphismPullExtension :
 /-- The ideal of `𝒪_{X'}` is identified with `𝒪_X ⊗_k M` bijectively. -/
 theorem schemeMorphismPullExtension_idealBijective :
     (schemeMorphismPullExtension f pX pY hf M xε).IdealBijective := fun U =>
-  ((SheafOfModules.evaluation _ U).mapIso
+  ((_root_.SheafOfModules.evaluation _ U).mapIso
     (schemeMorphismPulledIdealIso f pX pY hf M)).toLinearEquiv.bijective.comp
     ((schemeMorphismPullSolution pX M xε).toAlgebraExtension_idealBijective U)
 
@@ -538,3 +539,4 @@ theorem schemeMorphismObstructionPull_isIsomorphic (hf : f ≫ pY = pX) (M : FGM
     (fun g x y a ha => schemeMorphismObstructionPull_naturality f pX pY hf g x y a ha) M x x' h
 
 end Deformation.Examples
+end Stacks

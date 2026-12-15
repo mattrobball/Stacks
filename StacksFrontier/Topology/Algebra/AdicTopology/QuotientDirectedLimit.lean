@@ -34,6 +34,7 @@ and it is also what identifies the stage `R i` with the quotient `Λ ⧸ RingHom
   stages whose kernels are weak ideals of definition basing the topology.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace TopologicalRing
@@ -113,7 +114,7 @@ surjective projections onto the stages whose kernels are weak ideals of definiti
 fundamental system of neighbourhoods of `0`. -/
 theorem exists_isWeaklyAdmissible_proj_of_surjective_family [Nonempty I]
     [IsDirected I (· ≤ ·)]
-    (hτnil : ∀ ⦃i j : I⦄ (h : i ≤ j), (RingHom.ker (τ h)).LocallyNilpotent)
+    (hτnil : ∀ ⦃i j : I⦄ (h : i ≤ j), (Ideal.LocallyNilpotent (RingHom.ker (τ h))))
     (hρ : ∀ i, Function.Surjective (ρ i))
     (hcompat : ∀ ⦃i j : I⦄ (h : i ≤ j) (x : Λ), τ h (ρ j x) = ρ i x) :
     ∃ (A : Type u) (_ : CommRing A) (_ : TopologicalSpace A) (_ : IsTopologicalRing A)
@@ -137,7 +138,7 @@ theorem exists_isWeaklyAdmissible_proj_of_surjective_family [Nonempty I]
       StageIdeal.le_def.mpr ((hanti hjk).trans hj.le)⟩
   -- The transition maps of the diagram of quotients have locally nilpotent kernels.
   have hnil : ∀ ⦃x y : StageIdeal ρ⦄ (h : x ≤ y),
-      (RingHom.ker (StageIdeal.factor (ρ := ρ) h)).LocallyNilpotent := by
+      (Ideal.LocallyNilpotent (RingHom.ker (StageIdeal.factor (ρ := ρ) h))) := by
     intro x y h z hz
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective z
     obtain ⟨i, hi⟩ := x.exists_ker_eq
@@ -194,3 +195,4 @@ theorem exists_isWeaklyAdmissible_proj_of_surjective_family [Nonempty I]
 end TopologicalRing
 
 end
+end Stacks

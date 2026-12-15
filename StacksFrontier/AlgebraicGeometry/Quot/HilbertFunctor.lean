@@ -76,15 +76,17 @@ fppf site is essentially small (`AlgebraicGeometry.Space.HilbertPresheafModel.ca
 * [Stacks Project, Tag 0CZY](https://stacks.math.columbia.edu/tag/0CZY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The schemes of the big fppf site over an algebraic space `Y`: an object is a scheme of the site
 together with a morphism of presheaves from it to `Y`.
@@ -239,7 +241,7 @@ theorem isPullback_preimage_Z {T T' : SchemesOverPresheaf B S hS Y} (g : T' ⟶ 
         ObjectProperty.homMk (pullback.snd f.hom T.hom))
       (ObjectProperty.homMk (yoneda.map g.left) :
         schemeOverSpace T' ⟶ schemeOverSpace T) := by
-  exact (isPullback_homMk (Subfunctor.isPullback_preimage (schemeBaseChangeMap f g) z.Z)).paste_vert
+  exact (isPullback_homMk (CategoryTheory.Subfunctor.isPullback_preimage (schemeBaseChangeMap f g) z.Z)).paste_vert
     (isPullback_homMk (isPullback_schemeBaseChangeMap f g))
 
 /-- The base change of a family along a morphism of schemes over `Y`: the inverse image of its
@@ -488,3 +490,4 @@ end HilbertPresheafModel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

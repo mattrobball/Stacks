@@ -50,25 +50,27 @@ of the dimension count of [Stacks, Tag 0B1R], as
 
 * [Stacks Project, Tag 0B1R](https://stacks.math.columbia.edu/tag/0B1R)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits TopologicalSpace
+open _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Over an algebraically closed field a point closed in a scheme locally of finite type is a
 rational point. -/
 public theorem isRationalPoint_of_isClosed (k : Type u) [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hx : IsClosed ({x} : Set X)) :
     IsRationalPoint f x := by
-  set φ := Spec.preimage (X.fromSpecResidueField x ≫ f)
-  have := isClosed_singleton_iff_isClosedImmersion.mp hx
-  have hcomp : LocallyOfFiniteType (X.fromSpecResidueField x ≫ f) := inferInstance
-  rw [← Spec.map_preimage (X.fromSpecResidueField x ≫ f),
-    AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)] at hcomp
+  set φ := AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ f)
+  have := AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hx
+  have hcomp : AlgebraicGeometry.LocallyOfFiniteType (X.fromSpecResidueField x ≫ f) := inferInstance
+  rw [← AlgebraicGeometry.Spec.map_preimage (X.fromSpecResidueField x ≫ f),
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)] at hcomp
   let : Algebra k (X.residueField x) := φ.hom.toAlgebra
   let : Algebra.FiniteType k (X.residueField x) := by
     change RingHom.FiniteType (algebraMap k (X.residueField x))
@@ -81,8 +83,8 @@ public theorem isRationalPoint_of_isClosed (k : Type u) [Field k] [IsAlgClosed k
   exact IsAlgClosed.algebraMap_bijective_of_isIntegral (k := k) (K := X.residueField x)
 
 /-- The image of the `k`-point attached to a rational point is that point. -/
-public theorem range_ptOfIsRationalPoint {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X) (hx : IsRationalPoint f x) :
+public theorem range_ptOfIsRationalPoint {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) (hx : IsRationalPoint f x) :
     Set.range (ptOfIsRationalPoint f x hx).base = {x} := by
   ext y
   simp only [Set.mem_range, Set.mem_singleton_iff]
@@ -92,16 +94,16 @@ public theorem range_ptOfIsRationalPoint {k : Type u} [Field k] {X : Scheme.{u}}
 /-- The image of a point closed in the source is closed in the target, for a morphism of schemes
 locally of finite type over a field. -/
 public theorem isClosed_singleton_image_of_locallyOfFiniteType (k : Type u) [Field k]
-    {X Y : Scheme.{u}} (g : X ⟶ Y) (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType sX] [LocallyOfFiniteType sY] (hg : g ≫ sY = sX) (x : X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [AlgebraicGeometry.LocallyOfFiniteType sY] (hg : g ≫ sY = sX) (x : X)
     (hx : IsClosed ({x} : Set X)) :
     IsClosed ({g.base x} : Set Y) := by
   refine isClosed_singleton_of_natTrdegResidueField_eq_zero k Y sY (g.base x) ?_
   have hzero := natTrdegResidueField_eq_zero_of_isClosed k X sX x hx
   let : Algebra k (Y.residueField (g.base x)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop ≫ Y.Γevaluation (g.base x)).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop ≫ Y.Γevaluation (g.base x)).hom.toAlgebra
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.Γevaluation x).hom.toAlgebra
   let : FinTrdeg k (X.residueField x) := residueField_finTrdeg k sX x
   have hle := trdeg_residueField_map_le k g sX sY hg x
   have h1 : natTrdegResidueField k X sX x =
@@ -122,31 +124,31 @@ variable (k V : Type u) [Field k] [AddCommGroup V] [Module k V]
 /-- The inclusion of the closed subscheme attached to a closed subset of `𝐏(V)` is a closed
 immersion. -/
 public instance isClosedImmersion_closedSubschemeOfι (Y : Set (projectiveSpaceOfModule k V))
-    (hY : IsClosed Y) : IsClosedImmersion (closedSubschemeOfι k V Y hY) :=
+    (hY : IsClosed Y) : AlgebraicGeometry.IsClosedImmersion (closedSubschemeOfι k V Y hY) :=
   inferInstanceAs
-    (IsClosedImmersion (Scheme.IdealSheafData.vanishingIdeal ⟨Y, hY⟩).subschemeι)
+    (AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨Y, hY⟩).subschemeι)
 
 /-- The points of the closed subscheme attached to a closed subset are that subset. -/
 public theorem range_closedSubschemeOfι (Y : Set (projectiveSpaceOfModule k V))
     (hY : IsClosed Y) :
     Set.range (closedSubschemeOfι k V Y hY).base = Y :=
-  ((Scheme.IdealSheafData.vanishingIdeal ⟨Y, hY⟩).range_subschemeι).trans
-    (Scheme.IdealSheafData.coe_support_vanishingIdeal _)
+  ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨Y, hY⟩).range_subschemeι).trans
+    (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _)
 
 /-- The closed subscheme attached to a closed subset has the dimension of that subset. -/
 public theorem topologicalKrullDim_closedSubschemeOf (Y : Set (projectiveSpaceOfModule k V))
     (hY : IsClosed Y) :
     topologicalKrullDim (closedSubschemeOf k V Y hY) = topologicalKrullDim Y :=
   (Stacks.Chow.topologicalKrullDim_subscheme
-      (Scheme.IdealSheafData.vanishingIdeal ⟨Y, hY⟩)).trans
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨Y, hY⟩)).trans
     (congrArg (fun S : Set (projectiveSpaceOfModule k V) => topologicalKrullDim ↥S)
-      (Scheme.IdealSheafData.coe_support_vanishingIdeal ⟨Y, hY⟩))
+      (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal ⟨Y, hY⟩))
 
 /-- The closed subscheme attached to a closed subset of `𝐏(V)` is locally of finite type over
 `Spec k`. -/
 public instance locallyOfFiniteType_closedSubschemeOfToSpec [FiniteDimensional k V]
     [Nontrivial V] (Y : Set (projectiveSpaceOfModule k V)) (hY : IsClosed Y) :
-    LocallyOfFiniteType (closedSubschemeOfToSpec k V Y hY) := by
+    AlgebraicGeometry.LocallyOfFiniteType (closedSubschemeOfToSpec k V Y hY) := by
   have := isProper_projectiveSpaceOfModuleToSpec k V
   rw [closedSubschemeOfToSpec]
   infer_instance
@@ -157,18 +159,18 @@ variable [FiniteDimensional k V] [Nontrivial V] (Y Z : Set (projectiveSpaceOfMod
 /-- The product of two closed subschemes of `𝐏(V)` is locally of finite type over
 `𝐏(V) ×_k 𝐏(V)`. -/
 public instance locallyOfFiniteType_prodOfClosedToProdTwo :
-    LocallyOfFiniteType (prodOfClosedToProdTwo k V Y Z hY hZ) :=
-  MorphismProperty.pullbackMap (P := @LocallyOfFiniteType)
-    (inferInstance : LocallyOfFiniteType (closedSubschemeOfι k V Y hY))
-    (inferInstance : LocallyOfFiniteType (closedSubschemeOfι k V Z hZ)) rfl rfl
+    AlgebraicGeometry.LocallyOfFiniteType (prodOfClosedToProdTwo k V Y Z hY hZ) :=
+  MorphismProperty.pullbackMap (P := @AlgebraicGeometry.LocallyOfFiniteType)
+    (inferInstance : AlgebraicGeometry.LocallyOfFiniteType (closedSubschemeOfι k V Y hY))
+    (inferInstance : AlgebraicGeometry.LocallyOfFiniteType (closedSubschemeOfι k V Z hZ)) rfl rfl
 
 /-- The structure morphism over `Spec k` of the product of two closed subschemes of `𝐏(V)`. -/
-public def prodOfClosedToSpec : prodOfClosed k V Y Z hY hZ ⟶ Spec (.of k) :=
+public def prodOfClosedToSpec : prodOfClosed k V Y Z hY hZ ⟶ AlgebraicGeometry.Spec (.of k) :=
   prodOfClosedToProdTwo k V Y Z hY hZ ≫ prodTwoToSpec k V
 
 /-- The product of two closed subschemes of `𝐏(V)` is locally of finite type over `Spec k`. -/
 public instance locallyOfFiniteType_prodOfClosedToSpec :
-    LocallyOfFiniteType (prodOfClosedToSpec k V Y Z hY hZ) := by
+    AlgebraicGeometry.LocallyOfFiniteType (prodOfClosedToSpec k V Y Z hY hZ) := by
   rw [prodOfClosedToSpec]
   infer_instance
 
@@ -178,7 +180,7 @@ public theorem topologicalKrullDim_prodOfClosed :
     topologicalKrullDim (prodOfClosed k V Y Z hY hZ) =
       topologicalKrullDim ↥Y + topologicalKrullDim ↥Z := by
   rw [show prodOfClosed k V Y Z hY hZ =
-      pullback (closedSubschemeOfToSpec k V Y hY) (closedSubschemeOfToSpec k V Z hZ) from rfl,
+      Limits.pullback (closedSubschemeOfToSpec k V Y hY) (closedSubschemeOfToSpec k V Z hZ) from rfl,
     topologicalKrullDim_pullback k (closedSubschemeOfToSpec k V Y hY)
       (closedSubschemeOfToSpec k V Z hZ),
     topologicalKrullDim_closedSubschemeOf k V Y hY, topologicalKrullDim_closedSubschemeOf k V Z hZ]
@@ -213,25 +215,25 @@ public def offDiagLocus : (prodOfClosed k V Y Z hY hZ).Opens :=
 
 /-- The base `(Y ∖ Z) × Z` of the off-diagonal incidence variety, as an open subscheme of the
 product of the two closed subschemes. -/
-public abbrev offDiagBase : Scheme.{u} := (offDiagLocus k V Y Z hY hZ).toScheme
+public abbrev offDiagBase : AlgebraicGeometry.Scheme.{u} := (offDiagLocus k V Y Z hY hZ).toScheme
 
 /-- The morphism of the off-diagonal base to `𝐏(V) ×_k 𝐏(V)`. -/
 public def offDiagBaseToProdTwo : offDiagBase k V Y Z hY hZ ⟶ prodTwo k V :=
   (offDiagLocus k V Y Z hY hZ).ι ≫ prodOfClosedToProdTwo k V Y Z hY hZ
 
 /-- The structure morphism of the off-diagonal base over `Spec k`. -/
-public def offDiagBaseToSpec : offDiagBase k V Y Z hY hZ ⟶ Spec (.of k) :=
+public def offDiagBaseToSpec : offDiagBase k V Y Z hY hZ ⟶ AlgebraicGeometry.Spec (.of k) :=
   offDiagBaseToProdTwo k V Y Z hY hZ ≫ prodTwoToSpec k V
 
 /-- The off-diagonal base is locally of finite type over `𝐏(V) ×_k 𝐏(V)`. -/
 public instance locallyOfFiniteType_offDiagBaseToProdTwo :
-    LocallyOfFiniteType (offDiagBaseToProdTwo k V Y Z hY hZ) := by
+    AlgebraicGeometry.LocallyOfFiniteType (offDiagBaseToProdTwo k V Y Z hY hZ) := by
   rw [offDiagBaseToProdTwo]
   infer_instance
 
 /-- The off-diagonal base is locally of finite type over `Spec k`. -/
 public instance locallyOfFiniteType_offDiagBaseToSpec :
-    LocallyOfFiniteType (offDiagBaseToSpec k V Y Z hY hZ) := by
+    AlgebraicGeometry.LocallyOfFiniteType (offDiagBaseToSpec k V Y Z hY hZ) := by
   rw [offDiagBaseToSpec]
   infer_instance
 
@@ -246,12 +248,12 @@ public theorem topologicalKrullDim_offDiagBase_le :
 two closed subschemes. -/
 private theorem base_offDiagBaseToProdTwo_comp (k V : Type u) [Field k] [AddCommGroup V]
     [Module k V] (Y Z : Set (projectiveSpaceOfModule k V)) (hY : IsClosed Y) (hZ : IsClosed Z)
-    {P : Scheme.{u}} (g : prodTwo k V ⟶ P)
+    {P : AlgebraicGeometry.Scheme.{u}} (g : prodTwo k V ⟶ P)
     (h : prodOfClosed k V Y Z hY hZ ⟶ P) (hg : prodOfClosedToProdTwo k V Y Z hY hZ ≫ g = h)
     (b : offDiagBase k V Y Z hY hZ) :
     g.base ((offDiagBaseToProdTwo k V Y Z hY hZ).base b) =
       h.base ((offDiagLocus k V Y Z hY hZ).ι.base b) := by
-  rw [offDiagBaseToProdTwo, Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hg]
+  rw [offDiagBaseToProdTwo, AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hg]
 
 omit [FiniteDimensional k V] [Nontrivial V] in
 /-- The first point of a pair in the off-diagonal base avoids `Z`. -/
@@ -260,7 +262,7 @@ public theorem prodTwoFst_base_offDiagBaseToProdTwo_notMem (b : offDiagBase k V 
   rw [base_offDiagBaseToProdTwo_comp k V Y Z hY hZ _ _
     (prodOfClosedToProdTwo_comp_prodTwoFst k V Y Z hY hZ)]
   have hmem : (offDiagLocus k V Y Z hY hZ).ι.base b ∈ (offDiagLocus k V Y Z hY hZ : Set _) :=
-    (Scheme.Opens.range_ι (offDiagLocus k V Y Z hY hZ)) ▸ Set.mem_range_self b
+    (AlgebraicGeometry.Scheme.Opens.range_ι (offDiagLocus k V Y Z hY hZ)) ▸ Set.mem_range_self b
   exact hmem
 
 omit [FiniteDimensional k V] [Nontrivial V] in
@@ -281,14 +283,14 @@ public theorem prodTwoFst_base_ne_prodTwoSnd_base (b : offDiagBase k V Y Z hY hZ
 
 /-- The off-diagonal incidence variety: the triples `(y, z, p)` with `y` in `Y ∖ Z`, `z` in
 `Z` and `p` on the line joining them. -/
-public abbrev offDiagIncidenceVariety : Scheme.{u} :=
+public abbrev offDiagIncidenceVariety : AlgebraicGeometry.Scheme.{u} :=
   incidenceVariety k V (offDiagBaseToProdTwo k V Y Z hY hZ)
 
 /-! ### The dimension of the off-diagonal incidence variety -/
 
 /-- The projection `collinearProj` of the collinearity subscheme is locally of finite type. -/
 public instance locallyOfFiniteType_collinearProj :
-    LocallyOfFiniteType (collinearProj k V) := by
+    AlgebraicGeometry.LocallyOfFiniteType (collinearProj k V) := by
   have := isProper_projectiveSpaceOfModuleToSpec k V
   have := isClosedImmersion_collinearSubschemeι k V
   rw [collinearProj, prFst]
@@ -301,18 +303,18 @@ public abbrev offDiagIncidenceVarietyToBase :
 
 /-- The off-diagonal incidence variety is locally of finite type over its base. -/
 public instance locallyOfFiniteType_offDiagIncidenceVarietyToBase :
-    LocallyOfFiniteType (offDiagIncidenceVarietyToBase k V Y Z hY hZ) :=
+    AlgebraicGeometry.LocallyOfFiniteType (offDiagIncidenceVarietyToBase k V Y Z hY hZ) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (isPullback_incidenceVariety k V (offDiagBaseToProdTwo k V Y Z hY hZ)) inferInstance
 
 /-- The structure morphism of the off-diagonal incidence variety over `Spec k`. -/
 public def offDiagIncidenceVarietyToSpec :
-    offDiagIncidenceVariety k V Y Z hY hZ ⟶ Spec (.of k) :=
+    offDiagIncidenceVariety k V Y Z hY hZ ⟶ AlgebraicGeometry.Spec (.of k) :=
   offDiagIncidenceVarietyToBase k V Y Z hY hZ ≫ offDiagBaseToSpec k V Y Z hY hZ
 
 /-- The off-diagonal incidence variety is locally of finite type over `Spec k`. -/
 public instance locallyOfFiniteType_offDiagIncidenceVarietyToSpec :
-    LocallyOfFiniteType (offDiagIncidenceVarietyToSpec k V Y Z hY hZ) := by
+    AlgebraicGeometry.LocallyOfFiniteType (offDiagIncidenceVarietyToSpec k V Y Z hY hZ) := by
   rw [offDiagIncidenceVarietyToSpec]
   infer_instance
 
@@ -375,3 +377,4 @@ end ProjectiveSpaceOfModule
 end AlgebraicGeometry
 
 end
+end Stacks

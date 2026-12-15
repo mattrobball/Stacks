@@ -117,7 +117,7 @@ zero). A constructible torsion sheaf of `ULift ℤ`-modules has constructible un
 sheaf. No torsion hypothesis is imposed on `F`. -/
 @[stacks 095R "sheaves of abelian groups"]
 theorem isConstructibleEtaleAbelianSheaf_etaleAbelianDirectImage_of_isFinite {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsFinite f] (hfp : FinitePresentation f)
+    (f : X ⟶ Y) [IsFinite f] (hfp : AlgebraicGeometry.FinitePresentation f)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : _root_.Stacks.EtaleCohomology.IsConstructibleSmallEtaleAbelianSheaf.{u, 0} F) :
     _root_.Stacks.EtaleCohomology.IsConstructibleSmallEtaleAbelianSheaf.{u, 0}

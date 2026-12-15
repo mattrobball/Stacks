@@ -98,7 +98,7 @@ coprojections `Kₙ ⟶ K` are isomorphisms on cohomology in degrees `≥ -n`. -
 theorem exists_perfect_system_of_isPseudoCoherent [CompactSpace X] [QuasiSeparatedSpace X]
     (K : DStd X) (hK : IsPseudoCoherentStd K) :
     ∃ (F : ℕ ⥤ DStd X) (c : ∀ n, F.obj n ⟶ K), (∀ n, IsPerfectSite (F.obj n)) ∧
-      IsHomotopyColimitWith F K c ∧
+      CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c ∧
         ∀ (n : ℕ) (i : ℤ), -(n : ℤ) ≤ i → IsIso ((HStd X i).map (c n)) := by
   obtain ⟨F, _, c, hF, -, hFK, htr⟩ :=
     @Stacks.PseudoCoherentHocolim.exists_perfect_hocolim_of_isPseudoCoherent_of_supportedOn X
@@ -126,11 +126,11 @@ constant**: if `K = hocolim Kₙ` with coprojections `cₙ` and `Hⁱ(Kₖ) ⟶ 
 isomorphism for every `k ≥ n`, then `Hⁱ(cₙ) : Hⁱ(Kₙ) ⟶ Hⁱ(K)` is an isomorphism ([Stacks,
 Tag 0CRK]). -/
 theorem isIso_homology_coprojection {X : Scheme.{u}} {F : ℕ ⥤ DStd X} {K : DStd X}
-    {c : ∀ n, F.obj n ⟶ K} (hK : IsHomotopyColimitWith F K c) (i : ℤ) (n : ℕ)
+    {c : ∀ n, F.obj n ⟶ K} (hK : CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c) (i : ℤ) (n : ℕ)
     (h : ∀ k, n ≤ k → IsIso ((HStd X i).map (F.map (homOfLE (Nat.le_succ k))))) :
     IsIso ((HStd X i).map (c n)) := by
   obtain ⟨p, q, hT, hc⟩ := hK
-  obtain ⟨e, he⟩ := exists_iso_colimit_of_isHomotopyColimit F (HStd X i) p q hT
+  obtain ⟨e, he⟩ := CategoryTheory.Pretriangulated.exists_iso_colimit_of_isHomotopyColimit F (HStd X i) p q hT
   have hd : ∀ d (hnd : n ≤ n + d), IsIso ((F ⋙ HStd X i).map (homOfLE hnd)) := by
     intro d
     induction d with
@@ -160,8 +160,8 @@ theorem isIso_homology_coprojection {X : Scheme.{u}} {F : ℕ ⥤ DStd X} {K : D
 /-- A system over `ℕ` in `D(𝒪_S)` whose direct sum exists has a derived colimit with coprojections:
 complete its telescope map to a distinguished triangle. -/
 private theorem exists_isHomotopyColimitWith_of_hasCoproduct {S : Scheme.{u}} (G : ℕ ⥤ DStd S)
-    [HasCoproduct G.obj] : ∃ (L : DStd S) (d : ∀ n, G.obj n ⟶ L), IsHomotopyColimitWith G L d := by
-  obtain ⟨L, p, q, hT⟩ := distinguished_cocone_triangle (Sigma.desc fun n ↦
+    [HasCoproduct G.obj] : ∃ (L : DStd S) (d : ∀ n, G.obj n ⟶ L), CategoryTheory.Pretriangulated.IsHomotopyColimitWith G L d := by
+  obtain ⟨L, p, q, hT⟩ := Pretriangulated.distinguished_cocone_triangle (Limits.Sigma.desc fun n ↦
     Sigma.ι G.obj n - G.map (homOfLE (Nat.le_succ n)) ≫ Sigma.ι G.obj (n + 1))
   exact ⟨L, _, p, q, hT, fun _ => rfl⟩
 
@@ -190,12 +190,12 @@ theorem exists_construction [CompactSpace S] [QuasiSeparatedSpace S] [IsProper f
     [LocallyOfFinitePresentation f] (E K : DStd X) (hE : IsRelPerfect f E)
     (hK : IsPseudoCoherentStd K) :
     ∃ (FK : ℕ ⥤ DStd X) (_ : HasCoproduct FK.obj) (c : ∀ n, FK.obj n ⟶ K),
-      IsHomotopyColimitWith FK K c ∧ (∀ n, IsPerfectSite (FK.obj n)) ∧
+      CategoryTheory.Pretriangulated.IsHomotopyColimitWith FK K c ∧ (∀ n, IsPerfectSite (FK.obj n)) ∧
       (∀ (n : ℕ) (i : ℤ), -(n : ℤ) ≤ i → IsIso ((HStd X i).map (c n))) ∧
       (∀ n : ℕ, IsPerfectSite ((pushforwardSheafHomSystem f FK E).obj (op n))) ∧
       ∃ (_ : HasCoproduct (dualSystem (pushforwardSheafHomSystem f FK E)).obj) (L : DStd S)
         (d : ∀ n, (dualSystem (pushforwardSheafHomSystem f FK E)).obj n ⟶ L),
-        IsHomotopyColimitWith (dualSystem (pushforwardSheafHomSystem f FK E)) L d ∧
+        CategoryTheory.Pretriangulated.IsHomotopyColimitWith (dualSystem (pushforwardSheafHomSystem f FK E)) L d ∧
         Nonempty ((pushStd f).obj (((derivedSheafHom X.sheaf).obj (op K)).obj E) ≅
           ((derivedSheafHom S.sheaf).obj (op L)).obj (unitObj S)) := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
@@ -237,7 +237,7 @@ transition maps: `cₙ = fₙ ≫ cₙ₊₁`. (The public form is the base's
 `CategoryTheory.Pretriangulated.IsHomotopyColimitWith.map_comp_coprojection`, whose file is not
 imported here.) -/
 private theorem coprojection_eq_of_isHomotopyColimitWith {X : Scheme.{u}} {F : ℕ ⥤ DStd X}
-    {K : DStd X} {c : ∀ n, F.obj n ⟶ K} (hK : IsHomotopyColimitWith F K c) (n : ℕ) :
+    {K : DStd X} {c : ∀ n, F.obj n ⟶ K} (hK : CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c) (n : ℕ) :
     c n = F.map (homOfLE (Nat.le_succ n)) ≫ c (n + 1) := by
   obtain ⟨p, q, hT, hc⟩ := hK
   have h := Sigma.ι F.obj n ≫= comp_distTriang_mor_zero₁₂ _ hT
@@ -252,12 +252,12 @@ theorem exists_construction_isPseudoCoherent [CompactSpace S] [QuasiSeparatedSpa
     [IsProper f] [Flat f] [LocallyOfFinitePresentation f] (E K : DStd X) (hE : IsRelPerfect f E)
     (hK : IsPseudoCoherentStd K) :
     ∃ (FK : ℕ ⥤ DStd X) (_ : HasCoproduct FK.obj) (c : ∀ n, FK.obj n ⟶ K),
-      IsHomotopyColimitWith FK K c ∧ (∀ n, IsPerfectSite (FK.obj n)) ∧
+      CategoryTheory.Pretriangulated.IsHomotopyColimitWith FK K c ∧ (∀ n, IsPerfectSite (FK.obj n)) ∧
       (∀ (n : ℕ) (i : ℤ), -(n : ℤ) ≤ i → IsIso ((HStd X i).map (c n))) ∧
       (∀ n : ℕ, IsPerfectSite ((pushforwardSheafHomSystem f FK E).obj (op n))) ∧
       ∃ (_ : HasCoproduct (dualSystem (pushforwardSheafHomSystem f FK E)).obj) (L : DStd S)
         (d : ∀ n, (dualSystem (pushforwardSheafHomSystem f FK E)).obj n ⟶ L),
-        IsHomotopyColimitWith (dualSystem (pushforwardSheafHomSystem f FK E)) L d ∧
+        CategoryTheory.Pretriangulated.IsHomotopyColimitWith (dualSystem (pushforwardSheafHomSystem f FK E)) L d ∧
         IsPseudoCoherentStd L ∧
         (∃ b : ℤ, ∀ (n : ℕ) (i : ℤ), -(n : ℤ) + b ≤ i → IsIso ((HStd S i).map (d n))) ∧
         Nonempty ((pushStd f).obj (((derivedSheafHom X.sheaf).obj (op K)).obj E) ≅

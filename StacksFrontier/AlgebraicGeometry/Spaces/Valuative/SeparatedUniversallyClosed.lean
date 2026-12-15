@@ -30,15 +30,17 @@ range over those whose spectra belong to the chosen big site.
 * [Stacks Project, Tag 0A3Y](https://stacks.math.columbia.edu/tag/0A3Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- For a quasi-compact and quasi-separated morphism `f : X ⟶ Y` of algebraic spaces over `S`,
@@ -69,3 +71,4 @@ public theorem isSeparated_and_universallyClosed_tfae_of_isQuasiCompact_of_isQua
 end AlgebraicGeometry.Space
 
 end
+end Stacks

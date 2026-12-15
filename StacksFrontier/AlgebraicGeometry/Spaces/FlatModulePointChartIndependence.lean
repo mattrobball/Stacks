@@ -43,15 +43,17 @@ representing schemes at the corresponding point of the scheme `W`.
 * [Stacks Project, Tag 08KT](https://stacks.math.columbia.edu/tag/08KT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Reading the condition on one chart diagram -/
 
@@ -60,7 +62,7 @@ and a point `u` of its source chart, the module is flat over `Y` at the point of
 `u` exactly when the restriction of `F` to the source chart is flat over the target chart at
 `u`. -/
 theorem isFlatOverAtPoint_iff_isFlatOverAtOnChartDiagram {X Y : AlgebraicSpaces B S hS}
-    (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (d : ChartDiagram B S hS X.obj Y.obj f.hom) (u : etaleChartScheme B S hS d.U) :
     IsFlatOverAtPoint B S hS X.property f.hom F (pointOfEtaleChart B S hS d.U u) ↔
       IsFlatOverAtOnChartDiagram B S hS X.property F d u :=
@@ -95,11 +97,11 @@ sense, over the morphism of representing schemes at `u`. -/
 theorem isFlatOverAtPoint_iff_isFlatOverAt_representedZariskiRestriction
     {W V : BigFppfOver B S hS} (α : W ⟶ V)
     (G : Modules.{u, u} B S hS (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W))
-    (hG : G.IsQuasicoherentOnSite) (u : (BigFppfOver.toScheme B S hS).obj W) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (u : (BigFppfOver.toScheme B S hS).obj W) :
     IsFlatOverAtPoint B S hS (isAlgebraicSpace_yoneda B S hS W) (yoneda.map α) G
         (pointOfEtaleChart B S hS (selfChart B S hS W) u) ↔
       AlgebraicGeometry.IsFlatOverAt
-        (LocallyRingedSpace.forgetToSheafedSpace.map
+        (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map
           ((BigFppfOver.toScheme B S hS).map α).toLRSHom)
         (representedZariskiRestriction B S hS W (isAlgebraicSpace_yoneda B S hS W) G) u :=
   isFlatOverAtPoint_iff_isFlatOverAtOnChartDiagram B S hS
@@ -109,3 +111,4 @@ theorem isFlatOverAtPoint_iff_isFlatOverAt_representedZariskiRestriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

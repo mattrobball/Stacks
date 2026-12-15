@@ -29,11 +29,13 @@ exact, the hypothesis of `StacksDraft.ExtremalDegrees.isLE_map_of_homology_of_wa
 * [Stacks Project, Tag 0BYI](https://stacks.math.columbia.edu/tag/0BYI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -71,3 +73,4 @@ theorem wayOut_tensor (T : DerivedTensorProduct R) (K : DObj R) (p : ℤ) (hK : 
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

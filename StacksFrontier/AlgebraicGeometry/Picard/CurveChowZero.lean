@@ -91,16 +91,18 @@ homomorphism out of `Pic(X)`.
 * [Stacks Project, Tag 01CX](https://stacks.math.columbia.edu/tag/01CX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Chow
+open _root_.CategoryTheory Stacks.Chow
 open Stacks.RingedSpace (structureIsSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
 
 /-! ### The zero-cycle class of an invertible module -/
 
@@ -246,3 +248,4 @@ theorem chowDegree_curvePicardToChowZero_eq_zero (hdim : topologicalKrullDim X �
 end AlgebraicGeometry
 
 end
+end Stacks

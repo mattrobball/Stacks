@@ -45,9 +45,10 @@ known to be locally Noetherian; properness of `f` gives that through
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open _root_.AlgebraicGeometry
 
 universe u
@@ -66,9 +67,9 @@ public theorem exists_eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegr
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
     [IsCurve k f] [IsProper f] (E : X.Modules) (n : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
-    (F : X.Modules) [SheafOfModules.IsCoherent F] :
-    ∃ h : ((((Stacks.SheafOfModules.Tensor.sheafTensor
-        ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F))).IsCoherent,
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F] :
+    ∃ h : (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
+        ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F)))),
       @eulerCharacteristic k _ X f _
           ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F))) h =
@@ -93,9 +94,9 @@ public theorem eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegree_add
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
     [IsCurve k f] [IsProper f] (E : X.Modules) (n : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
-    (F : X.Modules) [SheafOfModules.IsCoherent F]
-    (h : ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
-        ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F))).IsCoherent) :
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F]
+    (h : (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
+        ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F))))) :
     @eulerCharacteristic k _ X f _
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F))) h =
@@ -107,3 +108,4 @@ public theorem eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegree_add
 end AlgebraicGeometry
 
 end
+end Stacks

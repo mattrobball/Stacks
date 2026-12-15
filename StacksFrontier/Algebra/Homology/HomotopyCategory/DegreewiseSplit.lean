@@ -162,13 +162,15 @@ identity on the outer objects.
 * [Stacks, Definition 0104] (additive category)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-! ### Termwise split injections and surjections -/
 
 namespace HomologicalComplex.Hom
+open scoped _root_.HomologicalComplex _root_.HomologicalComplex.Hom
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {C : Type*} [Category C] [Limits.HasZeroMorphisms C] {ι : Type*}
   {c : ComplexShape ι} {K L : HomologicalComplex C c}
@@ -202,48 +204,50 @@ end HomologicalComplex.Hom
 /-! ### Termwise split injections and surjections in the sense of Stacks -/
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-variable {C : Type*} [Category C] [Preadditive C] [HasBinaryBiproducts C]
+variable {C : Type*} [CategoryTheory.Category C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C]
 
 /-- A morphism `f : X ⟶ Y` is isomorphic, as an arrow, to the inclusion `X' ⟶ X' ⊞ Z` of a
 direct summand if and only if there are an object `Z` and an isomorphism `Y ≅ X ⊞ Z` under which
 `f` becomes `biprod.inl`. -/
 public lemma exists_nonempty_arrow_iso_biprod_inl_iff {X Y : C} (f : X ⟶ Y) :
-    (∃ (X' Z : C), Nonempty (Arrow.mk f ≅ Arrow.mk (biprod.inl : X' ⟶ X' ⊞ Z))) ↔
-      ∃ (Z : C) (e : Y ≅ X ⊞ Z), f ≫ e.hom = biprod.inl := by
+    (∃ (X' Z : C), Nonempty (CategoryTheory.Arrow.mk f ≅ CategoryTheory.Arrow.mk (CategoryTheory.Limits.biprod.inl : X' ⟶ X' ⊞ Z))) ↔
+      ∃ (Z : C) (e : Y ≅ X ⊞ Z), f ≫ e.hom = CategoryTheory.Limits.biprod.inl := by
   constructor
   · rintro ⟨X', Z, ⟨e⟩⟩
-    refine ⟨Z, Arrow.rightFunc.mapIso e ≪≫
-      biprod.mapIso (Arrow.leftFunc.mapIso e).symm (Iso.refl Z), ?_⟩
-    have h : f ≫ e.hom.right = e.hom.left ≫ biprod.inl := (Arrow.w_mk_right e.hom).symm
-    change f ≫ e.hom.right ≫ biprod.map e.inv.left (𝟙 Z) = biprod.inl
-    rw [reassoc_of% h, biprod.inl_map, Arrow.hom_inv_id_left_assoc]
+    refine ⟨Z, CategoryTheory.Arrow.rightFunc.mapIso e ≪≫
+      CategoryTheory.Limits.biprod.mapIso (CategoryTheory.Arrow.leftFunc.mapIso e).symm (CategoryTheory.Iso.refl Z), ?_⟩
+    have h : f ≫ e.hom.right = e.hom.left ≫ CategoryTheory.Limits.biprod.inl := (CategoryTheory.Arrow.w_mk_right e.hom).symm
+    change f ≫ e.hom.right ≫ CategoryTheory.Limits.biprod.map e.inv.left (𝟙 Z) = CategoryTheory.Limits.biprod.inl
+    rw [reassoc_of% h, CategoryTheory.Limits.biprod.inl_map, CategoryTheory.Arrow.hom_inv_id_left_assoc]
     rfl
   · rintro ⟨Z, e, h⟩
-    exact ⟨X, Z, ⟨Arrow.isoMk (Iso.refl X) e (by simp [h])⟩⟩
+    exact ⟨X, Z, ⟨CategoryTheory.Arrow.isoMk (CategoryTheory.Iso.refl X) e (by simp [h])⟩⟩
 
 /-- A morphism `f : Y ⟶ X` is isomorphic, as an arrow, to the projection `X' ⊞ Z ⟶ X'` onto a
 direct summand if and only if there are an object `Z` and an isomorphism `Y ≅ X ⊞ Z` under which
 `f` becomes `biprod.fst`. -/
 public lemma exists_nonempty_arrow_iso_biprod_fst_iff {X Y : C} (f : Y ⟶ X) :
-    (∃ (X' Z : C), Nonempty (Arrow.mk f ≅ Arrow.mk (biprod.fst : X' ⊞ Z ⟶ X'))) ↔
-      ∃ (Z : C) (e : Y ≅ X ⊞ Z), e.hom ≫ biprod.fst = f := by
+    (∃ (X' Z : C), Nonempty (CategoryTheory.Arrow.mk f ≅ CategoryTheory.Arrow.mk (CategoryTheory.Limits.biprod.fst : X' ⊞ Z ⟶ X'))) ↔
+      ∃ (Z : C) (e : Y ≅ X ⊞ Z), e.hom ≫ CategoryTheory.Limits.biprod.fst = f := by
   constructor
   · rintro ⟨X', Z, ⟨e⟩⟩
-    refine ⟨Z, Arrow.leftFunc.mapIso e ≪≫
-      biprod.mapIso (Arrow.rightFunc.mapIso e).symm (Iso.refl Z), ?_⟩
-    have h : e.hom.left ≫ biprod.fst = f ≫ e.hom.right := Arrow.w_mk_right e.hom
-    change (e.hom.left ≫ biprod.map e.inv.right (𝟙 Z)) ≫ biprod.fst = f
-    rw [Category.assoc, biprod.map_fst, reassoc_of% h]
+    refine ⟨Z, CategoryTheory.Arrow.leftFunc.mapIso e ≪≫
+      CategoryTheory.Limits.biprod.mapIso (CategoryTheory.Arrow.rightFunc.mapIso e).symm (CategoryTheory.Iso.refl Z), ?_⟩
+    have h : e.hom.left ≫ CategoryTheory.Limits.biprod.fst = f ≫ e.hom.right := CategoryTheory.Arrow.w_mk_right e.hom
+    change (e.hom.left ≫ CategoryTheory.Limits.biprod.map e.inv.right (𝟙 Z)) ≫ CategoryTheory.Limits.biprod.fst = f
+    rw [CategoryTheory.Category.assoc, CategoryTheory.Limits.biprod.map_fst, reassoc_of% h]
     simp
   · rintro ⟨Z, e, h⟩
-    exact ⟨X, Z, ⟨Arrow.isoMk e (Iso.refl X) (by simp [h])⟩⟩
+    exact ⟨X, Z, ⟨CategoryTheory.Arrow.isoMk e (CategoryTheory.Iso.refl X) (by simp [h])⟩⟩
 
 end CategoryTheory.Limits
 
 namespace HomologicalComplex.Hom
+open scoped _root_.HomologicalComplex _root_.HomologicalComplex.Hom
 
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits
 
 variable {C : Type*} [Category C] [Preadditive C] [HasBinaryBiproducts C] {ι : Type*}
   {c : ComplexShape ι} {K L : HomologicalComplex C c}
@@ -275,34 +279,35 @@ public def IsDegreewiseSummandProjection (β : K ⟶ L) : Prop :=
 /-- `α` is a termwise split injection iff in each degree there are an object `Z` and an
 isomorphism `L.X n ≅ K.X n ⊞ Z` under which `α.f n` is `biprod.inl`. -/
 public lemma isDegreewiseSummandInclusion_iff (α : K ⟶ L) :
-    α.IsDegreewiseSummandInclusion ↔
+    (Hom.IsDegreewiseSummandInclusion α) ↔
       ∀ n, ∃ (Z : C) (e : L.X n ≅ K.X n ⊞ Z), α.f n ≫ e.hom = biprod.inl :=
   forall_congr' fun n => exists_nonempty_arrow_iso_biprod_inl_iff (α.f n)
 
 /-- `β` is a termwise split surjection iff in each degree there are an object `Z` and an
 isomorphism `K.X n ≅ L.X n ⊞ Z` under which `β.f n` is `biprod.fst`. -/
 public lemma isDegreewiseSummandProjection_iff (β : K ⟶ L) :
-    β.IsDegreewiseSummandProjection ↔
+    (Hom.IsDegreewiseSummandProjection β) ↔
       ∀ n, ∃ (Z : C) (e : K.X n ≅ L.X n ⊞ Z), e.hom ≫ biprod.fst = β.f n :=
   forall_congr' fun n => exists_nonempty_arrow_iso_biprod_fst_iff (β.f n)
 
 /-- A termwise split injection is degreewise a split monomorphism. -/
 public lemma IsDegreewiseSummandInclusion.isDegreewiseSplitMono {α : K ⟶ L}
-    (hα : α.IsDegreewiseSummandInclusion) : α.IsDegreewiseSplitMono := fun n => by
+    (hα : (Hom.IsDegreewiseSummandInclusion α)) : (Hom.IsDegreewiseSplitMono α) := fun n => by
   obtain ⟨Z, e, h⟩ := (isDegreewiseSummandInclusion_iff α).1 hα n
   exact IsSplitMono.mk' ⟨e.hom ≫ biprod.fst, by rw [← Category.assoc, h, biprod.inl_fst]⟩
 
 /-- A termwise split surjection is degreewise a split epimorphism. -/
 public lemma IsDegreewiseSummandProjection.isDegreewiseSplitEpi {β : K ⟶ L}
-    (hβ : β.IsDegreewiseSummandProjection) : β.IsDegreewiseSplitEpi := fun n => by
+    (hβ : (Hom.IsDegreewiseSummandProjection β)) : (Hom.IsDegreewiseSplitEpi β) := fun n => by
   obtain ⟨Z, e, h⟩ := (isDegreewiseSummandProjection_iff β).1 hβ n
   exact IsSplitEpi.mk' ⟨biprod.inl ≫ e.inv, by rw [← h]; simp⟩
 
 end HomologicalComplex.Hom
 
 namespace HomotopyCategory
+open scoped _root_.HomotopyCategory
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe v u
 
@@ -376,25 +381,26 @@ public theorem comp_eq_zero_of_degreewiseSplit
     {S : ShortComplex (HomologicalComplex 𝒜 c)}
     (σ : ∀ i, (S.map (HomologicalComplex.eval 𝒜 c i)).Splitting)
     {K L : HomotopyCategory 𝒜 c}
-    (b : K ⟶ (quotient 𝒜 c).obj S.X₂) (b' : (quotient 𝒜 c).obj S.X₂ ⟶ L)
-    (hb : b ≫ (quotient 𝒜 c).map S.g = 0) (hb' : (quotient 𝒜 c).map S.f ≫ b' = 0) :
+    (b : K ⟶ (_root_.HomotopyCategory.quotient 𝒜 c).obj S.X₂) (b' : (_root_.HomotopyCategory.quotient 𝒜 c).obj S.X₂ ⟶ L)
+    (hb : b ≫ (_root_.HomotopyCategory.quotient 𝒜 c).map S.g = 0) (hb' : (_root_.HomotopyCategory.quotient 𝒜 c).map S.f ≫ b' = 0) :
     b ≫ b' = 0 := by
-  obtain ⟨K₀, rfl⟩ := quotient_obj_surjective K
-  obtain ⟨L₀, rfl⟩ := quotient_obj_surjective L
-  obtain ⟨b₀, rfl⟩ := (quotient 𝒜 c).map_surjective b
-  obtain ⟨b₀', rfl⟩ := (quotient 𝒜 c).map_surjective b'
-  rw [← Functor.map_comp, quotient_map_eq_zero_iff]
+  obtain ⟨K₀, rfl⟩ := _root_.HomotopyCategory.quotient_obj_surjective K
+  obtain ⟨L₀, rfl⟩ := _root_.HomotopyCategory.quotient_obj_surjective L
+  obtain ⟨b₀, rfl⟩ := (_root_.HomotopyCategory.quotient 𝒜 c).map_surjective b
+  obtain ⟨b₀', rfl⟩ := (_root_.HomotopyCategory.quotient 𝒜 c).map_surjective b'
+  rw [← Functor.map_comp, _root_.HomotopyCategory.quotient_map_eq_zero_iff]
   exact nonempty_homotopy_comp_zero_of_degreewiseSplit σ
-    ((quotient_map_eq_zero_iff _).mp (by rwa [Functor.map_comp]))
-    ((quotient_map_eq_zero_iff _).mp (by rwa [Functor.map_comp]))
+    ((_root_.HomotopyCategory.quotient_map_eq_zero_iff _).mp (by rwa [Functor.map_comp]))
+    ((_root_.HomotopyCategory.quotient_map_eq_zero_iff _).mp (by rwa [Functor.map_comp]))
 
 end Nilpotent
 
 end HomotopyCategory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits
 
 section Factorization
 
@@ -433,26 +439,26 @@ bounded as soon as both `K` and `L` are. -/
 public theorem exists_factorization_isDegreewiseSplitMono {A : Type*} [Category A]
     [Preadditive A] [HasBinaryBiproducts A] {K L : CochainComplex A ℤ} (α : K ⟶ L) :
     ∃ (L' : CochainComplex A ℤ) (α' : K ⟶ L') (π : L' ⟶ L) (s : L ⟶ L'),
-      α' ≫ π = α ∧ α'.IsDegreewiseSplitMono ∧ s ≫ π = 𝟙 L ∧
+      α' ≫ π = α ∧ (Stacks.HomologicalComplex.Hom.IsDegreewiseSplitMono α') ∧ s ≫ π = 𝟙 L ∧
         Nonempty (Homotopy (π ≫ s) (𝟙 L')) ∧
         (∀ a : ℤ, K.IsStrictlyGE (a + 1) → L.IsStrictlyGE a → L'.IsStrictlyGE a) ∧
         (∀ a : ℤ, K.IsStrictlyLE a → L.IsStrictlyLE a → L'.IsStrictlyLE a) := by
-  refine ⟨L ⊞ mappingCone (𝟙 K), biprod.lift α (mappingCone.inr (𝟙 K)),
+  refine ⟨L ⊞ _root_.CochainComplex.mappingCone (𝟙 K), biprod.lift α (_root_.CochainComplex.mappingCone.inr (𝟙 K)),
     biprod.fst, biprod.inl, by simp, ?_, by simp, ?_, ?_, ?_⟩
   · intro n
-    refine IsSplitMono.mk' ⟨(biprod.snd : L ⊞ mappingCone (𝟙 K) ⟶ mappingCone (𝟙 K)).f n ≫
-      (mappingCone.snd (𝟙 K)).v n n (add_zero n), ?_⟩
+    refine IsSplitMono.mk' ⟨(biprod.snd : L ⊞ _root_.CochainComplex.mappingCone (𝟙 K) ⟶ _root_.CochainComplex.mappingCone (𝟙 K)).f n ≫
+      (_root_.CochainComplex.mappingCone.snd (𝟙 K)).v n n (add_zero n), ?_⟩
     rw [← Category.assoc, ← HomologicalComplex.comp_f, biprod.lift_snd]
-    exact mappingCone.inr_f_snd_v (𝟙 K) n
-  · exact ⟨homotopyFstInlId L (mappingCone.homotopyToZeroOfId K)⟩
+    exact _root_.CochainComplex.mappingCone.inr_f_snd_v (𝟙 K) n
+  · exact ⟨homotopyFstInlId L (_root_.CochainComplex.mappingCone.homotopyToZeroOfId K)⟩
   · intro a hK hL
-    have := isStrictlyGE_mappingCone (𝟙 K) (a + 1) (a + 1) a
+    have := _root_.CochainComplex.isStrictlyGE_mappingCone (𝟙 K) (a + 1) (a + 1) a
     exact isStrictlySupported_biprod _ _ _
   · intro a hK hL
-    have : (mappingCone (𝟙 K)).IsStrictlyLE a := by
-      rw [isStrictlyLE_iff]
+    have : (_root_.CochainComplex.mappingCone (𝟙 K)).IsStrictlyLE a := by
+      rw [_root_.CochainComplex.isStrictlyLE_iff]
       intro i hi
-      exact (mappingCone.isZero_X_iff (𝟙 K) i).2
+      exact (_root_.CochainComplex.mappingCone.isZero_X_iff (𝟙 K) i).2
         ⟨K.isZero_of_isStrictlyLE a _ (by omega), K.isZero_of_isStrictlyLE a _ (by omega)⟩
     exact isStrictlySupported_biprod _ _ _
 
@@ -466,14 +472,14 @@ variable {A : Type*} [Category A] [Preadditive A]
 `mappingCocone.inl` is a section of it. -/
 private lemma isDegreewiseSplitEpi_mappingCocone_fst {K L : CochainComplex A ℤ} (φ : K ⟶ L)
     [HomologicalComplex.HasHomotopyCofiber φ] :
-    (mappingCocone.fst φ).IsDegreewiseSplitEpi := fun n ↦
-  IsSplitEpi.mk' ⟨(mappingCocone.inl φ).v n n (add_zero n), by simp⟩
+    (Stacks.HomologicalComplex.Hom.IsDegreewiseSplitEpi (_root_.CochainComplex.mappingCocone.fst φ)) := fun n ↦
+  IsSplitEpi.mk' ⟨(_root_.CochainComplex.mappingCocone.inl φ).v n n (add_zero n), by simp⟩
 
 /-- If `g` is a termwise split surjection, so is `biprod.desc f g`: a section of `g.f n`
 followed by `biprod.inr` is a section of `(biprod.desc f g).f n`. -/
 private lemma isDegreewiseSplitEpi_biprod_desc {ι : Type*} {c : ComplexShape ι}
     {X Y Z : HomologicalComplex A c} [∀ i, HasBinaryBiproduct (X.X i) (Y.X i)] (f : X ⟶ Z)
-    {g : Y ⟶ Z} (hg : g.IsDegreewiseSplitEpi) : (biprod.desc f g).IsDegreewiseSplitEpi :=
+    {g : Y ⟶ Z} (hg : (Stacks.HomologicalComplex.Hom.IsDegreewiseSplitEpi g)) : (Stacks.HomologicalComplex.Hom.IsDegreewiseSplitEpi (biprod.desc f g)) :=
   fun n ↦
     have := hg n
     IsSplitEpi.mk' ⟨section_ (g.f n) ≫ (biprod.inr : Y ⟶ X ⊞ Y).f n, by
@@ -482,19 +488,19 @@ private lemma isDegreewiseSplitEpi_biprod_desc {ι : Type*} {c : ComplexShape ι
 /-- The mapping cocone of an identity is contractible: it is the shift by `-1` of the cone of
 an identity, which is contractible by `CochainComplex.mappingCone.homotopyToZeroOfId`. -/
 private noncomputable def homotopyToZeroOfIdMappingCocone [HasBinaryBiproducts A]
-    (L : CochainComplex A ℤ) : Homotopy (𝟙 (mappingCocone (𝟙 L))) 0 := by
-  change Homotopy (𝟙 ((mappingCone (𝟙 L))⟦(-1 : ℤ)⟧)) 0
-  exact (mappingCone.homotopyToZeroOfId (K := L)).shift (-1)
+    (L : CochainComplex A ℤ) : Homotopy (𝟙 (_root_.CochainComplex.mappingCocone (𝟙 L))) 0 := by
+  change Homotopy (𝟙 ((_root_.CochainComplex.mappingCone (𝟙 L))⟦(-1 : ℤ)⟧)) 0
+  exact (_root_.CochainComplex.mappingCone.homotopyToZeroOfId (K := L)).shift (-1)
 
 /-- The mapping cone of `f : K ⟶ L` is strictly `≤ n` as soon as `K` is strictly `≤ n + 1`
 and `L` is strictly `≤ n`; the dual of `CochainComplex.isStrictlyGE_mappingCone`. -/
 public lemma isStrictlyLE_mappingCone {K L : CochainComplex A ℤ} (f : K ⟶ L)
     [HomologicalComplex.HasHomotopyCofiber f] (n₁ n₂ n : ℤ) [K.IsStrictlyLE n₁] [L.IsStrictlyLE n₂]
     (hn₁ : n₁ ≤ n + 1 := by lia) (hn₂ : n₂ ≤ n := by lia) :
-    (mappingCone f).IsStrictlyLE n := by
-  rw [isStrictlyLE_iff]
+    (_root_.CochainComplex.mappingCone f).IsStrictlyLE n := by
+  rw [_root_.CochainComplex.isStrictlyLE_iff]
   intro i hi
-  simp only [mappingCone.isZero_X_iff]
+  simp only [_root_.CochainComplex.mappingCone.isZero_X_iff]
   exact ⟨K.isZero_of_isStrictlyLE n₁ _ (by lia), L.isZero_of_isStrictlyLE n₂ _ (by lia)⟩
 
 /-- The mapping cocone of `φ : K ⟶ L` is strictly `≥ n` as soon as `K` is strictly `≥ n` and
@@ -502,18 +508,18 @@ public lemma isStrictlyLE_mappingCone {K L : CochainComplex A ℤ} (f : K ⟶ L)
 private lemma isStrictlyGE_mappingCocone [HasBinaryBiproducts A] {K L : CochainComplex A ℤ}
     (φ : K ⟶ L) (n₁ n₂ n : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂]
     (hn₁ : n ≤ n₁ := by lia) (hn₂ : n ≤ n₂ + 1 := by lia) :
-    (mappingCocone φ).IsStrictlyGE n := by
-  have := isStrictlyGE_mappingCone φ n₁ n₂ (n - 1) (by lia) (by lia)
-  exact isStrictlyGE_shift (K := mappingCone φ) (n - 1) (-1) n (by lia)
+    (_root_.CochainComplex.mappingCocone φ).IsStrictlyGE n := by
+  have := _root_.CochainComplex.isStrictlyGE_mappingCone φ n₁ n₂ (n - 1) (by lia) (by lia)
+  exact _root_.CochainComplex.isStrictlyGE_shift (K := _root_.CochainComplex.mappingCone φ) (n - 1) (-1) n (by lia)
 
 /-- The mapping cocone of `φ : K ⟶ L` is strictly `≤ n` as soon as `K` is strictly `≤ n` and
 `L` is strictly `≤ n - 1`, the degree `n` part of the cocone involving `L.X (n - 1)`. -/
 private lemma isStrictlyLE_mappingCocone {K L : CochainComplex A ℤ} (φ : K ⟶ L)
     [HomologicalComplex.HasHomotopyCofiber φ] (n₁ n₂ n : ℤ) [K.IsStrictlyLE n₁] [L.IsStrictlyLE n₂]
     (hn₁ : n₁ ≤ n := by lia) (hn₂ : n₂ < n := by lia) :
-    (mappingCocone φ).IsStrictlyLE n := by
+    (_root_.CochainComplex.mappingCocone φ).IsStrictlyLE n := by
   have := isStrictlyLE_mappingCone φ n₁ n₂ (n - 1) (by lia) (by lia)
-  exact isStrictlyLE_shift (K := mappingCone φ) (n - 1) (-1) n (by lia)
+  exact _root_.CochainComplex.isStrictlyLE_shift (K := _root_.CochainComplex.mappingCone φ) (n - 1) (-1) n (by lia)
 
 /-- Let `α : K ⟶ L` be a morphism of cochain complexes of an additive category. Then there are a
 complex `K'`, a factorization `α = i ≫ α'` of `α` through `K'` with `α'` a termwise split
@@ -524,11 +530,11 @@ bounded as soon as both `K` and `L` are. -/
 public theorem exists_isDegreewiseSplitEpi_factorization [HasBinaryBiproducts A]
     {K L : CochainComplex A ℤ} (α : K ⟶ L) :
     ∃ (K' : CochainComplex A ℤ) (i : K ⟶ K') (α' : K' ⟶ L) (s : K' ⟶ K),
-      i ≫ α' = α ∧ α'.IsDegreewiseSplitEpi ∧ i ≫ s = 𝟙 K ∧
+      i ≫ α' = α ∧ (Stacks.HomologicalComplex.Hom.IsDegreewiseSplitEpi α') ∧ i ≫ s = 𝟙 K ∧
         Nonempty (Homotopy (s ≫ i) (𝟙 K')) ∧
         (∀ a : ℤ, K.IsStrictlyGE a → L.IsStrictlyGE a → K'.IsStrictlyGE a) ∧
         (∀ a : ℤ, K.IsStrictlyLE a → L.IsStrictlyLE (a - 1) → K'.IsStrictlyLE a) :=
-  ⟨K ⊞ mappingCocone (𝟙 L), biprod.inl, biprod.desc α (mappingCocone.fst (𝟙 L)), biprod.fst,
+  ⟨K ⊞ _root_.CochainComplex.mappingCocone (𝟙 L), biprod.inl, biprod.desc α (_root_.CochainComplex.mappingCocone.fst (𝟙 L)), biprod.fst,
     by simp, isDegreewiseSplitEpi_biprod_desc α (isDegreewiseSplitEpi_mappingCocone_fst (𝟙 L)),
     by simp, ⟨homotopyFstInlId K (homotopyToZeroOfIdMappingCocone L)⟩,
     fun a hK hL ↦
@@ -568,8 +574,8 @@ private lemma isDegreewiseSplitMono_id (K : HomologicalComplex V c) :
 
 /-- A composition of termwise split injections is a termwise split injection. -/
 private lemma isDegreewiseSplitMono_comp {f : K ⟶ L} {g : L ⟶ M}
-    (hf : f.IsDegreewiseSplitMono) (hg : g.IsDegreewiseSplitMono) :
-    (f ≫ g).IsDegreewiseSplitMono := fun p ↦ by
+    (hf : (Stacks.HomologicalComplex.Hom.IsDegreewiseSplitMono f)) (hg : (Stacks.HomologicalComplex.Hom.IsDegreewiseSplitMono g)) :
+    (Stacks.HomologicalComplex.Hom.IsDegreewiseSplitMono (f ≫ g)) := fun p ↦ by
   have := hf p
   have := hg p
   exact (inferInstance : IsSplitMono (f.f p ≫ g.f p))
@@ -615,7 +621,7 @@ complexes which contains `K` and `M` and is stable under factorization. -/
 private lemma exists_factorization_isDegreewiseSplitMono_homotopyEquivalences
     {K M : CochainComplex A ℤ} (g : K ⟶ M) :
     ∃ (L' : CochainComplex A ℤ) (α : K ⟶ L') (π : L' ⟶ M), α ≫ π = g ∧
-      α.IsDegreewiseSplitMono ∧
+      (Stacks.HomologicalComplex.Hom.IsDegreewiseSplitMono α) ∧
       HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ) π ∧
       ∀ P : ObjectProperty (CochainComplex A ℤ), IsStableUnderFactorization P →
         P K → P M → P L' := by
@@ -633,8 +639,8 @@ private lemma exists_composableArrows_of_hom_left {n : ℕ} :
     ∀ (F : ComposableArrows (CochainComplex A ℤ) n) (K : CochainComplex A ℤ) (u : K ⟶ F.left),
       HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ) u →
       ∃ (G : ComposableArrows (CochainComplex A ℤ) n) (φ : G ⟶ F) (α : K ⟶ G.left),
-        α.IsDegreewiseSplitMono ∧ α ≫ ComposableArrows.app' φ 0 = u ∧
-        (∀ (i : ℕ) (_ : i + 1 ≤ n), (G.map' i (i + 1)).IsDegreewiseSplitMono) ∧
+        (Stacks.HomologicalComplex.Hom.IsDegreewiseSplitMono α) ∧ α ≫ ComposableArrows.app' φ 0 = u ∧
+        (∀ (i : ℕ) (_ : i + 1 ≤ n), (Stacks.HomologicalComplex.Hom.IsDegreewiseSplitMono (G.map' i (i + 1)))) ∧
         (∀ i, HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ) (φ.app i)) ∧
         ∀ P : ObjectProperty (CochainComplex A ℤ), IsStableUnderFactorization P →
           (∀ i, P (F.obj i)) → P K → ∀ i, P (G.obj i) := by
@@ -678,7 +684,7 @@ are all the `Bᵢ`. -/
 public theorem exists_composableArrows_isDegreewiseSplitMono {n : ℕ}
     (F : ComposableArrows (CochainComplex A ℤ) n) :
     ∃ (G : ComposableArrows (CochainComplex A ℤ) n) (φ : G ⟶ F),
-      (∀ (i : ℕ) (_ : i + 1 ≤ n), (G.map' i (i + 1)).IsDegreewiseSplitMono) ∧
+      (∀ (i : ℕ) (_ : i + 1 ≤ n), (Stacks.HomologicalComplex.Hom.IsDegreewiseSplitMono (G.map' i (i + 1)))) ∧
       (∀ i, HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ) (φ.app i)) ∧
       ((∀ i, CochainComplex.plus A (F.obj i)) → ∀ i, CochainComplex.plus A (G.obj i)) ∧
       ((∀ i, CochainComplex.minus A (F.obj i)) → ∀ i, CochainComplex.minus A (G.obj i)) := by
@@ -696,8 +702,9 @@ end ComposableArrows
 end CochainComplex
 
 namespace CochainComplex.mappingCone
+open scoped _root_.CochainComplex _root_.CochainComplex.mappingCone
 
-open CategoryTheory Limits Pretriangulated HomologicalComplex
+open CategoryTheory _root_.CategoryTheory Limits Pretriangulated HomologicalComplex _root_.HomologicalComplex
 
 variable {𝒜 : Type*} [Category 𝒜] [Preadditive 𝒜]
 
@@ -708,7 +715,7 @@ and `b` are homotopy equivalences, i.e. isomorphisms in `K(𝒜)`, then so is `c
 @[stacks 014K]
 public theorem isIso₃_of_isIso₁₂ [HasZeroObject 𝒜] [HasBinaryBiproducts 𝒜]
     {K₁ L₁ K₂ L₂ : CochainComplex 𝒜 ℤ} {f₁ : K₁ ⟶ L₁} {f₂ : K₂ ⟶ L₂}
-    (φ : triangleh f₁ ⟶ triangleh f₂) (h₁ : IsIso φ.hom₁) (h₂ : IsIso φ.hom₂) :
+    (φ : _root_.CochainComplex.mappingCone.triangleh f₁ ⟶ _root_.CochainComplex.mappingCone.triangleh f₂) (h₁ : IsIso φ.hom₁) (h₂ : IsIso φ.hom₂) :
     IsIso φ.hom₃ :=
   Pretriangulated.isIso₃_of_isIso₁₂ φ (HomotopyCategory.mappingCone_triangleh_distinguished f₁)
     (HomotopyCategory.mappingCone_triangleh_distinguished f₂) h₁ h₂
@@ -724,8 +731,9 @@ add_to_stacks 014O "the degreewise splitting of that sequence"
   CochainComplex.mappingCone.triangleRotateShortComplexSplitting
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
-open CategoryTheory Category Limits Pretriangulated HomologicalComplex
+open CategoryTheory _root_.CategoryTheory Category Limits Pretriangulated HomologicalComplex _root_.HomologicalComplex
 open CochainComplex.HomComplex
 
 section Comparison
@@ -746,25 +754,25 @@ public lemma retractionCochain_v (p q : ℤ) (hpq : p + (-1) = q) :
 
 /-- The canonical morphism `C(S.f) ⟶ S.X₃` attached to a short complex of cochain complexes:
 in degree `n` it is the projection `C(S.f)ⁿ = S.X₂ⁿ ⊕ S.X₁ⁿ⁺¹ → S.X₂ⁿ` followed by `S.gⁿ`. -/
-private noncomputable def descHom : mappingCone S.f ⟶ S.X₃ :=
-  mappingCone.desc S.f 0 S.g (by simp [S.zero])
+private noncomputable def descHom : _root_.CochainComplex.mappingCone S.f ⟶ S.X₃ :=
+  _root_.CochainComplex.mappingCone.desc S.f 0 S.g (by simp [S.zero])
 
 /-- The composition `C(S.f) ⟶ S.X₃ --δ--> S.X₁⟦1⟧` of the canonical morphism `descHom` with the
 connecting morphism of a termwise split short exact sequence is homotopic to any morphism `t`
 satisfying the two properties which characterize the third morphism `-p` of the cone triangle of
 `S.f`. -/
 private noncomputable def homotopyDescCompHomOfDegreewiseSplit
-    (t : mappingCone S.f ⟶ S.X₁⟦(1 : ℤ)⟧)
-    (ht₁ : ∀ (p q : ℤ) (hpq : p + (-1) = q), (mappingCone.inl S.f).v p q hpq ≫ t.f q =
+    (t : _root_.CochainComplex.mappingCone S.f ⟶ S.X₁⟦(1 : ℤ)⟧)
+    (ht₁ : ∀ (p q : ℤ) (hpq : p + (-1) = q), (_root_.CochainComplex.mappingCone.inl S.f).v p q hpq ≫ t.f q =
       -(S.X₁.shiftFunctorObjXIso 1 q p (by omega)).inv)
-    (ht₂ : mappingCone.inr S.f ≫ t = 0) :
-    Homotopy (descHom S ≫ homOfDegreewiseSplit S σ) t := by
-  refine mappingCone.descHomotopy _ _ _ 0 (retractionCochain S σ) ?_ ?_
+    (ht₂ : _root_.CochainComplex.mappingCone.inr S.f ≫ t = 0) :
+    Homotopy (descHom S ≫ _root_.CochainComplex.homOfDegreewiseSplit S σ) t := by
+  refine _root_.CochainComplex.mappingCone.descHomotopy _ _ _ 0 (retractionCochain S σ) ?_ ?_
   · ext p q hpq
     obtain rfl : p = q + 1 := by omega
     have h := (σ (q + 1)).f_r
     dsimp at h
-    simp [retractionCochain_v, ht₁, h, shiftFunctorObjXIso, descHom]
+    simp [retractionCochain_v, ht₁, h, _root_.CochainComplex.shiftFunctorObjXIso, descHom]
   · ext p
     have h2 := HomologicalComplex.congr_hom ht₂ p
     simp only [Cochain.add_v, Cochain.ofHom_v]
@@ -774,7 +782,7 @@ private noncomputable def homotopyDescCompHomOfDegreewiseSplit
     dsimp at hg h2 ⊢
     have hf := (σ (p + 1)).f_r
     dsimp at hf
-    simp [retractionCochain_v, cocycleOfDegreewiseSplit, h2, reassoc_of% hg,
+    simp [retractionCochain_v, _root_.CochainComplex.cocycleOfDegreewiseSplit, h2, reassoc_of% hg,
       Preadditive.sub_comp, S.f.comm_assoc, hf, descHom]
     abel
 
@@ -782,7 +790,7 @@ private noncomputable def homotopyDescCompHomOfDegreewiseSplit
 associated to a termwise split short exact sequence `S`, which is the identity on `S.X₁` and on
 `S.X₂` and is the canonical morphism `C(S.f) ⟶ S.X₃` in the third position. -/
 private noncomputable def trianglehHom :
-    mappingCone.triangleh S.f ⟶ trianglehOfDegreewiseSplit S σ :=
+    _root_.CochainComplex.mappingCone.triangleh S.f ⟶ _root_.CochainComplex.trianglehOfDegreewiseSplit S σ :=
   Triangle.homMk _ _ (𝟙 ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj S.X₁))
     (𝟙 ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj S.X₂))
     ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).map (descHom S))
@@ -791,22 +799,22 @@ private noncomputable def trianglehHom :
         𝟙 _ ≫ (HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).map S.f
       rw [comp_id, id_comp])
     (by
-      change (HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).map (mappingCone.inr S.f) ≫
+      change (HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).map (_root_.CochainComplex.mappingCone.inr S.f) ≫
           (HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).map (descHom S) =
         𝟙 _ ≫ (HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).map S.g
-      rw [id_comp, ← CategoryTheory.Functor.map_comp, descHom, mappingCone.inr_desc])
+      rw [id_comp, ← CategoryTheory.Functor.map_comp, descHom, _root_.CochainComplex.mappingCone.inr_desc])
     (by
       have h := HomotopyCategory.eq_of_homotopy _ _
-        (homotopyDescCompHomOfDegreewiseSplit S σ (mappingCone.triangle S.f).mor₃
-          (mappingCone.inl_v_triangle_mor₃_f S.f) (mappingCone.inr_triangleδ S.f))
+        (homotopyDescCompHomOfDegreewiseSplit S σ (_root_.CochainComplex.mappingCone.triangle S.f).mor₃
+          (_root_.CochainComplex.mappingCone.inl_v_triangle_mor₃_f S.f) (_root_.CochainComplex.mappingCone.inr_triangleδ S.f))
       change ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).map
-            (mappingCone.triangle S.f).mor₃ ≫
+            (_root_.CochainComplex.mappingCone.triangle S.f).mor₃ ≫
           ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).commShiftIso
             (1 : ℤ)).hom.app S.X₁) ≫
           (CategoryTheory.shiftFunctor (HomotopyCategory 𝒜 (ComplexShape.up ℤ)) (1 : ℤ)).map (𝟙 _) =
         (HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).map (descHom S) ≫
           ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).map
-              (homOfDegreewiseSplit S σ) ≫
+              (_root_.CochainComplex.homOfDegreewiseSplit S σ) ≫
             ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).commShiftIso
               (1 : ℤ)).hom.app S.X₁)
       rw [CategoryTheory.Functor.map_id, ← assoc, ← CategoryTheory.Functor.map_comp, h]
@@ -817,7 +825,7 @@ variable [HasZeroObject 𝒜]
 private lemma isIso_trianglehHom_hom₃ : IsIso (trianglehHom S σ).hom₃ :=
   Pretriangulated.isIso₃_of_isIso₁₂ (trianglehHom S σ)
     (HomotopyCategory.mappingCone_triangleh_distinguished S.f)
-    (trianglehOfDegreewiseSplit_distinguished S σ)
+    (_root_.CochainComplex.trianglehOfDegreewiseSplit_distinguished S σ)
     (by
       change IsIso (𝟙 ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj S.X₁))
       infer_instance)
@@ -830,7 +838,7 @@ complexes is isomorphic, in `K(𝒜)`, to the triangle associated to the sequenc
 isomorphism which is the identity on the two first objects. -/
 @[sga "4 XVII 1.1.1" "Forward clause"]
 private noncomputable def trianglehIso :
-    mappingCone.triangleh S.f ≅ trianglehOfDegreewiseSplit S σ :=
+    _root_.CochainComplex.mappingCone.triangleh S.f ≅ _root_.CochainComplex.trianglehOfDegreewiseSplit S σ :=
   Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _)
     (@asIso _ _ _ _ (trianglehHom S σ).hom₃ (isIso_trianglehHom_hom₃ S σ))
     (trianglehHom S σ).comm₁ (trianglehHom S σ).comm₂ (trianglehHom S σ).comm₃
@@ -919,10 +927,10 @@ public noncomputable def twistSplitting (n : ℤ) :
 `0 → A^• → twist φ → C^• → 0` is `φ`. -/
 @[sga "4½ Etat_0 1.2.4" "special case"]
 public lemma homOfDegreewiseSplit_twistSplitting :
-    homOfDegreewiseSplit (twistShortComplex φ) (twistSplitting φ) = φ := by
+    _root_.CochainComplex.homOfDegreewiseSplit (twistShortComplex φ) (twistSplitting φ) = φ := by
   ext n
-  rw [homOfDegreewiseSplit_f]
-  simp [cocycleOfDegreewiseSplit, twistSplitting]
+  rw [_root_.CochainComplex.homOfDegreewiseSplit_f]
+  simp [_root_.CochainComplex.cocycleOfDegreewiseSplit, twistSplitting]
 
 end Twist
 
@@ -945,26 +953,26 @@ public theorem exists_triangleh_iso_trianglehOfDegreewiseSplit_and_exists_iso_tr
     {𝒜 : Type*} [Category 𝒜] [Preadditive 𝒜] [HasZeroObject 𝒜] [HasBinaryBiproducts 𝒜] :
     (∀ (S : ShortComplex (CochainComplex 𝒜 ℤ))
         (σ : ∀ n, (S.map (eval 𝒜 (ComplexShape.up ℤ) n)).Splitting),
-        ∃ e : mappingCone.triangleh S.f ≅ trianglehOfDegreewiseSplit S σ,
+        ∃ e : _root_.CochainComplex.mappingCone.triangleh S.f ≅ _root_.CochainComplex.trianglehOfDegreewiseSplit S σ,
           e.hom.hom₁ = 𝟙 ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj S.X₁) ∧
             e.hom.hom₂ = 𝟙 ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj S.X₂) ∧
             e.hom.hom₃ = (HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).map
-              (mappingCone.desc S.f 0 S.g (by simp))) ∧
+              (_root_.CochainComplex.mappingCone.desc S.f 0 S.g (by simp))) ∧
       ∀ {K L : CochainComplex 𝒜 ℤ} (f : K ⟶ L),
         ∃ (L' M : CochainComplex 𝒜 ℤ) (f' : K ⟶ L') (g : L' ⟶ M) (w : f' ≫ g = 0)
           (σ : ∀ n, ((ShortComplex.mk f' g w).map (eval 𝒜 (ComplexShape.up ℤ) n)).Splitting)
-          (e : trianglehOfDegreewiseSplit (ShortComplex.mk f' g w) σ ≅ mappingCone.triangleh f),
+          (e : _root_.CochainComplex.trianglehOfDegreewiseSplit (ShortComplex.mk f' g w) σ ≅ _root_.CochainComplex.mappingCone.triangleh f),
           e.hom.hom₁ = 𝟙 ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj K) := by
   constructor
   · exact fun S σ => ⟨trianglehIso S σ, rfl, rfl, rfl⟩
   · intro K L f
-    set φ : mappingCone f ⟶ K⟦(1 : ℤ)⟧ := (mappingCone.triangle f).mor₃ with hφ
+    set φ : _root_.CochainComplex.mappingCone f ⟶ K⟦(1 : ℤ)⟧ := (_root_.CochainComplex.mappingCone.triangle f).mor₃ with hφ
     have hcomm : ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).map
-            (homOfDegreewiseSplit (twistShortComplex φ) (twistSplitting φ)) ≫
+            (_root_.CochainComplex.homOfDegreewiseSplit (twistShortComplex φ) (twistSplitting φ)) ≫
           ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).commShiftIso (1 : ℤ)).hom.app K) ≫
           (CategoryTheory.shiftFunctor (HomotopyCategory 𝒜 (ComplexShape.up ℤ)) (1 : ℤ)).map
             (𝟙 ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj K)) =
-        𝟙 ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj (mappingCone f)) ≫
+        𝟙 ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj (_root_.CochainComplex.mappingCone f)) ≫
           ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).map φ ≫
             ((HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).commShiftIso
               (1 : ℤ)).hom.app K) := by
@@ -972,18 +980,18 @@ public theorem exists_triangleh_iso_trianglehOfDegreewiseSplit_and_exists_iso_tr
         homOfDegreewiseSplit_twistSplitting]
       exact Category.comp_id _
     obtain ⟨β, h₁, h₂⟩ := complete_distinguished_triangle_morphism₂
-      (trianglehOfDegreewiseSplit (twistShortComplex φ) (twistSplitting φ))
-      (mappingCone.triangleh f)
-      (trianglehOfDegreewiseSplit_distinguished (twistShortComplex φ) (twistSplitting φ))
+      (_root_.CochainComplex.trianglehOfDegreewiseSplit (twistShortComplex φ) (twistSplitting φ))
+      (_root_.CochainComplex.mappingCone.triangleh f)
+      (_root_.CochainComplex.trianglehOfDegreewiseSplit_distinguished (twistShortComplex φ) (twistSplitting φ))
       (HomotopyCategory.mappingCone_triangleh_distinguished f) (𝟙 _) (𝟙 _) hcomm
     have hβ : IsIso β :=
       Pretriangulated.isIso₂_of_isIso₁₃
-        (Triangle.homMk (trianglehOfDegreewiseSplit (twistShortComplex φ) (twistSplitting φ))
-          (mappingCone.triangleh f) (𝟙 _) β (𝟙 _) h₁ h₂ hcomm)
-        (trianglehOfDegreewiseSplit_distinguished (twistShortComplex φ) (twistSplitting φ))
+        (Triangle.homMk (_root_.CochainComplex.trianglehOfDegreewiseSplit (twistShortComplex φ) (twistSplitting φ))
+          (_root_.CochainComplex.mappingCone.triangleh f) (𝟙 _) β (𝟙 _) h₁ h₂ hcomm)
+        (_root_.CochainComplex.trianglehOfDegreewiseSplit_distinguished (twistShortComplex φ) (twistSplitting φ))
         (HomotopyCategory.mappingCone_triangleh_distinguished f)
         (by exact IsIso.id _) (by exact IsIso.id _)
-    exact ⟨twist φ, mappingCone f, twistι φ, twistπ φ, twistι_comp_twistπ φ, twistSplitting φ,
+    exact ⟨twist φ, _root_.CochainComplex.mappingCone f, twistι φ, twistπ φ, twistι_comp_twistπ φ, twistSplitting φ,
       Triangle.isoMk _ _ (Iso.refl _) (@asIso _ _ _ _ β hβ) (Iso.refl _) h₁ h₂ hcomm, rfl⟩
 
 section InvRotate
@@ -998,10 +1006,10 @@ variable {K₁ L₁ K₂ L₂ : CochainComplex 𝒜 ℤ} (φ₁ : K₁ ⟶ L₁)
 isomorphism as soon as `a` and `b` are: its inverse is the morphism induced by the inverse
 square. -/
 private lemma isIso_mappingCone_map {a : K₁ ⟶ K₂} {b : L₁ ⟶ L₂} [IsIso a] [IsIso b]
-    (comm : φ₁ ≫ b = a ≫ φ₂) : IsIso (mappingCone.map φ₁ φ₂ a b comm) := by
-  refine ⟨mappingCone.map φ₂ φ₁ (inv a) (inv b) (by
+    (comm : φ₁ ≫ b = a ≫ φ₂) : IsIso (_root_.CochainComplex.mappingCone.map φ₁ φ₂ a b comm) := by
+  refine ⟨_root_.CochainComplex.mappingCone.map φ₂ φ₁ (inv a) (inv b) (by
     rw [IsIso.comp_inv_eq, assoc, comm, IsIso.inv_hom_id_assoc]), ?_, ?_⟩ <;>
-      rw [← mappingCone.map_comp] <;> simp [mappingCone.map_id]
+      rw [← _root_.CochainComplex.mappingCone.map_comp] <;> simp [_root_.CochainComplex.mappingCone.map_id]
 
 /-- A commutative square of isomorphisms `a : K₁ ≅ K₂`, `b : L₁ ≅ L₂` between `φ₁ : K₁ ⟶ L₁` and
 `φ₂ : K₂ ⟶ L₂` induces an isomorphism of cone triangles
@@ -1010,19 +1018,19 @@ private lemma isIso_mappingCone_map {a : K₁ ⟶ K₂} {b : L₁ ⟶ L₂} [IsI
 themselves. -/
 private noncomputable def mappingConeTriangleIsoOfSquare (a : K₁ ≅ K₂) (b : L₁ ≅ L₂)
     (comm : φ₁ ≫ b.hom = a.hom ≫ φ₂) :
-    mappingCone.triangle φ₁ ≅ mappingCone.triangle φ₂ :=
-  have : IsIso (mappingCone.triangleMap φ₁ φ₂ a.hom b.hom comm) :=
+    _root_.CochainComplex.mappingCone.triangle φ₁ ≅ _root_.CochainComplex.mappingCone.triangle φ₂ :=
+  have : IsIso (_root_.CochainComplex.mappingCone.triangleMap φ₁ φ₂ a.hom b.hom comm) :=
     Triangle.isIso_of_isIsos _ (by exact inferInstanceAs (IsIso a.hom))
       (by exact inferInstanceAs (IsIso b.hom)) (by exact isIso_mappingCone_map φ₁ φ₂ comm)
-  asIso (mappingCone.triangleMap φ₁ φ₂ a.hom b.hom comm)
+  asIso (_root_.CochainComplex.mappingCone.triangleMap φ₁ φ₂ a.hom b.hom comm)
 
 /-- If a triangle of cochain complexes is isomorphic to the cone triangle of *some* morphism, then
 it is isomorphic to the cone triangle of its own first map, by an isomorphism which is the
 identity in positions `1` and `2`. -/
 private lemma exists_iso_mappingCone_triangle_mor₁_of_iso
     {T : Triangle (CochainComplex 𝒜 ℤ)} {K L : CochainComplex 𝒜 ℤ} {ψ : K ⟶ L}
-    (E : T ≅ mappingCone.triangle ψ) :
-    ∃ e : T ≅ mappingCone.triangle T.mor₁,
+    (E : T ≅ _root_.CochainComplex.mappingCone.triangle ψ) :
+    ∃ e : T ≅ _root_.CochainComplex.mappingCone.triangle T.mor₁,
       e.hom.hom₁ = 𝟙 T.obj₁ ∧ e.hom.hom₂ = 𝟙 T.obj₂ :=
   ⟨E ≪≫ mappingConeTriangleIsoOfSquare ψ T.mor₁ (Triangle.π₁.mapIso E).symm
       (Triangle.π₂.mapIso E).symm E.inv.comm₁,
@@ -1035,12 +1043,12 @@ the cone triangle of `δ⟦-1⟧`, where `δ = CochainComplex.homOfDegreewiseSpl
 private noncomputable def triangleOfDegreewiseSplitInvRotateIso
     (S : ShortComplex (CochainComplex 𝒜 ℤ))
     (σ : ∀ n, (S.map (eval 𝒜 (ComplexShape.up ℤ) n)).Splitting) :
-    (triangleOfDegreewiseSplit S σ).invRotate ≅
-      mappingCone.triangle ((homOfDegreewiseSplit S σ)⟦(-1 : ℤ)⟧') :=
+    (_root_.CochainComplex.triangleOfDegreewiseSplit S σ).invRotate ≅
+      _root_.CochainComplex.mappingCone.triangle ((_root_.CochainComplex.homOfDegreewiseSplit S σ)⟦(-1 : ℤ)⟧') :=
   (invRotateIsoRotateRotateShiftFunctorNegOne (CochainComplex 𝒜 ℤ)).app _ ≪≫
     (Triangle.shiftFunctor (CochainComplex 𝒜 ℤ) (-1)).mapIso
-      (triangleOfDegreewiseSplitRotateRotateIso S σ) ≪≫
-    mappingCone.shiftTriangleIso (homOfDegreewiseSplit S σ) (-1)
+      (_root_.CochainComplex.triangleOfDegreewiseSplitRotateRotateIso S σ) ≪≫
+    _root_.CochainComplex.mappingCone.shiftTriangleIso (_root_.CochainComplex.homOfDegreewiseSplit S σ) (-1)
 
 /-- Let `𝒜` be an additive category and let `S` be a termwise split short exact sequence of
 cochain complexes of `𝒜`, split by `σ`, with associated triangle
@@ -1053,9 +1061,9 @@ map. -/
 public theorem exists_triangleOfDegreewiseSplit_invRotate_iso_mappingCone_triangle
     (S : ShortComplex (CochainComplex 𝒜 ℤ))
     (σ : ∀ n, (S.map (eval 𝒜 (ComplexShape.up ℤ) n)).Splitting) :
-    ∃ e : (triangleOfDegreewiseSplit S σ).invRotate ≅
-        mappingCone.triangle (triangleOfDegreewiseSplit S σ).invRotate.mor₁,
-      e.hom.hom₁ = 𝟙 ((triangleOfDegreewiseSplit S σ).invRotate.obj₁) ∧
+    ∃ e : (_root_.CochainComplex.triangleOfDegreewiseSplit S σ).invRotate ≅
+        _root_.CochainComplex.mappingCone.triangle (_root_.CochainComplex.triangleOfDegreewiseSplit S σ).invRotate.mor₁,
+      e.hom.hom₁ = 𝟙 ((_root_.CochainComplex.triangleOfDegreewiseSplit S σ).invRotate.obj₁) ∧
         e.hom.hom₂ = 𝟙 S.X₁ :=
   exists_iso_mappingCone_triangle_mor₁_of_iso (triangleOfDegreewiseSplitInvRotateIso S σ)
 
@@ -1069,7 +1077,7 @@ section
 
 @[expose] public section
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 variable {𝒜 : Type*} [Category 𝒜] [Preadditive 𝒜]
 
@@ -1138,7 +1146,7 @@ section
 
 /-! ### Independence of the triangle of a termwise split sequence from the splittings -/
 
-open CategoryTheory CategoryTheory.Pretriangulated CochainComplex
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Pretriangulated CochainComplex _root_.CochainComplex
 
 /-- The triangles in `K(𝒜)` attached to two families of degreewise splittings of a short complex
 `S` of cochain complexes are equal. -/
@@ -1176,7 +1184,7 @@ section
 
 @[expose] public section
 
-open CategoryTheory CochainComplex Limits Pretriangulated
+open CategoryTheory _root_.CategoryTheory CochainComplex _root_.CochainComplex Limits Pretriangulated
 
 variable {C : Type*} [Category C] [Preadditive C] [HasBinaryBiproducts C]
 
@@ -1281,7 +1289,7 @@ is built by `CochainComplex.mappingCocone.lift`, and its two components are read
 `pShift g` is `-mappingCocone.fst g` (`pShift_eq_homOf_leftShift_fst`).
 -/
 
-open CategoryTheory CochainComplex Limits Pretriangulated
+open CategoryTheory _root_.CategoryTheory CochainComplex _root_.CochainComplex Limits Pretriangulated
 
 /-- The shifted projection `pShift g : C(g)[-1] ⟶ L` is the morphism attached to the `1`-cocycle
 `mappingCone.fst g` shifted by `-1`; equivalently, it is `-mappingCocone.fst g`. -/
@@ -1375,7 +1383,7 @@ section ConeHomology
 
 variable {C : Type*} [Category C] [Abelian C] {L M : CochainComplex C ℤ}
 
-open HomotopyCategory
+open HomotopyCategory _root_.HomotopyCategory
 
 /-- The identification `Hᵐ(C(g)[-1]) ≅ Hⁿ(C(g))`, for `-1 + m = n`. -/
 noncomputable abbrev shiftedMappingConeHomologyIso (g : L ⟶ M) (m n : ℤ) (hn : -1 + m = n) :
@@ -1628,3 +1636,4 @@ end CochainComplex
 end
 
 end
+end Stacks

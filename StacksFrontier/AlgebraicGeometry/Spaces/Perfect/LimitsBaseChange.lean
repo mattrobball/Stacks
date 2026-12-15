@@ -35,16 +35,18 @@ This file constructs that system as a descent situation.
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.DescentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- The stages at or beyond the chosen index are directed. -/
@@ -130,12 +132,12 @@ def restrictTo : DescentSituation B S hS hZ {i : I // D.base ≤ i} :=
 /-- The stages of the restricted situation are the fibre products `X_i ×_{X₀} U₀`. -/
 theorem restrictTo_system_obj (i : {i : I // D.base ≤ i}) :
     (D.restrictTo hU₀ hU₀qc hU₀qs u).system.obj (op i) =
-      pullback (D.system.map (homOfLE i.property).op) u := rfl
+      Limits.pullback (D.system.map (homOfLE i.property).op) u := rfl
 
 /-- The limit of the restricted situation is the fibre product `X ×_{X₀} U₀`. -/
 theorem restrictTo_limitCone_pt :
     (D.restrictTo hU₀ hU₀qc hU₀qs u).limitCone.pt =
-      pullback (D.limitCone.π.app (op D.base)) u := rfl
+      Limits.pullback (D.limitCone.π.app (op D.base)) u := rfl
 
 /-- The chosen index of the restricted situation is the chosen index. -/
 theorem restrictTo_base : (D.restrictTo hU₀ hU₀qc hU₀qs u).base = ⟨D.base, le_rfl⟩ := rfl
@@ -143,3 +145,4 @@ theorem restrictTo_base : (D.restrictTo hU₀ hU₀qc hU₀qs u).base = ⟨D.bas
 end AlgebraicGeometry.Space.DescentSituation
 
 end
+end Stacks

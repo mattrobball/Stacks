@@ -190,7 +190,7 @@ which needs both, belongs in a module of its own.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedPushforwardAssociativity (derivedPushforwardIdIso
   derivedPullbackIdIso)
@@ -263,7 +263,7 @@ private theorem hasRightDerivedFunctor_of_exists_kInjective {X : RingedSpace.{u,
     (F : HomotopyCategory (SheafOfModules.{u} (structureSheafRing X)) (.up ℤ) ⥤ H) :
     F.HasRightDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X)) (.up ℤ)) :=
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, u + 1, u + 1, u + 1, u + 1, u + 1} F (exists_quasiIso_isKInjective X)).1
   Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor _ _
 
@@ -606,7 +606,7 @@ end CoverInduction
 
 section MayerVietoris
 
-open CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory.Pretriangulated TopologicalSpace
 open Stacks.Cohomology.RelativeMayerVietoris
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) (U : Opens X)
@@ -681,7 +681,7 @@ notes. -/
 
 section Transport
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 open Stacks.CategoryTheory.ComponentwiseInvertibility (isIso_app_middle_of_all_shifts)
 
 attribute [local instance] derivedPushforwardCommShift derivedPushforward_isTriangulated

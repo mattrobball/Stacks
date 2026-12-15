@@ -38,7 +38,7 @@ either the generic point of its fibre (`𝔭 = 𝔭*`) or a closed point of it.
 
 namespace Stacks.DegreeOneUnitAway
 
-open HomogeneousLocalization Stacks.GradedLocalization TensorProduct IsLocalRing
+open _root_.HomogeneousLocalization Stacks.GradedLocalization _root_.TensorProduct _root_.IsLocalRing
 
 universe u v
 

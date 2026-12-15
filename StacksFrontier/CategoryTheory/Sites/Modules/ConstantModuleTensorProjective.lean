@@ -33,7 +33,7 @@ namespace Stacks.ConstantModuleTensor
 variable {C : Type u₁} [Category.{v₁} C] (J : GrothendieckTopology C)
 
 /-- A retract of a sheaf of types is a sheaf. -/
-theorem _root_.CategoryTheory.Presieve.isSheaf_of_retract {P G : Cᵒᵖ ⥤ Type t} (i : P ⟶ G)
+theorem _root_.Stacks.CategoryTheory.Presieve.isSheaf_of_retract {P G : Cᵒᵖ ⥤ Type t} (i : P ⟶ G)
     (r : G ⟶ P) (h : i ≫ r = 𝟙 P) (hG : Presieve.IsSheaf J G) : Presieve.IsSheaf J P := by
   intro X S hS x hx
   obtain ⟨t, ht, -⟩ := hG S hS (x.map i) (hx.map i)
@@ -50,7 +50,7 @@ variable (Λ : Type w) [CommRing Λ]
 /-- A retract of a sheaf of `Λ`-modules is a sheaf. -/
 theorem isSheaf_of_retract {P G : Cᵒᵖ ⥤ ModuleCat.{w} Λ} (i : P ⟶ G) (r : G ⟶ P)
     (h : i ≫ r = 𝟙 P) (hG : Presheaf.IsSheaf J G) : Presheaf.IsSheaf J P := fun E =>
-  Presieve.isSheaf_of_retract J (Functor.whiskerRight i (coyoneda.obj (op E)))
+  CategoryTheory.Presieve.isSheaf_of_retract J (Functor.whiskerRight i (coyoneda.obj (op E)))
     (Functor.whiskerRight r (coyoneda.obj (op E)))
     (by rw [← Functor.whiskerRight_comp, h, Functor.whiskerRight_id']) (hG E)
 

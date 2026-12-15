@@ -41,7 +41,7 @@ namespace Algebra.Etale
 /-- **An étale algebra is presented by as many equations as variables.** An étale `R`-algebra
 `S` is isomorphic to `R[x₁, …, x_n]/(P₁, …, P_n)` for some `n` and polynomials `Pⱼ`: a submersive
 presentation of relative dimension `0` (Stacks 00U9) has as many relations as variables. -/
-theorem exists_algEquiv_quotient_span_range (R S : Type u) [CommRing R] [CommRing S]
+theorem _root_.Stacks.Algebra.Etale.exists_algEquiv_quotient_span_range (R S : Type u) [CommRing R] [CommRing S]
     [Algebra R S] [Algebra.Etale R S] :
     ∃ (n : ℕ) (P : Fin n → MvPolynomial (Fin n) R),
       Nonempty (S ≃ₐ[R] MvPolynomial (Fin n) R ⧸ Ideal.span (Set.range P)) := by
@@ -61,7 +61,7 @@ theorem exists_algEquiv_quotient_span_range (R S : Type u) [CommRing R] [CommRin
 `A[x₁, …, x_n]/(P₁, …, P_n)` is étale over `A`, then for every ring map `κ : A → R` the quotient
 `R[x₁, …, x_n]/(κ P₁, …, κ P_n)` is étale over `R`: it is the base change, presented by the base
 change of the naive presentation. -/
-theorem quotient_span_range_map {A R : Type u} [CommRing A] [CommRing R] (κ : A →+* R) {n : ℕ}
+theorem _root_.Stacks.Algebra.Etale.quotient_span_range_map {A R : Type u} [CommRing A] [CommRing R] (κ : A →+* R) {n : ℕ}
     (P : Fin n → MvPolynomial (Fin n) A)
     [Algebra.Etale A (MvPolynomial (Fin n) A ⧸ Ideal.span (Set.range P))] :
     Algebra.Etale R (MvPolynomial (Fin n) R ⧸

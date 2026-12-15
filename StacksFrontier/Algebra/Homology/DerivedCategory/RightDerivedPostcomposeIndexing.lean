@@ -115,8 +115,8 @@ out of a right derived functor is, at an object, the comparison
 injective resolution: the reassociation of the two functors on homotopy categories that the
 definition composes it with has identity components. -/
 lemma rightDerivedCompIso_hom_app (n : ℕ) (X : C) :
-    (F.rightDerivedCompIso G n).hom.app X =
-      (G.mapHomotopyCategoryHomologyIso (ComplexShape.up ℕ) n).hom.app
+    ((CategoryTheory.Functor.rightDerivedCompIso F G n)).hom.app X =
+      ((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso G (ComplexShape.up ℕ) n)).hom.app
         ((F.mapHomotopyCategory (ComplexShape.up ℕ)).obj ((injectiveResolutions C).obj X)) := by
   have h0 : (F.mapHomotopyCategoryCompIso (Iso.refl (F ⋙ G)) (ComplexShape.up ℕ)).inv.app
       ((injectiveResolutions C).obj X) = 𝟙 _ := rfl
@@ -126,7 +126,7 @@ lemma rightDerivedCompIso_hom_app (n : ℕ) (X : C) :
     (congrArg (HomotopyCategory.homologyFunctor D' (ComplexShape.up ℕ) n).map h0).trans
       ((HomotopyCategory.homologyFunctor D' (ComplexShape.up ℕ) n).map_id _)
   exact (congrArg (fun w => w ≫
-      (G.mapHomotopyCategoryHomologyIso (ComplexShape.up ℕ) n).hom.app
+      ((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso G (ComplexShape.up ℕ) n)).hom.app
         ((F.mapHomotopyCategory (ComplexShape.up ℕ)).obj
           ((injectiveResolutions C).obj X))) h1).trans (Category.id_comp _)
 
@@ -146,12 +146,12 @@ enough injectives and additive `G : ℬ ⥤ 𝒞` preserving homology, the compo
 `R ⁿ(F ⋙ G)(X) ≅ G(R ⁿF(X)) ≅ G(H ⁿ(F(I))) ≅ H ⁿ(G(F(I)))`, where `I` is the chosen injective
 resolution of `X` extended by zero, is the comparison `rightDerivedIsoRes` for `F ⋙ G`. -/
 theorem rightDerivedCompIso_hom_app_comp_rightDerivedIsoRes (n : ℕ) (X : C) :
-    (F.rightDerivedCompIso G n).hom.app X ≫
+    ((CategoryTheory.Functor.rightDerivedCompIso F G n)).hom.app X ≫
         G.map ((rightDerivedIsoRes F n).hom.app X) ≫
-          (G.mapHomotopyCategoryHomologyIso (ComplexShape.up ℤ) (n : ℤ)).inv.app
+          ((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso G (ComplexShape.up ℤ) (n : ℤ))).inv.app
             ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj (resH.obj X)) =
       (rightDerivedIsoRes (F ⋙ G) n).hom.app X := by
-  have hnat := (G.mapHomotopyCategoryHomologyIso (ComplexShape.up ℤ) (n : ℤ)).inv.naturality
+  have hnat := ((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso G (ComplexShape.up ℤ) (n : ℤ))).inv.naturality
     ((mapExtendHomotopyNatIso F embeddingUpNat).hom.app ((injectiveResolutions C).obj X))
   have hF := extendMapHomologyIso_hom F (injectiveResolution X).cocomplex n
   have hG := (extendMapHomologyIso_hom G

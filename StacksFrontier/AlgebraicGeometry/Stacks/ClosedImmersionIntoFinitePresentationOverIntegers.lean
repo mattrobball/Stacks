@@ -26,24 +26,26 @@ and the closed immersion.
 * [Stacks Project, Tag 0CQ1](https://stacks.math.columbia.edu/tag/0CQ1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Space.NoetherianApproximation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
-  {Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+  {Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
 
 /-- **A Noetherian approximation over `Spec ℤ` is a Noetherian limit system**: its stages are
 quasi-separated and of finite type over `Spec ℤ`, hence Noetherian, and the approximated space is
 the point of the limit cone. -/
-noncomputable def toNoetherianLimitSystem (A : NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ Y)
-    (hY : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Y) :
+noncomputable def toNoetherianLimitSystem (A : NoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Y)
+    (hY : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y) :
     letI := A.preorder; letI := A.nonempty; letI := A.isDirected
-    NoetherianLimitSystem B (⊤_ Scheme.{u}) hZ hZ A.I :=
+    NoetherianLimitSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ A.I :=
   letI := A.preorder; letI := A.nonempty; letI := A.isDirected
   { system := A.diagram
     system_isAlgebraicSpace := fun i => A.isAlgebraicSpace (op i)
@@ -58,10 +60,11 @@ noncomputable def toNoetherianLimitSystem (A : NoetherianApproximation B (⊤_ S
 end AlgebraicGeometry.Space.NoetherianApproximation
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
-variable {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 0CQ1 over `Spec ℤ`**, granted the held statements its proof cites: absolute
 Noetherian approximation (`h07SU`, Stacks 07SU), which is also the one input of the staged
@@ -71,26 +74,26 @@ quasi-separated 1-morphism of finite type into `Y` has quasi-compact source). Th
 1-morphism of finite presentation `f' : 𝒳' ⟶ Y` and a closed immersion `i : 𝒳 ⟶ 𝒳'` with
 `i ≫ f' ≅ f`. -/
 theorem exists_finitePresentation_closedImmersion_overIntegers
-    (Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
-    (hY : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Y)
-    (𝒳 : AlgebraicStacks.{u, w} B (⊤_ Scheme.{u}) hZ)
-    (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B (⊤_ Scheme.{u}) hZ Y hY)
-    (hlft : AlgebraicStacks.IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ f)
-    (h𝒳qc : IsQuasiCompactStack.{u, w} B (⊤_ Scheme.{u}) hZ 𝒳.val 𝒳.property)
-    (hqs : AlgebraicStacks.IsQuasiSeparated B (⊤_ Scheme.{u}) hZ f)
-    (hYqc : Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Y)
-    (hYqs : Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Y)
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) B.contains_terminal
+    (Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    (hY : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y)
+    (𝒳 : AlgebraicStacks.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y hY)
+    (hlft : AlgebraicStacks.IsLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f)
+    (h𝒳qc : IsQuasiCompactStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒳.val 𝒳.property)
+    (hqs : AlgebraicStacks.IsQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f)
+    (hYqc : Space.IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y)
+    (hYqs : Space.IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Y)
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        Space.IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        Space.IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
           B.contains_terminal Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
-    ∃ (𝒳' : AlgebraicStacks.{u, w} B (⊤_ Scheme.{u}) hZ)
-      (f' : 𝒳' ⟶ algebraicSpaceStack.{u, w} B (⊤_ Scheme.{u}) hZ Y hY)
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
+    ∃ (𝒳' : AlgebraicStacks.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+      (f' : 𝒳' ⟶ algebraicSpaceStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y hY)
       (i : 𝒳 ⟶ 𝒳'),
-      AlgebraicStacks.IsFinitePresentation B (⊤_ Scheme.{u}) hZ f' ∧
-        AlgebraicStacks.IsClosedImmersion B (⊤_ Scheme.{u}) hZ i ∧
+      AlgebraicStacks.IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f' ∧
+        AlgebraicStacks.IsClosedImmersion B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ i ∧
           Nonempty (i ≫ f' ≅ f) := by
   obtain ⟨A⟩ := h07SU Y hY hYqc hYqs
   let := A.preorder
@@ -105,3 +108,4 @@ theorem exists_finitePresentation_closedImmersion_overIntegers
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

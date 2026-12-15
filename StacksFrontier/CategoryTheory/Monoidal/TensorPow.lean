@@ -15,11 +15,13 @@ The tensor power `X^{⊗ n}` of an object `X` of a monoidal category, with `X^{�
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 namespace CategoryTheory.MonoidalCategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
-variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C]
 
 /-- The tensor power `X^{⊗ n}` of an object of a monoidal category: `X^{⊗ 0} = 𝟙` and
 `X^{⊗ (n + 1)} = X^{⊗ n} ⊗ X`. -/
@@ -38,3 +40,4 @@ theorem tensorPow_succ (X : C) (n : ℕ) : tensorPow X (n + 1) = tensorPow X n �
   rfl
 
 end CategoryTheory.MonoidalCategory
+end Stacks

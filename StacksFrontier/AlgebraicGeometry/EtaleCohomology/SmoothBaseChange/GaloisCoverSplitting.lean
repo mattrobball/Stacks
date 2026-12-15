@@ -41,27 +41,27 @@ namespace Stacks.EtaleCohomology
 variable {Y Y' : Scheme.{u}}
 
 /-- The fibre projection of a base-changed finite étale cover is compatible with maps. -/
-theorem finiteEtaleFiberProjection_map (g : Y' ⟶ Y) (y : GeometricPoint Y')
-    {V W : FiniteEtaleOver Y} (φ : V ⟶ W)
-    (a : finiteEtaleFiber y ((finiteEtaleBaseChange g).obj V)) :
-    finiteEtaleFiberProjection g y W
-        ((finiteEtaleFiberFunctor y).map ((finiteEtaleBaseChange g).map φ) a) =
-      (finiteEtaleFiberFunctor (y.map g)).map φ (finiteEtaleFiberProjection g y V a) :=
+theorem finiteEtaleFiberProjection_map (g : Y' ⟶ Y) (y : AlgebraicGeometry.GeometricPoint Y')
+    {V W : AlgebraicGeometry.FiniteEtaleOver Y} (φ : V ⟶ W)
+    (a : AlgebraicGeometry.finiteEtaleFiber y ((AlgebraicGeometry.finiteEtaleBaseChange g).obj V)) :
+    AlgebraicGeometry.finiteEtaleFiberProjection g y W
+        ((AlgebraicGeometry.finiteEtaleFiberFunctor y).map ((AlgebraicGeometry.finiteEtaleBaseChange g).map φ) a) =
+      (AlgebraicGeometry.finiteEtaleFiberFunctor (y.map g)).map φ (AlgebraicGeometry.finiteEtaleFiberProjection g y V a) :=
   Subtype.ext (by
-    change (a.val ≫ ((finiteEtaleBaseChange g).map φ).left) ≫ finiteEtaleBaseChangeProj g W =
-      (a.val ≫ finiteEtaleBaseChangeProj g V) ≫ φ.left
-    rw [Category.assoc, finiteEtaleBaseChangeProj_naturality, Category.assoc])
+    change (a.val ≫ ((AlgebraicGeometry.finiteEtaleBaseChange g).map φ).left) ≫ AlgebraicGeometry.finiteEtaleBaseChangeProj g W =
+      (a.val ≫ AlgebraicGeometry.finiteEtaleBaseChangeProj g V) ≫ φ.left
+    rw [Category.assoc, AlgebraicGeometry.finiteEtaleBaseChangeProj_naturality, Category.assoc])
 
 /-- **A torsor stays a torsor under base change.** If `M` acts on the geometric fibre of `V` at
 the image of `y`, simply transitively, then it acts simply transitively on the geometric fibre at
 `y` of the base change of `V`. -/
-theorem existsUnique_finiteEtaleBaseChange_map {M : Type*} (g : Y' ⟶ Y) (y : GeometricPoint Y')
-    (V : FiniteEtaleOver Y) (α : M → (V ⟶ V))
-    (htors : ∀ a b : finiteEtaleFiber (y.map g) V,
-      ∃! m : M, (finiteEtaleFiberFunctor (y.map g)).map (α m) a = b)
-    (a b : finiteEtaleFiber y ((finiteEtaleBaseChange g).obj V)) :
-    ∃! m : M, (finiteEtaleFiberFunctor y).map ((finiteEtaleBaseChange g).map (α m)) a = b := by
-  let e := finiteEtaleFiberProjectionEquiv g y V
+theorem existsUnique_finiteEtaleBaseChange_map {M : Type*} (g : Y' ⟶ Y) (y : AlgebraicGeometry.GeometricPoint Y')
+    (V : AlgebraicGeometry.FiniteEtaleOver Y) (α : M → (V ⟶ V))
+    (htors : ∀ a b : AlgebraicGeometry.finiteEtaleFiber (y.map g) V,
+      ∃! m : M, (AlgebraicGeometry.finiteEtaleFiberFunctor (y.map g)).map (α m) a = b)
+    (a b : AlgebraicGeometry.finiteEtaleFiber y ((AlgebraicGeometry.finiteEtaleBaseChange g).obj V)) :
+    ∃! m : M, (AlgebraicGeometry.finiteEtaleFiberFunctor y).map ((AlgebraicGeometry.finiteEtaleBaseChange g).map (α m)) a = b := by
+  let e := AlgebraicGeometry.finiteEtaleFiberProjectionEquiv g y V
   obtain ⟨m, hm, huniq⟩ := htors (e a) (e b)
   exact ⟨m, e.injective ((finiteEtaleFiberProjection_map g y (α m) a).trans hm),
     fun m' hm' => huniq m' ((finiteEtaleFiberProjection_map g y (α m') a).symm.trans
@@ -71,49 +71,49 @@ theorem existsUnique_finiteEtaleBaseChange_map {M : Type*} (g : Y' ⟶ Y) (y : G
 scheme, the geometric fibre functor being a fibre functor of a Galois category. -/
 @[sga "1 V 3.7" "more general"]
 theorem isIso_of_bijective_finiteEtaleFiberFunctor_map {S : Scheme.{u}} [ConnectedSpace S]
-    (x : GeometricPoint S) {A B : FiniteEtaleOver S} (φ : A ⟶ B)
-    (h : Function.Bijective ((finiteEtaleFiberFunctor x).map φ)) : IsIso φ := by
-  let : GaloisCategory (FiniteEtaleOver S) :=
-    IsGaloisCategory.toGaloisCategory (finiteEtaleFiberFunctor x)
-  let : IsGaloisCategory (finiteEtaleFiberFintypeFunctor S x ⋙ FintypeCat.incl) :=
-    finiteEtaleFiberFunctor_isGaloisCategory S x
-  let : FiberFunctor (finiteEtaleFiberFintypeFunctor S x) :=
-    IsGaloisCategory.fiberFunctor (finiteEtaleFiberFintypeFunctor S x)
-  have : IsIso (FintypeCat.incl.map ((finiteEtaleFiberFintypeFunctor S x).map φ)) :=
+    (x : AlgebraicGeometry.GeometricPoint S) {A B : AlgebraicGeometry.FiniteEtaleOver S} (φ : A ⟶ B)
+    (h : Function.Bijective ((AlgebraicGeometry.finiteEtaleFiberFunctor x).map φ)) : IsIso φ := by
+  let : GaloisCategory (AlgebraicGeometry.FiniteEtaleOver S) :=
+    CategoryTheory.IsGaloisCategory.toGaloisCategory (AlgebraicGeometry.finiteEtaleFiberFunctor x)
+  let : CategoryTheory.IsGaloisCategory (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor S x ⋙ FintypeCat.incl) :=
+    AlgebraicGeometry.finiteEtaleFiberFunctor_isGaloisCategory S x
+  let : FiberFunctor (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor S x) :=
+    CategoryTheory.IsGaloisCategory.fiberFunctor (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor S x)
+  have : IsIso (FintypeCat.incl.map ((AlgebraicGeometry.finiteEtaleFiberFintypeFunctor S x).map φ)) :=
     (isIso_iff_bijective _).2 h
-  have : IsIso ((finiteEtaleFiberFintypeFunctor S x).map φ) :=
+  have : IsIso ((AlgebraicGeometry.finiteEtaleFiberFintypeFunctor S x).map φ) :=
     isIso_of_fully_faithful FintypeCat.incl _
-  exact isIso_of_reflects_iso φ (finiteEtaleFiberFintypeFunctor S x)
+  exact isIso_of_reflects_iso φ (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor S x)
 
 /-- **A Galois cover with a section over a connected base is split.** Let `A ⟶ Y` be a Galois
 cover of a connected scheme, `S` a connected scheme with a geometric point, and `y : S ⟶ Y` a
 morphism which lifts to `A`. Then `A ×_Y S` is a finite disjoint union of copies of `S`. -/
 theorem isSplitOver_of_isGaloisCover {S : Scheme.{u}} [ConnectedSpace Y] [ConnectedSpace S]
-    (s : GeometricPoint S) (y : S ⟶ Y) (A : FiniteEtaleOver Y) (hA : IsGaloisCover A.hom)
+    (s : AlgebraicGeometry.GeometricPoint S) (y : S ⟶ Y) (A : AlgebraicGeometry.FiniteEtaleOver Y) (hA : IsGaloisCover A.hom)
     (σ₀ : S ⟶ A.left) (hσ₀ : σ₀ ≫ A.hom = y) : IsSplitOver A.hom y := by
-  let ι := finiteEtaleFiber (s.map y) A
+  let ι := AlgebraicGeometry.finiteEtaleFiber (s.map y) A
   have : Finite ι :=
-    (inferInstance : IsGaloisCategory (finiteEtaleFiberFunctor (s.map y))).finite_obj A
+    (inferInstance : CategoryTheory.IsGaloisCategory (AlgebraicGeometry.finiteEtaleFiberFunctor (s.map y))).finite_obj A
   let c₀ : ι := ⟨s.hom ≫ σ₀, by rw [Category.assoc, hσ₀]; rfl⟩
   choose τ hτ using fun b : ι => hA.2.2.2 (s.map y) c₀ b
   have hw : ∀ b : ι, (τ b).asIso.hom.left ≫ A.hom = A.hom := fun b => Over.w (τ b).asIso.hom
-  let sec : ι → (S ⟶ ((finiteEtaleBaseChange y).obj A).left) := fun b =>
+  let sec : ι → (S ⟶ ((AlgebraicGeometry.finiteEtaleBaseChange y).obj A).left) := fun b =>
     pullback.lift (σ₀ ≫ (τ b).asIso.hom.left) (𝟙 S)
       (by rw [Category.assoc, hw b, hσ₀, Category.id_comp])
-  have hsec₁ : ∀ b, sec b ≫ finiteEtaleBaseChangeProj y A = σ₀ ≫ (τ b).asIso.hom.left := fun b =>
+  have hsec₁ : ∀ b, sec b ≫ AlgebraicGeometry.finiteEtaleBaseChangeProj y A = σ₀ ≫ (τ b).asIso.hom.left := fun b =>
     pullback.lift_fst _ _ _
-  let φ : splitCover S ι ⟶ (finiteEtaleBaseChange y).obj A :=
-    MorphismProperty.Over.homMk (Sigma.desc sec) (Sigma.hom_ext _ _ fun b =>
+  let φ : splitCover S ι ⟶ (AlgebraicGeometry.finiteEtaleBaseChange y).obj A :=
+    MorphismProperty.Over.homMk (Limits.Sigma.desc sec) (Sigma.hom_ext _ _ fun b =>
       (Sigma.ι_comp_desc_assoc sec b _).trans ((pullback.lift_snd _ _ _).trans
         (Sigma.ι_comp_desc (fun _ : ι => 𝟙 S) b).symm))
-  let e := finiteEtaleFiberProjectionEquiv y s A
-  have hfun : ⇑((finiteEtaleFiberFunctor s).map φ) = e.symm ∘ splitCoverFiberEquiv s ι := by
+  let e := AlgebraicGeometry.finiteEtaleFiberProjectionEquiv y s A
+  have hfun : ⇑((AlgebraicGeometry.finiteEtaleFiberFunctor s).map φ) = e.symm ∘ splitCoverFiberEquiv s ι := by
     funext z
     obtain ⟨b, rfl⟩ := (splitCoverFiberEquiv s ι).symm.surjective z
     rw [Function.comp_apply, Equiv.apply_symm_apply, Equiv.eq_symm_apply]
     refine Subtype.ext ?_
-    change ((s.hom ≫ Sigma.ι (fun _ : ι => S) b) ≫ Sigma.desc sec) ≫
-      finiteEtaleBaseChangeProj y A = b.val
+    change ((s.hom ≫ Sigma.ι (fun _ : ι => S) b) ≫ Limits.Sigma.desc sec) ≫
+      AlgebraicGeometry.finiteEtaleBaseChangeProj y A = b.val
     simp only [Category.assoc, Sigma.ι_comp_desc_assoc, hsec₁]
     exact (Category.assoc _ _ _).symm.trans (hτ b)
   have := isIso_of_bijective_finiteEtaleFiberFunctor_map s φ (by

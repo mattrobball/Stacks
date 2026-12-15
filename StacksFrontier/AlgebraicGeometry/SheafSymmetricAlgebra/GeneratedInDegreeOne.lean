@@ -125,7 +125,7 @@ omit [E.IsQuasicoherent] hV in
 /-- **The sheafification unit of the base-change presheaf of `Sym^n_{Γ(X, V)}(Γ(E, V))` is
 surjective on the global sections of `Spec Γ(X, V)`.** -/
 theorem surjective_sheafifyUnit_app_baseChange_top :
-    Function.Surjective (Hom.app (sheafifyUnit (𝟙 (Spec Γ(X, V)).ringCatSheaf.obj)
+    Function.Surjective (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (Spec Γ(X, V)).ringCatSheaf.obj)
       (Stacks.AffineBaseChange.presheaf (pieceAt E V n)))
       (op (⊤ : (Spec Γ(X, V)).Opens))) :=
   Stacks.PresheafOfModules.surjective_sheafifyUnit_app_of_surjective
@@ -139,7 +139,7 @@ include hV in
 /-- **The sheafification unit of the restriction along `fromSpec` of the sectionwise degree-`n`
 symmetric power is surjective on the global sections of `Spec Γ(X, V)`.** -/
 theorem surjective_sheafifyUnit_app_restrict_top :
-    Function.Surjective (Hom.app (sheafifyUnit (𝟙 (Spec Γ(X, V)).ringCatSheaf.obj)
+    Function.Surjective (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (Spec Γ(X, V)).ringCatSheaf.obj)
       ((presheafRestrict hV.fromSpec).obj (siteGradedPiece E.val n)))
       (op (⊤ : (Spec Γ(X, V)).Opens))) :=
   Stacks.PresheafOfModules.surjective_sheafifyUnit_app_of_isLocallyBijective
@@ -152,7 +152,7 @@ include hV in
 sections of `Spec Γ(X, V)`.** -/
 theorem surjective_restrict_map_sheafifyUnit_app_top :
     Function.Surjective (Hom.app ((presheafRestrict hV.fromSpec).map
-      (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n)))
+      (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n)))
       (op (⊤ : (Spec Γ(X, V)).Opens))) := by
   have _hi := Stacks.AlgebraicGeometry.SheafifyRestrict.isLocallyInjective_sheafifyUnit
     (siteGradedPiece E.val n)
@@ -163,11 +163,11 @@ theorem surjective_restrict_map_sheafifyUnit_app_top :
     ((Scheme.Modules.restrictFunctor hV.fromSpec).obj
       ((PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).obj (siteGradedPiece E.val n)))
     ((presheafRestrict hV.fromSpec).map
-      (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n)))
+      (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n)))
     (isLocallyInjective_presheafRestrict_map hV.fromSpec
-      (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n)))
+      (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n)))
     (isLocallySurjective_presheafRestrict_map hV.fromSpec
-      (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n)))
+      (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n)))
     (op (⊤ : (Spec Γ(X, V)).Opens)) (surjective_sheafifyUnit_app_restrict_top E hV n)
 
 include hV in
@@ -175,10 +175,10 @@ include hV in
 element of `Sym^n_{Γ(X, V)}(Γ(E, V))` under the sheafification unit.** -/
 theorem surjective_sheafifyUnit_app_of_isAffineOpen :
     Function.Surjective (Hom.app
-      (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n))
+      (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n))
       (op V)) := by
   have h : Function.Surjective (Hom.app
-      (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n))
+      (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n))
       (op (hV.fromSpec ''ᵁ (⊤ : (Spec Γ(X, V)).Opens)))) :=
     surjective_restrict_map_sheafifyUnit_app_top E hV n
   rwa [show hV.fromSpec ''ᵁ (⊤ : (Spec Γ(X, V)).Opens) = V from
@@ -197,22 +197,22 @@ subgroup of the degree-`1 + n` sections there which contains all products of a d
 with a degree-`n` one is everything. -/
 theorem isGeneratedInDegreeOne_symmetricAlgebra {V : X.Opens} (hV : IsAffineOpen V) :
     SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne
-      (Scheme.Modules.symmetricAlgebra X E) (op V) := by
-  rw [show Scheme.Modules.symmetricAlgebra X E
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E) (op V) := by
+  rw [show AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E
       = (sitePresheafAlgebra E.val).sheafify (𝟙 X.ringCatSheaf.obj) from rfl]
   intro n P hP
   refine top_unique fun s _ => ?_
   obtain ⟨t, hts⟩ := surjective_sheafifyUnit_app_of_isAffineOpen E hV (1 + (n : ℤ)) s
   set Q : AddSubgroup ((siteGradedPiece E.val (1 + (n : ℤ))).obj (op V)) :=
     P.comap (Hom.app
-      (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
+      (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
         (siteGradedPiece E.val (1 + (n : ℤ)))) (op V)).hom.toAddMonoidHom
   have hQ : Q = ⊤ := by
     refine eq_top_of_symMul_mem _ n Q fun x y => ?_
     have hmul := (sitePresheafAlgebra E.val).sheafify_mul_unit
       (𝟙 X.ringCatSheaf.obj) 1 (n : ℤ) (op V) x y
     change Hom.app
-        (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
+        (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
           (siteGradedPiece E.val (1 + (n : ℤ)))) (op V)
       ((siteMul E.val 1 (n : ℤ)).app (op V) x y) ∈ P
     exact hmul ▸ hP _ _

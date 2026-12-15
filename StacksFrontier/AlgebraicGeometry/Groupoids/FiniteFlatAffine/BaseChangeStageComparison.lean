@@ -54,10 +54,11 @@ comparison lies over `U'`, and on the `C₁` edge that it lies over `Spec h`.
 groupoid scheme, base change, extension ring, tensor product, comparison morphism
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -214,3 +215,4 @@ end AlgebraicGeometry.GroupoidScheme
 end
 
 end
+end Stacks

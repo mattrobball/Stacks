@@ -144,8 +144,8 @@ lemma diffBracket_eq (g : S) (D : M →ₗ[R] N) :
 /-- Being a differential operator of order at most `k + 1` means that every commutator
 `diffBracket g D` is one of order at most `k`. -/
 lemma isDifferentialOperatorOfOrderLE_succ_iff (k : ℕ) (D : M →ₗ[R] N) :
-    D.IsDifferentialOperatorOfOrderLE S (k + 1) ↔
-      ∀ g : S, (diffBracket g D).IsDifferentialOperatorOfOrderLE S k := by
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S (k + 1)) ↔
+      ∀ g : S, (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (diffBracket g D)) S k) := by
   simp only [LinearMap.IsDifferentialOperatorOfOrderLE, diffBracket_eq]
 
 /-- The iterated commutator of an `R`-linear map along a list of scalars is again given by
@@ -167,7 +167,7 @@ lemma iterBracket_smul_algebraMap (D : M →ₗ[R] N) (rs : List S) (r : R) (x :
 map `D : M → N` is a differential operator of order at most `k` relative to `R → S` if and
 only if its iterated commutator along every list of `k + 1` scalars vanishes. -/
 theorem isDifferentialOperatorOfOrderLE_iff_iterBracket (k : ℕ) (D : M →ₗ[R] N) :
-    D.IsDifferentialOperatorOfOrderLE S k ↔
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k) ↔
       ∀ rs : List S, rs.length = k + 1 → ∀ x, iterBracket D rs x = 0 := by
   induction k generalizing D with
   | zero =>
@@ -378,7 +378,7 @@ abbrev IsSectionwiseOrderLE {R S : Cᵒᵖ ⥤ CommRingCat.{u}} (φ : R ⟶ S)
     letI : IsScalarTower (R.obj X) (S.obj X) (P.obj X) :=
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
     ∃ d : F.obj X →ₗ[R.obj X] P.obj X,
-      (∀ x, d x = D.app X x) ∧ d.IsDifferentialOperatorOfOrderLE (S.obj X) k
+      (∀ x, d x = D.app X x) ∧ (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := d) (S.obj X) k)
 
 /-- `IsSectionwiseUniversal φ D k` says that at every object the morphism `D` of underlying
 presheaves of abelian groups is given by a *universal* differential operator of order at
@@ -395,7 +395,7 @@ abbrev IsSectionwiseUniversal {R S : Cᵒᵖ ⥤ CommRingCat.{u}} (φ : R ⟶ S)
     letI : IsScalarTower (R.obj X) (S.obj X) (P.obj X) :=
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
     ∃ d : F.obj X →ₗ[R.obj X] P.obj X,
-      (∀ x, d x = D.app X x) ∧ d.IsUniversalDifferentialOperatorOfOrderLE (S.obj X) k
+      (∀ x, d x = D.app X x) ∧ (LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := d) (S.obj X) k)
 
 /-- **Sectionwise order implies sheaf-level order.** If `D` has sectionwise order at most
 `k` and `E` is a morphism of sheaves of modules compatible with `D` along locally surjective
@@ -510,8 +510,8 @@ variable {R S : Type u} {M P N : Type (max u v)} [CommRing R] [CommRing S] [Alge
 /-- Postcomposing a differential operator of order at most `k` with an `S`-linear map gives
 again a differential operator of order at most `k`. -/
 lemma isDifferentialOperatorOfOrderLE_comp {k : ℕ} (d : M →ₗ[R] P)
-    (hd : d.IsDifferentialOperatorOfOrderLE S k) (f : P →ₗ[S] N) :
-    (f.restrictScalars R ∘ₗ d).IsDifferentialOperatorOfOrderLE S k := by
+    (hd : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := d) S k)) (f : P →ₗ[S] N) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (f.restrictScalars R ∘ₗ d)) S k) := by
   apply (isDifferentialOperatorOfOrderLE_iff_iterBracket k _).mpr
   intro rs hrs x
   have h := iterBracket_map (id : S → S) (id : M → M) f.toAddMonoidHom (fun _ _ => rfl)
@@ -522,7 +522,7 @@ lemma isDifferentialOperatorOfOrderLE_comp {k : ℕ} (d : M →ₗ[R] P)
 /-- Two `S`-linear maps out of a module of principal parts that agree on the image of the
 universal operator are equal. -/
 lemma hom_ext_of_isUniversal {k : ℕ} (d : M →ₗ[R] P)
-    (hd : d.IsUniversalDifferentialOperatorOfOrderLE S k) (f g : P →ₗ[S] N)
+    (hd : (LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := d) S k)) (f g : P →ₗ[S] N)
     (h : ∀ x, f (d x) = g (d x)) : f = g := by
   obtain ⟨l, hl, hu⟩ := hd.2 (f.restrictScalars R ∘ₗ d)
     (isDifferentialOperatorOfOrderLE_comp d hd.1 f)
@@ -728,7 +728,7 @@ noncomputable def principalPartsSheafification [HasWeakSheafify J CommRingCat.{u
             IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
           ∃ d : F.obj X →ₗ[O₁.obj X] P.obj X,
             (∀ x, d x = (D.app X).hom x) ∧
-              d.IsUniversalDifferentialOperatorOfOrderLE (O₂.obj X) k := by
+              (LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := d) (O₂.obj X) k) := by
   classical
   exact Classical.choice (by
     obtain ⟨P, D, hD⟩ := sectionwisePrincipalPartsData.{v, v₁, u, u₁} φ F k

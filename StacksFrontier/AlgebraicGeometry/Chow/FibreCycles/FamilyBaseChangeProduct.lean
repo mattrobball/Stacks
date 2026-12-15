@@ -70,7 +70,7 @@ theorem snd_comp_eq :
 the morphism `g : T ⟶ Y` itself. -/
 @[reassoc (attr := simp)]
 theorem constantSection_comp_familyProjection
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     constantSection (g ≫ sY) e ≫
         pullback.fst (g ≫ sY) (relativeProjectiveLine S ↘ S) ≫ g = g := by
   rw [← Category.assoc, constantSection_comp_fst, Category.id_comp]
@@ -128,7 +128,7 @@ theorem isPullback_familyProductBaseChange :
 `X` on the first factor and `Stacks.Chow.familyProductBaseChange` on the second. -/
 def familyProductComparison :
     projectiveLineProduct (pullback.fst f g ≫ f ≫ sY) ⟶
-      pullback f (pullback.fst (g ≫ sY) (relativeProjectiveLine S ↘ S) ≫ g) :=
+      Limits.pullback f (pullback.fst (g ≫ sY) (relativeProjectiveLine S ↘ S) ≫ g) :=
   pullback.lift
     (pullback.fst (pullback.fst f g ≫ f ≫ sY) (relativeProjectiveLine S ↘ S) ≫
       pullback.fst f g)
@@ -178,7 +178,7 @@ theorem isPullback_familyProductComparison :
 cartesian square `Stacks.Chow.isPullback_familyProductComparison`. -/
 def familyProductIso :
     projectiveLineProduct (pullback.fst f g ≫ f ≫ sY) ≅
-      pullback f (pullback.fst (g ≫ sY) (relativeProjectiveLine S ↘ S) ≫ g) :=
+      Limits.pullback f (pullback.fst (g ≫ sY) (relativeProjectiveLine S ↘ S) ≫ g) :=
   (isPullback_familyProductComparison f g sY).isoPullback
 
 /-- The identification carries the projection to `X` to the projection to `X`. -/
@@ -211,14 +211,14 @@ theorem familyProductIso_hom :
 /-- The section `X ×_Y T ⟶ X ×_Y (T ×_S ℙ¹_S)` attached to an integral point `e` of `ℙ¹_ℤ`: it
 is the projection to `X` on the first factor and the constant section at `e` of
 `T ×_S ℙ¹_S ⟶ T` on the second. -/
-def sectionComparison (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
-    pullback f g ⟶ pullback f (pullback.fst (g ≫ sY) (relativeProjectiveLine S ↘ S) ≫ g) :=
+def sectionComparison (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
+    Limits.pullback f g ⟶ Limits.pullback f (pullback.fst (g ≫ sY) (relativeProjectiveLine S ↘ S) ≫ g) :=
   pullback.lift (pullback.fst f g) (pullback.snd f g ≫ constantSection (g ≫ sY) e)
     (by rw [Category.assoc, constantSection_comp_familyProjection, pullback.condition])
 
 /-- On the `X`-factor, `Stacks.Chow.sectionComparison` is the projection `X ×_Y T ⟶ X`. -/
 @[reassoc (attr := simp)]
-theorem sectionComparison_comp_fst (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+theorem sectionComparison_comp_fst (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     sectionComparison f g sY e ≫
         pullback.fst f (pullback.fst (g ≫ sY) (relativeProjectiveLine S ↘ S) ≫ g) =
       pullback.fst f g :=
@@ -227,7 +227,7 @@ theorem sectionComparison_comp_fst (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (UL
 /-- On the `T ×_S ℙ¹_S`-factor, `Stacks.Chow.sectionComparison` is the constant section at
 `e`. -/
 @[reassoc (attr := simp)]
-theorem sectionComparison_comp_snd (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+theorem sectionComparison_comp_snd (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     sectionComparison f g sY e ≫
         pullback.snd f (pullback.fst (g ≫ sY) (relativeProjectiveLine S ↘ S) ≫ g) =
       pullback.snd f g ≫ constantSection (g ≫ sY) e :=
@@ -236,7 +236,7 @@ theorem sectionComparison_comp_snd (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (UL
 /-- The constant sections are compatible with the morphism induced on families by the
 projection `X ×_Y T ⟶ T`. -/
 theorem constantSection_comp_familyProductBaseChange
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     constantSection (pullback.fst f g ≫ f ≫ sY) e ≫ familyProductBaseChange f g sY =
       pullback.snd f g ≫ constantSection (g ≫ sY) e := by
   refine pullback.hom_ext ?_ ?_
@@ -253,7 +253,7 @@ theorem constantSection_comp_familyProductBaseChange
 This is the compatibility of `Stacks.Chow.familyProductIso` with the data that Stacks 02S4 and
 02S5 are about, and not merely with the projections. -/
 theorem constantSection_comp_familyProductIso
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     constantSection (pullback.fst f g ≫ f ≫ sY) e ≫ (familyProductIso f g sY).hom =
       sectionComparison f g sY e := by
   refine pullback.hom_ext ?_ ?_
@@ -278,7 +278,7 @@ theorem infinitySection_comp_familyProductIso :
 
 /-- The section comparison is the base change of the constant section of `T ×_S ℙ¹_S ⟶ T` along
 the projection `X ×_Y (T ×_S ℙ¹_S) ⟶ T ×_S ℙ¹_S`. -/
-theorem isPullback_sectionComparison (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+theorem isPullback_sectionComparison (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     IsPullback (sectionComparison f g sY e) (pullback.snd f g)
       (pullback.snd f (pullback.fst (g ≫ sY) (relativeProjectiveLine S ↘ S) ≫ g))
       (constantSection (g ≫ sY) e) := by

@@ -63,7 +63,7 @@ of a section over a basis open.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped ZeroObject
 
 universe u
@@ -201,7 +201,7 @@ private theorem isZero_sheafification_of_isZero_on_affineOpens {S : Scheme.{u}}
 and `F` is a quasi-coherent `𝒪_X`-module, then `Rⁿ f_* F` vanishes for every `n > 0`. -/
 theorem isZero_rightDerivedPlus_pushforward_of_isAffineHom {X S : Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) [IsAffineHom f] [F.IsQuasicoherent] (n : ℕ) (hn : 0 < n) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus n).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) n)).obj F) := by
   let RX := X.toLocallyRingedSpace.toRingedSpace
   let RS := S.toLocallyRingedSpace.toRingedSpace
   let g : RX ⟶ RS := f.toLRSHom.toShHom
@@ -232,7 +232,7 @@ theorem isZero_rightDerivedPlus_pushforward_of_isAffineHom {X S : Scheme.{u}} (f
         (isIso_of_source_target_iso_zero (T.map z) hTM.isoZero
           (T.map_isZero (isZero_zero _)).isoZero)
     exact (isZero_zero _).of_iso (asIso z)
-  change IsZero (((modulePushforward g).rightDerivedPlus n).obj F)
+  change IsZero (((CategoryTheory.Functor.rightDerivedPlus (modulePushforward g) n)).obj F)
   exact hModuleSheaf.of_iso ((higherDirectImage_iso_sheafify_preimageCohomology g n).app F)
 
 /-- **[Stacks, Tag 01XC].** If `f : X ⟶ S` is an affine morphism of schemes and `F` is a
@@ -240,7 +240,7 @@ quasi-coherent `𝒪_X`-module, then `Rⁱ f_* F` vanishes for every `i > 0`. -/
 @[stacks 01XC]
 theorem isZero_rightDerived_pushforward_of_isAffineHom {X S : Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) [IsAffineHom f] [F.IsQuasicoherent] (i : ℤ) (hi : 0 < i) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F) := by
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, (n : ℤ) = i := ⟨i.toNat, Int.toNat_of_nonneg hi.le⟩
   exact isZero_rightDerivedPlus_pushforward_of_isAffineHom f F n (by exact_mod_cast hi)
 

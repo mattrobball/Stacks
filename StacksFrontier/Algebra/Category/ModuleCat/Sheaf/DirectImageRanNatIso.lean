@@ -21,6 +21,7 @@ module, on presheaves and on sheaves of modules.
   abelian groups.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -28,34 +29,35 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe r w vC vD uC uD
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type uC} [Category.{vC} C] {D : Type uD} [Category.{vD} D]
   (f : C ⥤ D) (R : Dᵒᵖ ⥤ RingCat.{r})
 
 /-- The counit of the direct image, with source and target written through `toPresheaf`. -/
 abbrev directImageCounitToPresheaf (N : PresheafOfModules.{max uC vD w} (f.op ⋙ R)) :
-    f.op ⋙ (toPresheaf R).obj ((directImage.{r, w} f R).obj N) ⟶ (toPresheaf (f.op ⋙ R)).obj N :=
+    f.op ⋙ (_root_.PresheafOfModules.toPresheaf R).obj ((directImage.{r, w} f R).obj N) ⟶ (_root_.PresheafOfModules.toPresheaf (f.op ⋙ R)).obj N :=
   directImageCounit.{r, w} f R N
 
 /-- `PresheafOfModules.directImageRanIso`, with source and target written through `toPresheaf`. -/
 abbrev directImageRanIsoToPresheaf (N : PresheafOfModules.{max uC vD w} (f.op ⋙ R)) :
-    (toPresheaf R).obj ((directImage.{r, w} f R).obj N) ≅
-      f.op.ran.obj ((toPresheaf (f.op ⋙ R)).obj N) :=
+    (_root_.PresheafOfModules.toPresheaf R).obj ((directImage.{r, w} f R).obj N) ≅
+      f.op.ran.obj ((_root_.PresheafOfModules.toPresheaf (f.op ⋙ R)).obj N) :=
   directImageRanIso.{r, w} f R N
 
 /-- The counit of the direct image of presheaves of modules is natural in the module. -/
 lemma directImageCounitToPresheaf_naturality {N N' : PresheafOfModules.{max uC vD w} (f.op ⋙ R)}
     (g : N ⟶ N') :
-    Functor.whiskerLeft f.op ((toPresheaf R).map ((directImage.{r, w} f R).map g)) ≫
+    Functor.whiskerLeft f.op ((_root_.PresheafOfModules.toPresheaf R).map ((directImage.{r, w} f R).map g)) ≫
         directImageCounitToPresheaf.{r, w} f R N' =
-      directImageCounitToPresheaf.{r, w} f R N ≫ (toPresheaf (f.op ⋙ R)).map g := by
+      directImageCounitToPresheaf.{r, w} f R N ≫ (_root_.PresheafOfModules.toPresheaf (f.op ⋙ R)).map g := by
   ext x s
   rfl
 
 /-- `PresheafOfModules.directImageRanIso_fac`, through `toPresheaf`. -/
 lemma directImageRanIsoToPresheaf_fac (N : PresheafOfModules.{max uC vD w} (f.op ⋙ R)) :
     Functor.whiskerLeft f.op (directImageRanIsoToPresheaf.{r, w} f R N).hom ≫
-        f.op.ranCounit.app ((toPresheaf (f.op ⋙ R)).obj N) =
+        f.op.ranCounit.app ((_root_.PresheafOfModules.toPresheaf (f.op ⋙ R)).obj N) =
       directImageCounitToPresheaf.{r, w} f R N :=
   directImageRanIso_fac.{r, w} f R N
 
@@ -63,14 +65,14 @@ lemma directImageRanIsoToPresheaf_fac (N : PresheafOfModules.{max uC vD w} (f.op
 the underlying presheaf, naturally in the module**: `f_* ⋙ forget ≅ forget ⋙ Ran_{f.op}`. Its
 components are `PresheafOfModules.directImageRanIso`. -/
 def directImageCompToPresheafIso :
-    directImage.{r, w} f R ⋙ toPresheaf R ≅ toPresheaf (f.op ⋙ R) ⋙ f.op.ran :=
+    directImage.{r, w} f R ⋙ _root_.PresheafOfModules.toPresheaf R ≅ _root_.PresheafOfModules.toPresheaf (f.op ⋙ R) ⋙ f.op.ran :=
   NatIso.ofComponents (fun N => directImageRanIsoToPresheaf.{r, w} f R N) (fun {N N'} g => by
     apply Functor.hom_ext_of_isRightKanExtension _
-      (f.op.ranCounit.app ((toPresheaf (f.op ⋙ R)).obj N'))
-    have h3 : Functor.whiskerLeft f.op (f.op.ran.map ((toPresheaf (f.op ⋙ R)).map g)) ≫
-        f.op.ranCounit.app ((toPresheaf (f.op ⋙ R)).obj N') =
-          f.op.ranCounit.app ((toPresheaf (f.op ⋙ R)).obj N) ≫ (toPresheaf (f.op ⋙ R)).map g :=
-      (f.op.ranCounit).naturality ((toPresheaf (f.op ⋙ R)).map g)
+      (f.op.ranCounit.app ((_root_.PresheafOfModules.toPresheaf (f.op ⋙ R)).obj N'))
+    have h3 : Functor.whiskerLeft f.op (f.op.ran.map ((_root_.PresheafOfModules.toPresheaf (f.op ⋙ R)).map g)) ≫
+        f.op.ranCounit.app ((_root_.PresheafOfModules.toPresheaf (f.op ⋙ R)).obj N') =
+          f.op.ranCounit.app ((_root_.PresheafOfModules.toPresheaf (f.op ⋙ R)).obj N) ≫ (_root_.PresheafOfModules.toPresheaf (f.op ⋙ R)).map g :=
+      (f.op.ranCounit).naturality ((_root_.PresheafOfModules.toPresheaf (f.op ⋙ R)).map g)
     simp only [Functor.comp_map, Functor.whiskerLeft_comp, Category.assoc,
       directImageRanIsoToPresheaf_fac, h3, directImageCounitToPresheaf_naturality]
     rw [← Category.assoc, directImageRanIsoToPresheaf_fac])
@@ -78,6 +80,7 @@ def directImageCompToPresheafIso :
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type uC} [Category.{vC} C] {D : Type uD} [Category.{vD} D]
   (f : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
@@ -99,3 +102,4 @@ def directImageOfEqCompToPresheafIso {T : Sheaf J RingCat.{r}}
 end SheafOfModules
 
 end
+end Stacks

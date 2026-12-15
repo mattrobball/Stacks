@@ -39,13 +39,14 @@ exterior power with scalars restricted to `A`, which carries no `𝒪_X`-action.
 * [Stacks Project, Tag 0G8H](https://stacks.math.columbia.edu/tag/0G8H)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.StandardDerivedModel
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.DerivedTensor.RingedSite (DerivedModules derivedTensorProductFunctor
@@ -55,11 +56,12 @@ open Stacks.DeRhamDirectImage (inverseImageBase inverseImageBaseProjection)
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -90,6 +92,7 @@ theorem deRhamComplex_d_smul_of_closed (p : ℕ) (U : (Opens X.carrier)ᵒᵖ)
 end AlgebraicGeometry.SheafOfModules
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : RelativeDualitySituation.{u})
 
@@ -106,7 +109,7 @@ theorem formsSMul_comm (g : Γ(D.X, ⊤)) (p : ℕ) :
         (a U • B.exterior.one.eval U) = 0 := by
     intro U
     have htop := deRhamComplex_d_zero_app_preimage_eq_zero D.f ⊤ B Dd
-    rw [Scheme.Hom.preimage_top] at htop
+    rw [AlgebraicGeometry.Scheme.Hom.preimage_top] at htop
     let i : (Opposite.op (⊤ : D.X.Opens)) ⟶ U := (homOfLE le_top).op
     have hx : (B.exteriorPower 0).val.map i
         (a (Opposite.op ⊤) • B.exterior.one.eval (Opposite.op ⊤)) =
@@ -153,3 +156,4 @@ def deRhamTopCohomologySMul (g : Γ(D.X, ⊤)) : D.deRhamTopCohomology ⟶ D.deR
 end AlgebraicGeometry.RelativeDualitySituation
 
 end
+end Stacks

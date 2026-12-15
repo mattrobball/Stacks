@@ -47,7 +47,7 @@ deformation with the base change of the section algebra of a Noetherian model.
 
 open CategoryTheory MonoidalCategory AlgebraicGeometry Opposite TopologicalSpace
 open Stacks.RingedSpace Stacks.PullbackTensorCoherence Stacks.SheafOfModules.TensorPower
-open Stacks.TensorPowerPullback RingedSpaceModuleAdjunction
+open Stacks.TensorPowerPullback _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

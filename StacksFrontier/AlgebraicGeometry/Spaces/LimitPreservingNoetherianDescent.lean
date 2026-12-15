@@ -37,21 +37,23 @@ the Noetherian affine schemes `Spec Γ(W)[i]`, all lying over `W`; and the restr
 * [Stacks Project, Tag 01ZA](https://stacks.math.columbia.edu/tag/01ZA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The stages of the relative Noetherian approximation of `m : T ⟶ W`, as a diagram of objects
 over `W`. -/
 private def relativeAffineSiteStageOverDiagram {T W : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (m : T ⟶ W) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (m : T ⟶ W) :
     (Finset Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))ᵒᵖ ⥤ Over W :=
   Over.lift (relativeAffineSiteStageDiagram B S hS m ⋙ BigAffineFppf.inclusion B S hS)
     { app := fun i => relativeAffineSiteStageToTarget B S hS m i
@@ -61,8 +63,8 @@ private def relativeAffineSiteStageOverDiagram {T W : BigFppfOver B S hS}
 /-- The cone with vertex `m` over the stages of the relative Noetherian approximation of `m`, in
 the category of objects over `W`. -/
 private def relativeAffineSiteStageOverCone {T W : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (m : T ⟶ W) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (m : T ⟶ W) :
     Cone (relativeAffineSiteStageOverDiagram m) :=
   Over.liftCone _ _ ((BigAffineFppf.inclusion B S hS).mapCone
     (relativeAffineSiteStageCone B S hS m)) m
@@ -108,7 +110,7 @@ theorem exists_noetherianDescent_of_relativelyLimitPreserving
   -- the stages are affine, and `V` is their limit
   have hlim : IsLimit ((Over.forget (W i) ⋙ G).mapCone (relativeAffineSiteStageOverCone m)) :=
     isLimit_relativeAffineSiteStageCone B S hS m
-  have hst : ∀ k, IsAffine ((Over.forget (W i) ⋙ G).obj
+  have hst : ∀ k, AlgebraicGeometry.IsAffine ((Over.forget (W i) ⋙ G).obj
       ((relativeAffineSiteStageOverDiagram m).obj k)) := fun k =>
     ((relativeAffineSiteStageDiagram B S hS m).obj k).property
   obtain ⟨hcol⟩ := ha (W i) yW _ _ _ hlim hst hVaff
@@ -123,3 +125,4 @@ theorem exists_noetherianDescent_of_relativelyLimitPreserving
 end AlgebraicGeometry.Space
 
 end
+end Stacks

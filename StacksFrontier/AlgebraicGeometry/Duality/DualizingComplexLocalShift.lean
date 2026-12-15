@@ -62,19 +62,19 @@ theorem exists_mem_restrictDer_iso_shift_of_isDualizingComplex
     (hK : @IsDualizingComplex T _ (HasDerivedCategory.standard _) K)
     (hK' : @IsDualizingComplex T _ (HasDerivedCategory.standard _) K') (x : T) :
     ∃ V : T.Opens, x ∈ V ∧ ∃ n : ℤ,
-      Nonempty ((RingedSite.InvertibleDerived.restrictDer
+      Nonempty ((AlgebraicGeometry.RingedSite.InvertibleDerived.restrictDer
           (Stacks.SheafOfModules.ringedSite T.sheaf) V).obj K' ≅
-        ((RingedSite.InvertibleDerived.restrictDer
+        ((AlgebraicGeometry.RingedSite.InvertibleDerived.restrictDer
           (Stacks.SheafOfModules.ringedSite T.sheaf) V).obj K)⟦n⟧) := by
   let := HasDerivedCategory.standard T.Modules
   let Y := Stacks.SheafOfModules.ringedSite T.sheaf
   let := HasDerivedCategory.standard
     (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-  let := HasDerivedCategory.standard (RingedSite.Modules Y)
-  have hY : RingedSite.IsLocallyRinged Y :=
+  let := HasDerivedCategory.standard (AlgebraicGeometry.RingedSite.Modules Y)
+  have hY : AlgebraicGeometry.RingedSite.IsLocallyRinged Y :=
     Stacks.Picard.ZariskiSite.schemeRingedSite_isLocallyRinged T
   have hinv := isInvertible_derivedSheafHom_of_isDualizingComplex K' K hK' hK
-  let DT := RingedSite.derivedTensorMonoidal Y
+  let DT := AlgebraicGeometry.RingedSite.derivedTensorMonoidal Y
   let DM := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal Y.O
   let Tn := Stacks.SheafOfModules.DerivedTensorProduct.toRingedSiteDerivedTensorProduct.{u, u + 1}
     (Stacks.SheafOfModules.canonicalDerivedTensorProduct Y)
@@ -84,16 +84,16 @@ theorem exists_mem_restrictDer_iso_shift_of_isDualizingComplex
   let ε : @MonoidalCategoryStruct.tensorUnit _ _ DM.toMonoidalCategoryStruct ≅
       @MonoidalCategoryStruct.tensorUnit _ _ DT.toMonoidalCategoryStruct :=
     Stacks.SheafOfModules.DerivedMonoidal.canonicalUnitIso Y.O
-  have hR : RingedSite.InvertibleDerived.IsInvertibleObject Y
-      (((RingedSite.derivedSheafHomBifunctor Y).obj (op K')).obj K) :=
-    @isInvertible_of_tensorComparison_of_braided _ _ DT _ _ DM
+  have hR : AlgebraicGeometry.RingedSite.InvertibleDerived.IsInvertibleObject Y
+      (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).obj (op K')).obj K) :=
+    @CategoryTheory.MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _ DT _ _ DM
       (Stacks.SheafOfModules.DerivedMonoidal.derivedSymmetric Y.O).toBraidedCategory
       (𝟭 _) (fun A B => (μ A B).symm) ε.symm _ hinv
   have hbid := isIso_derivedBiduality_of_isDualizingComplex K K' hK
     (isCoherent_homology_of_isDualizingComplex hK')
   obtain ⟨S, hS, hSf⟩ :=
-    RingedSite.InvertibleDerived.exists_covering_restrictDer_iso_shift_of_biduality Y hY K K' hR
-      (asIso (RingedSite.derivedBiduality Y K K')) ⊤
+    AlgebraicGeometry.RingedSite.InvertibleDerived.exists_covering_restrictDer_iso_shift_of_biduality Y hY K K' hR
+      (asIso (AlgebraicGeometry.RingedSite.derivedBiduality Y K K')) ⊤
   obtain ⟨W, f, hf, hxW⟩ := hS x (Set.mem_univ x)
   obtain ⟨V, g, f', hf', -⟩ := hf
   exact ⟨V, leOfHom g hxW, hSf f' hf'⟩
@@ -125,9 +125,9 @@ theorem exists_mem_derivedPullback_iso_shift_of_isDualizingComplex
   let := HasDerivedCategory.standard (SheafOfModules.{u} (T.ringCatSheaf.over V))
   let E := ((Scheme.Modules.overEquiv V).functor).mapDerivedCategory
   let ι : ∀ L : DerivedCategory T.Modules, (derivedPullback V.ι.toLRSHom.toShHom).obj L ≅
-      E.obj ((RingedSite.InvertibleDerived.restrictDer
+      E.obj ((AlgebraicGeometry.RingedSite.InvertibleDerived.restrictDer
         (Stacks.SheafOfModules.ringedSite T.sheaf) V).obj L) := fun L =>
-    (Scheme.Modules.derivedPullbackIsoMapDerivedCategoryRestrict V.ι).app L ≪≫
+    (AlgebraicGeometry.Scheme.Modules.derivedPullbackIsoMapDerivedCategoryRestrict V.ι).app L ≪≫
       ((Stacks.SheafOfModules.derivedOverFunctorEquiv V).app L).symm
   exact ⟨ι K' ≪≫ E.mapIso e ≪≫ (E.commShiftIso n).app _ ≪≫ (shiftFunctor _ n).mapIso (ι K).symm⟩
 

@@ -123,7 +123,7 @@ theorem exists_isSplitNode_fiber_baseChange_of_quadraticAlgebraHom
     (hψ : ∀ c : S.residueField s,
       ψ (algebraMap (ResidueField ((f.fiber s).presheaf.stalk z))
           (quadraticAlgebra ((f.fiber s).presheaf.stalk z))
-          ((fieldToResidue (f.fiberToSpecResidueField s) z).hom c)) =
+          ((AlgebraicGeometry.fieldToResidue (f.fiberToSpecResidueField s) z).hom c)) =
         ((S.residueFieldCongr hvs).inv ≫ eV.residueFieldMap v).hom c) :
     ∃ z' : (pullback.snd f eV).fiber v,
       (pullback.fst f eV).base ((pullback.snd f eV).fiberι v z') = f.fiberι s z ∧
@@ -136,7 +136,7 @@ theorem exists_isSplitNode_fiber_baseChange_of_quadraticAlgebraHom
   have hψ' : ∀ c : S.residueField (eV v),
       ψ (algebraMap (ResidueField ((f.fiber (eV v)).presheaf.stalk z))
           (quadraticAlgebra ((f.fiber (eV v)).presheaf.stalk z))
-          ((fieldToResidue (f.fiberToSpecResidueField (eV v)) z).hom c)) =
+          ((AlgebraicGeometry.fieldToResidue (f.fiberToSpecResidueField (eV v)) z).hom c)) =
         algebraMap ↥(S.residueField (eV v)) ↥(V.residueField v) c := by
     intro c
     rw [hψ c, Scheme.residueFieldCongr_refl, Iso.refl_inv, Category.id_comp]
@@ -156,9 +156,9 @@ theorem exists_isSplitNode_fiber_baseChange_of_quadraticAlgebraHom
     (Spec.map (CommRingCat.ofHom
       (algebraMap ↥(S.residueField (eV v)) ↥(V.residueField v))))
   have hdimP : topologicalKrullDim
-      (pullback (f.fiberToSpecResidueField (eV v)) (Spec.map (CommRingCat.ofHom
+      (Limits.pullback (f.fiberToSpecResidueField (eV v)) (Spec.map (CommRingCat.ofHom
         (algebraMap ↥(S.residueField (eV v)) ↥(V.residueField v)))) : Scheme.{u}) = 1 :=
-    (topologicalKrullDim_baseChange ↥(S.residueField (eV v)) ↥(V.residueField v) _ _
+    (AlgebraicGeometry.topologicalKrullDim_baseChange ↥(S.residueField (eV v)) ↥(V.residueField v) _ _
       (f.fiberToSpecResidueField (eV v)) hpb).trans hdim
   let e := hpb.isoIsPullback _ _ hm
   have hinv : e.inv.base (e.hom.base y) = y :=
@@ -188,7 +188,7 @@ theorem exists_etale_isSplitNode_fiber_baseChange (f : X ⟶ S) [LocallyOfFinite
     (hdim : topologicalKrullDim (f.fiber (f t)) = 1)
     (hnode : letI := f.fiberOverSpecResidueField (f t)
       IsNode (S.residueField (f t)) (f.fiber (f t)) (f.asFiber t)) :
-    ∃ (W : Scheme.{u}) (eW : W ⟶ S) (_ : Etale eW) (t' : (pullback f eW : Scheme.{u})),
+    ∃ (W : Scheme.{u}) (eW : W ⟶ S) (_ : Etale eW) (t' : (Limits.pullback f eW : Scheme.{u})),
       (pullback.fst f eW).base t' = t ∧
       letI := (pullback.snd f eW).fiberOverSpecResidueField ((pullback.snd f eW).base t')
       IsSplitNode (W.residueField ((pullback.snd f eW).base t'))
@@ -199,7 +199,7 @@ theorem exists_etale_isSplitNode_fiber_baseChange (f : X ⟶ S) [LocallyOfFinite
   have hLOFT' : LocallyOfFiniteType (f.fiber (f t) ↘ Spec (.of ↥(S.residueField (f t)))) := hLOFT
   let : Algebra ↥(S.residueField (f t))
       ↥((f.fiber (f t)).presheaf.stalk (f.asFiber t)) :=
-    (fieldToStalk (f.fiberToSpecResidueField (f t)) (f.asFiber t)).hom.toAlgebra
+    (AlgebraicGeometry.fieldToStalk (f.fiberToSpecResidueField (f t)) (f.asFiber t)).hom.toAlgebra
   have hLN := LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField (f t))
   -- Stacks Tag 0C4D, clauses (1) and (2): the local ring of the node is a nodal algebra
   have hA : IsNodalAlgebra ↥(S.residueField (f t))
@@ -213,10 +213,10 @@ theorem exists_etale_isSplitNode_fiber_baseChange (f : X ⟶ S) [LocallyOfFinite
       (f.residueFieldMap t).hom.toAlgebra
     let : Algebra ↥(S.residueField (f t))
         ↥((f.fiber (f t)).residueField (f.asFiber t)) :=
-      (fieldToResidue (f.fiberToSpecResidueField (f t)) (f.asFiber t)).hom.toAlgebra
+      (AlgebraicGeometry.fieldToResidue (f.fiberToSpecResidueField (f t)) (f.asFiber t)).hom.toAlgebra
     have hXfin : Module.Finite ↥(S.residueField (f t)) ↥(X.residueField t) :=
-      (isClosed_asFiber_iff_finite_residueField f t).mp hnode.1
-    obtain ⟨ε⟩ := nonempty_fiberResidueFieldAlgEquiv f t
+      (AlgebraicGeometry.isClosed_asFiber_iff_finite_residueField f t).mp hnode.1
+    obtain ⟨ε⟩ := AlgebraicGeometry.nonempty_fiberResidueFieldAlgEquiv f t
     exact Module.Finite.of_surjective ε.symm.toLinearMap ε.symm.surjective
   -- the finite separable extension of the ground field that splits the quadratic algebra
   obtain ⟨L, hfld, halgres, halgk, htower, hfinL, hsepL, ⟨ψ₀⟩⟩ :=
@@ -233,7 +233,7 @@ theorem exists_etale_isSplitNode_fiber_baseChange (f : X ⟶ S) [LocallyOfFinite
     Stacks.AlgebraicGeometry.ProperSectionsGeom.isSeparable_of_isTranscendentalSeparable
       ↥(S.residueField (f t)) L
   -- Stacks Tag 02LF: that extension is the residue field of an étale neighbourhood of the base
-  obtain ⟨U, ⟨ε⟩⟩ := exists_etaleNeighborhood_residueField_algEquiv S (f t) L
+  obtain ⟨U, ⟨ε⟩⟩ := AlgebraicGeometry.exists_etaleNeighborhood_residueField_algEquiv S (f t) L
   let : Algebra ↥(S.residueField (f t)) ↥(U.scheme.residueField U.point) :=
     U.residueFieldMap.hom.toAlgebra
   -- the quadratic algebra of the node acquires a point with values in that residue field
@@ -241,7 +241,7 @@ theorem exists_etale_isSplitNode_fiber_baseChange (f : X ⟶ S) [LocallyOfFinite
       (ε.symm.toRingEquiv.toRingHom.comp ψ₀.toRingHom)
         (algebraMap (ResidueField ↥((f.fiber (f t)).presheaf.stalk (f.asFiber t)))
           (quadraticAlgebra ↥((f.fiber (f t)).presheaf.stalk (f.asFiber t)))
-          ((fieldToResidue (f.fiberToSpecResidueField (f t)) (f.asFiber t)).hom c)) =
+          ((AlgebraicGeometry.fieldToResidue (f.fiberToSpecResidueField (f t)) (f.asFiber t)).hom c)) =
         ((S.residueFieldCongr U.map_point).inv ≫
           U.toBase.residueFieldMap U.point).hom c := by
     intro c
@@ -253,9 +253,9 @@ theorem exists_etale_isSplitNode_fiber_baseChange (f : X ⟶ S) [LocallyOfFinite
     (ε.symm.toRingEquiv.toRingHom.comp ψ₀.toRingHom) hψ
   refine ⟨U.scheme, U.toBase, inferInstance, (pullback.snd f U.toBase).fiberι U.point z',
     hz'.trans (f.fiberι_asFiber t), (isSplitNode_fiber_congr (pullback.snd f U.toBase)
-      ((pullback.snd f U.toBase).apply_fiberι U.point z')
+      ((AlgebraicGeometry.Scheme.Hom.apply_fiberι (pullback.snd f U.toBase) U.point z'))
       ((pullback.snd f U.toBase).asFiber _)).mpr ?_⟩
-  rwa [Scheme.Hom.cast_asFiber_fiberι]
+  rwa [AlgebraicGeometry.Scheme.Hom.cast_asFiber_fiberι]
 
 end Stacks.Curves
 

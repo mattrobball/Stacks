@@ -28,10 +28,11 @@ The twisting sheaf is the case `M = A(t)`; the statements there are left as they
 * [Stacks Project, Tag 07ZY](https://stacks.math.columbia.edu/tag/07ZY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.CategoryTheory TopologicalSpace _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 open scoped Stacks.GradedLocalization
 
 universe u w
@@ -82,6 +83,7 @@ public instance instGradedSMulModuleToSubmodules :
 end GradedModule
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry.ProjectiveSpectrum
 
 variable {A : Type u} {σ : Type w} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   (𝒜 : ℕ → σ) [GradedRing 𝒜]
@@ -203,3 +205,4 @@ end ModuleFiniteType
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

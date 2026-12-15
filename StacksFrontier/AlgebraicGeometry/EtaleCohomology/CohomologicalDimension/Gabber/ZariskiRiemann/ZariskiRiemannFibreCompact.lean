@@ -39,13 +39,15 @@ input `AlgebraicGeometry.Scheme.ZariskiRiemann.ZariskiRiemannFibreQuasiCompact` 
   quasi-excellents, Exposé XVIII-A (L. Illusie), last remark of §2, Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.ZariskiRiemann
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- An element of a valuation subring that is nonzero in `K` and whose inverse lies in the
 subring is a unit. -/
@@ -77,14 +79,14 @@ private theorem inv_notMem_of_isLocalHom {K : Type*} [Field K] {V : ValuationSub
 /-- Two morphisms `Spec V ⟶ Spec A` agreeing after `Spec K ⟶ Spec V`, for a valuation subring
 `V ⊆ K`, are equal (`V ⟶ K` is injective). -/
 theorem eq_of_specMap_comp_eq {K : Type u} [Field K] {V : ValuationSubring K} {A : CommRingCat.{u}}
-    {f₁ f₂ : Spec (.of V) ⟶ Spec A}
-    (h : Spec.map (CommRingCat.ofHom (algebraMap V K)) ≫ f₁ =
-      Spec.map (CommRingCat.ofHom (algebraMap V K)) ≫ f₂) : f₁ = f₂ := by
-  rw [← Spec.map_preimage f₁, ← Spec.map_preimage f₂] at h ⊢
-  rw [← Spec.map_comp, ← Spec.map_comp] at h
+    {f₁ f₂ : AlgebraicGeometry.Spec (.of V) ⟶ AlgebraicGeometry.Spec A}
+    (h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V K)) ≫ f₁ =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V K)) ≫ f₂) : f₁ = f₂ := by
+  rw [← AlgebraicGeometry.Spec.map_preimage f₁, ← AlgebraicGeometry.Spec.map_preimage f₂] at h ⊢
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp] at h
   congr 1
   ext x
-  exact congrArg (fun g : A ⟶ CommRingCat.of K ↦ g.hom x) (Spec.map_injective h)
+  exact congrArg (fun g : A ⟶ CommRingCat.of K ↦ g.hom x) (AlgebraicGeometry.Spec.map_injective h)
 
 namespace ProperModel
 
@@ -97,12 +99,12 @@ takes values in `V`, and the nonzero images of the maximal ideal have their inve
 `V`. -/
 theorem stalkSpecializes_comp_mem_of_centerPoint_eq {y : ↥M.Y} (hc : M.centerPoint V hV = y)
     (hsp : M.j (closedPoint (FractionRing B)) ⤳ y) (a : M.Y.presheaf.stalk y) :
-    (M.Y.presheaf.stalkSpecializes hsp ≫ Scheme.stalkClosedPointTo M.j).hom a ∈ V ∧
+    (M.Y.presheaf.stalkSpecializes hsp ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo M.j).hom a ∈ V ∧
       (a ∈ maximalIdeal (M.Y.presheaf.stalk y) →
-        (M.Y.presheaf.stalkSpecializes hsp ≫ Scheme.stalkClosedPointTo M.j).hom a ≠ 0 →
-        ((M.Y.presheaf.stalkSpecializes hsp ≫ Scheme.stalkClosedPointTo M.j).hom a)⁻¹ ∉ V) := by
+        (M.Y.presheaf.stalkSpecializes hsp ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo M.j).hom a ≠ 0 →
+        ((M.Y.presheaf.stalkSpecializes hsp ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo M.j).hom a)⁻¹ ∉ V) := by
   subst hc
-  have e : M.Y.presheaf.stalkSpecializes hsp ≫ Scheme.stalkClosedPointTo M.j =
+  have e : M.Y.presheaf.stalkSpecializes hsp ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo M.j =
       M.centerStalkMap V hV ≫ CommRingCat.ofHom (algebraMap V (FractionRing B)) :=
     (M.centerStalkMap_comp_algebraMap V hV).symm
   rw [e]
@@ -116,29 +118,29 @@ theorem stalkSpecializes_comp_mem_of_centerPoint_eq {y : ↥M.Y} (hc : M.centerP
 centered at `y`.** The corestriction `𝒪_{Y,y} ⟶ V` is local, and
 `Spec V ⟶ Spec 𝒪_{Y,y} ⟶ Y` solves the valuative problem of `V`, so it is the center. -/
 theorem centerPoint_eq_of_stalk_mem {y : ↥M.Y} (hsp : M.j (closedPoint (FractionRing B)) ⤳ y)
-    (hR : ∀ a, (M.Y.presheaf.stalkSpecializes hsp ≫ Scheme.stalkClosedPointTo M.j).hom a ∈ V)
+    (hR : ∀ a, (M.Y.presheaf.stalkSpecializes hsp ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo M.j).hom a ∈ V)
     (hP : ∀ a ∈ maximalIdeal (M.Y.presheaf.stalk y),
-      (M.Y.presheaf.stalkSpecializes hsp ≫ Scheme.stalkClosedPointTo M.j).hom a ≠ 0 →
-      ((M.Y.presheaf.stalkSpecializes hsp ≫ Scheme.stalkClosedPointTo M.j).hom a)⁻¹ ∉ V) :
+      (M.Y.presheaf.stalkSpecializes hsp ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo M.j).hom a ≠ 0 →
+      ((M.Y.presheaf.stalkSpecializes hsp ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo M.j).hom a)⁻¹ ∉ V) :
     M.centerPoint V hV = y := by
-  set σ := M.Y.presheaf.stalkSpecializes hsp ≫ Scheme.stalkClosedPointTo M.j with hσ
+  set σ := M.Y.presheaf.stalkSpecializes hsp ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo M.j with hσ
   let τ : M.Y.presheaf.stalk y →+* V := σ.hom.codRestrict V.toSubring hR
   have : IsLocalHom τ := isLocalHom_of_forall_inv_notMem τ hP
   have : IsLocalHom (CommRingCat.ofHom τ).hom := ‹IsLocalHom τ›
   have hτ : CommRingCat.ofHom τ ≫ CommRingCat.ofHom (algebraMap V (FractionRing B)) = σ := by
     ext x
     rfl
-  let l : Spec (.of V) ⟶ M.Y := Spec.map (CommRingCat.ofHom τ) ≫ M.Y.fromSpecStalk y
-  have h₁ : Spec.map (CommRingCat.ofHom (algebraMap V (FractionRing B))) ≫ l = M.j := by
+  let l : AlgebraicGeometry.Spec (.of V) ⟶ M.Y := AlgebraicGeometry.Spec.map (CommRingCat.ofHom τ) ≫ M.Y.fromSpecStalk y
+  have h₁ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V (FractionRing B))) ≫ l = M.j := by
     simp only [l]
-    rw [← Category.assoc, ← Spec.map_comp, hτ, hσ, Spec.map_comp, Category.assoc,
-      Scheme.SpecMap_stalkSpecializes_fromSpecStalk, Scheme.Spec_stalkClosedPointTo_fromSpecStalk]
-  have h₂ : l ≫ M.f = Spec.map (CommRingCat.ofHom (valuationSubringBaseMap V hV)) := by
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hτ, hσ, AlgebraicGeometry.Spec.map_comp, Category.assoc,
+      AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk, AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk]
+  have h₂ : l ≫ M.f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (valuationSubringBaseMap V hV)) := by
     apply eq_of_specMap_comp_eq
-    rw [← Category.assoc, h₁, M.fac, ← Spec.map_comp, valuationSubringBaseMap_comp]
+    rw [← Category.assoc, h₁, M.fac, ← AlgebraicGeometry.Spec.map_comp, valuationSubringBaseMap_comp]
   rw [centerPoint, ← M.eq_center V hV h₁ h₂]
-  change M.Y.fromSpecStalk y ((Spec.map (CommRingCat.ofHom τ)) (closedPoint V)) = y
-  rw [Spec_closedPoint, Scheme.fromSpecStalk_closedPoint]
+  change M.Y.fromSpecStalk y ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom τ)) (closedPoint V)) = y
+  rw [AlgebraicGeometry.Spec_closedPoint, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
 
 end ProperModel
 
@@ -156,7 +158,7 @@ theorem zariskiRiemannFibreQuasiCompact : ZariskiRiemannFibreQuasiCompact.{u} :=
   · exact ⟨∅, fun V hV hl hc ↦ absurd ⟨V, hV, hl, hc⟩ hne⟩
   obtain ⟨V₀, hV₀, -, hc₀⟩ := hne
   have hsp : M.j (closedPoint (FractionRing B)) ⤳ y := hc₀ ▸ M.j_specializes_centerPoint V₀ hV₀
-  set σ := M.Y.presheaf.stalkSpecializes hsp ≫ Scheme.stalkClosedPointTo M.j
+  set σ := M.Y.presheaf.stalkSpecializes hsp ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo M.j
   let R : Set (FractionRing B) := Set.range σ.hom ∪ Set.range (algebraMap B (FractionRing B))
   let P : Set (FractionRing B) := {x | x ≠ 0 ∧
     ((∃ a ∈ maximalIdeal (M.Y.presheaf.stalk y), σ.hom a = x) ∨
@@ -190,3 +192,4 @@ theorem zariskiRiemannFibreQuasiCompact : ZariskiRiemannFibreQuasiCompact.{u} :=
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

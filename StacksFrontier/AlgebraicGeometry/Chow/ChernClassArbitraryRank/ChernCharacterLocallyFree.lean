@@ -79,7 +79,7 @@ theorem list_prod_homComponent_totalChernClassOfModule_eq_zero [CompactSpace X] 
     (List.ofFn fun j ↦
       TotalChowClass.homComponent (f j : ℕ) (totalChernClassOfModule C sX E)).prod = 0 := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-  have : IsNoetherian X := {}
+  have : AlgebraicGeometry.IsNoetherian X := {}
   refine TotalChowClass.eq_of_res_eq (isClopenDecomposition_rankLociFamily E) fun ρ ↦ ?_
   rw [map_list_prod, map_zero, List.map_ofFn]
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
@@ -93,7 +93,7 @@ theorem list_prod_homComponent_totalChernClassOfModule_eq_zero [CompactSpace X] 
     ((rankLociFamily E ρ).ι ≫ sX) hdimρ ((Scheme.Modules.pullback (rankLociFamily E ρ).ι).obj E)
     ρ.down f)
   congr 1
-  refine List.ofFn_inj.2 (funext fun j ↦ ?_)
+  refine List.ofFn_inj.2 (_root_.funext fun j ↦ ?_)
   change TotalChowClass.res _ rfl (TotalChowClass.homComponent _ _) = _
   rw [TotalChowClass.res_homComponent, res_totalChernClassOfModule_rankLocus]
 
@@ -118,7 +118,7 @@ theorem list_prod_eq_zero_of_le_length [CompactSpace X] {m : ℕ}
     calc l'.prod = (List.ofFn l'.get).prod := by rw [List.ofFn_get]
       _ = (List.ofFn fun j ↦
             TotalChowClass.homComponent (f j : ℕ) (totalChernClassOfModule C sX E)).prod := by
-          rw [funext hf]
+          rw [_root_.funext hf]
       _ = 0 := list_prod_homComponent_totalChernClassOfModule_eq_zero C sX E l'.length hdim' f
   rw [hprod, zero_mul]
 
@@ -248,7 +248,7 @@ factors, hence at least `m` once `p ≥ R m`. -/
 theorem exists_chernPolynomialClass_powerSumChernPolynomial_eq_zero [CompactSpace X]
     (hdim : topologicalKrullDim X < ⊤) :
     ∃ N : ℕ, ∀ p : ℕ, N < p →
-      chernPolynomialClass C sX E (powerSumChernPolynomial p : ChernPolynomial) = 0 := by
+      chernPolynomialClass C sX E (AlgebraicGeometry.powerSumChernPolynomial p : AlgebraicGeometry.ChernPolynomial) = 0 := by
   obtain ⟨m, hm⟩ := exists_lt_natCast_of_lt_top hdim
   obtain ⟨R, hR⟩ := exists_homComponent_totalChernClassOfModule_eq_zero C sX E
   set R' := max R 1 with hR'
@@ -284,9 +284,9 @@ theorem exists_chernPolynomialClass_powerSumChernPolynomial_eq_zero [CompactSpac
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by
     have : 0 < p := lt_of_le_of_lt (Nat.zero_le _) hp
     omega⟩
-  rw [coe_powerSumChernPolynomial_succ, chernPolynomialClass_rename_some]
+  rw [AlgebraicGeometry.coe_powerSumChernPolynomial_succ, chernPolynomialClass_rename_some]
   have hmem := commEval_mem (commute_homComponent_totalChernClassOfModule_pnat C sX E) hw
-    (powerSumPolynomial (q + 1)).property
+    (AlgebraicGeometry.powerSumPolynomial (q + 1)).property
   refine eq_zero_of_mem_chernProductSubgroup C sX E hm
     (chernProductSubgroup_antitone C sX E ?_ hmem)
   have h1 : (m : ℚ) ≤ ((q + 1 : ℕ) : ℚ) / R' := by
@@ -316,14 +316,14 @@ recursion**, in every positive degree. -/
 theorem commEval_powerSumPolynomial {R : Type*} [Ring R] {c : ℕ+ → R}
     (hc : ∀ i j, Commute (c i) (c j)) (r : R) :
     ∀ p : ℕ, 0 < p →
-      commEval hc (powerSumPolynomial p : MvPolynomial ℕ+ ℤ) = newtonPowerSum r c p := by
+      commEval hc (AlgebraicGeometry.powerSumPolynomial p : MvPolynomial ℕ+ ℤ) = AlgebraicGeometry.newtonPowerSum r c p := by
   intro p
   induction p using Nat.case_strong_induction_on with
   | zero => intro hp; omega
   | succ p ih =>
     intro _
     have hC : ∀ n : ℤ, commEval hc (C n) = (n : R) := fun n ↦ eq_intCast ((commEval hc).comp C) n
-    rw [newtonPowerSum_succ, coe_powerSumPolynomial_succ, map_add, map_sum]
+    rw [AlgebraicGeometry.newtonPowerSum_succ, AlgebraicGeometry.coe_powerSumPolynomial_succ, map_add, map_sum]
     congr 1
     · refine Finset.sum_congr rfl fun j hj ↦ ?_
       have hjp : j < p := Finset.mem_range.mp hj
@@ -340,12 +340,12 @@ theorem modulePowerSum_eq_chernPolynomialClassOfRank {Y : Scheme.{u}} (sY : Y �
     [LocallyOfFiniteType sY] (F : Y.Modules) (r : ℕ)
     [hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (p : ℕ) :
     modulePowerSum C sY F r hF p =
-      chernPolynomialClassOfRank C sY F r (powerSumChernPolynomial p : ChernPolynomial) := by
+      chernPolynomialClassOfRank C sY F r (AlgebraicGeometry.powerSumChernPolynomial p : AlgebraicGeometry.ChernPolynomial) := by
   rcases p with _ | p
-  · rw [modulePowerSum_zero, coe_powerSumChernPolynomial_zero, degreeZeroPowerSum,
+  · rw [modulePowerSum_zero, AlgebraicGeometry.coe_powerSumChernPolynomial_zero, AlgebraicGeometry.degreeZeroPowerSum,
       chernPolynomialClassOfRank, commEval_X]
     rfl
-  · rw [coe_powerSumChernPolynomial_succ, chernPolynomialClassOfRank, commEval_rename_some,
+  · rw [AlgebraicGeometry.coe_powerSumChernPolynomial_succ, chernPolynomialClassOfRank, commEval_rename_some,
       commEval_powerSumPolynomial _ ((r : ℤ) • (1 : TotalChowClass C sY)) (p + 1) (by omega)]
     rfl
 
@@ -354,7 +354,7 @@ the power sums glued from the rank loci are the values at `ℰ` of the polynomia
 Stacks 0F9B in the sense of Stacks 0FA7. -/
 theorem modulePowerSumArbitraryRank_eq_chernPolynomialClass (p : ℕ) :
     modulePowerSumArbitraryRank C sX E p =
-      chernPolynomialClass C sX E (powerSumChernPolynomial p : ChernPolynomial) := by
+      chernPolynomialClass C sX E (AlgebraicGeometry.powerSumChernPolynomial p : AlgebraicGeometry.ChernPolynomial) := by
   refine (eq_modulePowerSumArbitraryRank_of_res_eq C sX E p fun r ↦ ?_).symm
   have := isFiniteLocallyFreeOfRank_pullback_rankLocus E r
   rw [res_chernPolynomialClass_of_rank C sX E (rankLocus E r).ι rfl r,
@@ -392,7 +392,7 @@ rank and Chern classes of 0ESW (0FA7), so that ch(E) ∈ ∏_{p ≥ 0} (A^p(X) �
 theorem moduleChernCharacter_apply_eq (p : ℕ) :
     moduleChernCharacter C sX E p =
       ((Nat.factorial p : ℚ)⁻¹) ⊗ₜ[ℤ]
-        chernPolynomialComponent C sX E p (powerSumChernPolynomial p) := by
+        chernPolynomialComponent C sX E p (AlgebraicGeometry.powerSumChernPolynomial p) := by
   rw [moduleChernCharacter_apply, moduleChernCharacterComponent,
     modulePowerSumComponentArbitraryRank, modulePowerSumArbitraryRank_eq_chernPolynomialClass]
   rfl
@@ -401,8 +401,8 @@ theorem moduleChernCharacter_apply_eq (p : ℕ) :
 theorem moduleChernCharacter_zero :
     moduleChernCharacter C sX E 0 =
       (1 : ℚ) ⊗ₜ[ℤ] SectionZeroScheme.rankClassOfLocallyFree C sX E := by
-  rw [moduleChernCharacter_apply_eq, chernPolynomialComponent, coe_powerSumChernPolynomial_zero,
-    degreeZeroPowerSum, chernPolynomialClass_X_none,
+  rw [moduleChernCharacter_apply_eq, chernPolynomialComponent, AlgebraicGeometry.coe_powerSumChernPolynomial_zero,
+    AlgebraicGeometry.degreeZeroPowerSum, chernPolynomialClass_X_none,
     rankTotalClass_apply_zero_eq_rankClassOfLocallyFree, Nat.factorial_zero, Nat.cast_one,
     inv_one]
 

@@ -59,6 +59,7 @@ anything. The two statements about `shiftFunctorCompIsoId` are instead derived f
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits ZeroObject
 
 namespace DifferentialGradedModule
@@ -158,3 +159,4 @@ theorem toHomotopyCategory_shiftFunctorCompIsoId_inv_app (X : DifferentialGraded
   simp
 
 end DifferentialGradedModule
+end Stacks

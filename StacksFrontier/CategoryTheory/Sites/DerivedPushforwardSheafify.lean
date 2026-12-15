@@ -50,11 +50,13 @@ of the site. Only the source of a right derived functor needs enough injectives,
 required of the presheaf category of the target.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ w₁ w₂ a
 
@@ -155,3 +157,4 @@ end
 end CategoryTheory.Functor
 
 end
+end Stacks

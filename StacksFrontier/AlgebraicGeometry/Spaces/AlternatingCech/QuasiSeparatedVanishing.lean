@@ -100,18 +100,20 @@ source.
 * [Stacks Project, Tag 08GB](https://stacks.math.columbia.edu/tag/08GB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 
 namespace SpacesEtale
@@ -127,13 +129,13 @@ the `E₁`-page of [Stacks, Tag 0728] vanishes in *every* positive degree; the c
 bounds equal to one then gives the vanishing above `max_{p < d} (1 + p) = d`. -/
 theorem isZero_sheafH_of_boundsFibreDegrees (hSerre : AffineSerreVanishing B S hS)
     (Y : AlgebraicSpaces B S hS) (hYsep : IsAbsolutelySeparated B S hS hZ Y.obj)
-    (V : BigFppfOver B S hS) (hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (g : yoneda.obj V ⟶ Y.obj) (hg : IsEtale B S hS g) (hgsurj : IsSurjective B S hS g)
     (d : ℕ) (hgbd : BoundsFibreDegrees B S hS V g (d : ℤ))
     (F : Sheaf (topology B S hS Y) AddCommGrpCat.{u + 1})
     (hF : IsQuasicoherentAbelian B S hS Y F) (n : ℕ) (hn : d ≤ n) :
     IsZero (AddCommGrpCat.of (Sheaf.H F n)) := by
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
   have hgsep : IsSeparated B S hS g :=
     isSeparated_of_isEtale_of_scheme_isSeparated B S hS Y.obj Y.property V inferInstance g hg
   refine isZero_sheafH_of_zExt_column_bounds B S hS Y V g hg hgsurj hgsep d
@@ -153,7 +155,7 @@ two different universes, so the comparison is
 category. -/
 theorem subsingleton_sheafH_of_boundsFibreDegrees (hSerre : AffineSerreVanishing B S hS)
     (Y : AlgebraicSpaces B S hS) (hYsep : IsAbsolutelySeparated B S hS hZ Y.obj)
-    (V : BigFppfOver B S hS) (hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (g : yoneda.obj V ⟶ Y.obj) (hg : IsEtale B S hS g) (hgsurj : IsSurjective B S hS g)
     (d : ℕ) (hgbd : BoundsFibreDegrees B S hS V g (d : ℤ))
     (F : Sheaf (topology B S hS Y) AddCommGrpCat.{u + 1})
@@ -178,14 +180,14 @@ theorem isZero_zExt_koszulComplex_X_of_chart_over_quotient (hSerre : AffineSerre
     (hsep : IsSeparated B S hS U.obj.hom.hom)
     (hUrep : (underlying B S hS X U).obj.IsRepresentable)
     (hUsep : IsAbsolutelySeparated B S hS hZ (underlying B S hS X U).obj)
-    (p : ℕ) (V : BigFppfOver B S hS) (hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (p : ℕ) (V : BigFppfOver B S hS) (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (g : yoneda.obj V ⟶ (diagonalComplementQuotient B S hS X U (p + 1) hsep).obj)
     (hg : IsEtale B S hS g) (hgsurj : IsSurjective B S hS g)
     (dp : ℕ) (hgbd : BoundsFibreDegrees B S hS V g (dp : ℤ))
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1})
     (hF : IsQuasicoherentAbelian B S hS X F) (q : ℕ) (hq : dp ≤ q) :
     IsZero (AddCommGrpCat.of
-      (Abelian.zExt ((koszulComplex B S hS X U).X p) F (q : ℤ))) :=
+      (CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X p) F (q : ℤ))) :=
   isZero_zExt_koszulComplex_X_of_subsingleton_sheafH B S hS X U hsep p q F
     (subsingleton_sheafH_of_boundsFibreDegrees B S hS hZ hSerre
       (diagonalComplementQuotient B S hS X U (p + 1) hsep)
@@ -225,22 +227,22 @@ site, whose Čech hypothesis is
 `AlgebraicGeometry.Space.SmallEtale.isZero_cechCohomology_comparisonCoefficients_forall`. -/
 theorem isZero_sheafH_of_data_072C
     (X : AlgebraicSpaces B S hS)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (f : yoneda.obj U ⟶ X.obj) (hf : IsEtale B S hS f) (hfsurj : IsSurjective B S hS f)
     (d : ℕ) (hd : BoundsFibreDegrees B S hS U f (d : ℤ)) (dp : ℕ → ℕ)
     (hdata : ∀ (hsep : IsSeparated B S hS f) (p : ℕ), p ≤ d →
       ∃ (V : BigFppfOver B S hS)
         (g : yoneda.obj V ⟶ (SpacesEtale.diagonalComplementQuotient B S hS X
           (SpacesEtale.chartObj B S hS X U f hf) (p + 1) hsep).obj),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
           IsEtale B S hS g ∧ IsSurjective B S hS g ∧
           BoundsFibreDegrees B S hS V g (dp p : ℤ))
     (M : SheafOfModules.{u + 1} (SpacesEtale.spacesEtaleRing B S hS X))
-    (hM : M.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (n : ℕ) (hn : (Finset.range (d + 1)).sup (fun p => dp p + p) ≤ n) :
     IsZero (AddCommGrpCat.of (Sheaf.H
       ((SheafOfModules.toSheaf.{u + 1} (SpacesEtale.spacesEtaleRing B S hS X)).obj M) n)) := by
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   have hSerre : SpacesEtale.AffineSerreVanishing B S hS :=
     SpacesEtale.affineSerreVanishing_of_isZero_cechCohomology B S hS
       (SmallEtale.isZero_cechCohomology_comparisonCoefficients_forall B S hS)
@@ -306,22 +308,22 @@ spaces-etale site of X. The existence of the choices (1)-(5) is \
 AlgebraicGeometry.Space.exists_affine_etale_surjective_cover_diagonalComplementQuotient"]
 theorem isZero_sheafH_of_boundsFibreDegrees_of_diagonalComplementQuotient
     (X : AlgebraicSpaces B S hS)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (f : yoneda.obj U ⟶ X.obj) (hf : IsEtale B S hS f) (hfsurj : IsSurjective B S hS f)
     (d : ℤ) (hd : BoundsFibreDegrees B S hS U f d) (dp : ℕ → ℤ)
     (hdata : ∀ (hsep : IsSeparated B S hS f) (p : ℕ), (p : ℤ) ≤ d →
       ∃ (V : BigFppfOver B S hS)
         (g : yoneda.obj V ⟶ (SpacesEtale.diagonalComplementQuotient B S hS X
           (SpacesEtale.chartObj B S hS X U f hf) (p + 1) hsep).obj),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
           IsEtale B S hS g ∧ IsSurjective B S hS g ∧
           BoundsFibreDegrees B S hS V g (dp p))
     (M : SheafOfModules.{u + 1} (SpacesEtale.spacesEtaleRing B S hS X))
-    (hM : M.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (n : ℕ) (hn : ∀ p : ℕ, (p : ℤ) ≤ d → dp p + p ≤ n) :
     IsZero (AddCommGrpCat.of (Sheaf.H
       ((SheafOfModules.toSheaf.{u + 1} (SpacesEtale.spacesEtaleRing B S hS X)).obj M) n)) := by
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   have hSerre : SpacesEtale.AffineSerreVanishing B S hS :=
     SpacesEtale.affineSerreVanishing_of_isZero_cechCohomology B S hS
       (SmallEtale.isZero_cechCohomology_comparisonCoefficients_forall B S hS)
@@ -388,7 +390,7 @@ theorem exists_forall_isZero_sheafH_of_isQuasiCompactSpace_072C
     (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) :
     ∃ N : ℕ, ∀ (M : SheafOfModules.{u + 1} (SpacesEtale.spacesEtaleRing B S hS X)),
-      M.IsQuasicoherentOnSite → ∀ n : ℕ, N ≤ n →
+      (SheafOfModules.IsQuasicoherentOnSite M) → ∀ n : ℕ, N ≤ n →
         IsZero (AddCommGrpCat.of (Sheaf.H
           ((SheafOfModules.toSheaf.{u + 1} (SpacesEtale.spacesEtaleRing B S hS X)).obj M) n)) := by
   classical
@@ -411,3 +413,4 @@ theorem exists_forall_isZero_sheafH_of_isQuasiCompactSpace_072C
 end AlgebraicGeometry.Space
 
 end
+end Stacks

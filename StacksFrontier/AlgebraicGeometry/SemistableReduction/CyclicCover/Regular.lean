@@ -51,7 +51,7 @@ theorem smooth_sections [Smooth f] (U : Z.affineOpens) :
 
 /-- **The cyclic cover `X` over `k[[π]]` is regular.** -/
 theorem isRegular_cover [Smooth f] (hn : (n : k) ≠ 0) :
-    IsRegular (cover f φ (PowerSeries k) PowerSeries.X) := by
+    AlgebraicGeometry.IsRegular (cover f φ (PowerSeries k) PowerSeries.X) := by
   intro x
   obtain ⟨U, ⟨hU, -, ⟨b⟩⟩, hxU, -⟩ := Opens.isBasis_iff_nbhd.1 (situation f L).isBasis_chartOpens
     (show baseChangeFst f (PowerSeries k) (coverMap f φ _ PowerSeries.X x) ∈ (⊤ : Z.Opens) from

@@ -18,11 +18,13 @@ filtration-and-symbol pair.
 
 @[expose] public noncomputable section
 
-open MvPolynomial
+namespace Stacks
+open _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry.SemistableReduction
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Consequences of additivity alone
 
@@ -76,3 +78,4 @@ end SymbolAdd
 
 end AlgebraicGeometry.SemistableReduction
 
+end Stacks

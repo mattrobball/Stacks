@@ -56,9 +56,10 @@ resolving datum `⊤` and so taking two `trivial` arguments.
 * [Stacks Project, Tag 0D70](https://stacks.math.columbia.edu/tag/0D70)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -99,3 +100,4 @@ instance isTriangulated_derivedTotalInverseImage :
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

@@ -38,11 +38,13 @@ Write `K_s` for the separable closure of `k` in `K`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -50,8 +52,8 @@ variable (k : Type u) [Field k]
 extension is finite étale over `Spec k`. -/
 lemma finiteEtale_specMap_algebraMap_adjoin (K : Type u) [Field K] [Algebra k K]
     [Algebra.IsSeparable k K] (s : Finset K) :
-    IsFinite (Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (s : Set K))))) ∧
-      Etale (Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (s : Set K))))) := by
+    AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (s : Set K))))) ∧
+      AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (s : Set K))))) := by
   set A := Algebra.adjoin k (s : Set K)
   have hfin : Module.Finite k A :=
     Algebra.finite_adjoin_of_finite_of_isIntegral s.finite_toSet
@@ -61,66 +63,66 @@ lemma finiteEtale_specMap_algebraMap_adjoin (K : Type u) [Field K] [Algebra k K]
   have : Algebra.FormallyEtale k A := Algebra.FormallyEtale.of_isSeparable k A
   have : Algebra.FinitePresentation k A := Algebra.FinitePresentation.of_finiteType.mp inferInstance
   have : Algebra.Etale k A := ⟨‹_›, ‹_›⟩
-  exact ⟨(IsFinite.SpecMap_iff _).mpr (RingHom.finite_algebraMap.mpr hfin),
-    HasRingHomProperty.Spec_iff.mpr (RingHom.etale_algebraMap.mpr inferInstance)⟩
+  exact ⟨(AlgebraicGeometry.IsFinite.SpecMap_iff _).mpr (RingHom.finite_algebraMap.mpr hfin),
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (RingHom.etale_algebraMap.mpr inferInstance)⟩
 
 /-- **The separable case.** For a separable algebraic extension `K/k` and a quasi-compact
 quasi-separated scheme `X` over `k`, the projection `Spec K ×_k X ⟶ X` dominates finite étale
 covers. -/
 theorem dominatesFiniteEtale_pullbackSnd_of_isSeparable (K : Type u) [Field K] [Algebra k K]
-    [Algebra.IsSeparable k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [CompactSpace X]
+    [Algebra.IsSeparable k K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [CompactSpace X]
     [QuasiSeparatedSpace X] :
-    DominatesFiniteEtale (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k K))) f) := by
-  have hstage : ∀ i : (Finset K)ᵒᵖ, IsAffineHom (pullback.snd
-      (Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (i.unop : Set K))))) f) :=
+    DominatesFiniteEtale (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f) := by
+  have hstage : ∀ i : (Finset K)ᵒᵖ, AlgebraicGeometry.IsAffineHom (pullback.snd
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (i.unop : Set K))))) f) :=
     fun i ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (IsPullback.of_hasPullback _ f) (isAffineHom_of_isAffine _)
+      (IsPullback.of_hasPullback _ f) (AlgebraicGeometry.isAffineHom_of_isAffine _)
   have : ∀ i : (Finset K)ᵒᵖ, CompactSpace ((AdjoinFinset.bcDiagram k K f).obj i) := by
     intro i
     have := hstage i
-    change CompactSpace ↥(pullback
-      (Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (i.unop : Set K))))) f)
-    exact QuasiCompact.compactSpace_of_compactSpace (pullback.snd
-      (Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (i.unop : Set K))))) f)
+    change CompactSpace ↥(Limits.pullback
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (i.unop : Set K))))) f)
+    exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.snd
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (i.unop : Set K))))) f)
   have : ∀ i : (Finset K)ᵒᵖ, QuasiSeparatedSpace ((AdjoinFinset.bcDiagram k K f).obj i) := by
     intro i
     have := hstage i
-    change QuasiSeparatedSpace ↥(pullback
-      (Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (i.unop : Set K))))) f)
-    exact quasiSeparatedSpace_of_quasiSeparated (pullback.snd
-      (Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (i.unop : Set K))))) f)
-  have : ∀ {i j : (Finset K)ᵒᵖ} (e : i ⟶ j), IsAffineHom ((AdjoinFinset.bcDiagram k K f).map e) :=
+    change QuasiSeparatedSpace ↥(Limits.pullback
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (i.unop : Set K))))) f)
+    exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.snd
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (i.unop : Set K))))) f)
+  have : ∀ {i j : (Finset K)ᵒᵖ} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom ((AdjoinFinset.bcDiagram k K f).map e) :=
     AdjoinFinset.bcDiagram_isAffineHom k K f
   refine dominatesFiniteEtale_of_isLimit (AdjoinFinset.bcDiagram k K f) (AdjoinFinset.bcCone k K f)
     (AdjoinFinset.isLimitBcCone k K f) _
-    (fun i ↦ pullback.snd (Spec.map (CommRingCat.ofHom
+    (fun i ↦ pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap k (Algebra.adjoin k (i.unop : Set K))))) f)
     (AdjoinFinset.bcProj_snd k K f) (fun i ↦ ?_)
   obtain ⟨h₁, h₂⟩ := finiteEtale_specMap_algebraMap_adjoin k K i.unop
-  have : IsFinite (pullback.snd (Spec.map (CommRingCat.ofHom
+  have : AlgebraicGeometry.IsFinite (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap k (Algebra.adjoin k (i.unop : Set K))))) f) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback _ f) h₁
-  have : Etale (pullback.snd (Spec.map (CommRingCat.ofHom
+  have : AlgebraicGeometry.Etale (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap k (Algebra.adjoin k (i.unop : Set K))))) f) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback _ f) h₂
-  exact dominatesFiniteEtale_of_finiteEtale (pullback.snd (Spec.map (CommRingCat.ofHom
+  exact dominatesFiniteEtale_of_finiteEtale (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap k (Algebra.adjoin k (i.unop : Set K))))) f)
 
 /-- **The algebraic case.** For an algebraic extension `K/k` and a quasi-compact
 quasi-separated scheme `X` over `k`, the projection `X ×_k K ⟶ X` dominates finite étale
 covers. -/
 theorem dominatesFiniteEtale_pullbackFst_of_isAlgebraic (K : Type u) [Field K] [Algebra k K]
-    [Algebra.IsAlgebraic k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [CompactSpace X]
+    [Algebra.IsAlgebraic k K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [CompactSpace X]
     [QuasiSeparatedSpace X] :
-    DominatesFiniteEtale (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
+    DominatesFiniteEtale (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
   let Ks := separableClosure k K
-  let sKs := Spec.map (CommRingCat.ofHom (algebraMap k Ks))
-  let sK := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let ι := Spec.map (CommRingCat.ofHom (algebraMap Ks K))
+  let sKs := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ks))
+  let sK := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let ι := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ks K))
   have hι : ι ≫ sKs = sK := by
-    simp only [ι, sKs, sK, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    simp only [ι, sKs, sK, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
       ← IsScalarTower.algebraMap_eq]
-  let h : pullback f sK ⟶ pullback sKs f :=
+  let h : Limits.pullback f sK ⟶ Limits.pullback sKs f :=
     pullback.lift (pullback.snd f sK ≫ ι) (pullback.fst f sK) (by
       rw [Category.assoc, hι, pullback.condition])
   have hcomp : h ≫ pullback.snd sKs f = pullback.fst f sK := pullback.lift_snd _ _ _
@@ -140,15 +142,16 @@ theorem dominatesFiniteEtale_pullbackFst_of_isAlgebraic (K : Type u) [Field K] [
 instance an algebraic closure) and `X` a quasi-compact quasi-separated scheme over `k` whose base
 change `X_K` is connected. Then `π₁(X_K, x) → π₁(X, x)` is injective. -/
 theorem injective_etaleFundamentalGroupMap_of_isAlgebraic (K : Type u) [Field K] [Algebra k K]
-    [Algebra.IsAlgebraic k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [CompactSpace X]
+    [Algebra.IsAlgebraic k K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [CompactSpace X]
     [QuasiSeparatedSpace X]
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))))]
-    (x : GeometricPoint (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))]
+    (x : GeometricPoint (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
     letI : ConnectedSpace ↥X := connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k K f
     Function.Injective (etaleFundamentalGroupMap
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) x) :=
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) x) :=
   let : ConnectedSpace ↥X := connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k K f
   injective_etaleFundamentalGroupMap_of_dominatesFiniteEtale _ x
     (dominatesFiniteEtale_pullbackFst_of_isAlgebraic k K f)
 
 end AlgebraicGeometry
+end Stacks

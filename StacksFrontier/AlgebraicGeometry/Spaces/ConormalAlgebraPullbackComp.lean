@@ -82,16 +82,18 @@ Stacks 09RS asserts a homomorphism `f^*𝒞_{Z'/X',*} ⟶ 𝒞_{Z/X,*}` of sheav
 * [Stacks Project, Tag 0FQX](https://stacks.math.columbia.edu/tag/0FQX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z Z' X' : AlgebraicSpaces B S hS}
 
 /-- **The first factor of the canonical map of [Stacks Project, Tag 09RS], with its source
@@ -130,3 +132,4 @@ theorem conormalAlgebraPullbackCompMap_eq (f : Z ⟶ Z') (i' : Z' ⟶ X') :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

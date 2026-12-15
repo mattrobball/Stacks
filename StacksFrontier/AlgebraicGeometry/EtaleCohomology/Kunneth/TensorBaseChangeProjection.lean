@@ -178,18 +178,18 @@ theorem isIso_baseChangeMap_app_of_derivedBaseChangeHolds (m : ℕ) {X S : Schem
   obtain ⟨b, hb⟩ := K.property
   have := commShift_smallEtaleDerivedBaseChangeAb f' g h e sq.w
   have hUK : ((forgetDerivedPlus (ULift.{u + 1} (ZMod m)) T).obj K).IsGE b :=
-    (etaleToSheaf (ULift.{u + 1} (ZMod m)) T).isGE_mapDerivedCategoryPlus_obj K b
-      ((DerivedCategory.Plus.isGE_ι_obj_iff K b).1 hb)
+    (CategoryTheory.Functor.isGE_mapDerivedCategoryPlus_obj (etaleToSheaf (ULift.{u + 1} (ZMod m)) T) K b
+      ((DerivedCategory.Plus.isGE_ι_obj_iff K b).1 hb))
   refine DerivedCategory.Plus.isIso_app_of_isGE_of_isIso_app_single
     (smallEtaleDerivedBaseChangeAb f' g h e sq.w) ?_ ?_ _ b hUK fun q => ?_
   · intro L k hL
     have := hL
-    have := (smallEtalePushforwardAb g).isGE_rightDerivedFunctorPlus_obj L k
-    exact (smallEtalePullbackAb f').isGE_rightDerivedFunctorPlus_obj _ k
+    have := (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (smallEtalePushforwardAb g) L k)
+    exact (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (smallEtalePullbackAb f') _ k)
   · intro L k hL
     have := hL
-    have := (smallEtalePullbackAb e).isGE_rightDerivedFunctorPlus_obj L k
-    exact (smallEtalePushforwardAb h).isGE_rightDerivedFunctorPlus_obj _ k
+    have := (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (smallEtalePullbackAb e) L k)
+    exact (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (smallEtalePushforwardAb h) _ k)
   · exact hf s p f' hp g h e sq _ (nsmul_eq_zero_homology_forgetDerivedPlus m T K q)
 
 /-- `isIso_baseChangeMap_app_of_derivedBaseChangeHolds` at a sheaf of `ℤ/mℤ̲`-modules placed in a

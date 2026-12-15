@@ -25,15 +25,17 @@ particular for the canonical one, which exists for every morphism of algebraic s
 * [Stacks Project, Tag 0DM6](https://stacks.math.columbia.edu/tag/0DM6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **`Hilb_{X/Y} ⟶ Y` is separated.** For a morphism `f : X ⟶ Y` of algebraic spaces of finite
 presentation, the morphism to the base of any model of the Hilbert functor of `f` is separated:
@@ -49,3 +51,4 @@ theorem HilbertPresheafModel.isSeparated_toBase {f : X ⟶ Y}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

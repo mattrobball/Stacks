@@ -78,6 +78,7 @@ that version must hypothesize `l ∈ dualPiece M n` and split into cases.
 * [Stacks Project, Tag 09K3](https://stacks.math.columbia.edu/tag/09K3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -425,3 +426,4 @@ def dualRegular (A : DifferentialGradedAlgebra R) : DifferentialGraded.LeftModul
 end DifferentialGradedModule
 
 end
+end Stacks

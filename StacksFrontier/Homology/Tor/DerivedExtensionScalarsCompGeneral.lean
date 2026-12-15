@@ -44,9 +44,10 @@ All declarations are in the namespace `StacksDraft.DerivedExtensionScalarsComp`.
 * [Stacks Project, Tag 08HW](https://stacks.math.columbia.edu/tag/08HW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open CochainComplex.DerivedExtensionScalars CochainComplex.KFlat
 
 namespace StacksDraft.DerivedExtensionScalarsComp
@@ -115,7 +116,7 @@ transports invertibility along it. -/
 instance isIso_derivedExtensionScalarsCompHomGeneral [HasDerivedCategory.{w} (ModuleCat.{u} R)]
     [HasDerivedCategory.{w} (ModuleCat.{u} S)] [HasDerivedCategory.{w} (ModuleCat.{u} T)] :
     IsIso (derivedExtensionScalarsCompHomGeneral f g) := by
-  have hα (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) :
+  have hα (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
       IsIso ((derivedExtensionScalarsCompHomGeneral f g).app (DerivedCategory.Q.obj P)) := by
     have := (totalDerivedExtensionScalars.{u, u, u} (g.comp f)).comparison_isIso_of_kFlat P hP
     have := (totalDerivedExtensionScalars.{u, u, u} f).comparison_isIso_of_kFlat P hP
@@ -199,3 +200,4 @@ theorem derivedExtensionScalarsCompIsoGeneral_eqToIso_comp_comparison
 end StacksDraft.DerivedExtensionScalarsComp
 
 end
+end Stacks

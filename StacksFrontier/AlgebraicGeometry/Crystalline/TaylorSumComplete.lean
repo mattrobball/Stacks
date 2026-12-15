@@ -32,6 +32,7 @@ the `p`-adically completed divided power envelope of the source requires.
 * [Stacks Project, Tag 07JE](https://stacks.math.columbia.edu/tag/07JE)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -41,7 +42,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 open Finset.HasAntidiagonal
 
 universe u uI
@@ -65,7 +66,7 @@ theorem map_mem_pPowSmul_of_addMonoidHom (g : X →+ Y) {n : ℕ} {x : X}
   rw [← hy, hcast, Nat.cast_smul_eq_nsmul, Nat.cast_smul_eq_nsmul, map_nsmul]
 
 /-- A scalar in `(p)^n` carries every element into `p^n Y`. -/
-theorem smul_mem_pPowSmul_of_mem {n : ℕ} {c : D} (hc : c ∈ pAdicIdeal (A := D) p ^ n) (y : Y) :
+theorem smul_mem_pPowSmul_of_mem {n : ℕ} {c : D} (hc : c ∈ DividedPowers.pAdicIdeal (A := D) p ^ n) (y : Y) :
     c • y ∈ pPowSmul p D Y n :=
   Submodule.smul_mem_smul hc Submodule.mem_top
 
@@ -75,14 +76,14 @@ theorem pPowSmul_antitone {m n : ℕ} (h : m ≤ n) : pPowSmul p D Y n ≤ pPowS
 
 /-- A ring endomorphism carries `(p)^n` into itself. -/
 theorem ringHom_mem_pAdicIdeal_pow (g : D →+* D) {n : ℕ} {c : D}
-    (hc : c ∈ pAdicIdeal (A := D) p ^ n) : g c ∈ pAdicIdeal (A := D) p ^ n := by
-  have h : (pAdicIdeal (A := D) p ^ n).map g ≤ pAdicIdeal (A := D) p ^ n := by
-    rw [Ideal.map_pow, pAdicIdeal, Ideal.map_span, Set.image_singleton, map_natCast]
+    (hc : c ∈ DividedPowers.pAdicIdeal (A := D) p ^ n) : g c ∈ DividedPowers.pAdicIdeal (A := D) p ^ n := by
+  have h : (DividedPowers.pAdicIdeal (A := D) p ^ n).map g ≤ DividedPowers.pAdicIdeal (A := D) p ^ n := by
+    rw [Ideal.map_pow, DividedPowers.pAdicIdeal, Ideal.map_span, Set.image_singleton, map_natCast]
   exact h (Ideal.mem_map_of_mem g hc)
 
 /-- The ideal `(p)^n` is the submodule `p^n D`. -/
 theorem mem_pPowSmul_self_iff {n : ℕ} {c : D} :
-    c ∈ pPowSmul p D D n ↔ c ∈ pAdicIdeal (A := D) p ^ n := by
+    c ∈ pPowSmul p D D n ↔ c ∈ DividedPowers.pAdicIdeal (A := D) p ^ n := by
   rw [pPowSmul, Ideal.smul_top_eq_map, Algebra.algebraMap_self, Ideal.map_id]
   rfl
 
@@ -152,7 +153,7 @@ include hfin in
 /-- **The Taylor sum converges in a `p`-adically complete module**: there is an element of `N`
 congruent modulo `p^n N` to every truncation that contains the multi-indices whose operator does
 not land in `p^n M`. -/
-theorem exists_taylorSum (hN : IsPrecomplete (pAdicIdeal (A := (D : Type u)) p) N) (m : M) :
+theorem exists_taylorSum (hN : IsPrecomplete (DividedPowers.pAdicIdeal (A := (D : Type u)) p) N) (m : M) :
     ∃ t : N, ∀ (n : ℕ) (S : Finset (ι →₀ ℕ)),
       (∀ K ∉ S, thetaPow K m ∈ pPowSmul p (D : Type u) M n) →
         t - ∑ K ∈ S, taylorSumTerm D thetaPow incl zeta m K ∈ pPowSmul p (D : Type u) N n := by
@@ -170,7 +171,7 @@ theorem exists_taylorSum (hN : IsPrecomplete (pAdicIdeal (A := (D : Type u)) p) 
   have h2 := sum_taylorSumTerm_sub_mem p D thetaPow incl zeta m n _ S (hgood n) hS
   exact sub_mem_of_sub_mem_of_sub_mem h1 h2
 
-variable (hN : IsAdicComplete (pAdicIdeal (A := (D : Type u)) p) N)
+variable (hN : IsAdicComplete (DividedPowers.pAdicIdeal (A := (D : Type u)) p) N)
 
 /-- **The Taylor sum `∑_K ζ^{[K]} • ι(θ_K m)`** in a `p`-adically complete module. -/
 def completeTaylorSum (m : M) : N :=
@@ -222,7 +223,7 @@ variable (p : ℕ) (D : DividedPowerRing.{u}) {ι : Type uI}
   (zeta : ι → (D : Type u))
   (hfin : ∀ (n : ℕ) (m : M),
     {K : ι →₀ ℕ | thetaPow K m ∉ pPowSmul p (D : Type u) M n}.Finite)
-  (hN : IsAdicComplete (pAdicIdeal (A := (D : Type u)) p) N)
+  (hN : IsAdicComplete (DividedPowers.pAdicIdeal (A := (D : Type u)) p) N)
 
 /-- **The Taylor sum is additive**, the composite coordinate operators being additive. -/
 theorem taylorSum_add (hfamM : IsThetaMonomialFamily M theta thetaPow)
@@ -275,9 +276,9 @@ theorem taylorSum_smul {delta : ι → (D.carrier → D.carrier)}
       theta i (a • m) = a • theta i m + delta i a • m)
     (hzeta : ∀ i, zeta i ∈ D.ideal)
     (htay : ∀ (a : (D : Type u)) (n : ℕ), ∃ T : Finset (ι →₀ ℕ),
-      (∀ J ∉ T, deltaPow J a ∈ pAdicIdeal (A := (D : Type u)) p ^ n) ∧
+      (∀ J ∉ T, deltaPow J a ∈ DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n) ∧
         f a - ∑ J ∈ T, g (deltaPow J a) * taylorMonomial D zeta J ∈
-          pAdicIdeal (A := (D : Type u)) p ^ n)
+          DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n)
     (a : (D : Type u)) (m : M) :
     completeTaylorSum p D thetaPow incl zeta hfin hN (a • m) =
       f a • completeTaylorSum p D thetaPow incl zeta hfin hN m := by
@@ -362,8 +363,8 @@ variable (p : ℕ) (D : DividedPowerRing.{u}) {ι : Type uI} [DecidableEq ι]
   {theta : ι → (M → M)} {thetaPow : (ι →₀ ℕ) → (M → M)}
   (hfin : ∀ (n : ℕ) (m : M),
     {K : ι →₀ ℕ | thetaPow K m ∉ pPowSmul p (D : Type u) M n}.Finite)
-  (hN : IsAdicComplete (pAdicIdeal (A := (D : Type u)) p) N)
-  (hN₂ : IsAdicComplete (pAdicIdeal (A := (D : Type u)) p) N₂)
+  (hN : IsAdicComplete (DividedPowers.pAdicIdeal (A := (D : Type u)) p) N)
+  (hN₂ : IsAdicComplete (DividedPowers.pAdicIdeal (A := (D : Type u)) p) N₂)
 
 omit [DecidableEq ι] in
 /-- **A linear map commutes with Taylor sums**: `φ (∑_K ζ^{[K]} • ι(θ_K m)) =
@@ -506,3 +507,4 @@ end Composition
 end Crystalline
 
 end
+end Stacks

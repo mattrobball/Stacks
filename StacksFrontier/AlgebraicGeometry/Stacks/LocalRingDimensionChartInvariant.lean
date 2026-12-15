@@ -50,15 +50,17 @@ of the diagonal of an algebraic stack, and it is carried by both conditions of t
 * [Stacks Project, Tag 0DSA](https://stacks.math.columbia.edu/tag/0DSA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The invariant of Stacks 0DSA at a chart and a point of it.** For every presented
 self-intersection of the smooth chart `g : V ⟶ 𝒳` — a 2-fibre product square `T` for the cospan
@@ -72,16 +74,16 @@ that data and a presentation exists, which is
 def HasChartInvariant {𝒳 : AlgebraicStacks.{u, w} B S hS} (V : BigFppfOver B S hS)
     (g : schemeStack.{u, w} B S hS V ⟶ 𝒳) (ν : Space.points B S hS (yoneda.obj V)) (d : ℤ) :
     Prop :=
-  ∀ (T : Bicategory.TwoCommSq g g) (_hT : Bicategory.IsTwoFibreProduct T)
+  ∀ (T : CategoryTheory.Bicategory.TwoCommSq g g) (_hT : CategoryTheory.Bicategory.IsTwoFibreProduct T)
       (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hQ : IsAlgebraicSpace B S hS Q)
       (eQ : StacksRepresentableCFG.EquivalenceOver
-        T.pt.val.val.p (presheafOfCategories (Q ⋙ typeToCat)).p)
-      (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T),
+        T.pt.val.val.p (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
+      (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T),
     HasRelationLocalRingDimension B S hS V g T Q
-      (PresheafOfCategories.sliceElementsEquivalenceOver V) eQ
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) eQ
       (Space.pointsMap B S hS (yoneda.obj V)
         (selfIntersectionDiagonalMap B S hS V g T Q
-          (PresheafOfCategories.sliceElementsEquivalenceOver V) eQ δ) ν) d
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) eQ δ) ν) d
 
 /-- **The presentation quantifier of Stacks 0DS9 may be read either way.** At a smooth chart of
 an algebraic stack, some presented self-intersection measures the invariant of Stacks 0DSA to be
@@ -96,25 +98,25 @@ theorem hasChartInvariant_iff_exists {𝒳 : AlgebraicStacks.{u, w} B S hS}
     (V : BigFppfOver B S hS) (g : schemeStack.{u, w} B S hS V ⟶ 𝒳)
     (ν : Space.points B S hS (yoneda.obj V)) (d : ℤ) :
     HasChartInvariant.{u, w} B S hS V g ν d ↔
-      ∃ (T : Bicategory.TwoCommSq g g) (_hT : Bicategory.IsTwoFibreProduct T)
+      ∃ (T : CategoryTheory.Bicategory.TwoCommSq g g) (_hT : CategoryTheory.Bicategory.IsTwoFibreProduct T)
         (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hQ : IsAlgebraicSpace B S hS Q)
         (eQ : StacksRepresentableCFG.EquivalenceOver
-          T.pt.val.val.p (presheafOfCategories (Q ⋙ typeToCat)).p)
-        (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T),
+          T.pt.val.val.p (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
+        (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS V g) T),
         HasRelationLocalRingDimension B S hS V g T Q
-          (PresheafOfCategories.sliceElementsEquivalenceOver V) eQ
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) eQ
           (Space.pointsMap B S hS (yoneda.obj V)
             (selfIntersectionDiagonalMap B S hS V g T Q
-              (PresheafOfCategories.sliceElementsEquivalenceOver V) eQ δ) ν) d := by
+              (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) eQ δ) ν) d := by
   constructor
   · intro hall
     obtain ⟨T, hT, Q, hQ, ⟨eQ⟩⟩ := exists_presentedSelfIntersection.{u, w} B S hS V g
     exact ⟨T, hT, Q, hQ, eQ,
-      Bicategory.twoFibreProductPreHom hT (selfIntersectionDiagonalSquare B S hS V g),
+      CategoryTheory.Bicategory.twoFibreProductPreHom hT (selfIntersectionDiagonalSquare B S hS V g),
       hall T hT Q hQ eQ _⟩
   · rintro ⟨T, hT, Q, hQ, eQ, δ, hd⟩ T' hT' Q' hQ' eQ' δ'
     exact (hasRelationLocalRingDimension_transport_twoFibreProduct B S hS V g T T' Q Q'
-      (PresheafOfCategories.sliceElementsEquivalenceOver V) eQ eQ' hT hT' δ δ' ν d).1 hd
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) eQ eQ' hT hT' δ δ' ν d).1 hd
 
 /-- **Condition (1) of Stacks 0DS9 in terms of the invariant at a chart.** The dimension of the
 local ring of Stacks 0DSA is `d` exactly when some scheme of the site carries a smooth
@@ -164,3 +166,4 @@ theorem hasLocalRingDimensionAtEveryChart_iff_forall_hasChartInvariant
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

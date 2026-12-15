@@ -66,15 +66,17 @@ is `AlgebraicGeometry.FormalSpace.FactorsAdicCompleteDvrPoints`.
 * [Stacks Project, Tag 0GDL](https://stacks.math.columbia.edu/tag/0GDL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Ad (i): the Jacobian and the Cramer ideal -/
 
@@ -171,7 +173,7 @@ applied to `Δ_f ≫ pr₂ = 𝟙 X`. -/
 theorem isRigEtale_diagonal_of_isRigEtale_of_isProper {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hX : IsLocallyNoetherian B S hS X) (hY : IsLocallyNoetherian B S hS Y)
     (hproper : IsProper B S hS f) (hf : IsRigEtale B S hS f) :
-    IsLocallyNoetherian B S hS (pullback f f) ∧
+    IsLocallyNoetherian B S hS (Limits.pullback f f) ∧
       IsRigEtale B S hS (pullback.diagonal f) := by
   have hXX := isLocallyNoetherian_pullback_of_isRigEtale B S hS f f hX hY hX hf
     hproper.isRepresentable
@@ -288,3 +290,4 @@ theorem isFormalModification_iff_artinConditions {X Y : FppfSheaf B S hS} (f : X
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

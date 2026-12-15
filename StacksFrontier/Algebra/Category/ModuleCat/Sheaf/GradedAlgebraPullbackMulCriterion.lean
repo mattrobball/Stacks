@@ -56,7 +56,7 @@ namespace Stacks.Sheaves.GradedAlgebraEssentiallySmall
 
 universe v u₁ w
 
-variable {X Y : RingedSite.{u₁, v, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u₁, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
@@ -75,7 +75,7 @@ public noncomputable abbrev pullbackSetMap (n : ℤ) :
     f.toToposHom.inverseImage.obj (Stacks.underlyingModuleSheaf Y.J (B.piece n)) ⟶
       Stacks.underlyingModuleSheaf X.J (A.piece n) :=
   pullbackScalarUnit f (B.piece n) ≫
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map (e n)
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map (e n)
 
 /-- **The underlying morphisms of sheaves of sets of a degreewise family out of a pullback commute
 with the multiplications**: the inverse image of the multiplication of `B`, followed by the
@@ -112,24 +112,24 @@ public theorem pullbackSetMap_mul_inverseImageSections
       (A.mul i j).app U ((pullbackSetMap f B A e i).hom.app U x)
         ((pullbackSetMap f B A e j).hom.app U y) := by
   have happ := congrArg
-    (fun k => (Sheaf.sectionsFunctor X.J U).map k
+    (fun k => (CategoryTheory.Sheaf.sectionsFunctor X.J U).map k
       (CategoryTheory.Functor.prodObjMk
         (P := transportSections X.J f.toToposHom.inverseImage U) x y))
     (he i j)
   refine Eq.trans ?_ (Eq.trans happ ?_)
-  · exact (((Sheaf.sectionsFunctor X.J U).map_comp_apply _ _ _).trans
-      (Sheaf.sectionsFunctor_map_apply _ _)).symm
+  · exact (((CategoryTheory.Sheaf.sectionsFunctor X.J U).map_comp_apply _ _ _).trans
+      (CategoryTheory.Sheaf.sectionsFunctor_map_apply _ _)).symm
   · have hcomp : ∀ {Z W : X.Topos}
         (p : f.toToposHom.inverseImage.obj (Stacks.underlyingModuleSheaf Y.J (B.piece i) ⨯
           Stacks.underlyingModuleSheaf Y.J (B.piece j)) ⟶ Z) (q : Z ⟶ W),
-        (Sheaf.sectionsFunctor X.J U).map (p ≫ q)
+        (CategoryTheory.Sheaf.sectionsFunctor X.J U).map (p ≫ q)
           (CategoryTheory.Functor.prodObjMk
             (P := transportSections X.J f.toToposHom.inverseImage U) x y) =
-          q.hom.app U ((Sheaf.sectionsFunctor X.J U).map p
+          q.hom.app U ((CategoryTheory.Sheaf.sectionsFunctor X.J U).map p
             (CategoryTheory.Functor.prodObjMk
               (P := transportSections X.J f.toToposHom.inverseImage U) x y)) :=
-      fun p q => ((Sheaf.sectionsFunctor X.J U).map_comp_apply _ _ _).trans
-        (Sheaf.sectionsFunctor_map_apply _ _)
+      fun p q => ((CategoryTheory.Sheaf.sectionsFunctor X.J U).map_comp_apply _ _ _).trans
+        (CategoryTheory.Sheaf.sectionsFunctor_map_apply _ _)
     have hx := (hcomp (f.toToposHom.inverseImage.map Limits.prod.fst)
       (pullbackSetMap f B A e i)).trans
       (congrArg (fun t => (pullbackSetMap f B A e i).hom.app U t)
@@ -140,13 +140,13 @@ public theorem pullbackSetMap_mul_inverseImageSections
       (congrArg (fun t => (pullbackSetMap f B A e j).hom.app U t)
         (CategoryTheory.Functor.map_snd_prodObjMk
           (P := transportSections X.J f.toToposHom.inverseImage U) x y))
-    refine Eq.trans ((Sheaf.sectionsFunctor X.J U).map_comp_apply _ _ _) ?_
+    refine Eq.trans ((CategoryTheory.Sheaf.sectionsFunctor X.J U).map_comp_apply _ _ _) ?_
     refine Eq.trans ?_ (sections_mulSheafHom A i j U
       ((pullbackSetMap f B A e i).hom.app U x) ((pullbackSetMap f B A e j).hom.app U y))
-    refine congrArg ((Sheaf.sectionsFunctor X.J U).map (mulSheafHom A i j)) ?_
+    refine congrArg ((CategoryTheory.Sheaf.sectionsFunctor X.J U).map (mulSheafHom A i j)) ?_
     refine Eq.trans (CategoryTheory.Functor.map_lift_apply _ _ _) ?_
     exact congrArg₂ (fun a b => CategoryTheory.Functor.prodObjMk
-      (P := Sheaf.sectionsFunctor X.J U)
+      (P := CategoryTheory.Sheaf.sectionsFunctor X.J U)
       (A := Stacks.underlyingModuleSheaf X.J (A.piece i))
       (B := Stacks.underlyingModuleSheaf X.J (A.piece j)) a b) hx hy
 
@@ -158,7 +158,7 @@ public theorem pullbackSetMap_hom_app (n : ℤ) (V : X.Cᵒᵖ)
     (pullbackSetMap f B A e n).hom.app V z =
       (e n).val.app V ((pullbackScalarUnit f (B.piece n)).hom.app V z) :=
   sheafHom_comp_app_apply X.J (pullbackScalarUnit f (B.piece n))
-    ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map (e n)) V z
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map (e n)) V z
 
 /-- **A degreewise family satisfying the multiplicativity condition preserves products of pure
 tensors.**  The product of two pure tensors `1 ⊗ a` and `1 ⊗ b` of a pullback is the pure tensor

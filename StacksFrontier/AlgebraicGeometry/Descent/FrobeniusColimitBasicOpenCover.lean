@@ -58,14 +58,16 @@ category structure on the slice over it either. `Scheme.Hom.opensRange` is at th
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.CommRingCat
 open Stacks.Frobenius Stacks.AlmostBlowUp
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
@@ -77,9 +79,9 @@ This is `PrimeSpectrum.isBasis_basic_opens` read at the `(Spec (.of A)).Opens` s
 @[ega "IV 8.1.2" "The principal opens D(f)"]
 theorem isBasis_opensRange_specMap_localizationAway (A : Type u) [CommRing A] :
     Opens.IsBasis (Set.range fun g : A =>
-      (Spec.map (ofHom (algebraMap A (Localization.Away g)))).opensRange) := by
-  rw [show (fun g : A => (Spec.map (ofHom (algebraMap A (Localization.Away g)))).opensRange)
-      = fun g : A => (PrimeSpectrum.basicOpen g : (Spec (CommRingCat.of A)).Opens) from
+      (AlgebraicGeometry.Spec.map (ofHom (algebraMap A (Localization.Away g)))).opensRange) := by
+  rw [show (fun g : A => (AlgebraicGeometry.Spec.map (ofHom (algebraMap A (Localization.Away g)))).opensRange)
+      = fun g : A => (PrimeSpectrum.basicOpen g : (AlgebraicGeometry.Spec (CommRingCat.of A)).Opens) from
     funext fun g => opensRange_specMap_algebraMap_localizationAway A g]
   exact PrimeSpectrum.isBasis_basic_opens
 
@@ -95,26 +97,26 @@ It is `Stacks.SheafOfModules.exists_cover_commonFree_of_isBasis` at the basis of
 with the trivialisations moved into the transition-functor spelling of [Stacks, Tag 0EXE] by
 `AlgebraicGeometry.frobeniusColimitPullbackObjFreeOfIso`. -/
 theorem exists_basicOpen_cover_commonFree_frobeniusColimit (A : Type u) [CommRing A]
-    (hX : IsInCharacteristic (Spec (CommRingCat.of A)) p)
-    (M N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf (Spec (.of A)) p hX))
+    (hX : IsInCharacteristic (AlgebraicGeometry.Spec (CommRingCat.of A)) p)
+    (M N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf (AlgebraicGeometry.Spec (.of A)) p hX))
     (hM : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M)
     (hN : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N) :
     ∃ (σ : Type u) (g : σ → A) (K L : σ → Type u),
-      (⨆ s, (Spec.map (ofHom (algebraMap A (Localization.Away (g s))))).opensRange) = ⊤ ∧
+      (⨆ s, (AlgebraicGeometry.Spec.map (ofHom (algebraMap A (Localization.Away (g s))))).opensRange) = ⊤ ∧
       (∀ s, Finite (K s)) ∧ (∀ s, Finite (L s)) ∧
       (∀ s, Nonempty ((_root_.SheafOfModules.pullback.{u}
           (frobeniusColimitStructureSheafHom p
-            (Spec.map (ofHom (algebraMap A (Localization.Away (g s))))).opensRange.ι
+            (AlgebraicGeometry.Spec.map (ofHom (algebraMap A (Localization.Away (g s))))).opensRange.ι
             (isInCharacteristic_toScheme hX _) hX)).obj M ≅
         _root_.SheafOfModules.free (K s))) ∧
       (∀ s, Nonempty ((_root_.SheafOfModules.pullback.{u}
           (frobeniusColimitStructureSheafHom p
-            (Spec.map (ofHom (algebraMap A (Localization.Away (g s))))).opensRange.ι
+            (AlgebraicGeometry.Spec.map (ofHom (algebraMap A (Localization.Away (g s))))).opensRange.ι
             (isInCharacteristic_toScheme hX _) hX)).obj N ≅
         _root_.SheafOfModules.free (L s))) := by
   obtain ⟨σ, a, K, L, hcov, hKfin, hLfin, hMfree, hNfree⟩ :=
     Stacks.SheafOfModules.exists_cover_commonFree_of_isBasis
-      (frobeniusColimitRingSheaf (Spec (CommRingCat.of A)) p hX) M N hM hN _
+      (frobeniusColimitRingSheaf (AlgebraicGeometry.Spec (CommRingCat.of A)) p hX) M N hM hN _
       (isBasis_opensRange_specMap_localizationAway A)
   exact ⟨σ, a, K, L, hcov, hKfin, hLfin,
     fun s => (hMfree s).map (frobeniusColimitPullbackObjFreeOfIso _ p hX _
@@ -129,7 +131,7 @@ This is what makes the two-generator square over `A_g` a square of schemes in ch
 so that the comparison functor of [Stacks, Tag 0EXD] exists over `A_g` at all. -/
 theorem isInCharacteristic_spec_localizationAway (A : Type u) [CommRing A]
     (hpA : (p : A) = 0) (g : A) :
-    IsInCharacteristic (Spec (CommRingCat.of (Localization.Away g))) p :=
+    IsInCharacteristic (AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away g))) p :=
   isInCharacteristic_spec _ p (by
     rw [← map_natCast (algebraMap A (Localization.Away g)) p, hpA, map_zero])
 
@@ -146,27 +148,27 @@ because the transition of a free module is free. -/
 theorem exists_cover_free_localizationAway_frobeniusColimit (A : Type u) [CommRing A]
     (hpA : (p : A) = 0)
     (M N : _root_.SheafOfModules.{u}
-      (frobeniusColimitRingSheaf (Spec (.of A)) p (isInCharacteristic_spec A p hpA)))
+      (frobeniusColimitRingSheaf (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA)))
     (hM : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M)
     (hN : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N) :
     ∃ (σ : Type u) (g : σ → A) (K L : σ → Type u),
-      (⨆ s, (Spec.map (ofHom (algebraMap A (Localization.Away (g s))))).opensRange) = ⊤ ∧
+      (⨆ s, (AlgebraicGeometry.Spec.map (ofHom (algebraMap A (Localization.Away (g s))))).opensRange) = ⊤ ∧
       (∀ s, Finite (K s)) ∧ (∀ s, Finite (L s)) ∧
       (∀ s, Nonempty ((_root_.SheafOfModules.pullback.{u}
           (frobeniusColimitStructureSheafHom p
-            (Spec.map (ofHom (algebraMap A (Localization.Away (g s)))))
+            (AlgebraicGeometry.Spec.map (ofHom (algebraMap A (Localization.Away (g s)))))
             (isInCharacteristic_spec_localizationAway p A hpA (g s))
             (isInCharacteristic_spec A p hpA))).obj M ≅
         _root_.SheafOfModules.free (K s))) ∧
       (∀ s, Nonempty ((_root_.SheafOfModules.pullback.{u}
           (frobeniusColimitStructureSheafHom p
-            (Spec.map (ofHom (algebraMap A (Localization.Away (g s)))))
+            (AlgebraicGeometry.Spec.map (ofHom (algebraMap A (Localization.Away (g s)))))
             (isInCharacteristic_spec_localizationAway p A hpA (g s))
             (isInCharacteristic_spec A p hpA))).obj N ≅
         _root_.SheafOfModules.free (L s))) := by
   obtain ⟨σ, a, K, L, hcov, hKfin, hLfin, hMfree, hNfree⟩ :=
     Stacks.SheafOfModules.exists_cover_commonFree_of_isBasis
-      (frobeniusColimitRingSheaf (Spec (CommRingCat.of A)) p (isInCharacteristic_spec A p hpA))
+      (frobeniusColimitRingSheaf (AlgebraicGeometry.Spec (CommRingCat.of A)) p (isInCharacteristic_spec A p hpA))
       M N hM hN _ (isBasis_opensRange_specMap_localizationAway A)
   exact ⟨σ, a, K, L, hcov, hKfin, hLfin,
     fun s => (hMfree s).map (frobeniusColimitPullbackObjFreeOfOpenImmersion p _ _ _
@@ -177,3 +179,4 @@ theorem exists_cover_free_localizationAway_frobeniusColimit (A : Type u) [CommRi
 end AlgebraicGeometry
 
 end
+end Stacks

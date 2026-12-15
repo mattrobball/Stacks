@@ -58,11 +58,12 @@ Beauville--Laszlo sequence are identified with the corresponding tensor maps by
 * [Stacks Project, Tag 0F9S](https://stacks.math.columbia.edu/tag/0F9S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -80,7 +81,7 @@ private theorem map_hom_comp_map_conj_eq {C D : Type*} [Category C] [Category D]
   rw [Category.assoc, ← K.map_comp, ← Category.assoc eY, hY, Category.id_comp, K.map_comp,
     ← Category.assoc, hw, Category.assoc]
 
-variable (B : BigFppfSite.{u}) (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
   (hU : B.Contains U) (hX' : B.Contains X') (hX : B.Contains X)
   (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
   (jU : B.obj hU ⟶ B.obj hX) (jX' : B.obj hX' ⟶ B.obj hX)
@@ -93,7 +94,7 @@ its `U`-component, read through the identification of that component with the ba
 `U → X`, is carried by the canonical cast to the base change of its `X'`-component. The middle
 component of `β` is eliminated between the two squares it satisfies, which is what
 `BeauvilleLaszlo.Space.functor_obj_toU_comp_eq_toX'_comp` puts in cancellable form. -/
-theorem functor_map_route_eq (Y Z : AlgebraicSpaces B X hX)
+theorem functor_map_route_eq (Y Z : AlgebraicGeometry.AlgebraicSpaces B X hX)
     (β : G.functor.obj Y ⟶ G.functor.obj Z) :
     (baseChange B U' U hU' hU gU).map
           (G.overUIso.inv.app Y ≫ β.hom.left.right ≫ G.overUIso.hom.app Z) ≫
@@ -130,13 +131,13 @@ composite against a single morphism. All three morphisms and both objects are ab
 what makes it usable: identifying the tautological point of a composite of a pair of
 presentations of an iterated base change definitionally asks the kernel to reduce the
 base-change functors of the site, and that reduction costs eleven times the heartbeat budget. -/
-theorem hom_ext_of_section_comp_right (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (V : BigFppfOver B S hS) {F H : AlgebraicSpaces B S hS}
-    (a : schemeSpace V ⟶ F) (b : F ⟶ H) (c : schemeSpace V ⟶ H)
-    (h : b.hom.app (Opposite.op V) (schemeSpacePointEquiv V F a) =
-      schemeSpacePointEquiv V H c) :
+theorem hom_ext_of_section_comp_right (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (V : AlgebraicGeometry.BigFppfOver B S hS) {F H : AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (a : AlgebraicGeometry.schemeSpace V ⟶ F) (b : F ⟶ H) (c : AlgebraicGeometry.schemeSpace V ⟶ H)
+    (h : b.hom.app (Opposite.op V) (AlgebraicGeometry.schemeSpacePointEquiv V F a) =
+      AlgebraicGeometry.schemeSpacePointEquiv V H c) :
     a ≫ b = c :=
-  schemeSpace_point_ext ((schemeSpacePointEquiv_comp a b).trans h)
+  AlgebraicGeometry.schemeSpace_point_ext ((AlgebraicGeometry.schemeSpacePointEquiv_comp a b).trans h)
 
 end Abstract
 
@@ -146,7 +147,7 @@ variable {R S₁ S₂ T A A₁ A' D : Type u} [CommRing R] [CommRing S₁] [Comm
   [Algebra R S₁] [Algebra R S₂] [Algebra S₁ T] [Algebra S₂ T]
   [CommRing A] [CommRing A₁] [CommRing A'] [CommRing D]
   [Algebra R A] [Algebra S₁ A₁] [Algebra S₂ A'] [Algebra T D]
-  (B : BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
   (hU : B.Contains (Spec (.of S₁))) (hX' : B.Contains (Spec (.of S₂)))
   (hU' : B.Contains (Spec (.of T)))
   (hA : B.Contains (Spec (.of A))) (hA₁ : B.Contains (Spec (.of A₁)))
@@ -185,11 +186,11 @@ theorem twoStepBaseChangeIso_inv_section_eq
         ((baseChange B (Spec (.of S₂)) (Spec (.of R)) hX' hX
           (AlgebraicGeometry.Space.specSite B hX hX').hom).obj (specSpace B hX hA))) :
     (eqToHom p).hom.app (Opposite.op (AlgebraicGeometry.Space.specSite B hU' hD))
-        (schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hD) _
+        (AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hD) _
           (twoStepBaseChangeIso B hX hU hU' hA hA₁ hD u₁ u₂ hp₁ hp₂).inv) =
-      schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hD) _
+      AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hD) _
           (twoStepBaseChangeIso B hX hX' hU' hA hA' hD v₁ v₂ hp₃ hp₄).inv := by
-  refine ((schemeSpaceIso (AlgebraicGeometry.Space.specSite B hX hA)).app
+  refine ((AlgebraicGeometry.schemeSpaceIso (AlgebraicGeometry.Space.specSite B hX hA)).app
       (Opposite.op ((CategoryTheory.Over.map
         (AlgebraicGeometry.Space.specSite B hX hX').hom).obj
         ((CategoryTheory.Over.map (AlgebraicGeometry.Space.specSite B hX' hU').hom).obj
@@ -230,9 +231,9 @@ theorem twoStepBaseChangeIso_inv_comp_kappa
         ((baseChange B (Spec (.of S₂)) (Spec (.of R)) hX' hX
           (AlgebraicGeometry.Space.specSite B hX hX').hom).obj (specSpace B hX hA)))
     (hsec : kappa.hom.app (Opposite.op (AlgebraicGeometry.Space.specSite B hU' hD))
-          (schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hD) _
+          (AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hD) _
           (twoStepBaseChangeIso B hX hU hU' hA hA₁ hD u₁ u₂ hp₁ hp₂).inv) =
-        schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hD) _
+        AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hD) _
           (twoStepBaseChangeIso B hX hX' hU' hA hA' hD v₁ v₂ hp₃ hp₄).inv) :
     (twoStepBaseChangeIso B hX hU hU' hA hA₁ hD u₁ u₂ hp₁ hp₂).inv ≫ kappa =
       (twoStepBaseChangeIso B hX hX' hU' hA hA' hD v₁ v₂ hp₃ hp₄).inv :=
@@ -252,7 +253,7 @@ variable {R S₁ S₂ T A A₁ A' D C C₁ C' E : Type u} [CommRing R] [CommRing
   [Algebra R A] [Algebra S₁ A₁] [Algebra S₂ A'] [Algebra T D]
   [CommRing C] [CommRing C₁] [CommRing C'] [CommRing E]
   [Algebra R C] [Algebra S₁ C₁] [Algebra S₂ C'] [Algebra T E]
-  (B : BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
   (hU : B.Contains (Spec (.of S₁))) (hX' : B.Contains (Spec (.of S₂)))
   (hU' : B.Contains (Spec (.of T)))
   (hA : B.Contains (Spec (.of A))) (hA₁ : B.Contains (Spec (.of A₁)))
@@ -307,14 +308,14 @@ theorem twoStep_conj_eq_of_route
         ((baseChange B (Spec (.of S₂)) (Spec (.of R)) hX' hX
           (AlgebraicGeometry.Space.specSite B hX hX').hom).obj (specSpace B hX hC)))
     (hsecA : kappaA.hom.app (Opposite.op (AlgebraicGeometry.Space.specSite B hU' hD))
-          (schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hD) _
+          (AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hD) _
           (twoStepBaseChangeIso B hX hU hU' hA hA₁ hD u₁ u₂ hp₁ hp₂).inv) =
-        schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hD) _
+        AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hD) _
           (twoStepBaseChangeIso B hX hX' hU' hA hA' hD v₁ v₂ hp₃ hp₄).inv)
     (hsecC : kappaC.hom.app (Opposite.op (AlgebraicGeometry.Space.specSite B hU' hE))
-          (schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hE) _
+          (AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hE) _
           (twoStepBaseChangeIso B hX hU hU' hC hC₁ hE w₁ w₂ hq₁ hq₂).inv) =
-        schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hE) _
+        AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hE) _
           (twoStepBaseChangeIso B hX hX' hU' hC hC' hE x₁ x₂ hq₃ hq₄).inv)
     (mU : (baseChange B (Spec (.of S₁)) (Spec (.of R)) hU hX
           (AlgebraicGeometry.Space.specSite B hX hU).hom).obj (specSpace B hX hA) ⟶
@@ -463,14 +464,14 @@ theorem algHom_comp_eq_of_route
         ((baseChange B (Spec (.of S₂)) (Spec (.of R)) hX' hX
           (AlgebraicGeometry.Space.specSite B hX hX').hom).obj (specSpace B hX hC)))
     (hsecA : kappaA.hom.app (Opposite.op (AlgebraicGeometry.Space.specSite B hU' hD))
-          (schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hD) _
+          (AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hD) _
           (twoStepBaseChangeIso B hX hU hU' hA hA₁ hD u₁ u₂ hp₁ hp₂).inv) =
-        schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hD) _
+        AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hD) _
           (twoStepBaseChangeIso B hX hX' hU' hA hA' hD v₁ v₂ hp₃ hp₄).inv)
     (hsecC : kappaC.hom.app (Opposite.op (AlgebraicGeometry.Space.specSite B hU' hE))
-          (schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hE) _
+          (AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hE) _
           (twoStepBaseChangeIso B hX hU hU' hC hC₁ hE w₁ w₂ hq₁ hq₂).inv) =
-        schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hE) _
+        AlgebraicGeometry.schemeSpacePointEquiv (AlgebraicGeometry.Space.specSite B hU' hE) _
           (twoStepBaseChangeIso B hX hX' hU' hC hC' hE x₁ x₂ hq₃ hq₄).inv)
     (mU : (baseChange B (Spec (.of S₁)) (Spec (.of R)) hU hX
           (AlgebraicGeometry.Space.specSite B hX hU).hom).obj (specSpace B hX hA) ⟶
@@ -562,7 +563,7 @@ theorem tensorMap_eq_baseChangeToAway {R R' M : Type u} [CommRing R] [CommRing R
     [Algebra R R'] [CommRing M] [Algebra R M] (f : R) (x : M ⊗[R] R') :
     (Algebra.TensorProduct.map (AlgHom.id R M)
         (IsScalarTower.toAlgHom R R' (Localization.Away ((algebraMap R R') f)))) x =
-      _root_.BeauvilleLaszlo.baseChangeToAway (S := R') M f x := by
+      baseChangeToAway (S := R') M f x := by
   induction x with
   | tmul m s => simp
   | add x y hx hy => rw [map_add, map_add, hx, hy]
@@ -574,11 +575,11 @@ theorem tensorMap_eq_localizedBaseChangeToAway {R R' M : Type u} [CommRing R] [C
     (Algebra.TensorProduct.map (AlgHom.id R M)
         (IsScalarTower.toAlgHom R (Localization.Away f)
           (Localization.Away ((algebraMap R R') f)))) x =
-      _root_.BeauvilleLaszlo.localizedBaseChangeToAway (S := R') M f x := by
+      localizedBaseChangeToAway (S := R') M f x := by
   induction x with
   | tmul m s =>
       rw [Algebra.TensorProduct.map_tmul,
-        _root_.BeauvilleLaszlo.localizedBaseChangeToAway_tmul]
+        localizedBaseChangeToAway_tmul]
       congr 1
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
@@ -591,7 +592,7 @@ section Descend
 variable {R S₁ A A₁ C C₁ : Type u} [CommRing R] [CommRing S₁] [Algebra R S₁]
   [CommRing A] [CommRing A₁] [Algebra R A] [Algebra S₁ A₁]
   [CommRing C] [CommRing C₁] [Algebra R C] [Algebra S₁ C₁]
-  (B : BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
   (hU : B.Contains (Spec (.of S₁)))
   (hA : B.Contains (Spec (.of A))) (hA₁ : B.Contains (Spec (.of A₁)))
   (hC : B.Contains (Spec (.of C))) (hC₁ : B.Contains (Spec (.of C₁)))
@@ -713,7 +714,7 @@ compatibility of the two components over `R'_f` is
 `BeauvilleLaszlo.Space.exists_algHom_of_baseChanges_compatible` — the Beauville--Laszlo theorem
 for a glueable algebra — produces the map, whose two base changes are the two components. -/
 theorem exists_algHom_of_route (f : R)
-    (B : BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R')))
     (hU' : B.Contains (Spec (.of (Localization.Away ((algebraMap R R') f)))))
@@ -745,7 +746,7 @@ theorem exists_algHom_of_route (f : R)
       (CommRingCat.ofHom (algebraMap R R'))
       (CommRingCat.ofHom (algebraMap C (C ⊗[R] R')))
       (CommRingCat.ofHom (algebraMap R' (C ⊗[R] R'))))
-    (hAglue : _root_.BeauvilleLaszlo.IsGlueableFor (S := R') A f)
+    (hAglue : IsGlueableFor (S := R') A f)
     (pA : (baseChange B (Spec (.of (Localization.Away ((algebraMap R R') f))))
           (Spec (.of (Localization.Away f))) hU' hU
           (AlgebraicGeometry.Space.specSite B hU hU').hom).obj
@@ -841,7 +842,7 @@ changes, the Beauville--Laszlo theorem glues them to `θ : C → A`, and
 `BeauvilleLaszlo.Space.hom_ext_of_overU_of_overX` reduces the comparison of the triple of `Spec θ`
 with the given morphism to its two outer components. -/
 theorem surjective_functor_map_specSpace (f : R)
-    (B : BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R')))
     (hU' : B.Contains (Spec (.of (Localization.Away ((algebraMap R R') f)))))
@@ -857,7 +858,7 @@ theorem surjective_functor_map_specSpace (f : R)
       (AlgebraicGeometry.Space.specSite B hX hX').hom hcomm)
     {A C : Type u} [CommRing A] [CommRing C] [Algebra R A] [Algebra R C]
     (hA : B.Contains (Spec (.of A))) (hC : B.Contains (Spec (.of C)))
-    (hAglue : _root_.BeauvilleLaszlo.IsGlueableFor (S := R') A f) :
+    (hAglue : IsGlueableFor (S := R') A f) :
     Function.Surjective
       (fun φ : specSpace B hX hA ⟶ specSpace B hX hC ↦ G.functor.map φ) := by
   intro β
@@ -925,8 +926,8 @@ same structure map is used; this is the direction opposite to
 `BeauvilleLaszlo.Space.isGlueableFor_toAlgebra`. -/
 theorem isGlueableFor_of_toAlgebra {S M : Type u} [CommRing S] [Algebra R S]
     [AddCommGroup M] [Module R M] (f : R)
-    (h : @_root_.BeauvilleLaszlo.IsGlueableFor R S _ _ (algebraMap R S).toAlgebra M _ _ f) :
-    _root_.BeauvilleLaszlo.IsGlueableFor (S := S) M f := by
+    (h : @IsGlueableFor R S _ _ (algebraMap R S).toAlgebra M _ _ f) :
+    IsGlueableFor (S := S) M f := by
   have hinst : (algebraMap R S).toAlgebra = (inferInstance : Algebra R S) :=
     Algebra.algebra_ext _ _ fun _ ↦ rfl
   rwa [hinst] at h
@@ -934,13 +935,13 @@ theorem isGlueableFor_of_toAlgebra {S M : Type u} [CommRing S] [Algebra R S]
 /-- **Glueability of an algebraic space only depends on its isomorphism class.** An affine
 scheme étale over one of two isomorphic spaces is étale over the other, by composing with the
 isomorphism. -/
-theorem isGlueableAlgebraicSpace_of_iso (f : R) (B : BigFppfSite.{u})
-    (hX : B.Contains (Spec (.of R))) {Y Z : AlgebraicSpaces B (Spec (.of R)) hX} (e : Y ≅ Z)
+theorem isGlueableAlgebraicSpace_of_iso (f : R) (B : AlgebraicGeometry.BigFppfSite.{u})
+    (hX : B.Contains (Spec (.of R))) {Y Z : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX} (e : Y ≅ Z)
     (h : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace (algebraMap R R') f B hX Y) :
     AlgebraicGeometry.Space.IsGlueableAlgebraicSpace (algebraMap R R') f B hX Z := by
   intro W p hWaff hWet
   have : IsIso e.inv.hom :=
-    ((ObjectProperty.ι (IsAlgebraicSpace B (Spec (.of R)) hX)).mapIso e.symm).isIso_hom
+    ((ObjectProperty.ι (AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of R)) hX)).mapIso e.symm).isIso_hom
   exact h W (p ≫ e.inv.hom) hWaff (AlgebraicGeometry.Space.isEtale_comp B (Spec (.of R)) hX
     hWet (AlgebraicGeometry.Space.isEtale_of_isIso B (Spec (.of R)) hX e.inv.hom))
 
@@ -950,7 +951,7 @@ the source and the target as `Spec A` and `Spec C`, glueability of the source pa
 algebra `A`, and `BeauvilleLaszlo.Space.surjective_functor_map_specSpace` descends the
 morphism. -/
 theorem full_comp_glueingFunctor (f : R)
-    (B : BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R')))
     (hU' : B.Contains (Spec (.of (Localization.Away ((algebraMap R R') f)))))
@@ -971,9 +972,9 @@ theorem full_comp_glueingFunctor (f : R)
     AlgebraicGeometry.Space.exists_specSite_iso_of_isAffineSpace B hX Y.obj.obj Y.property.1
   obtain ⟨C, _, _, hC, ⟨eC⟩⟩ :=
     AlgebraicGeometry.Space.exists_specSite_iso_of_isAffineSpace B hX Z.obj.obj Z.property.1
-  have iA : Y.obj ≅ specSpace B hX hA := ObjectProperty.isoMk _ (eA ≪≫ (schemeSpaceIso _).symm)
-  have iC : Z.obj ≅ specSpace B hX hC := ObjectProperty.isoMk _ (eC ≪≫ (schemeSpaceIso _).symm)
-  have hAg : _root_.BeauvilleLaszlo.IsGlueableFor (S := R') A f :=
+  have iA : Y.obj ≅ specSpace B hX hA := ObjectProperty.isoMk _ (eA ≪≫ (AlgebraicGeometry.schemeSpaceIso _).symm)
+  have iC : Z.obj ≅ specSpace B hX hC := ObjectProperty.isoMk _ (eC ≪≫ (AlgebraicGeometry.schemeSpaceIso _).symm)
+  have hAg : IsGlueableFor (S := R') A f :=
     isGlueableFor_of_toAlgebra f (isGlueableFor_of_isGlueableAlgebraicSpace
       (algebraMap R R') f B hX hA
       (isGlueableAlgebraicSpace_of_iso (R' := R') f B hX iA Y.property.2))
@@ -989,7 +990,7 @@ variable {R R' : Type u} [CommRing R] [CommRing R'] [Algebra R R']
 
 /-- The Beauville--Laszlo square of `(R → R', f)` commutes: both composites `U' → X` are the
 structure morphism of `Spec R'_f` over `Spec R`. -/
-theorem specSite_square_comm (f : R) (B : BigFppfSite.{u})
+theorem specSite_square_comm (f : R) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away ((algebraMap R R') f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R))) :
@@ -1013,8 +1014,8 @@ builds out of the three, so its forward functor *is* the restricted glueing func
 identification is `BeauvilleLaszlo.Space.affineGlueableRestrictionCompIso`. -/
 @[stacks 0F9Q]
 noncomputable def beauvilleLaszloAffineEquivalence (f : R)
-    (hpair : _root_.BeauvilleLaszlo.IsGlueingPair (algebraMap R R') f)
-    (B : BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
+    (hpair : IsGlueingPair (algebraMap R R') f)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R')))
     (hU' : B.Contains (Spec (.of (Localization.Away ((algebraMap R R') f))))) :
@@ -1076,3 +1077,4 @@ end BeauvilleLaszlo.Space
 
 
 end
+end Stacks

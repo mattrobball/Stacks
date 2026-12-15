@@ -40,7 +40,7 @@ The elided prefix is `Stacks.BlowupTwistUnit`.
 * [Stacks Project, Tag 0B4T](https://stacks.math.columbia.edu/tag/0B4T)
 -/
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,7 +54,7 @@ namespace Stacks.BlowupTwistUnit
 
 section Induction
 
-variable {S₀ S : Scheme.{u}} [IsNoetherian S] {p : S ⟶ S₀} {r : ℕ} {T : Set S}
+variable {S₀ S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {p : S ⟶ S₀} {r : ℕ} {T : Set S}
   {ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules}
 
 /-- **The comparison at one blowup of the sequence, with an invertible discrepancy**:
@@ -81,7 +81,7 @@ theorem ChainTopFormData.exists_isIso_comparison (D : ChainTopFormData p r T ω)
         singleToDerivedPushforward (AlgebraicGeometry.blowUpToBase (pointIdeal w hw)) _ ≫
           π.hom =
       (DerivedCategory.singleFunctor W.Modules 0).map
-        ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).val ≫ a) := by
+        ((toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).val ≫ a) := by
   have := compactSpace_of_pointBlowupChain hc
   have := quasiSeparatedSpace_of_pointBlowupChain hc
   have := compactSpace_of_pointBlowupChain (hc.step w hw hwT)
@@ -104,12 +104,12 @@ theorem ChainTopFormData.exists_isIso_comparison (D : ChainTopFormData p r T ω)
     (exists_ne_of_topologicalKrullDim_eq_two w hWs.topologicalKrullDim_eq) V hV
   have := hU1
   have := hU2
-  have : (Scheme.Hom.relativeDifferentials
-      ((AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ h) ≫ p)).IsCoherent := by
+  have : (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
+      ((AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ h) ≫ p))) := by
     rw [Category.assoc]
     infer_instance
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         ((AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ h) ≫ p)).over U) r := by
     rw [Category.assoc]
     exact hU1
@@ -128,7 +128,7 @@ theorem ChainTopFormData.exists_topFormsTrace_eq (D : ChainTopFormData p r T ω)
   induction hf with
   | refl =>
     have : IsIso (toReflexiveHull
-        (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).val :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).val :=
       (isReflexive_iff_isIso_toReflexiveHull _).mp D.isReflexive_base
     have := compactSpace_of_pointBlowupChain (PointBlowupChain.refl (X := S) (T := T))
     have := quasiSeparatedSpace_of_pointBlowupChain (PointBlowupChain.refl (X := S) (T := T))
@@ -199,8 +199,8 @@ blowup the automorphism by which the direct-image comparison differs from the ca
 proved invertible"]
 theorem exists_topFormsTrace_eq_baseIsoOfTopForms_inv
     (hS : IsIntegralRegularSurface S) (T : Set S) (p : S ⟶ S₀) (r : ℕ)
-    [(Scheme.Hom.relativeDifferentials p).IsCoherent]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.Hom.relativeDifferentials p) r]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p))]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) r]
     (hdimA : ringKrullDim Γ(S, ⊤) = 2)
     {X : Scheme.{u}} {f : X ⟶ S} (hf : PointBlowupChain S T X f) :
     ∃ φ : hullForms p (r : ℤ) f ⟶ chainDualizingModuleOfTopForms hS T p r X f,

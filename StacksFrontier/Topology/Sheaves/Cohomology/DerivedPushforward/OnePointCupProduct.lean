@@ -35,8 +35,8 @@ open TopologicalSpace
 open Stacks.Cohomology.DerivedPullbackTensor
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.DerivedTensor.RingedSite
-open CochainComplex.KFlatBifunctor
-open CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorNatTrans
+open _root_.Stacks.CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorNatTrans
   canonicalDerivedToTensorNatTrans_app_eq_comparison totalTensorPair)
 open scoped CategoryTheory.Prod
 

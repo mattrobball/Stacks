@@ -95,9 +95,9 @@ No cartesian square is involved: `g'` is arbitrary.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace TensorProduct
-open AlgebraicGeometry NaiveCotangent
+open AlgebraicGeometry _root_.Stacks.NaiveCotangent
 open Stacks.Sites.Conormal Stacks.SheafOfModules
-open AlgebraicGeometry.SheafOfModules (inverseImageRingHom stalkFunctor)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (inverseImageRingHom stalkFunctor)
 open Stacks.RelativeDifferentialStalk (algebraStalk)
 
 universe u v
@@ -623,7 +623,7 @@ theorem homologyMap_comp_pulledPresentationHomologyNegOneIso
 /-- The pullback `(g')^*NL_{X/Y}` is the termwise pullback of `NL_{X/Y}`. -/
 theorem pulledComplex_eq (f : X ⟶ Y) :
     Stacks.NaiveCotangentFlatBaseChange.pulledComplex f g' =
-      (pulledComplexFunctor g'.toLRSHom.toShHom).obj (Scheme.naiveCotangentComplex f) :=
+      (pulledComplexFunctor g'.toLRSHom.toShHom).obj (AlgebraicGeometry.Scheme.naiveCotangentComplex f) :=
   rfl
 
 /-- **`H^{-1}((g')^*NL_{X/Y}) ≅ Ker((g')^*𝒞_{X/P} ⟶ (g')^*i^*Ω_{P/Y})`.**  Let `f : X ⟶ Y` factor

@@ -51,35 +51,37 @@ Reindexing the glueing data is *defined* as the evident assignment rather than o
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Reindex
 
-variable {T U : Scheme.{u}} {I I' : Type u} {L O : I → Scheme.{u}} (a : ∀ i, O i ⟶ U)
+variable {T U : AlgebraicGeometry.Scheme.{u}} {I I' : Type u} {L O : I → AlgebraicGeometry.Scheme.{u}} (a : ∀ i, O i ⟶ U)
   (b : ∀ i, O i ⟶ L i) (e : I' ≃ I)
 
 /-- Reindexing an indexed family of categories of schemes of finite presentation along an
 equivalence of index types. -/
-noncomputable def piReindex (M : I → Scheme.{u}) :
+noncomputable def piReindex (M : I → AlgebraicGeometry.Scheme.{u}) :
     ((i : I) → FinitePresentationOver (M i)) ⥤
       ((i' : I') → FinitePresentationOver (M (e i'))) :=
   (Pi.equivalenceOfEquiv (fun i ↦ FinitePresentationOver (M i)) e).inverse
 
 /-- Reindexing a family of categories of schemes of finite presentation along an equivalence of
 index types is an equivalence of categories. -/
-instance (M : I → Scheme.{u}) : (piReindex e M).IsEquivalence :=
+instance (M : I → AlgebraicGeometry.Scheme.{u}) : (piReindex e M).IsEquivalence :=
   (Pi.equivalenceOfEquiv (fun i ↦ FinitePresentationOver (M i)) e).isEquivalence_inverse
 
 /-- The component over `i'` of the reindexing of a family of objects is its component over
 `e i'`. -/
 @[simp]
-theorem piReindex_obj_apply (M : I → Scheme.{u})
+theorem piReindex_obj_apply (M : I → AlgebraicGeometry.Scheme.{u})
     (X : (i : I) → FinitePresentationOver (M i)) (i' : I') :
     (piReindex e M).obj X i' = X (e i') :=
   rfl
@@ -87,7 +89,7 @@ theorem piReindex_obj_apply (M : I → Scheme.{u})
 /-- The component over `i'` of the reindexing of a family of morphisms is its component over
 `e i'`. -/
 @[simp]
-theorem piReindex_map_apply (M : I → Scheme.{u})
+theorem piReindex_map_apply (M : I → AlgebraicGeometry.Scheme.{u})
     {X Y : (i : I) → FinitePresentationOver (M i)} (f : X ⟶ Y) (i' : I') :
     (piReindex e M).map f i' = f (e i') :=
   rfl
@@ -208,3 +210,4 @@ end Reindex
 end AlgebraicGeometry
 
 end
+end Stacks

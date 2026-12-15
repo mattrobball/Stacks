@@ -37,13 +37,15 @@ of `π₁(X, x)` and the action of `Λ` on the module of Tag 0DV5 (3) are, defin
 finite `π₁(X, x)`-set of Tag 0DV5 (1) attached to the underlying sheaf of sets.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ConstantSheaf Stacks.GroupCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.ConstantSheaf Stacks.GroupCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
   (x : GeometricPoint X.obj) (Λ : Type) [Ring Λ] [Finite Λ]
@@ -87,7 +89,7 @@ def representationTautologicalSectionSmall
     ((representationSetSheaf B X x Λ).obj ρ).obj.obj.obj
       (op ((representationCoverSmall B X x Λ).obj ρ).obj) :=
   ((representationCoverSmallIso B X x Λ).hom.app ρ).hom.hom.app _
-    (Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
+    (CategoryTheory.Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
       ((representationCoverSmall B X x Λ).obj ρ).obj)
 
 /-- **The tautological section represents the sheaf of sets underlying `ℱ_ρ`**, on the site of
@@ -95,19 +97,19 @@ Stacks 021B: the map from the sheaf represented by the cover that it corresponds
 counit of Tag 03RV, an isomorphism. -/
 theorem isIso_sectionEquiv_symm_representationTautologicalSectionSmall
     (ρ : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)) :
-    IsIso ((Sheaf.sectionEquiv (SmallEtale.topology B X.obj X.property)).symm
+    IsIso ((CategoryTheory.Sheaf.sectionEquiv (SmallEtale.topology B X.obj X.property)).symm
       (representationTautologicalSectionSmall B X x Λ ρ)) := by
-  have h := Sheaf.sectionEquiv_symm_comp (SmallEtale.topology B X.obj X.property)
+  have h := CategoryTheory.Sheaf.sectionEquiv_symm_comp (SmallEtale.topology B X.obj X.property)
     ((representationCoverSmallIso B X x Λ).hom.app ρ).hom
-    (Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
+    (CategoryTheory.Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
       ((representationCoverSmall B X x Λ).obj ρ).obj)
   rw [representationTautologicalSectionSmall, h]
-  have h2 : (Sheaf.sectionEquiv (SmallEtale.topology B X.obj X.property)).symm
-      (Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
+  have h2 : (CategoryTheory.Sheaf.sectionEquiv (SmallEtale.topology B X.obj X.property)).symm
+      (CategoryTheory.Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
         ((representationCoverSmall B X x Λ).obj ρ).obj) = 𝟙 _ :=
     Equiv.symm_apply_apply _ _
-  have hid : IsIso ((Sheaf.sectionEquiv (SmallEtale.topology B X.obj X.property)).symm
-      (Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
+  have hid : IsIso ((CategoryTheory.Sheaf.sectionEquiv (SmallEtale.topology B X.obj X.property)).symm
+      (CategoryTheory.Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
         ((representationCoverSmall B X x Λ).obj ρ).obj)) := by
     rw [h2]
     infer_instance
@@ -162,10 +164,10 @@ is an isomorphism. This is read off from the site of Stacks 021B, where it is th
 Tag 03RV, through the equivalence of the sheaves on the two sites. -/
 theorem isIso_sectionEquiv_symm_representationTautologicalSection
     (ρ : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)) :
-    IsIso ((Sheaf.sectionEquiv X.obj.smallEtaleTopology).symm
+    IsIso ((CategoryTheory.Sheaf.sectionEquiv X.obj.smallEtaleTopology).symm
       (Stacks.EtaleCohomology.forgetSection Λ ((representationSheaf B X x Λ).obj ρ)
         (representationTautologicalSection B X x Λ ρ))) := by
-  rw [Sheaf.isIso_sectionEquiv_symm_iff]
+  rw [CategoryTheory.Sheaf.isIso_sectionEquiv_symm_iff]
   intro K
   let P := (SmallEtale.sheafEquiv B X.obj X.property (Type (u + 1))).inverse
   let U := ((representationCoverSmall B X x Λ).obj ρ).obj
@@ -180,7 +182,7 @@ theorem isIso_sectionEquiv_symm_representationTautologicalSection
         (forget (ModuleCat.{u + 1} Λ))).map ((representationSheafEquiv B X Λ).unitIso.hom.app
           (representationSheafLift B X x Λ ρ))) := Functor.map_isIso _ _
     exact IsIso.comp_isIso' (Iso.isIso_hom _) this
-  have hst := (Sheaf.isIso_sectionEquiv_symm_iff (SmallEtale.topology B X.obj X.property)
+  have hst := (CategoryTheory.Sheaf.isIso_sectionEquiv_symm_iff (SmallEtale.topology B X.obj X.property)
     ((representationSetSheaf B X x Λ).obj ρ).obj
       (representationTautologicalSectionSmall B X x Λ ρ)).mp
     (isIso_sectionEquiv_symm_representationTautologicalSectionSmall B X x Λ ρ) (P.obj K)
@@ -318,38 +320,38 @@ theorem counitIso_tautologicalSection_naturality
         ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.inverse.obj A).obj)
         (((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.counitIso.hom.app
             A).hom.hom.app _
-          (Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
+          (CategoryTheory.Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
             ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.inverse.obj A).obj)) =
       A'.obj.obj.map
         ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.inverse.map f).hom.op
         (((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.counitIso.hom.app
             A').hom.hom.app _
-          (Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
+          (CategoryTheory.Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
             ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.inverse.obj A').obj)) := by
   have hnat := congrArg (fun φ :
       ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.inverse ⋙
       (finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.functor).obj A ⟶ A' =>
     φ.hom.hom.app
         (op ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.inverse.obj A).obj)
-      (Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
+      (CategoryTheory.Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
         ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.inverse.obj A).obj))
     ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.counitIso.hom.naturality f)
   refine hnat.symm.trans ?_
   have hy : ((finiteSmallEtaleToFiniteLocallyConstant B X).map
       ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.inverse.map f)).hom.hom.app
       (op ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.inverse.obj A).obj)
-      (Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
+      (CategoryTheory.Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
         ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.inverse.obj A).obj) =
-      ((Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj
         ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.inverse.obj A').obj).obj.map
         ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.inverse.map f).hom.op
-        (Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
+        (CategoryTheory.Sheaf.tautologicalSection (SmallEtale.topology B X.obj X.property)
           ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.inverse.obj A').obj) := by
-    rw [Sheaf.map_op_tautologicalSection]
-    have h1 := Sheaf.sectionEquiv_comp (SmallEtale.topology B X.obj X.property)
-      (𝟙 ((Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj
+    rw [CategoryTheory.Sheaf.map_op_tautologicalSection]
+    have h1 := CategoryTheory.Sheaf.sectionEquiv_comp (SmallEtale.topology B X.obj X.property)
+      (𝟙 ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj
         ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.inverse.obj A).obj))
-      ((Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).map
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).map
         ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.inverse.map f).hom)
     rw [Category.id_comp] at h1
     exact h1.symm
@@ -442,3 +444,4 @@ theorem representationTautologicalSection_smul
 end AlgebraicGeometry
 
 end
+end Stacks

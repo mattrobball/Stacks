@@ -101,7 +101,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 the class of a finite locally free module `ℰ`, of arbitrary rank, to
 `(ch_0(ℰ), ch_1(ℰ), …)` with `ch_p(ℰ) = P_p(ℰ)/p!`; well defined by Stacks 0F9C. -/
 def chernCharacterVectorBundle :
-    VectorBundleKZero X →+ fullRationalChowCohomology C (gysinSystemOfInvertible C) sX where
+    AlgebraicGeometry.VectorBundleKZero X →+ fullRationalChowCohomology C (gysinSystemOfInvertible C) sX where
   toFun a p := ((Nat.factorial p : ℚ)⁻¹) ⊗ₜ[ℤ] powerSumKHom C sX p a p
   map_zero' := by
     funext p
@@ -113,21 +113,21 @@ def chernCharacterVectorBundle :
 /-- `ch([ℰ]) = ch(ℰ)` for a finite locally free module `ℰ` of arbitrary rank. -/
 theorem chernCharacterVectorBundle_classOf (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (p : ℕ) :
-    chernCharacterVectorBundle C sX (VectorBundleKZero.classOf X E) p =
+    chernCharacterVectorBundle C sX (AlgebraicGeometry.VectorBundleKZero.classOf X E) p =
       chernCharacterOfFiniteLocallyFree C sX E p := by
-  change ((Nat.factorial p : ℚ)⁻¹) ⊗ₜ[ℤ] powerSumKHom C sX p (VectorBundleKZero.classOf X E) p = _
+  change ((Nat.factorial p : ℚ)⁻¹) ⊗ₜ[ℤ] powerSumKHom C sX p (AlgebraicGeometry.VectorBundleKZero.classOf X E) p = _
   rw [powerSumKHom_classOf]
   rfl
 
 /-- The Chern character on `K_0(Vect(X)) ⊗ 𝐐`, the `𝐐`-linear extension of
 `Stacks.Chow.chernCharacterVectorBundle`. -/
 def rationalChernCharacterVectorBundle :
-    ℚ ⊗[ℤ] VectorBundleKZero X →ₗ[ℚ]
+    ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X →ₗ[ℚ]
       fullRationalChowCohomology C (gysinSystemOfInvertible C) sX :=
   LinearMap.liftBaseChange ℚ (chernCharacterVectorBundle C sX).toIntLinearMap
 
 /-- `ch(r ⊗ α) = r ch(α)`. -/
-theorem rationalChernCharacterVectorBundle_tmul (r : ℚ) (a : VectorBundleKZero X) :
+theorem rationalChernCharacterVectorBundle_tmul (r : ℚ) (a : AlgebraicGeometry.VectorBundleKZero X) :
     rationalChernCharacterVectorBundle C sX (r ⊗ₜ[ℤ] a) = r • chernCharacterVectorBundle C sX a :=
   LinearMap.liftBaseChange_tmul _ _ _ _
 
@@ -249,12 +249,12 @@ theorem rationalChowCap_lof_eq_zero (p : ℤ) (c : rationalChowCohomologyCompone
 /-! ### Compatibility with the fundamental class -/
 
 /-- The image of the fundamental class `[X] ∈ CH_*(X)` in `CH_*(X) ⊗ 𝐐`. -/
-def rationalFundamentalClass [IsNoetherian X] : CHQ :=
+def rationalFundamentalClass [AlgebraicGeometry.IsNoetherian X] : CHQ :=
   TensorProduct.directSumRight ℤ ℚ ℚ (fun j : ℤ => chowGroup C sX j)
     ((1 : ℚ) ⊗ₜ[ℤ] totalFundamentalClass C sX)
 
 /-- The image of `[X]` in `CH_*(X) ⊗ 𝐐` is `∑_n 1 ⊗ [X]_n`. -/
-theorem rationalFundamentalClass_eq [IsNoetherian X] :
+theorem rationalFundamentalClass_eq [AlgebraicGeometry.IsNoetherian X] :
     rationalFundamentalClass C sX =
       ∑ n ∈ (fundamentalClassDegrees_finite C sX).toFinset,
         DirectSum.of (fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX j) n
@@ -266,7 +266,7 @@ theorem rationalFundamentalClass_eq [IsNoetherian X] :
 /-- **Capping the fundamental class**: for `X` Noetherian, `c ∩ [X]` computed by the operator
 `Stacks.Chow.rationalChowCap` is the map `A^p(X) ⊗ 𝐐 ⟶ CH_*(X) ⊗ 𝐐`, `c ↦ c ∩ [X]`, of
 Stacks 0FEW. -/
-theorem rationalChowCap_rationalFundamentalClass [IsNoetherian X] (p : ℤ)
+theorem rationalChowCap_rationalFundamentalClass [AlgebraicGeometry.IsNoetherian X] (p : ℤ)
     (c : rationalChowCohomologyComponent C G sX p) :
     rationalChowCap C G sX p c (rationalFundamentalClass C sX) =
       rationalCapFundamentalClass C G sX sX (𝟙 X) (Category.id_comp sX) p c := by
@@ -528,50 +528,50 @@ local notation "CHQ" => DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX
 
 /-- **"Chern classes commute", in `K_0(Vect(X))`**: for all `α, β ∈ K_0(Vect(X))` and all `p`,
 `q`, the operators `ch_p(α) ∩ -` and `ch_q(β) ∩ -` on `CH_*(X) ⊗ 𝐐` commute. -/
-theorem commute_rationalChowCap_chernCharacterVectorBundle (a b : VectorBundleKZero X)
+theorem commute_rationalChowCap_chernCharacterVectorBundle (a b : AlgebraicGeometry.VectorBundleKZero X)
     (p q : ℕ) :
     Commute
       (rationalChowCap C (gysinSystemOfInvertible C) sX p (chernCharacterVectorBundle C sX a p))
       (rationalChowCap C (gysinSystemOfInvertible C) sX q
         (chernCharacterVectorBundle C sX b q)) := by
-  let φ : VectorBundleKZero X →+ Module.End ℚ CHQ :=
+  let φ : AlgebraicGeometry.VectorBundleKZero X →+ Module.End ℚ CHQ :=
     (rationalChowCap C (gysinSystemOfInvertible C) sX p).toAddMonoidHom.comp
       ((Pi.evalAddMonoidHom _ p).comp (chernCharacterVectorBundle C sX))
-  let ψ : VectorBundleKZero X →+ Module.End ℚ CHQ :=
+  let ψ : AlgebraicGeometry.VectorBundleKZero X →+ Module.End ℚ CHQ :=
     (rationalChowCap C (gysinSystemOfInvertible C) sX q).toAddMonoidHom.comp
       ((Pi.evalAddMonoidHom _ q).comp (chernCharacterVectorBundle C sX))
   have hstep : ∀ M : X.Modules,
       Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M →
-        ∀ c, φ (VectorBundleKZero.classOf X M) * ψ c =
-          ψ c * φ (VectorBundleKZero.classOf X M) := by
+        ∀ c, φ (AlgebraicGeometry.VectorBundleKZero.classOf X M) * ψ c =
+          ψ c * φ (AlgebraicGeometry.VectorBundleKZero.classOf X M) := by
     intro M hM c
-    refine DFunLike.congr_fun (VectorBundleKZero.addHom_ext
-      (φ := (AddMonoidHom.mulLeft (φ (VectorBundleKZero.classOf X M))).comp ψ)
-      (ψ := (AddMonoidHom.mulRight (φ (VectorBundleKZero.classOf X M))).comp ψ)
+    refine DFunLike.congr_fun (AlgebraicGeometry.VectorBundleKZero.addHom_ext
+      (φ := (AddMonoidHom.mulLeft (φ (AlgebraicGeometry.VectorBundleKZero.classOf X M))).comp ψ)
+      (ψ := (AddMonoidHom.mulRight (φ (AlgebraicGeometry.VectorBundleKZero.classOf X M))).comp ψ)
       fun N hN => ?_) c
     change rationalChowCap C (gysinSystemOfInvertible C) sX p
-        (chernCharacterVectorBundle C sX (VectorBundleKZero.classOf X M) p) *
+        (chernCharacterVectorBundle C sX (AlgebraicGeometry.VectorBundleKZero.classOf X M) p) *
       rationalChowCap C (gysinSystemOfInvertible C) sX q
-        (chernCharacterVectorBundle C sX (VectorBundleKZero.classOf X N) q) =
+        (chernCharacterVectorBundle C sX (AlgebraicGeometry.VectorBundleKZero.classOf X N) q) =
       rationalChowCap C (gysinSystemOfInvertible C) sX q
-        (chernCharacterVectorBundle C sX (VectorBundleKZero.classOf X N) q) *
+        (chernCharacterVectorBundle C sX (AlgebraicGeometry.VectorBundleKZero.classOf X N) q) *
       rationalChowCap C (gysinSystemOfInvertible C) sX p
-        (chernCharacterVectorBundle C sX (VectorBundleKZero.classOf X M) p)
+        (chernCharacterVectorBundle C sX (AlgebraicGeometry.VectorBundleKZero.classOf X M) p)
     rw [chernCharacterVectorBundle_classOf, chernCharacterVectorBundle_classOf]
     exact (commute_rationalChowCap_chernCharacterOfFiniteLocallyFree C sX M N p q).eq
-  exact DFunLike.congr_fun (VectorBundleKZero.addHom_ext
+  exact DFunLike.congr_fun (AlgebraicGeometry.VectorBundleKZero.addHom_ext
     (φ := (AddMonoidHom.mulRight (ψ b)).comp φ)
     (ψ := (AddMonoidHom.mulLeft (ψ b)).comp φ) fun M hM => hstep M hM b) a
 
 /-- **`ch(α) ∩ -` on `CH_*(X) ⊗ 𝐐`** for `α ∈ K_0(Vect(X))`: the total cap operation of
 `ch(α) ∈ ∏_p A^p(X) ⊗ 𝐐`. For `δ_{X/S}` bounded below, it is `∑_p ch_p(α) ∩ -`, a finite sum on
 each `CH_k(X) ⊗ 𝐐` (`Stacks.Chow.chernCharacterCap_lof_eq_sum`). -/
-def chernCharacterCap (a : VectorBundleKZero X) : Module.End ℚ CHQ :=
+def chernCharacterCap (a : AlgebraicGeometry.VectorBundleKZero X) : Module.End ℚ CHQ :=
   totalRationalChowCap C (gysinSystemOfInvertible C) sX (chernCharacterVectorBundle C sX a)
 
 /-- On `CH_k(X) ⊗ 𝐐`, `ch(α) ∩ -` is the sum of the `ch_p(α) ∩ -` for
 `p ≤ Stacks.Chow.capIndexBound C sX k`. -/
-theorem chernCharacterCap_lof (a : VectorBundleKZero X) (k : ℤ) (t : ℚ ⊗[ℤ] chowGroup C sX k) :
+theorem chernCharacterCap_lof (a : AlgebraicGeometry.VectorBundleKZero X) (k : ℤ) (t : ℚ ⊗[ℤ] chowGroup C sX k) :
     chernCharacterCap C sX a (DirectSum.lof ℚ ℤ (fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX j) k t) =
       ∑ p ∈ Finset.range (capIndexBound C sX k + 1),
         rationalChowCap C (gysinSystemOfInvertible C) sX p (chernCharacterVectorBundle C sX a p)
@@ -582,7 +582,7 @@ theorem chernCharacterCap_lof (a : VectorBundleKZero X) (k : ℤ) (t : ℚ ⊗[�
 any finite set of degrees containing all `p ≤ k - lo`. -/
 theorem chernCharacterCap_lof_eq_sum (lo : ℤ)
     (hlo : ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x)
-    (a : VectorBundleKZero X) (k : ℤ) (t : ℚ ⊗[ℤ] chowGroup C sX k) (s : Finset ℕ)
+    (a : AlgebraicGeometry.VectorBundleKZero X) (k : ℤ) (t : ℚ ⊗[ℤ] chowGroup C sX k) (s : Finset ℕ)
     (hs : ∀ p : ℕ, (p : ℤ) ≤ k - lo → p ∈ s) :
     chernCharacterCap C sX a (DirectSum.lof ℚ ℤ (fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX j) k t) =
       ∑ p ∈ s, rationalChowCap C (gysinSystemOfInvertible C) sX p
@@ -591,35 +591,35 @@ theorem chernCharacterCap_lof_eq_sum (lo : ℤ)
   totalRationalChowCap_lof_eq_sum C _ sX lo hlo _ k t s hs
 
 /-- `α ↦ ch(α) ∩ -`, as an additive map `K_0(Vect(X)) ⟶ End(CH_*(X) ⊗ 𝐐)`. -/
-def chernCharacterCapHom : VectorBundleKZero X →+ Module.End ℚ CHQ :=
+def chernCharacterCapHom : AlgebraicGeometry.VectorBundleKZero X →+ Module.End ℚ CHQ :=
   (totalRationalChowCap C (gysinSystemOfInvertible C) sX).toAddMonoidHom.comp
     (chernCharacterVectorBundle C sX)
 
 /-- The additive map `Stacks.Chow.chernCharacterCapHom` evaluates to `ch(α) ∩ -`. -/
-theorem chernCharacterCapHom_apply (a : VectorBundleKZero X) :
+theorem chernCharacterCapHom_apply (a : AlgebraicGeometry.VectorBundleKZero X) :
     chernCharacterCapHom C sX a = chernCharacterCap C sX a :=
   rfl
 
 /-- **`ch(α) ∩ -` for `α ∈ K_0(Vect(X)) ⊗ 𝐐`**, the `𝐐`-linear extension of
 `Stacks.Chow.chernCharacterCap`. -/
-def rationalChernCharacterCap : ℚ ⊗[ℤ] VectorBundleKZero X →ₗ[ℚ] Module.End ℚ CHQ :=
+def rationalChernCharacterCap : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X →ₗ[ℚ] Module.End ℚ CHQ :=
   totalRationalChowCap C (gysinSystemOfInvertible C) sX ∘ₗ rationalChernCharacterVectorBundle C sX
 
 /-- `ch(r ⊗ α) ∩ - = r (ch(α) ∩ -)`. -/
-theorem rationalChernCharacterCap_tmul (r : ℚ) (a : VectorBundleKZero X) :
+theorem rationalChernCharacterCap_tmul (r : ℚ) (a : AlgebraicGeometry.VectorBundleKZero X) :
     rationalChernCharacterCap C sX (r ⊗ₜ[ℤ] a) = r • chernCharacterCap C sX a := by
   rw [rationalChernCharacterCap, LinearMap.comp_apply, rationalChernCharacterVectorBundle_tmul,
     map_smul]
   rfl
 
 /-- **The operators `ch(α) ∩ -` and `ch(β) ∩ -` commute**, for all `α, β ∈ K_0(Vect(X))`. -/
-theorem commute_chernCharacterCap (a b : VectorBundleKZero X) :
+theorem commute_chernCharacterCap (a b : AlgebraicGeometry.VectorBundleKZero X) :
     Commute (chernCharacterCap C sX a) (chernCharacterCap C sX b) :=
   commute_totalRationalChowCap C _ sX _ _ fun p q =>
     commute_rationalChowCap_chernCharacterVectorBundle C sX a b p q
 
 /-- **The operators `ch(α) ∩ -` and `ch(β) ∩ -` commute**, for all `α, β ∈ K_0(Vect(X)) ⊗ 𝐐`. -/
-theorem commute_rationalChernCharacterCap (x y : ℚ ⊗[ℤ] VectorBundleKZero X) :
+theorem commute_rationalChernCharacterCap (x y : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X) :
     Commute (rationalChernCharacterCap C sX x) (rationalChernCharacterCap C sX y) := by
   induction x using TensorProduct.inductionOn with
   | add x x' hx hx' => rw [map_add]; exact hx.add_left hx'
@@ -634,7 +634,7 @@ theorem commute_rationalChernCharacterCap (x y : ℚ ⊗[ℤ] VectorBundleKZero 
 `δ_{X/S}` bounded below. -/
 theorem commute_rationalChowCap_chernCharacterCap (lo : ℤ)
     (hlo : ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x)
-    (a b : VectorBundleKZero X) (p : ℕ) :
+    (a b : AlgebraicGeometry.VectorBundleKZero X) (p : ℕ) :
     Commute
       (rationalChowCap C (gysinSystemOfInvertible C) sX p (chernCharacterVectorBundle C sX a p))
       (chernCharacterCap C sX b) :=
@@ -668,15 +668,15 @@ include e in
 /-- **`ch(𝒪_X) ∩ -` is the identity**, for any module isomorphic to `𝒪_X`: `ch_0(𝒪_X) = 1` and
 `ch_p(𝒪_X) = 0` for `p > 0`. -/
 theorem chernCharacterCap_classOf_of_iso_unit :
-    chernCharacterCap C sX (VectorBundleKZero.classOf X M) = 1 := by
-  have := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree M 1
-  have h0 : chernCharacterVectorBundle C sX (VectorBundleKZero.classOf X M) 0 =
+    chernCharacterCap C sX (AlgebraicGeometry.VectorBundleKZero.classOf X M) = 1 := by
+  have := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree M 1
+  have h0 : chernCharacterVectorBundle C sX (AlgebraicGeometry.VectorBundleKZero.classOf X M) 0 =
       (1 : ℚ) ⊗ₜ[ℤ] (1 : TotalChowClass C sX) 0 := by
     rw [chernCharacterVectorBundle_classOf, chernCharacterOfFiniteLocallyFree,
       powerSumClassOfFiniteLocallyFree, powerSumOfFiniteLocallyFree_eq_powerSumTotal C sX M 1,
       powerSumTotal_zero, Nat.cast_one, Nat.factorial_zero, Nat.cast_one, inv_one]
   have hp : ∀ p : ℕ, p ≠ 0 →
-      chernCharacterVectorBundle C sX (VectorBundleKZero.classOf X M) p = 0 := by
+      chernCharacterVectorBundle C sX (AlgebraicGeometry.VectorBundleKZero.classOf X M) p = 0 := by
     intro p hp
     rw [chernCharacterVectorBundle_classOf, chernCharacterOfFiniteLocallyFree,
       powerSumClassOfFiniteLocallyFree,
@@ -699,7 +699,7 @@ theorem chernCharacterCap_classOf_of_iso_unit :
 /-- **`ch(𝒪_X) ∩ -` is the identity**: `ch_0(𝒪_X) = 1` and `ch_p(𝒪_X) = 0` for `p > 0`, the
 unit of `K_0(Vect(X))` being the class of `𝒪_X`. -/
 theorem chernCharacterCap_one : chernCharacterCap C sX 1 = 1 :=
-  have := SheafOfModules.isFiniteLocallyFreeOfRank_unit X
+  have := AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_unit X
   chernCharacterCap_classOf_of_iso_unit C sX _ (Iso.refl _)
 
 end ChernCharacterCap

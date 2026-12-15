@@ -56,30 +56,32 @@ they can be used without unfolding the packaging.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.MorphismDescentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_descendingMorphismsModuleSupport
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_descendingMorphismsModuleSupport
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSituation B S hS hZ I)
 
 /-- The distinguished source `X₀`, as an object of the category of algebraic spaces over `S`. -/
@@ -127,7 +129,7 @@ def moduleLimit : Modules.{u, u} B S hS D.sourceLimitSpace.obj D.sourceLimitSpac
 
 /-- **Stacks 07TZ part (3) at a stage.** The support of `F_i` is the inverse image of the
 support of `F₀` under the projection `X_i ⟶ X₀`. -/
-theorem supportOfSheaf_moduleAt (hqc : F₀.IsQuasicoherentOnSite)
+theorem supportOfSheaf_moduleAt (hqc : (SheafOfModules.IsQuasicoherentOnSite F₀))
     (hft : SheafOfModules.IsFiniteTypeOnSite F₀) (i : I) (hi : D.initial ≤ i) :
     supportOfSheaf B S hS (D.sourceAt i hi)
         ((SheafOfModules.toSheaf _).obj (D.moduleAt F₀ i hi)) =
@@ -138,7 +140,7 @@ theorem supportOfSheaf_moduleAt (hqc : F₀.IsQuasicoherentOnSite)
 
 /-- **Stacks 07TZ part (3) at the limit.** The support of `F` is the inverse image of the
 support of `F₀` under the projection `X ⟶ X₀`. -/
-theorem supportOfSheaf_moduleLimit (hqc : F₀.IsQuasicoherentOnSite)
+theorem supportOfSheaf_moduleLimit (hqc : (SheafOfModules.IsQuasicoherentOnSite F₀))
     (hft : SheafOfModules.IsFiniteTypeOnSite F₀) :
     supportOfSheaf B S hS D.sourceLimit
         ((SheafOfModules.toSheaf _).obj (D.moduleLimit F₀)) =
@@ -164,3 +166,4 @@ theorem isClosed_supportOfSheaf_moduleLimit
 end AlgebraicGeometry.Space.MorphismDescentSituation
 
 end
+end Stacks

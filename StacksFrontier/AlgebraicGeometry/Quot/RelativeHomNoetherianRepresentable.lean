@@ -31,6 +31,7 @@ Declarations are in the namespace `AlgebraicGeometry.Space.HomSituation`.
 * [Stacks Project, Tag 08JY](https://stacks.math.columbia.edu/tag/08JY)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -41,20 +42,21 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 namespace AlgebraicGeometry.Space.HomSituation
+open scoped _root_.AlgebraicGeometry
 
 open CoherentSituation
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- If the source `X` is Noetherian and quasi-compact over the base, the remaining hypotheses of
 Stacks 08JY give that `Hom(𝓕, 𝒢)` is affine and of finite presentation over the base. -/
 theorem isAffineFinitePresentationAlgebraicSpaceOverBase_of_isNoetherian_source
-    (v : HomSituation B S hS) (hTop : B.Contains (⊤_ Scheme.{u}))
+    (v : HomSituation B S hS) (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hB : IsNoetherian B S hS hTop v.base.obj) (hXN : IsNoetherian B S hS hTop v.X.obj)
     (hf : IsLocallyOfFiniteType B S hS v.f.hom) (hfqc : IsQuasiCompact B S hS v.f.hom)
     (hfqs : IsQuasiSeparated B S hS v.f.hom) (hF : SheafOfModules.IsFiniteTypeOnSite v.F)
@@ -76,7 +78,7 @@ locally of finite type and quasi-separated, that `𝓕` is an `𝒪_X`-module of
 functor `Hom(𝓕, 𝒢)` is an algebraic space affine and of finite presentation over `B`. -/
 @[stacks 08JY]
 theorem isAffineFinitePresentationAlgebraicSpaceOverBase_of_isNoetherian
-    (s : HomSituation B S hS) (hTop : B.Contains (⊤_ Scheme.{u}))
+    (s : HomSituation B S hS) (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hB : IsNoetherian B S hS hTop s.base.obj) (hf : IsLocallyOfFiniteType B S hS s.f.hom)
     (hfqs : IsQuasiSeparated B S hS s.f.hom) (hF : SheafOfModules.IsFiniteTypeOnSite s.F)
     (hG : SheafOfModules.IsFiniteTypeOnSite s.G) (hflat : IsFlatOver B S hS s.X.property
@@ -98,3 +100,4 @@ theorem isAffineFinitePresentationAlgebraicSpaceOverBase_of_isNoetherian
 end AlgebraicGeometry.Space.HomSituation
 
 end
+end Stacks

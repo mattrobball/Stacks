@@ -47,6 +47,7 @@ the gluing isomorphisms.
 * [Stacks Project, Tag 02W0](https://stacks.math.columbia.edu/tag/02W0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -54,16 +55,17 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 section Canonicity
 
-variable {ι : Type v} {S : Scheme.{u}} {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ S}
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
 
 /-- Pushing a morphism of schemes over `X` forward to `S` and following it with the structure
 map recovers the structure map. -/
-private lemma map_comp_structureMap {X' S' : Scheme.{u}} (g : X' ⟶ S') {A B : Over X'}
+private lemma map_comp_structureMap {X' S' : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ S') {A B : Over X'}
     (m : A ⟶ B) : (Over.map g).map m ≫ structureMap g B = structureMap g A :=
   Over.OverMorphism.ext (Over.w m)
 
@@ -196,37 +198,37 @@ end Canonicity
 
 section PullbackComp
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- `(W ×_S Y) ×_Y X` is `W ×_S X` when `a ≫ g = b` factors the structure map of `X`. -/
-def pullbackCompObjSchemeIso (W : Over S) {X Y : Scheme.{u}} (a : X ⟶ Y) (g : Y ⟶ S)
+def pullbackCompObjSchemeIso (W : Over S) {X Y : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (g : Y ⟶ S)
     (b : X ⟶ S) (hw : a ≫ g = b) :
     pullback (pullback.snd W.hom g) a ≅ pullback W.hom b :=
   pullbackLeftPullbackSndIso W.hom g a ≪≫ pullback.congrHom rfl hw
 
 /-- The identification of `(W ×_S Y) ×_Y X` with `W ×_S X` sends the composite of the two
 projections to `W` to the projection to `W`. -/
-lemma pullbackCompObjSchemeIso_hom_fst (W : Over S) {X Y : Scheme.{u}} (a : X ⟶ Y) (g : Y ⟶ S)
+lemma pullbackCompObjSchemeIso_hom_fst (W : Over S) {X Y : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (g : Y ⟶ S)
     (b : X ⟶ S) (hw : a ≫ g = b) :
     (pullbackCompObjSchemeIso W a g b hw).hom ≫ pullback.fst W.hom b =
       pullback.fst (pullback.snd W.hom g) a ≫ pullback.fst W.hom g := by
   simp [pullbackCompObjSchemeIso, pullback.congrHom]
 
 /-- The identification of `(W ×_S Y) ×_Y X` with `W ×_S X` preserves the projection to `X`. -/
-lemma pullbackCompObjSchemeIso_hom_snd (W : Over S) {X Y : Scheme.{u}} (a : X ⟶ Y) (g : Y ⟶ S)
+lemma pullbackCompObjSchemeIso_hom_snd (W : Over S) {X Y : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (g : Y ⟶ S)
     (b : X ⟶ S) (hw : a ≫ g = b) :
     (pullbackCompObjSchemeIso W a g b hw).hom ≫ pullback.snd W.hom b =
       pullback.snd (pullback.snd W.hom g) a := by
   simp [pullbackCompObjSchemeIso, pullback.congrHom]
 
 /-- The identification of `(W ×_S Y) ×_Y X` with `W ×_S X` as schemes over `X`. -/
-def pullbackCompObjIso (W : Over S) {X Y : Scheme.{u}} (a : X ⟶ Y) (g : Y ⟶ S)
+def pullbackCompObjIso (W : Over S) {X Y : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (g : Y ⟶ S)
     (b : X ⟶ S) (hw : a ≫ g = b) :
     (Over.pullback a).obj ((Over.pullback g).obj W) ≅ (Over.pullback b).obj W :=
   Over.isoMk (pullbackCompObjSchemeIso W a g b hw) (pullbackCompObjSchemeIso_hom_snd W a g b hw)
 
 /-- The identification of `(W ×_S Y) ×_Y X` with `W ×_S X` preserves the projection to `W`. -/
-lemma pullbackCompObjIso_hom_left_fst (W : Over S) {X Y : Scheme.{u}} (a : X ⟶ Y) (g : Y ⟶ S)
+lemma pullbackCompObjIso_hom_left_fst (W : Over S) {X Y : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (g : Y ⟶ S)
     (b : X ⟶ S) (hw : a ≫ g = b) :
     (pullbackCompObjIso W a g b hw).hom.left ≫ pullback.fst W.hom b =
       pullback.fst (pullback.snd W.hom g) a ≫ pullback.fst W.hom g :=
@@ -238,17 +240,17 @@ section Refinement
 
 open MorphismOfSchemeFamilies
 
-variable {S : Scheme.{u}} {U V : PreZeroHypercover.{u} S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {U V : PreZeroHypercover.{u} S}
 
 /-- The component at `i` of the pullback along a refinement `α` of the canonical descent datum
 of `W`, identified with the fibre product `W ×_S U i`. -/
-def refinementCanonicalObjIso (α : U.HomOver V (𝟙 S)) (W : Over S) (i : U.I₀) :
+def refinementCanonicalObjIso (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S))) (W : Over S) (i : U.I₀) :
     (pulledBackDatum (ofRefinement α) (CanonicalDatum.datum V.f W)).obj i ≅
       (Over.pullback (U.f i)).obj W :=
   pullbackCompObjIso W (α.h₀ i) (V.f (α.s₀ i)) (U.f i) ((α.w₀ i).trans (Category.comp_id _))
 
 /-- The identification of the components preserves the projection to `W`. -/
-private lemma refinementCanonicalObjIso_hom_left_fst (α : U.HomOver V (𝟙 S)) (W : Over S)
+private lemma refinementCanonicalObjIso_hom_left_fst (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S))) (W : Over S)
     (i : U.I₀) :
     (refinementCanonicalObjIso α W i).hom.left ≫ pullback.fst W.hom (U.f i) =
       (pulledBackDatumObjIso (ofRefinement α) (CanonicalDatum.datum V.f W) i).hom.left ≫
@@ -259,7 +261,7 @@ private lemma refinementCanonicalObjIso_hom_left_fst (α : U.HomOver V (𝟙 S))
 
 /-- The characterization of the gluing isomorphisms of a pulled-back descent datum, with the
 index map of a refinement spelled out. -/
-private lemma pulledBackDatum_gluing_refinement (α : U.HomOver V (𝟙 S)) (D : DescentData V.f)
+private lemma pulledBackDatum_gluing_refinement (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S))) (D : DescentData V.f)
     (i j : U.I₀) :
     ((pulledBackDatum (ofRefinement α) D).gluingPullbackIso i j).hom ≫
         pulledBackDatumTargetMap (ofRefinement α) D i j =
@@ -269,7 +271,7 @@ private lemma pulledBackDatum_gluing_refinement (α : U.HomOver V (𝟙 S)) (D :
 
 /-- The second projection of the comparison map on the targets of the gluing isomorphisms of a
 pulled-back descent datum along a refinement. -/
-private lemma targetMap_snd_refinement (α : U.HomOver V (𝟙 S)) (D : DescentData V.f)
+private lemma targetMap_snd_refinement (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S))) (D : DescentData V.f)
     (i j : U.I₀) :
     pulledBackDatumTargetMap (ofRefinement α) D i j ≫
         pullback.snd (V.f (α.s₀ i)) ((D.obj (α.s₀ j)).hom ≫ V.f (α.s₀ j)) =
@@ -280,7 +282,7 @@ private lemma targetMap_snd_refinement (α : U.HomOver V (𝟙 S)) (D : DescentD
 
 /-- The first projection of the comparison map on the sources of the gluing isomorphisms of a
 pulled-back descent datum along a refinement. -/
-private lemma sourceMap_fst_refinement (α : U.HomOver V (𝟙 S)) (D : DescentData V.f)
+private lemma sourceMap_fst_refinement (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S))) (D : DescentData V.f)
     (i j : U.I₀) :
     pulledBackDatumSourceMap (ofRefinement α) D i j ≫
         pullback.fst ((D.obj (α.s₀ i)).hom ≫ V.f (α.s₀ i)) (V.f (α.s₀ j)) =
@@ -291,7 +293,7 @@ private lemma sourceMap_fst_refinement (α : U.HomOver V (𝟙 S)) (D : DescentD
 
 /-- The gluing isomorphisms of the pullback along a refinement of the canonical descent datum of
 `W` preserve the projection to `W`. -/
-lemma refinementCanonicalObjIso_gluing (α : U.HomOver V (𝟙 S)) (W : Over S) (i j : U.I₀) :
+lemma refinementCanonicalObjIso_gluing (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S))) (W : Over S) (i j : U.I₀) :
     ((pulledBackDatum (ofRefinement α)
           (CanonicalDatum.datum V.f W)).gluingPullbackIso i j).hom ≫
         pullback.snd (U.f i)
@@ -315,7 +317,7 @@ lemma refinementCanonicalObjIso_gluing (α : U.HomOver V (𝟙 S)) (W : Over S) 
 /-- **The canonical descent datum pulls back to the canonical descent datum.** The pullback
 along a refinement `α` of `𝒱` by `𝒰` of the canonical descent datum of `W` relative to `𝒱` is
 the canonical descent datum of `W` relative to `𝒰`. -/
-def pulledBackCanonicalDatumIso (α : U.HomOver V (𝟙 S)) (W : Over S) :
+def pulledBackCanonicalDatumIso (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S))) (W : Over S) :
     pulledBackDatum (ofRefinement α)
         ((canonicalFamilyDescentFunctor V.f).functor.obj W) ≅
       (canonicalFamilyDescentFunctor U.f).functor.obj W :=
@@ -324,7 +326,7 @@ def pulledBackCanonicalDatumIso (α : U.HomOver V (𝟙 S)) (W : Over S) :
 
 /-- The pullback functor on descent data along a refinement `α` carries the canonical descent
 datum of `W` to the canonical descent datum of `W`. -/
-def pullbackFunctorCanonicalObjIso (α : U.HomOver V (𝟙 S)) (W : Over S) :
+def pullbackFunctorCanonicalObjIso (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S))) (W : Over S) :
     (pullbackFunctor (ofRefinement α)).functor.obj
         ((canonicalFamilyDescentFunctor V.f).functor.obj W) ≅
       (canonicalFamilyDescentFunctor U.f).functor.obj W :=
@@ -335,7 +337,7 @@ namespace DescentData
 /-- **Effectivity descends along a refinement.** Let the family `U` refine the family `V` by
 `α` and suppose that pulling descent data back along `α` is fully faithful. Then a descent datum
 relative to `V` whose pullback along `α` is effective is itself effective. -/
-theorem isFamilyEffective_of_pullback_of_refinement (α : U.HomOver V (𝟙 S))
+theorem isFamilyEffective_of_pullback_of_refinement (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S)))
     (hff : (MorphismOfSchemeFamilies.pullbackFunctor
       (MorphismOfSchemeFamilies.ofRefinement α)).functor.FullyFaithful)
     {D : DescentData V.f}
@@ -349,12 +351,12 @@ theorem isFamilyEffective_of_pullback_of_refinement (α : U.HomOver V (𝟙 S))
 by `α` so that the members of `U` lying above each member of `V` form an fpqc covering of it.
 Then a descent datum relative to `V` whose pullback along `α` is effective is itself
 effective. -/
-theorem isFamilyEffective_of_fpqcRefinement (α : U.HomOver V (𝟙 S))
+theorem isFamilyEffective_of_fpqcRefinement (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S)))
     (hfpqc : ∀ j : V.I₀,
       Presieve.ofArrows
         (fun i : {i : U.I₀ // α.s₀ i = j} ↦ U.X i)
         (fun i ↦ α.h₀ i.val ≫ eqToHom (congrArg V.X i.property)) ∈
-          Scheme.fpqcPrecoverage (V.X j))
+          AlgebraicGeometry.Scheme.fpqcPrecoverage (V.X j))
     {D : DescentData V.f}
     (h : ((MorphismOfSchemeFamilies.pullbackFunctor
       (MorphismOfSchemeFamilies.ofRefinement α)).functor.obj D).IsFamilyEffective) :
@@ -371,3 +373,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

@@ -37,18 +37,20 @@ the defining fibre-product square in one case and with the Stacks 043Z square
 * [Stacks Project, Tag 0452](https://stacks.math.columbia.edu/tag/0452)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0452.** Two arrows of a groupoid in algebraic spaces over a test algebraic space
 `X` with the same target have isomorphic source fibres over `X`. -/
 @[stacks 0452]
-theorem sourceFibersIsoOfTargetEq (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+theorem sourceFibersIsoOfTargetEq (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS) (G : GroupoidInAlgebraicSpaces C S hS B)
     (X : AlgebraicSpaces C S hS) (r r' : X ⟶ G.arrows)
     (h : r ≫ G.target = r' ≫ G.target) :
@@ -98,3 +100,4 @@ theorem sourceFibersIsoOfTargetEq (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

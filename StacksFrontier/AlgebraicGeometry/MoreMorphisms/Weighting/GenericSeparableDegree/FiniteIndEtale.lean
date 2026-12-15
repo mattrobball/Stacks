@@ -16,10 +16,11 @@ degrees.
 
 public section
 
-open AlgebraicGeometry
-open IsLocalRing
-open CategoryTheory
-open scoped TensorProduct
+namespace Stacks
+open _root_.AlgebraicGeometry
+open _root_.IsLocalRing
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -275,7 +276,7 @@ private theorem genericPointCount_eq_of_finite_indEtale
     (κR : Type u) [Field κR] [Algebra (maximalIdeal R).ResidueField κR]
     [IsSepClosure (maximalIdeal R).ResidueField κR]
     (hRsh : Stacks.StrictHenselization.IsStrictHenselization R κR Rsh)
-    (hunibranch : _root_.IsGeometricallyUnibranch R)
+    (hunibranch : Stacks.IsGeometricallyUnibranch R)
     (hind : StacksDraft.IndEtale B T)
     (q : Ideal B) [q.IsPrime] (hq : q = (maximalIdeal T).comap (algebraMap B T))
     [IsLocalHom (algebraMap R (Localization.AtPrime q))]
@@ -720,3 +721,4 @@ private theorem weightedFiberSum_eq_of_affine_strictHenselization
         (Algebra.TensorProduct.cancelBaseChange A Rsh prime.ResidueField prime.ResidueField B)
 
 end AlgebraicGeometry
+end Stacks

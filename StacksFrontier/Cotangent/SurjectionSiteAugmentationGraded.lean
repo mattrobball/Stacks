@@ -111,40 +111,40 @@ variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (κ : Cardinal.{u})
 
 /-- **The graded piece `𝒦ⁿ/𝒦ⁿ⁺¹`** of the augmentation filtration of `Ō`, as a presheaf of
 `B`-modules on the small model of the polynomial site. -/
-def smallPolynomialAugmentationGraded (n : ℕ) :
-    (smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u) :=
-  Stacks.quotSubmoduleFunctor (smallPolynomialQuotientModule A B κ)
-    (smallPolynomialAugmentationIdealPowSubmodule A B κ n)
-    (smallPolynomialAugmentationIdealPowSubmodule A B κ (n + 1))
-    (fun f x hx => smallPolynomialAugmentationIdealPow_map_mem A B κ n f x hx)
-    (fun f x hx => smallPolynomialAugmentationIdealPow_map_mem A B κ (n + 1) f x hx)
-    (smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ (Nat.le_succ n))
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationGraded (n : ℕ) :
+    (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u) :=
+  Stacks.quotSubmoduleFunctor (Stacks.CommAlgCat.smallPolynomialQuotientModule A B κ)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ (n + 1))
+    (fun f x hx => Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow_map_mem A B κ n f x hx)
+    (fun f x hx => Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow_map_mem A B κ (n + 1) f x hx)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ (Nat.le_succ n))
 
 /-- The projection `𝒦ⁿ → 𝒦ⁿ/𝒦ⁿ⁺¹`. -/
-def smallPolynomialAugmentationGradedπ (n : ℕ) :
-    smallPolynomialAugmentationIdealPow A B κ n ⟶ smallPolynomialAugmentationGraded A B κ n :=
-  Stacks.quotSubmoduleFunctorπ (smallPolynomialQuotientModule A B κ)
-    (smallPolynomialAugmentationIdealPowSubmodule A B κ n)
-    (smallPolynomialAugmentationIdealPowSubmodule A B κ (n + 1))
-    (fun f x hx => smallPolynomialAugmentationIdealPow_map_mem A B κ n f x hx)
-    (fun f x hx => smallPolynomialAugmentationIdealPow_map_mem A B κ (n + 1) f x hx)
-    (smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ (Nat.le_succ n))
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationGradedπ (n : ℕ) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n ⟶ Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ n :=
+  Stacks.quotSubmoduleFunctorπ (Stacks.CommAlgCat.smallPolynomialQuotientModule A B κ)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ (n + 1))
+    (fun f x hx => Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow_map_mem A B κ n f x hx)
+    (fun f x hx => Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow_map_mem A B κ (n + 1) f x hx)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ (Nat.le_succ n))
 
 /-- The projection onto a graded piece is surjective in each degree. -/
-lemma surjective_smallPolynomialAugmentationGradedπ (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    Function.Surjective ((smallPolynomialAugmentationGradedπ A B κ n).app X).hom :=
+lemma _root_.Stacks.CommAlgCat.surjective_smallPolynomialAugmentationGradedπ (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    Function.Surjective ((Stacks.CommAlgCat.smallPolynomialAugmentationGradedπ A B κ n).app X).hom :=
   Stacks.surjective_quotSubmoduleFunctorπ _ _ _ _
-    (smallPolynomialAugmentationIdealPow_map_mem A B κ (n + 1)) _ X
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow_map_mem A B κ (n + 1)) _ X
 
 /-- The kernel of the projection onto a graded piece is the next step of the filtration. -/
-lemma ker_smallPolynomialAugmentationGradedπ (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    LinearMap.ker ((smallPolynomialAugmentationGradedπ A B κ n).app X).hom =
-      Submodule.comap (smallPolynomialAugmentationIdealPowSubmodule A B κ n X).subtype
-        (smallPolynomialAugmentationIdealPowSubmodule A B κ (n + 1) X) :=
+lemma _root_.Stacks.CommAlgCat.ker_smallPolynomialAugmentationGradedπ (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    LinearMap.ker ((Stacks.CommAlgCat.smallPolynomialAugmentationGradedπ A B κ n).app X).hom =
+      Submodule.comap (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n X).subtype
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ (n + 1) X) :=
   Stacks.ker_quotSubmoduleFunctorπ _ _ _ _
-    (smallPolynomialAugmentationIdealPow_map_mem A B κ (n + 1)) _ X
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow_map_mem A B κ (n + 1)) _ X
 
 end Graded
 

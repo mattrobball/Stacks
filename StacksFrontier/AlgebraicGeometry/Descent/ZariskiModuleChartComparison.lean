@@ -62,14 +62,16 @@ glueing datum compatible with restriction.
 * [Stacks Project, Tag 023E](https://stacks.math.columbia.edu/tag/023E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace Limits
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace Limits
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
 namespace CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
+open scoped _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
 variable {C : Type u} [Category.{v} C] {F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat}
 
@@ -79,14 +81,14 @@ isomorphism of the composite `gb ≫ a = gq`. -/
 lemma pullHom_mapComp'_hom_app {X S : C} (a : X ⟶ S) (M : F.obj (.mk (op S)))
     ⦃Y Y' : C⦄ (b : Y ⟶ X) (q : Y ⟶ S) (hq : b ≫ a = q)
     (g : Y' ⟶ Y) (gb : Y' ⟶ X) (gq : Y' ⟶ S) (hgb : g ≫ b = gb) (hgq : g ≫ q = gq) :
-    pullHom (F := F)
+    Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := F)
         ((F.mapComp' a.op.toLoc b.op.toLoc q.op.toLoc (by
           rw [← Quiver.Hom.comp_toLoc, ← op_comp, hq])).hom.toNatTrans.app M)
         g gq gb hgq hgb =
       (F.mapComp' a.op.toLoc gb.op.toLoc gq.op.toLoc (by
         rw [← Quiver.Hom.comp_toLoc, ← op_comp, ← hgq, ← hq, ← hgb, Category.assoc])
         ).hom.toNatTrans.app M := by
-  dsimp only [pullHom]
+  dsimp only [Pseudofunctor.LocallyDiscreteOpToCat.pullHom]
   rw [← F.mapComp'₀₂₃_inv_comp_mapComp'₀₁₃_hom_app a.op.toLoc b.op.toLoc g.op.toLoc
     q.op.toLoc gb.op.toLoc gq.op.toLoc (by grind) (by grind) (by grind)]
   simp
@@ -109,7 +111,7 @@ pullback. -/
 lemma pullHom_mapCompIso_hom {X X' Y Z : C} {a : Y ⟶ Z} {b : X ⟶ Y} {c : X ⟶ Z}
     (h : b ≫ a = c) (A : F.obj (.mk (op Z))) (g : X' ⟶ X) {gb : X' ⟶ Y} {gc : X' ⟶ Z}
     (hgb : g ≫ b = gb) (hgc : g ≫ c = gc) :
-    pullHom (F := F) (mapCompIso h A).hom g gc gb hgc hgb =
+    Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := F) (mapCompIso h A).hom g gc gb hgc hgb =
       (mapCompIso (show gb ≫ a = gc by rw [← hgb, Category.assoc, h, hgc]) A).hom :=
   pullHom_mapComp'_hom_app a A b c h g gb gc hgb hgc
 
@@ -119,7 +121,7 @@ lemma pullHom_mapCompIso_hom_comp_map {X X' Y Z : C} {a : Y ⟶ Z} {b : X ⟶ Y}
     (h : b ≫ a = c) (A : F.obj (.mk (op Z))) {N : F.obj (.mk (op Y))}
     (e : (F.map a.op.toLoc).toFunctor.obj A ⟶ N)
     (g : X' ⟶ X) {gb : X' ⟶ Y} {gc : X' ⟶ Z} (hgb : g ≫ b = gb) (hgc : g ≫ c = gc) :
-    pullHom (F := F) ((mapCompIso h A).hom ≫ (F.map b.op.toLoc).toFunctor.map e) g gc gb
+    Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := F) ((mapCompIso h A).hom ≫ (F.map b.op.toLoc).toFunctor.map e) g gc gb
         hgc hgb =
       (mapCompIso (show gb ≫ a = gc by rw [← hgb, Category.assoc, h, hgc]) A).hom ≫
         (F.map gb.op.toLoc).toFunctor.map e := by
@@ -129,7 +131,7 @@ lemma pullHom_mapCompIso_hom_comp_map {X X' Y Z : C} {a : Y ⟶ Z} {b : X ⟶ Y}
 /-- Pulling back the identity is the identity. -/
 lemma pullHom_id' {X X' Y : C} {f : X ⟶ Y} (M : F.obj (.mk (op Y))) (g : X' ⟶ X)
     {gf : X' ⟶ Y} (hgf : g ≫ f = gf) :
-    pullHom (F := F) (𝟙 ((F.map f.op.toLoc).toFunctor.obj M)) g gf gf hgf hgf = 𝟙 _ := by
+    Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := F) (𝟙 ((F.map f.op.toLoc).toFunctor.obj M)) g gf gf hgf hgf = 𝟙 _ := by
   simpa using Pseudofunctor.pullHom_map (F := F) (f₁ := f) (𝟙 M) g gf hgf
 
 /-- If pulling back the forward direction of an isomorphism gives the forward direction of
@@ -139,8 +141,8 @@ lemma pullHom_inv_eq {X₁ X₂ Y Y' : C} {M₁ : F.obj (.mk (op X₁))} {M₂ :
     (e : (F.map f₁.op.toLoc).toFunctor.obj M₁ ≅ (F.map f₂.op.toLoc).toFunctor.obj M₂)
     (g : Y' ⟶ Y) {gf₁ : Y' ⟶ X₁} {gf₂ : Y' ⟶ X₂} (h₁ : g ≫ f₁ = gf₁) (h₂ : g ≫ f₂ = gf₂)
     {e' : (F.map gf₁.op.toLoc).toFunctor.obj M₁ ≅ (F.map gf₂.op.toLoc).toFunctor.obj M₂}
-    (he : pullHom (F := F) e.hom g gf₁ gf₂ h₁ h₂ = e'.hom) :
-    pullHom (F := F) e.inv g gf₂ gf₁ h₂ h₁ = e'.inv := by
+    (he : Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := F) e.hom g gf₁ gf₂ h₁ h₂ = e'.hom) :
+    Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := F) e.inv g gf₂ gf₁ h₂ h₁ = e'.inv := by
   rw [← cancel_epi e'.hom, Iso.hom_inv_id, ← he,
     ← Pseudofunctor.pullHom_comp (F := F) e.hom e.inv g gf₁ gf₂ gf₁ h₁ h₂ h₁,
     e.hom_inv_id, pullHom_id']
@@ -158,10 +160,10 @@ lemma pullHom_comp₃_eq {X₁ X₂ X₃ X₄ Y Y' : C} {M₁ : F.obj (.mk (op X
     {α' : (F.map gf₁.op.toLoc).toFunctor.obj M₁ ⟶ (F.map gf₂.op.toLoc).toFunctor.obj M₂}
     {β' : (F.map gf₂.op.toLoc).toFunctor.obj M₂ ⟶ (F.map gf₃.op.toLoc).toFunctor.obj M₃}
     {γ' : (F.map gf₃.op.toLoc).toFunctor.obj M₃ ⟶ (F.map gf₄.op.toLoc).toFunctor.obj M₄}
-    (hα : pullHom (F := F) α g gf₁ gf₂ h₁ h₂ = α')
-    (hβ : pullHom (F := F) β g gf₂ gf₃ h₂ h₃ = β')
-    (hγ : pullHom (F := F) γ g gf₃ gf₄ h₃ h₄ = γ') :
-    pullHom (F := F) (α ≫ β ≫ γ) g gf₁ gf₄ h₁ h₄ = α' ≫ β' ≫ γ' := by
+    (hα : Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := F) α g gf₁ gf₂ h₁ h₂ = α')
+    (hβ : Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := F) β g gf₂ gf₃ h₂ h₃ = β')
+    (hγ : Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := F) γ g gf₃ gf₄ h₃ h₄ = γ') :
+    Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := F) (α ≫ β ≫ γ) g gf₁ gf₄ h₁ h₄ = α' ≫ β' ≫ γ' := by
   rw [Pseudofunctor.pullHom_comp (F := F) α (β ≫ γ) g gf₁ gf₂ gf₄ h₁ h₂ h₄,
     Pseudofunctor.pullHom_comp (F := F) β γ g gf₂ gf₃ gf₄ h₂ h₃ h₄, hα, hβ, hγ]
 
@@ -214,43 +216,43 @@ end CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
 namespace AlgebraicGeometry
 
-open Stacks.SheafOfModules Pseudofunctor.LocallyDiscreteOpToCat
+open Stacks.SheafOfModules Pseudofunctor.LocallyDiscreteOpToCat _root_.Stacks.CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
 /-- The pullback along the inclusion of an open subscheme of the pushforward of a sheaf of
 modules on it is that sheaf.  This is the counit of the restriction adjunction, read through the
 comparison of restriction with pullback. -/
-noncomputable def pushforwardCounitIso {S : Scheme.{u}} (W : S.Opens)
-    (N : (W : Scheme.{u}).Modules) :
+noncomputable def pushforwardCounitIso {S : AlgebraicGeometry.Scheme.{u}} (W : S.Opens)
+    (N : (W : AlgebraicGeometry.Scheme.{u}).Modules) :
     (modulePullbackPseudofunctor.map W.ι.op.toLoc).toFunctor.obj
-        ((Scheme.Modules.pushforward W.ι).obj N) ≅ N :=
-  ((Scheme.Modules.restrictFunctorIsoPullback W.ι).app _).symm ≪≫
-    (Scheme.Modules.restrictFunctorAdjCounitIso W.ι).app N
+        ((AlgebraicGeometry.Scheme.Modules.pushforward W.ι).obj N) ≅ N :=
+  ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback W.ι).app _).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso W.ι).app N
 
 /-- **The chart comparison.**  For `b : X ⟶ W` with `b ≫ W.ι = c`, the pullback along `c` of
 the pushforward from the open subscheme `W` of a sheaf of modules `N` is the pullback of `N`
 along `b`. -/
-noncomputable def openChartIso {S X : Scheme.{u}} {W : S.Opens}
-    {b : X ⟶ (W : Scheme.{u})} {c : X ⟶ S} (h : b ≫ W.ι = c) (N : (W : Scheme.{u}).Modules) :
+noncomputable def openChartIso {S X : AlgebraicGeometry.Scheme.{u}} {W : S.Opens}
+    {b : X ⟶ (W : AlgebraicGeometry.Scheme.{u})} {c : X ⟶ S} (h : b ≫ W.ι = c) (N : (W : AlgebraicGeometry.Scheme.{u}).Modules) :
     (modulePullbackPseudofunctor.map c.op.toLoc).toFunctor.obj
-        ((Scheme.Modules.pushforward W.ι).obj N) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pushforward W.ι).obj N) ≅
       (modulePullbackPseudofunctor.map b.op.toLoc).toFunctor.obj N :=
   mapCompIso h _ ≪≫ (modulePullbackPseudofunctor.map b.op.toLoc).toFunctor.mapIso
     (pushforwardCounitIso W N)
 
 /-- **The chart comparison is compatible with further pullback.**  This is what makes the
 transitions of the associated glueing datum compatible with restriction. -/
-lemma pullHom_openChartIso_hom {S X X' : Scheme.{u}} {W : S.Opens}
-    {b : X ⟶ (W : Scheme.{u})} {c : X ⟶ S} (h : b ≫ W.ι = c) (N : (W : Scheme.{u}).Modules)
-    (g : X' ⟶ X) {gb : X' ⟶ (W : Scheme.{u})} {gc : X' ⟶ S} (hgb : g ≫ b = gb)
+lemma pullHom_openChartIso_hom {S X X' : AlgebraicGeometry.Scheme.{u}} {W : S.Opens}
+    {b : X ⟶ (W : AlgebraicGeometry.Scheme.{u})} {c : X ⟶ S} (h : b ≫ W.ι = c) (N : (W : AlgebraicGeometry.Scheme.{u}).Modules)
+    (g : X' ⟶ X) {gb : X' ⟶ (W : AlgebraicGeometry.Scheme.{u})} {gc : X' ⟶ S} (hgb : g ≫ b = gb)
     (hgc : g ≫ c = gc) :
     pullHom (F := modulePullbackPseudofunctor) (openChartIso h N).hom g gc gb hgc hgb =
       (openChartIso (show gb ≫ W.ι = gc by rw [← hgb, Category.assoc, h, hgc]) N).hom :=
   pullHom_mapCompIso_hom_comp_map h _ (pushforwardCounitIso W N).hom g hgb hgc
 
 /-- The inverse of the chart comparison is compatible with further pullback. -/
-lemma pullHom_openChartIso_inv {S X X' : Scheme.{u}} {W : S.Opens}
-    {b : X ⟶ (W : Scheme.{u})} {c : X ⟶ S} (h : b ≫ W.ι = c) (N : (W : Scheme.{u}).Modules)
-    (g : X' ⟶ X) {gb : X' ⟶ (W : Scheme.{u})} {gc : X' ⟶ S} (hgb : g ≫ b = gb)
+lemma pullHom_openChartIso_inv {S X X' : AlgebraicGeometry.Scheme.{u}} {W : S.Opens}
+    {b : X ⟶ (W : AlgebraicGeometry.Scheme.{u})} {c : X ⟶ S} (h : b ≫ W.ι = c) (N : (W : AlgebraicGeometry.Scheme.{u}).Modules)
+    (g : X' ⟶ X) {gb : X' ⟶ (W : AlgebraicGeometry.Scheme.{u})} {gc : X' ⟶ S} (hgb : g ≫ b = gb)
     (hgc : g ≫ c = gc) :
     pullHom (F := modulePullbackPseudofunctor) (openChartIso h N).inv g gb gc hgb hgc =
       (openChartIso (show gb ≫ W.ι = gc by rw [← hgb, Category.assoc, h, hgc]) N).inv :=
@@ -259,9 +261,9 @@ lemma pullHom_openChartIso_inv {S X X' : Scheme.{u}} {W : S.Opens}
 /-- The chart comparison, factored as the comparison of the inverse image along a composite
 followed by the inverse image of the counit.  This is the shape in which
 `CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.comm_of_mapCompIso` consumes it. -/
-lemma openChartIso_hom_eq {S X : Scheme.{u}} {W : S.Opens} {b : X ⟶ (W : Scheme.{u})}
-    {c : X ⟶ S} (h : b ≫ W.ι = c) (N : (W : Scheme.{u}).Modules) :
-    (mapCompIso h ((Scheme.Modules.pushforward W.ι).obj N)).hom ≫
+lemma openChartIso_hom_eq {S X : AlgebraicGeometry.Scheme.{u}} {W : S.Opens} {b : X ⟶ (W : AlgebraicGeometry.Scheme.{u})}
+    {c : X ⟶ S} (h : b ≫ W.ι = c) (N : (W : AlgebraicGeometry.Scheme.{u}).Modules) :
+    (mapCompIso h ((AlgebraicGeometry.Scheme.Modules.pushforward W.ι).obj N)).hom ≫
         (modulePullbackPseudofunctor.map b.op.toLoc).toFunctor.map
           (pushforwardCounitIso W N).hom =
       (openChartIso h N).hom := rfl
@@ -271,35 +273,35 @@ lemma openChartIso_hom_eq {S X : Scheme.{u}} {W : S.Opens} {b : X ⟶ (W : Schem
 then `e`, transported to the pullback along `W.ι`, is the pullback of `χ` followed by the counit
 comparison `AlgebraicGeometry.pushforwardCounitIso` (whose right-hand side is spelled out here so
 that the statement mentions only honest sheaves of modules). -/
-lemma restrictFunctorIsoPullback_symm_trans_hom {S : Scheme.{u}} (W : S.Opens)
-    {M : S.Modules} {N : (W : Scheme.{u}).Modules}
-    (χ : M ⟶ (Scheme.Modules.pushforward W.ι).obj N)
-    (e : Scheme.Modules.restrict M W.ι ≅ N)
-    (he : (Scheme.Modules.restrictFunctor W.ι).map χ ≫
-      ((Scheme.Modules.restrictFunctorAdjCounitIso W.ι).app N).hom = e.hom) :
-    ((((Scheme.Modules.restrictFunctorIsoPullback W.ι).app M).symm ≪≫ e)).hom =
-      (Scheme.Modules.pullback W.ι).map χ ≫
-        ((Scheme.Modules.restrictFunctorIsoPullback W.ι).app
-            ((Scheme.Modules.pushforward W.ι).obj N)).inv ≫
-          ((Scheme.Modules.restrictFunctorAdjCounitIso W.ι).app N).hom := by
+lemma restrictFunctorIsoPullback_symm_trans_hom {S : AlgebraicGeometry.Scheme.{u}} (W : S.Opens)
+    {M : S.Modules} {N : (W : AlgebraicGeometry.Scheme.{u}).Modules}
+    (χ : M ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward W.ι).obj N)
+    (e : AlgebraicGeometry.Scheme.Modules.restrict M W.ι ≅ N)
+    (he : (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map χ ≫
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso W.ι).app N).hom = e.hom) :
+    ((((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback W.ι).app M).symm ≪≫ e)).hom =
+      (AlgebraicGeometry.Scheme.Modules.pullback W.ι).map χ ≫
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback W.ι).app
+            ((AlgebraicGeometry.Scheme.Modules.pushforward W.ι).obj N)).inv ≫
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso W.ι).app N).hom := by
   rw [Iso.trans_hom, Iso.symm_hom, ← he, Iso.app_inv, Iso.app_inv, ← Category.assoc,
-    ← (Scheme.Modules.restrictFunctorIsoPullback W.ι).inv.naturality χ, Category.assoc]
+    ← (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback W.ι).inv.naturality χ, Category.assoc]
 
 /-- **Two open subschemes meet in their intersection.**  The intersection of two opens of a
 scheme, as a chosen fibre product of their inclusions. -/
-noncomputable def opensChosenPullback {S : Scheme.{u}} (U V : S.Opens) :
+noncomputable def opensChosenPullback {S : AlgebraicGeometry.Scheme.{u}} (U V : S.Opens) :
     ChosenPullback U.ι V.ι where
   pullback := (U ⊓ V : S.Opens)
   p₁ := S.homOfLE inf_le_left
   p₂ := S.homOfLE inf_le_right
-  condition := (isPullback_opens_inf U V).w
-  isLimit := (isPullback_opens_inf U V).isLimit
+  condition := (AlgebraicGeometry.isPullback_opens_inf U V).w
+  isLimit := (AlgebraicGeometry.isPullback_opens_inf U V).isLimit
   p := (U ⊓ V : S.Opens).ι
-  hp₁ := Scheme.homOfLE_ι S inf_le_left
+  hp₁ := AlgebraicGeometry.Scheme.homOfLE_ι S inf_le_left
 
 section LocalApp
 
-variable {X : Scheme.{u}} {W : X.Opens}
+variable {X : AlgebraicGeometry.Scheme.{u}} {W : X.Opens}
 
 /-- A round trip of restriction maps of a module inside a longer composite is the identity. -/
 lemma presheaf_map_round_assoc (M : X.Modules) {P Q : (X.Opens)ᵒᵖ} (h₁ : P ⟶ Q) (h₂ : Q ⟶ P)
@@ -309,39 +311,39 @@ lemma presheaf_map_round_assoc (M : X.Modules) {P Q : (X.Opens)ᵒᵖ} (h₁ : P
 
 /-- `AlgebraicGeometry.localApp` is multiplicative. -/
 lemma localApp_comp {A B C : X.Modules}
-    (φ : Scheme.Modules.restrict A W.ι ⟶ Scheme.Modules.restrict B W.ι)
-    (ψ : Scheme.Modules.restrict B W.ι ⟶ Scheme.Modules.restrict C W.ι)
+    (φ : AlgebraicGeometry.Scheme.Modules.restrict A W.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict B W.ι)
+    (ψ : AlgebraicGeometry.Scheme.Modules.restrict B W.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict C W.ι)
     (V : X.Opens) (hV : V ≤ W) :
     localApp (φ ≫ ψ) V hV = localApp φ V hV ≫ localApp ψ V hV := by
-  simp only [localApp, Scheme.Modules.Hom.comp_app, Category.assoc]
+  simp only [localApp, AlgebraicGeometry.Scheme.Modules.Hom.comp_app, Category.assoc]
   rw [presheaf_map_round_assoc B _ _, Iso.hom_inv_id_assoc]
 
 /-- `AlgebraicGeometry.localApp` is unital. -/
 lemma localApp_id (A : X.Modules) (V : X.Opens) (hV : V ≤ W) :
-    localApp (𝟙 (Scheme.Modules.restrict A W.ι)) V hV = 𝟙 _ := by
-  simp only [localApp, Scheme.Modules.Hom.id_app, Category.id_comp, Iso.inv_hom_id_assoc]
+    localApp (𝟙 (AlgebraicGeometry.Scheme.Modules.restrict A W.ι)) V hV = 𝟙 _ := by
+  simp only [localApp, AlgebraicGeometry.Scheme.Modules.Hom.id_app, Category.id_comp, Iso.inv_hom_id_assoc]
   rw [presheaf_map_comp₂ A _ _ (𝟙 _), CategoryTheory.Functor.map_id]
 
 /-- The sections map of the restriction of a global morphism, at an open of the form
 `W.ι ''ᵁ U`, is the component of that morphism. -/
 lemma localApp_restrictFunctor_map_image {A B : X.Modules} (ψ : A ⟶ B) (U : W.toScheme.Opens) :
-    localApp ((Scheme.Modules.restrictFunctor W.ι).map ψ) (W.ι ''ᵁ U)
-        (Scheme.Opens.ι_image_le W U) = ψ.app (W.ι ''ᵁ U) := by
+    localApp ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map ψ) (W.ι ''ᵁ U)
+        (AlgebraicGeometry.Scheme.Opens.ι_image_le W U) = ψ.app (W.ι ''ᵁ U) := by
   rw [localApp_image, restrictFunctor_map_app]
-  simp only [Scheme.Modules.restrictAppIso, Iso.refl_inv, Iso.refl_hom]
+  simp only [AlgebraicGeometry.Scheme.Modules.restrictAppIso, Iso.refl_inv, Iso.refl_hom]
   exact (Category.id_comp _).trans (Category.comp_id _)
 
 /-- The sections map over `V ≤ W` of a morphism of the restrictions to `W`, as a function on the
 underlying types of the modules of sections. -/
 noncomputable def localAppFun {A B : X.Modules}
-    (φ : Scheme.Modules.restrict A W.ι ⟶ Scheme.Modules.restrict B W.ι) (V : X.Opens)
+    (φ : AlgebraicGeometry.Scheme.Modules.restrict A W.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict B W.ι) (V : X.Opens)
     (hV : V ≤ W) : ToType (A.val.obj (op V)) → ToType (B.val.obj (op V)) :=
   fun s ↦ ConcreteCategory.hom (localApp φ V hV) s
 
 /-- `AlgebraicGeometry.localAppFun` is multiplicative. -/
 lemma localAppFun_comp {A B C : X.Modules}
-    (φ : Scheme.Modules.restrict A W.ι ⟶ Scheme.Modules.restrict B W.ι)
-    (ψ : Scheme.Modules.restrict B W.ι ⟶ Scheme.Modules.restrict C W.ι)
+    (φ : AlgebraicGeometry.Scheme.Modules.restrict A W.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict B W.ι)
+    (ψ : AlgebraicGeometry.Scheme.Modules.restrict B W.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict C W.ι)
     (V : X.Opens) (hV : V ≤ W) (s : ToType (A.val.obj (op V))) :
     localAppFun (φ ≫ ψ) V hV s = localAppFun ψ V hV (localAppFun φ V hV s) :=
   ConcreteCategory.congr_hom (localApp_comp φ ψ V hV) s
@@ -349,19 +351,19 @@ lemma localAppFun_comp {A B C : X.Modules}
 /-- `AlgebraicGeometry.localAppFun` is unital. -/
 lemma localAppFun_id (A : X.Modules) (V : X.Opens) (hV : V ≤ W)
     (s : ToType (A.val.obj (op V))) :
-    localAppFun (𝟙 (Scheme.Modules.restrict A W.ι)) V hV s = s :=
+    localAppFun (𝟙 (AlgebraicGeometry.Scheme.Modules.restrict A W.ι)) V hV s = s :=
   ConcreteCategory.congr_hom (localApp_id A V hV) s
 
 /-- `AlgebraicGeometry.localAppFun` commutes with restriction of sections. -/
 lemma localAppFun_naturality {A B : X.Modules}
-    (φ : Scheme.Modules.restrict A W.ι ⟶ Scheme.Modules.restrict B W.ι) {V V' : X.Opens}
+    (φ : AlgebraicGeometry.Scheme.Modules.restrict A W.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict B W.ι) {V V' : X.Opens}
     (hV : V ≤ W) (hV' : V' ≤ W) (i : V' ⟶ V) (s : ToType (A.val.obj (op V))) :
     B.val.map i.op (localAppFun φ V hV s) = localAppFun φ V' hV' (A.val.map i.op s) :=
   ConcreteCategory.congr_hom (localApp_naturality φ hV hV' i) s
 
 /-- `AlgebraicGeometry.localAppFun` is linear over the functions on the open. -/
 lemma localAppFun_smul {A B : X.Modules}
-    (φ : Scheme.Modules.restrict A W.ι ⟶ Scheme.Modules.restrict B W.ι) (V : X.Opens)
+    (φ : AlgebraicGeometry.Scheme.Modules.restrict A W.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict B W.ι) (V : X.Opens)
     (hV : V ≤ W) (r : ToType (X.ringCatSheaf.obj.obj (op V)))
     (s : ToType (A.val.obj (op V))) :
     localAppFun φ V hV (r • s) = r • localAppFun φ V hV s :=
@@ -371,7 +373,7 @@ lemma localAppFun_smul {A B : X.Modules}
 restrictions to an open `W` of two sheaves of modules induces, over every open `V ≤ W`, a
 linear equivalence of the modules of sections. -/
 noncomputable def localAppEquiv {A B : X.Modules}
-    (φ : Scheme.Modules.restrict A W.ι ≅ Scheme.Modules.restrict B W.ι) (V : X.Opens)
+    (φ : AlgebraicGeometry.Scheme.Modules.restrict A W.ι ≅ AlgebraicGeometry.Scheme.Modules.restrict B W.ι) (V : X.Opens)
     (hV : V ≤ W) :
     ToType (A.val.obj (op V)) ≃ₗ[ToType (X.ringCatSheaf.obj.obj (op V))]
       ToType (B.val.obj (op V)) where
@@ -387,7 +389,7 @@ noncomputable def localAppEquiv {A B : X.Modules}
 
 /-- `AlgebraicGeometry.localAppEquiv` is `AlgebraicGeometry.localAppFun`. -/
 lemma localAppEquiv_apply {A B : X.Modules}
-    (φ : Scheme.Modules.restrict A W.ι ≅ Scheme.Modules.restrict B W.ι) (V : X.Opens)
+    (φ : AlgebraicGeometry.Scheme.Modules.restrict A W.ι ≅ AlgebraicGeometry.Scheme.Modules.restrict B W.ι) (V : X.Opens)
     (hV : V ≤ W) (s : ToType (A.val.obj (op V))) :
     localAppEquiv φ V hV s = localAppFun φ.hom V hV s := rfl
 
@@ -395,10 +397,10 @@ lemma localAppEquiv_apply {A B : X.Modules}
 restrictions to `W` of two sheaves of modules agree as soon as their sections maps over the opens
 of the form `W.ι ''ᵁ U` agree. -/
 lemma hom_ext_of_localApp_image {A B : X.Modules}
-    (φ ψ : Scheme.Modules.restrict A W.ι ⟶ Scheme.Modules.restrict B W.ι)
-    (h : ∀ U : W.toScheme.Opens, localApp φ (W.ι ''ᵁ U) (Scheme.Opens.ι_image_le W U) =
-      localApp ψ (W.ι ''ᵁ U) (Scheme.Opens.ι_image_le W U)) : φ = ψ := by
-  refine Scheme.Modules.hom_ext _ _ fun U ↦ ?_
+    (φ ψ : AlgebraicGeometry.Scheme.Modules.restrict A W.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict B W.ι)
+    (h : ∀ U : W.toScheme.Opens, localApp φ (W.ι ''ᵁ U) (AlgebraicGeometry.Scheme.Opens.ι_image_le W U) =
+      localApp ψ (W.ι ''ᵁ U) (AlgebraicGeometry.Scheme.Opens.ι_image_le W U)) : φ = ψ := by
+  refine AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun U ↦ ?_
   have h' := ((localApp_image φ U).symm.trans (h U)).trans (localApp_image ψ U)
   exact (cancel_mono (B.restrictAppIso W.ι U).hom).mp
     ((cancel_epi (A.restrictAppIso W.ι U).inv).mp h')
@@ -410,7 +412,7 @@ The sections map is spelled with `CategoryTheory.ConcreteCategory.hom`, which is
 `AlgebraicGeometry.localAppFun` uses, so no further translation is needed.  The `ext` tactic
 would instead produce `AddCommGrpCat.Hom.hom`, in which none of the `localAppFun` lemmas apply. -/
 lemma app_comp_localApp {G A B : X.Modules} {V : X.Opens} (hV : V ≤ W) (φ : G ⟶ A) (ψ : G ⟶ B)
-    (θ : Scheme.Modules.restrict A W.ι ⟶ Scheme.Modules.restrict B W.ι)
+    (θ : AlgebraicGeometry.Scheme.Modules.restrict A W.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict B W.ι)
     (h : ∀ s : ToType (G.val.obj (op V)), localAppFun θ V hV (φ.app V s) = ψ.app V s) :
     φ.app V ≫ localApp θ V hV = ψ.app V :=
   ConcreteCategory.ext_apply fun s ↦ (CategoryTheory.comp_apply _ _ s).trans (h s)
@@ -419,44 +421,44 @@ lemma app_comp_localApp {G A B : X.Modules} {V : X.Opens} (hV : V ≤ W) (φ : G
 restrictions commutes as soon as the triangles of sections maps over the opens contained in `W`
 commute. -/
 lemma restrictFunctor_map_comp_eq {G A B : X.Modules} (φ : G ⟶ A) (ψ : G ⟶ B)
-    (θ : Scheme.Modules.restrict A W.ι ⟶ Scheme.Modules.restrict B W.ι)
+    (θ : AlgebraicGeometry.Scheme.Modules.restrict A W.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict B W.ι)
     (h : ∀ (V : X.Opens) (hV : V ≤ W), φ.app V ≫ localApp θ V hV = ψ.app V) :
-    (Scheme.Modules.restrictFunctor W.ι).map φ ≫ θ =
-      (Scheme.Modules.restrictFunctor W.ι).map ψ :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map φ ≫ θ =
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map ψ :=
   hom_ext_of_localApp_image _ _ fun U ↦
     (localApp_comp _ _ _ _).trans
-      ((congrArg (· ≫ localApp θ (W.ι ''ᵁ U) (Scheme.Opens.ι_image_le W U))
+      ((congrArg (· ≫ localApp θ (W.ι ''ᵁ U) (AlgebraicGeometry.Scheme.Opens.ι_image_le W U))
           (localApp_restrictFunctor_map_image φ U)).trans
-        ((h (W.ι ''ᵁ U) (Scheme.Opens.ι_image_le W U)).trans
+        ((h (W.ι ''ᵁ U) (AlgebraicGeometry.Scheme.Opens.ι_image_le W U)).trans
           (localApp_restrictFunctor_map_image ψ U).symm))
 
 end LocalApp
 
 section RestrictHom
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f]
 
 /-- `AlgebraicGeometry.restrictHomOfPullbackHom` is multiplicative. -/
 lemma restrictHomOfPullbackHom_comp {A B C : Y.Modules}
-    (θ : (Scheme.Modules.pullback f).obj A ⟶ (Scheme.Modules.pullback f).obj B)
-    (θ' : (Scheme.Modules.pullback f).obj B ⟶ (Scheme.Modules.pullback f).obj C) :
+    (θ : (AlgebraicGeometry.Scheme.Modules.pullback f).obj A ⟶ (AlgebraicGeometry.Scheme.Modules.pullback f).obj B)
+    (θ' : (AlgebraicGeometry.Scheme.Modules.pullback f).obj B ⟶ (AlgebraicGeometry.Scheme.Modules.pullback f).obj C) :
     restrictHomOfPullbackHom f (θ ≫ θ') =
       restrictHomOfPullbackHom f θ ≫ restrictHomOfPullbackHom f θ' := by
   simp [restrictHomOfPullbackHom]
 
 /-- `AlgebraicGeometry.restrictHomOfPullbackHom` is unital. -/
 lemma restrictHomOfPullbackHom_id (A : Y.Modules) :
-    restrictHomOfPullbackHom f (𝟙 ((Scheme.Modules.pullback f).obj A)) = 𝟙 _ := by
+    restrictHomOfPullbackHom f (𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback f).obj A)) = 𝟙 _ := by
   simp [restrictHomOfPullbackHom]
 
 /-- **From the restrictions to the pullbacks.**  A triangle whose slanted side is a morphism of
 pullbacks along an open immersion commutes as soon as the corresponding triangle of restrictions
 commutes, because `AlgebraicGeometry.restrictHomOfPullbackHom` is injective. -/
 lemma pullback_map_comp_eq {G A B : Y.Modules} (φ : G ⟶ A) (ψ : G ⟶ B)
-    (η : (Scheme.Modules.pullback f).obj A ⟶ (Scheme.Modules.pullback f).obj B)
-    (h : (Scheme.Modules.restrictFunctor f).map φ ≫ restrictHomOfPullbackHom f η =
-      (Scheme.Modules.restrictFunctor f).map ψ) :
-    (Scheme.Modules.pullback f).map φ ≫ η = (Scheme.Modules.pullback f).map ψ :=
+    (η : (AlgebraicGeometry.Scheme.Modules.pullback f).obj A ⟶ (AlgebraicGeometry.Scheme.Modules.pullback f).obj B)
+    (h : (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map φ ≫ restrictHomOfPullbackHom f η =
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map ψ) :
+    (AlgebraicGeometry.Scheme.Modules.pullback f).map φ ≫ η = (AlgebraicGeometry.Scheme.Modules.pullback f).map ψ :=
   restrictHomOfPullbackHom_injective f
     ((restrictHomOfPullbackHom_comp f _ _).trans
       ((congrArg (· ≫ restrictHomOfPullbackHom f η) (restrictHomOfPullbackHom_map f φ)).trans
@@ -466,19 +468,19 @@ end RestrictHom
 
 section Glue
 
-variable {S : Scheme.{u}} {ιt : Type u} {W : ιt → S.Opens}
+variable {S : AlgebraicGeometry.Scheme.{u}} {ιt : Type u} {W : ιt → S.Opens}
   (D : modulePullbackPseudofunctor.DescentData (fun i ↦ (W i).ι))
 
 /-- The transition of a descent datum over an open `V` contained in both `W i` and `W j`, read
 as a morphism of the pullbacks to `V` of the pushed-forward components. -/
 noncomputable def descentTransPullback (i j : ιt) {V : S.Opens} (hi : V ≤ W i) (hj : V ≤ W j) :
     (modulePullbackPseudofunctor.map V.ι.op.toLoc).toFunctor.obj
-        ((Scheme.Modules.pushforward (W i).ι).obj (D.obj i)) ⟶
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (W i).ι).obj (D.obj i)) ⟶
       (modulePullbackPseudofunctor.map V.ι.op.toLoc).toFunctor.obj
-        ((Scheme.Modules.pushforward (W j).ι).obj (D.obj j)) :=
-  (openChartIso (Scheme.homOfLE_ι S hi) (D.obj i)).hom ≫
-    D.hom V.ι (S.homOfLE hi) (S.homOfLE hj) (Scheme.homOfLE_ι S hi) (Scheme.homOfLE_ι S hj) ≫
-    (openChartIso (Scheme.homOfLE_ι S hj) (D.obj j)).inv
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (W j).ι).obj (D.obj j)) :=
+  (openChartIso (AlgebraicGeometry.Scheme.homOfLE_ι S hi) (D.obj i)).hom ≫
+    D.hom V.ι (S.homOfLE hi) (S.homOfLE hj) (AlgebraicGeometry.Scheme.homOfLE_ι S hi) (AlgebraicGeometry.Scheme.homOfLE_ι S hj) ≫
+    (openChartIso (AlgebraicGeometry.Scheme.homOfLE_ι S hj) (D.obj j)).inv
 
 /-- The transitions compose. -/
 lemma descentTransPullback_comp (i j k : ιt) {V : S.Opens} (hi : V ≤ W i) (hj : V ≤ W j)
@@ -492,18 +494,18 @@ lemma descentTransPullback_comp (i j k : ιt) {V : S.Opens} (hi : V ≤ W i) (hj
 lemma descentTransPullback_self (i : ιt) {V : S.Opens} (hi hi' : V ≤ W i) :
     descentTransPullback D i i hi hi' = 𝟙 _ := by
   simp only [descentTransPullback]
-  rw [D.hom_self V.ι (S.homOfLE hi) (Scheme.homOfLE_ι S hi)]
+  rw [D.hom_self V.ι (S.homOfLE hi) (AlgebraicGeometry.Scheme.homOfLE_ι S hi)]
   simp
 
 /-- **The chart comparisons carry the datum's transition to the transition over `V`.**  This is
 the equation that `CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.comm_of_mapCompIso` takes
 as its hypothesis `ht`. -/
 lemma openChartIso_hom_comp_hom (i j : ιt) {V : S.Opens} (hi : V ≤ W i) (hj : V ≤ W j) :
-    (openChartIso (Scheme.homOfLE_ι S hi) (D.obj i)).hom ≫
+    (openChartIso (AlgebraicGeometry.Scheme.homOfLE_ι S hi) (D.obj i)).hom ≫
         D.hom V.ι (S.homOfLE hi) (S.homOfLE hj)
-          (Scheme.homOfLE_ι S hi) (Scheme.homOfLE_ι S hj) =
+          (AlgebraicGeometry.Scheme.homOfLE_ι S hi) (AlgebraicGeometry.Scheme.homOfLE_ι S hj) =
       descentTransPullback D i j hi hj ≫
-        (openChartIso (Scheme.homOfLE_ι S hj) (D.obj j)).hom := by
+        (openChartIso (AlgebraicGeometry.Scheme.homOfLE_ι S hj) (D.obj j)).hom := by
   simp only [descentTransPullback, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
 /-- Pulling the transition back to a smaller open gives the transition over that open. -/
@@ -511,25 +513,25 @@ lemma pullHom_descentTransPullback (i j : ιt) {V V' : S.Opens} (hi : V ≤ W i)
     (hV' : V' ≤ V) :
     Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := modulePullbackPseudofunctor)
         (descentTransPullback D i j hi hj) (S.homOfLE hV') V'.ι V'.ι
-        (Scheme.homOfLE_ι S hV') (Scheme.homOfLE_ι S hV') =
+        (AlgebraicGeometry.Scheme.homOfLE_ι S hV') (AlgebraicGeometry.Scheme.homOfLE_ι S hV') =
       descentTransPullback D i j (hV'.trans hi) (hV'.trans hj) :=
-  pullHom_comp₃_eq _ _ _ (S.homOfLE hV') (Scheme.homOfLE_ι S hV')
-    (Scheme.homOfLE_homOfLE S hV' hi) (Scheme.homOfLE_homOfLE S hV' hj)
-    (Scheme.homOfLE_ι S hV')
-    (pullHom_openChartIso_hom (Scheme.homOfLE_ι S hi) (D.obj i) (S.homOfLE hV')
-      (Scheme.homOfLE_homOfLE S hV' hi) (Scheme.homOfLE_ι S hV'))
-    (D.pullHom_hom (S.homOfLE hV') V.ι V'.ι (Scheme.homOfLE_ι S hV') (S.homOfLE hi)
-      (S.homOfLE hj) (Scheme.homOfLE_ι S hi) (Scheme.homOfLE_ι S hj)
+  pullHom_comp₃_eq _ _ _ (S.homOfLE hV') (AlgebraicGeometry.Scheme.homOfLE_ι S hV')
+    (AlgebraicGeometry.Scheme.homOfLE_homOfLE S hV' hi) (AlgebraicGeometry.Scheme.homOfLE_homOfLE S hV' hj)
+    (AlgebraicGeometry.Scheme.homOfLE_ι S hV')
+    (pullHom_openChartIso_hom (AlgebraicGeometry.Scheme.homOfLE_ι S hi) (D.obj i) (S.homOfLE hV')
+      (AlgebraicGeometry.Scheme.homOfLE_homOfLE S hV' hi) (AlgebraicGeometry.Scheme.homOfLE_ι S hV'))
+    (D.pullHom_hom (S.homOfLE hV') V.ι V'.ι (AlgebraicGeometry.Scheme.homOfLE_ι S hV') (S.homOfLE hi)
+      (S.homOfLE hj) (AlgebraicGeometry.Scheme.homOfLE_ι S hi) (AlgebraicGeometry.Scheme.homOfLE_ι S hj)
       (S.homOfLE (hV'.trans hi)) (S.homOfLE (hV'.trans hj))
-      (Scheme.homOfLE_homOfLE S hV' hi) (Scheme.homOfLE_homOfLE S hV' hj))
-    (pullHom_openChartIso_inv (Scheme.homOfLE_ι S hj) (D.obj j) (S.homOfLE hV')
-      (Scheme.homOfLE_homOfLE S hV' hj) (Scheme.homOfLE_ι S hV'))
+      (AlgebraicGeometry.Scheme.homOfLE_homOfLE S hV' hi) (AlgebraicGeometry.Scheme.homOfLE_homOfLE S hV' hj))
+    (pullHom_openChartIso_inv (AlgebraicGeometry.Scheme.homOfLE_ι S hj) (D.obj j) (S.homOfLE hV')
+      (AlgebraicGeometry.Scheme.homOfLE_homOfLE S hV' hj) (AlgebraicGeometry.Scheme.homOfLE_ι S hV'))
 
 /-- The transition of a descent datum over `V`, read as a morphism of the restrictions to `V` of
 the pushed-forward components. -/
 noncomputable def descentTransRestrict (i j : ιt) {V : S.Opens} (hi : V ≤ W i) (hj : V ≤ W j) :
-    Scheme.Modules.restrict ((Scheme.Modules.pushforward (W i).ι).obj (D.obj i)) V.ι ⟶
-      Scheme.Modules.restrict ((Scheme.Modules.pushforward (W j).ι).obj (D.obj j)) V.ι :=
+    AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pushforward (W i).ι).obj (D.obj i)) V.ι ⟶
+      AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pushforward (W j).ι).obj (D.obj j)) V.ι :=
   restrictHomOfPullbackHom V.ι (descentTransPullback D i j hi hj)
 
 /-- The transitions, read on restrictions, compose. -/
@@ -560,3 +562,4 @@ end Glue
 end AlgebraicGeometry
 
 end
+end Stacks

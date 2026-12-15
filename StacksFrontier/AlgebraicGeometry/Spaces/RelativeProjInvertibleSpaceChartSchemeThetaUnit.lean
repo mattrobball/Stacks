@@ -51,10 +51,11 @@ through `AlgebraicGeometry.Space.representedUnitChartHom_comp_map_hom_of_comp_eq
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.Opposite
+open _root_.AlgebraicGeometry
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
@@ -257,3 +258,4 @@ end Represented
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

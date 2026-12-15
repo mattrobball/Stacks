@@ -57,9 +57,10 @@ of the identification.
 * [Stacks Project, Tag 04HN](https://stacks.math.columbia.edu/tag/04HN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -175,7 +176,7 @@ public theorem exists_smallEtaleArrows_cover
         (∀ z : ((smallEtaleBaseChange B U.obj.hom).obj Q).obj.left.obj,
             ∃ i, z ∈ Set.range (B.inclusion.map
               (smallEtaleLiftGraph B X hX U Q (φ i)).hom.left)) ∧
-        Pairwise (fun i j => smallEtaleArrowsDisjoint B X hX U Q (φ i) (φ j)) := by
+        _root_.Pairwise (fun i j => smallEtaleArrowsDisjoint B X hX U Q (φ i) (φ j)) := by
   classical
   have hVU := (IsPullback.of_hasPullback V.obj.hom U.obj.hom).map B.inclusion
   have hfin : IsFinite (B.inclusion.map (pullback.fst V.obj.hom U.obj.hom)) :=
@@ -234,7 +235,7 @@ public theorem abelianExtensionByZeroToPushforward_app_isLocallySurjective
   apply SmallEtale.mem_topology_of_jointlySurjective
   intro x
   obtain ⟨Q, q, hx, ι, _, φ, hcov, hd⟩ := exists_smallEtaleArrows_cover B X hX U V x
-  have hsurj := Presheaf.surjective_app_of_graphCover
+  have hsurj := CategoryTheory.Presheaf.surjective_app_of_graphCover
     (smallEtalePostcompose B X hX U)
     (smallEtaleBaseChange B U.obj.hom)
     (SmallEtale.topology B U.obj.left.obj U.obj.left.property) F.obj F.isSeparated
@@ -297,7 +298,7 @@ public theorem moduleExtensionByZeroToPushforward_app_isLocallySurjective (Λ : 
   apply SmallEtale.mem_topology_of_jointlySurjective
   intro x
   obtain ⟨Q, q, hx, ι, _, φ, hcov, hd⟩ := exists_smallEtaleArrows_cover B X hX U V x
-  have hsurj := Presheaf.surjective_app_of_graphCover
+  have hsurj := CategoryTheory.Presheaf.surjective_app_of_graphCover
     (smallEtalePostcompose B X hX U)
     (smallEtaleBaseChange B U.obj.hom)
     (SmallEtale.topology B U.obj.left.obj U.obj.left.property) F'.obj F'.isSeparated
@@ -334,3 +335,4 @@ public theorem moduleExtensionByZeroToPushforward_isIso (Λ : Type v) [Ring Λ] 
 end AlgebraicGeometry
 
 end
+end Stacks

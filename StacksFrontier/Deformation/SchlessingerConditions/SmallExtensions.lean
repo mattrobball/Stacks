@@ -41,12 +41,13 @@ isomorphism and absorbs it into the last small extension.
 * [Stacks Project, Tag 06HX](https://stacks.math.columbia.edu/tag/06HX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
 section
-open CategoryTheory CategoryTheory.Limits InfinitesimalLifting IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits InfinitesimalLifting _root_.IsLocalRing
 universe u v w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -307,3 +308,4 @@ end
 end Deformation
 
 end
+end Stacks

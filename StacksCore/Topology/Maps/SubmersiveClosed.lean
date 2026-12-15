@@ -27,6 +27,7 @@ topology, so closedness, openness and local closedness of a subset `T ⊆ Y` can
 
 @[expose] public section
 
+namespace Stacks
 open Set Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
@@ -57,3 +58,4 @@ theorem isLocallyClosed_iff_preimage_isLocallyClosed
   rw [isLocallyClosed_iff_isOpen_coborder, coborder, isOpen_compl_iff] at h ⊢
   simpa [image_sdiff_preimage, ← hf_closed.closure_image_eq_of_continuous hf_cont,
     hf_surj.image_preimage] using hf_closed _ h
+end Stacks
